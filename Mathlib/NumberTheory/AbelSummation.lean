@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Abel's summation formula
 
@@ -31,13 +34,13 @@ Primed versions of the three results above are also stated for when the endpoint
   when `a` tends to `∞`.
 * `tendsto_sum_mul_atTop_nhds_one_sub_integral₀`: limit version of `sum_mul_eq_sub_integral_mul₀`
   when `a` tends to `∞`.
-
 * `summable_mul_of_bigO_atTop`: let `c : ℕ → 𝕜` and `f : ℝ → 𝕜` with `𝕜 = ℝ` or `ℂ`, prove the
   summability of `n ↦ (c n) * (f n)` using Abel's formula under some `bigO` assumptions at infinity.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Abel%27s_summation_formula>
+* [
+  https://en.wikipedia.org/wiki/Abel%27s\_summation\_formula](https://en.wikipedia.org/wiki/Abel%27s_summation_formula)
 -/
 
 public section

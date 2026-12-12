@@ -9,6 +9,9 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine independence
 
@@ -22,13 +25,12 @@ This file defines affinely independent families of points.
   the results of subtracting a base point in the family from the other
   points in the family, or any equal affine combinations having the
   same weights.
-
 * `AffineIndepOn k p s` states that the points of a family `p : ι → P`
   indexed by the elements of `s : Set ι` are affinely independent.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
+* https://en.wikipedia.org/wiki/Affine\_space
 -/
 
 @[expose] public section

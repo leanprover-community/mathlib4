@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine combinations of points
 
@@ -34,7 +37,7 @@ These definitions are for sums over a `Finset`; versions for a
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
+* https://en.wikipedia.org/wiki/Affine\_space
 -/
 
 @[expose] public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Category
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Natural isomorphisms
 
@@ -24,6 +27,7 @@ and building natural isomorphisms from components:
     (naturality : ∀ {X Y : C} (f : X ⟶ Y), F.map f ≫ (app Y).hom = (app X).hom ≫ G.map f) :
   F ≅ G
   ```
+
   only needing to check naturality in one direction.
 
 ## Implementation

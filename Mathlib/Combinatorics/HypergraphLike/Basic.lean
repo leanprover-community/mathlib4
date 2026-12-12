@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Pairwise.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # General interface for graph-like structures
 
@@ -29,6 +32,7 @@ as `SimpleGraph`, `Graph`, and `Digraph`.
 ## Notation
 
 In the `HypergraphLike` scope:
+
 * `u ~[G] v` means `Adj G u v`.
 * `u ~[G; e] v` means `IsLink G e u v`.
 
@@ -49,7 +53,7 @@ used to model undirected edges.
 
 A link traverses an edge by entering at a source incidence and leaving at a distinct target
 incidence of the same edge.
-Requiring two *distinct* incidences separates a loop (an edge with two incidences at the same
+Requiring two _distinct_ incidences separates a loop (an edge with two incidences at the same
 vertex), which has links from that vertex to itself, from a dangling edge (an edge with a single
 incidence), which has no links.
 The relation `IsLink G e u v` forgets the incidence data. `Adj G u v` then additionally forgets the
@@ -59,13 +63,15 @@ edge data.
 `V(G)`, `E(G)`, and `I(G)` specify which labels are vertices, edges, and incidences of `G`.
 The maps `edgeMap'` and `attach'` act on the subtype `I(G)`. Prefer the total maps `edgeMap G`
 and `attach G` when the respective edge or vertex label type is nonempty. They agree with the
-primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`. -/
+primed maps on `I(G)` and return arbitrary values on inputs outside `I(G)`.
+-/
 
 @[expose] public section
 
 open Set Function
 
-/-- `HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
+/--
+`HypergraphLike` abstracts types of graph-like structures using separate types for vertex,
 incidence, and edge labels.
 
 The class is indexed by a graph-like object `G : Gr`. For `G : Gr`, `V(G)`, `E(G)`, and `I(G)`
@@ -74,7 +80,8 @@ say, `ν : Type*` as all possible labels for vertices and only those in `V(G)` a
 actively being used in the given graph-like structure.
 The maps `edgeMap'` and `attach'` assign an edge and endpoint to each incidence in `G`.
 `IsSource` and `IsTarget` orient the incidences. The derived relations `IsLink G e u v` and
-`Adj G u v` use two distinct incidences of one edge, with a source at `u` and a target at `v`. -/
+`Adj G u v` use two distinct incidences of one edge, with a source at `u` and a target at `v`.
+-/
 class HypergraphLike (ν ι ε : outParam Type*) {Gr : Type*} (G : Gr) where
   /-- The set of vertices present in a graph-like structure. -/
   verts : Set ν
@@ -115,13 +122,15 @@ lemma IsSource.mem_incs (h : IsSource G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.
 
 lemma IsTarget.mem_incs (h : IsTarget G i) : i ∈ I(G) := mem_incs_iff.mpr (Or.inr h)
 
-/-- A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
+/--
+A link of `e` from `u` to `v` is a single traversal of the edge `e` from the vertex `u` to the
 vertex `v`, that is, a walk of length one. It consists of a source incidence of `e` attached to `u`
 and a distinct target incidence of `e` attached to `v`. The vertices `u` and `v` may coincide.
 
 For example, an undirected edge joining distinct vertices `u` and `v` has a link from `u` to `v`
 and a link from `v` to `u`, while an edge directed from `u` to `v` has only the first. A loop at
-`u` has links from `u` to itself, and an edge with a single incidence has no links. -/
+`u` has links from `u` to itself, and an edge with a single incidence has no links.
+-/
 @[ext]
 structure Link (G : Gr) [HypergraphLike V I E G] (e : E) (u v : V) where
   /-- The source incidence of the link. -/
@@ -157,7 +166,7 @@ scoped notation:50 u:50 " ~[" G "; " e "] " v:50 => IsLink G e u v
 
 section HypergraphLike
 
-/-! ### Incidence maps -/
+/-! # Incidence maps -/
 
 lemma incs_eq_empty_of_verts_eq_empty (hV : V(G) = ∅) : I(G) = ∅ :=
   eq_empty_iff_forall_notMem.mpr fun i hi ↦ by simpa [hV] using (attach' ⟨i, hi⟩).property
@@ -201,7 +210,7 @@ lemma attach_mem_verts [Nonempty V] (hi : i ∈ I(G)) : attach G i ∈ V(G) := b
 lemma edgeMap_mem_edges [Nonempty E] (hi : i ∈ I(G)) : edgeMap G i ∈ E(G) := by
   simpa only [val_edgeMap'] using (edgeMap' ⟨i, hi⟩).property
 
-/-! ### Incidence fibers -/
+/-! # Incidence fibers -/
 
 /-- The incidence labels belonging to an edge. -/
 def edgeFiber (G : Gr) [HypergraphLike V I E G] (e : E) : Set I :=
@@ -282,7 +291,7 @@ lemma biUnion_vertexFiber (G : Gr) [HypergraphLike V I E G] :
   ext i
   simp [vertexFiber]
 
-/-! ### Links and adjacency -/
+/-! # Links and adjacency -/
 
 @[simp]
 lemma Link.edgeMap_source [Nonempty E] (l : Link G e u v) : edgeMap G l.source = e := by
@@ -362,7 +371,7 @@ lemma adj_iff_exists_incidence [Nonempty V] [Nonempty E] :
   exact ⟨fun ⟨e, i, j, hij, hs, ht, he, hf, hu, hv⟩ ↦ ⟨i, j, hij, hs, ht, he.trans hf.symm, hu, hv⟩,
     fun ⟨i, j, hij, hs, ht, he, hu, hv⟩ ↦ ⟨edgeMap G i, i, j, hij, hs, ht, rfl, he.symm, hu, hv⟩⟩
 
-/-! ### Incident vertices and edges -/
+/-! # Incident vertices and edges -/
 
 /-- The set of vertices incident to an edge, as a source or a target. -/
 def incVerts (G : Gr) [HypergraphLike V I E G] (e : E) : Set V :=

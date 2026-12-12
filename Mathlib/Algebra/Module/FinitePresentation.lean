@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Finiteness.Projective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely Presented Modules
 
@@ -28,11 +31,8 @@ import Mathlib.RingTheory.Finiteness.Projective
 Suppose `0 → K → M → N → 0` is an exact sequence of `R`-modules.
 
 * `Module.finitePresentation_of_surjective`: If `M` is f.p., `K` is f.g., then `N` is f.p.
-
 * `Module.FinitePresentation.fg_ker`: If `M` is f.g., `N` is f.p., then `K` is f.g.
-
 * `Module.finitePresentation_of_ker`: If `N` and `K` is f.p., then `M` is also f.p.
-
 * `Module.FinitePresentation.isLocalizedModule_map`: If `M` and `N` are `R`-modules and `M` is f.p.,
   and `S` is a submonoid of `R`, then `Hom(Mₛ, Nₛ)` is the localization of `Hom(M, N)`.
 
@@ -41,6 +41,7 @@ Also the instances finite + free => f.p. => finite are also provided
 ## TODO
 
 Suppose `S` is an `R`-algebra, `M` is an `S`-module. Then
+
 1. If `S` is f.p., then `M` is `R`-f.p. implies `M` is `S`-f.p.
 2. If `S` is both f.p. (as an algebra) and finite (as a module),
    then `M` is `S`-fp implies that `M` is `R`-f.p.

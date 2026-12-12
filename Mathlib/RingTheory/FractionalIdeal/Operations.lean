@@ -13,6 +13,9 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # More operations on fractional ideals
 
@@ -24,15 +27,15 @@ Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fracti
 
 * `FractionalIdeal R⁰ K` is the type of fractional ideals in the field of fractions
 * `Div (FractionalIdeal R⁰ K)` instance:
-  the ideal quotient `I / J` (typically written $I : J$, but a `:` operator cannot be defined)
+  the ideal quotient `I / J` (typically written $`I : J`, but a `:` operator cannot be defined)
 
 ## Main statement
 
-  * `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
+* `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Fractional_ideal
+* https://en.wikipedia.org/wiki/Fractional\_ideal
 
 ## Tags
 
@@ -277,7 +280,7 @@ end
 section IsFractionRing
 
 /-!
-### `IsFractionRing` section
+# `IsFractionRing` section
 
 This section concerns fractional ideals in the field of fractions,
 i.e. the type `FractionalIdeal R⁰ K` where `IsFractionRing R K`.
@@ -340,7 +343,7 @@ end IsFractionRing
 section Quotient
 
 /-!
-### `quotient` section
+# `quotient` section
 
 This section defines the ideal quotient of fractional ideals.
 

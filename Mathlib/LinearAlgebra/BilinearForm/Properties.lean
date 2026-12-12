@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bilinear form
 
@@ -28,7 +31,7 @@ In this file we use the following type variables:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* [https://en.wikipedia.org/wiki/Bilinear\_form](https://en.wikipedia.org/wiki/Bilinear_form)
 
 ## Tags
 
@@ -52,7 +55,7 @@ namespace LinearMap
 
 namespace BilinForm
 
-/-! ### Reflexivity, symmetry, and alternativity -/
+/-! # Reflexivity, symmetry, and alternativity -/
 
 /-- The proposition that a bilinear form is reflexive -/
 def IsRefl (B : BilinForm R M) : Prop := LinearMap.IsRefl B
@@ -175,7 +178,7 @@ lemma isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
     obtain ⟨j, rfl⟩ := iy h₂
     rw [h]
 
-/-! ### Positive semidefinite bilinear forms -/
+/-! # Positive semidefinite bilinear forms -/
 
 section PositiveSemidefinite
 

@@ -19,6 +19,9 @@ public import Mathlib.RingTheory.AlgebraTower
 
 import Mathlib.RingTheory.Ideal.Span
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear maps and matrices
 
@@ -67,7 +70,7 @@ and (presumably) adding `_left` where necessary.
 
 ## Tags
 
-linear_map, matrix, linear_equiv, diagonal, det, trace
+linear\_map, matrix, linear\_equiv, diagonal, det, trace
 -/
 
 @[expose] public section
@@ -77,7 +80,7 @@ noncomputable section
 open LinearMap Matrix Module Set Submodule
 
 /-!
-### Bilinear versions of matrix products
+# Bilinear versions of matrix products
 
 The definitions in this section are stated with two extra rings, to allow for non-commutative rings.
 -/
@@ -408,7 +411,8 @@ A `Matrix m n R` is linearly equivalent to a linear map `(n → R) →ₗ[R] (m 
 
 Note that the forward direction does not require `DecidableEq` and is `Matrix.mulVecLin`.
 Lemmas are stated in terms of the simp-normal form `Matrix.mulVecLin`
-(or `Matrix.mulVec`, when applied to a vector) rather than `M.toLin'`. -/
+(or `Matrix.mulVec`, when applied to a vector) rather than `M.toLin'`.
+-/
 def Matrix.toLin' : Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R :=
   LinearMap.toMatrix'.symm
 

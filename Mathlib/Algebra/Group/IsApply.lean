@@ -11,7 +11,12 @@ public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Pi
 public import Mathlib.Logic.Function.Iterate
 
-/-! # Typeclasses for `FunLike` and algebraic operations
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Typeclasses for `FunLike` and algebraic operations
+
 In this file we provide typeclasses for the compatibility of algebraic structures and `FunLike`
 instances.
 
@@ -20,7 +25,7 @@ negation are given by the pointwise operations, and moreover we provide classes 
 the identity and multiplication acting as composition.
 
 The algebraic `FunLike` typeclasses provide a `simp` lemma of the form `add_apply` and a `norm_cast`
-lemma `coe_add`. See note [IsApply classes] for how these classes are intended to be used.
+lemma `coe_add`. See note \[IsApply classes\] for how these classes are intended to be used.
 
 The following pointwise `Is*Apply` typeclasses are available:
 
@@ -45,6 +50,7 @@ For every type that declares a `FunLike` instance and an `Add` instance, there s
 an `IsAddApply` instance with the proof usually being solved automatically using `rfl`.
 So for instance for the continuous linear maps equipped with the uniform convergence topology,
 we have the instance
+
 ```
 instance instIsAddApply [TopologicalSpace F] [IsTopologicalAddGroup F] (𝔖 : Set (Set E)) :
     IsAddApply (E →SLᵤ[σ, 𝔖] F) where

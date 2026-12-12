@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The characteristic predicate of tensor product
 
@@ -18,11 +21,13 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 * `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
   `S`-module, expressing that `f` realizes `N` as the base change of `M` along `R → S`.
 * `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
+
   ```
     R  →  S
     ↓     ↓
     R' →  S'
   ```
+
   asserting that is a pushout diagram (i.e. `S' = S ⊗[R] R'`)
 
 ## Main results
@@ -601,12 +606,15 @@ open IsScalarTower (toAlgHom algebraMap_apply)
 
 variable (R S R' S')
 
-/-- A type-class stating that the following diagram of scalar towers
+/--
+A type-class stating that the following diagram of scalar towers
+
 ```
 R  →  S
 ↓     ↓
 R' →  S'
 ```
+
 is a pushout diagram (i.e. `S' = S ⊗[R] R'`)
 -/
 @[mk_iff]
@@ -735,11 +743,13 @@ theorem Algebra.IsPushout.algHom_ext [H : Algebra.IsPushout R S R' S'] {A : Type
 variable (R S R')
 /--
 Let the following be a commutative diagram of rings
+
 ```
   R  →  S  →  T
   ↓     ↓     ↓
   R' →  S' →  T'
 ```
+
 where the left-hand square is a pushout. Then the following are equivalent:
 
 * the big rectangle is a pushout.

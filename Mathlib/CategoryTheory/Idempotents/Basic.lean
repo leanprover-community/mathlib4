@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Idempotent complete categories
 
@@ -29,7 +32,7 @@ preadditive categories).
 
 ## References
 
-* [Stacks: Karoubian categories] https://stacks.math.columbia.edu/tag/09SF
+* ‍\[Stacks: Karoubian categories\] https://stacks.math.columbia.edu/tag/09SF
 -/
 
 public section

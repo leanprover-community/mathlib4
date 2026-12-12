@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Tactic.CategoryTheory.Coherence.Normalize
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Core function for `monoidal` and `bicategory` tactics
 
@@ -85,7 +88,7 @@ def ofNormalizedEq (mvarId : MVarId) : MetaM (List MVarId) := do
       | _, _ => throwError "failed to make a normalized equality for {e}"
     | _, _ => throwError "failed to make a normalized equality for {e}"
 
-/-- List.splitEvenOdd [0, 1, 2, 3, 4] = ([0, 2, 4], [1, 3]) -/
+/-- List.splitEvenOdd \[0, 1, 2, 3, 4\] = (\[0, 2, 4\], \[1, 3\]) -/
 def List.splitEvenOdd {α : Type u} : List α → List α × List α
   | [] => ([], [])
   | [a] => ([a], [])

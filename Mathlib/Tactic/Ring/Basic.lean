@@ -9,12 +9,16 @@ public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat`
 public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ring` tactic
 
-A tactic for solving equations in commutative (semi)rings,
-where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+A tactic for solving equations in commutative (semi)rings, where the exponents can also contain
+variables. Based on [
+http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf](http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf)
+.
 
 More precisely, expressions of the following form are supported:
 
@@ -177,7 +181,7 @@ section
 
 variable {R : Type*} [CommSemiring R] {n : ℕ} {a₁ a₂ a₃ : ℕ} {b₁ b₂ b₃ : R}
 
-/-! ### Scalar multiplication by `ℕ` -/
+/-! # Scalar multiplication by `ℕ` -/
 
 theorem natCast_nat (n) : ((Nat.rawCast n : ℕ) : R) = Nat.rawCast n := by simp
 
@@ -246,7 +250,7 @@ partial def ExSum.evalNatCast {a : Q(ℕ)} (va : ExSum sβ a) : AtomM (Result (E
 
 end
 
-/-! ### Scalar multiplication by `ℤ` -/
+/-! # Scalar multiplication by `ℤ` -/
 
 theorem natCast_int {R} [CommRing R] (n) : ((Nat.rawCast n : ℤ) : R) = Nat.rawCast n := by simp
 
@@ -285,7 +289,8 @@ def ExBase.evalIntCast {a : Q(ℤ)} (rα : Q(CommRing $α)) (va : ExBase sβ a) 
     let ⟨_, vc, p⟩ ← ExSum.evalIntCast rα va
     pure ⟨_, .sum vc, p⟩
 
-/-- Applies `Int.cast` to an int monomial to produce a monomial in `α`.
+/--
+Applies `Int.cast` to an int monomial to produce a monomial in `α`.
 
 * `↑c = c` if `c` is a numeric literal
 * `↑(a ^ n * b) = ↑a ^ n * ↑b`

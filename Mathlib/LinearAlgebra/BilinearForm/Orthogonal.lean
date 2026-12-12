@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bilinear form
 
@@ -26,7 +29,7 @@ In this file we use the following type variables:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* [https://en.wikipedia.org/wiki/Bilinear\_form](https://en.wikipedia.org/wiki/Bilinear_form)
 
 ## Tags
 

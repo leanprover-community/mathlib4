@@ -11,14 +11,18 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 import Mathlib.Analysis.Complex.Convex
 
-/-! # Spectral properties in C⋆-algebras
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Spectral properties in C⋆-algebras
 
 In this file, we establish various properties related to the spectrum of elements in C⋆-algebras.
 In particular, we show that the spectrum of a unitary element is contained in the unit circle in
 `ℂ`, the spectrum of a selfadjoint element is real, the spectral radius of a selfadjoint element
 or normal element is its norm, among others.
 
-An essential feature of C⋆-algebras is **spectral permanence**. This is the property that the
+An essential feature of C⋆-algebras is *spectral permanence*. This is the property that the
 spectrum of an element in a closed subalgebra is the same as the spectrum of the element in the
 whole algebra. For Banach algebras more generally, and even for Banach ⋆-algebras, this fails.
 
@@ -47,7 +51,7 @@ we can still establish a form of spectral permanence.
 * `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
-* `StarSubalgebra.spectrum_eq`: **spectral permanence** for `x : S`, where `S` is a C⋆-Subalgebra
+* `StarSubalgebra.spectrum_eq`: *spectral permanence* for `x : S`, where `S` is a C⋆-Subalgebra
   of `A`, `spectrum ℂ x = spectrum ℂ (x : A)`.
 
 ## TODO
@@ -288,8 +292,10 @@ lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
 lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
   exact mod_cast nnNorm_apply_le φ a
 
-/-- Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
-See note [lower instance priority] -/
+/--
+Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
+See note \[lower instance priority\]
+-/
 lemma instContinuousLinearMapClassComplex : ContinuousLinearMapClass F ℂ A B :=
   { NonUnitalAlgHomClass.instLinearMapClass with
     map_continuous := fun φ =>
@@ -329,8 +335,10 @@ open scoped ComplexStarModule
 
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 
-/-- This instance is provided instead of `StarHomClass` to avoid type class inference loops.
-See note [lower instance priority] -/
+/--
+This instance is provided instead of `StarHomClass` to avoid type class inference loops.
+See note \[lower instance priority\]
+-/
 noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass F A ℂ where
   map_star φ a := by
     suffices hsa : ∀ s : selfAdjoint A, (φ s)⋆ = φ s by

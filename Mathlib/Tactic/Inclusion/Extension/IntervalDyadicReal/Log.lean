@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Real.log` extension for tactic `dyadic_interval`
 
@@ -31,7 +34,8 @@ obtained by adding a `step prec`.
 
 ## References
 
-* <http://numbers.computation.free.fr/Constants/Algorithms/splitting.html>
+* [
+  http://numbers.computation.free.fr/Constants/Algorithms/splitting.html](http://numbers.computation.free.fr/Constants/Algorithms/splitting.html)
 -/
 
 public section

@@ -11,6 +11,9 @@ public import Mathlib.Basic.Real.Star
 
 import Mathlib.Algebra.CharP.Invertible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Clauser-Horne-Shimony-Holt inequality and Tsirelson's inequality.
 
@@ -56,7 +59,7 @@ In the C⋆-algebra case,
 the order structure is completely determined by the \*-algebra structure:
 `0 ≤ A` iff there exists some `B` so `A = star B * B`.
 There's a nice proof of both bounds in this setting at
-https://en.wikipedia.org/wiki/Tsirelson%27s_bound
+https://en.wikipedia.org/wiki/Tsirelson%27s\_bound
 The proof given here is purely algebraic.
 
 ## TODO
@@ -69,10 +72,10 @@ There is a CHSH tuple in 4-by-4 matrices such that
 
 ## References
 
-* [Clauser, Horne, Shimony, Holt,
-  _Proposed experiment to test local hidden-variable theories_][zbMATH06785026]
-* [Bell, _On the Einstein Podolsky Rosen Paradox_][MR3790629]
-* [Tsirelson, _Quantum generalizations of Bell's inequality_][MR577178]
+* ‍\[Clauser, Horne, Shimony, Holt,
+  _Proposed experiment to test local hidden-variable theories_\]\[zbMATH06785026\]
+* ‍\[Bell, _On the Einstein Podolsky Rosen Paradox_\]\[MR3790629\]
+* ‍\[Tsirelson, _Quantum generalizations of Bell's inequality_\]\[MR577178\]
 -/
 
 public section
@@ -108,10 +111,11 @@ theorem CHSH_id [CommRing R] {A₀ A₁ B₀ B₁ : R} (A₀_inv : A₀ ^ 2 = 1)
       4 * (2 - A₀ * B₀ - A₀ * B₁ - A₁ * B₀ + A₁ * B₁) := by
   grind
 
-/-- Given a CHSH tuple (A₀, A₁, B₀, B₁) in a _commutative_ ordered \*-algebra over ℝ,
+/--
+Given a CHSH tuple (A₀, A₁, B₀, B₁) in a _commutative_ ordered \*-algebra over ℝ,
 `A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁ ≤ 2`.
 
-(We could work over ℤ[⅟2] if we wanted to!)
+(We could work over ℤ\[⅟2\] if we wanted to!)
 -/
 theorem CHSH_inequality_of_comm [CommRing R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
     [Algebra ℝ R] [IsOrderedModule ℝ R] (A₀ A₁ B₀ B₁ : R) (T : IsCHSHTuple A₀ A₁ B₀ B₁) :

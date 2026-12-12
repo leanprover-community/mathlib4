@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Sheaves.KPresheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # K-sheaves
 
@@ -28,9 +31,9 @@ compact sets. Indeed, two of three conditions do involve limits, but the third
 
 ## References
 
-*[J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli
-spaces of pseudo-holomorphic curves*, Section A.1][Pardon2016]
-*[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5][LurieHTT]
+‍\*\[J. Pardon, _An algebraic approach to virtual fundamental cycles on moduli
+spaces of pseudo-holomorphic curves_, Section A.1\]\[Pardon2016\]
+‍\*\[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5\]\[LurieHTT\]
 -/
 
 @[expose] public section

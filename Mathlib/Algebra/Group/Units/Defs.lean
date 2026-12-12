@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Commute.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Units (i.e., invertible elements) of a monoid
 
@@ -24,7 +27,7 @@ See also `Prime`, `Associated`, and `Irreducible` in
 ## Notation
 
 We provide `Mˣ` as notation for `Units M`,
-resembling the notation $R^{\times}$ for the units of a ring, which is common in mathematics.
+resembling the notation $`R^{\times}` for the units of a ring, which is common in mathematics.
 
 ## TODO
 
@@ -69,7 +72,8 @@ Units of an `AddMonoid`, bundled version.
 
 An element of an `AddMonoid` is a unit if it has a two-sided additive inverse.
 This version bundles the inverse element so that it can be computed.
-For a predicate see `IsAddUnit`. -/
+For a predicate see `IsAddUnit`.
+-/
 structure AddUnits (α : Type u) [AddMonoid α] where
   /-- The underlying value in the base `AddMonoid`. -/
   val : α
@@ -98,9 +102,9 @@ instance instInv : Inv αˣ :=
   ⟨fun u => ⟨u.inv, u.val, u.inv_val, u.val_inv⟩⟩
 attribute [instance] AddUnits.instNeg
 
-/-- See Note [custom simps projection] -/
+/-- See Note \[custom simps projection\] -/
 @[to_additive
-/-- See Note [custom simps projection] -/]
+/-- See Note \[custom simps projection\] -/]
 def Simps.val_inv (u : αˣ) : α := ↑(u⁻¹)
 
 initialize_simps_projections Units (as_prefix val, val_inv → null, inv → val_inv, as_prefix val_inv)
@@ -350,9 +354,7 @@ theorem val_div_eq_divp (u₁ u₂ : αˣ) : ↑(u₁ / u₂) = ↑u₁ /ₚ u�
 
 end Monoid
 
-/-!
-### `IsUnit` predicate
--/
+/-! # `IsUnit` predicate -/
 
 section IsUnit
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Giry monad
 
@@ -23,7 +26,7 @@ monad to an honest monad of the functor `measure : MeasCat ⥤ MeasCat`.
 
 ## References
 
-* <https://ncatlab.org/nlab/show/Giry+monad>
+* [https://ncatlab.org/nlab/show/Giry+monad](https://ncatlab.org/nlab/show/Giry+monad)
 
 ## Tags
 

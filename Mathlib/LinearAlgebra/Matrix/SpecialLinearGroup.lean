@@ -12,8 +12,11 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# The Special Linear group $SL(n, R)$
+# The Special Linear group $`SL(n, R)`
 
 This file defines the elements of the Special Linear group `SpecialLinearGroup n R`, consisting
 of all square `R`-matrices with determinant `1` on the fintype `n` by `n`.  In addition, we define
@@ -46,7 +49,7 @@ of a regular `↑` coercion.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Special_linear_group
+* https://en.wikipedia.org/wiki/Special\_linear\_group
 
 ## Tags
 
@@ -143,9 +146,11 @@ section CoeLemmas
 
 variable (A B : SpecialLinearGroup n R)
 
-/-- Make a `A : SpecialLinearGroup n R` from `A : Matrix n n R ` such that `det A = 1`.
+/--
+Make a `A : SpecialLinearGroup n R` from `A : Matrix n n R  ` such that `det A = 1`.
 
-Use this definition instead of `(⟨A, h⟩ : SpecialLinearGroup n R)`. -/
+Use this definition instead of `(⟨A, h⟩ : SpecialLinearGroup n R)`.
+-/
 protected def mk (A : Matrix n n R) (h : det A = 1) : SpecialLinearGroup n R := ⟨A, h⟩
 
 @[simp]

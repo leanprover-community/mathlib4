@@ -10,6 +10,9 @@ public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `abel` tactic
 
@@ -18,10 +21,12 @@ Evaluate expressions in the language of additive, commutative monoids and groups
 ## TODO
 
 * In mathlib 3, `abel` accepted additional optional arguments:
-  ```
-  syntax "abel" (&" raw" <|> &" term")? (location)? : tactic
-  ```
-  It is undecided whether these features should be restored eventually.
+
+```
+syntax "abel" (&" raw" <|> &" term")? (location)? : tactic
+```
+
+It is undecided whether these features should be restored eventually.
 -/
 
 public section
@@ -70,8 +75,10 @@ To disable this warning, use `set_option warn.abelTransparency false`."
 * `abel1` fails if the target is not an equality that is provable by the axioms of
   commutative monoids/groups.
 * `abel_nf` rewrites all group expressions into a normal form.
+
   * `abel_nf at h` rewrites in a hypothesis.
   * `abel_nf (config := cfg)` allows for additional configuration:
+
     * `red`: the reducibility setting (overridden by `!`).
     * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
     * `contextual`: if true, implication hypotheses are added to the local context of the
@@ -351,15 +358,18 @@ lemma subst_into_negg {α} [AddCommGroup α] (a ta t : α)
     (pra : a = ta) (prt : -ta = t) : -a = t := by
   simp [pra, prt]
 
-/-- Normalize a term `orig` of the form `smul e₁ e₂` or `smulg e₁ e₂`.
-  Normalized terms use `smul` for monoids and `smulg` for groups,
-  so there are actually four cases to handle:
-  * Using `smul` in a monoid just simplifies the pieces using `subst_into_smul`
-  * Using `smulg` in a group just simplifies the pieces using `subst_into_smulg`
-  * Using `smul a b` in a group requires converting `a` from a nat to an int and
-    then simplifying `smulg ↑a b` using `subst_into_smul_upcast`
-  * Using `smulg` in a monoid is impossible (or at least out of scope),
-    because you need a group argument to write a `smulg` term -/
+/--
+Normalize a term `orig` of the form `smul e₁ e₂` or `smulg e₁ e₂`.
+Normalized terms use `smul` for monoids and `smulg` for groups,
+so there are actually four cases to handle:
+
+* Using `smul` in a monoid just simplifies the pieces using `subst_into_smul`
+* Using `smulg` in a group just simplifies the pieces using `subst_into_smulg`
+* Using `smul a b` in a group requires converting `a` from a nat to an int and
+  then simplifying `smulg ↑a b` using `subst_into_smul_upcast`
+* Using `smulg` in a monoid is impossible (or at least out of scope),
+  because you need a group argument to write a `smulg` term
+-/
 def evalSMul' (eval : Expr → M (NormalExpr × Expr))
     (is_smulg : Bool) (orig e₁ e₂ : Expr) : M (NormalExpr × Expr) := do
   trace[abel] "Calling NormNum on {e₁}"

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.GroupWithZero.FunLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scalar multiplication on `Finsupp`
 
@@ -52,7 +55,7 @@ instance [Zero M] [SMulZeroClass R M] : IsSMulApply R (α →₀ M) where
 
 /-!
 Throughout this section, some `Monoid` and `Semiring` arguments are specified with `{}` instead of
-`[]`. See note [implicit instance arguments].
+`[]`. See note \[implicit instance arguments\].
 -/
 
 @[deprecated FunLike.coe_smul +typeChanged (since := "2026-12-11")]

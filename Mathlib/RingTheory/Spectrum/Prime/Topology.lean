@@ -15,6 +15,9 @@ public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.Topology.Spectral.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Zariski topology on the prime spectrum of a commutative (semi)ring
 
@@ -25,9 +28,10 @@ whereas we denote subsets of prime spectra with `t`, `t'`, etc...
 
 ## Inspiration/contributors
 
-The contents of this file draw inspiration from <https://github.com/ramonfmir/lean-scheme>
-which has contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau,
-and Chris Hughes (on an earlier repository).
+The contents of this file draw inspiration from [
+https://github.com/ramonfmir/lean-scheme](https://github.com/ramonfmir/lean-scheme) which has
+contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau, and Chris Hughes (on an earlier
+repository).
 
 ## Main definitions
 
@@ -36,7 +40,6 @@ and Chris Hughes (on an earlier repository).
 * `PrimeSpectrum.basicOpen`: the complement of the zero locus of a single element.
   The `basicOpen`s form a topological basis of the Zariski topology:
   `PrimeSpectrum.isTopologicalBasis_basic_opens`.
-
 * `PrimeSpectrum.comap`: the continuous map between prime spectra induced by a ring homomorphism.
 * `IsLocalRing.closedPoint`: the maximal ideal of a local ring is the unique closed point in its
   prime spectrum.
@@ -794,7 +797,7 @@ end DiscreteTopology
 section Order
 
 /-!
-## The specialization order
+# The specialization order
 
 We endow `PrimeSpectrum R` with a partial order, where `x ≤ y` if and only if `y ∈ closure {x}`.
 -/

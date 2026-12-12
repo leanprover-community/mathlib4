@@ -14,6 +14,9 @@ public meta import Lean.Parser.Term
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The "flexible" linter
 
@@ -46,17 +49,17 @@ is possibly unpredictable: if later modifications adds a `simp`-lemma or some in
 Such a tactic is `flexible`. Other examples are `split`, `abel`, `norm_cast`,...
 Let's go back to the graph picture above.
 
-* ✅️ [`rigid` --> `flexible`]
+* ✅️ \[`rigid` --> `flexible`\]
   A sequence `rw [lemma]; simp` is unlikely to break, since `rw [lemma]` produces the same output
   unless some _really major_ change happens!
-* ❌️ [`flexible` --> `rigid`]
+* ❌️ \[`flexible` --> `rigid`\]
   A sequence `simp; rw [lemma]` is instead more likely to break, since the goal after `simp` is
   subject to change by even a small, likely, modification of the `simp` set.
-* ✅️ [`flexible` --> `flexible`]
+* ✅️ \[`flexible` --> `flexible`\]
   A sequence `simp; linarith` is also quite stable, since if `linarith` was able to close the
   goal with a "weaker" `simp`, it will likely still be able to close the goal with a `simp`
   that takes one further step.
-* ✅️ [`flexible` --> `stopper`]
+* ✅️ \[`flexible` --> `stopper`\]
   Finally, a sequence `simp; ring_nf` is stable and, moreover, the output of `ring_nf` is a
   "normal form", which means that it is likely to produce an unchanged result, even if the initial
   input is different from the proof in its initial form.
@@ -146,7 +149,7 @@ section goals_heuristic
 namespace Lean.Elab.TacticInfo
 
 /-!
-### Heuristics for determining goals that a tactic modifies and what they become
+# Heuristics for determining goals that a tactic modifies and what they become
 
 The two definitions `goalsTargetedBy`, `goalsCreatedBy` extract a list of
 `MVarId`s attempting to determine on which goals the tactic `t` is acting and what are the
@@ -203,7 +206,9 @@ def extractTacticData (tree : InfoTree) : Array TacticData :=
       else acc
     | _ => acc
 
-/-- `Stained` is the type of the stained locations: it can be
+/--
+`Stained` is the type of the stained locations: it can be
+
 * a `Name` (typically of associated to the `FVarId` of a local declaration);
 * the goal (`⊢`);
 * the "wildcard" -- all the declaration in context (`*`).
@@ -214,7 +219,9 @@ inductive Stained
   | wildcard : Stained
   deriving Repr, Inhabited, DecidableEq, Hashable
 
-/-- Converting a `Stained` to a `String`:
+/--
+Converting a `Stained` to a `String`:
+
 * a `Name` is represented by the corresponding string;
 * `goal` is represented by `⊢`;
 * `wildcard` is represented by `*`.
@@ -270,14 +277,17 @@ The only difference with `getStained stx`, is that `getStained!` never returns `
 if `getStained stx = {}`, then `getStained' stx = {.goal}`.
 
 This means that tactics that do not have an explicit "`at`" in their syntax will be treated as
-acting on the main goal. -/
+acting on the main goal.
+-/
 def getStained! (stx : Syntax) (all? : Syntax → Bool := fun _ ↦ false) : Std.HashSet Stained :=
   let out := getStained stx all?
   if out.size == 0 then {.goal} else out
 
-/-- `Stained.toFMVarId mv lctx st` takes a metavariable `mv`, a local context `lctx` and
+/--
+`Stained.toFMVarId mv lctx st` takes a metavariable `mv`, a local context `lctx` and
 a `Stained` `st` and returns the array of pairs `(FVarId, mv)`s that `lctx` assigns to `st`
 (the second component is always `mv`):
+
 * if `st` "is" a `Name`, returns the singleton of the `FVarId` with the name carried by `st`;
 * if `st` is `.goal`, returns the singleton `#[default]`;
 * if `st` is `.wildcard`, returns the array of all the `FVarId`s in `lctx` with also `default`
@@ -466,8 +476,10 @@ structure StainData where
   /-- Goals before the flexible tactic -/
   goals : List MVarId
 
-/-- Generate a "simp only [...]" suggestion for a simp/simpAll tactic.
-Returns `none` if the tactic is not simp/simpAll or if suggestion generation fails. -/
+/--
+Generate a "simp only \[...\]" suggestion for a simp/simpAll tactic.
+Returns `none` if the tactic is not simp/simpAll or if suggestion generation fails.
+-/
 def generateSimpSuggestion (stainData : StainData) (stainStx : Syntax) :
     CoreM (Option Syntax) := do
   match stainStx.getKind with

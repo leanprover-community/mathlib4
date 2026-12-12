@@ -13,8 +13,11 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Cosine enclosures for interval_dyadic_real
+# Cosine enclosures for interval\_dyadic\_real
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.cos` of an interval.
@@ -88,17 +91,18 @@ theorem cosDoubling_mem {x : ℝ} {I : Interval Dyadic} {k : ℕ} (hx : Real.cos
       ring
     exact ih (h ▸ roundOut_mem (sub_mem (mul_mem (ofNat_mem 2) (pow_mem 2 hx)) (ofNat_mem 1)) prec)
 
-/-- The cosine of an interval `I`. As a shortcut, this is `[-1, 1]` when `I.abs` is wider than
+/--
+The cosine of an interval `I`. As a shortcut, this is `[-1, 1]` when `I.abs` is wider than
 `7 > 2π` (so that no enclosure of `π` is needed); this is only an optimisation. Otherwise,
 `cos I` is computed by halving `I.abs = [a, b]` `k` times to a small enough interval so that `cos`
 is antitone on it.
 The constants are chosen as follows:
 
-- `k` is chosen so that `b / 2 ^ k ≤ 2 ^ (-⌊√prec⌋)`. Each term of the series is then smaller than
+* `k` is chosen so that `b / 2 ^ k ≤ 2 ^ (-⌊√prec⌋)`. Each term of the series is then smaller than
   the previous one by at least `2 * ⌊√prec⌋ + 1` bits (`2 * ⌊√prec⌋` from the square of the
   argument and `1` from the factorial), so `p / (2 * ⌊√prec⌋ + 1) + 1` terms bring the remainder
   below `2 ^ (-p)`.
-- `p` adds to `prec` two bits for each doubling, which multiplies an error by at most `4`, and `8`
+* `p` adds to `prec` two bits for each doubling, which multiplies an error by at most `4`, and `8`
   guard bits, so that the result has width at most `2 ^ (-prec)` when `I` is a point.
 -/
 @[expose]

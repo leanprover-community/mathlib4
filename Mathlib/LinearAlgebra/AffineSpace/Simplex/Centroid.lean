@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.Centroid
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centroid of a simplex in affine space
 
@@ -33,8 +36,8 @@ of the simplex.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Median_(geometry)
-* https://en.wikipedia.org/wiki/Commandino%27s_theorem
+* https://en.wikipedia.org/wiki/Median\_(geometry)
+* https://en.wikipedia.org/wiki/Commandino%27s\_theorem
 -/
 
 @[expose] public section

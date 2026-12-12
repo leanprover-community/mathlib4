@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Order
 
 import Mathlib.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Circular order hierarchy
 
@@ -17,6 +20,7 @@ This file defines circular preorders, circular partial orders and circular order
 ## Hierarchy
 
 * A ternary "betweenness" relation `btw : α → α → α → Prop` forms a `CircularOrder` if it is
+
   * reflexive: `btw a a a`
   * cyclic: `btw a b c → btw b c a`
   * antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
@@ -24,8 +28,8 @@ This file defines circular preorders, circular partial orders and circular order
 
   along with a strict betweenness relation `sbtw : α → α → α → Prop` which respects
   `sbtw a b c ↔ btw a b c ∧ ¬ btw c b a`, analogously to how `<` and `≤` are related, and is
-  * transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
 
+  * transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
 * A `CircularPartialOrder` drops totality.
 * A `CircularPreorder` further drops antisymmetry.
 
@@ -84,8 +88,8 @@ and the circular order of months. Is `α →c β` a good notation?
 
 ## References
 
-* https://en.wikipedia.org/wiki/Cyclic_order
-* https://en.wikipedia.org/wiki/Partial_cyclic_order
+* https://en.wikipedia.org/wiki/Cyclic\_order
+* https://en.wikipedia.org/wiki/Partial\_cyclic\_order
 
 ## Tags
 
@@ -122,15 +126,19 @@ class CircularPreorder (α : Type*) extends Btw α, SBtw α where
   This is motivated by imagining three points on a circle. -/
   btw_cyclic_left {a b c : α} : btw a b c → btw b c a
   sbtw := fun a b c => btw a b c ∧ ¬btw c b a
-  /-- Strict betweenness is given by betweenness in one direction and non-betweenness in the other.
+  /--
+  Strict betweenness is given by betweenness in one direction and non-betweenness in the other.
 
   I.e., if `b` is between `a` and `c` but not between `c` and `a`, then we say `b` is strictly
-  between `a` and `c`. -/
+between `a` and `c`.
+  -/
   sbtw_iff_btw_not_btw {a b c : α} : sbtw a b c ↔ btw a b c ∧ ¬btw c b a := by intros; rfl
-  /-- For any fixed `c`, `fun a b ↦ sbtw a b c` is a transitive relation.
+  /--
+  For any fixed `c`, `fun a b ↦ sbtw a b c` is a transitive relation.
 
   I.e., given `a` `b` `d` `c` in that "order", if we have `b` strictly between `a` and `c`, and `d`
-  strictly between `b` and `c`, then `d` is strictly between `a` and `c`. -/
+strictly between `b` and `c`, then `d` is strictly between `a` and `c`.
+  -/
   sbtw_trans_left {a b c d : α} : sbtw a b c → sbtw b d c → sbtw a d c
 
 export CircularPreorder (btw_refl btw_cyclic_left sbtw_trans_left)
@@ -154,7 +162,7 @@ class CircularOrder (α : Type*) extends CircularPartialOrder α where
 
 export CircularOrder (btw_total)
 
-/-! ### Circular preorders -/
+/-! # Circular preorders -/
 
 section CircularPreorder
 
@@ -241,7 +249,7 @@ theorem sbtw_irrefl (a : α) : ¬sbtw a a a :=
 
 end CircularPreorder
 
-/-! ### Circular partial orders -/
+/-! # Circular partial orders -/
 
 section CircularPartialOrder
 
@@ -254,7 +262,7 @@ theorem Btw.btw.antisymm {a b c : α} (h : btw a b c) : btw c b a → a = b ∨ 
 
 end CircularPartialOrder
 
-/-! ### Circular orders -/
+/-! # Circular orders -/
 
 section CircularOrder
 
@@ -287,7 +295,7 @@ theorem btw_iff_not_sbtw {a b c : α} : btw a b c ↔ ¬sbtw c b a :=
 
 end CircularOrder
 
-/-! ### Circular intervals -/
+/-! # Circular intervals -/
 
 namespace Set
 
@@ -335,15 +343,19 @@ end CircularOrder
 
 end Set
 
-/-! ### Circularizing instances -/
+/-! # Circularizing instances -/
 
-/-- The betweenness relation obtained from "looping around" `≤`.
-See note [reducible non-instances]. -/
+/--
+The betweenness relation obtained from "looping around" `≤`.
+See note \[reducible non-instances\].
+-/
 abbrev LE.toBtw (α : Type*) [LE α] : Btw α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
 
-/-- The strict betweenness relation obtained from "looping around" `<`.
-See note [reducible non-instances]. -/
+/--
+The strict betweenness relation obtained from "looping around" `<`.
+See note \[reducible non-instances\].
+-/
 abbrev LT.toSBtw (α : Type*) [LT α] : SBtw α where
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
 
@@ -362,8 +374,10 @@ lemma sbtw_iff [LT α] : sbtw a b c ↔ a < b ∧ b < c ∨ b < c ∧ c < a ∨ 
 
 end
 
-/-- The circular preorder obtained from "looping around" a preorder.
-See note [reducible non-instances]. -/
+/--
+The circular preorder obtained from "looping around" a preorder.
+See note \[reducible non-instances\].
+-/
 abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
@@ -379,8 +393,10 @@ abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder
     simp_rw [lt_iff_le_not_ge]
     grind
 
-/-- The circular partial order obtained from "looping around" a partial order.
-See note [reducible non-instances]. -/
+/--
+The circular partial order obtained from "looping around" a partial order.
+See note \[reducible non-instances\].
+-/
 abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : CircularPartialOrder α :=
   { Preorder.toCircularPreorder α with
     btw_antisymm := fun {a b c} => by
@@ -395,8 +411,10 @@ abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : Circ
       · exact Or.inl (hab.antisymm hba)
       · exact Or.inr (Or.inr <| hca.antisymm hac) }
 
-/-- The circular order obtained from "looping around" a linear order.
-See note [reducible non-instances]. -/
+/--
+The circular order obtained from "looping around" a linear order.
+See note \[reducible non-instances\].
+-/
 abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder α :=
   { PartialOrder.toCircularPartialOrder α with
     btw_total := fun a b c => by
@@ -411,7 +429,7 @@ abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder
       · exact Or.inr (Or.inl ⟨hcb, hba⟩)
       · exact Or.inr (Or.inr <| Or.inl ⟨hba, hac⟩) }
 
-/-! ### Dual constructions -/
+/-! # Dual constructions -/
 
 namespace OrderDual
 

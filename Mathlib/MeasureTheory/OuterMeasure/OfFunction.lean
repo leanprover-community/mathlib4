@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.OuterMeasure.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Outer measures from functions
 
@@ -27,8 +30,9 @@ for all sets `t` we have `m t = m (t ∩ s) + m (t \ s)`. This forms a measurabl
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Outer_measure>
-* <https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_criterion>
+* [https://en.wikipedia.org/wiki/Outer\_measure](https://en.wikipedia.org/wiki/Outer_measure)
+* [
+  https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s\_criterion](https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_criterion)
 
 ## Tags
 

@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Data.Seq.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Definitions/Theorems for Continued Fractions
 
 ## Summary
 
 We define generalised, simple, and regular continued fractions and functions to evaluate their
-convergents. We follow the naming conventions from Wikipedia and [wall2018analytic], Chapter 1.
+convergents. We follow the naming conventions from Wikipedia and \[wall2018analytic\], Chapter 1.
 
 ## Main definitions
 
@@ -32,8 +35,9 @@ convergents. We follow the naming conventions from Wikipedia and [wall2018analyt
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Generalized_continued_fraction>
-- [Wall, H.S., _Analytic Theory of Continued Fractions_][wall2018analytic]
+* [
+  https://en.wikipedia.org/wiki/Generalized\_continued\_fraction](https://en.wikipedia.org/wiki/Generalized_continued_fraction)
+* ‍\[Wall, H.S., _Analytic Theory of Continued Fractions_\]\[wall2018analytic\]
 
 ## Tags
 
@@ -45,7 +49,7 @@ numerics, number theory, approximations, fractions
 -- Fix a carrier `α`.
 variable (α : Type*)
 
-/-!### Definitions -/
+/-! # Definitions -/
 
 /-- We collect a partial numerator `aᵢ` and partial denominator `bᵢ` in a pair `⟨aᵢ, bᵢ⟩`. -/
 structure GenContFract.Pair where
@@ -91,14 +95,9 @@ end coe
 
 end GenContFract.Pair
 
-/-- A _generalised continued fraction_ (gcf) is a potentially infinite expression of the form
-$$
-  h + \dfrac{a_0}
-            {b_0 + \dfrac{a_1}
-                         {b_1 + \dfrac{a_2}
-                                      {b_2 + \dfrac{a_3}
-                                                   {b_3 + \dots}}}}
-$$
+/--
+A _generalised continued fraction_ (gcf) is a potentially infinite expression of the form
+$$`  h + \dfrac{a_0} {b_0 + \dfrac{a_1} {b_1 + \dfrac{a_2} {b_2 + \dfrac{a_3} {b_3 + \dots}}}}  `
 where `h` is called the _head term_ or _integer part_, the `aᵢ` are called the
 _partial numerators_ and the `bᵢ` the _partial denominators_ of the gcf.
 We store the sequence of partial numerators and denominators in a sequence of `GenContFract.Pair`s
@@ -166,30 +165,20 @@ end coe
 
 end GenContFract
 
-/-- A generalized continued fraction is a _simple continued fraction_ if all partial numerators are
+/--
+A generalized continued fraction is a _simple continued fraction_ if all partial numerators are
 equal to one.
-$$
-  h + \dfrac{1}
-            {b_0 + \dfrac{1}
-                         {b_1 + \dfrac{1}
-                                      {b_2 + \dfrac{1}
-                                                   {b_3 + \dots}}}}
-$$
+$$`  h + \dfrac{1} {b_0 + \dfrac{1} {b_1 + \dfrac{1} {b_2 + \dfrac{1} {b_3 + \dots}}}}  `
 -/
 def GenContFract.IsSimpContFract (g : GenContFract α)
     [One α] : Prop :=
   ∀ (n : ℕ) (aₙ : α), g.partNums.get? n = some aₙ → aₙ = 1
 
 variable (α) in
-/-- A _simple continued fraction_ (scf) is a generalized continued fraction (gcf) whose partial
+/--
+A _simple continued fraction_ (scf) is a generalized continued fraction (gcf) whose partial
 numerators are equal to one.
-$$
-  h + \dfrac{1}
-            {b_0 + \dfrac{1}
-                         {b_1 + \dfrac{1}
-                                      {b_2 + \dfrac{1}
-                                                   {b_3 + \dots}}}}
-$$
+$$`  h + \dfrac{1} {b_0 + \dfrac{1} {b_1 + \dfrac{1} {b_2 + \dfrac{1} {b_3 + \dots}}}}  `
 For convenience, one often writes `[h; b₀, b₁, b₂,...]`.
 It is encoded as the subtype of gcfs that satisfy `GenContFract.IsSimpContFract`.
 -/
@@ -256,7 +245,7 @@ end ContFract
 namespace GenContFract
 
 /-!
-### Computation of Convergents
+# Computation of Convergents
 
 We now define how to compute the convergents of a gcf. There are two standard ways to do this:
 directly evaluating the (infinite) fraction described by the gcf or using a recurrence relation.

@@ -10,12 +10,16 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
-/-! # Total Monoid Algebras
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
 finiteness condition on the support of the elements. In the literature,
 this construction is called the "large algebra of a monoid" or "total algebra"
-(see https://en.wikipedia.org/wiki/Total_algebra). When the underlying monoid is
+(see https://en.wikipedia.org/wiki/Total\_algebra). When the underlying monoid is
 finitely supported functions valued in `ℕ`, this construction corresponds to
 the multivariate formal power series in the large sense, where arbitrary infinite sums of
 monomials are permitted.
@@ -351,7 +355,8 @@ end One
 
 section Mul
 
-/-! ## The multiplication in a total monoid algebra.
+/-!
+# The multiplication in a total monoid algebra.
 
 Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
 elements with infinite support. Consequently, to ensure that the convolution product is
@@ -785,7 +790,7 @@ end CommRing
 
 end TotalMonoidAlgebra
 
-/-! ## Total additive monoid algebras -/
+/-! # Total additive monoid algebras -/
 
 namespace TotalAddMonoidAlgebra
 variable [Semiring R]
@@ -831,7 +836,8 @@ lemma of'_commute [DecidableEq M] [AddZeroClass M] [HasAntidiagonal M] {a : M}
     (h : ∀ a', AddCommute a a') (f : TotalAddMonoidAlgebra R M) : Commute (of' R M a) f :=
   single_commute h .one_left f
 
-/-- `TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
+/--
+`TotalAddMonoidAlgebra.single` as a `MonoidHom` from the product type into the total additive
 monoid algebra.
 
 The factors are ordered as the coefficient followed by the index, while

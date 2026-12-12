@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Isometry
 import Mathlib.Algebra.Group.IsApply
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dilations
 
@@ -46,8 +49,8 @@ needed.
 
 ## References
 
-- https://en.wikipedia.org/wiki/Dilation_(metric_space)
-- [Marcel Berger, _Geometry_][berger1987]
+* https://en.wikipedia.org/wiki/Dilation\_(metric\_space)
+* ‍\[Marcel Berger, _Geometry_\]\[berger1987\]
 -/
 
 @[expose] public section
