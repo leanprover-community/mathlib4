@@ -73,7 +73,7 @@ theorem chartAt_hom (y₀ y : LE₁E₂) :
     hom_trivializationAt_apply]
 @[deprecated (since := "2026-10-16")] alias hom_chart := chartAt_hom
 
-theorem contMDiffWithinAt_hom_bundle (f : M → LE₁E₂) {s : Set M} {x₀ : M} :
+theorem contMDiffWithinAt_hom_bundle_iff (f : M → LE₁E₂) {s : Set M} {x₀ : M} :
     CMDiffAt[s] n f x₀ ↔
       CMDiffAt[s] n (fun x ↦ (f x).proj) x₀ ∧
         CMDiffAt[s] n
@@ -81,12 +81,17 @@ theorem contMDiffWithinAt_hom_bundle (f : M → LE₁E₂) {s : Set M} {x₀ : M
             inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   contMDiffWithinAt_totalSpace_iff
 
-theorem contMDiffAt_hom_bundle (f : M → LE₁E₂) {x₀ : M} :
+@[deprecated (since := "2026-11-03")]
+alias contMDiffWithinAt_hom_bundle := contMDiffWithinAt_hom_bundle_iff
+
+theorem contMDiffAt_hom_bundle_iff (f : M → LE₁E₂) {x₀ : M} :
     CMDiffAt n f x₀ ↔
       CMDiffAt n (fun x ↦ (f x).proj) x₀ ∧ CMDiffAt n
         (fun x ↦
           inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   contMDiffAt_totalSpace_iff
+
+@[deprecated (since := "2026-11-03")] alias contMDiffAt_hom_bundle := contMDiffAt_hom_bundle_iff
 
 end
 
@@ -103,7 +108,7 @@ theorem mdifferentiableOn_continuousLinearMapCoordChange
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-theorem mdifferentiableWithinAt_hom_bundle (f : M → LE₁E₂) {s : Set M} {x₀ : M} :
+theorem mdifferentiableWithinAt_hom_bundle_iff (f : M → LE₁E₂) {s : Set M} {x₀ : M} :
     MDiffAt[s] f x₀ ↔
       MDiffAt[s] (fun x ↦ (f x).proj) x₀ ∧
         MDiffAt[s]
@@ -111,12 +116,18 @@ theorem mdifferentiableWithinAt_hom_bundle (f : M → LE₁E₂) {s : Set M} {x�
             inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   mdifferentiableWithinAt_totalSpace_iff IB ..
 
-theorem mdifferentiableAt_hom_bundle (f : M → LE₁E₂) {x₀ : M} :
+@[deprecated (since := "2026-11-03")]
+alias mdifferentiableWithinAt_hom_bundle := mdifferentiableWithinAt_hom_bundle_iff
+
+theorem mdifferentiableAt_hom_bundle_iff (f : M → LE₁E₂) {x₀ : M} :
     MDiffAt f x₀ ↔
       MDiffAt (fun x ↦ (f x).proj) x₀ ∧
         MDiffAt (fun x ↦
           inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   mdifferentiableAt_totalSpace_iff ..
+
+@[deprecated (since := "2026-11-03")]
+alias mdifferentiableAt_hom_bundle := mdifferentiableAt_hom_bundle_iff
 
 end
 
@@ -312,7 +323,7 @@ lemma ContMDiffWithinAt.clm_bundle_apply
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x →L[𝕜] E₂ x)) (b m) (ϕ m)) x)
     (hv : CMDiffAt[s] n (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x) :
     CMDiffAt[s] n (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (v m))) x := by
-  simp only [contMDiffWithinAt_hom_bundle] at hϕ
+  simp only [contMDiffWithinAt_hom_bundle_iff] at hϕ
   exact hϕ.2.clm_apply_of_inCoordinates hv hϕ.1
 
 /--
@@ -372,7 +383,7 @@ lemma MDifferentiableWithinAt.clm_bundle_apply
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x →L[𝕜] E₂ x)) (b m) (ϕ m)) x)
     (hv : MDiffAt[s] (fun m ↦ TotalSpace.mk' F₁ (b m) (v m)) x) :
     MDiffAt[s] (fun m ↦ TotalSpace.mk' F₂ (b m) (ϕ m (v m))) x := by
-  simp only [mdifferentiableWithinAt_hom_bundle] at hϕ
+  simp only [mdifferentiableWithinAt_hom_bundle_iff] at hϕ
   exact hϕ.2.clm_apply_of_inCoordinates hv hϕ.1
 
 /--
