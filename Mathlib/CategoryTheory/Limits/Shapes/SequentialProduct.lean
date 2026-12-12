@@ -46,6 +46,7 @@ variable [Category* C] (f : ∀ n, M n ⟶ N n) [HasCountableProducts C]
 
 variable (M N) in
 /-- The product of the `m` first objects of `M` and the rest of the rest of `N` -/
+@[implicit_reducible]
 noncomputable def functorObj : ℕ → C :=
   fun n ↦ ∏ᶜ (fun m ↦ if _ : m < n then M m else N m)
 
@@ -67,7 +68,6 @@ noncomputable def functorMap : ∀ n,
     if h' : m < n + 1 then eqToHom ?_ ≫ f m ≫ eqToHom ?_ else eqToHom ?_
   all_goals lia
 
-set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_succ (n : ℕ) :
     (Functor.ofOpSequence (functorMap f)).map (homOfLE (by lia : n ≤ n + 1)).op ≫ Pi.π _ n ≫
       eqToHom (functorObj_eq_neg (by lia : ¬(n < n))) =
@@ -75,7 +75,6 @@ lemma functorMap_commSq_succ (n : ℕ) :
           eqToHom (functorObj_eq_pos (by lia)) ≫ f n := by
   simp [functorMap]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma functorMap_commSq_aux {n m k : ℕ} (h : n ≤ m) (hh : ¬(k < m)) :
     (Functor.ofOpSequence (functorMap f)).map (homOfLE h).op ≫ Pi.π _ k ≫
       eqToHom (functorObj_eq_neg (by lia : ¬(k < n))) =
@@ -115,7 +114,6 @@ lemma functorMap_commSq {n m : ℕ} (h : ¬(m < n)) :
       congr 1
       exact functorMap_commSq_aux f (by lia) (by lia)
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
 
@@ -125,6 +123,7 @@ The cone over the tower
 
 with cone point `∏ M`. This is a limit cone, see `CategoryTheory.Limits.SequentialProduct.isLimit`.
 -/
+@[implicit_reducible]
 noncomputable def cone : Cone (Functor.ofOpSequence (functorMap f)) where
   pt := ∏ᶜ M
   π := by
@@ -144,20 +143,17 @@ lemma cone_π_app (n : ℕ) : (cone f).π.app ⟨n⟩ =
     Limits.Pi.map fun m ↦ if h : m < n then eqToHom (functorObj_eq_pos h).symm else
     f m ≫ eqToHom (functorObj_eq_neg h).symm := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma cone_π_app_comp_Pi_π_pos (m n : ℕ) (h : n < m) : (cone f).π.app ⟨m⟩ ≫
     Pi.π (fun i ↦ if _ : i < m then M i else N i) n =
     Pi.π _ n ≫ eqToHom (functorObj_eq_pos h).symm := by
   simp [cone_π_app, dite_eq_left h]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma cone_π_app_comp_Pi_π_neg (m n : ℕ) (h : ¬(n < m)) : (cone f).π.app ⟨m⟩ ≫ Pi.π _ n =
     Pi.π _ n ≫ f n ≫ eqToHom (functorObj_eq_neg h).symm := by
   simp [cone_π_app, dite_eq_right h]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 The cone over the tower
 
@@ -219,7 +215,6 @@ variable [HasZeroMorphisms C] [HasFiniteBiproducts C] [∀ n, Epi (f n)]
 
 attribute [local instance] hasBinaryBiproducts_of_finite_biproducts
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma functorMap_epi (n : ℕ) : Epi (functorMap f n) := by
   rw [functorMap, Pi.map_eq_prod_map (P := fun m : ℕ ↦ m < n + 1)]
   apply +allowSynthFailures epi_comp

@@ -160,6 +160,7 @@ namespace BinaryBicone
 variable {P P' Q Q' : C}
 
 /-- Extract the cone from a binary bicone. -/
+@[implicit_reducible]
 def toCone (c : BinaryBicone P Q) : Cone (pair P Q) :=
   BinaryFan.mk c.fst c.snd
 
@@ -179,6 +180,7 @@ theorem binary_fan_fst_toCone (c : BinaryBicone P Q) : BinaryFan.fst c.toCone = 
 theorem binary_fan_snd_toCone (c : BinaryBicone P Q) : BinaryFan.snd c.toCone = c.snd := rfl
 
 /-- Extract the cocone from a binary bicone. -/
+@[implicit_reducible]
 def toCocone (c : BinaryBicone P Q) : Cocone (pair P Q) := BinaryCofan.mk c.inl c.inr
 
 @[simp]
@@ -199,11 +201,13 @@ theorem binary_cofan_inr_toCocone (c : BinaryBicone P Q) : BinaryCofan.inr c.toC
   rfl
 
 /-- The retract of a binary bicone `c` given by `c.inl` and `c.fst`. -/
+@[simps]
 def retract_left (c : BinaryBicone P Q) : Retract P c.pt where
   i := c.inl
   r := c.fst
 
 /-- The retract of a binary bicone `c` given by `c.inr` and `c.snd`. -/
+@[simps]
 def retract_right (c : BinaryBicone P Q) : Retract Q c.pt where
   i := c.inr
   r := c.snd
@@ -216,16 +220,14 @@ instance (c : BinaryBicone P Q) : IsSplitEpi c.fst := c.retract_left.instIsSplit
 
 instance (c : BinaryBicone P Q) : IsSplitEpi c.snd := c.retract_right.instIsSplitEpiR
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Convert a `BinaryBicone` into a `Bicone` over a pair. -/
-@[simps]
+@[simps, implicit_reducible]
 def toBiconeFunctor {X Y : C} : BinaryBicone X Y ⥤ Bicone (pairFunction X Y) where
   obj b :=
     { pt := b.pt
       π := fun j => WalkingPair.casesOn j b.fst b.snd
       ι := fun j => WalkingPair.casesOn j b.inl b.inr
-      ι_π := fun j j' => by
-        rcases j with ⟨⟩ <;> rcases j' with ⟨⟩ <;> simp }
+      ι_π j j' := by induction j <;> induction j' <;> simp }
   map f := {
     hom := f.hom
     wπ := fun i => WalkingPair.casesOn i f.wfst f.wsnd
@@ -235,13 +237,11 @@ def toBiconeFunctor {X Y : C} : BinaryBicone X Y ⥤ Bicone (pairFunction X Y) w
 abbrev toBicone {X Y : C} (b : BinaryBicone X Y) : Bicone (pairFunction X Y) :=
   toBiconeFunctor.obj b
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A binary bicone is a limit cone if and only if the corresponding bicone is a limit cone. -/
 def toBiconeIsLimit {X Y : C} (b : BinaryBicone X Y) :
     IsLimit b.toBicone.toCone ≃ IsLimit b.toCone :=
   IsLimit.equivIsoLimit <| Cone.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A binary bicone is a colimit cocone if and only if the corresponding bicone is a colimit
 cocone. -/
 def toBiconeIsColimit {X Y : C} (b : BinaryBicone X Y) :
@@ -249,7 +249,7 @@ def toBiconeIsColimit {X Y : C} (b : BinaryBicone X Y) :
   IsColimit.equivIsoColimit <| Cocone.ext (Iso.refl _) fun ⟨as⟩ => by cases as <;> simp
 
 /-- Transport a binary bicone via isomorphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofIso (b : BinaryBicone P Q) (eP : P ≅ P') (eQ : Q ≅ Q') :
     BinaryBicone P' Q' where
   pt := b.pt
@@ -260,7 +260,7 @@ def ofIso (b : BinaryBicone P Q) (eP : P ≅ P') (eQ : Q ≅ Q') :
 
 attribute [local simp←] op_comp in
 /-- The opposite of a binary bicone. -/
-@[simps]
+@[simps, implicit_reducible]
 protected def op (b : BinaryBicone P Q) :
     BinaryBicone (op P) (op Q) where
   pt := Opposite.op b.pt
@@ -273,9 +273,8 @@ end BinaryBicone
 
 namespace Bicone
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Convert a `Bicone` over a function on `WalkingPair` to a BinaryBicone. -/
-@[simps]
+@[simps, implicit_reducible]
 def toBinaryBiconeFunctor {X Y : C} : Bicone (pairFunction X Y) ⥤ BinaryBicone X Y where
   obj b :=
     { pt := b.pt
@@ -294,16 +293,12 @@ def toBinaryBiconeFunctor {X Y : C} : Bicone (pairFunction X Y) ⥤ BinaryBicone
 abbrev toBinaryBicone {X Y : C} (b : Bicone (pairFunction X Y)) : BinaryBicone X Y :=
   toBinaryBiconeFunctor.obj b
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A bicone over a pair is a limit cone if and only if the corresponding binary bicone is a limit
 cone. -/
 def toBinaryBiconeIsLimit {X Y : C} (b : Bicone (pairFunction X Y)) :
     IsLimit b.toBinaryBicone.toCone ≃ IsLimit b.toCone :=
   IsLimit.equivIsoLimit <| Cone.ext (Iso.refl _) fun j => by rcases j with ⟨⟨⟩⟩ <;> simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A bicone over a pair is a colimit cocone if and only if the corresponding binary bicone is a
 colimit cocone. -/
 def toBinaryBiconeIsColimit {X Y : C} (b : Bicone (pairFunction X Y)) :
@@ -320,8 +315,6 @@ structure BinaryBicone.IsBilimit {P Q : C} (b : BinaryBicone P Q) where
 attribute [inherit_doc BinaryBicone.IsBilimit] BinaryBicone.IsBilimit.isLimit
   BinaryBicone.IsBilimit.isColimit
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- If a binary bicone for `P` and `Q` is bilimit, then the binary bicone for `P'` and `Q'`
 obtained using isomorphisms `P ≅ P'` and `Q ≅ Q'` is also bilimit. -/
 def BinaryBicone.IsBilimit.ofIso {P Q P' Q' : C} {b : BinaryBicone P Q} (hb : b.IsBilimit)
@@ -370,7 +363,7 @@ attribute [inherit_doc BinaryBiproductData] BinaryBiproductData.bicone
   BinaryBiproductData.isBilimit
 
 /-- Transport a binary bicone data via isomorphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def BinaryBiproductData.ofIso {P Q P' Q' : C} (d : BinaryBiproductData P Q)
     (eP : P ≅ P') (eQ : Q ≅ Q') :
     BinaryBiproductData P' Q' where
@@ -378,7 +371,7 @@ def BinaryBiproductData.ofIso {P Q P' Q' : C} (d : BinaryBiproductData P Q)
   isBilimit := d.isBilimit.ofIso _ _
 
 /-- The opposite of a binary biproduct data. -/
-@[simps]
+@[simps, implicit_reducible]
 protected def BinaryBiproductData.op {P Q : C} (d : BinaryBiproductData P Q) :
     BinaryBiproductData (op P) (op Q) where
   bicone := d.bicone.op
@@ -610,7 +603,6 @@ theorem biprod.hom_ext' {X Y Z : C} [HasBinaryBiproduct X Y] (f g : X ⊞ Y ⟶ 
 def biprod.isoProd (X Y : C) [HasBinaryBiproduct X Y] : X ⊞ Y ≅ X ⨯ Y :=
   IsLimit.conePointUniqueUpToIso (BinaryBiproduct.isLimit X Y) (limit.isLimit _)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem biprod.isoProd_hom {X Y : C} [HasBinaryBiproduct X Y] :
     (biprod.isoProd X Y).hom = prod.lift biprod.fst biprod.snd := by
@@ -625,7 +617,6 @@ theorem biprod.isoProd_inv {X Y : C} [HasBinaryBiproduct X Y] :
 def biprod.isoCoprod (X Y : C) [HasBinaryBiproduct X Y] : X ⊞ Y ≅ X ⨿ Y :=
   IsColimit.coconePointUniqueUpToIso (BinaryBiproduct.isColimit X Y) (colimit.isColimit _)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem biprod.isoCoprod_inv {X Y : C} [HasBinaryBiproduct X Y] :
     (biprod.isoCoprod X Y).inv = coprod.desc biprod.inl biprod.inr := by
@@ -636,7 +627,6 @@ theorem biprod_isoCoprod_hom {X Y : C} [HasBinaryBiproduct X Y] :
     (biprod.isoCoprod X Y).hom = biprod.desc coprod.inl coprod.inr := by
   ext <;> simp [← Iso.eq_comp_inv]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem biprod.map_eq_map' {W X Y Z : C} [HasBinaryBiproduct W X] [HasBinaryBiproduct Y Z]
     (f : W ⟶ Y) (g : X ⟶ Z) : biprod.map f g = biprod.map' f g := by
   ext
@@ -709,7 +699,6 @@ theorem biprod.conePointUniqueUpToIso_hom (X Y : C) [HasBinaryBiproduct X Y] {b 
     (hb.isLimit.conePointUniqueUpToIso (BinaryBiproduct.isLimit _ _)).hom =
       biprod.lift b.fst b.snd := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary lemma for `biprod.uniqueUpToIso`. -/
 theorem biprod.conePointUniqueUpToIso_inv (X Y : C) [HasBinaryBiproduct X Y] {b : BinaryBicone X Y}
     (hb : b.IsBilimit) :
@@ -721,7 +710,6 @@ theorem biprod.conePointUniqueUpToIso_inv (X Y : C) [HasBinaryBiproduct X Y] {b 
     rcases j with ⟨⟨⟩⟩
   all_goals simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Binary biproducts are unique up to isomorphism. This already follows because bilimits are
 limits, but in the case of biproducts we can give an isomorphism with particularly nice
 definitional properties, namely that `biprod.lift b.fst b.snd` and `biprod.desc b.inl b.inr`
@@ -784,6 +772,7 @@ variable {X Y : C} (c : BinaryBicone X Y)
 
 /-- A kernel fork for the kernel of `BinaryBicone.fst`. It consists of the morphism
 `BinaryBicone.inr`. -/
+@[implicit_reducible]
 def BinaryBicone.fstKernelFork : KernelFork c.fst :=
   KernelFork.ofι c.inr c.inr_fst
 
@@ -792,6 +781,7 @@ theorem BinaryBicone.fstKernelFork_ι : (BinaryBicone.fstKernelFork c).ι = c.in
 
 /-- A kernel fork for the kernel of `BinaryBicone.snd`. It consists of the morphism
 `BinaryBicone.inl`. -/
+@[implicit_reducible]
 def BinaryBicone.sndKernelFork : KernelFork c.snd :=
   KernelFork.ofι c.inl c.inl_snd
 
@@ -800,6 +790,7 @@ theorem BinaryBicone.sndKernelFork_ι : (BinaryBicone.sndKernelFork c).ι = c.in
 
 /-- A cokernel cofork for the cokernel of `BinaryBicone.inl`. It consists of the morphism
 `BinaryBicone.snd`. -/
+@[implicit_reducible]
 def BinaryBicone.inlCokernelCofork : CokernelCofork c.inl :=
   CokernelCofork.ofπ c.snd c.inl_snd
 
@@ -808,6 +799,7 @@ theorem BinaryBicone.inlCokernelCofork_π : (BinaryBicone.inlCokernelCofork c).�
 
 /-- A cokernel cofork for the cokernel of `BinaryBicone.inr`. It consists of the morphism
 `BinaryBicone.fst`. -/
+@[implicit_reducible]
 def BinaryBicone.inrCokernelCofork : CokernelCofork c.inr :=
   CokernelCofork.ofπ c.fst c.inr_fst
 
@@ -816,26 +808,22 @@ theorem BinaryBicone.inrCokernelCofork_π : (BinaryBicone.inrCokernelCofork c).�
 
 variable {c}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The fork defined in `BinaryBicone.fstKernelFork` is indeed a kernel. -/
 def BinaryBicone.isLimitFstKernelFork (i : IsLimit c.toCone) : IsLimit c.fstKernelFork :=
   Fork.IsLimit.mk' _ fun s =>
     ⟨s.ι ≫ c.snd, by apply BinaryFan.IsLimit.hom_ext i <;> simp, fun hm => by simp [← hm]⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The fork defined in `BinaryBicone.sndKernelFork` is indeed a kernel. -/
 def BinaryBicone.isLimitSndKernelFork (i : IsLimit c.toCone) : IsLimit c.sndKernelFork :=
   Fork.IsLimit.mk' _ fun s =>
     ⟨s.ι ≫ c.fst, by apply BinaryFan.IsLimit.hom_ext i <;> simp, fun hm => by simp [← hm]⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The cofork defined in `BinaryBicone.inlCokernelCofork` is indeed a cokernel. -/
 def BinaryBicone.isColimitInlCokernelCofork (i : IsColimit c.toCocone) :
     IsColimit c.inlCokernelCofork :=
   Cofork.IsColimit.mk' _ fun s =>
     ⟨c.inr ≫ s.π, by apply BinaryCofan.IsColimit.hom_ext i <;> simp, fun hm => by simp [← hm]⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The cofork defined in `BinaryBicone.inrCokernelCofork` is indeed a cokernel. -/
 def BinaryBicone.isColimitInrCokernelCofork (i : IsColimit c.toCocone) :
     IsColimit c.inrCokernelCofork :=
@@ -850,6 +838,7 @@ variable (X Y : C) [HasBinaryBiproduct X Y]
 
 /-- A kernel fork for the kernel of `biprod.fst`. It consists of the
 morphism `biprod.inr`. -/
+@[implicit_reducible]
 def biprod.fstKernelFork : KernelFork (biprod.fst : X ⊞ Y ⟶ X) :=
   BinaryBicone.fstKernelFork _
 
@@ -863,6 +852,7 @@ def biprod.isKernelFstKernelFork : IsLimit (biprod.fstKernelFork X Y) :=
 
 /-- A kernel fork for the kernel of `biprod.snd`. It consists of the
 morphism `biprod.inl`. -/
+@[implicit_reducible]
 def biprod.sndKernelFork : KernelFork (biprod.snd : X ⊞ Y ⟶ Y) :=
   BinaryBicone.sndKernelFork _
 
@@ -876,6 +866,7 @@ def biprod.isKernelSndKernelFork : IsLimit (biprod.sndKernelFork X Y) :=
 
 /-- A cokernel cofork for the cokernel of `biprod.inl`. It consists of the
 morphism `biprod.snd`. -/
+@[implicit_reducible]
 def biprod.inlCokernelCofork : CokernelCofork (biprod.inl : X ⟶ X ⊞ Y) :=
   BinaryBicone.inlCokernelCofork _
 
@@ -889,6 +880,7 @@ def biprod.isCokernelInlCokernelFork : IsColimit (biprod.inlCokernelCofork X Y) 
 
 /-- A cokernel cofork for the cokernel of `biprod.inr`. It consists of the
 morphism `biprod.fst`. -/
+@[implicit_reducible]
 def biprod.inrCokernelCofork : CokernelCofork (biprod.inr : Y ⟶ X ⊞ Y) :=
   BinaryBicone.inrCokernelCofork _
 

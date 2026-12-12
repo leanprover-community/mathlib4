@@ -35,6 +35,7 @@ variable (X) in
 The projection maps of a product to the products indexed by a subset and its complement, as a
 binary fan.
 -/
+@[implicit_reducible]
 noncomputable def Pi.binaryFanOfProp : BinaryFan (∏ᶜ (fun (i : {x : I // P x}) ↦ X i.val))
     (∏ᶜ (fun (i : {x : I // ¬ P x}) ↦ X i.val)) :=
   BinaryFan.mk (P := ∏ᶜ X) (Pi.map' Subtype.val fun _ ↦ 𝟙 _)
@@ -63,7 +64,6 @@ lemma hasBinaryProduct_of_products : HasBinaryProduct (∏ᶜ (fun (i : {x : I /
 
 attribute [local instance] hasBinaryProduct_of_products
 
-set_option backward.isDefEq.respectTransparency false in
 lemma Pi.map_eq_prod_map [∀ i, Decidable (P i)] : Pi.map f =
     ((Pi.binaryFanOfPropIsLimit X P).conePointUniqueUpToIso (prodIsProd _ _)).hom ≫
       prod.map (Pi.map (fun (i : {x : I // P x}) ↦ f i.val))
