@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2020 Kyle Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kyle Miller, Yury Kudryashov
+Authors: Kyle Miller, Yury Kudryashov, Xiaoxiao Zhouyi
 -/
 module
 
@@ -319,6 +319,39 @@ lemma exists_mem_exists_mem_inf'_card_lt [DecidableEq α] [Fintype α] {f : α �
     _ = ∑ x ∈ s.biUnion f, #{j | j ∈ s ∧ x ∈ f j} := by rw [sum_card_eq_sum_biUnion_card]
     _ ≤ ∑ x ∈ s.biUnion f, k := by gcongr; grind
 
+/-!
+### Bounding partial left inverses by image and fiber size
+-/
+
+/-- A function `g : β → α` can satisfy `g (f x) = x` on at most `#(s.image f)` elements of `s`
+(at most one element per nonempty fiber of `f` on `s`). -/
+theorem card_filter_comp_eq_id_le_card_image [DecidableEq α] (s : Finset α) (f : α → β)
+    (g : β → α) : #{x ∈ s | g (f x) = x} ≤ #(s.image f) := by
+  refine card_le_card_of_injOn f (fun x hx ↦ mem_image_of_mem f (mem_filter.mp hx).1) ?_
+  intro x₁ hx₁ x₂ hx₂ hfx
+  rw [← (mem_filter.mp hx₁).2, ← (mem_filter.mp hx₂).2, hfx]
+
+omit [DecidableEq β] in
+/-- If `f` maps `s` into `t`, then `g : β → α` can satisfy `g (f x) = x` on at most `#t`
+elements of `s`. -/
+theorem card_filter_comp_eq_id_le_of_maps_to [DecidableEq α] (hf : ∀ a ∈ s, f a ∈ t)
+    (g : β → α) : #{x ∈ s | g (f x) = x} ≤ #t := by
+  refine card_le_card_of_injOn f (fun x hx ↦ hf x (mem_filter.mp hx).1) ?_
+  intro x₁ hx₁ x₂ hx₂ hfx
+  rw [← (mem_filter.mp hx₁).2, ← (mem_filter.mp hx₂).2, hfx]
+
+/-- If every nonempty fiber of `f` on `s` has at least `n` elements, then `n` times the number of
+elements `x ∈ s` satisfying `g (f x) = x` is at most `#s`. -/
+theorem mul_card_filter_comp_eq_id_le [DecidableEq α] (g : β → α)
+    (hn : ∀ y ∈ s.image f, n ≤ #{x ∈ s | f x = y}) :
+    n * #{x ∈ s | g (f x) = x} ≤ #s := by
+  calc
+    n * #{x ∈ s | g (f x) = x} ≤ n * #(s.image f) :=
+      Nat.mul_le_mul_left n (card_filter_comp_eq_id_le_card_image s f g)
+    _ = ∑ _y ∈ s.image f, n := by simp [Nat.mul_comm]
+    _ ≤ ∑ y ∈ s.image f, #{x ∈ s | f x = y} := sum_le_sum hn
+    _ = #s := (card_eq_sum_card_fiberwise fun x hx ↦ mem_image_of_mem f hx).symm
+
 end Finset
 
 namespace Fintype
@@ -453,6 +486,26 @@ element `y : β` such that its preimage has at most `n` elements. See also
 theorem exists_card_fiber_le_of_card_le_mul [Nonempty β] (hn : card α ≤ card β * n) :
     ∃ y : β, #{x | f x = y} ≤ n :=
   exists_card_fiber_le_of_card_le_nsmul _ hn
+
+omit [Fintype β] in
+/-- A function `g : β → α` can satisfy `g (f x) = x` on at most `#(univ.image f)` elements. -/
+theorem card_filter_comp_eq_id_le_card_image [DecidableEq α] (g : β → α) :
+    #{x | g (f x) = x} ≤ #(univ.image f) :=
+  Finset.card_filter_comp_eq_id_le_card_image univ f g
+
+omit [DecidableEq β] in
+/-- A function `g : β → α` can satisfy `g (f x) = x` on at most `Fintype.card β` elements. -/
+theorem card_filter_comp_eq_id_le [DecidableEq α] (g : β → α) :
+    #{x | g (f x) = x} ≤ card β :=
+  Finset.card_filter_comp_eq_id_le_of_maps_to (fun _ _ ↦ mem_univ _) g
+
+omit [Fintype β] in
+/-- If every nonempty fiber of `f : α → β` has at least `n` elements, then `n` times the number of
+elements `x : α` satisfying `g (f x) = x` is at most `Fintype.card α`. -/
+theorem mul_card_filter_comp_eq_id_le [DecidableEq α] (g : β → α)
+    (hn : ∀ y ∈ univ.image f, n ≤ #{x | f x = y}) :
+    n * #{x | g (f x) = x} ≤ card α :=
+  Finset.mul_card_filter_comp_eq_id_le g hn
 
 end Fintype
 
