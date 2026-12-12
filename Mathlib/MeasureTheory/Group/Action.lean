@@ -175,7 +175,7 @@ variable {m : MeasurableSpace α} [SMul M α] [MeasurableConstSMul M α] (c : M)
 
 @[to_additive (attr := simp)]
 theorem measurePreserving_smul : MeasurePreserving (c • ·) μ μ :=
-  { measurable := measurable_const_smul c
+  { aemeasurable := (measurable_const_smul c).aemeasurable
     map_eq := by
       ext1 s hs
       rw [map_apply (measurable_const_smul c) hs]
@@ -195,11 +195,13 @@ theorem MeasurePreserving.smulInvariantMeasure_iterateMulAct
 
 @[to_additive]
 theorem smulInvariantMeasure_iterateMulAct
-    {f : α → α} {_ : MeasurableSpace α} {μ : Measure α} (hf : Measurable f) :
+    {f : α → α} {_ : MeasurableSpace α} {μ : Measure α} (hf : AEMeasurable f μ) :
     SMulInvariantMeasure (IterateMulAct f) α μ ↔ MeasurePreserving f μ μ :=
-  ⟨fun _ ↦
-    have := hf.measurableSMul₂_iterateMulAct
-    measurePreserving_smul (IterateMulAct.mk (f := f) 1) μ,
+  ⟨fun h ↦ by
+    refine ⟨hf, ?_⟩
+    ext _ hs
+    rw [map_apply_of_aemeasurable hf hs]
+    exact h.measure_preimage_smul (IterateMulAct.mk 1) hs,
     MeasurePreserving.smulInvariantMeasure_iterateMulAct⟩
 
 section SMulHomClass
@@ -263,7 +265,7 @@ theorem smulInvariantMeasure_tfae :
         ∀ c : G, MeasurePreserving (c • ·) μ μ] := by
   tfae_have 1 ↔ 2 := ⟨fun h => h.measure_preimage_smul, fun h => ⟨h⟩⟩
   tfae_have 1 → 6 := fun h c => (measurePreserving_smul c μ).map_eq
-  tfae_have 6 → 7 := fun H c => ⟨measurable_const_smul c, H c⟩
+  tfae_have 6 → 7 := fun H c => ⟨(measurable_const_smul c).aemeasurable, H c⟩
   tfae_have 7 → 4 := fun H c => (H c).measure_preimage_emb (measurableEmbedding_const_smul c)
   tfae_have 4 → 5
   | H, c, s => by

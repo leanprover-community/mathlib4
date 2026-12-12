@@ -62,8 +62,11 @@ theorem compMeasurePreserving_continuous (hp : p ≠ ∞) :
   induction f using Lp.simpleFunc.induction hp with
   | add hfp hgp _ ihf ihg => exact ihf.add ihg
   | @indicatorConst c s hs hνs =>
-    dsimp only [Lp.simpleFunc.coe_indicatorConst, Lp.indicatorConstLp_compMeasurePreserving]
-    refine continuous_indicatorConstLp_set hp fun f ↦ ?_
+    -- TODO: once `indicatorConstLp` takes a `NullMeasurableSet`, rewrite with
+    -- `Lp.indicatorConstLp_compMeasurePreserving` instead of passing `hs` and `hμs`.
+    refine continuous_indicatorConstLp_set (hs := fun f ↦ hs.preimage f.val.continuous.measurable)
+      (hμs := fun f ↦ (f.property.measure_preimage hs.nullMeasurableSet).trans_ne hνs.ne) hp
+      fun f ↦ ?_
     apply tendsto_measure_symmDiff_preimage_nhds_zero continuousAt_subtypeVal _ f.property
       hs.nullMeasurableSet hνs.ne
     exact .of_forall Subtype.property
