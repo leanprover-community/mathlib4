@@ -62,18 +62,16 @@ theorem acc_iff_onFun_subtype {α} {p : α → Prop} {r : α → α → Prop} {a
     convert Subtype.acc_iff (p := p) (r := r.onFun Subtype.val) (a := ⟨a, ha⟩) |>.mp (h ha)
     grind
 
+attribute [mk_iff] WellFounded
+
 /--
 A relation is well-founded iff it doesn't have any infinite descending chain.
 
 See `RelEmbedding.wellFounded_iff_isEmpty` for a version in terms of relation embeddings.
 -/
 theorem wellFounded_iff_isEmpty_descending_chain {α} {r : α → α → Prop} :
-    WellFounded r ↔ IsEmpty { f : ℕ → α // ∀ n, r (f (n + 1)) (f n) } where
-  mp := fun ⟨h⟩ ↦ ⟨fun ⟨f, hf⟩ ↦ (acc_iff_isEmpty_descending_chain.mp (h (f 0))).false ⟨f, rfl, hf⟩⟩
-  mpr h := ⟨fun _ ↦ acc_iff_isEmpty_descending_chain.mpr ⟨fun ⟨f, hf⟩ ↦ h.false ⟨f, hf.2⟩⟩⟩
-
-theorem wellFounded_def {α : Sort*} {r : α → α → Prop} : WellFounded r ↔ ∀ a, Acc r a :=
-  ⟨WellFounded.apply, WellFounded.intro⟩
+    WellFounded r ↔ IsEmpty { f : ℕ → α // ∀ n, r (f (n + 1)) (f n) } := by
+  simp [wellFounded_iff, acc_iff_isEmpty_descending_chain, isEmpty_iff]
 
 variable {α β γ : Type*}
 
@@ -102,7 +100,7 @@ instance (r : β → β → Prop) (f : α → β) [H : WellFounded r] : WellFoun
 theorem subtype_iff {p : α → Prop} :
     WellFounded (α := Subtype p) (Function.onFun r Subtype.val) ↔
       WellFounded (fun a b ↦ r a b ∧ p a ∧ p b) := by
-  simp [wellFounded_def, acc_iff_onFun_subtype]
+  simp [wellFounded_iff, acc_iff_onFun_subtype]
 
 theorem subtype_iff' {p : α → Prop} {r : Subtype p → Subtype p → Prop} :
     WellFounded r ↔ WellFounded (fun a b ↦ ∃ ha : p a, ∃ hb : p b, r ⟨a, ha⟩ ⟨b, hb⟩) := by
