@@ -20,12 +20,15 @@ This file gathers results about squarefreeness and rational numbers.
 
 ## Main results
 
-* `Rat.sq_mul_squarefree_unique`: the squarefree integer `d` in such a decomposition is unique.
+* `Rat.sq_mul_squarefree_unique`: for a nonzero rational `q`, the squarefree integer `d` such that
+  `q = r ^ 2 * d` for some rational `r` is unique.
+* `Squarefree.not_isSquare_intCast`: a squarefree integer other than `1` is not a square in `ℚ`.
 -/
 
 public section
 
-/-- The squarefree integer `d` in a decomposition `q = r ^ 2 * d` is unique. -/
+/-- For a nonzero rational `q`, the squarefree integer `d` such that `q = r ^ 2 * d` for some
+rational `r` is unique. -/
 theorem Rat.sq_mul_squarefree_unique {d₁ d₂ : ℤ} (h₁ : Squarefree d₁) (h₂ : Squarefree d₂)
     (r₁ r₂ : ℚ) (hr₁ : r₁ ≠ 0) (h : r₁ ^ 2 * d₁ = r₂ ^ 2 * d₂) :
     d₁ = d₂ := by
@@ -33,3 +36,10 @@ theorem Rat.sq_mul_squarefree_unique {d₁ d₂ : ℤ} (h₁ : Squarefree d₁) 
   refine Int.eq_of_squarefree_of_isSquare_mul h₁ h₂ ?_
   rw [← Rat.isSquare_intCast_iff, Int.cast_mul, ← h, mul_assoc, ← sq, ← mul_pow]
   exact IsSquare.sq _
+
+/-- A squarefree integer `d` other than `1` is not a square in `ℚ`. -/
+theorem Squarefree.not_isSquare_intCast {d : ℤ} (hd : Squarefree d) (hd₁ : d ≠ 1) :
+    ¬ IsSquare (d : ℚ) := by
+  rw [Rat.isSquare_intCast_iff]
+  rintro ⟨r, rfl⟩
+  obtain h | h := Int.isUnit_iff.mp (hd r dvd_rfl) <;> simp [h] at hd₁
