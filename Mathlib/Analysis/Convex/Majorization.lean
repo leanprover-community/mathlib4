@@ -26,9 +26,10 @@ This is classical (Hardy–Littlewood–Pólya / Schur) majorization: the order 
 `a` and `b` (needed to form `maxSubsetSum`), while the index `ι` need only be finite. Hence `≺` is
 permutation-invariant (`comp_perm_majorizes_iff`, `majorizes_comp_perm_iff`).
 
-The same relation on `Fin n → M` can be phrased through sorted prefix sums: compare the sums of the
-`i` largest coordinates, read off from the decreasing rearrangement. This is `MajorizesFin`, and
-`majorizes_iff_majorizesFin_comp_symm` shows the two definitions agree.
+On `Fin n → M` this is the textbook definition through sorted prefix sums: compare the sums of the
+`i` largest coordinates, read off from the decreasing rearrangement (`majorizes_iff_descPrefixSum`).
+A general `Fintype` index is reduced to that case by reindexing along an equivalence
+(`majorizes_comp_equiv_iff`).
 
 ## Main definitions
 
@@ -36,16 +37,15 @@ The same relation on `Fin n → M` can be phrased through sorted prefix sums: co
   prefix sum of its decreasing rearrangement.
 * `maxSubsetSum i a`: the maximal sum over `i`-element subsets of the coordinates of `a : ι → M`.
 * `Majorizes a b` (notation `a ≺ b`): the majorization relation on `ι → M`, via `maxSubsetSum`.
-* `MajorizesFin a b`: the majorization relation on `Fin n → M`, via `descPrefixSum`.
 
 ## Main statements
 
-* `Majorizes.refl`, `Majorizes.trans`, the `Trans` instance: `≺` is a preorder; likewise for
-  `MajorizesFin`.
+* `Majorizes.refl`, `Majorizes.trans`, the `Trans` instance: `≺` is a preorder.
 * `comp_perm_majorizes_iff`, `majorizes_comp_perm_iff`: `≺` is invariant under permuting
-  coordinates; likewise for `MajorizesFin`.
-* `majorizes_iff_majorizesFin_comp_symm`: `a ≺ b` iff `a` and `b`, transported to
-  `Fin (card ι)` along any `e : ι ≃ Fin (card ι)`, satisfy `MajorizesFin`.
+  coordinates.
+* `majorizes_comp_equiv_iff`: `≺` is invariant under reindexing along an equivalence `ι ≃ κ`.
+* `majorizes_iff_descPrefixSum`: on `Fin n → M`, `a ≺ b` iff the totals agree and every prefix sum
+  of the decreasing rearrangement of `a` is at most that of `b`.
 * `descPrefixSum_eq_of_antitone`: for an antitone tuple, `descPrefixSum` is the plain prefix sum.
 
 ## Notation
@@ -90,7 +90,7 @@ noncomputable def maxSubsetSum {ι} [Fintype ι] (i : Fin (Fintype.card ι)) (a 
     (Finset.powersetCard_nonempty.mpr (by rw [Finset.card_univ]; exact i.isLt.le))
     (fun s ↦ ∑ idx ∈ s, a idx)
 
-/-! ### The majorization relations -/
+/-! ### The majorization relation -/
 
 /-- `a1` is majorized by `a2` (notation `a1 ≺ a2`): the two tuples have equal total sum, and for
 every `i` the maximal sum over `i`-element subsets of `a1` is at most that of `a2`.
@@ -103,15 +103,6 @@ structure Majorizes {ι} [Fintype ι] (a1 a2 : ι → M) : Prop where
   sums : ∀ i : Fin (Fintype.card ι), maxSubsetSum i a1 ≤ maxSubsetSum i a2
 
 @[inherit_doc] scoped infix:50 " ≺ " => Majorizes
-
-/-- Majorization on `Fin n → M` phrased through sorted prefix sums: the two tuples have equal total
-sum, and every prefix sum of the decreasing rearrangement of `a1` is at most the corresponding
-prefix sum of `a2`. It agrees with `Majorizes` (`majorizes_iff_majorizesFin_comp_symm`). -/
-structure MajorizesFin (a1 a2 : Fin n → M) : Prop where
-  /-- The two tuples have equal total sum. -/
-  sum : ∑ x : Fin n, a1 x = ∑ x : Fin n, a2 x
-  /-- Every prefix sum of the decreasing rearrangement of `a1` is at most that of `a2`. -/
-  sums : ∀ i : Fin n, descPrefixSum i a1 ≤ descPrefixSum i a2
 
 /-! ### `Majorizes` is a permutation-invariant preorder -/
 
@@ -145,10 +136,26 @@ private lemma sup'_powersetCard_comp {ι κ} [Fintype ι] [Fintype κ]
   simp [Finset.mapEmbedding_apply, Finset.sum_map]
 
 omit [IsOrderedAddMonoid M] in
-lemma maxSubsetSum_comp_equiv {ι} [Fintype ι] (σ : ι ≃ ι) (a : ι → M)
-    (i : Fin (Fintype.card ι)) : maxSubsetSum i (a ∘ σ) = maxSubsetSum i a := by
+lemma maxSubsetSum_comp_equiv {ι κ} [Fintype ι] [Fintype κ] (e : ι ≃ κ) (a : κ → M)
+    (i : Fin (Fintype.card ι)) :
+    maxSubsetSum i (a ∘ e) = maxSubsetSum (i.cast (Fintype.card_congr e)) a := by
   unfold maxSubsetSum
-  exact (sup'_powersetCard_comp a σ.symm _ _ _).symm
+  rw [sup'_powersetCard_comp (a ∘ e) e _ _ (Finset.powersetCard_nonempty.mpr
+    (by rw [Finset.card_univ, ← Fintype.card_congr e]; exact i.isLt.le))]
+  simp
+
+omit [IsOrderedAddMonoid M] in
+/-- Majorization is invariant under reindexing along an equivalence. -/
+lemma majorizes_comp_equiv_iff {ι κ} [Fintype ι] [Fintype κ] (e : ι ≃ κ) {a b : κ → M} :
+    Majorizes (a ∘ e) (b ∘ e) ↔ Majorizes a b := by
+  have hc := Fintype.card_congr e
+  constructor
+  · rintro ⟨hsum, hsums⟩
+    refine ⟨by simpa [Equiv.sum_comp] using hsum, fun j ↦ ?_⟩
+    simpa [maxSubsetSum_comp_equiv] using hsums (j.cast hc.symm)
+  · rintro ⟨hsum, hsums⟩
+    exact ⟨by simpa [Equiv.sum_comp] using hsum,
+      fun i ↦ by simpa [maxSubsetSum_comp_equiv] using hsums (i.cast hc)⟩
 
 omit [IsOrderedAddMonoid M] in
 lemma comp_perm_majorizes_iff {ι} [Fintype ι] {a b : ι → M} {σ : Equiv.Perm ι} :
@@ -163,46 +170,6 @@ lemma majorizes_comp_perm_iff {ι} [Fintype ι] {a b : ι → M} {σ : Equiv.Per
   constructor <;> rintro ⟨hsum, hsums⟩ <;>
     exact ⟨by simpa [Equiv.sum_comp] using hsum,
            fun i ↦ by simpa [maxSubsetSum_comp_equiv] using hsums i⟩
-
-/-! ### `MajorizesFin` is a permutation-invariant preorder -/
-
-omit [IsOrderedAddMonoid M] in
-lemma MajorizesFin.refl (a : Fin n → M) : MajorizesFin a a :=
-  ⟨rfl, fun _ ↦ le_rfl⟩
-
-omit [IsOrderedAddMonoid M] in
-lemma MajorizesFin.trans {a b c : Fin n → M}
-    (h1 : MajorizesFin a b) (h2 : MajorizesFin b c) : MajorizesFin a c :=
-  ⟨h1.sum.trans h2.sum, fun i ↦ (h1.sums i).trans (h2.sums i)⟩
-
-instance :
-    Trans (MajorizesFin (n := n) (M := M)) (MajorizesFin (n := n) (M := M))
-      (MajorizesFin (n := n) (M := M)) where
-  trans := MajorizesFin.trans
-
-omit [LinearOrder M] [IsOrderedAddMonoid M] in
-private lemma sum_comp_perm {a : Fin n → M} {σ : Equiv.Perm (Fin n)} :
-    ∑ x, (a ∘ σ) x = ∑ x, a x := Equiv.sum_comp σ a
-
-omit [IsOrderedAddMonoid M] in
-private lemma descPrefixSum_comp_perm {a : Fin n → M} {σ : Equiv.Perm (Fin n)} {i : Fin n} :
-    descPrefixSum i (a ∘ σ) = descPrefixSum i a := by
-  unfold descPrefixSum
-  rw [Tuple.comp_perm_comp_sortDesc_eq_comp_sortDesc]
-
-omit [IsOrderedAddMonoid M] in
-lemma comp_perm_majorizesFin_iff {a b : Fin n → M} {σ : Equiv.Perm (Fin n)} :
-    MajorizesFin (a ∘ σ) b ↔ MajorizesFin a b := by
-  constructor <;> rintro ⟨hsum, hsums⟩ <;>
-    exact ⟨by simpa only [sum_comp_perm] using hsum,
-           fun i ↦ by simpa only [descPrefixSum_comp_perm] using hsums i⟩
-
-omit [IsOrderedAddMonoid M] in
-lemma majorizesFin_comp_perm_iff {a b : Fin n → M} {σ : Equiv.Perm (Fin n)} :
-    MajorizesFin a (b ∘ σ) ↔ MajorizesFin a b := by
-  constructor <;> rintro ⟨hsum, hsums⟩ <;>
-    exact ⟨by simpa only [sum_comp_perm] using hsum,
-           fun i ↦ by simpa only [descPrefixSum_comp_perm] using hsums i⟩
 
 omit [IsOrderedAddMonoid M] in
 private lemma sum_Iio_comp_congr_of_antitone
@@ -219,7 +186,7 @@ lemma descPrefixSum_eq_of_antitone {g : Fin n → M} (hg : Antitone g) (j : Fin 
       sum_Iio_comp_congr_of_antitone (Tuple.antitone_sortDesc g) (p2 := 1) (by simpa using hg) j]
   simp
 
-/-! ### `Majorizes` and `MajorizesFin` agree -/
+/-! ### Majorization on `Fin n` via sorted prefix sums -/
 
 private lemma sum_le_sum_Iio_of_antitone {a : Fin n → M} {i : Fin n} {p : Finset (Fin n)}
     (antitone : Antitone a) (peqi : #p = i) : (∑ x ∈ p, a x) ≤ (∑ x < i, a x) := by
@@ -283,36 +250,24 @@ private lemma sup'_powersetCard_eq_sum_image_sortDesc {n} (a : Fin n → M) (i :
   · exact Finset.le_sup' (fun s ↦ ∑ idx ∈ s, a idx)
       (Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hcard⟩)
 
-omit [IsOrderedAddMonoid M] in
-private lemma maxSubsetSum_comp_symm {ι} [Fintype ι] (e : ι ≃ Fin (Fintype.card ι))
-    (a : ι → M) (i : Fin (Fintype.card ι)) :
-    maxSubsetSum i a = (Finset.univ.powersetCard i).sup'
-        (Finset.powersetCard_nonempty.mpr
-          (by rw [Finset.card_univ, Fintype.card_fin]; exact i.isLt.le))
-        (fun s ↦ ∑ idx ∈ s, (a ∘ e.symm) idx) := by
+/-- On `Fin n`, the maximal sum over `i`-element subsets is the `i`-th descending prefix sum. -/
+private lemma maxSubsetSum_cast_eq_descPrefixSum (a : Fin n → M) (i : Fin n) :
+    maxSubsetSum (i.cast (Fintype.card_fin n).symm) a = descPrefixSum i a := by
   unfold maxSubsetSum
-  exact sup'_powersetCard_comp a e _ _ _
+  exact (sup'_powersetCard_eq_sum_image_sortDesc a i).trans (sum_image_sortDesc_Iio rfl)
 
-private lemma maxSubsetSum_eq_descPrefixSum_comp_symm {ι} [Fintype ι]
-    (i : Fin (Fintype.card ι)) (a : ι → M) (equiv : ι ≃ Fin (Fintype.card ι)) :
-    maxSubsetSum i a = descPrefixSum i (a ∘ equiv.symm) := by
-  rw [maxSubsetSum_comp_symm equiv a i, sup'_powersetCard_eq_sum_image_sortDesc]
-  exact sum_image_sortDesc_Iio rfl
-
-/-- `Majorizes a b` holds iff the two vectors, transported to `Fin (card ι)` along `e`, satisfy the
-sorted-prefix-sum relation `MajorizesFin`. -/
-lemma majorizes_iff_majorizesFin_comp_symm {ι} [Fintype ι] (e : ι ≃ Fin (Fintype.card ι))
-    (a b : ι → M) : Majorizes a b ↔ MajorizesFin (a ∘ e.symm) (b ∘ e.symm) := by
+/-- On `Fin n → M`, majorization is the textbook sorted-prefix-sum condition: the totals agree and
+every prefix sum of the decreasing rearrangement of `a` is at most that of `b`. -/
+lemma majorizes_iff_descPrefixSum {a b : Fin n → M} :
+    Majorizes a b ↔ ∑ x, a x = ∑ x, b x ∧ ∀ i : Fin n, descPrefixSum i a ≤ descPrefixSum i b := by
   constructor
   · rintro ⟨hsum, hsums⟩
-    refine ⟨by simpa only [Function.comp_apply, Equiv.sum_comp] using hsum, fun i ↦ ?_⟩
-    rw [← maxSubsetSum_eq_descPrefixSum_comp_symm i a e,
-        ← maxSubsetSum_eq_descPrefixSum_comp_symm i b e]
-    exact hsums i
+    refine ⟨hsum, fun i ↦ ?_⟩
+    simpa only [maxSubsetSum_cast_eq_descPrefixSum] using hsums (i.cast (Fintype.card_fin n).symm)
   · rintro ⟨hsum, hsums⟩
-    refine ⟨by simpa only [Function.comp_apply, Equiv.sum_comp] using hsum, fun i ↦ ?_⟩
-    rw [maxSubsetSum_eq_descPrefixSum_comp_symm i a e,
-        maxSubsetSum_eq_descPrefixSum_comp_symm i b e]
-    exact hsums i
+    refine ⟨hsum, fun j ↦ ?_⟩
+    have h := hsums (j.cast (Fintype.card_fin n))
+    rwa [← maxSubsetSum_cast_eq_descPrefixSum, ← maxSubsetSum_cast_eq_descPrefixSum, Fin.cast_cast,
+      Fin.cast_eq_self] at h
 
 end Majorization
