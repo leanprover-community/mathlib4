@@ -46,6 +46,12 @@ theorem basisSpanSingleton_apply (b : Basis ι R S) {x : S} (hx : x ≠ 0) (i : 
     LinearEquiv.restrictScalars_apply, LinearMap.mulLeft_apply]
 
 @[simp]
+theorem basisSpanSingleton_singleton_repr {x : S} (hx : x ≠ 0) :
+    (basisSpanSingleton (Basis.singleton ({x} : Set S) S) hx).repr ⟨x, by simp⟩ =
+    Finsupp.single ⟨x, by simp⟩ 1 := by
+  simp [← Basis.apply_eq_iff, ← Subtype.val_inj, basisSpanSingleton_apply]
+
+@[simp]
 theorem constr_basisSpanSingleton {N : Type*} [Semiring N] [Module N S] [SMulCommClass R N S]
     (b : Basis ι R S) {x : S} (hx : x ≠ 0) :
     (b.constr N).toFun (((↑) : _ → S) ∘ (basisSpanSingleton b hx)) = Algebra.lmul R S x :=
