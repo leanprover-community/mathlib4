@@ -26,6 +26,7 @@ decided to maintain some distinction by using the symbol `T`, rather than `X`, a
 Laurent polynomials.
 
 ## Notation
+
 The symbol `R[T;T⁻¹]` stands for `LaurentPolynomial R`.  We also define
 
 * `C : R →+* R[T;T⁻¹]` the inclusion of constant polynomials, analogous to the one for `R[X]`;
@@ -46,10 +47,11 @@ natural exponents would be allowed.  Moreover, in the end, it seems likely that 
 perform computations on exponents in `ℤ` anyway and separating this via the symbol `T` seems
 convenient.
 
-I made a *heavy* use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
+I made a _heavy_ use of `simp` lemmas, aiming to bring Laurent polynomials to the form `C a * T n`.
 Any comments or suggestions for improvements is greatly appreciated!
 
-## Future work
+## TODO
+
 Lots is missing!
 -- (Riccardo) add inclusion into Laurent series.
 -- A "better" definition of `trunc` would be as an `R`-linear map.  This works:
@@ -71,7 +73,6 @@ Lots is missing!
 -/
 
 @[expose] public section
-
 
 open Polynomial Function AddMonoidAlgebra Finsupp
 
@@ -148,11 +149,13 @@ theorem single_eq_C (r : R) : .single 0 r = C r := rfl
 @[simp] lemma C_apply (t : R) (n : ℤ) : (C t).coeff n = if n = 0 then t else 0 := by
   simp [← single_eq_C]; aesop
 
-/-- The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
+/--
+The function `n ↦ T ^ n`, implemented as a sequence `ℤ → R[T;T⁻¹]`.
 
 Using directly `T ^ n` does not work, since we want the exponents to be of Type `ℤ` and there
 is no `ℤ`-power defined on `R[T;T⁻¹]`.  Using that `T` is a unit introduces extra coercions.
-For these reasons, the definition of `T` is as a sequence. -/
+For these reasons, the definition of `T` is as a sequence.
+-/
 def T (n : ℤ) : R[T;T⁻¹] := .single n 1
 
 @[simp] lemma T_apply (m n : ℤ) : (T n : R[T;T⁻¹]).coeff m = if n = m then 1 else 0 :=
@@ -251,7 +254,7 @@ protected theorem induction_on {M : R[T;T⁻¹] → Prop} (p : R[T;T⁻¹]) (h_C
   ext a
   simp_rw [← single_eq_C_mul_T]
   simp only [AddMonoidAlgebra.coeff_sum, coeff_single]
-  rw [Finset.sum_apply', Finset.sum_eq_single a, single_eq_same]
+  rw [sum_apply, Finset.sum_eq_single a, single_eq_same]
   · intro b _ hb
     rw [single_eq_of_ne' hb]
   · intro ha
@@ -357,7 +360,7 @@ theorem induction_on_mul_T {motive : R[T;T⁻¹] → Prop} (f : R[T;T⁻¹])
   exact mul_T ..
 
 /-- Suppose that `Q` is a statement about Laurent polynomials such that
-* `Q` is true on *ordinary* polynomials;
+* `Q` is true on _ordinary_ polynomials;
 * `Q (f * T)` implies `Q f`;
 
 it follow that `Q` is true on all Laurent polynomials. -/
@@ -412,7 +415,7 @@ theorem degree_zero : degree (0 : R[T;T⁻¹]) = ⊥ :=
 theorem degree_eq_bot_iff {f : R[T;T⁻¹]} : f.degree = ⊥ ↔ f = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h, degree_zero]⟩
   ext n
-  simp only [AddMonoidAlgebra.coeff_zero, coe_zero, Pi.ofNat_apply]
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply]
   simp_rw [degree, Finset.max_eq_sup_withBot, Finset.sup_eq_bot_iff, Finsupp.mem_support_iff, Ne,
     WithBot.coe_ne_bot, imp_false, not_not] at h
   exact h n

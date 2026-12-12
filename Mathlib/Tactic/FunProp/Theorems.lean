@@ -15,8 +15,11 @@ public import Mathlib.Tactic.FunProp.Types
 
 import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## `fun_prop` environment extensions storing theorems for `fun_prop`
+# `fun_prop` environment extensions storing theorems for `fun_prop`
 -/
 
 public meta section
@@ -92,7 +95,6 @@ def detectLambdaTheoremArgs (f : Expr) (ctxVars : Array Expr) :
     | _ => return none
   | _ => return none
 
-
 /-- Structure holding information about lambda theorem. -/
 structure LambdaTheorem where
   /-- Name of function property -/
@@ -108,7 +110,6 @@ structure LambdaTheorems where
   /-- map: function property name × theorem type → lambda theorem -/
   theorems : Std.HashMap (Name × LambdaTheoremType) (Array LambdaTheorem) := {}
   deriving Inhabited
-
 
 /-- Return proof of lambda theorem -/
 def LambdaTheorem.getProof (thm : LambdaTheorem) : MetaM Expr := do
@@ -133,7 +134,6 @@ def getLambdaTheorems (funPropName : Name) (type : LambdaTheoremType) :
     CoreM (Array LambdaTheorem) := do
   return (lambdaTheoremsExt.getState (← getEnv)).theorems.getD (funPropName,type) #[]
 
-
 --------------------------------------------------------------------------------
 
 /-- Function theorems are stated in uncurried or compositional form.
@@ -156,11 +156,13 @@ inductive TheoremForm where
 instance : ToString TheoremForm :=
   ⟨fun x => match x with | .uncurried => "simple" | .comp => "compositional"⟩
 
-/-- Gives the theorem form using the result of `FunctionData.decomposition`.
+/--
+Gives the theorem form using the result of `FunctionData.decomposition`.
 
 Note that this returns `TheoremForm.comp` even when the decomposition failed (usually due to
 dependent types). This means that the theorem will be applied directly without trying to write the
-goal as a composition. -/
+goal as a composition.
+-/
 def DecompositionResult.toTheoremForm : DecompositionResult → TheoremForm
 | .uncurried => .uncurried
 | _ => .comp
@@ -190,7 +192,6 @@ structure FunctionTheorems where
   theorems :
     TreeMap Name (TreeMap Name (Array FunctionTheorem) Name.quickCmp) Name.quickCmp := {}
   deriving Inhabited
-
 
 /-- return proof of function theorem -/
 def FunctionTheorem.getProof (thm : FunctionTheorem) : MetaM Expr := do
@@ -224,7 +225,6 @@ def getTheoremsForFunction (funName : Name) (funPropName : Name) :
   return (functionTheoremsExt.getState (← getEnv)).theorems.getD funName {}
     |>.getD funPropName #[]
 
-
 --------------------------------------------------------------------------------
 
 /-- Get proof of a theorem. -/
@@ -244,10 +244,12 @@ initialize transitionTheoremsExt : GeneralTheoremsExt ←
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
   }
 
-/-- Get transition theorems applicable to `e`.
+/--
+Get transition theorems applicable to `e`.
 
 For example calling on `e` equal to `Continuous f` might return theorems implying continuity
-from linearity over finite-dimensional spaces or differentiability. -/
+from linearity over finite-dimensional spaces or differentiability.
+-/
 def getTransitionTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
   let thms := (← get).transitionTheorems.theorems
   let (candidates, thms) ← withConfig (fun cfg => { cfg with iota := false, zeta := false }) <|
@@ -265,11 +267,11 @@ initialize morTheoremsExt : GeneralTheoremsExt ←
         RefinedDiscrTree.insert thms key (entry, e)) d.theorems}
   }
 
-
 /-- Get morphism theorems applicable to `e`.
 
 For example calling on `e` equal to `Continuous f` for `f : X→L[ℝ] Y` would return theorem
-inferring continuity from the bundled morphism. -/
+inferring continuity from the bundled morphism.
+-/
 def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
   let thms := (← get).morTheorems.theorems
   let (candidates, thms) ← withConfig (fun cfg => { cfg with iota := false, zeta := false }) <|
@@ -277,36 +279,35 @@ def getMorphismTheorems (e : Expr) : FunPropM (Array GeneralTheorem) := do
   modify ({ · with morTheorems := ⟨thms⟩ })
   return candidates.toArray
 
-
 --------------------------------------------------------------------------------
 
-
 /-- There are four types of theorems:
-- lam - theorem about basic lambda calculus terms
-- function - theorem about a specific function(declared or free variable) in specific arguments
-- mor - special theorems talking about bundled morphisms/DFunLike.coe
-- transition - theorems inferring one function property from another
+* lam - theorem about basic lambda calculus terms
+* function - theorem about a specific function(declared or free variable) in specific arguments
+* mor - special theorems talking about bundled morphisms/DFunLike.coe
+* transition - theorems inferring one function property from another
 
 Examples:
-- lam
+
+* lam
   ```
   theorem Continuous_id : Continuous fun x ↦ x
   theorem Continuous_comp (hf : Continuous f) (hg : Continuous g) : Continuous fun x ↦ f (g x)
   ```
-- function
+* function
   ```
   theorem Continuous_add : Continuous (fun x ↦ x.1 + x.2)
   theorem Continuous_add (hf : Continuous f) (hg : Continuous g) :
       Continuous (fun x ↦ (f x) + (g x))
   ```
-- mor - the head of function body has to be `DFunLike.coe`
+* mor - the head of function body has to be `DFunLike.coe`
   ```
   theorem ContDiff.clm_apply {f : E → F →L[𝕜] G} {g : E → F}
       (hf : ContDiff 𝕜 n f) (hg : ContDiff 𝕜 n g) :
       ContDiff 𝕜 n fun x ↦ (f x) (g x)
   theorem clm_linear {f : E →L[𝕜] F} : IsLinearMap 𝕜 f
   ```
-- transition - the conclusion has to be in the form `P f` where `f` is a free variable
+* transition - the conclusion has to be in the form `P f` where `f` is a free variable
   ```
   theorem linear_is_continuous [FiniteDimensional ℝ E] {f : E → F} (hf : IsLinearMap 𝕜 f) :
       Continuous f
@@ -317,7 +318,6 @@ inductive Theorem where
   | function   (thm : FunctionTheorem)
   | mor        (thm : GeneralTheorem)
   | transition (thm : GeneralTheorem)
-
 
 /-- For a theorem declaration `declName` return `fun_prop` theorem. It correctly detects which
 type of theorem it is. -/
@@ -376,7 +376,6 @@ def getTheoremFromConst (declName : Name) (prio : Nat := eval_prio default) : Me
         throwError "Not a valid `fun_prop` theorem!"
     | _ =>
       throwError "unrecognized theoremType `{← ppExpr b}`"
-
 
 /-- Register theorem `declName` with `fun_prop`. -/
 def addTheorem (declName : Name) (attrKind : AttributeKind := .global)

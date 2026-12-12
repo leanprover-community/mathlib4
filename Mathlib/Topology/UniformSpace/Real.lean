@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The reals are complete
 
@@ -37,9 +40,8 @@ instance Real.instCompleteSpace : CompleteSpace ℝ := by
 namespace NNReal
 
 /-!
-### Topology on `ℝ≥0`
+## Topology on `ℝ≥0`
 All the instances are inherited from the corresponding structures on the reals.
-
 -/
 
 instance : TopologicalSpace ℝ≥0 := inferInstance
@@ -49,7 +51,7 @@ instance : CompleteSpace ℝ≥0 :=
 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : ℝ≥0 → ℝ) :=
-  continuous_subtype_val
+  continuous_subtypeVal
 
 /-- Embedding of `ℝ≥0` to `ℝ` as a bundled continuous map. -/
 @[simps -fullyApplied]

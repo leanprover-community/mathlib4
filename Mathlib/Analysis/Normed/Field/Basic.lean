@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed division rings and fields
 
@@ -17,10 +20,12 @@ In this file we define normed fields, and (more generally) normed division rings
 some theorems about these definitions.
 
 Some useful results that relate the topology of the normed field to the discrete topology include:
+
 * `norm_eq_one_iff_ne_zero_of_discrete`
 
 Methods for constructing a normed field instance from a given real absolute value on a field are
 given in:
+
 * AbsoluteValue.toNormedField
 -/
 
@@ -87,7 +92,9 @@ theorem nnNorm_inv (a : α) : ‖a⁻¹‖₊ = ‖a‖₊⁻¹ :=
 @[deprecated (since := "2026-10-31")] alias nnnorm_inv := nnNorm_inv
 
 @[simp]
-lemma enorm_inv {a : α} (ha : a ≠ 0) : ‖a⁻¹‖ₑ = ‖a‖ₑ⁻¹ := by simp [enorm, ENNReal.coe_inv, ha]
+lemma eNorm_inv {a : α} (ha : a ≠ 0) : ‖a⁻¹‖ₑ = ‖a‖ₑ⁻¹ := by simp [eNorm, ENNReal.coe_inv, ha]
+
+@[deprecated (since := "2026-11-06")] alias enorm_inv := eNorm_inv
 
 @[simp]
 theorem norm_zpow : ∀ (a : α) (n : ℤ), ‖a ^ n‖ = ‖a‖ ^ n :=
@@ -104,9 +111,11 @@ theorem dist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
   rw [dist_eq_norm, inv_sub_inv' hz hw, norm_mul, norm_mul, norm_inv, norm_inv, mul_comm ‖z‖⁻¹,
     mul_assoc, dist_eq_norm', div_eq_mul_inv, mul_inv]
 
-theorem nndist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
-    nndist z⁻¹ w⁻¹ = nndist z w / (‖z‖₊ * ‖w‖₊) :=
+theorem nnDist_inv_inv₀ {z w : α} (hz : z ≠ 0) (hw : w ≠ 0) :
+    nnDist z⁻¹ w⁻¹ = nnDist z w / (‖z‖₊ * ‖w‖₊) :=
   NNReal.eq <| dist_inv_inv₀ hz hw
+
+@[deprecated (since := "2026-11-07")] alias nndist_inv_inv₀ := nnDist_inv_inv₀
 
 lemma norm_commutator_sub_one_le (ha : a ≠ 0) (hb : b ≠ 0) :
     ‖a * b * a⁻¹ * b⁻¹ - 1‖ ≤ 2 * ‖a‖⁻¹ * ‖b‖⁻¹ * ‖a - 1‖ * ‖b - 1‖ := by
@@ -187,7 +196,7 @@ class DenselyNormedField (α : Type*) extends NormedField α where
 section NormedField
 
 /-- A densely normed field is always a nontrivially normed field.
-See note [lower instance priority]. -/
+See {library_note}`lower instance priority`. -/
 instance (priority := 100) DenselyNormedField.toNontriviallyNormedField [DenselyNormedField α] :
     NontriviallyNormedField α where
   non_trivial :=
@@ -219,8 +228,10 @@ theorem exists_one_lt_nnNorm : ∃ x : α, 1 < ‖x‖₊ := exists_one_lt_norm 
 
 @[deprecated (since := "2026-10-31")] alias exists_one_lt_nnnorm := exists_one_lt_nnNorm
 
-theorem exists_one_lt_enorm : ∃ x : α, 1 < ‖x‖ₑ :=
+theorem exists_one_lt_eNorm : ∃ x : α, 1 < ‖x‖ₑ :=
   exists_one_lt_nnNorm α |>.imp fun _ => ENNReal.coe_lt_coe.mpr
+
+@[deprecated (since := "2026-11-06")] alias exists_one_lt_enorm := exists_one_lt_eNorm
 
 theorem exists_lt_norm (r : ℝ) : ∃ x : α, r < ‖x‖ :=
   let ⟨w, hw⟩ := exists_one_lt_norm α
@@ -231,9 +242,11 @@ theorem exists_lt_nnNorm (r : ℝ≥0) : ∃ x : α, r < ‖x‖₊ := exists_lt
 
 @[deprecated (since := "2026-10-31")] alias exists_lt_nnnorm := exists_lt_nnNorm
 
-theorem exists_lt_enorm {r : ℝ≥0∞} (hr : r ≠ ∞) : ∃ x : α, r < ‖x‖ₑ := by
+theorem exists_lt_eNorm {r : ℝ≥0∞} (hr : r ≠ ∞) : ∃ x : α, r < ‖x‖ₑ := by
   lift r to ℝ≥0 using hr
   exact mod_cast exists_lt_nnNorm α r
+
+@[deprecated (since := "2026-11-06")] alias exists_lt_enorm := exists_lt_eNorm
 
 theorem exists_norm_lt {r : ℝ} (hr : 0 < r) : ∃ x : α, 0 < ‖x‖ ∧ ‖x‖ < r :=
   let ⟨w, hw⟩ := exists_lt_norm α r⁻¹
@@ -244,12 +257,14 @@ theorem exists_nnNorm_lt {r : ℝ≥0} (hr : 0 < r) : ∃ x : α, 0 < ‖x‖₊
 
 @[deprecated (since := "2026-10-31")] alias exists_nnnorm_lt := exists_nnNorm_lt
 
-/-- TODO: merge with `_root_.exists_enorm_lt`. -/
-theorem exists_enorm_lt {r : ℝ≥0∞} (hr : 0 < r) : ∃ x : α, 0 < ‖x‖ₑ ∧ ‖x‖ₑ < r :=
+/-- TODO: merge with `_root_.exists_eNorm_lt`. -/
+theorem exists_eNorm_lt {r : ℝ≥0∞} (hr : 0 < r) : ∃ x : α, 0 < ‖x‖ₑ ∧ ‖x‖ₑ < r :=
   match r with
-  | ∞ => exists_one_lt_enorm α |>.imp fun _ hx => ⟨zero_le_one.trans_lt hx, ENNReal.coe_lt_top⟩
+  | ∞ => exists_one_lt_eNorm α |>.imp fun _ hx => ⟨zero_le_one.trans_lt hx, ENNReal.coe_lt_top⟩
   | (r : ℝ≥0) => exists_nnNorm_lt α (ENNReal.coe_pos.mp hr) |>.imp fun _ =>
     And.imp ENNReal.coe_pos.mpr ENNReal.coe_lt_coe.mpr
+
+@[deprecated (since := "2026-11-06")] alias exists_enorm_lt := exists_eNorm_lt
 
 theorem exists_norm_lt_one : ∃ x : α, 0 < ‖x‖ ∧ ‖x‖ < 1 :=
   exists_norm_lt α one_pos
@@ -258,7 +273,9 @@ theorem exists_nnNorm_lt_one : ∃ x : α, 0 < ‖x‖₊ ∧ ‖x‖₊ < 1 := 
 
 @[deprecated (since := "2026-10-31")] alias exists_nnnorm_lt_one := exists_nnNorm_lt_one
 
-theorem exists_enorm_lt_one : ∃ x : α, 0 < ‖x‖ₑ ∧ ‖x‖ₑ < 1 := exists_enorm_lt _ one_pos
+theorem exists_eNorm_lt_one : ∃ x : α, 0 < ‖x‖ₑ ∧ ‖x‖ₑ < 1 := exists_eNorm_lt _ one_pos
+
+@[deprecated (since := "2026-11-06")] alias exists_enorm_lt_one := exists_eNorm_lt_one
 
 variable {α}
 
@@ -343,7 +360,7 @@ theorem nnNorm_mul_toNNReal (x : ℝ) {y : ℝ} (hy : 0 ≤ y) : ‖x‖₊ * y.
 
 end Real
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 
@@ -352,7 +369,7 @@ variable {F : Type*} (R S : Type*) [FunLike F R S]
 /-- An injective non-unital ring homomorphism from a `DivisionRing` to a `NormedRing` induces a
 `NormedDivisionRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedDivisionRing.induced [DivisionRing R] [NormedDivisionRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) : NormedDivisionRing R :=
   fast_instance% { NormedAddCommGroup.induced R S f hf, ‹DivisionRing R› with
@@ -361,7 +378,7 @@ abbrev NormedDivisionRing.induced [DivisionRing R] [NormedDivisionRing S]
 /-- An injective non-unital ring homomorphism from a `Field` to a `NormedRing` induces a
 `NormedField` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedField.induced [Field R] [NormedField S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedField R :=
   fast_instance% { NormedDivisionRing.induced R S f hf with

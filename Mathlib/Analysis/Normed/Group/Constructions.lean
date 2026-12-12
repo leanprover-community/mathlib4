@@ -22,7 +22,7 @@ open NNReal
 
 variable {ι ι' E F : Type*} {G : ι → Type*}
 
-/-! ### `PUnit` -/
+/-! ## `PUnit` -/
 
 namespace PUnit
 
@@ -34,7 +34,7 @@ instance normedAddCommGroup : NormedAddCommGroup PUnit where
 
 end PUnit
 
-/-! ### `ULift` -/
+/-! ## `ULift` -/
 
 namespace ULift
 section Norm
@@ -101,7 +101,7 @@ instance normedCommGroup [NormedCommGroup E] : NormedCommGroup (ULift E) :=
 
 end ULift
 
-/-! ### `Additive`, `Multiplicative` -/
+/-! ## `Additive`, `Multiplicative` -/
 
 section AdditiveMultiplicative
 
@@ -151,7 +151,6 @@ end NNNorm
 instance Additive.seminormedAddGroup [SeminormedGroup E] : SeminormedAddGroup (Additive E) where
   dist_eq x y := dist_eq_norm_inv_mul x.toMul y.toMul
 
-
 instance Multiplicative.seminormedGroup [SeminormedAddGroup E] :
     SeminormedGroup (Multiplicative E) where
   dist_eq x y := dist_eq_norm_neg_add x.toAdd y.toAdd
@@ -187,7 +186,7 @@ instance Multiplicative.normedCommGroup [NormedAddCommGroup E] :
 
 end AdditiveMultiplicative
 
-/-! ### Order dual -/
+/-! ## Order dual -/
 
 section OrderDual
 open OrderDual
@@ -245,7 +244,7 @@ instance (priority := 100) normedCommGroup [NormedCommGroup E] : NormedCommGroup
 end OrderDual
 end OrderDual
 
-/-! ### Binary product of normed groups -/
+/-! ## Binary product of normed groups -/
 
 section Norm
 variable [Norm E] [Norm F] {x : E × F} {r : ℝ}
@@ -314,7 +313,7 @@ instance normedCommGroup [NormedCommGroup E] [NormedCommGroup F] : NormedCommGro
 
 end Prod
 
-/-! ### Finite product of normed groups -/
+/-! ## Finite product of normed groups -/
 
 section Pi
 variable [Fintype ι] [Fintype ι']
@@ -327,7 +326,7 @@ variable [∀ i, SeminormedGroup (G i)] [SeminormedGroup E] (f : ∀ i, G i) {x 
 instance Pi.seminormedGroup : SeminormedGroup (∀ i, G i) where
   norm f := ↑(Finset.univ.sup fun b => ‖f b‖₊)
   dist_eq x y :=
-    congr((Finset.univ.sup $(funext fun a => show nndist (x a) (y a) = ‖(x a)⁻¹ * y a‖₊
+    congr((Finset.univ.sup $(funext fun a => show nnDist (x a) (y a) = ‖(x a)⁻¹ * y a‖₊
       from nnDist_eq_nnNorm_inv_mul (x a) (y a))).toReal)
 
 @[to_additive Pi.norm_def]
@@ -530,8 +529,10 @@ theorem Pi.nnNorm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i :
 
 @[deprecated (since := "2026-10-31")] alias Pi.nnnorm_single := Pi.nnNorm_single
 
-lemma Pi.enorm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i : ι} (y : G i) :
-    ‖Pi.single i y‖ₑ = ‖y‖ₑ := by simp [enorm, Pi.nnNorm_single]
+lemma Pi.eNorm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i : ι} (y : G i) :
+    ‖Pi.single i y‖ₑ = ‖y‖ₑ := by simp [eNorm, Pi.nnNorm_single]
+
+@[deprecated (since := "2026-11-06")] alias Pi.enorm_single := Pi.eNorm_single
 
 theorem Pi.norm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i : ι} (y : G i) :
     ‖Pi.single i y‖ = ‖y‖ :=
@@ -539,7 +540,7 @@ theorem Pi.norm_single [DecidableEq ι] [∀ i, NormedAddCommGroup (G i)] {i : �
 
 end Pi
 
-/-! ### Multiplicative opposite -/
+/-! ## Multiplicative opposite -/
 
 namespace MulOpposite
 

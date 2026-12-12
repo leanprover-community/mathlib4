@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff properties of uniform spaces. Separation quotient.
 
@@ -24,7 +27,7 @@ A uniform space is a regular topological space,
 hence separation axioms `T0Space`, `T1Space`, `T2Space`, and `T3Space`
 are equivalent for uniform spaces,
 and Lean typeclass search can automatically convert from one assumption to another.
-We say that a uniform space is *separated*, if it satisfies these axioms.
+We say that a uniform space is _separated_, if it satisfies these axioms.
 If you need an `Iff` statement (e.g., to rewrite),
 then see `R1Space.t0Space_iff_t2Space` and `RegularSpace.t0Space_iff_t3Space`.
 
@@ -50,12 +53,10 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
 
 * `SeparationQuotient.instUniformSpace`: uniform space structure on `SeparationQuotient α`,
   where `α` is a uniform space;
-
 * `SeparationQuotient.lift'`: given a map `f : α → β`
   from a uniform space to a separated uniform space,
   lift it to a map `SeparationQuotient α → β`;
   if the original map is not uniformly continuous, then returns a constant map.
-
 * `SeparationQuotient.map`: given a map `f : α → β` between uniform spaces,
   returns a map `SeparationQuotient α → SeparationQuotient β`.
   If the original map is not uniformly continuous, then returns a constant map.
@@ -91,7 +92,7 @@ This generalization will drop `UniformContinuous` assumptions in some lemmas,
 and add these assumptions in other lemmas,
 so it was not done in https://github.com/leanprover-community/mathlib4/pull/10644 to keep it reasonably sized.
 
-## Keywords
+## Tags
 
 uniform space, separated space, Hausdorff space, separation quotient
 -/
@@ -125,29 +126,29 @@ theorem UniformSpace.completelyNormalSpace_of_hasAntitoneBasis {ι : Type*} [Lin
     {B : ι → SetRel α α} (hB : (uniformity α).HasAntitoneBasis B) : CompletelyNormalSpace α where
   completely_normal s t hSt hsT := by
     let S (b : Bool) : Set α := b.casesOn (false := s) (true := t)
-    have hx (b : Bool) (x : S b) : ∃ i, Disjoint (((B i).inv.comp (B i)).ball x.1) (S (!b)) := by
+    have hx (b : Bool) (x : S b) : ∃ i, Disjoint (((B i).inv.comp (B i)).ball x.val) (S (!b)) := by
       have hST : Disjoint (S b) (closure (S !b)) := b.casesOn (false := hsT) (true := hSt.symm)
       rw [← disjoint_nhdsSet_principal, disjoint_principal_right] at hST
-      obtain ⟨U, hUu, hU⟩ := UniformSpace.mem_nhds_iff.1 (nhds_le_nhdsSet x.2 hST)
+      obtain ⟨U, hUu, hU⟩ := UniformSpace.mem_nhds_iff.1 (nhds_le_nhdsSet x.property hST)
       obtain ⟨(V : SetRel α α), hV, hVs, hVU⟩ := comp_symm_mem_uniformity_sets hUu
       obtain ⟨i, hi⟩ := hB.mem_iff.1 hV
       refine ⟨i, subset_compl_iff_disjoint_right.1 (subset_trans (SetRel.ball_mono ?_ _) hU)⟩
       grw [hi, hi, V.inv_eq_self, hVU]
     choose U hU using hx
-    have hUS (b : Bool) : ⋃ x, (B (U b x)).ball x.1 ∈ nhdsSet (S b) := by
+    have hUS (b : Bool) : ⋃ x, (B (U b x)).ball x.val ∈ nhdsSet (S b) := by
       rw [mem_nhdsSet_iff_forall]
       intro x hx
       apply mem_of_superset (SetRel.ball_mem_nhds x (hB.mem (U b ⟨x, hx⟩)))
-      exact subset_iUnion (fun x => (B (U b x)).ball x.1) ⟨x, hx⟩
+      exact subset_iUnion (fun x => (B (U b x)).ball x.val) ⟨x, hx⟩
     rw [Filter.disjoint_iff]
     refine ⟨_, hUS false, _, hUS true, ?_⟩
     have hdj (b : Bool) (x : S b) (y : S (!b)) (hxy : U b x ≤ U (!b) y) :
-        Disjoint ((B (U b x)).ball x.1) ((B (U (!b) y)).ball y.1) := by
+        Disjoint ((B (U b x)).ball x.val) ((B (U (!b) y)).ball y.val) := by
       rw [Set.disjoint_iff]
       intro z hz
-      have h₁ : (z, x.1) ∈ B (U b x) := hz.1
-      have h₂ : (z, y.1) ∈ B (U b x) := hB.antitone hxy hz.2
-      exact (hU b x).notMem_of_mem_left (SetRel.prodMk_mem_comp h₂ h₁) y.2
+      have h₁ : (z, x.val) ∈ B (U b x) := hz.1
+      have h₂ : (z, y.val) ∈ B (U b x) := hB.antitone hxy hz.2
+      exact (hU b x).notMem_of_mem_left (SetRel.prodMk_mem_comp h₂ h₁) y.property
     simp_rw [disjoint_iUnion_left, disjoint_iUnion_right]
     intro x y
     exact (le_total (U false x) (U true y)).elim
@@ -295,9 +296,11 @@ theorem comap_mk_uniformity : (𝓤 (SeparationQuotient α)).comap (Prod.map mk 
   comap_map_mk_uniformity
 
 open scoped Classical in
-/-- Factoring functions to a separated space through the separation quotient.
+/--
+Factoring functions to a separated space through the separation quotient.
 
-TODO: unify with `SeparationQuotient.lift`. -/
+TODO: unify with `SeparationQuotient.lift`.
+-/
 def lift' [T0Space β] (f : α → β) : SeparationQuotient α → β :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)
