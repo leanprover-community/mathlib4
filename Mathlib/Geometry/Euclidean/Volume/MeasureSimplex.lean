@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connect the algebraic definition and measure theory for the volume of a simplex
 
@@ -65,8 +62,8 @@ theorem support_euclideanHausdorffMeasure_closedInterior_inter_shift_subset
   refine Function.support_subset_iff'.mpr fun x hx ↦ ?_
   rw [(s.disjoint_closedInterior_shift i (by grind)).inter_eq, measure_empty]
 
-/-- The $`n`-volume of the closed interior of a $`n`-simplex is equal to $`h * b / n`, where $`h` is
-the height and $`b` is the $`(n - 1)`-volume of the base. This version is expressed in `ENNReal`. -/
+/-- The $n$-volume of the closed interior of a $n$-simplex is equal to $h * b / n$, where $h$ is the
+height and $b$ is the $(n - 1)$-volume of the base. This version is expressed in `ENNReal`. -/
 theorem euclideanHausdorffMeasure_closedInterior (s : Simplex ℝ P (n + 1)) (i : Fin (n + 2)) :
     μHE[n + 1] s.closedInterior =
       ((n + 1 : ℕ) : ℝ≥0∞)⁻¹ * .ofReal (s.height i) * μHE[n] (s.faceOpposite i).closedInterior := by
@@ -105,8 +102,8 @@ theorem euclideanHausdorffMeasure_closedInterior (s : Simplex ℝ P (n + 1)) (i 
         ← ENNReal.ofReal_natCast (n + 1), ← ENNReal.ofReal_inv_of_pos (by positivity)]
       norm_num
 
-/-- The $`n`-volume of the closed interior of a $`n`-simplex is equal to $`h * b / n`, where $`h` is
-the height and $`b` is the $`(n - 1)`-volume of the base. This version is expressed in `Real`. -/
+/-- The $n$-volume of the closed interior of a $n$-simplex is equal to $h * b / n$, where $h$ is the
+height and $b$ is the $(n - 1)$-volume of the base. This version is expressed in `Real`. -/
 theorem euclideanHausdorffMeasure_real_closedInterior (s : Simplex ℝ P (n + 1)) (i : Fin (n + 2)) :
     μHE[n + 1].real s.closedInterior =
       (↑(n + 1))⁻¹ * s.height i * μHE[n].real (s.faceOpposite i).closedInterior := by
