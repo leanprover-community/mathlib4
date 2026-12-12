@@ -106,6 +106,10 @@ order, depending on the repo:
 | any fork (PRs)                          | `master`, `forks`     |
 | downstream with mathlib as a dependency | `master`              |
 
+Inside `forks`, a read tries two scopes of the repo in order: `shared`, for
+files that are valid at every commit of the repo, and then the checked-out
+commit.
+
 Override the read chain with `--cache-from=LIST`:
 
 ```bash
@@ -232,6 +236,19 @@ Each Lean file's cache is identified by a hash computed from:
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 
+### Files outside the Lean sources
+
+The cache key covers the Lean sources of a module and no other file. The build outputs of a
+module should thus not depend on the content of another file. For example, after a change to a
+file that a module reads with `include_str`, `lake exe cache get` gives the old build outputs
+of that module.
+
+`Cache/unkeyed-inputs.json` lists the files outside the Lean sources that modules read while
+they elaborate, for example the data of a linter. Their content changes messages only. In a CI
+build, `lean` can read these files and no other file outside the Lean sources and the build
+outputs (see [SECURITY.md](SECURITY.md)). A module that reads a new file should have that file
+in the list.
+
 ### Cache File Format
 
 Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://github.com/digama0/leangz). Each `.ltar` contains:
@@ -353,7 +370,8 @@ security warning to stderr. This happens when:
 1. **`--unsafe` is passed** — you are letting the tool walk history and trust the
    artifacts of whichever recent fork commit(s) it finds cached.
 2. **`--scope=` is passed** — you are reading from a specific commit's
-   namespace instead of the repo's default trust chain.
+   namespace instead of the repo's default trust chain. The checked-out
+   commit and `shared` are the default scopes and print no warning.
 3. **`--cache-from` widens the read chain** — you are explicitly telling the tool
    to trust containers beyond the repo default.
 4. **`--repo` overrides the detected git remote** — you are reading cache for a
