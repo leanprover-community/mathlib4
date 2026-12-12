@@ -100,7 +100,7 @@ Finally,
 
 ## References
 
-* ‍\[Robin Hartshorne, _Algebraic Geometry_\]\[har77\]: Chapter II.2 Proposition 2.5
+* \[Robin Hartshorne, _Algebraic Geometry_\]\[har77\]: Chapter II.2 Proposition 2.5
 -/
 
 @[expose] public section

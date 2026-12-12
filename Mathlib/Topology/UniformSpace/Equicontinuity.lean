@@ -77,7 +77,7 @@ types, and in that case one should go back to the family definition rather than 
 
 ## References
 
-* ‍\[N. Bourbaki, _General Topology, Chapter X_\]\[bourbaki1966\]
+* \[N. Bourbaki, _General Topology, Chapter X_\]\[bourbaki1966\]
 
 ## Tags
 

@@ -130,7 +130,7 @@ connection API to do most of the work.
 
 ## References
 
-* ‍\[N. Bourbaki, _General Topology, Chapter X_\]\[bourbaki1966\]
+* \[N. Bourbaki, _General Topology, Chapter X_\]\[bourbaki1966\]
 
 ## Tags
 

@@ -33,8 +33,8 @@ minor notational difference is that we write $`\nu(n)` in place of $`\frac{\omeg
 
 ## References
 
-* ‍\[Heath-Brown, _Lectures on sieves_\]\[heathbrown2002lecturessieves\]
-* ‍\[Koukoulopoulos, _The Distribution of Prime Numbers_\]\[MR3971232\]
+* \[Heath-Brown, _Lectures on sieves_\]\[heathbrown2002lecturessieves\]
+* \[Koukoulopoulos, _The Distribution of Prime Numbers_\]\[MR3971232\]
 -/
 
 @[expose] public section

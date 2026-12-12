@@ -45,7 +45,7 @@ inversions of $`w` in some order, but we do not prove that in this file.
 
 ## References
 
-* ‍\[A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_\]\[bjorner2005\]
+* \[A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_\]\[bjorner2005\]
 -/
 
 @[expose] public section

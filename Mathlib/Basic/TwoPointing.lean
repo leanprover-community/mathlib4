@@ -25,7 +25,7 @@ bipointed types. Two-pointed types form a full subcategory of those.
 
 ## References
 
-* ‍\[nLab, _Coalgebra of the real interval_\]
+* \[nLab, _Coalgebra of the real interval_\]
   (https://ncatlab.org/nlab/show/coalgebra+of+the+real+interval)
 -/
 

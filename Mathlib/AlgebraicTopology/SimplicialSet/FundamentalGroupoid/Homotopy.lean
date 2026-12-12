@@ -45,7 +45,7 @@ open ConcreteCategory
 Given \`\`h : SimplicialObject.Homotopy f g`where`f`and`g`are morphisms of simplicial sets`X ⟶
 Y`, we define an edge  `ofSimplicialObjectHomotopy h x`connecting`f.app \_ x`and`g.app \_
 x`for any`x : X
-‍\_⦋0⦌`. If  `e`is an edge from`x`to`y`, we obtain a diagram involving edges which gives a commutative diagram in the fundamental groupoid (see the lemma  `FundamentalGroupoid.comm\_of\_ofSimplicialObjectHomotopy\`):
+\_⦋0⦌`. If  `e`is an edge from`x`to`y`, we obtain a diagram involving edges which gives a commutative diagram in the fundamental groupoid (see the lemma  `FundamentalGroupoid.comm\_of\_ofSimplicialObjectHomotopy\`):
 
 ```
 f.app _ x ---> g.app _ x

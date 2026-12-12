@@ -41,8 +41,8 @@ A corollary of `Subgroup.exists_finiteIndex_of_leftCoset_cover` is:
 This can be used to show that an algebraic extension of fields is determined by the
 set of all minimal polynomials (not proved here).
 
-‍\[1\] \[Neumann-1954\], _Groups Covered By Permutable Subsets_, Lemma 4.1 ‍\[2\] [
-https://mathoverflow.net/a/17398/3332](https://mathoverflow.net/a/17398/3332) ‍\[3\] [
+\[1\] \[Neumann-1954\], _Groups Covered By Permutable Subsets_, Lemma 4.1 \[2\] [
+https://mathoverflow.net/a/17398/3332](https://mathoverflow.net/a/17398/3332) \[3\] [
 http://alpha.math.uga.edu/~pete/Neumann54.pdf](http://alpha.math.uga.edu/~pete/Neumann54.pdf)
 -/
 

@@ -34,12 +34,12 @@ For `F` a QPF, we define `Cofix F α` in terms of the M-type of the polynomial f
 We define the relation `Mcongr` and take its quotient as the definition of `Cofix F α`.
 
 `Mcongr` is taken as the weakest bisimulation on M-type. See
-‍\[avigad-carneiro-hudon2019\] for more details.
+\[avigad-carneiro-hudon2019\] for more details.
 
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  ‍\[_Data Types as Quotients of Polynomial Functors_\]\[avigad-carneiro-hudon2019\]
+  \[_Data Types as Quotients of Polynomial Functors_\]\[avigad-carneiro-hudon2019\]
 -/
 
 @[expose] public section

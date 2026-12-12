@@ -46,9 +46,9 @@ deterministic, the equation fails.
 
 ## References
 
-* ‍\[A synthetic approach to
+* \[A synthetic approach to
   Markov kernels, conditional independence and theorems on sufficient statistics\]\[fritz2020\]
-* ‍\[Moss and Perrone, _A category-theoretic proof of the ergodic decomposition
+* \[Moss and Perrone, _A category-theoretic proof of the ergodic decomposition
   theorem_\]\[moss2023\]
 -/
 

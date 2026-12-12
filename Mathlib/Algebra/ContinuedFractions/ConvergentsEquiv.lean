@@ -21,7 +21,7 @@ set_option doc.verso.suggestions false
 We show the equivalence of two computations of convergents (recurrence relation (`convs`) vs.
 direct evaluation (`convs'`)) for generalized continued fractions
 (`GenContFract`s) on linear ordered fields. We follow the proof from
-‍\[hardy2008introduction\], Chapter 10. Here's a sketch:
+\[hardy2008introduction\], Chapter 10. Here's a sketch:
 
 Let `c` be a continued fraction `[h; (a₀, b₀), (a₁, b₁), (a₂, b₂),...]`, visually:
 $$`  c = h + \dfrac{a_0} {b_0 + \dfrac{a_1} {b_1 + \dfrac{a_2} {b_2 + \dfrac{a_3} {b_3 + \dots}}}}  `
@@ -57,7 +57,7 @@ The corresponding lemma in this file is `succ_nth_conv_eq_squashGCF_nth_conv`.
 ## References
 
 * https://en.wikipedia.org/wiki/Generalized\_continued\_fraction
-* ‍\[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
+* \[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
   Joseph_\]\[hardy2008introduction\]
 
 ## Tags

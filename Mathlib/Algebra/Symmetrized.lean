@@ -30,7 +30,7 @@ See `SymmetricAlgebra` instead if you are looking for the symmetric algebra of a
 
 ## References
 
-* ‍\[Hanche-Olsen and Størmer, Jordan Operator Algebras\]\[hancheolsenstormer1984\]
+* \[Hanche-Olsen and Størmer, Jordan Operator Algebras\]\[hancheolsenstormer1984\]
 -/
 
 @[expose] public section

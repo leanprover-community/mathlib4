@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 # Sub-Gaussian random variables
 
 This presentation of sub-Gaussian random variables is inspired by section 2.5 of
-‍\[vershynin2018high\]. Let `X` be a random variable. Consider the following five properties, in
+\[vershynin2018high\]. Let `X` be a random variable. Consider the following five properties, in
 which `Kᵢ` are positive reals,
 
 * (i) for all `t ≥ 0`, `ℙ(|X| ≥ t) ≤ 2 * exp(-t^2 / K₁^2)`,
@@ -121,7 +121,7 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* ‍\[R. Vershynin, _High-dimensional probability: An introduction with applications in data
+* \[R. Vershynin, _High-dimensional probability: An introduction with applications in data
   science_\]\[vershynin2018high\]
 -/
 

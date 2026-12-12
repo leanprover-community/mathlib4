@@ -18,17 +18,17 @@ set_option doc.verso.suggestions false
 This file provides the Serre construction of Lie algebras from Cartan matrices.
 Given a Cartan matrix `A`, we construct a Lie algebra as a quotient of the free Lie algebra
 on generators `{H_i, E_i, F_i}` by the Serre relations:
-‍\$\$
-‍\\begin\{align\}
-‍\[H\_i, H\_j\] &= 0\\
-‍\[E\_i, F\_i\] &= H\_i\\
-‍\[E\_i, F\_j\] &= 0 \\quad\\text\{if $`i \ne j`\}\\
-‍\[H\_i, E\_j\] &= A\_\{ij\}E\_j\\
-‍\[H\_i, F\_j\] &= -A\_\{ij\}F\_j\\
+\$\$
+\\begin\{align\}
+\[H\_i, H\_j\] &= 0\\
+\[E\_i, F\_i\] &= H\_i\\
+\[E\_i, F\_j\] &= 0 \\quad\\text\{if $`i \ne j`\}\\
+\[H\_i, E\_j\] &= A\_\{ij\}E\_j\\
+\[H\_i, F\_j\] &= -A\_\{ij\}F\_j\\
 ad(E\_i)^\{1 - A\_\{ij\}\}(E\_j) &= 0 \\quad\\text\{if $`i \ne j`\}\\
 ad(F\_i)^\{1 - A\_\{ij\}\}(F\_j) &= 0 \\quad\\text\{if $`i \ne j`\}\\
-‍\\end\{align\}
-‍\$\$
+\\end\{align\}
+\$\$
 
 ## Main definitions
 
@@ -52,9 +52,9 @@ However the difference is illusory since the construction stays inside the Lie s
 
 ## References
 
-* ‍\[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_\]\[bourbaki1968\]
-* ‍\[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_\]\[bourbaki1975b\] chapter VIII, §4.3
-* ‍\[J.P. Serre, _Complex Semisimple Lie Algebras_\]\[serre1965\] chapter VI, appendix
+* \[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_\]\[bourbaki1968\]
+* \[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_\]\[bourbaki1975b\] chapter VIII, §4.3
+* \[J.P. Serre, _Complex Semisimple Lie Algebras_\]\[serre1965\] chapter VI, appendix
 
 ## Tags
 

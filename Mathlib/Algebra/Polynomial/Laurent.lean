@@ -54,14 +54,14 @@ Any comments or suggestions for improvements is greatly appreciated!
 
 ## TODO
 
-Lots is missing! ‍\-- (Riccardo) add inclusion into Laurent series. ‍\-- A "better" definition of
-`trunc` would be as an `R`-linear map.  This works: ‍\-- 
+Lots is missing! \-- (Riccardo) add inclusion into Laurent series. \-- A "better" definition of
+`trunc` would be as an `R`-linear map.  This works: \--
 `--  def trunc : R[T;T⁻¹] →[R] R[X] := --    refine (?_ : R[ℕ] →[R] R[X]).comp ?_ --    · exact ⟨(toFinsuppIso R).symm, by simp⟩ --    · refine ⟨fun r ↦ comapDomain _ r --        (Set.injOn_of_injective (fun _ _ ↦ Int.ofNat.inj) _), ?_⟩ --      exact fun r f ↦ comapDomain_smul .. --  `
-‍\--  but it would make sense to bundle the maps better, for a smoother user experience. ‍\--  I
-(DT) did not have the strength to embark on this (possibly short!) journey, after getting to ‍\-- 
-this stage of the Laurent process! ‍\--  This would likely involve adding a `comapDomain` analogue
-of ‍\--  `AddMonoidAlgebra.mapDomainAlgHom` and an `R`-linear version of ‍\-- 
-`Polynomial.toFinsuppIso`. ‍\-- Add
+\--  but it would make sense to bundle the maps better, for a smoother user experience. \--  I
+(DT) did not have the strength to embark on this (possibly short!) journey, after getting to \--
+this stage of the Laurent process! \--  This would likely involve adding a `comapDomain` analogue
+of \--  `AddMonoidAlgebra.mapDomainAlgHom` and an `R`-linear version of \--
+`Polynomial.toFinsuppIso`. \-- Add
 `degree, intDegree, intTrailingDegree, leadingCoeff, trailingCoeff,...`.
 -/
 

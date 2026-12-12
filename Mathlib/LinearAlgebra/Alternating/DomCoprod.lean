@@ -118,7 +118,7 @@ theorem domCoprod.summand_eq_zero_of_smul_invariant (a : Mᵢ [⋀^ιa]→ₗ[R'
 Like `MultilinearMap.domCoprod`, but ensures the result is also alternating.
 
 Note that this is usually defined (for instance, as used in Proposition 22.24 in
-‍\[Gallier2011Notes\]) over integer indices `ιa = Fin n` and `ιb = Fin m`, as
+\[Gallier2011Notes\]) over integer indices `ιa = Fin n` and `ιb = Fin m`, as
 $$`  (f \wedge g)(u_1, \ldots, u_{m+n}) = \sum_{\operatorname{shuffle}(m, n)} \operatorname{sign}(\sigma) f(u_{\sigma(1)}, \ldots, u_{\sigma(m)}) g(u_{\sigma(m+1)}, \ldots, u_{\sigma(m+n)}),  `
 where $`\operatorname{shuffle}(m, n)` consists of all permutations of $`[1, m+n]` such that
 $`\sigma(1) < \cdots < \sigma(m)` and $`\sigma(m+1) < \cdots < \sigma(m+n)`.

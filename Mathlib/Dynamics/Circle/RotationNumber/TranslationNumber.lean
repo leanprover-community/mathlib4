@@ -86,7 +86,7 @@ preserving circle homeomorphisms for two reasons:
 
 ## References
 
-* ‍\[Étienne Ghys, Groupes d'homéomorphismes du cercle et cohomologie bornée\]\[ghys87:groupes\]
+* \[Étienne Ghys, Groupes d'homéomorphismes du cercle et cohomologie bornée\]\[ghys87:groupes\]
 
 ## TODO
 

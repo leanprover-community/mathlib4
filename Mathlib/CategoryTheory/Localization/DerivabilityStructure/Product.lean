@@ -33,8 +33,8 @@ variables (e.g. the tensor product as a bifunctor).
 
 ## References
 
-* ‍\[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_\]\[KahnMaltsiniotis2008\]
-* ‍\[Joël Riou, _Formalization of derived categories in \{Lean\}/mathlib_\]\[riou-2025\]
+* \[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_\]\[KahnMaltsiniotis2008\]
+* \[Joël Riou, _Formalization of derived categories in \{Lean\}/mathlib_\]\[riou-2025\]
 -/
 
 @[expose] public section

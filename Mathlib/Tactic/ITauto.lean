@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-‍\[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_\]\[dyckhoff\_1992\].
+\[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_\]\[dyckhoff\_1992\].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions

@@ -45,7 +45,7 @@ The `sup_inf_sdiff` and `inf_inf_sdiff` axioms for the relative complement opera
 `GeneralizedBooleanAlgebra` are taken from
 [Wikipedia](https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations).
 
-‍\[Stone's paper introducing generalized Boolean algebras\]\[Stone1935\] does not define a relative
+\[Stone's paper introducing generalized Boolean algebras\]\[Stone1935\] does not define a relative
 complement operator `a \ b` for all `a`, `b`. Instead, the postulates there amount to an assumption
 that for all `a, b : α` where `a ≤ b`, the equations `x ⊔ a = b` and `x ⊓ a = ⊥` have a solution
 `x`. `Disjoint.sdiff_unique` proves that this `x` is in fact `b \ a`.
@@ -54,8 +54,8 @@ that for all `a, b : α` where `a ≤ b`, the equations `x ⊔ a = b` and `x ⊓
 
 * [
   https://en.wikipedia.org/wiki/Boolean\_algebra\_(structure)#Generalizations](https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations)
-* ‍\[_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone\]\[Stone1935\]
-* ‍\[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
+* \[_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone\]\[Stone1935\]
+* \[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
 
 ## Tags
 

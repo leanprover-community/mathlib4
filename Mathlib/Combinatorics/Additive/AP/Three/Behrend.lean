@@ -39,9 +39,9 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* ‍\[Bryan Gillespie, _Behrend’s Construction_\]
+* \[Bryan Gillespie, _Behrend’s Construction_\]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* ‍\[F. A. Behrend, _On sets of integers which contain no three terms in arithmetical
+* \[F. A. Behrend, _On sets of integers which contain no three terms in arithmetical
   progression_\]\[behrend1946\]
 * [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 

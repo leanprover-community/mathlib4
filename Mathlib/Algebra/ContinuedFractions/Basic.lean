@@ -37,7 +37,7 @@ convergents. We follow the naming conventions from Wikipedia and \[wall2018analy
 
 * [
   https://en.wikipedia.org/wiki/Generalized\_continued\_fraction](https://en.wikipedia.org/wiki/Generalized_continued_fraction)
-* ‍\[Wall, H.S., _Analytic Theory of Continued Fractions_\]\[wall2018analytic\]
+* \[Wall, H.S., _Analytic Theory of Continued Fractions_\]\[wall2018analytic\]
 
 ## Tags
 

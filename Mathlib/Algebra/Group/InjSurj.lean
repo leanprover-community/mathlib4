@@ -146,7 +146,7 @@ and `*` to a monoid.  See note \[reducible non-instances\].
 /--
 A type endowed with `0` and `+` is an additive monoid, if it admits an
 injective map that preserves `0` and `+` to an additive monoid. See note
-‍\[reducible non-instances\].
+\[reducible non-instances\].
 -/]
 protected abbrev monoid [Monoid M₂] (f : M₁ → M₂) (hf : Injective f) (one : f 1 = 1)
     (mul : ∀ x y, f (x * y) = f x * f y) (npow : ∀ (x) (n : ℕ), f (x ^ n) = f x ^ n) : Monoid M₁ :=
@@ -263,7 +263,7 @@ protected abbrev divInvMonoid [DivInvMonoid M₂] (f : M₁ → M₂) (hf : Inje
 /--
 A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivInvOneMonoid` if it admits an injective
 map that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvOneMonoid`. See note
-‍\[reducible non-instances\].
+\[reducible non-instances\].
 -/
 @[to_additive
 /-- A type endowed with `0`, `+`, unary `-`, and binary `-` is a
@@ -474,7 +474,7 @@ protected abbrev group [Group M₁] (f : M₁ → M₂) (hf : Surjective f) (one
 /--
 A type endowed with `1`, `*`, `⁻¹`, and `/` is a commutative group, if it admits a surjective
 map that preserves `1`, `*`, `⁻¹`, and `/` from a commutative group. See note
-‍\[reducible non-instances\].
+\[reducible non-instances\].
 -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive commutative group, if it

@@ -35,7 +35,7 @@ This is \[L. Positselski, _Notes On Limits of Accessible Categories_, Theorem
 
 ## References
 
-* ‍\[L. Positselski, _Notes On Limits of Accessible Categories_\]\[positselski2024\]
+* \[L. Positselski, _Notes On Limits of Accessible Categories_\]\[positselski2024\]
 
 ## TODOs
 
@@ -830,7 +830,7 @@ a functor out of Λ. This is similar to the construction `ISeg.ξ`: the value at
 (recall that `Sᵢ` is a `PartialChainUpTo κ Λ E i`).
 
 Functors constructed this way are going to be the chains that we use for the proof of
-‍\[positselski2024\], 4.5.
+\[positselski2024\], 4.5.
 -/
 @[implicit_reducible]
 def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where

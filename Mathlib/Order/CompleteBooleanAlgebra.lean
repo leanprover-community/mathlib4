@@ -48,7 +48,7 @@ distributive lattice.
 ## References
 
 * [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* ‍\[Francis Borceux, _Handbook of Categorical Algebra III_\]\[borceux-vol3\]
+* \[Francis Borceux, _Handbook of Categorical Algebra III_\]\[borceux-vol3\]
 -/
 
 @[expose] public section
