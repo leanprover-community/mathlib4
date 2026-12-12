@@ -5,9 +5,9 @@ Authors: Christopher Hoskin
 -/
 module
 
+public import Mathlib.Order.ChainCompletePartialOrder
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Defs
-public import Mathlib.Order.OmegaCompletePartialOrder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
