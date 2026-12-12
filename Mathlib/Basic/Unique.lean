@@ -9,6 +9,9 @@ public import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Tactic.Inhabit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Types with a unique term
 
@@ -72,7 +75,7 @@ a `Unique α` instance. This is a def because the typeclass search cannot
 arbitrarily invent the `a : α` term. Nevertheless, these instances are all
 equivalent by `Unique.Subsingleton.unique`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev uniqueOfSubsingleton {α : Sort*} [Subsingleton α] (a : α) : Unique α where
   default := a
   uniq _ := Subsingleton.elim _ _

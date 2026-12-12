@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.QuasiSeparated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compact sets
 
@@ -47,7 +50,7 @@ instance : SetLike (Compacts α) α where
 
 instance : PartialOrder (Compacts α) := .ofSetLike (Compacts α)
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Compacts α) : Set α := s
 
 initialize_simps_projections Compacts (carrier → coe, as_prefix coe)
@@ -424,7 +427,7 @@ instance : SetLike (NonemptyCompacts α) α where
 
 instance : PartialOrder (NonemptyCompacts α) := .ofSetLike (NonemptyCompacts α)
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : NonemptyCompacts α) : Set α := s
 
 initialize_simps_projections NonemptyCompacts (carrier → coe, as_prefix coe, as_prefix toCompacts)
@@ -673,7 +676,7 @@ instance : SetLike (PositiveCompacts α) α where
 
 instance : PartialOrder (PositiveCompacts α) := .ofSetLike (PositiveCompacts α)
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : PositiveCompacts α) : Set α := s
 
 initialize_simps_projections PositiveCompacts (carrier → coe, as_prefix coe, as_prefix toCompacts)
@@ -803,7 +806,7 @@ instance : SetLike (CompactOpens α) α where
 
 instance : PartialOrder (CompactOpens α) := .ofSetLike (CompactOpens α)
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : CompactOpens α) : Set α := s
 
 initialize_simps_projections CompactOpens (carrier → coe, as_prefix coe, as_prefix toCompacts)

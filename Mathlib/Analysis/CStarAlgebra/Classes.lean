@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 public import Mathlib.Topology.Algebra.StarSubalgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Classes of C⋆-algebras
 
 This file defines classes for complex C⋆-algebras. These are (unital or non-unital, commutative or
@@ -83,7 +86,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [NonUnitalCStarAlgebra A] [IsMulCommutative A] :
     NonUnitalCommCStarAlgebra A where
 
@@ -94,7 +97,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [CStarAlgebra A] [IsMulCommutative A] :
     CommCStarAlgebra A where
 
