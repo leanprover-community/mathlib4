@@ -5,11 +5,11 @@ Authors: Vasilii Nesterov
 -/
 module
 
+public meta import Batteries.Tactic.GeneralizeProofs
 public meta import Mathlib.Util.AtomM
 public meta import Mathlib.Util.Qq
 public meta import Std.Data.HashMap.AdditionalOperations
 public import Batteries.Data.List.Pairwise
-public import Batteries.Tactic.GeneralizeProofs
 public import Mathlib.Tactic.Order.CollectFacts
 
 set_option doc.verso true

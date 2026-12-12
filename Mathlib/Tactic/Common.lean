@@ -13,8 +13,8 @@ public meta import Plausible
 
 -- Import common Batteries tactics and commands
 public import Batteries.Tactic.Basic
-public import Batteries.Tactic.Case
-public import Batteries.Tactic.GeneralizeProofs
+public meta import Batteries.Tactic.Case
+public meta import Batteries.Tactic.GeneralizeProofs
 
 -- Import Batteries code actions
 public meta import Batteries.CodeAction
@@ -62,7 +62,7 @@ public import Mathlib.Tactic.Find
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.GRewrite
-public import Mathlib.Tactic.GrindAttrs
+public meta import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.GuardGoalNums
 public import Mathlib.Tactic.GuardHypNums
 public import Mathlib.Tactic.HigherOrder

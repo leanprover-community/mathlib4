@@ -5,10 +5,10 @@ Authors: Kim Morrison
 -/
 module
 
+public meta import Batteries.Linter.UnreachableTactic
 public meta import Lean.Meta.Tactic.TryThis
 public meta import Mathlib.Lean.Elab.InfoTree
 public meta import Qq.MatchImpl
-public import Batteries.Linter.UnreachableTactic
 public import Mathlib.Tactic.Basic
 
 set_option doc.verso true
