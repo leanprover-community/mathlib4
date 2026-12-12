@@ -154,13 +154,8 @@ theorem rank_eq (hA : A.IsPivotedBy l) : A.rank = #{i | l i ≠ ⊤} := by
     intro i j hij
     exact (hlead i).1 _
       ((WithTop.untop_lt_untop_iff _ _).mpr (hA.strictMonoOn j.property i.property hij))
-  have hdet : (A.submatrix Subtype.val g).det ≠ 0 := by
-    rw [det_of_isUpperTriangular htri]
-    exact prod_ne_zero_iff.mpr fun i _ => (hlead i).2
-  calc #{i | l i ≠ ⊤}
-      = (A.submatrix Subtype.val g).rank := by
-        rw [rank_of_det_ne_zero hdet, Fintype.card_subtype]
-    _ ≤ A.rank := rank_submatrix_le A Subtype.val g
+  simpa [Fintype.card_subtype] using
+    A.card_le_rank_of_isUpperTriangular htri fun _ ↦ (hlead _).2
 
 end IsPivotedBy
 
