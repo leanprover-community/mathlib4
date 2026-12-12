@@ -11,6 +11,9 @@ public meta import Lean.Parser.Command
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linter against deprecated syntax
 
@@ -45,7 +48,8 @@ open Lean Elab Linter
 
 namespace Mathlib.Linter.Style
 
-/-- The option `linter.style.refine` of the deprecated syntax linter flags usages of
+/--
+The option `linter.style.refine` of the deprecated syntax linter flags usages of
 the `refine'` tactic.
 
 The tactics `refine`, `apply` and `refine'` are similar, but they handle metavariables slightly
@@ -111,7 +115,8 @@ public register_option linter.style.nativeDecide : Bool := {
   descr := "deprecated: use the `linter.style.native` option instead"
 }
 
-/-- The option `linter.style.maxHeartbeats` of the deprecated syntax linter flags usages of
+/--
+The option `linter.style.maxHeartbeats` of the deprecated syntax linter flags usages of
 `set_option <name-containing-maxHeartbeats> n in cmd` that do not add a comment explaining
 the reason for the modification of the `maxHeartbeats`.
 
@@ -218,7 +223,8 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
 
 -- TODO: Remove this `set_option` with `linter.style.nativeDecide`.
 set_option linter.deprecated false in
-/-- The deprecated syntax linter flags usages of deprecated syntax and suggests
+/--
+The deprecated syntax linter flags usages of deprecated syntax and suggests
 replacement syntax. For each individual case, linting can be turned on or off separately.
 
 * `refine'`, superseded by `refine` and `apply` (controlled by `linter.style.refine`)

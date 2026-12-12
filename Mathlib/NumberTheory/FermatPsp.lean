@@ -27,9 +27,9 @@ Numbers which are Fermat pseudoprimes to all bases are known as Carmichael numbe
 
 The main definitions for this file are
 
-- `Nat.ProbablePrime`: A number `n` is a probable prime to base `b` if it passes the Fermat
+* `Nat.ProbablePrime`: A number `n` is a probable prime to base `b` if it passes the Fermat
   primality test; that is, if `n` divides `b ^ (n - 1) - 1`
-- `Nat.FermatPsp`: A number `n` is a pseudoprime to base `b` if it is a probable prime to base `b`,
+* `Nat.FermatPsp`: A number `n` is a pseudoprime to base `b` if it is a probable prime to base `b`,
   is composite, and is coprime with `b` (this last condition is automatically true if `n` divides
   `b ^ (n - 1) - 1`, but some sources include it in the definition).
 
@@ -39,7 +39,7 @@ that 0 and 1 are probable primes to any base.
 
 The main theorems are
 
-- `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
+* `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
 -/
 
 @[expose] public section
@@ -114,7 +114,8 @@ theorem probablePrime_iff_modEq (n : ℕ) {b : ℕ} (h : 1 ≤ b) :
   · intro h₁
     exact mod_cast Nat.ModEq.dvd h₁
 
-/-- If `n` is a Fermat pseudoprime to base `b`, then `n` is coprime with `b`, assuming that `b` is
+/--
+If `n` is a Fermat pseudoprime to base `b`, then `n` is coprime with `b`, assuming that `b` is
 positive.
 
 This lemma is a small wrapper based on `coprime_of_probablePrime`
@@ -176,7 +177,8 @@ private theorem bp_helper {b p : ℕ} (hb : 0 < b) (hp : 1 ≤ p) :
 
 end HelperLemmas
 
-/-- Given a prime `p` which does not divide `b * (b ^ 2 - 1)`, we can produce a number `n` which is
+/--
+Given a prime `p` which does not divide `b * (b ^ 2 - 1)`, we can produce a number `n` which is
 larger than `p` and pseudoprime to base `b`. We do this by defining
 `n = ((b ^ p - 1) / (b - 1)) * ((b ^ p + 1) / (b + 1))`
 

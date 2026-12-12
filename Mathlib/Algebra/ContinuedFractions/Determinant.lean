@@ -13,12 +13,12 @@ public import Mathlib.Tactic.Ring
 /-!
 # Determinant Formula for Generalized Continued Fraction
 
-We derive the so-called *determinant formula* for `GenContFract`:
+We derive the so-called _determinant formula_ for `GenContFract`:
 `Aₙ * Bₙ₊₁ - Bₙ * Aₙ₊₁ = (-a₀) * (-a₁) * .. * (-aₙ)`.
 
 ## References
 
-- https://en.wikipedia.org/wiki/Generalized_continued_fraction#The_determinant_formula
+* https://en.wikipedia.org/wiki/Generalized_continued_fraction#The_determinant_formula
 -/
 
 public section

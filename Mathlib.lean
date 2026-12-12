@@ -1121,8 +1121,11 @@ public import Mathlib.Algebra.Order.Monoid.Units
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import Mathlib.Algebra.Order.Monovary
 public import Mathlib.Algebra.Order.Nonneg.Basic
+public import Mathlib.Algebra.Order.Nonneg.CompleteLattice
+public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Algebra.Order.Nonneg.Floor
+public import Mathlib.Algebra.Order.Nonneg.Interval
 public import Mathlib.Algebra.Order.Nonneg.Lattice
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Algebra.Order.Nonneg.Ring
@@ -1787,6 +1790,7 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Note
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Orthogonal
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
@@ -2411,6 +2415,7 @@ public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import Mathlib.Analysis.Polynomial.Norm
 public import Mathlib.Analysis.Polynomial.Order
 public import Mathlib.Analysis.Polynomial.SignRight
+public import Mathlib.Analysis.Polynomial.Sturm
 public import Mathlib.Analysis.Quaternion
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Analysis.RCLike.BoundedContinuous
@@ -5381,6 +5386,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Cartan
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
+public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Realisation
 public import Mathlib.LinearAlgebra.Matrix.CharP
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
@@ -8598,6 +8604,7 @@ public import Mathlib.Topology.Order.Monotone
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.NhdsSet
+public import Mathlib.Topology.Order.Nonneg
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Order.OrderClosedExtr
 public import Mathlib.Topology.Order.PartialSups

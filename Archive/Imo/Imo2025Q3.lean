@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.LSeries.PrimesInAP
 public import Mathlib.NumberTheory.Multiplicity
 public import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2025 Q3
 

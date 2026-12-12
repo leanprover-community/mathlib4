@@ -11,11 +11,14 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A "module topology" for modules over a topological ring
 
 If `R` is a topological ring acting on an additive abelian group `A`, we define the
-*module topology* to be the finest topology on `A` making both the maps
+_module topology_ to be the finest topology on `A` making both the maps
 `• : R × A → A` and `+ : A × A → A` continuous (with all the products having the
 product topology). Note that `- : A → A` is also automatically continuous as it is `a ↦ (-1) • a`.
 
@@ -29,7 +32,7 @@ so I expand some of the details here.
 First note that the definition makes sense in far more generality (for example `R` just needs to
 be a topological space acting on an additive monoid).
 
-Next note that there *is* a finest topology with this property! Indeed, topologies on a fixed
+Next note that there _is_ a finest topology with this property! Indeed, topologies on a fixed
 type form a complete lattice (infinite infs and sups exist). So if `τ` is the Inf of all
 the topologies on `A` which make `+` and `•` continuous, then the claim is that `+` and `•`
 are still continuous for `τ` (note that topologies are ordered so that finer topologies
@@ -41,7 +44,7 @@ However pushforward and products are monotone, so `τ × τ ≤ σ × σ`, and t
 `σ × σ` is `≤ σ` because that's precisely the statement that `+` is continuous for `σ`.
 The proof for `•` follows mutatis mutandis.
 
-A *topological module* for a topological ring `R` is an `R`-module `A` with a topology
+A _topological module_ for a topological ring `R` is an `R`-module `A` with a topology
 making `+` and `•` continuous. The discussion so far has shown that the module topology makes
 an `R`-module `A` into a topological module, and moreover is the finest topology with this property.
 
