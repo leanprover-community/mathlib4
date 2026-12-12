@@ -175,6 +175,15 @@ theorem IsRegularOfDegree.enatCard_mul_eq_two_mul_encard_edgeSet (hd : G.IsRegul
     exact Set.infinite_univ
   simp [ENat.card_eq_top_of_infinite, this.encard_eq, hd0]
 
+/--
+The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
+times `d` is twice the number of edges. Both sides are `0` if the graph is infinite.
+-/
+theorem IsRegularOfDegree.natCard_mul_eq_two_mul_ncard_edgeSet (hd : G.IsRegularOfDegree d) :
+    Nat.card V * d = 2 * G.edgeSet.ncard := by
+  simpa [Set.ncard_def, ENat.toNat_mul] using
+    congr(ENat.toNat $hd.enatCard_mul_eq_two_mul_encard_edgeSet)
+
 end LocallyFinite
 
 /-- The handshaking lemma.  See also `SimpleGraph.sum_degrees_eq_twice_card_edges`. -/
