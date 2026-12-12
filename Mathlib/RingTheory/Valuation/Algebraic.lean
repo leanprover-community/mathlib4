@@ -41,8 +41,8 @@ public theorem exists_map_pow_eq_map_algebraMap_of_isAlgebraic {x : A} (hx : IsA
       (by simp [minpoly.monic hx.isIntegral, hx0]) ((congrArg v hne).trans (map_zero v))
   simp only [Algebra.smul_def, map_mul, map_pow] at hv
   rw [Finset.mem_range, Nat.lt_add_one_iff] at hid hjd
-  wlog hji : j < i generalizing i j with ih
-  · exact ih j hjd i hid hij.symm hj0 hi0 hv.symm (by order)
+  wlog hji : j < i generalizing i j replacing hij with ih
+  · exact ih j hjd i hid hj0 hi0 hv.symm (by order)
   refine ⟨i - j, (minpoly K x).coeff j / (minpoly K x).coeff i,
     Nat.sub_pos_of_lt hji, (Nat.sub_le _ _).trans hid, ?_⟩
   rw [pow_sub_of_lt (v x) hji, ← comap_apply, map_div₀, comap_apply, comap_apply, ← div_eq_mul_inv]

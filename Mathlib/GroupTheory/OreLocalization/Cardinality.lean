@@ -40,8 +40,8 @@ theorem oreDiv_one_surjective_of_finite_left [Finite S] :
     Surjective (fun x ↦ x /ₒ (1 : ↥S) : X → OreLocalization S X) := by
   refine OreLocalization.ind fun x s ↦ ?_
   obtain ⟨i, j, hne, heq⟩ := Finite.exists_ne_map_eq_of_infinite (α := ℕ) (s ^ ·)
-  wlog! hlt : j < i generalizing i j
-  · exact this j i hne.symm heq.symm (hne.lt_of_le hlt)
+  wlog! hlt : j < i generalizing i j replacing hne
+  · exact this j i heq.symm (hne.lt_of_le hlt)
   use s ^ (i - (j + 1)) • x
   rw [oreDiv_eq_iff]
   refine ⟨s ^ j, (s ^ (j + 1)).val, ?_, ?_⟩
@@ -54,8 +54,8 @@ theorem oreDiv_one_surjective_of_finite_right [Finite X] :
     Surjective (fun x ↦ x /ₒ (1 : ↥S) : X → OreLocalization S X) := by
   refine OreLocalization.ind fun x s ↦ ?_
   obtain ⟨i, j, hne, heq⟩ := Finite.exists_ne_map_eq_of_infinite (α := ℕ) (s ^ · • x)
-  wlog! hlt : j < i generalizing i j
-  · exact this j i hne.symm heq.symm (hne.lt_of_le hlt)
+  wlog! hlt : j < i generalizing i j replacing hne
+  · exact this j i heq.symm (hne.lt_of_le hlt)
   use s ^ (i - (j + 1)) • x
   rw [oreDiv_eq_iff]
   refine ⟨s ^ j, (s ^ (j + 1)).val, ?_, ?_⟩

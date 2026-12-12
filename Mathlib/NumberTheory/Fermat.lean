@@ -111,8 +111,8 @@ From a letter to Euler, see page 37 in {cite "juskevic2022"}[Juškevič–Winter
 -/
 theorem coprime_fermatNumber_fermatNumber {m n : ℕ} (hmn : m ≠ n) :
     Coprime (fermatNumber m) (fermatNumber n) := by
-  wlog hmn' : m < n
-  · simpa only [coprime_comm] using this hmn.symm (by lia)
+  wlog hmn' : m < n replacing hmn
+  · simpa only [coprime_comm] using this (by lia : n < m)
   let d := (fermatNumber m).gcd (fermatNumber n)
   have h_n : d ∣ fermatNumber n := gcd_dvd_right ..
   have h_m : d ∣ 2 := (Nat.dvd_add_right <| (gcd_dvd_left _ _).trans <| dvd_prod_of_mem _

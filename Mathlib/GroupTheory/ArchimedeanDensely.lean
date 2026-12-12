@@ -364,10 +364,8 @@ lemma LinearOrderedAddCommGroup.wellFoundedOn_setOfPred_le_lt_iff_nonempty_discr
       rw [LinearOrderedAddCommGroup.discrete_iff_not_denselyOrdered]
       intro hd
       obtain ⟨y, hy⟩ := exists_ne (0 : G)
-      wlog! hy' : 0 < y generalizing y
-      · refine this (-y) ?_ ?_
-        · simp [hy]
-        · simp [lt_of_le_of_ne hy' hy]
+      wlog! hy' : 0 < y generalizing y replacing hy
+      · exact this (-y) (by simp [lt_of_le_of_ne hy' hy])
       obtain ⟨⟨z, hz⟩, hz', hz''⟩ := h ({x | ⟨0, le_rfl⟩ < x}) ⟨⟨y, hy'.le⟩, hy'⟩
       obtain ⟨w, hw, hw'⟩ := exists_between hz'
       exact hz'' ⟨w, hw.le⟩ hw hw'
