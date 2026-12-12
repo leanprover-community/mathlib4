@@ -177,6 +177,9 @@ theorem normDet_eq_zero_tfae (f : U →ₗ[𝕜] V) :
   tfae_have 2 ↔ 6 := ker_eq_bot.not
   tfae_finish
 
+theorem normDet_pos_iff_injective {f : U →ₗ[𝕜] V} : 0 < f.normDet ↔ Function.Injective f :=
+  f.normDet_nonneg.lt_iff_ne'.trans (f.normDet_ne_zero_tfae.out 1 5)
+
 /--
 `LinearMap.normDet` can be calculated with any pair of orthonormal basis if the domain and the
 codomain have equal dimension.
@@ -437,9 +440,49 @@ theorem euclideanHausdorffMeasure_image_eq_normDet_mul_volume [MeasurableSpace U
     μHE[finrank ℝ U] (f '' s) = ENNReal.ofReal f.normDet * volume s := by
   rw [f.euclideanHausdorffMeasure_image, InnerProductSpace.euclideanHausdorffMeasure_eq_volume]
 
+/--
+The pushforward of the Lebesgue measure along an injective linear map is the Euclidean Hausdorff
+measure on its range, scaled by the inverse of `LinearMap.normDet`.
+-/
+theorem map_volume_eq_smul_euclideanHausdorffMeasure [MeasurableSpace U] [BorelSpace U]
+    [MeasurableSpace V] [BorelSpace V] {f : U →ₗ[ℝ] V} (hf : Function.Injective f) :
+    map f volume = ENNReal.ofReal f.normDet⁻¹ • μHE[finrank ℝ U].restrict (Set.range f) := by
+  have hpos := normDet_pos_iff_injective.2 hf
+  have hemb : MeasurableEmbedding f :=
+    (isClosedEmbedding_of_injective (ker_eq_bot.2 hf)).measurableEmbedding
+  ext s hs
+  rw [hemb.map_apply, smul_apply, Measure.restrict_apply hs, ← Set.image_preimage_eq_inter_range,
+    f.euclideanHausdorffMeasure_image_eq_normDet_mul_volume, smul_eq_mul, ← mul_assoc,
+    ← ENNReal.ofReal_mul (inv_nonneg.2 hpos.le), inv_mul_cancel₀ hpos.ne', ENNReal.ofReal_one,
+    one_mul]
+
 end Real
 
 end LinearMap
+
+namespace LinearEquiv
+
+theorem normDet_pos {𝕜 U V : Type*} [RCLike 𝕜] [NormedAddCommGroup U] [InnerProductSpace 𝕜 U]
+    [FiniteDimensional 𝕜 U] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (f : U ≃ₗ[𝕜] V) :
+    0 < f.toLinearMap.normDet :=
+  LinearMap.normDet_pos_iff_injective.2 f.injective
+
+open MeasureTheory Measure in
+/--
+The pushforward of the Lebesgue measure along a linear equivalence of real inner product spaces is
+the Lebesgue measure scaled by the inverse of `LinearMap.normDet`. See
+`MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar` for the version for endomorphisms,
+stated in terms of the determinant.
+-/
+theorem map_volume_eq_smul_volume {U V : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] [MeasurableSpace U] [BorelSpace U] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
+    (f : U ≃ₗ[ℝ] V) :
+    map f volume = ENNReal.ofReal f.toLinearMap.normDet⁻¹ • volume := by
+  simpa [f.finrank_eq, InnerProductSpace.euclideanHausdorffMeasure_eq_volume] using
+    f.toLinearMap.map_volume_eq_smul_euclideanHausdorffMeasure f.injective
+
+end LinearEquiv
 
 namespace AffineMap
 
