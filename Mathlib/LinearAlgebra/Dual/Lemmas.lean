@@ -228,7 +228,7 @@ instance instNontrivialDual [Nontrivial V] : Nontrivial (Dual K V) :=
 
 omit [Projective K V] in
 /-- For an example of a non-free projective `K`-module `V` for which the forward implication
-fails, see https://stacks.math.columbia.edu/tag/05WG#comment-9913. -/
+fails, see {url}`https://stacks.math.columbia.edu/tag/05WG#comment-9913`. -/
 theorem finite_dual_iff [Free K V] : Module.Finite K (Dual K V) ↔ Module.Finite K V := by
   refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩
   have ⟨⟨ι, b⟩⟩ := Free.exists_basis (R := K) (M := V)
