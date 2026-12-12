@@ -92,7 +92,6 @@ def hits (t : InfoTree) : CommandElabM (Array Hit) := do
 def ringHomOfClassLinter : Linter where
   run := withSetOptionIn fun _ => do
     unless Linter.getLinterValue linter.ringHomOfClass (← Linter.getLinterOptions) do return
-    unless (← getEnv).contains `RingHomClass.toRingHom do return
     if (← get).messages.hasErrors then return
     for t in ← getInfoTrees do
       -- A term is often recorded at several nested syntax nodes: in `(RingHom.ofClass f)` at
