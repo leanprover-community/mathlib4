@@ -334,6 +334,15 @@ lemma log_pow_left (b k n : ℕ) : log (b ^ k) n = log b n / k := by
       · rw [log_of_left_le_one hb, Nat.zero_div, log_of_left_le_one]
         rwa [Nat.pow_le_one_iff (Nat.ne_of_gt hk)]
 
+theorem pow_log_eq_self_iff {b n : ℕ} (hb : b ≠ 0) :
+    b ^ Nat.log b n = n ↔ n ∈ Set.range (b ^ ·) := by
+  refine ⟨fun hx ↦ ⟨_, hx⟩, ?_⟩
+  rintro ⟨n, rfl⟩
+  rw [← Nat.one_le_iff_ne_zero, le_iff_eq_or_lt] at hb
+  obtain rfl | hb := hb
+  · simp
+  · rw [log_pow hb]
+
 /-! ### Ceil logarithm -/
 
 /-- `clog b n`, is the upper logarithm of natural number `n` in base `b`. It returns the smallest
