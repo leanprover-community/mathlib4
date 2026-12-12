@@ -590,6 +590,14 @@ lemma codisjoint_iff_compl_le_right : Codisjoint x y ↔ xᶜ ≤ y :=
 
 end BooleanAlgebra
 
+--To avoid noncomputability poisoning from `Bool.completeBooleanAlgebra`
+instance Bool.instBiheytingAlgebra : BiheytingAlgebra Bool := inferInstance
+instance Bool.instHeytingAlgebra : HeytingAlgebra Bool := inferInstance
+instance Bool.instCoheytingAlgebra : CoheytingAlgebra Bool := inferInstance
+instance Bool.instGeneralizedHeytingAlgebra : GeneralizedHeytingAlgebra Bool := inferInstance
+instance Bool.instGeneralizedCoheytingAlgebra : GeneralizedCoheytingAlgebra Bool := inferInstance
+instance Bool.instHNot : HNot Bool := inferInstance
+
 instance Prod.instBooleanAlgebra [BooleanAlgebra α] [BooleanAlgebra β] :
     BooleanAlgebra (α × β) where
   __ := instDistribLattice α β
