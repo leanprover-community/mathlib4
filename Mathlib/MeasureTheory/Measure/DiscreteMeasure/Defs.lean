@@ -15,7 +15,7 @@ their closure properties.
 
 ## Main definitions
 
-* `Measure.discreteMeasure p x`: the measure `∑ i, p i • dirac (x i)`.
+* `Measure.discreteMeasure p x`: the measure `sum fun i ↦ p i • dirac (x i)`.
 * `IsDiscreteMeasure μ`: the typeclass stating that `∃ p : α → ℝ≥0∞, μ = discreteMeasure p id`.
 
 ## Main statements
