@@ -78,6 +78,44 @@ theorem frobeniusNumber_pair (cop : Coprime m n) (hm : 1 < m) (hn : 1 < n) :
       (by simp [cop.gcd_eq_one]) (by grind [pred_mul, mul_pred, pred_eq_sub_one])
     exact ⟨a, b, succ_inj.mp (congrArg succ h)⟩
 
+/-- Symmetry in the two-coin problem: if `m` and `n` are coprime and greater than `1`, and
+`k ≤ m * n - m - n`, then exactly one of `k` and `m * n - m - n - k` is an `ℕ`-linear combination
+of `m` and `n`. See [Wikipedia](https://en.wikipedia.org/wiki/Coin_problem#n_=_2). -/
+theorem mem_closure_pair_iff_sub_notMem (cop : Coprime m n) (hm : 1 < m) (hn : 1 < n) {k : ℕ}
+    (hk : k ≤ m * n - m - n) :
+    k ∈ AddSubmonoid.closure {m, n} ↔ m * n - m - n - k ∉ AddSubmonoid.closure {m, n} := by
+  have hmn : m + n ≤ m * n := add_le_mul hm hn
+  constructor
+  · intro hk' hnk
+    apply (frobeniusNumber_pair cop hm hn).1
+    simpa [Nat.add_sub_cancel' hk] using add_mem hk' hnk
+  · intro hnk
+    simp_rw [AddSubmonoid.mem_closure_pair, smul_eq_mul] at hnk ⊢
+    -- write `k = m * x + n * y` with integers `x, y`
+    have dvd : (m : ℤ).gcd n ∣ k := by simp [Int.gcd_natCast_natCast, cop.gcd_eq_one]
+    obtain ⟨x, y, hxy⟩ := Int.gcd_dvd_iff.mp dvd
+    -- normalize so that `0 ≤ a < n`
+    have hab : (k : ℤ) = x % n * m + (y + x / n * m) * n := by
+      calc (k : ℤ) = (x % n + x / n * n) * m + y * n := by rw [Int.emod_add_ediv_mul, hxy]; ring
+        _ = _ := by ring
+    have ha0 : 0 ≤ x % n := Int.emod_nonneg _ (by lia)
+    have han : x % n < n := Int.emod_lt_of_pos _ (by lia)
+    generalize x % n = a, y + x / n * m = b at hab ha0 han
+    by_cases hb0 : 0 ≤ b
+    · -- `k = a * m + b * n` with `a, b ≥ 0`, so `k` is representable
+      refine ⟨a.toNat, b.toNat, Nat.cast_injective (R := ℤ) ?_⟩
+      push_cast [Int.toNat_of_nonneg ha0, Int.toNat_of_nonneg hb0]
+      exact hab.symm
+    · -- otherwise `m * n - m - n - k = (n - 1 - a) * m + (-1 - b) * n` is representable
+      refine absurd ⟨(n - 1 - a).toNat, (-1 - b).toNat, Nat.cast_injective (R := ℤ) ?_⟩ hnk
+      have h1 : m ≤ m * n := by lia
+      have h2 : n ≤ m * n - m := by lia
+      push_cast [Int.toNat_of_nonneg (show 0 ≤ (n : ℤ) - 1 - a by lia),
+        Int.toNat_of_nonneg (show 0 ≤ -1 - b by lia), Nat.cast_sub h1, Nat.cast_sub h2,
+        Nat.cast_sub hk]
+      rw [hab]
+      ring
+
 namespace Nat
 
 open Submodule.IsPrincipal
