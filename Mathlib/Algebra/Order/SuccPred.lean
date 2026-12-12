@@ -48,9 +48,11 @@ variable [Add α] [One α] [SuccAddOrder α]
 theorem succ_eq_add_one (x : α) : succ x = x + 1 :=
   SuccAddOrder.succ_eq_add_one x
 
-theorem add_one_le_of_lt (h : x < y) : x + 1 ≤ y := by
-  rw [← succ_eq_add_one]
-  exact succ_le_of_lt h
+theorem le_add_one (x : α) : x ≤ x + 1 :=
+  succ_eq_add_one x ▸ le_succ x
+
+theorem add_one_le_of_lt (h : x < y) : x + 1 ≤ y :=
+  succ_eq_add_one x ▸ succ_le_of_lt h
 
 theorem add_one_le_iff_of_not_isMax (hx : ¬ IsMax x) : x + 1 ≤ y ↔ x < y := by
   rw [← succ_eq_add_one, succ_le_iff_of_not_isMax hx]
@@ -82,9 +84,11 @@ variable [Sub α] [One α] [PredSubOrder α]
 theorem pred_eq_sub_one (x : α) : pred x = x - 1 :=
   PredSubOrder.pred_eq_sub_one x
 
-theorem le_sub_one_of_lt (h : x < y) : x ≤ y - 1 := by
-  rw [← pred_eq_sub_one]
-  exact le_pred_of_lt h
+theorem sub_one_le (x : α) : x - 1 ≤ x :=
+  pred_eq_sub_one x ▸ pred_le x
+
+theorem le_sub_one_of_lt (h : x < y) : x ≤ y - 1 :=
+  pred_eq_sub_one y ▸ le_pred_of_lt h
 
 theorem le_sub_one_iff_of_not_isMin (hy : ¬ IsMin y) : x ≤ y - 1 ↔ x < y := by
   rw [← pred_eq_sub_one, le_pred_iff_of_not_isMin hy]
