@@ -1167,6 +1167,7 @@ public import Mathlib.Algebra.Order.Star.Conjneg
 public import Mathlib.Algebra.Order.Star.Conjugate
 public import Mathlib.Algebra.Order.Star.Int
 public import Mathlib.Algebra.Order.Star.Orthogonal
+public import Mathlib.Algebra.Order.Star.PartialIsometry
 public import Mathlib.Algebra.Order.Star.Pi
 public import Mathlib.Algebra.Order.Star.Prod
 public import Mathlib.Algebra.Order.Star.Projection
