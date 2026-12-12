@@ -274,7 +274,8 @@ variable [MulOneClass M] [CommMonoid N]
 
 /-- Given two monoid morphisms `f`, `g` to a commutative monoid, `f * g` is the monoid morphism
 sending `x` to `f x * g x`. -/
-@[to_additive]
+@[to_additive /-- Given two additive monoid morphisms `f`, `g` to an additive commutative monoid,
+`f + g` is the additive monoid morphism sending `x` to `f x + g x`. -/]
 instance mul : Mul (M →* N) :=
   ⟨fun f g =>
     { toFun := fun m => f m * g m,
@@ -282,11 +283,11 @@ instance mul : Mul (M →* N) :=
       map_mul' := fun x y => by
         rw [f.map_mul, g.map_mul, ← mul_assoc, ← mul_assoc, mul_right_comm (f x)] }⟩
 
-/-- Given two additive monoid morphisms `f`, `g` to an additive commutative monoid,
-`f + g` is the additive monoid morphism sending `x` to `f x + g x`. -/
-add_decl_doc AddMonoidHom.add
+@[to_additive]
+instance : IsMulApply (M →* N) where
 
-@[to_additive (attr := simp)] lemma mul_apply (f g : M →* N) (x : M) : (f * g) x = f x * g x := rfl
+@[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-12-02"))]
+protected lemma mul_apply (f g : M →* N) (x : M) : (f * g) x = f x * g x := rfl
 
 @[to_additive]
 lemma mul_comp [MulOneClass P] (g₁ g₂ : M →* N) (f : P →* M) :
@@ -310,7 +311,11 @@ then `-f` is the homomorphism sending `x` to `-(f x)`. -/]
 instance : Inv (M →* G) where
   inv f := mk' (fun g ↦ (f g)⁻¹) fun a b ↦ by simp_rw [← mul_inv, f.map_mul]
 
-@[to_additive (attr := simp)] lemma inv_apply (f : M →* G) (x : M) : f⁻¹ x = (f x)⁻¹ := rfl
+@[to_additive]
+instance : IsInvApply (M →* G) where
+
+@[to_additive (attr := deprecated inv_apply +typeChanged (since := "2026-12-02"))]
+protected lemma inv_apply (f : M →* G) (x : M) : f⁻¹ x = (f x)⁻¹ := rfl
 
 @[to_additive (attr := simp)]
 theorem inv_comp (φ : N →* G) (ψ : M →* N) : φ⁻¹.comp ψ = (φ.comp ψ)⁻¹ := rfl
@@ -328,7 +333,11 @@ instance : Div (M →* G) where
   div f g := mk' (fun x ↦ f x / g x) fun a b ↦ by
     simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
 
-@[to_additive (attr := simp)] lemma div_apply (f g : M →* G) (x : M) : (f / g) x = f x / g x := rfl
+@[to_additive]
+instance : IsDivApply (M →* G) where
+
+@[to_additive (attr := deprecated div_apply +typeChanged (since := "2026-12-02"))]
+protected lemma div_apply (f g : M →* G) (x : M) : (f / g) x = f x / g x := rfl
 
 @[to_additive (attr := simp)]
 lemma div_comp (f g : N →* G) (h : M →* N) : (f / g).comp h = f.comp h / g.comp h := rfl

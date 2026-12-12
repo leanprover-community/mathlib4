@@ -419,7 +419,7 @@ theorem coe_prod (f : M →* N) (g : M →* P) : ⇑(f.prod g) = Function.prod f
   rfl
 
 @[to_additive (attr := simp) prod_apply]
-theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
+protected theorem prod_apply (f : M →* N) (g : M →* P) (x) : f.prod g x = (f x, g x) :=
   rfl
 
 @[to_additive (attr := simp) fst_comp_prod]
