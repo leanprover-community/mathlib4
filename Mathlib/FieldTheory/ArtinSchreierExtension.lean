@@ -35,7 +35,6 @@ section CommRing
 
 variable {F : Type*} [CommRing F]
 
---open IntermediateField
 /--
 The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponential characteristic
 `p` is `X ^ p - X - C a`.
