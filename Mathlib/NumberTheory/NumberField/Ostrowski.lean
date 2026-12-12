@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski's Theorem for number fields
 
@@ -34,7 +37,7 @@ Archimedean case.
 
 ## References
 
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
 
 ## Tags
 
