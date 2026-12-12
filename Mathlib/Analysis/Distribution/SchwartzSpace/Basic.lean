@@ -778,14 +778,11 @@ theorem smulLeftCLM_sub {g₁ g₂ : E → 𝕜} (hg₁ : g₁.HasTemperateGrowt
   ext f x
   simp [hg₁, hg₂, hg₁.sub hg₂, sub_smul]
 
+@[to_fun smulLeftCLM_fun_neg]
 theorem smulLeftCLM_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
     smulLeftCLM F (-g) = -smulLeftCLM F g := by
   ext f x
   simp [hg, hg.neg, neg_smul]
-
-theorem smulLeftCLM_fun_neg {g : E → 𝕜} (hg : g.HasTemperateGrowth) :
-    smulLeftCLM F (fun x ↦ -g x) = -smulLeftCLM F g :=
-  smulLeftCLM_neg hg
 
 theorem smulLeftCLM_sum {g : ι → E → 𝕜} {s : Finset ι} (hg : ∀ i ∈ s, (g i).HasTemperateGrowth) :
     smulLeftCLM F (fun x ↦ ∑ i ∈ s, g i x) = ∑ i ∈ s, smulLeftCLM F (g i) := by

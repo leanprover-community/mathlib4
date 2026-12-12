@@ -134,7 +134,7 @@ lemma _root_.MeasureTheory.MeasurePreserving.fun_comp_hasLaw {𝓨 : Type*} {m�
     HasLaw (fun ω ↦ Y (X ω)) ν P :=
   hY.comp_hasLaw hX
 
-@[to_additive]
+@[to_fun (attr := to_additive) hasLaw_fun_mul]
 lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
     {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
     (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
@@ -143,12 +143,6 @@ lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [Measu
     rw [hXY.map_mul_eq_map_mconv_map₀' hX.aemeasurable hY.aemeasurable, hX.map_eq, hY.map_eq]
     · rwa [hX.map_eq]
     · rwa [hY.map_eq]
-
-@[to_additive]
-lemma IndepFun.hasLaw_fun_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
-    {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
-    (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
-    HasLaw (fun ω ↦ X ω * Y ω) (μ ∗ₘ ν) P := hXY.hasLaw_mul hX hY
 
 @[to_fun memLp_fun_comp]
 lemma HasLaw.memLp_comp {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε] (hX : HasLaw X μ P)
@@ -188,6 +182,7 @@ lemma HasLaw.integral_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← Function.id_comp X, hX.integral_comp aestronglyMeasurable_id]
   simp
 
+@[to_fun covariance_fun_comp]
 lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     cov[f ∘ X, g ∘ X; P] = cov[f, g; μ] := by
@@ -197,11 +192,6 @@ lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
   · rw [hX.map_eq]
     exact hg.aestronglyMeasurable
   · exact hX.aemeasurable
-
-lemma HasLaw.covariance_fun_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
-    (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
-    cov[fun ω ↦ f (X ω), fun ω ↦ g (X ω); P] = cov[f, g; μ] :=
-  hX.covariance_comp hf hg
 
 lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P) :
     Var[X; P] = Var[id; μ] := by

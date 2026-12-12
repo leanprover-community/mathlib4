@@ -62,29 +62,18 @@ theorem HasDerivAt.pow' (h : HasDerivAt f f' x) (n : ℕ) :
     HasDerivAt (f ^ n)
       (∑ i ∈ Finset.range n, f x ^ (n.pred - i) * f' * f x ^ i) x := h.fun_pow' n
 
-@[simp low]
-theorem derivWithin_fun_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
-    derivWithin (fun x => f x ^ n) s x =
+@[to_fun (attr := simp low) derivWithin_fun_pow']
+theorem derivWithin_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
+    derivWithin (f ^ n) s x =
       ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * derivWithin f s x * f x ^ i := by
   by_cases hsx : UniqueDiffWithinAt 𝕜 s x
   · exact (h.hasDerivWithinAt.pow' n).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
-@[simp low]
-theorem derivWithin_pow' (h : DifferentiableWithinAt 𝕜 f s x) (n : ℕ) :
-    derivWithin (f ^ n) s x =
-      ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * derivWithin f s x * f x ^ i :=
-  derivWithin_fun_pow' h n
-
-@[simp low]
-theorem deriv_fun_pow' (h : DifferentiableAt 𝕜 f x) (n : ℕ) :
-    deriv (fun x => f x ^ n) x = ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * deriv f x * f x ^ i :=
-  (h.hasDerivAt.pow' n).deriv
-
-@[simp low]
+@[to_fun (attr := simp low) deriv_fun_pow']
 theorem deriv_pow' (h : DifferentiableAt 𝕜 f x) (n : ℕ) :
     deriv (f ^ n) x = ∑ i ∈ Finset.range n, f x ^ (n.pred - i) * deriv f x * f x ^ i :=
-  deriv_fun_pow' h n
+  (h.hasDerivAt.pow' n).deriv
 
 end NormedRing
 
