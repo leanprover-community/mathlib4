@@ -14,10 +14,10 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Manifold differentiability of the Jacobi theta function
+# Manifold differentiability of the Jacobi theta functions
 
-In this file we reformulate differentiability of the Jacobi theta function in terms of manifold
-differentiability.
+In this file we reformulate differentiability of the Jacobi theta functions `jacobiTheta`,
+`jacobiThetaNull₄` and `jacobiThetaNull₂` in terms of manifold differentiability.
 
 ## TODO
 
@@ -30,4 +30,12 @@ open scoped UpperHalfPlane Manifold
 
 theorem mdifferentiable_jacobiTheta : MDiff (jacobiTheta ∘ (↑) : ℍ → ℂ) :=
   fun τ => (differentiableAt_jacobiTheta τ.coe_im_pos).mdifferentiableAt.comp τ
+    τ.mdifferentiable_coe
+
+theorem mdifferentiable_jacobiThetaNull₄ : MDiff (jacobiThetaNull₄ ∘ (↑) : ℍ → ℂ) :=
+  fun τ => (differentiableAt_jacobiThetaNull₄ τ.coe_im_pos).mdifferentiableAt.comp τ
+    τ.mdifferentiable_coe
+
+theorem mdifferentiable_jacobiThetaNull₂ : MDiff (jacobiThetaNull₂ ∘ (↑) : ℍ → ℂ) :=
+  fun τ => (differentiableAt_jacobiThetaNull₂ τ.coe_im_pos).mdifferentiableAt.comp τ
     τ.mdifferentiable_coe
