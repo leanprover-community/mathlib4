@@ -37,7 +37,7 @@ noncomputable section
 
 namespace WittVector
 
-variable {p : ℕ} {R : Type*}
+variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
@@ -55,8 +55,6 @@ def shift (x : 𝕎 R) (n : ℕ) : 𝕎 R :=
 
 theorem shift_coeff (x : 𝕎 R) (n k : ℕ) : (x.shift n).coeff k = x.coeff (n + k) :=
   rfl
-
-variable [hp : Fact p.Prime] [CommRing R]
 
 theorem verschiebung_shift (x : 𝕎 R) (k : ℕ) (h : ∀ i < k + 1, x.coeff i = 0) :
     verschiebung (x.shift k.succ) = x.shift k := by

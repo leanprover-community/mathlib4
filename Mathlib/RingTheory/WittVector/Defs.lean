@@ -52,7 +52,7 @@ If `R` is a ring of characteristic `p`, then `WittVector p R` is a ring of chara
 The canonical example is `WittVector p (ZMod p)`,
 which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 -/
-structure WittVector (p : ℕ) (R : Type*) where
+structure WittVector (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] where
   /-- Construct a Witt vector `mk p x : 𝕎 R` from a sequence `x` of elements of `R`. -/
   mk (p) ::
   /--
@@ -64,7 +64,9 @@ structure WittVector (p : ℕ) (R : Type*) where
 
 /-- Construct a Witt vector `mk' x : 𝕎 R` from a sequence `x` of elements of `R`. -/
 @[deprecated WittVector.mk (since := "2026-09-03")]
-def WittVector.mk' {p : ℕ} {R : Type*} (coeff : ℕ → R) : WittVector p R := WittVector.mk p coeff
+def WittVector.mk' {p : ℕ} [Fact p.Prime]
+    {R : Type*} [CommRing R] (coeff : ℕ → R) : WittVector p R :=
+  WittVector.mk p coeff
 
 section Notation
 
@@ -76,7 +78,7 @@ meta def WittVector.delabMk : Delab := delabApp
 
 end Notation
 
-variable {p : ℕ}
+variable {p : ℕ} [hp : Fact p.Prime]
 
 /- We cannot make this `localized` notation, because the `p` on the RHS doesn't occur on the left
 Hiding the `p` in the notation is very convenient, so we opt for repeating the `local notation`
@@ -85,7 +87,7 @@ local notation "𝕎" => WittVector p -- type as `\bbW`
 
 namespace WittVector
 
-variable {R : Type*}
+variable {R : Type*} [CommRing R]
 
 @[ext]
 theorem ext {x y : 𝕎 R} (h : ∀ n, x.coeff n = y.coeff n) : x = y := by
@@ -103,19 +105,6 @@ variable (p)
 @[simp]
 theorem coeff_mk (x : ℕ → R) : (mk p x).coeff = x :=
   rfl
-
-/-- These instances are not needed for the rest of the development,
-but it is interesting to establish early on that `WittVector p` is a lawful functor. -/
-instance : Functor (WittVector p) where
-  map f v := mk p (f ∘ v.coeff)
-  mapConst a _ := mk p fun _ => a
-
-instance : LawfulFunctor (WittVector p) where
-  map_const := rfl
-  id_map _ := rfl
-  comp_map _ _ _ := rfl
-
-variable [hp : Fact p.Prime] [CommRing R]
 
 open MvPolynomial
 
@@ -222,53 +211,48 @@ section WittStructureSimplifications
 
 @[simp]
 theorem wittZero_eq_zero (n : ℕ) : wittZero p n = 0 := by
-  apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittZero, wittStructureRat, aeval_zero', constantCoeff_xInTermsOfW, map_zero,
-    map_wittStructureInt]
+  unfold wittZero
+  refine (wittStructureInt_uniq_apply p 0 0 ?_ n).symm
+  simp
 
 @[simp]
 theorem wittOne_zero_eq_one : wittOne p 0 = 1 := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittOne, wittStructureRat, xInTermsOfW_zero, map_one, aeval_X, map_wittStructureInt]
+  simp only [wittOne, xInTermsOfW_zero, map_one, aeval_X, map_intCastRingHom_rat_wittStructureInt]
 
 @[simp]
 theorem wittOne_pos_eq_zero (n : ℕ) (hn : 0 < n) : wittOne p n = 0 := by
-  apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittOne, wittStructureRat, map_zero, map_one, map_wittStructureInt]
-  induction n using Nat.strong_induction_on with | ind n IH
-  rw [xInTermsOfW_eq]
-  simp only [map_mul, map_sub, map_sum, map_pow, aeval_X, aeval_C, algebraMap_eq]
-  rw [sub_mul, one_mul]
-  rw [Finset.sum_eq_single 0]
-  · simp
-  · intro i hin hi0
-    rw [Finset.mem_range] at hin
-    rw [IH _ hin (Nat.pos_of_ne_zero hi0), zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero]
-  · grind
+  unfold wittOne
+  refine (wittStructureInt_uniq_apply p 1
+    (fun n => if n = 0 then 1 else 0) (fun n => ?_) n).symm.trans (ite_eq_right hn.ne')
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp [wittPolynomial_succ_eq_expand, Pi.pow_def, hp.out.ne_zero, ih]
 
 @[simp]
 theorem wittAdd_zero : wittAdd p 0 = X (0, 0) + X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittAdd, wittStructureRat, map_add, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, aeval_X, map_wittStructureInt]
+  simp only [wittAdd, map_add, rename_X, xInTermsOfW_zero, map_X,
+    wittPolynomial_zero, aeval_X, map_intCastRingHom_rat_wittStructureInt]
 
 @[simp]
 theorem wittSub_zero : wittSub p 0 = X (0, 0) - X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittSub, wittStructureRat, map_sub, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, aeval_X, map_wittStructureInt]
+  simp only [wittSub, map_sub, rename_X, xInTermsOfW_zero, map_X,
+    wittPolynomial_zero, aeval_X, map_intCastRingHom_rat_wittStructureInt]
 
 @[simp]
 theorem wittMul_zero : wittMul p 0 = X (0, 0) * X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittMul, wittStructureRat, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_mul, aeval_X, map_wittStructureInt]
+  simp only [wittMul, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
+    map_mul, aeval_X, map_intCastRingHom_rat_wittStructureInt]
 
 @[simp]
 theorem wittNeg_zero : wittNeg p 0 = -X (0, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittNeg, wittStructureRat, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_neg, aeval_X, map_wittStructureInt]
+  simp only [wittNeg, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
+    map_neg, aeval_X, map_intCastRingHom_rat_wittStructureInt]
 
 @[simp]
 theorem constantCoeff_wittAdd (n : ℕ) : constantCoeff (wittAdd p n) = 0 := by
@@ -321,7 +305,7 @@ theorem one_coeff_eq_of_pos (n : ℕ) (hn : 0 < n) : coeff (1 : 𝕎 R) n = 0 :=
 variable {p R}
 
 @[simp]
-theorem v2_coeff {p' R'} (x y : WittVector p' R') (i : Fin 2) :
+theorem v2_coeff {p' R'} [Fact p'.Prime] [CommRing R'] (x y : WittVector p' R') (i : Fin 2) :
     (![x, y] i).coeff = ![x.coeff, y.coeff] i := by fin_cases i <;> simp
 
 theorem add_coeff (x y : 𝕎 R) (n : ℕ) :
@@ -360,26 +344,26 @@ theorem mul_coeff_zero (x y : 𝕎 R) : (x * y).coeff 0 = x.coeff 0 * y.coeff 0 
 end Coeff
 
 theorem wittAdd_vars (n : ℕ) : (wittAdd p n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittSub_vars (n : ℕ) : (wittSub p n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittMul_vars (n : ℕ) : (wittMul p n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittNeg_vars (n : ℕ) : (wittNeg p n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittNSMul_vars (m : ℕ) (n : ℕ) :
     (wittNSMul p m n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittZSMul_vars (m : ℤ) (n : ℕ) :
     (wittZSMul p m n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 theorem wittPow_vars (m : ℕ) (n : ℕ) : (wittPow p m n).vars ⊆ Finset.univ ×ˢ Finset.range (n + 1) :=
-  wittStructureInt_vars _ _ _
+  vars_wittStructureInt _ _ _ |>.trans (Finset.product_subset_product_left (Finset.subset_univ _))
 
 end WittVector
