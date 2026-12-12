@@ -7845,6 +7845,7 @@ public import Mathlib.Tactic.Linter.LongDeclaration
 public import Mathlib.Tactic.Linter.MinImports
 public import Mathlib.Tactic.Linter.Multigoal
 public import Mathlib.Tactic.Linter.NumericProjection
+public import Mathlib.Tactic.Linter.OfClassNop
 public import Mathlib.Tactic.Linter.OldObtain
 public import Mathlib.Tactic.Linter.OverlappingInstances
 public import Mathlib.Tactic.Linter.PPRoundtrip
