@@ -59,7 +59,7 @@ instance : PartialOrder (Subrepresentation ρ) := .ofSetLike (Subrepresentation 
 
 /-- A subrepresentation is a representation. -/
 def toRepresentation (ρ' : Subrepresentation ρ) : Representation A G ρ'.toSubmodule where
-  toFun g := (ρ g).restrict (ρ'.apply_mem_toSubmodule g)
+  toFun g := (ρ g).restrict <| Set.mapsTo_iff_subset_preimage.mpr (ρ'.apply_mem_toSubmodule g)
   map_one' := by ext; simp
   map_mul' x y := by ext; simp
 
