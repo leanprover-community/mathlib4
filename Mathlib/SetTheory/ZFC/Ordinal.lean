@@ -10,6 +10,9 @@ public import Mathlib.SetTheory.ZFC.Cardinal
 public import Mathlib.SetTheory.ZFC.Class
 public import Mathlib.SetTheory.ZFC.Rank
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Von Neumann ordinals
 
@@ -18,10 +21,10 @@ under `∈`.
 
 ## Definitions
 
-- `ZFSet.IsTransitive` means that every element of a set is a subset.
-- `ZFSet.IsOrdinal` means that the set is transitive and well-ordered under `∈`. We show multiple
+* `ZFSet.IsTransitive` means that every element of a set is a subset.
+* `ZFSet.IsOrdinal` means that the set is transitive and well-ordered under `∈`. We show multiple
   equivalences to this definition.
-- `Ordinal.toZFSet` converts Lean's type-theoretic ordinals into ZFC ordinals. We prove that these
+* `Ordinal.toZFSet` converts Lean's type-theoretic ordinals into ZFC ordinals. We prove that these
   two notions are order-isomorphic.
 -/
 
@@ -294,9 +297,11 @@ theorem rank_toPSet (o : Ordinal) : o.toPSet.rank = o := by
 termination_by o
 decreasing_by rename_i x; exact x.property
 
-/-- The von Neumann ordinal corresponding to a given `Ordinal`, as a `ZFSet`.
+/--
+The von Neumann ordinal corresponding to a given `Ordinal`, as a `ZFSet`.
 
-The elements of `o.toZFSet` are all `a.toZFSet` with `a < o`. -/
+The elements of `o.toZFSet` are all `a.toZFSet` with `a < o`.
+-/
 noncomputable def toZFSet (o : Ordinal.{u}) : ZFSet.{u} :=
   .mk o.toPSet
 

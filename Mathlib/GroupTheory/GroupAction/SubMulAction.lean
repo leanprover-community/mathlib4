@@ -33,14 +33,14 @@ submodule, multiplicative action
 
 @[expose] public section
 
-
 open Function
 
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
 
-/-- `SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 scalar action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
@@ -51,11 +51,13 @@ class SMulMemClass (S : Type*) (R : outParam Type*) (M : Type*) [SMul R M] [SetL
   /-- Multiplication by a scalar on an element of the set remains in the set. -/
   smul_mem : ∀ {s : S} (r : R) {m : M}, m ∈ s → r • m ∈ s
 
-/-- `VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 additive action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
-class instead. -/
+class instead.
+-/
 class VAddMemClass (S : Type*) (R : outParam Type*) (M : Type*) [VAdd R M] [SetLike S M] :
     Prop where
   /-- Addition by a scalar with an element of the set remains in the set. -/
@@ -531,7 +533,6 @@ namespace SubMulAction
 
 /- The inclusion of a `SubMulAction`, as an equivariant map -/
 variable {M α : Type*} [Monoid M] [MulAction M α]
-
 
 /-- The inclusion of a SubMulAction into the ambient set, as an equivariant map -/
 @[to_additive /-- The inclusion of a SubAddAction into the ambient set, as an equivariant map. -/]

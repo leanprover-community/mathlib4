@@ -27,10 +27,8 @@ Let `R` be a ring (or a semiring) and let `M` be an `R`-module.
 
 * `Module.projective_lifting_property` : a map from a projective module can be lifted along
   a surjection.
-
 * `Module.Projective.of_lifting_property` : If for all R-module surjections `A →ₗ B`, all
   maps `M →ₗ B` lift to `M →ₗ A`, then `M` is projective.
-
 * `Module.Projective.of_free` : Free modules are projective
 
 ## Implementation notes

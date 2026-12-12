@@ -244,9 +244,6 @@ noncomputable def isoTop (M : ModuleCat R) :
     M ≅ (modulesSpecToSheaf.obj (tilde M)).presheaf.obj (.op ⊤) :=
   asIso (toOpen M ⊤)
 
-@[deprecated (since := "2026-05-30")]
-alias isUnit_algebraMap_end_basicOpen := Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen
-
 end tilde
 
 set_option backward.isDefEq.respectTransparency false in

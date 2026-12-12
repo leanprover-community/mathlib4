@@ -376,7 +376,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  [J. Okniński, *Semigroup Algebras*][Okninski1991]. -/
+  [J. Okniński, _Semigroup Algebras_][Okninski1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by
@@ -469,7 +469,7 @@ instance {ι} (G : ι → Type*) [∀ i, AddZeroClass (G i)] [∀ i, UniqueSums 
 
 instance {ι G} [AddZeroClass G] [UniqueSums G] : UniqueSums (ι →₀ G) :=
   UniqueSums.of_injective_addHom
-    Finsupp.coeFnAddHom.toAddHom DFunLike.coe_injective inferInstance
+    (FunLike.coeAddHom (ι →₀ G) ι (fun _ ↦ G)) DFunLike.coe_injective inferInstance
 
 namespace TwoUniqueProds
 
@@ -625,4 +625,4 @@ instance {ι} (G : ι → Type*) [∀ i, AddZeroClass (G i)] [∀ i, TwoUniqueSu
 
 instance {ι G} [AddZeroClass G] [TwoUniqueSums G] : TwoUniqueSums (ι →₀ G) :=
   TwoUniqueSums.of_injective_addHom
-    Finsupp.coeFnAddHom.toAddHom DFunLike.coe_injective inferInstance
+    (FunLike.coeAddHom (ι →₀ G) ι (fun _ ↦ G)) DFunLike.coe_injective inferInstance
