@@ -350,7 +350,7 @@ end CompleteLattice
 
 section ConditionallyCompleteLinearOrderBot
 
-variable [ConditionallyCompleteLinearOrderBot ι] [WellFoundedLT ι]
+variable [ConditionallyCompleteLinearOrder ι] [OrderBot ι] [WellFoundedLT ι]
   {u : ι → Ω → β} {s : Set β}
 
 @[deprecated Function.hittingBtwn_bot_le_iff +typeChanged (since := "2026-11-08")]
