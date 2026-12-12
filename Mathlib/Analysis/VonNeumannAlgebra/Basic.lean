@@ -90,7 +90,7 @@ instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H
 noncomputable instance instStarMemClass : StarMemClass (VonNeumannAlgebra H) (H →L[ℂ] H) where
   star_mem {s} := s.star_mem'
 
-instance instSubringClass : SubringClass (VonNeumannAlgebra H) (H →L[ℂ] H) where
+instance instSubringClass : SubringClass (VonNeumannAlgebra H) where
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
   one_mem {s} := s.one_mem'

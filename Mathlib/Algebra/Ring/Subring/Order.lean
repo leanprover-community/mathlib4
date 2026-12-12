@@ -28,7 +28,7 @@ We study subrings of ordered rings and prove their basic properties.
 
 namespace Subring
 
-variable {R S : Type*} [Ring R] [PartialOrder R] [SetLike S R] [SubringClass S R]
+variable {R S : Type*} [Ring R] [PartialOrder R] [SetLike S R] [SubringClass S]
 
 /-- A subring of an ordered ring is an ordered ring. -/
 instance toIsOrderedRing [IsOrderedRing R] (s : S) : IsOrderedRing s :=

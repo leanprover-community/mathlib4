@@ -62,7 +62,7 @@ instance : PartialOrder (HomogeneousSubsemiring 𝒜) := .ofSetLike (Homogeneous
 theorem isHomogeneous (R : HomogeneousSubsemiring 𝒜) :
     IsHomogeneous 𝒜 R := R.is_homogeneous'
 
-instance subsemiringClass : SubsemiringClass (HomogeneousSubsemiring 𝒜) A where
+instance subsemiringClass : SubsemiringClass (HomogeneousSubsemiring 𝒜) where
   mul_mem {a} := a.toSubsemiring.mul_mem
   one_mem {a} := a.toSubsemiring.one_mem
   add_mem {a} := a.toSubsemiring.add_mem

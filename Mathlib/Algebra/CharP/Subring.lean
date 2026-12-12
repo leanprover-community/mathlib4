@@ -21,7 +21,7 @@ universe u v
 section CharP
 
 theorem SubsemiringClass.charP_iff {R : Type u} {S : Type v} [SetLike S R]
-    [NonAssocSemiring R] [SubsemiringClass S R] {p : ℕ} {s : S} :
+    [NonAssocSemiring R] [SubsemiringClass S] {p : ℕ} {s : S} :
     CharP s p ↔ CharP R p :=
   (Subsemiring.subtype (.ofClass s)).charP_iff (Subsemiring.subtype_injective _) p
 
@@ -32,7 +32,7 @@ theorem CharP.charP_center_iff {R : Type u} [Ring R] {p : ℕ} :
     CharP (Subring.center R) p ↔ CharP R p := SubsemiringClass.charP_iff
 
 instance {R : Type u} {S : Type v} [SetLike S R]
-    [NonAssocSemiring R] [SubsemiringClass S R] {p : ℕ} [CharP R p] (s : S) :
+    [NonAssocSemiring R] [SubsemiringClass S] {p : ℕ} [CharP R p] (s : S) :
     CharP s p := SubsemiringClass.charP_iff.2 ‹_›
 
 end CharP
@@ -40,7 +40,7 @@ end CharP
 section ExpChar
 
 theorem SubsemiringClass.expChar_iff {R : Type u} {S : Type v} [SetLike S R]
-    [NonAssocSemiring R] [SubsemiringClass S R] {p : ℕ} {s : S} :
+    [NonAssocSemiring R] [SubsemiringClass S] {p : ℕ} {s : S} :
     ExpChar s p ↔ ExpChar R p :=
   (Subsemiring.subtype (.ofClass s)).expChar_iff (Subsemiring.subtype_injective _) p
 
@@ -50,7 +50,7 @@ theorem ExpChar.expChar_center_iff {R : Type u} [Ring R] {p : ℕ} :
   (algebraMap (Subring.center R) R).expChar_iff Subtype.val_injective p
 
 instance {R : Type u} {S : Type v} [SetLike S R]
-    [NonAssocSemiring R] [SubsemiringClass S R] {p : ℕ} [ExpChar R p] (s : S) :
+    [NonAssocSemiring R] [SubsemiringClass S] {p : ℕ} [ExpChar R p] (s : S) :
     ExpChar s p := SubsemiringClass.expChar_iff.2 ‹_›
 
 end ExpChar

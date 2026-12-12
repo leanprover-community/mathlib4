@@ -49,7 +49,7 @@ variable {R : Type v} [NonAssocSemiring R] [StarRing R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
-protected def ofClass {S : Type*} [SetLike S R] [SubsemiringClass S R]
+protected def ofClass {S : Type*} [SetLike S R] [SubsemiringClass S]
     [StarMemClass S R] (s : S) : StarSubsemiring R where
   carrier := s
   add_mem' := add_mem
@@ -73,7 +73,7 @@ instance (priority := 100) : CanLift (Set R) (StarSubsemiring R) (↑)
 instance starMemClass : StarMemClass (StarSubsemiring R) R where
   star_mem {s} := s.star_mem'
 
-instance subsemiringClass : SubsemiringClass (StarSubsemiring R) R where
+instance subsemiringClass : SubsemiringClass (StarSubsemiring R) where
   add_mem {s} := s.add_mem'
   mul_mem {s} := s.mul_mem'
   zero_mem {s} := s.zero_mem'
