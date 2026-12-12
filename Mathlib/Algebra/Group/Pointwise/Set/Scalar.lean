@@ -95,6 +95,10 @@ theorem forall_mem_smulSet {p : β → Prop} : (∀ x ∈ a • t, p x) ↔ ∀ 
 theorem exists_mem_smulSet {p : β → Prop} : (∃ x ∈ a • t, p x) ↔ ∃ x ∈ t, p (a • x) :=
   exists_mem_image
 
+@[to_additive (attr := simp)]
+theorem nonempty_smulSet : (a • t).Nonempty ↔ t.Nonempty :=
+  image_nonempty
+
 @[to_additive (attr := simp)] lemma image2_smul : image2 (· • ·) s t = s • t := rfl
 
 @[to_additive vadd_image_prod]
