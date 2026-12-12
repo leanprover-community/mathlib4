@@ -87,18 +87,6 @@ section SMul
 variable [SMul α β] {s s₁ s₂ : Set α} {t t₁ t₂ u : Set β} {a : α}
   {b : β}
 
-@[to_additive (attr := simp)]
-theorem forall_mem_smulSet {p : β → Prop} : (∀ x ∈ a • t, p x) ↔ ∀ x ∈ t, p (a • x) :=
-  forall_mem_image
-
-@[to_additive (attr := simp)]
-theorem exists_mem_smulSet {p : β → Prop} : (∃ x ∈ a • t, p x) ↔ ∃ x ∈ t, p (a • x) :=
-  exists_mem_image
-
-@[to_additive (attr := simp)]
-theorem nonempty_smulSet : (a • t).Nonempty ↔ t.Nonempty :=
-  image_nonempty
-
 @[to_additive (attr := simp)] lemma image2_smul : image2 (· • ·) s t = s • t := rfl
 
 @[to_additive vadd_image_prod]
@@ -164,6 +152,14 @@ end SMul
 
 section SMulSet
 variable [SMul α β] {s t t₁ t₂ : Set β} {a : α} {b : β} {x y : β}
+
+@[to_additive (attr := simp)]
+theorem forall_mem_smul_set {p : β → Prop} : (∀ x ∈ a • t, p x) ↔ ∀ x ∈ t, p (a • x) :=
+  forall_mem_image
+
+@[to_additive (attr := simp)]
+theorem exists_mem_smul_set {p : β → Prop} : (∃ x ∈ a • t, p x) ↔ ∃ x ∈ t, p (a • x) :=
+  exists_mem_image
 
 @[to_additive] lemma image_smul : (fun x ↦ a • x) '' t = a • t := rfl
 
