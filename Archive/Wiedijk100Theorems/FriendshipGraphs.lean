@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The friendship theorem
 

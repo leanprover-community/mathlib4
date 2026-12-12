@@ -9,6 +9,9 @@ public meta import Aesop
 public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Tactic.ToAdditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial values of a type
 
@@ -24,6 +27,7 @@ translate back and forth between a partial value with a decidable domain and an 
 ## Main declarations
 
 `Option`-like declarations:
+
 * `Part.none`: The partial value whose domain is `False`.
 * `Part.some a`: The partial value whose domain is `True` and whose value is `a`.
 * `Part.ofOption`: Converts an `Option α` to a `Part α` by sending `none` to `none` and `some a` to

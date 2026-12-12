@@ -12,6 +12,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real powers defined via the continuous functional calculus
 
@@ -21,10 +24,10 @@ square root is also defined via the non-unital CFC.
 
 ## Main declarations
 
-+ `CFC.nnrpow`: the `ℝ≥0` power function based on the non-unital CFC, i.e. `cfcₙ NNReal.rpow`
+* `CFC.nnrpow`: the `ℝ≥0` power function based on the non-unital CFC, i.e. `cfcₙ NNReal.rpow`
   composed with `(↑) : ℝ≥0 → ℝ`.
-+ `CFC.sqrt`: the square root function based on the non-unital CFC, i.e. `cfcₙ NNReal.sqrt`
-+ `CFC.rpow`: the real power function based on the unital CFC, i.e. `cfc NNReal.rpow`
+* `CFC.sqrt`: the square root function based on the non-unital CFC, i.e. `cfcₙ NNReal.sqrt`
+* `CFC.rpow`: the real power function based on the unital CFC, i.e. `cfc NNReal.rpow`
 
 ## Implementation notes
 
@@ -36,16 +39,16 @@ only makes sense for nonnegative exponents, and hence we define it such that the
 
 ## Notation
 
-+ We define a `Pow A ℝ` instance for `CFC.rpow`, i.e `a ^ y` with `A` an operator and `y : ℝ` works
+* We define a `Pow A ℝ` instance for `CFC.rpow`, i.e `a ^ y` with `A` an operator and `y : ℝ` works
   as expected. Likewise, we define a `Pow A ℝ≥0` instance for `CFC.nnrpow`. Note that these are
   low-priority instances, in order to avoid overriding instances such as `Pow ℝ ℝ`,
   `Pow (A × B) ℝ` or `Pow (∀ i, A i) ℝ`.
 
 ## TODO
 
-+ Relate these to the log and exp functions
-+ Lemmas about how these functions interact with commuting `a` and `b`.
-+ Prove the order properties (operator monotonicity and concavity/convexity)
+* Relate these to the log and exp functions
+* Lemmas about how these functions interact with commuting `a` and `b`.
+* Prove the order properties (operator monotonicity and concavity/convexity)
 -/
 
 @[expose] public section
@@ -339,7 +342,8 @@ end pi
 6. `a = b * star b` for some `b`
 7. `a = a⁺`
 8. `a` is self-adjoint and `a⁻ = 0`
-9. `a` is self-adjoint and has nonnegative spectrum -/
+9. `a` is self-adjoint and has nonnegative spectrum
+-/
 theorem _root_.CStarAlgebra.nonneg_tfae {a : A} :
     [ 0 ≤ a,
       a = sqrt a * sqrt a,
@@ -799,7 +803,8 @@ lemma sqrt_ringInverse {a : A} : sqrt a⁻¹ʳ = (sqrt a)⁻¹ʳ := by
 6. `a = star b * b` for some invertible `b`,
 7. `a = b * star b` for some invertible `b`,
 8. `0 ≤ a` and `a` is invertible,
-9. `a` is self-adjoint and has positive spectrum. -/
+9. `a` is self-adjoint and has positive spectrum.
+-/
 theorem _root_.CStarAlgebra.isStrictlyPositive_tfae {a : A} :
     [IsStrictlyPositive a,
      IsStrictlyPositive (sqrt a) ∧ a = sqrt a * sqrt a,

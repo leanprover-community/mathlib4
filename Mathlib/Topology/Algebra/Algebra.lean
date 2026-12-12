@@ -100,12 +100,14 @@ lemma ContinuousLinearMap.toSpanSingleton_one_eq_algebraMapCLM :
 
 end
 
-/-- If `R` is a discrete topological ring, then any topological ring `S` which is an `R`-algebra
+/--
+If `R` is a discrete topological ring, then any topological ring `S` which is an `R`-algebra
 is also a topological `R`-algebra.
 
 NB: This could be an instance but the signature makes it very expensive in search.
 See https://github.com/leanprover-community/mathlib4/pull/15339
-for the regressions caused by making this an instance. -/
+for the regressions caused by making this an instance.
+-/
 theorem DiscreteTopology.instContinuousSMul [IsTopologicalSemiring A] [DiscreteTopology R] :
     ContinuousSMul R A := continuousSMul_of_algebraMap _ _ continuous_of_discreteTopology
 

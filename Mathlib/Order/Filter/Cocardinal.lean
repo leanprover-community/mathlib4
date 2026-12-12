@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Filter.CardinalInter
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The cocardinal filter
 

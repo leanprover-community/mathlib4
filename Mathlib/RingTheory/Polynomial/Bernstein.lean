@@ -13,6 +13,9 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bernstein polynomials
 
@@ -48,7 +51,8 @@ open scoped Polynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- `bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
+/--
+`bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
 
 Although the coefficients are integers, it is convenient to work over an arbitrary commutative ring.
 -/
@@ -258,7 +262,8 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
       · intro x y _ _ hx hy; simp [hx, hy]
       · intro a x _ h; simp [h]
 
-/-- The Bernstein polynomials are linearly independent.
+/--
+The Bernstein polynomials are linearly independent.
 
 We prove by induction that the collection of `bernsteinPolynomial n ν` for `ν = 0, ..., k`
 are linearly independent.

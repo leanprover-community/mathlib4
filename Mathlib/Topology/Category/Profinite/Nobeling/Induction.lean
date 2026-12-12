@@ -11,6 +11,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib.Topology.Category.Profinite.Nobeling.Successor
 import Mathlib.Topology.Category.Profinite.Nobeling.ZeroLimit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nöbeling's theorem
 
@@ -24,7 +27,7 @@ This file proves Nöbeling's theorem. For the overall proof outline see
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section

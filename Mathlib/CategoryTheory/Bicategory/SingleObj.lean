@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.End
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Promoting a monoidal category to a single object bicategory.
 
@@ -66,7 +69,8 @@ namespace MonoidalSingleObj
 protected def star : MonoidalSingleObj C :=
   Unit.unit
 
-/-- The monoidal functor from the endomorphisms of the single object
+/--
+The monoidal functor from the endomorphisms of the single object
 when we promote a monoidal category to a single object bicategory,
 to the original monoidal category.
 

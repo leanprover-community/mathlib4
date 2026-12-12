@@ -9,6 +9,9 @@ public meta import Aesop
 public meta import Qq
 public import Mathlib.Tactic.Bound.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `bound` attribute
 
@@ -134,11 +137,13 @@ initialize Lean.registerBuiltinAttribute {
     Aesop.Frontend.eraseGlobalRules Aesop.RuleSetNameFilter.all ruleFilter (checkExists := true)
 }
 
-/-- Attribute for `forward` rules for the `bound` tactic.
+/--
+Attribute for `forward` rules for the `bound` tactic.
 
 `@[bound_forward]` lemmas should produce inequalities given other hypotheses that might be in the
 context. A typical example is exposing an inequality field of a structure, such as
-`HasPowerSeriesOnBall.r_pos`. -/
+`HasPowerSeriesOnBall.r_pos`.
+-/
 macro "bound_forward" : attr =>
   `(attr|aesop safe forward (rule_sets := [$(Lean.mkIdent `Bound):ident]))
 

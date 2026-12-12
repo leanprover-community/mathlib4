@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Topology.Algebra.MvPolynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth functions whose integral calculates the values of polynomials
 
