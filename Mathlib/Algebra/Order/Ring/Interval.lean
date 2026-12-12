@@ -10,6 +10,9 @@ public import Mathlib.Data.Int.Interval
 
 import Mathlib.Algebra.Order.Ring.Cast
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Intervals of integers in strict ordered rings
 
 These statements could perhaps be generalized, or there could be other variations provided (e.g.,

@@ -8,10 +8,10 @@ module
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
 import Mathlib.Geometry.Euclidean.Projection
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
 /-!
 # Volume measure for Euclidean geometry
@@ -83,11 +83,10 @@ theorem MeasureTheory.Measure.euclideanHausdorffMeasure_zero :
     (μHE[0] : Measure X) = (μH[0] : Measure X) := by
   let basis : OrthonormalBasis (Fin 0) ℝ (EuclideanSpace ℝ (Fin 0)) :=
     EuclideanSpace.basisFun (Fin 0) ℝ
-  have heq : ({0} : Set (EuclideanSpace ℝ (Fin 0))) = parallelepiped basis := by
-    simp [parallelepiped]
   obtain h := isAddLeftInvariant_eq_smul (volume : Measure (EuclideanSpace ℝ (Fin 0))) μH[(0 : ℕ)]
   obtain h := congr($h.symm {0})
-  conv_rhs at h => rw [heq, OrthonormalBasis.volume_parallelepiped]
+  conv_rhs at h => rw [← parallelepiped_of_isEmpty (K := ℝ) basis,
+    OrthonormalBasis.volume_parallelepiped]
   simp_rw [CharP.cast_eq_zero, smul_apply, hausdorffMeasure_zero_singleton, ENNReal.smul_def,
     smul_eq_mul, mul_one, ENNReal.coe_eq_one] at h
   simp [euclideanHausdorffMeasure_def, h]
@@ -97,7 +96,7 @@ theorem MeasureTheory.Measure.addHaarScalarFactor_volume_hausdorffMeasure_ne_zer
     addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] ≠ 0 := by
   intro h0
   obtain h := isAddLeftInvariant_eq_smul (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d]
-  obtain h := congr($h (parallelepiped (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin d)))))
+  obtain h := congr($h (parallelepiped ℝ (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin d)))))
   simp [OrthonormalBasis.volume_parallelepiped, h0] at h
 
 set_option backward.isDefEq.respectTransparency false in -- needed by `ENNReal.smul_def`
@@ -225,11 +224,11 @@ omit [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
 theorem euclideanHausdorffMeasure_coe_image (d : ℕ) (s : AffineSubspace ℝ P)
     (t : Set s) : μHE[d] (Subtype.val '' t) = μHE[d] t :=
-  isometry_subtype_coe.euclideanHausdorffMeasure_image _
+  isometry_subtypeVal.euclideanHausdorffMeasure_image _
 
 theorem euclideanHausdorffMeasure_preimage_coe (d : ℕ) {s : AffineSubspace ℝ P} {t : Set P} :
     μHE[d] ((Subtype.val : s → P) ⁻¹' t) = μHE[d] (t ∩ s) := by
-  rw [isometry_subtype_coe.euclideanHausdorffMeasure_preimage, Subtype.range_coe]
+  rw [isometry_subtypeVal.euclideanHausdorffMeasure_preimage, Subtype.range_coe]
 
 theorem euclideanHausdorffMeasure_preimage_coe_of_subset (d : ℕ) {s : AffineSubspace ℝ P}
     {t : Set P} (ht : t ⊆ s) :
@@ -305,7 +304,7 @@ theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspac
   congr with x
   let u : Set (mk' (x +ᵥ p).val s.directionᗮ) := Subtype.val ⁻¹' (t ∩ mk' (x +ᵥ p).val s.directionᗮ)
   have hu : MeasurableSet u :=
-    (ht.inter (isClosed_of_finiteDimensional _).measurableSet).preimage measurable_subtype_coe
+    (ht.inter (isClosed_of_finiteDimensional _).measurableSet).preimage measurable_subtypeVal
   have hinter : t ∩ (mk' (x +ᵥ p).val s.directionᗮ) = Subtype.val '' u := by
     ext x
     simp [u]
@@ -319,8 +318,8 @@ theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspac
     Lucky we have just developed euclideanHausdorffMeasure, which allows us to move the measure to
     the global vector space. -/
   simp_rw [← InnerProductSpace.euclideanHausdorffMeasure_eq_volume]
-  conv_lhs => rw [← isometry_subtype_coe.euclideanHausdorffMeasure_image]
-  conv_rhs => rw [← isometry_subtype_coe.euclideanHausdorffMeasure_image]
+  conv_lhs => rw [← isometry_subtypeVal.euclideanHausdorffMeasure_image]
+  conv_rhs => rw [← isometry_subtypeVal.euclideanHausdorffMeasure_image]
   congrm μHE[$hrank] ?_
   ext y
   simp [u, vadd_vadd, add_comm]
@@ -374,7 +373,7 @@ theorem EuclideanGeometry.euclideanHausdorffMeasure_eq_lintegral_of_subset (p : 
   let v' : s.direction := ⟨v, hvs⟩
   rw [← s.euclideanHausdorffMeasure_preimage_coe_of_subset _ hts,
     euclideanHausdorffMeasure_eq_lintegral (orthogonalProjection s p)
-      (show v' ≠ 0 by simpa [v'] using hv) (ht.preimage measurable_subtype_coe)]
+      (show v' ≠ 0 by simpa [v'] using hv) (ht.preimage measurable_subtypeVal)]
   congrm ‖v'‖ₑ * ∫⁻ (x : ℝ), ?_
   suffices mk' (x • v' +ᵥ orthogonalProjection s p) (ℝ ∙ v')ᗮ =
       comap s.subtype (mk' (x • v +ᵥ p) (ℝ ∙ v)ᗮ) from by

@@ -8,9 +8,12 @@ module
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Density
 public import Mathlib.Order.Partition.Equipartition
-public import Mathlib.SetTheory.Cardinal.Order
 
 import Mathlib.Data.Nat.Cast.Order.Field
+import Mathlib.SetTheory.Cardinal.Order
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Graph uniformity and uniform partitions
@@ -39,18 +42,16 @@ greater than `(1 - ε)`.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finset
 
 variable {α 𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 
 /-! ### Graph uniformity -/
-
 
 namespace SimpleGraph
 
@@ -190,7 +191,6 @@ theorem nonuniformWitness_spec (h₁ : s ≠ t) (h₂ : ¬G.IsUniform ε s t) : 
 end SimpleGraph
 
 /-! ### Uniform partitions -/
-
 
 variable [DecidableEq α] {A : Finset α} (P : Finpartition A) (G : SimpleGraph α)
   [DecidableRel G.Adj] {ε δ : 𝕜} {u v : Finset α}
@@ -350,7 +350,7 @@ lemma IsEquipartition.card_biUnion_offDiag_le (hε : 0 < ε) (hP : P.IsEquiparti
   rw [div_le_iff₀ (Nat.cast_pos.2 (P.parts_nonempty hA.ne_empty).card_pos)]
   have : (#A : 𝕜) + #P.parts ≤ 2 * #A := by
     rw [two_mul]; gcongr; exact P.card_parts_le_card
-  refine (mul_le_mul_of_nonneg_left this <| by positivity).trans ?_
+  grw [this]
   suffices 1 ≤ ε / 4 * #P.parts by
     rw [mul_left_comm, ← sq]
     convert mul_le_mul_of_nonneg_left this (mul_nonneg zero_le_two <| sq_nonneg (#A : 𝕜)) using 1

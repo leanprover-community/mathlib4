@@ -26,14 +26,13 @@ Bernoulli polynomials are defined using `bernoulli`, the Bernoulli numbers.
 
 ## Main theorems
 
-- `Polynomial.sum_bernoulli`: The sum of the $k^\mathrm{th}$ Bernoulli polynomial with binomial
+* `Polynomial.sum_bernoulli`: The sum of the $k^\mathrm{th}$ Bernoulli polynomial with binomial
   coefficients up to `n` is `(n + 1) * X^n`.
-- `Polynomial.bernoulli_generating_function`: The Bernoulli polynomials act as generating functions
+* `Polynomial.bernoulli_generating_function`: The Bernoulli polynomials act as generating functions
   for the exponential.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -72,7 +71,7 @@ theorem bernoulli_zero : bernoulli 0 = 1 := by simp [bernoulli]
 
 @[simp]
 theorem bernoulli_one : bernoulli 1 = X - C 2⁻¹ := by
-  simp [bernoulli, ← smul_X_eq_monomial, sum_range_succ, ← C_1, -map_one, neg_div, sub_eq_add_neg]
+  simp [bernoulli, ← smul_X_eq_monomial, sum_range_succ, ← C_1, -map_one, sub_eq_add_neg]
 
 @[simp]
 theorem bernoulli_eval_zero (n : ℕ) : (bernoulli n).eval 0 = _root_.bernoulli n := by

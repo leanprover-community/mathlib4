@@ -114,9 +114,12 @@ theorem coe_toContinuousMap : ⇑γ.toContinuousMap = γ :=
   rfl
 
 @[simp]
-theorem range_coe : range ((↑) : Path x y → C(I, X)) = {f | f 0 = x ∧ f 1 = y} :=
+theorem range_toContinuousMap :
+    range (toContinuousMap : Path x y → C(I, X)) = {f | f 0 = x ∧ f 1 = y} :=
   Subset.antisymm (range_subset_iff.mpr fun γ ↦ ⟨γ.source, γ.target⟩) fun f ⟨hf₀, hf₁⟩ ↦
     ⟨⟨f, hf₀, hf₁⟩, rfl⟩
+
+@[deprecated (since := "2026-11-27")] alias range_coe := range_toContinuousMap
 
 /-- Any function `φ : Π (a : α), Path (x a) (y a)` can be seen as a function `α × I → X`. -/
 instance instHasUncurryPath {α : Type*} {x y : α → X} :
@@ -156,6 +159,9 @@ def symm (γ : Path x y) : Path y x where
   source' := by simp
   target' := by simp
 
+/-- The reversed path is obtained by composing the original path with unit-interval symmetry. -/
+theorem coe_symm (γ : Path x y) : γ.symm = γ ∘ σ := rfl
+
 @[simp]
 theorem symm_symm (γ : Path x y) : γ.symm.symm = γ := by grind
 
@@ -171,14 +177,13 @@ theorem symm_range {a b : X} (γ : Path a b) : range γ.symm = range γ :=
 
 /-! #### Space of paths -/
 
-
 open ContinuousMap
 
 /-- The following instance defines the topology on the path space to be induced from the
 compact-open topology on the space `C(I,X)` of continuous maps from `I` to `X`.
 -/
 instance instTopologicalSpace : TopologicalSpace (Path x y) :=
-  TopologicalSpace.induced ((↑) : _ → C(I, X)) ContinuousMap.compactOpen
+  TopologicalSpace.induced (toContinuousMap : _ → C(I, X)) ContinuousMap.compactOpen
 
 instance : ContinuousEval (Path x y) I X := .of_continuous_forget continuous_induced_dom
 
@@ -225,6 +230,10 @@ theorem extend_one : γ.extend 1 = y := by simp
 theorem extend_extends' {a b : X} (γ : Path a b) (t : (Icc 0 1 : Set ℝ)) : γ.extend t = γ t :=
   IccExtend_val _ γ t
 
+/-- Restricting `Path.extend` to the unit interval recovers the original path. -/
+theorem extend_comp_subtype_val {a b : X} (γ : Path a b) :
+    γ.extend ∘ ((↑) : I → ℝ) = γ := funext γ.extend_extends'
+
 @[simp]
 theorem extend_range {a b : X} (γ : Path a b) :
     range γ.extend = range γ :=
@@ -233,7 +242,7 @@ theorem extend_range {a b : X} (γ : Path a b) :
 theorem image_extend_of_subset (γ : Path x y) {s : Set ℝ} (h : I ⊆ s) :
     γ.extend '' s = range γ :=
   (γ.extend_range ▸ image_subset_range _ _).antisymm <| range_subset_iff.mpr <| fun t ↦
-    ⟨t, h t.2, extend_extends' _ _⟩
+    ⟨t, h t.property, extend_extends' _ _⟩
 
 theorem extend_of_le_zero {a b : X} (γ : Path a b) {t : ℝ}
     (ht : t ≤ 0) : γ.extend t = a :=
@@ -257,7 +266,7 @@ theorem extend_symm (γ : Path x y) : γ.symm.extend = (γ.extend <| 1 - ·) :=
 /-- The path obtained from a map defined on `ℝ` by restriction to the unit interval. -/
 def ofLine {f : ℝ → X} (hf : ContinuousOn f I) (h₀ : f 0 = x) (h₁ : f 1 = y) : Path x y where
   toFun := f ∘ ((↑) : unitInterval → ℝ)
-  continuous_toFun := hf.comp_continuous continuous_subtype_val Subtype.prop
+  continuous_toFun := hf.comp_continuous continuous_subtypeVal Subtype.prop
   source' := h₀
   target' := h₁
 
@@ -279,7 +288,7 @@ def trans (γ : Path x y) (γ' : Path y z) : Path x z where
   continuous_toFun := by
     refine
       (Continuous.if_le ?_ ?_ continuous_id continuous_const (by simp)).comp
-        continuous_subtype_val <;>
+        continuous_subtypeVal <;>
     fun_prop
   source' := by simp
   target' := by norm_num
@@ -287,8 +296,8 @@ def trans (γ : Path x y) (γ' : Path y z) : Path x z where
 @[grind =]
 theorem trans_apply (γ : Path x y) (γ' : Path y z) (t : I) :
     (γ.trans γ') t =
-      if h : (t : ℝ) ≤ 1 / 2 then γ ⟨2 * t, (mul_pos_mem_iff zero_lt_two).2 ⟨t.2.1, h⟩⟩
-      else γ' ⟨2 * t - 1, two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t.2.2⟩⟩ :=
+      if h : (t : ℝ) ≤ 1 / 2 then γ ⟨2 * t, (mul_pos_mem_iff zero_lt_two).2 ⟨t.property.1, h⟩⟩
+      else γ' ⟨2 * t - 1, two_mul_sub_one_mem_iff.2 ⟨(not_le.1 h).le, t.property.2⟩⟩ :=
   show ite _ _ _ = _ by split_ifs <;> rw [extend_apply]
 
 @[simp]
@@ -437,7 +446,7 @@ theorem trans_continuous_family {ι : Type*} [TopologicalSpace ι]
   have h₁' := Path.continuous_uncurry_extend_of_continuous_family γ₁ h₁
   have h₂' := Path.continuous_uncurry_extend_of_continuous_family γ₂ h₂
   simp only [HasUncurry.uncurry, Path.trans]
-  refine Continuous.if_le ?_ ?_ (continuous_subtype_val.comp continuous_snd) continuous_const ?_
+  refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_snd) continuous_const ?_
   · change
       Continuous ((fun p : ι × ℝ => (γ₁ p.1).extend p.2) ∘ Prod.map id (fun x => 2 * x : I → ℝ))
     exact h₁'.comp (by fun_prop)
@@ -457,7 +466,6 @@ theorem _root_.Continuous.path_trans {f : Y → Path x y} {g : Y → Path y z} :
 @[continuity, fun_prop]
 theorem continuous_trans {x y z : X} : Continuous fun ρ : Path x y × Path y z => ρ.1.trans ρ.2 := by
   fun_prop
-
 
 /-! #### Product of paths -/
 section Prod
@@ -512,7 +520,6 @@ end Pi
 
 /-! #### Pointwise operations on paths in a topological (additive) group -/
 
-
 /-- Pointwise multiplication of paths in a topological group. -/
 @[to_additive /-- Pointwise addition of paths in a topological additive group. -/]
 protected def mul [Mul X] [ContinuousMul X] {a₁ b₁ a₂ b₂ : X} (γ₁ : Path a₁ b₁) (γ₂ : Path a₂ b₂) :
@@ -537,7 +544,6 @@ protected theorem inv_apply {a b : X} [Inv X] [ContinuousInv X] (γ : Path a b) 
     γ.inv t = (γ t)⁻¹ := rfl
 
 /-! #### Truncating a path -/
-
 
 /-- `γ.truncate t₀ t₁` is the path which follows the path `γ` on the time interval `[t₀, t₁]`
 and stays still otherwise. -/
@@ -582,7 +588,7 @@ the uncurried function which maps `(t₀, t₁, s)` to `γ.truncate t₀ t₁ s`
 theorem truncate_continuous_family {a b : X} (γ : Path a b) :
     Continuous (fun x => γ.truncate x.1 x.2.1 x.2.2 : ℝ × ℝ × I → X) :=
   γ.continuous_extend.comp
-    (((continuous_subtype_val.comp (continuous_snd.comp continuous_snd)).max continuous_fst).min
+    (((continuous_subtypeVal.comp (continuous_snd.comp continuous_snd)).max continuous_fst).min
       (continuous_fst.comp continuous_snd))
 
 @[continuity]
@@ -610,11 +616,10 @@ theorem truncate_zero_one {a b : X} (γ : Path a b) :
     γ.truncate 0 1 = γ.cast (by simp) (by simp) := by
   ext x
   rw [cast_coe]
-  have : ↑x ∈ (Icc 0 1 : Set ℝ) := x.2
+  have : ↑x ∈ (Icc 0 1 : Set ℝ) := x.property
   rw [truncate, coe_mk_mk, max_eq_left this.1, min_eq_left this.2, extend_extends']
 
 /-! #### Reparametrising a path -/
-
 
 /-- Given a path `γ` and a function `f : I → I` where `f 0 = 0` and `f 1 = 1`, `γ.reparam f` is the
 path defined by `γ ∘ f`.
@@ -645,7 +650,7 @@ theorem range_reparam (γ : Path x y) {f : I → I} (hfcont : Continuous f) (hf�
     have h₁ : Continuous (Set.IccExtend (zero_le_one' ℝ) f) := by fun_prop
     have := intermediate_value_Icc (zero_le_one' ℝ) h₁.continuousOn
     rw [IccExtend_left, IccExtend_right, Icc.mk_zero, Icc.mk_one, hf₀, hf₁] at this
-    rcases this t.2 with ⟨w, hw₁, hw₂⟩
+    rcases this t.property with ⟨w, hw₁, hw₂⟩
     rw [IccExtend_of_mem _ _ hw₁] at hw₂
     exact ⟨_, hw₂⟩
   rw [range_comp, this, image_univ]

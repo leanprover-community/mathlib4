@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import Mathlib.Algebra.Homology.Localization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The triangulated subcategory of acyclic complex in the homotopy category
 
@@ -67,9 +70,6 @@ lemma quasiIso_eq_trW_subcategoryAcyclic :
     quasiIso C (ComplexShape.up ℤ) = (subcategoryAcyclic C).trW := by
   ext K L f
   exact ((homologyFunctor C (ComplexShape.up ℤ) 0).mem_homologicalKernel_trW_iff f).symm
-
-@[deprecated (since := "2026-05-06")] alias quasiIso_eq_subcategoryAcyclic_W :=
-  quasiIso_eq_trW_subcategoryAcyclic
 
 instance : (quasiIso C (ComplexShape.up ℤ)).IsCompatibleWithShift ℤ := by
   rw [quasiIso_eq_trW_subcategoryAcyclic]

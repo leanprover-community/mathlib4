@@ -8,12 +8,16 @@ module
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra norms
 
 We define algebra norms and multiplicative algebra norms.
 
 ## Main Definitions
+
 * `AlgebraNorm` : an algebra norm on an `R`-algebra `S` is a ring norm on `S` compatible with
   the action of `R`.
 * `MulAlgebraNorm` : a multiplicative algebra norm on an `R`-algebra `S` is a multiplicative
@@ -76,6 +80,18 @@ instance algebraNormClass : AlgebraNormClass (AlgebraNorm R S) R S where
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
   map_smul_eq_mul f := f.smul'
 
+/-- Turn an element of a type `F` satisfying `AlgebraNormClass F R S` into an actual
+`AlgebraNorm` on `S`. -/
+protected def ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
+    AlgebraNorm R S where
+  __ := RingNorm.ofClass f
+  __ := Seminorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [AlgebraNormClass F R S] (f : F) :
+    ⇑(AlgebraNorm.ofClass f) = f :=
+  rfl
+
 theorem toFun_eq_coe (p : AlgebraNorm R S) : p.toFun = p := rfl
 
 @[simp]
@@ -94,34 +110,24 @@ theorem extends_norm' (hf1 : f 1 = 1) (a : R) : f (a • (1 : S)) = ‖a‖ := b
 theorem extends_norm (hf1 : f 1 = 1) (a : R) : f (algebraMap R S a) = ‖a‖ := by
   rw [Algebra.algebraMap_eq_smul_one]; exact extends_norm' hf1 _
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- The restriction of an algebra norm to a subalgebra. -/
-def restriction (A : Subalgebra R S) (f : AlgebraNorm R S) : AlgebraNorm R A where
-  toFun x     := f x.val
-  map_zero'   := map_zero f
-  add_le' x y := map_add_le_add _ _ _
-  neg' x      := map_neg_eq_map _ _
-  mul_le' x y := map_mul_le_mul _ _ _
-  eq_zero_of_map_eq_zero' x hx := by
-    rw [← ZeroMemClass.coe_eq_zero]; exact eq_zero_of_map_eq_zero f hx
-  smul' r x := map_smul_eq_mul _ _ _
+variable (f) in
+/-- The composition of an algebra norm with an injective algebra homomorphism. -/
+protected def comp {T : Type*} [Ring T] [Algebra R T] (σ : T →ₐ[R] S) (hσ : Function.Injective σ) :
+    AlgebraNorm R T where
+  __ := f.toSeminorm.comp σ.toLinearMap
+  toFun x := f (σ x)
+  mul_le' x y := by grw [map_mul, map_mul_le_mul]
+  eq_zero_of_map_eq_zero' x hx := by simpa [map_eq_zero_iff σ hσ] using eq_zero_of_map_eq_zero f hx
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
+/-- The restriction of an algebra norm to a subalgebra. -/
+def restriction (A : Subalgebra R S) (f : AlgebraNorm R S) : AlgebraNorm R A :=
+  f.comp A.val A.subtype_injective
+
 /-- The restriction of an algebra norm in a scalar tower. -/
 def isScalarTower_restriction {A : Type*} [CommRing A] [Algebra R A] [Algebra A S]
     [IsScalarTower R A S] (hinj : Function.Injective (algebraMap A S)) (f : AlgebraNorm R S) :
-    AlgebraNorm R A where
-  toFun x     := f (algebraMap A S x)
-  map_zero'   := by simp only [map_zero]
-  add_le' x y := by simp only [map_add, map_add_le_add]
-  neg' x      := by simp only [map_neg, map_neg_eq_map]
-  mul_le' x y := by simp only [map_mul, map_mul_le_mul]
-  eq_zero_of_map_eq_zero' x hx := by
-    rw [← map_eq_zero_iff (algebraMap A S) hinj]
-    exact eq_zero_of_map_eq_zero f hx
-  smul' r x := by
-    simp only [Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply]
-    simp only [← smul_eq_mul, algebraMap_smul, map_smul_eq_mul]
+    AlgebraNorm R A :=
+  f.comp (IsScalarTower.toAlgHom R A S) hinj
 
 end AlgebraNorm
 
@@ -169,6 +175,18 @@ instance mulAlgebraNormClass : MulAlgebraNormClass (MulAlgebraNorm R S) R S wher
   map_neg_eq_map f  := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `MulAlgebraNormClass F R S` into an actual
+`MulAlgebraNorm` on `S`. -/
+protected def ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
+    MulAlgebraNorm R S where
+  __ := MulRingNorm.ofClass f
+  __ := Seminorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F S ℝ] [MulAlgebraNormClass F R S] (f : F) :
+    ⇑(MulAlgebraNorm.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe (p : MulAlgebraNorm R S) : p.toFun = p := rfl
 
@@ -228,9 +246,8 @@ def toRingNorm (f : MulRingNorm R) : RingNorm R where
   mul_le' x y := le_of_eq (f.map_mul' x y)
 
 /-- A multiplicative ring norm is power-multiplicative. -/
-theorem isPowMul {A : Type*} [Ring A] (f : MulRingNorm A) : IsPowMul f := fun x n hn => by
-  cases n
-  · lia
-  · rw [map_pow]
+@[deprecated IsPowMul.ofHom +typeChanged (since := "2026-11-30")]
+theorem isPowMul {A : Type*} [Ring A] (f : MulRingNorm A) : IsPowMul f :=
+  .ofHom f
 
 end MulRingNorm
