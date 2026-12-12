@@ -189,4 +189,4 @@ noncomputable abbrev WellFoundedLT.conditionallyCompleteLinearOrderBot (α : Typ
       exists_isTop_iff_isTop_sInf_empty.mp
   csSup_of_not_bddAbove _ H :=
     (dite_eq_right (fun ⟨_, hx⟩ ↦ H (isGLB_upperBounds.mp hx).bddAbove)).trans sSup_empty.symm
-  csInf_of_not_bddBelow s H := (H (OrderBot.bddBelow s)).elim
+  csInf_of_not_bddBelow s H := (H OrderBot.bddBelow).elim

@@ -67,7 +67,7 @@ lemma natCast_iSup : BddAbove (range f) → ↑(⨆ i, f i) = ⨆ i, (f i : ℕ�
 @[deprecated (since := "2026-07-17")] alias coe_iSup := natCast_iSup
 
 @[norm_cast] lemma natCast_iInf [Nonempty ι] : ↑(⨅ i, f i) = ⨅ i, (f i : ℕ∞) :=
-  WithTop.coe_iInf (OrderBot.bddBelow _)
+  WithTop.coe_iInf OrderBot.bddBelow
 
 @[deprecated (since := "2026-07-17")] alias coe_iInf := natCast_iInf
 

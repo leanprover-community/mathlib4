@@ -174,7 +174,7 @@ lemma agm_comm : agm x y = agm y x := by
 lemma agm_eq_ciInf : agm x y = ⨅ n, (agmSequences x y n).2 := rfl
 
 lemma tendsto_agmSequences_snd_agm : Tendsto (fun n ↦ (agmSequences x y n).2) atTop (𝓝 (agm x y)) :=
-  tendsto_atTop_ciInf agmSequences_snd_antitone (OrderBot.bddBelow _)
+  tendsto_atTop_ciInf agmSequences_snd_antitone OrderBot.bddBelow
 
 lemma agm_le_agmSequences_snd (n : ℕ) : agm x y ≤ (agmSequences x y n).2 := ciInf_le' _ n
 
