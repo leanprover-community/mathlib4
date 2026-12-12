@@ -12,6 +12,20 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 # Quadratic characters of finite fields
 
 Further facts relying on Gauss sums.
+
+## Main statements
+
+* `quadraticChar_two`: the value of the quadratic character at `2` in terms of `χ₈ #F`.
+* `FiniteField.isSquare_two_iff`: `2` is a square in `F` iff `#F` is not congruent to `3` or `5`
+  mod `8`.
+* `quadraticChar_neg_two`: the value of the quadratic character at `-2` in terms of `χ₈' #F`.
+* `FiniteField.isSquare_neg_two_iff`: `-2` is a square in `F` iff `#F` is not congruent to `5`
+  or `7` mod `8`.
+* `quadraticChar_card_card`: the relation between `quadraticChar F #F'` and
+  `quadraticChar F' #F`.
+* `quadraticChar_odd_prime`: the value of the quadratic character at an odd prime
+  `p ≠ ringChar F`.
+* `FiniteField.isSquare_odd_prime_iff`: a criterion for an odd prime `p` to be a square in `F`.
 -/
 
 public section
