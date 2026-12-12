@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Meromorphic.Basic
 
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
@@ -17,6 +18,9 @@ In this file we prove Riemann's removable singularity theorem: if `f : ℂ → E
 differentiable in a punctured neighborhood of a point `c` and is bounded in a punctured neighborhood
 of `c` (or, more generally, $f(z) - f(c)=o((z-c)^{-1})$), then it has a limit at `c` and the
 function `update f c (limUnder (𝓝[≠] c) f)` is complex differentiable in a neighborhood of `c`.
+
+We also prove the Weierstrass–Casorati theorem, which says that the image of every punctured
+neighborhood of an essential singularity is dense in `ℂ`.
 -/
 
 public section
@@ -125,6 +129,38 @@ theorem tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under {f
     (hb : IsBoundedUnder (· ≤ ·) (𝓝[≠] c) fun z => ‖f z - f c‖) :
     Tendsto f (𝓝[≠] c) (𝓝 <| limUnder (𝓝[≠] c) f) :=
   tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO hd hb.isLittleO_sub_self_inv
+
+/-- **Weierstrass–Casorati theorem**. If `f` is holomorphic on a punctured neighborhood of `a`
+but is not meromorphic at `a`, then its image on every punctured neighborhood of `a` is dense. -/
+theorem dense_image_nhdsNE_of_not_meromorphicAt {f : ℂ → ℂ} {a : ℂ} {s : Set ℂ}
+    (hd : ∀ᶠ z in 𝓝[≠] a, DifferentiableAt ℂ f z) (hf : ¬ MeromorphicAt f a) (hs : s ∈ 𝓝 a) :
+    Dense (f '' (s \ {a})) := by
+  by_contra h
+  obtain ⟨w, hw⟩ : ∃ w, w ∉ closure (f '' (s \ {a})) := not_forall.mp h
+  rw [Metric.mem_closure_iff] at hw
+  push Not at hw
+  obtain ⟨ε, hε, hw⟩ := hw
+  have hsep : ∀ z ∈ s \ {a}, ε ≤ ‖f z - w‖ := fun z hz ↦ by
+    simpa only [dist_comm w, dist_eq_norm] using hw (f z) (mem_image_of_mem f hz)
+  let t := s ∩ {z | z ≠ a → DifferentiableAt ℂ f z}
+  have ht : t ∈ 𝓝 a := inter_mem hs (eventually_nhdsWithin_iff.mp hd)
+  let g : ℂ → ℂ := fun z ↦ (f z - w)⁻¹
+  have hg : DifferentiableOn ℂ g (t \ {a}) := by
+    intro z hz
+    have hne : f z - w ≠ 0 := norm_pos_iff.mp (hε.trans_le (hsep z ⟨hz.1.1, hz.2⟩))
+    have hdf : DifferentiableAt ℂ f z := hz.1.2 hz.2
+    exact ((hdf.sub_const w).inv hne).differentiableWithinAt
+  have hb : BddAbove (norm ∘ g '' (t \ {a})) := by
+    refine ⟨ε⁻¹, ?_⟩
+    rintro _ ⟨z, hz, rfl⟩
+    simpa only [Function.comp_apply, g, norm_inv] using inv_anti₀ hε (hsep z ⟨hz.1.1, hz.2⟩)
+  let G := update g a (limUnder (𝓝[≠] a) g)
+  have hG : AnalyticAt ℂ G a :=
+    (differentiableOn_update_limUnder_of_bddAbove ht hg hb).analyticAt ht
+  apply hf
+  refine ((MeromorphicAt.const w a).add hG.meromorphicAt.inv).congr ?_
+  filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ a)
+  simp [G, update_of_ne hz, g]
 
 /-- The Cauchy formula for the derivative of a holomorphic function. -/
 theorem two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiable {U : Set ℂ}
