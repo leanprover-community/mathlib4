@@ -5,10 +5,10 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.LocalProperties.Basic
 public import Mathlib.RingTheory.RingHom.Etale
-public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
-public import Mathlib.Tactic.Algebraize
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Standard smooth ring homomorphisms
@@ -18,9 +18,9 @@ meta properties.
 
 ## Main definitions
 
-- `RingHom.IsStandardSmooth`: A ring homomorphism `R →+* S` is standard smooth if `S` is standard
+* `RingHom.IsStandardSmooth`: A ring homomorphism `R →+* S` is standard smooth if `S` is standard
   smooth as `R`-algebra.
-- `RingHom.IsStandardSmoothOfRelativeDimension n`: A ring homomorphism `R →+* S` is standard
+* `RingHom.IsStandardSmoothOfRelativeDimension n`: A ring homomorphism `R →+* S` is standard
   smooth of relative dimension `n` if `S` is standard smooth of relative dimension `n` as
   `R`-algebra.
 
@@ -28,7 +28,6 @@ meta properties.
 
 This contribution was created as part of the AIM workshop "Formalizing algebraic geometry"
 in June 2024.
-
 -/
 
 @[expose] public section
@@ -224,12 +223,17 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
   let P' : Algebra.PreSubmersivePresentation (MvPolynomial (Fin n) R) S σ σ :=
   { toGenerators := .ofSurjective (algebraMap _ _ <| e <| .X ·) <| by
       convert P.algebraMap_surjective.comp e.surjective
-      exact congr($H)
+      congrm $H
     relation := e.symm ∘ P.relation
     span_range_relation_eq_ker := by
-      rw [Set.range_comp, ← AlgEquiv.coe_ringEquiv e.symm, AlgEquiv.symm_toRingEquiv,
-        ← Ideal.map_span, P.span_range_relation_eq_ker, Ideal.map_symm]
-      exact congr(RingHom.ker $H).symm
+      calc
+        _ = Ideal.span (e.symm.toRingHom '' Set.range P.relation) := by simp [Set.range_comp]
+        _ = Ideal.map (e.toRingEquiv.symm) P.ker := by
+          rw [← Ideal.map_span, P.span_range_relation_eq_ker]
+          simp
+        _ = _ := by
+          rw [Ideal.map_symm]
+          exact congr(RingHom.ker $H).symm
     map := _
     map_inj := Function.injective_id }
   let P' : Algebra.SubmersivePresentation (MvPolynomial (Fin n) R) S σ σ :=
@@ -244,8 +248,7 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
           Algebra.Generators.ofSurjective] using congr($H _)
       suffices e ((e.symm (P.relation j)).pderiv i) = (P.relation j).pderiv (P.map i) by
         simp [Algebra.PreSubmersivePresentation.jacobiMatrix_apply, this]
-      simp [e, MvPolynomial.pderiv_sumToIter, ← MvPolynomial.pderiv_rename e₀.injective,
-        show e₀ (Sum.inl i) = P.map i from rfl] }
+      simp [e, ← MvPolynomial.pderiv_rename e₀.injective, show e₀ (Sum.inl i) = P.map i from rfl] }
   exact etale_algebraMap.mpr (Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero.mpr
     ⟨_, _, _, inferInstance, P', by simp [Algebra.Presentation.dimension]⟩)
 
@@ -254,7 +257,6 @@ where `n` is the relative dimension and `R[X₁,...,Xₙ] → S` is etale. -/
 theorem IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial
     {f : R →+* S} {n : ℕ} (hf : f.IsStandardSmoothOfRelativeDimension n) :
     ∃ g : MvPolynomial (Fin n) R →+* S, g.comp MvPolynomial.C = f ∧ g.Etale := by
-  classical
   algebraize [f]
   obtain ⟨g, hg⟩ := Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial n R S
   exact ⟨_, g.comp_algebraMap, hg⟩

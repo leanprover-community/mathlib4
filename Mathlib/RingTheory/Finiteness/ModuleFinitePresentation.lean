@@ -8,22 +8,25 @@ module
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.AdjoinRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely presented algebras and finitely presented modules
 
 In this file we establish relations between finitely presented as an algebra and
 finitely presented as a module.
 
-## Main results:
+## Main results
 
-- `Algebra.FinitePresentation.of_finitePresentation`: If `S` is finitely presented as a
+* `Algebra.FinitePresentation.of_finitePresentation`: If `S` is finitely presented as a
   module over `R`, then it is finitely presented as an algebra over `R`.
-- `Module.FinitePresentation.of_finite_of_finitePresentation`: If `S` is finite as a module over `R`
+* `Module.FinitePresentation.of_finite_of_finitePresentation`: If `S` is finite as a module over `R`
   and finitely presented as an algebra over `R`, then it is finitely presented as a module over `R`.
 
 ## References
 
-- [Grothendieck, EGA IV₁ 1.4.7][ega-iv-1]
+- {cite "ega-iv-1"}[Grothendieck, EGA IV₁ 1.4.7]
 -/
 
 public section
@@ -80,9 +83,8 @@ it is finitely presented as a module over `R`. -/
 lemma Module.FinitePresentation.of_finite_of_finitePresentation
     [Module.Finite R S] [Algebra.FinitePresentation R S] :
     Module.FinitePresentation R S := by
-  classical
   obtain ⟨R', _, _, _, _, _, f, hf⟩ := Module.Finite.exists_free_surjective R S
-  letI := f.toRingHom.toAlgebra
+  let := f.toRingHom.toAlgebra
   have : IsScalarTower R R' S := .of_algebraMap_eq' f.comp_algebraMap.symm
   have : Module.FinitePresentation R R' :=
     Module.finitePresentation_of_projective R R'

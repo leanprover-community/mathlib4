@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Algebra.Homology.Single
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Augmentation and truncation of `ℕ`-indexed (co)chain complexes.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -27,7 +29,7 @@ namespace ChainComplex
 /-- The truncation of an `ℕ`-indexed chain complex,
 deleting the object at `0` and shifting everything else down.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def truncate [HasZeroMorphisms V] : ChainComplex V ℕ ⥤ ChainComplex V ℕ where
   obj C :=
     { X := fun i => C.X (i + 1)
@@ -35,7 +37,6 @@ def truncate [HasZeroMorphisms V] : ChainComplex V ℕ ⥤ ChainComplex V ℕ wh
       shape := fun i j w => C.shape _ _ <| by simpa }
   map f := { f := fun i => f.f (i + 1) }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- There is a canonical chain map from the truncation of a chain map `C` to
 the "single object" chain complex consisting of the truncated object `C.X 0` in degree 0.
 The components of this chain map are `C.d 1 0` in degree 0, and zero otherwise.
@@ -164,7 +165,8 @@ theorem augmentTruncate_inv_f_succ (C : ChainComplex V ℕ) (i : ℕ) :
     (augmentTruncate C).inv.f (i + 1) = 𝟙 (C.X (i + 1)) :=
   rfl
 
-/-- A chain map from a chain complex to a single object chain complex in degree zero
+/--
+A chain map from a chain complex to a single object chain complex in degree zero
 can be reinterpreted as a chain complex.
 
 This is the inverse construction of `truncateTo`.
@@ -181,7 +183,7 @@ namespace CochainComplex
 /-- The truncation of an `ℕ`-indexed cochain complex,
 deleting the object at `0` and shifting everything else down.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def truncate [HasZeroMorphisms V] : CochainComplex V ℕ ⥤ CochainComplex V ℕ where
   obj C :=
     { X := fun i => C.X (i + 1)
@@ -191,7 +193,6 @@ def truncate [HasZeroMorphisms V] : CochainComplex V ℕ ⥤ CochainComplex V �
         simpa }
   map f := { f := fun i => f.f (i + 1) }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- There is a canonical chain map from the truncation of a cochain complex `C` to
 the "single object" cochain complex consisting of the truncated object `C.X 0` in degree 0.
 The components of this chain map are `C.d 0 1` in degree 0, and zero otherwise.
@@ -311,7 +312,8 @@ theorem augmentTruncate_inv_f_succ (C : CochainComplex V ℕ) (i : ℕ) :
     (augmentTruncate C).inv.f (i + 1) = 𝟙 (C.X (i + 1)) :=
   rfl
 
-/-- A chain map from a single object cochain complex in degree zero to a cochain complex
+/--
+A chain map from a single object cochain complex in degree zero to a cochain complex
 can be reinterpreted as a cochain complex.
 
 This is the inverse construction of `toTruncate`.

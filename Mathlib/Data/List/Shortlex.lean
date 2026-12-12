@@ -5,14 +5,18 @@ Authors: Hannah Fechtner
 -/
 module
 
-public import Mathlib.Data.List.Lex
-public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.NormNum
+
+import Mathlib.Data.List.Lex
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Shortlex ordering of lists.
 
 Given a relation `r` on `α`, the shortlex order on `List α` is defined by `L < M` iff
+
 * `L.length < M.length`
 * `L.length = M.length` and `L < M` under the lexicographic ordering over `r` on lists
 
@@ -23,6 +27,7 @@ We show that if `r` is well-founded, so too is the shortlex order over `r`
 ## See also
 
 Related files are:
+
 * `Mathlib/Data/List/Lex.lean`: Lexicographic order on `List α`.
 * `Mathlib/Data/DFinsupp/WellFounded.lean`: Well-foundedness of lexicographic orders on `DFinsupp`
   and `Pi`.
@@ -72,10 +77,7 @@ alias ⟨Shortlex.of_cons, Shortlex.cons⟩ := shortlex_cons_iff
 
 @[simp]
 theorem not_shortlex_nil_right {s : List α} : ¬ Shortlex r s [] := by
-  rw [shortlex_def]
-  rintro (h1 | h2)
-  · simp only [List.length_nil, not_lt_zero'] at h1
-  · exact List.not_lex_nil h2.2
+  simp [shortlex_def]
 
 theorem shortlex_nil_or_eq_nil : ∀ s : List α, Shortlex r [] s ∨ s = []
   | [] => .inr rfl

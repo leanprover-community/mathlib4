@@ -7,8 +7,12 @@ module
 
 public import Mathlib.Logic.Function.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `choose` tactic
+
 Performs Skolemization, that is, given `h : ∀ a:α, ∃ b:β, p a b |- G` produces
 `f : α → β, hf: ∀ a, p a (f a) |- G`.
 
@@ -23,15 +27,15 @@ namespace Mathlib.Tactic.Choose
 
 /-- Given `α : Sort u`, `nonemp : Nonempty α`, `p : α → Prop`, a context of free variables
 `ctx`, and a pair of an element `val : α` and `spec : p val`,
-`mk_sometimes u α nonemp p ctx (val, spec)` produces another pair `val', spec'`
+`mkSometimes u α nonemp p ctx (val, spec)` produces another pair `val', spec'`
 such that `val'` does not have any free variables from elements of `ctx` whose types are
 propositions. This is done by applying `Function.sometimes` to abstract over all the propositional
 arguments. -/
-def mk_sometimes (u : Level) (α nonemp p : Expr) :
+def mkSometimes (u : Level) (α nonemp p : Expr) :
     List Expr → Expr × Expr → MetaM (Expr × Expr)
 | [], (val, spec) => pure (val, spec)
 | (e :: ctx), (val, spec) => do
-  let (val, spec) ← mk_sometimes u α nonemp p ctx (val, spec)
+  let (val, spec) ← mkSometimes u α nonemp p ctx (val, spec)
   let t ← inferType e
   let b ← isProp t
   if b then do
@@ -82,10 +86,10 @@ syntax chooseBinder := binderIdent <|> Batteries.ExtendedBinder.extBinderParenth
 
 open Batteries.ExtendedBinder in
 /-- Parse a `choose` argument from `chooseBinder` syntax. Accepts:
-- `x` - plain identifier
-- `_` - anonymous
-- `(x : T)` - identifier with type annotation
-- `(_ : T)` - anonymous with type annotation -/
+* `x` - plain identifier
+* `_` - anonymous
+* `(x : T)` - identifier with type annotation
+* `(_ : T)` - anonymous with type annotation -/
 def parseChooseArg (stx : TSyntax ``chooseBinder) : MetaM ChooseArg := do
   match stx with
   | `(chooseBinder| $id:binderIdent) => return parseBinderIdent id
@@ -105,9 +109,9 @@ where
 `(h : ∀ xs, p xs ∧ q xs) ⊢ g` to `(d : ∀ xs, p xs) ⊢ (s : ∀ xs, q xs) → g`.
 `choose1` returns a tuple of
 
-- the error result (see `ElimStatus`)
-- the data new free variable that was "chosen"
-- the new goal (which contains the spec of the data as domain of an arrow type)
+* the error result (see `ElimStatus`)
+* the data new free variable that was "chosen"
+* the new goal (which contains the spec of the data as domain of an arrow type)
 
 If `nondep` is true and `α` is inhabited, then it will remove the dependency of `d` on
 all propositional assumptions in `xs`. For example if `ys` are propositions then
@@ -150,7 +154,7 @@ def choose1 (g : MVarId) (nondep : Bool) (h : Option Expr) (data : Name) :
         let mut dataVal := mkApp3 (.const ``Classical.choose [u]) α p (mkAppN h ctx)
         let mut specVal := mkApp3 (.const ``Classical.choose_spec [u]) α p (mkAppN h ctx)
         if let some nonemp := nonemp then
-          (dataVal, specVal) ← mk_sometimes u α nonemp p ctx.toList (dataVal, specVal)
+          (dataVal, specVal) ← mkSometimes u α nonemp p ctx.toList (dataVal, specVal)
         dataVal ← mkLambdaFVars ctx' dataVal
         specVal ← mkLambdaFVars ctx specVal
         let (fvar, g) ← withLocalDeclD .anonymous dataTy fun d ↦ do
@@ -233,7 +237,6 @@ def elabChoose (nondep : Bool) (h : Option Expr) :
   into context a function `a : X → Y → A`, `b : X → Y → B` and two assumptions:
   `h : ∀ (x : X) (y : Y), P x y (a x y) (b x y)` and
   `h' : ∀ (x : X) (y : Y), Q x y (a x y) (b x y)`. It also works with dependent versions.
-
 * `choose! a b h h' using hyp` does the same, except that it will remove dependency of
   the functions on propositional arguments if possible. For example if `Y` is a proposition
   and `A` and `B` are nonempty in the above example then we will instead get
@@ -246,11 +249,13 @@ which will effectively cause `choose` to start with an `intro hyp`.
 
 Like `intro`, the `choose` tactic supports type annotations to specify the expected type
 of the introduced variables. This is useful for documentation and for catching mistakes early:
+
 ```
 example (h : ∃ n : ℕ, n > 0) : True := by
   choose (n : ℕ) (hn : n > 0) using h
   trivial
 ```
+
 If the provided type does not match the actual type, an error is raised.
 
 Examples:

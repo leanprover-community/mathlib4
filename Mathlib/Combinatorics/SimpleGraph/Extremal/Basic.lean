@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Combinatorics.SimpleGraph.Copy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extremal graph theory
 
@@ -17,7 +20,6 @@ This file introduces basic definitions for extremal graph theory, including extr
 
 * `SimpleGraph.IsExtremal` is the predicate that `G` has the maximum number of edges of any simple
   graph, with fixed vertices, satisfying `p`.
-
 * `SimpleGraph.extremalNumber` is the maximum number of edges in a `H`-free simple graph on `n`
   vertices.
 
@@ -43,10 +45,10 @@ def IsExtremal (G : SimpleGraph V) [DecidableRel G.Adj] (p : SimpleGraph V → P
 
 lemma IsExtremal.prop {p : SimpleGraph V → Prop} (h : G.IsExtremal p) : p G := h.1
 
-open Classical in
 /-- If one simple graph satisfies `p`, then there exists an extremal graph satisfying `p`. -/
 theorem exists_isExtremal_iff_exists (p : SimpleGraph V → Prop) :
     (∃ G : SimpleGraph V, ∃ _ : DecidableRel G.Adj, G.IsExtremal p) ↔ ∃ G, p G := by
+  classical
   refine ⟨fun ⟨_, _, h⟩ ↦ ⟨_, h.1⟩, fun ⟨G, hp⟩ ↦ ?_⟩
   obtain ⟨G', hp', h⟩ := by
     apply exists_max_image { G | p G } (#·.edgeFinset)
@@ -59,7 +61,7 @@ theorem exists_isExtremal_free {W : Type*} {H : SimpleGraph W} (h : H ≠ ⊥) :
     ∃ G : SimpleGraph V, ∃ _ : DecidableRel G.Adj, G.IsExtremal H.Free :=
   (exists_isExtremal_iff_exists H.Free).mpr ⟨⊥, free_bot h⟩
 
-open Classical in
+open scoped Classical in
 theorem IsExtremal.le_iff_eq
     {p : SimpleGraph V → Prop} (hG : G.IsExtremal p) {H : SimpleGraph V} (hH : p H) :
     G ≤ H ↔ G = H :=
@@ -70,17 +72,19 @@ end IsExtremal
 
 section ExtremalNumber
 
-open Classical in
-/-- The extremal number of a natural number `n` and a simple graph `H` is the maximum number of
+open scoped Classical in
+/--
+The extremal number of a natural number `n` and a simple graph `H` is the maximum number of
 edges in a `H`-free simple graph on `n` vertices.
 
-If `H` is contained in all simple graphs on `n` vertices, then this is `0`. -/
+If `H` is contained in all simple graphs on `n` vertices, then this is `0`.
+-/
 noncomputable def extremalNumber (n : ℕ) {W : Type*} (H : SimpleGraph W) : ℕ :=
   sup { G : SimpleGraph (Fin n) | H.Free G } (#·.edgeFinset)
 
 variable {n : ℕ} {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-open Classical in
+open scoped Classical in
 theorem extremalNumber_of_fintypeCard_eq [Fintype V] (hc : card V = n) :
     extremalNumber n H = sup { G : SimpleGraph V | H.Free G } (#·.edgeFinset) := by
   let e := Fintype.equivFinOfCardEq hc
@@ -91,12 +95,11 @@ theorem extremalNumber_of_fintypeCard_eq [Fintype V] (hc : card V = n) :
   all_goals
   rw [Finset.sup_le_iff]
   intro G h
-  let G' := G.map e.toEmbedding
-  replace h' : G' ∈ univ.filter (H.Free ·) := by
+  have h' : G.map e ∈ univ.filter (H.Free ·) := by
     rw [mem_filter, ← free_congr .refl (.map e G)]
     simpa using h
   rw [Iso.card_edgeFinset_eq (.map e G)]
-  convert @le_sup _ _ _ _ { G | H.Free G } (#·.edgeFinset) G' h'
+  convert @le_sup _ _ _ _ {G | H.Free G} (#·.edgeFinset) _ h'
 
 variable [Fintype V] [DecidableRel G.Adj]
 
@@ -104,7 +107,7 @@ variable [Fintype V] [DecidableRel G.Adj]
 theorem card_edgeFinset_le_extremalNumber (h : H.Free G) :
     #G.edgeFinset ≤ extremalNumber (card V) H := by
   rw [extremalNumber_of_fintypeCard_eq rfl]
-  convert @le_sup _ _ _ _ { G | H.Free G } (#·.edgeFinset) G (by simpa using h)
+  convert @le_sup _ _ _ _ {G | H.Free G} (#·.edgeFinset) G (by simpa using h)
 
 /-- If `G` has more than `extremalNumber (card V) H` edges, then `G` contains a copy of `H`. -/
 theorem IsContained.of_extremalNumber_lt_card_edgeFinset
@@ -126,7 +129,8 @@ theorem lt_extremalNumber_iff (H : SimpleGraph W) (m : ℕ) :
     m < extremalNumber (card V) H ↔
       ∃ G : SimpleGraph V, ∃ _ : DecidableRel G.Adj, H.Free G ∧ m < #G.edgeFinset := by
   simp_rw [extremalNumber_of_fintypeCard_eq rfl, Finset.lt_sup_iff, mem_filter_univ]
-  exact ⟨fun ⟨_, h, h'⟩ ↦ ⟨_, _, h, h'⟩, fun ⟨_, _, h, h'⟩ ↦ ⟨_, h, by convert h'⟩⟩
+  exact ⟨fun ⟨_, h, h'⟩ ↦ ⟨_, _, h, h'⟩, fun ⟨_, _, h, h'⟩ ↦ ⟨_, h, by convert
+    h'⟩⟩
 
 variable {R : Type*} [Semiring R] [LinearOrder R] [FloorSemiring R]
 
@@ -191,6 +195,11 @@ theorem card_edgeFinset_deleteIncidenceSet_le_extremalNumber
   apply card_edgeFinset_le_extremalNumber
   contrapose h
   exact h.trans ⟨Copy.induce G {v}ᶜ⟩
+
+/-- The extremal number on `n` vertices is at most `n.choose 2`. -/
+theorem extremalNumber_le_choose_two : extremalNumber n H ≤ n.choose 2 := by
+  rw [← Fintype.card_fin n, extremalNumber_le_iff]
+  exact fun _ _ _ ↦ card_edgeFinset_le_card_choose_two
 
 end ExtremalNumber
 

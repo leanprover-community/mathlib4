@@ -5,14 +5,11 @@ Authors: Johannes Hölzl, Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-! # Properties of integration with respect to the Lebesgue measure -/
 
 public section
-
 
 open Set Filter MeasureTheory MeasureTheory.Measure TopologicalSpace
 
@@ -29,7 +26,6 @@ theorem volume_regionBetween_eq_integral' [SigmaFinite μ] (f_int : IntegrableOn
   rw [volume_regionBetween_eq_lintegral f_int.aemeasurable g_int.aemeasurable hs,
     integral_congr_ae h, lintegral_congr_ae,
     lintegral_coe_eq_integral _ ((integrable_congr h).mp (g_int.sub f_int))]
-  dsimp only
   rfl
 
 /-- If two functions are integrable on a measurable set, and one function is less than
@@ -63,7 +59,7 @@ theorem Real.integrable_of_summable_norm_Icc {E : Type*} [NormedAddCommGroup E] 
       add_sub_cancel_left, mul_one, norm_le _ (norm_nonneg _), ContinuousMap.restrict_apply]
     intro x
     have := ((f.comp <| ContinuousMap.addRight n).restrict (Icc 0 1)).norm_coe_le_norm
-        ⟨x - n, ⟨sub_nonneg.mpr x.2.1, sub_le_iff_le_add'.mpr x.2.2⟩⟩
+        ⟨x - n, ⟨sub_nonneg.mpr x.property.1, sub_le_iff_le_add'.mpr x.property.2⟩⟩
     simpa only [ContinuousMap.restrict_apply, comp_apply, coe_addRight, Subtype.coe_mk,
       sub_add_cancel] using this
   · exact iUnion_Icc_intCast ℝ
@@ -77,7 +73,6 @@ These lemmas are stated in terms of either `Iic` or `Ioi` (neglecting `Iio` and 
 mathlib's conventions for integrals over finite intervals (see `intervalIntegral`). For the case
 of finite integrals, see `intervalIntegral.integral_comp_neg`.
 -/
-
 
 @[simp]
 theorem integral_comp_neg_Iic {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

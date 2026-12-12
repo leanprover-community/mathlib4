@@ -5,9 +5,11 @@ Authors: Heather Macbeth
 -/
 module
 
-import all Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.NormNum.Ineq
 public import Mathlib.Tactic.Ring.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Automation for proving inequalities in commutative (semi)rings
@@ -43,29 +45,33 @@ namespace Mathlib.Tactic.Ring
 
 open Lean Qq Meta
 
-/-! Rather than having the metaprograms `Mathlib.Tactic.Ring.evalLE.lean` and
+/-!
+Rather than having the metaprograms `Mathlib.Tactic.Ring.evalLE.lean` and
 `Mathlib.Tactic.Ring.evalLT.lean` perform all type class inference at the point of use, we record in
 advance, as `abbrev`s, a few type class deductions which will certainly be necessary.  They add no
 new information (they can already be proved by `inferInstance`).
 
 This helps in speeding up the metaprograms in this file substantially -- about a 50% reduction in
 heartbeat count in representative test cases -- since otherwise a substantial fraction of their
-runtime is devoted to type class inference. -/
+runtime is devoted to type class inference.
+-/
 
 section Typeclass
 
 /-- `CommSemiring` implies `AddMonoidWithOne`. -/
-abbrev amwo_of_cs (α : Type*) [CommSemiring α] : AddMonoidWithOne α := inferInstance
+abbrev addMonoidWithOneOfCommSemiring (α : Type*) [CommSemiring α] : AddMonoidWithOne α :=
+  inferInstance
 
 /-- `PartialOrder` implies `LE`. -/
-abbrev le_of_po (α : Type*) [PartialOrder α] : LE α := inferInstance
+abbrev leOfPartialOrder (α : Type*) [PartialOrder α] : LE α := inferInstance
 
 /-- `PartialOrder` implies `LT`. -/
-abbrev lt_of_po (α : Type*) [PartialOrder α] : LT α := inferInstance
+abbrev ltOfPartialOrder (α : Type*) [PartialOrder α] : LT α := inferInstance
 
 end Typeclass
 
-/-! The lemmas like `add_le_add_right` in the root namespace are stated under minimal type classes,
+/-!
+The lemmas like `add_le_add_right` in the root namespace are stated under minimal type classes,
 typically just `[AddRightMono α]` or similar.  Here we restate these
 lemmas under stronger type class assumptions (`[OrderedCommSemiring α]` or similar), which helps in
 speeding up the metaprograms in this file (`Mathlib.Tactic.Ring.proveLT.lean` and
@@ -76,7 +82,8 @@ type class inference.
 These metaprograms at least require `CommSemiring`, `LE`/`LT`, and all
 `CovariantClass`/`ContravariantClass` permutations for addition, and in their main use case (in
 `linear_combination`) the `Preorder` type class is also required, so it is rather little loss of
-generality simply to require `OrderedCommSemiring`/`StrictOrderedCommSemiring`. -/
+generality simply to require `OrderedCommSemiring`/`StrictOrderedCommSemiring`.
+-/
 
 section Lemma
 
@@ -124,12 +131,13 @@ def evalLE {v : Level} {α : Q(Type v)}
     (ics : Q(CommSemiring $α)) (_ : Q(PartialOrder $α)) (_ : Q(IsOrderedRing $α))
     {a b : Q($α)} (va : Ring.ExSum q($ics) a) (vb : Ring.ExSum q($ics) b) :
     MetaM (Except ExceptType Q($a ≤ $b)) := do
-  let lα : Q(LE $α) := q(le_of_po $α)
+  let lα : Q(LE $α) := q(leOfPartialOrder $α)
   assumeInstancesCommute
-  let ⟨_, pz⟩ ← NormNum.mkOfNat α q(amwo_of_cs $α) q(nat_lit 0)
+  let ⟨_, pz⟩ ← NormNum.mkOfNat α q(addMonoidWithOneOfCommSemiring $α) q(nat_lit 0)
   let rz : NormNum.Result q((0:$α)) :=
-    NormNum.Result.isNat q(amwo_of_cs $α) q(nat_lit 0) (q(NormNum.isNat_ofNat $α $pz):)
-  match va, vb with
+    NormNum.Result.isNat q(addMonoidWithOneOfCommSemiring $α) q(nat_lit 0)
+                        (q(NormNum.isNat_ofNat $α $pz):)
+  match (dependent := true) va, vb with
   /- `0 ≤ 0` -/
   | .zero, .zero => pure <| .ok (q(le_refl (0:$α)):)
   /- For numerals `ca` and `cb`, `ca + x ≤ cb + x` if `ca ≤ cb` -/
@@ -162,12 +170,13 @@ def evalLT {v : Level} {α : Q(Type v)}
     (ics : Q(CommSemiring $α)) (_ : Q(PartialOrder $α)) (_ : Q(IsStrictOrderedRing $α))
     {a b : Q($α)} (va : Ring.ExSum q($ics) a) (vb : Ring.ExSum q($ics) b) :
     MetaM (Except ExceptType Q($a < $b)) := do
-  let lα : Q(LT $α) := q(lt_of_po $α)
+  let lα : Q(LT $α) := q(ltOfPartialOrder $α)
   assumeInstancesCommute
-  let ⟨_, pz⟩ ← NormNum.mkOfNat α q(amwo_of_cs $α) q(nat_lit 0)
+  let ⟨_, pz⟩ ← NormNum.mkOfNat α q(addMonoidWithOneOfCommSemiring $α) q(nat_lit 0)
   let rz : NormNum.Result q((0:$α)) :=
-    NormNum.Result.isNat q(amwo_of_cs $α) q(nat_lit 0) (q(NormNum.isNat_ofNat $α $pz):)
-  match va, vb with
+    NormNum.Result.isNat q(addMonoidWithOneOfCommSemiring $α) q(nat_lit 0)
+                        (q(NormNum.isNat_ofNat $α $pz):)
+  match (dependent := true) va, vb with
   /- `0 < 0` -/
   | .zero, .zero => return .error tooSmall
   /- For numerals `ca` and `cb`, `ca + x < cb + x` if `ca < cb` -/

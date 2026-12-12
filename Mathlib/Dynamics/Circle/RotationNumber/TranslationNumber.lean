@@ -6,10 +6,7 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Order.Iterate
 public import Mathlib.Order.SemiconjSup
-public import Mathlib.Topology.Order.MonotoneContinuity
-public import Mathlib.Algebra.CharP.Defs
 
 /-!
 # Translation number of a monotone real map that commutes with `x ↦ x + 1`
@@ -18,7 +15,7 @@ Let `f : ℝ → ℝ` be a monotone map such that `f (x + 1) = f x + 1` for all 
 $$
   \tau(f)=\lim_{n\to\infty}{f^n(x)-x}{n}
 $$
-exists and does not depend on `x`. This number is called the *translation number* of `f`.
+exists and does not depend on `x`. This number is called the _translation number_ of `f`.
 Different authors use different notation for this number: `τ`, `ρ`, `rot`, etc
 
 In this file we define a structure `CircleDeg1Lift` for bundled maps with these properties, define
@@ -32,7 +29,7 @@ consider a real number `a` such that
 `⟦a⟧ = f 0`, where `⟦⟧` means the natural projection `ℝ → ℝ/ℤ`. Then there exists a unique
 continuous function `F : ℝ → ℝ` such that `F 0 = a` and `⟦F x⟧ = f ⟦x⟧` for all `x` (this fact is
 not formalized yet). This function is strictly monotone, continuous, and satisfies
-`F (x + 1) = F x + 1`. The number `⟦τ F⟧ : ℝ / ℤ` is called the *rotation number* of `f`.
+`F (x + 1) = F x + 1`. The number `⟦τ F⟧ : ℝ / ℤ` is called the _rotation number_ of `f`.
 It does not depend on the choice of `a`.
 
 ## Main definitions
@@ -52,14 +49,12 @@ We prove the following properties of `CircleDeg1Lift.translationNumber`.
 
 * `CircleDeg1Lift.translationNumber_eq_of_semiconjBy`: if two `CircleDeg1Lift` maps `f`, `g`
   are semiconjugate by a `CircleDeg1Lift` map, then `τ f = τ g`.
-
 * `CircleDeg1Lift.translationNumber_units_inv`: if `f` is an invertible `CircleDeg1Lift` map
   (equivalently, `f` is a lift of an orientation-preserving circle homeomorphism), then
   the translation number of `f⁻¹` is the negative of the translation number of `f`.
 
 * `CircleDeg1Lift.translationNumber_mul_of_commute`: if `f` and `g` commute, then
   `τ (f * g) = τ f + τ g`.
-
 * `CircleDeg1Lift.translationNumber_eq_rat_iff`: the translation number of `f` is equal to
   a rational number `m / n` if and only if `(f^n) x = x + m` for some `x`.
 
@@ -102,12 +97,9 @@ Here are some short-term goals.
 
 * Introduce a structure or a typeclass for lifts of circle homeomorphisms. We use
   `Units CircleDeg1Lift` for now, but it's better to have a dedicated type (or a typeclass?).
-
 * Prove that the `SemiconjBy` relation on circle homeomorphisms is an equivalence relation.
-
 * Introduce `ConditionallyCompleteLattice` structure, use it in the proof of
   `CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq`.
-
 * Prove that the orbits of the irrational rotation are dense in the circle. Deduce that a
   homeomorphism with an irrational rotation is semiconjugate to the corresponding irrational
   translation by a continuous `CircleDeg1Lift`.
@@ -119,8 +111,10 @@ circle homeomorphism, rotation number
 
 @[expose] public section
 
-open Filter Set Int Topology
+open Filter Set Int
 open Function hiding Commute
+
+open scoped Topology
 
 /-!
 ### Definition and monoid structure
@@ -132,9 +126,10 @@ structure CircleDeg1Lift : Type extends ℝ →o ℝ where
 
 namespace CircleDeg1Lift
 
+@[macro_inline]
 instance : FunLike CircleDeg1Lift ℝ ℝ where
   coe f := f.toFun
-  coe_injective' | ⟨⟨_, _⟩, _⟩, ⟨⟨_, _⟩, _⟩, rfl => rfl
+  coe_injective | ⟨⟨_, _⟩, _⟩, ⟨⟨_, _⟩, _⟩, rfl => rfl
 
 instance : OrderHomClass CircleDeg1Lift ℝ ℝ where
   map_rel f _ _ h := f.monotone' h
@@ -165,7 +160,7 @@ theorem ext ⦃f g : CircleDeg1Lift⦄ (h : ∀ x, f x = g x) : f = g :=
 
 instance : Monoid CircleDeg1Lift where
   mul f g :=
-    { toOrderHom := f.1.comp g.1
+    { toOrderHom := f.toOrderHom.comp g.toOrderHom
       map_add_one' := fun x => by simp [map_add_one] }
   one := ⟨.id, fun _ => rfl⟩
   mul_one _ := rfl
@@ -243,18 +238,20 @@ theorem semiconjBy_iff_semiconj {f g₁ g₂ : CircleDeg1Lift} :
     SemiconjBy f g₁ g₂ ↔ Semiconj f g₁ g₂ :=
   CircleDeg1Lift.ext_iff
 
-theorem commute_iff_commute {f g : CircleDeg1Lift} : Commute f g ↔ Function.Commute f g :=
+theorem commute_iff_functionCommute {f g : CircleDeg1Lift} :
+    Commute f g ↔ Function.Commute f g :=
   CircleDeg1Lift.ext_iff
+
+@[deprecated (since := "2026-12-06")] alias commute_iff_commute := commute_iff_functionCommute
 
 /-!
 ### Translate by a constant
 -/
 
-
 /-- The map `y ↦ x + y` as a `CircleDeg1Lift`. More precisely, we define a homomorphism from
 `Multiplicative ℝ` to `CircleDeg1Liftˣ`, so the translation by `x` is
 `translation (Multiplicative.ofAdd x)`. -/
-def translate : Multiplicative ℝ →* CircleDeg1Liftˣ := MonoidHom.toHomUnits <|
+def translate : Multiplicative ℝ →* CircleDeg1Liftˣ := MonoidHom.toHomUnits
   { toFun x := ⟨⟨fun y => x.toAdd + y, add_right_mono⟩, fun _ => (add_assoc ..).symm⟩
     map_one' := ext zero_add
     map_mul' _ _ := ext <| add_assoc _ _ }
@@ -298,7 +295,7 @@ theorem commute_add_nat (n : ℕ) : Function.Commute f (· + n) := by
   simp only [add_comm _ (n : ℝ), f.commute_nat_add n]
 
 theorem commute_sub_nat (n : ℕ) : Function.Commute f (· - n) := by
-  simpa only [sub_eq_add_neg] using
+  simpa only [sub_eq_add_neg] using!
     (f.commute_add_nat n).inverses_right (Equiv.addRight _).right_inv (Equiv.addRight _).left_inv
 
 theorem commute_add_int : ∀ n : ℤ, Function.Commute f (· + n)
@@ -309,7 +306,7 @@ theorem commute_int_add (n : ℤ) : Function.Commute f (n + ·) := by
   simpa only [add_comm _ (n : ℝ)] using f.commute_add_int n
 
 theorem commute_sub_int (n : ℤ) : Function.Commute f (· - n) := by
-  simpa only [sub_eq_add_neg] using
+  simpa only [sub_eq_add_neg] using!
     (f.commute_add_int n).inverses_right (Equiv.addRight _).right_inv (Equiv.addRight _).left_inv
 
 @[simp]
@@ -345,7 +342,6 @@ theorem map_fract_sub_fract_eq (x : ℝ) : f (fract x) - fract x = f x - x := by
 /-!
 ### Pointwise order on circle maps
 -/
-
 
 /-- Monotone circle maps form a lattice with respect to the pointwise order -/
 noncomputable instance : Lattice CircleDeg1Lift where
@@ -490,7 +486,6 @@ If we know that `f x` is `≤`/`<`/`≥`/`>`/`=` to `x + m`, then we have a simi
 For `≤`, `≥`, and `=` we formulate both `of` (implication) and `iff` versions because implications
 work for `n = 0`. For `<` and `>` we formulate only `iff` versions.
 -/
-
 
 theorem iterate_le_of_map_le_add_int {x : ℝ} {m : ℤ} (h : f x ≤ x + m) (n : ℕ) :
     f^[n] x ≤ x + n * m := by

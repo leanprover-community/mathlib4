@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Order.WellFounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Arborescences
 
@@ -17,21 +20,18 @@ that for every `b : V` there is a unique path from `root` to `b`.
 
 ## Main definitions
 
-- `Quiver.Arborescence V`: a typeclass asserting that `V` is an arborescence
-- `arborescenceMk`: a convenient way of proving that a quiver is an arborescence
-- `RootedConnected r`: a typeclass asserting that there is at least one path from `r` to `b` for
+* `Quiver.Arborescence V`: a typeclass asserting that `V` is an arborescence
+* `arborescenceMk`: a convenient way of proving that a quiver is an arborescence
+* `RootedConnected r`: a typeclass asserting that there is at least one path from `r` to `b` for
   every `b`.
-- `geodesicSubtree r`: given `[RootedConnected r]`, this is a subquiver of `V` which contains
+* `geodesicSubtree r`: given `[RootedConnected r]`, this is a subquiver of `V` which contains
   just enough edges to include a shortest path from `r` to `b` for every `b`.
-- `geodesicArborescence : Arborescence (geodesicSubtree r)`: an instance saying that the geodesic
+* `geodesicArborescence : Arborescence (geodesicSubtree r)`: an instance saying that the geodesic
   subtree is an arborescence. This proves the directed analogue of 'every connected graph has a
   spanning tree'. This proof avoids the use of Zorn's lemma.
 -/
 
 @[expose] public section
-
-
-open Opposite
 
 universe v u
 
@@ -53,11 +53,11 @@ instance {V : Type u} [Quiver V] [Arborescence V] (b : V) : Unique (Path (root V
   Arborescence.uniquePath b
 
 /-- To show that `[Quiver V]` is an arborescence with root `r : V`, it suffices to
-  - provide a height function `V → ℕ` such that every arrow goes from a
+  * provide a height function `V → ℕ` such that every arrow goes from a
     lower vertex to a higher vertex,
-  - show that every vertex has at most one arrow to it, and
-  - show that every vertex other than `r` has an arrow to it. -/
-@[implicit_reducible]
+  * show that every vertex has at most one arrow to it, and
+  * show that every vertex other than `r` has an arrow to it. -/
+@[instance_reducible]
 noncomputable def arborescenceMk {V : Type u} [Quiver V] (r : V) (height : V → ℕ)
     (height_lt : ∀ ⦃a b⦄, (a ⟶ b) → height a < height b)
     (unique_arrow : ∀ ⦃a b c : V⦄ (e : a ⟶ c) (f : b ⟶ c), a = b ∧ e ≍ f)
@@ -116,6 +116,7 @@ theorem shortest_path_spec {a : V} (p : Path r a) : (shortestPath r a).length �
 def geodesicSubtree : WideSubquiver V := fun a b =>
   { e | ∃ p : Path r a, shortestPath r b = p.cons e }
 
+set_option backward.isDefEq.respectTransparency false in
 noncomputable instance geodesicArborescence : Arborescence (geodesicSubtree r) :=
   arborescenceMk r (fun a => (shortestPath r a).length)
     (by

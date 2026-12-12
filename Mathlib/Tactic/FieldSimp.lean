@@ -5,13 +5,13 @@ Authors: Sébastien Gouëzel, David Renshaw, Heather Macbeth, Arend Mellendijk, 
 -/
 module
 
-public meta import Mathlib.Data.Ineq
+public import Mathlib.Data.Ineq
 public import Mathlib.Tactic.FieldSimp.Attr
 public import Mathlib.Tactic.FieldSimp.Discharger
 public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.Ineq
 public import Mathlib.Util.AtomM.Recurse
 public import Mathlib.Util.SynthesizeUsing
-public import Mathlib.Data.Ineq
 
 /-!
 # `field_simp` tactic
@@ -43,7 +43,8 @@ that the expressions `x₁` and `x₂` are the same.  It is also expected that t
 
 By forgetting the natural number indices, an expression representing a `Mathlib.Tactic.FieldSimp.NF`
 object can be built from a `FieldSimp.qNF` object; this construction is provided as
-`Mathlib.Tactic.FieldSimp.qNF.toNF`. -/
+`Mathlib.Tactic.FieldSimp.qNF.toNF`.
+-/
 abbrev qNF (M : Q(Type v)) := List ((ℤ × Q($M)) × ℕ)
 
 namespace qNF
@@ -62,7 +63,7 @@ def onExponent (l : qNF M) (f : ℤ → ℤ) : qNF M :=
 
 /-- Build a transparent expression for the product of powers represented by `l : qNF M`. -/
 def evalPrettyMonomial (iM : Q(GroupWithZero $M)) (r : ℤ) (x : Q($M)) :
-    MetaM (Σ e : Q($M), Q(zpow' $x $r = $e)) := do
+    MetaM (Σ e : Q($M), Q(zpow' $x $r = $e)) :=
   match r with
   | 0 => /- If an exponent is zero then we must not have been able to prove that x is nonzero.  -/
     return ⟨q($x / $x), q(zpow'_zero_eq_div ..)⟩
@@ -111,10 +112,10 @@ def removeZeros
 of) the negative powers. -/
 def split (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
     MetaM (Σ l_n l_d : qNF M, Q(NF.eval $(l.toNF)
-      = NF.eval $(l_n.toNF) / NF.eval $(l_d.toNF))) := do
+      = NF.eval $(l_n.toNF) / NF.eval $(l_d.toNF))) :=
   match l with
   | [] => return ⟨[], [], q(Eq.symm (div_one (1:$M)))⟩
-  | ((r, x), i) :: t =>
+  | ((r, x), i) :: t => do
     let ⟨t_n, t_d, pf⟩ ← split iM t
     if r > 0 then
       return ⟨((r, x), i) :: t_n, t_d, (q(NF.cons_eq_div_of_eq_div $r $x $pf):)⟩
@@ -124,14 +125,15 @@ def split (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
       let r' : ℤ := -r
       return ⟨t_n, ((r', x), i) :: t_d, (q(NF.cons_eq_div_of_eq_div' $r' $x $pf):)⟩
 
+set_option backward.isDefEq.respectTransparency false in
 private def evalPrettyAux (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
-    MetaM (Σ e : Q($M), Q(NF.eval $(l.toNF) = $e)) := do
+    MetaM (Σ e : Q($M), Q(NF.eval $(l.toNF) = $e)) :=
   match l with
   | [] => return ⟨q(1), q(rfl)⟩
-  | [((r, x), _)] =>
+  | [((r, x), _)] => do
     let ⟨e, pf⟩ ← evalPrettyMonomial q(inferInstance) r x
     return ⟨e, q(by rw [NF.eval_cons]; exact Eq.trans (one_mul _) $pf)⟩
-  | ((r, x), k) :: t =>
+  | ((r, x), k) :: t => do
     let ⟨e, pf_e⟩ ← evalPrettyMonomial q(inferInstance) r x
     let ⟨t', pf⟩ ← evalPrettyAux iM t
     have pf'' : Q(NF.eval $(qNF.toNF (((r, x), k) :: t)) = (NF.eval $(qNF.toNF t)) * zpow' $x $r) :=
@@ -144,7 +146,7 @@ def evalPretty (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
   let ⟨l_n, l_d, pf⟩ ← split iM l
   let ⟨num, pf_n⟩ ← evalPrettyAux q(inferInstance) l_n
   let ⟨den, pf_d⟩ ← evalPrettyAux q(inferInstance) l_d
-  match l_d with
+  match (dependent := true) l_d with
   | [] => return ⟨num, q(eq_div_of_eq_one_of_subst $pf $pf_n)⟩
   | _ =>
     let pf_n : Q(NF.eval $(l_n.toNF) = $num) := pf_n
@@ -153,7 +155,8 @@ def evalPretty (iM : Q(CommGroupWithZero $M)) (l : qNF M) :
     let pf_tot := q(eq_div_of_subst $pf $pf_n $pf_d)
     return ⟨q($num / $den), pf_tot⟩
 
-/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/--
+Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), construct another such term `l`, which will have the property that in
 the field `$M`, the product of the "multiplicative linear combinations" represented by `l₁` and
 `l₂` is the multiplicative linear combination represented by `l`.
@@ -164,7 +167,8 @@ the same `ℕ`-component `k`, then the expressions `x₁` and `x₂` are equal.
 
 The construction is as follows: merge the two lists, except that if pairs `(a₁, x₁)` and `(a₂, x₂)`
 appear in `l₁`, `l₂` respectively with the same `ℕ`-component `k`, then contribute a term
-`(a₁ + a₂, x₁)` to the output list with `ℕ`-component `k`. -/
+`(a₁ + a₂, x₁)` to the output list with `ℕ`-component `k`.
+-/
 def mul : qNF q($M) → qNF q($M) → qNF q($M)
   | [], l => l
   | l, [] => l
@@ -198,7 +202,8 @@ def mkMulProof (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M) :
       let pf := mkMulProof iM (((a₁, x₁), k₁) :: t₁) t₂
       (q(NF.mul_eq_eval₃ ($a₂, $x₂) $pf):)
 
-/-- Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
+/--
+Given two terms `l₁`, `l₂` of type `qNF M`, i.e. lists of `(ℤ × Q($M)) × ℕ`s (an integer, an
 `Expr` and a natural number), construct another such term `l`, which will have the property that in
 the field `$M`, the quotient of the "multiplicative linear combinations" represented by `l₁` and
 `l₂` is the multiplicative linear combination represented by `l`.
@@ -272,23 +277,25 @@ def proofZero {iM : Q(CommGroupWithZero $M)} :
 
 end DenomCondition
 
-/-- Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
+/--
+Given a proof of the nonzeroness, strict positivity, etc. (as specified by the value of
 `DenomCondition`) of a field-simp-normal-form expression `L` (a product of powers of atoms),
 construct a corresponding proof for `((r, e), i) :: L`.
 
-In this version we also expose the proof of nonzeroness of `e`. -/
+In this version we also expose the proof of nonzeroness of `e`.
+-/
 def mkDenomConditionProofSucc {iM : Q(CommGroupWithZero $M)}
     (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     {cond : DenomCondition (M := M) q(inferInstance)}
     {L : qNF M} (hL : cond.proof L) (e : Q($M)) (r : ℤ) (i : ℕ) :
-    MetaM (Q($e ≠ 0) × cond.proof (((r, e), i) :: L)) := do
+    MetaM (Q($e ≠ 0) × cond.proof (((r, e), i) :: L)) :=
   match cond with
   | .none => return (← disch q($e ≠ 0), Unit.unit)
-  | .nonzero =>
+  | .nonzero => do
     let pf ← disch q($e ≠ 0)
     let pf₀ : Q(NF.eval $(qNF.toNF L) ≠ 0) := hL
     return (pf, q(NF.cons_ne_zero $r $pf $pf₀))
-  | .positive _ _ _ _ =>
+  | .positive _ _ _ _ => do
     let pf ← disch q(0 < $e)
     let pf₀ : Q(0 < NF.eval $(qNF.toNF L)) := hL
     let pf' := q(NF.cons_pos $r (x := $e) $pf $pf₀)
@@ -301,14 +308,14 @@ def mkDenomConditionProofSucc' {iM : Q(CommGroupWithZero $M)}
     (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     {cond : DenomCondition (M := M) q(inferInstance)}
     {L : qNF M} (hL : cond.proof L) (e : Q($M)) (r : ℤ) (i : ℕ) :
-    MetaM (cond.proof (((r, e), i) :: L)) := do
+    MetaM (cond.proof (((r, e), i) :: L)) :=
   match cond with
   | .none => return Unit.unit
-  | .nonzero =>
+  | .nonzero => do
     let pf ← disch q($e ≠ 0)
     let pf₀ : Q(NF.eval $(qNF.toNF L) ≠ 0) := hL
     return q(NF.cons_ne_zero $r $pf $pf₀)
-  | .positive _ _ _ _ =>
+  | .positive _ _ _ _ => do
     let pf ← disch q(0 < $e)
     let pf₀ : Q(0 < NF.eval $(qNF.toNF L)) := hL
     return q(NF.cons_pos $r (x := $e) $pf $pf₀)
@@ -316,9 +323,9 @@ def mkDenomConditionProofSucc' {iM : Q(CommGroupWithZero $M)}
 namespace qNF
 
 /-- Extract a common factor `L` of two products-of-powers `l₁` and `l₂` in `M`, in the sense that
-both `l₁` and `l₂` are quotients by `L` of products of *positive* powers.
+both `l₁` and `l₂` are quotients by `L` of products of _positive_ powers.
 
-The variable `cond` specifies whether we extract a *certified nonzero(/positive)* (and therefore
+The variable `cond` specifies whether we extract a _certified nonzero(/positive)_ (and therefore
 potentially smaller) common factor. If so, the metaprogram returns a "proof" that this common factor
 is nonzero/positive, i.e. an expression `Q(NF.eval $(L.toNF) ≠ 0)` / `Q(0 < NF.eval $(L.toNF))`. -/
 partial def gcd (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M)
@@ -433,7 +440,7 @@ partial def normalize (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type
     let ⟨y₂, ⟨g₂, pf₂_sgn⟩, l₂, pf₂⟩ ← normalize disch iM x₂
     -- build the new list and proof
     have pf := qNF.mkMulProof iM l₁ l₂
-    let ⟨G, pf_y⟩ := ← Sign.mul iM y₁ y₂ g₁ g₂
+    let ⟨G, pf_y⟩ ← Sign.mul iM y₁ y₂ g₁ g₂
     pure ⟨q($y₁ * $y₂), ⟨G, q(Eq.trans (congr_arg₂ HMul.hMul $pf₁_sgn $pf₂_sgn) $pf_y)⟩,
       qNF.mul l₁ l₂, q(NF.mul_eq_eval $pf₁ $pf₂ $pf)⟩
   /- normalize a division: `x₁ / x₂` -/
@@ -442,7 +449,7 @@ partial def normalize (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type
     let ⟨y₂, ⟨g₂, pf₂_sgn⟩, l₂, pf₂⟩ ← normalize disch iM x₂
     -- build the new list and proof
     let pf := qNF.mkDivProof iM l₁ l₂
-    let ⟨G, pf_y⟩ := ← Sign.div iM y₁ y₂ g₁ g₂
+    let ⟨G, pf_y⟩ ← Sign.div iM y₁ y₂ g₁ g₂
     pure ⟨q($y₁ / $y₂), ⟨G, q(Eq.trans (congr_arg₂ HDiv.hDiv $pf₁_sgn $pf₂_sgn) $pf_y)⟩,
       qNF.div l₁ l₂, q(NF.div_eq_eval $pf₁ $pf₂ $pf)⟩
   /- normalize an inversion: `y⁻¹` -/
@@ -665,10 +672,10 @@ def parseDischarger (d : Option (TSyntax ``discharger)) (args : Option (TSyntax 
     | _ => throwError "could not parse the provided discharger {d}"
 
 /--
-`field_simp` normalizes expressions in (semi-)fields by rewriting them to a common denominator,
-i.e. to reduce them to expressions of the form `n / d` where neither `n` nor `d` contains any
-division symbol. The `field_simp` tactic will also clear denominators in field *(in)equalities*, by
-cross-multiplying.
+`field_simp` normalizes expressions in (semi-)fields (i.e., does not require additive inverses)
+by rewriting them to a common denominator, i.e. to reduce them to expressions of the form `n / d`
+where neither `n` nor `d` contains any division symbol. The `field_simp` tactic will also clear
+denominators in field _(in)equalities_, by cross-multiplying.
 
 A very common pattern is `field_simp; ring` (clear denominators, then the resulting goal is
 solvable by the axioms of a commutative ring). The finishing tactic `field` is a shorthand for this
@@ -687,6 +694,7 @@ known, etc). See `field_simp_discharge` for full details of the default discharg
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 -- `x / (1 - y) / (1 + y / (1 - y))` is reduced to `x / (1 - y + y)`
 example (x y z : ℚ) (hy : 1 - y ≠ 0) :
@@ -719,7 +727,7 @@ i.e. to reduce it to an expression of the form `n / d` where neither `n` nor `d`
 division symbol.
 
 The `field_simp` conv tactic is a variant of the main (i.e., not conv) `field_simp` tactic. The
-latter operates recursively on subexpressions, bringing *every* field-expression encountered to the
+latter operates recursively on subexpressions, bringing _every_ field-expression encountered to the
 form `n / d`.
 
 The tactic will try discharge proofs of nonzeroness of denominators, and skip steps if discharging
@@ -770,6 +778,7 @@ etc). See `field_simp_discharge` for full details of the discharger algorithm.
   nonzeroness/positivity proofs.
 
 Examples:
+
 ```
 example {K : Type*} [Field K] {x : K} (hx0 : x ≠ 0) :
     (x + 1 / x) ^ 2 + (x + 1 / x) = 1 := by
@@ -799,7 +808,7 @@ simproc_decl fieldLt (LT.lt _ _) := FieldSimp.proc
 attribute [field, inherit_doc FieldSimp.proc] fieldEq fieldLe fieldLt
 
 /-!
- We register `field_simp` with the `hint` tactic.
- -/
+We register `field_simp` with the `hint` tactic.
+-/
 register_hint 1000 field_simp
 register_try?_tactic (priority := 1000) field_simp

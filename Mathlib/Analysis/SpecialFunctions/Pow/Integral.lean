@@ -5,10 +5,14 @@ Authors: Kalle Kytölä
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.MeasureTheory.Integral.Layercake
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
-public import Mathlib.Tactic.MoveAdd
+
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.MeasureTheory.Integral.Layercake
+import Mathlib.Tactic.MoveAdd
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The integral of the real power of a nonnegative function
@@ -47,13 +51,15 @@ variable {α : Type*} [MeasurableSpace α] (μ : Measure α)
 
 section Layercake
 
-/-- An application of the layer cake formula / Cavalieri's principle / tail probability formula:
+/--
+An application of the layer cake formula / Cavalieri's principle / tail probability formula:
 
 For a nonnegative function `f` on a measure space, the Lebesgue integral of `f` can
 be written (roughly speaking) as: `∫⁻ f^p ∂μ = p * ∫⁻ t in 0..∞, t^(p-1) * μ {ω | f(ω) ≥ t}`.
 
 See `MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul` for a version with sets of the form
-`{ω | f(ω) > t}` instead. -/
+`{ω | f(ω) > t}` instead.
+-/
 theorem lintegral_rpow_eq_lintegral_meas_le_mul
     {f : α → ℝ} (f_nn : 0 ≤ᵐ[μ] f) (f_mble : AEMeasurable f μ) {p : ℝ} (p_pos : 0 < p) :
     ∫⁻ ω, ENNReal.ofReal (f ω ^ p) ∂μ =
@@ -81,13 +87,15 @@ end Layercake
 
 section LayercakeLT
 
-/-- An application of the layer cake formula / Cavalieri's principle / tail probability formula:
+/--
+An application of the layer cake formula / Cavalieri's principle / tail probability formula:
 
 For a nonnegative function `f` on a measure space, the Lebesgue integral of `f` can
 be written (roughly speaking) as: `∫⁻ f^p ∂μ = p * ∫⁻ t in 0..∞, t^(p-1) * μ {ω | f(ω) > t}`.
 
 See `MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul` for a version with sets of the form
-`{ω | f(ω) ≥ t}` instead. -/
+`{ω | f(ω) ≥ t}` instead.
+-/
 theorem lintegral_rpow_eq_lintegral_meas_lt_mul
     {f : α → ℝ} (f_nn : 0 ≤ᵐ[μ] f) (f_mble : AEMeasurable f μ) {p : ℝ} (p_pos : 0 < p) :
     ∫⁻ ω, ENNReal.ofReal (f ω ^ p) ∂μ =
@@ -110,7 +118,7 @@ lemma integrableOn_ball_of_norm_le_rpow (hd : 1 ≤ Module.finrank ℝ E) {f : E
     (hα : α < Module.finrank ℝ E) (h_decay : ∀ᵐ x ∂μ.restrict (ball 0 r), ‖f x‖ ≤ C * ‖x‖ ^ (-α))
     (h_meas : AEStronglyMeasurable f μ) :
     IntegrableOn f (ball 0 r) μ := by
-  haveI : Nontrivial E := by
+  have : Nontrivial E := by
     apply Module.nontrivial_of_finrank_pos (R := ℝ)
     positivity
   have hint : IntegrableOn (fun y ↦ y ^ (Module.finrank ℝ E - 1) • (C * y ^ (-α))) (Ioo 0 r) := by

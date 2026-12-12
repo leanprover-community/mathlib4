@@ -8,8 +8,12 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Sigma
 public import Mathlib.AlgebraicGeometry.Sites.Pretopology
 public import Mathlib.CategoryTheory.Sites.CoproductSheafCondition
-public import Mathlib.CategoryTheory.Sites.Preserves
 public import Mathlib.Topology.Category.TopCat.GrothendieckTopology
+
+import Mathlib.CategoryTheory.Sites.Preserves
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The big Zariski site of schemes
@@ -20,6 +24,7 @@ the Zariski topology on `Over X` can be obtained as `Scheme.zariskiTopology.over
 (see `CategoryTheory.Sites.Over`.).
 
 TODO:
+
 * If `Y : Scheme.{u}`, define a continuous functor from the category of opens of `Y`
   to `Over Y`, and show that a presheaf on `Over Y` is a sheaf for the Zariski topology
   iff its "restriction" to the topological space `Z` is a sheaf for all `Z : Over Y`.
@@ -29,7 +34,6 @@ TODO:
   the site is a small category: this should be generalized. As a result,
   this big Zariski site can considered as a test case of the Grothendieck topology API
   for future applications to étale cohomology.
-
 -/
 
 @[expose] public section
@@ -86,6 +90,7 @@ instance : Scheme.forgetToTop.{u}.IsContinuous zariskiTopology TopCat.grothendie
   · rw [MorphismProperty.comap_precoverage]
     exact MorphismProperty.precoverage_monotone fun X Y f hf ↦ f.isOpenEmbedding
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A Zariski-`1`-hypercover of a scheme where all components are affine. -/
 @[simps! toPreOneHypercover_toPreZeroHypercover]
 noncomputable
@@ -94,11 +99,10 @@ def affineOneHypercover (X : Scheme.{u}) : zariskiTopology.OneHypercover X :=
     (X.affineCover.refineOneHypercover fun i j ↦
       (pullback (X.affineCover.f i) (X.affineCover.f j)).affineCover.toPreZeroHypercover)
     X.affineCover.mem_grothendieckTopology
-    fun i j ↦ by simpa using Cover.mem_grothendieckTopology _
+    fun i j ↦ by simpa using! Cover.mem_grothendieckTopology _
 
 end Scheme
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Zariski sheaves preserve products. -/
 lemma preservesLimitsOfShape_discrete_of_isSheaf_zariskiTopology {F : Scheme.{u}ᵒᵖ ⥤ Type v}
     {ι : Type*} [Small.{u} ι] [Small.{v} ι] (hF : Presieve.IsSheaf Scheme.zariskiTopology F) :

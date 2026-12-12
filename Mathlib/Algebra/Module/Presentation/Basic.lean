@@ -5,10 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Exact
-public import Mathlib.Algebra.Module.ULift
-public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Presentations of modules
@@ -33,9 +34,9 @@ contains all the data and properties involved in a presentation of `M` by
 generators and relations.
 
 ## TODO
+
 * Relate this to `Module.FinitePresentation`
 * Behaviour of presentations with respect to the extension of scalars and the restriction of scalars
-
 -/
 
 @[expose] public noncomputable section
@@ -51,7 +52,6 @@ variable (A : Type u) [Ring A]
 /-- Given a ring `A`, this structure involves a family of elements (indexed by a type `R`)
 in a free module `G →₀ A`. This allows to define an `A`-module by generators and relations,
 see `Relations.Quotient`. -/
-@[nolint checkUnivs]
 structure Relations where
   /-- the index type for generators -/
   G : Type w₀
@@ -118,7 +118,7 @@ lemma toQuotient_map : relations.toQuotient.comp relations.map = 0 := by aesop
 @[simp]
 lemma toQuotient_map_apply (x : relations.R →₀ A) :
     relations.toQuotient (relations.map x) = 0 :=
-  DFunLike.congr_fun relations.toQuotient_map x
+  congr($relations.toQuotient_map x)
 
 variable (M : Type v) [AddCommGroup M] [Module A M]
 
@@ -237,7 +237,7 @@ of a composition of linear maps. -/
 @[simps! -isSimp]
 def ofπ' : relations.Solution M :=
   ofπ π (fun r ↦ by
-    simpa using DFunLike.congr_fun hπ (Finsupp.single r 1))
+    simpa using congr($hπ (.single r 1)))
 
 @[simp]
 lemma ofπ'_π : (ofπ' π hπ).π = π := by simp [ofπ']
@@ -267,7 +267,7 @@ lemma injective_fromQuotient_iff_ker_π_eq_span :
 
 lemma surjective_fromQuotient_iff_surjective_π :
     Function.Surjective solution.fromQuotient ↔ Function.Surjective solution.π := by
-  simpa only [← fromQuotient_comp_toQuotient] using
+  simpa only [← fromQuotient_comp_toQuotient] using!
     (Function.Surjective.of_comp_iff (f := solution.fromQuotient)
       relations.surjective_toQuotient).symm
 
@@ -333,7 +333,7 @@ lemma desc_comp_π (s : relations.Solution N) : (h.desc s).comp solution.π = s.
 @[simp]
 lemma π_desc_apply (s : relations.Solution N) (x : relations.G →₀ A) :
     h.desc s (solution.π x) = s.π x :=
-  DFunLike.congr_fun (h.desc_comp_π s) x
+  congr($(h.desc_comp_π s) x)
 
 @[simp]
 lemma postcomp_desc (s : relations.Solution N) :
@@ -344,7 +344,7 @@ lemma postcomp_injective {f f' : M →ₗ[A] N}
   suffices f.comp solution.fromQuotient = f'.comp solution.fromQuotient by
     ext x
     obtain ⟨y, rfl⟩ := h.bijective.2 x
-    exact DFunLike.congr_fun this y
+    congrm $this y
   ext g
   simpa using congr_var h' g
 
@@ -364,7 +364,7 @@ variable {solution' : relations.Solution N} (h' : solution'.IsPresentation)
 
 /-- Uniqueness (up to a unique linear equivalence) of the module defined
 by generators and relations. -/
-def uniq : M ≃ₗ[A] N := LinearEquiv.ofLinear
+def uniq : M ≃ₗ[A] N := LinearEquiv.ofLinearMap
   (h.desc solution') (h'.desc solution)
     (h'.postcomp_injective (by simp))
     (h.postcomp_injective (by simp))
@@ -391,7 +391,7 @@ lemma of_linearEquiv (e : M ≃ₗ[A] N) : (solution.postcomp e.toLinearMap).IsP
   bijective := by
     have : (solution.postcomp e.toLinearMap).fromQuotient =
       e.toLinearMap.comp (solution.fromQuotient) := by aesop
-    rw [this, LinearMap.coe_comp, LinearEquiv.coe_coe]
+    rw [this, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
     exact Function.Bijective.comp e.bijective h.bijective
 
 end IsPresentation
@@ -445,21 +445,21 @@ def down (h : IsPresentationCore.{max w' w''} solution) :
   desc s := ULift.moduleEquiv.toLinearMap.comp
     (h.desc (s.postcomp ULift.moduleEquiv.symm.toLinearMap))
   postcomp_desc s := by
-    simpa using congr_postcomp
+    simpa using! congr_postcomp
       (h.postcomp_desc (s.postcomp ULift.moduleEquiv.symm.toLinearMap))
         ULift.moduleEquiv.toLinearMap
   postcomp_injective {N _ _ f f'} h' := by
     ext x
     have := congr_postcomp h' ULift.moduleEquiv.{_, _, w'}.symm.toLinearMap
     simp only [← postcomp_comp] at this
-    simpa using DFunLike.congr_fun (h.postcomp_injective this) x
+    simpa using! congr($(h.postcomp_injective this) x)
 
 lemma isPresentation {solution : relations.Solution M}
     (h : IsPresentationCore.{max u v w₀} solution) :
     solution.IsPresentation where
   bijective := by
     let e : relations.Quotient ≃ₗ[A] M :=
-      LinearEquiv.ofLinear solution.fromQuotient
+      LinearEquiv.ofLinearMap solution.fromQuotient
       ((down.{v} h).desc (ofQuotient relations))
       ((down.{max u w₀} h).postcomp_injective (by aesop)) (by aesop)
     exact e.bijective
@@ -473,7 +473,7 @@ lemma isPresentation_iff :
       Submodule.span A (Set.range solution.var) = ⊤ ∧
       LinearMap.ker solution.π = Submodule.span A (Set.range relations.relation) := by
   rw [← injective_fromQuotient_iff_ker_π_eq_span,
-    ← surjective_π_iff_span_eq_top, ← surjective_fromQuotient_iff_surjective_π, ]
+    ← surjective_π_iff_span_eq_top, ← surjective_fromQuotient_iff_surjective_π]
   exact ⟨fun h ↦ ⟨h.bijective.2, h.bijective.1⟩, fun h ↦ ⟨⟨h.2, h.1⟩⟩⟩
 
 lemma isPresentation_mk
@@ -490,7 +490,6 @@ variable (M : Type v) [AddCommGroup M] [Module A M]
 
 /-- Given an `A`-module `M`, a term in this type is a presentation by `M` by
 generators and relations. -/
-@[nolint checkUnivs]
 structure Presentation extends Relations.{w₀, w₁} A,
   toRelations.Solution M, toSolution.IsPresentation where
 

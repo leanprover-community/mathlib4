@@ -31,11 +31,9 @@ provides ways to access, modify, and combine `AList`s.
 ## References
 
 * <https://en.wikipedia.org/wiki/Association_list>
-
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -69,7 +67,6 @@ instance [DecidableEq α] [∀ a, DecidableEq (β a)] : DecidableEq (AList β) :
 
 /-! ### keys -/
 
-
 /-- The list of keys of an association list. -/
 def keys (s : AList β) : List α :=
   s.entries.keys
@@ -82,7 +79,6 @@ theorem keys_mk (l : List (Sigma β)) (h) : (AList.mk l h).keys = l.keys :=
   rfl
 
 /-! ### mem -/
-
 
 /-- The predicate `a ∈ s` means that `s` has a value associated to the key `a`. -/
 instance : Membership α (AList β) :=
@@ -99,7 +95,6 @@ theorem mem_mk {l : List (Sigma β)} {h} {x : α} : x ∈ AList.mk l h ↔ x ∈
   .rfl
 
 /-! ### empty -/
-
 
 /-- The empty association list. -/
 instance : EmptyCollection (AList β) :=
@@ -122,7 +117,6 @@ theorem keys_empty : (∅ : AList β).keys = [] :=
 
 /-! ### singleton -/
 
-
 /-- The singleton association list. -/
 def singleton (a : α) (b : β a) : AList β :=
   ⟨[⟨a, b⟩], nodupKeys_singleton _⟩
@@ -136,7 +130,6 @@ theorem keys_singleton (a : α) (b : β a) : (singleton a b).keys = [a] :=
   rfl
 
 /-! ### lookup -/
-
 
 section
 
@@ -172,7 +165,7 @@ end
 theorem keys_subset_keys_of_entries_subset_entries
     {s₁ s₂ : AList β} (h : s₁.entries ⊆ s₂.entries) : s₁.keys ⊆ s₂.keys := by
   intro k hk
-  letI : DecidableEq α := Classical.decEq α
+  let : DecidableEq α := Classical.decEq α
   have := h (mem_lookup_iff.1 (Option.get_mem (lookup_isSome.2 hk)))
   rw [← mem_lookup_iff, Option.mem_def] at this
   rw [← mem_keys, ← lookup_isSome, this]
@@ -208,7 +201,6 @@ def foldl {δ : Type w} (f : δ → ∀ a, β a → δ) (d : δ) (m : AList β) 
 
 /-! ### erase -/
 
-
 section
 
 variable [DecidableEq α]
@@ -238,10 +230,9 @@ theorem lookup_erase_ne {a a'} {s : AList β} (h : a ≠ a') : lookup a (erase a
   dlookup_kerase_ne h
 
 theorem erase_erase (a a' : α) (s : AList β) : (s.erase a).erase a' = (s.erase a').erase a :=
-  ext <| kerase_kerase
+  ext kerase_kerase
 
 /-! ### insert -/
-
 
 /-- Insert a key-value pair into an association list and erase any existing pair
   with the same key. -/
@@ -257,7 +248,7 @@ theorem entries_insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
     (insert a b s).entries = ⟨a, b⟩ :: s.entries := by rw [entries_insert, kerase_of_notMem_keys h]
 
 theorem insert_of_notMem {a} {b : β a} {s : AList β} (h : a ∉ s) :
-    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.2⟩⟩ :=
+    insert a b s = ⟨⟨a, b⟩ :: s.entries, nodupKeys_cons.2 ⟨h, s.nodupKeys⟩⟩ :=
   ext <| entries_insert_of_notMem h
 
 @[simp]
@@ -352,7 +343,7 @@ theorem insertRec_insert {C : AList β → Sort*} (H0 : C ∅)
       IH c.1 c.2 ⟨l, hl⟩ h (@insertRec α β _ C H0 IH ⟨l, hl⟩) by
     cases c
     apply eq_of_heq
-    convert this <;> rw [insert_of_notMem h]
+    convert! this <;> rw [insert_of_notMem h]
   rw [insertRec]
   apply cast_heq
 
@@ -363,7 +354,6 @@ theorem insertRec_insert_mk {C : AList β → Sort*} (H0 : C ∅)
   @insertRec_insert α β _ C H0 IH ⟨a, b⟩ l h
 
 /-! ### extract -/
-
 
 /-- Erase a key from the map, and return the corresponding value, if found. -/
 def extract (a : α) (s : AList β) : Option (β a) × AList β :=
@@ -377,7 +367,6 @@ theorem extract_eq_lookup_erase (a : α) (s : AList β) : extract a s = (lookup 
   simp [extract]; constructor <;> rfl
 
 /-! ### union -/
-
 
 /-- `s₁ ∪ s₂` is the key-based union of two association lists. It is
 left-biased: if there exists an `a ∈ s₁`, `lookup a (s₁ ∪ s₂) = lookup a s₁`.
@@ -443,7 +432,6 @@ theorem union_assoc {s₁ s₂ s₃ : AList β} : (s₁ ∪ s₂ ∪ s₃).entri
 end
 
 /-! ### disjoint -/
-
 
 /-- Two associative lists are disjoint if they have no common keys. -/
 def Disjoint (s₁ s₂ : AList β) : Prop :=

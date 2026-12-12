@@ -5,10 +5,11 @@ Authors: Anatole Dedecker, Eric Wieser
 -/
 module
 
-public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Topology.MetricSpace.CauSeqFilter
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+
+import Mathlib.Topology.MetricSpace.CauSeqFilter
 
 /-!
 # Calculus results on exponential in a Banach algebra
@@ -23,14 +24,14 @@ We prove most results for an arbitrary field `𝕂`, and then specialize to `�
 
 ### General case
 
-- `hasStrictFDerivAt_exp_zero_of_radius_pos` : `NormedSpace.exp` has strict Fréchet derivative
+* `hasStrictFDerivAt_exp_zero_of_radius_pos` : `NormedSpace.exp` has strict Fréchet derivative
   `1 : 𝔸 →L[𝕂] 𝔸` at zero, as long as it converges on a neighborhood of zero
   (see also `hasStrictDerivAt_exp_zero_of_radius_pos` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_of_lt_radius` : if `𝕂` has characteristic zero and `𝔸` is commutative,
+* `hasStrictFDerivAt_exp_of_lt_radius` : if `𝕂` has characteristic zero and `𝔸` is commutative,
   then given a point `x` in the disk of convergence, `NormedSpace.exp` has strict Fréchet
   derivative `NormedSpace.exp x • 1 : 𝔸 →L[𝕂] 𝔸` at x
   (see also `hasStrictDerivAt_exp_of_lt_radius` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_smul_const_of_mem_ball`: even when `𝔸` is non-commutative,
+* `hasStrictFDerivAt_exp_smul_const_of_mem_ball`: even when `𝔸` is non-commutative,
   if we have an intermediate algebra `𝕊` which is commutative, the function
   `(u : 𝕊) ↦ NormedSpace.exp (u • x)`, still has strict Fréchet derivative
   `NormedSpace.exp (t • x) • (1 : 𝕊 →L[𝕂] 𝕊).smulRight x` at `t` if
@@ -38,25 +39,23 @@ We prove most results for an arbitrary field `𝕂`, and then specialize to `�
 
 ### `𝕂 = ℝ` or `𝕂 = ℂ`
 
-- `hasStrictFDerivAt_exp_zero` : `NormedSpace.exp` has strict Fréchet derivative `1 : 𝔸 →L[𝕂] 𝔸`
+* `hasStrictFDerivAt_exp_zero` : `NormedSpace.exp` has strict Fréchet derivative `1 : 𝔸 →L[𝕂] 𝔸`
   at zero (see also `hasStrictDerivAt_exp_zero` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp` : if `𝔸` is commutative, then given any point `x`, `NormedSpace.exp`
+* `hasStrictFDerivAt_exp` : if `𝔸` is commutative, then given any point `x`, `NormedSpace.exp`
   has strict Fréchet derivative `NormedSpace.exp x • 1 : 𝔸 →L[𝕂] 𝔸` at x
   (see also `hasStrictDerivAt_exp` for the case `𝔸 = 𝕂`)
-- `hasStrictFDerivAt_exp_smul_const`: even when `𝔸` is non-commutative, if we have
+* `hasStrictFDerivAt_exp_smul_const`: even when `𝔸` is non-commutative, if we have
   an intermediate algebra `𝕊` which is commutative, the function
   `(u : 𝕊) ↦ NormedSpace.exp (u • x)` still has strict Fréchet derivative
   `NormedSpace.exp (t • x) • (1 : 𝔸 →L[𝕂] 𝔸).smulRight x` at `t`.
 
 ### Compatibility with `Real.exp` and `Complex.exp`
 
-- `Complex.exp_eq_exp_ℂ` : `Complex.exp = NormedSpace.exp ℂ ℂ`
-- `Real.exp_eq_exp_ℝ` : `Real.exp = NormedSpace.exp ℝ ℝ`
-
+* `Complex.exp_eq_exp_ℂ` : `Complex.exp = NormedSpace.exp ℂ ℂ`
+* `Real.exp_eq_exp_ℝ` : `Real.exp = NormedSpace.exp ℝ ℝ`
 -/
 
 public section
-
 
 open Filter RCLike ContinuousMultilinearMap NormedField NormedSpace Asymptotics
 
@@ -71,7 +70,7 @@ variable {𝕂 𝔸 : Type*} [NontriviallyNormedField 𝕂] [NormedRing 𝔸] [C
 `1 : 𝔸 →L[𝕂] 𝔸` at zero, as long as it converges on a neighborhood of zero. -/
 theorem hasStrictFDerivAt_exp_zero_of_radius_pos (h : 0 < (expSeries 𝕂 𝔸).radius) :
     HasStrictFDerivAt exp (1 : 𝔸 →L[𝕂] 𝔸) 0 := by
-  convert (hasFPowerSeriesAt_exp_zero_of_radius_pos h).hasStrictFDerivAt
+  convert! (hasFPowerSeriesAt_exp_zero_of_radius_pos h).hasStrictFDerivAt
   ext x
   change x = expSeries 𝕂 𝔸 1 fun _ => x
   simp [expSeries_apply_eq, Nat.factorial]
@@ -208,7 +207,7 @@ end DerivRCLike
 
 theorem Complex.exp_eq_exp_ℂ : Complex.exp = NormedSpace.exp := by
   refine funext fun x => ?_
-  rw [Complex.exp, exp_eq_tsum_div]
+  rw [Complex.exp_def, exp_eq_tsum_div]
   exact tendsto_nhds_unique x.exp'.tendsto_limit (expSeries_div_summable x).hasSum.tendsto_sum_nat
 
 theorem Real.exp_eq_exp_ℝ : Real.exp = NormedSpace.exp := by
@@ -234,7 +233,6 @@ but this is harder to prove, and typically is shown by going via these results f
 
 TODO: prove this result too!
 -/
-
 
 section exp_smul
 
@@ -267,7 +265,7 @@ theorem hasFDerivAt_exp_smul_const_of_mem_ball (x : 𝔸) (t : 𝕊)
     rw [← hasFDerivAt_iff_isLittleO_nhds_zero (f := fun u => exp (u • x))
       (f' := (1 : 𝕊 →L[𝕂] 𝕊).smulRight x) (x := 0)]
     have : HasFDerivAt exp (1 : 𝔸 →L[𝕂] 𝔸) ((1 : 𝕊 →L[𝕂] 𝕊).smulRight x 0) := by
-      rw [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, zero_smul]
+      rw [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, zero_smul]
       exact hasFDerivAt_exp_zero_of_radius_pos htx.pos
     exact this.comp 0 ((1 : 𝕊 →L[𝕂] 𝕊).smulRight x).hasFDerivAt
   have : Tendsto (fun h : 𝕊 => h • x) (𝓝 0) (𝓝 0) := by
@@ -278,9 +276,9 @@ theorem hasFDerivAt_exp_smul_const_of_mem_ball (x : 𝔸) (t : 𝕊)
   filter_upwards [this] with h hh
   have : Commute (t • x) (h • x) := ((Commute.refl x).smul_left t).smul_right h
   rw [add_smul t h, exp_add_of_commute_of_mem_ball this htx hh, zero_add, zero_smul, exp_zero,
-    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply,
-    ContinuousLinearMap.smul_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, mul_sub_left_distrib, mul_sub_left_distrib, mul_one]
+    ContinuousLinearMap.smulRight_apply, one_apply_eq_self,
+    smul_apply, ContinuousLinearMap.smulRight_apply, one_apply_eq_self, smul_eq_mul,
+    mul_sub_left_distrib, mul_sub_left_distrib, mul_one]
 
 theorem hasFDerivAt_exp_smul_const_of_mem_ball' (x : 𝔸) (t : 𝕊)
     (htx : t • x ∈ Metric.eball (0 : 𝔸) (expSeries 𝕂 𝔸).radius) :

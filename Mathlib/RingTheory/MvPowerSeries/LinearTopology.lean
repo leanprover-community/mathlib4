@@ -5,22 +5,23 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Data.Finsupp.Interval
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.MvPowerSeries.PiTopology
-public import Mathlib.Topology.Algebra.LinearTopology
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Linear topology on the ring of multivariate power series
 
-- `MvPowerSeries.LinearTopology.basis`: the ideals of the ring of multivariate power series
+* `MvPowerSeries.LinearTopology.basis`: the ideals of the ring of multivariate power series
   all coefficients the exponent of which is smaller than some bound vanish.
 
-- `MvPowerSeries.LinearTopology.hasBasis_nhds_zero` :
+* `MvPowerSeries.LinearTopology.hasBasis_nhds_zero` :
   the two-sided ideals from `MvPowerSeries.LinearTopology.basis` form a basis
   of neighborhoods of `0` if the topology of `R` is (left and right) linear.
 
-## Instances :
+## Instances
 
 If `R` has a linear topology, then the product topology on `MvPowerSeries σ R`
 is a linear topology.
@@ -36,7 +37,6 @@ whenever `M` is linearly topologized over `R`.
 To recover the ring case, it would remain to show that the isomorphism between
 `Rᵐᵒᵖ⟦X⟧` and `R⟦X⟧ᵐᵒᵖ` identifies their respective actions on `R⟦X⟧`.
 (And likewise in the multivariate case.)
-
 -/
 
 @[expose] public section
@@ -61,13 +61,15 @@ noncomputable def basis (σ : Type*) (R : Type*) [Ring R] (Jd : TwoSidedIdeal R 
       rw [coeff_mul]
       apply sum_mem
       rintro uv huv
-      exact TwoSidedIdeal.mul_mem_left _ _ _ (hg _ (le_trans (Finset.antidiagonal.snd_le huv) he)))
+      exact TwoSidedIdeal.mul_mem_left _ _ _
+        (hg _ (le_trans (Finset.HasAntidiagonal.antidiagonal.snd_le huv) he)))
     (fun {f g} hf e he ↦ by
       classical
       rw [coeff_mul]
       apply sum_mem
       rintro uv huv
-      exact TwoSidedIdeal.mul_mem_right _ _ _ (hf _ (le_trans (Finset.antidiagonal.fst_le huv) he)))
+      exact TwoSidedIdeal.mul_mem_right _ _ _
+        (hf _ (le_trans (Finset.HasAntidiagonal.antidiagonal.fst_le huv) he)))
 
 variable {σ : Type*} {R : Type*} [Ring R]
 
@@ -88,7 +90,7 @@ theorem basis_le_iff {J K : TwoSidedIdeal R} {d e : σ →₀ ℕ} (hK : K ≠ �
     basis σ R ⟨J, d⟩ ≤ basis σ R ⟨K, e⟩ ↔ J ≤ K ∧ e ≤ d := by
   classical
   constructor
-  · simp only [basis, TwoSidedIdeal.le_iff, TwoSidedIdeal.coe_mk', setOf_subset_setOf]
+  · simp only [basis, TwoSidedIdeal.le_iff, TwoSidedIdeal.coe_mk', ofPred_subset_ofPred]
     intro h
     constructor
     · intro x hx
@@ -125,10 +127,10 @@ lemma hasBasis_nhds_zero [IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R] 
   · intro ⟨D, I⟩ ⟨hD, hI⟩
     refine ⟨⟨I, Finset.sup hD.toFinset id⟩, hI, fun f hf d hd ↦ ?_⟩
     rw [SetLike.mem_coe, mem_basis_iff] at hf
-    convert hf _ <| Finset.le_sup (hD.mem_toFinset.mpr hd)
+    convert! hf _ <| Finset.le_sup (hD.mem_toFinset.mpr hd)
   · intro ⟨I, d⟩ hI
     refine ⟨⟨Iic d, I⟩, ⟨finite_Iic d, hI⟩, ?_⟩
-    simpa [basis, coeff_apply, Iic, Set.pi] using subset_rfl
+    simpa [basis, coeff_apply, Iic, Set.pi] using! subset_rfl
 
 /-- The topology on `MvPowerSeries` is a left linear topology
   when the ring of coefficients has a linear topology. -/
@@ -157,10 +159,12 @@ theorem isTopologicallyNilpotent_of_constantCoeff
   intro n hn
   simpa only [map_pow] using coeff_eq_zero_of_constantCoeff_nilpotent (hN N le_rfl) hn
 
-/-- Assuming the base ring has a linear topology, the powers of a `MvPowerSeries` converge to 0
+/--
+Assuming the base ring has a linear topology, the powers of a `MvPowerSeries` converge to 0
 iff its constant coefficient is topologically nilpotent.
 
-See also `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent`. -/
+See also `MvPowerSeries.WithPiTopology.isTopologicallyNilpotent_iff_constantCoeff_isNilpotent`.
+-/
 theorem isTopologicallyNilpotent_iff_constantCoeff
     {R : Type*} [CommRing R] [TopologicalSpace R] [IsLinearTopology R R] (f : MvPowerSeries σ R) :
     Tendsto (fun n : ℕ => f ^ n) atTop (nhds 0) ↔
@@ -168,7 +172,7 @@ theorem isTopologicallyNilpotent_iff_constantCoeff
   refine ⟨fun H ↦ ?_, isTopologicallyNilpotent_of_constantCoeff⟩
   replace H : Tendsto (fun n ↦ constantCoeff (f ^ n)) atTop (nhds 0) :=
     continuous_constantCoeff R |>.tendsto' 0 0 constantCoeff_zero |>.comp H
-  simpa only [map_pow] using H
+  simpa only [map_pow] using! H
 
 end LinearTopology
 

@@ -5,10 +5,13 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.Part
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.Nat.Upto
+public import Mathlib.Data.Part
 public import Mathlib.Data.Stream.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Fixed point
@@ -24,7 +27,6 @@ An instance is defined for `Part`.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -67,7 +69,7 @@ protected def fix (x : α) : Part (β x) :=
   (Part.assert (∃ i, (Fix.approx f i x).Dom)) fun h =>
     WellFounded.fix.{1} (Nat.Upto.wf h) (fixAux f) Nat.Upto.zero x
 
-open Classical in
+open scoped Classical in
 protected theorem fix_def {x : α} (h' : ∃ i, (Fix.approx f i x).Dom) :
     Part.fix f x = Fix.approx f (Nat.succ (Nat.find h')) x := by
   let p := fun i : ℕ => (Fix.approx f i x).Dom
@@ -116,8 +118,6 @@ instance hasFix : Fix (Part α) :=
   ⟨fun f => Part.fix (fun x u => f (x u)) ()⟩
 
 end Part
-
-open Sigma
 
 namespace Pi
 

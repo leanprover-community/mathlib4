@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral closure of Dedekind domains
 
@@ -26,9 +29,9 @@ to add a `(h : ¬IsField A)` assumption whenever this is explicitly needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -50,21 +53,21 @@ We show that an integral closure of a Dedekind domain in a finite separable
 field extension is again a Dedekind domain. This implies the ring of integers
 of a number field is a Dedekind domain. -/
 
-
 variable [Algebra A K] [IsFractionRing A K]
 variable (L : Type*) [Field L] (C : Type*) [CommRing C]
 variable [Algebra K L] [Algebra A L] [IsScalarTower A K L]
 variable [Algebra C L] [IsIntegralClosure C A L] [Algebra A C] [IsScalarTower A C L]
 include K L
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- If `L` is an algebraic extension of `K = Frac(A)` and `L` has no zero smul divisors by `A`,
 then `L` is the localization of the integral closure `C` of `A` in `L` at `A⁰`. -/
 theorem IsIntegralClosure.isLocalization [IsDomain A] [Algebra.IsAlgebraic K L] :
     IsLocalization (Algebra.algebraMapSubmonoid C A⁰) L := by
-  haveI : IsDomain C :=
+  have : IsDomain C :=
     (IsIntegralClosure.equiv A C L (integralClosure A L)).toMulEquiv.isDomain (integralClosure A L)
-  haveI : IsTorsionFree A L := .trans_faithfulSMul A K L
-  haveI : IsTorsionFree A C := IsIntegralClosure.isTorsionFree A L
+  have : IsTorsionFree A L := .trans_faithfulSMul A K L
+  have : IsTorsionFree A C := IsIntegralClosure.isTorsionFree A L
   refine ⟨?_, fun z => ?_, fun {x y} h => ⟨1, ?_⟩⟩
   · rintro ⟨_, x, hx, rfl⟩
     rw [isUnit_iff_ne_zero, map_ne_zero_iff _ (IsIntegralClosure.algebraMap_injective C A L),
@@ -123,7 +126,7 @@ variable (L)
 then `L` has a basis over `A` consisting of integral elements. -/
 theorem FiniteDimensional.exists_is_basis_integral :
     ∃ (s : Finset L) (b : Basis s K L), ∀ x, IsIntegral A (b x) := by
-  letI := Classical.decEq L
+  let := Classical.decEq L
   let s' := IsNoetherian.finsetBasisIndex K L
   let bs' := IsNoetherian.finsetBasis K L
   obtain ⟨y, hy, his'⟩ := exists_integral_multiples A K (Finset.univ.image bs')
@@ -150,10 +153,10 @@ integrally closed and Noetherian, the integral closure `C` of `A` in `L` is
 Noetherian over `A`. -/
 theorem IsIntegralClosure.isNoetherian [IsIntegrallyClosed A] [IsNoetherianRing A] :
     IsNoetherian A C := by
-  haveI := Classical.decEq L
+  have := Classical.decEq L
   obtain ⟨s, b, hb_int⟩ := FiniteDimensional.exists_is_basis_integral A K L
   let b' := (traceForm K L).dualBasis (traceForm_nondegenerate K L) b
-  letI := isNoetherian_span_of_finite A (Set.finite_range b')
+  let := isNoetherian_span_of_finite A (Set.finite_range b')
   let f : C →ₗ[A] Submodule.span A (Set.range b') :=
     (Submodule.inclusion (IsIntegralClosure.range_le_span_dualBasis C b hb_int)).comp
       ((Algebra.linearMap C L).restrictScalars A).rangeRestrict
@@ -173,7 +176,7 @@ integrally closed and Noetherian, the integral closure `C` of `A` in `L` is
 finite over `A`. -/
 theorem IsIntegralClosure.finite [IsIntegrallyClosed A] [IsNoetherianRing A] :
     Module.Finite A C := by
-  haveI := IsIntegralClosure.isNoetherian A K L C
+  have := IsIntegralClosure.isNoetherian A K L C
   exact Module.IsNoetherian.finite A C
 
 /-- If `L` is a finite separable extension of `K = Frac(A)`, where `A` is a principal ring
@@ -190,9 +193,9 @@ and `L` has no zero smul divisors by `A`, the `A`-rank of the integral closure `
 is equal to the `K`-rank of `L`. -/
 theorem IsIntegralClosure.rank [IsPrincipalIdealRing A] [IsTorsionFree A L] :
     Module.finrank A C = Module.finrank K L := by
-  haveI : Module.Free A C := IsIntegralClosure.module_free A K L C
-  haveI : IsNoetherian A C := IsIntegralClosure.isNoetherian A K L C
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid C A⁰) L :=
+  have : Module.Free A C := IsIntegralClosure.module_free A K L C
+  have : IsNoetherian A C := IsIntegralClosure.isNoetherian A K L C
+  have : IsLocalization (Algebra.algebraMapSubmonoid C A⁰) L :=
     IsIntegralClosure.isLocalization A K L C
   let b := Basis.localizationLocalization K A⁰ L (Module.Free.chooseBasis A C)
   rw [Module.finrank_eq_card_chooseBasisIndex, Module.finrank_eq_card_basis b]
@@ -208,12 +211,16 @@ theorem integralClosure.isNoetherianRing [IsIntegrallyClosed A] [IsNoetherianRin
 
 variable (A K) [IsDomain C]
 
-/-- If `L` is a finite separable extension of `K = Frac(A)`, where `A` is a Dedekind domain,
+set_option linter.overlappingInstances false
+
+/--
+If `L` is a finite separable extension of `K = Frac(A)`, where `A` is a Dedekind domain,
 the integral closure `C` of `A` in `L` is a Dedekind domain.
 
 This cannot be an instance since `A`, `K` or `L` can't be inferred. See also the instance
 `integralClosure.isDedekindDomain_fractionRing` where `K := FractionRing A`
-and `C := integralClosure A L`. -/
+and `C := integralClosure A L`.
+-/
 theorem IsIntegralClosure.isDedekindDomain [IsDedekindDomain A] : IsDedekindDomain C :=
   have : IsFractionRing C L := IsIntegralClosure.isFractionRing_of_finite_extension A K L C
   have : Algebra.IsIntegral A C := IsIntegralClosure.isIntegral_algebra A L
@@ -223,11 +230,13 @@ theorem IsIntegralClosure.isDedekindDomain [IsDedekindDomain A] : IsDedekindDoma
       ⟨IsIntegralClosure.mk' C x (isIntegral_trans (R := A) _ hx),
         IsIntegralClosure.algebraMap_mk' _ _ _⟩ with : IsDedekindDomain C }
 
-/-- If `L` is a finite separable extension of `K = Frac(A)`, where `A` is a Dedekind domain,
+/--
+If `L` is a finite separable extension of `K = Frac(A)`, where `A` is a Dedekind domain,
 the integral closure of `A` in `L` is a Dedekind domain.
 
 This cannot be an instance since `K` can't be inferred. See also the instance
-`integralClosure.isDedekindDomain_fractionRing` where `K := FractionRing A`. -/
+`integralClosure.isDedekindDomain_fractionRing` where `K := FractionRing A`.
+-/
 theorem integralClosure.isDedekindDomain [IsDedekindDomain A] :
     IsDedekindDomain (integralClosure A L) :=
   IsIntegralClosure.isDedekindDomain A K L (integralClosure A L)
@@ -235,11 +244,13 @@ theorem integralClosure.isDedekindDomain [IsDedekindDomain A] :
 variable [Algebra (FractionRing A) L] [IsScalarTower A (FractionRing A) L]
 variable [FiniteDimensional (FractionRing A) L] [Algebra.IsSeparable (FractionRing A) L]
 
-/-- If `L` is a finite separable extension of `Frac(A)`, where `A` is a Dedekind domain,
+/--
+If `L` is a finite separable extension of `Frac(A)`, where `A` is a Dedekind domain,
 the integral closure of `A` in `L` is a Dedekind domain.
 
 See also the lemma `integralClosure.isDedekindDomain` where you can choose
-the field of fractions yourself. -/
+the field of fractions yourself.
+-/
 instance integralClosure.isDedekindDomain_fractionRing [IsDedekindDomain A] :
     IsDedekindDomain (integralClosure A L) :=
   integralClosure.isDedekindDomain A (FractionRing A) L

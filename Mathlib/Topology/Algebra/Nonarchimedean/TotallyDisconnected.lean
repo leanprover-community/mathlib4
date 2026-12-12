@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Nonarchimedean.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Total separatedness of nonarchimedean groups
 
@@ -16,17 +19,17 @@ is implied by the fact that a nonarchimedean group is totally separated.
 
 ## Main results
 
-- `NonarchimedeanGroup.instTotallySeparated`:
+* `NonarchimedeanGroup.instTotallySeparated`:
   A nonarchimedean group is a totally separated topological space.
 
 ## Notation
 
-- `G` : Is a nonarchimedean group.
-- `V` : Is an open subgroup which is a neighbourhood of the identity in `G`.
+* `G` : Is a nonarchimedean group.
+* `V` : Is an open subgroup which is a neighbourhood of the identity in `G`.
 
 ## References
 
-See Proposition 2.3.9 and Problem 63 in [F. Q. Gouvêa, *p-adic numbers*][gouvea1997].
+See Proposition 2.3.9 and Problem 63 in {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_].
 -/
 
 public section
@@ -43,7 +46,7 @@ lemma exists_openSubgroup_separating {a b : G} (h : a ≠ b) :
   obtain ⟨u, v, _, open_v, mem_u, mem_v, dis⟩ := t2_separation (h ∘ inv_mul_eq_one.mp)
   obtain ⟨V, hV⟩ := is_nonarchimedean v (open_v.mem_nhds mem_v)
   use V
-  simp only [Disjoint, Set.le_eq_subset, Set.bot_eq_empty, Set.subset_empty_iff]
+  simp only [Disjoint, Set.bot_eq_empty, Set.subset_empty_iff]
   intro x mem_aV mem_bV
   by_contra! ⟨s, hs⟩
   have hsa : s ∈ a • (V : Set G) := mem_aV hs

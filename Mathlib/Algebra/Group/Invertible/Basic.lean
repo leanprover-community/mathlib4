@@ -6,12 +6,15 @@ Authors: Anne Baanen
 module
 
 public import Mathlib.Algebra.Group.Commute.Units
-public import Mathlib.Algebra.Group.Invertible.Defs
 public import Mathlib.Algebra.Group.Hom.Defs
+public import Mathlib.Algebra.Group.Invertible.Defs
 public import Mathlib.Logic.Equiv.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theorems about invertible elements
-
 -/
 
 @[expose] public section
@@ -48,10 +51,12 @@ theorem IsUnit.nonempty_invertible [Monoid α] {a : α} (h : IsUnit a) : Nonempt
   let ⟨x, hx⟩ := h
   ⟨x.invertible.copy _ hx.symm⟩
 
-/-- Convert `IsUnit` to `Invertible` using `Classical.choice`.
+/--
+Convert `IsUnit` to `Invertible` using `Classical.choice`.
 
-Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice. -/
-@[implicit_reducible]
+Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice.
+-/
+@[instance_reducible]
 noncomputable def IsUnit.invertible [Monoid α] {a : α} (h : IsUnit a) : Invertible a :=
   Classical.choice h.nonempty_invertible
 
@@ -123,15 +128,14 @@ lemma invOf_pow (m : α) [Invertible m] (n : ℕ) [Invertible (m ^ n)] : ⅟(m ^
   @invertible_unique _ _ _ _ _ (invertiblePow m n) rfl
 
 /-- If `x ^ n = 1` then `x` has an inverse, `x^(n - 1)`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleOfPowEqOne (x : α) (n : ℕ) (hx : x ^ n = 1) (hn : n ≠ 0) : Invertible x :=
   inferInstanceAs <| Invertible (Units.ofPowEqOne x n hx hn : α)
 
 end Monoid
 
-
 /-- Monoid homs preserve invertibility. -/
-@[implicit_reducible]
+@[instance_reducible]
 def Invertible.map {R : Type*} {S : Type*} {F : Type*} [MulOneClass R] [MulOneClass S]
     [FunLike F R S] [MonoidHomClass F R S] (f : F) (r : R) [Invertible r] :
     Invertible (f r) where
@@ -151,7 +155,7 @@ theorem map_invOf {R : Type*} {S : Type*} {F : Type*} [MulOneClass R] [Monoid S]
   then `r : R` is invertible if `f r` is.
 
 The inverse is computed as `g (⅟(f r))` -/
-@[simps! -isSimp, implicit_reducible]
+@[simps! -isSimp, instance_reducible]
 def Invertible.ofLeftInverse {R : Type*} {S : Type*} {G : Type*} [MulOneClass R] [MulOneClass S]
     [FunLike G S R] [MonoidHomClass G S R] (f : R → S) (g : G) (r : R)
     (h : Function.LeftInverse g f) [Invertible (f r)] : Invertible r :=

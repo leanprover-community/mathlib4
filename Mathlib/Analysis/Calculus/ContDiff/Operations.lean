@@ -9,6 +9,11 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Inverse
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
+import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Higher differentiability of usual operations
 
@@ -79,7 +84,7 @@ theorem hasFTaylorSeriesUpToOn_pi' {n : ℕ∞ω} :
       ∀ i, HasFTaylorSeriesUpToOn n (fun x => Φ x i)
         (fun x m => (@ContinuousLinearMap.proj 𝕜 _ ι F' _ _ _ i).compContinuousMultilinearMap
           (P' x m)) s := by
-  convert hasFTaylorSeriesUpToOn_pi (𝕜 := 𝕜) (φ := fun i x ↦ Φ x i); ext; rfl
+  convert! hasFTaylorSeriesUpToOn_pi (𝕜 := 𝕜) (φ := fun i x ↦ Φ x i); ext; rfl
 
 theorem contDiffWithinAt_pi :
     ContDiffWithinAt 𝕜 n Φ s x ↔ ∀ i, ContDiffWithinAt 𝕜 n (fun x => Φ x i) s x := by
@@ -138,22 +143,28 @@ theorem contDiff_single [DecidableEq ι] (k : ℕ∞ω) (i : ι) :
     ContDiff 𝕜 k (Pi.single i : F' i → ∀ i, F' i) :=
   contDiff_update k 0 i
 
-variable (𝕜 E)
+variable (𝕜 F')
 
 @[fun_prop]
-theorem contDiff_apply (i : ι) : ContDiff 𝕜 n fun f : ι → E => f i :=
+theorem contDiff_apply (i : ι) : ContDiff 𝕜 n fun (f : Π i, F' i) => f i :=
   contDiff_pi.mp contDiff_id i
 
 @[fun_prop]
-theorem contDiffAt_apply (i : ι) (f : ι → E) : ContDiffAt 𝕜 n (fun f : ι → E => f i) f :=
-  (contDiff_apply 𝕜 E i).contDiffAt
+theorem contDiffAt_apply (i : ι) (f : Π i, F' i) : ContDiffAt 𝕜 n (fun (f : Π i, F' i) => f i) f :=
+  (contDiff_apply 𝕜 F' i).contDiffAt
 
 @[fun_prop]
-theorem contDiffOn_apply (i : ι) (s : Set (ι → E)) : ContDiffOn 𝕜 n (fun f : ι → E => f i) s :=
-  (contDiff_apply 𝕜 E i).contDiffOn
+theorem contDiffWithinAt_apply (i : ι) (s : Set (Π i, F' i)) (f : Π i, F' i) :
+    ContDiffWithinAt 𝕜 n (fun (f : Π i, F' i) => f i) s f :=
+  (contDiffAt_apply 𝕜 F' i f).contDiffWithinAt
+
+@[fun_prop]
+theorem contDiffOn_apply (i : ι) (s : Set (Π i, F' i)) :
+    ContDiffOn 𝕜 n (fun (f : Π i, F' i) => f i) s :=
+  (contDiff_apply 𝕜 F' i).contDiffOn
 
 theorem contDiff_apply_apply (i : ι) (j : ι') : ContDiff 𝕜 n fun f : ι → ι' → E => f i j :=
-  contDiff_pi.mp (contDiff_apply 𝕜 (ι' → E) i) j
+  contDiff_pi.mp (contDiff_apply 𝕜 _ i) j
 
 end Pi
 
@@ -176,7 +187,7 @@ at this point. -/
 @[fun_prop]
 theorem ContDiffWithinAt.add {s : Set E} {f g : E → F} (hf : ContDiffWithinAt 𝕜 n f s x)
     (hg : ContDiffWithinAt 𝕜 n g s x) : ContDiffWithinAt 𝕜 n (fun x => f x + g x) s x :=
-  contDiff_add.contDiffWithinAt.comp x (hf.prodMk hg) subset_preimage_univ
+  contDiff_add.contDiffWithinAt.comp x (hf.prodMk hg) (mapsTo_univ ..)
 
 /-- The sum of two `C^n` functions at a point is `C^n` at this point. -/
 @[fun_prop]
@@ -210,15 +221,12 @@ The iterated derivative of the sum of two functions is the sum of the iterated d
   have hft : ContDiffOn 𝕜 i f (s ∩ t) := fun a ha ↦ (h (by simp_all)).1.mono inter_subset_left
   have hgt : ContDiffOn 𝕜 i g (s ∩ t) := fun a ha ↦ (h (by simp_all)).2.mono inter_subset_left
   have hut : UniqueDiffOn 𝕜 (s ∩ t) := hu.inter ht
-  have H : ↑(s ∩ t) =ᶠ[𝓝 x] s :=
-    inter_eventuallyEq_left.mpr (eventually_of_mem (ht.mem_nhds hxt) (fun _ h _ ↦ h))
+  have H : s ∩ t =ᶠ[𝓝 x] s :=
+    inter_eventuallyEqSet_left.mpr (eventually_of_mem (ht.mem_nhds hxt) (fun _ h _ ↦ h))
   rw [← iteratedFDerivWithin_congr_set H, ← iteratedFDerivWithin_congr_set H,
     ← iteratedFDerivWithin_congr_set H]
   exact .symm (((hft.ftaylorSeriesWithin hut).add
       (hgt.ftaylorSeriesWithin hut)).eq_iteratedFDerivWithin_of_uniqueDiffOn le_rfl hut ⟨hx, hxt⟩)
-
-@[deprecated (since := "2026-02-13")]
-alias iteratedFDerivWithin_add_apply' := fun_iteratedFDerivWithin_add_apply
 
 @[to_fun] theorem iteratedFDeriv_add_apply {i : ℕ} {f g : E → F}
     (hf : ContDiffAt 𝕜 i f x) (hg : ContDiffAt 𝕜 i g x) :
@@ -226,15 +234,42 @@ alias iteratedFDerivWithin_add_apply' := fun_iteratedFDerivWithin_add_apply
   simp_rw [← iteratedFDerivWithin_univ]
   exact iteratedFDerivWithin_add_apply hf hg uniqueDiffOn_univ (Set.mem_univ _)
 
-@[deprecated (since := "2026-02-13")]
-alias iteratedFDeriv_add_apply' := fun_iteratedFDeriv_add_apply
-
 @[to_fun] theorem iteratedFDeriv_add {i : ℕ} {f g : E → F} (hf : ContDiff 𝕜 i f)
     (hg : ContDiff 𝕜 i g) :
     iteratedFDeriv 𝕜 i (f + g) = iteratedFDeriv 𝕜 i f + iteratedFDeriv 𝕜 i g :=
   funext fun _ ↦ iteratedFDeriv_add_apply (ContDiff.contDiffAt hf) (ContDiff.contDiffAt hg)
 
 end Add
+
+section AddConst
+
+theorem iteratedFDerivWithin_add_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F}
+    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (c : F) :
+    iteratedFDerivWithin 𝕜 i (fun x ↦ f x + c) s x = iteratedFDerivWithin 𝕜 i f s x := by
+  induction i, hi using Nat.le_induction generalizing x with
+  | base =>
+    ext
+    simp [iteratedFDerivWithin_one_apply (hu.uniqueDiffWithinAt hx)]
+  | succ i hi IH =>
+    ext h
+    calc
+      iteratedFDerivWithin 𝕜 (i + 1) (fun x ↦ f x + c) s x h =
+          fderivWithin 𝕜 (iteratedFDerivWithin _ i (fun x ↦ f x + c) s) s x (h 0) (Fin.tail h) :=
+        iteratedFDerivWithin_succ_apply_left _
+      _ = fderivWithin _ (iteratedFDerivWithin _ i f s) s x (h 0) (Fin.tail h) := by
+        rw [fderivWithin_congr' _ hx]
+        exact fun y hy ↦ IH hy
+
+theorem iteratedFDeriv_add_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x + c) x = iteratedFDeriv 𝕜 i f x := by
+  simp_rw [← iteratedFDerivWithin_univ]
+  apply iteratedFDerivWithin_add_const_apply hi (by simp) (by simp)
+
+theorem iteratedFDeriv_add_const {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x + c) = iteratedFDeriv 𝕜 i f :=
+  funext fun _ ↦ iteratedFDeriv_add_const_apply hi c
+
+end AddConst
 
 /-! ### Negative -/
 
@@ -250,7 +285,7 @@ this point. -/
 @[fun_prop]
 theorem ContDiffWithinAt.neg {s : Set E} {f : E → F} (hf : ContDiffWithinAt 𝕜 n f s x) :
     ContDiffWithinAt 𝕜 n (fun x => -f x) s x :=
-  contDiff_neg.contDiffWithinAt.comp x hf subset_preimage_univ
+  contDiff_neg.contDiffWithinAt.comp x hf (mapsTo_univ ..)
 
 /-- The negative of a `C^n` function at a point is `C^n` at this point. -/
 @[fun_prop]
@@ -283,8 +318,7 @@ theorem iteratedFDerivWithin_neg_apply {f : E → F} (hu : UniqueDiffOn 𝕜 s) 
       _ = fderivWithin 𝕜 (-iteratedFDerivWithin 𝕜 i f s) s x (h 0) (Fin.tail h) := by
         rw [fderivWithin_congr' (@hi) hx, Pi.neg_def]
       _ = -(fderivWithin 𝕜 (iteratedFDerivWithin 𝕜 i f s) s) x (h 0) (Fin.tail h) := by
-        rw [fderivWithin_neg (hu x hx), ContinuousLinearMap.neg_apply,
-          ContinuousMultilinearMap.neg_apply]
+        rw [fderivWithin_neg (hu x hx), neg_apply, neg_apply]
       _ = -(iteratedFDerivWithin 𝕜 (i + 1) f s) x h := by
         rw [iteratedFDerivWithin_succ_apply_left]
 
@@ -357,6 +391,25 @@ derivatives.
     iteratedFDeriv 𝕜 i (f - g) = iteratedFDeriv 𝕜 i f - iteratedFDeriv 𝕜 i g :=
   funext fun _ ↦ iteratedFDeriv_sub_apply (ContDiff.contDiffAt hf) (ContDiff.contDiffAt hg)
 
+section SubConst
+
+theorem iteratedFDerivWithin_sub_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F}
+    (hu : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (c : F) :
+    iteratedFDerivWithin 𝕜 i (fun x ↦ f x - c) s x = iteratedFDerivWithin 𝕜 i f s x := by
+  simp_rw [sub_eq_add_neg]
+  apply iteratedFDerivWithin_add_const_apply hi hu hx
+
+theorem iteratedFDeriv_sub_const_apply {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x - c) x = iteratedFDeriv 𝕜 i f x := by
+  simp_rw [← iteratedFDerivWithin_univ]
+  apply iteratedFDerivWithin_sub_const_apply hi (by simp) (by simp)
+
+theorem iteratedFDeriv_sub_const {i : ℕ} (hi : 1 ≤ i) {f : E → F} (c : F) :
+    iteratedFDeriv 𝕜 i (fun x ↦ f x - c) = iteratedFDeriv 𝕜 i f :=
+  funext fun _ ↦ iteratedFDeriv_sub_const_apply hi c
+
+end SubConst
+
 /-! ### Sum of finitely many functions -/
 
 @[fun_prop]
@@ -404,7 +457,7 @@ theorem iteratedFDerivWithin_fun_sum_apply {ι : Type*} {f : ι → E → F} {u 
     {x : E} (hs : UniqueDiffOn 𝕜 s) (hx : x ∈ s) (h : ∀ j ∈ u, ContDiffWithinAt 𝕜 i (f j) s x) :
     iteratedFDerivWithin 𝕜 i (fun z ↦ ∑ j ∈ u, f j z) s x =
       ∑ j ∈ u, iteratedFDerivWithin 𝕜 i (f j) s x := by
-  convert iteratedFDerivWithin_sum_apply hs hx h
+  convert! iteratedFDerivWithin_sum_apply hs hx h
   rw [Finset.sum_apply]
 
 theorem iteratedFDeriv_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {n : ℕ} {x : E}
@@ -417,7 +470,7 @@ theorem iteratedFDeriv_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset �
 theorem iteratedFDeriv_fun_sum_apply {ι : Type*} {f : ι → E → F} {u : Finset ι} {n : ℕ} {x : E}
     (h : ∀ j ∈ u, ContDiffAt 𝕜 n (f j) x) :
     iteratedFDeriv 𝕜 n (fun z ↦ ∑ j ∈ u, f j z) x = ∑ j ∈ u, iteratedFDeriv 𝕜 n (f j) x := by
-  convert iteratedFDeriv_sum_apply h
+  convert! iteratedFDeriv_sum_apply h
   rw [Finset.sum_apply]
 
 theorem iteratedFDeriv_sum {ι : Type*} {f : ι → E → F} {u : Finset ι} {i : ℕ}
@@ -540,7 +593,6 @@ theorem ContDiffOn.div_const {f : E → 𝕜'} {n} (hf : ContDiffOn 𝕜 n f s) 
 theorem ContDiff.div_const {f : E → 𝕜'} {n} (hf : ContDiff 𝕜 n f) (c : 𝕜') :
     ContDiff 𝕜 n fun x => f x / c := by simpa only [div_eq_mul_inv] using hf.mul contDiff_const
 
-
 end MulProd
 
 /-! ### Scalar multiplication -/
@@ -560,7 +612,7 @@ set at this point. -/
 @[to_fun (attr := fun_prop)]
 theorem ContDiffWithinAt.smul {s : Set E} {f : E → 𝕜'} {g : E → F} (hf : ContDiffWithinAt 𝕜 n f s x)
     (hg : ContDiffWithinAt 𝕜 n g s x) : ContDiffWithinAt 𝕜 n (f • g) s x :=
-  contDiff_smul.contDiffWithinAt.comp x (hf.prodMk hg) subset_preimage_univ
+  contDiff_smul.contDiffWithinAt.comp x (hf.prodMk hg) (mapsTo_univ ..)
 
 /-- The scalar multiplication of two `C^n` functions at a point is `C^n` at this point. -/
 @[to_fun (attr := fun_prop)]
@@ -689,8 +741,7 @@ theorem iteratedFDeriv_comp_const_smul (a : 𝕜) (hf : ContDiff 𝕜 i f) :
     ext v
     rw [iteratedFDeriv_succ_eq_comp_left, iteratedFDeriv_succ_eq_comp_left]
     simp only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one, self_le_add_right, hf.of_le, hi,
-      comp_apply, continuousMultilinearCurryLeftEquiv_symm_apply,
-      ContinuousMultilinearMap.smul_apply]
+      comp_apply, continuousMultilinearCurryLeftEquiv_symm_apply, smul_apply]
     rw [fderiv_fun_const_smul, fderiv_comp_smul, smul_smul, ← pow_succ]
     · simp
     rw [← Function.comp_def (g := (a • ·))]
@@ -771,7 +822,7 @@ section AlgebraInverse
 variable (𝕜)
 variable {R : Type*} [NormedRing R] [NormedAlgebra 𝕜 R]
 
-open NormedRing ContinuousLinearMap Ring
+open NormedRing Ring
 
 /-- In a complete normed algebra, the operation of inversion is `C^n`, for all `n`, at each
 invertible element, as it is analytic. -/
@@ -786,7 +837,7 @@ variable {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
 
 @[fun_prop]
 theorem contDiffAt_inv {x : 𝕜'} (hx : x ≠ 0) {n} : ContDiffAt 𝕜 n Inv.inv x := by
-  simpa only [Ring.inverse_eq_inv'] using contDiffAt_ringInverse 𝕜 (Units.mk0 x hx)
+  simpa only [Ring.inverse_eq_inv'] using! contDiffAt_ringInverse 𝕜 (Units.mk0 x hx)
 
 @[fun_prop]
 theorem contDiffOn_inv {n} : ContDiffOn 𝕜 n (Inv.inv : 𝕜' → 𝕜') {0}ᶜ := fun _ hx =>
@@ -794,50 +845,46 @@ theorem contDiffOn_inv {n} : ContDiffOn 𝕜 n (Inv.inv : 𝕜' → 𝕜') {0}�
 
 variable {𝕜}
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiffWithinAt.inv {f : E → 𝕜'} {n} (hf : ContDiffWithinAt 𝕜 n f s x) (hx : f x ≠ 0) :
-    ContDiffWithinAt 𝕜 n (fun x => (f x)⁻¹) s x :=
+    ContDiffWithinAt 𝕜 n f⁻¹ s x :=
   (contDiffAt_inv 𝕜 hx).comp_contDiffWithinAt x hf
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiffOn.inv {f : E → 𝕜'} (hf : ContDiffOn 𝕜 n f s) (h : ∀ x ∈ s, f x ≠ 0) :
-    ContDiffOn 𝕜 n (fun x => (f x)⁻¹) s := fun x hx => (hf.contDiffWithinAt hx).inv (h x hx)
+    ContDiffOn 𝕜 n f⁻¹ s := fun x hx => (hf.contDiffWithinAt hx).inv (h x hx)
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 nonrec theorem ContDiffAt.inv {f : E → 𝕜'} (hf : ContDiffAt 𝕜 n f x) (hx : f x ≠ 0) :
-    ContDiffAt 𝕜 n (fun x => (f x)⁻¹) x :=
+    ContDiffAt 𝕜 n f⁻¹ x :=
   hf.inv hx
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiff.inv {f : E → 𝕜'} (hf : ContDiff 𝕜 n f) (h : ∀ x, f x ≠ 0) :
-    ContDiff 𝕜 n fun x => (f x)⁻¹ := by
+    ContDiff 𝕜 n f⁻¹ := by
   rw [contDiff_iff_contDiffAt]; exact fun x => hf.contDiffAt.inv (h x)
 
 -- TODO: generalize to `f g : E → 𝕜'`
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiffWithinAt.div {f g : E → 𝕜} {n} (hf : ContDiffWithinAt 𝕜 n f s x)
     (hg : ContDiffWithinAt 𝕜 n g s x) (hx : g x ≠ 0) :
-    ContDiffWithinAt 𝕜 n (fun x => f x / g x) s x := by
-  simpa only [div_eq_mul_inv] using hf.mul (hg.inv hx)
+    ContDiffWithinAt 𝕜 n (f / g) s x := by
+  change ContDiffWithinAt 𝕜 n (fun x => f x / g x) s x
+  simpa only [div_eq_mul_inv] using hf.mul (hg.fun_inv hx)
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiffOn.div {f g : E → 𝕜} {n} (hf : ContDiffOn 𝕜 n f s)
     (hg : ContDiffOn 𝕜 n g s) (h₀ : ∀ x ∈ s, g x ≠ 0) : ContDiffOn 𝕜 n (f / g) s := fun x hx =>
   (hf x hx).div (hg x hx) (h₀ x hx)
 
-@[fun_prop]
-theorem ContDiffOn.fun_div {f g : E → 𝕜} {n} (hf : ContDiffOn 𝕜 n f s)
-    (hg : ContDiffOn 𝕜 n g s) (h₀ : ∀ x ∈ s, g x ≠ 0) : ContDiffOn 𝕜 n (fun x => f x / g x) s :=
-  ContDiffOn.div hf hg h₀
-
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 nonrec theorem ContDiffAt.div {f g : E → 𝕜} {n} (hf : ContDiffAt 𝕜 n f x)
-    (hg : ContDiffAt 𝕜 n g x) (hx : g x ≠ 0) : ContDiffAt 𝕜 n (fun x => f x / g x) x :=
+    (hg : ContDiffAt 𝕜 n g x) (hx : g x ≠ 0) : ContDiffAt 𝕜 n (f / g) x :=
   hf.div hg hx
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContDiff.div {f g : E → 𝕜} {n} (hf : ContDiff 𝕜 n f) (hg : ContDiff 𝕜 n g)
-    (h0 : ∀ x, g x ≠ 0) : ContDiff 𝕜 n fun x => f x / g x := by
+    (h0 : ∀ x, g x ≠ 0) : ContDiff 𝕜 n (f / g) := by
   simp only [contDiff_iff_contDiffAt] at *
   exact fun x => (hf x).div (hg x) (h0 x)
 
@@ -882,13 +929,15 @@ section FunctionInverse
 
 open ContinuousLinearMap
 
-/-- If `f` is a local homeomorphism and the point `a` is in its target,
+/--
+If `f` is a local homeomorphism and the point `a` is in its target,
 and if `f` is `n` times continuously differentiable at `f.symm a`,
 and if the derivative at `f.symm a` is a continuous linear equivalence,
 then `f.symm` is `n` times continuously differentiable at the point `a`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem OpenPartialHomeomorph.contDiffAt_symm [CompleteSpace E] (f : OpenPartialHomeomorph E F)
     {f₀' : E ≃L[𝕜] F} {a : F} (ha : a ∈ f.target)
     (hf₀' : HasFDerivAt f (f₀' : E →L[𝕜] F) (f.symm a)) (hf : ContDiffAt 𝕜 n f (f.symm a)) :
@@ -942,36 +991,42 @@ theorem OpenPartialHomeomorph.contDiffAt_symm [CompleteSpace E] (f : OpenPartial
         exact (h_deriv₁.comp _ hf').comp _ h_deriv₂
     | top Itop => exact contDiffAt_infty.mpr fun n ↦ Itop n (contDiffAt_infty.mp hf n)
 
-/-- If `f` is an `n` times continuously differentiable homeomorphism,
+/--
+If `f` is an `n` times continuously differentiable homeomorphism,
 and if the derivative of `f` at each point is a continuous linear equivalence,
 then `f.symm` is `n` times continuously differentiable.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem Homeomorph.contDiff_symm [CompleteSpace E] (f : E ≃ₜ F) {f₀' : E → E ≃L[𝕜] F}
     (hf₀' : ∀ a, HasFDerivAt f (f₀' a : E →L[𝕜] F) a) (hf : ContDiff 𝕜 n (f : E → F)) :
     ContDiff 𝕜 n (f.symm : F → E) :=
   contDiff_iff_contDiffAt.2 fun x =>
     f.toOpenPartialHomeomorph.contDiffAt_symm (mem_univ x) (hf₀' _) hf.contDiffAt
 
-/-- Let `f` be a local homeomorphism of a nontrivially normed field, let `a` be a point in its
+/--
+Let `f` be a local homeomorphism of a nontrivially normed field, let `a` be a point in its
 target. if `f` is `n` times continuously differentiable at `f.symm a`, and if the derivative at
 `f.symm a` is nonzero, then `f.symm` is `n` times continuously differentiable at the point `a`.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem OpenPartialHomeomorph.contDiffAt_symm_deriv [CompleteSpace 𝕜]
     (f : OpenPartialHomeomorph 𝕜 𝕜) {f₀' a : 𝕜} (h₀ : f₀' ≠ 0) (ha : a ∈ f.target)
     (hf₀' : HasDerivAt f f₀' (f.symm a)) (hf : ContDiffAt 𝕜 n f (f.symm a)) :
     ContDiffAt 𝕜 n f.symm a :=
   f.contDiffAt_symm ha (hf₀'.hasFDerivAt_equiv h₀) hf
 
-/-- Let `f` be an `n` times continuously differentiable homeomorphism of a nontrivially normed
+/--
+Let `f` be an `n` times continuously differentiable homeomorphism of a nontrivially normed
 field.  Suppose that the derivative of `f` is never equal to zero. Then `f.symm` is `n` times
 continuously differentiable.
 
 This is one of the easy parts of the inverse function theorem: it assumes that we already have
-an inverse function. -/
+an inverse function.
+-/
 theorem Homeomorph.contDiff_symm_deriv [CompleteSpace 𝕜] (f : 𝕜 ≃ₜ 𝕜) {f' : 𝕜 → 𝕜}
     (h₀ : ∀ x, f' x ≠ 0) (hf' : ∀ x, HasDerivAt f (f' x) x) (hf : ContDiff 𝕜 n (f : 𝕜 → 𝕜)) :
     ContDiff 𝕜 n (f.symm : 𝕜 → 𝕜) :=
@@ -982,12 +1037,14 @@ namespace OpenPartialHomeomorph
 
 variable (𝕜)
 
-/-- Restrict an open partial homeomorphism to the subsets of the source and target
+/--
+Restrict an open partial homeomorphism to the subsets of the source and target
 that consist of points `x ∈ f.source`, `y = f x ∈ f.target`
 such that `f` is `C^n` at `x` and `f.symm` is `C^n` at `y`.
 
 Note that `n` is a natural number or `ω`, but not `∞`,
-because the set of points of `C^∞`-smoothness of `f` is not guaranteed to be open. -/
+because the set of points of `C^∞`-smoothness of `f` is not guaranteed to be open.
+-/
 @[simps! apply symm_apply source target]
 def restrContDiff (f : OpenPartialHomeomorph E F) (n : ℕ∞ω) (hn : n ≠ ∞) :
     OpenPartialHomeomorph E F :=
@@ -1020,7 +1077,6 @@ differentiable over `ℝ`. In this paragraph, we give variants of this statement
 situation where `ℂ` and `ℝ` are replaced respectively by `𝕜'` and `𝕜` where `𝕜'` is a normed algebra
 over `𝕜`.
 -/
-
 
 variable (𝕜)
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']

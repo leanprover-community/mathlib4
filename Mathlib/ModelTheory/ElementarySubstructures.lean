@@ -5,26 +5,28 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.ModelTheory.ElementaryMaps
 public import Mathlib.ModelTheory.Definability
+public import Mathlib.ModelTheory.ElementaryMaps
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Elementary Substructures
 
 ## Main Definitions
 
-- A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
+* A `FirstOrder.Language.ElementarySubstructure` is a substructure where the realization of each
   formula agrees with the realization in the larger model.
 
 ## Main Results
 
-- The Tarski-Vaught Test for substructures:
+* The Tarski-Vaught Test for substructures:
   `FirstOrder.Language.Substructure.isElementary_of_exists` gives a simple criterion for a
   substructure to be elementary.
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
@@ -63,7 +65,7 @@ instance instSetLike : SetLike (L.ElementarySubstructure M) M :=
   ⟨fun x => x.toSubstructure.carrier, fun ⟨⟨s, hs1⟩, hs2⟩ ⟨⟨t, ht1⟩, _⟩ _ => by
     congr⟩
 
-instance : PartialOrder (L.ElementarySubstructure M) := .ofSetLike (L.ElementarySubstructure M) M
+instance : PartialOrder (L.ElementarySubstructure M) := .ofSetLike (L.ElementarySubstructure M)
 
 instance inducedStructure (S : L.ElementarySubstructure M) : L.Structure S :=
   Substructure.inducedStructure
@@ -182,7 +184,7 @@ theorem isElementary_closure (hA : L.MeetsDefinable A) :
         simp only [Subtype.coe_prop]
         ⟩).term) i, ?_⟩
     ext v
-    simp only [Fin.isValue, mem_setOf_eq, Formula.relabel, Formula.Realize,
+    simp only [Fin.isValue, mem_ofPred_eq, Formula.relabel, Formula.Realize,
       BoundedFormula.realize_subst, BoundedFormula.realize_relabel, Nat.add_zero, Fin.castAdd_zero,
       Fin.cast_refl, Function.comp_id, Fin.natAdd_zero, D]
     rw [← Formula.Realize, BoundedFormula.realize_toFormula, LHom.realize_onBoundedFormula]
@@ -205,7 +207,6 @@ open Set Formula
 /-- An elementary substructure, regarded as a subset of the ambient structure, meets definable
 sets. -/
 theorem meetsDefinable (S : L.ElementarySubstructure M) : L.MeetsDefinable (S : Set M) := by
-  classical
   rintro D ⟨x, hx⟩ ⟨φ, hφ⟩
   have hφx : φ.Realize ![x] := by
     simp [Set.ext_iff] at hφ

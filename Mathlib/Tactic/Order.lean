@@ -5,6 +5,7 @@ Authors: Vasilii Nesterov
 -/
 module
 
+public meta import Lean.Elab.Tactic.Omega
 public meta import Mathlib.Tactic.Order.CollectFacts
 public meta import Mathlib.Tactic.Order.Graph.Basic
 public import Mathlib.Tactic.ByContra
@@ -15,37 +16,41 @@ public import Mathlib.Tactic.Order.Preprocessing
 public import Mathlib.Tactic.Order.ToInt
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `order` tactic
 
 This module defines the `order` tactic, a decision procedure for the theories of `Preorder`,
 `PartialOrder`, `LinearOrder`, and `Lattice`. It also supports `⊤` and `⊥`.
 
-## Implementation Details
+## Implementation notes
 
 Below, we describe the algorithm for each type of order. All algorithms begin with two steps:
 1. Negate the goal so that our goal now is to derive `False`.
-2. Collect the set of *facts*, i.e., atomic expressions in one of six forms: `x = y`, `x ≠ y`,
-`x ≤ y`, `¬(x ≤ y)`, `x < y`, and `¬(x < y)`. We then attempt to derive a contradiction from this
-set of facts.
+2. Collect the set of _facts_, i.e., atomic expressions in one of six forms: `x = y`, `x ≠ y`,
+   `x ≤ y`, `¬(x ≤ y)`, `x < y`, and `¬(x < y)`. We then attempt to derive a contradiction from this
+   set of facts.
 
 ### Preorder
 3. **Preprocessing**.
-We replace some facts as follows:
-* Replace `x < y` with two equivalent facts: `x ≤ y` and `¬(y ≤ x)`.
-* Replace `x = y` with `x ≤ y` and `y ≤ x`.
-* Remove `x ≠ y`.
-Note that the last two operations weaken the set of facts.
+   We replace some facts as follows:
+   * Replace `x < y` with two equivalent facts: `x ≤ y` and `¬(y ≤ x)`.
+   * Replace `x = y` with `x ≤ y` and `y ≤ x`.
+   * Remove `x ≠ y`.
+
+   Note that the last two operations weaken the set of facts.
 4. **Building the `≤`-graph**.
-We construct a graph where vertices correspond to atoms, and an edge `(x, y)` exists if the fact
-`x ≤ y` is present in our set of facts. We call this graph a `≤`-graph.
+   We construct a graph where vertices correspond to atoms, and an edge `(x, y)` exists if the fact
+   `x ≤ y` is present in our set of facts. We call this graph a `≤`-graph.
 5. **Growing the `≤`-graph with `≮`-facts**.
-In preorders, `¬(x < y)` is equivalent to `(x ≤ y) → (y ≤ x)`. Thus, if `y` is reachable from `x`
-in the `≤`-graph, we can derive the new fact `y ≤ x`. At this step, we add such edges to the graph
-while possible.
+   In preorders, `¬(x < y)` is equivalent to `(x ≤ y) → (y ≤ x)`. Thus, if `y` is reachable from `x`
+   in the `≤`-graph, we can derive the new fact `y ≤ x`. At this step, we add such edges to the
+   graph while possible.
 6. **Finding contradictions using `≰`-facts**.
-For each fact `¬(x ≤ y)`, we check if `y` is reachable from `x` in the `≤`-graph. If so, we derive
-the desired contradiction.
+   For each fact `¬(x ≤ y)`, we check if `y` is reachable from `x` in the `≤`-graph. If so, we
+   derive the desired contradiction.
 
 #### Why is this a decision procedure?
 Technically, it is not, because it cannot prove `(x = y) → (y ≠ z) → (x ≠ z)`. Goals involving
@@ -59,6 +64,7 @@ Consider a quotient `M'` of `M` by the equivalence relation `~`, where `a ~ b` h
 both `a` and `b` are values of some variables `x` and `y` from `T`, and there is
 a chain `x = ... = y` in `T`. Define the relation `R'` on `M'` as `α R' β` if and only if `a R b`
 in `M` for some `a ∈ α` and `b ∈ β`. Then `M'` is a model satisfying `T`:
+
 * For any fact `x = y` in `T`, we have `M'(x) = M'(y)` in `M'`.
 * For any fact `x ≠ y` in `T`, we have `M'(x) ≠ M'(y)`, since otherwise, there would exist
   a chain `x = ... = y` in `T`.
@@ -74,6 +80,7 @@ similarly to the `≤`-graph),
 with the relation `R` defined as `C₁ R C₂` iff `C₂` is reachable from `C₁` in the `≤`-graph. Each
 variable `x` is interpreted as its component `[x]`. This forms a preorder, and we verify that each
 fact in `T'` is satisfied:
+
 * `x = y` is satisfied because `x` and `y` must be in the same component in the `=`-graph.
 * `x ≤ y` is satisfied by the construction of the `≤`-graph.
 * `x ≠ y` is satisfied because otherwise, `x` and `y` would belong to the same component in
@@ -83,16 +90,16 @@ fact in `T'` is satisfied:
 
 ### Partial Order
 3. **Preprocessing**.
-We replace some facts as follows:
-* Replace `x < y` with `x ≤ y` and `x ≠ y`.
-* Replace `x = y` with `x ≤ y` and `y ≤ x`.
-* Replace `¬(x ≤ y)` with `x ≠ y` and `¬(x < y)`.
+   We replace some facts as follows:
+   * Replace `x < y` with `x ≤ y` and `x ≠ y`.
+   * Replace `x = y` with `x ≤ y` and `y ≤ x`.
+   * Replace `¬(x ≤ y)` with `x ≠ y` and `¬(x < y)`.
 4. **Building the `≤`-graph**: Same as for preorders.
 5. **Growing the `≤`-graph with `≮`-facts**: Same as for preorders.
 6. **Finding contradictions using `≠`-facts**.
-We identify strongly connected components in the `≤`-graph using a standard algorithm. For each
-fact `x ≠ y`, we check whether `x` and `y` belong to the same component. If they do, then `x = y` is
-provable, contradicting `x ≠ y`.
+   We identify strongly connected components in the `≤`-graph using a standard algorithm. For each
+   fact `x ≠ y`, we check whether `x` and `y` belong to the same component. If they do, then `x = y`
+   is provable, contradicting `x ≠ y`.
 
 #### Why is this a decision procedure?
 Assume that a set `T` of facts is contradictory. We must show that the described algorithm can
@@ -102,6 +109,7 @@ we must show that a model satisfies `T'`. A suitable model consists of the stron
 components of the `≤`-graph, with the relation `R` defined as `C₁ R C₂` iff `C₂` is reachable
 from `C₁`. Each variable `x` is interpreted as its component `[x]`. This forms a partial order, and
 we verify that each fact in `T'` is satisfied:
+
 * `x ≤ y` is satisfied because it directly implies `[x] R [y]`.
 * `x ≠ y` is satisfied because otherwise, `x` and `y` would belong to the same component, leading to
   a contradiction at step 6.
@@ -110,11 +118,11 @@ we verify that each fact in `T'` is satisfied:
 
 ### Linear Order
 3. **Preprocessing**.
-We replace some facts as follows:
-* Replace `x < y` with `x ≤ y` and `x ≠ y`.
-* Replace `x = y` with `x ≤ y` and `y ≤ x`.
-* Replace `¬(x ≤ y)` with `x ≠ y` and `y ≤ x`.
-* Replace `¬(x < y)` with `y ≤ x`.
+   We replace some facts as follows:
+   * Replace `x < y` with `x ≤ y` and `x ≠ y`.
+   * Replace `x = y` with `x ≤ y` and `y ≤ x`.
+   * Replace `¬(x ≤ y)` with `x ≠ y` and `y ≤ x`.
+   * Replace `¬(x < y)` with `y ≤ x`.
 4. **Building the `≤`-graph**: Same as for preorders.
 5. **Finding contradictions using `≠`-facts**: Same as for partial orders.
 
@@ -132,16 +140,19 @@ linear order where `C₁ R C₂` whenever `C₂` is reachable from `C₁`. It is
 in `T'` are satisfied by the model.
 
 ### Lattice
+
 The algorithm for lattices is similar to that for partial orders, with two differences:
+
 1. During the preprocessing step, we add the facts `x ≤ x ⊔ y` and `y ≤ x ⊔ y` if `x ⊔ y` is present
-in the context, and similarly for `⊓`.
+   in the context, and similarly for `⊓`.
 2. In step 5, we expand the `≤`-graph using the following procedure: if a vertex `v` is reachable
-from both `x` and `y`, and `x ⊔ y` is present in the set of atoms, we add the edge `(x ⊔ y, v)`
-using `sup_le`, and similarly for `⊓`.
+   from both `x` and `y`, and `x ⊔ y` is present in the set of atoms, we add the edge `(x ⊔ y, v)`
+   using `sup_le`, and similarly for `⊓`.
 
 One can show that this algorithm also serves as a decision procedure for the theory of lattices.
 
 ### `⊤` and `⊥`
+
 For `⊤` and `⊥`, we add the edges `(x, ⊤)` and `(⊥, x)` for all vertices `x`, using `le_top`
 and `bot_le`, respectively.
 -/
@@ -185,9 +196,9 @@ def findContradictionWithNle (g : Graph)
 
 /-- Adds edges to the `≤`-graph using two types of facts:
 1. Each fact `¬ (x < y)` allows to add the edge `(x, y)` when `y` is reachable from `x` in the
-graph.
+   graph.
 2. Each fact `x ⊔ y = z` allows to add the edge `(z, s)` when `s` is reachable from both `x`
-and `y`.
+   and `y`.
 
 We repeat the process until no more edges can be added. -/
 def updateGraphWithNltInfSup (g : Graph)
@@ -301,7 +312,8 @@ elab_rules : tactic
     let args ← ((args.map (TSepArray.getElems)).getD {}).mapM (elabTermWithoutNewMVars `order)
     commitIfNoEx do liftMetaFinishingTactic <| orderCore o.isSome args negGoal
 
-/-- `order` solves the main goal if it can be derived from the local hypotheses and the axioms of
+/--
+`order` solves the main goal if it can be derived from the local hypotheses and the axioms of
 `Preorder`, `PartialOrder` or `LinearOrder`. Also supports `⊤`, `⊥` and lattice operations.
 
 This tactic fails if it cannot prove the main goal.
@@ -313,7 +325,10 @@ This tactic fails if it cannot prove the main goal.
 -/
 macro "order" args:orderArgs : tactic => `(tactic|
   · intros
-    by_contra! _order_neg_goal
+    -- If the `push Not` step does nothing, there should be no warning: hence, manually write it
+    -- instead of using `by_contra!` (which prints a warning if `push Not` makes no progress).
+    by_contra _order_neg_goal
+    try push Not at _order_neg_goal
     order_core $args _order_neg_goal
 )
 

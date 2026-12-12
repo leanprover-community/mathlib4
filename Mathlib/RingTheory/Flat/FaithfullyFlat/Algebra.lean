@@ -6,10 +6,13 @@ Authors: Christian Merten, Yi Song, Sihan Su
 module
 
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-public import Mathlib.RingTheory.Ideal.Over
-public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
-public import Mathlib.RingTheory.TensorProduct.Quotient
+
+import Mathlib.RingTheory.Flat.Localization
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Properties of faithfully flat algebras
@@ -21,21 +24,20 @@ file we give equivalent characterizations of faithful flatness in the algebra ca
 
 Let `B` be a faithfully flat `A`-algebra:
 
-- `Ideal.comap_map_eq_self_of_faithfullyFlat`: the contraction of the extension of any ideal of
+* `Ideal.comap_map_eq_self_of_faithfullyFlat`: the contraction of the extension of any ideal of
   `A` to `B` is the ideal itself.
-- `Module.FaithfullyFlat.tensorProduct_mk_injective`: The natural map `M →ₗ[A] B ⊗[A] M` is
+* `Module.FaithfullyFlat.tensorProduct_mk_injective`: The natural map `M →ₗ[A] B ⊗[A] M` is
   injective for any `A`-module `M`.
-- `PrimeSpectrum.comap_surjective_of_faithfullyFlat`: The map on prime spectra induced by
+* `PrimeSpectrum.comap_surjective_of_faithfullyFlat`: The map on prime spectra induced by
   a faithfully flat ring map is surjective. See also
   `Ideal.exists_isPrime_liesOver_of_faithfullyFlat` for a version stated in terms of
   `Ideal.LiesOver`.
 
 Conversely, let `B` be a flat `A`-algebra:
 
-- `Module.FaithfullyFlat.of_comap_surjective`: `B` is faithfully flat over `A`,
+* `Module.FaithfullyFlat.of_comap_surjective`: `B` is faithfully flat over `A`,
   if the induced map on prime spectra is surjective.
-- `Module.FaithfullyFlat.of_flat_of_isLocalHom`: flat + local implies faithfully flat
-
+* `Module.FaithfullyFlat.of_flat_of_isLocalHom`: flat + local implies faithfully flat
 -/
 
 public section
@@ -58,9 +60,6 @@ lemma Module.FaithfullyFlat.of_comap_surjective [Flat A B]
   exact (Submodule.restrictScalars_eq_top_iff _ _ _).ne.mpr
     fun top ↦ m'.isPrime.ne_top <| top_le_iff.mp <| top ▸ Ideal.map_comap_le
 
-@[deprecated (since := "2025-12-10")]
-alias Module.FaithfullyFlat.of_specComap_surjective := Module.FaithfullyFlat.of_comap_surjective
-
 /-- If `A` is local and `B` is a local and flat `A`-algebra, then `B` is faithfully flat. -/
 lemma Module.FaithfullyFlat.of_flat_of_isLocalHom [IsLocalRing A] [IsLocalRing B] [Flat A B]
     [IsLocalHom (algebraMap A B)] : Module.FaithfullyFlat A B := by
@@ -69,16 +68,32 @@ lemma Module.FaithfullyFlat.of_flat_of_isLocalHom [IsLocalRing A] [IsLocalRing B
   by_contra eqt
   have : Submodule.restrictScalars A (Ideal.map (algebraMap A B) (IsLocalRing.maximalIdeal A)) ≤
       Submodule.restrictScalars A (IsLocalRing.maximalIdeal B) :=
-    ((IsLocalRing.local_hom_TFAE (algebraMap A B)).out 0 2).mp ‹_›
+    ((IsLocalRing.local_hom_tfae (algebraMap A B)).out 1 3).mp ‹_›
   rw [eqt, top_le_iff, Submodule.restrictScalars_eq_top_iff] at this
   exact Ideal.IsPrime.ne_top' this
 
+instance [Module.Flat A B] (p : Ideal A) (q : Ideal B) [p.IsPrime] [q.IsPrime] [q.LiesOver p]
+    [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
+    [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)] :
+    Module.FaithfullyFlat (Localization.AtPrime p) (Localization.AtPrime q) :=
+  Module.FaithfullyFlat.of_flat_of_isLocalHom
+
+instance Module.FaithfullyFlat.of_isIntegral_of_isDomain [IsDomain B] [Module.Flat A B]
+    [Algebra.IsIntegral A B] [FaithfulSMul A B] :
+    Module.FaithfullyFlat A B := by
+  refine Module.FaithfullyFlat.of_comap_surjective fun P ↦ ?_
+  obtain ⟨P, hP₁, hP₂⟩ := Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain P.asIdeal (S := B)
+    (by simp [(RingHom.injective_iff_ker_eq_bot _).mp (FaithfulSMul.algebraMap_injective A B)])
+  exact ⟨⟨P, hP₁⟩, PrimeSpectrum.ext_iff.mpr hP₂⟩
+
 variable [Module.FaithfullyFlat A B]
 
-/-- If `B` is a faithfully flat `A`-module and `M` is any `A`-module, the canonical
+/--
+If `B` is a faithfully flat `A`-module and `M` is any `A`-module, the canonical
 map `M →ₗ[A] B ⊗[A] M` is injective.
 
-See also `Module.Flat.tensorProduct_mk_injective`. -/
+See also `Module.Flat.tensorProduct_mk_injective`.
+-/
 lemma Module.FaithfullyFlat.tensorProduct_mk_injective (M : Type*) [AddCommGroup M] [Module A M] :
     Function.Injective (TensorProduct.mk A B M 1) := by
   rw [← Module.FaithfullyFlat.lTensor_injective_iff_injective A B]
@@ -87,7 +102,7 @@ lemma Module.FaithfullyFlat.tensorProduct_mk_injective (M : Type*) [AddCommGroup
     apply TensorProduct.ext'
     intro x y
     simp
-  rw [this, coe_comp, LinearEquiv.coe_coe, EmbeddingLike.comp_injective]
+  rw [this, coe_comp, LinearEquiv.coe_toLinearMap, EmbeddingLike.comp_injective]
   exact Algebra.TensorProduct.mk_one_injective_of_isScalarTower _
 
 instance Module.FaithfullyFlat.faithfulSMul : FaithfulSMul A B := by
@@ -107,23 +122,29 @@ lemma Ideal.comap_map_eq_self_of_faithfullyFlat (I : Ideal A) :
   have inj : Function.Injective
       ((quotIdealMapEquivTensorQuot B I).symm.toLinearMap.restrictScalars _ ∘ₗ
         TensorProduct.mk A B (A ⧸ I) 1) := by
-    rw [LinearMap.coe_comp]
-    exact (AlgEquiv.injective _).comp <|
+    rw [LinearMap.coe_comp, AlgEquiv.toLinearMap, ← LinearEquiv.restrictScalars_toLinearMap]
+    exact (LinearEquiv.injective _).comp <|
       Module.FaithfullyFlat.tensorProduct_mk_injective (A ⧸ I)
   intro x hx
   rw [Ideal.mem_comap] at hx
   rw [← Ideal.Quotient.eq_zero_iff_mem] at hx ⊢
   apply inj
-  have : ((quotIdealMapEquivTensorQuot B I).symm.toLinearMap.restrictScalars _ ∘ₗ
+  have : ((quotIdealMapEquivTensorQuot B I).symm.toLinearEquiv.toLinearMap.restrictScalars _ ∘ₗ
       TensorProduct.mk A B (A ⧸ I) 1) x = 0 := by
     simp [← Algebra.algebraMap_eq_smul_one, hx]
-  simp [this]
+  simpa using this
 
 /-- If `B` is a faithfully-flat `A`-algebra, every ideal in `A` is the preimage of some ideal
 in `B`. -/
 lemma Ideal.comap_surjective_of_faithfullyFlat :
     Function.Surjective (Ideal.comap (algebraMap A B)) :=
   fun I ↦ ⟨I.map (algebraMap A B), comap_map_eq_self_of_faithfullyFlat I⟩
+
+/-- If `B` is a faithfully-flat `A`-algebra, the lifting an ideal in `A` to `B` is injective. -/
+lemma Ideal.map_injective_of_faithfullyFlat :
+    Function.Injective (map (algebraMap A B)) :=
+  fun _ _ h ↦ by simpa [comap_map_eq_self_of_faithfullyFlat]
+    using congr(Ideal.comap (algebraMap A B) $h)
 
 /-- If `B` is faithfully flat over `A`, every prime of `A` comes from a prime of `B`. -/
 lemma Ideal.exists_isPrime_liesOver_of_faithfullyFlat (p : Ideal A) [p.IsPrime] :
@@ -139,6 +160,15 @@ lemma PrimeSpectrum.comap_surjective_of_faithfullyFlat :
   (PrimeSpectrum.mem_range_comap_iff (algebraMap A B)).mpr
     I.asIdeal.comap_map_eq_self_of_faithfullyFlat
 
-@[deprecated (since := "2025-12-10")]
-alias PrimeSpectrum.specComap_surjective_of_faithfullyFlat :=
-  PrimeSpectrum.comap_surjective_of_faithfullyFlat
+section IsLocalRing
+
+variable (A B)
+
+instance Module.FaithfullyFlat.isLocalHom : IsLocalHom (algebraMap A B) :=
+  IsLocalHom.of_comap_surjective (algebraMap A B) PrimeSpectrum.comap_surjective_of_faithfullyFlat
+
+/-- Let `B` be a faithfully flat `A`-algebra, then `A` is a local ring if `B` is. -/
+theorem Module.FaithfullyFlat.isLocalRing [IsLocalRing B] : IsLocalRing A :=
+  (algebraMap A B).domain_isLocalRing
+
+end IsLocalRing

@@ -5,11 +5,14 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 import Mathlib.Algebra.Group.TypeTags.Pointwise
+import Mathlib.Data.Finsupp.Antidiagonal
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # weights of Finsupp functions
 
@@ -24,46 +27,44 @@ require classifying these exponents according to their total sum
 We fix a type `σ`, a semiring `R`, an `R`-module `M`,
 as well as a function `w : σ → M`. (The important case is `R = ℕ`.)
 
-- `Finsupp.weight` of a finitely supported function `f : σ →₀ R`
+* `Finsupp.weight` of a finitely supported function `f : σ →₀ R`
   with respect to `w`: it is the sum `∑ (f i) • (w i)`.
   It is an `AddMonoidHom` map defined using `Finsupp.linearCombination`.
 
-- `Finsupp.le_weight` says that `f s ≤ f.weight w` when `M = ℕ`
+* `Finsupp.le_weight` says that `f s ≤ f.weight w` when `M = ℕ`
 
-- `Finsupp.le_weight_of_ne_zero` says that `w s ≤ f.weight w`
-  for `OrderedAddCommMonoid M`, when `f s ≠ 0` and all `w i` are nonnegative.
+* `Finsupp.le_weight_of_ne_zero` says that `w s ≤ f.weight w`
+  for `IsOrderedAddMonoid M`, when `f s ≠ 0` and all `w i` are nonnegative.
 
-- `Finsupp.le_weight_of_ne_zero'` is the same statement for `CanonicallyOrderedAddCommMonoid M`.
+* `Finsupp.le_weight_of_ne_zero'` is the same statement for `CanonicallyOrderedAdd M`.
 
-- `NonTorsionWeight`: all values `w s` are nontorsion in `M`.
+* `NonTorsionWeight`: all values `w s` are nontorsion in `M`.
 
-- `Finsupp.weight_eq_zero_iff_eq_zero` says that `f.weight w = 0` iff
+* `Finsupp.weight_eq_zero_iff_eq_zero` says that `f.weight w = 0` iff
   `f = 0` for `NonTorsionWeight w` and `CanonicallyOrderedAddCommMonoid M`.
 
-- For `w : σ → ℕ` and `Finite σ`, `Finsupp.finite_of_nat_weight_le` proves that
+* For `w : σ → ℕ` and `Finite σ`, `Finsupp.finite_of_nat_weight_le` proves that
   there are finitely many `f : σ →₀ ℕ` of bounded weight.
 
 ## Degree
 
-- `Finsupp.degree f` is the sum of all `f s`, for `s ∈ f.support`.
+* `Finsupp.degree f` is the sum of all `f s`, for `s ∈ f.support`.
   The present choice is to have it defined as a plain function.
 
-- `Finsupp.degree_eq_zero_iff` says that `f.degree = 0` iff `f = 0`.
+* `Finsupp.degree_eq_zero_iff` says that `f.degree = 0` iff `f = 0`.
 
-- `Finsupp.le_degree` says that `f s ≤ f.degree`.
+* `Finsupp.le_degree` says that `f s ≤ f.degree`.
 
-- `Finsupp.degree_eq_weight_one` says `f.degree = f.weight 1` when `R` is a semiring.
+* `Finsupp.degree_eq_weight_one` says `f.degree = f.weight 1` when `R` is a semiring.
   This is useful to access the additivity properties of `Finsupp.degree`
 
-- For `Finite σ`, `Finsupp.finite_of_degree_le` proves that
+* For `Finite σ`, `Finsupp.finite_of_degree_le` proves that
   there are finitely many `f : σ →₀ ℕ` of bounded degree.
-
 
 ## TODO
 
 * Maybe `Finsupp.weight w` and `Finsupp.degree` should have similar types,
   both `AddMonoidHom` or both functions.
-
 -/
 
 @[expose] public section
@@ -96,6 +97,9 @@ theorem weight_single_one_apply [DecidableEq σ] (s : σ) (f : σ →₀ R) :
 theorem weight_single (s : σ) (r : R) :
     weight w (Finsupp.single s r) = r • w s :=
   Finsupp.linearCombination_single _ _ _
+
+theorem weight_eq_sum [Fintype σ] (f : σ →₀ R) : weight w f = ∑ i, f i • w i := by
+  rw [weight_apply, f.sum_fintype (fun i c ↦ c • w i) fun _ ↦ zero_smul _ _]
 
 variable (R) in
 /-- A weight function is nontorsion if its values are not torsion. -/
@@ -133,7 +137,7 @@ theorem le_weight (w : σ → ℕ) {s : σ} (hs : w s ≠ 0) (f : σ →₀ ℕ)
   classical
   simp only [weight_apply, Finsupp.sum]
   by_cases h : s ∈ f.support
-  · rw [Finset.sum_eq_add_sum_diff_singleton_of_mem h]
+  · rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem h]
     refine le_trans ?_ (Nat.le_add_right _ _)
     apply Nat.le_mul_of_pos_right
     exact Nat.zero_lt_of_ne_zero hs
@@ -142,8 +146,6 @@ theorem le_weight (w : σ → ℕ) {s : σ} (hs : w s ≠ 0) (f : σ →₀ ℕ)
     apply zero_le
 
 variable [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M] (w : σ → M)
-  {R : Type*} [CommSemiring R] [PartialOrder R] [IsOrderedRing R]
-  [CanonicallyOrderedAdd R] [NoZeroDivisors R] [Module R M]
 
 variable {w} in
 theorem le_weight_of_ne_zero (hw : ∀ s, 0 ≤ w s) {s : σ} {f : σ →₀ ℕ} (hs : f s ≠ 0) :
@@ -154,7 +156,7 @@ theorem le_weight_of_ne_zero (hw : ∀ s, 0 ≤ w s) {s : σ} {f : σ →₀ ℕ
   · apply le_smul_of_one_le_left (hw s)
     exact Nat.one_le_iff_ne_zero.mpr hs
   · rw [← Finsupp.mem_support_iff] at hs
-    rw [Finset.sum_eq_add_sum_diff_singleton_of_mem hs]
+    rw [Finset.sum_eq_add_sum_sdiff_singleton_of_mem hs]
     exact le_add_of_nonneg_right <| Finset.sum_nonneg <|
       fun i _ ↦ nsmul_nonneg (hw i) (f i)
 
@@ -172,11 +174,10 @@ theorem le_weight_of_ne_zero' {s : σ} {f : σ →₀ ℕ} (hs : f s ≠ 0) : w 
 theorem weight_eq_zero_iff_eq_zero
     (w : σ → M) [NonTorsionWeight ℕ w] {f : σ →₀ ℕ} :
     weight w f = 0 ↔ f = 0 := by
-  classical
   constructor
   · intro h
     ext s
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [zero_apply]
     by_contra hs
     apply NonTorsionWeight.ne_zero ℕ w s
     rw [← nonpos_iff_eq_zero, ← h]
@@ -200,6 +201,14 @@ theorem finite_of_nat_weight_le [Finite σ] (w : σ → ℕ) (hw : ∀ x, w x �
   grw [← le_weight _ (hw x)] at hd
   simp [*]
 
+theorem finite_of_nat_weight_lt [Finite σ] (w : σ → ℕ) (hw : ∀ x, w x ≠ 0) (n : ℕ) :
+    {d : σ →₀ ℕ | weight w d < n}.Finite :=
+  Set.Finite.subset (finite_of_nat_weight_le w hw n) (by grind)
+
+theorem finite_of_nat_weight_eq [Finite σ] (w : σ → ℕ) (hw : ∀ x, w x ≠ 0) (n : ℕ) :
+    {d : σ →₀ ℕ | weight w d = n}.Finite :=
+  Set.Finite.subset (finite_of_nat_weight_le w hw n) (by grind)
+
 end CanonicallyOrderedAddCommMonoid
 
 variable {R : Type*} [AddCommMonoid R]
@@ -210,14 +219,7 @@ def degree : (σ →₀ R) →+ R where
   map_zero' := by simp
   map_add' := fun _ _ => sum_add_index' (h := fun _ ↦ id) (congrFun rfl) fun _ _ ↦ congrFun rfl
 
-@[deprecated (since := "2025-12-09")] alias degree_add := map_add
-
-@[deprecated (since := "2025-12-09")] alias degree_zero := map_zero
-
 theorem degree_apply (d : σ →₀ R) : degree d = ∑ i ∈ d.support, d i := rfl
-
-@[deprecated (since := "2025-12-09")]
-alias degree_def := degree_apply
 
 theorem degree_eq_sum [Fintype σ] (f : σ →₀ R) : f.degree = ∑ i, f i := by
   rw [degree_apply, Finset.sum_subset] <;> simp
@@ -230,8 +232,7 @@ lemma degree_eq_zero_iff {R : Type*}
     [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
     (d : σ →₀ R) :
     degree d = 0 ↔ d = 0 := by
-  simp only [degree_apply, Finset.sum_eq_zero_iff, mem_support_iff, ne_eq, _root_.not_imp_self,
-    DFunLike.ext_iff, coe_zero, Pi.zero_apply]
+  simp [degree_apply, DFunLike.ext_iff]
 
 theorem le_degree {R : Type*}
     [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
@@ -257,6 +258,9 @@ theorem finite_of_degree_le [Finite σ] (n : ℕ) :
 lemma finite_of_degree_lt [Finite σ] (n : ℕ) : {f : σ →₀ ℕ | degree f < n}.Finite :=
   Set.Finite.subset (finite_of_degree_le n) (by grind)
 
+lemma finite_of_degree_eq [Finite σ] (n : ℕ) : {f : σ →₀ ℕ | f.degree = n}.Finite :=
+  Set.Finite.subset (finite_of_degree_le n) (by grind)
+
 lemma range_single_one :
     Set.range (fun a : σ ↦ Finsupp.single a 1) = { d | d.degree = 1 } := by
   refine subset_antisymm ?_ ?_
@@ -271,9 +275,7 @@ theorem degree_mapDomain {τ : Type*} (f : σ → τ) [AddCommMonoid M] (x : σ 
   simp [mapDomain, sum]
   dsimp [degree_apply]
 
-@[deprecated (since := "2026-04-27")]
-alias degree_mapDomain_eq_of_subsingletonAddUnits := degree_mapDomain
-
+set_option backward.isDefEq.respectTransparency false in
 theorem degree_comapDomain_le_of_canonicallyOrderedAdd {τ : Type*} {f : σ → τ} [AddCommMonoid M]
     [PartialOrder M] [CanonicallyOrderedAdd M] {x : τ →₀ M} (hf : Set.InjOn f (f ⁻¹' x.support)) :
       degree (x.comapDomain f hf) ≤ degree x := by
@@ -285,6 +287,14 @@ lemma degree_mono {R : Type*} [AddCommMonoid R] [PartialOrder R] [CanonicallyOrd
     Monotone (Finsupp.degree (σ := σ) (R := R)) :=
   fun _ _ e ↦
     (Finset.sum_le_sum_of_subset (support_mono e)).trans (Finset.sum_le_sum fun _ _ ↦ e _)
+
+lemma degree_strictMono {R : Type*}
+    [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R] [IsOrderedCancelAddMonoid R] :
+    StrictMono (Finsupp.degree (σ := σ) (R := R)) := by
+  intro a b h
+  obtain ⟨hle, i, hi⟩ := Finsupp.lt_def.mp h
+  simp_rw [degree_apply, Finset.sum_subset (support_mono hle) fun _ _ ↦ notMem_support_iff.mp]
+  exact Finset.sum_lt_sum (fun _ _ ↦ hle _) ⟨i, by simp [hi, ne_zero_of_lt hi]⟩
 
 lemma exists_le_degree_eq {σ : Type*} (f : σ →₀ ℕ) (n : ℕ) (hn : n ≤ f.degree) :
     ∃ g ≤ f, g.degree = n := by
@@ -320,12 +330,13 @@ lemma nsmul_single_one_image {α : Type*} {n : ℕ} {s : Set α} :
   | succ n ih =>
     rw [succ_nsmul, ih]
     refine subset_antisymm ?_ fun f ⟨f_deg, f_supp⟩ ↦ ?_
-    · simp [Set.subset_def, Set.mem_add, @forall_comm (α →₀ ℕ)]; grind
+    · simp [Set.subset_def, Set.mem_add]; grind
     obtain ⟨i, hi⟩ : f.support.Nonempty := by aesop
     obtain ⟨x, hx⟩ := le_iff_exists_add'.mp
       (show single i 1 ≤ f by simpa [Nat.one_le_iff_ne_zero] using hi)
     exact ⟨x, by aesop (add simp Set.subset_def), _, ⟨_, f_supp (by simp_all), rfl⟩, hx.symm⟩
 
+set_option backward.isDefEq.respectTransparency false in
 open scoped Pointwise in
 theorem image_pow_eq_finsuppProd_image {α β : Type*} [CommMonoid β] {f : α → β} {n} {s : Set α} :
     (f '' s) ^ n = (·.prod (f · ^ ·)) '' {x : α →₀ ℕ | x.degree = n ∧ ↑x.support ⊆ s} := by

@@ -6,7 +6,10 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Mathlib.Topology.Connected.LocPathConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # The path component of the identity in a locally path connected topological group
 
@@ -27,7 +30,7 @@ as an open normal subgroup. It is, in fact, clopen. -/
 /-- The path component of the identity in a locally path connected additive topological group,
 as an open normal additive subgroup. It is, in fact, clopen. -/]
 def OpenNormalSubgroup.pathComponentOne [Group G]
-    [IsTopologicalGroup G] [LocPathConnectedSpace G] :
+    [IsTopologicalGroup G] [LocallyPathConnectedSpace G] :
     OpenNormalSubgroup G where
   toSubgroup := .pathComponentOne G
   isOpen' := .pathComponent 1
@@ -36,7 +39,7 @@ def OpenNormalSubgroup.pathComponentOne [Group G]
 namespace OpenNormalSubgroup
 
 @[to_additive]
-instance [Group G] [IsTopologicalGroup G] [LocPathConnectedSpace G] :
+instance [Group G] [IsTopologicalGroup G] [LocallyPathConnectedSpace G] :
     IsClosed (OpenNormalSubgroup.pathComponentOne G : Set G) :=
   .pathComponent 1
 

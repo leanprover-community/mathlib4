@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-public import Mathlib.LinearAlgebra.FreeModule.Basic
-public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The standard basis
@@ -25,12 +26,11 @@ this is a basis over `Fin 3 → R`.
 
 ## Main definitions
 
-- `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
-- `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
+* `Pi.basis s`: given a basis `s i` for each `M i`, the standard basis on `Π i, M i`
+* `Pi.basisFun R η`: the standard basis on `R^η`, i.e. `η → R`, given by
   `Pi.basisFun R η i j = Pi.single i 1 j = if i = j then 1 else 0`.
-- `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
+* `Matrix.stdBasis R n m`: the standard basis on `Matrix n m R`, given by
   `Matrix.stdBasis R n m (i, j) i' j' = if (i, j) = (i', j') then 1 else 0`.
-
 -/
 
 @[expose] public section
@@ -47,7 +47,7 @@ variable {η : Type*} {ιs : η → Type*} {Ms : η → Type*}
 theorem linearIndependent_single [Semiring R] [∀ i, AddCommMonoid (Ms i)] [∀ i, Module R (Ms i)]
     [DecidableEq η] (v : ∀ j, ιs j → Ms j) (hs : ∀ i, LinearIndependent R (v i)) :
     LinearIndependent R fun ji : Σ j, ιs j ↦ Pi.single ji.1 (v ji.1 ji.2) := by
-  convert (DFinsupp.linearIndependent_single _ hs).map_injOn _ DFinsupp.injective_pi_lapply.injOn
+  convert! (DFinsupp.linearIndependent_single _ hs).map_injOn _ DFinsupp.injective_pi_lapply.injOn
 
 theorem linearIndependent_single_one (ι R : Type*) [Semiring R] [DecidableEq ι] :
     LinearIndependent R (fun i : ι ↦ Pi.single i (1 : R)) := by
@@ -69,7 +69,8 @@ variable [Fintype η]
 
 open LinearEquiv
 
-/-- `Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
+/--
+`Pi.basis (s : ∀ j, Basis (ιs j) R (Ms j))` is the `Σ j, ιs j`-indexed basis on `Π j, Ms j`
 given by `s j` on each component.
 
 For the standard basis over `R` on the finite-dimensional space `η → R` see `Pi.basisFun`.
@@ -80,6 +81,7 @@ protected noncomputable def basis (s : ∀ j, Basis (ιs j) R (Ms j)) :
     ((LinearEquiv.piCongrRight fun j => (s j).repr) ≪≫ₗ
       (Finsupp.sigmaFinsuppLEquivPiFinsupp R).symm)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (j i) :
     (Pi.basis s).repr (Pi.single j (s j i)) = Finsupp.single ⟨j, i⟩ 1 := by
@@ -95,8 +97,7 @@ theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (
   simp only [Pi.basis, LinearEquiv.trans_apply, Finsupp.sigmaFinsuppLEquivPiFinsupp_symm_apply,
     LinearEquiv.piCongrRight]
   dsimp
-  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, Finsupp.zero_apply,
-    Finsupp.single_eq_of_ne]
+  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, zero_apply, Finsupp.single_eq_of_ne]
   rintro ⟨⟩
   contradiction
 
@@ -133,10 +134,20 @@ theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x 
 theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :=
   Basis.equivFun_ofEquivFun _
 
+variable {R η} in
+@[simp]
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
+  classical
+  exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
+
 variable {η}
 
 /-- The `R`-submodule of `η → R` consisting of functions supported in the subset `s`. -/
-def spanSubset (s : Set η) : Submodule R (η → R) :=
+-- Note: `Set` has no computational content, but Lean still attempts to compile it.
+-- See https://github.com/leanprover/lean4/issues/14084.
+noncomputable def spanSubset (s : Set η) : Submodule R (η → R) :=
   .span R (Pi.basisFun R η '' s)
 
 variable {R} {s : Set η}
@@ -176,8 +187,8 @@ lemma AlgHom.eq_piEvalAlgHom {k G : Type*} [CommSemiring k] [NoZeroDivisors k] [
 
 namespace Module
 
-variable (ι R M N : Type*) [Finite ι] [CommSemiring R]
-  [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
+variable (ι R M : Type*) [Finite ι] [CommSemiring R]
+  [AddCommMonoid M] [Module R M]
 
 /-- The natural linear equivalence: `Mⁱ ≃ Hom(Rⁱ, M)` for an `R`-module `M`. -/
 noncomputable def piEquiv : (ι → M) ≃ₗ[R] ((ι → R) →ₗ[R] M) := Basis.constr (Pi.basisFun R ι) R

@@ -5,9 +5,10 @@ Authors: Judith Ludwig, Christian Merten
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.Data.Matrix.PEquiv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Swap matrices
@@ -16,7 +17,7 @@ A swap matrix indexed by `i` and `j` is the matrix that, when multiplying anothe
 on the left (resp. on the right), swaps the `i`-th row with the `j`-th row
 (resp. the `i`-th column with the `j`-th column).
 
-Swap matrices are a special case of *elementary matrices*. For transvections see
+Swap matrices are a special case of _elementary matrices_. For transvections see
 `Mathlib/LinearAlgebra/Matrix/Transvection.lean`.
 
 ## Implementation detail
@@ -128,7 +129,7 @@ namespace GeneralLinearGroup
 variable (R : Type*) {n : Type*} [CommRing R] [DecidableEq n] [Fintype n]
 
 /-- `Matrix.swap` as an element of `GL n R`. -/
-@[simps]
+@[simps val]
 def swap (i j : n) : GL n R where
   val := Matrix.swap R i j
   inv := Matrix.swap R i j

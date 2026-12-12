@@ -5,10 +5,11 @@ Authors: Bhavik Mehta, Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Disjoint coproducts
@@ -39,11 +40,13 @@ variable {C : Type u} [Category.{v} C]
 /--
 We say the coproduct of the family `Xᵢ` is disjoint, if whenever we have a pullback diagram of the
 form
+
 ```
 Z  ⟶ X₁
 ↓    ↓
 X₂ ⟶ ∐ X
 ```
+
 `Z` is initial.
 -/
 class CoproductDisjoint {ι : Type*} (X : ι → C) : Prop where
@@ -241,7 +244,7 @@ attribute [instance 999] CoproductsOfShapeDisjoint.coproductDisjoint
 lemma BinaryCoproductsDisjoint.mk (H : ∀ (X Y : C), BinaryCoproductDisjoint X Y) :
     BinaryCoproductsDisjoint C where
   coproductDisjoint X := by
-    convert H (X .left) (X .right) using 2
+    convert! H (X .left) (X .right) using 2
     casesm WalkingPair <;> simp
 
 /-- If `C` has disjoint coproducts, any morphism out of initial is mono. Note it isn't true in

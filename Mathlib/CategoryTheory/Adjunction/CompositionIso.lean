@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compatibilities for left adjoints from compatibilities satisfied by right adjoints
 
@@ -21,7 +24,6 @@ the behaviour with respect to composition of the pullback functors on presheaves
 of modules, by reducing these definitions and properties to the (obvious) case of the
 pushforward functors. Similar results are obtained for sheaves of modules
 in `Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous`.
-
 -/
 
 @[expose] public section
@@ -30,7 +32,7 @@ namespace CategoryTheory
 
 variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
 
-open Functor
+open CategoryTheory.Functor
 
 namespace Adjunction
 
@@ -84,6 +86,17 @@ lemma conjugateEquiv_leftAdjointCompIso_inv (e₀₁₂ : G₂₁ ⋙ G₁₀ �
       (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂).inv = e₀₁₂.hom := by
   dsimp only [leftAdjointCompIso]
   simp
+
+/-- Composing the isomorphism `G₂₁ ⋙ G₁₀ ≅ G₂₀` with an isomorphism `G₂₀ ≅ G₂₀'` of right
+adjoints amounts to composing `leftAdjointCompIso` with the conjugate isomorphism
+of left adjoints. -/
+lemma leftAdjointCompIso_trans {F₀₂' : C₀ ⥤ C₂} {G₂₀' : C₂ ⥤ C₀} (adj₀₂' : F₀₂' ⊣ G₂₀')
+    (e₀₁₂ : G₂₁ ⋙ G₁₀ ≅ G₂₀) (e : G₂₀ ≅ G₂₀') :
+    leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂' (e₀₁₂ ≪≫ e) =
+      leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂ ≪≫
+        (conjugateIsoEquiv adj₀₂' adj₀₂).symm e.symm := by
+  ext : 1
+  simp [leftAdjointCompIso]
 
 end
 
@@ -176,9 +189,7 @@ lemma leftAdjointCompIso_assoc
         isoWhiskerRight (leftAdjointCompIso adj₀₁ adj₁₂ adj₀₂ e₀₁₂) F₂₃ ≪≫
           leftAdjointCompIso adj₀₂ adj₂₃ adj₀₃ e₀₂₃ := by
   ext : 1
-  dsimp [leftAdjointCompIso_hom]
-  exact leftAdjointCompNatTrans_assoc _ _ _ _ _ _ _ _ _ _
-    (by simpa using congr_arg Iso.inv h)
+  exact leftAdjointCompNatTrans_assoc _ _ _ _ _ _ _ _ _ _ (by simpa using congr($(h).inv))
 
 end
 

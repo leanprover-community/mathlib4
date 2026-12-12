@@ -6,10 +6,13 @@ Authors: Kyle Miller, Yury Kudryashov
 module
 
 public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Data.Nat.ModEq
-public import Mathlib.Order.Preorder.Finite
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Order.Preorder.Finite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Pigeonhole principles
@@ -45,6 +48,8 @@ The versions vary by:
   (`∀ x ∈ s, f x ∈ t`), or assume that for `y ∉ t`, the total weight of the pigeons in this
   pigeonhole `∑ x ∈ s with f x = y, w x` is nonpositive or nonnegative depending on
   the inequality we are proving.
+* in the case where the "holes" are not necessarily disjoint, that is, a pigeon could be in multiple
+  holes at the same time, a set-valued version is provided.
 
 Lemma names follow `mathlib` convention (e.g.,
 `Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum`); "pigeonhole principle" is mentioned in the
@@ -53,7 +58,6 @@ docstrings instead of the names.
 ## See also
 
 * `Ordinal.infinite_pigeonhole`: pigeonhole principle for cardinals, formulated using cofinality;
-
 * `MeasureTheory.exists_nonempty_inter_of_measure_univ_lt_tsum_measure`,
   `MeasureTheory.exists_nonempty_inter_of_measure_univ_lt_sum_measure`: pigeonhole principle in a
   measure space.
@@ -64,7 +68,6 @@ pigeonhole principle
 -/
 
 public section
-
 
 universe u v w
 
@@ -87,7 +90,7 @@ variations of this theorem.
 The principle is formalized in the following way, see
 `Finset.exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum`: if `f : α → β` is a function which maps all
 elements of `s : Finset α` to `t : Finset β` and `#t • b < ∑ x ∈ s, w x`, where `w : α → M` is
-a weight function taking values in a `LinearOrderedCancelAddCommMonoid`, then for
+a weight function taking values in a linearly ordered cancellative monoid, then for
 some `y ∈ t`, the sum of the weights of all `x ∈ s` such that `f x = y` is greater than `b`.
 
 There are a few bits we can change in this theorem:
@@ -107,7 +110,6 @@ variable [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]
 /-!
 #### Strict inequality versions
 -/
-
 
 /-- The pigeonhole principle for finitely many pigeons counted by weight, strict inequality version:
 if the total weight of a finite set of pigeons is greater than `n • b`, and they are sorted into
@@ -151,7 +153,6 @@ theorem exists_sum_fiber_lt_of_sum_fiber_nonneg_of_sum_lt_nsmul
 /-!
 #### Non-strict inequality versions
 -/
-
 
 /-- The pigeonhole principle for finitely many pigeons counted by weight, non-strict inequality
 version: if the total weight of a finite set of pigeons is greater than or equal to `n • b`, and
@@ -212,8 +213,8 @@ not need the assumption `∀ a ∈ s, f a ∈ t`.
 
 So, we prove four theorems: `Finset.exists_lt_card_fiber_of_maps_to_of_mul_lt_card`,
 `Finset.exists_le_card_fiber_of_maps_to_of_mul_le_card`,
-`Finset.exists_card_fiber_lt_of_card_lt_mul`, and `Finset.exists_card_fiber_le_of_card_le_mul`. -/
-
+`Finset.exists_card_fiber_lt_of_card_lt_mul`, and `Finset.exists_card_fiber_le_of_card_le_mul`.
+-/
 
 /-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at least as many pigeons as the ceiling of the average number of pigeons across all pigeonholes. -/
@@ -222,13 +223,15 @@ theorem exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to (hf : ∀ a ∈ s, f a 
   simp_rw [cast_card] at ht ⊢
   exact exists_lt_sum_fiber_of_maps_to_of_nsmul_lt_sum hf ht
 
-/-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
+/--
+The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at least as many pigeons as the ceiling of the average number of pigeons across all pigeonholes.
 ("The maximum is at least the mean" specialized to integers.)
 
 More formally, given a function between finite sets `s` and `t` and a natural number `n` such that
 `#t * n < #s`, there exists `y ∈ t` such that its preimage in `s` has more than `n`
-elements. -/
+elements.
+-/
 theorem exists_lt_card_fiber_of_mul_lt_card_of_maps_to (hf : ∀ a ∈ s, f a ∈ t)
     (hn : #t * n < #s) : ∃ y ∈ t, n < #{x ∈ s | f x = y} :=
   exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to hf hn
@@ -242,13 +245,15 @@ theorem exists_card_fiber_lt_of_card_lt_nsmul (ht : #s < #t • b) :
     exists_sum_fiber_lt_of_sum_fiber_nonneg_of_sum_lt_nsmul
       (fun _ _ => sum_nonneg fun _ _ => zero_le_one) ht
 
-/-- The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
+/--
+The pigeonhole principle for finitely many pigeons counted by heads: there is a pigeonhole with
 at most as many pigeons as the floor of the average number of pigeons across all pigeonholes.  ("The
 minimum is at most the mean" specialized to integers.)
 
 More formally, given a function `f`, a finite sets `s` in its domain, a finite set `t` in its
 codomain, and a natural number `n` such that `#s < #t * n`, there exists `y ∈ t` such that
-its preimage in `s` has less than `n` elements. -/
+its preimage in `s` has less than `n` elements.
+-/
 theorem exists_card_fiber_lt_of_card_lt_mul (hn : #s < #t * n) : ∃ y ∈ t, #{x ∈ s | f x = y} < n :=
   exists_card_fiber_lt_of_card_lt_nsmul hn
 
@@ -288,6 +293,32 @@ theorem exists_card_fiber_le_of_card_le_mul (ht : t.Nonempty) (hn : #s ≤ #t * 
     ∃ y ∈ t, #{x ∈ s | f x = y} ≤ n :=
   exists_card_fiber_le_of_card_le_nsmul ht hn
 
+/--
+A version of the pigeonhole principle for set-valued functions.
+
+Given a family of sets `f : α → Finset β` and a choice of indices `s : Finset α`.
+Let `k` denote the minimum cardinality of the `f j`s.
+If the cardinality of the union `s.biUnion f` is less than `#s`, then
+there exists an element `x ∈ s.biUnion f` which is covered by more than `k` of the sets
+`f j` (i.e., `k < #{j ∈ s | x ∈ f j}`).
+
+This is a double-counting variant of the pigeonhole principle.
+Unlike the classical pigeonhole principle (see
+`Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to`),
+this formulation handles a _set-valued_ assignment where elements may belong to
+multiple sets simultaneously. -/
+lemma exists_mem_exists_mem_inf'_card_lt [DecidableEq α] [Fintype α] {f : α → Finset β}
+    (h₁ : s.Nonempty) (h₂ : ∀ j ∈ s, 0 < #(f j)) (h₃ : #(s.biUnion f) < #s) :
+    ∃ a ∈ s, ∃ x ∈ f a, (s.inf' h₁ fun j ↦ #(f j)) < #{j | j ∈ s ∧ x ∈ f j} := by
+  set k := s.inf' h₁ (fun j ↦ #(f j)) with hk
+  contrapose! h₃
+  suffices #s • k ≤ #(s.biUnion f) • k by simp_all
+  simp only [← Finset.sum_const]
+  calc ∑ j ∈ s, k
+    _ ≤ ∑ j ∈ s, #(f j) := by gcongr with i hi; exact inf'_le _ hi
+    _ = ∑ x ∈ s.biUnion f, #{j | j ∈ s ∧ x ∈ f j} := by rw [sum_card_eq_sum_biUnion_card]
+    _ ≤ ∑ x ∈ s.biUnion f, k := by gcongr; grind
+
 end Finset
 
 namespace Fintype
@@ -306,7 +337,6 @@ variable [AddCommMonoid M] [LinearOrder M] [IsOrderedCancelAddMonoid M]
 In this section we specialize theorems from the previous section to the special case of functions
 between `Fintype`s and `s = univ`, `t = univ`. In this case the assumption `∀ x ∈ s, f x ∈ t` always
 holds, so we have four theorems instead of eight. -/
-
 
 /-- The pigeonhole principle for finitely many pigeons of different weights, strict inequality
 version: there is a pigeonhole with the total weight of pigeons in it greater than `b` provided that
@@ -353,14 +383,16 @@ theorem exists_lt_card_fiber_of_nsmul_lt_card (hb : card β • b < card α) :
   let ⟨y, _, h⟩ := exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to (fun _ _ => mem_univ _) hb
   ⟨y, h⟩
 
-/-- The strong pigeonhole principle for finitely many pigeons and pigeonholes.
+/--
+The strong pigeonhole principle for finitely many pigeons and pigeonholes.
 There is a pigeonhole with at least as many pigeons as
 the ceiling of the average number of pigeons across all pigeonholes.
 ("The maximum is at least the mean" specialized to integers.)
 
 More formally, given a function `f` between finite types `α` and `β` and a number `n` such that
 `card β * n < card α`, there exists an element `y : β` such that its preimage has more than `n`
-elements. -/
+elements.
+-/
 theorem exists_lt_card_fiber_of_mul_lt_card (hn : card β * n < card α) :
     ∃ y : β, n < #{x | f x = y} :=
   exists_lt_card_fiber_of_nsmul_lt_card _ hn
@@ -373,14 +405,16 @@ theorem exists_card_fiber_lt_of_card_lt_nsmul (hb : ↑(card α) < card β • b
   let ⟨y, _, h⟩ := Finset.exists_card_fiber_lt_of_card_lt_nsmul (f := f) hb
   ⟨y, h⟩
 
-/-- The strong pigeonhole principle for finitely many pigeons and pigeonholes.
+/--
+The strong pigeonhole principle for finitely many pigeons and pigeonholes.
 There is a pigeonhole with at most as many pigeons as
 the floor of the average number of pigeons across all pigeonholes.
 ("The minimum is at most the mean" specialized to integers.)
 
 More formally, given a function `f` between finite types `α` and `β` and a number `n` such that
 `card α < card β * n`, there exists an element `y : β` such that its preimage has less than `n`
-elements. -/
+elements.
+-/
 theorem exists_card_fiber_lt_of_card_lt_mul (hn : card α < card β * n) :
     ∃ y : β, #{x | f x = y} < n :=
   exists_card_fiber_lt_of_card_lt_nsmul _ hn

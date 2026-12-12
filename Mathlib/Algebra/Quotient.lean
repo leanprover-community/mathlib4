@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic quotients
 
@@ -14,6 +17,7 @@ This file defines notation for algebraic quotients, e.g. quotient groups `G ⧸ 
 quotient modules `M ⧸ N` and ideal quotients `R ⧸ I`.
 
 The actual quotient structures are defined in the following files:
+
 * Quotient Group: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`
 * Quotient Module: `Mathlib/LinearAlgebra/Quotient/Defs.lean`
 * Quotient Ring: `Mathlib/RingTheory/Ideal/Quotient/Defs.lean`
@@ -36,10 +40,10 @@ ideal quotient, quotient ring
 
 public section
 
-
 universe u v
 
-/-- `HasQuotient A B` is a notation typeclass that allows us to write `A ⧸ b` for `b : B`.
+/--
+`HasQuotient A B` is a notation typeclass that allows us to write `A ⧸ b` for `b : B`.
 This allows the usual notation for quotients of algebraic structures,
 such as groups, modules and rings.
 
@@ -48,12 +52,6 @@ such as groups, modules and rings.
 class HasQuotient (A : outParam <| Type u) (B : Type v) where
   /-- `HasQuotient.Quotient A b` (denoted as `A ⧸ b`) is the quotient of the type `A` by `b`. -/
   Quotient (A) : B → Type max u v
-
-/-- A deprecated variant of `HasQuotient.Quotient` -/
-@[deprecated HasQuotient.Quotient (since := "2025-12-18")]
-abbrev HasQuotient.quotient' {A : outParam <| Type u} {B : Type v}
-    [HasQuotient A B] (b : B) : Type max u v :=
-  HasQuotient.Quotient A b
 
 /-- Quotient notation based on the `HasQuotient` typeclass -/
 notation:35 G " ⧸ " H:34 => HasQuotient.Quotient G H

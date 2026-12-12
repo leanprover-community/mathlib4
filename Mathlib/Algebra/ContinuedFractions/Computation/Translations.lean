@@ -6,8 +6,12 @@ Authors: Kevin Kappelmann
 module
 
 public import Mathlib.Algebra.ContinuedFractions.Computation.Basic
-public import Mathlib.Algebra.ContinuedFractions.Translations
 public import Mathlib.Algebra.Order.Floor.Ring
+
+import Mathlib.Algebra.ContinuedFractions.Translations
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions
@@ -17,6 +21,7 @@ public import Mathlib.Algebra.Order.Floor.Ring
 This is a collection of simple lemmas between the different structures used for the computation
 of continued fractions defined in `Mathlib/Algebra/ContinuedFractions/Computation/Basic.lean`.
 The file consists of three sections:
+
 1. Recurrences and inversion lemmas for `IntFractPair.stream`: these lemmas give us inversion
    rules and recurrences for the computation of the stream of integer and fractional parts of
    a value.
@@ -30,11 +35,11 @@ The file consists of three sections:
 
 ## Main Theorems
 
-- `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of non-termination.
-- `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of termination.
-- `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
+* `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
   `get?_of_eq_some_of_get?_intFractPair_stream_fr_ne_zero` show how the entries of the sequence
   of the computed continued fraction can be obtained from the stream of integer and fractional
   parts.
@@ -60,7 +65,6 @@ Here we state some lemmas that give us inversion rules and recurrences for the c
 stream of integer and fractional parts of a value.
 -/
 
-
 theorem stream_zero (v : K) : IntFractPair.stream v 0 = some (IntFractPair.of v) :=
   rfl
 
@@ -69,9 +73,7 @@ variable {n : ℕ}
 theorem stream_eq_none_of_fr_eq_zero {ifp_n : IntFractPair K}
     (stream_nth_eq : IntFractPair.stream v n = some ifp_n) (nth_fr_eq_zero : ifp_n.fr = 0) :
     IntFractPair.stream v (n + 1) = none := by
-  obtain ⟨_, fr⟩ := ifp_n
-  change fr = 0 at nth_fr_eq_zero
-  simp [IntFractPair.stream, stream_nth_eq, nth_fr_eq_zero]
+  grind [IntFractPair.stream]
 
 /-- Gives a recurrence to compute the `n + 1`th value of the sequence of integer and fractional
 parts of a value in case of termination.
@@ -100,7 +102,7 @@ theorem stream_succ_of_some {p : IntFractPair K} (h : IntFractPair.stream v n = 
 
 /-- The stream of `IntFractPair`s of an integer stops after the first term.
 -/
-theorem stream_succ_of_int [IsStrictOrderedRing K] (a : ℤ) (n : ℕ) :
+theorem stream_succ_of_int (a : ℤ) (n : ℕ) :
     IntFractPair.stream (a : K) (n + 1) = none := by
   induction n with
   | zero =>
@@ -152,20 +154,18 @@ value `v` is `⌊v⌋` and how this head term is moved along the structures used
 process.
 -/
 
-
 /-- The head term of the sequence with head of `v` is just the integer part of `v`. -/
 @[simp]
 theorem IntFractPair.seq1_fst_eq_of : (IntFractPair.seq1 v).fst = IntFractPair.of v :=
   rfl
 
-theorem of_h_eq_intFractPair_seq1_fst_b : (of v).h = (IntFractPair.seq1 v).fst.b := by
-  cases aux_seq_eq : IntFractPair.seq1 v
-  simp [of, aux_seq_eq]
+theorem of_h_eq_intFractPair_seq1_fst_b : (of v).h = (IntFractPair.seq1 v).fst.b :=
+  rfl
 
 /-- The head term of the gcf of `v` is `⌊v⌋`. -/
 @[simp]
-theorem of_h_eq_floor : (of v).h = ⌊v⌋ := by
-  simp [of_h_eq_intFractPair_seq1_fst_b, IntFractPair.of]
+theorem of_h_eq_floor : (of v).h = ⌊v⌋ :=
+  rfl
 
 end Head
 
@@ -180,7 +180,6 @@ values are moved along the structures and how the termination of one sequence im
 termination of another sequence.
 -/
 
-
 variable {n : ℕ}
 
 theorem IntFractPair.get?_seq1_eq_succ_get?_stream :
@@ -194,7 +193,6 @@ section Termination
 
 Let's first show how the termination of one sequence implies the termination of another sequence.
 -/
-
 
 theorem of_terminatedAt_iff_intFractPair_seq1_terminatedAt :
     (of v).TerminatedAt n ↔ (IntFractPair.seq1 v).snd.TerminatedAt n :=
@@ -215,17 +213,17 @@ section Values
 Now let's show how the values of the sequences correspond to one another.
 -/
 
-
+set_option backward.isDefEq.respectTransparency.types false in
 theorem IntFractPair.exists_succ_get?_stream_of_gcf_of_get?_eq_some {gp_n : Pair K}
     (s_nth_eq : (of v).s.get? n = some gp_n) :
     ∃ ifp : IntFractPair K, IntFractPair.stream v (n + 1) = some ifp ∧ (ifp.b : K) = gp_n.b := by
-  obtain ⟨ifp, stream_succ_nth_eq, gp_n_eq⟩ :
-    ∃ ifp, IntFractPair.stream v (n + 1) = some ifp ∧ Pair.mk 1 (ifp.b : K) = gp_n := by
+  obtain ⟨ifp, stream_succ_nth_eq, rfl⟩ :
+      ∃ ifp, IntFractPair.stream v (n + 1) = some ifp ∧ Pair.mk 1 (ifp.b : K) = gp_n := by
     unfold of IntFractPair.seq1 at s_nth_eq
-    simpa [Stream'.Seq.get?_tail, Stream'.Seq.map_get?] using s_nth_eq
-  cases gp_n_eq
+    simpa using s_nth_eq
   simp_all only [Option.some.injEq, exists_eq_left']
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Shows how the entries of the sequence of the computed continued fraction can be obtained by the
 integer parts of the stream of integer and fractional parts.
 -/
@@ -233,7 +231,7 @@ theorem get?_of_eq_some_of_succ_get?_intFractPair_stream {ifp_succ_n : IntFractP
     (stream_succ_nth_eq : IntFractPair.stream v (n + 1) = some ifp_succ_n) :
     (of v).s.get? n = some ⟨1, ifp_succ_n.b⟩ := by
   unfold of IntFractPair.seq1
-  simp [Stream'.Seq.map_tail, Stream'.Seq.get?_tail, Stream'.Seq.map_get?, stream_succ_nth_eq]
+  simp [stream_succ_nth_eq]
 
 /-- Shows how the entries of the sequence of the computed continued fraction can be obtained by the
 fractional parts of the stream of integer and fractional parts.
@@ -262,7 +260,6 @@ theorem of_s_head (h : fract v ≠ 0) : (of v).s.head = some ⟨1, ⌊(fract v)�
   rfl
 
 variable (K)
-variable [IsStrictOrderedRing K]
 
 /-- If `a` is an integer, then the coefficient sequence of its continued fraction is empty.
 -/
@@ -324,7 +321,8 @@ theorem convs'_succ :
     rw [convs'_of_int, fract_intCast, inv_zero, ← cast_zero, convs'_of_int, cast_zero,
       div_zero, add_zero, floor_intCast]
   · rw [convs', of_h_eq_floor, add_right_inj, convs'Aux_succ_some (of_s_head h)]
-    exact congr_arg (1 / ·) (by rw [convs', of_h_eq_floor, add_right_inj, of_s_tail])
+    congr 1
+    rw [convs', of_h_eq_floor, add_right_inj, of_s_tail]
 
 end Values
 

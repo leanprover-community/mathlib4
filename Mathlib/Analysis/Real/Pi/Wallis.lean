@@ -33,7 +33,6 @@ algebraic manipulation.
 
 @[expose] public section
 
-
 open scoped Real Topology Nat
 
 open Filter Finset intervalIntegral
@@ -41,7 +40,6 @@ open Filter Finset intervalIntegral
 namespace Real
 
 namespace Wallis
-
 
 /-- The product of the first `k` terms in Wallis' formula for `π`. -/
 noncomputable def W (k : ℕ) : ℝ :=
@@ -63,7 +61,7 @@ theorem W_eq_factorial_ratio (n : ℕ) :
   induction n with
   | zero =>
     simp only [W, prod_range_zero, Nat.factorial_zero, mul_zero, pow_zero]
-    norm_num
+    simp
   | succ n IH =>
     unfold W at IH ⊢
     rw [prod_range_succ, IH, _root_.div_mul_div_comm, _root_.div_mul_div_comm]

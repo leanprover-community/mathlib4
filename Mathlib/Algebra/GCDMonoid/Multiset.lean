@@ -6,17 +6,21 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.Algebra.GCDMonoid.Basic
-public import Mathlib.Algebra.Order.Group.Multiset
 public import Mathlib.Data.Multiset.FinsetOps
 public import Mathlib.Data.Multiset.Fold
+
+import Mathlib.Algebra.Order.Group.Multiset
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # GCD and LCM operations on multisets
 
 ## Main definitions
 
-- `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
-- `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
 
 ## Implementation notes
 
@@ -34,7 +38,6 @@ namespace Multiset
 variable {α : Type*} [CommMonoidWithZero α] [NormalizedGCDMonoid α]
 
 /-! ### LCM -/
-
 
 section lcm
 
@@ -56,7 +59,7 @@ theorem lcm_singleton {a : α} : ({a} : Multiset α).lcm = normalize a :=
 
 @[simp]
 theorem lcm_add (s₁ s₂ : Multiset α) : (s₁ + s₂).lcm = GCDMonoid.lcm s₁.lcm s₂.lcm :=
-  Eq.trans (by simp [lcm]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [lcm]) (fold_add ..)
 
 theorem lcm_dvd {s : Multiset α} {a : α} : s.lcm ∣ a ↔ ∀ b ∈ s, b ∣ a :=
   Multiset.induction_on s (by simp)
@@ -111,7 +114,6 @@ end lcm
 
 /-! ### GCD -/
 
-
 section gcd
 
 /-- Greatest common divisor of a multiset -/
@@ -132,7 +134,7 @@ theorem gcd_singleton {a : α} : ({a} : Multiset α).gcd = normalize a :=
 
 @[simp]
 theorem gcd_add (s₁ s₂ : Multiset α) : (s₁ + s₂).gcd = GCDMonoid.gcd s₁.gcd s₂.gcd :=
-  Eq.trans (by simp [gcd]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [gcd]) (fold_add ..)
 
 theorem dvd_gcd {s : Multiset α} {a : α} : a ∣ s.gcd ↔ ∀ b ∈ s, a ∣ b :=
   Multiset.induction_on s (by simp)
@@ -162,12 +164,20 @@ theorem gcd_eq_zero_iff (s : Multiset α) : s.gcd = 0 ↔ ∀ x ∈ s, x = 0 := 
 theorem gcd_ne_zero_iff (s : Multiset α) : s.gcd ≠ 0 ↔ ∃ x ∈ s, x ≠ 0 := by
   simp [gcd_eq_zero_iff]
 
-theorem gcd_map_mul (a : α) (s : Multiset α) : (s.map (a * ·)).gcd = normalize a * s.gcd := by
+theorem gcd_map_mul {α} [CommMonoidWithZero α] [StrongNormalizedGCDMonoid α]
+    (a : α) (s : Multiset α) : (s.map (a * ·)).gcd = normalize a * s.gcd := by
   refine s.induction_on ?_ fun b s ih ↦ ?_
   · simp_rw [map_zero, gcd_zero, mul_zero]
   · simp_rw [map_cons, gcd_cons, ← gcd_mul_left]
     rw [ih]
     apply ((normalize_associated a).mul_right _).gcd_eq_right
+
+theorem associated_gcd_map_mul (a : α) (s : Multiset α) :
+    Associated (s.map (a * ·)).gcd (a * s.gcd) := by
+  refine s.induction_on ?_ fun b s ih ↦ ?_
+  · simp_rw [map_zero, gcd_zero, mul_zero, Associated.of_eq]
+  · simp_rw [map_cons, gcd_cons]
+    exact .trans (.gcd .rfl ih) (gcd_mul_left' ..)
 
 section
 
@@ -200,11 +210,12 @@ theorem gcd_ndinsert (a : α) (s : Multiset α) : (ndinsert a s).gcd = GCDMonoid
 end
 
 theorem extract_gcd' (s t : Multiset α) (hs : ∃ x, x ∈ s ∧ x ≠ (0 : α))
-    (ht : s = t.map (s.gcd * ·)) : t.gcd = 1 :=
-  ((mul_right_eq_self₀ (a := s.gcd)).1 <| by
-      conv_lhs => rw [← normalize_gcd, ← gcd_map_mul, ← ht]).resolve_right <| by
-    contrapose! hs
-    exact s.gcd_eq_zero_iff.1 hs
+    (ht : s = t.map (s.gcd * ·)) : t.gcd = 1 := by
+  rw [← normalize_gcd, normalize_eq_one, ← associated_one_iff_isUnit]
+  refine .of_mul_left (.symm ?_) .rfl (a := s.gcd) ?_
+  · simpa using (Associated.of_eq <| congr(gcd $ht)).trans (associated_gcd_map_mul ..)
+  contrapose! hs
+  exact s.gcd_eq_zero_iff.1 hs
 
 theorem extract_gcd (s : Multiset α) (hs : s ≠ 0) :
     ∃ t : Multiset α, s = t.map (s.gcd * ·) ∧ t.gcd = 1 := by
@@ -215,8 +226,9 @@ theorem extract_gcd (s : Multiset α) (hs : s ≠ 0) :
     ← gcd_dedup, dedup_nsmul (card_pos.2 hs).ne', dedup_singleton, gcd_singleton]
       exact ⟨⟨rfl, h⟩, normalize_one⟩
     · choose f hf using @gcd_dvd _ _ _ s
-      refine ⟨s.pmap @f fun _ ↦ id, ?_, extract_gcd' s _ h ?_⟩ <;>
-      · rw [map_pmap]
+      refine ⟨s.pmap @f fun _ ↦ id, ?_, extract_gcd' s _ h ?_⟩
+      all_goals
+        rw [map_pmap]
         conv_lhs => rw [← s.map_id, ← s.pmap_eq_map _ _ fun _ ↦ id]
         congr with (x hx)
         rw [id, ← hf hx]

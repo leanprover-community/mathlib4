@@ -5,34 +5,36 @@ Authors: Sina Hazratpour
 -/
 module
 
-public import Mathlib.CategoryTheory.Comma.Over.Pullback
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Adjunction.Unique
+public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Chosen pullbacks along a morphism
 
 ## Main declarations
 
-- `ChosenPullbacksAlong` : For a morphism `f : Y ⟶ X` in `C`, the type class
+* `ChosenPullbacksAlong` : For a morphism `f : Y ⟶ X` in `C`, the type class
   `ChosenPullbacksAlong f` provides the data of a pullback functor `Over X ⥤ Over Y`
   as a right adjoint to `Over.map f`.
 
 ## Main results
 
-- We prove that `ChosenPullbacksAlong` has good closure properties: isos have chosen pullbacks,
+* We prove that `ChosenPullbacksAlong` has good closure properties: isos have chosen pullbacks,
   and composition of morphisms with chosen pullbacks have chosen pullbacks.
 
-- We prove that chosen pullbacks yield usual pullbacks: `ChosenPullbacksAlong.isPullback`
+* We prove that chosen pullbacks yield usual pullbacks: `ChosenPullbacksAlong.isPullback`
   proves that for morphisms `f` and `g` with the same codomain, the object
   `ChosenPullbacksAlong.pullbackObj f g` together with morphisms
   `ChosenPullbacksAlong.fst f g` and `ChosenPullbacksAlong.snd f g` form a pullback square
   over `f` and `g`.
 
-- We prove that in cartesian monoidal categories, morphisms to the terminal tensor unit and
+* We prove that in cartesian monoidal categories, morphisms to the terminal tensor unit and
   the product projections have chosen pullbacks.
-
 -/
 
 @[expose] public section
@@ -60,14 +62,14 @@ abbrev ChosenPullbacks := Π {X Y : C} (f : Y ⟶ X), ChosenPullbacksAlong f
 namespace ChosenPullbacksAlong
 
 /-- Relating the existing noncomputable `HasPullbacksAlong` typeclass to `ChosenPullbacksAlong`. -/
-@[simps, implicit_reducible]
+@[simps, instance_reducible]
 noncomputable def ofHasPullbacksAlong {Y X : C} (f : Y ⟶ X) [HasPullbacksAlong f] :
     ChosenPullbacksAlong f where
   pullback := Over.pullback f
   mapPullbackAdj := Over.mapPullbackAdj f
 
 /-- The identity morphism has a functorial choice of pullbacks. -/
-@[implicit_reducible]
+@[instance_reducible]
 def id (X : C) : ChosenPullbacksAlong (𝟙 X) where
   pullback := 𝟭 _
   mapPullbackAdj := (Adjunction.id).ofNatIsoLeft (Over.mapId _).symm
@@ -98,7 +100,7 @@ theorem pullbackId_hom_counit (X : C) [ChosenPullbacksAlong (𝟙 X)] :
   rw [pullbackId, Adjunction.rightAdjointUniq_hom_counit]
 
 /-- Every isomorphism has a functorial choice of pullbacks. -/
-@[simps, implicit_reducible]
+@[simps, instance_reducible]
 def iso {Y X : C} (f : Y ≅ X) : ChosenPullbacksAlong f.hom where
   pullback.obj Z := Over.mk (Z.hom ≫ f.inv)
   pullback.map {Y Z} g := Over.homMk (g.left)
@@ -106,11 +108,11 @@ def iso {Y X : C} (f : Y ≅ X) : ChosenPullbacksAlong f.hom where
   mapPullbackAdj.counit.app U := Over.homMk (𝟙 _)
 
 /-- The inverse of an isomorphism has a functorial choice of pullbacks. -/
-@[simps!, implicit_reducible]
+@[simps!, instance_reducible]
 def isoInv {Y X : C} (f : Y ≅ X) : ChosenPullbacksAlong f.inv := iso f.symm
 
 /-- The composition of morphisms with chosen pullbacks has a chosen pullback. -/
-@[implicit_reducible]
+@[instance_reducible]
 def comp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
     [ChosenPullbacksAlong f] [ChosenPullbacksAlong g] : ChosenPullbacksAlong (f ≫ g) where
   pullback := pullback g ⋙ pullback f
@@ -151,7 +153,7 @@ def cartesianMonoidalCategoryToUnit [CartesianMonoidalCategory C] {X : C} (f : X
 
 /-- In cartesian monoidal categories, the first product projections `fst` have a functorial choice
 of pullbacks. -/
-@[simps, implicit_reducible]
+@[simps, instance_reducible]
 def cartesianMonoidalCategoryFst [CartesianMonoidalCategory C] (X Y : C) :
     ChosenPullbacksAlong (fst X Y : X ⊗ Y ⟶ X) where
   pullback.obj Z := Over.mk (Z.hom ▷ Y)
@@ -161,7 +163,7 @@ def cartesianMonoidalCategoryFst [CartesianMonoidalCategory C] (X Y : C) :
 
 /-- In cartesian monoidal categories, the second product projections `snd` have a functorial choice
 of pullbacks. -/
-@[simps, implicit_reducible]
+@[simps, instance_reducible]
 def cartesianMonoidalCategorySnd [CartesianMonoidalCategory C] (X Y : C) :
     ChosenPullbacksAlong (snd X Y : X ⊗ Y ⟶ Y) where
   pullback.obj Z := Over.mk (X ◁ Z.hom)
@@ -208,12 +210,12 @@ theorem hom_ext {W : C} {φ₁ φ₂ : W ⟶ pullbackObj f g} (h₁ : φ₁ ≫ 
   let adj := mapPullbackAdj g
   let U : Over Z := Over.mk (φ₁ ≫ snd f g)
   let φ₁' : U ⟶ (pullback g).obj (Over.mk f) := Over.homMk φ₁
-  let φ₂' : U ⟶ (pullback g).obj (Over.mk f) := Over.homMk φ₂ (by simpa using h₂.symm)
+  let φ₂' : U ⟶ (pullback g).obj (Over.mk f) := Over.homMk φ₂ (by simpa using! h₂.symm)
   have : φ₁' = φ₂' := by
     apply (adj.homEquiv U _).symm.injective
     apply (Over.forget X).map_injective
-    simpa using h₁
-  exact congr_arg CommaMorphism.left this
+    simpa using! h₁
+  congrm $(this).left
 
 section Lift
 
@@ -232,9 +234,8 @@ theorem lift_fst : lift a b h ≫ fst f g = a := by
   let a' : (Over.map g).obj (Over.mk b) ⟶ Over.mk f := Over.homMk a h
   have : (Over.map g).map (adj.homEquiv (.mk b) (.mk f) (Over.homMk a)) ≫ fst' f g = a' := by
     simp only [← Adjunction.homEquiv_counit, Equiv.symm_apply_apply, adj, a']
-  exact congr_arg CommaMorphism.left this
+  congrm $(this).left
 
-set_option backward.isDefEq.respectTransparency false in
 set_option backward.privateInPublic true in
 @[reassoc (attr := simp)]
 theorem lift_snd : lift a b h ≫ snd f g = b := by
@@ -256,6 +257,7 @@ Y' ⟶ Y
   ↗   ↗
 Z' ⟶ Z
 ```
+
 if the morphisms `g'` and `g` both have chosen pullbacks, then we get an induced morphism
 `pullbackMap f g f' g' comm₁ comm₂` from the chosen pullback of
 `f' : Y' ⟶ X'` along `g'` to the chosen pullback of `f : Y ⟶ X` along `g`.
@@ -326,7 +328,7 @@ theorem isPullback : IsPullback (fst f g) (snd f g) f g where
 
 attribute [local simp] condition in
 /-- If `g` has a chosen pullback, then `Over.ChosenPullbacksAlong.fst f g` has a chosen pullback. -/
-@[implicit_reducible]
+@[instance_reducible]
 def chosenPullbacksAlongFst : ChosenPullbacksAlong (fst f g) where
   pullback.obj W := Over.mk (pullbackMap _ _ _ _ W.hom (𝟙 _) (𝟙 _))
   pullback.map {W' W} k := Over.homMk (lift (fst _ g ≫ k.left) (snd _ g)) _
@@ -346,7 +348,7 @@ noncomputable def pullbackIsoOverPullback : ChosenPullbacksAlong.pullback g ≅ 
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_hom_app_comp_fst (T : Over X) :
     ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.fst _ _ = fst _ _ := by
-  simpa using (Over.forget _).congr_map
+  simpa using! (Over.forget _).congr_map
     ((ChosenPullbacksAlong.mapPullbackAdj g).rightAdjointUniq_hom_app_counit
       (Over.mapPullbackAdj g) T)
 
@@ -355,7 +357,6 @@ theorem pullbackIsoOverPullback_hom_app_comp_snd (T : Over X) :
     ((pullbackIsoOverPullback g).hom.app T).left ≫ pullback.snd _ _ = snd _ _ :=
   Over.w ((pullbackIsoOverPullback g).hom.app T)
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem pullbackIsoOverPullback_inv_app_comp_fst (T : Over X) :
     ((pullbackIsoOverPullback g).inv.app T).left ≫ fst _ _ = pullback.fst _ _ := by

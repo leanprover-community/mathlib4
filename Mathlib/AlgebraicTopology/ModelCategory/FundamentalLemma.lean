@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.BifibrantObjectHomotopy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The fundamental lemma of homotopical algebra
 
@@ -18,13 +21,13 @@ to the quotient of `X ⟶ Y` by the homotopy relation (in this case,
 the left and right homotopy relations coincide).
 
 ## References
-* [Daniel G. Quillen, Homotopical algebra, I.1][Quillen1967]
 
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, I.1]
 -/
 
 @[expose] public section
 
-open CategoryTheory Limits
+open CategoryTheory
 
 namespace HomotopicalAlgebra
 

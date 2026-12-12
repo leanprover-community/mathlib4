@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The exponential map from selfadjoint to unitary
 In this file, we establish various properties related to the map
 `fun a ↦ NormedSpace.exp ℂ A (I • a)` between the subtypes `selfAdjoint A` and `unitary A`.
@@ -55,7 +58,7 @@ lemma selfAdjoint.continuous_expUnitary : Continuous (expUnitary : selfAdjoint A
 theorem Commute.expUnitary_add {a b : selfAdjoint A} (h : Commute (a : A) (b : A)) :
     expUnitary (a + b) = expUnitary a * expUnitary b := by
   let +nondep : NormedAlgebra ℚ A := .restrictScalars ℚ ℂ A
-  simpa only [Subtype.ext_iff, expUnitary_coe, AddSubgroup.coe_add, smul_add] using
+  simpa only [Subtype.ext_iff, expUnitary_coe, AddSubgroup.coe_add, smul_add] using!
     exp_add_of_commute ((h.smul_left I).smul_right I)
 
 theorem Commute.expUnitary {a b : selfAdjoint A} (h : Commute (a : A) (b : A)) :

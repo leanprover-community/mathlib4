@@ -5,10 +5,13 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived
-public import Mathlib.CategoryTheory.GuitartExact.KanExtension
-public import Mathlib.CategoryTheory.Limits.Final
+public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
+
+import Mathlib.CategoryTheory.GuitartExact.KanExtension
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Existence of pointwise right derived functors via derivability structures
@@ -21,15 +24,15 @@ Then, the lemma `hasPointwiseRightDerivedFunctor_iff_of_isRightDerivabilityStruc
 says that `F` has a pointwise right derived functor with respect to `W₂`
 if and only if `Φ.functor ⋙ F` has a pointwise right derived functor
 with respect to `W₁`. This is essentially the Proposition 5.5 from the article
-*Structures de dérivabilité* by Bruno Kahn and Georges Maltsiniotis (there,
+_Structures de dérivabilité_ by Bruno Kahn and Georges Maltsiniotis (there,
 it was stated in terms of absolute derived functors).
 
 In particular, if `Φ.functor ⋙ F` inverts `W₁`, it follows that the
 right derived functor of `F` with respect to `W₂` exists.
 
 ## References
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
 
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section
@@ -38,7 +41,7 @@ universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory
 
-open Limits Category Functor
+open CategoryTheory.Functor
 
 variable {C₁ : Type u₁} {C₂ : Type u₂} {H : Type u₃}
   [Category.{v₁} C₁] [Category.{v₂} C₂] [Category.{v₃} H]
@@ -119,15 +122,11 @@ instance : IsIso (Φ.rightDerivedFunctorComparison L₁ L₂ F F₁ α₁ F₂ �
   exact ((F₂.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor α₂ W₂).compTwoSquare
     ((Φ.catCommSq L₁ L₂).iso).hom).isLeftKanExtension
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isIso_iff_of_isRightDerivabilityStructure (X : C₁) :
     IsIso (α₁.app X) ↔ IsIso (α₂.app (Φ.functor.obj X)) := by
   rw [← isIso_comp_right_iff (α₁.app X)
     ((Φ.rightDerivedFunctorComparison L₁ L₂ F F₁ α₁ F₂ α₂).app (L₁.obj X)),
     rightDerivedFunctorComparison_fac_app, isIso_comp_right_iff]
-
-@[deprecated (since := "2025-11-16")] alias isIso_α_iff_of_isRightDerivabilityStructure :=
-  isIso_iff_of_isRightDerivabilityStructure
 
 end
 

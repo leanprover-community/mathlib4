@@ -5,7 +5,6 @@ Authors: Chris Birkbeck
 -/
 module
 
-public import Mathlib.Data.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 /-!
@@ -17,13 +16,11 @@ facts about these functions.
 
 These results are useful for proving that the uniform limit of a sequence of holomorphic functions
 is holomorphic.
-
 -/
 
 @[expose] public section
 
-
-open Set MeasureTheory Metric Filter Function
+open Set MeasureTheory Metric Function
 
 open scoped Interval Real
 
@@ -33,11 +30,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (R : ℝ) (z w :
 
 namespace Complex
 
-/-- Given a function `f : ℂ → E`, `circleTransform R z w f` is the function mapping `θ` to
+/--
+Given a function `f : ℂ → E`, `circleTransform R z w f` is the function mapping `θ` to
 `(2 * ↑π * I)⁻¹ • deriv (circleMap z R) θ • ((circleMap z R θ) - w)⁻¹ • f (circleMap z R θ)`.
 
 If `f` is differentiable and `w` is in the interior of the ball, then the integral from `0` to
-`2 * π` of this gives the value `f(w)`. -/
+`2 * π` of this gives the value `f(w)`.
+-/
 def circleTransform (f : ℂ → E) (θ : ℝ) : E :=
   (2 * ↑π * I)⁻¹ • deriv (circleMap z R) θ • (circleMap z R θ - w)⁻¹ • f (circleMap z R θ)
 
@@ -47,12 +46,7 @@ def circleTransformDeriv (f : ℂ → E) (θ : ℝ) : E :=
 
 theorem circleTransformDeriv_periodic (f : ℂ → E) :
     Periodic (circleTransformDeriv R z w f) (2 * π) := by
-  have := periodic_circleMap
-  simp_rw [Periodic] at *
-  intro x
-  simp_rw [circleTransformDeriv, this]
-  congr 2
-  simp [this]
+  simp [circleTransformDeriv, periodic_circleMap z R _, periodic_circleMap 0 R _]
 
 theorem circleTransformDeriv_eq (f : ℂ → E) : circleTransformDeriv R z w f =
     fun θ => (circleMap z R θ - w)⁻¹ • circleTransform R z w f θ := by
@@ -102,7 +96,7 @@ theorem continuousOn_prod_circle_transform_function {R r : ℝ} (hr : r < R) {z 
 theorem continuousOn_norm_circleTransformBoundingFunction {R r : ℝ} (hr : r < R) (z : ℂ) :
     ContinuousOn ((‖·‖) ∘ circleTransformBoundingFunction R z) (closedBall z r ×ˢ univ) := by
   have : ContinuousOn (circleTransformBoundingFunction R z) (closedBall z r ×ˢ univ) := by
-    apply_rules [ContinuousOn.smul, continuousOn_const]
+    apply_rules [ContinuousOn.fun_smul, continuousOn_const]
     · simp only [deriv_circleMap]
       apply_rules [ContinuousOn.mul, (continuous_circleMap 0 R).comp_continuousOn continuousOn_snd,
         continuousOn_const]

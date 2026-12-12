@@ -5,15 +5,16 @@ Authors: David Loeffler
 -/
 module
 
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-public import Mathlib.Topology.Instances.AddCircle.Real
 
 /-!
 # Additive characters valued in the unit circle
 
 This file defines additive characters, valued in the unit circle, from either
+
 * the ring `ZMod N` for any non-zero natural `N`,
 * the additive circle `ℝ / T ⬝ ℤ`, for any real `T`.
 
@@ -82,6 +83,7 @@ lemma injective_toCircle : Injective (toCircle : ZMod N → Circle) :=
 /-- The additive character from `ZMod N` to `ℂ`, sending `j mod N` to `exp (2 * π * I * j / N)`. -/
 noncomputable def stdAddChar : AddChar (ZMod N) ℂ := Circle.coeHom.compAddChar toCircle
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma stdAddChar_coe (j : ℤ) :
     stdAddChar (j : ZMod N) = exp (2 * π * I * j / N) := by simp [stdAddChar, toCircle_intCast]
 

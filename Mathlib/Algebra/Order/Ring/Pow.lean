@@ -5,9 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Nat.Cast.Commute
 public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Tactic.Abel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Bernoulli's inequality
 
@@ -61,35 +63,34 @@ lemma one_add_mul_le_pow_of_sq_nonneg (Hsq : 0 ≤ a ^ 2) (Hsq' : 0 ≤ (1 + a) 
   simpa using (Commute.one_left a).pow_add_mul_le_add_pow_of_sq_nonneg zero_le_one Hsq Hsq'
     (by simpa using H) n
 
-/-- **Bernoulli's inequality**. This version works for semirings but requires
-additional hypotheses `0 ≤ a * a` and `0 ≤ (1 + a) * (1 + a)`. -/
-@[deprecated one_add_mul_le_pow_of_sq_nonneg (since := "2025-11-11")]
-lemma one_add_mul_le_pow' (Hsq : 0 ≤ a * a) (Hsq' : 0 ≤ (1 + a) * (1 + a)) (H : 0 ≤ 2 + a) (n : ℕ) :
-    1 + n * a ≤ (1 + a) ^ n :=
-  one_add_mul_le_pow_of_sq_nonneg (by rwa [sq]) (by rwa [sq]) H n
-
 end OrderedSemiring
 
-/-- Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
+/--
+Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
 
 This version works for partially ordered commutative semirings,
-but explicitly assumes that `b ^ 2` and `(a + b) ^ 2` are nonnegative. -/
+but explicitly assumes that `b ^ 2` and `(a + b) ^ 2` are nonnegative.
+-/
 lemma pow_add_mul_le_add_pow_of_sq_nonneg [CommSemiring R] [PartialOrder R] [IsOrderedRing R]
     {a b : R} (ha : 0 ≤ a) (Hsq : 0 ≤ b ^ 2) (Hsq' : 0 ≤ (a + b) ^ 2) (H : 0 ≤ 2 * a + b)
     (n : ℕ) : a ^ n + n * a ^ (n - 1) * b ≤ (a + b) ^ n :=
   (Commute.all a b).pow_add_mul_le_add_pow_of_sq_nonneg ha Hsq Hsq' H n
 
-/-- Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
+/--
+Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
 
-This is a version for a linear ordered semiring. -/
+This is a version for a linear ordered semiring.
+-/
 lemma Commute.pow_add_mul_le_add_pow [Semiring R] [LinearOrder R] [IsOrderedRing R]
     [ExistsAddOfLE R] {a b : R} (Hcomm : Commute a b) (ha : 0 ≤ a) (H : 0 ≤ 2 * a + b)
     (n : ℕ) : a ^ n + n * a ^ (n - 1) * b ≤ (a + b) ^ n :=
   Hcomm.pow_add_mul_le_add_pow_of_sq_nonneg ha (sq_nonneg _) (sq_nonneg _) H n
 
-/-- Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
+/--
+Bernoulli's inequality for `b / a`, written after multiplication by the denominators.
 
-This is a version for a linear ordered semiring. -/
+This is a version for a linear ordered semiring.
+-/
 lemma pow_add_mul_le_add_pow [CommSemiring R] [LinearOrder R] [IsOrderedRing R] [ExistsAddOfLE R]
     {a b : R} (ha : 0 ≤ a) (H : 0 ≤ 2 * a + b) (n : ℕ) :
     a ^ n + n * a ^ (n - 1) * b ≤ (a + b) ^ n :=

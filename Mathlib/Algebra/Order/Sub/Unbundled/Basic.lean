@@ -5,8 +5,8 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Order.Sub.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Algebra.Order.Sub.Defs
 
 /-!
 # Lemmas about subtraction in an unbundled canonically ordered monoids
@@ -63,7 +63,6 @@ theorem tsub_tsub_tsub_cancel_right (h : c ≤ b) : a - c - (b - c) = a - b := b
   rw [tsub_tsub, add_tsub_cancel_of_le h]
 
 /-! #### Lemmas that assume that an element is `AddLECancellable`. -/
-
 
 namespace AddLECancellable
 
@@ -131,7 +130,7 @@ protected theorem lt_tsub_iff_left_of_le (hc : AddLECancellable c) (h : c ≤ b)
 
 protected theorem tsub_inj_right (hab : AddLECancellable (a - b)) (h₁ : b ≤ a) (h₂ : c ≤ a)
     (h₃ : a - b = a - c) : b = c := by
-  rw [← hab.inj]
+  rw [← hab.inj_right]
   rw [tsub_add_cancel_of_le h₁, h₃, tsub_add_cancel_of_le h₂]
 
 protected theorem lt_of_tsub_lt_tsub_left_of_le [AddLeftReflectLT α]
@@ -175,7 +174,6 @@ end AddLECancellable
 section Contra
 
 /-! ### Lemmas where addition is order-reflecting. -/
-
 
 variable [AddLeftReflectLE α]
 

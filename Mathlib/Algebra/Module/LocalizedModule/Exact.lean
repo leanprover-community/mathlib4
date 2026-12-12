@@ -5,17 +5,19 @@ Authors: Andrew Yang, Jujian Zhang
 -/
 module
 
-public import Mathlib.Algebra.Exact
+public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Localization of modules is an exact functor
 
 ## Main definitions
 
-- `LocalizedModule.map_exact`: Localization of modules is an exact functor.
-- `IsLocalizedModule.map_exact`: A variant expressed in terms of `IsLocalizedModule`.
-
+* `LocalizedModule.map_exact`: Localization of modules is an exact functor.
+* `IsLocalizedModule.map_exact`: A variant expressed in terms of `IsLocalizedModule`.
 -/
 
 public section

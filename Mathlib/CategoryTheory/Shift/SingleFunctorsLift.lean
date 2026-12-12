@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Shift.SingleFunctors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lift of a "single functor" to a full subcategory
 
@@ -17,14 +20,13 @@ a fully faithful functor `G : D ⥤ A` which commutes with shifts.
 Given `F : SingleFunctors C E A`, and a family of functors
 `Φ a : C ⥤ D` with isomorphisms `Φ a ⋙ G ≅ F.functor a` for all `a : A`,
 we lift `F` in `SingleFunctor C D A`.
-
 -/
 
 @[expose] public section
 
 namespace CategoryTheory
 
-open Category Functor
+open CategoryTheory.Functor
 
 variable {C D E : Type*} [Category C] [Category D] [Category E]
   {A : Type*} [AddMonoid A] [HasShift D A] [HasShift E A]
@@ -54,7 +56,6 @@ private lemma map_shiftIso_hom_app (n a a' : A) (h : n + a = a') (X : C) :
 
 end lift
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Let `C`, `D` and `E` be categories. Let `A` be an additive monoid.
 Assume that `D` and `E` have shifts by `A` and that we have
 a fully faithful functor `G : D ⥤ A` which commutes with shifts.
@@ -78,6 +79,7 @@ noncomputable def lift : SingleFunctors C D A where
     rw [F.shiftIso_add n m a a' a'' ha' ha'']
     simp [commShiftIso_add, ← Functor.map_comp_assoc, -Functor.map_comp]
 
+set_option backward.defeqAttrib.useBackward true in
 @[reassoc]
 lemma map_lift_shiftIso_hom_app (n a a' : A) (h : n + a = a') (X : C) :
     dsimp% G.map (((lift F G Φ hΦ).shiftIso n a a' h).hom.app X) =
@@ -85,7 +87,7 @@ lemma map_lift_shiftIso_hom_app (n a a' : A) (h : n + a = a') (X : C) :
         (F.shiftIso n a a' h).hom.app X ≫ (hΦ a).inv.app X :=
   lift.map_shiftIso_hom_app ..
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
 /-- After postcomposition with the fully faithful functor `G`,
 `lift F G Φ hΦ` becomes isomorphic to `F`. -/
 @[simps!]
@@ -96,6 +98,7 @@ noncomputable def liftPostcompIso : (lift F G Φ hΦ).postcomp G ≅ F :=
     dsimp at this
     simp [map_lift_shiftIso_hom_app, this])
 
+set_option backward.defeqAttrib.useBackward true in
 instance [Preadditive C] [Preadditive D] [Preadditive E] [G.Additive] (a : A)
     [(F.functor a).Additive] : ((lift F G Φ hΦ).functor a).Additive := by
   have : ((lift F G Φ hΦ).functor a ⋙ G).Additive := by

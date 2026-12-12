@@ -13,6 +13,8 @@ public import Mathlib.Init
 Swap the names of two hypotheses.
 -/
 
+deprecated_module "`swap_var` is deprecated: consider using `wlog` instead" (since := "2026-12-03")
+
 public meta section
 
 open Lean Meta Elab.Tactic
@@ -41,7 +43,7 @@ elab "swap_var " swapRules:(colGt swapRule),+ : tactic => do
   let lctx ← swapRules.getElems.foldlM (init := mdecl.lctx) fun lctx swapRule ↦ do
     withLCtx lctx localInstances do
       let `(swapRule| $n₁:ident $[↔]? $n₂:ident) := swapRule
-        | unreachable!
+        | Elab.throwUnsupportedSyntax
       let n₁ := n₁.getId
       let n₂ := n₂.getId
       let fvarId₁ := (← getLocalDeclFromUserName n₁).fvarId

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Simplices
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplices that are uniquely codimensional one faces
 
@@ -19,15 +22,17 @@ file `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/Pairing.lean` fo
 study of strong (inner) anodyne extensions.
 
 ## References
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
 
+* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory Simplicial
+open CategoryTheory
+
+open scoped Simplicial
 
 namespace SSet.S
 
@@ -126,6 +131,16 @@ lemma iff_of_iso {Y : SSet.{u}} (e : X ≅ Y) (x y : X.S) :
     (S.mk (e.hom.app _ x.simplex)).IsUniquelyCodimOneFace (S.mk (e.hom.app _ y.simplex)) ↔
       x.IsUniquelyCodimOneFace y :=
   ⟨fun hxy' ↦ by simpa using hxy'.of_iso e.symm, fun hxy ↦ hxy.of_iso e⟩
+
+lemma index_of_iso {Y : SSet.{u}} (e : X ≅ Y) {d : ℕ} (hd : x.dim = d) :
+    (hxy.of_iso e).index hd = hxy.index hd := by
+  obtain ⟨dx, x, rfl⟩ := x.mk_surjective
+  obtain ⟨dy, y, rfl⟩ := y.mk_surjective
+  obtain rfl : dy = dx + 1 := hxy.dim_eq
+  obtain rfl : dx = d := hd
+  symm
+  simp [← (hxy.of_iso e).δ_eq_iff rfl,
+    ← SSet.δ_naturality_apply, dsimp% hxy.δ_index rfl]
 
 end IsUniquelyCodimOneFace
 

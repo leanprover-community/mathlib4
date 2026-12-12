@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pretransitive
 public import Mathlib.Algebra.Group.Hom.Defs
-public import Mathlib.Tactic.ToDual
 
 /-!
 # Homomorphisms and group actions
@@ -24,7 +23,8 @@ variable {M N α : Type*}
 section
 variable [Monoid M] [MulAction M α]
 
-/-- Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.
+/--
+Push forward the action of `R` on `M` along a compatible surjective map `f : R →* S`.
 
 See also `Function.Surjective.distribMulActionLeft` and `Function.Surjective.moduleLeft`.
 -/

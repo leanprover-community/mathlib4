@@ -5,13 +5,21 @@ Authors: Aaron Liu, Wojciech Nawrocki
 -/
 module
 
-public meta import Lean.Elab.Tactic.Simp
+public meta import Lean.Elab.ConfigEval
+public meta import Lean.Elab.ConfigEval.Basic
 public meta import Lean.Elab.Tactic.Conv.Basic
 public meta import Lean.Elab.Tactic.Rewrite
-public import Mathlib.Init
-public import Lean.Elab.Tactic.Config
+public meta import Lean.Elab.Tactic.Simp
 
-/-! ## Dependent rewrite tactic -/
+meta import Lean.Elab.ConfigEval.DeriveEvalExpr
+meta import Lean.Elab.ConfigEval.DeriveEvalTerm
+meta import Lean.Elab.ConfigEval.MetaInstances
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Dependent rewrite tactic -/
 
 public meta section
 
@@ -23,9 +31,12 @@ theorem dcongrArg.{u, v} {α : Sort u} {a a' : α} {β : (a' : α) → a = a' �
     f a rfl = Eq.rec (motive := fun x h' ↦ β x (h.trans h')) (f a' h) h.symm := by
   cases h; rfl
 
-theorem nddcongrArg.{u, v} {α : Sort u} {a a' : α} {β : Sort v}
-    (h : a = a') (f : (a' : α) → (h : a = a') → β) :
-    f a rfl = f a' h := by
+theorem hdcongrArg.{u, v} {α : Sort u} {a a' : α} {β : (a' : α) → a = a' → Sort v}
+    (h : a = a') (f : (a' : α) → (h : a = a') → β a' h) :
+    f a rfl ≍ f a' h := by
+  cases h; rfl
+
+theorem eq_of_heq.{u} {α : Sort u} {a a' : α} (h : a ≍ a') : a = a' := by
   cases h; rfl
 
 theorem heqL.{u} {α β : Sort u} {a : α} {b : β} (h : HEq a b) :
@@ -51,7 +62,7 @@ initialize
 inductive CastMode where
   /-- Only insert casts on proofs.
 
-  In this mode, it is *not* permitted to cast subterms of proofs that are not themselves proofs. -/
+  In this mode, it is _not_ permitted to cast subterms of proofs that are not themselves proofs. -/
   -- TODO: should we relax this restriction and switch `castMode` when visiting a proof?
   | proofs
   /- TODO: `proofs` plus "good" user-defined casts such as `Fin.cast`.
@@ -105,7 +116,7 @@ structure Context where
   x : Expr
   /-- A proof of `p = x`. Must be an fvar. -/
   h : Expr
-  /-- The list of *value-less* binders (`cdecl`s and nondependent `ldecl`s)
+  /-- The list of _value-less_ binders (`cdecl`s and nondependent `ldecl`s)
   that we have introduced.
   Together with each binder, we store its type abstracted over `x` and `h`,
   and with all occurrences of previous entries in `Δ`
@@ -116,7 +127,7 @@ structure Context where
   and `(b, fun (x' : α) (h' : x = x') => U[x'/x, h'/h, (Eq.rec (motive := Ma) a h)/a])`
   See the docstring on `visitAndCast`. -/
   Δ : Array (FVarId × Expr)
-  /-- The set of all *dependent* `ldecl`s that we have introduced. -/
+  /-- The set of all _dependent_ `ldecl`s that we have introduced. -/
   δ : Std.HashSet FVarId
   -- TODO: use `@[computed_field]`s below when `structure` supports that
   /-- Cached `p.toHeadIndex`. -/
@@ -144,8 +155,10 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 (so the initial value is `1`).
 
 The cache stores results of `visit` together with
-- the `Nat` state before the cached call; and
-- the difference in the state resulting from the call.
+
+* the `Nat` state before the cached call; and
+* the difference in the state resulting from the call.
+
 We store these because even if the cache hits,
 we must update the state as if the call had been made.
 Storing the difference suffices because the state increases monotonically.
@@ -243,8 +256,8 @@ def castFwd (e te p x h : Expr) (Δ : Array (FVarId × Expr)) (δ : Std.HashSet 
 mutual
 
 /-- Given `e`, return `e'` where `e'` has had
-- the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
-- subterms cast as appropriate in order to make `e'` type-correct.
+* the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
+* subterms cast as appropriate in order to make `e'` type-correct.
 
 If `et?` is not `none`, the output is guaranteed to have type (defeq to) `et?`.
 
@@ -261,7 +274,8 @@ To achieve this, we maintain the invariant
 that all entries in the local context that we have introduced
 can be translated back to their original (pre-`visit`) types
 using the motive computed by `castBack?.motive`.
-(But we have not attempted to prove this.) -/
+(But we have not attempted to prove this.)
+-/
 partial def visitAndCast (e : Expr) (et? : Option Expr) : M Expr := do
   let e' ← visit e et?
   let some et := et? | return e'
@@ -466,20 +480,21 @@ def _root_.Lean.MVarId.depRewrite (mvarId : MVarId) (e : Expr) (heq : Expr)
           -- `eqPrf : eAbst lhs rfl = eNew`
           -- `eAbst lhs rfl ≡ e`
           let (eNew, eqPrf) ← do
-            if isDep then
-              lambdaBoundedTelescope eAbst 2 fun xs eBody => do
-                let #[x, h] := xs | throwError
-                  "internal error: expected 2 arguments in{indentExpr eAbst}"
-                let eBodyTp ← inferType eBody
-                checkCastAllowed eBody eBodyTp config.castMode
-                let some eBody ← castBack? eBody eBodyTp x h ∅ ∅ | throwError
+            lambdaBoundedTelescope eAbst 2 fun xs eBody => do
+              let #[x, h] := xs | throwError
+                "internal error: expected 2 arguments in{indentExpr eAbst}"
+              let eBodyTyp ← inferType eBody
+              let motive ← mkLambdaFVars xs eBodyTyp
+              if isDep then
+                checkCastAllowed eBody eBodyTyp config.castMode
+                let some eBody ← castBack? eBody eBodyTyp x h ∅ ∅ | throwError
                   "internal error: body{indentExpr eBody}\nshould mention '{x}' or '{h}'"
-                let motive ← mkLambdaFVars xs eBodyTp
                 pure (
                   eBody.replaceFVars #[x, h] #[rhs, heq],
                   mkApp6 (.const ``dcongrArg [u1, u2]) α lhs rhs motive heq eAbst)
-            else
-              pure (eNew, mkApp6 (.const ``nddcongrArg [u1, u2]) α lhs rhs eType heq eAbst)
+              else
+                let heqPrf := mkApp6 (.const ``hdcongrArg [u1, u2]) α lhs rhs motive heq eAbst
+                pure (eNew, mkApp4 (.const ``eq_of_heq [u2]) eType e eNew heqPrf)
           postprocessAppMVars `depRewrite mvarId newMVars binderInfos
             (synthAssignedInstances := !tactic.skipAssignedInstances.get (← getOptions))
           let newMVarIds ← newMVars.map Expr.mvarId! |>.filterM fun mvarId =>
@@ -516,7 +531,7 @@ def cleanupCasts (e : Expr) : MetaM Expr :=
       | .ok (.visit e') => pure m!"{e} => visit {e'}"
       | .ok (.continue e'?) => pure m!"{e} => continue {e'?.getD e}"
       | .ok (.done e') => pure m!"{e} => done {e'}"
-      | .error _ => pure m!"{e} => ??") <| do
+      | .error _ => pure m!"{e} => ??") do
     let .mdata mdata e := e | return .continue
     if mdata != castMData then return .continue
     trace[Tactic.depRewrite.cleanupCasts] "found potential cast{indentExpr e}"

@@ -5,8 +5,10 @@ Authors: Christopher Hoskin
 -/
 module
 
-public import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Order.ScottTopology
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lawson topology
@@ -15,20 +17,20 @@ This file introduces the Lawson topology on a preorder.
 
 ## Main definitions
 
-- `Topology.lawson` - the Lawson topology is defined as the meet of the lower topology and the
+* `Topology.lawson` - the Lawson topology is defined as the meet of the lower topology and the
   Scott topology.
-- `Topology.IsLawson.lawsonBasis` - The complements of the upper closures of finite sets
+* `Topology.IsLawson.lawsonBasis` - The complements of the upper closures of finite sets
   intersected with Scott open sets.
 
 ## Main statements
 
-- `Topology.IsLawson.isTopologicalBasis` - `Topology.IsLawson.lawsonBasis` is a basis for
+* `Topology.IsLawson.isTopologicalBasis` - `Topology.IsLawson.lawsonBasis` is a basis for
   `Topology.IsLawson`
-- `Topology.lawsonOpen_iff_scottOpen_of_isUpperSet'` - An upper set is Lawson open if and only if it
+* `Topology.lawsonOpen_iff_scottOpen_of_isUpperSet'` - An upper set is Lawson open if and only if it
   is Scott open
-- `Topology.lawsonClosed_iff_dirSupClosed_of_isLowerSet` - A lower set is Lawson closed if and only
+* `Topology.lawsonClosed_iff_dirSupClosed_of_isLowerSet` - A lower set is Lawson closed if and only
   if it is closed under sups of directed sets
-- `Topology.IsLawson.t0Space` - The Lawson topology is T₀
+* `Topology.IsLawson.t0Space` - The Lawson topology is T₀
 
 ## Implementation notes
 
@@ -41,7 +43,7 @@ It is shown that `Topology.WithLawson α` is an instance of `Topology.IsLawson`.
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
 
 ## Tags
 
@@ -64,12 +66,13 @@ section Preorder
 /--
 The Lawson topology is defined as the meet of `Topology.lower` and the `Topology.scott`.
 -/
-@[implicit_reducible]
+@[instance_reducible]
 def lawson (α : Type*) [Preorder α] : TopologicalSpace α := lower α ⊓ scott α univ
 
 variable (α) [Preorder α] [TopologicalSpace α]
 
-/-- Predicate for an ordered topological space to be equipped with its Lawson topology.
+/--
+Predicate for an ordered topological space to be equipped with its Lawson topology.
 
 The Lawson topology is defined as the meet of `Topology.lower` and the `Topology.scott`.
 -/
@@ -92,17 +95,17 @@ protected theorem isTopologicalBasis : TopologicalSpace.IsTopologicalBasis (laws
       (image2 (fun x x_1 ↦ ⇑WithLower.toLower ⁻¹' x ∩ ⇑WithScott.toScott ⁻¹' x_1)
         (IsLower.lowerBasis (WithLower α)) {U | IsOpen[scott α univ] U}) := by
     rw [lawsonBasis, image2, IsLower.lowerBasis]
-    simp_rw [diff_eq_compl_inter]
+    simp_rw [sdiff_eq_compl_inter]
     aesop
   rw [lawsonBasis_image2]
-  convert IsTopologicalBasis.inf_induced IsLower.isTopologicalBasis
-    (isTopologicalBasis_opens (α := WithScott α))
-    WithLower.toLower WithScott.toScott
+  convert!
+    IsTopologicalBasis.inf_induced IsLower.isTopologicalBasis
+      (isTopologicalBasis_opens (α := WithScott α)) WithLower.toLower WithScott.toScott
   rw [@topology_eq_lawson α _ _ _, lawson]
   apply (congrArg₂ min _) _
-  · letI _ := lower α
+  · let _ := lower α
     exact (@IsLower.withLowerHomeomorph α ‹_› (lower α) ⟨rfl⟩).isInducing.eq_induced
-  · letI _ := scott α univ
+  · let _ := scott α univ
     exact (@IsScott.withScottHomeomorph α _ (scott α univ) ⟨rfl⟩).isInducing.eq_induced
 
 end Preorder
@@ -231,9 +234,10 @@ instance (priority := 90) toT1Space : T1Space α where
   t1 a := by
     simp +instances only [IsLawson.topology_eq_lawson]
     rw [← (Set.OrdConnected.upperClosure_inter_lowerClosure ordConnected_singleton),
-      ← WithLawson.isClosed_preimage_ofLawson]
-    apply IsClosed.inter
-      (lawsonClosed_of_lowerClosed _ (IsLower.isClosed_upperClosure (finite_singleton a)))
+      ← WithLawson.isClosed_preimage_ofLawson, preimage_inter]
+    have h₁ : IsClosed (WithLower.ofLower ⁻¹' (↑(upperClosure {a}) : Set α)) :=
+      IsLower.isClosed_upperClosure (α := WithLower α) (finite_singleton a)
+    apply IsClosed.inter (lawsonClosed_of_lowerClosed _ h₁)
     rw [lowerClosure_singleton, LowerSet.coe_Iic, ← WithLawson.isClosed_preimage_ofLawson]
     exact lawsonClosed_of_scottClosed _ isClosed_Iic
 

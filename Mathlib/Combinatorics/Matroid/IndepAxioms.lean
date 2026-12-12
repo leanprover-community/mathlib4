@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Basic
 public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Order.Interval.Finset.Nat
+
+import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Matroid Independence and Basis axioms
@@ -31,7 +32,7 @@ It just states that if `I` is a finite independent set and `J` is a larger finit
 independent set, then there exists `e ∈ J \ I` for which `insert e I` is independent.
 This is the axiom that appears in most of the definitions.
 
-## Implementation Details
+## Implementation notes
 
 To facilitate building a matroid from its independent sets, we define a structure `IndepMatroid`
 which has a ground set `E`, an independence predicate `Indep`, and some axioms as its fields.
@@ -53,37 +54,26 @@ for the inverse of `e`).
 
 ## Main definitions
 
-
 * `IndepMatroid α` is a matroid structure on `α` described in terms of its independent sets
   in full generality, using infinite versions of the axioms.
-
 * `IndepMatroid.matroid` turns `M' : IndepMatroid α` into `M : Matroid α` with `M'.Indep = M.Indep`.
-
 * `IndepMatroid.ofFinitary` constructs an `IndepMatroid` whose associated `Matroid` is `Finitary`
   in the special case where independence of a set is determined only by that of its
   finite subsets. This construction uses Zorn's lemma.
-
 * `IndepMatroid.ofFinitaryCardAugment` is a variant of `IndepMatroid.ofFinitary` where the
   augmentation axiom resembles the finite augmentation axiom.
-
 * `IndepMatroid.ofBdd` constructs an `IndepMatroid` in the case where there is some known
   absolute upper bound on the size of an independent set. This uses the infinite version of
   the augmentation axiom; the corresponding `Matroid` is `RankFinite`.
-
 * `IndepMatroid.ofBddAugment` is the same as the above, but with a finite augmentation axiom.
-
 * `IndepMatroid.ofFinite` constructs an `IndepMatroid` from a finite ground set in terms of
   its independent sets.
-
 * `IndepMatroid.ofFinset` constructs an `IndepMatroid α` whose corresponding matroid is `Finitary`
   from an independence predicate on `Finset α`.
-
 * `Matroid.ofExistsMatroid` constructs a 'copy' of a matroid that is known only
   existentially, but whose independence predicate is known explicitly.
-
 * `Matroid.ofExistsFiniteIsBase` constructs a matroid from its bases, if it is known that one
   of them is finite. This gives a `RankFinite` matroid.
-
 * `Matroid.ofIsBaseOfFinite` constructs a `Finite` matroid from its bases.
 -/
 
@@ -97,7 +87,8 @@ variable {α : Type*}
 
 section IndepMatroid
 
-/-- A matroid as defined by a ground set and an independence predicate.
+/--
+A matroid as defined by a ground set and an independence predicate.
 This definition is an implementation detail whose purpose is to organize the multiple
 different versions of the independence axioms;
 usually, terms of type `IndepMatroid` should either be directly piped into `IndepMatroid.matroid`,
@@ -153,19 +144,19 @@ namespace IndepMatroid
     exact ⟨B, hB.1⟩
   isBase_exchange B B' hB hB' e he := by
     have hnotmax : ¬ Maximal M.Indep (B \ {e}) :=
-      fun h ↦ h.not_prop_of_ssuperset (diff_singleton_ssubset.2 he.1) hB.prop
-    obtain ⟨f, hf, hfB⟩ := M.indep_aug (M.indep_subset hB.prop diff_subset) hnotmax hB'
+      fun h ↦ h.not_prop_of_ssuperset (sdiff_singleton_ssubset.2 he.1) hB.prop
+    obtain ⟨f, hf, hfB⟩ := M.indep_aug (M.indep_subset hB.prop sdiff_subset) hnotmax hB'
     replace hf := show f ∈ B' \ B by simpa [show f ≠ e by rintro rfl; exact he.2 hf.1] using hf
     refine ⟨f, hf, by_contra fun hnot ↦ ?_⟩
     obtain ⟨x, hxB, hind⟩ := M.indep_aug hfB hnot hB
     obtain ⟨-, rfl⟩ : _ ∧ x = e := by simpa [hxB.1] using hxB
     refine hB.not_prop_of_ssuperset ?_ hind
-    rw [insert_comm, insert_diff_singleton, insert_eq_of_mem he.1]
+    rw [insert_comm, insert_sdiff_singleton, insert_eq_of_mem he.1]
     exact ssubset_insert hf.2
   maximality := M.indep_maximal
   subset_ground B hB := M.subset_ground B hB.1
 
-@[simp] theorem matroid_indep_iff {M : IndepMatroid α} {I : Set α} :
+theorem matroid_indep_iff {M : IndepMatroid α} {I : Set α} :
     M.matroid.Indep I ↔ M.Indep I := Iff.rfl
 
 /-- If `Indep` has the 'compactness' property that each set `I` satisfies `Indep I` if and only if
@@ -195,7 +186,7 @@ This needs choice, since it can be used to prove that every vector space has a b
     obtain ⟨x, hxJ, hxmax⟩ := Finite.exists_maximalFor f _ hJfin hne
     refine indep_subset (hIs (hf x hxJ).1).1 fun y hyJ ↦ ?_
     obtain (hle | hle) := hchain.total (hf _ hxJ).1 (hf _ hyJ).1
-    · exact hxmax hyJ hle <| (hf _ hyJ).2
+    · exact hxmax hyJ hle (hf _ hyJ).2
     · exact hle (hf _ hyJ).2
   subset_ground := subset_ground
 
@@ -230,7 +221,7 @@ provided independence is determined by its behaviour on finite sets. -/
         ∃ I₀, I₀ ⊆ I ∧ I₀.Finite ∧ ¬ Indep (insert e I₀) := by
         by_contra! ⟨I, e, -, hIe, h⟩
         refine hIe <| indep_compact _ fun J hJss hJfin ↦ ?_
-        exact indep_subset (h (J \ {e}) (by rwa [diff_subset_iff]) hJfin.diff) (by simp)
+        exact indep_subset (h (J \ {e}) (by rwa [sdiff_subset_iff]) hJfin.sdiff) (by simp)
       intro I B hI hImax hBmax
       obtain ⟨e, heI, hins⟩ := exists_insert_of_not_maximal indep_subset hI hImax
       by_cases heB : e ∈ B
@@ -245,7 +236,7 @@ provided independence is determined by its behaviour on finite sets. -/
         have hch : ∀ (b : ↑(B₀ \ I)), ∃ Ib, Ib ⊆ I ∧ Ib.Finite ∧ ¬Indep (insert (b : α) Ib) := by
           rintro ⟨b, hb⟩; exact htofin I b hI (hcon b ⟨hB₀B hb.1, hb.2⟩)
         choose! f hf using hch
-        have : Finite ↑(B₀ \ I) := hB₀fin.diff.to_subtype
+        have : Finite ↑(B₀ \ I) := hB₀fin.sdiff.to_subtype
         refine ⟨iUnion f ∪ (B₀ ∩ I),
           union_subset (iUnion_subset (fun i ↦ (hf i).1)) inter_subset_right,
           (finite_iUnion fun i ↦ (hf i).2.1).union (hB₀fin.subset inter_subset_left),
@@ -298,11 +289,11 @@ theorem _root_.Matroid.existsMaximalSubsetProperty_of_bdd {P : Set α → Prop}
   rintro I hI hIX
   have hfin : Set.Finite (ncard '' {Y | P Y ∧ I ⊆ Y ∧ Y ⊆ X}) := by
     rw [finite_iff_bddAbove, bddAbove_def]
-    simp_rw [ENat.le_coe_iff] at hP
+    simp_rw [ENat.le_natCast_iff] at hP
     use n
     rintro x ⟨Y, ⟨hY, -, -⟩, rfl⟩
     obtain ⟨n₀, heq, hle⟩ := hP Y hY
-    rwa [ncard_def, heq, ENat.toNat_coe]
+    rwa [ncard_def, heq, ENat.toNat_natCast]
   obtain ⟨Y, ⟨hY, hIY, hYX⟩, hY'⟩ :=
     Finite.exists_maximalFor' ncard _ hfin ⟨I, hI, rfl.subset, hIX⟩
   refine ⟨Y, hIY, ⟨hY, hYX⟩, fun K ⟨hPK, hKX⟩ hYK ↦ ?_⟩
@@ -335,7 +326,7 @@ theorem _root_.Matroid.existsMaximalSubsetProperty_of_bdd {P : Set α → Prop}
 instance (E : Set α) (Indep : Set α → Prop) indep_empty indep_subset indep_aug subset_ground h_bdd :
     RankFinite (IndepMatroid.ofBdd
       E Indep indep_empty indep_subset indep_aug subset_ground h_bdd).matroid := by
-  obtain ⟨B, hB⟩ := (IndepMatroid.ofBdd E Indep _ _ _ _ _).matroid.exists_isBase
+  obtain ⟨B, hB⟩ := (IndepMatroid.ofBdd E Indep ..).matroid.exists_isBase
   refine hB.rankFinite_of_finite ?_
   obtain ⟨n, hn⟩ := h_bdd
   exact finite_of_encard_le_coe <| hn B (by simpa using hB.indep)
@@ -444,9 +435,10 @@ protected def ofFinset [DecidableEq α] (E : Set α) (Indep : Finset α → Prop
 @[simp] theorem ofFinset_indep [DecidableEq α] (E : Set α) Indep indep_empty indep_subset indep_aug
     subset_ground {I : Finset α} : (IndepMatroid.ofFinset
       E Indep indep_empty indep_subset indep_aug subset_ground).Indep I ↔ Indep I := by
-  simp only [IndepMatroid.ofFinset, ofFinitaryCardAugment_indep, Finset.coe_subset]
+  simp only [IndepMatroid.ofFinset]
   exact ⟨fun h ↦ h _ Subset.rfl, fun h J hJI ↦ indep_subset h hJI⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- This can't be `@[simp]`, because it would cause the more useful
   `Matroid.ofIndepFinset_apply` not to be in simp normal form. -/
 theorem ofFinset_indep' [DecidableEq α] (E : Set α) Indep indep_empty indep_subset indep_aug

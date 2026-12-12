@@ -6,8 +6,11 @@ Authors: Johannes Hölzl, Mario Carneiro, Floris van Doorn
 module
 
 public import Mathlib.Data.ULift
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.PPWithUniv
 public import Mathlib.Util.Delaborators
+
+import Mathlib.Basic.IsEmpty.Basic
 
 /-!
 # Cardinal Numbers
@@ -53,7 +56,7 @@ Cantor's theorem, König's theorem, Konig's theorem
 
 assert_not_exists Monoid
 
-open List Function Set
+open List
 
 noncomputable section
 
@@ -76,7 +79,7 @@ instance Cardinal.isEquivalent : Setoid (Type u) where
 /-- `Cardinal.{u}` is the type of cardinal numbers in `Type u`,
   defined as the quotient of `Type u` by existence of an equivalence
   (a bijection with explicit inverse). -/
-@[pp_with_univ]
+@[pp_with_univ, wikidata Q163875]
 def Cardinal : Type (u + 1) :=
   Quotient Cardinal.isEquivalent
 
@@ -152,22 +155,30 @@ def lift (c : Cardinal.{v}) : Cardinal.{max v u} :=
 theorem mk_uLift (α) : #(ULift.{v, u} α) = lift.{v} #α :=
   rfl
 
-/-- `lift.{max u v, u}` equals `lift.{v, u}`.
+/--
+`lift.{max u v, u}` equals `lift.{v, u}`.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_umax : lift.{max u v, u} = lift.{v, u} :=
   funext fun a => inductionOn a fun _ => (Equiv.ulift.trans Equiv.ulift.symm).cardinal_eq
 
-/-- A cardinal lifted to a lower or equal universe equals itself.
+/--
+A cardinal lifted to a lower or equal universe equals itself.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_id' (a : Cardinal.{max u v}) : lift.{u} a = a :=
   inductionOn a fun _ => mk_congr Equiv.ulift
 
 /-- A cardinal lifted to the same universe equals itself. -/
-@[simp]
 theorem lift_id (a : Cardinal) : lift.{u, u} a = a :=
   lift_id'.{u, u} a
+
+/-- The map lifting a cardinal to the same universe is equal to the identity. -/
+@[simp]
+theorem lift_eq_id : lift.{u, u} = id := by
+  funext; exact lift_id _
 
 /-- A cardinal lifted to the zero universe equals itself. -/
 @[simp]
@@ -483,6 +494,7 @@ recommended_spelling "aleph0" for "ℵ₀" in [aleph0, «termℵ₀»]
 theorem mk_nat : #ℕ = ℵ₀ :=
   (lift_id _).symm
 
+@[simp]
 theorem aleph0_ne_zero : ℵ₀ ≠ 0 :=
   mk_ne_zero _
 

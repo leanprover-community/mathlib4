@@ -7,14 +7,15 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction of a measure to a sub-σ-algebra
-
 
 ## Main definitions
 
 * `MeasureTheory.Measure.trim`: restriction of a measure to a sub-sigma algebra.
-
 -/
 
 @[expose] public section
@@ -25,13 +26,15 @@ namespace MeasureTheory
 
 variable {α β : Type*}
 
-/-- Restriction of a measure to a sub-σ-algebra.
+/--
+Restriction of a measure to a sub-σ-algebra.
 It is common to see a measure `μ` on a measurable space structure `m0` as being also a measure on
 any `m ≤ m0`. Since measures in mathlib have to be trimmed to the measurable space, `μ` itself
 cannot be a measure on `m`, hence the definition of `μ.trim hm`.
 
 This notion is related to `OuterMeasure.trim`, see the lemma
-`toOuterMeasure_trim_eq_trim_toOuterMeasure`. -/
+`toOuterMeasure_trim_eq_trim_toOuterMeasure`.
+-/
 noncomputable
 def Measure.trim {m m0 : MeasurableSpace α} (μ : @Measure α m0) (hm : m ≤ m0) : @Measure α m :=
   @OuterMeasure.toMeasure α m μ.toOuterMeasure (hm.trans (le_toOuterMeasure_caratheodory μ))
@@ -50,8 +53,12 @@ theorem toOuterMeasure_trim_eq_trim_toOuterMeasure (μ : Measure α) (hm : m ≤
 theorem zero_trim (hm : m ≤ m0) : (0 : Measure α).trim hm = (0 : @Measure α m) := by
   simp [Measure.trim, @OuterMeasure.toMeasure_zero _ m]
 
-theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : @MeasurableSet α m s) : μ.trim hm s = μ s := by
-  rw [Measure.trim, toMeasure_apply (ms := m) _ _ hs, Measure.coe_toOuterMeasure]
+theorem trim_nullMeasurableSet_eq (hm : m ≤ m0) (hs : @NullMeasurableSet α m s (μ.trim hm)) :
+    μ.trim hm s = μ s := by
+  rw [Measure.trim, toMeasure_apply₀ (ms := m) _ _ hs, Measure.coe_toOuterMeasure]
+
+theorem trim_measurableSet_eq (hm : m ≤ m0) (hs : @MeasurableSet α m s) : μ.trim hm s = μ s :=
+  trim_nullMeasurableSet_eq hm hs.nullMeasurableSet
 
 theorem le_trim (hm : m ≤ m0) : μ s ≤ μ.trim hm s := by
   simp_rw [Measure.trim]
@@ -112,6 +119,15 @@ theorem restrict_trim (hm : m ≤ m0) (μ : Measure α) (hs : @MeasurableSet α 
     Measure.restrict_apply (hm t ht),
     trim_measurableSet_eq hm (@MeasurableSet.inter α m t s ht hs)]
 
+theorem measure_spanningSets_trim_lt_top (hm : m ≤ m0) (μ : Measure α) [SigmaFinite (μ.trim hm)]
+    (n : ℕ) :
+    μ (spanningSets (μ.trim hm) n) < ⊤ :=
+  (le_trim hm).trans_lt (measure_spanningSets_lt_top (μ.trim hm) n)
+
+instance (hm : m ≤ m0) (μ : Measure α) [SigmaFinite (μ.trim hm)] (n : ℕ) :
+    IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n)) :=
+  isFiniteMeasure_restrict.2 (measure_spanningSets_trim_lt_top hm μ n).ne
+
 instance isFiniteMeasure_trim (hm : m ≤ m0) [IsFiniteMeasure μ] : IsFiniteMeasure (μ.trim hm) where
   measure_univ_lt_top := by
     rw [trim_measurableSet_eq hm (@MeasurableSet.univ _ m)]
@@ -119,19 +135,12 @@ instance isFiniteMeasure_trim (hm : m ≤ m0) [IsFiniteMeasure μ] : IsFiniteMea
 
 theorem sigmaFiniteTrim_mono {m m₂ m0 : MeasurableSpace α} {μ : Measure α} (hm : m ≤ m0)
     (hm₂ : m₂ ≤ m) [SigmaFinite (μ.trim (hm₂.trans hm))] : SigmaFinite (μ.trim hm) := by
-  refine ⟨⟨?_⟩⟩
-  refine
-    { set := spanningSets (μ.trim (hm₂.trans hm))
+  have : SigmaFinite ((μ.trim hm).trim hm₂) := by simpa [trim_trim]
+  exact ⟨⟨
+    { set := spanningSets ((μ.trim hm).trim hm₂)
       set_mem := fun _ => Set.mem_univ _
-      finite := fun i => ?_
-      spanning := iUnion_spanningSets _ }
-  calc
-    (μ.trim hm) (spanningSets (μ.trim (hm₂.trans hm)) i) =
-        ((μ.trim hm).trim hm₂) (spanningSets (μ.trim (hm₂.trans hm)) i) := by
-      rw [@trim_measurableSet_eq α m₂ m (μ.trim hm) _ hm₂ (measurableSet_spanningSets _ _)]
-    _ = (μ.trim (hm₂.trans hm)) (spanningSets (μ.trim (hm₂.trans hm)) i) := by
-      rw [@trim_trim _ _ μ _ _ hm₂ hm]
-    _ < ∞ := measure_spanningSets_lt_top _ _
+      finite := fun i => measure_spanningSets_trim_lt_top hm₂ (μ.trim hm) i
+      spanning := iUnion_spanningSets _ }⟩⟩
 
 lemma SigmaFinite.of_trim {m m0 : MeasurableSpace α} {μ : Measure α} (hm : m ≤ m0)
     [SigmaFinite (μ.trim hm)] : SigmaFinite μ := by

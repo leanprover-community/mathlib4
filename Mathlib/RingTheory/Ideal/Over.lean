@@ -5,10 +5,13 @@ Authors: Anne Baanen, Yongle Hu
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Tower
-public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.RingTheory.Ideal.Pointwise
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+import Mathlib.Algebra.Algebra.Tower
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Ideals over/under ideals
@@ -37,7 +40,7 @@ open scoped Pointwise
 
 section CommRing
 
-variable {S : Type*} [CommRing S] {f : R →+* S} {I J : Ideal S}
+variable {S : Type*} [CommRing S] {f : R →+* S}
 
 variable {p : Ideal R} {P : Ideal S}
 
@@ -90,7 +93,7 @@ section Semiring
 
 variable (A : Type*) [CommSemiring A] {B C : Type*} [Semiring B] [Semiring C] [Algebra A B]
   [Algebra A C] (P : Ideal B) {Q : Ideal C} (p : Ideal A)
-  {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B] (g : G)
+  {G : Type*} [Group G] [MulSemiringAction G B] (g : G)
 
 /-- The ideal obtained by pulling back the ideal `P` from `B` to `A`. -/
 abbrev under : Ideal A := Ideal.comap (algebraMap A B) P
@@ -103,9 +106,18 @@ instance IsPrime.under [hP : P.IsPrime] : (P.under A).IsPrime :=
   hP.comap (algebraMap A B)
 
 @[simp]
-lemma under_smul : (g • P : Ideal B).under A = P.under A := by
+lemma under_smul [SMulCommClass G A B] : (g • P : Ideal B).under A = P.under A := by
   ext a
   rw [mem_comap, mem_comap, mem_pointwise_smul_iff_inv_smul_mem, smul_algebraMap]
+
+@[simp]
+theorem smul_under [MulSemiringAction G A] [SMulDistribClass G A B] :
+    g • P.under A = (g • P).under A := by
+  conv_lhs => rw [pointwise_smul_eq_comap, under_def, comap_comap]
+  conv_rhs => rw [pointwise_smul_eq_comap, under_def, comap_comap]
+  congr
+  ext
+  simp [algebraMap.smul']
 
 variable (B) in
 theorem under_top : under A (⊤ : Ideal B) = ⊤ := comap_top
@@ -140,31 +152,29 @@ lemma isPrime_of_liesOver [P.LiesOver p] [P.IsPrime] : p.IsPrime := by
 
 variable {P}
 
-theorem LiesOver.of_eq_comap [Q.LiesOver p] {F : Type*} [FunLike F B C]
-    [AlgHomClass F A B C] (f : F) (h : P = Q.comap f) : P.LiesOver p where
+theorem LiesOver.of_eq_comap [Q.LiesOver p] (f : B →ₐ[A] C) (h : P = Q.comap f.toRingHom) :
+    P.LiesOver p where
   over := by
     rw [h]
     exact (over_def Q p).trans <|
-      congrFun (congrFun (congrArg
-        comap ((AlgHomClass.toAlgHom f : B →ₐ[A] C).comp_algebraMap.symm)) _) Q
+      congrFun (congrArg comap f.comp_algebraMap.symm) _
 
-theorem LiesOver.of_eq_map_equiv [P.LiesOver p] {E : Type*} [EquivLike E B C]
-    [AlgEquivClass E A B C] (σ : E) (h : Q = P.map σ) : Q.LiesOver p := by
-  rw [← show _ = P.map σ from comap_symm (RingEquivClass.toRingEquiv σ)] at h
-  exact of_eq_comap p (AlgEquivClass.toAlgEquiv σ : B ≃ₐ[A] C).symm h
+theorem LiesOver.of_eq_map_equiv [P.LiesOver p] (σ : B ≃ₐ[A] C) (h : Q = P.map σ) :
+    Q.LiesOver p := by
+  apply of_eq_comap p (σ.symm : C →ₐ[A] B) (Q := P)
+  rw [h]
+  exact (comap_symm (RingEquiv.ofClass σ)).symm
 
 variable {p} in
-instance LiesOver.smul [h : P.LiesOver p] : (g • P).LiesOver p :=
+instance LiesOver.smul [SMulCommClass G A B] [h : P.LiesOver p] : (g • P).LiesOver p :=
   ⟨h.over.trans (under_smul A P g).symm⟩
 
 variable (P) (Q)
 
-instance comap_liesOver [Q.LiesOver p] {F : Type*} [FunLike F B C] [AlgHomClass F A B C]
-    (f : F) : (Q.comap f).LiesOver p :=
+instance comap_liesOver [Q.LiesOver p] (f : B →ₐ[A] C) : (Q.comap (f : B →+* C)).LiesOver p :=
   LiesOver.of_eq_comap p f rfl
 
-instance map_equiv_liesOver [P.LiesOver p] {E : Type*} [EquivLike E B C] [AlgEquivClass E A B C]
-    (σ : E) : (P.map σ).LiesOver p :=
+instance map_equiv_liesOver [P.LiesOver p] (σ : B ≃ₐ[A] C) : (P.map (σ : B →+* C)).LiesOver p :=
   LiesOver.of_eq_map_equiv p σ rfl
 
 end Semiring
@@ -185,6 +195,12 @@ theorem LiesOver.trans [𝔓.LiesOver P] [P.LiesOver p] : 𝔓.LiesOver p where
 theorem LiesOver.tower_bot [hp : 𝔓.LiesOver p] [hP : 𝔓.LiesOver P] : P.LiesOver p where
   over := by rw [𝔓.over_def p, 𝔓.over_def P, under_under]
 
+instance [𝔓.LiesOver P] : 𝔓.LiesOver (P.under A) :=
+  .trans 𝔓 P (P.under A)
+
+instance [𝔓.LiesOver P] : P.LiesOver (𝔓.under A) :=
+  .tower_bot 𝔓 P (𝔓.under A)
+
 /--
 Consider the following commutative diagram of ring maps
 ```
@@ -201,7 +217,7 @@ theorem map_under_le_under_map {C D : Type*} [CommSemiring C] [Semiring D] [Alge
   apply le_comap_of_map_le
   rw [map_map, ← IsScalarTower.algebraMap_eq, map_le_iff_le_comap,
     IsScalarTower.algebraMap_eq A B D, ← comap_comap]
-  exact comap_mono <| le_comap_map
+  exact comap_mono le_comap_map
 
 /--
 Consider the following commutative diagram of ring maps
@@ -225,12 +241,12 @@ theorem disjoint_primeCompl_of_liesOver [p.IsPrime] [hPp : 𝔓.LiesOver p] :
   Disjoint ((Algebra.algebraMapSubmonoid C p.primeCompl) : Set C) (𝔓 : Set C) := by
   rw [liesOver_iff, under_def, SetLike.ext'_iff, coe_comap] at hPp
   simpa only [Algebra.algebraMapSubmonoid, primeCompl, hPp, ← le_compl_iff_disjoint_left]
-    using Set.subset_compl_comm.mp (by simp)
+    using! Set.subset_compl_comm.mp (by simp)
 
 theorem algebraMapSubmonoid_primeCompl_of_liesOver_surjective
     [p.IsPrime] [P.IsPrime] [P.LiesOver p] (hf : Function.Surjective (algebraMap A B)) :
     Algebra.algebraMapSubmonoid B p.primeCompl = P.primeCompl := by
-  simpa [over_def P p] using P.map_primeCompl_comap_of_surjective (algebraMap A B) hf
+  simpa [over_def P p] using! P.map_primeCompl_comap_of_surjective (algebraMap A B) hf
 
 variable (B)
 
@@ -241,8 +257,8 @@ end CommSemiring
 
 section CommRing
 
-variable (A B : Type*) [CommRing A] [IsDomain A] [Ring B] [Nontrivial B]
-  [Algebra A B] [Module.IsTorsionFree A B] {p : Ideal A}
+variable (A B : Type*) [CommSemiring A] [Semiring B]
+  [Algebra A B] [FaithfulSMul A B] {p : Ideal A}
 
 @[simp]
 theorem under_bot : under A (⊥ : Ideal B) = ⊥ :=
@@ -297,34 +313,35 @@ theorem nontrivial_of_liesOver_of_isPrime [hp : p.IsPrime] : Nontrivial (B ⧸ P
 
 section algEquiv
 
-variable {P} {E : Type*} [EquivLike E B C] [AlgEquivClass E A B C] (σ : E)
+variable {P} {E : Type*} (σ : B ≃ₐ[A] C)
 
 /-- An `A ⧸ p`-algebra isomorphism between `B ⧸ P` and `C ⧸ Q` induced by an `A`-algebra
   isomorphism between `B` and `C`, where `Q = σ P`. -/
-def algEquivOfEqMap (h : Q = P.map σ) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) where
-  __ := quotientEquiv P Q (RingEquivClass.toRingEquiv σ) h
-  commutes' := by
+def algEquivOfEqMap (h : Q = P.map σ) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) :=
+  .ofCommutes (quotientEquiv P Q (.ofClass σ) h) <| by
     rintro ⟨x⟩
     exact congrArg (Ideal.Quotient.mk Q) (AlgHomClass.commutes σ x)
 
 @[simp]
-theorem algEquivOfEqMap_apply (h : Q = P.map σ) (x : B) : algEquivOfEqMap p σ h x = σ x :=
+theorem algEquivOfEqMap_apply (h : Q = P.map σ.toRingHom) (x : B) : algEquivOfEqMap p σ h x = σ x :=
   rfl
 
 /-- An `A ⧸ p`-algebra isomorphism between `B ⧸ P` and `C ⧸ Q` induced by an `A`-algebra
   isomorphism between `B` and `C`, where `P = σ⁻¹ Q`. -/
-def algEquivOfEqComap (h : P = Q.comap σ) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) :=
-  algEquivOfEqMap p σ ((congrArg (map σ) h).trans (Q.map_comap_eq_self_of_equiv σ)).symm
+def algEquivOfEqComap (h : P = Q.comap σ.toRingHom) : (B ⧸ P) ≃ₐ[A ⧸ p] (C ⧸ Q) :=
+  algEquivOfEqMap p σ ((congrArg (map σ.toRingHom) h).trans
+    (Q.map_comap_eq_self_of_equiv σ.toRingEquiv)).symm
 
 @[simp]
-theorem algEquivOfEqComap_apply (h : P = Q.comap σ) (x : B) : algEquivOfEqComap p σ h x = σ x :=
+theorem algEquivOfEqComap_apply (h : P = Q.comap σ.toRingHom) (x : B) :
+    algEquivOfEqComap p σ h x = σ x :=
   rfl
 
 end algEquiv
 
 /-- If `P` lies over `p`, then the stabilizer of `P` acts on the extension `(B ⧸ P) / (A ⧸ p)`. -/
 def stabilizerHom : MulAction.stabilizer G P →* ((B ⧸ P) ≃ₐ[A ⧸ p] (B ⧸ P)) where
-  toFun g := algEquivOfEqMap p (MulSemiringAction.toAlgEquiv A B g) g.2.symm
+  toFun g := algEquivOfEqMap p (MulSemiringAction.toAlgEquiv A B g) g.property.symm
   map_one' := by
     ext ⟨x⟩
     exact congrArg (Ideal.Quotient.mk P) (one_smul G x)
@@ -336,8 +353,7 @@ def stabilizerHom : MulAction.stabilizer G P →* ((B ⧸ P) ≃ₐ[A ⧸ p] (B 
     stabilizerHom P p G g b = ↑(g • b) :=
   rfl
 
-lemma ker_stabilizerHom :
-    (stabilizerHom P p G).ker = (P.inertia G).subgroupOf _ := by
+lemma ker_stabilizerHom : (stabilizerHom P p G).ker = P.inertia (MulAction.stabilizer G P) := by
   ext σ
   simp [DFunLike.ext_iff, mk_surjective.forall, Quotient.eq]
 
@@ -364,20 +380,21 @@ def primesOver : Set (Ideal B) :=
 
 variable {B}
 
-instance primesOver.isPrime (Q : primesOver p B) : Q.1.IsPrime :=
-  Q.2.1
+instance primesOver.isPrime (Q : primesOver p B) : Q.val.IsPrime :=
+  Q.property.1
 
-instance primesOver.liesOver (Q : primesOver p B) : Q.1.LiesOver p :=
-  Q.2.2
+instance primesOver.liesOver (Q : primesOver p B) : Q.val.LiesOver p :=
+  Q.property.2
 
 /-- If an ideal `P` of `B` is prime and lying over `p`, then it is in `primesOver p B`. -/
 abbrev primesOver.mk (P : Ideal B) [hPp : P.IsPrime] [hp : P.LiesOver p] : primesOver p B :=
   ⟨P, ⟨hPp, hp⟩⟩
 
 variable {p} in
-theorem ne_bot_of_mem_primesOver [IsDomain R] {S : Type*} [Ring S] [Algebra R S] [Nontrivial S]
-    [Module.IsTorsionFree R S] {p : Ideal R} (hp : p ≠ ⊥) {P : Ideal S} (hP : P ∈ p.primesOver S) :
-    P ≠ ⊥ := by have : P.LiesOver p := hP.2; exact ne_bot_of_liesOver_of_ne_bot hp P
+theorem ne_bot_of_mem_primesOver [FaithfulSMul A B] (hp : p ≠ ⊥) {P : Ideal B}
+    (hP : P ∈ p.primesOver B) : P ≠ ⊥ := by
+  have : P.LiesOver p := hP.2
+  exact ne_bot_of_liesOver_of_ne_bot hp P
 
 end primesOver
 

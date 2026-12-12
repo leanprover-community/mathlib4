@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasicategories
 
@@ -19,19 +22,20 @@ we show that the nerve of a category is a quasicategory.
 
 ## TODO
 
-- Generalize the definition to higher universes.
+* Generalize the definition to higher universes.
   See the corresponding TODO in
   `Mathlib/AlgebraicTopology/SimplicialSet/KanComplex.lean`.
-
 -/
 
 public section
 
 namespace SSet
 
-open CategoryTheory Simplicial
+open CategoryTheory
 
-/-- A simplicial set `S` is a *quasicategory* if it satisfies the following horn-filling condition:
+open scoped Simplicial
+
+/-- A simplicial set `S` is a _quasicategory_ if it satisfies the following horn-filling condition:
 for every `n : ℕ` and `0 < i < n`,
 every map of simplicial sets `σ₀ : Λ[n, i] → S` can be extended to a map `σ : Δ[n] → S`.
 -/
@@ -44,14 +48,10 @@ class Quasicategory (S : SSet) : Prop where
 lemma Quasicategory.hornFilling {S : SSet} [Quasicategory S] ⦃n : ℕ⦄ ⦃i : Fin (n + 1)⦄
     (h0 : 0 < i) (hn : i < Fin.last n)
     (σ₀ : (Λ[n, i] : SSet) ⟶ S) : ∃ σ : Δ[n] ⟶ S, σ₀ = Λ[n, i].ι ≫ σ := by
-  cases n using Nat.casesAuxOn with
-  | zero => simp [Fin.lt_def] at hn
-  | succ n =>
-  cases n using Nat.casesAuxOn with
-  | zero =>
-    simp only [Fin.lt_def, Fin.val_zero, Fin.val_last, zero_add, Nat.lt_one_iff] at h0 hn
-    simp [hn] at h0
-  | succ n => exact Quasicategory.hornFilling' σ₀ h0 hn
+  match n with
+  | 0
+  | 1 => lia
+  | n + 2 => exact Quasicategory.hornFilling' σ₀ h0 hn
 
 /-- Every Kan complex is a quasicategory. -/
 @[kerodon 003C]

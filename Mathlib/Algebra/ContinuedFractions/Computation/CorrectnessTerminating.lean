@@ -6,11 +6,14 @@ Authors: Kevin Kappelmann
 module
 
 public import Mathlib.Algebra.ContinuedFractions.Computation.Translations
-public import Mathlib.Algebra.ContinuedFractions.TerminatedStable
-public import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 public import Mathlib.Order.Filter.AtTopBot.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
+import Mathlib.Algebra.ContinuedFractions.TerminatedStable
+import Mathlib.Tactic.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Correctness of Terminating Continued Fraction Computations (`GenContFract.of`)
@@ -31,15 +34,15 @@ information about the computation process, refer to `Algebra.ContinuedFractions.
 
 ## Main definitions
 
-- `GenContFract.compExactValue` can be used to compute the exact value approximated by the
+* `GenContFract.compExactValue` can be used to compute the exact value approximated by the
   continued fraction `GenContFract.of v` by adding a residual term as described in the summary.
 
 ## Main Theorems
 
-- `GenContFract.compExactValue_correctness_of_stream_eq_some` shows that
+* `GenContFract.compExactValue_correctness_of_stream_eq_some` shows that
   `GenContFract.compExactValue` indeed returns the value `v` when given the convergent and
   fractional part as described in the summary.
-- `GenContFract.of_correctness_of_terminatedAt` shows the equality
+* `GenContFract.of_correctness_of_terminatedAt` shows the equality
   `v = (GenContFract.of v).convs n` if `GenContFract.of v` terminated at position `n`.
 -/
 
@@ -55,8 +58,8 @@ open GenContFract (of)
 variable {K : Type*} [Field K] [LinearOrder K] {v : K} {n : ℕ}
 
 /-- Given two continuants `pconts` and `conts` and a value `fr`, this function returns
-- `conts.a / conts.b` if `fr = 0`
-- `exactConts.a / exactConts.b` where `exactConts = nextConts 1 fr⁻¹ pconts conts`
+* `conts.a / conts.b` if `fr = 0`
+* `exactConts.a / exactConts.b` where `exactConts = nextConts 1 fr⁻¹ pconts conts`
   otherwise.
 
 This function can be used to compute the exact value approximated by a continued fraction
@@ -67,7 +70,7 @@ protected def compExactValue (pconts conts : Pair K) (fr : K) : K :=
   if fr = 0 then
     conts.a / conts.b
   else -- otherwise, we have to include the fractional part in a final continuants step.
-    let exactConts := nextConts 1 fr⁻¹ pconts conts
+    letI exactConts := nextConts 1 fr⁻¹ pconts conts
     exactConts.a / exactConts.b
 
 variable [FloorRing K]
@@ -83,7 +86,8 @@ protected theorem compExactValue_correctness_of_stream_eq_some_aux_comp {a : K} 
 open GenContFract
   (compExactValue compExactValue_correctness_of_stream_eq_some_aux_comp)
 
-/-- Shows the correctness of `compExactValue` in case the continued fraction
+/--
+Shows the correctness of `compExactValue` in case the continued fraction
 `GenContFract.of v` did not terminate at position `n`. That is, we obtain the
 value `v` if we pass the two successive (auxiliary) continuants at positions `n` and `n + 1` as well
 as the fractional part at `IntFractPair.stream n` to `compExactValue`.
@@ -92,8 +96,9 @@ The correctness might be seen more readily if one uses `convs'` to evaluate the 
 fraction. Here is an example to illustrate the idea:
 
 Let `(v : ℚ) := 3.4`. We have
-- `GenContFract.IntFractPair.stream v 0 = some ⟨3, 0.4⟩`, and
-- `GenContFract.IntFractPair.stream v 1 = some ⟨2, 0.5⟩`.
+
+* `GenContFract.IntFractPair.stream v 0 = some ⟨3, 0.4⟩`, and
+* `GenContFract.IntFractPair.stream v 1 = some ⟨2, 0.5⟩`.
 
 Now `(GenContFract.of v).convs' 1 = 3 + 1/2`, and our fractional term at position `2` is `0.5`.
 We hence have `v = 3 + 1/(2 + 0.5) = 3 + 1/2.5 = 3.4`.
@@ -107,13 +112,12 @@ theorem compExactValue_correctness_of_stream_eq_some :
   | zero =>
     intro ifp_zero stream_zero_eq
     obtain rfl : IntFractPair.of v = ifp_zero := by
-      have : IntFractPair.stream v 0 = some (IntFractPair.of v) := rfl
-      simpa only [this, Option.some.injEq] using stream_zero_eq
+      simpa only [IntFractPair.stream, Option.some.injEq] using stream_zero_eq
     cases eq_or_ne (Int.fract v) 0 with
     | inl fract_eq_zero =>
       -- Int.fract v = 0; we must then have `v = ⌊v⌋`
       suffices v = ⌊v⌋ by
-        simpa [nextConts, nextNum, nextDen, compExactValue, IntFractPair.of, fract_eq_zero]
+        simpa [compExactValue, IntFractPair.of, fract_eq_zero]
       calc
         v = Int.fract v + ⌊v⌋ := by rw [Int.fract_add_floor]
         _ = ⌊v⌋ := by simp [fract_eq_zero]
@@ -139,8 +143,7 @@ theorem compExactValue_correctness_of_stream_eq_some :
       obtain ⟨ifp_n', nth_stream_eq', ifp_n_fract_inv_eq_floor⟩ :
           ∃ ifp_n, IntFractPair.stream v n = some ifp_n ∧ ifp_n.fr⁻¹ = ⌊ifp_n.fr⁻¹⌋ :=
         IntFractPair.exists_succ_nth_stream_of_fr_zero succ_nth_stream_eq ifp_succ_n_fr_eq_zero
-      have : ifp_n' = ifp_n := by injection Eq.trans nth_stream_eq'.symm nth_stream_eq
-      cases this
+      obtain rfl : ifp_n = ifp_n' := by injection Eq.trans nth_stream_eq.symm nth_stream_eq'
       have s_nth_eq : g.s.get? n = some ⟨1, ⌊ifp_n.fr⁻¹⌋⟩ :=
         get?_of_eq_some_of_get?_intFractPair_stream_fr_ne_zero nth_stream_eq nth_fract_ne_zero
       rw [← ifp_n_fract_inv_eq_floor] at s_nth_eq
@@ -153,12 +156,11 @@ theorem compExactValue_correctness_of_stream_eq_some :
       suffices
         compExactValue ppconts pconts ifp_n.fr = compExactValue pconts conts ifp_succ_n.fr by grind
       -- get the correspondence between ifp_n and ifp_succ_n
-      obtain ⟨ifp_n', nth_stream_eq', ifp_n_fract_ne_zero, ⟨refl⟩⟩ :
+      obtain ⟨ifp_n', nth_stream_eq', ifp_n_fract_ne_zero, ⟨rfl⟩⟩ :
         ∃ ifp_n, IntFractPair.stream v n = some ifp_n ∧
           ifp_n.fr ≠ 0 ∧ IntFractPair.of ifp_n.fr⁻¹ = ifp_succ_n :=
         IntFractPair.succ_nth_stream_eq_some_iff.1 succ_nth_stream_eq
-      have : ifp_n' = ifp_n := by injection Eq.trans nth_stream_eq'.symm nth_stream_eq
-      cases this
+      obtain rfl : ifp_n = ifp_n' := by injection Eq.trans nth_stream_eq.symm nth_stream_eq'
       -- get the correspondence between ifp_n and g.s.nth n
       have s_nth_eq : g.s.get? n = some ⟨1, (⌊ifp_n.fr⁻¹⌋ : K)⟩ :=
         get?_of_eq_some_of_get?_intFractPair_stream_fr_ne_zero nth_stream_eq ifp_n_fract_ne_zero
@@ -171,9 +173,7 @@ theorem compExactValue_correctness_of_stream_eq_some :
       have : compExactValue ppconts pconts ifp_n.fr =
           (ppA + ifp_n.fr⁻¹ * pA) / (ppB + ifp_n.fr⁻¹ * pB) := by
         -- unfold compExactValue and the convergent computation once
-        simp only [compExactValue, ifp_n_fract_ne_zero, ↓reduceIte, nextConts, nextNum, one_mul,
-          nextDen, ppA, ppB]
-        ac_rfl
+        grind [compExactValue, nextConts, nextNum, nextDen]
       rw [this]
       -- two calculations needed to show the claim
       have tmp_calc :=
@@ -214,7 +214,7 @@ theorem of_correctness_of_nth_stream_eq_none (nth_stream_eq_none : IntFractPair.
           convs_stable_of_terminated n'.le_succ this
         rw [this]
         exact IH nth_stream_eq_none
-    · simpa [nth_stream_fr_eq_zero, compExactValue] using
+    · simpa [nth_stream_fr_eq_zero, compExactValue] using!
         compExactValue_correctness_of_stream_eq_some nth_stream_eq
 
 /-- If `GenContFract.of v` terminated at step `n`, then the `n`th convergent is exactly `v`. -/

@@ -6,8 +6,12 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basis
-public import Mathlib.RingTheory.Extension.Cotangent.Free
 public import Mathlib.RingTheory.Smooth.Locus
+
+import Mathlib.RingTheory.Extension.Cotangent.Free
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Standard smooth of free Kaehler differentials
@@ -20,12 +24,12 @@ From this we deduce relations of standard smooth with other local properties.
 
 ## Main results
 
-- `IsStandardSmooth.iff_exists_basis_kaehlerDifferential`: An `R`-algebra `S` of finite
+* `IsStandardSmooth.iff_exists_basis_kaehlerDifferential`: An `R`-algebra `S` of finite
   presentation is standard smooth if and only if `H¹(S/R) = 0` and `Ω[S⁄R]` is free on
   `{d sᵢ}ᵢ` for some `sᵢ : S`.
-- `Etale.iff_isStandardSmoothOfRelativeDimension_zero`: An `R`-algebra `S` is
+* `Etale.iff_isStandardSmoothOfRelativeDimension_zero`: An `R`-algebra `S` is
   étale if and only if it is standard smooth of relative dimension zero.
-- `IsSmoothAt.exists_notMem_isStandardSmooth`: If `S` is `R`-smooth at a prime `p`,
+* `IsSmoothAt.exists_notMem_isStandardSmooth`: If `S` is `R`-smooth at a prime `p`,
   it is standard smooth on a standard open containing `p`.
 
 ## Notes
@@ -44,6 +48,7 @@ open KaehlerDifferential
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- If `H¹(S/R) = 0` and `Ω[S⁄R]` is free on `{d sᵢ}ᵢ` for some `sᵢ : S`, then `S`
 is `R`-standard smooth. -/
 theorem IsStandardSmooth.of_basis_kaehlerDifferential [FinitePresentation R S]
@@ -96,6 +101,7 @@ theorem Etale.iff_isStandardSmoothOfRelativeDimension_zero :
   refine ⟨inferInstance, ⟨Empty, Module.Basis.empty Ω[S⁄R], ?_⟩⟩
   simp [Set.range_subset_iff]
 
+set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in
 /-- If `S` is `R`-smooth at a prime `p`, then `S` is `R`-standard-smooth in a neighbourhood of `p`:
 there exists a basic open `p ∈ D(f)` of `Spec S` such that `S[1/f]` is standard smooth. -/

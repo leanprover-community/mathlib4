@@ -12,13 +12,15 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.DeltaZeroIter
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Augmented simplicial objects with an extra degeneracy
 
 In simplicial homotopy theory, in order to prove that the connected components
 of a simplicial set `X` are contractible, it suffices to construct an extra
-degeneracy as it is defined in *Simplicial Homotopy Theory* by Goerss-Jardine p. 190.
+degeneracy as it is defined in _Simplicial Homotopy Theory_ by Goerss-Jardine p. 190.
 It consists of a series of maps `π₀ X → X _⦋0⦌` and `X _⦋n⦌ → X _⦋n+1⦌` which
 behave formally like an extra degeneracy `σ (-1)`. It can be thought as a datum
 associated to the augmented simplicial set `X → π₀ X`.
@@ -28,32 +30,35 @@ simplicial objects in any category.
 
 ## Main definitions
 
-- the structure `ExtraDegeneracy X` for any `X : SimplicialObject.Augmented C`
-- `ExtraDegeneracy.map`: extra degeneracies are preserved by the application of any
+* the structure `ExtraDegeneracy X` for any `X : SimplicialObject.Augmented C`
+* `ExtraDegeneracy.map`: extra degeneracies are preserved by the application of any
   functor `C ⥤ D`
-- `SSet.Augmented.StandardSimplex.extraDegeneracy`: the standard `n`-simplex has
+* `SSet.Augmented.StandardSimplex.extraDegeneracy`: the standard `n`-simplex has
   an extra degeneracy
-- `Arrow.AugmentedCechNerve.extraDegeneracy`: the Čech nerve of a split
+* `Arrow.AugmentedCechNerve.extraDegeneracy`: the Čech nerve of a split
   epimorphism has an extra degeneracy
-- `ExtraDegeneracy.homotopyEquiv`: in the case the category `C` is preadditive,
+* `ExtraDegeneracy.homotopyEquiv`: in the case the category `C` is preadditive,
   if we have an extra degeneracy on `X : SimplicialObject.Augmented C`, then
   the augmentation on the alternating face map complex of `X` is a homotopy
   equivalence.
-- `ExtraDegeneracy.homotopy`: if we have an extra degeneracy `ed` on
+* `ExtraDegeneracy.homotopy`: if we have an extra degeneracy `ed` on
   `X : SimplicialObject.Augmented C` (for any category `C`), then
   the morphism `X.hom ≫ ed.section_` is homotopic to `𝟙 X.left`.
 
 ## References
-* [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
-* [M. Barr, J. Kennison, J. and R. Robert,
-  *Contractible simplicial objects*][barr-kennison-robert-2019]
 
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
+* {cite "barr-kennison-robert-2019"}[M. Barr, J. Kennison, J. and R. Robert,
+  _Contractible simplicial objects_]
 -/
+
+set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
+open CategoryTheory Category SimplicialObject.Augmented Opposite
 
-open CategoryTheory Category SimplicialObject.Augmented Opposite Simplicial
+open scoped Simplicial
 
 namespace CategoryTheory
 
@@ -102,7 +107,7 @@ def ofIso {X Y : SimplicialObject.Augmented C} (e : X ≅ Y) (ed : ExtraDegenera
   s' := (point.mapIso e).inv ≫ ed.s' ≫ (drop.mapIso e).hom.app (op ⦋0⦌)
   s n := (drop.mapIso e).inv.app (op ⦋n⦌) ≫ ed.s n ≫ (drop.mapIso e).hom.app (op ⦋n + 1⦌)
   s'_comp_ε := by
-    simpa [w₀, ed.s'_comp_ε_assoc] using (point.mapIso e).inv_hom_id
+    simpa [w₀] using dsimp% (point.mapIso e).inv_hom_id
   s₀_comp_δ₁ := by
     simp [← SimplicialObject.δ_naturality, s₀_comp_δ₁_assoc, w₀_assoc]
   s_comp_δ₀ n := by
@@ -138,7 +143,7 @@ lemma section_app_comp_hom_app (n : SimplexCategoryᵒᵖ) :
 lemma section_comp_hom : ed.section_ ≫ X.hom = 𝟙 _ := by cat_disch
 
 /-- If an augmented simplicial object has an extradegeneracy, then
-then augmentation is a split epimorphism. -/
+the augmentation is a split epimorphism. -/
 def splitEpi : SplitEpi X.hom where
   section_ := ed.section_
 
@@ -262,7 +267,7 @@ def shift {n : ℕ} {Δ : SimplexCategory} (f : ⦋n⦌ ⟶ Δ) : ⦋n + 1⦌ �
             exact h₁ (le_antisymm hi (Fin.zero_le _))
           obtain ⟨j₁, hj₁⟩ := Fin.eq_succ_of_ne_zero h₁
           obtain ⟨j₂, hj₂⟩ := Fin.eq_succ_of_ne_zero h₂
-          substs hj₁ hj₂
+          subst hj₁ hj₂
           simpa only [shiftFun_succ] using f.toOrderHom.monotone (Fin.succ_le_succ_iff.mp hi) }
 
 set_option backward.isDefEq.respectTransparency false in
@@ -338,7 +343,6 @@ noncomputable def ExtraDegeneracy.s (n : ℕ) :
     fun i => by
       cases i using Fin.cases <;> simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem ExtraDegeneracy.s_comp_π_0 (n : ℕ) :
     dsimp% ExtraDegeneracy.s f S n ≫ WidePullback.π _ 0 =
@@ -346,7 +350,6 @@ theorem ExtraDegeneracy.s_comp_π_0 (n : ℕ) :
         (arrows := fun _ ↦ f.hom) ≫ S.section_ := by
   simp [ExtraDegeneracy.s]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem ExtraDegeneracy.s_comp_π_succ (n : ℕ) (i : Fin (n + 1)) :
     dsimp% ExtraDegeneracy.s f S n ≫ WidePullback.π _ i.succ =
@@ -404,7 +407,6 @@ def const (X : C) : ExtraDegeneracy (Augmented.const.obj X) where
   s' := 𝟙 _
   s _ := 𝟙 _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `C` is a preadditive category and `X` is an augmented simplicial object
 in `C` that has an extra degeneracy, then the augmentation on the alternating
 face map complex of `X` is a homotopy equivalence. -/

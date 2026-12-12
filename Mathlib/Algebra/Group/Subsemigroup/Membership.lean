@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subsemigroups: membership criteria
 
@@ -26,6 +29,7 @@ stub and only provides rudimentary support.
   semigroup) of the `FreeMonoid` consisting of non-identity elements.
 
 ## Tags
+
 subsemigroup
 -/
 
@@ -72,7 +76,7 @@ theorem mem_iSup_prop {p : Prop} {S : p → Subsemigroup M} {x : M} :
     x ∈ ⨆ (h : p), S h ↔ ∃ (h : p), x ∈ S h := by
   by_cases h : p
   · simp +contextual [h]
-  · simpa [h] using id
+  · simpa [h] using! id
 
 @[to_additive]
 theorem coe_iSup_of_directed {S : ι → Subsemigroup M} (hS : Directed (· ≤ ·) S) :

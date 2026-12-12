@@ -7,9 +7,10 @@ module
 
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Combinatorics.Quiver.Basic
-public import Mathlib.Tactic.PPWithUniv
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.CategoryTheory.CatNF
 public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
 /-!
@@ -20,6 +21,7 @@ Defines a category, as a type class parametrised by the type of objects.
 ## Notation
 
 Introduces notations in the `CategoryTheory` scope
+
 * `X ⟶ Y` for the morphism spaces (type as `\hom`),
 * `𝟙 X` for the identity morphism on `X` (type as `\b1`),
 * `f ≫ g` for composition in the 'arrows' convention (type as `\gg`).
@@ -28,11 +30,9 @@ Users may like to add `g ⊚ f` for composition in the standard convention, usin
 ```lean
 local notation:80 g " ⊚ " f:80 => CategoryTheory.CategoryStruct.comp f g    -- type as \oo
 ```
-
 -/
 
 @[expose] public section
-
 
 library_note «category theory universes»
 /--
@@ -43,11 +43,14 @@ specified explicitly, as `Category.{v} C`.
 
 Typically any concrete example will either be a `SmallCategory`, where `v = u`,
 which can be introduced as
+
 ```
 universe u
 variable {C : Type u} [SmallCategory C]
 ```
+
 or a `LargeCategory`, where `u = v+1`, which can be introduced as
+
 ```
 universe u
 variable {C : Type (u+1)} [LargeCategory C]
@@ -62,13 +65,17 @@ when we write `Category C`, while the universe parameter `v` for the morphisms
 cannot be automatically inferred, through the category theory library
 we introduce universe parameters with morphism levels listed first,
 as in
+
 ```
 universe v u
 ```
+
 or
+
 ```
 universe v₁ v₂ u₁ u₂
 ```
+
 when multiple independent universes are needed.
 
 This has the effect that we can simply write `Category.{v} C`
@@ -83,11 +90,12 @@ library_note «universe output parameters and typeclass caching»
 /--
 Many classes in Mathlib have universe parameters that do not appear in their
 input parameter types. For example:
+
 * `Category.{v} (C : Type u)` — the morphism universe `v` is not determined by `C`
 * `HasLimitsOfSize.{v₁, u₁} (C : Type u) [Category.{v} C]` — the shape universes `v₁, u₁`
   are not determined by `C`
 * `Small.{w} (α : Type v)` — the target universe `w` is not determined by `α`
-  (but `v` is determined by `α`, so `v` *is* an output)
+  (but `v` is determined by `α`, so `v` _is_ an output)
 * `Functor.IsContinuous.{t} (F) (J) (K)` — the sheaf type universe `t` is not determined
   by `F`, `J`, `K`
 * `UnivLE.{u, v}` — has no input parameters at all
@@ -98,7 +106,7 @@ resolution cache keys. This means that queries differing only in such a universe
 cache entry — the first result found is reused.
 
 This is correct when the universe truly is determined by the inputs (e.g., `v` in
-`Small.{w} (α : Type v)`), but incorrect when the universe is part of the *question*
+`Small.{w} (α : Type v)`), but incorrect when the universe is part of the _question_
 (e.g., `v` in `Category.{v} C`). Cache collisions cause "stuck at solving universe constraint"
 errors or silent misresolution.
 
@@ -156,6 +164,7 @@ This gives a speedup because `simp` (called by `aesop`) can be very slow.
 https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
 
 Implementation notes:
+
 * `refine id ?_`:
   In some cases it is important that the type of the proof matches the expected type exactly.
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.
@@ -165,7 +174,6 @@ Implementation notes:
 * `apply_rfl`:
   `rfl` is a macro that attempts both `eq_refl` and `apply_rfl`. Since `apply_rfl`
   subsumes `eq_refl`, we can use `apply_rfl` instead. This fails twice as fast as `rfl`.
-
 -/
 macro (name := rfl_cat) "rfl_cat" : tactic => do `(tactic| (refine id ?_; intros; apply_rfl))
 
@@ -230,7 +238,7 @@ specified explicitly, as `Category.{v} C`. (See also `LargeCategory` and `SmallC
 -- https://github.com/leanprover/lean4/pull/12423, the morphism universe `v` would default to
 -- being a universe output parameter.
 -- See Note [universe output parameters and typeclass caching].
-@[univ_out_params, pp_with_univ, stacks 0014]
+@[univ_out_params, pp_with_univ, stacks 0014, wikidata Q719395]
 class Category (obj : Type u) : Type max u (v + 1) extends CategoryStruct.{v} obj where
   /-- Identity morphisms are left identities for composition. -/
   id_comp : ∀ {X Y : obj} (f : X ⟶ Y), 𝟙 X ≫ f = f := by cat_disch
@@ -240,19 +248,14 @@ class Category (obj : Type u) : Type max u (v + 1) extends CategoryStruct.{v} ob
   assoc : ∀ {W X Y Z : obj} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z), (f ≫ g) ≫ h = f ≫ g ≫ h := by
     cat_disch
 
-attribute [to_dual existing (attr := simp, grind =) id_comp] Category.comp_id
-attribute [simp, grind _=_] Category.assoc
+attribute [to_dual existing (attr := simp, grind =, cat_nf) id_comp] Category.comp_id
+attribute [simp, cat_nf, grind _=_] Category.assoc
+
+to_dual_for Category.assoc := (self.assoc h g f).symm
 
 initialize_simps_projections Category (-Hom)
 
-/-- `Category.mk'` is the dual of `Category.mk`, which we need for `to_dual`.
-Please avoid using this directly. -/
-@[to_dual existing mk]
-abbrev Category.mk' {obj : Type u} [CategoryStruct.{v} obj]
-    (id_comp : ∀ {X Y : obj} (f : Y ⟶ X), f ≫ 𝟙 X = f)
-    (comp_id : ∀ {X Y : obj} (f : Y ⟶ X), 𝟙 Y ≫ f = f)
-    (assoc : ∀ {W X Y Z : obj} (f : X ⟶ W) (g : Y ⟶ X) (h : Z ⟶ Y), h ≫ g ≫ f = (h ≫ g) ≫ f) :
-    Category.{v, u} obj where
+to_dual_for Category.mk := {}
 
 example {C} [Category C] {X Y : C} (f : X ⟶ Y) : 𝟙 X ≫ f = f := by simp
 example {C} [Category C] {X Y : C} (f : X ⟶ Y) : f ≫ 𝟙 Y = f := by simp
@@ -271,7 +274,7 @@ section
 
 variable {C : Type u} [Category.{v} C] {X Y Z : C}
 
-@[to_dual existing assoc]
+@[deprecated assoc +typeChanged (since := "2026-09-15")]
 lemma Category.assoc' {W X Y Z : C} (f : X ⟶ W) (g : Y ⟶ X) (h : Z ⟶ Y) :
     h ≫ g ≫ f = (h ≫ g) ≫ f := (Category.assoc h g f).symm
 

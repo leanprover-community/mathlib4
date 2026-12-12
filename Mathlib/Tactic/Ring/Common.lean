@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.NormNum.Inv
 public import Mathlib.Tactic.NormNum.Pow
-public meta import Mathlib.Tactic.NormNum.Result
-
-meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat
 
 /-!
 # `ring`-like tactics
@@ -19,14 +16,15 @@ The core normalization procedure for ring-like tactics that solve equations in c
 Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
 
 More precisely, expressions of the following form are supported:
-- constants (non-negative integers)
-- variables
-- coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
-- addition of expressions
-- multiplication of expressions (`a * b`)
-- scalar multiplication of expressions (`r • a`)
-- exponentiation of expressions (the exponent must have type `ℕ`)
-- subtraction and negation of expressions (if the base is a full ring)
+
+* constants (non-negative integers)
+* variables
+* coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
+* addition of expressions
+* multiplication of expressions (`a * b`)
+* scalar multiplication of expressions (`r • a`)
+* exponentiation of expressions (the exponent must have type `ℕ`)
+* subtraction and negation of expressions (if the base is a full ring)
 
 The extension to exponents means that something like `2 * 2^n * b = b * 2^(n+1)` can be proved,
 even though it is not strictly speaking an equation in the language of commutative rings.
@@ -39,21 +37,23 @@ together with a proof (at the base level) that the original value is equal to
 the normalised version.
 
 The outline of the file:
-- Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
+
+* Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
   which can represent expressions with `+`, `*`, `^` and some parametric `BaseType`.
   The mutual induction ensures that associativity and distributivity are applied,
   by restricting which kinds of subexpressions appear as arguments to the various operators.
-- Represent addition, multiplication and exponentiation in the `ExSum` type,
+* Represent addition, multiplication and exponentiation in the `ExSum` type,
   thus allowing us to map expressions to `ExSum` (the `eval` function drives this).
   We apply associativity and distributivity of the operators here (helped by `Ex*` types)
   and commutativity as well (by sorting the subterms; unfortunately not helped by anything).
   Any expression not of the above formats is treated as an atom (the same as a variable).
 
 There are some details we glossed over which make the plan more complicated:
-- The order on atoms is not initially obvious.
+
+* The order on atoms is not initially obvious.
   We construct a list containing them in order of initial appearance in the expression,
   then use the index into the list as a key to order on.
-- For `pow`, the exponent must be a natural number, while the base can be any semiring `α`.
+* For `pow`, the exponent must be a natural number, while the base can be any semiring `α`.
   We swap out operations for the base ring `α` with those for the exponent ring `ℕ`
   as soon as we deal with exponents. Unfortunately this has to be done with a separate inductive
   type due to universe issues outlined later in this file.
@@ -115,8 +115,6 @@ deriving Inhabited
 /-- The data used to represent coefficients in exponents. This is the same data that `ring` uses. -/
 abbrev btℕ (e : Q(ℕ)) : Type := _root_.Mathlib.Tactic.Ring.RatCoeff q($e)
 
-instance (e : Expr) : Inhabited <| btℕ e := ⟨⟨0, none⟩⟩
-
 universe u v
 
 /-!
@@ -136,6 +134,7 @@ inductive ExProd : ∀ {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → 
     ExBase BaseType sα x → ExProd btℕ sℕ e → ExProd BaseType sα b →
       ExProd BaseType sα q($x ^ $e * $b)
 ```
+
 would fail to compile because `ExProd` lives in `Type 1`.
 
 Lean does not support monadic computation in `Type 1` in its core monad types,
@@ -143,7 +142,6 @@ so we cannot tolerate this universe bump.
 -/
 
 mutual
-
 
 /-- `ExBaseNat e` stores the structure of a normalized expression `e : Q(ℕ)`, which appears
 as the base of an exponent expression `e^n`. The `sum` constructor is only used when the exponent
@@ -186,12 +184,14 @@ meta inductive ExProdNat : (e : Q(ℕ)) → Type
   | mul {x : Q(ℕ)} {e : Q(ℕ)} {b : Q(ℕ)} :
     ExBaseNat x → ExProdNat e → ExProdNat b → ExProdNat q($x ^ $e * $b)
 
-/-- `ExSumNat e` stores the structure of a normalized polynomial expression `e : Q(ℕ)`, which is
+/--
+`ExSumNat e` stores the structure of a normalized polynomial expression `e : Q(ℕ)`, which is
 a sum of monomials.
 
 Used to represent normalized natural number expressions in exponents.
 
-`ExSumNat q($e)` is equivalent to `ExSum btℕ sℕ q($e)`, and one can cast between the two. -/
+`ExSumNat q($e)` is equivalent to `ExSum btℕ sℕ q($e)`, and one can cast between the two.
+-/
 meta inductive ExSumNat : (e : Q(ℕ)) → Type
   /-- Zero is a polynomial. `e` is the expression `0`. -/
   | zero : ExSumNat q(0)
@@ -226,7 +226,6 @@ meta inductive ExBase {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
   | atom {e} (id : ℕ) : ExBase BaseType sα e
   /-- A sum of monomials. -/
   | sum {e} (_ : ExSum BaseType sα e) : ExBase BaseType sα e
-
 
 /-- `ExProd BaseType sα e` stores the structure of a normalized monomial expression `e`.
 A monomial here is a product of powers of `ExBase` expressions, terminated by a (nonzero) constant
@@ -274,8 +273,7 @@ instance {α : Q(Type u)} {E : Q($α) → Type} {e : Q($α)} [Inhabited (Σ e, E
     Inhabited (Result E e) :=
   let ⟨e', v⟩ : Σ e, E e := default; ⟨e', v, default⟩
 
-
-/-- Defines how comparisons and binary equality are computed in the base type. These are seperated
+/-- Defines how comparisons and binary equality are computed in the base type. These are separated
 from RingCompute because they can often be defined without using instance caches. -/
 structure RingCompare {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → Type) where
   /-- Returns whether two coefficients are equal -/
@@ -283,18 +281,22 @@ structure RingCompare {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → T
   /-- Returns whether `x` is less than, equal to or greater than `y`. Can be any total order. -/
   compare : ∀ {x y : Q($α)}, BaseType x → BaseType y → Ordering
 
-/-- Stores all of the normalization procedures on the coefficient type.
+/--
+Stores all of the normalization procedures on the coefficient type.
 
 `ring` implements these using `norm_num`
-`algebra` will implement these using `ring` -/
+`algebra` will implement these using `ring`
+-/
 structure RingCompute {u : Lean.Level} {α : Q(Type u)} (BaseType : Q($α) → Type)
   (sα : Q(CommSemiring $α)) extends RingCompare BaseType where
-  /-- Evaluate the sum of two coefficents.
+  /--
+  Evaluate the sum of two coefficients.
 
-  If the result is zero returns a proof of this fact, which is used to remove zero terms. -/
+  If the result is zero returns a proof of this fact, which is used to remove zero terms.
+  -/
   add {x y : Q($α)} : BaseType x → BaseType y →
     MetaM ((Result BaseType q($x + $y)) × (Option Q(IsNat ($x + $y) 0)))
-  /-- Evaluate the product of two coefficents. -/
+  /-- Evaluate the product of two coefficients. -/
   mul {x y : Q($α)} : BaseType x → BaseType y → MetaM (Result BaseType q($x * $y))
   /-- Given a commutative ring `β` with a scalar multiplication action on `α` and a `x : β`, cast
   `x` to `α` such that the scalar multiplication turns into normal multiplication. Typically one
@@ -407,8 +409,6 @@ def ExBase.toProd
 def ExProd.toSum {e : Q($α)} (v : ExProd bt sα e) : ExSum bt sα q($e + 0) :=
   .add v .zero
 
-
-
 -- Partial because the termination checker failed
 mutual
 
@@ -484,7 +484,6 @@ section
 
 /-- Get the leading coefficient of an `ExProd`. -/
 def ExProd.coeff {e : Q($α)} :
-    have : Inhabited <| Σ c, bt c := ⟨default, default⟩
   ExProd bt sα e → Σ c, bt c
   | .const q => ⟨_, q⟩
   | .mul _ _ v => v.coeff
@@ -528,7 +527,7 @@ and `xy + -xy = 0` is a `.zero` overlap.
 def evalAddOverlap {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt sα b) :
     OptionT MetaM (Overlap bt sα q($a + $b)) := do
   Lean.Core.checkSystem decl_name%.toString
-  match va, vb with
+  match (dependent := true) va, vb with
   | .const za, .const zb => do
     let ⟨⟨_, zc, pf⟩, isZero⟩ ← rc.add za zb
     match isZero with
@@ -555,14 +554,15 @@ theorem add_pf_add_overlap
 
 theorem add_pf_add_overlap_zero
     (h : IsNat (a₁ + b₁) (nat_lit 0)) (h₄ : a₂ + b₂ = c) : (a₁ + a₂ : R) + (b₁ + b₂) = c := by
-  subst_vars; rw [add_add_add_comm, h.1, Nat.cast_zero, add_pf_zero_add]
+  subst_vars; rw [add_add_add_comm, h.out, Nat.cast_zero, add_pf_zero_add]
 
 theorem add_pf_add_lt (a₁ : R) (_ : a₂ + b = c) : (a₁ + a₂) + b = a₁ + c := by simp [*, add_assoc]
 
 theorem add_pf_add_gt (b₁ : R) (_ : a + b₂ = c) : a + (b₁ + b₂) = b₁ + c := by
   subst_vars; simp [add_left_comm]
 
-/-- Adds two polynomials `va, vb` together to get a normalized result polynomial.
+/--
+Adds two polynomials `va, vb` together to get a normalized result polynomial.
 
 * `0 + b = b`
 * `a + 0 = a`
@@ -571,12 +571,12 @@ theorem add_pf_add_gt (b₁ : R) (_ : a + b₂ = c) : a + (b₁ + b₂) = b₁ +
 * `(a₁ + a₂) + (b₁ + b₂) = b₁ + ((a₁ + a₂) + b₂)` (if not `a₁.lt b₁`)
 -/
 partial def evalAdd {a b : Q($α)} (va : ExSum bt sα a) (vb : ExSum bt sα b) :
-    MetaM <| Result (ExSum bt sα) q($a + $b) := do
-  Lean.Core.checkSystem decl_name%.toString
+    MetaM <| Result (ExSum bt sα) q($a + $b) :=
+  Lean.Core.checkSystem decl_name%.toString *>
   match va, vb with
-  | .zero, vb => return ⟨b, vb, q(add_pf_zero_add $b)⟩
-  | va, .zero => return ⟨a, va, q(add_pf_add_zero $a)⟩
-  | .add (a := a₁) (b := _a₂) va₁ va₂, .add (a := b₁) (b := _b₂) vb₁ vb₂ =>
+  | .zero, vb => do return ⟨b, vb, q(add_pf_zero_add $b)⟩
+  | va, .zero => do return ⟨a, va, q(add_pf_add_zero $a)⟩
+  | .add (a := a₁) (b := _a₂) va₁ va₂, .add (a := b₁) (b := _b₂) vb₁ vb₂ => do
     have va := .add va₁ va₂; have vb := .add vb₁ vb₂ -- FIXME: why does `va@(...)` fail?
     match ← (evalAddOverlap rc rcℕ va₁ vb₁).run with
     | some (.nonzero ⟨_, vc₁, pc₁⟩) =>
@@ -611,7 +611,8 @@ theorem mul_pp_pf_overlap {ea eb e : ℕ} (x : R) (_ : ea + eb = e) (_ : a₂ * 
     (x ^ ea * a₂ : R) * (x ^ eb * b₂) = x ^ e * c := by
   subst_vars; simp [pow_add, mul_mul_mul_comm]
 
-/-- Multiplies two monomials `va, vb` together to get a normalized result monomial.
+/--
+Multiplies two monomials `va, vb` together to get a normalized result monomial.
 
 * `x * y = (x * y)` (for `x`, `y` coefficients)
 * `x * (b₁ * b₂) = b₁ * (b₂ * x)` (for `x` coefficient)
@@ -622,20 +623,20 @@ theorem mul_pp_pf_overlap {ea eb e : ℕ} (x : R) (_ : ea + eb = e) (_ : a₂ * 
 * `(a₁ * a₂) * (b₁ * b₂) = b₁ * ((a₁ * a₂) * b₂)` (if not `a₁.lt b₁`)
 -/
 partial def evalMulProd {a b : Q($α)} (va : ExProd bt sα a) (vb : ExProd bt sα b) :
-    MetaM <| Result (ExProd bt sα) q($a * $b) := do
-  Lean.Core.checkSystem decl_name%.toString
+    MetaM <| Result (ExProd bt sα) q($a * $b) :=
+  Lean.Core.checkSystem decl_name%.toString *>
   match va, vb with
-  | .const za, .const zb =>
+  | .const za, .const zb => do
     let ⟨_, zc, pf⟩ ← rc.mul za zb
     assumeInstancesCommute
     return ⟨_, .const zc, q($pf)⟩
-  | .mul (x := a₁) (e := a₂) va₁ va₂ va₃, vb@(.const _) =>
+  | .mul (x := a₁) (e := a₂) va₁ va₂ va₃, vb@(.const _) => do
     let ⟨_, vc, pc⟩ ← evalMulProd va₃ vb
     return ⟨_, .mul va₁ va₂ vc, q(mul_pf_left $a₁ $a₂ $pc)⟩
-  | va@(.const _), .mul (x := b₁) (e := b₂) vb₁ vb₂ vb₃ =>
+  | va@(.const _), .mul (x := b₁) (e := b₂) vb₁ vb₂ vb₃ => do
     let ⟨_, vc, pc⟩ ← evalMulProd va vb₃
     return ⟨_, .mul vb₁ vb₂ vc, q(mul_pf_right $b₁ $b₂ $pc)⟩
-  | .mul (x := xa) (e := ea) vxa vea va₂, .mul (x := xb) (e := eb) vxb veb vb₂ =>
+  | .mul (x := xa) (e := ea) vxa vea va₂, .mul (x := xb) (e := eb) vxb veb vb₂ => do
     have va := .mul vxa vea va₂; have vb := .mul vxb veb vb₂ -- FIXME: why does `va@(...)` fail?
     let ⟨ea', vea'⟩ := vea.toExProd
     let ⟨eb', veb'⟩ := veb.toExProd
@@ -661,16 +662,17 @@ theorem mul_add {d : R} (_ : (a : R) * b₁ = c₁) (_ : a * b₂ = c₂) (_ : c
     a * (b₁ + b₂) = d := by
   subst_vars; simp [_root_.mul_add]
 
-/-- Multiplies a monomial `va` to a polynomial `vb` to get a normalized result polynomial.
+/--
+Multiplies a monomial `va` to a polynomial `vb` to get a normalized result polynomial.
 
 * `a * 0 = 0`
 * `a * (b₁ + b₂) = (a * b₁) + (a * b₂)`
 -/
 def evalMul₁ {a b : Q($α)} (va : ExProd bt sα a) (vb : ExSum bt sα b) :
-    MetaM <| Result (ExSum bt sα) q($a * $b) := do
+    MetaM <| Result (ExSum bt sα) q($a * $b) :=
   match vb with
-  | .zero => return ⟨_, .zero, q(mul_zero $a)⟩
-  | .add vb₁ vb₂ =>
+  | .zero => do return ⟨_, .zero, q(mul_zero $a)⟩
+  | .add vb₁ vb₂ => do
     let ⟨_, vc₁, pc₁⟩ ← evalMulProd rc rcℕ va vb₁
     let ⟨_, vc₂, pc₂⟩ ← evalMul₁ va vb₂
     let ⟨_, vd, pd⟩ ← evalAdd rc rcℕ vc₁.toSum vc₂
@@ -681,16 +683,17 @@ theorem zero_mul (b : R) : 0 * b = 0 := by simp
 theorem add_mul {d : R} (_ : (a₁ : R) * b = c₁) (_ : a₂ * b = c₂) (_ : c₁ + c₂ = d) :
     (a₁ + a₂) * b = d := by subst_vars; simp [_root_.add_mul]
 
-/-- Multiplies two polynomials `va, vb` together to get a normalized result polynomial.
+/--
+Multiplies two polynomials `va, vb` together to get a normalized result polynomial.
 
 * `0 * b = 0`
 * `(a₁ + a₂) * b = (a₁ * b) + (a₂ * b)`
 -/
 def evalMul {a b : Q($α)} (va : ExSum bt sα a) (vb : ExSum bt sα b) :
-    MetaM <| Result (ExSum bt sα) q($a * $b) := do
+    MetaM <| Result (ExSum bt sα) q($a * $b) :=
   match va with
-  | .zero => return ⟨_, .zero, q(zero_mul $b)⟩
-  | .add va₁ va₂ =>
+  | .zero => do return ⟨_, .zero, q(zero_mul $b)⟩
+  | .add va₁ va₂ => do
     let ⟨_, vc₁, pc₁⟩ ← evalMul₁ rc rcℕ va₁ vb
     let ⟨_, vc₂, pc₂⟩ ← evalMul va₂ vb
     let ⟨_, vd, pd⟩ ← evalAdd rc rcℕ vc₁ vc₂
@@ -704,19 +707,20 @@ theorem neg_one_mul {R} [CommRing R] {a b : R} (_ : (-1 : R) * a = b) :
 theorem neg_mul {R} [CommRing R] (a₁ : R) (a₂) {a₃ b : R}
     (_ : -a₃ = b) : -(a₁ ^ a₂ * a₃) = a₁ ^ a₂ * b := by subst_vars; simp
 
-/-- Negates a monomial `va` to get another monomial.
+/--
+Negates a monomial `va` to get another monomial.
 
 * `-c = (-c)` (for `c` coefficient)
 * `-(a₁ * a₂) = a₁ * -a₂`
 -/
 def evalNegProd {a : Q($α)} (rα : Q(CommRing $α)) (va : ExProd bt sα a) :
-    MetaM <| Result (ExProd bt sα) q(-$a) := do
-  Lean.Core.checkSystem decl_name%.toString
+    MetaM <| Result (ExProd bt sα) q(-$a) :=
+  Lean.Core.checkSystem decl_name%.toString *>
   match va with
-  | .const za =>
+  | .const za => do
     let ⟨b, zb, pb⟩ ← rc.neg q($rα) za
     return ⟨b, .const zb,  q($pb)⟩
-  | .mul (x := a₁) (e := a₂) va₁ va₂ va₃ =>
+  | .mul (x := a₁) (e := a₂) va₁ va₂ va₃ => do
     let ⟨_, vb, pb⟩ ← evalNegProd rα va₃
     assumeInstancesCommute
     return ⟨_, .mul va₁ va₂ vb, q(neg_mul $a₁ $a₂ $pb)⟩
@@ -727,17 +731,20 @@ theorem neg_add {R} [CommRing R] {a₁ a₂ b₁ b₂ : R}
     (_ : -a₁ = b₁) (_ : -a₂ = b₂) : -(a₁ + a₂) = b₁ + b₂ := by
   subst_vars; simp [add_comm]
 
-/-- Negates a polynomial `va` to get another polynomial.
+/--
+Negates a polynomial `va` to get another polynomial.
 
 * `-0 = 0` (for `c` coefficient)
 * `-(a₁ + a₂) = -a₁ + -a₂`
 -/
 def evalNeg {a : Q($α)} (rα : Q(CommRing $α)) (va : ExSum bt sα a) :
-    MetaM <| Result (ExSum bt sα) q(-$a) := do
-  assumeInstancesCommute
+    MetaM <| Result (ExSum bt sα) q(-$a) :=
   match va with
-  | .zero => return ⟨_, .zero, q(neg_zero (R := $α))⟩
-  | .add va₁ va₂ =>
+  | .zero => do
+    assumeInstancesCommute
+    return ⟨_, .zero, q(neg_zero (R := $α))⟩
+  | .add va₁ va₂ => do
+    assumeInstancesCommute
     let ⟨_, vb₁, pb₁⟩ ← evalNegProd rc rα va₁
     let ⟨_, vb₂, pb₂⟩ ← evalNeg rα va₂
     return ⟨_, .add vb₁ vb₂, q(neg_add $pb₁ $pb₂)⟩
@@ -805,7 +812,8 @@ theorem add_pos_right {a₂ : ℕ} (a₁) (h : 0 < a₂) : 0 < a₁ + a₂ :=
 
 mutual -- partial only to speed up compilation
 
-/-- Attempts to prove that a polynomial expression in `ℕ` is positive.
+/--
+Attempts to prove that a polynomial expression in `ℕ` is positive.
 
 * Atoms are not (necessarily) positive
 * Sums defer to `ExSum.evalPos`
@@ -815,7 +823,8 @@ partial def ExBaseNat.evalPos {a : Q(ℕ)} (va : ExBaseNat a) : Option Q(0 < $a)
   | .atom _ => none
   | .sum va => va.evalPos
 
-/-- Attempts to prove that a monomial expression in `ℕ` is positive.
+/--
+Attempts to prove that a monomial expression in `ℕ` is positive.
 
 * `0 < c` (where `c` is a numeral) is true by the normalization invariant (`c` is not zero)
 * `0 < x ^ e * b` if `0 < x` and `0 < b`
@@ -833,7 +842,8 @@ partial def ExProdNat.evalPos {a : Q(ℕ)} (va : ExProdNat a) : Option Q(0 < $a)
     let pa₂ ← va₂.evalPos
     some q(mul_exp_pos $ea₁ $pa₁ $pa₂)
 
-/-- Attempts to prove that a polynomial expression in `ℕ` is positive.
+/--
+Attempts to prove that a polynomial expression in `ℕ` is positive.
 
 * `0 < 0` fails
 * `0 < a + b` if `0 < a` or `0 < b`
@@ -901,11 +911,11 @@ theorem mul_pow_mul {ea₁ b c₁ : ℕ} {xa₁ c₃ d : R} (_ : ea₁ * b = c�
   subst_vars; simp [_root_.mul_pow, pow_mul, Nat.rawCast]
 
 -- needed to lift from `OptionT CoreM` to `OptionT MetaM`
-private local instance {m m'} [Monad m] [Monad m'] [MonadLiftT m m'] :
-    MonadLiftT (OptionT m) (OptionT m') where
+private local instance {m m'} [MonadLiftT m m'] : MonadLiftT (OptionT m) (OptionT m') where
   monadLift x := OptionT.mk x.run
 
-/-- There are several special cases when exponentiating monomials:
+/--
+There are several special cases when exponentiating monomials:
 
 * `1 ^ n = 1`
 * `x ^ y = (x ^ y)` when `x` is a constant (Note this may fail if e.g. `y` is not a constant)
@@ -916,9 +926,9 @@ In all other cases we use `evalPowProdAtom`.
 def evalPowProd {a : Q($α)} {b : Q(ℕ)} (va : ExProd bt sα a) (vb : ExProdNat b) :
     MetaM <| Result (ExProd bt sα) q($a ^ $b) := do
   Lean.Core.checkSystem decl_name%.toString
-  let res : OptionT MetaM (Result (ExProd bt sα) q($a ^ $b)) := do
+  let res : OptionT MetaM (Result (ExProd bt sα) q($a ^ $b)) :=
     match va with
-    | va@(.const za) =>
+    | va@(.const za) => do
       match rc.isOne za with
       | .some pf =>
         return ⟨_, va, q(one_pow $b $pf)⟩
@@ -926,7 +936,7 @@ def evalPowProd {a : Q($α)} {b : Q(ℕ)} (va : ExProd bt sα a) (vb : ExProdNat
         -- NOTE: rc.pow may fail, e.g. for `ring` when `vb` is not a constant.
         let ⟨_, zc, pc⟩ ← rc.pow za vb
         return ⟨_, .const zc, q($pc)⟩
-    | .mul vxa₁ (e := ea₁) vea₁ va₂ =>
+    | .mul vxa₁ (e := ea₁) vea₁ va₂ => do
       let ⟨ea₁', vea₁'⟩ := vea₁.toExProd
       let ⟨b', vb'⟩ := vb.toExProd
       let ⟨c₁, vc₁, pc₁⟩ ← evalMulProd rcℕ rcℕ vea₁' vb'
@@ -961,7 +971,8 @@ theorem coeff_mul {a₃ c₂ k : ℕ}
     (a₁ a₂ : ℕ) (_ : a₃ = c₂ * k) : a₁ ^ a₂ * a₃ = (a₁ ^ a₂ * c₂) * k := by
   subst_vars; rw [mul_assoc]
 
-/-- Given a monomial expression `va`, splits off the leading coefficient `k` and the remainder
+/--
+Given a monomial expression `va`, splits off the leading coefficient `k` and the remainder
 `e'`, stored in the `ExtractCoeff` structure.
 
 * `c = 1 * c` (if `c` is a constant)
@@ -994,7 +1005,8 @@ theorem pow_nat {b c k : ℕ} {d e : R} (_ : b = c * k) (_ : a ^ c = d) (_ : d ^
     (a : R) ^ b = e := by
   subst_vars; simp [pow_mul]
 
-/-- Exponentiates a polynomial `va` by a monomial `vb`, including several special cases.
+/--
+Exponentiates a polynomial `va` by a monomial `vb`, including several special cases.
 
 * `a ^ 1 = a`
 * `0 ^ e = 0` if `0 < e`
@@ -1005,15 +1017,15 @@ Otherwise `a ^ b` is just encoded as `a ^ b * 1 + 0` using `evalPowAtom`.
 -/
 partial def evalPow₁ {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExProdNat b) :
     MetaM <| Result (ExSum bt sα) q($a ^ $b) := do
-  let notPowOne : MetaM <| Result (ExSum bt sα) q($a ^ $b) := do
+  let notPowOne : MetaM <| Result (ExSum bt sα) q($a ^ $b) :=
     match va with
-    | .zero => match vb.evalPos with
+    | .zero => do match vb.evalPos with
       | some p => return ⟨_, .zero, q(zero_pow (R := $α) $p)⟩
       | none => return evalPowAtom rc (.sum .zero) vb
-    | ExSum.add va .zero => -- TODO: using `.add` here takes a while to compile?
+    | ExSum.add va .zero => do -- TODO: using `.add` here takes a while to compile?
       let ⟨_, vc, pc⟩ ← evalPowProd rc rcℕ va vb
       return ⟨_, vc.toSum, q(single_pow $pc)⟩
-    | va =>
+    | va => do
       -- FIXME: condition used to be k.coeff > 1. Should go back to something like this.
       let ⟨k, _, vc, pc⟩ := extractCoeff rcℕ vb
       if k.natLit! > 1 then
@@ -1023,7 +1035,7 @@ partial def evalPow₁ {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExP
       else
         return evalPowAtom rc (.sum va) vb
   match vb with
-  | .const zb =>
+  | .const zb => do
     match rcℕ.isOne zb with
     | .some pf =>
       assumeInstancesCommute
@@ -1039,19 +1051,20 @@ theorem pow_add {b₁ b₂ : ℕ} {d : R}
     (_ : a ^ b₁ = c₁) (_ : a ^ b₂ = c₂) (_ : c₁ * c₂ = d) : (a : R) ^ (b₁ + b₂) = d := by
   subst_vars; simp [_root_.pow_add]
 
-/-- Exponentiates two polynomials `va, vb`.
+/--
+Exponentiates two polynomials `va, vb`.
 
 * `a ^ 0 = 1`
 * `a ^ (b₁ + b₂) = a ^ b₁ * a ^ b₂`
 -/
 def evalPow {a : Q($α)} {b : Q(ℕ)} (va : ExSum bt sα a) (vb : ExSumNat b) :
-    MetaM <| Result (ExSum bt sα) q($a ^ $b) := do
+    MetaM <| Result (ExSum bt sα) q($a ^ $b) :=
   match vb with
-  | .zero =>
+  | .zero => do
     let ⟨_, one, pf⟩ := rc.one
     assumeInstancesCommute
     return ⟨_, (ExProd.const (one)).toSum, q(pow_zero $a $pf)⟩
-  | .add vb₁ vb₂ =>
+  | .add vb₁ vb₂ => do
     let ⟨_, vc₁, pc₁⟩ ← evalPow₁ rc rcℕ va vb₁
     let ⟨_, vc₂, pc₂⟩ ← evalPow va vb₂
     let ⟨_, vd, pd⟩ ← evalMul rc rcℕ vc₁ vc₂
@@ -1083,7 +1096,7 @@ theorem atom_pf (a : R) {e : ℕ} (hone : (nat_lit 1).rawCast = e)
 
 theorem atom_pf' (p : (a : R) = a') {e : ℕ} (hone : (nat_lit 1).rawCast = e)
     (hb : a' ^ e * (nat_lit 1).rawCast = b) :
-    a = b + 0 := by simp [← hone, ←hb, *]
+    a = b + 0 := by simp [← hone, ← hb, *]
 
 /--
 Evaluates an atom, an expression where `ring` can find no additional structure.
@@ -1127,16 +1140,17 @@ def evalInvAtom (a : Q($α)) : AtomM (Result (ExBase bt sα) q($a⁻¹)) := do
   let (i, ⟨b', _⟩) ← addAtomQ q($a⁻¹)
   pure ⟨b', ExBase.atom i, q(Eq.refl $b')⟩
 
-/-- Inverts a polynomial `va` to get a normalized result polynomial.
+/--
+Inverts a polynomial `va` to get a normalized result polynomial.
 
 * `c⁻¹ = (c⁻¹)` if `c` is a constant
 * `(a ^ b * c)⁻¹ = a⁻¹ ^ b * c⁻¹`
 -/
 def ExProd.evalInv {a : Q($α)} (czα : Option Q(CharZero $α)) (va : ExProd bt sα a) :
-    AtomM (Result (ExProd bt sα) q($a⁻¹)) := do
-  Lean.Core.checkSystem decl_name%.toString
+    AtomM (Result (ExProd bt sα) q($a⁻¹)) :=
+  Lean.Core.checkSystem decl_name%.toString *>
   match va with
-  | .const c =>
+  | .const c => do
     match ← rc.inv czα q($dsα) c with
     | some ⟨_, vd, pd⟩ => pure ⟨_, .const vd, q($pd)⟩
     | none =>
@@ -1152,7 +1166,8 @@ def ExProd.evalInv {a : Q($α)} (czα : Option Q(CharZero $α)) (va : ExProd bt 
     assumeInstancesCommute
     pure ⟨c, vc, q(inv_mul $pb₁ $pb₃ ($pb₁' ▸ $pc))⟩
 
-/-- Inverts a polynomial `va` to get a normalized result polynomial.
+/--
+Inverts a polynomial `va` to get a normalized result polynomial.
 
 * `0⁻¹ = 0`
 * `a⁻¹ = (a⁻¹)` if `a` is a nontrivial sum
@@ -1177,7 +1192,8 @@ theorem div_pf {R} [Semifield R] {a b c d : R}
     (_ : b⁻¹ = c) (_ : a * c = d) : a / b = d := by
   subst_vars; simp [div_eq_mul_inv]
 
-/-- Divides two polynomials `va, vb` to get a normalized result polynomial.
+/--
+Divides two polynomials `va, vb` to get a normalized result polynomial.
 
 * `a / b = a * b⁻¹`
 -/
@@ -1234,6 +1250,7 @@ or otherwise if it is an atom or something simplifiable via `norm_num`.
 We use this in `ring_nf` to avoid rewriting atoms unnecessarily.
 
 Returns:
+
 * `none` if `eval` would process `e` as an algebraic ring expression
 * `some none` if `eval` would treat `e` as an atom.
 * `some (some r)` if `eval` would not process `e` as an algebraic ring expression,
@@ -1270,10 +1287,11 @@ This is the main driver of `ring`, which calls out to `evalAdd`, `evalMul` etc.
 -/
 /- Note: Some other functions include similar `match` statement on all valid head symbols. Any
 changes to `eval` should be kept in sync:
+
 * `Common.isAtomOrDerivable`
 * `Algebra.collectScalarRings`
 -/
-partial def eval  {u : Lean.Level}
+partial def eval {u : Lean.Level}
     {α : Q(Type u)} {bt : Q($α) → Type} {sα : Q(CommSemiring $α)} (rc : RingCompute bt sα)
     (c : Cache sα) (e : Q($α)) : AtomM (Result (ExSum bt sα) e) := Lean.withIncRecDepth do
   let els := do

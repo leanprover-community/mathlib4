@@ -5,26 +5,27 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Hypercover.One
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
+public import Mathlib.CategoryTheory.Sites.Hypercover.One
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # `1`-hypercovers and (pre)sheaves of types
 
 In this file we provide some API for working with `1`-hypercovers for sheaves of types.
 
 ## Main declarations
 
-- `CategoryTheory.PreOneHypercover.IsStronglySheafFor`: A pre-`1`-hypercover `E`
+* `CategoryTheory.PreOneHypercover.IsStronglySheafFor`: A pre-`1`-hypercover `E`
   satisfies the strong sheaf condition for a presheaf of types `F` if
   `F` is a sheaf for the `0`-covering and separated for the `1`-coverings.
-- `CategoryTheory.PreOneHypercover.IsStronglySheafFor.amalgamate`: Glue
+* `CategoryTheory.PreOneHypercover.IsStronglySheafFor.amalgamate`: Glue
   a family of compatible sections along `E` if `E` satisfies the strong sheaf condition.
-- `CategoryTheory.PreOneHypercover.IsStronglySheafFor.isLimitMultifork`: If `E`
+* `CategoryTheory.PreOneHypercover.IsStronglySheafFor.isLimitMultifork`: If `E`
   satisfies the strong sheaf condition for `F`, then the multiequalizer diagram
   for `E` is limiting.
-
 -/
 
 universe w
@@ -41,6 +42,7 @@ namespace PreZeroHypercover
 
 variable {S : C}
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If the pre-`0`-hypercover `E` has pairwise pullbacks, the sections over the multifork
 associated to a presheaf of types are equivalent to the compatible families on `E`. -/
@@ -64,7 +66,7 @@ def sectionsEquivOfHasPullbacks (E : PreZeroHypercover S)
 lemma isLimit_toPreOneHypercover_type_iff (E : PreZeroHypercover.{w} S) [E.HasPullbacks]
     (F : Cᵒᵖ ⥤ Type*) :
     Nonempty (IsLimit <| E.toPreOneHypercover.multifork F) ↔ E.presieve₀.IsSheafFor F := by
-  rw [Multifork.isLimit_types_iff, Presieve.isSheafFor_ofArrows_iff_bijective_toCompabible,
+  rw [Multifork.isLimit_types_iff, Presieve.isSheafFor_ofArrows_iff_bijective_toCompatible,
     ← Function.Bijective.of_comp_iff' (E.sectionsEquivOfHasPullbacks F).symm.bijective]
   rfl
 
@@ -186,7 +188,7 @@ lemma IsStronglySheafFor.isSheafFor_sieve_of_pullback (h₁ : E.IsStronglySheafF
     have : t (g ≫ f) (by simp [hf]) = t (w ≫ E.f i) (by simp [heq, hf]) := by
       congr 1
       rw [heq]
-    simpa [← heq, ht' i, ← t.comp_of_compatible _ ht, this] using hs i w _
+    simpa [← heq, ht' i, ← t.comp_of_compatible _ ht, this] using! hs i w _
   · refine hunique _ fun i ↦ huniq _ _ fun Z g hg ↦ ?_
     simp [Presieve.FamilyOfElements.pullback, ← hy _ hg]
 
@@ -195,8 +197,8 @@ Being a sheaf for a presieve `R` is local on the target in the following sense: 
 is a pre-`1`-hypercover for which `F` is separated and a sheaf for the `0`-components, then to
 check that `F` is a sheaf for `R` it suffices to check:
 
-- `F` is a sheaf for the pullbacks of `R` along the maps from the `0`-components.
-- `F` is separated for the pullbacks of `R` along the maps from the `1`-components.
+* `F` is a sheaf for the pullbacks of `R` along the maps from the `0`-components.
+* `F` is separated for the pullbacks of `R` along the maps from the `1`-components.
 -/
 lemma IsStronglySheafFor.isSheafFor_of_pullback (h₁ : E.IsStronglySheafFor F)
     (h₂ : ∀ ⦃Y : C⦄ (f : Y ⟶ X), Presieve.IsSeparatedFor F (E.sieve₀.pullback f).arrows)

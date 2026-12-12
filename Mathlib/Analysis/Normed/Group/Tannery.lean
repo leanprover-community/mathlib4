@@ -5,8 +5,12 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Analysis.Real.Sqrt
+
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Tannery's theorem
@@ -21,7 +25,9 @@ measure-theoretic result.
 
 public section
 
-open Filter Topology
+open Filter
+
+open scoped Topology
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- **Tannery's theorem**: topological sums commute with termwise limits, when the norms of the
@@ -33,6 +39,7 @@ measure-theoretic result, e.g. `G` is not assumed to be an `ℝ`-vector space or
 and the limit is along an arbitrary filter rather than `atTop ℕ`.)
 
 See also:
+
 * `MeasureTheory.tendsto_integral_of_dominated_convergence` (for general integrals, but
   with more assumptions on `G`)
 * `continuous_tsum` (continuity of infinite sums in a parameter)
@@ -63,7 +70,7 @@ lemma tendsto_tsum_of_dominated_convergence {α β G : Type*} {𝓕 : Filter α}
   let ⟨S, hS⟩ := h_sum
   obtain ⟨T, hT⟩ : ∃ (T : Finset β), dist (∑ b ∈ T, bound b) S < ε / 3 := by
     rw [HasSum, Metric.tendsto_nhds] at hS
-    classical exact Eventually.exists <| hS _ (by positivity)
+    exact Eventually.exists <| hS _ (by positivity)
   have h1 : ∑' (k : (Tᶜ : Set β)), bound k < ε / 3 := by
     calc _ ≤ ‖∑' (k : (Tᶜ : Set β)), bound k‖ := Real.le_norm_self _
          _ = ‖S - ∑ b ∈ T, bound b‖           := congrArg _ ?_

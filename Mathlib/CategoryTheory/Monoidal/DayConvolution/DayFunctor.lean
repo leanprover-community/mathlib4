@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Day functors
 
@@ -17,10 +20,11 @@ from Day convolution. Such a setup is necessary as by default,
 the `MonoidalCategory` instance on `C ⥤ V` is the "pointwise" one,
 where the tensor product of `F` and `G` is the functor `x ↦ F.obj x ⊗ G.obj x`.
 
-## TODOs
-- Given a `LawfulDayConvolutionMonoidalCategoryStruct C V D`, show that
+## TODO
+
+* Given a `LawfulDayConvolutionMonoidalCategoryStruct C V D`, show that
   ι induces a monoidal functor `D ⥤ (C ⊛⥤ V)`.
-- Specialize to the case `V := Type _`, and prove a universal property stating
+* Specialize to the case `V := Type _`, and prove a universal property stating
   that for every monoidal category `W` with suitable colimits,
   colimit-preserving monoidal functors `(Cᵒᵖ ⊛⥤ Type u) ⥤ W` are equivalent to
   monoidal functors `C ⥤ W`. Show that the Yoneda embedding is monoidal.
@@ -158,16 +162,15 @@ def tensorDesc {F G H : C ⊛⥤ V}
 
 lemma η_comp_tensorDec {F G H : C ⊛⥤ V}
     (α : F.functor ⊠ G.functor ⟶ tensor C ⋙ H.functor) :
-   η F G ≫ Functor.whiskerLeft _ (tensorDesc α).natTrans = α :=
+    η F G ≫ Functor.whiskerLeft _ (tensorDesc α).natTrans = α :=
   Functor.descOfIsLeftKanExtension_fac _ _ _ _
 
 @[reassoc (attr := simp)]
 lemma η_comp_tensorDesc_app {F G H : C ⊛⥤ V}
     (α : F.functor ⊠ G.functor ⟶ tensor C ⋙ H.functor) (x y : C) :
-   (η F G).app (x, y) ≫ (tensorDesc α).natTrans.app (x ⊗ y) = α.app (x, y) :=
-  Functor.descOfIsLeftKanExtension_fac_app _ _ _ _ _
+    (η F G).app (x, y) ≫ (tensorDesc α).natTrans.app (x ⊗ y) = α.app (x, y) :=
+  Functor.descOfIsLeftKanExtension_fac_app ..
 
-open LawfulDayConvolutionMonoidalCategoryStruct
 /-- An abstract isomorphism between `(F ⊗ G).functor` and the generic pointwise
 left Kan extension of `F.functor ⊠ G.functor` along the -/
 def isoPointwiseLeftKanExtension (F G : C ⊛⥤ V) :
@@ -177,13 +180,14 @@ def isoPointwiseLeftKanExtension (F G : C ⊛⥤ V) :
     (F ⊗ G).functor (η F G) _
     ((tensor C).pointwiseLeftKanExtensionUnit (F.functor ⊠ G.functor))
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma η_comp_isoPointwiseLeftKanExtension_hom (F G : C ⊛⥤ V) (x y : C) :
     (η F G).app (x, y) ≫ (isoPointwiseLeftKanExtension F G).hom.app (x ⊗ y) =
     Limits.colimit.ι
       (CostructuredArrow.proj (tensor C) (x ⊗ y) ⋙ F.functor ⊠ G.functor)
       (.mk (Y := (x, y)) <| 𝟙 (x ⊗ y)) := by
-  simpa [η, isoPointwiseLeftKanExtension] using
+  simpa [η, isoPointwiseLeftKanExtension] using!
     Functor.descOfIsLeftKanExtension_fac_app
       (F ⊗ G).functor (η F G) _
       ((tensor C).pointwiseLeftKanExtensionUnit (F.functor ⊠ G.functor)) (x, y)

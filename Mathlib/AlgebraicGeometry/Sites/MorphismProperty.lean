@@ -6,18 +6,18 @@ Authors: Christian Merten, Joël Riou, Adam Topaz
 module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
-public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.Sites.JointlySurjective
 public import Mathlib.CategoryTheory.Sites.MorphismProperty
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Site defined by a morphism property
 
 Given a multiplicative morphism property `P` that is stable under base change, we define the
 associated precoverage on the category of schemes, where coverings are given
 by jointly surjective families of morphisms satisfying `P`.
-
 -/
 
 @[expose] public section
@@ -30,14 +30,16 @@ namespace AlgebraicGeometry
 
 namespace Scheme
 
-/-- A morphism property of schemes is said to preserve joint surjectivity, if
+/--
+A morphism property of schemes is said to preserve joint surjectivity, if
 for any pair of morphisms `f : X ⟶ S` and `g : Y ⟶ S` where `g` satisfies `P`,
 any pair of points `x : X` and `y : Y` with `f x = g y` can be lifted to a point
 of `X ×[S] Y`.
 
 In later files, this will be automatic, since this holds for any morphism `g`
 (see `AlgebraicGeometry.Scheme.isJointlySurjectivePreserving`). But at
-this early stage in the import tree, we only know it for open immersions. -/
+this early stage in the import tree, we only know it for open immersions.
+-/
 class IsJointlySurjectivePreserving (P : MorphismProperty Scheme.{u}) where
   exists_preimage_fst_triplet_of_prop {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} [HasPullback f g]
     (hg : P g) (x : X) (y : Y) (h : f x = g y) :
@@ -50,11 +52,12 @@ lemma IsJointlySurjectivePreserving.exists_preimage_snd_triplet_of_prop
     (hf : P f) (x : X) (y : Y) (h : f x = g y) :
     ∃ a : ↑(pullback f g), pullback.snd f g a = y := by
   let iso := pullbackSymmetry f g
-  haveI : HasPullback g f := hasPullback_symmetry f g
+  have : HasPullback g f := hasPullback_symmetry f g
   obtain ⟨a, ha⟩ := exists_preimage_fst_triplet_of_prop hf y x h.symm
   use (pullbackSymmetry f g).inv a
   rwa [← Scheme.Hom.comp_apply, pullbackSymmetry_inv_comp_snd]
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : IsJointlySurjectivePreserving @IsOpenImmersion where
   exists_preimage_fst_triplet_of_prop {X Y S f g} _ hg x y h := by
     rw [← show _ = (pullback.fst _ _ : pullback f g ⟶ _).base from
@@ -88,7 +91,7 @@ lemma ofArrows_mem_precoverage_iff {S : Scheme.{u}} {ι : Type*} {X : ι → Sch
 @[simp]
 lemma singleton_mem_precoverage_iff {X S : Scheme.{u}} (f : X ⟶ S) :
     Presieve.singleton f ∈ precoverage P S ↔ Function.Surjective f.base ∧ P f := by
-  rw [← Presieve.ofArrows_pUnit.{_, _, 0}, ofArrows_mem_precoverage_iff]
+  rw [← Presieve.ofArrows_pUnit.{0}, ofArrows_mem_precoverage_iff]
   aesop
 
 lemma bot_mem_precoverage (X : Scheme.{u}) [IsEmpty X] : ⊥ ∈ Scheme.precoverage P X :=

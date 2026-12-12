@@ -6,8 +6,8 @@ Authors: Adam Topaz
 module
 
 public meta import Mathlib.Lean.Expr.Basic
+public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
-public meta import Mathlib.Tactic.Simps.Basic
 
 /-!
 # Associativity of products
@@ -56,7 +56,8 @@ partial def mkProdTree (e : Expr) : MetaM ProdTree :=
       let some u := (← whnfD <| ← inferType X).type? | throwError "Not a type{indentExpr X}"
       return .type X u
 
-/-- Given `P : ProdTree` representing an iterated product and `e : Expr` which
+/--
+Given `P : ProdTree` representing an iterated product and `e : Expr` which
 should correspond to a term of the iterated product, this will return
 a list, whose items correspond to the leaves of `P` (i.e. the types appearing in the product),
 where each item is the appropriate composition of `Prod.fst` and `Prod.snd` applied to `e`

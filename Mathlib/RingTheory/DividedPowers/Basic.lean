@@ -5,15 +5,14 @@ Authors: Antoine Chambert-Loir, María-Inés de Frutos—Fernández
 -/
 module
 
-public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Combinatorics.Enumerative.Bell
-public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-! # Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.
-A *divided power* structure on `I` is the datum of operations `a n ↦ dpow a n`
+A _divided power_ structure on `I` is the datum of operations `a n ↦ dpow a n`
 satisfying relations that model the intuitive formula `dpow n a = a ^ n / n !` and
 collected by the structure `DividedPowers`. The list of axioms is embedded in the structure:
 To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, extended by 0.
@@ -22,6 +21,7 @@ To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, e
 * `DividedPowers.dpow_mem` : `dpow n x ∈ I` for `n ≠ 0`
 
 For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
+
 * `DividedPowers.dpow_zero` : `dpow 0 x = 1`
 * `DividedPowers.dpow_one` : `dpow 1 x = 1`
 * `DividedPowers.dpow_add` :
@@ -45,14 +45,12 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 * [P. Berthelot (1974), *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
+* [P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_][BerthelotOgus-1978]
 
-* [P. Berthelot and A. Ogus (1978), *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
-
-* [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
-
-* [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
+* [N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_][Roby-1963]
+* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
 
 ## Discussion
 
@@ -60,9 +58,7 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
   but several ideals of the same ring might be considered.
   Without any explicit mention of the ideal, it is not clear whether such structures
   should be provided as instances.
-
 * We do not provide any notation such as `a ^[n]` for `dpow a n`.
-
 -/
 
 @[expose] public section
@@ -94,10 +90,10 @@ structure DividedPowers where
 variable (A) in
 /-- The canonical `DividedPowers` structure on the zero ideal -/
 noncomputable def dividedPowersBot : DividedPowers (⊥ : Ideal A) where
-  dpow n a := open Classical in ite (a = 0 ∧ n = 0) 1 0
+  dpow n a := open scoped Classical in ite (a = 0 ∧ n = 0) 1 0
   dpow_null {n a} ha := by
     simp only [mem_bot] at ha
-    rw [if_neg]
+    rw [ite_eq_right]
     exact not_and_of_not_left (n = 0) ha
   dpow_zero ha := by
     rw [mem_bot.mp ha]
@@ -119,21 +115,21 @@ noncomputable def dividedPowersBot : DividedPowers (⊥ : Ideal A) where
     rw [mem_bot.mp hx]
     simp only [mul_zero, true_and, mul_ite, mul_one]
     by_cases hn : n = 0
-    · rw [if_pos hn, hn, if_pos rfl, _root_.pow_zero]
-    · simp only [if_neg hn]
+    · rw [ite_eq_left hn, hn, ite_eq_left rfl, _root_.pow_zero]
+    · simp only [ite_eq_right hn]
   mul_dpow {m n x} hx := by
     rw [mem_bot.mp hx]
     simp only [true_and, mul_ite, mul_one, mul_zero, add_eq_zero]
     by_cases hn : n = 0
     · simp only [hn, ite_true, and_true, add_zero, choose_self, cast_one]
-    · rw [if_neg hn, if_neg]
+    · rw [ite_eq_right hn, ite_eq_right]
       exact not_and_of_not_right (m = 0) hn
   dpow_comp m {n a} hn ha := by
     rw [mem_bot.mp ha]
     simp only [true_and, ite_eq_right_iff, _root_.mul_eq_zero, mul_ite, mul_one, mul_zero]
     by_cases hm : m = 0
     · simp [hm, uniformBell_zero_left, hn]
-    · simp only [hm, and_false, ite_false, false_or, if_neg hn]
+    · simp only [hm, and_false, ite_false, false_or, ite_eq_right hn]
 
 lemma dividedPowersBot_dpow_eq [DecidableEq A] (n : ℕ) (a : A) :
     (dividedPowersBot A).dpow n a =
@@ -159,7 +155,7 @@ theorem DividedPowers.ext (hI : DividedPowers I) (hI' : DividedPowers I)
 theorem DividedPowers.coe_injective :
     Function.Injective (fun (h : DividedPowers I) ↦ (h : ℕ → A → A)) := fun hI hI' h ↦ by
   ext n x
-  exact congr_fun (congr_fun h n) x
+  congrm $h n x
 
 end DividedPowersDefinition
 
@@ -196,7 +192,7 @@ theorem exp_add (hI : DividedPowers I) (ha : a ∈ I) (hb : b ∈ I) :
 
 variable (hI : DividedPowers I)
 
-/- ## Rewriting lemmas -/
+/-! ## Rewriting lemmas -/
 
 theorem dpow_smul {n : ℕ} (ha : a ∈ I) :
     hI.dpow n (b • a) = b ^ n • hI.dpow n a := by
@@ -247,8 +243,8 @@ theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a 
       ← hJ.factorial_mul_dpow_eq_pow hb, ← hI.factorial_mul_dpow_eq_pow ha]
     ring
   | add x hx y hy hx' hy' =>
-    rw [hI.dpow_add (mul_le_right hx) (mul_le_right hy),
-      hJ.dpow_add (mul_le_left hx) (mul_le_left hy)]
+    rw [hI.dpow_add (mul_le_left hx) (mul_le_left hy),
+      hJ.dpow_add (mul_le_right hx) (mul_le_right hy)]
     apply sum_congr rfl
     intro k _
     rw [hx', hy']
@@ -351,11 +347,11 @@ theorem dpow_linearCombination {S : Type*} [CommSemiring S] [Algebra A S] {J : I
   rw [Algebra.smul_def, hJ.dpow_mul (hx i hi), ← map_pow, ← Algebra.smul_def]
 
 /-- Given a nonempty `s : Finset ι` and a family `r : ι → R` such that `r i ∈ I` for all `i ∈ S`,
-  one has `hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (s.card - 1) • (∏ i ∈ s, hI.dpow n (r i))`
+  one has `hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (#s - 1) • (∏ i ∈ s, hI.dpow n (r i))`
   for all `n : ℕ`. -/
 theorem dpow_prod {ι : Type*} {r : ι → A} {s : Finset ι} (hs : s.Nonempty)
     (hs' : ∀ i ∈ s, r i ∈ I) {n : ℕ} :
-    hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (s.card - 1) • (∏ i ∈ s, hI.dpow n (r i)) := by
+    hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (#s - 1) • (∏ i ∈ s, hI.dpow n (r i)) := by
   classical
   induction s using Finset.induction with
   | empty => simp_all
@@ -372,7 +368,7 @@ theorem dpow_prod {ι : Type*} {r : ι → A} {s : Finset ι} (hs : s.Nonempty)
         rw [mul_comm, pow_succ, mul_assoc, hI.factorial_mul_dpow_eq_pow]
         exact hs' a (mem_insert_self a s)
       · obtain ⟨j, hj⟩ := h
-        rw [Finset.prod_eq_prod_diff_singleton_mul hj]
+        rw [Finset.prod_eq_prod_sdiff_singleton_mul hj]
         exact I.mul_mem_left _ (hs' j (mem_insert_of_mem hj))
     · simp [not_nonempty_iff_eq_empty.mp h]
 

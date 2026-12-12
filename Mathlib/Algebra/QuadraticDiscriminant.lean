@@ -5,10 +5,14 @@ Authors: Zhouhang Zhou
 -/
 module
 
-public import Mathlib.Order.Filter.AtTopBot.Field
-public import Mathlib.Tactic.Field
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith.Frontend
+
+import Mathlib.Order.Filter.AtTopBot.Field
+import Mathlib.Tactic.Field
+import Mathlib.Tactic.LinearCombination
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Quadratic discriminants and roots of a quadratic
@@ -17,16 +21,16 @@ This file defines the discriminant of a quadratic and gives the solution to a qu
 
 ## Main definition
 
-- `discrim a b c`: the discriminant of a quadratic `a * (x * x) + b * x + c` is `b * b - 4 * a * c`.
+* `discrim a b c`: the discriminant of a quadratic `a * (x * x) + b * x + c` is `b * b - 4 * a * c`.
 
 ## Main statements
 
-- `quadratic_eq_zero_iff`: roots of a quadratic can be written as
+* `quadratic_eq_zero_iff`: roots of a quadratic can be written as
   `(-b + s) / (2 * a)` or `(-b - s) / (2 * a)`, where `s` is a square root of the discriminant.
-- `quadratic_ne_zero_of_discrim_ne_sq`: if the discriminant has no square root,
+* `quadratic_ne_zero_of_discrim_ne_sq`: if the discriminant has no square root,
   then the corresponding quadratic has no root.
-- `discrim_le_zero`: if a quadratic is always non-negative, then its discriminant is non-positive.
-- `discrim_le_zero_of_nonpos`, `discrim_lt_zero`, `discrim_lt_zero_of_neg`: versions of this
+* `discrim_le_zero`: if a quadratic is always non-negative, then its discriminant is non-positive.
+* `discrim_le_zero_of_nonpos`, `discrim_lt_zero`, `discrim_lt_zero_of_neg`: versions of this
   statement with other inequalities.
 
 ## Tags
@@ -139,7 +143,7 @@ theorem discrim_le_zero (h : ∀ x : K, 0 ≤ a * (x * x) + b * x + c) : discrim
       linarith
   -- if a > 0
   · have ha' : 0 ≤ 4 * a := mul_nonneg zero_le_four ha.le
-    convert neg_nonpos.2 (mul_nonneg ha' (h (-b / (2 * a)))) using 1
+    convert neg_nonpos.2 (mul_nonneg ha' (h (-b / (2 * a))))
     field
 
 lemma discrim_le_zero_of_nonpos (h : ∀ x : K, a * (x * x) + b * x + c ≤ 0) : discrim a b c ≤ 0 :=

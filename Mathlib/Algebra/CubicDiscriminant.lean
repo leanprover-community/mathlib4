@@ -33,8 +33,9 @@ This file defines cubic polynomials over a semiring and their discriminants over
 cubic, discriminant, polynomial, root
 -/
 
-@[expose] public section
+open scoped Finset
 
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +65,7 @@ instance [Zero R] : Zero (Cubic R) :=
 
 section Basic
 
-variable {P Q : Cubic R} {a b c d a' b' c' d' : R} [Semiring R]
+variable {P Q : Cubic R} {a b c d : R} [Semiring R]
 
 /-- Convert a cubic polynomial to a polynomial. -/
 def toPoly (P : Cubic R) : R[X] :=
@@ -82,7 +83,6 @@ theorem prod_X_sub_C_eq [CommRing S] {x y z : S} :
   rw [← one_mul <| X - C x, ← C_1, C_mul_prod_X_sub_C_eq, one_mul, one_mul, one_mul]
 
 /-! ### Coefficients -/
-
 
 section Coeff
 
@@ -233,20 +233,19 @@ end Coeff
 
 /-! ### Degrees -/
 
-
 section Degree
 
 /-- The equivalence between cubic polynomials and polynomials of degree at most three. -/
 @[simps]
 def equiv : Cubic R ≃ { p : R[X] // p.degree ≤ 3 } where
   toFun P := ⟨P.toPoly, degree_cubic_le⟩
-  invFun f := ⟨coeff f 3, coeff f 2, coeff f 1, coeff f 0⟩
+  invFun f := ⟨f.val.coeff 3, f.val.coeff 2, f.val.coeff 1, f.val.coeff 0⟩
   left_inv P := by ext <;> simp only [coeffs]
   right_inv f := by
     ext n
     obtain hn | hn := le_or_gt n 3
-    · interval_cases n <;> simp only <;> ring_nf <;> try simp only [coeffs]
-    · rw [coeff_eq_zero hn, (degree_le_iff_coeff_zero (f : R[X]) 3).mp f.2]
+    · interval_cases n <;> simp only <;> ring_nf <;> simp only [coeffs]
+    · rw [coeff_eq_zero hn, (degree_le_iff_coeff_zero (f : R[X]) 3).mp f.property]
       simpa using hn
 
 @[simp]
@@ -358,7 +357,6 @@ end Degree
 
 /-! ### Map across a homomorphism -/
 
-
 section Map
 
 variable [Semiring S] {φ : R →+* S}
@@ -380,7 +378,6 @@ open Multiset
 
 /-! ### Roots over an extension -/
 
-
 section Extension
 
 variable {P : Cubic R} [CommRing R] [CommRing S] {φ : R →+* S}
@@ -397,7 +394,7 @@ theorem mem_roots_iff [IsDomain R] (h0 : P.toPoly ≠ 0) (x : R) :
   rw [roots, mem_roots h0, IsRoot, toPoly]
   simp only [eval_C, eval_X, eval_add, eval_mul, eval_pow]
 
-theorem card_roots_le [IsDomain R] [DecidableEq R] : P.roots.toFinset.card ≤ 3 := by
+theorem card_roots_le [IsDomain R] [DecidableEq R] : #P.roots.toFinset ≤ 3 := by
   apply (toFinset_card_le P.toPoly.roots).trans
   by_cases hP : P.toPoly = 0
   · simp [hP]
@@ -408,7 +405,6 @@ end Extension
 variable {P : Cubic F} [Field F] [Field K] {φ : F →+* K} {x y z : K}
 
 /-! ### Roots over a splitting field -/
-
 
 section Split
 
@@ -454,7 +450,6 @@ end Split
 
 /-! ### Discriminant over a splitting field -/
 
-
 section Discriminant
 
 /-- The discriminant of a cubic polynomial. -/
@@ -487,14 +482,6 @@ theorem card_roots_of_discr_ne_zero [DecidableEq K] (ha : P.a ≠ 0) (h3 : (P.to
     (hd : P.discr ≠ 0) : (map φ P).roots.toFinset.card = 3 := by
   rwa [toFinset_card_of_nodup <| (discr_ne_zero_iff_roots_nodup ha h3).mp hd,
     ← splits_iff_card_roots ha]
-
-@[deprecated (since := "2025-10-20")] alias disc := discr
-@[deprecated (since := "2025-10-20")] alias disc_eq_prod_three_roots := discr_eq_prod_three_roots
-@[deprecated (since := "2025-10-20")] alias disc_ne_zero_iff_roots_ne := discr_ne_zero_iff_roots_ne
-@[deprecated (since := "2025-10-20")] alias disc_ne_zero_iff_roots_nodup :=
-  discr_ne_zero_iff_roots_nodup
-@[deprecated (since := "2025-10-20")] alias card_roots_of_disc_ne_zero :=
-  card_roots_of_discr_ne_zero
 
 end Discriminant
 

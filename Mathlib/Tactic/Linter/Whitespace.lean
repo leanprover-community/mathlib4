@@ -5,12 +5,15 @@ Authors: Damiano Testa
 -/
 module
 
+-- Import this linter explicitly to ensure that
+-- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 /-!
 # The `whitespace` linter
 
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 -/
@@ -23,6 +26,7 @@ namespace Mathlib.Linter
 
 /--
 The `whitespace` linter emits a warning if
+
 * either a command does not start at the beginning of a line;
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 
@@ -38,13 +42,6 @@ example (a: Nat) {R:Type}  [Add  R] : <not linted part>
 public register_option linter.style.whitespace : Bool := {
   defValue := false
   descr := "enable the whitespace linter"
-}
-
-/-- Deprecated in favour of `linter.style.whitespace` -/
-@[deprecated linter.style.whitespace (since := "2026-01-07")]
-public register_option linter.style.commandStart : Bool := {
-  defValue := false
-  descr := "deprecated: use the `linter.style.whitespace` option instead"
 }
 
 /-- If the `linter.style.whitespace.verbose` option is `true`, the `whitespace` linter
@@ -110,6 +107,7 @@ instance : ToString FormatError where
 
 /--
 Produces a `FormatError` from the input data.  It expects
+
 * `ls` to be a "user-typed" string;
 * `ms` to be a "pretty-printed" string;
 * `msg` to be a custom error message, such as `extra space` or `remove line break`;
@@ -287,7 +285,8 @@ def getUnlintedRanges (a : Array SyntaxNodeKind) :
       curr
   | curr, _ => curr
 
-/-- Given a `HashSet` of `Lean.Syntax.Range`s `rgs` and a further `Lean.Syntax.Range` `rg`,
+/--
+Given a `HashSet` of `Lean.Syntax.Range`s `rgs` and a further `Lean.Syntax.Range` `rg`,
 `isOutside rgs rg` returns `false` if and only if `rgs` contains a range that completely contains
 `rg`.
 
@@ -296,7 +295,8 @@ The linter uses this to figure out which nodes should be ignored.
 def isOutside (rgs : Std.HashSet Lean.Syntax.Range) (rg : Lean.Syntax.Range) : Bool :=
   rgs.all fun {start := a, stop := b} ↦ !(a ≤ rg.start && rg.stop ≤ b)
 
-/-- `mkWindow orig start ctx` extracts from `orig` a string that starts at the first
+/--
+`mkWindow orig start ctx` extracts from `orig` a string that starts at the first
 non-whitespace character before `start`, then expands to cover `ctx` more characters
 and continues still until the first non-whitespace character.
 
@@ -304,7 +304,7 @@ In essence, it extracts the substring of `orig` that begins at `start`, continue
 characters plus expands left and right until it encounters the first whitespace character,
 to avoid cutting into "words".
 
-*Note*. `start` is the number of characters *from the right* where our focus is!
+_Note_. `start` is the number of characters _from the right_ where our focus is!
 -/
 public def mkWindow (orig : String) (start ctx : Nat) : String :=
   let head := orig.dropEnd (start + 1) -- `orig`, up to one character before the discrepancy
@@ -333,14 +333,14 @@ def whitespaceLinter : Linter where run := withSetOptionIn fun stx ↦ do
     return
   let some upTo := CommandStart.endPos stx | return
 
-  let fmt : Option Format := ←
+  let fmt : Option Format ←
       try
-        liftCoreM <| PrettyPrinter.ppCategory `command stx
+        liftCoreM <| some <$> PrettyPrinter.ppCategory `command stx
       catch _ =>
         Linter.logLintIf linter.style.whitespace.verbose (stx.getHead?.getD stx)
           m!"The `whitespace` linter had some parsing issues: \
             feel free to silence it and report this error!"
-        return none
+        pure none
   if let some fmt := fmt then
     let st := fmt.pretty
     let origSubstring := stx.getSubstring?.getD default

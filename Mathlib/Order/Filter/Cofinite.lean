@@ -5,16 +5,18 @@ Authors: Johannes Hölzl, Jeremy Avigad, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Finite.Prod
-public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.FiniteSupport.Defs
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Set.Finite.Lemmas
-public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.CountablyGenerated
 public import Mathlib.Order.Filter.Ker
 public import Mathlib.Order.Filter.Pi
 public import Mathlib.Order.Filter.Prod
-public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Heyting.Boundary
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The cofinite filter
@@ -156,7 +158,8 @@ theorem univ_pi_mem_pi {α : ι → Type*} {s : ∀ i, Set (α i)} {l : ∀ i, F
   else
     exact ha i hi
 
-/-- Given a family of maps `f i : α i → β i` and a family of filters `l i : Filter (α i)`,
+/--
+Given a family of maps `f i : α i → β i` and a family of filters `l i : Filter (α i)`,
 if all but finitely many of `f i` are surjective,
 then the indexed product of `f i`s maps the indexed product of the filters `l i`
 to the indexed products of their pushforwards under individual `f i`s.
@@ -178,7 +181,8 @@ theorem map_piMap_pi {α β : ι → Type*} {f : ∀ i, α i → β i}
   · filter_upwards [hf, hI.compl_mem_cofinite] with i hsurj (hiI : i ∉ I)
     simp [hiI, hsurj.range_eq]
 
-/-- Given finite families of maps `f i : α i → β i` and of filters `l i : Filter (α i)`,
+/--
+Given finite families of maps `f i : α i → β i` and of filters `l i : Filter (α i)`,
 the indexed product of `f i`s maps the indexed product of the filters `l i`
 to the indexed products of their pushforwards under individual `f i`s.
 
@@ -197,22 +201,25 @@ lemma Set.Finite.cofinite_inf_principal_compl {s : Set α} (hs : s.Finite) :
     cofinite ⊓ 𝓟 sᶜ = cofinite := by
   simpa using hs.compl_mem_cofinite
 
-lemma Set.Finite.cofinite_inf_principal_diff {s t : Set α} (ht : t.Finite) :
+lemma Set.Finite.cofinite_inf_principal_sdiff {s t : Set α} (ht : t.Finite) :
     cofinite ⊓ 𝓟 (s \ t) = cofinite ⊓ 𝓟 s := by
-  rw [diff_eq, ← inf_principal, ← inf_assoc, inf_right_comm, ht.cofinite_inf_principal_compl]
+  rw [sdiff_eq, ← inf_principal, ← inf_assoc, inf_right_comm, ht.cofinite_inf_principal_compl]
+
+@[deprecated (since := "2026-06-03")]
+alias Set.Finite.cofinite_inf_principal_diff := Set.Finite.cofinite_inf_principal_sdiff
 
 /-- For natural numbers the filters `Filter.cofinite` and `Filter.atTop` coincide. -/
 theorem Nat.cofinite_eq_atTop : @cofinite ℕ = atTop := by
   refine le_antisymm ?_ atTop_le_cofinite
   refine atTop_basis.ge_iff.2 fun N _ => ?_
-  simpa only [mem_cofinite, compl_Ici] using finite_lt_nat N
+  simpa only [mem_cofinite, compl_Ici] using! finite_lt_nat N
 
 theorem Nat.frequently_atTop_iff_infinite {p : ℕ → Prop} :
     (∃ᶠ n in atTop, p n) ↔ Set.Infinite { n | p n } := by
   rw [← Nat.cofinite_eq_atTop, frequently_cofinite_iff_infinite]
 
 lemma Nat.eventually_pos : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < k :=
-  Filter.eventually_of_mem (Filter.mem_atTop_sets.mpr ⟨1, fun _ hx ↦ hx⟩) (fun _ hx ↦ hx)
+  Filter.eventually_atTop.2 ⟨1, fun _ hx ↦ hx⟩
 
 theorem Filter.Tendsto.exists_within_forall_le {α β : Type*} [LinearOrder β] {s : Set α}
     (hs : s.Nonempty) {f : α → β} (hf : Filter.Tendsto f Filter.cofinite Filter.atTop) :
@@ -275,6 +282,11 @@ lemma Function.update_eventuallyEq [DecidableEq α] (f : α → β) (a : α) (b 
 lemma Function.update_eventuallyEq_cofinite [DecidableEq α] (f : α → β) (a : α) (b : β) :
     Function.update f a b =ᶠ[cofinite] f :=
   (Function.update_eventuallyEq f a b).filter_mono (by simp)
+
+/-- A function tendsto 0 along the cofinite filter iff it has finite support. -/
+lemma tendsto_cofinite_pure_iff {f : α → β} [Zero β] :
+    Tendsto f cofinite (pure 0) ↔ f.HasFiniteSupport := by
+  simp [Function.HasFiniteSupport, Function.support]
 
 variable {f : Filter α}
 

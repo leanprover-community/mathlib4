@@ -5,8 +5,11 @@ Authors: Christopher Hoskin, Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Notation
+public import Mathlib.Algebra.Order.Group.Unbundled.Abs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Positive & negative parts
@@ -26,18 +29,18 @@ element in a lattice ordered group.
 
 ## References
 
-* [Birkhoff, Lattice-ordered Groups][birkhoff1942]
-* [Bourbaki, Algebra II][bourbaki1981]
-* [Fuchs, Partially Ordered Algebraic Systems][fuchs1963]
-* [Zaanen, Lectures on "Riesz Spaces"][zaanen1966]
-* [Banasiak, Banach Lattices in Applications][banasiak]
+* {cite "birkhoff1942"}[Birkhoff, Lattice-ordered Groups]
+* {cite "bourbaki1981"}[Bourbaki, Algebra II]
+* {cite "fuchs1963"}[Fuchs, Partially Ordered Algebraic Systems]
+* {cite "zaanen1966"}[Zaanen, Lectures on "Riesz Spaces"]
+* {cite "banasiak"}[Banasiak, Banach Lattices in Applications]
 
 ## Tags
 
 positive part, negative part
 -/
 
-@[expose] public section
+public section
 
 open Function
 
@@ -46,19 +49,19 @@ variable {α : Type*}
 section Lattice
 variable [Lattice α]
 
-section Group
-variable [Group α] {a b : α}
+section DivInvMonoid
+variable [DivInvMonoid α] {a b : α}
 
-/-- The *positive part* of an element `a` in a lattice ordered group is `a ⊔ 1`, denoted `a⁺ᵐ`. -/
+/-- The _positive part_ of an element `a` in a lattice ordered group is `a ⊔ 1`, denoted `a⁺ᵐ`. -/
 @[to_additive
-/-- The *positive part* of an element `a` in a lattice ordered group is `a ⊔ 0`, denoted `a⁺`. -/]
+/-- The _positive part_ of an element `a` in a lattice ordered group is `a ⊔ 0`, denoted `a⁺`. -/]
 instance instOneLePart : OneLePart α where
   oneLePart a := a ⊔ 1
 
-/-- The *negative part* of an element `a` in a lattice ordered group is `a⁻¹ ⊔ 1`, denoted `a⁻ᵐ `.
+/-- The _negative part_ of an element `a` in a lattice ordered group is `a⁻¹ ⊔ 1`, denoted `a⁻ᵐ `.
 -/
 @[to_additive
-/-- The *negative part* of an element `a` in a lattice ordered group is `(-a) ⊔ 0`, denoted `a⁻`.
+/-- The _negative part_ of an element `a` in a lattice ordered group is `(-a) ⊔ 0`, denoted `a⁻`.
 -/]
 instance instLeOnePart : LeOnePart α where
   leOnePart a := a⁻¹ ⊔ 1
@@ -72,11 +75,11 @@ instance instLeOnePart : LeOnePart α where
 
 @[to_additive (attr := simp high)] lemma oneLePart_one : (1 : α)⁺ᵐ = 1 := sup_idem _
 
-@[to_additive (attr := simp)] lemma leOnePart_one : (1 : α)⁻ᵐ = 1 := by simp [leOnePart]
+@[to_additive (attr := simp) posPart_nonneg]
+lemma one_le_oneLePart (a : α) : 1 ≤ a⁺ᵐ := le_sup_right
 
-@[to_additive posPart_nonneg] lemma one_le_oneLePart (a : α) : 1 ≤ a⁺ᵐ := le_sup_right
-
-@[to_additive negPart_nonneg] lemma one_le_leOnePart (a : α) : 1 ≤ a⁻ᵐ := le_sup_right
+@[to_additive (attr := simp) negPart_nonneg]
+lemma one_le_leOnePart (a : α) : 1 ≤ a⁻ᵐ := le_sup_right
 
 -- TODO: `to_additive` guesses `nonposPart`
 @[to_additive le_posPart] lemma le_oneLePart (a : α) : a ≤ a⁺ᵐ := le_sup_left
@@ -108,11 +111,23 @@ lemma leOnePart_le_one' : a⁻ᵐ ≤ 1 ↔ a⁻¹ ≤ 1 := by simp [leOnePart]
 
 @[to_additive (attr := simp)] lemma oneLePart_inv (a : α) : a⁻¹⁺ᵐ = a⁻ᵐ := rfl
 
-@[to_additive (attr := simp)] lemma leOnePart_inv (a : α) : a⁻¹⁻ᵐ = a⁺ᵐ := by
-  simp [oneLePart, leOnePart]
-
 @[to_additive] lemma oneLePart_max (a b : α) : (max a b)⁺ᵐ = max a⁺ᵐ b⁺ᵐ := by
   simp [oneLePart, sup_sup_distrib_right]
+
+end DivInvMonoid
+
+section DivInvOneMonoid
+variable [DivInvOneMonoid α]
+
+@[to_additive (attr := simp)] lemma leOnePart_one : (1 : α)⁻ᵐ = 1 := by simp [leOnePart]
+
+end DivInvOneMonoid
+
+section Group
+variable [Group α] {a b : α}
+
+@[to_additive (attr := simp)] lemma leOnePart_inv (a : α) : a⁻¹⁻ᵐ = a⁺ᵐ := by
+  simp [oneLePart, leOnePart]
 
 section MulLeftMono
 variable [MulLeftMono α]
@@ -128,9 +143,7 @@ lemma leOnePart_eq_one : a⁻ᵐ = 1 ↔ 1 ≤ a := by simp [leOnePart_eq_one']
 @[to_additive] lemma leOnePart_le_one : a⁻ᵐ ≤ 1 ↔ 1 ≤ a := by simp [leOnePart]
 
 @[to_additive (attr := simp) negPart_pos] lemma one_lt_leOnePart (ha : a < 1) : 1 < a⁻ᵐ := by
-  rwa [leOnePart_eq_inv.2 ha.le, one_lt_inv']
-
-@[deprecated (since := "2025-10-25")] alias one_lt_ltOnePart := one_lt_leOnePart
+  simpa [leOnePart_eq_inv.2 ha.le]
 
 -- Bourbaki A.VI.12 Prop 9 a)
 @[to_additive (attr := simp)] lemma oneLePart_div_leOnePart (a : α) : a⁺ᵐ / a⁻ᵐ = a := by
@@ -200,8 +213,7 @@ variable [CommGroup α] [MulLeftMono α]
 -- Bourbaki A.VI.12 Prop 9 c)
 @[to_additive] lemma le_iff_oneLePart_leOnePart (a b : α) : a ≤ b ↔ a⁺ᵐ ≤ b⁺ᵐ ∧ b⁻ᵐ ≤ a⁻ᵐ := by
   refine ⟨fun h ↦ ⟨oneLePart_mono h, leOnePart_anti h⟩, fun h ↦ ?_⟩
-  rw [← oneLePart_div_leOnePart a, ← oneLePart_div_leOnePart b]
-  exact div_le_div'' h.1 h.2
+  grw [← oneLePart_div_leOnePart a, ← oneLePart_div_leOnePart b, h.1, h.2]
 
 @[to_additive abs_add_eq_two_nsmul_posPart]
 lemma mabs_mul_eq_oneLePart_sq (a : α) : |a|ₘ * a = a⁺ᵐ ^ 2 := by
@@ -223,12 +235,12 @@ end CommGroup
 end Lattice
 
 section DistribLattice
-variable [DistribLattice α] [Group α]
+variable [DistribLattice α]
 
-@[to_additive] lemma oneLePart_min (a b : α) : (min a b)⁺ᵐ = min a⁺ᵐ b⁺ᵐ := by
+@[to_additive] lemma oneLePart_min [DivInvMonoid α] (a b : α) : (min a b)⁺ᵐ = min a⁺ᵐ b⁺ᵐ := by
   simp [oneLePart, sup_inf_right]
 
-variable [MulLeftMono α] [MulRightMono α]
+variable [Group α] [MulLeftMono α] [MulRightMono α]
 
 @[to_additive] lemma leOnePart_max (a b : α) : (max a b)⁻ᵐ = min a⁻ᵐ b⁻ᵐ := by
   simp [leOnePart, inv_sup, sup_inf_right]
@@ -236,7 +248,10 @@ variable [MulLeftMono α] [MulRightMono α]
 end DistribLattice
 
 section LinearOrder
-variable [LinearOrder α] [Group α] {a b : α}
+variable [LinearOrder α] {a b : α}
+
+section DivInvMonoid
+variable [DivInvMonoid α]
 
 @[to_additive] lemma oneLePart_eq_ite : a⁺ᵐ = if 1 ≤ a then a else 1 := by
   rw [oneLePart_def, ← maxDefault, ← sup_eq_maxDefault]; simp_rw [sup_comm]
@@ -253,11 +268,13 @@ lemma oneLePart_of_one_lt_oneLePart (ha : 1 < a⁺ᵐ) : a⁺ᵐ = a := by
 
 @[to_additive (attr := simp)] lemma oneLePart_lt : a⁺ᵐ < b ↔ a < b ∧ 1 < b := sup_lt_iff
 
+end DivInvMonoid
+
 section covariantmul
-variable [MulLeftMono α]
+variable [Group α] [MulLeftMono α]
 
 @[to_additive] lemma leOnePart_eq_ite : a⁻ᵐ = if a ≤ 1 then a⁻¹ else 1 := by
-  simp_rw [← one_le_inv']; rw [leOnePart_def, ← maxDefault, ← sup_eq_maxDefault]; simp_rw [sup_comm]
+  simp_rw [← one_le_inv]; rw [leOnePart_def, ← maxDefault, ← sup_eq_maxDefault]; simp_rw [sup_comm]
 
 @[to_additive] lemma leOnePart_eq_ite_lt : a⁻ᵐ = if a < 1 then a⁻¹ else 1 := by
   grind [leOnePart_eq_ite, inv_one]
@@ -265,18 +282,16 @@ variable [MulLeftMono α]
 @[to_additive (attr := simp) negPart_pos_iff] lemma one_lt_leOnePart_iff : 1 < a⁻ᵐ ↔ a < 1 :=
   lt_iff_lt_of_le_iff_le <| (one_le_leOnePart _).ge_iff_eq'.trans leOnePart_eq_one
 
-@[deprecated (since := "2025-10-25")] alias one_lt_ltOnePart_iff := one_lt_leOnePart_iff
-
 variable [MulRightMono α]
 
 @[to_additive (attr := simp)] lemma leOnePart_lt : a⁻ᵐ < b ↔ b⁻¹ < a ∧ 1 < b :=
-  sup_lt_iff.trans <| by rw [inv_lt']
+  sup_lt_iff.trans <| by rw [inv_lt]
 
 end covariantmul
 end LinearOrder
 
 namespace Pi
-variable {ι : Type*} {α : ι → Type*} [∀ i, Lattice (α i)] [∀ i, Group (α i)]
+variable {ι : Type*} {α : ι → Type*} [∀ i, Lattice (α i)] [∀ i, DivInvMonoid (α i)]
 
 @[to_additive (attr := simp)] lemma oneLePart_apply (f : ∀ i, α i) (i : ι) : f⁺ᵐ i = (f i)⁺ᵐ := rfl
 @[to_additive (attr := simp)] lemma leOnePart_apply (f : ∀ i, α i) (i : ι) : f⁻ᵐ i = (f i)⁻ᵐ := rfl

@@ -5,9 +5,12 @@ Authors: Christian Merten
 -/
 module
 
+public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.CategoryTheory.Sites.Hypercover.One
-public import Mathlib.CategoryTheory.Filtered.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The category of `1`-hypercovers up to homotopy
@@ -17,14 +20,14 @@ In this file we define the category of `1`-hypercovers up to homotopy. This is t
 
 ## Main definitions
 
-- `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
+* `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
   morphisms `Xᵢ ⟶ Yₐ` where `Yₐ` is a component of the cover of `X_{f(i)} ×[S] X_{g(i)}`.
-- `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
+* `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
   with respect to a Grothendieck topology and morphisms up to homotopy.
 
 ## Main results
 
-- `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
+* `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
   category of `1`-hypercovers up to homotopy is cofiltered if `C` has pullbacks.
 -/
 
@@ -58,6 +61,7 @@ section
 
 variable {A : Type*} [Category* A]
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Homotopic refinements induce the same map on multiequalizers. -/
 lemma Homotopy.mapMultiforkOfIsLimit_eq
@@ -71,6 +75,7 @@ lemma Homotopy.mapMultiforkOfIsLimit_eq
     multicospanIndex_fst, multicospanShape_snd, multicospanIndex_snd] at heq
   simp [-Homotopy.wl, -Homotopy.wr, ← H.wl, ← H.wr, reassoc_of% heq]
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If `f : E ⟶ F` and `g : F ⟶ E` are refinement morphisms of pre-`1`-hypercovers such that
 the composition `g ≫ f` is homotopic to the identity, then if the multifork associated
@@ -145,6 +150,7 @@ noncomputable def cylinder (f g : E.Hom F) : PreOneHypercover.{max w w'} S where
   p₂ {p q} k := pullback.fst _ _ ≫ pullback.snd _ _
   w {_ _} k := by simp [pullback.condition]
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 lemma toPullback_cylinder {i j : (cylinder f g).I₀} (k : (cylinder f g).I₁ i j) :
     (cylinder f g).toPullback k = pullback.fst _ _ := by
@@ -168,6 +174,7 @@ lemma sieve₀_cylinder :
     exact ⟨_, pullback.lift v o hoo'.symm, (cylinder f g).f ⟨i, j⟩, Presieve.ofArrows.mk _,
       by simp⟩
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 lemma sieve₁'_cylinder (i j : Σ (i : E.I₀), F.I₁ (f.s₀ i) (g.s₀ i)) :
     (cylinder f g).sieve₁' i j =
@@ -184,7 +191,7 @@ lemma sieve₁'_cylinder (i j : Σ (i : E.I₀), F.I₁ (f.s₀ i) (g.s₀ i)) :
     simp_rw [← pullbackSymmetry_inv_comp_fst]
     apply (((cylinder f g).sieve₁' i j)).downward_closed
     rw [sieve₁']
-    convert Sieve.ofArrows_mk _ _ (ULift.up k)
+    convert! Sieve.ofArrows_mk _ _ (ULift.up k)
     simp [toPullback_cylinder f g ⟨k⟩]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -207,6 +214,7 @@ noncomputable def cylinderHom : (cylinder f g).Hom E where
     simp
   w₀ := by simp
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation): The homotopy of the morphisms `cylinder f g ⟶ E ⟶ F`. -/
 noncomputable def cylinderHomotopy :
@@ -246,6 +254,7 @@ namespace OneHypercover
 variable {S : C} {E : OneHypercover.{w} J S} {F : OneHypercover.{w'} J S}
 variable [HasPullbacks C]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Given two refinement morphism `f, g : E ⟶ F`, this is a `1`-hypercover `W` that
 admits a morphism `h : W ⟶ E` such that `h ≫ f` and `h ≫ g` are homotopic. Hence
 they become equal after quotienting out by homotopy. -/
@@ -297,15 +306,14 @@ variable {S : C}
 
 instance : Nonempty (J.HOneHypercover S) := ⟨⟨Nonempty.some inferInstance⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `C` has pullbacks, the category of `1`-hypercovers up to homotopy is cofiltered. -/
 instance isCofiltered_of_hasPullbacks [HasPullbacks C] : IsCofiltered (J.HOneHypercover S) where
   cone_objs {E F} :=
-    ⟨⟨E.1.inter F.1⟩, Quot.mk _ (PreOneHypercover.interFst _ _),
+    ⟨⟨E.as.inter F.as⟩, Quot.mk _ (PreOneHypercover.interFst _ _),
       Quot.mk _ (PreOneHypercover.interSnd _ _), ⟨⟩⟩
   cone_maps {X Y} f g := by
-    obtain ⟨(f : X.1 ⟶ Y.1), rfl⟩ := (toHOneHypercover J S).map_surjective f
-    obtain ⟨(g : X.1 ⟶ Y.1), rfl⟩ := (toHOneHypercover J S).map_surjective g
+    obtain ⟨(f : X.as ⟶ Y.as), rfl⟩ := (toHOneHypercover J S).map_surjective f
+    obtain ⟨(g : X.as ⟶ Y.as), rfl⟩ := (toHOneHypercover J S).map_surjective g
     obtain ⟨W, h, ⟨H⟩⟩ := OneHypercover.exists_nonempty_homotopy f g
     use (toHOneHypercover J S).obj W, (toHOneHypercover J S).map h
     rw [← Functor.map_comp, ← Functor.map_comp]

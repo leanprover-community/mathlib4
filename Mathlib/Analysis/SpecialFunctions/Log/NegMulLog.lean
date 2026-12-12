@@ -5,21 +5,24 @@ Authors: Rémy Degenne
 -/
 module
 
+public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Analysis.Convex.Deriv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The functions `x ↦ x * log x` and `x ↦ - x * log x`
 
 The purpose of this file is to record basic analytic properties of
-- `x ↦ x * log x`, called `mul_log` in theorem statements
-- `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
+
+* `x ↦ x * log x`, called `mul_log` in theorem statements
+* `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
 
 ## Main definitions
 
 * `negMulLog`: the function `x ↦ - x * log x` from `ℝ` to `ℝ`.
-
 -/
 
 @[expose] public section
@@ -50,7 +53,7 @@ lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
   rw [ContinuousAt, zero_mul]
   simp_rw [mul_comm _ (log _)]
   nth_rewrite 1 [← nhdsWithin_univ]
-  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp [em]
+  have : (Set.univ : Set ℝ) = Set.Iio 0 ∪ Set.Ioi 0 ∪ {0} := by ext; simp
   rw [this, nhdsWithin_union, nhdsWithin_union]
   simp only [nhdsWithin_singleton, Filter.tendsto_sup]
   refine ⟨⟨tendsto_log_mul_self_nhdsLT_zero, ?_⟩, ?_⟩
@@ -184,10 +187,10 @@ lemma negMulLog_mul (x y : ℝ) : negMulLog (x * y) = y * negMulLog x + x * negM
   ring
 
 @[fun_prop] lemma continuous_negMulLog : Continuous negMulLog := by
-  simpa only [negMulLog_eq_neg] using continuous_mul_log.neg
+  simpa only [negMulLog_eq_neg] using continuous_mul_log.fun_neg
 
 lemma differentiableOn_negMulLog : DifferentiableOn ℝ negMulLog {0}ᶜ := by
-  simpa only [negMulLog_eq_neg] using differentiableOn_mul_log.neg
+  simpa only [negMulLog_eq_neg] using! differentiableOn_mul_log.neg
 
 lemma differentiableAt_negMulLog_iff {x : ℝ} : DifferentiableAt ℝ negMulLog x ↔ x ≠ 0 := by
   constructor
@@ -222,7 +225,7 @@ lemma deriv2_negMulLog (x : ℝ) : deriv^[2] negMulLog x = -x⁻¹ := by
   rw [h]
 
 lemma strictConcaveOn_negMulLog : StrictConcaveOn ℝ (Set.Ici (0 : ℝ)) negMulLog := by
-  simpa only [negMulLog_eq_neg] using strictConvexOn_mul_log.neg
+  simpa only [negMulLog_eq_neg] using! strictConvexOn_mul_log.neg
 
 lemma concaveOn_negMulLog : ConcaveOn ℝ (Set.Ici (0 : ℝ)) negMulLog :=
   strictConcaveOn_negMulLog.concaveOn

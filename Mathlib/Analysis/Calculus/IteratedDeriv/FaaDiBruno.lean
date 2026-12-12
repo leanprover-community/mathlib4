@@ -5,8 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Iterated derivatives of compositions
@@ -15,17 +17,18 @@ In this file we specialize Faà di Bruno's formula to one-dimensional domain
 to deduce formulae for `iteratedDerivWithin k (g ∘ f) s x` for `k = 2` and `k = 3`.
 
 We use
-- `vcomp` for lemmas about the composition of `g : E → F` with `f : 𝕜 → E`;
-- `scomp` for lemmas about the composition of `g : 𝕜 → E` with `f : 𝕜 → 𝕜`;
-- `comp` for lemmas about the composition of `g : 𝕜 → 𝕜` with `f : 𝕜 → 𝕜`.
+
+* `vcomp` for lemmas about the composition of `g : E → F` with `f : 𝕜 → E`;
+* `scomp` for lemmas about the composition of `g : 𝕜 → E` with `f : 𝕜 → 𝕜`;
+* `comp` for lemmas about the composition of `g : 𝕜 → 𝕜` with `f : 𝕜 → 𝕜`.
 
 ## TODO
 
-- What `UniqueDiffOn` assumptions can be discarded?
-- In case of dimension 1 (and, more generally, in case of symmetric iterated derivatives),
+* What `UniqueDiffOn` assumptions can be discarded?
+* In case of dimension 1 (and, more generally, in case of symmetric iterated derivatives),
   some terms are equal.
   Add versions of Faà di Bruno's formula that take the symmetries into account.
-- Can we generalize `scomp`/`comp` to `f : 𝕜 → 𝕜'`,
+* Can we generalize `scomp`/`comp` to `f : 𝕜 → 𝕜'`,
   where `𝕜'` is a normed algebra over `𝕜`? E.g., `𝕜 = ℝ`, `𝕜' = ℂ`.
 
 Before starting to work on these TODOs, please contact Yury Kudryashov
@@ -71,7 +74,7 @@ theorem iteratedDerivWithin_vcomp_two
       fderivWithin 𝕜 g t (f x) (iteratedDerivWithin 2 f s x) := by
   rw [iteratedDerivWithin_vcomp_eq_sum_orderedFinpartition hg hf ht hs hx hst le_rfl]
   simp only [← (OrderedFinpartition.extendEquiv 1).sum_comp, Fintype.sum_sigma, Fintype.sum_unique,
-    OrderedFinpartition.default_eq, OrderedFinpartition.atomic_length, Fintype.sum_option]
+    OrderedFinpartition.default_eq, Fintype.sum_option]
   have : (Fin.cons 1 (fun _ ↦ 1) : Fin 2 → ℕ) = fun _ ↦ 1 :=
     funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
   simp [OrderedFinpartition.extendEquiv, OrderedFinpartition.extend,
@@ -86,6 +89,7 @@ theorem iteratedDeriv_vcomp_two (hg : ContDiffAt 𝕜 2 g (f x)) (hf : ContDiffA
   exact iteratedDerivWithin_vcomp_two hg hf uniqueDiffOn_univ
     uniqueDiffOn_univ (mem_univ x) (mapsTo_univ f _)
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem iteratedDerivWithin_vcomp_three
     (hg : ContDiffWithinAt 𝕜 3 g t (f x)) (hf : ContDiffWithinAt 𝕜 3 f s x)
