@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Shift.CommShift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Shifted morphisms
 
 Given a category `C` endowed with a shift by an additive monoid `M` and two

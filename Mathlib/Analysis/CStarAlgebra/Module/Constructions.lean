@@ -12,6 +12,9 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Topology.MetricSpace.Bilipschitz
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Constructions of Hilbert C⋆-modules
 
 In this file we define the following constructions of `CStarModule`s where `A` denotes a C⋆-algebra.
@@ -59,7 +62,7 @@ We provide a sanity check ensuring that these two instances are definitionally e
 that the `Inner ℂ ℂ` instance from `InnerProductSpace` is definitionally equal to the one inherited
 from the `CStarModule` instances.
 
-Note that `C⋆ᵐᵒᵈ(A, E)` is *already* equipped with a bornology and uniformity whenever `E` is
+Note that `C⋆ᵐᵒᵈ(A, E)` is _already_ equipped with a bornology and uniformity whenever `E` is
 (namely, the pullback of the respective structures through `WithCStarModule.equiv`), so in each of
 the above cases, it is necessary to temporarily instantiate `C⋆ᵐᵒᵈ(A, E)` with
 `CStarModule.normedAddCommGroup`, show the resulting type is bilipschitz equivalent to `E` via

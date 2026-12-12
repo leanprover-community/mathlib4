@@ -90,6 +90,12 @@ theorem IsLeast.dual (h : IsLeast s a) : IsGreatest (ofDual ⁻¹' s) (toDual a)
 theorem IsLUB.dual (h : IsLUB s a) : IsGLB (ofDual ⁻¹' s) (toDual a) :=
   h
 
+@[to_dual]
+theorem isLUB_ulift {s : Set (ULift α)} {a : ULift α} :
+    IsLUB s a ↔ IsLUB (ULift.up ⁻¹' s) a.down :=
+  ⟨fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩,
+    fun h ↦ ⟨fun _ hx ↦ h.1 hx, fun _ hb ↦ h.2 fun _ hx ↦ hb hx⟩⟩
+
 /-- If `a` is the least element of a set `s`, then subtype `s` is an order with bottom element. -/
 @[to_dual
 /-- If `a` is the greatest element of a set `s`, then subtype `s` is an order with top element. -/]
@@ -125,6 +131,7 @@ protected lemma IsCofinalFor.mono_left (hst : s ⊆ t) (htu : IsCofinalFor t u) 
 protected lemma IsCofinalFor.mono_right (htu : t ⊆ u) (hst : IsCofinalFor s t) :
     IsCofinalFor s u := hst.trans htu.isCofinalFor
 
+@[to_dual]
 lemma DirectedOn.isCofinalFor_fst_image_prod_snd_image {β : Type*} [Preorder β] {s : Set (α × β)}
     (hs : DirectedOn (· ≤ ·) s) : IsCofinalFor ((Prod.fst '' s) ×ˢ (Prod.snd '' s)) s := by
   rintro ⟨_, _⟩ ⟨⟨x, hx, rfl⟩, y, hy, rfl⟩
@@ -728,6 +735,11 @@ theorem exists_isLUB_iff_isLUB_sSup [OrderSupSet α] {s : Set α} :
     (∃ a, IsLUB s a) ↔ IsLUB s (sSup s) :=
   ⟨fun ⟨_, h⟩ ↦ h.isLUB_sSup, fun h ↦ ⟨_, h⟩⟩
 
+@[to_dual]
+theorem exists_isBot_iff_isBot_sSup_empty [OrderSupSet α] :
+    (∃ a : α, IsBot a) ↔ IsBot (sSup (∅ : Set α)) := by
+  simpa only [isLUB_empty_iff] using exists_isLUB_iff_isLUB_sSup (s := ∅)
+
 /-- Constructs an `OrderInfSet` from an `OrderSupSet` by defining the infimum of a set as the
 supremum of its lower bounds. -/
 @[to_dual
@@ -890,6 +902,11 @@ theorem IsLUB.sSup_eq {s : Set α} {a : α} (h : IsLUB s a) :
 theorem IsLUB.iSup_eq {f : ι → α} {a : α} (h : IsLUB (.range f) a) :
     iSup f = a :=
   h.sSup_eq
+
+@[to_dual]
+theorem IsLUB.iSup_set_eq {s : Set β} {f : β → α} (H : IsLUB (f '' s) a) :
+    ⨆ i : s, f i = a :=
+  (image_eq_range f s ▸ H).sSup_eq
 
 @[to_dual (attr := simp)]
 theorem sSup_singleton {a : α} : sSup {a} = a :=

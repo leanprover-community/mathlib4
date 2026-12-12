@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `NonUnitalSubring`s
 
@@ -141,8 +144,8 @@ instance : PartialOrder (NonUnitalSubring R) := .ofSetLike (NonUnitalSubring R)
 
 /-- The actual `NonUnitalSubring` obtained from an element of a `NonUnitalSubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R] [NonUnitalSubringClass S R]
-    (s : S) : NonUnitalSubring R where
+protected def ofClass {S R : Type*} [NonUnitalNonAssocRing R] [SetLike S R]
+    [NonUnitalSubringClass S R] (s : S) : NonUnitalSubring R where
   carrier := s
   add_mem' := add_mem
   zero_mem' := zero_mem _
@@ -207,6 +210,11 @@ theorem toNonUnitalSubsemiring_injective :
     Function.Injective (toNonUnitalSubsemiring : NonUnitalSubring R → NonUnitalSubsemiring R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
 
+@[simp]
+theorem toNonUnitalSubsemiring_inj {S T : NonUnitalSubring R} :
+    S.toNonUnitalSubsemiring = T.toNonUnitalSubsemiring ↔ S = T :=
+  toNonUnitalSubsemiring_injective.eq_iff
+
 @[gcongr, mono]
 theorem toNonUnitalSubsemiring_strictMono :
     StrictMono (toNonUnitalSubsemiring : NonUnitalSubring R → NonUnitalSubsemiring R) := fun _ _ =>
@@ -221,6 +229,11 @@ theorem toAddSubgroup_injective :
     Function.Injective (toAddSubgroup : NonUnitalSubring R → AddSubgroup R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
 
+-- Not `@[simp]` since `simp` can prove it via `toNonUnitalSubsemiring_inj`.
+theorem toAddSubgroup_inj {S T : NonUnitalSubring R} :
+    S.toAddSubgroup = T.toAddSubgroup ↔ S = T :=
+  toAddSubgroup_injective.eq_iff
+
 @[gcongr, mono]
 theorem toAddSubgroup_strictMono :
     StrictMono (toAddSubgroup : NonUnitalSubring R → AddSubgroup R) := fun _ _ => id
@@ -232,6 +245,11 @@ theorem toAddSubgroup_mono : Monotone (toAddSubgroup : NonUnitalSubring R → Ad
 theorem toSubsemigroup_injective :
     Function.Injective (toSubsemigroup : NonUnitalSubring R → Subsemigroup R)
   | _r, _s, h => ext (SetLike.ext_iff.mp h :)
+
+-- Not `@[simp]` since `simp` can prove it via `NonUnitalSubsemiring.toSubsemigroup_inj`.
+theorem toSubsemigroup_inj {S T : NonUnitalSubring R} :
+    S.toSubsemigroup = T.toSubsemigroup ↔ S = T :=
+  toSubsemigroup_injective.eq_iff
 
 @[gcongr, mono]
 theorem toSubsemigroup_strictMono :

@@ -1,11 +1,78 @@
-/*
+/-
 Copyright (c) 2022 Wojciech Nawrocki. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wojciech Nawrocki
-*/
+-/
+module
 
--- This is a Penrose (https://penrose.cs.cmu.edu/) style file for commutative diagrams.
+import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
+# Penrose programs for commutative diagrams
+
+This file defines the Penrose programs that `Mathlib.Tactic.Widget.CommDiag` uses to display
+commutative triangles and squares in the infoview. See `README.md` in this directory for why these
+programs are string literals.
+-/
+
+public section
+
+namespace Mathlib.Tactic.Widget.Penrose
+
+/-- The Penrose domain program for commutative diagrams. -/
+def commutativeDsl : String := r#"
+-- Any subclass can be the endpoint of a k-cell.
+type Targettable
+
+type Object <: Targettable
+type Cell <: Targettable
+
+-- We detect what kind of thing the targets are — objects or 1-cells or .. — and create a 1-cell
+-- or 2-cell or .. based on that.
+constructor MakeCell(Targettable A, Targettable B) -> Cell
+
+-- Positioning predicates. These implicitly determine a grid layout in the diagram by positioning
+-- objects relative to each other. For example, when f := MakeCell(A, B), IsRightHorizontal(f)
+-- places B to the right of A. The placement is always one grid unit away. If you need to position
+-- two objects further than that, do *not* use a position predicate. For example in the diagram
+-- A   E
+-- B C D
+-- if A/B, B/C, C/D, D/E are all positioned one grid unit away, A/E will automatically take up two.
+--
+-- We need specific, conjunctive predicates such as IsLeftUpDiagonal(f) instead of IsLeft(f) and
+-- IsUp(f) in order to fully determine the positioning.
+--
+-- Note that these do nothing when the targets are cells rather than objects.
+predicate IsLeftHorizontal(Cell)
+predicate IsRightHorizontal(Cell)
+predicate IsUpVertical(Cell)
+predicate IsDownVertical(Cell)
+
+predicate IsLeftUpDiagonal(Cell)
+predicate IsLeftDownDiagonal(Cell)
+predicate IsRightUpDiagonal(Cell)
+predicate IsRightDownDiagonal(Cell)
+
+-- Styling-only (non-positioning) predicates.
+predicate IsCurvedLeft(Cell)
+predicate IsCurvedRight(Cell)
+
+predicate IsLabelLeft(Cell)
+predicate IsLabelRight(Cell)
+
+predicate IsDashed(Cell)
+predicate IsMono(Cell)
+predicate IsEpi(Cell)
+predicate IsEmbedding(Cell)
+"#
+
+set_option linter.style.longLine false in
+set_option linter.longDeclaration false in
+/-- The Penrose style program for commutative diagrams. -/
+def commutativeSty : String := r#"
 const {
     -- Minimum size of a row/column in the object grid.
     gridMinSize = 50
@@ -289,3 +356,44 @@ forall Cell f; Targettable A; Targettable B
 where f := MakeCell(A, B); IsEmbedding(f) {
     override f.shape.startArrowhead = "loopup"
 }
+"#
+
+/-- The Penrose substance program for a commutative triangle. -/
+def triangleSub : String := r#"
+Object A,B,C
+Cell f := MakeCell(A,B)
+Cell g := MakeCell(B,C)
+Cell h := MakeCell(A,C)
+
+IsRightHorizontal(f)
+IsDownVertical(g)
+IsRightDownDiagonal(h)
+
+IsLabelLeft(f)
+IsLabelLeft(g)
+
+AutoLabel All
+"#
+
+/-- The Penrose substance program for a commutative square. -/
+def squareSub : String := r#"
+Object A,B,C,D
+Cell f := MakeCell(A,B)
+Cell g := MakeCell(B,C)
+Cell h := MakeCell(D,C)
+Cell i := MakeCell(A,D)
+
+IsRightHorizontal(f)
+IsDownVertical(g)
+IsRightHorizontal(h)
+IsDownVertical(i)
+
+IsLabelLeft(f)
+IsLabelLeft(g)
+IsLabelRight(h)
+IsLabelRight(i)
+
+AutoLabel All
+"#
+
+end Mathlib.Tactic.Widget.Penrose

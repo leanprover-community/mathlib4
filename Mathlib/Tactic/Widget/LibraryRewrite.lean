@@ -15,6 +15,9 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 meta import ProofWidgets.Component.OfRpcMethod
 import Mathlib.Tactic.NthRewrite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Point & click library rewriting
 
@@ -31,11 +34,12 @@ so that it can be pasted into the editor when selected by the user.
 The `RefinedDiscrTree` lookup groups the results by match pattern and gives a score to each pattern.
 This is used to display the results in sections. The sections are ordered by this score.
 Within each section, the lemmas are sorted by
-- rewrites with fewer extra goals come first
-- left-to-right rewrites come first
-- shorter lemma names come first
-- shorter replacement expressions come first (when taken as a string)
-- alphabetically ordered by lemma name
+
+* rewrites with fewer extra goals come first
+* left-to-right rewrites come first
+* shorter lemma names come first
+* shorter replacement expressions come first (when taken as a string)
+* alphabetically ordered by lemma name
 
 The lemmas are optionally filtered to avoid duplicate rewrites, or trivial rewrites. This
 is controlled by the filter button on the top right of the results.
@@ -45,20 +49,22 @@ When a rewrite lemma introduces new goals, these are shown after a `⊢`.
 ## TODO
 
 Ways to improve `rw??`:
-- Improve the logic around `nth_rw` and occurrences,
+
+* Improve the logic around `nth_rw` and occurrences,
   and about when to pass explicit arguments to the rewrite lemma.
   For example, we could only pass explicit arguments if that avoids using `nth_rw`.
   Performance may be a limiting factor for this.
   Currently, the occurrence is computed by `viewKAbstractSubExpr`.
-- Modify the interface to allow creating a whole `rw [.., ..]` chain, without having to go into
+* Modify the interface to allow creating a whole `rw [.., ..]` chain, without having to go into
   the editor in between. For this to work, we will need a more general syntax,
   something like `rw [..]??`, which would be pasted into the editor.
-- We could look for rewrites of partial applications of the selected expression.
+* We could look for rewrites of partial applications of the selected expression.
   For example, when clicking on `(f + g) x`, there should still be an `add_comm` suggestion.
 
 Ways to extend `rw??`:
-- Support generalized rewriting (`grw`)
-- Integrate rewrite search with the `calc?` widget so that a `calc` block can be created using
+
+* Support generalized rewriting (`grw`)
+* Integrate rewrite search with the `calc?` widget so that a `calc` block can be created using
   just point & click.
 -/
 

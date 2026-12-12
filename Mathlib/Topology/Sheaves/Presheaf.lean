@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.Topology.Sheaves.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presheaves on a topological space
 
@@ -17,14 +20,17 @@ We define `TopCat.Presheaf C X` simply as `(TopologicalSpace.Opens X)ᵒᵖ ⥤ 
 and inherit the category structure with natural transformations as morphisms.
 
 We define
+
 * Given `{X Y : TopCat.{w}}` and `f : X ⟶ Y`, we define
   `TopCat.Presheaf.pushforward C f : X.Presheaf C ⥤ Y.Presheaf C`,
   with notation `f _* ℱ` for `ℱ : X.Presheaf C`.
 
 and for `ℱ : X.Presheaf C` provide the natural isomorphisms
-* `TopCat.Presheaf.Pushforward.id : (𝟙 X) _* ℱ ≅ ℱ`
-* `TopCat.Presheaf.Pushforward.comp : (f ≫ g) _* ℱ ≅ g _* (f _* ℱ)`
-  along with their `@[simp]` lemmas.
+
+* `TopCat.Presheaf.Pushforward.id : (𝟙 X) _* ℱ ≅ ℱ`,
+* `TopCat.Presheaf.Pushforward.comp : (f ≫ g) _* ℱ ≅ g _* (f _* ℱ)`,
+
+along with their `@[simp]` lemmas.
 
 We also define the functors `pullback C f : Y.Presheaf C ⥤ X.Presheaf c`,
 and provide their adjunction at

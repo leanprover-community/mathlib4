@@ -10,10 +10,13 @@ public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stalks
 
-For a presheaf `F` on a topological space `X`, valued in some category `C`, the *stalk* of `F`
+For a presheaf `F` on a topological space `X`, valued in some category `C`, the _stalk_ of `F`
 at the point `x : X` is defined as the colimit of the composition of the inclusion of categories
 `(OpenNhds x)ᵒᵖ ⥤ (Opens X)ᵒᵖ` and the functor `F : (Opens X)ᵒᵖ ⥤ C`.
 For an open neighborhood `U` of `x`, we define the map `F.germ x : F.obj (op U) ⟶ F.stalk x` as the
@@ -79,6 +82,7 @@ def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
 /-- The stalk of a presheaf `F` at a point `x` is calculated as the colimit of the functor
 nbhds x ⥤ opens F.X ⥤ C
 -/
+@[implicit_reducible]
 def stalk (ℱ : X.Presheaf C) (x : X) : C :=
   (stalkFunctor C x).obj ℱ
 
@@ -142,18 +146,15 @@ theorem stalk_hom_ext (F : X.Presheaf C) {x} {Y : C} {f₁ f₂ : F.stalk x ⟶ 
   colimit.hom_ext fun U => by
     induction U with | op U => obtain ⟨U, hxU⟩ := U; exact ih U hxU
 
-set_option backward.isDefEq.respectTransparency false in -- This is needed in Geometry/RingedSpace/Stalks.lean
 @[reassoc (attr := simp)]
 theorem stalkFunctor_map_germ {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x ∈ U) (f : F ⟶ G) :
     F.germ U x hx ≫ (stalkFunctor C x).map f = f.app (op U) ≫ G.germ U x hx :=
   colimit.ι_map (whiskerLeft (OpenNhds.inclusion x).op f) (op ⟨U, hx⟩)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem stalkFunctor_map_germ_apply [ConcreteCategory C FC]
     {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x ∈ U) (f : F ⟶ G) (s) :
     (stalkFunctor C x).map f (F.germ U x hx s) = G.germ U x hx (f.app (op U) s) := by
-  rw [← ConcreteCategory.comp_apply, ← stalkFunctor_map_germ, ConcreteCategory.comp_apply]
-  rfl
+  rw [← ConcreteCategory.comp_apply, stalkFunctor_map_germ, ConcreteCategory.comp_apply]
 
 -- a variant of `stalkFunctor_map_germ_apply` that makes simpNF happy.
 @[simp]
@@ -377,7 +378,6 @@ theorem stalkSpecializes_comp (F : X.Presheaf C) {x y z : X} (h : x ⤳ y) (h' :
   ext
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem stalkSpecializes_stalkFunctor_map {F G : X.Presheaf C} (f : F ⟶ G) {x y : X} (h : x ⤳ y) :
     F.stalkSpecializes h ≫ (stalkFunctor C x).map f =
@@ -431,8 +431,6 @@ theorem exists_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x)
   intro s e
   exact ⟨V, m, s, e⟩
 
-@[deprecated (since := "2026-05-16")] alias germ_exist := exists_germ_eq
-
 /-- A version of `exists_germ_eq` that provides a section
 over a subset of a given open neighborhood. -/
 theorem exists_le_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x))
@@ -451,7 +449,6 @@ theorem germ_eq (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ U) (mV : 
   obtain ⟨W, iU, iV, e⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_iff.mp h
   exact ⟨(unop W).val, (unop W).property, iU.unop, iV.unop, e⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem stalkFunctor_map_injective_of_app_injective {F G : Presheaf C X} {f : F ⟶ G}
     (h : ∀ U : Opens X, Function.Injective (f.app (op U))) (x : X) :
     Function.Injective ((stalkFunctor C x).map f) := fun s t hst => by
@@ -576,7 +573,7 @@ theorem mono_iff_stalk_mono {F G : Sheaf C X} (f : F ⟶ G) :
   ⟨fun _ => stalk_mono_of_mono _, fun _ => mono_of_stalk_mono _⟩
 
 /-- For surjectivity, we are given an arbitrary section `t` and need to find a preimage for it.
-We claim that it suffices to find preimages *locally*. That is, for each `x : U` we construct
+We claim that it suffices to find preimages _locally_. That is, for each `x : U` we construct
 a neighborhood `V ≤ U` and a section `s : F.obj (op V)` such that `f.app (op V) s` and `t`
 agree on `V`. -/
 theorem app_surjective_of_injective_of_locally_surjective {F G : Sheaf C X} (f : F ⟶ G)
