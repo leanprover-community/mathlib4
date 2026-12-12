@@ -8,11 +8,14 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Contractions
 
-Given modules $M, N$ over a commutative ring $R$, this file defines the natural linear maps:
-$M^* \otimes M \to R$, $M \otimes M^* \to R$, and $M^* \otimes N → Hom(M, N)$, as well as proving
+Given modules $`M, N` over a commutative ring $`R`, this file defines the natural linear maps:
+$`M^* \otimes M \to R`, $`M \otimes M^* \to R`, and $`M^* \otimes N → Hom(M, N)`, as well as proving
 some basic properties of these maps.
 
 It also constructs linear equivalences between tensor products of hom modules and hom modules of
@@ -168,7 +171,7 @@ section Fintype
 variable [DecidableEq ι] [Fintype ι] (b : Basis ι R M)
 
 attribute [-ext] AlgebraTensorModule.curry_injective in
-/-- If `M` is free, the natural linear map $M^* ⊗ N → Hom(M, N)$ is an equivalence. This function
+/-- If `M` is free, the natural linear map $`M^* ⊗ N → Hom(M, N)` is an equivalence. This function
 provides this equivalence in return for a basis of `M`. -/
 -- We manually create simp-lemmas because `@[simps]` generates a malformed lemma
 noncomputable def dualTensorHomEquivOfBasis : Module.Dual R M ⊗[R] N ≃ₗ[R] M →ₗ[R] N :=
@@ -280,7 +283,7 @@ lemma dualTensorHom_bijective : Function.Bijective (dualTensorHom R M N) := by
     congrm φ ($eq x)
 
 variable (R M N) in
-/-- If `M` is finite projective, the natural map $M^* ⊗ N → Hom(M, N)$ is an equivalence. -/
+/-- If `M` is finite projective, the natural map $`M^* ⊗ N → Hom(M, N)` is an equivalence. -/
 noncomputable def dualTensorHomEquiv : Dual R M ⊗[R] N ≃ₗ[R] M →ₗ[R] N :=
   .ofBijective (dualTensorHom R M N) dualTensorHom_bijective
 

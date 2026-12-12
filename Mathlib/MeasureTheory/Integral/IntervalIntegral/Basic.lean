@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Topology
 
 import Mathlib.Algebra.Order.Interval.Set.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral over an interval
 
@@ -40,7 +43,7 @@ three possible intervals with the same endpoints for two reasons:
   `f` is integrable on each interval; in particular, it works even if the measure `μ` has an atom
   at `b`; this rules out `Set.Ioo` and `Set.Icc` intervals;
 * with this definition for a probability measure `μ`, the integral `∫ x in a..b, 1 ∂μ` equals
-  the difference $F_μ(b)-F_μ(a)$, where $F_μ(a)=μ(-∞, a]$ is the
+  the difference $`F_μ(b)-F_μ(a)`, where $`F_μ(a)=μ(-∞, a]` is the
   [cumulative distribution function](https://en.wikipedia.org/wiki/Cumulative_distribution_function)
   of `μ`.
 

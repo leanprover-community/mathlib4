@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relative rank of subfields and intermediate fields
 
@@ -311,8 +314,8 @@ theorem relfinrank_sup_left_le (h : A.relfinrank B ≠ 0) :
 variable {A B} in
 /-- If `A.relrank B` is finite, adjoining `C` to both sides does not increase relative rank.
 
-If finiteness doesn't hold, counterexamples can be found: take $A = ℚ$, $B = ℚ(t)$ and $C = ℝ$ as
-subfields of $ℝ(t)$, we have $[B ⊔ C : A ⊔ C] = [ℝ(t) : ℝ] = 𝔠 > ℵ₀ = [B : A]$
+If finiteness doesn't hold, counterexamples can be found: take $`A = ℚ`, $`B = ℚ(t)` and $`C = ℝ` as
+subfields of $`ℝ(t)`, we have $`[B ⊔ C : A ⊔ C] = [ℝ(t) : ℝ] = 𝔠 > ℵ₀ = [B : A]`
 -/
 theorem relrank_sup_sup_le (h : A.relrank B < ℵ₀) : (A ⊔ C).relrank (B ⊔ C) ≤ A.relrank B := by
   have h1 : (A ⊓ B ⊔ C).relrank B ≤ A.relrank B :=
