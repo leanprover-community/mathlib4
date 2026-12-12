@@ -98,6 +98,12 @@ theorem prod_comm (f : α →₀ M) (g : β →₀ M') (h : α → M → β → 
 theorem prod_finsetProd_comm {s : Finset β} (f : α →₀ M) (h : α → M → β → N) :
     (f.prod fun a m => ∏ b ∈ s, h a m b) = ∏ b ∈ s, f.prod fun a m => h a m b := Finset.prod_comm
 
+@[to_additive]
+lemma prod_mulIndicator_eq_prod_filter (f : α →₀ M) (g : α → M → N) (s : Set α)
+    [DecidablePred (· ∈ s)] :
+    f.prod (s.mulIndicator g) = ∏ x ∈ f.support with x ∈ s, g x (f x) := by
+  rw [Finsupp.prod, Finset.prod_filter]; congr! with x; by_cases hx : x ∈ s <;> simp [hx]
+
 @[to_additive (attr := simp)]
 theorem prod_ite_eq [DecidableEq α] (f : α →₀ M) (a : α) (b : α → M → N) :
     (f.prod fun x v => ite (a = x) (b x v) 1) = ite (a ∈ f.support) (b a (f a)) 1 := by
