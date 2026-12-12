@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.StructureSheaf
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # $Spec$ as a functor to locally ringed spaces.
 
@@ -30,7 +33,6 @@ The adjunction `Γ ⊣ Spec` is constructed in `Mathlib/AlgebraicGeometry/GammaS
 -/
 
 @[expose] public section
-
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 

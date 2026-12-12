@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Data.ZMod.QuotientGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Index of submodules of free ℤ-modules (considered as an `AddSubgroup`).
 
 This file provides lemmas about when a submodule of a free ℤ-module is a subgroup of finite
@@ -18,7 +21,6 @@ index.
 -/
 
 public section
-
 
 variable {ι R M : Type*} {n : ℕ} [CommRing R] [AddCommGroup M]
 
@@ -42,7 +44,7 @@ lemma toAddSubgroup_index_eq_pow_mul_prod [Module R M] {N : Submodule R M}
     intro i
     simp only [map_apply, bN']
     rw [LinearEquiv.submoduleMap_apply]
-    simp only [equivFun_apply, snf, map_smul, repr_self, Finsupp.single_eq_pi_single]
+    simp only [equivFun_apply, snf, map_smul, repr_self, Finsupp.coe_single]
     ext j
     simp [Pi.single_apply]
   have hNN' : N.toAddSubgroup.index = N'.toAddSubgroup.index := by

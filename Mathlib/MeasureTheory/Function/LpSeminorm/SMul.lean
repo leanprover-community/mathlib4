@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scalar multiplication on ℒp space
 -/
@@ -25,7 +28,7 @@ variable {α F : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {μ 
 section Lp
 
 /-!
-### Bounded actions by normed rings
+## Bounded actions by normed rings
 In this section we show inequalities on the norm.
 -/
 
@@ -51,8 +54,9 @@ theorem eLpNorm_const_smul_le :
   · rw [ENNReal.mul_top (by simpa)]
     exact le_top
 
-theorem MemLp.const_smul (hf : MemLp f p μ) (c : 𝕜) : MemLp (c • f) p μ :=
-  (eLpNorm_const_smul_le).trans_lt (by finiteness)
+theorem MemLp.const_smul (hf : MemLp f p μ) (c : 𝕜) : MemLp (c • f) p μ := by
+  apply hf.of_eNorm_le_mul (c := ‖c‖₊) (hf.aestronglyMeasurable.const_smul c)
+  exact .of_forall fun _ ↦ eNorm_smul_le
 
 theorem MemLp.const_mul {f : α → 𝕜} (hf : MemLp f p μ) (c : 𝕜) : MemLp (fun x => c * f x) p μ :=
   hf.const_smul c
@@ -97,9 +101,9 @@ theorem eLpNorm_const_smul_le' [ContinuousConstSMul 𝕜 ε] :
     exact le_top
 
 theorem MemLp.const_smul' [ContinuousConstSMul 𝕜 ε] (hf : MemLp f p μ) (c : 𝕜) :
-    MemLp (c • f) p μ :=
-  eLpNorm_const_smul_le'.trans_lt
-      (ENNReal.mul_lt_top ENNReal.coe_lt_top hf)
+    MemLp (c • f) p μ := by
+  apply hf.of_eNorm_le_mul (c := ‖c‖₊) (hf.aestronglyMeasurable.const_smul c)
+  exact .of_forall fun _ ↦ (eNorm_smul ..).le
 
 @[deprecated MemLp.const_mul (since := "2026-11-16")]
 theorem MemLp.const_mul' {f : α → 𝕜} (hf : MemLp f p μ) (c : 𝕜) : MemLp (fun x => c * f x) p μ :=
@@ -108,7 +112,7 @@ theorem MemLp.const_mul' {f : α → 𝕜} (hf : MemLp f p μ) (c : 𝕜) : MemL
 end ENormSMulClass
 
 /-!
-### Bounded actions by normed division rings
+## Bounded actions by normed division rings
 The inequalities in the previous section are now tight.
 
 TODO: do these results hold for any `NormedRing` assuming `NormSMulClass`?
