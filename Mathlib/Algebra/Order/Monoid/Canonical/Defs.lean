@@ -193,7 +193,7 @@ variable [Monoid α]
 section PartialOrder
 variable [PartialOrder α] [CanonicallyOrderedMul α] {a : α}
 
-@[to_additive] instance CanonicallyOrderedCommMonoid.toUniqueUnits : Unique αˣ where
+@[to_additive] instance CanonicallyOrderedMul.toUniqueUnits : Unique αˣ where
   uniq a := Units.ext <| le_one_iff_eq_one.mp (le_of_mul_le_left a.mul_inv.le)
 
 end PartialOrder

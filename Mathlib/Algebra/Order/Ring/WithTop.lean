@@ -274,7 +274,7 @@ instance instIsOrderedRing [CommSemiring α] [PartialOrder α] [CanonicallyOrder
 
 /-- A version of `WithTop.map` for `RingHom`s. -/
 @[to_dual (attr := simps -fullyApplied)
-/-- A version of `WithTop.map` for `RingHom`s. -/]
+/-- A version of `WithBot.map` for `RingHom`s. -/]
 protected def _root_.RingHom.withTopMap {R S : Type*}
     [NonAssocSemiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
     [DecidableEq R] [Nontrivial R]

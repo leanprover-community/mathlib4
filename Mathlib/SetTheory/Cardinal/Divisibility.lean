@@ -44,7 +44,7 @@ instance : Unique Cardinal.{u}ˣ where
   uniq := by
     intro ⟨a, b, h, _⟩
     rw [← Units.val_eq_one]
-    apply ((mul_eq_one_iff_of_one_le _ _).1 h).1 <;>
+    apply ((mul_eq_one_iff_of_one_le_left _ _).1 h).1 <;>
       grind [Cardinal.one_le_iff_ne_zero]
 
 @[deprecated (since := "2026-09-20")] alias isUnit_iff := isUnit_iff_eq_one
