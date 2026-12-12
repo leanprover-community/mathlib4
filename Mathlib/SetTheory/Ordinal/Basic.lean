@@ -1128,6 +1128,10 @@ theorem mk_Ioi_lt {α : Type*} [LinearOrder α] [WellFoundedGT α] (i : α) (h :
     #(Ioi i) < #α :=
   mk_Iio_lt (OrderDual.toDual i) h
 
+theorem mk_Iio_ord {c : Cardinal.{u}} (i : Iio c.ord) :
+    #(Iio i) = Cardinal.lift.{u + 1} i.val.card := by
+  rw [← Ordinal.cardinalMk_Iio, ← Set.image_subtype_val_Iio_Iio, mk_image_eq Subtype.val_injective]
+
 @[simp]
 theorem ord_eq_zero {a : Cardinal} : a.ord = 0 ↔ a = 0 :=
   ord_injective.eq_iff' ord_zero

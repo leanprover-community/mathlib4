@@ -75,6 +75,16 @@ theorem _root_.Order.cof_Iio [LinearOrder α] [WellFoundedLT α] (x : α) :
 theorem cof_Iio (o : Ordinal.{u}) : Order.cof (Iio o) = cof (lift.{u + 1} o) := by
   rw [Order.cof_Iio, typein_ordinal]
 
+@[simp]
+theorem cof_Iio_subtype {o : Ordinal.{u}} (x : Iio o) :
+    Order.cof (Iio x) = Cardinal.lift.{u + 1} x.val.cof := by
+  rw [lift_cof, ← cof_Iio]
+  apply cof_congr_of_strictMono
+    (f := Equiv.subtypeSubtypeEquivSubtype (q := (· < x.val)) (fun ha ↦ ha.trans x.property))
+  · intro a b h
+    simpa [← Subtype.coe_lt_coe, Equiv.subtypeSubtypeEquivSubtype_apply_coe]
+  · simp
+
 theorem cof_le_card (o : Ordinal) : cof o ≤ card o := by
   simpa using cof_le_cardinalMk o.ToType
 
@@ -291,6 +301,34 @@ theorem _root_.Cardinal.iSup_lt_of_lt_cof_ord {f : α → Cardinal.{u}} {a : Car
     (ha : #α < a.ord.cof) (hf : ∀ i, f i < a) : ⨆ i, f i < a := by
   rw [← ord_lt_ord, iSup_ord]
   apply Ordinal.iSup_lt_of_lt_cof <;> simpa
+
+theorem bddAbove_Iio_of_lt_cof {o : Ordinal.{u}} {s : Set (Iio o)}
+    (hs : #s < Cardinal.lift.{u + 1} o.cof) : BddAbove s := by
+  refine ⟨⟨sSup ((↑) '' s), ?_⟩, ?_⟩
+  · apply sSup_lt_of_lt_cof
+    · rwa [mk_image_eq Subtype.val_injective, ← lift_cof]
+    · grind
+  · simp only [mem_upperBounds, ← Subtype.coe_le_coe]
+    intro x hx
+    apply le_csSup bddAbove_of_small
+    grind
+
+theorem bddAbove_toType_of_lt_cof {o : Ordinal.{u}} {s : Set o.ToType} (hs : #s < o.cof) :
+    BddAbove s := by
+  rw [← ToType.mk.bddAbove_preimage]
+  apply bddAbove_Iio_of_lt_cof
+  rwa [← Cardinal.lift_id'.{u, u + 1} #_, ← EquivLike.coe_coe, mk_preimage_equiv_lift,
+    Cardinal.lift_lt]
+
+theorem bddAbove_range_Iio_of_lt_cof {o : Ordinal.{u}} {ι : Type v} {f : ι → Iio o}
+    (hι : Cardinal.lift.{u} #ι < Cardinal.lift.{v} o.cof) : BddAbove (Set.range f) :=
+  bddAbove_Iio_of_lt_cof (by
+    grw [← Cardinal.lift_lt.{_, v}, mk_range_le_lift]
+    simpa using Cardinal.lift_lt.{_, u + 1}.2 hι)
+
+theorem bddAbove_range_toType_of_lt_cof {o : Ordinal.{u}} {ι : Type v} {f : ι → o.ToType}
+    (hι : Cardinal.lift.{u} #ι < Cardinal.lift.{v} o.cof) : BddAbove (Set.range f) :=
+  bddAbove_toType_of_lt_cof (by grw [← Cardinal.lift_lt.{_, v}, mk_range_le_lift]; exact hι)
 
 theorem nfpFamily_lt_ord_lift {ι} {f : ι → Ordinal → Ordinal} {c} (hc : ℵ₀ < cof c)
     (hc' : Cardinal.lift.{v, u} #ι < cof c) (hf : ∀ (i), ∀ b < c, f i b < c) {a} (ha : a < c) :

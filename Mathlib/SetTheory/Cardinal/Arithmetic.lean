@@ -618,7 +618,7 @@ theorem powerlt_aleph0 {c : Cardinal} (h : ℵ₀ ≤ c) : c ^< ℵ₀ = c := by
   apply le_antisymm
   · rw [powerlt_le]
     exact fun _ a ↦ pow_le h a
-  convert le_powerlt c one_lt_aleph0; rw [power_one]
+  convert power_le_powerlt c one_lt_aleph0; rw [power_one]
 
 theorem powerlt_aleph0_le (c : Cardinal) : c ^< ℵ₀ ≤ max c ℵ₀ := by
   rcases le_or_gt ℵ₀ c with h | h
@@ -626,6 +626,15 @@ theorem powerlt_aleph0_le (c : Cardinal) : c ^< ℵ₀ ≤ max c ℵ₀ := by
     apply le_max_left
   rw [powerlt_le]
   exact fun c' hc' => (power_lt_aleph0 h hc').le.trans (le_max_right _ _)
+
+lemma mul_powerlt_eq {a b : Cardinal.{u}} (ha : ℵ₀ ≤ a) : b * a ^< b = a ^< b := by
+  rcases le_or_gt b 1 with hb | hb
+  · rw [Cardinal.le_one_iff] at hb
+    rcases hb with rfl | rfl <;> simp
+  rw [mul_eq_max_of_aleph0_le_right hb.ne_bot, max_eq_right]
+  · exact (le_powerlt (one_lt_aleph0.trans_le ha))
+  · apply (power_le_powerlt _ hb).trans'
+    simpa
 
 end power
 
@@ -835,6 +844,44 @@ theorem mk_bounded_subset_le {α : Type u} (s : Set α) (c : Cardinal.{u}) :
     dsimp only at h ⊢
     refine (preimage_eq_preimage' ?_ ?_).1 h <;> rw [Subtype.range_coe] <;> assumption
   rintro ⟨t, _, h2t⟩; exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans h2t
+
+theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
+    #{t : Set α // #t < c} ≤ max #α ℵ₀ ^< c := by
+  trans #(⋃ i : Iio c.ord, {t : Set α | #t ≤ i.val.card})
+  · rw [← coe_ofPred]
+    apply mk_le_mk_of_subset
+    intro t ht
+    simp only [mem_ofPred, mem_iUnion] at ht ⊢
+    exists ⟨(#t).ord, by simpa⟩
+    simp
+  · rw [← mul_powerlt_eq (le_max_right _ _), ← lift_le.{u + 1}]
+    apply mk_iUnion_le_sum_mk_lift.trans
+    apply (sum_le_lift_mk_mul_iSup_lift _).trans
+    simp only [Ordinal.cardinalMk_Iio, card_ord, lift_lift, coe_ofPred]
+    rw [← lift_iSup bddAbove_of_small, ← lift_mul, lift_le]
+    apply mul_le_mul_right
+    refine ciSup_le' fun ⟨i, hi⟩ => ?_
+    simp only [mem_Iio, lt_ord] at hi
+    refine le_ciSup_of_le bddAbove_of_small ⟨i.card, hi⟩ ?_
+    apply mk_bounded_set_le
+
+theorem mk_bounded_subset_le_powerlt {α : Type u} (s : Set α) (c : Cardinal.{u}) :
+    #{ t : Set α // t ⊆ s ∧ #t < c } ≤ max #s ℵ₀ ^< c := by
+  apply (mk_bounded_set_le_powerlt s c).trans'
+  refine ⟨.codRestrict {t : Set s | #t < c} ⟨fun t => (↑) ⁻¹' t.val, ?_⟩ ?_⟩
+  · rintro ⟨t, ht1, ht2⟩ ⟨t', h1t', h2t'⟩ h
+    apply Subtype.ext
+    dsimp only at h ⊢
+    refine (preimage_eq_preimage' ?_ ?_).1 h <;> rw [Subtype.range_coe] <;> assumption
+  · rintro ⟨t, _, h2t⟩
+    exact (mk_preimage_of_injective _ _ Subtype.val_injective).trans_lt h2t
+
+theorem mk_range_le_powerlt {ι α} {f : ι → Set α} (c : Cardinal.{u}) (s : Set α)
+    (hf : ∀ i, f i ⊆ s) (hf' : ∀ i, #(f i) < c) : #(range f) ≤ max #s ℵ₀ ^< c := by
+  apply (mk_bounded_subset_le_powerlt s c).trans'
+  rw [← coe_ofPred]
+  apply mk_le_mk_of_subset
+  grind
 
 end computing
 
