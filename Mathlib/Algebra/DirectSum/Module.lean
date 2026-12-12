@@ -9,6 +9,9 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.DFinsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Direct sum of modules
 
@@ -130,7 +133,7 @@ variable {ψ} {ψ' : (⨁ i, M i) →ₗ[R] N}
 
 /-- Two `LinearMap`s out of a direct sum are equal if they agree on the generators.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem linearMap_ext ⦃ψ ψ' : (⨁ i, M i) →ₗ[R] N⦄
     (H : ∀ i, ψ.comp (lof R ι M i) = ψ'.comp (lof R ι M i)) : ψ = ψ' :=

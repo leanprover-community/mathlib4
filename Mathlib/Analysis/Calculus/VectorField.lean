@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Vector fields in vector spaces
 
@@ -44,7 +47,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {V W V₁ W₁ : E → E} {s t : Set E} {x : E}
 
 /-!
-### The Lie bracket of vector fields in a vector space
+## The Lie bracket of vector fields in a vector space
 
 We define the Lie bracket of two vector fields, and call it `lieBracket 𝕜 V W x`. We also define
 a version localized to sets, `lieBracketWithin 𝕜 V W s x`. We copy the relevant API
@@ -464,7 +467,7 @@ lemma leibniz_identity_lieBracket (hn : minSmoothness 𝕜 2 ≤ n) {U V W : E �
   exact leibniz_identity_lieBracketWithin hn uniqueDiffOn_univ (by simp) (mem_univ _) hU hV hW
 
 /-!
-### The pullback of vector fields in a vector space
+## The pullback of vector fields in a vector space
 -/
 
 variable (𝕜) in

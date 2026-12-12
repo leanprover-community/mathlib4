@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Closure
 public import Mathlib.Order.Hom.CompleteLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nucleus
 
@@ -65,7 +68,7 @@ instance : FunLike (Nucleus X) X X where
   coe x := x.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; congr!
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (n : Nucleus X) : X → X := n
 
 lemma toFun_eq_coe (n : Nucleus X) : n.toFun = n := rfl

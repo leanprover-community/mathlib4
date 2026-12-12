@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Products of Lie algebras
 
 This file defines the Lie algebra structure the Product of two Lie algebras
@@ -174,7 +177,7 @@ theorem prod_ext_iff {f g : L₁ × L₂ →ₗ⁅R⁆ L} :
 Split equality of Lie algebra homomorphisms from a product into Lie algebra homomorphism over
 each component, to allow `ext` to apply lemmas specific to `L₁ →ₗ L` and `L₂ →ₗ L`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100]
 theorem prod_ext {f g : L₁ × L₂ →ₗ⁅R⁆ L} (hl : f.comp (inl _ _ _) = g.comp (inl _ _ _))
     (hr : f.comp (inr _ _ _) = g.comp (inr _ _ _)) : f = g := by

@@ -16,6 +16,9 @@ import Lean.Meta.Transform
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additional operations on Expr and related types
 
@@ -30,7 +33,7 @@ namespace Lean
 
 namespace BinderInfo
 
-/-! ### Declarations about `BinderInfo` -/
+/-! ## Declarations about `BinderInfo` -/
 
 /-- The brackets corresponding to a given `BinderInfo`. -/
 def brackets : BinderInfo → String × String
@@ -118,7 +121,7 @@ def mkConst' (constName : Name) : MetaM Expr := do
 
 namespace Expr
 
-/-! ### Declarations about `Expr` -/
+/-! ## Declarations about `Expr` -/
 
 def bvarIdx? : Expr → Option Nat
   | bvar idx => some idx

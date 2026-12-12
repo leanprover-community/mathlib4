@@ -12,6 +12,9 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 import Mathlib.Data.Fintype.Option
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pi types of modules
 
@@ -180,7 +183,7 @@ theorem disjoint_single_single (I J : Set ι) (h : Disjoint I J) :
     · exact hI i hiI
 
 /-- The linear equivalence between linear functions on a finite product of modules and
-families of functions on these modules. See note [bundled maps over different rings]. -/
+families of functions on these modules. See {library_note}`bundled maps over different rings`. -/
 @[simps symm_apply]
 def lsum (S) [AddCommMonoid M] [Module R M] [Fintype ι] [Semiring S] [Module S M]
     [SMulCommClass R S M] : ((i : ι) → φ i →ₗ[R] M) ≃ₗ[S] ((i : ι) → φ i) →ₗ[R] M where
@@ -226,7 +229,7 @@ theorem pi_ext_iff : f = g ↔ ∀ i x, f (Pi.single i x) = g (Pi.single i x) :=
   ⟨fun h _ _ => h ▸ rfl, pi_ext⟩
 
 /-- This is used as the ext lemma instead of `LinearMap.pi_ext` for reasons explained in
-note [partially-applied ext lemmas]. -/
+{library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem pi_ext' (h : ∀ i, f.comp (single R φ i) = g.comp (single R φ i)) : f = g := by
   refine pi_ext fun i x => ?_
@@ -491,7 +494,7 @@ are represented as `ι → R` and `ι → M`, respectively, where `ι` is a fini
 This as an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
 When `R` is commutative, we can take this to be the usual action with `S = R`.
 Otherwise, `S = ℕ` shows that the equivalence is additive.
-See note [bundled maps over different rings]. -/
+See {library_note}`bundled maps over different rings`. -/
 def piRing : ((ι → R) →ₗ[R] M) ≃ₗ[S] ι → M :=
   (LinearMap.lsum R (fun _ : ι => R) S).symm.trans
     (piCongrRight fun _ => LinearMap.ringLmapEquivSelf R S M)

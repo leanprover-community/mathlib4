@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
   # Norm on the complex numbers
 -/
@@ -292,7 +295,7 @@ theorem nnDist_self_conj (z : ℂ) : nnDist z (conj z) = 2 * Real.nnabs z.im := 
 
 @[deprecated (since := "2026-11-07")] alias nndist_self_conj := nnDist_self_conj
 
-/-! ### Cauchy sequences -/
+/-! ## Cauchy sequences -/
 
 theorem isCauSeq_re (f : CauSeq ℂ (‖·‖)) : IsCauSeq abs fun n ↦ (f n).re := fun _ ε0 ↦
   (f.cauchy ε0).imp fun i H j ij ↦

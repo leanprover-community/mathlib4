@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Spec
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of schemes
 
@@ -75,7 +78,7 @@ abbrev Hom.toLRSHom {X Y : Scheme.{u}} (f : X.Hom Y) :
     X.toLocallyRingedSpace ⟶ Y.toLocallyRingedSpace :=
   f.toLRSHom'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Hom.Simps.toLRSHom {X Y : Scheme.{u}} (f : X.Hom Y) :
     X.toLocallyRingedSpace ⟶ Y.toLocallyRingedSpace :=
   f.toLRSHom

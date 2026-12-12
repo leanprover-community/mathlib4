@@ -9,6 +9,9 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 public import Mathlib.Probability.Process.HittingTime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Optional stopping theorem (fair game theorem)
 
 The optional stopping theorem states that a strongly adapted integrable process `f` is a
@@ -18,7 +21,7 @@ stopped value of `f` at `τ` has expectation smaller than its stopped value at `
 This file also contains Doob's maximal inequality: given a non-negative submartingale `f`, for all
 `ε : ℝ≥0`, we have `ε • μ {ε ≤ f* n} ≤ ∫ ω in {ε ≤ f* n}, f n` where `f * n ω = max_{k ≤ n}, f k ω`.
 
-### Main results
+## Main results
 
 * `MeasureTheory.submartingale_iff_expected_stoppedValue_mono`: the optional stopping theorem.
 * `MeasureTheory.Submartingale.stoppedProcess`: the stopped process of a submartingale with

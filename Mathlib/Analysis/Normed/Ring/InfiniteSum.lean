@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Multiplying two infinite sums in a normed ring
 
 In this file, we prove various results about `(∑' x : ι, f x) * (∑' y : ι', g y)` in a normed
@@ -29,7 +32,7 @@ open scoped Topology
 
 open Finset Filter
 
-/-! ### Arbitrary index types -/
+/-! ## Arbitrary index types -/
 
 theorem Summable.mul_of_nonneg {f : ι → ℝ} {g : ι' → ℝ} (hf : Summable f) (hg : Summable g)
     (hf' : 0 ≤ f) (hg' : 0 ≤ g) : Summable fun x : ι × ι' => f x.1 * g x.2 :=
@@ -78,7 +81,7 @@ theorem tsum_mul_tsum_of_summable_norm' {f : ι → R} {g : ι' → R}
     ((∑' x, f x) * ∑' y, g y) = ∑' z : ι × ι', f z.1 * g z.2 :=
   h'f.tsum_mul_tsum h'g (summable_mul_of_summable_norm' hf h'f hg h'g)
 
-/-! ### `ℕ`-indexed families (Cauchy product)
+/-! ## `ℕ`-indexed families (Cauchy product)
 
 We prove two versions of the Cauchy product formula. The first one is
 `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm`, where the `n`-th term is a sum over

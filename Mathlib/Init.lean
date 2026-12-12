@@ -44,6 +44,9 @@ public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 This is the root file in Mathlib: it is imported by virtually _all_ Mathlib files.
 For this reason, the imports of this file are carefully curated.
@@ -62,7 +65,7 @@ A linter verifies that every file in Mathlib imports `Mathlib.Init`
 If you're adding a new import to ensure that some command is available in all of mathlib,
 add a line to `MathlibTest/BasicFiles/Init.lean` to ensure this stays true.
 
-## Linters
+# Linters
 
 All syntax linters defined in Mathlib which are active by default are imported here.
 Syntax linters need to be imported to take effect, hence we would like them to be imported

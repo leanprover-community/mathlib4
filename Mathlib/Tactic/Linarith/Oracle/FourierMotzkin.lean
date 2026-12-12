@@ -41,7 +41,7 @@ open Std (format ToFormat TreeSet)
 namespace Mathlib.Tactic.Linarith
 
 /-!
-### Datatypes
+## Datatypes
 
 The `CompSource` and `PComp` datatypes are specific to the FM elimination routine;
 they are not shared with other components of `linarith`.
@@ -212,7 +212,7 @@ instance : ToString PComp :=
 /-- A collection of comparisons. -/
 abbrev PCompSet := TreeSet PComp PComp.cmp
 
-/-! ### Elimination procedure -/
+/-! ## Elimination procedure -/
 
 /-- If `c1` and `c2` both contain variable `a` with opposite coefficients,
 produces `v1` and `v2` such that `a` has been cancelled in `v1*c1 + v2*c2`. -/

@@ -693,7 +693,7 @@ instance instSemiring {R : Type*} [TopologicalSpace α] [PseudoMetricSpace R]
 section IsBoundedSMul
 
 /-!
-### `IsBoundedSMul` (in particular, topological module) structure
+## `IsBoundedSMul` (in particular, topological module) structure
 
 In this section, if `β` is a metric space and a `𝕜`-module whose addition and scalar multiplication
 are compatible with the metric structure, then we show that the space of bounded continuous
