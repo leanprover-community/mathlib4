@@ -13,6 +13,9 @@ public import Mathlib.Order.RelSeries
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Krull dimension of a preordered set and height of an element
 
@@ -29,24 +32,17 @@ coheight is defined to be `sup {n | a ≤ a₀ < a₁ < ... < aₙ}` .
 ## Main results
 
 * The Krull dimension is the same as that of the dual order (`krullDim_orderDual`).
-
 * The Krull dimension is the supremum of the heights of the elements (`krullDim_eq_iSup_height`),
   or their coheights (`krullDim_eq_iSup_coheight`), or their sums of height and coheight
   (`krullDim_eq_iSup_height_add_coheight_of_nonempty`)
-
 * The height in the dual order equals the coheight, and vice versa.
-
 * The height is monotone (`height_mono`), and strictly monotone if finite (`height_strictMono`).
-
 * The coheight is antitone (`coheight_anti`), and strictly antitone if finite
   (`coheight_strictAnti`).
-
 * The height is the supremum of the successor of the height of all smaller elements
   (`height_eq_iSup_lt_height`).
-
 * The elements of height zero are the minimal elements (`height_eq_zero`), and the elements of
   height `n` are minimal among those of height `≥ n` (`height_eq_coe_iff_minimal_le_height`).
-
 * Concrete calculations for the height, coheight and Krull dimension in `ℕ`, `ℤ`, `WithTop`,
   `WithBot` and `ℕ∞`.
 
@@ -850,7 +846,7 @@ If `α` is `Nonempty`, then `krullDim_eq_iSup_height_of_nonempty`, with the coer
 -/
 lemma krullDim_eq_iSup_height : krullDim α = ⨆ (a : α), ↑(height a) := by
   cases isEmpty_or_nonempty α with
-  | inl h => rw [krullDim_eq_bot, ciSup_of_empty]
+  | inl h => rw [krullDim_eq_bot, iSup_of_empty]
   | inr h => rw [krullDim_eq_iSup_height_of_nonempty, WithBot.coe_iSup (OrderTop.bddAbove _)]
 
 /--
@@ -862,7 +858,7 @@ If `α` is `Nonempty`, then `krullDim_eq_iSup_coheight_of_nonempty`, with the co
 @[to_dual existing krullDim_eq_iSup_height]
 lemma krullDim_eq_iSup_coheight : krullDim α = ⨆ (a : α), ↑(coheight a) := by
   cases isEmpty_or_nonempty α with
-  | inl h => rw [krullDim_eq_bot, ciSup_of_empty]
+  | inl h => rw [krullDim_eq_bot, iSup_of_empty]
   | inr h => rw [krullDim_eq_iSup_coheight_of_nonempty, WithBot.coe_iSup (OrderTop.bddAbove _)]
 
 @[simp] -- not as useful as a simp lemma as it looks, due to the coe on the left

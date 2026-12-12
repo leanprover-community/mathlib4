@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.Rank
 public import Mathlib.LinearAlgebra.Quotient.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Torsion groups
 
@@ -221,7 +224,8 @@ variable (G) [CommMonoid G] [CommMonoid H]
 
 namespace CommMonoid
 
-/-- The torsion submonoid of a commutative monoid.
+/--
+The torsion submonoid of a commutative monoid.
 
 (Note that by `IsMulTorsion.group` torsion monoids are truthfully groups.)
 -/
@@ -233,6 +237,11 @@ def torsion : Submonoid G where
 
 @[to_additive]
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
+
+variable {G} in
+@[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
 
 @[to_additive]
 lemma torsion_prod : torsion (G × H) = (torsion G).prod (torsion H) := by
@@ -387,6 +396,10 @@ variable {G}
 theorem mem_torsion (g : G) : g ∈ torsion G ↔ IsOfFinOrder g := Iff.rfl
 
 @[to_additive]
+theorem isOfFinOrder_coe_torsion (g : torsion G) : IsOfFinOrder (g : G) :=
+  g.prop
+
+@[to_additive]
 lemma torsion_eq_top_iff : torsion G = ⊤ ↔ IsMulTorsion G :=
   (torsion G).eq_top_iff'
 
@@ -512,7 +525,7 @@ open CommGroup (torsion)
 
 /-- Quotienting a group by its torsion subgroup yields a group with unique roots. In particular,
 it is torsion-free. -/
-@[to_additive _root_.QuotientAddGroup.instHasUniqueDiv
+@[to_additive
 /-- Quotienting an additive group by its torsion additive subgroup yields an additive group with
 unique divisibility. In particular, it is torsion-free. -/]
 instance _root_.QuotientGroup.instHasUniqueRoots : HasUniqueRoots <| G ⧸ torsion G := by

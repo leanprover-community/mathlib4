@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Order.Support
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactly supported continuous functions
 
@@ -30,13 +33,15 @@ gives the identification `C(α, β) ≃ C_c(α, β)`.
 
 variable {F α β γ : Type*} [TopologicalSpace α]
 
-/-- `C_c(α, β)` is the type of continuous functions `α → β` with compact support from a topological
+/--
+`C_c(α, β)` is the type of continuous functions `α → β` with compact support from a topological
 space to a topological space with a zero element.
 
 When possible, instead of parametrizing results over `f : C_c(α, β)`,
 you should parametrize over `{F : Type*} [CompactlySupportedContinuousMapClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `CompactlySupportedContinuousMapClass`. -/
+When you extend this structure, make sure to extend `CompactlySupportedContinuousMapClass`.
+-/
 structure CompactlySupportedContinuousMap (α β : Type*) [TopologicalSpace α] [Zero β]
     [TopologicalSpace β] extends ContinuousMap α β where
   /-- The function has compact support . -/
@@ -53,10 +58,12 @@ open scoped CompactlySupported
 
 section
 
-/-- `CompactlySupportedContinuousMapClass F α β` states that `F` is a type of continuous maps with
+/--
+`CompactlySupportedContinuousMapClass F α β` states that `F` is a type of continuous maps with
 compact support.
 
-You should also extend this typeclass when you extend `CompactlySupportedContinuousMap`. -/
+You should also extend this typeclass when you extend `CompactlySupportedContinuousMap`.
+-/
 class CompactlySupportedContinuousMapClass (F : Type*) (α β : outParam Type*)
     [TopologicalSpace α] [Zero β] [TopologicalSpace β] [FunLike F α β] : Prop
     extends ContinuousMapClass F α β where
@@ -67,7 +74,7 @@ export CompactlySupportedContinuousMapClass (hasCompactSupport)
 
 /-- Turn a bundled morphism with a `CompactlySupportedContinuousMapClass` instance
 into a `CompactlySupportedContinuousMap`. -/
-def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+protected def CompactlySupportedContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
     [CompactlySupportedContinuousMapClass F α β] (f : F) :
     C_c(α, β) where
   toFun := f
@@ -92,7 +99,7 @@ instance : FunLike C_c(α, β) α β where
 
 @[simp]
 protected lemma coe_ofClass [FunLike F α β] [CompactlySupportedContinuousMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CompactlySupportedContinuousMap.ofClass f) = f := rfl
 
 protected lemma hasCompactSupport (f : C_c(α, β)) : HasCompactSupport f := f.hasCompactSupport'
 
@@ -146,11 +153,13 @@ lemma continuousMapEquiv_symm_apply_apply [CompactSpace α] (f : C_c(α, β)) (a
 
 variable {γ : Type*} [TopologicalSpace γ] [Zero γ]
 
-/-- Composition of a continuous function `f` with compact support with another continuous function
+/--
+Composition of a continuous function `f` with compact support with another continuous function
 `g` sending `0` to `0` from the left yields another continuous function `g ∘ f` with compact
 support.
 
-If `g` doesn't send `0` to `0`, `f.compLeft g` defaults to `0`. -/
+If `g` doesn't send `0` to `0`, `f.compLeft g` defaults to `0`.
+-/
 noncomputable def compLeft (g : C(β, γ)) (f : C_c(α, β)) : C_c(α, γ) where
   toContinuousMap := by classical exact if g 0 = 0 then g.comp f.toContinuousMap else 0
   hasCompactSupport' := by
@@ -693,7 +702,7 @@ protected lemma exists_add_of_le {f₁ f₂ : C_c(α, ℝ≥0)} (h : f₁ ≤ f�
     intro x hx
     contrapose hx
     simp only [ContinuousMap.toFun_eq_coe, coe_toContinuousMap, Set.mem_union, Function.mem_support,
-      ne_eq, not_or, Decidable.not_not, ContinuousMap.coe_sub, Pi.sub_apply] at hx ⊢
+      ne_eq, not_or, Decidable.not_not, FunLike.coe_sub, Pi.sub_apply] at hx ⊢
     simp [hx.1, hx.2]
   · ext x
     simpa [← NNReal.coe_add] using add_tsub_cancel_of_le (h x)

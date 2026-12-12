@@ -15,7 +15,7 @@ public import Batteries.Tactic.Unreachable
 /-!
 # The unused tactic linter
 
-The unused linter makes sure that every tactic call actually changes *something*.
+The unused linter makes sure that every tactic call actually changes _something_.
 
 The inner workings of the linter are as follows.
 
@@ -23,6 +23,7 @@ The linter inspects the goals before and after each tactic execution.
 If they are not identical, the linter is happy.
 If they are identical, then the linter checks if the tactic is whitelisted.
 Possible reason for whitelisting are
+
 * tactics that emit messages, such as `extract_goal` or `says`;
 * tactics that are in place to assert something, such as `guard`;
 * tactics that allow to work on a specific goal, such as `on_goal`;
@@ -30,9 +31,6 @@ Possible reason for whitelisting are
 
 ## Special cases
 
-- `swap_var`: the only change that `swap_var` makes is to rename local declarations.
-  Thus, to check that `swap_var` was used, we inspect the names of all the local declarations
-  before and after and see if there is some change.
 - `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
   So, to check that `try` was used, we check that the goals did not change.
 - `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
@@ -60,8 +58,8 @@ open Lean Elab Std Linter
 namespace Mathlib.Linter
 
 /--
-The unused tactic linter makes sure that every tactic call actually changes *something*.
-It has special support for tactics `<;>`, `try`, `all_goals`, `any_goals` and `swap_var`.
+The unused tactic linter makes sure that every tactic call actually changes _something_.
+It has special support for tactics `<;>`, `try`, `all_goals` and `any_goals`.
 -/
 public register_option linter.unusedTactic : Bool := {
   defValue := true
@@ -245,6 +243,8 @@ partial def getTactics (ignoreTacticKinds : NameHashSet)
 
 /-- `getNames mctx` extracts the names of all the local declarations implied by the
 `MetavarContext` `mctx`. -/
+@[deprecated "This was only used for the `swap_var` special case, which is now deprecated."
+  (since := "2026-12-03")]
 def getNames (mctx : MetavarContext) : List Name :=
   let lcts := mctx.decls.toList.map (MetavarDecl.lctx ∘ Prod.snd)
   let locDecls := (lcts.map (PersistentArray.toList ∘ LocalContext.decls)).flatten.reduceOption
@@ -252,8 +252,9 @@ def getNames (mctx : MetavarContext) : List Name :=
 
 /--
 For each `TacticInfo` in the info tree that corresponds to a tactic syntax:
-- If the tactic is used, erase it from the set of tactics.
-- If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
+
+* If the tactic is used, erase it from the set of tactics.
+* If the tactic is unused, add a message to this tactic, if it doesn't have a message already.
 -/
 def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
     (trees : PersistentArray InfoTree)
@@ -302,10 +303,6 @@ def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
         else if let [goal] := touched then
           let n := i.goalsBefore.idxOf goal + 1
           return withMsg m!"`any_goals` can be replaced with `on_goal {n} =>`"
-      | `Mathlib.Tactic.«tacticSwap_var__,,» =>
-        -- `swap_var` is used if it changes the username of a free variable.
-        if getNames i.mctxBefore == getNames i.mctxAfter then
-          return withMsg m!"`swap_var` does not change the variable names in the goal"
       | `Batteries.Tactic.seq_focus =>
         -- In `t <;> [t1; t2; ...]`, padding `skip`s are used.
         -- A padding `skip` is always a direct element of the bracketed list,

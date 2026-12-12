@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.LeftResolution.Basic
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flat objects
 
@@ -20,7 +23,6 @@ and finite colimits).
 Moreover, if `A` is an abelian category, we introduce a typeclass
 `Abelian.HasFunctorialFlatResolution A` which says that objects in `A`
 admit a functorial epimorphism from a flat object.
-
 -/
 
 public section

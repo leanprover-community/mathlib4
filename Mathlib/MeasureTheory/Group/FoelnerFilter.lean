@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Group.Action
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Følner sequences and filters - definitions and properties
 
@@ -22,7 +25,6 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 
 * `IsFoelner.mean μ u F s` : The limit along an ultrafilter `u` of the density of a set `s`
   with respect to a Følner sequence `F` in the measure space `X`.
-
 * `maxFoelner G μ` : The maximal Følner filter with respect to some group `G` acting on a
   measure space `X` is the pullback of `𝓝 0` along the map `s ↦ μ (g • s) / μ s` over measurable
   sets of finite non-zero measure.
@@ -34,12 +36,10 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 * `IsFoelner.amenable` : If there exists a non-trivial Følner filter with respect to some
   group `G` acting on a measure space `X`, then there exists a `G`-invariant finitely additive
   probability measure on `X`.
-
 * `isFoelner_iff_tendsto` : A sequence of sets is Følner if and only if it tends to the
   maximal Følner filter.
   The attribute "maximal" of the latter comes from the direct implication of this theorem :
   if `IsFoelner G μ l F` then the push-forward filter `map F l ≤ maxFoelner G μ`.
-
 * `amenable_of_maxFoelner_neBot` : If the maximal Følner filter is non-trivial,
   then there exists a `G`-invariant finitely additive probability measure on `X`.
 
