@@ -58,7 +58,7 @@ variable [DivisionRing K]
 
 /-- `SubfieldClass S K` states `S` is a type of subsets `s ⊆ K` closed under field operations. -/
 class SubfieldClass (S K : Type*) [DivisionRing K] [SetLike S K] : Prop
-    extends SubringClass S K, InvMemClass S K
+    extends SubringClass S K, InvMemClass S
 
 namespace SubfieldClass
 
@@ -71,7 +71,7 @@ A subfield contains `1`, products and inverses.
 Be assured that we're not actually proving that subfields are subgroups:
 `SubgroupClass` is really an abbreviation of `SubgroupWithOrWithoutZeroClass`.
 -/
-instance (priority := 100) toSubgroupClass : SubgroupClass S K :=
+instance (priority := 100) toSubgroupClass : SubgroupClass S :=
   { h with }
 
 variable {S} {x : K}
