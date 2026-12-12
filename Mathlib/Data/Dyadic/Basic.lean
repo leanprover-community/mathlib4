@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Basic
 
+import Mathlib.Data.Nat.Log
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
