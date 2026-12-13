@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Normed.Algebra.Unitization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The minimal unitization of a C⋆-algebra
 
 This file shows that when `E` is a C⋆-algebra (over a densely normed field `𝕜`), that the minimal
@@ -44,7 +47,7 @@ lemma opNorm_mul_flip_apply (a : E) : ‖(mul 𝕜 E).flip a‖ = ‖a‖ := by
         simpa only [flip_apply, mul_apply', norm_star] using! le_opNorm ((mul 𝕜 E).flip a) (star b)
 
 lemma opNNNorm_mul_flip_apply (a : E) : ‖(mul 𝕜 E).flip a‖₊ = ‖a‖₊ :=
-  Subtype.ext (opNorm_mul_flip_apply 𝕜 a)
+  Nonneg.ext (opNorm_mul_flip_apply 𝕜 a)
 
 variable (E)
 

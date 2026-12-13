@@ -47,6 +47,7 @@ relatively straightforward properties of the derivative.
 
 Deeper properties are defined in other files in the folder `Analysis/Calculus/FDeriv/`, which
 contain the usual formulas (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * bounded linear maps (`Linear.lean`)
 * bounded bilinear maps (`Bilinear.lean`)

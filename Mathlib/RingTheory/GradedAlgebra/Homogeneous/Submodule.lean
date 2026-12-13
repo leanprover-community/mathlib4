@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GradedMulAction
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homogeneous submodules of a graded module
 
@@ -17,6 +20,7 @@ operations on them.
 ## Main definitions
 
 For any `p : Submodule A M`:
+
 * `Submodule.IsHomogeneous ℳ p`: The property that a submodule is closed under `GradedModule.proj`.
 * `HomogeneousSubmodule 𝒜 ℳ`: The structure extending submodules which satisfy
   `Submodule.IsHomogeneous`.

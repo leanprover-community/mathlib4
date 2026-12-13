@@ -9,6 +9,9 @@ public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Archive.Kuratowski
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kuratowski's closure-complement theorem is sharp
 
@@ -39,7 +42,6 @@ There are characterizations and criteria for a set to be a 14-set in the paper
 
 * `Topology.ClosureCompl.nodup_theFourteen_fourteenSet`:
   the application of all 14 operations on the defined `fourteenSet` in ℝ gives no duplicates.
-
 * `Topology.ClosureCompl.ncard_isObtainable_fourteenSet`:
   for the defined `fourteenSet` in ℝ, there are exactly 14 distinct sets that can be obtained from
   `fourteenSet` using the closure and complement operations.
@@ -134,6 +136,7 @@ def fourteenSet : Set ℝ := Ioo 0 1 ∪ Ioo 1 2 ∪ {3} ∪ (Icc 4 5 ∩ range 
 /-!
 Let the fourteenSet be s: `(0,1) ∪ (1,2) ∪ {3} ∪ ([4,5] ∩ ℚ)`
 Then the following sets can be obtained via the closure and complement operations:
+
 * `cs = (-∞,0] ∪ {1} ∪ [2,3) ∪ (3,4) ∪ ([4,5] \ ℚ) ∪ (5,∞)`
 * `kcs = (-∞,0] ∪ {1} ∪ [2,∞)`
 * `ckcs = (0,1) ∪ (1,2)`

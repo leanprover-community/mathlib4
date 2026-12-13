@@ -35,7 +35,7 @@ public section
 namespace Function
 
 /-!
-### Injective
+## Injective
 -/
 
 assert_not_exists MonoidWithZero DenselyOrdered AddMonoidWithOne
@@ -299,7 +299,7 @@ protected abbrev commGroup [CommGroup M₂] (f : M₁ → M₂) (hf : Injective 
 end Injective
 
 /-!
-### Surjective
+## Surjective
 -/
 
 namespace Surjective
