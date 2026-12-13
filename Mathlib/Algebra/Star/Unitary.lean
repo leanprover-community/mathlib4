@@ -507,3 +507,10 @@ theorem IsStarProjection.two_mul_sub_one_mem_unitary {R : Type*} [Ring R] [StarR
   rw [IsSelfAdjoint.mem_unitary_iff_mul_self]
   · simp [two_mul, mul_sub, sub_mul, add_mul, mul_add, hp.isIdempotentElem.eq]
   · simp [IsSelfAdjoint, hp.isSelfAdjoint.star_eq, two_mul]
+
+theorem IsIdempotentElem.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
+    (hu : u ∈ unitary R) (hp : IsIdempotentElem p) : IsIdempotentElem (u * p * star u) := by
+  rw [isIdempotentElem_iff] at hp ⊢
+  rw [mul_assoc (u * p), ← mul_assoc (star u), ← mul_assoc (star u),
+    Unitary.star_mul_self_of_mem hu, one_mul, ← mul_assoc, mul_assoc u, hp]
+
