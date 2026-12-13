@@ -6,7 +6,11 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Init
-public import Lean.Meta.Match.MatcherInfo
+
+import Lean.Meta.Match.MatcherInfo
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Additional functions on `Lean.Name`.
@@ -142,12 +146,12 @@ def lastComponentAsString : Name → String
   | .num _ n => toString n
   | .anonymous => ""
 
-/-- `nm.splitAt n` splits a name `nm` in two parts, such that the *second* part has depth `n`,
+/-- `nm.splitAt n` splits a name `nm` in two parts, such that the _second_ part has depth `n`,
 i.e. `(nm.splitAt n).2.getNumParts = n` (assuming `nm.getNumParts ≥ n`).
 Example: ``splitAt `foo.bar.baz.back.bat 1 = (`foo.bar.baz.back, `bat)``. -/
 def splitAt (nm : Name) (n : Nat) : Name × Name :=
   let (nm2, nm1) := nm.componentsRev.splitAt n
-  (.fromComponents <| nm1.reverse, .fromComponents <| nm2.reverse)
+  (.fromComponents nm1.reverse, .fromComponents nm2.reverse)
 
 /-- `isPrefixOf? pre nm` returns `some post` if `nm = pre ++ post`.
 Note that this includes the case where `nm` has multiple more namespaces.

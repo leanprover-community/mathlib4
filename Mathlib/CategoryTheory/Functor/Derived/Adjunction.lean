@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derived adjunction
 
@@ -18,7 +21,7 @@ classes of morphisms `W₁` and `W₂`, and that `G` admits
 a left derived functor `G' : D₁ ⥤ D₂` and `F` a right derived
 functor `F' : D₂ ⥤ D₁`. We show that there is an adjunction
 `G' ⊣ F'` under the additional assumption that `F'` and `G'`
-are *absolute* derived functors, i.e. they remain derived
+are _absolute_ derived functors, i.e. they remain derived
 functors after the post-composition with any functor
 (we actually only need to know that `G' ⋙ F'` is the
 left derived functor of `G ⋙ L₂ ⋙ F'` and
@@ -26,9 +29,8 @@ that `F' ⋙ G'` is the right derived functor of `F ⋙ L₁ ⋙ G'`).
 
 ## References
 
-* [Georges Maltsiniotis, *Le théorème de Quillen, d'adjonction des
-  foncteurs dérivés, revisité*][Maltsiniotis2007]
-
+* {cite "Maltsiniotis2007"}[Georges Maltsiniotis, _Le théorème de Quillen, d'adjonction des
+  foncteurs dérivés, revisité_]
 -/
 
 @[expose] public section
@@ -46,7 +48,6 @@ namespace Adjunction
 
 open CategoryTheory.Functor
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `Adjunction.derived`. -/
 @[simps]
 def derived' [G'.IsLeftDerivedFunctor α W₁] [F'.IsRightDerivedFunctor β W₂]
@@ -98,7 +99,6 @@ noncomputable def derivedη : 𝟭 D₁ ⟶ G' ⋙ F' :=
     (L₁.rightUnitor.hom ≫ L₁.leftUnitor.inv ≫ whiskerRight adj.unit L₁ ≫
       (Functor.associator _ _ _).hom ≫ whiskerLeft G β ≫ (Functor.associator _ _ _).inv)
 
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma derivedη_fac_app (X₁ : C₁) :
     (adj.derivedη W₁ α β).app (L₁.obj X₁) ≫ F'.map (α.app X₁) =
@@ -120,7 +120,6 @@ noncomputable def derivedε : F' ⋙ G' ⟶ 𝟭 D₂ :=
     ((Functor.associator _ _ _).hom ≫ whiskerLeft F α ≫ (Functor.associator _ _ _).inv ≫
         whiskerRight adj.counit _ ≫ L₂.leftUnitor.hom ≫ L₂.rightUnitor.inv)
 
-set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 lemma derivedε_fac_app (X₂ : C₂) :
     G'.map (β.app X₂) ≫ (adj.derivedε W₂ α β).app (L₂.obj X₂) =
@@ -134,7 +133,7 @@ end
 
 /-- An adjunction between functors induces an adjunction between the
 corresponding left/right derived functors, when these derived
-functors are *absolute*, i.e. they remain derived functors
+functors are _absolute_, i.e. they remain derived functors
 after the post-composition with any functor.
 
 (One actually only needs that `G' ⋙ F'` is the left derived functor of

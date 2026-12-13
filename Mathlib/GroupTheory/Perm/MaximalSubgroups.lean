@@ -6,7 +6,9 @@ Authors: Antoine Chambert-Loir
 module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
-public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Maximal subgroups of the symmetric groups
 
@@ -16,7 +18,7 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
   then `MulAction.stabilizer (Equiv.Perm α) s` is
   a maximal subgroup of the symmetric group `Equiv.Perm α`.
 
-  This is the *intransitive case* of the O'Nan-Scott classification.
+  This is the _intransitive case_ of the O'Nan-Scott classification.
 
 ## TODO
 
@@ -24,13 +26,13 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup
     of `Equiv.Perm α` on finite combinations of `α`.
 
   * Formalize the other cases of the classification.
-    The next one should be the *imprimitive case*.
+    The next one should be the _imprimitive case_.
 
 ## References
 
-The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
-*A classification of the maximal subgroups of the finite
-alternating and symmetric groups*, 1987][LiebeckPraegerSaxl-1987].
+The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
+_A classification of the maximal subgroups of the finite
+alternating and symmetric groups_, 1987].
 -/
 
 public section
@@ -171,21 +173,20 @@ theorem has_swap_mem_of_lt_stabilizer [DecidableEq α]
     use g, hg
     rw [stabilizer_compl] at hg'
     exact hG.le hg'
-  have hα : Set.encard (_root_.Set.univ : Set α) = 2 := by
+  have hα : ENat.card α = 2 := by
     rw [← Set.encard_add_encard_compl s]
-    have : (1 + 1 : ENat) = 2 := by norm_num
-    convert! this <;>
-    · apply le_antisymm
+    convert one_add_one_eq_two
+    all_goals
+      apply le_antisymm
       · assumption
-      rw [one_le_encard_iff_nonempty, Set.nonempty_iff_ne_empty]
+      by_contra! h
       aesop
   have _ : Finite α := by
-    rw [finite_iff_nonempty_fintype]
-    refine univ_finite_iff_nonempty_fintype.mp ?_
-    exact finite_of_encard_eq_coe hα
+    rw [← ENat.card_lt_top, hα]
+    exact ENat.ofNat_ne_top 2 |>.lt_top
   have hα : Nat.card α = 2 := by
-    rw [← ENat.card_coe_set_eq, ENat.card_eq_coe_natCard, Nat.card_coe_set_eq, ncard_univ] at hα
-    exact ENat.natCast_inj.mp hα
+    rw [ENat.card_eq_coe_natCard] at hα
+    exact_mod_cast hα
   have hα2 : Fact (Nat.card (Perm α)).Prime := by
     apply Fact.mk
     rw [Nat.card_perm, hα, Nat.factorial_two]
@@ -269,7 +270,7 @@ lemma subsingleton_of_stabilizer_lt_of_subset {B : Set α}
     · -- `Subtype.val ⁻¹' B = s`
       have hBs' : B = s := Set.Subset.antisymm hBs (by simp_all)
       subst hBs'
-      obtain ⟨g', hg', hg's⟩ := IsConcreteLE.exists_of_lt hG
+      obtain ⟨g', hg', hg's⟩ := exists_mem_notMem_of_lt hG
       have h := (isBlock_iff_smul_eq_or_disjoint.mp hB ⟨g', hg'⟩).resolve_left hg's
       suffices (g' • B).Subsingleton by
         exact subsingleton_of_image (MulAction.injective g') B this
@@ -311,14 +312,14 @@ lemma compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl
     · -- `k ∈ G`
       apply hG
       exact MulAction.fixingSubgroup_le_stabilizer _ _ hk
-  · -- `∃ (k : fixingSubgroup (Perm α) s), k • b = x`
-    suffices h : IsPretransitive (fixingSubgroup M s) (ofFixingSubgroup M s) by
-      obtain ⟨k, hk⟩ := h.exists_smul_eq (⟨b, hb'⟩ : ofFixingSubgroup M s) ⟨x, hx'⟩
-      rw [← Subtype.coe_inj, val_smul] at hk
-      exact ⟨k, hk⟩
-    -- Prove pretransitivity…
-    rw [← is_one_pretransitive_iff]
-    apply ofFixingSubgroup.isMultiplyPretransitive M s rfl
+  -- `∃ (k : fixingSubgroup (Perm α) s), k • b = x`
+  suffices h : IsPretransitive (fixingSubgroup M s) (ofFixingSubgroup M s) by
+    obtain ⟨k, hk⟩ := h.exists_smul_eq (⟨b, hb'⟩ : ofFixingSubgroup M s) ⟨x, hx'⟩
+    rw [← Subtype.coe_inj, val_smul] at hk
+    exact ⟨k, hk⟩
+  -- Prove pretransitivity…
+  rw [← is_one_pretransitive_iff]
+  apply ofFixingSubgroup.isMultiplyPretransitive M s rfl
 
 end MulAction.IsBlock
 
@@ -332,7 +333,7 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
     {s : Set α} (h0 : s.Nonempty) (hα : s.ncard < sᶜ.ncard) :
     IsCoatom (stabilizer (Perm α) s) := by
   classical
-  have h1 : sᶜ.Nonempty := nonempty_iff_ne_empty.mpr (by aesop)
+  have h1 : sᶜ.Nonempty := ne_empty_iff_nonempty.mp (by aesop)
   have : Fintype α := Fintype.ofFinite α
   -- To prove that `stabilizer (Perm α) s` is maximal,
   -- we need to prove that it is `≠ ⊤`
@@ -388,10 +389,12 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
   apply MulAction.IsBlock.compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl hG.le <;>
     grind
 
-/-- `MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
+/--
+`MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
 provided `s` and `sᶜ` are nonempty, and `Nat.card α ≠ 2 * Nat.card s`.
 
-This is the intransitive case of the O'Nan–Scott classification. -/
+This is the intransitive case of the O'Nan–Scott classification.
+-/
 theorem isCoatom_stabilizer {s : Set α}
     (hs_nonempty : s.Nonempty) (hsc_nonempty : sᶜ.Nonempty)
     (hα : Nat.card α ≠ 2 * s.ncard) :
