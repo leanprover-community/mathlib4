@@ -769,6 +769,7 @@ theorem beth_eq_aleph0 {o : Ordinal} : ℶ_ o = ℵ₀ ↔ o = 0 := by
 theorem aleph0_eq_beth {o : Ordinal} : ℵ₀ = ℶ_ o ↔ o = 0 := by
   rw [eq_comm, beth_eq_aleph0]
 
+@[simp]
 theorem aleph0_lt_continuum : ℵ₀ < 𝔠 := by
   simpa using beth_strictMono zero_lt_one
 

@@ -182,6 +182,7 @@ theorem cantorFunction_injective (h1 : 0 < c) (h2 : c < 1 / 2) :
       exact Nat.find_spec this
 
 /-- The cardinality of the reals, as a type. -/
+@[simp]
 theorem mk_real : #ℝ = 𝔠 := by
   apply le_antisymm
   · rw [Real.equivCauchy.cardinal_eq]
