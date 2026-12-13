@@ -9,6 +9,9 @@ public import Batteries.Util.ExtendedBinder
 public import Mathlib.Tactic.SetNotationForOrder
 public import Mathlib.Tactic.ToDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sets
 
@@ -29,7 +32,6 @@ Given a type `X` and a predicate `p : X → Prop`:
 
 `Set X` is a one-field structure wrapping a predicate `X → Prop`.
 This file is a port of the core Lean 3 file `lib/lean/library/init/data/set.lean`.
-
 -/
 
 @[expose] public section
@@ -39,11 +41,13 @@ open Lean Elab Term Meta Batteries.ExtendedBinder
 universe u
 variable {α : Type u}
 
-/-- A set is a collection of elements of some type `α`.
+/--
+A set is a collection of elements of some type `α`.
 
 To build a set (an element of `Set α`) out of a predicate `p : α → Prop`, use the set builder
 notation `{a | p a}`. To get a predicate `α → Prop` from a set `s : Set α`, use the `∈` notation,
-as in `a ∈ s` or `(· ∈ s)`. -/
+as in `a ∈ s` or `(· ∈ s)`.
+-/
 @[use_set_notation_for_order]
 structure Set (α : Type u) where
   /-- Turn a predicate `p : α → Prop` into a set, also written as `{x | p x}` -/
@@ -97,6 +101,7 @@ namespace Mathlib.Meta
 /-- Set builder syntax. This can be elaborated to either a `Set` or a `Finset` depending on context.
 
 The elaborators for this syntax are located in:
+
 * `Data.Set.Defs` for the `Set` builder notation elaborator for syntax of the form `{x | p x}`,
   `{x : α | p x}`, `{binder x | p x}`.
 * `Data.Finset.Basic` for the `Finset` builder notation elaborator for syntax of the form
@@ -123,6 +128,7 @@ syntax (name := setBuilder) "{" extBinder " | " term "}" : term
   more info.
 
 See also
+
 * `Data.Finset.Basic` for the `Finset` builder notation elaborator partly overriding this one for
   syntax of the form `{x ∈ s | p x}`.
 * `Data.Fintype.Basic` for the `Finset` builder notation elaborator partly overriding this one for
@@ -230,14 +236,14 @@ instance instSingletonSet : Singleton α (Set α) := ⟨Set.singleton⟩
 Note that you should **not** use this definition directly, but instead write `s ∪ t`. -/
 protected def union (s₁ s₂ : Set α) : Set α := {a | a ∈ s₁ ∨ a ∈ s₂}
 
-instance : Union (Set α) := ⟨Set.union⟩
+instance : Max (Set α) := ⟨Set.union⟩
 
 /-- The intersection of two sets `s` and `t` is the set of elements contained in both `s` and `t`.
 
 Note that you should **not** use this definition directly, but instead write `s ∩ t`. -/
 protected def inter (s₁ s₂ : Set α) : Set α := {a | a ∈ s₁ ∧ a ∈ s₂}
 
-instance : Inter (Set α) := ⟨Set.inter⟩
+instance : Min (Set α) := ⟨Set.inter⟩
 
 /-- The complement of a set `s` is the set of elements not contained in `s`.
 

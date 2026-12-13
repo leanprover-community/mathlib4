@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Coskeletal
 public import Mathlib.AlgebraicTopology.SimplicialSet.StrictSegal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coskeletal simplicial sets
 
@@ -23,7 +26,6 @@ As an example, `SimplicialObject.IsCoskeletal (nerve C) 2` shows that nerves of 
 -/
 
 @[expose] public section
-
 
 universe v u
 

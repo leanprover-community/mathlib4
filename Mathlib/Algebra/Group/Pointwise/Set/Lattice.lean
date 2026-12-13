@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Data.Set.Lattice.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Indexed unions and intersections of pointwise operations of sets
 
@@ -123,7 +126,6 @@ theorem mul_iInter₂_subset (s : Set α) (t : ∀ i, κ i → Set α) :
 end Mul
 
 /-! ### Set subtraction/division -/
-
 
 section Div
 

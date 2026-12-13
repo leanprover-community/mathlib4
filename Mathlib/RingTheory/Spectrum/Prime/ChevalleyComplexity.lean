@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Polynomial
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.DFinsupp.WellFounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chevalley's theorem with complexity bound
 
@@ -24,9 +27,9 @@ Constructible sets in the prime spectrum of `R[X]` are made of closed sets in th
 (using unions, intersections, and complements), which are themselves made from a family of
 polynomials.
 
-We say a closed set *has complexity at most `M`* if it can be written as the zero locus of a family
-of at most `M` polynomials each of degree at most `M`. We say a constructible set *has complexity
-at most `M`* if it can be written as `(C₁ ∪ ... ∪ Cₖ) \ D` where `k ≤ M`, `C₁, ..., Cₖ` are closed
+We say a closed set _has complexity at most `M`_ if it can be written as the zero locus of a family
+of at most `M` polynomials each of degree at most `M`. We say a constructible set _has complexity
+at most `M`_ if it can be written as `(C₁ ∪ ... ∪ Cₖ) \ D` where `k ≤ M`, `C₁, ..., Cₖ` are closed
 sets of complexity at most `M` and `D` is a closed set.
 
 This file proves a complexity-aware version of Chevalley's theorem, namely that a constructible set
@@ -46,7 +49,7 @@ Secondly, we prove the result in the case of `C : R → R[X₁, ..., Xₘ]` by c
 with itself `m` times. See the (private) lemma `chevalley_mvPolynomialC`.
 
 Note that, if composing the first result for `C : R → R[X₁]` and `C : R[X₁] → R[X₁, X₂]` naïvely,
-the second map `C : R[X₁] → R[X₁, X₂]` won't *see* the `X₁`-degree of the polynomials used to
+the second map `C : R[X₁] → R[X₁, X₂]` won't _see_ the `X₁`-degree of the polynomials used to
 describe the constructible set in `Spec R[X₁]`. One therefore needs to track a subgroup of the ring
 which all coefficients of all used polynomials lie in.
 
@@ -58,7 +61,6 @@ two maps `C : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ, Y₁, ..., Yₙ]` and
 
 The structure of the proof follows https://stacks.math.columbia.edu/tag/00FE, although they do
 not give an explicit bound on the complexity.
-
 -/
 
 @[expose] public section
@@ -75,7 +77,7 @@ namespace ChevalleyThm
 
 namespace PolynomialC
 
-local notation3 "coeff("p")" => Set.range (Polynomial.coeff p)
+local notation3 "coeff("p")" => Set.range (AddMonoidAlgebra.coeff p)
 
 variable (n) in
 /-- The codomain of the measure that will decrease during the induction in the `C : R → R[X]` case
@@ -95,11 +97,13 @@ namespace InductionObj
 private instance : CoeFun (InductionObj R n) (fun _ ↦ Fin n → R[X]) := ⟨InductionObj.val⟩
 
 variable (R₀) in
-/-- A subgroup containing all coefficients of all polynomials of a given induction object for
+/--
+A subgroup containing all coefficients of all polynomials of a given induction object for
 Chevalley's theorem with complexity.
 
 Note that we force `1` to lie in that subgroup so that `fun n ↦ e.coeffSubmodule ^ n` is
-increasing. -/
+increasing.
+-/
 private def coeffSubmodule (e : InductionObj R n) : Submodule R₀ R :=
   .span R₀ ({1} ∪ ⋃ i, coeff(e i))
 
@@ -185,11 +189,12 @@ private lemma induction_structure (n : ℕ)
     (P : ∀ (R : Type u) [CommRing R], (InductionObj R n) → Prop)
     (hP₁ : ∀ (R) [CommRing R], P R ⟨0⟩)
     (hP₂ : ∀ (R) [CommRing R] (e : InductionObj R n) (i : Fin n),
-      (e.1 i).Monic → (∀ j ≠ i, e.1 j = 0) → P R e)
+      (e.val i).Monic → (∀ j ≠ i, e.val j = 0) → P R e)
     (hP₃ : ∀ (R) [CommRing R] (e : InductionObj R n) (i j : Fin n),
-      (e.1 i).Monic → (e.1 i).degree ≤ (e.1 j).degree → i ≠ j →
-      P R ⟨update e.1 j (e.1 j %ₘ e.1 i)⟩ → P R e)
-    (hP₄ : ∀ (R) [CommRing R] (c : R) (i : Fin n) (e : InductionObj R n), c = (e.1 i).leadingCoeff →
+      (e.val i).Monic → (e.val i).degree ≤ (e.val j).degree → i ≠ j →
+      P R ⟨update e.val j (e.val j %ₘ e.val i)⟩ → P R e)
+    (hP₄ : ∀ (R) [CommRing R] (c : R) (i : Fin n) (e : InductionObj R n),
+      c = (e.val i).leadingCoeff →
       c ≠ 0 →
       P (Away c) ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) •
         mapRingHom (algebraMap _ _) ∘ e⟩ →
@@ -206,10 +211,10 @@ private lemma induction_structure (n : ℕ)
     · convert hP₁ R; ext; exact Subsingleton.elim _ _
     simp only [InductionObj.ext_iff, funext_iff, Pi.zero_apply, not_forall] at he0
     -- Case I : The `e i ≠ 0` with minimal degree has invertible leading coefficient
-    by_cases H : (∃ i, (e.1 i).Monic ∧ ∀ j, e.1 j ≠ 0 → (e.1 i).degree ≤ (e.1 j).degree)
+    by_cases H : (∃ i, (e.val i).Monic ∧ ∀ j, e.val j ≠ 0 → (e.val i).degree ≤ (e.val j).degree)
     · obtain ⟨i, hi, i_min⟩ := H
       -- Case I.ii : `e j = 0` for all `j ≠ i`.
-      by_cases! H' : ∀ j ≠ i, e.1 j = 0
+      by_cases! H' : ∀ j ≠ i, e.val j = 0
       -- then `I = Ideal.span {e i}`
       · exact hP₂ R e i hi H'
       -- Case I.i : There is another `e j ≠ 0`
@@ -231,11 +236,12 @@ private lemma induction_structure (n : ℕ)
           simp only [update_self]
           refine ((degree_modByMonic_lt _ hi).trans_le i_min).ne
     -- Case II : The `e i ≠ 0` with minimal degree has non-invertible leading coefficient
-    obtain ⟨i, hi, i_min⟩ : ∃ i, e.1 i ≠ 0 ∧ ∀ j, e.1 j ≠ 0 → (e.1 i).degree ≤ (e.1 j).degree := by
-      have : ∃ n : ℕ, ∃ i, (e.1 i).degree = n ∧ (e.1 i) ≠ 0 := by
-        obtain ⟨i, hi⟩ := he0; exact ⟨(e.1 i).natDegree, i, degree_eq_natDegree hi, hi⟩
+    obtain ⟨i, hi, i_min⟩ :
+        ∃ i, e.val i ≠ 0 ∧ ∀ j, e.val j ≠ 0 → (e.val i).degree ≤ (e.val j).degree := by
+      have : ∃ n : ℕ, ∃ i, (e.val i).degree = n ∧ (e.val i) ≠ 0 := by
+        obtain ⟨i, hi⟩ := he0; exact ⟨(e.val i).natDegree, i, degree_eq_natDegree hi, hi⟩
       let m := Nat.find this
-      obtain ⟨i, hi, hi'⟩ : ∃ i, (e.1 i).degree = m ∧ (e.1 i) ≠ 0 := Nat.find_spec this
+      obtain ⟨i, hi, hi'⟩ : ∃ i, (e.val i).degree = m ∧ (e.val i) ≠ 0 := Nat.find_spec this
       refine ⟨i, hi', fun j hj ↦ ?_⟩
       refine hi.le.trans ?_
       rw [degree_eq_natDegree hj, Nat.cast_le]
@@ -276,7 +282,7 @@ open Submodule hiding comap in
 /-- Part 4 of the induction structure applied to `Statement R₀ R n`. See the docstring of
 `induction_structure`. -/
 private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
-    (c : R) (i : Fin n) (e : InductionObj R n) (hi : c = (e.1 i).leadingCoeff) (hc : c ≠ 0) :
+    (c : R) (i : Fin n) (e : InductionObj R n) (hi : c = (e.val i).leadingCoeff) (hc : c ≠ 0) :
     Statement R₀ (Away c) n
       ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) •
         mapRingHom (algebraMap _ _) ∘ e⟩ →
@@ -377,7 +383,7 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
           swap; · exact localization_comap_injective _ (.powers c)
           simp only [AlgHom.toLinearMap_apply] at hq₁g₁
           simp only [← Set.range_comp, comp_def, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-            hq₁g₁ _ hxT₁, Set.image_singleton, map_mul, ← hf₁, mul_comm x.1, ← mul_assoc,
+            hq₁g₁ _ hxT₁, Set.image_singleton, map_mul, ← hf₁, mul_comm x.f, ← mul_assoc,
             ← pow_succ']
           simp only [← smul_eq_mul, ← Set.smul_set_range, ← Set.smul_set_singleton,
             zeroLocus_smul_of_isUnit ((isUnit_of_invertible (q₁ c)).pow _)]
@@ -450,13 +456,13 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
         · ext; simp [eq_comm]
     · simp
   · intro R _ g i hi hi_min _ R₀ _ f
-    let M := R[X] ⧸ Ideal.span {g.1 i}
+    let M := R[X] ⧸ Ideal.span {g.val i}
     have : Module.Free R M := .of_basis (AdjoinRoot.powerBasis' hi).basis
     have : Module.Finite R M := .of_basis (AdjoinRoot.powerBasis' hi).basis
     refine ⟨(Finset.range (Module.finrank R M)).image
       fun j ↦ ⟨(Algebra.lmul R M (Ideal.Quotient.mk _ f)).charpoly.coeff j, 0, 0⟩, ?_, ?_⟩
     · ext x
-      have : zeroLocus (Set.range g.val) = zeroLocus {g.1 i} := by
+      have : zeroLocus (Set.range g.val) = zeroLocus {g.val i} := by
         rw [Set.range_eq_iUnion, zeroLocus_iUnion]
         refine (Set.iInter_subset _ _).antisymm (Set.subset_iInter fun j ↦ ?_)
         by_cases hij : i = j
@@ -501,9 +507,9 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
                   (Set.subset_union_right.trans Submodule.subset_span)
           rw [Nat.one_le_iff_ne_zero, ← Nat.pos_iff_ne_zero, InductionObj.degBound]
           refine Fintype.sum_pos (Pi.lt_def.mpr ⟨by positivity, i, by simp [hi']⟩)
-        refine (pow_le_pow_left' hij _).trans ?_
-        rw [← pow_mul]
-        apply pow_le_pow_right' c.one_le_coeffSubmodule
+        grw [hij, ← pow_mul]
+        gcongr
+        · exact c.one_le_coeffSubmodule
         have deg_bound₂ : c'.degBound < c.degBound := by
           dsimp [InductionObj.degBound, c']
           apply Finset.sum_lt_sum ?_ ⟨j, Finset.mem_univ _, ?_⟩
@@ -525,7 +531,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
       simp only [Submodule.span_le, Set.union_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe,
         Set.iUnion_subset_iff, Set.range_subset_iff, c']
       constructor
-      · apply one_le_pow_of_one_le' c.one_le_coeffSubmodule
+      · grw [← c.one_le_coeffSubmodule, one_pow]
         rw [Submodule.one_eq_span]
         exact Submodule.subset_span rfl
       · intro l m
@@ -570,7 +576,7 @@ lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM :
     gcongr
     · simpa [Submodule.one_eq_span]
     · refine Submodule.span_le.mpr ?_
-      simp [Set.subset_def, hM, forall_comm (α := R), hS y hy]
+      simp [Set.subset_def, hM, hS y hy]
     · delta powBound
       by_cases h : S.degBound = 0
       · have : degBound ⟨y.g⟩ = 0 := by nlinarith
@@ -735,10 +741,10 @@ lemma chevalley_mvPolynomialC
         (degreesLE R (Fin n) (N • B)).restrictScalars ℤ := by
     refine mem_of_le_of_mem ?_ ((hT₂ C hCT).2 a)
     refine pow_inf_le.trans (inf_le_inf ?_ ?_)
-    · refine (pow_le_pow_right' ?_ (Nat.pow_self_mono hS')).trans le_coeffsIn_pow
+    · refine (pow_le_pow_right ?_ (Nat.pow_self_mono hS')).trans le_coeffsIn_pow
       simpa [MvPolynomial.coeff_one, apply_ite] using hM
     · rw [degreesLE_nsmul, Submodule.restrictScalars_pow Nat.pow_self_pos.ne']
-      refine pow_le_pow_right' ?_ (Nat.pow_self_mono hS')
+      refine pow_le_pow_right ?_ (Nat.pow_self_mono hS')
       simp
   have h1M : 1 ≤ M := Submodule.one_le.mpr hM
   obtain ⟨U, hU₁, hU₂⟩ := IH (M := M ^ N)
@@ -758,7 +764,7 @@ lemma chevalley_mvPolynomialC
       rw [Multiset.count_map_eq_count' _ _ Fin.val_injective]
       simp [B]
   refine ⟨U, ?_, fun C hCU ↦ ⟨(hU₂ C hCU).1.trans ?_,
-    fun i ↦ pow_le_pow_right' h1M ?_ <| (hU₂ C hCU).2 i⟩⟩
+    fun i ↦ pow_le_pow_right h1M ?_ <| (hU₂ C hCU).2 i⟩⟩
   · unfold S' at hT₁
     rw [← hU₁, ← hT₁, ← Set.image_comp, ← comap_comp,
       ConstructibleSetData.toSet_map]
@@ -868,7 +874,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
     simp [hg'', ← Set.inter_sdiff_distrib_right, Set.sdiff_inter_right_comm, s₀]
   obtain ⟨T, hT, hT'⟩ :=
     chevalley_mvPolynomialC
-    (M := (degreesLE R (Fin n) Finset.univ.1).restrictScalars ℤ) (by simp) (k + n) d S'
+    (M := (degreesLE R (Fin n) Finset.univ.val).restrictScalars ℤ) (by simp) (k + n) d S'
     (Finset.forall_mem_image.mpr fun x hx ↦ (by simpa using hSn _ hx))
     (Finset.forall_mem_image.mpr fun x hx ↦ by
       intro j
@@ -879,7 +885,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
       · intro i
         obtain j | j := j
         · simp [σ, MvPolynomial.coeff_map, degrees_C]
-        · simp only [MvPolynomial.algebraMap_eq, Sum.elim_inr, MvPolynomial.coeff_sub,
+        · simp only [MvPolynomial.algebraMap_eq, Sum.elim_inr, AddMonoidAlgebra.coeff_sub_apply,
             MvPolynomial.coeff_C, MvPolynomial.coeff_map, σ]
           refine degrees_sub_le.trans ?_
           simp only [degrees_C, apply_ite, degrees_zero,

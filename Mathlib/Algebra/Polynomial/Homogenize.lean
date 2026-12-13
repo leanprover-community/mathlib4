@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finsupp.Notation
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homogenize a univariate polynomial
 
@@ -25,7 +28,7 @@ but not about homogeneous bivariate polynomials encoded as `R[X][Y]`.
 
 @[expose] public section
 
-open Finset
+open AddMonoidAlgebra Finset
 
 namespace Polynomial
 
@@ -33,10 +36,12 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Given a polynomial `p` and a number `n ≥ natDegree p`,
+/--
+Given a polynomial `p` and a number `n ≥ natDegree p`,
 returns a homogeneous bivariate polynomial `q` of degree `n` such that `q(x, 1) = p(x)`.
 
-It is defined as `∑ k + l = n, a_k X_0^k X_1^l`, where `a_k` is the `k`th coefficient of `p`. -/
+It is defined as `∑ k + l = n, a_k X_0^k X_1^l`, where `a_k` is the `k`th coefficient of `p`.
+-/
 noncomputable def homogenize (p : R[X]) (n : ℕ) : MvPolynomial (Fin 2) R :=
   ∑ kl ∈ antidiagonal n, .monomial (fun₀ | 0 => kl.1 | 1 => kl.2) (p.coeff kl.1)
 
@@ -87,7 +92,7 @@ lemma homogenize_monomial_of_lt {m n : ℕ} (h : n < m) (r : R) :
     homogenize (monomial m r) n = 0 := by
   rw [homogenize]
   apply Finset.sum_eq_zero
-  aesop (add simp coeff_monomial)
+  aesop (add simp Finsupp.single_apply)
 
 @[simp]
 lemma homogenize_X_pow {m n : ℕ} (h : m ≤ n) :
@@ -115,10 +120,10 @@ lemma coeff_homogenize (p : R[X]) (n : ℕ) (m : Fin 2 →₀ ℕ) :
     simp [*, ite_add_ite]
   | monomial k c =>
     rcases le_or_gt k n with hkn | hnk
-    · rw [homogenize_monomial hkn, coeff_monomial, MvPolynomial.coeff_monomial]
+    · rw [homogenize_monomial hkn, coeff_monomial_apply, MvPolynomial.coeff_monomial]
       have : (fun₀ | 0 => m 0 | 1 => m 1) = m := by ext i; fin_cases i <;> simp
       aesop
-    · aesop (add simp homogenize_monomial_of_lt) (add simp coeff_monomial)
+    · aesop (add simp homogenize_monomial_of_lt) (add simp Finsupp.single_apply)
 
 lemma eq_zero_of_homogenize_eq_zero {p : R[X]} {n : ℕ} (hn : p.natDegree ≤ n)
     (h : p.homogenize n = 0) :

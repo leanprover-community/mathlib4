@@ -5,10 +5,14 @@ Authors: Salvatore Mercuri
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Algebra.TransferInstance
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.Analysis.Normed.Ring.TransferInstance
+
+import Mathlib.Algebra.Algebra.Tower
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `WithAbs` type synonym
@@ -17,10 +21,11 @@ public import Mathlib.Analysis.Normed.Ring.TransferInstance
 `v`-dependent instances (such as `NormedRing`) where `v` is an absolute value on `R`.
 
 ## Main definitions
-- `WithAbs` : type synonym for a semiring which depends on an absolute value. This is
+
+* `WithAbs` : type synonym for a semiring which depends on an absolute value. This is
   a function that takes an absolute value on a semiring and returns the semiring. This can be used
   to assign and infer instances on a semiring that depend on absolute values.
-- `WithAbs.equiv v` : The canonical ring equivalence between `WithAbs v` and `R`.
+* `WithAbs.equiv v` : The canonical ring equivalence between `WithAbs v` and `R`.
 -/
 
 @[expose] public section
@@ -53,6 +58,9 @@ namespace WithAbs
 section Semiring
 
 variable [Semiring R] (v : AbsoluteValue R S)
+
+instance {T : Type*} [SMul T R] : SMul T (WithAbs v) where
+  smul t x := toAbs v (t • ofAbs x)
 
 instance : Semiring (WithAbs v) :=
   fast_instance% Equiv.semiring { toFun := ofAbs, invFun := toAbs v }
@@ -188,8 +196,6 @@ theorem smul_left_def [SMul R T] (x : WithAbs v) (t : T) :
 
 instance [SMul R T] [FaithfulSMul R T] : FaithfulSMul (WithAbs v) T where
   eq_of_smul_eq_smul h := ofAbs_injective v <| FaithfulSMul.eq_of_smul_eq_smul h
-
-instance [SMul T R] : SMul T (WithAbs v) := Equiv.smul T { toFun := ofAbs, invFun := toAbs v }
 
 theorem smul_right_def [SMul T R] (t : T) (x : WithAbs v) :
     t • x = toAbs v (t • x.ofAbs) := rfl
@@ -327,6 +333,10 @@ theorem under_liesOver_iff {w : AbsoluteValue L S} {v : AbsoluteValue K S} :
 theorem LiesOver.trans (v : AbsoluteValue K S) (u : AbsoluteValue M S) (w : AbsoluteValue L S)
     [w.LiesOver u] [u.LiesOver v] : w.LiesOver v := by
   rwa [← under_liesOver_iff M, ← over_def w u]
+
+instance instLiesOver_of_liesOver (v : AbsoluteValue M S) (w : AbsoluteValue L S) [w.LiesOver v] :
+    w.LiesOver (v.under K) :=
+  LiesOver.trans (v.under K) v w
 
 end tower
 

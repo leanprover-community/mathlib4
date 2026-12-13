@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuous bilinear maps on `MeasureTheory.Lp` spaces
 
 Given a continuous bilinear map `B : E →L[𝕜] F →L[𝕜] G`, we define an associated map
@@ -31,7 +34,7 @@ open scoped NNReal
 
 noncomputable section
 
-/-! ### Induced bilinear maps -/
+/-! ## Induced bilinear maps -/
 
 section Bilinear
 
@@ -41,11 +44,15 @@ variable {α 𝕜 E F G : Type*} {m : MeasurableSpace α} {μ : Measure α}
     [NormedSpace 𝕜 E] [NormedSpace 𝕜 F] [NormedSpace 𝕜 G]
     (B : E →L[𝕜] F →L[𝕜] G)
 
-theorem MeasureTheory.eLpNorm_le_enorm_mul_eLpNorm_mul_eLpNorm {f : α → E} {g : α → F}
+theorem MeasureTheory.eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm {f : α → E} {g : α → F}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     eLpNorm (fun a ↦ B (f a) (g a)) r μ ≤ ‖B‖ₑ * eLpNorm f p μ * eLpNorm g q μ :=
-  eLpNorm_le_eLpNorm_mul_eLpNorm_of_enorm (B · ·) ‖B‖ₑ B.continuous₂.comp_aestronglyMeasurable₂
+  eLpNorm_le_eLpNorm_mul_eLpNorm_of_eNorm (B · ·) ‖B‖ₑ B.continuous₂.comp_aestronglyMeasurable₂
     hf hg (.of_forall fun _ ↦ B.le_opENorm₂ ..)
+
+@[deprecated (since := "2026-11-06")]
+alias MeasureTheory.eLpNorm_le_enorm_mul_eLpNorm_mul_eLpNorm :=
+  MeasureTheory.eLpNorm_le_eNorm_mul_eLpNorm_mul_eLpNorm
 
 namespace ContinuousLinearMap
 
@@ -77,17 +84,20 @@ lemma coeFn_holder (f : Lp E p μ) (g : Lp F q μ) :
   rw [holder]
   exact MemLp.coeFn_toLp _
 
-lemma nnnorm_holder_apply_apply_le (f : Lp E p μ) (g : Lp F q μ) :
+lemma nnNorm_holder_apply_apply_le (f : Lp E p μ) (g : Lp F q μ) :
     ‖B.holder r f g‖₊ ≤ ‖B‖₊ * ‖f‖₊ * ‖g‖₊ := by
-  simp_rw [← ENNReal.coe_le_coe, ENNReal.coe_mul, ← enorm_eq_nnnorm, Lp.enorm_def]
+  simp_rw [← ENNReal.coe_le_coe, ENNReal.coe_mul, ← eNorm_eq_nnNorm, Lp.eNorm_def]
   apply eLpNorm_congr_ae (coeFn_holder B f g) |>.trans_le
   exact eLpNorm_le_eLpNorm_mul_eLpNorm (B · ·) ‖B‖₊ B.continuous₂
     (Lp.aestronglyMeasurable f) (Lp.aestronglyMeasurable g)
     (.of_forall fun _ ↦ B.le_opNorm₂ _ _)
 
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_holder_apply_apply_le := nnNorm_holder_apply_apply_le
+
 lemma norm_holder_apply_apply_le (f : Lp E p μ) (g : Lp F q μ) :
     ‖B.holder r f g‖ ≤ ‖B‖ * ‖f‖ * ‖g‖ :=
-  NNReal.coe_le_coe.mpr <| nnnorm_holder_apply_apply_le B f g
+  NNReal.coe_le_coe.mpr <| nnNorm_holder_apply_apply_le B f g
 
 lemma holder_add_left (f₁ f₂ : Lp E p μ) (g : Lp F q μ) :
     B.holder r (f₁ + f₂) g = B.holder r f₁ g + B.holder r f₂ g := by
@@ -138,14 +148,16 @@ lemma norm_holderL_le : ‖(B.holderL μ p q r)‖ ≤ ‖B‖ :=
 variable [HolderConjugate p q] [NormedSpace ℝ G] [SMulCommClass ℝ 𝕜 G] [CompleteSpace G]
 
 variable (μ p q) in
-/-- The natural pairing between `Lp E p μ` and `Lp F q μ` (for Hölder conjugate `p q : ℝ≥0∞`) with
+/--
+The natural pairing between `Lp E p μ` and `Lp F q μ` (for Hölder conjugate `p q : ℝ≥0∞`) with
 values in a space `G` induced by a bilinear map `B : E →L[𝕜] F →L[𝕜] G`.
 
 This is given by `∫ x, B (f x) (g x) ∂μ`.
 
 In the special case when `B := (NormedSpace.inclusionInDoubleDual 𝕜 E).flip`, which is
 definitionally the same as `B := ContinuousLinearMap.id 𝕜 (E →L[𝕜] 𝕜)`, this is the
-natural map `Lp (StrongDual 𝕜 E) p μ →L[𝕜] StrongDual 𝕜 (Lp E q μ)`. -/
+natural map `Lp (StrongDual 𝕜 E) p μ →L[𝕜] StrongDual 𝕜 (Lp E q μ)`.
+-/
 def lpPairing (B : E →L[𝕜] F →L[𝕜] G) : Lp E p μ →L[𝕜] Lp F q μ →L[𝕜] G :=
   (L1.integralCLM' 𝕜 |>.postcomp <| Lp F q μ) ∘L (B.holderL μ p q 1)
 
@@ -161,9 +173,9 @@ end Bilinear
 namespace MeasureTheory
 namespace Lp
 
-/-! ### Heterogeneous scalar multiplication
+/-! ## Heterogeneous scalar multiplication
 
-While the previous section is *nominally* more general than this one, and indeed, we could
+While the previous section is _nominally_ more general than this one, and indeed, we could
 use the constructions of the previous section to define the scalar multiplication herein,
 we would lose some slight generality as we would need to require that `𝕜` is a nontrivially
 normed field everywhere. Moreover, it would only simplify a few proofs.

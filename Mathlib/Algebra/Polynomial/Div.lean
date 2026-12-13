@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Multiplicity
 import Mathlib.Algebra.Field.IsField
 import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Division of univariate polynomials
 
@@ -24,7 +27,7 @@ We also define `rootMultiplicity`.
 
 noncomputable section
 
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 open Finset
 
@@ -740,7 +743,7 @@ lemma mul_modByMonic (p₁ p₂ q : R[X]) : (p₁ * p₂) %ₘ q = (p₁ %ₘ q)
   rw [this]
   apply dvd_add
   all_goals
-  · apply dvd_mul_of_dvd_right
+    apply dvd_mul_of_dvd_right
     simp [Polynomial.modByMonic_eq_sub_mul_div]
 
 lemma eval_divByMonic_eq_trailingCoeff_comp {p : R[X]} {t : R} :

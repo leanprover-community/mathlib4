@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.SetTheory.Cardinal.Free
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Cardinality of free algebras
