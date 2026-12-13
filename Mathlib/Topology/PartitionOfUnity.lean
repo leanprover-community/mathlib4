@@ -440,7 +440,7 @@ If `X` is a paracompact space, then the assumption `hf : LocallyFinite U` can be
 `BumpCovering.exists_isSubordinate`. This version assumes that `p : (X → ℝ) → Prop` is a predicate
 that satisfies Urysohn's lemma, and provides a `BumpCovering` such that each function of the
 covering satisfies `p`. -/
-theorem exists_isSubordinate_of_locallyFinite_of_prop_r1space [WeaklyLocallyCompactSpace X]
+theorem exists_isSubordinate_of_locallyFinite_of_prop_r1Space [WeaklyLocallyCompactSpace X]
     [R1Space X]
     (p : (X → ℝ) → Prop) (h01 : ∀ s t, IsClosed s → IsCompact t → Disjoint s t → ∃ f : C(X, ℝ),
     p f ∧ EqOn f 0 s ∧ EqOn f 1 t ∧ ∀ x, f x ∈ Icc (0 : ℝ) 1)
@@ -467,19 +467,19 @@ theorem exists_isSubordinate_of_locallyFinite_of_prop_r1space [WeaklyLocallyComp
 
 @[deprecated (since := "2026-12-11")]
 alias exists_isSubordinate_of_locallyFinite_of_prop_t2space :=
-  exists_isSubordinate_of_locallyFinite_of_prop_r1space
+  exists_isSubordinate_of_locallyFinite_of_prop_r1Space
 
 /-- If `X` is a weakly locally compact R₁ topological space and `U i`, `i : ι`, is a locally
 finite open covering of a compact set `s`, then there exists a `BumpCovering ι X s` with compactly
 supported functions that is subordinate to `U`. If `X` is a paracompact space, then the assumption
 `hf : LocallyFinite U` can be omitted, see `BumpCovering.exists_isSubordinate`. -/
-theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space
+theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1Space
     [WeaklyLocallyCompactSpace X] [R1Space X]
     (hs : IsCompact s) (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hf : LocallyFinite U)
     (hU : s ⊆ ⋃ i, U i) :
     ∃ f : BumpCovering ι X s, f.IsSubordinate U ∧ ∀ i, HasCompactSupport (f i) := by
   obtain ⟨f, -, hfsub, hfcp⟩ :=
-    exists_isSubordinate_of_locallyFinite_of_prop_r1space (fun _ => True)
+    exists_isSubordinate_of_locallyFinite_of_prop_r1Space (fun _ => True)
       (fun _ _ ht hs hd =>
         (exists_continuous_zero_one_of_isCompact' hs ht hd.symm).imp fun _ hf => ⟨trivial, hf⟩)
       hs U ho hf hU
@@ -487,7 +487,7 @@ theorem exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space
 
 @[deprecated (since := "2026-12-11")]
 alias exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space :=
-  exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space
+  exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1Space
 
 /-- Index of a bump function such that `f i =ᶠ[𝓝 x] 1`. -/
 def ind (x : X) (hx : x ∈ s) : ι :=
@@ -643,18 +643,18 @@ theorem exists_isSubordinate [NormalSpace X] [ParacompactSpace X] (hs : IsClosed
 /-- If `X` is a weakly locally compact R₁ topological space and `U` is a locally finite open
 covering of a compact set `s`, then there exists a `PartitionOfUnity ι X s` that is subordinate
 to `U`. -/
-theorem exists_isSubordinate_of_locallyFinite_r1space [WeaklyLocallyCompactSpace X] [R1Space X]
+theorem exists_isSubordinate_of_locallyFinite_r1Space [WeaklyLocallyCompactSpace X] [R1Space X]
     (hs : IsCompact s) (U : ι → Set X) (ho : ∀ i, IsOpen (U i)) (hf : LocallyFinite U)
     (hU : s ⊆ ⋃ i, U i) :
     ∃ f : PartitionOfUnity ι X s, f.IsSubordinate U ∧ ∀ i, HasCompactSupport (f i) :=
   let ⟨f, hfsub, hfcp⟩ :=
-    BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1space hs U ho hf hU
+    BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_r1Space hs U ho hf hU
   ⟨f.toPartitionOfUnity, hfsub.toPartitionOfUnity, fun i => IsCompact.of_isClosed_subset (hfcp i)
     isClosed_closure <| closure_mono (f.support_toPartitionOfUnity_subset i)⟩
 
 @[deprecated (since := "2026-12-11")]
 alias exists_isSubordinate_of_locallyFinite_t2space :=
-  exists_isSubordinate_of_locallyFinite_r1space
+  exists_isSubordinate_of_locallyFinite_r1Space
 
 end PartitionOfUnity
 
@@ -669,7 +669,7 @@ theorem exists_continuous_sum_one_of_isOpen_isCompact [WeaklyLocallyCompactSpace
     ∃ f : Fin n → C(X, ℝ), (∀ (i : Fin n), tsupport (f i) ⊆ s i) ∧ EqOn (∑ i, f i) 1 t
       ∧ (∀ (i : Fin n), ∀ (x : X), f i x ∈ Icc (0 : ℝ) 1)
       ∧ (∀ (i : Fin n), HasCompactSupport (f i)) := by
-  obtain ⟨f, hfsub, hfcp⟩ := PartitionOfUnity.exists_isSubordinate_of_locallyFinite_r1space htcp s
+  obtain ⟨f, hfsub, hfcp⟩ := PartitionOfUnity.exists_isSubordinate_of_locallyFinite_r1Space htcp s
     hs (locallyFinite_of_finite _) hst
   use f
   refine ⟨fun i ↦ hfsub i, ?_, ?_, fun i => hfcp i⟩
