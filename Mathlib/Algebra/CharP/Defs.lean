@@ -167,7 +167,10 @@ lemma spec : ∀ x : ℕ, (x : R) = 0 ↔ ringChar R ∣ x := by
 lemma eq (p : ℕ) [C : CharP R p] : ringChar R = p :=
   ((Classical.choose_spec (CharP.existsUnique R)).2 p C).symm
 
-/-- Low-priority instance because `CharP` uses an `outParam` -/
+/--
+This instance needs a low priority since it applies to any ring,
+even ones with another `CharP` instance, and `CharP` uses an `outParam`.
+-/
 instance (priority := low) charP : CharP R (ringChar R) :=
   ⟨spec R⟩
 
@@ -347,8 +350,12 @@ lemma expChar_prime_iff {p} (hp : p.Prime) : ExpChar R p ↔ CharP R p := by
   simp [expChar_iff, hp.ne_one, hp]
 
 instance charP_prime (p) [ExpChar R p] [Fact p.Prime] : CharP R p :=
-  (expChar_prime_iff _ Fact.out).mp inferInstance
-instance charZero_of_expChar [ExpChar R 1] : CharZero R := (expChar_one_iff _).mp inferInstance
+  (expChar_prime_iff _ Fact.out).mp ‹_›
+
+/-- The characteristic is zero if the exponential characteristic is one. -/
+instance charZero_of_expChar_one [ExpChar R 1] : CharZero R := (expChar_one_iff _).mp ‹_›
+
+@[deprecated (since := "2026-12-13")] alias charZero_of_expChar_one' := charZero_of_expChar_one'
 
 lemma expChar_ne_zero (p : ℕ) [hR : ExpChar R p] : p ≠ 0 := by
   cases hR
@@ -396,11 +403,6 @@ lemma expChar_pos (q : ℕ) [ExpChar R q] : 0 < q := by
 lemma expChar_pow_pos (q : ℕ) [ExpChar R q] (n : ℕ) : 0 < q ^ n :=
   Nat.pow_pos (expChar_pos R q)
 
--- This could be an instance, but there are no `ExpChar R 1` instances in mathlib.
-/-- The characteristic is zero if the exponential characteristic is one. -/
-lemma charZero_of_expChar_one' [ExpChar R 1] : CharZero R :=
-  (expChar_one_iff _).mp ‹_›
-
 /-- The exponential characteristic is one if the characteristic is zero. -/
 lemma char_zero_of_expChar_one (p : ℕ) [hp : CharP R p] [hq : ExpChar R 1] : p = 0 := by
   cases hq
@@ -443,7 +445,10 @@ lemma ExpChar.exists_unique [Ring R] [IsDomain R] : ∃! q, ExpChar R q :=
   let ⟨q, H⟩ := ExpChar.exists R
   ⟨q, H, fun _ H2 ↦ ExpChar.eq H2 H⟩
 
-/-- Low-priority instance because `CharP` uses an `outParam` -/
+/--
+This instance needs a low priority since it applies to any ring,
+even ones with another `ExpChar` instance, and `ExpChar` uses an `outParam`.
+-/
 instance (priority := low) ringExpChar.expChar [Ring R] [IsDomain R] :
     ExpChar R (ringExpChar R) := by
   obtain ⟨q, _⟩ := ExpChar.exists R
