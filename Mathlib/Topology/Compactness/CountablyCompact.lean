@@ -9,6 +9,9 @@ public import Mathlib.Topology.Sequences
 
 import Mathlib.Topology.Perfect
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countably compact sets
 
@@ -43,7 +46,8 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 
 ## References
 
-* [Engelking, *General Topology*][engelking1989]
+* {cite "engelking1989"}[R. Engelking, _General Topology_]
+* {cite "kremsater1972sequential"}[T. P. Kremsater, _Sequential space methods_]
 -/
 
 @[expose] public section
@@ -219,7 +223,7 @@ theorem isCountablyCompact_iff_countablyCompactSpace :
   isCountablyCompact_iff_isCountablyCompact_univ.trans isCountablyCompact_univ_iff
 
 /-- If a sequential space is countably compact, then it is sequentially compact. We follow the proof
-in [kremsater1972sequential]. -/
+in {cite "kremsater1972sequential"}[Kremsater 1972]. -/
 instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
     SeqCompactSpace E := by
   -- We prove by contradiction. If `E` is not sequentially compact, then there exists a sequence
@@ -356,9 +360,6 @@ theorem IsLindelof.isCompact (hA : IsCountablyCompact A) (hl : IsLindelof A) :
 theorem LindelofSpace.compactSpace {X : Type*} [TopologicalSpace X]
     [LindelofSpace X] [h : CountablyCompactSpace X] : CompactSpace X where
   isCompact_univ := isLindelof_univ.isCompact h.isCountablyCompact_univ
-
-@[deprecated (since := "2026-05-19")]
-alias LindelofSpace.CompactSpace := LindelofSpace.compactSpace
 
 /-- In a Hereditarily Lindelöf space, a countably compact set is compact. -/
 theorem IsCountablyCompact.isCompact [HereditarilyLindelofSpace E]

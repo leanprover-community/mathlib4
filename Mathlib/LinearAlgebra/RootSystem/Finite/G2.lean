@@ -39,6 +39,7 @@ stronger assumptions on the coefficients than here.
 ## TODO
 
 Once sufficient API for `RootPairing.Base` has been developed:
+
 * Add `def EmbeddedG2.toBase [P.EmbeddedG2] : P.Base` with `support := {long P, short P}`
 * Given `P` satisfying `[P.IsG2]`, distinct elements of a base must pair to `-3` (in one order).
 -/
@@ -534,9 +535,11 @@ variable [P.IsIrreducible]
   have aux := isOrthogonal_short_and_long P hk
   rcases hij with rfl | rfl <;> tauto
 
-/-- The distinguished basis carried by an `EmbeddedG2`.
+/--
+The distinguished basis carried by an `EmbeddedG2`.
 
-In fact this is a `RootPairing.Base`. TODO Upgrade to this stronger statement. -/
+In fact this is a `RootPairing.Base`. TODO Upgrade to this stronger statement.
+-/
 def basis : Module.Basis (Fin 2) R M :=
   have : LinearIndependent R ![EmbeddedG2.shortRoot P, EmbeddedG2.longRoot P] := by
     have := pairing_long_short P

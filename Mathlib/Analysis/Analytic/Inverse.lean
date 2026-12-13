@@ -28,7 +28,6 @@ inverse of an analytic open partial homeomorphism is analytic.
 * `p.leftInv_eq_rightInv`: the two inverses coincide.
 * `p.radius_rightInv_pos_of_radius_pos`: if a power series has a positive radius of convergence,
   then so does its inverse.
-
 * `OpenPartialHomeomorph.hasFPowerSeriesAt_symm` shows that, if an open partial homeomorph has a
   power series `p` at a point, with invertible linear part, then the inverse also has a power series
   at the image point, given by `p.leftInv`.
@@ -586,12 +585,10 @@ lemma HasFPowerSeriesAt.tendsto_partialSum_prod_of_comp
             ‖compAlongComposition q p c‖ * ∏ _j : Fin n, ‖y‖ := by
           apply ContinuousMultilinearMap.le_opNorm
         _ ≤ ‖compAlongComposition q p c‖ * (r1 : ℝ) ^ n := by
-          apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
           rw [Finset.prod_const, Finset.card_fin]
           gcongr
-          rw [Metric.mem_eball, edist_zero_right] at hy
-          have := le_trans (le_of_lt hy) (min_le_right _ _)
-          rwa [eNorm_le_coe, ← NNReal.coe_le_coe, coe_nnNorm] at this
+          rw [Metric.mem_eball, edist_zero_right, lt_min_iff, eNorm_lt_coe] at hy
+          exact mod_cast hy.right.le
     apply HasSum.of_sigma (fun b ↦ hasSum_fintype _) ?_ cau
     simpa [FormalMultilinearSeries.comp] using h0.hasSum hy0
   have B : Tendsto (fun (n : ℕ × ℕ) => ∑ i ∈ compPartialSumTarget 0 n.1 n.2,

@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Comparison between Hahn series and power series
 
@@ -37,7 +40,7 @@ we get the more familiar semiring of formal power series with coefficients in `R
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

@@ -12,7 +12,7 @@ meta import Lean.Elab.InfoTree.Main
 import Mathlib.Tactic.InferParam
 
 /-!
-## `funProp` tactic syntax
+# `funProp` tactic syntax
 -/
 
 public meta section
@@ -145,6 +145,7 @@ Differentiable
 ```
 
 You can also see only theorems about a concrete function property
+
 ```
 #print_fun_prop_theorems HAdd.hAdd Continuous
 ```

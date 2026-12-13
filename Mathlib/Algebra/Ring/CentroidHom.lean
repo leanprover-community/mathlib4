@@ -61,9 +61,11 @@ structure CentroidHom (α : Type*) [NonUnitalNonAssocSemiring α] extends α →
 
 attribute [nolint docBlame] CentroidHom.toAddMonoidHom
 
-/-- `CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
+/--
+`CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
 
-You should extend this class when you extend `CentroidHom`. -/
+You should extend this class when you extend `CentroidHom`.
+-/
 class CentroidHomClass (F : Type*) (α : outParam Type*)
     [NonUnitalNonAssocSemiring α] [FunLike F α α] : Prop extends AddMonoidHomClass F α α where
   /-- Commutativity of centroid homomorphisms with left multiplication. -/
@@ -388,9 +390,11 @@ The following instances show that `α` is a non-unital and non-associative algeb
 `CentroidHom α`.
 -/
 
-/-- The tautological action by `CentroidHom α` on `α`.
+/--
+The tautological action by `CentroidHom α` on `α`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (CentroidHom α) α where
   smul T a := T a
   add_smul _ _ _ := rfl
@@ -420,9 +424,11 @@ variable {R : Type*}
 variable [CommSemiring R]
 variable [Module R α] [SMulCommClass R α α] [IsScalarTower R α α]
 
-/-- The natural ring homomorphism from `R` into `CentroidHom α`.
+/--
+The natural ring homomorphism from `R` into `CentroidHom α`.
 
-This is a stronger version of `Module.toAddMonoidEnd`. -/
+This is a stronger version of `Module.toAddMonoidEnd`.
+-/
 @[simps! apply_toFun]
 def _root_.Module.toCentroidHom : R →+* CentroidHom α := RingHom.smulOneHom
 
