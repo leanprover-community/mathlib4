@@ -93,6 +93,11 @@ lemma eq {p q : ℕ} (hp : CharP R p) (hq : CharP R q) : p = q :=
 instance ofCharZero [CharZero R] : CharP R 0 where
   cast_eq_zero_iff x := by rw [zero_dvd_iff, ← Nat.cast_zero, Nat.cast_inj]
 
+variable {R} in
+lemma nontrivial_of_char_ne_one {p : ℕ} (hv : p ≠ 1) [hr : CharP R p] : Nontrivial R :=
+  ⟨⟨(1 : ℕ), 0, fun h =>
+      hv <| by rwa [CharP.cast_eq_zero_iff _ p, Nat.dvd_one] at h⟩⟩
+
 end AddMonoidWithOne
 
 section AddGroupWithOne
@@ -293,16 +298,6 @@ lemma ringChar_ne_one [Nontrivial R] : ringChar R ≠ 1 := by
   simpa using not_subsingleton R
 
 end NonAssocSemiring
-
-section AddMonoidWithOne
-
-variable {R} [AddMonoidWithOne R]
-
-lemma nontrivial_of_char_ne_one {v : ℕ} (hv : v ≠ 1) [hr : CharP R v] : Nontrivial R :=
-  ⟨⟨(1 : ℕ), 0, fun h =>
-      hv <| by rwa [CharP.cast_eq_zero_iff _ v, Nat.dvd_one] at h⟩⟩
-
-end AddMonoidWithOne
 
 end CharP
 
