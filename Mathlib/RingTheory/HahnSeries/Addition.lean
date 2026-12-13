@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Data.Finsupp.SMul
 public import Mathlib.RingTheory.HahnSeries.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive properties of Hahn series
 
@@ -23,7 +26,7 @@ coefficients.
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

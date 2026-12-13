@@ -19,22 +19,22 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 
 ## Main definitions
 
-- products in the domain:
-  - `LinearMap.fst`
-  - `LinearMap.snd`
-  - `LinearMap.coprod`
-  - `LinearMap.prod_ext`
-- products in the codomain:
-  - `LinearMap.inl`
-  - `LinearMap.inr`
-  - `LinearMap.prod`
-- products in both domain and codomain:
-  - `LinearMap.prodMap`
-  - `LinearEquiv.prodMap`
-  - `LinearEquiv.skewProd`
-- product with the trivial module:
-  - `LinearEquiv.prodUnique`
-  - `LinearEquiv.uniqueProd`
+* products in the domain:
+  * `LinearMap.fst`
+  * `LinearMap.snd`
+  * `LinearMap.coprod`
+  * `LinearMap.prod_ext`
+* products in the codomain:
+  * `LinearMap.inl`
+  * `LinearMap.inr`
+  * `LinearMap.prod`
+* products in both domain and codomain:
+  * `LinearMap.prodMap`
+  * `LinearEquiv.prodMap`
+  * `LinearEquiv.skewProd`
+* product with the trivial module:
+  * `LinearEquiv.prodUnique`
+  * `LinearEquiv.uniqueProd`
 -/
 
 @[expose] public section

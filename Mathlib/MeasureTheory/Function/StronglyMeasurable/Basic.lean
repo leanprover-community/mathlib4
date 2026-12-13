@@ -925,12 +925,14 @@ protected theorem indicator {_ : MeasurableSpace α} [TopologicalSpace β] [Zero
     StronglyMeasurable (s.indicator f) :=
   hf.piecewise hs stronglyMeasurable_const
 
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant indicator functions of measurable sets and that it is closed under
 addition and pointwise limit.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction with`. -/
+`induction f, hf using StronglyMeasurable.induction with`.
+-/
 theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (ind : ∀ c ⦃s : Set α⦄ (hs : MeasurableSet s),
@@ -950,12 +952,14 @@ theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     exact add f.stronglyMeasurable g.stronglyMeasurable (f + g).stronglyMeasurable h_supp hf hg
 
 open scoped Classical in
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant functions and that it is closed under piecewise combination of functions
 and pointwise limits.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction' with`. -/
+`induction f, hf using StronglyMeasurable.induction' with`.
+-/
 theorem induction' [MeasurableSpace α] [Nonempty β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (const : ∀ (c), P (fun _ ↦ c) stronglyMeasurable_const)

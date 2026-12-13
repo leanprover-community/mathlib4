@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.LinearAlgebra.LinearPMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Resolvent of partially defined linear maps
 

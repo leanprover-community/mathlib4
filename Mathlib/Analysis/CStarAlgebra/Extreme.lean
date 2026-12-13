@@ -15,6 +15,10 @@ import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Extreme points of the closed unit ball in C⋆-algebras
 
@@ -37,7 +41,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 ## References
 
-[C⋆-algebras and W⋆-algebras][sakai1971] -/
+* {cite "sakai1971"}[S. Sakai, _C⋆-algebras and W⋆-algebras_]
+-/
 
 public section
 
@@ -232,7 +237,7 @@ lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
 
 To upgrade a non-unital C⋆-algebra to a unital one, use `IsUnital.toCStarAlgebra`.
 
-This is 1.6.1 from [sakai1971]. -/
+This is 1.6.1 from {cite "sakai1971"}[Sakai 1971]. -/
 theorem CStarAlgebra.isUnital_iff :
     IsUnital A ↔ (extremePoints ℝ (closedBall (0 : A) 1)).Nonempty := by
   rw [nonempty_def]
@@ -307,3 +312,82 @@ theorem isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosed
 @[deprecated (since := "2026-07-09")]
 alias isStarProjection_iff_mem_extremePoints_setOf_nonneg_inter_unitClosedBall :=
   isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall
+
+private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
+    {e : A} (he : e ∈ extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+    IsStarProjection (e⁺ : A) ∧ IsStarProjection (e⁻ : A) := by
+  let := spectralOrder A
+  let := spectralOrderedRing A
+  simp_rw [isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall]
+  simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_ofPred_eq,
+    mem_inter_iff] at he ⊢
+  refine ⟨⟨⟨posPart_nonneg e, ?_⟩, ?_⟩, ⟨⟨negPart_nonneg e, ?_⟩, ?_⟩⟩
+  on_goal 2 4 => intro x hx y hy ⟨α, β, hα, hβ, hαβ, h⟩
+  on_goal 1 => grw [norm_posPart_le, he.1.2]
+  on_goal 2 => grw [norm_negPart_le, he.1.2]
+  all_goals have hpn := by simpa [sub_eq_iff_eq_add] using posPart_sub_negPart e he.1.1
+  on_goal 1 =>
+    have (x) (hx : 0 ≤ x) (hx0 : ‖x‖ ≤ 1) : ‖x - e⁻‖ ≤ 1 := by
+      grw [norm_sub_le_max_of_nonneg hx (negPart_nonneg e), norm_negPart_le]; simp [hx0, he]
+    have := he.2 _ ⟨hx.1.isSelfAdjoint.sub (negPart_nonneg e).isSelfAdjoint, this x hx.1 hx.2⟩ _
+      ⟨hy.1.isSelfAdjoint.sub (negPart_nonneg e).isSelfAdjoint, this y hy.1 hy.2⟩
+    refine hpn ▸ sub_eq_iff_eq_add.mp <| this ⟨α, β, hα, hβ, hαβ, ?_⟩
+  on_goal 2 =>
+    rw [add_comm, ← sub_eq_iff_eq_add] at hpn
+    have (x) (hx : 0 ≤ x) (hx0 : ‖x‖ ≤ 1) : ‖e⁺ - x‖ ≤ 1 := by
+      grw [norm_sub_le_max_of_nonneg (posPart_nonneg e) hx, norm_posPart_le]; simp [hx0, he]
+    have := he.2 _ ⟨(posPart_nonneg e).isSelfAdjoint.sub hx.1.isSelfAdjoint, this x hx.1 hx.2⟩ _
+      ⟨(posPart_nonneg e).isSelfAdjoint.sub hy.1.isSelfAdjoint, this y hy.1 hy.2⟩
+    rw [sub_eq_iff_eq_add', ← sub_eq_iff_eq_add, eq_comm, hpn] at this
+    refine this ⟨α, β, hα, hβ, hαβ, ?_⟩
+  all_goals simp [smul_sub, sub_add_sub_comm, ← add_smul, hαβ, sub_eq_iff_eq_add, ← hpn, h]
+
+theorem isStarProjection_posPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall
+    {e : A} (he : e ∈ Set.extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+    IsStarProjection (e⁺ : A) := isStarProjection_posPart_and_negPart_of_mem_extremePoints he |>.1
+
+theorem isStarProjection_negPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall
+    {e : A} (he : e ∈ Set.extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1)) :
+    IsStarProjection (e⁻ : A) := isStarProjection_posPart_and_negPart_of_mem_extremePoints he |>.2
+
+/-- The extreme points of the self-adjoint closed unit ball is exactly the set of self-adjoint
+unitaries. -/
+theorem mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary
+    {A : Type*} [CStarAlgebra A] {e : A} :
+    e ∈ extremePoints ℝ ({x | IsSelfAdjoint x} ∩ closedBall 0 1) ↔
+      IsSelfAdjoint e ∧ e ∈ unitary A := by
+  refine ⟨fun he ↦ ⟨he.1.1, ?_⟩, fun he ↦ ?_⟩
+  · have h1 := isStarProjection_negPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
+    have h2 := isStarProjection_posPart_of_mem_extremePoints_isSelfAdjoint_inter_unitClosedBall he
+    simp only [mem_extremePoints_iff_left, mem_inter_iff, mem_ofPred_eq, mem_closedBall_zero_iff]
+      at he
+    rw [Unitary.mem_iff, he.1.1, and_self, ← posPart_sub_negPart e he.1.1]
+    simp only [mul_sub, sub_mul, h2.isIdempotentElem.eq, negPart_mul_posPart, sub_zero,
+      posPart_mul_negPart, h1.isIdempotentElem.eq, zero_sub, sub_neg_eq_add]
+    rw [eq_comm, ← sub_eq_zero]
+    set x := 1 - (e⁺ + e⁻)
+    have hx : IsStarProjection x := (h2.add h1 (by simp)).one_sub
+    have : e * x = 0 := by
+      rw [← posPart_sub_negPart e he.1.1]
+      simp [x, mul_add, h1.isIdempotentElem.eq, h2.isIdempotentElem.eq, sub_eq_add_neg, add_mul]
+    refine add_eq_left.mp <| he.2 _ ⟨he.1.1.add hx.isSelfAdjoint, ?_⟩ _
+      ⟨he.1.1.sub hx.isSelfAdjoint, ?_⟩ ⟨2⁻¹, 2⁻¹, ?_⟩
+    · grw [(he.1.1.isStarOrtho_iff_mul_eq_zero hx.isSelfAdjoint).mpr this |>.norm_add, he.1.2,
+        hx.norm_le, max_self]
+    · grw [(he.1.1.isStarOrtho_iff_mul_eq_zero hx.isSelfAdjoint).mpr this |>.norm_sub, he.1.2,
+        hx.norm_le, max_self]
+    simp [← one_div, smul_add, smul_sub, ← two_smul ℝ, smul_smul, mul_one_div_cancel]
+  · refine inter_extremePoints_subset_extremePoints_of_subset inter_subset_right
+      ⟨⟨he.1, ?_⟩, by simpa using unitary_subset_extremePoints_unitClosedBall _ he.2⟩
+    nontriviality A
+    simp [he, CStarRing.norm_of_mem_unitary]
+
+/-- An alternate statement for
+`mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary`. -/
+theorem selfAdjoint.mem_extremePoints_unitClosedBall_iff_coe_mem_unitary
+    {A : Type*} [CStarAlgebra A] {e : selfAdjoint A} :
+    e ∈ extremePoints ℝ (closedBall 0 1) ↔ (e : A) ∈ unitary A := by
+  rw [show (e : A) ∈ unitary A ↔ (IsSelfAdjoint (e : A) ∧ (e : A) ∈ unitary A) by simp,
+    ← mem_extremePoints_isSelfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and_mem_unitary]
+  simp [mem_extremePoints, selfAdjoint.mem_iff, ← isSelfAdjoint_iff]
+  simp [Subtype.ext_iff, openSegment]

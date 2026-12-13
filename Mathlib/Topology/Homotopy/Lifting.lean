@@ -12,13 +12,13 @@ public import Mathlib.Topology.Covering.Quotient
 /-!
 # The homotopy lifting property for covering maps
 
-- `IsCoveringMap.exists_path_lifts`, `IsCoveringMap.liftPath`: any path in the base of a covering
+* `IsCoveringMap.exists_path_lifts`, `IsCoveringMap.liftPath`: any path in the base of a covering
   map lifts uniquely to the covering space (given a lift of the starting point).
 
-- `IsCoveringMap.liftHomotopy`: any homotopy `I × A → X` in the base of a covering map `E → X` can
+* `IsCoveringMap.liftHomotopy`: any homotopy `I × A → X` in the base of a covering map `E → X` can
   be lifted to a homotopy `I × A → E`, starting from a given lift of the restriction `{0} × A → X`.
 
-- `IsCoveringMap.existsUnique_continuousMap_lifts`: any continuous map from a simply-connected,
+* `IsCoveringMap.existsUnique_continuousMap_lifts`: any continuous map from a simply-connected,
   locally path-connected space lifts uniquely through a covering map (given a lift of an
   arbitrary point).
 -/
@@ -547,7 +547,8 @@ end homotopy_lifting
 
 end IsCoveringMap
 
-/-- A version of `IsCoveringMap.existsUnique_continuousMap_lifts` for maps
+/--
+A version of `IsCoveringMap.existsUnique_continuousMap_lifts` for maps
 that are covering on a subset of the codomain.
 
 Let `p` be a covering map on `s`.

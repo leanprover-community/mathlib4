@@ -240,6 +240,7 @@ result and continue with the tail of first list. Otherwise, wrap the first eleme
 list with `some` and continue with the tails of both lists. Return when either list is empty.
 
 Example:
+
 ```
 listBoolMerge [false, true, false, true] [0, 1, 2, 3, 4] = [none, (some 0), none, (some 1)]
 ```

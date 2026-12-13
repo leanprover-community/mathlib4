@@ -10,6 +10,9 @@ public import Mathlib.Probability.ProductMeasure
 
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Product of bernoulli distributions on a set
 

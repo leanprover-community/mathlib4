@@ -464,7 +464,8 @@ the differences `succSub P n = P (n+1) - P n` are rank-one operators
 (see `finrank_range_succSub_eq_one`). Choosing a nonzero vector `e n` in the range of each
 `succSub P n` yields a Schauder basis for `X`.
 
-Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data. -/
+Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data.
+-/
 structure RankOneDecomposition where
   /-- The sequence of finite-rank projections. -/
   P : ℕ → X →L[𝕜] X

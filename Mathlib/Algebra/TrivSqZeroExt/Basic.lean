@@ -21,15 +21,19 @@ It is a square-zero extension because `M^2 = 0`.
 
 Note that expressing this requires bimodules; we write these in general for a
 not-necessarily-commutative `R` as:
+
 ```lean
 variable {R M : Type*} [Semiring R] [AddCommMonoid M]
 variable [Module R M] [Module Rᵐᵒᵖ M] [SMulCommClass R Rᵐᵒᵖ M]
 ```
+
 If we instead work with a commutative `R'` acting symmetrically on `M`, we write
+
 ```lean
 variable {R' M : Type*} [CommSemiring R'] [AddCommMonoid M]
 variable [Module R' M] [Module R'ᵐᵒᵖ M] [IsCentralScalar R' M]
 ```
+
 noting that in this context `IsCentralScalar R' M` implies `SMulCommClass R' R'ᵐᵒᵖ M`.
 
 Many of the later results in this file are only stated for the commutative `R'` for simplicity.
@@ -56,7 +60,8 @@ Many of the later results in this file are only stated for the commutative `R'` 
 
 universe u v w
 
-/-- "Trivial Square-Zero Extension".
+/--
+"Trivial Square-Zero Extension".
 
 Given a module `M` over a ring `R`, the trivial square-zero extension of `M` over `R` is defined
 to be the `R`-algebra `R × M` with multiplication given by
@@ -938,7 +943,8 @@ See `TrivSqZeroExt.liftEquiv` for this as an equiv; namely that any such algebra
 factored in this way.
 
 When `R` is commutative, this can be invoked with `f = Algebra.ofId R A`, which satisfies `hfg` and
-`hgf`. This version is captured as an equiv by `TrivSqZeroExt.liftEquivOfComm`. -/
+`hgf`. This version is captured as an equiv by `TrivSqZeroExt.liftEquivOfComm`.
+-/
 def lift (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     (hg : ∀ x y, g x * g y = 0)
     (hfg : ∀ r x, g (r •> x) = f r * g x)
@@ -1020,12 +1026,14 @@ theorem range_liftAux (f : R →ₐ[S] A) (g : M →ₗ[S] A)
     AlgHom.map_adjoin, ← AlgHom.range_comp, lift_comp_inlHom, ← Set.range_comp, Function.comp_def,
     lift_apply_inr, Algebra.map_top]
 
-/-- A universal property of the trivial square-zero extension, providing a unique
+/--
+A universal property of the trivial square-zero extension, providing a unique
 `TrivSqZeroExt R M →ₐ[R] A` for every pair of maps `f : R →ₐ[S] A` and `g : M →ₗ[S] A`,
 where the range of `g` has no non-zero products, and scaling the input to `g` on the left or right
 amounts to a corresponding multiplication by `f` in the output.
 
-This isomorphism is named to match the very similar `Complex.lift`. -/
+This isomorphism is named to match the very similar `Complex.lift`.
+-/
 @[simps! apply symm_apply_coe]
 def liftEquiv :
     {fg : (R →ₐ[S] A) × (M →ₗ[S] A) //
@@ -1058,7 +1066,8 @@ section map
 variable {N P : Type*} [AddCommMonoid N] [Module R' N] [Module R'ᵐᵒᵖ N] [IsCentralScalar R' N]
   [AddCommMonoid P] [Module R' P] [Module R'ᵐᵒᵖ P] [IsCentralScalar R' P]
 
-/-- Functoriality of `TrivSqZeroExt` when the ring is commutative: a linear map
+/--
+Functoriality of `TrivSqZeroExt` when the ring is commutative: a linear map
 `f : M →ₗ[R'] N` induces a morphism of `R'`-algebras from `TrivSqZeroExt R' M` to
 `TrivSqZeroExt R' N`.
 

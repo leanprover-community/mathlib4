@@ -12,6 +12,9 @@ import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jordan-Hölder Theorem
 
@@ -62,13 +65,15 @@ universe u
 
 open Set RelSeries
 
-/-- A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
+/--
+A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
 Jordan Hölder lattice is a lattice equipped with a notion of maximality, `IsMaximal`.
 
 Examples include `Subgroup G` if `G` is a group, and `Submodule R M` if `M` is an `R`-module.
 
 In the example of subgroups, `IsMaximal H K` means that `H` is a maximal normal subgroup of `K`.
-In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`. -/
+In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`.
+-/
 class JordanHolderLattice (X : Type u) [Lattice X] where
   IsMaximal : X → X → Prop
   lt_of_isMaximal : ∀ {x y}, IsMaximal x y → x < y

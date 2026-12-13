@@ -12,6 +12,9 @@ import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 import Mathlib.Data.Fintype.Order
 import Mathlib.RingTheory.Nilpotent.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic theory of heights
 
@@ -25,7 +28,7 @@ The general set-up for heights is the following. Let `K` be a field.
 * We have a `Multiset` of archimedean absolute values on `K` (with values in `ℝ`).
 * We also have a `Set` of non-archimedean (i.e., `|x+y| ≤ max |x| |y|`) absolute values.
 * For a given `x ≠ 0` in `K`, `|x|ᵥ = 1` for all but finitely many (non-archimedean) `v`.
-* We have the *product formula* `∏ v : arch, |x|ᵥ * ∏ v : nonarch, |x|ᵥ = 1`
+* We have the _product formula_ `∏ v : arch, |x|ᵥ * ∏ v : nonarch, |x|ᵥ = 1`
   for all `x ≠ 0` in `K`, where the first product is over the multiset of archimedean
   absolute values.
 
@@ -33,7 +36,7 @@ We realize this implementation via the class `Height.AdmissibleAbsValues K`.
 
 ## Main definitions
 
-We define *multiplicative heights* and *logarithmic heights* (which are just defined to
+We define _multiplicative heights_ and _logarithmic heights_ (which are just defined to
 be the (real) logarithm of the corresponding multiplicative height). This leads to some
 duplication (in the definitions and statements; the proofs are reduced to those for the
 multiplicative height), which is justified, as both versions are frequently used.
@@ -868,12 +871,14 @@ lemma mulHeight₁_sum_le {α : Type*} {s : Finset α} (hs : s.Nonempty) (x : α
       fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.prop) _ x
 
 open Finset in
-/-- The logarithmic height of a finite sum of field elements is at most
+/--
+The logarithmic height of a finite sum of field elements is at most
 `totalWeight K * log n` plus the sum of the individual logarithmic heights,
 where `n` is the number of terms.
 
 (Note that here we do not need to assume that `s` is nonempty, due to the convenient
-junk value `log 0 = 0`.) -/
+junk value `log 0 = 0`.)
+-/
 lemma logHeight₁_sum_le {α : Type*} (s : Finset α) (x : α → K) :
     logHeight₁ (∑ a ∈ s, x a) ≤ (totalWeight K) * log #s + ∑ a ∈ s, logHeight₁ (x a) := by
   rcases s.eq_empty_or_nonempty with rfl | hs

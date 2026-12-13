@@ -24,11 +24,11 @@ once the `Field` class has been defined.
 
 ## Main Definitions
 
-- `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
+* `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
 
 ## Notation
 
-- `/.` is infix notation for `Rat.divInt`.
+* `/.` is infix notation for `Rat.divInt`.
 -/
 
 @[expose] public section

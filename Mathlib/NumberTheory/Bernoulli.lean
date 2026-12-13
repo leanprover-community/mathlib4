@@ -36,8 +36,8 @@ The Bernoulli numbers can be formally defined using the power series
 
 $$\sum B_n\frac{t^n}{n!}=\frac{t}{1-e^{-t}}$$
 
-although that happens to not be the definition in mathlib (this is an *implementation
-detail* and need not concern the mathematician).
+although that happens to not be the definition in mathlib (this is an _implementation
+detail_ and need not concern the mathematician).
 
 Note that $B_1=-1/2$, meaning that we are using the $B_n^-$ of
 [from Wikipedia](https://en.wikipedia.org/wiki/Bernoulli_number).
@@ -63,7 +63,7 @@ The proof of von Staudt-Clausen's theorem follows Rado's JLMS 1934 paper
 ## References
 
 * https://en.wikipedia.org/wiki/Bernoulli_number
-* [R. Rado, *A New Proof of a Theorem of v. Staudt*][Rado1934]
+* [R. Rado, _A New Proof of a Theorem of v. Staudt_][Rado1934]
 -/
 
 @[expose] public section

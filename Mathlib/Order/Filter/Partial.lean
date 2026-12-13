@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.PFun
 public import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Tendsto` for relations and partial functions
 
@@ -32,6 +35,7 @@ functions and relations.
 ## Notes
 
 `Set.preimage` can be generalized to relations in two ways:
+
 * `Rel.preimage` returns the image of the set under the inverse relation.
 * `Rel.core` returns the set of elements that are only related to those in the set.
 

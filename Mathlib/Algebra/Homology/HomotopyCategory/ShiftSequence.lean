@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Shift.InducedShiftSequence
 public import Mathlib.CategoryTheory.Shift.Localization
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Compatibilities of the homology functor with the shift
 
 This file studies how homology of cochain complexes behaves with respect to
