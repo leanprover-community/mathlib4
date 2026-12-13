@@ -5,8 +5,8 @@ Authors: Mark Andrew Gerads, Junyan Xu, Eric Wieser
 -/
 module
 
-public import Mathlib.Tactic.NormNum.Pow
 public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Tactic.NormNum.Pow
 
 import Mathlib.Algebra.Order.Ring.Nat
 
