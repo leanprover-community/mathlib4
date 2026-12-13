@@ -12,8 +12,8 @@ public import Mathlib.CategoryTheory.Sites.CoverPreserving
 # Cocontinuous functors between sites.
 
 We define cocontinuous functors between sites as functors that pull covering sieves back to
-covering sieves. This concept is also known as *cover-lifting* or
-*cover-reflecting functors*. We use the original terminology and definition of SGA 4 III 2.1.
+covering sieves. This concept is also known as _cover-lifting_ or
+_cover-reflecting functors_. We use the original terminology and definition of SGA 4 III 2.1.
 However, the notion of cocontinuous functor should not be confused with
 the general definition of cocontinuous functors between categories as functors preserving
 small colimits.
@@ -35,8 +35,8 @@ small colimits.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
+* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
 * https://stacks.math.columbia.edu/tag/00XI
 -/
 
@@ -267,9 +267,11 @@ end RanIsSheafOfIsCocontinuous
 variable (K)
 variable [∀ (F : Cᵒᵖ ⥤ A), G.op.HasPointwiseRightKanExtension F]
 
-/-- If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
+/--
+If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
 
-This is SGA 4 III 2.2. -/
+This is SGA 4 III 2.2.
+-/
 @[stacks 00XK "Alternative reference. There, results are obtained under the additional assumption
 that `C` and `D` have pullbacks."]
 theorem ran_isSheaf_of_isCocontinuous (ℱ : Sheaf J A) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Teichmüller lifts
 
@@ -15,16 +18,15 @@ This file defines `WittVector.teichmuller`, a monoid hom `R →* 𝕎 R`, which 
 
 ## Main declarations
 
-- `WittVector.teichmuller`: the Teichmuller map.
-- `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
-- `WittVector.ghostComponent_teichmuller`:
+* `WittVector.teichmuller`: the Teichmuller map.
+* `WittVector.map_teichmuller`: `WittVector.teichmuller` is a natural transformation.
+* `WittVector.ghostComponent_teichmuller`:
   the `n`-th ghost component of `WittVector.teichmuller p r` is `r ^ p ^ n`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

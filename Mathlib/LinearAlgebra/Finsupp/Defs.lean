@@ -5,9 +5,13 @@ Authors: Johannes Hölzl
 -/
 module
 
+public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Finsupp.SMul
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Properties of the module `α →₀ M`
@@ -23,6 +27,10 @@ In this file we define `LinearMap` versions of various maps:
   linear map;
 * `Finsupp.restrictDom`: `Finsupp.filter` as a linear map to `Finsupp.supported s`;
 * `Finsupp.lmapDomain`: a linear map version of `Finsupp.mapDomain`;
+
+## References
+
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
 
 ## Tags
 
@@ -91,11 +99,13 @@ def lsingle (a : α) : M →ₗ[R] α →₀ M :=
 theorem lhom_ext ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a b, φ (single a b) = ψ (single a b)) : φ = ψ :=
   LinearMap.toAddMonoidHom_injective <| addHom_ext h
 
-/-- Two `R`-linear maps from `Finsupp X M` which agree on each `single x y` agree everywhere.
+/--
+Two `R`-linear maps from `Finsupp X M` which agree on each `single x y` agree everywhere.
 
 We formulate this fact using equality of linear maps `φ.comp (lsingle a)` and `ψ.comp (lsingle a)`
 so that the `ext` tactic can apply a type-specific extensionality lemma to prove equality of these
-maps. E.g., if `M = R`, then it suffices to verify `φ (single a 1) = ψ (single a 1)`. -/
+maps. E.g., if `M = R`, then it suffices to verify `φ (single a 1) = ψ (single a 1)`.
+-/
 -- The priority should be higher than `LinearMap.ext`.
 @[ext high]
 theorem lhom_ext' ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a, φ.comp (lsingle a) = ψ.comp (lsingle a)) :
@@ -103,8 +113,9 @@ theorem lhom_ext' ⦃φ ψ : (α →₀ M) →ₛₗ[σ₁₂] N⦄ (h : ∀ a, 
   lhom_ext fun a => LinearMap.congr_fun (h a)
 
 /-- Interpret `fun f : α →₀ M ↦ f a` as a linear map. -/
+@[deprecated FunLike.evalLinearMap +typeChanged (since := "2026-12-11")]
 def lapply (a : α) : (α →₀ M) →ₗ[R] M :=
-  { Finsupp.applyAddHom a with map_smul' := fun _ _ => rfl }
+  { FunLike.evalAddMonoidHom (α →₀ M) a with map_smul' := fun _ _ => rfl }
 
 instance [Nonempty α] [FaithfulSMul R M] : FaithfulSMul R (α →₀ M) :=
   .of_injective (Finsupp.lsingle <| Classical.arbitrary _) (Finsupp.single_injective _)
@@ -129,16 +140,25 @@ end LSubtypeDomain
 theorem lsingle_apply (a : α) (b : M) : (lsingle a : M →ₗ[R] α →₀ M) b = single a b :=
   rfl
 
-@[simp]
+@[deprecated FunLike.evalLinearMap_apply +typeChanged (since := "2026-12-11")]
 theorem lapply_apply (a : α) (f : α →₀ M) : (lapply a : (α →₀ M) →ₗ[R] M) f = f a :=
   rfl
 
 @[simp]
-theorem lapply_comp_lsingle_same (a : α) : lapply a ∘ₗ lsingle a = (.id : M →ₗ[R] M) := by ext; simp
+theorem evalLinearMap_comp_lsingle_same (a : α) :
+    FunLike.evalLinearMap R (α →₀ M) a ∘ₗ lsingle a = (.id : M →ₗ[R] M) := by ext; simp
+
+@[deprecated evalLinearMap_comp_lsingle_same +typeChanged (since := "2026-12-11")]
+theorem lapply_comp_lsingle_same (a : α) : lapply a ∘ₗ lsingle a = (.id : M →ₗ[R] M) := by
+  ext; simp [lapply]
 
 @[simp]
+theorem evalLinearMap_comp_lsingle_of_ne (a a' : α) (h : a ≠ a') :
+    FunLike.evalLinearMap R (α →₀ M) a ∘ₗ lsingle a' = (0 : M →ₗ[R] M) := by ext; simp [h.symm]
+
+@[deprecated evalLinearMap_comp_lsingle_of_ne +typeChanged (since := "2026-12-11")]
 theorem lapply_comp_lsingle_of_ne (a a' : α) (h : a ≠ a') :
-    lapply a ∘ₗ lsingle a' = (0 : M →ₗ[R] M) := by ext; simp [h.symm]
+    lapply a ∘ₗ lsingle a' = (0 : M →ₗ[R] M) := by ext; simp [lapply, h.symm]
 
 section LMapDomain
 
@@ -190,11 +210,13 @@ section LComapDomain
 
 variable {β : Type*}
 
-/-- Given `f : α → β` and a proof `hf` that `f` is injective, `lcomapDomain f hf` is the linear map
+/--
+Given `f : α → β` and a proof `hf` that `f` is injective, `lcomapDomain f hf` is the linear map
 sending `l : β →₀ M` to the finitely supported function from `α` to `M` given by composing
 `l` with `f`.
 
-This is the linear version of `Finsupp.comapDomain`. -/
+This is the linear version of `Finsupp.comapDomain`.
+-/
 @[simps]
 def lcomapDomain (f : α → β) (hf : Function.Injective f) : (β →₀ M) →ₗ[R] α →₀ M where
   toFun l := Finsupp.comapDomain f l hf.injOn
@@ -277,9 +299,11 @@ section Prod
 variable {α β R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
 variable (R) in
-/-- The linear equivalence between `α × β →₀ M` and `α →₀ β →₀ M`.
+/--
+The linear equivalence between `α × β →₀ M` and `α →₀ β →₀ M`.
 
-This is the `LinearEquiv` version of `Finsupp.curryEquiv`. -/
+This is the `LinearEquiv` version of `Finsupp.curryEquiv`.
+-/
 @[simps +simpRhs]
 noncomputable def curryLinearEquiv : (α × β →₀ M) ≃ₗ[R] α →₀ β →₀ M where
   toAddEquiv := curryAddEquiv
@@ -332,7 +356,7 @@ that commutes with all `R`-endomorphisms of `ι →₀ M`. -/
     map_smul' g x := x.induction_linear (by simp)
       (fun _ _ h h' ↦ by rw [smul_add, map_add, h, h', map_add, smul_add]) fun i m ↦ by
         ext j
-        change f (Finsupp.lapply j ∘ₗ g ∘ₗ Finsupp.lsingle i • m) = _
+        change f (FunLike.evalLinearMap R (ι →₀ M) j ∘ₗ g ∘ₗ Finsupp.lsingle i • m) = _
         rw [map_smul]
         simp }
   map_one' := by ext; simp
@@ -345,7 +369,7 @@ variable {ι}
 /-- If `M` is an `R`-module and `ι` is a nonempty type, then every additive endomorphism
 of `ι →₀ M` that commutes with all `R`-endomorphisms of `ι →₀ M` comes from an additive
 endomorphism of `M` that commutes with all `R`-endomorphisms of `M`.
-See (15) in F4 of §28 on p.131 of [Lorenz2008]. -/
+See (15) in F4 of §28 on p.131 of {cite "Lorenz2008"}[Lorenz 2008]. -/
 @[simps!] noncomputable def ringEquivEndFinsupp (i : ι) :
     End (End R M) M ≃+* End (End R (ι →₀ M)) (ι →₀ M) where
   __ := ringHomEndFinsupp ι
@@ -357,7 +381,7 @@ See (15) in F4 of §28 on p.131 of [Lorenz2008]. -/
   left_inv _ := by ext; simp
   right_inv f := by
     ext x j
-    change f (Finsupp.lsingle (R := R) (M := M) i ∘ₗ Finsupp.lapply j • x) i = _
+    change f (Finsupp.lsingle (R := R) (M := M) i ∘ₗ FunLike.evalLinearMap R (ι →₀ M) j • x) i = _
     rw [map_smul]
     simp
 

@@ -23,7 +23,7 @@ if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section
@@ -285,7 +285,7 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
 variable (J κ) in
 /-- A category is `κ`-filtered iff
 1. any family of objects of cardinality `< κ` admits a map towards a common object, and
-2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between *fixed* objects
+2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between _fixed_ objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.
 -/
 lemma isCardinalFiltered_iff :

@@ -11,6 +11,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The good products span
 
@@ -28,7 +31,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section

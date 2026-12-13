@@ -152,7 +152,8 @@ instance coeMatrix : Coe (unitaryGroup n α) (Matrix n n α) :=
 
 instance coeFun : CoeFun (unitaryGroup n α) fun _ => n → n → α where coe A := A.val
 
-/-- `Matrix.UnitaryGroup.toLin' A` is matrix multiplication of vectors by `A`, as a linear map.
+/--
+`Matrix.UnitaryGroup.toLin' A` is matrix multiplication of vectors by `A`, as a linear map.
 
 After the group structure on `Matrix.unitaryGroup n` is defined, we show in
 `Matrix.UnitaryGroup.toLinearEquiv` that this gives a linear equivalence.

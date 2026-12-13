@@ -97,7 +97,8 @@ def proveEq (g : MVarId) : AtomM Unit := do
     default | return
   Algebra.proveEq (some (← getLevelQ' β)) g
 
-/-- `polynomial` solves equalities of `Polynomial`s and similar types.
+/--
+`polynomial` solves equalities of `Polynomial`s and similar types.
 
 Given a goal which is an equality in `Polynomial R` with a commutative ring `R`, `polynomial`
 turns both sides of the equation into a normal form by expanding out the brackets. It then closes

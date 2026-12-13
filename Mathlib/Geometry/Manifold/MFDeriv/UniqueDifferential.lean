@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unique derivative sets in manifolds
 
@@ -26,7 +29,7 @@ public section
 open scoped Manifold
 open Set
 
-/-! ### Unique derivative sets in manifolds -/
+/-! ## Unique derivative sets in manifolds -/
 
 section UniqueMDiff
 

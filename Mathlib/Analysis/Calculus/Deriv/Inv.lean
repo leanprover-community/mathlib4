@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of `x ↦ x⁻¹` and `f x / g x`
 

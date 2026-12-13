@@ -11,6 +11,9 @@ public import Mathlib.Data.DFinsupp.Module
 
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise order on finitely supported dependent functions
 

@@ -11,6 +11,9 @@ public import Mathlib.SetTheory.Ordinal.Exponential
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cantor Normal Form
 
@@ -24,12 +27,12 @@ We implement `Ordinal.CNF` as an association list, where keys are exponents and 
 coefficients. This is because this structure intrinsically reflects two key properties of the Cantor
 normal form:
 
-- It is ordered.
-- It has finitely many entries.
+* It is ordered.
+* It has finitely many entries.
 
 ## Todo
 
-- Prove the basic results relating the CNF to the arithmetic operations on ordinals.
+* Prove the basic results relating the CNF to the arithmetic operations on ordinals.
 -/
 
 public noncomputable section
@@ -60,12 +63,14 @@ theorem rec_pos (b : Ordinal) {o : Ordinal} {C : Ordinal → Sort*} (ho : o ≠ 
     CNF.rec b H0 H o = H o ho (@CNF.rec b C H0 H _) := by
   rw [CNF.rec, dite_eq_right]
 
-/-- The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
+/--
+The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
 base-`b` expansion of `o`.
 
 We special-case `CNF 0 o = CNF 1 o = [(0, o)]` for `o ≠ 0`.
 
-`CNF b (b ^ u₁ * v₁ + b ^ u₂ * v₂) = [(u₁, v₁), (u₂, v₂)]` -/
+`CNF b (b ^ u₁ * v₁ + b ^ u₂ * v₂) = [(u₁, v₁), (u₂, v₂)]`
+-/
 @[pp_nodot]
 def _root_.Ordinal.CNF (b o : Ordinal) : List (Ordinal × Ordinal) :=
   CNF.rec b [] (fun o _ IH ↦ (log b o, o / b ^ log b o)::IH) o
@@ -230,7 +235,7 @@ theorem coeff_opow_mul_add {b e x y : Ordinal}
     (hb : 1 < b) (hx : x ≠ 0) (hxb : x < b) (hy : y < b ^ e) :
     coeff b (b ^ e * x + y) = single e x + coeff b y := by
   ext e'
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   obtain rfl | he := eq_or_ne e e'
   · rw [single_eq_same, coeff_eq_zero_of_lt hy, add_zero]
     apply coeff_of_mem_CNF
@@ -268,7 +273,7 @@ theorem eval_single_add' (b : Ordinal) {e x : Ordinal} {f : Ordinal →₀ Ordin
     rw [← notMem_support_iff]
     exact fun he ↦ (h e he).false
   rw [eval, support_single_add (by simpa) hx, Finset.sort_cons]
-  · simp only [Finsupp.add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
+  · simp only [add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
     apply foldr_ext
     intro e' he' _
     congr
@@ -320,12 +325,12 @@ theorem eval_lt {b e : Ordinal} {f : Ordinal →₀ Ordinal}
     · apply he e' _
       simp [hx]
     · apply (hb e').trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf _ h).false
     · intro a
       by_cases ha : a ∈ f.support
       · apply (hb a).trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         rintro rfl
         contradiction
       · rw [notMem_support_iff.1 ha]
@@ -349,13 +354,13 @@ theorem coeff_eval {b : Ordinal} (hb : 1 < b) {f : Ordinal →₀ Ordinal} (hf :
     have IH' (e') : f e' < b := by
       by_cases he' : e' ∈ f.support
       · apply (hf e').trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         exact (hf' _ he').ne
       · rw [notMem_support_iff.1 he']
         exact hb.pos
     rw [eval_single_add' _ hf', coeff_opow_mul_add hb hx, IH IH']
     · apply (hf e).trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf' _ h).false
     · exact eval_lt IH' hf'
 
