@@ -572,12 +572,8 @@ lemma exists_div_eq_of_unit (γ : (ValueGroup₀ (v : R →*₀ Γ₀))ˣ) :
   exact Eq.refl ..
 
 theorem restrict_surjective {k : Type*} [DivisionRing k] (v : Valuation k Γ₀) :
-    Function.Surjective v.restrict := by
-  intro x
-  by_cases hx : x = 0
-  · exact ⟨0, by simp [hx]⟩
-  obtain ⟨r, s, hr, hs, hrs⟩ := v.exists_div_eq_of_unit (Units.mk0 x hx)
-  exact ⟨r / s, by simp [hrs]⟩
+    Function.Surjective v.restrict :=
+  ValueGroup₀.restrict₀_surjective _
 
 lemma IsEquiv.restrict {Γ₀' : Type*} [LinearOrderedCommGroupWithZero Γ₀']
     {w : Valuation R Γ₀'} (h : v.IsEquiv w) : v.restrict.IsEquiv w.restrict := by
