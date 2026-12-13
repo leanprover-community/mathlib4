@@ -254,7 +254,7 @@ separate from `pi_Lp.pseudo_emetric` since the latter requires the type class hy
 
 Registering this separately allows for a future emetric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance : EDist (PiLp p β) where
   edist f g :=
     if p = 0 then {i | edist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -309,7 +309,7 @@ separate from `pi_Lp.pseudo_metric` since the latter requires the type class hyp
 
 Registering this separately allows for a future metric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance : Dist (PiLp p α) where
   dist f g :=
     if p = 0 then {i | dist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -340,7 +340,7 @@ separate from `PiLp.seminormedAddCommGroup` since the latter requires the type c
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `PiLp p β` for `p < 1`
-satisfying a relaxed triangle inequality. These are called *quasi-norms*. -/
+satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instNorm : Norm (PiLp p β) where
   norm f :=
     if p = 0 then {i | ‖f i‖ ≠ 0}.toFinite.toFinset.card
@@ -428,7 +428,8 @@ theorem iSup_edist_ne_top_aux {ι : Type*} [Finite ι] {α : ι → Type*}
   simp only [edist, PseudoMetricSpace.edist_dist, ENNReal.ofReal_eq_coe_nnreal dist_nonneg]
   exact mod_cast hM i
 
-/-- Endowing the space `PiLp p α` with the `L^p` pseudometric structure. This definition is not
+/--
+Endowing the space `PiLp p α` with the `L^p` pseudometric structure. This definition is not
 satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal
@@ -930,10 +931,12 @@ section piLpCongrRight
 variable {β}
 
 variable (p) in
-/-- A family of linearly isometric equivalences in the codomain induces an isometric equivalence
+/--
+A family of linearly isometric equivalences in the codomain induces an isometric equivalence
 between Pi types with the Lp norm.
 
-This is the isometry version of `LinearEquiv.piCongrRight`. -/
+This is the isometry version of `LinearEquiv.piCongrRight`.
+-/
 protected def _root_.LinearIsometryEquiv.piLpCongrRight (e : ∀ i, α i ≃ₗᵢ[𝕜] β i) :
     PiLp p α ≃ₗᵢ[𝕜] PiLp p β where
   toLinearEquiv :=

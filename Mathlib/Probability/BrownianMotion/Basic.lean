@@ -15,6 +15,9 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 import Mathlib.Probability.Independence.Process.HasIndepIncrements.IsGaussianProcess
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Brownian motion
 

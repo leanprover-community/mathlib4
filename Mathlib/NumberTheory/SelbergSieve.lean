@@ -30,8 +30,8 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 ## References
 
-* [Heath-Brown, *Lectures on sieves*][heathbrown2002lecturessieves]
-* [Koukoulopoulos, *The Distribution of Prime Numbers*][MR3971232]
+* [Heath-Brown, _Lectures on sieves_][heathbrown2002lecturessieves]
+* [Koukoulopoulos, _The Distribution of Prime Numbers_][MR3971232]
 -/
 
 @[expose] public section
@@ -42,7 +42,8 @@ open scoped ArithmeticFunction.Moebius
 
 open Finset Real Nat ArithmeticFunction
 
-/-- We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
+/--
+We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
 are weighted by a sequence `a n`. Also take a finite set of primes `P`, represented by a squarefree
 natural number. These are the primes that we will sift from our set `A`. Suppose we can approximate
 `∑ n ∈ A with d ∣ n, a n = ν d * X + R d`, where `X` is an approximation to the total size of `A`
@@ -50,7 +51,8 @@ and `ν` is a multiplicative arithmetic function such that `0 < ν p < 1` for al
 
 Then a sieve-type theorem will give us an upper (or lower) bound on the size of the sifted sum
 `∑ n ∈ support with n.Coprime P, a n`, obtained by removing any elements of `A` that are a
-multiple of a prime in `P`. -/
+multiple of a prime in `P`.
+-/
 structure BoundingSieve where
   /-- The set of natural numbers that is to be sifted. The fundamental lemma yields an upper bound
   on the size of this set after the multiples of small primes have been removed. -/
