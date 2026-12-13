@@ -6,8 +6,9 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
-public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
 public import Mathlib.AlgebraicTopology.SimplicialSet.ProdStdSimplexOne
+
+import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
 
 /-!
 # Equivalence relations between pointed simplices
