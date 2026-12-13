@@ -49,10 +49,10 @@ instance instSMul {M : Type*} [SMul M X] : SMul M (WithTopology X t) :=
 instance instPow {M : Type*} [Pow X M] : Pow (WithTopology X t) M := (WithTopology.equiv X t).pow M
 
 instance [NatCast X] : NatCast (WithTopology X t) where
-  natCast n := toTopology t n
+  natCast n := (WithTopology.equiv X t).invFun n
 
 instance [IntCast X] : IntCast (WithTopology X t) where
-  intCast n := toTopology t n
+  intCast n := (WithTopology.equiv X t).invFun n
 
 instance [NNRatCast X] : NNRatCast (WithTopology X t) := (WithTopology.equiv X t).nnratCast
 
