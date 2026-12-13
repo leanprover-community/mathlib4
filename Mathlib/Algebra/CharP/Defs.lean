@@ -346,8 +346,8 @@ lemma expChar_prime_iff {p} (hp : p.Prime) : ExpChar R p ↔ CharP R p := by
   simp [expChar_iff, hp.ne_one, hp]
 
 instance charP_prime (p) [ExpChar R p] [Fact p.Prime] : CharP R p :=
-  (expChar_prime_iff Fact.out).mp inferInstance
-instance charZero_of_expChar [ExpChar R 1] : CharZero R := expChar_one_iff.mp inferInstance
+  (expChar_prime_iff _ Fact.out).mp inferInstance
+instance charZero_of_expChar [ExpChar R 1] : CharZero R := (expChar_one_iff _).mp inferInstance
 
 lemma expChar_ne_zero (p : ℕ) [hR : ExpChar R p] : p ≠ 0 := by
   cases hR
