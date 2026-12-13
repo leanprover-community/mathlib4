@@ -26,7 +26,6 @@ We also provide `ULift.moduleEquiv : ULift M ≃ₗ[R] M`.
 
 @[expose] public section
 
-
 namespace ULift
 
 universe u v w
@@ -41,17 +40,43 @@ instance smulLeft [SMul R M] : SMul (ULift R) M :=
 theorem smul_def [SMul R M] (s : ULift R) (x : M) : s • x = s.down • x :=
   rfl
 
+@[to_additive]
 instance isScalarTower [SMul R M] [SMul M N] [SMul R N] [IsScalarTower R M N] :
     IsScalarTower (ULift R) M N :=
   ⟨fun x y z => show (x.down • y) • z = x.down • y • z from smul_assoc _ _ _⟩
 
+@[to_additive]
 instance isScalarTower' [SMul R M] [SMul M N] [SMul R N] [IsScalarTower R M N] :
     IsScalarTower R (ULift M) N :=
   ⟨fun x y z => show (x • y.down) • z = x • y.down • z from smul_assoc _ _ _⟩
 
+@[to_additive]
 instance isScalarTower'' [SMul R M] [SMul M N] [SMul R N] [IsScalarTower R M N] :
     IsScalarTower R M (ULift N) :=
   ⟨fun x y z => show up ((x • y) • z.down) = ⟨x • y • z.down⟩ by rw [smul_assoc]⟩
+
+@[to_additive]
+instance smulCommClass [SMul R N] [SMul M N] [SMulCommClass R M N] :
+    SMulCommClass (ULift R) M N :=
+  ⟨fun x y z => smul_comm x.down y z⟩
+
+@[to_additive]
+instance smulCommClass' [SMul R N] [SMul M N] [SMulCommClass R M N] :
+    SMulCommClass R (ULift M) N :=
+  ⟨fun x y z => smul_comm x y.down z⟩
+
+@[to_additive]
+instance smulCommClass'' [SMul R N] [SMul M N] [SMulCommClass R M N] :
+    SMulCommClass R M (ULift N) :=
+  ⟨fun x y z => congr(up $(smul_comm x y z.down))⟩
+
+@[to_additive]
+instance faithfulSMul [SMul R M] [FaithfulSMul R M] : FaithfulSMul (ULift R) M :=
+  ⟨fun h => ULift.ext <| eq_of_smul_eq_smul h⟩
+
+@[to_additive]
+instance faithfulSMul' [SMul R M] [FaithfulSMul R M] : FaithfulSMul R (ULift M) :=
+  ⟨fun h => eq_of_smul_eq_smul fun m => congrArg down (h (up m))⟩
 
 instance [SMul R M] [SMul Rᵐᵒᵖ M] [IsCentralScalar R M] : IsCentralScalar R (ULift M) :=
   ⟨fun r m => congr(up $(op_smul_eq_smul r m.down))⟩

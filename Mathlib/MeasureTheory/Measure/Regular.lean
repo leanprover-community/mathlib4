@@ -17,11 +17,13 @@ A measure is `OuterRegular` if the measure of any measurable set `A` is the infi
 all open sets `U` containing `A`.
 
 A measure is `WeaklyRegular` if it satisfies the following properties:
+
 * it is outer regular;
 * it is inner regular for open sets with respect to closed sets: the measure of any open set `U`
   is the supremum of `μ F` over all closed sets `F` contained in `U`.
 
 A measure is `Regular` if it satisfies the following properties:
+
 * it is finite on compact sets;
 * it is outer regular;
 * it is inner regular for open sets with respect to compact closed sets: the measure of any open
@@ -36,6 +38,7 @@ measure with respect to compact sets: the measure of any measurable set `s` is t
 of `μ K` over all compact sets contained in `s`.
 
 There is a reason for this zoo of regularity classes:
+
 * A finite measure on a metric space is always weakly regular. Therefore, in probability theory,
   weakly regular measures play a prominent role.
 * In locally compact topological spaces, there are two competing notions of Radon measures: the
@@ -62,6 +65,7 @@ satisfying a predicate `q` with respect to sets satisfying a predicate `p` if fo
 `U ∈ {U | q U}` and a number `r < μ U` there exists `F ⊆ U` such that `p F` and `r < μ F`.
 
 There are two main nontrivial results in the development below:
+
 * `InnerRegularWRT.measurableSet_of_isOpen` shows that, for an outer regular measure, inner
   regularity for open sets with respect to compact sets or closed sets implies inner regularity for
   all measurable sets of finite measure (with respect to compact sets or closed sets respectively).
@@ -174,8 +178,8 @@ again the same statement).
 
 For non-Hausdorff spaces, one may argue whether the right condition for inner regularity is with
 respect to compact sets, or to compact closed sets. For instance,
-[Fremlin, *Measure Theory* (volume 4, 411J)][fremlin_vol4] considers measures which are inner
-regular with respect to compact closed sets (and calls them *tight*). However, since most of the
+[Fremlin, _Measure Theory_ (volume 4, 411J)][fremlin_vol4] considers measures which are inner
+regular with respect to compact closed sets (and calls them _tight_). However, since most of the
 literature uses mere compact sets, we have chosen to follow this convention. It doesn't make a
 difference in Hausdorff spaces, of course. In locally compact topological groups, the two
 conditions coincide, since if a compact set `k` is contained in a measurable set `u`, then the
@@ -202,7 +206,7 @@ namespace MeasureTheory
 
 namespace Measure
 
-/-- We say that a measure `μ` is *inner regular* with respect to predicates `p q : Set α → Prop`,
+/-- We say that a measure `μ` is _inner regular_ with respect to predicates `p q : Set α → Prop`,
 if for every `U` such that `q U` and `r < μ U`, there exists a subset `K ⊆ U` satisfying `p K`
 of measure greater than `r`.
 
@@ -310,16 +314,16 @@ class OuterRegular (μ : Measure α) : Prop where
     ∀ ⦃A : Set α⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
 
 /-- A measure `μ` is regular if
-  - it is finite on all compact sets;
-  - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  - it is inner regular for open sets, using compact sets:
+  * it is finite on all compact sets;
+  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+  * it is inner regular for open sets, using compact sets:
     `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
 class Regular (μ : Measure α) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
   innerRegular : InnerRegularWRT μ IsCompact IsOpen
 
 /-- A measure `μ` is weakly regular if
-  - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  - it is inner regular for open sets, using closed sets:
+  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+  * it is inner regular for open sets, using closed sets:
     `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
 class WeaklyRegular (μ : Measure α) : Prop extends OuterRegular μ where
   protected innerRegular : InnerRegularWRT μ IsClosed IsOpen
@@ -1082,7 +1086,7 @@ instance (priority := 100) of_pseudoMetrizableSpace_secondCountable_of_locallyFi
     [TopologicalSpace X] [PseudoMetrizableSpace X] [SecondCountableTopology X] [MeasurableSpace X]
     [BorelSpace X] (μ : Measure X) [IsLocallyFiniteMeasure μ] : WeaklyRegular μ :=
   have : OuterRegular μ := by
-    refine (μ.finiteSpanningSetsInOpen'.mono' fun U hU => ?_).outerRegular
+    refine (μ.finiteSpanningSetsInOpen.mono' fun U hU => ?_).outerRegular
     have : Fact (μ U < ∞) := ⟨hU.2⟩
     exact ⟨hU.1, inferInstance⟩
   ⟨InnerRegularWRT.of_pseudoMetrizableSpace μ⟩
