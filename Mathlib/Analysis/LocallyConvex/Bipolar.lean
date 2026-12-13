@@ -37,18 +37,6 @@ public section
 
 variable {𝕜 E F : Type*}
 
-lemma Balanced.ofReal_norm_mem_iff [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s) {z : 𝕜} :
-    (‖z‖ : 𝕜) ∈ s ↔ z ∈ s := by
-  simpa using hs.smul_mem_iff (x := (1 : 𝕜)) (a := (‖z‖ : 𝕜)) (b := z) (by simp)
-
-lemma Balanced.preimage_ofReal_norm [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s) :
-    (fun z : 𝕜 ↦ (‖z‖ : 𝕜)) ⁻¹' s = s :=
-  Set.ext fun _ ↦ hs.ofReal_norm_mem_iff
-
-lemma Balanced.forall_ofReal_norm [RCLike 𝕜] {s : Set 𝕜} (hs : Balanced 𝕜 s)
-    {P : 𝕜 → Prop} (h : ∀ z ∈ s, P z) : ∀ z ∈ s, P ‖z‖ :=
-  fun _ hz ↦ h _ (hs.ofReal_norm_mem_iff.mpr hz)
-
 namespace LinearMap
 
 section NontriviallyNormedField
