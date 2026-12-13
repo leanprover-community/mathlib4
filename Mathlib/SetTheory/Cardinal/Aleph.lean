@@ -879,27 +879,27 @@ theorem lift_eq_aleph_ofNat [n.AtLeastTwo] : lift.{v} c = ℵ_ ofNat(n) ↔ c = 
   lift_eq_aleph_natCast
 
 @[simp]
-theorem continuum_le_lift {c : Cardinal.{u}} : 𝔠 ≤ lift.{v} c ↔ 𝔠 ≤ c := by
+theorem continuum_le_lift : 𝔠 ≤ lift.{v} c ↔ 𝔠 ≤ c := by
   simpa using lift_le (a := 𝔠)
 
 @[simp]
-theorem lift_le_continuum {c : Cardinal.{u}} : lift.{v} c ≤ 𝔠 ↔ c ≤ 𝔠 := by
+theorem lift_le_continuum : lift.{v} c ≤ 𝔠 ↔ c ≤ 𝔠 := by
   simpa using lift_le (b := 𝔠)
 
 @[simp]
-theorem continuum_lt_lift {c : Cardinal.{u}} : 𝔠 < lift.{v} c ↔ 𝔠 < c := by
+theorem continuum_lt_lift : 𝔠 < lift.{v} c ↔ 𝔠 < c := by
   simpa using lift_lt (a := 𝔠)
 
 @[simp]
-theorem lift_lt_continuum {c : Cardinal.{u}} : lift.{v} c < 𝔠 ↔ c < 𝔠 := by
+theorem lift_lt_continuum : lift.{v} c < 𝔠 ↔ c < 𝔠 := by
   simpa using lift_lt (b := 𝔠)
 
 @[simp]
-theorem continuum_eq_lift {c : Cardinal.{u}} : 𝔠 = lift.{v} c ↔ 𝔠 = c := by
+theorem continuum_eq_lift : 𝔠 = lift.{v} c ↔ 𝔠 = c := by
   simpa using lift_inj (a := 𝔠)
 
 @[simp]
-theorem lift_eq_continuum {c : Cardinal.{u}} : lift.{v} c = 𝔠 ↔ c = 𝔠 := by
+theorem lift_eq_continuum : lift.{v} c = 𝔠 ↔ c = 𝔠 := by
   simpa using lift_inj (b := 𝔠)
 
 @[simp]
