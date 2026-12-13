@@ -36,16 +36,16 @@ namespace IsPrimitiveRoot
 
 section CommRing
 
-variable {n : ℕ} {K : Type*} [CommRing K] {μ : K} (h : IsPrimitiveRoot μ n)
+variable {n : ℕ} {R : Type*} [CommRing R] {μ : R} (h : IsPrimitiveRoot μ n)
 include h
 
 /-- A primitive root of unity is integral over any commutative ring. -/
-theorem isIntegral {R : Type*} [CommRing R] [Algebra R K] (hpos : 0 < n) : IsIntegral R μ :=
-  ⟨X ^ n - 1, monic_X_pow_sub_C 1 hpos.ne', by simp [h.pow_eq_one]⟩
+theorem isIntegral {A : Type*} [CommRing A] [Algebra A R] (hpos : 0 < n) : IsIntegral A μ :=
+  ⟨X ^ n - 1, monic_X_pow_sub_one hpos.ne', by simp [h.pow_eq_one]⟩
 
 section IsDomain
 
-variable [IsDomain K] [CharZero K]
+variable [IsDomain R] [CharZero R]
 
 /-- The minimal polynomial of a root of unity `μ` divides `X ^ n - 1`. -/
 theorem minpoly_dvd_x_pow_sub_one : minpoly ℤ μ ∣ X ^ n - 1 := by
@@ -181,14 +181,14 @@ theorem minpoly_eq_pow_coprime {m : ℕ} (hcop : Nat.Coprime m n) :
 then the minimal polynomial of a primitive `n`-th root of unity `μ`
 has `μ ^ m` as root. -/
 theorem pow_isRoot_minpoly {m : ℕ} (hcop : Nat.Coprime m n) :
-    IsRoot (map (Int.castRingHom K) (minpoly ℤ μ)) (μ ^ m) := by
+    IsRoot (map (Int.castRingHom R) (minpoly ℤ μ)) (μ ^ m) := by
   simp only [minpoly_eq_pow_coprime h hcop, IsRoot.def, eval_map]
   exact minpoly.aeval ℤ (μ ^ m)
 
-/-- `primitiveRoots n K` is a subset of the roots of the minimal polynomial of a primitive
+/-- `primitiveRoots n R` is a subset of the roots of the minimal polynomial of a primitive
 `n`-th root of unity `μ`. -/
-theorem is_roots_of_minpoly [DecidableEq K] :
-    primitiveRoots n K ⊆ (map (Int.castRingHom K) (minpoly ℤ μ)).roots.toFinset := by
+theorem is_roots_of_minpoly [DecidableEq R] :
+    primitiveRoots n R ⊆ (map (Int.castRingHom R) (minpoly ℤ μ)).roots.toFinset := by
   by_cases hn : n = 0; · simp_all
   have : NeZero n := ⟨hn⟩
   have hpos := Nat.pos_of_ne_zero hn
@@ -204,13 +204,13 @@ theorem totient_le_degree_minpoly : Nat.totient n ≤ (minpoly ℤ μ).natDegree
   classical
   let P : ℤ[X] := minpoly ℤ μ
   -- minimal polynomial of `μ`
-  let P_K : K[X] := map (Int.castRingHom K) P
-  -- minimal polynomial of `μ` sent to `K[X]`
+  let P_R : R[X] := map (Int.castRingHom R) P
+  -- minimal polynomial of `μ` sent to `R[X]`
   calc
-    n.totient = (primitiveRoots n K).card := h.card_primitiveRoots.symm
-    _ ≤ P_K.roots.toFinset.card := Finset.card_le_card (is_roots_of_minpoly h)
-    _ ≤ Multiset.card P_K.roots := Multiset.toFinset_card_le _
-    _ ≤ P_K.natDegree := card_roots' _
+    n.totient = (primitiveRoots n R).card := h.card_primitiveRoots.symm
+    _ ≤ P_R.roots.toFinset.card := Finset.card_le_card (is_roots_of_minpoly h)
+    _ ≤ Multiset.card P_R.roots := Multiset.toFinset_card_le _
+    _ ≤ P_R.natDegree := card_roots' _
     _ ≤ P.natDegree := natDegree_map_le
 
 end IsDomain
