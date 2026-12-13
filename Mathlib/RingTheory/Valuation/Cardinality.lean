@@ -64,7 +64,7 @@ theorem coeff_injective : Function.Injective (coeff v) := by
 
 open Cardinal
 
-/-- See `Valuation.cardinalMk_le_pow` for the version without universe lifts. -/
+/-- See `Valuation.cardinalMk_le_pow` for a version without universe lifts. -/
 public theorem Valuation.lift_cardinalMk_le_pow :
     Cardinal.lift.{uΓ} #k ≤
       Cardinal.lift.{uΓ} #(IsLocalRing.ResidueField v.valuationSubring) ^
