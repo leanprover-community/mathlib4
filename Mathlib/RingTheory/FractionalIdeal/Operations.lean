@@ -13,6 +13,9 @@ import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # More operations on fractional ideals
 
@@ -32,7 +35,7 @@ Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fracti
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Fractional_ideal
+  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 

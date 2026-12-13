@@ -9,6 +9,9 @@ public import Mathlib.Analysis.CStarAlgebra.Unitization
 
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplier Algebra of a C⋆-algebra
 
@@ -41,7 +44,7 @@ separately.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Multiplier_algebra
+* {url}`https://en.wikipedia.org/wiki/Multiplier_algebra`
 
 ## TODO
 

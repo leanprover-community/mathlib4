@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual numbers
 
@@ -33,7 +36,7 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dual_number
+* {url}`https://en.wikipedia.org/wiki/Dual_number`
 -/
 
 @[expose] public section

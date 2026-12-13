@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 import Mathlib.Order.Zorn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Teichmuller-Tukey
 
@@ -27,7 +30,7 @@ Teichmuller-Tukey lemma.
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Teichm%C3%BCller%E2%80%93Tukey_lemma>
+- {url}`https://en.wikipedia.org/wiki/Teichm%C3%BCller%E2%80%93Tukey_lemma`
 -/
 
 @[expose] public section

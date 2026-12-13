@@ -13,6 +13,9 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.Topology.MetricSpace.PiNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weak dual of normed space
 
@@ -99,8 +102,8 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology
-* https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem
+* {url}`https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology`
+* {url}`https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem`
 
 ## Tags
 

@@ -9,6 +9,9 @@ public meta import Lean.Elab.Tactic.Basic
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # polyrith Tactic
 
@@ -46,7 +49,7 @@ is suggested to the user.
 Notes:
 
 * This tactic only works with a working internet connection, since it calls Sage
-  using the SageCell web API at <https://sagecell.sagemath.org/>.
+  using the SageCell web API at {url}`https://sagecell.sagemath.org/`.
   Many thanks to the Sage team and organization for allowing this use.
 * This tactic assumes that the user has `curl` available on path.
 -/

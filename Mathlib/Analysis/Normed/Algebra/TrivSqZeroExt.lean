@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Results on `TrivSqZeroExt R M` related to the norm
 
@@ -45,7 +48,7 @@ we could keep the collection of instances behind an `open scoped`.
   we should expect
   `(exp x).snd = ∫ t in 0..1, exp (t • x.fst) • op (exp ((1 - t) • x.fst)) • x.snd`
   ([Physics.SE](https://physics.stackexchange.com/a/41671/185147), and
-  https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2).
+  {url}`https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2`).
 -/
 
 public section
