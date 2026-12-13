@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group action on the upper half-plane
 

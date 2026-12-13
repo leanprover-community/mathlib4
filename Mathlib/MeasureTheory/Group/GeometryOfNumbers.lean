@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Group.FundamentalDomain
 
 import Mathlib.Analysis.Convex.Measure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Geometry of numbers
 
@@ -33,7 +36,7 @@ Hermann Minkowski.
 
 ## References
 
-* [Pete L. Clark, _Geometry of Numbers with Applications to Number Theory_][clark_gon] p.28
+* {cite "clark_gon"}[Pete L. Clark, _Geometry of Numbers with Applications to Number Theory_] p.28
 -/
 
 public section

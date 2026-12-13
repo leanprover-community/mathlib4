@@ -10,6 +10,9 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Radius of convergence of a power series
 

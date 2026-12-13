@@ -12,6 +12,9 @@ public import Mathlib.Topology.Sheaves.Stalks
 
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves of (commutative) rings.
 

@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Euclidean.Sphere.Power
 
 import Mathlib.Geometry.Euclidean.Triangle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ptolemy's theorem
 

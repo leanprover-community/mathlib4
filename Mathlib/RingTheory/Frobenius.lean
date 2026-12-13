@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Unramified.Locus
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Frobenius elements
 

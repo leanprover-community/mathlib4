@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 
 import Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Conditional expectation in L1
 
 This file contains two more steps of the construction of the conditional expectation, which is

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functors preserving effective epimorphisms
 

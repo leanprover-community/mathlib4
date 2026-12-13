@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.Order.Northcott
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Construction of L-functions
 

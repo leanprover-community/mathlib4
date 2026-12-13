@@ -14,6 +14,9 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity of scalar multiplication by positive elements
 

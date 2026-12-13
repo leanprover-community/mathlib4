@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Flat.Tensor
 
 import Mathlib.Algebra.FiveLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adic completion as tensor product
 

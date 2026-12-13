@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Manifold structure on real intervals
 
 The manifold structure on real intervals is defined in `Mathlib.Geometry.Manifold.Instances.Real`.

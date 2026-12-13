@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine space
 

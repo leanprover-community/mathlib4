@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 
 import Mathlib.Topology.Algebra.Group.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restricted products of topological spaces, topological groups and rings
 

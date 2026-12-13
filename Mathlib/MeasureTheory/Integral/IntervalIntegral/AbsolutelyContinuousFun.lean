@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import Mathlib.Algebra.BigOperators.Group.Finset.Gaps
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental theorem of calculus and integration by parts for absolutely continuous functions
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Multiset.Sort
 public import Mathlib.Logic.Equiv.List
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Encodable` and `Denumerable` instances for `Multiset`
 -/

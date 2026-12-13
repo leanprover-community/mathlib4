@@ -10,6 +10,9 @@ public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.Order.RelIso.Set
 public import Mathlib.Order.Sum.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic order and order isomorphisms
 

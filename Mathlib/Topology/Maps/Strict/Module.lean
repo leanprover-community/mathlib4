@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Maps.Strict.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strict linear maps
 
