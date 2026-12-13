@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.Exponential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trigonometric and hyperbolic trigonometric functions
 
@@ -229,6 +232,8 @@ theorem tanh_ofReal_re (x : ℝ) : (tanh x).re = Real.tanh x :=
 theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
   rfl
 
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ := (inv_div _ _).symm
+
 @[simp]
 theorem coth_zero : coth 0 = 0 := by simp [coth]
 
@@ -333,6 +338,9 @@ theorem cosh_mul_I : cosh (x * I) = cos x := by
 theorem tanh_mul_I : tanh (x * I) = tan x * I := by
   rw [tanh_eq_sinh_div_cosh, cosh_mul_I, sinh_mul_I, mul_div_right_comm, tan]
 
+theorem coth_mul_I : coth (x * I) = -cot x * I := by
+  rw [coth_eq_cosh_div_sinh, cosh_mul_I, sinh_mul_I, cot, div_mul_eq_div_div, div_I, neg_mul]
+
 theorem cos_mul_I : cos (x * I) = cosh x := by rw [← cosh_mul_I]; ring_nf; simp
 
 theorem sin_mul_I : sin (x * I) = sinh x * I := by
@@ -345,6 +353,9 @@ theorem sin_mul_I : sin (x * I) = sinh x * I := by
 
 theorem tan_mul_I : tan (x * I) = tanh x * I := by
   rw [tan, sin_mul_I, cos_mul_I, mul_div_right_comm, tanh_eq_sinh_div_cosh]
+
+theorem cot_mul_I : cot (x * I) = -coth x * I := by
+  rw [cot, sin_mul_I, cos_mul_I, coth_eq_cosh_div_sinh, div_mul_eq_div_div, div_I, neg_mul]
 
 theorem sin_add : sin (x + y) = sin x * cos y + cos x * sin y := by
   rw [← mul_left_inj' I_ne_zero, ← sinh_mul_I, add_mul, add_mul, mul_right_comm, ← sinh_mul_I,
@@ -613,6 +624,17 @@ theorem sin_bound {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - (x - x ^ 3 / 6)‖
       grw [exp_bound (by simpa) (by simp), exp_bound (by simpa) (by simp)]
     _ = ‖x‖ ^ 5 / 100 := by norm_num [mul_one_div]
 
+theorem norm_sin_sub_le_norm_sin_pow_three {x : ℂ} (hx : ‖x‖ ≤ 1) : ‖sin x - x‖ ≤ ‖sin x‖ ^ 3 := by
+  have h₁ : ‖sin x - x‖ ≤ ‖x‖ ^ 3 / 5 := by
+    have hcubic : ‖x - x ^ 3 / 6 - x‖ = ‖x‖ ^ 3 / 6 := by simp [Complex.norm_pow]
+    have hpow : ‖x‖ ^ 5 ≤ ‖x‖ ^ 3 := pow_le_pow_of_le_one (norm_nonneg x) hx (by simp)
+    linarith [sin_bound hx, norm_sub_le_norm_sub_add_norm_sub (sin x) (x - x ^ 3 / 6) x,
+      pow_nonneg (norm_nonneg x) 3]
+  have h₂ : 4 / 5 * ‖x‖ ≤ ‖sin x‖ := by
+    linarith [norm_le_norm_add_norm_sub (sin x) x,
+      pow_le_of_le_one (norm_nonneg x) hx three_ne_zero]
+  linarith [pow_le_pow_left₀ (by positivity) h₂ 3, pow_nonneg (norm_nonneg x) 3]
+
 end Complex
 
 namespace Real
@@ -828,11 +850,26 @@ nonrec theorem tanh_eq_sinh_div_cosh : tanh x = sinh x / cosh x :=
 theorem tanh_eq (x : ℝ) : tanh x = (exp x - exp (-x)) / (exp x + exp (-x)) := by
   rw [tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq, div_div_div_cancel_right₀ two_ne_zero]
 
+theorem coth_eq_cosh_div_sinh : coth x = cosh x / sinh x :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_cosh_div_sinh]
+
+theorem coth_eq_inv_tanh : coth x = (tanh x)⁻¹ :=
+  ofReal_inj.1 <| by simp [Complex.coth_eq_inv_tanh]
+
+theorem coth_eq (x : ℝ) : coth x = (exp x + exp (-x)) / (exp x - exp (-x)) := by
+  rw [coth_eq_inv_tanh, tanh_eq, inv_div]
+
 @[simp]
 theorem tanh_zero : tanh 0 = 0 := by simp [tanh]
 
 @[simp]
 theorem tanh_neg : tanh (-x) = -tanh x := by simp [tanh]
+
+@[simp]
+theorem coth_zero : coth 0 = 0 := by simp [coth]
+
+@[simp]
+theorem coth_neg : coth (-x) = -coth x := by simp [coth]
 
 @[simp]
 theorem cosh_add_sinh : cosh x + sinh x = exp x := by rw [← ofReal_inj]; simp
@@ -887,6 +924,12 @@ theorem cosh_pos (x : ℝ) : 0 < Real.cosh x :=
 theorem sinh_lt_cosh : sinh x < cosh x :=
   lt_of_pow_lt_pow_left₀ 2 (cosh_pos _).le <| (cosh_sq x).symm ▸ lt_add_one _
 
+theorem neg_sinh_lt_cosh : -sinh x < cosh x := by
+  simpa using sinh_lt_cosh (-x)
+
+theorem abs_sinh_lt_cosh : |sinh x| < cosh x :=
+  abs_lt.mpr ⟨neg_lt.mp (neg_sinh_lt_cosh x), sinh_lt_cosh x⟩
+
 theorem tanh_lt_one (x : ℝ) : tanh x < 1 := by
   rw [tanh_eq]
   field_simp
@@ -914,6 +957,10 @@ theorem cos_bound {x : ℝ} (hx : |x| ≤ 1) : |cos x - (1 - x ^ 2 / 2)| ≤ |x|
 
 theorem sin_bound {x : ℝ} (hx : |x| ≤ 1) : |sin x - (x - x ^ 3 / 6)| ≤ |x| ^ 5 / 100 := by
   simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real] using Complex.sin_bound (x := x) (by simpa)
+
+theorem abs_sin_sub_le_abs_sin_pow_three {x : ℝ} (hx : |x| ≤ 1) : |sin x - x| ≤ |sin x| ^ 3 := by
+  simpa [← ofReal_sin, ← norm_eq_abs, ← norm_real]
+    using Complex.norm_sin_sub_le_norm_sin_pow_three (x := x) (by simpa)
 
 theorem cos_pos_of_le_one {x : ℝ} (hx : |x| ≤ 1) : 0 < cos x :=
   calc 0 < 1 - x ^ 2 / 2 - |x| ^ 4 * (5 / 96) :=

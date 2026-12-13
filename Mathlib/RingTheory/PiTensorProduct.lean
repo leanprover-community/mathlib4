@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor product of `R`-algebras and rings
 
@@ -188,7 +191,7 @@ def singleAlgHom [DecidableEq ι] (i : ι) : A i →ₐ[R] ⨂[R] i, A i where
   map_one' := by simp only [map_one]; rfl
   map_mul' a a' := by simp [map_mul]
   map_zero' := MultilinearMap.map_update_zero _ _ _
-  map_add' _ _ := MultilinearMap.map_update_add _ _ _ _ _
+  map_add' _ _ := MultilinearMap.map_update_add ..
   commutes' r := show tprodCoeff R _ _ = r • tprodCoeff R _ _ by
     rw [Algebra.algebraMap_eq_smul_one, ← Pi.one_apply, MonoidHom.mulSingle_apply, Pi.mulSingle,
       smul_tprodCoeff]

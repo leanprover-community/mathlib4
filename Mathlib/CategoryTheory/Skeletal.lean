@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Thin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Skeleton of a category
 
@@ -55,7 +58,6 @@ definitionally on the nose which is convenient in practice.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -314,7 +316,6 @@ def toThinSkeleton : C ⥤ ThinSkeleton C where
 The constructions here are intended to be used when the category `C` is thin, even though
 some of the statements can be shown without this assumption.
 -/
-
 
 namespace ThinSkeleton
 

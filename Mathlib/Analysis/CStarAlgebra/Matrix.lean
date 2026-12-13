@@ -25,8 +25,14 @@ This transports the operator norm on `EuclideanSpace 𝕜 n →L[𝕜] Euclidean
 ## Main statements
 
 * `entry_norm_bound_of_unitary`: the entries of a unitary matrix are uniformly bound by `1`.
+* `Matrix.norm_le_l2_opNorm`, `Matrix.l2_opNorm_le_sqrt_card_mul_norm`: comparison with the
+  elementwise norm.
+* `Matrix.l2_opNorm_le_frobenius_norm`, `Matrix.frobenius_norm_le_sqrt_min_card_mul_l2_opNorm`:
+  comparison with the Frobenius norm.
+* `Matrix.l2_opNorm_le_sqrt_card_mul_linfty_opNorm`,
+  `Matrix.linfty_opNorm_le_sqrt_card_mul_l2_opNorm`: comparison with the $L^\infty$ operator norm.
 
-## Implementation details
+## Implementation notes
 
 We take care to ensure the topology and uniformity induced by `Matrix.instMetricSpaceL2Op`
 coincide with the existing topology and uniformity on matrices.
@@ -92,11 +98,13 @@ open LinearMap
 variable [RCLike 𝕜]
 variable [Fintype m] [Fintype n] [DecidableEq n] [Fintype l] [DecidableEq l]
 
-/-- The natural star algebra equivalence between matrices and continuous linear endomorphisms
+/--
+The natural star algebra equivalence between matrices and continuous linear endomorphisms
 of Euclidean space induced by the orthonormal basis `EuclideanSpace.basisFun`.
 
 This is a more-bundled version of `Matrix.toEuclideanLin`, for the special case of square matrices,
-followed by a more-bundled version of `LinearMap.toContinuousLinearMap`. -/
+followed by a more-bundled version of `LinearMap.toContinuousLinearMap`.
+-/
 def toEuclideanCLM :
     Matrix n n 𝕜 ≃⋆ₐ[𝕜] (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n) :=
   toMatrixOrthonormal (EuclideanSpace.basisFun n 𝕜) |>.symm.trans <|
@@ -110,10 +118,10 @@ lemma continuous_uncurry_toEuclideanCLM :
   refine Continuous.comp (by fun_prop) <| continuous_pi fun i ↦ ?_
   simp only [LinearEquiv.toEquiv_symm, Equiv.symm_symm, Equiv.invFun_as_coe,
     LinearEquiv.coe_symm_toEquiv, toMatrix'_symm, OrthonormalBasis.coe_toBasis_repr,
-    LinearEquiv.coe_coe, LinearEquiv.trans_apply, LinearIsometryEquiv.coe_toLinearEquiv,
+    LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, LinearIsometryEquiv.coe_toLinearEquiv,
     linearEquiv_apply, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe,
-    addEquiv_apply, toLin'_apply, LinearEquiv.symm_mk, coe_mk, AddHom.coe_mk, LinearEquiv.coe_mk,
-    LinearEquiv.coe_toEquiv, Finsupp.linearEquivFunOnFinite_apply,
+    addEquiv_apply, toLin'_apply', mulVecLin_apply, LinearEquiv.symm_mk, coe_mk, AddHom.coe_mk,
+    LinearEquiv.coe_mk, LinearEquiv.coe_toEquiv, Finsupp.linearEquivFunOnFinite_apply,
     Finsupp.equivFunOnFinite_symm_apply_apply]
   fun_prop
 
@@ -132,7 +140,8 @@ lemma ofLp_toEuclideanCLM (A : Matrix n n 𝕜) (x : EuclideanSpace 𝕜 n) :
 open scoped RealInnerProductSpace in
 lemma inner_toEuclideanCLM (A : Matrix n n ℝ) (x y : EuclideanSpace ℝ n) :
     ⟪x, toEuclideanCLM (𝕜 := ℝ) A y⟫ = x ⬝ᵥ A *ᵥ y := by
-  simp only [toEuclideanCLM, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
+  simp only [toEuclideanCLM, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+    LinearEquiv.coe_toLinearMap,
     LinearEquiv.invFun_eq_symm, LinearMap.coe_toContinuousLinearMap_symm, StarAlgEquiv.trans_apply,
     LinearMap.toMatrixOrthonormal_symm_apply, LinearMap.toMatrix_symm, StarAlgEquiv.coe_mk,
     StarRingEquiv.coe_mk, RingEquiv.coe_mk, Equiv.coe_fn_mk, LinearMap.coe_toContinuousLinearMap',
@@ -204,7 +213,7 @@ lemma l2_opNorm_conjTranspose [DecidableEq m] (A : Matrix m n 𝕜) : ‖Aᴴ‖
   exact ContinuousLinearMap.adjoint.norm_map _
 
 lemma l2_opNNNorm_conjTranspose [DecidableEq m] (A : Matrix m n 𝕜) : ‖Aᴴ‖₊ = ‖A‖₊ :=
-  Subtype.ext <| l2_opNorm_conjTranspose _
+  Nonneg.ext <| l2_opNorm_conjTranspose _
 
 lemma l2_opNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖ = ‖A‖ * ‖A‖ := by
   classical
@@ -213,16 +222,23 @@ lemma l2_opNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖ = 
   exact ContinuousLinearMap.norm_adjoint_comp_self _
 
 lemma l2_opNNNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖₊ = ‖A‖₊ * ‖A‖₊ :=
-  Subtype.ext <| l2_opNorm_conjTranspose_mul_self _
+  Nonneg.ext <| l2_opNorm_conjTranspose_mul_self _
 
--- note: with only a type ascription in the left-hand side, Lean picks the wrong norm.
-lemma l2_opNorm_mulVec (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
-    ‖(EuclideanSpace.equiv m 𝕜).symm <| A *ᵥ x‖ ≤ ‖A‖ * ‖x‖ :=
-  toEuclideanLin (n := n) (m := m) (𝕜 := 𝕜) |>.trans toContinuousLinearMap A |>.le_opNorm x
+lemma l2_opNorm_mulVec (A : Matrix m n 𝕜) (x : n → 𝕜) :
+    ‖WithLp.toLp 2 <| A *ᵥ x‖ ≤ ‖A‖ * ‖WithLp.toLp 2 x‖ :=
+  toEuclideanLin (n := n) (m := m) (𝕜 := 𝕜) |>.trans toContinuousLinearMap A
+    |>.le_opNorm (.toLp 2 x)
 
-lemma l2_opNNNorm_mulVec (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
-    ‖(EuclideanSpace.equiv m 𝕜).symm <| A *ᵥ x‖₊ ≤ ‖A‖₊ * ‖x‖₊ :=
+lemma l2_opNNNorm_mulVec (A : Matrix m n 𝕜) (x : n → 𝕜) :
+    ‖WithLp.toLp 2 <| A *ᵥ x‖₊ ≤ ‖A‖₊ * ‖WithLp.toLp 2 x‖₊ :=
   A.l2_opNorm_mulVec x
+
+lemma nnNorm_apply_le_l2_opNNNorm (A : Matrix m n 𝕜) (i : m) (j : n) : ‖A i j‖₊ ≤ ‖A‖₊ := by
+  simpa using (PiLp.nnNorm_apply_le (toLp 2 (A *ᵥ Pi.single j 1)) i).trans
+    (A.l2_opNNNorm_mulVec (PiLp.single 2 j 1))
+
+lemma norm_apply_le_l2_opNorm (A : Matrix m n 𝕜) (i : m) (j : n) : ‖A i j‖ ≤ ‖A‖ :=
+  nnNorm_apply_le_l2_opNNNorm A i j
 
 lemma l2_opNorm_mul (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) :
     ‖A * B‖ ≤ ‖A‖ * ‖B‖ := by
@@ -231,7 +247,7 @@ lemma l2_opNorm_mul (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) :
     |>.opNorm_comp_le <| (toEuclideanLin (n := l) (m := n) (𝕜 := 𝕜) ≪≫ₗ toContinuousLinearMap) B
   convert this
   ext1 x
-  congrm toLp 2 ($(Matrix.toLin'_mul A B) x)
+  congrm toLp 2 ($(Matrix.mulVecLin_mul A B) x)
 
 lemma l2_opNNNorm_mul (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) : ‖A * B‖₊ ≤ ‖A‖₊ * ‖B‖₊ :=
   l2_opNorm_mul A B
@@ -257,7 +273,7 @@ lemma l2_opNorm_diagonal (v : n → 𝕜) : ‖(diagonal v : Matrix n n 𝕜)‖
 
 @[simp]
 lemma l2_opNNNorm_diagonal (v : n → 𝕜) : ‖(diagonal v : Matrix n n 𝕜)‖₊ = ‖v‖₊ :=
-  Subtype.ext <| l2_opNorm_diagonal (n := n) (𝕜 := 𝕜) v
+  Nonneg.ext <| l2_opNorm_diagonal (n := n) (𝕜 := 𝕜) v
 
 /-- The normed algebra structure on `Matrix n n 𝕜` arising from the operator norm given by the
 identification with (continuous) linear endomorphisms of `EuclideanSpace 𝕜 n`. -/
@@ -311,3 +327,122 @@ scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instCStarAlgebra
 end Matrix
 
 end L2OpNorm
+
+namespace Matrix
+
+variable [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
+
+/-- The elementwise norm never exceeds the $\ell^2$ operator norm. -/
+lemma nnNorm_le_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Elementwise in ‖A‖₊) ≤ (open scoped Norms.L2Operator in ‖A‖₊) :=
+  nnNorm_le_iff.2 <| nnNorm_apply_le_l2_opNNNorm A
+
+/-- The elementwise norm never exceeds the $\ell^2$ operator norm. -/
+lemma norm_le_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.L2Operator in ‖A‖) :=
+  nnNorm_le_l2_opNNNorm A
+
+/-- The $\ell^2$ operator norm never exceeds the Frobenius norm. -/
+lemma l2_opNNNorm_le_frobenius_nnNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖₊) ≤ (open scoped Norms.Frobenius in ‖A‖₊) := by
+  refine ContinuousLinearMap.opNNNorm_le_bound _ _ fun x => ?_
+  change ‖toLp 2 (A *ᵥ x)‖₊ ≤ _ * ‖x‖₊
+  rw [← frobenius_nnNorm_replicateCol (ι := Fin 1), ← x.toLp_ofLp,
+    ← frobenius_nnNorm_replicateCol (ι := Fin 1)]
+  exact frobenius_nnNorm_mul A (replicateCol (Fin 1) x)
+
+/-- The $\ell^2$ operator norm never exceeds the Frobenius norm. -/
+lemma l2_opNorm_le_frobenius_norm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖) ≤ (open scoped Norms.Frobenius in ‖A‖) :=
+  l2_opNNNorm_le_frobenius_nnNorm A
+
+/-- The $\ell^2$ operator norm is bounded by a multiple of the elementwise norm. -/
+lemma l2_opNNNorm_le_sqrt_card_mul_nnNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖₊) ≤
+      .sqrt (Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖₊) :=
+  (l2_opNNNorm_le_frobenius_nnNorm A).trans (frobenius_nnNorm_le_sqrt_card_mul_nnNorm A)
+
+/-- The $\ell^2$ operator norm is bounded by a multiple of the elementwise norm. -/
+lemma l2_opNorm_le_sqrt_card_mul_norm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖) ≤
+      √(Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (l2_opNNNorm_le_sqrt_card_mul_nnNorm A)
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤
+      .sqrt (Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖₊) := by
+  rw [frobenius_nnNorm_le_iff, mul_pow, NNReal.sq_sqrt, @Finset.sum_comm _ _ m, ← nsmul_eq_mul]
+  refine Finset.sum_le_card_nsmul _ _ _ fun j _ => ?_
+  simpa [PiLp.nnNorm_eq_of_L2, NNReal.sqrt_le_iff_le_sq] using
+    A.l2_opNNNorm_mulVec (PiLp.single 2 j 1)
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma frobenius_norm_le_sqrt_card_right_mul_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤
+      √(Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A)
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤
+      .sqrt (Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖₊) := by
+  classical
+  simpa [l2_opNNNorm_conjTranspose] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm Aᴴ
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤
+      √(Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+
+TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
+lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖₊) ≤
+      .sqrt (min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖₊) := by
+  rcases le_total (Fintype.card m) (Fintype.card n) with h | h
+  · simpa [h] using frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A
+  · simpa [h] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A
+
+/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+
+TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
+lemma frobenius_norm_le_sqrt_min_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Frobenius in ‖A‖) ≤
+      √(min (Fintype.card m) (Fintype.card n)) * (open scoped Norms.L2Operator in ‖A‖) := by
+  simpa [← Real.sqrt_monotone.map_min] using
+    NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm A)
+
+/-- The $\ell^2$ operator norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+lemma l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖₊) ≤
+      .sqrt (Fintype.card m) * (open scoped Norms.Operator in ‖A‖₊) :=
+  (l2_opNNNorm_le_frobenius_nnNorm A).trans (frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm A)
+
+/-- The $\ell^2$ operator norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+lemma l2_opNorm_le_sqrt_card_mul_linfty_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.L2Operator in ‖A‖) ≤
+      √(Fintype.card m) * (open scoped Norms.Operator in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm A)
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Operator in ‖A‖₊) ≤
+      .sqrt (Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖₊) := by
+  classical
+  rw [linfty_opNNNorm_def]
+  refine Finset.sup_le fun i _ => ?_
+  trans .sqrt (Fintype.card n) * ‖toLp 2 (Aᴴ *ᵥ Pi.single i 1)‖₊
+  · simpa [PiLp.nnNorm_eq_of_L2] using NNReal.sum_mul_le_sqrt_mul_sqrt Finset.univ 1 (‖A i ·‖₊)
+  · gcongr
+    simpa [l2_opNNNorm_conjTranspose] using Aᴴ.l2_opNNNorm_mulVec (PiLp.single 2 i 1)
+
+/-- The $L_\infty$ operator norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+lemma linfty_opNorm_le_sqrt_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
+    (open scoped Norms.Operator in ‖A‖) ≤
+      √(Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖) := by
+  simpa using NNReal.coe_le_coe.mpr (linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm A)
+
+end Matrix

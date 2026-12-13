@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 
 import Mathlib.Basic.Finite.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ends
 
@@ -18,7 +21,6 @@ assigning, to each finite set of vertices, the connected components of its compl
 -/
 
 @[expose] public section
-
 
 universe u
 

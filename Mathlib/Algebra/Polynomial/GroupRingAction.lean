@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 
 import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group action on rings applied to polynomials
 
@@ -18,7 +21,6 @@ This file contains instances and definitions relating `MulSemiringAction` to `Po
 -/
 
 @[expose] public section
-
 
 variable (M : Type*) [Monoid M]
 

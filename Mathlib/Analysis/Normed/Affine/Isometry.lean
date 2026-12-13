@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.Algebra.AffineSubspace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine isometries
 
@@ -131,7 +134,9 @@ theorem dist_map (x y : P) : dist (f x) (f y) = dist x y := by
   rw [dist_eq_norm_vsub V₂, dist_eq_norm_vsub V, ← map_vsub, f.linearIsometry.norm_map]
 
 @[simp]
-theorem nndist_map (x y : P) : nndist (f x) (f y) = nndist x y := by simp [nndist_dist]
+theorem nnDist_map (x y : P) : nnDist (f x) (f y) = nnDist x y := by simp [nnDist_dist]
+
+@[deprecated (since := "2026-11-07")] alias nndist_map := nnDist_map
 
 @[simp]
 theorem edist_map (x y : P) : edist (f x) (f y) = edist x y := by simp [edist_dist]
@@ -870,7 +875,8 @@ section isometryEquivMap
 variable {V₁' P₁' : Type*} [SeminormedAddCommGroup V₁'] [NormedSpace 𝕜 V₁'] [MetricSpace P₁']
   [NormedAddTorsor V₁' P₁']
 
-/-- Restricts an affine isometry to an affine isometry equivalence between a nonempty affine
+/--
+Restricts an affine isometry to an affine isometry equivalence between a nonempty affine
 subspace `E` and its image.
 
 This is an isometry version of `AffineSubspace.equivMap`, having a stronger premise and a stronger

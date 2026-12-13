@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.Group.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about divisibility in rings
 
@@ -19,7 +22,6 @@ imports. Further results about divisibility in rings may be found in
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birationality and Rationality of schemes.
 
@@ -16,13 +19,24 @@ birationality and rationality.
 
 ## Main definitions
 
-- `Scheme.PartialIso X Y`: an isomorphism between a dense open subscheme of `X` and a
+* `Scheme.PartialIso X Y`: an isomorphism between a dense open subscheme of `X` and a
   dense open subscheme of `Y`.
-- `Scheme.Birational X Y`: `X` and `Y` are birational, i.e. there exists a `PartialIso X Y`.
-- `Scheme.BirationalOver sX sY`: `X` and `Y` are birational over `S` via structure maps
+* `Scheme.Birational X Y`: `X` and `Y` are birational, i.e. there exists a `PartialIso X Y`.
+* `Scheme.BirationalOver sX sY`: `X` and `Y` are birational over `S` via structure maps
   `sX : X ⟶ S` and `sY : Y ⟶ S`.
-- `Scheme.IsRationalOver sX`: `X` is rational over `S` via structure map `sX : X ⟶ S`,
+* `Scheme.IsRationalOver sX`: `X` is rational over `S` via structure map `sX : X ⟶ S`,
   i.e. birational over `S` to some affine space `𝔸(n; S)`.
+
+## Implementation notes
+
+Our definition of "birational" differs slightly from the Stacks project: Stacks 0A20 defines two
+irreducible schemes to be birational if they are isomorphic in the category of irreducible schemes
+with dominant rational maps, i.e. if there exists a birational map between them. This definition
+requires irreducibility, since composition of rational maps needs it (see RationalMap.comp).
+Here, we instead define two schemes to be birational if there exists a partial isomorphism, which
+doesn't need irreducibility. The fact that these are equivalent is Stacks lemma 0BAA, which we
+prove (currently only one direction of) in BirationalMap.lean.
+
 -/
 
 @[expose] public section
@@ -74,7 +88,7 @@ lemma ext (f g : X.PartialIso Y) (e : f.source = g.source) (e' : g.target = f.ta
 
 variable (X) in
 /-- The identity partial isomorphism on `X`, defined on all of `X`. -/
-@[refl, simps]
+@[implicit_reducible, refl, simps]
 def refl : X.PartialIso X where
   source := ⊤
   dense_source := dense_univ
@@ -83,7 +97,7 @@ def refl : X.PartialIso X where
   iso := Iso.refl _
 
 /-- The inverse of a partial isomorphism. -/
-@[symm, simps]
+@[implicit_reducible, symm, simps]
 def symm (f : X.PartialIso Y) : Y.PartialIso X where
   source := f.target
   dense_source := f.dense_target
@@ -91,13 +105,12 @@ def symm (f : X.PartialIso Y) : Y.PartialIso X where
   dense_target := f.dense_source
   iso := f.iso.symm
 
-set_option backward.defeqAttrib.useBackward true in
 lemma IsOver.symm {f : X.PartialIso Y} (hf : f.IsOver sX sY) : f.symm.IsOver sY sX := by
   simpa [IsOver, ← cancel_epi f.iso.hom] using Eq.symm hf
 
 /-- Compose two partial isomorphisms along a proof that the target of `f` equals the source
 of `g`. See `trans` for the version that does not require this. -/
-@[simps]
+@[implicit_reducible, simps]
 noncomputable def trans' (f : X.PartialIso Y) (g : Y.PartialIso Z) (e : f.target = g.source) :
     X.PartialIso Z where
   source := f.source
@@ -106,13 +119,12 @@ noncomputable def trans' (f : X.PartialIso Y) (g : Y.PartialIso Z) (e : f.target
   dense_target := g.dense_target
   iso := f.iso ≪≫ Y.isoOfEq e ≪≫ g.iso
 
-set_option backward.defeqAttrib.useBackward true in
 lemma IsOver.trans' {f : X.PartialIso Y} {g : Y.PartialIso Z} {e : f.target = g.source}
     (hf : f.IsOver sX sY) (hg : g.IsOver sY sZ) : (trans' f g e).IsOver sX sZ := by
   simp [IsOver, ← hf, hg]
 
 /-- Restrict the source of a partial isomorphism to a smaller dense open. -/
-@[simps]
+@[implicit_reducible, simps]
 noncomputable def restrictSource (f : X.PartialIso Y) (U : Opens X) (hU : Dense (U : Set X))
     (hU' : U ≤ f.source) : X.PartialIso Y where
   source := U
@@ -127,14 +139,13 @@ noncomputable def restrictSource (f : X.PartialIso Y) (U : Opens X) (hU : Dense 
     (f.iso.hom.isoImage (f.source.ι ⁻¹ᵁ U)) ≪≫
     (f.target.ι.isoImage (f.iso.hom ''ᵁ f.source.ι ⁻¹ᵁ U))
 
-set_option backward.defeqAttrib.useBackward true in
 lemma IsOver.restrictSource {f : X.PartialIso Y} (hf : f.IsOver sX sY) (U : Opens X)
     (hU : Dense (U : Set X)) (hU' : U ≤ f.source) :
     (f.restrictSource U hU hU').IsOver sX sY := by
   simp [IsOver, hf]
 
 /-- Restrict the target of a partial isomorphism to a smaller dense open. -/
-@[simps! source target iso]
+@[implicit_reducible, simps! source target iso]
 noncomputable def restrictTarget (f : X.PartialIso Y) (U : Opens Y) (hU : Dense (U : Set Y))
     (hU' : U ≤ f.target) : X.PartialIso Y :=
   (f.symm.restrictSource U hU hU').symm
@@ -145,7 +156,7 @@ lemma IsOver.restrictTarget {f : X.PartialIso Y} (hf : f.IsOver sX sY) (U : Open
   (hf.symm.restrictSource U hU hU').symm
 
 /-- Compose two partial isomorphisms, restricting to the intersection of the intermediate opens. -/
-@[trans, simps! source target iso]
+@[implicit_reducible, trans, simps! source target iso]
 noncomputable def trans (f : X.PartialIso Y) (g : Y.PartialIso Z) : X.PartialIso Z :=
   have := f.dense_target.inter_of_isOpen_right g.dense_source g.source.is_open'
   (f.restrictTarget _ this inf_le_left).trans' (g.restrictSource _ this inf_le_right) rfl
@@ -155,17 +166,22 @@ lemma IsOver.trans {f : X.PartialIso Y} {g : Y.PartialIso Z} (hf : f.IsOver sX s
   (hf.restrictTarget _ _ _).trans' (hg.restrictSource _ _ _)
 
 /-- The underlying partial map of a partial isomorphism. -/
-@[simps]
+@[implicit_reducible, simps]
 def toPartialMap (f : X.PartialIso Y) : X.PartialMap Y where
   domain := f.source
   dense_domain := f.dense_source
   hom := f.iso.hom ≫ f.target.ι
 
+instance isDominant_toPartialMap_hom (f : X.PartialIso Y) : IsDominant f.toPartialMap.hom := by
+  dsimp only [toPartialMap_domain, toPartialMap_hom]
+  have := Opens.isDominant_ι f.dense_target
+  infer_instance
+
 /-- The underlying rational map of a partial isomorphism. -/
 abbrev toRationalMap (f : X.PartialIso Y) : X ⤏ Y := f.toPartialMap.toRationalMap
 
 /-- A scheme isomorphism viewed as a partial isomorphism defined on all of `X` and `Y`. -/
-@[simps]
+@[implicit_reducible, simps]
 noncomputable def ofIso (f : X ≅ Y) : X.PartialIso Y where
   source := ⊤
   dense_source := dense_univ
@@ -214,7 +230,6 @@ lemma BirationalOver.partialIso_isOver {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY :
     (h : BirationalOver sX sY) : h.partialIso.IsOver sX sY :=
   h.choose_spec
 
-set_option backward.defeqAttrib.useBackward true in
 lemma BirationalOver.refl {S X : Scheme.{u}} (sX : X ⟶ S) : BirationalOver sX sX :=
   ⟨.refl X, by simp [PartialIso.IsOver]⟩
 
@@ -247,7 +262,7 @@ section DenseOpen
 variable {X S : Scheme.{u}} (U : Opens X) (sX : X ⟶ S)
 
 /-- A dense open set `U : Opens X` induces a partial isomorphism between `U` and `X`. -/
-@[simps]
+@[implicit_reducible, simps]
 def Opens.partialIsoOfDense (hU : Dense (U : Set X)) : PartialIso U X where
   source := ⊤
   dense_source := dense_univ
@@ -259,7 +274,6 @@ def Opens.partialIsoOfDense (hU : Dense (U : Set X)) : PartialIso U X where
 lemma Opens.birational_of_dense (hU : Dense (U : Set X)) : Birational U X :=
   ⟨U.partialIsoOfDense hU⟩
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A dense open set `U : Opens X` of a scheme `X` over `S` is `S`-birational to `X`. -/
 lemma Opens.birationalOver_of_dense (hU : Dense (U : Set X)) : BirationalOver (U.ι ≫ sX) sX :=
   ⟨U.partialIsoOfDense hU, by simp [PartialIso.IsOver]⟩
@@ -277,15 +291,14 @@ section OpenImmersion
 variable {X U S : Scheme.{u}}
 
 /-- A dominant open immersion `f : U ⟶ X` induces a partial isomorphism between `U` and `X`. -/
-@[simps! source target iso]
+@[implicit_reducible, simps! source target iso]
 noncomputable def Hom.partialIso (f : U ⟶ X) [IsOpenImmersion f] [IsDominant f] : U.PartialIso X :=
   (PartialIso.ofIso f.isoOpensRange).trans' (f.opensRange.partialIsoOfDense f.denseRange) rfl
 
 lemma Hom.birational (f : U ⟶ X) [IsOpenImmersion f] [IsDominant f] : Birational U X :=
   ⟨f.partialIso⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 lemma Hom.birationalOver (f : U ⟶ X) [IsOpenImmersion f] [IsDominant f] (sX : X ⟶ S) (sU : U ⟶ S)
     (hf : f ≫ sX = sU) : BirationalOver sU sX :=
   ⟨f.partialIso, by simp [PartialIso.IsOver, hf]⟩
