@@ -18,10 +18,10 @@ the type of a goal), compute an inclusion expression for `e`:
 
 (In `Inclusion/Core/Types`)
 
-```
+```lean
 structure ExprInclusion where
-  inclusion : Expr
-  proof : Expr
+  inclusion : Lean.Expr
+  proof : Lean.Expr
 ```
 
 where `inclusion` is some expression that is built up of some kernel-computation-friendly
@@ -63,10 +63,10 @@ first phase takes place in the `InclusionM` monad and is to construct an inclusi
 
 (In `Inclusion/Core/Types`)
 
-```
+```lean
 structure ExprInclusionBody where
-  inclusionBody : Expr
-  proofBody : Expr
+  inclusionBody : Lean.Expr
+  proofBody : Lean.Expr
 ```
 
 which is the same as `ExprInclusion` except that `inclusionBody` is allowed to have "free `IVar`s

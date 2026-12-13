@@ -48,10 +48,10 @@ def Forall : ∀ {m n} (_ : Matrix (Fin m) (Fin n) α → Prop), Prop
   | _ + 1, _, P => FinVec.Forall fun r => Forall fun A => P (of (Matrix.vecCons r A))
 
 /-- This can be used to prove
-```
+```lean
 example (P : Matrix (Fin 2) (Fin 3) α → Prop) :
   (∀ x, P x) ↔ ∀ a b c d e f, P !![a, b, c; d, e, f] :=
-(forall_iff _).symm
+(Matrix.forall_iff _).symm
 ```
 -/
 theorem forall_iff : ∀ {m n} (P : Matrix (Fin m) (Fin n) α → Prop), Forall P ↔ ∀ x, P x
@@ -70,10 +70,10 @@ def Exists : ∀ {m n} (_ : Matrix (Fin m) (Fin n) α → Prop), Prop
   | _ + 1, _, P => FinVec.Exists fun r => Exists fun A => P (of (Matrix.vecCons r A))
 
 /-- This can be used to prove
-```
+```lean
 example (P : Matrix (Fin 2) (Fin 3) α → Prop) :
   (∃ x, P x) ↔ ∃ a b c d e f, P !![a, b, c; d, e, f] :=
-(exists_iff _).symm
+(Matrix.exists_iff _).symm
 ```
 -/
 theorem exists_iff : ∀ {m n} (P : Matrix (Fin m) (Fin n) α → Prop), Exists P ↔ ∃ x, P x
@@ -94,8 +94,9 @@ def transposeᵣ : ∀ {m n}, Matrix (Fin m) (Fin n) α → Matrix (Fin n) (Fin 
 
 set_option backward.isDefEq.respectTransparency false in
 /-- This can be used to prove
-```
-example (a b c d : α) : transpose !![a, b; c, d] = !![a, c; b, d] := (transposeᵣ_eq _).symm
+```lean
+example (a b c d : α) : Matrix.transpose !![a, b; c, d] = !![a, c; b, d] :=
+  (Matrix.transposeᵣ_eq _).symm
 ```
 -/
 @[simp]
@@ -140,14 +141,14 @@ def mulᵣ [Mul α] [Add α] [Zero α] (A : Matrix (Fin l) (Fin m) α) (B : Matr
 
 set_option backward.isDefEq.respectTransparency false in
 /-- This can be used to prove
-```
+```lean
 example [AddCommMonoid α] [Mul α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁₁ b₁₂ b₂₁ b₂₂ : α) :
   !![a₁₁, a₁₂;
      a₂₁, a₂₂] * !![b₁₁, b₁₂;
                     b₂₁, b₂₂] =
   !![a₁₁*b₁₁ + a₁₂*b₂₁, a₁₁*b₁₂ + a₁₂*b₂₂;
      a₂₁*b₁₁ + a₂₂*b₂₁, a₂₁*b₁₂ + a₂₂*b₂₂] :=
-(mulᵣ_eq _ _).symm
+(Matrix.mulᵣ_eq _ _).symm
 ```
 -/
 @[simp]
@@ -168,11 +169,13 @@ def mulVecᵣ [Mul α] [Add α] [Zero α] (A : Matrix (Fin l) (Fin m) α) (v : F
 
 set_option backward.isDefEq.respectTransparency false in
 /-- This can be used to prove
-```
+```lean
+open scoped Matrix
+
 example [NonUnitalNonAssocSemiring α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁ b₂ : α) :
   !![a₁₁, a₁₂;
      a₂₁, a₂₂] *ᵥ ![b₁, b₂] = ![a₁₁*b₁ + a₁₂*b₂, a₂₁*b₁ + a₂₂*b₂] :=
-(mulVecᵣ_eq _ _).symm
+(Matrix.mulVecᵣ_eq _ _).symm
 ```
 -/
 @[simp]
@@ -191,11 +194,13 @@ def vecMulᵣ [Mul α] [Add α] [Zero α] (v : Fin l → α) (A : Matrix (Fin l)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- This can be used to prove
-```
+```lean
+open scoped Matrix
+
 example [NonUnitalNonAssocSemiring α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁ b₂ : α) :
   ![b₁, b₂] ᵥ* !![a₁₁, a₁₂;
                        a₂₁, a₂₂] = ![b₁*a₁₁ + b₂*a₂₁, b₁*a₁₂ + b₂*a₂₂] :=
-(vecMulᵣ_eq _ _).symm
+(Matrix.vecMulᵣ_eq _ _).symm
 ```
 -/
 @[simp]
@@ -213,11 +218,11 @@ def etaExpand {m n} (A : Matrix (Fin m) (Fin n) α) : Matrix (Fin m) (Fin n) α 
   Matrix.of (FinVec.etaExpand fun i => FinVec.etaExpand fun j => A i j)
 
 /-- This can be used to prove
-```
+```lean
 example (A : Matrix (Fin 2) (Fin 2) α) :
   A = !![A 0 0, A 0 1;
          A 1 0, A 1 1] :=
-(etaExpand_eq _).symm
+(Matrix.etaExpand_eq _).symm
 ```
 -/
 theorem etaExpand_eq {m n} (A : Matrix (Fin m) (Fin n) α) : etaExpand A = A := by
