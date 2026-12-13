@@ -121,14 +121,9 @@ theorem sum_le (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α} {n :
 
 theorem sum_le' (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α} {n : ℕ} {u : ℕ → α}
     (hu : Monotone u) (us : ∀ i, u i ∈ s) :
-    ∑ i ∈ Finset.range n,
-    edist (f (u (i + 1))) (f (u i)) ^ r.toReal ≤ rEVariationOn r f s ^ r.toReal := by
-  calc
-    _ = ((∑ i ∈ Finset.range n,
-        edist (f (u (i + 1))) (f (u i)) ^ r.toReal) ^ r.toReal ⁻¹) ^ r.toReal := by
-      rw [ENNReal.rpow_inv_rpow]
-      exact ENNReal.toReal_ne_zero.mpr ⟨hr, hr'⟩
-    _ ≤ _ := ENNReal.rpow_le_rpow (sum_le hr hr' hu us) ENNReal.toReal_nonneg
+  rw [← ENNReal.rpow_inv_le_iff]
+  · exact sum_le hr hr' hu us
+  · exact ENNReal.toReal_pos hr hr'
 
 theorem edist_le (hr : r ≠ 0) (f : α → E) {s : Set α} {x y : α} (hx : x ∈ s) (hy : y ∈ s) :
     edist (f x) (f y) ≤ rEVariationOn r f s := by
