@@ -82,8 +82,8 @@ theorem range_fixedPointsSubgroupEquiv :
     Set.range (fixedPointsSubgroupEquiv H x) = orbit G (x : X) := by
   simp [← QuotientGroup.mk_surjective.range_comp, Function.comp_def, orbit]
 
-/-- `fixedPointsSubgroupEquiv` is natural with respect to `G`-equivariant maps. -/
-@[to_additive /-- `fixedPointsSubgroupEquiv` is natural with respect to `G`-equivariant maps. -/]
+/-- `fixedPointsSubgroupEquiv` commutes with `G`-equivariant maps. -/
+@[to_additive /-- `fixedPointsSubgroupEquiv` commutes with `G`-equivariant maps. -/]
 theorem map_fixedPointsSubgroupEquiv_apply {Y : Type*} [MulAction G Y] (f : X →[G] Y) (q : G ⧸ H) :
     f (fixedPointsSubgroupEquiv H x q) =
       fixedPointsSubgroupEquiv H ⟨f x, f.map_mem_fixedPoints x.property⟩ q := by
@@ -96,12 +96,11 @@ theorem comp_fixedPointsSubgroupEquiv {Y : Type*} [MulAction G Y] (f : X →[G] 
       fixedPointsSubgroupEquiv H ⟨f x, f.map_mem_fixedPoints x.property⟩ :=
   MulActionHom.ext (map_fixedPointsSubgroupEquiv_apply H x f)
 
-@[to_additive (attr := simp)]
-theorem fixedPointsSubgroupEquiv_inclusion_apply (x : fixedPoints G X) (q : G ⧸ H) :
-    fixedPointsSubgroupEquiv H
-      (Set.inclusion (fixedPoints_subset_fixedPoints_submonoid H.toSubmonoid) x) q = x := by
+@[to_additive]
+theorem fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints (hx : (x : X) ∈ fixedPoints G X)
+    (q : G ⧸ H) : fixedPointsSubgroupEquiv H x q = x := by
   induction q using QuotientGroup.induction_on
-  exact x.property _
+  exact hx _
 
 /-- For `H` normal, `fixedPointsSubgroupEquiv H x q` is `q • x` for the action of `G ⧸ H` on the
 `H`-fixed points. -/
@@ -125,11 +124,10 @@ theorem relNorm_eq_prod (x : fixedPoints H M) :
     relNorm H x = ∏ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
   rfl
 
-@[to_additive (dont_translate := G) _root_.MulAction.relTrace_inclusion_eq_nsmul]
-theorem relNorm_inclusion_eq_pow (x : fixedPoints G M) :
-    relNorm H (Set.inclusion (fixedPoints_subset_fixedPoints_submonoid H.toSubmonoid) x) =
-      (x : M) ^ Fintype.card (G ⧸ H) := by
-  simp [relNorm_eq_prod]
+@[to_additive (dont_translate := G) _root_.MulAction.relTrace_eq_nsmul_of_mem_fixedPoints]
+theorem relNorm_eq_pow_of_mem_fixedPoints (x : fixedPoints H M) (hx : (x : M) ∈ fixedPoints G M) :
+    relNorm H x = (x : M) ^ Fintype.card (G ⧸ H) := by
+  simp [relNorm_eq_prod, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H x hx]
 
 theorem smul_relNorm {M : Type*} [CommMonoid M] [MulDistribMulAction G M] (x : fixedPoints H M)
     (g : G) : g • relNorm H x = relNorm H x := by
@@ -177,12 +175,9 @@ theorem coe_relTraceHom_apply (x : addSubmonoid H M) :
       MulAction.relTrace H ⟨x.val, mem_fixedPoints_of_mem_addSubmonoid x.property⟩ :=
   rfl
 
-theorem relTraceHom_inclusion_eq_nsmul (x : addSubmonoid G M) :
-    relTraceHom H
-        (AddSubmonoid.inclusion (addSubmonoid_le_addSubmonoid_submonoid H.toSubmonoid) x) =
-      Fintype.card (G ⧸ H) • x :=
-  Subtype.ext <|
-    MulAction.relTrace_inclusion_eq_nsmul H ⟨x.val, mem_fixedPoints_of_mem_addSubmonoid x.property⟩
+theorem relTraceHom_eq_nsmul_of_mem_fixedPoints (x : addSubmonoid H M)
+    (hx : (x : M) ∈ fixedPoints G M) : (relTraceHom H x : M) = Fintype.card (G ⧸ H) • (x : M) :=
+  MulAction.relTrace_eq_nsmul_of_mem_fixedPoints H _ hx
 
 end AddCommMonoid
 
@@ -214,11 +209,9 @@ theorem coe_relNormHom_apply (x : submonoid H M) :
       MulAction.relNorm H ⟨x.val, mem_fixedPoints_of_mem_submonoid x.property⟩ :=
   rfl
 
-theorem relNormHom_inclusion_eq_pow (x : submonoid G M) :
-    relNormHom H (Submonoid.inclusion (submonoid_le_submonoid_submonoid H.toSubmonoid) x) =
-      x ^ Fintype.card (G ⧸ H) :=
-  Subtype.ext <|
-    MulAction.relNorm_inclusion_eq_pow H ⟨x.val, mem_fixedPoints_of_mem_submonoid x.property⟩
+theorem relNormHom_eq_pow_of_mem_fixedPoints (x : submonoid H M)
+    (hx : (x : M) ∈ fixedPoints G M) : (relNormHom H x : M) = (x : M) ^ Fintype.card (G ⧸ H) :=
+  MulAction.relNorm_eq_pow_of_mem_fixedPoints H _ hx
 
 end CommMonoid
 
