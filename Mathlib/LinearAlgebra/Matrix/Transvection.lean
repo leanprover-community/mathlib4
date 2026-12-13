@@ -94,7 +94,7 @@ section
 
 /-- A transvection matrix is obtained from the identity by adding `c` times the `j`-th row to
 the `i`-th row. -/
-theorem updateRow_eq_transvection [Finite n] (c : R) :
+theorem updateRow_eq_transvection (c : R) :
     updateRow (1 : Matrix n n R) i ((1 : Matrix n n R) i + c • (1 : Matrix n n R) j) =
       transvection i j c := by
   ext a b
