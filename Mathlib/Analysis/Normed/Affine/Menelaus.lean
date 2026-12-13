@@ -23,7 +23,7 @@ This file proves Menelaus' theorem in a `NormedAddTorsor`.
 
 public section
 
-open scoped Affine BigOperators
+open scoped Affine BigOperators Finset
 
 variable {𝕜 V P : Type*} [SeminormedAddCommGroup V] [NormedField 𝕜] [NormedSpace 𝕜 V]
 
@@ -58,16 +58,15 @@ variable {V P : Type*}
 variable [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 variable [MetricSpace P] [NormedAddTorsor V P]
 
-open Classical in
 /-- The converse to **Menelaus' theorem** for a triangle, expressed as an equality of products.
 The odd cardinality assumption records that an odd number of the points lie outside the
 corresponding closed segments.
 -/
 theorem collinear_of_prod_dist_eq_prod_dist_of_odd_card
     {t : Triangle ℝ P} {p : Fin 3 → P}
+    [DecidablePred fun i ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))]
     (hp : ∀ i, p i ∈ line[ℝ, t.points (i + 1), t.points (i + 2)])
-    (hodd : Odd (Finset.univ.filter
-      (fun i : Fin 3 ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2)))).card)
+    (hodd : Odd #{i | ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))})
     (hprod : (∏ i, dist (t.points (i + 1)) (p i)) = ∏ i, dist (p i) (t.points (i + 2))) :
     Collinear ℝ {p 0, p 1, p 2} := by
   simp_rw [mem_affineSpan_pair_iff_exists_lineMap_eq] at hp
@@ -76,55 +75,34 @@ theorem collinear_of_prod_dist_eq_prod_dist_of_odd_card
     intro h
     have hidx : (i + 1 : Fin 3) ≠ (i + 2 : Fin 3) := by fin_cases i <;> simp
     exact hidx (t.independent.injective h)
-  by_cases hprod_ne : (∏ i, dist (p i) (t.points (i + 2))) ≠ 0
-  · have hprod_div : ∏ i, dist (t.points (i + 1)) (p i) / dist (p i) (t.points (i + 2)) = 1 := by
-      grind [Finset.prod_div_distrib]
-    let q : Fin 3 → ℝ := fun i => r i / (1 - r i)
-    have hratio (i : Fin 3) :
-        dist (t.points (i + 1)) (p i) / dist (p i) (t.points (i + 2)) = ‖q i‖ := by
-      rw [← hr i, dist_left_lineMap, dist_lineMap_right, norm_div]
-      field_simp [dist_ne_zero.mpr (hside_ne i)]
-    have hnormprod : ∏ i, ‖q i‖ = 1 := by grind
-    have hq_ne (i : Fin 3) : q i ≠ 0 := by
-      have hprod_ne : (∏ i, ‖q i‖) ≠ 0 := by grind
-      have hnorm_ne : ‖q i‖ ≠ 0 := (Finset.prod_ne_zero_iff.mp hprod_ne) i (Finset.mem_univ i)
-      grind [norm_eq_zero]
-    have hneg_iff (i : Fin 3) : q i < 0 ↔ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2)) := by
-      grind [not_wbtw_lineMap_iff_div_one_sub_neg]
-    have hqprod_neg : ∏ i, q i < 0 := by
-      apply (Finset.prod_neg_iff_odd_card_neg (fun i _ ↦ hq_ne i)).2
-      simp [hneg_iff]
+  have hsides : ∏ i, dist (t.points (i + 1)) (t.points (i + 2)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun i _ ↦ dist_ne_zero.mpr (hside_ne i)
+  simp_rw [← hr, dist_left_lineMap, dist_lineMap_right, Finset.prod_mul_distrib, ← norm_prod,
+    Real.norm_eq_abs] at hprod
+  apply (t.prod_eq_neg_prod_one_sub_iff_collinear_of_lineMap hr).mp
+  rcases abs_eq_abs.mp (mul_right_cancel₀ hsides hprod) with heq | heq
+  · by_cases hz : ∏ i, r i = 0
+    · rw [← heq, hz, neg_zero]
+    have hne : ∏ i, r i * (1 - r i) ≠ 0 := by
+      rw [Finset.prod_mul_distrib, ← heq]
+      exact mul_ne_zero hz hz
+    have hneg : ∏ i, r i * (1 - r i) < 0 := by
+      apply (Finset.prod_neg_iff_odd_card_neg (Finset.prod_ne_zero_iff.mp hne)).mpr
+      convert hodd using 2
+      apply Finset.filter_congr
+      intro i _
+      rw [← hr i, wbtw_lineMap_iff, or_iff_right (hside_ne i), Set.mem_Icc, mul_neg_iff]
       grind
-    have hqprod_norm : ‖∏ i, q i‖ = 1 := by grind [norm_prod]
-    have hqprod_eq_neg_one : ∏ i, q i = -1 := by grind [Real.norm_eq_abs, abs_of_neg hqprod_neg]
-    have hone_sub_ne (i : Fin 3) : 1 - r i ≠ 0 := by grind
-    have hden_ne : ∏ i, (1 - r i) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => hone_sub_ne i
-    have hmenelaus : ∏ i, r i = - ∏ i, (1 - r i) := by
-      have h := hqprod_eq_neg_one
-      simp only [q, Finset.prod_div_distrib] at h
-      grind
-    exact (t.prod_eq_neg_prod_one_sub_iff_collinear_of_lineMap hr).mp hmenelaus
-  · have hprod_right : (∏ i, dist (p i) (t.points (i + 2))) = 0 := by grind
-    have hprod_left : (∏ i, dist (t.points (i + 1)) (p i)) = 0 := by grind
-    obtain ⟨i, _, hi⟩ := Finset.prod_eq_zero_iff.mp hprod_right
-    obtain ⟨j, _, hj⟩ := Finset.prod_eq_zero_iff.mp hprod_left
-    rw [dist_eq_zero] at hi hj
-    have hri : r i = 1 := by
-      apply (AffineMap.lineMap_eq_right_iff.mp ?_).resolve_left (hside_ne i)
-      grind
-    have hrj : r j = 0 := by
-      apply (AffineMap.lineMap_eq_left_iff.mp ?_).resolve_left (hside_ne j)
-      grind
-    apply (t.prod_eq_neg_prod_one_sub_iff_collinear_of_lineMap hr).mp
-    grind [Finset.prod_eq_zero]
+    rw [Finset.prod_mul_distrib, ← heq] at hneg
+    exact (not_lt_of_ge (mul_self_nonneg _) hneg).elim
+  · exact heq
 
-open Classical in
 /-- The converse to **Menelaus' theorem** for a triangle, expressed using division of distances. -/
 theorem collinear_of_prod_dist_div_dist_eq_one_of_odd_card
     {t : Triangle ℝ P} {p : Fin 3 → P}
+    [DecidablePred fun i ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))]
     (hp : ∀ i, p i ∈ line[ℝ, t.points (i + 1), t.points (i + 2)])
-    (hodd : Odd (Finset.univ.filter
-      (fun i : Fin 3 ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2)))).card)
+    (hodd : Odd #{i | ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))})
     (hprod : ∏ i, dist (t.points (i + 1)) (p i) / dist (p i) (t.points (i + 2)) = 1) :
     Collinear ℝ {p 0, p 1, p 2} := by
   rw [Finset.prod_div_distrib] at hprod
@@ -132,27 +110,25 @@ theorem collinear_of_prod_dist_div_dist_eq_one_of_odd_card
   exact collinear_of_prod_dist_eq_prod_dist_of_odd_card hp hodd <|
     (div_eq_one_iff_eq hprod_ne).mp hprod
 
-open Classical in
 /-- The distance form of the converse to **Menelaus' theorem** is an equivalence when the
 points do not coincide with the corresponding second vertex. -/
 theorem prod_dist_div_dist_eq_one_iff_collinear_of_mem_line_of_odd_card
     {t : Triangle ℝ P} {p : Fin 3 → P}
+    [DecidablePred fun i ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))]
     (hp0 : ∀ i, p i ≠ t.points (i + 2))
     (hp : ∀ i, p i ∈ line[ℝ, t.points (i + 1), t.points (i + 2)])
-    (hodd : Odd (Finset.univ.filter
-      (fun i : Fin 3 ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2)))).card) :
+    (hodd : Odd #{i | ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))}) :
     (∏ i, dist (t.points (i + 1)) (p i) / dist (p i) (t.points (i + 2)) = 1) ↔
       Collinear ℝ {p 0, p 1, p 2} :=
   ⟨collinear_of_prod_dist_div_dist_eq_one_of_odd_card hp hodd,
     prod_dist_div_dist_eq_one_of_mem_line_of_collinear hp0 hp⟩
 
-open Classical in
 /-- The distance form of **Menelaus' theorem**, expressed as an equality of products. -/
 theorem prod_dist_eq_prod_dist_iff_collinear_of_mem_line_of_odd_card
     {t : Triangle ℝ P} {p : Fin 3 → P}
+    [DecidablePred fun i ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))]
     (hp : ∀ i, p i ∈ line[ℝ, t.points (i + 1), t.points (i + 2)])
-    (hodd : Odd (Finset.univ.filter
-      (fun i : Fin 3 ↦ ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2)))).card) :
+    (hodd : Odd #{i | ¬ Wbtw ℝ (t.points (i + 1)) (p i) (t.points (i + 2))}) :
     (∏ i, dist (t.points (i + 1)) (p i)) =
       (∏ i, dist (p i) (t.points (i + 2))) ↔ Collinear ℝ {p 0, p 1, p 2} :=
   ⟨collinear_of_prod_dist_eq_prod_dist_of_odd_card hp hodd,
