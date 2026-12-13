@@ -22,7 +22,7 @@ import Mathlib.Analysis.Normed.Module.Dual
 - `LinearMap.IsCompatibleDual.flip_polar_polar`: The Bipolar Theorem: if the continuous linear
   functionals on `E` are exactly the maps `(B · y)`, then the bipolar of a nonempty set coincides
   with its closed absolutely convex hull.
-- `LinearMap.IsWeak.flip_polar_polar`, `StrongDual.topDualPairing_polar_polar`: special cases.
+- `LinearMap.IsWeak.flip_polar_polar`: special case for the weak topology.
 
 ## References
 
@@ -123,17 +123,3 @@ lemma IsWeak.closureOperator_polar_gc [TopologicalSpace E] [B.IsWeak] {s : Set E
 end RCLike
 
 end LinearMap
-
-namespace StrongDual
-
-open scoped ComplexOrder
-
-variable (𝕜) [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
-  [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
-
-/-- The **Bipolar Theorem** for the strong dual. -/
-theorem topDualPairing_polar_polar {s : Set E} (hs : s.Nonempty) :
-    (topDualPairing 𝕜 E).polar (polar 𝕜 s) = closedAbsConvexHull 𝕜 s :=
-  LinearMap.IsCompatibleDual.flip_polar_polar (topDualPairing 𝕜 E).flip hs
-
-end StrongDual
