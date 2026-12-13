@@ -18,6 +18,7 @@ The main result of this file is `irrational_pi`.
 The proof is adapted from https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational#Cartwright's_proof.
 
 The proof idea is as follows.
+
 * Define a sequence of integrals `I n θ = ∫ x in (-1)..1, (1 - x ^ 2) ^ n * cos (x * θ)`.
 * Give a recursion formula for `I (n + 2) θ * θ ^ 2` in terms of `I n θ` and `I (n + 1) θ`.
   Note we do not find it helpful to define `J` as in the above proof, and instead work directly

@@ -154,7 +154,7 @@ initialize_simps_projections Subsemiring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subsemiring` obtained from an element of a `SubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
+protected def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [SubsemiringClass S R]
     (s : S) : Subsemiring R where
   carrier := s
   add_mem' := add_mem

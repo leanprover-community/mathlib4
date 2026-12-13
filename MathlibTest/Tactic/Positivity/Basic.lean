@@ -225,6 +225,31 @@ example {a b : ℤ} (ha : 0 < a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
 example {a b : ℤ} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by positivity
 example {a b : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
 
+section GroupWithZero
+
+variable {k} [GroupWithZero k]
+
+example {a b : k} (ha : a ≠ 0) (hb : b ≠ 0) : a / b ≠ 0 := by positivity
+example {a : k} (ha : a ≠ 0) : a⁻¹ ≠ 0 := by positivity
+example (a : k) : a ^ (0 : ℤ) ≠ 0 := by positivity
+
+variable [PartialOrder k] [PosMulReflectLT k]
+
+example {a b : k} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by positivity
+example {a b : k} (ha : 0 < a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
+example {a b : k} (ha : 0 ≤ a) (hb : 0 < b) : 0 ≤ a / b := by positivity
+example {a b : k} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a / b := by positivity
+example {a : k} (ha : 0 < a) : 0 < a / a := by positivity
+
+example {a : k} (ha : 0 < a) : 0 < a⁻¹ := by positivity
+example {a : k} (ha : 0 ≤ a) : 0 ≤ a⁻¹ := by positivity
+
+variable [ZeroLEOneClass k]
+
+example (a : k) : 0 < a ^ (0 : ℤ) := by positivity
+
+end GroupWithZero
+
 example {a : ℚ} (ha : 0 < a) : 0 < a⁻¹ := by positivity
 example {a : ℚ} (ha : 0 ≤ a) : 0 ≤ a⁻¹ := by positivity
 example {a : ℚ} (ha : a ≠ 0) : a⁻¹ ≠ 0 := by positivity
@@ -744,6 +769,13 @@ example (K : Type*) [Field K] [NumberField K] : ((Height.totalWeight K : ℕ) : 
 example (x : ℝ) (hx : 0 < x) : ((⌈x⌉₊ : ℕ) : F) ≠ 0 := by positivity
 example (s : Finset ℕ) (hs : s.Nonempty) : ((#s : ℕ) : F) ≠ 0 := by positivity
 example (X : Type*) [Fintype X] [Nonempty X] : ((Fintype.card X : ℕ) : F) ≠ 0 := by positivity
+
+/- The casts use the order on `ℕ` and `ℤ`, even though `F` has none. -/
+example (n : ℕ) : ((n + 1 : ℕ) : F) ≠ 0 := by positivity
+example (n : ℕ) (hn : 0 < n) : (n : F) ≠ 0 := by positivity
+example (a : ℤ) (ha : 0 < a) : (a : F) ≠ 0 := by positivity
+example (n : ℕ) : ((n + 1 : ℤ) : F) ≠ 0 := by positivity
+example (a : ℤ) : ((a ^ 2 + 1 : ℤ) : F) ≠ 0 := by positivity
 
 /- `ℂ` is not ordered unless `ComplexOrder` is open. -/
 example (x : ℝ) (hx : x ≠ 0) : (x : ℂ) ≠ 0 := by positivity

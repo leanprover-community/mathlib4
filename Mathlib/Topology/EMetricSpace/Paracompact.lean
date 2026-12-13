@@ -9,18 +9,25 @@ public import Mathlib.SetTheory.Cardinal.Order
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.EMetricSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Extended) metric spaces are paracompact
 
 In this file we provide two instances:
 
 * `EMetric.instParacompactSpace`: a `PseudoEMetricSpace` is paracompact; formalization is based
-  on [MR0236876];
+  on {cite "MR0236876"}[Rudin 1969];
 * `EMetric.instNormalSpace`: an `EMetricSpace` is a normal topological space.
 
 ## TODO
 
 Generalize to `PseudoMetrizableSpace`s.
+
+## References
+
+* {cite "MR0236876"}[M. E. Rudin, _A new proof that metric spaces are paracompact_]
 
 ## Tags
 
@@ -39,14 +46,14 @@ namespace Metric
 
 -- See note [lower instance priority]
 /-- A `PseudoEMetricSpace` is always a paracompact space.
-Formalization is based on [MR0236876]. -/
+Formalization is based on {cite "MR0236876"}[Rudin 1969]. -/
 instance (priority := 100) instParacompactSpace [PseudoEMetricSpace α] : ParacompactSpace α := by
   /- We start with trivial observations about `1 / 2 ^ k`. Here and below we use `1 / 2 ^ k` in
     the comments and `2⁻¹ ^ k` in the code. -/
   have pow_pos : ∀ k : ℕ, (0 : ℝ≥0∞) < 2⁻¹ ^ k := fun k =>
     ENNReal.pow_pos (ENNReal.inv_pos.2 ENNReal.ofNat_ne_top) _
   have hpow_le : ∀ {m n : ℕ}, m ≤ n → (2⁻¹ : ℝ≥0∞) ^ n ≤ 2⁻¹ ^ m := @fun m n h =>
-    pow_le_pow_right_of_le_one' (ENNReal.inv_le_one.2 ENNReal.one_lt_two.le) h
+    pow_le_pow_right_of_le_one (ENNReal.inv_le_one.2 ENNReal.one_lt_two.le) h
   have h2pow : ∀ n : ℕ, 2 * (2⁻¹ : ℝ≥0∞) ^ (n + 1) = 2⁻¹ ^ n := fun n => by
     simp [pow_succ', ← mul_assoc, ENNReal.mul_inv_cancel two_ne_zero ofNat_ne_top]
   -- Consider an open covering `S : Set (Set α)`
