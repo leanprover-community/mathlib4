@@ -331,7 +331,7 @@ variable [AddMonoidWithOne R]
 
 /-- The definition of the exponential characteristic of a semiring. -/
 @[mk_iff]
-class inductive ExpChar : ℕ → Prop
+class inductive ExpChar : (outParam ℕ) → Prop
   | zero [CharZero R] : ExpChar 1
   | prime {q : ℕ} (hprime : q.Prime) [hchar : CharP R q] : ExpChar q
 
