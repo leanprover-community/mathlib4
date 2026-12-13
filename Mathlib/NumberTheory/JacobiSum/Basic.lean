@@ -6,13 +6,17 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.NumberTheory.GaussSum
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+
+import Mathlib.NumberTheory.MulChar.Lemmas
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Jacobi Sums
 
-This file defines the *Jacobi sum* of two multiplicative characters `χ` and `ψ` on a finite
+This file defines the _Jacobi sum_ of two multiplicative characters `χ` and `ψ` on a finite
 commutative ring `R` with values in another commutative ring `R'`:
 
 `jacobiSum χ ψ = ∑ x : R, χ x * ψ (1 - x)`
@@ -22,8 +26,9 @@ commutative ring `R` with values in another commutative ring `R'`:
 ## References
 
 We essentially follow
-* [K. Ireland, M. Rosen, *A classical introduction to modern number theory*
-  (Section 8.3)][IrelandRosen1990]
+
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number theory_
+  (Section 8.3)]
 
 but generalize where appropriate.
 
@@ -43,7 +48,7 @@ section Def
 -- need `Fintype` instead of `Finite` to make `jacobiSum` computable.
 variable {R R' : Type*} [CommRing R] [Fintype R] [CommRing R']
 
-/-- The *Jacobi sum* of two multiplicative characters on a finite commutative ring. -/
+/-- The _Jacobi sum_ of two multiplicative characters on a finite commutative ring. -/
 def jacobiSum (χ ψ : MulChar R R') : R' :=
   ∑ x : R, χ x * ψ (1 - x)
 
@@ -106,7 +111,7 @@ theorem jacobiSum_trivial_trivial :
   rw [jacobiSum_eq_sum_sdiff]
   have : ∀ x ∈ univ \ {0, 1}, (MulChar.trivial F R) x * (MulChar.trivial F R) (1 - x) = 1 := by
     intro x hx
-    rw [← map_mul, MulChar.trivial_apply, if_pos]
+    rw [← map_mul, MulChar.trivial_apply, ite_eq_left]
     simp only [mem_sdiff, mem_univ, mem_insert, mem_singleton, not_or, ← ne_eq, true_and] at hx
     simpa only [isUnit_iff_ne_zero, mul_ne_zero_iff, ne_eq, sub_eq_zero, @eq_comm _ _ x] using hx
   calc ∑ x ∈ univ \ {0, 1}, (MulChar.trivial F R) x * (MulChar.trivial F R) (1 - x)

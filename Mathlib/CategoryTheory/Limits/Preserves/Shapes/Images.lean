@@ -5,8 +5,10 @@ Authors: Jujian Zhang
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Images
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Preserving images
@@ -15,7 +17,6 @@ In this file, we show that if a functor preserves spans and cospans, then it pre
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -57,7 +58,6 @@ theorem factorThruImage_comp_hom {X Y : A} (f : X ⟶ Y) :
 theorem hom_comp_map_image_ι {X Y : A} (f : X ⟶ Y) :
     (iso L f).hom ≫ L.map (image.ι f) = image.ι (L.map f) := by rw [iso_hom, image.lift_fac]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 theorem inv_comp_image_ι_map {X Y : A} (f : X ⟶ Y) :
     (iso L f).inv ≫ image.ι (L.map f) = L.map (image.ι f) := by simp

@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.SetTheory.Ordinal.Exponential
-public import Mathlib.SetTheory.Ordinal.Family
 
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Cantor Normal Form
@@ -25,12 +27,12 @@ We implement `Ordinal.CNF` as an association list, where keys are exponents and 
 coefficients. This is because this structure intrinsically reflects two key properties of the Cantor
 normal form:
 
-- It is ordered.
-- It has finitely many entries.
+* It is ordered.
+* It has finitely many entries.
 
 ## Todo
 
-- Prove the basic results relating the CNF to the arithmetic operations on ordinals.
+* Prove the basic results relating the CNF to the arithmetic operations on ordinals.
 -/
 
 public noncomputable section
@@ -54,19 +56,21 @@ decreasing_by exact mod_opow_log_lt_self b h
 @[simp]
 theorem rec_zero {C : Ordinal → Sort*} (b : Ordinal) (H0 : C 0)
     (H : ∀ o, o ≠ 0 → C (o % b ^ log b o) → C o) : CNF.rec b H0 H 0 = H0 := by
-  rw [CNF.rec, dif_pos rfl]
+  rw [CNF.rec, dite_eq_left rfl]
 
 theorem rec_pos (b : Ordinal) {o : Ordinal} {C : Ordinal → Sort*} (ho : o ≠ 0) (H0 : C 0)
     (H : ∀ o, o ≠ 0 → C (o % b ^ log b o) → C o) :
     CNF.rec b H0 H o = H o ho (@CNF.rec b C H0 H _) := by
-  rw [CNF.rec, dif_neg]
+  rw [CNF.rec, dite_eq_right]
 
-/-- The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
+/--
+The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
 base-`b` expansion of `o`.
 
 We special-case `CNF 0 o = CNF 1 o = [(0, o)]` for `o ≠ 0`.
 
-`CNF b (b ^ u₁ * v₁ + b ^ u₂ * v₂) = [(u₁, v₁), (u₂, v₂)]` -/
+`CNF b (b ^ u₁ * v₁ + b ^ u₂ * v₂) = [(u₁, v₁), (u₂, v₂)]`
+-/
 @[pp_nodot]
 def _root_.Ordinal.CNF (b o : Ordinal) : List (Ordinal × Ordinal) :=
   CNF.rec b [] (fun o _ IH ↦ (log b o, o / b ^ log b o)::IH) o
@@ -127,9 +131,6 @@ theorem snd_pos {b o : Ordinal.{u}} {x : Ordinal × Ordinal} : x ∈ CNF b o →
   · exact div_opow_log_pos b ho
   · exact IH h
 
-@[deprecated (since := "2026-01-11")]
-alias lt_snd := snd_pos
-
 /-- Every coefficient in the Cantor normal form `CNF b o` is less than `b`. -/
 theorem snd_lt {b o : Ordinal.{u}} (hb : 1 < b) {x : Ordinal × Ordinal} :
     x ∈ CNF b o → x.2 < b := by
@@ -158,9 +159,6 @@ protected theorem sortedGT (b o : Ordinal) : ((CNF b o).map Prod.fst).SortedGT :
         rw [mem_map] at H
         rcases H with ⟨⟨a, a'⟩, H, rfl⟩
         exact (fst_le_log H).trans_lt (log_mod_opow_log_lt_log_self hb hbo)
-
-@[deprecated (since := "2026-01-11")]
-alias sorted := CNF.sortedGT
 
 private theorem nodupKeys (b o : Ordinal) : (map Prod.toSigma (CNF b o)).NodupKeys := by
   rw [NodupKeys, List.keys, map_map, Prod.fst_comp_toSigma]
@@ -193,9 +191,6 @@ theorem coeff_of_mem_CNF {b o e c : Ordinal} (h : ⟨e, c⟩ ∈ CNF b o) :
 theorem coeff_of_notMem_CNF {b o e : Ordinal} (h : e ∉ (CNF b o).map Prod.fst) :
     coeff b o e = 0 := by
   rwa [← notMem_support_iff, support_coeff, mem_toFinset]
-
-@[deprecated (since := "2026-01-11")]
-alias coeff_of_not_mem_CNF := coeff_of_notMem_CNF
 
 theorem coeff_eq_zero_of_lt {b o e : Ordinal} (h : o < b ^ e) : coeff b o e = 0 := by
   apply coeff_of_notMem_CNF

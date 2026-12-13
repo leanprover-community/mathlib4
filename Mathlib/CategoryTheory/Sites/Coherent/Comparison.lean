@@ -5,11 +5,13 @@ Authors: Dagur Asgeirsson
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Coherent.Basic
-public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.EffectiveEpi.Extensive
-/-!
+public import Mathlib.CategoryTheory.Sites.Coherent.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Connections between the regular, extensive and coherent topologies
 
 This file compares the regular, extensive and coherent topologies.
@@ -17,7 +19,6 @@ This file compares the regular, extensive and coherent topologies.
 ## Main results
 
 * `instance : Precoherent C` given `Preregular C` and `FinitaryPreExtensive C`.
-
 * `extensive_union_regular_generates_coherent`: the union of the regular and extensive coverages
   generates the coherent topology on `C` if `C` is precoherent, preextensive and preregular.
 -/
@@ -30,7 +31,6 @@ open Limits GrothendieckTopology Sieve
 
 variable (C : Type*) [Category* C]
 
-set_option backward.isDefEq.respectTransparency false in
 instance [Precoherent C] [HasFiniteCoproducts C] : Preregular C where
   exists_fac {X Y Z} f g _ := by
     have hp := Precoherent.pullback f PUnit (fun () ↦ Z) (fun () ↦ g)
@@ -41,7 +41,6 @@ instance [Precoherent C] [HasFiniteCoproducts C] : Preregular C where
     ext b
     simpa using hι b
 
-set_option backward.isDefEq.respectTransparency false in
 instance [FinitaryPreExtensive C] [Preregular C] : Precoherent C where
   pullback {B₁ B₂} f α _ X₁ π₁ h := by
     refine ⟨α, inferInstance, ?_⟩
@@ -59,7 +58,6 @@ instance [FinitaryPreExtensive C] [Preregular C] : Precoherent C where
       rw [← Category.assoc, pullback.condition]
       simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The union of the extensive and regular coverages generates the coherent topology on `C`. -/
 theorem extensive_regular_generate_coherent [Preregular C] [FinitaryPreExtensive C] :
     ((extensiveCoverage C) ⊔ (regularCoverage C)).toGrothendieck =

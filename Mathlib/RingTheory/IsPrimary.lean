@@ -5,9 +5,12 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Colon
-public import Mathlib.RingTheory.Ideal.Operations
+
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Primary submodules
@@ -22,16 +25,15 @@ A proper submodule `S : Submodule R M` is primary iff
   See https://mathoverflow.net/questions/3910/primary-decomposition-for-modules
   for a comparison of this definition (a la Atiyah-Macdonald) vs "locally nilpotent" (Matsumura).
 
-## Implementation details
+## Implementation notes
 
 This is a generalization of `Ideal.IsPrimary`. For brevity, the pointwise instances are used
 to define the nilpotency of `r : R`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
   Chapter 4, Exercise 21.
-
 -/
 
 @[expose] public section
@@ -114,7 +116,6 @@ section CommRing
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {S : Submodule R M}
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isPrimary_iff_zero_divisor_quotient_imp_nilpotent_smul :
     S.IsPrimary ↔ S ≠ ⊤ ∧ ∀ (r : R) (x : M ⧸ S), x ≠ 0 → r • x = 0 →
       ∃ n : ℕ, r ^ n • (⊤ : Submodule R (M ⧸ S)) = ⊥ := by

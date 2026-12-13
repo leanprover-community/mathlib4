@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SetFamily.HarrisKleitman
 public import Mathlib.Combinatorics.SetFamily.Intersecting
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kleitman's bound on the size of intersecting families
 
@@ -22,11 +25,10 @@ Kleitman's bound stipulates that `k` intersecting families cover at most `2ⁿ -
 
 ## References
 
-* [D. J. Kleitman, *Families of non-disjoint subsets*][kleitman1966]
+* {cite "kleitman1966"}[D. J. Kleitman, _Families of non-disjoint subsets_]
 -/
 
 public section
-
 
 open Finset
 
@@ -55,7 +57,7 @@ theorem Finset.card_biUnion_le_of_intersecting (s : Finset ι) (f : ι → Finse
   have hf₁ : ∀ j, j ∈ cons i s hi → f j ⊆ f' j ∧ 2 * #(f' j) =
       2 ^ Fintype.card α ∧ (f' j : Set (Finset α)).Intersecting := by
     rintro j hj
-    simp_rw [f', dif_pos hj, ← Fintype.card_finset]
+    simp_rw [f', dite_eq_left hj, ← Fintype.card_finset]
     exact Classical.choose_spec (hf j hj).exists_card_eq
   have hf₂ : ∀ j, j ∈ cons i s hi → IsUpperSet (f' j : Set (Finset α)) := by
     refine fun j hj ↦ (hf₁ _ hj).2.2.isUpperSet' ((hf₁ _ hj).2.2.is_max_iff_card_eq.2 ?_)

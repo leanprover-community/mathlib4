@@ -7,8 +7,10 @@ Authors: Kevin Buzzard, Patrick Massot
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Finite
-public import Mathlib.Data.Finite.Prod
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Deducing finiteness of a group.
@@ -18,7 +20,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 open Function QuotientGroup Subgroup
 open scoped Pointwise
-
 
 variable {F G H : Type*} [Group F] [Group G] [Group H] [Fintype F] [Fintype H]
 variable (f : F →* G) (g : G →* H)

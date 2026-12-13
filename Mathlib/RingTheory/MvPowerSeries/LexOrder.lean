@@ -5,8 +5,11 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.Data.Finsupp.WellFounded
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # LexOrder of multivariate power series
 
@@ -14,7 +17,6 @@ Given an ordering of `σ` such that `WellFoundedGT σ`,
 the lexicographic order on `σ →₀ ℕ` is a well ordering,
 which can be used to define a natural valuation `lexOrder` on the ring `MvPowerSeries σ R`:
 the smallest exponent in the support.
-
 -/
 
 @[expose] public section
@@ -39,7 +41,6 @@ noncomputable def lexOrder (φ : MvPowerSeries σ R) : (WithTop (Lex (σ →₀ 
     · exact Finsupp.instLTLex.lt
     · exact wellFounded_lt
 
-set_option backward.isDefEq.respectTransparency false in
 theorem lexOrder_def_of_ne_zero {φ : MvPowerSeries σ R} (hφ : φ ≠ 0) :
     ∃ (ne : Set.Nonempty (toLex '' φ.support)),
       lexOrder φ = WithTop.some ((@wellFounded_lt (Lex (σ →₀ ℕ))
@@ -47,7 +48,7 @@ theorem lexOrder_def_of_ne_zero {φ : MvPowerSeries σ R} (hφ : φ ≠ 0) :
   suffices ne : Set.Nonempty (toLex '' φ.support) by
     use ne
     unfold lexOrder
-    simp only [dif_neg hφ]
+    simp only [dite_eq_right hφ]
   exact (Function.support_nonempty_iff.mpr hφ).image _
 
 @[simp]
@@ -60,7 +61,7 @@ theorem lexOrder_eq_top_iff_eq_zero (φ : MvPowerSeries σ R) :
 
 @[simp] theorem lexOrder_zero : lexOrder (0 : MvPowerSeries σ R) = ⊤ := by
   unfold lexOrder
-  rw [dif_pos rfl]
+  rw [dite_eq_left rfl]
 
 theorem exists_finsupp_eq_lexOrder_of_ne_zero {φ : MvPowerSeries σ R} (hφ : φ ≠ 0) :
     ∃ (d : σ →₀ ℕ), lexOrder φ = toLex d := by

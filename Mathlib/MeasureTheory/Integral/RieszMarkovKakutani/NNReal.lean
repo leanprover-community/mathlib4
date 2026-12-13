@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
 
@@ -22,15 +25,16 @@ reducing the statement to the `ℝ`-version of the theorem.
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][Rud87]
-
+* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
 -/
 
 public section
 
 open scoped NNReal
 
-open CompactlySupported CompactlySupportedContinuousMap MeasureTheory
+open CompactlySupportedContinuousMap MeasureTheory
+
+open scoped CompactlySupported
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [MeasurableSpace X]
   [BorelSpace X]

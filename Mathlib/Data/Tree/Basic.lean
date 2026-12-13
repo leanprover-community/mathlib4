@@ -6,9 +6,7 @@ Authors: Mario Carneiro, Wojciech Nawrocki
 module
 
 public import Mathlib.Data.Nat.Notation
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Util.CompileInductive
-import Batteries.Tactic.Alias
 
 /-!
 # Binary tree
@@ -27,7 +25,6 @@ additional data. We provide the notation `a △ b` for making a `BinaryTree Unit
 -/
 
 @[expose] public section
-
 
 /-- A binary tree with values stored in non-leaf nodes. -/
 inductive BinaryTree.{u} (α : Type u) : Type u

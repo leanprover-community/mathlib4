@@ -5,9 +5,13 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Linear
-public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+import Mathlib.Analysis.Calculus.Deriv.Add
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of affine maps
 
@@ -20,7 +24,7 @@ from dimension 1 to a domain in higher dimension.
 Add theorems about `deriv`s and `fderiv`s of `ContinuousAffineMap`s once they will be ported to
 Mathlib 4.
 
-## Keywords
+## Tags
 
 affine map, derivative, differentiability
 -/
@@ -62,15 +66,12 @@ In this section we specialize some lemmas to `AffineMap.lineMap` because this ma
 deduce higher-dimensional lemmas from one-dimensional versions.
 -/
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hasStrictDerivAt_lineMap : HasStrictDerivAt (lineMap a b) (b - a) x := by
   simpa using (lineMap a b : 𝕜 →ᵃ[𝕜] E).hasStrictDerivAt
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hasDerivAt_lineMap : HasDerivAt (lineMap a b) (b - a) x :=
   hasStrictDerivAt_lineMap.hasDerivAt
 
-set_option backward.isDefEq.respectTransparency false in
 theorem hasDerivWithinAt_lineMap : HasDerivWithinAt (lineMap a b) (b - a) s x :=
   hasDerivAt_lineMap.hasDerivWithinAt
 

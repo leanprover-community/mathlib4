@@ -42,7 +42,6 @@ such examples.
 
 * https://en.wikipedia.org/wiki/Principal_homogeneous_space
 * https://en.wikipedia.org/wiki/Affine_space
-
 -/
 
 @[expose] public section
@@ -86,8 +85,6 @@ instance Group.instTorsor (G : Type*) [Group G] : Torsor G G where
   sdiv := Div.div
   sdiv_smul' := div_mul_cancel
   smul_sdiv' := mul_div_cancel_right
-
-@[deprecated (since := "2026-05-04")] alias addGroupIsAddTorsor := AddGroup.instAddTorsor
 
 /-- Simplify division for a torsor for a `Group G` over itself. -/
 @[to_additive (attr := simp) /-- Simplify subtraction for a torsor for an `AddGroup G` over
@@ -281,7 +278,7 @@ theorem pointReflection_self (x : P) : pointReflection x x = x :=
   vsub_vadd _ _
 
 theorem pointReflection_involutive (x : P) : Involutive (pointReflection x : P → P) := fun y =>
-  (Equiv.apply_eq_iff_eq_symm_apply _).2 <| by rw [pointReflection_symm]
+  (Equiv.eq_symm_apply _).1 <| by rw [pointReflection_symm]
 
 end Equiv
 

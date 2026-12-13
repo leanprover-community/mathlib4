@@ -5,10 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.MetricSpace.Gluing
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 
 /-!
 # The Gromov-Hausdorff distance is realized
@@ -34,18 +34,18 @@ space structure on `X ⊕ Y`. The corresponding metric quotient is `OptimalGHCou
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u v w
 
-open Topology NNReal Set Function TopologicalSpace Filter Metric Quotient BoundedContinuousFunction
+open NNReal Set Function TopologicalSpace Filter Metric Quotient BoundedContinuousFunction
 open Sum (inl inr)
+
+open scoped Topology
 
 attribute [local instance] metricSpaceSum
 
 namespace GromovHausdorff
-
 
 section GromovHausdorffRealized
 
@@ -57,7 +57,6 @@ theorem. The existence of a minimizer follows. -/
 section Definitions
 
 variable (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y]
-
 
 set_option backward.privateInPublic true in
 private abbrev ProdSpaceFun : Type _ :=
@@ -116,7 +115,7 @@ private theorem maxVar_bound [CompactSpace X] [Nonempty X] [CompactSpace Y] [Non
       rw [isometry_inl.diam_range, isometry_inr.diam_range]
       rfl
     _ = 1 * diam (univ : Set X) + 1 + 1 * diam (univ : Set Y) := by simp
-    _ ≤ 2 * diam (univ : Set X) + 1 + 2 * diam (univ : Set Y) := by gcongr <;> norm_num
+    _ ≤ 2 * diam (univ : Set X) + 1 + 2 * diam (univ : Set Y) := by gcongr <;> simp
 
 set_option backward.privateInPublic true in
 private theorem candidates_symm (fA : f ∈ candidates X Y) : f (x, y) = f (y, x) :=
