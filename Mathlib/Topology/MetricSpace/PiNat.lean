@@ -12,6 +12,9 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.ProjIcc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological study of spaces `Π (n : ℕ), E n`
 
@@ -586,12 +589,12 @@ theorem exists_lipschitz_retraction_of_isClosed {s : Set (∀ n, E n)} (hs : IsC
     that their images also belong to a common cylinder of length `n`. This is a case analysis:
     * if both `x, y ∈ s`, then this is clear.
     * if `x ∈ s` but `y ∉ s`, then the longest prefix `w` of `y` shared by an element of `s` is of
-    length at least `n` (because of `x`), and then `f y` starts with `w` and therefore stays in the
-    same length `n` cylinder.
+      length at least `n` (because of `x`), and then `f y` starts with `w` and therefore stays in
+      the same length `n` cylinder.
     * if `x ∉ s`, `y ∉ s`, let `w` be the longest prefix of `x` shared by an element of `s`. If its
-    length is `< n`, then it is also the longest prefix of `y`, and we get `f x = f y = z_w`.
-    Otherwise, `f x` remains in the same `n`-cylinder as `x`. Similarly for `y`. Finally, `f x` and
-    `f y` are again in the same `n`-cylinder, as desired. -/
+      length is `< n`, then it is also the longest prefix of `y`, and we get `f x = f y = z_w`.
+      Otherwise, `f x` remains in the same `n`-cylinder as `x`. Similarly for `y`. Finally, `f x`
+      and `f y` are again in the same `n`-cylinder, as desired. -/
   classical
   set f := fun x => if x ∈ s then x else (inter_cylinder_longestPrefix_nonempty hs hne x).some
   have fs : ∀ x ∈ s, f x = x := fun x xs => by simp [f, xs]
@@ -834,11 +837,13 @@ attribute [scoped instance] PiCountable.edist
 section PseudoEMetricSpace
 variable [∀ i, PseudoEMetricSpace (F i)]
 
-/-- Given a countable family of extended pseudometric spaces,
+/--
+Given a countable family of extended pseudometric spaces,
 one may put an extended distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def pseudoEMetricSpace : PseudoEMetricSpace (∀ i, F i) where
   edist_self x := by simp [edist_eq_tsum]
@@ -898,11 +903,13 @@ attribute [scoped instance] PiCountable.pseudoEMetricSpace
 section EMetricSpace
 variable [∀ i, EMetricSpace (F i)]
 
-/-- Given a countable family of extended metric spaces,
+/--
+Given a countable family of extended metric spaces,
 one may put an extended distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def emetricSpace : EMetricSpace (∀ i, F i) where
   eq_of_edist_eq_zero := by simp [edist_eq_tsum, funext_iff]
@@ -917,7 +924,8 @@ variable [∀ i, PseudoMetricSpace (F i)] {x y : ∀ i, F i} {i : ι}
 /-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`. -/
+The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def dist : Dist (∀ i, F i) where
   dist x y := ∑' i, min (2⁻¹ ^ encode i) (dist (x i) (y i))
@@ -940,10 +948,12 @@ lemma min_dist_le_dist_pi (x y : ∀ i, F i) (i : ι) :
 lemma dist_le_dist_pi_of_dist_lt (h : dist x y < 2⁻¹ ^ encode i) : dist (x i) (y i) ≤ dist x y := by
   simpa only [not_le.2 h, false_or] using min_le_iff.1 (min_dist_le_dist_pi x y i)
 
-/-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
+/--
+Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`. -/
+The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def pseudoMetricSpace : PseudoMetricSpace (∀ i, F i) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist (fun x y ↦ by rw [dist_eq_tsum]; positivity)
@@ -959,10 +969,12 @@ attribute [scoped instance] PiCountable.pseudoMetricSpace
 
 section MetricSpace
 variable [∀ i, MetricSpace (F i)]
-/-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
+/--
+Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def metricSpace : MetricSpace (∀ i, F i) :=
   EMetricSpace.toMetricSpaceOfDist dist (by simp) (by simp [edist_dist])
@@ -1110,7 +1122,8 @@ open TopologicalSpace Filter unitInterval
 variable [MetricSpace X] [SeparableSpace X]
 
 variable (X) in
-/-- Given a separable metric space `X`, `denseSeq X : ℕ → X` gives a countable
+/--
+Given a separable metric space `X`, `denseSeq X : ℕ → X` gives a countable
 dense sequence. This measures the distance between `denseSeq X n` and `x`, truncated to the unit
 interval `I` so that the distances remain bounded.
 

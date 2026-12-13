@@ -232,7 +232,7 @@ theorem dist_conj_comm (z w : ℂ) : dist (conj z) w = dist z (conj w) := by
   rw [← dist_conj_conj, conj_conj]
 
 theorem nnDist_conj_comm (z w : ℂ) : nnDist (conj z) w = nnDist z (conj w) :=
-  Subtype.ext <| dist_conj_comm _ _
+  Nonneg.ext <| dist_conj_comm _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_conj_comm := nnDist_conj_comm
 
@@ -252,9 +252,11 @@ theorem ringHom_eq_id_or_conj_of_continuous {f : ℂ →+* ℂ} (hf : Continuous
 /-- The complex-conjugation function from `ℂ` to itself is a continuous `ℝ`-algebra isomorphism. -/
 def conjCAE : ℂ ≃A[ℝ] ℂ := { conjAe, conjLIE.toContinuousLinearEquiv with }
 
-/-- Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
+/--
+Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
 
-This is an abbreviation for `conjCAE` coerced to a continuous linear map. -/
+This is an abbreviation for `conjCAE` coerced to a continuous linear map.
+-/
 abbrev conjCLE : ℂ ≃L[ℝ] ℂ := conjCAE.toContinuousLinearEquiv
 
 @[simp] lemma conjLIE_toCLE : conjLIE.toContinuousLinearEquiv = conjCLE := rfl
@@ -624,7 +626,7 @@ section slitPlane
 
 open scoped ComplexOrder
 
-/-- The *slit plane* is the complex plane with the closed negative real axis removed. -/
+/-- The _slit plane_ is the complex plane with the closed negative real axis removed. -/
 def slitPlane : Set ℂ := {z | 0 < z.re ∨ z.im ≠ 0}
 
 lemma mem_slitPlane_iff {z : ℂ} : z ∈ slitPlane ↔ 0 < z.re ∨ z.im ≠ 0 := Set.mem_ofPred
@@ -702,6 +704,34 @@ lemma _root_.IsCompact.reProdIm {s t : Set ℝ} (hs : IsCompact s) (ht : IsCompa
   equivRealProdCLM.toHomeomorph.isCompact_preimage.2 (hs.prod ht)
 
 end Complex
+
+section ContinuousRealPart
+
+instance (priority := 900) ContinuousConstSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousConstSMul ℂ E] :
+    ContinuousConstSMul ℝ E :=
+  IsScalarTower.continuousConstSMul ℝ ℂ E
+
+instance (priority := 900) ContinuousSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousSMul ℂ E] :
+    ContinuousSMul ℝ E :=
+  IsScalarTower.continuousSMul ℂ
+
+open scoped ComplexStarModule
+
+variable {M : Type*} [AddCommGroup M] [StarAddMonoid M] [Module ℂ M] [StarModule ℂ M]
+  [TopologicalSpace M] [ContinuousConstSMul ℂ M] [ContinuousStar M]
+
+@[fun_prop]
+theorem continuous_realPart [ContinuousAdd M] : Continuous (ℜ : M → selfAdjoint M) :=
+  continuous_selfAdjointPart ℝ M
+
+@[fun_prop]
+theorem continuous_imaginaryPart [ContinuousSub M] : Continuous (ℑ : M → selfAdjoint M) := by
+  simp_rw [continuous_induced_rng, Function.comp_def, imaginaryPart_apply_coe]
+  fun_prop
+
+end ContinuousRealPart
 
 section realPart_imaginaryPart
 

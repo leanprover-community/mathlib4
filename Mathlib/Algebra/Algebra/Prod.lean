@@ -81,9 +81,7 @@ variable {R}
 @[simps!]
 def prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : A →ₐ[R] B × C :=
   { f.toRingHom.prod g.toRingHom with
-    commutes' := fun r => by
-      simp only [toRingHom_eq_coe, RingHom.toFun_eq_coe, RingHom.prod_apply, coe_toRingHom,
-        commutes, Prod.algebraMap_apply] }
+    commutes' := fun r => by simp }
 
 theorem coe_prod (f : A →ₐ[R] B) (g : A →ₐ[R] C) : ⇑(f.prod g) = Function.prod f g :=
   rfl
@@ -112,7 +110,7 @@ def prodEquiv : (A →ₐ[R] B) × (A →ₐ[R] C) ≃ (A →ₐ[R] B × C) wher
 def prodMap {D : Type*} [Semiring D] [Algebra R D] (f : A →ₐ[R] B) (g : C →ₐ[R] D) :
     A × C →ₐ[R] B × D :=
   { toRingHom := f.toRingHom.prodMap g.toRingHom
-    commutes' := fun r => by simp [commutes] }
+    commutes' := fun r => by simp }
 
 end AlgHom
 
@@ -120,8 +118,9 @@ namespace AlgEquiv
 
 section
 
-variable {S T A B : Type*} [Semiring A] [Semiring B]
-  [Semiring S] [Semiring T] [Algebra R S] [Algebra R T] [Algebra R A] [Algebra R B]
+variable {R S T A B : Type*} [NonUnitalNonAssocSemiring A] [NonUnitalNonAssocSemiring B]
+  [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
+  [SMul R S] [SMul R T] [SMul R A] [SMul R B]
 
 /-- Product of algebra isomorphisms. -/
 def prodCongr (l : S ≃ₐ[R] A) (r : T ≃ₐ[R] B) : (S × T) ≃ₐ[R] A × B where

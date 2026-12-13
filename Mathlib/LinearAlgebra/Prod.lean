@@ -19,22 +19,22 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 
 ## Main definitions
 
-- products in the domain:
-  - `LinearMap.fst`
-  - `LinearMap.snd`
-  - `LinearMap.coprod`
-  - `LinearMap.prod_ext`
-- products in the codomain:
-  - `LinearMap.inl`
-  - `LinearMap.inr`
-  - `LinearMap.prod`
-- products in both domain and codomain:
-  - `LinearMap.prodMap`
-  - `LinearEquiv.prodMap`
-  - `LinearEquiv.skewProd`
-- product with the trivial module:
-  - `LinearEquiv.prodUnique`
-  - `LinearEquiv.uniqueProd`
+* products in the domain:
+  * `LinearMap.fst`
+  * `LinearMap.snd`
+  * `LinearMap.coprod`
+  * `LinearMap.prod_ext`
+* products in the codomain:
+  * `LinearMap.inl`
+  * `LinearMap.inr`
+  * `LinearMap.prod`
+* products in both domain and codomain:
+  * `LinearMap.prodMap`
+  * `LinearEquiv.prodMap`
+  * `LinearEquiv.skewProd`
+* product with the trivial module:
+  * `LinearEquiv.prodUnique`
+  * `LinearEquiv.uniqueProd`
 -/
 
 @[expose] public section
@@ -242,6 +242,10 @@ theorem fst_eq_coprod : fst R M M₂ = coprod LinearMap.id 0 := by ext; simp
 
 theorem snd_eq_coprod : snd R M M₂ = coprod 0 LinearMap.id := by ext; simp
 
+theorem coprod_prod_prod (f : M →ₗ[R] M₃) (f' : M →ₗ[R] M₄) (g : M₂ →ₗ[R] M₃) (g' : M₂ →ₗ[R] M₄) :
+    coprod (prod f f') (prod g g') = prod (coprod f g) (coprod f' g') :=
+  rfl
+
 @[simp]
 theorem coprod_comp_prod (f : M₂ →ₗ[R] M₄) (g : M₃ →ₗ[R] M₄) (f' : M →ₗ[R] M₂) (g' : M →ₗ[R] M₃) :
     (f.coprod g).comp (f'.prod g') = f.comp f' + g.comp g' :=
@@ -336,6 +340,36 @@ theorem prodMap_one : (1 : M →ₗ[R] M).prodMap (1 : M₂ →ₗ[R] M₂) = 1 
 theorem prodMap_comp (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃) (g₁₂ : M₄ →ₗ[R] M₅)
     (g₂₃ : M₅ →ₗ[R] M₆) :
     f₂₃.prodMap g₂₃ ∘ₗ f₁₂.prodMap g₁₂ = (f₂₃ ∘ₗ f₁₂).prodMap (g₂₃ ∘ₗ g₁₂) :=
+  rfl
+
+@[simp]
+theorem coprod_comp_prodMap (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃) (g₁₂ : M₄ →ₗ[R] M₅)
+    (g₂₃ : M₅ →ₗ[R] M₃) : f₂₃.coprod g₂₃ ∘ₗ f₁₂.prodMap g₁₂ = (f₂₃ ∘ₗ f₁₂).coprod (g₂₃ ∘ₗ g₁₂) :=
+  rfl
+
+@[simp]
+theorem prodMap_comp_prod (f₁₂ : M →ₗ[R] M₂) (f₂₃ : M₂ →ₗ[R] M₃) (g₁₂ : M →ₗ[R] M₄)
+    (g₂₃ : M₄ →ₗ[R] M₅) : f₂₃.prodMap g₂₃ ∘ₗ f₁₂.prod g₁₂ = (f₂₃ ∘ₗ f₁₂).prod (g₂₃ ∘ₗ g₁₂) :=
+  rfl
+
+@[simp]
+theorem prodMap_comp_inl (f : M →ₗ[R] M₂) (g : M₃ →ₗ[R] M₄) :
+    (f.prodMap g) ∘ₗ inl R M M₃ = inl R M₂ M₄ ∘ₗ f := by
+  ext <;> simp
+
+@[simp]
+theorem prodMap_comp_inr (f : M →ₗ[R] M₂) (g : M₃ →ₗ[R] M₄) :
+    (f.prodMap g) ∘ₗ inr R M M₃ = inr R M₂ M₄ ∘ₗ g := by
+  ext <;> simp
+
+@[simp]
+theorem fst_comp_prodMap (f : M →ₗ[R] M₂) (g : M₃ →ₗ[R] M₄) :
+    fst R M₂ M₄ ∘ₗ (f.prodMap g) = f ∘ₗ fst R M M₃ :=
+  rfl
+
+@[simp]
+theorem snd_comp_prodMap (f : M →ₗ[R] M₂) (g : M₃ →ₗ[R] M₄) :
+    snd R M₂ M₄ ∘ₗ (f.prodMap g) = g ∘ₗ snd R M M₃ :=
   rfl
 
 theorem prodMap_mul (f₁₂ : M →ₗ[R] M) (f₂₃ : M →ₗ[R] M) (g₁₂ : M₂ →ₗ[R] M₂) (g₂₃ : M₂ →ₗ[R] M₂) :

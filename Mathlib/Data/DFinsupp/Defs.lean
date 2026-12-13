@@ -53,11 +53,13 @@ universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 variable {ι : Type u} {β : ι → Type v} {β₁ : ι → Type v₁} {β₂ : ι → Type v₂}
 
 variable (β) in
-/-- A dependent function `Π i, β i` with finite support, with notation `Π₀ i, β i`.
+/--
+A dependent function `Π i, β i` with finite support, with notation `Π₀ i, β i`.
 
 Note that `DFinsupp.support` is the preferred API for accessing the support of the function,
 `DFinsupp.support'` is an implementation detail that aids computability; see the implementation
-notes in this file for more information. -/
+notes in this file for more information.
+-/
 structure DFinsupp [∀ i, Zero (β i)] : Type max u v where mk' ::
   /-- The underlying function of a dependent function with finite support (aka `DFinsupp`). -/
   toFun : ∀ i, β i
@@ -297,8 +299,6 @@ theorem filter_apply_neg [∀ i, Zero (β i)] {p : ι → Prop} [DecidablePred p
     [DecidablePred p] : (f.filter p + f.filter fun i => ¬p i) = f :=
   ext fun i => by
     simp only [add_apply, filter_apply]; split_ifs <;> simp only [add_zero, zero_add]
-
-@[deprecated (since := "2026-05-04")] alias filter_pos_add_filter_neg := filter_add_filter_not
 
 @[simp]
 theorem filter_zero [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] :
@@ -609,11 +609,13 @@ section Update
 
 variable (f : Π₀ i, β i) (i) (b : β i)
 
-/-- Replace the value of a `Π₀ i, β i` at a given point `i : ι` by a given value `b : β i`.
+/--
+Replace the value of a `Π₀ i, β i` at a given point `i : ι` by a given value `b : β i`.
 If `b = 0`, this amounts to removing `i` from the support.
 Otherwise, `i` is added to it.
 
-This is the (dependent) finitely-supported version of `Function.update`. -/
+This is the (dependent) finitely-supported version of `Function.update`.
+-/
 def update : Π₀ i, β i :=
   ⟨Function.update f i b,
     f.support'.map fun s =>
@@ -897,8 +899,6 @@ theorem support_subset_iff {s : Set ι} {f : Π₀ i, β i} : ↑f.support ⊆ s
 theorem support_single {i : ι} {b : β i} (hb : b ≠ 0) : (single i b).support = {i} := by
   grind
 
-@[deprecated (since := "2026-05-05")] alias support_single_ne_zero := support_single
-
 theorem support_single_subset {i : ι} {b : β i} : (single i b).support ⊆ {i} :=
   support_mk'_subset
 
@@ -1107,9 +1107,11 @@ theorem comapDomain'_single [DecidableEq ι] [DecidableEq κ] [∀ i, Zero (β i
     comapDomain' h hh' (single (h k) x) = single k x := by
   grind
 
-/-- Reindexing terms of a dfinsupp.
+/--
+Reindexing terms of a dfinsupp.
 
-This is the dfinsupp version of `Equiv.piCongrLeft'`. -/
+This is the dfinsupp version of `Equiv.piCongrLeft'`.
+-/
 @[simps apply]
 def equivCongrLeft [∀ i, Zero (β i)] (h : ι ≃ κ) : (Π₀ i, β i) ≃ Π₀ k, β (h.symm k) where
   toFun := comapDomain' h.symm h.right_inv
@@ -1128,9 +1130,11 @@ def equivCongrLeft [∀ i, Zero (β i)] (h : ι ≃ κ) : (Π₀ i, β i) ≃ Π
 
 variable {α : Option ι → Type v}
 
-/-- Adds a term to a dfinsupp, making a dfinsupp indexed by an `Option`.
+/--
+Adds a term to a dfinsupp, making a dfinsupp indexed by an `Option`.
 
-This is the dfinsupp version of `Option.rec`. -/
+This is the dfinsupp version of `Option.rec`.
+-/
 def extendWith [∀ i, Zero (α i)] (a : α none) (f : Π₀ i, α (some i)) : Π₀ i, α i where
   toFun := fun i ↦ match i with | none => a | some _ => f _
   support' :=
@@ -1168,9 +1172,11 @@ theorem extendWith_zero [DecidableEq ι] [∀ i, Zero (α i)] (x : α none) :
   · rw [extendWith_none, single_eq_same]
   · rw [extendWith_some, single_eq_of_ne (Option.some_ne_none _), zero_apply]
 
-/-- Bijection obtained by separating the term of index `none` of a dfinsupp over `Option ι`.
+/--
+Bijection obtained by separating the term of index `none` of a dfinsupp over `Option ι`.
 
-This is the dfinsupp version of `Equiv.piOptionEquivProd`. -/
+This is the dfinsupp version of `Equiv.piOptionEquivProd`.
+-/
 @[simps]
 noncomputable def equivProdDFinsupp [∀ i, Zero (α i)] :
     (Π₀ i, α i) ≃ α none × Π₀ i, α (some i) where

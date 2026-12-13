@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.GroupWithZero.Torsion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Factorization of ideals and fractional ideals of Dedekind domains
 
@@ -26,30 +29,30 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
 
 ## Main definitions
 
-- `FractionalIdeal.count` : If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of
+* `FractionalIdeal.count` : If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of
   `R` such that `I = a⁻¹J`, then we define `val_v(I)` as `(val_v(J) - val_v(a))`. If `I = 0`, we
   set `val_v(I) = 0`.
 
 ## Main results
 
-- `Ideal.finite_factors` : Only finitely many maximal ideals of `R` divide a given nonzero ideal.
-- `Ideal.finprod_heightOneSpectrum_factorization` : The ideal `I` equals the finprod
+* `Ideal.finite_factors` : Only finitely many maximal ideals of `R` divide a given nonzero ideal.
+* `Ideal.finprod_heightOneSpectrum_factorization` : The ideal `I` equals the finprod
   `∏_v v^(val_v(I))`, where `val_v(I)` denotes the multiplicity of `v` in the factorization of `I`
   and `v` runs over the maximal ideals of `R`.
-- `FractionalIdeal.finprod_heightOneSpectrum_factorization` : If `I` is a nonzero fractional ideal,
+* `FractionalIdeal.finprod_heightOneSpectrum_factorization` : If `I` is a nonzero fractional ideal,
   `a ∈ R`, and `J` is an ideal of `R` such that `I = a⁻¹J`, then `I` is equal to the product
   `∏_v v^(val_v(J) - val_v(a))`.
-- `FractionalIdeal.finprod_heightOneSpectrum_factorization'` : If `I` is a nonzero fractional
+* `FractionalIdeal.finprod_heightOneSpectrum_factorization'` : If `I` is a nonzero fractional
   ideal, then `I` is equal to the product `∏_v v^(val_v(I))`.
-- `FractionalIdeal.finprod_heightOneSpectrum_factorization_principal` : For a nonzero `k = r/s ∈ K`,
+* `FractionalIdeal.finprod_heightOneSpectrum_factorization_principal` : For a nonzero `k = r/s ∈ K`,
   the fractional ideal `(k)` is equal to the product `∏_v v^(val_v(r) - val_v(s))`.
-- `FractionalIdeal.finite_factors` : If `I ≠ 0`, then `val_v(I) = 0` for all but finitely many
+* `FractionalIdeal.finite_factors` : If `I ≠ 0`, then `val_v(I) = 0` for all but finitely many
   maximal ideals of `R`.
-- `IsDedekindDomain.exists_sup_span_eq`: For all ideals `0 < I ≤ J`,
+* `IsDedekindDomain.exists_sup_span_eq`: For all ideals `0 < I ≤ J`,
   there exists `a` such that `J = I + ⟨a⟩`.
-- `ClassGroup.exists_mk0_eq_and_isCoprime`: every ideal class contains an integral ideal coprime
+* `ClassGroup.exists_mk0_eq_and_isCoprime`: every ideal class contains an integral ideal coprime
   to a given nonzero ideal.
-- `Ideal.map_algebraMap_eq_finsetProd_pow`: if `p` is a maximal ideal, then the lift of `p`
+* `Ideal.map_algebraMap_eq_finsetProd_pow`: if `p` is a maximal ideal, then the lift of `p`
   in an extension is the product of the primes over `p` to the power the ramification index.
 
 ## Implementation notes

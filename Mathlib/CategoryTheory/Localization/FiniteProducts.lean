@@ -13,6 +13,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 import Mathlib.CategoryTheory.Limits.ConeCategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The localized category has finite products
 
 In this file, it is shown that if `L : C ⥤ D` is
@@ -85,7 +88,7 @@ noncomputable def isLimitMapCone (F : Discrete J ⥤ C) :
     IsLimit (L.mapCone (limit.cone F)) :=
   IsLimit.ofIsoLimit (isLimitConeOfAdj (adj L W J) (F ⋙ L))
     (Cone.ext ((compLimitFunctorIso L W J).app F) (fun _ ↦ by
-      simp [adj_counit_app, constLimAdj]; rfl))
+      simp [adj_counit_app, constLimAdj]))
 
 end HasProductsOfShapeAux
 

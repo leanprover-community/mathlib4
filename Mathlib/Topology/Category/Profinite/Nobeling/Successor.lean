@@ -49,7 +49,6 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * `MaxProducts`: the set of good products that contain the ordinal `o` (since we have
   `contained C (o+1)`, these all start with `o`).
-
 * `GoodProducts.sum_equiv`: the equivalence between `GoodProducts C` and the disjoint union of
   `MaxProducts C` and `GoodProducts (π C (ord I · < o))`.
 
@@ -57,10 +56,12 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * The main results in the section `ExactSequence` are `succ_mono` and `succ_exact` which together
   say that the sequence given by `πs` and `Linear_CC'` is left exact:
+
   ```
                                               f                        g
   0 --→ LocallyConstant (π C (ord I · < o)) ℤ --→ LocallyConstant C ℤ --→ LocallyConstant C' ℤ
   ```
+
   where `f` is `πs` and `g` is `Linear_CC'`.
 
 The main results in the section `GoodProducts` are as follows:
@@ -196,11 +197,12 @@ set_option backward.defeqAttrib.useBackward true in
 theorem CC_comp_zero : ∀ y, (Linear_CC' C hsC ho) ((πs C o) y) = 0 := by
   intro y
   ext x
-  dsimp [Linear_CC', Linear_CC'₀, Linear_CC'₁, LocallyConstant.sub_apply]
-  simp only [sub_eq_zero]
+  dsimp [Linear_CC', Linear_CC'₀, Linear_CC'₁]
+  simp only [sub_apply, LocallyConstant.comapₗ_apply_apply, ContinuousMap.coe_mk, πs_apply_apply,
+    zero_apply, sub_eq_zero]
   congr 1
   ext i
-  dsimp [CC'₀, CC'₁, ProjRestrict, Proj]
+  dsimp [CC'₁, ProjRestrict, CC'₀]
   apply if_ctx_congr Iff.rfl _ (fun _ ↦ rfl)
   simp only [SwapTrue, ite_eq_right_iff]
   intro h₁ h₂
@@ -349,7 +351,8 @@ theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
   ext ⟨_, _⟩ <;> [rfl; rfl]
 
-/-- Let
+/--
+Let
 
 `N := LocallyConstant (π C (ord I · < o)) ℤ`
 
@@ -366,6 +369,7 @@ theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
 Then `SumEval C ho` is the map `u` in the diagram below. It is linearly independent if and only if
 `GoodProducts.eval C` is, see `linearIndependent_iff_sum`. The top row is the exact sequence given
 by `succ_exact` and `succ_mono`. The left square commutes by `GoodProducts.square_commutes`.
+
 ```
 0 --→ N --→ M --→  P
       ↑     ↑      ↑
@@ -461,8 +465,8 @@ theorem Products.max_eq_eval [Inhabited I] (l : Products I) (hl : l.val ≠ [])
   rw [max_eq_o_cons_tail' ho l hl hlh hlc, Products.evalCons]
   ext x
   simp only [Linear_CC', Linear_CC'₁, LocallyConstant.comapₗ, Linear_CC'₀, Subtype.coe_eta,
-    LinearMap.sub_apply, LinearMap.coe_mk, AddHom.coe_mk, LocallyConstant.sub_apply,
-    LocallyConstant.coe_comap, LocallyConstant.coe_mul, ContinuousMap.coe_mk, Function.comp_apply,
+    LinearMap.sub_apply, LinearMap.coe_mk, AddHom.coe_mk, sub_apply,
+    LocallyConstant.coe_comap, FunLike.coe_mul, ContinuousMap.coe_mk, Function.comp_apply,
     Pi.mul_apply]
   rw [CC'₁, CC'₀, Products.eval_eq, Products.eval_eq, Products.eval_eq]
   simp only [mul_ite, mul_one, mul_zero]

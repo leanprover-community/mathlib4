@@ -6,8 +6,12 @@ Authors: Patrick Massot, Kim Morrison
 module
 
 public import Mathlib.Algebra.Order.Interval.Set.Instances
+public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Algebra.Ring.Real
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The unit interval, as a topological space
@@ -24,7 +28,7 @@ noncomputable section
 
 open Set Int Set.Icc
 
-/-! ### The unit interval -/
+/-! ## The unit interval -/
 
 /-- The unit interval `[0,1]` in ℝ. -/
 abbrev unitInterval : Set ℝ :=
@@ -83,6 +87,16 @@ theorem symm_zero : σ 0 = 1 :=
 theorem symm_one : σ 1 = 0 :=
   Subtype.ext <| by simp [symm]
 
+/-- The midpoint `1 / 2` of the unit interval. -/
+def half : I := (⟨(1 / 2 : ℝ), by norm_num⟩ : I)
+
+@[simp]
+lemma coe_half : (half : ℝ) = 1 / 2 := rfl
+
+@[grind =]
+theorem symm_half : σ half = half :=
+  Subtype.ext <| by norm_num [symm]
+
 @[simp, grind =]
 theorem symm_symm (x : I) : σ (σ x) = x :=
   Subtype.ext <| by simp [symm]
@@ -122,6 +136,8 @@ def symmHomeomorph : I ≃ₜ I where
   left_inv := symm_symm
   right_inv := symm_symm
 
+theorem antitone_symm : Antitone σ := fun _ _ h ↦ sub_le_sub_left (α := ℝ) h _
+
 theorem strictAnti_symm : StrictAnti σ := fun _ _ h ↦ sub_lt_sub_left (α := ℝ) h _
 
 @[simp]
@@ -157,6 +173,10 @@ theorem lt_symm_comm {i j : I} : i < σ j ↔ j < σ i := by
 
 theorem symm_lt_comm {i j : I} : σ i < j ↔ σ j < i := by
   rw [← symm_lt_symm, symm_symm]
+
+theorem symm_image_Icc (a b : I) : σ '' Icc a b = Icc (σ b) (σ a) := by
+  ext
+  simp [symm_involutive.image_eq_preimage_symm, le_symm_comm, symm_le_comm, and_comm]
 
 instance : ConnectedSpace I :=
   Subtype.connectedSpace ⟨nonempty_Icc.mpr zero_le_one, isPreconnected_Icc⟩
@@ -211,6 +231,12 @@ theorem mul_pos_mem_iff {a t : ℝ} (ha : 0 < a) : a * t ∈ I ↔ t ∈ Set.Icc
 
 theorem two_mul_sub_one_mem_iff {t : ℝ} : 2 * t - 1 ∈ I ↔ t ∈ Set.Icc (1 / 2 : ℝ) 1 := by
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
+
+/-- The affine map `t ↦ 2t` sends the left half of the unit interval onto `[0,1]`. -/
+lemma image_two_mul_Icc_zero_half :
+    (fun t : I ↦ (2 : ℝ) * t) '' Icc 0 half = Icc 0 1 := by
+  simp [ContinuousOn.image_Icc_of_monotoneOn nonneg' (by fun_prop)
+    (Subtype.val_monotone _ |>.const_mul zero_le_two |>.monotoneOn _)]
 
 /-- The unit interval as a submonoid of ℝ. -/
 def submonoid : Submonoid ℝ where
