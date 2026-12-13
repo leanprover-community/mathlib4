@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 import Mathlib.Algebra.Divisibility.Prod
 import Mathlib.Algebra.Group.Pi.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizing a product of commutative rings
 
@@ -24,6 +27,7 @@ import Mathlib.Algebra.Group.Pi.Units
 See `Mathlib/RingTheory/Localization/Defs.lean` for a design overview.
 
 ## Tags
+
 localization, commutative ring
 -/
 

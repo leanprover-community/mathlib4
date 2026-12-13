@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Regularity.Bound
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Equitabilise
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chunk of the increment partition for Szemerédi Regularity Lemma
 
@@ -33,11 +36,10 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finpartition Finset Fintype Rel Nat
 open scoped SzemerediRegularity.Positivity
@@ -57,7 +59,6 @@ We define `chunk`, the partition of a part, and `star`, the sets of parts of `ch
 contained in the corresponding witness of non-uniformity.
 -/
 
-
 /-- The portion of `SzemerediRegularity.increment` which partitions `U`. -/
 noncomputable def chunk : Finpartition U :=
   if hUcard : #U = m * 4 ^ #P.parts + (card α / #P.parts - m * 4 ^ #P.parts) then
@@ -76,7 +77,6 @@ noncomputable def star (V : Finset α) : Finset (Finset α) :=
 
 We estimate the density between parts of `chunk`.
 -/
-
 
 theorem biUnion_star_subset_nonuniformWitness :
     (star hP G ε hU V).biUnion id ⊆ G.nonuniformWitness ε U V :=
@@ -168,7 +168,6 @@ private theorem one_sub_eps_mul_card_nonuniformWitness_le_card_star (hV : V ∈ 
       exact mod_cast card_nonuniformWitness_sdiff_biUnion_star hV hUV hunif
 
 /-! ### `chunk` -/
-
 
 theorem card_chunk (hm : m ≠ 0) : #(chunk hP G ε hU).parts = 4 ^ #P.parts := by
   unfold chunk
@@ -413,7 +412,6 @@ private theorem eps_le_card_star_div [Nonempty α] (hPα : #P.parts * 16 ^ #P.pa
 
 Those inequalities are the end result of all this hard work.
 -/
-
 
 /-- Lower bound on the edge densities between non-uniform parts of `SzemerediRegularity.star`. -/
 private theorem edgeDensity_star_not_uniform [Nonempty α]

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Categorical images
 
@@ -47,13 +50,13 @@ so that `m` factors through the `m'` in any other such factorisation.
 * When `C` has equalizers, the morphism `e` appearing in an image factorisation is an epimorphism.
 * When `C` has strong epi images, then these images admit image maps.
 
-## Future work
+## TODO
+
 * TODO: coimages, and abelian categories.
 * TODO: connect this with existing work in the group theory and ring theory libraries.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

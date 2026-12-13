@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Representable
 
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Representability of schemes is a local property
 
@@ -17,7 +20,8 @@ In this file we prove that a sheaf of types `F` on `Sch` is representable if it 
 locally representable.
 
 ## Main result
-- `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
+
+* `AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`:
   Suppose
   * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
   * X : ι → Sch is a family of schemes
@@ -27,6 +31,7 @@ locally representable.
   Then `F` is representable.
 
 ## References
+
 * https://stacks.math.columbia.edu/tag/01JJ
 -/
 
@@ -42,11 +47,13 @@ namespace Scheme
 
 /-
 Consider the following setup:
+
 * F is `Type u`-valued a sheaf on `Sch` with respect to the Zariski topology
 * X : ι → Sch is a family of schemes
 * f : Π i, yoneda.obj (X i) ⟶ F is a family of relatively representable open immersions
 
 Later, we will also assume:
+
 * The family f is locally surjective with respect to the Zariski topology
 -/
 variable (F : Sheaf Scheme.zariskiTopology.{u} (Type u))
@@ -176,6 +183,7 @@ noncomputable def yonedaIsoSheaf :
 
 /--
 Suppose
+
 * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
 * X : ι → Sch is a family of schemes
 * f : Π i, yoneda.obj (X i) ⟶ F is a family of relatively representable open immersions
@@ -187,10 +195,10 @@ noncomputable
 def representableBy : F.obj.RepresentableBy (glueData hf).glued :=
   Functor.representableByEquiv.symm ((sheafToPresheaf _ _).mapIso (yonedaIsoSheaf hf))
 
-
 include hf in
 /--
 Suppose
+
 * F is a `Type u`-valued sheaf on `Sch` with respect to the Zariski topology
 * X : ι → Sch is a family of schemes
 * f : Π i, yoneda.obj (X i) ⟶ F is a family of relatively representable open immersions

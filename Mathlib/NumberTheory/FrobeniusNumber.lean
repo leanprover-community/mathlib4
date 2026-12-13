@@ -25,7 +25,7 @@ largest positive integer that cannot be expressed as a sum of nonnegative multip
 integers. Here we show the Frobenius number of two relatively prime integers `m` and `n` greater
 than 1 is `m * n - m - n`. This result is also known as the Chicken McNugget Theorem.
 
-## Implementation Notes
+## Implementation notes
 
 First we define Frobenius numbers in general using `IsGreatest` and `AddSubmonoid.closure`. Then
 we proceed to compute the Frobenius number of `m` and `n`.
@@ -41,7 +41,6 @@ frobenius number, chicken mcnugget, chinese remainder theorem, AddSubmonoid.clos
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -196,7 +195,7 @@ instance : IsNoetherian ℕ ℕ where
     · exact Submodule.span_mono (by simp) (hn m le (setGcd_dvd_of_mem hm))
     · exact Submodule.subset_span (by simpa using .inr ⟨gt, hm⟩)
 
-theorem addSubmonoid_fg (s : AddSubmonoid ℕ) : s.FG := by
+theorem addSubmonoid_fg (s : AddSubmonoid ℕ) : IsAddFG s := by
   rw [← s.toNatSubmodule_toAddSubmonoid, ← Submodule.fg_iff_addSubmonoid_fg]
   apply IsNoetherian.noetherian
 

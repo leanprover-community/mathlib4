@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructor for derivability structures
 
@@ -18,6 +21,7 @@ between the localized categories. Assume moreover that `W₂` contains identitie
 Then, `Φ` is a right derivability structure
 (`LocalizerMorphism.IsRightDerivabilityStructure.mk'`) if it satisfies the
 two following conditions:
+
 * for any `X₂ : C₂`, the category `Φ.RightResolution X₂` of resolutions of `X₂` is connected
 * any arrow in `C₂` admits a resolution (i.e. `Φ.arrow.HasRightResolutions` holds, where
   `Φ.arrow` is the induced localizer morphism on categories of arrows in `C₁` and `C₂`)
@@ -25,11 +29,11 @@ two following conditions:
 (The dual statement for left derivability structures is also obtained.)
 
 This statement is essentially Lemme 6.5 in
-[the paper by Kahn and Maltsiniotis][KahnMaltsiniotis2008].
+{cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis].
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section
@@ -59,7 +63,7 @@ variable {D : Type*} [Category* D] (L : C₂ ⥤ D) [L.IsLocalization W₂]
 a morphism `y : L.obj X₂ ⟶ X₃`, this is the functor which sends `R : Φ.RightResolution d` to
 `(isoOfHom L W₂ R.w R.hw).inv ≫ y` in the category `w.CostructuredArrowDownwards y`
 where `w` is `TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _) (Functor.rightUnitor _).inv`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def fromRightResolution :
     Φ.RightResolution X₂ ⥤ (TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _)
       (Functor.rightUnitor _).inv).CostructuredArrowDownwards y where
@@ -72,8 +76,6 @@ noncomputable def fromRightResolution :
       isoOfHom_hom, isoOfHom_hom_inv_id_assoc, assoc, ← L.map_comp_assoc,
       φ.comm, isoOfHom_hom_inv_id_assoc])
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma isConnected :
     IsConnected ((TwoSquare.mk Φ.functor (Φ.functor ⋙ L) L (𝟭 _)
       (Functor.rightUnitor _).inv).CostructuredArrowDownwards y) := by

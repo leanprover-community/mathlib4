@@ -19,14 +19,13 @@ This is a mirror of the corresponding notion for localizations of rings.
 
 * `IsLocalizedModule.IsInteger` is a predicate stating that `m : M'` is in the image of `M`
 
-## Implementation details
+## Implementation notes
 
 After `IsLocalizedModule` and `IsLocalization` are unified, the two `IsInteger` predicates
 can be unified.
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommSemiring R] {S : Submonoid R} {M : Type*} [AddCommMonoid M]
   [Module R M] {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] M')

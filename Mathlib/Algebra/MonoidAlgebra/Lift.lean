@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lifting monoid algebras
 
@@ -14,6 +17,7 @@ This file defines `liftNC`. For the definition of `MonoidAlgebra.lift`, see
 `Mathlib/Algebra/MonoidAlgebra/Basic.lean`.
 
 ## Main results
+
 * `MonoidAlgebra.liftNC`, `AddMonoidAlgebra.liftNC`: lift a homomorphism `f : k →+ R` and a
   function `g : G → R` to a homomorphism `k[G] →+ R`.
 -/

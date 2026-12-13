@@ -16,18 +16,18 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 Let `R` be a (not necessary commutative) ring.
 
-- `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
-  implies `n = m`, a property known as the *invariant basis number property.*
+* `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
+  implies `n = m`, a property known as the _invariant basis number property._
 
   This assumption implies that there is a well-defined notion of the rank
   of a finitely generated free (left) `R`-module.
 
 It is also useful to consider the following stronger conditions:
 
-- The *rank condition*, witnessed by the type class `RankCondition R`, states that
+- The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
 
-- The *strong rank condition*, witnessed by the type class `StrongRankCondition R`, states
+- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
 
@@ -35,45 +35,42 @@ It is also useful to consider the following stronger conditions:
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 
-
 ## Instances
 
-- `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
+* `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
   any left-Noetherian ring satisfies the Orzech property.
   This applies in particular to division rings.
 
-- `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
+* `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
   (for non-trivial rings).
 
-- `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
+* `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
   strong rank condition (and so in particular every division ring or field).
 
-- `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
+* `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
 
-- `invariantBasisNumber_of_rankCondition` : the rank condition implies the
+* `invariantBasisNumber_of_rankCondition` : the rank condition implies the
   invariant basis number property.
 
-- `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
+* `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
   the invariant basis number property.
 
 More generally, every commutative ring satisfies the Orzech property,
 hence the strong rank condition, which is proved in `Mathlib/RingTheory/FiniteType.lean`.
 We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports fewer files.
 
-
 ## Counterexamples to converse results
 
 The following examples can be found in the book of Lam [lam_1999]
 (see also <https://math.stackexchange.com/questions/4711904>):
 
-- Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
+* Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
-- The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
+* The free (non-commutative) algebra `ℚ⟨a, b, c, d⟩` quotient by the
   two-sided ideal `(ac − 1, bd − 1, ab, cd)` satisfies the invariant basis number property
   but not the rank condition.
 
-
-## Future work
+## TODO
 
 So far, there is no API at all for the `InvariantBasisNumber` class. There are several natural
 ways to formulate that a module `M` is finitely generated and free, for example
@@ -89,11 +86,11 @@ variants) should be formalized.
 
 * https://en.wikipedia.org/wiki/Invariant_basis_number
 * https://mathoverflow.net/a/2574/
-* [Lam, T. Y. *Lectures on Modules and Rings*][lam_1999]
-* [Orzech, Morris. *Onto endomorphisms are isomorphisms*][orzech1971]
-* [Djoković, D. Ž. *Epimorphisms of modules which must be isomorphisms*][djokovic1973]
+* [Lam, T. Y. _Lectures on Modules and Rings_][lam_1999]
+* [Orzech, Morris. _Onto endomorphisms are isomorphisms_][orzech1971]
+* [Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_][djokovic1973]
 * [Ribenboim, Paulo.
-  *Épimorphismes de modules qui sont nécessairement des isomorphismes*][ribenboim1971]
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_][ribenboim1971]
 
 ## Tags
 
@@ -260,11 +257,10 @@ end
   We construct the isomorphism in two steps:
   1. We construct the ring `R^n/I^n`, show that it is an `R/I`-module and show that there is an
      isomorphism of `R/I`-modules `R^n/I^n ≃ (R/I)^n`. This isomorphism is called
-    `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
+     `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
   2. We construct an isomorphism of `R/I`-modules `R^n/I^n ≃ R^m/I^m` using the isomorphism
      `R^n ≃ R^m`.
 -/
-
 
 section
 

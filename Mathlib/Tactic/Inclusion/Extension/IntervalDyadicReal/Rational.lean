@@ -46,15 +46,16 @@ namespace IntervalDyadicReal
 /-- Enclose a rational number in a dyadic interval with precision `prec`. -/
 def rat (x : ℚ) (prec : ℕ) : Interval Dyadic :=
   let lower := x.toDyadic prec
-  let upper := if lower.toRat = x then lower else lower + Dyadic.step prec
-  Interval.Icc lower upper
+  if lower.toRat = x then Interval.singleton lower
+  else Interval.Icc lower (lower + Dyadic.step prec : Dyadic)
 
 @[inclusion_op interval_dyadic_real]
 theorem ratCast_mem (q : ℚ) (prec : ℕ) : (q : ℝ) ∈ rat q prec := by
-  apply Interval.mem_map_Icc Dyadic.toReal
-  · exact Rat.cast_le.mpr Rat.toRat_toDyadic_le
-  · split_ifs with h
-    · rw [Dyadic.toReal, h]
+  dsimp only [rat]
+  split_ifs with h
+  · apply Interval.mem_map_Icc Dyadic.toReal <;> rw [Dyadic.toReal, h]
+  · apply Interval.mem_map_Icc Dyadic.toReal
+    · exact Rat.cast_le.mpr Rat.toRat_toDyadic_le
     · rw [← Dyadic.ofIntWithPrec_one]
       exact Rat.cast_lt.mpr Rat.lt_toRat_toDyadic_add |>.le
 
@@ -77,14 +78,14 @@ def natDiv (m d prec : ℕ) : Interval Dyadic :=
   let scaled := m <<< prec
   let quotient := scaled / d
   let lower := Dyadic.ofIntWithPrec quotient prec
-  let upper := if quotient * d = scaled then lower else lower + Dyadic.step prec
-  Interval.Icc lower upper
+  if quotient * d = scaled then Interval.singleton lower
+  else Interval.Icc lower (lower + Dyadic.step prec : Dyadic)
 
 theorem natDiv_eq_rat (m : ℕ) {d : ℕ} (prec : ℕ) (hd : 0 < d) :
     natDiv m d prec = rat (mkRat m d) prec := by
   rw [natDiv, rat]
   dsimp only
-  congr 2 <;>
+  congr 1 <;>
     simp [Rat.toDyadic_mkRat, Dyadic.toRat_ofIntWithPrec_eq_mkRat, Rat.mkRat_eq_iff,
       Int.shiftLeft_eq, Nat.shiftLeft_eq, hd.ne']
   norm_cast

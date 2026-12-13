@@ -8,13 +8,16 @@ module
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 public import Mathlib.CategoryTheory.Localization.Resolution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivability structures
 
 Let `Φ : LocalizerMorphism W₁ W₂` be a localizer morphism, i.e. `W₁ : MorphismProperty C₁`,
 `W₂ : MorphismProperty C₂`, and `Φ.functor : C₁ ⥤ C₂` is a functor which maps `W₁` to `W₂`.
 Following the definition introduced by Bruno Kahn and Georges Maltsiniotis in
-[Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008],
+{cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_],
 we say that `Φ` is a right derivability structure if `Φ` has right resolutions and
 the following 2-square is Guitart exact, where `L₁ : C₁ ⥤ D₁` and `L₂ : C₂ ⥤ D₂` are
 localization functors for `W₁` and `W₂`, and `F : D₁ ⥤ D₂` is the induced functor
@@ -30,7 +33,7 @@ L₁|         | L₂
        F
 ```
 
-## Implementation details
+## Implementation notes
 
 In the field `guitartExact'` of the structure `LocalizerMorphism.IsRightDerivabilityStructure`,
 The condition that the square is Guitart exact is stated for the localization functors
@@ -50,7 +53,8 @@ not depend on the choice of the localization functors.
   functors in several variables
 
 ## References
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 public section
@@ -118,7 +122,7 @@ instance guitartExact_of_isRightDerivabilityStructure' [h : Φ.IsRightDerivabili
 
 instance guitartExact_of_isRightDerivabilityStructure [Φ.IsRightDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).hom :=
-  guitartExact_of_isRightDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isRightDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasRightResolutions :=
   fun X₂ => ⟨RightResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩
@@ -174,7 +178,7 @@ instance guitartExact_of_isLeftDerivabilityStructure' [h : Φ.IsLeftDerivability
 
 instance guitartExact_of_isLeftDerivabilityStructure [Φ.IsLeftDerivabilityStructure] :
     TwoSquare.GuitartExact ((Φ.catCommSq L₁ L₂).iso).inv :=
-  guitartExact_of_isLeftDerivabilityStructure' _ _ _ _ _
+  guitartExact_of_isLeftDerivabilityStructure' ..
 
 instance [W₁.ContainsIdentities] : (LocalizerMorphism.id W₁).HasLeftResolutions :=
   fun X₂ => ⟨LeftResolution.mk (𝟙 X₂) (W₁.id_mem X₂)⟩

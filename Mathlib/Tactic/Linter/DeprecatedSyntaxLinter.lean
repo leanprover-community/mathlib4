@@ -11,6 +11,9 @@ public meta import Lean.Parser.Command
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linter against deprecated syntax
 
@@ -32,6 +35,9 @@ The `native_decide` tactic is not allowed in mathlib, as it trusts the entire Le
 (and not just the Lean kernel). Because the latter is large and complicated, at present it is
 probably possible to prove `False` using `native_decide`.
 
+The `include_str` term elaborator is not allowed in mathlib, as the Mathlib cache and Lake would
+not track the file that it reads.
+
 This linter is an incentive to discourage uses of such deprecated syntax, without being a ban.
 It is not inherently limited to tactics.
 -/
@@ -42,7 +48,8 @@ open Lean Elab Linter
 
 namespace Mathlib.Linter.Style
 
-/-- The option `linter.style.refine` of the deprecated syntax linter flags usages of
+/--
+The option `linter.style.refine` of the deprecated syntax linter flags usages of
 the `refine'` tactic.
 
 The tactics `refine`, `apply` and `refine'` are similar, but they handle metavariables slightly
@@ -93,6 +100,14 @@ public register_option linter.style.native : Bool := {
   descr := "enable the native-evaluation linter"
 }
 
+/-- The option `linter.style.includeStr` of the deprecated syntax linter flags usages of the
+`include_str` term elaborator, which is disallowed in mathlib: the Mathlib cache and Lake would not
+track the file that it reads. -/
+public register_option linter.style.includeStr : Bool := {
+  defValue := false
+  descr := "enable the `include_str` linter"
+}
+
 /-- Deprecated in favor of `linter.style.native`. -/
 @[deprecated linter.style.native (since := "2026-08-28")]
 public register_option linter.style.nativeDecide : Bool := {
@@ -100,7 +115,8 @@ public register_option linter.style.nativeDecide : Bool := {
   descr := "deprecated: use the `linter.style.native` option instead"
 }
 
-/-- The option `linter.style.maxHeartbeats` of the deprecated syntax linter flags usages of
+/--
+The option `linter.style.maxHeartbeats` of the deprecated syntax linter flags usages of
 `set_option <name-containing-maxHeartbeats> n in cmd` that do not add a comment explaining
 the reason for the modification of the `maxHeartbeats`.
 
@@ -113,6 +129,7 @@ public register_option linter.style.maxHeartbeats : Bool := {
 
 /-- If the input syntax is of the form `set_option <option> num in <string> cmd`,
 where `<option>` contains `maxHeartbeats`, then it returns
+
 * the `<option>`, as a name (typically, `maxHeartbeats` or `synthInstance.maxHeartbeats`);
 * the number `num` and
 * whatever is in `<string>`. Note that `<string>` can only consist of whitespace and comments.
@@ -179,6 +196,14 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
       rargs.push (kind, stx, m!"Using `native_decide` is not allowed in mathlib: \
         because it trusts the entire Lean compiler (not just the Lean kernel), \
         it could quite possibly be used to prove `{.ofConstName ``False}`.")
+    | ``Lean.includeStr =>
+      rargs.push (kind, stx, m!"Using `include_str` is not allowed in mathlib.\n\n\
+        This is because the cache and Lake only track the Lean imports of any given module. \
+        If the module reads a file via `include_str` and that file is changed, \
+        `cache get` gives stale outputs for the module, and `lake build` fails to detect that the \
+        module should be rebuilt.\
+        {.hint' m!"Define the content of the file as a string literal in a Lean file and use that \
+          constant instead."}")
     | ``Lean.Parser.Command.in =>
       match getSetOptionMaxHeartbeatsComment stx with
       | none => rargs
@@ -198,7 +223,8 @@ def getDeprecatedSyntax : Syntax → Array (SyntaxNodeKind × Syntax × MessageD
 
 -- TODO: Remove this `set_option` with `linter.style.nativeDecide`.
 set_option linter.deprecated false in
-/-- The deprecated syntax linter flags usages of deprecated syntax and suggests
+/--
+The deprecated syntax linter flags usages of deprecated syntax and suggests
 replacement syntax. For each individual case, linting can be turned on or off separately.
 
 * `refine'`, superseded by `refine` and `apply` (controlled by `linter.style.refine`)
@@ -207,6 +233,8 @@ replacement syntax. For each individual case, linting can be turned on or off se
 * `admit`, superseded by `sorry` (controlled by `linter.style.admit`)
 * `native_decide` and any config setting `+native`, which trust the Lean compiler
   (controlled by `linter.style.native`)
+* `include_str`, which reads a file that the Mathlib cache and Lake would not track
+  (controlled by `linter.style.includeStr`)
 * `set_option maxHeartbeats`, should contain an explanatory comment
   (controlled by `linter.style.maxHeartbeats`)
 -/
@@ -215,6 +243,7 @@ def deprecatedSyntaxLinter : Linter where run stx := do
       getLinterValue linter.style.cases (← getLinterOptions) ||
       getLinterValue linter.style.induction (← getLinterOptions) ||
       getLinterValue linter.style.admit (← getLinterOptions) ||
+      getLinterValue linter.style.includeStr (← getLinterOptions) ||
       getLinterValue linter.style.maxHeartbeats (← getLinterOptions) ||
       getLinterValue linter.style.native (← getLinterOptions) ||
       -- TODO: Remove this line with `linter.style.nativeDecide`.
@@ -244,6 +273,7 @@ def deprecatedSyntaxLinter : Linter where run stx := do
           Linter.logLint linter.style.native stx' msg
         else if getLinterValue linter.style.nativeDecide options then
           Linter.logLint linter.style.nativeDecide stx' msg
+      | ``Lean.includeStr => Linter.logLintIf linter.style.includeStr stx' msg
       | `MaxHeartbeats => Linter.logLintIf linter.style.maxHeartbeats stx' msg
       | _ => continue) stx
 
