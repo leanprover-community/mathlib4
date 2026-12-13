@@ -211,17 +211,13 @@ instance (S : Type*) [Semiring S] (p) [ExpChar R p] [ExpChar S p] : ExpChar (R �
   · exact (Nat.not_prime_one hp).elim
   · have := Prod.charP R S p; exact .prime hp
 
-end AddMonoidWithOne
-
-section Semiring
-
 theorem ExpChar.nontrivial (R : Type*) [AddMonoidWithOne R] (p : ℕ) [ExpChar R p] :
     Nontrivial R := by
   rcases ‹ExpChar R p› with _ | h
   · infer_instance
   · exact CharP.nontrivial_of_char_ne_one h.ne_one
 
-end Semiring
+end AddMonoidWithOne
 
 section CommRing
 
