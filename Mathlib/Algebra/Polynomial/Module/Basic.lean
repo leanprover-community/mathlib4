@@ -162,7 +162,7 @@ variable (R) in
 def lsingle (i : ℕ) : M →ₗ[R] PolynomialModule R M :=
   (coeffLinearEquiv R R).symm.comp <| Finsupp.lsingle i
 
-theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (i = n) m 0 :=
+theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (n = i) m 0 :=
   Finsupp.single_apply
 
 theorem single_smul (i : ℕ) (r : R) (m : M) : single R i (r • m) = r • single R i m :=

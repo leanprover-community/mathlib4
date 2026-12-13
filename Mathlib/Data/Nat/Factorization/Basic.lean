@@ -10,6 +10,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas on prime factorizations
 -/
@@ -21,7 +24,7 @@ open Finset List Finsupp
 namespace Nat
 variable {a b m n p : ℕ}
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 /-! ## Lemmas characterising when `n.factorization p = 0` -/
 
@@ -78,7 +81,7 @@ theorem eq_pow_of_factorization_eq_single {n p k : ℕ} (hn : n ≠ 0)
 
 /-- The only prime factor of prime `p` is `p` itself. -/
 theorem Prime.eq_of_factorization_pos {p q : ℕ} (hp : Prime p) (h : p.factorization q ≠ 0) :
-    p = q := by simpa [hp.factorization, single_apply] using h
+    p = q := by simpa [hp.factorization, single_apply, eq_comm] using h
 
 /-! ### Equivalence between `ℕ+` and `ℕ →₀ ℕ` with support in the primes. -/
 

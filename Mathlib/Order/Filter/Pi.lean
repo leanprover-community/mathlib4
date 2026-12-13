@@ -10,6 +10,9 @@ public import Mathlib.Order.Filter.Bases.Finite
 
 import Mathlib.Order.Filter.Tendsto
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)product of a family of filters
 
@@ -270,7 +273,7 @@ theorem pi_comap {β : ι → Type*} {f : ∀ i, α i → β i} {l : ∀ i, Filt
 
 end Pi
 
-/-! ### `n`-ary coproducts of filters -/
+/-! ## `n`-ary coproducts of filters -/
 
 section CoprodCat
 
