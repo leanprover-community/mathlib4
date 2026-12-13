@@ -190,7 +190,7 @@ variable [SMulCommClass S R R]
 variable (w : ι → S)
 
 /-- The isometry between two weighted sum of squares,
-where the weights are permuted by a bijection. -/
+where the weights differ by a reindexing. -/
 def weightedSumSquaresReindex (f : κ ≃ ι) :
     (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) where
   __ := LinearEquiv.funCongrLeft R R f
@@ -214,8 +214,8 @@ def weightedSumSquaresCongr (h : w = w') :
 
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
-def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R]
-    {w' : ι → S} (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
+def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R] (u : ι → Sˣ)
+    (h : ∀ i, w' i * u i ^ 2 = w i) :
     IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
   toFun x := u • x
   invFun x := u⁻¹ • x
