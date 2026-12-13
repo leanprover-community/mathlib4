@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Maximal subgroups of the symmetric groups
 
 * `Equiv.Perm.isCoatom_stabilizer`:
@@ -15,7 +18,7 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
   then `MulAction.stabilizer (Equiv.Perm α) s` is
   a maximal subgroup of the symmetric group `Equiv.Perm α`.
 
-  This is the *intransitive case* of the O'Nan-Scott classification.
+  This is the _intransitive case_ of the O'Nan-Scott classification.
 
 ## TODO
 
@@ -23,13 +26,13 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
     of `Equiv.Perm α` on finite combinations of `α`.
 
   * Formalize the other cases of the classification.
-    The next one should be the *imprimitive case*.
+    The next one should be the _imprimitive case_.
 
 ## References
 
-The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
-*A classification of the maximal subgroups of the finite
-alternating and symmetric groups*, 1987][LiebeckPraegerSaxl-1987].
+The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
+_A classification of the maximal subgroups of the finite
+alternating and symmetric groups_, 1987].
 -/
 
 public section
@@ -386,10 +389,12 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
   apply MulAction.IsBlock.compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl hG.le <;>
     grind
 
-/-- `MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
+/--
+`MulAction.stabilizer (Perm α) s` is a maximal subgroup of `Perm α`,
 provided `s` and `sᶜ` are nonempty, and `Nat.card α ≠ 2 * Nat.card s`.
 
-This is the intransitive case of the O'Nan–Scott classification. -/
+This is the intransitive case of the O'Nan–Scott classification.
+-/
 theorem isCoatom_stabilizer {s : Set α}
     (hs_nonempty : s.Nonempty) (hsc_nonempty : sᶜ.Nonempty)
     (hα : Nat.card α ≠ 2 * s.ncard) :
