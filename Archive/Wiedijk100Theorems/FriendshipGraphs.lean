@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Friendship Theorem
 
@@ -21,6 +24,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
+
 - Assume `G` is a finite friendship graph.
 - First we show that any two nonadjacent vertices have the same degree
 - Assume for contradiction that `G` does not have a politician.
@@ -32,8 +36,9 @@ be phrased in terms of counting walks.
 - This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
 
 ## References
-- [P. Erdős, A. Rényi, V. Sós, *On A Problem of Graph Theory*][erdosrenyisos]
-- [C. Huneke, *The Friendship Theorem*][huneke2002]
+
+* {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
+* {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
 -/
 
 @[expose] public section

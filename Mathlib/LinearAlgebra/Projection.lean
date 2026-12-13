@@ -10,10 +10,14 @@ public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projection to a subspace
 
 In this file we define
+
 * `Submodule.projectionOnto (p q : Submodule R E) (h : IsCompl p q)`:
   the projection of a module `E` to a submodule `p` along its complement `q`;
   it is the unique linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
@@ -117,6 +121,7 @@ theorem prodComm_trans_prodEquivOfIsCompl (h : IsCompl p q) :
 linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
 
 For the projection from `E` to `E`, see `Submodule.projection`. See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace.
@@ -131,6 +136,7 @@ which maps into the subtype.
 This version is important as it satisfies `IsIdempotentElem`.
 
 See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace. -/
@@ -201,12 +207,12 @@ alias ⟨_, projection_apply_of_mem_right⟩ :=
 @[simp]
 theorem projectionOnto_apply_right (h : IsCompl p q) (x : q) :
     projectionOnto p q h x = 0 :=
-  projectionOnto_apply_of_mem_right h x.2
+  projectionOnto_apply_of_mem_right h x.property
 
 @[simp]
 theorem projection_apply_right (h : IsCompl p q) (x : q) :
     p.projection q h x = 0 :=
-  projection_apply_of_mem_right h x.2
+  projection_apply_of_mem_right h x.property
 
 @[simp]
 theorem ker_projectionOnto (h : IsCompl p q) : ker (projectionOnto p q h) = q :=
@@ -313,9 +319,6 @@ theorem quotientEquivOfIsCompl_apply_mk_right (h : IsCompl p q) (x : q) :
     quotientEquivOfIsCompl p q h (Quotient.mk x) = x :=
   (quotientEquivOfIsCompl p q h).apply_symm_apply x
 
-@[deprecated (since := "2026-05-06")]
-alias quotientEquivOfIsCompl_apply_mk_coe := quotientEquivOfIsCompl_apply_mk_right
-
 @[simp]
 theorem mk_quotientEquivOfIsCompl_apply (h : IsCompl p q) (x : E ⧸ p) :
     (Quotient.mk (quotientEquivOfIsCompl p q h x) : E ⧸ p) = x :=
@@ -339,10 +342,12 @@ open Submodule
 
 section
 
-/-- Projection to the image of an injection along a complement.
+/--
+Projection to the image of an injection along a complement.
 
 This has an advantage over `Submodule.projectionOnto` in that it allows the user better
-definitional control over the type. -/
+definitional control over the type.
+-/
 def linearProjOfIsCompl {F : Type*} [AddCommGroup F] [Module R F]
     (i : F →ₗ[R] E) (hi : Function.Injective i)
     (h : IsCompl (LinearMap.range i) q) : E →ₗ[R] F :=
@@ -512,14 +517,14 @@ open LinearMap
 /-- Equivalence between submodules `q` such that `IsCompl p q` and linear maps `f : E →ₗ[R] p`
 such that `∀ x : p, f x = x`. -/
 def isComplEquivProj : { q // IsCompl p q } ≃ { f : E →ₗ[R] p // ∀ x : p, f x = x } where
-  toFun q := ⟨projectionOnto p q q.2, projectionOnto_apply_left q.2⟩
-  invFun f := ⟨ker (f : E →ₗ[R] p), isCompl_of_proj f.2⟩
+  toFun q := ⟨projectionOnto p q q.property, projectionOnto_apply_left q.property⟩
+  invFun f := ⟨ker (f : E →ₗ[R] p), isCompl_of_proj f.property⟩
   left_inv := fun ⟨q, hq⟩ => by simp only [ker_projectionOnto]
   right_inv := fun ⟨f, hf⟩ => Subtype.ext <| f.projectionOnto_of_proj hf
 
 @[simp]
 theorem coe_isComplEquivProj_apply (q : { q // IsCompl p q }) :
-    (p.isComplEquivProj q : E →ₗ[R] p) = projectionOnto p q q.2 := rfl
+    (p.isComplEquivProj q : E →ₗ[R] p) = projectionOnto p q q.property := rfl
 
 @[simp]
 theorem coe_isComplEquivProj_symm_apply (f : { f : E →ₗ[R] p // ∀ x : p, f x = x }) :
@@ -530,13 +535,13 @@ correspondence with linear maps to the submodule that restrict to the identity o
 @[simps] def isIdempotentElemEquiv :
     { f : Module.End R E // IsIdempotentElem f ∧ range f = p } ≃
     { f : E →ₗ[R] p // ∀ x : p, f x = x } where
-  toFun f := ⟨f.1.codRestrict _ fun x ↦ by simp_rw [← f.2.2]; exact mem_range_self f.1 x,
+  toFun f := ⟨f.val.codRestrict _ fun x ↦ by simp_rw [← f.property.2]; exact mem_range_self f.val x,
     fun ⟨x, hx⟩ ↦ Subtype.ext <| by
-      obtain ⟨x, rfl⟩ := f.2.2.symm ▸ hx
-      congrm $(f.2.1) x⟩
-  invFun f := ⟨p.subtype ∘ₗ f.1, LinearMap.ext fun x ↦ by simp [f.2], le_antisymm
+      obtain ⟨x, rfl⟩ := f.property.2.symm ▸ hx
+      congrm $(f.property.1) x⟩
+  invFun f := ⟨p.subtype ∘ₗ f.val, LinearMap.ext fun x ↦ by simp [f.property], le_antisymm
     ((range_comp_le_range _ _).trans_eq p.range_subtype)
-    fun x hx ↦ ⟨x, Subtype.ext_iff.1 <| f.2 ⟨x, hx⟩⟩⟩
+    fun x hx ↦ ⟨x, Subtype.ext_iff.1 <| f.property ⟨x, hx⟩⟩⟩
 
 end Submodule
 
@@ -594,7 +599,7 @@ theorem codRestrict_apply {f : M →ₗ[S] M} (h : IsProj m f) (x : M) : ↑(h.c
 theorem codRestrict_apply_cod {f : M →ₗ[S] M} (h : IsProj m f) (x : m) : h.codRestrict x = x := by
   ext
   rw [codRestrict_apply]
-  exact h.map_id x x.2
+  exact h.map_id x x.property
 
 theorem codRestrict_ker {f : M →ₗ[S] M} (h : IsProj m f) : ker h.codRestrict = ker f :=
   f.ker_codRestrict m _
@@ -609,7 +614,7 @@ theorem eq_conj_prod_map' {f : E →ₗ[R] E} (h : IsProj p f) :
   rw [← LinearMap.comp_assoc, LinearEquiv.eq_comp_toLinearMap_symm]
   ext x
   · simp only [coe_prodEquivOfIsCompl, comp_apply, coe_inl, coprod_apply, coe_subtype,
-      map_zero, add_zero, h.map_id x x.2, prodMap_apply, id_apply]
+      map_zero, add_zero, h.map_id x x.property, prodMap_apply, id_apply]
   · simp only [coe_prodEquivOfIsCompl, comp_apply, coe_inr, coprod_apply, map_zero,
       coe_subtype, zero_add, map_coe_ker, prodMap_apply, LinearMap.zero_apply, add_zero]
 
@@ -681,7 +686,7 @@ theorem IsIdempotentElem.comp_eq_right_iff {q : M →ₗ[S] M} (hq : IsIdempoten
     {E : Type*} [AddCommMonoid E] [Module S E] (p : E →ₗ[S] M) :
     q.comp p = p ↔ range p ≤ range q := by
   simp_rw [LinearMap.ext_iff, comp_apply, ← hq.mem_range_iff,
-    IsConcreteLE.le_iff, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
+    le_iff_mem_imp_mem, mem_range, forall_exists_index, forall_apply_eq_imp_iff]
 
 open LinearMap in
 /-- Idempotent operators are equal iff their range and kernels are. -/
@@ -726,6 +731,22 @@ end LinearMap
 end Ring
 
 section CommRing
+
+namespace Submodule
+
+variable {R : Type*} [CommRing R] {E : Type*} [AddCommGroup E] [Module R E] {p q : Submodule R E}
+
+/-- Conjugating an endomorphism that preserves two complementary submodules `p` and `q` by
+`(p.prodEquivOfIsCompl q h).symm` gives the product of its restrictions to `p` and `q`. -/
+theorem conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict
+    (h : IsCompl p q) {f : Module.End R E}
+    (hp : p ∈ f.invtSubmodule) (hq : q ∈ f.invtSubmodule) :
+    (prodEquivOfIsCompl p q h).symm.conj f = (f.restrict hp).prodMap (f.restrict hq) := by
+  refine LinearMap.prod_ext (LinearMap.ext fun x ↦ ?_) (LinearMap.ext fun y ↦ ?_)
+  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hp]
+  · simp [LinearEquiv.conj_apply, ← LinearMap.coe_restrict_apply hq]
+
+end Submodule
 
 namespace LinearMap
 
@@ -786,66 +807,3 @@ theorem commute_iff_of_isUnit (hT : IsUnit T) (hf : IsIdempotentElem f) :
   exact Commute.units_inv_right
 
 end LinearMap.IsIdempotentElem
-
-/-! ## Deprecated -/
-
-namespace Submodule
-
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl := projectionOnto
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection := projection
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_apply := projection_apply
-@[deprecated (since := "2026-05-04")] alias coe_linearProjOfIsCompl_apply :=
-  coe_projectionOnto_apply
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_apply_mem := projection_apply_mem
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_apply_left :=
-  projectionOnto_apply_left
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_apply_left := projection_apply_left
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_range := range_projectionOnto
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_range := range_projection
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_surjective :=
-  projectionOnto_surjective
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_apply_eq_zero_iff :=
-  projectionOnto_apply_eq_zero_iff
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_apply_eq_zero_iff :=
-  projection_apply_eq_zero_iff
-@[deprecated (since := "2026-05-05")] alias linearProjOfIsCompl_apply_of_mem_right :=
-  projectionOnto_apply_of_mem_right
-@[deprecated (since := "2026-05-05")] alias IsCompl.projection_apply_of_mem_right :=
-  projection_apply_of_mem_right
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_apply_right :=
-  projectionOnto_apply_right
-@[deprecated (since := "2026-05-05")] alias IsCompl.projection_apply_right :=
-  projection_apply_right
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_ker := ker_projectionOnto
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_ker := ker_projection
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_comp_subtype :=
-  projectionOnto_comp_subtype
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_isCompl_projection :=
-  projectionOnto_projection
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_isIdempotentElem :=
-  isIdempotentElem_projection
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_add_projection_eq_self :=
-  projection_add_projection_eq_self
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_add_projection_eq_id :=
-  projection_add_projection_eq_id
-@[deprecated (since := "2026-05-05")] alias IsCompl.projection_eq_self_sub_projection :=
-  projection_eq_self_sub_projection
-@[deprecated (since := "2026-05-05")] alias IsCompl.projection_eq_id_sub_projection :=
-  projection_eq_id_sub_projection
-@[deprecated (since := "2026-05-04")] alias IsCompl.projection_eq_self_iff := projection_eq_self_iff
-
-end Submodule
-
-namespace LinearMap
-
-@[deprecated (since := "2026-05-04")] alias linearProjOfIsCompl_of_proj := projectionOnto_of_proj
-@[deprecated (since := "2026-05-04")] alias IsIdempotentElem.eq_isCompl_projection :=
-  IsIdempotentElem.eq_projection
-@[deprecated (since := "2026-05-04")] alias surjective_comp_linearProjOfIsCompl :=
-  surjective_comp_projectionOnto
-@[deprecated (since := "2026-05-04")] alias isIdempotentElem_iff_eq_isCompl_projection_range_ker :=
-  isIdempotentElem_iff_eq_projection_range_ker
-@[deprecated (since := "2026-05-16")] alias ofIsCompl_left_apply := ofIsCompl_apply_left
-@[deprecated (since := "2026-05-16")] alias ofIsCompl_right_apply := ofIsCompl_apply_right
-
-end LinearMap

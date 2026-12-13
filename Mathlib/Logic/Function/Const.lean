@@ -159,6 +159,10 @@ theorem IsConst.surjective_iff [Nonempty α] {f : α → β} (h : f.IsConst) :
 theorem Surjective.isConst_iff {f : α → β} (h : f.Surjective) : IsConst f ↔ Subsingleton β :=
   ⟨(⟨h.forall₂.mpr ·.eq⟩), fun _ ↦ .of_subsingleton_codomain f⟩
 
+theorem _root_.Fin.isConst_iff_eq_succ {n : ℕ} {f : Fin (n + 1) → β} :
+    IsConst f ↔ ∀ i : Fin n, f i.castSucc = f i.succ :=
+  ⟨fun h _ ↦ h.eq _ _, fun h ↦ .of_forall_eq _ <| Fin.induction rfl fun i ih ↦ (h i).symm.trans ih⟩
+
 section IsConstOn
 
 variable {α : Type*}

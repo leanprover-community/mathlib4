@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.BoundedOrder.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disjointness and complements
 
@@ -475,7 +478,7 @@ section Lattice
 
 variable [Lattice α] [BoundedOrder α]
 
-/-- An element is *complemented* if it has a complement. -/
+/-- An element is _complemented_ if it has a complement. -/
 def IsComplemented (a : α) : Prop :=
   ∃ b, IsCompl a b
 
@@ -565,7 +568,7 @@ variable [DistribLattice α] [BoundedOrder α] {a b : Complementeds α}
 
 @[to_dual]
 instance : Max (Complementeds α) :=
-  ⟨fun a b => ⟨a ⊔ b, a.2.sup b.2⟩⟩
+  ⟨fun a b => ⟨a ⊔ b, a.property.sup b.property⟩⟩
 
 @[to_dual (attr := simp, norm_cast)]
 theorem coe_sup (a b : Complementeds α) : ↑(a ⊔ b) = (a : α) ⊔ b := rfl

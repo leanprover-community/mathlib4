@@ -17,6 +17,9 @@ import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Finsupp.SumProd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear independence
 
@@ -51,7 +54,6 @@ linearly dependent, linear dependence, linearly independent, linear independence
 
 @[expose] public section
 
-
 assert_not_exists Cardinal
 
 noncomputable section
@@ -64,7 +66,6 @@ variable {ι : Type u'} {ι' : Type*} {R : Type*} {K : Type*} {s : Set ι}
 variable {M : Type*} {M' : Type*} {V : Type u}
 
 section Semiring
-
 
 variable {v : ι → M}
 variable [Semiring R] [AddCommMonoid M] [AddCommMonoid M']
@@ -177,7 +178,8 @@ theorem LinearIndependent.inl_union_inr {s : Set M} {t : Set M'}
     LinearIndependent R (fun x => x : ↥(inl R M M' '' s ∪ inr R M M' '' t) → M × M') := by
   nontriviality R
   let e : s ⊕ t ≃ ↥(inl R M M' '' s ∪ inr R M M' '' t) :=
-    .ofBijective (Sum.elim (fun i ↦ ⟨_, .inl ⟨_, i.2, rfl⟩⟩) fun i ↦ ⟨_, .inr ⟨_, i.2, rfl⟩⟩)
+    .ofBijective
+      (Sum.elim (fun i ↦ ⟨_, .inl ⟨_, i.property, rfl⟩⟩) fun i ↦ ⟨_, .inr ⟨_, i.property, rfl⟩⟩)
       ⟨by rintro (_ | _) (_ | _) eq <;> simp [hs.ne_zero, ht.ne_zero] at eq <;> aesop,
         by rintro ⟨_, ⟨_, _, rfl⟩ | ⟨_, _, rfl⟩⟩ <;> aesop⟩
   refine (linearIndependent_equiv' e ?_).mp (linearIndependent_inl_union_inr' hs ht)
@@ -187,35 +189,21 @@ end union
 
 section Maximal
 
-universe v w
+/-- A linearly independent subfamily `s ⊆ t` extends to a maximal linearly independent subfamily
+`b ⊆ t`. -/
+theorem exists_maximal_linearIndepOn_extension' {s t : Set ι} (hs : LinearIndepOn R v s)
+    (hst : s ⊆ t) : ∃ b, s ⊆ b ∧ Maximal (fun b ↦ b ⊆ t ∧ LinearIndepOn R v b) b := by
+  refine zorn_subset_nonempty {b | b ⊆ t ∧ LinearIndepOn R v b} (fun c hc hcc _ ↦ ?_) s ⟨hst, hs⟩
+  refine ⟨⋃₀ c, ⟨?_, ?_⟩, fun _ ↦ subset_sUnion_of_mem⟩
+  · exact sUnion_subset fun _ hx ↦ (hc hx).1
+  · exact linearIndepOn_sUnion_of_directed hcc.directedOn fun _ hx ↦ (hc hx).2
 
-variable (R)
-
-/-- TODO : refactor to use `Maximal`. -/
-theorem exists_maximal_linearIndepOn' (v : ι → M) :
-    ∃ s : Set ι, (LinearIndepOn R v s) ∧ ∀ t : Set ι, s ⊆ t → (LinearIndepOn R v t) → s = t := by
-  let indep : Set ι → Prop := fun s => LinearIndepOn R v s
-  let X := { I : Set ι // indep I }
-  let r : X → X → Prop := fun I J => I.1 ⊆ J.1
-  have key : ∀ c : Set X, IsChain r c → indep (⋃ (I : X) (_ : I ∈ c), I) := by
-    intro c hc
-    dsimp [indep]
-    rw [linearIndepOn_iffₛ]
-    intro f hfsupp g hgsupp hsum
-    rcases eq_empty_or_nonempty c with (rfl | hn)
-    · rw [show f = 0 by simpa using! hfsupp, show g = 0 by simpa using! hgsupp]
-    have : Std.Refl r := ⟨fun _ => Set.Subset.refl _⟩
-    classical
-    obtain ⟨I, _I_mem, hI⟩ : ∃ I ∈ c, (f.support ∪ g.support : Set ι) ⊆ I :=
-      f.support.coe_union _ ▸ hc.directedOn.exists_mem_subset_of_finset_subset_biUnion hn <| by
-        simpa using! And.intro hfsupp hgsupp
-    exact linearIndepOn_iffₛ.mp I.2 f (subset_union_left.trans hI)
-      g (subset_union_right.trans hI) hsum
-  obtain ⟨⟨I, hli : indep I⟩, hmax : ∀ a, r ⟨I, hli⟩ a → r a ⟨I, hli⟩⟩ :=
-    exists_maximal_of_chains_bounded (r := r)
-      (fun c hc => ⟨⟨⋃ I ∈ c, (I : Set ι), key c hc⟩, fun I => Set.subset_biUnion_of_mem⟩)
-      Set.Subset.trans
-  exact ⟨I, hli, fun J hsub hli => Set.Subset.antisymm hsub (hmax ⟨J, hli⟩ hsub)⟩
+variable (R v) in
+/-- Every family has a maximal linearly independent subfamily. -/
+theorem exists_maximal_linearIndepOn' : ∃ s, Maximal (LinearIndepOn R v) s :=
+  have ⟨s, _, hs⟩ := exists_maximal_linearIndepOn_extension' (linearIndepOn_empty R v)
+    (empty_subset univ)
+  ⟨s, hs.prop.2, fun _ ht hst ↦ hs.2 ⟨subset_univ _, ht⟩ hst⟩
 
 end Maximal
 
@@ -393,7 +381,6 @@ end Module
 
 /-! ### Properties which require `Ring R` -/
 
-
 section Module
 
 variable {v : ι → M}
@@ -443,39 +430,6 @@ theorem linearIndependent_iUnion_finite {η : Type*} {ιs : η → Type*} {f : �
 
 open LinearMap
 
-variable (R) in
-theorem exists_maximal_linearIndepOn (v : ι → M) :
-    ∃ s : Set ι, (LinearIndepOn R v s) ∧ ∀ i ∉ s, ∃ a : R, a ≠ 0 ∧ a • v i ∈ span R (v '' s) := by
-  classical
-    rcases exists_maximal_linearIndepOn' R v with ⟨I, hIlinind, hImaximal⟩
-    use I, hIlinind
-    intro i hi
-    specialize hImaximal (I ∪ {i}) (by simp)
-    set J := I ∪ {i} with hJ
-    have memJ : ∀ {x}, x ∈ J ↔ x = i ∨ x ∈ I := by simp [hJ]
-    have hiJ : i ∈ J := by simp [J]
-    have h := by
-      refine mt hImaximal ?_
-      intro h2
-      rw [h2] at hi
-      exact absurd hiJ hi
-    obtain ⟨f, supp_f, sum_f, f_ne⟩ := linearDepOn_iff.mp h
-    have hfi : f i ≠ 0 := by
-      contrapose hIlinind
-      refine linearDepOn_iff.mpr ⟨f, ?_, sum_f, f_ne⟩
-      simp only [Finsupp.mem_supported, hJ] at supp_f ⊢
-      rintro x hx
-      refine (memJ.mp (supp_f hx)).resolve_left ?_
-      rintro rfl
-      exact (Finsupp.mem_support_iff.mp hx) hIlinind
-    use f i, hfi
-    have hfi' : i ∈ f.support := Finsupp.mem_support_iff.mpr hfi
-    rw [← Finset.insert_erase hfi', Finset.sum_insert (Finset.notMem_erase _ _),
-      add_eq_zero_iff_eq_neg] at sum_f
-    rw [sum_f]
-    refine neg_mem (sum_mem fun c hc => smul_mem _ _ (subset_span ⟨c, ?_, rfl⟩))
-    exact (memJ.mp (supp_f (Finset.erase_subset _ _ hc))).resolve_left (Finset.ne_of_mem_erase hc)
-
 @[stacks 0CKM]
 lemma linearIndependent_algHom_toLinearMap
     (K M L) [CommSemiring K] [Semiring M] [Algebra K M] [CommRing L] [IsDomain L] [Algebra K L] :
@@ -522,6 +476,26 @@ lemma LinearIndepOn.id_insert' {s : Set M} {x : M} (hs : LinearIndepOn R id s)
     (hx : ∀ r : R, r • x ∈ Submodule.span R s → r = 0) : LinearIndepOn R id (insert x s) :=
   hs.insert' <| by simpa
 
+/-- A linearly independent subfamily `s ⊆ t` extends to a maximal linearly independent subfamily
+`b ⊆ t`, so that each `v i` with `i ∈ t \ b` has a nonzero multiple in the span of `b`. -/
+theorem exists_maximal_linearIndepOn_extension {s t : Set ι} (hs : LinearIndepOn R v s)
+    (hst : s ⊆ t) :
+    ∃ b ⊆ t, s ⊆ b ∧ LinearIndepOn R v b ∧
+      ∀ i ∈ t \ b, ∃ a : R, a ≠ 0 ∧ a • v i ∈ span R (v '' b) := by
+  obtain ⟨b, hsb, hb⟩ := exists_maximal_linearIndepOn_extension' hs hst
+  refine ⟨b, hb.prop.1, hsb, hb.prop.2, fun i ⟨hit, hib⟩ ↦ ?_⟩
+  by_contra! h
+  apply hib
+  refine hb.mem_of_prop_insert ⟨insert_subset hit hb.prop.1, ?_⟩
+  exact hb.prop.2.insert' fun r ↦ not_imp_not.mp (h r)
+
+variable (R v) in
+theorem exists_maximal_linearIndepOn :
+    ∃ s, LinearIndepOn R v s ∧ ∀ i ∉ s, ∃ a : R, a ≠ 0 ∧ a • v i ∈ span R (v '' s) :=
+  have ⟨s, _, _, hs, h⟩ :=
+    exists_maximal_linearIndepOn_extension (linearIndepOn_empty R v) (empty_subset univ)
+  ⟨s, hs, fun i hi ↦ h i ⟨trivial, hi⟩⟩
+
 /-- If `v : ι → M` is a family of vectors and there exists a family of linear forms
 `f : ι → Dual R M` such that `f i (v j)` is `1` for `i = j` and `0` for `i ≠ j`, then
 `v` is linearly independent. -/
@@ -535,26 +509,38 @@ theorem LinearIndependent.of_pairwise_dual_eq_zero_one (v : ι → M) (f : ι �
 
 end Module
 
+/-- Over a domain, a linearly independent subfamily `s ⊆ t` with `t \ s` finite extends to a
+linearly independent subfamily `b ⊆ t` whose span contains `a • m` for all `m` in the span of `t`,
+and some `a ≠ 0`. See `exists_linearIndepOn_extension` for the version over a field. -/
+theorem exists_linearIndepOn_extension_smul_mem_span [CommRing R] [IsDomain R] [AddCommGroup M]
+    [Module R M] {v : ι → M} {s t : Set ι} (hs : LinearIndepOn R v s) (hst : s ⊆ t)
+    (ht : (t \ s).Finite) :
+    ∃ b ⊆ t, s ⊆ b ∧ LinearIndepOn R v b ∧ ∃ a : R, a ≠ 0 ∧
+      ∀ m ∈ span R (v '' t), a • m ∈ span R (v '' b) := by
+  classical
+  obtain ⟨b, hbt, hsb, hb, h⟩ := exists_maximal_linearIndepOn_extension hs hst
+  choose! a ha ha' using h
+  have hfin := ht.subset (sdiff_subset_sdiff_right hsb)
+  refine ⟨b, hbt, hsb, hb, ∏ i ∈ hfin.toFinset, a i,
+    Finset.prod_ne_zero_iff.mpr fun i hi ↦ ha i (hfin.mem_toFinset.mp hi), fun m hm ↦ ?_⟩
+  suffices span R (v '' t) ≤
+      (span R (v '' b)).comap (LinearMap.lsmul R M (∏ i ∈ hfin.toFinset, a i)) from this hm
+  rw [span_le]
+  rintro _ ⟨i, hit, rfl⟩
+  rw [comap_coe, mem_preimage, LinearMap.lsmul_apply, SetLike.mem_coe]
+  by_cases hib : i ∈ b
+  · exact smul_mem _ _ (subset_span (mem_image_of_mem v hib))
+  rw [← Finset.prod_erase_mul _ _ (hfin.mem_toFinset.mpr ⟨hit, hib⟩), mul_smul]
+  exact smul_mem _ _ (ha' i ⟨hit, hib⟩)
+
 /-- A finite generating family `v` of `M` has a linearly independent subfamily whose span contains
 `a • M` for some `a ≠ 0`. -/
 theorem exists_linearIndepOn_smul_mem_span [CommRing R] [IsDomain R] [AddCommGroup M]
     [Module R M] [Finite ι] {v : ι → M} (hs : Submodule.span R (Set.range v) = ⊤) :
-    ∃ s : Set ι, LinearIndepOn R v s ∧ ∃ a : R, a ≠ 0 ∧ ∀ m, a • m ∈ span R (v '' s) := by
-  classical
-  have := Fintype.ofFinite ι
-  obtain ⟨I, hI, h⟩ := exists_maximal_linearIndepOn R v
-  have (i : ι) : ∃ a : R, a ≠ 0 ∧ a • v i ∈ span R (v '' I) :=
-    if hi : i ∈ I then ⟨1, one_ne_zero, smul_mem _ 1 (subset_span (mem_image_of_mem v hi))⟩
-    else h i hi
-  choose a ha ha' using this
-  refine ⟨I, hI, ∏ i, a i, Finset.prod_ne_zero_iff.mpr fun i _ ↦ ha i, fun m ↦ ?_⟩
-  suffices span R (Set.range v) ≤ (span R (v '' I)).comap (LinearMap.lsmul R M (∏ i, a i)) from
-    this (hs ▸ mem_top)
-  rw [span_le]
-  rintro _ ⟨i, rfl⟩
-  rw [comap_coe, mem_preimage, LinearMap.lsmul_apply, SetLike.mem_coe,
-    ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_smul]
-  exact smul_mem _ _ (ha' i)
+    ∃ s, LinearIndepOn R v s ∧ ∃ a : R, a ≠ 0 ∧ ∀ m, a • m ∈ span R (v '' s) :=
+  have ⟨s, _, _, hs', a, ha, h⟩ := exists_linearIndepOn_extension_smul_mem_span
+    (linearIndepOn_empty R v) (empty_subset univ) (toFinite _)
+  ⟨s, hs', a, ha, fun m ↦ h m (by simp [hs])⟩
 
 open Finsupp in
 /-- A linearly independent family of vectors `f` remains linearly independent when we substitute one
@@ -582,7 +568,6 @@ lemma LinearIndependent.update [DecidableEq ι] [CommRing R] [AddCommGroup M] [M
 
 These can be considered generalizations of properties of linear independence in vector spaces.
 -/
-
 
 section Module
 
@@ -721,12 +706,14 @@ lemma LinearIndependent.finSnoc {n} {v : Fin n → V} (hv : LinearIndependent K 
     (hx : x ∉ Submodule.span K (range v)) : LinearIndependent K (Fin.snoc v x : Fin (n + 1) → V) :=
   linearIndependent_finSnoc.2 ⟨hv, hx⟩
 
-/-- If `v` is `R`-linearly independent and `x` is not in the `K`-span of `range v` (where `K` is a
+/--
+If `v` is `R`-linearly independent and `x` is not in the `K`-span of `range v` (where `K` is a
 division ring extending `R` and acting on the same module), then `Fin.snoc v x` is `R`-linearly
 independent.
 
 This is useful when proving `ℤ`-linear independence using the fact that an element is outside the
-`ℝ`-span, which arises naturally in lattice theory and geometry of numbers. -/
+`ℝ`-span, which arises naturally in lattice theory and geometry of numbers.
+-/
 theorem LinearIndependent.finSnoc_of_notMem_span_over
     {R : Type*} {K : Type*} {M : Type*}
     [CommRing R] [DivisionRing K] [AddCommGroup M]
@@ -780,16 +767,13 @@ theorem linearIndependent_fin2 {f : Fin 2 → V} :
 
 theorem exists_linearIndepOn_extension {s t : Set ι} (hs : LinearIndepOn K v s) (hst : s ⊆ t) :
     ∃ b ⊆ t, s ⊆ b ∧ v '' t ⊆ span K (v '' b) ∧ LinearIndepOn K v b := by
-  obtain ⟨b, sb, h⟩ := by
-    refine zorn_subset_nonempty { b | b ⊆ t ∧ LinearIndepOn K v b} ?_ _ ⟨hst, hs⟩
-    refine fun c hc cc _c0 => ⟨⋃₀ c, ⟨?_, ?_⟩, fun x => ?_⟩
-    · exact sUnion_subset fun x xc => (hc xc).1
-    · exact linearIndepOn_sUnion_of_directed cc.directedOn fun x xc => (hc xc).2
-    · exact subset_sUnion_of_mem
-  refine ⟨b, h.prop.1, sb, fun _ ⟨x, hx, hvx⟩ => by_contra fun hn ↦ hn ?_, h.prop.2⟩
-  subst hvx
-  exact subset_span <| mem_image_of_mem v <| h.mem_of_prop_insert
-    ⟨insert_subset hx h.prop.1, h.prop.2.insert hn⟩
+  obtain ⟨b, hbt, hsb, hb, h⟩ := exists_maximal_linearIndepOn_extension hs hst
+  refine ⟨b, hbt, hsb, ?_, hb⟩
+  rintro _ ⟨i, hit, rfl⟩
+  by_cases hib : i ∈ b
+  · exact subset_span (mem_image_of_mem v hib)
+  obtain ⟨a, ha, hai⟩ := h i ⟨hit, hib⟩
+  simpa [smul_smul, inv_mul_cancel₀ ha] using smul_mem _ a⁻¹ hai
 
 theorem exists_linearIndepOn_id_extension (hs : LinearIndepOn K id s) (hst : s ⊆ t) :
     ∃ b ⊆ t, s ⊆ b ∧ t ⊆ span K b ∧ LinearIndepOn K id b := by

@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
 
 import Mathlib.Order.Interval.Set.Union
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Riesz–Markov–Kakutani representation theorem for real-linear functionals
 
@@ -40,7 +43,7 @@ equality is proven using two inequalities by considering `Λ f` and `Λ (-f)` fo
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][rudin1987]
+* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
 -/
 
 @[expose] public section
@@ -483,7 +486,7 @@ lemma _root_.MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
   convert hν' (g.compContinuous ⟨Subtype.val, by fun_prop⟩)
   · simp only [BoundedContinuousFunction.compContinuous_apply, ContinuousMap.coe_mk]
     rw [← integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
-    simp only [map_comap_subtype_coe hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
+    simp only [map_comap_subtypeVal hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
   · rw [integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
     simp
 

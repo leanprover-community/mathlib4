@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Ring.Rat
 public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.GaloisConnection.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonnegative rationals
 
@@ -73,9 +76,9 @@ variable {p q : ℚ≥0}
 instance instNontrivial : Nontrivial ℚ≥0 where exists_pair_ne := ⟨1, 0, by decide⟩
 instance instOrderBot : OrderBot ℚ≥0 where
   bot := 0
-  bot_le q := q.2
+  bot_le q := q.val_nonneg
 
-@[simp] lemma val_eq_cast (q : ℚ≥0) : q.1 = q := rfl
+@[simp] lemma val_eq_cast (q : ℚ≥0) : q.val = q := rfl
 
 instance instCharZero : CharZero ℚ≥0 where
   cast_injective a b hab := by simpa using! congr(num $hab)
@@ -85,15 +88,15 @@ instance canLift : CanLift ℚ ℚ≥0 (↑) fun q ↦ 0 ≤ q where
 
 @[ext]
 theorem ext : (p : ℚ) = (q : ℚ) → p = q :=
-  Subtype.ext
+  Nonneg.ext
 
 protected theorem coe_injective : Injective ((↑) : ℚ≥0 → ℚ) :=
-  Subtype.coe_injective
+  Nonneg.val_injective
 
 -- See note [specialised high priority simp lemma]
 @[simp high, norm_cast]
 theorem coe_inj : (p : ℚ) = q ↔ p = q :=
-  Subtype.coe_inj
+  Nonneg.val_inj
 
 theorem ne_iff {x y : ℚ≥0} : (x : ℚ) ≠ (y : ℚ) ↔ x ≠ y :=
   NNRat.coe_inj.not
@@ -101,8 +104,8 @@ theorem ne_iff {x y : ℚ≥0} : (x : ℚ) ≠ (y : ℚ) ↔ x ≠ y :=
 -- TODO: We have to write `NNRat.cast` explicitly, else the statement picks up `Subtype.val` instead
 @[simp, norm_cast] lemma coe_mk (q : ℚ) (hq) : NNRat.cast ⟨q, hq⟩ = q := rfl
 
-lemma «forall» {p : ℚ≥0 → Prop} : (∀ q, p q) ↔ ∀ q hq, p ⟨q, hq⟩ := Subtype.forall
-lemma «exists» {p : ℚ≥0 → Prop} : (∃ q, p q) ↔ ∃ q hq, p ⟨q, hq⟩ := Subtype.exists
+lemma «forall» {p : ℚ≥0 → Prop} : (∀ q, p q) ↔ ∀ q hq, p ⟨q, hq⟩ := Nonneg.forall
+lemma «exists» {p : ℚ≥0 → Prop} : (∃ q, p q) ↔ ∃ q hq, p ⟨q, hq⟩ := Nonneg.exists
 
 /-- Reinterpret a rational number `q` as a non-negative rational number. Returns `0` if `q ≤ 0`. -/
 def _root_.Rat.toNNRat (q : ℚ) : ℚ≥0 :=
@@ -118,7 +121,7 @@ open Rat (toNNRat)
 
 @[simp]
 theorem coe_nonneg (q : ℚ≥0) : (0 : ℚ) ≤ q :=
-  q.2
+  q.val_nonneg
 
 @[simp, norm_cast] lemma coe_zero : ((0 : ℚ≥0) : ℚ) = 0 := rfl
 @[simp] lemma num_zero : num 0 = 0 := rfl
@@ -177,7 +180,7 @@ theorem toNNRat_mono : Monotone toNNRat :=
 
 @[simp]
 theorem toNNRat_coe (q : ℚ≥0) : toNNRat q = q :=
-  ext <| max_eq_left q.2
+  ext <| max_eq_left q.val_nonneg
 
 @[simp]
 theorem toNNRat_natCast (n : ℕ) : toNNRat n = n :=
@@ -199,7 +202,6 @@ def coeHom : ℚ≥0 →+* ℚ where
 
 @[simp, norm_cast] lemma coe_natCast (n : ℕ) : (↑(↑n : ℚ≥0) : ℚ) = n := rfl
 
-@[simp]
 theorem mk_natCast (n : ℕ) : @Eq ℚ≥0 (⟨(n : ℚ), Nat.cast_nonneg' n⟩ : ℚ≥0) n :=
   rfl
 
@@ -220,7 +222,7 @@ theorem bddAbove_coe {s : Set ℚ≥0} : BddAbove ((↑) '' s : Set ℚ) ↔ Bdd
     fun ⟨b, hb⟩ ↦ ⟨b, fun _ ⟨_, hx, Eq⟩ ↦ Eq ▸ hb hx⟩⟩
 
 theorem bddBelow_coe (s : Set ℚ≥0) : BddBelow (((↑) : ℚ≥0 → ℚ) '' s) :=
-  ⟨0, fun _ ⟨q, _, h⟩ ↦ h ▸ q.2⟩
+  ⟨0, fun _ ⟨q, _, h⟩ ↦ h ▸ q.val_nonneg⟩
 
 @[norm_cast]
 theorem coe_max (x y : ℚ≥0) : ((max x y : ℚ≥0) : ℚ) = max (x : ℚ) (y : ℚ) :=
@@ -235,12 +237,12 @@ theorem sub_def (p q : ℚ≥0) : p - q = toNNRat (p - q) :=
 
 @[simp]
 theorem abs_coe (q : ℚ≥0) : |(q : ℚ)| = q :=
-  abs_of_nonneg q.2
+  abs_of_nonneg q.val_nonneg
 
 -- See note [specialised high priority simp lemma]
 @[simp high]
 theorem nonpos_iff_eq_zero (q : ℚ≥0) : q ≤ 0 ↔ q = 0 :=
-  ⟨fun h => le_antisymm h q.2, fun h => h.symm ▸ q.2⟩
+  ⟨fun h => le_antisymm h q.val_nonneg, fun h => h.symm ▸ q.val_nonneg⟩
 
 end NNRat
 
@@ -325,7 +327,6 @@ theorem Rat.coe_nnabs (x : ℚ) : (Rat.nnabs x : ℚ) = abs x := rfl
 
 /-! ### Numerator and denominator -/
 
-
 namespace NNRat
 
 variable {p q : ℚ≥0}
@@ -360,9 +361,11 @@ theorem ext_num_den (hn : p.num = q.num) (hd : p.den = q.den) : p = q := by
 theorem ext_num_den_iff : p = q ↔ p.num = q.num ∧ p.den = q.den :=
   ⟨by rintro rfl; exact ⟨rfl, rfl⟩, fun h ↦ ext_num_den h.1 h.2⟩
 
-/-- Form the quotient `n / d` where `n d : ℕ`.
+/--
+Form the quotient `n / d` where `n d : ℕ`.
 
-See also `Rat.divInt` and `mkRat`. -/
+See also `Rat.divInt` and `mkRat`.
+-/
 def divNat (n d : ℕ) : ℚ≥0 :=
   ⟨.divInt n d, Rat.divInt_nonneg (Int.natCast_nonneg n) (Int.natCast_nonneg d)⟩
 

@@ -6,10 +6,14 @@ Authors: David Loeffler
 
 module
 
-public import Mathlib.Analysis.Asymptotics.Theta
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Data.EReal.Inv
 public import Mathlib.NumberTheory.ModularForms.QExpansion
+
+import Mathlib.Analysis.Asymptotics.Theta
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.EReal.Inv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Order at infinity
@@ -20,14 +24,14 @@ independent of any holomorphy or periodicity hypotheses; but if `f` is periodic 
 holomorphic on `ℍ ∪ ∞`, we show that the order of vanishing is determined by the order of
 vanishing of its `q`-expansion (divided by the period).
 
-### Main statements (general functions)
+## Main statements (general functions)
 
 * `UpperHalfPlane.le_orderAtInfty_iff`: the order is at least `t` iff there is an exponential
   bound at every rate `s < t`.
 * `orderAtInfty_eq_of_isTheta`: matching exponential upper and lower bounds determine the order at
   infinity.
 
-### Main statements (periodic holomorphic functions)
+## Main statements (periodic holomorphic functions)
 
 Here the functions are holomorphic on `ℍ`, bounded at infinity, and periodic with positive
 period `h`. (The obvious examples are modular forms, but we keep the hypotheses un-bundled, since
@@ -131,7 +135,7 @@ lemma orderAtInfty_comp_equiv (e : ℍ ≃ ℍ) {a : ℝ} (ha : 0 < a) (he : ∀
       grind
   refine le_antisymm (iSup_le fun t ↦ ?_) ?_
   · rw [← EReal.div_le_iff_le_mul (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a), ← EReal.coe_div]
-    exact le_orderAtInfty_of_isBigO ((hbigO t).mp t.2)
+    exact le_orderAtInfty_of_isBigO ((hbigO t).mp t.property)
   · rw [EReal.mul_comm, ← EReal.le_div_iff_mul_le (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a)]
     refine iSup_le fun ⟨s, hs⟩ ↦ ?_
     rw [EReal.le_div_iff_mul_le (EReal.coe_pos.mpr ha) (EReal.coe_ne_top a), ← EReal.coe_mul]
@@ -150,7 +154,7 @@ variable {F : Type*} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] {g : 
 
 lemma _root_.Asymptotics.IsBigO.orderAtInfty_le (hfg : f =O[atImInfty] g) :
     orderAtInfty g ≤ orderAtInfty f :=
-  iSup_le fun t ↦ le_orderAtInfty_of_isBigO (hfg.trans t.2)
+  iSup_le fun t ↦ le_orderAtInfty_of_isBigO (hfg.trans t.property)
 
 lemma _root_.Asymptotics.IsTheta.orderAtInfty_eq (hfg : f =Θ[atImInfty] g) :
     orderAtInfty f = orderAtInfty g :=

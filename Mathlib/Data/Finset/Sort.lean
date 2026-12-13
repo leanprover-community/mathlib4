@@ -8,9 +8,12 @@ module
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Multiset.Sort
-public import Mathlib.Order.RelIso.Set
 
 import Mathlib.Data.List.Pairwise
+import Mathlib.Order.RelIso.Set
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Construct a sorted list from a finset.
@@ -24,8 +27,7 @@ open Multiset Nat
 
 variable {α β : Type*}
 
-/-! ### sort -/
-
+/-! ## sort -/
 
 section sort
 
@@ -213,13 +215,13 @@ theorem orderIsoOfFin_symm_apply (s : Finset α) {k : ℕ} (h : s.card = k) (x :
   rfl
 
 theorem orderEmbOfFin_apply (s : Finset α) {k : ℕ} (h : s.card = k) (i : Fin k) :
-    s.orderEmbOfFin h i = s.sort[i]'(by rw [length_sort, h]; exact i.2) :=
+    s.orderEmbOfFin h i = s.sort[i]'(by rw [length_sort, h]; exact i.isLt) :=
   rfl
 
 @[simp]
 theorem orderEmbOfFin_mem (s : Finset α) {k : ℕ} (h : s.card = k) (i : Fin k) :
     s.orderEmbOfFin h i ∈ s :=
-  (s.orderIsoOfFin h i).2
+  (s.orderIsoOfFin h i).property
 
 @[simp]
 theorem range_orderEmbOfFin (s : Finset α) {k : ℕ} (h : s.card = k) :

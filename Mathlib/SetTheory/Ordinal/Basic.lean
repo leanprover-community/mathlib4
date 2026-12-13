@@ -36,7 +36,6 @@ initial segment (or, equivalently, in any way). This total order is well founded
   and so that the omega function can be named `Ordinal.omega`. This definition is universe
   polymorphic: `Ordinal.omega0.{u} : Ordinal.{u}` (contrast with `ℕ : Type`, which lives in
   a specific universe). In some cases the universe level has to be given explicitly.
-
 * `o₁ + o₂` is the order on the disjoint union of `o₁` and `o₂` obtained by declaring that
   every element of `o₁` is smaller than every element of `o₂`.
   The main properties of addition (and the other operations on ordinals) are stated and proved in
@@ -71,7 +70,6 @@ variable {α : Type u} {β : Type v} {γ : Type w}
   {r : α → α → Prop} {s : β → β → Prop} {t : γ → γ → Prop}
 
 /-! ### Definition of ordinals -/
-
 
 /-- Bundled structure registering a well order on a type. Ordinals will be defined as a quotient
 of this type. -/
@@ -136,9 +134,6 @@ theorem _root_.RelIso.ordinalType_congr {α β} {r : α → α → Prop} {s : β
     [IsWellOrder α r] [IsWellOrder β s] (h : r ≃r s) : type r = type s :=
   type_eq.2 ⟨h⟩
 
-@[deprecated (since := "2026-05-25")]
-alias _root_.RelIso.ordinal_type_eq := RelIso.ordinalType_congr
-
 theorem _root_.OrderIso.ordinalType_congr {α β} [LinearOrder α] [LinearOrder β]
     [WellFoundedLT α] [WellFoundedLT β] (h : α ≃o β) : typeLT α = typeLT β :=
   h.toRelIsoLT.ordinalType_congr
@@ -184,33 +179,35 @@ theorem type_unit : type (@emptyRelation Unit) = 1 :=
 instance instNeZeroOne : NeZero (1 : Ordinal) :=
   ⟨type_ne_zero_of_nonempty _⟩
 
-@[deprecated _root_.one_ne_zero +typeChanged (since := "2026-05-12")]
-protected theorem one_ne_zero : (1 : Ordinal) ≠ 0 :=
-  _root_.one_ne_zero
-
 instance nontrivial : Nontrivial Ordinal.{u} :=
   ⟨⟨1, 0, one_ne_zero⟩⟩
 
-/-- `Quotient.inductionOn` specialized to ordinals.
+/--
+`Quotient.inductionOn` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn {motive : Ordinal → Prop} (o : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r], motive (type r)) : motive o :=
   Quot.inductionOn o fun ⟨α, r, _⟩ ↦ type α r
 
-/-- `Quotient.inductionOn₂` specialized to ordinals.
+/--
+`Quotient.inductionOn₂` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn₂ {motive : Ordinal → Ordinal → Prop} (o₁ o₂ : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r] (β s) [IsWellOrder β s], motive (type r) (type s)) :
     motive o₁ o₂ :=
   Quotient.inductionOn₂ o₁ o₂ fun ⟨α, r, _⟩ ⟨β, s, _⟩ ↦ type α r β s
 
-/-- `Quotient.inductionOn₃` specialized to ordinals.
+/--
+`Quotient.inductionOn₃` specialized to ordinals.
 
-Not to be confused with well-founded induction `WellFoundedLT.induction`. -/
+Not to be confused with well-founded induction `WellFoundedLT.induction`.
+-/
 @[elab_as_elim]
 theorem inductionOn₃ {motive : Ordinal → Ordinal → Ordinal → Prop} (o₁ o₂ o₃ : Ordinal)
     (type : ∀ (α r) [IsWellOrder α r] (β s) [IsWellOrder β s] (γ t) [IsWellOrder γ t],
@@ -225,10 +222,12 @@ theorem inductionOnWellOrder {motive : Ordinal → Prop} (o : Ordinal)
   inductionOn o fun α r wo ↦ @type α (linearOrderOfSTO r) wo.wf
 
 open scoped Classical in
-/-- To define a function on ordinals, it suffices to define them on order types of well-orders.
+/--
+To define a function on ordinals, it suffices to define them on order types of well-orders.
 
 Since `LinearOrder` is data-carrying, `liftOnWellOrder_type` is not a definitional equality, unlike
-`Quotient.liftOn_mk` which is always def-eq. -/
+`Quotient.liftOn_mk` which is always def-eq.
+-/
 def liftOnWellOrder {δ : Sort v} (o : Ordinal) (f : ∀ (α) [LinearOrder α] [WellFoundedLT α], δ)
     (c : ∀ (α) [LinearOrder α] [WellFoundedLT α] (β) [LinearOrder β] [WellFoundedLT β],
       typeLT α = typeLT β → f α = f β) : δ :=
@@ -254,9 +253,9 @@ theorem liftOnWellOrder_type {δ : Sort v} (f : ∀ (α) [LinearOrder α] [WellF
 For `Ordinal`:
 
 * less-equal is defined such that well orders `r` and `s` satisfy `type r ≤ type s` if there exists
-  a function embedding `r` as an *initial* segment of `s`.
+  a function embedding `r` as an _initial_ segment of `s`.
 * less-than is defined such that well orders `r` and `s` satisfy `type r < type s` if there exists
-  a function embedding `r` as a *principal* segment of `s`.
+  a function embedding `r` as a _principal_ segment of `s`.
 
 Note that most of the relevant results on initial and principal segments are proved in the
 `Mathlib/Order/InitialSeg.lean` file.
@@ -400,11 +399,13 @@ theorem type_Iio_lt [LinearOrder α] [WellFoundedLT α] (x : α) :
     type (α := Iio x) LT.lt = typein LT.lt x :=
   rfl
 
-/-- A well order `r` is order-isomorphic to the set of ordinals smaller than `type r`.
+/--
+A well order `r` is order-isomorphic to the set of ordinals smaller than `type r`.
 `enum r ⟨o, h⟩` is the `o`-th element of `α` ordered by `r`.
 
 That is, `enum` maps an initial segment of the ordinals, those less than the order type of `r`, to
-the elements of `α`. -/
+the elements of `α`.
+-/
 @[simps! symm_apply_coe]
 def enum (r : α → α → Prop) [IsWellOrder α r] : (· < · : Iio (type r) → Iio (type r) → Prop) ≃r r :=
   (typein r).subrelIso
@@ -524,7 +525,7 @@ theorem mk_le_of_forall_mk_setOfPred_lt {α β : Type u} {c : Cardinal}
   let : LinearOrder α := LinearOrder.lift' f hf
   have := OrderEmbedding.wellFoundedLT ⟨⟨f, hf⟩, .rfl⟩
   have hi (x) : #(Iio x) ≤ #(Iio (f x)) :=
-    Embedding.cardinal_le ⟨fun y ↦ ⟨f y, y.2⟩, fun _ ↦ by grind⟩
+    Embedding.cardinal_le ⟨fun y ↦ ⟨f y, y.property⟩, fun _ ↦ by grind⟩
   rw [← card_type (· < ·), ← card_type (· < ·)]
   refine Ordinal.card_le_card <| le_of_forall_lt fun d hd ↦ ?_
   obtain ⟨a, rfl⟩ := typein_surj (· < ·) hd
@@ -566,17 +567,21 @@ theorem type_lift_preimage (r : α → α → Prop) [IsWellOrder α r]
     (f : β ≃ α) : lift.{u} (type (f ⁻¹'o r)) = lift.{v} (type r) :=
   (RelIso.preimage f r).ordinal_lift_type_eq
 
-/-- `lift.{max u v, u}` equals `lift.{v, u}`.
+/--
+`lift.{max u v, u}` equals `lift.{v, u}`.
 
-Unfortunately, the simp lemma doesn't seem to work. -/
+Unfortunately, the simp lemma doesn't seem to work.
+-/
 theorem lift_umax : lift.{max u v, u} = lift.{v, u} :=
   funext fun a =>
     inductionOn a fun _ r _ =>
       Quotient.sound ⟨(RelIso.preimage Equiv.ulift r).trans (RelIso.preimage Equiv.ulift r).symm⟩
 
-/-- An ordinal lifted to a lower or equal universe equals itself.
+/--
+An ordinal lifted to a lower or equal universe equals itself.
 
-Unfortunately, the simp lemma doesn't work. -/
+Unfortunately, the simp lemma doesn't work.
+-/
 theorem lift_id' (a : Ordinal) : lift a = a :=
   inductionOn a fun _ r _ => Quotient.sound ⟨RelIso.preimage Equiv.ulift r⟩
 
@@ -790,7 +795,6 @@ the addition, together with properties of the other operations, are proved in
 `Mathlib/SetTheory/Ordinal/Arithmetic.lean`.
 -/
 
-
 /-- `o₁ + o₂` is the order on the disjoint union of `o₁` and `o₂` obtained by declaring that
 every element of `o₁` is smaller than every element of `o₂`. -/
 instance add : Add Ordinal.{u} :=
@@ -864,22 +868,6 @@ instance canonicallyOrderedAdd : CanonicallyOrderedAdd Ordinal where
   le_add_self a b := by simpa using add_le_add_left bot_le a
   le_self_add a b := by simpa using add_le_add_right bot_le a
 
-@[deprecated zero_max +typeChanged (since := "2026-05-07")]
-theorem max_zero_left : ∀ a : Ordinal, max 0 a = a :=
-  zero_max
-
-@[deprecated max_zero +typeChanged (since := "2026-05-07")]
-theorem max_zero_right : ∀ a : Ordinal, max a 0 = a :=
-  max_zero
-
-@[deprecated _root_.max_eq_zero +typeChanged (since := "2026-05-07")]
-protected theorem max_eq_zero {a b : Ordinal} : max a b = 0 ↔ a = 0 ∧ b = 0 :=
-  max_eq_zero
-
-@[simp]
-theorem sInf_empty : sInf (∅ : Set Ordinal) = 0 :=
-  dite_eq_right Set.not_nonempty_empty
-
 /-! ### Successor order properties -/
 
 private theorem succ_le_iff' {a b : Ordinal} : a + 1 ≤ b ↔ a < b := by
@@ -892,18 +880,18 @@ private theorem succ_le_iff' {a b : Ordinal} : a + 1 ≤ b ↔ a < b := by
 instance : NoMaxOrder Ordinal :=
   ⟨fun _ => ⟨_, succ_le_iff'.1 le_rfl⟩⟩
 
+@[simp]
+theorem sInf_empty : sInf (∅ : Set Ordinal) = 0 :=
+  dite_eq_right fun ⟨_, h⟩ ↦ not_isTop _ (isGLB_empty_iff.mp h)
+
 instance : SuccOrder Ordinal.{u} :=
   SuccOrder.ofSuccLeIff (fun o => o + 1) (by exact succ_le_iff')
 
 instance : SuccAddOrder Ordinal := ⟨fun _ => rfl⟩
 
-@[deprecated Nat.cast_add_one +typeChanged (since := "2026-05-21")]
-theorem natCast_succ (n : ℕ) : ↑n.succ = succ (n : Ordinal) :=
-  n.cast_add_one
-
 instance uniqueIioOne : Unique (Iio (1 : Ordinal)) where
   default := ⟨0, zero_lt_one' Ordinal⟩
-  uniq a := Subtype.ext <| lt_one_iff.1 a.2
+  uniq a := Subtype.ext <| lt_one_iff.1 a.property
 
 @[simp]
 theorem Iio_one_default_eq : (default : Iio (1 : Ordinal)) = ⟨0, zero_lt_one' Ordinal⟩ :=
@@ -978,20 +966,21 @@ open Ordinal
 /-- The ordinal corresponding to a cardinal `c` is the least ordinal whose cardinal is `c`. -/
 @[no_expose]
 def ord (c : Cardinal) : Ordinal :=
-  Quot.liftOn c (fun α : Type u => ⨅ r : { r // IsWellOrder α r }, @type α r.1 r.2) <| by
+  Quot.liftOn c (fun α : Type u => ⨅ r : { r // IsWellOrder α r }, @type α r.val r.property) <| by
   rintro α β ⟨f⟩
   refine congr_arg sInf <| ext fun o ↦ ⟨?_, ?_⟩ <;>
     rintro ⟨⟨r, hr⟩, rfl⟩ <;>
     refine ⟨⟨_, RelIso.IsWellOrder.preimage r ?_⟩, type_preimage _ _⟩
   exacts [f.symm, f]
 
-theorem ord_eq_iInf (α : Type u) : ord #α = ⨅ r : { r // IsWellOrder α r }, @type α r.1 r.2 :=
+theorem ord_eq_iInf (α : Type u) :
+    ord #α = ⨅ r : { r // IsWellOrder α r }, @type α r.val r.property :=
   (rfl)
 
 /-- There exists a well-order on `α` whose order type is exactly `ord #α`. -/
 theorem exists_ord_eq (α) : ∃ (r : α → α → Prop) (_ : IsWellOrder α r), ord #α = type r :=
-  let ⟨r, wo⟩ := ciInf_mem fun r : { r // IsWellOrder α r } => @type α r.1 r.2
-  ⟨r.1, r.2, wo.symm⟩
+  let ⟨r, wo⟩ := ciInf_mem fun r : { r // IsWellOrder α r } => @type α r.val r.property
+  ⟨r.val, r.property, wo.symm⟩
 
 /-- There exists a well-order on `α` whose order type is exactly `ord #α`. -/
 theorem exists_ord_eq_type_lt (α) :
@@ -1114,7 +1103,7 @@ theorem ord_aleph0 : ord.{u} ℵ₀ = ω := by
   refine le_antisymm (ord_le.2 le_rfl) <| le_of_forall_lt fun o h ↦ ?_
   rcases Ordinal.lt_lift_iff.1 h with ⟨o, ho, rfl⟩
   rw [lt_ord, ← lift_card, lift_lt_aleph0, ← typein_enum _ ho]
-  exact lt_aleph0_iff_fintype.2 ⟨Set.fintypeLTNat _⟩
+  exact (Set.finite_Iio_nat _).mk_lt_aleph0
 
 @[simp]
 theorem lift_ord (c) : Ordinal.lift.{u, v} (ord c) = ord (lift.{u, v} c) := by
@@ -1307,7 +1296,7 @@ ordered by `r`, when `s` is finite. See `card_typein_min_le_mk` for the `Ordinal
 theorem not_lt_enum_ord_mk_min_compl [IsWellOrder α r] {s : Set α} (hfin : s.Finite)
     (h : sᶜ.Nonempty) :
     ¬r (enum r ⟨#s |>.ord, ord_mk_lt_type r hfin h⟩) (IsWellOrder.wf.min (r := r) sᶜ h) := by
-  grw [← typein_le_typein, typein_enum, Cardinal.le_ord_iff_card_le_of_lt_aleph0 _ hfin.lt_aleph0,
+  grw [← typein_le_typein, typein_enum, le_ord_iff_card_le_of_lt_aleph0 _ hfin.mk_lt_aleph0,
     card_typein_min_le_mk]
 
 theorem finite_toType_of_lt_omega0 {o} (h : o < ω) : Finite (ToType o) := by

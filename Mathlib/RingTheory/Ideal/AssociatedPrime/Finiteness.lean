@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely generated module over Noetherian ring have finitely many associated primes.
 
@@ -25,9 +28,9 @@ associated primes.
 * `IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`: If a property on
   finitely generated modules over a Noetherian ring satisfies that:
 
-  - it holds for zero module,
-  - it holds for any module isomorphic to some `A ⧸ p` where `p` is a prime ideal of `A`,
-  - it is stable by short exact sequences,
+  * it holds for zero module,
+  * it holds for any module isomorphic to some `A ⧸ p` where `p` is a prime ideal of `A`,
+  * it is stable by short exact sequences,
 
   then the property holds for every finitely generated modules.
 
@@ -64,14 +67,14 @@ theorem Submodule.isQuotientEquivQuotientPrime_iff {N₁ N₂ : Submodule A M} :
         Ideal.Quotient.eq_zero_iff_mem]
     · refine le_antisymm ?_ (sup_le h ((span_singleton_le_iff_mem _ _).mpr hx))
       have : (span A {x}).map N₁.mkQ = ((span A {1}).map e.symm.toLinearMap).map f := by
-        simp only [map_span, Set.image_singleton, hx'', LinearEquiv.coe_coe]
+        simp only [map_span, Set.image_singleton, hx'', LinearEquiv.coe_toLinearMap]
       rw [← N₁.ker_mkQ, sup_comm, ← comap_map_eq, ← map_le_iff_le_comap, this]
       simp [hf₂, Ideal.Quotient.span_singleton_one]
   · have hxN₂ : x ∈ N₂ := (le_sup_right.trans_eq hx'.symm) (mem_span_singleton_self x)
     refine ⟨.symm (.ofBijective (Submodule.mapQ _ _ (toSpanSingleton A _ ⟨x, hxN₂⟩) ?_) ⟨?_, ?_⟩)⟩
-    · simp [IsConcreteLE.le_iff, ← Quotient.mk_smul, submoduleOf]
+    · simp [le_iff_mem_imp_mem, ← Quotient.mk_smul, submoduleOf]
     · refine ker_eq_bot.mp (ker_liftQ_eq_bot _ _ _ ?_)
-      simp [← Quotient.mk_smul, IsConcreteLE.le_iff, submoduleOf]
+      simp [← Quotient.mk_smul, le_iff_mem_imp_mem, submoduleOf]
     · rw [mapQ, ← range_eq_top, range_liftQ, range_comp]
       have := congr($(hx').submoduleOf N₂)
       rw [submoduleOf_self, submoduleOf_sup_of_le (by simp_all) (by simp_all),
@@ -100,10 +103,10 @@ theorem IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime :
 
 /-- If a property on finitely generated modules over a Noetherian ring satisfies that:
 
-- it holds for zero module (it's formalized as it holds for any module which is subsingleton),
-- it holds for `A ⧸ p` for every prime ideal `p` of `A` (to avoid universe problem,
+* it holds for zero module (it's formalized as it holds for any module which is subsingleton),
+* it holds for `A ⧸ p` for every prime ideal `p` of `A` (to avoid universe problem,
   it's formalized as it holds for any module isomorphic to `A ⧸ p`),
-- it is stable by short exact sequences,
+* it is stable by short exact sequences,
 
 then the property holds for every finitely generated modules.
 
@@ -179,14 +182,16 @@ instance [IsFractionRing A A] : Finite (MaximalSpectrum A) :=
 
 variable {A}
 
-/-- An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
+/--
+An ideal consisting of zero divisors in a commutative Noetherian ring is annihilated by
 some nonzero element. This is not true in general for finitely generated modules in commutative
 rings, see https://math.stackexchange.com/q/1189814 and http://dx.doi.org/10.2140/pjm.1979.83.375
 (keywords: Property (A), Quentel's Condition (C)).
 
 It is also not true that every finitely generated module over every commutative Noetherian ring
 is annihilated by some nonzero element if each element is annihilated by some nonzero element,
-see https://math.stackexchange.com/a/3187153. -/
+see https://math.stackexchange.com/a/3187153.
+-/
 theorem Ideal.bot_lt_annihilator_of_disjoint_nonZeroDivisors {I : Ideal A}
     (h : Disjoint (I : Set A) (nonZeroDivisors A)) : ⊥ < Module.annihilator A I := by
   obtain ⟨P, h, hP⟩ : ∃ P ∈ associatedPrimes A A, I ≤ P :=
@@ -195,8 +200,8 @@ theorem Ideal.bot_lt_annihilator_of_disjoint_nonZeroDivisors {I : Ideal A}
     biUnion_associatedPrimes_eq_compl_nonZeroDivisors A ▸ h.subset_compl_right
   rw [AssociatedPrimes.mem_iff, isAssociatedPrime_iff] at h
   obtain ⟨prime, x, rfl⟩ := h
-  exact IsConcreteLE.lt_iff_le_and_exists.mpr ⟨bot_le, x, Submodule.mem_annihilator.mpr <| by
-    simpa only [smul_eq_mul, mul_comm x, IsConcreteLE.le_iff,
+  exact lt_iff_le_and_exists_mem_notMem.mpr ⟨bot_le, x, Submodule.mem_annihilator.mpr <| by
+    simpa only [smul_eq_mul, mul_comm x, le_iff_mem_imp_mem,
       Submodule.mem_colon_singleton] using! hP,
       fun h : x = 0 ↦ prime.ne_top <| by simp [h]⟩
 

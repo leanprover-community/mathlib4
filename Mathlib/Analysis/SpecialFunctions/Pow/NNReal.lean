@@ -12,10 +12,14 @@ public import Mathlib.Tactic.Rify
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Power function on `ℝ≥0` and `ℝ≥0∞`
 
 We construct the power functions `x ^ y` where
+
 * `x` is a nonnegative real number and `y` is a real number;
 * `x` is a number from `[0, +∞]` (a.k.a. `ℝ≥0∞`) and `y` is a real number.
 
@@ -35,7 +39,7 @@ variable {x : ℝ≥0} {w y z : ℝ}
 restriction of the real power function. For `x > 0`, it is equal to `exp (y log x)`. For `x = 0`,
 one sets `0 ^ 0 = 1` and `0 ^ y = 0` for `y ≠ 0`. -/
 noncomputable def rpow (x : ℝ≥0) (y : ℝ) : ℝ≥0 :=
-  ⟨(x : ℝ) ^ y, Real.rpow_nonneg x.2 y⟩
+  ⟨(x : ℝ) ^ y, Real.rpow_nonneg x.val_nonneg y⟩
 
 noncomputable instance : Pow ℝ≥0 ℝ :=
   ⟨rpow⟩
@@ -57,7 +61,7 @@ theorem rpow_zero_pos (x : ℝ≥0) : 0 < x ^ (0 : ℝ) := by rw [rpow_zero]; ex
 @[simp]
 theorem rpow_eq_zero_iff {x : ℝ≥0} {y : ℝ} : x ^ y = 0 ↔ x = 0 ∧ y ≠ 0 := by
   rw [← NNReal.coe_inj, coe_rpow, ← NNReal.coe_eq_zero]
-  exact Real.rpow_eq_zero_iff_of_nonneg x.2
+  exact Real.rpow_eq_zero_iff_of_nonneg x.val_nonneg
 
 lemma rpow_eq_zero (hy : y ≠ 0) : x ^ y = 0 ↔ x = 0 := by simp [hy]
 
@@ -73,7 +77,7 @@ theorem rpow_one (x : ℝ≥0) : x ^ (1 : ℝ) = x :=
   NNReal.eq <| Real.rpow_one _
 
 lemma rpow_neg (x : ℝ≥0) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹ :=
-  NNReal.eq <| Real.rpow_neg x.2 _
+  NNReal.eq <| Real.rpow_neg x.val_nonneg _
 
 @[simp, norm_cast]
 lemma rpow_natCast (x : ℝ≥0) (n : ℕ) : x ^ (n : ℝ) = x ^ n :=
@@ -92,7 +96,7 @@ theorem rpow_add {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y + z) = x ^ y 
   NNReal.eq <| Real.rpow_add ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hx) _ _
 
 theorem rpow_add' (h : y + z ≠ 0) (x : ℝ≥0) : x ^ (y + z) = x ^ y * x ^ z :=
-  NNReal.eq <| Real.rpow_add' x.2 h
+  NNReal.eq <| Real.rpow_add' x.val_nonneg h
 
 lemma rpow_add_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_intCast (mod_cast hx) _ _
@@ -100,23 +104,23 @@ lemma rpow_add_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y + n) = x ^ y 
 lemma rpow_add_natCast (hx : x ≠ 0) (y : ℝ) (n : ℕ) : x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_natCast (mod_cast hx) _ _
 
-lemma rpow_sub_intCast (hx : x ≠ 0) (y : ℝ) (n : ℕ) : x ^ (y - n) = x ^ y / x ^ n := by
+lemma rpow_sub_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_intCast (mod_cast hx) _ _
 
 lemma rpow_sub_natCast (hx : x ≠ 0) (y : ℝ) (n : ℕ) : x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_natCast (mod_cast hx) _ _
 
 lemma rpow_add_intCast' {n : ℤ} (h : y + n ≠ 0) (x : ℝ≥0) : x ^ (y + n) = x ^ y * x ^ n := by
-  ext; exact Real.rpow_add_intCast' (mod_cast x.2) h
+  ext; exact Real.rpow_add_intCast' (mod_cast x.val_nonneg) h
 
 lemma rpow_add_natCast' {n : ℕ} (h : y + n ≠ 0) (x : ℝ≥0) : x ^ (y + n) = x ^ y * x ^ n := by
-  ext; exact Real.rpow_add_natCast' (mod_cast x.2) h
+  ext; exact Real.rpow_add_natCast' (mod_cast x.val_nonneg) h
 
 lemma rpow_sub_intCast' {n : ℤ} (h : y - n ≠ 0) (x : ℝ≥0) : x ^ (y - n) = x ^ y / x ^ n := by
-  ext; exact Real.rpow_sub_intCast' (mod_cast x.2) h
+  ext; exact Real.rpow_sub_intCast' (mod_cast x.val_nonneg) h
 
 lemma rpow_sub_natCast' {n : ℕ} (h : y - n ≠ 0) (x : ℝ≥0) : x ^ (y - n) = x ^ y / x ^ n := by
-  ext; exact Real.rpow_sub_natCast' (mod_cast x.2) h
+  ext; exact Real.rpow_sub_natCast' (mod_cast x.val_nonneg) h
 
 lemma rpow_add_one (hx : x ≠ 0) (y : ℝ) : x ^ (y + 1) = x ^ y * x := by
   simpa using rpow_add_natCast hx y 1
@@ -132,14 +136,14 @@ lemma rpow_one_add' (h : 1 + y ≠ 0) (x : ℝ≥0) : x ^ (1 + y) = x * x ^ y :=
 
 theorem rpow_add_of_nonneg (x : ℝ≥0) {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
     x ^ (y + z) = x ^ y * x ^ z := by
-  ext; exact Real.rpow_add_of_nonneg x.2 hy hz
+  ext; exact Real.rpow_add_of_nonneg x.val_nonneg hy hz
 
 /-- Variant of `NNReal.rpow_add'` that avoids having to prove `y + z = w` twice. -/
 lemma rpow_of_add_eq (x : ℝ≥0) (hw : w ≠ 0) (h : y + z = w) : x ^ w = x ^ y * x ^ z := by
   rw [← h, rpow_add']; rwa [h]
 
 theorem rpow_mul (x : ℝ≥0) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z :=
-  NNReal.eq <| Real.rpow_mul x.2 y z
+  NNReal.eq <| Real.rpow_mul x.val_nonneg y z
 
 lemma rpow_natCast_mul (x : ℝ≥0) (n : ℕ) (z : ℝ) : x ^ (n * z) = (x ^ n) ^ z := by
   rw [rpow_mul, rpow_natCast]
@@ -159,7 +163,7 @@ theorem rpow_sub {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y - z) = x ^ y 
   NNReal.eq <| Real.rpow_sub ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hx) y z
 
 theorem rpow_sub' (h : y - z ≠ 0) (x : ℝ≥0) : x ^ (y - z) = x ^ y / x ^ z :=
-  NNReal.eq <| Real.rpow_sub' x.2 h
+  NNReal.eq <| Real.rpow_sub' x.val_nonneg h
 
 lemma rpow_sub_one' (h : y - 1 ≠ 0) (x : ℝ≥0) : x ^ (y - 1) = x ^ y / x := by
   rw [rpow_sub' h, rpow_one]
@@ -178,15 +182,15 @@ theorem rpow_self_rpow_inv {y : ℝ} (hy : y ≠ 0) (x : ℝ≥0) : (x ^ (1 / y)
   simp
 
 theorem inv_rpow (x : ℝ≥0) (y : ℝ) : x⁻¹ ^ y = (x ^ y)⁻¹ :=
-  NNReal.eq <| Real.inv_rpow x.2 y
+  NNReal.eq <| Real.inv_rpow x.val_nonneg y
 
 theorem div_rpow (x y : ℝ≥0) (z : ℝ) : (x / y) ^ z = x ^ z / y ^ z :=
-  NNReal.eq <| Real.div_rpow x.2 y.2 z
+  NNReal.eq <| Real.div_rpow x.val_nonneg y.val_nonneg z
 
 theorem sqrt_eq_rpow (x : ℝ≥0) : sqrt x = x ^ (1 / (2 : ℝ)) := by
   refine NNReal.eq ?_
   push_cast
-  exact Real.sqrt_eq_rpow x.1
+  exact Real.sqrt_eq_rpow x.val
 
 @[simp]
 lemma rpow_ofNat (x : ℝ≥0) (n : ℕ) [n.AtLeastTwo] :
@@ -196,7 +200,7 @@ lemma rpow_ofNat (x : ℝ≥0) (n : ℕ) [n.AtLeastTwo] :
 theorem rpow_two (x : ℝ≥0) : x ^ (2 : ℝ) = x ^ 2 := rpow_ofNat x 2
 
 theorem mul_rpow {x y : ℝ≥0} {z : ℝ} : (x * y) ^ z = x ^ z * y ^ z :=
-  NNReal.eq <| Real.mul_rpow x.2 y.2
+  NNReal.eq <| Real.mul_rpow x.val_nonneg y.val_nonneg
 
 /-- `rpow` as a `MonoidHom` -/
 @[simps]
@@ -260,16 +264,16 @@ theorem _root_.Real.finsetProd_rpow
 end Real
 
 @[gcongr] theorem rpow_le_rpow {x y : ℝ≥0} {z : ℝ} (h₁ : x ≤ y) (h₂ : 0 ≤ z) : x ^ z ≤ y ^ z :=
-  Real.rpow_le_rpow x.2 h₁ h₂
+  Real.rpow_le_rpow x.val_nonneg h₁ h₂
 
 @[gcongr] theorem rpow_lt_rpow {x y : ℝ≥0} {z : ℝ} (h₁ : x < y) (h₂ : 0 < z) : x ^ z < y ^ z :=
-  Real.rpow_lt_rpow x.2 h₁ h₂
+  Real.rpow_lt_rpow x.val_nonneg h₁ h₂
 
 theorem rpow_lt_rpow_iff {x y : ℝ≥0} {z : ℝ} (hz : 0 < z) : x ^ z < y ^ z ↔ x < y :=
-  Real.rpow_lt_rpow_iff x.2 y.2 hz
+  Real.rpow_lt_rpow_iff x.val_nonneg y.val_nonneg hz
 
 theorem rpow_le_rpow_iff {x y : ℝ≥0} {z : ℝ} (hz : 0 < z) : x ^ z ≤ y ^ z ↔ x ≤ y :=
-  Real.rpow_le_rpow_iff x.2 y.2 hz
+  Real.rpow_le_rpow_iff x.val_nonneg y.val_nonneg hz
 
 theorem le_rpow_inv_iff {x y : ℝ≥0} {z : ℝ} (hz : 0 < z) : x ≤ y ^ z⁻¹ ↔ x ^ z ≤ y := by
   rw [← rpow_le_rpow_iff hz, ← one_div, rpow_self_rpow_inv hz.ne']
@@ -355,7 +359,7 @@ theorem rpow_lt_one {x : ℝ≥0} {z : ℝ} (hx1 : x < 1) (hz : 0 < z) : x ^ z <
   Real.rpow_lt_one (coe_nonneg x) hx1 hz
 
 theorem rpow_le_one {x : ℝ≥0} {z : ℝ} (hx2 : x ≤ 1) (hz : 0 ≤ z) : x ^ z ≤ 1 :=
-  Real.rpow_le_one x.2 hx2 hz
+  Real.rpow_le_one x.val_nonneg hx2 hz
 
 theorem rpow_lt_one_of_one_lt_of_neg {x : ℝ≥0} {z : ℝ} (hx : 1 < x) (hz : z < 0) : x ^ z < 1 :=
   Real.rpow_lt_one_of_one_lt_of_neg hx hz
@@ -437,11 +441,11 @@ lemma rpow_inv_rpow_eq_iff {y : ℝ} : (x ^ y⁻¹) ^ y = x ↔ y ≠ 0 ∨ x = 
 
 theorem pow_rpow_inv_natCast (x : ℝ≥0) {n : ℕ} (hn : n ≠ 0) : (x ^ n) ^ (n⁻¹ : ℝ) = x := by
   rw [← NNReal.coe_inj, coe_rpow, NNReal.coe_pow]
-  exact Real.pow_rpow_inv_natCast x.2 hn
+  exact Real.pow_rpow_inv_natCast x.val_nonneg hn
 
 theorem rpow_inv_natCast_pow (x : ℝ≥0) {n : ℕ} (hn : n ≠ 0) : (x ^ (n⁻¹ : ℝ)) ^ n = x := by
   rw [← NNReal.coe_inj, NNReal.coe_pow, coe_rpow]
-  exact Real.rpow_inv_natCast_pow x.2 hn
+  exact Real.rpow_inv_natCast_pow x.val_nonneg hn
 
 theorem _root_.Real.toNNReal_rpow_of_nonneg {x y : ℝ} (hx : 0 ≤ x) :
     Real.toNNReal (x ^ y) = Real.toNNReal x ^ y := by
@@ -495,9 +499,10 @@ theorem rpow_eq_pow (x : ℝ≥0∞) (y : ℝ) : rpow x y = x ^ y :=
 
 @[simp]
 theorem rpow_zero {x : ℝ≥0∞} : x ^ (0 : ℝ) = 1 := by
-  cases x <;>
-    · dsimp only [(· ^ ·), Pow.pow, rpow]
-      simp [← none_eq_top]
+  cases x
+  all_goals
+    dsimp only [(· ^ ·), Pow.pow, rpow]
+    simp [← none_eq_top]
 
 theorem rpow_zero_pos (x : ℝ≥0∞) : 0 < x ^ (0 : ℝ) := by rw [rpow_zero]; exact one_pos
 
@@ -513,13 +518,13 @@ theorem top_rpow_of_neg {y : ℝ} (h : y < 0) : (⊤ : ℝ≥0∞) ^ y = 0 := by
 
 @[simp]
 theorem zero_rpow_of_pos {y : ℝ} (h : 0 < y) : (0 : ℝ≥0∞) ^ y = 0 := by
-  rw [← ENNReal.coe_zero, ← ENNReal.some_eq_coe]
+  rw [← ENNReal.coe_zero, ← optionSome_eq_ofNNReal]
   dsimp only [(· ^ ·), rpow, Pow.pow]
   simp [asymm h, ne_of_gt h]
 
 @[simp]
 theorem zero_rpow_of_neg {y : ℝ} (h : y < 0) : (0 : ℝ≥0∞) ^ y = ⊤ := by
-  rw [← ENNReal.coe_zero, ← ENNReal.some_eq_coe]
+  rw [← ENNReal.coe_zero, ← optionSome_eq_ofNNReal]
   dsimp only [(· ^ ·), rpow, Pow.pow]
   simp [h]
 
@@ -537,7 +542,7 @@ theorem zero_rpow_mul_self (y : ℝ) : (0 : ℝ≥0∞) ^ y * (0 : ℝ≥0∞) ^
 
 @[norm_cast]
 theorem coe_rpow_of_ne_zero {x : ℝ≥0} (h : x ≠ 0) (y : ℝ) : (↑(x ^ y) : ℝ≥0∞) = x ^ y := by
-  rw [← ENNReal.some_eq_coe]
+  rw [← optionSome_eq_ofNNReal]
   dsimp only [(· ^ ·), Pow.pow, rpow]
   simp [h]
 
@@ -1074,7 +1079,6 @@ end ENNReal
 -- ## Tactic extensions for powers on `ℝ≥0` and `ℝ≥0∞`
 -- -/
 
-
 -- namespace NormNum
 
 -- theorem nnrpow_pos (a : ℝ≥0) (b : ℝ) (b' : ℕ) (c : ℝ≥0) (hb : b = b') (h : a ^ b' = c) :
@@ -1159,7 +1163,7 @@ end ENNReal
 
 -- end Tactics
 
-/-! ### Positivity extension -/
+/-! ## Positivity extension -/
 
 namespace Mathlib.Meta.Positivity
 open Lean Meta Qq
@@ -1263,13 +1267,14 @@ theorem nnreal_rpow_isRat_eq_inv_nnreal_rpow (a : ℝ≥0) (b : ℝ) (n d : ℕ)
 open Lean
 
 /-- Given proofs
-- that `a` is a natural number `na`;
-- that `b` is a nonnegative rational number `nb / db`;
+* that `a` is a natural number `na`;
+* that `b` is a nonnegative rational number `nb / db`;
 
 returns a tuple of
-- a natural number `r` (result);
-- the same number, as an expression;
-- a proof that `a ^ b = r`.
+
+* a natural number `r` (result);
+* the same number, as an expression;
+* a proof that `a ^ b = r`.
 
 Fails if `na` is not a `db`th power of a natural number.
 -/

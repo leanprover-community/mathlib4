@@ -13,6 +13,9 @@ public import Mathlib.Order.RelSeries
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Krull dimension of a preordered set and height of an element
 
@@ -29,24 +32,17 @@ coheight is defined to be `sup {n | a ≤ a₀ < a₁ < ... < aₙ}` .
 ## Main results
 
 * The Krull dimension is the same as that of the dual order (`krullDim_orderDual`).
-
 * The Krull dimension is the supremum of the heights of the elements (`krullDim_eq_iSup_height`),
   or their coheights (`krullDim_eq_iSup_coheight`), or their sums of height and coheight
   (`krullDim_eq_iSup_height_add_coheight_of_nonempty`)
-
 * The height in the dual order equals the coheight, and vice versa.
-
 * The height is monotone (`height_mono`), and strictly monotone if finite (`height_strictMono`).
-
 * The coheight is antitone (`coheight_anti`), and strictly antitone if finite
   (`coheight_strictAnti`).
-
 * The height is the supremum of the successor of the height of all smaller elements
   (`height_eq_iSup_lt_height`).
-
 * The elements of height zero are the minimal elements (`height_eq_zero`), and the elements of
   height `n` are minimal among those of height `≥ n` (`height_eq_coe_iff_minimal_le_height`).
-
 * Concrete calculations for the height, coheight and Krull dimension in `ℕ`, `ℤ`, `WithTop`,
   `WithBot` and `ℕ∞`.
 
@@ -850,7 +846,7 @@ If `α` is `Nonempty`, then `krullDim_eq_iSup_height_of_nonempty`, with the coer
 -/
 lemma krullDim_eq_iSup_height : krullDim α = ⨆ (a : α), ↑(height a) := by
   cases isEmpty_or_nonempty α with
-  | inl h => rw [krullDim_eq_bot, ciSup_of_empty]
+  | inl h => rw [krullDim_eq_bot, iSup_of_empty]
   | inr h => rw [krullDim_eq_iSup_height_of_nonempty, WithBot.coe_iSup (OrderTop.bddAbove _)]
 
 /--
@@ -862,7 +858,7 @@ If `α` is `Nonempty`, then `krullDim_eq_iSup_coheight_of_nonempty`, with the co
 @[to_dual existing krullDim_eq_iSup_height]
 lemma krullDim_eq_iSup_coheight : krullDim α = ⨆ (a : α), ↑(coheight a) := by
   cases isEmpty_or_nonempty α with
-  | inl h => rw [krullDim_eq_bot, ciSup_of_empty]
+  | inl h => rw [krullDim_eq_bot, iSup_of_empty]
   | inr h => rw [krullDim_eq_iSup_coheight_of_nonempty, WithBot.coe_iSup (OrderTop.bddAbove _)]
 
 @[simp] -- not as useful as a simp lemma as it looks, due to the coe on the left
@@ -887,10 +883,10 @@ lemma height_eq_krullDim_Iic (x : α) : (height x : ℕ∞) = krullDim (Set.Iic 
     simp only [le_top, iSup_pos, ge_iff_le]
     exact le_iSup (fun p ↦ (p.length : ℕ∞)) q
   · apply iSup_le; intro p; apply iSup_le; intro _
-    have mono : StrictMono (fun (y : Set.Iic x) ↦ y.1) := fun _ _ h ↦ h
-    rw [← LTSeries.map_length p (fun x ↦ x.1) mono]
-    refine le_iSup₂ (f := fun p hp ↦ (p.length : ℕ∞)) (p.map (fun x ↦ x.1) mono) ?_
-    exact (p.toFun (Fin.last p.length)).2
+    have mono : StrictMono (fun (y : Set.Iic x) ↦ y.val) := fun _ _ h ↦ h
+    rw [← LTSeries.map_length p (fun x ↦ x.val) mono]
+    refine le_iSup₂ (f := fun p hp ↦ (p.length : ℕ∞)) (p.map (fun x ↦ x.val) mono) ?_
+    exact (p.toFun (Fin.last p.length)).property
 
 lemma coheight_eq_krullDim_Ici {α : Type*} [Preorder α] (x : α) :
     (coheight x : ℕ∞) = krullDim (Set.Ici x) := by
@@ -1099,13 +1095,12 @@ lemma coheight_zero_of_coheight_one_of_strictMono
   have h₁ : coheight (x : WithTop α) = 1 := le_antisymm this (by simp)
   simpa using h₁
 
-
 @[simp] lemma coheight_coe_withBot (x : α) : coheight (x : WithBot α) = coheight x := by
   have := height_coe_withTop (OrderDual.toDual x)
   rw [← height_orderIso (WithTop.toDualBotEquiv (α := α))] at this
   exact this
 
-@[simp] lemma krullDim_WithTop [Nonempty α] : krullDim (WithTop α) = krullDim α + 1 := by
+@[simp] lemma krullDim_withTop [Nonempty α] : krullDim (WithTop α) = krullDim α + 1 := by
   rw [← height_top_eq_krullDim, krullDim_eq_iSup_height_of_nonempty, height_eq_iSup_lt_height]
   norm_cast
   simp_rw [WithTop.lt_top_iff_ne_top]
@@ -1114,11 +1109,13 @@ lemma coheight_zero_of_coheight_one_of_strictMono
   apply Equiv.withTopSubtypeNe.symm.iSup_congr
   simp
 
+@[deprecated (since := "2026-10-27")] alias krullDim_WithTop := krullDim_withTop
+
 @[simp] lemma krullDim_withBot [Nonempty α] : krullDim (WithBot α) = krullDim α + 1 := by
   conv_lhs => rw [← krullDim_orderDual]
   conv_rhs => rw [← krullDim_orderDual]
   rw [krullDim_eq_of_orderIso (WithTop.toDualBotEquiv (α := α)).symm]
-  exact krullDim_WithTop (α := αᵒᵈ)
+  exact krullDim_withTop (α := αᵒᵈ)
 
 @[simp]
 lemma krullDim_enat : krullDim ℕ∞ = ⊤ := by

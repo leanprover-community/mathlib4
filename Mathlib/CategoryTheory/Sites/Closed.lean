@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.Order.Closure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed sieves
 
@@ -36,18 +39,16 @@ that natural closure operators are in bijection with Grothendieck topologies.
   set of sieves on every object which commutes with pullback additionally induces a Grothendieck
   topology, giving a bijection with `CategoryTheory.GrothendieckTopology.closureOperator`.
 
-
 ## Tags
 
 closed sieve, closure, Grothendieck topology
 
 ## References
 
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -68,7 +69,8 @@ def close {X : C} (S : Sieve X) : Sieve X where
 theorem le_close {X : C} (S : Sieve X) : S ≤ J₁.close S :=
   fun _ _ hg => J₁.covering_of_eq_top (S.pullback_eq_top_of_mem hg)
 
-/-- A sieve is closed for the Grothendieck topology if it contains every arrow it covers.
+/--
+A sieve is closed for the Grothendieck topology if it contains every arrow it covers.
 In the case of the usual topology on a topological space, this means that the open cover contains
 every open set which it covers.
 
@@ -167,7 +169,8 @@ def Functor.closedSieves : Subfunctor (Functor.sieves C) where
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The presheaf of `J`-closed sieves is a `J`-sheaf.
-The proof of this is adapted from [MM92], Chapter III, Section 7, Lemma 1.
+The proof of this is adapted from {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III,
+Section 7, Lemma 1.
 -/
 theorem classifier_isSheaf : Presieve.IsSheaf J₁ (Functor.closedSieves J₁).toFunctor := by
   intro X S hS
@@ -196,24 +199,24 @@ theorem classifier_isSheaf : Presieve.IsSheaf J₁ (Functor.closedSieves J₁).t
       apply J₁.arrow_intersect f N S hf (J₁.pullback_stable _ hS)
   · intro x hx
     rw [Presieve.compatible_iff_sieveCompatible] at hx
-    let M := Sieve.bind S fun Y f hf => (x f hf).1
-    have : ∀ ⦃Y⦄ (f : Y ⟶ X) (hf : S f), M.pullback f = (x f hf).1 := by
+    let M := Sieve.bind S fun Y f hf => (x f hf).val
+    have : ∀ ⦃Y⦄ (f : Y ⟶ X) (hf : S f), M.pullback f = (x f hf).val := by
       intro Y f hf
       apply le_antisymm
-      · rintro Z u ⟨W, g, f', hf', hg : (x f' hf').1.arrows _, c⟩
+      · rintro Z u ⟨W, g, f', hf', hg : (x f' hf').val.arrows _, c⟩
         rw [Sieve.mem_iff_pullback_eq_top,
-          ← show (x (u ≫ f) _).1 = (x f hf).1.pullback u from congr($(hx f u hf).val)]
+          ← show (x (u ≫ f) _).val = (x f hf).val.pullback u from congr($(hx f u hf).val)]
         conv_lhs => congr; congr; rw [← c] -- Porting note: Originally `simp_rw [← c]`
-        rw [show (x (g ≫ f') _).1 = _ from congr($(hx f' g hf').val)]
+        rw [show (x (g ≫ f') _).val = _ from congr($(hx f' g hf').val)]
         apply Sieve.pullback_eq_top_of_mem _ hg
-      · apply Sieve.le_pullback_bind S fun Y f hf => (x f hf).1
+      · apply Sieve.le_pullback_bind S fun Y f hf => (x f hf).val
     refine ⟨⟨_, J₁.close_isClosed M⟩, ?_⟩
     intro Y f hf
     dsimp
     ext1
     dsimp
     rw [← J₁.pullback_close, this _ hf]
-    apply le_antisymm (J₁.le_close_of_isClosed le_rfl (x f hf).2) (J₁.le_close _)
+    apply le_antisymm (J₁.le_close_of_isClosed le_rfl (x f hf).property) (J₁.le_close _)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

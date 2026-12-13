@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.Ring.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on `ℝ≥0`
 
@@ -54,20 +57,20 @@ open Filter Finset
 
 @[fun_prop]
 theorem _root_.continuous_real_toNNReal : Continuous Real.toNNReal :=
-  (continuous_id.max continuous_const).subtype_mk _
+  (continuous_id.max continuous_const).nonnegMk _
 
 @[fun_prop]
 theorem _root_.Continuous.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (h : Continuous f) (hf : ∀ x, 0 ≤ f x) : Continuous fun x ↦ NNReal.mk (f x) (hf x) :=
-  .subtype_mk h _
+  h.nonnegMk _
 
 theorem _root_.IsOpenMap.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (h : IsOpenMap f) (hf : ∀ x, 0 ≤ f x) : IsOpenMap fun x ↦ NNReal.mk (f x) (hf x) :=
-  .subtype_mk h _
+  h.nonnegMk _
 
 theorem _root_.IsClosedMap.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (h : IsClosedMap f) (hf : ∀ x, 0 ≤ f x) : IsClosedMap fun x ↦ NNReal.mk (f x) (hf x) :=
-  .subtype_mk h _
+  h.nonnegMk _
 
 /-- `Real.toNNReal` bundled as a continuous map for convenience. -/
 @[simps -fullyApplied]
@@ -85,26 +88,31 @@ theorem map_coe_nhdsGE (x : ℝ≥0) : (𝓝[≥] x).map toReal = 𝓝[≥] ↑x
 lemma _root_.ContinuousOn.ofReal_map_toNNReal {f : ℝ≥0 → ℝ≥0} {s : Set ℝ} {t : Set ℝ≥0}
     (hf : ContinuousOn f t) (h : Set.MapsTo Real.toNNReal s t) :
     ContinuousOn (fun x ↦ f x.toNNReal : ℝ → ℝ) s :=
-  continuous_subtype_val.comp_continuousOn <| hf.comp continuous_real_toNNReal.continuousOn h
+  Nonneg.continuous_val.comp_continuousOn <| hf.comp continuous_real_toNNReal.continuousOn h
 
 @[simp, norm_cast]
 theorem tendsto_coe {f : Filter α} {m : α → ℝ≥0} {x : ℝ≥0} :
     Tendsto (fun a => (m a : ℝ)) f (𝓝 (x : ℝ)) ↔ Tendsto m f (𝓝 x) :=
-  tendsto_subtype_rng.symm
+  Nonneg.isInducing_val.tendsto_nhds_iff.symm
 
 theorem tendsto_coe' {f : Filter α} [NeBot f] {m : α → ℝ≥0} {x : ℝ} :
     Tendsto (fun a => m a : α → ℝ) f (𝓝 x) ↔ ∃ hx : 0 ≤ x, Tendsto m f (𝓝 ⟨x, hx⟩) :=
-  ⟨fun h => ⟨ge_of_tendsto' h fun c => (m c).2, tendsto_coe.1 h⟩, fun ⟨_, hm⟩ => tendsto_coe.2 hm⟩
+  ⟨fun h => ⟨ge_of_tendsto' h fun c => (m c).val_nonneg, tendsto_coe.1 h⟩,
+    fun ⟨_, hm⟩ => tendsto_coe.2 hm⟩
 
-@[simp] theorem map_coe_atTop : map toReal atTop = atTop := map_val_Ici_atTop 0
+@[simp] theorem map_coe_atTop : map toReal atTop = atTop := by
+  have : map ((↑) : Set.Ici (0 : ℝ) → ℝ) (map Nonneg.orderIsoIci atTop) = atTop := by
+    rw [OrderIso.map_atTop, map_val_Ici_atTop]
+  rwa [Filter.map_map] at this
 
 @[simp]
-theorem comap_coe_atTop : comap toReal atTop = atTop := (atTop_Ici_eq 0).symm
+theorem comap_coe_atTop : comap toReal atTop = atTop := by
+  rw [← map_coe_atTop, comap_map NNReal.coe_injective]
 
 @[simp, norm_cast]
 theorem tendsto_coe_atTop {f : Filter α} {m : α → ℝ≥0} :
-    Tendsto (fun a => (m a : ℝ)) f atTop ↔ Tendsto m f atTop :=
-  tendsto_Ici_atTop.symm
+    Tendsto (fun a => (m a : ℝ)) f atTop ↔ Tendsto m f atTop := by
+  rw [← comap_coe_atTop, tendsto_comap_iff, Function.comp_def]
 
 theorem _root_.tendsto_real_toNNReal {f : Filter α} {m : α → ℝ} {x : ℝ} (h : Tendsto m f (𝓝 x)) :
     Tendsto (fun a => Real.toNNReal (m a)) f (𝓝 (Real.toNNReal x)) :=
@@ -138,7 +146,6 @@ theorem nhds_zero : 𝓝 (0 : ℝ≥0) = ⨅ (a : ℝ≥0) (_ : a ≠ 0), 𝓟 (
 theorem nhds_zero_basis : (𝓝 (0 : ℝ≥0)).HasBasis (fun a : ℝ≥0 => 0 < a) fun a => Iio a :=
   nhds_bot_basis
 
-
 @[norm_cast]
 theorem hasSum_coe {f : α → ℝ≥0} {r : ℝ≥0} :
     HasSum (fun a => (f a : ℝ)) (r : ℝ) L ↔ HasSum f r L := by
@@ -162,8 +169,8 @@ theorem summable_coe {f : α → ℝ≥0} :
     (Summable (fun a => (f a : ℝ)) L) ↔ Summable f L := by
   rcases L.neBot_or_eq_bot with _ | hL
   · constructor
-    · exact fun ⟨a, ha⟩ => ⟨⟨a, ha.nonneg fun x => (f x).2⟩, hasSum_coe.1 ha⟩
-    · exact fun ⟨a, ha⟩ => ⟨a.1, hasSum_coe.2 ha⟩
+    · exact fun ⟨a, ha⟩ => ⟨⟨a, ha.nonneg fun x => (f x).val_nonneg⟩, hasSum_coe.1 ha⟩
+    · exact fun ⟨a, ha⟩ => ⟨a.val, hasSum_coe.2 ha⟩
   · simp [Summable, HasSum, hL]
 
 theorem summable_mk {f : α → ℝ} (hf : ∀ n, 0 ≤ f n) :
@@ -251,9 +258,11 @@ namespace ENNReal
 
 attribute [simp] ENNReal.top_pow
 
-/-- `x ↦ x ^ n` as an order isomorphism of `ℝ≥0∞`.
+/--
+`x ↦ x ^ n` as an order isomorphism of `ℝ≥0∞`.
 
-See also `ENNReal.orderIsoRpow`. -/
+See also `ENNReal.orderIsoRpow`.
+-/
 def powOrderIso (n : ℕ) (hn : n ≠ 0) : ℝ≥0∞ ≃o ℝ≥0∞ :=
   (NNReal.powOrderIso n hn).withTopCongr.copy (· ^ n) _
     (by cases n; (· cases hn rfl); ext (_ | _) <;> rfl) rfl

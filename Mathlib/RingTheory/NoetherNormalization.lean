@@ -16,11 +16,13 @@ import Mathlib.Data.List.Indexes
 This file contains a proof by Nagata of the Noether normalization lemma.
 
 ## Main Results
+
 Let `A` be a finitely generated algebra over a field `k`.
 Then there exists a natural number `s` and an injective homomorphism
 from `k[X_0, X_1, ..., X_(s-1)]` to `A` such that `A` is integral over `k[X_0, X_1, ..., X_(s-1)]`.
 
 ## Strategy of the proof
+
 Suppose `f` is a nonzero polynomial in `n+1` variables.
 First, we construct an algebra equivalence `T` from `k[X_0,...,X_n]` to itself such that
 `f` is mapped to a polynomial in `X_0` with invertible leading coefficient.
@@ -32,10 +34,10 @@ See `degreeOf_varChange_ne_of_ne`.
 Secondly, we construct the following maps: let `I` be an ideal containing `f` and
 let `φ : k[X_0,...X_{n-1}] ≃ₐ[k] k[X_1,...X_n][X]` be the natural isomorphism.
 
-- `hom1 : k[X_0,...X_{n-1}] →ₐ[k[X_0,...X_{n-1}]] k[X_1,...X_n][X]/φ(T(I))`
-- `eqv1 : k[X_1,...X_n][X]/φ(T(I)) ≃ₐ[k] k[X_0,...,X_n]/T(I)`
-- `eqv2 : k[X_0,...,X_n]/T(I) ≃ₐ[k] k[X_0,...,X_n]/I`
-- `hom2 : k[X_0,...X_(n-1)] →ₐ[k] k[X_0,...X_n]/I`
+* `hom1 : k[X_0,...X_{n-1}] →ₐ[k[X_0,...X_{n-1}]] k[X_1,...X_n][X]/φ(T(I))`
+* `eqv1 : k[X_1,...X_n][X]/φ(T(I)) ≃ₐ[k] k[X_0,...,X_n]/T(I)`
+* `eqv2 : k[X_0,...,X_n]/T(I) ≃ₐ[k] k[X_0,...,X_n]/I`
+* `hom2 : k[X_0,...X_(n-1)] →ₐ[k] k[X_0,...X_n]/I`
 
 `hom1` is integral because `φ(T(I))` contains a monic polynomial. See `hom1_isIntegral`.
 `hom2` is integral because it's the composition of integral maps. See `hom2_isIntegral`.
@@ -52,6 +54,7 @@ Composing `φ` and `g` we get the desired map since both `φ` and `g` are inject
 * <https://stacks.math.columbia.edu/tag/00OW>
 
 ## TODO
+
 * In the final theorems, consider setting `s` equal to the Krull dimension of `R`.
 -/
 
@@ -73,7 +76,7 @@ private lemma lt_up (vlt : ∀ i, v i < up) : ∀ l ∈ ofFn v, l < up := by
   grind
 
 /-- `r` maps `(i : Fin (n + 1))` to `up ^ i`. -/
-local notation3 "r" => fun (i : Fin (n + 1)) ↦ up ^ i.1
+local notation3 "r" => fun (i : Fin (n + 1)) ↦ up ^ i.val
 
 /-- We construct an algebra map `T1 f c` which maps `X_i` into `X_i + c • X_0 ^ r_i` when `i ≠ 0`
 and `X_0` to `X_0`. -/
@@ -182,8 +185,9 @@ variable (I : Ideal (MvPolynomial (Fin (n + 1)) k))
 /-- `hom1` is a homomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]/φ(T(I))`,
 where `φ` is the isomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]`. -/
 private noncomputable abbrev hom1 : MvPolynomial (Fin n) k →ₐ[MvPolynomial (Fin n) k]
-    (MvPolynomial (Fin n) k)[X] ⧸ (I.map <| varChange f).map (finSuccEquiv k n) :=
-  (Quotient.mkₐ (MvPolynomial (Fin n) k) (map (finSuccEquiv k n) (map (varChange f) I))).comp
+    (MvPolynomial (Fin n) k)[X] ⧸ (I.map <| varChange f).map (finSuccEquiv k n).toRingHom :=
+  (Quotient.mkₐ (MvPolynomial (Fin n) k) (map (finSuccEquiv k n).toRingHom
+    (map (varChange f).toRingHom I))).comp
   (Algebra.ofId (MvPolynomial (Fin n) k) ((MvPolynomial (Fin n) k)[X]))
 
 /-- `hom1 f I` is integral. -/
@@ -195,32 +199,37 @@ private lemma hom1_isIntegral (fne : f ≠ 0) (fi : f ∈ I) : (hom1 f I).IsInte
 /-- `eqv1` is the isomorphism from `k[X_1,...X_n][X]/φ(T(I))`
 to `k[X_0,...,X_n]/T(I)`, induced by `φ`. -/
 private noncomputable abbrev eqv1 :
-    ((MvPolynomial (Fin n) k)[X] ⧸ (I.map (varChange f)).map (finSuccEquiv k n)) ≃ₐ[k]
-    MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f) := quotientEquivAlg
-  ((I.map (varChange f)).map (finSuccEquiv k n)) (I.map (varChange f)) (finSuccEquiv k n).symm <| by
+    ((MvPolynomial (Fin n) k)[X] ⧸
+      (I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom) ≃ₐ[k]
+    MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f).toRingHom := quotientEquivAlg
+  ((I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom)
+    (I.map (varChange f).toRingHom) (finSuccEquiv k n).symm <| by
   set g := (finSuccEquiv k n)
   have : g.symm.toRingEquiv.toRingHom.comp g = RingHom.id _ :=
     g.toRingEquiv.symm_toRingHom_comp_toRingHom
   calc
-    _ = Ideal.map ((RingHom.id _).comp <| varChange f) I := by rw [id_comp, Ideal.map_coe]
-    _ = (I.map (varChange f)).map (RingHom.id _) := by simp only [← Ideal.map_map, Ideal.map_coe]
-    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g) :=
-      congr(Ideal.map $(this.symm) (I.map (varChange f)))
-    _ = _ := by simp [← Ideal.map_map, Ideal.map_coe]
+    _ = Ideal.map ((RingHom.id _).comp <| varChange f) I := by simp
+    _ = (I.map (varChange f)).map (RingHom.id _) := by simp
+    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
+      exact congr(Ideal.map $(this.symm) (I.map (varChange f).toRingHom))
+    _ = _ := by simp [← Ideal.map_map]
 
 /-- `eqv2` is the isomorphism from `k[X_0,...,X_n]/T(I)` into `k[X_0,...,X_n]/I`,
 induced by `T`. -/
 private noncomputable abbrev eqv2 :
-    (MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f)) ≃ₐ[k] MvPolynomial (Fin (n + 1)) k ⧸ I :=
-  quotientEquivAlg (R₁ := k) (I.map (varChange f)) I (varChange f).symm <| by
+    (MvPolynomial (Fin (n + 1)) k ⧸ I.map (varChange f).toRingHom) ≃ₐ[k]
+      MvPolynomial (Fin (n + 1)) k ⧸ I :=
+  quotientEquivAlg (R₁ := k) (I.map (varChange f).toRingHom) I (varChange f).symm <| by
   calc
-    _ = I.map ((varChange f).symm.toRingEquiv.toRingHom.comp (varChange f)) := by
-      have : (varChange f).symm.toRingEquiv.toRingHom.comp (varChange f) = RingHom.id _ :=
+    _ = I.map ((varChange f).symm.toRingHom.comp (varChange f)) := by
+      have : (varChange f).symm.toRingHom.comp (varChange f) = RingHom.id _ :=
         RingEquiv.symm_toRingHom_comp_toRingHom _
       rw [this, Ideal.map_id]
     _ = _ := by
-      rw [← Ideal.map_map, Ideal.map_coe, Ideal.map_coe]
-      exact congrArg _ rfl
+      simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
+        AlgEquiv.symm_toEquiv_eq_symm, RingEquiv.toRingHom_eq_coe, ← Ideal.map_map,
+        AlgEquiv.toRingEquiv_toRingHom]
+      rfl
 
 /-- `hom2` is the composition of maps above, from `k[X_0,...X_(n-1)]` to `k[X_0,...X_n]/I`. -/
 private noncomputable def hom2 : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin (n + 1)) k ⧸ I :=
@@ -263,7 +272,8 @@ theorem exists_integral_inj_algHom_of_quotient (I : Ideal (MvPolynomial (Fin n) 
     · obtain ⟨f, fi, fne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot eqi
       set ϕ := kerLiftAlg <| hom2 f I
       have := Quotient.nontrivial_iff.mpr hi
-      obtain ⟨s, _, g, injg, intg⟩ := hd (ker <| hom2 f I) (ker_ne_top <| hom2 f I)
+      obtain ⟨s, _, g, injg, intg⟩ := hd (ker <| (RingHomClass.toRingHom <| hom2 f I))
+        (ker_ne_top _)
       exact ⟨s, by lia, ϕ.comp g, (ϕ.coe_comp g) ▸ (kerLiftAlg_injective _).comp injg,
         intg.trans g.toRingHom ϕ.toRingHom (hom2_isIntegral f I fne fi).kerLift⟩
 
@@ -280,7 +290,8 @@ theorem exists_integral_inj_algHom_of_fg : ∃ s, ∃ g : (MvPolynomial (Fin s) 
     Function.Injective g ∧ g.IsIntegral := by
   obtain ⟨n, f, fsurj⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp fin
   set ϕ := quotientKerAlgEquivOfSurjective fsurj
-  obtain ⟨s, _, g, injg, intg⟩ := exists_integral_inj_algHom_of_quotient (ker f) (ker_ne_top _)
+  obtain ⟨s, _, g, injg, intg⟩ := exists_integral_inj_algHom_of_quotient
+    (ker (RingHomClass.toRingHom f)) (ker_ne_top _)
   use s, ϕ.toAlgHom.comp g
   simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EmbeddingLike.comp_injective,
     AlgHom.toRingHom_eq_coe]

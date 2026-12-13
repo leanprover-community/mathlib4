@@ -6,10 +6,10 @@ Authors: Kevin Buzzard, Johan Commelin, Patrick Massot, Filippo A. E. Nuccio
 module
 
 public import Mathlib.Algebra.Order.GroupWithZero.Range
-public import Mathlib.Algebra.Ring.Torsion
 public import Mathlib.RingTheory.Ideal.Maps
 
 import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Algebra.Ring.Torsion
 
 /-!
 # The basics of valuation theory.
@@ -20,6 +20,7 @@ following T. Wedhorn's unpublished notes “Adic Spaces” ([wedhorn_adic]).
 The definition of a valuation we use here is Definition 1.22 of [wedhorn_adic].
 A valuation on a ring `R` is a monoid homomorphism `v` to a linearly ordered
 commutative monoid with zero, that in addition satisfies the following two axioms:
+
 * `v 0 = 0`
 * `∀ x y, v (x + y) ≤ max (v x) (v y)`
 
@@ -45,11 +46,10 @@ sense. Note that we use 1.27(iii) of [wedhorn_adic] as the definition of equival
   equivalent valuations.
 * `orderMonoidIso₀` is the ordered isomorphism between the `ValueGroup₀`'s of two
   equivalent valuations.
-
 * `AddValuation R Γ₀`, the type of additive valuations on `R` with values in a
   linearly ordered additive commutative group with a top element, `Γ₀`.
 
-## Implementation Details
+## Implementation notes
 
 `AddValuation R Γ₀` is implemented as `Valuation R (Multiplicative Γ₀)ᵒᵈ`.
 
@@ -75,16 +75,20 @@ section
 
 variable (F R) (Γ₀ : Type*) [LinearOrderedCommMonoidWithZero Γ₀] [Ring R]
 
-/-- The type of `Γ₀`-valued valuations on `R`.
+/--
+The type of `Γ₀`-valued valuations on `R`.
 
-When you extend this structure, make sure to extend `ValuationClass`. -/
+When you extend this structure, make sure to extend `ValuationClass`.
+-/
 structure Valuation extends R →*₀ Γ₀ where
   /-- The valuation of a sum is less than or equal to the maximum of the valuations. -/
   map_add_le_max' : ∀ x y, toFun (x + y) ≤ max (toFun x) (toFun y)
 
-/-- `ValuationClass F α β` states that `F` is a type of valuations.
+/--
+`ValuationClass F α β` states that `F` is a type of valuations.
 
-You should also extend this typeclass when you extend `Valuation`. -/
+You should also extend this typeclass when you extend `Valuation`.
+-/
 class ValuationClass (F) (R Γ₀ : outParam Type*) [LinearOrderedCommMonoidWithZero Γ₀] [Ring R]
     [FunLike F R Γ₀] : Prop
   extends MonoidWithZeroHomClass F R Γ₀ where
@@ -383,8 +387,8 @@ alias OrderMonoidWithZeroHom.ofClass_monotone := ofClass_eq_toMonoidWithZeroHom
 /-- An ordered monoid isomorphism `Γ₀ ≃ Γ'₀` induces an equivalence
 `Valuation R Γ₀ ≃ Valuation R Γ'₀`. -/
 def congr (f : Γ₀ ≃*o Γ'₀) : Valuation R Γ₀ ≃ Valuation R Γ'₀ where
-  toFun := map f
-  invFun := map f.symm
+  toFun := map f.toOrderMonoidWithZeroHom
+  invFun := map f.symm.toOrderMonoidWithZeroHom
   left_inv _ := by ext; simp [map]
   right_inv _ := by ext; simp [map]
 
@@ -556,7 +560,7 @@ lemma restrict_eq_one_iff {x : R} : v.restrict x = 1 ↔ v x = 1 := by
 lemma exists_div_eq_of_unit (γ : (ValueGroup₀ (v : R →*₀ Γ₀))ˣ) :
     ∃ r s, 0 < v r ∧ 0 < v s ∧ v.restrict r / v.restrict s = γ.val := by
   set u := WithZero.unzero (Units.ne_zero γ) with hu_def
-  obtain ⟨a, ⟨ha, x, hax⟩⟩ := (mem_valueGroup_iff_of_comm _).mp u.2
+  obtain ⟨a, ⟨ha, x, hax⟩⟩ := (mem_valueGroup_iff_of_comm _).mp u.property
   have hx : 0 < v x := by
     rw [← restrict_pos_iff, restrict_def, WithZero.pos_iff_ne_zero, ne_eq, restrict₀_eq_zero_iff]
     aesop

@@ -53,11 +53,13 @@ universe u u₁ u₂ v v₁ v₂ v₃ w x y l
 variable {ι : Type u} {β : ι → Type v} {β₁ : ι → Type v₁} {β₂ : ι → Type v₂}
 
 variable (β) in
-/-- A dependent function `Π i, β i` with finite support, with notation `Π₀ i, β i`.
+/--
+A dependent function `Π i, β i` with finite support, with notation `Π₀ i, β i`.
 
 Note that `DFinsupp.support` is the preferred API for accessing the support of the function,
 `DFinsupp.support'` is an implementation detail that aids computability; see the implementation
-notes in this file for more information. -/
+notes in this file for more information.
+-/
 structure DFinsupp [∀ i, Zero (β i)] : Type max u v where mk' ::
   /-- The underlying function of a dependent function with finite support (aka `DFinsupp`). -/
   toFun : ∀ i, β i
@@ -116,7 +118,7 @@ bundled:
 -/
 def mapRange (f : ∀ i, β₁ i → β₂ i) (hf : ∀ i, f i 0 = 0) (x : Π₀ i, β₁ i) : Π₀ i, β₂ i :=
   ⟨fun i => f i (x i),
-    x.support'.map fun s => ⟨s.1, fun i => (s.2 i).imp_right fun h : x i = 0 => by
+    x.support'.map fun s => ⟨s.val, fun i => (s.property i).imp_right fun h : x i = 0 => by
       rw [← hf i, ← h]⟩⟩
 
 @[simp]
@@ -216,7 +218,6 @@ instance hasNatScalar [∀ i, AddMonoid (β i)] : SMul ℕ (Π₀ i, β i) :=
 theorem nsmul_apply [∀ i, AddMonoid (β i)] (b : ℕ) (v : Π₀ i, β i) (i : ι) : (b • v) i = b • v i :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_nsmul [∀ i, AddMonoid (β i)] (b : ℕ) (v : Π₀ i, β i) : ⇑(b • v) = b • ⇑v :=
   rfl
 
@@ -262,7 +263,6 @@ instance hasIntScalar [∀ i, AddGroup (β i)] : SMul ℤ (Π₀ i, β i) :=
 theorem zsmul_apply [∀ i, AddGroup (β i)] (b : ℤ) (v : Π₀ i, β i) (i : ι) : (b • v) i = b • v i :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_zsmul [∀ i, AddGroup (β i)] (b : ℤ) (v : Π₀ i, β i) : ⇑(b • v) = b • ⇑v :=
   rfl
 
@@ -282,7 +282,7 @@ section FilterAndSubtypeDomain
 def filter [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (x : Π₀ i, β i) : Π₀ i, β i :=
   ⟨fun i => if p i then x i else 0,
     x.support'.map fun xs =>
-      ⟨xs.1, fun i => (xs.prop i).imp_right fun H : x i = 0 => by simp only [H, ite_self]⟩⟩
+      ⟨xs.val, fun i => (xs.prop i).imp_right fun H : x i = 0 => by simp only [H, ite_self]⟩⟩
 
 @[simp, grind =]
 theorem filter_apply [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (i : ι) (f : Π₀ i, β i) :
@@ -299,8 +299,6 @@ theorem filter_apply_neg [∀ i, Zero (β i)] {p : ι → Prop} [DecidablePred p
     [DecidablePred p] : (f.filter p + f.filter fun i => ¬p i) = f :=
   ext fun i => by
     simp only [add_apply, filter_apply]; split_ifs <;> simp only [add_zero, zero_add]
-
-@[deprecated (since := "2026-05-04")] alias filter_pos_add_filter_neg := filter_add_filter_not
 
 @[simp]
 theorem filter_zero [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] :
@@ -342,10 +340,11 @@ def subtypeDomain [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (x : 
     Π₀ i : Subtype p, β i :=
   ⟨fun i => x (i : ι),
     x.support'.map fun xs =>
-      ⟨(Multiset.filter p xs.1).attach.map fun j => ⟨j.1, (Multiset.mem_filter.1 j.2).2⟩, fun i =>
+      ⟨(Multiset.filter p xs.val).attach.map fun j =>
+          ⟨j.val, (Multiset.mem_filter.1 j.property).2⟩, fun i =>
         (xs.prop i).imp_left fun H =>
           Multiset.mem_map.2
-            ⟨⟨i, Multiset.mem_filter.2 ⟨H, i.2⟩⟩, Multiset.mem_attach _ _, Subtype.eta _ _⟩⟩⟩
+            ⟨⟨i, Multiset.mem_filter.2 ⟨H, i.property⟩⟩, Multiset.mem_attach _ _, Subtype.eta _ _⟩⟩⟩
 
 @[simp]
 theorem subtypeDomain_zero [∀ i, Zero (β i)] {p : ι → Prop} [DecidablePred p] :
@@ -392,7 +391,7 @@ variable [∀ i, Zero (β i)]
 
 theorem finite_support (f : Π₀ i, β i) : Set.Finite { i | f i ≠ 0 } :=
   Trunc.induction_on f.support' fun xs ↦
-    xs.1.finite_toSet.subset fun i H ↦ ((xs.prop i).resolve_right H)
+    xs.val.finite_toSet.subset fun i H ↦ ((xs.prop i).resolve_right H)
 
 section DecidableEq
 variable [DecidableEq ι]
@@ -559,7 +558,7 @@ end SingleAndZipWith
 /-- Redefine `f i` to be `0`. -/
 def erase (i : ι) (x : Π₀ i, β i) : Π₀ i, β i :=
   ⟨fun j ↦ if j = i then 0 else x.toFun j,
-    x.support'.map fun xs ↦ ⟨xs.1, fun j ↦ (xs.prop j).imp_right (by simp only [·, ite_self])⟩⟩
+    x.support'.map fun xs ↦ ⟨xs.val, fun j ↦ (xs.prop j).imp_right (by simp only [·, ite_self])⟩⟩
 
 @[simp, grind =]
 theorem erase_apply {i j : ι} {f : Π₀ i, β i} : (f.erase i) j = if j = i then 0 else f j :=
@@ -610,15 +609,17 @@ section Update
 
 variable (f : Π₀ i, β i) (i) (b : β i)
 
-/-- Replace the value of a `Π₀ i, β i` at a given point `i : ι` by a given value `b : β i`.
+/--
+Replace the value of a `Π₀ i, β i` at a given point `i : ι` by a given value `b : β i`.
 If `b = 0`, this amounts to removing `i` from the support.
 Otherwise, `i` is added to it.
 
-This is the (dependent) finitely-supported version of `Function.update`. -/
+This is the (dependent) finitely-supported version of `Function.update`.
+-/
 def update : Π₀ i, β i :=
   ⟨Function.update f i b,
     f.support'.map fun s =>
-      ⟨i ::ₘ s.1, fun j => by
+      ⟨i ::ₘ s.val, fun j => by
         rcases eq_or_ne i j with (rfl | hi)
         · simp
         · obtain hj | (hj : f j = 0) := s.prop j
@@ -778,16 +779,16 @@ theorem mk_add [∀ i, AddZeroClass (β i)] {s : Finset ι} {x y : ∀ i : (↑s
   ext fun i => by simp only [add_apply, mk_apply]; split_ifs <;> [rfl; rw [zero_add]]
 
 @[simp]
-theorem mk_zero [∀ i, Zero (β i)] {s : Finset ι} : mk s (0 : ∀ i : (↑s : Set ι), β i.1) = 0 :=
+theorem mk_zero [∀ i, Zero (β i)] {s : Finset ι} : mk s (0 : ∀ i : (↑s : Set ι), β i.val) = 0 :=
   ext fun i => by simp only [mk_apply]; split_ifs <;> rfl
 
 @[simp]
-theorem mk_neg [∀ i, AddGroup (β i)] {s : Finset ι} {x : ∀ i : (↑s : Set ι), β i.1} :
+theorem mk_neg [∀ i, AddGroup (β i)] {s : Finset ι} {x : ∀ i : (↑s : Set ι), β i.val} :
     mk s (-x) = -mk s x :=
   ext fun i => by simp only [neg_apply, mk_apply]; split_ifs <;> [rfl; rw [neg_zero]]
 
 @[simp]
-theorem mk_sub [∀ i, AddGroup (β i)] {s : Finset ι} {x y : ∀ i : (↑s : Set ι), β i.1} :
+theorem mk_sub [∀ i, AddGroup (β i)] {s : Finset ι} {x y : ∀ i : (↑s : Set ι), β i.val} :
     mk s (x - y) = mk s x - mk s y :=
   ext fun i => by simp only [sub_apply, mk_apply]; split_ifs <;> [rfl; rw [sub_zero]]
 
@@ -805,7 +806,7 @@ variable [∀ i, Zero (β i)] [∀ (i) (x : β i), Decidable (x ≠ 0)]
 
 /-- Set `{i | f x ≠ 0}` as a `Finset`. -/
 def support (f : Π₀ i, β i) : Finset ι :=
-  (f.support'.lift fun xs => (Multiset.toFinset xs.1).filter fun i => f i ≠ 0) <| by
+  (f.support'.lift fun xs => (Multiset.toFinset xs.val).filter fun i => f i ≠ 0) <| by
     rintro ⟨sx, hx⟩ ⟨sy, hy⟩
     dsimp only [Subtype.coe_mk, toFun_eq_coe] at *
     ext i; constructor
@@ -817,7 +818,7 @@ def support (f : Π₀ i, β i) : Finset ι :=
       exact Finset.mem_filter.2 ⟨Multiset.mem_toFinset.2 <| (hx i).resolve_right h, h⟩
 
 @[simp]
-theorem support_mk_subset {s : Finset ι} {x : ∀ i : (↑s : Set ι), β i.1} : (mk s x).support ⊆ s :=
+theorem support_mk_subset {s : Finset ι} {x : ∀ i : (↑s : Set ι), β i.val} : (mk s x).support ⊆ s :=
   fun _ H => Multiset.mem_toFinset.1 (Finset.mem_filter.1 H).1
 
 @[simp]
@@ -841,11 +842,11 @@ theorem eq_mk_support (f : Π₀ i, β i) : f = mk f.support fun i => f i := by 
 def subtypeSupportEqEquiv (s : Finset ι) :
     {f : Π₀ i, β i // f.support = s} ≃ ∀ i : s, {x : β i // x ≠ 0} where
   toFun | ⟨f, hf⟩ => fun ⟨i, hi⟩ ↦ ⟨f i, (f.mem_support_toFun i).1 <| hf.symm ▸ hi⟩
-  invFun f := ⟨mk s fun i ↦ (f i).1, Finset.ext fun i ↦ by
+  invFun f := ⟨mk s fun i ↦ (f i).val, Finset.ext fun i ↦ by
     -- TODO: `simp` fails to use `(f _).2` inside `∃ _, _`
     calc
-      i ∈ support (mk s fun i ↦ (f i).1) ↔ ∃ h : i ∈ s, (f ⟨i, h⟩).1 ≠ 0 := by simp
-      _ ↔ ∃ _ : i ∈ s, True := exists_congr fun h ↦ (iff_true _).mpr (f _).2
+      i ∈ support (mk s fun i ↦ (f i).val) ↔ ∃ h : i ∈ s, (f ⟨i, h⟩).val ≠ 0 := by simp
+      _ ↔ ∃ _ : i ∈ s, True := exists_congr fun h ↦ (iff_true _).mpr (f _).property
       _ ↔ i ∈ s := by simp⟩
   left_inv := by
     rintro ⟨f, rfl⟩
@@ -898,8 +899,6 @@ theorem support_subset_iff {s : Set ι} {f : Π₀ i, β i} : ↑f.support ⊆ s
 theorem support_single {i : ι} {b : β i} (hb : b ≠ 0) : (single i b).support = {i} := by
   grind
 
-@[deprecated (since := "2026-05-05")] alias support_single_ne_zero := support_single
-
 theorem support_single_subset {i : ι} {b : β i} : (single i b).support ⊆ {i} :=
   support_mk'_subset
 
@@ -909,7 +908,7 @@ variable [∀ i, Zero (β₁ i)] [∀ i, Zero (β₂ i)]
 
 theorem mapRange_def [∀ (i) (x : β₁ i), Decidable (x ≠ 0)] {f : ∀ i, β₁ i → β₂ i}
     {hf : ∀ i, f i 0 = 0} {g : Π₀ i, β₁ i} :
-    mapRange f hf g = mk g.support fun i => f i.1 (g i.1) := by
+    mapRange f hf g = mk g.support fun i => f i.val (g i.val) := by
   ext
   simp_all
 
@@ -957,7 +956,7 @@ theorem zipWith_def {ι : Type u} {β : ι → Type v} {β₁ : ι → Type v₁
     [dec : DecidableEq ι] [∀ i : ι, Zero (β i)] [∀ i : ι, Zero (β₁ i)] [∀ i : ι, Zero (β₂ i)]
     [∀ (i : ι) (x : β₁ i), Decidable (x ≠ 0)] [∀ (i : ι) (x : β₂ i), Decidable (x ≠ 0)]
     {f : ∀ i, β₁ i → β₂ i → β i} {hf : ∀ i, f i 0 0 = 0} {g₁ : Π₀ i, β₁ i} {g₂ : Π₀ i, β₂ i} :
-    zipWith f hf g₁ g₂ = mk (g₁.support ∪ g₂.support) fun i => f i.1 (g₁ i.1) (g₂ i.1) := by
+    zipWith f hf g₁ g₂ = mk (g₁.support ∪ g₂.support) fun i => f i.val (g₁ i.val) (g₂ i.val) := by
   grind
 
 theorem support_zipWith {f : ∀ i, β₁ i → β₂ i → β i} {hf : ∀ i, f i 0 0 = 0} {g₁ : Π₀ i, β₁ i}
@@ -966,7 +965,8 @@ theorem support_zipWith {f : ∀ i, β₁ i → β₂ i → β i} {hf : ∀ i, f
 
 end MapRangeAndZipWith
 
-theorem erase_def (i : ι) (f : Π₀ i, β i) : f.erase i = mk (f.support.erase i) fun j => f j.1 := by
+theorem erase_def (i : ι) (f : Π₀ i, β i) :
+    f.erase i = mk (f.support.erase i) fun j => f j.val := by
   grind
 
 @[simp]
@@ -993,7 +993,7 @@ section FilterAndSubtypeDomain
 
 variable {p : ι → Prop} [DecidablePred p]
 
-theorem filter_def (f : Π₀ i, β i) : f.filter p = mk (f.support.filter p) fun i => f i.1 := by
+theorem filter_def (f : Π₀ i, β i) : f.filter p = mk (f.support.filter p) fun i => f i.val := by
   grind
 
 @[simp]
@@ -1044,7 +1044,7 @@ noncomputable def comapDomain [∀ i, Zero (β i)] (h : κ → ι) (hh : Functio
   toFun x := f (h x)
   support' :=
     f.support'.map fun s =>
-      ⟨(s.1.finite_toSet.preimage hh.injOn).toFinset.val, fun x =>
+      ⟨(s.val.finite_toSet.preimage hh.injOn).toFinset.val, fun x =>
         (s.prop (h x)).imp_left fun hx => (Set.Finite.mem_toFinset _).mpr hx⟩
 
 @[simp]
@@ -1080,7 +1080,7 @@ def comapDomain' [∀ i, Zero (β i)] (h : κ → ι) {h' : ι → κ} (hh' : Fu
   toFun x := f (h x)
   support' :=
     f.support'.map fun s =>
-      ⟨Multiset.map h' s.1, fun x =>
+      ⟨Multiset.map h' s.val, fun x =>
         (s.prop (h x)).imp_left fun hx => Multiset.mem_map.mpr ⟨_, hx, hh' _⟩⟩
 
 @[simp, grind =]
@@ -1107,9 +1107,11 @@ theorem comapDomain'_single [DecidableEq ι] [DecidableEq κ] [∀ i, Zero (β i
     comapDomain' h hh' (single (h k) x) = single k x := by
   grind
 
-/-- Reindexing terms of a dfinsupp.
+/--
+Reindexing terms of a dfinsupp.
 
-This is the dfinsupp version of `Equiv.piCongrLeft'`. -/
+This is the dfinsupp version of `Equiv.piCongrLeft'`.
+-/
 @[simps apply]
 def equivCongrLeft [∀ i, Zero (β i)] (h : ι ≃ κ) : (Π₀ i, β i) ≃ Π₀ k, β (h.symm k) where
   toFun := comapDomain' h.symm h.right_inv
@@ -1128,14 +1130,16 @@ def equivCongrLeft [∀ i, Zero (β i)] (h : ι ≃ κ) : (Π₀ i, β i) ≃ Π
 
 variable {α : Option ι → Type v}
 
-/-- Adds a term to a dfinsupp, making a dfinsupp indexed by an `Option`.
+/--
+Adds a term to a dfinsupp, making a dfinsupp indexed by an `Option`.
 
-This is the dfinsupp version of `Option.rec`. -/
+This is the dfinsupp version of `Option.rec`.
+-/
 def extendWith [∀ i, Zero (α i)] (a : α none) (f : Π₀ i, α (some i)) : Π₀ i, α i where
   toFun := fun i ↦ match i with | none => a | some _ => f _
   support' :=
     f.support'.map fun s =>
-      ⟨none ::ₘ Multiset.map some s.1, fun i =>
+      ⟨none ::ₘ Multiset.map some s.val, fun i =>
         Option.rec (Or.inl <| Multiset.mem_cons_self _ _)
           (fun i =>
             (s.prop i).imp_left fun h => Multiset.mem_cons_of_mem <| Multiset.mem_map_of_mem _ h)
@@ -1168,9 +1172,11 @@ theorem extendWith_zero [DecidableEq ι] [∀ i, Zero (α i)] (x : α none) :
   · rw [extendWith_none, single_eq_same]
   · rw [extendWith_some, single_eq_of_ne (Option.some_ne_none _), zero_apply]
 
-/-- Bijection obtained by separating the term of index `none` of a dfinsupp over `Option ι`.
+/--
+Bijection obtained by separating the term of index `none` of a dfinsupp over `Option ι`.
 
-This is the dfinsupp version of `Equiv.piOptionEquivProd`. -/
+This is the dfinsupp version of `Equiv.piOptionEquivProd`.
+-/
 @[simps]
 noncomputable def equivProdDFinsupp [∀ i, Zero (α i)] :
     (Π₀ i, α i) ≃ α none × Π₀ i, α (some i) where
@@ -1196,7 +1202,6 @@ end Equiv
 
 The names should match the equivalent bundled `Finsupp.mapRange` definitions.
 -/
-
 
 section MapRange
 
@@ -1234,13 +1239,15 @@ def mapRange.addEquiv (e : ∀ i, β₁ i ≃+ β₂ i) : (Π₀ i, β₁ i) ≃
     toFun := mapRange (fun i x => e i x) fun i => (e i).map_zero
     invFun := mapRange (fun i x => (e i).symm x) fun i => (e i).symm.map_zero
     left_inv := fun x => by
-      rw [← mapRange_comp] <;>
-        · simp_rw [AddEquiv.symm_comp_self]
-          simp
+      rw [← mapRange_comp]
+      all_goals
+        simp_rw [AddEquiv.symm_comp_self]
+        simp
     right_inv := fun x => by
-      rw [← mapRange_comp] <;>
-        · simp_rw [AddEquiv.self_comp_symm]
-          simp }
+      rw [← mapRange_comp]
+      all_goals
+        simp_rw [AddEquiv.self_comp_symm]
+        simp }
 
 @[simp]
 theorem mapRange.addEquiv_refl :

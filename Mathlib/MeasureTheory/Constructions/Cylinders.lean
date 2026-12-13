@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Topology.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # π-systems of cylinders and square cylinders
 
@@ -467,7 +470,7 @@ lemma measurable_update_cylinderEvents_left {a : ι} [DecidableEq ι] {x : X a} 
 
 lemma measurable_restrict_cylinderEvents (Δ : Set ι) :
     Measurable[cylinderEvents (X := X) Δ] (domRestrict Δ) := by
-  rw [@measurable_pi_iff]; exact fun i ↦ measurable_cylinderEvent_apply i.2
+  rw [@measurable_pi_iff]; exact fun i ↦ measurable_cylinderEvent_apply i.property
 
 end cylinderEvents
 
@@ -489,7 +492,7 @@ lemma MeasurableSet.eq_preimage_restrict_countable
   simp only [hf, mem_iUnion, mem_preimage, preimage_iUnion, mem_image]
   refine ⟨fun ⟨i, hi⟩ ↦ ⟨i, x, hi, rfl⟩, fun ⟨n, x', hn, hx⟩ ↦ ⟨n, ?_⟩⟩
   have (x : Π i, α i) : (I n).domRestrict x =
-      (fun (x : Π (i : ⋃ k, I k), α i) (i : I n) ↦ x ⟨i.1, subset_iUnion I n i.2⟩)
+      (fun (x : Π (i : ⋃ k, I k), α i) (i : I n) ↦ x ⟨i.val, subset_iUnion I n i.property⟩)
       ((⋃ k, I k).domRestrict x) := rfl
   rwa [this, ← hx, ← this]
 

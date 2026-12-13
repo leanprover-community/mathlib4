@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of metric spaces, and instances.
 -/
@@ -122,19 +125,29 @@ instance Real.metricSpace : MetricSpace ℝ := .ofT0PseudoMetricSpace ℝ
 
 end Real
 
+namespace Nonneg
+variable {M : Type*} [Zero M] [LE M] [MetricSpace M]
+
+instance : MetricSpace (Nonneg M) where
+  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.1 h
+
+end Nonneg
+
 section NNReal
 
 instance : MetricSpace ℝ≥0 :=
-  inferInstanceAs <| MetricSpace (Subtype _)
+  inferInstanceAs <| MetricSpace (Nonneg ℝ)
 
 theorem NNReal.isUniformEmbedding_coe : IsUniformEmbedding NNReal.toReal :=
-  isUniformEmbedding_subtype_val
+  Nonneg.isUniformEmbedding_val
 
 theorem NNReal.isEmbedding_coe : Topology.IsEmbedding NNReal.toReal :=
   isUniformEmbedding_coe.isEmbedding
 
 theorem NNReal.isClosedEmbedding_coe : Topology.IsClosedEmbedding NNReal.toReal :=
-  isClosed_Ici.isClosedEmbedding_subtypeVal
+  ⟨isEmbedding_coe, by
+    have : Set.range NNReal.toReal = Set.Ici 0 := Nonneg.range_val
+    rw [this]; exact isClosed_Ici⟩
 
 end NNReal
 
@@ -209,18 +222,24 @@ instance SeparationQuotient.instMetricSpace : MetricSpace (SeparationQuotient α
   EMetricSpace.toMetricSpaceOfDist dist (surjective_mk.forall₂.2 fun _ _ ↦ dist_nonneg) <|
     surjective_mk.forall₂.2 edist_dist
 
-theorem nndist_congr_right {x y z : α} (h : nndist x y = 0) :
-    nndist x z = nndist y z := by
+theorem nnDist_congr_right {x y z : α} (h : nnDist x y = 0) :
+    nnDist x z = nnDist y z := by
   apply NNReal.eq
   exact dist_congr_right (congrArg ((↑·) : ℝ≥0 → ℝ) h)
 
-theorem nndist_congr_left {x y z : α} (h : nndist x y = 0) :
-    nndist z x = nndist z y := by
-  simp [nndist_comm, nndist_congr_right h]
+@[deprecated (since := "2026-11-07")] alias nndist_congr_right := nnDist_congr_right
 
-theorem nndist_congr {w x y z : α} (hl : nndist w x = 0) (hr : nndist y z = 0) :
-    nndist w y = nndist x z :=
-  (nndist_congr_right hl).trans (nndist_congr_left hr)
+theorem nnDist_congr_left {x y z : α} (h : nnDist x y = 0) :
+    nnDist z x = nnDist z y := by
+  simp [nnDist_comm, nnDist_congr_right h]
+
+@[deprecated (since := "2026-11-07")] alias nndist_congr_left := nnDist_congr_left
+
+theorem nnDist_congr {w x y z : α} (hl : nnDist w x = 0) (hr : nnDist y z = 0) :
+    nnDist w y = nnDist x z :=
+  (nnDist_congr_right hl).trans (nnDist_congr_left hr)
+
+@[deprecated (since := "2026-11-07")] alias nndist_congr := nnDist_congr
 
 end EqRel
 

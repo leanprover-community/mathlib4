@@ -6,7 +6,11 @@ Authors: Antoine Chambert-Loir
 module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
-public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Division algorithm with respect to monomial orders
 
@@ -18,8 +22,8 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 (with respect to `m`): we assume `hb : ∀ i, IsUnit (m.leadingCoeff (b i))`.
 
 * `MonomialOrder.div hb f` furnishes
-  - a finitely supported family `g : ι →₀ MvPolynomial σ R`
-  - and a “remainder” `r : MvPolynomial σ R`
+  * a finitely supported family `g : ι →₀ MvPolynomial σ R`
+  * and a “remainder” `r : MvPolynomial σ R`
     such that the three properties hold:
     1. One has `f = ∑ (g i) * (b i) + r`
     2. For every `i`, `m.degree ((g i) * (b i)` is less than or equal to that of `f`
@@ -29,16 +33,14 @@ Consider a family of polynomials `b : ι → MvPolynomial σ R` with invertible 
 The proof is done by induction, using two standard constructions
 
 * `MonomialOrder.subLTerm f` deletes the leading term of a polynomial `f`
-
 * `MonomialOrder.reduce hb f` subtracts from `f` the appropriate multiple of `b : MvPolynomial σ R`,
   provided `IsUnit (m.leadingCoeff b)`.
-
 * `MonomialOrder.div_set` is the variant of `MonomialOrder.div` for a set of polynomials.
-
 * `MonomialOrder.div_single` is the variant of `MonomialOrder.div` for a single polynomial.
 
+## References
 
-## Reference : [Becker-Weispfenning1993]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -99,7 +101,7 @@ theorem degree_reduce_lt {f b : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff 
       apply hf
       simp [hf0]
   have H' : (m.reduce hb f).coeff (m.degree f) = 0 := by
-    simp only [reduce, coeff_sub, sub_eq_zero]
+    simp only [reduce, AddMonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero]
     nth_rewrite 3 [H]
     rw [coeff_mul_of_degree_add (m := m), leadingCoeff_monomial, mul_comm, ← mul_assoc,
       IsUnit.mul_val_inv, one_mul, ← leadingCoeff]
@@ -148,8 +150,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
   by_cases hf0 : f = 0
   · refine ⟨0, 0, by simp [hf0], ?_, by simp⟩
     intro b
-    simp only [Finsupp.coe_zero, Pi.zero_apply, mul_zero, degree_zero, map_zero]
-    exact bot_le
+    simp
   by_cases! hf : ∃ i, m.degree (b i) ≤ m.degree f
   · obtain ⟨i, hf⟩ := hf
     have deg_reduce : m.degree (m.reduce (hb i) f) ≺[m] m.degree f := by
@@ -166,7 +167,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
       simp [reduce]
     constructor
     · rintro j
-      simp only [Finsupp.coe_add, Pi.add_apply]
+      simp only [add_apply]
       rw [mul_add]
       apply le_trans degree_add_le
       simp only [sup_le_iff]
@@ -201,8 +202,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
     by_cases hf'0 : m.subLTerm f = 0
     · refine ⟨0, 0, by simp [hf'0], ?_, by simp⟩
       intro b
-      simp only [Finsupp.coe_zero, Pi.zero_apply, mul_zero, degree_zero, map_zero]
-      exact bot_le
+      simp
     · exact (div hb) (m.subLTerm f)
 termination_by WellFounded.wrap m.wellFoundedLT_syn (m.toSyn (m.degree f))
 decreasing_by
@@ -218,10 +218,10 @@ decreasing_by
 Module doc as workaround for a parser error that prevents using `set_option`
 after a `decreasing_by` block with focus dots.
 
-See https://github.com/leanprover/lean4/issues/12573
+See {url}`https://github.com/leanprover/lean4/issues/12573`
 -/
 
-/-- Division by a *set* of multivariate polynomials
+/-- Division by a _set_ of multivariate polynomials
 whose leading coefficients are invertible with respect to a monomial order -/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :
@@ -246,11 +246,7 @@ theorem div_single {b : MvPolynomial σ R}
   simp only [Set.mem_singleton_iff, forall_eq] at h2
   simp only at h1
   refine ⟨q, r, ?_, h1, h2⟩
-  rw [hgr]
-  simp only [Finsupp.linearCombination, Finsupp.coe_lsum, LinearMap.coe_smulRight, LinearMap.id_coe,
-    id_eq, smul_eq_mul, add_left_inj]
-  rw [Finsupp.sum_eq_single ⟨b, by simp⟩ _ (by simp)]
-  simp +contextual
+  simp [Finsupp.linearCombination, Finsupp.sum_eq_single (⟨b, by simp⟩ : ({b} : Set _)), q, hgr]
 
 theorem div_single_of_isWeightedHomogeneous {M : Type*} [AddCommMonoid M] [PartialOrder M]
     [CanonicallyOrderedAdd M] [Sub M] [OrderedSub M] [AddLeftReflectLE M] {w : σ → M} {i n : M}

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Order.Atoms
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chains of divisors
 
@@ -18,19 +21,20 @@ of length `n + 1`, meaning that we can find a strictly increasing bijection betw
 and the set of factors of `a`.
 
 ## Main results
-- `DivisorChain.exists_chain_of_prime_pow` : existence of a chain for prime powers.
-- `DivisorChain.is_prime_pow_of_has_chain` : elements that have a chain are prime powers.
-- `multiplicity_prime_eq_multiplicity_image_by_factor_orderIso` : if there is a
+
+* `DivisorChain.exists_chain_of_prime_pow` : existence of a chain for prime powers.
+* `DivisorChain.is_prime_pow_of_has_chain` : elements that have a chain are prime powers.
+* `multiplicity_prime_eq_multiplicity_image_by_factor_orderIso` : if there is a
   monotone bijection `d` between the set of factors of `a : Associates M` and the set of factors of
   `b : Associates N` then for any prime `p ∣ a`, `multiplicity p a = multiplicity (d p) b`.
-- `multiplicity_eq_multiplicity_factor_dvd_iso_of_mem_normalizedFactors` : if there is a bijection
+* `multiplicity_eq_multiplicity_factor_dvd_iso_of_mem_normalizedFactors` : if there is a bijection
   between the set of factors of `a : M` and `b : N` then for any prime `p ∣ a`,
   `multiplicity p a = multiplicity (d p) b`
 
-
 ## TODO
-- Create a structure for chains of divisors.
-- Simplify proof of `mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors` using
+
+* Create a structure for chains of divisors.
+* Simplify proof of `mem_normalizedFactors_factor_dvd_iso_of_mem_normalizedFactors` using
   `mem_normalizedFactors_factor_order_iso_of_mem_normalizedFactors` or vice versa.
 -/
 
@@ -78,7 +82,7 @@ theorem exists_chain_of_prime_pow {p : Associates M} {n : ℕ} (hn : n ≠ 0) (h
     rw [associated_iff_eq] at hi
     exact ⟨⟨i, Nat.lt_succ_of_le i_le⟩, hi⟩
   · rintro ⟨i, rfl⟩
-    exact ⟨p ^ (n - i : ℕ), (pow_mul_pow_sub p (Nat.succ_le_succ_iff.mp i.2)).symm⟩
+    exact ⟨p ^ (n - i : ℕ), (pow_mul_pow_sub p (Nat.succ_le_succ_iff.mp i.isLt)).symm⟩
 
 theorem element_of_chain_not_isUnit_of_index_ne_zero {n : ℕ} {i : Fin (n + 1)} (i_pos : i ≠ 0)
     {c : Fin (n + 1) → Associates M} (h₁ : StrictMono c) : ¬IsUnit (c i) :=
@@ -176,7 +180,7 @@ theorem element_of_chain_eq_pow_second_of_chain {q r : Associates M} {n : ℕ} (
     use c 1 ^ (i - (a : ℕ))
     rw [pow_mul_pow_sub (c 1)]
     · exact H
-    · exact Nat.succ_le_succ_iff.mp a.2
+    · exact Nat.succ_le_succ_iff.mp a.isLt
 
 theorem eq_pow_second_of_chain_of_has_chain {q : Associates M} {n : ℕ} (hn : n ≠ 0)
     {c : Fin (n + 1) → Associates M} (h₁ : StrictMono c)
@@ -241,7 +245,6 @@ variable [UniqueFactorizationMonoid N] [UniqueFactorizationMonoid M]
 
 open DivisorChain
 
-
 set_option linter.overlappingInstances false
 
 theorem pow_image_of_prime_by_factor_orderIso_dvd
@@ -264,7 +267,7 @@ theorem pow_image_of_prime_by_factor_orderIso_dvd
     (@fun r => ⟨@fun hr => ?_, ?_⟩) ?_).symm
   · rw [c₂_def, c₂_def, Subtype.coe_lt_coe, d.lt_iff_lt, Subtype.mk_lt_mk, hc₁'.lt_iff_lt]
     exact h
-  · have : r ≤ n := hr.trans (d ⟨c₁ 1 ^ s, _⟩).2
+  · have : r ≤ n := hr.trans (d ⟨c₁ 1 ^ s, _⟩).property
     suffices d.symm ⟨r, this⟩ ≤ ⟨c₁ 1 ^ s, hs'⟩ by
       obtain ⟨i, hi⟩ := hc₁''.1 this
       use i

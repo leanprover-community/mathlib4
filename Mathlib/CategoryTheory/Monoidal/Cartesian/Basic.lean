@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinary
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Categories with chosen finite products
 
@@ -34,9 +37,9 @@ instead turn on the corresponding `ofChosenFiniteProducts` declaration for that 
 
 ## Projects
 
-- Construct an instance of chosen finite products in the category of affine scheme, using
+* Construct an instance of chosen finite products in the category of affine scheme, using
   the tensor product.
-- Construct chosen finite products in other categories appearing "in nature".
+* Construct chosen finite products in other categories appearing "in nature".
 -/
 
 @[expose] public section
@@ -204,9 +207,9 @@ abbrev ofChosenFiniteProducts : CartesianMonoidalCategory C :=
   fst X Y := BinaryFan.fst (ℬ X Y).cone
   snd X Y := BinaryFan.snd (ℬ X Y).cone
   tensorProductIsBinaryProduct X Y := BinaryFan.IsLimit.mk _
-    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).1)
-    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).2.1)
-    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).2.2)
+    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).val)
+    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).property.1)
+    (fun f g ↦ (BinaryFan.IsLimit.lift' (ℬ X Y).isLimit f g).property.2)
     (fun f g m hf hg ↦
       BinaryFan.IsLimit.hom_ext (ℬ X Y).isLimit (by simpa using hf) (by simpa using hg))
   fst_def X Y := (((ℬ X 𝒯.cone.pt).isLimit.fac
@@ -231,15 +234,15 @@ open MonoidalCategory
 Constructs a morphism to the product given its two components.
 -/
 def lift {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : T ⟶ X ⊗ Y :=
-  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).1
+  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).val
 
 @[reassoc (attr := simp)]
 lemma lift_fst {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : lift f g ≫ fst _ _ = f :=
-  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).2.1
+  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).property.1
 
 @[reassoc (attr := simp)]
 lemma lift_snd {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : lift f g ≫ snd _ _ = g :=
-  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).2.2
+  (BinaryFan.IsLimit.lift' (tensorProductIsBinaryProduct X Y) f g).property.2
 
 instance mono_lift_of_mono_left {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y)
     [Mono f] : Mono (lift f g) :=
@@ -870,10 +873,12 @@ instance (X Y : C) : IsIso (δ F X Y) :=
   δ_of_cartesianMonoidalCategory F X Y ▸ isIso_prodComparison_of_preservesLimit_pair F X Y
 
 omit [F.OplaxMonoidal] in
-/-- Any functor between Cartesian-monoidal categories is oplax monoidal.
+/--
+Any functor between Cartesian-monoidal categories is oplax monoidal.
 
 This is not made an instance because it would create a diamond for the oplax monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 def ofChosenFiniteProducts (F : C ⥤ D) : F.OplaxMonoidal where
   η := terminalComparison F
@@ -928,10 +933,12 @@ lemma μ_of_cartesianMonoidalCategory (X Y : C) : μ F X Y = (prodComparisonIso 
 
 attribute [local instance] Functor.OplaxMonoidal.ofChosenFiniteProducts in
 omit [F.Monoidal] in
-/-- A finite-product-preserving functor between Cartesian monoidal categories is monoidal.
+/--
+A finite-product-preserving functor between Cartesian monoidal categories is monoidal.
 
 This is not made an instance because it would create a diamond for the monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 noncomputable def ofChosenFiniteProducts (F : C ⥤ D) [PreservesFiniteProducts F] : F.Monoidal :=
   .ofOplaxMonoidal F
@@ -966,10 +973,12 @@ namespace Braided
 variable [BraidedCategory C] [BraidedCategory D]
 
 attribute [local instance] Functor.Monoidal.ofChosenFiniteProducts in
-/-- A finite-product-preserving functor between Cartesian monoidal categories is braided.
+/--
+A finite-product-preserving functor between Cartesian monoidal categories is braided.
 
 This is not made an instance because it would create a diamond for the monoidal structure on
-the identity and composition of functors. -/
+the identity and composition of functors.
+-/
 @[instance_reducible]
 noncomputable def ofChosenFiniteProducts (F : C ⥤ D) [PreservesFiniteProducts F] : F.Braided where
   braided X Y := by rw [← cancel_mono (Monoidal.μIso _ _ _).inv]; ext <;> simp [← F.map_comp]

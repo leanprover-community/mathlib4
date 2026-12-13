@@ -11,23 +11,28 @@ public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Associated primes of a module
 
 We provide the definition and related lemmas about associated primes of modules.
 
-## Main definition
-- `IsAssociatedPrime`: `IsAssociatedPrime I M` if the prime ideal `I` is the
-  radical of the annihilator of some `x : M`.
-- `associatedPrimes`: The set of associated primes of a module.
+## Main definitions
 
-## Main results
-- `exists_le_isAssociatedPrime_of_isNoetherianRing`: In a Noetherian ring, any `ann(x)` is
+* `IsAssociatedPrime`: `IsAssociatedPrime I M` if the prime ideal `I` is the
+  radical of the annihilator of some `x : M`.
+* `associatedPrimes`: The set of associated primes of a module.
+
+## Main statements
+
+* `exists_le_isAssociatedPrime_of_isNoetherianRing`: In a Noetherian ring, any `ann(x)` is
   contained in an associated prime for `x ≠ 0`.
-- `associatedPrimes.eq_singleton_of_isPrimary`: In a Noetherian ring, `I.radical` is the only
+* `associatedPrimes.eq_singleton_of_isPrimary`: In a Noetherian ring, `I.radical` is the only
   associated prime of `R ⧸ I` when `I` is primary.
 
-## Implementation details
+## Implementation notes
 
 The presence of the radical in the definition of `IsAssociatedPrime` is slightly nonstandard but
 gives the correct characterization of the prime ideals of any minimal primary decomposition in the
@@ -44,7 +49,7 @@ Generalize this to a non-commutative setting once there are annihilator for non-
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
 -/
 
 @[expose] public section
@@ -81,7 +86,7 @@ protected theorem isAssociatedPrime_iff [IsNoetherianRing R] :
   · rintro ⟨hx, x, rfl⟩
     exact ⟨hx, x, hx.radical.symm⟩
 
-instance (I : N.associatedPrimes) : I.1.IsPrime := I.2.toIsPrime
+instance (I : N.associatedPrimes) : I.val.IsPrime := I.property.toIsPrime
 
 protected theorem AssociatePrimes.mem_iff : I ∈ N.associatedPrimes ↔ N.IsAssociatedPrime I :=
   .rfl
@@ -106,14 +111,20 @@ variable {I J M} {M' : Type*} [AddCommMonoid M'] [Module R M'] (f : M →ₗ[R] 
 
 theorem AssociatedPrimes.mem_iff : I ∈ associatedPrimes R M ↔ IsAssociatedPrime I M := Iff.rfl
 
+-- TODO: remove `set_option` and use dot notation after leanprover/lean4#16044 is fixed
+set_option linter.style.numericProjections false in
 theorem IsAssociatedPrime.isPrime (h : IsAssociatedPrime I M) : I.IsPrime := h.1
 
+-- TODO: remove `set_option` and use dot notation after leanprover/lean4#16044 is fixed
+set_option linter.style.numericProjections false in
 instance (I : associatedPrimes R M) : I.1.IsPrime := I.2.1
 
 theorem isAssociatedPrime_iff [IsNoetherianRing R] :
     IsAssociatedPrime I M ↔ I.IsPrime ∧ ∃ x : M, I = colon ⊥ {x} :=
   (⊥ : Submodule R M).isAssociatedPrime_iff
 
+-- TODO: remove `set_option` and use dot notation after leanprover/lean4#16044 is fixed
+set_option linter.style.numericProjections false in
 theorem IsAssociatedPrime.map_of_injective (h : IsAssociatedPrime I M) (hf : Function.Injective f) :
     IsAssociatedPrime I M' := by
   obtain ⟨x, rfl⟩ := h.2

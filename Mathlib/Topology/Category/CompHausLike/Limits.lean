@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Extensive
 public import Mathlib.Topology.Category.CompHausLike.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Explicit limits and colimits
 
@@ -18,14 +21,14 @@ which may be useful due to their definitional properties.
 
 * `HasExplicitFiniteCoproducts`: A typeclass describing the property that forming all finite
   disjoint unions is stable under the property `P`.
-  - Given this property, we deduce that `CompHausLike P` has finite coproducts and the inclusion
+  * Given this property, we deduce that `CompHausLike P` has finite coproducts and the inclusion
     functors to other `CompHausLike P'` and to `TopCat` preserve them.
 
 * `HasExplicitPullbacks`: A typeclass describing the property that forming all "explicit pullbacks"
   is stable under the property `P`. Here, explicit pullbacks are defined as a subset of the product.
-  - Given this property, we deduce that `CompHausLike P` has pullbacks and the inclusion
+  * Given this property, we deduce that `CompHausLike P` has pullbacks and the inclusion
     functors to other `CompHausLike P'` and to `TopCat` preserve them.
-  - We also define a variant `HasExplicitPullbacksOfInclusions` which is says that explicit
+  * We also define a variant `HasExplicitPullbacksOfInclusions` which is says that explicit
     pullbacks along inclusion maps into finite disjoint unions exist. `Stonean` has this property
     but not the stronger one.
 
@@ -211,7 +214,7 @@ The projection from the pullback to the first component.
 def pullback.fst : pullback f g ⟶ X :=
   ConcreteCategory.ofHom
   { toFun := fun ⟨⟨x, _⟩, _⟩ ↦ x
-    continuous_toFun := Continuous.comp continuous_fst continuous_subtype_val }
+    continuous_toFun := Continuous.comp continuous_fst continuous_subtypeVal }
 
 /--
 The projection from the pullback to the second component.
@@ -219,7 +222,7 @@ The projection from the pullback to the second component.
 def pullback.snd : pullback f g ⟶ Y :=
   ConcreteCategory.ofHom
   { toFun := fun ⟨⟨_,y⟩,_⟩ ↦ y
-    continuous_toFun := Continuous.comp continuous_snd continuous_subtype_val }
+    continuous_toFun := Continuous.comp continuous_snd continuous_subtypeVal }
 
 @[reassoc]
 lemma pullback.condition : pullback.fst f g ≫ f = pullback.snd f g ≫ g := by

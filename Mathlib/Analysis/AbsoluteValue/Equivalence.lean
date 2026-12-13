@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Equivalence of real-valued absolute values
 
-Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are *equivalent* if there exists a
+Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are _equivalent_ if there exists a
 positive real number `c` such that `v₁ x ^ c = v₂ x` for all `x : R`.
 -/
 
@@ -24,7 +24,7 @@ section OrderedSemiring
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S]
   (v w : AbsoluteValue R S)
 
-/-- Two absolute values `v` and `w` are *equivalent* if `v x ≤ v y` precisely when
+/-- Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
 `w x ≤ w y`.
 
 Note that for real absolute values this condition is equivalent to the existence of a positive
@@ -162,10 +162,11 @@ variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue 
 
 /--
 Suppose that
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `w a = 1`.
+
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `w a = 1`.
 
 Then there is a common divergent point `k` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.
@@ -191,10 +192,11 @@ private theorem exists_one_lt_lt_one_pi_of_eq_one (ha : 1 < v i a) (haj : ∀ j 
 
 /--
 Suppose that
-- `v i` and `w` are absolute values on a field `R`.
-- `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
-- `v i` is inequivalent to `w` via the divergent point `b : R`.
-- `1 < w a`.
+
+* `v i` and `w` are absolute values on a field `R`.
+* `v i` is inequivalent to `v j` for all `j ≠ i` via the divergent point `a : R`.
+* `v i` is inequivalent to `w` via the divergent point `b : R`.
+* `1 < w a`.
 
 Then there is a common divergent point `k : R` causing both `v i` and `w` to be inequivalent to
 each `v j` for `j ≠ i`.

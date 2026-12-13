@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson spaces
 
 ## Main results
-- `JacobsonSpace`: The class of Jacobson spaces, i.e.
+
+* `JacobsonSpace`: The class of Jacobson spaces, i.e.
   spaces such that the set of closed points are dense in every closed subspace.
-- `jacobsonSpace_iff_locallyClosed`:
+* `jacobsonSpace_iff_locallyClosed`:
   `X` is a Jacobson space iff every locally closed subset contains a closed point of `X`.
-- `JacobsonSpace.discreteTopology`:
+* `JacobsonSpace.discreteTopology`:
   If `X` only has finitely many closed points, then the topology on `X` is discrete.
 
 ## References
-- https://stacks.math.columbia.edu/tag/005T
+
+* https://stacks.math.columbia.edu/tag/005T
 -/
 
 @[expose] public section
@@ -56,7 +61,7 @@ lemma closedPoints_eq_univ [T1Space X] :
 
 lemma Set.Finite.isDiscrete_of_subset_closedPoints
     {s : Set X} (hs : s.Finite) (hs' : s ⊆ closedPoints X) : IsDiscrete s := by
-  have : T1Space s := ⟨fun x ↦ by convert! (hs' x.2).preimage continuous_subtype_val; aesop⟩
+  have : T1Space s := ⟨fun x ↦ by convert! (hs' x.property).preimage continuous_subtypeVal; aesop⟩
   have : Finite s := hs
   exact ⟨inferInstance⟩
 
@@ -172,7 +177,7 @@ lemma TopologicalSpace.IsOpenCover.jacobsonSpace_iff {ι : Type*} {U : ι → Op
   rw [← hU.iUnion_inter Z, Set.nonempty_iUnion] at hZ
   obtain ⟨i, x, hx, hx'⟩ := hZ
   obtain ⟨y, hy, hy'⟩ := (jacobsonSpace_iff_locallyClosed.mp (H i)) _ ⟨⟨x, hx'⟩, hx⟩
-    (hZ'.preimage continuous_subtype_val)
+    (hZ'.preimage continuous_subtypeVal)
   refine ⟨y, hy, hU.isClosed_iff_coe_preimage.mpr fun j ↦ ?_⟩
   by_cases h : (y : X) ∈ U j
   · convert_to IsClosed {(⟨y, h⟩ : U j)}
@@ -181,13 +186,13 @@ lemma TopologicalSpace.IsOpenCover.jacobsonSpace_iff {ι : Type*} {U : ι → Op
     convert
       (hy'.isLocallyClosed.image IsEmbedding.subtypeVal.isInducing
             (U i).is_open'.isOpenEmbedding_subtypeVal.isOpen_range.isLocallyClosed).preimage
-        continuous_subtype_val
+        continuous_subtypeVal
     ext
     simp [← Subtype.coe_inj]
   · convert isClosed_empty
     rw [Set.eq_empty_iff_forall_notMem]
-    intro z (hz : z.1 = y.1)
-    exact h (hz ▸ z.2)
+    intro z (hz : z.val = y.val)
+    exact h (hz ▸ z.property)
 
 theorem subsingleton_image_closure_of_finite_of_isPreirreducible [JacobsonSpace X]
     {S : Set X} (hS : IsLocallyClosed S) (hS' : IsPreirreducible S)

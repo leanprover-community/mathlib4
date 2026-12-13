@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Density
 public import Mathlib.Probability.Moments.Variance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Law of a random variable
 
@@ -207,6 +210,18 @@ lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P
 lemma HasPDF.hasLaw [h : HasPDF X P μ] : HasLaw X (μ.withDensity (pdf X P μ)) P where
   aemeasurable := h.aemeasurable
   map_eq := map_eq_withDensity_pdf X P μ
+
+/-- A random variable whose law has density `f` has a probability density function. -/
+lemma HasLaw.hasPDF {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : HasPDF X P μ :=
+  hasPDF_of_map_eq_withDensity hX.aemeasurable f hf hX.map_eq
+
+/-- If a random variable has law `μ.withDensity f`, its probability density function with
+respect to the σ-finite measure `μ` is almost everywhere equal to `f`. -/
+lemma HasLaw.pdf_eq [SigmaFinite μ] {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : pdf X P μ =ᵐ[μ] f := by
+  have : HasPDF X P μ := hX.hasPDF hf
+  exact (pdf.eq_of_map_eq_withDensity' f hf).mp hX.map_eq
 
 lemma HasLaw.ae_eq_of_smul_dirac {c : ℝ≥0∞} [MeasurableSingletonClass 𝓧] {x : 𝓧}
     (hX : HasLaw X (c • .dirac x) P) :

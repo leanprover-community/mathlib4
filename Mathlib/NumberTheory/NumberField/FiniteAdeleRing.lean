@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 
 import Mathlib.Algebra.FiniteSupport.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The finite adele ring of a number field
 
@@ -20,9 +23,10 @@ Later, these results are applied to the case where `K` is a number field and `R`
 
 ## Main definitions
 
-- `NumberField.FiniteAdeleRing.instNormFiniteAdeleRing` : the norm on the finite adele ring.
+* `NumberField.FiniteAdeleRing.instNormFiniteAdeleRing` : the norm on the finite adele ring.
 
 ## Tags
+
 adele ring, number field
 -/
 
@@ -82,7 +86,7 @@ theorem hasProd_zero_of_not_isUnit {x : 𝔸ᶠ[R, K]} (hx : ¬IsUnit x) :
   by_cases hx₀ : ∃ v, x v = 0
   · exact hasProd_zero_of_exists_eq_zero (by simpa using hx₀)
   have hT := hasProd_zero_subset_lt_one_valued hx (by simpa using hx₀)
-  have h : HasProd (fun v : {v | Valued.v (x v) = 1} ↦ ‖x.1 v‖) 1 := by
+  have h : HasProd (fun v : {v | Valued.v (x v) = 1} ↦ ‖x.val v‖) 1 := by
     convert hasProd_one; aesop (add simp [Valued.toNormedField.norm_eq_one_iff])
   have := HasProd.mul_disjoint (by grind) (hasProd_subset_valued_one_lt x) h (f := fun v ↦ ‖x v‖)
   simpa using this.mul_isCompl ⟨by grind, fun _ _ _ ↦ by grind⟩ hT

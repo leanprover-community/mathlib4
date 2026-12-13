@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Distribution.Distribution
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Support of distributions
 
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for
@@ -19,12 +22,14 @@ These definitions work independently of a specific class of distributions (class
 compactly supported) and all basic properties are proved in an abstract setting using `FunLike`.
 
 ## Main definitions
+
 * `IsVanishingOn`: A distribution vanishes on a set if it acts trivially on all test functions
   supported in that subset.
 * `dsupport`: The support of a distribution is the intersection of all closed sets for which that
   distribution vanishes on the complement of the set.
 
 ## Main statements
+
 * `dsupport_delta`: The support of the delta distribution is a single point. Available for tempered
   and classical distributions.
 -/
@@ -85,11 +90,13 @@ variable [FunLike F α β] [TopologicalSpace α] [Zero β] [Zero V]
 
 variable {f g : F → V} {s : Set α}
 
-/-- The distributional support of `f` is the intersection of all closed sets `s` such that `f`
+/--
+The distributional support of `f` is the intersection of all closed sets `s` such that `f`
 vanishes on the complement of `s`.
 
 To make this definition work for all types of distributions, we define it for any function from
-a `FunLike` type to a type with zero. -/
+a `FunLike` type to a type with zero.
+-/
 def dsupport (f : F → V) : Set α := ⋂₀ { s | IsVanishingOn f sᶜ ∧ IsClosed s}
 
 theorem mem_dsupport_iff (x : α) :
@@ -158,7 +165,7 @@ variable [FunLike F α β] [PseudoMetricSpace α] [Zero β] [Zero V]
 
 variable {f : F → V}
 
-/-- The complement of the support is given by all *bounded* open sets on which `f` vanishes. -/
+/-- The complement of the support is given by all _bounded_ open sets on which `f` vanishes. -/
 theorem compl_dsupport_eq_sUnion_isBounded :
     (dsupport f)ᶜ = ⋃₀ { a | IsVanishingOn f a ∧ IsOpen a ∧ Bornology.IsBounded a } := by
   ext x

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.Subrepresentation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intertwining maps
 
@@ -129,9 +132,12 @@ def range (f : IntertwiningMap ρ σ) : Subrepresentation σ where
   apply_mem_toSubmodule g {w} := fun ⟨v, hv⟩ ↦ ⟨(ρ g) v, by
     simp [f.isIntertwining, (f.toLinearMap_apply _ _ _).symm.trans hv]⟩
 
-@[simp]
 lemma mem_range (f : IntertwiningMap ρ σ) (w : W) :
     w ∈ f.range ↔ ∃ v, f v = w := Iff.rfl
+
+@[simp]
+lemma mem_range' (f : IntertwiningMap ρ σ) (w : W) :
+    w ∈ f.range ↔ w ∈ Set.range ⇑f := Iff.rfl
 
 /-- The kernel of an intertwining map from `V` to `W` as a subrepresentation of `V`. -/
 @[simps]
@@ -208,9 +214,11 @@ lemma toLinearMap_id : (id ρ).toLinearMap = LinearMap.id := rfl
 @[simp high] lemma id_apply (v : V) : id ρ v = v := rfl
 
 variable {ρ σ τ} in
-/-- Composition of intertwining maps.
+/--
+Composition of intertwining maps.
 
-A convenience variant of `IntertwiningMap.llcomp` for use in dot notation. -/
+A convenience variant of `IntertwiningMap.llcomp` for use in dot notation.
+-/
 def comp (f : IntertwiningMap σ τ) (g : IntertwiningMap ρ σ) : IntertwiningMap ρ τ where
   __ := f.toLinearMap ∘ₗ g.toLinearMap
   isIntertwining' := by simp [LinearMap.comp_assoc, g.isIntertwining', f.isIntertwining_assoc]
@@ -272,12 +280,18 @@ def prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) : IntertwiningM
   isIntertwining' _ := LinearMap.ext <| by simp [f.isIntertwining, g.isIntertwining]
 
 @[simp]
-lemma fst_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_prod _ _
+protected lemma fst_comp_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
+    (fst A σ τ).comp (prod f g) = f := IntertwiningMap.ext <| LinearMap.fst_comp_prod _ _
+
+@[deprecated (since := "2026-11-30")]
+alias fst_prod := Representation.IntertwiningMap.fst_comp_prod
 
 @[simp]
-lemma snd_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
-    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_prod _ _
+protected lemma snd_comp_prod (f : IntertwiningMap ρ σ) (g : IntertwiningMap ρ τ) :
+    (snd A σ τ).comp (prod f g) = g := IntertwiningMap.ext <| LinearMap.snd_comp_prod _ _
+
+@[deprecated (since := "2026-11-30")]
+alias snd_prod := Representation.IntertwiningMap.snd_comp_prod
 
 lemma prod_comp (X : Type*) [AddCommMonoid X] [Module A X] {π : Representation A G X}
     (f : IntertwiningMap ρ σ) (g₁ : IntertwiningMap σ τ) (g₂ : IntertwiningMap σ π) :
@@ -386,13 +400,13 @@ def refl : Equiv ρ ρ where
 
 @[simp] lemma toIntertwiningMap_refl : (refl ρ).toIntertwiningMap = .id ρ := rfl
 
-@[simp] lemma toLinearMap_refl : (refl ρ).toLinearMap = LinearMap.id := rfl
+lemma toLinearMap_refl : (refl ρ).toLinearMap = LinearMap.id := rfl
 
 @[simp] lemma refl_apply (v : V) : refl ρ v = v := rfl
 
 @[simp] lemma coe_toIntertwiningMap : ⇑φ.toIntertwiningMap = φ := rfl
 
-@[simp] lemma coe_toLinearMap : ⇑φ.toLinearMap = φ := rfl
+lemma coe_toLinearMap : ⇑φ.toLinearMap = φ := rfl
 
 theorem toLinearEquiv_toLinearMap :
   φ.toLinearEquiv.toLinearMap = φ.toIntertwiningMap.toLinearMap := rfl
@@ -441,7 +455,6 @@ def trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) : Equiv ρ τ where
 lemma toIntertwiningMap_trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) :
     (φ.trans ψ).toIntertwiningMap = ψ.toIntertwiningMap.comp φ.toIntertwiningMap := rfl
 
-@[simp]
 lemma toLinearMap_trans (φ : Equiv ρ σ) (ψ : Equiv σ τ) :
     (trans φ ψ).toLinearMap = ψ.toLinearMap ∘ₗ φ.toLinearMap := rfl
 
@@ -525,7 +538,7 @@ instance-implicit arguments would otherwise receive.
 
 With no `CompatibleSMul` instance found, the rewrite does not fire and `simp` makes no progress.
 
-Potential fix: mark `asModule` implicit-reducible *at its definition site*. Then
+Potential fix: mark `asModule` implicit-reducible _at its definition site_. Then
 `respectTransparency false` becomes obsolete, and once it is removed, `instanceSearchTypes false`
 can go as well: `asModule` being implicit-reducible, the `instModuleAsModule._aux_1` constant
 becomes implicit-reducible as well. The reason for this is that `instModuleAsModule`'s definition
@@ -622,7 +635,6 @@ noncomputable def equivAlgEnd :
     IntertwiningMap ρ ρ ≃ₐ[A] Module.End A[G] ρ.asModule :=
   AlgEquiv.ofLinearEquiv
     (equivLinearMapAsModule ρ ρ)
-    rfl
     (by intro f g; rfl)
 
 theorem isIntertwiningMap_of_mem_center (g : G) (hg : g ∈ Submonoid.center G) :
@@ -652,7 +664,7 @@ noncomputable def centralAlgebraMul {z : A[G]} (hz : z ∈ Submonoid.center A[G]
 /-- `centralAlgebraMul` as monoid homomorphism from the center of `A[G]` to intertwining map
   from any representation of `G` to itself. -/
 @[simps] noncomputable def centralAlgebraMulHom : Submonoid.center A[G] →* ρ.IntertwiningMap ρ where
-  toFun z := centralAlgebraMul _ z.2
+  toFun z := centralAlgebraMul _ z.property
   map_one' := by ext; simp
   map_mul' _ _ := by ext; simp
 
@@ -852,19 +864,14 @@ end Monoid
 
 namespace Equiv
 
-section Group
-
-variable {G k V W : Type*} [Group G] [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
-    (ρ : Representation k G V) (σ : Representation k G W)
-
 /-- dualTensorHom as an equivalence of representations. -/
-@[simps!] noncomputable def dualTensorHom : Equiv (tprod ρ.dual σ) (linHom ρ σ) where
+@[simps!] noncomputable def dualTensorHom {G k V W : Type*} [Group G] [CommRing k] [AddCommGroup V]
+    [Module k V] [AddCommGroup W] [Module k W] [Module.Projective k V] [Module.Finite k V]
+    (ρ : Representation k G V) (σ : Representation k G W) :
+    Equiv (tprod ρ.dual σ) (linHom ρ σ) where
   toLinearEquiv := dualTensorHomEquiv (R := k) (M := V) (N := W)
   isIntertwining' g := by
     ext v' w v; simp [Module.Dual.transpose_apply]
-
-end Group
 
 end Equiv
 

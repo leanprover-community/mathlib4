@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.UniformSpace.DiscreteUniformity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of Cauchy filters in uniform spaces. Complete uniform spaces. Totally bounded subsets.
 -/
@@ -30,7 +33,7 @@ variable {α : Type u} {β : Type v} [uniformSpace : UniformSpace α]
 def Cauchy (f : Filter α) :=
   NeBot f ∧ f ×ˢ f ≤ 𝓤 α
 
-/-- A set `s` is called *complete*, if any Cauchy filter `f` such that `s ∈ f`
+/-- A set `s` is called _complete_, if any Cauchy filter `f` such that `s ∈ f`
 has a limit in `s` (formally, it satisfies `f ≤ 𝓝 x` for some `x ∈ s`). -/
 def IsComplete (s : Set α) :=
   ∀ f, Cauchy f → f ≤ 𝓟 s → ∃ x ∈ s, f ≤ 𝓝 x
@@ -176,7 +179,7 @@ lemma Cauchy.map_of_le [UniformSpace β] {f : Filter α} {m : α → β} (hf : C
     Cauchy (map m f) := by
   suffices Cauchy (comap (Subtype.val : s → α) f) by
     simpa [Set.domRestrict_def, ← Function.comp_def, ← Filter.map_map,
-      subtype_coe_map_comap, inf_eq_left.mpr hfs] using this.map hm.restrict
+      subtypeVal_map_comap, inf_eq_left.mpr hfs] using this.map hm.restrict
   exact hf.comap' (fun _ x ↦ x) (comap_coe_neBot_of_le_principal (h := hf.1) hfs)
 
 /-- Cauchy sequences. Usually defined on ℕ, but often it is also useful to say that a function
@@ -808,7 +811,7 @@ theorem isCompact_closure_interUnionBalls {p : ℕ → Prop} {U : ℕ → SetRel
   exact totallyBounded_interUnionBalls H xs u
 
 /-!
-### Sequentially complete space
+## Sequentially complete space
 
 In this section we prove that a uniform space is complete provided that it is sequentially complete
 (i.e., any Cauchy sequence converges) and its uniformity filter admits a countable generating set.
@@ -818,8 +821,8 @@ In particular, this applies to (e)metric spaces, see the files
 More precisely, we assume that there is a sequence of entourages `U_n` such that any other
 entourage includes one of `U_n`. Then any Cauchy filter `f` generates a decreasing sequence of
 sets `s_n ∈ f` such that `s_n × s_n ⊆ U_n`. Choose a sequence `x_n∈s_n`. It is easy to show
-that this is a Cauchy sequence. If this sequence converges to some `a`, then `f ≤ 𝓝 a`. -/
-
+that this is a Cauchy sequence. If this sequence converges to some `a`, then `f ≤ 𝓝 a`.
+-/
 
 namespace SequentiallyComplete
 
@@ -839,7 +842,7 @@ def setSeq (n : ℕ) : Set α :=
   ⋂ m ∈ Set.Iic n, (setSeqAux hf U_mem m).val
 
 theorem setSeq_mem (n : ℕ) : setSeq hf U_mem n ∈ f :=
-  (biInter_mem (finite_le_nat n)).2 fun m _ => (setSeqAux hf U_mem m).2.1
+  (biInter_mem (finite_le_nat n)).2 fun m _ => (setSeqAux hf U_mem m).property.1
 
 theorem setSeq_mono ⦃m n : ℕ⦄ (h : m ≤ n) : setSeq hf U_mem n ⊆ setSeq hf U_mem m :=
   biInter_subset_biInter_left <| Iic_subset_Iic.2 h
@@ -849,7 +852,7 @@ theorem setSeq_sub_aux (n : ℕ) : setSeq hf U_mem n ⊆ setSeqAux hf U_mem n :=
 
 theorem setSeq_prod_subset {N m n} (hm : N ≤ m) (hn : N ≤ n) :
     setSeq hf U_mem m ×ˢ setSeq hf U_mem n ⊆ U N := fun p hp => by
-  refine (setSeqAux hf U_mem N).2.2 ⟨?_, ?_⟩ <;> apply setSeq_sub_aux
+  refine (setSeqAux hf U_mem N).property.2 ⟨?_, ?_⟩ <;> apply setSeq_sub_aux
   · exact setSeq_mono hf U_mem hm hp.1
   · exact setSeq_mono hf U_mem hn hp.2
 
@@ -955,7 +958,7 @@ theorem subset_countable_closure_of_almost_dense_set (s : Set α)
   replace hs (n : ℕ) := hs (B n) (hB.mem n)
   choose t tC ht using hs
   have := fun n => (tC n).to_subtype
-  choose o hox hos using fun (n : ℕ) (x : t n) (hx : ((B n).ball x.1 ∩ s).Nonempty) => hx
+  choose o hox hos using fun (n : ℕ) (x : t n) (hx : ((B n).ball x.val ∩ s).Nonempty) => hx
   refine ⟨⋃ (n) (x), range (o n x), iUnion₂_subset fun _ _ => range_subset_iff.2 (hos _ _),
     countable_iUnion fun _ => countable_iUnion fun _ => countable_range _, fun x hx => ?_⟩
   rw [mem_closure_iff_ball]

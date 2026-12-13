@@ -29,7 +29,6 @@ matrix group, group, matrix inverse
 
 @[expose] public section
 
-
 namespace Matrix
 
 universe u v
@@ -64,6 +63,31 @@ instance instCoeFun [Semiring R] : CoeFun (GL n R) fun _ => n → n → R where
 lemma coe_scalar [Semiring R] (u : Rˣ) : ↑(scalar n u) = Matrix.scalar n u.val := rfl
 
 end CoeFnInstance
+
+/-- Coordinatewise units embed in the general linear group as diagonal matrices. -/
+protected def diagonal [Semiring R] : (n → Rˣ) →* GL n R :=
+  (Units.map (Matrix.diagonalRingHom n R).toMonoidHom).comp
+    MulEquiv.piUnits.symm.toMonoidHom
+
+@[simp]
+lemma coe_diagonal_apply [Semiring R] (u : n → Rˣ) :
+    (GeneralLinearGroup.diagonal u : Matrix n n R) = Matrix.diagonal fun i ↦ (u i : R) :=
+  rfl
+
+@[simp]
+lemma coe_diagonal_apply_apply [Semiring R] (u : n → Rˣ) (i j : n) :
+    (GeneralLinearGroup.diagonal u i j : R) = if i = j then (u i : R) else 0 := rfl
+
+lemma diagonal_injective [Semiring R] :
+    Function.Injective (GeneralLinearGroup.diagonal : (n → Rˣ) → GL n R) := by
+  intro u v h
+  ext i
+  simpa using congr($h i i)
+
+@[simp]
+lemma diagonal_inj [Semiring R] {u v : n → Rˣ} :
+    GeneralLinearGroup.diagonal u = GeneralLinearGroup.diagonal v ↔ u = v :=
+  diagonal_injective.eq_iff
 
 variable [CommRing R]
 
@@ -159,11 +183,9 @@ section CoeLemmas
 
 variable (A B : GL n R)
 
-@[simp]
 theorem coe_mul : ↑(A * B) = (↑A : Matrix n n R) * (↑B : Matrix n n R) :=
   rfl
 
-@[simp]
 theorem coe_one : ↑(1 : GL n R) = (1 : Matrix n n R) :=
   rfl
 
@@ -175,7 +197,6 @@ theorem coe_inv : ↑A⁻¹ = (↑A : Matrix n n R)⁻¹ :=
 theorem coe_toLin : (toLin A : (n → R) →ₗ[R] n → R) = Matrix.mulVecLin A :=
   rfl
 
-@[simp]
 theorem toLin_apply (v : n → R) : (toLin A : _ → n → R) v = Matrix.mulVecLin A v :=
   rfl
 
@@ -398,7 +419,7 @@ variable {n : Type u} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
 
 /-- `toGL` is the map from the special linear group to the general linear group. -/
 def toGL : Matrix.SpecialLinearGroup n R →* Matrix.GeneralLinearGroup n R where
-  toFun A := ⟨↑A, ↑A⁻¹, congr_arg (·.1) (mul_inv_cancel A), congr_arg (·.1) (inv_mul_cancel A)⟩
+  toFun A := ⟨↑A, ↑A⁻¹, congr_arg (·.val) (mul_inv_cancel A), congr_arg (·.val) (inv_mul_cancel A)⟩
   map_one' := Units.ext rfl
   map_mul' _ _ := Units.ext rfl
 
@@ -433,7 +454,7 @@ lemma range_toGL_eq_ker_det :
 @[simps]
 def toGLKerEquiv : SpecialLinearGroup n R ≃* (GeneralLinearGroup.det : GL n R →* Rˣ).ker where
   toFun g := ⟨toGL g, coeToGL_det g⟩
-  invFun A := ⟨A.val.val, by simpa using congrArg Units.val A.2⟩
+  invFun A := ⟨A.val.val, by simpa using congrArg Units.val A.property⟩
   left_inv _ := rfl
   right_inv _ := by ext; rfl
   map_mul' _ _ := by ext; rfl
@@ -517,11 +538,9 @@ instance : Neg (GLPos n R) :=
 theorem GLPos.coe_neg_GL (g : GLPos n R) : ↑(-g) = -(g : GL n R) :=
   rfl
 
-@[simp]
 theorem GLPos.coe_neg (g : GLPos n R) : (↑(-g) : GL n R) = -((g : GL n R) : Matrix n n R) :=
   rfl
 
-@[simp]
 theorem GLPos.coe_neg_apply (g : GLPos n R) (i j : n) :
     ((↑(-g) : GL n R) : Matrix n n R) i j = -((g : GL n R) : Matrix n n R) i j :=
   rfl

@@ -33,7 +33,6 @@ This file defines affinely independent families of points.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Finset Function Module
@@ -295,11 +294,13 @@ theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearInde
 
 variable {k}
 
-/-- If we single out one member of an affine-independent family of points and affinely transport
+/--
+If we single out one member of an affine-independent family of points and affinely transport
 all others along the line joining them to this member, the resulting new family of points is affine-
 independent.
 
-This is the affine version of `LinearIndependent.units_smul`. -/
+This is the affine version of `LinearIndependent.units_smul`.
+-/
 theorem AffineIndependent.units_lineMap {p : ι → P} (hp : AffineIndependent k p) (j : ι)
     (w : ι → Units k) : AffineIndependent k fun i => AffineMap.lineMap (p j) (p i) (w i : k) := by
   rw [affineIndependent_iff_linearIndependent_vsub k _ j] at hp ⊢
@@ -486,7 +487,7 @@ theorem affineIndepOn_congr {p q : ι → P} {s : Set ι} (h : Set.EqOn p q s) :
   rw [AffineIndepOn, AffineIndepOn]
   convert Iff.rfl using 2
   ext x
-  exact h.symm x.2
+  exact h.symm x.property
 
 protected theorem AffineIndepOn.congr {p q : ι → P} {s : Set ι} (hp : AffineIndepOn k p s)
     (h : Set.EqOn p q s) : AffineIndepOn k q s :=

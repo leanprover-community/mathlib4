@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Data.Sym.Sym2.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The symmetric square
 
@@ -93,7 +96,8 @@ theorem rel_iff {x y z w : α} : Rel α (x, y) (z, w) ↔ x = z ∧ y = w ∨ x 
 
 end Sym2
 
-/-- `Sym2 α` is the symmetric square of `α`, which, in other words, is the
+/--
+`Sym2 α` is the symmetric square of `α`, which, in other words, is the
 type of unordered pairs.
 
 It is equivalent in a natural way to multisets of cardinality 2 (see
@@ -104,10 +108,12 @@ abbrev Sym2 (α : Type u) := Quot (Sym2.Rel α)
 /-- Constructor for `Sym2`. This is the quotient map `α × α → Sym2 α`. -/
 protected abbrev Sym2.mk {α : Type*} (a b : α) : Sym2 α := Quot.mk (Sym2.Rel α) (a, b)
 
-/-- `s(x, y)` is an unordered pair,
+/--
+`s(x, y)` is an unordered pair,
 which is to say a pair modulo the action of the symmetric group.
 
-It is equal to `Sym2.mk (x, y)`. -/
+It is equal to `Sym2.mk (x, y)`.
+-/
 notation3 "s(" x ", " y ")" => Sym2.mk x y
 
 namespace Sym2
@@ -123,65 +129,67 @@ protected theorem eq {a b c d : α} : s(a, b) = s(c, d) ↔ Rel α (a, b) (c, d)
   Quotient.eq' (s₁ := Sym2.Rel.setoid α)
 
 @[elab_as_elim, cases_eliminator, induction_eliminator]
-protected theorem ind {f : Sym2 α → Prop} (h : ∀ x y, f s(x, y)) : ∀ i, f i :=
-  Quot.ind <| Prod.rec h
+protected theorem ind {motive : Sym2 α → Prop} (mk : ∀ x y, motive s(x, y)) : ∀ i, motive i :=
+  Quot.ind <| Prod.rec mk
 
 @[elab_as_elim]
-protected theorem inductionOn {f : Sym2 α → Prop} (i : Sym2 α) (hf : ∀ x y, f s(x, y)) : f i :=
-  i.ind hf
+protected theorem inductionOn {motive : Sym2 α → Prop} (i : Sym2 α) (mk : ∀ x y, motive s(x, y)) :
+    motive i :=
+  i.ind mk
 
 @[elab_as_elim]
-protected theorem inductionOn₂ {f : Sym2 α → Sym2 β → Prop} (i : Sym2 α) (j : Sym2 β)
-    (hf : ∀ a₁ a₂ b₁ b₂, f s(a₁, a₂) s(b₁, b₂)) : f i j :=
+protected theorem inductionOn₂ {motive : Sym2 α → Sym2 β → Prop} (i : Sym2 α) (j : Sym2 β)
+    (mk : ∀ a₁ a₂ b₁ b₂, motive s(a₁, a₂) s(b₁, b₂)) : motive i j :=
   Quot.induction_on₂ i j <| by
     intro ⟨a₁, a₂⟩ ⟨b₁, b₂⟩
-    exact hf _ _ _ _
+    exact mk _ _ _ _
 
 /-- Dependent recursion principle for `Sym2`. See `Quot.rec`. -/
 @[elab_as_elim]
 protected def rec {motive : Sym2 α → Sort*}
-    (f : (a b : α) → motive s(a, b))
-    (h : (a b c d : α) → (h : Rel α (a, b) (c, d)) → Eq.ndrec (f a b) (Sym2.sound h) = f c d)
+    (mk : (a b : α) → motive s(a, b))
+    (sound : (a b c d : α) → (h : Rel α (a, b) (c, d)) → Eq.ndrec (mk a b) (Sym2.sound h) = mk c d)
     (z : Sym2 α) : motive z :=
-  Quot.rec (fun (a, b) ↦ f a b) (fun (a, b) (c, d) ↦ h a b c d) z
+  Quot.rec (fun (a, b) ↦ mk a b) (fun (a, b) (c, d) ↦ sound a b c d) z
 
 /-- Dependent recursion principle for `Sym2`. See `Quot.recOn`. -/
 @[elab_as_elim]
 protected def recOn {motive : Sym2 α → Sort*} (z : Sym2 α)
-    (f : (a b : α) → motive s(a, b))
-    (h : (a b c d : α) → (h : Rel α (a, b) (c, d)) → Eq.ndrec (f a b) (Sym2.sound h) = f c d) :
+    (mk : (a b : α) → motive s(a, b))
+    (sound : (a b c d : α) → (h : Rel α (a, b) (c, d)) →
+      Eq.ndrec (mk a b) (Sym2.sound h) = mk c d) :
     motive z :=
-  Quot.recOn z (fun (a, b) ↦ f a b) (fun (a, b) (c, d) ↦ h a b c d)
+  Quot.recOn z (fun (a, b) ↦ mk a b) (fun (a, b) (c, d) ↦ sound a b c d)
 
 /-- A dependent recursion principle for `Sym2` that uses heterogeneous equality. -/
 @[elab_as_elim]
 protected def hrec {motive : Sym2 α → Sort*}
-    (f : (a b : α) → motive s(a, b))
-    (h : (a b : α) → f a b ≍ f b a)
+    (mk : (a b : α) → motive s(a, b))
+    (eq_swap : (a b : α) → mk a b ≍ mk b a)
     (z : Sym2 α) : motive z :=
-  Quot.hrecOn _ (fun (a, b) ↦ f a b) <| by
+  Quot.hrecOn _ (fun (a, b) ↦ mk a b) <| by
     simp only [rel_iff']
     rintro _ _ (rfl | rfl)
-    exacts [HEq.rfl, h _ _]
+    exacts [HEq.rfl, eq_swap _ _]
 
 /-- Dependent recursion principal for `Sym2` when the target is a `Subsingleton` type.
 See `Quot.recOnSubsingleton`. -/
 @[elab_as_elim]
 protected abbrev recOnSubsingleton {motive : Sym2 α → Sort*}
     [(a b : α) → Subsingleton (motive s(a, b))]
-    (z : Sym2 α) (f : (a b : α) → motive s(a, b)) : motive z :=
-  Quot.recOnSubsingleton z fun (a, b) ↦ f a b
+    (z : Sym2 α) (mk : (a b : α) → motive s(a, b)) : motive z :=
+  Quot.recOnSubsingleton z fun (a, b) ↦ mk a b
 
 theorem mk_surjective : (Sym2.mk (α := α)).uncurry.Surjective := Quot.mk_surjective
 
 theorem mk_fiber (a b : α) : Sym2.mk.uncurry ⁻¹' {s(a, b)} = {(a, b), (b, a)} := by
   grind
 
-protected theorem «exists» {α : Sort _} {f : Sym2 α → Prop} :
+protected theorem «exists» {α : Type*} {f : Sym2 α → Prop} :
     (∃ x : Sym2 α, f x) ↔ ∃ x y, f s(x, y) :=
   mk_surjective.exists.trans Prod.exists
 
-protected theorem «forall» {α : Sort _} {f : Sym2 α → Prop} :
+protected theorem «forall» {α : Type*} {f : Sym2 α → Prop} :
     (∀ x : Sym2 α, f x) ↔ ∀ x y, f s(x, y) :=
   mk_surjective.forall.trans Prod.forall
 
@@ -227,10 +235,11 @@ def lift₂ :
       (Sym2 α → Sym2 β → γ) where
   toFun f :=
     Quotient.lift₂ (s₁ := Sym2.Rel.setoid α) (s₂ := Sym2.Rel.setoid β)
-      (fun (a : α × α) (b : β × β) => f.1 a.1 a.2 b.1 b.2)
+      (fun (a : α × α) (b : β × β) => f.val a.1 a.2 b.1 b.2)
       (by
         rintro _ _ _ _ ⟨⟩ ⟨⟩
-        exacts [rfl, (f.2 _ _ _ _).2, (f.2 _ _ _ _).1, (f.2 _ _ _ _).1.trans (f.2 _ _ _ _).2])
+        exacts [rfl, (f.property _ _ _ _).2, (f.property _ _ _ _).1,
+          (f.property _ _ _ _).1.trans (f.property _ _ _ _).2])
   invFun F :=
     ⟨fun a₁ a₂ b₁ b₂ => F s(a₁, a₂) s(b₁, b₂), fun a₁ a₂ b₁ b₂ => by
       constructor
@@ -302,7 +311,6 @@ section Membership
 variable {x : α}
 
 /-! ### Membership and set coercion -/
-
 
 /-- This is a predicate that determines whether a given term is a member of a term of the
 symmetric square.  From this point of view, the symmetric square is the subtype of
@@ -414,12 +422,15 @@ theorem mem_map {f : α → β} {b : β} {z : Sym2 α} : b ∈ Sym2.map f z ↔ 
   aesop
 
 @[congr]
-theorem map_congr {f g : α → β} {s : Sym2 α} (h : ∀ x ∈ s, f x = g x) : map f s = map g s := by
+theorem map_congr {f g : α → β} {s s' : Sym2 α} (hs : s = s') (h : ∀ x ∈ s, f x = g x) :
+    map f s = map g s' := by
+  subst hs
   ext y
   simp only [mem_map]
-  constructor <;>
-    · rintro ⟨w, hw, rfl⟩
-      exact ⟨w, hw, by simp [hw, h]⟩
+  constructor
+  all_goals
+    rintro ⟨w, hw, rfl⟩
+    exact ⟨w, hw, by simp [hw, h]⟩
 
 /-- Note: `Sym2.map_id` will not simplify `Sym2.map id z` due to `Sym2.map_congr`. -/
 @[simp]
@@ -566,7 +577,7 @@ theorem mk_fiber_of_isDiag (hz : z.IsDiag) :
 /-- `Sym2.diagElem` and `Sym2.diag` as an equivalence. -/
 @[simps]
 def diagElemEquiv : { a : Sym2 α // a.IsDiag } ≃ α where
-  toFun x := x.1.diagElem x.2
+  toFun x := x.val.diagElem x.property
   invFun a := ⟨diag a, rfl⟩
   left_inv x := by ext; simp
   right_inv a := by simp [diag]
@@ -602,7 +613,6 @@ theorem other_ne {a : α} {z : Sym2 α} (hd : ¬IsDiag z) (h : a ∈ z) : Mem.ot
 section Relations
 
 /-! ### Declarations about symmetric relations -/
-
 
 variable {r r₁ r₂ : α → α → Prop}
 
@@ -849,7 +859,6 @@ section SymEquiv
 
 /-! ### Equivalence to the second symmetric power -/
 
-
 attribute [local instance] List.Vector.Perm.isSetoid
 
 set_option backward.privateInPublic true in
@@ -953,7 +962,7 @@ def Mem.other' [DecidableEq α] {a : α} {z : Sym2 α} (h : a ∈ z) : α :=
     have {f g h} : @Eq.ndrec (Sym2 α) s(b, c)
       (fun x => a ∈ x → α) (fun _ => if a = b then c else b) f g h =
         if a = b then c else b := by subst g; rfl
-    aesop)
+    rw [this]; aesop)
     z h
 
 @[simp]

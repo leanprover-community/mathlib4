@@ -8,24 +8,29 @@ module
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unramified algebras over local rings
 
 ## Main results
-- `Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`:
+
+* `Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`:
   Let `R` be a local ring, `A` be a local `R`-algebra essentially of finite type.
   Then `A/R` is unramified if and only if `κA/κR` is separable, and `m_R S = m_S`.
-- `Algebra.isUnramifiedAt_iff_map_eq`:
+* `Algebra.isUnramifiedAt_iff_map_eq`:
   Let `A` be an essentially of finite type `R`-algebra, `q` be a prime over `p`.
   Then `A` is unramified at `p` if and only if `κ(q)/κ(p)` is separable, and `pS_q = qS_q`.
 
 Let `S` be an `R` algebra, `p` be a prime of `R`, and suppose `q` is the unique prime of `S`
 lying over `R`, then
-- `Localization.localRingHom_injective_of_primesOver_eq_singleton`:
+
+* `Localization.localRingHom_injective_of_primesOver_eq_singleton`:
   If `R ⊆ S` is integral, then `R_p → S_q` is injective.
-- `Localization.localRingHom_surjective_of_primesOver_eq_singleton`:
+* `Localization.localRingHom_surjective_of_primesOver_eq_singleton`:
   Suppose `S` is `R`-finite and unramified at `q`. If `κ(p) = κ(q)` then `R_p → S_q` is surjective.
-- `Localization.exists_awayMap_bijective_of_residueField_surjective`:
+* `Localization.exists_awayMap_bijective_of_residueField_surjective`:
   Suppose `R ⊆ S` is finite and unramified at `q`.
   If `κ(p) = κ(q)` then there exists `r ∉ p` such that `R[1/f] = S[1/f]`.
 -/
@@ -227,20 +232,20 @@ lemma exists_awayMap_injective_of_localRingHom_injective
     ∃ r ∉ p, ∀ r', r ∣ r' → Function.Injective (awayMap (algebraMap R S) r') := by
   classical
   obtain ⟨s, hs⟩ := hRS
-  have (x : s) : algebraMap R (Localization.AtPrime p) x.1 = 0 := by
+  have (x : s) : algebraMap R (Localization.AtPrime p) x.val = 0 := by
     apply H
     simp [localRingHom_to_map, -FaithfulSMul.algebraMap_eq_zero_iff,
-      show algebraMap R S _ = 0 from hs.le (Ideal.subset_span x.2)]
+      show algebraMap R S _ = 0 from hs.le (Ideal.subset_span x.property)]
   choose m hm using fun x ↦ (IsLocalization.map_eq_zero_iff p.primeCompl _ _).mp (this x)
   have H : RingHom.ker (algebraMap R S) ≤ RingHom.ker
-      (algebraMap R (Localization.Away (∏ i, m i).1)) := by
+      (algebraMap R (Localization.Away (∏ i, m i).val)) := by
     rw [← hs, Ideal.span_le]
     intro x hxs
-    refine (IsLocalization.map_eq_zero_iff (.powers (∏ i, m i).1) _ _).mpr ⟨⟨_, 1, rfl⟩, ?_⟩
+    refine (IsLocalization.map_eq_zero_iff (.powers (∏ i, m i).val) _ _).mpr ⟨⟨_, 1, rfl⟩, ?_⟩
     simp only [pow_one]
     rw [Fintype.prod_eq_mul_prod_compl ⟨x, hxs⟩, Submonoid.coe_mul, mul_assoc, mul_left_comm, hm,
       mul_zero]
-  refine ⟨_, (∏ i : s, m i).2, ?_⟩
+  refine ⟨_, (∏ i : s, m i).property, ?_⟩
   rintro r' ⟨s, e⟩
   rw [injective_iff_map_eq_zero]
   intro x hx
@@ -249,7 +254,8 @@ lemma exists_awayMap_injective_of_localRingHom_injective
     IsLocalization.mk'_eq_zero_iff] at hx
   obtain ⟨⟨_, n, rfl⟩, hn⟩ := hx
   simp only [← map_pow, ← map_mul] at hn
-  obtain ⟨⟨_, k, rfl⟩, hk⟩ := (IsLocalization.map_eq_zero_iff (.powers (∏ i, m i).1) _ _).mp (H hn)
+  obtain ⟨⟨_, k, rfl⟩, hk⟩ :=
+    (IsLocalization.map_eq_zero_iff (.powers (∏ i, m i).val) _ _).mp (H hn)
   refine (IsLocalization.mk'_eq_zero_iff _ _).mpr ⟨⟨_, k + n, rfl⟩, ?_⟩
   dsimp only at hk ⊢
   rw [pow_add, mul_assoc, e, mul_pow, ← e, mul_assoc, mul_left_comm, hk, mul_zero]

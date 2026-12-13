@@ -8,6 +8,9 @@ module
 public meta import Mathlib.Lean.MessageData.Trace
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `#defeq_abuse` tactic and command combinators
 
@@ -29,11 +32,13 @@ application that triggered them.
 ## Usage
 
 ### Tactic mode
+
 ```
 #defeq_abuse in rw [Set.disjoint_singleton_right]
 ```
 
 will report something like:
+
 ```
 Tactic fails with `backward.isDefEq.respectTransparency true` but succeeds with `false`.
 The following isDefEq checks are the root causes of the failure:
@@ -41,6 +46,7 @@ The following isDefEq checks are the root causes of the failure:
 ```
 
 ### Command mode
+
 ```
 #defeq_abuse in
 instance {V : Type} [AddCommGroup V] [Module ℝ V] {l : Submodule ℝ V} :
@@ -77,9 +83,9 @@ tree.
 
 Automatically recurses through structural wrappers, invoking `onTrace` only for
 `.trace` nodes. The `onTrace` callback receives the arguments of `.trace`:
-- the `TraceData` (class name, timing, etc.)
-- the trace node's header message
-- the trace node's child messages
+* the `TraceData` (class name, timing, etc.)
+* the trace node's header message
+* the trace node's child messages
 
 Each call to `onTrace` is expected to produce either a `descend`, in which case the children of the
 trace nodes will be visited, or an `ascend`, in which case they will not. Both may take an argument
@@ -94,7 +100,8 @@ Note that the children may be visited manually via a recursive call to `collectW
 
 Note: `.ofLazy` nodes are skipped (return `empty`) because they contain unevaluated
 formatting thunks, not trace tree structure. This is consistent with `hasTag`
-in `Lean.Message` which also skips `.ofLazy`. -/
+in `Lean.Message` which also skips `.ofLazy`.
+-/
 partial def visitTraceNodesM (msg : MessageData)
     (onTrace : TraceData → MessageData → Array MessageData → m (MessageData.VisitStep α))
     (empty : α := by exact {}) (combine : α → α → α := by first | exact (· ++ ·) | exact (· ∪ ·)) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Colimits on Grothendieck constructions preserving limits
 
@@ -16,7 +19,6 @@ preserving limits on the Grothendieck construction's base category as well as on
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

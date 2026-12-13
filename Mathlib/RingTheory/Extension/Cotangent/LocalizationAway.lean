@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Kaehler.JacobiZariski
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cotangent and localization away
 
@@ -26,9 +29,9 @@ and the splitting from the Jacobi Zariski sequence.
 
 ## Main results
 
-- `Algebra.Generators.liftBaseChange_injective`:
+* `Algebra.Generators.liftBaseChange_injective`:
   `T ⊗[S] (I/I²) → J/J²` is injective if `T` is the localization of `S` away from an element.
-- `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
+* `Algebra.Generators.cotangentCompLocalizationAwayEquiv`: `J/J² ≃ₗ[T] T ⊗[S] (I/I²) × K/K²`.
 -/
 
 @[expose] public section
@@ -48,12 +51,13 @@ lemma comp_localizationAway_ker (P : Generators R S ι) (f : P.Ring)
         Ideal.span {rename Sum.inr f * X (Sum.inl ()) - 1} := by
   have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom
       (Ideal.span {MvPolynomial.rename Sum.inr f * MvPolynomial.X (Sum.inl ()) - 1}) := by
-    rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one, ker_localizationAway,
-      Hom.toAlgHom_X, toAlgHom_ofComp_rename, h, ofComp_val, Sum.elim_inl]
-  rw [ker_comp_eq_sup, Algebra.Generators.map_toComp_ker, this,
-    Ideal.comap_map_of_surjective _ (toAlgHom_ofComp_surjective _ P), ← RingHom.ker_eq_comap_bot,
-    ← sup_assoc]
-  simp
+    rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one,
+      ker_localizationAway, RingHom.coe_coe, Hom.toAlgHom_X, toAlgHom_ofComp_rename, h, ofComp_val,
+      Sum.elim_inl]
+  rw [ker_comp_eq_sup, Algebra.Generators.map_toComp_ker, this, ← RingHom.coe_coe,
+    Ideal.comap_map_of_surjective, ← RingHom.ker_eq_comap_bot, ← sup_assoc]
+  · simp
+  · exact toAlgHom_ofComp_surjective _ P
 
 variable (T) in
 /-- If `R[X] → S` generates `S`, `T` is the localization of `S` away from `g` and
@@ -93,7 +97,7 @@ lemma compLocalizationAwayAlgHom_relation_eq_zero :
 
 lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
     ((localizationAway T g).comp P).ker ^ 2 ≤
-      RingHom.ker (compLocalizationAwayAlgHom T g P) := by
+      RingHom.ker (RingHomClass.toRingHom <| compLocalizationAwayAlgHom T g P) := by
   have hsple {x} (hx : x ∈ Ideal.span {(rename Sum.inr) (P.σ g) * X (Sum.inl ()) - 1}) :
         (compLocalizationAwayAlgHom T g P) x = 0 := by
     obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hx
@@ -104,15 +108,16 @@ lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
   · apply sup_le
     · rw [← Ideal.map_mul, Ideal.map_le_iff_le_comap, ← sq]
       intro x hx
-      simp only [Ideal.mem_comap, RingHom.mem_ker,
+      simp only [Ideal.mem_comap, RingHom.coe_coe, RingHom.mem_ker,
         compLocalizationAwayAlgHom_toAlgHom_toComp (T := T) g P x]
       rw [IsScalarTower.algebraMap_apply P.Ring (P.Ring ⧸ P.ker ^ 2) (Localization.Away _),
         Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
     · rw [Ideal.mul_le]
       intro x hx y hy
       simp [hsple hy]
-  · apply sup_le <;>
-    · rw [Ideal.mul_le]
+  · apply sup_le
+    all_goals
+      rw [Ideal.mul_le]
       intro x hx y hy
       simp [hsple hx]
 
@@ -149,7 +154,7 @@ lemma liftBaseChange_injective_of_isLocalizationAway :
     simpa using! hm
   rw [← compLocalizationAwayAlgHom_toAlgHom_toComp (T := T)]
   apply sq_ker_comp_le_ker_compLocalizationAwayAlgHom
-  simpa only [LinearEquiv.coe_coe, LinearMap.ringLmapEquivSelf_symm_apply,
+  simpa only [LinearEquiv.coe_toLinearMap, LinearMap.ringLmapEquivSelf_symm_apply,
     mk_apply, lift.tmul, LinearMap.coe_restrictScalars, LinearMap.coe_smulRight,
     one_apply_eq_self, LinearMap.smul_apply, one_smul, Algebra.Extension.Cotangent.map_mk,
     Extension.Cotangent.mk_eq_zero_iff] using! hx
@@ -201,7 +206,7 @@ def cotangentCompLocalizationAwayEquiv :
       T ⊗[S] P.toExtension.Cotangent × (Generators.localizationAway T g).toExtension.Cotangent :=
   ((Cotangent.exact (localizationAway g (S := T)) P).splitSurjectiveEquiv
     (liftBaseChange_injective_of_isLocalizationAway _ P)
-    ⟨cotangentCompAwaySec g P x, map_comp_cotangentCompAwaySec g P hx⟩).1
+    ⟨cotangentCompAwaySec g P x, map_comp_cotangentCompAwaySec g P hx⟩).val
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma cotangentCompLocalizationAwayEquiv_symm_inr :
@@ -218,7 +223,7 @@ lemma cotangentCompLocalizationAwayEquiv_symm_comp_inl :
   ((Cotangent.exact (localizationAway g (S := T)) P).splitSurjectiveEquiv
     (liftBaseChange_injective_of_isLocalizationAway _ P)
     ⟨cotangentCompAwaySec g P x,
-      map_comp_cotangentCompAwaySec g P hx⟩).2.left.symm
+      map_comp_cotangentCompAwaySec g P hx⟩).property.left.symm
 
 @[simp]
 lemma cotangentCompLocalizationAwayEquiv_symm_inl (a : T ⊗[S] P.toExtension.Cotangent) :
@@ -232,7 +237,7 @@ lemma snd_comp_cotangentCompLocalizationAwayEquiv :
       Extension.Cotangent.map ((localizationAway T g).ofComp P).toExtensionHom :=
   ((Cotangent.exact (localizationAway T g) P).splitSurjectiveEquiv
     (liftBaseChange_injective_of_isLocalizationAway _ P)
-    ⟨cotangentCompAwaySec g P x, map_comp_cotangentCompAwaySec g P hx⟩).2.right.symm
+    ⟨cotangentCompAwaySec g P x, map_comp_cotangentCompAwaySec g P hx⟩).property.right.symm
 
 @[simp]
 lemma snd_cotangentCompLocalizationAwayEquiv

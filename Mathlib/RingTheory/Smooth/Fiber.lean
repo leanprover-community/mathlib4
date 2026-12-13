@@ -8,24 +8,28 @@ module
 public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.RingTheory.Etale.Locus
 public import Mathlib.RingTheory.Kaehler.TensorProduct
-public import Mathlib.RingTheory.Smooth.Local
 
 import Mathlib.RingTheory.Flat.Equalizer
+import Mathlib.RingTheory.Smooth.Local
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Flat and smooth fibers imply smooth
 
 ## Main results
-- `Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`:
+
+* `Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`:
   Let `(R, m, k)` be a local ring, `S` be a local `R`-algebra that is flat,
   essentially of finite presentation, and `k ⊗[R] S` is `k`-formally smooth.
   Then `S` is `R`-formally smooth.
-- `Algebra.mem_smoothLocus_of_formallySmooth_fiber`:
+* `Algebra.mem_smoothLocus_of_formallySmooth_fiber`:
   Let `S` be a flat and finitely presented `R`-algebra, and `q` be a prime of `S` lying over `p`.
   If `κ(p) ⊗[R] S` is `κ(p)`-smooth, then `S` is smooth at `q`.
-- `Algebra.Smooth.of_formallySmooth_fiber`:
+* `Algebra.Smooth.of_formallySmooth_fiber`:
   Flat and finitely presented and smooth fibers imply smooth.
-- `Algebra.Etale.of_formallyUnramified_of_flat`:
+* `Algebra.Etale.of_formallyUnramified_of_flat`:
   Flat and finitely presented and (formally) unramified implies etale.
 
 ## Note
@@ -88,19 +92,20 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     simp [RingHom.algebraMap_toAlgebra, ψ, Sp]
   have : IsScalarTower P Sp 𝓀[S] := .to₁₃₄ _ S _ _
   have : IsScalarTower P Pp 𝓀[S] := .to₁₂₄ _ _ Sp _
-  let ePp : Pp ≃ₐ[P] P ⊗[R] 𝓀[R] := { __ := TensorProduct.comm _ _ _, commutes' _ := rfl }
+  let ePp : Pp ≃ₐ[P] P ⊗[R] 𝓀[R] := .ofCommutes (TensorProduct.comm _ _ _).toRingEquiv fun _ ↦ rfl
   let e₀ : Ω[Pp⁄𝓀[R]] ≃ₗ[Pp] Pp ⊗[P] Ω[P⁄R] :=
     (KaehlerDifferential.tensorKaehlerEquiv R 𝓀[R] P Pp).symm
   have : Module.Free Pp Ω[Pp⁄𝓀[R]] := .of_equiv e₀.symm
   have : Module.Finite Pp Ω[Pp⁄𝓀[R]] := .of_surjective e₀.symm.toLinearMap e₀.symm.surjective
-  let e₁ : RingHom.ker φ ≃ₗ[Pp] Pp ⊗[P] RingHom.ker (algebraMap P S) :=
+  let e₁ : RingHom.ker (RingHomClass.toRingHom φ) ≃ₗ[Pp] Pp ⊗[P] RingHom.ker (algebraMap P S) :=
     kerTensorProductMapIdToAlgHomEquiv _ _ _ _ h₁
   have h₁' : Function.Surjective φ := LinearMap.lTensor_surjective _ h₁
-  have h₂' : (RingHom.ker φ).FG := by
-    suffices Module.Finite Pp (RingHom.ker φ) from (Submodule.fg_top _).mp this.fg_top
+  have h₂' : (RingHom.ker (RingHomClass.toRingHom φ)).FG := by
+    suffices Module.Finite Pp (RingHom.ker (RingHomClass.toRingHom φ)) from
+      (Submodule.fg_top _).mp this.fg_top
     have : Module.Finite P (RingHom.ker (algebraMap P S)) := ⟨(Submodule.fg_top _).mpr h₂⟩
     exact .equiv e₁.symm
-  have h₃ : 𝓂[Sp] ≤ RingHom.ker ψ := by
+  have h₃ : 𝓂[Sp] ≤ RingHom.ker (RingHomClass.toRingHom ψ) := by
     intro x hx
     obtain ⟨x, rfl⟩ := TensorProduct.mk_surjective _ _ _ (by exact residue_surjective) x
     have : ¬IsUnit x := fun h ↦ hx <| h.map TensorProduct.includeRight
@@ -120,7 +125,8 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     (AlgebraTensorModule.congr (.refl 𝓀[S] _) e₀).restrictScalars S ≪≫ₗ
       (AlgebraTensorModule.cancelBaseChange P Pp Sp 𝓀[S] Ω[P⁄R]).restrictScalars S
   -- and `K ⊗[k ⊗ᵣ S] (k ⊗ᵣ I) = K ⊗[k ⊗ᵣ P] ((k ⊗ᵣ P) ⊗[P] S) = K ⊗[P] S`.
-  let eₗ : 𝓀[S] ⊗[Pp] RingHom.ker φ ≃ₗ[S] 𝓀[S] ⊗[P] RingHom.ker (algebraMap P S) :=
+  let eₗ : 𝓀[S] ⊗[Pp] RingHom.ker (RingHomClass.toRingHom φ) ≃ₗ[S]
+      𝓀[S] ⊗[P] RingHom.ker (algebraMap P S) :=
     (AlgebraTensorModule.congr (.refl 𝓀[S] 𝓀[S]) e₁).restrictScalars S ≪≫ₗ
       (AlgebraTensorModule.cancelBaseChange P Pp Sp 𝓀[S] _).restrictScalars S
   -- It remains to check that the two maps are equal under the identifications above.
@@ -152,11 +158,11 @@ lemma FormallySmooth.of_formallySmooth_residueField_tensor (M : Submonoid P)
   -/
   obtain ⟨n, f₀, hf₀⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
     (inferInstance : Algebra.FiniteType R P)
-  let M' := M.comap f₀
+  let M' := M.comap (RingHomClass.toRingHom f₀)
   let P' := Localization M'
   let fP : P' →ₐ[R] S := IsLocalization.liftAlgHom (M := M')
       (f := (IsScalarTower.toAlgHom R P S).comp f₀) fun x ↦ by
-    simpa using IsLocalization.map_units (M := M) _ ⟨f₀ x.1, x.2⟩
+    simpa using IsLocalization.map_units (M := M) _ ⟨f₀ x.val, x.property⟩
   have hf₁ : Function.Surjective fP := by
     intro x
     obtain ⟨x, ⟨s, hs⟩, rfl⟩ := IsLocalization.exists_mk'_eq M x
@@ -164,7 +170,7 @@ lemma FormallySmooth.of_formallySmooth_residueField_tensor (M : Submonoid P)
     obtain ⟨s, rfl⟩ := hf₀ s
     refine ⟨IsLocalization.mk' (M := M') _ x ⟨s, hs⟩, ?_⟩
     simp [fP, IsLocalization.lift_mk', Units.mul_inv_eq_iff_eq_mul, IsUnit.liftRight]
-  have hfP : (RingHom.ker fP).FG := by
+  have hfP : (RingHom.ker (RingHomClass.toRingHom fP)).FG := by
     have := Algebra.FinitePresentation.ker_fG_of_surjective _ hf₀
     convert this.map (algebraMap _ P')
     refine le_antisymm ?_ (Ideal.map_le_iff_le_comap.mpr fun x hx ↦ by simp_all [fP])
@@ -218,7 +224,7 @@ lemma IsSmoothAt.of_formallySmooth_fiber
     have : FormallySmooth 𝓀[Rp] ((𝓀[Rp] ⊗[R] S) ⊗[S] Sq) :=
       .comp _ (𝓀[Rp] ⊗[R] S) _
     let e : 𝓀[Rp] ⊗[R] S ≃ₐ[S] S ⊗[R] 𝓀[Rp] :=
-      { __ := TensorProduct.comm _ _ _, commutes' _ := rfl }
+      .ofCommutes (TensorProduct.comm _ _ _).toRingEquiv fun _ ↦ rfl
     let e' : (𝓀[Rp] ⊗[R] S) ⊗[S] Sq ≃ₐ[R] 𝓀[Rp] ⊗[Rp] Sq :=
       ((TensorProduct.comm _ _ _).restrictScalars R).trans <|
       ((TensorProduct.congr (.refl (R := S)) e).restrictScalars R).trans <|
@@ -227,7 +233,7 @@ lemma IsSmoothAt.of_formallySmooth_fiber
     have : e'.toAlgHom.comp (IsScalarTower.toAlgHom R p.ResidueField _) =
         IsScalarTower.toAlgHom _ _ _ := by ext
     let e'' : (𝓀[Rp] ⊗[R] S) ⊗[S] Sq ≃ₐ[𝓀[Rp]] 𝓀[Rp] ⊗[Rp] Sq :=
-      { __ := e', commutes' r := congr($this r) }
+      .ofCommutes e' fun r ↦ congr($this r)
     exact .of_equiv e''
   have := FormallySmooth.of_formallySmooth_residueField_tensor
     (R := Rp) (S := Sq) (P := Sp) (algebraMapSubmonoid _ q.primeCompl)

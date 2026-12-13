@@ -9,6 +9,9 @@ public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine spaces
 
@@ -40,14 +43,12 @@ variable [AffineSpace V P]
 
 end
 
-
 namespace AffineSubspace
 
 variable (k : Type*) {V : Type*} (P : Type*) [Ring k] [AddCommGroup V] [Module k V]
   [AffineSpace V P]
 
 variable {k P}
-
 
 /-- Given a point in an affine subspace, a result of subtracting that point on the right is in the
 direction if and only if the other point is in the subspace. -/
@@ -64,14 +65,14 @@ theorem vsub_left_mem_direction_iff_mem {s : AffineSubspace k P} {p : P} (hp : p
   simp
 
 instance toAddTorsor (s : AffineSubspace k P) [Nonempty s] : AddTorsor s.direction s where
-  vadd a b := ⟨(a : V) +ᵥ (b : P), vadd_mem_of_mem_direction a.2 b.2⟩
+  vadd a b := ⟨(a : V) +ᵥ (b : P), vadd_mem_of_mem_direction a.property b.property⟩
   zero_vadd := fun a => by
     ext
     exact zero_vadd _ _
   add_vadd a b c := by
     ext
     apply add_vadd
-  vsub a b := ⟨(a : P) -ᵥ (b : P), (vsub_left_mem_direction_iff_mem a.2 _).mpr b.2⟩
+  vsub a b := ⟨(a : P) -ᵥ (b : P), (vsub_left_mem_direction_iff_mem a.property _).mpr b.property⟩
   vsub_vadd' a b := by
     ext
     apply AddTorsor.vsub_vadd'
@@ -165,7 +166,7 @@ instance unique_affineSpan_singleton (p : P) : Unique (affineSpan k {p}) where
 @[simp]
 theorem preimage_coe_affineSpan_singleton (x : P) :
     ((↑) : affineSpan k ({x} : Set P) → P) ⁻¹' {x} = univ :=
-  eq_univ_of_forall fun y => (AffineSubspace.mem_affineSpan_singleton _ _).1 y.2
+  eq_univ_of_forall fun y => (AffineSubspace.mem_affineSpan_singleton _ _).1 y.property
 
 variable (P)
 
@@ -200,7 +201,7 @@ theorem direction_lt_of_nonempty {s₁ s₂ : AffineSubspace k P} (h : s₁ < s�
   obtain ⟨p, hp⟩ := hn
   rw [lt_iff_le_and_exists] at h
   rcases h with ⟨hle, p₂, hp₂, hp₂s₁⟩
-  rw [IsConcreteLE.lt_iff_le_and_exists]
+  rw [lt_iff_le_and_exists_mem_notMem]
   use direction_le hle, p₂ -ᵥ p, vsub_mem_direction hp₂ (hle hp)
   intro hm
   rw [vsub_right_mem_direction_iff_mem hp p₂] at hm
@@ -378,7 +379,6 @@ difference (reversed). -/
 theorem mem_vectorSpan_pair_rev {p₁ p₂ : P} {v : V} :
     v ∈ vectorSpan k ({p₁, p₂} : Set P) ↔ ∃ r : k, r • (p₂ -ᵥ p₁) = v := by
   rw [vectorSpan_pair_rev, Submodule.mem_span_singleton]
-
 
 /-- A combination of two points expressed with `lineMap` lies in their affine span. -/
 theorem AffineMap.lineMap_mem_affineSpan_pair (r : k) (p₁ p₂ : P) :
@@ -624,9 +624,11 @@ lemma map_mk' (p : P₁) (direction : Submodule k V₁) :
 section inclusion
 variable {S₁ S₂ : AffineSubspace k P₁} [Nonempty S₁]
 
-/-- Affine map from a smaller to a larger subspace of the same space.
+/--
+Affine map from a smaller to a larger subspace of the same space.
 
-This is the affine version of `Submodule.inclusion`. -/
+This is the affine version of `Submodule.inclusion`.
+-/
 @[simps linear]
 def inclusion (h : S₁ ≤ S₂) :
     letI := Nonempty.map (Set.inclusion h) ‹_›
@@ -695,9 +697,11 @@ theorem ext_on {V₂ P₂ : Type*} [AddCommGroup V₂] [Module k V₂] [AddTorso
 section ofEq
 variable (S₁ S₂ : AffineSubspace k P₁) [Nonempty S₁] [Nonempty S₂]
 
-/-- Affine equivalence between two equal affine subspace.
+/--
+Affine equivalence between two equal affine subspace.
 
-This is the affine version of `LinearEquiv.ofEq`. -/
+This is the affine version of `LinearEquiv.ofEq`.
+-/
 @[simps linear]
 def ofEq (h : S₁ = S₂) : S₁ ≃ᵃ[k] S₂ where
   toEquiv := Set.equivOfEq <| congr_arg _ h
@@ -803,9 +807,11 @@ theorem comap_inf (s t : AffineSubspace k P₂) (f : P₁ →ᵃ[k] P₂) :
     (s ⊓ t).comap f = s.comap f ⊓ t.comap f :=
   (gc_map_comap f).u_inf
 
-theorem comap_supr {ι : Sort*} (f : P₁ →ᵃ[k] P₂) (s : ι → AffineSubspace k P₂) :
+theorem comap_iInf {ι : Sort*} (f : P₁ →ᵃ[k] P₂) (s : ι → AffineSubspace k P₂) :
     (iInf s).comap f = ⨅ i, (s i).comap f :=
   (gc_map_comap f).u_iInf
+
+@[deprecated (since := "2026-12-01")] alias comap_supr := comap_iInf
 
 @[simp]
 theorem comap_symm (e : P₁ ≃ᵃ[k] P₂) (s : AffineSubspace k P₁) :
@@ -819,7 +825,7 @@ theorem map_symm (e : P₁ ≃ᵃ[k] P₂) (s : AffineSubspace k P₂) :
 
 theorem comap_span (f : P₁ ≃ᵃ[k] P₂) (s : Set P₂) :
     (affineSpan k s).comap (f : P₁ →ᵃ[k] P₂) = affineSpan k (f ⁻¹' s) := by
-  rw [← map_symm, map_span, AffineEquiv.coe_coe, f.image_symm]
+  rw [← map_symm, map_span, AffineEquiv.coe_toAffineMap, f.image_symm]
 
 /-- `map f` and `comap f` form a `GaloisCoinsertion` when `f` is injective. -/
 def gciMapComap {f : P₁ →ᵃ[k] P₂} (hf : Function.Injective f) :

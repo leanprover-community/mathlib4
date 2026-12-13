@@ -11,6 +11,9 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Formal (multivariate) power series
 
@@ -23,36 +26,36 @@ We provide the natural inclusion from multivariate polynomials to multivariate f
 
 ## Main definitions
 
-- `MvPowerSeries.C`: constant power series
+* `MvPowerSeries.C`: constant power series
 
-- `MvPowerSeries.X`: the indeterminates
+* `MvPowerSeries.X`: the indeterminates
 
-- `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
+* `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
   the coefficients of a `MvPowerSeries`, its constant coefficient
 
-- `MvPowerSeries.monomial`: the monomials
+* `MvPowerSeries.monomial`: the monomials
 
-- `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
+* `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
 
-- `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
+* `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
 
-- `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
+* `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
 
-- `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
+* `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
   of a `MvPowerSeries` is nilpotent, then some coefficients of its powers are automatically zero
 
-- `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
+* `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
 
-- `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
+* `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
   conditions for (a power of) an indeterminate to divide a `MvPowerSeries`
 
-- `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
-
+* `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
 
 ## Note
 
 This file sets up the (semi)ring structure on multivariate power series:
 additional results are in:
+
 * `Mathlib/RingTheory/MvPowerSeries/Inverse.lean` : invertibility,
   formal power series over a local ring form a local ring;
 * `Mathlib/RingTheory/MvPowerSeries/Trunc.lean`: truncation of power series.
@@ -74,7 +77,6 @@ it should not be hard to fill in the details.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -612,7 +614,7 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     dsimp at h
     subst i
     rw [mem_antidiagonal] at hij
-    rw [← hij, Finsupp.add_apply, Finsupp.single_eq_same]
+    rw [← hij, add_apply, Finsupp.single_eq_same]
     exact Nat.le_add_right n _
   · intro h
     refine ⟨fun m => coeff (m + single s n) φ, ?_⟩
@@ -645,7 +647,8 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
           apply H
           rw [← hij, hi]
           ext
-          rw [coe_add, coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left, add_comm]
+          rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left,
+            add_comm]
         · exact zero_mul _
       · contrapose! H
         ext t
@@ -729,7 +732,7 @@ theorem monomial_pow (m : σ →₀ ℕ) (a : R) (n : ℕ) :
 
 /-- Vanishing of coefficients of powers of multivariate power series
 when the constant coefficient is nilpotent
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2, proposition 3][bourbaki1981] -/
+{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, proposition 3] -/
 theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : ℕ}
     (hf : constantCoeff f ^ m = 0) {d : σ →₀ ℕ} {n : ℕ} (hn : m + degree d ≤ n) :
     coeff d (f ^ n) = 0 := by
@@ -815,7 +818,6 @@ instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries 
       simp [algebraMap_apply, coeff_C]⟩⟩
 
 end Algebra
-
 
 end MvPowerSeries
 

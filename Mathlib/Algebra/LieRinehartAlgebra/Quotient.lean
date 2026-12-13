@@ -16,7 +16,6 @@ structure of a Lie-Rinehart algebra.
 ## Main statements:
 
 * The quotient of a Lie-Rinehart algebra by a strict Lie-Rinehart ideal is a Lie-Rinehart algebra.
-
 * The quotient map `mk'` is a Lie-Rinehart algebra homomorphism.
 
 ## Implementation notes
@@ -27,8 +26,7 @@ these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 ## References
 
 * [J. Huebschmann,
-  *Extensions of Lie-Rinehart algebras and the Chern-Weil construction*][huebschmann_1999]
-
+  _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_][huebschmann_1999]
 -/
 
 public section

@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.RingTheory.Ideal.Maximal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideals over a ring
 
@@ -28,7 +31,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 -/
 
 @[expose] public section
-
 
 variable {ι α β : Type*}
 
@@ -182,10 +184,10 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
   exact ⟨f x ^ (n + 1), mul_comm _ _⟩
 
 theorem span_range_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : s → ℕ) :
-    span (Set.range fun x ↦ x.1 ^ n x) = ⊤ := by
+    span (Set.range fun x ↦ x.val ^ n x) = ⊤ := by
   have ⟨t, hts, mem⟩ := Submodule.mem_span_finite_of_mem_span ((eq_top_iff_one _).mp hs)
   refine top_unique ((span_pow_eq_top _ ((eq_top_iff_one _).mpr mem) <|
-    t.attach.sup fun x ↦ n ⟨x, hts x.2⟩).ge.trans <| span_le.mpr ?_)
+    t.attach.sup fun x ↦ n ⟨x, hts x.property⟩).ge.trans <| span_le.mpr ?_)
   rintro _ ⟨x, hxt, rfl⟩
   rw [← Nat.sub_add_cancel (Finset.le_sup <| t.mem_attach ⟨x, hxt⟩)]
   simp_rw [pow_add]
@@ -284,10 +286,12 @@ theorem not_isField_iff_exists_prime [Nontrivial R] :
   obtain ⟨I, hI, hIm⟩ := exists_maximal_of_not_isField h
   exact ⟨I, hI, hIm.isPrime⟩
 
-/-- Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
+/--
+Also see `Ideal.isSimpleOrder` for the forward direction as an instance when `R` is a
 division (semi)ring.
 
-This result actually holds for all division semirings, but we lack the predicate to state it. -/
+This result actually holds for all division semirings, but we lack the predicate to state it.
+-/
 theorem isField_iff_isSimpleOrder_ideal : IsField R ↔ IsSimpleOrder (Ideal R) := by
   cases subsingleton_or_nontrivial R
   · exact

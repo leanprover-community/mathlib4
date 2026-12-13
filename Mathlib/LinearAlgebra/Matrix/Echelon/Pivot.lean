@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pivots of a matrix
 
@@ -16,14 +19,14 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 ## Main definitions
 
-- `Matrix.IsPivotedBy`: `l i : WithTop n` is the pivot column of each row `i` of `A`.
+* `Matrix.IsPivotedBy`: `l i : WithTop n` is the pivot column of each row `i` of `A`.
 
 ## Main results
 
-- `Matrix.IsPivotedBy.rank_eq`: the rank of a matrix is its number of pivots.
-- `Matrix.IsPivotedBy.unique`: the pivot of a matrix is unique if the column indices have a
+* `Matrix.IsPivotedBy.rank_eq`: the rank of a matrix is its number of pivots.
+* `Matrix.IsPivotedBy.unique`: the pivot of a matrix is unique if the column indices have a
   linear order.
-- `Matrix.isPivotedBy_iff`: the map-structural characterisation of pivots.
+* `Matrix.isPivotedBy_iff`: the map-structural characterisation of pivots.
 
 ## Tags
 
@@ -144,12 +147,13 @@ namespace IsPivotedBy
 theorem rank_eq (hA : A.IsPivotedBy l) : A.rank = #{i | l i ≠ ⊤} := by
   refine le_antisymm (A.rank_le_card_of_support_subset _
     (Function.support_subset_iff'.mpr fun i hi => hA.eq_top_iff.mp (by aesop))) ?_
-  let g : {i // l i ≠ ⊤} → n := fun i => (l i.1).untop i.2
-  have hlead : ∀ i : {i // l i ≠ ⊤}, A.IsLeadingEntry i.1 (g i) := fun i =>
-    hA.isLeadingEntry (WithTop.coe_untop (l i.1) i.2).symm
+  let g : {i // l i ≠ ⊤} → n := fun i => (l i.val).untop i.property
+  have hlead : ∀ i : {i // l i ≠ ⊤}, A.IsLeadingEntry i.val (g i) := fun i =>
+    hA.isLeadingEntry (WithTop.coe_untop (l i.val) i.property).symm
   have htri : (A.submatrix Subtype.val g).IsUpperTriangular := by
     intro i j hij
-    exact (hlead i).1 _ ((WithTop.untop_lt_untop_iff _ _).mpr (hA.strictMonoOn j.2 i.2 hij))
+    exact (hlead i).1 _
+      ((WithTop.untop_lt_untop_iff _ _).mpr (hA.strictMonoOn j.property i.property hij))
   have hdet : (A.submatrix Subtype.val g).det ≠ 0 := by
     rw [det_of_isUpperTriangular htri]
     exact prod_ne_zero_iff.mpr fun i _ => (hlead i).2

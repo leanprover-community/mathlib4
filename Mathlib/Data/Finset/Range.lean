@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Multiset.Range
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets made of a range of elements.
 
@@ -40,7 +43,6 @@ namespace Finset
 open Multiset
 
 /-! ### range -/
-
 
 section Range
 
@@ -104,14 +106,10 @@ theorem mem_range_sub_ne_zero {n x : ℕ} (hx : x ∈ range n) : n - x ≠ 0 := 
 theorem nonempty_range_iff : (range n).Nonempty ↔ n ≠ 0 :=
   ⟨fun ⟨k, hk⟩ => by grind, fun h => ⟨0, by grind⟩⟩
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-protected alias ⟨_, Aesop.range_nonempty⟩ := nonempty_range_iff
-
 @[simp]
 theorem range_eq_empty_iff : range n = ∅ ↔ n = 0 := by
   grind [nonempty_range_iff]
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 theorem nonempty_range_add_one : (range <| n + 1).Nonempty :=
   nonempty_range_iff.2 n.succ_ne_zero
 
@@ -130,7 +128,7 @@ open Finset
 
 /-- Equivalence between the set of natural numbers which are `≥ k` and `ℕ`, given by `n → n - k`. -/
 def notMemRangeEquiv (k : ℕ) : { n // n ∉ range k } ≃ ℕ where
-  toFun i := i.1 - k
+  toFun i := i.val - k
   invFun j := ⟨j + k, by simp⟩
   left_inv := by grind
   right_inv := by grind

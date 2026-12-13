@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Meromorphic functions
 
@@ -430,7 +433,7 @@ end smul_iff
 
 section composition
 /-!
-### Composition with an analytic function
+## Composition with an analytic function
 -/
 
 variable
@@ -487,7 +490,6 @@ theorem meromorphicAt_comp_sub_const_iff_meromorphicAt {c : 𝕜} {f : 𝕜 → 
   simp_rw [sub_eq_add_neg, meromorphicAt_comp_add_const_iff_meromorphicAt]
 
 end composition
-
 
 /-- Meromorphy of a function on a set. -/
 @[fun_prop]
@@ -903,7 +905,7 @@ Meromorphic functions are measurable.
   have h₁' := h₁.to_subtype
   have h₂ : IsOpen s := isOpen_analyticAt 𝕜 f
   have h₃ : ContinuousOn f s := fun z hz ↦ hz.continuousAt.continuousWithinAt
-  exact .of_union_range_cover (.subtype_coe h₂.measurableSet) (.subtype_coe h₁.measurableSet)
+  exact .of_union_range_cover (.subtypeVal h₂.measurableSet) (.subtypeVal h₁.measurableSet)
     (by simp [-mem_compl_iff]) h₃.domRestrict.measurable (measurable_of_countable _)
 
 /-- `Meromorphic` is invariant under translation. -/

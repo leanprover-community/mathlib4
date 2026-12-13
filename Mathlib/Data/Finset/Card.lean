@@ -41,9 +41,11 @@ namespace Finset
 
 variable {s t : Finset α} {a b c : α}
 
-/-- `s.card` is the number of elements of `s`, aka its cardinality.
+/--
+`s.card` is the number of elements of `s`, aka its cardinality.
 
-The notation `#s` can be accessed in the `Finset` locale. -/
+The notation `#s` can be accessed in the `Finset` locale.
+-/
 def card (s : Finset α) : ℕ :=
   Multiset.card s.val
 
@@ -327,7 +329,7 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
     (hf' : ∀ i (h : i < n), f i h ∈ s)
     (f_inj : ∀ i j (hi : i < n) (hj : j < n), f i hi = f j hj → i = j) : #s = n := by
   classical
-  have : s = (range n).attach.image fun i => f i.1 (mem_range.1 i.2) := by
+  have : s = (range n).attach.image fun i => f i.val (mem_range.1 i.property) := by
     ext a
     suffices _ : a ∈ s ↔ ∃ (i : _) (hi : i ∈ range n), f i (mem_range.1 hi) = a by
       simpa only [mem_image, mem_attach, true_and, Subtype.exists]
@@ -335,7 +337,7 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
     · intro ha; obtain ⟨i, hi, rfl⟩ := hf a ha; use i, mem_range.2 hi
     · rintro ⟨i, hi, rfl⟩; apply hf'
   calc
-    #s = #((range n).attach.image fun i => f i.1 (mem_range.1 i.2)) := by rw [this]
+    #s = #((range n).attach.image fun i => f i.val (mem_range.1 i.property)) := by rw [this]
     _ = #(range n).attach := ?_
     _ = #(range n) := card_attach
     _ = n := card_range n
@@ -345,21 +347,23 @@ theorem card_eq_of_bijective (f : ∀ i, i < n → α) (hf : ∀ a ∈ s, ∃ i,
 
 variable {t : Finset β}
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_bij'` is that the bijection is specified as a surjective injection,
 rather than by an inverse function.
 
 The difference with `Finset.card_nbij` is that the bijection is allowed to use membership of the
-domain, rather than being a non-dependent function. -/
+domain, rather than being a non-dependent function.
+-/
 lemma card_bij (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
     (i_inj : ∀ a₁ ha₁ a₂ ha₂, i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
     (i_surj : ∀ b ∈ t, ∃ a ha, i a ha = b) : #s = #t := by
   classical
   calc
     #s = #s.attach := card_attach.symm
-    _ = #(s.attach.image fun a ↦ i a.1 a.2) := Eq.symm ?_
+    _ = #(s.attach.image fun a ↦ i a.val a.property) := Eq.symm ?_
     _ = #t := ?_
   · apply card_image_of_injective
     intro ⟨_, _⟩ ⟨_, _⟩ h
@@ -370,14 +374,16 @@ lemma card_bij (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
     · obtain ⟨_, _, rfl⟩ := mem_image.1 h; apply hi
     · obtain ⟨a, ha, rfl⟩ := i_surj b h; exact mem_image.2 ⟨⟨a, ha⟩, by simp⟩
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_bij` is that the bijection is specified with an inverse, rather
 than as a surjective injection.
 
 The difference with `Finset.card_nbij'` is that the bijection and its inverse are allowed to use
-membership of the domains, rather than being non-dependent functions. -/
+membership of the domains, rather than being non-dependent functions.
+-/
 lemma card_bij' (i : ∀ a ∈ s, β) (j : ∀ a ∈ t, α) (hi : ∀ a ha, i a ha ∈ t)
     (hj : ∀ a ha, j a ha ∈ s) (left_inv : ∀ a ha, j (i a ha) (hi a ha) = a)
     (right_inv : ∀ a ha, i (j a ha) (hj a ha) = a) : #s = #t := by
@@ -385,19 +391,22 @@ lemma card_bij' (i : ∀ a ∈ s, β) (j : ∀ a ∈ t, α) (hi : ∀ a ha, i a 
   rw [← left_inv a1 h1, ← left_inv a2 h2]
   simp only [eq]
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_nbij'` is that the bijection is specified as a surjective
 injection, rather than by an inverse function.
 
 The difference with `Finset.card_bij` is that the bijection is a non-dependent function, rather than
-being allowed to use membership of the domain. -/
+being allowed to use membership of the domain.
+-/
 lemma card_nbij (i : α → β) (hi : Set.MapsTo i s t) (i_inj : (s : Set α).InjOn i)
     (i_surj : (s : Set α).SurjOn i t) : #s = #t :=
   card_bij (fun a _ ↦ i a) hi i_inj (by simpa using! i_surj)
 
-/-- Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
+/--
+Given a bijection from a finite set `s` to a finite set `t`, the cardinalities of `s` and `t`
 are equal.
 
 The difference with `Finset.card_nbij` is that the bijection is specified with an inverse, rather
@@ -407,20 +416,25 @@ The difference with `Finset.card_bij'` is that the bijection and its inverse are
 functions, rather than being allowed to use membership of the domains.
 
 The difference with `Finset.card_equiv` is that bijectivity is only required to hold on the domains,
-rather than on the entire types. -/
+rather than on the entire types.
+-/
 lemma card_nbij' (i : α → β) (j : β → α) (hi : Set.MapsTo i s t) (hj : Set.MapsTo j t s)
     (left_inv : Set.LeftInvOn j i s) (right_inv : Set.RightInvOn j i t) : #s = #t :=
   card_bij' (fun a _ ↦ i a) (fun b _ ↦ j b) hi hj left_inv right_inv
 
-/-- Specialization of `Finset.card_nbij'` that automatically fills in most arguments.
+/--
+Specialization of `Finset.card_nbij'` that automatically fills in most arguments.
 
-See `Fintype.card_equiv` for the version where `s` and `t` are `univ`. -/
+See `Fintype.card_equiv` for the version where `s` and `t` are `univ`.
+-/
 lemma card_equiv (e : α ≃ β) (hst : ∀ i, i ∈ s ↔ e i ∈ t) : #s = #t := by
   refine card_nbij' e e.symm ?_ ?_ ?_ ?_ <;> simp [hst, Set.MapsTo, Set.LeftInvOn, Set.RightInvOn]
 
-/-- Specialization of `Finset.card_nbij` that automatically fills in most arguments.
+/--
+Specialization of `Finset.card_nbij` that automatically fills in most arguments.
 
-See `Fintype.card_bijective` for the version where `s` and `t` are `univ`. -/
+See `Fintype.card_bijective` for the version where `s` and `t` are `univ`.
+-/
 lemma card_bijective (e : α → β) (he : e.Bijective) (hst : ∀ i, i ∈ s ↔ e i ∈ t) :
     #s = #t := card_equiv (.ofBijective e he) hst
 
@@ -463,10 +477,12 @@ lemma card_le_card_of_surjective {f : s → t} (hf : f.Surjective) : #t ≤ #s :
 grind_pattern card_le_card_of_surjective => f.Surjective, #s
 grind_pattern card_le_card_of_surjective => f.Surjective, #t
 
-/-- If there are more pigeons than pigeonholes, then there are two pigeons in the same pigeonhole.
+/--
+If there are more pigeons than pigeonholes, then there are two pigeons in the same pigeonhole.
 
 See also `Set.exists_ne_map_eq_of_encard_lt_of_maps_to` and
-`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`. -/
+`Set.exists_ne_map_eq_of_ncard_lt_of_maps_to`.
+-/
 theorem exists_ne_map_eq_of_card_lt_of_maps_to (hc : #t < #s) {f : α → β}
     (hf : Set.MapsTo f s t) : ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by
   by_contra! hz
@@ -515,12 +531,13 @@ See `Finset.surjOn_of_injOn_of_card_le` for the version where `f` is a non-depen
 lemma surj_on_of_inj_on_of_card_le (f : ∀ a ∈ s, β) (hf : ∀ a ha, f a ha ∈ t)
     (hinj : ∀ a₁ a₂ ha₁ ha₂, f a₁ ha₁ = f a₂ ha₂ → a₁ = a₂) (hst : #t ≤ #s) :
     ∀ b ∈ t, ∃ a ha, b = f a ha := by
-  let f' : s → β := fun a ↦ f a a.2
-  have hinj' : Set.InjOn f' s.attach := fun x hx y hy hxy ↦ Subtype.ext (hinj _ _ x.2 y.2 hxy)
+  let f' : s → β := fun a ↦ f a a.property
+  have hinj' : Set.InjOn f' s.attach := fun x hx y hy hxy ↦
+    Subtype.ext (hinj _ _ x.property y.property hxy)
   have hmapsto' : Set.MapsTo f' s.attach t := fun x hx ↦ hf _ _
   intro b hb
   obtain ⟨a, ha, rfl⟩ := surjOn_of_injOn_of_card_le _ hmapsto' hinj' (by rwa [card_attach]) hb
-  exact ⟨a, a.2, rfl⟩
+  exact ⟨a, a.property, rfl⟩
 
 /--
 Given a surjective map `f` from a finite set `s` to another finite set `t`, if `s` is no larger
@@ -544,7 +561,7 @@ See `Finset.injOn_of_surjOn_of_card_le` for the version where `f` is a non-depen
 theorem inj_on_of_surj_on_of_card_le (f : ∀ a ∈ s, β) (hf : ∀ a ha, f a ha ∈ t)
     (hsurj : ∀ b ∈ t, ∃ a ha, f a ha = b) (hst : #s ≤ #t) ⦃a₁⦄ (ha₁ : a₁ ∈ s) ⦃a₂⦄
     (ha₂ : a₂ ∈ s) (ha₁a₂ : f a₁ ha₁ = f a₂ ha₂) : a₁ = a₂ := by
-  let f' : s → β := fun a ↦ f a a.2
+  let f' : s → β := fun a ↦ f a a.property
   have hsurj' : Set.SurjOn f' s.attach t := fun x hx ↦ by simpa [f'] using hsurj x hx
   have hinj' := injOn_of_surjOn_of_card_le f' (fun x hx ↦ hf _ _) hsurj' (by simpa)
   exact congrArg Subtype.val (@hinj' ⟨a₁, ha₁⟩ (by simp) ⟨a₂, ha₂⟩ (by simp) ha₁a₂)
@@ -689,7 +706,6 @@ theorem exists_subset_or_subset_of_two_mul_lt_card [DecidableEq α] {X Y : Finse
     finish
 
 /-! ### Explicit description of a finset from its card -/
-
 
 theorem card_eq_one : #s = 1 ↔ ∃ a, s = {a} := by
   cases s
@@ -850,7 +866,6 @@ theorem three_lt_card : 3 < #s ↔ ∃ a ∈ s, ∃ b ∈ s, ∃ c ∈ s, ∃ d 
 
 /-! ### Inductions -/
 
-
 /-- Suppose that, given objects defined on all strict subsets of any finset `s`, one knows how to
 define an object on `s`. Then one can inductively define an object on all finsets, starting from
 the empty set and iterating. This can be used either to define data, or to prove properties. -/
@@ -884,13 +899,15 @@ theorem case_strong_induction_on [DecidableEq α] {p : Finset α → Prop} (s : 
     Finset.induction_on s (fun _ => h₀) fun a s n _ ih =>
       (h₁ a s n) fun t ss => ih _ (lt_of_le_of_lt ss (ssubset_insert n) : t < _)
 
-/-- Suppose that, given objects defined on all nonempty strict subsets of any nontrivial finset `s`,
+/--
+Suppose that, given objects defined on all nonempty strict subsets of any nontrivial finset `s`,
 one knows how to define an object on `s`. Then one can inductively define an object on all finsets,
 starting from singletons and iterating.
 
 TODO: Currently this can only be used to prove properties.
 Replace `Finset.Nonempty.exists_eq_singleton_or_nontrivial` with computational content
-in order to let `p` be `Sort`-valued. -/
+in order to let `p` be `Sort`-valued.
+-/
 @[elab_as_elim]
 protected lemma Nonempty.strong_induction {p : ∀ s, s.Nonempty → Prop}
     (h₀ : ∀ a, p {a} (singleton_nonempty _))

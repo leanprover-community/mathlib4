@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete valuation rings
 
@@ -51,7 +54,7 @@ universe u
 
 open Ideal IsLocalRing
 
-/-- An integral domain is a *discrete valuation ring* (DVR) if it's a local PID which
+/-- An integral domain is a _discrete valuation ring_ (DVR) if it's a local PID which
   is not a field. -/
 class IsDiscreteValuationRing (R : Type u) [CommRing R] [IsDomain R] : Prop
     extends IsPrincipalIdealRing R, IsLocalRing R where
@@ -300,8 +303,8 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing A] [EquivLike E A B] [RingEquivClass E A B]
     (e : E) : IsDiscreteValuationRing B where
   principal := (isPrincipalIdealRing_iff _).1 <|
-    .of_surjective _ (EquivLike.surjective e)
-  __ : IsLocalRing B := (RingEquivClass.toRingEquiv e).isLocalRing
+    .of_surjective (e : A →+* B) (EquivLike.surjective e)
+  __ : IsLocalRing B := (RingEquiv.ofClass e).isLocalRing
   not_a_field' := by
     obtain ⟨a, ha⟩ := Submodule.nonzero_mem_of_bot_lt (bot_lt_iff_ne_bot.mpr
       <| IsDiscreteValuationRing.not_a_field A)
@@ -309,7 +312,7 @@ theorem RingEquivClass.isDiscreteValuationRing {A B E : Type*} [CommRing A] [IsD
     refine ⟨e a, ⟨?_, by simp only [ne_eq, EmbeddingLike.map_eq_zero_iff, ZeroMemClass.coe_eq_zero,
       ha, not_false_eq_true]⟩⟩
     rw [IsLocalRing.mem_maximalIdeal, map_mem_nonunits_iff e, ← IsLocalRing.mem_maximalIdeal]
-    exact a.2
+    exact a.property
 
 section
 
@@ -489,7 +492,7 @@ lemma addVal_eq_iff_associated (x y : R) :
     · simp_all only [AddValuation.map_zero]
       rw [addVal_eq_top_iff.mp h.symm]
     by_cases hy : y = 0
-    · simp_all only [AddValuation.map_zero, associated_zero_iff_eq_zero]
+    · simp_all only [AddValuation.map_zero, associated_zero_iff]
       exact hx (addVal_eq_top_iff.mp h)
     obtain ⟨ϖ, hϖ⟩ := exists_irreducible R
     obtain ⟨m, α, hx'⟩ := eq_unit_mul_pow_irreducible hx hϖ
@@ -546,6 +549,10 @@ theorem idealOrderIsoENat_symm_apply_coe_of_irreducible (n : ℕ) {ϖ : R} (hϖ 
 theorem coheight_pow_maximalIdeal (n : ℕ) : Order.coheight (maximalIdeal R ^ n) = n := by
   simpa only [Order.coheight_toDual, Order.height_enat] using!
     Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual n)
+
+theorem coheight_bot : Order.coheight (⊥ : Ideal R) = ⊤ := by
+  simpa only [Order.coheight_toDual, Order.height_enat] using!
+    Order.coheight_orderIso (idealOrderIsoENat R).symm (.toDual ⊤)
 
 theorem length_quotient_pow_maximalIdeal (n : ℕ) :
     Module.length R (R ⧸ maximalIdeal R ^ n) = n := by
@@ -642,7 +649,6 @@ def toEuclideanDomain : EuclideanDomain R where
 end toEuclideanDomain
 
 end IsDiscreteValuationRing
-
 
 section
 

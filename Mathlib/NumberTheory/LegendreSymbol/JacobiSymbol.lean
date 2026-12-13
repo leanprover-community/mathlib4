@@ -26,28 +26,21 @@ this implies in particular that `jacobiSym a 0 = 1` for all `a`.
 We prove the main properties of the Jacobi symbol, including the following.
 
 * Multiplicativity in both arguments (`jacobiSym.mul_left`, `jacobiSym.mul_right`)
-
 * The value of the symbol is `1` or `-1` when the arguments are coprime
   (`jacobiSym.eq_one_or_neg_one`)
-
 * The symbol vanishes if and only if `b ≠ 0` and the arguments are not coprime
   (`jacobiSym.eq_zero_iff_not_coprime`)
-
 * If the symbol has the value `-1`, then `a : ZMod b` is not a square
   (`ZMod.nonsquare_of_jacobiSym_eq_neg_one`); the converse holds when `b = p` is a prime
   (`ZMod.nonsquare_iff_jacobiSym_eq_neg_one`); in particular, in this case `a` is a
   square mod `p` when the symbol has the value `1` (`ZMod.isSquare_of_jacobiSym_eq_one`).
-
 * Quadratic reciprocity (`jacobiSym.quadratic_reciprocity`,
   `jacobiSym.quadratic_reciprocity_one_mod_four`,
   `jacobiSym.quadratic_reciprocity_three_mod_four`)
-
 * The supplementary laws for `a = -1`, `a = 2`, `a = -2` (`jacobiSym.at_neg_one`,
   `jacobiSym.at_two`, `jacobiSym.at_neg_two`)
-
 * The symbol depends on `a` only via its residue class mod `b` (`jacobiSym.mod_left`)
   and on `b` only via its residue class mod `4*a` (`jacobiSym.mod_right`)
-
 * A `csimp` rule for `jacobiSym` and `legendreSym` that evaluates `J(a | b)` efficiently by
   reducing to the case `0 ≤ a < b` and `a`, `b` odd, and then swaps `a`, `b` and recurses using
   quadratic reciprocity.
@@ -57,11 +50,11 @@ We prove the main properties of the Jacobi symbol, including the following.
 We define the notation `J(a | b)` for `jacobiSym a b`, localized to `NumberTheorySymbols`.
 
 ## Tags
+
 Jacobi symbol, quadratic reciprocity
 -/
 
 @[expose] public section
-
 
 section Jacobi
 
@@ -77,7 +70,6 @@ is `1` when `b = 0`). This is called `jacobiSym a b`.
 We define localized notation (scope `NumberTheorySymbols`) `J(a | b)` for the Jacobi
 symbol `jacobiSym a b`.
 -/
-
 
 open Nat ZMod
 
@@ -96,7 +88,6 @@ open scoped NumberTheorySymbols
 /-!
 ### Properties of the Jacobi symbol
 -/
-
 
 namespace jacobiSym
 
@@ -154,8 +145,8 @@ theorem one_left (b : ℕ) : J(1 | b) = 1 :=
 theorem mul_left (a₁ a₂ : ℤ) (b : ℕ) : J(a₁ * a₂ | b) = J(a₁ | b) * J(a₂ | b) := by
   simp_rw [jacobiSym, List.pmap_eq_map_attach, legendreSym.mul]
   exact List.prod_map_mul (l := (primeFactorsList b).attach)
-    (f := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.2 } a₁)
-    (g := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.2 } a₂)
+    (f := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.property } a₁)
+    (g := fun x ↦ @legendreSym x { out := prime_of_mem_primeFactorsList x.property } a₂)
 
 /-- The symbol `J(a | b)` vanishes iff `a` and `b` are not coprime (assuming `b ≠ 0`). -/
 theorem eq_zero_iff_not_coprime {a : ℤ} {b : ℕ} [NeZero b] : J(a | b) = 0 ↔ a.gcd b ≠ 1 :=
@@ -293,7 +284,6 @@ end ZMod
 ### Values at `-1`, `2` and `-2`
 -/
 
-
 namespace jacobiSym
 
 /-- If `χ` is a multiplicative function such that `J(a | p) = χ p` for all odd primes `p`,
@@ -353,7 +343,6 @@ end jacobiSym
 /-!
 ### Quadratic Reciprocity
 -/
-
 
 /-- The bi-multiplicative map giving the sign in the Law of Quadratic Reciprocity -/
 def qrSign (m n : ℕ) : ℤ :=
@@ -468,7 +457,7 @@ theorem mod_right' (a : ℕ) {b : ℕ} (hb : Odd b) : J(a | b) = J(a | b % (4 * 
   · congr 1
     · simp_rw [qrSign]
       rw [χ₄_nat_mod_four, χ₄_nat_mod_four (b % (4 * a)), mod_mod_of_dvd b (dvd_mul_right 4 a)]
-    · rw [mod_left ↑(b % _), mod_left b, Int.natCast_mod, Int.emod_emod_of_dvd b]
+    · rw [mod_left ↑(b % _), mod_left b, Int.natCast_emod, Int.emod_emod_of_dvd b]
       simp only [ha₂, Nat.cast_mul, ← mul_assoc]
       apply dvd_mul_left
   rcases e with - | e; · simp
@@ -486,7 +475,6 @@ theorem mod_right (a : ℤ) {b : ℕ} (hb : Odd b) : J(a | b) = J(a | b % (4 * a
 end jacobiSym
 
 end Jacobi
-
 
 section FastJacobi
 
@@ -543,7 +531,7 @@ private theorem fastJacobiSymAux.eq_jacobiSym {a b : ℕ} {flip : Bool} {ha0 : a
     refine eq_zero_iff.mpr ⟨fun h ↦ absurd (h ▸ hb1) (by decide), ?_⟩
     rwa [Int.gcd_natCast_natCast, Nat.gcd_eq_left (Nat.dvd_of_mod_eq_zero hba)]
   rw [IH (b % a) (b.mod_lt ha0) (Nat.mod_two_ne_zero.mp ha2) (lt_of_le_of_ne ha0 (Ne.symm ha1))]
-  simp only [Int.natCast_mod, ← mod_left]
+  simp only [Int.natCast_emod, ← mod_left]
   rw [← quadratic_reciprocity_if (Nat.mod_two_ne_zero.mp ha2) hb2]
   by_cases h : a % 4 = 3 ∧ b % 4 = 3 <;> simp [h]; cases flip <;> simp
 

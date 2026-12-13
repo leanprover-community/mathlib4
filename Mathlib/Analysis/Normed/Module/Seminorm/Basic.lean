@@ -10,6 +10,9 @@ public import Mathlib.Analysis.LocallyConvex.Basic
 
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Seminorms
 
@@ -22,13 +25,14 @@ convex if and only if its topology is induced by a family of seminorms.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Seminorm`: A function to the reals that is positive-semidefinite, absolutely homogeneous, and
   subadditive.
 * `normSeminorm 𝕜 E`: The norm on `E` as a seminorm.
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -55,9 +59,11 @@ structure Seminorm (𝕜 : Type*) (E : Type*) [SeminormedRing 𝕜] [AddGroup E]
 
 attribute [nolint docBlame] Seminorm.toAddGroupSeminorm
 
-/-- `SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
+/--
+`SeminormClass F 𝕜 E` states that `F` is a type of seminorms on the `𝕜`-module `E`.
 
-You should extend this class when you extend `Seminorm`. -/
+You should extend this class when you extend `Seminorm`.
+-/
 class SeminormClass (F : Type*) (𝕜 E : outParam Type*) [SeminormedRing 𝕜] [AddGroup E]
   [SMul 𝕜 E] [FunLike F E ℝ] : Prop extends AddGroupSeminormClass F E ℝ where
   /-- The seminorm of a scalar multiplication is the product of the absolute value of the scalar
@@ -124,6 +130,16 @@ instance instSeminormClass : SeminormClass (Seminorm 𝕜 E) 𝕜 E where
   map_add_le_add f := f.add_le'
   map_neg_eq_map f := f.neg'
   map_smul_eq_mul f := f.smul'
+
+/-- Turn an element of a type `F` satisfying `SeminormClass F 𝕜 E` into an actual
+`Seminorm` on `E`. -/
+protected def ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : Seminorm 𝕜 E where
+  __ := AddGroupSeminorm.ofClass f
+  smul' := map_smul_eq_mul f
+
+@[simp]
+theorem coe_ofClass [FunLike F E ℝ] [SeminormClass F 𝕜 E] (f : F) : ⇑(Seminorm.ofClass f) = f :=
+  rfl
 
 @[ext]
 theorem ext {p q : Seminorm 𝕜 E} (h : ∀ x, (p : E → ℝ) x = q x) : p = q :=
@@ -332,9 +348,9 @@ theorem bot_eq_zero : (⊥ : Seminorm 𝕜 E) = 0 :=
 @[deprecated IsOrderedSMul.smul_le_smul +typeChanged (since := "2026-07-31")]
 protected theorem smul_le_smul {p q : Seminorm 𝕜 E} {a b : ℝ≥0} (hpq : p ≤ q) (hab : a ≤ b) :
     a • p ≤ b • q := by
-  simp_rw [le_def]
+  simp_rw [le_def, smul_apply]
   intro x
-  exact mul_le_mul hab (hpq x) (apply_nonneg p x) (NNReal.coe_nonneg b)
+  grw [hab, hpq x]
 
 theorem finset_sup_apply (p : ι → Seminorm 𝕜 E) (s : Finset ι) (x : E) :
     s.sup p x = ↑(s.sup fun i => NNReal.mk (p i x) (apply_nonneg (p i) x)) := by
@@ -466,20 +482,21 @@ section Classical
 
 open scoped Classical in
 /-- We define the supremum of an arbitrary subset of `Seminorm 𝕜 E` as follows:
-* if `s` is `BddAbove` *as a set of functions `E → ℝ`* (that is, if `s` is pointwise bounded
+* if `s` is `BddAbove` _as a set of functions `E → ℝ`_ (that is, if `s` is pointwise bounded
   above), we take the pointwise supremum of all elements of `s`, and we prove that it is indeed a
   seminorm.
 * otherwise, we take the zero seminorm `⊥`.
 
 There are two things worth mentioning here:
-* First, it is not trivial at first that `s` being bounded above *by a function* implies
-  being bounded above *as a seminorm*. We show this in `Seminorm.bddAbove_iff` by using
+
+* First, it is not trivial at first that `s` being bounded above _by a function_ implies
+  being bounded above _as a seminorm_. We show this in `Seminorm.bddAbove_iff` by using
   that the `Sup s` as defined here is then a bounding seminorm for `s`. So it is important to make
   the case disjunction on `BddAbove ((↑) '' s : Set (E → ℝ))` and not `BddAbove s`.
 * Since the pointwise `Sup` already gives `0` at points where a family of functions is
   not bounded above, one could hope that just using the pointwise `Sup` would work here, without the
   need for an additional case disjunction. As discussed on Zulip, this doesn't work because this can
-  give a function which does *not* satisfy the seminorm axioms (typically sub-additivity).
+  give a function which does _not_ satisfy the seminorm axioms (typically sub-additivity).
 -/
 noncomputable instance instSupSet : SupSet (Seminorm 𝕜 E) where
   sSup s :=
@@ -489,7 +506,7 @@ noncomputable instance instSupSet : SupSet (Seminorm 𝕜 E) where
           rw [iSup_apply, ← @Real.iSup_const_zero s]
           congr!
           rename_i _ _ _ i
-          exact map_zero i.1
+          exact map_zero i.val
         add_le' := fun x y => by
           rcases h with ⟨q, hq⟩
           obtain rfl | h := s.eq_empty_or_nonempty
@@ -503,19 +520,19 @@ noncomputable instance instSupSet : SupSet (Seminorm 𝕜 E) where
               (le_ciSup (f := fun i => (Subtype.val i : Seminorm 𝕜 E).toFun x) ⟨q x, ?_⟩ i)
               (le_ciSup (f := fun i => (Subtype.val i : Seminorm 𝕜 E).toFun y) ⟨q y, ?_⟩ i)
           <;> rw [mem_upperBounds, forall_mem_range]
-          <;> exact fun j => hq (mem_image_of_mem _ j.2) _
+          <;> exact fun j => hq (mem_image_of_mem _ j.property) _
         neg' := fun x => by
           simp only [iSup_apply]
           congr! 2
           rename_i _ _ _ i
-          exact i.1.neg' _
+          exact i.val.neg' _
         smul' := fun a x => by
           simp only [iSup_apply]
           rw [← smul_eq_mul,
             Real.smul_iSup_of_nonneg (norm_nonneg a) fun i : s => (i : Seminorm 𝕜 E) x]
           congr!
           rename_i _ _ _ i
-          exact i.1.smul' a x }
+          exact i.val.smul' a x }
     else ⊥
 
 protected theorem coe_sSup_eq' {s : Set <| Seminorm 𝕜 E}
@@ -530,7 +547,8 @@ protected theorem bddAbove_iff {s : Set <| Seminorm 𝕜 E} :
       rw [Seminorm.coe_sSup_eq' H, iSup_apply]
       rcases H with ⟨q, hq⟩
       exact
-        le_ciSup ⟨q x, forall_mem_range.mpr fun i : s => hq (mem_image_of_mem _ i.2) x⟩ ⟨p, hp⟩⟩⟩
+        le_ciSup ⟨q x, forall_mem_range.mpr fun i : s => hq (mem_image_of_mem _ i.property) x⟩
+          ⟨p, hp⟩⟩⟩
 
 protected theorem bddAbove_range_iff {ι : Sort*} {p : ι → Seminorm 𝕜 E} :
     BddAbove (range p) ↔ ∀ x, BddAbove (range fun i ↦ p i x) := by
@@ -564,28 +582,30 @@ private theorem isLUB_sSup (s : Set (Seminorm 𝕜 E)) (hs₁ : BddAbove s) (hs�
   refine ⟨fun p hp x => ?_, fun p hp x => ?_⟩ <;> have : Nonempty ↑s := hs₂.coe_sort <;>
     dsimp <;> rw [Seminorm.coe_sSup_eq hs₁, iSup_apply]
   · rcases hs₁ with ⟨q, hq⟩
-    exact le_ciSup ⟨q x, forall_mem_range.mpr fun i : s => hq i.2 x⟩ ⟨p, hp⟩
-  · exact ciSup_le fun q => hp q.2 x
+    exact le_ciSup ⟨q x, forall_mem_range.mpr fun i : s => hq i.property x⟩ ⟨p, hp⟩
+  · exact ciSup_le fun q => hp q.property x
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- `Seminorm 𝕜 E` is a conditionally complete lattice.
+/--
+`Seminorm 𝕜 E` is a conditionally complete lattice.
 
 Note that, while `inf`, `sup` and `sSup` have good definitional properties (corresponding to
 the instances given here for `Inf`, `Sup` and `SupSet` respectively), `sInf s` is just
 defined as the supremum of the lower bounds of `s`, which is not really useful in practice. If you
 need to use `sInf` on seminorms, then you should probably provide a more workable definition first,
-but this is unlikely to happen so we keep the "bad" definition for now. -/
+but this is unlikely to happen so we keep the "bad" definition for now.
+-/
 noncomputable instance instConditionallyCompleteLattice :
     ConditionallyCompleteLattice (Seminorm 𝕜 E) :=
-  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup
+  conditionallyCompleteLatticeOfLatticeOfsSup (Seminorm 𝕜 E) Seminorm.isLUB_sSup fun _ ↦
+    Seminorm.sSup_empty (𝕜 := 𝕜) (E := E) ▸ isBot_bot
 
 end Classical
 
 end NormedField
 
 /-! ### Seminorm ball -/
-
 
 section SeminormedRing
 
@@ -1053,15 +1073,14 @@ end RestrictScalars
 
 /-! ### Continuity criteria for seminorms -/
 
-
 section Continuity
 
 variable [NontriviallyNormedField 𝕜] [SeminormedRing 𝕝] [AddCommGroup E] [Module 𝕜 E]
 variable [Module 𝕝 E]
 
-/-- A seminorm is continuous at `0` if `p.closedBall 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is continuous at `0` if `p.closedBall 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.continuousAt_zero'`. -/
+for _some_ `r`, see `Seminorm.continuousAt_zero'`. -/
 theorem continuousAt_zero_of_forall' [TopologicalSpace E] {p : Seminorm 𝕝 E}
     (hp : ∀ r > 0, p.closedBall 0 r ∈ (𝓝 0 : Filter E)) :
     ContinuousAt p 0 := by
@@ -1078,9 +1097,9 @@ theorem continuousAt_zero' [TopologicalSpace E] [ContinuousConstSMul 𝕜 E] {p 
   grw [← hk]
   rwa [← set_smul_mem_nhds_zero_iff (norm_pos_iff.1 hk₀), smul_closedBall_zero hk₀] at hp
 
-/-- A seminorm is continuous at `0` if `p.ball 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is continuous at `0` if `p.ball 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.continuousAt_zero'`. -/
+for _some_ `r`, see `Seminorm.continuousAt_zero'`. -/
 theorem continuousAt_zero_of_forall [TopologicalSpace E] {p : Seminorm 𝕝 E}
     (hp : ∀ r > 0, p.ball 0 r ∈ (𝓝 0 : Filter E)) :
     ContinuousAt p 0 :=
@@ -1106,9 +1125,9 @@ protected theorem continuous_of_continuousAt_zero [TopologicalSpace E] [IsTopolo
   have : IsUniformAddGroup E := isUniformAddGroup_of_addCommGroup
   exact (Seminorm.uniformContinuous_of_continuousAt_zero hp).continuous
 
-/-- A seminorm is uniformly continuous if `p.ball 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is uniformly continuous if `p.ball 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.uniformContinuous`. -/
+for _some_ `r`, see `Seminorm.uniformContinuous`. -/
 protected theorem uniformContinuous_of_forall [UniformSpace E] [IsUniformAddGroup E]
     {p : Seminorm 𝕝 E} (hp : ∀ r > 0, p.ball 0 r ∈ (𝓝 0 : Filter E)) :
     UniformContinuous p :=
@@ -1119,9 +1138,9 @@ protected theorem uniformContinuous [UniformSpace E] [IsUniformAddGroup E]
     UniformContinuous p :=
   Seminorm.uniformContinuous_of_continuousAt_zero (continuousAt_zero hp)
 
-/-- A seminorm is uniformly continuous if `p.closedBall 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is uniformly continuous if `p.closedBall 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.uniformContinuous'`. -/
+for _some_ `r`, see `Seminorm.uniformContinuous'`. -/
 protected theorem uniformContinuous_of_forall' [UniformSpace E] [IsUniformAddGroup E]
     {p : Seminorm 𝕝 E} (hp : ∀ r > 0, p.closedBall 0 r ∈ (𝓝 0 : Filter E)) :
     UniformContinuous p :=
@@ -1132,9 +1151,9 @@ protected theorem uniformContinuous' [UniformSpace E] [IsUniformAddGroup E]
     (hp : p.closedBall 0 r ∈ (𝓝 0 : Filter E)) : UniformContinuous p :=
   Seminorm.uniformContinuous_of_continuousAt_zero (continuousAt_zero' hp)
 
-/-- A seminorm is continuous if `p.ball 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is continuous if `p.ball 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.continuous`. -/
+for _some_ `r`, see `Seminorm.continuous`. -/
 protected theorem continuous_of_forall [TopologicalSpace E] [IsTopologicalAddGroup E]
     {p : Seminorm 𝕝 E} (hp : ∀ r > 0, p.ball 0 r ∈ (𝓝 0 : Filter E)) :
     Continuous p :=
@@ -1150,9 +1169,9 @@ protected theorem continuous_iff [TopologicalSpace E] [IsTopologicalAddGroup E]
     Continuous p ↔ p.ball 0 r ∈ 𝓝 0 :=
   ⟨fun H ↦ p.ball_zero_eq ▸ (H.tendsto' 0 0 (map_zero p)).eventually_lt_const hr, p.continuous⟩
 
-/-- A seminorm is continuous if `p.closedBall 0 r ∈ 𝓝 0` for *all* `r > 0`.
+/-- A seminorm is continuous if `p.closedBall 0 r ∈ 𝓝 0` for _all_ `r > 0`.
 Over a `NontriviallyNormedField` it is actually enough to check that this is true
-for *some* `r`, see `Seminorm.continuous'`. -/
+for _some_ `r`, see `Seminorm.continuous'`. -/
 protected theorem continuous_of_forall' [TopologicalSpace E] [IsTopologicalAddGroup E]
     {p : Seminorm 𝕝 E} (hp : ∀ r > 0, p.closedBall 0 r ∈ (𝓝 0 : Filter E)) :
     Continuous p :=

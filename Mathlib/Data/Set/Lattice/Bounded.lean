@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Lattice.Indexed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounded and set-indexed unions and intersections
 
@@ -24,7 +27,7 @@ variable {α β γ : Type*} {ι ι₂ : Sort*} {κ : ι → Sort*}
 
 namespace Set
 
-/-! ### Bounded unions and intersections -/
+/-! ## Bounded unions and intersections -/
 
 /-- A specialization of `mem_iUnion₂`. -/
 theorem mem_biUnion {s : Set α} {t : α → Set β} {x : α} {y : β} (xs : x ∈ s) (ytx : y ∈ t x) :
@@ -66,11 +69,11 @@ theorem biInter_mono {s s' : Set α} {t t' : α → Set β} (hs : s ⊆ s') (h :
   (biInter_subset_biInter_left hs).trans <| iInter₂_mono h
 
 theorem biUnion_eq_iUnion (s : Set α) (t : ∀ x ∈ s, Set β) :
-    ⋃ x ∈ s, t x ‹_› = ⋃ x : s, t x x.2 :=
+    ⋃ x ∈ s, t x ‹_› = ⋃ x : s, t x x.property :=
   iSup_subtype'
 
 theorem biInter_eq_iInter (s : Set α) (t : ∀ x ∈ s, Set β) :
-    ⋂ x ∈ s, t x ‹_› = ⋂ x : s, t x x.2 :=
+    ⋂ x ∈ s, t x ‹_› = ⋂ x : s, t x x.property :=
   iInf_subtype'
 
 @[simp] lemma biUnion_const {s : Set α} (hs : s.Nonempty) (t : Set β) : ⋃ a ∈ s, t = t :=
@@ -203,10 +206,12 @@ lemma sUnion_mono_subsets {s : Set (Set α)} {f : Set α → Set α} (hf : ∀ t
   fun _ ⟨t, htx, hxt⟩ ↦ ⟨f t, mem_image_of_mem f htx, hf t hxt⟩
 
 /-- `sUnion` is monotone under taking a superset of each set. -/
-lemma sUnion_mono_supsets {s : Set (Set α)} {f : Set α → Set α} (hf : ∀ t : Set α, f t ⊆ t) :
+lemma sUnion_mono_supersets {s : Set (Set α)} {f : Set α → Set α} (hf : ∀ t : Set α, f t ⊆ t) :
     ⋃₀ (f '' s) ⊆ ⋃₀ s :=
   -- If t ∈ f '' s is arbitrary; t = f u for some u : Set α.
   fun _ ⟨_, ⟨u, hus, hut⟩, hxt⟩ ↦ ⟨u, hus, (hut ▸ hf u) hxt⟩
+
+@[deprecated (since := "2026-09-28")] alias sUnion_mono_supsets := sUnion_mono_supersets
 
 theorem subset_sInter {S : Set (Set α)} {t : Set α} (h : ∀ t' ∈ S, t ⊆ t') : t ⊆ ⋂₀ S :=
   le_sInf h
@@ -488,7 +493,7 @@ theorem iUnion_range_eq_sUnion {α β : Type*} (C : Set (Set α)) {f : ∀ s : C
   ext x; constructor
   · rintro ⟨s, ⟨y, rfl⟩, ⟨s, hs⟩, rfl⟩
     refine ⟨_, hs, ?_⟩
-    exact (f ⟨s, hs⟩ y).2
+    exact (f ⟨s, hs⟩ y).property
   · rintro ⟨s, hs, hx⟩
     obtain ⟨y, hy⟩ := hf ⟨s, hs⟩ ⟨x, hx⟩
     refine ⟨_, ⟨y, rfl⟩, ⟨s, hs⟩, ?_⟩
@@ -498,7 +503,7 @@ theorem iUnion_range_eq_iUnion (C : ι → Set α) {f : ∀ x : ι, β → C x}
     (hf : ∀ x : ι, Surjective (f x)) : ⋃ y : β, range (fun x : ι => (f x y).val) = ⋃ x, C x := by
   ext x; rw [mem_iUnion, mem_iUnion]; constructor
   · rintro ⟨y, i, rfl⟩
-    exact ⟨i, (f i y).2⟩
+    exact ⟨i, (f i y).property⟩
   · rintro ⟨i, hx⟩
     obtain ⟨y, hy⟩ := hf i ⟨x, hx⟩
     exact ⟨y, i, congr_arg Subtype.val hy⟩
@@ -636,7 +641,7 @@ theorem directedOn_iUnion {r} {f : ι → Set α} (hd : Directed (· ⊆ ·) f)
 theorem directedOn_sUnion {r} {S : Set (Set α)} (hd : DirectedOn (· ⊆ ·) S)
     (h : ∀ x ∈ S, DirectedOn r x) : DirectedOn r (⋃₀ S) := by
   rw [sUnion_eq_iUnion]
-  exact directedOn_iUnion (directedOn_iff_directed.mp hd) (fun i ↦ h i.1 i.2)
+  exact directedOn_iUnion (directedOn_iff_directed.mp hd) (fun i ↦ h i.val i.property)
 end Directed
 
 end Set

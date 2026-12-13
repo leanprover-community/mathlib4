@@ -9,6 +9,9 @@ public import Mathlib.Topology.Sheaves.Presheaf
 
 import Mathlib.CategoryTheory.Adjunction.FullyFaithful
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presheafed spaces
 
@@ -20,7 +23,6 @@ presheaves.
 -/
 
 @[expose] public section
-
 
 open Opposite CategoryTheory CategoryTheory.Category CategoryTheory.Functor TopCat TopologicalSpace
   Topology
@@ -229,15 +231,14 @@ def sheafIsoOfIso (H : X ≅ Y) : Y.presheaf ≅ H.hom.base _* X.presheaf where
   hom_inv_id := by
     ext U
     rw [NatTrans.comp_app]
-    simpa using! congr_arg (fun f => f ≫ eqToHom _) (congr_app H.inv_hom_id (op U))
+    simpa using! congr_arg (fun f => f ≫ eqToHom _) (congr_app H.inv_hom_id U)
   inv_hom_id := by
     ext U
     dsimp
-    rw [NatTrans.id_app]
     simp only [Presheaf.pushforwardToOfIso_app, eqToHom_map, assoc]
-    have eq₁ := congr_app H.hom_inv_id (op ((Opens.map H.hom.base).obj U))
+    have eq₁ := congr_app H.hom_inv_id (op ((Opens.map H.hom.base).obj U.unop))
     have eq₂ := H.hom.c.naturality (eqToHom (congr_obj (congr_arg Opens.map
-      ((forget C).congr_map H.inv_hom_id.symm)) U)).op
+      ((forget C).congr_map H.inv_hom_id.symm)) U.unop)).op
     rw [id_c, NatTrans.id_app, id_comp, eqToHom_map, comp_c_app] at eq₁
     rw [eqToHom_op, eqToHom_map] at eq₂
     erw [eq₂, reassoc_of% eq₁]
@@ -259,13 +260,12 @@ section Restrict
 
 /-- The restriction of a presheafed space along an open embedding into the space.
 -/
-@[simps]
+@[implicit_reducible, simps]
 def restrict {U : TopCat} (X : PresheafedSpace C) {f : U ⟶ (X : TopCat)}
     (h : IsOpenEmbedding f) : PresheafedSpace C where
   carrier := U
   presheaf := h.functor.op ⋙ X.presheaf
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The map from the restriction of a presheafed space.
 -/
 @[simps]
@@ -291,14 +291,14 @@ instance ofRestrict_mono {U : TopCat} (X : PresheafedSpace C) (f : U ⟶ X.carri
     rw [cancel_mono] at this
     exact this
   · ext V
-    have hV : (Opens.map (X.ofRestrict hf).base).obj (hf.functor.obj V) = V := by
+    have hV : (Opens.map (X.ofRestrict hf).base).obj (hf.functor.obj V.unop) = V.unop := by
       ext1
       exact Set.preimage_image_eq _ hf.injective
     have :
-      IsIso (hf.isOpenMap.adjunction.counit.app (unop (op (hf.functor.obj V)))) :=
+      IsIso (hf.isOpenMap.adjunction.counit.app (unop (op (hf.functor.obj V.unop)))) :=
         NatIso.isIso_app_of_isIso
-          (whiskerLeft hf.functor hf.isOpenMap.adjunction.counit) V
-    have := PresheafedSpace.congr_app eq (op (hf.functor.obj V))
+          (whiskerLeft hf.functor hf.isOpenMap.adjunction.counit) V.unop
+    have := PresheafedSpace.congr_app eq (op (hf.functor.obj V.unop))
     rw [PresheafedSpace.comp_c_app, PresheafedSpace.comp_c_app,
       PresheafedSpace.ofRestrict_c_app, Category.assoc, cancel_epi] at this
     have h : _ ≫ _ = _ ≫ _ ≫ _ :=
@@ -308,7 +308,6 @@ instance ofRestrict_mono {U : TopCat} (X : PresheafedSpace C) (f : U ⟶ X.carri
       ← IsIso.comp_inv_eq, inv_eqToHom, Category.assoc] at h
     simpa using h
 
-set_option backward.defeqAttrib.useBackward true in
 theorem restrict_top_presheaf (X : PresheafedSpace C) :
     (X.restrict (Opens.isOpenEmbedding ⊤)).presheaf =
       (Opens.inclusionTopIso X.carrier).inv _* X.presheaf := by
@@ -316,7 +315,6 @@ theorem restrict_top_presheaf (X : PresheafedSpace C) :
   rw [Opens.inclusion'_top_functor X.carrier]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem ofRestrict_top_c (X : PresheafedSpace C) :
     (X.ofRestrict (Opens.isOpenEmbedding ⊤)).c =
       eqToHom

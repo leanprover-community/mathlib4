@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Hom.Monoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered monoid and group homomorphisms
 
@@ -32,7 +35,6 @@ monoid with zero
 
 @[expose] public section
 
-
 open Function
 
 variable {F α β γ δ : Type*}
@@ -41,14 +43,16 @@ section MonoidWithZero
 
 variable [Preorder α] [Preorder β] [MulZeroOneClass α] [MulZeroOneClass β]
 
-/-- `OrderMonoidWithZeroHom α β` is the type of functions `α → β` that preserve
+/--
+`OrderMonoidWithZeroHom α β` is the type of functions `α → β` that preserve
 the `MonoidWithZero` structure.
 
 `OrderMonoidWithZeroHom` is also used for group homomorphisms.
 
 When possible, instead of parametrizing results over `(f : α →+ β)`,
 you should parameterize over
-`(F : Type*) [FunLike F M N] [MonoidWithZeroHomClass F M N] [OrderHomClass F M N] (f : F)`. -/
+`(F : Type*) [FunLike F M N] [MonoidWithZeroHomClass F M N] [OrderHomClass F M N] (f : F)`.
+-/
 structure OrderMonoidWithZeroHom (α β : Type*) [Preorder α] [Preorder β] [MulZeroOneClass α]
   [MulZeroOneClass β] extends α →*₀ β where
   /-- An `OrderMonoidWithZeroHom` is a monotone function. -/
@@ -63,23 +67,15 @@ variable [FunLike F α β]
 
 /-- Turn an element of a type `F`
 satisfying `OrderHomClass F α β` and `MonoidWithZeroHomClass F α β`
-into an actual `OrderMonoidWithZeroHom`.
-This is declared as the default coercion from `F` to `α →+*₀o β`.
-TODO: Following [#mathlib4 > Mathlib's morphism hierarchy]
-(https://leanprover.zulipchat.com/#narrow/channel/287929-
-mathlib4/topic/Mathlib.27s.20morphism.20hierarchy/with/554383157),
-rename this to `OrderMonoidWithZeroHom.ofClass` and remove `@[coe]` tag. -/
-@[coe]
-def OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom [OrderHomClass F α β]
+into an actual `OrderMonoidWithZeroHom`. -/
+protected def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]
     [MonoidWithZeroHomClass F α β] (f : F) : α →*₀o β :=
 { (.ofClass f : α →*₀ β) with monotone' := OrderHomClass.monotone f }
 
+@[deprecated (since := "2026-11-26")] alias OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom :=
+  OrderMonoidWithZeroHom.ofClass
+
 end
-
-variable [FunLike F α β]
-
-instance [OrderHomClass F α β] [MonoidWithZeroHomClass F α β] : CoeTC F (α →*₀o β) :=
-  ⟨OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom⟩
 
 end MonoidWithZero
 
@@ -101,8 +97,13 @@ instance : FunLike (α →*₀o β) α β where
 initialize_simps_projections OrderMonoidWithZeroHom (toFun → apply, -toMonoidWithZeroHom)
 
 @[simp]
+protected lemma coe_ofClass [FunLike F α β] [OrderHomClass F α β]
+    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(OrderMonoidWithZeroHom.ofClass f) = f := rfl
+
+@[deprecated OrderMonoidWithZeroHom.coe_ofClass +typeChanged (since := "2026-11-27")]
 lemma coe_toOrderMonoidWithZeroHom [FunLike F α β] [OrderHomClass F α β]
-    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(f : α →*₀o β) = f := rfl
+    [MonoidWithZeroHomClass F α β] (f : F) :
+    ⇑(OrderMonoidWithZeroHomClass.toOrderMonoidWithZeroHom f) = f := rfl
 
 attribute [coe] toMonoidWithZeroHom
 
@@ -145,7 +146,7 @@ theorem coe_toMonoidWithZeroHom (f : α →*₀o β) : ⇑(f : α →*₀ β) = 
 @[deprecated (since := "2026-09-15")] alias coe_monoidWithZeroHom := coe_toMonoidWithZeroHom
 
 @[simp]
-theorem coe_toOrderMonoidHom (f : α →*₀o β) : ⇑(f : α →*o β) = f :=
+theorem coe_toOrderMonoidHom (f : α →*₀o β) : ⇑f.toOrderMonoidHom = f :=
   rfl
 
 @[deprecated (since := "2026-09-15")] alias coe_orderMonoidHom := coe_toOrderMonoidHom
@@ -158,8 +159,8 @@ theorem toMonoidWithZeroHom_injective : Injective (toMonoidWithZeroHom : _ → �
 
 /-- Copy of an `OrderMonoidWithZeroHom` with a new `toFun` equal to the old one. Useful to fix
 definitional equalities. -/
-protected def copy (f : α →*₀o β) (f' : α → β) (h : f' = f) : α →*o β :=
-  { f.toOrderMonoidHom.copy f' h, f.toMonoidWithZeroHom.copy f' h with toFun := f' }
+protected def copy (f : α →*₀o β) (f' : α → β) (h : f' = f) : α →*₀o β :=
+  { f.toOrderMonoidHom.copy f' h, f.toMonoidWithZeroHom.copy f' h with }
 
 @[simp]
 theorem coe_copy (f : α →*₀o β) (f' : α → β) (h : f' = f) : ⇑(f.copy f' h) = f' :=
@@ -185,7 +186,7 @@ variable {α}
 
 /-- Composition of `OrderMonoidWithZeroHom`s as an `OrderMonoidWithZeroHom`. -/
 def comp (f : β →*₀o γ) (g : α →*₀o β) : α →*₀o γ :=
-  { (f : β →*₀ γ).comp (g : α →*₀ β), (f : β →*o γ).comp (g : α →*o β) with }
+  { (f : β →*₀ γ).comp (g : α →*₀ β), f.toOrderMonoidHom.comp g.toOrderMonoidHom with }
 
 @[simp]
 theorem coe_comp (f : β →*₀o γ) (g : α →*₀o β) : (f.comp g : α → γ) = f ∘ g :=
@@ -207,7 +208,7 @@ alias ofClass_comp := toMonoidWithZeroHom_comp
 
 @[simp]
 theorem toOrderMonoidHom_comp (f : β →*₀o γ) (g : α →*₀o β) :
-    (f.comp g : α →*o γ) = (f : β →*o γ).comp g :=
+    (f.comp g).toOrderMonoidHom = f.toOrderMonoidHom.comp g.toOrderMonoidHom :=
   rfl
 
 @[deprecated (since := "2026-09-15")]
@@ -275,9 +276,11 @@ theorem ofClass_eq_toMonoidWithZeroHom (f : α →*₀o β) : .ofClass f = (f : 
 @[deprecated "Use `← ofClass_eq_toMonoidWithZeroHom` instead." (since := "2026-09-15")]
 alias toMonoidWithZeroHom_eq_ofClass := ofClass_eq_toMonoidWithZeroHom
 
-@[simp]
-theorem toOrderMonoidHom_eq_coe (f : α →*₀o β) : f.toOrderMonoidHom = f :=
+theorem toOrderMonoidHom_eq_ofClass (f : α →*₀o β) : f.toOrderMonoidHom = .ofClass f :=
   rfl
+
+@[deprecated (since := "2026-11-26")] alias toOrderMonoidHom_eq_coe :=
+  toOrderMonoidHom_eq_ofClass
 
 end LinearOrderedCommMonoidWithZero
 
@@ -308,3 +311,15 @@ def OrderMonoidIso.withZeroUnits {α : Type*} [LinearOrderedCommGroupWithZero α
   map_le_map_iff' {a b} := by
     cases a <;> cases b <;>
     simp
+
+namespace OrderMonoidIso
+
+variable [Preorder α] [Preorder β] [MulZeroOneClass α] [MulZeroOneClass β]
+
+/-- Reinterpret an `OrderMonoidIso` as an `OrderMonoidWithZeroHom`. -/
+def toOrderMonoidWithZeroHom (f : α ≃*o β) : α →*₀o β := .ofClass f
+
+@[simp]
+lemma coe_toOrderMonoidWithZeroHom (f : α ≃*o β) : ⇑f.toOrderMonoidWithZeroHom = f := rfl
+
+end OrderMonoidIso

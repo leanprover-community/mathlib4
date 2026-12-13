@@ -5,12 +5,12 @@ Authors: Kenny Lau
 -/
 module
 
-public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.FieldTheory.Extension
 public import Mathlib.FieldTheory.Perfect
-public import Mathlib.RingTheory.Localization.Integral
 
+import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Localization.Integral
 
 /-!
 # Algebraically Closed Field
@@ -20,17 +20,17 @@ and prove some of their properties.
 
 ## Main Definitions
 
-- `IsAlgClosed k` is the typeclass saying `k` is an algebraically closed field, i.e. every
+* `IsAlgClosed k` is the typeclass saying `k` is an algebraically closed field, i.e. every
   polynomial in `k` splits.
 
-- `IsAlgClosure R K` is the typeclass saying `K` is an algebraic closure of `R`, where `R` is a
+* `IsAlgClosure R K` is the typeclass saying `K` is an algebraic closure of `R`, where `R` is a
   commutative ring. This means that the map from `R` to `K` is injective, and `K` is
   algebraically closed and algebraic over `R`
 
-- `IsAlgClosed.lift` is a map from an algebraic extension `L` of `R`, into any algebraically
+* `IsAlgClosed.lift` is a map from an algebraic extension `L` of `R`, into any algebraically
   closed extension of `R`.
 
-- `IsAlgClosure.equiv` is a proof that any two algebraic closures of the
+* `IsAlgClosure.equiv` is a proof that any two algebraic closures of the
   same field are isomorphic.
 
 ## Tags
@@ -39,7 +39,7 @@ algebraic closure, algebraically closed
 
 ## Main results
 
-- `IsAlgClosure.of_splits`: if `K / k` is algebraic, and every monic irreducible polynomial over
+* `IsAlgClosure.of_splits`: if `K / k` is algebraic, and every monic irreducible polynomial over
   `k` splits in `K`, then `K` is algebraically closed (in fact an algebraic closure of `k`).
   For the stronger fact that only requires every such polynomial has a root in `K`,
   see `IsAlgClosure.of_exists_root`.
@@ -193,7 +193,6 @@ theorem of_exists_root (H : ∀ p : k[X], p.Monic → Irreducible p → ∃ x, p
   let h := UniqueFactorizationMonoid.irreducible_of_factor f hf
   obtain ⟨x, hx⟩ := H f h
   exact Splits.of_degree_eq_one (degree_eq_one_of_irreducible_of_root h hx)
-
 
 -- TODO : add universe-polymorphic version (algebraic extensions have the same cardinality)
 /--
@@ -474,8 +473,8 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
     (show Function.Injective (algebraMap S R) from hSR.injective))
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
-  simp only [RingEquiv.toRingHom_eq_coe, Function.comp_apply, RingHom.coe_comp,
-    AlgEquiv.coe_toRingEquiv, RingEquiv.coe_toRingHom]
+  simp only [RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
+    RingHom.coe_coe, Function.comp_apply]
   conv_lhs => rw [← hSR.symm_apply_apply x]
   change equivOfAlgebraic' R S L M (algebraMap R L (hSR x)) = _
   rw [AlgEquiv.commutes]
@@ -487,7 +486,7 @@ noncomputable def equivOfEquiv (hSR : S ≃+* R) : L ≃+* M :=
 @[simp]
 theorem equivOfEquiv_comp_algebraMap (hSR : S ≃+* R) :
     (↑(equivOfEquiv L M hSR) : L →+* M).comp (algebraMap S L) = (algebraMap R M).comp hSR :=
-  (equivOfEquivAux L M hSR).2
+  (equivOfEquivAux L M hSR).property
 
 @[simp]
 theorem equivOfEquiv_algebraMap (hSR : S ≃+* R) (s : S) :
