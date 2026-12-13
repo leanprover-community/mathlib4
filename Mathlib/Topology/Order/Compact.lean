@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.LocalExtr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactness of a closed interval
 
@@ -43,7 +46,6 @@ property.
 
 We also prove some simple lemmas about spaces with this property.
 -/
-
 
 /-- This typeclass says that all closed intervals in `α` are compact. This is true for all
 conditionally complete linear orders with order topology and products (finite or infinite)
@@ -96,12 +98,41 @@ theorem isCompact_uIcc {α : Type*} [LinearOrder α] [TopologicalSpace α] [Comp
     {a b : α} : IsCompact (uIcc a b) :=
   isCompact_Icc
 
+section OrderClosed
+
+variable [TopologicalSpace α] [Preorder α] [OrderClosedTopology α] [CompactIccSpace α]
+
+@[compactness .]
+lemma isCompact_closure_Ioc {a b : α} : IsCompact (closure (Ioc a b)) :=
+  isCompact_Icc.of_isClosed_subset isClosed_closure <|
+    closure_minimal Ioc_subset_Icc_self isClosed_Icc
+
+@[compactness .]
+lemma isCompact_closure_Ico {a b : α} : IsCompact (closure (Ico a b)) :=
+  isCompact_Icc.of_isClosed_subset isClosed_closure <|
+    closure_minimal Ico_subset_Icc_self isClosed_Icc
+
+@[compactness .]
+lemma isCompact_closure_Ioo {a b : α} : IsCompact (closure (Ioo a b)) :=
+  isCompact_Icc.of_isClosed_subset isClosed_closure <|
+    closure_minimal Ioo_subset_Icc_self isClosed_Icc
+
+end OrderClosed
+
+@[compactness .]
+lemma isCompact_closure_uIoc [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+    [CompactIccSpace α] {a b : α} : IsCompact (closure (uIoc a b)) :=
+  isCompact_uIcc.of_isClosed_subset isClosed_closure <|
+    closure_minimal uIoc_subset_uIcc isClosed_Icc
+
 -- See note [lower instance priority]
-/-- A complete linear order is a compact space.
+/--
+A complete linear order is a compact space.
 
 We do not register an instance for a `[CompactIccSpace α]` because this would only add instances
 for products (indexed or not) of complete linear orders, and we have instances with higher priority
-that cover these cases. -/
+that cover these cases.
+-/
 instance (priority := 100) compactSpace_of_completeLinearOrder {α : Type*} [CompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] : CompactSpace α :=
   ⟨by simp only [← Icc_bot_top, isCompact_Icc]⟩
@@ -153,7 +184,7 @@ theorem IsCompact.exists_isLeast [ClosedIicTopology α] {s : Set α} (hs : IsCom
   rw [not_nonempty_iff_eq_empty, ← disjoint_iff_inter_eq_empty] at H
   rcases hs.elim_directed_family_closed (fun x : s => Iic ↑x) (fun x => isClosed_Iic) H
       (Monotone.directed_ge fun _ _ h => Iic_subset_Iic.mpr h) with ⟨x, hx⟩
-  exact disjoint_left.mp hx x.2 le_rfl
+  exact disjoint_left.mp hx x.property le_rfl
 
 theorem IsCompact.exists_isGreatest [ClosedIciTopology α] {s : Set α} (hs : IsCompact s)
     (ne_s : s.Nonempty) : ∃ x, IsGreatest s x :=
@@ -194,7 +225,7 @@ theorem atBot_le_cocompact [NoMinOrder α] [ClosedIicTopology α] :
   obtain ⟨t, ht, hts⟩ := mem_cocompact.mp hs
   refine (Set.eq_empty_or_nonempty t).casesOn (fun h_empty ↦ ?_) (fun h_nonempty ↦ ?_)
   · rewrite [compl_univ_iff.mpr h_empty, univ_subset_iff] at hts
-    convert! univ_mem
+    convert univ_mem
   · have := h_nonempty.nonempty
     obtain ⟨a, ha⟩ := ht.exists_isLeast h_nonempty
     obtain ⟨b, hb⟩ := exists_lt a

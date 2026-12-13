@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Average
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # First mean value theorem for set integrals
 

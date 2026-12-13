@@ -6,14 +6,17 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.Tactic.Group
-public import Mathlib.Topology.UrysohnsLemma
+
+import Mathlib.Topology.UrysohnsLemma
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Everywhere positive sets in measure spaces
 
-A set `s` in a topological space with a measure `μ` is *everywhere positive* (also called
-*self-supporting*) if any neighborhood `n` of any point of `s` satisfies `μ (s ∩ n) > 0`.
+A set `s` in a topological space with a measure `μ` is _everywhere positive_ (also called
+_self-supporting_) if any neighborhood `n` of any point of `s` satisfies `μ (s ∩ n) > 0`.
 
 ## Main definitions and results
 
@@ -47,7 +50,7 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
 
-/-- A set `s` is *everywhere positive* (also called *self-supporting*) with respect to a
+/-- A set `s` is _everywhere positive_ (also called _self-supporting_) with respect to a
 measure `μ` if it has positive measure around each of its points, i.e., if all neighborhoods `n`
 of points of `s` satisfy `μ (s ∩ n) > 0`. -/
 def IsEverywherePos (μ : Measure α) (s : Set α) : Prop :=
@@ -305,7 +308,7 @@ theorem innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group :
       exists_continuous_one_zero_of_isCompact_of_isGδ L_comp L_Gδ isClosed_empty
         (disjoint_empty L)
     exact ⟨f, f_cont, f_comp, Lf⟩
-  · convert! hr using 1
+  · convert hr using 1
     apply measure_congr
     exact everywherePosSubset_ae_eq_of_measure_ne_top K_closed.measurableSet
       K_comp.measure_lt_top.ne
