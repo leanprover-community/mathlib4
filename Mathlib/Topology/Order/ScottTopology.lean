@@ -380,9 +380,10 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
 @[deprecated (since := "2026-11-08")]
 alias scottContinuousOn_iff_continuous := upperScottContinuousOn_iff_continuous
 
+@[simp]
 theorem upperScottContinuous_iff_continuous [Topology.IsScott α univ] {f : α → β} :
     UpperScottContinuous f ↔ Continuous f := by
-  simp [← upperScottContinuousOn_univ, Topology.IsScott.upperScottContinuousOn_iff_continuous]
+  simp [← upperScottContinuousOn_univ]
 
 end Preorder
 
