@@ -139,11 +139,11 @@ theorem support_nontrivial_iff_support_nonempty : f.support.Nontrivial ↔ f.sup
 
 theorem support_nontrivial (hf : f ≠ 1) : f.support.Nontrivial := support_nontrivial_iff.mpr hf
 
-@[simp] theorem support_singleton_iff : f.support.Subsingleton ↔ f = 1 :=
+@[simp] theorem support_subsingleton_iff : f.support.Subsingleton ↔ f = 1 :=
   not_nontrivial_iff.symm.trans <| by simp
 
 theorem support_subset_singleton_iff {x} : f.support ⊆ {x} ↔ f = 1 :=
-  ⟨support_singleton_iff.mp ∘ subsingleton_of_subset_singleton,
+  ⟨support_subsingleton_iff.mp ∘ subsingleton_of_subset_singleton,
     (· ▸ support_one ▸ Set.empty_subset _)⟩
 
 theorem support_singleton_subset_iff {x : α} : {x} ⊆ f.support ↔ f x ≠ x := by simp
