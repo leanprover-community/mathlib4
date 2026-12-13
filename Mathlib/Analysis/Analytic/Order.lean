@@ -366,9 +366,9 @@ Note that this lemma does not require `f` to be analytic at the points of `s`.
 This works, because `analyticOrderNatAt f a` is zero at points `a` where `f` is not analytic.
 
 See also specialization to functions analytic on a neighborhood of a set in
-`AnalyticOnNhd.exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul`.
+`AnalyticOnNhd.exists_eq_prod_sub_pow_analyticOrderNatAt_smul`.
 -/
-lemma exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
+lemma exists_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
     ∃ g : 𝕜 → E,
       (∀ x, AnalyticAt 𝕜 g x ↔ AnalyticAt 𝕜 f x) ∧
       (∀ x ∈ s, AnalyticAt 𝕜 f x → ¬f =ᶠ[𝓝 x] 0 → g x ≠ 0) ∧
@@ -399,13 +399,13 @@ and `t ⊆ s` is a finite set such that `f` does not vanish on any neighborhood 
 then there exists `g` analytic on a neighborhood of `s` such that `g x ≠ 0` for all `x ∈ t`
 and `f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x` for all `x`.
 
-See also a more general but less convenient `exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul`.
+See also a more general but less convenient `exists_eq_prod_sub_pow_analyticOrderNatAt_smul`.
 -/
-protected lemma AnalyticOnNhd.exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul {s : Set 𝕜}
+protected lemma AnalyticOnNhd.exists_eq_prod_sub_pow_analyticOrderNatAt_smul {s : Set 𝕜}
     (hs : AnalyticOnNhd 𝕜 f s) {t : Finset 𝕜} (ht : ↑t ⊆ s) (hft : ∀ x ∈ t, ¬f =ᶠ[𝓝 x] 0) :
     ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g s ∧ (∀ x ∈ t, g x ≠ 0) ∧
       ∀ x, f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x :=
-  let ⟨g, hag, hg₀, hfg⟩ := exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul f t
+  let ⟨g, hag, hg₀, hfg⟩ := exists_eq_prod_sub_pow_analyticOrderNatAt_smul f t
   ⟨g, fun x hx ↦ (hag x).mpr (hs x hx), fun x hx ↦ hg₀ x hx (hs _ <| ht hx) (hft _ hx), hfg⟩
 
 @[to_fun analyticOrderAt_fun_smul_const]
@@ -853,13 +853,9 @@ analyticity.
 -/
 theorem codiscreteWithin_setOfPred_analyticOrderAt_eq_zero_or_top (hf : AnalyticOnNhd 𝕜 f U) :
     {u : 𝕜 | analyticOrderAt f u = 0 ∨ analyticOrderAt f u = ⊤} ∈ codiscreteWithin U := by
-  simp_rw [mem_codiscreteWithin, disjoint_principal_right]
-  intro x hx
-  rcases (hf x hx).eventually_eq_zero_or_eventually_ne_zero with h₁f | h₁f
-  · filter_upwards [eventually_nhdsWithin_of_eventually_nhds h₁f.eventually_nhds] with a ha
-    simp [analyticOrderAt_eq_top, ha]
-  · filter_upwards [h₁f] with a ha
-    simp +contextual [(hf a _).analyticOrderAt_eq_zero, ha]
+  filter_upwards [mem_codiscrete_subtype_iff_mem_codiscreteWithin.mp <|
+    codiscrete_setOfPred_analyticOrderAt_eq_zero_or_top hf]
+  simp +contextual
 
 @[deprecated (since := "2026-07-09")]
 alias codiscreteWithin_setOf_analyticOrderAt_eq_zero_or_top :=
@@ -902,5 +898,48 @@ lemma _root_.IsOpen.forall_analyticOrderAt_eq_top_iff_eqOn_zero {s : Set 𝕜} (
   apply analyticOrderAt_eq_top.mpr
   filter_upwards [hs.mem_nhds hz]
   exact fun _ ↦ hzero.eq_of_mem
+
+/-- Consider a function `f` that is analytic on a neighborhood of a compact preconnected set `U`,
+and `f` does not vanish identically on `U`.
+Then `f` has finitely many zeros in `U`, `Set.Finite` version. -/
+theorem finite_setOfPred_mem_and_eq_zero (hfU : AnalyticOnNhd 𝕜 f U) (hU_comp : IsCompact U)
+    (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U) :
+    {x ∈ U | f x = 0}.Finite := by
+  refine hU_comp.finite_sdiff_of_mem_codiscreteWithin
+    hfU.codiscreteWithin_setOfPred_analyticOrderAt_eq_zero_or_top |>.subset fun x ⟨hxU, hfx₀⟩ ↦ ?_
+  suffices ¬f =ᶠ[𝓝 x] 0 by
+    simpa [analyticOrderAt_eq_zero, analyticOrderAt_eq_top, hxU, hfx₀, hfU _, EventuallyEq]
+  exact mt (hfU.eqOn_zero_of_preconnected_of_eventuallyEq_zero hU_conn hxU) hf₀
+
+/-- Consider a function `f` that is analytic on a neighborhood of a compact preconnected set `U`,
+and `f` does not vanish identically on `U`.
+Then `f` has finitely many zeros in `U`, `Finset` version. -/
+theorem exists_finset_mem_iff_eq_zero (hfU : AnalyticOnNhd 𝕜 f U) (hU_comp : IsCompact U)
+    (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U) :
+    ∃ (s : Finset 𝕜), (∀ x, x ∈ s ↔ x ∈ U ∧ f x = 0) :=
+  ⟨hfU.finite_setOfPred_mem_and_eq_zero hU_comp hU_conn hf₀ |>.toFinset, by simp⟩
+
+/-- Consider a function `f` that is analytic on a neighborhood of a preconnected set `U`,
+and `f` does not vanish identically on `U`.
+Let `s` be a `Finset` such that `x ∈ s` iff `x ∈ U` and `f x = 0`.
+In case of a compact set `U`, it exists due to `AnalyticOnNhd.exists_finset_mem_iff_eq_zero`.
+
+Then there exists a function `g` analytic on a neighborhood of `U` such that
+- `g z ≠ 0` for all `z ∈ U`;
+- `f z = (∏ x ∈ s, (z - x) ^ analyticOrderNatAt f x) • g z` for all `z`.
+-/
+theorem exists_eq_prod_sub_pow_analyticOrderNatAt_smul_nonzero (hfU : AnalyticOnNhd 𝕜 f U)
+    (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U)
+    {s : Finset 𝕜} (hs : ∀ x, x ∈ s ↔ x ∈ U ∧ f x = 0) :
+    ∃ (g : 𝕜 → E),
+      AnalyticOnNhd 𝕜 g U ∧
+      (∀ z ∈ U, g z ≠ 0) ∧
+      (∀ z, f z = (∏ x ∈ s, (z - x) ^ analyticOrderNatAt f x) • g z) := by
+  have hsU : ↑s ⊆ U := fun x hx ↦ (hs x).mp hx |>.left
+  rcases hfU.exists_eq_prod_sub_pow_analyticOrderNatAt_smul hsU fun x hx ↦
+    mt (hfU.eqOn_zero_of_preconnected_of_eventuallyEq_zero hU_conn (hsU hx)) hf₀
+    with ⟨g, hgU, hsg, hfg⟩
+  refine ⟨g, hgU, fun z hzU hgz ↦ hsg _ ((hs _).mpr ⟨hzU, ?_⟩) hgz, hfg⟩
+  rw [hfg, hgz, smul_zero]
 
 end AnalyticOnNhd
