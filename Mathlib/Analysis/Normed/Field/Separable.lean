@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 import Mathlib.Algebra.AlgebraicCard
 import Mathlib.Analysis.Normed.Field.Approximation
 
+set_option doc.verso true
+
 /-!
 # Separability of algebraic extensions of nonarchimedean fields
 
@@ -17,7 +19,7 @@ In this file, we prove that every algebraic normed field extension of a complete
 nontrivially normed nonarchimedean field is a separable space. In particular, its algebraic closure,
 equipped with the spectral norm, is a separable space.
 
-Here separability refers to the topology, as expressed by `TopologicalSpace.SeparableSpace`.
+Here separability refers to the topology, as expressed by {name}`TopologicalSpace.SeparableSpace`.
 
 ## Main results
 
@@ -28,14 +30,15 @@ Here separability refers to the topology, as expressed by `TopologicalSpace.Sepa
 
 ## Implementation notes
 
-We equip `AlgebraicClosure L` with the normed field and normed algebra structures induced by the
-spectral norm using local instances `spectralNorm.normedField` and `spectralNorm.normedAlgebra`.
+We equip the algebraic closure of $L$ with the normed field and normed algebra structures induced
+by the spectral norm using local instances {name}`spectralNorm.normedField` and
+{name}`spectralNorm.normedAlgebra`.
 
-The proof first chooses a countable dense subfield `K` of `L`. The elements of `AlgebraicClosure L`
-that are algebraic over `K` form a countable dense subset, with density following from polynomial
-approximation and continuity of roots. For a general algebraic normed extension `F` of `L`, we
-embed `F` into `AlgebraicClosure L`. Uniqueness of the extended norm makes this embedding an
-isometry, so separability follows from that of the algebraic closure.
+The proof first chooses a countable dense subfield $K$ of $L$. The elements of the algebraic
+closure of $L$ that are algebraic over $K$ form a countable dense subset, with density following
+from polynomial approximation and continuity of roots. For a general algebraic normed extension $F$
+of $L$, we embed $F$ into the algebraic closure of $L$. Uniqueness of the extended norm makes this
+embedding an isometry, so separability follows from that of the algebraic closure.
 
 ## Tags
 
@@ -43,20 +46,19 @@ normed field, nonarchimedean field, algebraic extension, algebraic closure, sepa
 spectral norm, dense subfield
 -/
 
-public section
-
-noncomputable section
+public noncomputable section
 
 open Polynomial TopologicalSpace
 
 variable (L : Type*) [NontriviallyNormedField L] [CompleteSpace L] [IsUltrametricDist L]
   [SeparableSpace L]
 
-/-- The normed field structure on `AlgebraicClosure L` induced by the spectral norm. -/
+/-- The normed field structure on {lean}`AlgebraicClosure L` induced by the spectral norm. -/
 local instance : NormedField (AlgebraicClosure L) :=
   spectralNorm.normedField L (AlgebraicClosure L)
 
-/-- The normed `L`-algebra structure on `AlgebraicClosure L` induced by the spectral norm. -/
+/-- The normed {lean}`L`-algebra structure on {lean}`AlgebraicClosure L` induced by the spectral
+norm. -/
 local instance : NormedAlgebra L (AlgebraicClosure L) :=
   spectralNorm.normedAlgebra L (AlgebraicClosure L)
 
@@ -100,5 +102,3 @@ theorem Algebra.IsAlgebraic.separableSpace (F : Type*) [NormedField F] [NormedAl
   have hsep := he.isEmbedding.isSeparable_preimage
     (IsSeparable.of_separableSpace (Set.univ : Set E))
   simpa [Set.preimage_univ] using isSeparable_univ_iff.mp hsep
-
-end

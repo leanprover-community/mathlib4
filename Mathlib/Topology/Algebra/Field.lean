@@ -5,7 +5,6 @@ Authors: Patrick Massot, Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.Field.Subfield.Defs
 public import Mathlib.Algebra.Order.Group.Pointwise.Interval
 public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.SetTheory.Cardinal.Subfield
@@ -225,9 +224,9 @@ section SeparableSpace
 
 open TopologicalSpace
 
-variable (F : Type*) [Field F] [TopologicalSpace F]
+variable (F : Type*) [DivisionRing F] [TopologicalSpace F]
 
-/-- Every field equipped with a separable topology contains a countable dense subfield. -/
+/-- Every division ring equipped with a separable topology contains a countable dense subfield. -/
 theorem exists_countable_dense_subfield [SeparableSpace F] :
     ∃ F₀ : Subfield F, Countable ↥F₀ ∧ Dense (F₀ : Set F) := by
   obtain ⟨s, hsc, hsd⟩ := exists_countable_dense F

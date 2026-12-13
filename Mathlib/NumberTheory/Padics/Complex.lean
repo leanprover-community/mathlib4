@@ -5,14 +5,14 @@ Authors: María Inés de Frutos-Fernández
 -/
 module
 
+public import Mathlib.Analysis.Normed.Field.IsAlgClosed
+public import Mathlib.Analysis.Normed.Field.Separable
 public import Mathlib.Analysis.Normed.Module.Completion
-public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 
 import Mathlib.Analysis.Normed.Field.Dense
-import Mathlib.Analysis.Normed.Field.Separable
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -129,23 +129,13 @@ instance : RankOne (PadicAlgCl.valued p).v where
 instance : UniformContinuousConstSMul ℚ_[p] (PadicAlgCl p) :=
   uniformContinuousConstSMul_of_continuousConstSMul ℚ_[p] (PadicAlgCl p)
 
-/-- `PadicAlgCl p` is a densely normed field. -/
-instance denselyNormedField : DenselyNormedField (PadicAlgCl p) := inferInstance
-
 /-- The norm on `PadicAlgCl p` is nontrivial. -/
-instance nontriviallyNormedField : NontriviallyNormedField (PadicAlgCl p) := inferInstance
+instance nontriviallyNormedField : NontriviallyNormedField (PadicAlgCl p) :=
+  spectralNorm.nontriviallyNormedField ℚ_[p] (PadicAlgCl p)
 
 /-- `PadicAlgCl p` has characteristic zero. -/
 instance charZero : CharZero (PadicAlgCl p) :=
   (RingHom.charZero_iff (algebraMap ℚ_[p] (PadicAlgCl p)).injective).mp inferInstance
-
-end PadicAlgCl
-
-namespace PadicAlgCl
-
-/-- `PadicAlgCl p` is a separable space. -/
-instance separableSpace : TopologicalSpace.SeparableSpace (PadicAlgCl p) :=
-  inferInstance
 
 end PadicAlgCl
 
@@ -250,9 +240,6 @@ theorem nnNorm_extends' (x : ℚ_[p]) : ‖(x : ℂ_[p])‖₊ = ‖x‖₊ := b
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_extends' := nnNorm_extends'
 
-/-- `ℂ_[p]` is a densely normed field. -/
-instance denselyNormedField : DenselyNormedField ℂ_[p] := inferInstance
-
 /-- The norm on `ℂ_[p]` is nontrivial. -/
 instance nontriviallyNormedField : NontriviallyNormedField ℂ_[p] := inferInstance
 
@@ -263,9 +250,6 @@ instance charZero : CharZero ℂ_[p] :=
 /-- `ℂ_[p]` is algebraically closed. -/
 instance isAlgClosed : IsAlgClosed ℂ_[p] :=
   IsAlgClosed.of_denseRange UniformSpace.Completion.denseRange_coe
-
-/-- `ℂ_[p]` is a separable topological space. -/
-instance separableSpace : TopologicalSpace.SeparableSpace ℂ_[p] := inferInstance
 
 end PadicComplex
 
