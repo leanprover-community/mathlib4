@@ -906,7 +906,7 @@ theorem coe_emptyGraph (f : V ≃ W) : ⇑(Iso.emptyGraph f) = f :=
 
 @[simp]
 theorem toEmbedding_emptyGraph (f : V ≃ W) :
-    (Iso.emptyGraph f).toEmbedding = Embedding.emptyGraph f.toEmbedding :=
+    (Iso.emptyGraph f).toEmbedding = .emptyGraph f.toEmbedding :=
   rfl
 
 variable {G'' : SimpleGraph X} {G''' : SimpleGraph Y}
