@@ -251,7 +251,6 @@ instance [Zero α] [One α] [Preorder α] [ZeroLEOneClass α] [NeZero (1 : α)] 
     Nontrivial (Nonneg α) where
   exists_pair_ne := ⟨1, 0, fun h ↦ one_ne_zero congr($(h).val)⟩
 
-
 section Mul
 
 variable [MulZeroClass α] [Preorder α] [PosMulMono α]
