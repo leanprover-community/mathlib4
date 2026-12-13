@@ -52,7 +52,7 @@ def coeff (x : k) (γ : v.ValueGroup₀) : IsLocalRing.ResidueField v.valuationS
 theorem coeff_injective : Function.Injective (coeff v) := by
   intro x y hcc
   by_contra! hxy
-  rw [← sub_ne_zero, ← v.ne_zero_iff, ← v.restrict_ne_zero_iff] at hxy
+  rw [← sub_ne_zero, ← v.restrict.ne_zero_iff] at hxy
   absurd congrFun hcc (v.restrict (x - y))
   unfold coeff
   rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, IsLocalRing.notMem_maximalIdeal,
