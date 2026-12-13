@@ -31,9 +31,10 @@ Given any term `B` of type `BilinForm`, due to a coercion, can use
 the notation `B x y` to refer to the function field, i.e. `B x y = B.bilin x y`.
 
 In this file we use the following type variables:
-- `M`, `M'`, ... are modules over the commutative semiring `R`,
-- `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
-- `V`, ... is a vector space over the field `K`.
+
+* `M`, `M'`, ... are modules over the commutative semiring `R`,
+* `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
+* `V`, ... is a vector space over the field `K`.
 
 ## References
 
@@ -100,21 +101,17 @@ theorem ext (H : ∀ x y : M, B x y = D x y) : B = D := ext₂ H
 
 theorem congr_fun (h : B = D) (x y : M) : B x y = D x y := congr_fun₂ h _ _
 
-@[simp]
 theorem zero_apply (x y : M) : (0 : BilinForm R M) x y = 0 :=
   rfl
 
 variable (B D B₁ D₁)
 
-@[simp]
 theorem add_apply (x y : M) : (B + D) x y = B x y + D x y :=
   rfl
 
-@[simp]
 theorem neg_apply (x y : M₁) : (-B₁) x y = -B₁ x y :=
   rfl
 
-@[simp]
 theorem sub_apply (x y : M₁) : (B₁ - D₁) x y = B₁ x y - D₁ x y :=
   rfl
 

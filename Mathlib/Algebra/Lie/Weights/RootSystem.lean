@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The root system associated with a Lie algebra
 
@@ -17,17 +20,17 @@ characteristic 0 form a root system. We achieve this by studying root chains.
 
 ## Main results
 
-- `LieAlgebra.IsKilling.apply_coroot_eq_cast`:
+* `LieAlgebra.IsKilling.apply_coroot_eq_cast`:
   If `β - qα ... β ... β + rα` is the `α`-chain through `β`, then
   `β (coroot α) = q - r`. In particular, it is an integer.
 
-- `LieAlgebra.IsKilling.rootSpace_zsmul_add_ne_bot_iff`:
+* `LieAlgebra.IsKilling.rootSpace_zsmul_add_ne_bot_iff`:
   The `α`-chain through `β` (`β - qα ... β ... β + rα`) are the only roots of the form `β + kα`.
 
-- `LieAlgebra.IsKilling.eq_neg_or_eq_of_eq_smul`:
+* `LieAlgebra.IsKilling.eq_neg_or_eq_of_eq_smul`:
   `±α` are the only `K`-multiples of a root `α` that are also (non-zero) roots.
 
-- `LieAlgebra.IsKilling.rootSystem`: The root system of a finite-dimensional Lie algebra with
+* `LieAlgebra.IsKilling.rootSystem`: The root system of a finite-dimensional Lie algebra with
   non-degenerate Killing form over a field of characteristic zero,
   relative to a splitting Cartan subalgebra.
 -/
@@ -427,7 +430,8 @@ def rootSystem :
 
 instance : (rootSystem H).IsRootSystem :=
   RootPairing.isRootSystem_mk'' fun α β ↦
-    ⟨chainBotCoeff β.1 α.1 - chainTopCoeff β.1 α.1, by simp [apply_coroot_eq_cast β.1 α.1]⟩
+    ⟨chainBotCoeff β.val α.val - chainTopCoeff β.val α.val,
+      by simp [apply_coroot_eq_cast β.val α.val]⟩
 
 @[simp]
 lemma corootForm_rootSystem_eq_killing :
@@ -436,7 +440,8 @@ lemma corootForm_rootSystem_eq_killing :
   rfl
 
 @[simp] lemma rootSystem_toLinearMap_apply (f x) : (rootSystem H).toLinearMap f x = f x := rfl
-@[simp] lemma rootSystem_pairing_apply (α β) : (rootSystem H).pairing β α = β.1 (coroot α.1) := rfl
+@[simp] lemma rootSystem_pairing_apply (α β) :
+    (rootSystem H).pairing β α = β.val (coroot α.val) := rfl
 @[simp] lemma rootSystem_root_apply (α) : (rootSystem H).root α = α := rfl
 @[simp] lemma rootSystem_coroot_apply (α) : (rootSystem H).coroot α = coroot α := rfl
 
@@ -461,7 +466,8 @@ lemma biSup_corootSubmodule_eq_cartan :
 
 instance : (rootSystem H).IsCrystallographic where
   exists_value α β :=
-    ⟨chainBotCoeff β.1 α.1 - chainTopCoeff β.1 α.1, by simp [apply_coroot_eq_cast β.1 α.1]⟩
+    ⟨chainBotCoeff β.val α.val - chainTopCoeff β.val α.val,
+      by simp [apply_coroot_eq_cast β.val α.val]⟩
 
 instance : (rootSystem H).IsReduced where
   eq_or_eq_neg := by

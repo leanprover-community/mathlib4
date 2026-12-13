@@ -5,7 +5,9 @@ Authors: Martin Winter, Felix Pernegger
 -/
 module
 
-public import Mathlib.Order.Setoid.Basic
+public import Mathlib.Data.Set.Subsingleton
+
+import Mathlib.Data.Set.Function
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -21,6 +23,8 @@ Note that a function with empty domain is considered constant.
 If a constant function has non-empty codomain, then it can be represented by `Function.const`,
 see `isConst_iff_exists_eq_const`.
 -/
+
+assert_not_exists CompleteLattice
 
 public section
 
@@ -53,12 +57,12 @@ protected theorem IsConst.eq {f : α → β} (hf : IsConst f) (x y : α) :
 protected theorem IsConst.const (b : β) :
     IsConst (const α b) := fun _ _ ↦ rfl
 
-/-- All function on a subsingleton domain are constant. -/
+/-- All functions on a subsingleton domain are constant. -/
 @[simp]
 theorem IsConst.of_subsingleton_domain [Subsingleton α] (f : α → β) : IsConst f :=
   fun _ _ ↦ congrArg f <| Subsingleton.elim _ _
 
-/-- All function to a subsingleton codomain are constant. -/
+/-- All functions to a subsingleton codomain are constant. -/
 @[simp]
 theorem IsConst.of_subsingleton_codomain [Subsingleton β] (f : α → β) : IsConst f :=
   fun _ _ ↦ Subsingleton.elim _ _
@@ -118,11 +122,6 @@ theorem isConst_id_iff : IsConst (id : α → α) ↔ Subsingleton α :=
   ⟨(⟨·⟩), fun _ ↦ .of_subsingleton_domain _⟩
 
 @[simp]
-theorem _root_.Setoid.ker_eq_top {α β : Type*} {f : α → β} :
-    Setoid.ker f = ⊤ ↔ IsConst f :=
-  Setoid.ker f |>.eq_top_iff
-
-@[simp]
 theorem _root_.Set.subsingleton_range_iff {β : Type*} {f : α → β} :
     (Set.range f).Subsingleton ↔ f.IsConst := by
   simp [Set.Subsingleton, isConst_iff]
@@ -159,6 +158,10 @@ theorem IsConst.surjective_iff [Nonempty α] {f : α → β} (h : f.IsConst) :
 
 theorem Surjective.isConst_iff {f : α → β} (h : f.Surjective) : IsConst f ↔ Subsingleton β :=
   ⟨(⟨h.forall₂.mpr ·.eq⟩), fun _ ↦ .of_subsingleton_codomain f⟩
+
+theorem _root_.Fin.isConst_iff_eq_succ {n : ℕ} {f : Fin (n + 1) → β} :
+    IsConst f ↔ ∀ i : Fin n, f i.castSucc = f i.succ :=
+  ⟨fun h _ ↦ h.eq _ _, fun h ↦ .of_forall_eq _ <| Fin.induction rfl fun i ih ↦ (h i).symm.trans ih⟩
 
 section IsConstOn
 

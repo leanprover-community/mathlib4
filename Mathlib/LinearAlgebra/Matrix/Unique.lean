@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # One by one matrices
 
@@ -14,10 +17,12 @@ This file proves that one by one matrices over a base are equivalent to the base
 canonical map that sends a one by one matrix `!![a]` to `a`.
 
 ## Main results
-- `Matrix.uniqueRingEquiv`
-- `Matrix.uniqueAlgEquiv`
+
+* `Matrix.uniqueRingEquiv`
+* `Matrix.uniqueAlgEquiv`
 
 ## Tags
+
 Matrix, Unique, AlgEquiv
 -/
 
@@ -55,8 +60,8 @@ def uniqueRingEquiv [NonUnitalNonAssocSemiring A] : Matrix m m A ≃+* A where
 
 /-- `M₁(A)` is equivalent to `A` as an `R`-algebra. -/
 @[simps!]
-def uniqueAlgEquiv [Semiring A] [CommSemiring R] [Algebra R A] : Matrix m m A ≃ₐ[R] A where
+def uniqueAlgEquiv [NonUnitalNonAssocSemiring A] [SMul R A] : Matrix m m A ≃ₐ[R] A where
   __ := uniqueRingEquiv
-  commutes' r := by aesop
+  map_smul' r := by aesop
 
 end Matrix

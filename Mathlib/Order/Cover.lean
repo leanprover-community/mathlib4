@@ -8,12 +8,15 @@ module
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.Interval.Set.WithBotTop
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The covering relation
 
 This file proves properties of the covering relation in an order.
-We say that `b` *covers* `a` if `a < b` and there is no element in between.
-We say that `b` *weakly covers* `a` if `a ≤ b` and there is no element between `a` and `b`.
+We say that `b` _covers_ `a` if `a < b` and there is no element in between.
+We say that `b` _weakly covers_ `a` if `a ≤ b` and there is no element between `a` and `b`.
 In a partial order this is equivalent to `a ⋖ b ∨ a = b`,
 in a preorder this is equivalent to `a ⋖ b ∨ (a ≤ b ∧ b ≤ a)`
 
@@ -24,7 +27,6 @@ in a preorder this is equivalent to `a ⋖ b ∨ (a ≤ b ∧ b ≤ a)`
 -/
 
 public section
-
 
 open Set OrderDual
 
@@ -127,7 +129,7 @@ theorem Set.OrdConnected.apply_wcovBy_apply_iff (f : α ↪o β) (h : (range f).
 @[simp, to_dual self]
 theorem apply_wcovBy_apply_iff {E : Type*} [EquivLike E α β] [OrderIsoClass E α β] (e : E) :
     e a ⩿ e b ↔ a ⩿ b :=
-  (ordConnected_range (e : α ≃o β)).apply_wcovBy_apply_iff ((e : α ≃o β) : α ↪o β)
+  (ordConnected_range (.ofClass e : α ≃o β)).apply_wcovBy_apply_iff ((.ofClass e : α ≃o β) : α ↪o β)
 
 @[simp, to_dual self]
 theorem toDual_wcovBy_toDual_iff : toDual b ⩿ toDual a ↔ a ⩿ b :=
@@ -348,7 +350,7 @@ theorem Set.OrdConnected.apply_covBy_apply_iff (f : α ↪o β) (h : (range f).O
 @[to_dual self, simp]
 theorem apply_covBy_apply_iff {E : Type*} [EquivLike E α β] [OrderIsoClass E α β] (e : E) :
     e a ⋖ e b ↔ a ⋖ b :=
-  (ordConnected_range (e : α ≃o β)).apply_covBy_apply_iff ((e : α ≃o β) : α ↪o β)
+  (ordConnected_range (.ofClass e : α ≃o β)).apply_covBy_apply_iff ((.ofClass e : α ≃o β) : α ↪o β)
 
 @[to_dual none]
 theorem covBy_of_eq_or_eq (hab : a < b) (h : ∀ c, a ≤ c → c ≤ b → c = a ∨ c = b) : a ⋖ b :=
@@ -527,7 +529,8 @@ variable {s t : Set α} {a : α}
   insert_empty_eq (β := Set α) a ▸ covBy_insert <| notMem_empty a
 
 @[simp] lemma sdiff_singleton_covBy (ha : a ∈ s) : s \ {a} ⋖ s :=
-  ⟨sdiff_lt (singleton_subset_iff.2 ha) <| singleton_ne_empty _, (sdiff_singleton_wcovBy _ _).2⟩
+  ⟨sdiff_lt (singleton_subset_iff.2 ha) <| (singleton_nonempty _).ne_empty,
+    (sdiff_singleton_wcovBy _ _).2⟩
 
 lemma _root_.CovBy.exists_set_insert (h : s ⋖ t) : ∃ a ∉ s, insert a s = t :=
   let ⟨a, ha, hst⟩ := ssubset_iff_insert.1 h.lt
@@ -536,7 +539,7 @@ lemma _root_.CovBy.exists_set_insert (h : s ⋖ t) : ∃ a ∉ s, insert a s = t
 lemma _root_.CovBy.exists_set_sdiff_singleton (h : s ⋖ t) : ∃ a ∈ t, t \ {a} = s :=
   let ⟨a, ha, hst⟩ := ssubset_iff_sdiff_singleton.1 h.lt
   ⟨a, ha, (hst.eq_of_not_ssubset fun h' ↦ h.2 h' <|
-    sdiff_lt (singleton_subset_iff.2 ha) <| singleton_ne_empty _).symm⟩
+    sdiff_lt (singleton_subset_iff.2 ha) <| (singleton_nonempty _).ne_empty).symm⟩
 
 lemma covBy_iff_exists_insert : s ⋖ t ↔ ∃ a ∉ s, insert a s = t :=
   ⟨CovBy.exists_set_insert, by rintro ⟨a, ha, rfl⟩; exact covBy_insert ha⟩

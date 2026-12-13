@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # κ-Filtered colimits in the category of types.
 
 In this file, we show that in a `κ`-filtered colimit of types (where `κ` is a regular cardinal),

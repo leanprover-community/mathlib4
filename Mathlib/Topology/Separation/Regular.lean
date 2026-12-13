@@ -6,9 +6,10 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Separation.Hausdorff
+
+import Mathlib.Topology.Connected.Clopen
+import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # Regular, normal, T₃, T₄ and T₅ spaces
@@ -56,7 +57,7 @@ If the space is also Lindelöf:
 
 * <https://en.wikipedia.org/wiki/Separation_axiom>
 * <https://en.wikipedia.org/wiki/Normal_space>
-* [Willard's *General Topology*][zbMATH02107988]
+* [Willard's _General Topology_][zbMATH02107988]
 -/
 
 public section
@@ -71,7 +72,7 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X]
 
 section RegularSpace
 
-/-- A topological space is called a *regular space* if for any closed set `s` and `a ∉ s`, there
+/-- A topological space is called a _regular space_ if for any closed set `s` and `a ∉ s`, there
 exist disjoint open sets `U ⊇ s` and `V ∋ a`. We formulate this condition in terms of `Disjoint`ness
 of filters `𝓝ˢ s` and `𝓝 a`. -/
 @[mk_iff]
@@ -265,9 +266,9 @@ theorem regularSpace_sInf {X} {T : Set (TopologicalSpace X)} (h : ∀ t ∈ T, @
         If.1.Finite ∧ ∀ i : If.1, If.2 i ∈ @nhds X i a ∧ @IsClosed X i (If.2 i))
       fun If => ⋂ i : If.1, If.snd i := fun a ↦ by
     rw [nhds_sInf, ← iInf_subtype'']
-    exact .iInf fun t : T => @closed_nhds_basis X t (h t t.2) a
+    exact .iInf fun t : T => @closed_nhds_basis X t (h t t.property) a
   refine .of_hasBasis this fun a If hIf => isClosed_iInter fun i => ?_
-  exact (hIf.2 i).2.mono (sInf_le (i : T).2)
+  exact (hIf.2 i).2.mono (sInf_le (i : T).property)
 
 theorem regularSpace_iInf {ι X} {t : ι → TopologicalSpace X} (h : ∀ i, @RegularSpace X (t i)) :
     @RegularSpace X (iInf t) :=
@@ -506,7 +507,7 @@ end T3
 
 section NormalSpace
 
-/-- A topological space is said to be a *normal space* if any two disjoint closed sets
+/-- A topological space is said to be a _normal space_ if any two disjoint closed sets
 have disjoint open neighborhoods. -/
 class NormalSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- Two disjoint sets in a normal space admit disjoint neighbourhoods. -/
@@ -607,7 +608,7 @@ instance (priority := 100) NormalSpace.of_compactSpace_r1Space [CompactSpace X] 
   normal _s _t hs ht := .of_isCompact_isCompact_isClosed hs.isCompact ht.isCompact ht
 
 /-- A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
-Corollaries 20.8 and 20.10 of [Willard's *General Topology*][zbMATH02107988] (without the
+Corollaries 20.8 and 20.10 of [Willard's _General Topology_][zbMATH02107988] (without the
 assumption of Hausdorff). -/
 instance (priority := 100) NormalSpace.of_regularSpace_lindelofSpace
     [RegularSpace X] [LindelofSpace X] : NormalSpace X where
@@ -659,7 +660,7 @@ end Normality
 
 section CompletelyNormal
 
-/-- A topological space `X` is a *completely normal space* provided that for any two sets `s`, `t`
+/-- A topological space `X` is a _completely normal space_ provided that for any two sets `s`, `t`
 such that if both `closure s` is disjoint with `t`, and `s` is disjoint with `closure t`,
 then there exist disjoint neighbourhoods of `s` and `t`. -/
 class CompletelyNormalSpace (X : Type u) [TopologicalSpace X] : Prop where
@@ -707,10 +708,10 @@ theorem completelyNormalSpace_iff_forall_isOpen_normalSpace :
   have hst : Disjoint (((↑) : e → X) ⁻¹' closure s) (((↑) : e → X) ⁻¹' closure t) := by
     rw [disjoint_left]
     intro x hxs hxt
-    exact x.2 ⟨hxs, hxt⟩
+    exact x.property ⟨hxs, hxt⟩
   obtain ⟨U, V, hU, hV, hsU, htV, hUV⟩ := normal_separation
-    (isClosed_closure.preimage continuous_subtype_val)
-    (isClosed_closure.preimage continuous_subtype_val) hst
+    (isClosed_closure.preimage continuous_subtypeVal)
+    (isClosed_closure.preimage continuous_subtypeVal) hst
   rw [Topology.IsInducing.subtypeVal.isOpen_iff] at hU hV
   obtain ⟨U, hU, rfl⟩ := hU
   obtain ⟨V, hV, rfl⟩ := hV
@@ -808,12 +809,12 @@ theorem connectedComponent_eq_iInter_isClopen [T2Space X] [CompactSpace X] (x : 
     connectedComponent x = ⋂ s : { s : Set X // IsClopen s ∧ x ∈ s }, s := by
   apply Subset.antisymm connectedComponent_subset_iInter_isClopen
   -- Reduce to showing that the clopen intersection is connected.
-  refine IsPreconnected.subset_connectedComponent ?_ (mem_iInter.2 fun s => s.2.2)
+  refine IsPreconnected.subset_connectedComponent ?_ (mem_iInter.2 fun s => s.property.2)
   -- We do this by showing that any disjoint cover by two closed sets implies
   -- that one of these closed sets must contain our whole thing.
   -- To reduce to the case where the cover is disjoint on all of `X` we need that `s` is closed
   have hs : @IsClosed X _ (⋂ s : { s : Set X // IsClopen s ∧ x ∈ s }, s) :=
-    isClosed_iInter fun s => s.2.1.1
+    isClosed_iInter fun s => s.property.1.1
   rw [isPreconnected_iff_subset_of_fully_disjoint_closed hs]
   intro a b ha hb hab ab_disj
   -- Since our space is normal, we get two larger disjoint open sets containing the disjoint
@@ -826,13 +827,13 @@ theorem connectedComponent_eq_iInter_isClopen [T2Space X] [CompactSpace X] (x : 
     of `X` disjoint to it, but a finite intersection of clopen sets is clopen,
     so we let this be our `s`. -/
     have H1 := (hu.union hv).isClosed_compl.isCompact.inter_iInter_nonempty
-      (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s) fun s => s.2.1.1
+      (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s) fun s => s.property.1.1
     rw [← not_disjoint_iff_nonempty_inter, imp_not_comm, not_forall] at H1
     obtain ⟨si, H2⟩ :=
       H1 (disjoint_compl_left_iff_subset.2 <| hab.trans <| union_subset_union hau hbv)
     refine ⟨⋂ U ∈ si, Subtype.val U, ?_, ?_, ?_⟩
-    · exact isClopen_biInter_finset fun s _ => s.2.1
-    · exact mem_iInter₂.2 fun s _ => s.2.2
+    · exact isClopen_biInter_finset fun s _ => s.property.1
+    · exact mem_iInter₂.2 fun s _ => s.property.2
     · rwa [← disjoint_compl_left_iff_subset, disjoint_iff_inter_eq_empty,
         ← not_nonempty_iff_eq_empty]
   -- So, we get a disjoint decomposition `s = s ∩ u ∪ s ∩ v` of clopen sets. The intersection of all
@@ -846,15 +847,15 @@ theorem connectedComponent_eq_iInter_isClopen [T2Space X] [CompactSpace X] (x : 
   · suffices ⋂ s : { s : Set X // IsClopen s ∧ x ∈ s }, ↑s ⊆ u
       from Disjoint.left_le_of_le_sup_right hab (huv.mono this hbv)
     apply Subset.trans _ s.inter_subset_right
-    exact iInter_subset (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s.1)
+    exact iInter_subset (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s.val)
       ⟨s ∩ u, H1, mem_inter H.2.1 hxu⟩
   -- If x ∉ u, we get x ∈ v since x ∈ u ∪ v. The rest is then like the x ∈ u case.
   · have h1 : x ∈ v :=
-      (hab.trans (union_subset_union hau hbv) (mem_iInter.2 fun i => i.2.2)).resolve_left hxu
+      (hab.trans (union_subset_union hau hbv) (mem_iInter.2 fun i => i.property.2)).resolve_left hxu
     suffices ⋂ s : { s : Set X // IsClopen s ∧ x ∈ s }, ↑s ⊆ v
       from (huv.symm.mono this hau).left_le_of_le_sup_left hab
     refine Subset.trans ?_ s.inter_subset_right
-    exact iInter_subset (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s.1)
+    exact iInter_subset (fun s : { s : Set X // IsClopen s ∧ x ∈ s } => s.val)
       ⟨s ∩ v, H2, mem_inter H.2.1 h1⟩
 
 /-- `ConnectedComponents X` is Hausdorff when `X` is Hausdorff and compact -/
@@ -871,12 +872,12 @@ instance ConnectedComponents.t2 [T2Space X] [CompactSpace X] : T2Space (Connecte
       IsClopen U ∧ connectedComponent a ∩ U = ∅ ∧ connectedComponent b ⊆ U ∧ (↑) ⁻¹' V = U := by
     obtain ⟨fin_a, ha⟩ :=
       (isClosed_connectedComponent (α := X)).isCompact.elim_finite_subfamily_closed
-        _ (fun s : { s : Set X // IsClopen s ∧ b ∈ s } => s.2.1.1) h
+        _ (fun s : { s : Set X // IsClopen s ∧ b ∈ s } => s.property.1.1) h
     -- This clopen and its complement will separate the connected components of `a` and `b`
     set U : Set X := ⋂ (i : { s // IsClopen s ∧ b ∈ s }) (_ : i ∈ fin_a), i
-    have hU : IsClopen U := isClopen_biInter_finset fun i _ => i.2.1
+    have hU : IsClopen U := isClopen_biInter_finset fun i _ => i.property.1
     exact ⟨U, (↑) '' U, hU, ha.inter_eq,
-      subset_iInter₂ fun s _ => s.2.1.connectedComponent_subset s.2.2,
+      subset_iInter₂ fun s _ => s.property.1.connectedComponent_subset s.property.2,
       (connectedComponents_preimage_image U).symm ▸ hU.biUnion_connectedComponent_eq⟩
   rw [ConnectedComponents.isQuotientMap_coe.isClopen_preimage] at hU
   refine ⟨Vᶜ, V, hU.compl.isOpen, hU.isOpen, ?_, hb mem_connectedComponent, disjoint_compl_left⟩
@@ -909,7 +910,7 @@ instance [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] 
   refine isTopologicalBasis_of_isOpen_of_nhds (fun u hu => hu.2) fun x U memU hU => ?_
   obtain ⟨s, comp, xs, sU⟩ := exists_compact_subset hU memU
   let u : Set s := ((↑) : s → X) ⁻¹' interior s
-  have u_open_in_s : IsOpen u := isOpen_interior.preimage continuous_subtype_val
+  have u_open_in_s : IsOpen u := isOpen_interior.preimage continuous_subtypeVal
   lift x to s using interior_subset xs
   have : CompactSpace s := isCompact_iff_compactSpace.1 comp
   obtain ⟨V : Set s, VisClopen, Vx, V_sub⟩ := exists_isClopen_mem_of_isOpen u_open_in_s xs
@@ -921,12 +922,12 @@ instance [T2Space X] [TotallyDisconnectedSpace X] [WeaklyLocallyCompactSpace X] 
     have f0 : IsEmbedding ((↑) : u → X) := IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal
     have f1 : IsOpenEmbedding ((↑) : u → X) := by
       refine ⟨f0, ?_⟩
-      · have : Set.range ((↑) : u → X) = interior s := by
-          rw [this, Set.range_comp, Subtype.range_coe, Subtype.image_preimage_coe]
-          apply Set.inter_eq_self_of_subset_right interior_subset
-        rw [this]
-        apply isOpen_interior
-    have f2 : IsOpen v := VisClopen.2.preimage continuous_subtype_val
+      have : Set.range ((↑) : u → X) = interior s := by
+        rw [this, Set.range_comp, Subtype.range_coe, Subtype.image_preimage_coe]
+        apply Set.inter_eq_self_of_subset_right interior_subset
+      rw [this]
+      apply isOpen_interior
+    have f2 : IsOpen v := VisClopen.2.preimage continuous_subtypeVal
     have f3 : ((↑) : s → X) '' V = ((↑) : u → X) '' v := by
       rw [this, image_comp, Subtype.image_preimage_coe, inter_eq_self_of_subset_right V_sub]
     rw [f3]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.InitTail
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Truncated Witt vectors
 
@@ -18,25 +21,23 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 
 ## Main declarations
 
-- `TruncatedWittVector`: the underlying type of the ring of truncated Witt vectors
-- `TruncatedWittVector.instCommRing`: the ring structure on truncated Witt vectors
-- `WittVector.truncate`: the quotient homomorphism that truncates a Witt vector,
+* `TruncatedWittVector`: the underlying type of the ring of truncated Witt vectors
+* `TruncatedWittVector.instCommRing`: the ring structure on truncated Witt vectors
+* `WittVector.truncate`: the quotient homomorphism that truncates a Witt vector,
   to obtain a truncated Witt vector
-- `TruncatedWittVector.truncate`: the homomorphism that truncates
+* `TruncatedWittVector.truncate`: the homomorphism that truncates
   a truncated Witt vector of length `n` to one of length `m` (for some `m ≤ n`)
-- `WittVector.lift`: the unique ring homomorphism into the ring of Witt vectors
+* `WittVector.lift`: the unique ring homomorphism into the ring of Witt vectors
   that is compatible with a family of ring homomorphisms to the truncated Witt vectors:
   this realizes the ring of Witt vectors as projective limit of the rings of truncated Witt vectors
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
-
 
 open Function (Injective Surjective)
 
@@ -46,7 +47,8 @@ variable {p : ℕ} (n : ℕ) (R : Type*)
 
 local notation "𝕎" => WittVector p -- type as `\bbW`
 
-/-- A truncated Witt vector over `R` is a vector of elements of `R`,
+/--
+A truncated Witt vector over `R` is a vector of elements of `R`,
 i.e., the first `n` coefficients of a Witt vector.
 We will define operations on this type that are compatible with the (untruncated) Witt
 vector operations.
@@ -346,7 +348,7 @@ theorem truncate_comp_wittVector_truncate {m : ℕ} (hm : n ≤ m) :
 @[simp]
 theorem truncate_wittVector_truncate {m : ℕ} (hm : n ≤ m) (x : 𝕎 R) :
     truncate hm (WittVector.truncate m x) = WittVector.truncate n x :=
-  RingHom.liftOfRightInverse_comp_apply _ _ _ _ _
+  RingHom.liftOfRightInverse_comp_apply ..
 
 @[simp]
 theorem truncate_truncate {n₁ n₂ n₃ : ℕ} (h1 : n₁ ≤ n₂) (h2 : n₂ ≤ n₃)
@@ -465,7 +467,7 @@ theorem lift_unique (g : S →+* 𝕎 R) (g_compat : ∀ k, (WittVector.truncate
 @[simps]
 def liftEquiv : { f : ∀ k, S →+* TruncatedWittVector p k R // ∀ (k₁ k₂) (hk : k₁ ≤ k₂),
     (TruncatedWittVector.truncate hk).comp (f k₂) = f k₁ } ≃ (S →+* 𝕎 R) where
-  toFun f := lift f.1 f.2
+  toFun f := lift f.val f.property
   invFun g :=
     ⟨fun k => (truncate k).comp g, by
       intro _ _ h
