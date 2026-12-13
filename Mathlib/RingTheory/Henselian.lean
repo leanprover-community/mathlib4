@@ -39,7 +39,7 @@ In this case the first condition is automatic, and in the second condition we ma
   asserting that the ring is Henselian at the ideal `I`.
 * `HenselianLocalRing`: a typeclass on commutative rings, asserting that the ring is local Henselian
 * `Field.henselian`: fields are Henselian local rings
-* `Henselian.TFAE`: equivalent ways of expressing the Henselian property for local rings
+* `HenselianLocalRing.TFAE`: equivalent ways of expressing the Henselian property for local rings
 * `HenselianRing.exists_isRoot`: in a Henselian ring the simple roots of *arbitrary* polynomials
   lift, not just those of monic ones
 * `IsAdicComplete.henselianRing`:
@@ -166,11 +166,9 @@ theorem HenselianRing.exists_isRoot {R : Type*} [CommRing R] {I : Ideal R} [Hens
     refine IsUnit.invertible (IsUnit.of_map (Ideal.Quotient.mk I) t ?_)
     rw [Ideal.Quotient.eq.mpr htI, map_neg]
     exact h₂.neg
-  use c₀ * ⅟t + a₀
-  constructor
-  · rw [IsRoot.def, ← hG, mul_eq_zero_of_right]
-    simpa [← eval₂_id, ← eval₂_reflect_eq_zero_iff _ (⅟t) (N + 1) G N.le_succ]
-  · simpa using I.mul_mem_right _ h₁
+  refine ⟨c₀ * ⅟t + a₀, ?_, by simpa using I.mul_mem_right _ h₁⟩
+  rw [IsRoot.def, ← hG, mul_eq_zero_of_right]
+  simpa [← eval₂_id, ← eval₂_reflect_eq_zero_iff _ (⅟t) (N + 1) G N.le_succ]
 
 /-- **Hensel's lemma** for a Henselian local ring: a simple root in the residue field of an
 arbitrary polynomial lifts to a root in `R`.
@@ -181,6 +179,16 @@ theorem HenselianLocalRing.exists_isRoot {R : Type*} [CommRing R] [HenselianLoca
     ∃ a, f.IsRoot a ∧ a - a₀ ∈ maximalIdeal R :=
   HenselianRing.exists_isRoot h₁ (h₂.map _)
 
+/-- Equivalent characterizations of Henselian local rings. For a local ring `R`, the following
+are equivalent:
+1. `R` is a Henselian local ring;
+2. every simple root in the residue field of a monic polynomial over `R` lifts to a root in `R`;
+3. for every surjection `φ : R →+* K` onto a field `K`, every simple root in `K` of a monic
+  polynomial over `R` lifts along `φ` to a root in `R`;
+4. every simple root in the residue field of an arbitrary polynomial over `R` lifts to a root
+  in `R`;
+5. for every surjection `φ : R →+* K` onto a field `K`, every simple root in `K` of an arbitrary
+  polynomial over `R` lifts along `φ` to a root in `R`. -/
 @[stacks 04GG "(1) ↔ (2)"]
 theorem HenselianLocalRing.TFAE (R : Type u) [CommRing R] [IsLocalRing R] :
     TFAE
