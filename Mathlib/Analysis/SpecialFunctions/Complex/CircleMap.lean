@@ -279,7 +279,6 @@ theorem measurable_circleMap (c : ℂ) (R : ℝ) : Measurable (circleMap c R) :=
 theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) θ = circleMap 0 R θ * I :=
   (hasDerivAt_circleMap _ _ _).deriv
 
-@[simp]
 theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
     deriv (circleMap c R) θ = 0 ↔ R = 0 := by
   simp [I_ne_zero]
