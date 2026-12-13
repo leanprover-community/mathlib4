@@ -164,8 +164,6 @@ theorem support_subset_pair_iff {x y} : f.support ⊆ {x, y} ↔ ∀ {z}, z ≠ 
 
 theorem support_pair_subset_iff {x y} : {x, y} ⊆ f.support ↔ f x ≠ x ∧ f y ≠ y := by
   simp [pair_subset_iff]
-example {P Q R : Prop} : ¬ P → ¬ Q → R ↔ ¬ Q → ¬ R → P := by
-  rw [not_imp_comm, not_imp, and_imp]
 
 theorem support_eq_pair_iff {x y} : f.support = {x, y} ↔ x ≠ y ∧ f x = y ∧ f y = x ∧
     (∀ {z}, z ≠ x → z ≠ y → f z = z) := by
