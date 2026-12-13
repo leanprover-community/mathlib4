@@ -204,7 +204,8 @@ theorem semilatticeSup_mk'_partialOrder_eq_semilatticeInf_mk'_partialOrder
     show a ⊔ b = b ↔ b ⊓ a = a from
       ⟨fun h => by rw [← h, inf_comm, inf_sup_self], fun h => by rw [← h, sup_comm, sup_inf_self]⟩
 
-/-- A type with a pair of commutative and associative binary operations which satisfy two absorption
+/--
+A type with a pair of commutative and associative binary operations which satisfy two absorption
 laws relating the two operations has the structure of a lattice.
 
 The partial order is defined so that `a ≤ b` unfolds to `a ⊔ b = b`; cf. `sup_eq_right`.
@@ -355,7 +356,6 @@ instance : Lattice ℤ := inferInstance
 
 /-! ### Dual order -/
 
-
 open OrderDual
 
 @[to_dual (attr := simp)]
@@ -379,7 +379,6 @@ variable [LinearOrder α]
 end LinearOrder
 
 /-! ### Function lattices -/
-
 
 namespace Pi
 
@@ -426,7 +425,6 @@ end Function
 /-!
 ### Monotone functions and lattices
 -/
-
 
 namespace Monotone
 
@@ -591,7 +589,6 @@ end AntitoneOn
 ### Products of (semi-)lattices
 -/
 
-
 namespace Prod
 
 variable (α β)
@@ -638,7 +635,6 @@ end Prod
 /-!
 ### Subtypes of (semi-)lattices
 -/
-
 
 namespace Subtype
 

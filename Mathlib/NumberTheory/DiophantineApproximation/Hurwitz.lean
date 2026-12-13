@@ -21,7 +21,7 @@ This strengthens the corresponding `Real.infinite_rat_abs_sub_lt_one_div_den_sq_
 `Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $\sqrt 5$ is
 best possible, with the golden ratio being a counterexample for larger constants.
 
-The proof avoids continued fractions entirely, instead using *Farey brackets*, which are pairs of
+The proof avoids continued fractions entirely, instead using _Farey brackets_, which are pairs of
 rationals $\frac{p}{q} < \xi < \frac{r}{s}$ with $qr - ps = 1$. We can show that at least one of
 $\frac{p}{q}$, $\frac{r}{s}$ and the mediant $\frac{p+r}{q+s}$ satisfies the bound, and by
 repeatedly constructing smaller intervals around $\xi$, infinitude is achieved.
@@ -30,7 +30,6 @@ repeatedly constructing smaller intervals around $\xi$, infinitude is achieved.
 
 * `Real.Hurwitz.IsFarey`, defining a Farey interval on 4 integers `p, q, r, s` such that `0 < q, s`
   and `p/q < ξ < r/s` with `q*r - p*s = 1`.
-
 * `Real.Hurwitz.IsGoodApprox` defines a good approximation as one satisfying the Hurwitz bound
   without using division for simplicity. It can be accessed using `Real.Hurwitz.isGoodApprox_iff`.
 
@@ -52,7 +51,7 @@ Intermediate lemmas are stated in the division-free form `|y*ξ - x| * y * √5 
 
 ## References
 
-* [G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*][hardy2008introduction]
+* [G. H. Hardy and E. M. Wright, _An Introduction to the Theory of Numbers_][hardy2008introduction]
 * <https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_(number_theory)>
 
 ## Tags
