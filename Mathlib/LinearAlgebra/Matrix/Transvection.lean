@@ -97,7 +97,6 @@ the `i`-th row. -/
 theorem updateRow_eq_transvection [Finite n] (c : R) :
     updateRow (1 : Matrix n n R) i ((1 : Matrix n n R) i + c • (1 : Matrix n n R) j) =
       transvection i j c := by
-  cases nonempty_fintype n
   ext a b
   by_cases ha : i = a
   · by_cases hb : j = b <;> simp [ha, Matrix.one_apply, hb, transvection]
