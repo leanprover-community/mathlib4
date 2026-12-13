@@ -78,7 +78,7 @@ theorem supportFinset_inv (σ : Perm α) : supportFinset σ⁻¹ = σ.supportFin
 theorem apply_mem_supportFinset {x : α} : f x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simp
 
 theorem apply_inv_mem_supportFinset {x : α} :
-    f⁻¹ x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simpa using f.apply_inv_mem_support
+    f⁻¹ x ∈ f.supportFinset ↔ x ∈ f.supportFinset := by simpa using f.apply_inv_mem_support_iff
 
 @[simp]
 theorem supportFinset_eq_empty_iff : f.supportFinset = ∅ ↔ f = 1 := coe_inj.symm.trans <| by simp
@@ -87,18 +87,14 @@ theorem supportFinset_eq_empty_iff : f.supportFinset = ∅ ↔ f = 1 := coe_inj.
 theorem supportFinset_nonempty_iff : f.supportFinset.Nonempty ↔ f ≠ 1 := by
   simp [← coe_nonempty, support_nonempty_iff]
 
-theorem supportFinset_ne_singleton {x} : f.supportFinset ≠ {x} := by
-  simpa [← coe_inj] using support_ne_singleton
+@[simp] theorem supportFinset_ne_singleton (x : α) : f.supportFinset ≠ {x} := by
+  simpa [← coe_inj] using support_ne_singleton x
 
 theorem supportFinset_eq_pair_iff {x y : α} : f.supportFinset = {x, y} ↔ x ≠ y ∧ f x = y ∧
     f y = x ∧ (∀ {z}, z ≠ x → z ≠ y → f z = z) := by simp [← coe_inj, support_eq_pair_iff]
 
-theorem exists_pair_mem_supportFinset_ne (hf : f ≠ 1) :
-    ∃ x ∈ f.supportFinset, ∃ y ∈ f.supportFinset, x ≠ y := by
-  simpa using exists_pair_mem_support_ne hf
-
-theorem exists_mem_supportFinset_ne (hf : f ≠ 1) (a : α) : ∃ b ∈ f.supportFinset, a ≠ b := by
-  simpa using exists_mem_support_ne hf a
+theorem exists_mem_supportFinset_ne (hf : f ≠ 1) (x : α) : ∃ y ∈ f.supportFinset, y ≠ x := by
+  simpa using exists_mem_support_ne hf x
 
 theorem mem_supportFinset_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
     g x ∈ c.supportFinset ↔ x ∈ c.supportFinset := by
