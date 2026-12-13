@@ -145,51 +145,6 @@ theorem IsRegularOfDegree.even_fintypeCard_of_odd (hd : G.IsRegularOfDegree d) (
 
 end DegreeSum
 
-section LocallyFinite
-
-variable {G} [G.LocallyFinite] {d : ℕ}
-
-/--
-The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
-times `d` is twice the number of edges, counted in `ℕ∞`.
--/
-theorem IsRegularOfDegree.enatCard_mul_eq_two_mul_encard_edgeSet (hd : G.IsRegularOfDegree d) :
-    ENat.card V * d = 2 * G.edgeSet.encard := by
-  obtain rfl | hd0 := eq_or_ne d 0
-  · simp [show G = ⊥ by ext v w; simpa [hd.degree_eq] using fun h : G.Adj v w ↦ h.degree_pos_left]
-  cases finite_or_infinite V
-  · have := Fintype.ofFinite V
-    classical
-    rw [ENat.card_eq_coe_fintype_card, ← coe_edgeFinset, Set.encard_coe_eq_coe_finsetCard]
-    exact_mod_cast fintypeCard_mul_eq_two_mul_card_edgeFinset fun v ↦ by convert hd v
-  have : G.support = .univ := Set.eq_univ_of_forall fun v ↦
-    (G.degree_pos_iff_mem_support v).1 (by simp [hd.degree_eq, Nat.pos_iff_ne_zero, hd0])
-  simp [ENat.card_eq_top_of_infinite, hd0,
-    (infinite_edgeSet_iff_infinite_support.2 (this ▸ Set.infinite_univ)).encard_eq]
-
-/--
-The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
-times `d` is twice the number of edges. Both sides are `0` if the graph is infinite.
--/
-theorem IsRegularOfDegree.natCard_mul_eq_two_mul_ncard_edgeSet (hd : G.IsRegularOfDegree d) :
-    Nat.card V * d = 2 * G.edgeSet.ncard := by
-  simpa [Set.ncard_def, ENat.toNat_mul] using
-    congr(ENat.toNat $hd.enatCard_mul_eq_two_mul_encard_edgeSet)
-
-theorem IsRegularOfDegree.even_natCard_mul (hd : G.IsRegularOfDegree d) :
-    Even (Nat.card V * d) :=
-  hd.natCard_mul_eq_two_mul_ncard_edgeSet ▸ even_two_mul _
-
-/--
-A regular graph of odd degree has an even number of vertices. This holds trivially if the graph
-is infinite, since then `Nat.card V = 0`.
--/
-theorem IsRegularOfDegree.even_natCard_of_odd (hd : G.IsRegularOfDegree d) (h : Odd d) :
-    Even (Nat.card V) :=
-  (Nat.even_mul.mp hd.even_natCard_mul).resolve_right (Nat.not_even_iff_odd.mpr h)
-
-end LocallyFinite
-
 /-- The handshaking lemma.  See also `SimpleGraph.sum_degrees_eq_twice_card_edges`. -/
 theorem even_card_odd_degree_vertices [Fintype V] [DecidableRel G.Adj] :
     Even #{v | Odd (G.degree v)} := by
@@ -249,5 +204,52 @@ theorem enatCard_dart_eq_two_mul_encard_edgeSet : ENat.card G.Dart = 2 * G.edgeS
 
 theorem natCard_dart_eq_two_mul_ncard_edgeSet : Nat.card G.Dart = 2 * G.edgeSet.ncard := by
   simp [Set.ncard_def, ← ENat.toNat_card, enatCard_dart_eq_two_mul_encard_edgeSet]
+
+section LocallyFinite
+
+variable {G} [G.LocallyFinite] {d : ℕ}
+
+/--
+The degree-sum formula for a `d`-regular graph of any cardinality, proved by counting darts:
+every vertex starts exactly `d` darts and every edge comes from exactly two.
+-/
+theorem IsRegularOfDegree.cardinalMk_mul_eq_two_mul_cardinalMk_edgeSet
+    (hd : G.IsRegularOfDegree d) : Cardinal.mk V * d = 2 * Cardinal.mk G.edgeSet := by
+  rw [← cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet, ← Cardinal.sum_const',
+    Cardinal.mk_congr (α := G.Dart) (β := Σ v, G.neighborSet v) ⟨fun x ↦ ⟨x.fst, x.snd, x.adj⟩,
+      fun s ↦ ⟨(s.fst, s.snd.val), s.snd.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩,
+    Cardinal.mk_sigma]
+  congr! with v
+  rw [Cardinal.mk_fintype, card_neighborSet_eq_degree, hd.degree_eq]
+
+/--
+The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
+times `d` is twice the number of edges, counted in `ℕ∞`.
+-/
+theorem IsRegularOfDegree.enatCard_mul_eq_two_mul_encard_edgeSet (hd : G.IsRegularOfDegree d) :
+    ENat.card V * d = 2 * G.edgeSet.encard := by
+  simpa using congr(Cardinal.toENat $hd.cardinalMk_mul_eq_two_mul_cardinalMk_edgeSet)
+
+/--
+The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
+times `d` is twice the number of edges. Both sides are `0` if the graph is infinite.
+-/
+theorem IsRegularOfDegree.natCard_mul_eq_two_mul_ncard_edgeSet (hd : G.IsRegularOfDegree d) :
+    Nat.card V * d = 2 * G.edgeSet.ncard := by
+  simpa [Set.ncard_def] using congr(ENat.toNat $hd.enatCard_mul_eq_two_mul_encard_edgeSet)
+
+theorem IsRegularOfDegree.even_natCard_mul (hd : G.IsRegularOfDegree d) :
+    Even (Nat.card V * d) :=
+  hd.natCard_mul_eq_two_mul_ncard_edgeSet ▸ even_two_mul _
+
+/--
+A regular graph of odd degree has an even number of vertices. This holds trivially if the graph
+is infinite, since then `Nat.card V = 0`.
+-/
+theorem IsRegularOfDegree.even_natCard_of_odd (hd : G.IsRegularOfDegree d) (h : Odd d) :
+    Even (Nat.card V) :=
+  (Nat.even_mul.mp hd.even_natCard_mul).resolve_right (Nat.not_even_iff_odd.mpr h)
+
+end LocallyFinite
 
 end SimpleGraph
