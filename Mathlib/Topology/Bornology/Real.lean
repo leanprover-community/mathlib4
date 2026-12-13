@@ -6,7 +6,9 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Topology.MetricSpace.Bounded
-public import Mathlib.Topology.Order.Bornology
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The reals are equipped with their order bornology
@@ -27,7 +29,8 @@ instance Real.instIsOrderBornology : IsOrderBornology ℝ :=
 namespace NNReal
 
 instance : OrderTopology ℝ≥0 :=
-  orderTopology_of_ordConnected (t := Ici 0)
+  ⟨Nonneg.strictMono_val.induced_topology_eq_preorder <| by
+    rw [Nonneg.range_val]; exact ordConnected_Ici⟩
 
 instance : IsOrderBornology ℝ≥0 := .of_isCompactIcc 0 (by simp) fun r ↦ by
   obtain hr | hr := le_or_gt 0 r <;> simp [closedBall_zero_eq_Icc, *]

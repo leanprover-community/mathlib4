@@ -7,24 +7,24 @@ module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Normal.Closure
-public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 public import Mathlib.RingTheory.Polynomial.SeparableDegree
 
-/-!
+import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 
+/-!
 # Separable degree
 
 This file contains basics about the separable degree of a field extension.
 
 ## Main definitions
 
-- `Field.Emb F E`: the type of `F`-algebra homomorphisms from `E` to the algebraic closure of `E`
+* `Field.Emb F E`: the type of `F`-algebra homomorphisms from `E` to the algebraic closure of `E`
   (the algebraic closure of `F` is usually used in the literature, but our definition has the
   advantage that `Field.Emb F E` lies in the same universe as `E` rather than the maximum over `F`
   and `E`). Usually denoted by $\operatorname{Emb}_F(E)$ in textbooks.
 
-- `Field.finSepDegree F E`: the (finite) separable degree $[E:F]_s$ of an extension `E / F`
+* `Field.finSepDegree F E`: the (finite) separable degree $[E:F]_s$ of an extension `E / F`
   of fields, defined to be the number of `F`-algebra homomorphisms from `E` to the algebraic
   closure of `E`, as a natural number. It is zero if `Field.Emb F E` is not finite.
   Note that if `E / F` is not algebraic, then this definition makes no mathematical sense.
@@ -40,81 +40,80 @@ This file contains basics about the separable degree of a field extension.
   is in bijection with $\operatorname{Gal}(E/F)$, which is isomorphic to
   $\mathbb{Z}_p^\times$, which is uncountable, whereas $ [E:F] $ is countable.
 
-- `Polynomial.natSepDegree`: the separable degree of a polynomial is a natural number,
+* `Polynomial.natSepDegree`: the separable degree of a polynomial is a natural number,
   defined to be the number of distinct roots of it over its splitting field.
 
 ## Main results
 
-- `Field.embEquivOfEquiv`, `Field.finSepDegree_eq_of_equiv`:
+* `Field.embEquivOfEquiv`, `Field.finSepDegree_eq_of_equiv`:
   a random bijection between `Field.Emb F E` and `Field.Emb F K` when `E` and `K` are isomorphic
   as `F`-algebras. In particular, they have the same cardinality (so their
   `Field.finSepDegree` are equal).
 
-- `Field.embEquivOfAdjoinSplits`,
+* `Field.embEquivOfAdjoinSplits`,
   `Field.finSepDegree_eq_of_adjoin_splits`: a random bijection between `Field.Emb F E` and
   `E →ₐ[F] K` if `E = F(S)` such that every element `s` of `S` is integral (= algebraic) over `F`
   and whose minimal polynomial splits in `K`. In particular, they have the same cardinality.
 
-- `Field.embEquivOfIsAlgClosed`,
+* `Field.embEquivOfIsAlgClosed`,
   `Field.finSepDegree_eq_of_isAlgClosed`: a random bijection between `Field.Emb F E` and
   `E →ₐ[F] K` when `E / F` is algebraic and `K / F` is algebraically closed.
   In particular, they have the same cardinality.
 
-- `Field.embProdEmbOfIsAlgebraic`, `Field.finSepDegree_mul_finSepDegree_of_isAlgebraic`:
+* `Field.embProdEmbOfIsAlgebraic`, `Field.finSepDegree_mul_finSepDegree_of_isAlgebraic`:
   if `K / E / F` is a field extension tower, such that `K / E` is algebraic,
   then there is a non-canonical bijection `Field.Emb F E × Field.Emb E K ≃ Field.Emb F K`.
   In particular, the separable degrees satisfy the tower law: $[E:F]_s [K:E]_s = [K:F]_s$
   (see also `Module.finrank_mul_finrank`).
 
-- `Field.infinite_emb_of_transcendental`: `Field.Emb` is infinite for transcendental extensions.
+* `Field.infinite_emb_of_transcendental`: `Field.Emb` is infinite for transcendental extensions.
 
-- `Polynomial.natSepDegree_le_natDegree`: the separable degree of a polynomial is smaller than
+* `Polynomial.natSepDegree_le_natDegree`: the separable degree of a polynomial is smaller than
   its degree.
 
-- `Polynomial.natSepDegree_eq_natDegree_iff`: the separable degree of a non-zero polynomial is
+* `Polynomial.natSepDegree_eq_natDegree_iff`: the separable degree of a non-zero polynomial is
   equal to its degree if and only if it is separable.
 
-- `Polynomial.natSepDegree_eq_of_splits`: if a polynomial splits over `E`, then its separable degree
+* `Polynomial.natSepDegree_eq_of_splits`: if a polynomial splits over `E`, then its separable degree
   is equal to the number of distinct roots of it over `E`.
 
-- `Polynomial.natSepDegree_eq_of_isAlgClosed`: the separable degree of a polynomial is equal to
+* `Polynomial.natSepDegree_eq_of_isAlgClosed`: the separable degree of a polynomial is equal to
   the number of distinct roots of it over any algebraically closed field.
 
-- `Polynomial.natSepDegree_expand`: if a field `F` is of exponential characteristic
+* `Polynomial.natSepDegree_expand`: if a field `F` is of exponential characteristic
   `q`, then `Polynomial.expand F (q ^ n) f` and `f` have the same separable degree.
 
-- `Polynomial.HasSeparableContraction.natSepDegree_eq`: if a polynomial has separable
+* `Polynomial.HasSeparableContraction.natSepDegree_eq`: if a polynomial has separable
   contraction, then its separable degree is equal to its separable contraction degree.
 
-- `Irreducible.natSepDegree_dvd_natDegree`: the separable degree of an irreducible
+* `Irreducible.natSepDegree_dvd_natDegree`: the separable degree of an irreducible
   polynomial divides its degree.
 
-- `IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree`: the separable degree of
+* `IntermediateField.finSepDegree_adjoin_simple_eq_natSepDegree`: the separable degree of
   `F⟮α⟯ / F` is equal to the separable degree of the minimal polynomial of `α` over `F`.
 
-- `IntermediateField.finSepDegree_adjoin_simple_eq_finrank_iff`: if `α` is algebraic over `F`, then
+* `IntermediateField.finSepDegree_adjoin_simple_eq_finrank_iff`: if `α` is algebraic over `F`, then
   the separable degree of `F⟮α⟯ / F` is equal to the degree of `F⟮α⟯ / F` if and only if `α` is a
   separable element.
 
-- `Field.finSepDegree_dvd_finrank`: the separable degree of any field extension `E / F` divides
+* `Field.finSepDegree_dvd_finrank`: the separable degree of any field extension `E / F` divides
   the degree of `E / F`.
 
-- `Field.finSepDegree_le_finrank`: the separable degree of a finite extension `E / F` is smaller
+* `Field.finSepDegree_le_finrank`: the separable degree of a finite extension `E / F` is smaller
   than the degree of `E / F`.
 
-- `Field.finSepDegree_eq_finrank_iff`: if `E / F` is a finite extension, then its separable degree
+* `Field.finSepDegree_eq_finrank_iff`: if `E / F` is a finite extension, then its separable degree
   is equal to its degree if and only if it is a separable extension.
 
-- `IntermediateField.isSeparable_adjoin_simple_iff_isSeparable`: `F⟮x⟯ / F` is a separable extension
+* `IntermediateField.isSeparable_adjoin_simple_iff_isSeparable`: `F⟮x⟯ / F` is a separable extension
   if and only if `x` is a separable element.
 
-- `Algebra.IsSeparable.trans`: if `E / F` and `K / E` are both separable, then `K / F` is also
+* `Algebra.IsSeparable.trans`: if `E / F` and `K / E` are both separable, then `K / F` is also
   separable.
 
 ## Tags
 
 separable degree, degree, polynomial
-
 -/
 
 @[expose] public section
@@ -271,7 +270,8 @@ instance infinite_emb_of_transcendental [H : Algebra.Transcendental F E] : Infin
           fun i : ι ↦ (Polynomial.transcendental_X F).pow n.succ_pos
   refine Infinite.of_injective f fun m n h ↦ ?_
   replace h : (MvPolynomial.X i) ^ (m + 1) = (MvPolynomial.X i) ^ (n + 1) := hi1 <| by
-    simpa [f, -map_pow] using congr($h (algebraMap _ K (MvPolynomial.X (R := F) i)))
+    simpa [f, MvPolynomial.comp_aeval, -map_pow] using
+      congr($h (algebraMap _ K (MvPolynomial.X (R := F) i)))
   simpa using congr(MvPolynomial.totalDegree $h)
 
 /-- If the field extension `E / F` is transcendental, then `Field.finSepDegree F E = 0`, which
@@ -334,7 +334,7 @@ theorem natSepDegree_one : (1 : F[X]).natSepDegree = 0 := by
 
 /-- A non-constant polynomial has non-zero separable degree. -/
 theorem natSepDegree_ne_zero (h : f.natDegree ≠ 0) : f.natSepDegree ≠ 0 := by
-  rw [natSepDegree, ne_eq, Finset.card_eq_zero, ← ne_eq, ← Finset.nonempty_iff_ne_empty]
+  rw [natSepDegree, Finset.card_ne_zero]
   use rootOfSplits (SplittingField.splits f) (degree_ne_of_natDegree_ne (by rwa [natDegree_map]))
   classical
   rw [Multiset.mem_toFinset, mem_aroots]
@@ -396,10 +396,13 @@ theorem natSepDegree_C_mul {x : F} (hx : x ≠ 0) :
   simp only [natSepDegree_eq_of_isAlgClosed (AlgebraicClosure F), aroots_C_mul _ hx]
 
 @[simp]
-theorem natSepDegree_smul_nonzero {x : F} (hx : x ≠ 0) :
+theorem natSepDegree_smul_of_ne_zero {x : F} (hx : x ≠ 0) :
     (x • f).natSepDegree = f.natSepDegree := by
   classical
-  simp only [natSepDegree_eq_of_isAlgClosed (AlgebraicClosure F), aroots_smul_nonzero _ hx]
+  simp only [natSepDegree_eq_of_isAlgClosed (AlgebraicClosure F), aroots_smul_of_ne_zero _ hx]
+
+@[deprecated (since := "2026-10-13")]
+alias natSepDegree_smul_nonzero := natSepDegree_smul_of_ne_zero
 
 @[simp]
 theorem natSepDegree_pow {n : ℕ} : (f ^ n).natSepDegree = if n = 0 then 0 else f.natSepDegree := by
@@ -599,7 +602,7 @@ theorem eq_X_pow_char_pow_sub_C_pow_of_natSepDegree_eq_one (q : ℕ) [ExpChar F 
     Nat.pos_of_ne_zero <| (natSepDegree_ne_zero_iff _).2 hI.natDegree_pos.ne'
   obtain ⟨n, y, H, hp⟩ := hM.eq_X_pow_char_pow_sub_C_of_natSepDegree_eq_one_of_irreducible q hI hD
   have hF := finiteMultiplicity_of_degree_pos_of_monic (degree_pos_of_irreducible hI) hM hm.ne_zero
-  have hne := (multiplicity_pos_of_dvd hf).ne'
+  have hne := (multiplicity_pos_of_dvd hf hF).ne'
   refine ⟨_, n, y, hne, H, ?_⟩
   obtain ⟨c, hf, H⟩ := hF.exists_eq_pow_mul_and_not_dvd
   rw [hf, natSepDegree_mul_of_isCoprime _ c <| IsCoprime.pow_left <|
@@ -670,7 +673,7 @@ theorem natSepDegree_eq_one_iff_eq_X_sub_C_pow : (minpoly F x).natSepDegree = 1 
   have := expChar_of_injective_ringHom (C_injective (R := E)) q
   refine ⟨fun h ↦ ?_, fun ⟨n, h⟩ ↦ (natSepDegree_eq_one_iff_pow_mem q).2 ?_⟩
   · obtain ⟨n, y, h⟩ := (natSepDegree_eq_one_iff_eq_X_pow_sub_C q).1 h
-    have hx := congr_arg (Polynomial.aeval x) h.symm
+    have hx := congr(Polynomial.aeval x $h.symm)
     rw [minpoly.aeval, map_sub, map_pow, aeval_X, aeval_C, sub_eq_zero, eq_comm] at hx
     use n
     rw [h, Polynomial.map_sub, Polynomial.map_pow, map_X, map_C, hx, map_pow,
@@ -728,13 +731,14 @@ namespace Field
 /-- The separable degree of any field extension `E / F` divides the degree of `E / F`. -/
 theorem finSepDegree_dvd_finrank : finSepDegree F E ∣ finrank F E := by
   by_cases hfd : FiniteDimensional F E
-  · rw [← finSepDegree_top F, ← finrank_top F E]
-    refine induction_on_adjoin (fun K : IntermediateField F E ↦ finSepDegree F K ∣ finrank F K)
-      (by simp_rw [finSepDegree_bot, IntermediateField.finrank_bot, one_dvd]) (fun L x h ↦ ?_) ⊤
-    have hdvd := mul_dvd_mul h <| finSepDegree_adjoin_simple_dvd_finrank L E x
-    set M := L⟮x⟯
-    rwa [finSepDegree_mul_finSepDegree_of_isAlgebraic F L M,
-      Module.finrank_mul_finrank F L M] at hdvd
+  · rw [← finSepDegree_top F, ← finrank_top']
+    induction (⊤ : IntermediateField F E) using induction_on_adjoin with
+    | bot => simp_rw [finSepDegree_bot, IntermediateField.finrank_bot, one_dvd]
+    | adjoin_simple L x h =>
+      have hdvd := mul_dvd_mul h <| finSepDegree_adjoin_simple_dvd_finrank L E x
+      set M := L⟮x⟯
+      rwa [finSepDegree_mul_finSepDegree_of_isAlgebraic F L M,
+        Module.finrank_mul_finrank F L M] at hdvd
   rw [finrank_of_infinite_dimensional hfd]
   exact dvd_zero _
 
@@ -756,15 +760,16 @@ theorem finSepDegree_eq_finrank_of_isSeparable [Algebra.IsSeparable F E] :
     by_cases hd' : finSepDegree L E = 0
     · rw [← hd, hd', mul_zero]
     linarith only [h', hd, Nat.le_mul_of_pos_right (finrank F L) (Nat.pos_of_ne_zero hd')]
-  rw [← finSepDegree_top F, ← finrank_top F E]
-  refine induction_on_adjoin (fun K : IntermediateField F E ↦ finSepDegree F K = finrank F K)
-    (by simp_rw [finSepDegree_bot, IntermediateField.finrank_bot]) (fun L x h ↦ ?_) ⊤
-  have heq : _ * _ = _ * _ := congr_arg₂ (· * ·) h <|
-    (finSepDegree_adjoin_simple_eq_finrank_iff L E x (IsAlgebraic.of_finite L x)).2 <|
-      IsSeparable.tower_top L (Algebra.IsSeparable.isSeparable F x)
-  set M := L⟮x⟯
-  rwa [finSepDegree_mul_finSepDegree_of_isAlgebraic F L M,
-    Module.finrank_mul_finrank F L M] at heq
+  rw [← finSepDegree_top F, ← finrank_top']
+  induction (⊤ : IntermediateField F E) using induction_on_adjoin with
+  | bot => simp_rw [finSepDegree_bot, IntermediateField.finrank_bot]
+  | adjoin_simple L x h =>
+    have heq : _ * _ = _ * _ := congr_arg₂ (· * ·) h <|
+      (finSepDegree_adjoin_simple_eq_finrank_iff L E x (IsAlgebraic.of_finite L x)).2 <|
+        IsSeparable.tower_top L (Algebra.IsSeparable.isSeparable F x)
+    set M := L⟮x⟯
+    rwa [finSepDegree_mul_finSepDegree_of_isAlgebraic F L M,
+      Module.finrank_mul_finrank F L M] at heq
 
 alias Algebra.IsSeparable.finSepDegree_eq := finSepDegree_eq_finrank_of_isSeparable
 

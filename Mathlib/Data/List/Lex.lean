@@ -9,10 +9,14 @@ public import Mathlib.Data.List.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Order.RelClasses
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic ordering of lists.
 
 The lexicographic order on `List α` is defined by `L < M` iff
+
 * `[] < (a :: L)` for any `a` and `L`,
 * `(a :: L) < (b :: M)` where `a < b`, or
 * `(a :: L) < (a :: M)` where `L < M`.
@@ -20,15 +24,15 @@ The lexicographic order on `List α` is defined by `L < M` iff
 ## See also
 
 Related files are:
+
 * `Mathlib/Combinatorics/Colex.lean`: Colexicographic order on finite sets.
-* `Mathlib/Data/PSigma/Order.lean`: Lexicographic order on `Σ' i, α i`.
+* `Mathlib/Order/PSigma.lean`: Lexicographic order on `Σ' i, α i`.
 * `Mathlib/Order/PiLex.lean`: Lexicographic order on `Πₗ i, α i`.
-* `Mathlib/Data/Sigma/Order.lean`: Lexicographic order on `Σ i, α i`.
-* `Mathlib/Data/Prod/Lex.lean`: Lexicographic order on `α × β`.
+* `Mathlib/Order/Sigma.lean`: Lexicographic order on `Σ i, α i`.
+* `Mathlib/Order/Prod/Lex/Basic.lean`: Lexicographic order on `α × β`.
 -/
 
 public section
-
 
 namespace List
 

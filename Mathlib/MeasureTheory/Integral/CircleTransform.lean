@@ -16,11 +16,9 @@ facts about these functions.
 
 These results are useful for proving that the uniform limit of a sequence of holomorphic functions
 is holomorphic.
-
 -/
 
 @[expose] public section
-
 
 open Set MeasureTheory Metric Function
 
@@ -32,11 +30,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (R : ℝ) (z w :
 
 namespace Complex
 
-/-- Given a function `f : ℂ → E`, `circleTransform R z w f` is the function mapping `θ` to
+/--
+Given a function `f : ℂ → E`, `circleTransform R z w f` is the function mapping `θ` to
 `(2 * ↑π * I)⁻¹ • deriv (circleMap z R) θ • ((circleMap z R θ) - w)⁻¹ • f (circleMap z R θ)`.
 
 If `f` is differentiable and `w` is in the interior of the ball, then the integral from `0` to
-`2 * π` of this gives the value `f(w)`. -/
+`2 * π` of this gives the value `f(w)`.
+-/
 def circleTransform (f : ℂ → E) (θ : ℝ) : E :=
   (2 * ↑π * I)⁻¹ • deriv (circleMap z R) θ • (circleMap z R θ - w)⁻¹ • f (circleMap z R θ)
 

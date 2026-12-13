@@ -5,11 +5,15 @@ Authors: Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne, Benjamin
 -/
 module
 
-public import Mathlib.Order.Monotone.Odd
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+import Mathlib.Order.Monotone.Odd
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Differentiability of hyperbolic trigonometric functions
@@ -69,6 +73,7 @@ lemma analyticWithinAt_sinh {x : ℂ} {s : Set ℂ} : AnalyticWithinAt ℂ sinh 
   contDiff_sinh.contDiffWithinAt.analyticWithinAt
 
 /-- The function `Complex.sinh` is complex analytic. -/
+@[fun_prop]
 theorem analyticOnNhd_sinh {s : Set ℂ} : AnalyticOnNhd ℂ sinh s :=
   fun _ _ ↦ analyticAt_sinh
 
@@ -76,7 +81,7 @@ theorem analyticOnNhd_sinh {s : Set ℂ} : AnalyticOnNhd ℂ sinh s :=
 lemma analyticOn_sinh {s : Set ℂ} : AnalyticOn ℂ sinh s :=
   contDiff_sinh.contDiffOn.analyticOn
 
-@[simp]
+@[simp, dlmf 4.34.E1]
 theorem deriv_sinh : deriv sinh = cosh :=
   funext fun x => (hasDerivAt_sinh x).deriv
 
@@ -114,6 +119,7 @@ lemma analyticWithinAt_cosh {x : ℂ} {s : Set ℂ} : AnalyticWithinAt ℂ cosh 
   contDiff_cosh.contDiffWithinAt.analyticWithinAt
 
 /-- The function `Complex.cosh` is complex analytic. -/
+@[fun_prop]
 theorem analyticOnNhd_cosh {s : Set ℂ} : AnalyticOnNhd ℂ cosh s :=
   fun _ _ ↦ analyticAt_cosh
 
@@ -121,7 +127,7 @@ theorem analyticOnNhd_cosh {s : Set ℂ} : AnalyticOnNhd ℂ cosh s :=
 lemma analyticOn_cosh {s : Set ℂ} : AnalyticOn ℂ cosh s :=
   contDiff_cosh.contDiffOn.analyticOn
 
-@[simp]
+@[simp, dlmf 4.34.E2]
 theorem deriv_cosh : deriv cosh = sinh :=
   funext fun x => (hasDerivAt_cosh x).deriv
 
@@ -300,7 +306,7 @@ end
 
 namespace Real
 
-variable {x y z : ℝ}
+variable {x y : ℝ}
 
 theorem hasStrictDerivAt_sinh (x : ℝ) : HasStrictDerivAt sinh (cosh x) x :=
   (Complex.hasStrictDerivAt_sinh x).real_of_complex
@@ -331,6 +337,7 @@ lemma analyticWithinAt_sinh {s : Set ℝ} : AnalyticWithinAt ℝ sinh s x :=
   contDiff_sinh.contDiffWithinAt.analyticWithinAt
 
 /-- The function `Real.sinh` is real analytic. -/
+@[fun_prop]
 theorem analyticOnNhd_sinh {s : Set ℝ} : AnalyticOnNhd ℝ sinh s :=
   fun _ _ ↦ analyticAt_sinh
 
@@ -369,6 +376,7 @@ lemma analyticWithinAt_cosh {s : Set ℝ} : AnalyticWithinAt ℝ cosh s x :=
   contDiff_cosh.contDiffWithinAt.analyticWithinAt
 
 /-- The function `Real.cosh` is real analytic. -/
+@[fun_prop]
 theorem analyticOnNhd_cosh {s : Set ℝ} : AnalyticOnNhd ℝ cosh s :=
   fun _ _ ↦ analyticAt_cosh
 
@@ -466,6 +474,19 @@ theorem self_lt_sinh_iff : x < sinh x ↔ 0 < x :=
 @[simp]
 theorem sinh_lt_self_iff : sinh x < x ↔ x < 0 :=
   lt_iff_lt_of_le_iff_le self_le_sinh_iff
+
+theorem coth_gt_one {x : ℝ} (hx : 0 < x) : 1 < coth x := by
+  rw [coth_eq_cosh_div_sinh]
+  exact (one_lt_div (sinh_pos_iff.2 hx)).2 (sinh_lt_cosh x)
+
+theorem coth_pos_of_pos {x : ℝ} (hx : 0 < x) : 0 < coth x :=
+  one_pos.trans (coth_gt_one hx)
+
+theorem coth_lt_neg_one {x : ℝ} (hx : x < 0) : coth x < -1 := by
+  simpa using neg_lt_neg (coth_gt_one (neg_pos.2 hx))
+
+theorem coth_neg_of_neg {x : ℝ} (hx : x < 0) : coth x < 0 :=
+  (coth_lt_neg_one hx).trans neg_one_lt_zero
 
 end Real
 

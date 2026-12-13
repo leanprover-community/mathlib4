@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.NeZero
-public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Fin.Rev
+public import Mathlib.Data.Nat.Cast.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Fin is a group
 
 This file contains the additive and multiplicative monoid instances on `Fin n`.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 @[expose] public section
@@ -27,7 +30,7 @@ open Nat
 namespace Fin
 variable {n : ℕ}
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance addCommSemigroup (n : ℕ) : AddCommSemigroup (Fin n) where
   add_assoc := by simp [add_def, Nat.add_assoc]
@@ -70,7 +73,7 @@ instance addCommGroup (n : ℕ) [NeZero n] : AddCommGroup (Fin n) where
   neg_add_cancel := fun ⟨a, ha⟩ ↦
     Fin.ext <| (Nat.mod_add_mod _ _ _).trans <| by
       rw [Fin.val_zero, Nat.sub_add_cancel, Nat.mod_self]
-      exact le_of_lt ha
+      exact Nat.le_of_lt ha
   sub := Fin.sub
   sub_eq_add_neg := fun ⟨a, ha⟩ ⟨b, hb⟩ ↦
     Fin.ext <| by simp [Fin.sub_def, Fin.neg_def, Fin.add_def, Nat.add_comm]
@@ -93,7 +96,7 @@ instance instAddLeftCancelSemigroup (n : ℕ) : AddLeftCancelSemigroup (Fin n) :
 instance instAddRightCancelSemigroup (n : ℕ) : AddRightCancelSemigroup (Fin n) :=
   { Fin.addCommSemigroup n, Fin.instIsCancelAdd n with }
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 open scoped Fin.NatCast Fin.IntCast in
 /-- Variant of `Fin.intCast_def` with `Nat.cast` on the RHS. -/
@@ -126,13 +129,11 @@ lemma lt_sub_one_iff {k : Fin (n + 2)} : k < k - 1 ↔ k = 0 := by
 @[simp] lemma le_sub_one_iff {k : Fin (n + 1)} : k ≤ k - 1 ↔ k = 0 := by
   cases n
   · simp [fin_one_eq_zero k]
-  simp only [le_def]
-  rw [← lt_sub_one_iff, le_iff_lt_or_eq, val_fin_lt, val_inj, lt_sub_one_iff, or_iff_left_iff_imp,
-    eq_comm, sub_eq_iff_eq_add]
+  rw [le_def, Nat.le_iff_lt_or_eq, val_fin_lt, lt_sub_iff, val_inj, eq_comm, sub_eq_self]
   simp
 
 lemma sub_one_lt_iff {k : Fin (n + 1)} : k - 1 < k ↔ 0 < k :=
-  not_iff_not.1 <| by simp only [lt_def, not_lt, val_fin_le, le_sub_one_iff, le_zero_iff]
+  not_iff_not.1 <| by simp only [lt_def, Nat.not_lt, val_fin_le, le_sub_one_iff, le_zero_iff]
 
 @[simp] lemma neg_last (n : ℕ) : -Fin.last n = 1 := by simp [neg_eq_iff_add_eq_zero]
 

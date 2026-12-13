@@ -5,7 +5,10 @@ Authors: Pierre-Alexandre Bazin
 -/
 module
 
-public import Mathlib.Analysis.Seminorm
+public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The lattice of seminorms is not distributive
@@ -17,7 +20,7 @@ This proves the lattice `Seminorm ℝ (ℝ × ℝ)` is not distributive.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Seminorm#Examples
+* {url}`https://en.wikipedia.org/wiki/Seminorm#Examples`
 -/
 
 @[expose] public section

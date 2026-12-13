@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Free
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free algebras
 
@@ -24,7 +27,7 @@ Note that elsewhere we have a construction of the free unital, associative algeb
   * `FreeNonUnitalNonAssocAlgebra.lift`
   * `FreeNonUnitalNonAssocAlgebra.of`
 
-## Implementation details
+## Implementation notes
 
 We construct the free algebra as the magma algebra, with coefficients in `R`, of the free magma on
 `X`. However we regard this as an implementation detail and thus deliberately omit the lemmas
@@ -92,7 +95,7 @@ theorem lift_unique (f : X → A) (F : FreeNonUnitalNonAssocAlgebra R X →ₙ�
 
 @[simp]
 theorem lift_of_apply (f : X → A) (x) : lift R f (of R x) = f x :=
-  congr_fun (of_comp_lift _ f) x
+  congr($(of_comp_lift _ f) x)
 
 @[simp]
 theorem lift_comp_of (F : FreeNonUnitalNonAssocAlgebra R X →ₙₐ[R] A) : lift R (F ∘ of R) = F :=
