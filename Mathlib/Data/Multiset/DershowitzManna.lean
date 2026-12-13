@@ -266,7 +266,7 @@ lemma isDershowitzMannaLT_irrefl (M : Multiset α) : ¬ IsDershowitzMannaLT M M 
   obtain ⟨z, hz, hmz⟩ := hYZ m hm
   exact hmax z hz hmz
 
-instance : IsTrans (Multiset α) IsDershowitzMannaLT := ⟨fun _ _ _ => IsDershowitzMannaLT.trans⟩
+instance : IsTrans (Multiset α) IsDershowitzMannaLT := ⟨fun _ _ _ ↦ IsDershowitzMannaLT.trans⟩
 
 instance : Std.Irrefl (α := Multiset α) IsDershowitzMannaLT := ⟨isDershowitzMannaLT_irrefl⟩
 
