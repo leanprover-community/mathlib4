@@ -379,8 +379,7 @@ theorem listTransvecCol_mul_last_row_drop (i : Fin r ⊕ Unit) {k : ℕ} (hk : k
     (((listTransvecCol M).drop k).prod * M) (inr unit) i = M (inr unit) i := by
   induction hk using Nat.decreasingInduction with
   | of_succ n hn IH =>
-    have hn' : n < (listTransvecCol M).length := by simpa using hn
-    rw [List.drop_eq_getElem_cons hn']
+    rw [List.drop_eq_getElem_cons (by simpa)]
     simpa [listTransvecCol_getElem, Matrix.mul_assoc]
   | self =>
     simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
@@ -403,8 +402,8 @@ theorem listTransvecCol_mul_last_col (hM : IsUnit (M (inr unit) (inr unit))) (i 
   intro k hk
   induction hk using Nat.decreasingInduction with
   | of_succ n hn IH =>
-    have hn' : n < (listTransvecCol M).length := by simpa using hn
-    rw [List.drop_eq_getElem_cons hn', List.prod_cons, Matrix.mul_assoc, listTransvecCol_getElem]
+    rw [List.drop_eq_getElem_cons (by simpa), List.prod_cons, Matrix.mul_assoc,
+      listTransvecCol_getElem]
     by_cases h : n = i
     · subst h
       simp [IH, listTransvecCol_mul_last_row_drop _ _ hn, mul_assoc, Ring.inverse_mul_cancel _ hM]
@@ -448,7 +447,7 @@ theorem mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit))) (i 
   | zero => simp
   | succ n IH =>
     have hnr : n < r := hk
-    rw [List.take_add_one, List.getElem?_eq_getElem (by simpa using hnr), listTransvecRow_getElem]
+    rw [List.take_add_one, List.getElem?_eq_getElem (by simpa), listTransvecRow_getElem]
     simp only [Option.toList_some, List.prod_append, List.prod_cons, List.prod_nil, mul_one,
       ← Matrix.mul_assoc]
     by_cases h : n = i
@@ -560,10 +559,8 @@ theorem exists_isTwoBlockDiagonal_list_transvec_mul_mul_list_transvec
     have hM' : M' (inr unit) (inr unit) ≠ 0 := by simpa [M', hM]
     rcases exists_isTwoBlockDiagonal_of_ne_zero M' hM' with ⟨L, L', hLL'⟩
     rw [Matrix.mul_assoc] at hLL'
-    refine ⟨L ++ [⟨inr unit, inl i, by simp, 1⟩], L', ?_⟩
-    simp only [List.map_append, List.prod_append, Matrix.mul_one, toMatrix_mk, List.prod_cons,
-      List.prod_nil, List.map, Matrix.mul_assoc (L.map toMatrix).prod]
-    exact hLL'
+    exact ⟨L ++ [⟨inr unit, inl i, by simp, 1⟩], L',
+      by simpa [Matrix.mul_assoc (L.map toMatrix).prod]⟩
   · let M' := M * transvection (inl i) (inr unit) 1
     have hM' : M' (inr unit) (inr unit) ≠ 0 := by simpa [M', hM]
     rcases exists_isTwoBlockDiagonal_of_ne_zero M' hM' with ⟨L, L', hLL'⟩
