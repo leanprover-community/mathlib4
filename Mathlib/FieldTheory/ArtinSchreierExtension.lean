@@ -73,7 +73,6 @@ section CharP
 
 variable (p : ℕ) [CharP F p]
 
-@[simp]
 lemma isMonicOfDegree_artinSchreier [hp : Fact p.Prime] (a : F) :
     (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
