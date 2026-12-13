@@ -45,14 +45,26 @@ macro:max atomic("|" noWs) a:term noWs "|ₘ" : term => `(mabs $a)
 @[inherit_doc abs]
 macro:max atomic("|" noWs) a:term noWs "|" : term => `(abs $a)
 
+/-- The tokens of a piece of syntax, from left to right. -/
+private meta partial def syntaxTokens : Lean.Syntax → Array Lean.Syntax
+  | .node _ _ args => args.flatMap syntaxTokens
+  | .missing => #[]
+  | stx => #[stx]
+
+/-- Whether `a` starts or ends with the token `|`. If so, `a` needs parentheses in the notations
+`|a|` and `|a|ₘ`, because two adjacent bars would be read as the single token `||`. -/
+private meta def startsOrEndsWithBar (a : Lean.Term) : Bool :=
+  let tokens := syntaxTokens a
+  tokens[0]?.any (·.isToken "|") || tokens.back?.any (·.isToken "|")
+
 /-- Unexpander for the notation `|a|ₘ` for `mabs a`.
 Tries to add discretionary parentheses in unparsable cases. -/
 @[app_unexpander mabs]
 meta def mabs.unexpander : Lean.PrettyPrinter.Unexpander
   | `($_ $a) =>
     match a with
-    | `(|$_|) | `(|$_|ₘ) | `(-$_) => `(|($a)|ₘ)
-    | _ => `(|$a|ₘ)
+    | `(-$_) => `(|($a)|ₘ)
+    | _ => if startsOrEndsWithBar a then `(|($a)|ₘ) else `(|$a|ₘ)
   | _ => throw ()
 
 /-- Unexpander for the notation `|a|` for `abs a`.
@@ -61,8 +73,8 @@ Tries to add discretionary parentheses in unparsable cases. -/
 meta def abs.unexpander : Lean.PrettyPrinter.Unexpander
   | `($_ $a) =>
     match a with
-    | `(|$_|) | `(|$_|ₘ) | `(-$_) => `(|($a)|)
-    | _ => `(|$a|)
+    | `(-$_) => `(|($a)|)
+    | _ => if startsOrEndsWithBar a then `(|($a)|) else `(|$a|)
   | _ => throw ()
 
 @[to_additive] lemma mabs_le' : |a|ₘ ≤ b ↔ a ≤ b ∧ a⁻¹ ≤ b := sup_le_iff
