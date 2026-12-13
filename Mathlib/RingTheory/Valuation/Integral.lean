@@ -82,7 +82,7 @@ theorem isIntegrallyClosed : IsIntegrallyClosed O := by
 
 instance isIntegrallyClosed_integers (v : Valuation K Γ₀) :
     IsIntegrallyClosed v.integer :=
-  (Valuation.integer.integers v).isIntegrallyClosed
+  (Valuation.integer.isIntegers v).isIntegrallyClosed
 
 end FractionField
 
@@ -101,8 +101,5 @@ alias Integers.integralClosure := IsIntegers.integralClosure
 
 @[deprecated (since := "2026-11-18")]
 alias Integers.isIntegrallyClosed := IsIntegers.isIntegrallyClosed
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isIntegrallyClosed_integers := IsIntegers.isIntegrallyClosed_integers
 
 end Valuation

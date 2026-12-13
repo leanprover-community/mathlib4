@@ -12,7 +12,8 @@ public import Mathlib.RingTheory.Valuation.Basic
 
 The elements with valuation less than or equal to 1.
 
-`Valuation.IsIntegers` is the characteristic predicate of `Valuation.integer`.
+`Valuation.IsIntegers v O` is the characteristic predicate of `v.integer`: it says that
+`algebraMap O R` is injective with range `v.integer`.
 
 -/
 
@@ -62,7 +63,7 @@ alias Integers := IsIntegers
 instance : Algebra v.integer R :=
   inferInstance
 
-theorem integer.integers : v.IsIntegers v.integer :=
+theorem integer.isIntegers : v.IsIntegers v.integer :=
   { hom_inj := Subtype.coe_injective
     map_le_one := fun r => r.property
     exists_of_le_one := fun r hr => ⟨⟨r, hr⟩, rfl⟩ }
@@ -119,7 +120,7 @@ theorem IsTrivialOn.of_le_one {k : Type*} [Field k] [Algebra k R] (v : Valuation
 
 lemma integers_nontrivial (v : Valuation R Γ₀) :
     Nontrivial v.integer ↔ Nontrivial R :=
-  (Valuation.integer.integers v).nontrivial_iff
+  (Valuation.integer.isIntegers v).nontrivial_iff
 
 end CommRing
 
@@ -294,20 +295,20 @@ open IsIntegers in
 theorem Integer.not_isUnit_iff_valuation_lt_one {x : v.integer} : ¬IsUnit x ↔ v x < 1 := by
   rw [← not_le, not_iff_not, isUnit_iff_valuation_eq_one (F := F) (Γ₀ := Γ₀),
     le_antisymm_iff]
-  exacts [and_iff_right x.property, integer.integers v]
+  exacts [and_iff_right x.property, integer.isIntegers v]
 
 namespace integer
 
 lemma v_irreducible_lt_one {ϖ : v.integer} (h : Irreducible ϖ) :
     v ϖ < 1 :=
-  (Valuation.integer.integers v).valuation_irreducible_lt_one h
+  (Valuation.integer.isIntegers v).valuation_irreducible_lt_one h
 
 lemma v_irreducible_pos {ϖ : v.integer} (h : Irreducible ϖ) : 0 < v ϖ :=
-  (Valuation.integer.integers v).valuation_irreducible_pos h
+  (Valuation.integer.isIntegers v).valuation_irreducible_pos h
 
 lemma coe_span_singleton_eq_setOfPred_le_v_coe (x : v.integer) :
     (Ideal.span {x} : Set v.integer) = {y : v.integer | v y ≤ v x} :=
-  (Valuation.integer.integers v).coe_span_singleton_eq_setOfPred_le_v_algebraMap x
+  (Valuation.integer.isIntegers v).coe_span_singleton_eq_setOfPred_le_v_algebraMap x
 
 @[deprecated (since := "2026-07-09")]
 alias coe_span_singleton_eq_setOf_le_v_coe := coe_span_singleton_eq_setOfPred_le_v_coe
@@ -463,6 +464,9 @@ lemma ltIdeal_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
 end Ideal
 
 /-! ### Deprecated aliases -/
+
+@[deprecated (since := "2026-12-13")]
+alias integer.integers := integer.isIntegers
 
 @[deprecated (since := "2026-11-18")]
 alias Integers.hom_inj := IsIntegers.hom_inj

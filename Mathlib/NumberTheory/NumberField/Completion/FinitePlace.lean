@@ -61,7 +61,7 @@ variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
-  rw [(Valuation.integer.integers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using (v.valuation K).toMonoidWithZeroHom.range_nontrivial
 
@@ -70,7 +70,7 @@ instance : IsDiscreteValuationRing (v.valuation K).integer :=
 
 instance : IsPrincipalIdealRing (v.adicCompletionIntegers K) := by
   unfold HeightOneSpectrum.adicCompletionIntegers
-  rw [(Valuation.valuationSubring.integers (Valued.v)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.valuationSubring.isIntegers Valued.v).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using Valued.v.range_nontrivial
 

@@ -486,17 +486,20 @@ lemma adicCompletion.mul_nonZeroDivisor_mem_adicCompletionIntegers (v : HeightOn
 instance : FaithfulSMul (v.adicCompletionIntegers K) (v.adicCompletion K) :=
   Subsemiring.faithfulSMul _
 
-theorem adicCompletionIntegers.integers :
+theorem adicCompletionIntegers.isIntegers :
     (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).IsIntegers ↥(adicCompletionIntegers K v) where
   hom_inj := FaithfulSMul.algebraMap_injective _ _
   map_le_one := by simp [mem_adicCompletionIntegers]
   exists_of_le_one := by simp [mem_adicCompletionIntegers]
 
+@[deprecated (since := "2026-12-13")]
+alias adicCompletionIntegers.integers := adicCompletionIntegers.isIntegers
+
 variable {K v}
 
 theorem adicCompletionIntegers.isUnit_iff_valued_eq_one {a : v.adicCompletionIntegers K} :
     IsUnit a ↔ Valued.v a.val = 1 := by
-  simp [Valuation.IsIntegers.isUnit_iff_valuation_eq_one (integers K v)]
+  simp [Valuation.IsIntegers.isUnit_iff_valuation_eq_one (isIntegers K v)]
 
 theorem adicCompletionIntegers.mem_units_iff_valued_eq_one {a : (v.adicCompletion K)ˣ} :
     a ∈ (v.adicCompletionIntegers K).units ↔ Valued.v a.val = 1 := by

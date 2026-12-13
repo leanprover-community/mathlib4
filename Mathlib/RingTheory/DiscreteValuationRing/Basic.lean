@@ -711,7 +711,7 @@ variable {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] (v :
 lemma _root_.Irreducible.maximalIdeal_eq_setOfPred_le_v_coe
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) :
     (IsLocalRing.maximalIdeal v.integer : Set v.integer) = {y : v.integer | v y ≤ v ϖ} :=
-  (Valuation.integer.integers v).maximalIdeal_eq_setOfPred_le_v_algebraMap h
+  (Valuation.integer.isIntegers v).maximalIdeal_eq_setOfPred_le_v_algebraMap h
 
 @[deprecated (since := "2026-07-09")]
 alias _root_.Irreducible.maximalIdeal_eq_setOf_le_v_coe :=
@@ -721,7 +721,7 @@ lemma _root_.Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
     [IsDiscreteValuationRing v.integer] {ϖ : v.integer} (h : Irreducible ϖ) (n : ℕ) :
     ((IsLocalRing.maximalIdeal v.integer ^ n : Ideal v.integer) : Set v.integer) =
       {y : v.integer | v y ≤ v (ϖ : K) ^ n} :=
-  (Valuation.integer.integers v).maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow h _
+  (Valuation.integer.isIntegers v).maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow h _
 
 @[deprecated (since := "2026-07-09")]
 alias _root_.Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow :=

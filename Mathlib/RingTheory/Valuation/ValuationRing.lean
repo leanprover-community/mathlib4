@@ -260,10 +260,13 @@ theorem coe_equivInteger_apply (a : A) : (equivInteger A K a : K) = algebraMap A
 theorem range_algebraMap_eq : (valuation A K).integer = (algebraMap A K).range := by
   ext; exact mem_integer_iff _ _ _
 
-theorem integers : (valuation A K).IsIntegers A where
+theorem isIntegers : (valuation A K).IsIntegers A where
   hom_inj := IsFractionRing.injective A K
   map_le_one a := (mem_integer_iff _ _ _).mpr ⟨a, rfl⟩
   exists_of_le_one _ h := (mem_integer_iff _ _ _).mp h
+
+@[deprecated (since := "2026-12-13")]
+alias integers := isIntegers
 
 end
 
@@ -470,7 +473,7 @@ lemma _root_.Valuation.IsIntegers.isFractionRing {v : Valuation K Γ} (hv : v.Is
 alias _root_.Valuation.Integers.isFractionRing := _root_.Valuation.IsIntegers.isFractionRing
 
 instance instIsFractionRingInteger (v : Valuation K Γ) : IsFractionRing v.integer K :=
-  (Valuation.integer.integers v).isFractionRing
+  (Valuation.integer.isIntegers v).isFractionRing
 
 /-- If `𝒪` satisfies `v.integers 𝒪` where `v` is a valuation on a field, then `𝒪`
 is a valuation ring. -/
@@ -488,7 +491,7 @@ theorem of_integers (v : Valuation K Γ) (hh : v.IsIntegers 𝒪) :
     use c; exact Or.inl hc.symm
 
 instance instValuationRingInteger (v : Valuation K Γ) : ValuationRing v.integer :=
-  of_integers (v := v) (Valuation.integer.integers v)
+  of_integers (v := v) (Valuation.integer.isIntegers v)
 
 theorem isFractionRing_iff [IsDomain 𝒪] [ValuationRing 𝒪] :
     IsFractionRing 𝒪 K ↔
