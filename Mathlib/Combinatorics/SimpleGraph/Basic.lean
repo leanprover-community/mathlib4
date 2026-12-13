@@ -961,14 +961,14 @@ theorem commonNeighbors_subset_neighborSet_right (v w : V) :
   Set.inter_subset_right
 
 variable {G} in
-theorem Adj.commonNeighbors_ssubset_neighborSet_left (h : G.Adj u v) :
+theorem commonNeighbors_ssubset_neighborSet_left (h : G.Adj u v) :
     G.commonNeighbors u v ⊂ G.neighborSet u :=
   ⟨Set.inter_subset_left, (G.notMem_commonNeighbors_right u v <| · h)⟩
 
 variable {G} in
-theorem Adj.commonNeighbors_ssubset_neighborSet_right (h : G.Adj u v) :
+theorem commonNeighbors_ssubset_neighborSet_right (h : G.Adj u v) :
     G.commonNeighbors u v ⊂ G.neighborSet v := by
-  grw [commonNeighbors_symm, h.symm.commonNeighbors_ssubset_neighborSet_left]
+  grw [commonNeighbors_symm, commonNeighbors_ssubset_neighborSet_left h.symm]
 
 instance decidableMemCommonNeighbors [DecidableRel G.Adj] (v w : V) :
     DecidablePred (· ∈ G.commonNeighbors v w) :=

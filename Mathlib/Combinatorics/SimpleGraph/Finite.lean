@@ -603,7 +603,7 @@ For non-adjacent vertices, the weak inequality in `card_commonNeighbors_le_degre
 the best we can do in general. -/
 theorem Adj.card_commonNeighbors_lt_degree {G : SimpleGraph V} [DecidableRel G.Adj] {v w : V}
     (h : G.Adj v w) : Fintype.card (G.commonNeighbors v w) < G.degree v := by
-  grw [Set.card_lt_card h.commonNeighbors_ssubset_neighborSet_left, card_neighborSet_eq_degree]
+  grw [Set.card_lt_card <| commonNeighbors_ssubset_neighborSet_left h, card_neighborSet_eq_degree]
 
 theorem card_commonNeighbors_top [DecidableEq V] {v w : V} (h : v ≠ w) :
     Fintype.card (commonNeighbors ⊤ v w) = Fintype.card V - 2 := by
