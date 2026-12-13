@@ -5,7 +5,7 @@ Authors: Leonardo de Moura, Jeremy Avigad, Floris van Doorn
 -/
 module
 
-public import Mathlib.Init
+import Mathlib.Init
 
 /-!
 # `ExistsUnique`
@@ -53,12 +53,12 @@ macro "∃!" xs:explicitBinders ", " b:term : term => do
 
 /--
 Pretty-printing for `ExistsUnique`, following the same pattern as pretty printing for `Exists`.
-However, it does *not* merge binders.
+However, it does _not_ merge binders.
 -/
 @[app_unexpander ExistsUnique] meta def unexpandExistsUnique : Lean.PrettyPrinter.Unexpander
   | `($(_) fun $x:ident ↦ $b)                      => `(∃! $x:ident, $b)
   | `($(_) fun ($x:ident : $t) ↦ $b)               => `(∃! $x:ident : $t, $b)
-  | _                                               => throw ()
+  | _                                              => throw ()
 
 /--
 `∃! x ∈ s, p x` means `∃! x, x ∈ s ∧ p x`, which is to say that there exists a unique `x ∈ s`
@@ -112,11 +112,11 @@ theorem existsUnique_const {b : Prop} (α : Sort*) [i : Nonempty α] [Subsinglet
     (∃! _ : α, b) ↔ b := by simp
 
 @[simp] theorem existsUnique_eq {a' : α} : ∃! a, a = a' := by
-  simp only [eq_comm, ExistsUnique, and_self, forall_eq', exists_eq']
+  simp [eq_comm, ExistsUnique]
 
 /-- The difference with `existsUnique_eq` is that the equality is reversed. -/
 @[simp] theorem existsUnique_eq' {a' : α} : ∃! a, a' = a := by
-  simp only [ExistsUnique, and_self, forall_eq', exists_eq']
+  simp [ExistsUnique]
 
 theorem existsUnique_prop {p q : Prop} : (∃! _ : p, q) ↔ p ∧ q := by simp
 

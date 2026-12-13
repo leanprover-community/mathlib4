@@ -5,8 +5,11 @@ Authors: Ruben Van de Velde, Stanislas Polu
 -/
 module
 
-public import Mathlib.Data.Real.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Basic.Real.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # IMO 1972 Q5

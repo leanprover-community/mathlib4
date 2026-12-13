@@ -5,11 +5,14 @@ Authors: Manuel Candales
 -/
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # IMO 2005 Q3
