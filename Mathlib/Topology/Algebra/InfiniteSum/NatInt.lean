@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Order.Filter.AtTopBot.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sums and products over `ℕ` and `ℤ`
 
@@ -359,7 +362,6 @@ lemma HasProd.of_nat_of_neg_add_one {f : ℤ → M}
       rintro (i | j) <;> simp
   exact (Nat.cast_injective.hasProd_range_iff.mpr hf₁).mul_isCompl
     this (hi₂.hasProd_range_iff.mpr hf₂)
-
 
 @[to_additive Summable.of_nat_of_neg_add_one]
 lemma Multipliable.of_nat_of_neg_add_one {f : ℤ → M}

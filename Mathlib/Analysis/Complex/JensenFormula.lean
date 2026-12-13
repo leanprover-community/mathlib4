@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.Harmonic.Poisson
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jensen's Formula of Complex Analysis
 
@@ -32,7 +35,6 @@ public section
 
 open Filter Function MeromorphicAt MeasureTheory MeromorphicOn Metric Real Set Topology
 open scoped ComplexConjugate
-
 
 /-!
 ## Preparatory Material
@@ -204,11 +206,11 @@ theorem circleAverage_re_herglotzRieszKernel_mul_log₀ {w ρ : ℂ} {R : ℝ} (
 Analogue of the **Poisson Integral Formula** for the circle average function `log ‖· - ρ‖` along the
 circle with radius `‖ρ‖`.
 
-- See `InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul` in the file
+* See `InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul` in the file
   `Mathlib/Analysis/Complex/Harmonic/Poisson` for the classic Poisson Integral Formula, for harmonic
   functions without logarithmic poles.
 
-- See `MeromorphicOn.extract_zeros_poles` in the file
+* See `MeromorphicOn.extract_zeros_poles` in the file
   `Mathlib/Analysis/Meromorphic/FactorizedRational` for a construction that splits factors of the
   form `· - ρ` off arbitrary meromorphic functions.
 -/
@@ -438,7 +440,6 @@ theorem MeromorphicOn.log_norm_meromorphicTrailingCoeffAt (h₁w : w ∈ ball c 
     rwa [meromorphicOrderAt_fun_comp_add_const_eq_meromorphicOrderAt, sub_add_cancel]
   · rwa [← meromorphicOn_closedBall_fun_comp_sub_const_iff_meromorphicOn_closedBall (c := c),
       ← hfg]
-
 
 /-!
 ## Jensen's Formula

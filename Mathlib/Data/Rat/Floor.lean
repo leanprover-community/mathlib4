@@ -9,6 +9,9 @@ public meta import Mathlib.Algebra.Order.Round
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Floor Function for Rational Numbers
 
@@ -47,7 +50,6 @@ This variant of `ceil_def` uses the `Int.ceil` (for any `FloorRing`) rather than
 protected theorem ceil_def' (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
   change -⌊-q⌋ = _
   rw [Rat.floor_def', neg_num, neg_den]
-
 
 @[norm_cast]
 theorem floor_intCast_div_natCast (n : ℤ) (d : ℕ) : ⌊(↑n / ↑d : ℚ)⌋ = n / (↑d : ℤ) := by
