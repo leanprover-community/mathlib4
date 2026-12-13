@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.MeanInequalitiesPow
-public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

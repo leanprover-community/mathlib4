@@ -6,7 +6,7 @@ Authors: Simon Hudon
 module
 
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
-public import Mathlib.Order.BourbakiWitt
+public import Mathlib.Order.CompletePartialOrder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.PowIterate
+public import Mathlib.Algebra.Group.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

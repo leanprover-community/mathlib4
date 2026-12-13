@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Module
 
-import Mathlib.Order.BourbakiWitt
+import Mathlib.Order.CompletePartialOrder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

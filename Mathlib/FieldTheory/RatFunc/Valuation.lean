@@ -6,6 +6,7 @@ Authors: Anne Baanen, Ashvni Narayanan
 module
 
 public import Mathlib.FieldTheory.RatFunc.Degree
+public import Mathlib.Topology.Algebra.Valued.ValuedField
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

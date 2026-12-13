@@ -5,8 +5,8 @@ Authors: Paul Cadman
 -/
 module
 
-public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.List.SignVariations
+public import Mathlib.Algebra.Ring.Rat
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

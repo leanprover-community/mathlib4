@@ -7,7 +7,6 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.ShortComplex.Retract
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

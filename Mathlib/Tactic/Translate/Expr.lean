@@ -9,6 +9,8 @@ public meta import Batteries.Lean.NameMapAttribute
 public import Mathlib.Tactic.Translate.GuessName
 public import Mathlib.Tactic.Translate.Reorder
 public import Mathlib.Tactic.Translate.UnfoldBoundary
+public import Batteries.Lean.NameMapAttribute
+meta import Mathlib.Tactic.Translate.Reorder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

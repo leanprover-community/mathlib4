@@ -8,7 +8,9 @@ module
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Data.ZMod.Basic
 
-import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Eval.Coeff
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Order.CompletePartialOrder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Data.Nat.Dist
 public import Mathlib.Data.Ordmap.Ordnode
 public import Mathlib.Tactic.Abel
+public import Batteries.Tactic.SeqFocus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,6 +8,7 @@ module
 public import Mathlib.CategoryTheory.Monad.Algebra
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.Topology.Category.TopCat.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

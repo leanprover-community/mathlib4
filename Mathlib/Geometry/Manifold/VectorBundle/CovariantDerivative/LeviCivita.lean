@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
 import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

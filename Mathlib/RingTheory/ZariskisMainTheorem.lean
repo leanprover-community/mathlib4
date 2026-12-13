@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.QuasiFinite.Polynomial
 
 import Mathlib.Algebra.Algebra.Shrink
 import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

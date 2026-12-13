@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.SuccPred.Int
+public import Mathlib.Util.Qq
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

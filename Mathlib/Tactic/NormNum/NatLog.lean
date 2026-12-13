@@ -9,6 +9,7 @@ public meta import Batteries.Lean.Expr
 public meta import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Tactic.NormNum
+public import Batteries.Lean.Expr
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

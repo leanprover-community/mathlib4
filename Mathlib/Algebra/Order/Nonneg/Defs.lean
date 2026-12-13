@@ -6,8 +6,9 @@ Authors: Yaël Dillies
 module
 
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
-public import Mathlib.Logic.Function.Defs
-public import Mathlib.Tactic.Ext
+public import Mathlib.Init
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # The type of nonnegative elements

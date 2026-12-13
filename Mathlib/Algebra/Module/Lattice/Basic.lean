@@ -5,10 +5,15 @@ Authors: Anouk Brose, Judith Ludwig, Christian Merten, Justus Springer
 -/
 module
 
-public import Mathlib.LinearAlgebra.Dimension.Localization
 
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,6 +9,8 @@ public meta import Qq
 public import Mathlib.Init
 
 meta import Qq.Typ
+public import Lean.Meta.Tactic.FVarSubst
+public import Qq
 
 /-!
 # Simprocs for `∃ a', ... ∧ a' = a ∧ ...` and `∀ a', ... → a' = a → ...`

@@ -10,6 +10,7 @@ module
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 import Batteries.Util.ExtendedBinder
+public meta import Lean.Linter.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

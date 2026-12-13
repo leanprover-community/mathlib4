@@ -9,6 +9,7 @@ public import Mathlib.FieldTheory.RatFunc.Defs
 public import Mathlib.RingTheory.Algebraic.Integral
 
 import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.RingTheory.Polynomial.Content
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

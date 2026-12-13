@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Command
 public meta import Lean.Meta.Sorry
 public meta import Mathlib.Lean.Name
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,8 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

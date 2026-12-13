@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Basic
 public import Mathlib.Analysis.Convex.Topology
 
 import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Topology.Algebra.Module.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

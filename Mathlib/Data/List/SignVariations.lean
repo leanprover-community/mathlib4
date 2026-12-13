@@ -5,8 +5,10 @@ Authors: Tomaz Mascarenhas
 -/
 module
 
-public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Data.List.Destutter
+public import Mathlib.Algebra.Order.Group.Nat
+public import Mathlib.Algebra.Order.Sub.Basic
+public import Mathlib.Basic.Sign.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

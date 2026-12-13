@@ -10,7 +10,7 @@ public meta import Lean.Elab.ParseImportsFast
 public meta import Lean.Elab.AssertExists
 public meta import Lean.Message
 
-meta import Lean.Data.Json.FromToJson.Extra
+public import Lean.Exception
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

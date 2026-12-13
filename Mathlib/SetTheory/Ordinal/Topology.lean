@@ -5,11 +5,10 @@ Authors: Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
-public import Mathlib.SetTheory.Ordinal.Enum
-public import Mathlib.Topology.Order.SuccPred
 
 import Mathlib.Topology.Order.Monotone
+public import Mathlib.SetTheory.Ordinal.Family
+public import Mathlib.Topology.Order.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -9,6 +9,7 @@ public import Mathlib.FieldTheory.RatFunc.IntermediateField
 
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.FieldTheory.Relrank
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

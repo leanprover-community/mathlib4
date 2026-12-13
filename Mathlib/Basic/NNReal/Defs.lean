@@ -14,6 +14,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Order.Interval.Set.OrdConnected
 
 import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.Basify.Attr
 
 /-!
 # Nonnegative real numbers

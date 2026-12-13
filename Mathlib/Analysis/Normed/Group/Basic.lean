@@ -10,7 +10,6 @@ public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.MetricSpace.Basic
 
-import Mathlib.Tactic.Basify.Attr
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

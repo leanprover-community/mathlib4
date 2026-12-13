@@ -10,7 +10,6 @@ public import Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.GroupTheory.GroupAction.ConjAct
 
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

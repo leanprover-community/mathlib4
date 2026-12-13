@@ -8,7 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 
 import Mathlib.Data.FunLike.Fintype
-import Mathlib.Logic.Embedding.Set
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

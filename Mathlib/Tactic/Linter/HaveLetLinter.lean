@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Command
 public meta import Lean.Elab.InfoTree.Util
 public import Mathlib.Init
+public import Mathlib.Tactic.DeclarationNames
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

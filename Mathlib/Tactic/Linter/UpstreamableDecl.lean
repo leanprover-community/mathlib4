@@ -7,6 +7,7 @@ module
 
 public import ImportGraph.Widget.GoToModule
 public import Mathlib.Init
+public import Mathlib.Tactic.MinImports
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

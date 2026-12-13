@@ -5,9 +5,9 @@ Authors: Martin Winter
 -/
 module
 
-public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
-public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import Mathlib.Data.Set.Finite.Range
+public import Mathlib.Tactic.NormNum.Basic
 
 /-!
 # Convex polytopes

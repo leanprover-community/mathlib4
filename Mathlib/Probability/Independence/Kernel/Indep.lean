@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Basic
 
-import Mathlib.Tactic.Peel
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

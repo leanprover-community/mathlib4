@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.InductiveDimension.Classes
 
-import Mathlib.Logic.Function.Const
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

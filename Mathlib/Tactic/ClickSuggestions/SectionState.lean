@@ -5,9 +5,9 @@ Authors: Jovan Gerbscheid
 -/
 module
 
-public meta import ProofWidgets.Component.FilterDetails
 public meta import ProofWidgets.Util
 public import Mathlib.Tactic.ClickSuggestions.Util
+public import ProofWidgets.Component.FilterDetails
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

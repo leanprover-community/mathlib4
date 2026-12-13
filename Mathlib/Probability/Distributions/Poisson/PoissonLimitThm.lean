@@ -5,10 +5,11 @@ Authors: Yi Yuan
 -/
 module
 
-public import Mathlib.Probability.Distributions.Poisson.Basic
 
 import Mathlib.Analysis.SpecialFunctions.Choose
-import Mathlib.Probability.Distributions.Binomial
+public import Mathlib.Analysis.SpecialFunctions.Bernstein
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Probability.Moments.Variance
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

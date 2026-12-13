@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 
 import Mathlib.Algebra.Order.Monoid.Submonoid
-import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

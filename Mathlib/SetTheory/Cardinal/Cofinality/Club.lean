@@ -6,6 +6,7 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
+public import Mathlib.Order.SuccPred.Nat
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

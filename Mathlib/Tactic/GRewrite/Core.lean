@@ -9,6 +9,8 @@ public meta import Lean.Meta.Tactic.Rewrite
 public import Mathlib.Tactic.GCongr.Core
 
 meta import Mathlib.Tactic.GCongr.Core
+public import Lean.Meta.Tactic.Rewrite
+public meta import Mathlib.Tactic.GCongr.Core
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

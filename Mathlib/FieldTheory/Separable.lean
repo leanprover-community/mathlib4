@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.PowerBasis
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.RingTheory.Polynomial.Content
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

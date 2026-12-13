@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.UniformSpace.Separation
+public import Mathlib.Topology.DenseEmbedding
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

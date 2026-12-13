@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 
-import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

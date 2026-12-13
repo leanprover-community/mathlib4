@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Homology.Embedding.Connect
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

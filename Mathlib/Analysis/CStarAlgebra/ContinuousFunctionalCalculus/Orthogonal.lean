@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Star.Orthogonal
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

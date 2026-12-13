@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Category.TopCat.Basic
 
 import Mathlib.CategoryTheory.Functor.EpiMono
+public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 
 set_option doc.verso true
 set_option doc.verso.module false

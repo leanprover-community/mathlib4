@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.Inseparable
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

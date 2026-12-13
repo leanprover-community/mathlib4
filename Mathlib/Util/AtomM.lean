@@ -6,10 +6,10 @@ Authors: Mario Carneiro
 module
 
 public meta import Lean.Meta.Tactic.Simp.Types
-public meta import Qq
 public import Mathlib.Init
 
 meta import Qq.Typ
+public import Qq
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

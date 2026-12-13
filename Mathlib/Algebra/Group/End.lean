@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.Common
+public import Mathlib.Algebra.Group.Commute.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

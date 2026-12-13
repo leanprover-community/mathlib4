@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Tactic.ClickSuggestions.Util
 
-import ProofWidgets.Component.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,9 +5,9 @@ Authors: Junyan Xu
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Order.CompleteSublattice
 public import Mathlib.RingTheory.SimpleModule.Basic
+public import Mathlib.LinearAlgebra.DFinsupp
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

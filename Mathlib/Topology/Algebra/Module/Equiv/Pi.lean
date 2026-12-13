@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

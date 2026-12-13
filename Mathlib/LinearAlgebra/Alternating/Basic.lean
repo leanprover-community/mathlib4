@@ -8,7 +8,6 @@ module
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.LinearAlgebra.Multilinear.Basis
 
-import Mathlib.Algebra.Group.Action.FunLike
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

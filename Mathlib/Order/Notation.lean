@@ -10,6 +10,7 @@ public meta import Mathlib.Lean.PrettyPrinter.Delaborator
 public meta import Qq
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.ToDual
+public import Qq
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

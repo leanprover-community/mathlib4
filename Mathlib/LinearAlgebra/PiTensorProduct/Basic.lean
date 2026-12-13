@@ -8,7 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Multilinear.Curry
 public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 
-import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

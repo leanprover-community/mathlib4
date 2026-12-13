@@ -6,6 +6,8 @@ Authors: Mario Carneiro, Heather Macbeth
 module
 
 public import Mathlib.Util.AtomM
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

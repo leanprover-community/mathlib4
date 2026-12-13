@@ -10,7 +10,6 @@ public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.DenseEmbedding
 
-import Mathlib.Topology.Connected.TotallyDisconnected
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

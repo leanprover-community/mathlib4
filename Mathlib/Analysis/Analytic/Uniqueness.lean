@@ -5,12 +5,12 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Analysis.Analytic.ChangeOrigin
 
 import Mathlib.Analysis.Analytic.Composition
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Analytic.Linear
 import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.Analytic.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
