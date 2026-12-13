@@ -13,7 +13,7 @@ public import Mathlib.Data.Finsupp.Lex
 
 This file establishes many results about the variable sets of a multivariate polynomial.
 
-The *variable set* of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
+The _variable set_ of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
 that appears in a monomial in $P$.
 
 ## Main declarations
@@ -25,18 +25,18 @@ that appears in a monomial in $P$.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ : Type*` (indexing the variables)
+* `σ τ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `r : R`
+* `r : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section

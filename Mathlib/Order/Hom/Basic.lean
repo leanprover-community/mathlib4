@@ -18,6 +18,7 @@ homomorphism `f : α →o β` is a function `α → β` along with a proof that 
 ## Main definitions
 
 In this file we define the following bundled monotone maps:
+
 * `OrderHom α β` a.k.a. `α →o β`: Preorder homomorphism.
   An `OrderHom α β` is a function `f : α → β` such that `a₁ ≤ a₂ → f a₁ ≤ f a₂`
 * `OrderEmbedding α β` a.k.a. `α ↪o β`: Relation embedding.
@@ -145,7 +146,7 @@ export OrderIsoClass (map_le_map_iff)
 attribute [simp] map_le_map_iff
 
 /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual `OrderIso`. -/
-def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
+protected def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
     α ≃o β :=
   { EquivLike.toEquiv f with map_rel_iff' := map_le_map_iff f }
 
@@ -167,7 +168,7 @@ protected theorem monotone (f : F) : Monotone f := fun _ _ => map_rel f
 protected theorem mono (f : F) : Monotone f := fun _ _ => map_rel f
 
 /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` into an actual `OrderHom`. -/
-def _root_.OrderHom.ofClass (f : F) : α →o β where
+protected def _root_.OrderHom.ofClass (f : F) : α →o β where
   toFun := f
   monotone' := OrderHomClass.monotone f
 
@@ -225,7 +226,7 @@ instance : OrderHomClass (α →o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_mk (f : α → β) (hf : Monotone f) : ⇑(mk f hf) = f := rfl
 
@@ -788,7 +789,7 @@ instance : OrderIsoClass (α ≃o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderIso.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : α ≃o β} : f.toFun = f :=
