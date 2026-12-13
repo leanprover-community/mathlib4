@@ -399,17 +399,6 @@ protected theorem StrictBlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiri
     (M * N).StrictBlockTriangular b :=
   hM.mul_blockTriangular hN.blockTriangular
 
-theorem BlockTriangular.toSquareBlock_mul [Fintype m] [NonUnitalNonAssocSemiring R]
-    (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) (a : α) :
-    (M * N).toSquareBlock b a = M.toSquareBlock b a * N.toSquareBlock b a := by
-  ext i j
-  change (∑ k : m, M i k * N k j) = ∑ k : {k // b k = a}, M i k * N k j
-  refine Finset.sum_congr_set {k | b k = a} _ _ (fun _ _ ↦ rfl) ?_
-  intro l hl
-  rcases lt_or_gt_of_ne hl with h | h
-  · simp only [hM (h.trans_eq i.property.symm), zero_mul]
-  simp only [hN (j.property.trans_lt h), mul_zero]
-
 theorem IsUpperTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
     (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) : (M * N).diag = M.diag * N.diag := by
   ext i
