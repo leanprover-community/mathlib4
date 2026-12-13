@@ -90,16 +90,31 @@ end IsIntegers
 
 /-! ## Deprecated aliases -/
 
-@[deprecated (since := "2026-11-18")]
-alias Integers.isIntegral_iff_v_le_one := IsIntegers.isIntegral_iff_v_le_one
+section Deprecated
 
-@[deprecated (since := "2026-11-18")]
-alias Integers.mem_of_integral := IsIntegers.mem_of_integral
+variable {R K Γ₀ O : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
+  [CommRing O]
 
-@[deprecated (since := "2026-11-18")]
-alias Integers.integralClosure := IsIntegers.integralClosure
+@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-11-18")]
+lemma Integers.isIntegral_iff_v_le_one [Algebra O R] {v : Valuation R Γ₀} (hv : Integers v O)
+    {x : R} : IsIntegral O x ↔ v x ≤ 1 :=
+  IsIntegers.isIntegral_iff_v_le_one hv
 
-@[deprecated (since := "2026-11-18")]
-alias Integers.isIntegrallyClosed := IsIntegers.isIntegrallyClosed
+@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-11-18")]
+theorem Integers.mem_of_integral [Algebra O R] {v : Valuation R Γ₀} (hv : Integers v O) {x : R}
+    (hx : IsIntegral O x) : x ∈ v.integer :=
+  IsIntegers.mem_of_integral hv hx
+
+@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-11-18")]
+protected theorem Integers.integralClosure [Algebra O R] {v : Valuation R Γ₀}
+    (hv : Integers v O) : integralClosure O R = ⊥ :=
+  IsIntegers.integralClosure hv
+
+@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-11-18")]
+theorem Integers.isIntegrallyClosed [Algebra O K] {v : Valuation K Γ₀} (hv : Integers v O) :
+    IsIntegrallyClosed O :=
+  IsIntegers.isIntegrallyClosed hv
+
+end Deprecated
 
 end Valuation

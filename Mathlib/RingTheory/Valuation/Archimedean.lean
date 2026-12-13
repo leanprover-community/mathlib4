@@ -45,6 +45,12 @@ lemma wfDvdMonoid_iff_wellFounded_gt_on_v (hv : IsIntegers v O) :
   refine ⟨fun _ ↦ wellFounded_dvdNotUnit.mono ?_, fun h ↦ h.mono ?_⟩ <;>
   simp [Function.onFun, hv.dvdNotUnit_iff_lt]
 
+open scoped Function in
+@[deprecated IsIntegers.wfDvdMonoid_iff_wellFounded_gt_on_v +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.wfDvdMonoid_iff_wellFounded_gt_on_v (hv : Integers v O) :
+    WfDvdMonoid O ↔ WellFounded ((· > ·) on (v ∘ algebraMap O F)) :=
+  IsIntegers.wfDvdMonoid_iff_wellFounded_gt_on_v hv
+
 open scoped Function WithZero in
 lemma wellFounded_gt_on_v_iff_discrete_mrange [Nontrivial (MonoidHom.mrange v)ˣ]
     (hv : IsIntegers v O) :
@@ -69,6 +75,15 @@ lemma wellFounded_gt_on_v_iff_discrete_mrange [Nontrivial (MonoidHom.mrange v)ˣ
     simp [← Subtype.coe_le_coe, hv.map_le_one]
   · simp [Function.onFun]
 
+open scoped Function WithZero in
+@[deprecated IsIntegers.wellFounded_gt_on_v_iff_discrete_mrange +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.wellFounded_gt_on_v_iff_discrete_mrange
+    [Nontrivial (MonoidHom.mrange v)ˣ] (hv : Integers v O) :
+    WellFounded ((· > ·) on (v ∘ algebraMap O F)) ↔
+      Nonempty (MonoidHom.mrange v ≃*o ℤᵐ⁰) :=
+  IsIntegers.wellFounded_gt_on_v_iff_discrete_mrange hv
+
 lemma isPrincipalIdealRing_iff_not_denselyOrdered [MulArchimedean (MonoidHom.mrange v)]
     (hv : IsIntegers v O) :
     IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (Set.range v) := by
@@ -84,29 +99,25 @@ lemma isPrincipalIdealRing_iff_not_denselyOrdered [MulArchimedean (MonoidHom.mra
     LinearOrderedCommGroupWithZero.discrete_iff_not_denselyOrdered]
   exact H
 
+@[deprecated IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered
+    [MulArchimedean (MonoidHom.mrange v)] (hv : Integers v O) :
+    IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (Set.range v) :=
+  IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered hv
+
 lemma isPrincipalIdealRing_iff_not_denselyOrdered_mrange [MulArchimedean (MonoidHom.mrange v)]
     (hv : IsIntegers v O) :
     IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (MonoidHom.mrange v) :=
   isPrincipalIdealRing_iff_not_denselyOrdered hv
 
+@[deprecated IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange
+    [MulArchimedean (MonoidHom.mrange v)] (hv : Integers v O) :
+    IsPrincipalIdealRing O ↔ ¬ DenselyOrdered (MonoidHom.mrange v) :=
+  IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange hv
+
 end Valuation.IsIntegers
-
-/-! ### Deprecated aliases -/
-
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.wfDvdMonoid_iff_wellFounded_gt_on_v :=
-  Valuation.IsIntegers.wfDvdMonoid_iff_wellFounded_gt_on_v
-
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.wellFounded_gt_on_v_iff_discrete_mrange :=
-  Valuation.IsIntegers.wellFounded_gt_on_v_iff_discrete_mrange
-
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered :=
-  Valuation.IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered
-
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange :=
-  Valuation.IsIntegers.isPrincipalIdealRing_iff_not_denselyOrdered_mrange
 
 end Field

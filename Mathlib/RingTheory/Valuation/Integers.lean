@@ -68,9 +68,27 @@ theorem integer.isIntegers : v.IsIntegers v.integer :=
     map_le_one := fun r => r.property
     exists_of_le_one := fun r hr => ⟨⟨r, hr⟩, rfl⟩ }
 
+@[deprecated (since := "2026-12-13")]
+alias integer.integers := integer.isIntegers
+
 namespace IsIntegers
 
 variable {v O}
+
+@[deprecated IsIntegers.hom_inj +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.hom_inj (hv : Integers v O) :
+    Function.Injective (algebraMap O R) :=
+  IsIntegers.hom_inj hv
+
+@[deprecated IsIntegers.map_le_one +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.map_le_one (hv : Integers v O) (x : O) :
+    v (algebraMap O R x) ≤ 1 :=
+  IsIntegers.map_le_one hv x
+
+@[deprecated IsIntegers.exists_of_le_one +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.exists_of_le_one (hv : Integers v O) ⦃r : R⦄ (h : v r ≤ 1) :
+    ∃ x, algebraMap O R x = r :=
+  IsIntegers.exists_of_le_one hv h
 
 theorem one_of_isUnit' {x : O} (hx : IsUnit x) (H : ∀ x, v (algebraMap O R x) ≤ 1) :
     v (algebraMap O R x) = 1 :=
@@ -79,8 +97,16 @@ theorem one_of_isUnit' {x : O} (hx : IsUnit x) (H : ∀ x, v (algebraMap O R x) 
     grw [← v.map_one, ← (algebraMap O R).map_one, ← u.mul_inv, ← mul_one (v (algebraMap O R x)), hu,
       (algebraMap O R).map_mul, v.map_mul, H (u⁻¹ : Units O)]
 
+@[deprecated (since := "2026-11-18")]
+alias _root_.Valuation.Integers.one_of_isUnit' := one_of_isUnit'
+
 theorem one_of_isUnit (hv : IsIntegers v O) {x : O} (hx : IsUnit x) : v (algebraMap O R x) = 1 :=
   one_of_isUnit' hx hv.map_le_one
+
+@[deprecated IsIntegers.one_of_isUnit +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.one_of_isUnit (hv : Integers v O) {x : O} (hx : IsUnit x) :
+    v (algebraMap O R x) = 1 :=
+  IsIntegers.one_of_isUnit hv hx
 
 /--
 Let `O` be the integers of the valuation `v` on some commutative ring `R`. For every element `x` in
@@ -98,10 +124,20 @@ theorem isUnit_of_one (hv : IsIntegers v O) {x : O} (hx : IsUnit (algebraMap O R
       hv.hom_inj <| by rw [map_mul, map_one, hr1, hr2, Units.inv_mul]⟩,
     hv.hom_inj <| hr1.trans hu⟩
 
+@[deprecated IsIntegers.isUnit_of_one +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.isUnit_of_one (hv : Integers v O) {x : O}
+    (hx : IsUnit (algebraMap O R x)) (hvx : v (algebraMap O R x) = 1) : IsUnit x :=
+  IsIntegers.isUnit_of_one hv hx hvx
+
 theorem le_of_dvd (hv : IsIntegers v O) {x y : O} (h : x ∣ y) :
     v (algebraMap O R y) ≤ v (algebraMap O R x) := by
   obtain ⟨z, rfl⟩ := h
   grw [← mul_one (v (algebraMap O R x)), map_mul, v.map_mul, hv.map_le_one z]
+
+@[deprecated IsIntegers.le_of_dvd +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.le_of_dvd (hv : Integers v O) {x y : O} (h : x ∣ y) :
+    v (algebraMap O R y) ≤ v (algebraMap O R x) :=
+  IsIntegers.le_of_dvd hv h
 
 lemma nontrivial_iff (hv : v.IsIntegers O) : Nontrivial O ↔ Nontrivial R := by
   constructor <;> intro h
@@ -111,6 +147,11 @@ lemma nontrivial_iff (hv : v.IsIntegers O) : Nontrivial O ↔ Nontrivial R := by
     refine ⟨o0, o1, ?_⟩
     rintro rfl
     simp [ho1] at ho0
+
+@[deprecated IsIntegers.nontrivial_iff +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.nontrivial_iff (hv : Integers v O) :
+    Nontrivial O ↔ Nontrivial R :=
+  IsIntegers.nontrivial_iff hv
 
 end IsIntegers
 
@@ -146,13 +187,28 @@ theorem dvd_of_le (hv : IsIntegers v O) {x y : O}
     ⟨z, hv.hom_inj <|
       ((algebraMap O F).map_mul y z).symm ▸ hz.symm ▸ (mul_inv_cancel_left₀ hy _).symm⟩
 
+@[deprecated IsIntegers.dvd_of_le +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.dvd_of_le (hv : Integers v O) {x y : O}
+    (h : v (algebraMap O F x) ≤ v (algebraMap O F y)) : y ∣ x :=
+  IsIntegers.dvd_of_le hv h
+
 theorem dvd_iff_le (hv : IsIntegers v O) {x y : O} :
     x ∣ y ↔ v (algebraMap O F y) ≤ v (algebraMap O F x) :=
   ⟨hv.le_of_dvd, hv.dvd_of_le⟩
 
+@[deprecated IsIntegers.dvd_iff_le +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.dvd_iff_le (hv : Integers v O) {x y : O} :
+    x ∣ y ↔ v (algebraMap O F y) ≤ v (algebraMap O F x) :=
+  IsIntegers.dvd_iff_le hv
+
 theorem le_iff_dvd (hv : IsIntegers v O) {x y : O} :
     v (algebraMap O F x) ≤ v (algebraMap O F y) ↔ y ∣ x :=
   ⟨hv.dvd_of_le, hv.le_of_dvd⟩
+
+@[deprecated IsIntegers.le_iff_dvd +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.le_iff_dvd (hv : Integers v O) {x y : O} :
+    v (algebraMap O F x) ≤ v (algebraMap O F y) ↔ y ∣ x :=
+  IsIntegers.le_iff_dvd hv
 
 /--
 This is the special case of `Valuation.IsIntegers.isUnit_of_one` when the valuation is defined
@@ -164,17 +220,37 @@ theorem isUnit_of_one' (hv : IsIntegers v O) {x : O} (hvx : v (algebraMap O F x)
   refine isUnit_of_one hv (IsUnit.mk0 _ ?_) hvx
   simp only [← v.ne_zero_iff, hvx, ne_eq, one_ne_zero, not_false_eq_true]
 
+@[deprecated IsIntegers.isUnit_of_one' +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.isUnit_of_one' (hv : Integers v O) {x : O}
+    (hvx : v (algebraMap O F x) = 1) : IsUnit x :=
+  IsIntegers.isUnit_of_one' hv hvx
+
 lemma isUnit_iff_valuation_eq_one (hv : IsIntegers v O) {x : O} :
     IsUnit x ↔ v (algebraMap O F x) = 1 :=
   ⟨hv.one_of_isUnit, hv.isUnit_of_one'⟩
+
+@[deprecated IsIntegers.isUnit_iff_valuation_eq_one +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isUnit_iff_valuation_eq_one (hv : Integers v O) {x : O} :
+    IsUnit x ↔ v (algebraMap O F x) = 1 :=
+  IsIntegers.isUnit_iff_valuation_eq_one hv
 
 lemma valuation_irreducible_lt_one (hv : IsIntegers v O) {ϖ : O} (h : Irreducible ϖ) :
     v (algebraMap O F ϖ) < 1 :=
   lt_of_le_of_ne (hv.map_le_one ϖ) (mt hv.isUnit_iff_valuation_eq_one.mpr h.not_isUnit)
 
+@[deprecated IsIntegers.valuation_irreducible_lt_one +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.valuation_irreducible_lt_one (hv : Integers v O) {ϖ : O}
+    (h : Irreducible ϖ) : v (algebraMap O F ϖ) < 1 :=
+  IsIntegers.valuation_irreducible_lt_one hv h
+
 lemma valuation_unit (hv : IsIntegers v O) (x : Oˣ) :
     v (algebraMap O F x) = 1 := by
   simp [← hv.isUnit_iff_valuation_eq_one]
+
+@[deprecated IsIntegers.valuation_unit +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.valuation_unit (hv : Integers v O) (x : Oˣ) :
+    v (algebraMap O F x) = 1 :=
+  IsIntegers.valuation_unit hv x
 
 lemma valuation_pos_iff_ne_zero (hv : IsIntegers v O) {x : O} :
     0 < v (algebraMap O F x) ↔ x ≠ 0 := by
@@ -182,9 +258,19 @@ lemma valuation_pos_iff_ne_zero (hv : IsIntegers v O) {x : O} :
   refine not_congr ?_
   simp [map_eq_zero_iff _ hv.hom_inj]
 
+@[deprecated IsIntegers.valuation_pos_iff_ne_zero +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.valuation_pos_iff_ne_zero (hv : Integers v O) {x : O} :
+    0 < v (algebraMap O F x) ↔ x ≠ 0 :=
+  IsIntegers.valuation_pos_iff_ne_zero hv
+
 lemma valuation_irreducible_pos (hv : IsIntegers v O) {ϖ : O} (h : Irreducible ϖ) :
     0 < v (algebraMap O F ϖ) :=
   hv.valuation_pos_iff_ne_zero.mpr h.ne_zero
+
+@[deprecated IsIntegers.valuation_irreducible_pos +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.valuation_irreducible_pos (hv : Integers v O) {ϖ : O}
+    (h : Irreducible ϖ) : 0 < v (algebraMap O F ϖ) :=
+  IsIntegers.valuation_irreducible_pos hv h
 
 theorem dvdNotUnit_iff_lt (hv : IsIntegers v O) {x y : O} :
     DvdNotUnit x y ↔ v (algebraMap O F y) < v (algebraMap O F x) := by
@@ -199,11 +285,21 @@ theorem dvdNotUnit_iff_lt (hv : IsIntegers v O) {x y : O} :
   refine one_le_of_le_mul_left₀ ?_ hdu
   simp [hv.valuation_pos_iff_ne_zero, hx0]
 
+@[deprecated IsIntegers.dvdNotUnit_iff_lt +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.dvdNotUnit_iff_lt (hv : Integers v O) {x y : O} :
+    DvdNotUnit x y ↔ v (algebraMap O F y) < v (algebraMap O F x) :=
+  IsIntegers.dvdNotUnit_iff_lt hv
+
 theorem eq_algebraMap_or_inv_eq_algebraMap (hv : IsIntegers v O) (x : F) :
     ∃ a : O, x = algebraMap O F a ∨ x⁻¹ = algebraMap O F a := by
   rcases val_le_one_or_val_inv_le_one v x with h | h <;>
   obtain ⟨a, ha⟩ := exists_of_le_one hv h
   exacts [⟨a, Or.inl ha.symm⟩, ⟨a, Or.inr ha.symm⟩]
+
+@[deprecated IsIntegers.eq_algebraMap_or_inv_eq_algebraMap +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.eq_algebraMap_or_inv_eq_algebraMap (hv : Integers v O)
+    (x : F) : ∃ a : O, x = algebraMap O F a ∨ x⁻¹ = algebraMap O F a :=
+  IsIntegers.eq_algebraMap_or_inv_eq_algebraMap hv x
 
 lemma coe_span_singleton_eq_setOfPred_le_v_algebraMap (hv : IsIntegers v O) (x : O) :
     (Ideal.span {x} : Set O) = {y : O | v (algebraMap O F y) ≤ v (algebraMap O F x)} := by
@@ -211,6 +307,13 @@ lemma coe_span_singleton_eq_setOfPred_le_v_algebraMap (hv : IsIntegers v O) (x :
   · simp [Set.singleton_zero, map_eq_zero_iff _ hv.hom_inj]
   ext
   simp [SetLike.mem_coe, Ideal.mem_span_singleton, hv.dvd_iff_le]
+
+@[deprecated IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.coe_span_singleton_eq_setOfPred_le_v_algebraMap
+    (hv : Integers v O) (x : O) :
+    (Ideal.span {x} : Set O) = {y : O | v (algebraMap O F y) ≤ v (algebraMap O F x)} :=
+  IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap hv x
 
 @[deprecated (since := "2026-07-09")]
 alias coe_span_singleton_eq_setOf_le_v_algebraMap := coe_span_singleton_eq_setOfPred_le_v_algebraMap
@@ -223,6 +326,13 @@ lemma bijective_algebraMap_of_subsingleton_units_mrange (hv : IsIntegers v O)
   · simp
   · exact congr($(Subsingleton.elim (α := (MonoidHom.mrange v)ˣ)
       ((isUnit_iff_ne_zero.mpr hx).unit.map v.toMonoidHom.mrangeRestrict) 1).val).le
+
+@[deprecated IsIntegers.bijective_algebraMap_of_subsingleton_units_mrange +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.bijective_algebraMap_of_subsingleton_units_mrange
+    (hv : Integers v O) [Subsingleton (MonoidHom.mrange v)ˣ] :
+    Function.Bijective (algebraMap O F) :=
+  IsIntegers.bijective_algebraMap_of_subsingleton_units_mrange hv
 
 lemma isPrincipal_iff_exists_isGreatest (hv : IsIntegers v O) {I : Ideal O} :
     I.IsPrincipal ↔ ∃ x, IsGreatest (v ∘ algebraMap O F '' I) x := by
@@ -241,6 +351,11 @@ lemma isPrincipal_iff_exists_isGreatest (hv : IsIntegers v O) {I : Ideal O} :
     simp only [Ideal.submodule_span_eq, Ideal.mem_span_singleton]
     exact ⟨fun hb ↦ dvd_of_le hv (hx.2 <| mem_image_of_mem _ hb), fun hb ↦ I.mem_of_dvd hb ha⟩
 
+@[deprecated IsIntegers.isPrincipal_iff_exists_isGreatest +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isPrincipal_iff_exists_isGreatest (hv : Integers v O)
+    {I : Ideal O} : I.IsPrincipal ↔ ∃ x, IsGreatest (v ∘ algebraMap O F '' I) x :=
+  IsIntegers.isPrincipal_iff_exists_isGreatest hv
+
 lemma isPrincipal_iff_exists_eq_setOfPred_valuation_le (hv : IsIntegers v O) {I : Ideal O} :
     I.IsPrincipal ↔ ∃ x, (I : Set O) = {y | v (algebraMap O F y) ≤ v (algebraMap O F x)} := by
   rw [isPrincipal_iff_exists_isGreatest hv]
@@ -256,6 +371,13 @@ lemma isPrincipal_iff_exists_eq_setOfPred_valuation_le (hv : IsIntegers v O) {I 
   · refine ⟨v (algebraMap O F x), Set.mem_image_of_mem _ ?_, ?_⟩
     · simp [hx]
     · simp [hx, mem_upperBounds]
+
+@[deprecated IsIntegers.isPrincipal_iff_exists_eq_setOfPred_valuation_le +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isPrincipal_iff_exists_eq_setOfPred_valuation_le
+    (hv : Integers v O) {I : Ideal O} :
+    I.IsPrincipal ↔ ∃ x, (I : Set O) = {y | v (algebraMap O F y) ≤ v (algebraMap O F x)} :=
+  IsIntegers.isPrincipal_iff_exists_eq_setOfPred_valuation_le hv
 
 @[deprecated (since := "2026-07-09")]
 alias isPrincipal_iff_exists_eq_setOf_valuation_le :=
@@ -288,6 +410,12 @@ lemma not_denselyOrdered_of_isPrincipalIdealRing [IsPrincipalIdealRing O] (hv : 
     rwa [← (Subtype.val_strictMono _).lt_iff_lt] at hy2
   obtain ⟨z, rfl⟩ := hv.exists_of_le_one hy₁.le
   exact hy.not_ge <| hx ⟨hy₁, mem_range_self _⟩
+
+@[deprecated IsIntegers.not_denselyOrdered_of_isPrincipalIdealRing +typeChanged
+  (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.not_denselyOrdered_of_isPrincipalIdealRing
+    [IsPrincipalIdealRing O] (hv : Integers v O) : ¬ DenselyOrdered (range v) :=
+  IsIntegers.not_denselyOrdered_of_isPrincipalIdealRing hv
 
 end IsIntegers
 
@@ -462,86 +590,5 @@ lemma ltIdeal_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
   (leIdeal_v_le_of_mem v hx).trans' (ltIdeal_le_leIdeal _ _)
 
 end Ideal
-
-/-! ### Deprecated aliases -/
-
-@[deprecated (since := "2026-12-13")]
-alias integer.integers := integer.isIntegers
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.hom_inj := IsIntegers.hom_inj
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.map_le_one := IsIntegers.map_le_one
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.exists_of_le_one := IsIntegers.exists_of_le_one
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.one_of_isUnit' := IsIntegers.one_of_isUnit'
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.one_of_isUnit := IsIntegers.one_of_isUnit
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isUnit_of_one := IsIntegers.isUnit_of_one
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.le_of_dvd := IsIntegers.le_of_dvd
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.nontrivial_iff := IsIntegers.nontrivial_iff
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.dvd_of_le := IsIntegers.dvd_of_le
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.dvd_iff_le := IsIntegers.dvd_iff_le
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.le_iff_dvd := IsIntegers.le_iff_dvd
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isUnit_of_one' := IsIntegers.isUnit_of_one'
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isUnit_iff_valuation_eq_one := IsIntegers.isUnit_iff_valuation_eq_one
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.valuation_irreducible_lt_one := IsIntegers.valuation_irreducible_lt_one
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.valuation_unit := IsIntegers.valuation_unit
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.valuation_pos_iff_ne_zero := IsIntegers.valuation_pos_iff_ne_zero
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.valuation_irreducible_pos := IsIntegers.valuation_irreducible_pos
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.dvdNotUnit_iff_lt := IsIntegers.dvdNotUnit_iff_lt
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.eq_algebraMap_or_inv_eq_algebraMap := IsIntegers.eq_algebraMap_or_inv_eq_algebraMap
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.coe_span_singleton_eq_setOfPred_le_v_algebraMap :=
-  IsIntegers.coe_span_singleton_eq_setOfPred_le_v_algebraMap
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.bijective_algebraMap_of_subsingleton_units_mrange :=
-  IsIntegers.bijective_algebraMap_of_subsingleton_units_mrange
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isPrincipal_iff_exists_isGreatest := IsIntegers.isPrincipal_iff_exists_isGreatest
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.isPrincipal_iff_exists_eq_setOfPred_valuation_le :=
-  IsIntegers.isPrincipal_iff_exists_eq_setOfPred_valuation_le
-
-@[deprecated (since := "2026-11-18")]
-alias Integers.not_denselyOrdered_of_isPrincipalIdealRing :=
-  IsIntegers.not_denselyOrdered_of_isPrincipalIdealRing
 
 end Valuation

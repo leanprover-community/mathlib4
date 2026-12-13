@@ -696,13 +696,30 @@ end Valuation.IsIntegers
 
 /-! ### Deprecated aliases -/
 
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap :=
-  Valuation.IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap
+section Deprecated
 
-@[deprecated (since := "2026-11-18")]
-alias Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :=
-  Valuation.IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
+variable {K Γ₀ O : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [CommRing O]
+    [Algebra O K] {v : Valuation K Γ₀}
+
+@[deprecated Valuation.IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
+  (since := "2026-11-18")]
+lemma Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap (hv : v.Integers O) :
+    letI : IsDomain O := (Valuation.IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ),
+    (IsLocalRing.maximalIdeal O : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ)} :=
+  Valuation.IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap hv
+
+@[deprecated Valuation.IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
+  (since := "2026-11-18")]
+lemma Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow (hv : v.Integers O) :
+    letI : IsDomain O := (Valuation.IsIntegers.hom_inj hv).isDomain
+    ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ) (n : ℕ),
+    ((IsLocalRing.maximalIdeal O ^ n : Ideal O) : Set O) =
+      {y : O | v (algebraMap O K y) ≤ v (algebraMap O K ϖ) ^ n} :=
+  Valuation.IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow hv
+
+end Deprecated
 
 section Valuation.integer
 
