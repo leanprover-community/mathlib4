@@ -338,7 +338,7 @@ theorem point_vsub_faceOppositeCentroid_eq_smul_vsub [CharZero k] (s : Simplex k
   rw [← neg_vsub_eq_vsub_rev, faceOppositeCentroid_vsub_point_eq_smul_vsub, ← neg_smul,
     ← neg_smul_neg, neg_vsub_eq_vsub_rev, neg_neg]
 
-/-- *Commandino's theorem* : For n-simplex, the vector from a vertex to the `centroid`
+/-- _Commandino's theorem_ : For n-simplex, the vector from a vertex to the `centroid`
 equals `n` times the vector from the `centroid` to the corresponding `faceOppositeCentroid`. -/
 theorem point_vsub_centroid_eq_smul_vsub [CharZero k] (s : Simplex k P n) (i : Fin (n + 1)) :
     s.points i -ᵥ s.centroid = (n : k) • (s.centroid -ᵥ s.faceOppositeCentroid i) := by

@@ -8,6 +8,9 @@ module
 public meta import Mathlib.Data.Ineq
 public meta import Mathlib.Lean.Expr.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Parsing inequalities in expressions
 

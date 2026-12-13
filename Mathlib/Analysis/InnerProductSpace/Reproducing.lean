@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reproducing Kernel Hilbert Spaces
 
@@ -52,8 +55,8 @@ positive semidefinite matrices.
 
 ## References
 
-* [Paulsen, Vern I. and Raghupathi, Mrinal,
-  *An introduction to the theory of reproducing kernel Hilbert spaces*][MR3526117]
+* {cite "MR3526117"}[Paulsen, Vern I. and Raghupathi, Mrinal,
+  _An introduction to the theory of reproducing kernel Hilbert spaces_]
 -/
 
 public noncomputable section
@@ -321,7 +324,7 @@ theorem posSemidef_kernel : (kernel H).PosSemidef := by
   refine ⟨isHermitian_kernel H, fun s ↦ (ContinuousLinearMap.isPositive_iff' _).2 ⟨?_, fun v ↦ ?_⟩⟩
   · rw [IsSelfAdjoint, sub_zero, star_finsuppSum, Finsupp.sum_comm]
     simp [← mul_assoc, (isHermitian_kernel H).apply]
-  · simp [Finsupp.sum_apply'', Finsupp.sum_inner, star, adjoint_inner_left,
+  · simp [Finsupp.sum_apply, Finsupp.sum_inner, star, adjoint_inner_left,
       kernel_inner, -inner_kerFun, -kerFun_inner]
     simp [← Finsupp.sum_inner, ← Finsupp.inner_sum, -kerFun_inner, -inner_kerFun]
 
@@ -352,8 +355,8 @@ theorem posSemidef_tfae : List.TFAE [K.PosSemidef, K.IsHermitian ∧ ∀ (f : X 
   refine this fun hHerm ↦ ?_
   simp only [nonneg_iff_isPositive, isPositive_def', isSelfAdjoint_finsuppSum hHerm,
     reApplyInnerSelf_apply, true_and]
-  simp only [star_eq_adjoint, zero_apply, add_apply, implies_true, Finsupp.sum_apply'',
-    FunLike.coe_mul_eq_comp, Function.comp_apply, Finsupp.sum_inner, adjoint_inner_left]
+  simp only [star_eq_adjoint, Finsupp.sum_apply, mul_apply_eq_comp, Finsupp.sum_inner,
+    adjoint_inner_left]
   -- FIXME: nontriviality should work here
   refine (subsingleton_or_nontrivial V).elim (fun h ↦ ?_) fun _ ↦ ?_
   · have : ∀ v : V, v = 0 := fun v ↦ Subsingleton.elim v 0

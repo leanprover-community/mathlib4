@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute values
 
@@ -77,7 +80,7 @@ theorem coe_mk (f : R →ₙ* S) {h₁ h₂ h₃} : (AbsoluteValue.mk f h₁ h�
 theorem ext ⦃f g : AbsoluteValue R S⦄ : (∀ x, f x = g x) → f = g :=
   DFunLike.ext _ _
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.apply (f : AbsoluteValue R S) : R → S :=
   f
 
@@ -331,7 +334,7 @@ section OrderedSemiring
 
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]
 
-/-- An absolute value on a semiring `R` without zero divisors is *nontrivial* if it takes
+/-- An absolute value on a semiring `R` without zero divisors is _nontrivial_ if it takes
 a value `≠ 1` on a nonzero element.
 
 This has the advantage over `v ≠ .trivial` that it does not require decidability

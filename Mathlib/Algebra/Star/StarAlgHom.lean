@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star algebras
 
@@ -46,7 +49,7 @@ open EquivLike
 
 /-! ### Non-unital star algebra homomorphisms -/
 
-/-- A *non-unital ⋆-algebra homomorphism* is a non-unital algebra homomorphism between
+/-- A _non-unital ⋆-algebra homomorphism_ is a non-unital algebra homomorphism between
 non-unital `R`-algebras `A` and `B` equipped with a `star` operation, and this homomorphism is
 also `star`-preserving. -/
 structure NonUnitalStarAlgHom (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemiring A]
@@ -274,7 +277,7 @@ end NonUnitalStarAlgHom
 
 section Unital
 
-/-- A *⋆-algebra homomorphism* is an algebra homomorphism between `R`-algebras `A` and `B`
+/-- A _⋆-algebra homomorphism_ is an algebra homomorphism between `R`-algebras `A` and `B`
 equipped with a `star` operation, and this homomorphism is also `star`-preserving. -/
 structure StarAlgHom (R A B : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
   [Semiring B] [Algebra R B] [Star B] extends AlgHom R A B where
@@ -614,7 +617,7 @@ end StarAlgHom
 
 /-! ### Star algebra equivalences -/
 
-/-- A *⋆-algebra* equivalence is an equivalence preserving addition, multiplication, scalar
+/-- A _⋆-algebra_ equivalence is an equivalence preserving addition, multiplication, scalar
 multiplication and the star operation, which allows for considering both unital and non-unital
 equivalences with a single structure. -/
 structure StarAlgEquiv (R A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
@@ -714,7 +717,7 @@ nonrec def symm (e : A ≃⋆ₐ[R] B) : B ≃⋆ₐ[R] A :=
       simpa only [apply_inv_apply, inv_apply_apply] using!
         congr(inv e $((map_smul e r (inv e b)).symm)) }
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A ≃⋆ₐ[R] B) : B → A :=
   e.symm
 

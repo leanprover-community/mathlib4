@@ -14,6 +14,9 @@ import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Spectral theory of self-adjoint operators
 
 This file covers the spectral theory of self-adjoint operators on an inner product space.
@@ -49,7 +52,7 @@ Letting `T` be a self-adjoint operator on a finite-dimensional inner product spa
   of the matrix representation of a selfadjoint linear map is majorized by the eigenvalue sequence
   listed in decreasing order.
 
-These are forms of the *diagonalization theorem* for self-adjoint operators on finite-dimensional
+These are forms of the _diagonalization theorem_ for self-adjoint operators on finite-dimensional
 inner product spaces.
 
 The third part of the file covers properties of compact self-adjoint operators:
@@ -190,7 +193,7 @@ theorem diagonalization_symm_apply (hT : T.IsSymmetric)
   hT.direct_sum_isInternal.isometryL2OfOrthogonalFamily_symm_apply
     hT.orthogonalFamily_eigenspaces' w
 
-/-- *Diagonalization theorem*, *spectral theorem*; version 1: A self-adjoint operator `T` on a
+/-- _Diagonalization theorem_, _spectral theorem_; version 1: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the decomposition of `E` into the
 direct sum of the eigenspaces of `T`. -/
 theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eigenvalues T) :
@@ -324,7 +327,7 @@ theorem apply_eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E 
     T (hT.eigenvectorBasis hn i) = (hT.eigenvalues hn i : 𝕜) • hT.eigenvectorBasis hn i :=
   mem_eigenspace_iff.mp (hT.hasEigenvector_eigenvectorBasis hn i).1
 
-/-- *Diagonalization theorem*, *spectral theorem*; version 2: A self-adjoint operator `T` on a
+/-- _Diagonalization theorem_, _spectral theorem_; version 2: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the identification of `E` with
 Euclidean space induced by an orthonormal basis of eigenvectors of `T`. -/
 theorem eigenvectorBasis_apply_self_apply (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n)

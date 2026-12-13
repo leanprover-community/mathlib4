@@ -11,6 +11,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Group
 import Mathlib.Algebra.Group.Action.FunLike
 import Mathlib.Algebra.Module.FunLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group seminorms
 
@@ -41,7 +44,7 @@ having a superfluous `add_le'` field in the resulting structure. The same applie
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 

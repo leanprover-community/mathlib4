@@ -9,6 +9,9 @@ public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Int.Init
 public import Mathlib.Logic.Embedding.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalences for `Fin n`
 -/
@@ -22,7 +25,7 @@ universe u
 variable {m n : ℕ}
 
 /-!
-### Miscellaneous
+## Miscellaneous
 
 This is currently not very sorted. PRs welcome!
 -/

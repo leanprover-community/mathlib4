@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.NumberTheory.Real.Irrational
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # An irrational power of an irrational number need not be irrational
 

@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cocompact continuous maps
 
-The type of *cocompact continuous maps* are those which tend to the cocompact filter on the
+The type of _cocompact continuous maps_ are those which tend to the cocompact filter on the
 codomain along the cocompact filter on the domain. When the domain and codomain are Hausdorff, this
 is equivalent to many other conditions, including that preimages of compact sets are compact. -/
 
@@ -20,9 +23,9 @@ universe u v w
 
 open Filter Set
 
-/-! ### Cocompact continuous maps -/
+/-! ## Cocompact continuous maps -/
 
-/-- A *cocompact continuous map* is a continuous function between topological spaces which
+/-- A _cocompact continuous map_ is a continuous function between topological spaces which
 tends to the cocompact filter along the cocompact filter. Functions for which preimages of compact
 sets are compact always satisfy this property, and the converse holds for cocompact continuous maps
 when the codomain is Hausdorff (see `CocompactMap.tendsto_of_forall_preimage` and

@@ -8,6 +8,9 @@ module
 public meta import Qq
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Parameterized computation core for the Bareiss elimination
 
@@ -46,8 +49,8 @@ so `L` is conjugated by the matrix of `τ`, as in LU factorisation with partial 
 
 ## References
 
-* [Bareiss, *Sylvester's identity and multistep integer-preserving Gaussian
-  elimination*][bareiss1968]
+* {cite "bareiss1968"}[Bareiss, _Sylvester's identity and multistep integer-preserving Gaussian
+  elimination_]
 -/
 
 public meta section

@@ -12,16 +12,16 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 
 Let `M` be a (left) module over a ring `R`. Following
 [Stacks: Definition 15.36.1](https://stacks.math.columbia.edu/tag/07E8), we say that a
-topology on `M` is *`R`-linear* if it is invariant by translations and admits a basis of
+topology on `M` is _`R`-linear_ if it is invariant by translations and admits a basis of
 neighborhoods of 0 consisting of (left) `R`-submodules.
 
 If `M` is an `(R, R')`-bimodule, we show that a topology is both `R`-linear and `R'`-linear
 if and only if there exists a basis of neighborhoods of 0 consisting of `(R, R')`-subbimodules.
 
-In particular, we say that a topology on the ring `R` is *linear* if it is linear if
+In particular, we say that a topology on the ring `R` is _linear_ if it is linear if
 it is linear when `R` is viewed as an `(R, Rᵐᵒᵖ)`-bimodule. By the previous results,
 this means that there exists a basis of neighborhoods of 0 consisting of two-sided ideals,
-hence our definition agrees with [N. Bourbaki, *Algebra II*, chapter 4, §2, n° 3][bourbaki1981].
+hence our definition agrees with [N. Bourbaki, _Algebra II_, chapter 4, §2, n° 3][bourbaki1981].
 
 ## Main definitions and statements
 
@@ -66,7 +66,7 @@ hence our definition agrees with [N. Bourbaki, *Algebra II*, chapter 4, §2, n°
   is formulated in terms of the subobject classes `AddSubmonoidClass` and `SMulMemClass`
   to allow for more complicated types than `Submodule R M` or `Ideal R`. Unfortunately, the scalar
   ring in `SMulMemClass` is an `outParam`, which means that Lean only considers one base ring for
-  a given subobject type. For example, Lean will *never* find `SMulMemClass (TwoSidedIdeal R) R R`
+  a given subobject type. For example, Lean will _never_ find `SMulMemClass (TwoSidedIdeal R) R R`
   because it prioritizes the (later-defined) instance of `SMulMemClass (TwoSidedIdeal R) Rᵐᵒᵖ R`.
 
   This makes `IsLinearTopology.mk_of_hasBasis` un-applicable to `TwoSidedIdeal` (and probably other
@@ -87,13 +87,13 @@ variable {R R' M : Type*} [Ring R] [Ring R'] [AddCommGroup M] [Module R M] [Modu
   [SMulCommClass R R' M] [TopologicalSpace M]
 
 variable (R M) in
-/-- Consider a (left-)module `M` over a ring `R`. A topology on `M` is *`R`-linear*
+/-- Consider a (left-)module `M` over a ring `R`. A topology on `M` is _`R`-linear_
 if the open sub-`R`-modules of `M` form a basis of neighborhoods of zero.
 
 Typically one would also that the topology is invariant by translation (`ContinuousConstVAdd M M`),
 or equivalently that `M` is a topological group, but we do not assume it for the definition.
 
-In particular, we say that a topology on the ring `R` is *linear* if it is both
+In particular, we say that a topology on the ring `R` is _linear_ if it is both
 `R`-linear and `Rᵐᵒᵖ`-linear for the obvious module structures. To spell this in Lean,
 simply use `[IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R]`. -/
 class _root_.IsLinearTopology where
@@ -170,7 +170,7 @@ open Set Pointwise in
 is linear with respect to each of these rings. Then, it has a basis of neighborhoods of zero
 made of sub-`(R, R')`-bimodules.
 
-The proof is inspired by lemma 9 in [I. Kaplansky, *Topological Rings*][kaplansky_topological_1947].
+The proof is inspired by lemma 9 in [I. Kaplansky, _Topological Rings_][kaplansky_topological_1947].
 TODO: Formalize the lemma in its full strength.
 
 Note: due to the lack of a satisfying theory of sub-bimodules, we use `AddSubgroup`s with
@@ -293,10 +293,10 @@ theorem hasBasis_right_ideal [IsLinearTopology Rᵐᵒᵖ R] :
   hasBasis_submodule Rᵐᵒᵖ
 
 open Set Pointwise in
-/-- If a ring `R` is linearly ordered as a left *and* right module over itself,
-then it has a basis of neighborhoods of zero made of *two-sided* ideals.
+/-- If a ring `R` is linearly ordered as a left _and_ right module over itself,
+then it has a basis of neighborhoods of zero made of _two-sided_ ideals.
 
-This is usually called a *linearly topologized ring*, but we do not add a specific spelling:
+This is usually called a _linearly topologized ring_, but we do not add a specific spelling:
 you should use `[IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R]` instead. -/
 lemma hasBasis_twoSidedIdeal [IsLinearTopology R R] [IsLinearTopology Rᵐᵒᵖ R] :
     (𝓝 (0 : R)).HasBasis (fun I : TwoSidedIdeal R ↦ (I : Set R) ∈ 𝓝 0)

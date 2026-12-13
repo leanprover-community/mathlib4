@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.InitTail
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Truncated Witt vectors
 
@@ -30,8 +33,8 @@ The ring of Witt vectors is the projective limit of all the rings of truncated W
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

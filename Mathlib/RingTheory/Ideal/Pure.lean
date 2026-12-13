@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Idempotents
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pure ideals
 

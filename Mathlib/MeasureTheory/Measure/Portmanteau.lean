@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Tight
 
 import Mathlib.MeasureTheory.Integral.Layercake
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characterizations of weak convergence of finite measures and probability measures
 
@@ -78,7 +81,7 @@ Some specific considerations on the assumptions in the different implications:
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
 
 ## Tags
 

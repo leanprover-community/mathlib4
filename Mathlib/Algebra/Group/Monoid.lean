@@ -207,7 +207,7 @@ analysis](https://hal.inria.fr/hal-02463336).
 -/
 
 /-!
-### Design note on `AddMonoid` and `Monoid`
+## Design note on `AddMonoid` and `Monoid`
 
 An `AddMonoid` has a natural `ℕ`-action, defined by `n • a = a + ... + a`, that we want to declare
 as an instance as it makes it possible to use the language of linear algebra. However, there are
@@ -568,7 +568,7 @@ alias IsMulTorsionFree.pow_left_injective := eq_of_pow_eq_pow_of_commute
 
 /--
 An additive monoid has unique divisibility if scalar multiplication by every non-zero element
-`n : ℕ` is injective. This is the uniqueness counterpart to `DivisibleBy` which asserts existence.
+`n : ℕ` is injective. This is the uniqueness counterpart to `IsDivisibleBy` which asserts existence.
 
 `HasUniqueDiv` is stronger than `IsAddTorsionFree` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
@@ -585,7 +585,7 @@ export HasUniqueDiv (nsmul_right_injective)
 
 /--
 A monoid has unique roots if exponentiation by every non-zero element `n : ℕ` is injective.
-This is the uniqueness counterpart to `RootableBy` which asserts existence.
+This is the uniqueness counterpart to `IsRootableBy` which asserts existence.
 
 `HasUniqueRoots` is stronger than `IsMulTorsionFree` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` for commutative monoids, so that typeclass-search
@@ -693,7 +693,7 @@ end CancelMonoid
 
 /-! We initialize the projections for the monoid structures for `@[simps]` here.
 
-The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
+The lemmas generated for the `npow`/`zpow` projections will _not_ apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
 lemmas are correct. -/
 initialize_simps_projections Monoid

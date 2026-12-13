@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.Algebra.Module.LocalizedModule.Int
 import Mathlib.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness properties under localization
 

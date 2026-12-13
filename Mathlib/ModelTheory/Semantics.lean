@@ -7,6 +7,9 @@ module
 
 public import Mathlib.ModelTheory.Syntax
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basics on First-Order Semantics
 
@@ -41,10 +44,10 @@ in a style inspired by the [Flypitch project](https://flypitch.github.io/).
 
 For the Flypitch project:
 
-- [J. Han, F. van Doorn, *A formal proof of the independence of the continuum
-  hypothesis*][flypitch_cpp]
-- [J. Han, F. van Doorn, *A formalization of forcing and the unprovability of
-  the continuum hypothesis*][flypitch_itp]
+- {cite "flypitch_cpp"}[J. Han, F. van Doorn, _A formal proof of the independence of the continuum
+  hypothesis_]
+- {cite "flypitch_itp"}[J. Han, F. van Doorn, _A formalization of forcing and the unprovability of
+  the continuum hypothesis_]
 -/
 
 @[expose] public section

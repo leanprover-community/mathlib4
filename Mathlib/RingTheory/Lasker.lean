@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import Mathlib.Order.Irreducible
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lasker ring
 

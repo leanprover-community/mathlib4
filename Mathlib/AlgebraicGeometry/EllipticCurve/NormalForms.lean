@@ -84,7 +84,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.CartanSubalgebra
 public import Mathlib.Algebra.Lie.Weights.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weights and roots of Lie modules and Lie algebras with respect to Cartan subalgebras
 
