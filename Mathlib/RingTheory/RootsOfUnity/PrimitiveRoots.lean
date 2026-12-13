@@ -412,6 +412,7 @@ theorem primitiveRoots_one : primitiveRoots 1 R = {(1 : R)} := by
 
 theorem neZero' {n : ℕ} [NeZero n] (hζ : IsPrimitiveRoot ζ n) : NeZero ((n : ℕ) : R) := by
   set p := ringChar R
+  have := ringChar.charP R
   refine .of_not_dvd R (p := p) fun hpn ↦ ?_
   obtain ⟨n, rfl⟩ := hpn
   have h : p ≠ 0 ∧ n ≠ 0 := by aesop
