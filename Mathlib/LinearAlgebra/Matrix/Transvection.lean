@@ -100,14 +100,8 @@ theorem updateRow_eq_transvection [Finite n] (c : R) :
   cases nonempty_fintype n
   ext a b
   by_cases ha : i = a
-  · by_cases hb : j = b
-    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_one, transvection, Matrix.add_apply, single_apply_same]
-    · simp only [ha, updateRow_self, Pi.add_apply, Matrix.one_apply, Pi.smul_apply, hb, ↓reduceIte,
-        smul_eq_mul, mul_zero, add_zero, transvection, Matrix.add_apply, and_false,
-        not_false_eq_true, single_apply_of_ne]
-  · simp only [updateRow_ne, transvection, ha, Ne.symm ha, single_apply_of_ne, add_zero,
-      Ne, not_false_iff, false_and, Matrix.add_apply]
+  · by_cases hb : j = b <;> simp [ha, Matrix.one_apply, hb, transvection]
+  · simp [updateRow_ne, transvection, ha, Ne.symm]
 
 variable [Fintype n]
 
@@ -423,29 +417,11 @@ theorem listTransvecCol_mul_last_col (hM : IsUnit (M (inr unit) (inr unit))) (i 
       listTransvecCol_getElem M hn'
     simp only [Matrix.mul_assoc, A, List.prod_cons]
     by_cases h : n' = i
-    · have hni : n = i := by
-        cases i
-        simp only [n', Fin.mk_eq_mk] at h
-        simp [h]
-      simp only [h, transvection_mul_apply_same, IH, ← hni, add_le_iff_nonpos_right,
-          listTransvecCol_mul_last_row_drop _ _ hn]
-      simp [mul_assoc, Ring.inverse_mul_cancel _ hM]
-    · have hni : n ≠ i := by
-        rintro rfl
-        cases i
-        simp [n'] at h
-      simp only [ne_eq, inl.injEq, Ne.symm h, not_false_eq_true, transvection_mul_apply_of_ne]
-      rw [IH]
-      rcases le_or_gt (n + 1) i with (hi | hi)
-      · simp only [hi, n.le_succ.trans hi, ite_true]
-      · rw [ite_eq_right, ite_eq_right]
-        · simpa only [hni.symm, not_le, or_false] using Nat.lt_succ_iff_lt_or_eq.1 hi
-        · simpa only [not_le] using hi
-  | self =>
-    simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
-      Matrix.one_mul]
-    rw [ite_eq_right]
-    simpa only [not_le] using i.isLt
+    · have hni : n = i := by grind
+      simp [h, IH, ← hni, listTransvecCol_mul_last_row_drop _ _ hn, mul_assoc,
+        Ring.inverse_mul_cancel _ hM]
+    · grind [transvection_mul_apply_of_ne]
+  | self => simp [List.drop_eq_nil_of_le]
 
 /-- Multiplying by some of the matrices in `listTransvecRow M` does not change the last column. -/
 theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k ≤ r) :
@@ -460,10 +436,7 @@ theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k
         ↑(transvection (inr Unit.unit) (inl k')
             (-M (inr Unit.unit) (inl k') * (M (inr Unit.unit) (inr Unit.unit))⁻¹ʳ)) := by
       rw [List.getElem?_eq_getElem (by simpa using hkr), listTransvecRow_getElem]
-    simp only [List.take_add_one, ← Matrix.mul_assoc, this, List.prod_append, Matrix.mul_one,
-      List.prod_cons, List.prod_nil, Option.toList_some]
-    rw [mul_transvection_apply_of_ne, IH hkr.le]
-    simp only [Ne, not_false_iff, reduceCtorEq]
+    simp [List.take_add_one, ← Matrix.mul_assoc, this, IH hkr.le]
 
 /-- Multiplying by all the matrices in `listTransvecRow M` does not change the last column. -/
 theorem mul_listTransvecRow_last_col (i : Fin r ⊕ Unit) :
@@ -497,25 +470,10 @@ theorem mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit))) (i 
     simp only [List.take_add_one, A, ← Matrix.mul_assoc, List.prod_append, Matrix.mul_one,
       List.prod_cons, List.prod_nil, Option.toList_some]
     by_cases h : n' = i
-    · have hni : n = i := by
-        cases i
-        simp only [n', Fin.mk_eq_mk] at h
-        simp only [h]
-      have : ¬n.succ ≤ i := by simp only [← hni, n.lt_succ_self, not_le]
-      simp only [h, mul_transvection_apply_same, ite_false,
-        mul_listTransvecRow_last_col_take _ _ hnr.le, hni.le, this, ite_true, IH hnr.le]
-      simp [mul_assoc, Ring.inverse_mul_cancel _ hM]
-    · have hni : n ≠ i := by
-        rintro rfl
-        cases i
-        tauto
-      simp only [IH hnr.le, Ne, mul_transvection_apply_of_ne, Ne.symm h, inl.injEq,
-        not_false_eq_true]
-      rcases le_or_gt (n + 1) i with (hi | hi)
-      · simp [hi, n.le_succ.trans hi]
-      · rw [ite_eq_right, ite_eq_right]
-        · simpa only [not_le] using! hi
-        · simpa only [hni.symm, not_le, or_false] using! Nat.lt_succ_iff_lt_or_eq.1 hi
+    · have hni : n = i := by grind
+      simp [h, mul_listTransvecRow_last_col_take _ _ hnr.le, IH hnr.le,
+        mul_assoc, Ring.inverse_mul_cancel _ hM, ← hni]
+    · grind [mul_transvection_apply_of_ne]
 
 /-- Multiplying by all the matrices either in `listTransvecCol M` and `listTransvecRow M` kills
 all the coefficients in the last row but the last one, when the last one is a unit. -/
@@ -630,8 +588,7 @@ theorem exists_isTwoBlockDiagonal_list_transvec_mul_mul_list_transvec
     rcases exists_isTwoBlockDiagonal_of_ne_zero M' hM' with ⟨L, L', hLL'⟩
     refine ⟨L, ⟨inl i, inr unit, by simp, 1⟩::L', ?_⟩
     simp only [← Matrix.mul_assoc, toMatrix_mk, List.prod_cons, List.map]
-    rw [Matrix.mul_assoc (L.map toMatrix).prod]
-    exact hLL'
+    rwa [Matrix.mul_assoc (L.map toMatrix).prod]
 
 /-- Inductive step for the reduction: if one knows that any size `r` matrix can be reduced to
 diagonal form by elementary operations, then one deduces it for matrices over `Fin r ⊕ Unit`. -/
