@@ -324,23 +324,19 @@ theorem condProb_iUnion_le [Countable ι] (P : Measure[mΩ₀] Ω) (u : ι → S
     P⸨⋃ i, u i | mΩ⸩ ≤ᵐ[P] ∑' i, P⸨u i | mΩ⸩ := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h, Filter.EventuallyLE.rfl]
-  apply condProb_le_of_forall_setLIntegral_le (by fun_prop)
-  intro t ht
-  simp only [ENNReal.tsum_apply]
-  rw [inter_iUnion, lintegral_tsum (by fun_prop)]
-  simp [setLIntegral_condProb hm _ _ ht, measure_iUnion_le _]
+  apply condProb_le_of_le_withDensity hm
+  rw [withDensity_tsum (by fun_prop)]
+  simp_rw [withDensity_condProb, ← trim_sum]
+  exact trim_mono hm Measure.restrict_iUnion_le
 
 theorem condProb_iUnion₀ [Countable ι] {u : ι → Set Ω} (hd : Pairwise (AEDisjoint P on u))
     (hu : ∀ i, NullMeasurableSet[mΩ₀] (u i) P) :
     P⸨⋃ i, u i | mΩ⸩ =ᵐ[P] ∑' i, P⸨u i | mΩ⸩ := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condProb hm (by fun_prop) ?_).symm
-  intro t ht
-  simp only [ENNReal.tsum_apply]
-  rw [lintegral_tsum (by fun_prop)]
-  simp [setLIntegral_condProb hm _ _ ht, ← Measure.restrict_apply (hm _ ht),
-    Measure.restrict_iUnion_apply_ae hd hu (hm _ ht)]
+  refine (ae_eq_condProb_of_withDensity_eq hm (by fun_prop) ?_).symm
+  rw [withDensity_tsum (by fun_prop)]
+  simp [withDensity_condProb, Measure.restrict_iUnion_ae hd hu, trim_sum]
 
 theorem condProb_iUnion [Countable ι] (P : Measure[mΩ₀] Ω) {u : ι → Set Ω}
     (hd : Pairwise (Disjoint on u)) (hu : ∀ i, MeasurableSet[mΩ₀] (u i)) :
@@ -405,9 +401,9 @@ theorem condProb_inter_add_sdiff₀ (s : Set Ω) (ht : NullMeasurableSet[mΩ₀]
     P⸨s ∩ t | mΩ⸩ + P⸨s \ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine ae_eq_condProb hm (by fun_prop) fun u hu ↦ ?_
-  simp [lintegral_add_left (measurable_condProb' mΩ P _), setLIntegral_condProb hm P _ hu,
-    ← inter_assoc, ← inter_sdiff_assoc, measure_inter_add_sdiff₀ _ ht]
+  apply ae_eq_condProb_of_withDensity_eq hm (by fun_prop)
+  rw [withDensity_add_left (by fun_prop), withDensity_condProb, withDensity_condProb,
+    ← trim_add, Measure.restrict_inter_add_sdiff₀ _ ht]
 
 theorem condProb_inter_add_sdiff (P : Measure[mΩ₀] Ω) (s : Set Ω) (ht : MeasurableSet[mΩ₀] t) :
     P⸨s ∩ t | mΩ⸩ + P⸨s \ t | mΩ⸩ =ᵐ[P] P⸨s | mΩ⸩ :=
