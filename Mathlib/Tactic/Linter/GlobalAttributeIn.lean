@@ -29,7 +29,7 @@ instance (X Y : TopCat.{u}) : CoeFun (X ⟶ Y) fun _ => X → Y where
 Despite the `in`, this makes `HasForget.instFunLike` a global instance.
 
 This seems to apply to all attributes. For example:
-```
+```lean +warning
 theorem what : False := sorry
 
 attribute [simp] what in

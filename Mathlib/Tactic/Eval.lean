@@ -28,7 +28,7 @@ namespace Mathlib.Meta
 `eval% x` evaluates the term `x : X` in the interpreter, and then injects the resulting expression.
 
 As an example:
-```
+```lean +warning
 example : 2^10 = eval% 2^10 := by
   -- goal is `2^10 = 1024`
   sorry
