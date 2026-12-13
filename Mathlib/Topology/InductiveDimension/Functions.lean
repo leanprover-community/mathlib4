@@ -28,7 +28,8 @@ open Set Topology TopologicalSpace
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (X) in
-/-- The small inductive dimension of a topological space, defined in terms of the
+/--
+The small inductive dimension of a topological space, defined in terms of the
 `HasSmallInductiveDimensionLT` predicate.
 
 If `X` is empty, its small inductive dimension is `⊥`. Otherwise, if `n : ℕ` is the smallest natural
