@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Monoid.Associated
 public import Mathlib.Algebra.Ring.Associated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoids with normalization functions, `gcd`, and `lcm`
 
@@ -28,35 +31,26 @@ This file defines extra structures on `CommMonoidWithZero`s.
 
 For the `NormalizedGCDMonoid` instances on `ℕ` and `ℤ`, see `Mathlib/Algebra/GCDMonoid/Nat.lean`.
 
-## Implementation Notes
+## Implementation notes
 
 * `NormalizationMonoid` is defined by assigning to each element a `normUnit` such that multiplying
   by that unit normalizes the monoid, and `normalize` is an idempotent function. This
   definition as currently implemented does casework on `0`.
-
 * `StrongNormalizationMonoid` further requires `normalize` to be a monoid homomorphism.
-
 * `GCDMonoid` contains the definitions of `gcd` and `lcm` with the usual properties. They are
   both determined up to a unit.
-
 * `IsGCDMonoid` is the predicate for the existence of a `GCDMonoid` structure.
-
 * `NormalizedGCDMonoid` extends `NormalizationMonoid`, so the `gcd` and `lcm` are always
   normalized. This makes `gcd`s of polynomials easier to work with, but excludes Euclidean domains,
   and monoids without zero.
-
 * `StrongNormalizedGCDMonoid` similarly extends `StrongNormalizationMonoid`.
-
 * `gcdMonoidOfGCD` and `normalizedGCDMonoidOfGCD` noncomputably construct a `GCDMonoid`
   (resp. `NormalizedGCDMonoid`) structure just from the `gcd` and its properties.
-
 * `gcdMonoidOfExistsGCD` and `normalizedGCDMonoidOfExistsGCD` noncomputably construct a
   `GCDMonoid` (resp. `NormalizedGCDMonoid`) structure just from a proof that any two elements
   have a (not necessarily normalized) `gcd`.
-
 * `gcdMonoidOfLCM` and `normalizedGCDMonoidOfLCM` noncomputably construct a `GCDMonoid`
   (resp. `NormalizedGCDMonoid`) structure just from the `lcm` and its properties.
-
 * `gcdMonoidOfExistsLCM` and `normalizedGCDMonoidOfExistsLCM` noncomputably construct a
   `GCDMonoid` (resp. `NormalizedGCDMonoid`) structure just from a proof that any two elements
   have a (not necessarily normalized) `lcm`.
@@ -72,7 +66,6 @@ divisibility, gcd, lcm, normalize
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 
@@ -162,7 +155,7 @@ theorem normalize_coe_units (u : αˣ) : normalize (u : α) = 1 := by simp [norm
 
 @[simp]
 theorem normalize_eq_zero {x : α} : normalize x = 0 ↔ x = 0 :=
-  ⟨fun hx => (associated_zero_iff_eq_zero x).1 <| hx ▸ associated_normalize _, by
+  ⟨fun hx => associated_zero_iff.1 <| hx ▸ associated_normalize _, by
     rintro rfl; exact normalize_zero⟩
 
 theorem normalize_eq_one {x : α} : normalize x = 1 ↔ IsUnit x where
@@ -575,11 +568,13 @@ theorem dvd_mul_gcd_of_dvd_mul [GCDMonoid α] {m n k : α} (H : k ∣ m * n) : k
 theorem dvd_mul_gcd_iff_dvd_mul [GCDMonoid α] {m n k : α} : k ∣ m * gcd k n ↔ k ∣ m * n :=
   ⟨fun h => h.trans (mul_dvd_mul dvd_rfl (gcd_dvd_right k n)), dvd_mul_gcd_of_dvd_mul⟩
 
-/-- Represent a divisor of `m * n` as a product of a divisor of `m` and a divisor of `n`.
+/--
+Represent a divisor of `m * n` as a product of a divisor of `m` and a divisor of `n`.
 
 Note: In general, this representation is highly non-unique.
 
-See `Nat.dvdProdDvdOfDvdProd` for a constructive version on `ℕ`. -/
+See `Nat.dvdProdDvdOfDvdProd` for a constructive version on `ℕ`.
+-/
 instance [h : IsGCDMonoid α] : DecompositionMonoid α where
   primal k m n H := by
     cases h
@@ -787,7 +782,7 @@ theorem lcm_eq_zero_iff [GCDMonoid α] (a b : α) : lcm a b = 0 ↔ a = 0 ∨ b 
   Iff.intro
     (fun h : lcm a b = 0 => by
       have : Associated (a * b) 0 := (gcd_mul_lcm a b).symm.trans <| by rw [h, mul_zero]
-      rwa [← mul_eq_zero, ← associated_zero_iff_eq_zero])
+      rwa [← mul_eq_zero, ← associated_zero_iff])
     (by rintro (rfl | rfl) <;> [apply lcm_zero_left; apply lcm_zero_right])
 
 theorem lcm_ne_zero_iff [GCDMonoid α] {a b : α} : lcm a b ≠ 0 ↔ a ≠ 0 ∧ b ≠ 0 := by
@@ -1119,7 +1114,7 @@ noncomputable def gcdMonoidOfGCD [DecidableEq α] (gcd : α → α → α)
       have h := (Classical.choose_spec ((gcd_dvd_left a 0).trans (Dvd.intro 0 rfl))).symm
       have a0' : gcd a 0 ≠ 0 := by
         contrapose a0
-        rw [← associated_zero_iff_eq_zero, ← a0]
+        rw [← associated_zero_iff, ← a0]
         exact associated_of_dvd_dvd (dvd_gcd (dvd_refl a) (dvd_zero a)) (gcd_dvd_left _ _)
       apply Or.resolve_left (mul_eq_zero.1 _) a0'
       rw [h, mul_zero] }

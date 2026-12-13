@@ -25,7 +25,6 @@ understood to entail having a bottom and a top element.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory
@@ -91,14 +90,12 @@ def Hom.Simps.hom (X Y : BddLat.{u}) (f : Hom X Y) :=
 
 initialize_simps_projections Hom (hom' → hom)
 
-@[simp]
 lemma hom_id {X : Lat} : (𝟙 X : X ⟶ X).hom = LatticeHom.id _ := rfl
 
 /- Provided for rewriting. -/
 lemma id_apply (X : Lat) (x : X) :
     (𝟙 X : X ⟶ X) x = x := by simp
 
-@[simp]
 lemma hom_comp {X Y Z : Lat} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).hom = g.hom.comp f.hom := rfl
 
@@ -167,8 +164,8 @@ theorem forget_semilatInf_partOrd_eq_forget_bddOrd_partOrd :
 between them. -/
 @[simps]
 def Iso.mk {α β : BddLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toBoundedLatticeHom
+  inv := ofHom e.symm.toBoundedLatticeHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 
