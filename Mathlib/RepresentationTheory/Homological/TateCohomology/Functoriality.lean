@@ -69,7 +69,7 @@ lemma cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {P : Rep R Q}
 
 @[simp]
 lemma cochainsMap_id : cochainsMap (MulEquiv.refl G) (𝟙 M) = 𝟙 _ := by
-  simp [cochainsMap, Representation.IntertwiningMap.mk_id]
+  simp [cochainsMap]
 
 /-- The map `tateCohomology M n ⟶ tateCohomology N n` on `n`-th Tate cohomology induced by a group
 isomorphism `e : G ≃* H` and a representation morphism `φ : M ⟶ Res e N`. -/
