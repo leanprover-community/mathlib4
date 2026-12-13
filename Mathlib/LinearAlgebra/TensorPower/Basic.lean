@@ -235,9 +235,11 @@ instance gsemiring : DirectSum.GSemiring fun i => ⨂[R]^i M :=
 example : Semiring (⨁ n : ℕ, ⨂[R]^n M) := by infer_instance
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The tensor powers form a graded algebra.
+/--
+The tensor powers form a graded algebra.
 
-Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`. -/
+Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`.
+-/
 instance galgebra : DirectSum.GAlgebra R fun i => ⨂[R]^i M where
   toFun := (algebraMap₀ : R ≃ₗ[R] (⨂[R]^0) M).toLinearMap.toAddMonoidHom
   map_one := algebraMap₀_one

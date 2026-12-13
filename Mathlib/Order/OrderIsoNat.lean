@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Denumerable
 public import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation embeddings from the naturals
 
@@ -64,9 +67,11 @@ theorem not_acc (f : ((· > ·) : ℕ → ℕ → Prop) ↪r r) (k : ℕ) : ¬Ac
   rw [acc_iff_isEmpty_subtype_mem_range, not_isEmpty_iff]
   exact ⟨⟨f, k, rfl⟩⟩
 
-/-- A strict order relation is well-founded iff it doesn't have any infinite descending chain.
+/--
+A strict order relation is well-founded iff it doesn't have any infinite descending chain.
 
-See `wellFounded_iff_isEmpty_descending_chain` for a version which works on any relation. -/
+See `wellFounded_iff_isEmpty_descending_chain` for a version which works on any relation.
+-/
 theorem wellFounded_iff_isEmpty :
     WellFounded r ↔ IsEmpty (((· > ·) : ℕ → ℕ → Prop) ↪r r) where
   mp := fun ⟨h⟩ ↦ ⟨fun f ↦ f.not_acc 0 (h _)⟩

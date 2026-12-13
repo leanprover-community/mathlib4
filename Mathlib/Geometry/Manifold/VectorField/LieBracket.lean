@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie brackets of vector fields on manifolds
 
@@ -16,6 +19,7 @@ We define the Lie bracket of two vector fields, denoted with
 in the model space (through `extChartAt I x`).
 
 The main results are the following:
+
 * `VectorField.mpullback_mlieBracket` states that the pullback of the Lie bracket
   is the Lie bracket of the pullbacks.
 * `VectorField.leibniz_identity_mlieBracket` is the Leibniz (or Jacobi)
@@ -50,7 +54,7 @@ namespace VectorField
 
 section LieBracket
 
-/-! ### The Lie bracket of vector fields in manifolds -/
+/-! ## The Lie bracket of vector fields in manifolds -/
 
 variable {V W V₁ W₁ : Π (x : M), TangentSpace I x}
 
@@ -994,12 +998,15 @@ lemma _root_.ContMDiffOn.mlieBracketWithin_vectorField {m n : ℕ∞}
   fun x hx ↦ (hU x hx).mlieBracketWithin_vectorField (hV x hx) hs hx hmn
 
 /-- If two vector fields are `C^n` with `n ≥ m + 1`, then their Lie bracket is `C^m`. -/
-lemma _root_.ContDiff.mlieBracket_vectorField {m n : ℕ∞}
+lemma _root_.ContMDiff.mlieBracket_vectorField {m n : ℕ∞}
     [IsManifold I (n + 1) M] {U V : Π (x : M), TangentSpace I x}
     (hU : CMDiff n (T% U)) (hV : CMDiff n (T% V)) (hmn : minSmoothness 𝕜 (m + 1) ≤ n) :
     CMDiff m (T% (mlieBracket I U V)) := by
   simp only [← contMDiffOn_univ] at hU hV ⊢
   exact hU.mlieBracketWithin_vectorField hV uniqueMDiffOn_univ hmn
+
+@[deprecated (since := "2026-12-10")]
+alias _root_.ContDiff.mlieBracket_vectorField := ContMDiff.mlieBracket_vectorField
 
 end Invariance
 
