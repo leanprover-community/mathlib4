@@ -292,6 +292,7 @@ theorem char_ne_zero_of_finite (p : ℕ) [CharP R p] [Finite R] : p ≠ 0 := by
   exact absurd Nat.cast_injective (not_injective_infinite_finite ((↑) : ℕ → R))
 
 theorem ringChar_ne_zero_of_finite [Finite R] : ringChar R ≠ 0 :=
+  have := ringChar.charP
   char_ne_zero_of_finite R (ringChar R)
 
 end
@@ -303,9 +304,9 @@ variable (R) [Ring R] [NoZeroDivisors R] [Nontrivial R] [Finite R]
 theorem char_is_prime (p : ℕ) [CharP R p] : p.Prime :=
   Or.resolve_right (char_is_prime_or_zero R p) (char_ne_zero_of_finite R p)
 
-lemma prime_ringChar : Nat.Prime (ringChar R) := by
-  apply CharP.char_prime_of_ne_zero R
-  exact CharP.ringChar_ne_zero_of_finite R
+lemma prime_ringChar : Nat.Prime (ringChar R) :=
+  have := ringChar.charP
+  CharP.char_prime_of_ne_zero _ (CharP.ringChar_ne_zero_of_finite _)
 
 end Ring
 end CharP

@@ -107,7 +107,7 @@ lemma ringChar_of_prime_eq_zero [Nontrivial R] {p : ℕ} (hprime : Nat.Prime p)
 lemma charP_iff_prime_eq_zero [Nontrivial R] {p : ℕ} (hp : p.Prime) :
     CharP R p ↔ (p : R) = 0 :=
   ⟨fun _ => cast_eq_zero R p,
-   fun hp0 => (ringChar_of_prime_eq_zero hp hp0) ▸ inferInstance⟩
+   fun hp0 => (ringChar_of_prime_eq_zero hp hp0) ▸ ringChar.charP _⟩
 
 end NonAssocSemiring
 end CharP
@@ -183,9 +183,9 @@ namespace CharZero
 lemma charZero_iff_forall_prime_ne_zero [NonAssocRing R] [NoZeroDivisors R] [Nontrivial R] :
     CharZero R ↔ ∀ p : ℕ, p.Prime → (p : R) ≠ 0 := by
   refine ⟨fun h p hp => by simp [hp.ne_zero], fun h => ?_⟩
-  let p := ringChar R
-  cases CharP.char_is_prime_or_zero R p with
-  | inl hp => simpa using h p hp
+  have := ringChar.charP R
+  cases CharP.char_is_prime_or_zero R (ringChar R) with
+  | inl hp => simpa using h _ hp
   | inr h => have : CharP R 0 := h ▸ inferInstance; exact CharP.charP_to_charZero R
 
 end CharZero
