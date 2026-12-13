@@ -116,7 +116,7 @@ variable [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 /-- A product of nonzero factors is negative if and only if
 the number of negative factors is odd. -/
 lemma prod_neg_iff_odd_card_neg (hf : ∀ i ∈ s, f i ≠ 0) :
-    (∏ i ∈ s, f i) < 0 ↔ Odd (s.filter (fun i ↦ f i < 0)).card := by
+    ∏ i ∈ s, f i < 0 ↔ Odd #{i ∈ s | f i < 0} := by
   classical
   induction s using Finset.induction_on with
   | empty => simp
@@ -129,7 +129,7 @@ lemma prod_neg_iff_odd_card_neg (hf : ∀ i ∈ s, f i ≠ 0) :
 /-- A product of nonzero factors is positive if and only if
 the number of negative factors is even. -/
 lemma prod_pos_iff_even_card_neg (hf : ∀ i ∈ s, f i ≠ 0) :
-    0 < (∏ i ∈ s, f i) ↔ Even (s.filter (fun i ↦ f i < 0)).card := by
+    0 < ∏ i ∈ s, f i ↔ Even #{i ∈ s | f i < 0} := by
   rw [← Nat.not_odd_iff_even, ← prod_neg_iff_odd_card_neg hf, not_lt]
   exact ⟨le_of_lt, fun h ↦ lt_of_le_of_ne h (prod_ne_zero_iff.mpr hf).symm⟩
 
