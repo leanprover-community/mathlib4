@@ -10,6 +10,9 @@ public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Topology.UniformSpace.Basic
 public import Mathlib.Topology.UniformSpace.OfFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extended metric spaces
 
@@ -29,7 +32,6 @@ to `EMetricSpace` at the end.
 -/
 
 @[expose] public section
-
 
 assert_not_exists Nat.instLocallyFiniteOrder IsUniformEmbedding.prod TendstoUniformlyOnFilter
 
@@ -103,7 +105,8 @@ to the original one. -/
     ⟨ε / 2, ENNReal.half_pos ε0.ne', fun _ h₁ _ h₂ =>
       (ENNReal.add_lt_add h₁ h₂).trans_eq (ENNReal.add_halves _)⟩) basis
 
-/-- A pseudo extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist`
+/--
+A pseudo extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist`
 satisfying reflexivity `edist x x = 0`, commutativity `edist x y = edist y x`, and the triangle
 inequality `edist x z ≤ edist x y + edist y z`.
 
@@ -118,7 +121,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 ensures that we do not get a diamond when doing
 `[PseudoEMetricSpace α] [PseudoEMetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 class PseudoEMetricSpace (α : Type u) : Type u extends EDist α where
   edist_self : ∀ x : α, edist x x = 0
   edist_comm : ∀ x y : α, edist x y = edist y x
@@ -160,7 +163,7 @@ theorem uniformSpace_edist :
 
 theorem uniformity_basis_edist :
     (𝓤 α).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) fun ε => { p : α × α | edist p.1 p.2 < ε } :=
-  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ _ _ _ _ _
+  (@uniformSpace_edist α _).symm ▸ UniformSpace.hasBasis_ofFun ⟨1, one_pos⟩ ..
 
 theorem Metric.nhds_basis_eball : (𝓝 x).HasBasis (fun ε : ℝ≥0∞ => 0 < ε) (Metric.eball x) :=
   nhds_basis_uniformity uniformity_basis_edist
@@ -196,8 +199,8 @@ theorem EMetric.isOpen_iff : IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, eball x ε �
 end
 
 /-- A `WeakPseudoEMetricSpace` is a topological space endowed with a `ℝ≥0∞`-value distance `edist`
-which is *almost* an extended pseudometric space: the `edist` is reflexive, commutative and
-satisfies the triangle inequality, but the topology on `α` need not *equal* the topology induced
+which is _almost_ an extended pseudometric space: the `edist` is reflexive, commutative and
+satisfies the triangle inequality, but the topology on `α` need not _equal_ the topology induced
 by the `edist`. (It must be at least as fine, and agree with it on eballs of finite radius.)
 
 This generalises both pseudo extended metric spaces and `ℝ≥0∞` (which have an extended distance,
@@ -290,11 +293,13 @@ section
 
 variable [PseudoEMetricSpace α]
 
-/-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
 
 For specific bases see `uniformity_basis_edist`, `uniformity_basis_edist'`,
-`uniformity_basis_edist_nnreal`, and `uniformity_basis_edist_inv_nat`. -/
+`uniformity_basis_edist_nnreal`, and `uniformity_basis_edist_inv_nat`.
+-/
 protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
     {f : β → ℝ≥0∞} (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
     (𝓤 α).HasBasis p fun x => { p : α × α | edist p.1 p.2 < f x } := by
@@ -305,10 +310,12 @@ protected theorem EMetric.mk_uniformity_basis {β : Type*} {p : β → Prop}
     exact ⟨i, hi, fun x hx => hε <| lt_of_lt_of_le hx.out H⟩
   · exact fun ⟨i, hi, H⟩ => ⟨f i, hf₀ i hi, H⟩
 
-/-- Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
+/--
+Given `f : β → ℝ≥0∞`, if `f` sends `{i | p i}` to a set of positive numbers
 accumulating to zero, then closed `f i`-neighborhoods of the diagonal form a basis of `𝓤 α`.
 
-For specific bases see `uniformity_basis_edist_le` and `uniformity_basis_edist_le'`. -/
+For specific bases see `uniformity_basis_edist_le` and `uniformity_basis_edist_le'`.
+-/
 protected theorem EMetric.mk_uniformity_basis_le {β : Type*} {p : β → Prop} {f : β → ℝ≥0∞}
     (hf₀ : ∀ x, p x → 0 < f x) (hf : ∀ ε, 0 < ε → ∃ x, p x ∧ f x ≤ ε) :
     (𝓤 α).HasBasis p fun x => { p : α × α | edist p.1 p.2 ≤ f x } := by
@@ -401,9 +408,9 @@ open EMetric
 /-- Auxiliary function to replace the uniformity on a pseudoemetric space with
 a uniformity which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct a pseudoemetric space with a
-specified uniformity. See Note [forgetful inheritance] explaining why having definitionally
+specified uniformity. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right uniformity is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev PseudoEMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : PseudoEMetricSpace α)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoEMetricSpace α where
@@ -415,7 +422,7 @@ abbrev PseudoEMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : Pseu
   uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist α _)
 
 /-- The extended pseudometric induced by a function taking values in a pseudoemetric space.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev PseudoEMetricSpace.induced {α β} (f : α → β) (m : PseudoEMetricSpace β) :
     PseudoEMetricSpace α where
   edist x y := edist (f x) (f y)
@@ -760,27 +767,28 @@ open Metric
 
 @[simp]
 theorem preimage_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (eball a.1 r) = eball a r :=
+    Subtype.val ⁻¹' (eball a.val r) = eball a r :=
   rfl
 
 @[simp]
 theorem preimage_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val ⁻¹' (closedEBall a.1 r) = closedEBall a r :=
+    Subtype.val ⁻¹' (closedEBall a.val r) = closedEBall a r :=
   rfl
 
 @[simp]
 theorem image_eball (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (eball a r) = eball a.1 r ∩ {a | p a} := by
+    Subtype.val '' (eball a r) = eball a.val r ∩ {a | p a} := by
   rw [← preimage_eball, image_preimage_eq_inter_range, range_val_subtype]
 
 @[simp]
 theorem image_closedEBall (a : {a // p a}) (r : ℝ≥0∞) :
-    Subtype.val '' (closedEBall a r) = closedEBall a.1 r ∩ {a | p a} := by
+    Subtype.val '' (closedEBall a r) = closedEBall a.val r ∩ {a | p a} := by
   rw [← preimage_closedEBall, image_preimage_eq_inter_range, range_val_subtype]
 
 end Subtype
 
-/-- An extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist` satisfying
+/--
+An extended metric space is a type endowed with a `ℝ≥0∞`-valued distance `edist` satisfying
 `edist x y = 0 ↔ x = y`, commutativity `edist x y = edist y x`, and the triangle inequality
 `edist x z ≤ edist x y + edist y z`.
 
@@ -794,7 +802,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 This e.g. ensures that we do not get a diamond when doing
 `[EMetricSpace α] [EMetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 class EMetricSpace (α : Type u) : Type u extends PseudoEMetricSpace α where
   eq_of_edist_eq_zero : ∀ {x y : α}, edist x y = 0 → x = y
 
@@ -856,9 +864,9 @@ theorem eq_of_forall_edist_le {x y : γ} (h : ∀ ε > 0, edist x y ≤ ε) : x 
 /-- Auxiliary function to replace the uniformity on an emetric space with
 a uniformity which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct an emetric space with a
-specified uniformity. See Note [forgetful inheritance] explaining why having definitionally
+specified uniformity. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right uniformity is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev EMetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : EMetricSpace γ)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : EMetricSpace γ where
@@ -873,9 +881,9 @@ abbrev EMetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : EMetricSpa
 /-- Auxiliary function to replace the topology on an emetric space with
 a topology which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct an emetric space with a
-specified topology. See Note [forgetful inheritance] explaining why having definitionally
+specified topology. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right topology is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev EMetricSpace.replaceTopology {γ} [T : TopologicalSpace γ] (m : EMetricSpace γ)
     (H : T = m.toUniformSpace.toTopologicalSpace) : EMetricSpace γ where
@@ -888,7 +896,7 @@ abbrev EMetricSpace.replaceTopology {γ} [T : TopologicalSpace γ] (m : EMetricS
   uniformity_edist := PseudoEMetricSpace.uniformity_edist
 
 /-- The extended metric induced by an injective function taking values in an emetric space.
-See Note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev EMetricSpace.induced {γ β} (f : γ → β) (hf : Function.Injective f) (m : EMetricSpace β) :
     EMetricSpace γ :=
   { PseudoEMetricSpace.induced f m.toPseudoEMetricSpace with
@@ -912,11 +920,10 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
   PseudoEMetricSpace.uniformity_edist
 
 /-!
-### `Additive`, `Multiplicative`
+## `Additive`, `Multiplicative`
 
 The distance on those type synonyms is inherited without change.
 -/
-
 
 open Additive Multiplicative
 
@@ -951,11 +958,10 @@ instance [EMetricSpace X] : EMetricSpace (Additive X) := ‹EMetricSpace X›
 instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X›
 
 /-!
-### Order dual
+## Order dual
 
 The distance on this type synonym is inherited without change.
 -/
-
 
 open OrderDual
 

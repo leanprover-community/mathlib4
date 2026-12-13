@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Ideal.Nonunits
 public import Mathlib.RingTheory.Ideal.Prod
 public import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Principal ideal rings, principal ideal domains, and Bézout rings
 
@@ -26,20 +29,18 @@ Note that for principal ideal domains, one should use
 `[IsDomain R] [IsPrincipalIdealRing R]`. There is no explicit definition of a PID.
 Theorems about PID's are in the `PrincipalIdealRing` namespace.
 
-- `IsBezout`: the predicate saying that every finitely generated left ideal is principal.
-- `generator`: a generator of a principal ideal (or more generally submodule)
-- `to_uniqueFactorizationMonoid`: a PID is a unique factorization domain
+* `IsBezout`: the predicate saying that every finitely generated left ideal is principal.
+* `generator`: a generator of a principal ideal (or more generally submodule)
+* `to_uniqueFactorizationMonoid`: a PID is a unique factorization domain
 
 ## Main results
 
-- `Ideal.IsPrime.to_maximal_ideal`: a non-zero prime ideal in a PID is maximal.
-- `EuclideanDomain.instIsPrincipalIdealRing`: a Euclidean domain is a PID.
-- `IsBezout.nonemptyGCDMonoid`: Every Bézout domain is a GCD domain.
-
+* `Ideal.IsPrime.to_maximal_ideal`: a non-zero prime ideal in a PID is maximal.
+* `EuclideanDomain.instIsPrincipalIdealRing`: a Euclidean domain is a PID.
+* `IsBezout.nonemptyGCDMonoid`: Every Bézout domain is a GCD domain.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -139,7 +140,7 @@ theorem prime_generator_of_isPrime (S : Ideal R) [S.IsPrincipal] [is_prime : S.I
     (ne_bot : S ≠ ⊥) : Prime (generator S) :=
   ⟨fun h => ne_bot ((eq_bot_iff_generator_eq_zero S).2 h), fun h =>
     is_prime.ne_top (S.eq_top_of_isUnit_mem (generator_mem S) h), fun _ _ => by
-    simpa only [← mem_iff_generator_dvd S] using is_prime.2⟩
+    simpa only [← mem_iff_generator_dvd S] using is_prime.mem_or_mem'⟩
 
 -- Note that the converse may not hold if `ϕ` is not injective.
 theorem generator_map_dvd_of_mem {N : Submodule R M} (ϕ : M →ₗ[R] R) [(N.map ϕ).IsPrincipal] {x : M}
@@ -176,9 +177,11 @@ instance span_pair_isPrincipal [IsBezout R] (x y : R) : (Ideal.span {x, y}).IsPr
 
 variable (x y : R) [(Ideal.span {x, y}).IsPrincipal]
 
-/-- A choice of gcd of two elements in a Bézout domain.
+/--
+A choice of gcd of two elements in a Bézout domain.
 
-Note that the choice is usually not unique. -/
+Note that the choice is usually not unique.
+-/
 noncomputable def gcd : R := Submodule.IsPrincipal.generator (Ideal.span {x, y})
 
 theorem span_gcd : Ideal.span {gcd x y} = Ideal.span {x, y} :=
@@ -257,7 +260,7 @@ open Submodule.IsPrincipal Ideal
 theorem to_maximal_ideal [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {S : Ideal R}
     [hpi : IsPrime S] (hS : S ≠ ⊥) : IsMaximal S :=
   isMaximal_iff.2
-    ⟨(ne_top_iff_one S).1 hpi.1, by
+    ⟨(ne_top_iff_one S).1 hpi.ne_top', by
       intro T x hST hxS hxT
       obtain ⟨z, hz⟩ := (mem_iff_generator_dvd _).1 (hST <| generator_mem S)
       cases hpi.mem_or_mem (show generator T * z ∈ S from hz ▸ generator_mem S) with
@@ -314,7 +317,7 @@ open IsPrincipalIdealRing
 
 theorem isMaximal_of_irreducible [CommSemiring R] [IsPrincipalIdealRing R] {p : R}
     (hp : Irreducible p) : Ideal.IsMaximal (span R ({p} : Set R)) :=
-  ⟨⟨mt Ideal.span_singleton_eq_top.1 hp.1, fun I hI => by
+  ⟨⟨mt Ideal.span_singleton_eq_top.1 hp.not_isUnit, fun I hI => by
       rcases principal I with ⟨a, rfl⟩
       rw [Ideal.submodule_span_eq, Ideal.span_singleton_eq_top]
       rcases Ideal.span_singleton_le_span_singleton.1 (le_of_lt hI) with ⟨b, rfl⟩
@@ -379,7 +382,7 @@ section Surjective
 open Submodule
 
 variable {S N F : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N] [Semiring S]
-variable [Module R M] [Module R N] [FunLike F R S] [RingHomClass F R S]
+variable [Module R M] [Module R N]
 
 theorem Submodule.IsPrincipal.map (f : M →ₗ[R] N) {S : Submodule R M}
     (hI : IsPrincipal S) : IsPrincipal (map f S) :=
@@ -391,21 +394,22 @@ theorem Submodule.IsPrincipal.of_comap (f : M →ₗ[R] N) (hf : Function.Surjec
   rw [← Submodule.map_comap_eq_of_surjective hf S]
   exact hI.map f
 
-theorem Submodule.IsPrincipal.map_ringHom (f : F) {I : Ideal R}
-    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) :=
-  ⟨⟨f (IsPrincipal.generator I), by
-      rw [Ideal.submodule_span_eq, ← Set.image_singleton, ← Ideal.map_span,
-      Ideal.span_singleton_generator]⟩⟩
+theorem Submodule.IsPrincipal.map_ringHom (f : R →+* S) {I : Ideal R}
+    (hI : IsPrincipal I) : IsPrincipal (Ideal.map f I) := by
+  use f (IsPrincipal.generator I)
+  rw [Ideal.submodule_span_eq, ← Set.image_singleton, ← Ideal.map_span,
+    Ideal.span_singleton_generator]
 
-theorem Ideal.IsPrincipal.of_comap (f : F) (hf : Function.Surjective f) (I : Ideal S)
+theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) (I : Ideal S)
     [hI : IsPrincipal (I.comap f)] : IsPrincipal I := by
   rw [← map_comap_of_surjective f hf I]
   exact hI.map_ringHom f
 
 /-- The surjective image of a principal ideal ring is again a principal ideal ring. -/
-theorem IsPrincipalIdealRing.of_surjective [IsPrincipalIdealRing R] (f : F)
+theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F R S]
+    [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
-  ⟨fun I => Ideal.IsPrincipal.of_comap f hf I⟩
+  ⟨fun I => Ideal.IsPrincipal.of_comap (RingHomClass.toRingHom f) hf I⟩
 
 theorem isPrincipalIdealRing_prod_iff :
     IsPrincipalIdealRing (R × S) ↔ IsPrincipalIdealRing R ∧ IsPrincipalIdealRing S where
@@ -522,11 +526,13 @@ variable {R}
 theorem nonPrincipals_eq_empty_iff : nonPrincipals R = ∅ ↔ IsPrincipalIdealRing R := by
   simp [Set.eq_empty_iff_forall_notMem, isPrincipalIdealRing_iff]
 
-/-- Any chain in the set of non-principal ideals has an upper bound which is non-principal.
+/--
+Any chain in the set of non-principal ideals has an upper bound which is non-principal.
 (Namely, the union of the chain is such an upper bound.)
 
 If you want the existence of a maximal non-principal ideal see
-`Ideal.exists_maximal_not_isPrincipal`. -/
+`Ideal.exists_maximal_not_isPrincipal`.
+-/
 theorem nonPrincipals_zorn (hR : ¬IsPrincipalIdealRing R) (c : Set (Ideal R))
     (hs : c ⊆ nonPrincipals R) (hchain : IsChain (· ≤ ·) c) :
     ∃ I ∈ nonPrincipals R, ∀ J ∈ c, J ≤ I := by

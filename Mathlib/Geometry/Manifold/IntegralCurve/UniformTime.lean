@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform time lemma for the global existence of integral curves
 
@@ -18,7 +21,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012]
+* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.]
 
 ## Tags
 
@@ -44,8 +47,10 @@ curves with the same starting point. -/
 lemma eqOn_of_isMIntegralCurveOn_Ioo [BoundarylessManifold I M]
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M))) {x : M}
     (γ : ℝ → ℝ → M) (hγx : ∀ a, γ a 0 = x) (hγ : ∀ a > 0, IsMIntegralCurveOn (γ a) v (Ioo (-a) a))
-    {a a' : ℝ} (hpos : 0 < a') (hle : a' ≤ a) :
+    {a a' : ℝ} (hle : a' ≤ a) :
     EqOn (γ a') (γ a) (Ioo (-a') a') := by
+  rcases le_or_gt a' 0 with ha' | hpos
+  · simp [Ioo_eq_empty_of_le (by linarith : a' ≤ -a')]
   apply isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless _ hv
     (hγ a' (by positivity)) ((hγ a (lt_of_lt_of_le hpos hle)).mono _)
     (by rw [hγx a, hγx a'])
@@ -63,9 +68,8 @@ lemma eqOn_abs_add_one_of_isMIntegralCurveOn_Ioo [BoundarylessManifold I M]
   intro t ht
   by_cases! hlt : |t| + 1 < a
   · exact eqOn_of_isMIntegralCurveOn_Ioo hv γ hγx hγ
-      (by positivity) hlt.le (abs_lt.mp <| lt_add_one _)
-  · exact eqOn_of_isMIntegralCurveOn_Ioo hv γ hγx hγ
-      (neg_lt_self_iff.mp <| lt_trans ht.1 ht.2) hlt ht |>.symm
+      hlt.le (abs_lt.mp <| lt_add_one _)
+  · exact eqOn_of_isMIntegralCurveOn_Ioo hv γ hγx hγ hlt ht |>.symm
 
 /-- For a family of integral curves `γ : ℝ → ℝ → M` with the same starting point `γ 0 = x` such that
 each `γ a` is defined on `Ioo (-a) a`, the function `γ_ext := fun t ↦ γ (|t| + 1) t` is a global
@@ -124,14 +128,16 @@ lemma eqOn_piecewise_of_isMIntegralCurveOn_Ioo [BoundarylessManifold I M]
     (hγ'.mono (Ioo_subset_Ioo (le_max_right ..) (min_le_right ..))) h
   exact ⟨max_lt ht₀.1.1 ht₀.2.1, lt_min ht₀.1.2 ht₀.2.2⟩
 
-/-- The extension of an integral curve by another integral curve is an integral curve.
+/--
+The extension of an integral curve by another integral curve is an integral curve.
 
 If two integral curves are defined on overlapping open intervals, and they agree at a point in
 their common domain, then they can be patched together to form a longer integral curve.
 
 This is stated for manifolds without boundary for simplicity. We actually only need to assume that
 the images of `γ` and `γ'` lie in the interior of the manifold.
-TODO: Generalise to manifolds with boundary. -/
+TODO: Generalise to manifolds with boundary.
+-/
 lemma isMIntegralCurveOn_piecewise [BoundarylessManifold I M]
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     {a b a' b' : ℝ} (hγ : IsMIntegralCurveOn γ v (Ioo a b))
@@ -163,7 +169,7 @@ lemma isMIntegralCurveOn_piecewise [BoundarylessManifold I M]
 least on an open interval `Ioo (-ε) ε`, then every point on `M` has a global integral curve
 passing through it.
 
-See Lemma 9.15, [J.M. Lee (2012)][lee2012]. -/
+See Lemma 9.15, {cite "lee2012"}[J.M. Lee (2012)]. -/
 lemma exists_isMIntegralCurve_of_isMIntegralCurveOn [BoundarylessManifold I M]
     {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
