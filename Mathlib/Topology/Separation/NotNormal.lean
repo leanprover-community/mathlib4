@@ -5,7 +5,7 @@ Authors: Yury Kudryashov, Tian Chen
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Topology.Separation.Regular
 
 set_option doc.verso true

@@ -6,7 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.SetTheory.Cardinal.Aleph
 
 import Mathlib.Algebra.Module.Card
 import Mathlib.SetTheory.Cardinal.CountableCover
