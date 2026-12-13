@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Path
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Path connectedness
 
@@ -56,7 +59,6 @@ open Topology Filter unitInterval Set Function Pointwise Fin
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y z : X} {ι : Type*}
 
 /-! ### Being joined by a path -/
-
 
 /-- The relation "being joined by a path". This is an equivalence relation. -/
 def Joined (x y : X) : Prop :=
@@ -168,7 +170,6 @@ end ZerothHomotopy
 variable {X}
 
 /-! ### Being joined by a path inside a set -/
-
 
 /-- The relation "being joined by a path in `F`". Not quite an equivalence relation since it's not
 reflexive for points that do not belong to `F`. -/
@@ -407,7 +408,6 @@ instance Subgroup.Normal.pathComponentOne (G : Type*) [Group G] [TopologicalSpac
 
 /-! ### Path connected sets -/
 
-
 /-- A set `F` is path connected if it contains a point that can be joined to all other in `F`. -/
 def IsPathConnected (F : Set X) : Prop :=
   ∃ x ∈ F, ∀ ⦃y⦄, y ∈ F → JoinedIn F x y
@@ -571,7 +571,6 @@ theorem IsPathConnected.exists_path_through_family' {n : ℕ}
 
 /-! ### Path connected spaces -/
 
-
 /-- A topological space is path-connected if it is non-empty and every two points can be
 joined by a continuous path. -/
 @[mk_iff]
@@ -727,10 +726,12 @@ instance (priority := 100) PathConnectedSpace.connectedSpace [PathConnectedSpace
   rw [← univ_subset_iff]
   exact (by simpa using hx : pathComponent x = univ) ▸ pathComponent_subset_component x
 
-/-- A path-connected set is connected.
+/--
+A path-connected set is connected.
 
 (See `Counterexamples.TopologistsSineCurve` for the standard counterexample showing that the
-converse is false.) -/
+converse is false.)
+-/
 theorem IsPathConnected.isConnected (hF : IsPathConnected F) : IsConnected F := by
   rw [isConnected_iff_connectedSpace]
   rw [isPathConnected_iff_pathConnectedSpace] at hF

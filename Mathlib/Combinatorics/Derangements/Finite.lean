@@ -11,6 +11,9 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derangements on fintypes
 
@@ -29,7 +32,6 @@ This file contains lemmas that describe the cardinality of `derangements α` whe
 -/
 
 @[expose] public section
-
 
 open derangements Equiv Fintype
 
