@@ -39,13 +39,9 @@ section CommRing
 variable {n : ℕ} {K : Type*} [CommRing K] {μ : K} (h : IsPrimitiveRoot μ n)
 include h
 
-/-- `μ` is integral over `ℤ`. -/
-theorem isIntegral (hpos : 0 < n) : IsIntegral ℤ μ := by
-  use X ^ n - 1
-  constructor
-  · exact monic_X_pow_sub_C 1 (ne_of_lt hpos).symm
-  · simp only [((IsPrimitiveRoot.iff_def μ n).mp h).left, eval₂_one, eval₂_X_pow, eval₂_sub,
-      sub_self]
+/-- A primitive root of unity is integral over any commutative ring. -/
+theorem isIntegral {R : Type*} [CommRing R] [Algebra R K] (hpos : 0 < n) : IsIntegral R μ :=
+  ⟨X ^ n - 1, monic_X_pow_sub_C 1 hpos.ne', by simp [h.pow_eq_one]⟩
 
 section IsDomain
 
