@@ -136,41 +136,30 @@ theorem measurable_condLExp' (mΩ : MeasurableSpace Ω) (P : Measure[mΩ₀] Ω)
 
 variable (hm : mΩ ≤ mΩ₀)
 
+theorem withDensity_condLExp (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (X : Ω → ℝ≥0∞) :
+    (P.trim hm).withDensity P⁻[X|mΩ] = (P.withDensity X).trim hm := by
+  by_cases hX : Measurable[mΩ] X
+  · rw [condLExp_eq_self hm P hX, trim_withDensity hm hX]
+  have h := (withDensity_absolutelyContinuous P X).trim hm
+  have := sfinite_of_absolutelyContinuous h
+  rw [condLExp_of_not_sub_sigma_measurable hm P hX, withDensity_rnDeriv_eq _ _ h]
+
+theorem condLExp_ae_eq_rnDeriv (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (X : Ω → ℝ≥0∞) :
+    P⁻[X|mΩ] =ᵐ[P.trim hm] ∂((P.withDensity X).trim hm)/∂(P.trim hm) := by
+  grw [← withDensity_condLExp hm P X, rnDeriv_withDensity _ (measurable_condLExp _ _ _)]
+
+theorem setLIntegral_condLExp_trim (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)]
+    (X : Ω → ℝ≥0∞) {s : Set Ω} (hs : MeasurableSet[mΩ] s) :
+    ∫⁻ ω in s, P⁻[X|mΩ] ω ∂P.trim hm = ∫⁻ ω in s, X ω ∂P := by
+  rw [← withDensity_apply _ hs, withDensity_condLExp, trim_measurableSet_eq hm hs,
+    withDensity_apply _ (hm _ hs)]
+
 /-- The (Lebesgue) integral of the conditional (Lebesgue) expectation `P⁻[X|mΩ]` over an
 `mΩ`-measurable set is equal to the integral of `X` on that set. -/
 theorem setLIntegral_condLExp (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)]
     (X : Ω → ℝ≥0∞) {s : Set Ω} (hs : MeasurableSet[mΩ] s) :
     ∫⁻ ω in s, P⁻[X|mΩ] ω ∂P = ∫⁻ ω in s, X ω ∂P := by
-  by_cases hX : Measurable[mΩ] X
-  · simp [condLExp_eq_self hm _ hX]
-  have h := AbsolutelyContinuous.trim (withDensity_absolutelyContinuous P X) hm
-  have := sfinite_of_absolutelyContinuous h
-  rw [condLExp_of_not_sub_sigma_measurable hm _ hX, ← setLIntegral_trim hm (by fun_prop) hs,
-    setLIntegral_rnDeriv' h hs, trim_measurableSet_eq hm hs, withDensity_apply _ (hm s hs)]
-
-theorem setLIntegral_condLExp_trim (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)]
-    (X : Ω → ℝ≥0∞) {s : Set Ω} (hs : MeasurableSet[mΩ] s) :
-    ∫⁻ ω in s, P⁻[X|mΩ] ω ∂P.trim hm = ∫⁻ ω in s, X ω ∂P := by
-  rw [setLIntegral_trim hm (measurable_condLExp _ _ _) hs, setLIntegral_condLExp _ _ _ hs]
-
-theorem condLExp_le_of_forall_setLIntegral_le_trim
-    (h : ∀ s, MeasurableSet[mΩ] s → P s < ∞ → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P.trim hm) :
-    P⁻[X|mΩ] ≤ᵐ[P.trim hm] Y := by
-  by_cases hσ : SigmaFinite (P.trim hm)
-  · apply ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_condLExp _ _ _)
-    intro s hs hfin
-    rw [setLIntegral_condLExp_trim hm P X hs]
-    exact h s hs ((le_trim hm).trans_lt hfin)
-  · simp [condLExp_of_not_sigmaFinite hm hσ, Filter.EventuallyLE]
-
-theorem condLExp_le_of_forall_setLIntegral_le (hY : Measurable[mΩ] Y)
-    (h : ∀ s, MeasurableSet[mΩ] s → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P) :
-    P⁻[X|mΩ] ≤ᵐ[P] Y := by
-  by_cases hm : mΩ ≤ mΩ₀
-  · apply ae_le_of_ae_le_trim
-    apply condLExp_le_of_forall_setLIntegral_le_trim hm
-    exact fun s hs _ ↦ (h s hs).trans_eq (setLIntegral_trim hm hY hs).symm
-  · simp [condLExp_of_not_le hm, Filter.EventuallyLE]
+  rw [← setLIntegral_trim hm (measurable_condLExp _ _ _) hs, setLIntegral_condLExp_trim hm P X hs]
 
 theorem lintegral_condLExp (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)] (X : Ω → ℝ≥0∞) :
     ∫⁻ ω, P⁻[X|mΩ] ω ∂P = ∫⁻ ω, X ω ∂P := by
@@ -194,14 +183,53 @@ lemma condLExp_ne_top (mΩ : MeasurableSpace Ω) {f : Ω → ℝ≥0∞} (hf : �
     ∀ᵐ x ∂P, P⁻[f|mΩ] x ≠ ∞ :=
   (condLExp_lt_top mΩ hf).ne_of_lt
 
+theorem condLExp_le_of_forall_setLIntegral_le_trim
+    (h : ∀ s, MeasurableSet[mΩ] s → P s < ∞ → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P.trim hm) :
+    P⁻[X|mΩ] ≤ᵐ[P.trim hm] Y := by
+  by_cases hσ : SigmaFinite (P.trim hm)
+  · apply ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_condLExp _ _ _)
+    intro s hs hfin
+    rw [setLIntegral_condLExp_trim hm P X hs]
+    exact h s hs ((le_trim hm).trans_lt hfin)
+  · simp [condLExp_of_not_sigmaFinite hm hσ, Filter.EventuallyLE]
+
+theorem condLExp_le_of_forall_setLIntegral_le (hY : Measurable[mΩ] Y)
+    (h : ∀ s, MeasurableSet[mΩ] s → ∫⁻ ω in s, X ω ∂P ≤ ∫⁻ ω in s, Y ω ∂P) :
+    P⁻[X|mΩ] ≤ᵐ[P] Y := by
+  by_cases hm : mΩ ≤ mΩ₀
+  · apply ae_le_of_ae_le_trim
+    apply condLExp_le_of_forall_setLIntegral_le_trim hm
+    exact fun s hs _ ↦ (h s hs).trans_eq (setLIntegral_trim hm hY hs).symm
+  · simp [condLExp_of_not_le hm, Filter.EventuallyLE]
+
+theorem condLExp_le_of_le_withDensity
+    (h : (P.withDensity X).trim hm ≤ (P.trim hm).withDensity Y) :
+    P⁻[X|mΩ] ≤ᵐ[P] Y := by
+  refine ae_le_of_ae_le_trim <| condLExp_le_of_forall_setLIntegral_le_trim hm fun s hs _ ↦ ?_
+  simpa [hs, hm _ hs, trim_measurableSet_eq] using h s
+
+theorem le_condLExp_of_withDensity_le [SigmaFinite (P.trim hm)]
+    (hY : AEMeasurable[mΩ] Y (P.trim hm))
+    (h : (P.trim hm).withDensity Y ≤ (P.withDensity X).trim hm) :
+    Y ≤ᵐ[P] P⁻[X|mΩ] := by
+  apply ae_le_of_ae_le_trim
+  refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite₀ hY fun s hs _ ↦ ?_
+  rw [setLIntegral_condLExp_trim hm P X hs]
+  simpa [hs, hm _ hs, trim_measurableSet_eq] using h s
+
+theorem ae_eq_condLExp_of_withDensity_eq [SigmaFinite (P.trim hm)]
+    (hY : AEMeasurable[mΩ] Y (P.trim hm))
+    (h : (P.trim hm).withDensity Y = (P.withDensity X).trim hm) :
+    Y =ᵐ[P] P⁻[X|mΩ] := by
+  apply ae_eq_of_ae_eq_trim
+  rw [← withDensity_eq_iff_of_sigmaFinite hY (by fun_prop), withDensity_condLExp, h]
+
 theorem ae_eq_condLExp₀ [SigmaFinite (P.trim hm)] (hY : AEMeasurable[mΩ] Y (P.trim hm))
     (hXY : ∀ s, MeasurableSet[mΩ] s → ∫⁻ ω in s, Y ω ∂P = ∫⁻ ω in s, X ω ∂P) :
     Y =ᵐ[P] P⁻[X|mΩ] := by
-  apply ae_eq_of_ae_eq_trim
-  apply ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite₀ hY (by fun_prop)
-  intro s hs _
-  rw [setLIntegral_trim_ae hm hY hs, setLIntegral_condLExp_trim _ _ _ hs]
-  exact hXY s hs
+  apply ae_eq_condLExp_of_withDensity_eq hm hY
+  ext s hs
+  simp [hs, hm _ hs, setLIntegral_trim_ae hm hY, hXY s hs, trim_measurableSet_eq]
 
 /-- The conditional (Lebesgue) expectation `P⁻[X|mΩ]` is defined uniquely as an `mΩ`-measurable
 function up to `P`-ae equality by its (Lebesgue) integral over all `mΩ`-measurable sets. -/
@@ -263,10 +291,9 @@ theorem condLExp_bot (P : Measure[mΩ₀] Ω) [IsProbabilityMeasure P] (X : Ω �
 theorem condLExp_mono_ae (hXY : X ≤ᵐ[P] Y) :
     P⁻[X|mΩ] ≤ᵐ[P] P⁻[Y|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
-  · simp only [h, Filter.EventuallyLE.rfl]
-  apply condLExp_le_of_forall_setLIntegral_le (measurable_condLExp _ _ _)
-  intro s hs
-  simp [setLIntegral_condLExp hm P Y hs, lintegral_mono_ae (ae_restrict_of_ae hXY)]
+  · simp [h, Filter.EventuallyLE.rfl]
+  apply condLExp_le_of_le_withDensity hm
+  grw [withDensity_condLExp, trim_mono hm (withDensity_mono hXY)]
 
 /-- If `X ≤ Y` everywhere, then `P⁻[X|mΩ] ≤ᵐ[P] P⁻[Y|mΩ]`.
 
@@ -290,7 +317,7 @@ theorem condLExp_indicator (P : Measure[mΩ₀] Ω) (X : Ω → ℝ≥0∞) {t :
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
   refine (ae_eq_condLExp hm (by fun_prop) fun s hs ↦ ?_).symm
-  simp only [setLIntegral_indicator (hm _ ht), setLIntegral_condLExp hm P X (ht.inter hs)]
+  simp [setLIntegral_indicator (hm _ ht), setLIntegral_condLExp hm P X (ht.inter hs)]
 
 variable (mΩ : MeasurableSpace Ω) {P : Measure[mΩ₀] Ω} {X Y : Ω → ℝ≥0∞}
 
@@ -298,20 +325,17 @@ theorem condLExp_add_le (P : Measure[mΩ₀] Ω) (X Y : Ω → ℝ≥0∞) :
     P⁻[X|mΩ] + P⁻[Y|mΩ] ≤ᵐ[P] P⁻[X + Y|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h, Filter.EventuallyLE.rfl]
-  apply ae_le_of_ae_le_trim
-  apply ae_le_of_forall_setLIntegral_le_of_sigmaFinite (μ := P.trim hm) (by fun_prop)
-  intro s hs _
-  simp [lintegral_add_left (measurable_condLExp mΩ P _), setLIntegral_condLExp_trim hm _ _ hs,
-    le_lintegral_add]
+  apply le_condLExp_of_withDensity_le hm (by fun_prop)
+  grw [withDensity_add_left (by fun_prop), withDensity_condLExp, withDensity_condLExp, ← trim_add,
+    trim_mono hm (le_withDensity_add X Y)]
 
 theorem condLExp_add_left (Y : Ω → ℝ≥0∞) (hX : AEMeasurable[mΩ₀] X P) :
     P⁻[X + Y|mΩ] =ᵐ[P] P⁻[X|mΩ] + P⁻[Y|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condLExp hm (by fun_prop) ?_).symm
-  intro s hs
-  simp [lintegral_add_left (measurable_condLExp' mΩ P _), setLIntegral_condLExp hm _ _ hs,
-    lintegral_add_left' hX.restrict]
+  refine (ae_eq_condLExp_of_withDensity_eq hm (by fun_prop) ?_).symm
+  rw [withDensity_add_left (by fun_prop), withDensity_condLExp, withDensity_condLExp,
+    withDensity_add_left₀ hX, trim_add]
 
 theorem condLExp_add_right (X : Ω → ℝ≥0∞) (hY : AEMeasurable[mΩ₀] Y P) :
     P⁻[X + Y|mΩ] =ᵐ[P] P⁻[X|mΩ] + P⁻[Y|mΩ] := by
@@ -322,26 +346,23 @@ theorem condLExp_smul (hX : AEMeasurable[mΩ₀] X P) (c : ℝ≥0∞) :
     P⁻[c • X|mΩ] =ᵐ[P] c • P⁻[X|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condLExp hm (by fun_prop) fun s hs ↦ ?_).symm
-  simp [smul_eq_mul, lintegral_const_mul _ (measurable_condLExp' mΩ P X),
-    lintegral_const_mul'' _ hX.restrict, setLIntegral_condLExp hm P X hs]
+  refine (ae_eq_condLExp_of_withDensity_eq hm (by fun_prop) ?_).symm
+  rw [withDensity_smul _ (by fun_prop), withDensity_condLExp, withDensity_smul₀ _ hX, trim_smul]
 
 theorem condLExp_smul_le (P : Measure[mΩ₀] Ω) (X : Ω → ℝ≥0∞) (c : ℝ≥0∞) :
     c • P⁻[X|mΩ] ≤ᵐ[P] P⁻[c • X|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h, Filter.EventuallyLE.rfl]
-  apply ae_le_of_ae_le_trim
-  apply ae_le_of_forall_setLIntegral_le_of_sigmaFinite (μ := P.trim hm) (by fun_prop)
-  intro s hs _
-  simp [setLIntegral_condLExp_trim _ _ _ hs, lintegral_const_mul _ (measurable_condLExp _ P X),
-    lintegral_const_mul_le]
+  apply le_condLExp_of_withDensity_le hm (by fun_prop)
+  grw [withDensity_smul _ (by fun_prop), withDensity_condLExp, ← trim_smul,
+    trim_mono hm (le_withDensity_smul c X)]
 
 theorem condLExp_smul' (P : Measure[mΩ₀] Ω) (X : Ω → ℝ≥0∞) {c : ℝ≥0∞} (hc : c ≠ ∞) :
     P⁻[c • X|mΩ] =ᵐ[P] c • P⁻[X|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condLExp hm (by fun_prop) fun s hs ↦ ?_).symm
-  simp [smul_eq_mul, lintegral_const_mul' _ _ hc, setLIntegral_condLExp hm P X hs]
+  refine (ae_eq_condLExp_of_withDensity_eq hm (by fun_prop) ?_).symm
+  simp [withDensity_smul' _ _ hc, withDensity_condLExp, trim_smul]
 
 section Sum
 
@@ -352,11 +373,9 @@ theorem condLExp_tsum [Countable ι] {X : ι → Ω → ℝ≥0∞}
     P⁻[∑' i, X i|mΩ] =ᵐ[P] ∑' i, P⁻[X i|mΩ] := by
   rcases condLExp_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condLExp hm (by fun_prop) ?_).symm
-  intro s hs
-  simp only [ENNReal.tsum_apply]
-  repeat rw [lintegral_tsum (by fun_prop)]
-  simp [setLIntegral_condLExp hm P _ hs]
+  refine (ae_eq_condLExp_of_withDensity_eq hm (by fun_prop) ?_).symm
+  rw [withDensity_tsum (by fun_prop)]
+  simp [withDensity_condLExp, withDensity_tsum₀ hX, trim_sum]
 
 theorem condLExp_finsetSum {s : Finset ι} {X : ι → Ω → ℝ≥0∞}
     (hX : ∀ i ∈ s, AEMeasurable[mΩ₀] (X i) P) :
