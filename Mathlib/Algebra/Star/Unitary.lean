@@ -531,4 +531,3 @@ theorem IsStarProjection.conjugate_iff {R : Type*} [Monoid R] [StarMul R] {u p :
       _ = 1 * p * 1 := by rw [Unitary.star_mul_self_of_mem hu]
       _ = p := by simp
   rwa [h3] at h2
-
