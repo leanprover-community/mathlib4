@@ -248,6 +248,10 @@ theorem smul_im (r : ℝ) (z : K) : im (r • z) = r * im z := by
 theorem norm_ofReal (r : ℝ) : ‖(r : K)‖ = |r| :=
   norm_algebraMap' K r
 
+@[rclike_simps, norm_cast]
+theorem nnNorm_ofReal (r : ℝ) : ‖(r : K)‖₊ = ‖r‖₊ :=
+  nnNorm_algebraMap' K r
+
 @[simp]
 theorem re_ofReal_pow (a : ℝ) (n : ℕ) : re ((a : K) ^ n) = a ^ n := by
   rw [← ofReal_pow, @ofReal_re]
