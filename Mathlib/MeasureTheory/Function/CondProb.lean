@@ -139,6 +139,24 @@ variable (hm : mΩ ≤ mΩ₀)
 theorem condProb_univ (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] : P⸨univ | mΩ⸩ = 1 := by
   simp [condProb_of_measurableSet hm P .univ]
 
+theorem withDensity_condProb (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (s : Set Ω) :
+    (P.trim hm).withDensity P⸨s | mΩ⸩ = (P.restrict s).trim hm := by
+  by_cases hs : MeasurableSet[mΩ] s
+  · rw [condProb_of_measurableSet hm P hs, withDensity_indicator_one hs, restrict_trim hm P hs]
+  have h : (P.restrict s).trim hm ≪ P.trim hm := Measure.absolutelyContinuous_restrict.trim hm
+  have := sfinite_of_absolutelyContinuous h
+  rw [condProb_of_not_sub_sigma_measurableSet hm P hs, Measure.withDensity_rnDeriv_eq _ _ h]
+
+theorem condProb_ae_eq_rnDeriv (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (s : Set Ω) :
+    P⸨s | mΩ⸩ =ᵐ[P.trim hm] ∂((P.restrict s).trim hm)/∂(P.trim hm) := by
+  grw [← withDensity_condProb hm P s, Measure.rnDeriv_withDensity _ (measurable_condProb _ _ _)]
+
+theorem setLIntegral_condProb_trim (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)]
+    (s : Set Ω) (ht : MeasurableSet[mΩ] t) :
+    ∫⁻ ω in t, P⸨s | mΩ⸩ ω ∂P.trim hm = P (t ∩ s) := by
+  rw [← withDensity_apply _ ht, withDensity_condProb, trim_measurableSet_eq hm ht,
+    Measure.restrict_apply (hm _ ht)]
+
 /--
 The (Lebesgue) integral of the conditional probability `P⸨s | mΩ⸩` over an `mΩ`-measurable set
 `t` is equal to `P(t ∩ s)`
@@ -146,18 +164,22 @@ The (Lebesgue) integral of the conditional probability `P⸨s | mΩ⸩` over an 
 theorem setLIntegral_condProb (P : Measure[mΩ₀] Ω) [hσ : SigmaFinite (P.trim hm)]
     (s : Set Ω) (ht : MeasurableSet[mΩ] t) :
     ∫⁻ ω in t, P⸨s | mΩ⸩ ω ∂P = P (t ∩ s) := by
-  by_cases hs : MeasurableSet[mΩ] s
-  · simp [condProb_of_measurableSet hm P hs, hm _ hs, inter_comm]
-  have h : (P.restrict s).trim hm ≪ P.trim hm := Measure.absolutelyContinuous_restrict.trim hm
-  have := sfinite_of_absolutelyContinuous h
-  rw [condProb_of_not_sub_sigma_measurableSet hm P hs,
-    ← setLIntegral_trim hm (by fun_prop) ht, Measure.setLIntegral_rnDeriv' h ht,
-    trim_measurableSet_eq hm ht, Measure.restrict_apply (hm _ ht)]
+  rw [← setLIntegral_trim hm (measurable_condProb _ _ _) ht, setLIntegral_condProb_trim hm P s ht]
 
-theorem setLIntegral_condProb_trim (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)]
-    (s : Set Ω) (ht : MeasurableSet[mΩ] t) :
-    ∫⁻ ω in t, P⸨s | mΩ⸩ ω ∂P.trim hm = P (t ∩ s) := by
-  rw [setLIntegral_trim hm (measurable_condProb _ _ _) ht, setLIntegral_condProb hm P s ht]
+theorem setLIntegral_condProb_mul [SigmaFinite (P.trim hm)] (s : Set Ω)
+    (hf : Measurable[mΩ] f) (ht : MeasurableSet[mΩ] t) :
+    ∫⁻ ω in t, P⸨s | mΩ⸩ ω * f ω ∂P = ∫⁻ ω in t ∩ s, f ω ∂P := by
+  rw [← Pi.mul_def, ← setLIntegral_trim hm (by fun_prop) ht,
+    ← setLIntegral_withDensity_eq_setLIntegral_mul _ (by fun_prop) hf ht,
+    withDensity_condProb, setLIntegral_trim hm hf ht, Measure.restrict_restrict (hm _ ht)]
+
+theorem lintegral_condProb (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (s : Set Ω) :
+    ∫⁻ ω, P⸨s | mΩ⸩ ω ∂P = P s := by
+  simpa using setLIntegral_condProb hm P s MeasurableSet.univ
+
+theorem condProb_ae_eq_zero_iff [SigmaFinite (P.trim hm)] :
+    P⸨s | mΩ⸩ =ᵐ[P] 0 ↔ P s = 0 := by
+  rw [← lintegral_eq_zero_iff (by fun_prop), lintegral_condProb]
 
 theorem condProb_le_of_forall_setLIntegral_le_trim
     (h : ∀ t, MeasurableSet[mΩ] t → P t < ∞ → P (t ∩ s) ≤ ∫⁻ ω in t, f ω ∂P.trim hm) :
@@ -178,21 +200,25 @@ theorem condProb_le_of_forall_setLIntegral_le (hf : Measurable[mΩ] f)
     exact fun t ht _ ↦ (h t ht).trans_eq (setLIntegral_trim hm hf ht).symm
   · simp [condProb_of_not_le hm, Filter.EventuallyLE]
 
-theorem lintegral_condProb (P : Measure[mΩ₀] Ω) [SigmaFinite (P.trim hm)] (s : Set Ω) :
-    ∫⁻ ω, P⸨s | mΩ⸩ ω ∂P = P s := by
-  simpa using setLIntegral_condProb hm P s MeasurableSet.univ
+theorem condProb_le_of_le_withDensity
+    (h : (P.restrict s).trim hm ≤ (P.trim hm).withDensity f) :
+    P⸨s | mΩ⸩ ≤ᵐ[P] f := by
+  refine ae_le_of_ae_le_trim <| condProb_le_of_forall_setLIntegral_le_trim hm fun t ht _ ↦ ?_
+  simpa [ht, hm _ ht, trim_measurableSet_eq] using h t
 
-theorem condProb_ae_eq_zero_iff [SigmaFinite (P.trim hm)] :
-    P⸨s | mΩ⸩ =ᵐ[P] 0 ↔ P s = 0 := by
-  rw [← lintegral_eq_zero_iff (by fun_prop), lintegral_condProb]
+theorem ae_eq_condProb_of_withDensity_eq [SigmaFinite (P.trim hm)]
+    (hf : AEMeasurable[mΩ] f (P.trim hm))
+    (h : (P.trim hm).withDensity f = (P.restrict s).trim hm) :
+    f =ᵐ[P] P⸨s | mΩ⸩ := by
+  apply ae_eq_of_ae_eq_trim
+  rw [← withDensity_eq_iff_of_sigmaFinite hf (by fun_prop), withDensity_condProb, h]
 
 theorem ae_eq_condProb₀ [SigmaFinite (P.trim hm)] (hf : AEMeasurable[mΩ] f (P.trim hm))
     (h : ∀ t, MeasurableSet[mΩ] t → ∫⁻ ω in t, f ω ∂P = P (t ∩ s)) :
     f =ᵐ[P] P⸨s | mΩ⸩ := by
-  apply ae_eq_of_ae_eq_trim
-  apply ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite₀ hf (by fun_prop)
-  intro t ht _
-  rw [setLIntegral_trim_ae hm hf ht, setLIntegral_condProb_trim hm P s ht, h t ht]
+  apply ae_eq_condProb_of_withDensity_eq hm hf
+  ext t ht
+  simp [ht, hm _ ht, setLIntegral_trim_ae hm hf, h t ht, trim_measurableSet_eq]
 
 /-
 The conditional probability `P⸨s | mΩ⸩` is defined uniquely as an `mΩ`-measurable function
@@ -237,10 +263,9 @@ theorem condProb_bot (P : Measure[mΩ₀] Ω) [IsProbabilityMeasure P] (s : Set 
 @[mono]
 theorem condProb_mono_ae (hst : s ≤ᵐ[P] t) : P⸨s | mΩ⸩ ≤ᵐ[P] P⸨t | mΩ⸩ := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
-  · simp only [h, Filter.EventuallyLE.rfl]
-  refine condProb_le_of_forall_setLIntegral_le (measurable_condProb _ _ _) fun u hu ↦ ?_
-  rw [setLIntegral_condProb hm P t hu]
-  exact measure_mono_ae (ae_subset_inter .rfl hst)
+  · simp [h, Filter.EventuallyLE.rfl]
+  apply condProb_le_of_le_withDensity hm
+  grw [withDensity_condProb, trim_mono hm (Measure.restrict_mono_ae hst)]
 
 @[gcongr, mono]
 theorem condProb_mono (hst : s ⊆ t) : P⸨s | mΩ⸩ ≤ᵐ[P] P⸨t | mΩ⸩ :=
@@ -260,9 +285,9 @@ theorem condProb_inter_of_measurableSet (P : Measure[mΩ₀] Ω) (s : Set Ω)
     (ht : MeasurableSet[mΩ] t) : P⸨s ∩ t | mΩ⸩ =ᵐ[P] t.indicator (P⸨s | mΩ⸩) := by
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
-  refine (ae_eq_condProb hm (by fun_prop) fun u hu ↦ ?_).symm
-  rw [setLIntegral_indicator (hm _ ht), setLIntegral_condProb hm P s (ht.inter hu)]
-  grind
+  refine (ae_eq_condProb_of_withDensity_eq hm (by fun_prop) ?_).symm
+  rw [withDensity_indicator ht, ← restrict_withDensity ht, withDensity_condProb,
+    restrict_trim hm _ ht, Measure.restrict_restrict (hm _ ht), inter_comm]
 
 section
 
@@ -273,8 +298,8 @@ theorem condProb_toMeasurable (P : Measure[mΩ₀] Ω) (s : Set Ω) :
   rcases condProb_eq_zero_or_sigmaFinite mΩ P with h | ⟨hm, hσ⟩
   · simp [h]
   have := SigmaFinite.of_trim (μ := P) hm
-  refine ae_eq_condProb hm (by fun_prop) fun t ht ↦ ?_
-  simp [setLIntegral_condProb hm P _ ht, ← Measure.restrict_apply (hm _ ht)]
+  apply ae_eq_condProb_of_withDensity_eq hm (by fun_prop)
+  rw [withDensity_condProb, Measure.restrict_toMeasurable_of_sfinite]
 
 theorem condProb_le_one (P : Measure[mΩ₀] Ω) (s : Set Ω) :
     P⸨s | mΩ⸩ ≤ᵐ[P] 1 := by
