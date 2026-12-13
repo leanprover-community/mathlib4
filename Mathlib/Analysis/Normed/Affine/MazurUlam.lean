@@ -21,7 +21,7 @@ affine. We formalize it in three definitions:
 * `IsometryEquiv.toRealAffineIsometryEquiv` : given `f : PE ≃ᵢ PF`, returns an affine isometry
   equivalence `g : PE ≃ᵃⁱ[ℝ] PF` whose underlying `IsometryEquiv` is `f`
 
-The formalization is based on [Jussi Väisälä, *A Proof of the Mazur-Ulam Theorem*][Vaisala_2003].
+The formalization is based on [Jussi Väisälä, _A Proof of the Mazur-Ulam Theorem_][Vaisala_2003].
 
 ## Tags
 
@@ -29,7 +29,6 @@ isometry, affine map, linear map
 -/
 
 @[expose] public section
-
 
 variable {E PE F PF : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace PE]
   [NormedAddTorsor E PE] [NormedAddCommGroup F] [NormedSpace ℝ F] [MetricSpace PF]
@@ -100,7 +99,6 @@ theorem map_midpoint (f : PE ≃ᵢ PF) (x y : PE) : f (midpoint ℝ x y) = midp
 Since `f : PE ≃ᵢ PF` sends midpoints to midpoints, it is an affine map.
 We define a conversion to a `ContinuousLinearEquiv` first, then a conversion to an `AffineMap`.
 -/
-
 
 /-- **Mazur-Ulam Theorem**: if `f` is an isometric bijection between two normed vector spaces
 over `ℝ` and `f 0 = 0`, then `f` is a linear isometry equivalence. -/

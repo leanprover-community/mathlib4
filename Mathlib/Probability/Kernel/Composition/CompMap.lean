@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.MapComap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about compositions and maps of kernels
 
@@ -16,11 +19,9 @@ function.
 
 Map and comap are particular cases of composition: they correspond to composition with
 a deterministic kernel. See `deterministic_comp_eq_map` and `comp_deterministic_eq_comap`.
-
 -/
 
 public section
-
 
 open MeasureTheory
 
@@ -31,7 +32,6 @@ namespace ProbabilityTheory
 namespace Kernel
 
 variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
-
 
 variable {γ δ : Type*} {mγ : MeasurableSpace γ} {mδ : MeasurableSpace δ} {f : β → γ} {g : γ → α}
 
