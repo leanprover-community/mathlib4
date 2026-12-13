@@ -1672,10 +1672,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Finite
 public import Mathlib.AlgebraicTopology.SimplicialSet.FiniteColimits
 public import Mathlib.AlgebraicTopology.SimplicialSet.FiniteProd
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
-<<<<<<< HEAD
-=======
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Homotopy
->>>>>>> origin/sset-prod-std-simplex-3
 public import Mathlib.AlgebraicTopology.SimplicialSet.HoFunctorMonoidal
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.HomologyZero
@@ -1689,10 +1686,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 public import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
-<<<<<<< HEAD
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
-=======
->>>>>>> origin/sset-prod-std-simplex-3
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.PtSimplexEquiv
 public import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
