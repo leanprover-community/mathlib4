@@ -167,6 +167,7 @@ lemma spec : ∀ x : ℕ, (x : R) = 0 ↔ ringChar R ∣ x := by
 lemma eq (p : ℕ) [C : CharP R p] : ringChar R = p :=
   ((Classical.choose_spec (CharP.existsUnique R)).2 p C).symm
 
+/-- Low-priority instance because `CharP` uses an `outParam` -/
 instance (priority := low) charP : CharP R (ringChar R) :=
   ⟨spec R⟩
 
@@ -442,7 +443,9 @@ lemma ExpChar.exists_unique [Ring R] [IsDomain R] : ∃! q, ExpChar R q :=
   let ⟨q, H⟩ := ExpChar.exists R
   ⟨q, H, fun _ H2 ↦ ExpChar.eq H2 H⟩
 
-instance ringExpChar.expChar [Ring R] [IsDomain R] : ExpChar R (ringExpChar R) := by
+/-- Low-priority instance because `CharP` uses an `outParam` -/
+instance (priority := low) ringExpChar.expChar [Ring R] [IsDomain R] :
+    ExpChar R (ringExpChar R) := by
   obtain ⟨q, _⟩ := ExpChar.exists R
   rwa [ringExpChar.eq R q]
 
