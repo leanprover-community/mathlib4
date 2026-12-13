@@ -41,7 +41,8 @@ theorem measurableSet_closedInterior [OpensMeasurableSpace P]
 
 variable [BorelSpace P]
 
-/-- The volume of the cross section of a simplex is scaled from the base. This is an intermediate
+/--
+The volume of the cross section of a simplex is scaled from the base. This is an intermediate
 result for volume calculation and is expressed as a.e.-equal to take care of the exception at zero.
 
 TODO: if the cross section object also shows up elsewhere, we should turn it to a proper definition.

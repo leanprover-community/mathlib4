@@ -7,12 +7,14 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cyclotomic units.
 
 We gather miscellaneous results about units given by sums of powers of roots of unit, the so-called
-*cyclotomic units*.
-
+_cyclotomic units_.
 
 ## Main results
 
@@ -23,6 +25,9 @@ We gather miscellaneous results about units given by sums of powers of roots of 
 * `IsPrimitiveRoot.associated_pow_add_sub_sub_one` : given an `n`-th primitive root of unity `ζ`,
   where `2 ≤ n`, we have that `ζ - 1` and `ζ ^ (i + j) - ζ ^ i` are associated for all and `j`
   coprime with `n` and all `i`.
+
+See `IsPrimitiveRoot.isUnit_sub_one_iff` in `Mathlib.RingTheory.Polynomial.Cyclotomic.Eval` for a
+characterisation of when `ζ - 1` is a unit.
 
 ## Implementation notes
 

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Meromorphic functions
 
@@ -430,7 +433,7 @@ end smul_iff
 
 section composition
 /-!
-### Composition with an analytic function
+## Composition with an analytic function
 -/
 
 variable
@@ -487,7 +490,6 @@ theorem meromorphicAt_comp_sub_const_iff_meromorphicAt {c : 𝕜} {f : 𝕜 → 
   simp_rw [sub_eq_add_neg, meromorphicAt_comp_add_const_iff_meromorphicAt]
 
 end composition
-
 
 /-- Meromorphy of a function on a set. -/
 @[fun_prop]

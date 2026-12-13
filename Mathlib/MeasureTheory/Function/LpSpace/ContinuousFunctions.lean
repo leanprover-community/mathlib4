@@ -32,7 +32,7 @@ variable {α E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure
 /-- A bounded continuous function is in `L∞`. -/
 theorem BoundedContinuousFunction.memLp_top [OpensMeasurableSpace α] (f : α →ᵇ E) :
     MemLp f ⊤ μ := by
-  rw [memLp_iff, eLpNorm_exponent_top (by fun_prop)]
+  rw [memLp_exponent_top (by fun_prop)]
   exact eLpNormEssSup_lt_top_of_ae_bound <| univ_mem' (id norm_coe_le_norm f)
 
 variable [BorelSpace α]

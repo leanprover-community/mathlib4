@@ -15,6 +15,9 @@ public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoining a zero to a group
 
@@ -28,6 +31,7 @@ formalise as `ℤᵐ⁰ := WithZero (Multiplicative ℤ)`. It is important to be
 ## Notation
 
 In scope `WithZero`:
+
 * `Mᵐ⁰` for `WithZero (Multiplicative M)`
 
 ## Main definitions

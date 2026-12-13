@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Triangulated.Functor
 
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions.ComposableArrows
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Localization of triangulated categories
 
 If `L : C ⥤ D` is a localization functor for a class of morphisms `W` that is compatible
@@ -20,7 +23,7 @@ and that it is triangulated.
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -146,7 +149,6 @@ lemma distinguished_cocone_triangle {X Y : D} (f : X ⟶ Y) :
 section
 variable [W.IsCompatibleWithTriangulation]
 
-set_option backward.defeqAttrib.useBackward true in
 include W in
 lemma complete_distinguished_triangle_morphism (T₁ T₂ : Triangle D)
     (hT₁ : T₁ ∈ L.essImageDistTriang) (hT₂ : T₂ ∈ L.essImageDistTriang)
@@ -181,10 +183,12 @@ lemma complete_distinguished_triangle_morphism (T₁ T₂ : Triangle D)
       (γ.f ≫ σ) fac.symm) ≫ inv (L.mapTriangle.map ψ), ?_, ?_⟩
   · rw [← cancel_mono (L.mapTriangle.map ψ).hom₁, ← comp_hom₁, assoc, IsIso.inv_hom_id, comp_id]
     dsimp [ψ]
+    simp only [completeDistinguishedTriangleMorphism_hom₁, Triangle.homMk_hom₁]
     rw [hα, MorphismProperty.LeftFraction.map_comp_map_s]
   · rw [← cancel_mono (L.mapTriangle.map ψ).hom₂, ← comp_hom₂, assoc, IsIso.inv_hom_id, comp_id]
     dsimp [ψ]
-    simp only [Functor.map_comp, reassoc_of% hγ,
+    simp only [completeDistinguishedTriangleMorphism_hom₂, Triangle.homMk_hom₂,
+      Functor.map_comp, reassoc_of% hγ,
       MorphismProperty.LeftFraction.map_comp_map_s_assoc]
 
 variable [HasZeroObject D] [Preadditive D] [∀ (n : ℤ), (shiftFunctor D n).Additive] [L.Additive]

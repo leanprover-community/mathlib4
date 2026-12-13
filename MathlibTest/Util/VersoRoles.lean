@@ -76,6 +76,17 @@ set_option doc.verso true in
 /-- See {cite "NotARealKey"}[text]. -/
 def citeFailTest : Nat := 0
 
+-- The `{cite}` role exports to Markdown as the reference-style link `[text][key]`, which doc-gen
+-- renders as a link to the bibliography entry.
+set_option doc.verso true in
+/-- See {cite "Adamek_Rosicky_1994"}[Adámek–Rosický, _Locally presentable categories_]. -/
+def citeMarkdownTest : Nat := 0
+
+/-- info: "See [Adámek–Rosický, *Locally presentable categories*][Adamek_Rosicky_1994]. " -/
+#guard_msgs in
+open Lean in
+run_meta logInfo m!"{repr <| (← findDocString? (← getEnv) ``citeMarkdownTest).getD ""}"
+
 -- The `code` code block records its language and renders verbatim, without diagnostics.
 #guard_msgs in
 set_option doc.verso true in

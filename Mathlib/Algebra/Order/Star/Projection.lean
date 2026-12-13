@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordering star projections in star-ordered rings
 
 ## Main results
 
-+ `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
+* `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
   when `p` and `q` are star projections.
-+ `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
+* `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
   projections in a star-ordered ring with a proper star (e.g., a C⋆-algebra).
   This list subsumes the one appearing in `IsStarProjection.sub_tfae`.
 -/
@@ -73,7 +76,8 @@ C⋆-algebra), the following are equivalent:
 5. `q * p = p`
 6. `p * q = p`
 7. `q * p * q = p`
-8. `p * q * p = p` -/
+8. `p * q * p = p`
+-/
 lemma le_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
     List.TFAE
       [p ≤ q,
@@ -85,12 +89,6 @@ lemma le_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
       q * p * q = p,
       p * q * p = p] := by
   have := StarOrderedRing.hasUniqueDiv (R := R)
-  have := hp.sub_tfae hq
-  tfae_have 2 ↔ 3 := this.out 1 2
-  tfae_have 2 ↔ 4 := this.out 1 3
-  tfae_have 2 ↔ 5 := this.out 1 4
-  tfae_have 2 ↔ 6 := this.out 1 5
-  tfae_have 2 ↔ 7 := this.out 1 6
   tfae_have 2 → 1 := fun h ↦ by simpa using h.nonneg
   tfae_have 1 → 7 := fun h ↦ hq.conjugate_of_nonneg_of_le hp.nonneg h
   tfae_have 6 → 8 := fun h ↦ by rw [h, hp.isIdempotentElem.eq]
@@ -98,7 +96,7 @@ lemma le_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
     rw [← sub_eq_zero, ← mul_star_self_eq_zero]
     simp [hp.isSelfAdjoint.star_eq, hq.isSelfAdjoint.star_eq, mul_sub, sub_mul, ← mul_assoc,
       hp.isIdempotentElem.eq, hq.isIdempotentElem.mul_mul_self, h]
-  tfae_finish
+  exact hp.sub_tfae hq |>.cons tfae_1_to_7 tfae_2_to_1 |>.concat tfae_8_to_6 tfae_6_to_8
 
 lemma le_iff_mul_eq_right (hp : IsStarProjection p) (hq : IsStarProjection q) :
     p ≤ q ↔ q * p = p :=

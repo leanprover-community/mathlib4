@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 public import Mathlib.Data.Multiset.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bind operation for multisets
 
@@ -102,7 +105,6 @@ theorem filterMap_join (S : Multiset (Multiset α)) (f : α → Option β) :
   | cons _ _ ih => simp [ih]
 
 /-! ### Bind -/
-
 
 section Bind
 
@@ -288,7 +290,6 @@ end Bind
 
 /-! ### Product of two multisets -/
 
-
 section Product
 
 variable (a : α) (b : β) (s : Multiset α) (t : Multiset β)
@@ -359,7 +360,6 @@ lemma prod_map_product_eq_prod_prod {M : Type*} [CommMonoid M]
 end Product
 
 /-! ### Disjoint sum of multisets -/
-
 
 section Sigma
 

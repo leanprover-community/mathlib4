@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open CategoryTheory
 
 variable {C : Type*} [Category* C]

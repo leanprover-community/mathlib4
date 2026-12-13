@@ -28,22 +28,22 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## Main Theorems
 
-- `GenContFract.of_partNum_eq_one`: shows that all partial numerators `aᵢ` are
+* `GenContFract.of_partNum_eq_one`: shows that all partial numerators `aᵢ` are
   equal to one.
-- `GenContFract.exists_int_eq_of_partDen`: shows that all partial denominators
+* `GenContFract.exists_int_eq_of_partDen`: shows that all partial denominators
   `bᵢ` correspond to an integer.
-- `GenContFract.of_one_le_get?_partDen`: shows that `1 ≤ bᵢ`.
-- `ContFract.of` returns the regular continued fraction of a value.
-- `GenContFract.succ_nth_fib_le_of_nthDen`: shows that the `n`th denominator
+* `GenContFract.of_one_le_get?_partDen`: shows that `1 ≤ bᵢ`.
+* `ContFract.of` returns the regular continued fraction of a value.
+* `GenContFract.succ_nth_fib_le_of_nthDen`: shows that the `n`th denominator
   `Bₙ` is greater than or equal to the `n + 1`th fibonacci number `Nat.fib (n + 1)`.
-- `GenContFract.le_of_succ_get?_den`: shows that `bₙ * Bₙ ≤ Bₙ₊₁`, where `bₙ` is
+* `GenContFract.le_of_succ_get?_den`: shows that `bₙ * Bₙ ≤ Bₙ₊₁`, where `bₙ` is
   the `n`th partial denominator of the continued fraction.
-- `GenContFract.abs_sub_convs_le`: shows that
+* `GenContFract.abs_sub_convs_le`: shows that
   `|v - Aₙ / Bₙ| ≤ 1 / (Bₙ * Bₙ₊₁)`, where `Aₙ` is the `n`th partial numerator.
 
 ## References
 
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
+- [_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph_][hardy2008introduction]
 -/
 
 @[expose] public section
@@ -64,7 +64,6 @@ namespace IntFractPair
 We begin with some lemmas about the stream of `IntFractPair`s, which presumably are not
 of great interest for the end user.
 -/
-
 
 /-- Shows that the fractional parts of the stream are in `[0,1)`. -/
 theorem nth_stream_fr_nonneg_lt_one {ifp_n : IntFractPair K}
@@ -124,7 +123,6 @@ end IntFractPair
 Next we translate above results about the stream of `IntFractPair`s to the computed continued
 fraction `GenContFract.of`.
 -/
-
 
 /-- Shows that the integer parts of the continued fraction are at least one. -/
 theorem of_one_le_get?_partDen {b : K}
@@ -201,7 +199,6 @@ denominators `Bₙ` are bounded from below by the fibonacci sequence `Nat.fib`. 
 `0 ≤ Bₙ` and hence `Bₙ₊₂ = bₙ₊₁ * Bₙ₊₁ + Bₙ ≥ bₙ₊₁ * Bₙ₊₁ + 0 = bₙ₊₁ * Bₙ₊₁`.
 -/
 
-
 -- open `Nat` as we will make use of fibonacci numbers.
 open Nat
 
@@ -255,7 +252,6 @@ theorem succ_nth_fib_le_of_nth_den (hyp : n = 0 ∨ ¬(of v).TerminatedAt (n - 1
   exact fib_le_of_contsAux_b this
 
 /-! As a simple consequence, we can now derive that all denominators are nonnegative. -/
-
 
 theorem zero_le_of_contsAux_b : 0 ≤ ((of v).contsAux n).b := by
   let g := of v
@@ -319,7 +315,6 @@ section ErrorTerm
 Next we derive some approximations for the error term when computing a continued fraction up a given
 position, i.e. bounds for the term `|v - (GenContFract.of v).convs n|`.
 -/
-
 
 /-- This lemma follows from the finite correctness proof, the determinant equality, and
 by simplifying the difference. -/

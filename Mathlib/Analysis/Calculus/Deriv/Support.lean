@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Support of the derivative of a function
 
@@ -21,7 +24,6 @@ derivative, support
 
 public section
 
-
 universe u v
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
@@ -29,7 +31,6 @@ variable {E : Type v} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {f : 𝕜 → E} {x : 𝕜}
 
 /-! ### Support of derivatives -/
-
 
 section Support
 
