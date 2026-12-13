@@ -81,8 +81,7 @@ theorem coe_inj : (p : ℚ) = q ↔ p = q :=
 theorem ne_iff {x y : ℚ≥0} : (x : ℚ) ≠ (y : ℚ) ↔ x ≠ y :=
   NNRat.coe_inj.not
 
--- TODO: We have to write `NNRat.cast` explicitly, else the statement picks up `Subtype.val` instead
-@[simp, norm_cast] lemma coe_mk (q : ℚ) (hq) : NNRat.cast ⟨q, hq⟩ = q := rfl
+@[simp, norm_cast] lemma coe_mk (q : ℚ) (hq) : (⟨q, hq⟩ : ℚ≥0) = q := rfl
 
 @[deprecated (since := "2026-12-12")] alias «forall» := Nonneg.forall
 @[deprecated (since := "2026-12-12")] alias «exists» := Nonneg.exists
