@@ -34,7 +34,8 @@ This is a specialization of the much more general `nonempty_sections_of_finite_c
 which goes through topology and category theory,
 but here it is stated and proved independently with much fewer dependencies.
 
-We leave the explicitly graph-theoretic version of the statement as TODO.
+The graph-theoretic version of the statement is
+`SimpleGraph.Preconnected.exists_injective_seq_adj` in `Mathlib.Combinatorics.SimpleGraph.Metric`.
 
 ## Main Results
 
@@ -45,10 +46,6 @@ We leave the explicitly graph-theoretic version of the statement as TODO.
   starts at the minimum of an infinite type.
 * `exist_seq_forall_proj_of_forall_finite` : Kőnig's lemma for inverse systems,
   proved using the above applied to an order on a sigma-type `(i : ℕ) × α i`.
-
-## TODO
-
-Formulate the lemma as a statement about graphs.
 -/
 
 public section

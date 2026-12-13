@@ -25,6 +25,11 @@ ball in the graph extended metric.
 * `SimpleGraph.dist` is the graph metric.
 * `SimpleGraph.ball` is the open ball of a given radius around a vertex.
 
+## Main statements
+
+* `SimpleGraph.Preconnected.exists_injective_seq_adj`: **Kőnig's lemma**. An infinite, locally
+  finite, preconnected graph contains a ray (a one-way infinite path) from any vertex.
+
 ## TODO
 
 * Provide an additional computable version of `SimpleGraph.dist`
@@ -35,7 +40,7 @@ ball in the graph extended metric.
 
 ## Tags
 
-graph metric, distance, ball
+graph metric, distance, ball, Kőnig's lemma
 -/
 
 @[expose] public section
@@ -460,5 +465,68 @@ theorem mem_ball_comm : v ∈ G.ball c r ↔ c ∈ G.ball v r := by
   simp [ball, edist_comm]
 
 end ball
+
+/-! ## Kőnig's lemma -/
+
+section Konig
+
+variable {G} [G.LocallyFinite] {v w : V}
+
+/-- The main step in the proof of Kőnig's lemma: if infinitely many vertices `u` have a shortest
+walk from `v` through `w`, then the same holds for some neighbor `c` of `w`
+with `G.dist v c = G.dist v w + 1`. -/
+private lemma Preconnected.exists_adj_dist_eq_add_one (hG : G.Preconnected)
+    (hw : {u | G.dist v u = G.dist v w + G.dist w u}.Infinite) :
+    ∃ c, G.Adj w c ∧ G.dist v c = G.dist v w + 1 ∧
+      {u | G.dist v u = G.dist v c + G.dist c u}.Infinite := by
+  classical
+  have key : {u | G.dist v u = G.dist v w + G.dist w u} \ {w} ⊆
+      ⋃ c ∈ G.neighborFinset w,
+        {u | G.dist v c = G.dist v w + 1 ∧ G.dist v u = G.dist v c + G.dist c u} := by
+    rintro u ⟨hu : G.dist v u = _, huw : u ≠ w⟩
+    obtain ⟨p, hp⟩ := (hG w u).exists_walk_length_eq_dist
+    have hnil : ¬p.Nil := fun h ↦ huw h.eq.symm
+    have := p.length_tail_add_one hnil
+    have := dist_le p.tail
+    have := (hG w p.snd).dist_triangle_right v
+    have := (hG p.snd u).dist_triangle_right v
+    have := dist_eq_one_iff_adj.mpr (p.adj_snd hnil)
+    simp only [Set.mem_iUnion, mem_neighborFinset]
+    exact ⟨p.snd, p.adj_snd hnil, by lia, by lia⟩
+  obtain ⟨c, hc, hinf⟩ : ∃ c ∈ G.neighborFinset w,
+      {u | G.dist v c = G.dist v w + 1 ∧ G.dist v u = G.dist v c + G.dist c u}.Infinite := by
+    by_contra! h
+    exact (hw.sdiff (Set.finite_singleton w)) <|
+      ((G.neighborFinset w).finite_toSet.biUnion h).subset key
+  obtain ⟨u, hu, -⟩ := hinf.nonempty
+  exact ⟨c, (mem_neighborFinset ..).mp hc, hu, hinf.mono fun _ ↦ And.right⟩
+
+/-- **Kőnig's infinity lemma** for graphs: an infinite, locally finite, preconnected graph has a
+geodesic ray from any vertex `v`. That is, there is a sequence of vertices starting at `v`, where
+consecutive vertices are adjacent and the `n`-th vertex has distance `n` from `v`.
+
+See `exists_seq_covby_of_forall_covby_finite` for the version for orders. -/
+theorem Preconnected.exists_seq_adj_dist_eq [Infinite V] (hG : G.Preconnected) (v : V) :
+    ∃ f : ℕ → V, f 0 = v ∧ (∀ n, G.Adj (f n) (f (n + 1))) ∧ ∀ n, G.dist v (f n) = n := by
+  choose next hnext using fun w : {w // {u | G.dist v u = G.dist v w + G.dist w u}.Infinite} ↦
+    hG.exists_adj_dist_eq_add_one w.property
+  let g : ℕ → {w // {u | G.dist v u = G.dist v w + G.dist w u}.Infinite} :=
+    Nat.rec ⟨v, by simpa using Set.infinite_univ⟩ fun _ w ↦ ⟨next w, (hnext w).2.2⟩
+  have hg (n : ℕ) : G.dist v (g n).val = n := by
+    induction n with
+    | zero => simp [g]
+    | succ n ih =>
+      change G.dist v (next (g n)) = n + 1
+      rw [(hnext (g n)).2.1, ih]
+  exact ⟨fun n ↦ (g n).val, rfl, fun n ↦ (hnext (g n)).1, hg⟩
+
+/-- **Kőnig's infinity lemma** for graphs: an infinite, locally finite, preconnected graph contains
+a ray (a one-way infinite path) starting at any vertex `v`. -/
+theorem Preconnected.exists_injective_seq_adj [Infinite V] (hG : G.Preconnected) (v : V) :
+    ∃ f : ℕ → V, f 0 = v ∧ f.Injective ∧ ∀ n, G.Adj (f n) (f (n + 1)) := by
+  obtain ⟨f, h0, hadj, hdist⟩ := hG.exists_seq_adj_dist_eq v
+  exact ⟨f, h0, fun m n h ↦ by simpa [hdist] using congr_arg (G.dist v) h, hadj⟩
+
+end Konig
 
 end SimpleGraph
