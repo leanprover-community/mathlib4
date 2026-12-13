@@ -145,4 +145,10 @@ theorem add_sub_mul_of_commute [NonUnitalRing R] [StarRing R]
   isSelfAdjoint := .sub (hp.isSelfAdjoint.add hq.isSelfAdjoint)
     ((IsSelfAdjoint.commute_iff hp.isSelfAdjoint hq.isSelfAdjoint).mp hpq)
 
+@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [StarMul R] {x : R} :
+    IsStarProjection (star x) ↔ IsStarProjection x := by
+  simp [isStarProjection_iff, isIdempotentElem_iff, ← star_mul]
+
+protected alias ⟨_, star⟩ := isStarProjection_star_iff
+
 end IsStarProjection

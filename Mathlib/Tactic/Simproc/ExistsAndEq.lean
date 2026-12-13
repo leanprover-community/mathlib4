@@ -143,6 +143,7 @@ the form `a = a'` or `a' = a` for some `a'`. It branches at each `And` and walks
 existential quantifiers.
 
 Returns a tuple `(fvars, lctx, P', a')`, where:
+
 * `fvars` is a list of all variables bound by existential quantifiers along the path.
 * `lctx` is the local context containing all these free variables.
 * `P'` is `P` with all existential quantifiers along the path removed, and corresponding bound
@@ -212,7 +213,7 @@ def Path.forResult (path : Path) : Path :=
 /-- Destructs `h : P` following `path`, as the chain of `refine h.elim fun … ↦ ?_` in the docstring
 of `mkBeforeToAfter` does: at an `existsBody` step the quantifier is unpacked with `Exists.elim`,
 using the next variable of `exs` as the bound variable; at an `andLeft`/`andRight` step the
-conjunction is split with `And.elim`, and the part outside the path becomes a *leaf*. The
+conjunction is split with `And.elim`, and the part outside the path becomes a _leaf_. The
 continuation `k` receives the leaves (in path order, after those in `acc`) and the hypothesis at
 the end of the path, i.e. the equation. All of them are local hypotheses. -/
 partial def destruct {P goal : Q(Prop)} (h : Q($P)) (exs : List VarQ) (path : Path)
@@ -333,7 +334,8 @@ example (f : β → α) {P Q : β → Prop} :
   refine And.intro ?_ a2          -- andLeft
   refine And.intro ?_ a3          -- andLeft
   exact rfl
-``` -/
+```
+-/
 def mkBeforeToAfter {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     {P' : Q(Prop)} (fvars : List VarQ) (path : Path) :
     MetaM <| Q((∃ a, $p a) → $P') := do
@@ -382,7 +384,8 @@ example (f : β → α) {P Q : β → Prop} :
   refine Exists.intro e2 ?_       -- existsBody
   refine And.intro ?_ a3          -- andLeft
   exact rfl
-``` -/
+```
+-/
 def mkAfterToBefore {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
     {P' : Q(Prop)} (a' : Q($α)) (fvars : List VarQ) (path : Path) :
     MetaM <| Q($P' → (∃ a, $p a)) := do
@@ -392,7 +395,8 @@ def mkAfterToBefore {u : Level} {α : Q(Sort u)} {p : Q($α → Prop)}
       return q(Exists.intro $a' $pf1)
     mkLambdaFVars #[h] pf
 
-/-- Runs `k` on `e` with the metavariables occurring in `e` replaced by local variables, and
+/--
+Runs `k` on `e` with the metavariables occurring in `e` replaced by local variables, and
 substitutes the metavariables back into the resulting `Simp.Step`. In some cases (e.g. under
 `aesop`) the goal contains metavariables, and this is needed to handle them properly: the proof
 built by `substCore` can only be instantiated when the goal contains none.
@@ -434,11 +438,13 @@ def existsAndEqCore (e : Expr) : MetaM Simp.Step := do
       let pf := q(propext ⟨$pfBeforeAfter, $pfAfterBefore⟩)
       return .visit <| Simp.ResultQ.mk _ <| some q($pf)
 
-/-- Triggers at goals of the form `∃ a, body` and checks if `body` allows a single value `a'`
+/--
+Triggers at goals of the form `∃ a, body` and checks if `body` allows a single value `a'`
 for `a`. If so, replaces `a` with `a'` and removes quantifier.
 
 It looks through nested quantifiers and conjunctions searching for a `a = a'`
-or `a' = a` subexpression. -/
+or `a' = a` subexpression.
+-/
 simproc ↓ existsAndEq (Exists _) := fun e => withAbstractMVars e existsAndEqCore
 
 end ExistsAndEq
@@ -465,6 +471,7 @@ quantifier over `a`) if the rest of `e` depends on `x` and `T` doesn't contain a
 variables in `forbidden`. Otherwise `x` stays in place, and is added to `forbidden`.
 
 Once the equation is found, calls `k xs hoisted h rest a' symm`, where:
+
 * `xs` are the binders on the way, and `hoisted` says which of them are hoisted.
 * `h` is the hypothesis `a = a'` or `a' = a`.
 * `rest` is the remainder of `e` after `h`.
@@ -488,6 +495,7 @@ partial def walk {β : Type} (a e : Expr) (forbidden : Array FVarId) (xs : Array
 Given `e = ∀ a, ∀ x₁ ... xₙ, ∀ h : a = a', R`, where the `xᵢ` are partitioned into hoisted binders
 `ys` and kept binders `zs`, it produces `e' = ∀ ys, ∀ zs[a'/a], ∀ h : a' = a', R[a'/a]`, along with
 the proof of `e = e'`:
+
 * `e → e'` is `fun H ys zs h ↦ H a' x₁ ... xₙ h`.
 * `e' → e` is `fun H' a x₁ ... xₙ h ↦ ?_`, where the goal is closed by substituting `a` with `a'`
   (`substCore`) and applying `H'`. -/

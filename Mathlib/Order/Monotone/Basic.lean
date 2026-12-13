@@ -15,6 +15,9 @@ public import Mathlib.Tactic.ByCases
 public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.Contrapose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity
 
@@ -68,7 +71,6 @@ an import cycle.
 Often, you should not need the rewriting lemmas. Instead, you probably want to add `.dual`,
 `.dual_left` or `.dual_right` to your `Monotone`/`Antitone` hypothesis.
 -/
-
 
 section OrderDual
 
@@ -348,7 +350,6 @@ end List
 
 /-! ### Monotonicity in linear orders  -/
 
-
 section LinearOrder
 
 variable [LinearOrder α]
@@ -490,7 +491,6 @@ lemma not_monotone_not_antitone_iff_exists_lt_lt :
 ### Strictly monotone functions and `cmp`
 -/
 
-
 theorem StrictMonoOn.cmp_map_eq (hf : StrictMonoOn f s) (hx : x ∈ s) (hy : y ∈ s) :
     cmp (f x) (f y) = cmp x y :=
   ((hf.compares hx hy).2 (cmp_compares x y)).cmp_eq
@@ -508,7 +508,6 @@ theorem StrictAnti.cmp_map_eq (hf : StrictAnti f) (x y : α) : cmp (f x) (f y) =
 end LinearOrder
 
 /-! ### Monotonicity in `ℕ` and `ℤ` -/
-
 
 section Preorder
 
@@ -742,12 +741,14 @@ lemma Nat.stabilises_of_monotone {f : ℕ → ℕ} {b n : ℕ} (hfmono : Monoton
     (congr_arg f (Nat.add_sub_of_le hk)).symm.trans (key (k - m)).2
   exact (key n (hmb.trans hbn)).trans (key b hmb).symm
 
-/-- An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
+/--
+An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
 stabilises in at most `f 0` steps.
 
 Compared to `WellFoundedLT.antitone_chain_condition`, this lemma requires the extra hypothesis
 `hfstab` and only applies to `ℕ`-valued functions, but in return it gives an explicit bound on the
-stabilisation index. -/
+stabilisation index.
+-/
 lemma Nat.stabilises_of_antitone {f : ℕ → ℕ} (hfmono : Antitone f)
     (hfstab : ∀ m, f m = f (m + 1) → f (m + 1) = f (m + 2)) :
     ∃ n ≤ f 0, ∀ m, n ≤ m → f m = f n := by
