@@ -5,12 +5,12 @@ Authors: Terence Tao
 -/
 module
 
-public import Mathlib.RingTheory.Polynomial.Vieta
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.RingTheory.Polynomial.Vieta
 
-import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
 import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
 
 /-!
 # The Newton and Maclaurin inequalities for symmetric polynomials
@@ -94,12 +94,12 @@ private theorem newton_aux (n : ℕ) : ∀ s : Multiset ℝ, s.card = n → ∀ 
         rw [← hs, esymm_card, prod_eq_zero h0]
         grind [sq_nonneg]
       · have : 2 * (k + 2) * (s.esymm k * s.esymm (k + 2)) ≤ (k + 1) * (s.esymm (k + 1)) ^ 2 := by
-          rw [esymm_map_inv h0 (by omega : k + 1 ≤ s.card),
-          esymm_map_inv h0 (by omega : k ≤ s.card),
-          hs, (by grind : (k + 2) - (k + 1) = 1), (by grind : (k + 2) - k = 2)]
+          have hp : s.esymm (k + 2) = s.prod := hs ▸ esymm_card s
+          rw [← esymm_map_inv h0 (k := k + 1) (by omega), ← esymm_map_inv h0 (k := k) (by omega),
+            hp, hs, (by grind : (k + 2) - (k + 1) = 1), (by grind : (k + 2) - k = 2)]
           have := newton_base (s.map (·⁻¹)) (k + 2) (by grind [card_map])
           push_cast at this
-          nlinarith [sq_nonneg (s.esymm (k + 2))]
+          nlinarith [sq_nonneg s.prod]
         have : ((k + 2).choose k : ℝ) * 2 = (k + 2) * (k + 1) := by
           norm_cast
           rw [← (k + 2).choose_symm (by omega), (by omega : k + 2 - k = 2)]
