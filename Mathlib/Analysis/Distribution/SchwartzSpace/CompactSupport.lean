@@ -34,7 +34,7 @@ open Filter Metric Real Finset Function
 
 namespace SchwartzMap
 
-variable {ι 𝕜 E F : Type*}
+variable {𝕜 E F : Type*}
   [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F]
@@ -51,18 +51,13 @@ private lemma seminorm_smulLeft_sub_le (hg : g 0 = 1) (k n : ℕ) (ε : ℝ) (hr
   intro x
   calc
     _ = ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (fun x => (g (ε • x) - 1) • f x) x‖ := by
-      congr
-      ext y
+      congr with y
       rw [sub_apply, smulLeftCLM_apply_apply (by fun_prop)]
       module
     _ ≤ ‖x‖ ^ k * ∑ i ∈ Finset.range (n + 1), n.choose i *
         ‖iteratedFDeriv ℝ i (fun x ↦ g (ε • x) - 1) x‖ * ‖iteratedFDeriv ℝ (n - i) f x‖ := by
       gcongr
-      apply norm_iteratedFDeriv_smul_le (f := fun x ↦ g (ε • x) - 1) (g := f) (N := n)
-      · have : ContDiff ℝ n g := g.smooth _
-        fun_prop
-      · apply f.smooth
-      · simp
+      exact norm_iteratedFDeriv_smul_le (by fun_prop) (f.smooth ⊤) x (mod_cast le_top)
     _ = ∑ i ∈ Finset.range (n + 1), ‖x‖ ^ k * n.choose i *
         ‖iteratedFDeriv ℝ i (fun x ↦ g (ε • x) - 1) x‖ * ‖iteratedFDeriv ℝ (n - i) f x‖ := by
       grind [Finset.mul_sum]
@@ -78,7 +73,7 @@ private lemma seminorm_smulLeft_sub_le (hg : g 0 = 1) (k n : ℕ) (ε : ℝ) (hr
       gcongr 1
       · grw [← hg, norm_sub_le_seminorm_mul_norm 𝕜, ← f.le_seminorm 𝕜 _ _ x]
         simp only [sub_zero, norm_smul, Real.norm_eq_abs]
-        apply le_of_eq; ring
+        exact le_of_eq (by ring)
       · gcongr 1 with i hi
         grw [iteratedFDeriv_sub_const_apply (by simp)]
         rw [iteratedFDeriv_comp_const_smul _ (g.smooth _), norm_smul, norm_pow, Real.norm_eq_abs]
@@ -86,7 +81,7 @@ private lemma seminorm_smulLeft_sub_le (hg : g 0 = 1) (k n : ℕ) (ε : ℝ) (hr
           grw [pow_succ, pow_le_one₀ (by simp) hr]
           simp
         grw [this, ← f.le_seminorm 𝕜 _ _ x, ← g.le_seminorm 𝕜 _ _ (ε • x)]
-        apply le_of_eq; ring
+        exact le_of_eq (by ring)
     _ = _ := by
       grind [Finset.mul_sum]
 

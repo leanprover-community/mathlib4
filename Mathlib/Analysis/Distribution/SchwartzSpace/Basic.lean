@@ -439,6 +439,11 @@ theorem norm_iteratedFDeriv_le_seminorm (f : 𝓢(E, F)) (n : ℕ) (x₀ : E) :
   have := SchwartzMap.le_seminorm 𝕜 0 n f x₀
   rwa [pow_zero, one_mul] at this
 
+theorem norm_fderiv_le_seminorm (f : 𝓢(E, F)) (x₀ : E) :
+    ‖fderiv ℝ f x₀‖ ≤ (SchwartzMap.seminorm 𝕜 0 1) f := by
+  rw [← norm_iteratedFDeriv_one]
+  exact norm_iteratedFDeriv_le_seminorm 𝕜 f 1 x₀
+
 theorem norm_pow_mul_le_seminorm (f : 𝓢(E, F)) (k : ℕ) (x₀ : E) :
     ‖x₀‖ ^ k * ‖f x₀‖ ≤ (SchwartzMap.seminorm 𝕜 k 0) f := by
   have := SchwartzMap.le_seminorm 𝕜 k 0 f x₀
@@ -452,10 +457,8 @@ theorem norm_le_seminorm (f : 𝓢(E, F)) (x₀ : E) : ‖f x₀‖ ≤ (Schwart
 theorem norm_sub_le_seminorm_mul_norm (g : 𝓢(E, F)) {x y : E} :
     ‖g y - g x‖ ≤ (SchwartzMap.seminorm 𝕜 0 1 g) * ‖y - x‖ := by
   apply Convex.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (s := Set.univ)
-  · intros; fun_prop
-  · intro z _hz
-    convert norm_iteratedFDeriv_le_seminorm 𝕜 g 1 z using 1
-    exact (norm_iteratedFDeriv_one g).symm
+  · fun_prop
+  · grind [norm_fderiv_le_seminorm]
   · exact convex_univ
   · simp
   · simp
