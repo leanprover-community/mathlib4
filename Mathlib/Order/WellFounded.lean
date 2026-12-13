@@ -22,6 +22,8 @@ and provide a few new definitions: `WellFounded.min`, `Function.argmin`, and an 
 
 @[expose] public section
 
+attribute [mk_iff] WellFounded
+
 theorem acc_def {α} {r : α → α → Prop} {a : α} : Acc r a ↔ ∀ b, r b a → Acc r b where
   mp h := h.rec fun _ h _ ↦ h
   mpr := .intro a
@@ -61,8 +63,6 @@ theorem acc_iff_onFun_subtype {α} {p : α → Prop} {r : α → α → Prop} {a
     · exact acc_def.mpr <| by grind
     convert Subtype.acc_iff (p := p) (r := r.onFun Subtype.val) (a := ⟨a, ha⟩) |>.mp (h ha)
     grind
-
-attribute [mk_iff] WellFounded
 
 /--
 A relation is well-founded iff it doesn't have any infinite descending chain.
