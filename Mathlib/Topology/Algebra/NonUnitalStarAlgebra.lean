@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 public import Mathlib.Topology.Algebra.NonUnitalAlgebra
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-unital topological star (sub)algebras
 
@@ -74,7 +77,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital star subalgebra of a non-unital topological star algebra is commutative, then
 so is its topological closure.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space A] (s : NonUnitalStarSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
@@ -129,7 +132,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital star subalgebra of a non-unital topological star algebra is commutative, then
 so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space A] (s : NonUnitalStarSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=

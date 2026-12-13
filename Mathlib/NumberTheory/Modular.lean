@@ -398,7 +398,7 @@ theorem eq_zero_of_mem_fdo_of_T_zpow_mem_fdo {n : ℤ} (hz : z ∈ 𝒟ᵒ) (hg 
   have h₂ := hg.2
   rw [re_T_zpow_smul] at h₂
   calc
-    |(n : ℝ)| ≤ |z.re| + |z.re + (n : ℝ)| := abs_add' (n : ℝ) z.re
+    |(n : ℝ)| ≤ |z.re| + |z.re + (n : ℝ)| := abs_add (n : ℝ) z.re
     _ < 1 / 2 + 1 / 2 := add_lt_add h₁ h₂
     _ = 1 := add_halves 1
 
@@ -867,7 +867,7 @@ private lemma mem_closure_of_arc {x : ℍ} (hxnorm : ‖(x : ℂ)‖ = 1) (hxre 
   -- Consider a vertical line going upwards from `x` (parametrized by `ℝ≥0`)
   apply mem_closure_of_frequently_of_tendsto (b := 𝓝[>] 0)
     (f := fun t : ℝ≥0 ↦ ⟨x + t * I, by
-      simpa using! add_pos_of_pos_of_nonneg x.coe_im_pos t.property⟩)
+      simpa using! add_pos_of_pos_of_nonneg x.coe_im_pos t.val_nonneg⟩)
   · apply Filter.Eventually.frequently
     filter_upwards [self_mem_nhdsWithin] with a (ha : 0 < a)
     refine mem_closure_of_one_lt_norm ?_ (by simpa using! hxre)
@@ -949,11 +949,11 @@ lemma isCompact_truncatedFundamentalDomain (y : ℝ) :
     simp only [mem_closedBall_zero_iff]
     refine le_of_sq_le_sq ?_ (by positivity)
     rw [Real.sq_sqrt (by positivity), Complex.norm_eq_sqrt_sq_add_sq, Real.sq_sqrt (by positivity)]
-    apply add_le_add
+    gcongr ?_ + ?_ ^ 2
     · rw [sq_le_sq, abs_of_pos <| one_half_pos (α := ℝ)]
       exact hz.2.2.1
-    · rw [sq_le_sq₀ hz.1 (hz.1.trans hz.2.1)]
-      exact hz.2.1
+    · exact hz.1
+    · exact hz.2.1
 
 end Truncated
 

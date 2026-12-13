@@ -209,7 +209,7 @@ lemma μ_inv_natural_right (X : C) {Y₁ Y₂ : C} (g : Y₁ ⟶ Y₂) :
 
 lemma leftUnitor_hom_app (Y : C) :
     (λ_ ((L').obj Y)).hom =
-      (ε' L W ε).inv ▷ (L').obj Y ≫ (μ _ _ _ _ _).hom ≫ (L').map (λ_ Y).hom := by
+      (ε' L W ε).inv ▷ (L').obj Y ≫ (μ ..).hom ≫ (L').map (λ_ Y).hom := by
   dsimp +instances [monoidalCategoryStruct, leftUnitor]
   simp only [liftNatIso_hom, Iso.trans_hom, Functor.isoWhiskerRight_hom, liftNatTrans_app]
   dsimp
@@ -219,7 +219,7 @@ lemma leftUnitor_hom_app (Y : C) :
 
 lemma rightUnitor_hom_app (X : C) :
     (ρ_ ((L').obj X)).hom =
-      (L').obj X ◁ (ε' L W ε).inv ≫ (μ _ _ _ _ _).hom ≫
+      (L').obj X ◁ (ε' L W ε).inv ≫ (μ ..).hom ≫
         (L').map (ρ_ X).hom := by
   dsimp +instances [monoidalCategoryStruct, rightUnitor]
   simp only [liftNatIso_hom, Iso.trans_hom, Functor.isoWhiskerRight_hom, liftNatTrans_app]

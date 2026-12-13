@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.LinearGrowth
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential growth
 
@@ -16,8 +19,8 @@ versions, using a `liminf` and a `limsup` respectively.
 
 ## Main definitions
 
-- `expGrowthInf`, `expGrowthSup`: respectively, `liminf` and `limsup` of `log (u n) / n`.
-- `expGrowthInfTopHom`, `expGrowthSupBotHom`: the functions `expGrowthInf`, `expGrowthSup`
+* `expGrowthInf`, `expGrowthSup`: respectively, `liminf` and `limsup` of `log (u n) / n`.
+* `expGrowthInfTopHom`, `expGrowthSupBotHom`: the functions `expGrowthInf`, `expGrowthSup`
   as homomorphisms preserving finitary `Inf`/`Sup` respectively.
 
 ## Tags

@@ -18,7 +18,7 @@ submonoid of the ring.
 
 ## References
 
-* [Samuel Eilenberg and M. P. Schützenberger, *Rational Sets in Commutative Monoids*][eilenberg1969]
+* [Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative Monoids_][eilenberg1969]
 -/
 
 @[expose] public section

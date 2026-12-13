@@ -11,6 +11,9 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Legendre Symbol for Local Rings with Finite Reside Field
 
@@ -25,10 +28,8 @@ composition of the reduction map to `ResidueField R` and the quadratic character
 ## Main results
 
 * `IsLocalRing.legendreSym.eq_one_or_neg_one` shows the Legendre symbol of a unit `a` is 1 or -1.
-
 * `IsLocalRing.legendreSym.eq_one_iff` shows that if `a` is a unit, then the Legendre symbol is 1
   if and only if `a` is a square in `ResidueField R`.
-
 * `IsLocalRing.legendreSym.eq_pow` shows that if `ringChar R` is odd, then `legendreSym a` can
   be computed in terms of `a ^ (Fintype.card (ResidueField R) / 2)`.
 

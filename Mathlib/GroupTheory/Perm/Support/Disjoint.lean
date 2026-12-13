@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Perm.Support.Basic
 
 import Mathlib.Data.Set.Disjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disjoint permutations and the support
 

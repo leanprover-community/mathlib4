@@ -15,6 +15,9 @@ import Mathlib.Algebra.Order.Monoid.OrderDual
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Prod.Lex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rearrangement inequality
 
@@ -123,9 +126,7 @@ theorem AntivaryOn.sum_smul_le_sum_smul_comp_perm (hfg : AntivaryOn f g s)
 theorem MonovaryOn.sum_comp_perm_smul_le_sum_smul (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f (σ i) • g i ≤ ∑ i ∈ s, f i • g i := by
   convert
-    hfg.sum_smul_comp_perm_le_sum_smul
-      (show {x | σ⁻¹ x ≠ x} ⊆ s by
-        rwa [← Perm.support_def, Perm.support_inv, Perm.support_def]) using 1
+    hfg.sum_smul_comp_perm_le_sum_smul (σ := σ⁻¹) (by grind [σ.inv_eq_iff_eq]) using 1
   exact σ.sum_comp' s (fun i j ↦ f i • g j) hσ
 
 /-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is minimized when
@@ -175,19 +176,12 @@ theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
     ∑ i ∈ s, f i • g (σ i) = ∑ i ∈ s, f i • g i ↔ MonovaryOn f (g ∘ σ) s := by
   classical
   refine ⟨not_imp_not.1 fun h ↦ ?_, fun h ↦ (hfg.sum_smul_comp_perm_le_sum_smul hσ).antisymm <| by
-    simpa using h.sum_smul_comp_perm_le_sum_smul
-      (show {x | σ.symm x ≠ x} ⊆ s by
-      rwa [← Perm.support_def, Perm.support_symm, Perm.support_def])⟩
+    simpa using h.sum_smul_comp_perm_le_sum_smul (σ := σ⁻¹) (by grind [σ.inv_eq_iff_eq])⟩
   rw [MonovaryOn] at h
   push Not at h
   obtain ⟨x, hx, y, hy, hgxy, hfxy⟩ := h
   set τ : Perm ι := (Equiv.swap x y).trans σ
-  have hτs : {x | τ x ≠ x} ⊆ s := by
-    rw [← Perm.support_def]
-    refine (Perm.support_mul_subset σ <| swap x y).trans
-      (Set.union_subset (by rwa [Perm.support_def]) fun z hz ↦ ?_)
-    obtain ⟨_, rfl | rfl⟩ := swap_apply_ne_self_iff.1 (Perm.apply_ne_of_mem_support hz) <;>
-      assumption
+  have hτs : {x | τ x ≠ x} ⊆ s := by grind
   refine ((hfg.sum_smul_comp_perm_le_sum_smul hτs).trans_lt' ?_).ne
   obtain rfl | hxy := eq_or_ne x y
   · cases lt_irrefl _ hfxy
@@ -213,8 +207,7 @@ monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_smul_eq_sum_smul_iff (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) :
     ∑ i ∈ s, f (σ i) • g i = ∑ i ∈ s, f i • g i ↔ MonovaryOn (f ∘ σ) g s := by
-  have hσinv : { x | σ⁻¹ x ≠ x } ⊆ s := by
-    rwa [← Perm.support_def, Perm.support_inv, Perm.support_def]
+  have hσinv : { x | σ⁻¹ x ≠ x } ⊆ s := by grind [σ.inv_eq_iff_eq]
   refine (Iff.trans ?_ <| hfg.sum_smul_comp_perm_eq_sum_smul_iff hσinv).trans
     ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · apply eq_iff_eq_cancel_right.2
