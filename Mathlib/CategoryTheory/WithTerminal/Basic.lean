@@ -9,8 +9,10 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # `WithInitial` and `WithTerminal`
 
 Given a category `C`, this file constructs two objects:
@@ -36,11 +38,9 @@ functoriality of these constructions with respect to functors on the base catego
 
 We define corresponding pseudofunctors `WithTerminal.pseudofunctor` and `WithInitial.pseudofunctor`
 from `Cat` to `Cat`.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -62,6 +62,8 @@ inductive WithInitial : Type u
   | of : C → WithInitial
   | star : WithInitial
   deriving Inhabited
+
+attribute [to_dual existing] instInhabitedWithTerminal
 
 namespace WithTerminal
 
@@ -188,7 +190,6 @@ def prelaxfunctor : PrelaxFunctor Cat Cat where
     ext X
     cases X <;> rfl
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The pseudofunctor from `Cat` to `Cat` defined with `WithTerminal`. -/
 @[to_dual (attr := simps)
@@ -484,9 +485,11 @@ private def widePullbackShapeEquivMap {J : Type*} (x y : WidePullbackShape J) :
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- For a discrete category, `WithTerminal` is the same category as `WidePullbackShape`.
+/--
+For a discrete category, `WithTerminal` is the same category as `WidePullbackShape`.
 
-TODO: Should we simply replace `WidePullbackShape J` with `WithTerminal (Discrete J)` everywhere? -/
+TODO: Should we simply replace `WidePullbackShape J` with `WithTerminal (Discrete J)` everywhere?
+-/
 @[to_dual (attr := simps! functor_obj inverse_obj)
 /-- For a discrete category, `WithInitial` is the same category as `WidePushoutShape` -/]
 def widePullbackShapeEquiv {J : Type*} : WidePullbackShape J ≌ WithTerminal (Discrete J) where

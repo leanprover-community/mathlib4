@@ -25,7 +25,7 @@ conditions, see the file `Mathlib/Topology/Separation/Hausdorff.lean`.
   `hasSeparatingCovers_iff_separatedNhds` to witness when two `Set`s have `SeparatedNhds`.
 * `T0Space`: A T₀/Kolmogorov space is a space where, for every two points `x ≠ y`,
   there is an open set that contains one, but not the other.
-* `R0Space`: An R₀ space (sometimes called a *symmetric space*) is a topological space
+* `R0Space`: An R₀ space (sometimes called a _symmetric space_) is a topological space
   such that the `Specializes` relation is symmetric.
 * `T1Space`: A T₁/Fréchet space is a space where every singleton set is closed.
   This is equivalent to, for every pair `x ≠ y`, there existing an open set containing `x`
@@ -54,7 +54,7 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 ## References
 
 * <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's *General Topology*][zbMATH02107988]
+* [Willard's _General Topology_][zbMATH02107988]
 -/
 
 @[expose] public section
@@ -147,7 +147,7 @@ def specializationOrder (X) [TopologicalSpace X] [T0Space X] : PartialOrder X :=
   { specializationPreorder X, PartialOrder.lift (OrderDual.toDual ∘ 𝓝) nhds_injective with }
 
 instance SeparationQuotient.instT0Space : T0Space (SeparationQuotient X) :=
-  ⟨fun x y => Quotient.inductionOn₂' x y fun _ _ h =>
+  ⟨fun x y => Quotient.inductionOn₂ x y fun _ _ h =>
     SeparationQuotient.mk_eq_mk.2 <| SeparationQuotient.isInducing_mk.inseparable_iff.1 h⟩
 
 theorem minimal_nonempty_closed_subsingleton [T0Space X] {s : Set X} (hs : IsClosed s)
@@ -271,10 +271,12 @@ theorem nontrivial_iff_nontrivialTopology [T0Space X] : Nontrivial X ↔ Nontriv
   rw [← not_subsingleton_iff_nontrivial, ← not_indiscrete_iff, not_iff_not]
   exact subsingleton_iff_indiscreteTopology
 
-/-- A topological space is called an R₀ space, if `Specializes` relation is symmetric.
+/--
+A topological space is called an R₀ space, if `Specializes` relation is symmetric.
 
 In other words, given two points `x y : X`,
-if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`. -/
+if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
+-/
 @[mk_iff]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
@@ -368,6 +370,11 @@ class T1Space (X : Type u) [TopologicalSpace X] : Prop where
 theorem isClosed_singleton [T1Space X] {x : X} : IsClosed ({x} : Set X) :=
   T1Space.t1 x
 
+@[closedness .]
+protected theorem IsClosed.insert [T1Space X] (x : X) {s : Set X} (hs : IsClosed s) :
+    IsClosed (insert x s) :=
+  isClosed_singleton.union hs
+
 theorem isOpen_compl_singleton [T1Space X] {x : X} : IsOpen ({x}ᶜ : Set X) :=
   isClosed_singleton.isOpen_compl
 
@@ -436,7 +443,7 @@ theorem t1Space_tfae (X : Type u) [TopologicalSpace X] :
       ∀ ⦃x y : X⦄, x ≠ y → Disjoint (pure x) (𝓝 y),
       ∀ ⦃x y : X⦄, x ⤳ y → x = y,
       T0Space X ∧ R0Space X] := by
-  tfae_have 1 ↔ 2 := ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  tfae_have 1 ↔ 2 := ⟨fun h => h.t1, fun h => ⟨h⟩⟩
   tfae_have 2 ↔ 3 := by
     simp only [isOpen_compl_iff]
   tfae_have 5 ↔ 3 := by
@@ -733,6 +740,16 @@ theorem Filter.Tendsto.eventually_ne {X} [TopologicalSpace Y] [T1Space Y] {g : X
     {l : Filter X} {b₁ b₂ : Y} (hg : Tendsto g l (𝓝 b₁)) (hb : b₁ ≠ b₂) : ∀ᶠ z in l, g z ≠ b₂ :=
   hg.eventually (isOpen_compl_singleton.eventually_mem hb)
 
+theorem Filter.Tendsto.ne_const {X} [TopologicalSpace Y] [T1Space Y] {f : X → Y}
+    {l : Filter X} [l.NeBot] {b₁ b₂ : Y} (hf : Tendsto f l (𝓝 b₁)) (hb : b₁ ≠ b₂) :
+    f ≠ fun _ ↦ b₂ :=
+  Function.ne_iff.mpr (hf.eventually_ne hb).exists
+
+@[to_additive]
+theorem Filter.Tendsto.ne_one {X} [TopologicalSpace Y] [T1Space Y] [One Y] {f : X → Y}
+    {l : Filter X} [l.NeBot] {b : Y} (hf : Tendsto f l (𝓝 b)) (hb : b ≠ 1) : f ≠ 1 :=
+  hf.ne_const hb
+
 theorem ContinuousAt.eventually_ne [TopologicalSpace Y] [T1Space Y] {g : X → Y} {x : X} {y : Y}
     (hg1 : ContinuousAt g x) (hg2 : g x ≠ y) : ∀ᶠ z in 𝓝 x, g z ≠ y :=
   hg1.tendsto.eventually_ne hg2
@@ -799,7 +816,7 @@ theorem ContinuousWithinAt.eqOn_const_closure [TopologicalSpace Y] [T1Space Y]
   apply ContinuousWithinAt.eq_const_of_mem_closure (h x hx) hx ht
 
 /-- To prove a function to a `T1Space` is continuous at some point `x`, it suffices to prove that
-`f` admits *some* limit at `x`. -/
+`f` admits _some_ limit at `x`. -/
 theorem continuousAt_of_tendsto_nhds [TopologicalSpace Y] [T1Space Y] {f : X → Y} {x : X} {y : Y}
     (h : Tendsto f (𝓝 x) (𝓝 y)) : ContinuousAt f x := by
   rwa [ContinuousAt, eq_of_tendsto_nhds h]
@@ -821,7 +838,7 @@ theorem isOpen_singleton_of_finite_mem_nhds [T1Space X] (x : X)
 infinite. -/
 theorem infinite_of_mem_nhds {X} [TopologicalSpace X] [T1Space X] (x : X) [hx : NeBot (𝓝[≠] x)]
     {s : Set X} (hs : s ∈ 𝓝 x) : Set.Infinite s := by
-  refine fun hsf => hx.1 ?_
+  refine fun hsf => hx.ne' ?_
   rw [← isOpen_singleton_iff_punctured_nhds]
   exact isOpen_singleton_of_finite_mem_nhds x hs hsf
 
@@ -867,7 +884,7 @@ theorem singleton_mem_nhdsWithin_of_mem_discrete {s : Set X} (hs : IsDiscrete s)
     (hx : x ∈ s) : {x} ∈ 𝓝[s] x := by
   rw [isDiscrete_iff_discreteTopology] at hs
   have : ({⟨x, hx⟩} : Set s) ∈ 𝓝 (⟨x, hx⟩ : s) := by simp [nhds_discrete]
-  simpa only [nhdsWithin_eq_map_subtype_coe hx, image_singleton] using
+  simpa only [nhdsWithin_eq_map_subtypeVal hx, image_singleton] using
     @image_mem_map _ _ _ ((↑) : s → X) _ this
 
 /-- The neighbourhoods filter of `x` within `s`, under the discrete topology, is equal to
@@ -933,7 +950,7 @@ lemma Function.update_eventuallyEq_nhdsNE
 
 section R1Space
 
-/-- A topological space is called a *preregular* (a.k.a. R₁) space,
+/-- A topological space is called a _preregular_ (a.k.a. R₁) space,
 if any two topologically distinguishable points have disjoint neighbourhoods. -/
 @[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where
@@ -972,9 +989,11 @@ theorem r1_separation {x y : X} (h : ¬Inseparable x y) :
   obtain ⟨u, ⟨hxu, hu⟩, v, ⟨hyv, hv⟩, huv⟩ := h
   exact ⟨u, v, hu, hv, hxu, hyv, huv⟩
 
-/-- Limits are unique up to separability.
+/--
+Limits are unique up to separability.
 
-A weaker version of `tendsto_nhds_unique` for `R1Space`. -/
+A weaker version of `tendsto_nhds_unique` for `R1Space`.
+-/
 theorem tendsto_nhds_unique_inseparable {f : Y → X} {l : Filter Y} {a b : X} [NeBot l]
     (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : Inseparable a b :=
   .of_nhds_neBot <| neBot_of_le <| le_inf ha hb
@@ -1109,7 +1128,8 @@ protected theorem R1Space.sInf {X : Type*} {T : Set (TopologicalSpace X)}
   by_cases! hTd : ∃ t ∈ T, Disjoint (@nhds X t x) (@nhds X t y)
   · rcases hTd with ⟨t, htT, htd⟩
     exact .inr <| htd.mono (iInf₂_le t htT) (iInf₂_le t htT)
-  · exact .inl <| iInf₂_mono fun t ht ↦ ((hT t ht).1 x y).resolve_right (hTd t ht)
+  · exact .inl <| iInf₂_mono fun t ht ↦
+      ((hT t ht).specializes_or_disjoint_nhds x y).resolve_right (hTd t ht)
 
 protected theorem R1Space.iInf {ι X : Type*} {t : ι → TopologicalSpace X}
     (ht : ∀ i, @R1Space X (t i)) : @R1Space X (iInf t) :=

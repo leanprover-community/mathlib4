@@ -16,6 +16,9 @@ public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Type of functions with locally finite support
 
@@ -770,7 +773,6 @@ lemma _root_.Function.locallyFinsupp.disjoint_nhdsWithin_cofinite
     Disjoint (𝓝[f.support] p) cofinite :=
   disjoint_nhdsWithin_cofinite_of_mem f p (mem_univ _)
 
-
 /-!
 ### Composition a.k.a. `mapRange`
 
@@ -804,7 +806,6 @@ theorem support_mapRange_subset (f : Y → Z) (hf : f 0 = 0) (g : locallyFinsupp
 
 end MapRange
 
-
 section Truncation
 
 /-!
@@ -831,7 +832,7 @@ noncomputable abbrev truncate₁ [One Y] [ZeroLEOneClass Y] (D : locallyFinsuppW
     locallyFinsuppWithin U Y := D.truncate 1 zero_le_one
 
 /-- Evaluation of the truncation. -/
-@[simp] lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
+lemma truncate_apply (D : locallyFinsuppWithin U Y) (y : Y) (hy : 0 ≤ y) (z : X) :
     D.truncate y hy z = min (D z) y := by simp
 
 /-- Truncation of the zero function. -/

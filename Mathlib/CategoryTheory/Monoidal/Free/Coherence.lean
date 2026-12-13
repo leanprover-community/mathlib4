@@ -31,11 +31,9 @@ is thin.
 
 * [Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
   proof of normalization for monoids][beylin1996]
-
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -234,7 +232,6 @@ def normalizeIsoAux (X : F C) : (tensorFunc C).obj X ≅ (normalize' C).obj X :=
       subst f
       dsimp
       simp)
-
 
 section
 
