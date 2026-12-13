@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 
 import Mathlib.CategoryTheory.Limits.Elements
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-limit-preserving presheaves
 
@@ -17,7 +20,7 @@ is a presheaf, then `CostructuredArrow yoneda A` is filtered (equivalently, the 
 elements of `A` is cofiltered) if and only if `A` preserves finite limits.
 
 This is one of the keys steps of establishing the equivalence `Ind C ≌ (Cᵒᵖ ⥤ₗ Type u)` (here,
-`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a *small* finitely cocomplete category
+`Cᵒᵖ ⥤ₗ Type u` is the category of left exact functors) for a _small_ finitely cocomplete category
 `C`.
 
 ## Implementation notes
@@ -38,8 +41,9 @@ undertaking. Since the application to the category of Ind-objects only require t
 is small, we leave this as a TODO.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.3.13
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Proposition 6.1.2
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 3.3.13
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Proposition 6.1.2
 -/
 
 @[expose] public section
@@ -57,7 +61,7 @@ variable {C : Type u} [Category.{v} C] [HasFiniteColimits C] (A : Cᵒᵖ ⥤ Ty
 /-- If `C` is a finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf that preserves
 finite limits, then `CostructuredArrow yoneda A` is filtered.
 
-One direction of Proposition 3.3.13 of [Kashiwara2006].
+One direction of Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isFiltered_costructuredArrow_yoneda_of_preservesFiniteLimits
     [PreservesFiniteLimits A] : IsFiltered (CostructuredArrow yoneda A) := by
@@ -112,7 +116,7 @@ noncomputable def iso [IsFiltered (CostructuredArrow yoneda A)] :
     A.obj (limit K) ≅ limit (K ⋙ A) := calc
   A.obj (limit K) ≅ (colimit (CostructuredArrow.proj yoneda A ⋙ yoneda)).obj (limit K) :=
       (IsColimit.coconePointUniqueUpToIso
-        (Presheaf.isColimitTautologicalCocone A) (colimit.isColimit _)).app _
+        (denseAtYoneda A) (colimit.isColimit _)).app _
   _ ≅ colimit (((CostructuredArrow.proj yoneda A) ⋙ yoneda) ⋙ (evaluation _ _).obj (limit K)) :=
       (colimitObjIsoColimitCompEvaluation _ _)
   _ ≅ colimit ((CostructuredArrow.proj yoneda A) ⋙ yoneda ⋙ (evaluation _ _).obj (limit K)) :=
@@ -133,9 +137,8 @@ noncomputable def iso [IsFiltered (CostructuredArrow yoneda A)] :
           (colimitCompWhiskeringLeftIsoCompColimit (CostructuredArrow.proj yoneda A ⋙ yoneda) K)
   _ ≅ limit (K ⋙ A) := HasLimit.isoOfNatIso (isoWhiskerLeft _
         (IsColimit.coconePointUniqueUpToIso
-          (colimit.isColimit _) (Presheaf.isColimitTautologicalCocone A)))
+          (colimit.isColimit _) (denseAtYoneda A)))
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem iso_hom [IsFiltered (CostructuredArrow yoneda A)] : (iso A K).hom = limit.post K A := by
   -- We will have to use `ι_colimitLimitIso_limit_π` eventually, so let's start by
@@ -151,8 +154,8 @@ theorem iso_hom [IsFiltered (CostructuredArrow yoneda A)] : (iso A K).hom = limi
   rw [HasLimit.isoOfNatIso_hom_π, HasLimit.isoOfNatIso_hom_π_assoc, limit.post_π,
     colimitObjIsoColimitCompEvaluation_ι_inv_assoc (CostructuredArrow.proj yoneda A ⋙ yoneda),
     Iso.app_inv, ← NatTrans.comp_app_assoc, colimit.comp_coconePointUniqueUpToIso_inv,
-    Presheaf.tautologicalCocone_ι_app, HasColimit.ι_isoOfNatIso_hom_assoc,
-    HasLimit.isoOfNatIso_hom_π_assoc, HasColimit.ι_isoOfNatIso_hom_assoc,
+    HasColimit.ι_isoOfNatIso_hom_assoc, HasLimit.isoOfNatIso_hom_π_assoc,
+    HasColimit.ι_isoOfNatIso_hom_assoc,
     HasColimit.ι_isoOfNatIso_hom_assoc, HasColimit.ι_isoOfNatIso_hom_assoc,
     ι_colimitLimitIso_limit_π_assoc, isoAux_hom_app, ← NatTrans.comp_app_assoc,
     ← NatTrans.comp_app_assoc, Category.assoc, HasLimit.isoOfNatIso_hom_π,
@@ -162,11 +165,9 @@ theorem iso_hom [IsFiltered (CostructuredArrow yoneda A)] : (iso A K).hom = limi
     ι_colimitCompWhiskeringLeftIsoCompColimit_hom,
     NatTrans.comp_app, Category.assoc, isoWhiskerLeft_hom, NatTrans.comp_app, Category.assoc,
     ← NatTrans.comp_app, ← whiskerLeft_comp, colimit.comp_coconePointUniqueUpToIso_hom]
-  have := i.hom.naturality (limit.π K j)
-  dsimp only [yoneda_obj_obj, Functor.const_obj_obj] at this
-  rw [← this]
   ext
-  simp [flipFunctorToInterchange, functorToInterchangeIso, functorToInterchange]
+  simp [dsimp% i.hom.naturality (limit.π K j), flipFunctorToInterchange,
+    functorToInterchangeIso, functorToInterchange]
 
 theorem isIso_post [IsFiltered (CostructuredArrow yoneda A)] : IsIso (limit.post K A) :=
   iso_hom A K ▸ inferInstance
@@ -178,7 +179,7 @@ attribute [local instance] PreservesFiniteLimitsOfIsFilteredCostructuredArrowYon
 /-- If `C` is a small finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf such that
 `CostructuredArrow yoneda A` is filtered, then `A` preserves finite limits.
 
-One direction of Proposition 3.3.13 of [Kashiwara2006].
+One direction of Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 lemma preservesFiniteLimits_of_isFiltered_costructuredArrow_yoneda
     [IsFiltered (CostructuredArrow yoneda A)] : PreservesFiniteLimits A where
@@ -187,7 +188,7 @@ lemma preservesFiniteLimits_of_isFiltered_costructuredArrow_yoneda
 /-- If `C` is a small finitely cocomplete category and `A : Cᵒᵖ ⥤ Type u` is a presheaf, then
 `CostructuredArrow yoneda A` is filtered if and only if `A` preserves finite limits.
 
-Proposition 3.3.13 of [Kashiwara2006].
+Proposition 3.3.13 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isFiltered_costructuredArrow_yoneda_iff_nonempty_preservesFiniteLimits :
     IsFiltered (CostructuredArrow yoneda A) ↔ PreservesFiniteLimits A :=

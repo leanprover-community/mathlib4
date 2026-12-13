@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Further results on (semi)linear equivalences.
 -/
@@ -36,11 +39,13 @@ variable (R)
 variable [Module R M] [Module R M₂] [Module S M] [Module S M₂]
   [LinearMap.CompatibleSMul M M₂ R S]
 
-/-- If `M` and `M₂` are both `R`-semimodules and `S`-semimodules and `R`-semimodule structures
+/--
+If `M` and `M₂` are both `R`-semimodules and `S`-semimodules and `R`-semimodule structures
 are defined by an action of `R` on `S` (formally, we have two scalar towers), then any `S`-linear
 equivalence from `M` to `M₂` is also an `R`-linear equivalence.
 
-See also `LinearMap.restrictScalars`. -/
+See also `LinearMap.restrictScalars`.
+-/
 @[simps!, simps toLinearMap]
 def restrictScalars (f : M ≃ₗ[S] M₂) : M ≃ₗ[R] M₂ where
   toLinearMap := f.toLinearMap.restrictScalars R
@@ -86,7 +91,9 @@ instance automorphismGroup : Group (M ≃ₗ[R] M) where
 lemma one_eq_refl : (1 : M ≃ₗ[R] M) = refl R M := rfl
 lemma mul_eq_trans (f g : M ≃ₗ[R] M) : f * g = g.trans f := rfl
 
-@[simp]
+instance : IsOneApplyEqSelf (M ≃ₗ[R] M) where
+
+@[deprecated FunLike.coe_one_eq_id +typeChanged (since := "2026-10-27")]
 lemma coe_one : ↑(1 : M ≃ₗ[R] M) = id := rfl
 
 @[simp] lemma coe_inv (f : M ≃ₗ[R] M) : ⇑f⁻¹ = ⇑f.symm := rfl
@@ -99,11 +106,17 @@ lemma coe_toLinearMap_mul {e₁ e₂ : M ≃ₗ[R] M} :
     (↑(e₁ * e₂) : M →ₗ[R] M) = (e₁ : M →ₗ[R] M) * (e₂ : M →ₗ[R] M) :=
   rfl
 
+instance : IsMulApplyEqComp (M ≃ₗ[R] M) where
+
+@[deprecated FunLike.coe_pow_eq_iterate +typeChanged (since := "2026-10-27")]
 theorem coe_pow (e : M ≃ₗ[R] M) (n : ℕ) : ⇑(e ^ n) = e^[n] := hom_coe_pow _ rfl (fun _ _ ↦ rfl) _ _
 
-theorem pow_apply (e : M ≃ₗ[R] M) (n : ℕ) (m : M) : (e ^ n) m = e^[n] m := congr($(coe_pow e n) m)
+@[deprecated pow_apply_eq_iterate +typeChanged (since := "2026-10-27")]
+protected theorem pow_apply (e : M ≃ₗ[R] M) (n : ℕ) (m : M) : (e ^ n) m = e^[n] m :=
+  congr($(coe_pow e n) m)
 
-@[simp] lemma mul_apply (f : M ≃ₗ[R] M) (g : M ≃ₗ[R] M) (x : M) : (f * g) x = f (g x) := rfl
+@[deprecated mul_apply_eq_comp +typeChanged (since := "2026-10-27")]
+protected lemma mul_apply (f : M ≃ₗ[R] M) (g : M ≃ₗ[R] M) (x : M) : (f * g) x = f (g x) := rfl
 
 /-- Restriction from `R`-linear automorphisms of `M` to `R`-linear endomorphisms of `M`,
 promoted to a monoid hom. -/
@@ -113,9 +126,11 @@ def automorphismGroup.toLinearMapMonoidHom : (M ≃ₗ[R] M) →* M →ₗ[R] M 
   map_one' := rfl
   map_mul' _ _ := rfl
 
-/-- The tautological action by `M ≃ₗ[R] M` on `M`.
+/--
+The tautological action by `M ≃ₗ[R] M` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyDistribMulAction : DistribMulAction (M ≃ₗ[R] M) M where
   smul := (· ·)
   smul_zero := map_zero
@@ -184,16 +199,20 @@ namespace DistribMulAction
 variable (R M) [Semiring R] [AddCommMonoid M] [Module R M]
 variable [Group S] [DistribMulAction S M] [SMulCommClass S R M]
 
-/-- Each element of the group defines a linear equivalence.
+/--
+Each element of the group defines a linear equivalence.
 
-This is a stronger version of `DistribMulAction.toAddEquiv`. -/
+This is a stronger version of `DistribMulAction.toAddEquiv`.
+-/
 @[simps!]
 def toLinearEquiv (s : S) : M ≃ₗ[R] M :=
   { toAddEquiv M s, DistribSMul.toLinearMap R M s with }
 
-/-- Each element of the group defines a module automorphism.
+/--
+Each element of the group defines a module automorphism.
 
-This is a stronger version of `DistribMulAction.toAddAut`. -/
+This is a stronger version of `DistribMulAction.toAddAut`.
+-/
 @[simps]
 def toModuleAut : S →* M ≃ₗ[R] M where
   toFun := toLinearEquiv R M
@@ -350,7 +369,7 @@ This says that the forgetful functor from `R`-modules to types is representable,
 This is an `S`-linear equivalence, under the assumption that `S` acts on `M` commuting with `R`.
 When `R` is commutative, we can take this to be the usual action with `S = R`.
 Otherwise, `S = ℕ` shows that the equivalence is additive.
-See note [bundled maps over different rings].
+See {library_note}`bundled maps over different rings`.
 -/
 @[simps]
 def ringLmapEquivSelf [Module S M] [SMulCommClass R S M] : (R →ₗ[R] M) ≃ₗ[S] M :=
@@ -359,7 +378,7 @@ def ringLmapEquivSelf [Module S M] [SMulCommClass R S M] : (R →ₗ[R] M) ≃�
     invFun := smulRight (1 : R →ₗ[R] R)
     left_inv := fun f ↦ by
       ext
-      simp only [coe_smulRight, Module.End.one_apply, smul_eq_mul, ← map_smul f, mul_one]
+      simp
     right_inv := fun x ↦ by simp }
 
 end LinearMap
@@ -417,17 +436,20 @@ instance : Zero (M ≃ₛₗ[σ₁₂] M₂) :=
       right_inv := Subsingleton.elim _
       left_inv := Subsingleton.elim _ }⟩
 
+instance : IsZeroApply (M ≃ₛₗ[σ₁₂] M₂) where
+
 -- Even though these are implied by `Subsingleton.elim` via the `Unique` instance below, they're
 -- nice to have as `rfl`-lemmas for `dsimp`.
 @[simp]
 theorem zero_symm : (0 : M ≃ₛₗ[σ₁₂] M₂).symm = 0 :=
   rfl
 
-@[simp]
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-10-27")]
 theorem coe_zero : ⇑(0 : M ≃ₛₗ[σ₁₂] M₂) = 0 :=
   rfl
 
-theorem zero_apply (x : M) : (0 : M ≃ₛₗ[σ₁₂] M₂) x = 0 :=
+@[deprecated zero_apply +typeChanged (since := "2026-10-27")]
+protected theorem zero_apply (x : M) : (0 : M ≃ₛₗ[σ₁₂] M₂) x = 0 :=
   rfl
 
 /-- Between two zero modules, the zero map is the only equivalence. -/
@@ -479,7 +501,6 @@ variable {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R}
 variable {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPair σ₂₁ σ₁₂}
 variable (f : M →ₛₗ[σ₁₂] M₂) (g : M₂ →ₛₗ[σ₂₁] M)
 
-
 /-- If a linear map has an inverse, it is a linear equivalence. -/
 def ofLinearMap (h₁ : f.comp g = .id) (h₂ : g.comp f = .id) : M ≃ₛₗ[σ₁₂] M₂ where
   __ := f
@@ -517,6 +538,25 @@ theorem ofLinear_symm_toLinearMap {h₁ h₂} : (ofLinear f g h₁ h₂ : M ≃�
 theorem toLinearMap_ofLinearMap (h₁ h₂) : (ofLinearMap f g h₁ h₂ : M ≃ₛₗ[σ₁₂] M₂) = f := rfl
 
 @[deprecated (since := "2026-08-04")] alias ofLinear_toLinearMap := toLinearMap_ofLinearMap
+
+/-- The equivalence created from `LinearMap.id` maps is definitionally `LinearEquiv.refl R M`.
+
+See also `ofLinearMap_id_left` and `ofLinearMap_id_right` for stronger but non-defeq versions. -/
+@[simp]
+theorem ofLinearMap_id : ofLinearMap .id .id rfl rfl = .refl R M := rfl
+
+@[simp]
+theorem ofLinearMap_id_left (f : M →ₗ[R] M) (h₁ h₂) :
+    ofLinearMap .id f h₁ h₂ = .refl R M := by
+  ext
+  simp
+
+@[simp]
+theorem ofLinearMap_id_right (f : M →ₗ[R] M) (h₁ h₂) :
+    ofLinearMap f .id h₁ h₂ = .refl R M := by
+  ext
+  rw [eq_comm, ← symm_apply_eq]
+  simp
 
 end
 
@@ -562,33 +602,36 @@ variable [RingHomInvPair σ₁'₂' σ₂'₁'] [RingHomInvPair σ₂'₁' σ₁
 variable [RingHomCompTriple σ₁₁' σ₁'₂' σ₁₂'] [RingHomCompTriple σ₂₁ σ₁₂' σ₂₂']
 variable [RingHomCompTriple σ₂₂' σ₂'₁' σ₂₁'] [RingHomCompTriple σ₁₂ σ₂₁' σ₁₁']
 
-/-- A linear isomorphism between the domains and codomains of two spaces of linear maps gives an
+/--
+A linear isomorphism between the domains and codomains of two spaces of linear maps gives an
 additive isomorphism between the two function spaces.
 
-See also `LinearEquiv.arrowCongr` for the linear version of this isomorphism. -/
+See also `LinearEquiv.arrowCongr` for the linear version of this isomorphism.
+-/
 @[simps] def arrowCongrAddEquiv (e₁ : M₁ ≃ₛₗ[σ₁₂] M₂) (e₂ : M₁' ≃ₛₗ[σ₁'₂'] M₂') :
     (M₁ →ₛₗ[σ₁₁'] M₁') ≃+ (M₂ →ₛₗ[σ₂₂'] M₂') where
   toFun f := (e₂.comp f).comp e₁.symm.toLinearMap
   invFun f := (e₂.symm.comp f).comp e₁.toLinearMap
   left_inv f := by
     ext x
-    simp only [symm_apply_apply, Function.comp_apply, coe_comp, coe_coe]
+    simp only [symm_apply_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
   right_inv f := by
     ext x
-    simp only [Function.comp_apply, apply_symm_apply, coe_comp, coe_coe]
+    simp only [Function.comp_apply, apply_symm_apply, coe_comp, coe_toLinearMap]
   map_add' f g := by
     ext x
-    simp only [map_add, add_apply, Function.comp_apply, coe_comp, coe_coe]
+    simp only [map_add, LinearMap.add_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
 
-/-- If `M` and `M₂` are linearly isomorphic then the endomorphism rings of `M` and `M₂`
+/--
+If `M` and `M₂` are linearly isomorphic then the endomorphism rings of `M` and `M₂`
 are isomorphic.
 
-See `LinearEquiv.conj` for the linear version of this isomorphism. -/
+See `LinearEquiv.conj` for the linear version of this isomorphism.
+-/
 @[simps!] def conjRingEquiv (e : M₁ ≃ₛₗ[σ₁₂] M₂) : Module.End R₁ M₁ ≃+* Module.End R₂ M₂ where
   __ := arrowCongrAddEquiv e e
   map_mul' _ _ := by ext; simp [arrowCongrAddEquiv]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
 linear isomorphism with respect to an action on the domains. -/
 @[simps] def domMulActCongrRight [Semiring S] [Module S M₁]
@@ -617,6 +660,7 @@ section arrowCongr
 -- Difference from above: `R₁` and `R₂` are commutative
 /-!
 The modules for `arrowCongr` and its lemmas below are related via the semilinearities
+
 ```
 M₁  ←⎯⎯⎯σ₁₂⎯⎯⎯→ M₂  ←⎯⎯⎯σ₂₃⎯⎯⎯→ M₃
 ⏐               ⏐               ⏐
@@ -628,6 +672,7 @@ M₁' ←⎯⎯σ₁'₂'⎯⎯→ M₂' ←⎯⎯σ₂'₃'⎯⎯→ M₃
 ↓               ↓
 M₁''←⎯σ₁''₂''⎯→ M₂''
 ```
+
 where the horizontal direction corresponds to the `≃ₛₗ`s, and is needed for `arrowCongr_trans`,
 while the vertical direction corresponds to the `→ₛₗ`s, and is needed `arrowCongr_comp`.
 
@@ -682,11 +727,13 @@ variable [RingHomCompTriple σ₂'₂'' σ₂''₁'' σ₂'₁''] [RingHomCompTr
 variable [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomCompTriple σ₃₂ σ₂₁ σ₃₁]
 variable [RingHomCompTriple σ₁'₂' σ₂'₃' σ₁'₃'] [RingHomCompTriple σ₃'₂' σ₂'₁' σ₃'₁']
 
-/-- A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
+/--
+A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
 linear isomorphism between the two function spaces.
 
 See `LinearEquiv.arrowCongrAddEquiv` for the additive version of this isomorphism that works
-over a not necessarily commutative semiring. -/
+over a not necessarily commutative semiring.
+-/
 def arrowCongr (e₁ : M₁ ≃ₛₗ[σ₁₂] M₂) (e₂ : M₁' ≃ₛₗ[σ₁'₂'] M₂') :
     (M₁ →ₛₗ[σ₁₁'] M₁') ≃ₛₗ[σ₁'₂'] (M₂ →ₛₗ[σ₂₂'] M₂') where
   __ := arrowCongrAddEquiv e₁ e₂
@@ -716,11 +763,13 @@ theorem arrowCongr_trans
       arrowCongr (e₁.trans e₂) (e₁'.trans e₂') :=
   rfl
 
-/-- If `M` and `M₂` are linearly isomorphic then the two spaces of linear maps from `M` and `M₂` to
+/--
+If `M` and `M₂` are linearly isomorphic then the two spaces of linear maps from `M` and `M₂` to
 themselves are linearly isomorphic.
 
 See `LinearEquiv.conjRingEquiv` for the isomorphism between endomorphism rings,
-which works over a not necessarily commutative semiring. -/
+which works over a not necessarily commutative semiring.
+-/
 -- TODO: upgrade to AlgEquiv (but this file currently cannot import AlgEquiv)
 def conj (e : M₁' ≃ₛₗ[σ₁'₂'] M₂') : Module.End R₁' M₁' ≃ₛₗ[σ₁'₂'] Module.End R₂' M₂' :=
   arrowCongr e e
@@ -879,7 +928,8 @@ section Pi
 
 namespace LinearEquiv
 
-/-- The product over `S ⊕ T` of a family of modules is isomorphic to the product of
+/--
+The product over `S ⊕ T` of a family of modules is isomorphic to the product of
 (the product over `S`) and (the product over `T`).
 
 This is `Equiv.sumPiEquivProdPi` as a `LinearEquiv`.
@@ -892,7 +942,8 @@ def sumPiEquivProdPi (R : Type*) [Semiring R] (S T : Type*) (A : S ⊕ T → Typ
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The product `Π t : α, f t` of a family of modules is linearly isomorphic to the module
+/--
+The product `Π t : α, f t` of a family of modules is linearly isomorphic to the module
 `f ⬝` when `α` only contains `⬝`.
 
 This is `Equiv.piUnique` as a `LinearEquiv`.

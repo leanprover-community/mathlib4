@@ -15,7 +15,12 @@ import Plausible.Arbitrary
 import Plausible.Gen
 import Plausible.Random
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
+# `Plausible`: `Shrinkable` and `SampleableExt` instances
+
 This module contains `Plausible.Shrinkable` and `Plausible.SampleableExt` instances for mathlib
 types.
 -/
@@ -49,7 +54,6 @@ meta instance Rat.Arbitrary : Arbitrary Rat where
     return Rat.divInt d n
 
 meta instance Rat.sampleableExt : SampleableExt Rat := by infer_instance
-
 
 meta instance PNat.Arbitrary : Arbitrary PNat where
   arbitrary := do

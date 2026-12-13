@@ -11,12 +11,10 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
 /-!
-
 # Formal (multivariate) power series - Truncation
 
 * `MvPowerSeries.truncFinset s p` restricts the support of a multivariate power series `p`
   to a finite set of monomials and obtains a multivariate polynomial.
-
 * `MvPowerSeries.trunc n φ` truncates a formal multivariate power series
   to the multivariate polynomial that has the same coefficients as `φ`,
   for all `m < n`, and `0` otherwise.
@@ -25,32 +23,23 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
   so that `m < n` means that `m ≠ n` and `m s ≤ n s` for all `s : σ`.
 
 * `MvPowerSeries.trunc_one` : truncation of the unit power series
-
 * `MvPowerSeries.trunc_C` : truncation of a constant
-
 * `MvPowerSeries.trunc_C_mul` : truncation of constant multiple.
-
 * `MvPowerSeries.trunc' n φ` truncates a formal multivariate power series
   to the multivariate polynomial that has the same coefficients as `φ`,
   for all `m ≤ n`, and `0` otherwise.
 
   Here, `m` and `n`  have types `σ →₀ ℕ` so that `m ≤ n` means that `m s ≤ n s` for all `s : σ`.
 
-
 * `MvPowerSeries.coeff_mul_eq_coeff_trunc'_mul_trunc'` : compares the coefficients
   of a product with those of the product of truncations.
-
 * `MvPowerSeries.trunc'_one` : truncation of the unit power series.
-
 * `MvPowerSeries.trunc'_C` : truncation of a constant.
 
 * `MvPowerSeries.trunc'_C_mul` : truncation of a constant multiple.
-
 * `MvPowerSeries.trunc'_map` : image of a truncation under a change of rings
-
 * `MvPowerSeries.truncTotal` : the truncation of a multivariate formal power series at
   a total degree `n` when the index `σ` is finite
-
 -/
 
 @[expose] public section
@@ -143,9 +132,11 @@ theorem coeff_truncFinset_mul_truncFinset_eq_coeff_mul (hs : IsLowerSet (s : Set
       (truncFinset R s f * truncFinset R s g).coeff x = coeff x (f * g) :=
   coeff_truncFinset_mul_truncFinset_eq_coeff_mul₂ hs hs f g hx hx
 
-theorem truncFinset_truncFinset_pow (hs : IsLowerSet (s : Set (σ →₀ ℕ))) {k : ℕ} (hk : 1 ≤ k)
+theorem truncFinset_truncFinset_pow (hs : IsLowerSet (s : Set (σ →₀ ℕ))) {k : ℕ}
     (p : MvPowerSeries σ R) : truncFinset R s ((truncFinset R s p) ^ k) =
       truncFinset R s (p ^ k) := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · simp
   induction k, hk using Nat.le_induction with
   | base => simp [truncFinset_truncFinset]
   | succ n hmn ih =>
@@ -268,9 +259,9 @@ theorem coeff_trunc'_mul_trunc'_eq_coeff_mul (n : σ →₀ ℕ)
     (trunc' R n f * trunc' R n g).coeff m = coeff m (f * g) :=
   coeff_trunc'_mul_trunc'_eq_coeff_mul₂ n n f g h h
 
-theorem trunc'_trunc'_pow {n : σ →₀ ℕ} {k : ℕ} (hk : 1 ≤ k) (φ : MvPowerSeries σ R) :
+theorem trunc'_trunc'_pow {n : σ →₀ ℕ} {k : ℕ} (φ : MvPowerSeries σ R) :
     trunc' R n ((trunc' R n φ) ^ k) = trunc' R n (φ ^ k) :=
-  truncFinset_truncFinset_pow (by intro; grind) hk φ
+  truncFinset_truncFinset_pow (by intro; grind) φ
 
 @[simp]
 theorem trunc'_C_mul (n : σ →₀ ℕ) (a : R) (p : MvPowerSeries σ R) :
@@ -362,7 +353,7 @@ lemma truncTotal_pow_eq_truncTotal_truncTotal_pow :
   ext d
   by_cases hd : d.degree < n
   · simp_rw [coeff_truncTotal _ hd]
-    exact_mod_cast (coeff_truncTotal_pow _ hd).symm
+    exact mod_cast (coeff_truncTotal_pow _ hd).symm
   simp_rw [coeff_truncTotal_eq_zero _ (not_lt.mp hd)]
 
 theorem totalDegree_truncTotal_lt (h : n ≠ 0) :

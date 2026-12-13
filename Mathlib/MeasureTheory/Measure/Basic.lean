@@ -18,6 +18,7 @@ be available in `MeasureSpace` (through `MeasurableSpace`).
 
 Given a measurable space `α`, a measure on `α` is a function that sends measurable sets to the
 extended nonnegative reals that satisfies the following conditions:
+
 1. `μ ∅ = 0`;
 2. `μ` is countably additive. This means that the measure of a countable union of pairwise disjoint
    sets is equal to the measure of the individual sets.
@@ -31,18 +32,20 @@ extension of the restricted measure.
 
 ## Implementation notes
 
-Given `μ : Measure α`, `μ s` is the value of the *outer measure* applied to `s`.
+Given `μ : Measure α`, `μ s` is the value of the _outer measure_ applied to `s`.
 This conveniently allows us to apply the measure to sets without proving that they are measurable.
 We get countable subadditivity for all sets, but only countable additivity for measurable sets.
 
 You often don't want to define a measure via its constructor.
 Two ways that are sometimes more convenient:
+
 * `Measure.ofMeasurable` is a way to define a measure by only giving its value on measurable sets
   and proving the properties (1) and (2) mentioned above.
 * `OuterMeasure.toMeasure` is a way of obtaining a measure from an outer measure by showing that
   all measurable sets in the measurable space are Carathéodory measurable.
 
 To prove that two measures are equal, there are multiple options:
+
 * `ext`: two measures are equal if they are equal on all measurable sets.
 * `ext_of_generateFrom_of_iUnion`: two measures are equal if they are equal on a π-system generating
   the measurable sets, if the π-system contains a spanning increasing sequence of sets where the
@@ -109,12 +112,11 @@ theorem measure_union_add_inter' (hs : MeasurableSet s) (t : Set α) :
 
 lemma measure_symmDiff_eq (hs : NullMeasurableSet s μ) (ht : NullMeasurableSet t μ) :
     μ (s ∆ t) = μ (s \ t) + μ (t \ s) := by
-  simpa only [symmDiff_def, sup_eq_union]
-    using measure_union₀ (ht.diff hs) disjoint_sdiff_sdiff.aedisjoint
+  simpa only [symmDiff_def] using measure_union₀ (ht.diff hs) disjoint_sdiff_sdiff.aedisjoint
 
 lemma measure_symmDiff_le (s t u : Set α) :
     μ (s ∆ u) ≤ μ (s ∆ t) + μ (t ∆ u) := by
-  grw [← measure_union_le, symmDiff_triangle s t u]; rfl
+  grw [← measure_union_le, symmDiff_triangle s t u]
 
 theorem measure_symmDiff_eq_top (hs : μ s ≠ ∞) (ht : μ t = ∞) : μ (s ∆ t) = ∞ :=
   measure_mono_top subset_union_right (measure_sdiff_eq_top ht hs)
@@ -127,7 +129,8 @@ theorem measure_biUnion₀ {s : Set β} {f : β → Set α} (hs : s.Countable)
     μ (⋃ b ∈ s, f b) = ∑' p : s, μ (f p) := by
   have := hs.toEncodable
   rw [biUnion_eq_iUnion]
-  exact measure_iUnion₀ (hd.on_injective Subtype.coe_injective fun x => x.2) fun x => h x x.2
+  exact measure_iUnion₀ (hd.on_injective Subtype.coe_injective fun x => x.property)
+    fun x => h x x.property
 
 theorem measure_biUnion {s : Set β} {f : β → Set α} (hs : s.Countable) (hd : s.PairwiseDisjoint f)
     (h : ∀ b ∈ s, MeasurableSet (f b)) : μ (⋃ b ∈ s, f b) = ∑' p : s, μ (f p) :=
@@ -156,7 +159,7 @@ the sum of the measures of the sets. -/
 theorem tsum_meas_le_meas_iUnion_of_disjoint₀ (μ : Measure α)
     {As : ι → Set α} (As_mble : ∀ i : ι, NullMeasurableSet (As i) μ)
     (As_disj : Pairwise (AEDisjoint μ on As)) : (∑' i, μ (As i)) ≤ μ (⋃ i, As i) := by
-  rw [ENNReal.tsum_eq_iSup_sum, iSup_le_iff]
+  rw [tsum_eq_iSup_sum, iSup_le_iff]
   intro s
   simp only [← measure_biUnion_finset₀ (fun _i _hi _j _hj hij => As_disj hij) fun i _ => As_mble i]
   gcongr
@@ -260,7 +263,7 @@ theorem measure_sdiff_le_iff_le_add (hs : NullMeasurableSet s μ) (hst : s ⊆ t
 alias measure_diff_le_iff_le_add := measure_sdiff_le_iff_le_add
 
 theorem measure_eq_measure_of_null_sdiff (hst : s ⊆ t) (h_nullsdiff : μ (t \ s) = 0) :
-    μ s = μ t := measure_congr <| hst.eventuallySubset.antisymm (ae_le_set.mpr h_nullsdiff)
+    μ s = μ t := measure_congr <| hst.eventuallySubset.antisymm (ae_subset.mpr h_nullsdiff)
 
 @[deprecated (since := "2026-06-03")]
 alias measure_eq_measure_of_null_diff := measure_eq_measure_of_null_sdiff
@@ -310,11 +313,11 @@ lemma measure_inter_conull (ht : μ tᶜ = 0) : μ (s ∩ t) = μ s := by
 
 @[simp]
 theorem union_ae_eq_left_iff_ae_subset : s ∪ t =ᵐ[μ] s ↔ t ≤ᵐ[μ] s := by
-  rw [ae_le_set]
+  rw [ae_subset]
   refine
     ⟨fun h => by simpa only [union_sdiff_left] using (ae_eq_set.mp h).1, fun h =>
       eventuallySubset_antisymm_iff.mpr
-        ⟨by rwa [ae_le_set, union_sdiff_left],
+        ⟨by rwa [ae_subset, union_sdiff_left],
           .of_subset subset_union_left⟩⟩
 
 @[simp]
@@ -323,7 +326,7 @@ theorem union_ae_eq_right_iff_ae_subset : s ∪ t =ᵐ[μ] t ↔ s ≤ᵐ[μ] t 
 
 theorem ae_eq_of_ae_subset_of_measure_ge (h₁ : s ≤ᵐ[μ] t) (h₂ : μ t ≤ μ s)
     (hsm : NullMeasurableSet s μ) (ht : μ t ≠ ∞) : s =ᵐ[μ] t := by
-  refine eventuallySubset_antisymm_iff.mpr ⟨h₁, ae_le_set.mpr ?_⟩
+  refine eventuallySubset_antisymm_iff.mpr ⟨h₁, ae_subset.mpr ?_⟩
   replace h₂ : μ t = μ s := h₂.antisymm (measure_mono_ae h₁)
   replace ht : μ s ≠ ∞ := h₂ ▸ ht
   rw [measure_sdiff' t hsm ht, measure_congr (union_ae_eq_left_iff_ae_subset.mpr h₁), h₂, tsub_self]
@@ -398,7 +401,7 @@ theorem sum_measure_le_measure_univ {s : Finset ι} {t : ι → Set α}
 
 theorem tsum_measure_le_measure_univ {s : ι → Set α} (hs : ∀ i, NullMeasurableSet (s i) μ)
     (H : Pairwise (AEDisjoint μ on s)) : ∑' i, μ (s i) ≤ μ (univ : Set α) := by
-  rw [ENNReal.tsum_eq_iSup_sum]
+  rw [tsum_eq_iSup_sum]
   exact iSup_le fun s =>
     sum_measure_le_measure_univ (fun i _hi => hs i) fun i _hi j _hj hij => H hij
 
@@ -503,7 +506,7 @@ lemma ext_of_measurableAtoms [Countable α] {ν : Measure α}
     exact MeasurableSet.measurableAtom_of_countable x
   rw [measure_sUnion h_count h_disj h_meas, measure_sUnion h_count h_disj h_meas]
   congr with s'
-  have hs' := s'.2
+  have hs' := s'.property
   obtain ⟨x, hxs, hx⟩ := hs'
   rw [← hx]
   exact h x
