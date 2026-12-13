@@ -3,8 +3,13 @@ Copyright (c) 2022 Joseph Myers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Myers
 -/
-import Mathlib.Geometry.Euclidean.Angle.Sphere
-import Mathlib.Geometry.Euclidean.Sphere.SecondInter
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Sphere
+public import Mathlib.Geometry.Euclidean.Sphere.SecondInter
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # IMO 2019 Q2
@@ -33,7 +38,6 @@ angles used are modulo `2 * π`, so parts of the angle chase that are only valid
 as `(2 : ℤ) • ∡ _ _ _ = (2 : ℤ) • ∡ _ _ _`.
 -/
 
-
 library_note «IMO geometry formalization conventions» /--
 We apply the following conventions for formalizing IMO geometry problems. A problem is assumed
 to take place in the plane unless that is clearly not intended, so it is not required to prove
@@ -56,7 +60,6 @@ with them. A reference to a point being on a side or a segment is expressed dire
 rather than more literally with `affineSegment`.
 -/
 
-
 open Affine Affine.Simplex EuclideanGeometry Module
 open scoped Real
 
@@ -68,7 +71,7 @@ variable [NormedAddTorsor V Pt]
 
 namespace Imo2019Q2
 
-noncomputable section
+@[expose] public noncomputable section
 
 /-- A configuration satisfying the conditions of the problem. We define this structure to avoid
 passing many hypotheses around as we build up information about the configuration; the final
@@ -127,9 +130,8 @@ def symm : Imo2019q2Cfg V Pt where
     angle_comm cfg.P cfg.P₁ cfg.C ▸ angle_comm cfg.B cfg.A cfg.C ▸ cfg.angle_PP₁C_eq_angle_BAC
   C_ne_Q₁ := cfg.C_ne_P₁
 
-/-! ### Configuration properties that are obvious from the diagram, and construction of the
+/-! ## Configuration properties that are obvious from the diagram, and construction of the
 points `A₂` and `B₂` -/
-
 
 theorem A_ne_B : cfg.A ≠ cfg.B :=
   cfg.affineIndependent_ABC.injective.ne (by decide : (0 : Fin 3) ≠ 1)
@@ -232,8 +234,7 @@ theorem Q_ne_B : cfg.Q ≠ cfg.B := by
 theorem sOppSide_CB_Q_Q₁ : line[ℝ, cfg.C, cfg.B].SOppSide cfg.Q cfg.Q₁ :=
   cfg.sbtw_Q_A₁_Q₁.sOppSide_of_notMem_of_mem cfg.Q_notMem_CB cfg.wbtw_B_A₁_C.symm.mem_affineSpan
 
-/-! ### Relate the orientations of different angles in the configuration -/
-
+/-! ## Relate the orientations of different angles in the configuration -/
 
 section Oriented
 
@@ -256,7 +257,7 @@ theorem oangle_CQ₁Q_eq_oangle_CBA [Fact (finrank ℝ V = 2)] :
 
 end Oriented
 
-/-! ### More obvious configuration properties -/
+/-! ## More obvious configuration properties -/
 
 open scoped Module.Oriented.Arbitrary
 
@@ -361,8 +362,7 @@ theorem B₂_ne_A₂ : cfg.B₂ ≠ cfg.A₂ := by
 theorem wbtw_B_Q_B₂ : Wbtw ℝ cfg.B cfg.Q cfg.B₂ :=
   cfg.sbtw_B_B₁_B₂.wbtw.trans_left cfg.wbtw_B_Q_B₁
 
-/-! ### The first equality in the first angle chase in the solution -/
-
+/-! ## The first equality in the first angle chase in the solution -/
 
 section Oriented
 
@@ -381,8 +381,7 @@ theorem two_zsmul_oangle_QPA₂_eq_two_zsmul_oangle_BAA₂ :
 
 end Oriented
 
-/-! ### More obvious configuration properties -/
-
+/-! ## More obvious configuration properties -/
 
 theorem not_collinear_QPA₂ : ¬Collinear ℝ ({cfg.Q, cfg.P, cfg.A₂} : Set Pt) := by
   rw [collinear_iff_of_two_zsmul_oangle_eq cfg.two_zsmul_oangle_QPA₂_eq_two_zsmul_oangle_BAA₂, ←
@@ -434,8 +433,7 @@ theorem P_mem_ω : cfg.P ∈ cfg.ω :=
 theorem Q_mem_ω : cfg.Q ∈ cfg.ω :=
   cfg.triangleQPA₂.mem_circumsphere 0
 
-/-! ### The rest of the first angle chase in the solution -/
-
+/-! ## The rest of the first angle chase in the solution -/
 
 section Oriented
 
@@ -455,8 +453,7 @@ theorem two_zsmul_oangle_QPA₂_eq_two_zsmul_oangle_QB₂A₂ :
 
 end Oriented
 
-/-! ### Conclusions from that first angle chase -/
-
+/-! ## Conclusions from that first angle chase -/
 
 theorem cospherical_QPB₂A₂ : Cospherical ({cfg.Q, cfg.P, cfg.B₂, cfg.A₂} : Set Pt) :=
   cospherical_of_two_zsmul_oangle_eq_of_not_collinear
@@ -478,8 +475,7 @@ theorem symm_ω : cfg.symm.ω = cfg.ω := by
     gcongr
     simp
 
-/-! ### The second angle chase in the solution -/
-
+/-! ## The second angle chase in the solution -/
 
 section Oriented
 
@@ -505,8 +501,7 @@ theorem two_zsmul_oangle_CA₂A₁_eq_two_zsmul_oangle_CQ₁A₁ :
 
 end Oriented
 
-/-! ### Conclusions from that second angle chase -/
-
+/-! ## Conclusions from that second angle chase -/
 
 theorem not_collinear_CA₂A₁ : ¬Collinear ℝ ({cfg.C, cfg.A₂, cfg.A₁} : Set Pt) := by
   rw [collinear_iff_of_two_zsmul_oangle_eq cfg.two_zsmul_oangle_CA₂A₁_eq_two_zsmul_oangle_CBA,
@@ -519,8 +514,7 @@ theorem cospherical_A₁Q₁CA₂ : Cospherical ({cfg.A₁, cfg.Q₁, cfg.C, cfg
   exact cospherical_of_two_zsmul_oangle_eq_of_not_collinear
     cfg.two_zsmul_oangle_CA₂A₁_eq_two_zsmul_oangle_CQ₁A₁ cfg.not_collinear_CA₂A₁
 
-/-! ### The third angle chase in the solution -/
-
+/-! ## The third angle chase in the solution -/
 
 section Oriented
 
@@ -543,8 +537,7 @@ theorem two_zsmul_oangle_QQ₁A₂_eq_two_zsmul_oangle_QPA₂ :
 
 end Oriented
 
-/-! ### Conclusions from that third angle chase -/
-
+/-! ## Conclusions from that third angle chase -/
 
 theorem Q₁_mem_ω : cfg.Q₁ ∈ cfg.ω :=
   Affine.Triangle.mem_circumsphere_of_two_zsmul_oangle_eq (by decide : (0 : Fin 3) ≠ 1)

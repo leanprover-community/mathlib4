@@ -5,7 +5,8 @@ Authors: Kevin Buzzard
 -/
 module
 
-public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Group  -- shake: keep
+-- tactic dependency: `addCommutatorElement_def`, `_zsmul_trick` lemmas
 
 /-!
 # `add_group` tactic
@@ -39,8 +40,8 @@ tactic.
 
 ## TODO
 
-- Surface non-progress-related errors from `repeat`.
-- Allow `add_group`s `ifUnchanged` behavior to be configurable.
+* Surface non-progress-related errors from `repeat`.
+* Allow `add_group`s `ifUnchanged` behavior to be configurable.
 
 ## Tags
 

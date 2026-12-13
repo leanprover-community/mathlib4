@@ -5,8 +5,11 @@ Authors: Yakov Pechersky, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Set.Image
 public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Set.Image
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Some lemmas about lists involving sets
 
@@ -75,10 +78,8 @@ theorem foldl_range_eq_of_range_eq {f : α → β → α} {g : α → γ → α}
   (foldl_range_subset_of_range_subset hfg.le a).antisymm
     (foldl_range_subset_of_range_subset hfg.ge a)
 
-
-
 /-!
-  ### MapAccumr and Foldr
+  ## MapAccumr and Foldr
   Some lemmas relation `mapAccumr` and `foldr`
 -/
 section MapAccumr

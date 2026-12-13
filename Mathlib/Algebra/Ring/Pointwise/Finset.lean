@@ -5,9 +5,13 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Ring.Pointwise.Set
-public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Ring.InjSurj
+public import Mathlib.Algebra.Ring.Pointwise.Set
+
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
 
 /-!
 # Pointwise operations of sets in a ring
@@ -27,7 +31,7 @@ assert_not_exists MulAction
 open scoped Pointwise
 
 namespace Finset
-variable {α β : Type*}
+variable {α : Type*}
 
 /-- `Finset α` has distributive negation if `α` has. -/
 @[instance_reducible]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditionally complete linear order structure on `ℕ`
 
@@ -56,21 +59,16 @@ lemma iSup_of_not_bddAbove {ι : Sort*} {f : ι → ℕ} (h : ¬ BddAbove (Set.r
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem sInf_eq_zero {s : Set ℕ} : sInf s = 0 ↔ 0 ∈ s ∨ s = ∅ := by
-  cases eq_empty_or_nonempty s with
-  | inl h => subst h
-             simp only [or_true, InfSet.sInf,
-                        mem_empty_iff_false, exists_false, dite_eq_right, not_false_iff]
-  | inr h => simp only [h.ne_empty, or_false, Nat.sInf_def, h, Nat.find_eq_zero]
+  rcases eq_empty_or_nonempty s with (rfl | h)
+  · simp [sInf]
+  · simp [h, h.ne_empty, Nat.sInf_def]
 
 @[simp]
 theorem sInf_empty : sInf ∅ = 0 := by
-  rw [sInf_eq_zero]
-  right
-  rfl
+  simp
 
-@[simp]
 theorem iInf_of_empty {ι : Sort*} [IsEmpty ι] (f : ι → ℕ) : iInf f = 0 := by
-  rw [iInf_of_isEmpty, sInf_empty]
+  simp
 
 /-- This combines `Nat.iInf_of_empty` with `ciInf_const`. -/
 @[simp]
@@ -131,13 +129,14 @@ open scoped Classical in
 noncomputable instance : ConditionallyCompleteLinearOrderBot ℕ :=
   { (inferInstance : OrderBot ℕ), (LinearOrder.toLattice : Lattice ℕ),
     (inferInstance : LinearOrder ℕ) with
-    isLUB_csSup _ hn hb := sSup_def hb ▸ Nat.isLeast_find hb
-    isGLB_csInf _ hn hb := sInf_def hn ▸ (Nat.isLeast_find hn).isGLB
-    csSup_empty := by
-      simp only [sSup_def, Set.mem_empty_iff_false, forall_const, forall_prop_of_false,
-        not_false_iff, exists_const]
-      apply bot_unique (Nat.find_min' _ _)
-      trivial
+    isLUB_sSup_of_isLUB s _ h := by
+      rw [sSup_def h.bddAbove]
+      exact Nat.isLeast_find _
+    isGLB_sInf_of_isGLB s _ h := by
+      rw [sInf_def h.nonempty]
+      exact (Nat.isLeast_find h.nonempty).isGLB
+    exists_isLUB_of_nonempty_bddAbove s hn hb := ⟨_, Nat.isLeast_find hb⟩
+    exists_isGLB_of_nonempty_bddBelow s hn hb := ⟨_, (Nat.isLeast_find hn).isGLB⟩
     csSup_of_not_bddAbove := by
       intro s hs
       simp only [sSup,

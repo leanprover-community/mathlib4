@@ -5,11 +5,17 @@ Authors: Mario Carneiro, Thomas Murrills
 -/
 module
 
-public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Tactic.Positivity.Basic
+
+import Mathlib.Data.Rat.Cast.Defs
+import Mathlib.Tactic.SetLike
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-## `norm_num` plugin for scientific notation.
+# `norm_num` plugin for scientific notation
 -/
 
 public meta section
