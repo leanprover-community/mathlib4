@@ -6,13 +6,13 @@ Authors: Alex Meiburg
 module
 
 public import Mathlib.Algebra.Polynomial.CoeffList
-public import Mathlib.Algebra.Polynomial.Monic
 public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Data.List.SignVariations
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Descartes' Rule of Signs
 
 We define the "sign changes" in the coefficients of a polynomial, and prove Descartes'
@@ -22,23 +22,25 @@ coefficient, or vice versa, with any number of zero coefficients in between.
 
 ## Main Definitions
 
-- `Polynomial.signVariations`: The number of sign changes in a polynomial's coefficients,
+* `Polynomial.signVariations`: The number of sign changes in a polynomial's coefficients,
   where `0` coefficients are ignored.
 
 ## Main theorem
 
-- `Polynomial.roots_countP_pos_le_signVariations`. States that
+* `Polynomial.roots_countP_pos_le_signVariations`. States that
   `P.roots.countP (0 < ·) ≤ P.signVariations`, so that positive roots are counted with multiplicity.
   It's currently proved for any `CommRing` with `IsStrictOrderedRing`. There is likely some correct
   statement in terms of a (noncommutative) `Ring`, but `Polynomial.roots` is only defined for
   commutative rings.
 
-## Reference
+## References
 
 [Wikipedia: Descartes' Rule of Signs](https://en.wikipedia.org/wiki/Descartes%27_rule_of_signs)
 -/
 
 @[expose] public section
+
+open AddMonoidAlgebra
 
 namespace Polynomial
 
@@ -241,7 +243,7 @@ private lemma exists_cons_of_leadingCoeff_pos (η) (h₁ : 0 < leadingCoeff P) (
 /-- If a polynomial starts with two positive coefficients, then the sign changes in the product
 `(X - η) * P` is at least the sign changes of `(X - η) * P.eraseLead`. This lemma lets us do
 induction on the degree of P when P starts with matching coefficient signs. Of course this is
-also true when the first two coefficients of P are *negative*, but we just prove the case where
+also true when the first two coefficients of P are _negative_, but we just prove the case where
 they're positive since it's cleaner and sufficient for the later use. -/
 lemma signVariations_X_sub_C_mul_eraseLead_le (h : 0 < P.leadingCoeff) (h₂ : 0 < P.nextCoeff) :
     signVariations ((X - C η) * P.eraseLead) ≤ signVariations ((X - C η) * P) := by
@@ -279,8 +281,8 @@ theorem succ_signVariations_le_X_sub_C_mul (hη : 0 < η) (hP : P ≠ 0) :
     have hcQ : 0 < coeff P 0 := by grind [leadingCoeff]
     have hxcQ : coeff ((X - C η) * P) 1 = coeff P 0 := by
       simp_all [coeff_X_sub_C_mul, coeff_eq_zero_of_natDegree_lt]
-    dsimp [signVariations, List.signVariations, coeffList]
-    rw [withBotSucc_degree_eq_natDegree_add_one hP, withBotSucc_degree_eq_natDegree_add_one h_mul]
+    dsimp [signVariations, List.signVariations]
+    rw [coeffList_of_ne_zero hP, coeffList_of_ne_zero h_mul]
     simp [h_deg_mul, hxcQ, hη, hcQ, hd, List.range_succ]
   -- P is positive degree. Set up some temporary variables for signs for the nextCoeffs.
   generalize hs_nC : SignType.sign P.nextCoeff = s_nC

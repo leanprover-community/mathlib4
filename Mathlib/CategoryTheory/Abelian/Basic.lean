@@ -5,12 +5,12 @@ Authors: Markus Himmel, Johan Commelin, Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
-public import Mathlib.CategoryTheory.Limits.Shapes.Images
-public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 public import Mathlib.CategoryTheory.Abelian.NonPreadditive
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+public import Mathlib.CategoryTheory.Preadditive.Biproducts
+
+import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
 
 /-!
 # Abelian categories
@@ -77,13 +77,11 @@ convention:
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
-* [P. Aluffi, *Algebra: Chapter 0*][aluffi2016]
-
+* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
+* [P. Aluffi, _Algebra: Chapter 0_][aluffi2016]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -100,7 +98,8 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 variable (C)
 
-/-- A (preadditive) category `C` is called abelian if it has all finite products,
+/--
+A (preadditive) category `C` is called abelian if it has all finite products,
 all kernels and cokernels, and if every monomorphism is the kernel of some morphism
 and every epimorphism is the cokernel of some morphism.
 
@@ -128,7 +127,6 @@ a preadditive category with kernels, cokernels, and finite products,
 in which the coimage-image comparison morphism is always an isomorphism,
 is an abelian category.
 -/
-
 
 namespace CategoryTheory.Abelian
 
@@ -295,7 +293,6 @@ end ToNonPreadditiveAbelian
 section
 
 /-! We now promote some instances that were constructed using `nonPreadditiveAbelian`. -/
-
 
 attribute [local instance] nonPreadditiveAbelian
 
@@ -581,7 +578,6 @@ variable [Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 /-! This section contains a slightly technical result about pullbacks and biproducts.
     We will need it in the proof that the pullback of an epimorphism is an epimorphism. -/
 
-
 /-- The canonical map `pullback f g ⟶ X ⊞ Y` -/
 abbrev pullbackToBiproduct : pullback f g ⟶ X ⊞ Y :=
   biprod.lift (pullback.fst f g) (pullback.snd f g)
@@ -641,7 +637,7 @@ end BiproductToPushoutIsCokernel
 
 section EpiPullback
 
-variable [Limits.HasPullbacks C] {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
+variable {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 
 /-- In an abelian category, the pullback of an epimorphism is an epimorphism.
     Proof from [aluffi2016, IX.2.3], cf. [borceux-vol2, 1.7.6] -/
@@ -730,7 +726,7 @@ end EpiPullback
 
 section MonoPushout
 
-variable [Limits.HasPushouts C] {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z)
+variable {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z)
 
 instance mono_pushout_of_mono_f [Mono f] : Mono (pushout.inr _ _ : Z ⟶ pushout f g) :=
   mono_of_cancel_zero _ fun {R} e h => by

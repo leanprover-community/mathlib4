@@ -5,22 +5,19 @@ Authors: Finn Mortimore
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Bounded
-public import Mathlib.Order.OmegaCompletePartialOrder
+public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompletePartialOrder
+
+import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # Bourbaki-Witt Theorem
 
 This file proves the Bourbaki-Witt Theorem.
 
-## Main definitions
-
-- class `ChainCompletePartialOrder` : A nonempty partial order is a chain complete partial order
-  such that every nonempty chain has a supremum
-
 ## Main statements
 
-- `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
+* `nonempty_fixedPoints_of_inflationary` : The Bourbaki-Witt Theorem : If $X$ is a chain complete
   partial order and $f : X → X$ is inflationary (i.e. ∀ x, x ≤ f x), then $f$ has a fixed point
 
 ## References
@@ -32,43 +29,9 @@ public section
 
 variable {α β : Type*} {ι : Sort*}
 
-/-- The type of nonempty chains of an order -/
-@[ext]
-structure NonemptyChain (α : Type*) [LE α] where
-  /-- The underlying set of a nonempty chain -/
-  carrier : Set α
-  Nonempty' : carrier.Nonempty
-  isChain' : IsChain (· ≤ ·) carrier
-
-instance {α : Type*} [LE α] : SetLike (NonemptyChain α) α where
-  coe := NonemptyChain.carrier
-  coe_injective _ _ := NonemptyChain.ext
-
-instance {α : Type*} [LE α] : PartialOrder (NonemptyChain α) := .ofSetLike (NonemptyChain α)
-
-/-- A chain complete partial order (CCPO) is a nonempty partial order such that every
-nonempty chain has a supremum (which we call `cSup`) -/
-class ChainCompletePartialOrder (α : Type*) extends PartialOrder α where
-  /-- The supremum of a nonempty chain -/
-  cSup : NonemptyChain α → α
-  /-- `cSup` is an upper bound of the nonempty chain -/
-  le_cSup (c : NonemptyChain α) (x : α) : x ∈ c.carrier → x ≤ cSup c
-  /-- `cSup` is a lower bound of the set of upper bounds of the nonempty chain -/
-  cSup_le (c : NonemptyChain α) (x : α) : (∀ y ∈ c.carrier, y ≤ x) → cSup c ≤ x
-
 open ChainCompletePartialOrder Set OmegaCompletePartialOrder.Chain
 
 namespace ChainCompletePartialOrder
-
-instance [ChainCompletePartialOrder α] : OmegaCompletePartialOrder α where
-  ωSup c := cSup (NonemptyChain.mk (range c) (range_nonempty c) (isChain_range c))
-  le_ωSup _ i := le_cSup _ _ (mem_range_self i)
-  ωSup_le _ _ hx := cSup_le _ _ (fun _ ⟨i, hi⟩ ↦ hi ▸ hx i)
-
-instance [CompleteLattice α] : ChainCompletePartialOrder α where
-  cSup c := sSup c
-  le_cSup _ _ hx := le_sSup hx
-  cSup_le _ _ h := sSup_le h
 
 variable [ChainCompletePartialOrder α] {x : α} {f : α → α}
 
@@ -144,12 +107,12 @@ lemma bot_eq_of_le_or_map_le {y : α} (le_map : ∀ x, x ≤ f x) (hy : IsExtrem
       · right; exact le_trans hyz (le_map z)
     · intro c hc
       refine ⟨(bot_isAdmissible le_map).cSup_mem _ (subset_trans hc (sep_subset _ _)), ?_⟩
-      · by_cases! h : ∀ z ∈ c, z ≤ y
-        · left; apply cSup_le c y h
-        · rcases h with ⟨z, hz, hzy⟩
-          have h' := Or.resolve_left (hc hz).2 hzy
-          right
-          apply le_trans h' (le_cSup _ _ hz)
+      by_cases! h : ∀ z ∈ c, z ≤ y
+      · left; apply cSup_le c y h
+      · rcases h with ⟨z, hz, hzy⟩
+        have h' := Or.resolve_left (hc hz).2 hzy
+        right
+        apply le_trans h' (le_cSup _ _ hz)
 
 lemma setOfPred_isExtremePt_isAdmissible (le_map : ∀ x, x ≤ f x) :
     IsAdmissible x f {y | IsExtremePt x f y} := by
@@ -159,7 +122,7 @@ lemma setOfPred_isExtremePt_isAdmissible (le_map : ∀ x, x ≤ f x) :
       intro y hy hyx
       exfalso
       exact lt_irrefl x (lt_of_le_of_lt ((bot_isAdmissible le_map).base_isLeast.2 hy) hyx)
-    · exact fun y h ↦ (bot_isAdmissible le_map).base_isLeast.2 h.1
+    · exact fun y h ↦ (bot_isAdmissible le_map).base_isLeast.2 h.mem_bot
   · rintro _ ⟨y, hy, rfl⟩
     refine ⟨map_mem_bot le_map hy.mem_bot, ?_⟩
     intro z hz hzy
