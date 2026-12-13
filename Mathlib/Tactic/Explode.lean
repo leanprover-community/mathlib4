@@ -11,6 +11,9 @@ public meta import Mathlib.Tactic.Explode.Datatypes
 public import Mathlib.Tactic.Explode.Datatypes
 public import Mathlib.Tactic.Explode.Pretty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Explode command
 
@@ -155,13 +158,13 @@ proof or the Metamath proof style.
 
 For example, exploding the following theorem:
 
-```lean
+```
 #explode iff_of_true
 ```
 
 produces:
 
-```lean
+```
 iff_of_true : ∀ {a b : Prop}, a → b → (a ↔ b)
 
 0│         │ a         ├ Prop
@@ -185,7 +188,7 @@ in some way in column 3, and its dependencies are recorded in column 2.
 These are the main constructor types:
 
   - Lambda expressions (`Expr.lam`). The expression `fun (h : p) => s` is displayed as
-    ```lean
+    ```
      0│    │ h   │ ┌ p
      1│**  │ **  │ │ q
      2│1,2 │ ∀I  │ ∀ (h : p), q
@@ -194,7 +197,7 @@ These are the main constructor types:
     Nested lambda expressions can be merged, and `∀I` can depend on a whole list of arguments.
 
   - Applications (`Expr.app`). The expression `f a b c` is displayed as
-     ```lean
+     ```
      0│**      │ f  │ A → B → C → D
      1│**      │ a  │ A
      2│**      │ b  │ B
@@ -203,7 +206,7 @@ These are the main constructor types:
      ```
      There can be intervening steps between each of these.
      As a special case, if `f` is a constant it can be omitted and the display instead looks like
-     ```lean
+     ```
      0│**    │ a │ A
      1│**    │ b │ B
      2│**    │ c │ C
@@ -216,7 +219,7 @@ These are the main constructor types:
     from making proofs with `let` confusing to interpret.
 
   - Everything else (constants, fvars, etc.) display `x : X` as
-    ```lean
+    ```
     0│  │ x │ X
     ```
 

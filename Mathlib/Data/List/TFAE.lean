@@ -7,6 +7,9 @@ module
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Following Are Equivalent
 
@@ -75,7 +78,7 @@ Note: in concrete cases, Lean has trouble finding the list `[P₁, ..., Pₙ]` f
 length makes it happier.
 
 Example:
-```lean
+```
 example (P₁ P₂ P₃ : ℕ → Prop) (H : ∀ n, [P₁ n, P₂ n, P₃ n].TFAE) :
     [∀ n, P₁ n, ∀ n, P₂ n, ∀ n, P₃ n].TFAE :=
   forall_tfae [_, _, _] H
@@ -94,7 +97,7 @@ Note: in concrete cases, Lean has trouble finding the list `[P₁, ..., Pₙ]` f
 length makes it happier.
 
 Example:
-```lean
+```
 example (P₁ P₂ P₃ : ℕ → Prop) (H : ∀ n, [P₁ n, P₂ n, P₃ n].TFAE) :
     [∃ n, P₁ n, ∃ n, P₂ n, ∃ n, P₃ n].TFAE :=
   exists_tfae [_, _, _] H

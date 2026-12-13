@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.CompleteLattice.Chain
 public import Mathlib.Order.Minimal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Zorn's lemmas
 
@@ -40,7 +43,7 @@ walkthrough:
 3. Fill in the details. This is where you start talking about chains.
 
 A typical proof using Zorn could look like this
-```lean
+```
 lemma zorny_lemma : zorny_statement := by
   let s : Set α := {x | whatever x}
   suffices ∃ x ∈ s, ∀ y ∈ s, y ⊆ x → y = x by -- or with another operator xxx

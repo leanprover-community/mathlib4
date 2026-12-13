@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith.Verification
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `linarith`: solving linear arithmetic goals
 
@@ -422,7 +425,7 @@ this tactic is not complete for these theories and will not prove every true goa
 goals over arbitrary types that instantiate `CommRing`, `LinearOrder` and `IsStrictOrderedRing`.
 
 An example:
-```lean
+```
 example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
         (h3 : 12*y - 4* z < 0) : False := by
   linarith
@@ -438,7 +441,7 @@ Disequality hypotheses require case splitting and are not normally considered
 `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 `linarith!` will use a stronger reducibility setting to try to identify atoms. For example,
-```lean
+```
 example (x : ℚ) : id x ≥ x := by
   linarith
 ```

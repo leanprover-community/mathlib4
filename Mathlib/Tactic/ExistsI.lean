@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `existsi` tactic
 
@@ -26,7 +29,7 @@ See also `exists`: `exists e₁, e₂, ⋯` is equivalent to `existsi e₁, e₂
 
 Examples:
 
-```lean
+```
 example : ∃ x : Nat, x = x := by
   existsi 42
   rfl

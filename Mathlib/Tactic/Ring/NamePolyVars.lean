@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Basic  -- shake: keep (tactic dependency)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `name_poly_vars` command
 
@@ -16,7 +19,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```
 variable (R : Type) [CommRing R]
 
 name_poly_vars X, Y, Z over R
@@ -38,7 +41,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```
 variable (R : Type) [CommRing R]
 
 name_poly_vars X, Y, Z over R

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Converting Std order typeclasses into Mathlib ones
 
@@ -15,13 +18,13 @@ from Std ones.
 
 When all instances are present, the factories may be used without arguments:
 
-```lean
+```
 instance : LinearOrder X := .ofStd X
 ```
 
 Otherwise, it may be necessary to provide some instances manually:
 
-```lean
+```
 instance : LinearOrder X := .ofStd X
   { lawfulOrderOrd := sorry }
 ```

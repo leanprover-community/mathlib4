@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.Defs  -- shake: keep (metaprogram output dependency)
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The `noncomm_ring` tactic
 
 Solve goals in not necessarily commutative rings.
@@ -58,7 +61,7 @@ maximum recursion depth.
   used by `noncomm_ring` do not require a discharger.
 
 Example:
-```lean
+```
 example {R : Type*} [Ring R] (a b c : R) : a * (b + c + c - b) = 2 * a * c := by
   noncomm_ring
 ```

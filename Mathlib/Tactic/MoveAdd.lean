@@ -11,6 +11,9 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Order.Defs.LinearOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `move_add` a tactic for moving summands in expressions
 
@@ -321,7 +324,7 @@ as well as the sublist of `L` of elements that were not matched, also in the ord
 appeared in `L`.
 
 Example:
-```lean
+```
 #eval do
   let L := [mkNatLit 0, (← mkFreshExprMVar (some (mkConst ``Nat))), mkNatLit 0] -- i.e. [0, _, 0]
   let R := [mkNatLit 0, mkNatLit 0,                                 mkNatLit 1] -- i.e. [0, 1]

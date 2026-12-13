@@ -13,6 +13,9 @@ import Mathlib.Data.Nat.Basic
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Attr.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basics for the Rational Numbers
 
@@ -274,7 +277,7 @@ end Casts
 
 /--
 A version of `Rat.casesOn` that uses `/` instead of `Rat.mk'`. Use as
-```lean
+```
 cases r with
 | div p q nonzero coprime =>
 ```

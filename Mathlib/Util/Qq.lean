@@ -11,6 +11,9 @@ public import Qq
 import Mathlib.Init
 import Qq.Typ
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extra `Qq` helpers
 
@@ -61,7 +64,7 @@ def mkDecideProofQ (p : Q(Prop)) : MetaM Q($p) := mkDecideProof p
 Usually `β` is `q(Multiset α)` or `q(Finset α)` or `q(Set α)`.
 
 As an example
-```lean
+```
 mkSetLiteralQ q(Finset ℝ) (List.range 4 |>.map fun n : ℕ ↦ q($n•π))
 ```
 produces the expression `{0 • π, 1 • π, 2 • π, 3 • π} : Finset ℝ`.

@@ -8,6 +8,9 @@ module
 public import Mathlib.Tactic.Algebra.Basic
 public import Mathlib.Tactic.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `module_nf` - a normalization tactic for module expressions.
 
 `module_nf` rewrites every linear combination `a • x + ... + b • y` appearing at the targeted
@@ -192,7 +195,7 @@ on scalar types).
 
 Examples:
 
-```lean
+```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by
   module_nf

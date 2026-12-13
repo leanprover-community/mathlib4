@@ -9,6 +9,9 @@ public meta import Lean.Elab.Command
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additional conversion tactics
 
@@ -84,7 +87,7 @@ The arguments `in` are the same as those as the in `pattern`.
 In fact, `conv in pat => cs` is a macro for `conv => pattern pat; cs`.
 
 The syntax also supports the `occs` clause. Example:
-```lean
+```
 conv in (occs := *) x + y => rw [add_comm]
 ```
 -/

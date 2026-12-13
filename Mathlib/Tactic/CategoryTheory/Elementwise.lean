@@ -9,6 +9,9 @@ public meta import Mathlib.Tactic.ToAdditive
 public meta import Mathlib.Util.AddRelatedDecl
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tools to reformulate category-theoretic lemmas in concrete categories
 
@@ -170,7 +173,7 @@ Syntax examples:
 
 Example application of `elementwise`:
 
-```lean
+```
 @[elementwise]
 lemma some_lemma {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...) : f ≫ g = h := ...
@@ -178,7 +181,7 @@ lemma some_lemma {C : Type*} [Category* C]
 
 produces
 
-```lean
+```
 lemma some_lemma_apply {C : Type*} [Category* C]
     {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : ...)
     {CC : ...} {FC : ...} [...] [ConcreteCategory C FC] (x : ToType X) : g (f x) = h x := ...
@@ -228,7 +231,7 @@ produces a proof of equation `∀ (x : X), f x = g x`, but with compositions ful
 right associated and identities removed.
 
 A typical example is using `elementwise_of%` to dynamically generate rewrite lemmas:
-```lean
+```
 example (M N K : MonCat) (f : M ⟶ N) (g : N ⟶ K) (h : M ⟶ K) (w : f ≫ g = h) (m : M) :
     g (f m) = h m := by rw [elementwise_of% w]
 ```

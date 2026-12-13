@@ -11,6 +11,9 @@ public meta import Lean.Elab.PreDefinition.Main
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Control.Traversable.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Deriving handler for `Traversable` instances
 
@@ -84,7 +87,7 @@ def mapConstructor (c n : Name) (f α β : Expr) (args₀ : List Expr)
   mkAppOptM c ((args₀ ++ args').map some).toArray >>= m.assign
 
 /-- Makes a `match` expression corresponding to the application of `casesOn` like:
-```lean
+```
 match (motive := motive) indices₁, indices₂, .., (val : type.{univs} params₁ params₂ ..) with
 | _, _, .., ctor₁ fields₁₁ fields₁₂ .. => rhss ctor₁ [fields₁₁, fields₁₂, ..]
 | _, _, .., ctor₂ fields₂₁ fields₂₂ .. => rhss ctor₂ [fields₂₁, fields₂₂, ..]
@@ -455,7 +458,7 @@ def simpFunctorGoal (m : MVarId) (s : Simp.Context) (simprocs : Simp.SimprocsArr
     fvarIdsToSimp stats
 /--
 Run the following tactic:
-```lean
+```
 intro _ .. x
 dsimp only [Traversable.traverse, Functor.map]
 induction x <;> (the simp tactic corresponding to s) <;> (tac)

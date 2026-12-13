@@ -8,6 +8,9 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.RingTheory.MvPowerSeries.Basic  -- shake: keep (tactic dependency)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `name_power_vars` command
 
@@ -17,7 +20,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```
 variable (R : Type) [CommRing R]
 
 name_power_vars X, Y, Z over R
@@ -39,7 +42,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```
 variable (R : Type) [CommRing R]
 
 name_power_vars X, Y, Z over R

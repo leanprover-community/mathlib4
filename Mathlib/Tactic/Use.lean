@@ -9,6 +9,9 @@ public meta import Lean.Elab.Tactic.Basic
 public meta import Lean.Meta.Tactic.Util
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `use` tactic
 
@@ -192,7 +195,7 @@ than just `try trivial`).
 
 Examples:
 
-```lean
+```
 example : ∃ x : Nat, x = x := by use 42
 
 example : ∃ x : Nat, ∃ y : Nat, x = y := by use 42, 42

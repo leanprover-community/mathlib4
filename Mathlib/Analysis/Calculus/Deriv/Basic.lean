@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # One-dimensional derivatives
 
@@ -70,7 +73,7 @@ the first or second argument is a constant. This makes writing chains of `HasDer
 and they more frequently lead to the desired result.
 
 We set up the simplifier so that it can compute the derivative of simple functions. For instance,
-```lean
+```
 example (x : ℝ) :
     deriv (fun x ↦ cos (sin x) * exp x) x = (cos (sin x) - sin (sin x) * cos x) * exp x := by
   simp; ring

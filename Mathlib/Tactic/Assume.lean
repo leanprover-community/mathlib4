@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `assume` tactic
 -/
@@ -20,7 +23,7 @@ the exact form the user wrote.
 
 Example:
 
-```lean
+```
 example {α} (f : α → α) (h : Function.Injective f) : ∀ x y, f x = f y → x = y := by
   intro x y
   assume f x = f y

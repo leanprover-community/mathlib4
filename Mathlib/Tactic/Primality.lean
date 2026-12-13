@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Primality.Producers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `primality`
 
@@ -69,7 +72,7 @@ By default the witnesses are searched for, factorizing each `p - 1` by trial div
 rho method, and `(cert := .search { factors := […] })` adds candidate prime factors to the search.
 `(cert := .witnesses […])` takes the witnesses from the user instead:
 
-```lean
+```
 example : Nat.Prime 1000003 := by
   primality (cert := .witnesses [
     -- Proves `1000003` prime, since `1000003 - 1 = 2 * 3 * 166667` and `2` is a primitive root.

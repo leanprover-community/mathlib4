@@ -12,6 +12,9 @@ public import Mathlib.Logic.Equiv.Basic
 
 import Mathlib.Basic.IsEmpty.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Injective functions
 -/
@@ -61,7 +64,7 @@ This is also available as a coercion `Equiv.coeEmbedding`.
 The explicit `Equiv.toEmbedding` version is preferred though, since the coercion can have issues
 inferring the type of the resulting embedding. For example:
 
-```lean
+```
 -- Works:
 example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f.toEmbedding = s.map f := by simp
 -- Error, `f` has type `Fin 3 ≃ Fin 3` but is expected to have type `Fin 3 ↪ ?m_1 : Type ?`

@@ -14,6 +14,9 @@ public import Mathlib.Data.Tree.Basic
 public import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Util.SynthesizeUsing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A tactic for canceling numeric denominators
 
@@ -311,7 +314,7 @@ end CancelDenoms
 `cancel_denoms` attempts to remove numerals from the denominators of fractions.
 It works on propositions that are field-valued inequalities.
 
-```lean
+```
 variable [LinearOrderedField α] (a b c : α)
 
 example (h : a / 5 + b / 4 < c) : 4*a + 5*b < 20*c := by

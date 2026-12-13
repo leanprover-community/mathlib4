@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness  -- shak
 public import Mathlib.Tactic.Determinant.Bird.Cert
 public import Mathlib.Tactic.Determinant.Echelon.Cert
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `norm_det` simproc and `eval_det` tactic
 
@@ -100,7 +103,7 @@ over a commutative ring.
 
 Examples:
 
-```lean
+```
 example : Matrix.det (R := ℤ) !![1, 2; 3, 4] = -2 := by
   eval_det
 

@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Ring.Cast
 public import Mathlib.Tactic.HaveI
 public import Mathlib.Tactic.NormNum.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `positivity` core functionality
 
@@ -44,7 +47,7 @@ Extensions run in `PositivityM`, which is `MetaM` together with a cache of the r
 freely: this does not discard the cache.
 
 Example:
-```lean
+```
 @[positivity ite _ _ _] def evalIte : PositivityExt where eval {u α} zα pα e := do
   let .app (.app (.app (.app f (p : Q(Prop))) (_ : Q(Decidable $p))) (a : Q($α))) (b : Q($α))
     ← withReducible (whnf e) | throwError "not ite"

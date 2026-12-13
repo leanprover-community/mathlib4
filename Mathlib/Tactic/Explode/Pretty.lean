@@ -9,6 +9,9 @@ public meta import Lean.Meta.Basic
 public meta import Mathlib.Tactic.Explode.Datatypes
 public import Mathlib.Tactic.Explode.Datatypes
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Explode command: pretty
 
@@ -24,7 +27,7 @@ namespace Mathlib.Explode
 Given a list of `MessageData`s, make them of equal length.
 We need this in order to form columns in our Fitch table.
 
-```lean
+```
 padRight ["hi", "hello"] = ["hi   ", "hello"]
 ```
 -/

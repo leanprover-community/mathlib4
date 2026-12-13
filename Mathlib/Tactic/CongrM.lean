@@ -8,6 +8,9 @@ module
 public import Mathlib.Tactic.Relation.Rfl
 public import Mathlib.Tactic.TermCongr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `congrm` tactic
 
@@ -34,7 +37,7 @@ in `lhs` and `rhs` are equal.
 If the placeholders have names, such as `?m`, then the new goals are given tags with those names.
 
 Examples:
-```lean
+```
 example {a b c d : ℕ} :
     Nat.pred a.succ * (d + (c + a.pred)) = Nat.pred b.succ * (b + (c + d.pred)) := by
   congrm Nat.pred (Nat.succ ?h1) * (?h2 + ?h3)

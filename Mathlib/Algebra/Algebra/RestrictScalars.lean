@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `RestrictScalars` type alias
 
@@ -57,12 +60,12 @@ variable [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M] [Module S
 ```
 With the assumptions above we can't directly state our map as we have no `Module R M` structure, but
 `RestrictScalars` permits it to be written as:
-```lean
+```
 -- an `R`-module structure on `M` is provided by `RestrictScalars` which is compatible
 example : RestrictScalars R S M →ₗ[R] S := sorry
 ```
 However, it is usually better just to add this extra structure as an argument:
-```lean
+```
 -- an `R`-module structure on `M` and proof of its compatibility is provided by the user
 example [Module R M] [IsScalarTower R S M] : M →ₗ[R] S := sorry
 ```

@@ -8,6 +8,9 @@ module
 public meta import Lean.Elab.Tactic.SolveByElim
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Monotonicity tactic
 
 The tactic `mono` applies monotonicity rules (collected through the library by being tagged
@@ -34,7 +37,7 @@ namespace Mathlib.Tactic.Monotonicity
 
 /--
 `mono` applies monotonicity rules and local hypotheses repetitively.  For example,
-```lean
+```
 example (x y z k : ℤ)
     (h : 3 ≤ (4 : ℤ))
     (h' : z ≤ y) :

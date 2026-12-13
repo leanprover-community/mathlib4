@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Order.Interval.Finset.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Antidiagonal with values in general types
 
 We define a type class `Finset.HasAntidiagonal A` which contains a function
@@ -41,7 +44,7 @@ but `Finset.antidiagonal` and `Multiset.antidiagonal` will return different obje
 For example, for `s : Multiset ℕ := {0,0,0}`, `Multiset.antidiagonal s` has 8 elements
 but `Finset.antidiagonal s` has only 4.
 
-```lean
+```
 def s : Multiset ℕ := {0, 0, 0}
 #eval (Finset.antidiagonal s).card -- 4
 #eval Multiset.card (Multiset.antidiagonal s) -- 8

@@ -8,6 +8,9 @@ module
 public import Batteries.Tactic.Init
 public import Mathlib.Tactic.Push
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `by_contra` tactic
 
@@ -35,7 +38,7 @@ If the name `h` is not explicitly provided, then `this` will be used as name.
 This tactic uses classical reasoning.
 It is a variant on the tactic `by_contra`.
 Examples:
-```lean
+```
 example : 1 < 2 := by
   by_contra! h
   -- h : 2 ≤ 1 ⊢ False

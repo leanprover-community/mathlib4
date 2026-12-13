@@ -12,6 +12,9 @@ public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Lean.Meta.CongrTheorems
 public import Mathlib.Tactic.Relation.Rfl
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `congr!` tactic
 
@@ -72,14 +75,14 @@ For example, given `⊢ f (g (x + y)) = f (g (y + x))`,
 while `congr! 2` produces the intended `⊢ x + y = y + x`.
 
 The `congr!` tactic also takes a configuration option, for example
-```lean
+```
 congr! (transparency := .default) 2
 ```
 This overrides the default, which is to apply congruence lemmas at reducible transparency.
 
 The `congr!` tactic is aggressive with equating two sides of everything. There is a predefined
 configuration that uses a different strategy:
-```lean
+```
 congr! (config := .unfoldSameFun)
 ```
 This only allows congruences between functions applications of definitionally equal functions,

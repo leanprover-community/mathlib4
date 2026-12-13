@@ -12,6 +12,9 @@ public import Mathlib.Tactic.GRewrite.Core
 meta import Mathlib.Tactic.GRewrite.Core
 import Lean.Elab.ConfigEval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The generalized rewriting tactic
 
@@ -196,7 +199,7 @@ To rewrite only in the `n`-th position, use `nth_grw n`.
 
 Examples:
 
-```lean
+```
 variable {a b c d n : ℤ}
 
 example (h₁ : a < b) (h₂ : b ≤ c) : a + d ≤ c + d := by

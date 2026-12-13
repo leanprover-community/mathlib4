@@ -8,6 +8,9 @@ module
 public meta import Lean.Elab.Tactic.ElabTerm
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `set` tactic
 
@@ -34,7 +37,7 @@ the local context and replaces `t` with `a` everywhere it can.
 
 `set! a := t with h` does not do any replacing.
 
-```lean
+```
 example (x : Nat) (h : x + x - x = 3) : x + x - x = 3 := by
   set y := x with ← h2
   sorry

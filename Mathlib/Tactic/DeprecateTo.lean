@@ -10,17 +10,20 @@ public meta import Std.Time.Format
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `#deprecate to` -- a deprecation tool
 
 Writing
-```lean
+```
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name
@@ -86,13 +89,13 @@ def renameTheorem (newName : String) (stx : TSyntax `command) : CoreM (Name × S
 open Meta.Tactic.TryThis in
 /--
 Writing
-```lean
+```
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name

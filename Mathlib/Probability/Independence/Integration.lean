@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Pi
 public import Mathlib.Probability.Independence.Integrable
 public import Mathlib.Probability.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integration in Probability Theory
 
@@ -22,7 +25,7 @@ Many lemmas in this file take two arguments of the same typeclass. It is worth r
 will always pick the later typeclass in this situation, and does not care whether the arguments are
 `[]`, `{}`, or `()`. All of these use the `MeasurableSpace` `M2` to define `μ`:
 
-```lean
+```
 example {M1 : MeasurableSpace Ω} [M2 : MeasurableSpace Ω] {μ : Measure Ω} : sorry := sorry
 example [M1 : MeasurableSpace Ω] {M2 : MeasurableSpace Ω} {μ : Measure Ω} : sorry := sorry
 ```

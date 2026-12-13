@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Constructions.Cylinders
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Real
 public import Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtrations
 
@@ -262,7 +265,7 @@ the order topology `Preorder.topology` inside the definition. Say you write a st
 `𝓕₊` which does not require a `TopologicalSpace` structure on `ι`,
 but you wish to use a statement which requires a topology (such as `rightCont_apply`).
 Then you can endow `ι` with the order topology by writing
-```lean
+```
   letI := Preorder.topology ι
   haveI : OrderTopology ι := ⟨rfl⟩
 ``` -/
