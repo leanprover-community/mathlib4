@@ -30,7 +30,7 @@ open Lean.PrettyPrinter.Delaborator in
 
 variable {α : Type*}
 
-namespace Preorders
+namespace Preorder
 
 instance : PartialOrder (Preorder α) :=
   PartialOrder.lift (fun p : Preorder α ↦ p.le) (by intro _ _ h; dsimp at h; ext _ _; rw [h])
@@ -39,7 +39,7 @@ instance : PartialOrder (Preorder α) :=
 
 /-- The smallest preorder that extends a given relation. -/
 @[instance_reducible]
-def Preorder.reflTransGen (r : α → α → Prop) : Preorder α where
+def reflTransGen (r : α → α → Prop) : Preorder α where
   le := Relation.ReflTransGen r
   le_refl a := Relation.ReflTransGen.refl
   le_trans _ _ _ := Relation.ReflTransGen.trans
@@ -106,9 +106,9 @@ theorem sup_le_iff (p q : Preorder α) (a b : α) :
   congr! 3
   simp
 
-end Preorders
+end Preorder
 
-namespace PartialOrders
+namespace PartialOrder
 
 instance : PartialOrder (PartialOrder α) :=
   PartialOrder.lift (@PartialOrder.toPreorder α) PartialOrder.toPreorder_injective
@@ -131,7 +131,7 @@ def csInf {s : Set (PartialOrder α)} (hs : s.Nonempty) : PartialOrder α where
   toPreorder := sInf <| (·.toPreorder) '' s
   le_antisymm a b hab hba := by
     obtain ⟨p, hp⟩ := hs
-    rw [Preorders.sInf_le_iff, Set.forall_mem_image] at hab hba
+    rw [Preorder.sInf_le_iff, Set.forall_mem_image] at hab hba
     exact p.le_antisymm a b (hab hp) (hba hp)
 
 theorem csInf_le_iff {s : Set (PartialOrder α)} (hs : s.Nonempty) (a b : α) :
@@ -235,4 +235,4 @@ instance : ConditionallyCompletePartialOrder (PartialOrder α) where
 
 end CompletePartialOrder
 
-end PartialOrders
+end PartialOrder
