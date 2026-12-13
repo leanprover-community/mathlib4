@@ -187,20 +187,37 @@ macro (name := macroPattSetBuilder) (priority := low - 1)
 macro (priority := low - 1) "{" pat:term " | " p:term "}" : term =>
   `({ x | match x with | $pat => $p })
 
-/-- Pretty printing for set-builder notation with pattern matching. -/
+/-- Pretty printing for set-builder notation with pattern matching.
+
+It only uses the form `{ pat : X | p }`. The form `{ pat | p }` is not used, because it can be
+read back as the extended binder notation, which gives a different set: for example,
+`{ (m, n) | m < n }` is read as `{ x | ∃ m < n, (m, n) = x }`.
+The delaborator `delabOfPredPatternMatch` makes sure the type `X` is shown. -/
 @[app_unexpander Set.ofPred]
 meta def ofPredPatternMatchUnexpander : Lean.PrettyPrinter.Unexpander
-  | `($_ fun $x:ident ↦ match $y:ident with | $pat => $p) =>
-      if x == y then
-        `({ $pat:term | $p:term })
-      else
-        throw ()
   | `($_ fun ($x:ident : $ty:term) ↦ match $y:ident with | $pat => $p) =>
       if x == y then
         `({ $pat:term : $ty:term | $p:term })
       else
         throw ()
   | _ => throw ()
+
+open PrettyPrinter.Delaborator SubExpr in
+/-- Delaborator for set-builder notation with pattern matching.
+
+It shows the type of the bound variable of `Set.ofPred fun x ↦ match x with | pat => p`,
+so that `ofPredPatternMatchUnexpander` prints `{ pat : X | p }`. -/
+@[app_delab Set.ofPred]
+meta def delabOfPredPatternMatch : Delab :=
+  whenPPOption getPPNotation do
+    let e ← getExpr
+    guard <| e.isAppOfArity ``Set.ofPred 2
+    let .lam _ _ body _ := e.appArg! | failure
+    let some app ← matchMatcherApp? body | failure
+    guard <| app.discrs == #[.bvar 0] && app.alts.size == 1
+    let optionsPerPos ← withAppArg do
+      return (← read).optionsPerPos.insertAt (← getPos) pp.funBinderTypes.name true
+    withReader ({ · with optionsPerPos }) delabApp
 
 end Mathlib.Meta
 
