@@ -20,13 +20,14 @@ linear maps `u : E →L[𝕜] F` which are **strict** and have **closed range** 
 "stable under finite-rank perturbations".
 
 More precisely, we prove the following statements:
+
 * `ContinuousLinearMap.isStrictMap_isClosed_range_iff_restrict`: given a closed
   subspace `A` of `E` of finite codimension, we have that `u` is strict with closed range
   if and only if `u.domRestrict A` is strict with closed range.
 * `ContinuousLinearMap.isStrictMap_isClosed_range_iff_of_finiteRangeSetoid`: if `u, v : E →L[𝕜] F`
   differ by a finite rank continuous linear map, then `u` is strict with closed range if and only
   if `v` is strict with closed range.
-* `ContinuousLinearMap.isStrictMap_isClosed_range_iff_quotient`: given a *complemented*
+* `ContinuousLinearMap.isStrictMap_isClosed_range_iff_quotient`: given a _complemented_
   finite dimensional subspace `B` of `F`, we have that `u` is strict with closed range
   if and only if `B.mkQL ∘L u` is strict with closed range.
 
@@ -34,11 +35,12 @@ These three results show up crucially when developing the theory of Fredholm ope
 between topological vector spaces. Note that none of the results here use the Hahn-Banach
 theorem, so there is no significant restriction on the field.
 
-## Implementation details
+## Implementation notes
 
 This file covers almost exactly the content of
-[N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1][bourbaki2023]. However,
+[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1][bourbaki2023]. However,
 there are two notable changes compared to Bourbaki :
+
 * We treat all topological vector spaces over complete nontrivially normed fields,
   where Bourbaki restricts to locally convex spaces over `ℝ` or `ℂ`. To do so, we have to
   tweak one statement by assuming that a finite dimensional subspace is complemented, which
@@ -52,7 +54,7 @@ with Bourbaki's proof.
 
 ## References
 
-* [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1][bourbaki2023]
+* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1][bourbaki2023]
 -/
 
 open Topology Set Submodule Function ContinuousLinearMap
@@ -82,9 +84,10 @@ you can follow the argument by reading the source code.
 ### Step 1
 
 We prove the theorem under the assumptions that
-- `u` is surjective
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
-- `u.domRestrict A` has closed range
+
+* `u` is surjective
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+* `u.domRestrict A` has closed range
 
 The strategy of proof is to decompose both spaces into complementary subspace,
 with one of the spaces being finite dimensional and `u` preserving this decomposition.
@@ -144,8 +147,9 @@ theorem step1 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 ### Step 2
 
 We prove the theorem under the assumptions that
-- `u` is surjective
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+
+* `u` is surjective
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/
 
 theorem step2 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
@@ -169,8 +173,9 @@ theorem step2 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
 ### Step 3
 
 We prove the theorem under the assumptions that
-- `u` has closed range
-- `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
+
+* `u` has closed range
+* `u.ker` is disjoint from `A` (i.e. `u` is injective on `A`)
 -/
 
 theorem step3 (u : E →L[𝕜] F) (A : Submodule 𝕜 E)
@@ -225,7 +230,7 @@ We now deduce from the previous steps the full strength of the theorem.
 codimension. Then `u` is strict with closed range if and only if its restriction
 `u.domRestrict A : A → F` is strict with closed range.
 
-This is [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1, Prop. 1][bourbaki2023]. -/
+This is [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1, Prop. 1][bourbaki2023]. -/
 public theorem ContinuousLinearMap.isStrictMap_isClosed_range_iff_restrict
     (u : E →L[𝕜] F) (A : Submodule 𝕜 E) (A_closed : IsClosed (A : Set E)) [A.CoFG] :
     (IsStrictMap u ∧ IsClosed (u.range : Set F)) ↔
@@ -306,7 +311,7 @@ open LinearMap.FiniteRangeSetoid
 denoted `u.toLinearMap ≈ v.toLinearMap` in scope `LinearMap.FiniteRangeSetoid`), then `u` is
 strict with closed range if and only if `v` is strict with closed range.
 
-This is [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1, Cor. 1][bourbaki2023]. -/
+This is [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1, Cor. 1][bourbaki2023]. -/
 public theorem ContinuousLinearMap.isStrictMap_isClosed_range_iff_of_finiteRangeSetoid [T2Space F]
     (u v : E →L[𝕜] F) (h_equiv : u.toLinearMap ≈ v.toLinearMap) :
     (IsStrictMap u ∧ IsClosed (u.range : Set F)) ↔
@@ -322,11 +327,11 @@ section FiniteDimQuotient
 
 open LinearMap.FiniteRangeSetoid
 
-/-- Let `u : E → F` be a continuous linear map, and `A` a *complemented* finite dimensional
+/-- Let `u : E → F` be a continuous linear map, and `A` a _complemented_ finite dimensional
 subspace of `F`. Then `u` is strict with closed range if and only if the induced map `E → F ⧸ A`
 is strict with closed range.
 
-This is [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 1, Cor. 2][bourbaki2023]. -/
+This is [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1, Cor. 2][bourbaki2023]. -/
 public theorem ContinuousLinearMap.isStrictMap_isClosed_range_iff_quotient [T2Space F]
     (u : E →L[𝕜] F) (A : Submodule 𝕜 F) [FiniteDimensional 𝕜 A]
     (A_compl : ClosedComplemented A) :

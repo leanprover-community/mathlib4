@@ -5,7 +5,6 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Star.Orthogonal
 public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
 public import Mathlib.Analysis.CStarAlgebra.Fuglede
 public import Mathlib.Analysis.CStarAlgebra.Spectrum
@@ -13,7 +12,11 @@ public import Mathlib.Analysis.Normed.Algebra.Basic
 public import Mathlib.Topology.ContinuousMap.Ideals
 public import Mathlib.Topology.ContinuousMap.Units
 
+import Mathlib.Algebra.Star.Orthogonal
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Gelfand Duality
@@ -64,7 +67,6 @@ Gelfand transform, character space, C⋆-algebra
 -/
 
 @[expose] public section
-
 
 open WeakDual
 
@@ -236,13 +238,13 @@ lemma norm_add (h : a ⋆⟂ b) : ‖a + b‖ = max ‖a‖ ‖b‖ := by
   · simpa using h'.mul_star_eq_zero
 
 lemma nnNorm_add (h : a ⋆⟂ b) : ‖a + b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_add
+  Nonneg.ext <| h.norm_add
 
 lemma norm_sub (h : a ⋆⟂ b) : ‖a - b‖ = max ‖a‖ ‖b‖ := by
   simpa [sub_eq_add_neg] using h.neg_right.norm_add
 
 lemma nnNorm_sub (h : a ⋆⟂ b) : ‖a - b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_sub
+  Nonneg.ext <| h.norm_sub
 
 open scoped Function in
 lemma nnNorm_sum {ι : Type*} {s : Finset ι} {f : ι → A}
@@ -470,6 +472,6 @@ Y  --- η Y ---> characterSpace ℂ C(Y, ℂ)
 -/
 lemma WeakDual.CharacterSpace.homeoEval_naturality {X Y 𝕜 : Type*} [RCLike 𝕜] [TopologicalSpace X]
     [CompactSpace X] [T2Space X] [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] (f : C(X, Y)) :
-    (homeoEval Y 𝕜 : C(_, _)).comp f =
-      (f.compStarAlgHom' 𝕜 𝕜 |> compContinuousMap).comp (homeoEval X 𝕜 : C(_, _)) :=
+    (homeoEval Y 𝕜).toContinuousMap.comp f =
+      (f.compStarAlgHom' 𝕜 𝕜 |> compContinuousMap).comp (homeoEval X 𝕜).toContinuousMap :=
   rfl

@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extending an alternating map to the exterior algebra
 
@@ -24,7 +27,6 @@ public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 -/
 
 @[expose] public section
-
 
 variable {R M N N' : Type*}
 variable [CommRing R] [AddCommGroup M] [AddCommGroup N] [AddCommGroup N']
@@ -148,7 +150,7 @@ def liftAlternatingEquiv : (∀ i, M [⋀^Fin i]→ₗ[R] N) ≃ₗ[R] ExteriorA
 /-- To show that two linear maps from the exterior algebra agree, it suffices to show they agree on
 the exterior powers.
 
-See note [partially-applied ext lemmas] -/
+See {library_note}`partially-applied ext lemmas` -/
 @[ext]
 theorem lhom_ext ⦃f g : ExteriorAlgebra R M →ₗ[R] N⦄
     (h : ∀ i, f.compAlternatingMap (ιMulti R i) = g.compAlternatingMap (ιMulti R i)) : f = g :=

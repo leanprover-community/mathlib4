@@ -31,7 +31,6 @@ unitary
 
 @[expose] public section
 
-
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
 -/
@@ -145,7 +144,16 @@ theorem _root_.IsUnit.mem_unitary_iff_mul_star_self {u : R} (hu : IsUnit u) :
 alias ⟨_, _root_.IsUnit.mem_unitary_of_star_mul_self⟩ := IsUnit.mem_unitary_iff_star_mul_self
 alias ⟨_, _root_.IsUnit.mem_unitary_of_mul_star_self⟩ := IsUnit.mem_unitary_iff_mul_star_self
 
+theorem _root_.IsSelfAdjoint.mem_unitary_iff_mul_self {u : R} (hu : IsSelfAdjoint u) :
+    u ∈ unitary R ↔ u * u = 1 := by
+  rw [mem_iff, hu.star_eq, and_self]
+
+alias ⟨_, _root_.IsSelfAdjoint.mem_unitary_of_mul_self⟩ := IsSelfAdjoint.mem_unitary_iff_mul_self
+
 theorem isUnit_coe {U : unitary R} : IsUnit (U : R) := (Unitary.toUnits _).isUnit
+
+lemma _root_.isUnit_of_mem_unitary {U : R} (hU : U ∈ unitary R) : IsUnit U :=
+  isUnit_coe (U := ⟨U, hU⟩)
 
 /-- For unitary `U` in a star-monoid `R`, `x * U = y * U` if and only if `x = y`
 for all `x` and `y` in `R`. -/
@@ -360,7 +368,6 @@ def map (f : R →⋆* S) : unitary R →⋆* unitary S where
 @[simp]
 lemma coe_map (f : R →⋆* S) (x : unitary R) : map f x = f x := rfl
 
-@[simp]
 lemma coe_map_star (f : R →⋆* S) (x : unitary R) : map f (star x) = f (star x) := rfl
 
 @[simp]
@@ -497,7 +504,6 @@ end Unitary
 
 theorem IsStarProjection.two_mul_sub_one_mem_unitary {R : Type*} [Ring R] [StarRing R] {p : R}
     (hp : IsStarProjection p) : 2 * p - 1 ∈ unitary R := by
-  simp only [two_mul, Unitary.mem_iff, star_sub, star_add,
-    hp.isSelfAdjoint.star_eq, star_one, mul_sub, mul_add,
-    sub_mul, add_mul, hp.isIdempotentElem.eq, one_mul, add_sub_cancel_right,
-    mul_one, sub_sub_cancel, and_self]
+  rw [IsSelfAdjoint.mem_unitary_iff_mul_self]
+  · simp [two_mul, mul_sub, sub_mul, add_mul, mul_add, hp.isIdempotentElem.eq]
+  · simp [IsSelfAdjoint, hp.isSelfAdjoint.star_eq, two_mul]

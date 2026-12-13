@@ -28,6 +28,20 @@ jobs:
         # fork PR code under pull_request_target is safe.
         allow-unsafe-pr-checkout: true
 
+    - name: Reject symlinks in untrusted PR checkout and prepare scratch dir
+      run: |
+        cd pr-branch
+        # The mathlib-ci scripts write files into this checkout by relative path,
+        # so the checkout must contain no symlinks.
+        symlinks="$(git ls-files --stage | awk '$1 == "120000"')"
+        if [ -n "${symlinks}" ]; then
+          echo "::error::Symlinks are not permitted in untrusted PR checkouts."
+          printf '%s\n' "${symlinks}"
+          exit 1
+        fi
+        work_dir="$(mktemp -d "${RUNNER_TEMP}/pr-summary-XXXXXX")"
+        echo "PR_SUMMARY_WORK_DIR=${work_dir}" >> "$GITHUB_ENV"
+
     - name: Checkout local actions
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -84,17 +98,17 @@ jobs:
 
         # Get the list of all changed files.
         echo "Saving the changed files to 'changed_files.txt'..."
-        git diff --name-only origin/${{ github.base_ref }}... | tee changed_files.txt
+        git diff --name-only origin/${{ github.base_ref }}... | tee "${PR_SUMMARY_WORK_DIR}/changed_files.txt"
 
         # Get all newly added files.
         echo "Checking for added files..."
-        git diff --name-only --diff-filter A origin/${{ github.base_ref }}... | tee added_files.txt
+        git diff --name-only --diff-filter A origin/${{ github.base_ref }}... | tee "${PR_SUMMARY_WORK_DIR}/added_files.txt"
 
         # Get all Lean files which were removed or renamed.
         echo "Checking for removed files..."
 
         # Shows the `D`eleted files, one per line.
-        git diff --name-only --diff-filter D origin/${{ github.base_ref }}... -- '*.lean' | tee removed_files.txt
+        git diff --name-only --diff-filter D origin/${{ github.base_ref }}... -- '*.lean' | tee "${PR_SUMMARY_WORK_DIR}/removed_files.txt"
         echo "Checking for renamed files..."
 
         # Shows the `R`enamed files, in human-readable format
@@ -116,39 +130,39 @@ jobs:
                 for(old in oldNew) {
                   printf("`%s` was renamed to `%s`\n", old, oldNew[old])
                 }
-              }' | tee renamed_files.txt
+              }' | tee "${PR_SUMMARY_WORK_DIR}/renamed_files.txt"
 
     - name: Compute (re)moved files without deprecation
       run: |
         cd pr-branch
-        touch moved_without_deprecation.txt
-        touch extraneous_deprecated_module.txt
+        touch "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt"
+        touch "${PR_SUMMARY_WORK_DIR}/extraneous_deprecated_module.txt"
         git checkout ${{ github.base_ref }}
         while IFS= read -r file
         do
           if grep ^deprecated_module "${file}" ; then
             # shellcheck disable=SC2016
             printf '\n⚠️ **warning**: removed file `%s` contains a module deprecation: please add this in a follow-up PR instead\n' "${file}" |
-              tee -a extraneous_deprecated_module.txt
+              tee -a "${PR_SUMMARY_WORK_DIR}/extraneous_deprecated_module.txt"
           else
             # shellcheck disable=SC2016
             printf '\nnote: file `%s` was removed.\nPlease create a follow-up pull request adding a module deprecation. Thanks!\n' "${file}" |
-              tee -a moved_without_deprecation.txt
+              tee -a "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt"
           fi
-        done < removed_files.txt
+        done < "${PR_SUMMARY_WORK_DIR}/removed_files.txt"
         IFS=$'\n'
         while IFS= read -r file
         do
           if grep ^deprecated_module "${file}" ; then
             # shellcheck disable=SC2016
             printf '\n⚠️ **warning**: renamed file `%s` contains a module deprecation: please add this in a follow-up PR instead\n' "${file}" |
-              tee -a extraneous_deprecated_module.txt
+              tee -a "${PR_SUMMARY_WORK_DIR}/extraneous_deprecated_module.txt"
           else
             # shellcheck disable=SC2016
             printf '\nnote: file `%s` without a module deprecation\nPlease create a follow-up pull request adding one. Thanks!\n' "${file}" |
-              tee -a moved_without_deprecation.txt
+              tee -a "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt"
           fi
-        done < renamed_files.txt
+        done < "${PR_SUMMARY_WORK_DIR}/renamed_files.txt"
 
         # we return to the PR branch, since the next step wants it!
         git checkout -
@@ -163,13 +177,13 @@ jobs:
         printf 'currentHash=%s\n' "${currentHash}"
 
         echo "Compute the counts for the HEAD of the PR"
-        python "${CI_SCRIPTS_DIR}/pr_summary/count-trans-deps.py" "Mathlib/" > head.json
+        python "${CI_SCRIPTS_DIR}/pr_summary/count-trans-deps.py" "Mathlib/" > "${PR_SUMMARY_WORK_DIR}/head.json"
 
         # Checkout the merge base
         git checkout "$(git merge-base master ${{ github.event.pull_request.head.sha }})"
 
         echo "Compute the counts for the merge base"
-        python "${CI_SCRIPTS_DIR}/pr_summary/count-trans-deps.py" "Mathlib/" > base.json
+        python "${CI_SCRIPTS_DIR}/pr_summary/count-trans-deps.py" "Mathlib/" > "${PR_SUMMARY_WORK_DIR}/base.json"
 
         # switch back to the current branch: the `declarations_diff` script should be here
         git checkout "${currentHash}" --
@@ -184,7 +198,7 @@ jobs:
         PR="${{ github.event.pull_request.number }}"
         title="### PR summary"
 
-        graphAndHighPercentReports=$(python "${CI_SCRIPTS_DIR}/pr_summary/import-graph-report.py" base.json head.json changed_files.txt)
+        graphAndHighPercentReports=$(python "${CI_SCRIPTS_DIR}/pr_summary/import-graph-report.py" "${PR_SUMMARY_WORK_DIR}/base.json" "${PR_SUMMARY_WORK_DIR}/head.json" "${PR_SUMMARY_WORK_DIR}/changed_files.txt")
 
         echo "Produce import count comment"
         importCount=$(
@@ -271,7 +285,7 @@ jobs:
         fi
 
         echo "Compute documentation reminder"
-        workflowFilesChanged="$(grep '^\.github/workflows/' changed_files.txt || true)"
+        workflowFilesChanged="$(grep '^\.github/workflows/' "${PR_SUMMARY_WORK_DIR}/changed_files.txt" || true)"
         if [ -n "${workflowFilesChanged}" ]
         then
           # Format each changed workflow path as a Markdown bullet: "- `path`"
@@ -282,7 +296,7 @@ jobs:
         fi
 
         echo "Compute scripts-location reminder"
-        scriptsFilesAdded="$(grep '^scripts/' added_files.txt || true)"
+        scriptsFilesAdded="$(grep '^scripts/' "${PR_SUMMARY_WORK_DIR}/added_files.txt" || true)"
         if [ -n "${scriptsFilesAdded}" ]
         then
           # Format each added scripts path as a Markdown bullet: "- `path`"
@@ -293,36 +307,36 @@ jobs:
         fi
 
         # store in a file, to avoid "long arguments" error.
-        printf '%s [%s](%s)%s\n\n%s\n\n---\n\n%s\n\n---\n\n%s\n' "${title}" "$(git rev-parse --short HEAD)" "${hashURL}" "${high_percentages}" "${importCount}" "${declDiff}" "${techDebtVar}" > please_merge_master.md
+        printf '%s [%s](%s)%s\n\n%s\n\n---\n\n%s\n\n---\n\n%s\n' "${title}" "$(git rev-parse --short HEAD)" "${hashURL}" "${high_percentages}" "${importCount}" "${declDiff}" "${techDebtVar}" > "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
         if [ -n "${workflowDocsReminder}" ]
         then
-          printf '\n\n---\n\n%s\n' "${workflowDocsReminder}" >> please_merge_master.md
+          printf '\n\n---\n\n%s\n' "${workflowDocsReminder}" >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
         fi
         if [ -n "${scriptsLocationReminder}" ]
         then
-          printf '\n\n---\n\n%s\n' "${scriptsLocationReminder}" >> please_merge_master.md
+          printf '\n\n---\n\n%s\n' "${scriptsLocationReminder}" >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
         fi
 
         echo "Include any errors about removed or renamed files without deprecation,"
         echo "as well as errors about extraneous deprecated_module additions."
-        if [ -s moved_without_deprecation.txt ]
+        if [ -s "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt" ]
         then
-          printf '\n\n---\n\n' >> please_merge_master.md
-          cat moved_without_deprecation.txt >> please_merge_master.md
+          printf '\n\n---\n\n' >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
+          cat "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt" >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
         fi
-        if [ -s extraneous_deprecated_module.txt ]
+        if [ -s "${PR_SUMMARY_WORK_DIR}/extraneous_deprecated_module.txt" ]
         then
-          printf '\n\n---\n\n' >> please_merge_master.md
-          cat extraneous_deprecated_module.txt >> please_merge_master.md
+          printf '\n\n---\n\n' >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
+          cat "${PR_SUMMARY_WORK_DIR}/extraneous_deprecated_module.txt" >> "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
         fi
 
-        cat please_merge_master.md
-        "${CI_SCRIPTS_DIR}/pr_summary/update_PR_comment.sh" please_merge_master.md "${title}" "${PR}"
+        cat "${PR_SUMMARY_WORK_DIR}/please_merge_master.md"
+        "${CI_SCRIPTS_DIR}/pr_summary/update_PR_comment.sh" "${PR_SUMMARY_WORK_DIR}/please_merge_master.md" "${title}" "${PR}"
 
     - name: Update the file-removed label
       run: |
         cd pr-branch
-        undeprecatedMoves="$(cat moved_without_deprecation.txt)"
+        undeprecatedMoves="$(cat "${PR_SUMMARY_WORK_DIR}/moved_without_deprecation.txt")"
         if [ -n "$undeprecatedMoves" ]; then
           echo "This PR has undeprecated module (re)movals."
           # we use curl rather than octokit/request-action so that the job won't fail

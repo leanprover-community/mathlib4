@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stirling Numbers
 
@@ -38,7 +41,7 @@ The Stirling numbers of the second kind, represent the number of ways to partiti
 
 ## References
 
-* [Knuth, *The Art of Computer Programming*, Volume 1, §1.2.6][knuth1997]
+* {cite "knuth1997"}[Knuth, _The Art of Computer Programming_, Volume 1, §1.2.6]
 -/
 
 @[expose] public section
@@ -109,7 +112,6 @@ theorem stirlingFirst_one_right (n : ℕ) : stirlingFirst (n + 1) 1 = n.factoria
   | succ n hn =>
     rw [stirlingFirst_succ_succ, zero_add, hn, stirlingFirst_succ_zero]
     simp [Nat.factorial_succ]
-
 
 /--
 `Nat.stirlingSecond n k` is the Stirling number of the second kind,
