@@ -372,8 +372,7 @@ theorem tensorObj_comul (A B : C) [ComonObj A] [ComonObj B] :
 instance : (forget C).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
-      μIso := fun _ _ ↦ Iso.refl _
-}
+      μIso := fun _ _ ↦ Iso.refl _ }
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
