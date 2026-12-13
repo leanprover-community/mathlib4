@@ -6,7 +6,9 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Algebra.DirectSum.Module
-public import Mathlib.Data.Finsupp.ToDFinsupp
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Results on direct sums and finitely supported functions.
@@ -16,7 +18,6 @@ public import Mathlib.Data.Finsupp.ToDFinsupp
 -/
 
 @[expose] public section
-
 
 universe u v w
 

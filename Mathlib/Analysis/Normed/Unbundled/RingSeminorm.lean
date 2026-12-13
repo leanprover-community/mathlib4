@@ -6,7 +6,6 @@ Authors: María Inés de Frutos-Fernández, Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
-public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
@@ -18,6 +17,7 @@ consider multiple (semi)norms on a given ring.
 ## Main declarations
 
 For a ring `R`:
+
 * `RingSeminorm`: A seminorm on a ring `R` is a function `f : R → ℝ` that preserves zero, takes
   nonnegative values, is subadditive and submultiplicative and such that `f (-x) = f x` for all
   `x ∈ R`.
@@ -28,16 +28,17 @@ For a ring `R`:
   `MulRingNorm R` is essentially the same as `AbsoluteValue R ℝ`, and it is recommended to
   use the latter instead to avoid duplicating results.
 
-## Notes
+## Implementation notes
 
 The corresponding hom classes are defined in `Mathlib/Algebra/Order/Hom/Basic.lean` to be used by
 absolute values; see `Mathlib/Algebra/Order/AbsoluteValue/Basic.lean` for the bundled version.
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
 
 ## Tags
+
 ring_seminorm, ring_norm
 -/
 
@@ -62,11 +63,13 @@ multiplication, takes nonnegative values, is subadditive and such that `f (-x) =
 structure MulRingSeminorm (R : Type*) [NonAssocRing R] extends AddGroupSeminorm R,
   MonoidWithZeroHom R ℝ
 
-/-- A multiplicative norm on a ring `R` is a multiplicative ring seminorm such that `f x = 0`
+/--
+A multiplicative norm on a ring `R` is a multiplicative ring seminorm such that `f x = 0`
 implies `x = 0`.
 
 It is recommended to use `AbsoluteValue R ℝ` instead (which works for `Semiring R`
-and is equivalent to `MulRingNorm R` for a nontrivial `Ring R`). -/
+and is equivalent to `MulRingNorm R` for a nontrivial `Ring R`).
+-/
 structure MulRingNorm (R : Type*) [NonAssocRing R] extends MulRingSeminorm R, AddGroupNorm R
 
 attribute [nolint docBlame]
@@ -80,6 +83,7 @@ section NonUnitalRing
 
 variable [NonUnitalRing R]
 
+@[macro_inline]
 instance funLike : FunLike (RingSeminorm R) R ℝ where
   coe f := f.toFun
   coe_injective f g h := by
@@ -87,13 +91,25 @@ instance funLike : FunLike (RingSeminorm R) R ℝ where
     cases g
     congr
     ext x
-    exact congr_fun h x
+    congrm $h x
 
 instance ringSeminormClass : RingSeminormClass (RingSeminorm R) R ℝ where
   map_zero f := f.map_zero'
   map_add_le_add f := f.add_le'
   map_mul_le_mul f := f.mul_le'
   map_neg_eq_map f := f.neg'
+
+/-- Turn an element of a type `F` satisfying `RingSeminormClass F R ℝ` into an actual
+`RingSeminorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    RingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  mul_le' := map_mul_le_mul f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingSeminormClass F R ℝ] (f : F) :
+    ⇑(RingSeminorm.ofClass f) = f :=
+  rfl
 
 @[simp]
 theorem toFun_eq_coe (p : RingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
@@ -121,10 +137,11 @@ instance [DecidableEq R] : One (RingSeminorm R) :=
   ⟨{ (1 : AddGroupSeminorm R) with
       mul_le' := fun x y => by
         by_cases h : x * y = 0
-        · refine (ite_eq_left h).trans_le (mul_nonneg ?_ ?_) <;>
-            · change _ ≤ ite _ _ _
-              split_ifs
-              exacts [le_rfl, zero_le_one]
+        · refine (ite_eq_left h).trans_le (mul_nonneg ?_ ?_)
+          all_goals
+            change _ ≤ ite _ _ _
+            split_ifs
+            exacts [le_rfl, zero_le_one]
         · change ite _ _ _ ≤ ite _ _ _ * ite _ _ _
           simp only [ite_false, h, left_ne_zero_of_mul h, right_ne_zero_of_mul h, mul_one,
             le_refl] }⟩
@@ -224,6 +241,7 @@ section NonUnitalRing
 
 variable [NonUnitalRing R]
 
+@[macro_inline]
 instance funLike : FunLike (RingNorm R) R ℝ where
   coe f := f.toFun
   coe_injective f g h := by
@@ -231,7 +249,7 @@ instance funLike : FunLike (RingNorm R) R ℝ where
     cases g
     congr
     ext x
-    exact congr_fun h x
+    congrm $h x
 
 instance ringNormClass : RingNormClass (RingNorm R) R ℝ where
   map_zero f := f.map_zero'
@@ -240,7 +258,22 @@ instance ringNormClass : RingNormClass (RingNorm R) R ℝ where
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
 
+/-- Turn an element of a type `F` satisfying `RingNormClass F R ℝ` into an actual
+`RingNorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) : RingNorm R where
+  __ := RingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [RingNormClass F R ℝ] (f : F) :
+    ⇑(RingNorm.ofClass f) = f :=
+  rfl
+
 theorem toFun_eq_coe (p : RingNorm R) : p.toFun = p := rfl
+
+@[simp]
+theorem toRingSeminorm_apply (p : RingNorm R) (x : R) : p.toRingSeminorm x = p x :=
+  rfl
 
 @[ext]
 theorem ext {p q : RingNorm R} : (∀ x, p x = q x) → p = q :=
@@ -275,6 +308,7 @@ namespace MulRingSeminorm
 
 variable [NonAssocRing R]
 
+@[macro_inline]
 instance funLike : FunLike (MulRingSeminorm R) R ℝ where
   coe f := f.toFun
   coe_injective f g h := by
@@ -282,7 +316,7 @@ instance funLike : FunLike (MulRingSeminorm R) R ℝ where
     cases g
     congr
     ext x
-    exact congr_fun h x
+    congrm $h x
 
 instance mulRingSeminormClass : MulRingSeminormClass (MulRingSeminorm R) R ℝ where
   map_zero f := f.map_zero'
@@ -290,6 +324,18 @@ instance mulRingSeminormClass : MulRingSeminormClass (MulRingSeminorm R) R ℝ w
   map_add_le_add f := f.add_le'
   map_mul f := f.map_mul'
   map_neg_eq_map f := f.neg'
+
+/-- Turn an element of a type `F` satisfying `MulRingSeminormClass F R ℝ` into an actual
+`MulRingSeminorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    MulRingSeminorm R where
+  __ := AddGroupSeminorm.ofClass f
+  __ := MonoidWithZeroHom.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingSeminormClass F R ℝ] (f : F) :
+    ⇑(MulRingSeminorm.ofClass f) = f :=
+  rfl
 
 @[simp]
 theorem toFun_eq_coe (p : MulRingSeminorm R) : (p.toAddGroupSeminorm : R → ℝ) = p :=
@@ -326,6 +372,7 @@ namespace MulRingNorm
 
 variable [NonAssocRing R]
 
+@[macro_inline]
 instance funLike : FunLike (MulRingNorm R) R ℝ where
   coe f := f.toFun
   coe_injective f g h := by
@@ -333,7 +380,7 @@ instance funLike : FunLike (MulRingNorm R) R ℝ where
     cases g
     congr
     ext x
-    exact congr_fun h x
+    congrm $h x
 
 instance mulRingNormClass : MulRingNormClass (MulRingNorm R) R ℝ where
   map_zero f := f.map_zero'
@@ -343,7 +390,23 @@ instance mulRingNormClass : MulRingNormClass (MulRingNorm R) R ℝ where
   map_neg_eq_map f := f.neg'
   eq_zero_of_map_eq_zero f := f.eq_zero_of_map_eq_zero' _
 
+/-- Turn an element of a type `F` satisfying `MulRingNormClass F R ℝ` into an actual
+`MulRingNorm` on `R`. -/
+protected def ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    MulRingNorm R where
+  __ := MulRingSeminorm.ofClass f
+  __ := AddGroupNorm.ofClass f
+
+@[simp]
+theorem coe_ofClass {F : Type*} [FunLike F R ℝ] [MulRingNormClass F R ℝ] (f : F) :
+    ⇑(MulRingNorm.ofClass f) = f :=
+  rfl
+
 theorem toFun_eq_coe (p : MulRingNorm R) : p.toFun = p := rfl
+
+@[simp]
+theorem toMulRingSeminorm_apply (p : MulRingNorm R) (x : R) : p.toMulRingSeminorm x = p x :=
+  rfl
 
 @[ext]
 theorem ext {p q : MulRingNorm R} : (∀ x, p x = q x) → p = q :=
@@ -368,32 +431,33 @@ section MulRingNorm_equiv_AbsoluteValue
 
 variable {R : Type*} [Ring R] [Nontrivial R]
 
+/-- A multiplicative ring norm defines an absolute value. -/
+@[simps]
+def toAbsoluteValue (N : MulRingNorm R) : AbsoluteValue R ℝ where
+  toFun := N.toFun
+  map_mul' := N.map_mul'
+  nonneg' := apply_nonneg N
+  eq_zero' x := ⟨N.eq_zero_of_map_eq_zero' x, fun h ↦ h ▸ N.map_zero'⟩
+  add_le' := N.add_le'
+
+/-- An absolute value defines a multiplicative ring norm. -/
+@[simps]
+def ofAbsoluteValue (v : AbsoluteValue R ℝ) : MulRingNorm R where
+  toFun := v.toFun
+  map_zero' := (v.eq_zero' 0).mpr rfl
+  add_le' := v.add_le'
+  neg' := v.map_neg
+  map_one' := v.map_one
+  map_mul' := v.map_mul'
+  eq_zero_of_map_eq_zero' x := (v.eq_zero' x).mp
+
 /-- The equivalence of `MulRingNorm R` and `AbsoluteValue R ℝ` when `R` is a nontrivial ring. -/
+@[simps]
 def mulRingNormEquivAbsoluteValue : MulRingNorm R ≃ AbsoluteValue R ℝ where
-  toFun N := {
-    toFun := N.toFun
-    map_mul' := N.map_mul'
-    nonneg' := apply_nonneg N
-    eq_zero' x := ⟨N.eq_zero_of_map_eq_zero' x, fun h ↦ h ▸ N.map_zero'⟩
-    add_le' := N.add_le'
-  }
-  invFun v := {
-    toFun := v.toFun
-    map_zero' := (v.eq_zero' 0).mpr rfl
-    add_le' := v.add_le'
-    neg' := v.map_neg
-    map_one' := v.map_one
-    map_mul' := v.map_mul'
-    eq_zero_of_map_eq_zero' x := (v.eq_zero' x).mp
-  }
+  toFun := toAbsoluteValue
+  invFun := ofAbsoluteValue
   left_inv N := by constructor
   right_inv v := by ext1 x; simp
-
-lemma mulRingNormEquivAbsoluteValue_apply (N : MulRingNorm R) (x : R) :
-    mulRingNormEquivAbsoluteValue N x = N x := rfl
-
-lemma mulRingNormEquivAbsoluteValue_symm_apply (v : AbsoluteValue R ℝ) (x : R) :
-    mulRingNormEquivAbsoluteValue.symm v x = v x := rfl
 
 end MulRingNorm_equiv_AbsoluteValue
 
@@ -423,6 +487,7 @@ def normRingNorm (R : Type*) [NonUnitalNormedRing R] : RingNorm R :=
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The seminorm on a `SeminormedRing`, as a `RingSeminorm`. -/
+@[simps]
 def SeminormedRing.toRingSeminorm (R : Type*) [SeminormedRing R] : RingSeminorm R where
   toFun     := norm
   map_zero' := norm_zero
@@ -453,6 +518,7 @@ theorem NormedRing.toRingNorm_apply (R : Type*) [NormedRing R] (x : R) :
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The norm on a `NormedField`, as a `MulRingNorm`. -/
+@[simps]
 def NormedField.toMulRingNorm (R : Type*) [NormedField R] : MulRingNorm R where
   toFun     := norm
   map_zero' := norm_zero
@@ -464,6 +530,7 @@ def NormedField.toMulRingNorm (R : Type*) [NormedField R] : MulRingNorm R where
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The norm on a `NormedField`, as an `AbsoluteValue`. -/
+@[simps]
 def NormedField.toAbsoluteValue (R : Type*) [NormedField R] : AbsoluteValue R ℝ where
   toFun     := norm
   map_mul'  := norm_mul

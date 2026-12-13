@@ -6,8 +6,12 @@ Authors: Jujian Zhang
 module
 
 public import Mathlib.Algebra.Category.Grp.EnoughInjectives
-public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-public import Mathlib.Algebra.Ring.Shrink
+
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.Ring.Shrink
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Category of $R$-modules has enough injectives

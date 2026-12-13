@@ -5,9 +5,10 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-public import Mathlib.Tactic.ApplyFun
+public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+
+import Mathlib.Tactic.ApplyFun
 
 /-!
 # Rigid (autonomous) monoidal categories
@@ -33,7 +34,7 @@ exact pairings and duals.
 * `Xᘁ` and `ᘁX` denote the right and left dual of an object, as well as the adjoint
   mate of a morphism.
 
-## Future work
+## TODO
 
 * Show that `X ⊗ Y` and `Yᘁ ⊗ Xᘁ` form an exact pairing.
 * Show that the left adjoint mate of the right adjoint mate of a morphism is the morphism itself.
@@ -56,11 +57,9 @@ and `ExactPairing X Y` is in bijection with adjunctions compatible with this rig
 ## Tags
 
 rigid category, monoidal category
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory MonoidalCategory
 
@@ -75,13 +74,17 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 /-- An exact pairing is a pair of objects `X Y : C` which admit
   a coevaluation and evaluation morphism which fulfill two triangle equalities. -/
 class ExactPairing (X Y : C) where
-  /-- Coevaluation of an exact pairing.
+  /--
+  Coevaluation of an exact pairing.
 
-  Do not use directly. Use `ExactPairing.coevaluation` instead. -/
+  Do not use directly. Use `ExactPairing.coevaluation` instead.
+  -/
   coevaluation' : 𝟙_ C ⟶ X ⊗ Y
-  /-- Evaluation of an exact pairing.
+  /--
+  Evaluation of an exact pairing.
 
-  Do not use directly. Use `ExactPairing.evaluation` instead. -/
+  Do not use directly. Use `ExactPairing.evaluation` instead.
+  -/
   evaluation' : Y ⊗ X ⟶ 𝟙_ C
   coevaluation_evaluation' :
     Y ◁ coevaluation' ≫ (α_ _ _ _).inv ≫ evaluation' ▷ Y = (ρ_ Y).hom ≫ (λ_ Y).inv := by
@@ -118,11 +121,11 @@ lemma evaluation_coevaluation :
 
 lemma coevaluation_evaluation'' :
     Y ◁ η_ X Y ⊗≫ ε_ X Y ▷ Y = ⊗𝟙.hom := by
-  convert! coevaluation_evaluation X Y <;> simp [monoidalComp]
+  convert coevaluation_evaluation X Y <;> simp [monoidalComp]
 
 lemma evaluation_coevaluation'' :
     η_ X Y ▷ X ⊗≫ X ◁ ε_ X Y = ⊗𝟙.hom := by
-  convert! evaluation_coevaluation X Y <;> simp [monoidalComp]
+  convert evaluation_coevaluation X Y <;> simp [monoidalComp]
 
 end ExactPairing
 
@@ -374,7 +377,8 @@ theorem comp_leftAdjointMate {X Y Z : C} [HasLeftDual X] [HasLeftDual Y] [HasLef
     _ = η_ (ᘁX) X ≫ (ᘁX) ◁ f ≫ (ᘁX) ◁ g := by
       rw [coevaluation_evaluation'']; monoidal
 
-/-- Given an exact pairing on `Y Y'`,
+/--
+Given an exact pairing on `Y Y'`,
 we get a bijection on hom-sets `(Y' ⊗ X ⟶ Z) ≃ (X ⟶ Y ⊗ Z)`
 by "pulling the string on the left" up or down.
 

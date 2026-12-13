@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Partition.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Split a box along one or more hyperplanes
 
@@ -45,7 +48,7 @@ open Function Set Filter
 
 namespace BoxIntegral
 
-variable {ι M : Type*} {n : ℕ}
+variable {ι M : Type*}
 
 namespace Box
 

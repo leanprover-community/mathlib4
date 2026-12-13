@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projection onto a closed interval
 
@@ -17,10 +20,9 @@ to show that `Set.IccExtend h f` is continuous if and only if `f` is continuous.
 
 public section
 
-
 open Set Filter Topology
 
-variable {α β γ : Type*} [LinearOrder α] {a b c : α} {h : a ≤ b}
+variable {α β γ : Type*} [LinearOrder α] {a b : α} {h : a ≤ b}
 
 protected theorem Filter.Tendsto.IccExtend (f : γ → Icc a b → β) {la : Filter α} {lb : Filter β}
     {lc : Filter γ} (hf : Tendsto ↿f (lc ×ˢ la.map (projIcc a b h)) lb) :
@@ -41,7 +43,7 @@ theorem isQuotientMap_projIcc : IsQuotientMap (projIcc a b h) where
 theorem continuous_IccExtend_iff {f : Icc a b → β} : Continuous (IccExtend h f) ↔ Continuous f :=
   isQuotientMap_projIcc.continuous_iff.symm
 
-/-- See Note [continuity lemma statement]. -/
+/-- See {library_note}`continuity lemma statement`. -/
 @[fun_prop]
 protected theorem Continuous.IccExtend {f : γ → Icc a b → β} {g : γ → α} (hf : Continuous ↿f)
     (hg : Continuous g) : Continuous fun a => IccExtend h (f a) (g a) :=
