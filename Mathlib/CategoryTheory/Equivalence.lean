@@ -5,12 +5,13 @@ Authors: Tim Baumann, Stephen Morgan, Kim Morrison, Floris van Doorn
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.EssentialImage
+public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.Tactic.CategoryTheory.Slice
-public import Mathlib.Data.Int.Notation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence of categories
 
@@ -23,6 +24,7 @@ two natural transformations `η : 𝟭 C ⟶ F ⋙ G` and `ε : G ⋙ F ⟶ 𝟭
 counit, such that the compositions `F ⟶ FGF ⟶ F` and `G ⟶ GFG ⟶ G` are the identity. Unfortunately,
 it is not the case that the natural isomorphisms `η` and `ε` in the definition of an equivalence
 automatically give an adjunction. However, it is true that
+
 * if one of the two compositions is the identity, then so is the other, and
 * given an equivalence of categories, it is always possible to refine `η` in such a way that the
   identities are satisfied.
@@ -55,7 +57,6 @@ if it is full, faithful and essentially surjective.
 ## Notation
 
 We write `C ≌ D` (`\backcong`, not to be confused with `≅`/`\cong`) for a bundled equivalence.
-
 -/
 
 @[expose] public section
@@ -67,7 +68,8 @@ open CategoryTheory.Functor NatIso Category
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
-/-- An equivalence of categories.
+/--
+An equivalence of categories.
 
 We define an equivalence between `C` and `D`, with notation `C ≌ D`, as a half-adjoint equivalence:
 a pair of functors `F : C ⥤ D` and `G : D ⥤ C` with a unit `η : 𝟭 C ≅ F ⋙ G` and counit
@@ -80,7 +82,8 @@ equivalence. I.e., the composite `G` ⟶ `G ⋙ F ⋙ G` ⟶ `G` is also the ide
 
 The triangle equation `functor_unitIso_comp` is written as a family of equalities between
 morphisms. It is more complicated if we write it as an equality of natural transformations, because
-then we would either have to insert natural transformations like `F ⟶ F𝟭` or abuse defeq. -/
+then we would either have to insert natural transformations like `F ⟶ F𝟭` or abuse defeq.
+-/
 @[ext, stacks 001J]
 structure Equivalence (C : Type u₁) (D : Type u₂) [Category.{v₁} C] [Category.{v₂} D] where mk' ::
   /-- The forwards direction of an equivalence. -/
@@ -103,32 +106,21 @@ structure Equivalence (C : Type u₁) (D : Type u₂) [Category.{v₁} C] [Categ
 @[inherit_doc Equivalence]
 infixr:10 " ≌ " => Equivalence
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+to_dual_for Equivalence.functor_unitIso_comp := by
+  simpa [Equivalence.functor_unitIso_comp] using Iso.inv_eq_inv
+    (self.functor.mapIso (self.unitIso.app X) ≪≫ self.counitIso.app (self.functor.obj X))
+    (Iso.refl _)
 
-namespace Equivalence
-
-@[to_dual existing functor_unitIso_comp]
-theorem counitIso_functor_comp (e : C ≌ D) (X : C) :
-    dsimp% e.counitIso.inv.app (e.functor.obj X) ≫ e.functor.map (e.unitIso.inv.app X) =
-      𝟙 (e.functor.obj X) := by
-  simpa [functor_unitIso_comp] using Iso.inv_eq_inv
-    (e.functor.mapIso (e.unitIso.app X) ≪≫ e.counitIso.app (e.functor.obj X)) (Iso.refl _)
-
-/-- `Equivalence.mk'` is the dual of `Equivalence.mk`, which we need for `to_dual`.
-Please avoid using this directly. -/
-@[to_dual existing mk']
-abbrev mk''
-    {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
-    (functor : C ⥤ D) (inverse : D ⥤ C)
-    (unitIso : 𝟭 C ≅ functor ⋙ inverse) (counitIso : inverse ⋙ functor ≅ 𝟭 D)
-    (functor_unitIso_comp : dsimp% ∀ (X : C),
-      counitIso.inv.app (functor.obj X) ≫ functor.map (unitIso.inv.app X) = 𝟙 (functor.obj X)) :
-    Equivalence C D where
-  functor; inverse; unitIso; counitIso
+to_dual_for Equivalence.mk' := {
+  functor, inverse, unitIso, counitIso
   functor_unitIso_comp X := by
     simpa [functor_unitIso_comp] using Iso.inv_eq_inv
       (functor.mapIso (unitIso.app X) ≪≫ counitIso.app (functor.obj X)) (Iso.refl _)
+}
 
+variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+
+namespace Equivalence
 
 /-- The unit of an equivalence of categories. -/
 @[to_dual unitInv /-- The inverse of the unit of an equivalence of categories. -/]

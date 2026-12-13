@@ -9,6 +9,9 @@ public meta import Mathlib.Data.Int.GCD
 public import Mathlib.Algebra.Ring.Divisibility.Basic
 public import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `norm_num` extensions for GCD-adjacent functions
 
 This module defines some `norm_num` extensions for functions such as
