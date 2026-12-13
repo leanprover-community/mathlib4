@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Diffeomorphisms
 
@@ -28,6 +31,7 @@ This file implements diffeomorphisms.
   model `I` and `M` with model `I.transContinuousLinearEquiv e`.
 
 This file also provides diffeomorphisms related to products and disjoint unions.
+
 * `Diffeomorph.prodCongr`: the product of two diffeomorphisms
 * `Diffeomorph.prodComm`: `M × N` is diffeomorphic to `N × M`
 * `Diffeomorph.prodAssoc`: `(M × N) × N'` is diffeomorphic to `M × (N × N')`
@@ -50,13 +54,12 @@ because structomorphisms do not allow the model spaces `H` and `H'` of the two m
 different, i.e. for a structomorphism one has to impose `H = H'` which is often not the case in
 practice.
 
-## Keywords
+## Tags
 
 diffeomorphism, manifold
 -/
 
 @[expose] public section
-
 
 open scoped Manifold Topology ContDiff
 
@@ -82,7 +85,6 @@ and `I'`, denoted as `M ≃ₘ^n⟮I, I'⟯ M'` (in the `Manifold` namespace). -
 structure Diffeomorph extends M ≃ M' where
   protected contMDiff_toFun : CMDiff n toEquiv
   protected contMDiff_invFun : CMDiff n toEquiv.symm
-
 
 end Defs
 

@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Monoidal.Category
 
 A lax monoidal functor `F` between monoidal categories `C` and `D`
 is a functor between the underlying categories equipped with morphisms
+
 * `ε : 𝟙_ D ⟶ F.obj (𝟙_ C)` (called the unit morphism)
 * `μ X Y : (F.obj X) ⊗ (F.obj Y) ⟶ F.obj (X ⊗ Y)` (called the tensorator, or strength).
 
@@ -39,7 +40,6 @@ See <https://stacks.math.columbia.edu/tag/0FFL>.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ v₁' u₁ u₂ u₃ u₁'
 
@@ -156,9 +156,11 @@ lemma whiskerLeft_μ_comp_μ (X Y Z : C) :
       μ F X Y ▷ F.obj Z ≫ μ F (X ⊗ Y) Z ≫ F.map (α_ X Y Z).hom := by
   rw [associativity, Iso.inv_hom_id_assoc]
 
-/-- Copy of a lax monoidal structure with new `ε` and `μ` fields equal to the old ones.
+/--
+Copy of a lax monoidal structure with new `ε` and `μ` fields equal to the old ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.LaxMonoidal) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y))
@@ -339,10 +341,12 @@ lemma δ_comp_whiskerLeft_δ (X Y Z : C) :
 
 end
 
-/-- Copy of an oplax monoidal structure on a functor `F` with new `η` and `δ` fields equal to the
+/--
+Copy of an oplax monoidal structure on a functor `F` with new `η` and `δ` fields equal to the
 old ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.OplaxMonoidal) (η' : F.obj (𝟙_ C) ⟶ 𝟙_ D)
     (δ' : ∀ X Y : C, F.obj (X ⊗ Y) ⟶ F.obj X ⊗ F.obj Y)
@@ -593,10 +597,12 @@ lemma toOplaxMonoidal_injective : Function.Injective
   · congrm ($eq).η
   · congrm ($eq).δ
 
-/-- Copy of a monoidal structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
+/--
+Copy of a monoidal structure on a functor `F` with new `ε`, `μ`, `η` and `δ` fields equal to the
 old ones.
 
-This is useful to fix definitional equalities. -/
+This is useful to fix definitional equalities.
+-/
 @[implicit_reducible]
 def copy {F : C ⥤ D} (hF : F.Monoidal) (ε' : 𝟙_ D ⟶ F.obj (𝟙_ C))
     (μ' : ∀ X Y : C, F.obj X ⊗ F.obj Y ⟶ F.obj (X ⊗ Y)) (η' : F.obj (𝟙_ C) ⟶ 𝟙_ D)
@@ -784,7 +790,6 @@ end
 
 section
 
-
 variable [F.OplaxMonoidal] [G.OplaxMonoidal]
 
 instance : (prod F G).OplaxMonoidal where
@@ -888,27 +893,27 @@ instance Monoidal.prod' [F.Monoidal] [G.Monoidal] :
   -- automation should work, but it is terribly slow
   ε_η := by
     ext
-    · simp only [CategoryTheory.prod_comp_fst, prod'_ε_fst, prod'_η_fst, ε_η,
+    · simp only [CategoryTheory.prod_comp, prod'_ε_fst, prod'_η_fst, ε_η,
         prodMonoidal_tensorUnit, prod_id]
-    · simp only [CategoryTheory.prod_comp_snd, prod'_ε_snd, prod'_η_snd, ε_η,
+    · simp only [CategoryTheory.prod_comp, prod'_ε_snd, prod'_η_snd, ε_η,
         prodMonoidal_tensorUnit, prod_id]
   η_ε := by
     ext
-    · simp only [CategoryTheory.prod_comp_fst, prod'_ε_fst, prod'_η_fst, η_ε,
+    · simp only [CategoryTheory.prod_comp, prod'_ε_fst, prod'_η_fst, η_ε,
         prod_id, prod'_obj]
-    · simp only [CategoryTheory.prod_comp_snd, prod'_ε_snd, prod'_η_snd, η_ε,
+    · simp only [CategoryTheory.prod_comp, prod'_ε_snd, prod'_η_snd, η_ε,
         prod_id, prod'_obj]
   μ_δ _ _ := by
     ext
-    · simp only [CategoryTheory.prod_comp_fst, prod'_μ_fst, prod'_δ_fst, μ_δ,
+    · simp only [CategoryTheory.prod_comp, prod'_μ_fst, prod'_δ_fst, μ_δ,
         prod'_obj, prodMonoidal_tensorObj, prod_id]
-    · simp only [CategoryTheory.prod_comp_snd, prod'_μ_snd, prod'_δ_snd, μ_δ,
+    · simp only [CategoryTheory.prod_comp, prod'_μ_snd, prod'_δ_snd, μ_δ,
         prod'_obj, prodMonoidal_tensorObj, prod_id]
   δ_μ _ _ := by
     ext
-    · simp only [CategoryTheory.prod_comp_fst, prod'_μ_fst, prod'_δ_fst, δ_μ,
+    · simp only [CategoryTheory.prod_comp, prod'_μ_fst, prod'_δ_fst, δ_μ,
         prod'_obj, prod_id]
-    · simp only [CategoryTheory.prod_comp_snd, prod'_μ_snd, prod'_δ_snd, δ_μ,
+    · simp only [CategoryTheory.prod_comp, prod'_μ_snd, prod'_δ_snd, δ_μ,
         prod'_obj, prod_id]
 
 end Prod'

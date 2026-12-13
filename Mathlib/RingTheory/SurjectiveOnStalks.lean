@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring Homomorphisms surjective on stalks
 
@@ -50,7 +53,7 @@ lemma surjective_localRingHom_iff (P : Ideal S) [P.IsPrime] :
       Submonoid.coe_one, one_mul, IsLocalization.eq_iff_exists P.primeCompl] at ha
     obtain ⟨c, hc⟩ := ha
     simp only [← mul_assoc] at hc
-    exact ⟨_, _, _, c.2, t.2, hc.symm⟩
+    exact ⟨_, _, _, c.property, t.property, hc.symm⟩
   · refine fun H y ↦ Localization.ind (fun ⟨y, t, h⟩ ↦ ?_) y
     simp only
     obtain ⟨yx, ys, yc, hyc, hy, ey⟩ := H y
@@ -189,7 +192,6 @@ lemma SurjectiveOnStalks.baseChange' [Algebra R T] [Algebra R S]
     (surjectiveOnStalks_of_surjective (Algebra.TensorProduct.comm R T S).surjective).comp
       (hf.baseChange (S := T))
         -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
-
 
 -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
 private lemma SurjectiveOnStalks.tensorProductMap_id

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of `x ↦ x⁻¹` and `f x / g x`
 
@@ -18,13 +21,12 @@ In this file we prove `(x⁻¹)' = -1 / x ^ 2`, `((f x)⁻¹)' = -f' x / (f x) ^
 For a more detailed overview of one-dimensional derivatives in mathlib, see the module docstring of
 `Analysis/Calculus/Deriv/Basic`.
 
-## Keywords
+## Tags
 
 derivative
 -/
 
 public section
-
 
 universe u
 

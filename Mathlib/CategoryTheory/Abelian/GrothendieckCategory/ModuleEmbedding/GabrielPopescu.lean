@@ -5,14 +5,17 @@ Authors: Markus Himmel
 -/
 module
 
-public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Coseparator
 public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 
 import Mathlib.Algebra.Category.ModuleCat.Injective
+import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Connected
 import Mathlib.CategoryTheory.Preadditive.LiftToFinset
 import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Gabriel-Popescu theorem
@@ -23,7 +26,7 @@ We prove the following Gabriel-Popescu theorem: if `C` is a Grothendieck abelian
 
 We closely follow the elementary proof given by Barry Mitchell.
 
-## Future work
+## TODO
 
 The left adjoint `tensorObj G` actually exists as soon as `C` is cocomplete and additive, so the
 construction could be generalized.
@@ -32,7 +35,7 @@ The theorem as stated here implies that `C` is a Serre quotient of `ModuleCat (E
 
 ## References
 
-* [Barry Mitchell, *A quick proof of the Gabriel-Popesco theorem*][mitchell1981]
+* {cite "mitchell1981"}[B. Mitchell, _A quick proof of the Gabriel-Popesco theorem_]
 -/
 
 @[expose] public section
@@ -77,7 +80,7 @@ theorem ι_d {G A : C} {M : ModuleCat (End G)ᵐᵒᵖ} (g : M ⟶ ModuleCat.of 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 attribute [local instance] IsFiltered.isConnected in
-/-- This is the "Lemma" in [mitchell1981]. -/
+/-- This is the "Lemma" in {cite "mitchell1981"}[Mitchell 1981]. -/
 theorem kernel_ι_d_comp_d {G : C} (hG : IsSeparator G) {A B : C} {M : ModuleCat (End G)ᵐᵒᵖ}
     (g : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ A)) (hg : Mono g)
     (f : M ⟶ ModuleCat.of (End G)ᵐᵒᵖ (G ⟶ B)) :
@@ -91,9 +94,9 @@ theorem kernel_ι_d_comp_d {G : C} (hG : IsSeparator G) {A B : C} {M : ModuleCat
   rw [Preadditive.comp_sum_assoc, Preadditive.comp_sum_assoc, Preadditive.sum_comp]
   simp only [Category.assoc, ι_d]
   let r (x : F) : (End G)ᵐᵒᵖ := MulOpposite.op (.of (h ≫ pullback.fst _ _ ≫ Sigma.π _ x))
-  suffices ∑ x ∈ F.attach, r x • f.hom x.1.as = 0 by simpa [End.smul_left, r] using this
+  suffices ∑ x ∈ F.attach, r x • f.hom x.val.as = 0 by simpa [End.smul_left, r] using this
   simp only [← map_smul, ← map_sum]
-  suffices ∑ x ∈ F.attach, r x • x.1.as = 0 by simp [this]
+  suffices ∑ x ∈ F.attach, r x • x.val.as = 0 by simp [this]
   simp only [← g.hom.map_eq_zero_iff ((ModuleCat.mono_iff_injective _).1 hg), map_sum, map_smul]
   simp only [← ι_d g, End.smul_left, MulOpposite.unop_op, Category.assoc, r]
   simp [← Preadditive.comp_sum, ← Preadditive.sum_comp', pullback.condition_assoc]
@@ -131,7 +134,7 @@ theorem GabrielPopescu.preservesInjectiveObjects (G : C) (hG : IsSeparator G) :
     rw [← Module.injective_iff_injective_object]
     refine Module.Baer.injective (fun M g => ?_)
     let φ : M →ₗ[(End G)ᵐᵒᵖ] G ⟶ G :=
-      { toFun i := i.1.unop.asHom
+      { toFun i := i.val.unop.asHom
         map_add' := by simp
         map_smul' := by cat_disch }
     have : Mono (ModuleCat.ofHom φ) :=

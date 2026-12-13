@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Util.AliasIn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # CW complexes
 
@@ -19,6 +22,7 @@ A CW complex is a topological space that is made by gluing closed disks of diffe
 together.
 
 ## Main definitions
+
 * `RelCWComplex C D`: the class of CW structures on a subspace `C` relative to a base set
   `D` of a topological space `X`.
 * `CWComplex C`: an abbreviation for `RelCWComplex C ∅`. The class of CW structures on a
@@ -29,11 +33,13 @@ together.
 * `skeleton C n`: the `n`-skeleton of the (relative) CW complex `C`.
 
 ## Main statements
+
 * `iUnion_openCell_eq_skeleton`: the skeletons can also be seen as a union of open cells.
 * `cellFrontier_subset_finite_openCell`: the edge of a cell is contained in a finite union of
   open cells of a lower dimension.
 
 ## Implementation notes
+
 * We use the historical definition of CW complexes, due to Whitehead: a CW complex is a collection
   of cells with attaching maps - all cells are subspaces of one ambient topological space.
   This way, we avoid having to work with a lot of different topological spaces.
@@ -80,7 +86,8 @@ together.
   one about `skeletonLT`.
 
 ## References
-* [A. Hatcher, *Algebraic Topology*][hatcher02]
+
+* {cite "hatcher02"}[A. Hatcher, _Algebraic Topology_]
 -/
 
 @[expose] public section
@@ -92,7 +99,7 @@ open Metric Set Function
 namespace Topology
 
 /-- A CW complex of a topological space `X` relative to another subspace `D` is the data of its
-*`n`-cells* `cell n i` for each `n : ℕ` along with *attaching maps* that satisfy a number of
+_`n`-cells_ `cell n i` for each `n : ℕ` along with _attaching maps_ that satisfy a number of
 properties with the most important being closure-finiteness (`mapsTo`) and weak topology
 (`closed'`). Note that this definition requires `C` and `D` to be closed subspaces.
 If `C` is not closed choose `X` to be `C`. -/
@@ -550,7 +557,7 @@ lemma RelCWComplex.isClosed_inter_cellFrontier_succ_of_le_isClosed_inter_closedC
   apply hD.union
   apply isClosed_iUnion_of_finite
   intro ⟨m, mlt⟩
-  rw [← iUnion_subtype (fun i ↦ i ∈ I m) (fun i ↦ A ∩ closedCell m i.1)]
+  rw [← iUnion_subtype (fun i ↦ i ∈ I m) (fun i ↦ A ∩ closedCell m i.val)]
   exact isClosed_iUnion_of_finite (fun ⟨j, _⟩ ↦ hn m (Nat.le_of_lt_succ mlt) j)
 
 lemma CWComplex.isClosed_inter_cellFrontier_succ_of_le_isClosed_inter_closedCell
@@ -718,7 +725,7 @@ lemma copy_eq (E : Subcomplex C) (F : Set X) (hF : F = E) (J : (n : ℕ) → Set
   SetLike.coe_injective hF
 
 lemma union (E : Subcomplex C) :
-    D ∪ ⋃ (n : ℕ) (j : E.I n), openCell (C := C) n j.1 = E := by
+    D ∪ ⋃ (n : ℕ) (j : E.I n), openCell (C := C) n j.val = E := by
   rw [E.union']
   rfl
 

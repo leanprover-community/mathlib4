@@ -5,11 +5,14 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Smooth.Kaehler
 public import Mathlib.RingTheory.Unramified.Basic
 
+import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Smooth morphisms
@@ -27,20 +30,22 @@ We show that smooth is stable under algebra isomorphisms, composition and
 localization at an element.
 
 ## Main results
-- `Algebra.FormallySmooth`: The class of formally smooth algebras.
-- `Algebra.formallySmooth_iff` :
+
+* `Algebra.FormallySmooth`: The class of formally smooth algebras.
+* `Algebra.formallySmooth_iff` :
   Formally smooth iff `Ω[A⁄R]` is `A`-projective and `H¹(L_{A/R}) = 0`.
-- `Algebra.FormallySmooth.lift`: If `A` is formally smooth and `I` is nilpotent,
+* `Algebra.FormallySmooth.lift`: If `A` is formally smooth and `I` is nilpotent,
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B`.
-- `Algebra.FormallySmooth.iff_comp_surjective`: `A` is formally smooth iff
+* `Algebra.FormallySmooth.iff_comp_surjective`: `A` is formally smooth iff
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B` for any square zero `I`.
 
 Suppose `P` is a formally smooth `R` algebra that surjects onto `A` with kernel `I`, then
-- `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
+
+* `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
   the algebra map `P ⧸ I² →ₐ[R] A` has an `R`-algebra section.
-- `Algebra.Extension.equivH1CotangentOfFormallySmooth`:
+* `Algebra.Extension.equivH1CotangentOfFormallySmooth`:
   `H¹(L_{A/R})` is isomorphic to `ker(I/I² → A ⊗[P] Ω[P⁄R])`.
-- `Algebra.FormallySmooth.iff_split_injection`: `A` is formally smooth iff
+* `Algebra.FormallySmooth.iff_split_injection`: `A` is formally smooth iff
   the `P`-linear map `I/I² → A ⊗[P] Ω[P⁄R]` is split injective.
 -/
 
@@ -114,8 +119,6 @@ instance instFormallySmoothMvPolynomial (σ : Type*) : FormallySmooth R (MvPolyn
   have := P.toExtension.h1Cotangentι_injective.subsingleton
   exact ⟨inferInstance, P.equivH1Cotangent.symm.subsingleton⟩
 
-@[deprecated (since := "2026-05-22")] alias mvPolynomial := instFormallySmoothMvPolynomial
-
 end
 
 namespace FormallySmooth
@@ -130,9 +133,9 @@ theorem exists_lift
   · intro B _ I hI _; exact FormallySmooth.comp_surjective R A I hI
   · intro B _ I J hIJ h₁ h₂ _ g
     let : ((B ⧸ I) ⧸ J.map (Ideal.Quotient.mk I)) ≃ₐ[R] B ⧸ J :=
-      { (DoubleQuot.quotQuotEquivQuotSup I J).trans
-          (Ideal.quotEquivOfEq (sup_eq_right.mpr hIJ)) with
-        commutes' := fun x => rfl }
+      .ofCommutes ((DoubleQuot.quotQuotEquivQuotSup I J).trans
+          (Ideal.quotEquivOfEq (sup_eq_right.mpr hIJ)))
+        fun x => rfl
     obtain ⟨g', e⟩ := h₂ (this.symm.toAlgHom.comp g)
     obtain ⟨g', rfl⟩ := h₁ g'
     replace e := congr(this.toAlgHom.comp $e)
@@ -168,14 +171,14 @@ noncomputable def liftOfSurjective [FormallySmooth R A] (f : A →ₐ[R] C)
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem liftOfSurjective_apply [FormallySmooth R A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
-    (hg : Function.Surjective g) (hg' : IsNilpotent <| RingHom.ker g) (x : A) :
+    (hg : Function.Surjective g) (hg' : IsNilpotent <| RingHom.ker (g : B →+* C)) (x : A) :
     g (FormallySmooth.liftOfSurjective f g hg hg' x) = f x := by
   apply (Ideal.quotientKerAlgEquivOfSurjective hg).symm.injective
   conv_rhs => rw [← AlgEquiv.coe_toAlgHom, ← AlgHom.comp_apply,
     ← FormallySmooth.mk_lift (A := A) _ hg']
   apply (Ideal.quotientKerAlgEquivOfSurjective hg).injective
   rw [AlgEquiv.apply_symm_apply, Ideal.quotientKerAlgEquivOfSurjective_apply]
-  simp only [liftOfSurjective, ← RingHom.ker_coe_toRingHom g, RingHom.kerLift_mk, RingHom.coe_coe]
+  simp only [liftOfSurjective, RingHom.kerLift_mk, RingHom.coe_coe]
 
 @[simp]
 theorem comp_liftOfSurjective [FormallySmooth R A] (f : A →ₐ[R] C) (g : B →ₐ[R] C)
@@ -205,7 +208,7 @@ def homInfinitesimal (P₁ P₂ : Extension R A) [FormallySmooth R P₁.Ring] :
     ⟨2, show P₂.infinitesimal.ker ^ 2 = ⊥ by
       rw [ker_infinitesimal]; exact Ideal.cotangentIdeal_square _⟩
   { toRingHom := (Ideal.Quotient.liftₐ (P₁.ker ^ 2) lift (by
-        change P₁.ker ^ 2 ≤ RingHom.ker lift
+        change P₁.ker ^ 2 ≤ RingHom.ker (RingHomClass.toRingHom <| lift)
         rw [pow_two, Ideal.mul_le]
         have : ∀ r ∈ P₁.ker, lift r ∈ P₂.infinitesimal.ker :=
           fun r hr ↦ (FormallySmooth.liftOfSurjective_apply _
@@ -241,7 +244,7 @@ lemma H1Cotangent.equivOfFormallySmooth_toLinearMap {P₁ P₂ : Extension R A} 
 lemma H1Cotangent.equivOfFormallySmooth_apply {P₁ P₂ : Extension R A} (f : P₁.Hom P₂)
     [FormallySmooth R P₁.Ring] [FormallySmooth R P₂.Ring] (x) :
     H1Cotangent.equivOfFormallySmooth P₁ P₂ x = map f x := by
-  rw [← equivOfFormallySmooth_toLinearMap, LinearEquiv.coe_coe]
+  rw [← equivOfFormallySmooth_toLinearMap, LinearEquiv.coe_toLinearMap]
 
 lemma H1Cotangent.equivOfFormallySmooth_symm (P₁ P₂ : Extension R A)
     [FormallySmooth R P₁.Ring] [FormallySmooth R P₂.Ring] :
@@ -320,11 +323,13 @@ theorem _root_.Algebra.Extension.formallySmooth_iff_split_injection
     exact ⟨e.symm.toLinearMap ∘ₗ l.restrictScalars P.Ring,
       LinearMap.ext (DFunLike.congr_fun hl : _)⟩
 
-/-- Let `P →ₐ[R] A` be a surjection with kernel `J`, and `P` a formally smooth `R`-algebra,
+/--
+Let `P →ₐ[R] A` be a surjection with kernel `J`, and `P` a formally smooth `R`-algebra,
 then `A` is formally smooth over `R` iff the surjection `P ⧸ J ^ 2 →ₐ[R] A` has a section.
 
 Geometric intuition: we require that a first-order thickening of `Spec A` inside `Spec P` admits
-a retraction. -/
+a retraction.
+-/
 theorem iff_split_surjection (f : P →ₐ[R] A) (hf : Function.Surjective f) :
     FormallySmooth R A ↔ ∃ g, f.kerSquareLift.comp g = AlgHom.id R A := by
   let := f.toAlgebra
@@ -351,7 +356,7 @@ theorem of_comp_surjective
     Ideal.Quotient.lift_surjective_of_surjective _ _ P.algebraMap_surjective
   have sqz : RingHom.ker f.kerSquareLift.toRingHom ^ 2 = ⊥ := by
     rw [AlgHom.ker_kerSquareLift, Ideal.cotangentIdeal_square]
-  dsimp only [AlgHom.toRingHom_eq_coe, RingHom.ker_coe_toRingHom] at sqz
+  dsimp only [AlgHom.toRingHom_eq_coe] at sqz
   obtain ⟨g, hg⟩ := H _ sqz (Ideal.quotientKerAlgEquivOfSurjective surj).symm.toAlgHom
   refine ⟨g, AlgHom.ext fun x ↦ congr(f.kerSquareLift.kerLift ($hg x)).trans ?_⟩
   obtain ⟨x, rfl⟩ := (Ideal.quotientKerAlgEquivOfSurjective surj).surjective x
@@ -406,7 +411,8 @@ theorem comp [FormallySmooth R A] [FormallySmooth A B] : FormallySmooth R B := b
   refine .of_comp_surjective fun C _ _ I hI f ↦ ?_
   obtain ⟨f', e⟩ := FormallySmooth.comp_surjective _ _ I hI (f.comp (IsScalarTower.toAlgHom R A B))
   let := f'.toRingHom.toAlgebra
-  obtain ⟨f'', e'⟩ := comp_surjective _ _ I hI { f with commutes' := AlgHom.congr_fun e.symm }
+  obtain ⟨f'', e'⟩ := comp_surjective _ _ I hI
+    { f.toRingHom with commutes' := AlgHom.congr_fun e.symm }
   apply_fun AlgHom.restrictScalars R at e'
   exact ⟨f''.restrictScalars _, e'.trans (AlgHom.ext fun _ => rfl)⟩
 
@@ -416,7 +422,7 @@ lemma of_restrictScalars [FormallyUnramified R A] [FormallySmooth R B] :
   algebraize [(algebraMap A C).comp (algebraMap R A)]
   obtain ⟨g, hg⟩ := Algebra.FormallySmooth.comp_surjective _ _ I hI (f.restrictScalars R)
   suffices g.comp (IsScalarTower.toAlgHom R A B) = IsScalarTower.toAlgHom R A C from
-    ⟨{ __ := g, commutes' x := congr($this x) }, AlgHom.ext fun x ↦ congr($hg x)⟩
+    ⟨{ g.toRingHom with commutes' x := congr($this x) }, AlgHom.ext fun x ↦ congr($hg x)⟩
   apply Algebra.FormallyUnramified.comp_injective _ hI
   rw [← AlgHom.comp_assoc, hg]
   exact AlgHom.ext f.commutes
@@ -446,7 +452,6 @@ lemma iff_of_surjective (h : Function.Surjective (algebraMap R A)) :
 end surjective
 
 section BaseChange
-
 
 variable {R : Type*} [CommRing R]
 variable {A : Type*} [CommRing A] [Algebra R A]
@@ -501,7 +506,7 @@ theorem localization_base [FormallySmooth R Sₘ] : FormallySmooth Rₘ Sₘ := 
   let := ((algebraMap Rₘ Q).comp (algebraMap R Rₘ)).toAlgebra
   let : IsScalarTower R Rₘ Q := IsScalarTower.of_algebraMap_eq' rfl
   let f : Sₘ →ₐ[Rₘ] Q := by
-    refine { FormallySmooth.lift I ⟨2, e⟩ (f.restrictScalars R) with commutes' := ?_ }
+    refine { (FormallySmooth.lift I ⟨2, e⟩ (f.restrictScalars R)).toRingHom with commutes' := ?_ }
     intro r
     change
       (RingHom.comp (FormallySmooth.lift I ⟨2, e⟩ (f.restrictScalars R) : Sₘ →+* Q)

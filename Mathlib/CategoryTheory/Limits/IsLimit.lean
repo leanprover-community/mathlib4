@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Limits.Cones
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits and colimits
 
@@ -16,18 +19,20 @@ In this introduction we only describe the setup for limits;
 it is repeated, with slightly different names, for colimits.
 
 The main structures defined in this file is
+
 * `IsLimit c`, for `c : Cone F`, `F : J ⥤ C`, expressing that `c` is a limit cone,
 
 See also `CategoryTheory.Limits.HasLimits` which further builds:
+
 * `LimitCone F`, which consists of a choice of cone for `F` and the fact it is a limit cone, and
 * `HasLimit F`, asserting the mere existence of some limit cone for `F`.
 
 ## References
+
 * [Stacks: Limits and colimits](https://stacks.math.columbia.edu/tag/002D)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -254,23 +259,14 @@ def ofRightAdjoint {D : Type u₄} [Category.{v₄} D] {G : K ⥤ D} {left : Con
 /-- Given two functors which have equivalent categories of cones, we can transport a limiting cone
 across the equivalence.
 -/
+@[to_dual
+/-- Given two functors which have equivalent categories of cocones,
+we can transport a colimiting cocone across the equivalence.
+-/]
 def ofConeEquiv {D : Type u₄} [Category.{v₄} D] {G : K ⥤ D} (h : Cone G ≌ Cone F) {c : Cone G} :
     IsLimit (h.functor.obj c) ≃ IsLimit c where
   toFun P := ofIsoLimit (ofRightAdjoint h.toAdjunction P) (h.unitIso.symm.app c)
   invFun := ofRightAdjoint h.symm.toAdjunction
-  left_inv := by cat_disch
-  right_inv := by cat_disch
-
-/-- Given two functors which have equivalent categories of cocones,
-we can transport a colimiting cocone across the equivalence.
--/
-@[to_dual existing]
-def _root_.CategoryTheory.Limits.IsColimit.ofCoconeEquiv {D : Type u₄} [Category.{v₄} D]
-    {G : K ⥤ D} (h : Cocone G ≌ Cocone F) {c : Cocone G} :
-    IsColimit (h.functor.obj c) ≃ IsColimit c where
-  toFun P := IsColimit.ofIsoColimit (IsColimit.ofLeftAdjoint h.symm.toAdjunction P)
-    (h.unitIso.symm.app c)
-  invFun := IsColimit.ofLeftAdjoint h.toAdjunction
   left_inv := by cat_disch
   right_inv := by cat_disch
 
@@ -367,26 +363,17 @@ section Equivalence
 open CategoryTheory.Equivalence
 
 /-- If `s : Cone F` is a limit cone, so is `s` whiskered by an equivalence `e`. -/
+@[to_dual
+/-- If `s : Cocone F` is a colimit cocone, so is `s` whiskered by an equivalence `e`. -/]
 def whiskerEquivalence {s : Cone F} (P : IsLimit s) (e : K ≌ J) : IsLimit (s.whisker e.functor) :=
   ofRightAdjoint (Cone.whiskeringEquivalence e).symm.toAdjunction P
 
-/-- If `s : Cocone F` is a colimit cocone, so is `s` whiskered by an equivalence `e`. -/
-@[to_dual existing]
-def _root_.CategoryTheory.Limits.IsColimit.whiskerEquivalence {s : Cocone F}
-    (P : IsColimit s) (e : K ≌ J) : IsColimit (s.whisker e.functor) :=
-  IsColimit.ofLeftAdjoint (Cocone.whiskeringEquivalence e).toAdjunction P
-
 /-- If `s : Cone F` whiskered by an equivalence `e` is a limit cone, so is `s`. -/
+@[to_dual
+/-- If `s : Cocone F` whiskered by an equivalence `e` is a colimit cocone, so is `s`. -/]
 def ofWhiskerEquivalence {s : Cone F} (e : K ≌ J) (P : IsLimit (s.whisker e.functor)) : IsLimit s :=
   equivIsoLimit ((Cone.whiskeringEquivalence e).unitIso.app s).symm
     (ofRightAdjoint (Cone.whiskeringEquivalence e).toAdjunction P)
-
-/-- If `s : Cocone F` whiskered by an equivalence `e` is a colimit cocone, so is `s`. -/
-@[to_dual existing]
-def _root_.CategoryTheory.Limits.IsColimit.ofWhiskerEquivalence {s : Cocone F} (e : K ≌ J)
-    (P : IsColimit (s.whisker e.functor)) : IsColimit s :=
-  IsColimit.equivIsoColimit ((Cocone.whiskeringEquivalence e).unitIso.app s).symm
-    (IsColimit.ofLeftAdjoint (Cocone.whiskeringEquivalence e).symm.toAdjunction P)
 
 /-- Given an equivalence of diagrams `e`, `s` is a limit cone iff `s.whisker e.functor` is. -/
 @[to_dual
@@ -412,7 +399,6 @@ def extendIsoEquiv {s : Cone F} {X : C} (i : X ⟶ s.pt) [IsIso i] :
     IsLimit s ≃ IsLimit (s.extend i) :=
   equivOfSubsingletonOfSubsingleton (extendIso i) (ofExtendIso i)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- We can prove two cone points `(s : Cone F).pt` and `(t : Cone G).pt` are isomorphic if
 * both cones are limit cones
 * their indexing categories are equivalent via some `e : J ≌ K`,
@@ -503,8 +489,8 @@ def homIso' (h : IsLimit t) (W : C) :
     { hom := ↾fun π =>
         ⟨fun j => π.app j, fun f => by convert! ← (π.naturality f).symm; apply id_comp⟩
       inv := ↾fun p =>
-        { app := fun j => p.1 j
-          naturality := fun j j' f => by dsimp; rw [id_comp]; exact (p.2 f).symm } }
+        { app := fun j => p.val j
+          naturality := fun j j' f => by dsimp; rw [id_comp]; exact (p.property f).symm } }
 
 /-- If `G : C → D` is a faithful functor which sends t to a limit cone,
 then it suffices to check that the induced maps for the image of t
@@ -632,9 +618,7 @@ end
 
 end IsLimit
 
-
 namespace IsColimit
-
 
 variable {t : Cocone F}
 

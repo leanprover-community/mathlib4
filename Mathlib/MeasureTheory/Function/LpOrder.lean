@@ -7,22 +7,23 @@ module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order related properties of Lp spaces
 
 ## Results
 
-- `Lp E p μ` is an ordered group when `E` is a `NormedLatticeAddCommGroup`.
+* `Lp E p μ` is an ordered group when `E` is a `NormedLatticeAddCommGroup`.
 
 ## TODO
 
-- move definitions of `Lp.posPart` and `Lp.negPart` to this file, and define them as
+* move definitions of `Lp.posPart` and `Lp.negPart` to this file, and define them as
   `PosPart.pos` and `NegPart.neg` given by the lattice structure.
 -/
 
 public section
-
-
 
 open TopologicalSpace MeasureTheory
 open scoped ENNReal
@@ -55,7 +56,7 @@ instance instAddLeftMono : AddLeftMono (Lp E p μ) := by
   rw [← coeFn_le] at hg₁₂ ⊢
   filter_upwards [coeFn_add f g₁, coeFn_add f g₂, hg₁₂] with _ h1 h2 h3
   rw [h1, h2, Pi.add_apply, Pi.add_apply]
-  exact add_le_add le_rfl h3
+  gcongr
 
 instance instIsOrderedAddMonoid : IsOrderedAddMonoid (Lp E p μ) :=
   { add_le_add_left := fun _ _ => add_le_add_left }

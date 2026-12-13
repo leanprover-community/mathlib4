@@ -15,9 +15,9 @@ public import Mathlib.Order.Ideal
 Throughout this file, `P` is at least a preorder, but some sections require more structure,
 such as a bottom element, a top element, or a join-semilattice structure.
 
-- `Order.PFilter P`: The type of nonempty, downward directed, upward closed subsets of `P`.
+* `Order.PFilter P`: The type of nonempty, downward directed, upward closed subsets of `P`.
                This is dual to `Order.Ideal`, so it simply wraps `Order.Ideal Pᵒᵈ`.
-- `Order.IsPFilter P`: a predicate for when a `Set P` is a filter.
+* `Order.IsPFilter P`: a predicate for when a `Set P` is a filter.
 
 Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
 `Filter α` represents the same mathematical object as `PFilter (Set α)`.
@@ -38,9 +38,9 @@ open OrderDual
 namespace Order
 
 /-- A filter on a preorder `P` is a subset of `P` that is
-  - nonempty
-  - downward directed
-  - upward closed. -/
+  * nonempty
+  * downward directed
+  * upward closed. -/
 structure PFilter (P : Type*) [Preorder P] where
   dual : Ideal Pᵒᵈ
 
@@ -153,7 +153,7 @@ variable [CompleteSemilatticeInf P]
 theorem sInf_gc :
     GaloisConnection (fun x => toDual (principal x)) fun F => sInf (ofDual F : PFilter P) :=
   fun x F => by
-    simp only [le_sInf_iff, SetLike.mem_coe, toDual_le, IsConcreteLE.le_iff, mem_principal]
+    simp only [le_sInf_iff, SetLike.mem_coe, toDual_le, le_iff_mem_imp_mem, mem_principal]
 
 /-- If a poset `P` admits arbitrary `Inf`s, then `principal` and `Inf` form a Galois coinsertion. -/
 def infGi :

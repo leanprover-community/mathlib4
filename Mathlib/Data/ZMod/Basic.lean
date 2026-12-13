@@ -12,19 +12,20 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integers mod `n`
 
 Definition of the integers mod n, and the field structure on the integers mod p.
 
-
 ## Definitions
 
 * `ZMod n`, which is for integers modulo a nat `n : ℕ`
-
 * `val a` is defined as a natural number:
-  - for `a : ZMod 0` it is the absolute value of `a`
-  - for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+  * for `a : ZMod 0` it is the absolute value of `a`
+  * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 * A coercion `cast` is defined from `ZMod n` into any ring.
   This is a ring hom if the ring has characteristic dividing `n`
@@ -48,8 +49,8 @@ def finEquiv : ∀ (n : ℕ) [NeZero n], Fin n ≃+* ZMod n
 instance charZero : CharZero (ZMod 0) := inferInstanceAs (CharZero ℤ)
 
 /-- `val a` is a natural number defined as:
-  - for `a : ZMod 0` it is the absolute value of `a`
-  - for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+  * for `a : ZMod 0` it is the absolute value of `a`
+  * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 See `ZMod.valMinAbs` for a variant that takes values in the integers.
 -/
@@ -170,7 +171,6 @@ def cast : ∀ {n : ℕ}, ZMod n → R
   | 0 => Int.cast
   | _ + 1 => fun i => i.val
 
-
 @[simp]
 theorem cast_zero : (cast (0 : ZMod n) : R) = 0 := by
   delta ZMod.cast
@@ -285,7 +285,6 @@ section CharDvd
 
 /-! If the characteristic of `R` divides `n`, then `cast` is a homomorphism. -/
 
-
 variable {m : ℕ} [CharP R m]
 
 @[simp]
@@ -323,7 +322,8 @@ theorem cast_mul (h : m ∣ n) (a b : ZMod n) : (cast (a * b : ZMod n) : R) = ca
     @CharP.cast_eq_zero_iff R _ m]
   exact h.trans (Nat.dvd_sub_mod _)
 
-/-- The canonical ring homomorphism from `ZMod n` to a ring of characteristic dividing `n`.
+/--
+The canonical ring homomorphism from `ZMod n` to a ring of characteristic dividing `n`.
 
 See also `ZMod.lift` for a generalized version working in `AddGroup`s.
 -/
@@ -367,7 +367,6 @@ section CharEq
 
 /-! Some specialised simp lemmas which apply when `R` has characteristic `n`. -/
 
-
 variable [CharP R n]
 
 theorem cast_one' : (cast (1 : ZMod n) : R) = 1 := by simp
@@ -410,10 +409,12 @@ of characteristic `n` and cardinality `n`. -/
 noncomputable def ringEquiv [Fintype R] (h : Fintype.card R = n) : ZMod n ≃+* R :=
   RingEquiv.ofBijective _ (ZMod.castHom_bijective R h)
 
-/-- The unique ring isomorphism between `ZMod p` and a ring `R` of cardinality a prime `p`.
+/--
+The unique ring isomorphism between `ZMod p` and a ring `R` of cardinality a prime `p`.
 
 If you need any property of this isomorphism, first of all use `ringEquivOfPrime_eq_ringEquiv`
-below (after `have : CharP R p := ...`) and deduce it by the results about `ZMod.ringEquiv`. -/
+below (after `have : CharP R p := ...`) and deduce it by the results about `ZMod.ringEquiv`.
+-/
 noncomputable def ringEquivOfPrime [Fintype R] {p : ℕ} (hp : p.Prime) (hR : Fintype.card R = p) :
     ZMod p ≃+* R :=
   have : Nontrivial R := Fintype.one_lt_card_iff_nontrivial.1 (hR ▸ hp.one_lt)
@@ -874,7 +875,7 @@ lemma inv_mul_eq_one_of_isUnit {n : ℕ} {a : ZMod n} (ha : IsUnit a) (b : ZMod 
 the subtype of terms `x : ZMod n` for which `x.val` is coprime to `n` -/
 def unitsEquivCoprime {n : ℕ} [NeZero n] : (ZMod n)ˣ ≃ { x : ZMod n // Nat.Coprime x.val n } where
   toFun x := ⟨x, val_coe_unit_coprime x⟩
-  invFun x := unitOfCoprime x.1.val x.2
+  invFun x := unitOfCoprime x.val.val x.property
   left_inv := fun ⟨_, _, _, _⟩ => Units.ext (natCast_zmod_val _)
   right_inv := fun ⟨_, _⟩ => by simp
 
@@ -915,9 +916,8 @@ def chineseRemainder {m n : ℕ} (h : m.Coprime n) : ZMod (m * n) ≃+* ZMod m �
         conv_rhs => rw [← ZMod.natCast_zmod_val x]
         rw [ite_eq_right hmn0, ZMod.natCast_eq_natCast_iff, ← Nat.modEq_and_modEq_iff_modEq_mul h,
           Prod.fst_zmod_cast, Prod.snd_zmod_cast]
-        refine
-          ⟨(Nat.chineseRemainder h (cast x : ZMod m).val (cast x : ZMod n).val).2.left.trans ?_,
-            (Nat.chineseRemainder h (cast x : ZMod m).val (cast x : ZMod n).val).2.right.trans ?_⟩
+        let := Nat.chineseRemainder h (cast x : ZMod m).val (cast x : ZMod n).val
+        refine ⟨this.property.left.trans ?_, this.property.right.trans ?_⟩
         · rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, ZMod.natCast_val]
         · rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, ZMod.natCast_val]
       exact ⟨left_inv, left_inv.rightInverse_of_card_le (by simp)⟩
@@ -1165,7 +1165,7 @@ variable (f : { f : ℤ →+ A // f n = 0 })
 theorem lift_coe (x : ℤ) : lift n f (x : ZMod n) = f.val x :=
   AddMonoidHom.liftOfRightInverse_comp_apply _ _ (fun _ => intCast_zmod_cast _) _ _
 
-theorem lift_castAddHom (x : ℤ) : lift n f (Int.castAddHom (ZMod n) x) = f.1 x :=
+theorem lift_castAddHom (x : ℤ) : lift n f (Int.castAddHom (ZMod n) x) = f.val x :=
   AddMonoidHom.liftOfRightInverse_comp_apply _ _ (fun _ => intCast_zmod_cast _) _ _
 
 @[simp]
@@ -1177,8 +1177,8 @@ theorem lift_comp_castAddHom : (ZMod.lift n f).comp (Int.castAddHom (ZMod n)) = 
   AddMonoidHom.ext <| lift_castAddHom _ _
 
 lemma lift_injective {f : {f : ℤ →+ A // f n = 0}} :
-    Injective (lift n f) ↔ ∀ m, f.1 m = 0 → (m : ZMod n) = 0 := by
-  simp only [← AddMonoidHom.ker_eq_bot_iff, eq_bot_iff, IsConcreteLE.le_iff,
+    Injective (lift n f) ↔ ∀ m, f.val m = 0 → (m : ZMod n) = 0 := by
+  simp only [← AddMonoidHom.ker_eq_bot_iff, eq_bot_iff, le_iff_mem_imp_mem,
     ZMod.intCast_surjective.forall, ZMod.lift_coe, AddMonoidHom.mem_ker, AddSubgroup.mem_bot]
 
 end lift
@@ -1215,7 +1215,7 @@ lemma smulMemClass : SMulMemClass S (ZMod n) G where smul_mem _ _ {_x} hx := zmo
 
 namespace AddSubgroupClass
 
-instance instZModSMul : SMul (ZMod n) K where smul a x := ⟨a • x, zmod_smul_mem x.2 _⟩
+instance instZModSMul : SMul (ZMod n) K where smul a x := ⟨a • x, zmod_smul_mem x.property _⟩
 
 @[simp, norm_cast] lemma coe_zmod_smul (a : ZMod n) (x : K) : ↑(a • x) = (a • x : G) := rfl
 

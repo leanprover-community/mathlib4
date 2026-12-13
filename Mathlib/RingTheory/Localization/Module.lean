@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Modules / vector spaces over localizations / fraction fields
 
@@ -27,7 +30,6 @@ This file contains some results about vector spaces over the field of fractions 
 -/
 
 @[expose] public section
-
 
 open nonZeroDivisors
 
@@ -79,7 +81,7 @@ theorem LinearIndependent.of_isLocalizedModule_of_isRegular {ι : Type*} {v : ι
     congr; ext i
     have ⟨s, eq⟩ := IsLocalizedModule.exists_of_eq (S := S) eq
     simp_rw [Submonoid.smul_def, ← map_smul] at eq
-    exact (h s).1 congr($(hv eq) i)
+    exact (h s).left congr($(hv eq) i)
 
 theorem LinearIndependent.localization [Module Rₛ M] [IsScalarTower R Rₛ M]
     {ι : Type*} {b : ι → M} (hli : LinearIndependent R b) :
@@ -97,7 +99,7 @@ lemma IsLocalizedModule.linearIndependent_lift {ι} {v : ι → Mₛ} (hf : Line
   use fun i ↦ (sec (v i)).1
   rw [linearIndependent_iff'ₛ] at hf ⊢
   intro t g g' eq i hit
-  refine (isRegular_of_smul_left_injective f inj (sec (v i)).2).2 <|
+  refine (isRegular_of_smul_left_injective f inj (sec (v i)).2).right <|
     hf t (fun i ↦ _ * (sec (v i)).2) (fun i ↦ _ * (sec (v i)).2) ?_ i hit
   simp_rw [mul_smul, ← Submonoid.smul_def, hsec, ← map_smul, ← map_sum, eq]
 
@@ -122,8 +124,9 @@ theorem ofIsLocalizedModule_repr_apply (m : M) (i : ι) :
     congrm $this m i
   refine ext b fun i ↦ ?_
   rw [LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_restrictScalars,
-    LinearEquiv.coe_coe, ← b.ofIsLocalizedModule_apply Rₛ S f, repr_self, LinearMap.coe_comp,
-    Function.comp_apply, LinearEquiv.coe_coe, repr_self, Finsupp.mapRange.linearMap_apply,
+    LinearEquiv.coe_toLinearMap, ← b.ofIsLocalizedModule_apply Rₛ S f, repr_self,
+    LinearMap.coe_comp,
+    Function.comp_apply, LinearEquiv.coe_toLinearMap, repr_self, Finsupp.mapRange.linearMap_apply,
     Finsupp.mapRange_single, Algebra.linearMap_apply, map_one]
 
 theorem ofIsLocalizedModule_span :
@@ -160,7 +163,8 @@ theorem span_eq_top_localization_localization {v : Set A} (hv : span R v = ⊤) 
 
 namespace Module.Basis
 
-/-- If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
+/--
+If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
 
 A suitable instance for `[Algebra A Aₛ]` is `localizationAlgebra`.
 -/
@@ -184,7 +188,6 @@ theorem localizationLocalization_span {ι : Type*} (b : Basis ι R A) :
 
 end Module.Basis
 end LocalizationLocalization
-
 
 section FractionRing
 
@@ -305,7 +308,7 @@ def LocalizedModule.map :
 lemma LocalizedModule.map_mk (f : M →ₗ[R] N) (x y) :
     map S f (.mk x y) = LocalizedModule.mk (f x) y := by
   rw [IsLocalizedModule.mk_eq_mk', IsLocalizedModule.mk_eq_mk']
-  exact IsLocalizedModule.map_mk' _ _ _ _ _ _
+  exact IsLocalizedModule.map_mk' ..
 
 @[simp]
 lemma LocalizedModule.map_id :
