@@ -21,7 +21,7 @@ exposes the operation in the `ExteriorAlgebra` namespace.
 ## Main results
 
 - `ExteriorAlgebra.contractLeft_ι`: value on a generator.
-- `ExteriorAlgebra.contractLeft_mul_ι`: the super-Leibniz rule.
+- `ExteriorAlgebra.contractLeft_ι_mul`: the super-Leibniz rule.
 - `ExteriorAlgebra.contractLeft_contractLeft`: contraction squares to
   zero.
 -/
@@ -53,7 +53,7 @@ theorem contractLeft_one (d : Module.Dual R M) : contractLeft d 1 = 0 :=
   CliffordAlgebra.contractLeft_one (Q := (0 : QuadraticForm R M)) d
 
 /-- The super-Leibniz rule on a left generator. -/
-theorem contractLeft_mul_ι (d : Module.Dual R M) (a : M) (b : ExteriorAlgebra R M) :
+theorem contractLeft_ι_mul (d : Module.Dual R M) (a : M) (b : ExteriorAlgebra R M) :
     contractLeft d (ι R a * b) = d a • b - ι R a * contractLeft d b :=
   CliffordAlgebra.contractLeft_ι_mul (Q := (0 : QuadraticForm R M)) d a b
 
