@@ -193,7 +193,7 @@ lemma isDershowitzMannaLT_add_cons (hY : ∀ y ∈ Y, y < a) :
   · simp only [mem_singleton, exists_eq_left]
     apply hY
 
-/-- The definition, with the common part on the right. -/
+/-- Introduction rule for `IsDershowitzMannaLT`, with the common part `M` written on the right. -/
 lemma isDershowitzMannaLT_add_right_of_forall (hZ : Z ≠ 0) (hYZ : ∀ y ∈ Y, ∃ z ∈ Z, y < z) :
     IsDershowitzMannaLT (Y + M) (Z + M) := by
   refine ⟨M, Y, Z, ?_, ?_, ?_, ?_⟩
@@ -246,8 +246,8 @@ lemma not_isDershowitzMannaLT_zero_right : ¬ IsDershowitzMannaLT M 0 := by
   simp only [empty_eq_zero] at hZ
   exact hZ (add_eq_zero.1 hN.symm).2
 
-/-- `IsDershowitzMannaLT` is irreflexive. This needs only that `<` is a strict order: a nonempty
-finite multiset cannot have every element below another of its elements. -/
+/-- `IsDershowitzMannaLT` is irreflexive for any preorder `α`, with no well-foundedness
+assumption: every nonempty finite multiset has an element that is below none of its elements. -/
 lemma isDershowitzMannaLT_irrefl (M : Multiset α) : ¬ IsDershowitzMannaLT M M := by
   rintro ⟨X, Y, Z, hZ, rfl, hXZ, hYZ⟩
   obtain rfl : Y = Z := add_left_cancel hXZ
