@@ -107,22 +107,22 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
   have : CharP F p := (expChar_prime_iff F Fact.out).mp inferInstance
   have ⟨hdeg, hmon⟩ := isMonicOfDegree_artinSchreier p a
   have h0 := hmon.ne_zero
-  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
-  have h1 : b.natDegree ≠ 1 := by
-    contrapose! hr
-    have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one hr
-    exact ne_zero_iff_exists_mem.mpr ⟨x, (mem_roots h0).mpr (hx.dvd hb3)⟩
-  have h2 : b.natDegree ∣ (artinSchreier a).natDegree := by
-    refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc0 hc hc1 ↦ ?_
-    have := Fact.mk hc
-    apply (AdjoinRoot.isAdjoinRootMonic _ hc0).finrank ▸ hb2.natDegree_dvd_finrank
-    have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
-    have hm0 : (artinSchreier a).map (of c) ≠ 0 := map_ne_zero h0
-    have hdiv := map_dvd (of c) hb3
-    have hc := IsRoot.dvd (isRoot_root c) (map_dvd (of c) hc1)
-    rw [map_artinSchreier p] at hm0 hdiv hc
-    exact (splits_artinSchreier p hc).of_dvd hm0 hdiv
-  grind [associated_of_dvd_of_natDegree_le, <= Associated.irreducible, Nat.dvd_prime, fact_iff]
+  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos
+    (natDegree_artinSchreier p a ▸ hp.elim.pos)
+  refine (associated_of_dvd_of_natDegree_le hb3 (artinSchreier_ne_zero _ _) ?_).irreducible hb2
+  suffices b.natDegree ∣ (artinSchreier a).natDegree by
+    rcases (show b.natDegree = 1 ∨ b.natDegree = p by grind [Nat.dvd_prime hp.elim]) with h | _
+    · have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
+      rw [eq_zero_iff_forall_notMem] at hr
+      grind [hr x, mem_roots, IsRoot.dvd]
+    · simp_all
+  refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc0 hc hc1 ↦ ?_
+  have := Fact.mk hc
+  have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
+  apply (AdjoinRoot.isAdjoinRootMonic _ hc0).finrank ▸ hb2.natDegree_dvd_finrank
+  refine (splits_artinSchreier p (a := (of c) a) (c := root c) ?_).of_dvd ?_ ?_ <;>
+    grind [=_ map_artinSchreier p, map_dvd, map_ne_zero, isRoot_root, IsRoot.dvd,
+      AdjoinRoot.algebraMap_eq, artinSchreier_ne_zero]
 
 lemma irreducible_or_splits_artinSchreier (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by
