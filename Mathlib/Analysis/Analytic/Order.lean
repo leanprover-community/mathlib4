@@ -200,6 +200,41 @@ lemma analyticOrderAt_congr (hfg : f =ᶠ[𝓝 z₀] g) :
   · rw [analyticOrderAt_of_not_analyticAt hf,
       analyticOrderAt_of_not_analyticAt fun hg ↦ hf <| hg.congr hfg.symm]
 
+lemma HasFPowerSeriesAt.analyticOrderNatAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
+    (hp : HasFPowerSeriesAt f p z₀) : analyticOrderNatAt f z₀ = p.order := by
+  rcases eq_or_ne p 0 with rfl | hp₀
+  · simp [analyticOrderNatAt, analyticOrderAt_congr hp.eventually_eq_zero, ← Pi.zero_def]
+  · suffices analyticOrderAt f z₀ = p.order by simp [this, analyticOrderNatAt]
+    rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
+    exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
+      hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
+
+lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 f z₀)
+    (h₀ : ¬f =ᶠ[𝓝 z₀] 0) :
+    (dslope · z₀)^[analyticOrderNatAt f z₀] f z₀ ≠ 0 := by
+  rcases h with ⟨p, hp⟩
+  rw [hp.analyticOrderNatAt_eq_order]
+  refine hp.iterate_dslope_fslope_ne_zero ?_
+  rintro rfl
+  exact h₀ hp.eventually_eq_zero
+
+variable (f z₀) in
+lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
+    (z - z₀) ^ analyticOrderNatAt f z₀ • (dslope · z₀) ^[analyticOrderNatAt f z₀] f z = f z := by
+  rcases em (AnalyticAt 𝕜 f z₀) with ⟨p, hp⟩ | hf
+  · rw [hp.analyticOrderNatAt_eq_order, hp.eq_pow_order_mul_iterate_dslope]
+  · simp [analyticOrderNatAt_of_not_analyticAt hf]
+
+@[simp]
+lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
+    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
+  rcases eq_or_ne z z₀ with rfl | hne
+  · by_cases hf : AnalyticAt 𝕜 f z
+    · simp [hf, hf.iterate_dslope]
+    · simp [analyticOrderNatAt_of_not_analyticAt hf]
+  · conv_rhs => rw [← funext (sub_pow_analyticOrderNatAt_smul_iterate_dslope f z₀)]
+    exact analyticAt_iff_analytic_fun_smul (by fun_prop) (by simp [sub_eq_zero, hne])
+
 /-- The order of a constant function is `⊤` if the constant is zero and `0` otherwise. -/
 @[simp] theorem analyticOrderAt_const (z₀ : 𝕜) (e : E) [Decidable (e = 0)] :
     analyticOrderAt (fun _ ↦ e) z₀ = if e = 0 then ⊤ else 0 := by
@@ -314,41 +349,6 @@ lemma analyticOrderNatAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : Analytic
     (hf₀ : f z₀ ≠ 0) :
     analyticOrderNatAt (f • g) z₀ = analyticOrderNatAt g z₀ := by
   simp only [analyticOrderNatAt, analyticOrderAt_smul_of_left_ne_zero hf hf₀]
-
-lemma HasFPowerSeriesAt.analyticOrderNatAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
-    (hp : HasFPowerSeriesAt f p z₀) : analyticOrderNatAt f z₀ = p.order := by
-  rcases eq_or_ne p 0 with rfl | hp₀
-  · simp [analyticOrderNatAt, analyticOrderAt_congr hp.eventually_eq_zero, ← Pi.zero_def]
-  · suffices analyticOrderAt f z₀ = p.order by simp [this, analyticOrderNatAt]
-    rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
-    exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
-      hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
-
-variable (f z₀) in
-lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
-    (z - z₀) ^ analyticOrderNatAt f z₀ • (dslope · z₀) ^[analyticOrderNatAt f z₀] f z = f z := by
-  rcases em (AnalyticAt 𝕜 f z₀) with ⟨p, hp⟩ | hf
-  · rw [hp.analyticOrderNatAt_eq_order, hp.eq_pow_order_mul_iterate_dslope]
-  · simp [analyticOrderNatAt_of_not_analyticAt hf]
-
-lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 f z₀)
-    (h₀ : ¬f =ᶠ[𝓝 z₀] 0) :
-    (dslope · z₀)^[analyticOrderNatAt f z₀] f z₀ ≠ 0 := by
-  rcases h with ⟨p, hp⟩
-  rw [hp.analyticOrderNatAt_eq_order]
-  refine hp.iterate_dslope_fslope_ne_zero ?_
-  rintro rfl
-  exact h₀ hp.eventually_eq_zero
-
-@[simp]
-lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
-    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
-  rcases eq_or_ne z z₀ with rfl | hne
-  · by_cases hf : AnalyticAt 𝕜 f z
-    · simp [hf, hf.iterate_dslope]
-    · simp [analyticOrderNatAt_of_not_analyticAt hf]
-  · conv_rhs => rw [← funext (sub_pow_analyticOrderNatAt_smul_iterate_dslope f z₀)]
-    exact analyticAt_iff_analytic_fun_smul (by fun_prop) (by simp [sub_eq_zero, hne])
 
 
 variable (f) in
