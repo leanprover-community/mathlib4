@@ -13,6 +13,9 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.FloorPow
 import Mathlib.Probability.Independence.Integrable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The strong law of large numbers
 
@@ -32,13 +35,14 @@ of Banach-space-valued random variables follows from this case and approximation
 functions. The real version is given in `ProbabilityTheory.strong_law_ae_real`.
 
 We follow the proof by Etemadi
-[Etemadi, *An elementary proof of the strong law of large numbers*][etemadi_strong_law],
+{cite "etemadi_strong_law"}[Etemadi, _An elementary proof of the strong law of large numbers_],
 which goes as follows.
 
 It suffices to prove the result for nonnegative `X`, as one can prove the general result by
 splitting a general `X` into its positive part and negative part.
 Consider `Xₙ` a sequence of nonnegative integrable identically distributed pairwise independent
 random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim that
+
 * Almost surely, `Xₙ = Yₙ` for all but finitely many indices. Indeed, `∑ ℙ (Xₙ ≠ Yₙ)` is bounded by
   `1 + 𝔼[X]` (see `sum_prob_mem_Ioc_le` and `tsum_prob_mem_Ioi_lt_top`).
 * Let `c > 1`. Along the sequence `n = c ^ k`, then `(∑_{i=0}^{n-1} Yᵢ - 𝔼[Yᵢ])/n` converges almost
@@ -58,7 +62,6 @@ random variables. Let `Yₙ` be the truncation of `Xₙ` up to `n`. We claim tha
 
 @[expose] public section
 
-
 noncomputable section
 
 open MeasureTheory Filter Finset Asymptotics
@@ -72,7 +75,6 @@ open scoped Function -- required for scoped `on` notation
 namespace ProbabilityTheory
 
 /-! ### Prerequisites on truncations -/
-
 
 section Truncation
 
@@ -357,9 +359,10 @@ theorem sum_variance_truncation_le {X : Ω → ℝ} (hint : Integrable X) (hnonn
       swap; · exact (continuous_const.mul continuous_id').intervalIntegrable _ _
       rw [intervalIntegral.integral_const_mul]
       norm_cast
-    _ ≤ 2 * 𝔼[X] := mul_le_mul_of_nonneg_left (by
+    _ ≤ 2 * 𝔼[X] := by
+      gcongr
       rw [← integral_truncation_eq_intervalIntegral_of_nonneg hint.1 hnonneg]
-      exact integral_truncation_le_integral_of_nonneg hint hnonneg) zero_le_two
+      exact integral_truncation_le_integral_of_nonneg hint hnonneg
 
 end MomentEstimates
 
@@ -430,7 +433,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
           simp only [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
-        apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
+        gcongr
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp only [u, Nat.cast_lt]
         · simp only [u, one_div]
@@ -486,7 +489,7 @@ theorem strong_law_aux2 {c : ℝ} (c_one : 1 < c) :
   obtain ⟨i, hi⟩ : ∃ i, v i < ε := ((tendsto_order.1 v_lim).2 ε εpos).exists
   filter_upwards [hω i] with n hn
   simp only [Real.norm_eq_abs, Nat.abs_cast]
-  exact hn.le.trans (mul_le_mul_of_nonneg_right hi.le (Nat.cast_nonneg _))
+  grw [hn, hi]
 
 include hint hident in
 /-- The expectation of the truncated version of `Xᵢ` behaves asymptotically like the whole

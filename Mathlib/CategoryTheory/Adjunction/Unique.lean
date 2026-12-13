@@ -7,8 +7,10 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Mates
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Uniqueness of adjoints
 
 This file shows that adjoints are unique up to natural isomorphism.
@@ -17,10 +19,8 @@ This file shows that adjoints are unique up to natural isomorphism.
 
 * `Adjunction.leftAdjointUniq` : If `F` and `F'` are both left adjoint to `G`, then they are
   naturally isomorphic.
-
 * `Adjunction.rightAdjointUniq` : If `G` and `G'` are both right adjoint to `F`, then they are
   naturally isomorphic.
-
 -/
 
 @[expose] public section
@@ -150,7 +150,6 @@ theorem rightAdjointUniq_trans_app {F : C ⥤ D} {G G' G'' : D ⥤ C} (adj1 : F 
       (rightAdjointUniq adj1 adj3).hom.app x := by
   rw [← rightAdjointUniq_trans adj1 adj2 adj3]
   rfl
-
 
 @[simp]
 theorem rightAdjointUniq_refl {F : C ⥤ D} {G : D ⥤ C} (adj1 : F ⊣ G) :

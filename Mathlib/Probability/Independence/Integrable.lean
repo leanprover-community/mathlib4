@@ -8,12 +8,14 @@ module
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 public import Mathlib.Probability.Independence.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Independence of functions implies that the measure is a probability measure
 
 If a nonzero function belongs to `ℒ^p` (in particular if it is integrable) and is independent
 of another function, then the space is a probability space.
-
 -/
 
 public section
@@ -46,7 +48,6 @@ lemma MemLp.isProbabilityMeasure_of_indepFun
     (isClosed_le continuous_const continuous_nnNorm).measurableSet MeasurableSet.univ
   simp only [Set.preimage_ofPred_eq, Set.preimage_univ, Set.inter_univ] at this
   exact ⟨(ENNReal.mul_eq_left hc.ne' h'c.ne).1 this.symm⟩
-
 
 /-- If a nonzero function is integrable and is independent of another function, then
 the space is a probability space. -/
