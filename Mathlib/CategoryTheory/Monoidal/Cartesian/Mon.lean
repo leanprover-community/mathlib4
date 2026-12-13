@@ -6,11 +6,14 @@ Authors: Markus Himmel, Andrew Yang
 module
 
 public import Mathlib.Algebra.Category.MonCat.Limits
-public import Mathlib.Algebra.Group.IsCommutative
-public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
+public import Mathlib.CategoryTheory.ConcreteCategory.Representable
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon
-public import Mathlib.CategoryTheory.ConcreteCategory.Representable
+
+import Mathlib.Algebra.Group.IsCommutative
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Yoneda embedding of `Mon C`
@@ -51,8 +54,6 @@ instance Mon.uniqueHomToTrivial (A : Mon D) : Unique (A ⟶ Mon.trivial D) where
   default.hom := toUnit A.X
   default.isMonHom_hom.mul_hom := toUnit_unique _ _
   uniq f := Mon.Hom.ext (toUnit_unique _ _)
-
-@[deprecated (since := "2026-03-20")] alias uniqueHomToTrivial := Mon.uniqueHomToTrivial
 
 namespace Mon
 
@@ -150,7 +151,7 @@ lemma fst_hom (M N : Mon C) : (fst M N).hom = fst M.X N.X := rfl
 @[to_additive (attr := simp)]
 lemma snd_hom (M N : Mon C) : (snd M N).hom = snd M.X N.X := rfl
 
-/-! ### Comm monoid objects are internal monoid objects -/
+/-! ## Comm monoid objects are internal monoid objects -/
 
 /-- A commutative monoid object is a monoid object in the category of monoid objects. -/
 @[to_additive
@@ -357,7 +358,7 @@ def yonedaMon : Mon C ⥤ Cᵒᵖ ⥤ MonCat.{v} where
   map ψ :=
   { app _ := MonCat.ofHom <| IsMonHom.monoidHom _ _
     naturality {_ _} φ := MonCat.hom_ext <| MonoidHom.ext fun f ↦ Category.assoc φ.unop f ψ.hom }
-  map_id _ := NatTrans.ext <| funext fun _ ↦ MonCat.hom_ext <| IsMonHom.monoidHom_id
+  map_id _ := NatTrans.ext <| funext fun _ ↦ MonCat.hom_ext IsMonHom.monoidHom_id
   map_comp _ _ := NatTrans.ext <| funext fun _ ↦ MonCat.hom_ext <| IsMonHom.monoidHom_comp _ _
 
 #adaptation_note
@@ -478,7 +479,7 @@ open scoped IsMulCommutative in
 /-- An additive monoid object `M` is commutative if and only if `X ⟶ M` is commutative for all
 `X`. -/]
 lemma isCommMonObj_iff_isMulCommutative (M : C) [MonObj M] [BraidedCategory C] :
-    IsCommMonObj M ↔ ∀ (X : C), IsMulCommutative (X ⟶ M) := by
-  exact ⟨fun h X ↦ ⟨⟨by simp [mul_comm]⟩⟩, fun h ↦ ⟨by simp [mul_eq_mul, comp_mul, mul_comm]⟩⟩
+    IsCommMonObj M ↔ ∀ (X : C), IsMulCommutative (X ⟶ M) :=
+  ⟨fun h X ↦ ⟨⟨by simp [mul_comm]⟩⟩, fun h ↦ ⟨by simp [mul_eq_mul, comp_mul, mul_comm]⟩⟩
 
 end CategoryTheory

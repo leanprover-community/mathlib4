@@ -7,14 +7,15 @@ module
 
 public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Equiv.Defs
-public import Mathlib.CategoryTheory.Groupoid
 public import Mathlib.CategoryTheory.PathCategory.Basic
-public import Mathlib.Combinatorics.Quiver.Path
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Vertex group
 
-This file defines the vertex group (*aka* isotropy group) of a groupoid at a vertex.
+This file defines the vertex group (_aka_ isotropy group) of a groupoid at a vertex.
 
 ## Implementation notes
 
@@ -29,7 +30,6 @@ isotropy, vertex group, groupoid
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -82,14 +82,6 @@ def _root_.CategoryTheory.Functor.mapVertexGroup {D : Type v} [Groupoid D] (φ :
   toFun := φ.map
   map_one' := φ.map_id c
   map_mul' := φ.map_comp
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias CategoryTheory.Functor.mapVertexGroup := CategoryTheory.Functor.mapVertexGroup
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias CategoryTheory.Functor.mapVertexGroup_apply := CategoryTheory.Functor.mapVertexGroup_apply
 
 end Groupoid
 

@@ -6,20 +6,26 @@ Authors: María Inés de Frutos-Fernández
 module
 
 public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
-public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Equivalent power-multiplicative norms
 
-In this file, we prove [BGR, Proposition 3.1.5/1][bosch-guntzer-remmert]: if `R` is a normed
+In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1]: if `R` is a normed
 commutative ring and `f₁` and `f₂` are two power-multiplicative `R`-algebra norms on `S`, then if
 `f₁` and `f₂` are equivalent on every subring `R[y]` for `y : S`, it follows that `f₁ = f₂`.
 
 ## Main Results
-* `eq_of_powMul_faithful` : the proof of [BGR, Proposition 3.1.5/1][bosch-guntzer-remmert].
+
+* `eq_of_powMul_faithful` : the proof of {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1].
 
 ## References
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
@@ -49,10 +55,10 @@ theorem contraction_of_isPowMul_of_boundedWrt {F : Type*} {α : outParam (Type*)
     have hn0 : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt hn)
     rw [← rpow_natCast, ← rpow_mul hC0.le, one_div, inv_mul_cancel₀ hn0, rpow_one]
   apply le_of_pow_le_pow_left₀ (ne_of_gt hn) (by positivity)
-  · rw [mul_pow, h, ← hβ _ hn, ← map_pow]
-    apply le_trans (hC (x ^ n))
-    rw [mul_le_mul_iff_right₀ hC0]
-    exact map_pow_le_pow _ _ (Nat.one_le_iff_ne_zero.mp hn)
+  rw [mul_pow, h, ← hβ _ hn, ← map_pow]
+  apply le_trans (hC (x ^ n))
+  rw [mul_le_mul_iff_right₀ hC0]
+  exact map_pow_le_pow _ _ (Nat.one_le_iff_ne_zero.mp hn)
 
 /-- Given a bounded `f : α →+* β` between seminormed rings, is the seminorm on `β` is
   power-multiplicative, then `f` is a contraction. -/
@@ -79,17 +85,17 @@ variable {R S : Type*} [NormedCommRing R] [CommRing S] [Algebra R S]
 
 /-- If `R` is a normed commutative ring and `f₁` and `f₂` are two power-multiplicative `R`-algebra
   norms on `S`, then if `f₁` and `f₂` are equivalent on every subring `R[y]` for `y : S`, it
-  follows that `f₁ = f₂` [BGR, Proposition 3.1.5/1][bosch-guntzer-remmert]. -/
+  follows that `f₁ = f₂` {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1]. -/
 theorem eq_of_powMul_faithful (f₁ : AlgebraNorm R S) (hf₁_pm : IsPowMul f₁) (f₂ : AlgebraNorm R S)
     (hf₂_pm : IsPowMul f₂)
     (h_eq : ∀ y : S, ∃ (C₁ C₂ : ℝ) (_ : 0 < C₁) (_ : 0 < C₂),
       ∀ x : R[y], f₁ x.val ≤ C₁ * f₂ x.val ∧ f₂ x.val ≤ C₂ * f₁ x.val) :
     f₁ = f₂ := by
   ext x
-  set g₁ : AlgebraNorm R R[(x : S)] := AlgebraNorm.restriction _ f₁
-  set g₂ : AlgebraNorm R R[(x : S)] := AlgebraNorm.restriction _ f₂
-  have hg₁_pm : IsPowMul g₁ := IsPowMul.restriction _ hf₁_pm
-  have hg₂_pm : IsPowMul g₂ := IsPowMul.restriction _ hf₂_pm
+  set g₁ : AlgebraNorm R R[(x : S)] := f₁.restriction _
+  set g₂ : AlgebraNorm R R[(x : S)] := f₂.restriction _
+  have hg₁_pm : IsPowMul g₁ := hf₁_pm.comp (.ofHom _)
+  have hg₂_pm : IsPowMul g₂ := hf₂_pm.comp (.ofHom _)
   let y : R[(x : S)] := ⟨x, self_mem_adjoin_singleton R x⟩
   have hy : x = y.val := rfl
   have h1 : f₁ y.val = g₁ y := rfl

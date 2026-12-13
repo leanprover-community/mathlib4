@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The right Freyd category
 
@@ -25,8 +28,8 @@ This allows us to define a cokernel cofork for `(quotient V).map f` (see
 a cokernel cofork.
 
 ## References
-* [Posur, S., *A constructive approach to Freyd categories*][posur2021Freyd]
 
+* {cite "posur2021Freyd"}[Posur, S., _A constructive approach to Freyd categories_]
 -/
 
 @[expose] public section
@@ -110,7 +113,6 @@ variable [HasZeroObject V]
 variable (V)
 
 open ZeroObject in
-set_option backward.defeqAttrib.useBackward true in
 /-- If `V` has a zero object, this is the functor from `V` to `Arrow V`
 that sends an object `X` to the arrow `0 ⟶ X`. -/
 @[simps]
@@ -118,7 +120,6 @@ def rightFunctor : V ⥤ Arrow V where
   obj X := Arrow.mk (0 : 0 ⟶ X)
   map f := Arrow.homMk 0 f
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (rightFunctor V).Additive where
   map_add {_ _ _ _} := by cat_disch
 
