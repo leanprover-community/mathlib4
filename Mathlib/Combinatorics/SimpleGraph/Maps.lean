@@ -881,32 +881,32 @@ lemma map_symm_apply (f : V ≃ W) (G : SimpleGraph V) (w : W) :
 
 /-- Equivalences of types induce isomorphisms of complete graphs on those types. -/
 @[simps toEquiv]
-protected def completeGraph (f : V ≃ W) : completeGraph V ≃g completeGraph W where
-  __ := f
+protected def completeGraph (e : V ≃ W) : completeGraph V ≃g completeGraph W where
+  __ := e
   map_rel_iff' := by simp
 
 @[simp]
-theorem coe_completeGraph (f : V ≃ W) : ⇑(Iso.completeGraph f) = f :=
+theorem coe_completeGraph (e : V ≃ W) : ⇑(Iso.completeGraph e) = e :=
   rfl
 
 @[simp]
-theorem toEmbedding_completeGraph (f : V ≃ W) :
-    (Iso.completeGraph f).toEmbedding = Embedding.completeGraph f.toEmbedding :=
+theorem toEmbedding_completeGraph (e : V ≃ W) :
+    (Iso.completeGraph e).toEmbedding = Embedding.completeGraph e.toEmbedding :=
   rfl
 
 /-- Equivalences of types induce isomorphisms of empty graphs on those types. -/
 @[simps toEquiv]
-protected def emptyGraph (f : V ≃ W) : emptyGraph V ≃g emptyGraph W where
-  __ := f
+protected def emptyGraph (e : V ≃ W) : emptyGraph V ≃g emptyGraph W where
+  __ := e
   map_rel_iff' := by simp
 
 @[simp]
-theorem coe_emptyGraph (f : V ≃ W) : ⇑(Iso.emptyGraph f) = f :=
+theorem coe_emptyGraph (e : V ≃ W) : ⇑(Iso.emptyGraph e) = e :=
   rfl
 
 @[simp]
-theorem toEmbedding_emptyGraph (f : V ≃ W) :
-    (Iso.emptyGraph f).toEmbedding = .emptyGraph f.toEmbedding :=
+theorem toEmbedding_emptyGraph (e : V ≃ W) :
+    (Iso.emptyGraph e).toEmbedding = .emptyGraph e.toEmbedding :=
   rfl
 
 variable {G'' : SimpleGraph X} {G''' : SimpleGraph Y}
