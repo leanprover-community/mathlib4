@@ -1,4 +1,6 @@
 name: Publish Lake cache
+# Backfill reads this SHA from display_title. The run's own head_sha can be newer.
+run-name: Publish Lake cache for ${{ github.event.workflow_run.head_sha || github.sha }}
 
 # Publishes Lake's cache of each master commit that "continuous integration"
 # built, to the bucket that https://lakecache.mathlib.org serves. The cache
