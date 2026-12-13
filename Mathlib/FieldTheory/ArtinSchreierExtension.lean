@@ -67,14 +67,11 @@ lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
   simpa using splits_X_pow_char_sub_X F p
 
-end ExpChar
-
-section CharP
-
-variable (p : ℕ) [CharP F p] [hp : Fact p.Prime]
+variable [hp : Fact p.Prime]
 
 lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
+  have : CharP F p := (expChar_prime_iff F Fact.out).mp inferInstance
   have : Nontrivial F := CharP.nontrivial_of_char_ne_one h1.ne'
   rw [artinSchreier_def p]
   constructor
@@ -82,17 +79,17 @@ lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree 
   · monicity <;> grind
 
 lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
-  (isMonicOfDegree_artinSchreier ..).natDegree_eq
+  (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
 include p in
 lemma Monic.artinSchreier (a : F) : (artinSchreier a).Monic :=
-  (isMonicOfDegree_artinSchreier ..).monic
+  (isMonicOfDegree_artinSchreier p ..).monic
 
 include p in
 lemma artinSchreier_ne_zero [Nontrivial F] (a : F) : artinSchreier a ≠ 0 :=
   (Monic.artinSchreier p a).ne_zero
 
-end CharP
+end ExpChar
 
 end CommRing
 
@@ -109,7 +106,7 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
   have h0 := hmon.ne_zero
   have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos
     (natDegree_artinSchreier p a ▸ hp.elim.pos)
-  refine (associated_of_dvd_of_natDegree_le hb3 (artinSchreier_ne_zero _ _) ?_).irreducible hb2
+  refine (associated_of_dvd_of_natDegree_le hb3 (artinSchreier_ne_zero p a) ?_).irreducible hb2
   suffices b.natDegree ∣ (artinSchreier a).natDegree by
     rcases (show b.natDegree = 1 ∨ b.natDegree = p by grind [Nat.dvd_prime hp.elim]) with h | _
     · have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
