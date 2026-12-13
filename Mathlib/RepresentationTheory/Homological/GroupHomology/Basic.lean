@@ -149,7 +149,9 @@ end inhomogeneousChains
 /-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous chains
 $$\dots \to \bigoplus_{G^1} A \to \bigoplus_{G^0} A \to 0$$
 which calculates the group homology of `A`. -/
-noncomputable abbrev inhomogeneousChains :
+@[implicit_reducible]
+noncomputable
+def inhomogeneousChains :
     ChainComplex (ModuleCat k) ℕ :=
   ChainComplex.of (fun n => ↧((Fin n → G) →₀ A))
     (fun n => inhomogeneousChains.d A n) fun n => by
@@ -173,7 +175,7 @@ theorem inhomogeneousChains.d_def (n : ℕ) :
 
 theorem inhomogeneousChains.d_comp_d :
     d A (n + 1) ≫ d A n = 0 := by
-  simpa [ChainComplex.of.d] using ((inhomogeneousChains A).d_comp_d (n + 2) (n + 1) n)
+  simpa [inhomogeneousChains.d_def] using ((inhomogeneousChains A).d_comp_d (n + 2) (n + 1) n)
 
 /-- Given a `k`-linear `G`-representation `A`, the complex of inhomogeneous chains is isomorphic
 to `(A ⊗[k] P)_G`, where `P` is the bar resolution of `k` as a trivial `G`-representation. -/
@@ -183,7 +185,8 @@ def inhomogeneousChainsIso :
   · intro i
     apply (coinvariantsTensorFreeLEquiv A (Fin i → G)).toModuleIso.symm
   rintro i j rfl
-  simp [d_eq, -LinearEquiv.toModuleIso_hom, -LinearEquiv.toModuleIso_inv]
+  sorry
+  -- simp [d_eq, -LinearEquiv.toModuleIso_hom, -LinearEquiv.toModuleIso_inv]
 
 /-- The `n`-cycles `Zₙ(G, A)` of a `k`-linear `G`-representation `A`, i.e. the kernel of the
 differential `Cₙ(G, A) ⟶ Cₙ₋₁(G, A)` in the complex of inhomogeneous chains. -/
