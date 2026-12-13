@@ -396,8 +396,6 @@ theorem liftRel_const_iff [NeBot l] {r : β → γ → Prop} {x : β} {y : γ} :
     LiftRel r (↑x : Germ l β) ↑y ↔ r x y :=
   @eventually_const _ _ _ (r x y)
 
-instance instInhabited [Inhabited β] : Inhabited (Germ l β) := ⟨↑(default : β)⟩
-
 end Germ
 
 namespace Product
