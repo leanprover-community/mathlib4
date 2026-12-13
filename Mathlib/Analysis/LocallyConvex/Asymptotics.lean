@@ -196,31 +196,15 @@ theorem isBigOTVS_iff_norm_right (hp : WithSeminorms p) :
     f =O[𝕜; l] g ↔ ∀ i : ι, (p i ∘ f) =O[l] fun x ↦ ‖g x‖ := by
   rw [hp.isBigOTVS_iff (norm_withSeminorms 𝕜 F)]
   congrm ∀ i, ?_
-  constructor
-  · intro ⟨s, h⟩
-    by_cases! h' : s.Nonempty
-    · convert h
-      simp [h'.eq_univ]
-    · grw [h]
-      simp [h']
-  · intro h
-    use {1}
-    simpa
+  refine ⟨fun ⟨s, h⟩ ↦ h.trans_le fun _ ↦ ?_, by intro; use {1}; simpa⟩
+  simpa using Seminorm.finset_sup_apply_le (by positivity) (by simp)
 
 theorem isLittleOTVS_iff_norm_right (hp : WithSeminorms p) :
     f =o[𝕜; l] g ↔ ∀ i : ι, (p i ∘ f) =o[l] fun x ↦ ‖g x‖ := by
   rw [hp.isLittleOTVS_iff (norm_withSeminorms 𝕜 F)]
   congrm ∀ i, ?_
-  constructor
-  · intro ⟨s, h⟩
-    by_cases! h' : s.Nonempty
-    · convert h
-      simp [h'.eq_univ]
-    · apply h.trans
-      simp [h']
-  · intro h
-    use {1}
-    simpa
+  refine ⟨fun ⟨s, h⟩ ↦ h.trans_le fun _ ↦ ?_, by intro; use {1}; simpa⟩
+  simpa using Seminorm.finset_sup_apply_le (by positivity) (by simp)
 
 end WithSeminorms
 
