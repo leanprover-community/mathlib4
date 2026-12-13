@@ -69,7 +69,7 @@ class AddConstMapClass (F : Type*) (G H : outParam Type*) [Add G] [Add H]
 namespace AddConstMapClass
 
 /-!
-### Properties of `AddConstMapClass` maps
+## Properties of `AddConstMapClass` maps
 
 In this section we prove properties like `f (x + n • a) = f x + n • b`.
 -/
@@ -344,7 +344,7 @@ section Add
 variable {G H : Type*} [Add G] [Add H] {a : G} {b : H}
 
 /-!
-### Coercion to function
+## Coercion to function
 -/
 
 @[macro_inline]
@@ -365,7 +365,7 @@ instance : AddConstMapClass (G →+c[a, b] H) G H a b where
 initialize_simps_projections AddConstMap (toFun → coe, as_prefix coe)
 
 /-!
-### Constructions about `G →+c[a, b] H`
+## Constructions about `G →+c[a, b] H`
 -/
 
 /-- The identity map as `G →+c[a, a] G`. -/
@@ -391,7 +391,7 @@ def replaceConsts (f : G →+c[a, b] H) (a' b') (ha : a = a') (hb : b = b') :
   map_add_const' := ha ▸ hb ▸ f.map_add_const'
 
 /-!
-### Additive action on `G →+c[a, b] H`
+## Additive action on `G →+c[a, b] H`
 -/
 
 /-- If `f` is an `AddConstMap`, then so is `(c +ᵥ f ·)`. -/
@@ -409,7 +409,7 @@ instance {K : Type*} [AddMonoid K] [AddAction K H] [VAddAssocClass K H H] :
     AddAction K (G →+c[a, b] H) := fast_instance% FunLike.addAction
 
 /-!
-### Monoid structure on endomorphisms `G →+c[a, a] G`
+## Monoid structure on endomorphisms `G →+c[a, a] G`
 -/
 
 instance : Mul (G →+c[a, a] G) := ⟨comp⟩
@@ -457,7 +457,7 @@ section AddZeroClass
 variable {G H K : Type*} [Add G] [AddZeroClass H] {a : G} {b : H}
 
 /-!
-### Multiplicative action on `(b : H) × (G →+c[a, b] H)`
+## Multiplicative action on `(b : H) × (G →+c[a, b] H)`
 
 If `K` acts distributively on `H`, then for each `f : G →+c[a, b] H`
 we define `(AddConstMap.smul c f : G →+c[a, c • b] H)`.
