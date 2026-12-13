@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.Set.Subsingleton
 
-import Mathlib.Data.Set.Function
-
 set_option doc.verso true
 
 /-!
@@ -86,6 +84,8 @@ theorem notMem_support_of_apply_eq {x} (h : f x = x) : x ∉ f.support := by gri
 
 theorem apply_mem_support_iff {x : α} : f x ∈ f.support ↔ x ∈ f.support := by simp
 
+@[deprecated (since := "2026-11-17")] alias set_support_apply_mem := apply_mem_support_iff
+
 theorem exists_mem_support_apply_eq_iff {y} : (∃ x ∈ f.support, f x = y) ↔ y ∈ f.support := by
   simp [← f.eq_inv_iff_eq]
 
@@ -95,23 +95,26 @@ theorem exists_mem_support_apply_eq_iff {y} : (∃ x ∈ f.support, f x = y) ↔
 @[simp] theorem preimage_support : f ⁻¹' f.support = f.support :=
   Set.ext fun _ => apply_mem_support_iff
 
-@[deprecated (since := "2026-11-17")] alias set_support_apply_mem := apply_mem_support_iff
+theorem mapsTo_support : MapsTo f f.support f.support :=
+  fun _ => apply_mem_support_iff.mpr
 
-theorem bijOn_support : BijOn f f.support f.support := f.bijOn fun _ => apply_mem_support_iff
+theorem surjOn_support : SurjOn f f.support f.support :=
+  fun _ => exists_mem_support_apply_eq_iff.mpr
 
-theorem bijOn_support_compl : BijOn f f.supportᶜ f.supportᶜ := bijOn_support.compl f.bijective
-
-theorem mapsTo_support : MapsTo f f.support f.support := bijOn_support.mapsTo
-
-theorem surjOn_support : SurjOn f f.support f.support := bijOn_support.surjOn
+theorem bijOn_support : BijOn f f.support f.support :=
+  ⟨mapsTo_support, fun _ _ _ _ h => f.injective h, surjOn_support⟩
 
 theorem eqOn_support_compl : EqOn f id f.supportᶜ := fun _ => apply_eq_of_notMem_support
 
-theorem eqOn_id_iff_subset_support_compl {s : Set α} : EqOn f id s ↔ s ⊆ f.supportᶜ :=
-  ⟨fun h _ hx => notMem_support_of_apply_eq (h hx), eqOn_support_compl.mono⟩
+theorem bijOn_support_compl : BijOn f f.supportᶜ f.supportᶜ :=
+  ⟨fun _ hx => by rwa [eqOn_support_compl hx], fun _ _ _ _ h => f.injective h,
+    fun y hy => ⟨y, hy, eqOn_support_compl hy⟩⟩
 
-theorem eqOn_id_iff_disjoint_support {s : Set α} : EqOn f id s ↔ Disjoint s f.support := by
-  rw [eqOn_id_iff_subset_support_compl, subset_compl_iff_disjoint_right]
+theorem eqOn_id_iff_subset_support_compl {s : Set α} : EqOn f id s ↔ s ⊆ f.supportᶜ :=
+  ⟨fun h _ hx => notMem_support_of_apply_eq (h hx), fun h _ hx => eqOn_support_compl (h hx)⟩
+
+theorem eqOn_id_iff_disjoint_support {s : Set α} : EqOn f id s ↔ Disjoint s f.support :=
+  eqOn_id_iff_subset_support_compl.trans Set.disjoint_left.symm
 
 theorem apply_inv_mem_support_iff {x : α} : f⁻¹ x ∈ f.support ↔ x ∈ f.support :=
   f.support_inv ▸ apply_mem_support_iff
@@ -142,16 +145,16 @@ theorem support_nontrivial (hf : f ≠ 1) : f.support.Nontrivial := support_nont
 @[simp] theorem support_subsingleton_iff : f.support.Subsingleton ↔ f = 1 :=
   not_nontrivial_iff.symm.trans <| by simp
 
+@[simp] theorem support_ne_singleton (x : α) : f.support ≠ {x} := fun h => by
+  have := h ▸ support_nonempty_iff
+  have := h ▸ support_nontrivial_iff
+  simp_all
+
 theorem support_subset_singleton_iff {x} : f.support ⊆ {x} ↔ f = 1 :=
   ⟨support_subsingleton_iff.mp ∘ subsingleton_of_subset_singleton,
     (· ▸ support_one ▸ Set.empty_subset _)⟩
 
 theorem support_singleton_subset_iff {x : α} : {x} ⊆ f.support ↔ f x ≠ x := by simp
-
-@[simp] theorem support_ne_singleton (x : α) : f.support ≠ {x} := by
-  simp only [ne_eq, Set.Subset.antisymm_iff, support_subset_singleton_iff,
-    support_singleton_subset_iff, not_and, not_not]
-  exact (· ▸ one_apply _)
 
 theorem exists_mem_support_ne (hf : f ≠ 1) (x : α) : ∃ y ∈ f.support, y ≠ x :=
   (support_nontrivial hf).exists_ne x
@@ -314,7 +317,8 @@ theorem support_subtypePerm {s : Set α} (f : Perm α) (h) :
   simp [Set.ext_iff, Subtype.ext_iff]
 
 theorem image_val_support_subtypePerm {s : Set α} (f : Perm α) (h : ∀ x, f x ∈ s ↔ x ∈ s) :
-    Subtype.val '' (f.subtypePerm h : Perm s).support = s ∩ f.support := by simp
+    Subtype.val '' (f.subtypePerm h : Perm s).support = s ∩ f.support := by
+  simp [Set.ext_iff, and_comm]
 
 end SubtypePerm
 
