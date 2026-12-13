@@ -204,6 +204,12 @@ theorem AnalyticWithinAt.dslope_of_ne (hf : AnalyticWithinAt 𝕜 f s z) (hz : z
     exact hp.dslope_fslope.analyticAt
   · exact analyticWithinAt_univ.1 (hf.analyticWithinAt.dslope_of_ne hz)
 
+theorem AnalyticAt.iterate_dslope (hf : AnalyticAt 𝕜 f z) (a : 𝕜) (n : ℕ) :
+    AnalyticAt 𝕜 ((dslope · a) ^[n] f) z := by
+  induction n generalizing f with
+  | zero => exact hf
+  | succ n ihn => exact ihn <| hf.dslope a
+
 /--
 If `f` is analytic on `s` and the base point `a` does not lie in `s`, then `dslope f a` is analytic
 on `s`.

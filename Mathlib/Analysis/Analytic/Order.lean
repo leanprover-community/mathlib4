@@ -294,26 +294,119 @@ lemma analyticOrderAt_smul {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hg
     exact eventually_nhds_iff.2
       ⟨t ∩ s, fun y hy ↦ (by simp [h₁t y hy.1, h₁s y hy.2]; module), h₂t.inter h₂s, h₃t, h₃s⟩
 
-/-- If `f` is analytic on a neighborhood of a finite set `s`,
-and it has finite analyticity order at all of its points,
-then it can be represented as a product of a function `g` that has no zeros in `s`
-and the product of `(x - a) ^ analyticOrderNatAt f a` over all `a ∈ s`.
-The function `g` is analytic at every point where `f` is analytic.
+@[to_fun analyticOrderNatAt_fun_smul]
+lemma analyticOrderNatAt_smul {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hf₀ : ¬f =ᶠ[𝓝 z₀] 0)
+    (hg : AnalyticAt 𝕜 g z₀) (hg₀ : ¬g =ᶠ[𝓝 z₀] 0) :
+    analyticOrderNatAt (f • g) z₀ = analyticOrderNatAt f z₀ + analyticOrderNatAt g z₀ := by
+  unfold analyticOrderNatAt
+  rw [analyticOrderAt_smul hf hg, ENat.toNat_add] <;> rwa [ne_eq, analyticOrderAt_eq_top]
+
+@[to_fun analyticOrderAt_fun_smul_of_left_ne_zero]
+lemma analyticOrderAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hf₀ : f z₀ ≠ 0) :
+    analyticOrderAt (f • g) z₀ = analyticOrderAt g z₀ := by
+  by_cases hg : AnalyticAt 𝕜 g z₀
+  · rw [analyticOrderAt_smul hf hg, analyticOrderAt_eq_zero.mpr (.inr hf₀), zero_add]
+  · rw [analyticOrderAt_of_not_analyticAt hg, analyticOrderAt_of_not_analyticAt]
+    rwa [analyticAt_iff_analytic_fun_smul hf hf₀] at hg
+
+@[to_fun analyticOrderNatAt_fun_smul_of_left_ne_zero]
+lemma analyticOrderNatAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀)
+    (hf₀ : f z₀ ≠ 0) :
+    analyticOrderNatAt (f • g) z₀ = analyticOrderNatAt g z₀ := by
+  simp only [analyticOrderNatAt, analyticOrderAt_smul_of_left_ne_zero hf hf₀]
+
+lemma HasFPowerSeriesAt.analyticOrderNatAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
+    (hp : HasFPowerSeriesAt f p z₀) : analyticOrderNatAt f z₀ = p.order := by
+  rcases eq_or_ne p 0 with rfl | hp₀
+  · simp [analyticOrderNatAt, analyticOrderAt_congr hp.eventually_eq_zero, ← Pi.zero_def]
+  · suffices analyticOrderAt f z₀ = p.order by simp [this, analyticOrderNatAt]
+    rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
+    exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
+      hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
+
+variable (f z₀) in
+lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
+    (z - z₀) ^ analyticOrderNatAt f z₀ • (dslope · z₀) ^[analyticOrderNatAt f z₀] f z = f z := by
+  rcases em (AnalyticAt 𝕜 f z₀) with ⟨p, hp⟩ | hf
+  · rw [hp.analyticOrderNatAt_eq_order, hp.eq_pow_order_mul_iterate_dslope]
+  · simp [analyticOrderNatAt_of_not_analyticAt hf]
+
+lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 f z₀)
+    (h₀ : ¬f =ᶠ[𝓝 z₀] 0) :
+    (dslope · z₀)^[analyticOrderNatAt f z₀] f z₀ ≠ 0 := by
+  rcases h with ⟨p, hp⟩
+  rw [hp.analyticOrderNatAt_eq_order]
+  refine hp.iterate_dslope_fslope_ne_zero ?_
+  rintro rfl
+  exact h₀ hp.eventually_eq_zero
+
+@[simp]
+lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
+    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
+  rcases eq_or_ne z z₀ with rfl | hne
+  · by_cases hf : AnalyticAt 𝕜 f z
+    · simp [hf, hf.iterate_dslope]
+    · simp [analyticOrderNatAt_of_not_analyticAt hf]
+  · conv_rhs => rw [← funext (sub_pow_analyticOrderNatAt_smul_iterate_dslope f z₀)]
+    exact analyticAt_iff_analytic_fun_smul (by fun_prop) (by simp [sub_eq_zero, hne])
+
+
+variable (f) in
+/-- Given a function `f : 𝕜 → E` and a finite set `s` in its domain,
+there exists a function `g : 𝕜 → E` with the following properties:
+
+- `g` and `f` are analytic at the same set of points;
+- if `f` is analytic at `x ∈ s` and `f` does not vanish in a neighborhood of `x`, then `g x ≠ 0`;
+- `f x = (∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a) • g x` for all `x`.
+
+In other words, `f` can be "divided" by the product `∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a`,
+and the ratio is analytic at all points where `f` is analytic.
+
+Note that this lemma does not require `f` to be analytic at the points of `s`.
+This works, because `analyticOrderNatAt f a` is zero at points `a` where `f` is not analytic.
+
+See also specialization to functions analytic on a neighborhood of a set in
+`AnalyticOnNhd.exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul`.
 -/
-lemma exists_eq_smul_prod_sub_pow_analyticOrderNatAt {s : Finset 𝕜} (hf : AnalyticOnNhd 𝕜 f s)
-    (hf_top : ∀ x ∈ s, analyticOrderAt f x ≠ ⊤) :
-    ∃ g : 𝕜 → E, (∀ x ∈ s, g x ≠ 0) ∧ (∀ x, g x = 0 → f x = 0) ∧
-      (∀ x, AnalyticAt 𝕜 f x → AnalyticAt 𝕜 g x) ∧
-      f = fun x ↦ (∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a) • g x := by
+lemma exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
+    ∃ g : 𝕜 → E,
+      (∀ x, AnalyticAt 𝕜 g x ↔ AnalyticAt 𝕜 f x) ∧
+      (∀ x ∈ s, AnalyticAt 𝕜 f x → ¬f =ᶠ[𝓝 x] 0 → g x ≠ 0) ∧
+      ∀ x, f x = (∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a) • g x := by
   induction s using Finset.cons_induction_on with
   | empty =>
     use f
     simp
   | cons a s has ihs =>
-    simp only [Finset.coe_cons, Finset.prod_cons, Finset.forall_mem_cons, AnalyticOnNhd,
-      forall_mem_insert] at *
-    rcases ihs hf.2 hf_top.2 with ⟨g, hgs₀, hfg₀, hg, hfg⟩
-    use (Function.swap dslope a)^[analyticOrderNatAt g a] g
+    simp only [Finset.forall_mem_cons, Finset.prod_cons'] at *
+    rcases ihs with ⟨g, hg, hfg₀, hfg⟩
+    refine ⟨(dslope · a)^[analyticOrderNatAt g a] g, fun x ↦ ?_,
+      ⟨fun hfa hfa₀ ↦ ?_, fun x hxs hfx hfx₀ ↦ ?_⟩, fun x ↦ ?_⟩
+    · rw [← hg, analyticAt_iterate_dslope_analyticOrderNatAt_iff]
+    · refine ((hg a).mpr hfa).iterate_dslope_analyticOrderNatAt_ne_zero ?_
+      exact fun hga₀ ↦ hfa₀ <| hga₀.mono fun x hx ↦ by simp [hfg, hx]
+    · specialize hfg₀ x hxs hfx hfx₀
+      rw [← sub_pow_analyticOrderNatAt_smul_iterate_dslope g a] at hfg₀
+      exact right_ne_zero_of_smul hfg₀
+    · have hord : analyticOrderNatAt f a = analyticOrderNatAt g a := by
+        rw [funext hfg, analyticOrderNatAt_fun_smul_of_left_ne_zero]
+        · fun_prop
+        · simp [Finset.prod_eq_zero_iff, sub_eq_zero, has]
+      rw [hfg, mul_comm, mul_smul, hord, sub_pow_analyticOrderNatAt_smul_iterate_dslope]
+
+/-- If `f` is analytic on a neighborhood of `s`,
+and `t ⊆ s` is a finite set such that `f` does not vanish on any neighborhood of `x ∈ t`,
+then there exists `g` analytic on a neighborhood of `s` such that `g x ≠ 0` for all `x ∈ t`
+and `f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x` for all `x`.
+
+See also a more general but less convenient `exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul`.
+-/
+protected lemma AnalyticOnNhd.exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul {s : Set 𝕜}
+    (hs : AnalyticOnNhd 𝕜 f s) {t : Finset 𝕜} (ht : ↑t ⊆ s) (hft : ∀ x ∈ t, ¬f =ᶠ[𝓝 x] 0) :
+    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g s ∧ (∀ x ∈ t, g x ≠ 0) ∧
+      ∀ x, f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x :=
+  let ⟨g, hag, hg₀, hfg⟩ := exists_apply_eq_prod_sub_pow_analyticOrderNatAt_smul f t
+  ⟨g, fun x hx ↦ (hag x).mpr (hs x hx), fun x hx ↦ hg₀ x hx (hs _ <| ht hx) (hft _ hx), hfg⟩
 
 @[to_fun analyticOrderAt_fun_smul_const]
 lemma analyticOrderAt_smul_const {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (e : E) [Decidable (e = 0)] :
@@ -609,12 +702,14 @@ theorem analyticOrderNatAt_const_mul (hf : AnalyticAt 𝕜 f z₀) {e : 𝕜} (h
   exact analyticOrderNatAt_mul_const hf he
 
 /-- The order multiplies by `n` when taking an analytic function to its `n`th power. -/
+@[to_fun analyticOrderAt_fun_pow]
 theorem analyticOrderAt_pow (hf : AnalyticAt 𝕜 f z₀) :
     ∀ n, analyticOrderAt (f ^ n) z₀ = n • analyticOrderAt f z₀
   | 0 => by simp [analyticOrderAt_eq_zero]
   | n + 1 => by simp [add_mul, pow_add, analyticOrderAt_mul (hf.pow n), analyticOrderAt_pow, hf]
 
 /-- The order multiplies by `n` when taking an analytic function to its `n`th power. -/
+@[to_fun analyticOrderNatAt_fun_pow]
 theorem analyticOrderNatAt_pow (hf : AnalyticAt 𝕜 f z₀) (n : ℕ) :
     analyticOrderNatAt (f ^ n) z₀ = n • analyticOrderNatAt f z₀ := by
   simp [analyticOrderNatAt, analyticOrderAt_pow, hf]
