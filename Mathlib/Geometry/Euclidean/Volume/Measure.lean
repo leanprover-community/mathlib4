@@ -113,60 +113,40 @@ theorem MeasureTheory.Measure.addHaar_le_ediam_div_two_pow_mul_ball {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] (s : Set E) :
     μ s ≤ (Metric.ediam s / 2) ^ finrank ℝ E * μ (Metric.ball (0 : E) 1) := by
-  set d := finrank ℝ E
   rcases s.eq_empty_or_nonempty with rfl | hs
   · simp
-  rcases subsingleton_or_nontrivial E with hE | hE
-  · have hd : d = 0 := finrank_zero_of_subsingleton
-    rw [hd, pow_zero, one_mul]
-    exact measure_mono fun x _ ↦ by simp [Subsingleton.elim x 0]
   by_cases htop : Metric.ediam s = ⊤
-  · have hpos : 0 < μ (Metric.ball (0 : E) 1) := Metric.measure_ball_pos μ 0 zero_lt_one
-    have hd : d ≠ 0 := finrank_pos.ne'
-    simp [htop, ENNReal.top_div_of_ne_top, ENNReal.top_pow hd, hpos.ne']
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr finrank_pos
-  have hd_inv : (0 : ℝ) < (d : ℝ)⁻¹ := inv_pos.mpr hd_pos
-  let K : Set E := closure s
+  · have : Nontrivial E :=
+      Set.nontrivial_of_nontrivial ((Metric.ediam_pos_iff (s := s)).mp (by simp [htop]))
+    have hpos := Metric.measure_ball_pos μ (0 : E) zero_lt_one
+    simp [htop, ENNReal.top_div_of_ne_top, ENNReal.top_pow finrank_pos.ne', hpos.ne']
+  -- Brunn–Minkowski at weight 1/2 bounds the measure by that of the half-difference set.
+  let K := closure s
   have hK : K.Nonempty := hs.mono subset_closure
-  have hK_diam : Metric.ediam K = Metric.ediam s := Metric.ediam_closure s
-  have hsub : K + -K ⊆ Metric.closedBall (0 : E) (Metric.ediam s).toReal := by
-    rintro _ ⟨x, hx, y, hy, rfl⟩
-    change -y ∈ K at hy
-    dsimp only
-    rw [Metric.mem_closedBall, dist_zero_right, ← sub_neg_eq_add, ← dist_eq_norm, ← hK_diam]
-    exact Metric.dist_le_diam_of_mem (Metric.isBounded_iff_ediam_ne_top.mpr (hK_diam ▸ htop)) hx hy
-  have hbm : 2 * μ K ^ (d : ℝ)⁻¹ ≤
-      Metric.ediam s * μ (Metric.ball (0 : E) 1) ^ (d : ℝ)⁻¹ := by
-    calc
-      2 * μ K ^ (d : ℝ)⁻¹
-          = μ K ^ (d : ℝ)⁻¹ + μ (-K) ^ (d : ℝ)⁻¹ := by
-            rw [two_mul, measure_neg]
-      _ ≤ μ (K + -K) ^ (d : ℝ)⁻¹ :=
-            measure_rpow_add_measure_rpow_le μ hK hK.neg
-              isClosed_closure.measurableSet isClosed_closure.neg.measurableSet
-      _ ≤ μ (Metric.closedBall (0 : E) (Metric.ediam s).toReal) ^ (d : ℝ)⁻¹ := by
-            gcongr
-      _ = (ENNReal.ofReal ((Metric.ediam s).toReal ^ d) * μ (Metric.ball (0 : E) 1)) ^
-            (d : ℝ)⁻¹ := by
-            rw [Measure.addHaar_closedBall μ 0 ENNReal.toReal_nonneg]
-      _ = Metric.ediam s * μ (Metric.ball (0 : E) 1) ^ (d : ℝ)⁻¹ := by
-            rw [ENNReal.ofReal_pow ENNReal.toReal_nonneg, ENNReal.ofReal_toReal htop,
-              ENNReal.mul_rpow_of_nonneg _ _ hd_inv.le, ← ENNReal.rpow_natCast,
-              ← ENNReal.rpow_mul, mul_inv_cancel₀ hd_pos.ne', ENNReal.rpow_one]
-  have hpow := pow_le_pow_left' hbm d
-  rw [mul_pow, mul_pow, ← ENNReal.rpow_natCast (μ K ^ _), ← ENNReal.rpow_mul,
-    inv_mul_cancel₀ hd_pos.ne', ENNReal.rpow_one,
-    ← ENNReal.rpow_natCast (μ (Metric.ball _ _) ^ _), ← ENNReal.rpow_mul,
-    inv_mul_cancel₀ hd_pos.ne', ENNReal.rpow_one] at hpow
+  have hdiam : Metric.ediam K ≠ ⊤ := by rwa [Metric.ediam_closure]
+  have hbm := measure_rpow_mul_measure_rpow_le μ (a := 1 / 2) (by norm_num) (by norm_num)
+    hK hK.neg isClosed_closure.measurableSet isClosed_closure.neg.measurableSet
+  rw [sub_half, measure_neg, ← ENNReal.rpow_add_of_nonneg _ _ (by positivity) (by positivity),
+    add_halves, ENNReal.rpow_one] at hbm
   calc
     μ s ≤ μ K := measure_mono subset_closure
-    _ = 2 ^ d * μ K / 2 ^ d := by
-          rw [mul_comm, ENNReal.mul_div_cancel_right (by positivity) (by finiteness)]
-    _ ≤ Metric.ediam s ^ d * μ (Metric.ball (0 : E) 1) / 2 ^ d := by gcongr
-    _ = (Metric.ediam s / 2) ^ d * μ (Metric.ball (0 : E) 1) := by
-          simp only [div_eq_mul_inv, mul_pow, ENNReal.inv_pow]
-          ring
+    _ ≤ μ ((1 / 2 : ℝ) • K + (1 / 2 : ℝ) • -K) := hbm
+    _ ≤ μ (Metric.closedBall (0 : E) (Metric.diam K / 2)) := by
+      apply measure_mono
+      rintro _ ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, rfl⟩
+      change -y ∈ K at hy
+      dsimp only
+      rw [Metric.mem_closedBall, dist_zero_right, ← smul_add, norm_smul,
+        Real.norm_of_nonneg (by positivity), ← sub_neg_eq_add, ← dist_eq_norm,
+        one_div, inv_mul_eq_div]
+      exact div_le_div_of_nonneg_right (Metric.dist_le_diam_of_mem' hdiam hx hy) zero_le_two
+    _ = (Metric.ediam s / 2) ^ finrank ℝ E * μ (Metric.ball (0 : E) 1) := by
+      have h : 0 ≤ Metric.diam K / 2 := by positivity
+      rw [Measure.addHaar_closedBall μ _ h, ENNReal.ofReal_pow h,
+        ENNReal.ofReal_div_of_pos zero_lt_two,
+        Metric.diam, ENNReal.ofReal_toReal hdiam, Metric.ediam_closure, ENNReal.ofReal_ofNat]
 
+open Filter Topology in
 /-- In any finite-dimensional real normed space `E`, the `finrank ℝ E`-dimensional Hausdorff
 measure of the open unit ball is `2 ^ finrank ℝ E`. -/
 theorem MeasureTheory.hausdorffMeasure_ball_one {E : Type*} [NormedAddCommGroup E]
@@ -185,78 +165,51 @@ theorem MeasureTheory.hausdorffMeasure_ball_one {E : Type*} [NormedAddCommGroup 
     simp only [OuterMeasure.mkMetric, OuterMeasure.mkMetric', OuterMeasure.iSup_apply]
     refine iSup₂_le fun ε hε => ?_
     let m_pre := OuterMeasure.mkMetric'.pre (fun t : Set E => Metric.ediam t ^ (d : ℝ)) ε
-    obtain ⟨δ, hδ_pos, hδ_le⟩ : ∃ δ : ℝ, 0 < δ ∧ 2 * ENNReal.ofReal δ ≤ ε :=
-      if htop : ε = ⊤ then ⟨1, zero_lt_one, by simp [htop]⟩
-      else ⟨ε.toReal / 2, div_pos (ENNReal.toReal_pos hε.ne' htop) zero_lt_two, by
-        rw [← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul zero_le_two,
-          mul_div_cancel₀ _ two_ne_zero, ENNReal.ofReal_toReal htop]⟩
-    have hscale (x : E) {r : ℝ} (hr : 0 ≤ r) :
-        μ (Metric.closedBall x (3 * r)) ≤ (3 : NNReal) ^ d * μ (Metric.closedBall x r) := by
-      rw [Measure.addHaar_closedBall_mul μ x zero_le_three hr,
-        Measure.addHaar_closedBall_center μ x]
-      simp [ENNReal.ofReal_pow zero_le_three, d]
-    let v : VitaliFamily μ := Vitali.vitaliFamily μ ((3 : NNReal) ^ d) fun x =>
-      Filter.Eventually.frequently <| by
-        filter_upwards [self_mem_nhdsWithin] with r hr using hscale x hr.le
-    let f : E → Set (Set E) := fun x =>
-      {s | ∃ r > 0, r ≤ δ ∧ s = Metric.closedBall x r ∧ s ⊆ U}
-    have hf : v.FineSubfamilyOn f U := by
-      intro x hx η hη
-      obtain ⟨r₀, hr₀_pos, hr₀_sub⟩ := Metric.mem_nhds_iff.mp (Metric.isOpen_ball.mem_nhds hx)
-      let r : ℝ := min (min (r₀ / 2) η) δ
-      have hr_pos : 0 < r := lt_min (lt_min (half_pos hr₀_pos) hη) hδ_pos
-      have hr_lt_r₀ : r < r₀ :=
-        ((min_le_left _ _).trans (min_le_left _ _)).trans_lt (half_lt_self hr₀_pos)
-      exact ⟨Metric.closedBall x r,
-        ⟨⟨Metric.isClosed_closedBall,
-            (Metric.nonempty_ball.mpr hr_pos).mono Metric.ball_subset_interior_closedBall,
-            r, Set.Subset.rfl, hscale x hr_pos.le⟩,
-          r, hr_pos, min_le_right _ _, rfl,
-          (Metric.closedBall_subset_ball hr_lt_r₀).trans hr₀_sub⟩,
-        Metric.closedBall_subset_closedBall ((min_le_left _ _).trans (min_le_right _ _))⟩
+    let B (p : E × ℝ) := Metric.closedBall p.1 p.2
+    let t := {p : E × ℝ | 0 < p.2 ∧ Metric.ediam (B p) ≤ ε ∧ B p ⊆ U}
+    have hf : ∀ x ∈ U, ∃ᶠ r in 𝓝[>] (0 : ℝ), ∃ p ∈ t, p.2 = r ∧ p.1 = x := by
+      intro x hx
+      have h : Continuous (fun r : ℝ ↦ 2 * ENNReal.ofReal r) :=
+        (ENNReal.continuous_const_mul (by finiteness)).comp ENNReal.continuous_ofReal
+      have hε' : ∀ᶠ r in 𝓝 (0 : ℝ), 2 * ENNReal.ofReal r ≤ ε :=
+        h.continuousAt.eventually (Iic_mem_nhds (by simpa using hε))
+      have hU := eventually_closedBall_subset (Metric.isOpen_ball.mem_nhds hx)
+      apply Eventually.frequently
+      filter_upwards [self_mem_nhdsWithin, hε'.filter_mono nhdsWithin_le_nhds,
+        hU.filter_mono nhdsWithin_le_nhds] with r hr hrε hsub
+      exact ⟨(x, r), ⟨hr, Metric.ediam_closedBall_le.trans hrε, hsub⟩, rfl, rfl⟩
+    obtain ⟨u, hu, hcount, hdisj, hnull⟩ :=
+      Vitali.exists_disjoint_covering_ae' μ U t ((3 : NNReal) ^ d) Prod.snd Prod.fst B
+        (fun _ _ ↦ Set.Subset.rfl) (fun p hp ↦ by
+          rw [Measure.addHaar_closedBall_mul μ p.1 zero_le_three hp.1.le,
+            Measure.addHaar_closedBall_center μ p.1]
+          simp [ENNReal.ofReal_pow zero_le_three, d])
+        (fun _ hp ↦ (Metric.nonempty_ball.mpr hp.1).mono Metric.ball_subset_interior_closedBall)
+        (fun _ _ ↦ Metric.isClosed_closedBall) hf
     have hm_le : m_pre ≤ μ.toOuterMeasure := by
       rw [show μ.toOuterMeasure = OuterMeasure.mkMetric (fun r => r ^ (d : ℝ)) from
         Measure.mkMetric_toOuterMeasure _]
       exact le_iSup₂ (f := fun r (_ : 0 < r) =>
         OuterMeasure.mkMetric'.pre (fun t : Set E => Metric.ediam t ^ (d : ℝ)) r) ε hε
-    have hnull : m_pre (U \ ⋃ p ∈ hf.index, hf.covering p) = 0 :=
-      le_antisymm ((hm_le _).trans_eq hf.measure_sdiff_biUnion) bot_le
-    have hterm : ∀ p : hf.index, m_pre (hf.covering p) ≤ (2 ^ d / μ U) * μ (hf.covering p) := by
-      intro ⟨p, hp⟩
-      rcases hf.covering_mem hp with ⟨r, hr_pos, hr_le_δ, hBp_eq, _⟩
-      have hdiam_le : Metric.ediam (hf.covering p) ≤ 2 * ENNReal.ofReal r :=
-        hBp_eq ▸ Metric.ediam_closedBall_le
+    have hterm (p : u) : m_pre (B p) ≤ (2 ^ d / μ U) * μ (B p) := by
+      obtain ⟨hr, hdiam, _⟩ := hu p.property
       calc
-        m_pre (hf.covering p)
-            ≤ Metric.ediam (hf.covering p) ^ (d : ℝ) :=
-              OuterMeasure.mkMetric'.pre_le <| hdiam_le.trans
-                ((by gcongr : 2 * ENNReal.ofReal r ≤ 2 * ENNReal.ofReal δ).trans hδ_le)
-        _ = Metric.ediam (hf.covering p) ^ d := ENNReal.rpow_natCast _ d
-        _ ≤ (2 * ENNReal.ofReal r) ^ d := pow_le_pow_left' hdiam_le d
-        _ = 2 ^ d * ENNReal.ofReal (r ^ d) := by rw [mul_pow, ENNReal.ofReal_pow hr_pos.le]
-        _ = (2 ^ d / μ U) * (ENNReal.ofReal (r ^ d) * μ U) := by
-              rw [mul_comm (ENNReal.ofReal _), ← mul_assoc,
-                ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top]
-        _ = (2 ^ d / μ U) * μ (hf.covering p) := by
-              rw [hBp_eq, Measure.addHaar_closedBall μ p.1 hr_pos.le]
-    have : Countable hf.index := hf.index_countable.to_subtype
-    have hunion_sub : (⋃ p ∈ hf.index, hf.covering p) ⊆ U :=
-      Set.iUnion₂_subset fun _ hp => let ⟨_, _, _, _, hsub⟩ := hf.covering_mem hp; hsub
+        m_pre (B p) ≤ Metric.ediam (B p) ^ (d : ℝ) := OuterMeasure.mkMetric'.pre_le hdiam
+        _ = Metric.ediam (B p) ^ d := ENNReal.rpow_natCast _ d
+        _ ≤ (2 * ENNReal.ofReal p.val.2) ^ d := pow_le_pow_left Metric.ediam_closedBall_le d
+        _ = (2 ^ d / μ U) * μ (B p) := by
+          rw [Measure.addHaar_closedBall μ p.val.1 hr.le, mul_pow, ENNReal.ofReal_pow hr.le,
+            mul_comm _ (μ U), ← mul_assoc, ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top]
     calc
-      m_pre U
-          ≤ m_pre ((U \ ⋃ p ∈ hf.index, hf.covering p) ∪ ⋃ p ∈ hf.index, hf.covering p) :=
-            m_pre.mono (by simp)
-      _ ≤ m_pre (U \ ⋃ p ∈ hf.index, hf.covering p) + m_pre (⋃ p ∈ hf.index, hf.covering p) :=
-            measure_union_le _ _
-      _ = m_pre (⋃ p : hf.index, hf.covering p) := by
-            rw [hnull, zero_add, Set.biUnion_eq_iUnion]
-      _ ≤ ∑' p : hf.index, m_pre (hf.covering p) := measure_iUnion_le _
-      _ ≤ ∑' p : hf.index, (2 ^ d / μ U) * μ (hf.covering p) := tsum_le_tsum hterm
-      _ = (2 ^ d / μ U) * μ (⋃ p ∈ hf.index, hf.covering p) := by
-            rw [ENNReal.tsum_mul_left,
-              measure_biUnion hf.index_countable hf.covering_disjoint
-                fun _ hp => hf.measurableSet_u hp]
-      _ ≤ (2 ^ d / μ U) * μ U := by gcongr
+      m_pre U ≤ m_pre (⋃ p ∈ u, B p) :=
+        measure_mono_ae (ae_subset.mpr (le_antisymm ((hm_le _).trans_eq hnull) bot_le))
+      _ ≤ ∑' p : u, m_pre (B p) := measure_biUnion_le _ hcount B
+      _ ≤ ∑' p : u, (2 ^ d / μ U) * μ (B p) := tsum_le_tsum hterm
+      _ = (2 ^ d / μ U) * μ (⋃ p ∈ u, B p) := by
+        rw [ENNReal.tsum_mul_left, measure_biUnion hcount hdisj fun _ _ ↦
+          Metric.isClosed_closedBall.measurableSet]
+      _ ≤ (2 ^ d / μ U) * μ U :=
+        mul_le_mul_right (measure_mono (Set.iUnion₂_subset fun _ hp ↦ (hu hp).2.2)) _
       _ = 2 ^ d := ENNReal.div_mul_cancel hU_pos.ne' hU_ne_top
   · -- Lower bound via the isodiametric inequality.
     have hle : (2 ^ d / μ U) • μ ≤ (μH[d] : Measure E) := by
