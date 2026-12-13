@@ -39,10 +39,9 @@ For a measure `P : Measure[mΩ₀] Ω`, and another `mΩ : MeasurableSpace Ω`, 
 or `hm : mΩ ≤ mΩ₀` but `¬ SigmaFinite (P.trim hm)` (the latter never holds when `P` is a
 probability measure). When neither of these holds, in some sense the "user definition" of
 `P⸨s | mΩ⸩` should be considered "the" measurable function which satisfies `setLIntegral_condProb`
-(which is proven unique up to `P`-ae measurable equality in `ae_eq_condProb`). The actual definition
-is just used to show existence. However for (potential) convenience the actual definition assigns
-`P⸨s | mΩ⸩ := s.indicator 1` in the case when `s` is `mΩ`-measurable (which can be invoked using
-`condProb_of_measurableSet`).
+(which is proven unique up to `P`-ae measurable equality in `ae_eq_condProb`). However for
+(potential) convenience the actual definition assigns `P⸨s | mΩ⸩ := s.indicator 1` in the case when
+`s` is `mΩ`-measurable (which can be invoked using `condProb_of_measurableSet`).
 
 Note we do not use the common definition `P⸨s | mΩ⸩ := P⁻[s.indicator 1|mΩ]` since we want
 for Probability measures `P`, `P⸨s | ⊥⸩ = fun _ ↦ P s` unconditionally (see `condProb_bot`),
