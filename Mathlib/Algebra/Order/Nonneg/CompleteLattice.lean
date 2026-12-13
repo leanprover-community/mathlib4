@@ -107,7 +107,7 @@ noncomputable instance : ConditionallyCompleteLinearOrder (Nonneg M) := fast_ins
     exists_isLUB_of_nonempty_bddAbove _ hs hb := ⟨_, Nonneg.isLUB_sSup hs hb⟩
     exists_isGLB_of_nonempty_bddBelow _ hs _ := ⟨_, Nonneg.isGLB_sInf hs⟩
     csSup_of_not_bddAbove _ hb := by rw [sSup_of_not_bddAbove hb, sSup_empty]
-    csInf_of_not_bddBelow _ hb := absurd (OrderBot.bddBelow _) hb }
+    csInf_of_not_bddBelow _ hb := absurd OrderBot.bddBelow hb }
 
 noncomputable instance : ConditionallyCompleteLinearOrderBot (Nonneg M) where
 
