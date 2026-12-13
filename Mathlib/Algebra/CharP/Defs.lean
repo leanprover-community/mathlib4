@@ -355,7 +355,7 @@ instance charP_prime (p) [ExpChar R p] [Fact p.Prime] : CharP R p :=
 /-- The characteristic is zero if the exponential characteristic is one. -/
 instance charZero_of_expChar_one [ExpChar R 1] : CharZero R := (expChar_one_iff _).mp ‹_›
 
-@[deprecated (since := "2026-12-13")] alias charZero_of_expChar_one' := charZero_of_expChar_one'
+@[deprecated (since := "2026-12-13")] alias charZero_of_expChar_one' := charZero_of_expChar_one
 
 lemma expChar_ne_zero (p : ℕ) [hR : ExpChar R p] : p ≠ 0 := by
   cases hR
