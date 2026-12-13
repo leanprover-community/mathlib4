@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.Perm.Option
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Permutations of `Fin n`
 -/
@@ -70,9 +73,19 @@ theorem Finset.univ_perm_fin_succ {n : ℕ} :
         Equiv.Perm.decomposeFin.symm.toEmbedding :=
   (Finset.univ_map_equiv_to_embedding _).symm
 
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_castSucc {n : ℕ} (σ : Perm (Fin n)) (i : Fin n) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb i.castSucc = (σ i).castSucc :=
+  σ.viaFintypeEmbedding_apply_image Fin.castSuccEmb i
+
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fin n)) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb (Fin.last n) = Fin.last n :=
+  σ.viaFintypeEmbedding_apply_notMem_range _ (by simp)
+
 section CycleRange
 
-/-! ### `cycleRange` section
+/-! ## `cycleRange` section
 
 Define the permutations `Fin.cycleRange i`, the cycle `(0 1 2 ... i)`.
 -/
@@ -320,7 +333,7 @@ end CycleRange
 
 section cycleIcc
 
-/-! ### The permutation `cycleIcc`
+/-! ## The permutation `cycleIcc`
 
 In this section, we define the permutation `cycleIcc i j`, which is the cycle `(i i+1 .... j)`
 leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged when `i ≤ j` and returning the dummy value `id`

@@ -355,7 +355,7 @@ def fromGlued : 𝒰.gluedCover.glued ⟶ X := by
 
 @[simp, reassoc]
 theorem ι_fromGlued (x : 𝒰.I₀) : 𝒰.gluedCover.ι x ≫ 𝒰.fromGlued = 𝒰.f x :=
-  Multicoequalizer.π_desc _ _ _ _ _
+  Multicoequalizer.π_desc ..
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem fromGlued_injective : Function.Injective 𝒰.fromGlued := by
@@ -432,7 +432,8 @@ instance : IsIso 𝒰.fromGlued :=
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
-/-- Given an open cover of `X`, and a morphism `𝒰.X x ⟶ Y` for each open subscheme in the cover,
+/--
+Given an open cover of `X`, and a morphism `𝒰.X x ⟶ Y` for each open subscheme in the cover,
 such that these morphisms are compatible in the intersection (pullback), we may glue the morphisms
 together into a morphism `X ⟶ Y`.
 
@@ -505,8 +506,9 @@ the set of elements containing `x` is directed (and hence the name).
 
 For such a diagram, we can glue them directly since the gluing conditions are always satisfied.
 The intended usage is to provide the following instances:
-- `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
-- `(F ⋙ forget).IsLocallyDirected`
+
+* `∀ {i j} (f : i ⟶ j), IsOpenImmersion (F.map f)`
+* `(F ⋙ forget).IsLocallyDirected`
 
 and to directly use the `colimit` API.
 Also see `AlgebraicGeometry.Scheme.IsLocallyDirected.openCover` for the open cover of the `colimit`.
@@ -645,7 +647,8 @@ variable [Small.{u} J]
 local notation3:max "↓"j:arg => Equiv.symm (equivShrink _) j
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The glue data associated to a locally directed diagram.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -716,7 +719,8 @@ lemma glueDataι_naturality {i j : Shrink.{u} J} (f : ↓i ⟶ ↓j) :
   simp [← cancel_mono (Opens.ι _), V]
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -729,7 +733,8 @@ def cocone : Cocone F where
       glueDataι_naturality, Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram is a colimit.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.
@@ -746,7 +751,7 @@ def isColimit : IsColimit (cocone F) where
     simp)
   fac s j := by
     refine (Category.assoc _ _ _).trans ?_
-    conv_lhs => enter [2]; tactic => exact Multicoequalizer.π_desc _ _ _ _ _
+    conv_lhs => enter [2]; tactic => exact Multicoequalizer.π_desc ..
     simp
   uniq s m hm := Multicoequalizer.hom_ext _ _ _ fun i ↦ by
     simp [← hm ↓i, cocone, reassoc_of% glueDataι_naturality]
@@ -754,7 +759,8 @@ def isColimit : IsColimit (cocone F) where
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- (Implementation detail)
+/--
+(Implementation detail)
 The cocone associated to a locally directed diagram is a colimit as locally ringed spaces.
 
 One usually does not want to use this directly, and instead use the generic `colimit` API.

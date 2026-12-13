@@ -12,6 +12,9 @@ public import Mathlib.Topology.Compactification.StoneCech
 
 import Mathlib.Topology.Separation.Collapse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Compact Hausdorff Spaces
 

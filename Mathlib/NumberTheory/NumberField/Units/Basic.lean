@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Units of a number field
 
@@ -24,7 +27,6 @@ field `K` and its torsion subgroup.
 
 * `NumberField.isUnit_iff_norm`: an algebraic integer `x : 𝓞 K` is a unit if and only if
   `|norm ℚ x| = 1`.
-
 * `NumberField.Units.mem_torsion`: a unit `x : (𝓞 K)ˣ` is torsion iff `w x = 1` for all infinite
   places `w` of `K`.
 
@@ -46,7 +48,7 @@ section Rat
 set_option backward.isDefEq.respectTransparency false in
 theorem Rat.RingOfIntegers.isUnit_iff {x : 𝓞 ℚ} : IsUnit x ↔ (x : ℚ) = 1 ∨ (x : ℚ) = -1 := by
   simp_rw [(isUnit_map_iff (Rat.ringOfIntegersEquiv : 𝓞 ℚ →+* ℤ) x).symm, Int.isUnit_iff,
-    RingEquiv.coe_toRingHom, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
+    RingHom.coe_coe, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
     Subtype.coe_injective.eq_iff]; rfl
 
 end Rat

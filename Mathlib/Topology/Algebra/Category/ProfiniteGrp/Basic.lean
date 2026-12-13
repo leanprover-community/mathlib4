@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Category.Profinite.Basic
 public import Mathlib.Topology.Separation.Connected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of Profinite Groups
 
@@ -21,12 +24,9 @@ disconnected.
 ## Main definitions and results
 
 * `ProfiniteGrp` is the category of profinite groups.
-
 * `ProfiniteGrp.pi` : An arbitrary product of profinite groups is also a profinite group.
-
 * `ofFiniteGrp` : A `FiniteGrp` when given the discrete topology can be considered as a
   profinite group.
-
 * `ofClosedSubgroup` : A closed subgroup of a profinite group is profinite.
 -/
 
@@ -297,7 +297,6 @@ end ProfiniteGrp
 In this section, we construct limits in the category of profinite groups.
 
 * `ProfiniteGrp.limitCone` : The explicit limit cone in `ProfiniteGrp`.
-
 * `ProfiniteGrp.limitConeIsLimit`: `ProfiniteGrp.limitCone` is a limit cone.
 -/
 

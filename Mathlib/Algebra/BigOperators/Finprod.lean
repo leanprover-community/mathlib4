@@ -14,6 +14,9 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Module.End
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite products and sums over types and sets
 
@@ -35,14 +38,12 @@ Definitions in this file:
 
 * `finsum f : M` : the sum of `f x` as `x` ranges over the support of `f`, if it's finite.
   Zero otherwise.
-
 * `finprod f : M` : the product of `f x` as `x` ranges over the multiplicative support of `f`, if
   it's finite. One otherwise.
 
 ## Notation
 
 * `∑ᶠ i, f i` and `∑ᶠ i : α, f i` for `finsum f`
-
 * `∏ᶠ i, f i` and `∏ᶠ i : α, f i` for `finprod f`
 
 This notation works for functions `f : p → M`, where `p : Prop`, so the following works:
