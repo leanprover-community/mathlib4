@@ -5,11 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-public import Mathlib.Algebra.Homology.Embedding.ExtendLimits
 public import Mathlib.Algebra.Homology.Embedding.Splitting
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
+
+import Mathlib.Algebra.Homology.Embedding.ExtendLimits
 
 /-!
 # Horseshoe

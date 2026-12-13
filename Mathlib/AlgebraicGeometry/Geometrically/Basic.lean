@@ -6,8 +6,11 @@ Authors: Timo Kraenzle, Judith Ludwig, Bryan Wang, Christian Merten,
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Properties
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Geometrically-`P` schemes over a field
@@ -22,8 +25,8 @@ morphism `Spec K ⟶ Y`, the base change `X ×[Y] Spec K` satisfies `P`.
 
 ## Main definitions and results
 
-- `AlgebraicGeometry.geometrically`: The morphism property of geometrically-`P` morphisms
-- `AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField`: `f : X ⟶ Y` is
+* `AlgebraicGeometry.geometrically`: The morphism property of geometrically-`P` morphisms
+* `AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField`: `f : X ⟶ Y` is
   geometrically-`P` if and only if for every `y : Y`, the fiber `f ⁻¹ {y}` is geometrically-`P`
   over `Spec κ(y)`.
 
@@ -114,7 +117,7 @@ lemma geometrically_iff_forall_fiberToSpecResidueField :
   apply H y (Spec.map φ) p snd
   simp only [Scheme.SpecToEquivOfField, Equiv.coe_fn_symm_mk] at h
   refine .flip (.of_bot (.flip ?_) ?_ (IsPullback.of_hasPullback f (Y.fromSpecResidueField y)).flip)
-  · convert! h
+  · convert h
     simp [p]
   · simp [p, Scheme.Hom.fiberToSpecResidueField]
 

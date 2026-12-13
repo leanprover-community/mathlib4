@@ -5,11 +5,12 @@ Authors: David Loeffler
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.InfiniteSum
-public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
+
+import Mathlib.Algebra.Order.BigOperators.Expect
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Tannery's theorem
@@ -38,6 +39,7 @@ measure-theoretic result, e.g. `G` is not assumed to be an `ℝ`-vector space or
 and the limit is along an arbitrary filter rather than `atTop ℕ`.)
 
 See also:
+
 * `MeasureTheory.tendsto_integral_of_dominated_convergence` (for general integrals, but
   with more assumptions on `G`)
 * `continuous_tsum` (continuity of infinite sums in a parameter)

@@ -8,7 +8,6 @@ module
 public import Mathlib.RingTheory.WittVector.Identities
 
 /-!
-
 # Witt vectors over a domain
 
 This file builds to the proof `WittVector.instIsDomain`,
@@ -30,11 +29,9 @@ the 0th component of which must be nonzero.
 
 * `WittVector.iterate_verschiebung_mul_coeff` : an identity from [Haze09]
 * `WittVector.instIsDomain`
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -48,14 +45,13 @@ local notation "𝕎" => WittVector p -- type as `\bbW`
 ## The `shift` operator
 -/
 
-
 /--
 `WittVector.verschiebung` translates the entries of a Witt vector upward, inserting 0s in the gaps.
 `WittVector.shift` does the opposite, removing the first entries.
 This is mainly useful as an auxiliary construction for `WittVector.verschiebung_nonzero`.
 -/
 def shift (x : 𝕎 R) (n : ℕ) : 𝕎 R :=
-  @mk' p R fun i => x.coeff (n + i)
+  mk p fun i => x.coeff (n + i)
 
 theorem shift_coeff (x : 𝕎 R) (n k : ℕ) : (x.shift n).coeff k = x.coeff (n + k) :=
   rfl
@@ -100,7 +96,6 @@ If `R` is an integral domain, then so is `𝕎 R`.
 This argument is adapted from
 <https://math.stackexchange.com/questions/4117247/ring-of-witt-vectors-over-an-integral-domain/4118723#4118723>.
 -/
-
 
 instance [CharP R p] [NoZeroDivisors R] : NoZeroDivisors (𝕎 R) :=
   ⟨fun {x y} => by

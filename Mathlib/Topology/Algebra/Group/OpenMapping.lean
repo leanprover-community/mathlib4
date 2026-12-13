@@ -5,8 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Algebra.Group.Pointwise
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Open mapping theorem for morphisms of topological groups
 

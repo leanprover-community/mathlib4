@@ -9,8 +9,13 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.Monoid.NatCast
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.Sigma.Basic
-public import Batteries.Tactic.Lint.TypeClass
 public import Mathlib.Util.CompileInductive
+
+import Batteries.Linter.TypeClass
+import Batteries.Tactic.SeqFocus
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # A computable model of ZFA without infinity
@@ -18,19 +23,21 @@ public import Mathlib.Util.CompileInductive
 In this file we define finite hereditary lists. This is useful for calculations in naive set theory.
 
 We distinguish two kinds of ZFA lists:
+
 * Atoms. Directly correspond to an element of the original type.
 * Proper ZFA lists. Can be thought of (but are not implemented) as a list of ZFA lists (not
   necessarily proper).
 
 For example, `Lists ℕ` contains stuff like `23`, `[]`, `[37]`, `[1, [[2], 3], 4]`.
 
-## Implementation note
+## Implementation notes
 
 As we want to be able to append both atoms and proper ZFA lists to proper ZFA lists, it's handy that
 atoms and proper ZFA lists belong to the same type, even though atoms of `α` could be modelled as
 `α` directly. But we don't want to be able to append anything to atoms.
 
 This calls for a two-step definition of ZFA lists:
+
 * First, define ZFA prelists as atoms and proper ZFA prelists. Those proper ZFA prelists are defined
   by inductive appending of (not necessarily proper) ZFA lists.
 * Second, define ZFA lists by rubbing out the distinction between atoms and proper lists.
@@ -46,7 +53,6 @@ This calls for a two-step definition of ZFA lists:
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 

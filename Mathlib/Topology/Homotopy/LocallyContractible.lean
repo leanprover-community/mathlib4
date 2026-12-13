@@ -5,10 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Topology.Homotopy.Contractible
-public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Homotopy.Contractible
 
 /-!
 # Strongly locally contractible spaces
@@ -41,7 +39,7 @@ This file defines `LocallyContractibleSpace` and `StronglyLocallyContractibleSpa
 
 ## Notes
 
-**Terminology:** The classical definition of *locally contractible* (LC) requires that for every
+**Terminology:** The classical definition of _locally contractible_ (LC) requires that for every
 point `x` and neighborhood `U ∋ x`, there exists a neighborhood `V ∋ x` with `V ⊆ U` such that the
 inclusion `V ↪ U` is null-homotopic. The definition here is **strictly stronger**: we require
 contractible neighborhoods to form a neighborhood basis. This is often called **strongly locally
