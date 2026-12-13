@@ -411,14 +411,13 @@ theorem primitiveRoots_one : primitiveRoots 1 R = {(1 : R)} := by
   · rwa [mem_primitiveRoots zero_lt_one, IsPrimitiveRoot.one_right_iff] at hx
 
 theorem neZero' {n : ℕ} [NeZero n] (hζ : IsPrimitiveRoot ζ n) : NeZero ((n : ℕ) : R) := by
-  set p := ringChar R
+  let p := ringChar R
   have := ringChar.charP R
   refine .of_not_dvd R (p := p) fun hpn ↦ ?_
   obtain ⟨n, rfl⟩ := hpn
   have h : p ≠ 0 ∧ n ≠ 0 := by aesop
   have : NeZero p := .mk h.1
   have hp : Fact p.Prime := CharP.char_is_prime_of_pos R p
-  have : ExpChar R p := inferInstance
   refine (hζ.pow_ne_one_of_pos_of_lt h.2 (lt_mul_of_one_lt_left (by grind) hp.out.one_lt) <|
     frobenius_inj R p ?_).elim
   rw [frobenius_def, ← pow_mul', hζ.pow_eq_one, map_one]
