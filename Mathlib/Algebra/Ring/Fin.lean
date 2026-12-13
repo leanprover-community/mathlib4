@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Data.Fin.Tuple.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rings and `Fin`
 
@@ -19,7 +22,6 @@ This file collects some basic results involving rings and the `Fin` type
 -/
 
 @[expose] public section
-
 
 /-- The product over `Fin 2` of some rings is just the Cartesian product of these rings. -/
 @[simps]

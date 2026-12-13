@@ -100,7 +100,7 @@ Note: This linter can be disabled with `set_option linter.style.admit false`
 #guard_msgs in
 example : True ∧ True := by
   have : True := by
-    · admit
+    admit
   let foo : Nat := by admit
   refine ⟨?_, ?_⟩
   · admit
@@ -177,6 +177,23 @@ Note: This linter can be disabled with `set_option linter.style.native false`
 example : 1 + 1 = 2 := by decide (config := { native := true, kernel := false })
 
 set_option linter.style.native false
+
+set_option linter.style.includeStr true
+/--
+warning: Using `include_str` is not allowed in mathlib.
+
+This is because the cache and Lake only track the Lean imports of any given module. If the module reads a file via `include_str` and that file is changed, `cache get` gives stale outputs for the module, and `lake build` fails to detect that the module should be rebuilt.
+
+Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
+
+Note: This linter can be disabled with `set_option linter.style.includeStr false`
+-/
+#guard_msgs in
+example : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.includeStr false in
+-- This is quiet because `linter.style.includeStr` is false.
+example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
 /--

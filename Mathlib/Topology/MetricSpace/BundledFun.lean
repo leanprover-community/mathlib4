@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Basic.Rel
 public import Mathlib.Data.Finset.Lattice.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudometrics as bundled functions
 
@@ -102,7 +105,7 @@ instance [AddZeroClass R] [SemilatticeSup R] [AddLeftMono R] [AddRightMono R] :
       intro x y z
       simp only [sup_le_iff]
       refine ⟨(d.triangle x y z).trans ?_, (d'.triangle x y z).trans ?_⟩ <;>
-      apply add_le_add <;> simp
+      gcongr <;> simp
   }
 
 @[simp, push_cast]
