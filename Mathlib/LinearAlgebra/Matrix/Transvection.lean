@@ -401,24 +401,15 @@ theorem listTransvecCol_mul_last_col (hM : IsUnit (M (inr unit) (inr unit))) (i 
     ∀ k : ℕ,
       k ≤ r →
         (((listTransvecCol M).drop k).prod * M) (inl i) (inr unit) =
-          if k ≤ i then 0 else M (inl i) (inr unit) by
-    simpa [List.drop] using H 0
+          if k ≤ i then 0 else M (inl i) (inr unit) by simpa using H 0
   intro k hk
   induction hk using Nat.decreasingInduction with
   | of_succ n hn IH =>
     have hn' : n < (listTransvecCol M).length := by simpa using hn
-    let n' : Fin r := ⟨n, hn⟩
-    rw [List.drop_eq_getElem_cons hn']
-    have A :
-      (listTransvecCol M)[n] =
-        transvection (inl n') (inr unit)
-          (-M (inl n') (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ) :=
-      listTransvecCol_getElem M hn'
-    simp only [Matrix.mul_assoc, A, List.prod_cons]
-    by_cases h : n' = i
-    · have hni : n = i := by grind
-      simp [h, IH, ← hni, listTransvecCol_mul_last_row_drop _ _ hn, mul_assoc,
-        Ring.inverse_mul_cancel _ hM]
+    rw [List.drop_eq_getElem_cons hn', List.prod_cons, Matrix.mul_assoc, listTransvecCol_getElem]
+    by_cases h : n = i
+    · subst h
+      simp [IH, listTransvecCol_mul_last_row_drop _ _ hn, mul_assoc, Ring.inverse_mul_cancel _ hM]
     · grind [transvection_mul_apply_of_ne]
   | self => simp [List.drop_eq_nil_of_le]
 
@@ -453,25 +444,18 @@ theorem mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit))) (i 
         (M * ((listTransvecRow M).take k).prod) (inr unit) (inl i) =
           if k ≤ i then M (inr unit) (inl i) else 0 by
     rw [← List.take_length (l := listTransvecRow M), length_listTransvecRow]
-    have : ¬r ≤ i := by simp
-    simpa only [this, ite_eq_right_iff] using! H r le_rfl
+    grind
   intro k hk
   induction k with
   | zero => simp
   | succ n IH =>
     have hnr : n < r := hk
-    let n' : Fin r := ⟨n, hnr⟩
-    have A :
-      (listTransvecRow M)[n]? =
-        ↑(transvection (inr unit) (inl n')
-        (-M (inr unit) (inl n') * (M (inr unit) (inr unit))⁻¹ʳ)) := by
-      rw [List.getElem?_eq_getElem (by simpa using hnr), listTransvecRow_getElem]
-    simp only [List.take_add_one, A, ← Matrix.mul_assoc, List.prod_append, Matrix.mul_one,
-      List.prod_cons, List.prod_nil, Option.toList_some]
-    by_cases h : n' = i
-    · have hni : n = i := by grind
-      simp [h, mul_listTransvecRow_last_col_take _ _ hnr.le, IH hnr.le,
-        mul_assoc, Ring.inverse_mul_cancel _ hM, ← hni]
+    rw [List.take_add_one, List.getElem?_eq_getElem (by simpa using hnr), listTransvecRow_getElem]
+    simp only [Option.toList_some, List.prod_append, List.prod_cons, List.prod_nil, mul_one,
+      ← Matrix.mul_assoc]
+    by_cases h : n = i
+    · subst h
+      simp [mul_listTransvecRow_last_col_take, hnr.le, IH, mul_assoc, Ring.inverse_mul_cancel _ hM]
     · grind [mul_transvection_apply_of_ne]
 
 /-- Multiplying by all the matrices either in `listTransvecCol M` and `listTransvecRow M` kills
