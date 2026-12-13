@@ -83,6 +83,10 @@ lemma tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBounded
     tendsto_birkhoffAverage_apply_sub_birkhoffAverage ℝ f x
       (hfg.subset (Set.range_comp_subset_range _ _)) ((tendsto_add_atTop_nat 1).comp hu)
 
+@[deprecated (since := "2026-12-13")]
+alias tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBoundedUnder :=
+  tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBounded
+
 end NormedAddCommGroup
 
 section KrylovBogolyubov
