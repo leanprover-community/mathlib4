@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Representation of `log⁺` as a Circle Average
 

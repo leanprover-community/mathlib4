@@ -17,11 +17,10 @@ This can be defined independently of `R` and of most Lie-Rinehart algebra axioms
 ## Main definitions/statements
 
 * We define `StrictLieRinehartIdeal` to be an `A`-submodule of `L` forming an ideal under the Lie
-bracket, and acting trivially on `A`.
-
+  bracket, and acting trivially on `A`.
 * The inverse image of a strict Lie-Rinehart ideal under a Lie-Rinehart algebra homomorphism over
-`f : L₁ →ₗ⁅.id R A⁆ L₂` is a strict Lie-Rinehart ideal. In particular the kernel of such an `f`
-is a strict ideal.
+  `f : L₁ →ₗ⁅.id R A⁆ L₂` is a strict Lie-Rinehart ideal. In particular the kernel of such an `f`
+  is a strict ideal.
 
 ## Remark on strictness
 
@@ -33,10 +32,9 @@ ideals exist, see [albuquerque_barreiro_calderon_sanchez_2021].
 ## References
 
 * [J. L. Castiglioni, X. García-Martínez, M. Ladra,
-  *Universal central extensions of Lie-Rinehart algebras*][castiglioni_garcia-martinez_ladra_2018]
+  _Universal central extensions of Lie-Rinehart algebras_][castiglioni_garcia-martinez_ladra_2018]
 * [H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
-  *Split Lie-Rinehart algebras*][albuquerque_barreiro_calderon_sanchez_2021]
-
+  _Split Lie-Rinehart algebras_][albuquerque_barreiro_calderon_sanchez_2021]
 -/
 
 public section
@@ -131,7 +129,10 @@ instance lieRing {s : StrictLieRinehartIdeal A L} : LieRing s where
   leibniz_lie _ _ _ := by simp
 
 @[simp]
-lemma coe_bracket {s : StrictLieRinehartIdeal A L} (x y : s) : ⁅x, y⁆ = ⁅(x : L), (y : L)⁆ := rfl
+lemma subtypeVal_bracket {s : StrictLieRinehartIdeal A L} (x y : s) : ⁅x, y⁆ = ⁅(x : L), (y : L)⁆ :=
+  rfl
+
+@[deprecated (since := "2026-11-24")] alias coe_bracket := subtypeVal_bracket
 
 section LieModule
 
@@ -141,8 +142,10 @@ instance : Bracket s M where
   bracket x m := ⁅(x : L), m⁆
 
 @[simp]
-theorem bracket_coe (x : s) (m : M) : ⁅x, m⁆ = ⁅(x : L), m⁆ :=
+theorem bracket_subtypeVal (x : s) (m : M) : ⁅x, m⁆ = ⁅(x : L), m⁆ :=
   rfl
+
+@[deprecated (since := "2026-11-24")] alias bracket_coe := bracket_subtypeVal
 
 instance : IsLieTower s L M where
   leibniz_lie x y m := leibniz_lie x.val y m
@@ -198,9 +201,8 @@ variable {M : Type*} [AddCommGroup M] [LieRingModule L M] [Module R M] [LieModul
 /-- Given a Lie-Rinehart algebra `L` containing a strict Lie-Rinehart ideal `s ⊆ L`, together with a
 Lie module `M` over `L`, we may regard `M` as a Lie module over `s` by restriction. -/
 instance lieModule {s : StrictLieRinehartIdeal A L} : LieModule R s M where
-  smul_lie t x m := by
-    rw [bracket_coe, Submodule.coe_smul_of_tower, smul_lie, bracket_coe]
-  lie_smul t x m := by simp only [bracket_coe, lie_smul]
+  smul_lie t x m := by simp
+  lie_smul t x m := by simp
 
 end LieModule
 

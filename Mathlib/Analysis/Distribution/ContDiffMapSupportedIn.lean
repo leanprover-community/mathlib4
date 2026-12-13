@@ -50,6 +50,7 @@ larger space of test functions.
 ## Notation
 
 In the `Distributions` scope, we introduce the following notations:
+
 - `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
   which vanish outside of `K`.
 - `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
@@ -59,7 +60,7 @@ In the `Distributions` scope, we introduce the following notations:
 - `N[𝕜; F]_{K, i}` (or simply `N[𝕜]_{K, i}`): the `𝕜`-seminorm on `𝓓_{K}(E, F)`
   given by the sup-norm of the `i`-th derivative.
 
-## Implementation details
+## Implementation notes
 
 * The technical choice of spelling `EqOn f 0 Kᶜ` in the definition, as opposed to `tsupport f ⊆ K`
   is to make rewriting `f x` to `0` easier when `x ∉ K`.
@@ -156,6 +157,10 @@ instance toContDiffMapSupportedInClass :
 
 variable {E F F'}
 
+/-- Reinterpret a continuously differentiable map supported in a compact  `f : 𝓓^{n}_{K}(E, F)`
+as a continuous bounded map `E →ᵇ F`. -/
+def toBoundedContinuousFunction (f : 𝓓^{n}_{K}(E, F)) : E →ᵇ F := .ofClass f
+
 protected theorem contDiff (f : 𝓓^{n}_{K}(E, F)) : ContDiff ℝ n f := map_contDiff f
 protected theorem zero_on_compl (f : 𝓓^{n}_{K}(E, F)) : EqOn f 0 Kᶜ := map_zero_on_compl f
 protected theorem compact_supp (f : 𝓓^{n}_{K}(E, F)) : HasCompactSupport f :=
@@ -190,7 +195,12 @@ theorem copy_eq (f : 𝓓^{n}_{K}(E, F)) (f' : E → F) (h : f' = f) : f.copy f'
 
 @[simp]
 theorem coe_toBoundedContinuousFunction (f : 𝓓^{n}_{K}(E, F)) :
-    (f : BoundedContinuousFunction E F) = (f : E → F) := rfl
+    ⇑f.toBoundedContinuousFunction = (f : E → F) := rfl
+
+@[simp]
+theorem toBoundedContinuousFunction_injective :
+    Function.Injective (toBoundedContinuousFunction : 𝓓^{n}_{K}(E, F) → E →ᵇ F) :=
+  fun f g h ↦ by ext; simp [← coe_toBoundedContinuousFunction, h]
 
 section AddCommGroup
 
@@ -295,13 +305,13 @@ as a `𝕜`-linear map.
 
 This is subsumed by `toBoundedContinuousFunctionCLM`, which also bundles the continuity. -/
 noncomputable def toBoundedContinuousFunctionLM : 𝓓^{n}_{K}(E, F) →ₗ[𝕜] E →ᵇ F where
-  toFun f := f
+  toFun := toBoundedContinuousFunction
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 @[simp]
 lemma toBoundedContinuousFunctionLM_apply (f : 𝓓^{n}_{K}(E, F)) :
-    toBoundedContinuousFunctionLM 𝕜 f = f :=
+    toBoundedContinuousFunctionLM 𝕜 f = f.toBoundedContinuousFunction :=
   rfl
 
 lemma toBoundedContinuousFunctionLM_eq_of_scalars (𝕜' : Type*) [NontriviallyNormedField 𝕜']
@@ -334,9 +344,10 @@ open scoped Classical in
 `𝓓^{n₁}_{K₁}(E, F)` inside `𝓓^{n₂}_{K₂}(E, F)`. Otherwise, this is the zero map.
 
 This is in fact continuous (see `monoCLM`). Furthermore:
+
 * it is a topological embedding when `n₁ = n₂` and `K₁ ⊆ K₂` (not in Mathlib as of March 2026).
 * it maps bounded sets to compact sets when `n₁ ≥ n₂ + 1` and `K₁ ⊆ K₂` (not in Mathlib as of
-March 2026).
+  March 2026).
 
 The parameters `n₁, n₂, K₁, K₂` are implicit as they can often be inferred from context, or
 specified by a type ascription.
@@ -705,7 +716,7 @@ theorem norm_apply_le_seminorm {f : 𝓓^{n}_{K}(E, F)} {x : E} :
   exact norm_iteratedFDeriv_apply_le_seminorm 𝕜 zero_le
 
 theorem norm_toBoundedContinuousFunction (f : 𝓓^{n}_{K}(E, F)) :
-    ‖(f : E →ᵇ F)‖ = N[𝕜]_{K, n, 0} f := by
+    ‖f.toBoundedContinuousFunction‖ = N[𝕜]_{K, n, 0} f := by
   simp [BoundedContinuousFunction.norm_eq_iSup_norm,
     ContDiffMapSupportedIn.seminorm_apply, structureMapCLM_apply]
 
@@ -733,7 +744,7 @@ protected noncomputable def mkCLM (A : 𝓓^{n₁}_{K₁}(E, F) → E → F')
       · exact ⟨∅, 0, fun f ↦ by
           simp [ContDiffMapSupportedIn.seminorm_eq_bot_of_gt 𝕜 (not_le.1 hi)]⟩ }
 
-/-- Define a continous `𝕜`-linear map fom `𝓓^{n}_{K}(E, F)` to a normed space. -/
+/-- Define a continuous `𝕜`-linear map from `𝓓^{n}_{K}(E, F)` to a normed space. -/
 protected noncomputable def mkCLMtoNormedSpace {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] (A : 𝓓^{n}_{K}(E, F) → G)
     (hadd : ∀ f g, A (f + g) = A f + A g)
@@ -759,7 +770,7 @@ noncomputable def toBoundedContinuousFunctionCLM : 𝓓^{n}_{K}(E, F) →L[𝕜]
 
 @[simp]
 lemma toBoundedContinuousFunctionCLM_apply (f : 𝓓^{n}_{K}(E, F)) :
-    toBoundedContinuousFunctionCLM 𝕜 f = f :=
+    toBoundedContinuousFunctionCLM 𝕜 f = f.toBoundedContinuousFunction :=
   rfl
 
 lemma toBoundedContinuousFunctionCLM_eq_of_scalars (𝕜' : Type*) [NontriviallyNormedField 𝕜']
@@ -830,9 +841,10 @@ theorem seminorm_monoLM_eq {i : ℕ} (h₁ : n₁ = n₂) (h₂ : K₁ ≤ K₂)
 `𝓓^{n₁}_{K₁}(E, F)` inside `𝓓^{n₂}_{K₂}(E, F)`. Otherwise, this is the zero map.
 
 Furthermore:
+
 * it is a topological embedding when `n₁ = n₂` and `K₁ ⊆ K₂` (not in Mathlib as of March 2026).
 * it maps bounded sets to compact sets when `n₁ ≥ n₂ + 1` and `K₁ ⊆ K₂` (not in Mathlib as of
-March 2026).
+  March 2026).
 
 The parameters `n₁, n₂, K₁, K₂` are implicit as they can often be inferred from context, or
 specified by a type ascription.
@@ -841,8 +853,8 @@ noncomputable def monoCLM :
     𝓓^{n₁}_{K₁}(E, F) →L[𝕜] 𝓓^{n₂}_{K₂}(E, F) where
   toLinearMap := monoLM 𝕜
   cont := show Continuous (monoLM 𝕜) by
-    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _)
-      (ContDiffMapSupportedIn.withSeminorms _ _ _ _ _) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
+    refine continuous_of_isBounded (ContDiffMapSupportedIn.withSeminorms ..)
+      (ContDiffMapSupportedIn.withSeminorms ..) _ (fun i ↦ ⟨{i}, 1, fun f ↦ ?_⟩)
     simpa using seminorm_monoLM_le 𝕜 f
 
 open scoped Classical in
@@ -1056,7 +1068,7 @@ noncomputable def bilinLeftCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {g : E
 where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
-    exact (B.bilinearRestrictScalars ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
+    exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
   case hsupp => simp only [φ.zero_on_compl hx, Pi.zero_apply, map_zero, zero_apply]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
@@ -1073,7 +1085,7 @@ where finally
       ‖iteratedFDeriv ℝ k (fun y ↦ B (φ y) (g y)) x‖
         ≤ ‖B‖ * ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) * ‖iteratedFDeriv ℝ i φ x‖ *
             ‖iteratedFDeriv ℝ (k - i) g x‖ := by
-          simpa using (B.bilinearRestrictScalars ℝ).norm_iteratedFDeriv_le_of_bilinear
+          simpa using (B.bilinearRestrictScalars ℝ ℝ).norm_iteratedFDeriv_le_of_bilinear
             φ.contDiff hg x (mod_cast hk)
       _ ≤ ‖B‖ * ∑ i ∈ Finset.range (k + 1), (k.choose i : ℝ) *
             ((Finset.Iic k).sup fun m ↦ N[𝕜]_{K, n, m}) φ * ‖C₀‖ := by

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Finset.Lattice.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Irreducible and prime elements in an order
 
@@ -32,13 +35,11 @@ Both hold for all (non-minimal) elements in a linear order.
 
 @[expose] public section
 
-
 open Finset OrderDual
 
 variable {ι α : Type*}
 
 /-! ### Irreducible and prime elements -/
-
 
 section SemilatticeSup
 

@@ -5,9 +5,10 @@ Authors: Charlie Conneen, Pablo Donato, Klaus Gy
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.CategoryTheory.Subobject.Presheaf
+
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
 /-!
 # Subobject Classifier
@@ -23,7 +24,6 @@ https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean
 Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.Subobject.Classifier C` is the data of a subobject classifier in `C`.
-
 * `CategoryTheory.HasSubobjectClassifier C` says that there is at least one subobject classifier.
   `Ω C` denotes a choice of subobject classifier.
 
@@ -31,7 +31,6 @@ Let `C` refer to a category with a terminal object.
 
 * It is a theorem that the truth morphism `⊤_ C ⟶ Ω C` is a (split, and therefore regular)
   monomorphism, simply because its source is the terminal object.
-
 * An instance of `IsRegularMonoCategory C` is exhibited for any category with a subobject
   classifier.
 
@@ -41,14 +40,13 @@ Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.SubobjectRepresentableBy.classifier`: any representation `Ω` of
   `CategoryTheory.Subobject.presheaf C` is a subobject classifier in `C`.
-
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
   `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of [MM92]).
 
 ## References
 
-* [S. MacLane and I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* [S. MacLane and I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
 -/
 
 @[expose] public section
@@ -74,6 +72,7 @@ namespace Subobject
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 An equivalent formulation replaces `Ω₀` with the terminal object.
 -/
 structure Classifier (C : Type u) [Category.{v} C] where
@@ -188,6 +187,7 @@ lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 commutes.
 -/
 @[reassoc]
@@ -217,6 +217,7 @@ instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 being a pullback for any monic `m` means that every monomorphism
 in `C` is the pullback of a regular monomorphism; since regularity
 is stable under base change, every monomorphism is regular.

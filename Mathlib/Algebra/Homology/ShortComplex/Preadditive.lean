@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.Homology
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homology of preadditive categories
 
@@ -175,7 +178,6 @@ instance leftHomologyFunctor_additive [HasKernels C] [HasCokernels C] :
 instance cyclesFunctor_additive [HasKernels C] [HasCokernels C] : (cyclesFunctor C).Additive where
 
 end LeftHomology
-
 
 section RightHomology
 

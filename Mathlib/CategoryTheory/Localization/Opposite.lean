@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Localization.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localization of the opposite category
 
@@ -15,7 +18,6 @@ is shown in this file that `L.op : Cᵒᵖ ⥤ Dᵒᵖ` is also a localization f
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

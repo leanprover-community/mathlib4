@@ -5,9 +5,13 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+
+import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Serre classes
@@ -17,13 +21,13 @@ Serre classes in `C` (also known as "Serre subcategories"). A Serre class is
 a property `P : ObjectProperty C` of objects in `C` which holds for a zero object,
 and is closed under subobjects, quotients and extensions.
 
-## Future work
+## TODO
 
 * Show that the localization of `C` with respect to a Serre class is an abelian category.
 
 ## References
 
-* [Jean-Pierre Serre, *Groupes d'homotopie et classes de groupes abéliens*][serre1958]
+* {cite "serre1958"}[Jean-Pierre Serre, _Groupes d'homotopie et classes de groupes abéliens_]
 -/
 
 public section

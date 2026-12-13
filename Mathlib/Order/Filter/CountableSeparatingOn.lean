@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Filter.CountableInter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filters with countable intersections and countable separating families
 
@@ -22,7 +25,7 @@ existence of a countable separating family satisfying this predicate by searchin
 
 ## Main definitions
 
-- `HasCountableSeparatingOn α p t`: a typeclass saying that there exists a countable set family
+* `HasCountableSeparatingOn α p t`: a typeclass saying that there exists a countable set family
   `S : Set (Set α)` such that all `s ∈ S` satisfy the predicate `p` and any two distinct points
   `x y ∈ t`, `x ≠ y`, can be separated by a set `s ∈ S`. For technical reasons, we formulate the
   latter property as "for all `x y ∈ t`, if `x ∈ s ↔ y ∈ s` for all `s ∈ S`, then `x = y`".
@@ -67,7 +70,7 @@ We formalize several versions of this theorem in
 `Filter.of_eventually_mem_of_forall_separating_preimage`, and
 `Filter.of_forall_separating_preimage`.
 
-## Keywords
+## Tags
 
 filter, countable
 -/
@@ -76,7 +79,7 @@ public section
 
 open Function Set Filter
 
-/-- We say that a type `α` has a *countable separating family of sets* satisfying a predicate
+/-- We say that a type `α` has a _countable separating family of sets_ satisfying a predicate
 `p : Set α → Prop` on a set `t` if there exists a countable family of sets `S : Set (Set α)` such
 that all sets `s ∈ S` satisfy `p` and any two distinct points `x y ∈ t`, `x ≠ y`, can be separated
 by `s ∈ S`: there exists `s ∈ S` such that exactly one of `x` and `y` belongs to `s`.

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Angles between points
 
@@ -21,7 +24,6 @@ This file defines unoriented angles in Euclidean affine spaces.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -152,7 +154,6 @@ nonrec theorem angle_le_pi (p₁ p₂ p₃ : P) : ∠ p₁ p₂ p₃ ≤ π :=
 
 /-- The angle ∠ABA at a point is `0`, unless `A = B`. -/
 theorem angle_self_of_ne (h : p ≠ p₀) : ∠ p p₀ p = 0 := angle_self <| vsub_ne_zero.2 h
-
 
 /-- If the angle ∠ABC at a point is π, the angle ∠BAC is 0. -/
 theorem angle_eq_zero_of_angle_eq_pi_left {p₁ p₂ p₃ : P} (h : ∠ p₁ p₂ p₃ = π) : ∠ p₂ p₁ p₃ = 0 := by

@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Finiteness.Quotient
 public import Mathlib.RingTheory.RamificationInertia.Inertia
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification index and inertia degree
 
@@ -19,6 +22,7 @@ the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extens
 ## Implementation notes
 
 Often the above theory is set up in the case where:
+
 * `R` is the ring of integers of a number field `K`,
 * `L` is a finite separable extension of `K`,
 * `S` is the integral closure of `R` in `L`,
@@ -33,7 +37,6 @@ In this file, `f` stands for the inertia degree of `P` over `p`, leaving `p` and
 -/
 
 @[expose] public section
-
 
 namespace Ideal
 
@@ -53,7 +56,8 @@ section DecEq
 
 variable {S₁ : Type*} [CommRing S₁] [Algebra R S₁]
 
-/-- The inertia degree of `P : Ideal S` lying over `p : Ideal R` is the degree of the
+/--
+The inertia degree of `P : Ideal S` lying over `p : Ideal R` is the degree of the
 extension `(S / P) : (R / p)`.
 
 We do not assume `P` lies over `p` in the definition; we return `0` instead.
@@ -122,11 +126,13 @@ set_option linter.deprecated.deprecatedTarget false in
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
 lemma inertiaDeg'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
-    inertiaDeg' p (P.comap e) = inertiaDeg' p P := by
+    inertiaDeg' p (P.comap (e : S →+* S₁)) = inertiaDeg' p P := by
   have he : (P.comap e).comap (algebraMap R S) = p ↔ P.comap (algebraMap R S₁) = p := by
-    rw [← comap_coe e, comap_comap, ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
+    rw [comap_comap, ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
   by_cases h : P.LiesOver p
-  · rw [inertiaDeg'_algebraMap, inertiaDeg'_algebraMap]
+  · have : (comap (e : S →+* S₁) P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
+    rw [inertiaDeg'_algebraMap, inertiaDeg'_algebraMap]
+    have : (comap e.toRingEquiv.toRingHom P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
     exact (Quotient.algEquivOfEqComap p e rfl).toLinearEquiv.finrank_eq
   · rw [inertiaDeg', dite_eq_right (fun eq => h ⟨(he.mp eq).symm⟩)]
     rw [inertiaDeg', dite_eq_right (fun eq => h ⟨eq.symm⟩)]
@@ -135,11 +141,10 @@ set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-03")] alias inertiaDeg_comap_eq := inertiaDeg'_comap_eq
 
 @[deprecated "Use `Ideal.inertiaDeg` instead." (since := "2026-08-14")]
-lemma inertiaDeg'_map_eq (P : Ideal S)
-    {E : Type*} [EquivLike E S S₁] [AlgEquivClass E R S S₁] (e : E) :
-    inertiaDeg' p (P.map e) = inertiaDeg' p P := by
-  rw [show P.map e = _ from map_comap_of_equiv (RingEquivClass.toRingEquiv e : S ≃+* S₁)]
-  exact p.inertiaDeg'_comap_eq (AlgEquivClass.toAlgEquiv e).symm P
+lemma inertiaDeg'_map_eq (P : Ideal S) (e : S ≃ₐ[R] S₁) :
+    inertiaDeg' p (P.map (e : S →+* S₁)) = inertiaDeg' p P := by
+  convert p.inertiaDeg'_comap_eq e.symm P
+  exact map_comap_of_equiv e.toRingEquiv
 
 set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-07-03")] alias inertiaDeg_map_eq := inertiaDeg'_map_eq

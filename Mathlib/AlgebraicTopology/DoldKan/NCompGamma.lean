@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.GammaCompN
 public import Mathlib.AlgebraicTopology.DoldKan.NReflectsIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The unit isomorphism of the Dold-Kan equivalence
 
 In order to construct the unit isomorphism of the Dold-Kan equivalence,
@@ -23,7 +26,6 @@ which reflects isomorphisms.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

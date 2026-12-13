@@ -6,8 +6,13 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.FieldTheory.Fixed
-public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.GroupTheory.GroupAction.OfQuotient
 public import Mathlib.RingTheory.Invariant.Defs
+
+import Mathlib.RingTheory.Ideal.GoingUp
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Invariant Extensions of Rings
@@ -57,21 +62,10 @@ section Quotient
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subring B H) where
-  smul := Quotient.lift (fun g x ↦ ⟨g • x, fun h ↦ by
-    simpa [mul_smul] using!
-      congr(g • $(x.property ⟨_, ‹H.Normal›.conj_inv_mem _ h.property g⟩))⟩) (by
-    rintro _ a ⟨⟨⟨b⟩, hb⟩, rfl⟩
-    ext c
-    simpa [mul_smul] using! congr(a • $(c.property ⟨b, hb⟩)))
-  one_smul b := Subtype.ext (one_smul G b.val)
-  mul_smul := Quotient.ind₂ fun _ _ _ ↦ Subtype.ext (mul_smul _ _ _)
-  smul_zero := Quotient.ind fun _ ↦ Subtype.ext (smul_zero _)
-  smul_add := Quotient.ind fun _ _ _ ↦ Subtype.ext (smul_add _ _ _)
-  smul_one := Quotient.ind fun _ ↦ Subtype.ext (smul_one _)
-  smul_mul := Quotient.ind fun _ _ _ ↦ Subtype.ext (MulSemiringAction.smul_mul _ _ _)
+  __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
+  __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
 
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=
@@ -210,7 +204,7 @@ private theorem fixed_of_fixed1_aux1 :
     rw [Ideal.IsPrime.inf_le' inferInstance]
     rintro ⟨g, hg1, hg2⟩
     exact (Finset.mem_filter.mp hg1).2 (smul_eq_of_smul_le hg2)
-  obtain ⟨b, hbP, hbQ⟩ := IsConcreteLE.not_le_iff_exists.mp h1
+  obtain ⟨b, hbP, hbQ⟩ := not_le_iff_exists_mem_notMem.mp h1
   replace hbP : ∀ g : G, g • Q ≠ Q → b ∈ g • Q :=
     fun g hg ↦ (Finset.inf_le (Finset.mem_filter.mpr ⟨Finset.mem_univ g, hg⟩) : P ≤ g • Q) hbP
   let f := MulSemiringAction.charpoly G b
@@ -224,7 +218,7 @@ private theorem fixed_of_fixed1_aux1 :
   have hr : r.map (algebraMap B (B ⧸ Q)) = q := by
     ext n
     rw [Polynomial.coeff_map, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       Finset.mem_range_succ_iff]
     split_ifs with hn
     · rw [← Polynomial.coeff_map, hq, Polynomial.coeff_X_pow_mul]
@@ -366,7 +360,7 @@ theorem IsFractionRing.stabilizerHom_surjective :
   let _ := MulSemiringAction.compHom L (stabilizerHom G P Q K L)
   intro f
   obtain ⟨g, hg⟩ := FixedPoints.toAlgAut_surjective (MulAction.stabilizer G Q) L
-    (AlgEquiv.ofRingEquiv (f := f) (fun x ↦ fixed_of_fixed2 G P Q K L f x x.property))
+    (AlgEquiv.ofCommutes (e := f) (fun x ↦ fixed_of_fixed2 G P Q K L f x x.property))
   exact ⟨g, by rw [AlgEquiv.ext_iff] at hg ⊢; assumption⟩
 
 /-- The stabilizer subgroup of `Q` surjects onto `Aut((B/Q)/(A/P))`. -/
@@ -528,13 +522,12 @@ theorem map_inertia_of_surjective (hf_surj : Function.Surjective f) (hf_ker : H 
   · intro g hg
     obtain ⟨g, rfl⟩ : ∃ g' : stabilizer G q, f g' = g := by
       simpa using h_stab.ge (p.inertia_le_stabilizer hg)
-    let φ : (S ⧸ q) ≃ₐ[R ⧸ p] (S ⧸ q) :=
-    { __ := Quotient.stabilizerHom q (q.under ℤ) G g
-      commutes' x := by
+    let φ : (S ⧸ q) ≃ₐ[R ⧸ p] (S ⧸ q) := .ofCommutes (Quotient.stabilizerHom q (q.under ℤ) G g)
+      fun x ↦ by
         obtain ⟨x, rfl⟩ := Quotient.mk_surjective x
         specialize hg x
         rw [Submodule.mem_toAddSubgroup, over_def q p, mem_under, map_sub, hf, ← Quotient.eq] at hg
-        simpa }
+        simpa
     obtain ⟨g', hg'⟩ := Quotient.stabilizerHom_surjective H p q φ
     let v : stabilizer G q := ⟨g', g'.property⟩⁻¹ * g
     refine ⟨v, ?_, by simp [v, hf_ker]⟩
