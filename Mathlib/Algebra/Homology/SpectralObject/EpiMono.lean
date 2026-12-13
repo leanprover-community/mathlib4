@@ -250,6 +250,12 @@ noncomputable abbrev mapFourδ₂Toδ₁' (n₀ n₁ n₂ : ℤ)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :=
   X'.map _ _ _ _ _ _ (fourδ₂Toδ₁' i₀ i₁ i₂ i₃ i₄ hi₀₁ hi₁₂ hi₂₃ hi₃₄) n₀ n₁ n₂ hn₁ hn₂
 
+@[simp]
+lemma mapFourδ₂Toδ₁'_eq_id (n₀ n₁ n₂ : ℤ)
+    (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
+    X'.mapFourδ₂Toδ₁' i₀ i₁ i₁ i₂ i₃ hi₀₁ (le_refl i₁) hi₁₂ hi₂₃ n₀ n₁ n₂ hn₁ hn₂ = 𝟙 _ :=
+  X'.map_id ..
+
 lemma isIso_mapFourδ₂Toδ₁' (n₀ n₁ n₂ : ℤ)
     (h₁ : IsIso ((X'.H n₁).map (twoδ₁Toδ₀' i₁ i₂ i₃ hi₁₂ hi₂₃)))
     (h₂ : IsIso ((X'.H n₂).map (twoδ₂Toδ₁' i₀ i₁ i₂ hi₀₁ hi₁₂)))

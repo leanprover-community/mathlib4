@@ -237,6 +237,17 @@ lemma shortExact_shortComplexGr {X : A}
     subst hij
     exact ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel _)
 
+section
+
+def grIsoOfShortExact
+    (i j : J) (hij : Order.pred j = i) (S : ShortComplex C) (hS : S.ShortExact)
+    (e : Arrow.mk S.f ≅
+      G.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
+    G.gr j ≅ S.X₃ := by
+  sorry
+
+end
+
 end
 
 section
