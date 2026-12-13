@@ -35,8 +35,6 @@ instance instRightDistribClass [Mul α] [Add α] [RightDistribClass α] :
     congrm some $(right_distrib ..)
 
 instance instDistrib [Distrib α] : Distrib (WithZero α) where
-  left_distrib := left_distrib
-  right_distrib := right_distrib
 
 instance instSemiring [Semiring α] : Semiring (WithZero α) where
 
