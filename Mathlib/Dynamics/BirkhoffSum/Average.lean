@@ -136,7 +136,7 @@ theorem birkhoffAverage_const (f : α → α) (a : M) {n : ℕ} (hn : (n : R) �
     birkhoffAverage R f (fun _ ↦ a) n = fun _ ↦ a :=
   birkhoffAverage_of_comp_eq _ rfl (mod_cast hn)
 
-/-- A semiconjugation between two systems sends Birkhoff sums to Birhoff sums. -/
+/-- A semiconjugation between two systems sends Birkhoff averages to Birhoff averages. -/
 theorem Function.Semiconj.birkhoffAverage_comp {f : α → β} {ga : α → α} {gb : β → β} {φ : β → M}
     (h : Function.Semiconj f ga gb) {n : ℕ} {x : α} :
     birkhoffAverage R ga (φ ∘ f) n x = birkhoffAverage R gb φ n (f x) := by
