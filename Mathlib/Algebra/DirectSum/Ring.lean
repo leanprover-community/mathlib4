@@ -10,6 +10,9 @@ public import Mathlib.Algebra.GradedMonoid
 
 import Mathlib.Algebra.Ring.Associator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additively-graded multiplicative structures on `⨁ i, A i`
 
@@ -513,7 +516,7 @@ variable {A}
 /-- If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
     (h : ∀ i, (↑F : _ →+ R).comp (of A i) = (↑G : _ →+ R).comp (of A i)) : F = G :=
