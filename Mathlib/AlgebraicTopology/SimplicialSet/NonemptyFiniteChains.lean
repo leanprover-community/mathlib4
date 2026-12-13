@@ -63,11 +63,11 @@ noncomputable def ofS (s : (nerve X).S) : NonemptyFiniteChains X where
 
 @[simp]
 lemma mem_ofS_iff (s : (nerve X).S) (x : X) :
-    x ∈ (ofS s).1 ↔ x ∈ Set.range s.simplex.obj := by
+    x ∈ (ofS s).finset ↔ x ∈ Set.range s.simplex.obj := by
   simp [ofS]
 
 lemma obj_mem_ofS (s : (nerve X).S) (i : Fin (s.dim + 1)) :
-    s.simplex.obj i ∈ (ofS s).1 := by simp [ofS]
+    s.simplex.obj i ∈ (ofS s).finset := by simp [ofS]
 
 /-- If `X` is a partially ordered type, this is the map which sends
 a nondegenerate simplex `s` of the nerve of `X` to the nonempty finite
@@ -117,14 +117,14 @@ lemma injective_ofN : Function.Injective (ofN (X := X)) := by
 open Classical in
 lemma surjective_ofN : Function.Surjective (ofN (X := X)) := by
   intro s
-  let : LinearOrder s.1 :=
+  let : LinearOrder s.finset :=
     { le_total := s.comparable
       toDecidableLE := by infer_instance }
-  obtain ⟨n, ⟨e⟩⟩ : ∃ (n : ℕ), Nonempty (Fin (n + 1) ≃o s.1) := by
-    generalize hn : s.1.card = n
+  obtain ⟨n, ⟨e⟩⟩ : ∃ (n : ℕ), Nonempty (Fin (n + 1) ≃o s.finset) := by
+    generalize hn : s.finset.card = n
     obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := n) (by grind [s.nonempty])
     exact ⟨n, ⟨Fintype.orderIsoFinOfCardEq _ (by simpa)⟩⟩
-  refine ⟨⟨SSet.S.mk ((Subtype.mono_coe _).comp e.monotone).functor, ?_⟩, ?_⟩
+  refine ⟨⟨SSet.S.mk ((Subtype.val_monotone _).comp e.monotone).functor, ?_⟩, ?_⟩
   · rw [mem_nerve_nonDegenerate_iff_strictMono]
     intro _ _ _
     simpa
