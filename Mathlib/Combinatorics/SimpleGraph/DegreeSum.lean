@@ -155,22 +155,17 @@ times `d` is twice the number of edges, counted in `ℕ∞`.
 -/
 theorem IsRegularOfDegree.enatCard_mul_eq_two_mul_encard_edgeSet (hd : G.IsRegularOfDegree d) :
     ENat.card V * d = 2 * G.edgeSet.encard := by
+  obtain rfl | hd0 := eq_or_ne d 0
+  · simp [show G = ⊥ by ext v w; simpa [hd.degree_eq] using fun h : G.Adj v w ↦ h.degree_pos_left]
   cases finite_or_infinite V
   · have := Fintype.ofFinite V
     classical
     rw [ENat.card_eq_coe_fintype_card, ← coe_edgeFinset, Set.encard_coe_eq_coe_finsetCard]
-    exact_mod_cast IsRegularOfDegree.fintypeCard_mul_eq_two_mul_card_edgeFinset
-      fun v ↦ by convert hd v
-  obtain rfl | hd0 := eq_or_ne d 0
-  · have : G = ⊥ := by
-      ext v w
-      simpa [hd.degree_eq] using fun h : G.Adj v w ↦ h.degree_pos_left
-    simp [this]
-  have : G.edgeSet.Infinite := by
-    rw [infinite_edgeSet_iff_infinite_support, Set.eq_univ_of_forall fun v ↦
-      (G.degree_pos_iff_mem_support v).mp (hd.degree_eq v ▸ Nat.pos_of_ne_zero hd0)]
-    exact Set.infinite_univ
-  simp [ENat.card_eq_top_of_infinite, this.encard_eq, hd0]
+    exact_mod_cast fintypeCard_mul_eq_two_mul_card_edgeFinset fun v ↦ by convert hd v
+  have : G.support = .univ := Set.eq_univ_of_forall fun v ↦
+    (G.degree_pos_iff_mem_support v).1 (by simp [hd.degree_eq, Nat.pos_iff_ne_zero, hd0])
+  simp [ENat.card_eq_top_of_infinite, hd0,
+    (infinite_edgeSet_iff_infinite_support.2 (this ▸ Set.infinite_univ)).encard_eq]
 
 /--
 The degree-sum formula for a `d`-regular graph, which need not be finite: the number of vertices
@@ -181,7 +176,6 @@ theorem IsRegularOfDegree.natCard_mul_eq_two_mul_ncard_edgeSet (hd : G.IsRegular
   simpa [Set.ncard_def, ENat.toNat_mul] using
     congr(ENat.toNat $hd.enatCard_mul_eq_two_mul_encard_edgeSet)
 
-/-- In a `d`-regular graph, the number of vertices times `d` is even. -/
 theorem IsRegularOfDegree.even_natCard_mul (hd : G.IsRegularOfDegree d) :
     Even (Nat.card V * d) :=
   hd.natCard_mul_eq_two_mul_ncard_edgeSet ▸ even_two_mul _
