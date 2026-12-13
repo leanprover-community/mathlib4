@@ -500,3 +500,12 @@ theorem IsStarProjection.two_mul_sub_one_mem_unitary {R : Type*} [Ring R] [StarR
     hp.isSelfAdjoint.star_eq, star_one, mul_sub, mul_add,
     sub_mul, add_mul, hp.isIdempotentElem.eq, one_mul, add_sub_cancel_right,
     mul_one, sub_sub_cancel, and_self]
+
+/-- Conjugating an idempotent by a unitary element gives an idempotent.
+This is the idempotence half of `IsStarProjection.conjugate`, stated for
+`IsIdempotentElem` alone, so it applies without a star hypothesis on `p`. -/
+theorem IsIdempotentElem.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
+    (hu : u ∈ unitary R) (hp : IsIdempotentElem p) : IsIdempotentElem (u * p * star u) := by
+  rw [isIdempotentElem_iff] at hp ⊢
+  rw [mul_assoc (u * p), ← mul_assoc (star u), ← mul_assoc (star u),
+    Unitary.star_mul_self_of_mem hu, one_mul, ← mul_assoc, mul_assoc u, hp]
