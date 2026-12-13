@@ -206,6 +206,73 @@ theorem length_destutter'_congr [IsEquiv α Rᶜ] (hab : ¬R a b) :
     (l.destutter' R a).length = (l.destutter' R b).length :=
   (length_destutter'_cotrans_ge hab).antisymm <| length_destutter'_cotrans_ge (symm hab : Rᶜ b a)
 
+theorem Sublist.length_destutter'_mono_aux [IsEquiv α Rᶜ] : ∀ {a b : α}, ∀ {l₁ l₂ : List α},
+    a :: l₁ <+ b :: l₂ → ((List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length) ∧
+    (R a b → 1 + (List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length)
+  | a, b, l₁, [], h => by
+    simp_all only [sublist_singleton, reduceCtorEq, cons.injEq, false_or, destutter'_nil,
+      length_cons, length_nil, Nat.zero_add, Std.le_refl, Nat.reduceAdd, Nat.reduceLeDiff,
+      imp_false, true_and]
+    exact (Std.Refl.refl b : Rᶜ b b)
+  | a, b, [], d :: ds, h => by
+    have E := Equivalence.of_isEquiv Rᶜ
+    constructor
+    · simp [Nat.succ_le_iff, length_pos_iff, destutter'_ne_nil]
+    · intro hab
+      rw [singleton_sublist, mem_cons] at h
+      rcases h with rfl | h
+      · exfalso
+        exact (Std.Refl.refl a : Rᶜ a a) hab
+      · by_cases hbd : R b d
+        · simp [destutter', ite_eq_left hbd, Nat.succ_le_iff, length_pos_iff, destutter'_ne_nil]
+        · conv => rhs; simp [destutter', ite_eq_right hbd]
+          rw [←singleton_sublist] at h
+          rw [length_destutter'_congr _ hbd]
+          apply Sublist.length_destutter'_mono_aux h|>.2
+          by_contra (had : Rᶜ a d)
+          exact (E.trans had (E.symm hbd)) hab
+  | a, b, c :: cs, d :: ds, h => by
+    have E := Equivalence.of_isEquiv Rᶜ
+    constructor
+    · rw [List.cons_sublist_cons'] at h
+      rcases h with h | ⟨rfl, h⟩
+      · conv => rhs; simp [destutter']
+        split_ifs with hbd
+        · apply Sublist.length_destutter'_mono_aux h|>.1.trans
+          simp
+        · rw [length_destutter'_congr _ hbd]
+          apply Sublist.length_destutter'_mono_aux h|>.1
+      · by_cases hac : R a c
+        · simp only [destutter', ite_eq_left hac, length_cons]
+          split_ifs with hbd
+          · simp only [length_cons, Nat.add_le_add_iff_right]
+            exact Sublist.length_destutter'_mono_aux h|>.1
+          · rw [length_destutter'_congr _ hbd, Nat.add_comm]
+            apply Sublist.length_destutter'_mono_aux h|>.2
+            by_contra (hcd : Rᶜ c d)
+            exact (E.trans hbd (E.symm hcd)) hac
+        · conv => lhs; simp [destutter', ite_eq_right hac, length_destutter'_congr _ hac]
+          apply Sublist.length_destutter'_mono_aux h|>.1.trans
+          simp only [destutter']
+          split_ifs with had
+          · simp
+          · rw [length_destutter'_congr _ had]
+    · rintro hab
+      apply List.Sublist.of_cons_of_ne (fun eq ↦ (E.refl _) (eq ▸ hab)) at h
+      by_cases hbd : R b d
+      · conv => rhs; simp [destutter', ite_eq_left hbd, Nat.add_comm _ 1]
+        rw [Nat.add_le_add_iff_left]
+        exact Sublist.length_destutter'_mono_aux h|>.1
+      · conv => rhs; simp [destutter', ite_eq_right hbd, Nat.add_comm _ 1,
+            length_destutter'_congr ds hbd]
+        apply Sublist.length_destutter'_mono_aux h|>.2
+        by_contra (had : Rᶜ a d)
+        exact (E.trans had (E.symm hbd)) hab
+
+theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: l₂) :
+    (List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length :=
+  Sublist.length_destutter'_mono_aux h|>.1
+
 /-- `List.destutter'` on a relation like ≠, whose negation is an equivalence, has length
 monotonic under List.cons -/
 /-
