@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Combinatorics.Quiver.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weakly and strongly connected components
 
@@ -16,6 +19,7 @@ the relation which identifies `a` with `b` if there is a path from `a` to `b` in
 (These zigzags can be seen as a proof-relevant analogue of `EqvGen`.)
 
 We define:
+
 * `Quiver.IsStronglyConnected V`: every pair of vertices is connected by a (possibly empty) path.
 * `Quiver.IsSStronglyConnected V`: every pair of vertices is connected by a path of positive length.
 * `Quiver.StronglyConnectedComponent V`: the quotient by the equivalence relation “paths in both

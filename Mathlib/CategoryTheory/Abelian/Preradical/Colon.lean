@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The colon construction on preradicals
 
@@ -33,8 +36,8 @@ projection `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 
 ## References
 
-* [Bo Stenström, Rings and Modules of Quotients][stenstrom1971]
-* [Bo Stenström, *Rings of Quotients*][stenstrom1975]
+* {cite "stenstrom1971"}[Bo Stenström, Rings and Modules of Quotients]
+* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
 
 ## Tags
 

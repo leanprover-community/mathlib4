@@ -98,11 +98,13 @@ open LinearMap
 variable [RCLike 𝕜]
 variable [Fintype m] [Fintype n] [DecidableEq n] [Fintype l] [DecidableEq l]
 
-/-- The natural star algebra equivalence between matrices and continuous linear endomorphisms
+/--
+The natural star algebra equivalence between matrices and continuous linear endomorphisms
 of Euclidean space induced by the orthonormal basis `EuclideanSpace.basisFun`.
 
 This is a more-bundled version of `Matrix.toEuclideanLin`, for the special case of square matrices,
-followed by a more-bundled version of `LinearMap.toContinuousLinearMap`. -/
+followed by a more-bundled version of `LinearMap.toContinuousLinearMap`.
+-/
 def toEuclideanCLM :
     Matrix n n 𝕜 ≃⋆ₐ[𝕜] (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n) :=
   toMatrixOrthonormal (EuclideanSpace.basisFun n 𝕜) |>.symm.trans <|
@@ -211,7 +213,7 @@ lemma l2_opNorm_conjTranspose [DecidableEq m] (A : Matrix m n 𝕜) : ‖Aᴴ‖
   exact ContinuousLinearMap.adjoint.norm_map _
 
 lemma l2_opNNNorm_conjTranspose [DecidableEq m] (A : Matrix m n 𝕜) : ‖Aᴴ‖₊ = ‖A‖₊ :=
-  Subtype.ext <| l2_opNorm_conjTranspose _
+  Nonneg.ext <| l2_opNorm_conjTranspose _
 
 lemma l2_opNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖ = ‖A‖ * ‖A‖ := by
   classical
@@ -220,15 +222,15 @@ lemma l2_opNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖ = 
   exact ContinuousLinearMap.norm_adjoint_comp_self _
 
 lemma l2_opNNNorm_conjTranspose_mul_self (A : Matrix m n 𝕜) : ‖Aᴴ * A‖₊ = ‖A‖₊ * ‖A‖₊ :=
-  Subtype.ext <| l2_opNorm_conjTranspose_mul_self _
+  Nonneg.ext <| l2_opNorm_conjTranspose_mul_self _
 
--- note: with only a type ascription in the left-hand side, Lean picks the wrong norm.
-lemma l2_opNorm_mulVec (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
-    ‖(EuclideanSpace.equiv m 𝕜).symm <| A *ᵥ x‖ ≤ ‖A‖ * ‖x‖ :=
-  toEuclideanLin (n := n) (m := m) (𝕜 := 𝕜) |>.trans toContinuousLinearMap A |>.le_opNorm x
+lemma l2_opNorm_mulVec (A : Matrix m n 𝕜) (x : n → 𝕜) :
+    ‖WithLp.toLp 2 <| A *ᵥ x‖ ≤ ‖A‖ * ‖WithLp.toLp 2 x‖ :=
+  toEuclideanLin (n := n) (m := m) (𝕜 := 𝕜) |>.trans toContinuousLinearMap A
+    |>.le_opNorm (.toLp 2 x)
 
-lemma l2_opNNNorm_mulVec (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
-    ‖(EuclideanSpace.equiv m 𝕜).symm <| A *ᵥ x‖₊ ≤ ‖A‖₊ * ‖x‖₊ :=
+lemma l2_opNNNorm_mulVec (A : Matrix m n 𝕜) (x : n → 𝕜) :
+    ‖WithLp.toLp 2 <| A *ᵥ x‖₊ ≤ ‖A‖₊ * ‖WithLp.toLp 2 x‖₊ :=
   A.l2_opNorm_mulVec x
 
 lemma nnNorm_apply_le_l2_opNNNorm (A : Matrix m n 𝕜) (i : m) (j : n) : ‖A i j‖₊ ≤ ‖A‖₊ := by
@@ -271,7 +273,7 @@ lemma l2_opNorm_diagonal (v : n → 𝕜) : ‖(diagonal v : Matrix n n 𝕜)‖
 
 @[simp]
 lemma l2_opNNNorm_diagonal (v : n → 𝕜) : ‖(diagonal v : Matrix n n 𝕜)‖₊ = ‖v‖₊ :=
-  Subtype.ext <| l2_opNorm_diagonal (n := n) (𝕜 := 𝕜) v
+  Nonneg.ext <| l2_opNorm_diagonal (n := n) (𝕜 := 𝕜) v
 
 /-- The normed algebra structure on `Matrix n n 𝕜` arising from the operator norm given by the
 identification with (continuous) linear endomorphisms of `EuclideanSpace 𝕜 n`. -/

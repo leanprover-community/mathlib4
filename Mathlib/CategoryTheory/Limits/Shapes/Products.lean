@@ -103,9 +103,6 @@ def Fan.IsLimit.mk {f : β → C} (t : Fan f) (lift : ∀ s : Fan f, s.pt ⟶ t.
     IsLimit t :=
   { lift }
 
-@[deprecated (since := "2026-05-19")]
-alias mkFanLimit := Fan.IsLimit.mk
-
 /-- Constructor for morphisms to the point of a limit fan. -/
 @[to_dual desc
 /-- Constructor for morphisms from the point of a colimit cofan. -/]
@@ -128,9 +125,6 @@ lemma Fan.IsLimit.lift_proj {X : β → C} {c : Fan X} (d : Fan X) (hc : IsLimit
 lemma Fan.IsLimit.hom_ext {I : Type*} {F : I → C} {c : Fan F} (hc : IsLimit c) {A : C}
     (f g : A ⟶ c.pt) (h : ∀ i, f ≫ c.proj i = g ≫ c.proj i) : f = g :=
   hc.hom_ext (fun ⟨i⟩ => h i)
-
-@[deprecated (since := "2026-05-19")]
-alias mkCofanColimit := Cofan.IsColimit.mk
 
 variable (C) in
 /-- An abbreviation for `HasLimitsOfShape (Discrete f)`. -/

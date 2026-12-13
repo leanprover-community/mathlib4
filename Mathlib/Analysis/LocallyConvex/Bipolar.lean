@@ -19,11 +19,10 @@ import Mathlib.Analysis.Normed.Module.Dual
 
 ## Main statements
 
-- `LinearMap.flip_polar_polar_of_range_flip`: The Bipolar Theorem: if the continuous linear
+- `LinearMap.IsCompatibleDual.flip_polar_polar`: The Bipolar Theorem: if the continuous linear
   functionals on `E` are exactly the maps `(B · y)`, then the bipolar of a nonempty set coincides
   with its closed absolutely convex hull.
-- `LinearMap.IsCompatibleDual.flip_polar_polar`, `LinearMap.IsWeak.flip_polar_polar`,
-  `StrongDual.topDualPairing_polar_polar`: special cases.
+- `LinearMap.IsWeak.flip_polar_polar`, `StrongDual.topDualPairing_polar_polar`: special cases.
 
 ## References
 
@@ -78,38 +77,31 @@ variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopol
   [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
 
 /-- The **Bipolar Theorem**: let `E` be a locally convex space over `𝕜` and
-`B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a bilinear form such that the continuous linear functionals on `E` are
+`B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual pair, i.e., the continuous linear functionals on `E` are
 exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` is its
 closed absolutely convex hull.
 
 [Conway, *A course in functional analysis*, Chapter V. 1.8][conway1990] -/
-theorem flip_polar_polar_of_range_flip (hB : range B.flip = range (topDualPairing 𝕜 E))
-    {s : Set E} (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
+theorem IsCompatibleDual.flip_polar_polar [B.IsCompatibleDual] {s : Set E}
+    (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
   have := hs.to_subtype
   refine subset_antisymm (fun x hx ↦ ?_) <| closedAbsConvexHull_min (subset_bipolar B s)
-    (absConvex_polar _) <| LinearMap.isClosed_polar (fun y ↦ ?_) _
-  · by_contra hx'
-    obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
-      (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
-      isClosed_closedAbsConvexHull hx'
-    have hu : 0 < u := by
-      simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
-    obtain ⟨y, hy⟩ : topDualPairing 𝕜 E f ∈ range B.flip := hB ▸ mem_range_self _ f
-    have key (a : E) : ‖B a ((u : 𝕜)⁻¹ • y)‖ ≤ 1 ↔ ‖f a‖ ≤ u := by
-      simpa [abs_of_pos hu, inv_mul_le_one₀ hu] using congr(‖(u : 𝕜)⁻¹ * $hy a‖ ≤ 1)
-    have hfu' := (absConvex_convexClosedHull.1.image (f : E →ₗ[𝕜] 𝕜)).forall_ofReal_norm
-      (P := (RCLike.re · < u)) (by simpa using hfu)
-    have := hx _ fun a ha ↦ (key a).mpr <| by
-      simpa using (hfu' _ ⟨a, subset_closedAbsConvexHull ha, rfl⟩).le
-    rw [flip_apply, key] at this
-    exact (hux.trans_le (RCLike.re_le_norm _)).not_ge this
-  · obtain ⟨f, hf⟩ : B.flip y ∈ range (topDualPairing 𝕜 E) := hB ▸ mem_range_self _ y
-    exact hf ▸ f.continuous
-
-/-- The **Bipolar Theorem** for a compatible dual pair. -/
-theorem IsCompatibleDual.flip_polar_polar [hB : B.IsCompatibleDual] {s : Set E}
-    (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s :=
-  flip_polar_polar_of_range_flip B hB.range_flip hs
+    (absConvex_polar _) (isClosed_polar B.flip _)
+  by_contra hx'
+  obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
+    (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
+    isClosed_closedAbsConvexHull hx'
+  have hu : 0 < u := by
+    simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
+  obtain ⟨y, hy⟩ := toStrongDual_surjective B f
+  have key (a : E) : ‖B a ((u : 𝕜)⁻¹ • y)‖ ≤ 1 ↔ ‖f a‖ ≤ u := by
+    simpa [abs_of_pos hu, inv_mul_le_one₀ hu] using congr(‖(u : 𝕜)⁻¹ * $hy a‖ ≤ 1)
+  have hfu' := (absConvex_convexClosedHull.1.image (f : E →ₗ[𝕜] 𝕜)).forall_ofReal_norm
+    (P := (RCLike.re · < u)) (by simpa using hfu)
+  have := hx _ fun a ha ↦ (key a).mpr <| by
+    simpa using (hfu' _ ⟨a, subset_closedAbsConvexHull ha, rfl⟩).le
+  rw [flip_apply, key] at this
+  exact (hux.trans_le (RCLike.re_le_norm _)).not_ge this
 
 end LocallyConvex
 
@@ -121,7 +113,7 @@ theorem IsWeak.flip_polar_polar [TopologicalSpace E] [B.IsWeak] {s : Set E} (hs 
   have := IsWeak.isTopologicalAddGroup B
   have := IsWeak.continuousSMul B
   have := IsWeak.locallyConvexSpace B
-  exact flip_polar_polar_of_range_flip B (IsWeak.range_flip B) hs
+  exact IsCompatibleDual.flip_polar_polar B hs
 
 /-- This fails for `s = ∅`, see `LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
 lemma IsWeak.closureOperator_polar_gc [TopologicalSpace E] [B.IsWeak] {s : Set E}

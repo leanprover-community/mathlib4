@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofinality of an order
 
@@ -23,7 +26,7 @@ universe u v w
 
 variable {α γ : Type u} {β : Type v}
 
-/-! ### Cofinality of orders -/
+/-! ## Cofinality of orders -/
 
 namespace Order
 section Preorder
@@ -51,8 +54,6 @@ variable (α) in
 theorem exists_cof_eq : ∃ s : Set α, IsCofinal s ∧ #s = cof α := by
   obtain ⟨s, hs⟩ := ciInf_mem fun s : {s : Set α // IsCofinal s} ↦ #s
   exact ⟨s.val, s.property, hs⟩
-
-@[deprecated (since := "2026-05-25")] alias cof_eq := exists_cof_eq
 
 variable (α) in
 theorem cof_le_cardinalMk : cof α ≤ #α :=
