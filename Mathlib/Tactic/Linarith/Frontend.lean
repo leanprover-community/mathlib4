@@ -24,7 +24,7 @@ where `R ∈ {<, ≤, =, ≥, >}`.
 Our goal is to determine if the inequalities in `S` are jointly satisfiable, that is, if there is
 an assignment of values to `x₁, ..., xₙ` such that every inequality in `S` is true.
 
-Specifically, we aim to show that they are *not* satisfiable. This amounts to proving a
+Specifically, we aim to show that they are _not_ satisfiable. This amounts to proving a
 contradiction. If our goal is also a linear inequality, we negate it and move it to a hypothesis
 before trying to prove `False`.
 
@@ -105,7 +105,7 @@ An alternate oracle can be specified in the `LinarithConfig` object.
 A variant, `nlinarith`, adds an extra preprocessing step to handle some basic nonlinear goals.
 There is a hook in the `LinarithConfig` configuration object to add custom preprocessing routines.
 
-The certificate checking step is *not* by reflection. `linarith` converts the certificate into a
+The certificate checking step is _not_ by reflection. `linarith` converts the certificate into a
 proof term of type `False`.
 
 Some of the behavior of `linarith` can be inspected with the option
@@ -447,6 +447,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
