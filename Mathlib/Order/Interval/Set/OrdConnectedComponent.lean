@@ -5,9 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Disjoint
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Interval.Set.OrdConnected
+
+import Mathlib.Data.Set.Lattice.Disjoint
 
 /-!
 # Order connected components of a set
@@ -19,7 +20,6 @@ so we only add API needed for this lemma.
 -/
 
 @[expose] public section
-
 
 open Function OrderDual
 
@@ -53,7 +53,7 @@ theorem self_mem_ordConnectedComponent : x ∈ ordConnectedComponent s x ↔ x �
 
 @[simp]
 theorem nonempty_ordConnectedComponent : (ordConnectedComponent s x).Nonempty ↔ x ∈ s :=
-  ⟨fun ⟨_, hy⟩ => hy <| left_mem_uIcc, fun h => ⟨x, self_mem_ordConnectedComponent.2 h⟩⟩
+  ⟨fun ⟨_, hy⟩ => hy left_mem_uIcc, fun h => ⟨x, self_mem_ordConnectedComponent.2 h⟩⟩
 
 @[simp]
 theorem ordConnectedComponent_eq_empty : ordConnectedComponent s x = ∅ ↔ x ∉ s := by
@@ -93,7 +93,7 @@ instance : OrdConnected (ordConnectedComponent s x) :=
 /-- Projection from `s : Set α` to `α` sending each order connected component of `s` to a single
 point of this component. -/
 noncomputable def ordConnectedProj (s : Set α) : s → α := fun x : s =>
-  (nonempty_ordConnectedComponent.2 x.2).some
+  (nonempty_ordConnectedComponent.2 x.property).some
 
 theorem ordConnectedProj_mem_ordConnectedComponent (s : Set α) (x : s) :
     ordConnectedProj s x ∈ ordConnectedComponent s x :=
@@ -114,7 +114,7 @@ theorem ordConnectedProj_eq {x y : s} :
   constructor <;> intro h
   · rw [← mem_ordConnectedComponent, ← ordConnectedComponent_ordConnectedProj, h,
       ordConnectedComponent_ordConnectedProj, self_mem_ordConnectedComponent]
-    exact y.2
+    exact y.property
   · simp only [ordConnectedProj, ordConnectedComponent_eq h]
 
 /-- A set that intersects each order connected component of a set by a single point. Defined as the
@@ -158,7 +158,7 @@ theorem ordSeparatingSet_comm (s t : Set α) : ordSeparatingSet s t = ordSeparat
 theorem disjoint_left_ordSeparatingSet : Disjoint s (ordSeparatingSet s t) :=
   Disjoint.inter_right' _ <|
     disjoint_iUnion₂_right.2 fun _ _ =>
-      disjoint_compl_right.mono_right <| ordConnectedComponent_subset
+      disjoint_compl_right.mono_right ordConnectedComponent_subset
 
 theorem disjoint_right_ordSeparatingSet : Disjoint t (ordSeparatingSet s t) :=
   ordSeparatingSet_comm t s ▸ disjoint_left_ordSeparatingSet

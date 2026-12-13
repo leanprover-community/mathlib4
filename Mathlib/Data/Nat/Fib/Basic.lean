@@ -5,15 +5,12 @@ Authors: Kevin Kappelmann, Kyle Miller, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.NatAntidiagonal
-public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Data.Nat.BinaryRec
 public import Mathlib.Data.Nat.DvdSequence
-public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Zify
-public import Mathlib.Data.Nat.Choose.Basic
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # Fibonacci numbers
@@ -23,15 +20,15 @@ proves results about the sequence and introduces methods to compute it quickly.
 
 ## Main definitions
 
-- `Nat.fib` returns the stream of Fibonacci numbers.
+* `Nat.fib` returns the stream of Fibonacci numbers.
 
 ## Main statements
 
-- `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
-- `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
-- `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
-- `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
-- `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
+* `Nat.fib_add_two`: shows that `fib` indeed satisfies the Fibonacci recurrence `Fₙ₊₂ = Fₙ + Fₙ₊₁`.
+* `Nat.fib_gcd`: `fib n` is a strong divisibility sequence.
+* `Nat.fib_succ_eq_sum_choose`: `fib` is given by the sum of `Nat.choose` along an antidiagonal.
+* `Nat.fib_succ_eq_succ_sum`: shows that `F₀ + F₁ + ⋯ + Fₙ = Fₙ₊₂ - 1`.
+* `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` are the basis for an efficient algorithm to
   compute `fib` (see `Nat.fastFib`).
 
 ## Implementation notes
@@ -47,15 +44,13 @@ Fibonacci numbers, Fibonacci sequence
 
 namespace Nat
 
-
-
 /-- Implementation of the Fibonacci sequence satisfying
 `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.
 
-*Note:* We use a stream iterator for better performance when compared to the naive recursive
+_Note:_ We use a stream iterator for better performance when compared to the naive recursive
 implementation.
 -/
-@[pp_nodot]
+@[pp_nodot, oeis A000045]
 def fib (n : ℕ) : ℕ :=
   ((fun p : ℕ × ℕ => (p.snd, p.fst + p.snd))^[n] (0, 1)).fst
 
@@ -198,8 +193,8 @@ theorem fastFibAux_eq (n : ℕ) : fastFibAux n = (fib n, fib (n + 1)) := by
   refine Nat.binaryRec ?_ ?_ n
   · simp [fastFibAux]
   · rintro (_ | _) n' ih <;>
-      simp only [fastFibAux_bit_false, fastFibAux_bit_true, congr_arg Prod.fst ih,
-        congr_arg Prod.snd ih, Prod.mk_inj] <;>
+      simp only [fastFibAux_bit_false, fastFibAux_bit_true, congr($(ih).fst),
+        congr($(ih).snd), Prod.mk_inj] <;>
       simp [bit, fib_two_mul, fib_two_mul_add_one, fib_two_mul_add_two]
 
 theorem fastFib_eq (n : ℕ) : fastFib n = fib n := by rw [fastFib, fastFibAux_eq]
