@@ -37,7 +37,6 @@ stated as a separate declaration.
 
 namespace MulAut
 
-
 /-- The **inner automorphism group** of a multiplicative group `G`: the subgroup of `MulAut G`
 consisting of the automorphisms given by conjugation, i.e. the range of `MulAut.conj`. -/
 @[to_additive

@@ -31,30 +31,34 @@ variable {G : Type*} [Group G]
 @[to_additive /-- The **outer automorphism group** of an additive group `G`. -/]
 abbrev Outer (G : Type*) [Group G] := MulAut G ⧸ inner G
 
+namespace Outer
+
 /-- The canonical projection from `MulAut G` to the outer automorphism group. -/
 @[to_additive
 /-- The canonical projection from `AddAut G` to the outer automorphism group. -/]
-def Outer.of : MulAut G →* Outer G := QuotientGroup.mk' (inner G)
+def of : MulAut G →* Outer G := QuotientGroup.mk' (inner G)
 
 @[to_additive]
-theorem Outer.of_surjective : Function.Surjective ⇑(Outer.of (G := G)) :=
+theorem of_surjective : Function.Surjective ⇑(of (G := G)) :=
   QuotientGroup.mk'_surjective _
 
 @[to_additive (attr := simp)]
-theorem Outer.ker_of : Outer.of.ker = inner G := QuotientGroup.ker_mk' _
+theorem ker_of : of.ker = inner G := QuotientGroup.ker_mk' _
 
 /-- An isomorphism `G ≃* H` induces an isomorphism of their outer automorphism groups. -/
 @[to_additive
 /-- An isomorphism `G ≃* H` induces an isomorphism of their outer automorphism groups. -/]
-def Outer.congr {H : Type*} [Group H] (e : G ≃* H) : Outer G ≃* Outer H :=
+def congr {H : Type*} [Group H] (e : G ≃* H) : Outer G ≃* Outer H :=
   QuotientGroup.congr (inner G) (inner H) (MulAut.congr e) (map_inner_congr e)
 
 @[to_additive (attr := simp)]
-theorem Outer.congr_of {H : Type*} [Group H] (e : G ≃* H) (f : MulAut G) :
-    Outer.congr e (Outer.of f) = Outer.of (MulAut.congr e f) := rfl
+theorem congr_of {H : Type*} [Group H] (e : G ≃* H) (f : MulAut G) :
+    congr e (of f) = of (MulAut.congr e f) := rfl
 
 @[to_additive (attr := simp)]
-theorem Outer.congr_symm_of {H : Type*} [Group H] (e : G ≃* H) (f : MulAut H) :
-    (Outer.congr e).symm (Outer.of f) = Outer.of (MulAut.congr e.symm f) := rfl
+theorem congr_symm_of {H : Type*} [Group H] (e : G ≃* H) (f : MulAut H) :
+    (congr e).symm (of f) = of (MulAut.congr e.symm f) := rfl
+
+end Outer
 
 end MulAut
