@@ -71,16 +71,26 @@ end ExpChar
 
 section CharP
 
-variable (p : ℕ) [CharP F p]
+variable (p : ℕ) [CharP F p] [hp : Fact p.Prime]
 
-lemma isMonicOfDegree_artinSchreier [hp : Fact p.Prime] (a : F) :
-    (artinSchreier a).IsMonicOfDegree p := by
+lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
   have : Nontrivial F := CharP.nontrivial_of_char_ne_one h1.ne'
   rw [artinSchreier_def p]
   constructor
   · compute_degree <;> grind [one_ne_zero]
   · monicity <;> grind
+
+lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
+  (isMonicOfDegree_artinSchreier ..).natDegree_eq
+
+include p in
+lemma Monic.artinSchreier (a : F) : (artinSchreier a).Monic :=
+  (isMonicOfDegree_artinSchreier ..).monic
+
+include p in
+lemma artinSchreier_ne_zero [Nontrivial F] (a : F) : artinSchreier a ≠ 0 :=
+  (Monic.artinSchreier p a).ne_zero
 
 end CharP
 
