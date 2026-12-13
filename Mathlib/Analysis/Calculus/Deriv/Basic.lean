@@ -109,35 +109,41 @@ variable {F : Type v} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 section
 variable [ContinuousSMul 𝕜 F]
 
-/-- `f` has the derivative `f'` along the filter `L`.
+/--
+`f` has the derivative `f'` along the filter `L`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `(x', x)` converges along the filter `L`.
 -/
 def HasDerivAtFilter (f : 𝕜 → F) (f' : F) (L : Filter (𝕜 × 𝕜)) :=
   HasFDerivAtFilter f (toSpanSingleton 𝕜 f') L
 
-/-- `f` has the derivative `f'` at the point `x` within the subset `s`.
+/--
+`f` has the derivative `f'` at the point `x` within the subset `s`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x` inside `s`.
 -/
 def HasDerivWithinAt (f : 𝕜 → F) (f' : F) (s : Set 𝕜) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝[s] x ×ˢ pure x)
 
-/-- `f` has the derivative `f'` at the point `x`.
+/--
+`f` has the derivative `f'` at the point `x`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x`.
 -/
 def HasDerivAt (f : 𝕜 → F) (f' : F) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝 x ×ˢ pure x)
 
-/-- `f` has the derivative `f'` at the point `x` in the sense of strict differentiability.
+/--
+`f` has the derivative `f'` at the point `x` in the sense of strict differentiability.
 
-That is, `f y - f z = (y - z) • f' + o(y - z)` as `y, z → x`. -/
+That is, `f y - f z = (y - z) • f' + o(y - z)` as `y, z → x`.
+-/
 def HasStrictDerivAt (f : 𝕜 → F) (f' : F) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝 (x, x))
 
 end
-/-- Derivative of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
+/--
+Derivative of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasDerivWithinAt f f' s x`), then
 `f x' = f x + (x' - x) • derivWithin f s x + o(x' - x)` where `x'` converges to `x` inside `s`.
@@ -145,7 +151,8 @@ If the derivative exists (i.e., `∃ f', HasDerivWithinAt f f' s x`), then
 def derivWithin (f : 𝕜 → F) (s : Set 𝕜) (x : 𝕜) :=
   fderivWithin 𝕜 f s x 1
 
-/-- Derivative of `f` at the point `x`, if it exists.  Zero otherwise.
+/--
+Derivative of `f` at the point `x`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasDerivAt f f' x`), then
 `f x' = f x + (x' - x) • deriv f x + o(x' - x)` where `x'` converges to `x`.

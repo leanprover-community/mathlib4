@@ -9,6 +9,9 @@ public import Mathlib.Order.Partition.Finpartition
 
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence relations: partitions
 
@@ -309,14 +312,16 @@ theorem Finpartition.isPartition_parts {α} (f : Finpartition (Set.univ : Set α
     Setoid.eqv_classes_of_disjoint_union (f.parts.sup_id_set_eq_sUnion.symm.trans f.sup_parts)
       f.supIndep.pairwiseDisjoint⟩
 
-/-- Constructive information associated with a partition of a type `α` indexed by another type `ι`,
+/--
+Constructive information associated with a partition of a type `α` indexed by another type `ι`,
 `s : ι → Set α`.
 
 `IndexedPartition.index` sends an element to its index, while `IndexedPartition.some` sends
 an index to an element of the corresponding set.
 
 This type is primarily useful for definitional control of `s` - if this is not needed, then
-`Setoid.ker index` by itself may be sufficient. -/
+`Setoid.ker index` by itself may be sufficient.
+-/
 structure IndexedPartition {ι α : Type*} (s : ι → Set α) where
   /-- two indexes are equal if they are equal in membership -/
   eq_of_mem : ∀ {x i j}, x ∈ s i → x ∈ s j → i = j

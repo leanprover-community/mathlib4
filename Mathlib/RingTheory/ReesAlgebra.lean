@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
 import Mathlib.Algebra.DirectSum.Internal
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Rees algebra
@@ -56,7 +58,7 @@ def reesAlgebra : Subalgebra R (AddMonoidAlgebra A ι) where
       exact SetLike.GradedMul.mul_mem (ha j) (hb k)
     · simp [h]
   add_mem' ha hb i := by
-    simp_all only [Set.mem_ofPred_eq, AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply]
+    simp_all only [Set.mem_ofPred_eq, AddMonoidAlgebra.coeff_add]
     exact Submodule.add_mem (F i) (ha i) (hb i)
   algebraMap_mem' r i := by
     by_cases h : i = 0

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Basic
 public import Mathlib.CategoryTheory.Monoidal.Widesubcategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Copy-discard structures on wide subcategories
 
