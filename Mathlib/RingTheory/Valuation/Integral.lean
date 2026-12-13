@@ -57,13 +57,31 @@ lemma isIntegral_iff_v_le_one {x : R} :
     obtain ⟨y, rfl⟩ := hv.exists_of_le_one h
     exact ⟨Polynomial.X - .C y, by monicity, by simp⟩
 
+omit hv in
+@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-11-18")]
+lemma _root_.Valuation.Integers.isIntegral_iff_v_le_one (hv : Integers v O) {x : R} :
+    IsIntegral O x ↔ v x ≤ 1 :=
+  IsIntegers.isIntegral_iff_v_le_one hv
+
 theorem mem_of_integral {x : R} (hx : IsIntegral O x) : x ∈ v.integer :=
   hv.isIntegral_iff_v_le_one.mp hx
+
+omit hv in
+@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.mem_of_integral (hv : Integers v O) {x : R}
+    (hx : IsIntegral O x) : x ∈ v.integer :=
+  IsIntegers.mem_of_integral hv hx
 
 protected theorem integralClosure : integralClosure O R = ⊥ :=
   bot_unique fun _ hr =>
     let ⟨x, hx⟩ := hv.exists_of_le_one (hv.mem_of_integral hr)
     Algebra.mem_bot.2 ⟨x, hx⟩
+
+omit hv in
+@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-11-18")]
+protected theorem _root_.Valuation.Integers.integralClosure (hv : Integers v O) :
+    integralClosure O R = ⊥ :=
+  IsIntegers.integralClosure hv
 
 end CommRing
 
@@ -80,6 +98,11 @@ theorem isIntegrallyClosed : IsIntegrallyClosed O := by
   exact
     (IsIntegrallyClosed.integralClosure_eq_bot_iff K).mp (Valuation.IsIntegers.integralClosure hv)
 
+@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-11-18")]
+theorem _root_.Valuation.Integers.isIntegrallyClosed (hv : Integers v O) :
+    IsIntegrallyClosed O :=
+  IsIntegers.isIntegrallyClosed hv
+
 instance isIntegrallyClosed_integers (v : Valuation K Γ₀) :
     IsIntegrallyClosed v.integer :=
   (Valuation.integer.isIntegers v).isIntegrallyClosed
@@ -87,34 +110,5 @@ instance isIntegrallyClosed_integers (v : Valuation K Γ₀) :
 end FractionField
 
 end IsIntegers
-
-/-! ## Deprecated aliases -/
-
-section Deprecated
-
-variable {R K Γ₀ O : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
-  [CommRing O]
-
-@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-11-18")]
-lemma Integers.isIntegral_iff_v_le_one [Algebra O R] {v : Valuation R Γ₀} (hv : Integers v O)
-    {x : R} : IsIntegral O x ↔ v x ≤ 1 :=
-  IsIntegers.isIntegral_iff_v_le_one hv
-
-@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-11-18")]
-theorem Integers.mem_of_integral [Algebra O R] {v : Valuation R Γ₀} (hv : Integers v O) {x : R}
-    (hx : IsIntegral O x) : x ∈ v.integer :=
-  IsIntegers.mem_of_integral hv hx
-
-@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-11-18")]
-protected theorem Integers.integralClosure [Algebra O R] {v : Valuation R Γ₀}
-    (hv : Integers v O) : integralClosure O R = ⊥ :=
-  IsIntegers.integralClosure hv
-
-@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-11-18")]
-theorem Integers.isIntegrallyClosed [Algebra O K] {v : Valuation K Γ₀} (hv : Integers v O) :
-    IsIntegrallyClosed O :=
-  IsIntegers.isIntegrallyClosed hv
-
-end Deprecated
 
 end Valuation
