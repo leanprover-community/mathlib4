@@ -130,6 +130,16 @@ lemma fixedBy_mul_op_eq_empty_iff [IsLeftCancelMul M] {m : M} :
     fixedBy M (MulOpposite.op m) = ∅ ↔ m ≠ 1 := by
   simp [MulAction.fixedBy, Set.eq_empty_iff_forall_notMem]
 
+@[to_additive]
+theorem le_stabilizer_iff_mem_fixedPoints (H : Subgroup G) {a : α} :
+    a ∈ fixedPoints H α ↔ H ≤ stabilizer G a :=
+  ⟨fun ha _ hh ↦ mem_stabilizer_iff.mpr (mem_fixedPoints.mp ha ⟨_, hh⟩),
+    fun hH h ↦ mem_stabilizer_iff.mp (hH h.property)⟩
+
+@[to_additive]
+theorem mem_fixedPoints_stabilizer (a : α) : a ∈ fixedPoints (stabilizer G a) α :=
+  mem_fixedPoints.mpr fun h ↦ mem_stabilizer_iff.mp h.property
+
 end FixedPoints
 
 section Pointwise
