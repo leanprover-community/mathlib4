@@ -280,18 +280,18 @@ theorem extendSubmatrix_inr_inl (B : Matrix (o ⊕ n) (m ⊕ p) α) :
   | simp [toBlocks₁₁, toBlocks₁₂, toBlocks₂₂]
 
 variable {eₙ} in
-theorem submatrix_toSquareBlockProp_extendSubmatrix (hₙ : Injective eₙ) (M : Matrix n n α)
+theorem submatrix_toBlock_extendSubmatrix (hₙ : Injective eₙ) (M : Matrix n n α)
     (N : Matrix o o α) :
-    ((extendSubmatrix eₙ eₙ M N).toSquareBlockProp (· ∈ Set.range eₙ)).submatrix
+    ((extendSubmatrix eₙ eₙ M N).toBlock (· ∈ Set.range eₙ) (· ∈ Set.range eₙ)).submatrix
       (Equiv.ofInjective eₙ hₙ) (Equiv.ofInjective eₙ hₙ) = M := by
   ext
-  simp [toSquareBlockProp_def, hₙ]
+  simp [hₙ]
 
-theorem toSquareBlockProp_extendSubmatrix_compl (M : Matrix n n α) (N : Matrix o o α) :
-    (extendSubmatrix eₙ eₙ M N).toSquareBlockProp (fun i ↦ i ∉ Set.range eₙ) =
-      N.toSquareBlockProp (fun i ↦ i ∉ Set.range eₙ) := by
+theorem toBlock_extendSubmatrix_compl (M : Matrix n n α) (N : Matrix o o α) :
+    (extendSubmatrix eₙ eₙ M N).toBlock (· ∉ Set.range eₙ) (· ∉ Set.range eₙ) =
+      N.toBlock (· ∉ Set.range eₙ) (· ∉ Set.range eₙ) := by
   ext ⟨-, hi⟩ ⟨-, hj⟩
-  simp [toSquareBlockProp_def, hi]
+  simp [hi]
 
 theorem updateRow_eq_extendSubmatrix [DecidableEq o] (i : o) (b : p → α) :
     B.updateRow i b = extendSubmatrix (fun _ : Unit ↦ i) id (of fun _ ↦ b) B := by
