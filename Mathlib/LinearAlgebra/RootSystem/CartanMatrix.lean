@@ -15,6 +15,9 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.ZMatrix
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cartan matrices for root systems
 

@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.

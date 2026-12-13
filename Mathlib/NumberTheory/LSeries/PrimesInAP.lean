@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 import Mathlib.NumberTheory.LSeries.Linearity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dirichlet's Theorem on primes in arithmetic progression
 

@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Map
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sums of matroids
 
-The *sum* `M` of a collection `M₁, M₂, ..` of matroids is a matroid on the disjoint union of
+The _sum_ `M` of a collection `M₁, M₂, ..` of matroids is a matroid on the disjoint union of
 the ground sets of the summands, in which the independent sets are precisely the unions of
 independent sets of the summands.
 

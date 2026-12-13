@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import Mathlib.FieldTheory.IsSepClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Elliptic curves with same j-invariants are isomorphic
 

@@ -69,7 +69,7 @@ in order to conveniently use the full strength of Fredholmness.
 
 ## Implementation notes
 
-We largely follow [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 2][bourbaki2023],
+We largely follow [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023],
 in particular for the proof of equivalence of the four conditions above.
 Here are some notable changes:
 
@@ -87,7 +87,7 @@ Here are some notable changes:
 
 ## References
 
-* [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 3, n° 2][bourbaki2023]
+* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2][bourbaki2023]
 -/
 
 @[expose] public noncomputable section
@@ -344,7 +344,7 @@ denoted `𝕜`, and `u : E →L[𝕜] F` a continuous linear map. The following 
   induces an isomorphism.
 4. `u` admits a `FredholmPackage`.
 
-In practice, condition `4` is the "strongest", so you should probably not use it to *prove* that an
+In practice, condition `4` is the "strongest", so you should probably not use it to _prove_ that an
 operator is Fredholm.
 -/
 theorem isFredholm_tfae (u : E →L[𝕜] F) :

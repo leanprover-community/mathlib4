@@ -10,6 +10,9 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Order.Preorder.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence between `Multiset` and `ℕ`-valued finitely supported functions
 
@@ -192,7 +195,7 @@ theorem Finsupp.toMultiset_eq_iff [DecidableEq α] {f : α →₀ ℕ} {s : Mult
     Finsupp.toMultiset f = s ↔ f = Multiset.toFinsupp s :=
   Multiset.toFinsupp.symm_apply_eq
 
-/-! ### As an order isomorphism -/
+/-! ## As an order isomorphism -/
 
 namespace Finsupp
 /-- `Finsupp.toMultiset` as an order isomorphism. -/

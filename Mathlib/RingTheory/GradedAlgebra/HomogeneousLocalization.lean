@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homogeneous Localization
 
@@ -65,7 +68,7 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section

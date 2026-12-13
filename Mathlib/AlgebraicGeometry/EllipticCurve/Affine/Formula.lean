@@ -13,10 +13,10 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 Let `W` be a Weierstrass curve over a field `F` with coefficients `aᵢ`. The nonsingular affine
 points on `W` can be given negation and addition operations defined by a secant-and-tangent process.
 
-* Given a nonsingular affine point `P`, its *negation* `-P` is defined to be the unique third
+* Given a nonsingular affine point `P`, its _negation_ `-P` is defined to be the unique third
   nonsingular point of intersection between `W` and the vertical line through `P`.
   Explicitly, if `P` is `(x, y)`, then `-P` is `(x, -y - a₁x - a₃)`.
-* Given two nonsingular affine points `P` and `Q`, their *addition* `P + Q` is defined to be the
+* Given two nonsingular affine points `P` and `Q`, their _addition_ `P + Q` is defined to be the
   negation of the unique third nonsingular point of intersection between `W` and the line `L`
   through `P` and `Q`. Explicitly, let `P` be `(x₁, y₁)` and let `Q` be `(x₂, y₂)`.
     * If `x₁ = x₂` and `y₁ = -y₂ - a₁x₂ - a₃`, then `L` is vertical.
@@ -51,7 +51,7 @@ coordinates will be defined in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/P
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 

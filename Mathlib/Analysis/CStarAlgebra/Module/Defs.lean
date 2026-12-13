@@ -53,7 +53,7 @@ type synonym `WithCStarModule`.
 As an example of just how different the norm can be, consider `CStarModule`s `E` and `F` over `A`.
 One would like to put a `CStarModule` structure on (a type synonym of) `E × F`, where the `A`-valued
 inner product is given, for `x y : E × F`, `⟪x, y⟫_A := ⟪x.1, y.1⟫_A + ⟪x.2, y.2⟫_A`. The norm this
-induces satisfies `‖x‖ ^ 2 = ‖⟪x.1, y.1⟫ + ⟪x.2, y.2⟫‖`, but this doesn't coincide with *any*
+induces satisfies `‖x‖ ^ 2 = ‖⟪x.1, y.1⟫ + ⟪x.2, y.2⟫‖`, but this doesn't coincide with _any_
 natural norm on `E × F` unless `A := ℂ`, in which case it is `WithLp 2 (E × F)` because `E × F` is
 then an `InnerProductSpace` over `ℂ`.
 

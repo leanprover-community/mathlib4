@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic Algebra
 
@@ -18,7 +21,7 @@ and define some algebraic structures on it.
 ## Main definitions
 
 * `QuadraticAlgebra R a b`:
-  [Bourbaki, *Algebra I*][bourbaki1989] with coefficients `a`, `b` in `R`.
+  {cite "bourbaki1989"}[Bourbaki, _Algebra I_] with coefficients `a`, `b` in `R`.
 
 ## Implementation notes
 

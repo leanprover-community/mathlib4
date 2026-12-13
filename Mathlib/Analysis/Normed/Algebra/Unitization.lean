@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitization norms
 
@@ -22,7 +25,7 @@ One way to do this is to pull back the norm from `WithLp 1 (𝕜 × A)`, that is
 `‖(k, a)‖ = ‖k‖ + ‖a‖` using `Unitization.addEquiv` (i.e., the identity map).
 This is implemented for the type synonym `WithLp 1 (Unitization 𝕜 A)` in
 `WithLp.instUnitizationNormedAddCommGroup`, and it is shown there that this is a Banach algebra.
-However, when the norm on `A` is *regular* (i.e., `ContinuousLinearMap.mul` is an isometry), there
+However, when the norm on `A` is _regular_ (i.e., `ContinuousLinearMap.mul` is an isometry), there
 is another natural choice: the pullback of the norm on `𝕜 × (A →L[𝕜] A)` under the map
 `(k, a) ↦ (k, k • 1 + ContinuousLinearMap.mul 𝕜 A a)`. It turns out that among all norms on the
 unitization satisfying the properties specified above, the norm inherited from

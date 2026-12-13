@@ -13,6 +13,9 @@ public import Mathlib.GroupTheory.Complement
 
 import Mathlib.Data.Nat.Choose.Dvd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Cyclicity of the units of `ZMod n`
 
 `ZMod.isCyclic_units_iff` : `(ZMod n)ˣ` is cyclic iff
@@ -46,8 +49,8 @@ The case of prime numbers is also an instance:
   `(ZMod (2 ^ n))ˣ` by `⟨-1⟩`, which is thus cyclic
   (`ZMod.isCyclic_units_two_pow_quotient_neg_one`).
 
-The proofs mostly follow [Ireland and Rosen,
-  *A classical introduction to modern number theory*, chapter 4][IrelandRosen1990].
+The proofs mostly follow {cite "IrelandRosen1990"}[Ireland and Rosen,
+  _A classical introduction to modern number theory_, chapter 4].
 -/
 
 public section

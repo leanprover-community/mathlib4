@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Totally Bounded sets and Convex Hulls
 
@@ -18,7 +21,7 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 

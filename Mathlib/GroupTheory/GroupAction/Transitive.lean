@@ -8,6 +8,9 @@ module
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Complements to pretransitive actions
 
 When `f : X →ₑ[φ] Y` is an equivariant map with respect to a map

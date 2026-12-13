@@ -12,6 +12,9 @@ public import Mathlib.Order.Basic
 
 import Mathlib.Data.Nat.Sqrt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prime numbers
 

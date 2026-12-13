@@ -41,7 +41,7 @@ boundaries.
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* [Robin Hartshorne, _Algebraic Geometry_][har77]
 -/
 
 universe u

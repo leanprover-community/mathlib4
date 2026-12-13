@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Nontriviality.Core
 
 import Mathlib.Order.ConditionallyCompletePartialOrder.Indexed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Atoms, Coatoms, and Simple Lattices
 
@@ -394,17 +397,17 @@ theorem IsStronglyAtomic.of_wellFounded_lt (h : WellFounded ((· < ·) : α → 
     IsStronglyAtomic α :=
   inferInstance
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated WellFoundedGT.isStronglyCoatomic +typeChanged (since := "2026-08-01")]
 theorem IsStronglyCoatomic.of_wellFounded_gt (h : WellFounded ((· > ·) : α → α → Prop)) :
     IsStronglyCoatomic α :=
   inferInstance
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated IsStronglyAtomic.isAtomic +typeChanged (since := "2026-08-01")]
 theorem isAtomic_of_orderBot_wellFounded_lt [OrderBot α]
     (h : WellFounded ((· < ·) : α → α → Prop)) : IsAtomic α :=
   (IsStronglyAtomic.of_wellFounded_lt h).isAtomic
 
-@[deprecated WellFoundedLT.isStronglyAtomic +typeChanged (since := "2026-08-01")]
+@[deprecated IsStronglyCoatomic.isCoatomic +typeChanged (since := "2026-08-01")]
 theorem isCoatomic_of_orderTop_gt_wellFounded [OrderTop α]
     (h : WellFounded ((· > ·) : α → α → Prop)) : IsCoatomic α :=
   isAtomic_dual_iff_isCoatomic.1 (@isAtomic_of_orderBot_wellFounded_lt αᵒᵈ _ _ h)

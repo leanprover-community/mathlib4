@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Paracompact topological spaces
 
@@ -53,7 +56,7 @@ universe u v w
 /-- A topological space is called paracompact, if every open covering of this space admits a locally
 finite refinement. We use the same universe for all types in the definition to avoid creating a
 class like `ParacompactSpace.{u v}`. Due to lemma `precise_refinement` below, every open covering
-`s : α → Set X` indexed on `α : Type v` has a *precise* locally finite refinement, i.e., a locally
+`s : α → Set X` indexed on `α : Type v` has a _precise_ locally finite refinement, i.e., a locally
 finite refinement `t : α → Set X` indexed on the same type such that each `∀ i, t i ⊆ s i`. -/
 class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
   /-- Every open cover of a paracompact space assumes a locally finite refinement. -/
@@ -64,7 +67,7 @@ class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
 
 variable {ι : Type u} {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- Any open cover of a paracompact space has a locally finite *precise* refinement, that is,
+/-- Any open cover of a paracompact space has a locally finite _precise_ refinement, that is,
 one indexed on the same type with each open set contained in the corresponding original one. -/
 theorem precise_refinement [ParacompactSpace X] (u : ι → Set X) (uo : ∀ a, IsOpen (u a))
     (uc : ⋃ i, u i = univ) : ∃ v : ι → Set X, (∀ a, IsOpen (v a)) ∧ ⋃ i, v i = univ ∧

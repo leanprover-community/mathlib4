@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birationality and Rationality of schemes.
 
