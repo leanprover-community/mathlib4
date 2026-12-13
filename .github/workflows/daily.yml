@@ -48,8 +48,10 @@ jobs:
           # Test the newest pushed commit whose build succeeded, so that the cache has its oleans.
           for sha in $(gh run list --workflow build.yml --branch "$ref" --event push --limit 10 \
               --json headSha --jq '.[].headSha'); do
+            # A commit can have several `ci / Build` runs, for example when it is also on master.
+            # They build the same tree, so one success is enough.
             conclusions=$(gh api "repos/$GH_REPO/commits/$sha/check-runs?check_name=ci%20%2F%20Build" \
-              --jq '[.check_runs[].conclusion] | join(",")')
+              --jq '[.check_runs[].conclusion] | if any(. == "success") then "success" else join(",") end')
             if [ "$conclusions" = success ]; then
               echo "Testing $ref@$sha"
               {
@@ -97,7 +99,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -187,7 +189,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -275,7 +277,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -363,7 +365,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false

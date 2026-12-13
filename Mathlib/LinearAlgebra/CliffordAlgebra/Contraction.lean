@@ -35,6 +35,7 @@ a rehash of parts of [bourbaki2007]; we should at some point consider swapping o
 refer to the latter.
 
 Within this file, we use the local notation
+
 * `x ⌊ d` for `contractRight x d`
 * `d ⌋ x` for `contractLeft d x`
 -/
@@ -264,7 +265,7 @@ theorem changeForm.associated_neg_proof [Invertible (2 : R)] :
 
 @[simp]
 theorem changeForm_algebraMap (r : R) : changeForm h (algebraMap R _ r) = algebraMap R _ r :=
-  (foldr_algebraMap _ _ _ _ _).trans <| Eq.symm <| Algebra.algebraMap_eq_smul_one r
+  (foldr_algebraMap ..).trans <| Eq.symm <| Algebra.algebraMap_eq_smul_one r
 
 @[simp]
 theorem changeForm_one : changeForm h (1 : CliffordAlgebra Q) = 1 := by
@@ -272,12 +273,12 @@ theorem changeForm_one : changeForm h (1 : CliffordAlgebra Q) = 1 := by
 
 @[simp]
 theorem changeForm_ι (m : M) : changeForm h (ι (M := M) Q m) = ι (M := M) Q' m :=
-  (foldr_ι _ _ _ _ _).trans <|
+  (foldr_ι ..).trans <|
     Eq.symm <| by rw [changeFormAux_apply_apply, mul_one, contractLeft_one, sub_zero]
 
 theorem changeForm_ι_mul (m : M) (x : CliffordAlgebra Q) :
     changeForm h (ι Q m * x) = ι Q' m * changeForm h x - B m⌋changeForm h x :=
-  (foldr_mul _ _ _ _ _ _).trans <| by rw [foldr_ι]; rfl
+  (foldr_mul ..).trans <| by rw [foldr_ι]; rfl
 
 theorem changeForm_ι_mul_ι (m₁ m₂ : M) :
     changeForm h (ι Q m₁ * ι Q m₂) = ι Q' m₁ * ι Q' m₂ - algebraMap _ _ (B m₁ m₂) := by
@@ -342,10 +343,12 @@ theorem changeFormEquiv_symm :
 
 variable (Q)
 
-/-- The module isomorphism to the exterior algebra.
+/--
+The module isomorphism to the exterior algebra.
 
 Note that this holds more generally when `Q` is divisible by two, rather than only when `1` is
-divisible by two; but that would be more awkward to use. -/
+divisible by two; but that would be more awkward to use.
+-/
 @[simp]
 def equivExterior [Invertible (2 : R)] : CliffordAlgebra Q ≃ₗ[R] ExteriorAlgebra R M :=
   changeFormEquiv changeForm.associated_neg_proof

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.MulOpposite
 public import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mul-opposite subgroups
 
@@ -17,6 +20,7 @@ that rely on further theory to define. As such it is a somewhat arbitrary assort
 which might be organized and split up further.
 
 ## Tags
+
 subgroup, subgroups
 -/
 

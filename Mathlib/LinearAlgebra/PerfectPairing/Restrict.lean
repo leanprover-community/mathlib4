@@ -10,12 +10,16 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 import Mathlib.LinearAlgebra.Matrix.BaseChange
 import Mathlib.LinearAlgebra.Matrix.Basis
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction to submodules and restriction of scalars for perfect pairings.
 
 We provide API for restricting perfect pairings to submodules and for restricting their scalars.
 
 ## Main definitions
+
 * `PerfectPairing.restrict`: restriction of a perfect pairing to submodules.
 * `PerfectPairing.restrictScalars`: restriction of scalars for a perfect pairing taking values in a
   subring.
@@ -150,7 +154,7 @@ variable {K L M N : Type*} [Field K] [Field L] [Algebra K L]
 set_option backward.isDefEq.respectTransparency false in
 /-- If a perfect pairing over a field `L` takes values in a subfield `K` along two `K`-subspaces
 whose `L` span is full, then these subspaces induce a `K`-structure in the sense of
-[*Algebra I*, Bourbaki : Chapter II, §8.1 Definition 1][bourbaki1989]. -/
+{cite "bourbaki1989"}[_Algebra I_, Bourbaki : Chapter II, §8.1 Definition 1]. -/
 lemma exists_basis_basis_of_span_eq_top_of_mem_algebraMap
     (M' : Submodule K M) (N' : Submodule K N)
     (hM : span L (M' : Set M) = ⊤)
@@ -189,12 +193,13 @@ lemma exists_basis_basis_of_span_eq_top_of_mem_algebraMap
     ← Module.finrank_eq_card_basis bN, Module.finrank_of_isPerfPair p]
   let bM := bN.dualBasis.map p.toPerfPair.symm
   have hbM (j : w) (x : M) (hx : x ∈ M') : bM.repr x j = p x (j : N) := by simp [bM, bN]
-  have hj (j : w) : bM.repr m j ∈ (algebraMap K L).range := (hbM _ _ hm) ▸ hp m hm j (hw₁ j.2)
+  have hj (j : w) : bM.repr m j ∈ (algebraMap K L).range :=
+    (hbM _ _ hm) ▸ hp m hm j (hw₁ j.property)
   replace hp (i : w) (j : v) :
       (bN.dualBasis.map p.toPerfPair.symm).toMatrix b i j ∈ (algebraMap K L).fieldRange := by
     simp only [Basis.toMatrix, Basis.map_repr, LinearEquiv.symm_symm, LinearEquiv.trans_apply,
       Basis.dualBasis_repr]
-    exact hp (b j) (by simpa [b] using hv₁ j.2) (bN i) (by simpa [bN] using hw₁ i.2)
+    exact hp (b j) (by simpa [b] using hv₁ j.property) (bN i) (by simpa [bN] using hw₁ i.property)
   have hA (i j) : b.toMatrix bM i j ∈ (algebraMap K L).range :=
     Matrix.mem_subfield_of_mul_eq_one_of_mem_subfield_left e _
       (b.toMatrix_mul_toMatrix_flip bM) hp i j

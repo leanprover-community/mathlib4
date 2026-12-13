@@ -23,7 +23,6 @@ and thus works for polynomials over semirings as well as rings.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial
@@ -297,7 +296,7 @@ lemma eraseLead_mul_eq_mul_eraseLead_of_nextCoeff_zero {R : Type*} [Ring R] [NoZ
     have hd₁ : n < ((X - C x) * P).eraseLead.natDegree := by
       linarith [natDegree_eraseLead_add_one h₂]
     rw [← self_sub_monomial_natDegree_leadingCoeff, coeff_sub, coeff_monomial_apply,
-      ite_eq_right hd₁.ne', ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
+      ite_eq_right hd₁.ne, ← self_sub_monomial_natDegree_leadingCoeff, coeff_sub,
       coeff_monomial_apply, ite_eq_right (by lia)]
     rw [← self_sub_monomial_natDegree_leadingCoeff, mul_sub, coeff_sub,
       sub_zero, sub_zero, eq_sub_iff_add_eq, add_eq_left]
@@ -421,7 +420,7 @@ theorem card_support_eq {n : ℕ} :
     · intro i j hij
       have hi : i ∈ Set.range (Fin.castSucc : Fin n → Fin (n + 1)) := by
         simp only [Fin.range_castSucc, Nat.succ_eq_add_one, Set.mem_ofPred_eq]
-        exact lt_of_lt_of_le hij (Nat.lt_succ_iff.mp j.2)
+        exact lt_of_lt_of_le hij (Nat.lt_succ_iff.mp j.isLt)
       obtain ⟨i, rfl⟩ := hi
       rw [Fin.strictMono_castSucc.injective.extend_apply]
       by_cases hj : ∃ j₀, Fin.castSucc j₀ = j

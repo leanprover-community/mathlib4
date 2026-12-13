@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounded order homomorphisms
 
@@ -30,7 +33,6 @@ be satisfied by itself and all stricter types.
 
 @[expose] public section
 
-
 open Function OrderDual
 
 variable {F α β γ δ : Type*}
@@ -52,37 +54,46 @@ structure BotHom (α β : Type*) [Bot α] [Bot β] where
 
 /-- The type of bounded order homomorphisms from `α` to `β`. -/
 structure BoundedOrderHom (α β : Type*) [Preorder α] [Preorder β] [BoundedOrder α]
-  [BoundedOrder β] extends OrderHom α β where
-  /-- The function preserves the top element. The preferred spelling is `map_top`. -/
-  map_top' : toFun ⊤ = ⊤
-  /-- The function preserves the bottom element. The preferred spelling is `map_bot`. -/
-  map_bot' : toFun ⊥ = ⊥
+  [BoundedOrder β] extends OrderHom α β, TopHom α β, BotHom α β where
+
+/-- Reinterpret a `BoundedOrderHom` as a `TopHom`. -/
+add_decl_doc BoundedOrderHom.toTopHom
+
+/-- Reinterpret a `BoundedOrderHom` as a `BotHom`. -/
+add_decl_doc BoundedOrderHom.toBotHom
 
 attribute [to_dual self (reorder := map_top' map_bot')] BoundedOrderHom.mk
 attribute [to_dual existing] BoundedOrderHom.map_bot'
+attribute [to_dual existing] BoundedOrderHom.toBotHom
 
 section
 
-/-- `TopHomClass F α β` states that `F` is a type of `⊤`-preserving morphisms.
+/--
+`TopHomClass F α β` states that `F` is a type of `⊤`-preserving morphisms.
 
-You should extend this class when you extend `TopHom`. -/
+You should extend this class when you extend `TopHom`.
+-/
 class TopHomClass (F : Type*) (α β : outParam Type*) [Top α] [Top β] [FunLike F α β] :
     Prop where
   /-- A `TopHomClass` morphism preserves the top element. -/
   map_top (f : F) : f ⊤ = ⊤
 
-/-- `BotHomClass F α β` states that `F` is a type of `⊥`-preserving morphisms.
+/--
+`BotHomClass F α β` states that `F` is a type of `⊥`-preserving morphisms.
 
-You should extend this class when you extend `BotHom`. -/
+You should extend this class when you extend `BotHom`.
+-/
 @[to_dual]
 class BotHomClass (F : Type*) (α β : outParam Type*) [Bot α] [Bot β] [FunLike F α β] :
     Prop where
   /-- A `BotHomClass` morphism preserves the bottom element. -/
   map_bot (f : F) : f ⊥ = ⊥
 
-/-- `BoundedOrderHomClass F α β` states that `F` is a type of bounded order morphisms.
+/--
+`BoundedOrderHomClass F α β` states that `F` is a type of bounded order morphisms.
 
-You should extend this class when you extend `BoundedOrderHom`. -/
+You should extend this class when you extend `BoundedOrderHom`.
+-/
 class BoundedOrderHomClass (F α β : Type*) [LE α] [LE β]
     [BoundedOrder α] [BoundedOrder β] [FunLike F α β] : Prop
   extends RelHomClass F ((· ≤ ·) : α → α → Prop) ((· ≤ ·) : β → β → Prop) where
@@ -138,31 +149,24 @@ end Equiv
 
 variable [FunLike F α β]
 
-/-- Turn an element of a type `F` satisfying `TopHomClass F α β` into an actual
-`TopHom`. This is declared as the default coercion from `F` to `TopHom α β`. -/
-@[to_dual (attr := coe) /--
-Turn an element of a type `F` satisfying `BotHomClass F α β` into an actual
-`BotHom`. This is declared as the default coercion from `F` to `BotHom α β`. -/]
-def TopHomClass.toTopHom [Top α] [Top β] [TopHomClass F α β] (f : F) : TopHom α β :=
+/-- Turn an element of a type `F` satisfying `TopHomClass F α β` into an actual `TopHom`. -/
+@[to_dual /--
+Turn an element of a type `F` satisfying `BotHomClass F α β` into an actual `BotHom`. -/]
+protected def TopHom.ofClass [Top α] [Top β] [TopHomClass F α β] (f : F) : TopHom α β :=
   ⟨f, map_top f⟩
 
-@[to_dual]
-instance [Top α] [Top β] [TopHomClass F α β] : CoeTC F (TopHom α β) :=
-  ⟨TopHomClass.toTopHom⟩
+@[to_dual (attr := deprecated (since := "2026-11-27"))] alias TopHomClass.toTopHom := TopHom.ofClass
 
 /-- Turn an element of a type `F` satisfying `BoundedOrderHomClass F α β` into an actual
-`BoundedOrderHom`. This is declared as the default coercion from `F` to `BoundedOrderHom α β`. -/
-@[coe]
-def BoundedOrderHomClass.toBoundedOrderHom [Preorder α] [Preorder β] [BoundedOrder α]
+`BoundedOrderHom`. -/
+protected def BoundedOrderHom.ofClass [Preorder α] [Preorder β] [BoundedOrder α]
     [BoundedOrder β] [BoundedOrderHomClass F α β] (f : F) : BoundedOrderHom α β :=
-  { (f : α →o β) with toFun := f, map_top' := map_top f, map_bot' := map_bot f }
+  { OrderHom.ofClass f with toFun := f, map_top' := map_top f, map_bot' := map_bot f }
 
-instance [Preorder α] [Preorder β] [BoundedOrder α] [BoundedOrder β] [BoundedOrderHomClass F α β] :
-    CoeTC F (BoundedOrderHom α β) :=
-  ⟨BoundedOrderHomClass.toBoundedOrderHom⟩
+@[deprecated (since := "2026-11-27")] alias BoundedOrderHomClass.toBoundedOrderHom :=
+  BoundedOrderHom.ofClass
 
 /-! ### Top and bot homomorphisms -/
-
 
 namespace TopHom
 
@@ -184,6 +188,9 @@ instance : TopHomClass (TopHom α β) α β where
 -- this must come after the coe_to_fun definition
 initialize_simps_projections TopHom (toFun → apply)
 initialize_simps_projections BotHom (toFun → apply)
+
+@[to_dual (attr := simp)]
+protected theorem coe_ofClass [TopHomClass F α β] (f : F) : ⇑(TopHom.ofClass f) = f := rfl
 
 @[to_dual (attr := ext)]
 theorem ext {f g : TopHom α β} (h : ∀ a, f a = g a) : f = g :=
@@ -364,11 +371,6 @@ namespace BoundedOrderHom
 variable [Preorder α] [Preorder β] [Preorder γ] [Preorder δ] [BoundedOrder α] [BoundedOrder β]
   [BoundedOrder γ] [BoundedOrder δ]
 
-/-- Reinterpret a `BoundedOrderHom` as a `TopHom`. -/
-@[to_dual /-- Reinterpret a `BoundedOrderHom` as a `BotHom`. -/]
-def toTopHom (f : BoundedOrderHom α β) : TopHom α β where
-  __ := f
-
 @[macro_inline]
 instance : FunLike (BoundedOrderHom α β) α β where
   coe f := f.toFun
@@ -378,6 +380,10 @@ instance : BoundedOrderHomClass (BoundedOrderHom α β) α β where
   map_rel f := @(f.monotone')
   map_top f := f.map_top'
   map_bot f := f.map_bot'
+
+@[simp]
+protected theorem coe_ofClass [BoundedOrderHomClass F α β] (f : F) :
+    ⇑(BoundedOrderHom.ofClass f) = f := rfl
 
 @[ext]
 theorem ext {f g : BoundedOrderHom α β} (h : ∀ a, f a = g a) : f = g :=
@@ -428,13 +434,23 @@ theorem comp_apply (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) (a : 
   rfl
 
 @[simp]
+theorem toOrderHom_comp (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
+    (f.comp g).toOrderHom = f.toOrderHom.comp g.toOrderHom :=
+  rfl
+
+@[deprecated toOrderHom_comp +typeChanged (since := "2026-12-04")]
 theorem coe_comp_orderHom (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
-    (f.comp g : OrderHom α γ) = (f : OrderHom β γ).comp g :=
+    OrderHom.ofClass (f.comp g) = (OrderHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[to_dual (attr := simp)]
+theorem toTopHom_comp (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
+    (f.comp g).toTopHom = f.toTopHom.comp g.toTopHom :=
+  rfl
+
+@[to_dual (attr := deprecated toTopHom_comp +typeChanged (since := "2026-12-03"))]
 theorem coe_comp_topHom (f : BoundedOrderHom β γ) (g : BoundedOrderHom α β) :
-    (f.comp g : TopHom α γ) = (f : TopHom β γ).comp g :=
+    TopHom.ofClass (f.comp g) = (TopHom.ofClass f).comp (.ofClass g) :=
   rfl
 
 @[simp]
@@ -467,7 +483,6 @@ theorem cancel_left {g : BoundedOrderHom β γ} {f₁ f₂ : BoundedOrderHom α 
 end BoundedOrderHom
 
 /-! ### Dual homs -/
-
 
 namespace TopHom
 
@@ -535,3 +550,15 @@ theorem symm_dual_comp (g : BoundedOrderHom βᵒᵈ γᵒᵈ) (f : BoundedOrder
   rfl
 
 end BoundedOrderHom
+
+namespace OrderIso
+
+variable [Preorder α] [BoundedOrder α] [PartialOrder β] [BoundedOrder β]
+
+/-- Reinterpret an `OrderIso` as a `BoundedOrderHom`. -/
+def toBoundedOrderHom (f : α ≃o β) : BoundedOrderHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedOrderHom (f : α ≃o β) : ⇑f.toBoundedOrderHom = f := rfl
+
+end OrderIso

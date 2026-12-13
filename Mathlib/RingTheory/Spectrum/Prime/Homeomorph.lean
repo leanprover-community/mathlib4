@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Purely inseparable extensions are universal homeomorphisms
 
@@ -18,10 +21,10 @@ homeomorphism, i.e. it stays a homeomorphism after arbitrary base change.
 
 ## Main results
 
-- `PrimeSpectrum.isHomeomorph_comap`: if `f : R →+* S` is a ring map with locally nilpotent kernel
+* `PrimeSpectrum.isHomeomorph_comap`: if `f : R →+* S` is a ring map with locally nilpotent kernel
   such that for every `x : S`, there exists `n > 0` such that `x ^ n` is in the image of `f`,
   `Spec f` is a homeomorphism.
-- `PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable`: `Spec K ⟶ Spec k` is a universal
+* `PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable`: `Spec K ⟶ Spec k` is a universal
   homeomorphism for a purely inseparable field extension `K` over `k`.
 -/
 
@@ -43,7 +46,7 @@ lemma PrimeSpectrum.isHomeomorph_comap (f : R →+* S) (H : ∀ (x : S), ∃ n >
     intro q q' hqq'
     ext x
     obtain ⟨n, hn, y, hy⟩ := H x
-    rw [← q.2.pow_mem_iff_mem _ hn, ← q'.2.pow_mem_iff_mem _ hn, ← hy]
+    rw [← q.isPrime.pow_mem_iff_mem _ hn, ← q'.isPrime.pow_mem_iff_mem _ hn, ← hy]
     rw [PrimeSpectrum.ext_iff, SetLike.ext_iff] at hqq'
     apply hqq'
   have hint : f.kerLift.IsIntegral := fun x ↦

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally Free Sheaves
 
@@ -14,11 +17,11 @@ A sheaf of modules is locally free if it is locally isomorphic to a free module.
 
 ## Main Definitions
 
-- `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`: This is defined as a predicate on
+* `SheafOfModules.LocalGeneratorsData.IsLocallyFreeData`: This is defined as a predicate on
   `SheafOfModules.LocalGeneratorData` where `q : M.LocalGeneratorData` is said to be locally
   free data if `(q.generators i).π` is an isomorphism for all `i` in `q.I`.
 
-- `SheafOfModules.IsLocallyFree`: `M : SheafOfModules R` is locally free is there exists locally
+* `SheafOfModules.IsLocallyFree`: `M : SheafOfModules R` is locally free is there exists locally
   free data for it.
 -/
 
@@ -50,7 +53,7 @@ attribute [instance] IsLocallyFreeData.isIso
 
 instance IsLocallyFreeData.shrink {M : SheafOfModules.{u} R} (q : M.LocalGeneratorsData)
     [q.IsLocallyFreeData] : q.shrink.IsLocallyFreeData where
-  isIso i := inferInstanceAs (IsIso (q.generators i.2.choose).π)
+  isIso i := inferInstanceAs (IsIso (q.generators i.property.choose).π)
 
 end LocalGeneratorsData
 

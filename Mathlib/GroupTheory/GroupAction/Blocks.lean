@@ -13,40 +13,43 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
 
-- the predicate `MulAction.IsBlock G B` states that `B : Set X` is a block,
+* the predicate `MulAction.IsBlock G B` states that `B : Set X` is a block,
   which means that the sets `g • B`, for `g ∈ G`, are equal or disjoint.
   Under `Group G` and `MulAction G X`, this is equivalent to the classical
   definition `MulAction.IsBlock.def_one`
 
-- a bunch of lemmas that give examples of “trivial” blocks : ⊥, ⊤, singletons,
+* a bunch of lemmas that give examples of “trivial” blocks : ⊥, ⊤, singletons,
   and non-trivial blocks: orbit of the group, orbit of a normal subgroup…
 
 The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## Results for actions on finite sets
 
-- `MulAction.IsBlock.ncard_block_mul_ncard_orbit_eq` : The cardinality of a block
+* `MulAction.IsBlock.ncard_block_mul_ncard_orbit_eq` : The cardinality of a block
   multiplied by the number of its translates is the cardinal of the ambient type
 
-- `MulAction.IsBlock.eq_univ_of_card_lt` : a too large block is equal to `Set.univ`
+* `MulAction.IsBlock.eq_univ_of_card_lt` : a too large block is equal to `Set.univ`
 
-- `MulAction.IsBlock.subsingleton_of_card_lt` : a too small block is a subsingleton
+* `MulAction.IsBlock.subsingleton_of_card_lt` : a too small block is a subsingleton
 
-- `MulAction.IsBlock.of_subset` : the intersections of the translates of a finite subset
+* `MulAction.IsBlock.of_subset` : the intersections of the translates of a finite subset
   that contain a given point is a block
 
-- `MulAction.BlockMem` : the type of blocks containing a given element
+* `MulAction.BlockMem` : the type of blocks containing a given element
 
-- `MulAction.BlockMem.instBoundedOrder` :
+* `MulAction.BlockMem.instBoundedOrder` :
   the type of blocks containing a given element is a bounded order.
 
 ## References
 
-We follow [Wielandt-1964].
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 @[expose] public section
@@ -360,9 +363,15 @@ theorem IsBlock.image {H Y : Type*} [SMul H Y] {φ : G → H} (j : X →ₑ[φ] 
   exact fun g₁ g₂ hg ↦ disjoint_image_of_injective hj <| hB <| ne_of_apply_ne _ hg
 
 @[to_additive]
-theorem IsBlock.subtype_val_preimage {C : SubMulAction G X} (hB : IsBlock G B) :
+theorem IsBlock.subtypeVal_preimage {C : SubMulAction G X} (hB : IsBlock G B) :
     IsBlock G (Subtype.val ⁻¹' B : Set C) :=
   hB.preimage C.inclusion
+
+@[deprecated (since := "2026-11-10")]
+alias _root_.AddAction.IsBlock.subtype_val_preimage := _root_.AddAction.IsBlock.subtypeVal_preimage
+
+@[deprecated (since := "2026-11-10")]
+alias IsBlock.subtype_val_preimage := IsBlock.subtypeVal_preimage
 
 @[to_additive]
 theorem isBlock_subtypeVal {C : SubMulAction G X} {B : Set C} :
@@ -507,8 +516,7 @@ section Stabilizer
 
 /- For transitive actions, construction of the lattice equivalence
   `block_stabilizerOrderIso` between
-  - blocks of `MulAction G X` containing a point `a ∈ X`,
-  and
+  - blocks of `MulAction G X` containing a point `a ∈ X`, and
   - subgroups of G containing `stabilizer G a`.
   (Wielandt, th. 7.5) -/
 
@@ -520,7 +528,7 @@ theorem IsBlock.of_orbit {H : Subgroup G} {a : X} (hH : stabilizer G a ≤ H) :
   rintro g ⟨-, ⟨-, ⟨h₁, rfl⟩, h⟩, h₂, rfl⟩
   suffices g ∈ H by
     rw [← Subgroup.coe_mk H g this, ← H.toSubmonoid.smul_def, smul_orbit (⟨g, this⟩ : H) a]
-  rw [← mul_mem_cancel_left h₂⁻¹.2, ← mul_mem_cancel_right h₁.2]
+  rw [← mul_mem_cancel_left h₂⁻¹.property, ← mul_mem_cancel_right h₁.property]
   apply hH
   simpa only [mem_stabilizer_iff, InvMemClass.coe_inv, mul_smul, inv_smul_eq_iff]
 
@@ -557,7 +565,7 @@ theorem stabilizer_orbit_eq {a : X} {H : Subgroup G} (hH : stabilizer G a ≤ H)
   · intro hg
     obtain ⟨-, ⟨b, rfl⟩, h⟩ := hg.symm ▸ mem_orbit_self a
     simp_rw [H.toSubmonoid.smul_def, ← mul_smul, ← mem_stabilizer_iff] at h
-    exact (mul_mem_cancel_right b.2).mp (hH h)
+    exact (mul_mem_cancel_right b.property).mp (hH h)
   · intro hg
     rw [mem_stabilizer_iff, ← Subgroup.coe_mk H g hg, ← Submonoid.smul_def (S := H.toSubmonoid)]
     apply smul_orbit (G := H)
@@ -699,10 +707,10 @@ theorem subsingleton_of_card_lt [Finite X] (hB : IsBlock G B)
   For G = ℤ acting on itself, a = 0 and B = ℕ, the translates `k • B` of the statement
   are just `k + ℕ`, for `k ≤ 0`, and the corresponding intersection is `ℕ`, which is not a block.
   (Remark by Thomas Browning) -/
-/-- The intersection of the translates of a *finite* subset which contain a given point
+/-- The intersection of the translates of a _finite_ subset which contain a given point
 is a block (Wielandt, th. 7.3). -/
 @[to_additive
-  /-- The intersection of the translates of a *finite* subset which contain a given point
+  /-- The intersection of the translates of a _finite_ subset which contain a given point
   is a block (Wielandt, th. 7.3). -/]
 theorem of_subset (a : X) (hfB : B.Finite) :
     IsBlock G (⋂ (k : G) (_ : a ∈ k • B), k • B) := by

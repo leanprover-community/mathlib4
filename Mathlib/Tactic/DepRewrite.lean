@@ -16,7 +16,10 @@ meta import Lean.Elab.ConfigEval.DeriveEvalTerm
 meta import Lean.Elab.ConfigEval.MetaInstances
 import Mathlib.Init
 
-/-! ## Dependent rewrite tactic -/
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Dependent rewrite tactic -/
 
 public meta section
 
@@ -59,7 +62,7 @@ initialize
 inductive CastMode where
   /-- Only insert casts on proofs.
 
-  In this mode, it is *not* permitted to cast subterms of proofs that are not themselves proofs. -/
+  In this mode, it is _not_ permitted to cast subterms of proofs that are not themselves proofs. -/
   -- TODO: should we relax this restriction and switch `castMode` when visiting a proof?
   | proofs
   /- TODO: `proofs` plus "good" user-defined casts such as `Fin.cast`.
@@ -113,7 +116,7 @@ structure Context where
   x : Expr
   /-- A proof of `p = x`. Must be an fvar. -/
   h : Expr
-  /-- The list of *value-less* binders (`cdecl`s and nondependent `ldecl`s)
+  /-- The list of _value-less_ binders (`cdecl`s and nondependent `ldecl`s)
   that we have introduced.
   Together with each binder, we store its type abstracted over `x` and `h`,
   and with all occurrences of previous entries in `Δ`
@@ -124,7 +127,7 @@ structure Context where
   and `(b, fun (x' : α) (h' : x = x') => U[x'/x, h'/h, (Eq.rec (motive := Ma) a h)/a])`
   See the docstring on `visitAndCast`. -/
   Δ : Array (FVarId × Expr)
-  /-- The set of all *dependent* `ldecl`s that we have introduced. -/
+  /-- The set of all _dependent_ `ldecl`s that we have introduced. -/
   δ : Std.HashSet FVarId
   -- TODO: use `@[computed_field]`s below when `structure` supports that
   /-- Cached `p.toHeadIndex`. -/
@@ -152,8 +155,9 @@ The `Nat` state tracks which occurrence of the pattern we are about to see, 1-in
 (so the initial value is `1`).
 
 The cache stores results of `visit` together with
-- the `Nat` state before the cached call; and
-- the difference in the state resulting from the call.
+
+* the `Nat` state before the cached call; and
+* the difference in the state resulting from the call.
 
 We store these because even if the cache hits,
 we must update the state as if the call had been made.
@@ -252,8 +256,8 @@ def castFwd (e te p x h : Expr) (Δ : Array (FVarId × Expr)) (δ : Std.HashSet 
 mutual
 
 /-- Given `e`, return `e'` where `e'` has had
-- the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
-- subterms cast as appropriate in order to make `e'` type-correct.
+* the occurrences of `p` in `ctx.cfg.occs` replaced by `x`; and
+* subterms cast as appropriate in order to make `e'` type-correct.
 
 If `et?` is not `none`, the output is guaranteed to have type (defeq to) `et?`.
 
@@ -270,7 +274,8 @@ To achieve this, we maintain the invariant
 that all entries in the local context that we have introduced
 can be translated back to their original (pre-`visit`) types
 using the motive computed by `castBack?.motive`.
-(But we have not attempted to prove this.) -/
+(But we have not attempted to prove this.)
+-/
 partial def visitAndCast (e : Expr) (et? : Option Expr) : M Expr := do
   let e' ← visit e et?
   let some et := et? | return e'

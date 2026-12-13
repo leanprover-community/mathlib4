@@ -10,12 +10,15 @@ public import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Semicontinuity.Lindelof
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximation to convex functions
 
 In this file we show that a convex lower-semicontinuous function is the upper envelope of a family
 of continuous affine linear functions. We follow the proof in
-[N. Bourbaki, *Topological vector spaces*, Chapter II, §5][bourbaki1987].
+{cite "bourbaki1987"}[N. Bourbaki, _Topological vector spaces_, Chapter II, §5].
 
 ## Main Statement
 
@@ -83,7 +86,7 @@ lemma exists_affine_le_of_lt {x : E} {a : ℝ} (hx : x ∈ s) (hax : a < φ x) (
         mul_comm (φ w)] using hw
     have hc : 0 < c := inv_pos.2 (pos_of_right_mul_lt_le (lt_of_add_lt_add_left (hine hx)) hax.le)
     simpa [smul_re, u, c, mul_add, ← mul_assoc, inv_mul_cancel₀ (ne_of_gt (inv_pos.1 hc))]
-      using mul_le_mul_of_nonneg_left (hine z.2).le hc.le
+      using mul_le_mul_of_nonneg_left (hine z.property).le hc.le
   · simp [u, c, smul_re]
 
 lemma exists_affine_le_of_lt_real {s : Set ℝ} {f : ℝ → ℝ} {x : ℝ} {a : ℝ} (hx : x ∈ s)
@@ -113,12 +116,12 @@ theorem sSup_affine_eq (hsc : IsClosed s)
   ext x
   rw [sSup_apply]
   refine csSup_eq_of_forall_le_of_forall_lt_exists_gt ?_ (fun r ⟨f, hf⟩ => ?_) (fun r hr => ?_)
-  · obtain ⟨l, c, hlc⟩ := exists_affine_le_of_lt (𝕜 := 𝕜) x.2 (show φ x - 1 < φ x by grind)
+  · obtain ⟨l, c, hlc⟩ := exists_affine_le_of_lt (𝕜 := 𝕜) x.property (show φ x - 1 < φ x by grind)
       hsc hφc hφcv
     exact ⟨φ x - 1, hlc.2 ▸ ⟨⟨s.domRestrict (re ∘ l) + const s c, hlc.1, l, c, rfl⟩, rfl⟩⟩
-  · exact hf ▸ f.2.1 x
+  · exact hf ▸ f.property.1 x
   · obtain ⟨z, hz⟩ := exists_between hr
-    obtain ⟨l, c, hlc⟩ := exists_affine_le_of_lt (𝕜 := 𝕜) x.2 hz.2 hsc hφc hφcv
+    obtain ⟨l, c, hlc⟩ := exists_affine_le_of_lt (𝕜 := 𝕜) x.property hz.2 hsc hφc hφcv
     exact ⟨z, hlc.2 ▸ ⟨⟨s.domRestrict (re ∘ l) + const s c, hlc.1, l, c, rfl⟩, rfl⟩, hz.1⟩
 
 /-- The countable version of `sSup_affine_eq`. -/
@@ -140,9 +143,7 @@ theorem sSup_of_countable_affine_eq [HereditarilyLindelofSpace E] (hsc : IsClose
       obtain ⟨l, c, hlc⟩ := hf.2
       exact Continuous.lowerSemicontinuous (hlc ▸ by fun_prop)
     obtain ⟨𝓕', h𝓕'⟩ := exists_countable_lowerSemicontinuous_isLUB hr hl
-    refine ⟨𝓕', h𝓕'.2.1, h𝓕'.2.2.csSup_eq ?_, fun f hf => h𝓕'.1 hf⟩
-    by_contra!
-    grind [(isLUB_empty_iff.1 (this ▸ h𝓕'.2.2)) (fun x : s => φ x - 1) ⟨hs.some, hs.some_mem⟩]
+    exact ⟨𝓕', h𝓕'.2.1, h𝓕'.2.2.sSup_eq, fun f hf => h𝓕'.1 hf⟩
   · use ∅; simp [domRestrict_def]; grind
 
 /-- The sequential version of `sSup_of_countable_affine_eq`. -/
@@ -210,9 +211,7 @@ theorem univ_sSup_of_countable_affine_eq [HereditarilyLindelofSpace E]
     obtain ⟨l, c, hlc⟩ := hf.2
     exact Continuous.lowerSemicontinuous (by rw [hlc]; fun_prop)
   obtain ⟨𝓕', h𝓕'⟩ := exists_countable_lowerSemicontinuous_isLUB hr hl
-  refine ⟨𝓕', h𝓕'.2.1, h𝓕'.2.2.csSup_eq ?_, fun f hf => h𝓕'.1 hf⟩
-  by_contra!
-  grind [(isLUB_empty_iff.1 (this ▸ h𝓕'.2.2)) (fun x => φ x - 1) 0]
+  exact ⟨𝓕', h𝓕'.2.1, h𝓕'.2.2.sSup_eq, fun f hf => h𝓕'.1 hf⟩
 
 /-- The sequential version of `univ_sSup_of_countable_affine_eq`. -/
 theorem univ_sSup_of_nat_affine_eq [HereditarilyLindelofSpace E]

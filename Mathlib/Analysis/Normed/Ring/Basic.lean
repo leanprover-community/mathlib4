@@ -265,7 +265,7 @@ instance NonUnitalSubring.nonUnitalSeminormedRing {E : Type*}
     NonUnitalSeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toNonUnitalRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A non-unital subalgebra of a non-unital seminormed ring is also a non-unital seminormed ring,
 with the restriction of the norm. -/
@@ -325,7 +325,7 @@ instance Subring.seminormedRing {E : Type*} [SeminormedRing E] (s : Subring E) :
     SeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A subalgebra of a seminormed ring is also a seminormed ring, with the restriction of the
 norm. -/
@@ -355,8 +355,7 @@ theorem List.norm_prod_le' : ∀ {l : List α}, l ≠ [] → ‖l.prod‖ ≤ (l
   | [a], _ => by simp
   | a::b::l, _ => by
     rw [List.map_cons, List.prod_cons, List.prod_cons (a := ‖a‖)]
-    refine le_trans (norm_mul_le _ _) (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-    exact List.norm_prod_le' (List.cons_ne_nil b l)
+    grw [norm_mul_le, List.norm_prod_le' (List.cons_ne_nil b l)]
 
 theorem List.nnNorm_prod_le' {l : List α} (hl : l ≠ []) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
   (List.norm_prod_le' hl).trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
@@ -689,11 +688,11 @@ instance MulOpposite.instNormedCommRing : NormedCommRing αᵐᵒᵖ where
   __ := instNormedRing
   __ := instSeminormedCommRing
 
-/-- The restriction of a power-multiplicative function to a subalgebra is power-multiplicative. -/
+@[deprecated "Use `IsPowMul.comp` instead." (since := "2026-11-18")]
 theorem IsPowMul.restriction {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     (A : Subalgebra R S) {f : S → ℝ} (hf_pm : IsPowMul f) :
-    IsPowMul fun x : A => f x.val := fun x n hn => by
-  simpa using hf_pm (↑x) hn
+    IsPowMul fun x : A => f x.val :=
+  hf_pm.comp (.ofHom A.val)
 
 end NormedCommRing
 
@@ -913,7 +912,7 @@ end NormedRing
 
 end NormMulClass
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 
@@ -1137,38 +1136,46 @@ end Real
 section IsUnital
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital seminormed ring is a seminormed ring.
+/--
+A unital non-unital seminormed ring is a seminormed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedRing {A : Type*} [NonUnitalSeminormedRing A]
     [IsUnital A] : SeminormedRing A where
   __ := ‹NonUnitalSeminormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toSeminormedRing in
-/-- A unital non-unital seminormed commutative ring is a seminormed commutative ring.
+/--
+A unital non-unital seminormed commutative ring is a seminormed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedCommRing {A : Type*} [NonUnitalSeminormedCommRing A]
     [IsUnital A] : SeminormedCommRing A where
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital normed ring is a normed ring.
+/--
+A unital non-unital normed ring is a normed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedRing {A : Type*} [NonUnitalNormedRing A] [IsUnital A] :
     NormedRing A where
   __ := ‹NonUnitalNormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toNormedRing in
-/-- A unital non-unital normed commutative ring is a normed commutative ring.
+/--
+A unital non-unital normed commutative ring is a normed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedCommRing {A : Type*} [NonUnitalNormedCommRing A]
     [IsUnital A] : NormedCommRing A where
 
