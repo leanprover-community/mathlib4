@@ -96,6 +96,10 @@ lemma trim_sum {ι : Type*} (hm : m ≤ m0) (μ : ι → Measure α) :
   refine @Measure.ext _ m _ _ fun s hs ↦ ?_
   simp [Measure.sum_apply, trim_measurableSet_eq, hs, hm _ hs]
 
+lemma trim_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+    (hm : m ≤ m0) (c : R) : (c • μ).trim hm = c • μ.trim hm :=
+  @Measure.ext _ m _ _ fun s hs ↦ by simp [trim_measurableSet_eq hm hs]
+
 theorem measure_eq_zero_of_trim_eq_zero (hm : m ≤ m0) (h : μ.trim hm s = 0) : μ s = 0 := by
   grw [← nonpos_iff_eq_zero, ← h, le_trim hm]
 
