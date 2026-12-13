@@ -93,7 +93,8 @@ lemma map_congr {e1 e2 : G ≃* H} (he : e1 = e2) {φ : M ⟶ res e1 N}
   rw [map, map, cochainsMap_congr he h]
 
 /-- The isomorphism `tateCohomology M n ≅ tateCohomology N n` induced by a group isomorphism
-`e : G ≃* H` and a linear equivalence `e' : M.V ≃ₗ[R] N.V` compatible with the actions via `e`. -/
+`e : G ≃* H` and a linear equivalence `e' : M.V ≃ₗ[R] N.V` compatible with the actions via `e`.
+See `mapIso'` for the version taking an equivalence of representations. -/
 @[simps]
 noncomputable def mapIso (e : G ≃* H) (e' : M.V ≃ₗ[R] N.V)
     (he : ∀ (g : G), e' ∘ₗ M.ρ g = N.ρ (e g) ∘ₗ e') (n : ℤ) :
@@ -107,5 +108,21 @@ noncomputable def mapIso (e : G ≃* H) (e' : M.V ≃ₗ[R] N.V)
   inv_hom_id := by
     rw [← map_comp, ← map_id]
     exact map_congr e.symm_trans_self (by simp) n
+
+/-- The isomorphism `tateCohomology M n ≅ tateCohomology N n` induced by a group isomorphism
+`e : G ≃* H` and an equivalence of representations `e' : M.ρ.Equiv (res e N).ρ`.
+See `mapIso` for the version taking a linear equivalence compatible with the actions. -/
+@[simps]
+noncomputable def mapIso' (e : G ≃* H) (e' : M.ρ.Equiv (res e N).ρ) (n : ℤ) :
+    tateCohomology M n ≅ tateCohomology N n where
+  hom := map e (Rep.ofHom e'.toIntertwiningMap) n
+  inv := map e.symm (Rep.ofHom ⟨e'.symm.toLinearMap, fun h ↦ by
+    simpa using e'.symm.isIntertwining' (e.symm h)⟩) n
+  hom_inv_id := by
+    rw [← map_comp, ← map_id]
+    exact map_congr e.self_trans_symm (by simp [← Representation.Equiv.toLinearMap_trans]) n
+  inv_hom_id := by
+    rw [← map_comp, ← map_id]
+    exact map_congr e.symm_trans_self (by simp [← Representation.Equiv.toLinearMap_trans]) n
 
 end TateCohomology
