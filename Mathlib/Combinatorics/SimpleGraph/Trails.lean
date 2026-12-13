@@ -19,8 +19,8 @@ as Eulerian circuits).
 ## Main definitions
 
 * `SimpleGraph.Walk.IsEulerian` is the predicate that a trail is an Eulerian trail.
-* `SimpleGraph.Walk.IsTrail.even_countP_edges_iff` gives a condition on the number of edges
-  in a trail that can be incident to a given vertex.
+* `SimpleGraph.Walk.even_countP_edges_iff` gives a condition on the number of edges
+  in a walk that can be incident to a given vertex.
 * `SimpleGraph.Walk.IsEulerian.even_degree_iff` gives a condition on the degrees of vertices
   when there exists an Eulerian trail.
 * `SimpleGraph.Walk.IsEulerian.card_odd_degree` gives the possible numbers of odd-degree
@@ -50,11 +50,13 @@ abbrev IsTrail.edgesFinset (h : p.IsTrail) : Finset (Sym2 V) :=
 
 variable [DecidableEq V]
 
-theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
+theorem even_countP_edges_iff {x : V} :
     Even (p.edges.countP fun e ↦ x ∈ e) ↔ u ≠ v → x ≠ u ∧ x ≠ v := by
   induction p with
   | nil => simp
-  | cons huv p ih => grind [isTrail_cons, edges_cons, G.irrefl]
+  | cons huv p ih => grind [edges_cons]
+
+@[deprecated (since := "2026-12-13")] alias IsTrail.even_countP_edges_iff := even_countP_edges_iff
 
 /-- An _Eulerian trail_ (also known as an "Eulerian path") is a walk
 `p` that visits every edge exactly once.  The lemma `IsEulerian.isTrail` shows
@@ -166,7 +168,7 @@ theorem IsEulerian.isChordless {u v : V} {p : G.Walk u v} (hp : p.IsEulerian) : 
 theorem IsEulerian.even_degree_iff (ht : p.IsEulerian) [Fintype (G.neighborSet w)] :
     Even (G.degree w) ↔ u ≠ v → w ≠ u ∧ w ≠ v := by
   have := ht.fintypeEdgeSet
-  rw [← ht.isTrail.even_countP_edges_iff, ← Multiset.coe_countP, Multiset.countP_eq_card_filter,
+  rw [← p.even_countP_edges_iff, ← Multiset.coe_countP, Multiset.countP_eq_card_filter,
     ← card_incidenceFinset_eq_degree, incidenceFinset_eq_filter, ← ht.edgesFinset_eq]
   simp [Finset.card_def]
 
