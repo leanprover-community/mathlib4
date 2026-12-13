@@ -207,7 +207,7 @@ theorem weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
 def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R]
-    (w' : ι → S) (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
+    {w' : ι → S} (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
     IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
   toFun x := u • x
   invFun x := u⁻¹ • x
