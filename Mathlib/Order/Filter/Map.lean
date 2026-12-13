@@ -128,7 +128,6 @@ theorem compl_mem_comap : sᶜ ∈ comap f l ↔ (f '' s)ᶜ ∈ l := by rw [mem
 
 end Comap
 
-
 instance : LawfulFunctor (Filter : Type u → Type u) where
   id_map _ := map_id
   comp_map _ _ _ := map_map.symm
@@ -270,7 +269,6 @@ The variables in the following lemmas are used as in this diagram:
     ρ
 ```
 -/
-
 
 variable {φ : α → β} {θ : α → γ} {ψ : β → δ} {ρ : γ → δ}
 
@@ -494,8 +492,10 @@ theorem comap_injective {f : α → β} (hf : Surjective f) : Injective (comap f
 theorem _root_.Function.Surjective.filter_map_top {f : α → β} (hf : Surjective f) : map f ⊤ = ⊤ :=
   (congr_arg _ comap_top).symm.trans <| map_comap_of_surjective hf ⊤
 
-theorem subtype_coe_map_comap (s : Set α) (f : Filter α) :
+theorem subtypeVal_map_comap (s : Set α) (f : Filter α) :
     map ((↑) : s → α) (comap ((↑) : s → α) f) = f ⊓ 𝓟 s := by rw [map_comap, Subtype.range_coe]
+
+@[deprecated (since := "2026-11-10")] alias subtype_coe_map_comap := subtypeVal_map_comap
 
 theorem image_mem_of_mem_comap {f : Filter α} {c : β → α} (h : range c ∈ f) {W : Set β}
     (W_in : W ∈ comap c f) : c '' W ∈ f := by
@@ -928,7 +928,6 @@ instance : CommApplicative (Filter : Type u → Type u) :=
 end Applicative
 
 /-! #### `bind` equations -/
-
 
 section Bind
 

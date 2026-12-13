@@ -5,11 +5,12 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
+import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -248,7 +249,7 @@ theorem sub_star (z : QuadraticAlgebra R a b) :
 /-- Conjugation as an `R`-algebra automorphism of `QuadraticAlgebra R a b`. -/
 def starAlgEquiv : QuadraticAlgebra R a b ≃ₐ[R] QuadraticAlgebra R a b where
   __ := starRingAut
-  commutes' _ := by ext <;> simp
+  map_smul' _ _ := by ext <;> simp [mul_add, mul_left_comm]
 
 @[simp]
 theorem starAlgEquiv_apply (z : QuadraticAlgebra R a b) : starAlgEquiv z = star z := rfl
@@ -593,6 +594,25 @@ theorem baseChange_injective [FaithfulSMul R S] :
   mapRingHom_injective _ a b (FaithfulSMul.algebraMap_injective R S)
 
 end baseChange
+
+section dualNumber
+
+open scoped DualNumber
+
+variable [CommRing R]
+
+variable (R) in
+/-- `QuadraticAlgebra R 0 0` is the algebra of dual numbers, with `ω` the nilpotent `ε`. -/
+@[simps!]
+def algEquivDualNumber :
+    QuadraticAlgebra R 0 0 ≃ₐ[R] DualNumber R :=
+  AlgEquiv.ofAlgHom (lift ⟨ε, by simp⟩)
+    (DualNumber.lift ⟨(Algebra.ofId R _, ω), by ext <;> simp,
+      fun _ ↦ Commute.all _ _⟩)
+    (by apply DualNumber.algHom_ext; simp)
+    (by apply algHom_ext; simp)
+
+end dualNumber
 
 section field
 

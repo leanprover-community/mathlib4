@@ -43,7 +43,6 @@ Lebesgue decomposition theorem
 
 @[expose] public section
 
-
 noncomputable section
 
 open scoped MeasureTheory NNReal ENNReal
@@ -73,7 +72,8 @@ theorem not_haveLebesgueDecomposition_iff (s : SignedMeasure α) (μ : Measure �
     ¬s.HaveLebesgueDecomposition μ ↔
       ¬s.toJordanDecomposition.posPart.HaveLebesgueDecomposition μ ∨
         ¬s.toJordanDecomposition.negPart.HaveLebesgueDecomposition μ :=
-  ⟨fun h => not_or_of_imp fun hp hn => h ⟨hp, hn⟩, fun h hl => (not_and_or.2 h) ⟨hl.1, hl.2⟩⟩
+  ⟨fun h => not_or_of_imp fun hp hn => h ⟨hp, hn⟩,
+    fun h hl => (not_and_or.2 h) ⟨hl.posPart, hl.negPart⟩⟩
 
 -- `inferInstance` directly does not work
 -- see Note [lower instance priority]
@@ -171,11 +171,12 @@ theorem measurable_rnDeriv (s : SignedMeasure α) (μ : Measure α) : Measurable
   fun_prop
 
 theorem integrable_rnDeriv (s : SignedMeasure α) (μ : Measure α) : Integrable (rnDeriv s μ) μ := by
-  refine Integrable.sub ?_ ?_ <;>
-    · constructor
-      · apply Measurable.aestronglyMeasurable
-        fun_prop
-      exact hasFiniteIntegral_toReal_of_lintegral_ne_top (lintegral_rnDeriv_lt_top _ μ).ne
+  refine Integrable.sub ?_ ?_
+  all_goals
+    constructor
+    · apply Measurable.aestronglyMeasurable
+      fun_prop
+    exact hasFiniteIntegral_toReal_of_lintegral_ne_top (lintegral_rnDeriv_lt_top _ μ).ne
 
 variable (s μ)
 

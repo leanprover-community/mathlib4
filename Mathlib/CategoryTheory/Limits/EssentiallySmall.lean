@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits over essentially small indexing categories
 
@@ -16,7 +19,6 @@ See also the file `FinallySmall.lean` for more general results.
 -/
 
 public section
-
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

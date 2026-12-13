@@ -31,7 +31,6 @@ Show the analogous results for functors which reflect or create (co)limits.
 
 @[expose] public section
 
-
 open CategoryTheory
 
 open Opposite
@@ -84,7 +83,7 @@ def buildIsLimit (t₁ : IsLimit c₁) (t₂ : IsLimit c₂) (hi : IsLimit i) :
     · apply t₂.hom_ext
       intro ⟨j⟩
       simp [hs, ht]
-  uniq q m w := hi.hom_ext (i.equalizer_ext (t₁.hom_ext fun j => by simpa using w j.1))
+  uniq q m w := hi.hom_ext (i.equalizer_ext (t₁.hom_ext fun j => by simpa using w j.as))
   fac s j := by simp
 
 end HasLimitOfHasProductsOfHasEqualizers
@@ -198,7 +197,6 @@ lemma preservesFiniteLimits_of_preservesEqualizers_and_finiteProducts [HasEquali
     intros
     apply preservesLimit_of_preservesEqualizers_and_product
 
-
 /-- If G preserves equalizers and products, it preserves all limits. -/
 lemma preservesLimits_of_preservesEqualizers_and_products [HasEqualizers C]
     [HasProducts.{w} C] (G : C ⥤ D) [PreservesLimitsOfShape WalkingParallelPair G]
@@ -305,7 +303,6 @@ noncomputable def createsFiniteLimitsOfCreatesTerminalAndPullbacks [HasTerminal 
 We now dualize the above constructions, resorting to copy-paste.
 -/
 
-
 -- We hide the "implementation details" inside a namespace
 namespace HasColimitOfHasCoproductsOfHasCoequalizers
 
@@ -356,7 +353,7 @@ def buildIsColimit (t₁ : IsColimit c₁) (t₂ : IsColimit c₂) (hi : IsColim
           simp only [← Category.assoc]
           apply eq_whisker (ht f)
       simp [reassoced_s, reassoced_t]
-  uniq q m w := hi.hom_ext (i.coequalizer_ext (t₂.hom_ext fun j => by simpa using w j.1))
+  uniq q m w := hi.hom_ext (i.coequalizer_ext (t₂.hom_ext fun j => by simpa using w j.as))
   fac s j := by simp
 
 end HasColimitOfHasCoproductsOfHasCoequalizers

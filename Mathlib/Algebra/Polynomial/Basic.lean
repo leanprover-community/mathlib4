@@ -8,10 +8,10 @@ module
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Ring.Action.Rat
 public import Mathlib.Data.Finset.Sort
 
+import Mathlib.Algebra.Order.Group.Nat
 
 /-!
 # Theory of univariate polynomials
@@ -290,8 +290,8 @@ theorem support_eq_empty : p.support = ∅ ↔ p = 0 := by
   rcases p with ⟨⟩
   simp [support]
 
-@[simp] lemma support_nonempty : p.support.Nonempty ↔ p ≠ 0 :=
-  Finset.nonempty_iff_ne_empty.trans support_eq_empty.not
+@[simp] lemma support_nonempty : p.support.Nonempty ↔ p ≠ 0 := by
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem card_support_eq_zero : #p.support = 0 ↔ p = 0 := by simp
 
@@ -506,7 +506,6 @@ theorem coeff_monomial_same (n : ℕ) (c : R) : (monomial n c).coeff n = c :=
 theorem coeff_monomial_of_ne {m n : ℕ} (c : R) (h : m ≠ n) : (monomial n c).coeff m = 0 :=
   Finsupp.single_eq_of_ne h
 
-@[simp]
 theorem coeff_zero (n : ℕ) : coeff (0 : R[X]) n = 0 :=
   rfl
 
@@ -949,7 +948,7 @@ theorem coeffs_empty_iff {p : R[X]} : coeffs p = ∅ ↔ p = 0 := by
 
 @[simp]
 theorem coeffs_nonempty_iff {p : R[X]} : p.coeffs.Nonempty ↔ p ≠ 0 := by
-  simp [Finset.nonempty_iff_ne_empty]
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem coeffs_monomial (n : ℕ) {c : R} (hc : c ≠ 0) : (monomial n c).coeffs = {c} := by
   rw [coeffs, support_monomial n hc]
@@ -977,10 +976,8 @@ theorem ofFinsupp_intCast (z : ℤ) : (ofFinsupp z : R[X]) = z := rfl
 @[deprecated "Now a tautology" (since := "2026-07-18")]
 theorem toFinsupp_intCast (z : ℤ) : (z : R[X]).toFinsupp = z := rfl
 
-@[simp]
 theorem coeff_neg (p : R[X]) (n : ℕ) : coeff (-p) n = -coeff p n := by simp
 
-@[simp]
 theorem coeff_sub (p q : R[X]) (n : ℕ) : coeff (p - q) n = coeff p n - coeff q n := by simp
 
 @[simp]

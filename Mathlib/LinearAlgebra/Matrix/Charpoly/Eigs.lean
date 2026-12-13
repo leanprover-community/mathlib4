@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Eigenvalues are characteristic polynomial roots.
 
@@ -54,7 +57,6 @@ arbitrary map.
 -/
 
 public section
-
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {R K : Type*} [CommRing R] [Field K]

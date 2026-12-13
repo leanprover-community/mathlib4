@@ -31,7 +31,6 @@ unitary
 
 @[expose] public section
 
-
 /-- In a \*-monoid, `unitary R` is the submonoid consisting of all the elements `U` of
 `R` such that `star U * U = 1` and `U * star U = 1`.
 -/
@@ -360,7 +359,6 @@ def map (f : R →⋆* S) : unitary R →⋆* unitary S where
 @[simp]
 lemma coe_map (f : R →⋆* S) (x : unitary R) : map f x = f x := rfl
 
-@[simp]
 lemma coe_map_star (f : R →⋆* S) (x : unitary R) : map f (star x) = f (star x) := rfl
 
 @[simp]

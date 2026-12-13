@@ -6,10 +6,10 @@ Authors: Kevin Kappelmann
 module
 
 public import Mathlib.Algebra.ContinuedFractions.Computation.Approximations
-public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Topology.Order.LeftRightNhds
 
 import Mathlib.Algebra.ContinuedFractions.ConvergentsEquiv
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # Corollaries From Approximation Lemmas (`Algebra.ContinuedFractions.Computation.Approximations`)
@@ -65,7 +65,6 @@ section Convergence
 
 We next show that `(GenContFract.of v).convs n` converges to `v`.
 -/
-
 
 open Nat
 

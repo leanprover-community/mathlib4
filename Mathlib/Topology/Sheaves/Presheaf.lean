@@ -42,29 +42,16 @@ variable (C : Type u) [Category.{v} C]
 namespace TopCat
 
 /-- The category of `C`-valued presheaves on a (bundled) topological space `X`. -/
-@[implicit_reducible]
-def Presheaf (X : TopCat.{w}) : Type max u v w :=
+abbrev Presheaf (X : TopCat.{w}) : Type max u v w :=
   (Opens X)ᵒᵖ ⥤ C
-
-instance (X : TopCat.{w}) : Category (Presheaf.{w, v, u} C X) :=
-  inferInstanceAs (Category ((Opens X)ᵒᵖ ⥤ C : Type max u v w))
 
 variable {C}
 
 namespace Presheaf
 
-@[simp] theorem comp_app {X : TopCat.{w}} {U : (Opens X)ᵒᵖ} {P Q R : Presheaf C X}
-    (f : P ⟶ Q) (g : Q ⟶ R) :
-    (f ≫ g).app U = f.app U ≫ g.app U := rfl
-
-@[ext]
-lemma ext {X : TopCat.{w}} {P Q : Presheaf C X} {f g : P ⟶ Q}
-    (w : ∀ U : Opens X, f.app (op U) = g.app (op U)) :
-    f = g := by
-  apply NatTrans.ext
-  ext U
-  induction U with | _ U => ?_
-  apply w
+@[deprecated (since := "2026-11-28")] alias comp_app := NatTrans.comp_app
+@[deprecated (since := "2026-11-28")] alias ext := NatTrans.ext
+@[deprecated (since := "2026-11-28")] alias ext_iff := NatTrans.ext_iff
 
 /-- attribute `sheaf_restrict` to mark lemmas related to restricting sheaves -/
 macro "sheaf_restrict" : attr =>
@@ -162,7 +149,6 @@ def pushforward {X Y : TopCat.{w}} (f : X ⟶ Y) : X.Presheaf C ⥤ Y.Presheaf C
 scoped[AlgebraicGeometry] notation f:80 " _* " P:81 =>
   Functor.obj (TopCat.Presheaf.pushforward _ f) P
 
-@[simp]
 theorem pushforward_map_app' {X Y : TopCat.{w}} (f : X ⟶ Y) {ℱ 𝒢 : X.Presheaf C} (α : ℱ ⟶ 𝒢)
     {U : (Opens Y)ᵒᵖ} : ((pushforward C f).map α).app U = α.app (op <| (Opens.map f).obj U.unop) :=
   rfl
@@ -362,9 +348,10 @@ isomorphic to the composition of `ℱ` and of the functor `(Open X)ᵒᵖ ⥤ (O
 def pullbackObjIso {X Y : TopCat.{v}} {f : X ⟶ Y} (hf : IsOpenMap f) (ℱ : Y.Presheaf C) :
     (pullback C f).obj ℱ ≅ hf.functor.op ⋙ ℱ :=
   NatIso.ofComponents
-    (fun U ↦ pullbackObjObjOfImageOpen f ℱ U.1 (hf (unop U).1 (unop U).2))
-    (fun {U V} i ↦ (pullbackObjObjOfImageOpen_hom_naturality f ℱ (hf (unop V).1 (unop V).2)
-      (hf (unop U).1 (unop U).2) (leOfHom i.unop)))
+    (fun U ↦ pullbackObjObjOfImageOpen f ℱ U.unop (hf (unop U).carrier (unop U).is_open'))
+    (fun {U V} i ↦ (pullbackObjObjOfImageOpen_hom_naturality f ℱ
+      (hf (unop V).carrier (unop V).is_open') (hf (unop U).carrier (unop U).is_open')
+      (leOfHom i.unop)))
 
 set_option backward.isDefEq.respectTransparency false in
 /--
@@ -378,13 +365,13 @@ lemma pullbackObjIso_hom_naturality {X Y : TopCat.{v}} {f : X ⟶ Y} (hf : IsOpe
    (hf.pullbackObjIso ℱ).hom ≫ Functor.whiskerLeft hf.functor.op u := by
   ext U
   dsimp [pullbackObjIso, pullbackObjObjOfImageOpen]
-  refine ((Opens.map f).op.isPointwiseLeftKanExtensionLeftKanExtensionUnit ℱ (op U)).hom_ext
+  refine ((Opens.map f).op.isPointwiseLeftKanExtensionLeftKanExtensionUnit ℱ  U).hom_ext
     (fun j ↦ ?_)
   have eq : ((LeftExtension.mk ((Opens.map f).op.leftKanExtension ℱ)
-      ((Opens.map f).op.leftKanExtensionUnit ℱ)).coconeAt (op U)).ι.app j
-      ≫ ((pullback C f).map u).app (op U) = NatTrans.app (Functor.whiskerLeft _ u) j ≫
+      ((Opens.map f).op.leftKanExtensionUnit ℱ)).coconeAt U).ι.app j
+      ≫ ((pullback C f).map u).app U = NatTrans.app (Functor.whiskerLeft _ u) j ≫
       ((LeftExtension.mk ((Opens.map f).op.leftKanExtension 𝒢)
-      ((Opens.map f).op.leftKanExtensionUnit 𝒢)).coconeAt (op U)).ι.app j := by
+      ((Opens.map f).op.leftKanExtensionUnit 𝒢)).coconeAt U).ι.app j := by
     dsimp [pullback]
     simp only [Category.assoc, NatTrans.naturality]
     have := congr($((Opens.map f).op.lanUnit.naturality u).app j.left)

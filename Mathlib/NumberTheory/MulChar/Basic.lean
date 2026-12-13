@@ -43,7 +43,6 @@ multiplicative character
 
 open scoped Ring
 
-
 /-!
 ### Definitions related to multiplicative characters
 
@@ -57,7 +56,6 @@ In this setting, there is an equivalence between multiplicative characters
 `R → R'` and group homomorphisms `Rˣ → R'ˣ`, and the multiplicative characters
 have a natural structure as a commutative group.
 -/
-
 
 section Defi
 
@@ -147,7 +145,6 @@ We show that restriction / extension by zero gives an equivalence
 between `MulChar R R'` and `Rˣ →* R'ˣ`.
 -/
 
-
 /-- Turn a `MulChar` into a homomorphism between the unit groups. -/
 def toUnitHom (χ : MulChar R R') : Rˣ →* R'ˣ :=
   Units.map χ
@@ -223,12 +220,20 @@ theorem apply_eq_zero_iff [Nontrivial R'] {χ : MulChar R R'} {a : R} :
 instance [Nontrivial R'] (χ : MulChar R R') : IsLocalHom χ where
   map_nonunit _ h := apply_ne_zero_iff.mp h.ne_zero
 
+/-- Composing a `MulChar` with a local homomorphism gives another `MulChar`. -/
+@[simps]
+def compLocalHom {S F : Type*} [CommMonoid S] [FunLike F S R] [MonoidHomClass F S R]
+    (χ : MulChar R R') (f : F) [IsLocalHom f] : MulChar S R' where
+  toFun m' := χ (f m')
+  map_one' := by simp
+  map_mul' := by simp
+  map_nonunit' m' hm' := map_nonunit χ (isUnit_map_iff f m' |>.not.mpr hm')
+
 /-!
 ### Commutative group structure on multiplicative characters
 
 The multiplicative characters `R → R'` form a commutative group.
 -/
-
 
 protected theorem map_one (χ : MulChar R R') : χ (1 : R) = 1 :=
   χ.map_one'
@@ -416,7 +421,6 @@ some basic facts about them.
 
 We now (mostly) assume that the target is a commutative ring.
 -/
-
 
 section Properties
 

@@ -36,7 +36,6 @@ p-adic, p adic, padic, p-adic integer
 
 public section
 
-
 noncomputable section
 
 open scoped Topology
@@ -83,7 +82,6 @@ private theorem norm_deriv_eq : ‖F.derivative.aeval ncs.lim‖ = ‖F.derivati
 end
 
 section
-
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommSemiring R] [Algebra R ℤ_[p]]
   {ncs : CauSeq ℤ_[p] norm} {F : Polynomial R}
@@ -160,7 +158,6 @@ private theorem deriv_norm_pos : 0 < ‖F.derivative.aeval a‖ :=
 
 private theorem deriv_ne_zero : F.derivative.aeval a ≠ 0 :=
   mt norm_eq_zero.2 (deriv_norm_ne_zero hnorm)
-
 
 private theorem T_lt_one : T < 1 := by
   have h := (div_lt_one (deriv_sq_norm_pos hnorm)).2 hnorm
@@ -245,7 +242,6 @@ private theorem calc_eval_z'_norm {z z' z1 : ℤ_[p]} {n} (hz : ih n z) {q}
     _ = ‖F.derivative.aeval a‖ ^ 2 * (T ^ 2 ^ n) ^ 2 := div_sq_cancel _ _
     _ = ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ (n + 1) := by rw [← pow_mul, pow_succ 2]
 
-
 /-- Given `z : ℤ_[p]` satisfying `ih n z`, construct `z' : ℤ_[p]` satisfying `ih (n+1) z'`. We need
 the hypothesis `ih n z`, since otherwise `z'` is not necessarily an integer. -/
 private def ih_n {n : ℕ} {z : ℤ_[p]} (hz : ih n z) : { z' : ℤ_[p] // ih (n + 1) z' } :=
@@ -266,20 +262,20 @@ private def ih_n {n : ℕ} {z : ℤ_[p]} (hz : ih n z) : { z' : ℤ_[p] // ih (n
 
 private def newton_seq_aux : ∀ n : ℕ, { z : ℤ_[p] // ih n z }
   | 0 => ⟨a, ih_0 hnorm⟩
-  | k + 1 => ih_n hnorm (newton_seq_aux k).2
+  | k + 1 => ih_n hnorm (newton_seq_aux k).property
 
 private def newton_seq_gen (n : ℕ) : ℤ_[p] :=
-  (newton_seq_aux hnorm n).1
+  (newton_seq_aux hnorm n).val
 
 local notation "newton_seq" => newton_seq_gen hnorm
 
 private theorem newton_seq_deriv_norm (n : ℕ) :
     ‖F.derivative.aeval (newton_seq n)‖ = ‖F.derivative.aeval a‖ :=
-  (newton_seq_aux hnorm n).2.1
+  (newton_seq_aux hnorm n).property.1
 
 private theorem newton_seq_norm_le (n : ℕ) :
     ‖F.aeval (newton_seq n)‖ ≤ ‖F.derivative.aeval a‖ ^ 2 * T ^ 2 ^ n :=
-  (newton_seq_aux hnorm n).2.2
+  (newton_seq_aux hnorm n).property.2
 
 private theorem newton_seq_norm_eq (n : ℕ) :
     ‖newton_seq (n + 1) - newton_seq n‖ =

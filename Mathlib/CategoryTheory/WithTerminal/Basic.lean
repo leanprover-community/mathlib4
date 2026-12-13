@@ -39,7 +39,6 @@ from `Cat` to `Cat`.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 universe v u
@@ -60,6 +59,8 @@ inductive WithInitial : Type u
   | of : C → WithInitial
   | star : WithInitial
   deriving Inhabited
+
+attribute [to_dual existing] instInhabitedWithTerminal
 
 namespace WithTerminal
 

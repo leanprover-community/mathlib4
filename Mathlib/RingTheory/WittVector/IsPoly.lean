@@ -113,7 +113,6 @@ noncomputable section
 ### The `IsPoly` predicate
 -/
 
-
 theorem poly_eq_of_wittPolynomial_aeval_eq' [Fact p.Prime] (f g : ℕ → MvPolynomial (idx × ℕ) ℤ)
     (h : ∀ n, aeval f (wittPolynomial p ℤ n) = aeval g (wittPolynomial p ℤ n)) : f = g := by
   ext1 n
@@ -302,8 +301,8 @@ theorem aeval_onePoly_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
   rw [wittPolynomial_eq_sum_C_mul_X_pow, map_sum, Finset.sum_eq_single 0]
   · simp only [onePoly, one_pow, one_mul, map_pow, C_1, pow_zero, aeval_X, ite_true]
   · intro i _hi hi0
-    simp only [onePoly, ite_eq_right hi0, zero_pow (pow_ne_zero _ hp.1.ne_zero), mul_zero, map_pow,
-      aeval_X, map_mul]
+    simp only [onePoly, ite_eq_right hi0, zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero,
+      map_pow, aeval_X, map_mul]
   · simp
 
 @[deprecated aeval_onePoly_wittPolynomial +typeChanged (since := "2026-09-09")]
@@ -404,7 +403,6 @@ macro_rules
   | `(tactic| ghost_simp $[[$simpArgs,*]]?) => do
     let args := simpArgs.map (·.getElems) |>.getD #[]
     `(tactic| simp only [← sub_eq_add_neg, ghost_simps, $args,*])
-
 
 /-- `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like

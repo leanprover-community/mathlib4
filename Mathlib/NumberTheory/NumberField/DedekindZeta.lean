@@ -17,7 +17,8 @@ In this file, we define and prove results about the Dedekind zeta function of a 
 
 ## Main definitions and results
 
-* `NumberField.dedekindZeta`: the Dedekind zeta function.
+* `NumberField.dedekindZeta`: the Dedekind zeta function, defined as a Dirichlet series.
+  It has a junk value of `0` outside the half-plane of convergence `1 < re s`.
 * `NumberField.dedekindZeta_residue`: the value of the residue at `s = 1` of the Dedekind
   zeta function.
 * `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`: **Dirichlet class number formula**
@@ -44,8 +45,11 @@ namespace NumberField
 open scoped Real
 
 /--
-The Dedekind zeta function of a number field. It is defined as the `L`-series with coefficients
-the number of integral ideals of norm `n`.
+The Dedekind zeta function of a number field, defined as the Dirichlet series whose `n`-th
+coefficient is the number of integral ideals of norm `n`. Its half-plane of convergence is
+`1 < re s`. For `re s ≤ 1`, `dedekindZeta K s` has a junk value of `0`.
+
+TODO: Replace this definition with the meromorphic continuation of the Dedekind zeta function.
 -/
 def dedekindZeta (s : ℂ) :=
   LSeries (fun n ↦ Nat.card {I : Ideal (𝓞 K) // absNorm I = n}) s

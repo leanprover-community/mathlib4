@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Algebra
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preadditive structure on algebras over a monad
 
@@ -16,7 +19,6 @@ preadditive. Dually, if `U` is an additive comonad on `C` then `Coalgebra U` is 
 -/
 
 public section
-
 
 universe v₁ u₁
 

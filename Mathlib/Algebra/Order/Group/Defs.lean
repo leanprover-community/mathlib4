@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 
 This file defines bundled ordered groups and develops a few basic results.
 
-## Implementation details
+## Implementation notes
 
 Unfortunately, the number of `'` appended to lemmas in this file
 may differ between the multiplicative and the additive version of a lemma.
@@ -127,11 +127,11 @@ section NormNumLemmas
 expected signatures. -/
 variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] {a b : α}
 
-@[to_additive (attr := gcongr) neg_le_neg]
+@[to_additive (attr := gcongr, to_dual self) neg_le_neg]
 theorem inv_le_inv' : a ≤ b → b⁻¹ ≤ a⁻¹ :=
   inv_le_inv_iff.mpr
 
-@[to_additive (attr := gcongr) neg_lt_neg]
+@[to_additive (attr := gcongr, to_dual self) neg_lt_neg]
 theorem inv_lt_inv' : a < b → b⁻¹ < a⁻¹ :=
   inv_lt_inv_iff.mpr
 

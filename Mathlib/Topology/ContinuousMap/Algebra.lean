@@ -219,7 +219,6 @@ In this section we show that continuous functions valued in a topological group 
 the structure of a group.
 -/
 
-
 section Subtype
 
 /-- The `Submonoid` of continuous maps `α → β`. -/
@@ -389,7 +388,6 @@ In this section we show that continuous functions valued in a topological semiri
 the structure of a ring.
 -/
 
-
 section Subtype
 
 /-- The subsemiring of continuous maps `α → β`. -/
@@ -498,7 +496,6 @@ section ModuleStructure
 In this section we show that continuous functions valued in a topological module `M` over a
 topological semiring `R` inherit the structure of a module.
 -/
-
 
 section Subtype
 
@@ -646,7 +643,6 @@ In this section we show that continuous functions valued in a topological algebr
 `R` inherit the structure of an algebra. Note that the hypothesis that `A` is a topological algebra
 is obtained by requiring that `A` be both a `ContinuousSMul` and a `IsTopologicalSemiring`. -/
 
-
 section Subtype
 
 variable {α : Type*} [TopologicalSpace α] {R : Type*} [CommSemiring R] {A : Type*}
@@ -734,7 +730,8 @@ theorem Subalgebra.separatesPoints_monotone :
   exact ⟨_, ⟨f, ⟨r m, rfl⟩⟩, w⟩
 
 @[simp]
-theorem algebraMap_apply (k : R) (a : α) : algebraMap R C(α, A) k a = k • (1 : A) := by
+protected theorem ContinuousMap.algebraMap_apply (k : R) (a : α) :
+    algebraMap R C(α, A) k a = k • (1 : A) := by
   rw [Algebra.algebraMap_eq_smul_one]
   rfl
 
@@ -792,7 +789,7 @@ instance ContinuousMap.subsingleton_subalgebra (α : Type*) [TopologicalSpace α
       ext f
       have h : f = algebraMap R C(α, R) (f default) := by
         ext x'
-        simp only [mul_one, smul_eq_mul, algebraMap_apply]
+        simp only [mul_one, smul_eq_mul, ContinuousMap.algebraMap_apply]
         congr
         simp [eq_iff_true_of_subsingleton]
       rw [h]
@@ -886,13 +883,13 @@ lemma curry_inv_apply [Inv Z] [ContinuousInv Z] (f : C(X × Y, Z)) (x : X) :
     (f⁻¹).curry x = (f.curry x)⁻¹ :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive, simp]
 lemma curry_pow_apply [Monoid Z] [ContinuousMul Z]
     (f : C(X × Y, Z)) (n : ℕ) (x : X) :
     (f ^ n).curry x = (f.curry x) ^ n :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive, simp]
 lemma curry_zpow_apply [Group Z] [IsTopologicalGroup Z]
     (f : C(X × Y, Z)) (n : ℤ) (x : X) :
     (f ^ n).curry x = (f.curry x) ^ n :=

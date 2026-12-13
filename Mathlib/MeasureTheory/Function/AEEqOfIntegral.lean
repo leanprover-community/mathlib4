@@ -6,10 +6,10 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Continuous
-public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.Order.Filter.Ring
 
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
@@ -46,7 +46,6 @@ Generally useful lemmas which are not related to integrals:
 -/
 
 public section
-
 
 open MeasureTheory TopologicalSpace NormedSpace Filter
 

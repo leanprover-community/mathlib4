@@ -6,8 +6,9 @@ Authors: Blake Farman
 module
 
 public import Mathlib.CategoryTheory.Abelian.OrthogonalClosed
-public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
-public import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
+
+import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
+import Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits
 
 /-!
 # Torsion Theory
@@ -79,7 +80,6 @@ torsion theory itself. -/
 @[mk_iff]
 class IsTorsionClass (P : ObjectProperty C) : Prop where
   leftOrthogonal_rightOrthogonal_eq (P) : P.rightOrthogonal.leftOrthogonal = P := by cat_disch
-
 
 /-- A property of objects `P` is a torsion-free class if `P` is the right orthogonal of its
 left orthogonal, i.e. `P.leftOrthogonal.rightOrthogonal = P`. Equivalently, `P` is the

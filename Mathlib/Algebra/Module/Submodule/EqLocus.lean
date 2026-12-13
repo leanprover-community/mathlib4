@@ -15,6 +15,7 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 * `LinearMap.eqLocus`: the submodule of elements `x : M` such that `f x = g x`
 
 ## Tags
+
 linear algebra, vector space, module
 -/
 
@@ -24,7 +25,6 @@ variable {R : Type*} {R₂ : Type*}
 variable {M : Type*} {M₂ : Type*}
 
 /-! ### Properties of linear maps -/
-
 
 namespace LinearMap
 

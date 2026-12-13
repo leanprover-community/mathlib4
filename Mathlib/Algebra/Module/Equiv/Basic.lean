@@ -490,7 +490,6 @@ variable {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R}
 variable {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPair σ₂₁ σ₁₂}
 variable (f : M →ₛₗ[σ₁₂] M₂) (g : M₂ →ₛₗ[σ₂₁] M)
 
-
 /-- If a linear map has an inverse, it is a linear equivalence. -/
 def ofLinearMap (h₁ : f.comp g = .id) (h₂ : g.comp f = .id) : M ≃ₛₗ[σ₁₂] M₂ where
   __ := f
@@ -528,6 +527,25 @@ theorem ofLinear_symm_toLinearMap {h₁ h₂} : (ofLinear f g h₁ h₂ : M ≃�
 theorem toLinearMap_ofLinearMap (h₁ h₂) : (ofLinearMap f g h₁ h₂ : M ≃ₛₗ[σ₁₂] M₂) = f := rfl
 
 @[deprecated (since := "2026-08-04")] alias ofLinear_toLinearMap := toLinearMap_ofLinearMap
+
+/-- The equivalence created from `LinearMap.id` maps is definitionally `LinearEquiv.refl R M`.
+
+See also `ofLinearMap_id_left` and `ofLinearMap_id_right` for stronger but non-defeq versions. -/
+@[simp]
+theorem ofLinearMap_id : ofLinearMap .id .id rfl rfl = .refl R M := rfl
+
+@[simp]
+theorem ofLinearMap_id_left (f : M →ₗ[R] M) (h₁ h₂) :
+    ofLinearMap .id f h₁ h₂ = .refl R M := by
+  ext
+  simp
+
+@[simp]
+theorem ofLinearMap_id_right (f : M →ₗ[R] M) (h₁ h₂) :
+    ofLinearMap f .id h₁ h₂ = .refl R M := by
+  ext
+  rw [eq_comm, ← symm_apply_eq]
+  simp
 
 end
 
@@ -583,13 +601,13 @@ See also `LinearEquiv.arrowCongr` for the linear version of this isomorphism. -/
   invFun f := (e₂.symm.comp f).comp e₁.toLinearMap
   left_inv f := by
     ext x
-    simp only [symm_apply_apply, Function.comp_apply, coe_comp, coe_coe]
+    simp only [symm_apply_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
   right_inv f := by
     ext x
-    simp only [Function.comp_apply, apply_symm_apply, coe_comp, coe_coe]
+    simp only [Function.comp_apply, apply_symm_apply, coe_comp, coe_toLinearMap]
   map_add' f g := by
     ext x
-    simp only [map_add, LinearMap.add_apply, Function.comp_apply, coe_comp, coe_coe]
+    simp only [map_add, LinearMap.add_apply, Function.comp_apply, coe_comp, coe_toLinearMap]
 
 /-- If `M` and `M₂` are linearly isomorphic then the endomorphism rings of `M` and `M₂`
 are isomorphic.
@@ -599,7 +617,6 @@ See `LinearEquiv.conj` for the linear version of this isomorphism. -/
   __ := arrowCongrAddEquiv e e
   map_mul' _ _ := by ext; simp [arrowCongrAddEquiv]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A linear isomorphism between the domains and codomains of two spaces of linear maps gives a
 linear isomorphism with respect to an action on the domains. -/
 @[simps] def domMulActCongrRight [Semiring S] [Module S M₁]

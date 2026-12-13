@@ -95,10 +95,17 @@ variable {R} in
     LinearMap.trace R _ (Matrix.toLin b b A) = A.trace := by
   simp [trace_eq_matrix_trace R b]
 
+omit [DecidableEq ι] in
 variable {R} in
-@[simp] theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
+@[simp] theorem _root_.Matrix.trace_mulVecLin_eq (A : Matrix ι ι R) :
+    LinearMap.trace R _ A.mulVecLin = A.trace :=
+  by classical exact A.trace_toLin_eq (Pi.basisFun R ι)
+
+variable {R} in
+@[deprecated Matrix.trace_mulVecLin_eq +typeChanged (since := "2026-11-25")]
+theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
     LinearMap.trace R _ A.toLin' = A.trace :=
-  A.trace_toLin_eq (Pi.basisFun R ι)
+  A.trace_mulVecLin_eq
 
 theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g * f) := by
   classical
@@ -206,21 +213,16 @@ theorem trace_transpose : trace R (Module.Dual R M) ∘ₗ Module.Dual.transpose
   ext f m; simp [e]
 
 theorem trace_prodMap :
-    trace R (M × N) ∘ₗ prodMapLinear R M N M N R =
-      (coprod id id : R × R →ₗ[R] R) ∘ₗ prodMap (trace R M) (trace R N) := by
+    trace R (M × N) ∘ₗ prodMapLinear R M N M N R = coprod (trace R M) (trace R N) := by
   let e := (dualTensorHomEquiv R M M).prodCongr (dualTensorHomEquiv R N N)
-  have h : Function.Surjective e.toLinearMap := e.surjective
-  refine (cancel_right h).1 ?_
+  refine (cancel_right e.surjective).1 ?_
   ext <;> simp [e]
 
 variable {R M N P}
 
 theorem trace_prodMap' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M × N) (prodMap f g) = trace R M f + trace R N g := by
-  have h := LinearMap.ext_iff.1 (trace_prodMap R M N) (f, g)
-  simp only [coe_comp, Function.comp_apply, prodMap_apply, coprod_apply, id,
-    prodMapLinear_apply] at h
-  exact h
+  simpa using congr($(trace_prodMap R M N) (f, g))
 
 variable (R M N P)
 
@@ -312,9 +314,9 @@ theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj 
   (by simpa using congr($h x)) ▸ trace_conj' _ _
 
 @[simp] theorem _root_.Matrix.trace_map {K m n : Type*} [Field K] [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
+    {F : Type*} [EquivLike F (Matrix m m K) (Matrix n n K)]
     [AlgEquivClass F K _ _] (f : F) (x : Matrix m m K) : (f x).trace = x.trace := by
-  simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
+  classical simpa [toMatrixAlgEquiv', Matrix.toLinAlgEquiv'] using
     LinearMap.trace_map ((Matrix.toLinAlgEquiv'.symm.trans
       (AlgEquiv.ofClass f)).trans Matrix.toLinAlgEquiv') x.toLin'
 

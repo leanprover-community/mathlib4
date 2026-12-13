@@ -21,7 +21,6 @@ at `l`.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set Filter TopologicalSpace MeasureTheory Function
@@ -312,7 +311,7 @@ theorem _root_.MeasurableEmbedding.integrableOn_range_iff_comap [MeasurableSpace
 
 theorem integrableOn_iff_comap_subtypeVal (hs : MeasurableSet s) :
     IntegrableOn f s μ ↔ Integrable (f ∘ (↑) : s → ε) (μ.comap (↑)) := by
-  rw [← (MeasurableEmbedding.subtype_coe hs).integrableOn_range_iff_comap, Subtype.range_val]
+  rw [← (MeasurableEmbedding.subtypeVal hs).integrableOn_range_iff_comap, Subtype.range_val]
 
 theorem integrableOn_map_equiv [MeasurableSpace β] (e : α ≃ᵐ β) {f : β → ε} {μ : Measure α}
     {s : Set β} : IntegrableOn f s (μ.map e) ↔ IntegrableOn (f ∘ e) (e ⁻¹' s) μ := by
@@ -891,7 +890,6 @@ theorem ContinuousOn.stronglyMeasurableAtFilter_nhdsWithin {α β : Type*} [Meas
 The primed lemmas take explicit arguments about the measure being finite at the endpoint, while
 the unprimed ones use `[NullSingletonClass μ]`.
 -/
-
 
 section PartialOrder
 

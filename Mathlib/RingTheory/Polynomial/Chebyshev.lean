@@ -36,7 +36,7 @@ with integral coefficients.
   composition of the `m`-th and `n`-th Chebyshev polynomials of the first kind. There is a similar
   statement `Polynomial.Chebyshev.C_mul` for the `C` polynomials.
 
-## Implementation details
+## Implementation notes
 
 Since Chebyshev polynomials have interesting behaviour over the complex numbers and modulo `p`,
 we define them to have coefficients in an arbitrary commutative ring, even though
@@ -129,7 +129,6 @@ theorem T_neg_one : T R (-1) = X := by
   rw [T]
   suffices 2 * X - X = X by simpa
   ring
-
 
 theorem T_two : T R 2 = 2 * X ^ 2 - 1 := by
   unfold T; simp [pow_two, mul_assoc]

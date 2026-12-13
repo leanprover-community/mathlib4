@@ -58,7 +58,7 @@ There's a nice proof of both bounds in this setting at
 https://en.wikipedia.org/wiki/Tsirelson%27s_bound
 The proof given here is purely algebraic.
 
-## Future work
+## TODO
 
 One can show that Tsirelson's inequality is tight.
 In the \*-ring of n-by-n complex matrices, if `A ≤ λ I` for some `λ : ℝ`,
@@ -75,7 +75,6 @@ There is a CHSH tuple in 4-by-4 matrices such that
 -/
 
 public section
-
 
 universe u
 
@@ -135,7 +134,6 @@ theorem CHSH_inequality_of_comm [CommRing R] [PartialOrder R] [StarRing R] [Star
 We now prove some rather specialized lemmas in preparation for the Tsirelson inequality,
 which we hide in a namespace as they are unlikely to be useful elsewhere.
 -/
-
 
 namespace TsirelsonInequality
 

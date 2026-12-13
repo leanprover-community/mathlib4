@@ -459,7 +459,6 @@ end Order.Preimage
 
 /-! ### Strict-non strict relations -/
 
-
 /-- An unbundled relation class stating that `r` is the nonstrict relation corresponding to the
 strict relation `s`. Compare `lt_iff_le_not_ge`. This is mostly meant to provide dot
 notation on `(⊆)` and `(⊂)`. -/
@@ -574,7 +573,6 @@ end SubsetSSubset
 
 /-! ### Conversion of bundled order typeclasses to unbundled relation typeclasses -/
 
-
 @[to_dual instReflGe]
 instance instReflLe [Preorder α] : @Std.Refl α (· ≤ ·) :=
   ⟨le_refl⟩
@@ -582,10 +580,9 @@ instance instReflLe [Preorder α] : @Std.Refl α (· ≤ ·) :=
 /-- A version of `Std.le_refl` that works with `Std.Refl (· ≥ ·)`.
 This is needed for `to_dual` translations because `Std.le_refl` requires `Std.Refl (· ≤ ·)`,
 but after translation `instReflLe` becomes `instReflGe : Std.Refl (· ≥ ·)`. -/
+@[to_dual existing le_refl]
 theorem Std.ge_refl {α : Type*} [LE α] [inst : @Std.Refl α (· ≥ ·)] (a : α) : a ≤ a :=
   @Std.Refl.refl α (· ≥ ·) inst a
-
-attribute [to_dual existing Std.ge_refl] Std.le_refl
 
 @[to_dual none]
 instance [Preorder α] : IsPreorder α (· ≤ ·) where

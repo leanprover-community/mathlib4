@@ -5,11 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 public import Mathlib.Analysis.BoxIntegral.Integrability
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Integral.Prod
 
+import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 /-!
@@ -52,7 +52,6 @@ divergence theorem, Bochner integral
 -/
 
 public section
-
 
 open Set Finset TopologicalSpace Function BoxIntegral MeasureTheory Filter
 
@@ -357,7 +356,6 @@ end
 open scoped Interval
 
 open ContinuousLinearMap (smulRight)
-
 
 local macro:arg t:term:max noWs "¹" : term => `(Fin 1 → $t)
 local macro:arg t:term:max noWs "²" : term => `(Fin 2 → $t)

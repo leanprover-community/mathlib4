@@ -29,7 +29,6 @@ theory of `SeminormedAddGroupHom` and we specialize to `NormedAddGroupHom` when 
 
 @[expose] public section
 
-
 noncomputable section
 
 open NNReal
@@ -179,7 +178,6 @@ theorem SurjectiveOnWith.surjOn {f : NormedAddGroupHom V₁ V₂} {K : AddSubgro
 
 /-! ### The operator norm -/
 
-
 /-- The operator norm of a seminormed group homomorphism is the inf of all its bounds. -/
 def opNorm (f : NormedAddGroupHom V₁ V₂) :=
   sInf { c | 0 ≤ c ∧ ∀ x, ‖f x‖ ≤ c * ‖x‖ }
@@ -241,6 +239,17 @@ protected theorem continuous (f : NormedAddGroupHom V₁ V₂) : Continuous f :=
 instance : ContinuousMapClass (NormedAddGroupHom V₁ V₂) V₁ V₂ where
   map_continuous := fun f => f.continuous
 
+section toContinuousAddMonoidHom
+
+/-- Reinterpret a `NormedAddGroupHom V₁ V₂` as
+a continuous morphism of additive monoids `V₁ →ₜ+ V₂`. -/
+def toContinuousAddMonoidHom : V₁ →ₜ+ V₂ := .ofClass f
+
+@[simp]
+lemma coe_toContinuousAddMonoidHom : ⇑f.toContinuousAddMonoidHom = f := rfl
+
+end toContinuousAddMonoidHom
+
 theorem ratio_le_opNorm (x : V₁) : ‖f x‖ / ‖x‖ ≤ ‖f‖ :=
   div_le_of_le_mul₀ (norm_nonneg _) f.opNorm_nonneg (le_opNorm _ _)
 
@@ -256,7 +265,8 @@ theorem opNorm_eq_of_bounds {M : ℝ} (M_nonneg : 0 ≤ M) (h_above : ∀ x, ‖
 
 theorem opNorm_le_of_lipschitz {f : NormedAddGroupHom V₁ V₂} {K : ℝ≥0} (hf : LipschitzWith K f) :
     ‖f‖ ≤ K :=
-  f.opNorm_le_bound K.2 fun x => by simpa only [dist_zero_right, map_zero] using hf.dist_le_mul x 0
+  f.opNorm_le_bound K.property fun x => by
+    simpa only [dist_zero_right, map_zero] using hf.dist_le_mul x 0
 
 /-- If a bounded group homomorphism map is constructed from a group homomorphism via the constructor
 `AddMonoidHom.mkNormedAddGroupHom`, then its norm is bounded by the bound given to the constructor
@@ -285,7 +295,6 @@ alias _root_.AddMonoidHom.mkNormedAddGroupHom_norm_le' := mkNormedAddGroupHom_no
 
 /-! ### Addition of normed group homs -/
 
-
 /-- Addition of normed group homs. -/
 instance add : Add (NormedAddGroupHom V₁ V₂) :=
   ⟨fun f g =>
@@ -310,7 +319,6 @@ theorem add_apply (f g : NormedAddGroupHom V₁ V₂) (v : V₁) :
   rfl
 
 /-! ### The zero normed group hom -/
-
 
 instance zero : Zero (NormedAddGroupHom V₁ V₂) :=
   ⟨(0 : V₁ →+ V₂).mkNormedAddGroupHom 0 (by simp)⟩
@@ -353,7 +361,6 @@ variable {f g}
 
 /-! ### The identity normed group hom -/
 
-
 variable (V)
 
 /-- The identity as a continuous normed group hom. -/
@@ -380,7 +387,6 @@ theorem coe_id : (NormedAddGroupHom.id V : V → V) = _root_.id :=
 
 /-! ### The negation of a normed group hom -/
 
-
 /-- Opposite of a normed group hom. -/
 instance neg : Neg (NormedAddGroupHom V₁ V₂) :=
   ⟨fun f => (-f.toAddMonoidHom).mkNormedAddGroupHom ‖f‖ fun v => by simp [le_opNorm f v]⟩
@@ -398,7 +404,6 @@ theorem opNorm_neg (f : NormedAddGroupHom V₁ V₂) : ‖-f‖ = ‖f‖ := by
   simp only [norm_def, coe_neg, norm_neg, Pi.neg_apply]
 
 /-! ### Subtraction of normed group homs -/
-
 
 /-- Subtraction of normed group homs. -/
 instance sub : Sub (NormedAddGroupHom V₁ V₂) :=
@@ -418,7 +423,6 @@ theorem sub_apply (f g : NormedAddGroupHom V₁ V₂) (v : V₁) :
   rfl
 
 /-! ### Scalar actions on normed group homs -/
-
 
 section SMul
 
@@ -500,7 +504,6 @@ theorem zsmul_apply (r : ℤ) (f : NormedAddGroupHom V₁ V₂) (v : V₁) : (r 
 
 /-! ### Normed group structure on normed group homs -/
 
-
 /-- Homs between two given normed groups form a commutative additive group. -/
 instance toAddCommGroup : AddCommGroup (NormedAddGroupHom V₁ V₂) :=
   coe_injective.addCommGroup _ rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
@@ -543,7 +546,6 @@ theorem sum_apply {ι : Type*} (s : Finset ι) (f : ι → NormedAddGroupHom V�
 
 /-! ### Module structure on normed group homs -/
 
-
 instance distribMulAction {R : Type*} [MonoidWithZero R] [DistribMulAction R V₂]
     [PseudoMetricSpace R] [IsBoundedSMul R V₂] : DistribMulAction R (NormedAddGroupHom V₁ V₂) :=
   Function.Injective.distribMulAction coeAddHom coe_injective coe_smul
@@ -553,7 +555,6 @@ instance module {R : Type*} [Semiring R] [Module R V₂] [PseudoMetricSpace R] [
   Function.Injective.module _ coeAddHom coe_injective coe_smul
 
 /-! ### Composition of normed group homs -/
-
 
 /-- The composition of continuous normed group homs. -/
 @[simps!]
@@ -632,7 +633,6 @@ theorem norm_incl {V' : AddSubgroup V} (x : V') : ‖incl _ x‖ = ‖x‖ :=
 
 /-!### Kernel -/
 
-
 section Kernels
 
 variable (f : NormedAddGroupHom V₁ V₂) (g : NormedAddGroupHom V₂ V₃)
@@ -673,7 +673,6 @@ theorem isClosed_ker {V₂ : Type*} [NormedAddCommGroup V₂] (f : NormedAddGrou
 end Kernels
 
 /-! ### Range -/
-
 
 section Range
 
@@ -770,7 +769,7 @@ def ι : NormedAddGroupHom (f.equalizer g) V :=
 theorem comp_ι_eq : f.comp (ι f g) = g.comp (ι f g) := by
   ext x
   rw [comp_apply, comp_apply, ← sub_eq_zero, ← NormedAddGroupHom.sub_apply]
-  exact x.2
+  exact x.property
 
 variable {f g}
 

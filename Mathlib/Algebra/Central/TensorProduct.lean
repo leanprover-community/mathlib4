@@ -26,6 +26,7 @@ algebra and `B, C` nontrivial, then both `B` and `C` are central algebras.
   central algebra over `K`.
 
 ## Tags
+
 Central Algebras, Central Simple Algebras, Noncommutative Algebra
 -/
 
@@ -80,6 +81,5 @@ lemma left_of_tensor_of_field (K B C : Type*) [Field K] [Ring B] [Ring C] [Nontr
 lemma right_of_tensor_of_field (K B C : Type*) [Field K] [Ring B] [Ring C] [Nontrivial B]
     [Algebra K B] [Algebra K C] [IsCentral K (B ⊗[K] C)] : IsCentral K C :=
   right_of_tensor K B C <| FaithfulSMul.algebraMap_injective K B
-
 
 end Algebra.IsCentral
