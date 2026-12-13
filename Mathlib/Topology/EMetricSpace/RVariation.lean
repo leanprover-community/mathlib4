@@ -54,7 +54,7 @@ noncomputable def rEVariationOn (r : ENNReal) (f : α → E) (s : Set α) : ℝ�
   if r = ⊤ then ⨆ j : s × s, edist (f j.1) (f j.2) else
   ⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ r.toReal ⁻¹
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ r.toReal ⁻¹
 
 /-- A function has bounded `r`-variation on a set `s` if its total `r`-variation there is finite. -/
 def BoundedrVariationOn (f : α → E) (s : Set α) :=
@@ -81,7 +81,7 @@ theorem rEVariationOn_top (f : α → E) (s : Set α) :
 theorem rEVariationOn_ne_zero_ne_top {r : ℝ≥0∞} (hr : r ≠ 0) (hr' : r ≠ ⊤) (f : α → E) (s : Set α) :
     rEVariationOn r f s = ⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
       (∑ i ∈ Finset.range p.1,
-        edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ r.toReal ⁻¹ := by
+        edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ r.toReal ⁻¹ := by
   simp only [rEVariationOn, hr, hr', ↓reduceIte]
 
 /-- The `r`-variation with `r = 1` is the usual `r`-variation of a function. -/
@@ -169,7 +169,8 @@ theorem sum_le_of_monotoneOn_Icc (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E}
       intro
       simp
     _ ≤ rEVariationOn r f s :=
-      sum_le hr hr' (fun i j h ↦ hu (π i).2 (π j).2 (monotone_projIcc hmn h)) fun i ↦ us _ (π i).2
+      sum_le hr hr' (fun i j h ↦ hu (π i).property (π j).property (monotone_projIcc hmn h))
+        fun i ↦ us _ (π i).property
 
 theorem sum_le_of_monotoneOn_Iic (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α} {n : ℕ}
     {u : ℕ → α} (hu : MonotoneOn u (Iic n)) (us : ∀ i ≤ n, u i ∈ s) :
@@ -192,7 +193,7 @@ lemma iSup_rpow_eq_rpow_iSup {α : Type*} (f : α → ℝ≥0∞) {p : ℝ} (hp 
 theorem rEVariationOn_eq_iSup_rpow (f : α → E) (s : Set α) (hr : r ≠ 0) (hr' : r ≠ ⊤) :
   rEVariationOn r f s = (⨆ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal)) ^ r.toReal ⁻¹ := by
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal)) ^ r.toReal ⁻¹ := by
   rw [rEVariationOn_ne_zero_ne_top hr hr', iSup_rpow_eq_rpow_iSup]
   · exact inv_nonneg.mpr ENNReal.toReal_nonneg
   · exact Or.inl (inv_ne_zero (ENNReal.toReal_ne_zero.mpr ⟨hr, hr'⟩))
@@ -214,7 +215,7 @@ theorem rEVariationOn_of_empty (r : ℝ≥0∞) (f : α → E) : rEVariationOn r
 theorem rEVariationOn_top_inv (h : r ≠ 0) (h' : r ≠ ∞) (f : α → E) (s : Set α)
     (hL : ∀ L : ℝ≥0, ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     L < ((∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal)) ^ (r.toReal ⁻¹)) :
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal)) ^ (r.toReal ⁻¹)) :
     rEVariationOn r f s = ∞ := by
   rw [rEVariationOn_ne_zero_ne_top h h']
   apply ENNReal.eq_top_of_forall_nnreal_le
@@ -226,7 +227,7 @@ theorem eVariationOn_top {f : α → E} {s : Set α}
     (h : r ≠ 0) (h' : r ≠ ∞) (hv : rEVariationOn r f s = ∞) (L : ℝ≥0) :
     ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     L < (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ (r.toReal ⁻¹) := by
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ (r.toReal ⁻¹) := by
   rw[rEVariationOn_ne_zero_ne_top h h' f s] at hv
   exact lt_iSup_iff.mp (hv.symm ▸ ENNReal.coe_lt_top)
 
@@ -234,7 +235,7 @@ theorem eVariationOn_top' {f : α → E} {s : Set α}
     (h : r ≠ 0) (h' : r ≠ ∞) (hv : rEVariationOn r f s = ∞) (L : ℝ≥0) :
     ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     L < (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) := by
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) := by
   obtain ⟨p, hp⟩ := eVariationOn_top h h' hv (L^ (r.toReal) ⁻¹)
   refine ⟨p, (ENNReal.rpow_lt_rpow_iff (inv_pos.mpr (ENNReal.toReal_pos h h'))).mp ?_⟩
   rwa [ENNReal.coe_rpow_of_nonneg _ (inv_nonneg.mpr ENNReal.toReal_nonneg)] at hp
@@ -243,14 +244,14 @@ theorem eVariationOn_top'' {f : α → E} {s : Set α}
     (h : r ≠ 0) (h' : r ≠ ∞) (hv : rEVariationOn r f s = ∞) (L : ℝ≥0) :
     ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s },
     L < (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ r.toReal ⁻¹ :=
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ r.toReal ⁻¹ :=
   eVariationOn_top h h' hv L
 
 theorem eVariationOn_lt_top {f : α → E} {s : Set α} (h : r ≠ 0) (h' : r ≠ ∞)
     (hv : rEVariationOn r f s ≠ ∞) {ε : NNReal} (hε : 0 < ε) (hI : s.Nonempty) :
     ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s }, rEVariationOn r f s <
     (∑ i ∈ Finset.range p.1,
-    edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ (r.toReal ⁻¹) + ε := by
+    edist (f (p.2.val (i + 1))) (f (p.2.val i)) ^ r.toReal) ^ (r.toReal ⁻¹) + ε := by
   rw[rEVariationOn_ne_zero_ne_top h h'] at *
   have := eVariationOn.nonempty_monotone_mem hI
   exact ENNReal.exists_iSup_lt_add_of_iSup_ne_top hv hε
@@ -278,7 +279,7 @@ theorem mono' {r t : ℝ≥0∞} (f : α → E) (s : Set α) (hr : r ≠ 0) (ht 
   apply le_of_lt at ph
   apply le_trans ph
   gcongr
-  grw [← sum_le hr hr' p.2.2.1 p.2.2.2]
+  grw [← sum_le hr hr' p.2.property.1 p.2.property.2]
   simpa only [one_div] using ENNReal.rpow_sum_rpow_le _ _ hpr hrt
 
 -- TODO : This also holds for `r, t ∈ {0, ⊤}`
