@@ -7,9 +7,11 @@ Authors: Patrick Massot, Kevin Buzzard, Kim Morrison, Johan Commelin, Chris Hugh
 module
 
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Algebra.Notation.Pi.Defs
-public import Mathlib.Basic.FunLike.Basic
-public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Algebra.Group.IsApply
+
+import Mathlib.Algebra.Notation.Pi.Defs
+import Mathlib.Basic.FunLike.Basic
+import Mathlib.Logic.Function.Iterate
 
 /-!
 # Monoid and group homomorphisms
@@ -57,7 +59,6 @@ deprecated and moved to `Deprecated/Group`.
 ## Tags
 
 MonoidHom, AddMonoidHom
-
 -/
 
 @[expose] public section
@@ -75,7 +76,8 @@ variable {F : Type*}
 -- homs
 section Zero
 
-/-- `ZeroHom M N` is the type of functions `M → N` that preserve zero.
+/--
+`ZeroHom M N` is the type of functions `M → N` that preserve zero.
 
 When possible, instead of parametrizing results over `(f : ZeroHom M N)`,
 you should parametrize over `(F : Type*) [ZeroHomClass F M N] (f : F)`.
@@ -88,7 +90,8 @@ structure ZeroHom (M : Type*) (N : Type*) [Zero M] [Zero N] where
   /-- The proposition that the function preserves 0 -/
   protected map_zero' : toFun 0 = 0
 
-/-- `ZeroHomClass F M N` states that `F` is a type of zero-preserving homomorphisms.
+/--
+`ZeroHomClass F M N` states that `F` is a type of zero-preserving homomorphisms.
 
 You should extend this typeclass when you extend `ZeroHom`.
 -/
@@ -102,7 +105,8 @@ end Zero
 
 section Add
 
-/-- `M →ₙ+ N` is the type of functions `M → N` that preserve addition. The `ₙ` in the notation
+/--
+`M →ₙ+ N` is the type of functions `M → N` that preserve addition. The `ₙ` in the notation
 stands for "non-unital" because it is intended to match the notation for `NonUnitalAlgHom` and
 `NonUnitalRingHom`, so a `AddHom` is a non-unital additive monoid hom.
 
@@ -132,7 +136,8 @@ end Add
 
 section add_zero
 
-/-- `M →+ N` is the type of functions `M → N` that preserve the `AddZero` structure.
+/--
+`M →+ N` is the type of functions `M → N` that preserve the `AddZero` structure.
 
 `AddMonoidHom` is also used for group homomorphisms.
 
@@ -150,7 +155,8 @@ attribute [nolint docBlame] AddMonoidHom.toZeroHom
 /-- `M →+ N` denotes the type of additive monoid homomorphisms from `M` to `N`. -/
 infixr:25 " →+ " => AddMonoidHom
 
-/-- `AddMonoidHomClass F M N` states that `F` is a type of `AddZero`-preserving
+/--
+`AddMonoidHomClass F M N` states that `F` is a type of `AddZero`-preserving
 homomorphisms.
 
 You should also extend this typeclass when you extend `AddMonoidHom`.
@@ -166,7 +172,8 @@ section One
 
 variable [One M] [One N]
 
-/-- `OneHom M N` is the type of functions `M → N` that preserve one.
+/--
+`OneHom M N` is the type of functions `M → N` that preserve one.
 
 When possible, instead of parametrizing results over `(f : OneHom M N)`,
 you should parametrize over `(F : Type*) [OneHomClass F M N] (f : F)`.
@@ -201,7 +208,7 @@ library_note «hom simp lemma priority»
 /--
 The hom class hierarchy allows for a single lemma, such as `map_one`, to apply to a large variety
 of morphism types, so long as they have an instance of `OneHomClass`. For example, this applies to
-to `MonoidHom`, `RingHom`, `AlgHom`, `StarAlgHom`, as well as their `Equiv` variants, etc. However,
+`MonoidHom`, `RingHom`, `AlgHom`, `StarAlgHom`, as well as their `Equiv` variants, etc. However,
 precisely because these lemmas are so widely applicable, they keys in the `simp` discrimination tree
 are necessarily highly non-specific. For example, the key for `map_one` is
 `@DFunLike.coe _ _ _ _ _ 1`.
@@ -282,7 +289,8 @@ section Mul
 
 variable [Mul M] [Mul N]
 
-/-- `M →ₙ* N` is the type of functions `M → N` that preserve multiplication. The `ₙ` in the notation
+/--
+`M →ₙ* N` is the type of functions `M → N` that preserve multiplication. The `ₙ` in the notation
 stands for "non-unital" because it is intended to match the notation for `NonUnitalAlgHom` and
 `NonUnitalRingHom`, so a `MulHom` is a non-unital monoid hom.
 
@@ -300,7 +308,8 @@ structure MulHom (M : Type*) (N : Type*) [Mul M] [Mul N] where
 /-- `M →ₙ* N` denotes the type of multiplication-preserving maps from `M` to `N`. -/
 infixr:25 " →ₙ* " => MulHom
 
-/-- `MulHomClass F M N` states that `F` is a type of multiplication-preserving homomorphisms.
+/--
+`MulHomClass F M N` states that `F` is a type of multiplication-preserving homomorphisms.
 
 You should declare an instance of this typeclass when you extend `MulHom`.
 -/
@@ -354,7 +363,8 @@ section mul_one
 
 variable [MulOne M] [MulOne N]
 
-/-- `M →* N` is the type of functions `M → N` that preserve the `MulOne` structure.
+/--
+`M →* N` is the type of functions `M → N` that preserve the `MulOne` structure.
 `MonoidHom` is used for both monoid and group homomorphisms.
 
 When possible, instead of parametrizing results over `(f : M →* N)`,
@@ -416,7 +426,7 @@ alias MonoidHomClass.toMonoidHom := MonoidHom.ofClass
 instance [MonoidHomClass F M N] : CoeTC F (M →* N) :=
   ⟨MonoidHom.ofClass⟩
 
-@[to_additive (attr := simp)]
+@[to_additive (attr := simp, norm_cast)]
 theorem MonoidHom.coe_ofClass [MonoidHomClass F M N] (f : F) :
     ((.ofClass f : M →* N) : M → N) = f := rfl
 
@@ -575,7 +585,7 @@ theorem MonoidHom.coe_mk [MulOne M] [MulOne N] (f hmul) :
 theorem MonoidHom.toOneHom_coe [MulOne M] [MulOne N] (f : M →* N) :
     (f.toOneHom : M → N) = f := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem MonoidHom.toMulHom_coe [MulOne M] [MulOne N] (f : M →* N) :
     f.toMulHom.toFun = f := rfl
 
@@ -681,6 +691,17 @@ theorem MonoidHom.coe_copy {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M 
 theorem MonoidHom.copy_eq {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M → N)
     (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
+
+/-- A function `f : M → N` as a `OneHom` by setting its value at `1` to `1`. -/
+@[to_additive /-- A function `f : M → N` as a `ZeroHom` by setting its value at `0` to `0`. -/]
+def OneHom.ofFun [One M] [One N] [DecidableEq M] (f : M → N) : OneHom M N where
+  toFun := Function.update f 1 1
+  map_one' := Function.update_self ..
+
+@[to_additive (attr := simp)]
+theorem OneHom.coe_ofFun [One M] [One N] [DecidableEq M] (f : M → N) :
+    ⇑(OneHom.ofFun f) = Function.update f 1 1 :=
+  rfl
 
 @[to_additive]
 protected theorem OneHom.map_one [One M] [One N] (f : OneHom M N) : f 1 = 1 :=
@@ -907,7 +928,7 @@ theorem MulHom.id_comp [Mul M] [Mul N] (f : M →ₙ* N) : (MulHom.id N).comp f 
 
 @[to_additive (attr := simp)]
 theorem MonoidHom.id_comp [MulOne M] [MulOne N] (f : M →* N) :
-    (MonoidHom.id N).comp f = f := MonoidHom.ext fun _ => rfl
+    (MonoidHom.id N).comp f = f := rfl
 
 @[to_additive (reorder := a n)]
 protected theorem MonoidHom.map_pow [Monoid M] [Monoid N] (f : M →* N) (a : M) (n : ℕ) :
@@ -1024,6 +1045,13 @@ end End
 @[to_additive /-- `0` is the homomorphism sending all elements to `0`. -/]
 instance [One M] [One N] : One (OneHom M N) := ⟨⟨fun _ => 1, rfl⟩⟩
 
+@[to_additive]
+instance [One M] [One N] : IsOneApply (OneHom M N) where
+
+@[to_additive (attr := simp)]
+theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
+  DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
+
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
@@ -1034,8 +1062,11 @@ instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
 instance [MulOne M] [MulOneClass N] : One (M →* N) :=
   ⟨⟨⟨fun _ => 1, rfl⟩, fun _ _ => (one_mul 1).symm⟩⟩
 
-@[to_additive (attr := simp)]
-theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
+@[deprecated zero_apply +typeChanged (since := "2026-11-10")]
+protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M N) x = 0 := rfl
+
+@[to_additive existing, deprecated one_apply +typeChanged (since := "2026-11-10")]
+protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
 
 @[to_additive (attr := simp)]
 theorem MonoidHom.one_apply [MulOne M] [MulOneClass N] (x : M) : (1 : M →* N) x = 1 := rfl
@@ -1047,7 +1078,7 @@ theorem OneHom.one_comp [One M] [One N] [One P] (f : OneHom M N) :
 @[to_additive (attr := simp)]
 theorem OneHom.comp_one [One M] [One N] [One P] (f : OneHom N P) : f.comp (1 : OneHom M N) = 1 := by
   ext
-  simp only [map_one, OneHom.coe_comp, Function.comp_apply, OneHom.one_apply]
+  simp
 
 @[to_additive]
 instance [One M] [One N] : Inhabited (OneHom M N) := ⟨1⟩

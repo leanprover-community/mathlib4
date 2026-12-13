@@ -10,6 +10,9 @@ public import Mathlib.Order.UpperLower.Basic
 
 import Mathlib.Data.Set.Lattice.Bounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sets closed under directed suprema
 
@@ -20,8 +23,8 @@ nonempty directed set `t` is contained in `s`, then `t` and `s` must have nonemp
 
 ## Main definitions
 
-- `DirSupClosed`: sets closed under directed suprema.
-- `DirSupInacc`: sets inaccessible by directed suprema.
+* `DirSupClosed`: sets closed under directed suprema.
+* `DirSupInacc`: sets inaccessible by directed suprema.
 -/
 
 @[expose] public section
@@ -268,6 +271,18 @@ protected theorem DirSupInaccOn.Iic (a : α) : DirSupInaccOn D (Iic a) :=
 
 @[deprecated (since := "2026-10-16")] alias dirSupInaccOn_Iic := DirSupInaccOn.Iic
 
+protected lemma DirSupClosed.Ioi (a : α) : DirSupClosed (Ioi a) :=
+  IsUpperSet.Ioi a |>.dirSupClosed
+
+protected lemma DirSupClosedOn.Ioi (a : α) : DirSupClosedOn D (Ioi a) :=
+  DirSupClosed.Ioi a |>.dirSupClosedOn
+
+protected lemma DirSupClosed.Ici (a : α) : DirSupClosed (Ici a) :=
+  IsUpperSet.Ici a |>.dirSupClosed
+
+protected lemma DirSupClosedOn.Ici (a : α) : DirSupClosedOn D (Ici a) :=
+  (DirSupClosed.Ici a).dirSupClosedOn
+
 end Preorder
 
 section PartialOrder
@@ -303,6 +318,12 @@ theorem dirSupInaccOn_iff_of_linearOrder :
 theorem dirSupInacc_iff_of_linearOrder :
     DirSupInacc s ↔ ∀ ⦃d⦄, d.Nonempty → ∀ ⦃a⦄, IsLUB d a → a ∈ s → (d ∩ s).Nonempty := by
   simp [DirSupInacc]
+
+protected lemma DirSupInacc.Ioi (a : α) : DirSupInacc (Ioi a) := by
+  simpa using (DirSupClosed.Iic a).compl
+
+protected lemma DirSupInaccOn.Ioi (a : α) : DirSupInaccOn D (Ioi a) :=
+  DirSupInacc.Ioi a |>.dirSupInaccOn
 
 end LinearOrder
 

@@ -57,11 +57,13 @@ class ContMDiffAdd {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [To
   contMDiff_add : CMDiff n fun p : G × G ↦ p.1 + p.2
 
 -- See note [Design choices about smooth algebraic structures]
-/-- Basic hypothesis to talk about a `C^n` (Lie) monoid or a `C^n` semigroup.
+/--
+Basic hypothesis to talk about a `C^n` (Lie) monoid or a `C^n` semigroup.
 A `C^n` monoid over `G`, for example, is obtained by requiring both the instances `Monoid G`
 and `ContMDiffMul I n G`.
 
-See also `ContMDiffSMul I I' n G M` for `C^n` actions of `G` on a manifold `M`. -/
+See also `ContMDiffSMul I I' n G M` for `C^n` actions of `G` on a manifold `M`.
+-/
 @[to_additive]
 class ContMDiffMul {𝕜 : Type*} [NontriviallyNormedField 𝕜] {H : Type*} [TopologicalSpace H]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -308,7 +310,7 @@ instance : ContinuousMapClass (ContMDiffMonoidMorphism I I' n G G') G G' where
 
 end Monoid
 
-/-! ### Differentiability of finite point-wise sums and products, and powers
+/-! ## Differentiability of finite point-wise sums and products, and powers
 
   Finite point-wise products (resp. sums), and powers, of `C^n` functions `M → G` (at `x`/on `s`)
   into a commutative monoid `G` are `C^n` at `x`/on `s`. -/
@@ -416,7 +418,7 @@ theorem contMDiff_finprod_cond (hc : ∀ i, p i → CMDiff n (f i))
     (hf : LocallyFinite fun i ↦ mulSupport (f i)) :
     CMDiff n fun x ↦ ∏ᶠ (i) (_ : p i), f i x := by
   simp only [← finprod_subtype_eq_finprod_cond]
-  exact contMDiff_finprod (fun i ↦ hc i i.2) (hf.comp_injective Subtype.coe_injective)
+  exact contMDiff_finprod (fun i ↦ hc i i.property) (hf.comp_injective Subtype.coe_injective)
 
 variable {g : M → G}
 

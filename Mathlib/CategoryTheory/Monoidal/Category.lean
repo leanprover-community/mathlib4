@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Products.Basic
 
 A monoidal category is a category equipped with a tensor product, unitors, and an associator.
 In the definition, we provide the tensor product as a pair of functions
+
 * `tensorObj : C → C → C`
 * `tensorHom : (X₁ ⟶ Y₁) → (X₂ ⟶ Y₂) → ((X₁ ⊗ X₂) ⟶ (Y₁ ⊗ Y₂))`
 
@@ -29,6 +30,7 @@ e.g. `(λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom` in `CategoryTheory.Monoidal.Coh
 ## Implementation notes
 
 In the definition of monoidal categories, we also provide the whiskering operators:
+
 * `whiskerLeft (X : C) {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) : X ⊗ Y₁ ⟶ X ⊗ Y₂`, denoted by `X ◁ f`,
 * `whiskerRight {X₁ X₂ : C} (f : X₁ ⟶ X₂) (Y : C) : X₁ ⊗ Y ⟶ X₂ ⊗ Y`, denoted by `f ▷ Y`.
 
@@ -66,6 +68,7 @@ Currently, the simp lemmas don't rewrite `𝟙 X ⊗ₘ f` and `f ⊗ₘ 𝟙 Y`
 respectively, since it requires a huge refactoring. We hope to add these simp lemmas soon.
 
 ## References
+
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
   http://www-math.mit.edu/~etingof/egnobookfinal.pdf
 * <https://stacks.math.columbia.edu/tag/0FFK>.
@@ -850,19 +853,16 @@ abbrev tensorUnitRight : C ⥤ C := tensorRight (𝟙_ C)
 def associatorNatIso : leftAssocTensor C ≅ rightAssocTensor C :=
   NatIso.ofComponents (fun _ => MonoidalCategory.associator _ _ _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The left unitor as a natural isomorphism. -/
 @[simps!]
 def leftUnitorNatIso : tensorUnitLeft C ≅ 𝟭 C :=
   NatIso.ofComponents MonoidalCategory.leftUnitor
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The right unitor as a natural isomorphism. -/
 @[simps!]
 def rightUnitorNatIso : tensorUnitRight C ≅ 𝟭 C :=
   NatIso.ofComponents MonoidalCategory.rightUnitor
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The associator as a natural isomorphism between trifunctors `C ⥤ C ⥤ C ⥤ C`. -/
 @[simps!]
 def curriedAssociatorNatIso :
@@ -875,7 +875,6 @@ section
 
 variable {C}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Tensoring on the left with `X ⊗ Y` is naturally isomorphic to
 tensoring on the left with `Y`, and then again with `X`.
 -/
@@ -893,7 +892,8 @@ theorem tensorLeftTensor_inv_app (X Y Z : C) :
 
 variable (C)
 
-/-- Tensoring on the left, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the left, as a functor from `C` into endofunctors of `C`.
 
 TODO: show this is an op-monoidal functor.
 -/
@@ -905,13 +905,13 @@ instance : (tensoringLeft C).Faithful where
     replace h := congr($h (𝟙_ C))
     simpa using h
 
-/-- Tensoring on the right, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the right, as a functor from `C` into endofunctors of `C`.
 
 We later show this is a monoidal functor.
 -/
 abbrev tensoringRight : C ⥤ C ⥤ C := (curriedTensor C).flip
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (tensoringRight C).Faithful where
   map_injective {X} {Y} f g h := by
     injections h
@@ -920,7 +920,6 @@ instance : (tensoringRight C).Faithful where
 
 variable {C}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Tensoring on the right with `X ⊗ Y` is naturally isomorphic to
 tensoring on the right with `X`, and then again with `Y`.
 -/
@@ -1004,14 +1003,14 @@ abbrev MonoidalCategory.fullSubcategory
     (tensorUnit : P (𝟙_ C))
     (tensorObj : ∀ X Y, P X → P Y → P (X ⊗ Y)) :
     MonoidalCategory P.FullSubcategory where
-  tensorObj X Y := ⟨X.1 ⊗ Y.1, tensorObj X.1 Y.1 X.2 Y.2⟩
+  tensorObj X Y := ⟨X.obj ⊗ Y.obj, tensorObj X.obj Y.obj X.property Y.property⟩
   whiskerLeft X _ _ f := homMk (X.obj ◁ f.hom)
   whiskerRight f X := homMk (f.hom ▷ X.obj)
   tensorHom f g := homMk (f.hom ⊗ₘ g.hom)
   tensorUnit := ⟨𝟙_ C, tensorUnit⟩
-  associator X Y Z := P.fullyFaithfulι.preimageIso (α_ X.1 Y.1 Z.1)
-  leftUnitor X := P.fullyFaithfulι.preimageIso (λ_ X.1)
-  rightUnitor X := P.fullyFaithfulι.preimageIso (ρ_ X.1)
+  associator X Y Z := P.fullyFaithfulι.preimageIso (α_ X.obj Y.obj Z.obj)
+  leftUnitor X := P.fullyFaithfulι.preimageIso (λ_ X.obj)
+  rightUnitor X := P.fullyFaithfulι.preimageIso (ρ_ X.obj)
   tensorHom_def _ _ := by ext; apply tensorHom_def
 
 end ObjectProperty

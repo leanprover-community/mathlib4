@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.StructurePolynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Witt vectors
 
@@ -32,27 +35,28 @@ We use notation `𝕎 R`, entered `\bbW`, for the Witt vectors over `R`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
-/-- `WittVector p R` is the ring of `p`-typical Witt vectors over the commutative ring `R`,
+/--
+`WittVector p R` is the ring of `p`-typical Witt vectors over the commutative ring `R`,
 where `p` is a prime number.
 
 If `p` is invertible in `R`, this ring is isomorphic to `ℕ → R` (the product of `ℕ` copies of `R`).
 If `R` is a ring of characteristic `p`, then `WittVector p R` is a ring of characteristic `0`.
 The canonical example is `WittVector p (ZMod p)`,
-which is isomorphic to the `p`-adic integers `ℤ_[p]`. -/
+which is isomorphic to the `p`-adic integers `ℤ_[p]`.
+-/
 structure WittVector (p : ℕ) (R : Type*) where
   /-- Construct a Witt vector `mk p x : 𝕎 R` from a sequence `x` of elements of `R`. -/
   mk (p) ::
-  /-- `x.coeff n` is the `n`th coefficient of the Witt vector `x`.
+  /--
+  `x.coeff n` is the `n`th coefficient of the Witt vector `x`.
 
   This concept does not have a standard name in the literature.
   -/
@@ -155,7 +159,6 @@ def wittPow (n : ℕ) : ℕ → MvPolynomial (Fin 1 × ℕ) ℤ :=
 
 variable {p}
 
-
 /-- An auxiliary definition used in `WittVector.eval`.
 Evaluates a polynomial whose variables come from the disjoint union of `k` copies of `ℕ`,
 with a curried evaluation `x`.
@@ -163,7 +166,8 @@ This can be defined more generally but we use only a specific instance here. -/
 def peval {k : ℕ} (φ : MvPolynomial (Fin k × ℕ) ℤ) (x : Fin k → ℕ → R) : R :=
   aeval (Function.uncurry x) φ
 
-/-- Let `φ` be a family of polynomials, indexed by natural numbers, whose variables come from the
+/--
+Let `φ` be a family of polynomials, indexed by natural numbers, whose variables come from the
 disjoint union of `k` copies of `ℕ`, and let `xᵢ` be a Witt vector for `0 ≤ i < k`.
 
 `eval φ x` evaluates `φ` mapping the variable `X_(i, n)` to the `n`th coefficient of `xᵢ`.
@@ -219,55 +223,52 @@ section WittStructureSimplifications
 @[simp]
 theorem wittZero_eq_zero (n : ℕ) : wittZero p n = 0 := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittZero, wittStructureRat, bind₁, aeval_zero', constantCoeff_xInTermsOfW, map_zero,
+  simp only [wittZero, wittStructureRat, aeval_zero', constantCoeff_xInTermsOfW, map_zero,
     map_wittStructureInt]
 
 @[simp]
 theorem wittOne_zero_eq_one : wittOne p 0 = 1 := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittOne, wittStructureRat, xInTermsOfW_zero, map_one, bind₁_X_right,
-    map_wittStructureInt]
+  simp only [wittOne, wittStructureRat, xInTermsOfW_zero, map_one, aeval_X, map_wittStructureInt]
 
 @[simp]
 theorem wittOne_pos_eq_zero (n : ℕ) (hn : 0 < n) : wittOne p n = 0 := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittOne, wittStructureRat, map_zero, map_one, map_wittStructureInt]
-  induction n using Nat.strong_induction_on with | h n IH => ?_
+  induction n using Nat.strong_induction_on with | ind n IH
   rw [xInTermsOfW_eq]
-  simp only [map_mul, map_sub, map_sum, map_pow, bind₁_X_right,
-    bind₁_C_right]
+  simp only [map_mul, map_sub, map_sum, map_pow, aeval_X, aeval_C, algebraMap_eq]
   rw [sub_mul, one_mul]
   rw [Finset.sum_eq_single 0]
-  · simp only [one_mul, pow_zero]
-    simp only [one_pow, one_mul, xInTermsOfW_zero, sub_self, bind₁_X_right]
+  · simp
   · intro i hin hi0
     rw [Finset.mem_range] at hin
-    rw [IH _ hin (Nat.pos_of_ne_zero hi0), zero_pow (pow_ne_zero _ hp.1.ne_zero), mul_zero]
+    rw [IH _ hin (Nat.pos_of_ne_zero hi0), zero_pow (pow_ne_zero _ hp.out.ne_zero), mul_zero]
   · grind
 
 @[simp]
 theorem wittAdd_zero : wittAdd p 0 = X (0, 0) + X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittAdd, wittStructureRat, map_add, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, bind₁_X_right, map_wittStructureInt]
+    wittPolynomial_zero, aeval_X, map_wittStructureInt]
 
 @[simp]
 theorem wittSub_zero : wittSub p 0 = X (0, 0) - X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittSub, wittStructureRat, map_sub, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, bind₁_X_right, map_wittStructureInt]
+    wittPolynomial_zero, aeval_X, map_wittStructureInt]
 
 @[simp]
 theorem wittMul_zero : wittMul p 0 = X (0, 0) * X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittMul, wittStructureRat, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_mul, bind₁_X_right, map_wittStructureInt]
+    map_mul, aeval_X, map_wittStructureInt]
 
 @[simp]
 theorem wittNeg_zero : wittNeg p 0 = -X (0, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittNeg, wittStructureRat, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_neg, bind₁_X_right, map_wittStructureInt]
+    map_neg, aeval_X, map_wittStructureInt]
 
 @[simp]
 theorem constantCoeff_wittAdd (n : ℕ) : constantCoeff (wittAdd p n) = 0 := by
