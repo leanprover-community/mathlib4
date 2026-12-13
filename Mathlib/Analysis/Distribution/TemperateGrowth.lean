@@ -15,6 +15,9 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Functions and measures of temperate growth -/
 
 @[expose] public section
@@ -38,7 +41,8 @@ polynomially bounded. -/
 def HasTemperateGrowth (f : E → F) : Prop :=
   ContDiff ℝ ∞ f ∧ ∀ n : ℕ, ∃ (k : ℕ) (C : ℝ), ∀ x, ‖iteratedFDeriv ℝ n f x‖ ≤ C * (1 + ‖x‖) ^ k
 
-/-- A function has temperate growth if and only if it is smooth and its `n`-th iterated
+/--
+A function has temperate growth if and only if it is smooth and its `n`-th iterated
 derivative is `O((1 + ‖x‖) ^ k)` for some `k : ℕ` (depending on `n`).
 
 Note that the `O` here is with respect to the `⊤` filter, meaning that the bound holds everywhere.
@@ -53,7 +57,8 @@ theorem hasTemperateGrowth_iff_isBigO {f : E → F} :
   congrm ContDiff ℝ ∞ f ∧ (∀ n, ∃ k C, ∀ x, _ ≤ C * ?_)
   rw [norm_pow, Real.norm_of_nonneg (by positivity)]
 
-/-- If `f` has temperate growth, then its `n`-th iterated derivative is `O((1 + ‖x‖) ^ k)` for
+/--
+If `f` has temperate growth, then its `n`-th iterated derivative is `O((1 + ‖x‖) ^ k)` for
 some `k : ℕ` (depending on `n`).
 
 Note that the `O` here is with respect to the `⊤` filter, meaning that the bound holds everywhere.
@@ -63,7 +68,7 @@ theorem HasTemperateGrowth.isBigO {f : E → F}
     ∃ k, iteratedFDeriv ℝ n f =O[⊤] (fun x ↦ (1 + ‖x‖) ^ k) :=
   Function.hasTemperateGrowth_iff_isBigO.mp hf_temperate |>.2 n
 
-/-- If `f` has temperate growth, then for any `N : ℕ` one can find `k` such that *all* iterated
+/-- If `f` has temperate growth, then for any `N : ℕ` one can find `k` such that _all_ iterated
 derivatives of `f` of order `≤ N` are `O((1 + ‖x‖) ^ k)`.
 
 Note that the `O` here is with respect to the `⊤` filter, meaning that the bound holds everywhere.
@@ -125,10 +130,12 @@ lemma _root_.HasCompactSupport.hasTemperateGrowth {f : E → F} (h₁ : HasCompa
   refine ⟨0, g x₀, fun x ↦ ?_⟩
   simpa using hx₀ x
 
-/-- Composition of two temperate growth functions is of temperate growth.
+/--
+Composition of two temperate growth functions is of temperate growth.
 
 Version where the outer function `g` is only of temperate growth on the image of inner function
-`f`. -/
+`f`.
+-/
 theorem HasTemperateGrowth.comp' [NormedAddCommGroup D] [NormedSpace ℝ D] {g : E → F} {f : D → E}
     {t : Set E} (ht : Set.range f ⊆ t) (ht' : UniqueDiffOn ℝ t) (hg₁ : ContDiffOn ℝ ∞ g t)
     (hg₂ : ∀ N, ∃ k C, ∃ (_hC : 0 ≤ C), ∀ n ≤ N, ∀ x ∈ t,
@@ -228,16 +235,18 @@ variable [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedSpace 𝕜 F] [NormedSpace 𝕜 G]
 
-/-- The product of two functions of temperate growth is again of temperate growth.
+/--
+The product of two functions of temperate growth is again of temperate growth.
 
-Version for bilinear maps. -/
+Version for bilinear maps.
+-/
 @[fun_prop]
 theorem _root_.ContinuousLinearMap.bilinear_hasTemperateGrowth [NormedSpace 𝕜 E]
     (B : E →L[𝕜] F →L[𝕜] G) {f : D → E} {g : D → F} (hf : f.HasTemperateGrowth)
     (hg : g.HasTemperateGrowth) : (fun x ↦ B (f x) (g x)).HasTemperateGrowth := by
   rw [Function.hasTemperateGrowth_iff_isBigO]
   constructor
-  · apply (B.bilinearRestrictScalars ℝ).isBoundedBilinearMap.contDiff.comp (hf.1.prodMk hg.1)
+  · apply (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (hf.1.prodMk hg.1)
   intro n
   rcases hf.isBigO_uniform n with ⟨k1, h1⟩
   rcases hg.isBigO_uniform n with ⟨k2, h2⟩
@@ -245,7 +254,7 @@ theorem _root_.ContinuousLinearMap.bilinear_hasTemperateGrowth [NormedSpace 𝕜
   have estimate (x : D) : ‖iteratedFDeriv ℝ n (fun x ↦ B (f x) (g x)) x‖ ≤
       ‖B‖ * ∑ i ∈ Finset.range (n + 1), (n.choose i) *
         ‖iteratedFDeriv ℝ i f x‖ * ‖iteratedFDeriv ℝ (n - i) g x‖ :=
-    (B.bilinearRestrictScalars ℝ).norm_iteratedFDeriv_le_of_bilinear hf.1 hg.1 x (mod_cast le_top)
+    (B.bilinearRestrictScalars ℝ ℝ).norm_iteratedFDeriv_le_of_bilinear hf.1 hg.1 x (mod_cast le_top)
   refine (IsBigO.of_norm_le estimate).trans (.const_mul_left (.fun_sum fun i hi ↦ ?_) _)
   simp_rw [mul_assoc, pow_add]
   refine .const_mul_left (.mul (h1 i ?_).norm_left (h2 (n - i) ?_).norm_left) _ <;>
@@ -262,9 +271,11 @@ lemma HasTemperateGrowth.id : Function.HasTemperateGrowth (id : E → E) := by
 lemma HasTemperateGrowth.id' : Function.HasTemperateGrowth (fun (x : E) ↦ x) :=
   Function.HasTemperateGrowth.id
 
-/-- The product of two functions of temperate growth is again of temperate growth.
+/--
+The product of two functions of temperate growth is again of temperate growth.
 
-Version for scalar multiplication. -/
+Version for scalar multiplication.
+-/
 @[to_fun (attr := fun_prop)]
 theorem HasTemperateGrowth.smul {f : E → 𝕜} {g : E → F} (hf : f.HasTemperateGrowth)
     (hg : g.HasTemperateGrowth) : (f • g).HasTemperateGrowth :=
@@ -524,7 +535,7 @@ lemma _root_.pow_mul_le_of_le_of_pow_mul_le {C₁ C₂ : ℝ} {k l : ℕ} {x f :
       rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← mul_assoc, ← Real.rpow_add (by positivity)]
       simp
     _ ≤ ((1 + x) / 2) ^ (-(l : ℝ)) * (C₁ + C₂) := by
-      apply mul_le_mul _ _ (by positivity) (by positivity)
+      gcongr ?_ * ?_
       · exact Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by simp)
       · exact h₂.trans (by linarith)
 

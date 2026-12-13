@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Order.Partition.Equipartition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Numerical bounds for Szemerédi Regularity Lemma
 
@@ -27,11 +30,10 @@ This entire file is internal to the proof of Szemerédi Regularity Lemma.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finset Fintype Function Real
 
@@ -245,7 +247,6 @@ meta def evalInitialBound : PositivityExt where eval {u α} _ _ e := do
     assertInstancesCommute
     pure (.nonzero q((SzemerediRegularity.initialBound_pos $ε $l).ne'))
   | _, _, _ => throwError "not initialBound"
-
 
 example (ε : ℝ) (l : ℕ) : 0 < SzemerediRegularity.initialBound ε l := by positivity
 

@@ -15,6 +15,9 @@ import Mathlib.Algebra.Order.Monoid.OrderDual
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Prod.Lex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rearrangement inequality
 
@@ -51,7 +54,6 @@ If `Monovary f g`, `Injective g` and `σ` is a permutation, then `Monovary f (g 
 -/
 
 public section
-
 
 open Equiv Equiv.Perm Finset Function OrderDual
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order dual
 
@@ -22,6 +25,7 @@ with notation `αᵒᵈ`.
 
 One should not abuse definitional equality between `α` and `αᵒᵈ`. Instead, explicit
 coercions should be inserted:
+
 * `OrderDual.toDual : α → αᵒᵈ` and `OrderDual.ofDual : αᵒᵈ → α`
 -/
 

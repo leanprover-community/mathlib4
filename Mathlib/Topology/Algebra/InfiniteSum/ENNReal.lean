@@ -12,6 +12,9 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sums in extended nonnegative reals
 
@@ -22,8 +25,8 @@ these sums.
 
 ## TODO
 
-+ Once we have a topology on `ENat`, provide an `ENat`-valued version
-+ Provide versions which sum over the whole type.
+* Once we have a topology on `ENat`, provide an `ENat`-valued version
+* Provide versions which sum over the whole type.
 -/
 
 public section
@@ -370,7 +373,6 @@ end ENNReal
 
 namespace NNReal
 
-
 theorem tsum_eq_toNNReal_tsum {f : β → ℝ≥0} : ∑' b, f b = (∑' b, (f b : ℝ≥0∞)).toNNReal := by
   by_cases h : Summable f
   · rw [← ENNReal.coe_tsum h, ENNReal.toNNReal_coe]
@@ -643,7 +645,6 @@ then the distance from `f 0` to the limit is bounded by `∑'_{k=0}^∞ d k`. -/
 theorem edist_le_tsum_of_edist_le_of_tendsto₀ {f : ℕ → α} (d : ℕ → ℝ≥0∞)
     (hf : ∀ n, edist (f n) (f n.succ) ≤ d n) {a : α} (ha : Tendsto f atTop (𝓝 a)) :
     edist (f 0) a ≤ ∑' m, d m := by simpa using edist_le_tsum_of_edist_le_of_tendsto d hf ha 0
-
 
 namespace ENNReal
 
