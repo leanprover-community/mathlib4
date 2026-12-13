@@ -273,12 +273,13 @@ theorem mono' {r t : ℝ≥0∞} (f : α → E) (s : Set α) (hr : r ≠ 0) (ht 
     apply rEVariationOn_top_inv hr hr'
     intro L
     obtain ⟨p, hp⟩ := eVariationOn_top ht' ht htop L
-    exact ⟨p, hp.trans_le (ENNReal.sum_rpow_rpow_inv_le_sum_rpow_rpow_inv _ _ hpr hrt)⟩
+    exact ⟨p, hp.trans_le (by simpa only [one_div] using ENNReal.rpow_sum_rpow_le _ _ hpr hrt)⟩
   obtain ⟨p, ph⟩ := eVariationOn_lt_top ht' ht fin' hε hI
   apply le_of_lt at ph
   apply le_trans ph
   gcongr
-  exact (ENNReal.sum_rpow_rpow_inv_le_sum_rpow_rpow_inv _ _ hpr hrt).trans (sum_le hr hr' p.2.2.1 p.2.2.2)
+  grw [← sum_le hr hr' p.2.2.1 p.2.2.2]
+  simpa only [one_div] using ENNReal.rpow_sum_rpow_le _ _ hpr hrt
 
 -- TODO : This also holds for `r, t ∈ {0, ⊤}`
 theorem boundedRVariationOn_mono {r t : ℝ≥0∞} (f : α → E) (s : Set α) (hr : r ≠ 0) (ht : t ≠ ⊤)
@@ -292,7 +293,7 @@ theorem locallyBoundedRVariationOn_mono {r t : ℝ≥0∞} (f : α → E) (s : S
   fun a b as bs ↦ boundedRVariationOn_mono f (s ∩ Icc a b) hr ht rt (h a b as bs)
 
 theorem one_le_rEVariationOn_zero {f : α → E} {s : Set α}
-      (h : ∃ᵉ (x ∈ s) (y ∈ s), edist (f x) (f y) ≠ 0) :
+      (h : ∃ x ∈ s, ∃ y ∈ s, edist (f x) (f y) ≠ 0) :
     1 ≤ rEVariationOn 0 f s := by
   rw [rEVariationOn_zero]
   obtain ⟨x, hx, y, hy, xy⟩ := h

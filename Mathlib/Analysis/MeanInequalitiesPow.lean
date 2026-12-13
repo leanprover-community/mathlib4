@@ -453,24 +453,4 @@ theorem rpow_add_le_mul_rpow_add_rpow'' (z₁ z₂ : ℝ≥0∞) {p : ℝ≥0∞
   convert rpow_add_le_mul_rpow_add_rpow' z₁ z₂ (p := p.toReal⁻¹) (by positivity)
   rw [← ENNReal.toReal_inv, ENNReal.ofReal_toReal (by simpa), inv_inv]
 
-theorem sum_rpow_le_rpow_sum (f : ι → ℝ≥0∞) {p : ℝ} (hp : 1 ≤ p) :
-    ∑ i ∈ s, f i ^ p ≤ (∑ i ∈ s, f i) ^ p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi, Finset.sum_insert hi]
-    exact le_trans (by gcongr) (add_rpow_le_rpow_add _ _ hp)
-
-/-- The `ℓᵖ`-norm of a finite family is antitone in `p`. -/
-theorem sum_rpow_rpow_inv_le_sum_rpow_rpow_inv (f : ι → ℝ≥0∞) {p q : ℝ} (hp : 0 < p)
-    (hpq : p ≤ q) : (∑ i ∈ s, f i ^ q) ^ q⁻¹ ≤ (∑ i ∈ s, f i ^ p) ^ p⁻¹ := by
-  have hq := hp.trans_le hpq
-  have hrw : ∀ i, f i ^ q = (f i ^ p) ^ (q / p) := fun i ↦ by
-    rw [← rpow_mul]; congr 1; field_simp
-  have hinv : p⁻¹ = q / p * q⁻¹ := by field_simp
-  simp_rw [hrw]
-  rw [hinv, rpow_mul]
-  exact rpow_le_rpow (sum_rpow_le_rpow_sum s _ ((one_le_div₀ hp).mpr hpq)) (inv_nonneg.mpr hq.le)
-
 end ENNReal
