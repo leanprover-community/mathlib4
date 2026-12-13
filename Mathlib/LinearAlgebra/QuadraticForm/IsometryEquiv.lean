@@ -191,18 +191,26 @@ variable (w : ι → S)
 
 /-- The isometry between two weighted sum of squares,
 where the weights are permuted by a bijection. -/
-def weightedSumSquaresCongr (f : κ ≃ ι) :
+def weightedSumSquaresReindex (f : κ ≃ ι) :
     (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) where
   __ := LinearEquiv.funCongrLeft R R f
   map_app' m := by simpa using Finset.sum_equiv f (by simp) (by simp)
 
 @[simp]
-lemma weightedSumSquaresCongr_apply (f : κ ≃ ι) (x : ι → R) :
-    weightedSumSquaresCongr w f x = x ∘ f := rfl
+lemma weightedSumSquaresReindex_apply (f : κ ≃ ι) (x : ι → R) :
+    weightedSumSquaresReindex w f x = x ∘ f := rfl
 
-theorem weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
+theorem weightedSumSquaresReindex_equivalent (f : κ ≃ ι) :
     (weightedSumSquares R w).Equivalent (weightedSumSquares R (w ∘ f)) :=
-  ⟨weightedSumSquaresCongr w f⟩
+  ⟨weightedSumSquaresReindex w f⟩
+
+variable {w} {w' : ι → S}
+
+/-- The isometry between two weighted sum of squares of equal weights. -/
+def weightedSumSquaresCongr (h : w = w') :
+    IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
+  __ := LinearEquiv.refl R (ι → R)
+  map_app' := by simp [h]
 
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
