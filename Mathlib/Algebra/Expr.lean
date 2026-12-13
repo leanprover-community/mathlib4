@@ -5,9 +5,13 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Init
 public import Qq
-public import Qq.Typ
+
+import Mathlib.Init
+import Qq.Typ
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Helpers to invoke functions involving algebra at tactic time
 

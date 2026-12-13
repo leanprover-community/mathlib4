@@ -5,7 +5,6 @@ Authors: Julian Komaromy, Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 
 /-!
@@ -21,6 +20,10 @@ relations, and that the left and right homotopy relations coincide.
 For a 2-truncated quasicategory `X`, we define a category `HomotopyCategory₂ X` whose
 morphisms are given by (left) homotopy classes of edges. The construction of this category
 is different from `HomotopyCategory X` in `AlgebraicTopology.SimplicialSet.HomotopyCat`:
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/sset-prod-std-simplex-3
 * `HomotopyCategory₂ X` has morphisms given by homotopy classes of edges
 * `HomotopyCategory X` has morphisms given by equivalence classes of paths in the underlying
   reflexive quiver of `X`.
@@ -42,6 +45,7 @@ open Edge CompStruct
 
 /--
 A 2-truncated quasicategory is a 2-truncated simplicial set with the properties:
+
 * (2, 1)-filling: given two consecutive `Edge`s `e₀₁` and `e₁₂`, there exists a `CompStruct`
   with (0, 1)-edge `e₀₁` and (0, 2)-edge `e₁₂`.
 * (3, 1)-filling: given three `CompStruct`s `f₃`, `f₀` and `f₂` which form a (3, 1)-horn,

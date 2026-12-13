@@ -5,8 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialSet.RelativeMorphism
 public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.RelativeMorphism
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Pointed simplices
@@ -15,7 +18,6 @@ Given a simplicial set `X`, `n : ℕ` and `x : X _⦋0⦌`, we introduce the
 type `X.PtSimplex n x` of morphisms `Δ[n] ⟶ X` which send `∂Δ[n]` to `x`.
 We introduce structures `PtSimplex.RelStruct` and `PtSimplex.MulStruct`
 which will be used in the definition of homotopy groups of Kan complexes.
-
 -/
 
 @[expose] public section
@@ -173,9 +175,10 @@ namespace RelStruct₀
 
 /-- In dimension `0`, the type `RelStruct₀` identify to a type of edges
 between `0`-simplices. -/
+@[implicit_reducible, simps +dsimpLhs]
 def equiv₀ {f g : X.PtSimplex 0 x} :
     RelStruct₀ f g ≃
-      Edge (X := X) (PtSimplex.equiv₀ x g) (PtSimplex.equiv₀ x f) where
+      X.Edge (PtSimplex.equiv₀ x g) (PtSimplex.equiv₀ x f) where
   toFun h :=
     Edge.mk (yonedaEquiv h.map)
       (by simp [← stdSimplex.yonedaEquiv_δ_comp, dsimp% h.δ_succ_map])
@@ -378,12 +381,12 @@ private lemma isCompatible_α : horn.IsCompatible (fun j hj ↦ α h₀₂ h₁�
         obtain rfl | hk := hk.eq_or_lt
         · rw [α_of_lt, comp_const]
         · rw [Fin.castSucc_lt_iff_succ_le] at hk
-          · obtain rfl | hk := hk.eq_or_lt
-            · rw [α_castSucc_succ_succ, h.δ_map_of_lt _ (by grind)]
-            · rw [Fin.succ_castSucc, Fin.castSucc_lt_iff_succ_le] at hk
-              obtain rfl | hk := hk.eq_or_lt
-              · rw [α_succ_succ_succ, h₀₂.δ_map_of_lt _ (by grind)]
-              · rw [α_of_gt .., comp_const]
+          obtain rfl | hk := hk.eq_or_lt
+          · rw [α_castSucc_succ_succ, h.δ_map_of_lt _ (by grind)]
+          · rw [Fin.succ_castSucc, Fin.castSucc_lt_iff_succ_le] at hk
+            obtain rfl | hk := hk.eq_or_lt
+            · rw [α_succ_succ_succ, h₀₂.δ_map_of_lt _ (by grind)]
+            · rw [α_of_gt .., comp_const]
   · obtain rfl | hj' := hj'.eq_or_lt
     · rw [α_castSucc_castSucc_castSucc]
       replace hjk := hjk.lt_of_ne' (by simpa using hk)

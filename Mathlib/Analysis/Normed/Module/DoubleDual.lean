@@ -5,8 +5,11 @@ Authors: Heather Macbeth, Michał Świętek
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.Normed.Module.WeakDual
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The double dual of a normed space
@@ -31,7 +34,7 @@ the weak topology.
 
 ## References
 
-* [Conway, John B., A course in functional analysis][conway1990]
+* {cite "conway1990"}[Conway, John B., A course in functional analysis]
 
 ## Tags
 

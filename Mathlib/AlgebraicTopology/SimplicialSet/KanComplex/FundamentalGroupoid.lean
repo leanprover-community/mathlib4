@@ -5,16 +5,23 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
-public import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.MulStruct
-public import Mathlib.AlgebraicTopology.SimplicialSet.Op
+public import Mathlib.AlgebraicTopology.Quasicategory.CompStruct
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The fundamental groupoid of a Kan complex
 
-...
-
+In the file `Mathlib/AlgebraicTopology/SimplicialSet/FundamentalGroupoid/Basic.lean`,
+the fundamental groupoid of any simplicial set `X` was defined. In this category,
+morphisms can be represented by finite compositions of edges and their formal inverses.
+In this file, we show that if `X` is a Kan complex, then a morphism in `FundamentalGroupoid X`
+can be represented by a single edge (see `SSet.FundamentalGroupoid.homMk_surjective`),
+and commutative triangles in the fundamental groupoid of `X` all arise from
+`Edge.CompStruct` structures (i.e. `2`-simplices of `X`), see
+`SSet.FundamentalGroupoid.homMk_comp_iff`.
 -/
 
 @[expose] public section
@@ -25,98 +32,9 @@ open HomotopicalAlgebra CategoryTheory Simplicial
 
 namespace SSet
 
-variable {X : SSet.{u}}
+variable {X : SSet.{u}} [KanComplex X]
 
 namespace Edge
-
--- this should be moved somewhere else
-variable {x₀ x₁ x₂ : X _⦋0⦌}
-
-/-- A left homotopy between two edges `e` and `e'` is a `CompStruct e (id _) e'`. -/
-abbrev HomotopyL (e e' : Edge x₀ x₁) := CompStruct e (.id x₁) e'
-
-/-- A right homotopy between two edges `e` and `e'` is a `CompStruct (id _) e e'`. -/
-abbrev HomotopyR (e e' : Edge x₀ x₁) := CompStruct (.id x₀) e e'
-
-variable [Quasicategory X]
-
-/-- The composition of two edges in a quasicategory. -/
-@[no_expose]
-noncomputable def comp (e₀₁ : Edge x₀ x₁) (e₁₂ : Edge x₁ x₂) :
-    Edge x₀ x₂ :=
-  Truncated.Edge.comp e₀₁ e₁₂
-
-/-- If `e₀₁ : Edge x₀ x₁` and `e₁₂ : Edge x₁ x₂` are edges in a quasicategory,
-this is a structure exhibiting the fact that `e₀₁.edge e₁₂` is a composition
-of `e₀₁` and `e₁₂`. -/
-@[no_expose]
-noncomputable def compStruct (e₀₁ : Edge x₀ x₁) (e₁₂ : Edge x₁ x₂) :
-    CompStruct e₀₁ e₁₂ (e₀₁.comp e₁₂) :=
-  Truncated.Edge.compStruct e₀₁ e₁₂
-
-/-- The associativity of the composition of edges in a quasicategory. -/
-@[no_expose]
-noncomputable def assoc
-    {x₀ x₁ x₂ x₃ : X _⦋0⦌}
-    {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₂₃ : Edge x₂ x₃}
-    {e₀₂ : Edge x₀ x₂} {e₁₃ : Edge x₁ x₃} {e₀₃ : Edge x₀ x₃}
-    (h₀₂ : CompStruct e₀₁ e₁₂ e₀₂) (h₁₃ : CompStruct e₁₂ e₂₃ e₁₃)
-    (h : CompStruct e₀₁ e₁₃ e₀₃) :
-    CompStruct e₀₂ e₂₃ e₀₃ :=
-  Truncated.Edge.assoc h₀₂ h₁₃ h
-
-/-- The associativity of the composition of edges in a quasicategory. -/
-@[no_expose]
-noncomputable def assoc'
-    {x₀ x₁ x₂ x₃ : X _⦋0⦌}
-    {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₂₃ : Edge x₂ x₃}
-    {e₀₂ : Edge x₀ x₂} {e₁₃ : Edge x₁ x₃} {e₀₃ : Edge x₀ x₃}
-    (h₀₂ : CompStruct e₀₁ e₁₂ e₀₂) (h₁₃ : CompStruct e₁₂ e₂₃ e₁₃)
-    (h : CompStruct e₀₂ e₂₃ e₀₃) :
-    CompStruct e₀₁ e₁₃ e₀₃ :=
-  Truncated.Edge.assoc' h₀₂ h₁₃ h
-
-/-- In quasicategory, two left homotopic edges are also right homotopic. -/
-noncomputable def HomotopyL.homotopyR {e e' : Edge x₀ x₁} (h : HomotopyL e e') :
-    HomotopyR e e' :=
-  assoc' (.idComp e) (.compId e) h
-
-/-- In quasicategory, two right homotopic edges are also left homotopic. -/
-noncomputable def HomotopyR.homotopyL {e e' : Edge x₀ x₁} (h : HomotopyR e e') :
-    HomotopyL e e' :=
-  assoc (.idComp e) (.compId e) h
-
-/-- If we have structures `CompStruct e₀₁ e₁₂ e₀₂` and
-`CompStruct e₀₁' e₁₂' e₀₂'` involving edges in a quasicategory,
-`e₀₁` and `e₀₁'` are left homotopic and `e₁₂` and `e₁₂'` are left homotopic,
-then `e₀₂` and `e₀₂'` are left homotopic. -/
-@[no_expose]
-noncomputable def CompStruct.unique
-    {x₀ x₁ x₂ : X _⦋0⦌}
-    {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₀₂ : Edge x₀ x₂}
-    (h : CompStruct e₀₁ e₁₂ e₀₂)
-    {e₀₁' : Edge x₀ x₁} {e₁₂' : Edge x₁ x₂} {e₀₂' : Edge x₀ x₂}
-    (h' : CompStruct e₀₁' e₁₂' e₀₂')
-    (h₀₁ : HomotopyL e₀₁ e₀₁') (h₁₂ : HomotopyL e₁₂ e₁₂') :
-    HomotopyL e₀₂ e₀₂' :=
-  Truncated.Edge.CompStruct.unique h h' h₀₁ h₁₂
-
-/-- If we have a structure `CompStruct e₀₁ e₁₂ e₀₂` and `e₀₂` is
-left homotopic to `e₀₂'`, then there is a `CompStruct e₀₁ e₁₂ e₀₂'` structure. -/
-@[no_expose]
-noncomputable def CompStruct.unique'
-    {x₀ x₁ x₂ : X _⦋0⦌}
-    {e₀₁ : Edge x₀ x₁} {e₁₂ : Edge x₁ x₂} {e₀₂ : Edge x₀ x₂}
-    (h : CompStruct e₀₁ e₁₂ e₀₂) {e₀₂' : Edge x₀ x₂}
-    (h' : HomotopyL e₀₂ e₀₂') :
-    CompStruct e₀₁ e₁₂ e₀₂' :=
-  Edge.assoc' h (.compId _) h'
-
-end Edge
-
-namespace Edge
-
-variable [KanComplex X]
 
 variable {x y : X _⦋0⦌} (e : Edge x y)
 
@@ -146,7 +64,6 @@ lemma exists_left_inverse : ∃ (e' : Edge y x), Nonempty (CompStruct e' e (.id 
   exact ⟨e'.unop, ⟨h.unop.ofEq rfl rfl (by simp)⟩⟩
 
 instance : Nonempty e.InvStruct := by
-  have : KanComplex X := inferInstance
   obtain ⟨e₁, ⟨h₁⟩⟩ := e.exists_left_inverse
   obtain ⟨e₂, ⟨h₂⟩⟩ := e.exists_right_inverse
   exact ⟨{
@@ -171,8 +88,6 @@ noncomputable abbrev invHomId : CompStruct e.inv e (.id y) := e.invStruct.invHom
 
 end Edge
 
-variable [KanComplex X]
-
 namespace KanComplex
 
 open Truncated.HomotopyCategory₂ in
@@ -187,7 +102,6 @@ instance : IsGroupoid (Truncated.HomotopyCategory₂ ((SSet.truncation 2).obj X)
 noncomputable instance : Groupoid (Truncated.HomotopyCategory₂ ((SSet.truncation 2).obj X)) :=
   .ofIsGroupoid
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (X) in
 open Truncated.HomotopyCategory₂ in
 /-- If `X` is a Kan complex, then `Truncated.HomotopyCategory₂ ((SSet.truncation 2).obj X)`
@@ -213,7 +127,6 @@ noncomputable abbrev equivalenceFundamentalGroupoid :
       (FundamentalGroupoid X) :=
   (isoCatFundamentalGroupoid X).toEquivalence
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma isoCatFundamentalGroupoid_functor_map_homMk
     {x y : X _⦋0⦌} (e : Edge x y) :
@@ -227,7 +140,6 @@ namespace FundamentalGroupoid
 
 open KanComplex
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma homMk_surjective {x y : X _⦋0⦌} :
     Function.Surjective (homMk : Edge x y → _) := by
   intro f
@@ -264,7 +176,7 @@ lemma homMk_comp_iff {x₀ x₁ x₂ : X _⦋0⦌} {e₀₁ : Edge x₀ x₁} {e
 @[simp]
 lemma homMk_inv {x y : X _⦋0⦌} (e : Edge x y) :
     homMk e.inv = inv (homMk e) := by
-  simpa [← cancel_mono (homMk e), IsIso.inv_hom_id] using e.invHomId.homMk_comp
+  simpa [← cancel_mono (homMk e)] using e.invHomId.homMk_comp
 
 end FundamentalGroupoid
 

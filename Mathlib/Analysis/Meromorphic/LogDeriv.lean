@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Meromorphic API for the Logarithmic Derivative
 -/
@@ -134,7 +137,6 @@ meromorphic function is `n` times the logarithmic derivative.
 theorem Meromorphic.logDeriv_zpow_eventuallyEq (hf : Meromorphic f) (n : ℤ) :
     logDeriv (f ^ n) =ᶠ[codiscrete 𝕜] n • logDeriv f := by
   apply MeromorphicOn.logDeriv_zpow_eventuallyEq (meromorphicOn_univ.mpr hf)
-
 
 /--
 The logarithmic derivative converts products into sums: away from a codiscrete subset of `U`, the

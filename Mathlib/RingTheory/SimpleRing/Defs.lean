@@ -5,8 +5,11 @@ Authors: Jujian Zhang
 -/
 module
 
-public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 public import Mathlib.Order.Atoms
+public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Simple rings
 
@@ -14,12 +17,10 @@ A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `
 
 ## Main definitions
 
-- `IsSimpleRing`: a predicate expressing that a ring is simple.
-
+* `IsSimpleRing`: a predicate expressing that a ring is simple.
 -/
 
 public section
-
 
 /--
 A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.

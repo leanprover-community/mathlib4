@@ -9,10 +9,14 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Edges, "triangles" and isos in simplicial sets
 
 Given a simplicial set `X`, we introduce two types:
+
 * Given `0`-simplices `x₀` and `x₁`, we define `Edge x₀ x₁`
   which is the type of `1`-simplices with faces `x₁` and `x₀` respectively;
 * Given `0`-simplices `x₀`, `x₁`, `x₂`, edges `e₀₁ : Edge x₀ x₁`, `e₁₂ : Edge x₁ x₂`,
@@ -27,7 +31,6 @@ counterparts.)
 Given `0`-simplices `x₀` and `x₁`, and an edge `hom : Edge x₀ x₁`, `InvStruct hom` records the data
 of an edge `inv : Edge x₁ x₀` and simplices `homInvId : CompStruct hom inv (id x₀)` and
 `invHomId : CompStruct inv hom (id x₁)`, witnessing that `inv` is an inverse to `hom`.
-
 -/
 
 @[expose] public section
@@ -45,6 +48,7 @@ variable {X Y : SSet.{u}} {x₀ x₁ x₂ : X _⦋0⦌}
 variable (x₀ x₁) in
 /-- In a simplicial set, an edge from a vertex `x₀` to `x₁` is
 a `1`-simplex with prescribed `0`-dimensional faces. -/
+@[implicit_reducible]
 def Edge := ((truncation 2).obj X).Edge x₀ x₁
 
 namespace Edge
@@ -52,11 +56,13 @@ namespace Edge
 /-- Constructor for `SSet.Edge` which takes as an input a term in the definitionally
 equal type `SSet.Truncated.Edge` for the `2`-truncation of the simplicial set.
 (This definition is made to contain abuse of defeq in other definitions.) -/
+@[implicit_reducible]
 def ofTruncated (e : ((truncation 2).obj X).Edge x₀ x₁) :
     Edge x₀ x₁ := e
 
 /-- The edge of the `2`-truncation of a simplicial set `X` that is induced
 by an edge of `X`. -/
+@[implicit_reducible]
 def toTruncated (e : Edge x₀ x₁) :
     ((truncation 2).obj X).Edge x₀ x₁ :=
   e
@@ -108,6 +114,7 @@ end
 
 variable (x₀) in
 /-- The constant edge on a `0`-simplex. -/
+@[implicit_reducible]
 def id : Edge x₀ x₀ := ofTruncated (.id _)
 
 variable (x₀) in
@@ -172,6 +179,7 @@ lemma toSubcomplex_edge (e : Edge x₀ x₁) (A : X.Subcomplex)
 faces are respectively `e₀₂`, `e₁₂` and `e₀₁`. Such structures shall provide
 relations in the homotopy category of arbitrary simplicial sets
 (and specialized constructions for quasicategories and Kan complexes.). -/
+@[implicit_reducible]
 def CompStruct (e₀₁ : Edge x₀ x₁) (e₁₂ : Edge x₁ x₂) (e₀₂ : Edge x₀ x₂) :=
   Truncated.Edge.CompStruct e₀₁.toTruncated e₁₂.toTruncated e₀₂.toTruncated
 
@@ -300,7 +308,6 @@ lemma toSubcomplex_simplex (h : CompStruct e₀₁ e₁₂ e₀₂) (A : X.Subco
     (mem : h.simplex ∈ A.obj _) :
     (h.toSubcomplex A mem).simplex = ⟨h.simplex, mem⟩ := rfl
 
-@[simp]
 lemma toSubcomplex_edge (e : Edge x₀ x₁) (A : X.Subcomplex)
     (h : e.edge ∈ A.obj _) :
   (e.toSubcomplex A h).edge = ⟨e.edge, h⟩ := rfl
