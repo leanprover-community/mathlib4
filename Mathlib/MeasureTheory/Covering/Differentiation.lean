@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 
 import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Differentiation of measures
 
@@ -73,7 +76,7 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.9][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.Closure
 public import Mathlib.Order.Filter.Map
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on filter bases
 

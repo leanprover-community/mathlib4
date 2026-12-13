@@ -11,6 +11,9 @@ public import Mathlib.Order.Lattice
 public import Mathlib.Order.Lex
 public import Mathlib.Order.Sigma.Lex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orders on a sigma type
 

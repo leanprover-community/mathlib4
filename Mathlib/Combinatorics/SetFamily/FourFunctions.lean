@@ -17,6 +17,9 @@ import Mathlib.Order.Lattice.PentagonDiamond
 import Mathlib.Order.Sublattice
 import Mathlib.Tactic.Positivity.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The four functions theorem and corollaries
 
@@ -55,8 +58,8 @@ earlier file and give it a proper API.
 
 ## References
 
-* [_Applications of the FKG Inequality and Its Relatives_, Graham][Graham1983]
-* [_A lattice is distributive iff |A| |B| ≤ |A ∨ B| |A ∧ B|_, Daykin][Daykin1977]
+* {cite "Graham1983"}[_Applications of the FKG Inequality and Its Relatives_, Graham]
+* {cite "Daykin1977"}[_A lattice is distributive iff |A| |B| ≤ |A ∨ B| |A ∧ B|_, Daykin]
 -/
 
 public section

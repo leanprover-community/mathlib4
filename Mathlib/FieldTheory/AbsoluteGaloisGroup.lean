@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topological abelianization of the absolute Galois group.
 

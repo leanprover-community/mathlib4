@@ -13,6 +13,9 @@ import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.QuadraticForm.Dual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of bases for crystallographic root systems
 
@@ -49,7 +52,8 @@ section CommRing
 variable [CommRing R] [Module R M] [Module R N] (P : RootPairing ι R M N)
   {S : Type*} [LinearOrder S] [AddCommGroup S] [IsOrderedAddMonoid S] (f : M →+ S)
 
-/-- This is [serre1965](Ch. V, §9, Lemma 3). -/
+/-- This is
+{cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §9, Lemma 3)]. -/
 lemma baseOf_pairwise_pairing_le_zero [CharZero R] [IsDomain R] [P.IsCrystallographic]
     (hf : ∀ i, f (P.root i) ≠ 0) :
     (baseOf P.root f).Pairwise fun i j ↦ P.pairingIn ℤ i j ≤ 0 := by

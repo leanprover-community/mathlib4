@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Henselian rings
 

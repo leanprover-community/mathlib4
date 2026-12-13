@@ -310,7 +310,7 @@ instance : ContinuousMapClass (ContMDiffMonoidMorphism I I' n G G') G G' where
 
 end Monoid
 
-/-! ### Differentiability of finite point-wise sums and products, and powers
+/-! ## Differentiability of finite point-wise sums and products, and powers
 
   Finite point-wise products (resp. sums), and powers, of `C^n` functions `M → G` (at `x`/on `s`)
   into a commutative monoid `G` are `C^n` at `x`/on `s`. -/

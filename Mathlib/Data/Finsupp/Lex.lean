@@ -9,6 +9,9 @@ public import Mathlib.Data.DFinsupp.Lex
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.ToDFinsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic order on finitely supported functions
 

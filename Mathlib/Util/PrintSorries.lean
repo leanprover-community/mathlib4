@@ -9,6 +9,9 @@ public meta import Lean.Elab.Command
 public meta import Lean.Meta.Sorry
 public meta import Mathlib.Lean.Name
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tracking uses of `sorry`
 

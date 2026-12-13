@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # One-dimensional derivatives of compositions of functions
 
