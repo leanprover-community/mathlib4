@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Area of a triangle
 
@@ -18,8 +21,8 @@ This file collects formulas for the area of a triangle and other related results
 
 ## Main theorems
 
-* `Affine.Triangle.volume_eq_height_mul`: $S = \frac{1}{2}hb$
-* `Affine.Triangle.volume_eq_mul_sin`: $S = \frac{1}{2}ab \sin C$
+* `Affine.Triangle.volume_eq_height_mul`: $`S = \frac{1}{2}hb`$
+* `Affine.Triangle.volume_eq_mul_sin`: $`S = \frac{1}{2}ab \sin C`$
 * `Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub`: Heron's formula.
 -/
 
@@ -47,10 +50,12 @@ theorem volume_eq_mul_sin :
   rw [t.volume_eq_height_mul h₁₂ h₁₃ h₂₃, t.height_eq_sin_mul_dist h₁₂ h₁₃ h₂₃]
   ring
 
-/-- **Heron's formula** for possibly degenerate triangles. The area of a triangle with side lengths
+/--
+*Heron's formula* for possibly degenerate triangles. The area of a triangle with side lengths
 `a`, `b`, and `c` is `√(s * (s - a) * (s - b) * (s - c))` where `s = (a + b + c) / 2` is the
 semiperimeter. We show this by equating this formula to `2⁻¹ * a * c * sin γ`, where `γ` is the
-angle opposite the side `b`. -/
+angle opposite the side `b`.
+-/
 theorem _root_.EuclideanGeometry.mul_sin_eq_sqrt_mul_sub_mul_sub_mul_sub (p₁ p₂ p₃ : P) :
     letI a := dist p₁ p₂
     letI b := dist p₁ p₃
@@ -70,8 +75,10 @@ theorem _root_.EuclideanGeometry.mul_sin_eq_sqrt_mul_sub_mul_sub_mul_sub (p₁ p
     a ^ 2 * c ^ 2 / 4 * sin_sq_add_cos_sq (∠ p₁ p₂ p₃)
 
 include h₁₂ h₁₃ h₂₃ in
-/-- **Heron's formula** for triangles. The area of a triangle with side lengths `a`, `b`, and `c` is
-`√(s * (s - a) * (s - b) * (s - c))` where `s = (a + b + c) / 2` is the semiperimeter. -/
+/--
+*Heron's formula* for triangles. The area of a triangle with side lengths `a`, `b`, and `c` is
+`√(s * (s - a) * (s - b) * (s - c))` where `s = (a + b + c) / 2` is the semiperimeter.
+-/
 theorem volume_eq_sqrt_mul_sub_mul_sub_mul_sub :
     letI a := dist (t.points i₁) (t.points i₂)
     letI b := dist (t.points i₁) (t.points i₃)
