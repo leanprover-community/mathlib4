@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing examples of manifolds over ℝ
 
@@ -20,6 +23,7 @@ whenever `x < y`. As a corollary, a product `M × [x, y]` with a manifold `M` wi
 has boundary `M × {x, y}`.
 
 More specifically, we introduce
+
 * `modelWithCornersEuclideanHalfSpace n :
   ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n)` for the model space
   used to define `n`-dimensional real manifolds with boundary
@@ -30,6 +34,7 @@ More specifically, we introduce
 ## Notation
 
 In the scope `Manifold`, we introduce the notations
+
 * `𝓡 n` for the identity model with corners on `EuclideanSpace ℝ (Fin n)`
 * `𝓡∂ n` for `modelWithCornersEuclideanHalfSpace n`.
 
