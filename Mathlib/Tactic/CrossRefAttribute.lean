@@ -5,6 +5,7 @@ Authors: Damiano Testa
 -/
 module
 
+public meta import Batteries.Data.Char
 public meta import Lean.Elab.Command
 public import Mathlib.Init
 
@@ -142,18 +143,39 @@ def addTagEntry {m : Type → Type} [MonadEnv m]
   modifyEnv (tagExt.addEntry ·
     { declName := declName, database := db, tag := tag, comment := comment })
 
+/-- Escape punctuation characters in a string so it can be included inline in Markdown or Verso. -/
+def escapeFormatting (str : String) : String :=
+  str.foldl (init := "") fun acc c =>
+    -- Markdown allows escaping any ASCII punctuation character.
+    -- Therefore, let's just escape everything and be sure it won't be misinterpreted.
+    if c.isAscii && !c.isAlphanum then acc.push '\\' |>.push c else acc.push c
+
 /-- Append a cross-reference link to the docstring of `decl` and record it in `tagExt`.
-This is the database-agnostic core of every cross-reference attribute's `add` handler. -/
+This is the database-agnostic core of every cross-reference attribute's `add` handler.
+
+TODO: due to the docstring extension being `.async .asyncEnv`, this can only add new docstrings
+and not replace them. We do not know a good alternative.
+See Zulip: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323
+-/
 def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : CoreM Unit := do
   let oldDoc := (← findDocString? (← getEnv) decl).getD ""
   let commentInDoc := if comment.isEmpty then "" else s!" ({comment})"
-  let link := s!"[{db.label} {idStr}]({db.url idStr}){commentInDoc}"
-  addDocStringCore decl <| "\n\n".intercalate ([oldDoc, link].filter (· != ""))
+  let link := s!"[{db.label} {escapeFormatting idStr}]({db.url idStr}){commentInDoc}"
+  let newDoc := "\n\n".intercalate ([oldDoc, link].filter (· != ""))
+  if doc.verso.get (← getOptions) then Meta.MetaM.run' <| Term.TermElabM.run' <| do
+    -- Verso docstrings expect to be elaborated in the context of an existing declaration.
+    -- Since these attributes are elaborated async, the declaration won't be in the environment yet,
+    -- and so in that case we instead elaborate in the context of the current function.
+    let decl' := if (← getEnv).contains decl then decl else decl_name%
+    let { toVersoDocString, deferredChecks } ← versoDocStringOfText decl' (mkNullNode #[]) newDoc
+    addVersoDocStringCore decl toVersoDocString deferredChecks
+  else
+    addDocStringCore decl newDoc
   addTagEntry decl db idStr comment
 
 open Parser
 
-/-! ### Stacks (and Kerodon) parser -/
+/-! ## Stacks (and Kerodon) parser -/
 
 /-- `stacksTag` is the node kind of Stacks Project Tags: a sequence of digits and
 uppercase letters. -/
@@ -188,7 +210,7 @@ def stacksTagNoAntiquot : Parser := {
 def stacksTagParser : Parser :=
   withAntiquot (mkAntiquot "stacksTag" stacksTagKind) stacksTagNoAntiquot
 
-/-! ### Wikidata parser -/
+/-! ## Wikidata parser -/
 
 /-- `wikidataId` is the node kind of Wikidata identifiers: the letter `Q` followed by digits. -/
 abbrev wikidataIdKind : SyntaxNodeKind := `wikidataId
@@ -224,7 +246,7 @@ def wikidataIdNoAntiquot : Parser := {
 def wikidataIdParser : Parser :=
   withAntiquot (mkAntiquot "wikidataId" wikidataIdKind) wikidataIdNoAntiquot
 
-/-! ### LMFDB parser -/
+/-! ## LMFDB parser -/
 
 /-- `lmfdbId` is the node kind of LMFDB identifiers: lower case words with `.` in between.
 The words can also contain underscores and digits. -/
@@ -257,7 +279,7 @@ def lmfdbIdNoAntiquot : Parser := {
 def lmfdbIdParser : Parser :=
   withAntiquot (mkAntiquot "lmfdbId" lmfdbIdKind) lmfdbIdNoAntiquot
 
-/-! ### π-Base parser -/
+/-! ## π-Base parser -/
 
 /-- `pibaseId` is the node kind of π-Base identifiers: one of the letters `P`, `S`, or `T`,
 followed by exactly six digits. -/
@@ -300,7 +322,7 @@ def pibaseIdNoAntiquot : Parser := {
 def pibaseIdParser : Parser :=
   withAntiquot (mkAntiquot "pibaseId" pibaseIdKind) pibaseIdNoAntiquot
 
-/-! ### DLMF parser -/
+/-! ## DLMF parser -/
 
 /-- `dlmfId` is the node kind of DLMF references:
 generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
@@ -340,7 +362,7 @@ def dlmfIdNoAntiquot : Parser := {
 def dlmfIdParser : Parser :=
   withAntiquot (mkAntiquot "dlmfId" dlmfIdKind) dlmfIdNoAntiquot
 
-/-! ### OEIS parser -/
+/-! ## OEIS parser -/
 
 /-- `oeisId` is the node kind of OEIS identifiers: the letter `A` followed by six digits. -/
 abbrev oeisIdKind : SyntaxNodeKind := `oeisId
@@ -463,7 +485,7 @@ end Lean.PrettyPrinter.Parenthesizer
 
 namespace Mathlib.CrossRef
 
-/-! ### Stacks / Kerodon attribute -/
+/-! ## Stacks / Kerodon attribute -/
 
 /-- The syntax category for the database name. -/
 declare_syntax_cat stacksTagDB
@@ -473,7 +495,8 @@ syntax "kerodon" : stacksTagDB
 /-- The syntax for a "stacks" database identifier in a `@[stacks]` attribute. -/
 syntax "stacks" : stacksTagDB
 
-/-- The `stacksTag` attribute.
+/--
+The `stacksTag` attribute.
 Use it as `@[kerodon TAG "Optional comment"]` or `@[stacks TAG "Optional comment"]`
 depending on the database you are referencing.
 
@@ -497,7 +520,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### Wikidata attribute -/
+/-! ## Wikidata attribute -/
 
 /-- The `wikidata` attribute.
 Use it as `@[wikidata Q12345 "Optional comment"]` to associate a Mathlib declaration with
@@ -519,7 +542,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### LMFDB attribute -/
+/-! ## LMFDB attribute -/
 
 /-- The `lmfdb` attribute.
 Use it as `@[lmfdb foo.bar "Optional comment"]` to associate a Mathlib declaration with
@@ -539,12 +562,12 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### π-Base attribute -/
+/-! ## π-Base attribute -/
 
 -- This parser should track the possible values of `PiBaseTopic`.
 /-- The topic identifying a π-Base database. Possible values:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future. -/
 syntax pibaseTopic := &"topology"
@@ -560,7 +583,7 @@ the corresponding [π-Base](https://pi-base.org/) property, space, or theorem.
 
 Each `<topic>` identifies a different π-Base database. The possible values of `<topic>` are:
 
-- `topology`
+* `topology`
 
 This list will be expanded in the future.
 
@@ -582,7 +605,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### DLMF attribute -/
+/-! ## DLMF attribute -/
 
 /-- The `dlmf` attribute.
 Use it as `@[dlmf 5.4.E1 "Optional comment"]` to associate a Mathlib declaration with
@@ -602,7 +625,7 @@ initialize Lean.registerBuiltinAttribute {
   applicationTime := .beforeElaboration
 }
 
-/-! ### OEIS attribute -/
+/-! ## OEIS attribute -/
 
 /-- The `oeis` attribute.
 Use it as `@[oeis A123456 "Optional comment"]` to associate a Mathlib declaration with

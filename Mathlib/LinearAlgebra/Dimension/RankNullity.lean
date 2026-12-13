@@ -7,8 +7,10 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # The rank nullity theorem
 
 In this file we provide the rank nullity theorem as a typeclass, and prove various corollaries
@@ -37,6 +39,7 @@ variable [Module R M] [Module R M₁] [Module R M']
 
 /--
 `HasRankNullity.{u}` is a class of rings satisfying
+
 1. Every `R`-module `M : Type u` has a linear independent subset of cardinality `Module.rank R M`.
 2. `rank (M ⧸ N) + rank N = rank M` for every `R`-module `M : Type u` and every `N : Submodule R M`.
 
@@ -93,16 +96,30 @@ theorem LinearMap.rank_eq_of_surjective {f : M →ₗ[R] M₁} (h : Surjective f
     Module.rank R M = Module.rank R M₁ + Module.rank R (LinearMap.ker f) := by
   rw [← rank_range_add_rank_ker f, ← rank_range_of_surjective f h]
 
+theorem LinearMap.lift_rank_map_add_rank_inf_ker (f : M →ₗ[R] M') (p : Submodule R M) :
+    lift.{u} (Module.rank R (map f p)) + lift.{v} (Module.rank R (p ⊓ f.ker :)) =
+      lift.{v} (Module.rank R p) := by
+  rw [← (submoduleOfEquivInf _ _).rank_eq, ← (f.submoduleMap p).lift_rank_range_add_rank_ker,
+    range_submoduleMap, ker_submoduleMap]
+  simp
+
+theorem LinearMap.rank_map_add_rank_inf_ker (f : M →ₗ[R] M₁) (p : Submodule R M) :
+    Module.rank R (map f p) + Module.rank R (p ⊓ f.ker :) = Module.rank R p := by
+  simpa using lift_rank_map_add_rank_inf_ker f p
+
+theorem LinearMap.lift_rank_comap (f : M →ₗ[R] M') (p : Submodule R M') :
+    lift.{v} (Module.rank R (comap f p)) =
+      lift.{u} (Module.rank R (f.range ⊓ p :)) + lift.{v} (Module.rank R f.ker) := by
+  rw [← f.lift_rank_map_add_rank_inf_ker, map_comap_eq, inf_of_le_right (ker_le_comap f)]
+
+theorem LinearMap.rank_comap (f : M →ₗ[R] M₁) (p : Submodule R M₁) :
+    Module.rank R (comap f p) = Module.rank R (f.range ⊓ p :) + Module.rank R f.ker := by
+  simpa using lift_rank_comap f p
+
 theorem LinearMap.lift_rank_comap_le {f : M →ₗ[R] M'} (p : Submodule R M') :
     lift.{v} (Module.rank R (comap f p)) ≤
       lift.{u} (Module.rank R p) + lift.{v} (Module.rank R f.ker) := by
-  let f' : comap f p →ₗ[R] p := f.restrict (by aesop)
-  have hk : Module.rank R f'.ker ≤ Module.rank R f.ker := by
-    rw [← rank_map_eq (injective_subtype (comap f p))]
-    exact rank_mono fun x hx ↦ by aesop (add simp Subtype.ext_iff)
-  have hr : Module.rank R f'.range ≤ Module.rank R p := by grw [Submodule.rank_le f'.range]
-  rw [← f'.lift_rank_range_add_rank_ker]
-  gcongr <;> rwa [lift_le]
+  grw [lift_rank_comap, Submodule.rank_mono inf_le_right]
 
 omit [HasRankNullity.{u} R] in
 lemma LinearMap.rank_quot_submodule_map_eq [HasRankNullity.{v} R]
@@ -278,8 +295,9 @@ lemma Submodule.exists_of_finrank_lt (N : Submodule R M) (h : finrank R N < finr
     ∃ m : M, ∀ r : R, r ≠ 0 → r • m ∉ N := by
   obtain ⟨s, hs, hs'⟩ :=
     exists_finset_linearIndependent_of_le_finrank (R := R) (M := M ⧸ N) le_rfl
-  obtain ⟨v, hv⟩ : s.Nonempty := by rwa [Finset.nonempty_iff_ne_empty, ne_eq, ← Finset.card_eq_zero,
-    hs, finrank_quotient, tsub_eq_zero_iff_le, not_le]
+  obtain ⟨v, hv⟩ : s.Nonempty := by
+    rwa [← Finset.ne_empty_iff_nonempty, ne_eq, ← Finset.card_eq_zero, hs, finrank_quotient,
+      tsub_eq_zero_iff_le, not_le]
   obtain ⟨v, rfl⟩ := N.mkQ_surjective v
   refine ⟨v, fun r hr ↦ mt ?_ hr⟩
   have := linearIndependent_iff.mp hs' (Finsupp.single ⟨_, hv⟩ r)
