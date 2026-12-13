@@ -41,10 +41,16 @@ The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponen
 -/
 noncomputable def artinSchreier (a : F) : Polynomial F := X ^ ringExpChar F - X - C a
 
+section ExpChar
+
 variable (p : ℕ) [ExpChar F p]
 
 lemma artinSchreier_def (a : F) :
     artinSchreier a = X ^ p - X - C a := by simp [artinSchreier, ringExpChar.eq F p]
+
+lemma map_artinSchreier (a : F) {K : Type*} [CommRing K] [ExpChar K p] (f : F →+* K) :
+    (artinSchreier a).map f = artinSchreier (f a) := by
+  simp [artinSchreier_def p]
 
 include p in
 lemma taylor_artinSchreier (a c : F) :
@@ -55,19 +61,20 @@ lemma taylor_artinSchreier (a c : F) :
     ring
   · simp
 
-lemma map_artinSchreier (a : F) {K : Type*} [CommRing K] [ExpChar K p] (f : F →+* K) :
-    (artinSchreier a).map f = artinSchreier (f a) := by
-  simp [artinSchreier_def p]
-
 include p in
 lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
     Splits (artinSchreier a) := by
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
   simpa using splits_X_pow_char_sub_X F p
 
-omit [ExpChar F p] in
+end ExpChar
+
+section CharP
+
+variable (p : ℕ) [CharP F p]
+
 @[simp]
-lemma isMonicOfDegree_artinSchreier [CharP F p] [hp : Fact p.Prime] (a : F) :
+lemma isMonicOfDegree_artinSchreier [hp : Fact p.Prime] (a : F) :
     (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
   have : Nontrivial F := CharP.nontrivial_of_char_ne_one h1.ne'
@@ -75,6 +82,8 @@ lemma isMonicOfDegree_artinSchreier [CharP F p] [hp : Fact p.Prime] (a : F) :
   constructor
   · compute_degree <;> grind [one_ne_zero]
   · monicity <;> grind
+
+end CharP
 
 end CommRing
 
