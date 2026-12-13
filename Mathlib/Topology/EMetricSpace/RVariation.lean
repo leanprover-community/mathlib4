@@ -21,7 +21,7 @@ We study the `r`-variation, a generalisation of the usual bounded variation.
 * `BoundedrVariationOn r f s` registers that the variation of `f` on `s` is finite.
 * `LocallyBoundedrVariationOn r f s` registers that `f` has finite `r`-variation on any compact
   subinterval of `s`.
-* `mono'` : `fun r ↦ rRVariationOn r f s` is antitone.
+* `mono'` : `fun r ↦ rEVariationOn r f s` is antitone.
 
 ## Implementation
 
@@ -89,7 +89,7 @@ theorem eVariationOn' (f : α → E) (s : Set α) :
     rEVariationOn 1 f s = eVariationOn f s := by
   simp [rEVariationOn, eVariationOn]
 
---TODO: redefine `eVariationOn` with above equalility
+--TODO: redefine `eVariationOn` with above equality
 
 theorem eq_of_edist_zero_on {f f' : α → E} {s : Set α} (h : ∀ ⦃x⦄, x ∈ s → edist (f x) (f' x) = 0) :
     rEVariationOn r f s = rEVariationOn r f' s := by
@@ -121,6 +121,8 @@ theorem sum_le (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α} {n :
 
 theorem sum_le' (hr : r ≠ 0) (hr' : r ≠ ⊤) {f : α → E} {s : Set α} {n : ℕ} {u : ℕ → α}
     (hu : Monotone u) (us : ∀ i, u i ∈ s) :
+    ∑ i ∈ Finset.range n,
+    edist (f (u (i + 1))) (f (u i)) ^ r.toReal ≤ rEVariationOn r f s ^ r.toReal := by
   rw [← ENNReal.rpow_inv_le_iff]
   · exact sum_le hr hr' hu us
   · exact ENNReal.toReal_pos hr hr'
@@ -244,49 +246,14 @@ theorem eVariationOn_top'' {f : α → E} {s : Set α}
     edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ r.toReal ⁻¹ :=
   eVariationOn_top h h' hv L
 
-lemma ennreal_sum_rpow_le_rpow_sum (m : ℕ) (u : ℕ → ℝ≥0∞) {p : ℝ} (hp : 1 ≤ p) :
-    ∑ n ∈ Finset.range m, (u n) ^ p ≤ (∑ n ∈ Finset.range m, u n) ^ p := by
-  induction m with
-  | zero => simp only [Finset.range_zero, Finset.sum_empty, zero_le]
-  | succ m mh =>
-    rw [Finset.sum_range_succ, Finset.sum_range_succ]
-    exact le_trans (by gcongr) (ENNReal.add_rpow_le_rpow_add _ _ hp)
-
-lemma sum_lp_mono_p (m : ℕ) (u : ℕ → ℝ≥0∞) {p q : ℝ} (hp : 0 < p) (pq : p ≤ q) :
-    (∑ n ∈ Finset.range m, (u n) ^ q) ^ q ⁻¹ ≤ (∑ n ∈ Finset.range m, (u n) ^ p) ^ p⁻¹ := by
-  have hq := hp.trans_le pq
-  have hrw : ∀ n, (u n) ^ q = ((u n) ^ p) ^ (q / p) := fun n ↦ by
-    rw [← ENNReal.rpow_mul]; congr 1; field_simp
-  have hinv : (p : ℝ) ⁻¹ = q / p * q ⁻¹ := by field_simp
-  simp_rw [hrw]
-  rw [hinv, ENNReal.rpow_mul]
-  exact ENNReal.rpow_le_rpow
-    (ennreal_sum_rpow_le_rpow_sum _ _ ((one_le_div₀ hp).mpr pq)) (inv_nonneg.mpr hq.le)
-
-lemma ennreal_ex_sup_lt_of_sup_ne_top
-    {α : Type*} [Inhabited α] {f : α → ℝ≥0∞}
-    (h : ⨆ x : α, f x ≠ ∞) {ε : NNReal} (hε : 0 < ε) :
-    ∃ b : α, ⨆ x : α, f x < f b + ε := by
-  by_cases h0 : ⨆ x, f x = 0
-  · exact ⟨default, h0 ▸ lt_of_lt_of_le (ENNReal.coe_pos.mpr hε) le_add_self⟩
-  obtain ⟨b, hb⟩ := lt_iSup_iff.mp
-    (ENNReal.sub_lt_self h h0 (ENNReal.coe_pos.mpr hε).ne')
-  refine ⟨b, ?_⟩
-  by_cases hle : (ε : ℝ≥0∞) ≤ ⨆ x, f x
-  · rwa [ENNReal.sub_lt_iff_lt_right ENNReal.coe_ne_top hle] at hb
-  · calc ⨆ x, f x < ε := not_le.mp hle
-         _ ≤ f b + ε := le_add_self
-
 theorem eVariationOn_lt_top {f : α → E} {s : Set α} (h : r ≠ 0) (h' : r ≠ ∞)
     (hv : rEVariationOn r f s ≠ ∞) {ε : NNReal} (hε : 0 < ε) (hI : s.Nonempty) :
     ∃ p : ℕ × { u : ℕ → α // Monotone u ∧ ∀ i, u i ∈ s }, rEVariationOn r f s <
     (∑ i ∈ Finset.range p.1,
     edist (f (p.2.1 (i + 1))) (f (p.2.1 i)) ^ r.toReal) ^ (r.toReal ⁻¹) + ε := by
   rw[rEVariationOn_ne_zero_ne_top h h'] at *
-  have : Inhabited (ℕ × { u // Monotone u ∧ ∀ (i : ℕ), u i ∈ s }) := by
-    have := eVariationOn.nonempty_monotone_mem hI
-    apply Classical.inhabited_of_nonempty instNonemptyProd
-  exact ennreal_ex_sup_lt_of_sup_ne_top (h := hv) (hε := hε)
+  have := eVariationOn.nonempty_monotone_mem hI
+  exact ENNReal.exists_iSup_lt_add_of_iSup_ne_top hv hε
 
 /-- The `r`-variation of a function is antitone on the exponent.
 TODO : This also works for `r = ⊤`. -/
@@ -306,12 +273,12 @@ theorem mono' {r t : ℝ≥0∞} (f : α → E) (s : Set α) (hr : r ≠ 0) (ht 
     apply rEVariationOn_top_inv hr hr'
     intro L
     obtain ⟨p, hp⟩ := eVariationOn_top ht' ht htop L
-    exact ⟨p, hp.trans_le (sum_lp_mono_p _ _ hpr hrt)⟩
+    exact ⟨p, hp.trans_le (ENNReal.sum_rpow_rpow_inv_le_sum_rpow_rpow_inv _ _ hpr hrt)⟩
   obtain ⟨p, ph⟩ := eVariationOn_lt_top ht' ht fin' hε hI
   apply le_of_lt at ph
   apply le_trans ph
   gcongr
-  exact (sum_lp_mono_p _ _ hpr hrt).trans (sum_le hr hr' p.2.2.1 p.2.2.2)
+  exact (ENNReal.sum_rpow_rpow_inv_le_sum_rpow_rpow_inv _ _ hpr hrt).trans (sum_le hr hr' p.2.2.1 p.2.2.2)
 
 -- TODO : This also holds for `r, t ∈ {0, ⊤}`
 theorem boundedRVariationOn_mono {r t : ℝ≥0∞} (f : α → E) (s : Set α) (hr : r ≠ 0) (ht : t ≠ ⊤)

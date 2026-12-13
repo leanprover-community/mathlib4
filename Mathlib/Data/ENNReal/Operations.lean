@@ -713,6 +713,16 @@ lemma exists_lt_add_of_lt_add {x y z : ℝ≥0∞} (h : x < y + z) (hy : y ≠ 0
   contrapose! h
   simpa using biSup_add_biSup_le' (by exact ⟨0, hy.bot_lt⟩) (by exact ⟨0, hz.bot_lt⟩) h
 
+lemma exists_iSup_lt_add_of_iSup_ne_top [Nonempty ι] (h : ⨆ i, f i ≠ ∞) {ε : ℝ≥0} (hε : 0 < ε) :
+    ∃ i, ⨆ j, f j < f i + ε := by
+  by_cases h0 : ⨆ i, f i = 0
+  · exact ⟨Classical.arbitrary ι, h0 ▸ lt_of_lt_of_le (coe_pos.mpr hε) le_add_self⟩
+  obtain ⟨i, hi⟩ := lt_iSup_iff.mp (ENNReal.sub_lt_self h h0 (coe_pos.mpr hε).ne')
+  refine ⟨i, ?_⟩
+  by_cases hle : (ε : ℝ≥0∞) ≤ ⨆ i, f i
+  · rwa [ENNReal.sub_lt_iff_lt_right coe_ne_top hle] at hi
+  · exact (not_le.mp hle).trans_le le_add_self
+
 end iSup
 
 end ENNReal
