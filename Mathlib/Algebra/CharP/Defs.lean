@@ -171,13 +171,12 @@ lemma eq (p : ℕ) [C : CharP R p] : ringChar R = p :=
 This instance needs a low priority since it applies to any ring,
 even ones with another `CharP` instance, and `CharP` uses an `outParam`.
 -/
-instance (priority := low) charP : CharP R (ringChar R) :=
+theorem charP : CharP R (ringChar R) :=
   ⟨spec R⟩
 
 variable {R}
 
-lemma of_eq {p : ℕ} (h : ringChar R = p) : CharP R p :=
-  CharP.congr (ringChar R) h
+lemma of_eq {p : ℕ} (h : ringChar R = p) : CharP R p := h ▸ charP R
 
 lemma eq_iff {p : ℕ} : ringChar R = p ↔ CharP R p :=
   ⟨of_eq, @eq R _ p⟩
@@ -449,7 +448,7 @@ lemma ExpChar.exists_unique [Ring R] [IsDomain R] : ∃! q, ExpChar R q :=
 This instance needs a low priority since it applies to any ring,
 even ones with another `ExpChar` instance, and `ExpChar` uses an `outParam`.
 -/
-instance (priority := low) ringExpChar.expChar [Ring R] [IsDomain R] :
+theorem ringExpChar.expChar [Ring R] [IsDomain R] :
     ExpChar R (ringExpChar R) := by
   obtain ⟨q, _⟩ := ExpChar.exists R
   rwa [ringExpChar.eq R q]
