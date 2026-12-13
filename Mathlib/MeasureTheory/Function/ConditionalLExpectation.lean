@@ -41,10 +41,9 @@ For a measure `P : Measure[mΩ₀] Ω`, and another `mΩ : MeasurableSpace Ω`, 
 or `hm : mΩ ≤ mΩ₀` but `¬ SigmaFinite (P.trim hm)` (the latter never holds when `P` is a
 probability measure). When neither of these holds, in some sense the "user definition" of `P⁻[X|mΩ]`
 should be considered "the" measurable function which satisfies `setLIntegral_condLExp`
-(which is proven unique up to `P`-ae measurable equality in `ae_eq_condLExp`). The actual definition
-is just used to show existence. However for (potential) convenience the actual definition assigns
-`P⁻[X|mΩ] := X` in the case when `X` is `mΩ`-measurable (which can be invoked using
-`condLExp_eq_self`).
+(which is proven unique up to `P`-ae measurable equality in `ae_eq_condLExp`). However for
+(potential) convenience the actual definition assigns `P⁻[X|mΩ] := X` in the case when `X` is
+`mΩ`-measurable (which can be invoked using `condLExp_eq_self`).
 
 ## To do
 
