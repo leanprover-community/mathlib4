@@ -28,6 +28,8 @@ exposes the operation in the `ExteriorAlgebra` namespace.
 
 namespace ExteriorAlgebra
 
+public section
+
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
 /-- The interior product `ι_d` on the exterior algebra, for a covector
@@ -65,5 +67,7 @@ theorem contractLeft_comm (d d' : Module.Dual R M) (x : ExteriorAlgebra R M) :
     contractLeft d (contractLeft d' x) =
       -contractLeft d' (contractLeft d x) :=
   CliffordAlgebra.contractLeft_comm (Q := (0 : QuadraticForm R M)) d d' x
+
+end
 
 end ExteriorAlgebra
