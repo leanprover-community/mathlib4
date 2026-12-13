@@ -101,7 +101,7 @@ theorem updateRow_eq_transvection [Finite n] (c : R) :
   ext a b
   by_cases ha : i = a
   · by_cases hb : j = b <;> simp [ha, Matrix.one_apply, hb, transvection]
-  · simp [updateRow_ne, transvection, ha, Ne.symm]
+  · simp [transvection, ha, Ne.symm]
 
 variable [Fintype n]
 
