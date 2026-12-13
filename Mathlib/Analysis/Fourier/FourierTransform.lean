@@ -512,7 +512,7 @@ theorem fourier_continuousMultilinearMap_apply {ι : Type*} [Fintype ι]
 open scoped BoundedContinuousFunction
 
 /-- The Fourier transform from `L1` functions to bounded continuous functions. -/
-def Lp.fourierTransform (f : Lp (α := V) E 1) : V →ᵇ E :=
+def Lp.fourierTransform (f : Lp E 1 (volume : Measure V)) : V →ᵇ E :=
   BoundedContinuousFunction.ofNormedAddCommGroup (𝓕 (f : V → E))
   (VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
     (innerSL ℝ).continuous₂ (L1.integrable_coeFn f))
@@ -523,15 +523,15 @@ def Lp.fourierTransform (f : Lp (α := V) E 1) : V →ᵇ E :=
     exact (L1.norm_eq_integral_norm f).symm.le
 
 @[norm_cast]
-theorem Lp.coe_fourierTransform (f : Lp (α := V) E 1) :
+theorem Lp.coe_fourierTransform (f : Lp E 1 (volume : Measure V)) :
     (Lp.fourierTransform f : V → E) = 𝓕 (f : V → E) := rfl
 
 @[simp]
-theorem Lp.fourierTransform_apply (f : Lp (α := V) E 1) (x : V) :
+theorem Lp.fourierTransform_apply (f : Lp E 1 (volume : Measure V)) (x : V) :
     Lp.fourierTransform f x = 𝓕 (f : V → E) x := rfl
 
 @[simp]
-theorem fourierTransform_toLp {f : V → E} (hf : MemLp f 1) :
+theorem fourierTransform_toLp {f : V → E} (hf : MemLp f 1 volume) :
     (Lp.fourierTransform hf.toLp : V → E) = 𝓕 f := by
   simp only [Lp.coe_fourierTransform]
   ext x
@@ -540,7 +540,7 @@ theorem fourierTransform_toLp {f : V → E} (hf : MemLp f 1) :
 variable (V E) in
 /-- The Fourier transform from `L1` functions to bounded continuous functions as a continuous linear
 map. -/
-def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
+def Lp.fourierTransformCLM : Lp E 1 (volume : Measure V) →L[ℂ] V →ᵇ E :=
   LinearMap.mkContinuous
     { toFun := Lp.fourierTransform
       map_add' f g := by
@@ -573,11 +573,11 @@ def Lp.fourierTransformCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
       exact (L1.norm_eq_integral_norm f).symm.le
 
 @[simp]
-theorem Lp.fourierTransformCLM_apply (f : Lp (α := V) E 1) :
+theorem Lp.fourierTransformCLM_apply (f : Lp E 1 (volume : Measure V)) :
   Lp.fourierTransformCLM V E f = Lp.fourierTransform f := rfl
 
 /-- The inverse Fourier transform from `L1` functions to bounded continuous functions. -/
-def Lp.fourierTransformInv (f : Lp (α := V) E 1) : V →ᵇ E :=
+def Lp.fourierTransformInv (f : Lp E 1 (volume : Measure V)) : V →ᵇ E :=
   (Lp.fourierTransform f).compContinuous (-ContinuousMap.id V)
 
 theorem fourierInv_congr_ae {f₁ f₂ : V → E} (hf : f₁ =ᵐ[volume] f₂) (x : V) :
@@ -587,18 +587,18 @@ theorem fourierInv_congr_ae {f₁ f₂ : V → E} (hf : f₁ =ᵐ[volume] f₂) 
   rw [hf']
 
 @[simp]
-theorem Lp.fourierTransformInv_apply (f : Lp (α := V) E 1) (x : V) :
+theorem Lp.fourierTransformInv_apply (f : Lp E 1 (volume : Measure V)) (x : V) :
     Lp.fourierTransformInv f x = 𝓕⁻ (f : V → E) x := by
   simp [Lp.fourierTransformInv, fourierInv_eq_fourier_neg]
 
 @[norm_cast]
-theorem Lp.coe_fourierTransformInv (f : Lp (α := V) E 1) :
+theorem Lp.coe_fourierTransformInv (f : Lp E 1 (volume : Measure V)) :
     (Lp.fourierTransformInv f : V → E) = 𝓕⁻ (f : V → E) := by
   ext x
   simp
 
 @[simp]
-theorem Lp.fourierTransformInv_toLp {f : V → E} (hf : MemLp f 1) :
+theorem Lp.fourierTransformInv_toLp {f : V → E} (hf : MemLp f 1 volume) :
     (Lp.fourierTransformInv hf.toLp : V → E) = 𝓕⁻ f := by
   ext x
   simpa using (Real.fourierInv_congr_ae hf.coeFn_toLp) x
@@ -606,11 +606,11 @@ theorem Lp.fourierTransformInv_toLp {f : V → E} (hf : MemLp f 1) :
 variable (V E) in
 /-- The inverse Fourier transform from `L1` functions to bounded continuous functions as a
 continuous linear map. -/
-def Lp.fourierTransformInvCLM : Lp (α := V) E 1 →L[ℂ] V →ᵇ E :=
+def Lp.fourierTransformInvCLM : Lp E 1 (volume : Measure V) →L[ℂ] V →ᵇ E :=
   BoundedContinuousFunction.compContinuousCLM _ ℂ (-.id V) ∘L Lp.fourierTransformCLM V E
 
 @[simp]
-theorem Lp.fourierTransformInvCLM_apply (f : Lp (α := V) E 1) :
+theorem Lp.fourierTransformInvCLM_apply (f : Lp E 1 (volume : Measure V)) :
     Lp.fourierTransformInvCLM V E f = Lp.fourierTransformInv f := by
   simp [Lp.fourierTransformInvCLM, Lp.fourierTransformInv]
 
