@@ -70,8 +70,7 @@ lemma trim_eq_map (hm : m ≤ m0) : μ.trim hm = @Measure.map _ _ _ m id μ := b
 
 @[gcongr, mono]
 theorem trim_mono {ν : Measure α} (hm : m ≤ m0) (h : μ ≤ ν) : μ.trim hm ≤ ν.trim hm := by
-  rw [trim_eq_map hm, trim_eq_map hm]
-  exact Measure.map_mono h (measurable_id'' hm)
+  simp [trim_eq_map hm, Measure.map_mono h (measurable_id'' hm)]
 
 lemma map_trim_comap {f : α → β} (hf : Measurable f) :
     @Measure.map _ _ (mβ.comap f) _ f (μ.trim hf.comap_le) = μ.map f := by
