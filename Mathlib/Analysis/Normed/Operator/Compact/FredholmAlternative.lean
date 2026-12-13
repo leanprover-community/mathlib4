@@ -185,8 +185,7 @@ theorem hasEigenvalue_or_mem_resolventSet (hT : IsCompactOperator T) (hμ : μ �
   obtain ⟨f, hf_norm_lower, hf_norm_upper, hf_mem, hf_far⟩ := exists_seq h₂
     (hK.isClosedEmbedding S.uniformContinuous) hc (R := ‖c‖ + 1) (by simp)
   replace hf_mem {n m : ℕ} (h : m ≤ n) : f n ∈ ((S : End 𝕜 X) ^ m).range := by
-    simpa [LinearMap.iterateRange_coe, OrderDual.toDual_le_toDual] using!
-      S.iterateRange.monotone h (hf_mem _)
+    simpa using! S.iterateRange.monotone h (hf_mem _)
   have hf_mem' {n m : ℕ} (h : m ≤ n) : S (f n) ∈ ((S : End 𝕜 X) ^ (m + 1)).range := by
     rw [iterate_succ', LinearMap.range_comp]
     exact ⟨f n, hf_mem h, rfl⟩
