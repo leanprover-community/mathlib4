@@ -42,6 +42,7 @@ namespace Cardinal
 section mul
 
 /-- If `α` is an infinite type, then `α × α` and `α` have the same cardinality. -/
+@[simp]
 theorem mul_eq_self {c : Cardinal} (hc : ℵ₀ ≤ c) : c * c = c := by
   -- The only nontrivial part is `c * c ≤ c`. We prove it inductively.
   induction c using WellFoundedLT.induction with | ind c IH
@@ -162,6 +163,22 @@ theorem mul_eq_left {a b : Cardinal} (ha : ℵ₀ ≤ a) (hb : b ≤ a) (hb' : b
 theorem mul_eq_right {a b : Cardinal} (hb : ℵ₀ ≤ b) (ha : a ≤ b) (ha' : a ≠ 0) : a * b = b := by
   rw [mul_comm, mul_eq_left hb ha ha']
 
+@[simp]
+theorem mul_nat_eq {a : Cardinal} {n : ℕ} (hn : n ≠ 0) (ha : ℵ₀ ≤ a) : a * n = a :=
+  mul_eq_left ha (natCast_lt_aleph0.le.trans ha) (mod_cast hn)
+
+@[simp]
+theorem nat_mul_eq {a : Cardinal} {n : ℕ} (hn : n ≠ 0) (ha : ℵ₀ ≤ a) : n * a = a :=
+  mul_eq_right ha (natCast_lt_aleph0.le.trans ha) (mod_cast hn)
+
+@[simp]
+theorem mul_ofNat_eq {a : Cardinal} (n : ℕ) [n.AtLeastTwo] (ha : ℵ₀ ≤ a) : a * ofNat(n) = a :=
+  mul_nat_eq NeZero.out ha
+
+@[simp]
+theorem ofNat_mul_eq {a : Cardinal} (n : ℕ) [n.AtLeastTwo] (ha : ℵ₀ ≤ a) : ofNat(n) * a = a :=
+  nat_mul_eq NeZero.out ha
+
 theorem le_mul_left {a b : Cardinal} (h : b ≠ 0) : a ≤ b * a := by
   convert mul_le_mul_left (Cardinal.one_le_iff_ne_zero.mpr h) a
   rw [one_mul]
@@ -242,6 +259,7 @@ end mul
 section add
 
 /-- If `α` is an infinite type, then `α ⊕ α` and `α` have the same cardinality. -/
+@[simp]
 theorem add_eq_self {c : Cardinal} (h : ℵ₀ ≤ c) : c + c = c :=
   le_antisymm
     (by simpa [two_mul, mul_eq_self h] using mul_le_mul_left (natCast_le_aleph0 (n := 2).trans h) c)
@@ -329,11 +347,21 @@ theorem add_eq_left_iff {a b : Cardinal} : a + b = a ↔ max ℵ₀ b ≤ a ∨ 
 theorem add_eq_right_iff {a b : Cardinal} : a + b = b ↔ max ℵ₀ a ≤ b ∨ a = 0 := by
   rw [add_comm, add_eq_left_iff]
 
+@[simp]
 theorem add_nat_eq {a : Cardinal} (n : ℕ) (ha : ℵ₀ ≤ a) : a + n = a :=
   add_eq_left ha (natCast_le_aleph0.trans ha)
 
+@[simp]
 theorem nat_add_eq {a : Cardinal} (n : ℕ) (ha : ℵ₀ ≤ a) : n + a = a := by
   rw [add_comm, add_nat_eq n ha]
+
+@[simp]
+theorem add_ofNat_eq {a : Cardinal} (n : ℕ) [n.AtLeastTwo] (ha : ℵ₀ ≤ a) : a + ofNat(n) = a :=
+  add_nat_eq n ha
+
+@[simp]
+theorem ofNat_add_eq {a : Cardinal} (n : ℕ) [n.AtLeastTwo] (ha : ℵ₀ ≤ a) : ofNat(n) + a = a :=
+  nat_add_eq n ha
 
 theorem add_one_eq {a : Cardinal} (ha : ℵ₀ ≤ a) : a + 1 = a :=
   add_one_of_aleph0_le ha
@@ -469,6 +497,18 @@ section aleph
 @[simp]
 theorem aleph_add_aleph (o₁ o₂ : Ordinal) : ℵ_ o₁ + ℵ_ o₂ = ℵ_ (max o₁ o₂) := by
   rw [Cardinal.add_eq_max (aleph0_le_aleph o₁), aleph_max]
+
+@[simp]
+theorem beth_add_beth (o₁ o₂ : Ordinal) : ℶ_ o₁ + ℶ_ o₂ = ℶ_ (max o₁ o₂) := by
+  rw [Cardinal.add_eq_max (aleph0_le_beth o₁), beth_max]
+
+@[simp]
+theorem aleph0_add_eq {a : Cardinal} (ha : ℵ₀ ≤ a) : ℵ₀ + a = a :=
+  (add_eq_max le_rfl).trans (max_eq_right ha)
+
+@[simp]
+theorem add_aleph0_eq {a : Cardinal} (ha : ℵ₀ ≤ a) : a + ℵ₀ = a := by
+  rw [add_comm, aleph0_add_eq ha]
 
 theorem add_right_inj_of_lt_aleph0 {α β γ : Cardinal} (γ₀ : γ < aleph0) : α + γ = β + γ ↔ α = β :=
   ⟨fun h => Cardinal.eq_of_add_eq_add_right h γ₀, fun h => congr($h + γ)⟩
@@ -626,6 +666,25 @@ theorem powerlt_aleph0_le (c : Cardinal) : c ^< ℵ₀ ≤ max c ℵ₀ := by
     apply le_max_left
   rw [powerlt_le]
   exact fun c' hc' => (power_lt_aleph0 h hc').le.trans (le_max_right _ _)
+
+@[simp]
+theorem aleph0_power_aleph0 : ℵ₀ ^ ℵ₀ = 𝔠 := by
+  rw [power_self_eq le_rfl, two_power_aleph0]
+
+@[simp]
+theorem nat_power_aleph0 {n : ℕ} (hn : 2 ≤ n) : n ^ ℵ₀ = 𝔠 := by
+  rw [nat_power_eq le_rfl hn, two_power_aleph0]
+
+@[simp]
+theorem continuum_power_aleph0 : 𝔠 ^ ℵ₀ = 𝔠 := by
+  rw [← two_power_aleph0, ← power_mul, mul_eq_left le_rfl le_rfl aleph0_ne_zero]
+
+theorem power_aleph0_of_le_continuum {x : Cardinal} (h₁ : 2 ≤ x) (h₂ : x ≤ 𝔠) : x ^ ℵ₀ = 𝔠 := by
+  apply le_antisymm
+  · rw [← continuum_power_aleph0]
+    exact power_le_power_right h₂
+  · rw [← two_power_aleph0]
+    exact power_le_power_right h₁
 
 end power
 

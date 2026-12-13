@@ -488,6 +488,12 @@ theorem aleph0_eq_aleph {o : Ordinal} : ℵ₀ = ℵ_ o ↔ o = 0 := by
 theorem aleph_pos (o : Ordinal) : 0 < ℵ_ o :=
   aleph0_pos.trans_le (aleph0_le_aleph o)
 
+theorem aleph_ne_zero (o : Ordinal) : ℵ_ o ≠ 0 :=
+  (aleph_pos o).ne'
+
+theorem natCast_lt_aleph (n : ℕ) (o : Ordinal) : n < ℵ_ o :=
+  natCast_lt_aleph0.trans_le (aleph0_le_aleph o)
+
 theorem _root_.Ordinal.card_le_aleph (o : Ordinal) : o.card ≤ ℵ_ o :=
   o.card_le_preAleph.trans (preAleph_le_aleph o)
 
@@ -693,6 +699,10 @@ def beth (o : Ordinal.{u}) : Cardinal.{u} :=
 @[inherit_doc] scoped notation "ℶ_ " => beth
 recommended_spelling "beth" for "ℶ_" in [«termℶ_»]
 
+/-- `𝔠` is the cardinal of the continuum, most notably equal to the cardinal of the reals. -/
+scoped notation "𝔠" => ℶ_ 1
+recommended_spelling "continuum" for "𝔠" in [«term𝔠»]
+
 theorem beth_eq_preBeth (o : Ordinal) : beth o = preBeth (ω + o) :=
   rfl
 
@@ -714,6 +724,13 @@ theorem beth_le_beth {o₁ o₂ : Ordinal} : ℶ_ o₁ ≤ ℶ_ o₂ ↔ o₁ �
   beth_strictMono.le_iff_le
 
 @[simp]
+theorem beth_inj {o₁ o₂ : Ordinal} : ℶ_ o₁ = ℶ_ o₂ ↔ o₁ = o₂ :=
+  beth_strictMono.injective.eq_iff
+
+theorem beth_max (o₁ o₂ : Ordinal) : ℶ_ (max o₁ o₂) = max (ℶ_ o₁) (ℶ_ o₂) :=
+  beth_mono.map_max
+
+@[simp]
 theorem beth_zero : ℶ_ 0 = ℵ₀ := by
   simp [beth]
 
@@ -725,6 +742,12 @@ theorem beth_add_one (o : Ordinal) : ℶ_ (o + 1) = 2 ^ ℶ_ o := by
 theorem beth_succ (o : Ordinal) : ℶ_ (succ o) = 2 ^ ℶ_ o :=
   beth_add_one o
 
+@[simp]
+theorem two_power_aleph0 : 2 ^ ℵ₀ = 𝔠 := by
+  simpa using (beth_add_one 0).symm
+
+theorem mk_set_nat : #(Set ℕ) = 𝔠 := by simp
+
 theorem isNormal_beth : Order.IsNormal beth :=
   isNormal_preBeth.comp (isNormal_add_right _)
 
@@ -734,8 +757,20 @@ theorem beth_limit {o : Ordinal} (ho : IsSuccLimit o) : ℶ_ o = ⨆ a : Iio o, 
 theorem aleph_le_beth (o : Ordinal) : ℵ_ o ≤ ℶ_ o :=
   preAleph_le_preBeth _
 
+@[simp]
 theorem aleph0_le_beth (o : Ordinal) : ℵ₀ ≤ ℶ_ o :=
   (aleph0_le_aleph o).trans <| aleph_le_beth o
+
+@[simp]
+theorem beth_eq_aleph0 {o : Ordinal} : ℶ_ o = ℵ₀ ↔ o = 0 := by
+  rw [← beth_zero, beth_inj]
+
+@[simp]
+theorem aleph0_eq_beth {o : Ordinal} : ℵ₀ = ℶ_ o ↔ o = 0 := by
+  rw [eq_comm, beth_eq_aleph0]
+
+theorem aleph0_lt_continuum : ℵ₀ < 𝔠 := by
+  simpa using beth_strictMono zero_lt_one
 
 theorem beth_pos (o : Ordinal) : 0 < ℶ_ o :=
   aleph0_pos.trans_le <| aleph0_le_beth o
@@ -743,11 +778,22 @@ theorem beth_pos (o : Ordinal) : 0 < ℶ_ o :=
 theorem beth_ne_zero (o : Ordinal) : ℶ_ o ≠ 0 :=
   (beth_pos o).ne'
 
+theorem natCast_lt_beth (n : ℕ) (o : Ordinal) : n < ℶ_ o :=
+  natCast_lt_aleph0.trans_le (aleph0_le_beth o)
+
 theorem _root_.Ordinal.card_le_beth (o : Ordinal) : o.card ≤ ℶ_ o :=
   o.card_le_aleph.trans (aleph_le_beth o)
 
 theorem le_beth_ord (c : Cardinal) : c ≤ ℶ_ c.ord := by
   simpa using c.ord.card_le_beth
+
+@[simp]
+theorem beth_toNat (o : Ordinal) : toNat (ℶ_ o) = 0 :=
+  toNat_apply_of_aleph0_le <| aleph0_le_beth o
+
+@[simp]
+theorem beth_toENat (o : Ordinal) : toENat (ℶ_ o) = ⊤ :=
+  toENat_eq_top.2 (aleph0_le_beth o)
 
 @[simp]
 theorem isStrongLimit_beth {o : Ordinal} : IsStrongLimit (ℶ_ o) ↔ IsSuccPrelimit o := by
@@ -831,6 +877,30 @@ theorem aleph_ofNat_eq_lift [n.AtLeastTwo] : ℵ_ ofNat(n) = lift.{v} c ↔ ℵ_
 @[simp]
 theorem lift_eq_aleph_ofNat [n.AtLeastTwo] : lift.{v} c = ℵ_ ofNat(n) ↔ c = ℵ_ ofNat(n) :=
   lift_eq_aleph_natCast
+
+@[simp]
+theorem continuum_le_lift {c : Cardinal.{u}} : 𝔠 ≤ lift.{v} c ↔ 𝔠 ≤ c := by
+  simpa using lift_le (a := 𝔠)
+
+@[simp]
+theorem lift_le_continuum {c : Cardinal.{u}} : lift.{v} c ≤ 𝔠 ↔ c ≤ 𝔠 := by
+  simpa using lift_le (b := 𝔠)
+
+@[simp]
+theorem continuum_lt_lift {c : Cardinal.{u}} : 𝔠 < lift.{v} c ↔ 𝔠 < c := by
+  simpa using lift_lt (a := 𝔠)
+
+@[simp]
+theorem lift_lt_continuum {c : Cardinal.{u}} : lift.{v} c < 𝔠 ↔ c < 𝔠 := by
+  simpa using lift_lt (b := 𝔠)
+
+@[simp]
+theorem continuum_eq_lift {c : Cardinal.{u}} : 𝔠 = lift.{v} c ↔ 𝔠 = c := by
+  simpa using lift_inj (a := 𝔠)
+
+@[simp]
+theorem lift_eq_continuum {c : Cardinal.{u}} : lift.{v} c = 𝔠 ↔ c = 𝔠 := by
+  simpa using lift_inj (b := 𝔠)
 
 @[simp]
 theorem beth_natCast_le_lift : ℶ_ n ≤ lift.{v} c ↔ ℶ_ n ≤ c := by
