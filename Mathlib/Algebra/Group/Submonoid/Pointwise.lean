@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Submonoid.Membership
 public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Order.WellFoundedSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise instances on `Submonoid`s and `AddSubmonoid`s
 
@@ -113,6 +116,11 @@ theorem coe_sup {N : Type*} [CommMonoid N] (H K : Submonoid N) :
   simp [mem_sup, Set.mem_mul]
 
 @[to_additive]
+theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → Submonoid M) :
+    ((⨆ i, S i : Submonoid M) : Set M) = ⋃ s : Finset ι, (⨆ i ∈ s, S i : Submonoid M) := by
+  rw [iSup_eq_iSup_finset, coe_iSup_of_directed <| Monotone.directed_le fun _ _ ↦ biSup_mono]
+
+@[to_additive]
 theorem pow_smul_mem_closure_smul {N : Type*} [CommMonoid N] [MulAction M N] [IsScalarTower M N N]
     (r : M) (s : Set N) {x : N} (hx : x ∈ closure s) : ∃ n : ℕ, r ^ n • x ∈ closure (r • s) := by
   induction hx using closure_induction with
@@ -212,9 +220,11 @@ section Monoid
 variable [Monoid α] [MulDistribMulAction α M]
 
 -- todo: add `to_additive`?
-/-- The action on a submonoid corresponding to applying the action to every element.
+/--
+The action on a submonoid corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction α (Submonoid M) where
   smul a S := S.map (MulDistribMulAction.toMonoidEnd _ M a)

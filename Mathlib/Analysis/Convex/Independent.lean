@@ -5,8 +5,9 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Extreme
+
+import Mathlib.Analysis.Convex.Combination
 
 /-!
 # Convex independence
@@ -42,7 +43,6 @@ independence, convex position
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
@@ -94,7 +94,7 @@ protected theorem ConvexIndependent.range {p : ι → E} (hc : ConvexIndependent
   let f : Set.range p → ι := fun x => x.property.choose
   have hf : ∀ x, p (f x) = x := fun x => x.property.choose_spec
   let fe : Set.range p ↪ ι := ⟨f, fun x₁ x₂ he => Subtype.ext (hf x₁ ▸ hf x₂ ▸ he ▸ rfl)⟩
-  convert! hc.comp_embedding fe
+  convert hc.comp_embedding fe
   ext
   rw [Embedding.coeFn_mk, comp_apply, hf]
 
@@ -191,7 +191,6 @@ theorem convexIndependent_iff_finset {p : ι → E} :
   exact fun y hy => s.image_subset_range p (ht <| mem_coe.2 hy)
 
 /-! ### Extreme points -/
-
 
 theorem Convex.convexIndependent_extremePoints (hs : Convex 𝕜 s) :
     ConvexIndependent 𝕜 ((↑) : s.extremePoints 𝕜 → E) :=

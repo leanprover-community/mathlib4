@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Hom
 public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditionally complete linear ordered fields
 
@@ -71,7 +74,6 @@ The idea is that a conditionally complete linear ordered field is fully characte
 the rationals. Hence we define `LinearOrderedField.cutMap β : α → Set β` which sends `a : α` to the
 "rationals in `β`" that are less than `a`.
 -/
-
 
 section CutMap
 
@@ -145,7 +147,6 @@ open LinearOrderedField
 
 `LinearOrderedField.cutMap` spits out a `Set β`. To get something in `β`, we now take the supremum.
 -/
-
 
 section InducedMap
 
@@ -261,7 +262,7 @@ def inducedOrderRingHom : α →+*o β :=
       suffices ∀ x, 0 < x → inducedAddHom α β (x * x) = inducedAddHom α β x * inducedAddHom α β x by
         intro x
         obtain h | rfl | h := lt_trichotomy x 0
-        · convert! this (-x) (neg_pos.2 h) using 1
+        · convert this (-x) (neg_pos.2 h) using 1
           · rw [neg_mul, mul_neg, neg_neg]
           · simp_rw [map_neg, neg_mul, mul_neg, neg_neg]
         · simp only [mul_zero, map_zero]
@@ -284,8 +285,9 @@ def inducedOrderRingIso : β ≃+*o γ :=
     map_le_map_iff' := by
       dsimp
       refine ⟨fun h => ?_, fun h => inducedMap_mono _ _ h⟩
-      convert! inducedMap_mono γ β h <;>
-      · rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
+      convert inducedMap_mono γ β h
+      all_goals
+        rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
         dsimp
         rw [inducedMap_inv_self β γ _] }
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Path
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strict Segal simplicial sets
 
@@ -21,7 +24,6 @@ the nerve of its homotopy category.
 
 `StrictSegal` simplicial sets have an important property of being 2-coskeletal which is proven
 in `Mathlib/AlgebraicTopology/SimplicialSet/Coskeletal.lean`.
-
 -/
 
 @[expose] public section
@@ -167,7 +169,7 @@ theorem spineToSimplex_interval (f : Path X m) (j l : ℕ) (hjl : j + l ≤ m) :
   apply sx.spineInjective l
   dsimp only [spineEquiv, Equiv.coe_fn_mk]
   rw [spine_spineToSimplex_apply]
-  convert! spine_map_subinterval X m h j l hjl <| sx.spineToSimplex m h f
+  convert spine_map_subinterval X m h j l hjl <| sx.spineToSimplex m h f
   exact sx.spine_spineToSimplex_apply m h f |>.symm
 
 theorem spineToSimplex_edge (f : Path X m) (j l : ℕ) (hjl : j + l ≤ m) :

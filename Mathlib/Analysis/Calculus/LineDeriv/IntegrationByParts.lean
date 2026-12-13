@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integration by parts for line derivatives
 
@@ -39,7 +42,7 @@ A standard set of assumptions for integration by parts in a finite-dimensional r
 space (without boundary term) is that the functions tend to zero at infinity and have integrable
 derivatives. In this file, we instead assume that the functions are integrable and have integrable
 derivatives. These sets of assumptions are not directly comparable (an integrable function with
-integrable derivative does *not* have to tend to zero at infinity). The one we use is geared
+integrable derivative does _not_ have to tend to zero at infinity). The one we use is geared
 towards applications to Fourier transforms.
 
 TODO: prove similar theorems assuming that the functions tend to zero at infinity and have
@@ -119,7 +122,7 @@ theorem integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     (hg : ∀ x ∈ tsupport f, HasLineDerivAt ℝ g (g' x) x v) :
     ∫ x, B (f x) (g' x) ∂μ = - ∫ x, B (f' x) (g x) ∂μ := by
   by_cases hW : CompleteSpace W; swap
-  · simp [integral, hW]
+  · simp [integral_of_not_completeSpace hW]
   rcases eq_or_ne v 0 with rfl | hv
   · have Hf' x : B (f' x) (g x) = 0 := by
       by_cases hx : x ∈ tsupport g
@@ -204,7 +207,7 @@ theorem integral_bilinear_fderiv_right_eq_neg_left_of_integrable
     (hf · · |>.hasFDerivAt) (hg · · |>.hasFDerivAt)
 
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
-    [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G]
+    [NormedSpace 𝕜 G]
 
 /-- **Integration by parts for Fréchet derivatives**
 Version with a scalar function: `∫ f • g' = - ∫ f' • g` when `f • g'` and `f' • g` and `f • g`

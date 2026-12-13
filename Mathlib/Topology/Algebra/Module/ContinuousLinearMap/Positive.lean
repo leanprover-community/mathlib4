@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Order.Module.PositiveLinearMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Positive continuous linear maps
 
 This file contains the continuous version of `PositiveLinearMap`. While positive linear maps between
 C⋆-algebras are automatically continuous (see `PositiveLinearMap.exists_norm_apply_le` which leads
 to an instance of `ContinuousLinearMapClass`) there are other situations (e.g., in the theory of
-W⋆-algebras) in which this does not hold and yet we wish to restrict to consider only *continuous*
+W⋆-algebras) in which this does not hold and yet we wish to restrict to consider only _continuous_
 positive linear maps.
 
 ## Implementation notes
@@ -21,7 +24,6 @@ positive linear maps.
 We do not define `PositiveContinuousLinearMapClass` to avoid adding a class that mixes order and
 algebra. One can achieve the same effect by using a combination of `ContinuousLinearMapClass` and
 `OrderHomClass`.
-
 -/
 
 @[expose] public section
@@ -85,12 +87,12 @@ variable {F : Type*} [FunLike F E₁ E₂] [ContinuousLinearMapClass F R E₁ E�
 
 /-- Reinterpret an element of a type of positive continuous linear maps as
 a positive continuous linear map. -/
-def ofClass (f : F) : E₁ →P[R] E₂ where
+protected def ofClass (f : F) : E₁ →P[R] E₂ where
   toPositiveLinearMap := .ofClass f
   cont := map_continuous f
 
 @[simp]
-lemma coe_ofClass (f : F) : ⇑(ofClass f) = f := rfl
+lemma coe_ofClass (f : F) : ⇑(PositiveContinuousLinearMap.ofClass f) = f := rfl
 
 end ofClass
 
@@ -102,7 +104,6 @@ lemma coe_toPositiveLinearMap (f : E₁ →P[R] E₂) :
     (f.toPositiveLinearMap : E₁ → E₂) = f :=
   rfl
 
-@[simp]
 lemma coe_toContinuousLinearMap (f : E₁ →P[R] E₂) :
     (f.toContinuousLinearMap : E₁ → E₂) = f :=
   rfl
@@ -125,6 +126,7 @@ lemma toContinuousLinearMap_inj (f g : E₁ →P[R] E₂) :
     f.toContinuousLinearMap = g.toContinuousLinearMap ↔ f = g :=
   toContinuousLinearMap_injective.eq_iff
 
+set_option fun_prop.projDefaultTransparency true in
 instance : Zero (E₁ →P[R] E₂) where
   zero := .mk (0 : E₁ →ₚ[R] E₂) <| by fun_prop
 
@@ -136,7 +138,7 @@ lemma toPositiveLinearMap_zero : (0 : E₁ →P[R] E₂).toPositiveLinearMap = 0
 lemma toContinuousLinearMap_zero : (0 : E₁ →P[R] E₂).toContinuousLinearMap = 0 :=
   rfl
 
-instance : IsZeroApply (E₁ →P[R] E₂) E₁ E₂ where
+instance : IsZeroApply (E₁ →P[R] E₂) where
 
 variable (R E₁) in
 /-- The identity as a positive continuous linear map. -/
@@ -190,7 +192,7 @@ lemma toContinuousLinearMap_add (f g : E₁ →P[R] E₂) :
     (f + g).toContinuousLinearMap = f.toContinuousLinearMap + g.toContinuousLinearMap := by
   rfl
 
-instance : IsAddApply (E₁ →P[R] E₂) E₁ E₂ where
+instance : IsAddApply (E₁ →P[R] E₂) where
 
 instance : SMul ℕ (E₁ →P[R] E₂) where
   smul n f := .mk (n • f.toPositiveLinearMap) <|
@@ -206,7 +208,7 @@ lemma toContinuousLinearMap_nsmul (f : E₁ →P[R] E₂) (n : ℕ) :
     (n • f).toContinuousLinearMap = n • f.toContinuousLinearMap :=
   rfl
 
-instance : IsSMulApply ℕ (E₁ →P[R] E₂) E₁ E₂ where
+instance : IsSMulApply ℕ (E₁ →P[R] E₂) where
 
 instance : AddCommMonoid (E₁ →P[R] E₂) := fast_instance% FunLike.addCommMonoid
 

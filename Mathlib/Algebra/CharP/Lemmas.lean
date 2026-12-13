@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Data.Nat.Multiplicity
+
 import Mathlib.Data.Nat.Choose.Sum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Characteristic of semirings
@@ -274,7 +278,6 @@ lemma Nat.Prime.dvd_add_pow_sub_pow_of_dvd (hpri : p.Prime) {r : R} (h₁ : r �
   exact dvd_add h₁ (h₂.trans <| (dvd_mul_right ..).trans <| dvd_mul_right ..)
 
 end CommRing
-
 
 namespace CharP
 

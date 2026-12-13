@@ -6,8 +6,12 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.VectorField
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
+
+import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Vector fields in manifolds
@@ -85,7 +89,7 @@ namespace VectorField
 
 section Pullback
 
-/-! ### Pullback of vector fields in manifolds -/
+/-! ## Pullback of vector fields in manifolds -/
 
 open ContinuousLinearMap
 
@@ -240,8 +244,7 @@ lemma mpullbackWithin_comp_of_right
   rw [mfderivWithin_comp _ hg hf h hu, IsInvertible.inverse_comp_apply_of_right hf',
     Function.comp_apply]
 
-
-/-! ### Regularity of pullback of vector fields
+/-! ## Regularity of pullback of vector fields
 
 In this paragraph, we assume that the model space is complete, to ensure that the set of invertible
 linear maps is open and that inversion is a smooth map there. Otherwise, the pullback of vector
@@ -380,7 +383,6 @@ protected lemma _root_.MDifferentiable.mpullback_vectorField
 
 end MDifferentiability
 
-
 section ContMDiff
 
 variable [CompleteSpace E] [IsManifold I 1 M] [IsManifold I' 1 M']
@@ -510,7 +512,7 @@ protected lemma _root_.ContMDiffWithinAt.mpullbackWithin_vectorField' {u : Set M
     CMDiffAt[s] m (T% (mpullbackWithin I I' f V u)) x₀ := by
   have hn : 1 ≤ n := le_trans (by simp) hmn
   have hh : (mfderiv[s] f x₀).IsInvertible := by
-    convert! hf' using 1
+    convert hf' using 1
     exact (hf.mdifferentiableWithinAt <| by positivity).mfderivWithin_mono (hs _ hx₀) hu
   apply (hV.mpullbackWithin_vectorField_of_mem (hf.mono hu) hh hx₀ hs hmn
     hst).congr_of_eventuallyEq_of_mem _ hx₀

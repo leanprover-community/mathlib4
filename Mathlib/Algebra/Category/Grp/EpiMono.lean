@@ -6,10 +6,14 @@ Authors: Jujian Zhang
 module
 
 public import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
-import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+
+import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Monomorphisms and epimorphisms in `Group`
@@ -19,7 +23,6 @@ epimorphisms are surjective homomorphisms.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -107,8 +110,8 @@ instance : SMul B X' where
   smul b x :=
     match x with
     | fromCoset y => fromCoset ⟨b • y, by
-          rw [← y.2.choose_spec, leftCoset_assoc]
-          let b' : B := y.2.choose
+          rw [← y.property.choose_spec, leftCoset_assoc]
+          let b' : B := y.property.choose
           use b * b'⟩
     | ∞ => ∞
 
@@ -209,16 +212,16 @@ local notation "h" => h f
 
 /-!
 The strategy is the following: assuming `epi f`
+
 * prove that `f.hom.range = {x | h x = g x}`;
 * thus `f ≫ h = f ≫ g` so that `h = g`;
 * but if `f` is not surjective, then some `x ∉ f.hom.range`, then `h x ≠ g x` at the coset
   `f.hom.range`.
 -/
 
-
 theorem g_apply_fromCoset (x : B) (y : X) :
     g x (fromCoset y) = fromCoset ⟨x • ↑y,
-      by obtain ⟨z, hz⟩ := y.2; exact ⟨x * z, by simp [← hz, smul_smul]⟩⟩ := rfl
+      by obtain ⟨z, hz⟩ := y.property; exact ⟨x * z, by simp [← hz, smul_smul]⟩⟩ := rfl
 
 theorem g_apply_infinity (x : B) : (g x) ∞ = ∞ := rfl
 
@@ -247,7 +250,7 @@ theorem h_apply_fromCoset_nin_range (x : B) (hx : x ∈ f.hom.range) (b : B) (hb
       (fromCoset ⟨b • ↑f.hom.range, b, rfl⟩) (fromCoset_ne_of_nin_range _ hb) (by simp)]
   simp only [g_apply_fromCoset, leftCoset_assoc]
   refine Equiv.swap_apply_of_ne_of_ne (fromCoset_ne_of_nin_range _ fun r => hb ?_) (by simp)
-  convert! Subgroup.mul_mem _ (Subgroup.inv_mem _ hx) r
+  convert Subgroup.mul_mem _ (Subgroup.inv_mem _ hx) r
   rw [← mul_assoc, inv_mul_cancel, one_mul]
 
 theorem agree : f.hom.range = { x | h x = g x } := by
@@ -308,7 +311,6 @@ end GrpCat
 
 namespace AddGrpCat
 
-
 variable {A B : AddGrpCat.{u}} (f : A ⟶ B)
 
 theorem epi_iff_surjective : Epi f ↔ Function.Surjective f := by
@@ -324,7 +326,6 @@ end AddGrpCat
 
 namespace GrpCat
 
-
 variable {A B : GrpCat.{u}} (f : A ⟶ B)
 
 @[to_additive AddGrpCat.forget_grp_preserves_mono]
@@ -338,7 +339,6 @@ instance forget_grp_preserves_epi : (forget GrpCat).PreservesEpimorphisms where
 end GrpCat
 
 namespace CommGrpCat
-
 
 variable {A B : CommGrpCat.{u}} (f : A ⟶ B)
 

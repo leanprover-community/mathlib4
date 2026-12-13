@@ -5,8 +5,9 @@ Authors: Patrick Massot, Michael Rothgang, Thomas Murrills
 -/
 module
 
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+
+import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Elaborators for differential geometry
@@ -90,7 +91,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 If you would like to work on any of these, please coordinate with Michael Rothgang (@grunweg)
 to avoid duplicating or conflicting work.
-
 -/
 
 public meta section
@@ -126,12 +126,14 @@ private def findSomeLocalHyp? {α} (p : Expr → Expr → MetaM (Option α)) : M
     let type ← whnfR <| ← instantiateMVars decl.type
     p decl.toExpr type
 
-/-- Given `V : Expr` representing `E : B → Type*`, try to find a model fiber for `E`
+/--
+Given `V : Expr` representing `E : B → Type*`, try to find a model fiber for `E`
 by searching in local context for either a `FiberBundle F E` or
 `TopologicalSpace (TotalSpace F E)` instance.
 
 We could try a more systematic search of `TotalSpace F E` anywhere in the local context,
-but the current heuristic is faster and sufficient so far. -/
+but the current heuristic is faster and sufficient so far.
+-/
 private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
   withTraceNode `Elab.DiffGeo.TotalSpaceMk
     (fun _ ↦ do return m!"Searching for a model fiber for {← ppExpr V}") do
@@ -164,10 +166,11 @@ private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
 Utility for sections in a fibre bundle: if an expression `e` is a section
 `s : Π x : M, V x` as a dependent function, convert it to a non-dependent function into the total
 space. This handles the cases of
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -231,10 +234,11 @@ open Elab in
 /--
 Elaborator for sections in a fibre bundle: converts a section `s : Π x : M, V x` as a dependent
 function to a non-dependent function into the total space. This handles the cases of
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This elaborator searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -261,6 +265,16 @@ private def isCLMReduciblyDefeqCoefficients (e : Expr) : TermElabM <| Expr × Ex
     | _ => throwError "`{e}` is a space of continuous (semi-)linear maps over `{σ}`, \
       which is not the identity"
   | _ => throwError "`{e}` is not a space of continuous linear maps"
+
+/-- Check if an expression `e` is a space of `ContinuousAlternatingMap`s.
+If so, we return the coefficient ring `R`. Otherwise, we error.
+Assumes that `e` is already in `whnf` and has had metavariables instantiated. -/
+private def isContAlternatingMaps (e : Expr) : TermElabM Expr := do
+  match_expr e with
+  | ContinuousAlternatingMap R _M _N _ι _ _ _ _ _ _ _ =>
+    trace[Elab.DiffGeo.MDiff] "`{e}` is a space of continuous alternating maps over `{R}`"
+    return R
+  | _ => throwError "`{e}` is not a space of continuous alternating maps"
 
 /--
 Captures information when a model with corners is the trivial model on a normed space
@@ -297,7 +311,8 @@ deriving Inhabited
 instance : Coe Expr FindModelResult where
   coe model := { model }
 
-/-- Try a strategy `x : TermElabM` which either successfully finds a `ModelWithCorners` or fails.
+/--
+Try a strategy `x : TermElabM` which either successfully finds a `ModelWithCorners` or fails.
 On failure in `x`, exceptions are caught, traced (`trace.Elab.DiffGeo.MDiff`), and `none` is
 successfully returned.
 
@@ -306,7 +321,8 @@ exceptions, and under `withSynthesize` in order to force typeclass synthesis err
 be caught.
 
 Trace messages produced during the execution of `x` are wrapped in a collapsible trace node titled
-with `strategyDescr` and an indicator of success. -/
+with `strategyDescr` and an indicator of success.
+-/
 private def tryStrategy (strategyDescr : MessageData) (x : TermElabM FindModelResult) :
     TermElabM (Option FindModelResult) := do
   let s ← saveState
@@ -341,10 +357,13 @@ partial def guessBaseFieldForNormedSpace (e : Expr) : TermElabM <| Option Expr :
     guessBaseFieldForNormedSpace E
   | _ =>
     try
-      let (_k, E, _F) ← isCLMReduciblyDefeqCoefficients e
-      guessBaseFieldForNormedSpace E
+      let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
+      return k
     catch _e =>
-      findFromLocalInstance e
+      try
+        isContAlternatingMaps e
+      catch _e =>
+        findFromLocalInstance e
 where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
   findSomeLocalInstanceOf? ``NormedSpace fun _ type ↦ do
     match_expr type with
@@ -354,19 +373,21 @@ where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
       else return none
     | _ => pure none
 
+set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
-- the model with corners on the total space of a vector bundle
-- the model with corners on the tangent space of a manifold
-- a model with corners on a manifold, or on its underlying model space
-- a closed interval of real numbers (including the unit interval)
-- Euclidean space, Euclidean half-space and Euclidean quadrants
-- a metric sphere in a real or complex inner product space
-- the units of a normed algebra
-- the complex upper half plane
-- a space of continuous k-linear maps
-- the trivial model `𝓘(𝕜, E)` on a normed space
-- if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
+
+* the model with corners on the total space of a vector bundle
+* the model with corners on the tangent space of a manifold
+* a model with corners on a manifold, or on its underlying model space
+* a closed interval of real numbers (including the unit interval)
+* Euclidean space, Euclidean half-space and Euclidean quadrants
+* a metric sphere in a real or complex inner product space
+* the units of a normed algebra
+* the complex upper half plane
+* a space of continuous k-linear maps
+* the trivial model `𝓘(𝕜, E)` on a normed space
+* if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.
@@ -391,6 +412,7 @@ partial def findModelInner (e : Expr) : TermElabM (Option FindModelResult) := do
   if let some m ← tryStrategy "NormedSpace"         fromNormedSpace     then return some m
   if let some m ← tryStrategy "Manifold"            fromManifold        then return some m
   if let some m ← tryStrategy "ContinuousLinearMap" fromCLM             then return some m
+  if let some m ← tryStrategy "ContinuousAlternatingMap" fromCAM        then return some m
   if let some m ← tryStrategy "RealInterval"        fromRealInterval    then return some m
   if let some m ← tryStrategy "EuclideanSpace"      fromEuclideanSpace  then return some m
   if let some m ← tryStrategy "UpperHalfPlane"      fromUpperHalfPlane  then return some m
@@ -414,7 +436,7 @@ where
       trace[Elab.DiffGeo.MDiff]
         "{e} is the total space of a fiber bundle: trying to find a model on the base of `{V}`"
       -- `V` should be of type `B → Type*`, where `B` is the base of the vector bundle.
-      -- Then, the desired model with corners is `I.prod (𝓘(𝕜, F))`, where `I` is the model on `B`
+      -- Then, the desired model with corners is `I.prod 𝓘(𝕜, F)`, where `I` is the model on `B`
       -- and `𝕜` is the base field for `F`.
       let vtype ← whnf <| ← instantiateMVars <| ← inferType V
       trace[Elab.DiffGeo.MDiff] "`{V}` has type `{vtype}`"
@@ -552,6 +574,10 @@ where
     -- Therefore, we only check definitional equality at reducible transparency.
     let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
     mkAppOptM ``modelWithCornersSelf #[k, none, e, none, none]
+  /-- Attempt to find a model with corners on a space of continuous alternating linear maps -/
+  fromCAM : TermElabM Expr := do
+    let R ← isContAlternatingMaps e
+    mkAppOptM ``modelWithCornersSelf #[R, none, e, none, none]
   /-- Attempt to find a model with corners on a Euclidean space, half-space or quadrant -/
   fromEuclideanSpace : TermElabM Expr := do
     if let some m ← tryFromEuclideanSpace e then return m else
@@ -724,7 +750,8 @@ where
   We attempt to find a global instance here. -/
   fromNormedField : TermElabM Expr := mkAppOptM ``modelWithCornersSelf #[e, none, e, none, none]
 
-/-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
+/--
+Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance.
 This supports all `ModelWithCorners` instances that are currently defined in mathlib.
 Further cases can be added as necessary.
@@ -804,12 +831,14 @@ where
       go E
     | _ => return none
 
-/-- If the type of `e` is a non-dependent function between spaces `src` and `tgt`, try to find a
+/--
+If the type of `e` is a non-dependent function between spaces `src` and `tgt`, try to find a
 model with corners on both `src` and `tgt`. If successful, return both models.
 
 We pass `e` instead of just its type for better diagnostics.
 
-If `es` is `some`, we verify that `src` and the type of `es` are definitionally equal. -/
+If `es` is `some`, we verify that `src` and the type of `es` are definitionally equal.
+-/
 def findModels (e : Expr) (es : Option Expr) : TermElabM (Expr × Expr) := do
   let etype ← whnf <| ← instantiateMVars <| ← inferType e
   match etype with

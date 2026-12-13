@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
-public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Order.Ring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Algebraic order homomorphism classes
@@ -18,12 +20,13 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Ring norms
+
 * `RingSeminormClass`: Homs are submultiplicative group norms.
 * `RingNormClass`: Homs are ring seminorms that are also additive group norms.
 * `MulRingSeminormClass`: Homs are ring seminorms that are multiplicative.
 * `MulRingNormClass`: Homs are ring norms that are multiplicative.
 
-## Notes
+## Implementation notes
 
 Typeclasses for seminorms are defined here while types of seminorms are defined in
 `Analysis.Normed.Group.Seminorm` and `Analysis.Normed.Ring.Seminorm` because absolute values are
@@ -70,10 +73,12 @@ class MulRingSeminormClass (F : Type*) (α β : outParam Type*)
 attribute [instance 50]
   MulRingSeminormClass.toMonoidHomClass MulRingSeminormClass.toMonoidWithZeroHomClass
 
-/-- `MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
+/--
+`MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
 ring `α`.
 
-You should extend this class when you extend `MulRingNorm`. -/
+You should extend this class when you extend `MulRingNorm`.
+-/
 class MulRingNormClass (F : Type*) (α β : outParam Type*)
     [NonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends MulRingSeminormClass F α β, AddGroupNormClass F α β
@@ -94,3 +99,7 @@ instance (priority := 100) MulRingSeminormClass.toRingSeminormClass [NonAssocRin
 instance (priority := 100) MulRingNormClass.toRingNormClass [NonAssocRing α]
     [Semiring β] [PartialOrder β] [MulRingNormClass F α β] : RingNormClass F α β :=
   { ‹MulRingNormClass F α β›, MulRingSeminormClass.toRingSeminormClass with }
+
+theorem one_le_map_one [NonAssocRing α] [Nontrivial α] [Semiring β] [LinearOrder β]
+    [IsStrictOrderedRing β] [RingNormClass F α β] (f : F) : 1 ≤ f 1 := by
+  simpa [map_pos_of_ne_zero f one_ne_zero] using map_mul_le_mul f 1 1

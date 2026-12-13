@@ -7,9 +7,10 @@ Filippo A. E. Nuccio
 -/
 module
 
-import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Analysis.Real.OfDigits
 public import Mathlib.Data.Stream.Init
+
+import Mathlib.Algebra.CharP.Defs
 
 /-!
 # Ternary Cantor Set
@@ -54,7 +55,6 @@ open middle third of each subinterval, starting from the unit interval `[0, 1]`.
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable def cantorSet : Set ℝ := ⋂ n, preCantorSet n
-
 
 /-!
 ## Simple Properties

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.UniformSpace.CompactConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Dini's Theorem
 
 This file proves Dini's theorem, which states that if `F n` is a monotone increasing sequence of
@@ -80,7 +83,7 @@ lemma tendstoLocallyUniformlyOn_of_forall_tendsto {s : Set α}
     TendstoLocallyUniformlyOn F f atTop s := by
   rw [tendstoLocallyUniformlyOn_iff_tendstoLocallyUniformly_comp_coe]
   exact tendstoLocallyUniformly_of_forall_tendsto (hF_cont · |>.domRestrict)
-    (fun _ _ h x ↦ hF_mono _ x.2 h) hf.domRestrict (fun x ↦ h_tendsto x x.2)
+    (fun _ _ h x ↦ hF_mono _ x.property h) hf.domRestrict (fun x ↦ h_tendsto x x.property)
 
 /-- **Dini's theorem**: if `F n` is a monotone increasing collection of continuous functions on a
 compact space converging pointwise to a continuous function `f`, then `F n` converges uniformly to

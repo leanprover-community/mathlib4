@@ -34,7 +34,6 @@ See `SymmetricAlgebra` instead if you are looking for the symmetric algebra of a
 
 @[expose] public section
 
-
 open Function
 
 /-- The symmetrized algebra (denoted as `αˢʸᵐ`)
@@ -266,7 +265,6 @@ instance [Ring α] [Invertible (2 : α)] : NonAssocRing αˢʸᵐ :=
 
 /-! The squaring operation coincides for both multiplications -/
 
-
 theorem unsym_mul_self [Semiring α] [Invertible (2 : α)] (a : αˢʸᵐ) :
     unsym (a * a) = unsym a * unsym a := by
   rw [mul_def, unsym_sym, ← two_mul, invOf_mul_cancel_left]
@@ -306,7 +304,7 @@ instance [Ring α] [Invertible (2 : α)] : IsCommJordan αˢʸᵐ where
       rw [add_mul, ← add_assoc, ← mul_assoc, ← mul_assoc]
       rw [unsym_mul_self]
       rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← mul_assoc, ← sub_eq_zero, ← mul_sub]
-      convert! mul_zero (⅟(2 : α) * ⅟(2 : α))
+      convert mul_zero (⅟(2 : α) * ⅟(2 : α))
       rw [add_sub_add_right_eq_sub, add_assoc, add_assoc, add_sub_add_left_eq_sub, add_comm,
         add_sub_add_right_eq_sub, sub_eq_zero]
     -- Rearrange RHS
