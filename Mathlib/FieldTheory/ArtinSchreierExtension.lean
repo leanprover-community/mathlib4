@@ -78,6 +78,7 @@ lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree 
   · compute_degree <;> grind [one_ne_zero]
   · monicity <;> grind
 
+@[simp]
 lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
   (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
