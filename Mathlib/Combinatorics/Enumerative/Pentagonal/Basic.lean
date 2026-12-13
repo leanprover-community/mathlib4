@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.SuccPred.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pentagonal numbers
 
@@ -26,7 +23,7 @@ convention, but implicitly shows the monotonicity in `pentagonal_lt_pentagonal_n
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Pentagonal_number`
+* https://en.wikipedia.org/wiki/Pentagonal_number
 -/
 
 public section
