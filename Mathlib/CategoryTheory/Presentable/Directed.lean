@@ -149,18 +149,18 @@ lemma DiagramWithUniqueTerminal.ext {D₁ D₂ : DiagramWithUniqueTerminal J κ}
 instance countable_diagramWithUniqueTerminal [Countable J] [∀ i j : J, Countable (i ⟶ j)] :
     Countable (DiagramWithUniqueTerminal J .aleph0) := by
   have : Countable (Arrow J) := Countable.of_equiv _ (Arrow.equivSigma J).symm
+  -- The objects are exactly the sources of the arrows, since every object maps to the top.
   refine Function.Injective.countable
     (f := fun D : DiagramWithUniqueTerminal J .aleph0 ↦
-      ((Set.finite_coe_iff.1 ((hasCardinalLT_aleph0_iff _).1 D.hW)).toFinset,
-        (Set.finite_coe_iff (s := Set.ofPred D.P) |>.1
-          ((hasCardinalLT_aleph0_iff _).1 D.hP)).toFinset))
+      (Set.finite_coe_iff.1 ((hasCardinalLT_aleph0_iff _).1 D.hW)).toFinset)
     fun D₁ D₂ h ↦ ?_
-  rw [Prod.mk.injEq] at h
-  ext : 1
-  · ext i j f
-    simpa [MorphismProperty.arrow_mk_mem_toSet_iff] using Finset.ext_iff.1 h.1 (Arrow.mk f)
-  · ext i
-    simpa [Set.mem_ofPred] using Finset.ext_iff.1 h.2 i
+  have hW : D₁.W = D₂.W := by
+    ext i j f
+    simpa using Finset.ext_iff.1 h (Arrow.mk f)
+  refine DiagramWithUniqueTerminal.ext J .aleph0 hW ?_
+  ext i
+  exact ⟨fun hi ↦ D₂.src (hW ▸ D₁.isTerminal.hlift hi),
+    fun hi ↦ D₁.src (hW.symm ▸ D₂.isTerminal.hlift hi)⟩
 
 instance : PartialOrder (DiagramWithUniqueTerminal J κ) where
   le D₁ D₂ := D₁.W ≤ D₂.W ∧ D₁.P ≤ D₂.P
