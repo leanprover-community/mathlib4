@@ -189,18 +189,16 @@ variable [Fintype ι] [Fintype κ] [CommSemiring R] [Monoid S] [DistribMulAction
 variable [SMulCommClass S R R]
 variable (w : ι → S)
 
-theorem weightedSumSquares_comp_equiv (f : κ ≃ ι) :
-    weightedSumSquares R (w ∘ f) =
-      (weightedSumSquares R w).comp (LinearEquiv.funCongrLeft R R f.symm) := by
-  ext m
-  simpa using Finset.sum_equiv f (by simp) (by simp)
-
 /-- The isometry between two weighted sum of squares,
 where the weights are permuted by a bijection. -/
 def weightedSumSquaresCongr (f : κ ≃ ι) :
-    (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) :=
-  (weightedSumSquares_comp_equiv (R := R) w f) ▸
-    (weightedSumSquares R w).isometryEquivOfCompLinearEquiv _
+    (weightedSumSquares R w).IsometryEquiv (weightedSumSquares R (w ∘ f)) where
+  __ := LinearEquiv.funCongrLeft R R f
+  map_app' m := by simpa using Finset.sum_equiv f (by simp) (by simp)
+
+@[simp]
+lemma weightedSumSquaresCongr_apply (f : κ ≃ ι) (x : ι → R) :
+    weightedSumSquaresCongr w f x = x ∘ f := rfl
 
 theorem weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
     (weightedSumSquares R w).Equivalent (weightedSumSquares R (w ∘ f)) :=
