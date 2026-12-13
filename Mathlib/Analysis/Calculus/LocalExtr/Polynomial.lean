@@ -28,6 +28,8 @@ Namely, we prove the following facts.
   is at most the number of roots of its derivative plus one.
 * `Polynomial.card_roots_le_derivative`: same, but the roots are counted with multiplicities.
 * `Polynomial.Splits.derivative`: the derivative of a real polynomial that splits also splits.
+* `Polynomial.Splits.iterate_derivative`: the iterate of the derivative of a real polynomial that
+  splits also splits.
 
 ## TODO
 
@@ -107,5 +109,10 @@ theorem card_rootSet_le_derivative {F : Type*} [CommRing F] [Algebra F ℝ] (p :
 
 protected theorem Splits.derivative {p : ℝ[X]} (hp : p.Splits) : p.derivative.Splits := by
   lia [splits_iff_card_roots, card_roots_le_derivative, card_roots', natDegree_derivative_le]
+
+protected theorem Splits.iterate_derivative {p : ℝ[X]} (hp : p.Splits) :
+    ∀ n, (derivative^[n] p).Splits
+  | 0 => by simp [hp]
+  | n + 1 => Splits.iterate_derivative hp.derivative n
 
 end Polynomial
