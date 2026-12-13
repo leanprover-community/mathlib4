@@ -214,17 +214,12 @@ theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: 
     (List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length
 -/
 theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
-    ∀ {l : List α}, (l.destutter' R b).length ≤ ((b :: l).destutter' R a).length
-  | [] => by by_cases hab : (R a b) <;> simp_all [Nat.le_succ]
-  | c :: cs => by
-    by_cases hab : R a b
-    case pos => simp [destutter', ite_eq_left hab, Nat.le_succ]
-    obtain hac | hac : R a c ∨ Rᶜ a c := em _
-    · have hbc : ¬Rᶜ b c := mt (_root_.trans hab) (not_not.2 hac)
-      simp [destutter', ite_eq_left hac, ite_eq_left (not_not.1 hbc), ite_eq_right hab]
-    · have hbc : ¬R b c := trans (symm hab) hac
-      simp only [destutter', ite_eq_right hbc, ite_eq_right hac, ite_eq_right hab]
-      exact (length_destutter'_congr cs hab).ge
+    ∀ {l : List α}, (l.destutter' R b).length ≤ ((b :: l).destutter' R a).length := by
+  intro l
+  by_cases hab : R a b
+  · simp [destutter', ite_eq_left hab, Nat.le_succ]
+  · conv => rhs; rw [destutter', ite_eq_right hab]
+    exact (length_destutter'_congr l hab).ge
 
 /-- `List.destutter` on a relation like ≠, whose negation is an equivalence, has length
 monotone under List.cons -/
