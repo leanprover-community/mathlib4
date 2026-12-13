@@ -6,14 +6,17 @@ Authors: Kevin Lacker, Bryan Gin-ge Chen
 module
 
 public import Mathlib.Data.Nat.Prime.Basic
+
 import Mathlib.Data.Int.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lemmas about `Nat.Prime` using `Int`s
 -/
 
 public section
-
 
 open Nat
 

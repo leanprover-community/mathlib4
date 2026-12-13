@@ -5,11 +5,15 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-import Mathlib.Algebra.Order.Interval.Finset.Basic
+public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Combinatorics.Additive.FreimanHom
 public import Mathlib.Order.Interval.Finset.Fin
-public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-public import Mathlib.Algebra.Group.Action.Defs
+
+import Mathlib.Algebra.Order.Interval.Finset.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sets without arithmetic progressions of length three and Roth numbers
@@ -39,7 +43,7 @@ the size of the biggest 3AP-free subset of `{0, ..., n - 1}`.
 
 ## References
 
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 
@@ -215,7 +219,7 @@ end OrderedCancelCommMonoid
 
 section CancelCommMonoidWithZero
 
-variable [CommMonoidWithZero α] [IsCancelMulZero α] [NoZeroDivisors α] {s : Set α} {a : α}
+variable [CommMonoidWithZero α] [IsCancelMulZero α] {s : Set α} {a : α}
 
 lemma ThreeGPFree.smul_set₀ (hs : ThreeGPFree s) (ha : a ≠ 0) : ThreeGPFree (a • s) := by
   rintro _ ⟨b, hb, rfl⟩ _ ⟨c, hc, rfl⟩ _ ⟨d, hd, rfl⟩ h

@@ -5,8 +5,9 @@ Authors: Jireh Loreaux
 -/
 module
 
-import Mathlib.Init
 public import Batteries.Util.LibraryNote
+
+import Mathlib.Init
 
 /-!
 # Documentation concerning the continuous functional calculus
@@ -16,7 +17,6 @@ as the organizational structure within Mathlib.
 -/
 
 public section
-
 
 library_note «continuous functional calculus» /--
 # The continuous functional calculus

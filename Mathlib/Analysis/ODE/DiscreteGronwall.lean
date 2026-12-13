@@ -5,11 +5,12 @@ Authors: Dennj Osele
 -/
 module
 
+public import Mathlib.Analysis.Complex.Trigonometric
+
 import Mathlib.Algebra.Order.Algebra
 import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Analysis.Complex.Order
-public import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.Positivity
 
@@ -27,8 +28,8 @@ inequalities `u (n+1) ≤ c n * u n + b n` and `u (n+1) ≤ (1 + c n) * u n + b 
 
 ## References
 
-* [T. H. Grönwall, *Note on the derivatives with respect to a parameter of the solutions of a
-  system of differential equations*][Gronwall_1919]
+* [T. H. Grönwall, _Note on the derivatives with respect to a parameter of the solutions of a
+  system of differential equations_][Gronwall_1919]
 
 ## See also
 

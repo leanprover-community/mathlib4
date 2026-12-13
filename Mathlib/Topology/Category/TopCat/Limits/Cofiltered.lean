@@ -5,19 +5,21 @@ Authors: Patrick Massot, Kim Morrison, Mario Carneiro, Andrew Yang
 -/
 module
 
-public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.CategoryTheory.Filtered.Basic
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Cofiltered limits in the category of topological spaces
 
-Given a *compatible* collection of topological bases for the factors in a cofiltered limit
-which contain `Set.univ` and are closed under intersections, the induced *naive* collection
+Given a _compatible_ collection of topological bases for the factors in a cofiltered limit
+which contain `Set.univ` and are closed under intersections, the induced _naive_ collection
 of sets in the limit is, in fact, a topological basis.
 -/
 
 public section
-
 
 open TopologicalSpace
 
@@ -27,17 +29,14 @@ open CategoryTheory.Limits
 
 universe u v w
 
-noncomputable section
-
 namespace TopCat
 
 section CofilteredLimit
 
 variable {J : Type v} [Category.{w} J] [IsCofiltered J] (F : J ⥤ TopCat.{max v u}) (C : Cone F)
 
-set_option backward.defeqAttrib.useBackward true in
-/-- Given a *compatible* collection of topological bases for the factors in a cofiltered limit
-which contain `Set.univ` and are closed under intersections, the induced *naive* collection
+/-- Given a _compatible_ collection of topological bases for the factors in a cofiltered limit
+which contain `Set.univ` and are closed under intersections, the induced _naive_ collection
 of sets in the limit is, in fact, a topological basis.
 -/
 theorem isTopologicalBasis_cofiltered_limit (hC : IsLimit C) (T : ∀ j, Set (Set (F.obj j)))

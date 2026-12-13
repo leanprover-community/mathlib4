@@ -23,14 +23,15 @@ namespace Cache.Cli
 
 /-- The named options supported by the CLI. -/
 def knownNamedOpts : List String :=
-  ["repo", "staging-dir", "cache-from", "container", "scope", "unsafe-window", "backend"]
+  ["repo", "staging-dir", "cache-from", "container", "scope", "unsafe-window", "backend",
+    "lake-cache"]
 
 /-- The flag options supported by the CLI. -/
-def knownFlagOpts : List String := ["help", "unsafe"]
+def knownFlagOpts : List String := ["help", "unsafe", "lake-cache"]
 
 /-- Parses an optional `--foo=bar` option. Returns the value for the
 last-mentioned occurrence (so a later `--foo=` overrides an earlier one). -/
-def parseNamedOpt (opt : String) (args : List String) : IO (Option String) := do
+def parseNamedOpt (opt : String) (args : List String) : BaseIO (Option String) := do
   let pref := s!"--{opt}="
   if let some a := args.findRev? (fun a => a.startsWith pref) then
     let val := a.drop pref.length

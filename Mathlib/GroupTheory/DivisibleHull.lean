@@ -6,11 +6,15 @@ Authors: Weiyi Wang
 module
 
 public import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Algebra.Order.Module.Archimedean
 public import Mathlib.Algebra.Order.Monoid.PNat
 public import Mathlib.Basic.Sign.Defs
 public import Mathlib.RingTheory.Localization.FractionRing
+
+import Mathlib.Algebra.Order.Archimedean.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Divisible Hull of an abelian group
@@ -26,7 +30,7 @@ Furthermore, we show that
 * when `M` is a linearly ordered group, `DivisibleHull M` is an ordered `ℚ`-module, and
   `ArchimedeanClass` is preserved.
 
-Despite the name, this file doesn't implement a `DivisibleBy` instance on `DivisibleHull`. This
+Despite the name, this file doesn't implement an `IsDivisibleBy` instance on `DivisibleHull`. This
 should be implemented on `LocalizedModule` in a more general setting (TODO: implement this).
 This file mainly focuses on the specialization to `ℕ` and the linear order property introduced by
 it.
@@ -36,7 +40,6 @@ it.
 * `DivisibleHull M` is the divisible hull of an abelian group.
 * `DivisibleHull.archimedeanClassOrderIso M` is the equivalence between `ArchimedeanClass M` and
   `ArchimedeanClass (DivisibleHull M)`.
-
 -/
 
 @[expose] public section

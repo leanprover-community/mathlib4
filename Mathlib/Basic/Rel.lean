@@ -9,13 +9,16 @@ public import Mathlib.Data.Set.Prod
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relations as sets of pairs
 
 This file provides API to regard relations between `α` and `β` as sets of pairs `Set (α × β)`.
 
 This is in particular useful in the study of uniform spaces, which are topological spaces equipped
-with a *uniformity*, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
+with a _uniformity_, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
 relations.
 
 ## Main declarations
@@ -47,6 +50,7 @@ The function representation is lightweight and has native support from core Lean
 good fit when a relation is primarily applied to two arguments. The set-of-pairs representation is
 useful when the relation itself is manipulated as a mathematical object, as `R` is in the examples
 below, because the standard `Set` API applies directly. For example:
+
 * the inverse relation is the preimage `Prod.swap ⁻¹' R`;
 * transporting a relation along `f : α → γ` and `g : β → δ` is the image
   `(Prod.map f g) '' R`;
@@ -58,15 +62,19 @@ additional expressive power. `SetRel` also provides dedicated relational operati
 notation `○` for composition. (Note that `○` is _not_ function composition `∘`.)
 
 Previously, `SetRel` suffered from the leakage of its definition as
+
 ```
 def SetRel (α β : Type*) := α → β → Prop
 ```
+
 The fact that `SetRel` wasn't an `abbrev` confuses automation.
 But simply making it an `abbrev` would have killed the point of having a separate less see-through
-type to perform relation operations on. So we instead redefined it as
+type to perform relation operations on, so we instead redefined
+
 ```
 abbrev SetRel (α β : Type*) := Set (α × β)
 ```
+
 This extra level of indirection guides automation correctly and prevents (some kinds of) leakage.
 
 Simultaneously, uniform spaces need a theory of relations on a type `α` as elements of
@@ -94,7 +102,7 @@ be considered an implementation detail. -/
 scoped notation:50 a:50 " ~[" R "] " b:50 => (a, b) ∈ R
 
 variable (R) in
-/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is *not* a groupoid inverse. -/
+/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is _not_ a groupoid inverse. -/
 def inv (R : SetRel α β) : SetRel β α := Prod.swap ⁻¹' R
 
 @[simp, grind =] lemma mem_inv : b ~[R.inv] a ↔ a ~[R] b := .rfl
@@ -144,9 +152,11 @@ protected def id : SetRel α α := {(a₁, a₂) | a₁ = a₂}
 -- Not simp because `SetRel.inv_eq_self` already proves it
 lemma inv_id : (.id : SetRel α α).inv = .id := by grind
 
-/-- Composition of relation.
+/--
+Composition of relation.
 
-Note that this follows the `CategoryTheory` order of arguments. -/
+Note that this follows the `CategoryTheory` order of arguments.
+-/
 def comp (R : SetRel α β) (S : SetRel β γ) : SetRel α γ := {(a, c) | ∃ b, a ~[R] b ∧ b ~[S] c}
 
 @[inherit_doc] scoped infixl:62 " ○ " => comp
@@ -320,7 +330,7 @@ lemma image_eq_biUnion : R.image s = ⋃ x ∈ s, {y | x ~[R] y} := by grind [Se
 lemma preimage_eq_biUnion : R.preimage t = ⋃ y ∈ t, {x | x ~[R] y} := by grind [Set.mem_iUnion]
 
 variable (R t) in
-/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related *only*
+/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related _only_
 to elements of `S`. Other generalization of `Function.preimage`. -/
 def core : Set α := {a | ∀ ⦃b⦄, a ~[R] b → b ∈ t}
 
@@ -352,7 +362,27 @@ variable (R s) in
 /-- Restrict the domain of a relation to a subtype. -/
 def restrictDomain : SetRel s β := {(a, b) | ↑a ~[R] b}
 
+variable (R b) in
+/-- The ball of `b : β` with respect to a relation between `α` and `β` is the set of `a : α` related
+to `b`. -/
+def ball : Set α := {a | a ~[R] b}
+
+@[simp, grind =] lemma mem_ball : a ∈ R.ball b ↔ a ~[R] b := .rfl
+
+@[gcongr]
+lemma ball_mono (h : R₁ ⊆ R₂) (b : β) : R₁.ball b ⊆ R₂.ball b := fun _a hab ↦ h hab
+
+variable (R₁ R₂ b) in
+lemma ball_inter : ball (R₁ ∩ R₂) b = ball R₁ b ∩ ball R₂ b := rfl
+
+lemma ball_iInter (R : ι → Set (α × β)) (b : β) : ball (⋂ i, R i) b = ⋂ i, ball (R i) b := by
+  ext; simp
+
 variable {R R₁ R₂ : SetRel α α} {S : SetRel β β} {a b c : α}
+
+@[gcongr only]
+lemma ball_subset_ball_of_comp_subset (hab : a ~[R₁] b) (h : R₁ ○ R₁ ⊆ R₂) :
+    R₁.ball a ⊆ R₂.ball b := fun _c hc ↦ h ⟨a, hc, hab⟩
 
 /-! ### Reflexive relations -/
 
@@ -425,6 +455,7 @@ variable (R) in
 protected abbrev IsSymm : Prop := Std.Symm (· ~[R] ·)
 
 variable (R) in
+@[grind →]
 protected lemma symm [R.IsSymm] (hab : a ~[R] b) : b ~[R] a := symm_of (· ~[R] ·) hab
 
 variable (R) in
@@ -470,6 +501,10 @@ instance isSymm_comp_inv : (R ○ R.inv).IsSymm where
 instance isSymm_inv_comp : (R.inv ○ R).IsSymm := isSymm_comp_inv
 
 instance isSymm_comp_self [R.IsSymm] : (R ○ R).IsSymm := by simpa using R.isSymm_comp_inv
+
+lemma mem_comp_comp {U : SetRel α β} {V : SetRel β γ} {W : SetRel γ δ} {p : α × δ} :
+    p ∈ U ○ V ○ W ↔ (U.inv.ball p.1 ×ˢ W.ball p.2 ∩ V).Nonempty := by
+  grind [Set.nonempty_def, Prod.exists]
 
 lemma prod_subset_comm [R.IsSymm] : s₁ ×ˢ s₂ ⊆ R ↔ s₂ ×ˢ s₁ ⊆ R := by
   rw [← R.inv_eq_self, SetRel.inv, ← Set.image_subset_iff, Set.image_swap_prod, ← SetRel.inv,
@@ -551,8 +586,8 @@ variable (R) in
 abbrev IsWellFounded : Prop := WellFounded (· ~[R] ·)
 
 variable (R S) in
-/-- A relation homomorphism with respect to a given pair of relations `R` and `S` s is a function
-`f : α → β` such that `a ~[R] b → f a ~[s] f b`. -/
+/-- A relation homomorphism with respect to a given pair of relations `R` and `S` is a function
+`f : α → β` such that `a ~[R] b → f a ~[S] f b`. -/
 abbrev Hom := (· ~[R] ·) →r (· ~[S] ·)
 
 end SetRel
@@ -588,16 +623,8 @@ theorem Equiv.graph_inv (f : α ≃ β) : (f.symm : β → α).graph = SetRel.in
 
 lemma SetRel.exists_graph_eq_iff (R : SetRel α β) :
     (∃! f, Function.graph f = R) ↔ ∀ a, ∃! b, a ~[R] b := by
-  constructor
-  · rintro ⟨f, rfl, _⟩ x
-    simp
-  intro h
-  choose f hf using fun x ↦ (h x).exists
-  refine ⟨f, ?_, by grind⟩
-  ext ⟨a, b⟩
-  constructor
-  · grind
-  · exact (h _).unique (hf _)
+  rw [Function.graph_injective.existsUnique_iff_exists, forall_existsUnique_iff]
+  simp [Set.ext_iff, iff_comm]
 
 namespace Set
 
@@ -612,7 +639,9 @@ theorem preimage_eq_core (f : α → β) (s : Set β) : f ⁻¹' s = (Function.g
 
 end Set
 
-/-- A shorthand for `α → β → Prop`.
+/--
+A shorthand for `α → β → Prop`.
 
-Consider using `SetRel` instead if you want extra API for relations. -/
+Consider using `SetRel` instead if you want extra API for relations.
+-/
 abbrev Rel (α β : Sort*) : Sort _ := α → β → Prop

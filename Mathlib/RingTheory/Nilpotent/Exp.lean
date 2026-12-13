@@ -5,11 +5,15 @@ Authors: Janos Wolosz
 -/
 module
 
-import Mathlib.Algebra.Module.BigOperators
-import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
+
+import Mathlib.Algebra.Module.BigOperators
+import Mathlib.Data.Nat.Cast.Field
 import Mathlib.Tactic.FieldSimp
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Exponential map on algebras

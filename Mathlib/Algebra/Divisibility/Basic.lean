@@ -7,9 +7,13 @@ Neil Strickland, Aaron Anderson, Re'em Melamed-Katz
 module
 
 public import Mathlib.Algebra.Group.Opposite
-public import Mathlib.Tactic.Common
-import Batteries.Tactic.SeqFocus
 public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.Common
+
+import Batteries.Tactic.SeqFocus
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Divisibility
@@ -33,7 +37,6 @@ divisibility, divides
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 

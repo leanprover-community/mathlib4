@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals against peak functions
 
@@ -311,7 +314,7 @@ theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_measure_n
           _ ≤ ∫ y in s, c y ^ n ∂μ :=
             setIntegral_mono_set (I n) (J n) (Eventually.of_forall inter_subset_right)
       simp_rw [φ, ← div_eq_inv_mul, div_pow, div_div]
-      have := ENNReal.toReal_pos (hμ v v_open x₀_v).ne'
+      have : 0 < μ.real (v ∩ s) := ENNReal.toReal_pos (hμ v v_open x₀_v).ne'
         ((measure_mono inter_subset_right).trans_lt hs.measure_lt_top).ne
       gcongr
       · exact hnc _ hx.1
@@ -338,7 +341,8 @@ theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_measure_n
   convert! this
   simp_rw [φ, ← smul_smul, integral_smul]
 
-/-- If a continuous function `c` realizes its maximum at a unique point `x₀` in a compact set `s`,
+/--
+If a continuous function `c` realizes its maximum at a unique point `x₀` in a compact set `s`,
 then the sequence of functions `(c x) ^ n / ∫ (c x) ^ n` is a sequence of peak functions
 concentrating around `x₀`. Therefore, `∫ (c x) ^ n * g / ∫ (c x) ^ n` converges to `g x₀` if `g` is
 integrable on `s` and continuous at `x₀`.

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie algebras of associative algebras
 
@@ -32,7 +35,6 @@ lie algebra, ring commutator, adjoint action
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -75,7 +77,7 @@ specifically we can build two mathematically-different `bracket A A`s:
 2. `(@LieRingModule.ofAssociativeModule A _ A _ _).toBracket` which says `⁅a, b⁆ = a • b`
   (and thus `⁅a, b⁆ = a * b`)
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev LieRingModule.ofAssociativeModule : LieRingModule A M where
   bracket := (· • ·)
   add_lie := add_smul
@@ -106,11 +108,13 @@ section AssociativeRepresentation
 
 variable {M : Type w} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A representation of an associative algebra `A` is also a representation of `A`, regarded as a
+/--
+A representation of an associative algebra `A` is also a representation of `A`, regarded as a
 Lie algebra via the ring commutator.
 
 See the comment at `LieRingModule.ofAssociativeModule` for why the possibility `M = A` means
-this cannot be a global instance. -/
+this cannot be a global instance.
+-/
 theorem LieModule.ofAssociativeModule : LieModule R A M where
   smul_lie := smul_assoc
   lie_smul := smul_algebra_smul_comm
@@ -179,9 +183,11 @@ variable (R : Type u) (L : Type v) (M : Type w)
 variable [CommRing R] [LieRing L] [LieAlgebra R L] [AddCommGroup M] [Module R M]
 variable [LieRingModule L M] [LieModule R L M]
 
-/-- A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
+/--
+A Lie module yields a Lie algebra morphism into the linear endomorphisms of the module.
 
-See also `LieModule.toModuleHom`. -/
+See also `LieModule.toModuleHom`.
+-/
 @[simps]
 def LieModule.toEnd : L →ₗ⁅R⁆ Module.End R M where
   toFun x :=
@@ -219,7 +225,7 @@ open Function
 
 namespace LieModule
 
-/-- A Lie module is *faithful* if the associated map `L → End M` is injective. -/
+/-- A Lie module is _faithful_ if the associated map `L → End M` is injective. -/
 @[mk_iff]
 class IsFaithful : Prop where
   injective_toEnd : Injective <| toEnd R L M
@@ -260,7 +266,6 @@ end LieModule
 
 end IsFaithful
 
-
 section
 
 open LieAlgebra LieModule
@@ -272,7 +277,7 @@ lemma LieSubmodule.coe_toEnd_pow (N : LieSubmodule R L M) (x : L) (y : N) (n : �
     ((toEnd R L N x ^ n) y : M) = (toEnd R L M x ^ n) y := by
   induction n generalizing y with
   | zero => rfl
-  | succ n ih => simp only [pow_succ', Module.End.mul_apply, ih, LieSubmodule.coe_toEnd]
+  | succ n ih => simp only [pow_succ', mul_apply_eq_comp, ih, LieSubmodule.coe_toEnd]
 
 lemma LieSubalgebra.coe_ad (H : LieSubalgebra R L) (x y : H) :
     (ad R H x y : L) = ad R L x y := rfl
@@ -302,7 +307,7 @@ lemma LieModule.toEnd_pow_lie (x y : L) (z : M) (n : ℕ) :
   | succ n ih =>
     rw [Finset.sum_antidiagonal_choose_succ_nsmul
       (fun i j ↦ ⁅((ad R L x) ^ i) y, ((φ x) ^ j) z⁆) n]
-    simp only [pow_succ', Module.End.mul_apply, ih, map_sum, map_nsmul,
+    simp only [pow_succ', mul_apply_eq_comp, ih, map_sum, map_nsmul,
       toEnd_lie, nsmul_add, sum_add_distrib]
     rw [add_comm, add_left_cancel_iff, sum_congr rfl]
     rintro ⟨i, j⟩ hij
@@ -360,7 +365,7 @@ theorem toEnd_restrict_eq_toEnd (h := N.toEnd_comp_subtype_mem x) :
 
 lemma mapsTo_pow_toEnd_sub_algebraMap {φ : R} {k : ℕ} {x : L} :
     MapsTo ((toEnd R L M x - algebraMap R (Module.End R M) φ) ^ k) N N := by
-  rw [Module.End.coe_pow]
+  rw [FunLike.coe_pow_eq_iterate]
   exact MapsTo.iterate (fun m hm ↦ N.sub_mem (N.lie_mem hm) (N.smul_mem _ hm)) k
 
 end LieSubmodule

@@ -10,12 +10,15 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.Hom.Basic
 public import Mathlib.Algebra.Order.Monoid.Multiset
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Multiset.Powerset
 public import Mathlib.Tactic.Bound.Attribute
 
 import Mathlib.Algebra.Order.Monoid.OrderDual
+import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Big operators on a finset in ordered groups
@@ -114,7 +117,7 @@ variable {f g : ι → N} {s t : Finset ι}
 /-- In an ordered commutative monoid, if each factor `f i` of one finite product is less than or
 equal to the corresponding factor `g i` of another finite product, then
 `∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`. -/
-@[to_additive (attr := gcongr)]
+@[to_additive (attr := gcongr, to_dual self)]
 theorem prod_le_prod [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
   Multiset.prod_map_le_prod_map f g h
 
@@ -698,7 +701,7 @@ theorem exists_lt_one_of_prod_one_of_exists_ne_one [IsOrderedMonoid M] (f : ι �
 
 variable [IsOrderedCancelMonoid M]
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem exists_le_of_prod_le (hs : s.Nonempty) (Hle : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i) :
     ∃ i ∈ s, f i ≤ g i := by
   contrapose! Hle with Hlt
@@ -814,9 +817,6 @@ theorem finsetSum_eq_sup_iff_disjoint [DecidableEq α] {i : Finset β} {f : β �
     simp_rw [← disjoint_finsetSum_left, ← disjoint_finsetSum_right, disjoint_comm, ← and_assoc,
       and_self_iff]
     exact add_eq_union_left_of_le (Finset.sup_le fun x hx => le_sum_of_mem (mem_map_of_mem f hx))
-
-@[deprecated (since := "2026-04-08")]
-alias finset_sum_eq_sup_iff_disjoint := finsetSum_eq_sup_iff_disjoint
 
 theorem sup_powerset_len [DecidableEq α] (x : Multiset α) :
     (Finset.sup (Finset.range (card x + 1)) fun k => x.powersetCard k) = x.powerset := by

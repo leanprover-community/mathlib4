@@ -6,6 +6,7 @@ Authors: Jeremy Tan
 module
 
 public import Mathlib.Analysis.Complex.Basic
+
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Positivity
@@ -31,7 +32,6 @@ left with angle less than `π`.
 -/
 
 @[expose] public section
-
 
 open Filter Finset
 

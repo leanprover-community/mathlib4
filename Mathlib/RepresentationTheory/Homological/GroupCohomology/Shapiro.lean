@@ -5,8 +5,11 @@ Authors: Amelia Livingston
 -/
 module
 
-public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Coinduced
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Shapiro's lemma for group cohomology

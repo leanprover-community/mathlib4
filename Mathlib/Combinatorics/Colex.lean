@@ -8,8 +8,9 @@ module
 public import Mathlib.Algebra.Order.Ring.GeomSum
 public import Mathlib.Data.Finset.Slice
 public import Mathlib.Data.Nat.BitIndices
-import Mathlib.Order.SupClosed
 public import Mathlib.Order.UpperLower.Closure
+
+import Mathlib.Order.SupClosed
 
 /-!
 # Colexicographic order
@@ -40,6 +41,7 @@ fixed size. For example, for size 3, the colex order on ℕ starts
 ## See also
 
 Related files are:
+
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Data.Pi.Lex`: Lexicographic order on `Πₗ i, α i`.
 * `Order.PSigma`: Lexicographic order on `Σ' i, α i`.
@@ -523,12 +525,6 @@ theorem lt_geomSum_of_mem {a : ℕ} (hn : 2 ≤ n) (hi : a ∈ s) : a < ∑ i �
 @[simp] theorem sum_toFinset_bitIndices_two_pow (n : ℕ) :
     ∑ i ∈ n.bitIndices.toFinset, 2 ^ i = n := by
   simp [List.sum_toFinset _ Nat.bitIndices_sorted.nodup]
-
-@[deprecated (since := "2026-05-15")] alias toFinset_bitIndices_twoPowSum :=
-  toFinset_bitIndices_sum_two_pow
-
-@[deprecated (since := "2026-05-15")] alias twoPowSum_toFinset_bitIndices :=
-  sum_toFinset_bitIndices_two_pow
 
 /-- The equivalence between `ℕ` and `Finset ℕ` that maps `∑ i ∈ s, 2^i` to `s`. -/
 @[simps] def equivBitIndices : ℕ ≃ Finset ℕ where
