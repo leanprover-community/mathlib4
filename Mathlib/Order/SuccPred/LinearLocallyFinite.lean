@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Fintype.Pigeonhole
-public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.SuccPred.Archimedean
 
 import Mathlib.Data.Finset.Max
+import Mathlib.Logic.Encodable.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Linear locally finite orders
 
 We prove that a `LinearOrder` which is a `LocallyFiniteOrder` also verifies
+
 * `SuccOrder`
 * `PredOrder`
 * `IsSuccArchimedean`
@@ -35,6 +39,7 @@ Furthermore, we show that there is an `OrderIso` between such an order and a sub
 ## Main results
 
 Results about linear locally finite orders:
+
 * `LinearLocallyFiniteOrder.SuccOrder`: a linear locally finite order has a successor function.
 * `LinearLocallyFiniteOrder.PredOrder`: a linear locally finite order has a predecessor
   function.
@@ -45,6 +50,7 @@ Results about linear locally finite orders:
 * `countable_of_linear_succ_pred_arch` : a succ-archimedean linear order is countable.
 
 About `toZ`:
+
 * `orderIsoRangeToZOfLinearSuccPredArch`: `toZ` defines an `OrderIso` between `ι` and its
   range.
 * `orderIsoNatOfLinearSuccPredArch`: if the order has a bot but no top, `toZ` defines an
@@ -310,18 +316,9 @@ theorem injective_toZ : Function.Injective (toZ i0) :=
 theorem toZ_le_toZ {i j : ι} : toZ i0 i ≤ toZ i0 j ↔ i ≤ j :=
   toZ_strictMono.le_iff_le
 
-@[deprecated (since := "2026-05-07")]
-alias toZ_le_iff := toZ_le_toZ
-
-@[deprecated toZ_le_toZ +typeChanged (since := "2026-05-06")]
-alias ⟨le_of_toZ_le, toZ_mono⟩ := toZ_le_toZ
-
 @[simp]
 theorem toZ_lt_toZ {i j : ι} : toZ i0 i < toZ i0 j ↔ i < j :=
   toZ_strictMono.lt_iff_lt
-
-@[deprecated (since := "2026-05-07")]
-alias toZ_lt_iff := toZ_lt_toZ
 
 @[simp]
 theorem toZ_inj {i j : ι} : toZ i0 i = toZ i0 j ↔ i = j :=

@@ -5,10 +5,14 @@ Authors: Judith Ludwig, Christian Merten
 -/
 module
 
-public import Mathlib.Algebra.FiveLemma
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import Mathlib.RingTheory.Flat.Tensor
+
+import Mathlib.Algebra.FiveLemma
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adic completion as tensor product
@@ -19,18 +23,18 @@ In this file we examine properties of the natural map
 
 We show (in the `AdicCompletion` namespace):
 
-- `ofTensorProduct_bijective_of_pi_of_fintype`: it is an isomorphism if `M = R^n`.
-- `ofTensorProduct_surjective_of_finite`: it is surjective, if `M` is a finite `R`-module.
-- `ofTensorProduct_bijective_of_finite_of_isNoetherian`: it is an isomorphism if `R` is Noetherian
+* `ofTensorProduct_bijective_of_pi_of_fintype`: it is an isomorphism if `M = R^n`.
+* `ofTensorProduct_surjective_of_finite`: it is surjective, if `M` is a finite `R`-module.
+* `ofTensorProduct_bijective_of_finite_of_isNoetherian`: it is an isomorphism if `R` is Noetherian
   and `M` is a finite `R`-module.
 
 As a corollary we obtain
 
-- `flat_of_isNoetherian`: the adic completion of a Noetherian ring `R` is `R`-flat.
+* `flat_of_isNoetherian`: the adic completion of a Noetherian ring `R` is `R`-flat.
 
 ## TODO
 
-- Show that `ofTensorProduct` is an isomorphism for any finite free `R`-module over an arbitrary
+* Show that `ofTensorProduct` is an isomorphism for any finite free `R`-module over an arbitrary
   ring. This is mostly composing with the isomorphism to `R^n` and checking that the diagram
   commutes.
 -/
@@ -364,7 +368,7 @@ lemma tensor_map_id_left_injective_of_injective (hf : Function.Injective f) :
     Function.Injective (AlgebraTensorModule.map LinearMap.id f :
         AdicCompletion I R ⊗[R] M →ₗ[AdicCompletion I R] AdicCompletion I R ⊗[R] N) := by
   rw [tensor_map_id_left_eq_map I f]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, EmbeddingLike.comp_injective,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, EmbeddingLike.comp_injective,
     EquivLike.injective_comp]
   exact map_injective I hf
 

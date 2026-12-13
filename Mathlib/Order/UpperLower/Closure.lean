@@ -10,6 +10,9 @@ public import Mathlib.Order.UpperLower.Principal
 
 import Mathlib.Order.Minimal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Upper and lower closures
 
@@ -64,7 +67,7 @@ protected theorem IsUpperSet.upperClosure (hs : IsUpperSet s) : ↑(upperClosure
 
 @[to_dual (attr := simp)]
 protected theorem UpperSet.upperClosure (s : UpperSet α) : upperClosure (s : Set α) = s :=
-  SetLike.coe_injective s.2.upperClosure
+  SetLike.coe_injective s.upper'.upperClosure
 
 @[to_dual (attr := simp)]
 theorem upperClosure_image (f : α ≃o β) :

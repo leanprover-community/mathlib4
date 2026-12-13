@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Renaming variables of polynomials
 
@@ -22,22 +25,21 @@ which modifies the set of variables.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ α : Type*` (indexing the variables)
+* `σ τ α : Type*` (indexing the variables)
 
-+ `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
+* `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `r : R` elements of the coefficient ring
+* `r : R` elements of the coefficient ring
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ α`
+* `p : MvPolynomial σ α`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -188,7 +190,7 @@ lemma coeff_killCompl {s} :
     rw [killCompl_monomial]
     split_ifs with h
     · simp [← (Finsupp.mapDomain_injective hf).eq_iff, u.mapDomain_comapDomain _ hf h]
-    · simp only [coeff_zero, Finsupp.zero_apply, coeff_monomial, right_eq_ite_iff]
+    · simp only [coeff_zero, zero_apply, coeff_monomial, right_eq_ite_iff]
       intro rfl
       contrapose! h
       apply subset_trans <| SetLike.coe_subset_coe.mpr Finsupp.mapDomain_support
@@ -236,9 +238,10 @@ section
 variable (f : R →+* S) (k : σ → τ) (g : τ → S) (p : MvPolynomial σ R)
 
 theorem eval₂_rename : (rename k p).eval₂ f g = p.eval₂ f (g ∘ k) := by
-  apply MvPolynomial.induction_on p <;>
-    · intros
-      simp [*]
+  apply MvPolynomial.induction_on p
+  all_goals
+    intros
+    simp [*]
 
 theorem eval_rename (g : τ → R) (p : MvPolynomial σ R) : eval g (rename k p) = eval (g ∘ k) p :=
   eval₂_rename _ _ _ _
@@ -255,21 +258,24 @@ lemma aeval_comp_rename [Algebra R S] :
 
 theorem rename_eval₂ (g : τ → MvPolynomial σ R) :
     rename k (p.eval₂ C (g ∘ k)) = (rename k p).eval₂ C (rename k ∘ g) := by
-  apply MvPolynomial.induction_on p <;>
-    · intros
-      simp [*]
+  apply MvPolynomial.induction_on p
+  all_goals
+    intros
+    simp [*]
 
 theorem rename_prod_mk_eval₂ (j : τ) (g : σ → MvPolynomial σ R) :
     rename (Prod.mk j) (p.eval₂ C g) = p.eval₂ C fun x => rename (Prod.mk j) (g x) := by
-  apply MvPolynomial.induction_on p <;>
-    · intros
-      simp [*]
+  apply MvPolynomial.induction_on p
+  all_goals
+    intros
+    simp [*]
 
 theorem eval₂_rename_prod_mk (g : σ × τ → S) (i : σ) (p : MvPolynomial τ R) :
     (rename (Prod.mk i) p).eval₂ f g = eval₂ f (fun j => g (i, j)) p := by
-  apply MvPolynomial.induction_on p <;>
-    · intros
-      simp [*]
+  apply MvPolynomial.induction_on p
+  all_goals
+    intros
+    simp [*]
 
 theorem eval_rename_prod_mk (g : σ × τ → R) (i : σ) (p : MvPolynomial τ R) :
     eval g (rename (Prod.mk i) p) = eval (fun j => g (i, j)) p :=
@@ -308,8 +314,8 @@ theorem exists_finset_rename₂ (p₁ p₂ : MvPolynomial σ R) :
   obtain ⟨s₂, q₂, rfl⟩ := exists_finset_rename p₂
   classical
     use s₁ ∪ s₂
-    use rename (fun x ↦ ⟨x, Finset.subset_union_left x.2⟩) q₁
-    use rename (fun x ↦ ⟨x, Finset.subset_union_right x.2⟩) q₂
+    use rename (fun x ↦ ⟨x, Finset.subset_union_left x.property⟩) q₁
+    use rename (fun x ↦ ⟨x, Finset.subset_union_right x.property⟩) q₂
     constructor <;> simp [Function.comp_def]
 
 /-- Every polynomial is a polynomial in finitely many variables. -/
@@ -322,11 +328,13 @@ theorem exists_fin_rename (p : MvPolynomial σ R) :
   rw [← rename_rename, rename_rename e]
   simp only [Function.comp_def, Equiv.symm_apply_apply, rename_rename]
 
-/-- Every polynomial in `σ ⊕ τ` is a polynomial in all of the variables from `σ` and finitely
+/--
+Every polynomial in `σ ⊕ τ` is a polynomial in all of the variables from `σ` and finitely
 many of the variables from `τ`.
 
 Unlike `exists_finset_rename`, which compacts the whole variable type, the variables from `σ`
-are left untouched. -/
+are left untouched.
+-/
 theorem exists_finset_right_rename (p : MvPolynomial (σ ⊕ τ) R) :
     ∃ (t : Finset τ) (q : MvPolynomial (σ ⊕ t) R), p = q.rename (Sum.map id (↑)) := by
   obtain ⟨s, q, rfl⟩ := p.exists_finset_rename
@@ -339,11 +347,13 @@ theorem exists_finset_right_rename (p : MvPolynomial (σ ⊕ τ) R) :
   congr
   aesop
 
-/-- Every polynomial in `σ ⊕ τ` is a polynomial in finitely many of the variables from `σ` and
+/--
+Every polynomial in `σ ⊕ τ` is a polynomial in finitely many of the variables from `σ` and
 all of the variables from `τ`.
 
 Unlike `exists_finset_rename`, which compacts the whole variable type, the variables from `τ`
-are left untouched. -/
+are left untouched.
+-/
 theorem exists_finset_left_rename (p : MvPolynomial (σ ⊕ τ) R) :
     ∃ (t : Finset σ) (q : MvPolynomial (t ⊕ τ) R), p = q.rename (Sum.map (↑) id) := by
   obtain ⟨t, q, hq⟩ := (p.rename <| Equiv.sumComm σ τ).exists_finset_right_rename
@@ -353,12 +363,14 @@ theorem exists_finset_left_rename (p : MvPolynomial (σ ⊕ τ) R) :
   congr
   aesop
 
-/-- Every polynomial in `σ ⊕ τ` is a polynomial in all of the variables from `σ` and finitely
+/--
+Every polynomial in `σ ⊕ τ` is a polynomial in all of the variables from `σ` and finitely
 many of the variables from `τ`.
 
 Unlike `exists_fin_rename`, which reindexes the whole variable type along an injection
 `Fin n → σ ⊕ τ`, the variables from `σ` are left untouched: only the right summand is
-compacted. -/
+compacted.
+-/
 theorem exists_fin_right_rename (p : MvPolynomial (σ ⊕ τ) R) :
     ∃ (n : ℕ) (f : Fin n → τ) (_hf : Injective f) (q : MvPolynomial (σ ⊕ Fin n) R),
       p = q.rename (Sum.map id f) := by
@@ -370,12 +382,14 @@ theorem exists_fin_right_rename (p : MvPolynomial (σ ⊕ τ) R) :
   congr
   aesop
 
-/-- Every polynomial in `σ ⊕ τ` is a polynomial in finitely many of the variables from `σ` and
+/--
+Every polynomial in `σ ⊕ τ` is a polynomial in finitely many of the variables from `σ` and
 all of the variables from `τ`.
 
 Unlike `exists_fin_rename`, which reindexes the whole variable type along an injection
 `Fin n → σ ⊕ τ`, the variables from `τ` are left untouched: only the left summand is
-compacted. -/
+compacted.
+-/
 theorem exists_fin_left_rename (p : MvPolynomial (σ ⊕ τ) R) :
     ∃ (n : ℕ) (f : Fin n → σ) (_hf : Injective f) (q : MvPolynomial (Fin n ⊕ τ) R),
       p = q.rename (Sum.map f id) := by
@@ -403,7 +417,7 @@ theorem coeff_rename_mapDomain (f : σ → τ) (hf : Injective f) (φ : MvPolyno
     rw [rename_monomial, coeff_monomial, coeff_monomial]
     simp only [(Finsupp.mapDomain_injective hf).eq_iff]
   | add =>
-    simp only [*, map_add, coeff_add, Finsupp.add_apply]
+    simp [*]
 
 @[simp]
 theorem coeff_rename_embDomain (f : σ ↪ τ) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) :

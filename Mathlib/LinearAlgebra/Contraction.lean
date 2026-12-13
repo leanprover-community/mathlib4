@@ -17,6 +17,7 @@ some basic properties of these maps.
 
 It also constructs linear equivalences between tensor products of hom modules and hom modules of
 tensor products:
+
 * `lTensorHomEquivHomLTensor`: `P ⊗ Hom(M, Q) ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `rTensorHomEquivHomRTensor`: `Hom(M, P) ⊗ Q ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `TensorProduct.homTensorHomEquiv`: `Hom(M, P) ⊗ Hom(N, Q) ≃ₗ Hom(M ⊗ N, P ⊗ Q)` for `M`, `N`
@@ -134,7 +135,7 @@ theorem toMatrix_dualTensorHom {m : Type*} {n : Type*} [Fintype m] [Finite n] [D
   by_cases hij : i = i' ∧ j = j'
   · simp [LinearMap.toMatrix_apply, hij]
   · rw [and_iff_not_or_not, Classical.not_not] at hij
-    rcases hij with hij | hij <;> simp [LinearMap.toMatrix_apply, Finsupp.single_eq_pi_single, hij]
+    rcases hij with hij | hij <;> simp [LinearMap.toMatrix_apply, Finsupp.coe_single, hij]
 
 section
 
@@ -145,8 +146,8 @@ private theorem finite_projective_of_one_mem_range_dualTensorHom :
     Module.Finite R M ∧ Projective R M := by
   have ⟨t, eq⟩ := h
   obtain ⟨s, rfl⟩ := TensorProduct.exists_finset t
-  let f : (s → R) →ₗ[R] M := Fintype.linearCombination R (·.1.2)
-  have : f ∘ₗ pi (·.1.1) = 1 := by
+  let f : (s → R) →ₗ[R] M := Fintype.linearCombination R (·.val.2)
+  have : f ∘ₗ pi (·.val.1) = 1 := by
     ext; simp [f, ← eq, Fintype.linearCombination_apply, ← s.sum_coe_sort]
   exact ⟨.of_surjective f (surjective_of_comp_eq_id _ _ this), .of_split _ f this⟩
 
@@ -404,7 +405,8 @@ section
 variable [Module.Finite R M] [Module.Finite R N] [Projective R M] [Projective R N]
 
 variable (R M N) in
-/-- A linear equivalence between `Dual M ⊗ Dual N` and `Dual (M ⊗ N)` when `M` and `N` are finite
+/--
+A linear equivalence between `Dual M ⊗ Dual N` and `Dual (M ⊗ N)` when `M` and `N` are finite
 projective modules. It sends `f ⊗ g` to the composition of `TensorProduct.map f g` with the natural
 isomorphism `R ⊗ R ≃ R`.
 

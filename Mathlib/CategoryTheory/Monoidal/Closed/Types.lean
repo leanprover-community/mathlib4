@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cartesian closure of Type
 
@@ -18,7 +21,6 @@ Note this implies that the category of presheaves on a small category `C` is Car
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

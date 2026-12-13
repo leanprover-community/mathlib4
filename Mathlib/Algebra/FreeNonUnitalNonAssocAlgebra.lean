@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Free
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free algebras
 
@@ -24,7 +27,7 @@ Note that elsewhere we have a construction of the free unital, associative algeb
   * `FreeNonUnitalNonAssocAlgebra.lift`
   * `FreeNonUnitalNonAssocAlgebra.of`
 
-## Implementation details
+## Implementation notes
 
 We construct the free algebra as the magma algebra, with coefficients in `R`, of the free magma on
 `X`. However we regard this as an implementation detail and thus deliberately omit the lemmas

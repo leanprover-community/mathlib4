@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerSeries.Evaluation
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Substitutions in power series
 
 A (possibly multivariate) power series can be substituted into
@@ -71,9 +74,11 @@ protected theorem HasSubst.X (t : τ) :
     HasSubst (MvPowerSeries.X t : MvPowerSeries τ S) := by
   simp [HasSubst]
 
-/-- The univariate `X : R⟦X⟧` can be substituted in power series
+/--
+The univariate `X : R⟦X⟧` can be substituted in power series
 
-This lemma is added because `simp` doesn't find it from `HasSubst.X`. -/
+This lemma is added because `simp` doesn't find it from `HasSubst.X`.
+-/
 protected theorem HasSubst.X' : HasSubst (X : R⟦X⟧) :=
   HasSubst.X _
 
@@ -105,7 +110,6 @@ variable {f g : MvPowerSeries τ R}
 theorem HasSubst.add (hf : HasSubst f) (hg : HasSubst g) :
     HasSubst (f + g) :=
   (Commute.all _ _).isNilpotent_add hf hg
-
 
 theorem HasSubst.mul_left (hf : HasSubst f) :
     HasSubst (f * g) := by
@@ -176,10 +180,12 @@ theorem coe_substAlgHom (ha : HasSubst a) :
   MvPowerSeries.coe_substAlgHom ha.const
 
 attribute [local instance] DiscreteTopology.instContinuousSMul in
-/-- Rewrite `PowerSeries.substAlgHom` as `PowerSeries.aeval`.
+/--
+Rewrite `PowerSeries.substAlgHom` as `PowerSeries.aeval`.
 
 Its use is discouraged because it introduces a topology and might lead
-into awkward comparisons. -/
+into awkward comparisons.
+-/
 theorem substAlgHom_eq_aeval
     [UniformSpace R] [DiscreteUniformity R] [UniformSpace S] [DiscreteUniformity S]
     (ha : HasSubst a) :
@@ -446,21 +452,23 @@ def substInvFun : ℕ → R
   | 0 => 0
   | 1 => ⅟(P.coeff 1)
   | n + 1 => - ⅟(P.coeff 1) *
-      (coeff (n + 1) (P.subst (∑ i : Fin (n + 1), C (substInvFun i.1) * X ^ i.1)))
+      (coeff (n + 1) (P.subst (∑ i : Fin (n + 1), C (substInvFun i.val) * X ^ i.val)))
 
-/-- Given a power series `P = u • X + O(X²)` with `u` invertible,
+/--
+Given a power series `P = u • X + O(X²)` with `u` invertible,
 this is the power series `Q` such that `P(Q(X)) = X`. See `PowerSeries.subst_substInv_right`.
 
-See also `PowerSeries.substInvOfIsUnit` for a variant using `IsUnit`. -/
+See also `PowerSeries.substInvOfIsUnit` for a variant using `IsUnit`.
+-/
 noncomputable
 def substInv : PowerSeries R := .mk (substInvFun P)
 
 include hP in
 lemma coeff_subst_sum_C_substInvFun_mul_X_pow_sub_X (n : ℕ) :
-    coeff n (P.subst (∑ i : Fin (n + 1), C (substInvFun P i.1) * X ^ i.1) - X) = 0 := by
+    coeff n (P.subst (∑ i : Fin (n + 1), C (substInvFun P i.val) * X ^ i.val) - X) = 0 := by
   obtain (_ | _ | n) := n
   · rw [map_sub, coeff_subst']
-    · simp +contextual [finsum_eq_single (a := 0), substInvFun, zero_pow_eq, hP]
+    · simp [finsum_eq_single (a := 0), substInvFun, zero_pow_eq, hP]
     · simp [substInvFun, HasSubst]
   · rw [map_sub, coeff_subst']
     · rw [finsum_eq_single (a := 1)]
@@ -469,7 +477,7 @@ lemma coeff_subst_sum_C_substInvFun_mul_X_pow_sub_X (n : ℕ) :
     · simp [HasSubst, X, substInvFun]
   · rw [Fin.sum_univ_castSucc]
     simp only [Fin.val_castSucc, Fin.val_last, map_sub, substInvFun]
-    generalize hB : ∑ i : Fin (n + 2), C (substInvFun P i) * X ^ i.1 = B
+    generalize hB : ∑ i : Fin (n + 2), C (substInvFun P i) * X ^ i.val = B
     have hB' : B.constantCoeff = 0 := by simp [← hB, zero_pow_eq, substInvFun]
     simp only [neg_mul, map_neg, map_mul, coeff_X, Nat.add_eq_right, Nat.add_eq_zero_iff,
       one_ne_zero, and_false, ↓reduceIte, sub_zero]
@@ -499,7 +507,7 @@ lemma coeff_subst_sum_C_substInvFun_mul_X_pow_sub_X (n : ℕ) :
             rw [coeff_subst']
             · rfl
             · simp [HasSubst, ← PowerSeries.constantCoeff.eq_def, hB']
-          · simp +contextual
+          · simp
         · refine .subset (Set.finite_Iio (n + 3)) fun i ↦ ?_
           obtain ⟨B, rfl⟩ : X ∣ B := by rwa [X_dvd_iff]
           simp +contextual [mul_pow, coeff_X_pow_mul', Nat.lt_succ_iff]
@@ -514,7 +522,7 @@ lemma subst_substInv_right :
   rw [map_sub, sub_eq_zero] at this
   rw [← this, coeff_subst', coeff_subst']
   · congr! 3 with m
-    generalize hB : (∑ i : Fin (n + 1), C (substInvFun P ↑i) * X ^ i.1) = B
+    generalize hB : (∑ i : Fin (n + 1), C (substInvFun P ↑i) * X ^ i.val) = B
     have : X ^ (n + 1) ∣ mk (substInvFun P) - B := by
       rw [X_pow_dvd_iff]
       intro m hm
@@ -554,11 +562,13 @@ section IsUnit
 
 variable (P : R⟦X⟧) (hP : P.constantCoeff = 0) (hP' : IsUnit (P.coeff 1))
 
-/-- Given a power series `P = u • X + O(X²)` with `u` is an unit in ring `R`,
+/--
+Given a power series `P = u • X + O(X²)` with `u` is an unit in ring `R`,
 this is the power series `Q` such that `P(Q(X)) = X`.
 See `PowerSeries.subst_substInvOfIsUnit_right`.
 
-See also `PowerSeries.substInv` for a variant using `Invertible`. -/
+See also `PowerSeries.substInv` for a variant using `Invertible`.
+-/
 noncomputable
 def substInvOfIsUnit : PowerSeries R :=
   letI := hP'.invertible

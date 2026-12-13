@@ -18,7 +18,6 @@ This defines `LinOrd`, the category of linear orders with monotone maps.
 
 @[expose] public section
 
-
 open CategoryTheory
 
 universe u
@@ -69,7 +68,6 @@ lemma coe_id {X : LinOrd} : (𝟙 X : X → X) = id := rfl
 
 lemma coe_comp {X Y Z : LinOrd} {f : X ⟶ Y} {g : Y ⟶ Z} : (f ≫ g : X → Z) = g ∘ f := rfl
 
-@[simp]
 lemma forget_map {X Y : LinOrd} (f : X ⟶ Y) :
     (forget LinOrd).map f = (f : _ → _) := rfl
 
@@ -130,13 +128,13 @@ instance : Inhabited LinOrd :=
 
 instance hasForgetToLat : HasForget₂ LinOrd Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom (OrderHomClass.toLatticeHom _ _ f.hom)
+  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
 
 /-- Constructs an equivalence between linear orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : LinOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

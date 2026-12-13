@@ -30,7 +30,6 @@ TODO: define distributive categories, and show that they satisfy `MonoCoprod`, s
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u
@@ -117,12 +116,10 @@ include hc hc₁ hc₂
 /-- Given a family of objects `X : I₁ ⊕ I₂ → C`, a cofan of `X`, and two colimit cofans
 of `X ∘ Sum.inl` and `X ∘ Sum.inr`, this is a cofan for `c₁.pt` and `c₂.pt` whose
 point is `c.pt`. -/
-@[simp]
-def binaryCofanSum : BinaryCofan c₁.pt c₂.pt :=
+abbrev binaryCofanSum : BinaryCofan c₁.pt c₂.pt :=
   BinaryCofan.mk (Cofan.IsColimit.desc hc₁ (fun i₁ => c.inj (Sum.inl i₁)))
     (Cofan.IsColimit.desc hc₂ (fun i₂ => c.inj (Sum.inr i₂)))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The binary cofan `binaryCofanSum c c₁ c₂ hc₁ hc₂` is colimit. -/
 def isColimitBinaryCofanSum : IsColimit (binaryCofanSum c c₁ c₂ hc₁ hc₂) :=
   BinaryCofan.IsColimit.mk _ (fun f₁ f₂ => Cofan.IsColimit.desc hc (fun i => match i with
@@ -164,35 +161,34 @@ section
 
 variable [MonoCoprod C] {I J : Type*} (X : I → C) (ι : J → I)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma mono_of_injective_aux (hι : Function.Injective ι) (c : Cofan X) (c₁ : Cofan (X ∘ ι))
     (hc : IsColimit c) (hc₁ : IsColimit c₁)
-    (c₂ : Cofan (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.1))
+    (c₂ : Cofan (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.val))
     (hc₂ : IsColimit c₂) : Mono (Cofan.IsColimit.desc hc₁ (fun i => c.inj (ι i))) := by
   classical
   let e := ((Equiv.ofInjective ι hι).sumCongr (Equiv.refl _)).trans (Equiv.Set.sumCompl _)
   refine mono_binaryCofanSum_inl' (Cofan.mk c.pt (fun i' => c.inj (e i'))) _ _ ?_
-    hc₁ hc₂ _ (by simp [e])
+    hc₁ hc₂ _ (fun j ↦ Cofan.IsColimit.fac hc₁ _ j)
   exact IsColimit.ofIsoColimit ((IsColimit.ofCoconeEquiv (Cocone.equivalenceOfReindexing
-    (Discrete.equivalence e) (Iso.refl _))).symm hc) (Cocone.ext (Iso.refl _))
+    (Discrete.equivalence e) (Iso.refl _))).symm hc) (Cocone.ext (Iso.refl _) (fun j ↦ by
+      simp [Cofan.inj]))
 
 variable (hι : Function.Injective ι) (c : Cofan X) (c₁ : Cofan (X ∘ ι))
   (hc : IsColimit c) (hc₁ : IsColimit c₁)
 include hι
 
 include hc in
-lemma mono_of_injective [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.1)] :
+lemma mono_of_injective [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.val)] :
     Mono (Cofan.IsColimit.desc hc₁ (fun i => c.inj (ι i))) :=
   mono_of_injective_aux X ι hι c c₁ hc hc₁ _ (colimit.isColimit _)
 
 lemma mono_of_injective' [HasCoproduct (X ∘ ι)] [HasCoproduct X]
-    [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.1)] :
+    [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.val)] :
     Mono (Sigma.desc (f := X ∘ ι) (fun j => Sigma.ι X (ι j))) :=
   mono_of_injective X ι hι _ _ (colimit.isColimit _) (colimit.isColimit _)
 
 lemma mono_map'_of_injective [HasCoproduct (X ∘ ι)] [HasCoproduct X]
-    [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.1)] :
+    [HasCoproduct (fun (k : ((Set.range ι)ᶜ : Set I)) => X k.val)] :
     Mono (Sigma.map' ι (fun j => 𝟙 ((X ∘ ι) j))) := by
   convert mono_of_injective' X ι hι
   apply Sigma.hom_ext
@@ -207,7 +203,7 @@ section
 variable [MonoCoprod C] {I : Type*} (X : I → C)
 
 lemma mono_inj (c : Cofan X) (h : IsColimit c) (i : I)
-    [HasCoproduct (fun (k : ((Set.range (fun _ : Unit ↦ i))ᶜ : Set I)) => X k.1)] :
+    [HasCoproduct (fun (k : ((Set.range (fun _ : Unit ↦ i))ᶜ : Set I)) => X k.val)] :
     Mono (Cofan.inj c i) := by
   let ι : Unit → I := fun _ ↦ i
   have hι : Function.Injective ι := fun _ _ _ ↦ rfl
@@ -215,7 +211,7 @@ lemma mono_inj (c : Cofan X) (h : IsColimit c) (i : I)
     (Cofan.IsColimit.mk _ (fun s => s.inj ()))
 
 instance mono_ι [HasCoproduct X] (i : I)
-    [HasCoproduct (fun (k : ((Set.range (fun _ : Unit ↦ i))ᶜ : Set I)) => X k.1)] :
+    [HasCoproduct (fun (k : ((Set.range (fun _ : Unit ↦ i))ᶜ : Set I)) => X k.val)] :
     Mono (Sigma.ι X i) :=
   mono_inj X _ (colimit.isColimit _) i
 
