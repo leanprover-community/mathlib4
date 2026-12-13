@@ -21,7 +21,7 @@ universe u uK uΓ
 variable {k : Type uK} [Field k]
   {Γ : Type uΓ} [LinearOrderedCommGroupWithZero Γ] (v : Valuation k Γ)
 
-/-- "Truncate" a given field element `x` at a precision `γ`. Analagous to `HahnSeries.truncLT`.
+/-- "Truncate" a given field element `x` at a precision `γ`. Analogous to `HahnSeries.truncLT`.
 Two elements have the same truncation iff they differ by an element of valuation `≤ γ`. -/
 def trunc (γ : v.ValueGroup₀) (x : k) : k :=
   (QuotientAddGroup.mk' (v.restrict.leAddSubgroup γ) x).out
@@ -38,9 +38,9 @@ theorem trunc_eq_of_le (γ : v.ValueGroup₀) {x y : k} (hxy : v.restrict (x - y
   rw [eq_comm, Quotient.out_inj, QuotientAddGroup.mk'_eq_mk']
   exact ⟨x - y, by simpa using hxy, by simp⟩
 
-/-- The `γ`-th "coefficient" of `x` is defined as the residue of `(x - trunc x γ) / c`,
+/-- The `γ`-th "coefficient" of `x` is defined as the residue of `(x - trunc v γ x) / c`,
 where `c` is an arbitrarily chosen element of `k` of valuation equal to `γ`
-(but the choice of `c` is made independent of `x`). Analagous to `HahnSeries.coeff`.
+(but the choice of `c` is made independent of `x`). Analogous to `HahnSeries.coeff`.
 Two elements with the same truncation have the same coefficient
 iff they differ by an element of valuation `< γ`. -/
 def coeff (x : k) (γ : v.ValueGroup₀) : IsLocalRing.ResidueField v.valuationSubring :=
