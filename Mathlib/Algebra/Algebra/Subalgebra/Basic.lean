@@ -675,12 +675,12 @@ theorem range_val : S.val.range = S :=
 
 This is the subalgebra version of `Submodule.inclusion`, or `Subring.inclusion` -/
 def inclusion {S T : Subalgebra R A} (h : S ≤ T) : S →ₐ[R] T where
-  toFun := Set.inclusion h
-  map_one' := rfl
-  map_add' _ _ := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  commutes' _ := rfl
+  toFun := Set.inclusion (SetLike.coe_subset_coe.mpr h)
+  map_one' := by rfl
+  map_add' _ _ := by rfl
+  map_mul' _ _ := by rfl
+  map_zero' := by rfl
+  commutes' _ := by rfl
 
 variable {S T U} (h : S ≤ T)
 
