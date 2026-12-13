@@ -129,7 +129,7 @@ theorem IsMatching.cardinalMk_verts (h : M.IsMatching) :
     ← image_coe_edgeSet_coe, Cardinal.mk_image_eq <| Sym2.map.injective Subtype.val_injective]
 
 theorem IsMatching.encard_verts (h : M.IsMatching) : M.verts.encard = 2 * M.edgeSet.encard := by
-  simp [← Set.toENat_cardinalMk, h.cardinalMk_verts]
+  simp [← ENat.card_coe_set_eq, ← Cardinal.toENat_mk, h.cardinalMk_verts]
 
 theorem IsMatching.ncard_verts (h : M.IsMatching) : M.verts.ncard = 2 * M.edgeSet.ncard := by
   simp [Set.ncard_def, h.encard_verts]
