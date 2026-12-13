@@ -224,8 +224,8 @@ theorem support_formPerm_of_nodup (l : List α) (h : Nodup l) (h' : ∀ x : α, 
 
 @[deprecated support_formPerm_of_nodup +typeChanged (since := "2026-12-05")]
 theorem support_formPerm_of_nodup' (l : List α) (h : Nodup l) (h' : ∀ x : α, l ≠ [x]) :
-    { x | formPerm l x ≠ x } = l.toFinset := by
-  rw [coe_toFinset, ← support_formPerm_of_nodup l h h', support_def]
+    { x | formPerm l x ≠ x } = l.toFinset :=
+  l.coe_toFinset ▸ (formPerm l).support_def ▸ support_formPerm_of_nodup l h h'
 
 theorem supportFinset_formPerm_of_nodup [Fintype α] (l : List α) (h : Nodup l)
     (h' : ∀ x : α, l ≠ [x]) :
