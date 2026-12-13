@@ -1233,8 +1233,8 @@ lemma norm_lt_norm_iff_mulValuation_lt {x y : ℚ_[p]} :
 
 lemma mulValuation_le_one_iff_norm_le_one {x : ℚ_[p]} :
     mulValuation x ≤ 1 ↔ ‖x‖ ≤ 1 := by
-  rw [← not_lt, ← not_lt, not_iff_not]
-  simpa using (norm_lt_norm_iff_mulValuation_lt (x := 1) (y := x)).symm
+  simpa using
+    le_iff_le_iff_lt_iff_lt.mpr (norm_lt_norm_iff_mulValuation_lt (x := 1) (y := x)).symm
 
 /-- The additive `p`-adic valuation on `ℚ_[p]`, as an `addValuation`. -/
 def addValuation : AddValuation ℚ_[p] (WithTop ℤ) :=

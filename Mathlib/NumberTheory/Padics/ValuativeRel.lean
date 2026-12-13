@@ -6,7 +6,6 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.NumberTheory.Padics.PadicIntegers
-public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 
 import Mathlib.RingTheory.Valuation.RankOne
@@ -82,15 +81,14 @@ lemma valuation_le_one_iff_norm_le_one {x : ℚ_[p]} :
 
 lemma integers : Valuation.Integers (ValuativeRel.valuation ℚ_[p]) ℤ_[p] where
   hom_inj _ _ := PadicInt.ext
-  map_le_one x := valuation_le_one_iff_norm_le_one.mpr x.2
+  map_le_one x := valuation_le_one_iff_norm_le_one.mpr x.property
   exists_of_le_one {r} hr := ⟨⟨r, valuation_le_one_iff_norm_le_one.mp hr⟩, rfl⟩
 
 /-- The valuative relation on `ℤ_[p]`, pulled back from `ℚ_[p]` along the inclusion. -/
 noncomputable instance : ValuativeRel ℤ_[p] :=
   .ofValuation (mulValuation.comap (algebraMap ℤ_[p] ℚ_[p]))
 
-instance : (mulValuation.comap (algebraMap ℤ_[p] ℚ_[p])).Compatible where
-  vle_iff_le _ _ := Iff.rfl
+instance : (mulValuation.comap (algebraMap ℤ_[p] ℚ_[p])).Compatible := .ofValuation _
 
 instance : ValuativeExtension ℤ_[p] ℚ_[p] where
   vle_iff_vle := Iff.rfl
