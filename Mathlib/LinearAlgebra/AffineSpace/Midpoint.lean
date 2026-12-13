@@ -85,11 +85,11 @@ theorem Equiv.pointReflection_midpoint_right (x y : P) :
 
 theorem midpoint_vsub_midpoint (p₁ p₂ p₃ p₄ : P) :
     midpoint R p₁ p₂ -ᵥ midpoint R p₃ p₄ = midpoint R (p₁ -ᵥ p₃) (p₂ -ᵥ p₄) :=
-  lineMap_vsub_lineMap _ _ _ _ _
+  lineMap_vsub_lineMap ..
 
 theorem midpoint_vadd_midpoint (v v' : V) (p p' : P) :
     midpoint R v v' +ᵥ midpoint R p p' = midpoint R (v +ᵥ p) (v' +ᵥ p') :=
-  lineMap_vadd_lineMap _ _ _ _ _
+  lineMap_vadd_lineMap ..
 
 theorem midpoint_eq_iff {x y z : P} : midpoint R x y = z ↔ pointReflection R z x = y :=
   eq_comm.trans

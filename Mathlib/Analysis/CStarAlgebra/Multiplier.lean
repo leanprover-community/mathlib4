@@ -56,7 +56,6 @@ separately.
 
 @[expose] public section
 
-
 open NNReal ContinuousLinearMap MulOpposite
 
 universe u v
@@ -378,7 +377,6 @@ theorem algebraMap_snd (k : 𝕜) : (algebraMap 𝕜 𝓜(𝕜, A) k).snd = alge
 ### Star structure
 -/
 
-
 section Star
 
 variable [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [NormedStarGroup A]
@@ -487,7 +485,6 @@ In addition, we prove that `𝓜(𝕜, A)` is a normed algebra, and, when `A` is
 that `𝓜(𝕜, A)` is also a C⋆-algebra. Moreover, in this case, for `a : 𝓜(𝕜, A)`,
 `‖a‖ = ‖a.fst‖ = ‖a.snd‖`. -/
 
-
 /-- The normed group structure is inherited as the pullback under the ring monomorphism
 `DoubleCentralizer.toProdMulOppositeHom : 𝓜(𝕜, A) →+* (A →L[𝕜] A) × (A →L[𝕜] A)ᵐᵒᵖ`. -/
 noncomputable instance : NormedRing 𝓜(𝕜, A) :=
@@ -565,7 +562,7 @@ theorem norm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖ = ‖a.snd‖ := by
   exact le_antisymm (h0 _ _ h1) (h0 _ _ h2)
 
 theorem nnNorm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖₊ = ‖a.snd‖₊ :=
-  Subtype.ext <| norm_fst_eq_snd a
+  Nonneg.ext <| norm_fst_eq_snd a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fst_eq_snd := nnNorm_fst_eq_snd
 
@@ -578,13 +575,13 @@ theorem norm_snd (a : 𝓜(𝕜, A)) : ‖a.snd‖ = ‖a‖ := by rw [← norm_
 
 @[simp]
 theorem nnNorm_fst (a : 𝓜(𝕜, A)) : ‖a.fst‖₊ = ‖a‖₊ :=
-  Subtype.ext (norm_fst a)
+  Nonneg.ext (norm_fst a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fst := nnNorm_fst
 
 @[simp]
 theorem nnNorm_snd (a : 𝓜(𝕜, A)) : ‖a.snd‖₊ = ‖a‖₊ :=
-  Subtype.ext (norm_snd a)
+  Nonneg.ext (norm_snd a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_snd := nnNorm_snd
 

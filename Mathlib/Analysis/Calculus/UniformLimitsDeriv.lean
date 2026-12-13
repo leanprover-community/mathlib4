@@ -23,6 +23,7 @@ _uniformly_. The formal statement appears as `hasFDerivAt_of_tendstoLocallyUnifo
        `f' : ℕ → E → (E →L[𝕜] G)` on a neighborhood of `x`,
     2. the functions `f` converge at `x`, and
     3. the derivatives `f'` form a Cauchy sequence uniformly on a neighborhood of `x`,
+
   then the `f` form a Cauchy sequence _uniformly_ on a neighborhood of `x`
 * `hasFDerivAt_of_tendstoUniformlyOnFilter` : Suppose (1), (2), and (3) above are true. Let
   `g` (resp. `g'`) be the limiting function of the `f` (resp. `g'`). Then `f'` is the derivative of
@@ -96,7 +97,6 @@ uniform convergence, limits of derivatives
 
 public section
 
-
 open Filter
 
 open scoped uniformity Filter Topology
@@ -166,7 +166,8 @@ theorem uniformCauchySeqOnFilter_of_fderiv (hf' : UniformCauchySeqOnFilter f' l 
           by simp,
           fun {n} hn {y} _ => by simpa [norm_sub_rev, dist_eq_norm] using ht' _ hn.1 _ hn.2⟩
 
-/-- A variant of the second fundamental theorem of calculus (FTC-2): If a sequence of functions
+/--
+A variant of the second fundamental theorem of calculus (FTC-2): If a sequence of functions
 between real or complex normed spaces are differentiable on a ball centered at `x`, they
 form a Cauchy sequence _at_ `x`, and their derivatives are Cauchy uniformly on the ball, then the
 functions form a uniform Cauchy sequence on the ball.
@@ -441,7 +442,6 @@ section deriv
 
 In this section, we provide `deriv` equivalents of the `fderiv` lemmas in the previous section.
 -/
-
 
 variable {ι : Type*} {l : Filter ι} {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [NormedAddCommGroup G]
