@@ -13,15 +13,18 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # SubMulActions on complements of invariant subsets
 
 Given a `MulAction` of `G` on `α` and `s : Set α`,
 
-- `SubMulAction.ofFixingSubgroup` is the action
+* `SubMulAction.ofFixingSubgroup` is the action
   of `FixingSubgroup G s` on the complement `sᶜ` of `s`.
 
-- We define equivariant maps that relate various of these `SubMulAction`s
+* We define equivariant maps that relate various of these `SubMulAction`s
   and permit to manipulate them in a relatively smooth way:
 
   * `SubMulAction.ofFixingSubgroup_equivariantMap`:
@@ -63,7 +66,6 @@ Given a `MulAction` of `G` on `α` and `s : Set α`,
   * `SubMulAction.ofFixingSubgroup.append`: appends
     an enumeration of `ofFixingSubgroup M s` at the end
     of an enumeration of `s`, as an equivariant map.
-
 -/
 
 @[expose] public section
@@ -476,7 +478,7 @@ theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
     (hs : IsPretransitive (fixingSubgroup M s) (ofFixingSubgroup M s))
     {g : M} (ha : s ∪ g • s ≠ ⊤) :
     IsPretransitive (fixingSubgroup M (s ∩ g • s)) (ofFixingSubgroup M (s ∩ g • s)) := by
-  rw [Ne, Set.top_eq_univ, ← Set.compl_empty_iff, ← Ne, ← Set.nonempty_iff_ne_empty] at ha
+  rw [Ne, Set.top_eq_univ, ← Set.compl_empty_iff, ← Ne, Set.ne_empty_iff_nonempty] at ha
   obtain ⟨a, ha⟩ := ha
   rw [Set.compl_union] at ha
   have ha' : a ∈ (s ∩ g • s)ᶜ := by

@@ -14,7 +14,7 @@ public import Mathlib.Order.Hom.Basic
 
 Apply a function to an equality or inequality in either a local hypothesis or the goal.
 
-## Future work
+## TODO
 
 Using the `mono` tactic, we can attempt to automatically discharge `Monotone f` goals.
 -/
@@ -144,7 +144,7 @@ def applyFunTarget (f : Term) (using? : Option Term) (g : MVarId) : TacticM (Lis
     return ng.mvarId! :: gs
   let gty ← whnfR (← instantiateMVars (← g.getType))
   match gty.getAppFnArgs with
-  | (``Not, #[p]) => match p.getAppFnArgs with
+  | (``Not, #[p]) => match p.cleanupAnnotations.getAppFnArgs with
     | (``Eq, #[_, _, _]) => handle ``ne_of_apply_ne
     | _ => applyFunTargetFailure f
   | (``LE.le, _)
@@ -198,7 +198,6 @@ Apply a function to an equality or inequality in either a local hypothesis or th
 * If the goal is `a ≤ b` (or similarly for `a < b`), and `f` is actually an `OrderIso`,
   `apply_fun f` will replace the goal with `f a ≤ f b`.
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
-
 
 Typical usage is:
 ```lean
