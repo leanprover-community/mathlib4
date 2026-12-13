@@ -500,3 +500,27 @@ theorem IsStarProjection.two_mul_sub_one_mem_unitary {R : Type*} [Ring R] [StarR
     hp.isSelfAdjoint.star_eq, star_one, mul_sub, mul_add,
     sub_mul, add_mul, hp.isIdempotentElem.eq, one_mul, add_sub_cancel_right,
     mul_one, sub_sub_cancel, and_self]
+
+theorem IsStarProjection.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
+    (hu : u ∈ unitary R) (hp : IsStarProjection p) : IsStarProjection (u * p * star u) where
+  isIdempotentElem := by
+    rw [isIdempotentElem_iff]
+    have hp' : p * p = p := hp.isIdempotentElem.eq
+    calc u * p * star u * (u * p * star u)
+        = u * p * (star u * u) * p * star u := by simp only [mul_assoc]
+      _ = u * p * 1 * p * star u := by rw [Unitary.star_mul_self_of_mem hu]
+      _ = u * (p * p) * star u := by simp only [mul_assoc, mul_one]
+      _ = u * p * star u := by rw [hp']
+  isSelfAdjoint := hp.isSelfAdjoint.conjugate u
+
+theorem IsStarProjection.conjugate_iff {R : Type*} [Monoid R] [StarMul R] {u p : R}
+    (hu : u ∈ unitary R) : IsStarProjection (u * p * star u) ↔ IsStarProjection p := by
+  refine ⟨fun h => ?_, fun h => h.conjugate hu⟩
+  have h2 : IsStarProjection (star u * (u * p * star u) * u) := by
+    simpa only [star_star] using h.conjugate (Unitary.star_mem hu)
+  have h3 : star u * (u * p * star u) * u = p := by
+    calc star u * (u * p * star u) * u
+        = (star u * u) * p * (star u * u) := by simp only [mul_assoc]
+      _ = 1 * p * 1 := by rw [Unitary.star_mul_self_of_mem hu]
+      _ = p := by simp
+  rwa [h3] at h2
