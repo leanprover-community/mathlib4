@@ -304,8 +304,8 @@ section ae
 /-- Given a predicate on `β` and `Set α` where both `α` and `β` are measurable spaces, if the
 predicate holds for almost every `x : β` and
 
-- `∅ : Set α`
-- a family of sets generating the σ-algebra of `α`
+* `∅ : Set α`
+* a family of sets generating the σ-algebra of `α`
 
 Moreover, if for almost every `x : β`, the predicate is closed under complements and countable
 disjoint unions, then the predicate holds for almost every `x : β` and all measurable sets of `α`.

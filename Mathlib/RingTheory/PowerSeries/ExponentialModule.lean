@@ -10,10 +10,13 @@ public import Mathlib.RingTheory.PowerSeries.Substitution
 
 import Mathlib.Tactic.Ring.NamePowerVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Exponential module of a commutative ring
 
 Let `R` be a commutative ring. The exponential module of `R` is the set of all power series
-`f : R⟦X⟧` that are *exponential* or *of exponential type*, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
+`f : R⟦X⟧` that are _exponential_ or _of exponential type_, i.e.,  `f (X₀ + X₁) = f X₀ * f X₁`
 where `X₀` and `X₁` are two indeterminates, and `f(0) = 1`. It is an abelian group under
 multiplication, and an `R`-module under rescaling.
 

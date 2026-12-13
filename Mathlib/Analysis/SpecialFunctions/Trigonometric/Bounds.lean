@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial bounds for trigonometric functions
 

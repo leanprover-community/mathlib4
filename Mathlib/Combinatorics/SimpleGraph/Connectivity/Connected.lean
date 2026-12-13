@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connectivity of simple graphs
 
@@ -46,7 +49,7 @@ variable (G : SimpleGraph V) (G' : SimpleGraph V') (G'' : SimpleGraph V'')
 
 /-! ## `Reachable` and `Connected` -/
 
-/-- Two vertices are *reachable* if there is a walk between them.
+/-- Two vertices are _reachable_ if there is a walk between them.
 This is equivalent to `Relation.ReflTransGen` of `G.Adj`.
 See `SimpleGraph.reachable_iff_reflTransGen`. -/
 def Reachable (u v : V) : Prop := Nonempty (G.Walk u v)
@@ -851,7 +854,7 @@ lemma Preconnected.exists_adj_of_nontrivial [Nontrivial V] {G : SimpleGraph V} (
 section BridgeEdges
 variable {u v : V} {e : Sym2 V}
 
-/-- An edge of a graph is a *bridge* if without it, its incident vertices
+/-- An edge of a graph is a _bridge_ if without it, its incident vertices
 are not reachable from one another. -/
 def IsBridge (G : SimpleGraph V) (e : Sym2 V) : Prop :=
   Sym2.lift ⟨fun v w ↦ ¬ (G.deleteEdges {e}).Reachable v w, by simp [reachable_comm]⟩ e

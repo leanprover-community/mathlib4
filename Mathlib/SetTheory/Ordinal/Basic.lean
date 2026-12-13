@@ -253,9 +253,9 @@ theorem liftOnWellOrder_type {δ : Sort v} (f : ∀ (α) [LinearOrder α] [WellF
 For `Ordinal`:
 
 * less-equal is defined such that well orders `r` and `s` satisfy `type r ≤ type s` if there exists
-  a function embedding `r` as an *initial* segment of `s`.
+  a function embedding `r` as an _initial_ segment of `s`.
 * less-than is defined such that well orders `r` and `s` satisfy `type r < type s` if there exists
-  a function embedding `r` as a *principal* segment of `s`.
+  a function embedding `r` as a _principal_ segment of `s`.
 
 Note that most of the relevant results on initial and principal segments are proved in the
 `Mathlib/Order/InitialSeg.lean` file.

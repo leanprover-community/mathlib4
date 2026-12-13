@@ -95,7 +95,7 @@ input parameter types. For example:
 * `HasLimitsOfSize.{v₁, u₁} (C : Type u) [Category.{v} C]` — the shape universes `v₁, u₁`
   are not determined by `C`
 * `Small.{w} (α : Type v)` — the target universe `w` is not determined by `α`
-  (but `v` is determined by `α`, so `v` *is* an output)
+  (but `v` is determined by `α`, so `v` _is_ an output)
 * `Functor.IsContinuous.{t} (F) (J) (K)` — the sheaf type universe `t` is not determined
   by `F`, `J`, `K`
 * `UnivLE.{u, v}` — has no input parameters at all
@@ -106,7 +106,7 @@ resolution cache keys. This means that queries differing only in such a universe
 cache entry — the first result found is reused.
 
 This is correct when the universe truly is determined by the inputs (e.g., `v` in
-`Small.{w} (α : Type v)`), but incorrect when the universe is part of the *question*
+`Small.{w} (α : Type v)`), but incorrect when the universe is part of the _question_
 (e.g., `v` in `Category.{v} C`). Cache collisions cause "stuck at solving universe constraint"
 errors or silent misresolution.
 

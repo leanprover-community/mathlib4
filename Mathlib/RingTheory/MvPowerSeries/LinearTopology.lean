@@ -9,12 +9,15 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 
 import Mathlib.RingTheory.Ideal.Quotient.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Linear topology on the ring of multivariate power series
 
-- `MvPowerSeries.LinearTopology.basis`: the ideals of the ring of multivariate power series
+* `MvPowerSeries.LinearTopology.basis`: the ideals of the ring of multivariate power series
   all coefficients the exponent of which is smaller than some bound vanish.
 
-- `MvPowerSeries.LinearTopology.hasBasis_nhds_zero` :
+* `MvPowerSeries.LinearTopology.hasBasis_nhds_zero` :
   the two-sided ideals from `MvPowerSeries.LinearTopology.basis` form a basis
   of neighborhoods of `0` if the topology of `R` is (left and right) linear.
 

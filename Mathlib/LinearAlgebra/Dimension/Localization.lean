@@ -18,8 +18,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 ## Main statements
 
-- `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-- `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
+* `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
+* `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
 -/
 
 public section

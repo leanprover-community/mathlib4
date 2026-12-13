@@ -167,10 +167,10 @@ Utility for sections in a fibre bundle: if an expression `e` is a section
 `s : Π x : M, V x` as a dependent function, convert it to a non-dependent function into the total
 space. This handles the cases of
 
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -235,10 +235,10 @@ open Elab in
 Elaborator for sections in a fibre bundle: converts a section `s : Π x : M, V x` as a dependent
 function to a non-dependent function into the total space. This handles the cases of
 
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This elaborator searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -377,17 +377,17 @@ set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
 
-- the model with corners on the total space of a vector bundle
-- the model with corners on the tangent space of a manifold
-- a model with corners on a manifold, or on its underlying model space
-- a closed interval of real numbers (including the unit interval)
-- Euclidean space, Euclidean half-space and Euclidean quadrants
-- a metric sphere in a real or complex inner product space
-- the units of a normed algebra
-- the complex upper half plane
-- a space of continuous k-linear maps
-- the trivial model `𝓘(𝕜, E)` on a normed space
-- if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
+* the model with corners on the total space of a vector bundle
+* the model with corners on the tangent space of a manifold
+* a model with corners on a manifold, or on its underlying model space
+* a closed interval of real numbers (including the unit interval)
+* Euclidean space, Euclidean half-space and Euclidean quadrants
+* a metric sphere in a real or complex inner product space
+* the units of a normed algebra
+* the complex upper half plane
+* a space of continuous k-linear maps
+* the trivial model `𝓘(𝕜, E)` on a normed space
+* if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.

@@ -11,6 +11,9 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Witt polynomials
 
@@ -51,8 +54,8 @@ In this file we use the following notation
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section

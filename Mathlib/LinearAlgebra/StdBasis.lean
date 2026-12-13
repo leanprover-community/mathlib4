@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The standard basis
 
@@ -94,8 +97,7 @@ theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (
   simp only [Pi.basis, LinearEquiv.trans_apply, Finsupp.sigmaFinsuppLEquivPiFinsupp_symm_apply,
     LinearEquiv.piCongrRight]
   dsimp
-  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, Finsupp.zero_apply,
-    Finsupp.single_eq_of_ne]
+  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, zero_apply, Finsupp.single_eq_of_ne]
   rintro ⟨⟩
   contradiction
 
@@ -131,6 +133,14 @@ theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x 
 @[simp]
 theorem basisFun_equivFun : (Pi.basisFun R η).equivFun = LinearEquiv.refl _ _ :=
   Basis.equivFun_ofEquivFun _
+
+variable {R η} in
+@[simp]
+theorem _root_.Module.Basis.equiv_piBasisFun [AddCommMonoid M] [Module R M] {η' : Type*}
+    (b : Basis η' R M) (e : η' ≃ η) :
+    b.equiv (Pi.basisFun R η) e = (b.reindex e).equivFun := by
+  classical
+  exact b.ext' fun i ↦ by simp [Finsupp.coe_single]
 
 variable {η}
 

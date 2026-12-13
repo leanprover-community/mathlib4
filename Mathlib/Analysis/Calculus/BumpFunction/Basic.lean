@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinitely smooth "bump" functions
 
@@ -60,9 +63,9 @@ variable {E X : Type*}
 /-- `f : ContDiffBump c`, where `c` is a point in a normed vector space, is a
 bundled smooth function such that
 
-- `f` is equal to `1` in `Metric.closedBall c f.rIn`;
-- `support f = Metric.ball c f.rOut`;
-- `0 ≤ f x ≤ 1` for all `x`.
+* `f` is equal to `1` in `Metric.closedBall c f.rIn`;
+* `support f = Metric.ball c f.rOut`;
+* `0 ≤ f x ≤ 1` for all `x`.
 
 The structure `ContDiffBump` contains the data required to construct the function:
 real numbers `rIn`, `rOut`, and proofs of `0 < rIn < rOut`. The function itself is available through

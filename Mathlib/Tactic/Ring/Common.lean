@@ -17,14 +17,14 @@ Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
 
 More precisely, expressions of the following form are supported:
 
-- constants (non-negative integers)
-- variables
-- coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
-- addition of expressions
-- multiplication of expressions (`a * b`)
-- scalar multiplication of expressions (`r • a`)
-- exponentiation of expressions (the exponent must have type `ℕ`)
-- subtraction and negation of expressions (if the base is a full ring)
+* constants (non-negative integers)
+* variables
+* coefficients (living in `BaseType`; for `ring` this is a rational embedded into the semiring)
+* addition of expressions
+* multiplication of expressions (`a * b`)
+* scalar multiplication of expressions (`r • a`)
+* exponentiation of expressions (the exponent must have type `ℕ`)
+* subtraction and negation of expressions (if the base is a full ring)
 
 The extension to exponents means that something like `2 * 2^n * b = b * 2^(n+1)` can be proved,
 even though it is not strictly speaking an equation in the language of commutative rings.
@@ -38,11 +38,11 @@ the normalised version.
 
 The outline of the file:
 
-- Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
+* Define a mutual inductive family of types `ExSum`, `ExProd`, `ExBase`,
   which can represent expressions with `+`, `*`, `^` and some parametric `BaseType`.
   The mutual induction ensures that associativity and distributivity are applied,
   by restricting which kinds of subexpressions appear as arguments to the various operators.
-- Represent addition, multiplication and exponentiation in the `ExSum` type,
+* Represent addition, multiplication and exponentiation in the `ExSum` type,
   thus allowing us to map expressions to `ExSum` (the `eval` function drives this).
   We apply associativity and distributivity of the operators here (helped by `Ex*` types)
   and commutativity as well (by sorting the subterms; unfortunately not helped by anything).
@@ -50,10 +50,10 @@ The outline of the file:
 
 There are some details we glossed over which make the plan more complicated:
 
-- The order on atoms is not initially obvious.
+* The order on atoms is not initially obvious.
   We construct a list containing them in order of initial appearance in the expression,
   then use the index into the list as a key to order on.
-- For `pow`, the exponent must be a natural number, while the base can be any semiring `α`.
+* For `pow`, the exponent must be a natural number, while the base can be any semiring `α`.
   We swap out operations for the base ring `α` with those for the exponent ring `ℕ`
   as soon as we deal with exponents. Unfortunately this has to be done with a separate inductive
   type due to universe issues outlined later in this file.
