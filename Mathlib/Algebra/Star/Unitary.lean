@@ -513,4 +513,3 @@ theorem IsIdempotentElem.conjugate {R : Type*} [Monoid R] [StarMul R] {u p : R}
   rw [isIdempotentElem_iff] at hp ⊢
   rw [mul_assoc (u * p), ← mul_assoc (star u), ← mul_assoc (star u),
     Unitary.star_mul_self_of_mem hu, one_mul, ← mul_assoc, mul_assoc u, hp]
-
