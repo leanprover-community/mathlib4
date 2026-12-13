@@ -7,7 +7,11 @@ module
 
 public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.FiniteSupport.Defs
+public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Data.Multiset.Find
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Type of functions with finite support
@@ -19,10 +23,8 @@ on `α` except on a finite set.
 Functions with finite support are used (at least) in the following parts of the library:
 
 * `MonoidAlgebra R M` and `AddMonoidAlgebra R M` are defined as `M →₀ R`;
-
 * polynomials and multivariate polynomials are defined as `AddMonoidAlgebra`s, hence they use
   `Finsupp` under the hood;
-
 * the linear combination of a family of vectors `v i` with coefficients `f i` (as used, e.g., to
   define linearly independent family `LinearIndependent`) is defined as a map
   `Finsupp.linearCombination : (ι → M) → (ι →₀ R) →ₗ[R] M`.
@@ -57,11 +59,8 @@ We also use the following convention for `Type*` variables in this file
 
 * `α`, `β`: types with no additional structure that appear as the first argument to `Finsupp`
   somewhere in the statement;
-
 * `ι` : an auxiliary index type;
-
 * `M`, `N`, `O`: types with `Zero` or `(Add)(Comm)Monoid` structure;
-
 * `G`, `H`: groups (commutative or not, multiplicative or additive);
 
 ## Implementation notes
@@ -101,7 +100,6 @@ namespace Finsupp
 
 /-! ### Basic declarations about `Finsupp` -/
 
-
 section Basic
 
 variable [Zero M]
@@ -139,10 +137,13 @@ theorem coe_mk (f : α → M) (s : Finset α) (h : ∀ a, a ∈ s ↔ f a ≠ 0)
 instance instZero : Zero (α →₀ M) :=
   ⟨⟨∅, 0, fun _ => ⟨fun h ↦ (notMem_empty _ h).elim, fun H => (H rfl).elim⟩⟩⟩
 
-@[simp, norm_cast] lemma coe_zero : ⇑(0 : α →₀ M) = 0 := rfl
+instance : IsZeroApply (α →₀ M) where
 
-@[grind =]
-theorem zero_apply {a : α} : (0 : α →₀ M) a = 0 :=
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-12-11")]
+lemma coe_zero : ⇑(0 : α →₀ M) = 0 := rfl
+
+@[deprecated zero_apply +typeChanged (since := "2026-12-11")]
+protected theorem zero_apply {a : α} : (0 : α →₀ M) a = 0 :=
   rfl
 
 @[simp, grind =]
@@ -165,7 +166,7 @@ theorem fun_support_eq (f : α →₀ M) : Function.support f = f.support :=
 theorem notMem_support_iff {f : α →₀ M} {a} : a ∉ f.support ↔ f a = 0 :=
   not_iff_comm.1 mem_support_iff.symm
 
-@[simp, norm_cast]
+@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-12-11")]
 theorem coe_eq_zero {f : α →₀ M} : (f : α → M) = 0 ↔ f = 0 := by rw [← coe_zero, DFunLike.coe_fn_eq]
 
 theorem ext_iff' {f g : α →₀ M} : f = g ↔ f.support = g.support ∧ ∀ x ∈ f.support, f x = g x :=
@@ -220,7 +221,6 @@ theorem unique_ext [Unique α] {f g : α →₀ M} (h : f default = g default) :
 end Basic
 
 /-! ### Declarations about `onFinset` -/
-
 
 section OnFinset
 
@@ -290,7 +290,6 @@ instance instCanLift : CanLift (α → M) (α →₀ M) (⇑) fun f => (Function
 end OfSupportFinite
 
 /-! ### Declarations about `mapRange` -/
-
 
 section MapRange
 
@@ -406,7 +405,6 @@ end Equiv
 
 /-! ### Declarations about `embDomain` -/
 
-
 section EmbDomain
 
 variable [Zero M] [Zero N]
@@ -472,7 +470,6 @@ end EmbDomain
 
 /-! ### Declarations about `zipWith` -/
 
-
 section ZipWith
 
 variable [Zero M] [Zero N] [Zero O]
@@ -504,11 +501,13 @@ end Finsupp
 namespace Qq
 open Lean Meta
 
-/-- Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
+/--
+Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
 `u = max uX uR` and `α = (X →₀ R)`.
 
 Qq cannot match `α` against `~q($X →₀ $R)` directly, since that needs solving the universe
-constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand. -/
+constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand.
+-/
 meta def matchFinsupp {u : Level} (α : Q(Type u)) : MetaM <| Option <|
     (uX uR : Level) × (X : Q(Type uX)) × (R : Q(Type uR)) × (instZero : Q(Zero $R)) ×'
       (_ : u =QL max uX uR) ×' ($α =Q @Finsupp $X $R $instZero) :=

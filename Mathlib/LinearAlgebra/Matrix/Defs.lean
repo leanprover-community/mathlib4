@@ -6,8 +6,12 @@ Authors: Ellen Arlt, Blair Shi, Sean Leather, Mario Carneiro, Johan Commelin, Lu
 module
 
 public import Mathlib.Algebra.Module.Pi
-public import Mathlib.Basic.Nontrivial.Basic
 public import Mathlib.Tactic.Attr.Core
+
+import Mathlib.Basic.Nontrivial.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Matrices
@@ -73,7 +77,8 @@ theorem ext : (∀ i j, M i j = N i j) → M = N :=
 
 end Ext
 
-/-- Cast a function into a matrix.
+/--
+Cast a function into a matrix.
 
 The two sides of the equivalence are definitionally equal types. We want to use an explicit cast
 to distinguish the types because `Matrix` has different instances to pi types (such as `Pi.mul`,
@@ -84,6 +89,7 @@ purpose of this approach is to ensure that terms of the form `(fun i j ↦ _) * 
 appear, as the type of `*` can be misleading.
 
 This is available in bundled forms as:
+
 * `Matrix.ofAddEquiv`
 * `Matrix.ofLinearEquiv`
 -/
@@ -94,13 +100,13 @@ def of : (m → n → α) ≃ Matrix m n α :=
 theorem of_apply (f : m → n → α) (i j) : of f i j = f i j :=
   rfl
 
-@[simp]
 theorem of_symm_apply (f : Matrix m n α) (i j) : of.symm f i j = f i j :=
   rfl
 
 /-- `M.map f` is the matrix obtained by applying `f` to each entry of the matrix `M`.
 
 This is available in bundled forms as:
+
 * `AddMonoidHom.mapMatrix`
 * `LinearMap.mapMatrix`
 * `LinearMap.mapMatrixLinear`
@@ -143,6 +149,7 @@ theorem map_involutive {f : α → α} (hf : Function.Involutive f) :
 /-- The transpose of a matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.transposeAddEquiv`
 * `Matrix.transposeLinearEquiv`
 * `Matrix.transposeRingEquiv`
@@ -296,7 +303,7 @@ protected theorem dite_apply (P : Prop) [Decidable P]
 protected theorem ite_apply (P : Prop) [Decidable P]
     (A : Matrix m n α) (B : Matrix m n α) (i : m) (j : n) :
     (if P then A else B) i j = if P then A i j else B i j :=
-  Matrix.dite_apply _ _ _ _ _
+  Matrix.dite_apply ..
 
 end
 
@@ -515,6 +522,7 @@ theorem submatrix_injective {r : l → m} {c : o → n} (hr : r.Surjective) (hc 
 equivalence.
 
 This is available in bundled forms as:
+
 * `Matrix.reindexAddEquiv`
 * `Matrix.reindexLinearEquiv`
 * `Matrix.reindexRingEquiv`
@@ -592,7 +600,8 @@ abbrev subDownLeft {d u l r : Nat} (A : Matrix (Fin (u + d)) (Fin (l + r)) α) :
 
 section RowCol
 
-/-- For an `m × n` `α`-matrix `A`, `A.row i` is the `i`th row of `A` as a vector in `n → α`.
+/--
+For an `m × n` `α`-matrix `A`, `A.row i` is the `i`th row of `A` as a vector in `n → α`.
 `A.row` is defeq to `A`, but explicitly refers to the 'row function' of `A`
 while avoiding defeq abuse and noisy eta-expansions,
 such as in expressions like `Set.Injective A.row` and `Set.range A.row`.
@@ -600,6 +609,7 @@ such as in expressions like `Set.Injective A.row` and `Set.range A.row`.
 this is now called `Matrix.replicateRow`)
 
 This is available in bundled forms as:
+
 * `Matrix.rowEquiv`
 * `Matrix.rowAddEquiv`
 * `Matrix.rowLinearEquiv`
@@ -615,6 +625,7 @@ and `Set.range A.col`.
 this is now called `Matrix.replicateCol`)
 
 This is available in bundled forms as:
+
 * `Matrix.colEquiv`
 * `Matrix.colAddEquiv`
 * `Matrix.colLinearEquiv`

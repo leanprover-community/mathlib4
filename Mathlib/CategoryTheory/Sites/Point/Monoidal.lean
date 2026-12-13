@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 
 import Mathlib.CategoryTheory.Monoidal.Limits.Colimits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fiber functors are monoidal
 
@@ -31,7 +34,6 @@ open Limits MonoidalCategory CategoryTheory.Functor
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
   {A : Type u'} [Category.{v'} A] [MonoidalCategory A] [HasColimitsOfSize.{w, w} A]
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable instance :
     (Φ.presheafFiber (A := A)).OplaxMonoidal where
   η := Φ.presheafFiberDesc (fun _ _ ↦ 𝟙 _)
@@ -67,13 +69,13 @@ noncomputable instance :
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_η (X : C) (x : Φ.fiber.obj X) :
     Φ.toPresheafFiber X x (𝟙_ (Cᵒᵖ ⥤ A)) ≫ OplaxMonoidal.η Φ.presheafFiber = 𝟙 (𝟙_ A) :=
-  toPresheafFiber_presheafFiberDesc _ _ _ _ _
+  toPresheafFiber_presheafFiberDesc ..
 
 @[reassoc (attr := simp)]
 lemma toPresheafFiber_δ (X : C) (x : Φ.fiber.obj X) (G₁ G₂ : Cᵒᵖ ⥤ A) :
     Φ.toPresheafFiber X x (G₁ ⊗ G₂) ≫ OplaxMonoidal.δ Φ.presheafFiber G₁ G₂ =
       Φ.toPresheafFiber X x G₁ ⊗ₘ Φ.toPresheafFiber X x G₂ :=
-  toPresheafFiber_presheafFiberDesc _ _ _ _ _
+  toPresheafFiber_presheafFiberDesc ..
 
 variable [LocallySmall.{w} C]
   [∀ (X : A), PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
@@ -104,7 +106,6 @@ lemma toPresheafFiber_ε (X : C) (x : Φ.fiber.obj X) :
     LaxMonoidal.ε Φ.presheafFiber = Φ.toPresheafFiber X x (𝟙_ (Cᵒᵖ ⥤ A)) := by
   simp [← cancel_mono (OplaxMonoidal.η Φ.presheafFiber)]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma tensorHom_comp_toPresheafFiber_μ (X : C) (x : Φ.fiber.obj X) (G₁ G₂ : Cᵒᵖ ⥤ A) :
     (Φ.toPresheafFiber X x G₁ ⊗ₘ Φ.toPresheafFiber X x G₂) ≫

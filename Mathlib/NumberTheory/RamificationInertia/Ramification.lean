@@ -14,6 +14,9 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.RingTheory.Nakayama
 import Mathlib.Tactic.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification index
 
@@ -24,6 +27,7 @@ the **ramification index** `Ideal.ramificationIdx' p P` is the multiplicity of `
 ## Implementation notes
 
 Often the above theory is set up in the case where:
+
 * `R` is the ring of integers of a number field `K`,
 * `L` is a finite separable extension of `K`,
 * `S` is the integral closure of `R` in `L`,
@@ -39,6 +43,7 @@ In this file, `e` stands for the ramification index of `P` over `p`, leaving `p`
 
 @[expose] public section
 
+set_option linter.deprecated.deprecatedTarget false
 
 namespace Ideal
 
@@ -58,7 +63,8 @@ attribute [local instance] Ideal.Quotient.field
 
 section DecEq
 
-/-- The ramification index of `P` over `p` is the largest exponent `n` such that
+/--
+The ramification index of `P` over `p` is the largest exponent `n` such that
 `p` is contained in `P^n`.
 
 In particular, if `p` is not contained in `P^n`, then the ramification index is 0.
@@ -68,10 +74,12 @@ defined to be 0.
 
 Note: This definition of ramification index will eventually be replaced by `Ideal.ramificationIdx`.
 -/
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 noncomputable def ramificationIdx' : ℕ := sSup {n | map f p ≤ P ^ n}
 
 variable {p P}
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_find [DecidablePred fun n ↦ ∀ (k : ℕ), map f p ≤ P ^ k → k ≤ n]
     (h : ∃ n, ∀ k, map f p ≤ P ^ k → k ≤ n) :
     ramificationIdx' p P = Nat.find h := by
@@ -79,12 +87,14 @@ theorem ramificationIdx'_eq_find [DecidablePred fun n ↦ ∀ (k : ℕ), map f p
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_find := ramificationIdx'_eq_find
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_zero (h : ∀ n : ℕ, ∃ k, map f p ≤ P ^ k ∧ n < k) :
     ramificationIdx' p P = 0 :=
   dite_eq_right (by push Not; exact h)
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_zero := ramificationIdx'_eq_zero
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_spec {n : ℕ} (hle : map f p ≤ P ^ n) (hgt : ¬map f p ≤ P ^ (n + 1)) :
     ramificationIdx' p P = n := by
   classical
@@ -100,6 +110,7 @@ theorem ramificationIdx'_spec {n : ℕ} (hle : map f p ≤ P ^ n) (hgt : ¬map f
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_spec := ramificationIdx'_spec
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_lt {n : ℕ} (hgt : ¬map f p ≤ P ^ n) : ramificationIdx' p P < n := by
   classical
   rcases n with - | n
@@ -113,30 +124,33 @@ theorem ramificationIdx'_lt {n : ℕ} (hgt : ¬map f p ≤ P ^ n) : ramification
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_lt := ramificationIdx'_lt
 
-@[simp]
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_bot : ramificationIdx' (⊥ : Ideal R) P = 0 :=
   dite_eq_right <| not_exists.mpr fun n hn => n.lt_succ_self.not_ge (hn _ (by simp))
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_bot := ramificationIdx'_bot
 
-@[simp]
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_of_not_le (h : ¬map f p ≤ P) : ramificationIdx' p P = 0 :=
   ramificationIdx'_spec (by simp) (by simpa using h)
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_of_not_le := ramificationIdx'_of_not_le
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_bot' (hp : p ≠ ⊥) (hf : Function.Injective f) :
     ramificationIdx' p (⊥ : Ideal S) = 0 :=
   ramificationIdx'_of_not_le <| le_bot_iff.not.mpr <| (map_eq_bot_iff_of_injective hf).not.mpr hp
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_bot' := ramificationIdx'_bot'
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_ne_zero {e : ℕ} (he : e ≠ 0) (hle : map f p ≤ P ^ e)
     (hnle : ¬map f p ≤ P ^ (e + 1)) : ramificationIdx' p P ≠ 0 := by
   rwa [ramificationIdx'_spec hle hnle]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_ne_zero := ramificationIdx'_ne_zero
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem le_pow_of_le_ramificationIdx' {n : ℕ} (hn : n ≤ ramificationIdx' p P) :
     map f p ≤ P ^ n := by
   contrapose! hn
@@ -145,17 +159,20 @@ theorem le_pow_of_le_ramificationIdx' {n : ℕ} (hn : n ≤ ramificationIdx' p P
 @[deprecated (since := "2026-07-01")] alias le_pow_of_le_ramificationIdx :=
   le_pow_of_le_ramificationIdx'
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem le_pow_ramificationIdx' : map f p ≤ P ^ ramificationIdx' p P :=
   le_pow_of_le_ramificationIdx' (le_refl _)
 
 @[deprecated (since := "2026-07-01")] alias le_pow_ramificationIdx := le_pow_ramificationIdx'
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem le_comap_pow_ramificationIdx' : p ≤ comap f (P ^ ramificationIdx' p P) :=
   map_le_iff_le_comap.mp le_pow_ramificationIdx'
 
 @[deprecated (since := "2026-07-01")] alias le_comap_pow_ramificationIdx :=
   le_comap_pow_ramificationIdx'
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem le_comap_of_ramificationIdx'_ne_zero (h : ramificationIdx' p P ≠ 0) : p ≤ comap f P :=
   Ideal.map_le_iff_le_comap.mp <| le_pow_ramificationIdx'.trans <| Ideal.pow_le_self h
 
@@ -165,28 +182,30 @@ theorem le_comap_of_ramificationIdx'_ne_zero (h : ramificationIdx' p P ≠ 0) : 
 variable {S₁ : Type*} [CommRing S₁] [Algebra R S₁]
 
 variable (p) in
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
-    ramificationIdx' p (P.comap e) = ramificationIdx' p P := by
+    ramificationIdx' p (P.comap (e : S →+* S₁)) = ramificationIdx' p P := by
   dsimp only [ramificationIdx']
   congr 1
   ext n
   simp only [Set.mem_ofPred_eq, Ideal.map_le_iff_le_comap]
-  rw [← comap_coe e, ← e.toRingEquiv_toRingHom, comap_coe, ← RingEquiv.symm_symm (e : S ≃+* S₁),
-    ← map_comap_of_equiv, ← Ideal.map_pow, map_comap_of_equiv, ← comap_coe (RingEquiv.symm _),
-    comap_comap, RingEquiv.symm_symm, e.toRingEquiv_toRingHom, ← e.toAlgHom_toRingHom,
-    AlgHom.comp_algebraMap]
+  rw [← e.toRingEquiv_toRingHom, ← RingEquiv.symm_symm (e : S ≃+* S₁), ← map_comap_of_equiv,
+    ← Ideal.map_pow, map_comap_of_equiv, comap_comap, RingEquiv.symm_symm, e.toRingEquiv_toRingHom,
+    ← e.toAlgHom_toRingHom, AlgHom.comp_algebraMap]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_comap_eq := ramificationIdx'_comap_eq
 
 variable (p) in
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_map_eq {E : Type*} [EquivLike E S S₁] [AlgEquivClass E R S S₁]
-    (P : Ideal S) (e : E) :
-    ramificationIdx' p (P.map e) = ramificationIdx' p P := by
-  rw [show P.map e = _ from P.map_comap_of_equiv (RingEquivClass.toRingEquiv e : S ≃+* S₁)]
-  exact p.ramificationIdx'_comap_eq (AlgEquiv.ofClass e).symm P
+    (P : Ideal S) (e : S ≃ₐ[R] S₁) :
+    ramificationIdx' p (P.map (e : S →+* S₁)) = ramificationIdx' p P := by
+  convert p.ramificationIdx'_comap_eq e.symm P
+  exact P.map_comap_of_equiv e.toRingEquiv
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_map_eq := ramificationIdx'_map_eq
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_ne_one_iff (hp : map f p ≤ P) :
     ramificationIdx' p P ≠ 1 ↔ p.map f ≤ P ^ 2 := by
   classical
@@ -211,6 +230,7 @@ lemma ramificationIdx'_ne_one_iff (hp : map f p ≤ P) :
 open IsLocalRing in
 /-- The converse is true when `S` is a Dedekind domain.
 See `Ideal.ramificationIdx'_eq_one_iff_of_isDedekindDomain`. -/
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_eq_one_of_map_localization
     {p : Ideal R} {P : Ideal S} [P.IsPrime] [IsNoetherianRing S]
     (hpP : map (algebraMap R S) p ≤ P) (hp : P ≠ ⊥) (hp' : P.primeCompl ≤ nonZeroDivisors S)
@@ -231,6 +251,7 @@ lemma ramificationIdx'_eq_one_of_map_localization
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_one_of_map_localization :=
   ramificationIdx'_eq_one_of_map_localization
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_map_self_eq_one [IsDedekindDomain S]
     (h₁ : map f p ≠ ⊤) (h₂ : map f p ≠ ⊥) : ramificationIdx' p (map f p) = 1 := by
   refine ramificationIdx'_spec (by simp) fun h ↦ ?_
@@ -244,6 +265,7 @@ theorem ramificationIdx'_map_self_eq_one [IsDedekindDomain S]
   ramificationIdx'_map_self_eq_one
 
 variable (p P) in
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_le_ramificationIdx' {T : Type*} [CommRing T] [Algebra R T]
     [Algebra S T] [IsScalarTower R S T] (Q : Ideal T) (hp : p = comap f P)
     (h : ramificationIdx' p Q ≠ 0) : ramificationIdx' P Q ≤ ramificationIdx' p Q := by
@@ -259,6 +281,7 @@ namespace IsDedekindDomain
 
 variable [IsDedekindDomain S]
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_normalizedFactors_count
     (hp0 : map f p ≠ ⊥) (hP : P.IsPrime)
     (hP0 : P ≠ ⊥) : ramificationIdx' p P = (normalizedFactors (map f p)).count P := by
@@ -269,6 +292,7 @@ theorem ramificationIdx'_eq_normalizedFactors_count
       Multiset.nsmul_singleton, ← Multiset.le_count_iff_replicate_le]
   exact (Nat.lt_succ_self _).not_ge
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_multiplicity (hp : map f p ≠ ⊥) (hP : P.IsPrime) :
     ramificationIdx' p P = multiplicity P (Ideal.map f p) := by
   by_cases hP₂ : P = ⊥
@@ -279,12 +303,14 @@ theorem ramificationIdx'_eq_multiplicity (hp : map f p ≠ ⊥) (hP : P.IsPrime)
     ← UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors _ hp, normalize_eq]
   exact irreducible_iff_prime.mpr <| prime_of_isPrime hP₂ hP
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_eq_factors_count
     (hp0 : map f p ≠ ⊥) (hP : P.IsPrime) (hP0 : P ≠ ⊥) :
     ramificationIdx' p P = (factors (map f p)).count P := by
   rw [IsDedekindDomain.ramificationIdx'_eq_normalizedFactors_count hp0 hP hP0,
     factors_eq_normalizedFactors]
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_ne_zero (hp0 : map f p ≠ ⊥) (hP : P.IsPrime) (le : map f p ≤ P) :
     ramificationIdx' p P ≠ 0 := by
   have hP0 : P ≠ ⊥ := by
@@ -298,6 +324,7 @@ theorem ramificationIdx'_ne_zero (hp0 : map f p ≠ ⊥) (hP : P.IsPrime) (le : 
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_ne_zero := ramificationIdx'_ne_zero
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_ne_zero_of_liesOver [IsDomain R] [IsTorsionFree R S]
     (P : Ideal S) [hP : P.IsPrime] {p : Ideal R} (hp : p ≠ ⊥) [hPp : P.LiesOver p] :
     ramificationIdx' p P ≠ 0 :=
@@ -308,6 +335,7 @@ theorem ramificationIdx'_ne_zero_of_liesOver [IsDomain R] [IsTorsionFree R S]
   ramificationIdx'_ne_zero_of_liesOver
 
 open IsLocalRing in
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 lemma ramificationIdx'_eq_one_iff
     {p : Ideal R} {P : Ideal S} [P.IsPrime]
     (hp : P ≠ ⊥) (hpP : p.map (algebraMap R S) ≤ P) :
@@ -329,6 +357,7 @@ lemma ramificationIdx'_eq_one_iff
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_eq_one_iff :=
   ramificationIdx'_eq_one_iff
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_le_ramificationIdx' [IsDomain R] [IsTorsionFree R S] {S₀ : Type*}
     [CommRing S₀] [Algebra R S₀] [Algebra S₀ S] [IsScalarTower R S₀ S] (p : Ideal R)
     (P : Ideal S₀) (Q : Ideal S) [Q.LiesOver p] [hP : P.LiesOver p] [Q.IsPrime] (hp : p ≠ ⊥) :
@@ -339,6 +368,7 @@ theorem ramificationIdx'_le_ramificationIdx' [IsDomain R] [IsTorsionFree R S] {S
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_le_ramificationIdx :=
   ramificationIdx'_le_ramificationIdx'
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem emultiplicity_map_eq_zero_of_ne [IsDedekindDomain R] {v : Ideal R}
     {w : Ideal S} {p : Ideal R} (hv : Irreducible v) (hp : Prime p) (hvp : v ≠ p) [w.LiesOver v] :
     emultiplicity w (p.map (algebraMap R S)) = 0 := by
@@ -348,6 +378,7 @@ theorem emultiplicity_map_eq_zero_of_ne [IsDedekindDomain R] {v : Ideal R}
 
 /-- Use the more general result `emultiplicity_map_eq_ramificationIdx'_mul`.
 This is a helper lemma. -/
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 private theorem emultiplicity_map_eq_ramificationIdx'_mul_of_prime [IsDedekindDomain R]
     [FaithfulSMul R S] {v : Ideal R} {w : Ideal S} {p : Ideal R}
     (hv : Irreducible v) (hp : Prime p) (hw : Irreducible w) (hw_bot : w ≠ ⊥)
@@ -364,6 +395,7 @@ private theorem emultiplicity_map_eq_ramificationIdx'_mul_of_prime [IsDedekindDo
 /-- If `v` is an irreducible ideal of `R`, `w` is an irreducible ideal of `S` lying over `v`, and
 `I` is an ideal of `R`, then the multiplicity of `w` in `I.map (algebraMap R S)` is given by
 the multiplicity of `v` in `I` multiplied by the ramification index of `w` over `v`. -/
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem emultiplicity_map_eq_ramificationIdx'_mul [IsDedekindDomain R]
     [FaithfulSMul R S] {v : Ideal R} {w : Ideal S} {I : Ideal R} (h : I ≠ ⊥)
     (hv : Irreducible v) (hw : Irreducible w) (hw_bot : w ≠ ⊥) [w.LiesOver v] :
@@ -394,6 +426,7 @@ variable [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
 
 /-- Let `T / S / R` be a tower of algebras, `p, P, Q` be ideals in `R, S, T` respectively,
   and `P` and `Q` are prime. If `P = Q ∩ S`, then `e (Q | p) = e (P | p) * e (Q | P)`. -/
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_algebra_tower [IsDedekindDomain S] [IsDedekindDomain T]
     {p : Ideal R} {P : Ideal S} {Q : Ideal T} [hpm : P.IsPrime] [hqm : Q.IsPrime]
     (hg0 : map (algebraMap S T) P ≠ ⊥)
@@ -423,13 +456,14 @@ theorem ramificationIdx'_algebra_tower [IsDedekindDomain S] [IsDedekindDomain T]
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_algebra_tower :=
   ramificationIdx'_algebra_tower
 
+@[deprecated "Use `ramificationIdx'` instead." (since := "2026-11-30")]
 theorem ramificationIdx'_algebra_tower' [IsDedekindDomain S] [IsDedekindDomain T] [IsDomain R]
     [Module.IsTorsionFree R S] [Module.IsTorsionFree S T] (p : Ideal R) (P : Ideal S) (Q : Ideal T)
     [Q.IsPrime] [Q.LiesOver P] [P.LiesOver p] :
     ramificationIdx' p Q =
       ramificationIdx' p P * ramificationIdx' P Q := by
   obtain rfl | hp := eq_or_ne p ⊥
-  · simp
+  · simp [ramificationIdx'_bot]
   have : P.IsPrime := isPrime_of_liesOver Q P
   have : Module.IsTorsionFree R T := by
     refine Module.IsTorsionFree.of_smul_eq_zero fun r m h ↦ ?_

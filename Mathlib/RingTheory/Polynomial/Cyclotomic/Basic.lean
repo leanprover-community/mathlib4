@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cyclotomic polynomials.
 
@@ -30,7 +33,7 @@ with coefficients in any ring `R`.
 * `Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius` : The Möbius inversion formula for
   `cyclotomic n R` over an abstract fraction field for `R[X]`.
 
-## Implementation details
+## Implementation notes
 
 Our definition of `cyclotomic' n R` makes sense in any integral domain `R`, but the interesting
 results hold if there is a primitive `n`-th root of unity in `R`. In particular, our definition is
@@ -42,7 +45,6 @@ to get a polynomial with integer coefficients and then we map it to `R[X]`, for 
 -/
 
 @[expose] public section
-
 
 open scoped Polynomial
 
@@ -315,10 +317,12 @@ theorem natDegree_cyclotomic (n : ℕ) (R : Type*) [Ring R] [Nontrivial R] :
     (cyclotomic n R).natDegree = Nat.totient n := by
   rw [natDegree, degree_cyclotomic]; norm_cast
 
-/-- The natural degree of `cyclotomic n` is at most `totient n`.
+/--
+The natural degree of `cyclotomic n` is at most `totient n`.
 
 If the base ring is nontrivial, then the degree is exactly `φ n`,
-otherwise it's zero. -/
+otherwise it's zero.
+-/
 lemma natDegree_cyclotomic_le {R : Type*} [Ring R] {n : ℕ} :
     natDegree (cyclotomic n R) ≤ n.totient := by
   nontriviality R

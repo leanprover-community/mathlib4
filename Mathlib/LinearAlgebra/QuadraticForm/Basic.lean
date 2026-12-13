@@ -7,7 +7,8 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
-public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
+
+import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
 /-!
 # Quadratic maps
@@ -140,14 +141,18 @@ end QuadraticMap
 
 end Polar
 
-/-- A quadratic map on a module.
+/--
+A quadratic map on a module.
 
-For a more familiar constructor when `R` is a ring, see `QuadraticMap.ofPolar`. -/
+For a more familiar constructor when `R` is a ring, see `QuadraticMap.ofPolar`.
+-/
 structure QuadraticMap (R : Type u) (M : Type v) (N : Type w) [CommSemiring R] [AddCommMonoid M]
     [Module R M] [AddCommMonoid N] [Module R N] where
-  /-- The underlying function.
+  /--
+  The underlying function.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : M → N
   toFun_smul : ∀ (a : R) (x : M), toFun (a • x) = (a * a) • toFun x
   exists_companion' : ∃ B : BilinMap R M N, ∀ x y, toFun (x + y) = toFun x + toFun y + B x y
@@ -392,9 +397,11 @@ section SMul
 variable [Monoid S] [Monoid T] [DistribMulAction S N] [DistribMulAction T N]
 variable [SMulCommClass S R N] [SMulCommClass T R N]
 
-/-- `QuadraticMap R M N` inherits the scalar action from any algebra over `R`.
+/--
+`QuadraticMap R M N` inherits the scalar action from any algebra over `R`.
 
-This provides an `R`-action via `Algebra.id`. -/
+This provides an `R`-action via `Algebra.id`.
+-/
 instance : SMul S (QuadraticMap R M N) :=
   ⟨fun a Q =>
     { toFun := a • ⇑Q
@@ -458,7 +465,7 @@ instance : AddCommMonoid (QuadraticMap R M N) := fast_instance% FunLike.addCommM
 /-- Evaluation on a particular element of the module `M` is an additive map on quadratic maps. -/
 @[simps! apply]
 def evalAddMonoidHom (m : M) : QuadraticMap R M N →+ N :=
-  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ _)
+  (Pi.evalAddMonoidHom _ m).comp (FunLike.coeAddMonoidHom _ _ fun _ ↦ N)
 
 @[deprecated (since := "2026-07-27")] alias coeFn_sum := FunLike.coe_sum
 
@@ -557,10 +564,12 @@ def _root_.LinearMap.compQuadraticMap' [CommSemiring S] [Algebra S R] [Module S 
     (f : N →ₗ[S] P) (Q : QuadraticMap R M N) : QuadraticMap S M P :=
   _root_.LinearMap.compQuadraticMap f Q.restrictScalars
 
-/-- When `N` and `P` are equivalent, quadratic maps on `M` into `N` are equivalent to quadratic
+/--
+When `N` and `P` are equivalent, quadratic maps on `M` into `N` are equivalent to quadratic
 maps on `M` into `P`.
 
-See `LinearMap.BilinMap.congr₂` for the bilinear map version. -/
+See `LinearMap.BilinMap.congr₂` for the bilinear map version.
+-/
 @[simps apply]
 def _root_.LinearEquiv.congrQuadraticMap (e : N ≃ₗ[R] P) :
     QuadraticMap R M N ≃ₗ[R] QuadraticMap R M P where
@@ -841,13 +850,15 @@ variable (S) [CommSemiring S] [Algebra S R] [Module S N] [IsScalarTower S R N]
 -- the requirement that multiplication by `2` is invertible on the target module `N`
 variable [Invertible (2 : Module.End R N)]
 
-/-- `associatedHom` is the map that sends a quadratic map on a module `M` over `R` to its
+/--
+`associatedHom` is the map that sends a quadratic map on a module `M` over `R` to its
 associated symmetric bilinear map.  As provided here, this has the structure of an `S`-linear map
 where `S` is a commutative ring and `R` is an `S`-algebra.
 
 Over a commutative ring, use `QuadraticMap.associated`, which gives an `R`-linear map.  Over a
 general ring with no nontrivial distinguished commutative subring, use `QuadraticMap.associated'`,
-which gives an additive homomorphism (or more precisely a `ℤ`-linear map.) -/
+which gives an additive homomorphism (or more precisely a `ℤ`-linear map.)
+-/
 def associatedHom : QuadraticMap R M N →ₗ[S] (BilinMap R M N) where
   toFun Q := ⅟(2 : Module.End R N) • polarBilin Q
   map_add' _ _ := LinearMap.ext₂ fun _ _ ↦ by simp [polar_add]
@@ -1090,7 +1101,6 @@ variable {Q₂ : QuadraticMap R₂ M N}
 def PosDef (Q₂ : QuadraticMap R₂ M N) : Prop :=
   ∀ x, x ≠ 0 → 0 < Q₂ x
 
-
 theorem PosDef.smul {R} [CommSemiring R] [PartialOrder R]
     [Module R M] [Module R N] [PosSMulStrictMono R N]
     {Q : QuadraticMap R M N} (h : PosDef Q) {a : R} (a_pos : 0 < a) : PosDef (a • Q) :=
@@ -1154,8 +1164,6 @@ variable [CommRing R] [AddCommMonoid M] [Module R M]
 def Matrix.toQuadraticForm' (M : Matrix n n R) : QuadraticForm R (n → R) :=
   LinearMap.BilinMap.toQuadraticMap (Matrix.toLinearMap₂' R M)
 
-@[deprecated (since := "2026-05-15")] alias Matrix.toQuadraticMap' := Matrix.toQuadraticForm'
-
 variable [Invertible (2 : R)]
 
 namespace QuadraticForm
@@ -1186,14 +1194,6 @@ theorem toMatrix'_comp (Q : QuadraticForm R (m → R)) (f : (n → R) →ₗ[R] 
     QuadraticForm.toMatrix' (Q.comp f) =
       (LinearMap.toMatrix' f)ᵀ * Q.toMatrix' * (LinearMap.toMatrix' f) := by
   simp only [QuadraticMap.associated_comp, LinearMap.toMatrix₂'_compl₁₂, toMatrix']
-
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix' := QuadraticForm.toMatrix'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix'_smul :=
-  QuadraticForm.toMatrix'_smul
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.isSymm_toMatrix' :=
-  QuadraticForm.isSymm_toMatrix'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.toMatrix'_comp :=
-  QuadraticForm.toMatrix'_comp
 
 end Rn
 section Basis
@@ -1250,12 +1250,6 @@ theorem discr'_smul (a : R) : (a • Q).discr' = a ^ Fintype.card n * Q.discr' :
 theorem discr'_comp (f : (n → R) →ₗ[R] n → R) :
     QuadraticForm.discr' (Q.comp f) = f.toMatrix'.det * f.toMatrix'.det * Q.discr' := by
   simp [mul_left_comm, toMatrix'_comp, mul_comm, discr']
-
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr := QuadraticForm.discr'
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr_smul :=
-  QuadraticForm.discr'_smul
-@[deprecated (since := "2026-05-15")] alias QuadraticMap.discr_comp :=
-  QuadraticForm.discr'_comp
 
 end Rn
 
@@ -1401,10 +1395,12 @@ section
 
 variable (R)
 
-/-- The weighted sum of squares with respect to some weight as a quadratic form.
+/--
+The weighted sum of squares with respect to some weight as a quadratic form.
 
 The weights are applied using `•`; typically this definition is used either with `S = R` or
-`[Algebra S R]`, although this is stated more generally. -/
+`[Algebra S R]`, although this is stated more generally.
+-/
 def weightedSumSquares [Monoid S] [DistribMulAction S R] [SMulCommClass S R R] (w : ι → S) :
     QuadraticMap R (ι → R) R :=
   ∑ i : ι, w i • (proj (R := R) (n := ι) i i)

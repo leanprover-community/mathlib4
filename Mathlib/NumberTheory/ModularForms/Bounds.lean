@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.NumberTheory.ModularForms.NormTrace
 public import Mathlib.NumberTheory.ModularForms.Petersson
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounds for the norm of a modular form
 
@@ -27,17 +30,15 @@ bounds for its q-expansion coefficients. The main results are
   the first `M` q-expansion coefficients of a cusp form is `O(M ^ k)` (for any strict period, and
   for the strict width at infinity respectively; see also
   `CuspFormClass.sum_range_norm_sq_qExpansion_coeff_isBigO`).
-* `ModularFormClass.qExpansion_isBigO`: for a a modular form of weight `k` (for an arithmetic
+* `ModularFormClass.qExpansion_isBigO`: for a modular form of weight `k` (for an arithmetic
   subgroup `Γ`), the `n`-th q-expansion coefficient is `O(n ^ k)`.
-* `CuspFormClass.qExpansion_isBigO`: **Hecke's bound** for a a cusp form of weight `k` (for
+* `CuspFormClass.qExpansion_isBigO`: **Hecke's bound** for a cusp form of weight `k` (for
   an arithmetic subgroup `Γ`): the `n`-th q-expansion coefficient is `O(n ^ (k / 2))`.
 -/
 
 public section
 
-open Filter Asymptotics Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup
-
-open UpperHalfPlane hiding I
+open Filter Asymptotics Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup UpperHalfPlane
 
 open scoped Matrix Modular MatrixGroups ComplexConjugate ModularForm Manifold Topology Real
 
@@ -71,11 +72,13 @@ lemma exists_bound_fundamental_domain_of_isBigO
   · rw [← div_le_iff₀ (by positivity)]
     exact (hE τ ⟨hτ, hτ'⟩).trans (le_max_right _ _)
 
-/-- A function on `ℍ` which is invariant under `SL(2, ℤ)`, and is `O ((im τ) ^ t)` at `I∞` for
+/--
+A function on `ℍ` which is invariant under `SL(2, ℤ)`, and is `O ((im τ) ^ t)` at `I∞` for
 some `0 ≤ t`, is bounded on `ℍ` by a constant multiple of `(max (im τ) (1 / im τ)) ^ t`.
 
 This will be applied to `f τ * (im τ) ^ (k / 2)` for `f` a modular form of weight `k`, taking
-`t = 0` if `f` is cuspidal, and `t = k / 2` otherwise. -/
+`t = 0` if `f` is cuspidal, and `t = k / 2` otherwise.
+-/
 lemma exists_bound_of_invariant_of_isBigO {f : ℍ → E} (hf_cont : Continuous f) {t : ℝ} (ht : 0 ≤ t)
     (hf_infinity : f =O[atImInfty] fun z ↦ (im z) ^ t)
     (hf_inv : ∀ (g : SL(2, ℤ)) τ, f (g • τ) = f τ) :
@@ -229,14 +232,15 @@ lemma UpperHalfPlane.qExpansion_coeff_eq_exp_mul_fourierCoeffOn {f : ℍ → ℂ
     (hfper : Function.Periodic (f ∘ ofComplex) h) (hfhol : MDiff f)
     (hfbdd : IsBoundedAtImInfty f) {y : ℝ} (hy : 0 < y) (n : ℕ) :
     (qExpansion h f).coeff n = Real.exp (2 * π * n * y / h) *
-      fourierCoeffOn hh (fun x : ℝ ↦ f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩) n := by
-  have hq (u : ℝ) : (1 / 𝕢 h (u + y * UpperHalfPlane.I) ^ n : ℂ) =
-      ↑(Real.exp (2 * π * n * y / h)) * fourier (-(n : ℤ)) (u : AddCircle h) := by
-    push_cast [fourier_coe_apply, Function.Periodic.qParam, one_div, ← Complex.exp_natCast_mul,
-      ← Complex.exp_neg, ← Complex.exp_add]
+      AddCircle.fourierCoeffOn hh
+        (fun x : ℝ ↦ f ⟨x + y * .I, by simpa using hy⟩) n := by
+  have hq (u : ℝ) : (1 / 𝕢 h (u + y * .I) ^ n : ℂ) =
+      ↑(Real.exp (2 * π * n * y / h)) * AddCircle.fourier (-(n : ℤ)) (u : AddCircle h) := by
+    push_cast [AddCircle.fourier_coe_apply, Function.Periodic.qParam, one_div,
+      ← Complex.exp_natCast_mul, ← Complex.exp_neg, ← Complex.exp_add]
     grind [Complex.I_sq]
   rw [qExpansion_coeff_eq_intervalIntegral hh hfper hfhol hfbdd n hy,
-    fourierCoeffOn_eq_integral, sub_zero]
+    AddCircle.fourierCoeffOn_eq_integral, sub_zero]
   simp_rw [hq, mul_assoc, intervalIntegral.integral_const_mul]
   simp [mul_left_comm]
 
@@ -246,7 +250,7 @@ up to a constant, the `-(n + 1)`-th coefficient is the constant term of the `q`-
 lemma UpperHalfPlane.fourierCoeffOn_neg_eq_zero {f : ℍ → ℂ} {h : ℝ} (hh : 0 < h)
     (hfper : Function.Periodic (f ∘ ofComplex) h) (hfhol : MDiff f)
     (hfbdd : IsBoundedAtImInfty f) {y : ℝ} (hy : 0 < y) (n : ℕ) :
-    fourierCoeffOn hh (fun x : ℝ ↦ f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩)
+    AddCircle.fourierCoeffOn hh (fun x : ℝ ↦ f ⟨x + y * .I, by simpa using hy⟩)
       (-(n + 1 : ℕ) : ℤ) = 0 := by
   -- Up to a constant, this is the constant term of the `q`-expansion of `g = 𝕢 ^ (n + 1) * f`,
   -- which vanishes since `g` tends to `0` at `I∞`.
@@ -270,19 +274,19 @@ lemma UpperHalfPlane.fourierCoeffOn_neg_eq_zero {f : ℍ → ℂ} {h : ℝ} (hh 
   have h0 : (qExpansion h g).coeff 0 = 0 := by
     rw [qExpansion_coeff_zero hh (analyticAt_cuspFunction_zero hh hgper hghol
       hgzero.isBoundedAtImInfty) hgper, hgzero.valueAtInfty_eq_zero]
-  have hint : ∫ u in 0..h, g (⟨u + y * I, by simpa using hy⟩) = 0 := by
+  have hint : ∫ u in 0..h, g (⟨u + y * .I, by simpa using hy⟩) = 0 := by
     have := qExpansion_coeff_eq_intervalIntegral hh hgper hghol hgzero.isBoundedAtImInfty 0 hy
     simp only [h0, pow_zero, div_one, one_mul] at this
     rwa [eq_comm, mul_eq_zero_iff_left (by simpa using hh.ne')] at this
-  have key (u : ℝ) : fourier (-(-(n + 1 : ℕ) : ℤ)) (u : AddCircle h) •
-      f ⟨u + y * UpperHalfPlane.I, by simpa using hy⟩ =
-        Real.exp (2 * π * (n + 1) * y / h) * g ⟨u + y * UpperHalfPlane.I, by simpa using hy⟩ := by
-    simp only [g, neg_neg, fourier_coe_apply, smul_eq_mul, Function.Periodic.qParam,
+  have key (u : ℝ) : AddCircle.fourier (-(-(n + 1 : ℕ) : ℤ)) (u : AddCircle h) •
+      f ⟨u + y * .I, by simpa using hy⟩ =
+        Real.exp (2 * π * (n + 1) * y / h) * g ⟨u + y * .I, by simpa using hy⟩ := by
+    simp only [g, neg_neg, AddCircle.fourier_coe_apply, smul_eq_mul, Function.Periodic.qParam,
       ← Complex.exp_natCast_mul, Complex.ofReal_exp, ← mul_assoc, ← Complex.exp_add]
     congr 2
     push_cast
     grind [Complex.I_sq]
-  rw [fourierCoeffOn_eq_integral, sub_zero]
+  rw [AddCircle.fourierCoeffOn_eq_integral, sub_zero]
   simp only [key, intervalIntegral.integral_const_mul, hint, mul_zero, smul_zero]
 
 /-- **Parseval's identity** for the `q`-expansion: the sum of the squared norms of the
@@ -292,11 +296,11 @@ lemma UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp {f : ℍ → ℂ} {
     (hfper : Function.Periodic (f ∘ ofComplex) h) (hfhol : MDiff f)
     (hfbdd : IsBoundedAtImInfty f) {y : ℝ} (hy : 0 < y) :
     HasSum (fun n : ℕ ↦ ‖(qExpansion h f).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y / h)))
-      (h⁻¹ * ∫ x in 0..h, ‖f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩‖ ^ 2) := by
-  let g : ℝ → ℂ := fun x ↦ f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩
+      (h⁻¹ * ∫ x in 0..h, ‖f ⟨x + y * .I, by simpa using hy⟩‖ ^ 2) := by
+  let g : ℝ → ℂ := fun x ↦ f ⟨x + y * .I, by simpa using hy⟩
   have hg : Continuous g := by fun_prop
   -- Parseval over `ℤ`, regrouped as a sum over `ℕ` of the terms `n` and `-(n + 1)`.
-  have hP := (hasSum_sq_fourierCoeffOn hh <|
+  have hP := (AddCircle.hasSum_sq_fourierCoeffOn hh <|
     (MeasureTheory.memLp_two_iff_integrable_sq_norm hg.aestronglyMeasurable).2
       (hg.norm.pow 2).integrableOn_Ioc).nat_add_neg_add_one
   simp only [sub_zero, smul_eq_mul] at hP
@@ -325,7 +329,7 @@ lemma UpperHalfPlane.sum_range_norm_sq_qExpansion_coeff_mul_exp_le {f : ℍ → 
     ∑ n ∈ Finset.range M,
         ‖(qExpansion h f).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y / h)) ≤
       h⁻¹ * ∫ x in 0..h,
-        ‖f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩‖ ^ 2 :=
+        ‖f ⟨x + y * .I, by simpa using hy⟩‖ ^ 2 :=
   sum_le_hasSum _ (fun _ _ ↦ by positivity)
     (hasSum_norm_sq_qExpansion_coeff_mul_exp hh hfper hfhol hfbdd hy)
 
@@ -338,7 +342,7 @@ lemma UpperHalfPlane.sum_range_norm_sq_qExpansion_coeff_le {f : ℍ → ℂ} {h 
     (hfbdd : IsBoundedAtImInfty f) {y : ℝ} (hy : 0 < y) (M : ℕ) :
     ∑ n ∈ Finset.range M, ‖(qExpansion h f).coeff n‖ ^ 2 ≤
       Real.exp (4 * π * M * y / h) * (h⁻¹ * ∫ x in 0..h,
-          ‖f ⟨x + y * UpperHalfPlane.I, by simpa using hy⟩‖ ^ 2) := by
+          ‖f ⟨x + y * .I, by simpa using hy⟩‖ ^ 2) := by
   rw [← mul_inv_le_iff₀' (Real.exp_pos _), ← Real.exp_neg, Finset.sum_mul]
   grw [← sum_range_norm_sq_qExpansion_coeff_mul_exp_le hh hfper hfhol hfbdd hy M]
   -- reduce to term-wise inequality
@@ -367,7 +371,7 @@ lemma CuspFormClass.exists_sum_range_norm_sq_qExpansion_coeff_le_of_mem_strictPe
   have key (τ : ℍ) (hτ : τ.im = 1 / M) : ‖f τ‖ ^ 2 ≤ B ^ 2 * M ^ k :=
     (div_le_iff₀ (by positivity)).mp (by simpa only [hτ, one_div_pow, mul_one_div] using hC τ)
   -- Integrating this over a period gives a bound for the integral of `‖f‖ ^ 2`
-  have hint₀ : ∫ x in 0..h, ‖f ⟨x + (1 / M : ℝ) * UpperHalfPlane.I, by simpa using hy⟩‖ ^ 2 ≤
+  have hint₀ : ∫ x in 0..h, ‖f ⟨x + (1 / M : ℝ) * .I, by simpa using hy⟩‖ ^ 2 ≤
       ∫ x in 0..h, B ^ 2 * M ^ k :=
     intervalIntegral.integral_mono_on hh.le (Continuous.intervalIntegrable (by fun_prop) 0 h)
       intervalIntegrable_const fun x _ ↦ key _ (by simp)
@@ -463,13 +467,15 @@ lemma qExpansion_coeff_isBigO_of_norm_isBigO {k : ℤ} {Γ : Subgroup (GL (Fin 2
   · exact continuous_const.intervalIntegrable ..
   · simp [field, intervalIntegral.integral_const, hne]
 
-/-- Bound for the coefficients of a modular form: if `f` is a weight `k` modular form for an
+/--
+Bound for the coefficients of a modular form: if `f` is a weight `k` modular form for an
 arithmetic subgroup, then its `q`-expansion coefficients are `O (n ^ k)`.
 
 This is not optimal -- the optimal exponent is `k - 1 + ε` for any `0 < ε`, at least for congruence
 levels -- but is much easier to prove than the optimal result.
 
-See `CuspFormClass.qExpansion_isBigO` for a sharper bound assuming `f` is cuspidal. -/
+See `CuspFormClass.qExpansion_isBigO` for a sharper bound assuming `f` is cuspidal.
+-/
 lemma ModularFormClass.qExpansion_isBigO {k : ℤ} (hk : 0 ≤ k) {Γ : Subgroup (GL (Fin 2) ℝ)}
     [Γ.IsArithmetic] {F : Type*} [FunLike F ℍ ℂ] [ModularFormClass F Γ k] (f : F) :
     (fun n ↦ (qExpansion Γ.strictWidthInfty f).coeff n) =O[atTop] fun n ↦ (n : ℝ) ^ k := by

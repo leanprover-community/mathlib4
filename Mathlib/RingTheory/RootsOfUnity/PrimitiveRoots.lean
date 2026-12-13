@@ -36,7 +36,7 @@ monoids, expressing that an element is a primitive root of unity.
 * `nthRootsFinset_eq_of_prime`: for `p` prime, the `p`-th roots of unity are the primitive `p`-th
   roots of unity together with `1`.
 
-## Implementation details
+## Implementation notes
 
 For primitive roots of unity, it is desirable to have a predicate
 not just on units, but directly on elements of the ring/field.
@@ -55,7 +55,6 @@ noncomputable section
 open Polynomial Finset
 
 variable {M N G R S F : Type*} [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
-
 
 /-- An element `ζ` is a primitive `k`-th root of unity if `ζ ^ k = 1`,
 and if `l` satisfies `ζ ^ l = 1` then `k ∣ l`. -/

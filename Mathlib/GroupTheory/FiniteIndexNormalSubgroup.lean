@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-index normal subgroups
 
@@ -45,6 +48,11 @@ theorem toSubgroup_injective : Function.Injective
   ext
   dsimp at h
   rw [h]
+
+@[to_additive (attr := simp)]
+theorem toSubgroup_inj {H K : FiniteIndexNormalSubgroup G} :
+    H.toSubgroup = K.toSubgroup ↔ H = K :=
+  toSubgroup_injective.eq_iff
 
 @[to_additive]
 instance : SetLike (FiniteIndexNormalSubgroup G) G where

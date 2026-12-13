@@ -13,6 +13,9 @@ import Mathlib.Algebra.Group.Nat.Units
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `LinearOrderedAddCommMonoidWithTop` structure on `ENat`
 -/
@@ -76,10 +79,6 @@ lemma toNatHom_apply (n : ℕ) : toNatHom n = toNat n := rfl
   · rename_i b; cases b <;> simp
   · rename_i a; cases a <;> simp
   · simp only [toNat_natCast]; rw [← natCast_mul, toNat_natCast]
-
-@[deprecated add_pos_of_right +typeChanged (since := "2026-05-25")]
-lemma add_one_pos : 0 < n + 1 :=
-  add_pos_of_right zero_lt_one n
 
 lemma natCast_lt_succ {n : ℕ} :
     (n : ℕ∞) < (n : ℕ∞) + 1 := by
