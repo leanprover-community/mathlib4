@@ -255,8 +255,7 @@ theorem toMatrix_sumInl (t : TransvectionStruct n R) :
   ext a b
   rcases a with a | a <;> rcases b with b | b
   · by_cases h : a = b <;> simp [TransvectionStruct.sumInl, transvection, h, single]
-  · simp [TransvectionStruct.sumInl, transvection]
-  · simp [TransvectionStruct.sumInl, transvection]
+  case inl.inr | inr.inl => simp [TransvectionStruct.sumInl, transvection]
   · by_cases h : a = b <;> simp [TransvectionStruct.sumInl, transvection, h]
 
 @[simp]
