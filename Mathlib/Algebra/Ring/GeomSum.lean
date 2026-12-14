@@ -328,6 +328,24 @@ lemma geom_sum₂_succ_eq (x y : R) {n : ℕ} :
     ∑ i ∈ range (n + 1), x ^ i * y ^ (n - i) = x ^ n + y * ∑ i ∈ range n, x ^ i * y ^ (n - 1 - i) :=
   (Commute.all x y).geom_sum₂_succ_eq
 
+/-- Clear denominators in a finite affine recurrence and express the constant term by a
+two-variable geometric sum. -/
+lemma pow_mul_eq_pow_mul_add_geom_sum₂_of_mul_succ_eq
+    {a d c : R} {u : ℕ → R} {n : ℕ}
+    (h : ∀ j < n, d * u (j + 1) = a * u j + c) :
+    d ^ n * u n = a ^ n * u 0 + c * ∑ j ∈ range n, d ^ j * a ^ (n - 1 - j) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have hu := ih fun j hj ↦ h j (Nat.lt_succ_of_lt hj)
+    calc
+      d ^ (n + 1) * u (n + 1) = d ^ n * (a * u n + c) := by
+        rw [pow_succ, mul_assoc, h n (Nat.lt_succ_self n)]
+      _ = a * (d ^ n * u n) + c * d ^ n := by rw [mul_add]; ac_rfl
+      _ = a ^ (n + 1) * u 0 + c * ∑ j ∈ range (n + 1), d ^ j * a ^ (n - j) := by
+        simp only [hu, pow_succ, geom_sum₂_succ_eq, mul_add]
+        ac_rfl
+
 lemma mul_geom_sum₂_Ico (x y : R) {m n : ℕ} (hmn : m ≤ n) :
     ((x - y) * ∑ i ∈ Finset.Ico m n, x ^ i * y ^ (n - 1 - i)) = x ^ n - x ^ m * y ^ (n - m) :=
   (Commute.all x y).mul_geom_sum₂_Ico hmn
