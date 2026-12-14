@@ -318,15 +318,22 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
   have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
   rank_mul_eq_right_of_det_ne_zero A B hdet
 
+theorem rank_submatrix_le_of_finiteRank [Semiring R] [StrongRankCondition R]
+    (A : Matrix m n R) (finiteRank : A.eRank ≠ ⊤) (r : m₀ → m) (c : n₀ → n) :
+    (A.submatrix r c).rank ≤ A.rank := by
+  simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) finiteRank
+
 /-- Taking a subset of the rows and columns reduces the rank. -/
 theorem rank_submatrix_le [Semiring R] [StrongRankCondition R] [Finite n]
-    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank := by
-  have eRank_finite : A.eRank ≠ ⊤ := ne_top_of_le_ne_top
-    ENat.card_lt_top_of_finite.ne A.eRank_le_card_width
-  have h : (A.submatrix r c).eRank.toNat ≤ A.eRank.toNat :=
-    ENat.toNat_le_toNat (A.eRank_submatrix_le r c) eRank_finite
-  rw [eRank_toNat_eq_rank, eRank_toNat_eq_rank] at h
-  exact h
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le_of_finiteRank A
+    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width) _ _
+
+/-- Taking a subset of the rows and columns reduces the rank. -/
+theorem rank_submatrix_le' [Semiring R] [StrongRankCondition R] [Finite m]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le_of_finiteRank A
+    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height) _ _
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
