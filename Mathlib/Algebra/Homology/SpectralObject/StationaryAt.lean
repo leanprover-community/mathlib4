@@ -23,17 +23,15 @@ namespace Abelian
 namespace SpectralObject
 
 variable {C ι κ : Type*} [Category C] [Abelian C] [Preorder ι]
-
-
-class StationaryAt (X : SpectralObject C ι) {c : ℤ → ComplexShape κ} {r₀ : ℤ}
-    (data : SpectralSequenceDataCore ι c r₀) (pq : κ) : Prop where
-  exists_isZero₀ (X data pq) : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
-    IsZero ((X.H (data.deg pq + 1)).obj (mk₁ (homOfLE hij)))
-  exists_isZero₃ (X data pq) : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : data.i₃ (r₀ + k) pq ≤ i),
-    IsZero ((X.H (data.deg pq - 1)).obj (mk₁ (homOfLE hij)))
-
-variable (X : SpectralObject C ι) {c : ℤ → ComplexShape κ} {r₀ : ℤ}
+  (X : SpectralObject C ι)
+  {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (data : SpectralSequenceDataCore ι c r₀)
+
+class StationaryAt (pq : κ) : Prop where
+  exists_isZero₀ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
+    IsZero ((X.H (data.deg pq + 1)).obj (mk₁ (homOfLE hij)))
+  exists_isZero₃ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : data.i₃ (r₀ + k) pq ≤ i),
+    IsZero ((X.H (data.deg pq - 1)).obj (mk₁ (homOfLE hij)))
 
 class Stationary where
   stationaryAt (pq : κ) : X.StationaryAt data pq := by infer_instance
