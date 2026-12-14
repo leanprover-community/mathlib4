@@ -83,6 +83,7 @@ lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
   (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
 include p in
+@[simp]
 lemma Monic.artinSchreier (a : F) : (artinSchreier a).Monic :=
   (isMonicOfDegree_artinSchreier p ..).monic
 
@@ -102,9 +103,7 @@ open AdjoinRoot Multiset Polynomial
 
 lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
-  have : CharP F p := (expChar_prime_iff F Fact.out).mp inferInstance
   have ⟨hdeg, hmon⟩ := isMonicOfDegree_artinSchreier p a
-  have h0 := hmon.ne_zero
   have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos
     (natDegree_artinSchreier p a ▸ hp.elim.pos)
   refine (associated_of_dvd_of_natDegree_le hb3 (artinSchreier_ne_zero p a) ?_).irreducible hb2
