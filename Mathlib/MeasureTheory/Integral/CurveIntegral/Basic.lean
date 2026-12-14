@@ -12,13 +12,16 @@ import Mathlib.Algebra.Order.Field.Pointwise
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Shift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral of a 1-form along a path
 
 In this file we define the integral of a 1-form along a path indexed by `[0, 1]`
 and prove basic properties of this operation.
 
-The integral `∫ᶜ x in γ, ω x` is defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
+The integral `∫ᶜ x in γ, ω x` is defined as $`\int_0^1 \omega(\gamma(t))(\gamma'(t))`.
 More precisely, we use
 
 * `Path.extend γ t` instead of `γ t`, because both derivatives and `intervalIntegral`
@@ -72,7 +75,7 @@ this file uses `E → E →L[𝕜] F` instead of continuous alternating maps for
 
 ### Differentiability assumptions
 
-The definitions in this file make sense if the path is a piecewise $C^1$ curve.
+The definitions in this file make sense if the path is a piecewise $`C^1` curve.
 Poincaré lemma (formalization WIP, see #24019) implies that for a closed 1-form on an open set `U`,
 the integral depends on the homotopy class of the path only,
 thus we can define the integral along a continuous path
@@ -117,7 +120,7 @@ def CurveIntegrable (ω : E → E →L[𝕜] F) (γ : Path a b) : Prop :=
   IntervalIntegrable (curveIntegralFun ω γ) volume 0 1
 
 /-- Integral of a 1-form `ω : E → E →L[𝕜] F` along a path `γ`,
-defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
+defined as $`\int_0^1 \omega(\gamma(t))(\gamma'(t))`.
 
 The actual definition uses `curveIntegralFun` which uses `Path.extend γ`
 and `derivWithin (Path.extend γ) (Set.Icc 0 1) t`,
@@ -330,7 +333,7 @@ theorem norm_curveIntegral_segment_le [NormedSpace ℝ E] {C : ℝ} (h : ∀ z �
   _ = C * ‖b - a‖ := by simp
 
 /-- If a 1-form `ω` is continuous on a set `s`,
-then it is curve integrable along any $C^1$ path in this set. -/
+then it is curve integrable along any $`C^1` path in this set. -/
 theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set E}
     (hω : ContinuousOn ω s) (hγ : ContDiffOn ℝ 1 γ.extend I) (hγs : ∀ t, γ t ∈ s) :
     CurveIntegrable ω γ := by

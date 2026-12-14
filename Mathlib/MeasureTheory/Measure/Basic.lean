@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.NullMeasurable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measure spaces
 
@@ -60,8 +63,8 @@ The measure is denoted `volume`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measure_(mathematics)>
-* <https://en.wikipedia.org/wiki/Almost_everywhere>
+* {url}`https://en.wikipedia.org/wiki/Measure_(mathematics)`
+* {url}`https://en.wikipedia.org/wiki/Almost_everywhere`
 
 ## Tags
 
