@@ -150,7 +150,7 @@ def iterateRange (f : M →ₗ[R] M) : ℕ →o (Submodule R M)ᵒᵈ where
   monotone' := monotone_nat_of_le_succ fun | n, _, ⟨x, rfl⟩ => ⟨f x, rfl⟩
 
 lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
-  (iterateRange f (n + 1)).ofDual = (iterateRange f n).ofDual.map f := by
+    (iterateRange f (n + 1)).ofDual = (iterateRange f n).ofDual.map f := by
   simp [Module.End.iterate_succ', range_eq_map, ← map_comp]
 
 /--
