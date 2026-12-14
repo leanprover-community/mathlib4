@@ -323,17 +323,19 @@ theorem rank_submatrix_le_of_finiteRank [Semiring R]
     (A.submatrix r c).rank ≤ A.rank := by
   simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) finiteRank
 
-/-- Taking a subset of the rows and columns reduces the rank. -/
+/-- Taking a subset of the rows and columns reduces the rank,
+assuming the matrix has finitely many columns. -/
 theorem rank_submatrix_le [Semiring R] [StrongRankCondition R] [Finite n]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
   rank_submatrix_le_of_finiteRank A
-    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width) _ _
+    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width) r c
 
-/-- Taking a subset of the rows and columns reduces the rank. -/
+/-- Taking a subset of the rows and columns reduces the rank,
+assuming the matrix has finitely many rows. -/
 theorem rank_submatrix_le' [Semiring R] [StrongRankCondition R] [Finite m]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
   rank_submatrix_le_of_finiteRank A
-    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height) _ _
+    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height) r c
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
