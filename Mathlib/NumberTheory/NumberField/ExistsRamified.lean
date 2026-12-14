@@ -129,7 +129,7 @@ theorem iSup_inertia_maximalSpectrum_eq_top :
   rw [eq_top_iff, ← iSup_inertia_primeSpectrum_eq_top S G, iSup_le_iff]
   intro p
   obtain ⟨m, hm, hpm⟩ := p.asIdeal.exists_le_maximal p.isPrime.ne_top
-  exact le_iSup_of_le ⟨m, hm⟩ (AddSubgroup.inertia_mono G hpm)
+  exact le_iSup_of_le ⟨m, hm⟩ (inertia_mono G hpm)
 
 end
 

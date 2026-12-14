@@ -162,6 +162,11 @@ variable {I G} in
 theorem coe_mem_inertia {H : Subgroup G} {σ : H} : ↑σ ∈ I.inertia G ↔ σ ∈ I.inertia H :=
   I.toAddSubgroup.coe_mem_inertia
 
+variable {I J} in
+@[gcongr]
+lemma inertia_mono (h : I ≤ J) : I.inertia G ≤ J.inertia G :=
+  AddSubgroup.inertia_mono G h
+
 variable {I G} in
 @[simp]
 theorem inertia_eq_top_iff {H : Subgroup G} : I.inertia H = ⊤ ↔ H ≤ I.inertia G := by
