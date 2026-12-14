@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.LocalRing.Defs
 import Mathlib.Algebra.Ring.Subring.Units
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local Ring Properties of Equalizers and Pullbacks
 

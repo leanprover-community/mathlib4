@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.NumberTheory.ZetaValues
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Special values of Hurwitz and Riemann zeta functions
 

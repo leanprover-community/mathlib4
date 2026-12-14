@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Ring.Unbundled.Rat
 public import Mathlib.Algebra.Ring.Subring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subfields
 

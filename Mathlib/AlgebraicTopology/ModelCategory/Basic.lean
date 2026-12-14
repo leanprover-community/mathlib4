@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Instances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Model categories
 
@@ -22,8 +25,8 @@ to define only local instances of `ModelCategory`, or to set these instances on 
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
-* [Paul G. Goerss, John F. Jardine, Simplicial Homotopy Theory][goerss-jardine-2009]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, Simplicial Homotopy Theory]
 * https://ncatlab.org/nlab/show/model+category
 -/
 

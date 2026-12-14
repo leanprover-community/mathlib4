@@ -172,7 +172,7 @@ theorem lt_eq_cancel_lt {M : Type*} [MonoidWithZero M] [PartialOrder M] [PosMulS
   apply Iff.eq
   exact mul_lt_mul_iff_of_pos_left HL
 
-/-! ### Theory of lists of pairs (exponent, atom)
+/-! ## Theory of lists of pairs (exponent, atom)
 
 This section contains the lemmas which are orchestrated by the `field_simp` tactic
 to prove goals in fields.  The basic object which these lemmas concern is `NF M`, a type synonym
@@ -375,7 +375,7 @@ theorem eval_cons_eq_eval_of_eq_of_eq [CommGroupWithZero M] (r : ℤ) (x : M) {t
 end NF
 end
 
-/-! ### Negations of algebraic operations -/
+/-! ## Negations of algebraic operations -/
 
 @[expose] public meta section Sign
 open Lean Qq

@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Data.Sym.Sym2.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The symmetric square
 
@@ -1016,7 +1019,7 @@ lemma lift_smul_lift {α R N} [SMul R N] (f : { f : α → α → R // ∀ a₁ 
     lift f • lift g = lift ⟨f.val • g.val, fun _ _ => by
       rw [Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', f.prop, g.prop]⟩ := by
   ext ⟨i, j⟩
-  simp_all only [Pi.smul_apply', lift_mk]
+  simp only [Pi.smul_apply', lift_mk]
 
 /--
 Multiplication as a function from `Sym2`.

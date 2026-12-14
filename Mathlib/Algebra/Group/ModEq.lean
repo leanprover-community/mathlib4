@@ -11,6 +11,9 @@ import Mathlib.Algebra.Group.Torsion
 import Mathlib.Tactic.TermCongr
 import Mathlib.Tactic.Use
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equality modulo an element
 

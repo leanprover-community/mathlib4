@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Module.End
 public import Mathlib.GroupTheory.FreeAbelianGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphism between `FreeAddCommGroup X` and `X →₀ ℤ`
 
@@ -96,7 +99,7 @@ variable {X}
 /-- `coeff x` is the additive group homomorphism `FreeAddCommGroup X →+ ℤ`
 that sends `a` to the multiplicity of `x : X` in `a`. -/
 def coeff (x : X) : FreeAddCommGroup X →+ ℤ :=
-  (Finsupp.applyAddHom x).comp toFinsupp
+  (FunLike.evalAddMonoidHom (X →₀ ℤ) x).comp toFinsupp
 
 /-- `support a` for `a : FreeAddCommGroup X` is the finite set of `x : X`
 that occur in the formal sum `a`. -/

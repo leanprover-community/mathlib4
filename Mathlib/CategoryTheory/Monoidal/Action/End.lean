@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Actions as monoidal functors to endofunctor categories
 
 In this file, we show that given a right action of a monoidal category `C`

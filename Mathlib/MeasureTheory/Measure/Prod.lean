@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Doubling
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The product measure
 

@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Valuation.PrimeMultiplicity
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete valuation rings
 
@@ -501,7 +504,7 @@ lemma addVal_eq_iff_associated (x y : R) :
     rw [h]
     exact Associates.mk_eq_mk_iff_associated.mp rfl
   · rintro ⟨u, rfl⟩
-    simp_all
+    simp
 
 variable (R)
 

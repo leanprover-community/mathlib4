@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Solvable
 
 import Mathlib.GroupTheory.Commutator.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lower Central Series
 

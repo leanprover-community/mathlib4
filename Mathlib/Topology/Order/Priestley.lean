@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Priestley spaces
 
@@ -26,7 +29,7 @@ We do not include compactness in the definition, so a Priestley space is to be d
 ## References
 
 * [Wikipedia, _Priestley space_](https://en.wikipedia.org/wiki/Priestley_space)
-* [Davey, Priestley _Introduction to Lattices and Order_][davey_priestley]
+* {cite "davey_priestley"}[Davey, Priestley _Introduction to Lattices and Order_]
 -/
 
 public section
