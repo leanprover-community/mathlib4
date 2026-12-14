@@ -5,19 +5,21 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Valuation.DiscreteValuativeRel
-public import Mathlib.Topology.Algebra.Module.Compact
 public import Mathlib.Topology.Algebra.Valued.LocallyCompact
 public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 
-/-!
+import Mathlib.RingTheory.Valuation.DiscreteValuativeRel
+import Mathlib.Topology.Algebra.Module.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Definition of (Non-archimedean) local fields
 
 Given a topological field `K` equipped with an equivalence class of valuations (a `ValuativeRel`),
 we say that it is a non-archimedean local field if the topology comes from the given valuation,
 and it is locally compact and non-discrete.
-
 -/
 
 @[expose] public section
@@ -28,19 +30,20 @@ we say that it is a non-archimedean local field if the topology comes from the g
 and it is locally compact and non-discrete.
 
 This implies the following typeclasses via `inferInstance`
-- `IsValuativeTopology K`
-- `LocallyCompactSpace K`
-- `IsTopologicalDivisionRing K`
-- `ValuativeRel.IsNontrivial K`
-- `ValuativeRel.IsRankLeOne K`
-- `ValuativeRel.IsDiscrete K`
-- `IsDiscreteValuationRing 𝒪[K]`
-- `Finite 𝓀[K]`
+
+* `IsValuativeTopology K`
+* `LocallyCompactSpace K`
+* `IsTopologicalDivisionRing K`
+* `ValuativeRel.IsNontrivial K`
+* `ValuativeRel.IsRankLeOne K`
+* `ValuativeRel.IsDiscrete K`
+* `IsDiscreteValuationRing 𝒪[K]`
+* `Finite 𝓀[K]`
 
 Assuming we have a compatible `UniformSpace K` instance
 (e.g. via `IsTopologicalAddGroup.toUniformSpace` and `isUniformAddGroup_of_addCommGroup`) then
-- `CompleteSpace K`
-- `CompleteSpace 𝒪[K]`
+* `CompleteSpace K`
+* `CompleteSpace 𝒪[K]`
 -/
 class IsNonarchimedeanLocalField
     (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] : Prop extends
@@ -58,7 +61,7 @@ section TopologicalSpace
 
 variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
-attribute [local simp] zero_lt_iff
+attribute [local simp] pos_iff_ne_zero
 
 instance : IsTopologicalDivisionRing K := by
   let := IsTopologicalAddGroup.rightUniformSpace K
@@ -88,7 +91,7 @@ lemma isCompact_closedBall (γ : ValueGroupWithZero K) : IsCompact { x | valuati
       dsimp at hx ⊢
       exact hx.trans_lt (hr.trans_le hr1)
   simp_rw [← (valuation K).restrict_le_iff] at H ⊢
-  convert!
+  convert
     (hs'.of_isClosed_subset (Valued.isClosed_closedBall K _) H).image
       (Homeomorph.mulLeft₀ (γ / r) (by simp [hr, div_eq_zero_iff, hγ])).continuous using 1
   refine .trans ?_ (Equiv.image_eq_preimage_symm _ _).symm
@@ -131,7 +134,8 @@ instance : IsCyclic (ValueGroupWithZero K)ˣ :=
   (Units.mapEquiv (valueGroupWithZeroIsoInt K).toMulEquiv).isCyclic.mpr inferInstance
 
 instance : ValuativeRel.IsDiscrete K :=
-  (ValuativeRel.nonempty_orderIso_withZeroMul_int_iff.mp ⟨valueGroupWithZeroIsoInt K⟩).1
+  (ValuativeRel.ValueGroupWithZero.nonempty_orderMonoidIso_withZeroMulInt_iff.mp
+    ⟨valueGroupWithZeroIsoInt K⟩).1
 
 instance : ValuativeRel.IsRankLeOne K :=
   ValuativeRel.isRankLeOne_iff_mulArchimedean.mpr

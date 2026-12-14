@@ -5,8 +5,11 @@ Authors: Adam Topaz, Bryan Gin-ge Chen, Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Logic.Equiv.Basic
+public import Mathlib.Order.BooleanAlgebra.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Symmetric difference and bi-implication
@@ -16,6 +19,7 @@ This file defines the symmetric difference and bi-implication operators in (co-)
 ## Examples
 
 Some examples are
+
 * The symmetric difference of two sets is the set of elements that are in either but not both.
 * The symmetric difference on propositions is `Xor`.
 * The symmetric difference on `Bool` is `Bool.xor`.
@@ -43,7 +47,7 @@ In generalized Boolean algebras, the symmetric difference operator is:
 The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
 Proof from the Book" by John McCuan:
 
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 
 ## Tags
 
@@ -82,8 +86,6 @@ theorem symmDiff_def [Max α] [SDiff α] (a b : α) : a ∆ b = a \ b ⊔ b \ a 
 
 theorem symmDiff_eq_xor (p q : Prop) : p ∆ q = Xor p q :=
   rfl
-
-@[deprecated (since := "2026-04-27")] alias symmDiff_eq_Xor' := symmDiff_eq_xor
 
 @[simp]
 theorem bihimp_iff_iff {p q : Prop} : p ⇔ q ↔ (p ↔ q) :=
@@ -213,7 +215,7 @@ theorem symmDiff_triangle : a ∆ c ≤ a ∆ b ⊔ b ∆ c := by
 
 @[to_dual]
 theorem le_symmDiff_sup_right (a b : α) : a ≤ (a ∆ b) ⊔ b := by
-  convert! symmDiff_triangle a b ⊥ <;> rw [symmDiff_bot]
+  convert symmDiff_triangle a b ⊥ <;> rw [symmDiff_bot]
 
 @[to_dual]
 theorem le_symmDiff_sup_left (a b : α) : b ≤ (a ∆ b) ⊔ a :=
@@ -586,7 +588,6 @@ end BooleanAlgebra
 
 /-! ### Prod -/
 
-
 section Prod
 
 @[to_dual (attr := simp)]
@@ -602,7 +603,6 @@ theorem symmDiff_snd [GeneralizedCoheytingAlgebra α] [GeneralizedCoheytingAlgeb
 end Prod
 
 /-! ### Pi -/
-
 
 namespace Pi
 
