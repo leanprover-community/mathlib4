@@ -238,8 +238,8 @@ theorem commProb_le_index_center' :
   have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
     have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; lia)).two_le
   refine commProb_le_index_center.trans ?_
-  have hi : (2 : ℚ) ≤ (center G).index := by exact_mod_cast hi
-  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := by exact_mod_cast hp
+  have hi : (2 : ℚ) ≤ (center G).index := mod_cast hi
+  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := mod_cast hp
   rw [div_le_div_iff₀ (by positivity) (by positivity), ← sub_nonneg]
   field_simp; nlinarith
 
@@ -249,7 +249,7 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
   have hi : 4 ≤ (center G).index :=
     not_lt.mp fun hi ↦ hG (isMulCommutative_of_index_center_le_three G (by lia))
   refine h.not_ge (commProb_le_index_center'.trans ?_)
-  have hi : (4 : ℚ) ≤ (center G).index := by exact_mod_cast hi
+  have hi : (4 : ℚ) ≤ (center G).index := mod_cast hi
   have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
   linarith
 
@@ -277,7 +277,7 @@ theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpote
       rw [div_le_div_iff₀ hm hp, add_mul, div_mul_cancel₀ _ hm.ne'] at hc
       exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ m + p)
     rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by lia))] at h
-    have hlt : m < 2 * k := by exact_mod_cast (by linarith : (m : ℚ) < 2 * k)
+    have hlt : m < 2 * k := mod_cast (by linarith : (m : ℚ) < 2 * k)
     rcases hp.eq_or_lt with h2 | h3
     · obtain ⟨j, hj⟩ : 2 ∣ m := h2 ▸ Nat.minFac_dvd m
       rw [← h2] at hk
