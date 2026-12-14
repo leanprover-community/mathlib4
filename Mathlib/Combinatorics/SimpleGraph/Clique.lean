@@ -998,7 +998,6 @@ lemma isNIndepSet_singleton_iff {a : α} {n : ℕ} : G.IsNIndepSet n {a} ↔ n =
 
 lemma isNIndepSet_singleton {a : α} : G.IsNIndepSet 1 {a} := by simp
 
-
 /-- An `n`-independent set is an `n`-clique in the complement graph and vice versa. -/
 @[simp] theorem isNClique_compl : Gᶜ.IsNClique n s ↔ G.IsNIndepSet n s := by
   rw [isNIndepSet_iff]
