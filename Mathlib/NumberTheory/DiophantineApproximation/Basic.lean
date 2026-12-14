@@ -69,8 +69,8 @@ of Legendre's Theorem. For remarks on the proof of Legendre's Theorem, see below
 
 ## References
 
-<https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem>
-<https://de.wikipedia.org/wiki/Kettenbruch> (The German Wikipedia page on continued
+{url}`https://en.wikipedia.org/wiki/Dirichlet%27s_approximation_theorem`
+{url}`https://de.wikipedia.org/wiki/Kettenbruch` (The German Wikipedia page on continued
 fractions is much more extensive than the English one.)
 
 ## Tags
