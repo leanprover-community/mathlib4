@@ -20,6 +20,7 @@ following T. Wedhorn's unpublished notes “Adic Spaces” ([wedhorn_adic]).
 The definition of a valuation we use here is Definition 1.22 of [wedhorn_adic].
 A valuation on a ring `R` is a monoid homomorphism `v` to a linearly ordered
 commutative monoid with zero, that in addition satisfies the following two axioms:
+
 * `v 0 = 0`
 * `∀ x y, v (x + y) ≤ max (v x) (v y)`
 
@@ -45,7 +46,6 @@ sense. Note that we use 1.27(iii) of [wedhorn_adic] as the definition of equival
   equivalent valuations.
 * `orderMonoidIso₀` is the ordered isomorphism between the `ValueGroup₀`'s of two
   equivalent valuations.
-
 * `AddValuation R Γ₀`, the type of additive valuations on `R` with values in a
   linearly ordered additive commutative group with a top element, `Γ₀`.
 
@@ -75,16 +75,20 @@ section
 
 variable (F R) (Γ₀ : Type*) [LinearOrderedCommMonoidWithZero Γ₀] [Ring R]
 
-/-- The type of `Γ₀`-valued valuations on `R`.
+/--
+The type of `Γ₀`-valued valuations on `R`.
 
-When you extend this structure, make sure to extend `ValuationClass`. -/
+When you extend this structure, make sure to extend `ValuationClass`.
+-/
 structure Valuation extends R →*₀ Γ₀ where
   /-- The valuation of a sum is less than or equal to the maximum of the valuations. -/
   map_add_le_max' : ∀ x y, toFun (x + y) ≤ max (toFun x) (toFun y)
 
-/-- `ValuationClass F α β` states that `F` is a type of valuations.
+/--
+`ValuationClass F α β` states that `F` is a type of valuations.
 
-You should also extend this typeclass when you extend `Valuation`. -/
+You should also extend this typeclass when you extend `Valuation`.
+-/
 class ValuationClass (F) (R Γ₀ : outParam Type*) [LinearOrderedCommMonoidWithZero Γ₀] [Ring R]
     [FunLike F R Γ₀] : Prop
   extends MonoidWithZeroHomClass F R Γ₀ where

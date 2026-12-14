@@ -6,6 +6,7 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.FieldTheory.Fixed
+public import Mathlib.GroupTheory.GroupAction.OfQuotient
 public import Mathlib.RingTheory.Invariant.Defs
 
 import Mathlib.RingTheory.Ideal.GoingUp
@@ -61,20 +62,10 @@ section Quotient
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subring B H) where
-  smul := Quotient.lift (fun g x ↦ ⟨g • x, fun h ↦ by
-    simpa [mul_smul] using! congr(g • $(x.property ⟨_, ‹H.Normal›.conj_mem' _ h.property g⟩))⟩) (by
-    rintro _ a ⟨⟨⟨b⟩, hb⟩, rfl⟩
-    ext c
-    simpa [mul_smul] using! congr(a • $(c.property ⟨b, hb⟩)))
-  one_smul b := Subtype.ext (one_smul G b.val)
-  mul_smul := Quotient.ind₂ fun _ _ _ ↦ Subtype.ext (mul_smul _ _ _)
-  smul_zero := Quotient.ind fun _ ↦ Subtype.ext (smul_zero _)
-  smul_add := Quotient.ind fun _ _ _ ↦ Subtype.ext (smul_add _ _ _)
-  smul_one := Quotient.ind fun _ ↦ Subtype.ext (smul_one _)
-  smul_mul := Quotient.ind fun _ _ _ ↦ Subtype.ext (MulSemiringAction.smul_mul _ _ _)
+  __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
+  __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
 
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=

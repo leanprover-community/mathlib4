@@ -24,13 +24,10 @@ In other words, a type that is `Inhabited` and a `Subsingleton`.
 
 * `Unique.mk'`: an inhabited subsingleton type is `Unique`. This cannot be an instance because it
   would lead to loops in typeclass inference.
-
 * `Function.Surjective.unique`: if the domain of a surjective function is `Unique`, then its
   codomain is `Unique` as well.
-
 * `Function.Injective.subsingleton`: if the codomain of an injective function is `Subsingleton`,
   then its domain is `Subsingleton` as well.
-
 * `Function.Injective.unique`: if the codomain of an injective function is `Subsingleton` and its
   domain is `Inhabited`, then its domain is `Unique`.
 
@@ -47,10 +44,12 @@ universe u v w
 
 -- Don't generate injectivity lemmas, which the `simpNF` linter will complain about.
 set_option genInjectivity false in
-/-- `Unique α` expresses that `α` is a type with a unique term `default`.
+/--
+`Unique α` expresses that `α` is a type with a unique term `default`.
 
 This is implemented as a type, rather than a `Prop`-valued predicate,
-for good definitional properties of the default term. -/
+for good definitional properties of the default term.
+-/
 structure Unique (α : Sort u) extends Inhabited α where
   /-- In a `Unique` type, every term is equal to the default element (from `Inhabited`). -/
   uniq : ∀ a : α, a = default

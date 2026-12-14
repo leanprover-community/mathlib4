@@ -105,6 +105,18 @@ end CoercionHom
 
 section GroupInstances
 
+/-- A `FunLike` type that satisfies `(f ^ n) x = f x ^ n` has unique roots
+if `β` has unique roots. -/
+@[to_additive /-- A `FunLike` type that satisfies `(n • f) x = n • f x` has unique div
+if `β` has unique div. -/]
+protected abbrev hasUniqueRoots [Monoid F] [∀ a, Monoid (β a)] [∀ a, HasUniqueRoots (β a)]
+    [IsPowApply ℕ F] :
+    HasUniqueRoots F where
+  pow_left_injective n hn a b h := by
+    refine DFunLike.ext _ _ fun x ↦ ?_
+    apply pow_left_injective hn
+    simp_rw [← pow_apply, h]
+
 variable [Mul F]
 
 /-- A `FunLike` type that satisfies `(f * g) x = f x * g x` is a commutative magma if `β` is a
@@ -251,7 +263,7 @@ protected abbrev invOneClass [∀ a, InvOneClass (β a)] [IsOneApply F] [IsInvAp
 variable [Div F] [Pow F ℤ]
 
 /-- A `FunLike` type is a `DivInvMonoid` if `β` is a `DivInvMonoid`. -/
-@[to_additive subNegMonoid /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
+@[to_additive /-- A `FunLike` type is a `SubNegMonoid` if `β` is a `SubNegMonoid`. -/]
 protected abbrev divInvMonoid [∀ a, DivInvMonoid (β a)] [IsOneApply F] [IsMulApply F]
     [IsInvApply F] [IsDivApply F] [IsPowApply ℕ F] [IsPowApply ℤ F] :
     DivInvMonoid F :=

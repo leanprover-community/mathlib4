@@ -24,18 +24,18 @@ We define the subtype of open sets in a topological space.
 
 ### Bundled open sets
 
-- `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
-- `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
+* `TopologicalSpace.Opens α` is the type of open subsets of a topological space `α`.
+* `TopologicalSpace.Opens.IsBasis` is a predicate saying that a set of `Opens`s form a topological
   basis.
-- `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
-- `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
+* `TopologicalSpace.Opens.comap`: preimage of an open set under a continuous map as a `FrameHom`.
+* `Homeomorph.opensCongr`: order-preserving equivalence between open sets in the domain and the
   codomain of a homeomorphism.
 
 ### Bundled open neighborhoods
 
-- `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
+* `TopologicalSpace.OpenNhdsOf x` is the type of open subsets of a topological space `α` containing
   `x : α`.
-- `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
+* `TopologicalSpace.OpenNhdsOf.comap f x U` is the preimage of open neighborhood `U` of `f x` under
   `f : C(α, β)`.
 
 ## Main results
@@ -45,8 +45,8 @@ We define order structures on both `Opens α` (`CompleteLattice`, `Frame`) and `
 
 ## TODO
 
-- Rename `TopologicalSpace.Opens` to `Open`?
-- Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
+* Rename `TopologicalSpace.Opens` to `Open`?
+* Port the `auto_cases` tactic version (as a plugin if the ported `auto_cases` will allow plugins).
 -/
 
 @[expose] public section

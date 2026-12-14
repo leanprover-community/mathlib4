@@ -17,6 +17,7 @@ public import Mathlib.Order.WellFoundedSet
 
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies at least one of the following:
+
 - It contains an infinite antichain
 - It contains a chain C, together with a partition into antichains such that every part meets C.
 
@@ -37,6 +38,7 @@ as they represent other important properties of the partial order.
 The final point is the most involved, so we sketch its proof here.
 
 The proof structure is as follows:
+
 * Begin by defining the type `Hollom` as a synonym for `ℕ³` and giving it the partial order
   structure as required.
 * Define the levels `level` of the partial order, corresponding to `L` in the informal proof.
@@ -70,8 +72,6 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
 -/
 
 @[expose] public section
-
-attribute [aesop 2 simp] Set.subset_def Finset.subset_iff
 
 /-- A type synonym on ℕ³ on which we will construct Hollom's partial order P_5. -/
 @[ext]
@@ -209,23 +209,21 @@ lemma induction_on_level {n : ℕ} {p : (x : Hollom) → x ∈ level n → Prop}
   rintro x y _ rfl
   exact h _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 For each `n`, there is an order embedding from ℕ × ℕ (which has the product order) to the Hollom
 partial order.
 -/
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
-  inj' x := by aesop
+  inj' := by simp [Function.Injective]
   map_rel_iff' := by simp
 
 lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
 
 lemma embed_strictMono {n : ℕ} : StrictMono (embed n) := (embed n).strictMono
 
-set_option backward.isDefEq.respectTransparency false in
 lemma level_eq_range (n : ℕ) : level n = Set.range (embed n) := by
-  simp [level, Set.range, embed]
+  simp [level, Set.range, embed_apply]
 
 lemma level_isPWO {n : ℕ} : (level n).IsPWO := by
   rw [level_eq_range, ← Set.image_univ]
@@ -461,7 +459,7 @@ instance : FunLike (SpinalMap C) α α where
   coe := SpinalMap.toFun
   coe_injective | ⟨f, _, _, _⟩, ⟨g, _, _, _⟩, h => by simp_all only
 
-/-! ### Basic lemmas for spinal maps -/
+/-! ## Basic lemmas for spinal maps -/
 namespace SpinalMap
 
 variable (f : SpinalMap C)
@@ -523,6 +521,7 @@ end SpinalMap
 
 /--
 Given a chain `C` in a partial order `α`, the existence of the following are equivalent:
+
 * a partition of `α` into antichains, each which meets `C`
 * a function `f : α → C` which is the identity on `C` and for which each fiber is an antichain
 
@@ -553,7 +552,7 @@ theorem exists_partition_iff_nonempty_spinalMap
 
 variable {f : SpinalMap C}
 
-/-! ### Explicit chains
+/-! ## Explicit chains
 In this section we construct an explicit chain in ℕ × ℕ that will be useful later.
 These comprise part of 5.8(iv) from [hollom2025]: the full strength of that observation is not
 actually needed.
@@ -810,6 +809,7 @@ theorem apply_eq_of_line_eq (f : SpinalMap C) {n : ℕ} (hC : IsChain (· ≤ ·
 
 /--
 Construction of the set `R`, which has the following key properties:
+
 * It is a subset of `level n`.
 * Each of its elements is comparable to all of `C ∩ level n`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ R`.
@@ -820,12 +820,12 @@ variable {n : ℕ}
 
 lemma R_subset_level : R n C ⊆ level n := Set.sep_subset (level n) _
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 A helper lemma to show `square_subset_R`.  In particular shows that if `C ∩ level n` is finite, the
 set of points `x` such that `x` is at least as large as every element of `C ∩ level n` contains an
 "infinite square", i.e. a set of the form `{(x, y, n) | x ≥ a ∧ y ≥ a}`.
 The precise statement here is stronger in two ways:
+
 * Instead of showing that some `a` works, we instead show that any sufficiently large `a` work.
   This is not much of a strengthening, but is convenient to have for chaining "sufficiently large"
   choices later.
@@ -862,7 +862,6 @@ lemma square_subset_above (h : (C ∩ level n).Finite) :
     specialize hab _ _ hfg
     lia
 
-set_option backward.isDefEq.respectTransparency false in
 lemma square_subset_R (h : (C ∩ level n).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ R n C \ (C ∩ level n) := by
   filter_upwards [square_subset_above h] with a ha
@@ -925,6 +924,7 @@ lemma x0_y0_min (hC : IsChain (· ≤ ·) C) {a b : ℕ} (h : h(a, b, n + 1) ∈
 open scoped Classical in
 /--
 Construction of the set `S`, which has the following key properties:
+
 * It is a subset of `R`.
 * No element of it can be mapped to an element of `C ∩ level (n + 1)` by `f`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ S`.
@@ -945,7 +945,6 @@ lemma S_subset_R : S n C ⊆ R n C := by
 
 lemma S_subset_level : S n C ⊆ level n := S_subset_R.trans R_subset_level
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 Assuming `C ∩ level n` is finite, and `C ∩ level (n + 1)` is finite, that there exists cofinitely
 many `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ S \ (C ∩ level n)`.
@@ -1006,6 +1005,7 @@ lemma S_infinite (h : (C ∩ level n).Finite) : (S n C \ (C ∩ level n)).Infini
 /--
 Given `(a, b, n)` which is a lower bound on `C ∩ level n`, and assuming `C ∩ level n` is infinite,
 we either have:
+
 * for any `i`, there is an element of `C ∩ level n` greater than `(a, i, n)`
 * for any `i`, there is an element of `C ∩ level n` greater than `(i, b, n)`
 -/
@@ -1230,6 +1230,7 @@ example {f : ℚ → Hollom} : ¬ StrictMono f := Hollom.scattered
 /--
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies one of the following:
+
 - It contains an infinite antichain
 - It contains a chain C, and has a partition into antichains such that every part meets C.
 

@@ -215,7 +215,8 @@ theorem idealOfSet_ofIdeal_eq_closure (I : Ideal C(X, 𝕜)) :
     refine ⟨f * (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g, I.mul_mem_left f hgI, ?_⟩
     rw [nnDist_eq_nnNorm]
     refine (nnNorm_lt_iff _ hε).2 fun x => ?_
-    simp only [coe_sub, coe_mul, Pi.sub_apply, Pi.mul_apply]
+    simp only [sub_apply, mul_apply, comp_apply, ContinuousLinearMap.coe_toContinuousMap,
+      algebraMapCLM_apply]
     by_cases hx : x ∈ t
     · simpa [hgt hx] using! hε
     · refine lt_of_le_of_lt ?_ (half_lt_self hε)
@@ -229,8 +230,7 @@ theorem idealOfSet_ofIdeal_eq_closure (I : Ideal C(X, 𝕜)) :
           _ ≤ 1 := (nnNorm_algebraMap_nnReal 𝕜 (1 - g x)).trans_le tsub_le_self
       calc
         ‖f x - f x * (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g x‖₊ =
-            ‖f x * (1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ := by
-          simp only [mul_sub, coe_sub, coe_one, Pi.sub_apply, Pi.one_apply, mul_one]
+            ‖f x * (1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ := by simp [mul_sub]
         _ ≤ ε / 2 * ‖(1 - (algebraMapCLM ℝ≥0 𝕜).toContinuousMap.comp g) x‖₊ :=
           ((nnNorm_mul_le _ _).trans
             (mul_le_mul_left (not_le.mp <| show ¬ε / 2 ≤ ‖f x‖₊ from hx).le _))
@@ -413,10 +413,9 @@ theorem continuousMapEval_bijective : Bijective (continuousMapEval X 𝕜) := by
     simpa only [continuousMapEval_apply_apply, ContinuousMap.comp_apply, coe_mk, Ne,
       RCLike.ofReal_inj] using
       ((fx (Set.mem_singleton x)).symm ▸ (fy (Set.mem_singleton y)).symm ▸ zero_ne_one : f x ≠ f y)
-  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff (RingHom.ker φ)).mp inferInstance
+  · obtain ⟨x, hx⟩ := (ideal_isMaximal_iff ((φ : C(X, 𝕜) →+* 𝕜).ker)).mp inferInstance
     refine ⟨x, CharacterSpace.ext_ker <| Ideal.ext fun f => ?_⟩
-    simpa only [RingHom.mem_ker, continuousMapEval_apply_apply, mem_idealOfSet_compl_singleton,
-      RingHom.mem_ker] using SetLike.ext_iff.mp hx f
+    simpa using SetLike.ext_iff.mp hx f
 
 /-- This is the natural homeomorphism between a compact Hausdorff space `X` and the
 `WeakDual.characterSpace 𝕜 C(X, 𝕜)`. -/

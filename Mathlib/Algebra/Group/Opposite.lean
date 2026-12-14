@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Opposites
 import Mathlib.Algebra.Group.Commute.Defs
 import Mathlib.Tactic.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group structures on the multiplicative and additive opposites
 -/
@@ -25,7 +28,7 @@ variable {α : Type*}
 namespace MulOpposite
 
 /-!
-### Additive structures on `αᵐᵒᵖ`
+## Additive structures on `αᵐᵒᵖ`
 -/
 
 instance instAddSemigroup [AddSemigroup α] : AddSemigroup αᵐᵒᵖ :=
@@ -117,7 +120,7 @@ instance [Add α] [IsAddCommutative α] : IsAddCommutative αᵐᵒᵖ :=
   isAddCommutative_op_iff.mpr ‹_›
 
 /-!
-### Multiplicative structures on `αᵐᵒᵖ`
+## Multiplicative structures on `αᵐᵒᵖ`
 
 We also generate additive structures on `αᵃᵒᵖ` using `to_additive`
 -/
@@ -197,7 +200,7 @@ instance instCancelCommMonoid [CancelCommMonoid α] : CancelCommMonoid αᵐᵒ�
 instance instInvOneClass [InvOneClass α] : InvOneClass αᵐᵒᵖ where
   inv_one := unop_injective inv_one
 
-@[to_additive AddOpposite.instSubNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid α] : DivInvMonoid αᵐᵒᵖ where
   toMonoid := instMonoid
   toInv := instInv
@@ -329,7 +332,7 @@ instance [Mul α] [IsMulCommutative α] : IsMulCommutative αᵐᵒᵖ :=
 end MulOpposite
 
 /-!
-### Multiplicative structures on `αᵃᵒᵖ`
+## Multiplicative structures on `αᵃᵒᵖ`
 -/
 
 namespace AddOpposite

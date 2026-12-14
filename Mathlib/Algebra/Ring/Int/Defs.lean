@@ -75,7 +75,7 @@ lemma cast_mul_eq_zsmul_cast {α : Type*} [AddGroupWithOne α] :
   induction m <;> simp [_root_.pow_succ, *]
 
 /-!
-### Extra instances to short-circuit type class resolution
+## Extra instances to short-circuit type class resolution
 
 These also prevent non-computable instances like `Int.normedCommRing` being used to construct
 these instances non-computably.

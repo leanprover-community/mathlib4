@@ -36,10 +36,12 @@ variable (p p' : Submodule R M)
 
 open QuotientAddGroup
 
-/-- The equivalence relation associated to a submodule `p`, defined by `x ≈ y` iff `-x + y ∈ p`.
+/--
+The equivalence relation associated to a submodule `p`, defined by `x ≈ y` iff `-x + y ∈ p`.
 
 Note this is equivalent to `y - x ∈ p`, but defined this way to be defeq to the `AddSubgroup`
-version, where commutativity can't be assumed. -/
+version, where commutativity can't be assumed.
+-/
 def quotientRel : Setoid M :=
   QuotientAddGroup.leftRel p.toAddSubgroup
 
@@ -231,6 +233,9 @@ def mkQ : M →ₗ[R] M ⧸ p where
 @[simp]
 theorem mkQ_apply (x : M) : p.mkQ x = Quotient.mk x :=
   rfl
+
+@[norm_cast]
+theorem coe_mkQ : (p.mkQ : M → M ⧸ p) = Quotient.mk := rfl
 
 theorem mkQ_surjective : Function.Surjective p.mkQ := by
   rintro ⟨x⟩; exact ⟨x, rfl⟩

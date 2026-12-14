@@ -21,7 +21,7 @@ public section
 
 namespace Nat
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance instIsOrderedAddMonoid : IsOrderedAddMonoid ℕ where
   add_le_add_left := @Nat.add_le_add_right
@@ -41,7 +41,7 @@ instance instOrderedSub : OrderedSub ℕ := by
   | zero => simp
   | succ n ih => simp only [sub_succ, pred_le_iff, ih, succ_add, add_succ]
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 variable {α : Type*} {n : ℕ} {f : α → ℕ}
 

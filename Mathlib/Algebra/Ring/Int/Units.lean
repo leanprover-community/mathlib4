@@ -27,7 +27,7 @@ assert_not_exists DenselyOrdered Set.Subsingleton
 
 namespace Int
 
-/-! #### Units -/
+/-! ## Units -/
 
 lemma units_eq_one_or (u : ℤˣ) : u = 1 ∨ u = -1 := by
   simpa only [Units.ext_iff] using! isUnit_eq_one_or u.isUnit

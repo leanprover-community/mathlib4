@@ -21,11 +21,11 @@ open Finsupp hiding single mapDomain
 
 variable {R S T A B C M N O : Type*}
 
-/-! ### Multiplicative monoids -/
+/-! ## Multiplicative monoids -/
 
 namespace MonoidAlgebra
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ### Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 
@@ -67,7 +67,7 @@ def liftMagma [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
 
 end NonUnitalNonAssocAlgebra
 
-/-! #### Algebra structure -/
+/-! ### Algebra structure -/
 
 section Algebra
 variable [CommSemiring R] [Semiring A] [Algebra R A] [Monoid M] [Monoid N]
@@ -540,7 +540,7 @@ end MonoidAlgebra
 
 namespace AddMonoidAlgebra
 
-/-! #### Non-unital, non-associative algebra structure -/
+/-! ### Non-unital, non-associative algebra structure -/
 
 section NonUnitalNonAssocAlgebra
 
@@ -573,7 +573,7 @@ def liftMagma [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] :
 
 end NonUnitalNonAssocAlgebra
 
-/-! #### Algebra structure -/
+/-! ### Algebra structure -/
 
 section lift
 
@@ -678,9 +678,11 @@ theorem comapDomAlgAut_apply (g : G) :
     comapDomAlgAut R M G g = domCongr R R (DistribMulAction.toAddEquiv M g) :=
   rfl
 
-/-- The action of `G` on `R[M]` through the exponents, `(g • x).coeff m = x.coeff (g⁻¹ • m)`.
+/--
+The action of `G` on `R[M]` through the exponents, `(g • x).coeff m = x.coeff (g⁻¹ • m)`.
 
-This is not an instance: for `M = R` it would conflict with actions on the coefficients. -/
+This is not an instance: for `M = R` it would conflict with actions on the coefficients.
+-/
 @[instance_reducible]
 def comapMulSemiringAction : MulSemiringAction G R[M] :=
   .compHom _ (comapDomAlgAut R M G)

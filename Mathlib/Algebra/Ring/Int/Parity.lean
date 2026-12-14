@@ -20,7 +20,7 @@ assert_not_exists DenselyOrdered Set.Subsingleton
 
 namespace Int
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℤ}
 
