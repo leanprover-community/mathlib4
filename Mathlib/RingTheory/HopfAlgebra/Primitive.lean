@@ -67,6 +67,12 @@ noncomputable abbrev ofPrimitives [Bialgebra R A] (S : A →ₐ[R] Aᵐᵒᵖ) (
   refine ofAntipodeOfAdjoin S hs ?_ ?_ <;> intro p hp <;>
     simp [(prim p hp).comul_eq_tmul_add_tmul, (prim p hp).counit_eq_zero, hS p hp]
 
+lemma antipode_ofPrimitives [Bialgebra R A] (S : A →ₐ[R] Aᵐᵒᵖ) (hs : adjoin R s = ⊤)
+    (prim : ∀ p ∈ s, IsPrimitiveElem R p) (hS : ∀ p ∈ s, S p = op (-p)) (a : A) :
+    letI := ofPrimitives S hs prim hS
+    antipode R a = (S a).unop :=
+  rfl
+
 /-- An anti-algebra hom negating each element of a primitive generating set is the antipode.
 See the remark following Proposition 1.4.17 in
 {cite "GrinbergReiner2020"}[Grinberg–Reiner 2020]. -/
