@@ -496,7 +496,7 @@ theorem eigenspace_mem_invtSubmodule (f : End R M) (μ : R) :
   genEigenspace_mem_invtSubmodule f μ 1
 
 theorem restrict_eigenspace (f : End R M) (μ : R) :
-    f.restrict (f.mem_invtSubmodule_iff_mapsTo.mp (eigenspace_mem_invtSubmodule f μ)) =
+    f.restrict (.of_mem_invtSubmodule _ (eigenspace_mem_invtSubmodule f μ)) =
       μ • LinearMap.id := by
   ext x
   exact mem_eigenspace_iff.mp x.property
