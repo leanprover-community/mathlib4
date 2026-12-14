@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Group.Rat
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed lattice ordered groups
 
@@ -23,7 +26,7 @@ topology.
 
 ## References
 
-* [Meyer-Nieberg, Banach lattices][MeyerNieberg1991]
+* {cite "MeyerNieberg1991"}[Meyer-Nieberg, Banach lattices]
 
 ## Tags
 

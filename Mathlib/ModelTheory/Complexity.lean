@@ -7,6 +7,9 @@ module
 
 public import Mathlib.ModelTheory.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quantifier Complexity
 

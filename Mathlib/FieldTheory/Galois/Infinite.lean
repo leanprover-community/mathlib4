@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Fundamental Theorem of Infinite Galois Theory
 

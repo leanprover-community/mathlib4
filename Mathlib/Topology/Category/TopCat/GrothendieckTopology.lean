@@ -13,6 +13,9 @@ public import Mathlib.Topology.Category.TopCat.ULift
 
 import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Grothendieck topology on `TopCat`
 

@@ -11,6 +11,9 @@ public import Mathlib.Order.SetDissipate
 
 import Mathlib.Logic.Encodable.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction principles for measurable sets, related to π-systems and λ-systems.
 

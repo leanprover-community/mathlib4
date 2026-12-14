@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Kaehler.JacobiZariski
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extension of Scalars for Algebra Extensions
 

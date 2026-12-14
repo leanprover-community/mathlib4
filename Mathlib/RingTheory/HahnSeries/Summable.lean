@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Action.Rat
 public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Summable families of Hahn Series
 
@@ -46,7 +49,7 @@ commutative domain.
 
 ## References
 
-- [J. van der Hoeven, _Operators on Generalized Power Series_][van_der_hoeven]
+- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section
@@ -289,7 +292,7 @@ def smulFamily [AddCommMonoid V] [SMulWithZero R V] (f : α → R) (s : Summable
     exact Exists.intro i <| right_ne_zero_of_smul hi
   finite_co_support' g := by
     refine Set.Finite.subset (s.finite_co_support g) fun i hi => ?_
-    simp_all only [coeff_smul, ne_eq, Set.mem_ofPred_eq, Function.mem_support]
+    simp only [ne_eq, Function.mem_support]
     exact right_ne_zero_of_smul hi
 
 theorem hsum_smulFamily [AddCommMonoid V] [SMulWithZero R V] (f : α → R)
@@ -378,8 +381,7 @@ theorem smul_support_subset_prod (s : SummableFamily Γ R α)
     (Function.support fun (i : α × β) ↦ (s i.1).coeff gh.1 • (t i.2).coeff gh.2) ⊆
     ((s.finite_co_support' gh.1).prod (t.finite_co_support' gh.2)).toFinset := by
   intro _ hab
-  simp_all only [Function.mem_support, ne_eq, Set.Finite.coe_toFinset, Set.mem_prod,
-    Set.mem_ofPred_eq]
+  simp only [ne_eq, Set.Finite.coe_toFinset, Set.mem_prod, Set.mem_ofPred_eq]
   exact ⟨left_ne_zero_of_smul hab, right_ne_zero_of_smul hab⟩
 
 theorem hasFiniteSupport_smul (s : SummableFamily Γ R α)
@@ -407,7 +409,7 @@ theorem isPWO_iUnion_support_prod_smul {s : α → R⟦Γ⟧} {t : β → V⟦Γ
     contrapose! hx
     rw [mem_support, not_not, HahnModule.coeff_smul, hx, sum_empty]
   refine Set.Subset.trans (Set.iUnion_mono fun a => (hsupp a)) ?_
-  simp_all only [Set.iUnion_subset_iff, Prod.forall]
+  simp only [Set.iUnion_subset_iff, Prod.forall]
   exact fun a b => Set.vadd_subset_vadd (Set.subset_iUnion_of_subset a fun x y ↦ y)
     (Set.subset_iUnion_of_subset b fun x y ↦ y)
 

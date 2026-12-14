@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
 import Mathlib.GroupTheory.ArchimedeanDensely
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reduction of Weierstrass curves over local fields
 
@@ -36,7 +39,7 @@ fraction fields of discrete valuation rings.
 
 ## References
 
-* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -292,7 +295,7 @@ theorem exists_isMinimal (W : WeierstrassCurve K) :
   refine ⟨C, ⟨⟨by simp only [one_smul, hC.1], ?_⟩⟩⟩
   intro j hj; rw [← smul_assoc] at hj
   let h := hC.2 hj
-  simp_all only [one_smul]
+  simp only [one_smul]
   rw [← smul_assoc]
   exact h
 

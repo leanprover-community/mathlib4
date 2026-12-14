@@ -10,6 +10,9 @@ public import Mathlib.Topology.Separation.Connected
 
 import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of connected components under open and closed maps
 

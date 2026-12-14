@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Tactic.Matrix.OfLists
 public import Mathlib.Tactic.Matrix.Parsing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simproc deciding `Matrix.IsIndecomposable`
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Category.PartOrd
 public import Mathlib.Order.Hom.BoundedLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The categories of semilattices
 

@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of filters on sets
 
@@ -57,7 +60,7 @@ rather late in this file in order to immediately relate them to the lattice stru
 
 ## References
 
-*  [N. Bourbaki, _General Topology_][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`, which
 we do _not_ require. This gives `Filter X` better formal properties, in particular a bottom element

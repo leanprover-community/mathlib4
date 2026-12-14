@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basis from a split exact sequence
 
@@ -45,7 +48,7 @@ lemma LinearIndependent.linearIndependent_of_exact_of_retraction
     intro hy
     induction hy using Submodule.span_induction with
     | mem m hm => obtain ⟨i, rfl⟩ := hm; apply hsa
-    | zero => simp_all
+    | zero => simp
     | add => simp_all
     | smul => simp_all
   replace hs := congr($hs y)
