@@ -528,6 +528,15 @@ theorem IsPathConnected.union {U V : Set X} (hU : IsPathConnected U) (hV : IsPat
   · exact (hU.joinedIn x xU y yU).mono subset_union_left
   · exact (hV.joinedIn x xV y yV).mono subset_union_right
 
+lemma IsPathConnected.iUnion {ι : Type*} [Nonempty ι] (f : ι → Set X)
+    (hf1 : ∀ i, IsPathConnected (f i)) (hf2 : (⋂ i, f i).Nonempty) :
+    IsPathConnected (⋃ i, f i) := by
+  obtain ⟨x, hx⟩ := hf2
+  refine ⟨x, iInter_subset_iUnion hx, fun y hy ↦ ?_⟩
+  obtain ⟨i, hyi⟩ := mem_iUnion.mp hy
+  have hxi := mem_iInter.mp hx i
+  exact (hf1 i).joinedIn x hxi y hyi |>.mono (subset_iUnion f i)
+
 /-- If a set `W` is path-connected, then it is also path-connected when seen as a set in a smaller
 ambient type `U` (when `U` contains `W`). -/
 theorem IsPathConnected.preimage_coe {U W : Set X} (hW : IsPathConnected W) (hWU : W ⊆ U) :
