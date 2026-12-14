@@ -26,7 +26,7 @@ then they are independent if their marginals are uncorrelated.
 
 * `iIndepFun_of_covariance_eq_zero`: Assume that the processes $`((X^t_s)_{s \in S_t})_{t \in T}`
   are jointly Gaussian. Then they are independent if for all $`t_1, t_2 \in T` with $`t_1 \ne t_2`
-  and $`s_1 \in S_{t_1}`, $`s_2 \in S_{t_2}`, $`\mathrm{Cov}(X^{t_1}_{s_1}, X^{t_2}_{s_2} = 0`.
+  and $`s_1 \in S_{t_1}`, $`s_2 \in S_{t_2}`, $`\mathrm{Cov}(X^{t_1}_{s_1}, X^{t_2}_{s_2}) = 0`.
 
 * `indepFun_of_covariance_eq_zero`: Two Gaussian processes $`(X_s)_{s \in S}` and $`(Y_t)_{t \in T}`
   that are jointly Gaussian are independent if for all $`s \in S` and $`t \in T`,

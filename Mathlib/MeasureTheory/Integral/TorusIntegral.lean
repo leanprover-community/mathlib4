@@ -19,7 +19,7 @@ In this file we define the integral of a function `f : ℂⁿ → E` over a toru
 `{z : ℂⁿ | ∀ i, z i ∈ Metric.sphere (c i) (R i)}`. In order to do this, we define
 `torusMap (c : ℂⁿ) (R θ : ℝⁿ)` to be the point in `ℂⁿ` given by $`z_k=c_k+R_ke^{θ_ki}`,
 where `i` is the imaginary unit, then define `torusIntegral f c R` as the integral over
-the cube $`[0, (fun _ ↦ 2π)] = \{θ\|∀ k, 0 ≤ θ_k ≤ 2π\}` of the Jacobian of the
+the cube $`[0, (fun _ ↦ 2π)] = \{θ~|~∀ k, 0 ≤ θ_k ≤ 2π\}` of the Jacobian of the
 `torusMap` multiplied by `f (torusMap c R θ)`.
 
 We also define a predicate saying that `f ∘ torusMap c R` is integrable on the cube

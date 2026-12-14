@@ -19,7 +19,7 @@ Hilbert's Theorem 90: that the 1st group cohomology $`H^1(Aut_K(L), L^\times)` i
 it both in terms of $`H^1` and in terms of cocycles being coboundaries.
 
 Hilbert's original statement was that if `L/K` is Galois, and `Gal(L/K)` is cyclic, generated
-by an element `σ`, then for every `x : L` such that $`N_{L/K}(x) = 1,` there exists `y : L` such
+by an element `σ`, then for every `x : L` such that $`N_{L/K}(x) = 1`, there exists `y : L` such
 that `x = y/σ(y)`. Using the fact that `H¹(G, A) ≅ Ker(N_A)/(ρ(g) - 1)(A)` for any finite cyclic
 group `G` with generator `g`, we deduce the original statement from Noether's generalization.
 
