@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compositions
 
@@ -46,7 +49,6 @@ Let `c : Composition n` be a composition of `n`. Then
 * `c.embedding i : Fin (c.blocksFun i) → Fin n` is the increasing embedding of the `i`-th block in
   `Fin n`;
 * `c.index j`, for `j : Fin n`, is the index of the block containing `j`.
-
 * `Composition.ones n` is the composition of `n` made of ones, i.e., `[1, ..., 1]`.
 * `Composition.single n (hn : 0 < n)` is the composition of `n` made of a single block of size `n`.
 
@@ -87,7 +89,7 @@ Composition, partition
 
 ## References
 
-<https://en.wikipedia.org/wiki/Composition_(combinatorics)>
+{url}`https://en.wikipedia.org/wiki/Composition_(combinatorics)`
 -/
 
 @[expose] public section

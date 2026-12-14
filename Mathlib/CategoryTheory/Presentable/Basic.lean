@@ -24,7 +24,7 @@ Similarly as for accessible functors, we define a type class `IsPresentable`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section
@@ -402,7 +402,9 @@ and a commutative square
  v          v
 F(j₀) --> colim F
 ```
+
 where X₁ is κ-presentable, there exists an index j₁ and a commutative diagram
+
 ```
   X₀ -------------> X₁
   |                 |  \

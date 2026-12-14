@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Semicontinuity.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological structure on `EReal`
 
