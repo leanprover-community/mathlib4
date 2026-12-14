@@ -77,6 +77,15 @@ noncomputable def Ideal.depth (I : Ideal R) (M : ModuleCat.{v} R) : ℕ∞ :=
 noncomputable def IsLocalRing.depth [IsLocalRing R] (M : ModuleCat.{v} R) : ℕ∞ :=
   (IsLocalRing.maximalIdeal R).depth M
 
+variable (N M : Type v) [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
+
+noncomputable abbrev moduleDepth : ℕ∞ := (ModuleCat.of R N).depth ↧M
+
+noncomputable abbrev Ideal.moduleDepth (I : Ideal R) : ℕ∞ := I.depth ↧M
+
+noncomputable abbrev IsLocalRing.moduleDepth [IsLocalRing R] : ℕ∞ :=
+  IsLocalRing.depth (ModuleCat.of R M)
+
 namespace ModuleCat
 
 open Classical in
