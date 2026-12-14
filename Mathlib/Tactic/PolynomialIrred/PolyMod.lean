@@ -71,10 +71,6 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
   simpa [polyMod, hf] using
     congr(Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f}) (($key).map (Nat.castRingHom _)))
 
-theorem polyMod_eq_of_mul_one_eq (hmul : polyMod p f g * polyMod p f [1] = polyMod p f r) :
-    polyMod p f g = polyMod p f r := by
-  rwa [polyMod_one, mul_one] at hmul
-
 end Mathlib.Tactic.PolynomialIrred
 
 end
@@ -166,7 +162,7 @@ def proveEq? (g r : CoeffListLit) :
   let (quot, rem) := divMod (coeffAddSmul (-1) r.toZMod g.toZMod) fp
   if rem.isEmpty then
     let hmul := certifyMul fp fQ hp0 g ⟨[1], q([1])⟩ quot r
-    some q(polyMod_eq_of_mul_one_eq $hmul)
+    some q((mul_one _).symm.trans (polyMod_one ▸ $hmul))
   else none
 
 end Mathlib.Tactic.PolynomialIrred
