@@ -218,7 +218,8 @@ theorem wittZero_eq_zero (n : ℕ) : wittZero p n = 0 := by
 @[simp]
 theorem wittOne_zero_eq_one : wittOne p 0 = 1 := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  simp only [wittOne, xInTermsOfW_zero, map_one, aeval_X, map_intCastRingHom_rat_wittStructureInt]
+  simp only [wittOne, xInTermsOfW_zero, map_one, aeval_X,
+    map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
 
 @[simp]
 theorem wittOne_pos_eq_zero (n : ℕ) (hn : 0 < n) : wittOne p n = 0 := by
@@ -234,25 +235,25 @@ theorem wittOne_pos_eq_zero (n : ℕ) (hn : 0 < n) : wittOne p n = 0 := by
 theorem wittAdd_zero : wittAdd p 0 = X (0, 0) + X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittAdd, map_add, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, aeval_X, map_intCastRingHom_rat_wittStructureInt]
+    wittPolynomial_zero, aeval_X, map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
 
 @[simp]
 theorem wittSub_zero : wittSub p 0 = X (0, 0) - X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittSub, map_sub, rename_X, xInTermsOfW_zero, map_X,
-    wittPolynomial_zero, aeval_X, map_intCastRingHom_rat_wittStructureInt]
+    wittPolynomial_zero, aeval_X, map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
 
 @[simp]
 theorem wittMul_zero : wittMul p 0 = X (0, 0) * X (1, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittMul, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_mul, aeval_X, map_intCastRingHom_rat_wittStructureInt]
+    map_mul, aeval_X, map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
 
 @[simp]
 theorem wittNeg_zero : wittNeg p 0 = -X (0, 0) := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
   simp only [wittNeg, rename_X, xInTermsOfW_zero, map_X, wittPolynomial_zero,
-    map_neg, aeval_X, map_intCastRingHom_rat_wittStructureInt]
+    map_neg, aeval_X, map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
 
 @[simp]
 theorem constantCoeff_wittAdd (n : ℕ) : constantCoeff (wittAdd p n) = 0 := by

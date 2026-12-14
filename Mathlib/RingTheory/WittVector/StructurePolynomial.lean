@@ -136,11 +136,13 @@ theorem aeval_map_wittStructureInt_wittPolynomial
     aeval_map_algebraMap]
   simp_rw [map_rename, map_wittPolynomial]
 
-theorem map_intCastRingHom_rat_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
-    map (Int.castRingHom ℚ) (wittStructureInt p Φ n) =
-    aeval (fun k => aeval (fun i => rename (Prod.mk i) (W k)) Φ) (xInTermsOfW p ℚ n) := by
+theorem map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW
+    {R : Type*} [CommRing R] [Invertible (p : R)]
+    (Φ : MvPolynomial idx ℤ) (n : ℕ) :
+    map (Int.castRingHom R) (wittStructureInt p Φ n) =
+    aeval (fun k => aeval (fun i => rename (Prod.mk i) (W k)) Φ) (xInTermsOfW p R n) := by
   simp_rw [← aeval_map_wittStructureInt_wittPolynomial]
-  rw [← funext (aeval_map_algebraMap ℚ fun i => map (Int.castRingHom ℚ) (wittStructureInt p Φ i)),
+  rw [← funext (aeval_map_algebraMap R fun i => map (Int.castRingHom R) (wittStructureInt p Φ i)),
     ← comp_aeval_apply]
   simp
 
@@ -148,7 +150,7 @@ theorem wittStructureInt_uniq_apply (Φ : MvPolynomial idx ℤ) (φ : ℕ → Mv
     (h : ∀ n, aeval φ (wittPolynomial p ℤ n) = aeval (fun i => rename (Prod.mk i) (W n)) Φ)
     (k : ℕ) : φ k = wittStructureInt p Φ k := by
   apply MvPolynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective
-  rw [map_intCastRingHom_rat_wittStructureInt]
+  rw [map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
   simp_rw [← map_wittPolynomial p (Algebra.ofId ℤ ℚ).toRingHom, ← map_rename,
     AlgHom.toRingHom_eq_coe, ← toRingHom_mapAlgHom, RingHom.coe_coe, ← comp_aeval_apply, ← h,
     comp_aeval_apply, mapAlgHom_apply, Algebra.toRingHom_ofId, algebraMap_int_eq]
@@ -185,7 +187,7 @@ theorem constantCoeff_wittStructureInt (Φ : MvPolynomial idx ℤ) (h : constant
 theorem vars_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
     (wittStructureInt p Φ n).vars ⊆ Φ.vars ×ˢ Finset.range (n + 1) := by
   have inj : Function.Injective (Int.castRingHom ℚ) := Int.cast_injective
-  rw [← vars_map_of_injective _ inj, map_intCastRingHom_rat_wittStructureInt]
+  rw [← vars_map_of_injective _ inj, map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW]
   intro x hx
   rw [Finset.mem_product, Finset.mem_range]
   obtain ⟨k, hk, hxar⟩ := mem_vars_aeval _ _ hx
@@ -363,11 +365,12 @@ theorem C_p_pow_dvd_bind₁_rename_wittPolynomial_sub_sum (Φ : MvPolynomial idx
 
 variable (p)
 
-@[deprecated map_intCastRingHom_rat_wittStructureInt +typeChanged (since := "2026-12-10")]
+@[deprecated map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW
++typeChanged (since := "2026-12-10")]
 theorem map_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
     map (Int.castRingHom ℚ) (wittStructureInt p Φ n) =
       wittStructureRat p (map (Int.castRingHom ℚ) Φ) n := by
-  simp_rw [map_intCastRingHom_rat_wittStructureInt, wittStructureRat,
+  simp_rw [map_intCastRingHom_wittStructureInt_eq_aeval_xInTermsOfW, wittStructureRat,
     ← algebraMap_int_eq, aeval_map_algebraMap]
 
 @[deprecated aeval_wittStructureInt_wittPolynomial (since := "2026-12-10")]
