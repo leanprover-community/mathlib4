@@ -239,12 +239,29 @@ lemma shortExact_shortComplexGr {X : A}
 
 section
 
-def grIsoOfShortExact
-    (i j : J) (hij : Order.pred j = i) (S : ShortComplex C) (hS : S.ShortExact)
+variable {X' : A} (F' : Filtration X' J)
+  (i j : J) (hij : Order.pred j = i) (S : ShortComplex A) (hS : S.ShortExact)
+
+noncomputable def grIsoOfShortExact
     (e : Arrow.mk S.f ≅
-      G.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
-    G.gr j ≅ S.X₃ := by
-  sorry
+      F'.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
+    F'.gr j ≅ S.X₃ :=
+  IsColimit.coconePointUniqueUpToIso (F'.shortExact_shortComplexGr i j hij).gIsCokernel
+    ((IsColimit.precomposeInvEquiv
+      (parallelPair.ext (Arrow.leftFunc.mapIso e) (Arrow.rightFunc.mapIso e)) _).symm
+        hS.gIsCokernel)
+
+
+-- @[reassoc] does not work
+lemma πGr_grIsoOfShortExact_hom
+    (e : Arrow.mk S.f ≅
+      F'.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
+    F'.πGr j ≫ (F'.grIsoOfShortExact i j hij S hS e).hom = e.inv.right ≫ S.g := by
+  simpa using! IsColimit.comp_coconePointUniqueUpToIso_hom
+    (F'.shortExact_shortComplexGr i j hij).gIsCokernel
+      ((IsColimit.precomposeInvEquiv
+        (parallelPair.ext (Arrow.leftFunc.mapIso e) (Arrow.rightFunc.mapIso e)) _).symm
+          hS.gIsCokernel) .one
 
 end
 
