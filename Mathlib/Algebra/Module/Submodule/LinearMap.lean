@@ -268,7 +268,7 @@ theorem restrict_eq_codRestrict_domRestrict {f : M →ₛₗ[σ₁₂] M₂} {p 
 
 theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
     {q : Submodule R₂ M₂} (hf : ∀ x, f x ∈ q) :
-    f.restrict (mapsTo_iff_subset_preimage.mpr fun x _ ↦ hf x) =
+    f.restrict (.of_subset_preimage fun x _ ↦ hf x) =
       (f.codRestrict q hf).domRestrict p :=
   rfl
 
