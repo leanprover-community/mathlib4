@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Data.Set.Constructions
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Constructions
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

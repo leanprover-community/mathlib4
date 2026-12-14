@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.Nat
 
-import Mathlib.Data.Nat.Cast.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

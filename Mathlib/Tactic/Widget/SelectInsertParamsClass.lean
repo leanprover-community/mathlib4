@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.Deriving.Basic
 public meta import Lean.Widget.InteractiveGoal
 public import Mathlib.Init
+public import Lean.Widget.InteractiveGoal
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

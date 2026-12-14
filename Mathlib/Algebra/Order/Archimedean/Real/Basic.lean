@@ -12,6 +12,7 @@ public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Order.Interval.Set.Disjoint
+public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

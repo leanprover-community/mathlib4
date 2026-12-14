@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Unramified.Basic
 
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
+public import Mathlib.Tactic.LinearCombination
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

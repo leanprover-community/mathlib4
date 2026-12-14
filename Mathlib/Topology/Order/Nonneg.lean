@@ -6,7 +6,7 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Nonneg.Defs
-public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Maps.Basic
 
 /-!
 # Topology on the nonnegative elements of an ordered type

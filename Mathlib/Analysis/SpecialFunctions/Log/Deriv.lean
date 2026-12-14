@@ -12,7 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-import Mathlib.Tactic.AdaptationNote
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

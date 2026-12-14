@@ -7,6 +7,7 @@ module
 
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Norm.Defs
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

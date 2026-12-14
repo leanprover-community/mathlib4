@@ -8,6 +8,7 @@ module
 public meta import Lean.Elab.App
 public meta import Lean.Elab.BuiltinNotation
 public import Mathlib.Tactic.ToExpr
+public import Lean.Elab.Term
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

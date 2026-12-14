@@ -8,6 +8,7 @@ module
 public import Mathlib.Init
 
 import Lean.Meta.Match.MatcherInfo
+public import Lean.Meta.Match.MatcherInfo
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

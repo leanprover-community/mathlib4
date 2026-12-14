@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Module.Shrink
-import Mathlib.LinearAlgebra.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

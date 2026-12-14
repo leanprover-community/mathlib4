@@ -7,7 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
-import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -5,8 +5,8 @@ Authors: David Ledvinka
 -/
 module
 
-public meta import Lean.Meta.DiscrTree
 public import Mathlib.Init
+public import Lean.Meta.DiscrTree
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

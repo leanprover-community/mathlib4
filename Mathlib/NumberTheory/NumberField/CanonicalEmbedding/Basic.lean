@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.NumberTheory.NumberField.FractionalIdeal
 public import Mathlib.NumberTheory.NumberField.Units.Basic
 
-import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

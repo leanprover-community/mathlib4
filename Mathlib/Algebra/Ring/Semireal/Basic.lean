@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Order.Ring.Ordering.Defs
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Mathlib.Algebra.Ring.Semireal.Defs
 
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.FieldSimp
 
 set_option doc.verso true

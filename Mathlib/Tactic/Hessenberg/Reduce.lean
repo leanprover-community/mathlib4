@@ -5,7 +5,7 @@ Authors: Paul Cadman
 -/
 module
 
-public meta import Mathlib.Data.Rat.Init
+public import Mathlib.Data.Rat.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Associated
 public import Mathlib.Algebra.Ring.Associated
+public import Batteries.Tactic.SeqFocus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -6,6 +6,7 @@ Authors: Damien Thomine, Pietro Monticone
 module
 
 public import Mathlib.Dynamics.TopologicalEntropy.CoverEntropy
+public import Mathlib.Data.Set.Functor
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

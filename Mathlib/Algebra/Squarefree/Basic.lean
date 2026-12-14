@@ -9,7 +9,6 @@ public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 
-import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

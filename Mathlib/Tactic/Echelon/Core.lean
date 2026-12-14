@@ -5,8 +5,8 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Qq
 public import Mathlib.Init
+public import Qq
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

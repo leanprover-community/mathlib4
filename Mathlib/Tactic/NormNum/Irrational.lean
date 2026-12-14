@@ -10,7 +10,6 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Qify
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

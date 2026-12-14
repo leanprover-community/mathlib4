@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Homology.LeftResolution.Basic
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

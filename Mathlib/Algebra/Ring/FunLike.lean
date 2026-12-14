@@ -9,7 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.FunLike
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Pi
 
-import Mathlib.Tactic.Finiteness.Attr
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

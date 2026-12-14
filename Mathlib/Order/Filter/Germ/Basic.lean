@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Order.Filter.Tendsto
 
-import Mathlib.Data.Int.Cast.Basic
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

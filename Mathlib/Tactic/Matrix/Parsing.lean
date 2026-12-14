@@ -12,6 +12,9 @@ import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Tactic.Bound.Init
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.SetLike
+public import Mathlib.Tactic.Bound.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.SetLike
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

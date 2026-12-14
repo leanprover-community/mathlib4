@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 public import Mathlib.Algebra.Polynomial.Degree.Units
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

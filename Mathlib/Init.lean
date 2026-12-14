@@ -43,6 +43,8 @@ public meta import Mathlib.Util.VersoRoles
 public import Batteries.Tactic.Alias
 -- This import makes the `proof_wanted` command available globally.
 public import Batteries.Util.ProofWanted
+public import Lean.Linter.Sets
+public import Mathlib.Tactic.Linter.UnusedTactic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -6,8 +6,8 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Algebra.Order.Hom.Ring
-public import Mathlib.Order.SuccPred.ENat
 public import Mathlib.SetTheory.Cardinal.Basic
+public import Mathlib.Data.ENat.Monoid
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

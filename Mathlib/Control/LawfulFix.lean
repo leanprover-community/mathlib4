@@ -9,6 +9,7 @@ public import Mathlib.Control.Fix
 public import Mathlib.Order.OmegaCompletePartialOrder
 
 import Mathlib.Data.Stream.Init
+public import Batteries.Tactic.SeqFocus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

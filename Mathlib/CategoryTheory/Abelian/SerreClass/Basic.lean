@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 
-import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

@@ -8,6 +8,7 @@ module
 public meta import ImportGraph.Graph.TransitiveClosure
 public meta import ImportGraph.Imports.ImportGraph
 public import Mathlib.Tactic.MinImports
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

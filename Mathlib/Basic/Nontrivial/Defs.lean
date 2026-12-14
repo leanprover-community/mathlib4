@@ -5,8 +5,9 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Algebra.HierarchyDesign
 public import Mathlib.Tactic.Push.Attr
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.TypeStar
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

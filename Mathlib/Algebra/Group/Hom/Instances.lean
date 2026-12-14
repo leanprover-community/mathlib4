@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Group.FunLike
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Tactic.FastInstance
 
-import Mathlib.Algebra.Group.InjSurj
-import Mathlib.Algebra.Group.Pi.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

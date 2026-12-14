@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Category.TopCat.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

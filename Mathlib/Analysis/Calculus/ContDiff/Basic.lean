@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Normed.Group.AddTorsor
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

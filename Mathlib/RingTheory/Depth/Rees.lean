@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.RingTheory.Regular.Category
 import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.Support
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

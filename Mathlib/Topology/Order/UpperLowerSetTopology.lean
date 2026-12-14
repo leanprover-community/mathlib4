@@ -9,7 +9,6 @@ public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Order.LowerUpperTopology
 
-import Mathlib.Basic.Logic.Lemmas
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

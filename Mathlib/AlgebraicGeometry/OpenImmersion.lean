@@ -9,7 +9,6 @@ public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
-import Mathlib.CategoryTheory.Limits.Preorder
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

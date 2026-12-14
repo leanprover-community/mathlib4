@@ -10,7 +10,6 @@ public meta import Mathlib.Data.Nat.NthRoot.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Rify
 
-import Mathlib.Tactic.Basify.Attr
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

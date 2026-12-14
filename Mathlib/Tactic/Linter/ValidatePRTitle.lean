@@ -10,6 +10,7 @@ import Mathlib.Init
 import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 import Std.Internal.Parsec.Basic
 import Std.Internal.Parsec.String
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

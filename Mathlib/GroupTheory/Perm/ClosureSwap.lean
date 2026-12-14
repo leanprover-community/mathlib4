@@ -7,7 +7,6 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Basic
 
-import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.GroupTheory.GroupAction.FixedPoints
 
 set_option doc.verso true

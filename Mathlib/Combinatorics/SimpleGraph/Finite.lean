@@ -9,7 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Sym.Card
 
-import Mathlib.Data.Set.Card
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

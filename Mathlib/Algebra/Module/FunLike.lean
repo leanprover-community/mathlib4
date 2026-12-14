@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Pi
 
-import Mathlib.Algebra.Group.FunLike
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

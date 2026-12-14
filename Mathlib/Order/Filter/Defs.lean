@@ -9,6 +9,7 @@ public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
+public meta import Aesop
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

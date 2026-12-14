@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Order.Ring.Synonym
 
-import Mathlib.Algebra.CharZero.Defs
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

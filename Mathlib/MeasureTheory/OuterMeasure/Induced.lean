@@ -8,7 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
 
-import Mathlib.Basic.ENNReal.Action
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

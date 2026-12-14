@@ -6,6 +6,7 @@ Authors: Chris Wong
 module
 
 import Mathlib.Data.List.Induction
+public import Mathlib.Init
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

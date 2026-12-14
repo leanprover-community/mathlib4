@@ -11,6 +11,8 @@ public import Mathlib.Tactic.NormNum
 import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

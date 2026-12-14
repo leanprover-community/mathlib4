@@ -6,6 +6,7 @@ Authors: Jalex Stark, Kim Morrison, Eric Wieser, Oliver Nash, Wen Yang
 module
 
 public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

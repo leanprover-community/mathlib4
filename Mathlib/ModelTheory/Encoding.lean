@@ -10,6 +10,7 @@ public import Mathlib.ModelTheory.Syntax
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 import Mathlib.Logic.Small.List
+public import Mathlib.Order.SuccPred.Nat
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

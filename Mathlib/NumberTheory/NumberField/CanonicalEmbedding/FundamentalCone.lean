@@ -8,7 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 public import Mathlib.RingTheory.ClassGroup.Basic
 
-import Mathlib.RingTheory.Ideal.IsPrincipal
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

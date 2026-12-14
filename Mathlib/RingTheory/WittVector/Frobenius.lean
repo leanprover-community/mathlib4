@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.WittVector.IsPoly
 
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.LinearCombination
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

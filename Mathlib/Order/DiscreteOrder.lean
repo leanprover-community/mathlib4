@@ -5,7 +5,10 @@ Authors: Pavel Zorin-Kranich
 -/
 module
 
-public import Mathlib.Order.BoundedOrder.Basic
+public import Mathlib.Order.Defs.PartialOrder
+public import Mathlib.Order.Notation
+public import Mathlib.Tactic.Basic
+public import Mathlib.Tactic.Finiteness.Attr
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

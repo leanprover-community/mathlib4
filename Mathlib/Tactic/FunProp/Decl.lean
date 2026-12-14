@@ -6,6 +6,7 @@ Authors: Tomáš Skřivan
 module
 
 public import Mathlib.Init
+public import Lean.Elab.Term
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

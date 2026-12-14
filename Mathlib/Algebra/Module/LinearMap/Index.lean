@@ -5,9 +5,10 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 import Mathlib.Algebra.Exact.Sequence
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

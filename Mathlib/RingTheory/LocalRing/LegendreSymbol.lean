@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.CharP.CharAndCard
 public import Mathlib.FieldTheory.Finite.GaloisField
 public import Mathlib.NumberTheory.LegendreSymbol.Basic
-public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

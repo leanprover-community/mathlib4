@@ -6,6 +6,7 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Data.Multiset.Dedup
+public import Mathlib.Tactic.Linter.Style
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

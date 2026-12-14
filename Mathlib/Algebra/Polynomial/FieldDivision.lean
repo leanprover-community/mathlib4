@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Algebra.Order.Group.Finset
-import Mathlib.Data.Multiset.Fintype
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

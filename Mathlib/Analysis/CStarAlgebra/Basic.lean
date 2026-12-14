@@ -14,7 +14,6 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Basic.Real.Star
 public import Mathlib.Topology.Algebra.Module.Star
 
-import Mathlib.Algebra.Star.Pi
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

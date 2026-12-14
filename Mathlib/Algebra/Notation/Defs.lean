@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.ToAdditive
+public import Mathlib.Tactic.Lemma
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

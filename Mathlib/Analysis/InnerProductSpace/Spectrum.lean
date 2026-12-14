@@ -13,6 +13,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
