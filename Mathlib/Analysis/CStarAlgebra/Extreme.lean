@@ -28,8 +28,8 @@ This file contains results on the extreme points of the closed unit ball in (uni
 
 * `isStarPartialIsometry_of_mem_extremePoints_unitClosedBall`: In a C⋆-algebra, an extreme point of
   the closed unit ball is a star partial isometry.
-* `CStarAlgebra.extremePoints_unitClosedBall_eq`,
-  `CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub`:
+* `CStarAlgebra.mem_extremePoints_unitClosedBall_iff`,
+  `CStarAlgebra.mem_extremePoints_unitClosedBall_iff_one_sub`:
   The set of extreme points of the closed unit ball in a (nonunital) C⋆-algebra is
   `{ x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 }`.
 * `CStarAlgebra.isUnital_iff`: A C⋆-algebra is unital iff the extreme points of the closed unit ball
@@ -173,11 +173,10 @@ theorem CStarAlgebra.left_identity_of_mem_extremePoints {x : A}
   simpa [add_comm] using congr(star $(right_identity_of_mem_extremePoints (x := star x)
     (by simpa using star_mem_star.mpr hx) (star a)))
 
-/-- For the unital version see `extremePoints_unitClosedBall_eq_one_sub`. -/
-theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
-    extremePoints ℝ (closedBall (0 : A) 1) =
-    { x | ∀ b, b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) = 0 } := by
-  ext x
+/-- For the unital version see `mem_extremePoints_unitClosedBall_iff_one_sub`. -/
+theorem CStarAlgebra.mem_extremePoints_unitClosedBall_iff {x : A} :
+    x ∈ extremePoints ℝ (closedBall (0 : A) 1) ↔
+      ∀ b, b - b * (star x * x) - (x * star x) * b + (x * star x) * b * (star x * x) = 0 := by
   refine ⟨fun h ↦ eq_zero_of_mem_extremePoints_unitClosedBall h, fun h ↦ ?_⟩
   have hx : IsStarPartialIsometry x := by
     rw [isStarPartialIsometry_iff, eq_comm, ← sub_eq_zero, ← mul_star_self_eq_zero]
@@ -223,20 +222,21 @@ theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
   refine le_antisymm ?_ (star_mul_self_nonneg _)
   grw [← this, le_add_iff_nonneg_right, star_mul_self_nonneg]
 
-/-- For the nonunital version see `extremePoints_unitClosedBall_eq`. -/
-theorem CStarAlgebra.extremePoints_unitClosedBall_eq_one_sub {A : Type*} [CStarAlgebra A] :
-    extremePoints ℝ (closedBall 0 1) =
-      { x | ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 } := by
-  simp [extremePoints_unitClosedBall_eq, sub_mul, mul_sub]
+/-- For the nonunital version see `mem_extremePoints_unitClosedBall_iff_one_sub`. -/
+theorem CStarAlgebra.mem_extremePoints_unitClosedBall_iff_one_sub {A : Type*} [CStarAlgebra A]
+    {x : A} :
+    x ∈ extremePoints ℝ (closedBall 0 1) ↔
+      ∀ b : A, (1 - x * star x) * b * (1 - star x * x) = 0 := by
+  simp [mem_extremePoints_unitClosedBall_iff, sub_mul, mul_sub]
   grind
 
 lemma CStarAlgebra.one_mem_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
     1 ∈ extremePoints ℝ (closedBall (0 : A) 1) := by
-  simp [extremePoints_unitClosedBall_eq]
+  simp [mem_extremePoints_unitClosedBall_iff_one_sub]
 
 lemma unitary_subset_extremePoints_unitClosedBall (A : Type*) [CStarAlgebra A] :
     (unitary A : Set A) ⊆ extremePoints ℝ (closedBall 0 1) := by
-  simp +contextual [extremePoints_unitClosedBall_eq, subset_def]
+  simp +contextual [mem_extremePoints_unitClosedBall_iff_one_sub, subset_def]
 
 /-- A C⋆-algebra is unital iff there exists an extreme point of the closed unit ball.
 
