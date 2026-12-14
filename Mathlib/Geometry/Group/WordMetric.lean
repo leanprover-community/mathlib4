@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Geometry.Group.WordProd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The word metric
 
@@ -39,6 +42,7 @@ family given by `Group.Generators`. The word length defines a norm on `G` induci
   characterized by `wordLength_le_iff`, so we tag it with `@[no_expose]`.
 
 ## TODO
+
 * Relate the word metric to the distance in the Cayley graph.
 
 ## Tags

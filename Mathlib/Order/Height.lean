@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maximal length of chains
 
@@ -16,14 +19,14 @@ This file contains lemmas to work with the maximal lengths of chains of arbitrar
 
 ## Main definition
 
-- `Set.chainHeight`: The maximal length of a chain in a set `s` with relation `r`.
+* `Set.chainHeight`: The maximal length of a chain in a set `s` with relation `r`.
 
 ## Main results
 
-- `Set.exists_isChain_of_le_chainHeight`: For each `n : ℕ` such that `n ≤ s.chainHeight`, there
+* `Set.exists_isChain_of_le_chainHeight`: For each `n : ℕ` such that `n ≤ s.chainHeight`, there
   exists a subset `t` of length `n` such that `IsChain r t`.
-- `Set.chainHeight_mono`: If `s ⊆ t` then `s.chainHeight ≤ t.chainHeight`.
-- `Set.chainHeight_eq_of_relEmbedding`: If `f` is an relation embedding, then
+* `Set.chainHeight_mono`: If `s ⊆ t` then `s.chainHeight ≤ t.chainHeight`.
+* `Set.chainHeight_eq_of_relEmbedding`: If `f` is an relation embedding, then
   `(f '' s).chainHeight = s.chainHeight`.
 -/
 
@@ -116,7 +119,7 @@ theorem chainHeight_empty : (∅ : Set α).chainHeight r = 0 :=
 theorem one_le_chainHeight_iff : 1 ≤ s.chainHeight r ↔ s.Nonempty := by
   constructor
   all_goals
-  · intros
+    intros
     by_contra! hh
     simp_all
 
@@ -134,7 +137,7 @@ theorem chainHeight_mono (s t : Set α) (h : s ⊆ t) : s.chainHeight r ≤ t.ch
 theorem chainHeight_flip : s.chainHeight (flip r) = s.chainHeight r := by
   refine eq_of_forall_natCast_le_iff fun n ↦ ⟨fun hn ↦ ?_, fun hn ↦ ?_⟩
   all_goals
-  · obtain ⟨a, ha₁, ha₂, ha₃⟩ := exists_isChain_of_le_chainHeight n hn
+    obtain ⟨a, ha₁, ha₂, ha₃⟩ := exists_isChain_of_le_chainHeight n hn
     exact ha₂ ▸ encard_le_chainHeight_of_isChain _ _ ha₁ <|
       fun _ hx _ hy hne ↦ by simpa [flip, Or.comm] using ha₃ hx hy hne
 

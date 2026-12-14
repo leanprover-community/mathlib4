@@ -6,12 +6,16 @@ Authors: Oliver Nash, Eric Wieser
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.Star
+
+import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological properties of matrices
@@ -143,6 +147,15 @@ theorem Continuous.matrix_diagonal [Zero R] [DecidableEq n] {A : X → n → R} 
     Continuous fun x => diagonal (A x) :=
   continuous_matrix fun i _ => ((continuous_apply i).comp hA).if_const _ continuous_zero
 
+@[fun_prop]
+theorem Continuous.matrix_single [DecidableEq m] [DecidableEq n] [Zero R] {A : X → R}
+    (hA : Continuous A) (i : m) (j : n) :
+    Continuous (fun x ↦ Matrix.single i j (A x)) := by
+  refine continuous_matrix (fun i' j' ↦ ?_)
+  by_cases h : i = i' ∧ j = j'
+  · simpa [h] using hA
+  · simpa [h] using continuous_const
+
 @[continuity, fun_prop]
 protected theorem Continuous.dotProduct [Fintype n] [Mul R] [AddCommMonoid R] [ContinuousAdd R]
     [ContinuousMul R] {A : X → n → R} {B : X → n → R} (hA : Continuous A) (hB : Continuous B) :
@@ -200,9 +213,7 @@ theorem Continuous.matrix_diag {A : X → Matrix n n R} (hA : Continuous A) :
     Continuous fun x => Matrix.diag (A x) :=
   continuous_pi fun _ => hA.matrix_elem _ _
 
--- note this doesn't elaborate well from the above
-theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) :=
-  show Continuous fun x : Matrix n n R => Matrix.diag x from continuous_id.matrix_diag
+theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) := by fun_prop
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_trace [Fintype n] [AddCommMonoid R] [ContinuousAdd R]
@@ -323,10 +334,21 @@ end Continuity
 
 /-! ### Lemmas about infinite sums -/
 
-
 section tsum
 
 variable [AddCommMonoid R] [TopologicalSpace R] {L : SummationFilter X}
+
+theorem Matrix.hasSum_iff {f : X → Matrix m n R} {a : Matrix m n R} :
+    HasSum f a L ↔ ∀ i j, HasSum (fun x => f x i j) (a i j) L :=
+  Pi.hasSum.trans <| forall_congr' fun _ => Pi.hasSum
+
+theorem Matrix.summable_iff {f : X → Matrix m n R} :
+    Summable f L ↔ ∀ i j, Summable (fun x => f x i j) L :=
+  Pi.summable.trans <| forall_congr' fun _ => Pi.summable
+
+theorem Matrix.tsum_apply [T2Space R] [L.NeBot] {f : X → Matrix m n R} (hf : Summable f L)
+    (i : m) (j : n) : (∑'[L] x, f x) i j = ∑'[L] x, f x i j :=
+  (Matrix.hasSum_iff.mp hf.hasSum i j).tsum_eq.symm
 
 theorem HasSum.matrix_transpose {f : X → Matrix m n R} {a : Matrix m n R} (hf : HasSum f a L) :
     HasSum (fun x => (f x)ᵀ) aᵀ L :=

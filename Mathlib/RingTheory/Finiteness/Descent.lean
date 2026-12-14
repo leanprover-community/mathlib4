@@ -11,14 +11,17 @@ public import Mathlib.RingTheory.RingHom.FinitePresentation
 import Mathlib.RingTheory.RingHom.Finite
 import Mathlib.RingTheory.RingHom.FiniteType
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Descent of finiteness conditions under faithfully flat maps
 
 In this file we show that
 
-- `Algebra.FiniteType`:
-- `Algebra.FinitePresentation`:
-- `Module.Finite`:
+* `Algebra.FiniteType`:
+* `Algebra.FinitePresentation`:
+* `Module.Finite`:
 
 descend along faithfully flat base change.
 -/
@@ -102,11 +105,13 @@ lemma FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat
   rw [Algebra.FiniteType.iff_quotient_mvPolynomial''] at this
   obtain ⟨n, f, hf⟩ := this
   have : Module.FaithfullyFlat (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R) :=
-    .of_linearEquiv _ _ (Algebra.TensorProduct.commRight _ _ _).symm.toLinearEquiv
+    .of_linearEquiv (MvPolynomial (Fin n) R) (MvPolynomial (Fin n) R ⊗[R] T)
+      (Algebra.TensorProduct.commRight R (MvPolynomial (Fin n) R) T).symm.toLinearEquiv
   let fT := Algebra.TensorProduct.map (.id T T) f
   refine .of_surjective hf (.of_FG_map_of_faithfullyFlat (S := T ⊗[R] MvPolynomial (Fin n) R) ?_)
   have : (RingHom.ker f.toRingHom).map
-      (algebraMap (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R)) = RingHom.ker fT :=
+      (algebraMap (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R)) =
+      RingHom.ker (RingHomClass.toRingHom <| fT) :=
     (Algebra.TensorProduct.lTensor_ker f hf).symm
   rw [this]
   apply ker_fG_of_surjective

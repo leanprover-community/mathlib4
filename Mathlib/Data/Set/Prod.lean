@@ -6,7 +6,8 @@ Authors: Mario Carneiro, Johannes Hölzl, Patrick Massot
 module
 
 public import Mathlib.Data.Set.Image
-public import Mathlib.Data.Sum.Basic
+
+import Mathlib.Data.Sum.Basic
 
 /-!
 # Sets in product and pi types
@@ -27,13 +28,11 @@ This file contains basic results on the following notions, which are defined in 
 
 @[expose] public section
 
-
 open Function
 
 namespace Set
 
 /-! ### Cartesian binary product of sets -/
-
 
 section Prod
 
@@ -335,7 +334,6 @@ theorem prod_eq_prod_iff_of_nonempty (h : (s ×ˢ t).Nonempty) :
       snd_image_prod h.1 t, ← snd_image_prod h₁.1 t₁, heq]
   · grind
 
-
 theorem prod_eq_prod_iff :
     s ×ˢ t = s₁ ×ˢ t₁ ↔ s = s₁ ∧ t = t₁ ∨ (s = ∅ ∨ t = ∅) ∧ (s₁ = ∅ ∨ t₁ = ∅) := by
   symm
@@ -411,7 +409,6 @@ end Prod
 In this section we prove some lemmas about the diagonal set `{p | p.1 = p.2}` and the diagonal map
 `fun x ↦ (x, x)`.
 -/
-
 
 section Diagonal
 
@@ -615,7 +612,6 @@ end OffDiag
 
 /-! ### Cartesian set-indexed product of sets -/
 
-
 section Pi
 
 variable {ι : Type*} {α β : ι → Type*} {s s₁ s₂ : Set ι} {t t₁ t₂ : ∀ i, Set (α i)} {i : ι}
@@ -722,9 +718,10 @@ theorem pi_if {p : ι → Prop} [h : DecidablePred p] (s : Set ι) (t₁ t₂ : 
       pi ({ i ∈ s | p i }) t₁ ∩ pi ({ i ∈ s | ¬p i }) t₂ := by
   ext f
   refine ⟨fun h => ?_, ?_⟩
-  · constructor <;>
-      · rintro i ⟨his, hpi⟩
-        simpa [*] using h i
+  · constructor
+    all_goals
+      rintro i ⟨his, hpi⟩
+      simpa [*] using h i
   · rintro ⟨ht₁, ht₂⟩ i his
     by_cases p i <;> simp_all
 

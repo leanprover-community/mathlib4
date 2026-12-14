@@ -47,7 +47,6 @@ This definition is equivalent to left exact functors (functors that preserves fi
 
 @[expose] public section
 
-
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
 open CategoryTheory
@@ -194,7 +193,6 @@ noncomputable def lift : s.pt ⟶ F.obj c.pt :=
 theorem fac (x : J) : lift F hc s ≫ (F.mapCone c).π.app x = s.π.app x := by
   simp [lift, ← Functor.map_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem uniq {K : J ⥤ C} {c : Cone K} (hc : IsLimit c) (s : Cone (K ⋙ F))
     (f₁ f₂ : s.pt ⟶ F.obj c.pt) (h₁ : ∀ j : J, f₁ ≫ (F.mapCone c).π.app j = s.π.app j)
     (h₂ : ∀ j : J, f₂ ≫ (F.mapCone c).π.app j = s.π.app j) : f₁ = f₂ := by
@@ -284,7 +282,6 @@ end HasLimit
 section SmallCategory
 
 variable {C D : Type u₁} [SmallCategory C] [SmallCategory D] (E : Type u₂) [Category.{u₁} E]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation)

@@ -7,6 +7,10 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # Central Algebras
 
@@ -52,6 +56,7 @@ where `FiniteDimensional k D` is almost always assumed in most references, but s
 need this assumption.
 
 ## Tags
+
 central algebra, center, simple ring, central simple algebra
 -/
 

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Effective epimorphic families and coproducts
 
@@ -45,7 +48,7 @@ instance {B : C} {α : Type*} (X : α → C) (π : (a : α) → (X a ⟶ B)) [Ha
     [EffectiveEpiFamily X π] : EffectiveEpi (Sigma.desc π) := by
   let e := effectiveEpiStructIsColimitDescOfEffectiveEpiFamily X _ (coproductIsCoproduct _) π
   simp only [Cofan.mk_pt, coproductIsCoproduct, colimit.cocone_x, IsColimit.ofIsoColimit_desc,
-    Cocone.ext_inv_hom, Iso.refl_inv, colimit.isColimit_desc, Category.id_comp] at e
+    Cocone.category_id_hom, Iso.refl_inv, colimit.isColimit_desc, Category.id_comp] at e
   exact ⟨⟨e⟩⟩
 
 example {B : C} {α : Type*} (X : α → C) (π : (a : α) → (X a ⟶ B)) [EffectiveEpiFamily X π]

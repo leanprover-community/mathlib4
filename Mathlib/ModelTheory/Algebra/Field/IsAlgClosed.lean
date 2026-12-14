@@ -10,6 +10,9 @@ public import Mathlib.FieldTheory.IsAlgClosed.Classification
 public import Mathlib.ModelTheory.Algebra.Field.CharP
 public import Mathlib.ModelTheory.Satisfiability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The First-Order Theory of Algebraically Closed Fields
 
@@ -24,7 +27,7 @@ as proving completeness of the theory and the Lefschetz Principle.
   `p` is complete whenever `p` is prime or zero.
 * `FirstOrder.Field.ACF_zero_realize_iff_infinite_ACF_prime_realize` : the Lefschetz principle.
 
-## Implementation details
+## Implementation notes
 
 To apply a theorem about the model theory of algebraically closed fields to a specific
 algebraically closed field `K` which does not have a `Language.ring.Structure` instance,
@@ -161,11 +164,8 @@ theorem ACF_categorical {p : ℕ} (κ : Cardinal) (hκ : ℵ₀ < κ) :
 
 theorem ACF_isComplete {p : ℕ} (hp : p.Prime ∨ p = 0) :
     (Theory.ACF p).IsComplete := by
-  apply Categorical.isComplete.{0, 0, 0} (Order.succ ℵ₀) _
-    (ACF_categorical _ (Order.lt_succ _))
-    (Order.le_succ ℵ₀)
-  · simp only [card_ring, lift_id']
-    exact le_trans (le_of_lt (lt_aleph0_of_finite _)) (Order.le_succ _)
+  apply (ACF_categorical _ aleph0_lt_aleph_one).isComplete.{0, 0, 0} _ _ aleph0_lt_aleph_one.le
+  · trans ℵ₀ <;> simp
   · exact ACF_isSatisfiable hp
   · rintro ⟨M⟩
     let _ := fieldOfModelACF p M
@@ -236,7 +236,6 @@ theorem ACF_zero_realize_iff_finite_ACF_prime_not_realize {φ : Language.ring.Se
   ⟨fun h => finite_ACF_prime_not_realize_of_ACF_zero_realize φ h,
     fun h => ACF_zero_realize_iff_infinite_ACF_prime_realize.2
       (Set.infinite_of_finite_compl h)⟩
-
 
 end Field
 

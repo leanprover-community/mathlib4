@@ -6,15 +6,19 @@ Authors: Johan Commelin, Eric Wieser
 module
 
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.LinearAlgebra.Dimension.Localization
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
-public import Mathlib.LinearAlgebra.Matrix.Dual
-public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-public import Mathlib.RingTheory.SimpleModule.Basic
+
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import Mathlib.RingTheory.SimpleModule.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Rank of matrices
@@ -31,16 +35,16 @@ This definition does not depend on the choice of basis, see `Matrix.rank_eq_finr
 ## Main results
 
 * `Matrix.rank_eq_finrank_range_toLin`: the rank equals the dimension of the range of the
-corresponding linear map, and is therefore independent of the choice of bases.
+  corresponding linear map, and is therefore independent of the choice of bases.
 * `Matrix.finrank_span_range_col`, `Matrix.finrank_span_range_row`: the rank equals the
-dimension of the space spanned by the columns (resp. rows).
+  dimension of the space spanned by the columns (resp. rows).
 * `Matrix.rank_transpose`: transposing a matrix does not change its rank.
 * `Matrix.rank_mul_le`: the rank of `A * B` is at most the rank of `A` and at most the rank of `B`.
 * `Matrix.rank_mul_eq_left_of_isUnit_det`, `Matrix.rank_mul_eq_right_of_isUnit_det`: multiplying by
-an invertible matrix does not change the rank.
+  an invertible matrix does not change the rank.
 * `Matrix.exists_rank_normal_form`: every square matrix over a field can be brought, by left and
-right multiplication by invertible matrices, into the block form `fromBlocks 1 0 0 0`, where the
-identity block has size equal to the rank of the matrix.
+  right multiplication by invertible matrices, into the block form `fromBlocks 1 0 0 0`, where the
+  identity block has size equal to the rank of the matrix.
 -/
 
 @[expose] public section
@@ -111,7 +115,7 @@ lemma eRank_toNat_eq_finrank (A : Matrix m n R) :
 
 lemma eRank_submatrix_le (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) :
     (A.submatrix r c).eRank ≤ A.eRank := by
-  simpa using! OrderHom.mono (β := ℕ∞) Cardinal.toENat <| lift_cRank_submatrix_le A r c
+  simpa using! OrderHom.mono (β := ℕ∞) Cardinal.toENat.toOrderHom <| lift_cRank_submatrix_le A r c
 
 lemma eRank_le_card_width [StrongRankCondition R] (A : Matrix m n R) : A.eRank ≤ ENat.card n := by
   wlog hfin : Finite n
@@ -395,7 +399,7 @@ theorem rank_eq_finrank_range_toLin [Fintype n] [Finite m] [DecidableEq n] {M₁
   have aux₂ := Basis.equiv_apply (Pi.basisFun R n) i v₂
   rw [toLin_eq_toLin', toLin'_apply'] at aux₁
   rw [Pi.basisFun_apply] at aux₁ aux₂
-  simp only [e₁, e₂, LinearMap.comp_apply, LinearEquiv.coe_coe, Equiv.refl_apply,
+  simp only [e₁, e₂, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Equiv.refl_apply,
     aux₁, aux₂, LinearMap.coe_single, toLin_self, map_sum, map_smul, Basis.equiv_apply]
 
 theorem rank_le_card_height [Fintype m] [Semiring R] [StrongRankCondition R]
@@ -433,7 +437,7 @@ variable [Field R]
 /-- The rank of a diagonal matrix is the count of non-zero elements on its main diagonal -/
 theorem rank_diagonal [Fintype m] [DecidableEq m] [DecidableEq R] (w : m → R) :
     (diagonal w).rank = Fintype.card {i // (w i) ≠ 0} := by
-  rw [← finrank_range_mulVecLin, ← Matrix.toLin'_apply', Module.finrank, ← LinearMap.rank,
+  rw [← finrank_range_mulVecLin, Module.finrank, ← LinearMap.rank,
     LinearMap.rank_diagonal, Cardinal.toNat_natCast]
 
 open TransvectionStruct in
@@ -654,9 +658,9 @@ end Matrix
 set_option backward.isDefEq.respectTransparency false in
 -- TODO: generalize to `cRank` then deprecate
 theorem Matrix.rank_vecMulVec.{u} {K m n : Type u} [CommRing K] [Fintype n]
-    [DecidableEq n] (w : m → K) (v : n → K) : (Matrix.vecMulVec w v).toLin'.rank ≤ 1 := by
+    (w : m → K) (v : n → K) : (Matrix.vecMulVec w v).mulVecLin.rank ≤ 1 := by
   nontriviality K
-  rw [Matrix.vecMulVec_eq (Fin 1), Matrix.toLin'_mul]
+  rw [Matrix.vecMulVec_eq (Fin 1), Matrix.mulVecLin_mul]
   refine le_trans (LinearMap.rank_comp_le_left _ _) ?_
   refine (LinearMap.rank_le_domain _).trans_eq ?_
   rw [rank_fun', Fintype.card_ofSubsingleton, Nat.cast_one]

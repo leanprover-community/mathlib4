@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.IdealOperations
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trivial Lie modules and Abelian Lie algebras
 
@@ -32,7 +35,6 @@ lie algebra, abelian, commutative, center
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -257,7 +259,6 @@ def maxTrivLinearMapEquivLieModuleHom : maxTrivSubmodule R L (M →ₗ[R] N) ≃
 theorem coe_maxTrivLinearMapEquivLieModuleHom (f : maxTrivSubmodule R L (M →ₗ[R] N)) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) f : M → N) = f := by ext; rfl
 
-@[simp]
 theorem coe_maxTrivLinearMapEquivLieModuleHom_symm (f : M →ₗ⁅R,L⁆ N) :
     (maxTrivLinearMapEquivLieModuleHom (M := M) (N := N) |>.symm f : M → N) = f :=
   rfl

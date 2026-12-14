@@ -8,16 +8,21 @@ module
 public import Mathlib.Combinatorics.Enumerative.Schroder
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Schröder Numbers Power Series
 
 This file defines lemmas and theorems about the power series for large and small Schröder numbers.
 
 ## Main Definitions
+
 * `PowerSeries.largeSchroderSeries`: The power series for large Schröder numbers.
 * `PowerSeries.smallSchroderSeries`: The power series for small Schröder numbers.
 
 ## Main Results
+
 * `largeSchroderSeries_eq_one_add_X_mul_largeSchroderSeries_add_X_mul_largeSchroderSeries_sq`:
   The functional equation for the large Schröder numbers power series.
 
@@ -75,7 +80,7 @@ lemma coeff_X_mul_largeSchroderSeriesSeries_sq (n : ℕ) :
     simp_all only [mem_range]
     split
     next h =>
-      simp_all only [mul_eq_mul_right_iff]
+      simp only [mul_eq_mul_right_iff]
       simp [coeff_X_mul_largeSchroderSeries x (by lia)]
     next h =>
       simp_all only [not_lt, nonpos_iff_eq_zero, coeff_zero_eq_constantCoeff, map_mul,

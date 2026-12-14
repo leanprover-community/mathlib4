@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitization norms
 
@@ -15,14 +18,14 @@ Given a not-necessarily-unital normed `𝕜`-algebra `A`, it is frequently of in
 `Unitization` with a norm which simultaneously makes it into a normed algebra and also satisfies
 two properties:
 
-- `‖1‖ = 1` (i.e., `NormOneClass`)
-- The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
+* `‖1‖ = 1` (i.e., `NormOneClass`)
+* The embedding of `A` in `Unitization 𝕜 A` is an isometry. (i.e., `Isometry Unitization.inr`)
 
 One way to do this is to pull back the norm from `WithLp 1 (𝕜 × A)`, that is,
 `‖(k, a)‖ = ‖k‖ + ‖a‖` using `Unitization.addEquiv` (i.e., the identity map).
 This is implemented for the type synonym `WithLp 1 (Unitization 𝕜 A)` in
 `WithLp.instUnitizationNormedAddCommGroup`, and it is shown there that this is a Banach algebra.
-However, when the norm on `A` is *regular* (i.e., `ContinuousLinearMap.mul` is an isometry), there
+However, when the norm on `A` is _regular_ (i.e., `ContinuousLinearMap.mul` is an isometry), there
 is another natural choice: the pullback of the norm on `𝕜 × (A →L[𝕜] A)` under the map
 `(k, a) ↦ (k, k • 1 + ContinuousLinearMap.mul 𝕜 A a)`. It turns out that among all norms on the
 unitization satisfying the properties specified above, the norm inherited from
@@ -36,21 +39,21 @@ is then also a C⋆-norm.
 
 ## Main definitions
 
-- `Unitization.splitMul : Unitization 𝕜 A →ₐ[𝕜] (𝕜 × (A →L[𝕜] A))`: The first coordinate of this
+* `Unitization.splitMul : Unitization 𝕜 A →ₐ[𝕜] (𝕜 × (A →L[𝕜] A))`: The first coordinate of this
   map is just `Unitization.fst` and the second is the `Unitization.lift` of the left regular
   representation of `A` (i.e., `NonUnitalAlgHom.Lmul`). We use this map to pull back the
   `NormedRing` and `NormedAlgebra` structures.
 
 ## Main statements
 
-- `Unitization.instNormedRing`, `Unitization.instNormedAlgebra`, `Unitization.instNormOneClass`,
+* `Unitization.instNormedRing`, `Unitization.instNormedAlgebra`, `Unitization.instNormOneClass`,
   `Unitization.instCompleteSpace`: when `A` is a non-unital Banach `𝕜`-algebra with a regular norm,
   then `Unitization 𝕜 A` is a unital Banach `𝕜`-algebra with `‖1‖ = 1`.
-- `Unitization.norm_inr`, `Unitization.isometry_inr`: the natural inclusion `A → Unitization 𝕜 A`
+* `Unitization.norm_inr`, `Unitization.isometry_inr`: the natural inclusion `A → Unitization 𝕜 A`
   is an isometry, or in mathematical parlance, the norm on `A` extends to a norm on
   `Unitization 𝕜 A`.
 
-## Implementation details
+## Implementation notes
 
 We ensure that the uniform structure, and hence also the topological structure, is definitionally
 equal to the pullback of `instUniformSpaceProd` along `Unitization.addEquiv` (this is essentially
@@ -264,8 +267,10 @@ lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
 lemma dist_inr (a b : A) : dist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = dist a b :=
   isometry_inr.dist_eq a b
 
-lemma nndist_inr (a b : A) : nndist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nndist a b :=
-  isometry_inr.nndist_eq a b
+lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nnDist a b :=
+  isometry_inr.nnDist_eq a b
+
+@[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
 
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/
@@ -277,11 +282,21 @@ section
 
 variable {𝕜 A : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
 
+@[fun_prop]
+protected theorem uniformContinuous_mk :
+    UniformContinuous (mk : 𝕜 × A → Unitization 𝕜 A) :=
+  Unitization.uniformEquivProd.symm.uniformContinuous
+
+@[fun_prop]
+protected theorem uniformContinuous_toProd :
+    UniformContinuous (fun x : Unitization 𝕜 A ↦ x.toProd) :=
+  Unitization.uniformEquivProd.uniformContinuous
+
 protected theorem uniformContinuous_fst : UniformContinuous (fun x : Unitization 𝕜 A ↦ x.fst) :=
-  uniformContinuous_fst.comp Unitization.uniformEquivProd.uniformContinuous
+  uniformContinuous_fst.comp Unitization.uniformContinuous_toProd
 
 protected theorem uniformContinuous_snd : UniformContinuous (fun x : Unitization 𝕜 A ↦ x.snd) :=
-  uniformContinuous_snd.comp Unitization.uniformEquivProd.uniformContinuous
+  uniformContinuous_snd.comp Unitization.uniformContinuous_toProd
 
 protected theorem uniformContinuous_iff {X : Type*} [UniformSpace X] {f : X → Unitization 𝕜 A} :
     UniformContinuous f ↔
@@ -297,10 +312,17 @@ protected theorem uniformContinuous_inr : UniformContinuous (inr : A → Unitiza
     ⟨by simpa using uniformContinuous_const, uniformContinuous_id⟩
 
 @[fun_prop]
+protected theorem continuous_mk :
+    Continuous (mk : 𝕜 × A → Unitization 𝕜 A) :=
+  Unitization.uniformContinuous_mk.continuous
+
+@[fun_prop]
+protected theorem continuous_toProd : Continuous (fun x : Unitization 𝕜 A ↦ x.toProd) :=
+  Unitization.uniformContinuous_toProd.continuous
+
 protected theorem continuous_fst : Continuous (fun x : Unitization 𝕜 A ↦ x.fst) :=
   Unitization.uniformContinuous_fst.continuous
 
-@[fun_prop]
 protected theorem continuous_snd : Continuous (fun x : Unitization 𝕜 A ↦ x.snd) :=
   Unitization.uniformContinuous_snd.continuous
 

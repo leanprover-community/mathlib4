@@ -5,8 +5,12 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ParametricIntegral
+
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Derivatives of interval integrals depending on parameters
@@ -17,7 +21,6 @@ integrals. In the real case, we also show that parametric integrals of Cⁿ func
 universe u
 
 public section
-
 
 open TopologicalSpace MeasureTheory Filter Set
 

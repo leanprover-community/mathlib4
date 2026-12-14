@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sum.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite intervals in a disjoint union
 
@@ -16,7 +19,6 @@ orders and calculates the cardinality of their finite intervals.
 -/
 
 @[expose] public section
-
 
 open Function Sum
 
@@ -75,8 +77,9 @@ theorem sumLift₂_eq_empty :
       (∀ a₁ b₁, a = inl a₁ → b = inl b₁ → f a₁ b₁ = ∅) ∧
         ∀ a₂ b₂, a = inr a₂ → b = inr b₂ → g a₂ b₂ = ∅ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · constructor <;>
-    · rintro a b rfl rfl
+  · constructor
+    all_goals
+      rintro a b rfl rfl
       exact map_eq_empty.1 h
   cases a <;> cases b
   · exact map_eq_empty.2 (h.1 _ _ rfl rfl)
@@ -205,8 +208,7 @@ namespace Sum
 
 variable {α β : Type*}
 
-/-! ### Disjoint sum of orders -/
-
+/-! ## Disjoint sum of orders -/
 
 section Disjoint
 
@@ -321,7 +323,7 @@ end LocallyFiniteOrderTop
 
 end Disjoint
 
-/-! ### Lexicographical sum of orders -/
+/-! ## Lexicographical sum of orders -/
 
 namespace Lex
 
