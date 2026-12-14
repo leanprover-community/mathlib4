@@ -320,6 +320,15 @@ lemma hittingAfter_start_monotone [ConditionallyCompleteLattice ι] (f : ι → 
   intro t₀ t₀' h
   exact le_hittingAfter fun _ ht hA ↦ hittingAfter_le_of_mem (h.trans ht) hA
 
+/-- Delaying the start leaves the hitting time unchanged exactly when the new start is
+at most the original hitting time. -/
+lemma hittingAfter_eq_hittingAfter_iff [ConditionallyCompleteLattice ι] (h : t₀ ≤ t₁) :
+    hittingAfter f A t₁ = hittingAfter f A t₀ ↔ t₁ ≤ hittingAfter f A t₀ := by
+  refine ⟨fun heq ↦ heq ▸ start_le_hittingAfter f A t₁, fun ht ↦ ?_⟩
+  refine le_antisymm (le_hittingAfter fun s hs hA ↦ ?_) (hittingAfter_start_monotone f A h)
+  exact hittingAfter_le_of_mem
+    (WithTop.coe_le_coe.mp (ht.trans (hittingAfter_le_of_mem hs hA))) hA
+
 end Inequalities
 
 lemma hittingBtwn_bot_top [CompleteLattice ι] {f : ι → E} {A : Set E} :
