@@ -88,7 +88,7 @@ theorem supportFinset_nonempty_iff : f.supportFinset.Nonempty ↔ f ≠ 1 := by
   simp [← coe_nonempty, support_nonempty_iff]
 
 @[simp] theorem supportFinset_ne_singleton (x : α) : f.supportFinset ≠ {x} := by
-  simpa [← coe_inj] using support_ne_singleton x
+  simp [← coe_inj]
 
 theorem supportFinset_eq_pair_iff {x y : α} : f.supportFinset = {x, y} ↔ x ≠ y ∧ f x = y ∧
     f y = x ∧ (∀ {z}, z ≠ x → z ≠ y → f z = z) := by simp [← coe_inj, support_eq_pair_iff]
