@@ -50,8 +50,8 @@ comultiplication descend to `c.Quotient`. -/
 class RingCon.IsBialgebraCon (c : RingCon A) : Prop where
   counit_eq : ∀ ⦃x y : A⦄, c x y → counit (R := R) x = counit y
   comul_eq : ∀ ⦃x y : A⦄, c x y →
-    TensorProduct.map (c.mkₐ R).toLinearMap (c.mkₐ R).toLinearMap (comul x) =
-      TensorProduct.map (c.mkₐ R).toLinearMap (c.mkₐ R).toLinearMap (comul y)
+    Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R) (comul x) =
+      Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R) (comul y)
 
 /-- A ring congruence is a bialgebra congruence if it lies below the kernels of the counit and
 of the comultiplication followed by the quotient map on both factors. -/
