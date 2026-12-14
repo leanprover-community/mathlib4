@@ -212,10 +212,8 @@ theorem analyticAt_dslope : AnalyticAt 𝕜 (dslope f a) z ↔ AnalyticAt 𝕜 f
 
 @[simp]
 theorem analyticAt_iterate_dslope (n : ℕ) :
-    AnalyticAt 𝕜 ((dslope · a)^[n] f) z ↔ AnalyticAt 𝕜 f z := by
-  induction n generalizing f with
-  | zero => simp
-  | succ n ihn => simp [ihn]
+    AnalyticAt 𝕜 ((dslope · a)^[n] f) z ↔ AnalyticAt 𝕜 f z :=
+  Function.iterate_iff (P := (AnalyticAt 𝕜 · z)) (fun _ ↦ analyticAt_dslope) n f
 
 theorem AnalyticAt.iterate_dslope (h : AnalyticAt 𝕜 f z) (a : 𝕜) (n : ℕ) :
     AnalyticAt 𝕜 ((dslope · a)^[n] f) z :=
