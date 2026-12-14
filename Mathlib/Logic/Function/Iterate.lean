@@ -85,6 +85,18 @@ theorem iterate_mul (m : ℕ) : ∀ n, f^[m * n] = f^[m]^[n]
 
 variable {f}
 
+/-- If every point has an iterate that satisfies `p` or descends in a well-founded relation,
+then every point has an iterate that satisfies `p`. -/
+theorem _root_.WellFounded.exists_iterate_of_descends {r : α → α → Prop}
+    (hwf : WellFounded r) (f : α → α) {p : α → Prop}
+    (h : ∀ x, ∃ n, p (f^[n] x) ∨ r (f^[n] x) x) (x : α) : ∃ n, p (f^[n] x) := by
+  induction x using hwf.induction with
+  | h x ih =>
+    obtain ⟨m, hm | hm⟩ := h x
+    · exact ⟨m, hm⟩
+    obtain ⟨n, hn⟩ := ih (f^[m] x) hm
+    exact ⟨n + m, by rw [iterate_add_apply]; exact hn⟩
+
 theorem iterate_fixed {x} (h : f x = x) (n : ℕ) : f^[n] x = x :=
   Nat.recOn n rfl fun n ihn ↦ by rw [iterate_succ_apply, h, ihn]
 
