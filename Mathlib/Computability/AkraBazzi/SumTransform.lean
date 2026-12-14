@@ -38,10 +38,10 @@ We develop further preliminaries required for the theorem, up to the sum transfo
 
 ## References
 
-* ‍\[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_\]\[akrabazzi1998\]
-* ‍\[T. Leighton, _Notes on better master theorems for divide-and-conquer
+* \[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_\]\[akrabazzi1998\]
+* \[T. Leighton, _Notes on better master theorems for divide-and-conquer
   recurrences_\]\[leighton1996\]
-* ‍\[M. Eberl, _Asymptotic reasoning in a proof assistant_\]\[eberl2021\]
+* \[M. Eberl, _Asymptotic reasoning in a proof assistant_\]\[eberl2021\]
 -/
 
 @[expose] public section

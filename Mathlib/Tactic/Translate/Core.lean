@@ -577,7 +577,7 @@ partial def transformDeclRec (t : TranslateData) (cfg : Config) (rootSrc rootTgt
 /--
 Copy the instance attribute in a `to_additive`
 
-‍\[todo\] it seems not to work when the `to_additive` is added as an attribute later.
+\[todo\] it seems not to work when the `to_additive` is added as an attribute later.
 -/
 def copyInstanceAttribute (src tgt : Name) : CoreM Unit := do
   if let some prio ← getInstancePriority? src then

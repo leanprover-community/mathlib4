@@ -72,10 +72,10 @@ There is a CHSH tuple in 4-by-4 matrices such that
 
 ## References
 
-* ‍\[Clauser, Horne, Shimony, Holt,
+* \[Clauser, Horne, Shimony, Holt,
   _Proposed experiment to test local hidden-variable theories_\]\[zbMATH06785026\]
-* ‍\[Bell, _On the Einstein Podolsky Rosen Paradox_\]\[MR3790629\]
-* ‍\[Tsirelson, _Quantum generalizations of Bell's inequality_\]\[MR577178\]
+* \[Bell, _On the Einstein Podolsky Rosen Paradox_\]\[MR3790629\]
+* \[Tsirelson, _Quantum generalizations of Bell's inequality_\]\[MR577178\]
 -/
 
 public section

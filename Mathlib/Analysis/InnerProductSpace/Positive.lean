@@ -38,7 +38,7 @@ of requiring self adjointness in the definition.
 
 ## References
 
-* ‍\[Bourbaki, _Topological Vector Spaces_\]\[bourbaki1987\]
+* \[Bourbaki, _Topological Vector Spaces_\]\[bourbaki1987\]
 
 ## Tags
 

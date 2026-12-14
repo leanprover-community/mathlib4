@@ -143,7 +143,7 @@ that haven't been formalised at all yet and only depend on the material here are
 
 ## References
 
-* ‍\[Patrick Iglesias-Zemmour, _Diffeology_\]\[zemmour2013diffeology\]
+* \[Patrick Iglesias-Zemmour, _Diffeology_\]\[zemmour2013diffeology\]
 * [
   https://ncatlab.org/nlab/show/diffeological+space](https://ncatlab.org/nlab/show/diffeological+space)
 
