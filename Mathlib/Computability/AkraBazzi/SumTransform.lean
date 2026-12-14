@@ -525,7 +525,7 @@ lemma one_mem_range_sumCoeffsExp : 1 ∈ Set.range (fun (p : ℝ) => ∑ i, a i 
   case ge_one =>
     exact R.tendsto_atTop_sumCoeffsExp.eventually_ge_atTop _ |>.exists
 
-/-- The function x ↦ ∑ a_i b_i^x is injective. This implies the uniqueness of `p`. -/
+/-- The function `x ↦ ∑ a_i b_i^x` is injective. This implies the uniqueness of `p`. -/
 lemma injective_sumCoeffsExp : Function.Injective (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) :=
     R.strictAnti_sumCoeffsExp.injective
 

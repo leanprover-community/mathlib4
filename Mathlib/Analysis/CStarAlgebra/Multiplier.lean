@@ -63,7 +63,7 @@ open NNReal ContinuousLinearMap MulOpposite
 
 universe u v
 
-/-- The type of *double centralizers*, also known as the *multiplier algebra* and denoted by
+/-- The type of _double centralizers_, also known as the _multiplier algebra_ and denoted by
 `𝓜(𝕜, A)`, of a non-unital normed algebra.
 
 If `x : 𝓜(𝕜, A)`, then `x.fst` and `x.snd` are what is usually referred to as `L` and `R`. -/
