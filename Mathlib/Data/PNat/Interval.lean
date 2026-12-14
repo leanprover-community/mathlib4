@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Order.Pos.Lattice
+public import Mathlib.Algebra.Order.Positive.Lattice
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Order.Interval.Finset.Nat
 
@@ -28,7 +28,7 @@ namespace PNat
 variable (a b : ℕ+)
 
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ+ :=
-  (Pos.orderIsoIoi (M := ℕ)).locallyFiniteOrder
+  (Positive.orderIsoIoi (M := ℕ)).locallyFiniteOrder
 
 theorem map_coe_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
   ext n

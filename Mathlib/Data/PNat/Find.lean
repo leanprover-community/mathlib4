@@ -27,7 +27,7 @@ set_option backward.isDefEq.respectTransparency false in
 instance decidablePredExistsNat : DecidablePred fun n' : ℕ => ∃ (n : ℕ+) (_ : n' = n), p n :=
   fun n' =>
   decidable_of_iff' (∃ h : 0 < n', p ⟨n', h⟩) <|
-    Pos.exists.trans <| by
+    Positive.exists.trans <| by
       simp_rw [mk_coe, @exists_comm (_ < _) (_ = _), exists_prop, exists_eq_left']
 
 /-- The `PNat` version of `Nat.findX` -/

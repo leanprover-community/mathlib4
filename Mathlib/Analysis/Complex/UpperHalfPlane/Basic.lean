@@ -5,7 +5,7 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 -/
 module
 
-public import Mathlib.Algebra.Order.Pos.Basic
+public import Mathlib.Algebra.Order.Positive.Basic
 public import Mathlib.Analysis.Complex.Basic
 
 set_option doc.verso true
@@ -185,12 +185,12 @@ lemma ne_natCast (z : ℍ) (n : ℕ) : (z : ℂ) ≠ n := mod_cast ne_intCast z 
 
 section PosRealAction
 
-instance posRealAction : MulAction (Pos ℝ) ℍ where
+instance posRealAction : MulAction (Positive ℝ) ℍ where
   smul x z := mk ((x : ℝ) • (z : ℂ)) <| by simpa using mul_pos x.val_pos z.im_pos
   one_smul _ := UpperHalfPlane.ext <| one_smul _ _
   mul_smul x y z := UpperHalfPlane.ext <| mul_smul (x : ℝ) y (z : ℂ)
 
-variable (x : Pos ℝ) (z : ℍ)
+variable (x : Positive ℝ) (z : ℍ)
 
 @[simp]
 theorem coe_pos_real_smul : ↑(x • z) = (x : ℝ) • (z : ℂ) :=
@@ -205,7 +205,7 @@ theorem pos_real_re : (x • z).re = x * z.re :=
   Complex.smul_re _ _
 
 theorem pos_real_smul_injective (z : ℍ) :
-    Function.Injective fun x : Pos ℝ ↦ x • z := by
+    Function.Injective fun x : Positive ℝ ↦ x • z := by
   rintro ⟨x, hx⟩ ⟨y, hy⟩ h
   simp_all [UpperHalfPlane.ext_iff, ne_zero]
 

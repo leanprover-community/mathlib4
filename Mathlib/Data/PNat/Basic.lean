@@ -5,8 +5,8 @@ Authors: Mario Carneiro, Ralf Stephan, Neil Strickland, Ruben Van de Velde
 -/
 module
 
-public import Mathlib.Algebra.Order.Pos.Lattice
-public import Mathlib.Algebra.Order.Pos.Monoid
+public import Mathlib.Algebra.Order.Positive.Lattice
+public import Mathlib.Algebra.Order.Positive.Monoid
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Basic
@@ -116,7 +116,7 @@ subtraction, division and powers.
 -/
 @[simp, norm_cast, basify_simp ←]
 theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Pos.coe_inj
+  Positive.val_inj
 
 @[simp, norm_cast, basify_op]
 theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=

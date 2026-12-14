@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Field.Canonical
 public import Mathlib.Algebra.Order.Nonneg.Ring
-public import Mathlib.Algebra.Order.Pos.Basic
+public import Mathlib.Algebra.Order.Positive.Basic
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
@@ -47,7 +47,7 @@ namespace Nonneg
 @[simps]
 def unitsEquivPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     [IsStrictOrderedRing R] [PosMulReflectLT R] :
-    (Nonneg R)ˣ ≃* Pos R where
+    (Nonneg R)ˣ ≃* Positive R where
   toFun r := ⟨r, lt_of_le_of_ne r.val.property (Subtype.val_injective.ne r.ne_zero.symm)⟩
   invFun r := ⟨⟨r.val, r.val_nonneg⟩, ⟨r.val⁻¹, inv_nonneg.mpr r.val_nonneg⟩,
     by ext; simp [r.val_ne_zero], by ext; simp [r.val_ne_zero]⟩

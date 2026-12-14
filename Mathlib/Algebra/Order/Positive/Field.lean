@@ -1,50 +1,71 @@
 /-
-Copyright (c) 2022 Yury Kudryashov. All rights reserved.
+Copyright (c) 2026 Jireh Loreaux. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yury Kudryashov
+Authors: Jireh Loreaux
 -/
-module -- deprecated_module: ignore
+module
 
-public import Mathlib.Algebra.Field.Defs
-public import Mathlib.Algebra.Order.Pos.Field
-public import Mathlib.Algebra.Order.Positive.Ring
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+public import Mathlib.Algebra.Order.Positive.Basic
 
 /-!
-# Algebraic structures on the set of positive numbers
-
-In this file we prove that the set of positive elements of a linear ordered field is a linear
-ordered commutative group.
+# Group structure on the type of positive elements
 -/
 
-deprecated_module "Use `Pos` from `Mathlib.Algebra.Order.Pos.Field` \
-  instead." (since := "2026-12-11")
+@[expose] public section
 
-public section
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {α : Type*}
 
 namespace Positive
 
-instance Subtype.inv : Inv { x : K // 0 < x } := ⟨fun x => ⟨x⁻¹, inv_pos.2 x.property⟩⟩
+section GroupWithZero
+variable [GroupWithZero α] [PartialOrder α] [PosMulReflectLT α] {x y : α}
 
-@[deprecated "Use `Pos.coe_inv` instead." (since := "2026-12-11")]
-theorem coe_inv (x : { x : K // 0 < x }) : ↑x⁻¹ = (x⁻¹ : K) :=
+instance inv : Inv (Positive α) where
+  inv x := ⟨x.val⁻¹, inv_pos.mpr x.val_pos⟩
+
+@[simp, norm_cast]
+protected theorem val_inv (a : Positive α) : ((a⁻¹ : Positive α) : α) = (a : α)⁻¹ := rfl
+
+@[simp]
+theorem inv_mk (hx : 0 < x) : (⟨x, hx⟩ : Positive α)⁻¹ = ⟨x⁻¹, inv_pos.mpr hx⟩ := rfl
+
+instance div : Div (Positive α) where
+  div x y := ⟨x.val / y.val, div_pos x.val_pos y.val_pos⟩
+
+@[simp, norm_cast]
+protected theorem val_div (a b : Positive α) : ((a / b : Positive α) : α) = a / b := rfl
+
+@[simp]
+theorem mk_div_mk (hx : 0 < x) (hy : 0 < y) :
+    (⟨x, hx⟩ : Positive α) / ⟨y, hy⟩ = ⟨x / y, div_pos hx hy⟩ :=
   rfl
 
-instance : Pow { x : K // 0 < x } ℤ :=
-  ⟨fun x n => ⟨(x : K) ^ n, zpow_pos x.property _⟩⟩
+variable [ZeroLEOneClass α]
 
-@[deprecated "Use `Pos.coe_zpow` instead." (since := "2026-12-11")]
-theorem coe_zpow (x : { x : K // 0 < x }) (n : ℤ) : ↑(x ^ n) = (x : K) ^ n :=
-  rfl
+instance zpow : Pow (Positive α) ℤ where
+  pow x n := ⟨x.val ^ n, zpow_pos x.val_pos n⟩
 
-instance : CommGroup { x : K // 0 < x } where
-  inv_mul_cancel a := Subtype.ext <| inv_mul_cancel₀ a.property.ne'
-  zpow_zero' x := Subtype.ext <| zpow_zero _
-  zpow_succ' n x := Subtype.ext <| DivInvMonoid.zpow_succ' _ _
-  zpow_neg' n x := Subtype.ext <| DivInvMonoid.zpow_neg' _ _
+@[simp, norm_cast]
+protected theorem val_zpow (a : Positive α) (n : ℤ) :
+    ((a ^ n : Positive α) : α) = (a : α) ^ n := rfl
+
+@[simp]
+theorem mk_zpow (hx : 0 < x) (n : ℤ) : (⟨x, hx⟩ : Positive α) ^ n = ⟨x ^ n, zpow_pos hx n⟩ := rfl
+
+instance group [PosMulStrictMono α] : Group (Positive α) where
+  __ := monoid
+  div_eq_mul_inv _ _ := Positive.ext <| div_eq_mul_inv _ _
+  zpow n x := x ^ n
+  zpow_zero' _ := Positive.ext <| DivInvMonoid.zpow_zero' _
+  zpow_succ' _ _ := Positive.ext <| DivInvMonoid.zpow_succ' _ _
+  zpow_neg' _ _ := Positive.ext <| DivInvMonoid.zpow_neg' _ _
+  inv_mul_cancel a := Positive.ext <| inv_mul_cancel₀ a.val_ne_zero
+
+end GroupWithZero
+
+instance commGroup [CommGroupWithZero α] [PartialOrder α] [PosMulStrictMono α]
+    [PosMulReflectLT α] [ZeroLEOneClass α] : CommGroup (Positive α) where
+  __ := group
+  mul_comm a b := Positive.ext <| mul_comm a.val b.val
 
 end Positive

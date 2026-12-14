@@ -43,8 +43,8 @@ theorem tendsto_natCast_atTop_iff [Semiring R] [PartialOrder R] [IsStrictOrdered
 theorem PNat.tendsto_comp_val_iff {β : Type*} {f : ℕ → β} {l : Filter β} :
     Tendsto (fun x : ℕ+ => f x) atTop l ↔ Tendsto f atTop l := by
   have h : map ((↑) : ℕ+ → ℕ) atTop = atTop :=
-    (map_map (m := Pos.orderIsoIoi (M := ℕ)) (m' := Subtype.val)).symm.trans <|
-      congr(map Subtype.val $(OrderIso.map_atTop (Pos.orderIsoIoi (M := ℕ)))).trans
+    (map_map (m := Positive.orderIsoIoi (M := ℕ)) (m' := Subtype.val)).symm.trans <|
+      congr(map Subtype.val $(OrderIso.map_atTop (Positive.orderIsoIoi (M := ℕ)))).trans
         (map_val_Ioi_atTop 0)
   rw [← h, tendsto_map'_iff, Function.comp_def]
 
