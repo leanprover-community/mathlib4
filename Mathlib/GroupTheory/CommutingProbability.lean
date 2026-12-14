@@ -146,7 +146,6 @@ theorem Subgroup.commProb_subgroup_le : commProb H ≤ commProb G * (H.index : �
   · exact pow_ne_zero 2 (Nat.cast_ne_zero.mpr Finite.card_pos.ne')
   · exact pow_pos (Nat.cast_pos.mpr Finite.card_pos) 2
 
-/-- An upper bound of `commProb (G ⧸ H)`. -/
 theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commProb G * Nat.card H := by
   /- After rewriting with `commProb_def'`, we reduce to showing that `G` has at least as many
       conjugacy classes as `G ⧸ H`. -/
@@ -157,8 +156,6 @@ theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commPr
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'
   · exact Nat.cast_pos.mpr Finite.card_pos
 
-/-- A lower bound of `commProb (G ⧸ H)`: the commuting probability does not decrease when passing
-to a quotient. -/
 theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
     commProb G ≤ commProb (G ⧸ H) := by
   let f (x : G) : H := ⟨(x : G ⧸ H).out⁻¹ * x, QuotientGroup.eq.mp (QuotientGroup.out_eq' _)⟩
@@ -227,8 +224,6 @@ theorem commProb_le_index_center :
     (Nat.cast_pos.mpr hp), this]
   linarith
 
-/-- An upper bound on `commProb G` in terms of the index `i` of the center:
-`commProb G ≤ (1 + 1 / i) / 2`. -/
 theorem commProb_le_index_center' :
     commProb G ≤ (1 + 1 / (center G).index) / 2 := by
   rcases le_or_gt (center G).index 1 with hi | hi
@@ -242,7 +237,6 @@ theorem commProb_le_index_center' :
   rw [div_le_div_iff₀ (by positivity) (by positivity), ← sub_nonneg]
   field_simp; nlinarith
 
-/-- A finite group with commuting probability greater than `5 / 8` is commutative. -/
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
   by_contra hG
@@ -259,12 +253,9 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
   have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
   linarith
 
-/-- A finite group is commutative if and only if its commuting probability is greater than
-`5 / 8`. -/
 theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G :=
   ⟨isMulCommutative_of_five_eighths_lt_commProb, fun _ ↦ by rw [commProb_eq_one]; norm_num⟩
 
-/-- A finite group with commuting probability greater than `1 / 2` is nilpotent. -/
 theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpotent G := by
   induction hn : Nat.card G using Nat.strong_induction_on generalizing G with
   | _ n ih =>
