@@ -17,8 +17,9 @@ set_option doc.verso.suggestions false
 /-!
 # Witt polynomials
 
-`WittVector p R` is the ring of `p`-typical Witt vectors over a commutative ring `R`.
-When `p` is prime and equal to the characteristic of `R`,
+For `p` a prime number, `WittVector p R` is
+the ring of `p`-typical Witt vectors over a commutative ring `R`.
+When `p` is equal to the characteristic of `R`,
 the ring `WittVector p R` has characteristic `0`.
 The canonical example is `WittVector p (ZMod p)`,
 which is isomorphic to the `p`-adic integers `ℤ_[p]`.
