@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 The *inner automorphisms* of a group `G` are the automorphisms of the form `MulAut.conj g`,
 conjugation by an element `g : G`. They form a subgroup of `MulAut G`, namely the range of
 `MulAut.conj`, which is normal: the conjugate of an inner automorphism by any automorphism is
-again inner (`MulAut.conj_inv_right_conj`).
+again inner (`MulAut.conj_conj`).
 
 ## Main definitions
 
@@ -57,7 +57,7 @@ theorem conj_mem_inner (g : G) : conj g ∈ MulAut.inner G := ⟨g, rfl⟩
 /-- The inner automorphism group is normal in the full automorphism group. -/
 @[to_additive /-- The inner automorphism group is normal in the full automorphism group. -/]
 instance normal_inner : (MulAut.inner G).Normal where
-  conj_mem _ := fun ⟨g, hg⟩ h ↦ by simpa [← hg, conj_inv_right_conj] using conj_mem_inner (h g)
+  conj_mem _ := fun ⟨g, hg⟩ h ↦ by simpa [← hg, conj_conj] using conj_mem_inner (h g)
 
 @[to_additive]
 theorem inner_eq_bot_iff : MulAut.inner G = ⊥ ↔ IsMulCommutative G :=

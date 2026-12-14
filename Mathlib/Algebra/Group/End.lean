@@ -819,12 +819,11 @@ theorem congr_comp_conj {H} [Group H] (e : G ≃* H) :
   MonoidHom.ext (congr_conj e)
 
 @[to_additive]
-theorem conj_inv_right_conj (f : MulAut G) (g : G) : f * conj g * f⁻¹ = conj (f g) :=
-  congr_conj _ _
+theorem conj_conj (f : MulAut G) (g : G) : f * conj g * f⁻¹ = conj (f g) := congr_conj _ _
 
 @[to_additive]
-theorem conj_inv_left_conj (f : MulAut G) (g : G) : f⁻¹ * conj g * f = conj (f⁻¹ g) := by
-  simpa using conj_inv_right_conj f⁻¹ g
+theorem conj_inv_conj (f : MulAut G) (g : G) : f⁻¹ * conj g * f = conj (f⁻¹ g) := by
+  simpa using conj_conj f⁻¹ g
 
 @[to_additive]
 theorem conj_apply_conj (f : MulAut G) (g : G) : conj f (conj g) = conj (f g) := congr_conj _ _
