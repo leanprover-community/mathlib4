@@ -241,9 +241,6 @@ instance : IsGaloisGroup N (FixedPoints.subalgebra R S N) S where
   commutes := inferInstance
   isInvariant := inferInstance
 
-instance [Finite N] : Algebra.IsIntegral (FixedPoints.subalgebra R S N) S :=
-  Algebra.IsInvariant.isIntegral (FixedPoints.subalgebra R S N) S N
-
 end FixedPoints
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [MulSemiringAction G L]
