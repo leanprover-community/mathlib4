@@ -40,6 +40,12 @@ field, for `QuadraticAlgebra K a b` to be a field.
   is `D`, so these algebras are canonical representatives.
 * `QuadraticAlgebra.isField_iff_not_isSquare_discr`: over a field with `2 ≠ 0`,
   `QuadraticAlgebra K a b` is a field iff `discr a b` is not a square.
+
+## Implementation notes
+
+Over a field with `2 ≠ 0`, an instance derives `Fact (∀ r, r ^ 2 ≠ a + b * r)` from
+`Fact (¬ IsSquare (discr a b))`, so that the `Field` instance on `QuadraticAlgebra K a b` is
+inferred from the non-squareness of the discriminant alone.
 -/
 
 public section
@@ -239,9 +245,8 @@ end classification
 
 section field
 
--- This `Fact (∀ r, r ^ 2 ≠ …)` instance is the bridge that lets the `Field` instance on
--- `QuadraticAlgebra K a b` fire from `¬ IsSquare (discr a b)` alone (the `b = 0` bridge from
--- `¬ IsSquare a` lives in `Basic.lean`).
+/-- Over a field with `2 ≠ 0`, the `Field` instance on `QuadraticAlgebra K a b` is inferred
+from `¬ IsSquare (discr a b)` alone. -/
 instance {K : Type*} [Field K] {a b : K} [NeZero (2 : K)] [Fact (¬ IsSquare (discr a b))] :
     Fact (∀ r : K, r ^ 2 ≠ a + b * r) :=
   letI : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
