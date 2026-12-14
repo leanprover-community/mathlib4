@@ -420,15 +420,15 @@ theorem liftIco_eq_periodicLift {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) 
 theorem liftIoc_eq_periodicLift {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) : liftIoc p a f = hf.lift :=
   funext fun q ↦ QuotientAddGroup.induction_on q (liftIoc_coe_apply_of_periodic hf a)
 
-theorem liftIco_eq_liftIco {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
+theorem liftIco_eq_liftIco_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
     liftIco p a f = liftIco p a' f := by
   rw [liftIco_eq_periodicLift hf, liftIco_eq_periodicLift hf]
 
-theorem liftIoc_eq_liftIoc {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
+theorem liftIoc_eq_liftIoc_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
     liftIoc p a f = liftIoc p a' f := by
   rw [liftIoc_eq_periodicLift hf, liftIoc_eq_periodicLift hf]
 
-theorem liftIco_eq_liftIoc {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
+theorem liftIco_eq_liftIoc_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
     liftIco p a f = liftIoc p a' f := by
   rw [liftIco_eq_periodicLift hf, liftIoc_eq_periodicLift hf]
 
