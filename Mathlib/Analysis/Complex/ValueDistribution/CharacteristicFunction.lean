@@ -24,7 +24,7 @@ See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677
 [Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
 Approximation_][MR3156076] for a detailed discussion.
 
-### TODO
+## TODO
 
 * Characterize rational functions in terms of the growth rate of their characteristic function, as
   discussed in Theorem 2.6 on p. 170 of [Lang, _Introduction to Complex Hyperbolic

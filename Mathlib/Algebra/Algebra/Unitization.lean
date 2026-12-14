@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Star.StarProjection
 
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unitization of a non-unital algebra
 
@@ -731,7 +734,7 @@ lemma algHom_ext'' {F : Type*}
     (h : ∀ a : A, φ a = ψ a) : φ = ψ :=
   algHom_ext h (fun r => by simp only [AlgHomClass.commutes])
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 @[ext 1100]
 theorem algHom_ext' {φ ψ : Unitization R A →ₐ[R] C}
     (h :
@@ -798,7 +801,7 @@ variable {R A C : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [St
 variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
 variable [Semiring C] [Algebra R C] [StarRing C]
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 @[ext]
 theorem starAlgHom_ext {φ ψ : Unitization R A →⋆ₐ[R] C}
     (h : φ.toNonUnitalStarAlgHom.comp (Unitization.inrNonUnitalStarAlgHom R A) =

@@ -567,7 +567,7 @@ theorem weightedHomogeneousComponent_zero [CanonicallyOrderedAdd M] [HasUniqueDi
   ext1 d
   rcases Classical.em (d = 0) with (rfl | hd)
   · simp only [coeff_weightedHomogeneousComponent, ite_eq_left, map_zero, coeff_zero_C]
-  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right (Ne.symm hd)]
+  · rw [coeff_weightedHomogeneousComponent, ite_eq_right, coeff_C, ite_eq_right hd]
     simp only [weight, LinearMap.toAddMonoidHom_coe, Finsupp.linearCombination_apply, Finsupp.sum,
       sum_eq_zero_iff, Finsupp.mem_support_iff, Ne, smul_eq_zero, not_forall, not_or,
       and_self_left, exists_prop]

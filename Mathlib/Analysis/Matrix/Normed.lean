@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices as a normed space
 
@@ -29,7 +32,7 @@ In this file we provide the following non-instances for norms on matrices:
   * `Matrix.frobeniusIsBoundedSMul`
   * `Matrix.frobeniusNormSMulClass`
 
-* The $L^\infty$ operator norm (with `open scoped Matrix.Norms.Operator`):
+* The $`L^\infty` operator norm (with `open scoped Matrix.Norms.Operator`):
 
   * `Matrix.linftyOpSeminormedAddCommGroup`
   * `Matrix.linftyOpNormedAddCommGroup`
@@ -71,7 +74,7 @@ namespace Matrix
 
 variable {R l m n α β ι : Type*} [Fintype l] [Fintype m] [Fintype n] [Unique ι]
 
-/-! ### The elementwise supremum norm -/
+/-! ## The elementwise supremum norm -/
 
 section LinfLinf
 
@@ -140,7 +143,7 @@ theorem nnNorm_map_eq (A : Matrix m n α) (f : α → β) (hf : ∀ a, ‖f a‖
 
 @[simp]
 theorem norm_map_eq (A : Matrix m n α) (f : α → β) (hf : ∀ a, ‖f a‖ = ‖a‖) : ‖A.map f‖ = ‖A‖ :=
-  congr($(nnNorm_map_eq A f fun a => Subtype.ext <| hf a))
+  congr($(nnNorm_map_eq A f fun a => Nonneg.ext <| hf a))
 
 @[simp]
 theorem nnNorm_transpose (A : Matrix m n α) : ‖Aᵀ‖₊ = ‖A‖₊ :=
@@ -260,12 +263,12 @@ end NormedSpace
 
 end LinfLinf
 
-/-! ### The $L_\infty$ operator norm
+/-! ## The $`L_\infty` operator norm
 
-This section defines the matrix norm $\|A\|_\infty = \operatorname{sup}_i (\sum_j \|A_{ij}\|)$.
+This section defines the matrix norm $`\|A\|_\infty = \operatorname{sup}_i (\sum_j \|A_{ij}\|)`.
 
-Note that this is equivalent to the operator norm, considering $A$ as a linear map between two
-$L^\infty$ spaces.
+Note that this is equivalent to the operator norm, considering `A` as a linear map between two
+$`L^\infty` spaces.
 -/
 
 section LinftyOp
@@ -327,7 +330,7 @@ theorem linfty_opNorm_def (A : Matrix m n α) :
 
 theorem linfty_opNNNorm_def (A : Matrix m n α) :
     ‖A‖₊ = (Finset.univ : Finset m).sup fun i : m => ∑ j : n, ‖A i j‖₊ :=
-  Subtype.ext <| linfty_opNorm_def A
+  Nonneg.ext <| linfty_opNorm_def A
 
 theorem nnNorm_apply_le_linfty_opNNNorm (A : Matrix m n α) (i : m) (j : n) : ‖A i j‖₊ ≤ ‖A‖₊ :=
   (PiLp.nnNorm_apply_le (toLp 1 (A i)) j).trans (nnNorm_le_pi_nnNorm (fun i ↦ toLp 1 (A i)) i)
@@ -545,12 +548,12 @@ end Norms.Operator
 
 end LinftyOp
 
-/-- The elementwise norm never exceeds the $L_\infty$ operator norm. -/
+/-- The elementwise norm never exceeds the $`L_\infty` operator norm. -/
 lemma nnNorm_le_linfty_opNNNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Elementwise in ‖A‖₊) ≤ (open scoped Norms.Operator in ‖A‖₊) :=
   nnNorm_le_iff.2 <| nnNorm_apply_le_linfty_opNNNorm A
 
-/-- The elementwise norm never exceeds the $L_\infty$ operator norm. -/
+/-- The elementwise norm never exceeds the $`L_\infty` operator norm. -/
 lemma norm_le_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.Operator in ‖A‖) :=
   nnNorm_le_linfty_opNNNorm _
@@ -568,29 +571,29 @@ lemma antilipschitzWith_of_linftyOp [SeminormedAddCommGroup R] :
   fun A B ↦ lipschitzWith_of_symm_linftyOp (of A) (of B)
 
 open scoped Norms.Operator in
-/-- This applies to the $L_\infty$ operator norm. -/
+/-- This applies to the $`L_\infty` operator norm. -/
 protected theorem linftyOpProperSpace [SeminormedAddCommGroup R] [ProperSpace R] :
     ProperSpace (Matrix m n R) :=
   lipschitzWith_of_symm_linftyOp.properSpace Matrix.ofHomeomorph.symm.isProperMap
 
 scoped[Matrix.Norms.Operator] attribute [instance] Matrix.linftyOpProperSpace
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the elementwise norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the elementwise norm. -/
 lemma linfty_opNNNorm_le_card_nsmul_nnNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Operator in ‖A‖₊) ≤
       Fintype.card n • (open scoped Norms.Elementwise in ‖A‖₊) := by
   rw [linfty_opNNNorm_def]
   exact Finset.sup_le fun i _ => Finset.sum_le_card_nsmul _ _ _ fun j _ => nnNorm_apply_le_nnNorm A
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the elementwise norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the elementwise norm. -/
 lemma linfty_opNorm_le_card_nsmul_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Operator in ‖A‖) ≤
       Fintype.card n • (open scoped Norms.Elementwise in ‖A‖) :=
   linfty_opNNNorm_le_card_nsmul_nnNorm _
 
-/-! ### The Frobenius norm
+/-! ## The Frobenius norm
 
-This is defined as $\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}$.
+This is defined as $`\|A\| = \sqrt{\sum_{i,j} \|A_{ij}\|^2}`.
 When the matrix is over the real or complex numbers, this norm is submultiplicative.
 -/
 
@@ -692,7 +695,7 @@ theorem frobenius_nnNorm_map_eq (A : Matrix m n α) (f : α → β) (hf : ∀ a,
 @[simp]
 theorem frobenius_norm_map_eq (A : Matrix m n α) (f : α → β) (hf : ∀ a, ‖f a‖ = ‖a‖) :
     ‖A.map f‖ = ‖A‖ :=
-  congr($(frobenius_nnNorm_map_eq A f fun a => Subtype.ext <| hf a))
+  congr($(frobenius_nnNorm_map_eq A f fun a => Nonneg.ext <| hf a))
 
 @[simp]
 theorem frobenius_nnNorm_transpose (A : Matrix m n α) : ‖Aᵀ‖₊ = ‖A‖₊ := by
@@ -729,7 +732,7 @@ lemma frobenius_norm_replicateRow (v : m → α) : ‖replicateRow ι v‖ = ‖
 
 @[simp]
 lemma frobenius_nnNorm_replicateRow (v : m → α) : ‖replicateRow ι v‖₊ = ‖toLp 2 v‖₊ :=
-  Subtype.ext <| frobenius_norm_replicateRow v
+  Nonneg.ext <| frobenius_norm_replicateRow v
 
 @[deprecated (since := "2026-10-31")]
 alias frobenius_nnnorm_replicateRow := frobenius_nnNorm_replicateRow
@@ -740,7 +743,7 @@ lemma frobenius_norm_replicateCol (v : n → α) : ‖replicateCol ι v‖ = ‖
 
 @[simp]
 lemma frobenius_nnNorm_replicateCol (v : n → α) : ‖replicateCol ι v‖₊ = ‖toLp 2 v‖₊ :=
-  Subtype.ext <| frobenius_norm_replicateCol v
+  Nonneg.ext <| frobenius_norm_replicateCol v
 
 @[deprecated (since := "2026-10-31")]
 alias frobenius_nnnorm_replicateCol := frobenius_nnNorm_replicateCol
@@ -889,7 +892,7 @@ lemma frobenius_norm_le_sqrt_card_mul_norm [SeminormedAddCommGroup R] (A : Matri
       √(Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_mul_nnNorm A)
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the Frobenius norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the Frobenius norm. -/
 lemma linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm [SeminormedAddCommGroup R]
     (A : Matrix m n R) :
     (open scoped Norms.Operator in ‖A‖₊) ≤
@@ -901,13 +904,13 @@ lemma linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm [SeminormedAddCommGroup 
   · gcongr
     exact PiLp.nnNorm_apply_le (toLp 2 fun i ↦ toLp 2 (A i)) i
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the Frobenius norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the Frobenius norm. -/
 lemma linfty_opNorm_le_sqrt_card_mul_frobenius_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Operator in ‖A‖) ≤
       √(Fintype.card n) * (open scoped Norms.Frobenius in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (linfty_opNNNorm_le_sqrt_card_mul_frobenius_nnNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`L_\infty` operator norm. -/
 lemma frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm [SeminormedAddCommGroup R]
     (A : Matrix m n R) :
     (open scoped Norms.Frobenius in ‖A‖₊) ≤
@@ -917,7 +920,7 @@ lemma frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm [SeminormedAddCommGroup 
   grw [Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ => zero_le, pow_le_pow_left₀ zero_le]
   exact Finset.le_sup (f := fun i => ∑ j, ‖A i j‖₊) hi
 
-/-- The Frobenius norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`L_\infty` operator norm. -/
 lemma frobenius_norm_le_sqrt_card_mul_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
     (open scoped Norms.Frobenius in ‖A‖) ≤
       √(Fintype.card m) * (open scoped Norms.Operator in ‖A‖) := by
