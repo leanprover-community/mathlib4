@@ -30,13 +30,7 @@ We give concrete descriptions of Tate cohomology in degrees `0` and `-1`.
 
 @[expose] public noncomputable section
 
-open
-  CategoryTheory
-  Limits
-  groupCohomology
-  groupHomology
-  Rep
-  LinearMap
+open CategoryTheory groupCohomology groupHomology Rep LinearMap
 
 universe u v w
 
@@ -145,16 +139,16 @@ variable {G : Type} [Group G] [Fintype G]
 /-- The zeroth Tate cohomology of a trivial representation of a finite group of order `N` is `ℤ/Nℤ`.
 -/
 def zeroTrivialInt (hG : Nat.card G = N) :
-    tateCohomology (trivial ℤ G ℤ) 0 ≅ .of ℤ (ZMod N) := by
-  refine zeroIsoOfIsTrivial _ ≪≫ ((QuotientAddGroup.quotientAddEquivOfEq ?_).trans <|
+    tateCohomology (trivial ℤ G ℤ) 0 ≅ .of ℤ (ZMod N) :=
+  zeroIsoOfIsTrivial _ ≪≫ ((QuotientAddGroup.quotientAddEquivOfEq (by
+    ext; simp [AddSubgroup.mem_zmultiples_iff, ← hG, mul_comm])).trans <|
     Int.quotientZMultiplesEquivZMod N).toIntLinearEquiv.toModuleIso
-  ext
-  simp [AddSubgroup.mem_zmultiples_iff, ← hG, mul_comm]
+
 
 /-- A trivial torsion-free representation of a finite group of order `N` has trivial -1-st Tate
 cohomology. -/
 lemma isZero_neg_one_trivial_of_isAddTorsionFree {M : Type} [AddCommGroup M] [IsAddTorsionFree M] :
-    IsZero (tateCohomology (trivial ℤ G M) (-1)) :=
+    Limits.IsZero (tateCohomology (trivial ℤ G M) (-1)) :=
   .of_iso (by simp [subsingleton_iff]) <| negOneIsoOfIsTrivial _
 
 end TateCohomology
