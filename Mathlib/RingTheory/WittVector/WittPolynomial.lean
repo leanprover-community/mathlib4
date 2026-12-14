@@ -17,19 +17,28 @@ set_option doc.verso.suggestions false
 /-!
 # Witt polynomials
 
-To endow `WittVector p R` with a ring structure,
-we need to study the so-called Witt polynomials.
+`WittVector p R` is the ring of `p`-typical Witt vectors over a commutative ring `R`.
+When `p` is prime and equal to the characteristic of `R`,
+the ring `WittVector p R` has characteristic `0`.
+The canonical example is `WittVector p (ZMod p)`,
+which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 
-Fix a base value `p : ℕ`.
-The `p`-adic Witt polynomials are an infinite family of polynomials
+An element of `WittVector p R` is represented as a sequence `ℕ → R` of elements of `R`.
+When `R` has characteristic `p`, the sequence `x = (x0, x1, x2, ...)` is thought of as
+a `p`-adic series `ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...`,
+where `ω(x)` is the Teichmüller representative of `x`.
+
+To define the ring operations on `WittVector p R`, we need to study the so-called Witt polynomials.
+
+The `p`-adic Witt polynomials are an infinite family of multivariate polynomials
 indexed by a natural number `n`, taking values in an arbitrary ring `R`.
-The variables of these polynomials are represented by natural numbers.
-The variable set of the `n`th Witt polynomial contains at most `n+1` elements `{0, ..., n}`,
-with exactly these variables when `R` has characteristic `0`.
+The variables of these polynomials are indexed by natural numbers.
+These polynomials satisfy the property that if
+`c0 ≡ ω(x0) (mod p)`, `c1 ≡ ω(x1) (mod p)`, `c2 ≡ ω(x2) (mod p)`, ..., `cn = ω(xn) (mod p)`,
+then the `n`th `wittPolynomial` evaluated on the variables `ci`
+is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 
-These polynomials are used to define the addition and multiplication operators
-on the type of Witt vectors. (While this type itself is not complicated,
-the ring operations are what make it interesting.)
+These polynomials are used to define the ring operations on the type of Witt vectors.
 
 When the base `p` is invertible in `R`, the `p`-adic Witt polynomials
 form a basis for `MvPolynomial ℕ R`, equivalent to the standard basis.
@@ -63,9 +72,12 @@ variable (R : Type*) [CommRing R]
 /--
 `wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
-It is defined as:
 
-`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`.
+When `R` has characteristic `p`,
+if `x = ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...` is a Witt vector,
+and `ci` is a family of variables with `ci ≡ ω(xi) (mod p)` for each `0 ≤ i ≤ n`,
+then `wittPolynomial p R n` evaluated on the variables `ci`
+is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 -/
 -- this definition is only correct when `p` is prime
 @[nolint unusedArguments]
