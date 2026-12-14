@@ -381,11 +381,11 @@ instance (X : SpectralObject C EInt) [X.Stationary coreE₂Cohomological] (n : �
     have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
     grind
   isIso_H_map_twoδ₁Toδ₀'_of_lt := by
-    intro i pq hi hpq _ _ rfl rfl h
+    intro i pq hi hpq _ _ rfl rfl h _ _
     have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
     grind
   isIso_H_map_twoδ₁Toδ₀'_of_gt := by
-    intro i pq hi hpq _ _ rfl rfl h
+    intro i pq hi hpq _ _ rfl rfl h _ _
     have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
     grind
   exists_isZero_obj_bot_le :=
