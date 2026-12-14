@@ -79,10 +79,13 @@ noncomputable def IsLocalRing.depth [IsLocalRing R] (M : ModuleCat.{v} R) : ℕ�
 
 variable (N M : Type v) [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
 
+/-- A version of `ModuleCat.depth` using `Module` instead of `ModuleCat`. -/
 noncomputable abbrev moduleDepth : ℕ∞ := (ModuleCat.of R N).depth ↧M
 
+/-- A version of `Ideal.depth` using `Module` instead of `ModuleCat`. -/
 noncomputable abbrev Ideal.moduleDepth (I : Ideal R) : ℕ∞ := I.depth ↧M
 
+/-- A version of `IsLocalRing.depth` using `Module` instead of `ModuleCat`. -/
 noncomputable abbrev IsLocalRing.moduleDepth [IsLocalRing R] : ℕ∞ :=
   IsLocalRing.depth (ModuleCat.of R M)
 
