@@ -62,18 +62,19 @@ lemma antipode_coe (a : A) : antipode R (a : c.Quotient) = ↑(antipode R a) := 
 
 end HopfAlgebraStruct
 
-variable [HopfAlgebra R A] (c : RingCon A)
+variable [HopfAlgebra R A] {c : RingCon A}
 
 /-- A bialgebra congruence is a Hopf algebra congruence if it lies below the kernel of the
 antipode followed by the quotient map, as a homomorphism into the opposite algebra. -/
-lemma IsHopfAlgebraCon.of_le_ker {c : RingCon A} [c.IsBialgebraCon R]
+lemma IsHopfAlgebraCon.of_le_ker [c.IsBialgebraCon R]
     (h : c ≤ ker ((AlgHom.op (c.mkₐ R)).comp (antipodeAlgHomOp R A)).toRingHom) :
     c.IsHopfAlgebraCon R where
   antipode_rel _ _ hxy := c.eq.1 <| MulOpposite.op_injective <| h hxy
 
+variable (c) [c.IsHopfAlgebraCon R]
+
 /-- The Hopf algebra structure on `c.Quotient` when `c` is a Hopf algebra congruence. -/
-noncomputable instance Quotient.instHopfAlgebra [c.IsHopfAlgebraCon R] :
-    HopfAlgebra R c.Quotient :=
+noncomputable instance Quotient.instHopfAlgebra : HopfAlgebra R c.Quotient :=
   .ofSurjective (c.mkBialgHom R) (c.mkBialgHom_surjective R) fun _ ↦ rfl
 
 end RingCon
