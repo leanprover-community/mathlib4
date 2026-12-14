@@ -800,6 +800,7 @@ variable [Fintype F]
 
 /-- The finite field `F` has even cardinality iff it has characteristic `2`. -/
 theorem even_card_iff_char_two : ringChar F = 2 ↔ Fintype.card F % 2 = 0 := by
+  have := ringChar.charP F
   rcases FiniteField.card F (ringChar F) with ⟨n, hp, h⟩
   rw [h, ← Nat.even_iff, Nat.even_pow, hp.even_iff]
   simp

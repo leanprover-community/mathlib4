@@ -135,6 +135,7 @@ private lemma find_contract {a : k[X]}
     ∃ ca, ca ≠ 0 ∧
       a = expand k (ringChar k) ca ∧
       a.natDegree = ca.natDegree * ringChar k := by
+  have := ringChar.charP k
   have heq := (expand_contract (ringChar k) hda chn0).symm
   refine ⟨contract (ringChar k) a, ?_, heq, ?_⟩
   · intro h

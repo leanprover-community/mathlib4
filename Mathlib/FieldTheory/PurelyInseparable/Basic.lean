@@ -369,6 +369,7 @@ theorem injective_comp_algebraMap [CommRing L] [IsReduced L] :
     Function.Injective fun f : E →+* L ↦ f.comp (algebraMap F E) := fun f g heq ↦ by
   ext x
   let q := ringExpChar F
+  have := ringExpChar.expChar F
   obtain ⟨n, y, h⟩ := IsPurelyInseparable.pow_mem F q x
   replace heq := congr($heq y)
   simp_rw [RingHom.comp_apply, h, map_pow] at heq
@@ -469,6 +470,7 @@ theorem isPurelyInseparable_iff_fd_isPurelyInseparable [Algebra.IsAlgebraic F E]
 instance IsPurelyInseparable.normal [IsPurelyInseparable F E] : Normal F E where
   toIsAlgebraic := isAlgebraic F E
   splits' x := by
+    have := ringExpChar.expChar F
     obtain ⟨n, h⟩ := IsPurelyInseparable.minpoly_eq_X_sub_C_pow F (ringExpChar F) x
     rw [h]
     exact Splits.pow (Splits.X_sub_C _) _
@@ -686,13 +688,14 @@ lemma IsPurelyInseparable.exists_pow_pow_mem_range_tensorProduct_of_expChar
       rw [← IsScalarTower.algebraMap_apply, Algebra.TensorProduct.algebraMap_apply,
         Algebra.TensorProduct.tmul_one_eq_one_tmul, ha]
   · subst hq
-    have : CharZero k := charZero_of_expChar_one' k
+    have : CharZero k := charZero_of_expChar_one k
     exact ⟨0, (Algebra.TensorProduct.includeLeft_surjective R _ <|
       IsPurelyInseparable.surjective_algebraMap_of_isSeparable k K) _⟩
 
 lemma IsPurelyInseparable.exists_pow_mem_range_tensorProduct [IsPurelyInseparable k K]
     (x : R ⊗[k] K) : ∃ n > 0, x ^ n ∈ (algebraMap R (R ⊗[k] K)).range := by
   let q := ringExpChar k
+  have := ringExpChar.expChar k
   obtain ⟨n, hr⟩ := exists_pow_pow_mem_range_tensorProduct_of_expChar q x
   refine ⟨q ^ n, pow_pos ?_ _, hr⟩
   obtain (hq | hq) := expChar_is_prime_or_one k q <;> simp [hq, Nat.Prime.pos]
