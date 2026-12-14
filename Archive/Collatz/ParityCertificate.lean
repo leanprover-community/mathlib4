@@ -19,14 +19,14 @@ from [Left to Solve PR #231185](https://github.com/lefttosolve2/open-math-agents
 The computation checks the selected residues in each block of 1024 seeds in the kernel.
 -/
 
-@[expose] public section
+public section
 
 namespace Collatz
 
 open Function
 
 /-- The ordinary Collatz step divides an even input by two and sends an odd input to `3 * n + 1`. -/
-def ordinaryStep (n : ℕ) : ℕ :=
+@[expose] def ordinaryStep (n : ℕ) : ℕ :=
   if Even n then n / 2 else 3 * n + 1
 
 private def evenCount : ℕ → ℕ → ℕ
@@ -48,14 +48,14 @@ private theorem evenCount_eq (m n : ℕ) :
     rw [Nat.add_comm, Function.iterate_add_apply, Function.iterate_one]
 
 /-- The residue classes modulo 1024 selected by the finite parity certificate. -/
-def parityCertificateResidues : List ℕ :=
+@[expose] def parityCertificateResidues : List ℕ :=
   [27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191, 207, 223, 231, 239, 251, 255, 283,
     303, 319, 327, 359, 383, 411, 415, 447, 463, 479, 487, 495, 511, 539, 543, 559, 603, 615, 623,
     639, 667, 671, 679, 703, 719, 743, 751, 763, 767, 795, 799, 831, 839, 859, 871, 879, 895, 927,
     935, 959, 991, 1007, 1019, 1023]
 
 /-- The residue classes modulo 4096 excluded from the finite parity certificate. -/
-def parityCertificateExcludedResidues : List ℕ :=
+@[expose] def parityCertificateExcludedResidues : List ℕ :=
   [231, 383, 463, 615, 879, 935, 1019, 1087, 1231, 1435, 1647, 1703, 1787, 1823, 1855, 2031,
     2203, 2239, 2351, 2587, 2591, 2907, 2975, 3119, 3143, 3295, 3559, 3675, 3911, 4063]
 
@@ -63,8 +63,6 @@ private abbrev Certified (n : ℕ) : Prop :=
   n % 4096 ∉ parityCertificateExcludedResidues → n % 3 ≠ 2 →
     27 * 240 ≤ 44 * evenCount 240 n
 
-set_option maxHeartbeats 0 in
--- Kernel decision evaluates the 240-step trace for the selected residues in each block.
 set_option maxRecDepth 4096 in
 private theorem finite_certificate (n : ℕ) (hlo : 10000 ≤ n) (hhi : n < 32768)
     (hmem : n % 1024 ∈ parityCertificateResidues) : Certified n := by

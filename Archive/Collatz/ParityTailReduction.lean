@@ -19,7 +19,7 @@ Ilakkuvaselvi Manoharan, Independent Researcher, Naperville, Illinois, USA.
 OpenAI Codex assisted with the adaptation to the Mathlib Archive API.
 -/
 
-@[expose] public section
+public section
 
 open Function
 
