@@ -9,11 +9,14 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.RepresentationTheory.Coinduced
 public import Mathlib.RepresentationTheory.Induced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Co)induced representations of a finite index subgroup
 
 Given a commutative ring `k`, a finite index subgroup `S ≤ G`, and a `k`-linear `S`-representation
-`A`, this file defines an isomorphism $Ind_S^G(A) ≅ Coind_S^G(A)$. Given `g : G` and `a : A`, the
+`A`, this file defines an isomorphism $`Ind_S^G(A) ≅ Coind_S^G(A)`. Given `g : G` and `a : A`, the
 forward map sends `⟦g ⊗ₜ[k] a⟧` to the function `G → A` supported at `sg` by `ρ(s)(a)` for `s : S`
 and which is 0 elsewhere. Meanwhile, the inverse sends `f : G → A` to `∑ᵢ ⟦gᵢ ⊗ₜ[k] f(gᵢ)⟧` for
 `1 ≤ i ≤ n`, where `g₁, ..., gₙ` is a set of right coset representatives of `S`.
@@ -42,8 +45,10 @@ variable {k : Type u} {G : Type v} [CommRing k] [Group G] {S : Subgroup G}
 `a : A`, this is the function `G → A` sending `sg` to `ρ(s)(a)` for all `s : S` and everything else
 to 0. -/
 noncomputable def indToCoindAux (g : G) : A →ₗ[k] (G → A) :=
-  LinearMap.pi (fun g₁ => if h : (QuotientGroup.rightRel S).r g₁ g then
-    A.ρ ⟨g₁ * g⁻¹, by rcases h with ⟨s, rfl⟩; exact mul_inv_cancel_right s.1 g ▸ s.2⟩ else 0)
+  LinearMap.pi fun g₁ =>
+    if h : (QuotientGroup.rightRel S).r g₁ g then
+      A.ρ ⟨g₁ * g⁻¹, by rcases h with ⟨s, rfl⟩; exact mul_inv_cancel_right s.val g ▸ s.property⟩
+    else 0
 
 variable {A}
 
@@ -121,9 +126,9 @@ variable (A) in
 @[simps]
 noncomputable def coindToInd : coind S.subtype A →ₗ[k] ind S.subtype A where
   toFun f := ∑ g : Quotient (QuotientGroup.rightRel S), Quotient.liftOn g (fun g =>
-    IndV.mk S.subtype _ g (f.1 g)) fun g₁ g₂ ⟨s, (hs : _ * _ = _)⟩ =>
+    IndV.mk S.subtype _ g (f.val g)) fun g₁ g₂ ⟨s, (hs : _ * _ = _)⟩ =>
       (Submodule.Quotient.eq _).2 <| Coinvariants.mem_ker_of_eq s
-        (.single g₂ 1 ⊗ₜ[k] f.1 g₂) _ <| by have := f.2 s g₂; simp_all
+        (.single g₂ 1 ⊗ₜ[k] f.val g₂) _ <| by have := f.property s g₂; simp_all
   map_add' _ _ := by simpa [← Finset.sum_add_distrib, TensorProduct.tmul_add] using
       Finset.sum_congr rfl fun z _ => Quotient.inductionOn z fun _ => by simp
   map_smul' _ _ := by simpa [Finset.smul_sum] using Finset.sum_congr rfl fun z _ =>
@@ -131,13 +136,13 @@ noncomputable def coindToInd : coind S.subtype A →ₗ[k] ind S.subtype A where
 
 omit [DecidableRel (QuotientGroup.rightRel S)] in
 lemma coindToInd_of_support_subset_orbit (g : G) (f : coind S.subtype A)
-    (hx : f.1.support ⊆ MulAction.orbit S g) :
-    coindToInd A f = IndV.mk S.subtype _ g (f.1 g) := by
+    (hx : f.val.support ⊆ MulAction.orbit S g) :
+    coindToInd A f = IndV.mk S.subtype _ g (f.val g) := by
   rw [coindToInd_apply, Finset.sum_eq_single ⟦g⟧]
   · simp
   · intro b _ hb
     induction b using Quotient.inductionOn with | h b =>
-    have : f.1 b = 0 := by
+    have : f.val b = 0 := by
       simp_all only [Function.support_subset_iff, ne_eq, Quotient.eq]
       contrapose! hx
       use b, hx, hb
@@ -156,7 +161,7 @@ lemma coindToInd_indToCoind : A.indToCoind ∘ₗ A.coindToInd = LinearMap.id :=
   · simp
   · intro b _ hb
     induction b using Quotient.inductionOn with | h b =>
-    simpa using indToCoindAux_of_not_rel b a (g.1 b) (mt Quotient.sound hb.symm)
+    simpa using indToCoindAux_of_not_rel b a (g.val b) (mt Quotient.sound hb.symm)
   · simp
 
 set_option backward.isDefEq.respectTransparency.types false in

@@ -8,13 +8,21 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.Data.Dyadic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Archimedean instance for dyadic rationals
 
 This file proves `Dyadic` is a dense order and an Archimedean ring.
 -/
 
+public section
+
 namespace Dyadic
+
+@[norm_cast] theorem toRat_nsmul (n : ℕ) (x : Dyadic) : toRat (n • x) = n • toRat x := by simp
+@[norm_cast] theorem toRat_zsmul (n : ℤ) (x : Dyadic) : toRat (n • x) = n • toRat x := by simp
 
 instance : DenselyOrdered Dyadic where
   dense x y h := by
@@ -25,10 +33,7 @@ instance : DenselyOrdered Dyadic where
 
 instance : Archimedean Dyadic where
   arch x y h := by
-    rw [← toRat_lt_toRat_iff, toRat_zero] at h
-    obtain ⟨n, hn⟩ := exists_lt_nsmul h x.toRat
-    refine ⟨n, ?_⟩
-    rw [← toRat_le_toRat_iff, nsmul_eq_mul, toRat_mul, toRat_natCast, ← nsmul_eq_mul]
-    exact hn.le
+    have ⟨n, hn⟩ := exists_lt_nsmul (a := y.toRat) (mod_cast h) x.toRat
+    exact ⟨n, mod_cast hn.le⟩
 
 end Dyadic

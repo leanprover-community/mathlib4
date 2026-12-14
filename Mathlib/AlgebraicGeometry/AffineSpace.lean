@@ -9,18 +9,21 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine space
 
 ## Main definitions
 
-- `AlgebraicGeometry.AffineSpace`: `𝔸(n; S)` is the affine `n`-space over `S`.
-- `AlgebraicGeometry.AffineSpace.coord`: The standard coordinate functions on the affine space.
-- `AlgebraicGeometry.AffineSpace.homOfVector`:
+* `AlgebraicGeometry.AffineSpace`: `𝔸(n; S)` is the affine `n`-space over `S`.
+* `AlgebraicGeometry.AffineSpace.coord`: The standard coordinate functions on the affine space.
+* `AlgebraicGeometry.AffineSpace.homOfVector`:
   The morphism `X ⟶ 𝔸(n; S)` given by a `X ⟶ S` and a choice of `n`-coordinate functions.
-- `AlgebraicGeometry.AffineSpace.homOverEquiv`:
+* `AlgebraicGeometry.AffineSpace.homOverEquiv`:
   `S`-morphisms into `Spec 𝔸(n; S)` are equivalent to the choice of `n` global sections.
-- `AlgebraicGeometry.AffineSpace.SpecIso`: `𝔸(n; Spec R) ≅ Spec R[n]`
+* `AlgebraicGeometry.AffineSpace.SpecIso`: `𝔸(n; Spec R) ≅ Spec R[n]`
 -/
 
 @[expose] public section
@@ -58,7 +61,6 @@ lemma of_mvPolynomial_int_ext {R} {f g : ℤ[n] ⟶ R} (h : ∀ i, f (.X i) = g 
   ext1
   · exact RingHom.ext_int _ _
   · simpa using! h _
-
 
 @[simps -isSimp]
 instance over : 𝔸(n; S).CanonicallyOver S where
@@ -148,11 +150,11 @@ instance {X : Scheme.{u}} [X.Over S] (v : n → Γ(X, ⊤)) :
 @[simps]
 def homOverEquiv {X : Scheme.{u}} [X.Over S] :
     { f : X ⟶ 𝔸(n; S) // f.IsOver S } ≃ (n → Γ(X, ⊤)) where
-  toFun f i := f.1.appTop (coord S i)
+  toFun f i := f.val.appTop (coord S i)
   invFun v := ⟨homOfVector (X ↘ S) v, inferInstance⟩
   left_inv f := by
     ext : 2
-    · simp [f.2.comp_over]
+    · simp [f.property.comp_over]
     · rw [homOfVector_appTop_coord]
   right_inv v := by ext i; simp [-TopologicalSpace.Opens.map_top, homOfVector_appTop_coord]
 

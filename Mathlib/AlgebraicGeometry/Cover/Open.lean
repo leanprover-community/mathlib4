@@ -7,21 +7,24 @@ module
 
 public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Open covers of schemes
 
 This file provides the basic API for open covers of schemes.
 
-## Main definition
-- `AlgebraicGeometry.Scheme.OpenCover`: The type of open covers of a scheme `X`,
+## Main definitions
+
+* `AlgebraicGeometry.Scheme.OpenCover`: The type of open covers of a scheme `X`,
   consisting of a family of open immersions into `X`,
   and for each `x : X` an open immersion (indexed by `f x`) that covers `x`.
-- `AlgebraicGeometry.Scheme.affineCover`: `X.affineCover` is a choice of an affine cover of `X`.
-- `AlgebraicGeometry.Scheme.AffineOpenCover`: The type of affine open covers of a scheme `X`.
+* `AlgebraicGeometry.Scheme.affineCover`: `X.affineCover` is a choice of an affine cover of `X`.
+* `AlgebraicGeometry.Scheme.AffineOpenCover`: The type of affine open covers of a scheme `X`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -59,7 +62,7 @@ def affineCover (X : Scheme.{u}) : OpenCover X := by
     f x := ⟨(e x).inv ≫ X.toLocallyRingedSpace.ofRestrict _⟩
     mem₀ := by
       rw [presieve₀_mem_precoverage_iff]
-      refine ⟨fun x ↦ ⟨x, ⟨(e x).hom.base ⟨x, (U x).2⟩, ?_⟩⟩, inferInstance⟩
+      refine ⟨fun x ↦ ⟨x, ⟨(e x).hom.base ⟨x, (U x).property⟩, ?_⟩⟩, inferInstance⟩
       change ((((e x).hom ≫ (e x).inv).base ≫ (X.ofRestrict _).base)) ⟨x, _⟩ = x
       cat_disch }
 
@@ -92,8 +95,8 @@ def OpenCover.finiteSubcover {X : Scheme.{u}} (𝒰 : OpenCover.{v} X) [H : Comp
     exact ⟨⟨y, hy⟩, hy'⟩
   exact
     { I₀ := t
-      X := fun x => 𝒰.X (𝒰.idx x.1)
-      f := fun x => 𝒰.f (𝒰.idx x.1)
+      X := fun x => 𝒰.X (𝒰.idx x.val)
+      f := fun x => 𝒰.f (𝒰.idx x.val)
       mem₀ := by
         rw [presieve₀_mem_precoverage_iff]
         exact ⟨h, inferInstance⟩ }

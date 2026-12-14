@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The cyclotomic character
 
@@ -36,13 +39,12 @@ of `1` in `L`.
 * `modularCyclotomicCharacter L n hn : (L ≃+* L) →* (ZMod n)ˣ` sends `g` to the unique `j` such
   that `g(ζ)=ζ^j` for all `ζ : rootsOfUnity n L`. Here `hn` is a proof that there
   are `n` `n`th roots of unity in `L`.
-
 * `cyclotomicCharacter L p : (L ≃+* L) →* ℤ_[p]ˣ` sends `g` to the unique `j` such
   that `g(ζ) = ζ ^ (j mod pⁱ)` for all `pⁱ`-th roots of unity `ζ`.
 
   Note: This is defined to be the trivial character if `L` does not have enough roots of unity.
 
-## Implementation note
+## Implementation notes
 
 In theory this could be set up as some theory about monoids, being a character
 on monoid isomorphisms, but under the hypotheses that the `n`-th roots of unity
@@ -71,7 +73,6 @@ universe u
 variable {L : Type u} [CommRing L] [IsDomain L]
 
 /-
-
 ## The mod n theory
 -/
 
@@ -289,8 +290,8 @@ theorem toZModPow_toFun (n : ℕ) :
   simp [modularCyclotomicCharacter, modularCyclotomicCharacter', modularCyclotomicCharacter.toFun]
 
 theorem toFun_spec (g : L ≃+* L) {n : ℕ} (t : rootsOfUnity (p ^ n) L) :
-    g (t : Lˣ) = t.1 ^ ((χ p g).toZModPow n).val := by
-  rw [toZModPow_toFun, ← modularCyclotomicCharacter.spec (ht := t.2)]
+    g (t : Lˣ) = t.val ^ ((χ p g).toZModPow n).val := by
+  rw [toZModPow_toFun, ← modularCyclotomicCharacter.spec (ht := t.property)]
 
 end cyclotomicCharacter
 

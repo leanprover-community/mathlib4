@@ -15,7 +15,7 @@ public import Mathlib.Util.AtomM.Recurse
 
 Evaluate expressions in the language of additive, commutative monoids and groups.
 
-## Future work
+## TODO
 
 * In mathlib 3, `abel` accepted additional optional arguments:
   ```
@@ -63,7 +63,7 @@ discussion: https://leanprover.zulipchat.com/#narrow/with/629213120.\n\
 To disable this warning, use `set_option warn.abelTransparency false`."
 
 /--
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -84,6 +84,7 @@ use case for either feature, please write in the
 disabled with `set_option warn.abelTransparency false`.
 
 Examples:
+
 ```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
@@ -91,7 +92,8 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 -/
 syntax (name := abel) "abel" "!"? : tactic
 
-/-- The `Context` for a call to `abel`.
+/--
+The `Context` for a call to `abel`.
 
 Stores a few options for this call, and caches some common subexpressions
 such as typeclass instances and `0 : α`.
@@ -130,7 +132,8 @@ implicit parameters in the context, and the given list of arguments. -/
 def Context.app (c : Context) (n : Name) (inst : Expr) : Array Expr → Expr :=
   mkAppN (((@Expr.const n [c.univ]).app c.α).app inst)
 
-/-- Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
+/--
+Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
 context, and the given list of arguments.
 
 Compared to `context.app`, this takes the name of the typeclass, rather than an
@@ -139,7 +142,8 @@ inferred typeclass instance.
 def Context.mkApp (c : Context) (n inst : Name) (l : Array Expr) : MetaM Expr := do
   return c.app n (← synthInstance ((Expr.const inst [c.univ]).app c.α)) l
 
-/-- Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
+/--
+Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
 
 This is used to choose between declarations taking `AddCommMonoid` and those
 taking `AddCommGroup` instances.
@@ -148,7 +152,8 @@ def addG : Name → Name
   | .str p s => .str p (s ++ "g")
   | n => n
 
-/-- Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
+/--
+Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
 
 Will use the `AddComm{Monoid,Group}` instance that has been cached in the context.
 -/
@@ -380,6 +385,7 @@ def evalSMul' (eval : Expr → M (NormalExpr × Expr))
 partial def eval (e : Expr) : M (NormalExpr × Expr) := do
   trace[abel.detail] "running eval on {e}"
   trace[abel.detail] "getAppFnArgs: {e.getAppFnArgs}"
+  let e := e.consumeMData
   match e.getAppFnArgs with
   | (``HAdd.hAdd, #[_, _, _, _, e₁, e₂]) => do
     let (e₁', p₁) ← eval e₁
@@ -511,6 +517,7 @@ Evaluate an expression into its `abel` normal form.
 
 This is a variant of `Mathlib.Tactic.Abel.eval`, the main driver of the `abel` tactic.
 It differs in
+
 * outputting a `Simp.Result`, rather than a `NormalExpr × Expr`;
 * throwing an error if the expression `e` is an atom for the `abel` tactic.
 -/

@@ -11,6 +11,9 @@ public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Turing machines
 
@@ -99,7 +102,6 @@ machine. (This is actually a `ListBlank Γ`, not a `List Γ`, because we don't k
 of generality, where the output ends. If equality to `default : Γ` is decidable we can trim the list
 to remove the infinite tail of blanks.)
 -/
-
 
 namespace TM0
 
@@ -280,9 +282,7 @@ the halt have a chance to be "committed", since the `eval` relation uses the fin
 before the halt as the output, and `move` and `write` etc. take 0 steps in this model.
 -/
 
-
 namespace TM1
-
 
 section
 
@@ -475,7 +475,6 @@ Even though `Stmt₁` contains a statement called `halt`, we must separate it fr
 TM1 semantics.
 -/
 
-
 namespace TM1to0
 
 variable {Γ : Type*}
@@ -622,7 +621,6 @@ exploiting the 0-step behavior of regular commands to avoid taking steps, but th
 nevertheless a bounded number of `write` calls between `goto` statements because TM1 statements are
 finitely long.
 -/
-
 
 namespace TM1to1
 
@@ -793,7 +791,7 @@ theorem stepAux_write (q : Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (a b : Γ) (L R
   suffices ∀ {L' R'} (l₁ l₂ l₂' : List Bool) (_ : l₂'.length = l₂.length),
       stepAux (write l₂ q) v (Tape.mk' (ListBlank.append l₁ L') (ListBlank.append l₂' R')) =
       stepAux q v (Tape.mk' (L'.append (List.reverseAux l₂ l₁)) R') by
-    exact this [] _ _ ((enc b).2.trans (enc a).2.symm)
+    exact this [] _ _ ((enc b).property.trans (enc a).property.symm)
   clear a b L R
   intro L' R' l₁ l₂ l₂' e
   induction l₂ generalizing l₁ l₂' with
@@ -819,8 +817,8 @@ theorem stepAux_read (f : Γ → Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (L R : Li
       stepAux (readAux i f) v (Tape.mk' (ListBlank.append l₁ L') (ListBlank.append l₂ R')) =
       stepAux (f ⟨l₂, h⟩) v (Tape.mk' (ListBlank.append (l₂.reverseAux l₁) L') R') by
     intro f
-    exact this n f (L.flatMap (fun x => (enc x).1.reverse) _)
-      (R.flatMap (fun x => (enc x).1) _) [] _ (enc a).2
+    exact this n f (L.flatMap (fun x => (enc x).val.reverse) _)
+      (R.flatMap (fun x => (enc x).val) _) [] _ (enc a).property
   clear f L a R
   rintro _ f L' R' l₁ l₂ rfl
   induction l₂ generalizing l₁ with
@@ -877,7 +875,6 @@ theorem tr_respects :
       apply ReflTransGen.refl
 
 end
-
 
 variable [Fintype Γ]
 
@@ -957,7 +954,6 @@ One issue with this is that the `halt` instruction is supposed to halt immediate
 to a halting state. To resolve this we do a check for `halt` first, then `goto` (with an
 unreachable branch).
 -/
-
 
 namespace TM0to1
 

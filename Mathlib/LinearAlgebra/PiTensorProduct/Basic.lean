@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor product of an indexed family of modules over commutative semirings
 
@@ -149,7 +152,7 @@ theorem add_tprodCoeff' (z₁ z₂ : R) (f : Π i, s i) :
 
 theorem smul_tprodCoeff_aux [DecidableEq ι] (z : R) (f : Π i, s i) (i : ι) (r : R) :
     tprodCoeff R z (update f i (r • f i)) = tprodCoeff R (r * z) f :=
-  Quotient.sound' <| AddConGen.Rel.of _ _ <| Eqv.of_smul _ _ _ _ _
+  Quotient.sound' <| AddConGen.Rel.of _ _ <| Eqv.of_smul ..
 
 theorem smul_tprodCoeff [DecidableEq ι] (z : R) (f : Π i, s i) (i : ι) (r : R₁) [SMul R₁ R]
     [IsScalarTower R₁ R R] [SMul R₁ (s i)] [IsScalarTower R₁ R (s i)] :
@@ -271,9 +274,11 @@ instance : IsScalarTower R R (⨂[R] i, s i) :=
   PiTensorProduct.isScalarTower'
 
 variable (R) in
-/-- The canonical `(Π i, s i) →ₘₗ[R] ⨂[R] i, s i`.
+/--
+The canonical `(Π i, s i) →ₘₗ[R] ⨂[R] i, s i`.
 
-`tprod R fun i => f i` has notation `⨂ₜ[R] i, f i`. -/
+`tprod R fun i => f i` has notation `⨂ₜ[R] i, f i`.
+-/
 def tprod : (Π i, s i) →ₘₗ[R] ⨂[R] i, s i where
   toFun := tprodCoeff R 1
   map_update_add' {_ f} i x y := (add_tprodCoeff (1 : R) f i x y).symm
@@ -591,7 +596,8 @@ lemma piTensorHomMap_tprod_eq_map (f : Π i, s i →ₛₗ[σ₁₂] t i) :
     piTensorHomMap (tprod R₂ f) = map f := by
   ext; simp
 
-/-- If `s i` and `t i` are linearly equivalent for every `i` in `ι`, then `⨂[R] i, s i` and
+/--
+If `s i` and `t i` are linearly equivalent for every `i` in `ι`, then `⨂[R] i, s i` and
 `⨂[R₂] i, t i` are linearly equivalent.
 
 This is the n-ary version of `TensorProduct.congr`
@@ -607,13 +613,13 @@ noncomputable def congr (f : Π i, s i ≃ₛₗ[σ₁₂] t i) :
 @[simp]
 theorem congr_tprod (f : Π i, s i ≃ₛₗ[σ₁₂] t i) (m : Π i, s i) :
     congr f (tprod R m) = tprod R₂ (fun (i : ι) ↦ (f i) (m i)) := by
-  simp only [congr, LinearEquiv.coe_ofLinearMap, map_tprod, LinearEquiv.coe_coe]
+  simp only [congr, LinearEquiv.coe_ofLinearMap, map_tprod, LinearEquiv.coe_toLinearMap]
 
 @[simp]
 theorem congr_symm_tprod (f : Π i, s i ≃ₛₗ[σ₁₂] t i) (p : Π i, t i) :
     (congr f).symm (tprod R₂ p) = tprod R (fun (i : ι) ↦ (f i).symm (p i)) := by
   simp only [congr, LinearEquiv.symm_ofLinearMap, LinearEquiv.coe_ofLinearMap, map_tprod,
-    LinearEquiv.coe_coe]
+    LinearEquiv.coe_toLinearMap]
 
 /--
 Let `sᵢ`, `tᵢ` and `t'ᵢ` be families of `R`-, `R₂`- and `R₃`-modules, respectively.
@@ -714,7 +720,7 @@ theorem reindex_trans (e : ι ≃ ι₂) (e' : ι₂ ≃ ι₃) :
     (reindex R s e).trans (reindex R _ e') = reindex R s (e.trans e') := by
   apply LinearEquiv.toLinearMap_injective
   ext f
-  simp only [LinearEquiv.trans_apply, LinearEquiv.coe_coe, reindex_tprod,
+  simp only [LinearEquiv.trans_apply, LinearEquiv.coe_toLinearMap, reindex_tprod,
     LinearMap.coe_compMultilinearMap, Function.comp_apply,
     reindex_comp_tprod]
   congr
@@ -757,7 +763,7 @@ theorem map_comp_reindex_eq (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂)
     map (fun i ↦ f (e.symm i)) ∘ₛₗ (reindex R s e).toLinearMap =
       (reindex S t e).toLinearMap ∘ₛₗ map f := by
   ext m
-  simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.comp_apply, reindex_tprod, map_tprod]
 
 theorem map_reindex (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂) (x : ⨂[R] i, s i) :
@@ -769,7 +775,7 @@ theorem map_comp_reindex_symm (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι�
       (reindex S t e).symm.toLinearMap ∘ₛₗ map (fun i => f (e.symm i)) := by
   ext m
   apply LinearEquiv.injective (reindex S t e)
-  simp only [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+  simp only [LinearMap.compMultilinearMap_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
     comp_apply, ← map_reindex, LinearEquiv.apply_symm_apply, map_tprod]
 
 theorem map_reindex_symm (f : Π i, s i →ₛₗ[σ] t i) (e : ι ≃ ι₂) (x : ⨂[R] i, s (e.symm i)) :
@@ -883,10 +889,12 @@ end tmulEquivDep
 
 section tmulEquiv
 
-/-- Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
+/--
+Equivalence between a `TensorProduct` of `PiTensorProduct`s and a single
 `PiTensorProduct` indexed by a `Sum` type.
 
-See `PiTensorProduct.tmulEquivDep` for the dependent version. -/
+See `PiTensorProduct.tmulEquivDep` for the dependent version.
+-/
 def tmulEquiv :
     (⨂[R] (_ : ι), M) ⊗[R] (⨂[R] (_ : ι₂), M) ≃ₗ[R] ⨂[R] (_ : ι ⊕ ι₂), M :=
   tmulEquivDep R (fun _ ↦ M)

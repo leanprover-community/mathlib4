@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.MemPartition
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Order.Filter.CountableSeparatingOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countably generated measurable spaces
 
@@ -146,10 +149,12 @@ section CountablyGeneratedAtom
 variable {mα : MeasurableSpace α} [CountablyGenerated α]
 
 open scoped Classical in
-/-- The atoms in a countably generated measurable space.
+/--
+The atoms in a countably generated measurable space.
 
 Some of those sets may be empty, but the nonempty ones are the atoms of the measurable space.
-See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`. -/
+See `measurableAtom_eq_countablyGeneratedAtom_natGeneratingSequence`.
+-/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable
@@ -346,7 +351,7 @@ theorem CountablySeparated.subtype_iff [MeasurableSpace α] {s : Set α} :
 instance (priority := 100) Subtype.separatesPoints [MeasurableSpace α] [h : SeparatesPoints α]
     {s : Set α} : SeparatesPoints s :=
   ⟨fun _ _ hxy ↦ Subtype.val_injective <| h.separates _ _ fun _ ht ↦
-    hxy _ <| measurable_subtype_coe ht⟩
+    hxy _ <| measurable_subtypeVal ht⟩
 
 instance (priority := 100) Subtype.countablySeparated [MeasurableSpace α]
     [h : CountablySeparated α] {s : Set α} : CountablySeparated s := by
@@ -472,10 +477,11 @@ lemma measurableSet_succ_memPartition (t : ℕ → Set α) (n : ℕ) {s : Set α
     (hs : s ∈ memPartition t n) :
     MeasurableSet[generateFrom (memPartition t (n + 1))] s := by
   rw [← sdiff_union_inter s (t n)]
-  refine MeasurableSet.union ?_ ?_ <;>
-    · refine measurableSet_generateFrom ?_
-      rw [memPartition_succ]
-      exact ⟨s, hs, by simp⟩
+  refine MeasurableSet.union ?_ ?_
+  all_goals
+    refine measurableSet_generateFrom ?_
+    rw [memPartition_succ]
+    exact ⟨s, hs, by simp⟩
 
 lemma generateFrom_memPartition_le_succ (t : ℕ → Set α) (n : ℕ) :
     generateFrom (memPartition t n) ≤ generateFrom (memPartition t (n + 1)) :=

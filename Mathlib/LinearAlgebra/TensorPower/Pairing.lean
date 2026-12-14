@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The pairing between the tensor power of the dual and the tensor power
 
@@ -22,7 +25,6 @@ namespace TensorPower
 
 variable (R : Type*) (M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
   (n : ℕ)
-
 
 /-- The canonical multilinear map from `n` copies of the dual of the module `M`
 to the dual of `⨂[R]^n M`. -/

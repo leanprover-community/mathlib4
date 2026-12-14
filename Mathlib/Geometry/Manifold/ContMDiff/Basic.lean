@@ -11,6 +11,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 # Basic properties of `C^n` functions between manifolds
 
 In this file, we show that standard operations on `C^n` maps between manifolds are `C^n` :
+
 * `ContMDiffOn.comp` gives the invariance of the `Cⁿ` property under composition
 * `contMDiff_id` gives the smoothness of the identity
 * `contMDiff_const` gives the smoothness of constant functions
@@ -19,6 +20,7 @@ In this file, we show that standard operations on `C^n` maps between manifolds a
   embedding `e : M → H`, then `e` is `C^n`.
 
 ## Tags
+
 chain rule, manifolds, higher derivative
 -/
 
@@ -352,7 +354,6 @@ lemma contMDiff_of_contMDiffOn_iUnion_of_isOpen {ι : Type*} {s : ι → Set M}
 
 end contMDiff_union
 
-
 /-! ### The inclusion map from one open set to another is `C^n` -/
 
 section Inclusion
@@ -361,11 +362,13 @@ open TopologicalSpace
 
 theorem contMDiffAt_subtype_iff {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : U} :
     ContMDiffAt I I' n (fun x : U ↦ f x) x ↔ ContMDiffAt I I' n f x :=
-  ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtype_val _ _).symm
+  ((contDiffWithinAt_localInvariantProp n).liftPropAt_iff_comp_subtypeVal _ _).symm
 
-theorem contMDiff_subtype_val {n : ℕ∞ω} {U : Opens M} :
+theorem contMDiff_subtypeVal {n : ℕ∞ω} {U : Opens M} :
     ContMDiff I I n (Subtype.val : U → M) :=
   fun _ ↦ contMDiffAt_subtype_iff.mpr contMDiffAt_id
+
+@[deprecated (since := "2026-11-10")] alias contMDiff_subtype_val := contMDiff_subtypeVal
 
 @[to_additive]
 theorem ContMDiff.extend_one [T2Space M] [One M'] {n : ℕ∞ω} {U : Opens M} {f : U → M'}
@@ -373,7 +376,7 @@ theorem ContMDiff.extend_one [T2Space M] [One M'] {n : ℕ∞ω} {U : Opens M} {
     ContMDiff I I' n (Subtype.val.extend f 1) := fun x ↦ by
   refine contMDiff_of_mulTSupport (fun x h ↦ ?_) _
   lift x to U using Subtype.coe_image_subset _ _
-    (supp.mulTSupport_extend_one_subset continuous_subtype_val h)
+    (supp.mulTSupport_extend_one_subset continuous_subtypeVal h)
   rw [← contMDiffAt_subtype_iff]
   simp_rw [← comp_def]
   rw [extend_comp Subtype.val_injective]
@@ -458,10 +461,12 @@ lemma contMDiffOn_isOpenEmbedding_symm [Nonempty M] :
 variable [ChartedSpace H M]
 variable [Nonempty M'] {e' : M' → H'} (h' : IsOpenEmbedding e')
 
-/-- Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
+/--
+Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
 space `H'`. If `e' ∘ f : M → H'` is `C^n`, then `f` is `C^n`.
 
-This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`. -/
+This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`.
+-/
 lemma ContMDiff.of_comp_isOpenEmbedding {f : M → M'} (hf : ContMDiff I I' n (e' ∘ f)) :
     haveI := h'.singletonChartedSpace; ContMDiff I I' n f := by
   have : f = (h'.toOpenPartialHomeomorph e').symm ∘ e' ∘ f := by

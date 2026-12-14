@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.Reindex
 import Mathlib.GroupTheory.GroupAction.Ring
 import Mathlib.Tactic.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transvections
 
@@ -19,7 +22,7 @@ is the basic matrix with a `c` at position `(i, j)`. Multiplying by such a trans
 (resp `c` times the `i`-th column to the `j`-th column). Therefore, they are useful to present
 algorithms operating on rows and columns.
 
-Transvections are a special case of *elementary matrices* (according to most references, these also
+Transvections are a special case of _elementary matrices_ (according to most references, these also
 contain the matrices exchanging rows, and the matrices multiplying a row by a constant).
 
 We show that, over a field, any matrix can be written as `L * D * L'`, where `L` and `L'` are
@@ -33,15 +36,18 @@ form by operations on its rows and columns, a variant of Gauss' pivot algorithm.
   `i ≠ j`. These are often easier to manipulate than straight matrices, especially in inductive
   arguments.
 
+* `Pivot.isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow` states that, over any
+  commutative ring, a matrix on `Fin r ⊕ Unit` whose last diagonal coefficient is a unit becomes
+  block-diagonal after multiplying it on the left by the transvections in `listTransvecCol M` and on
+  the right by those in `listTransvecRow M`.
 * `exists_list_transvec_mul_diagonal_mul_list_transvec` states that any matrix `M` over a field can
   be written in the form `t_1 * ... * t_k * D * t'_1 * ... * t'_l`, where `D` is diagonal and
   the `t_i`, `t'_j` are transvections.
-
 * `diagonal_transvection_induction` shows that a property which is true for diagonal matrices and
   transvections, and invariant under product, is true for all matrices.
 * `diagonal_transvection_induction_of_det_ne_zero` is the same statement over invertible matrices.
 
-## Implementation details
+## Implementation notes
 
 The proof of the reduction results is done inductively on the size of the matrices, reducing an
 `(r + 1) × (r + 1)` matrix to a matrix whose last row and column are zeroes, except possibly for
@@ -49,8 +55,9 @@ the last diagonal entry. This step is done as follows.
 
 If all the coefficients on the last row and column are zero, there is nothing to do. Otherwise,
 one can put a nonzero coefficient in the last diagonal entry by a row or column operation, and then
-subtract this last diagonal entry from the other entries in the last row and column to make them
-vanish.
+subtract multiples of the last row and column from the other rows and columns to make the other
+entries of the last row and column vanish. This elimination only needs the last diagonal entry to
+be a unit, so it is done over any commutative ring; only the choice of a pivot uses the field.
 
 This step is done in the type `Fin r ⊕ Unit`, where `Fin r` is useful to choose arbitrarily some
 order in which we cancel the coefficients, and the sum structure is useful to use the formalism of
@@ -60,7 +67,6 @@ To proceed with the induction, we reindex our matrices to reduce to the above si
 -/
 
 @[expose] public section
-
 
 universe u₁ u₂
 
@@ -316,61 +322,75 @@ end Transvection
 
 In this section, we show that any matrix can be reduced to diagonal form by left and right
 multiplication by transvections (or, equivalently, by elementary operations on lines and columns).
-The main step is to kill the last row and column of a matrix in `Fin r ⊕ Unit` with nonzero last
-coefficient, by subtracting this coefficient from the other ones. The list of these operations is
-recorded in `list_transvec_col M` and `list_transvec_row M`. We have to analyze inductively how
-these operations affect the coefficients in the last row and the last column to conclude that they
-have the desired effect.
+The main step is to kill the last row and column of a matrix in `Fin r ⊕ Unit` whose last
+coefficient is a unit, by subtracting multiples of the last row and column from the other ones.
+The list of these operations is recorded in `listTransvecCol M` and `listTransvecRow M`. We have to
+analyze inductively how these operations affect the coefficients in the last row and the last
+column to conclude that they have the desired effect.
 
 Once this is done, one concludes the reduction by induction on the size
 of the matrices, through a suitable reindexing to identify any fintype with `Fin r ⊕ Unit`.
 -/
 
-
 namespace Pivot
 
-variable {R} {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜)
-
 open Unit Sum TransvectionStruct
+open scoped Ring
+
+section CommRing
+
+variable {R} {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) R)
+
+/-- The list of `TransvectionStruct`s underlying `listTransvecCol M`. -/
+noncomputable def listTransvecStructCol : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
+  List.ofFn fun i : Fin r ↦
+    ⟨inl i, inr unit, by simp, -M (inl i) (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ⟩
+
+/-- The list of `TransvectionStruct`s underlying `listTransvecRow M`. -/
+noncomputable def listTransvecStructRow : List (TransvectionStruct (Fin r ⊕ Unit) R) :=
+  List.ofFn fun i : Fin r ↦
+    ⟨inr unit, inl i, by simp, -M (inr unit) (inl i) * (M (inr unit) (inr unit))⁻¹ʳ⟩
 
 /-- A list of transvections such that multiplying on the left with these transvections will replace
-the last column with zeroes. -/
-def listTransvecCol : List (Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜) :=
-  List.ofFn fun i : Fin r =>
-    transvection (inl i) (inr unit) <| -M (inl i) (inr unit) / M (inr unit) (inr unit)
+the last column with zeroes, when the last coefficient is a unit. -/
+noncomputable def listTransvecCol : List (Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) R) :=
+  (listTransvecStructCol M).map toMatrix
 
 /-- A list of transvections such that multiplying on the right with these transvections will replace
-the last row with zeroes. -/
-def listTransvecRow : List (Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜) :=
-  List.ofFn fun i : Fin r =>
-    transvection (inr unit) (inl i) <| -M (inr unit) (inl i) / M (inr unit) (inr unit)
+the last row with zeroes, when the last coefficient is a unit. -/
+noncomputable def listTransvecRow : List (Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) R) :=
+  (listTransvecStructRow M).map toMatrix
 
 @[simp]
-theorem length_listTransvecCol : (listTransvecCol M).length = r := by simp [listTransvecCol]
+theorem length_listTransvecCol : (listTransvecCol M).length = r := by
+  simp [listTransvecCol, listTransvecStructCol]
 
 theorem listTransvecCol_getElem {i : ℕ} (h : i < (listTransvecCol M).length) :
     (listTransvecCol M)[i] =
       letI i' : Fin r := ⟨i, length_listTransvecCol M ▸ h⟩
-      transvection (inl i') (inr unit) <| -M (inl i') (inr unit) / M (inr unit) (inr unit) := by
-  simp [listTransvecCol]
+      transvection (inl i') (inr unit) <|
+        -M (inl i') (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ := by
+  simp [listTransvecCol, listTransvecStructCol]
 
 @[simp]
-theorem length_listTransvecRow : (listTransvecRow M).length = r := by simp [listTransvecRow]
+theorem length_listTransvecRow : (listTransvecRow M).length = r := by
+  simp [listTransvecRow, listTransvecStructRow]
 
 theorem listTransvecRow_getElem {i : ℕ} (h : i < (listTransvecRow M).length) :
     (listTransvecRow M)[i] =
       letI i' : Fin r := ⟨i, length_listTransvecRow M ▸ h⟩
-      transvection (inr unit) (inl i') <| -M (inr unit) (inl i') / M (inr unit) (inr unit) := by
-  simp [listTransvecRow]
+      transvection (inr unit) (inl i') <|
+        -M (inr unit) (inl i') * (M (inr unit) (inr unit))⁻¹ʳ := by
+  simp [listTransvecRow, listTransvecStructRow]
 
 /-- Multiplying by some of the matrices in `listTransvecCol M` does not change the last row. -/
 theorem listTransvecCol_mul_last_row_drop (i : Fin r ⊕ Unit) {k : ℕ} (hk : k ≤ r) :
     (((listTransvecCol M).drop k).prod * M) (inr unit) i = M (inr unit) i := by
   induction hk using Nat.decreasingInduction with
   | of_succ n hn IH =>
-    have hn' : n < (listTransvecCol M).length := by simpa [listTransvecCol] using hn
+    have hn' : n < (listTransvecCol M).length := by simpa using hn
     rw [List.drop_eq_getElem_cons hn']
-    simpa [listTransvecCol, Matrix.mul_assoc]
+    simpa [listTransvecCol_getElem, Matrix.mul_assoc]
   | self =>
     simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
       Matrix.one_mul]
@@ -381,8 +401,8 @@ theorem listTransvecCol_mul_last_row (i : Fin r ⊕ Unit) :
   simpa using listTransvecCol_mul_last_row_drop M i zero_le
 
 /-- Multiplying by all the matrices in `listTransvecCol M` kills all the coefficients in the
-last column but the last one. -/
-theorem listTransvecCol_mul_last_col (hM : M (inr unit) (inr unit) ≠ 0) (i : Fin r) :
+last column but the last one, when the last one is a unit. -/
+theorem listTransvecCol_mul_last_col (hM : IsUnit (M (inr unit) (inr unit))) (i : Fin r) :
     ((listTransvecCol M).prod * M) (inl i) (inr unit) = 0 := by
   suffices H :
     ∀ k : ℕ,
@@ -393,13 +413,14 @@ theorem listTransvecCol_mul_last_col (hM : M (inr unit) (inr unit) ≠ 0) (i : F
   intro k hk
   induction hk using Nat.decreasingInduction with
   | of_succ n hn IH =>
-    have hn' : n < (listTransvecCol M).length := by simpa [listTransvecCol] using hn
+    have hn' : n < (listTransvecCol M).length := by simpa using hn
     let n' : Fin r := ⟨n, hn⟩
     rw [List.drop_eq_getElem_cons hn']
     have A :
       (listTransvecCol M)[n] =
-        transvection (inl n') (inr unit) (-M (inl n') (inr unit) / M (inr unit) (inr unit)) := by
-      simp [n', listTransvecCol]
+        transvection (inl n') (inr unit)
+          (-M (inl n') (inr unit) * (M (inr unit) (inr unit))⁻¹ʳ) :=
+      listTransvecCol_getElem M hn'
     simp only [Matrix.mul_assoc, A, List.prod_cons]
     by_cases h : n' = i
     · have hni : n = i := by
@@ -408,7 +429,7 @@ theorem listTransvecCol_mul_last_col (hM : M (inr unit) (inr unit) ≠ 0) (i : F
         simp [h]
       simp only [h, transvection_mul_apply_same, IH, ← hni, add_le_iff_nonpos_right,
           listTransvecCol_mul_last_row_drop _ _ hn]
-      simp [field]
+      simp [mul_assoc, Ring.inverse_mul_cancel _ hM]
     · have hni : n ≠ i := by
         rintro rfl
         cases i
@@ -424,7 +445,7 @@ theorem listTransvecCol_mul_last_col (hM : M (inr unit) (inr unit) ≠ 0) (i : F
     simp only [length_listTransvecCol, le_refl, List.drop_eq_nil_of_le, List.prod_nil,
       Matrix.one_mul]
     rw [ite_eq_right]
-    simpa only [not_le] using i.2
+    simpa only [not_le] using i.isLt
 
 /-- Multiplying by some of the matrices in `listTransvecRow M` does not change the last column. -/
 theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k ≤ r) :
@@ -437,8 +458,8 @@ theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k
     have :
       (listTransvecRow M)[k]? =
         ↑(transvection (inr Unit.unit) (inl k')
-            (-M (inr Unit.unit) (inl k') / M (inr Unit.unit) (inr Unit.unit))) := by
-      simp only [k', listTransvecRow, hkr, dite_eq_left, List.getElem?_ofFn]
+            (-M (inr Unit.unit) (inl k') * (M (inr Unit.unit) (inr Unit.unit))⁻¹ʳ)) := by
+      rw [List.getElem?_eq_getElem (by simpa using hkr), listTransvecRow_getElem]
     simp only [List.take_add_one, ← Matrix.mul_assoc, this, List.prod_append, Matrix.mul_one,
       List.prod_cons, List.prod_nil, Option.toList_some]
     rw [mul_transvection_apply_of_ne, IH hkr.le]
@@ -447,21 +468,19 @@ theorem mul_listTransvecRow_last_col_take (i : Fin r ⊕ Unit) {k : ℕ} (hk : k
 /-- Multiplying by all the matrices in `listTransvecRow M` does not change the last column. -/
 theorem mul_listTransvecRow_last_col (i : Fin r ⊕ Unit) :
     (M * (listTransvecRow M).prod) i (inr unit) = M i (inr unit) := by
-  have A : (listTransvecRow M).length = r := by simp [listTransvecRow]
-  rw [← List.take_length (l := listTransvecRow M), A]
+  rw [← List.take_length (l := listTransvecRow M), length_listTransvecRow]
   simpa using mul_listTransvecRow_last_col_take M i le_rfl
 
 /-- Multiplying by all the matrices in `listTransvecRow M` kills all the coefficients in the
-last row but the last one. -/
-theorem mul_listTransvecRow_last_row (hM : M (inr unit) (inr unit) ≠ 0) (i : Fin r) :
+last row but the last one, when the last one is a unit. -/
+theorem mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit))) (i : Fin r) :
     (M * (listTransvecRow M).prod) (inr unit) (inl i) = 0 := by
   suffices H :
     ∀ k : ℕ,
       k ≤ r →
         (M * ((listTransvecRow M).take k).prod) (inr unit) (inl i) =
           if k ≤ i then M (inr unit) (inl i) else 0 by
-    have A : (listTransvecRow M).length = r := by simp [listTransvecRow]
-    rw [← List.take_length (l := listTransvecRow M), A]
+    rw [← List.take_length (l := listTransvecRow M), length_listTransvecRow]
     have : ¬r ≤ i := by simp
     simpa only [this, ite_eq_right_iff] using! H r le_rfl
   intro k hk
@@ -473,8 +492,8 @@ theorem mul_listTransvecRow_last_row (hM : M (inr unit) (inr unit) ≠ 0) (i : F
     have A :
       (listTransvecRow M)[n]? =
         ↑(transvection (inr unit) (inl n')
-        (-M (inr unit) (inl n') / M (inr unit) (inr unit))) := by
-      simp only [n', listTransvecRow, hnr, dite_eq_left, List.getElem?_ofFn]
+        (-M (inr unit) (inl n') * (M (inr unit) (inr unit))⁻¹ʳ)) := by
+      rw [List.getElem?_eq_getElem (by simpa using hnr), listTransvecRow_getElem]
     simp only [List.take_add_one, A, ← Matrix.mul_assoc, List.prod_append, Matrix.mul_one,
       List.prod_cons, List.prod_nil, Option.toList_some]
     by_cases h : n' = i
@@ -485,7 +504,7 @@ theorem mul_listTransvecRow_last_row (hM : M (inr unit) (inr unit) ≠ 0) (i : F
       have : ¬n.succ ≤ i := by simp only [← hni, n.lt_succ_self, not_le]
       simp only [h, mul_transvection_apply_same, ite_false,
         mul_listTransvecRow_last_col_take _ _ hnr.le, hni.le, this, ite_true, IH hnr.le]
-      field
+      simp [mul_assoc, Ring.inverse_mul_cancel _ hM]
     · have hni : n ≠ i := by
         rintro rfl
         cases i
@@ -499,31 +518,31 @@ theorem mul_listTransvecRow_last_row (hM : M (inr unit) (inr unit) ≠ 0) (i : F
         · simpa only [hni.symm, not_le, or_false] using! Nat.lt_succ_iff_lt_or_eq.1 hi
 
 /-- Multiplying by all the matrices either in `listTransvecCol M` and `listTransvecRow M` kills
-all the coefficients in the last row but the last one. -/
-theorem listTransvecCol_mul_mul_listTransvecRow_last_col (hM : M (inr unit) (inr unit) ≠ 0)
+all the coefficients in the last row but the last one, when the last one is a unit. -/
+theorem listTransvecCol_mul_mul_listTransvecRow_last_col (hM : IsUnit (M (inr unit) (inr unit)))
     (i : Fin r) :
     ((listTransvecCol M).prod * M * (listTransvecRow M).prod) (inr unit) (inl i) = 0 := by
   have : listTransvecRow M = listTransvecRow ((listTransvecCol M).prod * M) := by
-    simp [listTransvecRow, listTransvecCol_mul_last_row]
+    simp [listTransvecRow, listTransvecStructRow, listTransvecCol_mul_last_row]
   rw [this]
   apply mul_listTransvecRow_last_row
   simpa [listTransvecCol_mul_last_row] using hM
 
 /-- Multiplying by all the matrices either in `listTransvecCol M` and `listTransvecRow M` kills
-all the coefficients in the last column but the last one. -/
-theorem listTransvecCol_mul_mul_listTransvecRow_last_row (hM : M (inr unit) (inr unit) ≠ 0)
+all the coefficients in the last column but the last one, when the last one is a unit. -/
+theorem listTransvecCol_mul_mul_listTransvecRow_last_row (hM : IsUnit (M (inr unit) (inr unit)))
     (i : Fin r) :
     ((listTransvecCol M).prod * M * (listTransvecRow M).prod) (inl i) (inr unit) = 0 := by
   have : listTransvecCol M = listTransvecCol (M * (listTransvecRow M).prod) := by
-    simp [listTransvecCol, mul_listTransvecRow_last_col]
+    simp [listTransvecCol, listTransvecStructCol, mul_listTransvecRow_last_col]
   rw [this, Matrix.mul_assoc]
   apply listTransvecCol_mul_last_col
   simpa [mul_listTransvecRow_last_col] using hM
 
 /-- Multiplying by all the matrices either in `listTransvecCol M` and `listTransvecRow M` turns
-the matrix in block-diagonal form. -/
+the matrix in block-diagonal form, when the last coefficient is a unit. -/
 theorem isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow
-    (hM : M (inr unit) (inr unit) ≠ 0) :
+    (hM : IsUnit (M (inr unit) (inr unit))) :
     IsTwoBlockDiagonal ((listTransvecCol M).prod * M * (listTransvecRow M).prod) := by
   constructor
   · ext i j
@@ -533,22 +552,46 @@ theorem isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow
     have : i = unit := by simp only
     simp [toBlocks₂₁, this, listTransvecCol_mul_mul_listTransvecRow_last_col M hM]
 
+/-- Multiplying by all the matrices in `listTransvecCol M` and `listTransvecRow M` does not change
+the last diagonal coefficient. -/
+theorem listTransvecCol_mul_mul_listTransvecRow_last_diag :
+    ((listTransvecCol M).prod * M * (listTransvecRow M).prod) (inr unit) (inr unit) =
+      M (inr unit) (inr unit) := by
+  have : listTransvecRow M = listTransvecRow ((listTransvecCol M).prod * M) := by
+    simp [listTransvecRow, listTransvecStructRow, listTransvecCol_mul_last_row]
+  rw [this, mul_listTransvecRow_last_col, listTransvecCol_mul_last_row]
+
+variable {n p} [Fintype n] [Fintype p]
+
+/-- Reduction to diagonal form by elementary operations is invariant under reindexing. -/
+theorem reindex_exists_list_transvec_mul_mul_list_transvec_eq_diagonal (M : Matrix p p R)
+    (e : p ≃ n)
+    (H :
+      ∃ (L L' : List (TransvectionStruct n R)) (D : n → R),
+        (L.map toMatrix).prod * Matrix.reindexAlgEquiv R _ e M * (L'.map toMatrix).prod =
+          diagonal D) :
+    ∃ (L L' : List (TransvectionStruct p R)) (D : p → R),
+      (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D := by
+  rcases H with ⟨L₀, L₀', D₀, h₀⟩
+  refine ⟨L₀.map (reindexEquiv e.symm), L₀'.map (reindexEquiv e.symm), D₀ ∘ e, ?_⟩
+  have : M = reindexAlgEquiv R _ e.symm (reindexAlgEquiv R _ e M) := by simp
+  rw [this]
+  simp_rw [List.map_map, toMatrix_reindexEquiv_prod, ← map_mul, h₀]
+  simp
+
+end CommRing
+
+section Field
+
+variable {r : ℕ} (M : Matrix (Fin r ⊕ Unit) (Fin r ⊕ Unit) 𝕜)
+
 /-- There exist two lists of `TransvectionStruct` such that multiplying by them on the left and
 on the right makes a matrix block-diagonal, when the last coefficient is nonzero. -/
 theorem exists_isTwoBlockDiagonal_of_ne_zero (hM : M (inr unit) (inr unit) ≠ 0) :
     ∃ L L' : List (TransvectionStruct (Fin r ⊕ Unit) 𝕜),
-      IsTwoBlockDiagonal ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) := by
-  let L : List (TransvectionStruct (Fin r ⊕ Unit) 𝕜) :=
-    List.ofFn fun i : Fin r =>
-      ⟨inl i, inr unit, by simp, -M (inl i) (inr unit) / M (inr unit) (inr unit)⟩
-  let L' : List (TransvectionStruct (Fin r ⊕ Unit) 𝕜) :=
-    List.ofFn fun i : Fin r =>
-      ⟨inr unit, inl i, by simp, -M (inr unit) (inl i) / M (inr unit) (inr unit)⟩
-  refine ⟨L, L', ?_⟩
-  have A : L.map toMatrix = listTransvecCol M := by simp [L, listTransvecCol, Function.comp_def]
-  have B : L'.map toMatrix = listTransvecRow M := by simp [L', listTransvecRow, Function.comp_def]
-  rw [A, B]
-  exact isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M hM
+      IsTwoBlockDiagonal ((L.map toMatrix).prod * M * (L'.map toMatrix).prod) :=
+  ⟨listTransvecStructCol M, listTransvecStructRow M,
+    isTwoBlockDiagonal_listTransvecCol_mul_mul_listTransvecRow M hM.isUnit⟩
 
 /-- There exist two lists of `TransvectionStruct` such that multiplying by them on the left and
 on the right makes a matrix block-diagonal. -/
@@ -614,55 +657,23 @@ theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction
   have : M' = fromBlocks M'' 0 0 (diagonal fun _ => c) := by
     rw [← fromBlocks_toBlocks M', hM.1, hM.2]
     rfl
-  rw [this]
-  simp [h₀]
+  simp [this, h₀]
 
-variable {n p} [Fintype n] [Fintype p]
-
-/-- Reduction to diagonal form by elementary operations is invariant under reindexing. -/
-theorem reindex_exists_list_transvec_mul_mul_list_transvec_eq_diagonal (M : Matrix p p 𝕜)
-    (e : p ≃ n)
-    (H :
-      ∃ (L L' : List (TransvectionStruct n 𝕜)) (D : n → 𝕜),
-        (L.map toMatrix).prod * Matrix.reindexAlgEquiv 𝕜 _ e M * (L'.map toMatrix).prod =
-          diagonal D) :
-    ∃ (L L' : List (TransvectionStruct p 𝕜)) (D : p → 𝕜),
-      (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D := by
-  rcases H with ⟨L₀, L₀', D₀, h₀⟩
-  refine ⟨L₀.map (reindexEquiv e.symm), L₀'.map (reindexEquiv e.symm), D₀ ∘ e, ?_⟩
-  have : M = reindexAlgEquiv 𝕜 _ e.symm (reindexAlgEquiv 𝕜 _ e M) := by simp
-  rw [this]
-  simp_rw [List.map_map, toMatrix_reindexEquiv_prod, ← map_mul, h₀]
-  simp
-
-/-- Any matrix can be reduced to diagonal form by elementary operations. Formulated here on `Type 0`
-because we will make an induction using `Fin r`.
+/-- Any matrix indexed by `Fin r` can be reduced to diagonal form by elementary operations, by
+induction on `r`.
 See `exists_list_transvec_mul_mul_list_transvec_eq_diagonal` for the general version (which follows
 from this one and reindexing). -/
-theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_aux (n : Type) [Fintype n]
-    [DecidableEq n] (M : Matrix n n 𝕜) :
-    ∃ (L L' : List (TransvectionStruct n 𝕜)) (D : n → 𝕜),
+theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal_aux (M : Matrix (Fin r) (Fin r) 𝕜) :
+    ∃ (L L' : List (TransvectionStruct (Fin r) 𝕜)) (D : Fin r → 𝕜),
       (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D := by
-  suffices ∀ cn, Fintype.card n = cn →
-      ∃ (L L' : List (TransvectionStruct n 𝕜)) (D : n → 𝕜),
-      (L.map toMatrix).prod * M * (L'.map toMatrix).prod = diagonal D by exact this _ rfl
-  intro cn hn
-  induction cn generalizing n M with
-  | zero =>
-    refine ⟨List.nil, List.nil, fun _ => 1, ?_⟩
-    ext i j
-    rw [Fintype.card_eq_zero_iff] at hn
-    exact hn.elim' i
+  induction r with
+  | zero => exact ⟨[], [], fun _ => 1, by ext i; exact i.elim0⟩
   | succ r IH =>
-    have e : n ≃ Fin r ⊕ Unit := by
-      refine Fintype.equivOfCardEq ?_
-      rw [hn]
-      rw [@Fintype.card_sum (Fin r) Unit _ _]
-      simp
+    have e : Fin (r + 1) ≃ Fin r ⊕ Unit := Fintype.equivOfCardEq (by simp)
     apply reindex_exists_list_transvec_mul_mul_list_transvec_eq_diagonal M e
-    apply
-      exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction fun N =>
-        IH (Fin r) N (by simp)
+    exact exists_list_transvec_mul_mul_list_transvec_eq_diagonal_induction IH _
+
+variable {n} [Fintype n]
 
 /-- Any matrix can be reduced to diagonal form by elementary operations. -/
 theorem exists_list_transvec_mul_mul_list_transvec_eq_diagonal (M : Matrix n n 𝕜) :
@@ -686,19 +697,23 @@ theorem exists_list_transvec_mul_diagonal_mul_list_transvec (M : Matrix n n 𝕜
     by simpa [← h, Matrix.mul_assoc]
   rw [reverse_inv_prod_mul_prod, prod_mul_reverse_inv_prod, Matrix.one_mul, Matrix.mul_one]
 
+end Field
+
 end Pivot
 
 open Pivot TransvectionStruct
 
 variable {n} [Fintype n]
 
-/-- Induction principle for matrices based on transvections: if a property is true for all diagonal
+/--
+Induction principle for matrices based on transvections: if a property is true for all diagonal
 matrices, all transvections, and is stable under product, then it is true for all matrices. This is
 the useful way to say that matrices are generated by diagonal matrices and transvections.
 
 We state a slightly more general version: to prove a property for a matrix `M`, it suffices to
 assume that the diagonal matrices we consider have the same determinant as `M`. This is useful to
-obtain similar principles for `SLₙ` or `GLₙ`. -/
+obtain similar principles for `SLₙ` or `GLₙ`.
+-/
 theorem diagonal_transvection_induction (P : Matrix n n 𝕜 → Prop) (M : Matrix n n 𝕜)
     (hdiag : ∀ D : n → 𝕜, det (diagonal D) = det M → P (diagonal D))
     (htransvec : ∀ t : TransvectionStruct n 𝕜, P t.toMatrix) (hmul : ∀ A B, P A → P B → P (A * B)) :

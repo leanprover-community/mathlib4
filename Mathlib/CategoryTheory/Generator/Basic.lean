@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Subobject.Lattice
 
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separating and detecting sets
 
@@ -29,6 +32,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;
@@ -56,7 +60,6 @@ See the files `CategoryTheory.Generator.Presheaf` and `CategoryTheory.Generator.
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ u₁ u₂
 
@@ -512,7 +515,7 @@ theorem wellPowered_of_isDetecting [HasPullbacks C] {𝒢 : ObjectProperty C}
     [ObjectProperty.Small.{w} 𝒢] [LocallySmall.{w} C]
     (h𝒢 : 𝒢.IsDetecting) : WellPowered.{w} C where
   subobject_small X := small_of_injective
-    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.1 ⟶ X | P.Factors f.2 })
+    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.val ⟶ X | P.Factors f.2 })
       fun P Q h => Subobject.eq_of_isDetecting h𝒢 _ _
         (by simpa [Set.ext_iff, Sigma.forall] using h)
 

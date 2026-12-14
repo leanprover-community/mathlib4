@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 public import Mathlib.Algebra.Group.Submonoid.Defs
-public import Mathlib.Order.Filter.AtTopBot.BigOperators
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
 import Mathlib.Algebra.Group.Submonoid.BigOperators
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Order.Filter.AtTopBot.BigOperators
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lemmas on infinite sums and products in topological monoids
@@ -580,7 +583,7 @@ theorem tprod_mem {ι S : Type*} {s : S} [SetLike S α] [SubmonoidClass S α]
   · rw [tprod_bot hL]
     exact finprod_induction _ (one_mem _) (fun _ _ => mul_mem) h
 
-/-! ### `tprod` on subsets - part 1 -/
+/-! ## `tprod` on subsets - part 1 -/
 
 @[to_additive]
 theorem tprod_subtype_eq_of_mulSupport_subset {f : β → α} {s : Set β} (hs : mulSupport f ⊆ s) :
@@ -769,11 +772,6 @@ protected theorem Multipliable.tprod_union_of_disjoint {s t : Set β} (hd : Disj
     (hs : Multipliable (f ∘ (↑) : s → α)) (ht : Multipliable (f ∘ (↑) : t → α)) :
     ∏' x : ↑(s ∪ t), f x = (∏' x : s, f x) * ∏' x : t, f x :=
   (hs.hasProd.mul_disjoint hd ht.hasProd).tprod_eq
-
-@[deprecated (since := "2026-05-10")]
-alias Multipliable.tprod_union_disjoint := Multipliable.tprod_union_of_disjoint
-@[deprecated (since := "2026-05-10")]
-alias Summable.tsum_union_disjoint := Summable.tsum_union_of_disjoint
 
 @[to_additive]
 protected theorem Multipliable.tprod_finset_bUnion_disjoint {ι} {s : Finset ι} {t : ι → Set β}

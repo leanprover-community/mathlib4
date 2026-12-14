@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Tactic.SuppressCompilation
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operator norm on the space of continuous linear maps
 
@@ -27,6 +30,7 @@ Note that most of statements that apply to semilinear maps only hold when the ri
 is isometric, as expressed by the typeclass `[RingHomIsometric σ]`.
 
 ## Main Results
+
 * `ball_subset_range_iff_surjective` (and its variants) shows that a semi-linear map between normed
   spaces is surjective if and only if it contains a ball.
 -/
@@ -334,7 +338,7 @@ theorem opNorm_smul_le {𝕜' : Type*} [DistribSMul 𝕜' F] [SMulCommClass 𝕜
 theorem opNorm_le_iff_lipschitzWith {f : E →SL[σ₁₂] F} {K : ℝ≥0} :
     ‖f‖ ≤ K ↔ LipschitzWith K f :=
   ⟨fun h ↦ by simpa using AddMonoidHomClass.lipschitz_of_bound f K <| le_of_opNorm_le f h,
-    fun hf ↦ f.opNorm_le_bound K.2 <| hf.norm_le_mul (map_zero f)⟩
+    fun hf ↦ f.opNorm_le_bound K.val_nonneg <| hf.norm_le_mul (map_zero f)⟩
 
 alias ⟨lipschitzWith_of_opNorm_le, opNorm_le_of_lipschitzWith⟩ := opNorm_le_iff_lipschitzWith
 
@@ -344,11 +348,13 @@ alias opNorm_le_iff_lipschitz := opNorm_le_iff_lipschitzWith
 @[deprecated (since := "2026-09-27")]
 alias opNorm_le_of_lipschitz := opNorm_le_of_lipschitzWith
 
-/-- Operator seminorm on the space of continuous (semi)linear maps, as `Seminorm`.
+/--
+Operator seminorm on the space of continuous (semi)linear maps, as `Seminorm`.
 
 We use this seminorm to define a `SeminormedGroup` structure on `E →SL[σ] F`,
 but we have to override the projection `UniformSpace`
-so that it is definitionally equal to the one coming from the topologies on `E` and `F`. -/
+so that it is definitionally equal to the one coming from the topologies on `E` and `F`.
+-/
 protected noncomputable def seminorm : Seminorm 𝕜₂ (E →SL[σ₁₂] F) :=
   .ofSMulLE norm opNorm_zero opNorm_add_le opNorm_smul_le
 

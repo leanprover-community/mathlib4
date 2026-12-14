@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Domain of the moment-generating function
 
@@ -36,7 +39,6 @@ We prove the integrability of other functions for `t` in the interior of that in
 -/
 
 @[expose] public section
-
 
 open MeasureTheory Filter Real
 
@@ -525,12 +527,14 @@ finite `p`. -/
 lemma memLp_of_mem_interior_integrableExpSet (h : 0 ∈ interior (integrableExpSet X μ)) (p : ℝ≥0) :
     MemLp X p μ := by
   have hX : AEMeasurable X μ := aemeasurable_of_mem_interior_integrableExpSet h
-  by_cases hp_zero : p = 0
-  · simp only [hp_zero, ENNReal.coe_zero, memLp_zero_iff_aestronglyMeasurable]
-    exact hX.aestronglyMeasurable
-  rw [← integrable_norm_rpow_iff hX.aestronglyMeasurable (mod_cast hp_zero) (by simp)]
+  rcases eq_or_ne p 0 with rfl | hp
+  · have : IsFiniteMeasure μ := by
+      have : 0 ∈ integrableExpSet X μ := interior_subset h
+      simpa [integrableExpSet, integrable_const_iff]
+    simp [hX.aestronglyMeasurable]
+  rw [← integrable_norm_rpow_iff hX.aestronglyMeasurable (mod_cast hp) (by simp)]
   simp only [norm_eq_abs, ENNReal.coe_toReal]
-  exact integrable_rpow_abs_of_mem_interior_integrableExpSet h p.2
+  exact integrable_rpow_abs_of_mem_interior_integrableExpSet h p.val_nonneg
 
 /-- If 0 belongs to the interior of the interval `integrableExpSet X μ`, then `X` is integrable. -/
 lemma integrable_of_mem_interior_integrableExpSet (h : 0 ∈ interior (integrableExpSet X μ)) :

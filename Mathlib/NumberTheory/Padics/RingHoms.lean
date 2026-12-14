@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 
 import Mathlib.RingTheory.ZMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relating `ℤ_[p]` to `ZMod (p ^ n)`, aka `ℤ/p^nℤ`.
 
@@ -22,6 +25,7 @@ and the integers modulo powers of `p`, `ℤ/p^nℤ`, implemented as `ZMod (p^n)`
 We show that `ℤ_[p]` has a ring homomorphism to `ℤ/p^nℤ` for each `n`.
 The case for `n = 1` is handled separately, since it is used in the general construction
 and we may want to use it without the `^1` getting in the way.
+
 * `PadicInt.toZMod`: ring homomorphism to `ℤ/pℤ`, implemented as `ZMod p`.
 * `PadicInt.toZModPow`: ring homomorphism to `ℤ/p^nℤ`, implemented as `ZMod (p^n)`.
 * `PadicInt.ker_toZMod` / `PadicInt.ker_toZModPow`: the kernels of these maps are the ideals
@@ -31,6 +35,7 @@ and we may want to use it without the `^1` getting in the way.
 We also establish the universal property of `ℤ_[p]` as a projective limit.
 Given a family of compatible ring homomorphisms `f_k : R → ℤ/p^nℤ`,
 there is a unique limit `R → ℤ_[p]`
+
 * `PadicInt.lift`: the limit function
 * `PadicInt.lift_spec` / `PadicInt.lift_unique`: the universal property
 
@@ -41,7 +46,6 @@ The constructions of the ring homomorphisms go through an auxiliary constructor
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -54,7 +58,6 @@ variable {p : ℕ} [hp_prime : Fact p.Prime]
 section RingHoms
 
 /-! ### Ring homomorphisms to `ZMod p` and `ZMod (p ^ n)` -/
-
 
 variable (p) (r : ℚ)
 
@@ -152,7 +155,7 @@ theorem exists_mem_range : ∃ n : ℕ, n < p ∧ x - n ∈ maximalIdeal ℤ_[p]
     calc
       _ = ‖(r : ℚ_[p]) - x + x‖ := by ring_nf
       _ ≤ _ := Padic.nonarchimedean _ _
-      _ ≤ _ := max_le (le_of_lt hr) x.2
+      _ ≤ _ := max_le (le_of_lt hr) x.property
   obtain ⟨n, hzn, hnp, hn⟩ := exists_mem_range_of_norm_rat_le_one r H
   lift n to ℕ using hzn
   use n
@@ -305,7 +308,8 @@ def toZMod : ℤ_[p] →+* ZMod p :=
       rw [← maximalIdeal_eq_span_p]
       exact zmod_congr_of_sub_mem_max_ideal)
 
-/-- `z - (toZMod z : ℤ_[p])` is contained in the maximal ideal of `ℤ_[p]`, for every `z : ℤ_[p]`.
+/--
+`z - (toZMod z : ℤ_[p])` is contained in the maximal ideal of `ℤ_[p]`, for every `z : ℤ_[p]`.
 
 The coercion from `ZMod p` to `ℤ_[p]` is `ZMod.cast`,
 which coerces `ZMod p` into arbitrary rings.
@@ -522,11 +526,9 @@ section lift
 
 /-! ### Universal property as projective limit -/
 
-
 open CauSeq PadicSeq
 
 variable {R : Type*} [NonAssocSemiring R] {p : Nat} (f : ∀ k : ℕ, R →+* ZMod (p ^ k))
-
 
 /-- Given a family of ring homs `f : Π n : ℕ, R →+* ZMod (p ^ n)`,
 `nthHom f r` is an integer-valued sequence

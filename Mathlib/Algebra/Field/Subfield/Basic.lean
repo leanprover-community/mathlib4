@@ -35,18 +35,13 @@ Notation used here:
 `(A : Subfield K) (B : Subfield L) (s : Set K)`
 
 * `instance : CompleteLattice (Subfield K)` : the complete lattice structure on the subfields.
-
 * `Subfield.closure` : subfield closure of a set, i.e., the smallest subfield that includes the set.
-
 * `Subfield.gi` : `closure : Set M → Subfield M` and coercion `(↑) : Subfield M → Set M`
   form a `GaloisInsertion`.
 
 * `comap f B : Subfield K` : the preimage of a subfield `B` along the ring homomorphism `f`
-
 * `map f A : Subfield L` : the image of a subfield `A` along the ring homomorphism `f`.
-
 * `f.fieldRange : Subfield L` : the range of the ring homomorphism `f`.
-
 * `eqLocusField f g : Subfield K` : given ring homomorphisms `f g : K →+* R`,
      the subfield of `K` where `f x = g x`
 
@@ -58,11 +53,11 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a subfield's underlying set.
 
 ## Tags
+
 subfield, subfields
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -96,7 +91,6 @@ end DerivedFromSubfieldClass
 
 /-! ### top -/
 
-
 /-- The subfield of `K` containing all elements of `K`. -/
 instance : Top (Subfield K) :=
   ⟨{ (⊤ : Subring K) with inv_mem' := fun x _ => Subring.mem_top x }⟩
@@ -117,7 +111,6 @@ def topEquiv : (⊤ : Subfield K) ≃+* K :=
   Subsemiring.topEquiv
 
 /-! ### comap -/
-
 
 variable (f : K →+* L)
 
@@ -142,7 +135,6 @@ theorem comap_comap (s : Subfield M) (g : L →+* M) (f : K →+* L) :
   rfl
 
 /-! ### map -/
-
 
 /-- The image of a subfield along a ring homomorphism is a subfield. -/
 def map (s : Subfield K) : Subfield L :=
@@ -190,7 +182,6 @@ variable (g : L →+* M) (f : K →+* L)
 
 /-! ### range -/
 
-
 /-- The range of a ring homomorphism, as a subfield of the target. See Note [range copy pattern]. -/
 def fieldRange : Subfield L :=
   ((⊤ : Subfield K).map f).copy (Set.range f) Set.image_univ.symm
@@ -199,8 +190,11 @@ def fieldRange : Subfield L :=
 theorem coe_fieldRange : (f.fieldRange : Set L) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_fieldRange {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_fieldRange' {f : K →+* L} {y : L} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem fieldRange_eq_map : f.fieldRange = Subfield.map f ⊤ := by
@@ -221,9 +215,11 @@ theorem fieldRange_eq_top_iff {f : K →+* L} :
     f.fieldRange = ⊤ ↔ Function.Surjective f :=
   SetLike.ext'_iff.trans Set.range_eq_univ
 
-/-- The range of a morphism of fields is a fintype, if the domain is a fintype.
+/--
+The range of a morphism of fields is a fintype, if the domain is a fintype.
 
-Note that this instance can cause a diamond with `Subtype.Fintype` if `L` is also a fintype. -/
+Note that this instance can cause a diamond with `Subtype.Fintype` if `L` is also a fintype.
+-/
 instance fintypeFieldRange [Fintype K] [DecidableEq L] (f : K →+* L) : Fintype f.fieldRange :=
   Set.fintypeRange f
 
@@ -232,7 +228,6 @@ end RingHom
 namespace Subfield
 
 /-! ### inf -/
-
 
 /-- The inf of two subfields is their intersection. -/
 instance : Min (Subfield K) :=
@@ -593,7 +588,7 @@ open RingHom
 
 /-- The ring homomorphism associated to an inclusion of subfields. -/
 def inclusion {S T : Subfield K} (h : S ≤ T) : S →+* T :=
-  S.subtype.codRestrict _ fun x => h x.2
+  S.subtype.codRestrict _ fun x => h x.property
 
 @[simp]
 theorem fieldRange_subtype (s : Subfield K) : s.subtype.fieldRange = s :=

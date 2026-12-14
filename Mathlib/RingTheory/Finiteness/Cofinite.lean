@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Co-finitely generated submodules
 
@@ -16,7 +19,7 @@ generated (i.e. FG).
 
 ## Main declarations
 
-- `Submodule.CoFG` expresses that a submodule is co-finitely generated.
+* `Submodule.CoFG` expresses that a submodule is co-finitely generated.
 -/
 
 public section
@@ -67,9 +70,6 @@ theorem FG.cofg_of_isCompl {S T : Submodule R M} (hST : IsCompl S T) (hS : S.FG)
 theorem CoFG.of_le {S T : Submodule R M} (hT : S ≤ T) (hS : S.CoFG) : T.CoFG := by
   rw [← sup_eq_right.mpr hT]
   exact Module.Finite.equiv (quotientQuotientEquivQuotientSup S T)
-
-@[deprecated (since := "2026-05-13")]
-alias CoFG.cofg_of_le := CoFG.of_le
 
 section LinearMap
 

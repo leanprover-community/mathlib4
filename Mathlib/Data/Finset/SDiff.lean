@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Difference of finite sets
 
@@ -39,7 +42,6 @@ namespace Finset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### sdiff -/
-
 
 section Sdiff
 
@@ -159,8 +161,8 @@ theorem sdiff_eq_empty_iff_subset : s \ t = ∅ ↔ s ⊆ t :=
   sdiff_eq_bot_iff
 
 @[grind =]
-theorem sdiff_nonempty : (s \ t).Nonempty ↔ ¬s ⊆ t :=
-  nonempty_iff_ne_empty.trans sdiff_eq_empty_iff_subset.not
+theorem sdiff_nonempty : (s \ t).Nonempty ↔ ¬s ⊆ t := by
+  simp [← ne_empty_iff_nonempty]
 
 @[simp]
 theorem empty_sdiff (s : Finset α) : ∅ \ s = ∅ :=

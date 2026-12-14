@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.KanExtension
 public import Mathlib.CategoryTheory.Products.Associator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Day convolution monoidal structure
 
@@ -33,15 +36,16 @@ the latter were to have the Day convolution monoidal structure. The definition
 assumptions on `V`) a `LawfulDayConvolutionMonoidalCategoryStruct C V D` to
 a monoidal structure.
 
-
 ## References
-- [nLab page: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
 
-## TODOs (@robin-carlier)
-- Type alias for `C ⥤ V` with a `LawfulDayConvolutionMonoidalCategoryStruct`.
-- Characterization of lax monoidal functors out of a Day convolution monoidal category.
-- Case `V = Type u` and its universal property.
-- Fix the abuse of functor associativity that causes `erw [id_apply]` in a few places in this file.
+* [nLab page: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
+
+## TODO (@robin-carlier)
+
+* Type alias for `C ⥤ V` with a `LawfulDayConvolutionMonoidalCategoryStruct`.
+* Characterization of lax monoidal functors out of a Day convolution monoidal category.
+* Case `V = Type u` and its universal property.
+* Fix the abuse of functor associativity that causes `erw [id_apply]` in a few places in this file.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -295,7 +299,6 @@ lemma associator_hom_unit_unit (x y z : C) :
   erw [id_apply] -- TODO: remove this `erw` (introduced in #36613)
   simp
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Characterizing the inverse direction of the associator
 with respect to the unit transformations -/
@@ -319,7 +322,6 @@ lemma associator_inv_unit_unit (x y z : C) :
   dsimp [Functor.FullyFaithful.homEquiv, Equivalence.fullyFaithfulFunctor, prod.associativity]
   erw [id_apply] -- TODO: remove this `erw` (introduced in #36613)
   simp
-
 
 variable {F G H} in
 theorem associator_naturality {F' G' H' : C ⥤ V}
@@ -431,7 +433,7 @@ open ExternalProduct CategoryTheory.Functor
 /-- A shorthand for the natural transformation of functors out of PUnit defined by
 the canonical morphism `𝟙_ V ⟶ U.obj (𝟙_ C)` when `U` is a unit for Day convolution. -/
 abbrev φ : Functor.fromPUnit.{0} (𝟙_ V) ⟶ Functor.fromPUnit.{0} (𝟙_ C) ⋙ U where
-  app _ := can
+  app _ := can (F := U)
 
 /-- Since a convolution unit is a pointwise left Kan extension, maps out of it at
 any object are uniquely characterized. -/
@@ -854,7 +856,7 @@ lemma ι_map_associator_hom_eq_associator_hom (d d' d'')
     externalProductBifunctor_map_app, Functor.leftUnitor_inv_app, whiskerLeft_id,
     Category.comp_id, corepresentableBy_homEquiv_apply_app,
     DayConvolution.associator_hom_unit_unit]
-  exact associator_hom_unit_unit V _ _ _ _ _ _
+  exact associator_hom_unit_unit V ..
 
 /-- In a `LawfulDayConvolutionMonoidalCategoryStruct`, `ι.obj (𝟙_ D)`
 is a Day convolution unit. -/

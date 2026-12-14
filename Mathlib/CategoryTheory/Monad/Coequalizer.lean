@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Reflexive
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 public import Mathlib.CategoryTheory.Monad.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Special coequalizers associated to a monad
 
@@ -25,7 +28,6 @@ Please try to keep them in sync.
 
 @[expose] public section
 
-
 universe v₁ u₁
 
 namespace CategoryTheory
@@ -41,7 +43,6 @@ variable {T : Monad C} (X : Algebra T)
 /-!
 Show that any algebra is a coequalizer of free algebras.
 -/
-
 
 /-- The top map in the coequalizer diagram we will construct. -/
 @[simps!]

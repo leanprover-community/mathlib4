@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.Sets.Closeds
 public import Mathlib.Topology.Sets.OpenCover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sober spaces
 
 A quasi-sober space is a topological space where every irreducible closed subset has a generic
 point.
 A sober space is a quasi-sober space where every irreducible closed subset
-has a *unique* generic point. This is if and only if the space is T0, and thus sober spaces can be
+has a _unique_ generic point. This is if and only if the space is T0, and thus sober spaces can be
 stated via `[QuasiSober α] [T0Space α]`.
 
 ## Main definition
@@ -25,7 +28,6 @@ stated via `[QuasiSober α] [T0Space α]`.
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -220,8 +222,8 @@ lemma TopologicalSpace.IsOpenCover.quasiSober_iff_forall {ι : Type*} {U : ι �
   use H.genericPoint
   apply le_antisymm
   · simpa [h'.closure_subset_iff, h'.closure_eq] using!
-      continuous_subtype_val.closure_preimage_subset _ H.isGenericPoint_genericPoint_closure.mem
-  rw [← image_singleton, ← closure_image_closure continuous_subtype_val,
+      continuous_subtypeVal.closure_preimage_subset _ H.isGenericPoint_genericPoint_closure.mem
+  rw [← image_singleton, ← closure_image_closure continuous_subtypeVal,
     H.isGenericPoint_genericPoint_closure.def]
   refine (subset_closure_inter_of_isPreirreducible_of_isOpen h (U i).isOpen ⟨x, ⟨hx, hi⟩⟩).trans
     (closure_mono ?_)
@@ -290,9 +292,9 @@ namespace genericPoints
 
 /-- The irreducible component of a generic point -/
 def component (x : genericPoints α) : irreducibleComponents α :=
-  ⟨closure {x.1}, x.2⟩
+  ⟨closure {x.val}, x.property⟩
 
-lemma isGenericPoint (x : genericPoints α) : IsGenericPoint x.1 (component x).1 := rfl
+lemma isGenericPoint (x : genericPoints α) : IsGenericPoint x.val (component x).val := rfl
 
 lemma component_injective [T0Space α] : Function.Injective (component (α := α)) :=
   fun x y e ↦ Subtype.ext ((isGenericPoint x).eq (e ▸ isGenericPoint y))
@@ -300,12 +302,14 @@ lemma component_injective [T0Space α] : Function.Injective (component (α := α
 /-- The generic point of an irreducible component. -/
 noncomputable
 def ofComponent [QuasiSober α] (x : irreducibleComponents α) : genericPoints α :=
-  ⟨x.2.1.genericPoint, show _ ∈ irreducibleComponents α from
-    (x.2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents x.1 x.2)).symm ▸ x.2⟩
+  ⟨x.property.1.genericPoint, show _ ∈ irreducibleComponents α from
+    (x.property.1.isGenericPoint_genericPoint
+      (isClosed_of_mem_irreducibleComponents x.val x.property)).symm ▸ x.property⟩
 
 lemma isGenericPoint_ofComponent [QuasiSober α] (x : irreducibleComponents α) :
-    IsGenericPoint (ofComponent x).1 x :=
-    x.2.1.isGenericPoint_genericPoint (isClosed_of_mem_irreducibleComponents x.1 x.2)
+    IsGenericPoint (ofComponent x).val x :=
+    x.property.1.isGenericPoint_genericPoint
+      (isClosed_of_mem_irreducibleComponents x.val x.property)
 
 @[simp]
 lemma component_ofComponent [QuasiSober α] (x : irreducibleComponents α) :
@@ -333,7 +337,7 @@ lemma closure [QuasiSober α] : closure (genericPoints α) = Set.univ := by
   refine Set.eq_univ_iff_forall.mpr fun x ↦ Set.subset_def.mp ?_ x mem_irreducibleComponent
   refine (isGenericPoint_ofComponent
     ⟨_, irreducibleComponent_mem_irreducibleComponents x⟩).symm.trans_subset (closure_mono ?_)
-  exact Set.singleton_subset_iff.mpr (ofComponent _).2
+  exact Set.singleton_subset_iff.mpr (ofComponent _).property
 
 end genericPoints
 

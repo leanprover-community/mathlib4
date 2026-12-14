@@ -22,6 +22,7 @@ case of the topology of weak convergence of finite measures.
 ## Main definitions
 
 The main definitions are
+
 * the type `MeasureTheory.ProbabilityMeasure Ω` with the topology of convergence in
   distribution (a.k.a. convergence in law, weak convergence of measures);
 * `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`: Interpret a probability measure as
@@ -51,6 +52,7 @@ The main definitions are
   approximating sequences (in particular on any pseudo-metrizable spaces).
 
 TODO:
+
 * Probability measures form a convex space.
 
 ## Implementation notes
@@ -65,7 +67,7 @@ composition `ENNReal.toNNReal` and the coercion to function of `MeasureTheory.Me
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* [Billingsley, _Convergence of probability measures_][billingsley1999]
 
 ## Tags
 
@@ -73,7 +75,6 @@ convergence in distribution, convergence in law, weak convergence of measures, p
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -96,7 +97,6 @@ finite measure, this is implemented as the induced topology from the mapping
 `MeasureTheory.ProbabilityMeasure.toFiniteMeasure`.
 -/
 
-
 /-- Probability measures are defined as the subtype of measures that have the property of being
 probability measures (i.e., their total mass is one). -/
 def ProbabilityMeasure (Ω : Type*) [MeasurableSpace Ω] : Type _ :=
@@ -108,6 +108,7 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 def Measure.toProbabilityMeasure (μ : Measure Ω) [IsProbabilityMeasure μ] :
     ProbabilityMeasure Ω := ⟨μ, inferInstance⟩
 
+@[simp]
 theorem Measure.toProbabilityMeasure_inj (μ ν : Measure Ω)
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     μ.toProbabilityMeasure = ν.toProbabilityMeasure ↔ μ = ν :=
@@ -189,7 +190,7 @@ lemma toFiniteMeasure_apply (μ : ProbabilityMeasure Ω) (s : Set Ω) :
 theorem toMeasure_comp_toFiniteMeasure_eq_toMeasure (ν : ProbabilityMeasure Ω) :
     (ν.toFiniteMeasure : Measure Ω) = (ν : Measure Ω) := rfl
 
-@[simp]
+@[deprecated coeFn_toFiniteMeasure (since := "2026-11-26")]
 theorem coeFn_comp_toFiniteMeasure_eq_coeFn (ν : ProbabilityMeasure Ω) :
     (ν.toFiniteMeasure : Set Ω → ℝ≥0) = (ν : Set Ω → ℝ≥0) := rfl
 
@@ -200,7 +201,7 @@ theorem toFiniteMeasure_apply_eq_apply (ν : ProbabilityMeasure Ω) (s : Set Ω)
 @[simp]
 theorem ennreal_coeFn_eq_coeFn_toMeasure (ν : ProbabilityMeasure Ω) (s : Set Ω) :
     (ν s : ℝ≥0∞) = (ν : Measure Ω) s := by
-  rw [← coeFn_comp_toFiniteMeasure_eq_coeFn, FiniteMeasure.ennreal_coeFn_eq_coeFn_toMeasure,
+  rw [← coeFn_toFiniteMeasure, FiniteMeasure.ennreal_coeFn_eq_coeFn_toMeasure,
     toMeasure_comp_toFiniteMeasure_eq_toMeasure]
 
 @[simp]
@@ -211,11 +212,11 @@ theorem null_iff_toMeasure_null (ν : ProbabilityMeasure Ω) (s : Set Ω) :
 
 @[gcongr]
 theorem apply_mono (μ : ProbabilityMeasure Ω) {s₁ s₂ : Set Ω} (h : s₁ ⊆ s₂) : μ s₁ ≤ μ s₂ := by
-  rw [← coeFn_comp_toFiniteMeasure_eq_coeFn]
+  rw [← coeFn_toFiniteMeasure]
   exact FiniteMeasure.apply_mono _ h
 
 theorem apply_union_le (μ : ProbabilityMeasure Ω) {s₁ s₂ : Set Ω} : μ (s₁ ∪ s₂) ≤ μ s₁ + μ s₂ := by
-  rw [← coeFn_comp_toFiniteMeasure_eq_coeFn]
+  rw [← coeFn_toFiniteMeasure]
   exact FiniteMeasure.apply_union_le _
 
 /-- Continuity from below: the measure of the union of a sequence of (not necessarily measurable)
@@ -287,8 +288,8 @@ theorem measurable_fun_prod {α β : Type*} [MeasurableSpace α] [MeasurableSpac
   intro _ u Hu v Hv Heq
   simp_rw [← Heq, Measure.prod_prod]
   apply Measurable.mul
-  · exact (Measure.measurable_coe Hu).comp (measurable_subtype_coe.comp measurable_fst)
-  · exact (Measure.measurable_coe Hv).comp (measurable_subtype_coe.comp measurable_snd)
+  · exact (Measure.measurable_coe Hu).comp (measurable_subtypeVal.comp measurable_fst)
+  · exact (Measure.measurable_coe Hv).comp (measurable_subtypeVal.comp measurable_snd)
 
 lemma apply_iUnion_le {μ : ProbabilityMeasure Ω} {f : ℕ → Set Ω}
     (hf : Summable fun n ↦ μ (f n)) :
@@ -399,10 +400,6 @@ lemma continuous_lintegral_boundedContinuousFunction [MeasurableSpace X] [OpensM
     (f : X →ᵇ ℝ≥0) : Continuous fun μ : ProbabilityMeasure X ↦ ∫⁻ x, f x ∂μ :=
   continuous_iff_forall_continuous_lintegral.1 continuous_id _
 
-lemma continuous_integral_boundedContinuousFunction [MeasurableSpace X] [OpensMeasurableSpace X]
-    (f : X →ᵇ ℝ) : Continuous fun μ : ProbabilityMeasure X ↦ ∫ x, f x ∂μ :=
-  continuous_iff_forall_continuous_integral.1 continuous_id _
-
 variable [CompactSpace Ω]
 
 /-- The characterization of weak convergence of probability measures by the condition that the
@@ -425,11 +422,82 @@ lemma continuous_lintegral_continuousMap [FunLike F X ℝ≥0] [ContinuousMapCla
     Continuous fun μ : ProbabilityMeasure X ↦ ∫⁻ x, f x ∂μ :=
   continuous_iff_forall_continuousMap_continuous_lintegral.1 continuous_id ⟨f, map_continuous f⟩
 
-lemma continuous_integral_continuousMap [FunLike F X ℝ] [ContinuousMapClass F X ℝ] (f : F) :
-    Continuous fun μ : ProbabilityMeasure X ↦ ∫ x, f x ∂μ :=
-  continuous_iff_forall_continuousMap_continuous_integral.1 continuous_id ⟨f, map_continuous f⟩
-
 end convergence_in_distribution -- section
+
+
+section IntegralConvergence
+
+variable {X E : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {ι : Type*} {F : Filter ι} {μs : ι → ProbabilityMeasure X} {ν : ProbabilityMeasure X}
+  {T : Type*} [FunLike T X E] [BoundedContinuousMapClass T X E]
+  {T' : Type*} [FunLike T' X E] [ContinuousMapClass T' X E]
+
+/-- The integral of a bounded continuous function with values in a normed space converges along a
+converging family of probability measures.
+This general version assumes that the function is ae strongly measurable for all the
+probability measures we consider. See `tendsto_integral` and its neighbors for more specialized
+versions where ae strong measurability is deduced from typeclass assumptions on the spaces. -/
+theorem tendsto_integral_of_aestronglyMeasurable (g : T)
+    (hμ : Tendsto μs F (𝓝 ν)) (hmeas : ∀ i, AEStronglyMeasurable g (μs i))
+    (hmeasν : AEStronglyMeasurable g ν) :
+    Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) := by
+  apply FiniteMeasure.tendsto_integral_of_aestronglyMeasurable
+    g (μs := fun i ↦ (μs i).toFiniteMeasure) (ν := ν.toFiniteMeasure) ?_ hmeas hmeasν
+  exact toFiniteMeasure_continuous.continuousAt.tendsto.comp hμ
+
+theorem tendsto_integral [SecondCountableTopologyEither X E] (g : T) (hμ : Tendsto μs F (𝓝 ν)) :
+    Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
+  tendsto_integral_of_aestronglyMeasurable g hμ
+    (fun _ ↦ (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable)
+    (BoundedContinuousFunction.ofClass g).continuous.aestronglyMeasurable
+
+theorem tendsto_integral_of_compactSpace [CompactSpace X] (g : T') (hμ : Tendsto μs F (𝓝 ν)) :
+    Tendsto (fun i ↦ ∫ x, g x ∂(μs i)) F (𝓝 (∫ x, g x ∂ν)) :=
+  tendsto_integral_of_aestronglyMeasurable
+    (ContinuousMap.equivBoundedOfCompact X E (ContinuousMap.ofClass g)) hμ
+    (fun _ ↦ (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace)
+    (ContinuousMap.ofClass g).continuous.aestronglyMeasurable_of_compactSpace
+
+theorem tendsto_integral_of_continuous_of_norm_le [SecondCountableTopologyEither X E]
+    (C : ℝ) {f : X → E} (hf : Continuous f) (h'f : ∀ x, ‖f x‖ ≤ C) (hμ : Tendsto μs F (𝓝 ν)) :
+    Tendsto (fun i ↦ ∫ x, f x ∂(μs i)) F (𝓝 (∫ x, f x ∂ν)) :=
+  tendsto_integral (BoundedContinuousFunction.ofNormedAddCommGroup f hf C h'f) hμ
+
+theorem tendsto_integral_of_continuous_of_compactSpace [CompactSpace X]
+    {f : X → E} (hf : Continuous f) (hμ : Tendsto μs F (𝓝 ν)) :
+    Tendsto (fun i ↦ ∫ x, f x ∂(μs i)) F (𝓝 (∫ x, f x ∂ν)) :=
+  tendsto_integral_of_compactSpace (⟨f, hf⟩ : C(X, E)) hμ
+
+@[fun_prop]
+theorem continuous_integral [SecondCountableTopologyEither X E] (g : T) :
+    Continuous (fun (μ : ProbabilityMeasure X) ↦ ∫ x, g x ∂μ) :=
+  continuous_iff_continuousAt.2 (fun _ ↦ tendsto_integral _ tendsto_id)
+
+@[deprecated (since := "2026-11-11")]
+alias continuous_integral_boundedContinuousFunction := continuous_integral
+
+@[fun_prop]
+theorem continuous_integral_of_compactSpace [CompactSpace X] (g : T') :
+    Continuous (fun (μ : ProbabilityMeasure X) ↦ ∫ x, g x ∂μ) :=
+  continuous_iff_continuousAt.2 (fun _ ↦ tendsto_integral_of_compactSpace _ tendsto_id)
+
+@[deprecated (since := "2026-11-11")]
+alias continuous_integral_continuousMap := continuous_integral_of_compactSpace
+
+theorem continuous_integral_of_continuous_of_norm_le [SecondCountableTopologyEither X E]
+    (C : ℝ) {f : X → E} (hf : Continuous f) (h'f : ∀ x, ‖f x‖ ≤ C) :
+    Continuous (fun (μ : ProbabilityMeasure X) ↦ ∫ x, f x ∂μ) :=
+  continuous_iff_continuousAt.2
+    (fun _ ↦ tendsto_integral_of_continuous_of_norm_le C hf h'f tendsto_id)
+
+theorem continuous_integral_of_continuous_of_compactSpace [CompactSpace X]
+    {f : X → E} (hf : Continuous f) :
+    Continuous (fun (μ : ProbabilityMeasure X) ↦ ∫ x, f x ∂μ) :=
+  continuous_iff_continuousAt.2
+    (fun _ ↦ tendsto_integral_of_continuous_of_compactSpace hf tendsto_id)
+
+end IntegralConvergence
 
 section Hausdorff
 
@@ -489,7 +557,7 @@ theorem self_eq_mass_smul_normalize : μ = μ.mass • μ.normalize.toFiniteMeas
   apply eq_of_forall_apply_eq
   intro s _s_mble
   rw [μ.self_eq_mass_mul_normalize s, smul_apply, smul_eq_mul,
-    ProbabilityMeasure.coeFn_comp_toFiniteMeasure_eq_coeFn]
+    ProbabilityMeasure.coeFn_toFiniteMeasure]
 
 theorem normalize_eq_of_ne_zero (nonzero : μ ≠ 0) (s : Set Ω) : μ.normalize s = μ.mass⁻¹ * μ s := by
   simp only [μ.self_eq_mass_mul_normalize, μ.mass_ne_zero_iff.mpr nonzero, inv_mul_cancel_left₀,
@@ -636,6 +704,11 @@ noncomputable def map (ν : ProbabilityMeasure Ω) (f : Ω → Ω') :
     ProbabilityMeasure Ω' :=
   ⟨(ν : Measure Ω).map f, inferInstance⟩
 
+@[simp]
+lemma _root_.MeasureTheory.Measure.toProbabilityMeasure_map {ν : Measure Ω} [IsProbabilityMeasure ν]
+    {f : Ω → Ω'} :
+    (ν.map f).toProbabilityMeasure = ν.toProbabilityMeasure.map f := rfl
+
 @[simp] lemma toMeasure_map (ν : ProbabilityMeasure Ω) {f : Ω → Ω'} :
     (ν.map f).toMeasure = ν.toMeasure.map f := rfl
 
@@ -669,8 +742,9 @@ lemma tendsto_map_of_tendsto_of_continuous {ι : Type*} {L : Filter ι}
     Tendsto (fun i ↦ (νs i).map f) L (𝓝 (ν.map f)) := by
   rw [ProbabilityMeasure.tendsto_iff_forall_lintegral_tendsto] at lim ⊢
   intro g
-  convert! lim (g.compContinuous ⟨f, f_cont⟩) <;>
-  · simp only [map, compContinuous_apply, ContinuousMap.coe_mk]
+  convert! lim (g.compContinuous ⟨f, f_cont⟩)
+  all_goals
+    simp only [map, compContinuous_apply, ContinuousMap.coe_mk]
     refine lintegral_map ?_ f_cont.measurable
     exact (ENNReal.continuous_coe.comp g.continuous).measurable
 

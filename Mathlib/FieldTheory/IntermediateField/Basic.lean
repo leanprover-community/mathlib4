@@ -5,12 +5,16 @@ Authors: Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.Field.IsField
 public import Mathlib.Algebra.Field.Subfield.Basic
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.LocalRing.Basic
+
+import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Intermediate fields
@@ -37,11 +41,11 @@ Intermediate fields are defined with a structure extending `Subfield` and `Subal
 A `Subalgebra` is closed under all operations except `⁻¹`,
 
 ## Tags
+
 intermediate field, field extension
 -/
 
 @[expose] public section
-
 
 open Polynomial
 
@@ -97,7 +101,6 @@ theorem ext {S T : IntermediateField K L} (h : ∀ x, x ∈ S ↔ x ∈ T) : S =
 theorem coe_toSubalgebra : (S.toSubalgebra : Set L) = S :=
   rfl
 
-@[simp]
 theorem coe_toSubfield : (S.toSubfield : Set L) = S :=
   rfl
 
@@ -147,7 +150,6 @@ The declarations in this section derive from the fact that an `IntermediateField
 subalgebra or subfield. Their use should be replaceable with the corresponding lemma from a
 subobject class.
 -/
-
 
 /-- An intermediate field contains the image of the smaller field. -/
 theorem algebraMap_mem (x : K) : algebraMap K L x ∈ S :=
@@ -222,15 +224,12 @@ protected theorem zsmul_mem {x : L} (hx : x ∈ S) (n : ℤ) : n • x ∈ S :=
 protected theorem intCast_mem (n : ℤ) : (n : L) ∈ S :=
   intCast_mem S n
 
-@[simp, norm_cast]
 protected theorem coe_add (x y : S) : (↑(x + y) : L) = ↑x + ↑y :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_neg (x : S) : (↑(-x) : L) = -↑x :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_mul (x y : S) : (↑(x * y) : L) = ↑x * ↑y :=
   rfl
 
@@ -242,17 +241,14 @@ protected theorem coe_inv (x : S) : (↑x⁻¹ : L) = (↑x)⁻¹ :=
 protected theorem coe_div (x y : S) : (↑(x / y) : L) = ↑x / ↑y :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_zero : ((0 : S) : L) = 0 :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_one : ((1 : S) : L) = 1 :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_pow (x : S) (n : ℕ) : (↑(x ^ n : S) : L) = (x : L) ^ n :=
-  SubmonoidClass.coe_pow x n
+  rfl
 
 end InheritedLemmas
 
@@ -290,7 +286,7 @@ def Subalgebra.toIntermediateField' (S : Subalgebra K L) (hS : IsField S) : Inte
     let hS' := hS.toField
     obtain ⟨y, hy⟩ := hS.mul_inv_cancel (show (⟨x, hx⟩ : S) ≠ 0 from Subtype.coe_ne_coe.1 hx0)
     rw [Subtype.ext_iff, S.coe_mul, S.coe_one, Subtype.coe_mk, mul_eq_one_iff_inv_eq₀ hx0] at hy
-    exact hy.symm ▸ y.2
+    exact hy.symm ▸ y.property
 
 @[simp]
 theorem toSubalgebra_toIntermediateField' (S : Subalgebra K L) (hS : IsField S) :
@@ -419,14 +415,13 @@ instance isScalarTower {R} [Semiring R] [SMul R K] [Module R L] [IsScalarTower R
     IsScalarTower R K S :=
   inferInstanceAs (IsScalarTower R K S.toSubalgebra)
 
-@[simp]
 theorem coe_smul {R} [SMul R K] [SMul R L] [IsScalarTower R K L] (r : R) (x : S) :
     ↑(r • x : S) = (r • (x : L)) :=
   rfl
 
 @[simp] lemma algebraMap_apply (x : S) : algebraMap S L x = x := rfl
 
-@[simp] lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
+lemma coe_algebraMap_apply (x : K) : ↑(algebraMap K S x) = algebraMap K L x := rfl
 
 instance isScalarTower_bot {R : Type*} [Semiring R] [Algebra L R] : IsScalarTower S L R :=
   IsScalarTower.subalgebra _ _ _ S.toSubalgebra
@@ -561,6 +556,8 @@ end IntermediateField
 
 namespace AlgHom
 
+section fieldRange
+
 variable (f : L →ₐ[K] L')
 
 /-- The range of an algebra homomorphism, as an intermediate field. -/
@@ -577,8 +574,12 @@ theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').field
   rfl
 
 variable {f} in
-@[simp]
 theorem mem_fieldRange {y : L'} : y ∈ f.fieldRange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+variable {f} in
+@[simp]
+theorem mem_fieldRange' {y : L'} : y ∈ f.fieldRange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 /-- The isomorphism from `L` to the field range of the `AlgHom` `f`, sending `x` to `f x`. -/
@@ -588,10 +589,33 @@ noncomputable def equivFieldRange : L ≃ₐ[K] f.fieldRange :=
 
 @[deprecated (since := "2026-06-20")] alias equivFieldRange_apply := equivFieldRange_apply_coe
 
+end fieldRange
+
+section fieldEqualizer
+
+variable {R : Type*} [Ring R] [Algebra K R]
+
+/-- The equalizer of two field homomorphisms both fixing `K`. -/
+@[simps toSubalgebra]
+def fieldEqualizer (ϕ ψ : L →ₐ[K] R) : IntermediateField K L where
+  toSubalgebra := ϕ.equalizer ψ
+  inv_mem' _ := eq_on_inv₀ _ _
+
+@[simp]
+theorem coe_fieldEqualizer (ϕ ψ : L →ₐ[K] R) : ϕ.fieldEqualizer ψ = {x | ϕ x = ψ x} := rfl
+
+@[simp]
+theorem mem_fieldEqualizer (φ ψ : L →ₐ[K] R) (x : L) : x ∈ fieldEqualizer φ ψ ↔ φ x = ψ x :=
+  Iff.rfl
+
+theorem le_fieldEqualizer {φ ψ : L →ₐ[K] R} {S : IntermediateField K L} :
+    S ≤ fieldEqualizer φ ψ ↔ Set.EqOn φ ψ S := Iff.rfl
+
+end fieldEqualizer
+
 end AlgHom
 
 variable (K L L') in
-@[simp]
 theorem IsScalarTower.toAlgHom_fieldRange [Algebra L L'] [IsScalarTower K L L'] :
     (IsScalarTower.toAlgHom K L L').fieldRange = Set.range (algebraMap L L') := by
   ext; simp
@@ -624,9 +648,11 @@ theorem aeval_coe {R : Type*} [CommSemiring R] [Algebra R K] [Algebra R L] [IsSc
     (x : S) (P : R[X]) : aeval (x : L) P = aeval x P :=
   aeval_algHom_apply (S.val.restrictScalars R) x P
 
-/-- The map `E → F` when `E` is an intermediate field contained in the intermediate field `F`.
+/--
+The map `E → F` when `E` is an intermediate field contained in the intermediate field `F`.
 
-This is the intermediate field version of `Subalgebra.inclusion`. -/
+This is the intermediate field version of `Subalgebra.inclusion`.
+-/
 def inclusion {E F : IntermediateField K L} (hEF : E ≤ F) : E →ₐ[K] F :=
   Subalgebra.inclusion hEF
 
@@ -708,24 +734,25 @@ theorem lift_inj {F : IntermediateField K L} (E E' : IntermediateField K F) :
 
 theorem lift_le {F : IntermediateField K L} (E : IntermediateField K F) : lift E ≤ F := by
   rintro _ ⟨x, _, rfl⟩
-  exact x.2
+  exact x.property
 
 theorem mem_lift {F : IntermediateField K L} {E : IntermediateField K F} (x : F) :
-    x.1 ∈ lift E ↔ x ∈ E :=
+    x.val ∈ lift E ↔ x ∈ E :=
   Subtype.val_injective.mem_set_image
 
 /-- The algEquiv between an intermediate field and its lift. -/
 def liftAlgEquiv {E : IntermediateField K L} (F : IntermediateField K E) : ↥F ≃ₐ[K] lift F where
-  toFun x := ⟨x.1.1, (mem_lift x.1).mpr x.2⟩
-  invFun x := ⟨⟨x.1, lift_le F x.2⟩, (mem_lift ⟨x.1, lift_le F x.2⟩).mp x.2⟩
+  toFun x := ⟨x.val.val, (mem_lift x.val).mpr x.property⟩
+  invFun x := ⟨⟨x.val, lift_le F x.property⟩,
+    (mem_lift ⟨x.val, lift_le F x.property⟩).mp x.property⟩
   left_inv := congrFun rfl
   right_inv := congrFun rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 lemma liftAlgEquiv_apply {E : IntermediateField K L} (F : IntermediateField K E) (x : F) :
-    (liftAlgEquiv F x).1 = x := rfl
+    (liftAlgEquiv F x).val = x := rfl
 
 section RestrictScalars
 
@@ -853,19 +880,18 @@ variable (F)
 
 /-- `Subfield.extendScalars.orderIso` bundles `Subfield.extendScalars`
 into an order isomorphism from
-`{ E : Subfield L // F ≤ E }` to `IntermediateField F L`. Its inverse is
+`Ici F` to `IntermediateField F L`. Its inverse is
 `IntermediateField.toSubfield`. -/
 @[simps apply symm_apply]
-def extendScalars.orderIso :
-    { E : Subfield L // F ≤ E } ≃o IntermediateField F L where
-  toFun E := extendScalars E.2
+def extendScalars.orderIso : Set.Ici F ≃o IntermediateField F L where
+  toFun E := extendScalars E.property
   invFun E := ⟨E.toSubfield, fun x hx ↦ E.algebraMap_mem ⟨x, hx⟩⟩
   map_rel_iff' {E E'} := by
     simp only [Equiv.coe_fn_mk]
     exact extendScalars_le_extendScalars_iff _ _
 
 theorem extendScalars_injective :
-    Function.Injective fun E : { E : Subfield L // F ≤ E } ↦ extendScalars E.2 :=
+    Function.Injective fun E : Set.Ici F ↦ extendScalars E.property :=
   (extendScalars.orderIso F).injective
 
 end Subfield
@@ -904,18 +930,18 @@ variable (F)
 
 /-- `IntermediateField.extendScalars.orderIso` bundles `IntermediateField.extendScalars`
 into an order isomorphism from
-`{ E : IntermediateField K L // F ≤ E }` to `IntermediateField F L`. Its inverse is
+`Ici F` to `IntermediateField F L`. Its inverse is
 `IntermediateField.restrictScalars`. -/
 @[simps]
-def extendScalars.orderIso : { E : IntermediateField K L // F ≤ E } ≃o IntermediateField F L where
-  toFun E := extendScalars E.2
+def extendScalars.orderIso : Set.Ici F ≃o IntermediateField F L where
+  toFun E := extendScalars E.property
   invFun E := ⟨E.restrictScalars K, fun x hx ↦ E.algebraMap_mem ⟨x, hx⟩⟩
   map_rel_iff' {E E'} := by
     simp only [Equiv.coe_fn_mk]
     exact extendScalars_le_extendScalars_iff _ _
 
 theorem extendScalars_injective :
-    Function.Injective fun E : { E : IntermediateField K L // F ≤ E } ↦ extendScalars E.2 :=
+    Function.Injective fun E : Set.Ici F ↦ extendScalars E.property :=
   (extendScalars.orderIso F).injective
 
 end IntermediateField
@@ -940,7 +966,7 @@ If `F ≤ E` are two intermediate fields of `L / K`, then `F` is also an interme
 def restrict : IntermediateField K E :=
   (IntermediateField.inclusion h).fieldRange
 
-theorem mem_restrict (x : E) : x ∈ restrict h ↔ x.1 ∈ F :=
+theorem mem_restrict (x : E) : x ∈ restrict h ↔ x.val ∈ F :=
   Set.ext_iff.mp (Set.range_inclusion h) x
 
 @[simp]

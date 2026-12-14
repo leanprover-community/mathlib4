@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Hom.Lex
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Initial and principal segments
 
@@ -185,9 +188,11 @@ theorem antisymm_symm [IsWellOrder α r] [IsWellOrder β s] (f : r ≼i s) (g : 
     (antisymm f g).symm = antisymm g f :=
   RelIso.coe_fn_injective rfl
 
-/-- An initial segment embedding is either an isomorphism, or a principal segment embedding.
+/--
+An initial segment embedding is either an isomorphism, or a principal segment embedding.
 
-See also `InitialSeg.ltOrEq`. -/
+See also `InitialSeg.ltOrEq`.
+-/
 theorem eq_or_principal [IsWellOrder β s] (f : r ≼i s) :
     Surjective f ∨ ∃ b, ∀ x, x ∈ Set.range f ↔ s x b := by
   apply or_iff_not_imp_right.2
@@ -279,7 +284,7 @@ theorem ext [Std.Irrefl s] [Std.Trichotomous s] {f g : r ≺i s} (h : ∀ x, f x
   ext
   exact h _
 
-@[simp]
+@[deprecated "holds by reducible rfl" (since := "2026-11-26")]
 theorem coe_fn_mk (f : r ↪r s) (t o) : (@PrincipalSeg.mk _ _ r s f t o : α → β) = f :=
   rfl
 
@@ -410,7 +415,7 @@ def ofElement {α : Type*} (r : α → α → Prop) (a : α) : Subrel r (r · a)
   ⟨Subrel.relEmbedding _ _, a, fun _ => ⟨fun ⟨⟨_, h⟩, rfl⟩ => h, fun h => ⟨⟨_, h⟩, rfl⟩⟩⟩
 
 @[simp]
-theorem ofElement_apply {α : Type*} (r : α → α → Prop) (a : α) (b) : ofElement r a b = b.1 :=
+theorem ofElement_apply {α : Type*} (r : α → α → Prop) (a : α) (b) : ofElement r a b = b.val :=
   rfl
 
 /-- For any principal segment `r ≺i s`, there is a `Subrel` of `s` order isomorphic to `r`. -/
@@ -508,8 +513,8 @@ end InitialSeg
 /-- The function in `collapse`. -/
 private noncomputable def collapseF [IsWellOrder β s] (f : r ↪r s) : Π a, { b // ¬s (f a) b } :=
   (RelEmbedding.wellFounded' f).fix' _ fun a IH =>
-    have H : f a ∈ { b | ∀ a h, s (IH a h).1 b } :=
-      fun b h => trans_trichotomous_left (IH b h).2 (f.map_rel_iff.2 h)
+    have H : f a ∈ { b | ∀ a h, s (IH a h).val b } :=
+      fun b h => trans_trichotomous_left (IH b h).property (f.map_rel_iff.2 h)
     ⟨_, WellFounded.not_lt_min inferInstance _ H⟩
 
 private theorem collapseF_lt [IsWellOrder β s] (f : r ↪r s) {a : α} :
@@ -525,10 +530,12 @@ private theorem collapseF_not_lt [IsWellOrder β s] (f : r ↪r s) (a : α) {b}
   dsimp only
   exact WellFounded.not_lt_min _ {b | ∀ a', r a' a → s (collapseF f a') b} h
 
-/-- Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
+/--
+Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
 subsequent element in `α` is mapped to the least element in `β` that hasn't been used yet.
 
-This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`. -/
+This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`.
+-/
 @[no_expose]
 noncomputable def RelEmbedding.collapse [IsWellOrder β s] (f : r ↪r s) : r ≼i s :=
   have H := RelEmbedding.isWellOrder f

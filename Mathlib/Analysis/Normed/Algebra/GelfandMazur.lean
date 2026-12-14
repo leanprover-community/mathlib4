@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Polynomial.Factorization
 /-!
 # A (new?) proof of the Gelfand-Mazur Theorem
 
-We provide a formalization of proofs of the following versions of the *Gelfand-Mazur Theorem*.
+We provide a formalization of proofs of the following versions of the _Gelfand-Mazur Theorem_.
 
 * `NormedAlgebra.Complex.algEquivOfNormMul`: if `F` is a nontrivial normed `ℂ`-algebra
   with multiplicative norm, then we obtain a `ℂ`-algebra equivalence with `ℂ`.
@@ -30,11 +30,11 @@ We provide a formalization of proofs of the following versions of the *Gelfand-M
   is isomorphic to either `ℝ` or `ℂ` as a field with absolute value. The additional input needed
   for this is to show that any such field is in fact a normed `ℝ`-algebra.
 
-### The complex case
+## The complex case
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
-[A. Ostrowski, *Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)*
+[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_
   (Section 7)][ostrowski1916].
 See also the concise version provided by Peter Scholze on
 [Math Overflow](https://mathoverflow.net/questions/10535/ways-to-prove-the-fundamental-theorem-of-algebra/420803#420803).
@@ -55,7 +55,7 @@ This implies that the set of `z` such that `‖x - z • 1‖ = M` is closed and
 (and nonempty), so it is all of `ℂ`, which contradicts `‖x - z • 1‖ ≥ |z| - M`
 when `|z|` is sufficiently large.
 
-### The real case
+## The real case
 
 The usual proof for the real case is "either `F` contains a square root of `-1`;
 then `F` is in fact a normed `ℂ`-algebra and we can use the result above, or else
@@ -114,7 +114,7 @@ which is bounded by `(M ^ n + c ^ n) / M ^ (n - 1) = M * (1 + (c / M) ^ n)`, whe
 @[expose] public section
 
 /-!
-### Auxiliary results used in both cases
+## Auxiliary results used in both cases
 -/
 
 open Polynomial
@@ -156,7 +156,7 @@ lemma exists_isMinOn_norm_sub_smul (𝕜 : Type*) {F : Type*} [NormedField 𝕜]
   simpa [isBounded_def, compl_ofPred, Ioi] using this (Ioi_mem_atTop ‖x - (0 : 𝕜) • 1‖)
 
 /-!
-### The complex case
+## The complex case
 -/
 
 namespace Complex
@@ -250,9 +250,8 @@ theorem nonempty_algEquiv : Nonempty (ℂ ≃ₐ[ℂ] F) := ⟨algEquivOfNormMul
 
 end Complex
 
-
 /-!
-### The real case
+## The real case
 -/
 
 namespace Real
@@ -284,7 +283,7 @@ private lemma le_aeval_of_isMonicOfDegree {x : F} {M : ℝ} (hM : 0 ≤ M)
     obtain ⟨f₁, f₂, hf₁, hf₂, H⟩ := hp.eq_isMonicOfDegree_two_mul_isMonicOfDegree
     obtain ⟨a, b, hab⟩ := isMonicOfDegree_two_iff'.mp hf₁
     rw [H, aeval_mul, norm_mul, mul_comm, pow_succ, hab, aeval_eq_φ x (a, b)]
-    exact mul_le_mul (ih hf₂) (h (a, b)) hM (norm_nonneg _)
+    grw [ih hf₂, h (a, b)]
 
 /-- The key step in the proof: if `a` and `b` are real numbers minimizing `‖φ x (a, b)‖`,
 and the minimal value is strictly positive, then the function `(s, t) ↦ ‖φ x (s, t)‖`

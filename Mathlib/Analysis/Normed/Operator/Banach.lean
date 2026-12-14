@@ -8,9 +8,12 @@ module
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
-public import Mathlib.Topology.Baire.CompleteMetrizable
 
 import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Topology.Baire.CompleteMetrizable
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Banach open mapping theorem
@@ -36,9 +39,11 @@ linear itself but which satisfies a bound `‖inverse x‖ ≤ C * ‖x‖`. A s
 map doesn't always have a continuous linear right inverse, but it always has a nonlinear inverse
 in this sense, by Banach's open mapping theorem. -/
 structure NonlinearRightInverse where
-  /-- The underlying function.
+  /--
+  The underlying function.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : F → E
   /-- The bound `C` so that `‖inverse x‖ ≤ C * ‖x‖` for all `x`. -/
   nnNorm : ℝ≥0
@@ -78,8 +83,7 @@ noncomputable instance [RingHomInvPair σ' σ] (f : E ≃SL[σ] F) :
     Inhabited (ContinuousLinearMap.NonlinearRightInverse (f : E →SL[σ] F)) :=
   ⟨f.toNonlinearRightInverse⟩
 
-/-! ### Proof of the Banach open mapping theorem -/
-
+/-! ## Proof of the Banach open mapping theorem -/
 
 variable [CompleteSpace F]
 
@@ -245,7 +249,7 @@ protected theorem isOpenMap (surj : Surjective f) : IsOpenMap f := by
         simp
       _ ≤ C * ‖z - y‖ := wnorm
       _ < C * (ε / C) := by
-        apply mul_lt_mul_of_pos_left _ Cpos
+        gcongr
         rwa [mem_ball, dist_eq_norm] at hz
       _ = ε := mul_div_cancel₀ _ (ne_of_gt Cpos)
   exact Set.mem_image_of_mem _ (hε this)
@@ -263,7 +267,7 @@ theorem _root_.AffineMap.isOpenMap {F : Type*} [NormedAddCommGroup F] [NormedSpa
     ContinuousLinearMap.isOpenMap { f.linear with cont := AffineMap.continuous_linear_iff.mpr hf }
       (f.linear_surjective_iff.mpr surj)
 
-/-! ### Applications of the Banach open mapping theorem -/
+/-! ## Applications of the Banach open mapping theorem -/
 
 section
 include σ'
@@ -321,7 +325,7 @@ theorem continuous_symm (e : E ≃ₛₗ[σ] F) (h : Continuous e) : Continuous 
   rw [continuous_def]
   intro s hs
   rw [← e.image_eq_preimage_symm]
-  rw [← e.coe_coe] at h ⊢
+  rw [← e.coe_toLinearMap] at h ⊢
   exact ContinuousLinearMap.isOpenMap (σ := σ) ⟨_, h⟩ e.surjective s hs
 
 /-- Associating to a linear equivalence between Banach spaces a continuous linear equivalence when
@@ -389,7 +393,7 @@ variable {E F : Type*}
 `f` is anti-Lipschitz. -/
 lemma antilipschitz_of_injective_of_isClosed_range (f : E →L[𝕜] F)
     (hf : Injective f) (hf' : IsClosed (Set.range f)) : ∃ K, AntilipschitzWith K f :=
-  ⟨_, .comp (.subtype_coe (Set.range f)) (f.equivRange hf hf').antilipschitzWith⟩
+  ⟨_, .comp (.subtypeVal (Set.range f)) (f.equivRange hf hf').antilipschitzWith⟩
 
 /-- A choice of anti-Lipschitz constant for `f : E →L[𝕜] F` injective with closed range
 (assuming `E` and `F` are Banach spaces). -/
@@ -496,10 +500,12 @@ theorem spectrum_eq {f : E →L[𝕜] E} :
   rw [spectrum.mem_iff, spectrum.mem_iff, ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap]
   rfl
 
-/-- Intermediate definition used to show
+/--
+Intermediate definition used to show
 `ContinuousLinearMap.closed_complemented_range_of_isCompl_of_ker_eq_bot`.
 
-This is `f.coprod G.subtypeL` as a `ContinuousLinearEquiv`. -/
+This is `f.coprod G.subtypeL` as a `ContinuousLinearEquiv`.
+-/
 noncomputable def coprodSubtypeLEquivOfIsCompl {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] (f : E →L[𝕜] F) {G : Submodule 𝕜 F}
     (h : IsCompl f.range G) [CompleteSpace G] (hker : f.ker = ⊥) : (E × G) ≃L[𝕜] F :=
@@ -549,8 +555,8 @@ protected theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph
   let φ : E ≃ₗ[𝕜] g.graph :=
     (LinearEquiv.ofLeftInverse this).trans (LinearEquiv.ofEq _ _ g.graph_eq_range_prod.symm)
   let ψ : g.graph ≃L[𝕜] E :=
-    φ.symm.toContinuousLinearEquivOfContinuous continuous_subtype_val.fst
-  exact (continuous_subtype_val.comp ψ.symm.continuous).snd
+    φ.symm.toContinuousLinearEquivOfContinuous continuous_subtypeVal.fst
+  exact (continuous_subtypeVal.comp ψ.symm.continuous).snd
 
 /-- A useful form of the **closed graph theorem** : let `f` be a linear map between two Banach
 spaces. To show that `f` is continuous, it suffices to show that for any convergent sequence

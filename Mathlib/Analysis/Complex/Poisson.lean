@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.MeanValue
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Poisson Integral Formula
 
@@ -56,6 +59,10 @@ noncomputable def poissonKernel (c w z : ℂ) : ℝ :=
 
 lemma poissonKernel_def (c w z : ℂ) :
     poissonKernel c w z = (‖z - c‖ ^ 2 - ‖w - c‖ ^ 2) / ‖(z - c) - (w - c)‖ ^ 2 := by rfl
+
+lemma poissonKernel_add_const (c w z : ℂ) :
+    poissonKernel c w (z + c) = poissonKernel 0 (w - c) z := by
+  simp [poissonKernel_def]
 
 private lemma poissonKernel_eq_re_herglotzRieszKernel_aux {a b : ℂ} :
     ((a + b) / (a - b)).re = (‖a‖ ^ 2 - ‖b‖ ^ 2) / ‖a - b‖ ^ 2 := by
@@ -151,6 +158,24 @@ whenever `w` does not lie on the circle.
   rw [sub_sub_sub_cancel_right, sub_ne_zero]
   rintro rfl
   exact hw hz
+
+/--
+The Poisson kernel `poissonKernel c w` is continuous on the circle `sphere c |R|` whenever `w` does
+not lie on the circle.
+-/
+@[fun_prop]
+theorem continuousOn_poissonKernel_sphere (hw : w ∉ sphere c |R|) :
+    ContinuousOn (poissonKernel c w) (sphere c |R|) := by
+  rw [poissonKernel_eq_re_herglotzRieszKernel]
+  fun_prop (disch := assumption)
+
+/-- The Herglotz–Riesz kernel `herglotzRieszKernel c w` is analytic away from its pole at `w`. -/
+theorem analyticOnNhd_herglotzRieszKernel_compl :
+    AnalyticOnNhd ℂ (herglotzRieszKernel c w) {w}ᶜ := by
+  intro x hx
+  unfold herglotzRieszKernel
+  have : x - w ≠ 0 := by grind
+  fun_prop (disch := aesop)
 
 /--
 Taking real parts commutes with the Herglotz–Riesz kernel integral of a real-valued

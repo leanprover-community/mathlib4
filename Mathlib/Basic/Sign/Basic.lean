@@ -97,7 +97,7 @@ section OrderedRing
 lemma sign_intCast {α : Type*} [Ring α] [PartialOrder α] [IsOrderedRing α]
     [Nontrivial α] [DecidableLT α] (n : ℤ) :
     sign (n : α) = sign n := by
-  simp only [sign_apply, Int.cast_pos, Int.cast_lt_zero]
+  simp [sign_apply]
 
 end OrderedRing
 
@@ -172,7 +172,7 @@ private theorem exists_signed_sum_aux [DecidableEq α] (s : Finset α) (f : α �
           ∀ a ∈ s, (∑ b ∈ t, if g b = a then (sgn b : ℤ) else 0) = f a := by
   refine
     ⟨(Σ _ : { x // x ∈ s }, ℕ), Finset.univ.sigma fun a => range (f a).natAbs,
-      fun a => sign (f a.1), fun a => a.1, fun a => a.1.2, ?_, ?_⟩
+      fun a => sign (f a.1), fun a => a.1, fun a => a.1.property, ?_, ?_⟩
   · simp [sum_attach (f := fun a => (f a).natAbs)]
   · intro x hx
     simp [sum_sigma, hx, ← Int.sign_eq_sign, Int.sign_mul_abs, mul_comm |f _|,

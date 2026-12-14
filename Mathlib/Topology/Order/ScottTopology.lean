@@ -9,6 +9,9 @@ public import Mathlib.Order.DirSupClosed
 public import Mathlib.Order.ScottContinuity
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scott topology
 
@@ -16,21 +19,20 @@ This file introduces the Scott topology on a preorder.
 
 ## Main definitions
 
-- `Topology.scottHausdorff`: the Scott-Hausdorff topology is the topology whose closed sets are
+* `Topology.scottHausdorff`: the Scott-Hausdorff topology is the topology whose closed sets are
   `DirSupClosed`, i.e. closed under directed suprema.
-- `Topology.scott` - the Scott topology is defined as the join of the topology of upper sets and the
+* `Topology.scott` - the Scott topology is defined as the join of the topology of upper sets and the
   Scott-Hausdorff topology (the topological space where a set `u` is open if, when the least upper
   bound of a directed set `d` lies in `u` then there is a tail of `d` which is a subset of `u`).
 
 ## Main statements
 
-- `Topology.IsScott.isUpperSet_of_isOpen`: Scott open sets are upper.
-- `Topology.IsScott.isLowerSet_of_isClosed`: Scott closed sets are lower.
-- `Topology.IsScott.monotone_of_continuous`: Functions continuous w.r.t. the Scott topology are
+* `Topology.IsScott.isUpperSet_of_isOpen`: Scott open sets are upper.
+* `Topology.IsScott.isLowerSet_of_isClosed`: Scott closed sets are lower.
+* `Topology.IsScott.monotone_of_continuous`: Functions continuous w.r.t. the Scott topology are
   monotone.
-- `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
+* `Topology.IsScott.scottContinuousOn_iff_continuous` - a function is Scott continuous (preserves
   least upper bounds of directed sets) if and only if it is continuous w.r.t. the Scott topology.
-- `Topology.IsScott.instT0Space` - the Scott topology on a partial order is T₀.
 
 ## Implementation notes
 
@@ -47,13 +49,13 @@ are monotone and preserve limits of countable chains (`OmegaCompletePartialOrder
 A Scott continuous function between `OmegaCompletePartialOrder`s is always
 `OmegaCompletePartialOrder.Continuous'` (`OmegaCompletePartialOrder.ScottContinuous.continuous'`).
 The converse is true in some special cases, but not in general
-([Domain Theory, 2.2.4][abramsky_gabbay_maibaum_1994]).
+({cite "abramsky_gabbay_maibaum_1994"}[Domain Theory, 2.2.4]).
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
-* [Karner, *Continuous monoids and semirings*][Karner2004]
+* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
+* {cite "Karner2004"}[Karner, _Continuous monoids and semirings_]
 
 ## Tags
 
@@ -91,14 +93,16 @@ def scottHausdorff (α : Type*) (D : Set (Set α)) [Preorder α] : TopologicalSp
     obtain ⟨b, hbd, hbds₀⟩ := h s₀ hs₀s hd₀ hd₁ hd₂ hd₃ has₀
     exact ⟨b, hbd, Set.subset_sUnion_of_subset s s₀ hbds₀ hs₀s⟩
 
-/-- Predicate for an ordered topological space to be equipped with its Scott-Hausdorff topology.
+/--
+Predicate for an ordered topological space to be equipped with its Scott-Hausdorff topology.
 See `scottHausdorff`.
 
 A set `u` is open in the Scott-Hausdorff topology iff when the least upper bound of a directed set
 `d` lies in `u` then there is a tail of `d` which is a subset of `u`.
 
 For mild conditions on `D`, this is equivalent to saying that open sets are `DirSupInaccOn D`,
-and closed sets are `DirSupClosedOn D`. -/
+and closed sets are `DirSupClosedOn D`.
+-/
 class IsScottHausdorff (α) (D : Set (Set α)) [Preorder α] [TopologicalSpace α] : Prop where
   topology_eq_scottHausdorff : ‹TopologicalSpace α› = scottHausdorff α D
 
@@ -177,7 +181,7 @@ theorem closure_subset_setOfPred_isLUB (s : Set α) :
   · rw [isClosed_iff_dirSupClosed]
     intro d hd hd₀ _ x hx
     choose f hfs hf₀ hf using hd
-    refine ⟨⋃ y : d, f y.2, ?_, ?_, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
+    refine ⟨⋃ y : d, f y.property, ?_, ?_, fun y hy ↦ ?_, fun y hy ↦ ?_⟩
     · simpa
     · aesop
     · obtain ⟨⟨i, hi⟩, hy⟩ := mem_iUnion.1 hy
@@ -254,10 +258,12 @@ lemma scottHausdorff_le_scott [Preorder α] : scottHausdorff α univ ≤ scott �
 
 variable (α) (D) [Preorder α] [TopologicalSpace α]
 
-/-- Predicate for an ordered topological space to be equipped with its Scott topology.
+/--
+Predicate for an ordered topological space to be equipped with its Scott topology.
 
 The Scott topology is defined as the join of the topology of upper sets and the Scott Hausdorff
-topology. -/
+topology.
+-/
 class IsScott : Prop where
   topology_eq_scott : ‹TopologicalSpace α› = scott α D
 
@@ -322,8 +328,8 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
   simpa only [mem_compl_iff, mem_preimage, mem_Iic, le_refl, not_true]
     using isUpperSet_of_isOpen (D := D) ((isOpen_compl_iff.2 isClosed_Iic).preimage hf) hab h
 
-@[simp] lemma scottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
-    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : ScottContinuousOn D f ↔ Continuous f := by
+@[simp] lemma upperScottContinuousOn_iff_continuous {D : Set (Set α)} [Topology.IsScott α D]
+    (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) : UpperScottContinuousOn D f ↔ Continuous f := by
   refine ⟨fun h ↦ continuous_def.2 fun u hu ↦ ?_, ?_⟩
   · rw [isOpen_iff_isUpperSet_and_dirSupInaccOn (D := D)]
     exact ⟨(isUpperSet_of_isOpen (D := univ) hu).preimage (h.monotone D hD),
@@ -342,20 +348,10 @@ lemma monotone_of_continuous [IsScott α D] (hf : Continuous f) : Monotone f := 
       mem_ofPred] at hb
     exact hfcb <| hb _ hcd
 
+@[deprecated (since := "2026-11-08")]
+alias scottContinuousOn_iff_continuous := upperScottContinuousOn_iff_continuous
+
 end Preorder
-
-section PartialOrder
-variable [PartialOrder α] [TopologicalSpace α] [IsScott α univ]
-
-/--
-The Scott topology on a partial order is T₀.
--/
--- see Note [lower instance priority]
-instance (priority := 90) : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h ↦ Iic_injective <| by
-    simpa only [inseparable_iff_closure_eq, IsScott.closure_singleton] using h
-
-end PartialOrder
 
 section CompleteLinearOrder
 
@@ -399,10 +395,13 @@ instance : IsScott Prop univ :=
 
 end CompleteLinearOrder
 
-lemma isOpen_iff_scottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
-    [IsScott α univ] : IsOpen s ↔ ScottContinuous fun x ↦ x ∈ s := by
-  rw [← scottContinuousOn_univ, scottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
+lemma isOpen_iff_upperScottContinuous_mem [Preorder α] {s : Set α} [TopologicalSpace α]
+    [IsScott α univ] : IsOpen s ↔ UpperScottContinuous fun x ↦ x ∈ s := by
+  rw [← upperScottContinuousOn_univ, upperScottContinuousOn_iff_continuous (fun _ _ _ ↦ by trivial)]
   exact isOpen_iff_continuous_mem
+
+@[deprecated (since := "2026-11-08")]
+alias isOpen_iff_scottContinuous_mem := isOpen_iff_upperScottContinuous_mem
 
 end IsScott
 

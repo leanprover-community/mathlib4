@@ -5,7 +5,6 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.Order.Hom.TypeTags
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.ZMod.Aut
 public import Mathlib.GroupTheory.Exponent
@@ -14,7 +13,11 @@ public import Mathlib.GroupTheory.Subgroup.Simple
 public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.Algebra.Group.TypeTags.Finite
+import Mathlib.Algebra.Order.Hom.TypeTags
 import Mathlib.Tactic.Group
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Further properties of cyclic groups
@@ -71,10 +74,10 @@ private theorem card_pow_eq_one_eq_orderOf_aux (a : α) : #{b : α | b ^ orderOf
         (@Fintype.card_le_of_injective (zpowers a)
           (({b : α | b ^ orderOf a = 1} : Finset _) : Set α) (id _) (id _)
           (fun b =>
-            ⟨b.1,
+            ⟨b.val,
               mem_filter.2
                 ⟨mem_univ _, by
-                  let ⟨i, hi⟩ := b.2
+                  let ⟨i, hi⟩ := b.property
                   rw [← hi, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast,
                     pow_orderOf_eq_one, one_zpow]⟩⟩)
           fun _ _ h => Subtype.ext (Subtype.mk.inj h))
@@ -198,12 +201,6 @@ theorem MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center [IsCyclic G'] (f
     _ = y ^ m * y ^ n * y ^ (-m) * (y ^ (-n) * b * a) := by rw [mem_center_iff.1 hb]
     _ = b * a := by group
 
-@[to_additive (attr := deprecated MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center
-  +typeChanged (since := "2026-05-26"))]
-theorem commutative_of_cyclic_center_quotient [IsCyclic G'] (f : G →* G') (hf : f.ker ≤ center G)
-    (a b : G) : a * b = b * a :=
-  f.isMulCommutative_of_isCyclic_of_ker_le_center hf |>.is_comm.comm a b
-
 /-- A group is commutative if the quotient by the center is cyclic. -/
 @[to_additive (attr := instance_reducible)
 /-- A group is commutative if the quotient by the center is cyclic. -/]
@@ -282,7 +279,7 @@ theorem isCyclic_of_isCoatom_subsingleton {G : Type*} [Group G] [IsCoatomic (Sub
   rw [isCyclic_iff_exists_zpowers_eq_top]
   obtain hbot | ⟨M, hM, -⟩ := eq_top_or_exists_le_coatom (⊥ : Subgroup G)
   · exact ⟨1, eq_top_of_bot_eq_top hbot _⟩
-  · refine IsConcreteLE.exists_of_lt hM.lt_top |>.imp fun g ⟨_, hg⟩ ↦ ?_
+  · refine exists_mem_notMem_of_lt hM.lt_top |>.imp fun g ⟨_, hg⟩ ↦ ?_
     by_contra hne
     obtain ⟨M', hM', hle⟩ := (eq_top_or_exists_le_coatom (zpowers g)).resolve_left hne
     exact hg (h M' M hM' hM ▸ hle (mem_zpowers g))

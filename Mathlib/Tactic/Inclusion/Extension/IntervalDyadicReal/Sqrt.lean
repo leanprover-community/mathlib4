@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sqrt extension for tactic `dyadic_interval`
 
@@ -20,7 +23,7 @@ namespace Inclusion
 
 namespace IntervalDyadicReal
 
-open Inclusion.IntervalDyadicReal.Dyadic
+open _root_.Dyadic Inclusion.IntervalDyadicReal.Dyadic
 
 /-- Computes a lower bound for `√x` with precision `prec`, given a lower bound `lb` for `x`. -/
 @[expose]
@@ -55,7 +58,7 @@ theorem lowerSqrt_le {lb : Dyadic} {prec : ℕ} {x : ℝ} (hx : Dyadic.toReal lb
     simp only [lowerSqrt, Dyadic.toReal, Dyadic.toRat_ofIntWithPrec_eq_mul_two_pow,
       ← Rat.cast_pow, Rat.cast_le]
     generalize ⌊(lb <<< (2 * prec)).toRat⌋₊.sqrt = m at h ⊢
-    rw [toRat_shiftLeft_nat, mul_comm 2, mul_comm] at h
+    rw [toRat_shiftLeft_nat, Nat.mul_comm 2, Rat.mul_comm] at h
     simpa [mul_pow, ← pow_mul, field] using h
   · have : (lb <<< (2 * prec)).toRat < 0 := by
       rw [toRat_shiftLeft_nat]
@@ -74,16 +77,15 @@ theorem le_upperSqrt {ub : Dyadic} {prec : ℕ} {x : ℝ} (hx : x ≤ Dyadic.toR
   rw [Real.sqrt_le_left (by simp [toReal, Dyadic.toRat_ofIntWithPrec_eq_mul_two_pow])]
   grw [hx]
   simp only [Dyadic.toReal, Dyadic.toRat_ofIntWithPrec_eq_mul_two_pow, ← Rat.cast_pow, Rat.cast_le]
-  simpa [← pow_mul, field, toRat_shiftLeft_nat, mul_comm 2] using hm
+  simpa [← pow_mul, field, toRat_shiftLeft_nat, Nat.mul_comm 2] using hm
 
 @[inclusion_op interval_dyadic_real]
 theorem sqrt_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) : √x ∈ sqrt I prec := by
-  have hx₀ : Dyadic.toReal 0 ≤ √x := by simp [Dyadic.toReal]
   rw [mem_iff_mem_map, Interval.mem_map_iff] at hx
   rw [mem_iff_mem_map]
   rcases I with ⟨_ | lb, _ | ub⟩ <;> simp only [sqrt]
-  · simpa [Interval.map] using hx₀
-  · simpa [Interval.map] using ⟨hx₀, le_upperSqrt (hx.right ub rfl)⟩
+  · simp [Interval.map]
+  · simpa [Interval.map] using le_upperSqrt (hx.right ub rfl)
   · simpa [Interval.map] using lowerSqrt_le (hx.left lb rfl)
   · simpa [Interval.map] using ⟨lowerSqrt_le (hx.left lb rfl), le_upperSqrt (hx.right ub rfl)⟩
 

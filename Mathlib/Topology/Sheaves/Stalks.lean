@@ -5,14 +5,18 @@ Authors: Kim Morrison, Justus Springer
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+
+import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Stalks
 
-For a presheaf `F` on a topological space `X`, valued in some category `C`, the *stalk* of `F`
+For a presheaf `F` on a topological space `X`, valued in some category `C`, the _stalk_ of `F`
 at the point `x : X` is defined as the colimit of the composition of the inclusion of categories
 `(OpenNhds x)ᵒᵖ ⥤ (Opens X)ᵒᵖ` and the functor `F : (Opens X)ᵒᵖ ⥤ C`.
 For an open neighborhood `U` of `x`, we define the map `F.germ x : F.obj (op U) ⟶ F.stalk x` as the
@@ -78,6 +82,7 @@ def stalkFunctor (x : X) : X.Presheaf C ⥤ C :=
 /-- The stalk of a presheaf `F` at a point `x` is calculated as the colimit of the functor
 nbhds x ⥤ opens F.X ⥤ C
 -/
+@[implicit_reducible]
 def stalk (ℱ : X.Presheaf C) (x : X) : C :=
   (stalkFunctor C x).obj ℱ
 
@@ -141,18 +146,15 @@ theorem stalk_hom_ext (F : X.Presheaf C) {x} {Y : C} {f₁ f₂ : F.stalk x ⟶ 
   colimit.hom_ext fun U => by
     induction U with | op U => obtain ⟨U, hxU⟩ := U; exact ih U hxU
 
-set_option backward.isDefEq.respectTransparency false in -- This is needed in Geometry/RingedSpace/Stalks.lean
 @[reassoc (attr := simp)]
 theorem stalkFunctor_map_germ {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x ∈ U) (f : F ⟶ G) :
     F.germ U x hx ≫ (stalkFunctor C x).map f = f.app (op U) ≫ G.germ U x hx :=
   colimit.ι_map (whiskerLeft (OpenNhds.inclusion x).op f) (op ⟨U, hx⟩)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem stalkFunctor_map_germ_apply [ConcreteCategory C FC]
     {F G : X.Presheaf C} (U : Opens X) (x : X) (hx : x ∈ U) (f : F ⟶ G) (s) :
     (stalkFunctor C x).map f (F.germ U x hx s) = G.germ U x hx (f.app (op U) s) := by
-  rw [← ConcreteCategory.comp_apply, ← stalkFunctor_map_germ, ConcreteCategory.comp_apply]
-  rfl
+  rw [← ConcreteCategory.comp_apply, stalkFunctor_map_germ, ConcreteCategory.comp_apply]
 
 -- a variant of `stalkFunctor_map_germ_apply` that makes simpNF happy.
 @[simp]
@@ -303,7 +305,7 @@ def stalkPullbackInv (f : X ⟶ Y) (F : Y.Presheaf C) (x : X) :
   colimit.desc ((OpenNhds.inclusion x).op ⋙ (Presheaf.pullback C f).obj F)
     { pt := F.stalk (f x)
       ι :=
-        { app := fun U => F.germToPullbackStalk _ f (unop U).1 x (unop U).2
+        { app := fun U => F.germToPullbackStalk _ f (unop U).val x (unop U).property
           naturality := fun U V i => by
             dsimp
             ext W hW
@@ -347,14 +349,15 @@ noncomputable def stalkSpecializes (F : X.Presheaf C) {x y : X} (h : x ⤳ y) :
   refine colimit.desc _ ⟨_, fun U => ?_, ?_⟩
   · exact
       colimit.ι ((OpenNhds.inclusion x).op ⋙ F)
-        (op ⟨(unop U).1, (specializes_iff_forall_open.mp h _ (unop U).1.is_open' (unop U).2 :)⟩)
+        (op ⟨(unop U).val,
+          (specializes_iff_forall_open.mp h _ (unop U).val.is_open' (unop U).property :)⟩)
   · intro U V i
     dsimp
     rw [Category.comp_id]
     let U' : OpenNhds x :=
-      ⟨_, (specializes_iff_forall_open.mp h _ (unop U).1.is_open' (unop U).2 :)⟩
+      ⟨_, (specializes_iff_forall_open.mp h _ (unop U).val.is_open' (unop U).property :)⟩
     let V' : OpenNhds x :=
-      ⟨_, (specializes_iff_forall_open.mp h _ (unop V).1.is_open' (unop V).2 :)⟩
+      ⟨_, (specializes_iff_forall_open.mp h _ (unop V).val.is_open' (unop V).property :)⟩
     exact colimit.w ((OpenNhds.inclusion x).op ⋙ F) (show V' ⟶ U' from i.unop).op
 
 @[reassoc (attr := simp), elementwise nosimp]
@@ -375,7 +378,6 @@ theorem stalkSpecializes_comp (F : X.Presheaf C) {x y z : X} (h : x ⤳ y) (h' :
   ext
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem stalkSpecializes_stalkFunctor_map {F G : X.Presheaf C} (f : F ⟶ G) {x y : X} (h : x ⤳ y) :
     F.stalkSpecializes h ≫ (stalkFunctor C x).map f =
@@ -429,8 +431,6 @@ theorem exists_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x)
   intro s e
   exact ⟨V, m, s, e⟩
 
-@[deprecated (since := "2026-05-16")] alias germ_exist := exists_germ_eq
-
 /-- A version of `exists_germ_eq` that provides a section
 over a subset of a given open neighborhood. -/
 theorem exists_le_germ_eq (F : X.Presheaf C) {x : X} (t : ToType (stalk.{v, u} F x))
@@ -447,9 +447,8 @@ theorem germ_eq (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ U) (mV : 
     (h : F.germ U x mU s = F.germ V x mV t) :
     ∃ (W : Opens X) (_m : x ∈ W) (iU : W ⟶ U) (iV : W ⟶ V), F.map iU.op s = F.map iV.op t := by
   obtain ⟨W, iU, iV, e⟩ := (colimit.isColimit ((OpenNhds.inclusion x).op ⋙ F)).eq_iff.mp h
-  exact ⟨(unop W).1, (unop W).2, iU.unop, iV.unop, e⟩
+  exact ⟨(unop W).val, (unop W).property, iU.unop, iV.unop, e⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem stalkFunctor_map_injective_of_app_injective {F G : Presheaf C X} {f : F ⟶ G}
     (h : ∀ U : Opens X, Function.Injective (f.app (op U))) (x : X) :
     Function.Injective ((stalkFunctor C x).map f) := fun s t hst => by
@@ -510,7 +509,8 @@ theorem section_ext (F : Sheaf C X) (U : Opens X) (s t : ToType (F.obj.obj (op U
     (h : ∀ (x : X) (hx : x ∈ U), F.presheaf.germ U x hx s = F.presheaf.germ U x hx t) : s = t := by
   -- We use `germ_eq` and the axiom of choice, to pick for every point `x` a neighbourhood
   -- `V x`, such that the restrictions of `s` and `t` to `V x` coincide.
-  choose V m i₁ i₂ heq using fun x : U => F.presheaf.germ_eq x.1 x.2 x.2 s t (h x.1 x.2)
+  choose V m i₁ i₂ heq using fun x : U =>
+    F.presheaf.germ_eq x.val x.property x.property s t (h x.val x.property)
   -- Since `F` is a sheaf, we can prove the equality locally, if we can show that these
   -- neighborhoods form a cover of `U`.
   apply F.eq_of_locally_eq' V U i₁
@@ -573,7 +573,7 @@ theorem mono_iff_stalk_mono {F G : Sheaf C X} (f : F ⟶ G) :
   ⟨fun _ => stalk_mono_of_mono _, fun _ => mono_of_stalk_mono _⟩
 
 /-- For surjectivity, we are given an arbitrary section `t` and need to find a preimage for it.
-We claim that it suffices to find preimages *locally*. That is, for each `x : U` we construct
+We claim that it suffices to find preimages _locally_. That is, for each `x : U` we construct
 a neighborhood `V ≤ U` and a section `s : F.obj (op V)` such that `f.app (op V) s` and `t`
 agree on `V`. -/
 theorem app_surjective_of_injective_of_locally_surjective {F G : Sheaf C X} (f : F ⟶ G)
@@ -647,7 +647,7 @@ theorem app_isIso_of_stalkFunctor_map_iso {F G : Sheaf C X} (f : F ⟶ G) (U : O
   apply app_bijective_of_stalkFunctor_map_bijective
   intro x hx
   apply (bijective_iff_isIso_ofHom _).mpr
-  exact Functor.map_isIso (forget C) ((stalkFunctor C (⟨x, hx⟩ : U).1).map f.hom)
+  exact Functor.map_isIso (forget C) ((stalkFunctor C (⟨x, hx⟩ : U).val).map f.hom)
 
 include instCC in
 -- Making this an instance would cause a loop in typeclass resolution with `Functor.map_isIso`

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
 public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.PrincipalSeg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Transfinite iterations of a successor structure
 
 In this file, we introduce the structure `SuccStruct` on a category `C`.
@@ -80,7 +83,6 @@ when `i ≤ j`. -/
 def restrictionLT : Set.Iio i ⥤ C :=
   (Set.principalSegIioIicOfLE hi).monotone.functor ⋙ F
 
-
 @[simp]
 lemma restrictionLT_obj (k : J) (hk : k < i) :
     (restrictionLT F hi).obj ⟨k, hk⟩ = F.obj ⟨k, hk.le.trans hi⟩ := rfl
@@ -97,6 +99,7 @@ def coconeOfLE : Cocone (restrictionLT F hi) :=
 
 /-- The functor `Set.Iic i ⥤ C` obtained by "restriction" of `F : Set.Iic j ⥤ C`
 when `i ≤ j`. -/
+@[implicit_reducible]
 def restrictionLE : Set.Iic i ⥤ C :=
   (Set.initialSegIicIicOfLE hi).monotone.functor ⋙ F
 
@@ -397,7 +400,7 @@ instance subsingleton : Subsingleton (Φ.Iteration j) where
         simp only [MapEq, ← arrowMap_restrictionLE _ h₄.le _ _ _ (by rfl), this]
       · obtain rfl : j = k₂ := le_antisymm (by simpa using h₄) h₃
         have : restrictionLT iter₁.F le_rfl = restrictionLT iter₂.F le_rfl :=
-          Arrow.functor_ext (fun _ l _ ↦ this _ _ _ _ l.2)
+          Arrow.functor_ext (fun _ l _ ↦ this _ _ _ _ l.property)
         by_cases h₅ : k₁ < j
         · dsimp [MapEq]
           simp_rw [arrowMap_limit _ _ h₁ _ _ h₅, this]

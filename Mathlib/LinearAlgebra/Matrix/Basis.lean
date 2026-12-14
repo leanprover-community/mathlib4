@@ -5,10 +5,14 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+import Mathlib.GroupTheory.GroupAction.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bases and matrices
@@ -34,7 +38,6 @@ matrix, basis
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -73,7 +76,7 @@ theorem coePiBasisFun.toMatrix_eq_transpose [Finite ι] :
 theorem toMatrix_self [DecidableEq ι] : e.toMatrix e = 1 := by
   unfold Basis.toMatrix
   ext i j
-  simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [Matrix.one_apply, Finsupp.single_apply]
 
 theorem toMatrix_update [DecidableEq ι'] (x : M) :
     e.toMatrix (Function.update v j x) = Matrix.updateCol (e.toMatrix v) j (e.repr x) := by
@@ -223,9 +226,8 @@ theorem basis_toMatrix_basisFun_mul (b : Basis ι' R (ι → R)) (A : Matrix ι 
 namespace Module.Basis
 
 /-- See also `Basis.toMatrix_reindex` which gives the `simp` normal form of this result. -/
-theorem toMatrix_reindex' [DecidableEq ι] [DecidableEq ι'] (b : Basis ι R M) (v : ι' → M)
-    (e : ι ≃ ι') : (b.reindex e).toMatrix v =
-    Matrix.reindexAlgEquiv R R e (b.toMatrix (v ∘ e)) := by
+theorem toMatrix_reindex' (b : Basis ι R M) (v : ι' → M) (e : ι ≃ ι') :
+    (b.reindex e).toMatrix v = Matrix.reindexAlgEquiv R R e (b.toMatrix (v ∘ e)) := by
   ext
   simp [Basis.toMatrix_apply]
 
