@@ -29,13 +29,21 @@ at either end as `cos` is 1-Lipschitz.
 -/
 @[expose]
 def sin (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
-  cos ((piDivTwo (prec + 1)).sub I) (prec + 1)
+  if I.lb = 0 ∧ I.ub = 0 then I else cos ((piDivTwo (prec + 1)).sub I) (prec + 1)
 
 @[inclusion_op interval_dyadic_real]
 theorem sin_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
     Real.sin x ∈ sin I prec := by
-  simpa [sin, Real.cos_pi_div_two_sub] using
-    cos_mem (sub_mem (piDivTwo_mem (prec + 1)) hx) (prec + 1)
+  unfold sin
+  split
+  next h =>
+    obtain ⟨lb, ub⟩ := I
+    obtain ⟨rfl, rfl⟩ := h
+    obtain ⟨h₁, h₂⟩ := (mem_mk_coe x 0 0).1 hx
+    obtain rfl : x = 0 := le_antisymm (by simpa using h₂) (by simpa using h₁)
+    simpa using hx
+  · simpa [Real.cos_pi_div_two_sub] using
+      cos_mem (sub_mem (piDivTwo_mem (prec + 1)) hx) (prec + 1)
 
 end IntervalDyadicReal
 
