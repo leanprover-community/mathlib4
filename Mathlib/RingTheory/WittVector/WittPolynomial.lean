@@ -101,7 +101,6 @@ local notation "W" => wittPolynomial p _
 /-! The first observation is that the Witt polynomial doesn't really depend on the coefficient ring.
 If we map the coefficients through a ring homomorphism, we obtain the corresponding Witt polynomial
 over the target ring. -/
-section
 
 variable {R} {S : Type*} [CommRing S]
 
@@ -144,8 +143,6 @@ theorem wittPolynomial_zmod_self (n : ℕ) :
   rw [wittPolynomial_succ_eq_expand, ← Nat.cast_pow, (ZMod.charP _).cast_eq_zero,
     map_zero, zero_mul, add_zero]
 
-section PPrime
-
 theorem vars_wittPolynomial [hp : NeZero p] [CharZero R] (n : ℕ) :
     (wittPolynomial p R n).vars = range (n + 1) := by
   unfold wittPolynomial
@@ -166,10 +163,6 @@ theorem vars_wittPolynomial_subset (n : ℕ) : (wittPolynomial p R n).vars ⊆ r
 
 @[deprecated (since := "2026-12-09")]
 alias wittPolynomial_vars_subset := vars_wittPolynomial_subset
-
-end PPrime
-
-end
 
 /-!
 ## Witt polynomials as a basis of the polynomial algebra
@@ -206,8 +199,6 @@ theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
   rw [xInTermsOfW_eq, sum_range_zero]
   simp
 
-section PPrime
-
 theorem xInTermsOfW_vars_aux (n : ℕ) :
     n ∈ (xInTermsOfW p ℚ n).vars ∧ (xInTermsOfW p ℚ n).vars ⊆ range (n + 1) := by
   induction n using Nat.strongRecOn with | ind n ih
@@ -234,8 +225,6 @@ theorem xInTermsOfW_vars_aux (n : ℕ) :
 
 theorem xInTermsOfW_vars_subset (n : ℕ) : (xInTermsOfW p ℚ n).vars ⊆ range (n + 1) :=
   (xInTermsOfW_vars_aux p n).2
-
-end PPrime
 
 theorem xInTermsOfW_aux [Invertible (p : R)] (n : ℕ) :
     xInTermsOfW p R n * C ((p : R) ^ n) =
