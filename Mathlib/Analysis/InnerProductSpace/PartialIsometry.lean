@@ -47,6 +47,7 @@ spaces `E` and `F`, i.e. continuous linear maps which are isometric on the ortho
   on a Hilbert space is the extension by zero of a linear isometry equivalence between subspaces.
 
 ## Implementation notes
+
 The predicate `ContinuousLinearMap.IsPartialIsometry T` is similar to `IsStarPartialIsometry T` for
 a continuous linear map `T : E →L[𝕜] E` acting on a Hilbert space `E`. However, when `E ≠ F`, the
 adjoint is no longer a star operation and composition is no longer a multiplication, and thus
@@ -54,7 +55,7 @@ adjoint is no longer a star operation and composition is no longer a multiplicat
 
 The current definition `∀ x ∈ (ker T)ᗮ, ‖T x‖ = ‖x‖` was chosen over `T ∘L T† ∘L T = T` as it
 doesn't require completeness. It does allow some non-zero maps with `T.kerᗮ = ⊥` to be partial
-isometries, as on an incomplete space `T.kerᗮ = ⊥` doesn't force `T.ker = ⊤` and thus `T=0`.
+isometries, as on an incomplete space `T.kerᗮ = ⊥` doesn't force `T.ker = ⊤` and thus `T = 0`.
 
 -/
 
