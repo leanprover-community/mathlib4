@@ -154,7 +154,7 @@ theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g 
   classical
   by_cases H : ∃ s : Finset M, Nonempty (Basis s R M)
   · simpa [trace_eq_matrix_trace R H.choose_spec.some, toMatrix_mul] using Matrix.trace_mul_comm _ _
-  · simp [trace, dite_eq_right H]
+  · simp [trace, dite_eq_right H, -traceLinearMap_comp_toMatrix_eq_trace]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
