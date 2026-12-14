@@ -544,7 +544,7 @@ lemma posSemidef_E_nine : (E 9).PosSemidef := by
 alias ⟨_, posSemidef_E_of_le⟩ := posSemidef_E_iff
 
 lemma posDef_E_eight : (E 8).PosDef := by
-  have h := posSemidef_E_iff.mpr (by grind : 8 ≤ 9)
+  have h := posSemidef_E_iff.mpr (by simp : 8 ≤ 9)
   rw [posDef_iff_dotProduct_mulVec]
   refine ⟨h.isHermitian, fun x hx ↦ (h.dotProduct_mulVec_nonneg x).lt_of_ne' fun h0 ↦ hx ?_⟩
   have := h.dotProduct_mulVec_zero_iff.mp h0
