@@ -252,7 +252,7 @@ noncomputable def grIsoOfShortExact
         hS.gIsCokernel)
 
 
--- @[reassoc] does not work
+@[reassoc]
 lemma πGr_grIsoOfShortExact_hom
     (e : Arrow.mk S.f ≅
       F'.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
