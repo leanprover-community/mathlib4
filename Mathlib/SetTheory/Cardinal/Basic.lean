@@ -257,6 +257,12 @@ theorem lift_iSup_le_sum {ι : Type u} [Small.{v} ι] (f : ι → Cardinal.{v}) 
   rw [lift_iSup bddAbove_of_small]
   exact ciSup_le' fun i => lift_le_sum f i
 
+theorem iSup_Iio_lift {α : Type*} [SupSet α]
+    (a : Cardinal.{u}) (f : Cardinal.{max u v} → α) :
+    (⨆ i : Iio (lift.{v} a), f i) = ⨆ i : Iio a, f (lift.{v} i) := by
+  rw [← liftInitialSeg_toFun, ← liftInitialSeg.image_Iio, image_eq_range, iSup_range']
+  simp
+
 /-! ### Properties about the cast from `ℕ` -/
 
 theorem mk_finset_of_fintype [Fintype α] : #(Finset α) = 2 ^ Fintype.card α := by
@@ -1002,10 +1008,8 @@ def powerlt (a b : Cardinal.{u}) : Cardinal.{u} :=
 @[inherit_doc]
 infixl:80 " ^< " => powerlt
 
-theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : a ^ c ≤ a ^< b := by
-  refine le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) ?_ ⟨c, h⟩
-  rw [← image_eq_range]
-  exact bddAbove_image.{u, u} _ bddAbove_Iio
+theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : a ^ c ≤ a ^< b :=
+  le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) bddAbove_of_small ⟨c, h⟩
 
 theorem powerlt_le {a b c : Cardinal.{u}} : a ^< b ≤ c ↔ ∀ x < b, a ^ x ≤ c := by
   rw [powerlt, ciSup_le_iff']
@@ -1047,8 +1051,11 @@ theorem powerlt_zero {a : Cardinal} : a ^< 0 = 0 := by
   convert! Cardinal.iSup_of_empty _
   exact Subtype.isEmpty_of_false fun x => mem_Iio.not.mpr not_lt_zero
 
-theorem powerlt_one {a : Cardinal} (h : a ≠ 0) : a ^< 1 = 1 := by
-  conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
+@[simp]
+theorem powerlt_one {a : Cardinal} : a ^< 1 = 1 := by
+  rcases eq_or_ne a 0 with rfl | h
+  · exact zero_powerlt (by simp)
+  · conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
 
 @[simp]
 theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
@@ -1058,21 +1065,12 @@ theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
   · simp [hb.ne', zero_powerlt hb.ne']
   · simp only [hb.ne', iff_false, ← pos_iff_ne_zero]
     rw [← Cardinal.one_le_iff_pos] at hb ⊢
-    rw [← powerlt_one ha.ne']
+    rw [← powerlt_one]
     exact powerlt_le_powerlt_left hb
 
 @[simp]
 theorem lift_powerlt (a b : Cardinal.{u}) : lift.{v} (a ^< b) = lift.{v} a ^< lift.{v} b := by
-  conv_lhs => simp only [powerlt, lift_iSup, bddAbove_of_small]
-  apply le_antisymm
-  · refine ciSup_le' fun c => ?_
-    rw [lift_power]
-    exact power_le_powerlt _ (lift_lt.2 c.property)
-  · simp_rw [powerlt_le, lt_lift_iff]
-    rintro _ ⟨c, hc, rfl⟩
-    have := Small.trans_univLE.{u, max u v} (Iio b)
-    refine le_ciSup_of_le bddAbove_of_small ⟨c, hc⟩ ?_
-    simp
+  simp [powerlt, lift_iSup, iSup_Iio_lift, bddAbove_of_small]
 
 theorem le_powerlt {a b : Cardinal.{u}} (ha : 1 < a) : b ≤ a ^< b := by
   rcases Order.mem_range_succ_or_isSuccPrelimit b with hb | hb

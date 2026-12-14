@@ -628,7 +628,7 @@ lemma mul_powerlt_self {a b : Cardinal} (ha : ℵ₀ ≤ a) : b * a ^< b = a ^< 
   rcases le_or_gt b 1 with hb | hb
   · rw [Cardinal.le_one_iff] at hb
     rcases hb with rfl | rfl <;> simp
-  rw [mul_eq_max_of_aleph0_le_right hb.ne_bot, max_eq_right]
+  rw [mul_eq_max_of_aleph0_le_right hb.ne_zero, max_eq_right]
   · exact (le_powerlt (one_lt_aleph0.trans_le ha))
   · apply (power_le_powerlt _ hb).trans'
     simpa
@@ -848,7 +848,7 @@ theorem mk_bounded_set_le_powerlt (α : Type u) (c : Cardinal) :
   · rw [← coe_ofPred]
     apply mk_le_mk_of_subset
     intro t ht
-    simp only [mem_ofPred, mem_iUnion] at ht ⊢
+    simp_rw [mem_ofPred, mem_iUnion] at ht ⊢
     exists (#t).ord, by simpa
     simp
   · rw [← mul_powerlt_self (le_max_right _ _), ← lift_le.{u + 1}]
