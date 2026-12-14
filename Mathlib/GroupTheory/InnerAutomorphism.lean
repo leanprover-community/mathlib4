@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 The *inner automorphisms* of a group `G` are the automorphisms of the form `MulAut.conj g`,
 conjugation by an element `g : G`. They form a subgroup of `MulAut G`, namely the range of
 `MulAut.conj`, which is normal: the conjugate of an inner automorphism by any automorphism is
-again inner (`MulAut.conj_conj`).
+again inner (`MulAut.conj_inv_right_conj`).
 
 ## Main definitions
 
@@ -36,48 +36,50 @@ stated as a separate declaration.
 @[expose] public section
 
 namespace MulAut
-
 /-- The **inner automorphism group** of a multiplicative group `G`: the subgroup of `MulAut G`
 consisting of the automorphisms given by conjugation, i.e. the range of `MulAut.conj`. -/
 @[to_additive
 /-- The **inner automorphism group** of an additive group `G`: the subgroup of `AddAut G` consisting
 of the automorphisms given by conjugation, i.e. the range of `AddAut.addConj`. -/]
-def inner (G : Type*) [Group G] : Subgroup (MulAut G) := conj.range
+protected def inner (G : Type*) [Group G] : Subgroup (MulAut G) := conj.range
 
 variable {G : Type*} [Group G]
 
-@[to_additive (attr := simp)] theorem range_conj : conj.range = inner G := rfl
+@[to_additive (attr := simp)] theorem range_conj : conj.range = MulAut.inner G := rfl
 
 @[to_additive]
-theorem mem_inner_iff {f : MulAut G} : f ∈ inner G ↔ ∃ g : G, conj g = f := MonoidHom.mem_range
+theorem mem_inner_iff {f : MulAut G} : f ∈ MulAut.inner G ↔ ∃ g : G, conj g = f :=
+  MonoidHom.mem_range
 
 @[to_additive]
-theorem conj_mem_inner (g : G) : conj g ∈ inner G := ⟨g, rfl⟩
+theorem conj_mem_inner (g : G) : conj g ∈ MulAut.inner G := ⟨g, rfl⟩
 
 /-- The inner automorphism group is normal in the full automorphism group. -/
 @[to_additive /-- The inner automorphism group is normal in the full automorphism group. -/]
-instance normal_inner : (inner G).Normal where
-  conj_mem _ := fun ⟨g, hg⟩ h ↦ by simpa [← hg, conj_conj] using conj_mem_inner (h g)
+instance normal_inner : (MulAut.inner G).Normal where
+  conj_mem _ := fun ⟨g, hg⟩ h ↦ by simpa [← hg, conj_inv_right_conj] using conj_mem_inner (h g)
 
 @[to_additive]
-theorem inner_eq_bot_iff : inner G = ⊥ ↔ IsMulCommutative G :=
+theorem inner_eq_bot_iff : MulAut.inner G = ⊥ ↔ IsMulCommutative G :=
   MonoidHom.range_eq_bot_iff.trans conj_eq_one_iff
 
 @[to_additive (attr := simp)]
-theorem inner_eq_bot [IsMulCommutative G] : inner G = ⊥ :=
+theorem inner_eq_bot [IsMulCommutative G] : MulAut.inner G = ⊥ :=
   inner_eq_bot_iff.mpr ‹_›
 
 variable {H : Type*} [Group H]
 
 @[to_additive]
-theorem map_inner_congr (e : G ≃* H) : (inner G).map (MulAut.congr e) = inner H := by
+theorem map_inner_congr (e : G ≃* H) :
+    (MulAut.inner G).map (MulAut.congr e) = MulAut.inner H := by
   rw [← range_conj, MonoidHom.map_range, congr_comp_conj, MonoidHom.range_comp,
     e.range_eq_top, Subgroup.map_top, range_conj]
 
 /-- An isomorphism `G ≃* H` induces an isomorphism of their inner automorphism groups. -/
 @[to_additive (attr := simps!)
 /-- An isomorphism `G ≃* H` induces an isomorphism of their inner automorphism groups. -/]
-def innerCongr (e : G ≃* H) : inner G ≃* inner H :=
-  ((MulAut.congr e).subgroupMap (inner G)).trans (MulEquiv.subgroupCongr (map_inner_congr e))
+def innerCongr (e : G ≃* H) : MulAut.inner G ≃* MulAut.inner H :=
+  ((MulAut.congr e).subgroupMap (MulAut.inner G)).trans
+    (MulEquiv.subgroupCongr (map_inner_congr e))
 
 end MulAut
