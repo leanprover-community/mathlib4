@@ -399,20 +399,27 @@ protected theorem StrictBlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiri
     (M * N).StrictBlockTriangular b :=
   hM.mul_blockTriangular hN.blockTriangular
 
-theorem IsUpperTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
-    (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) : (M * N).diag = M.diag * N.diag := by
+theorem BlockTriangular.diag_mul [Fintype m] [NonUnitalNonAssocSemiring R] [LinearOrder α]
+    {b : m → α} (hb : Function.Injective b)
+    (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) :
+    (M * N).diag = M.diag * N.diag := by
   ext i
-  change (∑ j, M i j * N j i) = M i i * N i i
-  apply Finset.sum_eq_single i
-  · intro j hj hji
-    rcases lt_or_gt_of_ne hji with h | h
-    · simp only [hM h, zero_mul]
-    simp only [hN h, mul_zero]
-  simp only [mem_univ, not_true_eq_false, IsEmpty.forall_iff]
-
+  rw [diag_apply, Matrix.mul_apply, Pi.mul_apply, diag_apply, diag_apply,
+    Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+  intro j _ hji
+  rcases (hb.ne hji).lt_or_gt with h | h
+  · rw [hM h, zero_mul]
+  · rw [hN h, mul_zero]
+ 
+theorem IsUpperTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
+    (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
+    (M * N).diag = M.diag * N.diag :=
+  BlockTriangular.diag_mul Function.injective_id hM hN
+ 
 theorem IsLowerTriangular.diag_mul [LinearOrder m] [Fintype m] [NonUnitalNonAssocSemiring R]
-    (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) : (M * N).diag = M.diag * N.diag :=
-  IsUpperTriangular.diag_mul (m := mᵒᵈ) hM hN
+    (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
+    (M * N).diag = M.diag * N.diag :=
+  BlockTriangular.diag_mul OrderDual.toDual.injective hM hN
 
 variable (R b) in
 /-- `BlockTriangular` matrices form a subsemiring. -/
