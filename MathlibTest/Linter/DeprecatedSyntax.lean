@@ -1,5 +1,7 @@
-import Mathlib.Tactic.Cases
-import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
+module
+
+public import Mathlib.Tactic.Cases
+public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 
 set_option linter.style.refine true
 /--
@@ -98,7 +100,7 @@ Note: This linter can be disabled with `set_option linter.style.admit false`
 #guard_msgs in
 example : True ∧ True := by
   have : True := by
-    · admit
+    admit
   let foo : Nat := by admit
   refine ⟨?_, ?_⟩
   · admit
@@ -111,23 +113,20 @@ warning: declaration uses `sorry`
 #guard_msgs in
 example : False := by admit
 
-set_option linter.style.nativeDecide true
+set_option linter.style.native true
 
 /--
-warning: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler
-(not just the Lean kernel), it could quite possibly be used to prove false.
+warning: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
 
-Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+Note: This linter can be disabled with `set_option linter.style.native false`
 -/
 #guard_msgs in
 example : 1 + 1 = 2 := by native_decide
 
 /--
-warning: Using `decide +native` is not allowed in mathlib:
-because it trusts the entire Lean compiler (not just the Lean kernel),
-it could quite possibly be used to prove false.
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
 
-Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+Note: This linter can be disabled with `set_option linter.style.native false`
 -/
 #guard_msgs in
 example : 1 + 1 = 2 := by decide +native
@@ -135,44 +134,66 @@ example : 1 + 1 = 2 := by decide +native
 example : 1 + 1 = 2 := by decide -native
 
 /--
-warning: Using `decide +native` is not allowed in mathlib:
-because it trusts the entire Lean compiler (not just the Lean kernel),
-it could quite possibly be used to prove false.
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
 
-Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+Note: This linter can be disabled with `set_option linter.style.native false`
 -/
 #guard_msgs in
 theorem foo : 1 + 1 = 2 := by decide -native +native
+-- We warn on `+native -native` even though this ends up using `-native`.
+-- This is an implementation convenience.
+/--
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+-/
 #guard_msgs in
 example : 1 + 1 = 2 := by decide +native -native
 
 /--
-warning: Using `decide +native` is not allowed in mathlib:
-because it trusts the entire Lean compiler (not just the Lean kernel),
-it could quite possibly be used to prove false.
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
 
-Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+Note: This linter can be disabled with `set_option linter.style.native false`
 -/
 #guard_msgs in
-example : 1 + 1 = 2 := by decide +native -native +native +native
+example : 1 + 1 = 2 := by decide (native := true)
 #guard_msgs in
-example : 1 + 1 = 2 := by decide +native -native +kernel +native -kernel +native -native
+example : 1 + 1 = 2 := by decide (native := false)
 
 /--
-warning: Using `decide +native` is not allowed in mathlib:
-because it trusts the entire Lean compiler (not just the Lean kernel),
-it could quite possibly be used to prove false.
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
 
-Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+Note: This linter can be disabled with `set_option linter.style.native false`
 -/
 #guard_msgs in
 example : 1 + 1 = 2 := by decide (config := { native := true })
 example : 1 + 1 = 2 := by decide (config := { native := false })
--- Not handled yet: since mathlib hardly uses the old config syntax and this linter is purely
--- for user information (and not hard guarantees), we deem this acceptable.
+/--
+warning: Using `+native` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+-/
+#guard_msgs in
 example : 1 + 1 = 2 := by decide (config := { native := true, kernel := false })
 
-set_option linter.style.nativeDecide false
+set_option linter.style.native false
+
+set_option linter.style.includeStr true
+/--
+warning: Using `include_str` is not allowed in mathlib.
+
+This is because the cache and Lake only track the Lean imports of any given module. If the module reads a file via `include_str` and that file is changed, `cache get` gives stale outputs for the module, and `lake build` fails to detect that the module should be rebuilt.
+
+Hint: Define the content of the file as a string literal in a Lean file and use that constant instead.
+
+Note: This linter can be disabled with `set_option linter.style.includeStr false`
+-/
+#guard_msgs in
+example : String := include_str "DeprecatedSyntax.lean"
+
+set_option linter.style.includeStr false in
+-- This is quiet because `linter.style.includeStr` is false.
+example : String := include_str "DeprecatedSyntax.lean"
 
 set_option linter.style.maxHeartbeats true
 /--

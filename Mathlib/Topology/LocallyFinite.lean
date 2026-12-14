@@ -8,10 +8,13 @@ module
 public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally finite families of sets
 
-We say that a family of sets in a topological space is *locally finite* if at every point `x : X`,
+We say that a family of sets in a topological space is _locally finite_ if at every point `x : X`,
 there is a neighborhood of `x` which meets only finitely many sets in the family.
 
 In this file we give the definition and prove basic properties of locally finite families of sets.
@@ -42,7 +45,7 @@ theorem point_finite (hf : LocallyFinite f) (x : X) : { b | x ∈ f b }.Finite :
 
 protected theorem subset (hf : LocallyFinite f) (hg : ∀ i, g i ⊆ f i) : LocallyFinite g := fun a =>
   let ⟨t, ht₁, ht₂⟩ := hf a
-  ⟨t, ht₁, ht₂.subset fun i hi => hi.mono <| inter_subset_inter (hg i) Subset.rfl⟩
+  ⟨t, ht₁, by grw [hg]; exact ht₂⟩
 
 theorem comp_injOn {g : ι' → ι} (hf : LocallyFinite f) (hg : InjOn g { i | (f (g i)).Nonempty }) :
     LocallyFinite (f ∘ g) := fun x => by
@@ -64,8 +67,7 @@ theorem on_range (hf : LocallyFinite f) : LocallyFinite ((↑) : range f → Set
 theorem _root_.locallyFinite_iff_smallSets :
     LocallyFinite f ↔ ∀ x, ∀ᶠ s in (𝓝 x).smallSets, { i | (f i ∩ s).Nonempty }.Finite :=
   forall_congr' fun _ => Iff.symm <|
-    eventually_smallSets' fun _s _t hst ht =>
-      ht.subset fun _i hi => hi.mono <| inter_subset_inter_right _ hst
+    eventually_smallSets' fun _s _t hst ht => by grw [hst]; exact ht
 
 protected theorem eventually_smallSets (hf : LocallyFinite f) (x : X) :
     ∀ᶠ s in (𝓝 x).smallSets, { i | (f i ∩ s).Nonempty }.Finite :=
@@ -139,12 +141,14 @@ theorem iInter_compl_mem_nhds (hf : LocallyFinite f) (hc : ∀ i, IsClosed (f i)
     rwa [← isOpen_compl_iff, compl_iUnion, iInter_subtype] at this
   exact (hf.comp_injective Subtype.val_injective).isClosed_iUnion fun i => hc _
 
-/-- Let `f : ℕ → Π a, β a` be a sequence of (dependent) functions on a topological space. Suppose
+/--
+Let `f : ℕ → Π a, β a` be a sequence of (dependent) functions on a topological space. Suppose
 that the family of sets `s n = {x | f (n + 1) x ≠ f n x}` is locally finite. Then there exists a
 function `F : Π a, β a` such that for any `x`, we have `f n x = F x` on the product of an infinite
 interval `[N, +∞)` and a neighbourhood of `x`.
 
-We formulate the conclusion in terms of the product of filter `Filter.atTop` and `𝓝 x`. -/
+We formulate the conclusion in terms of the product of filter `Filter.atTop` and `𝓝 x`.
+-/
 theorem exists_forall_eventually_eq_prod {π : X → Sort*} {f : ℕ → ∀ x : X, π x}
     (hf : LocallyFinite fun n => { x | f (n + 1) x ≠ f n x }) :
     ∃ F : ∀ x : X, π x, ∀ x, ∀ᶠ p : ℕ × X in atTop ×ˢ 𝓝 x, f p.1 p.2 = F p.2 := by

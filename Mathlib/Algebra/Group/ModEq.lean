@@ -6,9 +6,13 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Group.Hom.Defs
+
 import Mathlib.Algebra.Group.Torsion
 import Mathlib.Tactic.TermCongr
 import Mathlib.Tactic.Use
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Equality modulo an element
@@ -29,8 +33,8 @@ and it is given with the use case of natural numbers in mind.
 
 ## TODO
 
-- Delete `Nat.ModEq` and `Int.ModEq` in favour of `AddCommGroup.ModEq`.
-- Relate to `SModEq`.
+* Delete `Nat.ModEq` and `Int.ModEq` in favour of `AddCommGroup.ModEq`.
+* Relate to `SModEq`.
 -/
 
 public section
@@ -42,7 +46,8 @@ namespace AddCommGroup
 section AddCommMonoid
 variable {M : Type*} [AddCommMonoid M] {a b c d p : M}
 
-/-- `a ≡ b [PMOD p]` means that `b` is congruent to `a` modulo `p`.
+/--
+`a ≡ b [PMOD p]` means that `b` is congruent to `a` modulo `p`.
 
 If `a`, `b` are elements of an additive group,
 then `a ≡ b [PMOD p]` iff `m • p = b - a` for some `m : ℤ`, see `modEq_iff_zsmul` below.
@@ -50,7 +55,8 @@ For additive commutative monoid, the definition is given by `modEq_iff_nsmul`.
 
 Equivalently (as shown in `Algebra.Order.ToIntervalMod`), `b` does not lie in the open interval
 `(a, a + p)` modulo `p`, or `toIcoMod hp a` disagrees with `toIocMod hp a` at `b`, or
-`toIcoDiv hp a` disagrees with `toIocDiv hp a` at `b`. -/
+`toIcoDiv hp a` disagrees with `toIocDiv hp a` at `b`.
+-/
 def ModEq (p a b : M) : Prop :=
   ∃ m n : ℕ, m • p + a = n • p + b
 
@@ -148,7 +154,7 @@ theorem map_modEq_iff {N F : Type*} [AddCommMonoid N] [FunLike F M N] [AddMonoid
   simp only [modEq_iff_nsmul, ← map_nsmul, ← map_add, hf.eq_iff]
 
 @[simp]
-theorem nsmul_modEq_nsmul [IsAddTorsionFree M] {n : ℕ} (hn : n ≠ 0) :
+theorem nsmul_modEq_nsmul [HasUniqueDiv M] {n : ℕ} (hn : n ≠ 0) :
     n • a ≡ n • b [PMOD n • p] ↔ a ≡ b [PMOD p] := by
   simp only [modEq_iff_nsmul, ← mul_nsmul _ n, mul_nsmul' _ n, ← nsmul_add, nsmul_right_inj hn]
 
@@ -264,7 +270,7 @@ protected theorem zsmul (h : a ≡ b [PMOD p]) : z • a ≡ z • b [PMOD z •
 end ModEq
 
 @[simp]
-theorem zsmul_modEq_zsmul [IsAddTorsionFree G] (hn : z ≠ 0) :
+theorem zsmul_modEq_zsmul [HasUniqueDiv G] (hn : z ≠ 0) :
     z • a ≡ z • b [PMOD z • p] ↔ a ≡ b [PMOD p] := by
   simp [modEq_iff_zsmul, ← zsmul_sub, zsmul_comm, zsmul_right_inj hn]
 

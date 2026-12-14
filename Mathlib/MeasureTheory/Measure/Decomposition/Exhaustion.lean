@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Method of exhaustion
 
@@ -33,7 +36,6 @@ If `μ, ν` are two measures with `ν` s-finite, then there exists a set `s` suc
 * `restrict_compl_sigmaFiniteSetWRT`: if `μ ≪ ν` and `ν` is s-finite, then
   `μ.restrict (μ.sigmaFiniteSetWRT ν)ᶜ = ∞ • ν.restrict (μ.sigmaFiniteSetWRT ν)ᶜ`. As a consequence,
   that restriction is s-finite.
-
 * An instance showing that `μ.restrict μ.sigmaFiniteSet` is sigma-finite.
 * `restrict_compl_sigmaFiniteSet_eq_zero_or_top`: the measure `μ.restrict μ.sigmaFiniteSetᶜ` takes
   only two values: 0 and ∞ .
@@ -42,8 +44,7 @@ If `μ, ν` are two measures with `ν` s-finite, then there exists a set `s` suc
 
 ## References
 
-* [P. R. Halmos, *Measure theory*, 17.3 and 30.11][halmos1950measure]
-
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure theory_, 17.3 and 30.11]
 -/
 
 @[expose] public section
@@ -185,7 +186,7 @@ lemma sigmaFinite_restrict_sigmaFiniteSetWRT' (μ ν : Measure α) [IsFiniteMeas
     rw [Measure.restrict_apply' measurableSet_sigmaFiniteSetWRT', Set.compl_inter_self,
       Measure.restrict_apply' measurableSet_sigmaFiniteSetWRT']
     simp only [measure_empty, ENNReal.zero_lt_top, true_and]
-    refine (measure_mono Set.inter_subset_left).trans_lt ?_
+    grw [Set.inter_subset_left]
     rw [← Measure.restrict_apply' (measurableSet_sigmaFiniteSetGE _)]
     exact measure_spanningSets_lt_top _ _
   · simp only [Nat.pairEquiv_symm_apply, f, e]
@@ -236,8 +237,8 @@ lemma measure_eq_top_of_subset_compl_sigmaFiniteSetWRT'_of_measurableSet [IsFini
       (f := fun (_ : SigmaFinite (μ.restrict (μ.sigmaFiniteSetWRT' ν ∪ s))) ↦ _) ?_).trans ?_
     · have := sigmaFinite_restrict_sigmaFiniteSetWRT' μ ν
       infer_instance
-    · exact le_iSup₂ (f := fun s _ ↦ ⨆ (_ : SigmaFinite (μ.restrict _)), ν s)
-        (μ.sigmaFiniteSetWRT' ν ∪ s) (measurableSet_sigmaFiniteSetWRT'.union hs)
+    · grw [← le_iSup₂ _ ?_]
+      exact measurableSet_sigmaFiniteSetWRT'.union hs
   exact h_lt.not_ge h_le
 
 /-- For all sets `s` in `(μ.sigmaFiniteSetWRT ν)ᶜ`, if `ν s ≠ 0` then `μ s = ∞`. -/
@@ -278,8 +279,7 @@ lemma measure_eq_top_of_subset_compl_sigmaFiniteSetWRT [SFinite ν]
 lemma restrict_compl_sigmaFiniteSetWRT [SFinite ν] (hμν : μ ≪ ν) :
     μ.restrict (μ.sigmaFiniteSetWRT ν)ᶜ = ∞ • ν.restrict (μ.sigmaFiniteSetWRT ν)ᶜ := by
   ext s
-  rw [Measure.restrict_apply' measurableSet_sigmaFiniteSetWRT.compl,
-    Measure.smul_apply, smul_eq_mul,
+  rw [Measure.restrict_apply' measurableSet_sigmaFiniteSetWRT.compl, smul_apply, smul_eq_mul,
     Measure.restrict_apply' measurableSet_sigmaFiniteSetWRT.compl]
   by_cases hνs : ν (s ∩ (μ.sigmaFiniteSetWRT ν)ᶜ) = 0
   · rw [hνs, mul_zero]

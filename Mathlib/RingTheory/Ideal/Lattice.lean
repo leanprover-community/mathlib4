@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.RingTheory.Ideal.Defs
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The lattice of ideals in a ring
@@ -21,7 +22,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 -/
 
 public section
-
 
 universe u v w
 

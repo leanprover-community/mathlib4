@@ -6,9 +6,11 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Data.FunLike.IsApply
+public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Order.Hom.Basic
-public import Mathlib.Order.RelIso.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Relation isomorphisms form a group
@@ -19,8 +21,8 @@ is an abbreviation for `RelIso`, there is no need for an additional instance.
 
 ## TODO
 
-+ Rename the `mul_def`/`one_def` lemmas to `mul_eq_comp`/`one_eq_id`.
-+ Use the `IsMulApplyEqComp` and `IsOneApplyEqSelf` classes for `RelHom` and `RelIso`.
+* Rename the `mul_def`/`one_def` lemmas to `mul_eq_comp`/`one_eq_id`.
+* Use the `IsMulApplyEqComp` and `IsOneApplyEqSelf` classes for `RelHom` and `RelIso`.
 -/
 
 public section
@@ -105,8 +107,8 @@ variable [Preorder α]
 
 instance : Mul (α →o α) where mul f g := f.comp g
 instance : One (α →o α) where one := .id
-instance : IsMulApplyEqComp (α →o α) α where mul_apply_eq_comp _ _ _ := rfl
-instance : IsOneApplyEqSelf (α →o α) α where one_apply_eq_self _ := rfl
+instance : IsMulApplyEqComp (α →o α) where
+instance : IsOneApplyEqSelf (α →o α) where
 
 lemma mul_eq_comp (f g : α →o α) : (f * g : α →o α) = f.comp g := rfl
 lemma one_eq_id : (1 : α →o α) = .id := rfl

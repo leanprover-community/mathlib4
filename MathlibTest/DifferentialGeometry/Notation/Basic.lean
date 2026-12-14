@@ -1,5 +1,7 @@
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 set_option pp.unicode.fun true
 
@@ -411,7 +413,6 @@ info: MDifferentiableWithinAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSel
 /-- info: MDifferentiableOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E') f s : Prop -/
 #guard_msgs in
 #check MDiff[s] f
-
 
 -- Normed space to a field.
 variable {f : E → 𝕜} {s : Set E} {x : E}
@@ -1477,6 +1478,9 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `Unit`
 [Elab.DiffGeo.MDiff] 💥️ ContinuousLinearMap
   [Elab.DiffGeo.MDiff] Failed with error:
       `Unit` is not a space of continuous linear maps
+[Elab.DiffGeo.MDiff] 💥️ ContinuousAlternatingMap
+  [Elab.DiffGeo.MDiff] Failed with error:
+      `Unit` is not a space of continuous alternating maps
 [Elab.DiffGeo.MDiff] 💥️ RealInterval
   [Elab.DiffGeo.MDiff] Failed with error:
       `Unit` is not a coercion of a set to a type

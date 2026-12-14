@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.Group.BallSphere
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic structures on unit balls and spheres
 
@@ -19,13 +22,12 @@ from `NonUnitalSeminormedRing` to `NormedField`.
 
 @[expose] public section
 
-
 open Set Metric
 
 variable {𝕜 : Type*}
 
 /-!
-### Algebraic structures on `Metric.ball 0 1`
+## Algebraic structures on `Metric.ball 0 1`
 -/
 
 /-- Unit ball in a non-unital seminormed ring as a bundled `Subsemigroup`. -/
@@ -89,7 +91,7 @@ instance Metric.unitBall.instIsCancelMulZero [NonUnitalSeminormedRing 𝕜]
     [IsCancelMulZero 𝕜] : IsCancelMulZero (ball (0 : 𝕜) 1) where
 
 /-!
-### Algebraic instances for `Metric.closedBall 0 1`
+## Algebraic instances for `Metric.closedBall 0 1`
 -/
 
 /-- Closed unit ball in a non-unital seminormed ring as a bundled `Subsemigroup`. -/
@@ -98,6 +100,10 @@ def Subsemigroup.unitClosedBall (𝕜 : Type*) [NonUnitalSeminormedRing 𝕜] : 
   mul_mem' hx hy := by
     rw [mem_closedBall_zero_iff] at *
     exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) hx).trans hy)
+
+@[simp] lemma Subsemigroup.mem_unitClosedBall [NonUnitalSeminormedRing 𝕜] {x : 𝕜} :
+    x ∈ Subsemigroup.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
+  simp [Subsemigroup.unitClosedBall]
 
 instance Metric.unitClosedBall.instSemigroup [NonUnitalSeminormedRing 𝕜] :
     Semigroup (closedBall (0 : 𝕜) 1) :=
@@ -136,13 +142,11 @@ instance Metric.unitClosedBall.instSemigroupWithZero [NonUnitalSeminormedRing �
   mul_zero _ := Subtype.ext <| mul_zero _
 
 /-- Closed unit ball in a seminormed ring as a bundled `Submonoid`. -/
-def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 :=
-  { Subsemigroup.unitClosedBall 𝕜 with
-    carrier := closedBall 0 1
-    one_mem' := mem_closedBall_zero_iff.2 norm_one.le }
+def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 where
+  __ := Subsemigroup.unitClosedBall 𝕜
+  one_mem' := by simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-@[simp] lemma Submonoid.mem_unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
+@[simp] lemma Submonoid.mem_unitClosedBall [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
     x ∈ Submonoid.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
   simp [Submonoid.unitClosedBall]
 
@@ -177,7 +181,7 @@ instance Metric.unitClosedBall.instIsCancelMulZero [SeminormedRing 𝕜] [IsCanc
   Subtype.val_injective.isCancelMulZero _ rfl fun _ _ ↦ rfl
 
 /-!
-### Algebraic instances on the unit sphere
+## Algebraic instances on the unit sphere
 -/
 
 /-- Unit sphere in a seminormed ring (with strictly multiplicative norm) as a bundled
@@ -202,7 +206,8 @@ theorem Metric.unitSphere.coe_inv [NormedDivisionRing 𝕜] (x : sphere (0 : �
 
 instance Metric.unitSphere.instDiv [NormedDivisionRing 𝕜] : Div (sphere (0 : 𝕜) 1) where
   div x y := .mk (x / y) <| mem_sphere_zero_iff_norm.2 <| by
-    rw [norm_div, mem_sphere_zero_iff_norm.1 x.2, mem_sphere_zero_iff_norm.1 y.coe_prop, div_one]
+    rw [norm_div, mem_sphere_zero_iff_norm.1 x.property, mem_sphere_zero_iff_norm.1 y.coe_prop,
+      div_one]
 
 @[simp, norm_cast]
 protected theorem Metric.unitSphere.coe_div [NormedDivisionRing 𝕜] (x y : sphere (0 : 𝕜) 1) :
@@ -253,7 +258,7 @@ theorem unitSphereToUnits_apply_coe [NormedDivisionRing 𝕜] (x : sphere (0 : �
 
 theorem unitSphereToUnits_injective [NormedDivisionRing 𝕜] :
     Function.Injective (unitSphereToUnits 𝕜) := fun x y h =>
-  Subtype.ext <| by convert! congr_arg Units.val h
+  Subtype.ext <| by convert! congr($(h).val)
 
 instance Metric.unitSphere.instGroup [NormedDivisionRing 𝕜] : Group (sphere (0 : 𝕜) 1) :=
   fast_instance% unitSphereToUnits_injective.group (unitSphereToUnits 𝕜) (Units.ext rfl)
@@ -272,6 +277,6 @@ instance Metric.sphere.instContinuousMul [SeminormedRing 𝕜] [NormMulClass �
 
 instance Metric.sphere.instIsTopologicalGroup [NormedDivisionRing 𝕜] :
     IsTopologicalGroup (sphere (0 : 𝕜) 1) where
-  continuous_inv := (continuous_subtype_val.inv₀ ne_zero_of_mem_unit_sphere).subtype_mk _
+  continuous_inv := (continuous_subtypeVal.inv₀ ne_zero_of_mem_unit_sphere).subtype_mk _
 
 instance Metric.sphere.instCommGroup [NormedField 𝕜] : CommGroup (sphere (0 : 𝕜) 1) where
