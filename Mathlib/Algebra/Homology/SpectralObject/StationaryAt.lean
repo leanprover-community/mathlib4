@@ -23,15 +23,22 @@ namespace Abelian
 namespace SpectralObject
 
 variable {C ι κ : Type*} [Category C] [Abelian C] [Preorder ι]
-  (X : SpectralObject C ι)
-  {c : ℤ → ComplexShape κ} {r₀ : ℤ}
+
+
+class StationaryAt (X : SpectralObject C ι) {c : ℤ → ComplexShape κ} {r₀ : ℤ}
+    (data : SpectralSequenceDataCore ι c r₀) (pq : κ) : Prop where
+  exists_isZero₀ (X data pq) : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
+    IsZero ((X.H (data.deg pq + 1)).obj (mk₁ (homOfLE hij)))
+  exists_isZero₃ (X data pq) : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : data.i₃ (r₀ + k) pq ≤ i),
+    IsZero ((X.H (data.deg pq - 1)).obj (mk₁ (homOfLE hij)))
+
+variable (X : SpectralObject C ι) {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (data : SpectralSequenceDataCore ι c r₀)
 
-class StationaryAt (pq : κ) : Prop where
-  exists_isZero₀ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
-    IsZero ((X.H (data.deg pq + 1)).obj (mk₁ (homOfLE hij)))
-  exists_isZero₃ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : data.i₃ (r₀ + k) pq ≤ i),
-    IsZero ((X.H (data.deg pq - 1)).obj (mk₁ (homOfLE hij)))
+class Stationary where
+  stationaryAt (pq : κ) : X.StationaryAt data pq := by infer_instance
+
+attribute [instance] Stationary.stationaryAt
 
 section
 
@@ -141,6 +148,9 @@ instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (pq : ℕ × ℕ) :
     ⟨pq.1 + 1, fun i j hij hi ↦
       isZero₂_of_isFirstQuadrant _ _ _ _ _ (lt_of_lt_of_le (by simp; lia) hi)⟩
 
+instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] :
+    X.Stationary coreE₂CohomologicalNat where
+
 instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (pq : ℤ × ℤ) :
     X.StationaryAt coreE₂Cohomological pq where
   exists_isZero₀ := by
@@ -151,12 +161,18 @@ instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (pq : ℤ × ℤ) :
     exact ⟨k, fun i j hij hi ↦
       isZero₂_of_isFirstQuadrant _ _ _ _ _ (lt_of_lt_of_le (by simp; lia) hi)⟩
 
+instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] :
+    X.Stationary coreE₂Cohomological where
+
 instance (X : SpectralObject C EInt) [X.IsThirdQuadrant] (pq : ℕ × ℕ) :
     X.StationaryAt coreE₂HomologicalNat pq where
   exists_isZero₀ :=
     ⟨pq.1, fun i j hij hj ↦ isZero₂_of_isThirdQuadrant _ _ _ _ _ (hj.trans (by simp; lia))⟩
   exists_isZero₃ :=
     ⟨pq.2, fun i j hij hi ↦ isZero₁_of_isThirdQuadrant _ _ _ _ (lt_of_lt_of_le (by simp) hi) _⟩
+
+instance (X : SpectralObject C EInt) [X.IsThirdQuadrant] :
+    X.Stationary coreE₂HomologicalNat where
 
 end SpectralObject
 

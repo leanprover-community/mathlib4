@@ -361,7 +361,7 @@ example [Nonempty (α n)] : (X.reindexFilteredObject hdata n).IsStronglyConverge
 
 end
 
-instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
+instance (X : SpectralObject C EInt) [X.Stationary coreE₂Cohomological] (n : ℤ) :
     X.StronglyConvergesInDegree coreE₂CohomologicalCompatibility n where
   isIso_mapFourδ₂Toδ₁'_of_lt := by
     intro i pq hi hpq _ _ _ rfl rfl rfl h _ _ _ _ _ _
@@ -380,7 +380,11 @@ instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
     have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
     grind
   exists_isZero_obj_bot_le :=
-    ⟨1, by simp, X.isZero₁_of_isFirstQuadrant _ _ _ (by simp) _⟩
+    ⟨-X.stationaryPage coreE₂Cohomological ⟨n - 1, 0⟩, by simp,
+      X.stationaryPage_isZero₀ coreE₂Cohomological ⟨n - 1, 0⟩ n (by simp) _ _ _ (by simp; grind)⟩
+
+example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
+    X.StronglyConvergesInDegree coreE₂CohomologicalCompatibility n := inferInstance
 
 noncomputable example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
     (X.spectralSequence coreE₂Cohomological).VeryWeaklyConvergesToInDegree
