@@ -138,6 +138,14 @@ theorem isCyclic_of_card_dvd_prime {p : ℕ} [hp : Fact p.Prime]
   · exact isCyclic_of_prime_card h
 
 @[to_additive]
+theorem isCyclic_of_card_le_three [Finite α] (h : Nat.card α ≤ 3) : IsCyclic α := by
+  have := Nat.card_pos (α := α)
+  rcases (by omega : Nat.card α = 1 ∨ Nat.card α = 2 ∨ Nat.card α = 3) with h | h | h
+  · exact isCyclic_of_card_dvd_prime (p := 2) (h ▸ one_dvd 2)
+  · exact isCyclic_of_prime_card h
+  · exact isCyclic_of_prime_card h
+
+@[to_additive]
 theorem orderOf_eq_card_of_forall_mem_zpowers {g : α} (hx : ∀ x, x ∈ zpowers g) :
     orderOf g = Nat.card α := by
   rw [← Nat.card_zpowers, (zpowers g).eq_top_iff'.mpr hx, card_top]
