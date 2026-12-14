@@ -5,7 +5,9 @@ Authors: Ambrose Tang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Classification.Leaf
+public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
+
+import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 
 /-!
 # Attaching a leaf to `Aₙ`
@@ -73,11 +75,9 @@ private lemma addLeaf_A_end_eq_C (u : Fin n) (hu : u.val + 1 = n) :
 matrix. -/
 private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
     (hn : 2 ≤ n) (hab : a * b = 3) : ¬ (addLeaf (A n) u a b).IsFiniteCartan := fun h ↦ by
-  have := (isFiniteCartan_addLeaf_A_window (u.val - 1) 1 (by lia) (by simp; lia)
-    h).bonds_lt_four (1 : Fin 2).castSucc [(0 : Fin 2).castSucc, Fin.last 2] (by decide)
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, addLeaf_castSucc_castSucc,
-    addLeaf_castSucc_last, addLeaf_last_castSucc] at this
-  simp [A] at this
+  have := (isFiniteCartan_addLeaf_A_window (u.val - 1) (1 : Fin 2) (by lia) (by simp; lia)
+    h).sum_mul_lt_four_of_notMem (i := 1) (s := {0, 2}) (by decide)
+  simp [Finset.sum_insert, addLeaf_apply_apply, A] at this
   lia
 
 /-- Attaching a leaf to the end of `Aₙ` gives `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁`, `B₂` or `G₂`. -/
@@ -116,12 +116,9 @@ matrix. -/
 private lemma not_isFiniteCartan_addLeaf_A_interior_multiple {u : Fin n} {a b : ℤ}
     (hu0 : 0 < u.val) (hu1 : u.val + 1 < n) (hab : 2 ≤ a * b) :
     ¬ (addLeaf (A n) u a b).IsFiniteCartan := fun h ↦ by
-  have := (isFiniteCartan_addLeaf_A_window (u.val - 1) 1 (by lia) (by simp; lia)
-    h).bonds_lt_four (1 : Fin 3).castSucc
-      [(0 : Fin 3).castSucc, (2 : Fin 3).castSucc, Fin.last 3] (by decide)
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, addLeaf_castSucc_castSucc,
-    addLeaf_castSucc_last, addLeaf_last_castSucc] at this
-  simp [A] at this
+  have := (isFiniteCartan_addLeaf_A_window (u.val - 1) (1 : Fin 3) (by lia) (by simp; lia)
+    h).sum_mul_lt_four_of_notMem (i := 1) (s := {0, 2, 3}) (by decide)
+  simp [Finset.sum_insert, addLeaf_apply_apply, A] at this
   lia
 
 /-- Attaching a leaf to the second last index of `Aₙ` gives `Dₙ₊₁`, with the order of the indices
@@ -165,18 +162,16 @@ private lemma hasDynkinType_addLeaf_A_E (u : Fin n) (hu : u.val + 3 = n) (h2 : 2
 /-- If `5 ≤ u` and `u + 2 < n`, then `addLeaf (A n) u (-1) (-1)` contains `E₈⁽¹⁾`, so it is not a
 finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_A_affine_E8 {u : Fin n} (hu0 : 5 ≤ u.val)
-    (hu1 : u.val + 2 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
-  refine (isFiniteCartan_addLeaf_A_window (u.val - 5) (5 : Fin 8) (by lia) (by simp; lia)
-    h).mulVec_ne_zero injective_id (x := ![1, 2, 3, 4, 5, 6, 4, 2, 3]) (by decide) ?_
-  decide
+    (hu1 : u.val + 2 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦
+  ((isFiniteCartan_addLeaf_A_window (u.val - 5) (5 : Fin 8) (by lia) (by simp; lia)
+    h).mulVec_eq_zero_iff (x := ![1, 2, 3, 4, 5, 6, 4, 2, 3])).not.mpr (by decide) (by decide)
 
 /-- If `3 ≤ u` and `u + 3 < n`, then `addLeaf (A n) u (-1) (-1)` contains `E₇⁽¹⁾`, so it is not a
 finite Cartan matrix. -/
 private lemma not_isFiniteCartan_addLeaf_A_affine_E7 {u : Fin n} (hu0 : 3 ≤ u.val)
-    (hu1 : u.val + 3 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦ by
-  refine (isFiniteCartan_addLeaf_A_window (u.val - 3) (3 : Fin 7) (by lia) (by simp; lia)
-    h).mulVec_ne_zero injective_id (x := ![1, 2, 3, 4, 3, 2, 1, 2]) (by decide) ?_
-  decide
+    (hu1 : u.val + 3 < n) : ¬ (addLeaf (A n) u (-1) (-1)).IsFiniteCartan := fun h ↦
+  ((isFiniteCartan_addLeaf_A_window (u.val - 3) (3 : Fin 7) (by lia) (by simp; lia)
+    h).mulVec_eq_zero_iff (x := ![1, 2, 3, 4, 3, 2, 1, 2])).not.mpr (by decide) (by decide)
 
 /-! ### The induction step -/
 
@@ -194,8 +189,8 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
   obtain hend | hint : u.val + 1 = n ∨ u.val + 1 < n := by lia
   · exact hasDynkinType_addLeaf_A_end hend ha h
   obtain ⟨rfl, rfl⟩ | hm : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
-    grind [h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u), addLeaf_castSucc_last,
-      addLeaf_last_castSucc]
+    simpa using h.eq_neg_one_and_eq_neg_one_or_two_le_mul (i := u.castSucc) (j := Fin.last n)
+      (by simpa using ha)
   swap
   -- multiple bond at an interior index
   · exact (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm h).elim
