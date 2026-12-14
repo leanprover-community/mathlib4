@@ -36,7 +36,6 @@ We follow the proof from this reference.
 ## TODOs
 
 This file is still in active WIP
-
 -/
 
 namespace CategoryTheory.Inserter
@@ -123,6 +122,7 @@ of the presheaf from which we can extract the desired chain. -/
 Most of the time, this requires term annotations and rather boring grind-able proof obligations
 so we provide a small discharge tactic that handle all of these and
 elaborators to write terms more easily
+
 - `iio% i j` for `⟨i, …⟩ : Set.Iio j`,
 - `iic% i j` for `⟨i, _⟩ : Set.Iic j`. -/
 

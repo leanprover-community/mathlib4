@@ -36,9 +36,9 @@ example : (instPreadditiveOpposite C).preadditiveHasZeroMorphisms =
   with_reducible_and_instances rfl
 
 instance moduleEndLeft {X Y : C} : Module (End X)ᵐᵒᵖ (X ⟶ Y) where
-  smul_add _ _ _ := Preadditive.comp_add _ _ _ _ _ _
+  smul_add _ _ _ := Preadditive.comp_add ..
   smul_zero _ := Limits.comp_zero
-  add_smul _ _ _ := Preadditive.add_comp _ _ _ _ _ _
+  add_smul _ _ _ := Preadditive.add_comp ..
   zero_smul _ := Limits.zero_comp
 
 @[simp]
