@@ -559,22 +559,29 @@ lemma norm_le_linfty_opNorm [SeminormedAddCommGroup R] (A : Matrix m n R) :
   nnNorm_le_linfty_opNNNorm _
 
 open scoped Norms.Operator in
-lemma lipschitzWith_of_symm_linftyOp [SeminormedAddCommGroup R] :
-    LipschitzWith 1 (Matrix.of.symm : Matrix m n R → m → n → R) :=
+lemma lipschitzWith_row_linftyOp [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.row : Matrix m n R → m → n → R) :=
   (lipschitzWith_iff_norm_sub_le (C := 1)).2 fun A B ↦ by
     simp only [NNReal.coe_one, one_mul]
     exact norm_le_linfty_opNorm (A - B)
 
 open scoped Norms.Operator in
+lemma lipschitzWith_col_linftyOp [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.col : Matrix m n R → n → m → R) := by
+  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.swap ∘ Matrix.row := by
+    ext; rfl
+  simpa only [hcol, one_mul] using isometry_swap.lipschitzWith.comp lipschitzWith_row_linftyOp
+
+open scoped Norms.Operator in
 lemma antilipschitzWith_of_linftyOp [SeminormedAddCommGroup R] :
     AntilipschitzWith 1 (Matrix.of : (m → n → R) → Matrix m n R) :=
-  fun A B ↦ lipschitzWith_of_symm_linftyOp (of A) (of B)
+  fun A B ↦ lipschitzWith_row_linftyOp (of A) (of B)
 
 open scoped Norms.Operator in
 /-- This applies to the $`L_\infty` operator norm. -/
 protected theorem linftyOpProperSpace [SeminormedAddCommGroup R] [ProperSpace R] :
     ProperSpace (Matrix m n R) :=
-  lipschitzWith_of_symm_linftyOp.properSpace Matrix.ofHomeomorph.symm.isProperMap
+  lipschitzWith_row_linftyOp.properSpace Matrix.ofHomeomorph.symm.isProperMap
 
 scoped[Matrix.Norms.Operator] attribute [instance] Matrix.linftyOpProperSpace
 
@@ -859,22 +866,29 @@ lemma norm_le_frobenius_norm [SeminormedAddCommGroup R] (A : Matrix m n R) :
   nnNorm_le_frobenius_nnNorm _
 
 open scoped Norms.Frobenius in
-lemma lipschitzWith_of_symm_frobenius [SeminormedAddCommGroup R] :
-    LipschitzWith 1 (Matrix.of.symm : Matrix m n R → m → n → R) :=
+lemma lipschitzWith_row_frobenius [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.row : Matrix m n R → m → n → R) :=
   (lipschitzWith_iff_norm_sub_le (C := 1)).2 fun A B ↦ by
     simp only [NNReal.coe_one, one_mul]
     exact norm_le_frobenius_norm (A - B)
 
 open scoped Norms.Frobenius in
+lemma lipschitzWith_col_frobenius [SeminormedAddCommGroup R] :
+    LipschitzWith 1 (Matrix.col : Matrix m n R → n → m → R) := by
+  have hcol : (Matrix.col : Matrix m n R → n → m → R) = Function.swap ∘ Matrix.row := by
+    ext; rfl
+  simpa only [hcol, one_mul] using isometry_swap.lipschitzWith.comp lipschitzWith_row_frobenius
+
+open scoped Norms.Frobenius in
 lemma antilipschitzWith_of_frobenius [SeminormedAddCommGroup R] :
     AntilipschitzWith 1 (Matrix.of : (m → n → R) → Matrix m n R) :=
-  fun A B ↦ lipschitzWith_of_symm_frobenius (of A) (of B)
+  fun A B ↦ lipschitzWith_row_frobenius (of A) (of B)
 
 open scoped Norms.Frobenius in
 /-- This applies to the Frobenius norm. -/
 protected theorem frobeniusProperSpace [SeminormedAddCommGroup R] [ProperSpace R] :
     ProperSpace (Matrix m n R) :=
-  lipschitzWith_of_symm_frobenius.properSpace Matrix.ofHomeomorph.symm.isProperMap
+  lipschitzWith_row_frobenius.properSpace Matrix.ofHomeomorph.symm.isProperMap
 
 scoped[Matrix.Norms.Frobenius] attribute [instance] Matrix.frobeniusProperSpace
 

@@ -117,11 +117,25 @@ lemma continuous_matrixOf [TopologicalSpace α] {f : α → m → n → R} :
 @[fun_prop]
 alias ⟨_, Continuous.matrixOf⟩ := continuous_matrixOf
 
+lemma continuous_matrixRow [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).row) ↔ Continuous f := by
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixRow⟩ := continuous_matrixRow
+
+lemma continuous_matrixCol [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).col) ↔ Continuous f := by
+  simp_rw [← continuous_matrixRow, continuous_pi_iff]
+  rw [forall_comm]
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixCol⟩ := continuous_matrixCol
+
 /-- `Matrix.of` bundled as a homeomorphism. -/
 @[expose] def Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R where
   toEquiv := Matrix.of
-  continuous_toFun := continuous_matrixOf.2 continuous_id
-  continuous_invFun := continuous_matrixOf.1 continuous_id
 
 @[simp]
 lemma Matrix.coe_ofHomeomorph :
