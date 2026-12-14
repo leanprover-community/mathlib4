@@ -251,7 +251,6 @@ noncomputable def grIsoOfShortExact
       (parallelPair.ext (Arrow.leftFunc.mapIso e) (Arrow.rightFunc.mapIso e)) _).symm
         hS.gIsCokernel)
 
-
 @[reassoc]
 lemma πGr_grIsoOfShortExact_hom
     (e : Arrow.mk S.f ≅
