@@ -101,8 +101,8 @@ Given a finite basis, `trace R M` can be expanded using the backwards direction 
 -/
 def trace : (M →ₗ[R] M) →ₗ[R] R :=
   /- We use a `Finset M` as the index type to encapsulate the underlying basis since a general index
-  `ι : Type*` would need additional `DecidableEq` and `Fintype` instance arguments which can't be
-  put in the existential quantifier due to proof irrelevance. -/
+  `ι : Type*` would need additional `DecidableEq` and `Fintype` instance arguments (which can't be
+  put in the existential quantifier due to proof irrelevance). -/
   if H : ∃ s : Finset M, Nonempty (Basis s R M) then
     Matrix.traceLinearMap H.choose R R ∘ₗ toMatrix H.choose_spec.some H.choose_spec.some
   else 0
