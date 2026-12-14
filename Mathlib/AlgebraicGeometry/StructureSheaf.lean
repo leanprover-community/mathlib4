@@ -1120,10 +1120,10 @@ theorem comap_const (f : R →+* S) (U : Opens (PrimeSpectrum.Top R))
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- For an inclusion `i : V ⟶ U` between open sets of the prime spectrum of `R`, the comap of the
-identity from `OO_X(U)` to `OO_X(V)` equals as the restriction map of the structure sheaf.
+identity from `𝒪ₓ(U)` to `𝒪ₓ(V)` equals as the restriction map of the structure sheaf.
 
-This is a generalization of the fact that, for fixed `U`, the comap of the identity from `OO_X(U)`
-to `OO_X(U)` is the identity.
+This is a generalization of the fact that, for fixed `U`, the comap of the identity from `𝒪ₓ(U)`
+to `𝒪ₓ(U)` is the identity.
 -/
 theorem comap_id_eq_map (U V : Opens (PrimeSpectrum.Top R)) (iVU : V ⟶ U) :
     (comap (RingHom.id R) U V fun _ hpV => leOfHom iVU hpV) =
