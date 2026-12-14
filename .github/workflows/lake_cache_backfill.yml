@@ -121,8 +121,9 @@ jobs:
             # The consume checks can fail after a successful upload.
             cached "$head" || { echo '::warning::No published cache for this batch.'; exit 0; }
             last="$head^"
-            # At most ten missing commits plus the older cached endpoint.
-            from="$(first_cached --skip=1 --max-count=11 "$head")"
+            # Allow one full Bors batch (max_batch_size in bors.toml).
+            # Skip the published head and look for the previous cached endpoint.
+            from="$(first_cached --skip=1 --max-count=16 "$head")"
             if [[ -z "$from" ]]; then
               echo '::warning::No cached endpoint within the automatic limit. Use manual backfill.'
               exit 0
