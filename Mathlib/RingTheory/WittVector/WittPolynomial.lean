@@ -139,12 +139,12 @@ theorem wittPolynomial_zmod_self (n : ℕ) :
   rw [map_mul, expand_C, map_pow, map_natCast, map_pow, expand_X, ← pow_mul, ← pow_succ',
     Nat.sub_add_comm (Finset.mem_range_succ_iff.1 hk)]
 
-theorem vars_wittPolynomial [hp : NeZero p] [CharZero R] (n : ℕ) :
+theorem vars_wittPolynomial [CharZero R] (n : ℕ) :
     (wittPolynomial p R n).vars = range (n + 1) := by
   unfold wittPolynomial
   set mn := fun i : Nat => monomial (Finsupp.single i (p ^ (n - i))) ((p : R) ^ i)
   have hm (i : Nat) : (mn i).vars = {i} :=
-    vars_monomial_single i (pow_ne_zero _ hp.out) (mod_cast (Nat.pow_pos hp.pos).ne')
+    vars_monomial_single i (pow_ne_zero _ hp.out.ne_zero) (mod_cast (Nat.pow_pos hp.out.pos).ne')
   rw [vars_sum_of_disjoint _ mn (by simp [Pairwise, hm])]
   simp [hm]
 
