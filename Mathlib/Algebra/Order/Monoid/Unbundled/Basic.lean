@@ -688,8 +688,8 @@ theorem lt_mul_of_one_lt_of_lt' [MulRightMono α] (ha : 1 < a) (hbc : b < c) : b
 
 /-- Assumes right covariance.
 The lemma assuming left covariance is `Left.one_le_mul`. -/
-@[to_additive Right.add_nonneg /-- Assumes left covariance.
-The lemma assuming right covariance is `Left.add_nonneg`. -/]
+@[to_additive Right.add_nonneg /-- Assumes right covariance.
+The lemma assuming left covariance is `Left.add_nonneg`. -/]
 theorem Right.one_le_mul [MulRightMono α] (ha : 1 ≤ a) (hb : 1 ≤ b) : 1 ≤ a * b :=
   le_mul_of_one_le_of_le ha hb
 
