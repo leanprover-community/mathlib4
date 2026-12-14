@@ -58,6 +58,8 @@ namespace Equiv
 
 variable {α : Sort u} {β : Sort v} (f : α ≃ β)
 
+-- TODO: the second example in the following docstring, marked as an error, now succeeds, so the
+-- stated problem with the coercion may be gone. This should be looked at.
 /-- Convert an `α ≃ β` to `α ↪ β`.
 
 This is also available as a coercion `Equiv.coeEmbedding`.
