@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
+import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.Ideal.Basis
 
@@ -126,6 +127,9 @@ theorem Basis.isUnimodular_iff_isCoprime (b : Basis (Fin 2) R M) :
   simp [b.isUnimodular_iff_exists_sum_repr_eq_one, Fin.exists_fin_succ_pi, Finsupp.sum_fintype,
     IsCoprime, mul_comm]
 
+theorem Basis.isUnimodular_of_isUnit_repr {i : ι} (h : IsUnit <| b.repr v i) : IsUnimodular R v :=
+  isUnimodular_of_apply_eq_one (f := h.unit⁻¹ • b.coord i) <| by simp [Units.smul_def]
+
 end CommSemiring
 
 section CommRing
@@ -144,5 +148,55 @@ theorem IsUnimodular.exists_basis_zero_eq (h : IsUnimodular R v) (b : Basis (Fin
   exact ⟨b.map <| g.val.toLinearEquiv b <| by simp, by simpa [b.ext_elem_iff] using hg⟩
 
 end CommRing
+
+section Semifield
+
+variable [Semifield F] [AddCommMonoid M] [Module F M] [Projective F M] {v : M}
+
+theorem isUnimodular_iff_ne_zero : IsUnimodular F v ↔ v ≠ 0 :=
+  ⟨IsUnimodular.ne_zero, Projective.exists_dual_eq_one F⟩
+
+end Semifield
+
+section Pi
+
+variable [CommSemiring R] {v : ι → R}
+
+theorem isUnimodular_iff_exists_dotProduct_eq_one [Fintype ι] :
+    IsUnimodular R v ↔ ∃ c : ι → R, v ⬝ᵥ c = 1 := by
+  simp [Pi.basisFun R ι |>.isUnimodular_iff_exists_sum_repr_eq_one, Finsupp.sum_fintype, dotProduct]
+
+alias ⟨IsUnimodular.exists_dotProduct_eq_one, _⟩ := isUnimodular_iff_exists_dotProduct_eq_one
+
+theorem isUnimodular_iff_span_eq_top [Finite ι] : IsUnimodular R v ↔ Ideal.span (Set.range v) = ⊤ :=
+  Pi.basisFun .. |>.isUnimodular_iff_span_repr_eq_top
+
+alias ⟨IsUnimodular.span_eq_top, _⟩ := isUnimodular_iff_span_eq_top
+
+theorem isUnimodular_iff_isCoprime {v : Fin 2 → R} : IsUnimodular R v ↔ IsCoprime (v 0) (v 1) :=
+  Pi.basisFun .. |>.isUnimodular_iff_isCoprime
+
+alias ⟨IsUnimodular.isCoprime, _⟩ := isUnimodular_iff_isCoprime
+
+theorem isUnimodular_of_isUnit {i : ι} (h : IsUnit <| v i) : IsUnimodular R v :=
+  isUnimodular_of_apply_eq_one (f := h.unit⁻¹ • .proj i) <| by simp [Units.smul_def]
+
+theorem IsUnimodular.comp' [Finite ι] [CommSemiring A] {f : R →+* A} (h : IsUnimodular R v) :
+    IsUnimodular A <| f ∘ v := by
+  rw [isUnimodular_iff_span_eq_top, Set.range_comp, ← Ideal.map_span, h.span_eq_top, Ideal.map_top]
+
+variable [Semifield F] [CommSemiring A] {f : F →+* A} {v : ι → F}
+
+theorem IsUnimodular.comp (h : IsUnimodular F v) : IsUnimodular A <| f ∘ v :=
+  Function.ne_iff.mp h.ne_zero |>.elim fun _ h' ↦ isUnimodular_of_isUnit <| h'.isUnit.map f
+
+@[simp]
+theorem isUnimodular_comp_iff [Nontrivial A] : IsUnimodular A (f ∘ v) ↔ IsUnimodular F v :=
+  ⟨fun h ↦ Function.ne_iff.mp h.ne_zero |>.elim
+    fun _ h' ↦ isUnimodular_of_isUnit <| Ne.isUnit <| ne_zero_of_map h', .comp⟩
+
+alias ⟨IsUnimodular.of_comp, _⟩ := isUnimodular_comp_iff
+
+end Pi
 
 end Module
