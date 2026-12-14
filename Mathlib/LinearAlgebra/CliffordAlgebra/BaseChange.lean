@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 public import Mathlib.LinearAlgebra.QuadraticForm.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The base change of a clifford algebra
 
@@ -20,7 +23,7 @@ In this file we show the isomorphism
   `CliffordAlgebra.ofBaseChange A Q`.
 
 This covers a more general case of the complexification of clifford algebras (as described in §2.2
-of https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf), where ℂ and ℝ are replaced by an
+of {url}`https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf`), where ℂ and ℝ are replaced by an
 `R`-algebra `A` (where `2 : R` is invertible).
 
 We show the additional results:
@@ -175,7 +178,7 @@ theorem ofBaseChange_comp_toBaseChange (Q : QuadraticForm R V) :
   congr($(ofBaseChange_comp_toBaseChange A Q) x)
 
 /-- Base-changing the vector space of a clifford algebra is isomorphic as an A-algebra to
-base-changing the clifford algebra itself; $<|Cℓ(A ⊗_R V, Q_A) ≅ A ⊗_R Cℓ(V, Q)<|$.
+base-changing the clifford algebra itself; $`<|Cℓ(A ⊗_R V, Q_A) ≅ A ⊗_R Cℓ(V, Q)<|`.
 
 This is `CliffordAlgebra.toBaseChange` and `CliffordAlgebra.ofBaseChange` as an equivalence. -/
 @[simps!]
