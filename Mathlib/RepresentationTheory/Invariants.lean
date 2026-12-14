@@ -79,6 +79,11 @@ def invariants : Submodule k V where
   add_mem' hv hw g := by simp only [hv g, hw g, map_add]
   smul_mem' r v hv g := by simp only [hv g, map_smulₛₗ, RingHom.id_apply]
 
+/-- The restricted `k`-module structure on the invariants submodule, registered at priority 1100.
+At `k = ℤ` this wins over `AddCommGroup.toIntModule`, keeping the inferred `Module ℤ` instance on
+`↥(invariants ρ)` uniform with the general-`k` default (both are `Submodule.module`). -/
+instance (priority := 1100) invariantsModule : Module k ↥(invariants ρ) := Submodule.module _
+
 @[simp]
 theorem mem_invariants (v : V) : v ∈ invariants ρ ↔ ∀ g : G, ρ g v = v := by rfl
 
