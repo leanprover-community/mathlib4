@@ -16,7 +16,7 @@ set_option doc.verso.suggestions false
 # Connections between `TensorProduct` and `Matrix`
 
 This file contains results about the matrices corresponding to maps between tensor product types,
-where the correspondence is induced by `Basis.tensorProduct`
+where the correspondence is induced by `Module.Basis.tensorProduct`
 
 Notably, `TensorProduct.toMatrix_map` shows that taking the tensor product of linear maps is
 equivalent to taking the Kronecker product of their matrix representations.

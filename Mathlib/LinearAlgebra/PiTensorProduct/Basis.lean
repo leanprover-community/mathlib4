@@ -38,7 +38,7 @@ open scoped Classical in
 is a basis for every `i` in `ι`, then `fun (p : Π i, κ i) ↦ ⨂ₜ[R] i, b i (p i)` is a basis
 of `⨂[R] i, M i`.
 -/
-noncomputable def Basis.piTensorProduct [Finite ι] (b : Π i, Basis (κ i) R (M i)) :
+noncomputable def Module.Basis.piTensorProduct [Finite ι] (b : Π i, Basis (κ i) R (M i)) :
     Basis (Π i, κ i) R (⨂[R] i, M i) :=
   haveI := Fintype.ofFinite ι
   Finsupp.basisSingleOne.map
@@ -47,15 +47,15 @@ noncomputable def Basis.piTensorProduct [Finite ι] (b : Π i, Basis (κ i) R (M
       Finsupp.lcongr (Equiv.refl _) (constantBaseRingEquiv _ R).toLinearEquiv).symm
 
 @[simp]
-theorem Basis.piTensorProduct_repr_tprod_apply [Fintype ι] (b : Π i, Basis (κ i) R (M i))
+theorem Module.Basis.piTensorProduct_repr_tprod_apply [Fintype ι] (b : Π i, Basis (κ i) R (M i))
     (x : Π i, M i) (p : Π i, κ i) :
     (Basis.piTensorProduct b).repr (tprod R x) p = ∏ i : ι, (b i).repr (x i) (p i) := by
   rw [piTensorProduct, Subsingleton.elim (Fintype.ofFinite ι) ‹_›]
   simp
 
 @[simp]
-theorem Basis.piTensorProduct_apply [Finite ι] (b : Π i, Basis (κ i) R (M i)) (p : Π i, κ i) :
-    Basis.piTensorProduct b p = ⨂ₜ[R] i, (b i) (p i) := by
+theorem Module.Basis.piTensorProduct_apply [Finite ι] (b : Π i, Basis (κ i) R (M i))
+    (p : Π i, κ i) : Basis.piTensorProduct b p = ⨂ₜ[R] i, (b i) (p i) := by
   have := Fintype.ofFinite ι
   classical
   refine (Basis.piTensorProduct b).ext_elem (fun q ↦ ?_)
@@ -65,3 +65,9 @@ instance PiTensorProduct.instFree [Finite ι] [∀ i, Free R (M i)] : Free R (�
   Free.of_basis (Basis.piTensorProduct fun i ↦ Free.chooseBasis R (M i))
 
 end PiTensorProduct
+
+@[deprecated (since := "2026-12-14")] alias Basis.piTensorProduct := Module.Basis.piTensorProduct
+@[deprecated (since := "2026-12-14")]
+alias Basis.piTensorProduct_repr_tprod_apply := Module.Basis.piTensorProduct_repr_tprod_apply
+@[deprecated (since := "2026-12-14")]
+alias Basis.piTensorProduct_apply := Module.Basis.piTensorProduct_apply

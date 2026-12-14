@@ -117,14 +117,18 @@ variable [Finite ι]
 -- Not sure whether this is true for free modules over a commutative ring
 /-- A vector space over a field is isomorphic to its dual if and only if it is finite-dimensional:
   a consequence of the Erdős-Kaplansky theorem. -/
-theorem Basis.linearEquiv_dual_iff_finiteDimensional [Field K] [AddCommGroup V] [Module K V] :
-    Nonempty (V ≃ₗ[K] Dual K V) ↔ FiniteDimensional K V := by
+theorem Module.nonempty_linearEquiv_dual_iff_finiteDimensional [Field K] [AddCommGroup V]
+    [Module K V] : Nonempty (V ≃ₗ[K] Dual K V) ↔ FiniteDimensional K V := by
   refine ⟨fun ⟨e⟩ ↦ ?_, fun h ↦ ⟨(Module.Free.chooseBasis K V).toDualEquiv⟩⟩
   rw [FiniteDimensional, ← Module.rank_lt_aleph0_iff]
   by_contra!
   apply (lift_rank_lt_rank_dual this).ne
   have := e.lift_rank_eq
   rwa [lift_umax, lift_id'.{uV}] at this
+
+@[deprecated (since := "2026-12-14")]
+alias Basis.linearEquiv_dual_iff_finiteDimensional :=
+  Module.nonempty_linearEquiv_dual_iff_finiteDimensional
 
 theorem Module.Basis.dual_rank_eq (b : Basis ι R M) :
     Module.rank R (Dual R M) = Cardinal.lift.{uR, uM} (Module.rank R M) := by

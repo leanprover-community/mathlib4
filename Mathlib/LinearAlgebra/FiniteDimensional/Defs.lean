@@ -116,7 +116,7 @@ noncomputable def fintypeBasisIndex {ι : Type*} [FiniteDimensional K V] (b : Ba
     Fintype ι :=
   @Fintype.ofFinite _ (Module.Finite.finite_basis b)
 
-/-- If a vector space is `FiniteDimensional`, `Basis.ofVectorSpace` is indexed by
+/-- If a vector space is `FiniteDimensional`, `Module.Basis.ofVectorSpace` is indexed by
   a finite type. -/
 noncomputable instance [FiniteDimensional K V] : Fintype (Basis.ofVectorSpaceIndex K V) :=
   fintypeBasisIndex (Basis.ofVectorSpace K V)

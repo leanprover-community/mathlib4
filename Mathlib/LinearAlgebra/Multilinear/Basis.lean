@@ -39,9 +39,7 @@ theorem Module.Basis.ext_multilinear [Finite ι] {f g : (Π i, M i) →ₘₛₗ
   simp_rw [(e _).repr_symm_apply, Finsupp.linearCombination_apply, Finsupp.sum,
     map_sum_finset, map_smul_univ, h]
 
-namespace Basis
-
-open Module
+namespace Module.Basis
 
 variable {κ : ι → Type*} (b : (i : ι) → Basis (κ i) R (M i))
   {ι' N : Type*} [AddCommMonoid N] [Module R N] (b' : Basis ι' R N)
@@ -71,4 +69,10 @@ theorem multilinearMap_apply_apply (ii : (Π i, κ i) × ι') (v) :
     Basis.multilinearMap b b' ii v = (∏ i, (b i).repr (v i) (ii.1 i)) • b' ii.2 := by
   simp [Basis.multilinearMap_apply]
 
-end Basis
+end Module.Basis
+
+@[deprecated (since := "2026-12-14")] alias Basis.multilinearMap := Module.Basis.multilinearMap
+@[deprecated (since := "2026-12-14")]
+alias Basis.multilinearMap_apply := Module.Basis.multilinearMap_apply
+@[deprecated (since := "2026-12-14")]
+alias Basis.multilinearMap_apply_apply := Module.Basis.multilinearMap_apply_apply

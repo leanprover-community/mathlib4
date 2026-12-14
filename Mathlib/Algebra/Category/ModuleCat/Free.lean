@@ -158,7 +158,7 @@ end Span
 /-- In a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`, given bases for `X₁` and `X₃`
 indexed by `ι` and `ι'` respectively, we get a basis for `X₂` indexed by `ι ⊕ ι'`. -/
 noncomputable
-def Basis.ofShortExact
+def _root_.Module.Basis.ofShortExact
     (bN : Basis ι R S.X₁) (bP : Basis ι' R S.X₃) : Basis (ι ⊕ ι') R S.X₂ :=
   Basis.mk (linearIndependent_shortExact hS' bN.linearIndependent bP.linearIndependent)
     (span_rightExact hS'.exact (le_of_eq (bN.span_eq.symm)) (le_of_eq (bP.span_eq.symm)) hS'.epi_g)
@@ -190,5 +190,7 @@ theorem free_shortExact_finrank_add {n p : ℕ} [Module.Free R S.X₁] [Module.F
   apply finrank_eq_of_rank_eq
   rw [free_shortExact_rank_add hS', ← hN, ← hP]
   simp only [Nat.cast_add, finrank_eq_rank]
+
+@[deprecated (since := "2026-12-14")] alias Basis.ofShortExact := Module.Basis.ofShortExact
 
 end ModuleCat

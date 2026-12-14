@@ -50,7 +50,8 @@ variable [DivisionRing K]
 variable [AddCommGroup V] [Module K V]
 variable [AddCommGroup V₁] [Module K V₁]
 
-/-- If a vector space has a finite dimension, the index set of `Basis.ofVectorSpace` is finite. -/
+/-- If a vector space has a finite dimension, the index set of `Module.Basis.ofVectorSpace` is
+finite. -/
 theorem Module.Basis.finite_ofVectorSpaceIndex_of_rank_lt_aleph0 (h : Module.rank K V < ℵ₀) :
     (Basis.ofVectorSpaceIndex K V).Finite :=
   (Basis.ofVectorSpace K V).setFinite_index_of_rank_lt_aleph0 h

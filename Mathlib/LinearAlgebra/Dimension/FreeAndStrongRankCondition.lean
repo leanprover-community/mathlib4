@@ -34,7 +34,7 @@ The `ι` indexed basis on `V`, where `ι` is an empty type and `V` is zero-dimen
 
 See also `Module.finBasis`.
 -/
-noncomputable def Basis.ofRankEqZero [Module.Free K V] {ι : Type*} [IsEmpty ι]
+noncomputable def Module.Basis.ofRankEqZero [Module.Free K V] {ι : Type*} [IsEmpty ι]
     (hV : Module.rank K V = 0) : Basis ι K V :=
   haveI : Subsingleton V := by
     obtain ⟨_, b⟩ := Module.Free.exists_basis (R := K) (M := V)
@@ -43,8 +43,12 @@ noncomputable def Basis.ofRankEqZero [Module.Free K V] {ι : Type*} [IsEmpty ι]
   Basis.empty _
 
 @[simp]
-theorem Basis.ofRankEqZero_apply [Module.Free K V] {ι : Type*} [IsEmpty ι]
+theorem Module.Basis.ofRankEqZero_apply [Module.Free K V] {ι : Type*} [IsEmpty ι]
     (hV : Module.rank K V = 0) (i : ι) : Basis.ofRankEqZero hV i = 0 := rfl
+
+@[deprecated (since := "2026-12-14")] alias Basis.ofRankEqZero := Module.Basis.ofRankEqZero
+@[deprecated (since := "2026-12-14")]
+alias Basis.ofRankEqZero_apply := Module.Basis.ofRankEqZero_apply
 
 theorem le_rank_iff_exists_linearIndependent [Module.Free K V] {c : Cardinal} :
     c ≤ Module.rank K V ↔ ∃ s : Set V, #s = c ∧ LinearIndepOn K id s := by

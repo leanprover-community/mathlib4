@@ -189,7 +189,7 @@ lemma Module.Free.trans {R S M : Type*} [CommSemiring R] [Semiring S] [Algebra R
 
 /-! TODO: move this section to an earlier file. -/
 
-namespace Basis
+namespace Module.Basis
 
 variable {R M n : Type*}
 variable [DecidableEq n]
@@ -206,7 +206,10 @@ theorem equivFun_symm_single [Finite n] (b : Basis n R M) (i : n) :
   cases nonempty_fintype n
   simp [Pi.single_apply]
 
-end Basis
+end Module.Basis
+
+@[deprecated (since := "2026-12-14")]
+alias Basis.equivFun_symm_single := Module.Basis.equivFun_symm_single
 
 section Algebra
 

@@ -327,7 +327,7 @@ theorem Orthonormal.comp_linearIsometryEquiv {v : ι → E} (hv : Orthonormal �
     Orthonormal 𝕜 (f ∘ v) :=
   hv.comp_linearIsometry f.toLinearIsometry
 
-/-- A linear isometric equivalence, applied with `Basis.map`, preserves the property of being
+/-- A linear isometric equivalence, applied with `Module.Basis.map`, preserves the property of being
 orthonormal. -/
 theorem Orthonormal.mapLinearIsometryEquiv {v : Basis ι 𝕜 E} (hv : Orthonormal 𝕜 v)
     (f : E ≃ₗᵢ[𝕜] E') : Orthonormal 𝕜 (v.map f.toLinearEquiv) :=

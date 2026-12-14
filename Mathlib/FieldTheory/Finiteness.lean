@@ -47,7 +47,7 @@ noncomputable def fintypeBasisIndex {ι : Type*} [IsNoetherian K V] (b : Basis �
   Fintype.ofFinite ι
 
 /-- In a Noetherian module over a division ring,
-`Basis.ofVectorSpace` is indexed by a finite type. -/
+`Module.Basis.ofVectorSpace` is indexed by a finite type. -/
 noncomputable instance [IsNoetherian K V] : Fintype (Basis.ofVectorSpaceIndex K V) :=
   fintypeBasisIndex (Basis.ofVectorSpace K V)
 

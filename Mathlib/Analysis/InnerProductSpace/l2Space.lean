@@ -52,7 +52,8 @@ We also define a _predicate_ `IsHilbertSum 𝕜 G V`, where `V : Π i, G i →�
   `LinearAlgebra.Basis`.
 
 * `HilbertBasis.mk`: Make a Hilbert basis of `E` from an orthonormal family `v : ι → E` of vectors
-  in `E` whose span is dense.  This parallels the definition `Basis.mk` in `LinearAlgebra.Basis`.
+  in `E` whose span is dense.  This parallels the definition `Module.Basis.mk` in
+  `LinearAlgebra.Basis`.
 * `HilbertBasis.mkOfOrthogonalEqBot`: Make a Hilbert basis of `E` from an orthonormal family
   `v : ι → E` of vectors in `E` whose span has trivial orthogonal complement.
 

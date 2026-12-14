@@ -40,7 +40,7 @@ variable [Ring k] [Module k V] (b : AffineBasis ι k P)
 /-- Given an affine basis `p`, and a family of points `q : ι' → P`, this is the matrix whose
 rows are the barycentric coordinates of `q` with respect to `p`.
 
-It is an affine equivalent of `Basis.toMatrix`. -/
+It is an affine equivalent of `Module.Basis.toMatrix`. -/
 noncomputable def toMatrix {ι' : Type*} (q : ι' → P) : Matrix ι' ι k :=
   fun i j => b.coord j (q i)
 

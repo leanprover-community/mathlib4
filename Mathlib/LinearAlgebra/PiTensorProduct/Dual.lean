@@ -85,8 +85,8 @@ theorem dualDistrib_dualDistribInvOfBasis_left_inverse [Finite ι] [∀ i, Finit
   have := Fintype.ofFinite ι
   have := fun i => Fintype.ofFinite (κ i)
   classical
-  refine (Basis.piTensorProduct b).dualBasis.ext (fun p ↦ ?_)
-  refine (Basis.piTensorProduct b).ext (fun q ↦ ?_)
+  refine (Module.Basis.piTensorProduct b).dualBasis.ext (fun p ↦ ?_)
+  refine (Module.Basis.piTensorProduct b).ext (fun q ↦ ?_)
   simp [Finsupp.single_apply, Fintype.prod_ite_zero, ← funext_iff]
 
 theorem dualDistrib_dualDistribInvOfBasis_right_inverse [Finite ι] [∀ i, Finite (κ i)]
@@ -95,8 +95,8 @@ theorem dualDistrib_dualDistribInvOfBasis_right_inverse [Finite ι] [∀ i, Fini
   have := Fintype.ofFinite ι
   have := fun i => Fintype.ofFinite (κ i)
   classical
-  refine (Basis.piTensorProduct (fun i => (b i).dualBasis)).ext (fun p ↦ ?_)
-  refine (Basis.piTensorProduct (fun i => (b i).dualBasis)).ext_elem (fun q ↦ ?_)
+  refine (Module.Basis.piTensorProduct (fun i => (b i).dualBasis)).ext (fun p ↦ ?_)
+  refine (Module.Basis.piTensorProduct (fun i => (b i).dualBasis)).ext_elem (fun q ↦ ?_)
   simp [Finsupp.single_apply, Fintype.prod_ite_zero, ← funext_iff]
 
 /-- A linear equivalence between `⨂[R] i, Dual R (M i)` and `Dual R (⨂[R] i, M i)`
