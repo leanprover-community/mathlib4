@@ -155,12 +155,9 @@ theorem vars_wittPolynomial [hp : NeZero p] [CharZero R] (n : ℕ) :
 alias wittPolynomial_vars := vars_wittPolynomial
 
 theorem vars_wittPolynomial_subset (n : ℕ) : (wittPolynomial p R n).vars ⊆ range (n + 1) := by
-  obtain _ | _ := subsingleton_or_nontrivial R
-  · rw [Subsingleton.elim (W n) 0, vars_0]
-    apply empty_subset
   grw [wittPolynomial_eq_sum_C_mul_X_pow, vars_sum_subset, biUnion_subset_iff_forall_subset]
   intro i hi
-  grw [vars_mul, vars_C, vars_pow, vars_X, empty_union, singleton_subset_iff]
+  grw [vars_mul, vars_C, vars_pow, vars_X_subset, empty_union, singleton_subset_iff]
   exact hi
 
 @[deprecated (since := "2026-12-09")]
