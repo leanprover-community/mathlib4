@@ -4449,6 +4449,7 @@ public import Mathlib.Data.Nat.Factors
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Nat.Fib.Zeckendorf
 public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Nat.FoundationalLibraryNote
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.GCD.BigOperators
 public import Mathlib.Data.Nat.GCD.Prime
