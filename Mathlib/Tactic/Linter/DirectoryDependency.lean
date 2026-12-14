@@ -12,6 +12,9 @@ public meta import Lean.Message
 
 meta import Lean.Data.Json.FromToJson.Extra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 -- This file is imported by the Header linter, hence has no mathlib imports.
 
 /-! # The `directoryDependency` linter
@@ -76,7 +79,8 @@ public register_option linter.directoryDependency : Bool := {
 
 namespace DirectoryDependency
 
-/-- `NamePrefixRel` is a datatype for storing relations between name prefixes.
+/--
+`NamePrefixRel` is a datatype for storing relations between name prefixes.
 
 That is, `R : NamePrefixRel` is supposed to answer given names `(n₁, n₂)` whether there are any
 prefixes `n₁'` of `n₁` and `n₂'` of `n₂` such that `n₁' R n₂'`.
@@ -114,7 +118,8 @@ def find (r : NamePrefixRel) (n₁ n₂ : Name) : Option (Name × Name) :=
       else
         none
 
-/-- Get a prefix of `n₁` that is related to any prefix of the names in `ns`; return the prefixes.
+/--
+Get a prefix of `n₁` that is related to any prefix of the names in `ns`; return the prefixes.
 
 This should be more efficient than iterating over all names in `ns` and calling `find`,
 since it doesn't need to worry about overlapping prefixes.
@@ -157,7 +162,8 @@ end NamePrefixRel
 -- Future: enforce that allowed and forbidden keys are disjoint
 -- Future: move further directories to use this allow-list instead of the blocklist
 
-/-- `allowedImportDirs` relates module prefixes, specifying that modules with the first prefix
+/--
+`allowedImportDirs` relates module prefixes, specifying that modules with the first prefix
 are only allowed to import modules in the second directory.
 For directories which are low in the import hierarchy, this opt-out approach is both more ergonomic
 (fewer updates needed) and needs less configuration.
@@ -188,7 +194,7 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   -- TODO: reduce this dependency by upstreaming `Data.String.Defs to batteries
   (`Mathlib.Util.FormatTable, `Mathlib.Data.String.Defs),
 
-  (`Mathlib.Lean, `Batteries.Tactic.Lint),
+  (`Mathlib.Lean, `Batteries.Linter),
   (`Mathlib.Lean, `Batteries.CodeAction),
   -- TODO: should this be minimised further?
   (`Mathlib.Lean.Meta.CongrTheorems, `Batteries),
@@ -252,6 +258,8 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Logic, `Mathlib.Tactic),
   (`Mathlib.Logic.Fin.Rotate, `Mathlib.Algebra.Group.Fin.Basic),
   (`Mathlib.Logic, `Mathlib.Algebra.Notation),
+  -- `Mathlib.Algebra.HierarchyDesign` only contains library notes.
+  (`Mathlib.Logic, `Mathlib.Algebra.HierarchyDesign),
   (`Mathlib.Logic, `Mathlib.Algebra.NeZero),
   (`Mathlib.Logic, `Mathlib.Algebra.Order),
   (`Mathlib.Logic, `Mathlib.Data),
@@ -282,12 +290,14 @@ def allowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Testing, `Mathlib.Util),
 ]
 
-/-- The path to the configuration file for `forbiddenImportDirs`, relative to `srcDir`. This is
+/--
+The path to the configuration file for `forbiddenImportDirs`, relative to `srcDir`. This is
 `{srcDir}/scripts/forbiddenDirs.json`.
 
 Each key names a module prefix; modules matching that prefix may not import modules matching any
 of the prefixes in the corresponding list. Exceptions to these rules live in
-`overrideAllowedImportDirs` below. -/
+`overrideAllowedImportDirs` below.
+-/
 def forbiddenDirsPath (srcDir : System.FilePath) : System.FilePath :=
   srcDir / "scripts" / "forbiddenDirs.json"
 
@@ -332,6 +342,7 @@ outside `Mathlib/Algebra/Notation.lean`.
 -/
 def overrideAllowedImportDirs : NamePrefixRel := .ofArray #[
   (`Mathlib.Algebra.Lie, `Mathlib.RepresentationTheory),
+  (`Mathlib.Algebra.Module.Lattice, `Mathlib.Analysis),
   (`Mathlib.Algebra.Module.ZLattice, `Mathlib.Analysis),
   (`Mathlib.Algebra.Notation, `Mathlib.Algebra.Notation),
   (`Mathlib.AlgebraicGeometry.EllipticCurve, `Mathlib.Probability), -- For L-functions

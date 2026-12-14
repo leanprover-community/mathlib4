@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.SuccPred
 
 import Mathlib.Order.Interval.Set.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set intervals in an additive successor-predecessor order
 
@@ -18,6 +21,7 @@ order.
 ## Notes
 
 Please keep in sync with:
+
 * `Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Order/Interval/Set/SuccPred.lean`

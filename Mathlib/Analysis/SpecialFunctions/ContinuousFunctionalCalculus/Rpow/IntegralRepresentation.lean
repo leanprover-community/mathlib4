@@ -27,12 +27,12 @@ to `rpow`. These results can be found in
 
 ## Main declarations
 
-+ `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
-+ `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
-+ `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
+* `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
+* `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
+* `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
   `exists_measure_rpow_eq_integral_rpowIntegrand₁₂`: there exists a measure on `ℝ` such that
   `x ^ p = ∫ t, rpowIntegrand₀₁ p t x ∂μ` (resp `x ^ p = ∫ t, rpowIntegrand₁₂ p t x ∂μ`)
-+ `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
+* `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
   `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₁₂`: the corresponding statements where
   `x ^ p` is defined via the CFC.
 
@@ -44,7 +44,7 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## TODO
 
-+ Give analogous representations for the range `Ioo (-1) 0`.
+* Give analogous representations for the range `Ioo (-1) 0`.
 
 ## References
 
@@ -515,7 +515,7 @@ open Real
 section NonUnitalCFC
 
 variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A] [SMulCommClass ℝ A A]
-  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma cfcₙ_rpowIntegrand₀₁_eq_cfcₙ_rpowIntegrand₀₁_one {p t : ℝ} (hp : p ∈ Ioo 0 1) (ht : 0 < t)
@@ -637,7 +637,7 @@ end NonUnitalCFC
 section UnitalCFC
 
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
-  [StarOrderedRing A] [NonnegSpectrumClass ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
+  [StarOrderedRing A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable (A) in
 /-- The integral representation of the function `x ↦ x ^ p` (where `p ∈ (-1, 0)`). -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.FunctorHom
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functors to Type are closed.
 
@@ -20,7 +23,6 @@ It should be shown that `C ⥤ Type max w v u` is Cartesian closed.
 -/
 
 @[expose] public section
-
 
 universe w v' v u u'
 

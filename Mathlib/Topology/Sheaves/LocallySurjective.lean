@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.Topology.Sheaves.Stalks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally surjective maps of presheaves.
 
@@ -19,13 +22,12 @@ In this file we formulate two notions for what it means for
   1. For each open set `U`, each section `t : 𝒢(U)` is in the image of `T`
      after passing to some open cover of `U`.
 
-  2. For each `x : X`, the map of *stalks* `Tₓ : ℱₓ ⟶ 𝒢ₓ` is surjective.
+  2. For each `x : X`, the map of _stalks_ `Tₓ : ℱₓ ⟶ 𝒢ₓ` is surjective.
 
 We prove that these are equivalent.
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -69,7 +71,6 @@ section SurjectiveOnStalks
 
 variable [Limits.HasColimits C] [Limits.PreservesFilteredColimits (forget C)]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An equivalent condition for a map of presheaves to be locally surjective
 is for all the induced maps on stalks to be surjective. -/
 theorem locally_surjective_iff_surjective_on_stalks (T : ℱ ⟶ 𝒢) :
