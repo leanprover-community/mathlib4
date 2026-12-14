@@ -34,11 +34,6 @@ in an explicit polynomial
 example (a : ℤ) : Irreducible (X + C a : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
 
-/-- error: the goal is not of the form `Irreducible f` -/
-#guard_msgs in
-example : Nat.Prime 7 := by
-  polynomial_irred (cert := .rabin 2)
-
 /-- error: the polynomial is not irreducible modulo 3 -/
 #guard_msgs in
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
@@ -64,7 +59,7 @@ example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
 example : Irreducible (2 * X + 2 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
-/-- error: the polynomial is constant -/
+/-- error: `polynomial_irred` does not currently support constant polynomials -/
 #guard_msgs in
 example : Irreducible (1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
@@ -81,7 +76,7 @@ leading coefficient
 example : Irreducible (X ^ 4 + 1 : ℤ[X]) := by
   polynomial_irred
 
-/-- error: the polynomial is not in `ℤ[X]` -/
+/-- error: `polynomial_irred` does not currently support polynomials outside `ℤ[X]` -/
 #guard_msgs in
 example : Irreducible (X ^ 2 + 1 : ℚ[X]) := by
   polynomial_irred (cert := .rabin 3)

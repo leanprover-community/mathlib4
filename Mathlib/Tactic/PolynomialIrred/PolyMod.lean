@@ -7,7 +7,6 @@ module
 
 public meta import Mathlib.Data.List.DropRight
 public meta import Mathlib.Data.ZMod.Basic
-public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public meta import Qq
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
@@ -26,13 +25,33 @@ open Polynomial
 
 public meta section
 
-open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead)
-
 namespace Mathlib.Tactic.PolynomialIrred
 
 /- This section is copied from `Mathlib.Tactic.RealRootCount.SturmCertificate`, with `ℚ`
 generalised to `K`.
 TODO: refactor the two files to share it. -/
+
+variable {R : Type*}
+
+/-- The last entry of `p`, or `0` for `[]`. When it is nonzero, it is the leading coefficient of
+the polynomial that `p` represents.
+
+`coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
+def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
+
+/-- The coefficient list of `c • p + q`.
+
+`ofCoeffList (coeffAddSmul c p q) = c • ofCoeffList p + ofCoeffList q` -/
+def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
+  | [], q => q
+  | x :: p, [] => c * x :: coeffAddSmul c p []
+  | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
+
+/-- The coefficient list of `p * q`.
+
+`ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q` -/
+def coeffMul [Semiring R] (p q : List R) : List R :=
+  p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
 
 -- These are the classes that `ZMod p` has for every `p`, so that the tactic needs no
 -- `Fact p.Prime` to compute in `ZMod p`.
@@ -166,7 +185,6 @@ end
 public meta section
 
 open Lean Qq
-open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 

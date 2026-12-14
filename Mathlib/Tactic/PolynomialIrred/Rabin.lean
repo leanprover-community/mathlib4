@@ -107,7 +107,6 @@ end
 public meta section
 
 open Lean Meta Qq
-open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 

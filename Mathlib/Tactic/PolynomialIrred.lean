@@ -6,7 +6,6 @@ Authors: Rao Xiaojia
 module
 
 public meta import Mathlib.Tactic.PolynomialIrred.Rabin
-public meta import Mathlib.Tactic.RealRootCount.SturmCertificate
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.PolynomialIrred.Rabin
 
@@ -21,7 +20,6 @@ which it searches for or takes from the user. The kinds of certificates are the 
 public meta section
 
 open Lean Meta Elab Tactic Qq Polynomial
-open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 
@@ -38,7 +36,8 @@ def rabinSearchBound : ℕ := 200
 cert found when `cert` is `none`, up to `rabinSearchBound`). -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
-  unless 2 ≤ l.length do throwError "the polynomial is constant"
+  unless 2 ≤ l.length do
+    throwError "`polynomial_irred` does not currently support constant polynomials"
   let hprim : Q(coeffGcd $l = 1) ←
     if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
     else throwError "the polynomial is not primitive"
@@ -126,7 +125,7 @@ elab_rules : tactic
       let_expr Irreducible M _ f := ← whnfR (← instantiateMVars (← g.getType)) |
         throwError "the goal is not of the form `Irreducible f`"
       unless ← isDefEq M q(ℤ[X]) do
-        throwError "the polynomial is not in `ℤ[X]`"
+        throwError "`polynomial_irred` does not currently support polynomials outside `ℤ[X]`"
       have f : Q(ℤ[X]) := f
       let l : List ℤ ← intCoeffsOf f
       let h ← proveIrreducible l cert
