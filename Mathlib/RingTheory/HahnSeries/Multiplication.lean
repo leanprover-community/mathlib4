@@ -142,7 +142,7 @@ variable [PartialOrder Γ] [Zero V] [SMul R V]
   toFun x := ⟨x⟩
   invFun x := x.carrier
 
-@[simp] lemma of_carrier (x : HahnModule Γ R V) : (of R) x.carrier = x := rfl
+@[simp] lemma of_carrier (x : HahnModule Γ R V) : of R x.carrier = x := rfl
 @[simp] lemma carrier_of (x : HahnSeries Γ V) : (of R x).carrier = x := rfl
 
 lemma eq_of (R : Type*) [SMul R V] (x : V⟦Γ⟧) : {carrier := x} = of R x := rfl
@@ -164,13 +164,13 @@ variable [SMul R V]
 
 instance [Zero V] : Zero (HahnModule Γ R V) where zero := ⟨0⟩
 instance [AddMonoid V] : Add (HahnModule Γ R V) where
-  add x y := (of R) (x.carrier + y.carrier)
-instance [NegZeroClass V] : Neg (HahnModule Γ R V) where neg x := (of R) (-(x.carrier))
+  add x y := of R (x.carrier + y.carrier)
+instance [NegZeroClass V] : Neg (HahnModule Γ R V) where neg x := of R (-(x.carrier))
 instance [AddGroup V] : Sub (HahnModule Γ R V) where
-  sub x y := (of R) (x.carrier - y.carrier)
+  sub x y := of R (x.carrier - y.carrier)
 
 @[simp] theorem of_zero [Zero V] : of R (0 : V⟦Γ⟧) = 0 := rfl
-@[simp] theorem of_add [AddCommMonoid V] (x y : V⟦Γ⟧) : of R (x + y) = (of R) x + (of R) y := rfl
+@[simp] theorem of_add [AddCommMonoid V] (x y : V⟦Γ⟧) : of R (x + y) = of R x + of R y := rfl
 @[simp] theorem of_neg {V} [NegZeroClass V] [SMul R V] (x : V⟦Γ⟧) : of R (-x) = - of R x := rfl
 @[simp] theorem of_sub {V} [AddCommGroup V] [SMul R V] (x y : V⟦Γ⟧) :
     of R (x - y) = of R x - of R y := rfl
@@ -216,11 +216,11 @@ instance [AddCommGroup V] : AddCommGroup (HahnModule Γ R V) where
       negSucc_zsmul, zsmul_eq_smul, of_neg, ← Int.natCast_add_one, natCast_zsmul]
 
 @[simp] theorem of_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnSeries Γ V) :
-    (of R) (n • x) = n • (of R) x := rfl
+    of R (n • x) = n • of R x := rfl
 @[simp] theorem of_symm_nsmul [AddCommMonoid V] (n : ℕ) (x : HahnModule Γ R V) :
     (n • x).carrier = n • x.carrier := rfl
 @[simp] theorem of_zsmul [AddCommGroup V] (z : ℤ) (x : HahnSeries Γ V) :
-    (of R) (z • x) = z • (of R) x := rfl
+    of R (z • x) = z • of R x := rfl
 @[simp] theorem of_symm_zsmul [AddCommGroup V] (n : ℤ) (x : HahnModule Γ R V) :
     (n • x).carrier = n • x.carrier := rfl
 
@@ -230,9 +230,9 @@ section SMulZeroClass
 
 variable [Zero V] [SMulZeroClass R V]
 
-instance instBaseSMul : SMul R (HahnModule Γ R V) where smul r x := (of R) (r • x.carrier)
+instance instBaseSMul : SMul R (HahnModule Γ R V) where smul r x := of R (r • x.carrier)
 
-@[simp] lemma of_smul (r : R) (x : V⟦Γ⟧) : of R (r • x) = r • (of R x) := rfl
+@[simp] lemma of_smul (r : R) (x : V⟦Γ⟧) : of R (r • x) = r • of R x := rfl
 @[simp] theorem of_symm_smul (r : R) (x : HahnModule Γ R V) : (r • x).carrier = r • x.carrier := rfl
 
 instance : SMulZeroClass R (HahnModule Γ R V) where smul_zero x := by ext; simp
@@ -260,7 +260,7 @@ section HahnSMul
 variable [PartialOrder Γ] [PartialOrder Γ'] [VAdd Γ Γ'] [IsOrderedCancelVAdd Γ Γ'] [AddCommMonoid V]
 
 instance [Zero R] [SMul R V] : SMul R⟦Γ⟧ (HahnModule Γ' R V) where
-  smul x y := (of R) {
+  smul x y := of R {
     coeff := fun a =>
       ∑ ij ∈ VAddAntidiagonal a
         (Set.VAddAntidiagonal.finite_of_isPWO x.isPWO_support y.carrier.isPWO_support a),
