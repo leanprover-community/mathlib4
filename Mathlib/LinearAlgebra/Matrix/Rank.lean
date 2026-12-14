@@ -318,7 +318,7 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
   have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
   rank_mul_eq_right_of_det_ne_zero A B hdet
 
-theorem rank_submatrix_le_of_finiteRank [Semiring R] [StrongRankCondition R]
+theorem rank_submatrix_le_of_finiteRank [Semiring R]
     (A : Matrix m n R) (finiteRank : A.eRank ≠ ⊤) (r : m₀ → m) (c : n₀ → n) :
     (A.submatrix r c).rank ≤ A.rank := by
   simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) finiteRank
