@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Topology.Algebra.Group.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conversion lemmas
 
@@ -18,12 +21,14 @@ the case `Tendsto f atTop l`.
 ## Main theorems
 
 This file contains the following lemmas:
+
 * `tendsto_nhdsGT_of_tendsto_atTop` for `Tendsto f (𝓝[>] c) l`
 * `tendsto_nhdsLT_of_tendsto_atTop` for `Tendsto f (𝓝[<] c) l`
 * `tendsto_nhdsNE_of_tendsto_atTop` for `Tendsto f (𝓝[≠] c) l`
 * `isBigO_of_div_tendsto_atTop` and `isBigO_of_div_tendsto_atBot` for `f =O[l] g`
 
 We also use lemmas from other files:
+
 * `tendsto_comp_neg_atTop_iff` for `Tendsto f atBot l`
 * `IsLittleO.of_tendsto_div_atBot` and `IsLittleO.of_tendsto_div_atTop` for `f =o[l] g`
 * `isEquivalent_of_tendsto_one` for `f ∼ g`
@@ -62,7 +67,7 @@ theorem tendsto_nhdsNE_of_tendsto_atTop_nhds_of_eq [TopologicalSpace α] {a b : 
     (h_pos : Tendsto (fun x ↦ f (c + x⁻¹)) atTop (𝓝 b)) (h_eq : a = b) :
     Tendsto f (𝓝[≠] c) (𝓝 a) := by
   apply tendsto_nhdsNE_of_tendsto_atTop _ _ h_neg
-  convert! h_pos
+  convert h_pos
 
 theorem isBigOWith_of_tendsto_top {C : ℝ} {f g : ℝ → ℝ} {l : Filter ℝ}
     (h : Tendsto (fun x ↦ g x / f x) l atTop) (hC : 0 < C) :

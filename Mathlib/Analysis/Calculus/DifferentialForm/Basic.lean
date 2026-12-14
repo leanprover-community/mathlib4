@@ -5,10 +5,10 @@ Authors: Yury G. Kudryashov, Sam Lindauer
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-public import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
+public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
+
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 
 /-!
 # Exterior derivative of a differential form on a normed space
@@ -33,14 +33,14 @@ where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDeri
 
 ## TODO
 
-- Introduce notation for:
-  - an unbundled `n`-form on a normed space;
-  - a bundled `C^r`-smooth `n`-form on a normed space;
-  - same for manifolds (not defined yet).
-- Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
-  - Discuss the future API and the use cases that need to be covered on Zulip.
-  - Introduce new types & notation, copy the API.
-- Add shorter and more readable definitions (or abbreviations?)
+* Introduce notation for:
+  * an unbundled `n`-form on a normed space;
+  * a bundled `C^r`-smooth `n`-form on a normed space;
+  * same for manifolds (not defined yet).
+* Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
+  * Discuss the future API and the use cases that need to be covered on Zulip.
+  * Introduce new types & notation, copy the API.
+* Add shorter and more readable definitions (or abbreviations?)
   for `0`-forms (`constOfIsEmpty`) and `1`-forms (`ofSubsingleton`),
   sync with the API for `ContinuousMultilinearMap`.
 -/
@@ -244,7 +244,7 @@ theorem extDerivWithin_pullback {ω : F → F [⋀^Fin n]→L[𝕜] G} {f : E �
     extDerivWithin (fun x ↦ (ω (f x)).compContinuousLinearMap (fderivWithin 𝕜 f s x)) s x =
       (extDerivWithin ω t (f x)).compContinuousLinearMap (fderivWithin 𝕜 f s x) := by
   have hdf : DifferentiableWithinAt 𝕜 f s x :=
-    hf.differentiableWithinAt <| (two_pos.trans_le <| le_minSmoothness.trans hr).ne'
+    hf.differentiableWithinAt (two_pos.trans_le <| le_minSmoothness.trans hr).ne'
   have hd2f : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
     (hf.fderivWithin_right hs (le_minSmoothness.trans hr) hxs).differentiableWithinAt one_ne_zero
   rw [extDerivWithin,

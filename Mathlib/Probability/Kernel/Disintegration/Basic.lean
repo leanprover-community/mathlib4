@@ -5,8 +5,10 @@ Authors: Yaël Dillies, Kin Yau James Wong, Rémy Degenne
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Disintegration of measures and kernels
@@ -183,7 +185,6 @@ lemma IsCondKernel.isProbabilityMeasure_ae [IsFiniteKernel κ.fst] [κ.IsCondKer
     conv_rhs => rw [← one_mul (κ.fst a s)]
     gcongr
     finiteness
-
 
 /-! #### Existence of a disintegrating kernel in a countable space -/
 

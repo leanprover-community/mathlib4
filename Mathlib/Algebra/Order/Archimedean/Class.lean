@@ -7,14 +7,15 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.Algebra.Order.Archimedean.Defs
 public import Mathlib.Algebra.Order.Hom.Monoid
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Order.Antisymmetrization
-public import Mathlib.Order.Hom.WithTopBot
-public import Mathlib.Order.UpperLower.CompleteLattice
-public import Mathlib.Order.UpperLower.Principal
-public import Mathlib.Algebra.Order.Archimedean.Defs
 public import Mathlib.Data.Rat.Floor
+public import Mathlib.Order.Hom.WithTopBot
+public import Mathlib.Order.UpperLower.Principal
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Archimedean classes of a linearly ordered group
@@ -43,19 +44,19 @@ elements.
 
 The following theorems state that an ordered commutative group is (mul-)archimedean if and only if
 all non-identity elements belong to the same (`Mul`-)`ArchimedeanClass`:
+
 * `ArchimedeanClass.archimedean_of_mk_eq_mk` / `MulArchimedeanClass.mulArchimedean_of_mk_eq_mk`
 * `ArchimedeanClass.mk_eq_mk_of_archimedean` / `MulArchimedeanClass.mk_eq_mk_of_mulArchimedean`
 
 ## Implementation notes
 
 Archimedean classes are equipped with a linear order, where elements with smaller absolute value
-are placed in a *higher* classes by convention. Ordering backwards this way simplifies
+are placed in a _higher_ classes by convention. Ordering backwards this way simplifies
 formalization of theorems such as the Hahn embedding theorem.
 
 To naturally derive this order, we first define it on the underlying group via the type
 synonym (`Mul`-)`ArchimedeanOrder`, and define (`Mul`-)`ArchimedeanClass` as `Antisymmetrization` of
 the order.
-
 -/
 
 @[expose] public section
@@ -134,8 +135,7 @@ instance : Preorder (MulArchimedeanOrder M) where
   le_trans a b c := by
     intro ⟨m, hm⟩ ⟨n, hn⟩
     use m * n
-    rw [pow_mul]
-    exact hn.trans (pow_le_pow_left' hm n)
+    grw [pow_mul, hn, hm]
   lt_iff_le_not_ge a b := by
     rw [lt_def, le_def, le_def]
     suffices (∀ (n : ℕ), |b.val|ₘ ^ n < |a.val|ₘ) → ∃ n, |b.val|ₘ ≤ |a.val|ₘ ^ n by
@@ -261,6 +261,11 @@ theorem mk_mabs (a : M) : mk |a|ₘ = mk a :=
 @[to_additive]
 instance [Subsingleton M] : Subsingleton (MulArchimedeanClass M) :=
   inferInstanceAs (Subsingleton (Antisymmetrization ..))
+
+-- Shortcut instance for computability
+@[to_additive]
+instance : PartialOrder (MulArchimedeanClass M) :=
+  inferInstanceAs <| PartialOrder (Antisymmetrization (MulArchimedeanOrder M) (· ≤ ·))
 
 @[to_additive]
 noncomputable
@@ -420,11 +425,11 @@ theorem mk_div_lt_mk_right_iff : mk (a / b) < mk b ↔ mk a < mk b :=
 theorem mk_mul_eq_mk_left (h : mk a < mk b) : mk (a * b) = mk a := by
   refine le_antisymm (mk_le_mk.mpr ⟨2, ?_⟩) (mk_left_le_mk_mul h.le)
   rw [mk_lt_mk] at h
-  apply (mabs_mul' _ b).trans
+  apply (mabs_mul _ b).trans
   rw [mul_comm b a, pow_two, mul_le_mul_iff_right]
   apply le_of_mul_le_mul_left' (a := |b|ₘ)
   rw [mul_comm a b]
-  exact (pow_two |b|ₘ ▸ (h 2).le).trans (mabs_mul' a b)
+  exact (pow_two |b|ₘ ▸ (h 2).le).trans (mabs_mul a b)
 
 @[to_additive]
 theorem mk_mul_eq_mk_right (h : mk b < mk a) : mk (a * b) = mk b :=
@@ -680,7 +685,7 @@ theorem mem_closedBallSubgroup_iff {a : M} {c : MulArchimedeanClass M} :
 variable (M) in
 @[to_additive (attr := simp)]
 theorem ballSubgroup_top : ballSubgroup (M := M) ⊤ = ⊥ := by
-  convert! subgroup_eq_bot M
+  convert subgroup_eq_bot M
   simp
 
 variable (M) in

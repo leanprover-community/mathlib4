@@ -6,16 +6,14 @@ Authors: Johannes Hölzl, Johan Commelin, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-public import Mathlib.Algebra.Algebra.Tower
-public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-public import Mathlib.Algebra.MonoidAlgebra.Support
 public import Mathlib.Algebra.Regular.Pow
 public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.Data.Finsupp.Order
-public import Mathlib.Order.SymmDiff
 public import Mathlib.Tactic.Polynomial.Core
+
+import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+import Mathlib.Algebra.MonoidAlgebra.Support
 
 /-!
 # Multivariate polynomials
@@ -35,13 +33,13 @@ corresponding to the terms in `σ`, and coefficients in `R`.
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
 ### Definitions
 
@@ -63,7 +61,6 @@ the polynomial being represented.
 ## Tags
 
 polynomial, multivariate polynomial, multivariable polynomial
-
 -/
 
 @[expose] public section
@@ -202,8 +199,10 @@ instance [IsCancelAdd R] [IsCancelMulZero R] : IsCancelMulZero (MvPolynomial σ 
 /-- The multivariate polynomial ring over an integral domain is an integral domain. -/
 instance [IsCancelAdd R] [IsDomain R] : IsDomain (MvPolynomial σ R) where
 
-theorem C_eq_coe_nat (n : ℕ) : (C ↑n : MvPolynomial σ R) = n := by
+theorem C_eq_natCast (n : ℕ) : (C ↑n : MvPolynomial σ R) = n := by
   induction n <;> simp [*]
+
+@[deprecated (since := "2026-10-13")] alias C_eq_coe_nat := C_eq_natCast
 
 theorem C_mul' : MvPolynomial.C a * p = a • p :=
   (Algebra.smul_def a p).symm
@@ -411,7 +410,7 @@ theorem ringHom_ext' {A : Type*} [Semiring A] {f g : MvPolynomial σ R →+* A}
 
 theorem hom_eq_hom [Semiring S₂] (f g : MvPolynomial σ R →+* S₂) (hC : f.comp C = g.comp C)
     (hX : ∀ n : σ, f (X n) = g (X n)) (p : MvPolynomial σ R) : f p = g p :=
-  RingHom.congr_fun (ringHom_ext' hC hX) p
+  congr($(ringHom_ext' hC hX) p)
 
 theorem is_id (f : MvPolynomial σ R →+* MvPolynomial σ R) (hC : f.comp C = C)
     (hX : ∀ n : σ, f (X n) = X n) (p : MvPolynomial σ R) : f p = p :=
@@ -427,7 +426,7 @@ theorem algHom_ext' {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra R A
       f.comp (IsScalarTower.toAlgHom R A (MvPolynomial σ A)) =
         g.comp (IsScalarTower.toAlgHom R A (MvPolynomial σ A)))
     (h₂ : ∀ i, f (X i) = g (X i)) : f = g :=
-  AlgHom.coe_ringHom_injective (MvPolynomial.ringHom_ext' (congr_arg AlgHom.toRingHom h₁) h₂)
+  AlgHom.toRingHom_injective (MvPolynomial.ringHom_ext' congr($(h₁).toRingHom) h₂)
 
 /-- See note [partially-applied ext lemmas].
 
@@ -537,10 +536,10 @@ theorem ext (p q : MvPolynomial σ R) : (∀ m, p.coeff m = q.coeff m) → p = q
 protected theorem coeff_add (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
     coeff (p + q) m = coeff p m + coeff q m := by simp
 
-@[simp]
+@[deprecated coeff_smul +typeChanged (since := "2026-10-06")]
+protected
 theorem coeff_smul {S₁ : Type*} [SMulZeroClass S₁ R] (m : σ →₀ ℕ) (C : S₁) (p : MvPolynomial σ R) :
-    coeff (C • p) m = C • coeff p m :=
-  AddMonoidAlgebra.coeff_smul_apply ..
+    coeff (C • p) m = C • coeff p m := by simp
 
 @[deprecated coeff_zero +typeChanged (since := "2026-07-06")]
 protected lemma coeff_zero : (0 : MvPolynomial σ R).coeff = 0 := rfl
@@ -549,12 +548,10 @@ protected lemma coeff_zero : (0 : MvPolynomial σ R).coeff = 0 := rfl
 theorem coeff_zero_X (i : σ) : (X i : MvPolynomial σ R).coeff 0 = 0 :=
   single_eq_of_ne' fun h => by cases Finsupp.single_eq_zero.1 h
 
--- TODO: Remove once its use in the Witt vector API has been removed.
-@[simp]
+@[deprecated "AddMonoidAlgebra.coeff_map and Finsupp.mapRange_apply" +typeChanged
+  (since := "2026-11-26")]
 lemma coeff_addMonoidAlgebraMap (g : S₁ →+ R) (φ : MvPolynomial σ S₁) (m) :
     (φ.map g).coeff m = g (φ.coeff m) := rfl
-
-@[deprecated (since := "2026-03-27")] alias coeff_mapRange := coeff_addMonoidAlgebraMap
 
 /-- `AddMonoidAlgebra.coeff · m` but promoted to an `AddMonoidHom`. -/
 @[simps]
@@ -569,7 +566,7 @@ variable (R) in
 def lcoeff (m : σ →₀ ℕ) : MvPolynomial σ R →ₗ[R] R where
   toFun := (coeff · m)
   map_add' := fun _ _ ↦ by simp
-  map_smul' := coeff_smul m
+  map_smul' := by simp
 
 theorem coeff_sum {X : Type*} (s : Finset X) (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) :
     (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m :=
@@ -580,7 +577,7 @@ theorem monic_monomial_eq (m) :
 
 @[simp]
 theorem coeff_monomial [DecidableEq σ] (m n) (a) :
-    coeff (monomial n a : MvPolynomial σ R) m = if n = m then a else 0 :=
+    coeff (monomial n a : MvPolynomial σ R) m = if m = n then a else 0 :=
   Finsupp.single_apply
 
 /-- A polynomial all of whose support degrees equal a fixed `d₀` is the single monomial
@@ -592,28 +589,28 @@ theorem eq_monomial_of_support_subset_singleton {φ : MvPolynomial σ R} {d₀ :
   rcases eq_or_ne d d₀ with rfl | hd
   · rw [coeff_monomial, ite_eq_left rfl]
   · rw [notMem_support_iff.mp fun hmem ↦ hd (h d hmem), coeff_monomial,
-      ite_eq_right fun e ↦ hd e.symm]
+      ite_eq_right hd]
 
 @[simp]
 theorem coeff_C [DecidableEq σ] (m) (a) :
-    coeff (C a : MvPolynomial σ R) m = if 0 = m then a else 0 :=
+    coeff (C a : MvPolynomial σ R) m = if m = 0 then a else 0 :=
   Finsupp.single_apply
 
 theorem coeff_C_of_ne_zero {m : σ →₀ ℕ} (h : m ≠ 0) (a : R) : coeff (C a) m = 0 := by
-  classical rw [coeff_C, ite_eq_right h.symm]
+  classical rw [coeff_C, ite_eq_right h]
 
 -- The intended use case of this theorem is for `n = 1` (often useful for `pderiv`).
 @[simp]
 theorem coeff_add_single_C {n : ℕ} [NeZero n] {m : σ →₀ ℕ} (a : R) (i : σ) :
     coeff (C a) (m + Finsupp.single i n) = 0 :=
-  coeff_C_of_ne_zero (fun H ↦ by simpa [NeZero.ne] using congr($(H) i)) a
+  coeff_C_of_ne_zero (fun H ↦ by simpa [NeZero.ne] using congr($H i)) a
 
 lemma eq_C_of_isEmpty [IsEmpty σ] (p : MvPolynomial σ R) :
     p = C (p.coeff 0) := by
   obtain ⟨x, rfl⟩ := C_surjective σ p
   simp
 
-theorem coeff_one [DecidableEq σ] (m) : coeff (1 : MvPolynomial σ R) m = if 0 = m then 1 else 0 :=
+theorem coeff_one [DecidableEq σ] (m) : coeff (1 : MvPolynomial σ R) m = if m = 0 then 1 else 0 :=
   coeff_C m 1
 
 @[simp]
@@ -624,18 +621,15 @@ theorem coeff_zero_C (a) : coeff (C a : MvPolynomial σ R) 0 = a :=
 theorem coeff_zero_one : coeff (1 : MvPolynomial σ R) 0 = 1 := by simp
 
 theorem coeff_X_pow [DecidableEq σ] (i : σ) (m) (k : ℕ) :
-    (X i ^ k : MvPolynomial σ R).coeff m = if Finsupp.single i k = m then 1 else 0 := by
+    (X i ^ k : MvPolynomial σ R).coeff m = if m = Finsupp.single i k then 1 else 0 := by
   have := coeff_monomial m (Finsupp.single i k) (1 : R)
   rwa [@monomial_eq _ _ (1 : R) (Finsupp.single i k) _, C_1, one_mul, Finsupp.prod_single_index]
     at this
   exact pow_zero _
 
 theorem coeff_X [DecidableEq σ] (i : σ) (m) :
-    (X i : MvPolynomial σ R).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
+    (X i : MvPolynomial σ R).coeff m = if m = Finsupp.single i 1 then 1 else 0 := by
   rw [← coeff_X_pow, pow_one]
-
-@[deprecated (since := "2026-05-25")]
-alias coeff_X' := coeff_X
 
 @[simp]
 theorem coeff_X_same (i : σ) :
@@ -673,18 +667,18 @@ theorem coeff_X_mul (m) (s : σ) (p : MvPolynomial σ R) :
 
 lemma coeff_single_X_pow [DecidableEq σ] (s s' : σ) (n n' : ℕ) :
     (X (R := R) s ^ n).coeff (Finsupp.single s' n')
-    = if s = s' ∧ n = n' ∨ n = 0 ∧ n' = 0 then 1 else 0 := by
+    = if s' = s ∧ n' = n ∨ n' = 0 ∧ n = 0 then 1 else 0 := by
   simp only [coeff_X_pow, single_eq_single_iff]
 
 @[simp]
 lemma coeff_single_X [DecidableEq σ] (s s' : σ) (n : ℕ) :
-    (X s).coeff (R := R) (Finsupp.single s' n) = if n = 1 ∧ s = s' then 1 else 0 := by
-  simpa [eq_comm, and_comm] using coeff_single_X_pow s s' 1 n
+    (X s).coeff (R := R) (Finsupp.single s' n) = if n = 1 ∧ s' = s then 1 else 0 := by
+  simpa [and_comm] using coeff_single_X_pow s s' 1 n
 
 theorem coeff_prod_X_pow [DecidableEq σ] (d : σ →₀ ℕ) (x : σ → ℕ) (s : Finset σ) :
     (∏ y ∈ s, (X y : MvPolynomial σ R) ^ x y).coeff d =
       if d = Finsupp.indicator s (fun i _ ↦ x i) then 1 else 0 := by
-  simp_rw [prod_X_pow x s, coeff_monomial, eq_comm]
+  simp_rw [prod_X_pow x s, coeff_monomial]
 
 @[simp]
 theorem support_mul_X (s : σ) (p : MvPolynomial σ R) :
@@ -711,7 +705,7 @@ theorem support_sdiff_support_subset_support_add [DecidableEq σ] (p q : MvPolyn
 open scoped symmDiff in
 theorem support_symmDiff_support_subset_support_add [DecidableEq σ] (p q : MvPolynomial σ R) :
     p.support ∆ q.support ⊆ (p + q).support := by
-  rw [symmDiff_def, Finset.sup_eq_union]
+  rw [symmDiff_def]
   apply Finset.union_subset
   · exact support_sdiff_support_subset_support_add p q
   · rw [add_comm]
@@ -768,7 +762,7 @@ theorem support_eq_empty {p : MvPolynomial σ R} : p.support = ∅ ↔ p = 0 := 
 
 @[simp]
 lemma support_nonempty {p : MvPolynomial σ R} : p.support.Nonempty ↔ p ≠ 0 := by
-  rw [Finset.nonempty_iff_ne_empty, ne_eq, support_eq_empty]
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem exists_coeff_ne_zero {p : MvPolynomial σ R} (h : p ≠ 0) : ∃ d, p.coeff d ≠ 0 :=
   ne_zero_iff.mp h
@@ -779,7 +773,7 @@ theorem _root_.IsRegular.monomial {m : σ →₀ ℕ} {a : R}
   rw [← isLeftRegular_iff_isRegular]
   intro p q h
   ext d
-  have h' := congr_arg ((·.coeff (m + d))) h
+  have h' := congr($(h).coeff (m + d))
   simp only [coeff_monomial_mul] at h'
   rw [← ha.left.eq_iff, h']
 
@@ -816,7 +810,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : MvPolynomial σ R) : C r ∣ φ ↔ �
       use ψ
       apply MvPolynomial.ext
       intro i
-      simp only [ψ, c', coeff_C_mul, coeff_sum, coeff_monomial, Finset.sum_ite_eq']
+      simp only [ψ, c', coeff_C_mul, coeff_sum, coeff_monomial, Finset.sum_ite_eq]
       split_ifs with hi
       · rw [hc]
       · rw [notMem_support_iff] at hi
@@ -847,7 +841,7 @@ lemma coeffs_zero : coeffs (0 : MvPolynomial σ R) = ∅ :=
 lemma coeffs_one : coeffs (1 : MvPolynomial σ R) ⊆ {1} := by
   classical
     rw [coeffs, Finset.image_subset_iff]
-    simp_all [coeff_one]
+    simp [coeff_one]
 
 @[nontriviality]
 lemma coeffs_eq_empty_of_subsingleton [Subsingleton R] (p : MvPolynomial σ R) : p.coeffs = ∅ := by
@@ -941,8 +935,7 @@ theorem constantCoeff_smul {R : Type*} [SMulZeroClass R S₁] (a : R) (f : MvPol
 
 theorem constantCoeff_monomial [DecidableEq σ] (d : σ →₀ ℕ) (r : R) :
     constantCoeff (monomial d r) = if d = 0 then r else 0 := by
-  rw [constantCoeff_eq]
-  exact coeff_monomial 0 d r
+  simp [constantCoeff_eq, eq_comm]
 
 variable (σ R)
 
@@ -1032,15 +1025,14 @@ lemma coeffsIn_eq_span_monomial : coeffsIn σ M = .span R {monomial i m | (m ∈
 
 lemma coeffsIn_le {N : Submodule R (MvPolynomial σ S)} :
     coeffsIn σ M ≤ N ↔ ∀ m ∈ M, ∀ i, monomial i m ∈ N := by
-  simp [coeffsIn_eq_span_monomial, Submodule.span_le, Set.subset_def,
-    forall_comm (α := MvPolynomial σ S)]
+  simp [coeffsIn_eq_span_monomial, Submodule.span_le, Set.subset_def, forall_comm (α := σ →₀ ℕ)]
 
 lemma mem_coeffsIn_iff_coeffs_subset : p ∈ coeffsIn σ M ↔ (p.coeffs : Set S) ⊆ M := by
   simp only [mem_coeffsIn, coeffs, Finset.coe_image, image_subset_iff]
   refine ⟨fun h x _ ↦ h x, fun h i ↦ ?_⟩
   by_cases hp : i ∈ p.support
   · exact h hp
-  · convert! M.zero_mem
+  · convert M.zero_mem
     simpa using hp
 
 end Module

@@ -5,9 +5,11 @@ Authors: Kim Morrison, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Finset.Attr
-public import Mathlib.Tactic.NormNum
 public meta import Mathlib.Tactic.Simps
+public import Mathlib.Tactic.NormNum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Case bash on variables in finite intervals
@@ -253,6 +255,7 @@ def intMethods : Methods where
 `intervalCases` proves goal `g` by splitting into cases for each integer between the given bounds.
 
 Parameters:
+
 * `g`: the goal, which can have any type `⊢ tgt` (it works in both proofs and programs)
 * `e`: the scrutinee, the expression we are proving is bounded between integers
 * `e'`: a version of `e` used for error messages. (This is used by the `interval_cases` frontend
@@ -268,6 +271,7 @@ Parameters:
   by the type itself, e.g. if we are working over `Nat` or `Fin n`).
 
 Returns an array of `IntervalCasesSubgoal`, one per subgoal. A subgoal has the following fields:
+
 * `rhs`: the numeral expression for this case
 * `value`: the integral value of `rhs`
 * `goal`: the subgoal of type `⊢ e = rhs → tgt`
@@ -289,14 +293,14 @@ def intervalCases (g : MVarId) (e e' : Expr) (lbs ubs : Array Expr) (mustUseBoun
       if lb.all (·.1.asLower < lb1.1.asLower) then
         lb := some lb1
     else if mustUseBounds then
-      throwError "interval_cases failed: provided bound '{← inferType pf}' cannot be evaluated"
+      throwError "interval_cases failed: provided bound `{← inferType pf}` cannot be evaluated"
   let mut ub ← try? (m.initUB e)
   for pf in ubs do
     if let some ub1 ← try? (m.getBound e pf false) then
       if ub.all (·.1.asUpper > ub1.1.asUpper) then
         ub := some ub1
     else if mustUseBounds then
-      throwError "interval_cases failed: provided bound '{← inferType pf}' cannot be evaluated"
+      throwError "interval_cases failed: provided bound `{← inferType pf}` cannot be evaluated"
   match lb, ub with
   | some (z1, e1, p1), some (z2, e2, p2) =>
     if z1.asLower > z2.asUpper then
@@ -329,11 +333,13 @@ and if bounds are found,
 splits into separate cases for each possible value of `n`.
 
 As an example, in
+
 ```
 example (n : ℕ) (w₁ : n ≥ 3) (w₂ : n < 5) : n = 3 ∨ n = 4 := by
   interval_cases n
   all_goals simp
 ```
+
 after `interval_cases n`, the goals are `3 = 3 ∨ 3 = 4` and `4 = 3 ∨ 4 = 4`.
 
 You can also explicitly specify a lower and upper bound to use,

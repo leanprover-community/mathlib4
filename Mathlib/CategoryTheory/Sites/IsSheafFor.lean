@@ -12,29 +12,32 @@ public import Mathlib.CategoryTheory.Sites.Sieves.Shrink
 /-!
 # The sheaf condition for a presieve
 
-We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf *for* a particular
+We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf _for_ a particular
 presieve `R` on `X`:
-* A *family of elements* `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in
+
+* A _family of elements_ `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in
   `R`. See `FamilyOfElements`.
-* The family `x` is *compatible* if, for any `f₁ : Y₁ ⟶ X` and `f₂ : Y₂ ⟶ X` both in `R`,
+* The family `x` is _compatible_ if, for any `f₁ : Y₁ ⟶ X` and `f₂ : Y₂ ⟶ X` both in `R`,
   and any `g₁ : Z ⟶ Y₁` and `g₂ : Z ⟶ Y₂` such that `g₁ ≫ f₁ = g₂ ≫ f₂`, the restriction of
   `x_f₁` along `g₁` agrees with the restriction of `x_f₂` along `g₂`.
   See `FamilyOfElements.Compatible`.
-* An *amalgamation* `t` for the family is an element of `P X` such that for every `f : Y ⟶ X` in
+* An _amalgamation_ `t` for the family is an element of `P X` such that for every `f : Y ⟶ X` in
   `R`, the restriction of `t` on `f` is `x_f`.
   See `FamilyOfElements.IsAmalgamation`.
 
-We then say `P` is *separated* for `R` if every compatible family has at most one amalgamation,
-and it is a *sheaf* for `R` if every compatible family has a unique amalgamation.
+We then say `P` is _separated_ for `R` if every compatible family has at most one amalgamation,
+and it is a _sheaf_ for `R` if every compatible family has a unique amalgamation.
 See `IsSeparatedFor` and `IsSheafFor`.
 
 In the special case where `R` is a sieve, the compatibility condition can be simplified:
-* The family `x` is *compatible* if, for any `f : Y ⟶ X` in `R` and `g : Z ⟶ Y`, the restriction of
+
+* The family `x` is _compatible_ if, for any `f : Y ⟶ X` in `R` and `g : Z ⟶ Y`, the restriction of
   `x_f` along `g` agrees with `x_(g ≫ f)` (which is well defined since `g ≫ f` is in `R`).
   See `FamilyOfElements.SieveCompatible` and `compatible_iff_sieveCompatible`.
 
 In the special case where `C` has pullbacks, the compatibility condition can be simplified:
-* The family `x` is *compatible* if, for any `f : Y ⟶ X` and `g : Z ⟶ X` both in `R`,
+
+* The family `x` is _compatible_ if, for any `f : Y ⟶ X` and `g : Z ⟶ X` both in `R`,
   the restriction of `x_f` along `π₁ : pullback f g ⟶ Y` agrees with the restriction of `x_g`
   along `π₂ : pullback f g ⟶ Z`.
   See `FamilyOfElements.PullbackCompatible` and `pullbackCompatible_iff`.
@@ -47,9 +50,9 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 
 * Maclane-Moerdijk [MM92]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
   are equivalent. There are also alternate definitions given:
-  - Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
+  * Yoneda condition: Defined in `yonedaSheafCondition` and equivalence in
     `isSheafFor_iff_yonedaSheafCondition`.
-  - Matching family for presieves with pullback: `pullbackCompatible_iff`.
+  * Matching family for presieves with pullback: `pullbackCompatible_iff`.
 
 ## Implementation
 
@@ -60,16 +63,14 @@ which can be convenient.
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* [MM92]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1.
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
-
 -/
 
 @[expose] public section
-
 
 universe w w' v₁ v₂ u₁ u₂
 
@@ -85,7 +86,7 @@ variable {X Y : C} {S : Sieve X} {R : Presieve X}
 
 /-- A family of elements for a presheaf `P` given a collection of arrows `R` with fixed codomain `X`
 consists of an element of `P Y` for every `f : Y ⟶ X` in `R`.
-A presheaf is a sheaf (resp, separated) if every *compatible* family of elements has exactly one
+A presheaf is a sheaf (resp, separated) if every _compatible_ family of elements has exactly one
 (resp, at most one) amalgamation.
 
 This data is referred to as a `family` in [MM92], Chapter III, Section 4. It is also a concrete
@@ -141,7 +142,7 @@ lemma FamilyOfElements.singletonEquiv_symm_apply_self {X Y : C} (f : X ⟶ Y) (x
     (singletonEquiv P f).symm x f ⟨⟩ = x := by
   simp [singletonEquiv_symm_apply]
 
-/-- A family of elements for the arrow set `R` is *compatible* if for any `f₁ : Y₁ ⟶ X` and
+/-- A family of elements for the arrow set `R` is _compatible_ if for any `f₁ : Y₁ ⟶ X` and
 `f₂ : Y₂ ⟶ X` in `R`, and any `g₁ : Z ⟶ Y₁` and `g₂ : Z ⟶ Y₂`, if the square `g₁ ≫ f₁ = g₂ ≫ f₂`
 commutes then the elements of `P Z` obtained by restricting the element of `P Y₁` along `g₁` and
 restricting the element of `P Y₂` along `g₂` are the same.
@@ -291,10 +292,10 @@ the sieve generated by `R`, through extension and restriction. -/
 noncomputable def compatibleEquivGenerateSieveCompatible :
     { x : FamilyOfElements P R // x.Compatible } ≃
       { x : FamilyOfElements P (generate R : Presieve X) // x.Compatible } where
-  toFun x := ⟨x.1.sieveExtend, x.2.sieveExtend⟩
-  invFun x := ⟨x.1.restrict (le_generate R), x.2.restrict _⟩
-  left_inv x := Subtype.ext (restrict_extend x.2)
-  right_inv x := Subtype.ext (extend_restrict x.2)
+  toFun x := ⟨x.val.sieveExtend, x.property.sieveExtend⟩
+  invFun x := ⟨x.val.restrict (le_generate R), x.property.restrict _⟩
+  left_inv x := Subtype.ext (restrict_extend x.property)
+  right_inv x := Subtype.ext (extend_restrict x.property)
 
 theorem FamilyOfElements.comp_of_compatible (S : Sieve X) {x : FamilyOfElements P S}
     (t : x.Compatible) {f : Y ⟶ X} (hf : S f) {Z} (g : Z ⟶ Y) :
@@ -374,7 +375,7 @@ theorem FamilyOfElements.Compatible.map (f : P ⟶ Q) {x : FamilyOfElements P R}
   rwa [← NatTrans.naturality_apply, ← NatTrans.naturality_apply, h]
 
 /--
-The given element `t` of `P.obj (op X)` is an *amalgamation* for the family of elements `x` if every
+The given element `t` of `P.obj (op X)` is an _amalgamation_ for the family of elements `x` if every
 restriction `P.map f.op t = x_f` for every arrow `f` in the presieve `R`.
 
 This is the definition given in https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents,
@@ -473,7 +474,6 @@ See the discussion before Equation (3) of [MM92], Chapter III, Section 4. See al
 def YonedaSheafCondition (P : Cᵒᵖ ⥤ Type v₁) (S : Sieve X) : Prop :=
   ∀ f : S.functor ⟶ P, ∃! g, S.functorInclusion ≫ g = f
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation). This is a (primarily internal) equivalence between natural transformations
 and compatible families.
@@ -487,15 +487,15 @@ noncomputable def shrinkFunctorHomEquiv [LocallySmall.{w} C] {F : Cᵒᵖ ⥤ Ty
   toFun t := ⟨fun Y f hf ↦ t.app _ ⟨shrinkYonedaObjObjEquiv.symm f, by simpa⟩, by
     rw [Presieve.compatible_iff_sieveCompatible]
     intro Y Z f g hf
-    simp only [shrinkFunctor_obj, ← NatTrans.naturality_apply]
+    simp only [← NatTrans.naturality_apply]
     rw! [shrinkYonedaObjObjEquiv_symm_comp]
     rfl⟩
   invFun t :=
-    { app X := ↾fun f ↦ t.1 _ f.mem
+    { app X := ↾fun f ↦ t.val _ f.mem
       naturality Y Z g := by
         ext ⟨f, hf⟩
         dsimp
-        convert! t.2.to_sieveCompatible _ _ _
+        convert! t.property.to_sieveCompatible _ _ _
         simp only [Opposite.op_unop, shrinkYonedaObjObjEquiv_obj_map]
         rfl }
   left_inv t := by cat_disch
@@ -505,15 +505,12 @@ noncomputable def shrinkFunctorHomEquiv [LocallySmall.{w} C] {F : Cᵒᵖ ⥤ Ty
     rw! [Equiv.apply_symm_apply]
     simp
 
-@[deprecated "In terms of `Sieve.shrinkFunctor`" (since := "2026-03-13")]
-alias natTransEquivCompatibleFamily := shrinkFunctorHomEquiv
-
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 lemma shrinkFunctor_ι_comp_eq_iff_isAmalgamation [LocallySmall.{w} C] (F : Cᵒᵖ ⥤ Type w)
     (f : S.shrinkFunctor.toFunctor ⟶ F) (g : shrinkYoneda.{w}.obj X ⟶ F) :
     S.shrinkFunctor.ι ≫ g = f ↔
-      (shrinkFunctorHomEquiv f).1.IsAmalgamation (shrinkYonedaEquiv g) := by
+      (shrinkFunctorHomEquiv f).val.IsAmalgamation (shrinkYonedaEquiv g) := by
   dsimp [Presieve.FamilyOfElements.IsAmalgamation]
   refine ⟨?_, fun h ↦ ?_⟩
   · rintro rfl Y f hf
@@ -524,9 +521,6 @@ lemma shrinkFunctor_ι_comp_eq_iff_isAmalgamation [LocallySmall.{w} C] (F : Cᵒ
       simp
     · rw! [Equiv.symm_apply_apply]
       rfl
-
-@[deprecated "In terms of `Sieve.shrinkFunctor`" (since := "2026-03-13")]
-alias extension_iff_amalgamation := shrinkFunctor_ι_comp_eq_iff_isAmalgamation
 
 lemma isSheafFor_iff_bijective_shrinkFunctor_ι_comp [LocallySmall.{w} C] {X : C}
     (S : Sieve X) (F : Cᵒᵖ ⥤ Type w) :
@@ -563,6 +557,7 @@ theorem isSheafFor_iff_yonedaSheafCondition {P : Cᵒᵖ ⥤ Type v₁} :
 /--
 If `P` is a sheaf for the sieve `S` on `X`, a natural transformation from `S` (viewed as a functor)
 to `P` can be (uniquely) extended to all of `yoneda.obj X`.
+
 ```
       f
    S  →  P
@@ -577,6 +572,7 @@ noncomputable def IsSheafFor.extend {P : Cᵒᵖ ⥤ Type v₁} (h : IsSheafFor 
 /--
 Show that the extension of `f : S.functor ⟶ P` to all of `yoneda.obj X` is in fact an extension,
 i.e. that the triangle below commutes, provided `P` is a sheaf for `S`
+
 ```
       f
    S  →  P
@@ -731,7 +727,7 @@ lemma isSheafFor_iff_of_nat_equiv {P₁ : Cᵒᵖ ⥤ Type w} {P₂ : Cᵒᵖ �
 theorem isSheafFor_iso {P' : Cᵒᵖ ⥤ Type w} (i : P ≅ P') (hP : IsSheafFor P R) :
     IsSheafFor P' R :=
   isSheafFor_of_nat_equiv (fun X ↦ (i.app (op X)).toEquiv)
-    (fun _ _ f x ↦ ConcreteCategory.congr_hom (i.hom.naturality f.op) x) hP
+    (fun _ _ f x ↦ congr($(i.hom.naturality f.op) x)) hP
 
 theorem isSheafFor_iff_of_iso {P' : Cᵒᵖ ⥤ Type w} (i : P ≅ P') :
     IsSheafFor P R ↔ IsSheafFor P' R :=
@@ -857,13 +853,13 @@ def Arrows.toCompatible (s : P.obj (op B)) :
   property i j Z gi gj h := by
     simp [← comp_apply, ← Functor.map_comp, ← op_comp, h]
 
-theorem isSheafFor_ofArrows_iff_bijective_toCompabible :
+theorem isSheafFor_ofArrows_iff_bijective_toCompatible :
     IsSheafFor P (ofArrows X π) ↔
       Function.Bijective (Arrows.toCompatible P π) := by
   rw [isSheafFor_arrows_iff]
   refine ⟨fun h ↦ ⟨fun x₁ x₂ hx ↦
       (h _ (Arrows.toCompatible P π x₁).property).unique (fun _ ↦ rfl)
-        (congr_fun (congr_arg Subtype.val hx.symm)),
+        (congr_fun congr($(hx.symm).val)),
       fun ⟨y, hy⟩ ↦ ?_⟩, fun h x hx ↦ ?_⟩
   · obtain ⟨x, hx, _⟩ := h y hy
     exact ⟨x, by ext; apply hx⟩
@@ -872,6 +868,10 @@ theorem isSheafFor_ofArrows_iff_bijective_toCompabible :
     dsimp at hy
     subst hy
     exact ⟨y, fun _ ↦ rfl, fun y' hy' ↦ h.1 (by ext; apply hy')⟩
+
+@[deprecated (since := "2026-09-17")]
+alias isSheafFor_ofArrows_iff_bijective_toCompabible :=
+  isSheafFor_ofArrows_iff_bijective_toCompatible
 
 @[simp]
 lemma isSheafFor_pullback_iff (P : Cᵒᵖ ⥤ Type w) {X : C} (R : Sieve X)
@@ -890,13 +890,12 @@ lemma isSheafFor_pullback_iff (P : Cᵒᵖ ⥤ Type w) {X : C} (R : Sieve X)
         simp only [Category.assoc] at h
         exact s.property _ _ _ _ _ h⟩ }
   simp only [this, ← isSheafFor_iff_generate,
-    isSheafFor_ofArrows_iff_bijective_toCompabible, ← e.bijective.of_comp_iff',
+    isSheafFor_ofArrows_iff_bijective_toCompatible, ← e.bijective.of_comp_iff',
     ← Function.Bijective.of_comp_iff _ (P.mapIso (asIso f).symm.op).toEquiv.bijective]
-  convert! Iff.rfl using 2
+  convert Iff.rfl using 2
   ext
   simp [e]
 
-set_option backward.defeqAttrib.useBackward true in
 lemma isSheafFor_over_map_op_comp_ofArrows_iff
     {B B' : C} (p : B ⟶ B') (P : (Over B')ᵒᵖ ⥤ Type w)
     {X : Over B} {Y : I → Over B} (f : ∀ i, Y i ⟶ X) :
@@ -914,14 +913,14 @@ lemma isSheafFor_over_map_op_comp_ofArrows_iff
             rw [reassoc_of% h, this])) (by cat_disch)
         let φ : Z ⟶ (Over.map p).obj (Over.mk (g₁.left ≫ (f i₁).left ≫ X.hom)) :=
           Over.homMk (𝟙 _) (by simpa using Over.w g₁)
-        replace this := congr_arg (P.map φ.op) this
+        replace this := congr(P.map φ.op $this)
         dsimp at this
         simp only [← comp_apply, ← Functor.map_comp, ← op_comp] at this
-        convert! this <;> cat_disch⟩
+        convert this <;> cat_disch⟩
       invFun s := ⟨fun i ↦ s.val i, fun i₁ i₂ Z g₁ g₂ h ↦
         s.property i₁ i₂ _ ((Over.map p).map g₁) ((Over.map p).map g₂)
           (by simp only [← Functor.map_comp, h])⟩ }
-  simp only [isSheafFor_ofArrows_iff_bijective_toCompabible,
+  simp only [isSheafFor_ofArrows_iff_bijective_toCompatible,
     ← e.bijective.of_comp_iff']
   rfl
 
@@ -934,7 +933,7 @@ lemma isSheafFor_over_map_op_comp_iff
   obtain ⟨ι, Z, g, rfl⟩ := R.exists_eq_ofArrows
   rw [← isSheafFor_iff_generate, isSheafFor_pullback_iff,
     isSheafFor_over_map_op_comp_ofArrows_iff, isSheafFor_iff_generate]
-  convert! Iff.rfl
+  convert Iff.rfl
   refine le_antisymm ?_ ?_
   · rintro W _ ⟨T, _, a, ⟨_, b, _, ⟨i⟩, rfl⟩, rfl⟩
     refine ⟨(Over.map p).obj (Z i), Over.homMk (a.left ≫ b.left) ?_, _, ⟨i⟩, ?_⟩

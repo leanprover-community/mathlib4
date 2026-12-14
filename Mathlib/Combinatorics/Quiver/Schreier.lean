@@ -5,11 +5,12 @@ Authors: Runtian Zhou
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.Defs
-public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Combinatorics.Quiver.Covering
 public import Mathlib.Combinatorics.Quiver.SingleObj
 public import Mathlib.GroupTheory.FreeGroup.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Schreier Graphs
@@ -54,7 +55,7 @@ edges between nodes and so are implemented here as quivers.
 
 ## References
 
-* [Y. Vorobets, *Notes on the Schreier graphs of the Grigorchuk group*][Vorobets2012]
+* {cite "Vorobets2012"}[Y. Vorobets, _Notes on the Schreier graphs of the Grigorchuk group_]
 -/
 
 @[expose] public section

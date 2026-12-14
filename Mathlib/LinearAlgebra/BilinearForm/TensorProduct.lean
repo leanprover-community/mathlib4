@@ -7,9 +7,11 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 public import Mathlib.LinearAlgebra.Contraction
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.RingTheory.TensorProduct.Finite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The bilinear form on a tensor product
@@ -20,7 +22,6 @@ public import Mathlib.RingTheory.TensorProduct.Finite
   applying `B₁` on `M₁` and `B₂` on `M₂`.
 * `LinearMap.BilinMap.tensorDistribEquiv`: `BilinForm.tensorDistrib` as an equivalence on finite
   free modules.
-
 -/
 
 @[expose] public section
@@ -40,23 +41,25 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring A]
 variable [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid N₁] [AddCommMonoid N₂]
 variable [Algebra R A] [Module R M₁] [Module A M₁] [Module R N₁] [Module A N₁]
-variable [SMulCommClass R A M₁] [IsScalarTower R A M₁]
-variable [SMulCommClass R A N₁] [IsScalarTower R A N₁]
+variable [IsScalarTower R A M₁]
+variable [IsScalarTower R A N₁]
 variable [Module R M₂] [Module R N₂]
 
 namespace BilinMap
 
 variable (R A) in
-/-- The tensor product of two bilinear maps injects into bilinear maps on tensor products.
+/--
+The tensor product of two bilinear maps injects into bilinear maps on tensor products.
 
 Note this is heterobasic; the bilinear map on the left can take values in a module over a
-(commutative) algebra over the ring of the module in which the right bilinear map is valued. -/
+(commutative) algebra over the ring of the module in which the right bilinear map is valued.
+-/
 def tensorDistrib :
     (BilinMap A M₁ N₁ ⊗[R] BilinMap R M₂ N₂) →ₗ[A] BilinMap A (M₁ ⊗[R] M₂) (N₁ ⊗[R] N₂) :=
   (TensorProduct.lift.equiv (.id A) (M₁ ⊗[R] M₂) (M₁ ⊗[R] M₂) (N₁ ⊗[R] N₂)).symm.toLinearMap ∘ₗ
   ((LinearMap.llcomp A _ _ _).flip
     (TensorProduct.AlgebraTensorModule.tensorTensorTensorComm R R A A M₁ M₂ M₁ M₂).toLinearMap)
-  ∘ₗ TensorProduct.AlgebraTensorModule.homTensorHomMap R _ _ _ _ _ _
+  ∘ₗ TensorProduct.AlgebraTensorModule.homTensorHomMap R ..
   ∘ₗ (TensorProduct.AlgebraTensorModule.congr
     (TensorProduct.lift.equiv (.id A) M₁ M₁ N₁)
     (TensorProduct.lift.equiv (.id R) _ _ _)).toLinearMap
@@ -103,10 +106,12 @@ end BilinMap
 namespace BilinForm
 
 variable (R A) in
-/-- The tensor product of two bilinear forms injects into bilinear forms on tensor products.
+/--
+The tensor product of two bilinear forms injects into bilinear forms on tensor products.
 
 Note this is heterobasic; the bilinear form on the left can take values in an (commutative) algebra
-over the ring in which the right bilinear form is valued. -/
+over the ring in which the right bilinear form is valued.
+-/
 def tensorDistrib : BilinForm A M₁ ⊗[R] BilinForm R M₂ →ₗ[A] BilinForm A (M₁ ⊗[R] M₂) :=
   (AlgebraTensorModule.rid R A A).congrRight₂.toLinearMap ∘ₗ (BilinMap.tensorDistrib R A)
 
@@ -130,7 +135,7 @@ lemma _root_.LinearMap.IsSymm.tmul {B₁ : BilinForm A M₁} {B₂ : BilinForm R
     (hB₁ : B₁.IsSymm) (hB₂ : B₂.IsSymm) : (B₁.tmul B₂).IsSymm := by
   rw [LinearMap.isSymm_iff_eq_flip]
   ext x₁ x₂ y₁ y₂
-  exact congr_arg₂ (HSMul.hSMul) (hB₂.eq x₂ y₂) (hB₁.eq x₁ y₁)
+  congrm $(hB₂.eq x₂ y₂) • $(hB₁.eq x₁ y₁)
 
 variable (A) in
 /-- The base change of a bilinear form. -/
@@ -149,7 +154,7 @@ theorem baseChange_tmul (B₂ : BilinForm R M₂) (a : A) (m₂ : M₂)
     (B : BilinForm R M₂) : B.baseChange A = 0 ↔ B = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
   ext m m'
-  simpa [← Algebra.algebraMap_eq_smul_one] using LinearMap.congr_fun₂ h (1 ⊗ₜ[R] m) (1 ⊗ₜ[R] m')
+  simpa [← Algebra.algebraMap_eq_smul_one] using congr($h (1 ⊗ₜ[R] m) (1 ⊗ₜ[R] m'))
 
 variable (A) in
 /-- The base change of a symmetric bilinear form is symmetric. -/
@@ -197,7 +202,7 @@ theorem tensorDistribEquiv_toLinearMap :
 @[simp]
 theorem tensorDistribEquiv_apply (B : BilinForm R M₁ ⊗ BilinForm R M₂) :
     tensorDistribEquiv R (M₁ := M₁) (M₂ := M₂) B = tensorDistrib R R B :=
-  DFunLike.congr_fun (tensorDistribEquiv_toLinearMap R M₁ M₂) B
+  congr($(tensorDistribEquiv_toLinearMap R M₁ M₂) B)
 
 end BilinForm
 

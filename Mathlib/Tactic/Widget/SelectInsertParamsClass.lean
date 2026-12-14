@@ -5,10 +5,12 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Widget.InteractiveGoal
 public meta import Lean.Elab.Deriving.Basic
-public import Lean.Widget.InteractiveGoal
+public meta import Lean.Widget.InteractiveGoal
+public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # SelectInsertParamsClass
 

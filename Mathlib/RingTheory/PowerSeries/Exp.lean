@@ -5,10 +5,14 @@ Authors: Yuma Mizuno, Ralf Stephan
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat
-public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Inverse
+
+import Mathlib.Algebra.Algebra.Rat
+import Mathlib.Data.Nat.Cast.Field
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Exponential Power Series
@@ -85,7 +89,7 @@ variable {A : Type*}
 
 The proof uses induction on coefficients: if `f' = f` and `f(0) = 1`, then
 `coeff (n+1) f * (n+1) = coeff n f`, which determines all coefficients uniquely. -/
-theorem exp_unique_of_derivative_eq_self [CommRing A] [Algebra ℚ A] [IsAddTorsionFree A]
+theorem exp_unique_of_derivative_eq_self [CommRing A] [Algebra ℚ A] [HasUniqueDiv A]
     {f : PowerSeries A} (hd : d⁄dX f = f) (hc : constantCoeff f = 1) :
     f = exp A := by
   ext n
@@ -112,14 +116,13 @@ theorem isUnit_exp (A : Type*) [Ring A] [Algebra ℚ A] : IsUnit (exp A) :=
 theorem order_exp (A : Type*) [Ring A] [Algebra ℚ A] [Nontrivial A] : (exp A).order = 0 :=
   order_zero_of_isUnit (isUnit_exp A)
 
-
 open RingHom
 
 open Finset Nat
 
 variable {A : Type*} [CommRing A]
 
-/-- Shows that $e^{aX} * e^{bX} = e^{(a + b)X}$ -/
+/-- Shows that $`e^{aX} * e^{bX} = e^{(a + b)X}` -/
 theorem exp_mul_exp_eq_exp_add [Algebra ℚ A] (a b : A) :
     rescale a (exp A) * rescale b (exp A) = rescale (a + b) (exp A) := by
   ext n
@@ -131,7 +134,7 @@ theorem exp_mul_exp_eq_exp_add [Algebra ℚ A] (a b : A) :
     a ^ x * b ^ (n - x) *
         (algebraMap ℚ A (1 / ↑x.factorial) * algebraMap ℚ A (1 / ↑(n - x).factorial)) =
       a ^ x * b ^ (n - x) * (↑(n.choose x) * (algebraMap ℚ A) (1 / ↑n.factorial))
-    by convert! this using 1 <;> ring
+    by convert this using 1 <;> ring
   congr 1
   rw [← map_natCast (algebraMap ℚ A) (n.choose x), ← map_mul, ← map_mul]
   refine RingHom.congr_arg _ ?_
@@ -146,11 +149,11 @@ theorem exp_mul_exp_eq_exp_add [Algebra ℚ A] (a b : A) :
     apply factorial_ne_zero n
     rw [cast_eq_zero.1 h]
 
-/-- Shows that $e^{x} * e^{-x} = 1$ -/
+/-- Shows that $`e^{x} * e^{-x} = 1` -/
 theorem exp_mul_exp_neg_eq_one [Algebra ℚ A] : exp A * evalNegHom (exp A) = 1 := by
   convert! exp_mul_exp_eq_exp_add (1 : A) (-1) <;> simp
 
-/-- Shows that $(e^{X})^k = e^{kX}$. -/
+/-- Shows that $`(e^{X})^k = e^{kX}`. -/
 theorem exp_pow_eq_rescale_exp [Algebra ℚ A] (k : ℕ) : exp A ^ k = rescale (k : A) (exp A) := by
   induction k with
   | zero =>
@@ -161,7 +164,7 @@ theorem exp_pow_eq_rescale_exp [Algebra ℚ A] (k : ℕ) : exp A ^ k = rescale (
       id_apply, rescale_one] using pow_succ (exp A) k
 
 /-- Shows that
-$\sum_{k = 0}^{n - 1} (e^{X})^k = \sum_{p = 0}^{\infty} \sum_{k = 0}^{n - 1} \frac{k^p}{p!}X^p$. -/
+$`\sum_{k = 0}^{n - 1} (e^{X})^k = \sum_{p = 0}^{\infty} \sum_{k = 0}^{n - 1} \frac{k^p}{p!}X^p`. -/
 theorem exp_pow_sum [Algebra ℚ A] (n : ℕ) :
     ((Finset.range n).sum fun k => exp A ^ k) =
       PowerSeries.mk fun p => (Finset.range n).sum
