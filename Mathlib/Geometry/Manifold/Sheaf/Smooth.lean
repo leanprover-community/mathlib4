@@ -20,7 +20,7 @@ types using the construction `StructureGroupoid.LocalInvariantProp.sheaf` from t
 `Mathlib/Geometry/Manifold/Sheaf/Basic.lean`.  In this file we write that down (a one-liner), then
 do the work of upgrading this to a sheaf of [groups]/[abelian groups]/[rings]/[commutative rings]
 when `N` carries more algebraic structure.  For example, if `N` is `𝕜` then the sheaf of smooth
-functions from `M` to `𝕜` is a sheaf of commutative rings, the *structure sheaf* of `M`.
+functions from `M` to `𝕜` is a sheaf of commutative rings, the _structure sheaf_ of `M`.
 
 ## Main definitions
 
@@ -358,7 +358,7 @@ def smoothSheafCommRing.eval (x : M) : (smoothSheafCommRing IM I M R).presheaf.s
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp, reassoc, elementwise] lemma smoothSheafCommRing.ι_evalHom (x : TopCat.of M) (U) :
     colimit.ι ((OpenNhds.inclusion x).op ⋙ _) U ≫ smoothSheafCommRing.evalHom IM I M R x =
-    smoothSheafCommRing.evalAt _ _ _ _ _ _ :=
+    smoothSheafCommRing.evalAt .. :=
   colimit.ι_desc _ _
 
 @[simp] lemma smoothSheafCommRing.evalHom_germ (U : Opens (TopCat.of M)) (x : M) (hx : x ∈ U)
@@ -384,7 +384,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp, reassoc, elementwise] lemma smoothSheafCommRing.forgetStalk_hom_comp_evalHom
     (x : TopCat.of M) :
     (smoothSheafCommRing.forgetStalk IM I M R x).hom ≫ (smoothSheaf.evalHom IM I R x) =
-      ↾(smoothSheafCommRing.evalHom _ _ _ _ _) := by
+      ↾(smoothSheafCommRing.evalHom ..) := by
   simp_rw [← CategoryTheory.Iso.eq_inv_comp]
   rw [← smoothSheafCommRing.forgetStalk_inv_comp_eval]
 

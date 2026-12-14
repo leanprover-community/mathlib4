@@ -417,6 +417,10 @@ theorem trans_apply (e₁ : M ≃* N) (e₂ : N ≃* P) (m : M) : e₁.trans e�
 theorem symm_trans_apply (e₁ : M ≃* N) (e₂ : N ≃* P) (p : P) :
     (e₁.trans e₂).symm p = e₁.symm (e₂.symm p) := rfl
 
+@[to_additive]
+theorem symm_trans (e₁ : M ≃* N) (e₂ : N ≃* P) :
+    (e₁.trans e₂).symm = e₂.symm.trans e₁.symm := rfl
+
 @[to_additive (attr := simp)]
 theorem symm_trans_self (e : M ≃* N) : e.symm.trans e = refl N :=
   DFunLike.ext _ _ e.apply_symm_apply

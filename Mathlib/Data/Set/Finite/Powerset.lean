@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Powerset
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of the powerset of a finite set
 

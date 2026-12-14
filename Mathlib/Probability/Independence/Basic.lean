@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.Independence.Kernel.IndepFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Independence of sets of sets and measure spaces (σ-algebras)
 
@@ -45,6 +48,7 @@ The definitions of independence in this file are a particular case of independen
 kernel and a measure, as defined in the file `Kernel.lean`.
 
 We provide four definitions of independence:
+
 * `iIndepSets`: independence of a family of sets of sets `pi : ι → Set (Set Ω)`. This is meant to
   be used with π-systems.
 * `iIndep`: independence of a family of measurable space structures `m : ι → MeasurableSpace Ω`,
@@ -70,7 +74,7 @@ when defining `μ` in the example above, the measurable space used is the last o
 
 ## References
 
-* [D. Williams, *Probability with martingales*][williams1991], Part A, Chapter 4.
+* {cite "williams1991"}[D. Williams, _Probability with martingales_], Part A, Chapter 4.
 -/
 
 @[expose] public section
@@ -560,6 +564,7 @@ section IndepSet
 /-! ### Independence of measurable sets
 
 We prove the following equivalences on `IndepSet`, for measurable sets `s, t`.
+
 * `IndepSet s t μ ↔ μ (s ∩ t) = μ s * μ t`,
 * `IndepSet s t μ ↔ IndepSets {s} {t} μ`.
 -/
