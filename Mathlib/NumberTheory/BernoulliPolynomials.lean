@@ -13,7 +13,7 @@ set_option doc.verso.suggestions false
 /-!
 # Bernoulli polynomials
 
-The [Bernoulli polynomials](https://en.wikipedia.org/wiki/Bernoulli_polynomials)
+The Bernoulli polynomials ({url}`https://en.wikipedia.org/wiki/Bernoulli_polynomials`)
 are an important tool obtained from Bernoulli numbers.
 
 ## Mathematical overview

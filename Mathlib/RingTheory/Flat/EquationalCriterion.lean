@@ -22,7 +22,7 @@ $$`x_i = \sum_j a_{ij} y_j`
 and for all `j`,
 $$`\sum_i f_i a_{ij} = 0.`
 
-The _equational criterion for flatness_ [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK)
+The _equational criterion for flatness_ Stacks 00HK ({url}`https://stacks.math.columbia.edu/tag/00HK`)
 (`Module.Flat.iff_forall_isTrivialRelation`) states that `M` is flat if and only if every relation
 in `M` is trivial.
 
@@ -53,8 +53,8 @@ every finitely presented flat module is projective (`Module.Flat.projective_of_f
 
 ## References
 
-* [Stacks: Flat modules and flat ring maps](https://stacks.math.columbia.edu/tag/00H9)
-* [Stacks: Characterizing flatness](https://stacks.math.columbia.edu/tag/058C)
+* Stacks: Flat modules and flat ring maps, {url}`https://stacks.math.columbia.edu/tag/00H9`
+* Stacks: Characterizing flatness, {url}`https://stacks.math.columbia.edu/tag/058C`
 -/
 
 public section
