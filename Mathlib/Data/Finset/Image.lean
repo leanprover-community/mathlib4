@@ -307,13 +307,12 @@ theorem mem_image_const : c ∈ s.image (const α b) ↔ s.Nonempty ∧ b = c :=
 theorem mem_image_const_self : b ∈ s.image (const α b) ↔ s.Nonempty :=
   mem_image_const.trans <| and_iff_left rfl
 
-set_option backward.isDefEq.respectTransparency false in
 instance canLift (c) (p) [CanLift β α c p] :
     CanLift (Finset β) (Finset α) (image c) fun s => ∀ x ∈ s, p x where
   prf := by
     rintro ⟨⟨l⟩, hd : l.Nodup⟩ hl
     lift l to List α using hl
-    exact ⟨⟨l, hd.of_map _⟩, ext fun a => by simp⟩
+    exact ⟨⟨l, Multiset.coe_nodup.mpr (hd.of_map _)⟩, ext fun a => by simp⟩
 
 theorem image_congr (h : (s : Set α).EqOn f g) : Finset.image f s = Finset.image g s := by
   ext

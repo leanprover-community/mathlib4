@@ -33,12 +33,11 @@ variable (a b c : ℕ)
 
 namespace Nat
 
-set_option backward.isDefEq.respectTransparency false in
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ where
-  finsetIcc a b := ⟨List.range' a (b + 1 - a), List.nodup_range'⟩
-  finsetIco a b := ⟨List.range' a (b - a), List.nodup_range'⟩
-  finsetIoc a b := ⟨List.range' (a + 1) (b - a), List.nodup_range'⟩
-  finsetIoo a b := ⟨List.range' (a + 1) (b - a - 1), List.nodup_range'⟩
+  finsetIcc a b := ⟨List.range' a (b + 1 - a), Multiset.coe_nodup.mpr List.nodup_range'⟩
+  finsetIco a b := ⟨List.range' a (b - a), Multiset.coe_nodup.mpr List.nodup_range'⟩
+  finsetIoc a b := ⟨List.range' (a + 1) (b - a), Multiset.coe_nodup.mpr List.nodup_range'⟩
+  finsetIoo a b := ⟨List.range' (a + 1) (b - a - 1), Multiset.coe_nodup.mpr List.nodup_range'⟩
   finset_mem_Icc a b x := by rw [Finset.mem_mk, Multiset.mem_coe, List.mem_range'_1]; lia
   finset_mem_Ico a b x := by rw [Finset.mem_mk, Multiset.mem_coe, List.mem_range'_1]; lia
   finset_mem_Ioc a b x := by rw [Finset.mem_mk, Multiset.mem_coe, List.mem_range'_1]; lia
@@ -48,20 +47,26 @@ instance : Unique (Iic 0) where
   default := ⟨0, by simp⟩
   uniq a := Subtype.ext (Nat.le_zero.1 (mem_Iic.1 a.property))
 
-theorem Icc_eq_range' : Icc a b = ⟨List.range' a (b + 1 - a), List.nodup_range'⟩ :=
+theorem Icc_eq_range' :
+    Icc a b = ⟨List.range' a (b + 1 - a), Multiset.coe_nodup.mpr List.nodup_range'⟩ :=
   rfl
 
-theorem Ico_eq_range' : Ico a b = ⟨List.range' a (b - a), List.nodup_range'⟩ :=
+theorem Ico_eq_range' :
+    Ico a b = ⟨List.range' a (b - a), Multiset.coe_nodup.mpr List.nodup_range'⟩ :=
   rfl
 
-theorem Ioc_eq_range' : Ioc a b = ⟨List.range' (a + 1) (b - a), List.nodup_range'⟩ :=
+theorem Ioc_eq_range' :
+    Ioc a b = ⟨List.range' (a + 1) (b - a), Multiset.coe_nodup.mpr List.nodup_range'⟩ :=
   rfl
 
-theorem Ioo_eq_range' : Ioo a b = ⟨List.range' (a + 1) (b - a - 1), List.nodup_range'⟩ :=
+theorem Ioo_eq_range' :
+    Ioo a b = ⟨List.range' (a + 1) (b - a - 1), Multiset.coe_nodup.mpr List.nodup_range'⟩ :=
   rfl
 
 theorem uIcc_eq_range' :
-    uIcc a b = ⟨List.range' (min a b) (max a b + 1 - min a b), List.nodup_range'⟩ := rfl
+    uIcc a b =
+      ⟨List.range' (min a b) (max a b + 1 - min a b), Multiset.coe_nodup.mpr List.nodup_range'⟩ :=
+  rfl
 
 theorem Iio_eq_range : Iio a = range a := by
   grind
