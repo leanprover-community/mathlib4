@@ -139,6 +139,12 @@ theorem linearMap_ext ⦃ψ ψ' : (⨁ i, M i) →ₗ[R] N⦄
     (H : ∀ i, ψ.comp (lof R ι M i) = ψ'.comp (lof R ι M i)) : ψ = ψ' :=
   DFinsupp.lhom_ext' H
 
+theorem range_toModule :
+    LinearMap.range (toModule R ι N φ) = ⨆ i, LinearMap.range (φ i) := by
+  rw [LinearMap.range_eq_map, ← DFinsupp.iSup_range_lsingle (R := R), Submodule.map_iSup]
+  exact iSup_congr fun i ↦ (LinearMap.range_comp _ _).symm.trans <|
+    congrArg _ (LinearMap.ext (toModule_lof R i))
+
 /-- The inclusion of a subset of the direct summands
 into a larger subset of the direct summands, as a linear map. -/
 def lsetToSet (S T : Set ι) (H : S ⊆ T) : (⨁ i : S, M i) →ₗ[R] ⨁ i : T, M i :=
@@ -656,14 +662,6 @@ theorem IsInternal.submodule_map (h : IsInternal A) (e : M ≃ₗ[R] N) :
   have h' : Function.Bijective (e.toLinearMap ∘ₗ coeLinearMap A) := e.bijective.comp h
   rw [← key, LinearMap.coe_comp] at h'
   exact (Function.Bijective.of_comp_iff _ (LinearEquiv.bijective _)).1 h'
-
-theorem range_toModule {P : ι → Type*} [∀ i, AddCommMonoid (P i)] [∀ i, Module R (P i)]
-    (φ : ∀ i, P i →ₗ[R] M) :
-    LinearMap.range (toModule R ι M φ) = ⨆ i, LinearMap.range (φ i) := by
-  rw [LinearMap.range_eq_map, ← (isInternal_range_lof R (P := P)).submodule_iSup_eq_top,
-    Submodule.map_iSup]
-  simp_rw [← LinearMap.range_comp]
-  exact iSup_congr fun i ↦ congrArg _ (LinearMap.ext (toModule_lof R i))
 
 /-- An internal direct sum regrouped along the fibres of `f` is still an internal direct sum. -/
 theorem IsInternal.submodule_iSup_fiberwise {κ : Type*} [DecidableEq κ] (h : IsInternal A)
