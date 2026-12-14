@@ -153,7 +153,7 @@ theorem map_id : map LinearMap.id = AlgHom.id R (SymmetricAlgebra R M) := by
 
 @[simp]
 theorem lift_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] A) : (lift g).comp (map f) = lift (g ∘ₗ f) :=
-  algHom_ext <| LinearMap.ext fun x => by simp
+  algHom_ext <| LinearMap.ext fun x ↦ by simp
 
 @[simp]
 theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (map f) = map (g ∘ₗ f) :=
