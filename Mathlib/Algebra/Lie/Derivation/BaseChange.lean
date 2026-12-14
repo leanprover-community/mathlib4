@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Derivation.Basic
 public import Mathlib.RingTheory.Derivation.Lie
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # LieDerivations of a Lie algebra created through BaseChange
 
@@ -16,11 +19,9 @@ When, given an `R`-algebra `A` and an `R`-Lie algebra `L` the (Lie algebra) base
 both derivations of `A` and Lie derivations of `L` induce Lie derivations of `A ⊗[R] L`. Moreover,
 both these procedures are Lie algebra homomorphisms themselves.
 
-
 ## Tags
 
 lie algebra, extension of scalars, base change, derivation
-
 -/
 
 @[expose] public section

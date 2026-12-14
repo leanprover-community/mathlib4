@@ -11,6 +11,9 @@ public import Mathlib.Tactic.NormNum
 
 import Mathlib.Order.Filter.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filters with a cardinal intersection property
 
@@ -19,6 +22,7 @@ property: for any collection of sets `s ∈ l` with cardinality strictly less th
 their intersection belongs to `l` as well.
 
 ## Main results
+
 * `Filter.cardinalInterFilter_aleph0` establishes that every filter `l` is a
     `CardinalInterFilter l ℵ₀`
 * `CardinalInterFilter.toCountableInterFilter` establishes that every `CardinalInterFilter l c` with
@@ -29,11 +33,11 @@ their intersection belongs to `l` as well.
   `CardinalInterFilter l c` → `CardinalInterFilter l a` for all `a < c`.
 
 ## Tags
+
 filter, cardinal
 -/
 
 @[expose] public section
-
 
 open Set Filter Cardinal
 
@@ -55,9 +59,7 @@ theorem cardinal_sInter_mem {S : Set (Set α)} [CardinalInterFilter l c] (hSc : 
 
 /-- Every filter is a CardinalInterFilter with c = ℵ₀ -/
 theorem _root_.Filter.cardinalInterFilter_aleph0 (l : Filter α) : CardinalInterFilter l ℵ₀ where
-  cardinal_sInter_mem := by
-    simp_all only [lt_aleph0_iff_subtype_finite, ofPred_mem_eq, sInter_mem,
-      implies_true]
+  cardinal_sInter_mem := by simp +contextual [mk_subtype_lt_aleph0_iff]
 
 /-- Every CardinalInterFilter with c > ℵ₀ is a CountableInterFilter -/
 theorem CardinalInterFilter.toCountableInterFilter (l : Filter α) [CardinalInterFilter l c]
@@ -130,7 +132,7 @@ theorem EventuallySubset.cardinal_bUnion {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋃ i ∈ S, s i ‹_› ≤ᶠ[l] ⋃ i ∈ S, t i ‹_› := by
   simp only [biUnion_eq_iUnion]
-  exact EventuallySubset.cardinal_iUnion hS fun i => h i i.2
+  exact EventuallySubset.cardinal_iUnion hS fun i => h i i.property
 
 theorem EventuallyEqSet.cardinal_bUnion {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :
@@ -152,7 +154,7 @@ theorem EventuallySubset.cardinal_bInter {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi ≤ᶠ[l] t i hi) :
     ⋂ i ∈ S, s i ‹_› ≤ᶠ[l] ⋂ i ∈ S, t i ‹_› := by
   simp only [biInter_eq_iInter]
-  exact EventuallySubset.cardinal_iInter hS fun i => h i i.2
+  exact EventuallySubset.cardinal_iInter hS fun i => h i i.property
 
 theorem EventuallyEqSet.cardinal_bInter {S : Set ι} (hS : #S < c)
     {s t : ∀ i ∈ S, Set α} (h : ∀ i hi, s i hi =ᶠ[l] t i hi) :

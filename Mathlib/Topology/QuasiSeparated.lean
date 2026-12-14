@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.NoetherianSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasi-separated spaces
 
@@ -19,11 +22,11 @@ open subsets, but their intersection `(0, 1]` is not.
 
 ## Main results
 
-- `IsQuasiSeparated`: A subset `s` of a topological space is quasi-separated if the intersections
+* `IsQuasiSeparated`: A subset `s` of a topological space is quasi-separated if the intersections
   of any pairs of compact open subsets of `s` are still compact.
-- `QuasiSeparatedSpace`: A topological space is quasi-separated if the intersections of any pairs
+* `QuasiSeparatedSpace`: A topological space is quasi-separated if the intersections of any pairs
   of compact open subsets are still compact.
-- `QuasiSeparatedSpace.of_isOpenEmbedding`: If `f : α → β` is an open embedding, and `β` is
+* `QuasiSeparatedSpace.of_isOpenEmbedding`: If `f : α → β` is an open embedding, and `β` is
   a quasi-separated space, then so is `α`.
 -/
 
@@ -33,10 +36,12 @@ open Set TopologicalSpace Topology
 
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
 
-/-- A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
+/--
+A subset `s` of a topological space is quasi-separated if the intersections of any pairs of
 compact open subsets of `s` are still compact.
 
-Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open. -/
+Note that this is equivalent to `s` being a `QuasiSeparatedSpace` only when `s` is open.
+-/
 def IsQuasiSeparated (s : Set α) : Prop :=
   ∀ U V : Set α, U ⊆ s → IsOpen U → IsCompact U → V ⊆ s → IsOpen V → IsCompact V → IsCompact (U ∩ V)
 
@@ -61,8 +66,8 @@ theorem IsQuasiSeparated.image_of_isEmbedding {s : Set α} (H : IsQuasiSeparated
     (h : IsEmbedding f) : IsQuasiSeparated (f '' s) := by
   intro U V hU hU' hU'' hV hV' hV''
   convert
-    (H (f ⁻¹' U) (f ⁻¹' V) ?_ (h.continuous.1 _ hU') ?_ ?_ (h.continuous.1 _ hV') ?_).image
-      h.continuous
+    (H (f ⁻¹' U) (f ⁻¹' V) ?_ (h.continuous.isOpen_preimage _ hU') ?_ ?_
+      (h.continuous.isOpen_preimage _ hV') ?_).image h.continuous
   · symm
     rw [← Set.preimage_inter, Set.image_preimage_eq_inter_range, Set.inter_eq_left]
     exact Set.inter_subset_left.trans (hU.trans (Set.image_subset_range _ _))

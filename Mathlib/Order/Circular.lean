@@ -17,17 +17,16 @@ This file defines circular preorders, circular partial orders and circular order
 ## Hierarchy
 
 * A ternary "betweenness" relation `btw : α → α → α → Prop` forms a `CircularOrder` if it is
-  - reflexive: `btw a a a`
-  - cyclic: `btw a b c → btw b c a`
-  - antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
-  - total: `btw a b c ∨ btw c b a`
+  * reflexive: `btw a a a`
+  * cyclic: `btw a b c → btw b c a`
+  * antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
+  * total: `btw a b c ∨ btw c b a`
 
   along with a strict betweenness relation `sbtw : α → α → α → Prop` which respects
   `sbtw a b c ↔ btw a b c ∧ ¬ btw c b a`, analogously to how `<` and `≤` are related, and is
-  - transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
+  * transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
 
 * A `CircularPartialOrder` drops totality.
-
 * A `CircularPreorder` further drops antisymmetry.
 
 The intuition is that a circular order is a circle and `btw a b c` means that going around
@@ -53,10 +52,11 @@ Some concrete circular orders one encounters in the wild are `ZMod n` for `0 < n
 * `Set.cIcc`: Closed-closed circular interval.
 * `Set.cIoo`: Open-open circular interval.
 
-## Notes
+## Implementation notes
 
 There's an unsolved diamond on `OrderDual α` here. The instances `LE α → Btw αᵒᵈ` and
 `LT α → SBtw αᵒᵈ` can each be inferred in two ways:
+
 * `LE α` → `Btw α` → `Btw αᵒᵈ` vs
   `LE α` → `LE αᵒᵈ` → `Btw αᵒᵈ`
 * `LT α` → `SBtw α` → `SBtw αᵒᵈ` vs
@@ -156,7 +156,6 @@ export CircularOrder (btw_total)
 
 /-! ### Circular preorders -/
 
-
 section CircularPreorder
 
 variable {α : Type*} [CircularPreorder α]
@@ -244,7 +243,6 @@ end CircularPreorder
 
 /-! ### Circular partial orders -/
 
-
 section CircularPartialOrder
 
 variable {α : Type*} [CircularPartialOrder α]
@@ -257,7 +255,6 @@ theorem Btw.btw.antisymm {a b c : α} (h : btw a b c) : btw c b a → a = b ∨ 
 end CircularPartialOrder
 
 /-! ### Circular orders -/
-
 
 section CircularOrder
 
@@ -291,7 +288,6 @@ theorem btw_iff_not_sbtw {a b c : α} : btw a b c ↔ ¬sbtw c b a :=
 end CircularOrder
 
 /-! ### Circular intervals -/
-
 
 namespace Set
 
@@ -340,7 +336,6 @@ end CircularOrder
 end Set
 
 /-! ### Circularizing instances -/
-
 
 /-- The betweenness relation obtained from "looping around" `≤`.
 See note [reducible non-instances]. -/
@@ -417,7 +412,6 @@ abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder
       · exact Or.inr (Or.inr <| Or.inl ⟨hba, hac⟩) }
 
 /-! ### Dual constructions -/
-
 
 namespace OrderDual
 

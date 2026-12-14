@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Divided powers on `ℤ_[p]`
 
 Given a divided power algebra `(B, J, δ)` and an injective ring morphism `f : A →+* B`, if `I` is
@@ -21,7 +24,6 @@ structure on the ideal `(p) ⊆ ℤ_[p]`. This divided power structure is given 
 TODO: If `K` is a `p`-adic local field with ring of integers `R` and uniformizer `π` such that
 `p = u * π^e` for some unit `u`, then the ideal `(π) ⊆ R` has divided powers if and only if
 `e ≤ p - 1`.
-
 -/
 
 @[expose] public section
@@ -91,8 +93,8 @@ private lemma dpow'_norm_le_of_ne_zero {n : ℕ} (hn : n ≠ 0) {x : ℤ_[p]}
   · rw [hx0]
     simp [inverse_eq_inv', coe_zero, ne_eq, hn, not_false_eq_true, zero_pow, mul_zero,
       norm_zero, inv_nonneg, cast_nonneg]
-  · have hlt : (padicValNat p n.factorial : ℤ) < n := by
-      exact mod_cast padicValNat_factorial_lt_of_ne_zero p hn
+  · have hlt : (multiplicity p n.factorial : ℤ) < n := by
+      exact mod_cast multiplicity_factorial_lt_of_ne_zero p hn
     have hnorm : 0 < ‖(n ! : ℚ_[p])‖ := by
       simp only [norm_pos_iff, ne_eq, cast_eq_zero]
       exact factorial_ne_zero n
