@@ -195,7 +195,7 @@ theorem contMDiff_const : ContMDiff I I' n fun _ : M => c := by
 
 @[to_additive]
 theorem contMDiff_one [One M'] : ContMDiff I I' n (1 : M → M') := by
-  simp only [Pi.one_def, contMDiff_const]
+  simp [Pi.one_def, contMDiff_const]
 
 theorem contMDiffOn_const : ContMDiffOn I I' n (fun _ : M => c) s :=
   contMDiff_const.contMDiffOn

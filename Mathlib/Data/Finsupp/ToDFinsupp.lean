@@ -106,7 +106,7 @@ write `(DFinsupp.toFinsupp f : ι →₀ M)` instead of `f.toFinsupp`, as for so
 using dot notation or omitting the type ascription prevents the type being resolved correctly.
 -/
 def DFinsupp.toFinsupp (f : Π₀ _ : ι, M) : ι →₀ M :=
-  ⟨f.support, f, fun i => by simp only [DFinsupp.mem_support_iff]⟩
+  ⟨f.support, f, fun i => by simp⟩
 
 @[simp]
 theorem DFinsupp.toFinsupp_coe (f : Π₀ _ : ι, M) : ⇑f.toFinsupp = f :=

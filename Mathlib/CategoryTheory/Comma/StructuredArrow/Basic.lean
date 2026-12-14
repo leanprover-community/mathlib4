@@ -149,7 +149,7 @@ theorem id_right (X : StructuredArrow S T) : (𝟙 X : X ⟶ X).right = 𝟙 X.r
 theorem eqToHom_right {X Y : StructuredArrow S T} (h : X = Y) :
     (eqToHom h).right = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_right]
+  simp
 
 @[to_dual (attr := simp)]
 theorem left_eq_id {X Y : StructuredArrow S T} (f : X ⟶ Y) : f.left = 𝟙 X.left := rfl
@@ -570,7 +570,7 @@ variable {T T' T'' : D} {Y Y' Y'' : C} {S S' : C ⥤ D}
 theorem eqToHom_left {X Y : CostructuredArrow S T} (h : X = Y) :
     (eqToHom h).left = eqToHom (by rw [h]) := by
   subst h
-  simp only [eqToHom_refl, id_left]
+  simp
 
 /-- To construct an isomorphism of costructured arrows,
 we need an isomorphism of the objects underlying the source,

@@ -68,7 +68,7 @@ theorem map_sub [Sub β] [Bot β] {f : α → β} (h : ∀ x y, f (x - y) = f x 
     ∀ x y : WithTop α, (x - y).map f = x.map f - y.map f
   | _, ⊤ => by simp only [sub_top, map_coe, h₀, map_top]
   | ⊤, (x : α) => rfl
-  | (x : α), (y : α) => by simp only [← coe_sub, map_coe, h]
+  | (x : α), (y : α) => by simp [← coe_sub, h]
 
 end
 

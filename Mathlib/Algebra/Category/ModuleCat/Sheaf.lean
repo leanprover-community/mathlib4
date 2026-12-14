@@ -135,7 +135,7 @@ lemma add_val {M N : SheafOfModules.{v} R} (f g : M ⟶ N) :
     (f + g).val = f.val + g.val := rfl
 
 instance : Preadditive (SheafOfModules.{v} R) where
-  add_comp := by intros; ext1; dsimp; simp only [Preadditive.add_comp]
+  add_comp := by intros; ext1; dsimp; simp
   comp_add := by tauto
 
 instance : (forget R).Additive where

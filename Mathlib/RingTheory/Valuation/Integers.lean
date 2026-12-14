@@ -156,7 +156,7 @@ over a field. Let `v` be a valuation on some field `F` and `O` be its integers. 
 -/
 theorem isUnit_of_one' (hv : Integers v O) {x : O} (hvx : v (algebraMap O F x) = 1) : IsUnit x := by
   refine isUnit_of_one hv (IsUnit.mk0 _ ?_) hvx
-  simp only [← v.ne_zero_iff, hvx, ne_eq, one_ne_zero, not_false_eq_true]
+  simp [← v.ne_zero_iff, hvx]
 
 lemma isUnit_iff_valuation_eq_one (hv : Integers v O) {x : O} :
     IsUnit x ↔ v (algebraMap O F x) = 1 :=

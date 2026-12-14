@@ -37,7 +37,7 @@ theorem modifyLast_concat (f : α → α) (a : α) (l : List α) :
     modifyLast f (l ++ [a]) = l ++ [f a] := by
   cases l with
   | nil =>
-    simp only [nil_append, modifyLast, modifyLast.go, Array.toListAppend_eq]
+    simp [modifyLast, modifyLast.go]
   | cons _ tl =>
     simp only [cons_append, modifyLast]
     rw [modifyLast.go]

@@ -237,7 +237,7 @@ theorem η_app_obj (n : M) (X : C) [F.Monoidal] :
     (η F).app ((F.obj n).obj X) = (μ F n (𝟙_ M)).app X ≫ (F.map (ρ_ n).hom).app X := by
   rw [map_rightUnitor]
   dsimp
-  simp only [Category.comp_id, μ_δ_app_assoc]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in -- Needed below
 @[reassoc]

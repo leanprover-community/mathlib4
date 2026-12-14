@@ -504,4 +504,4 @@ lemma Ideal.eq_span_singleton_of_height_eq_one [IsDomain R] {p : Ideal R} [p.IsP
   apply hxp.ne_zero
   rw [← span_singleton_eq_bot, ← height_eq_zero_iff_eq_bot, ← Order.lt_one_iff, ← h1]
   refine height_strict_mono_of_isPrime_of_isPrime (lt_of_le_of_ne ?_ hne.symm)
-  simp only [p.span_singleton_le_iff_mem, hx]
+  simp [p.span_singleton_le_iff_mem, hx]

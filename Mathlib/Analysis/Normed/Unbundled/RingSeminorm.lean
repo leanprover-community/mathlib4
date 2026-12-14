@@ -193,7 +193,7 @@ end RingSeminorm
 theorem map_pow_le_pow {F α : Type*} [Ring α] [FunLike F α ℝ] [RingSeminormClass F α ℝ] (f : F)
     (a : α) : ∀ {n : ℕ}, n ≠ 0 → f (a ^ n) ≤ f a ^ n
   | 0, h => absurd rfl h
-  | 1, _ => by simp only [pow_one, le_refl]
+  | 1, _ => by simp
   | n + 2, _ => by
     simp only [pow_succ _ (n + 1)]
     grw [map_mul_le_mul, map_pow_le_pow _ _ n.succ_ne_zero]
@@ -201,7 +201,7 @@ theorem map_pow_le_pow {F α : Type*} [Ring α] [FunLike F α ℝ] [RingSeminorm
 /-- If `f` is a ring seminorm on `a` with `f 1 ≤ 1`, then `∀ (n : ℕ), f (a ^ n) ≤ f a ^ n`. -/
 theorem map_pow_le_pow' {F α : Type*} [Ring α] [FunLike F α ℝ] [RingSeminormClass F α ℝ] {f : F}
     (hf1 : f 1 ≤ 1) (a : α) : ∀ n : ℕ, f (a ^ n) ≤ f a ^ n
-  | 0 => by simp only [pow_zero, hf1]
+  | 0 => by simp [hf1]
   | n + 1 => map_pow_le_pow _ _ n.succ_ne_zero
 
 /-- The norm of a `NonUnitalSeminormedRing` as a `RingSeminorm`. -/

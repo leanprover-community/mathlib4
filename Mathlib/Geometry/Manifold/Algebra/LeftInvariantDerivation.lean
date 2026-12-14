@@ -111,7 +111,7 @@ theorem leibniz : X (f * f') = f • X f' + f' • X f :=
   X.leibniz' _ _
 
 instance : Zero (LeftInvariantDerivation I G) :=
-  ⟨⟨0, fun g => by simp only [map_zero]⟩⟩
+  ⟨⟨0, fun g => by simp⟩⟩
 
 instance : Inhabited (LeftInvariantDerivation I G) :=
   ⟨0⟩
@@ -119,7 +119,7 @@ instance : Inhabited (LeftInvariantDerivation I G) :=
 instance : Add (LeftInvariantDerivation I G) where
   add X Y :=
     ⟨X + Y, fun g => by
-      simp only [map_add, left_invariant']⟩
+      simp [left_invariant']⟩
 
 instance : Neg (LeftInvariantDerivation I G) where
   neg X := ⟨-X, fun g => by simp [left_invariant']⟩

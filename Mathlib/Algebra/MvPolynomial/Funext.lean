@@ -89,6 +89,6 @@ theorem funext {σ : Type*} {p q : MvPolynomial σ R}
 
 theorem funext_iff {σ : Type*} {p q : MvPolynomial σ R} :
     p = q ↔ ∀ x : σ → R, eval x p = eval x q :=
-  ⟨by rintro rfl; simp only [forall_const], funext⟩
+  ⟨by rintro rfl; simp, funext⟩
 
 end MvPolynomial

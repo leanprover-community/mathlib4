@@ -197,7 +197,7 @@ def pushforwardNatTrans (α : F ⟶ G) :
       dsimp
       change (X.val.presheaf.map (G.map i.unop).op ≫ X.val.presheaf.map (α.app V.unop).op) _ =
         (X.val.presheaf.map (α.app U.unop).op ≫ X.val.presheaf.map (F.map i.unop).op) _
-      simp only [← CategoryTheory.Functor.map_comp, ← op_comp, α.naturality] }
+      simp [← CategoryTheory.Functor.map_comp, ← op_comp, α.naturality] }
   naturality {X Y} f := by
     ext U x
     exact congr($(f.val.naturality (α.app U.unop).op) x).symm
