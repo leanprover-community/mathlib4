@@ -264,7 +264,6 @@ variable (C) in
 /-- The trivial monoid object. We later show this is initial in `Mon C`.
 -/
 @[to_additive (attr := simps!, instance_reducible)
-@[to_additive (attr := simps!, instance_reducible)
 /-- The trivial additive monoid object. We later show this is initial in `AddMon C` -/]
 def trivial : Mon C := mk (𝟙_ C)
 
