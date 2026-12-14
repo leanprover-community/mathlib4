@@ -74,12 +74,11 @@ lemma IsBialgebraCon.le_ker_comul :
 
 /-- The counit on `c.Quotient`, as an `R`-algebra homomorphism. -/
 def Quotient.counitAlgHom : c.Quotient →ₐ[R] R :=
-  c.liftₐ (Bialgebra.counitAlgHom R A) hc.counit_eq
+  c.liftₐ (Bialgebra.counitAlgHom R A) (IsBialgebraCon.le_ker_counit R c)
 
 /-- The comultiplication on `c.Quotient`, as an `R`-algebra homomorphism. -/
 def Quotient.comulAlgHom : c.Quotient →ₐ[R] c.Quotient ⊗[R] c.Quotient :=
-  c.liftₐ ((Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R)).comp (Bialgebra.comulAlgHom R A))
-    hc.comul_eq
+  c.liftₐ _ (IsBialgebraCon.le_ker_comul R c)
 
 lemma Quotient.counit_comp_mkₐ :
     (counitAlgHom c).toLinearMap ∘ₗ (c.mkₐ R).toLinearMap = counit := rfl
