@@ -254,6 +254,22 @@ theorem IsLUB.of_isCofinalFor {s t : Set α} (hs : IsLUB s a) (hts : t ⊆ s)
 theorem IsLeast.mono (ha : IsLeast s a) (hb : IsLeast t b) (hst : s ⊆ t) : b ≤ a :=
   hb.2 (hst ha.1)
 
+/-- A selected least element of a downward-directed family of sets is least in the intersection
+exactly when it is an upper bound for the selected least elements. -/
+@[to_dual /-- A selected greatest element of a downward-directed family of sets is greatest in
+the intersection exactly when it is a lower bound for the selected greatest elements. -/]
+theorem isLeast_iInter_iff_of_directed {α : Type*} [PartialOrder α]
+    {S : ι → Set α} {m : ι → α} (hS : Directed (· ⊇ ·) S) (hm : ∀ i, IsLeast (S i) (m i))
+    (i₀ : ι) : IsLeast (⋂ i, S i) (m i₀) ↔ ∀ i, m i ≤ m i₀ := by
+  constructor
+  · exact fun h i ↦ (hm i).2 (mem_iInter.mp h.1 i)
+  · intro h
+    refine ⟨mem_iInter.mpr fun i ↦ ?_, fun x hx ↦ (hm i₀).2 (mem_iInter.mp hx i₀)⟩
+    obtain ⟨j, hj₀, hj⟩ := hS i₀ i
+    have heq : m i₀ = m j := le_antisymm ((hm j).mono (hm i₀) hj₀) (h j)
+    rw [heq]
+    exact hj (hm j).1
+
 @[to_dual]
 theorem IsLUB.mono (ha : IsLUB s a) (hb : IsLUB t b) (hst : s ⊆ t) : a ≤ b :=
   IsLeast.mono hb ha <| upperBounds_mono_set hst
