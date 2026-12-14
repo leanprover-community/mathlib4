@@ -152,6 +152,11 @@ theorem sInter_polar_finite_subset_eq_polar (s : Set E) :
   refine ⟨fun hx a ha ↦ ?_, fun hx F _ hF₂ => polar_antitone _ hF₂ hx⟩
   simpa [mem_polar_singleton] using hx _ (Set.finite_singleton a) (Set.singleton_subset_iff.mpr ha)
 
+open scoped Pointwise in
+theorem smul_mem_polar_iff {s : Set E} {y : F} {c : 𝕜} :
+    c • y ∈ B.polar s ↔ y ∈ B.polar (c • s) := by
+  simp [polar_mem_iff, ← Set.image_smul]
+
 end NormedRing
 
 section NontriviallyNormedField
@@ -204,6 +209,14 @@ lemma _root_.Submodule.coe_orthogonalBilin_span_eq_polar {S : Type*} [SetLike S 
   (since := "2026-12-03")]
 def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) : Submodule 𝕜 F :=
   .copy (⨅ x ∈ m, LinearMap.ker (B x)) (B.polar m) <| by ext; simp [polar_subMulAction]
+
+open scoped Pointwise in
+theorem polar_smul {s : Set E} {c : 𝕜} (hc : c ≠ 0) : B.polar (c • s) = c⁻¹ • B.polar s := by
+  ext; simp [← smul_mem_polar_iff, Set.mem_inv_smul_set_iff₀ hc]
+
+theorem inv_smul_mem_polar_iff {s : Set E} {y : F} {c : 𝕜} (hc : c ≠ 0) :
+    c⁻¹ • y ∈ B.polar s ↔ ∀ x ∈ s, ‖B x y‖ ≤ ‖c‖ := by
+  simp [polar_mem_iff, norm_inv, inv_mul_le_iff₀ (norm_pos_iff.mpr hc)]
 
 end NontriviallyNormedField
 

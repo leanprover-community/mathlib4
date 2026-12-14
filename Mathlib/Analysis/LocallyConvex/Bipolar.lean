@@ -8,9 +8,7 @@ module
 public import Mathlib.Analysis.LocallyConvex.AbsConvex
 public import Mathlib.Analysis.LocallyConvex.Polar
 public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 
-import Mathlib.Analysis.LocallyConvex.WeakDual
 import Mathlib.Analysis.Normed.Module.Dual
 
 /-!
@@ -19,10 +17,10 @@ import Mathlib.Analysis.Normed.Module.Dual
 
 ## Main statements
 
-- `LinearMap.IsCompatibleDual.flip_polar_polar`: The Bipolar Theorem: if the continuous linear
-  functionals on `E` are exactly the maps `(B · y)`, then the bipolar of a nonempty set coincides
-  with its closed absolutely convex hull.
-- `LinearMap.IsWeak.flip_polar_polar`: special case for the weak topology.
+- `LinearMap.flip_polar_polar`: The Bipolar Theorem: let `E` be a locally convex space over `𝕜` and
+  `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual system, i.e., the continuous linear functionals on `E`
+  are exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E`
+  coincides with its closed absolutely convex hull.
 
 ## References
 
@@ -64,49 +62,56 @@ section LocallyConvex
 variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
 
+open IsCompatibleDual in
 /-- The **Bipolar Theorem**: let `E` be a locally convex space over `𝕜` and
-`B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual pair, i.e., the continuous linear functionals on `E` are
-exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` is its
-closed absolutely convex hull.
+`B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual system, i.e., the continuous linear functionals on `E` are
+exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` coincides
+with closed absolutely convex hull.
 
 [Conway, *A course in functional analysis*, Chapter V. 1.8][conway1990] -/
-theorem IsCompatibleDual.flip_polar_polar [B.IsCompatibleDual] {s : Set E}
+theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
   have := hs.to_subtype
+  /- The inclsuion `closedAbsConvexHull 𝕜 s ⊆ B.flip.polar (B.polar s)` follows from minimality
+  of the closed absolutely convex hull. Indeed, being a polar, the latter is absolutely convex;
+  and since `(B, E, F)` forms a compatible dual system, `B.flip.polar _` is closed; finally,
+  `s ⊆ B.flip.polar (B.polar s)`. -/
   refine subset_antisymm (fun x hx ↦ ?_) <| closedAbsConvexHull_min (subset_bipolar B s)
     (absConvex_polar _) (isClosed_polar B.flip _)
+  /- We argue by contradiction: assume `x ∈ B.flip.polar (B.polar s)`, but
+  `x ∉ closedAbsConvexHull 𝕜 s`. By the Hahn–Banach separation theorem, there is some
+  `f : StrongDual 𝕜 E` and `u : ℝ` such that `re (f a) < u` for all `a ∈ closedAbsConvexHull 𝕜 s`
+  and `u < f x`. In particular, `0 < u`. Since `(B, E, F)` is a compatible dual system, `f` is
+  represented as `B · y` for some `y : F`. -/
   by_contra hx'
   obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
     (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
     isClosed_closedAbsConvexHull hx'
   have hu : 0 < u := by
     simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
-  obtain ⟨y, hy⟩ := toStrongDual_surjective B f
-  have key (a : E) : ‖B a ((u : 𝕜)⁻¹ • y)‖ ≤ 1 ↔ ‖f a‖ ≤ u := by
-    simpa [abs_of_pos hu, inv_mul_le_one₀ hu] using congr(‖(u : 𝕜)⁻¹ * $hy a‖ ≤ 1)
-  have hfu' := (absConvex_convexClosedHull.1.image (f : E →ₗ[𝕜] 𝕜)).forall_ofReal_norm
-    (P := (RCLike.re · < u)) (by simpa using hfu)
-  have := hx _ fun a ha ↦ (key a).mpr <| by
-    simpa using (hfu' _ ⟨a, subset_closedAbsConvexHull ha, rfl⟩).le
-  rw [flip_apply, key] at this
-  exact (hux.trans_le (RCLike.re_le_norm _)).not_ge this
-
-end LocallyConvex
-
-/-- The **Bipolar Theorem** for the weak topology induced by `B`. -/
-theorem IsWeak.flip_polar_polar [TopologicalSpace E] [B.IsWeak] {s : Set E} (hs : s.Nonempty) :
-    B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
-  let : Module ℝ E := RestrictScalars.module ℝ 𝕜 E
-  have : IsScalarTower ℝ 𝕜 E := RestrictScalars.isScalarTower ℝ 𝕜 E
-  have := IsWeak.isTopologicalAddGroup B
-  have := IsWeak.continuousSMul B
-  have := IsWeak.locallyConvexSpace B
-  exact IsCompatibleDual.flip_polar_polar B hs
+  obtain ⟨y, rfl⟩ := toStrongDual_surjective B f
+  /- To establish a contradition, it suffices to show `‖B x y‖ ≤ u`. In turn, it suffices to show
+  that `‖B x (u⁻¹ • y)‖ ≤ 1`. Since `x ∈ B.flip.polar (B.polar s)`, we must show
+  `u⁻¹ • y ∈ B.polar s`, i.e., `‖B a y‖ ≤ u` for all `a ∈ s`, which follows from separation. -/
+  have hu' : (u : 𝕜) ≠ 0 := by simpa using hu.ne'
+  apply (hux.trans_le (RCLike.re_le_norm _)).not_ge
+  calc
+    ‖toStrongDual B y x‖ = ‖B x ((u : 𝕜) • (u : 𝕜)⁻¹ • y)‖ := by simp [(smul_inv_smul₀ hu' y)]
+    _ = u * ‖B x ((u : 𝕜)⁻¹ • y)‖ := by simp [abs_of_pos hu]
+    _ ≤ u := by
+      have hyu' : ∀ a ∈ closedAbsConvexHull 𝕜 s, ‖B a y‖ < u := by
+        simpa using (absConvex_convexClosedHull.1.image (toStrongDual B y : E →ₗ[𝕜] 𝕜))
+          |>.forall_ofReal_norm (P := (RCLike.re · < u)) (by simpa using hfu)
+      refine mul_le_of_le_one_right hu.le <| hx _ ?_
+      refine (B.inv_smul_mem_polar_iff hu').mpr fun a ha ↦ ?_
+      simpa [abs_of_pos hu] using (hyu' _ (subset_closedAbsConvexHull ha)).le
 
 /-- This fails for `s = ∅`, see `LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
-lemma IsWeak.closureOperator_polar_gc [TopologicalSpace E] [B.IsWeak] {s : Set E}
-    (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s := by
-  simpa using IsWeak.flip_polar_polar B hs
+lemma IsWeak.closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
+    (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
+  B.flip_polar_polar hs
+
+end LocallyConvex
 
 end RCLike
 
