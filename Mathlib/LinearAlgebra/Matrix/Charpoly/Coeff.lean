@@ -223,7 +223,7 @@ lemma charpoly_of_card_eq_two [Nontrivial R] (hn : Fintype.card n = 2) :
         M.charpoly_monic.leadingCoeff
   · rw [Finset.mem_range, not_lt, Nat.succ_le_iff] at hi
     suffices M.charpoly.coeff i = 0 by
-      simpa [show i ≠ 2 by lia, show 1 ≠ i by lia, show i ≠ 0 by lia, coeff_X, coeff_C]
+      simpa [show i ≠ 2 by lia, show i ≠ 1 by lia, show i ≠ 0 by lia, coeff_X, coeff_C]
     apply coeff_eq_zero_of_natDegree_lt
     simpa [charpoly_natDegree_eq_dim, hn] using hi
 
@@ -449,9 +449,9 @@ theorem coeff_det_one_add_X_smul_eq_sum_minors
       _ = _ := by
         simp_rw [h_det, smul_eq_mul, mul_comm (X ^ _) (C _)]
         simp_rw [C_mul_X_pow_eq_monomial, coeff_monomial, Finsupp.single_apply, ← Finset.sum_filter]
-        have h_set : Finset.univ.filter (fun s : Finset n => s.card = k) =
+        have h_set : Finset.univ.filter (fun s : Finset n => k = s.card) =
             Finset.univ.powersetCard k := by
-          ext s; simp [Finset.mem_powersetCard]
+          ext s; simp [Finset.mem_powersetCard, eq_comm]
         rw [h_set]
         exact Finset.sum_congr rfl fun s _ => det_piecewise_one_eq_submatrix_det M s
 

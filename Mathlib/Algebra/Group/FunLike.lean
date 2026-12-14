@@ -10,12 +10,15 @@ public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.PowIterate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Group instances for `FunLike` types
 In this file we define various instances related to groups for `FunLike` types.
 
 For example given a `FunLike F α β` with `IsMulApply F` and `Semigroup β`, then `F` is naturally
 a semigroup. Note that currently, these are not registered as instances, but only `abbrev`s to
-avoid long typeclass searches. See note [IsApply classes].
+avoid long typeclass searches. See {library_note}`IsApply classes`.
 
 Moreover, we define the homomorphism `FunLike.coeMulHom : F →* (a : α) → β a` that acts by coercion.
 This definition is mainly needed to define a module instance on `F`.

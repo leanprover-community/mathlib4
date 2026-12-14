@@ -8,6 +8,9 @@ module
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Order.BooleanAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetric difference and bi-implication
 
@@ -44,7 +47,7 @@ In generalized Boolean algebras, the symmetric difference operator is:
 The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
 Proof from the Book" by John McCuan:
 
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 
 ## Tags
 
