@@ -79,6 +79,8 @@ theorem isPartialIsometry_neg_iff : (-T).IsPartialIsometry ↔ T.IsPartialIsomet
 
 namespace IsPartialIsometry
 
+protected alias ⟨_, neg⟩ := isPartialIsometry_neg_iff
+
 /-- A partial isometry is isometric on its initial space `(ker T)ᗮ`. -/
 theorem norm_apply_of_mem_orthogonal_ker (hT : T.IsPartialIsometry) {x : E} (hx : x ∈ T.kerᗮ) :
     ‖T x‖ = ‖x‖ :=
@@ -98,8 +100,6 @@ variable (𝕜 E) in
 @[simp]
 protected theorem one : (1 : E →L[𝕜] E).IsPartialIsometry :=
   IsPartialIsometry.id 𝕜 E
-
-protected alias ⟨_, neg⟩ := isPartialIsometry_neg_iff
 
 protected theorem smul (hT : T.IsPartialIsometry) {c : 𝕜} (hc : ‖c‖ = 1) :
     (c • T).IsPartialIsometry := by
