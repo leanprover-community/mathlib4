@@ -22,6 +22,14 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 This file gathers, for the time being, the results needed in
 `Mathlib.NumberTheory.NumberField.Cyclotomic.Stickelberger` that are not yet in Mathlib. They are
 meant to be moved to their proper places.
+
+The results already submitted to Mathlib are in sections named after their PR:
+* `PR47151`: digits of `b ^ l - 1` and rotations of digits (#47151);
+* `PR46051`: degrees of the compositum and of the intersection with a Galois extension (#46051);
+* `PR46386_PR46402`: pointwise group actions on fractional ideals and on the class group
+  (#46386 and #46402, which state these results with a different API).
+
+All the other sections contain results that have not been submitted yet.
 -/
 
 public section
@@ -109,7 +117,8 @@ end FiniteField
 
 end ZModFiniteField
 
-section Arithmetic
+-- Submitted as #47151.
+section PR47151
 
 theorem Nat.digits_base_pow_sub_one {b : ℕ} (hb : 1 < b) (l : ℕ) :
     b.digits (b ^ l - 1) = List.replicate l (b - 1) := by
@@ -229,7 +238,7 @@ theorem Nat.sub_one_mul_sum_mul_pow_mod_eq {b l x : ℕ} (hb : 1 < b) (hx : x < 
     _ = (b ^ l - 1) * (b.digits x).sum := by
       rw [digitsAppend_sum_eq_digits_sum, mul_assoc, geom_sum_mul_of_one_le hb.le, hl, mul_comm]
 
-end Arithmetic
+end PR47151
 
 section FieldTheory
 
@@ -253,6 +262,18 @@ theorem IntermediateField.linearDisjoint_iff_linearDisjoint_fieldRange {F E : Ty
     [Algebra L E] [IsScalarTower F L E] :
     A.LinearDisjoint L ↔ A.LinearDisjoint (IsScalarTower.toAlgHom F L E).fieldRange := by
   rw [linearDisjoint_iff', AlgHom.fieldRange_toSubalgebra]
+
+/-- `restrictHom` is `AlgEquiv.restrictNormal`. -/
+theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [Field E] [Field L]
+    [Algebra K E] [Algebra K L] [Algebra E L] [IsScalarTower K E L] [FiniteDimensional K L]
+    [FiniteDimensional K E] [IsGalois K L] [IsGalois K E] (σ : Gal(L/K)) :
+    IsGaloisGroup.restrictHom Gal(L/K) Gal(E/K) K E L σ = σ.restrictNormal E :=
+  DFunLike.congr_fun (IsGaloisGroup.restrictHom_eq_restrictNormalHom K L E) σ
+
+end FieldTheory
+
+-- Submitted as #46051.
+section PR46051
 
 open Module in
 lemma IntermediateField.finrank_sup_eq_of_inf_eq_bot {F E : Type*} [Field F] [Field E] [Algebra F E]
@@ -309,17 +330,7 @@ theorem IntermediateField.finrank_sup_mul_finrank_inf_eq {k L : Type*} [Field k]
   · rw [LinearEquiv.finrank_eq (M := ↑(E ⊔ F)) (N := ↑(E' ⊔ F'))]
     exact (LinearEquiv.refl ↑(E ⊓ F) ↑(E ⊔ F)).trans h.symm
 
-/-- `restrictHom` is `AlgEquiv.restrictNormal`. -/
-theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [Field E] [Field L]
-    [Algebra K E] [Algebra K L] [Algebra E L] [IsScalarTower K E L] [FiniteDimensional K L]
-    [FiniteDimensional K E] [IsGalois K L] [IsGalois K E] (σ : Gal(L/K)) :
-    IsGaloisGroup.restrictHom Gal(L/K) Gal(E/K) K E L σ = σ.restrictNormal E := by
-  ext x
-  apply (algebraMap E L).injective
-  rw [← AlgEquiv.smul_def, IsGaloisGroup.algebraMap_restrictHom_smul, AlgEquiv.smul_def,
-    AlgEquiv.restrictNormal_commutes]
-
-end FieldTheory
+end PR46051
 
 section Ideals
 
@@ -420,7 +431,8 @@ end Ideal
 
 end Ideals
 
-section ClassGroupAction
+-- Submitted, with a different API, as #46386 (fractional ideals) and #46402 (class group).
+section PR46386_PR46402
 
 namespace FractionalIdeal
 
@@ -591,7 +603,7 @@ noncomputable instance : MulDistribMulAction G (ClassGroup R) where
 
 end ClassGroup
 
-end ClassGroupAction
+end PR46386_PR46402
 
 section Cyclotomic
 
@@ -669,32 +681,17 @@ theorem IsCyclotomicExtension.Rat.gcd_inf {K : Type*} [Field K] [NumberField K]
       rw [← ht]
       exact pow_mem (mem_adjoin_simple_self ℚ _) t
 
-open IsCyclotomicExtension.Rat in
-theorem IsCyclotomicExtension.Rat.map_galEquivZMod_symm_apply {E F : Type*} [Field E] [Field F]
-    [NumberField E] [NumberField F] {n : ℕ} [NeZero n] [hE : IsCyclotomicExtension {n} ℚ E]
-    [hF : IsCyclotomicExtension {n} ℚ F] (f : E →+* F) (a : (ZMod n)ˣ) (x : E) :
-    f ((galEquivZMod n E).symm a x) = (galEquivZMod n F).symm a (f x) := by
-  have hζ := IsCyclotomicExtension.zeta_spec n ℚ E
-  have hζp := IsCyclotomicExtension.zeta_pow n ℚ E
-  suffices f.toRatAlgHom.comp ((galEquivZMod n E).symm a) =
-    ((galEquivZMod n F).symm a).toAlgHom.comp f.toRatAlgHom from AlgHom.congr_fun this x
-  refine AlgHom.ext_of_adjoin_eq_top (IsCyclotomicExtension.adjoin_primitive_root_eq_top hζ) ?_
-  simp only [Set.eqOn_singleton, AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, RingHom.toRatAlgHom_apply,
-    Function.comp_apply]
-  rw [galEquivZMod_apply_of_pow_eq n _ _ hζp,
-    galEquivZMod_apply_of_pow_eq n _ _ (by rw [← map_pow, hζp, map_one]), map_pow,
-    MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
-
-open IsCyclotomicExtension.Rat in
-theorem IsCyclotomicExtension.Rat.map_galEquivZMod_symm_smul {E F : Type*} [Field E] [Field F]
-    [NumberField E] [NumberField F] {n : ℕ} [NeZero n]
-    [hE : IsCyclotomicExtension {n} ℚ E] [hF : IsCyclotomicExtension {n} ℚ F]
-    {f : 𝓞 E →+* 𝓞 F} (hf : Function.Injective f) (a : (ZMod n)ˣ) (x : 𝓞 E) :
-    f ((galEquivZMod n E).symm a • x) = (galEquivZMod n F).symm a • (f x) := by
-  apply FaithfulSMul.algebraMap_injective (𝓞 F) F
-  rw [← IsFractionRing.map_algebraMap (K := E) hf]
-  have := map_galEquivZMod_symm_apply (F := F) (IsFractionRing.map hf) a (algebraMap (𝓞 E) E x)
-  rwa [IsFractionRing.map_algebraMap] at this
+-- TODO: use this to golf `IsCyclotomicExtension.Rat.galEquivZMod_restrictNormal_apply`.
+open NumberField IsCyclotomicExtension IsCyclotomicExtension.Rat in
+/-- An automorphism `σ` sends `ζ` to `ζ ^ k` exactly when `galEquivZMod` sends `σ` to `k`. -/
+theorem IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq {n : ℕ} [NeZero n]
+    {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K] {σ : Gal(K/ℚ)}
+    {k : ZMod n} {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
+    σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k := by
+  rw [galEquivZMod_apply_of_pow_eq n K σ hζ.pow_eq_one, ← (hζ.isUnit (NeZero.ne n)).unit_spec ,
+    ←  Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.ext_iff, pow_eq_pow_iff_modEq,
+    ← (hζ.isUnit_unit (NeZero.ne n)).eq_orderOf, ← ZMod.natCast_eq_natCast_iff,
+    ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
 
 end Cyclotomic
 
@@ -717,7 +714,7 @@ variable {p : ℕ} (n : ℕ)
 
 local notation3 "𝒑" => span {(p : ℤ)}
 
-variable {L : Type*} [Field L] [NumberField L] {K F : IntermediateField ℚ L}
+variable {L : Type*} [Field L] {K F : Type*} [Field K] [Field F] [NumberField F] [Algebra F L]
 
 variable (P : Ideal (𝓞 K)) (𝓟 : Ideal (𝓞 L)) [P.HasTeichmullerLift n]
 
@@ -736,11 +733,13 @@ theorem cast_trace_eq_algebraMap_trace [P.LiesOver 𝒑] [CharP (𝓞 K ⧸ P) p
 
 section Teichmuller
 
-variable {n P} [NeZero n] [IsCyclotomicExtension {n} ℚ K]
+variable {n P} [NeZero n] [NumberField K] [IsCyclotomicExtension {n} ℚ K]
 
 protected theorem teichmuller_ne_one (hn : n ≠ 1) :
     MulChar.teichmuller P n ≠ 1 :=
   fun h ↦ hn (by rw [← MulChar.orderOf_teichmuller (I := P) (n := n), h, orderOf_one])
+
+variable [Algebra K L]
 
 theorem ringHomComp_teichmuller_zpow_ne_one {a : ℤ}
     (ha : ¬ (n : ℤ) ∣ a) :
@@ -773,6 +772,8 @@ theorem not_dvd_pow_self_sub_one (p f : ℕ) [hp : Fact (p.Prime)] (hf : f ≠ 0
   · by_contra! h
     aesop
 
+variable [NumberField L]
+
 /-- A prime of `𝓞 L` above `p` has ramification index `p - 1` over `p`. -/
 theorem ramificationIdx_eq_sub_one (f : ℕ) [hp : Fact p.Prime] [NeZero f]
     [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] (𝓠 : Ideal (𝓞 L)) [𝓠.IsPrime] [𝓠.LiesOver 𝒑] :
@@ -783,8 +784,8 @@ theorem ramificationIdx_eq_sub_one (f : ℕ) [hp : Fact p.Prime] [NeZero f]
 /-- Version of `ramificationIdx_eq_sub_one` over a prime `𝔮` of `𝓞 k` above `p` instead of over
 `p`. -/
 theorem ramificationIdx_eq_sub_one' {f m d : ℕ} [hp : Fact p.Prime] [NeZero f] [NeZero m]
-    [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] {k : IntermediateField ℚ L}
-    [IsCyclotomicExtension {m} ℚ k] (hmd : p ^ f - 1 = m * d) (𝔮 : Ideal (𝓞 k)) [𝔮.IsMaximal]
+    (hmd : p ^ f - 1 = m * d) [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] {k : Type*} [Field k]
+    [NumberField k] [Algebra k L] [IsCyclotomicExtension {m} ℚ k] (𝔮 : Ideal (𝓞 k)) [𝔮.IsMaximal]
     [𝔮.LiesOver 𝒑] {𝓠 : Ideal (𝓞 L)} [𝓠.IsPrime] [𝓠.LiesOver 𝔮] :
     𝓠.ramificationIdx (𝓞 k) = p - 1 := by
   have : 𝓠.LiesOver 𝒑 := LiesOver.trans 𝓠 𝔮 𝒑
@@ -808,7 +809,7 @@ theorem ramificationIdx_under_eq_one (p f : ℕ) [hp : Fact p.Prime] [NeZero f]
 
 section
 
-variable [hp : Fact p.Prime] (f : ℕ) [NeZero f] [IsCyclotomicExtension {p} ℚ F]
+variable [hp : Fact p.Prime] (f : ℕ) [NeZero f] [Algebra K L] [IsCyclotomicExtension {p} ℚ F]
   [P.LiesOver (span {(p : ℤ)})] [𝓟.IsMaximal] [𝓟.LiesOver P]
 
 theorem three_le_pow [hp' : Fact (Odd p)] : 3 ≤ p ^ f := by
@@ -845,9 +846,10 @@ variable {n} {m d : ℕ} [NeZero n] [NeZero (m * p)]
 
 open IsCyclotomicExtension
 
+omit [NumberField L] in
 variable (p F) in
-theorem modEq_one_of_apply_eq_pow (hmd : n = m * d) (E : IntermediateField ℚ L)
-    [IsCyclotomicExtension {m * p} ℚ E] (η : L) (hη : IsPrimitiveRoot η n)
+theorem modEq_one_of_apply_eq_pow (hmd : n = m * d) (E : Type*) [Field E] [CharZero E]
+    [Algebra E L] [IsCyclotomicExtension {m * p} ℚ E] (η : L) (hη : IsPrimitiveRoot η n)
     (τ : Gal(L/E)) (a : ℕ) (hτ : τ η = η ^ a) :
     a ≡ 1 [MOD m] := by
   let ν := algebraMap E L (zeta (m * p) ℚ E ^ p)
@@ -867,7 +869,7 @@ open scoped Pointwise
 
 open IsCyclotomicExtension.Rat
 
-variable {m : ℕ} {k : IntermediateField ℚ L} (𝔭 : Ideal (𝓞 k))
+variable {m : ℕ} {k : Type*} [Field k] [NumberField k] (𝔭 : Ideal (𝓞 k))
 
 section
 
@@ -882,7 +884,7 @@ theorem primesOver_mem_orbit [𝔭.IsPrime] [𝔭.LiesOver 𝒑] (𝔮 : 𝒑.pr
 
 end
 
-variable {𝓟 𝔭}
+variable [Algebra k L] {𝓟 𝔭}
 
 theorem restrictNormal_smul_eq [IsGalois ℚ k] [IsGalois ℚ L] [h𝓟 : 𝓟.LiesOver 𝔭]
     {𝔮 : 𝒑.primesOver (𝓞 k)} {𝓠 : (𝔮 : Ideal (𝓞 k)).primesOver (𝓞 L)} {τ : Gal(L/F)}
@@ -896,6 +898,7 @@ theorem restrictNormal_smul_eq [IsGalois ℚ k] [IsGalois ℚ L] [h𝓟 : 𝓟.L
 
 variable [hp : Fact (Nat.Prime p)] [IsCyclotomicExtension {p} ℚ F] [𝓟.IsMaximal]
 
+omit [NumberField L] in
 variable (p) in
 /-- There is a single prime of `𝓞 F` above `p`, so any prime of `𝓞 L` above `p` lies over the prime
 of `𝓞 F` below `𝓟`. -/
@@ -935,3 +938,86 @@ end Stickelberger
 end
 
 end Stickelberger
+
+namespace IsCyclotomicExtension
+
+/-- The minimal polynomial over an integrally closed domain `A` of a primitive `n`-th root of unity
+`μ` divides the `n`-th cyclotomic polynomial over `A`. -/
+theorem _root_.IsPrimitiveRoot.minpoly_dvd_cyclotomic' {A R : Type*} [CommRing A] [IsDomain A]
+    [IsIntegrallyClosed A] [CommRing R] [IsDomain R] [Algebra A R] [Module.IsTorsionFree A R]
+    {μ : R} {n : ℕ} (hμ : IsPrimitiveRoot μ n) (hpos : 0 < n) :
+    minpoly A μ ∣ Polynomial.cyclotomic n A :=
+  minpoly.isIntegrallyClosed_dvd (hμ.isIntegral' hpos) <| by
+    rw [← Polynomial.eval_map_algebraMap, Polynomial.map_cyclotomic, hμ.isRoot_cyclotomic hpos]
+
+open Polynomial
+
+/-- Let `μ` be a primitive `n`-th root of unity. The `n`-th cyclotomic polynomial is the minimal
+polynomial of `μ` if and only if it is irreducible. -/
+theorem _root_.IsPrimitiveRoot.cyclotomic_eq_minpoly_iff_irreducible {K : Type*} [Field K]
+    {R : Type*} [CommRing R] [IsDomain R] {μ : R} {n : ℕ} [NeZero (n : K)] [Algebra K R]
+    (hμ : IsPrimitiveRoot μ n) :
+    cyclotomic n K = minpoly K μ ↔ Irreducible (cyclotomic n K) :=
+  have : NeZero n := ⟨by aesop⟩
+  ⟨fun h ↦ h ▸ minpoly.irreducible <| hμ.isIntegral' (NeZero.pos n),
+    fun h ↦ hμ.minpoly_eq_cyclotomic_of_irreducible h⟩
+
+/-- Let `μ` be a primitive `n`-th root of unity. The `n`-th cyclotomic polynomial is the minimal
+polynomial of `μ` if and only if the degree of the minimal polynomial of `μ` is `φ(n)`. -/
+theorem _root_.IsPrimitiveRoot.cyclotomic_eq_minpoly_iff_natDegree_eq_totient {n : ℕ} [NeZero n]
+    {A R : Type*} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [CommRing R] [IsDomain R]
+    [Algebra A R] [Module.IsTorsionFree A R] {μ : R} (hμ : IsPrimitiveRoot μ n) :
+    cyclotomic n A = minpoly A μ ↔ (minpoly A μ).natDegree = n.totient := by
+  refine ⟨fun h ↦ h ▸ natDegree_cyclotomic n A, fun h ↦ ?_⟩
+  exact eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic <| hμ.isIntegral' (NeZero.pos n))
+    (cyclotomic.monic n A) (hμ.minpoly_dvd_cyclotomic' (NeZero.pos _))
+    (by rw [h, Polynomial.natDegree_cyclotomic])
+
+/-- If `L/K` is a cyclotomic extension of level `n` and `ζ` is a primitive `n`-th root of unity in
+`L`, then `K⟮ζ⟯ = ⊤`. -/
+theorem intermediateField_adjoin_primitive_root_eq_top {n : ℕ} [NeZero n] {K L : Type*} [Field K]
+    [Field L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
+    IntermediateField.adjoin K {ζ} = ⊤ :=
+  (IntermediateField.adjoin_simple_eq_top_iff_of_isAlgebraic
+    (hζ.isIntegral' (NeZero.pos n)).isAlgebraic).mpr (adjoin_primitive_root_eq_top hζ)
+
+variable (m n : ℕ) [NeZero m] [NeZero n] (A B C : Type*) [CommRing A] [CommRing B]
+  [CommRing C] [IsDomain C] [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
+  [FaithfulSMul B C] [IsCyclotomicExtension {m} A B] [IsCyclotomicExtension {m.lcm n} A C]
+
+include A m in
+/-- If `B` is a cyclotomic extension of `A` of level `m` and `C` is a cyclotomic extension of `A`
+of level `lcm m n` containing `B`, then `C` is a cyclotomic extension of `B` of level `n`. -/
+theorem of_lcm :
+    IsCyclotomicExtension {n} B C := by
+  suffices IsCyclotomicExtension {n} B (⊤ : Subalgebra B C) from .equiv _ _ _ Subalgebra.topEquiv
+  have : NeZero (m.lcm n) := ⟨Nat.lcm_ne_zero (NeZero.ne m) (NeZero.ne n)⟩
+  have : IsDomain B := (FaithfulSMul.algebraMap_injective B C).isDomain _
+  let ζ := zeta (m.lcm n) A C
+  have hζ := zeta_spec (m.lcm n) A C
+  let η := algebraMap B C (zeta m A B)
+  have hη : IsPrimitiveRoot η m :=
+    (zeta_spec m A B).map_of_injective (FaithfulSMul.algebraMap_injective B C)
+  have hζn : IsPrimitiveRoot (ζ ^ (m.lcm n / n)) n := hζ.pow (NeZero.pos _)
+    (Nat.div_mul_cancel (m.dvd_lcm_right n)).symm
+  rw [isCyclotomicExtension_singleton_iff_eq_adjoin _ _ hζn,
+    ← (Subalgebra.restrictScalars_injective A).eq_iff, Subalgebra.restrictScalars_top,
+    Algebra.Subalgebra.restrictScalars_adjoin, ← Algebra.map_top,
+    ← adjoin_primitive_root_eq_top (zeta_spec m A B), AlgHom.map_adjoin, Set.image_singleton,
+    ← Algebra.adjoin_union,Set.singleton_union, IsScalarTower.toAlgHom_apply,
+    hη.adjoin_pair_eq _ hζn (NeZero.ne _) (NeZero.ne _) (by assumption),
+    adjoin_primitive_root_eq_top hζ]
+
+/-- Let `L/K` be a cyclotomic extension of level `n`. The `n`-th cyclotomic polynomial is
+irreducible over `K` if and only if `[L : K] = φ(n)`. -/
+theorem irreducible_cyclotomic_iff_finrank_eq_totient (K L : Type*) [Field K] [Field L]
+    [Algebra K L] [IsCyclotomicExtension {n} K L] :
+    Irreducible (cyclotomic n K) ↔ Module.finrank K L = n.totient := by
+  have : NeZero (n : K) := IsCyclotomicExtension.neZero' n K L
+  have : FiniteDimensional K L := IsCyclotomicExtension.finite_of_singleton n K L
+  have hζ := zeta_spec n K L
+  rw [← hζ.cyclotomic_eq_minpoly_iff_irreducible, hζ.cyclotomic_eq_minpoly_iff_natDegree_eq_totient,
+    (Field.primitive_element_iff_minpoly_natDegree_eq K _).mp
+      (intermediateField_adjoin_primitive_root_eq_top hζ)]
+
+end IsCyclotomicExtension

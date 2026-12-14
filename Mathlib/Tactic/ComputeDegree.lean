@@ -160,7 +160,7 @@ section congr_lemmas
 /-- The following two lemmas should be viewed as a hand-made "congr"-lemmas.
 They achieve the following goals.
 
-* They introduce *two* fresh metavariables replacing the given one `deg`,
+* They introduce _two_ fresh metavariables replacing the given one `deg`,
   one for the `natDegree ≤` computation and one for the `coeff =` computation.
   This helps `compute_degree`, since it does not "pre-estimate" the degree,
   but it "picks it up along the way".
@@ -386,7 +386,8 @@ def dispatchLemma
           π ``natDegree_smul_le_of_le ``degree_smul_le_of_le ``coeff_smul
         | _ => π ``le_rfl ``le_rfl ``rfl
 
-/-- `tryRfl mvs` takes as input a list of `MVarId`s, scans them partitioning them into two
+/--
+`tryRfl mvs` takes as input a list of `MVarId`s, scans them partitioning them into two
 lists: the goals containing some metavariables and the goals not containing any metavariable.
 
 If a goal containing a metavariable has the form `?_ = x`, `x = ?_`, where `?_` is a metavariable
@@ -423,7 +424,8 @@ namely, goals of the form
 `splitApply` determines which of these goals are actually within the scope, it applies the relevant
 lemma and returns two lists: the left-over goals of all the applications, followed by the
 concatenation of the previous `static` list, followed by the newly discovered goals outside of the
-scope of `compute_degree`. -/
+scope of `compute_degree`.
+-/
 def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId)) := do
   let (can_progress, curr_static) ← mvs.partitionM fun mv => do
     return dispatchLemma (twoHeadsArgs (← mv.getType'')) != ``id
@@ -440,6 +442,7 @@ def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId
 Although inconsequential for this function, the list of goals `false_goals` reduces to `False`
 if `norm_num`med.
 `miscomputedDegree?` extracts error information from goals of the form
+
 * `a ≠ b`, assuming it comes from `⊢ coeff_of_given_degree ≠ 0` —
   reducing to `False` means that the coefficient that was supposed to vanish, does not;
 * `a ≤ b`, assuming it comes from `⊢ degree_of_subterm ≤ degree_of_polynomial` —
@@ -530,7 +533,8 @@ elab_rules : tactic | `(tactic| compute_degree $[!%$bang]?) => focus <| withMain
             throwError Lean.MessageData.joinSep
               (m!"The given degree is '{deg}'.  However,\n" :: errors) "\n"
 
-/-- `monicity` tries to solve a goal of the form `Monic f`.
+/--
+`monicity` tries to solve a goal of the form `Monic f`.
 It converts the goal into a goal of the form `natDegree f ≤ n` and one of the form `f.coeff n = 1`
 and calls `compute_degree` on those two goals.
 
