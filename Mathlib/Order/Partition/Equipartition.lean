@@ -12,6 +12,9 @@ public import Mathlib.Order.Partition.Finpartition
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite equipartitions
 
@@ -27,7 +30,6 @@ difference of `1`.
 -/
 
 @[expose] public section
-
 
 open Finset Fintype
 
@@ -154,7 +156,6 @@ theorem IsEquipartition.exists_partPreservingEquiv (hP : P.IsEquipartition) : âˆ
     Nat.mod_eq_of_lt (gl a), Nat.mod_eq_of_lt (gl b), Fin.val_eq_val, g.apply_eq_iff_eq]
 
 /-! ### Discrete and indiscrete finpartitions -/
-
 
 variable (s)
 

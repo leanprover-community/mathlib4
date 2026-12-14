@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The derivative of a composition (chain rule)
 
@@ -19,7 +22,6 @@ composition of functions (the chain rule).
 
 public section
 
-
 open Filter Asymptotics ContinuousLinearMap Set
 
 open scoped Topology
@@ -27,18 +29,18 @@ open scoped Topology
 section binary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
+variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [ContinuousAdd F]
+  [ContinuousSMul 𝕜 F]
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [ContinuousAdd G]
   [ContinuousSMul 𝕜 G]
 variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
 
 /-!
-### Derivative of the composition of two functions
+## Derivative of the composition of two functions
 
 For composition lemmas, we put `x` explicit to help the elaborator, as otherwise Lean tends to
 get confused since there are too many possibilities for composition. -/
-
 
 variable (x)
 
@@ -61,6 +63,14 @@ theorem HasFDerivAtFilter.comp {g : F → G} {g' : F →L[𝕜] G} {L' : Filter 
     _ =O[𝕜; L] (fun p ↦ f p.1 - f p.2 - f' (p.1 - p.2)) := g'.isBigOTVS_comp
     _ =o[𝕜; L] (fun p ↦ p.1 - p.2) := hf.isLittleOTVS
 
+@[fun_prop]
+theorem HasFDerivWithinAt.comp_of_tendsto {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
+    (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivWithinAt f f' s x)
+    (hst : Tendsto f (𝓝[s] x) (𝓝[t] f x)) : HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
+  HasFDerivAtFilter.comp hg hf <| hst.prodMap <| tendsto_pure_pure ..
+
+variable [ContinuousAdd E] [ContinuousSMul 𝕜 E]
+
 /-- The chain rule for derivatives in the sense of strict differentiability. -/
 @[fun_prop]
 protected theorem HasStrictFDerivAt.comp {g : F → G} {g' : F →L[𝕜] G}
@@ -80,12 +90,6 @@ theorem HasFDerivAt.comp_hasFDerivWithinAt {g : F → G} {g' : F →L[𝕜] G}
     (hg : HasFDerivAt g g' (f x)) (hf : HasFDerivWithinAt f f' s x) :
     HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
   hg.hasFDerivWithinAt.comp x hf (mapsTo_univ _ _)
-
-@[fun_prop]
-theorem HasFDerivWithinAt.comp_of_tendsto {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
-    (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivWithinAt f f' s x)
-    (hst : Tendsto f (𝓝[s] x) (𝓝[t] f x)) : HasFDerivWithinAt (g ∘ f) (g'.comp f') s x :=
-  HasFDerivAtFilter.comp hg hf <| hst.prodMap <| tendsto_pure_pure ..
 
 theorem HasFDerivWithinAt.comp_hasFDerivAt {g : F → G} {g' : F →L[𝕜] G} {t : Set F}
     (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivAt f f' x)
@@ -151,9 +155,6 @@ theorem fderivWithin_comp_of_eq {g : F → G} {t : Set F} {y : F}
     fderivWithin 𝕜 (g ∘ f) s x = (fderivWithin 𝕜 g t (f x)).comp (fderivWithin 𝕜 f s x) := by
   subst hy; exact fderivWithin_comp _ hg hf h hxs
 
-@[deprecated (since := "2026-05-18")] alias fderivWithin_comp' := fderivWithin_fun_comp
-@[deprecated (since := "2026-05-18")] alias fderivWithin_comp_of_eq' := fderivWithin_fun_comp_of_eq
-
 /-- A version of `fderivWithin_comp` that is useful to rewrite the composition of two derivatives
   into a single derivative. This version always applies, but creates a new side-goal `f x = y`. -/
 theorem fderivWithin_fderivWithin {g : F → G} {f : E → F} {x : E} {y : F} {s : Set E} {t : Set F}
@@ -167,7 +168,6 @@ theorem fderivWithin_fderivWithin {g : F → G} {f : E → F} {x : E} {y : F} {s
 theorem fderiv_comp {g : F → G} (hg : DifferentiableAt 𝕜 g (f x)) (hf : DifferentiableAt 𝕜 f x) :
     fderiv 𝕜 (g ∘ f) x = (fderiv 𝕜 g (f x)).comp (fderiv 𝕜 f x) :=
   (hg.hasFDerivAt.comp x hf.hasFDerivAt).fderiv
-@[deprecated (since := "2026-05-18")] alias fderiv_comp' := fderiv_fun_comp
 
 theorem fderiv_comp_fderivWithin {g : F → G} (hg : DifferentiableAt 𝕜 g (f x))
     (hf : DifferentiableWithinAt 𝕜 f s x) (hxs : UniqueDiffWithinAt 𝕜 s x) :
@@ -207,9 +207,12 @@ end binary
 section ternary
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [ContinuousAdd E]
+  [ContinuousSMul 𝕜 E]
+variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F] [ContinuousAdd F]
+  [ContinuousSMul 𝕜 F]
+variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G] [ContinuousAdd G]
+  [ContinuousSMul 𝕜 G]
 variable {G' : Type*} [AddCommGroup G'] [TopologicalSpace G'] [Module 𝕜 G'] [ContinuousAdd G']
   [ContinuousSMul 𝕜 G'] [T2Space G']
 variable {f g : E → F} {f' g' : E →L[𝕜] F} {x : E} {s : Set E} {L : Filter (E × E)}
@@ -231,7 +234,8 @@ end ternary
 section iterate
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+variable {E : Type*} [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [ContinuousAdd E]
+  [ContinuousSMul 𝕜 E]
 variable {f : E → E} {f' : E →L[𝕜] E} {x : E} {s : Set E} {L : Filter (E × E)}
 
 variable (x)

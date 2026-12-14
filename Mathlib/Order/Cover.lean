@@ -8,12 +8,15 @@ module
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.Interval.Set.WithBotTop
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The covering relation
 
 This file proves properties of the covering relation in an order.
-We say that `b` *covers* `a` if `a < b` and there is no element in between.
-We say that `b` *weakly covers* `a` if `a ≤ b` and there is no element between `a` and `b`.
+We say that `b` _covers_ `a` if `a < b` and there is no element in between.
+We say that `b` _weakly covers_ `a` if `a ≤ b` and there is no element between `a` and `b`.
 In a partial order this is equivalent to `a ⋖ b ∨ a = b`,
 in a preorder this is equivalent to `a ⋖ b ∨ (a ≤ b ∧ b ≤ a)`
 
@@ -24,7 +27,6 @@ in a preorder this is equivalent to `a ⋖ b ∨ (a ≤ b ∧ b ≤ a)`
 -/
 
 public section
-
 
 open Set OrderDual
 
@@ -127,7 +129,7 @@ theorem Set.OrdConnected.apply_wcovBy_apply_iff (f : α ↪o β) (h : (range f).
 @[simp, to_dual self]
 theorem apply_wcovBy_apply_iff {E : Type*} [EquivLike E α β] [OrderIsoClass E α β] (e : E) :
     e a ⩿ e b ↔ a ⩿ b :=
-  (ordConnected_range (e : α ≃o β)).apply_wcovBy_apply_iff ((e : α ≃o β) : α ↪o β)
+  (ordConnected_range (.ofClass e : α ≃o β)).apply_wcovBy_apply_iff ((.ofClass e : α ≃o β) : α ↪o β)
 
 @[simp, to_dual self]
 theorem toDual_wcovBy_toDual_iff : toDual b ⩿ toDual a ↔ a ⩿ b :=
@@ -348,7 +350,7 @@ theorem Set.OrdConnected.apply_covBy_apply_iff (f : α ↪o β) (h : (range f).O
 @[to_dual self, simp]
 theorem apply_covBy_apply_iff {E : Type*} [EquivLike E α β] [OrderIsoClass E α β] (e : E) :
     e a ⋖ e b ↔ a ⋖ b :=
-  (ordConnected_range (e : α ≃o β)).apply_covBy_apply_iff ((e : α ≃o β) : α ↪o β)
+  (ordConnected_range (.ofClass e : α ≃o β)).apply_covBy_apply_iff ((.ofClass e : α ≃o β) : α ↪o β)
 
 @[to_dual none]
 theorem covBy_of_eq_or_eq (hab : a < b) (h : ∀ c, a ≤ c → c ≤ b → c = a ∨ c = b) : a ⋖ b :=
