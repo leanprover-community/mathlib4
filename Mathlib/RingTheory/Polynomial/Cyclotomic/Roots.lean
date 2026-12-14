@@ -156,9 +156,9 @@ theorem cyclotomic_injective [CharZero R] : Function.Injective fun n => cyclotom
 unity `μ` divides `cyclotomic n A`. -/
 theorem _root_.IsPrimitiveRoot.minpoly_dvd_cyclotomic {A R : Type*} [CommRing A] [IsDomain A]
     [IsIntegrallyClosed A] [CommRing R] [IsDomain R] [Algebra A R] [Module.IsTorsionFree A R]
-    {μ : R} {n : ℕ} (h : IsPrimitiveRoot μ n) (hpos : 0 < n) : minpoly A μ ∣ cyclotomic n A :=
-  minpoly.isIntegrallyClosed_dvd (h.isIntegral hpos) <| by
-    simpa [aeval_def, eval₂_eq_eval_map] using h.isRoot_cyclotomic hpos
+    {μ : R} {n : ℕ} (h : IsPrimitiveRoot μ n) (hpos : 0 < n) : minpoly A μ ∣ cyclotomic n A := by
+  apply minpoly.isIntegrallyClosed_dvd (h.isIntegral hpos)
+  simpa [aeval_def, eval₂_eq_eval_map, IsRoot.def] using h.isRoot_cyclotomic hpos
 
 section minpoly
 

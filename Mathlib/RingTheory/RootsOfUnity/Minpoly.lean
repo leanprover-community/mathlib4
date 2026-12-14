@@ -202,16 +202,8 @@ theorem is_roots_of_minpoly [DecidableEq R] :
 /-- The degree of the minimal polynomial of `μ` is at least `totient n`. -/
 theorem totient_le_degree_minpoly : Nat.totient n ≤ (minpoly ℤ μ).natDegree := by
   classical
-  let P : ℤ[X] := minpoly ℤ μ
-  -- minimal polynomial of `μ`
-  let P_R : R[X] := map (Int.castRingHom R) P
-  -- minimal polynomial of `μ` sent to `R[X]`
-  calc
-    n.totient = (primitiveRoots n R).card := h.card_primitiveRoots.symm
-    _ ≤ P_R.roots.toFinset.card := Finset.card_le_card (is_roots_of_minpoly h)
-    _ ≤ Multiset.card P_R.roots := Multiset.toFinset_card_le _
-    _ ≤ P_R.natDegree := card_roots' _
-    _ ≤ P.natDegree := natDegree_map_le
+  grw [← h.card_primitiveRoots, Finset.card_le_card (is_roots_of_minpoly h),
+    Multiset.toFinset_card_le, card_roots', natDegree_map_le]
 
 end IsDomain
 
