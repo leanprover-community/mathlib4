@@ -273,6 +273,10 @@ section submoduleOf
 def submoduleOf (p q : Submodule R M) : Submodule R q :=
   Submodule.comap q.subtype p
 
+@[simp] lemma mem_submoduleOf {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
+    {p q : Submodule R M} {x : q} : x ∈ p.submoduleOf q ↔ (x : M) ∈ p :=
+  Iff.rfl
+
 theorem map_subtype_submoduleOf (p q : Submodule R M) :
     map q.subtype (p.submoduleOf q) = p ⊓ q := by
   ext; simp [submoduleOf]
