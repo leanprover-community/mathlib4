@@ -632,7 +632,6 @@ theorem symm_dual_comp (g : CompleteLatticeHom βᵒᵈ γᵒᵈ) (f : CompleteL
 
 end CompleteLatticeHom
 
-
 /-! ### Adjoint homs -/
 
 namespace Order
@@ -652,10 +651,10 @@ def rightAdj [SupSet α] [LE β] (f : α → β) : β → α := (sSup {a | f a �
 theorem rightAdj_apply [SupSet α] [LE β] (f : α → β) (b : β) :
     rightAdj f b = sSup {a | f a ≤ b} := rfl
 
-@[to_dual (rename := f ↔ g) (reorder := f g)]
+@[to_dual (rename := f ↔ g) (reorder := f g) (attr := gcongr)]
 theorem rightAdj_anti [CompleteLattice α] [Preorder β] {f g : α → β} (h : f ≤ g) :
     rightAdj g ≤ rightAdj f :=
-  fun _ => sSup_le_sSup <| fun x hx => (h x).trans hx
+  fun _ => sSup_le_sSup fun x hx => (h x).trans hx
 
 @[to_dual leftAdj_apply_le]
 theorem le_rightAdj_apply [CompleteLattice α] [LE β] {f : α → β} {a : α} {b : β}
