@@ -24,7 +24,7 @@ This file defines the AGM in the `NNReal` namespace and proves some of its basic
 
 ## References
 
-* https://en.wikipedia.org/wiki/Arithmetic–geometric\_mean
+* {url}`https://en.wikipedia.org/wiki/Arithmetic–geometric_mean`
 -/
 
 @[expose] public section

@@ -38,11 +38,11 @@ absolute values; see `Mathlib/Algebra/Order/AbsoluteValue/Basic.lean` for the bu
 
 ## References
 
-* ‍\[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_\]\[bosch-guntzer-remmert\]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
-ring\_seminorm, ring\_norm
+ring seminorm, ring norm
 -/
 
 @[expose] public section
