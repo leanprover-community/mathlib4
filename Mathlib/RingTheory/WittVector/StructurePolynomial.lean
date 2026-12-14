@@ -70,11 +70,7 @@ open MvPolynomial
 
 open Finset (range)
 
-variable {p : ℕ} {idx : Type*}
-
-section PPrime
-
-variable (p)
+variable (p : ℕ) [hp : Fact p.Prime] {idx : Type*}
 
 -- Notation with ring of coefficients implicit
 local notation "W" => wittPolynomial p _
@@ -92,13 +88,11 @@ See `aeval_wittStructureInt_wittPolynomial` for this property,
 and `wittStructureInt_uniq` for the uniqueness. -/
 -- this definition only makes sense when `p` is prime
 @[nolint unusedArguments]
-noncomputable def wittStructureInt [Fact p.Prime]
+noncomputable def wittStructureInt (p : ℕ) [Fact p.Prime]
     (Φ : MvPolynomial idx ℤ) (n : ℕ) : MvPolynomial (idx × ℕ) ℤ :=
   .ofCoeff <| .mapRange (· / p ^ n) (by simp)
-    (aeval (fun b => rename (Prod.mk b) (W n)) Φ -
-      ∑ i : Fin n, C ((p : ℤ) ^ i.val) * wittStructureInt Φ i.val ^ p ^ (n - i)).coeff
-
-variable [hp : Fact p.Prime]
+    (aeval (fun b => rename (Prod.mk b) (wittPolynomial p ℤ n)) Φ -
+      ∑ i : Fin n, C ((p : ℤ) ^ i.val) * wittStructureInt p Φ i.val ^ p ^ (n - i)).coeff
 
 theorem aeval_wittStructureInt_wittPolynomial (Φ : MvPolynomial idx ℤ) (n : ℕ) :
     aeval (wittStructureInt p Φ) (wittPolynomial p ℤ n) =
