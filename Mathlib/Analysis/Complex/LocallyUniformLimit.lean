@@ -198,6 +198,18 @@ end Tsums
 
 section LogDeriv
 
+protected theorem _root_.TendstoLocallyUniformlyOn.logDeriv {F : ι → ℂ → ℂ} {f : ℂ → ℂ}
+    (hf : TendstoLocallyUniformlyOn F f φ U)
+    (hF : ∀ᶠ n in φ, DifferentiableOn ℂ (F n) U) (hU : IsOpen U) (hf₀ : ∀ x ∈ U, f x ≠ 0) :
+    TendstoLocallyUniformlyOn (logDeriv ∘ F) (logDeriv f) φ U := by
+  rcases φ.eq_or_neBot with rfl | hne
+  · simp
+  have hf' := hf.deriv hF hU
+  refine hf'.div₀ hf (hf'.continuousOn ?_) (hf.continuousOn ?_) hf₀ <;>
+    refine (hF.mono fun i hi ↦ ?_).frequently
+  · exact hi.deriv hU |>.continuousOn
+  · exact hi.continuousOn
+
 /-- The logarithmic derivative of a sequence of functions converging locally uniformly to a
 function is the logarithmic derivative of the limit function. -/
 theorem logDeriv_tendsto {ι : Type*} {p : Filter ι} {f : ι → ℂ → ℂ} {g : ℂ → ℂ}

@@ -165,6 +165,19 @@ lemma apply_eq_zero_of_analyticOrderNatAt_ne_zero (hf : analyticOrderNatAt f z�
     f z₀ = 0 := by
   by_cases hf' : AnalyticAt 𝕜 f z₀ <;> simp_all [analyticOrderNatAt, analyticOrderAt_eq_zero]
 
+lemma analyticOrderNatAt_eq_zero :
+    analyticOrderNatAt f z₀ = 0 ↔ ¬AnalyticAt 𝕜 f z₀ ∨ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt, analyticOrderAt_eq_zero, analyticOrderAt_eq_top, or_assoc,
+    Filter.EventuallyEq]
+
+protected lemma AnalyticAt.analyticOrderNatAt_eq_zero (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt f z₀ = 0 ↔ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt_eq_zero, hf]
+
+lemma analyticOrderNatAt_pos :
+    0 < analyticOrderNatAt f z₀ ↔ AnalyticAt 𝕜 f z₀ ∧ f z₀ = 0 ∧ ¬f =ᶠ[𝓝 z₀] 0 := by
+  simp [pos_iff_ne_zero, analyticOrderNatAt_eq_zero]
+
 /-- Characterization of which natural numbers are `≤ hf.order`. Useful for avoiding case splits,
 since it applies whether or not the order is `∞`. -/
 lemma natCast_le_analyticOrderAt (hf : AnalyticAt 𝕜 f z₀) {n : ℕ} :
@@ -226,14 +239,21 @@ lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
   · simp [analyticOrderNatAt_of_not_analyticAt hf]
 
 @[simp]
-lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
-    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
+lemma analyticWithinAt_iterate_dslope_analyticOrderNatAt_iff {s z} (hs : s ∈ 𝓝 z₀) :
+    AnalyticWithinAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) s z ↔
+      AnalyticWithinAt 𝕜 f s z := by
   rcases eq_or_ne z z₀ with rfl | hne
   · by_cases hf : AnalyticAt 𝕜 f z
-    · simp [hf, hf.iterate_dslope]
+    · simp [hf, hf.iterate_dslope, AnalyticAt.analyticWithinAt]
     · simp [analyticOrderNatAt_of_not_analyticAt hf]
   · conv_rhs => rw [← funext (sub_pow_analyticOrderNatAt_smul_iterate_dslope f z₀)]
-    exact analyticAt_iff_analytic_fun_smul (by fun_prop) (by simp [sub_eq_zero, hne])
+    exact .symm <| analyticWithinAt_fun_smul_iff_right (AnalyticAt.analyticWithinAt <| by fun_prop)
+      (by simp [sub_eq_zero, hne])
+
+@[simp]
+lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
+    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
+  simp [← analyticWithinAt_univ]
 
 /-- The order of a constant function is `⊤` if the constant is zero and `0` otherwise. -/
 @[simp] theorem analyticOrderAt_const (z₀ : 𝕜) (e : E) [Decidable (e = 0)] :
@@ -370,7 +390,7 @@ See also specialization to functions analytic on a neighborhood of a set in
 -/
 lemma exists_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
     ∃ g : 𝕜 → E,
-      (∀ x, AnalyticAt 𝕜 g x ↔ AnalyticAt 𝕜 f x) ∧
+      (∀ x t, ↑s ⊆ interior t → (AnalyticWithinAt 𝕜 g t x ↔ AnalyticWithinAt 𝕜 f t x)) ∧
       (∀ x ∈ s, AnalyticAt 𝕜 f x → ¬f =ᶠ[𝓝 x] 0 → g x ≠ 0) ∧
       ∀ x, f x = (∏ a ∈ s, (x - a) ^ analyticOrderNatAt f a) • g x := by
   induction s using Finset.cons_induction_on with
@@ -378,12 +398,15 @@ lemma exists_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
     use f
     simp
   | cons a s has ihs =>
-    simp only [Finset.forall_mem_cons, Finset.prod_cons'] at *
+    simp only [Finset.forall_mem_cons, Finset.prod_cons', Finset.coe_cons, Set.insert_subset_iff,
+      and_imp, mem_interior_iff_mem_nhds] at *
     rcases ihs with ⟨g, hg, hfg₀, hfg⟩
-    refine ⟨(dslope · a)^[analyticOrderNatAt g a] g, fun x ↦ ?_,
+    have hfg' {x} : AnalyticAt 𝕜 g x ↔ AnalyticAt 𝕜 f x := by
+      simpa only [analyticWithinAt_univ] using hg x .univ (by simp)
+    refine ⟨(dslope · a)^[analyticOrderNatAt g a] g, fun x t htx hst ↦ ?_,
       ⟨fun hfa hfa₀ ↦ ?_, fun x hxs hfx hfx₀ ↦ ?_⟩, fun x ↦ ?_⟩
-    · rw [← hg, analyticAt_iterate_dslope_analyticOrderNatAt_iff]
-    · refine ((hg a).mpr hfa).iterate_dslope_analyticOrderNatAt_ne_zero ?_
+    · rw [← hg _ _ hst, analyticWithinAt_iterate_dslope_analyticOrderNatAt_iff htx]
+    · refine (hfg'.mpr hfa).iterate_dslope_analyticOrderNatAt_ne_zero ?_
       exact fun hga₀ ↦ hfa₀ <| hga₀.mono fun x hx ↦ by simp [hfg, hx]
     · specialize hfg₀ x hxs hfx hfx₀
       rw [← sub_pow_analyticOrderNatAt_smul_iterate_dslope g a] at hfg₀
@@ -404,9 +427,11 @@ See also a more general but less convenient `exists_eq_prod_sub_pow_analyticOrde
 protected lemma AnalyticOnNhd.exists_eq_prod_sub_pow_analyticOrderNatAt_smul {s : Set 𝕜}
     (hs : AnalyticOnNhd 𝕜 f s) {t : Finset 𝕜} (ht : ↑t ⊆ s) (hft : ∀ x ∈ t, ¬f =ᶠ[𝓝 x] 0) :
     ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g s ∧ (∀ x ∈ t, g x ≠ 0) ∧
-      ∀ x, f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x :=
-  let ⟨g, hag, hg₀, hfg⟩ := exists_eq_prod_sub_pow_analyticOrderNatAt_smul f t
-  ⟨g, fun x hx ↦ (hag x).mpr (hs x hx), fun x hx ↦ hg₀ x hx (hs _ <| ht hx) (hft _ hx), hfg⟩
+      ∀ x, f x = (∏ a ∈ t, (x - a) ^ analyticOrderNatAt f a) • g x := by
+  obtain ⟨g, hag, hg₀, hfg⟩ := exists_eq_prod_sub_pow_analyticOrderNatAt_smul f t
+  refine ⟨g, fun x hx ↦ ?_, fun x hx ↦ hg₀ x hx (hs _ <| ht hx) (hft _ hx), hfg⟩
+  rw [← analyticWithinAt_univ, hag _ _ (by simp), analyticWithinAt_univ]
+  exact hs x hx
 
 @[to_fun analyticOrderAt_fun_smul_const]
 lemma analyticOrderAt_smul_const {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (e : E) [Decidable (e = 0)] :
@@ -899,17 +924,36 @@ lemma _root_.IsOpen.forall_analyticOrderAt_eq_top_iff_eqOn_zero {s : Set 𝕜} (
   filter_upwards [hs.mem_nhds hz]
   exact fun _ ↦ hzero.eq_of_mem
 
+/-- Consider a function `f` that is analytic on a neighborhood of a preconnected set `U`
+with compact closure and is continuous on the closure of `U`.
+If `f` does not vanish identically on `U`, and is never zero on `closure U \ U`,
+then `f` has finitely many zeros in `U`. -/
+theorem finite_setOfPred_mem_and_eq_zero_of_isCompact_closure (hfU : AnalyticOnNhd 𝕜 f U)
+    (hcont : ContinuousOn f (closure U)) (hU_comp : IsCompact (closure U))
+    (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U) (hcl : ∀ x ∈ closure U \ U, f x ≠ 0) :
+    {x ∈ U | f x = 0}.Finite := by
+  by_contra! hinf
+  rcases hinf.exists_accPt_of_subset_isCompact hU_comp (fun x hx ↦ subset_closure hx.1)
+    with ⟨z₀, hz₀_mem, hacc⟩
+  rw [accPt_principal_iff_clusterPt, ← mem_closure_iff_clusterPt] at hacc
+  have hfz₀ : f z₀ = 0 := by
+    refine hcont z₀ hz₀_mem |>.mono ?_ |>.eq_const_of_mem_closure hacc ?_
+    · exact fun x hx ↦ subset_closure hx.1.1
+    · exact fun x hx ↦ hx.1.2
+  by_cases hz₀_mem' : z₀ ∈ U
+  · refine hf₀ <| hfU.eqOn_zero_of_preconnected_of_mem_closure hU_conn hz₀_mem' ?_
+    exact closure_mono (by gcongr; apply And.right) hacc
+  · exact hcl z₀ ⟨hz₀_mem, hz₀_mem'⟩ hfz₀
+
 /-- Consider a function `f` that is analytic on a neighborhood of a compact preconnected set `U`,
 and `f` does not vanish identically on `U`.
 Then `f` has finitely many zeros in `U`, `Set.Finite` version. -/
 theorem finite_setOfPred_mem_and_eq_zero (hfU : AnalyticOnNhd 𝕜 f U) (hU_comp : IsCompact U)
     (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U) :
-    {x ∈ U | f x = 0}.Finite := by
-  refine hU_comp.finite_sdiff_of_mem_codiscreteWithin
-    hfU.codiscreteWithin_setOfPred_analyticOrderAt_eq_zero_or_top |>.subset fun x ⟨hxU, hfx₀⟩ ↦ ?_
-  suffices ¬f =ᶠ[𝓝 x] 0 by
-    simpa [analyticOrderAt_eq_zero, analyticOrderAt_eq_top, hxU, hfx₀, hfU _, EventuallyEq]
-  exact mt (hfU.eqOn_zero_of_preconnected_of_eventuallyEq_zero hU_conn hxU) hf₀
+    {x ∈ U | f x = 0}.Finite :=
+  hfU.finite_setOfPred_mem_and_eq_zero_of_isCompact_closure
+    (hU_comp.isClosed.closure_eq.symm ▸ hfU.continuousOn) hU_comp.closure hU_conn hf₀ <| by
+      simp [hU_comp.isClosed.closure_eq]
 
 /-- Consider a function `f` that is analytic on a neighborhood of a compact preconnected set `U`,
 and `f` does not vanish identically on `U`.
@@ -943,3 +987,27 @@ theorem exists_eq_prod_sub_pow_analyticOrderNatAt_smul_nonzero (hfU : AnalyticOn
   rw [hfg, hgz, smul_zero]
 
 end AnalyticOnNhd
+
+namespace AnalyticOn
+
+variable {U : Set 𝕜} {f : 𝕜 → E}
+
+theorem finite_setOfPred_mem_and_eq_zero (hfU : AnalyticOn 𝕜 f U) (hU : IsOpen U)
+    (hcont : ContinuousOn f (closure U)) (hU_comp : IsCompact (closure U))
+    (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U) (hfront : ∀ x ∈ frontier U, f x ≠ 0) :
+    {x ∈ U | f x = 0}.Finite := by
+  by_contra! hinf
+  rcases hinf.exists_accPt_of_subset_isCompact hU_comp (fun x hx ↦ subset_closure hx.1)
+    with ⟨z₀, hz₀_mem, hacc⟩
+  rw [accPt_principal_iff_clusterPt, ← mem_closure_iff_clusterPt] at hacc
+  have hfz₀ : f z₀ = 0 := by
+    refine hcont z₀ hz₀_mem |>.mono ?_ |>.eq_const_of_mem_closure hacc ?_
+    · exact fun x hx ↦ subset_closure hx.1.1
+    · exact fun x hx ↦ hx.1.2
+  by_cases hz₀_mem' : z₀ ∈ U
+  · rw [hU.analyticOn_iff_analyticOnNhd] at hfU
+    refine hf₀ <| hfU.eqOn_zero_of_preconnected_of_mem_closure hU_conn hz₀_mem' ?_
+    exact closure_mono (by gcongr; apply And.right) hacc
+  · exact hfront z₀ ⟨hz₀_mem, fun h ↦ hz₀_mem' <| interior_subset h⟩ hfz₀
+
+end AnalyticOn

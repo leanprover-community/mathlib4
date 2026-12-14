@@ -788,6 +788,20 @@ variable [SeminormedAddCommGroup α] [Mul α] [NormMulClass α] (a b : α)
 
 end SeminormedAddCommGroup
 
+section NonUnitalSeminormedRing
+
+variable [NonUnitalSeminormedRing α] [NormMulClass α] (a b c : α)
+
+@[simp]
+lemma dist_mul_left₀ : dist (a * b) (a * c) = ‖a‖ * dist b c := by
+  simp [dist_eq_norm, ← mul_sub]
+
+@[simp]
+lemma dist_mul_right₀ : dist (a * c) (b * c) = dist a b * ‖c‖ := by
+  simp [dist_eq_norm, ← sub_mul]
+
+end NonUnitalSeminormedRing
+
 section SeminormedRing
 
 variable [SeminormedRing α] [NormOneClass α] [NormMulClass α]

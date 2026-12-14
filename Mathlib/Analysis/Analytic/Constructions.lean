@@ -1088,20 +1088,21 @@ lemma AnalyticOnNhd.zpow {f : E → 𝕝} {s : Set E} {n : ℤ} (h₁f : Analyti
     AnalyticOnNhd 𝕜 (f ^ n) s :=
   fun z hz ↦ (h₁f z hz).zpow (h₂f z hz)
 
+theorem analyticWithinAt_fun_smul_iff_right [Module 𝕝 F] [IsBoundedSMul 𝕝 F] [IsScalarTower 𝕜 𝕝 F]
+    {f : E → 𝕝} {g : E → F} {s : Set E} {z : E} (hf : AnalyticWithinAt 𝕜 f s z) (hf₀ : f z ≠ 0) :
+    AnalyticWithinAt 𝕜 (fun z ↦ f z • g z) s z ↔ AnalyticWithinAt 𝕜 g s z := by
+  refine ⟨fun hfg ↦ ?_, fun hg ↦ hf.smul hg⟩
+  refine hf.inv hf₀ |>.smul hfg |>.congr_of_eventuallyEq_insert ?_
+  filter_upwards [hf.continuousWithinAt_insert.eventually_ne hf₀] with x hx
+  simp [hx]
+
 /-- A function is analytic at a point iff it is analytic after scalar
   multiplication with a non-vanishing analytic function. -/
 theorem analyticAt_iff_analytic_fun_smul [Module 𝕝 F] [IsBoundedSMul 𝕝 F] [IsScalarTower 𝕜 𝕝 F]
     {f : E → 𝕝} {g : E → F} {z : E} (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
     AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (fun z ↦ f z • g z) z := by
-  constructor
-  · exact fun a ↦ h₁f.smul a
-  · intro hprod
-    rw [analyticAt_congr (g := (f⁻¹ • f) • g), smul_assoc]
-    · exact (h₁f.inv h₂f).fun_smul hprod
-    · filter_upwards [h₁f.continuousAt.preimage_mem_nhds (compl_singleton_mem_nhds_iff.2 h₂f)]
-      intro y hy
-      rw [Set.preimage_compl, Set.mem_compl_iff, Set.mem_preimage, Set.mem_singleton_iff] at hy
-      simp [hy]
+  simp only [← analyticWithinAt_univ] at *
+  exact (analyticWithinAt_fun_smul_iff_right h₁f h₂f).symm
 
 /-- A function is analytic at a point iff it is analytic after scalar
   multiplication with a non-vanishing analytic function. -/

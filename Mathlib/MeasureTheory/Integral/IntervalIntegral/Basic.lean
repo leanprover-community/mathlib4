@@ -49,6 +49,8 @@ three possible intervals with the same endpoints for two reasons:
 integral
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
@@ -816,6 +818,22 @@ nonrec theorem integral_neg : ∫ x in a..b, -f x ∂μ = -∫ x in a..b, f x �
 theorem integral_sub (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
     ∫ x in a..b, f x - g x ∂μ = (∫ x in a..b, f x ∂μ) - ∫ x in a..b, g x ∂μ := by
   simpa only [sub_eq_add_neg] using! (integral_add hf hg.neg).trans (congr_arg _ integral_neg)
+
+protected theorem dist_integral_le_lintegral_eDist (hf : IntervalIntegrable f μ a b)
+    (hg : IntervalIntegrable g μ a b) :
+    dist (∫ x in a..b, f x ∂μ) (∫ x in a..b, g x ∂μ) ≤
+      (∫⁻ x in Ι a b, edist (f x) (g x) ∂μ).toReal := by
+  wlog hle : a ≤ b generalizing a b
+  · rw [← dist_neg_neg, ← integral_symm, ← integral_symm, uIoc_comm]
+    exact this hf.symm hg.symm (le_of_not_ge hle)
+  simp only [integral_of_le hle, uIoc_of_le hle]
+  exact dist_integral_le_lintegral_edist hf.left hg.left
+
+protected theorem eDist_integral_le_lintegral_eDist (hf : IntervalIntegrable f μ a b)
+    (hg : IntervalIntegrable g μ a b) :
+    edist (∫ x in a..b, f x ∂μ) (∫ x in a..b, g x ∂μ) ≤ ∫⁻ x in Ι a b, edist (f x) (g x) ∂μ := by
+  rw [edist_dist]
+  exact ENNReal.ofReal_le_of_le_toReal (intervalIntegral.dist_integral_le_lintegral_eDist hf hg)
 
 /-- Compatibility with scalar multiplication. Note this assumes `𝕜` is a division ring in order to
 ensure that for `c ≠ 0`, `c • f` is integrable iff `f` is. For scalar multiplication by more

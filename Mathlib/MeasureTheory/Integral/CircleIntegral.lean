@@ -461,7 +461,7 @@ theorem circleIntegral_def_Icc (f : ℂ → E) (c : ℂ) (R : ℝ) :
 then their circle integrals converge to the circle integral of the limit function. -/
 theorem _root_.TendstoUniformlyOn.tendsto_circleIntegral_of_continuousOn
     {ι : Type*} {f : ι → ℂ → E} {g : ℂ → E} {c : ℂ} {R : ℝ}
-    {l : Filter ι} [l.IsCountablyGenerated] (hR : 0 ≤ R)
+    {l : Filter ι} (hR : 0 ≤ R)
     (hf : ∀ᶠ i in l, ContinuousOn (f i) (sphere c R)) (h : TendstoUniformlyOn f g l (sphere c R)) :
     Tendsto (fun n ↦ ∮ z in C(c, R), f n z) l (𝓝 (∮ z in C(c, R), g z)) := by
   apply TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn

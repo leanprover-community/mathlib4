@@ -43,6 +43,11 @@ variable {α : Type*} [TopologicalSpace α] [Preorder α]
 lemma frequently_lt_nhds (a : α) [NeBot (𝓝[<] a)] : ∃ᶠ x in 𝓝 a, x < a :=
   frequently_iff_neBot.2 ‹_›
 
+@[to_dual exists_gt_of_nhdsGT]
+theorem Filter.Eventually.exists_lt_of_nhdsLT {a : α} [NeBot (𝓝[<] a)] {p : α → Prop}
+    (h : ∀ᶠ x in 𝓝[<] a, p x) : ∃ b < a, p b :=
+  eventually_mem_nhdsWithin.and h |>.exists
+
 @[to_dual exists_gt]
 theorem Filter.Eventually.exists_lt {a : α} [NeBot (𝓝[<] a)] {p : α → Prop}
     (h : ∀ᶠ x in 𝓝 a, p x) : ∃ b < a, p b :=

@@ -581,7 +581,7 @@ theorem _root_.DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul {R : �
 theorem _root_.DifferentiableOn.circleIntegral_sub_inv_smul {R : ℝ} {c w : ℂ} {f : ℂ → E}
     (hd : DifferentiableOn ℂ f (closedBall c R)) (hw : w ∈ ball c R) :
     (∮ z in C(c, R), (z - w)⁻¹ • f z) = (2 * π * I : ℂ) • f w :=
-  (hd.mono closure_ball_subset_closedBall).diffContOnCl.circleIntegral_sub_inv_smul hw
+  (hd.diffContOnCl_ball subset_rfl).circleIntegral_sub_inv_smul hw
 
 /-- **Cauchy integral formula**: if `f : ℂ → ℂ` is continuous on a closed disc of radius `R` and is
 complex differentiable at all but countably many points of its interior, then for any `w` in this
@@ -593,6 +593,11 @@ theorem circleIntegral_div_sub_of_differentiable_on_off_countable {R : ℝ} {c w
     (∮ z in C(c, R), f z / (z - w)) = 2 * π * I * f w := by
   simpa only [smul_eq_mul, div_eq_inv_mul] using
     circleIntegral_sub_inv_smul_of_differentiable_on_off_countable hs hw hc hd
+
+theorem _root_.DiffContOnCl.circleIntegral_div_sub_of_diffContOnCl {R : ℝ} {c w : ℂ} {f : ℂ → ℂ}
+    (hd : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
+    (∮ z in C(c, R), f z / (z - w)) = 2 * π * I * f w := by
+  simpa only [smul_eq_mul, div_eq_inv_mul] using hd.circleIntegral_sub_inv_smul hw
 
 omit [CompleteSpace E] in
 /--
@@ -739,6 +744,10 @@ protected theorem _root_.DifferentiableOn.contDiffOn {s : Set ℂ} {f : ℂ → 
 theorem _root_.DifferentiableOn.deriv {s : Set ℂ} {f : ℂ → E} (hd : DifferentiableOn ℂ f s)
     (hs : IsOpen s) : DifferentiableOn ℂ (deriv f) s :=
   (hd.analyticOnNhd hs).deriv.differentiableOn
+
+theorem _root_.DifferentiableOn.logDeriv {s : Set ℂ} {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f s)
+    (hs : IsOpen s) (hf₀ : ∀ x ∈ s, f x ≠ 0) : DifferentiableOn ℂ (logDeriv f) s :=
+  hd.deriv hs |>.div hd hf₀
 
 /-- A complex differentiable function `f : ℂ → E` is analytic at every point. -/
 protected theorem _root_.Differentiable.analyticAt {f : ℂ → E} (hf : Differentiable ℂ f) (z : ℂ) :

@@ -1381,6 +1381,10 @@ lemma Nat.cast_finsum_mem {s : Set ι} (hs : s.Finite) {M : Type*}
     [AddCommMonoidWithOne M] (f : ι → ℕ) : ↑(∑ᶠ x ∈ s, f x : ℕ) = ∑ᶠ x ∈ s, (f x : M) :=
   (Nat.castAddMonoidHom M).map_finsum_mem _ hs
 
+lemma Nat.cast_finsum_mem' {M : Type*} [AddCommMonoidWithOne M] {s : Set ι} {f : ι → ℕ}
+    (hs : (s ∩ support f).Finite) : ↑(∑ᶠ x ∈ s, f x : ℕ) = ∑ᶠ x ∈ s, (f x : M) :=
+  (Nat.castAddMonoidHom M).map_finsum_mem' hs
+
 end type
 
 /-!
