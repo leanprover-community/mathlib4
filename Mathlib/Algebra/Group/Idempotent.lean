@@ -124,7 +124,7 @@ structure IdempotentElem (M : Type*) [Mul M] where
 
 namespace IdempotentElem
 
-instance {M : Type*} [Mul M] : CoeHead (IdempotentElem M) M where
+instance {M : Type*} [Mul M] : CoeOut (IdempotentElem M) M where
   coe := IdempotentElem.val
 
 attribute [coe] val
