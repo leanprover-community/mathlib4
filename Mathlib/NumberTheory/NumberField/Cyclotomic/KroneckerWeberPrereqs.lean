@@ -935,17 +935,6 @@ theorem IsCyclotomicExtension.primitiveRoots_nonempty (n : ℕ) [NeZero n] (A B 
 open IntermediateField
 open IsCyclotomicExtension.Rat NumberField
 
-open NumberField IsCyclotomicExtension IsCyclotomicExtension.Rat in
-/-- An automorphism `σ` sends `ζ` to `ζ ^ k` exactly when `galEquivZMod` sends `σ` to `k`. -/
-theorem IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq {n : ℕ} [NeZero n]
-    {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K] {σ : Gal(K/ℚ)}
-    {k : ZMod n} {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
-    σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k := by
-  rw [galEquivZMod_apply_of_pow_eq n K σ hζ.pow_eq_one, ← (hζ.isUnit (NeZero.ne n)).unit_spec ,
-    ←  Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.ext_iff, pow_eq_pow_iff_modEq,
-    ← (hζ.isUnit_unit (NeZero.ne n)).eq_orderOf, ← ZMod.natCast_eq_natCast_iff,
-    ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
-
 open IsCyclotomicExtension IsCyclotomicExtension.Rat in
 /-- In a cyclotomic field, complex conjugation corresponds to `-1` under `galEquivZMod`. -/
 theorem IsCyclotomicExtension.Rat.galEquivZMod_ratComplexConj (n : ℕ) [NeZero n] (K : Type*)

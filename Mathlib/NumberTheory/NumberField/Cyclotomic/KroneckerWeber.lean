@@ -285,7 +285,7 @@ lemma kw_class_trivial {𝔞 : FractionalIdeal (𝓞 F)⁰ F} (h𝔞 : 𝔞 ^ p 
       MulEquiv.apply_symm_apply, map_mul, map_pow, map_pow, mul_comm]
   have h₂ {a b : (ZMod p)ˣ} : C ^ (a.val.val * b.val.val) = C ^ (a * b).val.val := by
     rw [Units.val_mul, ZMod.val_mul, ← pow_eq_pow_mod _ hC]
-  have h_main := stickelberger_theorem F p C
+  have h_main := stickelberger_theorem p C
   simp_rw [← map_inv, h₁, ← pow_mul, h₂, inv_mul_cancel, Units.val_one, ZMod.val_one,
     pow_one, Finset.prod_const, Finset.card_univ, ZMod.card_units_eq_totient,
     Nat.totient_prime hp.out] at h_main
@@ -385,14 +385,20 @@ theorem ramificationIdxIn_sup_eq_lcm {K : Type*} [Field K] [NumberField K] [IsGa
   rw [← card_inertia_eq_ramificationIdxIn (G := Gal(K/ℚ)) _ 𝔓,
     ← Subgroup.lcm_index_eq_card_of_isCyclic_of_inf_eq_bot this]
   congr
-  · rw [Subgroup.index_eq_iff_card_mul_eq_card,
-      Nat.card_congr (E.fixingSubgroup.subgroupOfEquivComm (inertia Gal(K/ℚ) 𝔓)).toEquiv,
-      subgroupOf_inertia, card_inertia_eq_ramificationIdxIn (under (𝓞 E) 𝔓),
+  · have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf E.fixingSubgroup) =
+        (under (𝓞 E) 𝔓).ramificationIdxIn (𝓞 K) := by
+      rw [← card_inertia_eq_ramificationIdxIn (G := E.fixingSubgroup) _ 𝔓]
+      exact Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦ Iff.rfl
+    rw [Subgroup.index_eq_iff_card_mul_eq_card,
+      Nat.card_congr (E.fixingSubgroup.subgroupOfEquivComm (inertia Gal(K/ℚ) 𝔓)).toEquiv, h,
       card_inertia_eq_ramificationIdxIn (span {(p : ℤ)}), mul_comm,
       ramificationIdxIn_mul_ramificationIdxIn _ Gal(E/ℚ) _ Gal(K/ℚ) Gal(K/E)]
-  · rw [Subgroup.index_eq_iff_card_mul_eq_card,
-      Nat.card_congr (F.fixingSubgroup.subgroupOfEquivComm (inertia Gal(K/ℚ) 𝔓)).toEquiv,
-      subgroupOf_inertia, card_inertia_eq_ramificationIdxIn (under (𝓞 F) 𝔓),
+  · have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf F.fixingSubgroup) =
+        (under (𝓞 F) 𝔓).ramificationIdxIn (𝓞 K) := by
+      rw [← card_inertia_eq_ramificationIdxIn (G := F.fixingSubgroup) _ 𝔓]
+      exact Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦ Iff.rfl
+    rw [Subgroup.index_eq_iff_card_mul_eq_card,
+      Nat.card_congr (F.fixingSubgroup.subgroupOfEquivComm (inertia Gal(K/ℚ) 𝔓)).toEquiv, h,
       card_inertia_eq_ramificationIdxIn (span {(p : ℤ)}), mul_comm,
       ramificationIdxIn_mul_ramificationIdxIn _ Gal(F/ℚ) _ Gal(K/ℚ) Gal(K/F)]
 
@@ -483,6 +489,7 @@ lemma kw_ramification_reduction_of_sup_eq_top {q : ℕ} (hq : q.Prime) (hqp : q 
   obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow hp.out).mp (hK ▸ hdvd)
   let F := fixedField (Ideal.inertia Gal(L/ℚ) 𝔔)
   have : IsGaloisGroup ((inertia Gal(L/ℚ) 𝔔)) F L := .of_fixedPoints_eq Gal(L/ℚ) ℚ L _ F rfl
+  have : IsGaloisGroup (inertia Gal(L/ℚ) 𝔔) (𝓞 F) (𝓞 L) := .of_isFractionRing _ (𝓞 F) (𝓞 L) F L
   refine ⟨F, IsGalois.of_fixedField_normal_subgroup _, isCyclic_of_injective f hf, ⟨k, hk⟩, ?_,
       fun r hr hKr ↦ ?_, h₁⟩
   · exact Ideal.IsInertiaRing.isUnramifiedIn Gal(L/ℚ) 𝔔
