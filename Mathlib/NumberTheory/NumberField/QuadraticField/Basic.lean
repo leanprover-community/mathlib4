@@ -36,7 +36,10 @@ For an integer `d` that is not a square, the quadratic field `ℚ(√d)` is real
 * `NumberField.QuadraticField.discr_quadraticAlgebra_of_emod_four_eq_two_or_three`,
   `NumberField.QuadraticField.discr_quadraticAlgebra_of_emod_four_eq_one`: if `d` is squarefree,
   then the discriminant of `ℚ(√d)` is `4 * d` if `d ≡ 2, 3 mod 4` and `d` if `d ≡ 1 mod 4` and
-  not equal to `1`.
+  not equal to `1`;
+* `NumberField.QuadraticField.discr_quadraticAlgebra_intCast`: if `d = f ^ 2 * d₀` is not a
+  square with `d₀` squarefree, then the discriminant of `ℚ(√d)` is `d₀` if `d₀ ≡ 1 mod 4`, and
+  `4 * d₀` otherwise.
 -/
 
 public section
@@ -81,7 +84,7 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
     Algebra.IsQuadraticExtension.exists_algEquiv_quadraticAlgebra (R := ℤ) (A := 𝓞 K)
   rw [discr_eq_quadraticAlgebra_discr f.toRingEquiv, ← QuadraticAlgebra.discr_intCast]
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv).toRatAlgEquiv.trans
-    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b)⟩
+    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b rfl)⟩
 
 /-- The square root of `discr K` lies in `K`. -/
 theorem exists_sq_eq_discr : ∃ x : K, x ^ 2 = discr K := by
@@ -119,9 +122,7 @@ theorem discr_quadraticAlgebra_eq_discr {a b : ℤ}
       rw [discr_intCast, Rat.isSquare_intCast_iff]
       exact h.not_isSquare h₁⟩
     discr (QuadraticAlgebra ℚ a b) = QuadraticAlgebra.discr a b := by
-  have : Fact (¬ IsSquare (QuadraticAlgebra.discr (a : ℚ) (b : ℚ))) := ⟨by
-    rw [discr_intCast, Rat.isSquare_intCast_iff]
-    exact h.not_isSquare h₁⟩
+  generalize_proofs
   exact discr_eq_quadraticAlgebra_discr (Int.algEquivIntegralClosure h).toRingEquiv.symm
 
 /-- If `d` is a fundamental discriminant other than `1`, then the discriminant of `ℚ(√d)` is
@@ -130,12 +131,12 @@ theorem discr_quadraticAlgebra_of_isFundamentalDiscr {d : ℤ} (hd : Int.IsFunda
     (hd₁ : d ≠ 1) :
     haveI : Fact (¬ IsSquare (d : ℚ)) := ⟨Rat.isSquare_intCast_iff.not.mpr (hd.not_isSquare hd₁)⟩
     discr (QuadraticAlgebra ℚ d 0) = d := by
-  have hF : Fact (¬ IsSquare (d : ℚ)) := ⟨Rat.isSquare_intCast_iff.not.mpr (hd.not_isSquare hd₁)⟩
+  generalize_proofs hF
   have h : QuadraticAlgebra.discr ((d / 4 : ℤ) : ℚ) ((d % 4 : ℤ) : ℚ) = d := by
     rw [discr_intCast, discr_ediv_emod hd.emod_four_eq_zero_or_one]
   have : Fact (¬ IsSquare (QuadraticAlgebra.discr ((d / 4 : ℤ) : ℚ) ((d % 4 : ℤ) : ℚ))) :=
-    ⟨h ▸ hF.out⟩
-  rw [← discr_eq_discr_of_algEquiv _ (h ▸ algEquivDiscrZero _ _),
+    ⟨by grind [→ IsSquare.exists_sq, hF.out]⟩
+  rw [← discr_eq_discr_of_algEquiv _ (algEquivDiscrZero _ _ h),
     discr_quadraticAlgebra_eq_discr (by rwa [discr_ediv_emod hd.emod_four_eq_zero_or_one])
       (by rwa [discr_ediv_emod hd.emod_four_eq_zero_or_one]),
     discr_ediv_emod hd.emod_four_eq_zero_or_one]
@@ -145,20 +146,39 @@ theorem discr_quadraticAlgebra_of_emod_four_eq_two_or_three {d : ℤ} (hd₁ : S
     (hd₂ : d % 4 = 2 ∨ d % 4 = 3) :
     haveI : Fact (¬ IsSquare (d : ℚ)) := ⟨hd₁.not_isSquare_intCast (by lia)⟩
     discr (QuadraticAlgebra ℚ d 0) = 4 * d := by
-  have : Fact (¬ IsSquare (d : ℚ)) := ⟨hd₁.not_isSquare_intCast (by lia)⟩
+  generalize_proofs
   have hd : QuadraticAlgebra.discr (d : ℚ) 0 = (4 * d : ℤ) := by simp [discr_def]
   have : Fact (¬ IsSquare ((4 * d : ℤ) : ℚ)) :=
     ⟨hd ▸ isField_iff_not_isSquare_discr.mp <| Field.toIsField _⟩
-  rw [discr_eq_discr_of_algEquiv _ (hd ▸ algEquivDiscrZero _ _),
+  rw [discr_eq_discr_of_algEquiv _ (algEquivDiscrZero _ _ hd),
     discr_quadraticAlgebra_of_isFundamentalDiscr _ (by lia)]
   exact Int.isFundamentalDiscr_iff_squarefree.mpr (Or.inr ⟨by simp, by simpa, by simpa⟩)
 
 /-- If `d` is squarefree, `d ≡ 1 mod 4` and `d ≠ 1`, then the discriminant of `ℚ(√d)` is `d`. -/
-theorem discr_quadraticAlgebra_of_emod_four_eq_one {d : ℤ} (hd₁ : Squarefree d) (hd₂ : d % 4 = 1)
-    (hd₃ : d ≠ 1) :
+theorem discr_quadraticAlgebra_of_emod_four_eq_one {d : ℤ}
+    (hd₁ : Squarefree d) (hd₂ : d % 4 = 1) (hd₃ : d ≠ 1) :
     haveI : Fact (¬ IsSquare (d : ℚ)) := ⟨hd₁.not_isSquare_intCast hd₃⟩
     discr (QuadraticAlgebra ℚ d 0) = d :=
   discr_quadraticAlgebra_of_isFundamentalDiscr
     (Int.isFundamentalDiscr_iff_squarefree.mpr (Or.inl ⟨hd₂, hd₁⟩)) hd₃
+
+/-- If `d` is an integer that is not a square and `d = f ^ 2 * d₀` with `d₀` squarefree, then the
+discriminant of `ℚ(√d)` is `d₀` if `d₀ ≡ 1 mod 4`, and `4 * d₀` otherwise. -/
+theorem discr_quadraticAlgebra_intCast {d d₀ f : ℤ}
+    (hd : ¬ IsSquare d) (hd₀ : Squarefree d₀) (hf : d = f ^ 2 * d₀) :
+    haveI : Fact (¬ IsSquare (d : ℚ)) := ⟨Rat.isSquare_intCast_iff.not.mpr hd⟩
+    discr (QuadraticAlgebra ℚ d 0) = if d₀ % 4 = 1 then d₀ else 4 * d₀ := by
+  generalize_proofs
+  obtain _ | hf₀ := eq_or_ne (f : ℚ) 0
+  · exact (hd (by simp_all)).elim
+  obtain rfl | hd₀' := eq_or_ne d₀ 1
+  · grind
+  have : Fact (¬ IsSquare (d₀ : ℚ)) := ⟨hd₀.not_isSquare_intCast hd₀'⟩
+  rw [discr_eq_discr_of_algEquiv _ (changeGeneratorEquiv (d₀ : ℚ) 0 (Units.mk0 f hf₀) 0
+    (by simp [hf]) (by simp))]
+  split_ifs with h
+  · exact discr_quadraticAlgebra_of_emod_four_eq_one hd₀ h hd₀'
+  · apply discr_quadraticAlgebra_of_emod_four_eq_two_or_three hd₀
+    grind [(Int.squarefree_iff_prime_sq_not_dvd.mp hd₀) 2 Nat.prime_two]
 
 end NumberField.QuadraticField
