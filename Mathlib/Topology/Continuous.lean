@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.ClusterPt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuity in topological spaces
 
@@ -135,7 +138,35 @@ nonrec theorem ContinuousAt.comp {g : Y → Z} (hg : ContinuousAt g (f x))
 theorem ContinuousAt.comp' {g : Y → Z} {x : X} (hg : ContinuousAt g (f x))
     (hf : ContinuousAt f x) : ContinuousAt (fun x => g (f x)) x := ContinuousAt.comp hg hf
 
-/-- See note [comp_of_eq lemmas] -/
+library_note «comp_of_eq lemmas» /--
+Lean's elaborator has trouble elaborating applications of lemmas that state that the composition of
+two functions satisfy some property at a point, like `ContinuousAt.comp` / `ContDiffAt.comp` and
+`ContMDiffWithinAt.comp`. The reason is that a lemma like this looks like
+`ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x`.
+Since Lean's elaborator elaborates the arguments from left-to-right, when you write `hg.comp hf`,
+the elaborator will try to figure out _both_ `f` and `g` from the type of `hg`. It tries to figure
+out `f` just from the point where `g` is continuous. For example, if `hg : ContinuousAt g (a, x)`
+then the elaborator will assign `f` to the function `Prod.mk a`, since in that case `f x = (a, x)`.
+This is undesirable in most cases where `f` is not a variable. There are some ways to work around
+this, for example by giving `f` explicitly, or to force Lean to elaborate `hf` before elaborating
+`hg`, but this is annoying.
+Another better solution is to reformulate composition lemmas to have the following shape
+`ContinuousAt g y → ContinuousAt f x → f x = y → ContinuousAt (g ∘ f) x`.
+This is even useful if the proof of `f x = y` is `rfl`.
+The reason that this works better is because the type of `hg` doesn't mention `f`.
+Only after elaborating the two `ContinuousAt` arguments, Lean will try to unify `f x` with `y`,
+which is often easy after having chosen the correct functions for `f` and `g`.
+Here is an example that shows the difference:
+```
+example [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} (f : X → X → Y)
+    (hf : ContinuousAt (Function.uncurry f) (x₀, x₀)) :
+    ContinuousAt (fun x ↦ f x x) x₀ :=
+  -- hf.comp (continuousAt_id.prod continuousAt_id) -- type mismatch
+  -- hf.comp_of_eq (continuousAt_id.prod continuousAt_id) rfl -- works
+```
+-/
+
+/-- See {library_note}`comp_of_eq lemmas` -/
 theorem ContinuousAt.comp_of_eq {g : Y → Z} (hg : ContinuousAt g y)
     (hf : ContinuousAt f x) (hy : f x = y) : ContinuousAt (g ∘ f) x := by subst hy; exact hg.comp hf
 
@@ -404,7 +435,7 @@ The correct continuity principle for this operation is something like this:
   (ht : Continuous t₀) (hs : Continuous s) :
   Continuous (fun x ↦ strans (γ x) (γ' x) (t x) (s x))
 ```
-Note that *all* arguments of `strans` are indexed over `X`, even the basepoint `x`, and the last
+Note that _all_ arguments of `strans` are indexed over `X`, even the basepoint `x`, and the last
 argument `s` that arises since `Path x x` has a coercion to `I → F`. The paths `γ` and `γ'` (which
 are unary functions from `I`) become binary functions in the continuity lemma.
 
@@ -418,7 +449,7 @@ are unary functions from `I`) become binary functions in the continuity lemma.
   - All (relevant) arguments have continuity assumptions, and perhaps there are additional
     assumptions needed to make the operation continuous;
   - The function in the conclusion is fully applied.
-* These remarks are mostly about the format of the *conclusion* of a continuity lemma.
+* These remarks are mostly about the format of the _conclusion_ of a continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.
 
@@ -436,32 +467,4 @@ lemma ContinuousOn.comp_fract {X Y : Type*} [TopologicalSpace X] [TopologicalSpa
 ```
 With `ContinuousAt` you can be even more precise about what to prove in case of discontinuities,
 see e.g. `ContinuousAt.comp_div_cases`.
--/
-
-library_note «comp_of_eq lemmas» /--
-Lean's elaborator has trouble elaborating applications of lemmas that state that the composition of
-two functions satisfy some property at a point, like `ContinuousAt.comp` / `ContDiffAt.comp` and
-`ContMDiffWithinAt.comp`. The reason is that a lemma like this looks like
-`ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x`.
-Since Lean's elaborator elaborates the arguments from left-to-right, when you write `hg.comp hf`,
-the elaborator will try to figure out *both* `f` and `g` from the type of `hg`. It tries to figure
-out `f` just from the point where `g` is continuous. For example, if `hg : ContinuousAt g (a, x)`
-then the elaborator will assign `f` to the function `Prod.mk a`, since in that case `f x = (a, x)`.
-This is undesirable in most cases where `f` is not a variable. There are some ways to work around
-this, for example by giving `f` explicitly, or to force Lean to elaborate `hf` before elaborating
-`hg`, but this is annoying.
-Another better solution is to reformulate composition lemmas to have the following shape
-`ContinuousAt g y → ContinuousAt f x → f x = y → ContinuousAt (g ∘ f) x`.
-This is even useful if the proof of `f x = y` is `rfl`.
-The reason that this works better is because the type of `hg` doesn't mention `f`.
-Only after elaborating the two `ContinuousAt` arguments, Lean will try to unify `f x` with `y`,
-which is often easy after having chosen the correct functions for `f` and `g`.
-Here is an example that shows the difference:
-```
-example [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} (f : X → X → Y)
-    (hf : ContinuousAt (Function.uncurry f) (x₀, x₀)) :
-    ContinuousAt (fun x ↦ f x x) x₀ :=
-  -- hf.comp (continuousAt_id.prod continuousAt_id) -- type mismatch
-  -- hf.comp_of_eq (continuousAt_id.prod continuousAt_id) rfl -- works
-```
 -/
