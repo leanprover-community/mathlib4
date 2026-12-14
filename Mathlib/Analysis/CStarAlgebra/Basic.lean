@@ -259,7 +259,7 @@ theorem norm_coe_unitary_le_one (U : unitary E) : ‖(U : E)‖ ≤ 1 := by
   nontriviality E
   exact (norm_coe_unitary U).le
 
-theorem norm_of_le_one_mem_unitary {U : E} (hU : U ∈ unitary E) : ‖U‖ ≤ 1 :=
+theorem norm_le_one_of_mem_unitary {U : E} (hU : U ∈ unitary E) : ‖U‖ ≤ 1 :=
   norm_coe_unitary_le_one ⟨U, hU⟩
 
 @[simp]
@@ -290,7 +290,7 @@ section Unitary
 variable [NormedRing E] [StarRing E] [CStarRing E]
 
 lemma isBounded_unitary : Bornology.IsBounded (unitary E : Set E) :=
-  isBounded_iff_forall_norm_le.mpr ⟨1, fun _ hu ↦ CStarRing.norm_of_le_one_mem_unitary hu⟩
+  isBounded_iff_forall_norm_le.mpr ⟨1, fun _ hu ↦ CStarRing.norm_le_one_of_mem_unitary hu⟩
 
 lemma isCompact_unitary [ProperSpace E] : IsCompact (unitary E : Set E) :=
   Metric.isCompact_of_isClosed_isBounded isClosed_unitary isBounded_unitary
