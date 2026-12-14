@@ -8,6 +8,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+import Mathlib.RingTheory.Ideal.Basis
 
 /-!
 # Unimodular elements and completion to a basis
@@ -22,8 +23,6 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primi
 
 ## Main results
 
-* `Module.Basis.span_repr_eq_range_applyₗ`: the coordinates of `v` in a basis generate the ideal of
-  values taken at `v` by the linear functionals.
 * `Module.Basis.isUnimodular_iff_span_repr_eq_top`: the coordinate characterisation of unimodularity
   in the free case.
 * `Module.Basis.isUnimodular_iff_isCoprime`: the coordinate characterisation of unimodularity for a
@@ -65,7 +64,7 @@ theorem IsUnimodular.of_map [FunLike F M N] [LinearMapClass F R M N] {f : F}
   h.imp' (.comp · <| .ofClass f) fun _ ↦ id
 
 @[simp]
-theorem isUnimodular_map_iff [EquivLike F M N] [LinearEquivClass F R M N] (f : F) :
+theorem isUnimodular_map_iff [EquivLike F M N] [LinearEquivClass F R M N] {f : F} :
     IsUnimodular R (f v) ↔ IsUnimodular R v :=
   ⟨.of_map, fun _ ↦ .of_map <| by rwa [← LinearEquiv.coe_ofClass f, LinearEquiv.symm_apply_apply]⟩
 
@@ -77,17 +76,19 @@ theorem IsUnimodular.of_smul {G : Type*} [DistribSMul G M] [SMulCommClass G R M]
 
 @[simp]
 theorem isUnimodular_smul_iff {G : Type*} [Group G] [DistribMulAction G M] [SMulCommClass G R M]
-    (g : G) : IsUnimodular R (g • v) ↔ IsUnimodular R v :=
-  ⟨.of_smul, (·.map <| DistribMulAction.toLinearEquiv ..)⟩
+    {g : G} : IsUnimodular R (g • v) ↔ IsUnimodular R v :=
+  ⟨.of_smul, .map (f := DistribMulAction.toLinearEquiv ..)⟩
 
 alias ⟨_, IsUnimodular.smul⟩ := isUnimodular_smul_iff
 
-theorem IsUnimodular.units_smul (h : IsUnimodular R v) (u : Rˣ) : IsUnimodular R <| u • v :=
+theorem IsUnimodular.units_smul {u : Rˣ} (h : IsUnimodular R v) : IsUnimodular R <| u • v :=
   h.elim fun f hf ↦ .of_map (f := f.smulRight ↑u⁻¹) ⟨.id, by simp [u.smul_def, hf]⟩
 
 @[simp]
-theorem isUnimodular_units_smul_iff (u : Rˣ) : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
-  ⟨(by simpa using ·.units_smul u⁻¹), (·.units_smul u)⟩
+theorem isUnimodular_units_smul_iff {u : Rˣ} : IsUnimodular R (u • v) ↔ IsUnimodular R v :=
+  ⟨(by simpa using ·.units_smul (u := u⁻¹)), .units_smul⟩
+
+alias ⟨IsUnimodular.of_units_smul, _⟩ := isUnimodular_units_smul_iff
 
 /-- A vector is unimodular iff its coordinates in a basis satisfy a Bézout identity. -/
 theorem Basis.isUnimodular_iff_exists_sum_repr_eq_one (b : Basis ι R M) :
@@ -102,29 +103,15 @@ variable [Ring R] [AddCommGroup M] [Module R M] {v : M}
 
 @[simp]
 theorem isUnimodular_neg_iff : IsUnimodular R (-v) ↔ IsUnimodular R v :=
-  isUnimodular_map_iff <| LinearEquiv.neg R
+  isUnimodular_map_iff (f := LinearEquiv.neg R)
 
-alias ⟨_, IsUnimodular.neg⟩ := isUnimodular_neg_iff
+alias ⟨IsUnimodular.of_neg, IsUnimodular.neg⟩ := isUnimodular_neg_iff
 
 end Ring
 
 section CommSemiring
 
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] {b : Basis ι R M} {v : M}
-
-variable (b v) in
-/-- The coordinates of `v` in a basis `b` generate the ideal of values taken at `v` by the linear
-functionals on `M`. In particular this ideal does not depend on `b`. -/
-theorem Basis.span_repr_eq_range_applyₗ :
-    Ideal.span (Set.range (b.repr v)) = LinearMap.range (LinearMap.applyₗ v) := by
-  refine le_antisymm (Ideal.span_le.mpr ?_) ?_
-  · rintro _ ⟨i, rfl⟩
-    exact ⟨b.coord i, rfl⟩
-  · rintro _ ⟨f, rfl⟩
-    simp only [LinearMap.applyₗ_apply_apply, ← congr_arg f (b.linearCombination_repr v),
-      Finsupp.linearCombination_apply, map_finsuppSum, map_smul, smul_eq_mul]
-    exact Submodule.finsuppSum_mem R _ _ _ fun i _ ↦
-      Ideal.mul_mem_right _ _ Ideal.mem_span_range_self
 
 /-- Coordinate characterisation of unimodularity in the free case: given a basis `b`, the
 coordinates of `v` generate the unit ideal iff `v` is unimodular. -/
