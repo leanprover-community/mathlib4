@@ -96,8 +96,8 @@ open scoped Classical in
 finite basis then `trace R M = 0`.
 
 Given a finite basis, `trace R M` can be expanded using the backwards direction of
-`traceLinearMap_comp_toMatrix`. If no such basis exists, then `trace R M = 0` can be
-obtained from `trace_eq_zero_of_isEmpty`.
+`traceLinearMap_comp_toMatrix`. If no such basis exists, then `trace R M = 0` can be obtained from
+`trace_eq_zero_of_isEmpty`.
 -/
 def trace : (M →ₗ[R] M) →ₗ[R] R :=
   /- We use a `Finset M` as the index type to encapsulate the underlying basis since a general index
