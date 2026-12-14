@@ -6,7 +6,11 @@ Authors: Michail Karatarakis
 module
 
 public import Mathlib.RingTheory.Algebraic.Integral
-public import Mathlib.RingTheory.Ideal.Colon
+
+import Mathlib.RingTheory.Ideal.Colon
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Denominators of elements of an algebra

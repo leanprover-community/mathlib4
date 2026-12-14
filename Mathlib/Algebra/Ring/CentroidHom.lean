@@ -8,9 +8,8 @@ module
 public import Mathlib.Algebra.Algebra.Defs  -- shake: keep (`example` dependency)
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Module.Hom
-public import Mathlib.GroupTheory.GroupAction.Ring
-public import Mathlib.RingTheory.NonUnitalSubsemiring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
+public import Mathlib.GroupTheory.GroupAction.Ring
 
 /-!
 # Centroid homomorphisms
@@ -62,16 +61,17 @@ structure CentroidHom (α : Type*) [NonUnitalNonAssocSemiring α] extends α →
 
 attribute [nolint docBlame] CentroidHom.toAddMonoidHom
 
-/-- `CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
+/--
+`CentroidHomClass F α` states that `F` is a type of centroid homomorphisms.
 
-You should extend this class when you extend `CentroidHom`. -/
+You should extend this class when you extend `CentroidHom`.
+-/
 class CentroidHomClass (F : Type*) (α : outParam Type*)
     [NonUnitalNonAssocSemiring α] [FunLike F α α] : Prop extends AddMonoidHomClass F α α where
   /-- Commutativity of centroid homomorphisms with left multiplication. -/
   map_mul_left (f : F) (a b : α) : f (a * b) = a * f b
   /-- Commutativity of centroid homomorphisms with right multiplication. -/
   map_mul_right (f : F) (a b : α) : f (a * b) = f a * b
-
 
 export CentroidHomClass (map_mul_left map_mul_right)
 
@@ -98,7 +98,7 @@ instance : FunLike (CentroidHom α) α α where
     cases f
     cases g
     congr with x
-    exact congrFun h x
+    congrm $h x
 
 instance : CentroidHomClass (CentroidHom α) α where
   map_zero f := f.map_zero'
@@ -112,7 +112,7 @@ theorem toFun_eq_coe {f : CentroidHom α} : f.toFun = f := rfl
 theorem ext {f g : CentroidHom α} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
-@[simp, norm_cast]
+@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `AddMonoidHom.ofClass`
 theorem coe_toAddMonoidHom (f : CentroidHom α) : ⇑(f : α →+ α) = f :=
   rfl
 
@@ -122,7 +122,7 @@ theorem toAddMonoidHom_eq_coe (f : CentroidHom α) : f.toAddMonoidHom = f :=
 
 theorem coe_toAddMonoidHom_injective : Injective ((↑) : CentroidHom α → α →+ α) :=
   fun _f _g h => ext fun a ↦
-    haveI := DFunLike.congr_fun h a
+    haveI := congr($h a)
     this
 
 /-- Turn a centroid homomorphism into an additive monoid endomorphism. -/
@@ -135,7 +135,7 @@ theorem toEnd_injective : Injective (CentroidHom.toEnd : CentroidHom α → AddM
 /-- Copy of a `CentroidHom` with a new `toFun` equal to the old one. Useful to fix
 definitional equalities. -/
 protected def copy (f : CentroidHom α) (f' : α → α) (h : f' = f) : CentroidHom α :=
-  { f.toAddMonoidHom.copy f' <| h with
+  { f.toAddMonoidHom.copy f' h with
     toFun := f'
     map_mul_left' := fun a b ↦ by simp_rw [h, map_mul_left]
     map_mul_right' := fun a b ↦ by simp_rw [h, map_mul_right] }
@@ -175,9 +175,9 @@ theorem id_apply (a : α) : CentroidHom.id α a = a :=
 /-- Composition of `CentroidHom`s as a `CentroidHom`. -/
 def comp (g f : CentroidHom α) : CentroidHom α :=
   { g.toAddMonoidHom.comp f.toAddMonoidHom with
-    map_mul_left' := fun _a _b ↦ (congr_arg g <| f.map_mul_left' _ _).trans <| g.map_mul_left' _ _
+    map_mul_left' := fun _a _b ↦ congr(g $(f.map_mul_left' ..)).trans <| g.map_mul_left' _ _
     map_mul_right' := fun _a _b ↦
-      (congr_arg g <| f.map_mul_right' _ _).trans <| g.map_mul_right' _ _ }
+      congr(g $(f.map_mul_right' ..)).trans <| g.map_mul_right' _ _ }
 
 @[simp, norm_cast]
 theorem coe_comp (g f : CentroidHom α) : ⇑(g.comp f) = g ∘ f :=
@@ -188,8 +188,12 @@ theorem comp_apply (g f : CentroidHom α) (a : α) : g.comp f a = g (f a) :=
   rfl
 
 @[simp, norm_cast]
-theorem coe_comp_addMonoidHom (g f : CentroidHom α) : (g.comp f : α →+ α) = (g : α →+ α).comp f :=
+theorem toAddMonoidHom_comp (g f : CentroidHom α) :
+    (g.comp f : α →+ α) = (g : α →+ α).comp f :=
   rfl
+
+@[deprecated (since := "2026-09-15")]
+alias coe_comp_addMonoidHom := toAddMonoidHom_comp
 
 @[simp]
 theorem comp_assoc (h g f : CentroidHom α) : (h.comp g).comp f = h.comp (g.comp f) :=
@@ -206,7 +210,7 @@ theorem id_comp (f : CentroidHom α) : (CentroidHom.id α).comp f = f :=
 @[simp]
 theorem cancel_right {g₁ g₂ f : CentroidHom α} (hf : Surjective f) :
     g₁.comp f = g₂.comp f ↔ g₁ = g₂ :=
-  ⟨fun h ↦ ext <| hf.forall.2 <| DFunLike.ext_iff.1 h, fun a ↦ congrFun (congrArg comp a) f⟩
+  ⟨fun h ↦ ext <| hf.forall.2 <| DFunLike.ext_iff.1 h, fun a ↦ congr(comp $a f)⟩
 
 @[simp]
 theorem cancel_left {g f₁ f₂ : CentroidHom α} (hg : Injective g) :
@@ -267,13 +271,13 @@ instance hasNPowNat : Pow (CentroidHom α) ℕ :=
         | zero => rfl
         | succ n ih =>
           rw [pow_succ']
-          exact (congr_arg f.toEnd ih).trans (f.map_mul_left' _ _)
+          exact congr(f.toEnd $ih).trans (f.map_mul_left' _ _)
       map_mul_right' := fun a b ↦ by
         induction n with
         | zero => rfl
         | succ n ih =>
           rw [pow_succ']
-          exact (congr_arg f.toEnd ih).trans (f.map_mul_right' _ _)}⟩
+          exact congr(f.toEnd $ih).trans (f.map_mul_right' _ _)}⟩
 
 @[simp, norm_cast]
 theorem coe_zero : ⇑(0 : CentroidHom α) = 0 :=
@@ -386,9 +390,11 @@ The following instances show that `α` is a non-unital and non-associative algeb
 `CentroidHom α`.
 -/
 
-/-- The tautological action by `CentroidHom α` on `α`.
+/--
+The tautological action by `CentroidHom α` on `α`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (CentroidHom α) α where
   smul T a := T a
   add_smul _ _ _ := rfl
@@ -418,9 +424,11 @@ variable {R : Type*}
 variable [CommSemiring R]
 variable [Module R α] [SMulCommClass R α α] [IsScalarTower R α α]
 
-/-- The natural ring homomorphism from `R` into `CentroidHom α`.
+/--
+The natural ring homomorphism from `R` into `CentroidHom α`.
 
-This is a stronger version of `Module.toAddMonoidEnd`. -/
+This is a stronger version of `Module.toAddMonoidEnd`.
+-/
 @[simps! apply_toFun]
 def _root_.Module.toCentroidHom : R →+* CentroidHom α := RingHom.smulOneHom
 
@@ -471,7 +479,7 @@ instance : FunLike (Subsemiring.center (CentroidHom α)) α α where
     cases f
     cases g
     congr with x
-    exact congrFun h x
+    congrm $h x
 
 lemma centerToCentroidCenter_apply (z : NonUnitalSubsemiring.center α) (a : α) :
     (centerToCentroidCenter z) a = z * a := rfl

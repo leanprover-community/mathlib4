@@ -5,10 +5,13 @@ Authors: Dennj Osele
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.Star.Unitary
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Hadamard matrices
@@ -21,11 +24,10 @@ closure, the order identity `n = s * star s` from constant row or column sums, t
 
 ## References
 
-* [W. de Launey and D. L. Flannery, *Algebraic Design Theory*][deLauneyFlannery2011]
+* {cite "deLauneyFlannery2011"}[W. de Launey and D. L. Flannery, _Algebraic Design Theory_]
 -/
 
 public section
-
 
 variable {m n R : Type*}
 
@@ -43,11 +45,11 @@ orthogonal with respect to the conjugate transpose:
 `A * Aᴴ = n • 1` and `Aᴴ * A = n • 1`.
 
 Over a commutative ring in which the order is regular, the one-sided condition from
-[Definition 2.3.1][deLauneyFlannery2011] implies this predicate by
+{cite "deLauneyFlannery2011"}[Definition 2.3.1] implies this predicate by
 `IsHadamard.of_mul_conjTranspose`; over a ring with trivial star (e.g. `ℝ`, `ℤ`), the entry
 condition becomes `A i j = 1 ∨ A i j = -1`. Over `ℂ`, the entry condition becomes `‖A i j‖ = 1`,
 generalizing the fourth-root complex Hadamard matrices of
-[Definition 2.7.1][deLauneyFlannery2011]. -/
+{cite "deLauneyFlannery2011"}[Definition 2.7.1]. -/
 @[mk_iff] structure IsHadamard (A : Matrix n n R) : Prop where
   apply_mem (i j : n) : A i j ∈ unitary R
   mul_conjTranspose : A * Aᴴ = (Fintype.card n : R) • (1 : Matrix n n R)
@@ -60,8 +62,8 @@ theorem IsHadamard.isStarNormal (hA : A.IsHadamard) : IsStarNormal A where
     rw [commute_iff_eq, star_eq_conjTranspose, hA.conjTranspose_mul, hA.mul_conjTranspose]
 
 /-- The conjugate transpose of a Hadamard matrix is Hadamard. -/
-theorem IsHadamard.conjTranspose (hA : A.IsHadamard) : Aᴴ.IsHadamard := by
-  exact ⟨fun i j => Unitary.star_mem (hA.apply_mem j i),
+theorem IsHadamard.conjTranspose (hA : A.IsHadamard) : Aᴴ.IsHadamard :=
+  ⟨fun i j => Unitary.star_mem (hA.apply_mem j i),
     by simpa using hA.conjTranspose_mul,
     by simpa using hA.mul_conjTranspose⟩
 
@@ -88,30 +90,30 @@ theorem IsHadamard.kronecker {A : Matrix m m R} {B : Matrix n n R}
   refine ⟨fun _ _ ↦ mul_mem (hA.apply_mem _ _) (hB.apply_mem _ _), ?_, ?_⟩ <;> ext ⟨i, i'⟩ ⟨j, j'⟩
   · calc
       _ = ∑ x₁, ∑ x₂, A i x₁ * (B i' x₂ * Bᴴ x₂ j') * Aᴴ x₁ j := by
-        simp [conjTranspose_kronecker', mul_apply, mul_assoc, ← Finset.sum_product']
+        simp [conjTranspose_kronecker', Matrix.mul_apply, mul_assoc, ← Finset.sum_product']
       _ = if i' = j' then ∑ x, A i x * (Fintype.card n • Aᴴ) x j else 0 := by
-        simp [← Finset.sum_mul, ← Finset.mul_sum, ← mul_apply, hB.mul_conjTranspose,
-          one_apply, mul_assoc _ (Fintype.card n : R), -conjTranspose_apply]
+        simp [← Finset.sum_mul, ← Finset.mul_sum, ← Matrix.mul_apply, hB.mul_conjTranspose,
+          Matrix.one_apply, mul_assoc _ (Fintype.card n : R), -conjTranspose_apply]
       _ = _ := by
-        simp only [← mul_apply, mul_smul_comm, hA.mul_conjTranspose]
-        simp [one_apply, ← Nat.cast_mul, mul_comm, ← ite_and, and_comm]
+        simp only [← Matrix.mul_apply, mul_smul_comm, hA.mul_conjTranspose]
+        simp [Matrix.one_apply, ← Nat.cast_mul, mul_comm, ← ite_and, and_comm]
   · calc
       _ = ∑ x₁, ∑ x₂, Bᴴ i' x₂ * (Aᴴ i x₁ * A x₁ j) * B x₂ j' := by
-        simp [conjTranspose_kronecker', mul_apply, mul_assoc, ← Finset.sum_product']
+        simp [conjTranspose_kronecker', Matrix.mul_apply, mul_assoc, ← Finset.sum_product']
       _ = if i = j then ∑ x, Bᴴ i' x * (Fintype.card m • B) x j' else 0 := by
         rw [Finset.sum_comm]
-        simp [← Finset.sum_mul, ← Finset.mul_sum, ← mul_apply, hA.conjTranspose_mul,
-          one_apply, mul_assoc _ (Fintype.card m : R), -conjTranspose_apply]
+        simp [← Finset.sum_mul, ← Finset.mul_sum, ← Matrix.mul_apply, hA.conjTranspose_mul,
+          Matrix.one_apply, mul_assoc _ (Fintype.card m : R), -conjTranspose_apply]
       _ = _ := by
-        simp only [← mul_apply, mul_smul_comm, hB.conjTranspose_mul]
-        simp [one_apply, ← Nat.cast_mul, ← ite_and]
+        simp only [← Matrix.mul_apply, mul_smul_comm, hB.conjTranspose_mul]
+        simp [Matrix.one_apply, ← Nat.cast_mul, ← ite_and]
 
 /-- A Hadamard matrix with constant column sum `s` has order `s * star s`, provided the order
 is regular in `R`.
 
 The row-sum form is `IsHadamard.card_eq_star_mul_of_const_row_sum`; over a ring with trivial
 star the conclusion becomes `(Fintype.card n : R) = s ^ 2`, a slightly stronger form of
-[Theorem 2.3.7][deLauneyFlannery2011]: only a constant sum hypothesis on one side is needed
+{cite "deLauneyFlannery2011"}[Theorem 2.3.7]: only a constant sum hypothesis on one side is needed
 under the two-sided orthogonality condition. -/
 theorem IsHadamard.card_eq_mul_star_of_const_col_sum {s : R}
     (hA : A.IsHadamard) (hcard : IsRegular (Fintype.card n : R))
@@ -133,7 +135,7 @@ theorem IsHadamard.card_eq_mul_star_of_const_col_sum {s : R}
     simpa [pow_two] using hleft.symm.trans hright
 
 /-- A Hadamard matrix with constant row sum `s` has order `star s * s`, provided the order
-is regular in `R`. This generalizes [Theorem 2.3.7][deLauneyFlannery2011]. -/
+is regular in `R`. This generalizes {cite "deLauneyFlannery2011"}[Theorem 2.3.7]. -/
 theorem IsHadamard.card_eq_star_mul_of_const_row_sum {s : R}
     (hA : A.IsHadamard) (hcard : IsRegular (Fintype.card n : R))
     (hrow : ∀ i, ∑ j, A i j = s) : (Fintype.card n : R) = star s * s := by
@@ -146,10 +148,12 @@ end Semiring
 section CommSemiring
 variable [CommSemiring R] [StarRing R] {A : Matrix n n R}
 
-/-- The transpose of a Hadamard matrix is Hadamard.
+/--
+The transpose of a Hadamard matrix is Hadamard.
 
 Unlike `IsHadamard.conjTranspose` this requires commutativity: over a noncommutative ring the
-transpose of a Hadamard matrix need not be Hadamard. -/
+transpose of a Hadamard matrix need not be Hadamard.
+-/
 theorem IsHadamard.transpose (hA : A.IsHadamard) : Aᵀ.IsHadamard where
   apply_mem i j := hA.apply_mem j i
   mul_conjTranspose := by
@@ -185,7 +189,7 @@ variable [CommRing R] [StarRing R] {A : Matrix n n R}
 /-- The Hadamard determinant identity: `det A * star (det A) = (card n)^(card n)`. -/
 theorem IsHadamard.det_mul_star_det (hA : A.IsHadamard) :
     A.det * star A.det = (Fintype.card n : R) ^ Fintype.card n := by
-  have := congr_arg det hA.mul_conjTranspose
+  have := congr(det $hA.mul_conjTranspose)
   rwa [det_mul, det_conjTranspose, det_smul, det_one, mul_one] at this
 
 /-- The Hadamard determinant identity: `star (det A) * det A = (card n)^(card n)`. -/
@@ -210,14 +214,14 @@ theorem IsHadamard.isRegular_det (hA : A.IsHadamard)
 /-- Build a Hadamard matrix from the one-sided row-orthogonality condition, provided the order is
 regular in `R`.
 
-This is the matrix form of [Theorem 2.3.6][deLauneyFlannery2011]. -/
+This is the matrix form of {cite "deLauneyFlannery2011"}[Theorem 2.3.6]. -/
 theorem IsHadamard.of_mul_conjTranspose
     (hentry : ∀ i j, A i j ∈ unitary R)
     (hmul : A * Aᴴ = (Fintype.card n : R) • (1 : Matrix n n R))
     (hcard : IsRegular (Fintype.card n : R)) : A.IsHadamard := by
   refine ⟨hentry, hmul, ?_⟩
   have hdet : IsRegular (A.det * star A.det) := by
-    have := congr_arg det hmul
+    have := congr(det $hmul)
     rw [det_mul, det_conjTranspose, det_smul, det_one, mul_one] at this
     rw [this]
     exact hcard.pow _
@@ -238,14 +242,14 @@ end CommRing
 
 /-- An integer Hadamard matrix of order greater than two has order divisible by four.
 
-This is the standard divisibility obstruction in [Section 2.3][deLauneyFlannery2011]. -/
+This is the standard divisibility obstruction in {cite "deLauneyFlannery2011"}[Section 2.3]. -/
 theorem IsHadamard.four_dvd_card {A : Matrix n n ℤ}
     (hA : A.IsHadamard) (hcard : 2 < Fintype.card n) : 4 ∣ Fintype.card n := by
   have hpm : ∀ i j, A i j = 1 ∨ A i j = -1 := fun i j =>
     Unitary.mem_iff_eq_one_or_eq_neg_one.mp (hA.apply_mem i j)
   obtain ⟨r, s, t, hrs, hrt, hst⟩ := Fintype.two_lt_card_iff.mp hcard
   have horth ⦃i k : n⦄ (hik : i ≠ k) : ∑ j, A i j * A k j = 0 := by
-    simpa [Matrix.mul_apply, hik] using congr_fun (congr_fun hA.mul_conjTranspose i) k
+    simpa [Matrix.mul_apply, hik] using congr($hA.mul_conjTranspose i k)
   have hexpand : ∀ j, (1 + A s j * A r j) * (1 + A t j * A r j) =
       1 + A s j * A r j + A t j * A r j + A s j * A t j := fun j => by
     obtain hr | hr := hpm r j <;> simp [hr] <;> ring

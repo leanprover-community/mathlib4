@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Group.Measure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lebesgue Integration on Groups
 
@@ -76,7 +79,6 @@ theorem lintegral_div_left_eq_self [IsMulLeftInvariant μ] [MeasurableInv G] [Is
   simp_rw [div_eq_mul_inv, lintegral_inv_eq_self (f <| g * ·), lintegral_mul_left_eq_self]
 
 end MeasurableMul
-
 
 section IsTopologicalGroup
 

@@ -7,12 +7,14 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Span.Defs
-public import Mathlib.Tactic.CrossRefAttribute
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 
 ## Main definitions
 
@@ -43,7 +45,6 @@ The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to 
 
 * The identity map `id` on `Module.Dual R M` can be interpreted as a bilinear pairing when read as
   `Module.Dual R V →ₗ[R] M →ₗ[R] R`. It is the flipped pairing to `Module.Dual.eval`.
-
 -/
 
 @[expose] public section
@@ -61,15 +62,6 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 @[wikidata Q752487]
 abbrev Dual (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M] :=
   M →ₗ[R] R
-
-/-- The canonical pairing of a vector space and its algebraic dual. -/
-@[deprecated LinearMap.id (since := "2026-04-02")]
-def dualPairing (R M) [CommSemiring R] [AddCommMonoid M] [Module R M] :
-    Module.Dual R M →ₗ[R] M →ₗ[R] R :=
-  LinearMap.id
-
-@[deprecated "`Module.dualPairing` has been deprecated" (since := "2026-04-02")]
-theorem dualPairing_apply (v x) : dualPairing R M v x = v x := rfl
 
 namespace Dual
 
@@ -145,14 +137,14 @@ theorem LinearMap.dualMap_injective_of_surjective {f : M₁ →ₗ[R] M₂} (hf 
   intro φ ψ h
   ext x
   obtain ⟨y, rfl⟩ := hf x
-  exact congr_arg (fun g : Module.Dual R M₁ => g y) h
+  congrm $h y
 
 /-- The `LinearEquiv` version of `LinearMap.dualMap`. -/
 def LinearEquiv.dualMap (f : M₁ ≃ₗ[R] M₂) : Dual R M₂ ≃ₗ[R] Dual R M₁ where
   __ := f.toLinearMap.dualMap
   invFun := f.symm.toLinearMap.dualMap
-  left_inv φ := LinearMap.ext fun x ↦ congr_arg φ (f.right_inv x)
-  right_inv φ := LinearMap.ext fun x ↦ congr_arg φ (f.left_inv x)
+  left_inv φ := LinearMap.ext fun x ↦ congr(φ $(f.right_inv x))
+  right_inv φ := LinearMap.ext fun x ↦ congr(φ $(f.left_inv x))
 
 @[simp]
 theorem LinearEquiv.dualMap_apply (f : M₁ ≃ₗ[R] M₂) (g : Dual R M₂) (x : M₁) :
@@ -206,10 +198,12 @@ open Function
 variable (R M N : Type*)
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
 
-/-- A reflexive module is one for which the natural map to its double dual is a bijection.
+/--
+A reflexive module is one for which the natural map to its double dual is a bijection.
 
 Any finitely-generated projective module (and thus any finite-dimensional vector space)
-is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`. -/
+is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`.
+-/
 class IsReflexive : Prop where
   /-- A reflexive module is one for which the natural map to its double dual is a bijection. -/
   bijective_dual_eval' : Bijective (Dual.eval R M)
@@ -251,7 +245,7 @@ lemma dualMap_dualMap_eq_iff_of_injective
     f.dualMap.dualMap = g.dualMap.dualMap ↔ f = g := by
   simp only [← Dual.eval_comp_comp_evalEquiv_eq]
   refine ⟨fun hfg => ?_, fun a ↦ congrArg (Dual.eval R M').comp
-    (congrFun (congrArg LinearMap.comp a) (evalEquiv R M).symm.toLinearMap)⟩
+    congr(LinearMap.comp $a ((evalEquiv R M).symm.toLinearMap))⟩
   rw [propext (cancel_left h), LinearEquiv.eq_comp_toLinearMap_iff] at hfg
   exact hfg
 
@@ -261,8 +255,10 @@ lemma dualMap_dualMap_eq_iff_of_injective
   dualMap_dualMap_eq_iff_of_injective _ _ (bijective_dual_eval R M').injective
 
 /-- The dual of a reflexive module is reflexive. -/
-instance Dual.instIsReflecive : IsReflexive R (Dual R M) :=
+instance : IsReflexive R (Dual R M) :=
   ⟨by simpa only [← symm_dualMap_evalEquiv] using! (evalEquiv R M).dualMap.symm.bijective⟩
+
+@[deprecated (since := "2026-09-17")] alias Dual.instIsReflecive := instIsReflexiveDual
 
 variable {R M N} in
 /-- A direct summand of a reflexive module is reflexive. -/
@@ -272,7 +268,7 @@ lemma IsReflexive.of_split (i : N →ₗ[R] M) (s : M →ₗ[R] N) (H : s ∘ₗ
     ⟨.of_comp (f := i.dualMap.dualMap) <|
       (bijective_dual_eval R M).1.comp (injective_of_comp_eq_id i _ H),
     .of_comp (g := s) <| (surjective_of_comp_eq_id i.dualMap.dualMap s.dualMap.dualMap <|
-      congr_arg (dualMap ∘ dualMap) H).comp (bijective_dual_eval R M).2⟩
+      congr((dualMap ∘ dualMap) $H)).comp (bijective_dual_eval R M).2⟩
 
 /-- The isomorphism `Module.evalEquiv` induces an order isomorphism on subspaces. -/
 def mapEvalEquiv : Submodule R M ≃o Submodule R (Dual R (Dual R M)) :=
@@ -294,9 +290,9 @@ lemma equiv (e : M ≃ₗ[R] N) : IsReflexive R N where
     let ed : Dual R (Dual R N) ≃ₗ[R] Dual R (Dual R M) := e.symm.dualMap.dualMap
     have : Dual.eval R N = ed.symm.comp ((Dual.eval R M).comp e.symm.toLinearMap) := by
       ext m f
-      exact DFunLike.congr_arg f (e.apply_symm_apply m).symm
+      congrm f $((e.apply_symm_apply m).symm)
     simp only [this,
-      coe_comp, LinearEquiv.coe_coe, EquivLike.comp_bijective]
+      coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective]
     exact Bijective.comp (bijective_dual_eval R M) (LinearEquiv.bijective _)
 
 instance _root_.MulOpposite.instModuleIsReflexive : IsReflexive R (MulOpposite M) :=
@@ -305,7 +301,7 @@ instance _root_.MulOpposite.instModuleIsReflexive : IsReflexive R (MulOpposite M
 -- see Note [lower instance priority]
 instance (priority := 100) IsReflexive.to_isTorsionFree : IsTorsionFree R M where
   isSMulRegular r hr m₁ m₂ hm :=
-    (bijective_dual_eval R M).injective <| by ext n; simpa [hr.1.eq_iff] using congr(n $hm)
+    (bijective_dual_eval R M).injective <| by ext n; simpa [hr.left.eq_iff] using congr(n $hm)
 
 end IsReflexive
 
@@ -341,8 +337,8 @@ theorem mem_dualAnnihilator (φ : Module.Dual R M) : φ ∈ W.dualAnnihilator �
   simp_rw [dualAnnihilator, LinearMap.mem_ker, LinearMap.ext_iff, dualRestrict_apply,
     Subtype.forall, LinearMap.zero_apply]
 
-/-- That $\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)$.
-This is the definition of the dual annihilator of the submodule $W$. -/
+/-- That $`\operatorname{ker}(\iota^* : V^* \to W^*) = \operatorname{ann}(W)`.
+This is the definition of the dual annihilator of the submodule `W`. -/
 theorem dualRestrict_ker_eq_dualAnnihilator (W : Submodule R M) :
     LinearMap.ker W.dualRestrict = W.dualAnnihilator :=
   rfl
@@ -377,7 +373,7 @@ theorem dualAnnihilator_gc :
   intro a b
   induction b using OrderDual.rec
   simp only [Function.comp_apply, OrderDual.toDual_le_toDual, OrderDual.ofDual_toDual,
-    SetLike.le_def, mem_dualAnnihilator, mem_dualCoannihilator]
+    le_iff_mem_imp_mem, mem_dualAnnihilator, mem_dualCoannihilator]
   grind
 
 theorem le_dualAnnihilator_iff_le_dualCoannihilator {U : Submodule R (Module.Dual R M)}
@@ -390,7 +386,7 @@ theorem dualAnnihilator_bot : (⊥ : Submodule R M).dualAnnihilator = ⊤ :=
 
 @[simp]
 theorem dualAnnihilator_top : (⊤ : Submodule R M).dualAnnihilator = ⊥ := by
-  simp [eq_bot_iff, SetLike.le_def, LinearMap.ext_iff]
+  simp [eq_bot_iff, le_iff_mem_imp_mem, LinearMap.ext_iff]
 
 @[simp]
 theorem dualCoannihilator_bot : (⊥ : Submodule R (Module.Dual R M)).dualCoannihilator = ⊤ :=
@@ -480,7 +476,7 @@ theorem ker_dualMap_eq_dualAnnihilator_range :
     LinearMap.ker f.dualMap = (range f).dualAnnihilator := by
   ext
   simp_rw [mem_ker, LinearMap.ext_iff, Submodule.mem_dualAnnihilator,
-    ← SetLike.mem_coe, coe_range, Set.forall_mem_range, dualMap_apply, zero_apply]
+    ← SetLike.mem_coe, coe_range, Set.forall_mem_range, dualMap_apply, LinearMap.zero_apply]
 
 theorem range_dualMap_le_dualAnnihilator_ker :
     LinearMap.range f.dualMap ≤ (ker f).dualAnnihilator := by

@@ -5,11 +5,13 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Basic.Unique
-public import Mathlib.Data.Prod.Basic
-public import Mathlib.Logic.Function.Basic
 public import Mathlib.Order.Defs.LinearOrder
+
+import Mathlib.Data.Prod.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Nontrivial types
@@ -37,7 +39,7 @@ theorem nontrivial_iff_lt [LinearOrder α] : Nontrivial α ↔ ∃ x y : α, x <
 
 theorem Subtype.nontrivial_iff_exists_ne (p : α → Prop) (x : Subtype p) :
     Nontrivial (Subtype p) ↔ ∃ (y : α) (_ : p y), y ≠ x := by
-  simp only [_root_.nontrivial_iff_exists_ne x, Subtype.exists, Ne, Subtype.ext_iff]
+  simp [_root_.nontrivial_iff_exists_ne x, Ne, Subtype.ext_iff]
 
 open scoped Classical in
 /-- An inhabited type is either nontrivial, or has a unique element. -/

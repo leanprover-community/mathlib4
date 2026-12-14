@@ -6,10 +6,13 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Data.Nat.ModEq
+
 import Mathlib.Data.Int.Cast.Lemmas
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Congruences modulo an integer
 
 This file defines the equivalence relation `a ≡ b [ZMOD n]` on the integers, similarly to how
@@ -19,11 +22,9 @@ which is defined to be `a % n = b % n` for integers `a b n`.
 ## Tags
 
 modeq, congruence, mod, MOD, modulo, integers
-
 -/
 
 @[expose] public section
-
 
 /-- `a ≡ b [ZMOD n]` when `a % n = b % n`. -/
 @[wikidata Q3773677]
@@ -139,7 +140,7 @@ protected theorem mul_right' (h : a ≡ b [ZMOD n]) : a * c ≡ b * c [ZMOD n * 
 
 @[gcongr]
 protected theorem add (h₁ : a ≡ b [ZMOD n]) (h₂ : c ≡ d [ZMOD n]) : a + c ≡ b + d [ZMOD n] :=
-  modEq_iff_dvd.2 <| by convert! Int.dvd_add h₁.dvd h₂.dvd using 1; lia
+  modEq_iff_dvd.2 <| by convert Int.dvd_add h₁.dvd h₂.dvd using 1; lia
 
 protected theorem add_left (c : ℤ) (h : a ≡ b [ZMOD n]) : c + a ≡ c + b [ZMOD n] :=
   ModEq.rfl.add h
@@ -216,11 +217,13 @@ theorem cancel_left_div_gcd (hm : 0 < m) (h : c * a ≡ c * b [ZMOD m]) : a ≡ 
   cancel_right_div_gcd hm <| by simpa [mul_comm] using h
 
 theorem of_div (h : a / c ≡ b / c [ZMOD m / c]) (ha : c ∣ a) (ha : c ∣ b) (ha : c ∣ m) :
-    a ≡ b [ZMOD m] := by convert! h.mul_left' <;> rwa [Int.mul_ediv_cancel']
+    a ≡ b [ZMOD m] := by convert h.mul_left' <;> rwa [Int.mul_ediv_cancel']
 
-/-- Cancel left multiplication on both sides of the `≡` and in the modulus.
+/--
+Cancel left multiplication on both sides of the `≡` and in the modulus.
 
-For cancelling left multiplication in the modulus, see `Int.ModEq.of_mul_left`. -/
+For cancelling left multiplication in the modulus, see `Int.ModEq.of_mul_left`.
+-/
 protected theorem mul_left_cancel' (hc : c ≠ 0) :
     c * a ≡ c * b [ZMOD c * m] → a ≡ b [ZMOD m] := by
   simp only [modEq_iff_dvd, ← Int.mul_sub]
@@ -230,9 +233,11 @@ protected theorem mul_left_cancel_iff' (hc : c ≠ 0) :
     c * a ≡ c * b [ZMOD c * m] ↔ a ≡ b [ZMOD m] :=
   ⟨ModEq.mul_left_cancel' hc, Int.ModEq.mul_left'⟩
 
-/-- Cancel right multiplication on both sides of the `≡` and in the modulus.
+/--
+Cancel right multiplication on both sides of the `≡` and in the modulus.
 
-For cancelling right multiplication in the modulus, see `Int.ModEq.of_mul_right`. -/
+For cancelling right multiplication in the modulus, see `Int.ModEq.of_mul_right`.
+-/
 protected theorem mul_right_cancel' (hc : c ≠ 0) :
     a * c ≡ b * c [ZMOD m * c] → a ≡ b [ZMOD m] := by
   simp only [modEq_iff_dvd, ← Int.sub_mul]
@@ -359,7 +364,7 @@ theorem modEq_and_modEq_iff_modEq_lcm {a b m n : ℤ} :
 
 theorem modEq_and_modEq_iff_modEq_mul {a b m n : ℤ} (hmn : m.natAbs.Coprime n.natAbs) :
     a ≡ b [ZMOD m] ∧ a ≡ b [ZMOD n] ↔ a ≡ b [ZMOD m * n] := by
-  convert! ← modEq_and_modEq_iff_modEq_lcm using 1
+  convert ← modEq_and_modEq_iff_modEq_lcm using 1
   rw [lcm_eq_mul_iff.mpr (.inr <| .inr hmn), ← natAbs_mul, modEq_natAbs]
 
 theorem gcd_a_modEq (a b : ℕ) : (a : ℤ) * Nat.gcdA a b ≡ Nat.gcd a b [ZMOD b] := by

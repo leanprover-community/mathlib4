@@ -5,9 +5,13 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Linear
-public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+
+import Mathlib.Analysis.Calculus.Deriv.Add
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of affine maps
 
@@ -20,7 +24,7 @@ from dimension 1 to a domain in higher dimension.
 Add theorems about `deriv`s and `fderiv`s of `ContinuousAffineMap`s once they will be ported to
 Mathlib 4.
 
-## Keywords
+## Tags
 
 affine map, derivative, differentiability
 -/

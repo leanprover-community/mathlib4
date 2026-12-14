@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The Wallis formula for Pi
 
 This file establishes the Wallis product for `π` (`Real.tendsto_prod_pi_div_two`). Our proof is
 largely about analyzing the behaviour of the sequence `∫ x in 0..π, sin x ^ n` as `n → ∞`.
-See: https://en.wikipedia.org/wiki/Wallis_product
+See {url}`https://en.wikipedia.org/wiki/Wallis_product`.
 
 The proof can be broken down into two pieces. The first step (carried out in
 `Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`) is to use repeated integration by parts to
@@ -33,7 +36,6 @@ algebraic manipulation.
 
 @[expose] public section
 
-
 open scoped Real Topology Nat
 
 open Filter Finset intervalIntegral
@@ -41,7 +43,6 @@ open Filter Finset intervalIntegral
 namespace Real
 
 namespace Wallis
-
 
 /-- The product of the first `k` terms in Wallis' formula for `π`. -/
 noncomputable def W (k : ℕ) : ℝ :=
@@ -63,7 +64,7 @@ theorem W_eq_factorial_ratio (n : ℕ) :
   induction n with
   | zero =>
     simp only [W, prod_range_zero, Nat.factorial_zero, mul_zero, pow_zero]
-    norm_num
+    simp
   | succ n IH =>
     unfold W at IH ⊢
     rw [prod_range_succ, IH, _root_.div_mul_div_comm, _root_.div_mul_div_comm]
@@ -87,7 +88,7 @@ theorem W_le (k : ℕ) : W k ≤ π / 2 := by
 theorem le_W (k : ℕ) : ((2 : ℝ) * k + 1) / (2 * k + 2) * (π / 2) ≤ W k := by
   rw [← le_div_iff₀ pi_div_two_pos, div_eq_inv_mul (W k) _]
   rw [W_eq_integral_sin_pow_div_integral_sin_pow, le_div_iff₀ (integral_sin_pow_pos _)]
-  convert! integral_sin_pow_succ_le (2 * k + 1)
+  convert integral_sin_pow_succ_le (2 * k + 1)
   rw [integral_sin_pow (2 * k)]
   simp
 

@@ -6,7 +6,10 @@ Authors: Yizheng Zhu
 module
 
 public import Mathlib.Data.Finset.Sort
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Gaps of disjoint closed intervals
@@ -15,17 +18,18 @@ This file defines `Finset.intervalGapsWithin` that computes the complement of th
 collection of pairwise disjoint subintervals of `[a, b]`.
 
 If `LinearOrder α`, `F` is a finite subset of `α × α` such that for any `(x, y) ∈ F`,
-`a ≤ x ≤ y ≤ b` and all such `[x, y]`'s are pairwise disjoint, `h` is a proof of `F.card = k`,
+`a ≤ x ≤ y ≤ b` and all such `[x, y]`'s are pairwise disjoint, `h` is a proof of `#F = k`,
 `i` is in `Fin (k + 1)`, we order `F` from left to right as
 `(x 0, y 0), ..., (x (k - 1), y (k - 1))`, then `F.intervalGapsWithin h a b i` is
-- `(a, b)` if `0 = i = k`;
-- `(a, x 0)` if `0 = i < k`;
-- `(y (i - 1), x i)` if `0 < i < k`;
-- `(y (i - 1), b)` if `0 < i = k`.
+* `(a, b)` if `0 = i = k`;
+* `(a, x 0)` if `0 = i < k`;
+* `(y (i - 1), x i)` if `0 < i < k`;
+* `(y (i - 1), b)` if `0 < i = k`.
 
 Technically, the definition `F.intervalGapsWithin a b` does not require `F` to be pairwise disjoint
 or endpoints to be within `[a, b]` or even require that `a ≤ b`, but it makes the most sense if
 they are actually satisfied. If they are actually satisfied, then we show that
+
 * `Finset.intervalGapsWithin_mapsTo`, `Finset.intervalGapsWithin_injective`,
   `Finset.intervalGapsWithin_surjOn`:
   `(fun j ↦ ((F.intervalGapsWithin h a b j.castSucc).2, (F.intervalGapsWithin h a b j.succ).1))` is
@@ -39,6 +43,8 @@ they are actually satisfied. If they are actually satisfied, then we show that
   for `j < k + 1`.
 -/
 
+open scoped Finset
+
 @[expose] public section
 
 open Fin Fin.NatCast Set
@@ -47,15 +53,16 @@ section IntervalGapsWithin
 
 namespace Finset
 
-variable {α : Type*} [LinearOrder α] (F : Finset (α × α)) {k : ℕ} (h : F.card = k) (a b : α)
+variable {α : Type*} [LinearOrder α] (F : Finset (α × α)) {k : ℕ} (h : #F = k) (a b : α)
   (j : ℕ)
 
 /-- We order `F` in the lexicographic order as `(x 0, y 0), ..., (x (k - 1), y (k - 1))`.
 Then `F.intervalGapsWithin h a b i` is
-- `(a, b)` if `0 = i = k`;
-- `(a, x 0)` if `0 = i < k`;
-- `(y (i - 1), x i)` if `0 < i < k`;
-- `(y (i - 1), b)` if `0 < i = k`.
+
+* `(a, b)` if `0 = i = k`;
+* `(a, x 0)` if `0 = i < k`;
+* `(y (i - 1), x i)` if `0 < i < k`;
+* `(y (i - 1), b)` if `0 < i = k`.
 -/
 noncomputable def intervalGapsWithin (i : Fin (k + 1)) : α × α := (fst, snd) where
   /-- The first coordinate of `F.intervalGapsWithin h a b i` is `a` if `i = 0`,
@@ -78,7 +85,7 @@ theorem intervalGapsWithin_succ_fst_of_lt (hj : j < k) :
 
 theorem intervalGapsWithin_fst_of_lt_lt (hj₁ : 0 < j) (hj₂ : j - 1 < k) :
     (F.intervalGapsWithin h a b j).1 = (F.orderEmbOfFin (α := α ×ₗ α) h ⟨j - 1, hj₂⟩).2 := by
-  convert! F.intervalGapsWithin_succ_fst_of_lt h a b (j - 1) hj₂
+  convert F.intervalGapsWithin_succ_fst_of_lt h a b (j - 1) hj₂
   omega
 
 @[simp]
@@ -127,9 +134,7 @@ theorem intervalGapsWithin_le_fst {a b : α} (hFab : ∀ ⦃z⦄, z ∈ F → a 
   · grind [cast_val_eq_self]
   by_cases hj : j = 0
   · simp [hj]
-  · have := hFab (F.intervalGapsWithin_mapsTo h a b (x := j - 1) (by grind))
-    have hj₀ : j - 1 + 1 = j := by lia
-    simp only [Nat.succ_eq_add_one, hj₀] at this
+  · have := F.intervalGapsWithin_mapsTo h a b (x := j - 1)
     grind
 
 theorem intervalGapsWithin_snd_le {a b : α} (hFab : ∀ ⦃z⦄, z ∈ F → a ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ b) :
@@ -147,7 +152,7 @@ theorem intervalGapsWithin_fst_le_snd {a b : α} (hab : a ≤ b)
     (hF : (SetLike.coe F).PairwiseDisjoint (fun z ↦ Set.Icc z.1 z.2)) :
     (F.intervalGapsWithin h a b j).1 ≤ (F.intervalGapsWithin h a b j).2 := by
   wlog hj : j < k + 1 generalizing j
-  · convert! this (j : Fin (k + 1)) (by grind) using 3 <;> grind [cast_val_eq_self]
+  · convert this (j : Fin (k + 1)) (by grind) using 3 <;> grind [cast_val_eq_self]
   by_cases hj₁ : j = 0
   · simp only [hj₁]
     by_cases hk : 0 = k
@@ -157,7 +162,7 @@ theorem intervalGapsWithin_fst_le_snd {a b : α} (hab : a ≤ b)
   have hk : k - 1 + 1 = k := by omega
   by_cases hj₂ : j = k
   · simp only [hj₂, natCast_eq_last, intervalGapsWithin_last_snd, ge_iff_le]
-    convert! hFab (F.intervalGapsWithin_mapsTo h a b (x := j - 1) (by grind)) |>.right.right using 1
+    convert hFab (F.intervalGapsWithin_mapsTo h a b (x := j - 1) (by grind)) |>.right.right using 1
     simp [hj₂, hk]
   rw [intervalGapsWithin_fst_of_lt_lt (hj₁ := by omega) (hj₂ := by omega),
       intervalGapsWithin_snd_of_lt (hj := by omega)]
