@@ -139,17 +139,17 @@ def RabinState.init (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) : RabinState p fQ n :
 /-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not coprime
 to the polynomial, which is then not irreducible modulo `p`). -/
 def RabinState.next? {p : ℕ} {fQ : Q(List ℤ)} {n : ℕ} (s : RabinState p fQ n)
-    (fp : List (ZMod p)) (hp0 : Q($p ≠ 0)) : MetaM (Option (RabinState p fQ n)) := do
+    (fp : List (ZMod p)) (hp0 : Q($p ≠ 0)) : Option (RabinState p fQ n) := do
   let ⟨m, g, hm⟩ := s
   let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
-      let some h := proveIsCoprime? fp fQ hp0 g q(($hm).pow_eq) | return none
+      let h ← proveIsCoprime? fp fQ hp0 g q(($hm).pow_eq)
       pure q(fun _ ↦ $h)
     else
-      let hd ← mkDecideProofQ q(¬ $m ∣ $n)
-      pure q(fun hmn ↦ absurd hmn $hd)
+      have hd : Q(decide ($m ∣ $n) = false) := (q(Eq.refl false) : Expr)
+      pure q(fun hmn ↦ absurd hmn (of_decide_eq_false $hd))
   let ⟨g', hg⟩ := evalPow fp fQ hp0 g p
-  return some ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
+  return ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
 /-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least two
 coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives no
@@ -168,7 +168,7 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
   let hp0 : Q($p ≠ 0) := q(($hp).ne_zero)
   let mut s := RabinState.init p fQ n
   while s.m < n do
-    let some s' ← s.next? fp hp0 | return .error notIrreducible
+    let some s' := s.next? fp hp0 | return .error notIrreducible
     s := s'
   let ⟨_, g, h⟩ := s
   have h : Q(RabinInvariant $p $fQ $n $n $(g.lit)) := h
