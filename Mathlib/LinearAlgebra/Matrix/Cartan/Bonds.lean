@@ -106,7 +106,7 @@ theorem sum_mul_lt_four {d : ι → ℤ} (hd : (diagonal d * M).PosDef) {s t : F
   have hww : w ⬝ᵥ B *ᵥ w ≤ 2 * X := by
     refine (dotProduct_mulVec_le (fun i j hij ↦ ?_) hw).trans_eq ?_
     · simpa [B] using mul_nonpos_of_nonneg_of_nonpos (hd₀ i).le (hM.offDiag_nonpos i j hij)
-    · simp [B, hM.diag, w, X, mul_sum, ite_pow, mul_left_comm, mul_assoc]
+    · simp [B, hM.diag, w, X, mul_sum, mul_left_comm, mul_assoc]
   have hpos := hd.dotProduct_mulVec_pos (x := (2 : ℤ) • e - w) fun h ↦ by
     simpa [e, w, hi₀, disjoint_left.mp hst hi₀] using congrFun h i₀
   simp only [star_trivial, mulVec_sub, mulVec_smul, sub_dotProduct, dotProduct_sub,

@@ -75,7 +75,7 @@ theorem Finset.centerMass_singleton (hw : w i ≠ 0) : ({i} : Finset ι).centerM
   field
 
 @[simp] lemma Finset.centerMass_neg_left : t.centerMass (-w) z = t.centerMass w z := by
-  simp [centerMass, inv_neg]
+  simp [centerMass]
 
 lemma Finset.centerMass_smul_left {c : R'} [Module R' R] [Module R' E]
     [IsScalarTower R' R R] [SMulCommClass R R' E] [IsScalarTower R' R E] (hc : c ≠ 0) :

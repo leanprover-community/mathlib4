@@ -44,7 +44,7 @@ protected theorem mod_eq (a b : K) : a % b = a - a * b / b := rfl
 protected theorem gcd_eq [DecidableEq K] (a b : K) :
     EuclideanDomain.gcd a b = if a = 0 then b else a := by
   unfold EuclideanDomain.gcd
-  split_ifs <;> simp [*, Field.mod_eq]
+  split_ifs <;> simp [*]
 
 protected theorem gcd_zero_eq [DecidableEq K] (b : K) :
     EuclideanDomain.gcd 0 b = b := by

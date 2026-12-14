@@ -146,7 +146,7 @@ lemma Odd.natCast {R : Type*} [Semiring R] {n : ℕ} (hn : Odd n) : Odd (n : R) 
 
 lemma Odd.pow {n : ℕ} (ha : Odd a) : Odd (a ^ n) := by
   induction n with
-  | zero => simp [pow_zero]
+  | zero => simp
   | succ n hrec => rw [pow_succ]; exact hrec.mul ha
 
 lemma Odd.pow_add_pow_eq_zero [IsCancelAdd α] (hn : Odd n) (hab : a + b = 0) :

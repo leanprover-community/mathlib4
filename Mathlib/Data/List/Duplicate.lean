@@ -107,7 +107,7 @@ theorem duplicate_iff_sublist : x ∈+ l ↔ [x, x] <+ l := by
   | nil => simp
   | cons y l IH =>
     by_cases hx : x = y
-    · simp [hx, cons_sublist_cons, singleton_sublist]
+    · simp [hx]
     · rw [duplicate_cons_iff_of_ne hx, IH]
       refine ⟨sublist_cons_of_sublist y, fun h => ?_⟩
       cases h

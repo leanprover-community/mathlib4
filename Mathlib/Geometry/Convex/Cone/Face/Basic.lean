@@ -230,7 +230,7 @@ theorem of_mem_of_add_mem_left (h₁ : F ≤ C) (h₂ : ∀ {x y : M}, x ∈ C �
 lemma lineal (C : PointedCone R M) : IsFaceOf C.lineal C := by
   apply of_mem_of_add_mem_left (lineal_le C)
   intro _ _ xc yc xyf
-  simp [neg_add_rev, xc, true_and] at xyf ⊢
+  simp [xc] at xyf ⊢
   simpa [neg_add_cancel_comm] using add_mem xyf.2 yc
 
 /-- The lineality space of a cone lies in every face. -/

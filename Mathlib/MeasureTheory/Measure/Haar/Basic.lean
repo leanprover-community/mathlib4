@@ -604,7 +604,7 @@ private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerReg
   filter_upwards [eventually_nhds_one_measure_smul_sdiff_lt hK K_closed hKpos.ne' (μ := μ)]
     with g hg
   obtain ⟨_, ⟨x, hxK, rfl⟩, hgxK⟩ : ∃ x ∈ g • K, x ∈ K :=
-     not_disjoint_iff.1 fun hd ↦ by simp [hd.symm.sdiff_eq_right, measure_smul] at hg
+     not_disjoint_iff.1 fun hd ↦ by simp [hd.symm.sdiff_eq_right] at hg
   simpa using div_mem_div (hKE hgxK) (hKE hxK)
 
 /-- **Steinhaus Theorem** for finite mass sets.

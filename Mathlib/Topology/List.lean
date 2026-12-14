@@ -160,7 +160,7 @@ theorem continuous_eraseIdx {n : ℕ} : Continuous fun l : List α => eraseIdx l
 theorem tendsto_prod [MulOneClass α] [ContinuousMul α] {l : List α} :
     Tendsto List.prod (𝓝 l) (𝓝 l.prod) := by
   induction l with
-  | nil => simp +contextual [nhds_nil, mem_of_mem_nhds, tendsto_pure_left]
+  | nil => simp +contextual [mem_of_mem_nhds, tendsto_pure_left]
   | cons x l ih =>
     simp_rw [tendsto_cons_iff, prod_cons]
     have := continuous_iff_continuousAt.mp continuous_mul (x, l.prod)

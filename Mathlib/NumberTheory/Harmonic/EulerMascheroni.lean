@@ -53,7 +53,7 @@ section LowerSequence
 noncomputable def eulerMascheroniSeq (n : ℕ) : ℝ := harmonic n - log (n + 1)
 
 lemma eulerMascheroniSeq_zero : eulerMascheroniSeq 0 = 0 := by
-  simp [eulerMascheroniSeq, harmonic_zero]
+  simp [eulerMascheroniSeq]
 
 lemma strictMono_eulerMascheroniSeq : StrictMono eulerMascheroniSeq := by
   refine strictMono_nat_of_lt_succ (fun n ↦ ?_)

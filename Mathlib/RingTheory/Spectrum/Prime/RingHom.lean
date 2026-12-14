@@ -65,7 +65,7 @@ theorem comap_comp_apply (f : R →+* S) (g : S →+* S') (x : PrimeSpectrum S')
 theorem preimage_comap_zeroLocus_aux (f : R →+* S) (s : Set R) :
     comap f ⁻¹' zeroLocus s = zeroLocus (f '' s) := by
   ext x
-  simp [mem_zeroLocus, Set.image_subset_iff, Set.mem_preimage, mem_zeroLocus]
+  simp
 
 @[simp]
 theorem preimage_comap_zeroLocus (s : Set R) :

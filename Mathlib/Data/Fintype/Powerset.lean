@@ -53,7 +53,7 @@ end Finset
 @[simp]
 theorem Fintype.card_finset_len [Fintype α] (k : ℕ) :
     Fintype.card { s : Finset α // #s = k } = Nat.choose (Fintype.card α) k := by
-  simp [Fintype.subtype_card, Finset.card_univ]
+  simp [Fintype.subtype_card]
 
 instance Set.fintype [Fintype α] : Fintype (Set α) :=
   ⟨(@Finset.univ (Finset α) _).map coeEmb.toEmbedding, fun s => by

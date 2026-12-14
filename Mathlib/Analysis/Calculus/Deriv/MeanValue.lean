@@ -220,7 +220,7 @@ theorem not_differentiableWithinAt_of_deriv_tendsto_atTop_Ioi (f : ℝ → ℝ) 
         rwa [derivWithin_of_mem_nhds this]
       rw [hx₂, max_lt_iff] at hb
       linarith
-    simp [Filter.eventually_false_iff_eq_bot, ← notMem_closure_iff_nhdsWithin_eq_bot] at hcontra
+    simp [← notMem_closure_iff_nhdsWithin_eq_bot] at hcontra
 
 /-- A real function whose derivative tends to minus infinity from the right at a point is not
 differentiable on the right at that point -/

@@ -126,7 +126,7 @@ because the sign `c.χ i` is always nonzero (it's a unit). -/
 private lemma support_eulerChar_summand (X : CategoryTheory.GradedObject ι (ModuleCat R)) :
     Function.support (fun i => (c.χ i : ℤ) * Module.finrank R (X i)) = finrankSupport X := by
   simp only [finrankSupport, Function.support_mul_of_ne_zero_left (fun i => Units.ne_zero (c.χ i))]
-  ext i; simp [Function.mem_support]
+  ext i; simp
 
 /-- If a graded object has finite rank support contained in a finite set,
 the `finsum` Euler characteristic equals the finite sum over that set. -/

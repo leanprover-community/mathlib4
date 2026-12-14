@@ -67,7 +67,7 @@ theorem norm_repr_le_norm {x : L} (i : ι) : ‖B.repr x i‖ ≤ B.norm x :=
 
 /-- For any `K`-basis of `L`, we have `B.norm 0 = 0`. -/
 protected theorem norm_zero : B.norm 0 = 0 := by
-  simp [norm, map_zero, norm_zero]
+  simp [norm]
 
 /-- For any `K`-basis of `L`, and any `x : L`, we have `B.norm (-x) = B.norm x`. -/
 protected theorem norm_neg (x : L) : B.norm (-x) = B.norm x := by
@@ -143,7 +143,7 @@ theorem norm_mul_le_const_mul_norm {i : ι} (hBi : B i = (1 : L))
   · have h_pos : (0 : ℝ) < B.norm (B i * B i) := by
       have h1 : (1 : L) = (algebraMap K L) 1 := by rw [map_one]
       rw [hBi, mul_one, h1, Basis.norm_extends hBi]
-      simp [norm_one, zero_lt_one]
+      simp
     exact lt_of_lt_of_le h_pos
       (hc ▸ Finset.le_sup' (fun i : ι × ι ↦ B.norm (B i.1 * B i.2)) (mem_univ (i, i)))
 

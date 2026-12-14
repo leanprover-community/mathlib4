@@ -113,7 +113,7 @@ theorem toMatrix_vecMul_coords [Fintype ι'] (b₂ : AffineBasis ι' k P) (x : P
   change _ = b.coord j x
   conv_rhs => rw [← b₂.affineCombination_coord_eq_self x]
   rw [Finset.map_affineCombination _ _ _ (b₂.sum_coord_apply_eq_one x)]
-  simp [Matrix.vecMul, dotProduct, toMatrix_apply, coords]
+  simp [Matrix.vecMul, dotProduct, coords]
 
 theorem toMatrix_mul_toMatrix [Fintype ι] [DecidableEq ι'] (b₂ : AffineBasis ι' k P) :
     b.toMatrix b₂ * b₂.toMatrix b = 1 := by

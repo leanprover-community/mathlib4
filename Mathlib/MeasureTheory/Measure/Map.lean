@@ -137,7 +137,7 @@ theorem map_congr {f g : α → β} (h : f =ᵐ[μ] g) : Measure.map f μ = Meas
   · have hg : ¬AEMeasurable g μ := by simpa [← aemeasurable_congr h] using hf
     obtain rfl | hμ := eq_or_ne μ 0
     · simp
-    simp [map_of_not_aemeasurable_of_ne_zero, hf, hg, hμ]
+    simp [hf, hg, hμ]
 
 @[simp]
 protected theorem map_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]

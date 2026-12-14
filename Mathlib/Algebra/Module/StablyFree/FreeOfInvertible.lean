@@ -61,7 +61,7 @@ public theorem Module.free_of_isStablyFree_of_invertible
     simp only [rankAtStalk_eq_finrank_of_free, Pi.natCast_apply, Pi.add_apply, h1] at heq
     grind
   let e : R ≃ₗ[R] ⋀[R]^(n + 1) (M × N) :=
-    (Module.nonempty_linearEquiv_of_finrank_eq_one <| by simp [exteriorPower.finrank_eq, hp]).some
+    (Module.nonempty_linearEquiv_of_finrank_eq_one <| by simp [hp]).some
   let bN : Module.Basis (Fin n) R N := Module.finBasis R N
   let f : R →ₗ[R] M := exteriorPower.cofactorToLeft bN ∘ₗ e
   exact Module.Free.of_equiv <| LinearEquiv.ofBijective f <| Invertible.bijective_of_surjective <|

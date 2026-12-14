@@ -454,7 +454,7 @@ theorem isChain_eq_iff_eq_replicate {l : List α} :
   induction l using twoStepInduction with
   | nil | singleton => simp
   | cons_cons a b l IH IH2 =>
-    simp +contextual [isChain_cons_cons, eq_comm, IH2, replicate_succ]
+    simp +contextual [eq_comm, IH2, replicate_succ]
 
 theorem isChain_cons_eq_iff_eq_replicate {a : α} {l : List α} :
     IsChain (· = ·) (a :: l) ↔ l = replicate l.length a := by

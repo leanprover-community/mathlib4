@@ -150,7 +150,7 @@ theorem factorPowSucc_comp_fontaineThetaModPPow (n : ℕ) :
     (fontaineThetaModPPow R p n)
   · use n + 1
     have : p = Ideal.Quotient.mk (𝔭 ^ (n + 1)) p := by
-      simp [map_natCast]
+      simp
     rw [this, ← map_pow, Ideal.Quotient.eq_zero_iff_mem]
     exact Ideal.pow_mem_pow (mem_span_singleton_self _) _
   simp [fontaineThetaModPPow]

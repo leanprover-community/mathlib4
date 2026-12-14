@@ -121,7 +121,7 @@ lemma convexHull_union (h₁ : IsPolytope R P₁) (h₂ : IsPolytope R P₂) :
   obtain ⟨v₁, rfl⟩ := h₁.exists_finset_convexHull
   obtain ⟨v₂, rfl⟩ := h₂.exists_finset_convexHull
   use v₁ ∪ v₂
-  simp [convexHull_union_convexHull, convexHull_convexHull_union]
+  simp
 
 lemma convexHull_sUnion_of_finite {p : Set (Set X)} (hp : p.Finite)
     (h : ∀ P ∈ p, IsPolytope R P) : IsPolytope R (convexHull R (⋃₀ p)) := by

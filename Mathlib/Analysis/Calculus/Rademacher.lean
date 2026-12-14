@@ -115,7 +115,7 @@ theorem integral_inv_smul_sub_mul_tendsto_integral_lineDeriv_mul
   · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
     filter_upwards with x
     calc ‖t⁻¹ • (f (x + t • v) - f x) * g x‖
-      = (t⁻¹ * ‖f (x + t • v) - f x‖) * ‖g x‖ := by simp [norm_mul, ht.le]
+      = (t⁻¹ * ‖f (x + t • v) - f x‖) * ‖g x‖ := by simp [ht.le]
     _ ≤ (t⁻¹ * (C * ‖(x + t • v) - x‖)) * ‖g x‖ := by
       gcongr; exact LipschitzWith.norm_sub_le hf (x + t • v) x
     _ = (C * ‖v‖) * ‖g x‖ := by simp [field, norm_smul, abs_of_nonneg ht.le]
@@ -142,7 +142,7 @@ theorem integral_inv_smul_sub_mul_tendsto_integral_lineDeriv_mul'
     filter_upwards with x
     by_cases hx : x ∈ K
     · calc ‖t⁻¹ • (f (x + t • v) - f x) * g x‖
-        = (t⁻¹ * ‖f (x + t • v) - f x‖) * ‖g x‖ := by simp [norm_mul, t_pos.le]
+        = (t⁻¹ * ‖f (x + t • v) - f x‖) * ‖g x‖ := by simp [t_pos.le]
       _ ≤ (t⁻¹ * (C * ‖(x + t • v) - x‖)) * ‖g x‖ := by
         gcongr; exact LipschitzWith.norm_sub_le hf (x + t • v) x
       _ = (C * ‖v‖) * ‖g x‖ := by simp [field, norm_smul, abs_of_nonneg t_pos.le]

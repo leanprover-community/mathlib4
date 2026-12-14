@@ -130,7 +130,7 @@ theorem rename_monomial (x : σ →₀ ℕ) (r : R) : rename f (monomial x r) =
 theorem coeff_embDomain_rename (e : σ ↪ τ) (p : MvPowerSeries σ R) (x : σ →₀ ℕ) :
     coeff (embDomain e x) (rename e p) = p.coeff x := by
   rw [coeff_rename, Finset.sum_eq_single x _ (by simp [← embDomain_eq_mapDomain])]
-  simpa using fun _ h h' ↦ by simp [← embDomain_eq_mapDomain, embDomain_inj, h'] at h
+  simpa using fun _ h h' ↦ by simp [← embDomain_eq_mapDomain, h'] at h
 
 theorem coeff_rename_eq_zero (p : MvPowerSeries σ R) {x : τ →₀ ℕ}
     (h' : x ∉ Set.range (Finsupp.mapDomain f)) : (rename f p).coeff x = 0 := by
@@ -219,7 +219,7 @@ private theorem coeff_killComplFun (p : MvPowerSeries τ R) (x : σ →₀ ℕ) 
 private theorem killComplFun_monomial_embDomain (x : σ →₀ ℕ) (r : R) :
     killComplFun e (monomial (embDomain e x) r) = monomial x r := by
   classical
-  ext; simp [coeff_killComplFun, coeff_monomial, embDomain_inj]
+  ext; simp [coeff_killComplFun, coeff_monomial]
 
 private theorem killComplFun_monomial_eq_zero {x : τ →₀ ℕ} (r : R)
     (h : x ∉ Set.range (embDomain e)) : killComplFun e (monomial x r) = 0 := by
@@ -322,7 +322,7 @@ theorem rename_eq_subst : rename f p = p.subst (X ∘ f) := by
   · simp +contextual [← monomial_mapDomain_apply_one]
   · simp only [Function.comp_apply, smul_eq_mul, Set.Finite.mem_toFinset, Function.mem_support,
       ne_eq] at hx
-    simp [← this _ hx, ← monomial_mapDomain_apply_one, coeff_monomial_same]
+    simp [← this _ hx, ← monomial_mapDomain_apply_one]
 
 end CommRing
 

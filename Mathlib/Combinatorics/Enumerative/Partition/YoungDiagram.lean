@@ -32,7 +32,7 @@ namespace YoungDiagram
 def toPartition {n : ℕ} (μ : YoungDiagram) (h : μ.card = n) : Nat.Partition n where
   parts := μ.rowLens
   parts_pos := μ.pos_of_mem_rowLens _
-  parts_sum := by simp [sum_rowLens_eq_card, h]
+  parts_sum := by simp [h]
 
 /-- Convert a partition to a Young diagram. -/
 def ofPartition {n : ℕ} (p : Nat.Partition n) : YoungDiagram :=

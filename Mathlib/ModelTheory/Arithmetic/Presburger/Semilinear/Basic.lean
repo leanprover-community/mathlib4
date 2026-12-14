@@ -291,7 +291,7 @@ private lemma Nat.isSemilinearSet_inter_of_isLinearSet [Finite ι] {s₁ s₂ : 
   convert!
     isSemilinearSet_setOfPred_mulVec_eq (κ := (ι ⊕ Fin n) ⊕ Fin m) (Sum.elim u v) 0
       (fromBlocks (fromCols 0 A) 0 0 B) (fromBlocks (fromCols 1 0) 0 (fromCols 1 0) 0)
-  simp [fromBlocks_mulVec, fromCols_mulVec, ← Sum.elim_add_add, Sum.elim_eq_iff]
+  simp [fromBlocks_mulVec, ← Sum.elim_add_add, Sum.elim_eq_iff]
 
 private theorem Nat.isSemilinearSet_inter [Finite ι] {s₁ s₂ : Set (ι → ℕ)}
     (hs₁ : IsSemilinearSet s₁) (hs₂ : IsSemilinearSet s₂) : IsSemilinearSet (s₁ ∩ s₂) := by
@@ -439,7 +439,7 @@ private theorem span_basisSet : span ℚ (toRatVec '' hs.basisSet) = ⊤ := by
   simp only [mem_image, mem_range, exists_exists_eq_and]
   congr!
   ext
-  simp [toRatVec, Pi.basisFun_apply, Pi.single_apply]
+  simp [toRatVec, Pi.single_apply]
 
 private noncomputable def basis : Basis hs.basisSet ℚ (ι → ℚ) :=
   Basis.mk hs.linearIndepOn_basisSet (image_eq_range _ _ ▸ top_le_iff.2 hs.span_basisSet)
@@ -637,7 +637,7 @@ private theorem isSemilinearSet_setOfFractNe : IsSemilinearSet hs.setOfFractNe :
     convert!
       Nat.isSemilinearSet_setOfPred_mulVec_eq (κ := (ι ⊕ ι) ⊕ ι) 0 i
         (Matrix.fromCols (Matrix.fromCols 1 0) 1) (Matrix.fromCols (Matrix.fromCols 0 1) 0) using
-      4 <;> simp [fromCols_mulVec]
+      4 <;> simp
 
 private noncomputable def setOfFloorNeg : Set (ι → ℕ) :=
   { x | hs.fract x = hs.base ∧ ∃ i, hs.floor x i < 0 }
@@ -700,7 +700,7 @@ private theorem isSemilinearSet_setOfFloorNeg : IsSemilinearSet hs.setOfFloorNeg
       Nat.isSemilinearSet_setOfPred_mulVec_eq (κ := ((ι ⊕ ι) ⊕ ι) ⊕ ι) i.val hs.base
         (Matrix.fromCols (Matrix.fromCols (Matrix.fromCols 1 1) 0) 1)
         (Matrix.fromCols (Matrix.fromCols (Matrix.fromCols 0 0) 1) 0) using 4
-      <;> simp [add_comm _ i.val, add_assoc, fromCols_mulVec]
+      <;> simp [add_comm _ i.val, add_assoc]
 
 private noncomputable def setOfFloorPos : Set (ι → ℕ) :=
   { x | hs.fract x = hs.base ∧ ∃ i, i.val ∉ hs.periods ∧ 0 < hs.floor x i }
@@ -761,7 +761,7 @@ private theorem isSemilinearSet_setOfFloorPos : IsSemilinearSet hs.setOfFloorPos
       Nat.isSemilinearSet_setOfPred_mulVec_eq (κ := ((ι ⊕ ι) ⊕ ι) ⊕ ι) 0 (hs.base + i.val)
         (Matrix.fromCols (Matrix.fromCols (Matrix.fromCols 1 0) 0) 1)
         (Matrix.fromCols (Matrix.fromCols (Matrix.fromCols 0 1) 1) 0) using 4
-      <;> simp [add_assoc, fromCols_mulVec]
+      <;> simp [add_assoc]
 
 end IsProperLinearSet
 

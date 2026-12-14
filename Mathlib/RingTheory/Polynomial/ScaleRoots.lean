@@ -278,7 +278,7 @@ alias _root_.Dvd.dvd.scaleRoots := scaleRoots_dvd
 lemma scaleRoots_dvd_iff (p q : R[X]) {r : R} (hr : IsUnit r) :
     p.scaleRoots r ∣ q.scaleRoots r ↔ p ∣ q := by
   refine ⟨?_ ∘ scaleRoots_dvd' _ _ (hr.unit⁻¹).isUnit, scaleRoots_dvd' p q hr⟩
-  simp [← scaleRoots_mul, scaleRoots_one]
+  simp [← scaleRoots_mul]
 alias _root_.IsUnit.scaleRoots_dvd_iff := scaleRoots_dvd_iff
 
 lemma isCoprime_scaleRoots (p q : R[X]) (r : R) (hr : IsUnit r) (h : IsCoprime p q) :

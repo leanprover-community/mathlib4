@@ -59,7 +59,7 @@ noncomputable def supportedEquivMvPolynomial (s : Set σ) : supported R s ≃ₐ
 theorem supportedEquivMvPolynomial_symm_C (s : Set σ) (x : R) :
     (supportedEquivMvPolynomial s).symm (C x) = algebraMap R (supported R s) x := by
   ext1
-  simp [supportedEquivMvPolynomial, MvPolynomial.algebraMap_eq]
+  simp [supportedEquivMvPolynomial]
 
 @[simp]
 theorem supportedEquivMvPolynomial_symm_X (s : Set σ) (i : s) :

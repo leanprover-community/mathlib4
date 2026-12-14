@@ -166,7 +166,7 @@ lemma ord_neg (f : X.functionField) (z : X) : ord (-f) z = ord f z := by
 lemma ord_le_ord_iff {x y : X} (hx : coheight x = 1) (hy : coheight y = 1) {f g : X.functionField}
     (hf : f ≠ 0) (hg : g ≠ 0) :
     ord f x ≤ ord g y ↔ ordHom x hx f ≤ ordHom y hy g := by
-  simp [ord_eq_unzero_ordHom hx hf, ord_eq_unzero_ordHom hy hg, Multiplicative.toAdd_le]
+  simp [ord_eq_unzero_ordHom hx hf, ord_eq_unzero_ordHom hy hg]
 
 lemma le_ord_iff {x : X} (hx : coheight x = 1) {f : X.functionField}
     (hf : f ≠ 0) {n : ℤ} :

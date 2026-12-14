@@ -232,7 +232,7 @@ lemma natTransIsMonoidal_of_transport {F G : C ⥤ D} [F.Monoidal] (e : F ≅ G)
     e.hom.IsMonoidal := by
   let : G.Monoidal := transport e
   refine ⟨rfl, fun X Y ↦ ?_⟩
-  simp [transport_μ, tensorHom_comp_tensorHom_assoc]
+  simp [transport_μ]
 
 end Functor.Monoidal
 

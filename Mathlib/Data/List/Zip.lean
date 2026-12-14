@@ -135,7 +135,7 @@ theorem revzip_map_snd (l : List α) : (revzip l).map Prod.snd = l.reverse := by
 
 theorem reverse_revzip (l : List α) : reverse l.revzip = revzip l.reverse := by
   rw [← zip_unzip (revzip l).reverse]
-  simp [unzip_eq_map, revzip, map_reverse, map_fst_zip, map_snd_zip]
+  simp [unzip_eq_map, revzip, map_fst_zip, map_snd_zip]
 
 theorem revzip_swap (l : List α) : (revzip l).map Prod.swap = revzip l.reverse := by simp [revzip]
 

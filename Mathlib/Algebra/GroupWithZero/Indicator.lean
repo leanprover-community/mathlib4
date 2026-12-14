@@ -84,7 +84,7 @@ lemma indicator_eq_zero_iff_notMem : indicator s 1 i = (0 : M₀) ↔ i ∉ s :=
   simp
 
 lemma indicator_eq_one_iff_mem : indicator s 1 i = (1 : M₀) ↔ i ∈ s := by
-  classical simp [indicator_apply, imp_false]
+  classical simp [indicator_apply]
 
 lemma indicator_one_inj (h : indicator s (1 : ι → M₀) = indicator t 1) : s = t := by
   ext; simp_rw [← indicator_eq_one_iff_mem M₀, h]
@@ -114,7 +114,7 @@ lemma support_mul_subset_right (f g : ι → M₀) : support (fun x ↦ f x * g 
 variable [NoZeroDivisors M₀]
 
 @[simp] lemma support_mul (f g : ι → M₀) : support (fun x ↦ f x * g x) = support f ∩ support g :=
-  ext fun x ↦ by simp [not_or]
+  ext fun x ↦ by simp
 
 @[simp] lemma support_mul' (f g : ι → M₀) : support (f * g) = support f ∩ support g :=
   support_mul _ _

@@ -107,7 +107,7 @@ instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
   strictMono' := ValueGroup₀.embedding_strictMono
   exists_val_nontrivial := (exists_one_lt_norm K).imp fun x h ↦ by
     have h' : x ≠ 0 := norm_eq_zero.not.mp (h.gt.trans' (by simp)).ne'
-    simp [valuation_apply, ← NNReal.coe_inj, h.ne', h']
+    simp [← NNReal.coe_inj, h.ne', h']
 
 end NormedField
 

@@ -72,7 +72,7 @@ theorem gradedCoe_of (k : ℤ) (f : ModularForm Γ k) : gradedCoe Γ (of _ k f) 
 theorem gradedCoe_periodic (hΓ : h ∈ Γ.strictPeriods) (F : ⨁ k, ModularForm Γ k) :
     Periodic (gradedCoe Γ F ∘ ofComplex) h := by
   induction F using DirectSum.induction_on with
-  | zero => simp [gradedCoe, Periodic]
+  | zero => simp [gradedCoe]
   | of k f => simpa using SlashInvariantFormClass.periodic_comp_ofComplex f hΓ
   | add F G hF hG => simpa using hF.add hG
 

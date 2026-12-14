@@ -85,7 +85,7 @@ theorem nonempty_of_isProbabilityMeasure (μ : Measure α) [IsProbabilityMeasure
   simp at this
 
 theorem IsProbabilityMeasure.ne_zero (μ : Measure α) [IsProbabilityMeasure μ] : μ ≠ 0 :=
-  mt measure_univ_eq_zero.2 <| by simp [measure_univ]
+  mt measure_univ_eq_zero.2 <| by simp
 
 instance (priority := 100) IsProbabilityMeasure.neZero (μ : Measure α) [IsProbabilityMeasure μ] :
     NeZero μ := ⟨IsProbabilityMeasure.ne_zero μ⟩

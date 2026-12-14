@@ -77,7 +77,7 @@ theorem degree_sub_LTerm_lt {f : MvPolynomial σ R} (hf : m.degree f ≠ 0) :
     exact hf hf'.symm
   rw [← coeff_degree_ne_zero_iff (m := m), hf'] at this
   apply this
-  simp [subLTerm, coeff_monomial, leadingCoeff]
+  simp [subLTerm, leadingCoeff]
 
 variable (m) in
 /-- Reduce a polynomial modulo a polynomial with unit leading term (for some monomial order) -/

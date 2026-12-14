@@ -90,7 +90,7 @@ theorem mem_alternatingGroup {f : Perm α} : f ∈ alternatingGroup α ↔ sign 
 
 theorem mul_mem_alternatingGroup_of_isSwap {g g' : Perm α} (hg : IsSwap g) (hg' : IsSwap g') :
     g * g' ∈ alternatingGroup α := by
-  simp [mem_alternatingGroup, map_mul, hg.sign_eq, hg'.sign_eq]
+  simp [hg.sign_eq, hg'.sign_eq]
 
 theorem prod_list_swap_mem_alternatingGroup_iff_even_length {l : List (Perm α)}
     (hl : ∀ g ∈ l, IsSwap g) : l.prod ∈ alternatingGroup α ↔ Even l.length := by
@@ -103,7 +103,7 @@ theorem IsThreeCycle.mem_alternatingGroup {f : Perm α} (h : IsThreeCycle f) :
 
 theorem finRotate_bit1_mem_alternatingGroup {n : ℕ} :
     finRotate (2 * n + 1) ∈ alternatingGroup (Fin (2 * n + 1)) := by
-  simp [mem_alternatingGroup]
+  simp
 
 end Equiv.Perm
 
@@ -211,7 +211,7 @@ theorem closure_three_cycles_eq_alternating :
     exact hind n l hl hn
   intro n
   induction n with intro l hl hn
-  | zero => simp [List.length_eq_zero_iff.1 hn, one_mem]
+  | zero => simp [List.length_eq_zero_iff.1 hn]
   | succ n ih =>
     rw [Nat.mul_succ] at hn
     obtain ⟨a, l, rfl⟩ := l.exists_of_length_succ hn
@@ -238,7 +238,7 @@ theorem closure_cycleType_eq_two_two_eq_alternatingGroup (h5 : 5 ≤ Nat.card α
   · rw [Subgroup.closure_le]
     intro g hg
     simp only [Set.mem_ofPred_eq] at hg
-    simp [mem_alternatingGroup, sign_of_cycleType, hg, ← Units.val_inj]
+    simp [sign_of_cycleType, hg, ← Units.val_inj]
   · rw [← Equiv.Perm.closure_three_cycles_eq_alternating, Subgroup.closure_le]
     intro g hg3
     obtain ⟨a, ha⟩ := hg3.isCycle.nonempty_supportFinset

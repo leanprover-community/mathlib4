@@ -159,10 +159,10 @@ lemma ceil_congr (h : ∀ n : ℕ∞, r ≤ n ↔ s ≤ n) : ⌈r⌉ₑ = ⌈s�
     norm_cast; rw [← ENNReal.ofNNReal_add_natCast]; norm_cast; exact Nat.ceil_add_natCast zero_le _
 
 @[simp] lemma floor_toENNReal_add (r : ℝ≥0∞) (n : ℕ∞) : ⌊n + r⌋ₑ = n + ⌊r⌋ₑ := by
-  simp [add_comm, floor_add_toENNReal]
+  simp [add_comm]
 
 @[simp] lemma ceil_toENNReal_add (r : ℝ≥0∞) (n : ℕ∞) : ⌈n + r⌉ₑ = n + ⌈r⌉ₑ := by
-  simp [add_comm, ceil_add_toENNReal]
+  simp [add_comm]
 
 @[simp] lemma floor_add_natCast (r : ℝ≥0∞) (n : ℕ) : ⌊r + n⌋ₑ = ⌊r⌋ₑ + n := floor_add_toENNReal r n
 @[simp] lemma ceil_add_natCast (r : ℝ≥0∞) (n : ℕ) : ⌈r + n⌉ₑ = ⌈r⌉ₑ + n := ceil_add_toENNReal r n

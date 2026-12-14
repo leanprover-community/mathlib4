@@ -92,7 +92,7 @@ theorem derivative_monomial_succ (a : R) (n : ℕ) :
   rw [derivative_monomial, add_tsub_cancel_right, Nat.cast_add, Nat.cast_one]
 
 theorem derivative_C_mul_X (a : R) : derivative (C a * X) = C a := by
-  simp [C_mul_X_eq_monomial, mul_one]
+  simp [C_mul_X_eq_monomial]
 
 theorem derivative_C_mul_X_pow (a : R) (n : ℕ) :
     derivative (C a * X ^ n) = C (a * n) * X ^ (n - 1) := by
@@ -784,7 +784,7 @@ theorem iterate_derivative_prod_X_sub_C {k : ℕ} {S : Finset R} (hk : k ≤ #S)
       _ = (k + 1) * ∑ T ∈ S.powersetCard (#S - (k + 1)), ∏ a ∈ T, (X - C a) := by
         rw [mul_sum]
         congr! 1 with T hT
-        simp [sum_const, show #(S \ T) = k + 1 by grind]
+        simp [show #(S \ T) = k + 1 by grind]
       _ = _ := by grind
 
 end CommRing

@@ -147,7 +147,7 @@ theorem logDeriv_comp {f : 𝕜' → 𝕜'} {g : 𝕜 → 𝕜'} {x : 𝕜} (hf 
   ring
 
 @[simp] theorem logDeriv_neg (f : 𝕜 → 𝕜') : logDeriv (fun x ↦ -f x) = logDeriv f := by
-  funext; simp [logDeriv_apply, neg_div_neg_eq]
+  funext; simp [logDeriv_apply]
 
 @[simp] theorem logDeriv_comp_neg (f : 𝕜 → 𝕜') (x : 𝕜) :
   logDeriv (fun x ↦ f (-x)) x = -logDeriv f (-x) := by

@@ -314,7 +314,7 @@ variable [Group G]
 @[to_additive /-- This is the `List.sum` version of `add_neg_rev` -/]
 theorem prod_inv_reverse : ∀ L : List G, L.prod⁻¹ = (L.map fun x => x⁻¹).reverse.prod
   | [] => by simp
-  | x :: xs => by simp [prod_append, prod_inv_reverse xs]
+  | x :: xs => by simp [prod_inv_reverse xs]
 
 /-- A non-commutative variant of `List.prod_reverse` -/
 @[to_additive /-- A non-commutative variant of `List.sum_reverse` -/]
@@ -336,7 +336,7 @@ theorem prod_range_div' (n : ℕ) (f : ℕ → G) :
     ((range n).map fun k ↦ f k / f (k + 1)).prod = f 0 / f n := by
   induction n with
   | zero => exact (div_self' (f 0)).symm
-  | succ n h => simp [range_succ, prod_append, map_append, h]
+  | succ n h => simp [range_succ, h]
 
 end Group
 

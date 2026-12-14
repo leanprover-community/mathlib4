@@ -90,7 +90,7 @@ variable (R)
 which vanish on the complement of `s`. -/
 def idealOfSet (s : Set X) : Ideal C(X, R) where
   carrier := {f : C(X, R) | ∀ x ∈ sᶜ, f x = 0}
-  add_mem' {f g} hf hg x hx := by simp [hf x hx, hg x hx, add_zero]
+  add_mem' {f g} hf hg x hx := by simp [hf x hx, hg x hx]
   zero_mem' _ _ := rfl
   smul_mem' c _ hf x hx := mul_zero (c x) ▸ congr(c x * $(hf x hx))
 

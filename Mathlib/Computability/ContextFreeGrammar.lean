@@ -107,7 +107,7 @@ theorem rewrites_iff :
   ⟨Rewrites.exists_parts, by rintro ⟨p, q, rfl, rfl⟩; apply rewrites_of_exists_parts⟩
 
 lemma Rewrites.nonterminal_input_mem : r.Rewrites u v → .nonterminal r.input ∈ u := by
-  simp +contextual [rewrites_iff, List.append_assoc]
+  simp +contextual [rewrites_iff]
 
 /-- Add extra prefix to context-free rewriting. -/
 lemma Rewrites.append_left (hvw : r.Rewrites u v) (p : List (Symbol T N)) :

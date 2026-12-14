@@ -151,7 +151,7 @@ theorem NormedAddGroupHom.norm_completion (f : NormedAddGroupHom G H) : ‖f.com
 theorem NormedAddGroupHom.ker_le_ker_completion (f : NormedAddGroupHom G H) :
     (toCompl.comp <| incl f.ker).range ≤ f.completion.ker := by
   rintro _ ⟨⟨g, h₀ : f g = 0⟩, rfl⟩
-  simp [h₀, mem_ker, Completion.coe_zero]
+  simp [h₀, mem_ker]
 
 theorem NormedAddGroupHom.ker_completion {f : NormedAddGroupHom G H} {C : ℝ}
     (h : f.SurjectiveOnWith f.range C) :

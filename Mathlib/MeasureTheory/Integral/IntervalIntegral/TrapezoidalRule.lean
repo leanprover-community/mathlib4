@@ -201,7 +201,7 @@ private lemma trapezoidal_error_le_of_lt {f : ℝ → ℝ} {ζ : ℝ} {a b : ℝ
     norm_cast
     calc
       _ ≤ ∑ k ∈ range N, ζ / 12 * h ^ 3 := sum_le_sum this
-      _ = N * (ζ / 12 * h ^ 3)          := by simp [sum_const]
+      _ = N * (ζ / 12 * h ^ 3)          := by simp
       _ = _                             := by push_cast; field
   intro k hk
   rw [Finset.mem_range] at hk

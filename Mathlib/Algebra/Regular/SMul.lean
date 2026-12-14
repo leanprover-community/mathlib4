@@ -99,7 +99,7 @@ theorem nat_of_hasUniqueDiv [AddMonoid M] [HasUniqueDiv M] {n : ℕ} (h : n ≠ 
   obtain h | h | h := n.sign_trichotomy
   · simp [h]
   · simp [Int.sign_eq_zero_iff_zero.mp h]
-  · simp [h, neg_zsmul]
+  · simp [h]
 
 section SMul
 

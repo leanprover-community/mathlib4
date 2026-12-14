@@ -231,7 +231,7 @@ lemma rpowIntegrand₀₁_eqOn_mul_rpowIntegrand₀₁_one (ht : 0 < t) :
     _ = t ^ (p - 1) * (1 - (1 + x * t⁻¹)⁻¹) := by
           rw [Real.rpow_sub_one ht.ne']
           ring
-    _ = _ := by simp [mul_comm, smul_eq_mul, rpowIntegrand₀₁]
+    _ = _ := by simp [mul_comm, rpowIntegrand₀₁]
 
 /- This lemma is private because it is strictly weaker than `integrableOn_rpowIntegrand₀₁_Ioi` -/
 private lemma integrableOn_rpowIntegrand₀₁_Ioc (hp : p ∈ Ioo 0 1) (hx : 0 ≤ x) :

@@ -184,7 +184,7 @@ theorem formPerm_apply_lt_getElem (xs : List α) (h : Nodup xs) (n : ℕ) (hn : 
       all_goals
         intro hx
         rw [← hx, IH] at h
-        simp [getElem_mem] at h
+        simp at h
 
 theorem formPerm_apply_getElem (xs : List α) (w : Nodup xs) (i : ℕ) (h : i < xs.length) :
     formPerm xs xs[i] =

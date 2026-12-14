@@ -29,32 +29,32 @@ instance : WellFoundedRelation (WithBot ℕ) := WellFoundedLT.toWellFoundedRelat
 
 theorem add_eq_zero_iff {n m : WithBot ℕ} : n + m = 0 ↔ n = 0 ∧ m = 0 := by
   cases n
-  · simp [WithBot.bot_add]
+  · simp
   cases m
-  · simp [WithBot.add_bot]
+  · simp
   simp [← WithBot.coe_add]
 
 theorem add_eq_one_iff {n m : WithBot ℕ} : n + m = 1 ↔ n = 0 ∧ m = 1 ∨ n = 1 ∧ m = 0 := by
   cases n
   · simp
   cases m
-  · simp [WithBot.add_bot]
+  · simp
   simp [← WithBot.coe_add, Nat.add_eq_one_iff]
 
 theorem add_eq_two_iff {n m : WithBot ℕ} :
     n + m = 2 ↔ n = 0 ∧ m = 2 ∨ n = 1 ∧ m = 1 ∨ n = 2 ∧ m = 0 := by
   cases n
-  · simp [WithBot.bot_add]
+  · simp
   cases m
-  · simp [WithBot.add_bot]
+  · simp
   simp [← WithBot.coe_add, Nat.add_eq_two_iff]
 
 theorem add_eq_three_iff {n m : WithBot ℕ} :
     n + m = 3 ↔ n = 0 ∧ m = 3 ∨ n = 1 ∧ m = 2 ∨ n = 2 ∧ m = 1 ∨ n = 3 ∧ m = 0 := by
   cases n
-  · simp [WithBot.bot_add]
+  · simp
   cases m
-  · simp [WithBot.add_bot]
+  · simp
   simp [← WithBot.coe_add, Nat.add_eq_three_iff]
 
 theorem coe_nonneg {n : ℕ} : 0 ≤ (n : WithBot ℕ) := by

@@ -29,7 +29,7 @@ def dist (n m : ℕ) :=
 theorem dist_comm (n m : ℕ) : dist n m = dist m n := by simp [dist, add_comm]
 
 @[simp]
-theorem dist_self (n : ℕ) : dist n n = 0 := by simp [dist, tsub_self]
+theorem dist_self (n : ℕ) : dist n n = 0 := by simp [dist]
 
 theorem eq_of_dist_eq_zero {n m : ℕ} (h : dist n m = 0) : n = m := by unfold Nat.dist at h; lia
 

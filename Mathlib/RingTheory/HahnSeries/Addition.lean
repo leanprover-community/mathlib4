@@ -457,7 +457,7 @@ instance : DistribMulAction R V⟦Γ⟧ where
     simp
   smul_add _ _ _ := by
     ext
-    simp [smul_add]
+    simp
   mul_smul _ _ _ := by
     ext
     simp [mul_smul]

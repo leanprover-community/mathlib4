@@ -316,7 +316,7 @@ lemma closure_sdiff_eq_closure (hts : t ⊆ closure (s \ t)) : closure (s \ t) =
 
 @[to_additive (attr := simp)]
 lemma closure_sdiff_singleton_one (s : Set M) : closure (s \ {1}) = closure s :=
-  closure_sdiff_eq_closure <| by simp [one_mem]
+  closure_sdiff_eq_closure <| by simp
 
 end Submonoid
 

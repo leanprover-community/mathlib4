@@ -62,7 +62,7 @@ lemma finsuppLeft_apply_tmul (p : ι →₀ M) (n : N) :
     finsuppLeft R S M N ι (p ⊗ₜ[R] n) = p.sum fun i m ↦ Finsupp.single i (m ⊗ₜ[R] n) := by
   induction p using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => simp [add_tmul, map_add, hf, hg, Finsupp.sum_add_index]
+  | add f g hf hg => simp [add_tmul, hf, hg, Finsupp.sum_add_index]
   | single => simp [finsuppLeft]
 
 @[simp]
@@ -75,7 +75,7 @@ theorem finsuppLeft_apply (t : (ι →₀ M) ⊗[R] N) (i : ι) :
     finsuppLeft R S M N ι t i = rTensor N (FunLike.evalLinearMap R (ι →₀ M) i) t := by
   induction t with
   | tmul f n => simp only [finsuppLeft_apply_tmul_apply, rTensor_tmul, FunLike.evalLinearMap_apply]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
 
 @[simp]
 lemma finsuppLeft_symm_apply_single (i : ι) (m : M) (n : N) :
@@ -94,7 +94,7 @@ lemma finsuppRight_apply_tmul (m : M) (p : ι →₀ N) :
     finsuppRight R S M N ι (m ⊗ₜ[R] p) = p.sum fun i n ↦ Finsupp.single i (m ⊗ₜ[R] n) := by
   induction p using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => simp [tmul_add, map_add, hf, hg, Finsupp.sum_add_index]
+  | add f g hf hg => simp [tmul_add, hf, hg, Finsupp.sum_add_index]
   | single => simp [finsuppRight]
 
 @[simp]
@@ -106,8 +106,8 @@ lemma finsuppRight_apply_tmul_apply (m : M) (p : ι →₀ N) (i : ι) :
 theorem finsuppRight_apply (t : M ⊗[R] (ι →₀ N)) (i : ι) :
     finsuppRight R S M N ι t i = lTensor M (FunLike.evalLinearMap R (ι →₀ N) i) t := by
   induction t with
-  | tmul m f => simp [finsuppRight_apply_tmul_apply]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul m f => simp
+  | add x y hx hy => simp [hx, hy]
 
 @[simp]
 lemma finsuppRight_tmul_single (i : ι) (m : M) (n : N) :
@@ -150,7 +150,7 @@ lemma finsuppScalarLeft_apply (pn : (ι →₀ R) ⊗[R] N) (i : ι) :
 lemma finsuppScalarLeft_symm_apply_single (i : ι) (n : N) :
     (finsuppScalarLeft R N ι).symm (Finsupp.single i n) =
       (Finsupp.single i 1) ⊗ₜ[R] n := by
-  simp [finsuppScalarLeft, finsuppLeft_symm_apply_single]
+  simp [finsuppScalarLeft]
 
 variable (R S M N ι) in
 /-- The tensor product of `M` and `ι →₀ R` is linearly equivalent to `ι →₀ M` -/
@@ -178,7 +178,7 @@ lemma finsuppScalarRight_apply (t : M ⊗[R] (ι →₀ R)) (i : ι) :
 lemma finsuppScalarRight_symm_apply_single (i : ι) (m : M) :
     (finsuppScalarRight R S M ι).symm (Finsupp.single i m) =
       m ⊗ₜ[R] (Finsupp.single i 1) := by
-  simp [finsuppScalarRight, finsuppRight_symm_apply_single]
+  simp [finsuppScalarRight]
 
 theorem finsuppScalarRight_smul (s : S) (t) :
     finsuppScalarRight R S M ι (s • t) = s • finsuppScalarRight R S M ι t := by

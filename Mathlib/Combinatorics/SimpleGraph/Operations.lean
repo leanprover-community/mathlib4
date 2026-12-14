@@ -190,7 +190,7 @@ lemma sup_edge_of_adj (h : G.Adj s t) : G ⊔ edge s t = G := by
 
 lemma disjoint_edge {u v : V} : Disjoint G (edge u v) ↔ ¬G.Adj u v := by
   rcases eq_or_ne u v with rfl | h
-  · simp [edge_self_eq_bot]
+  · simp
   simp [← disjoint_edgeSet, edgeSet_edge_of_ne h]
 
 lemma sdiff_edge {u v : V} (h : ¬G.Adj u v) : G \ edge u v = G := by

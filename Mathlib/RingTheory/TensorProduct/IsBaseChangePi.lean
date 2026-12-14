@@ -44,7 +44,7 @@ lemma prodMap {M N M' N' : Type*}
     IsBaseChange S (f.prodMap g) := by
   apply of_equiv (prodRight R _ S M N ≪≫ₗ hf.equiv.prodCongr hg.equiv)
   intro p
-  simp [equiv_tmul]
+  simp
 
 /-- Base change commutes with finite products. -/
 lemma pi {ι : Type*} [Finite ι]
@@ -58,7 +58,7 @@ lemma pi {ι : Type*} [Finite ι]
   apply of_equiv <| piRight R S _ M ≪≫ₗ .piCongrRight fun i ↦ (hf i).equiv
   intro x
   ext i
-  simp [equiv_tmul]
+  simp
 
 theorem finitePow (ι : Type*) [Finite ι]
     {M M' : Type*} [AddCommMonoid M] [AddCommMonoid M']
@@ -124,7 +124,7 @@ theorem directSum (ibc : ∀ i, IsBaseChange S (ε i)) :
   classical
   apply of_equiv <| directSumRight R S S N ≪≫ₗ congrLinearEquiv fun i ↦ (ibc i).equiv
   intros; ext
-  simp [coe_directSumRight, coe_congrLinearEquiv, equiv_tmul]
+  simp [coe_directSumRight, coe_congrLinearEquiv]
 
 variable (ι)
     {M M' : Type*} [AddCommMonoid M] [AddCommMonoid M']
@@ -146,7 +146,7 @@ theorem finsuppPow (ibc : IsBaseChange S ε) :
   rw [LinearEquiv.trans_apply, Finsupp.mapRange.linearMap_apply,
     LinearEquiv.symm_apply_eq]
   ext
-  simp [LinearEquiv.baseChange_tmul, IsBaseChange.equiv_tmul, lmap_finsuppLEquivDirectSum_eq]
+  simp [lmap_finsuppLEquivDirectSum_eq]
 
 end DirectSum
 

@@ -312,7 +312,7 @@ theorem isCoprime_of_dvd_isCoprime {a b : ℤ√d} (hcoprime : IsCoprime a.re a.
   · rintro ⟨hre, him⟩
     obtain rfl : b = 0 := Zsqrtd.ext hre him
     rw [zero_dvd_iff] at hdvd
-    simp [hdvd, im_zero, re_zero, not_isCoprime_zero_zero] at hcoprime
+    simp [hdvd, not_isCoprime_zero_zero] at hcoprime
   · rintro z hz - hzdvdu hzdvdv
     apply hz
     obtain ⟨ha, hb⟩ : z ∣ a.re ∧ z ∣ a.im := by

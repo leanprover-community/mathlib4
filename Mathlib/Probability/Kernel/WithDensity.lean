@@ -83,7 +83,7 @@ nonrec lemma withDensity_absolutelyContinuous [IsSFiniteKernel κ]
   · rw [Kernel.withDensity_apply _ hf]
     exact withDensity_absolutelyContinuous _ _
   · rw [withDensity_of_not_measurable _ hf]
-    simp [Measure.AbsolutelyContinuous.zero]
+    simp
 
 @[simp]
 lemma withDensity_one (κ : Kernel α β) [IsSFiniteKernel κ] :

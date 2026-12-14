@@ -117,7 +117,7 @@ theorem esymm_map_smul_aroots_mem_range_algebraMap [IsDomain A] {q : S[X]} {r : 
   obtain hr | hr := lt_or_ge q.natDegree r
   · simp [Multiset.esymm_of_card_lt ((Polynomial.card_roots_map_le_natDegree _).trans_lt hr)]
   obtain hlc | hlc := eq_or_ne (algebraMap S A q.leadingCoeff) 0
-  · simp [Algebra.smul_def, map_pow, hlc, zero_pow hr0]
+  · simp [Algebra.smul_def, hlc, zero_pow hr0]
   have : q.leadingCoeff ^ r • (q.aroots A).esymm r =
       q.leadingCoeff ^ (r - 1) • ((-1) ^ r * (q.map (algebraMap S A)).coeff (q.natDegree - r)) := by
     have : (-1) ^ r * (q.map (algebraMap S A)).coeff (q.natDegree - r) =

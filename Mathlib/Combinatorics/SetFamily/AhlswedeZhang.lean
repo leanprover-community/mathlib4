@@ -56,7 +56,7 @@ private lemma binomial_sum_eq (h : n < m) :
   set f : ℕ → ℚ := fun i ↦ n.choose i * (m.choose i : ℚ)⁻¹ with hf
   suffices ∀ i ∈ range (n + 1), f i - f (i + 1) = n.choose i * (m - n) / ((m - i) * m.choose i) by
     rw [← sum_congr rfl this, sum_range_sub', hf]
-    simp [choose_zero_right]
+    simp
   intro i h₁
   rw [mem_range] at h₁
   have h₁ := le_of_lt_succ h₁

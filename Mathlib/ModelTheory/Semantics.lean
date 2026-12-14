@@ -143,7 +143,7 @@ theorem realize_restrictVar [DecidableEq α] {t : L.Term α} {f : t.varFinset �
   induction t with
   | var => simp [restrictVar, hv']
   | func _ _ ih =>
-    exact congr rfl (funext fun i => ih i ((by simp [Function.comp_apply, hv'])))
+    exact congr rfl (funext fun i => ih i ((by simp [hv'])))
 
 /-- A special case of `realize_restrictVar`, included because we can add the `simp` attribute
 to it -/
@@ -747,7 +747,7 @@ theorem Theory.realize_sentence_of_mem [M ⊨ T] {φ : L.Sentence} (h : φ ∈ T
 
 @[simp]
 theorem LHom.onTheory_model [L'.Structure M] (φ : L →ᴸ L') [φ.IsExpansionOn M] (T : L.Theory) :
-    M ⊨ φ.onTheory T ↔ M ⊨ T := by simp [Theory.model_iff, LHom.onTheory]
+    M ⊨ φ.onTheory T ↔ M ⊨ T := by simp [LHom.onTheory]
 
 variable {T}
 
@@ -947,7 +947,7 @@ namespace Formula
 theorem realize_exClosure [DecidableEq α] (φ : L.Formula α) :
     φ.exClosure.Realize M ↔
       ∃ v : φ.freeVarFinset → M, Formula.Realize (φ.restrictFreeVar id) v := by
-  simp [Sentence.Realize, Formula.exClosure, Formula.realize_iExs]
+  simp [Sentence.Realize, Formula.exClosure]
 
 theorem realize_exClosure_of_realize_equivSentence [DecidableEq α] [L[[α]].Structure M]
     [(L.lhomWithConstants α).IsExpansionOn M] {φ : L.Formula α}

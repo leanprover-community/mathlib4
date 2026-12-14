@@ -150,7 +150,7 @@ def residuePairing [AddCommGroup A] [DistribSMul A R] [SMulCommClass A R R]
       map_smul' r x := by
         rw [map_smul, sum_of_support_subset _ support_smul _ (by simp), sum, Finset.smul_sum]
         simp [-smul_eq_mul, smul_comm] }
-  map_add' x y := by ext; simp [sum_add]
+  map_add' x y := by ext; simp
   map_smul' r x := by ext; simp [-smul_eq_mul, smul_comm]
 
 open LieModule in

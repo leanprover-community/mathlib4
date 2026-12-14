@@ -105,7 +105,7 @@ theorem Valid'.dual : ∀ {t : Ordnode α} {o₁ o₂}, Valid' o₁ t o₂ → @
   | .node _ l _ r, _, _, ⟨⟨ol, Or⟩, ⟨rfl, sl, sr⟩, ⟨b, bl, br⟩⟩ =>
     let ⟨ol', sl', bl'⟩ := Valid'.dual ⟨ol, sl, bl⟩
     let ⟨or', sr', br'⟩ := Valid'.dual ⟨Or, sr, br⟩
-    ⟨⟨or', ol'⟩, ⟨by simp [size_dual, add_comm], sr', sl'⟩,
+    ⟨⟨or', ol'⟩, ⟨by simp [add_comm], sr', sl'⟩,
       ⟨by rw [size_dual, size_dual]; exact b.symm, br', bl'⟩⟩
 
 set_option backward.isDefEq.respectTransparency false in

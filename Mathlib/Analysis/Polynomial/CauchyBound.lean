@@ -87,7 +87,7 @@ theorem IsRoot.norm_lt_cauchyBound {p : K[X]} (hp : p ≠ 0) {a : K} (h : p.IsRo
     · simp only [ha, one_pow, sum_const, card_range, nsmul_eq_mul, mul_one, gt_iff_lt] at this ⊢
       apply lt_of_le_of_ne (by simp)
       intro nh
-      simp [← nh, tsub_self] at this
+      simp [← nh] at this
     rcases lt_or_gt_of_ne ha with ha | ha
     · apply ha.trans_le
       simp

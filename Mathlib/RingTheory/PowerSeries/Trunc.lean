@@ -146,7 +146,7 @@ lemma eq_X_pow_mul_shift_add_trunc (n : ℕ) (f : R⟦X⟧) :
   rw [← (commute_X_pow _ n).eq, ← eq_shift_mul_X_pow_add_trunc]
 
 lemma monomial_eq_C_mul_X_pow (r : R) (n : ℕ) : monomial n r = C r * X ^ n := by
-  ext; simp [coeff_X_pow, coeff_monomial]
+  ext; simp [coeff_monomial]
 
 @[simp]
 lemma trunc_X_pow_self_mul (n : ℕ) (p : R⟦X⟧) : (X ^ n * p).trunc n = 0 := by

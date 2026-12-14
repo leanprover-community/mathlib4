@@ -39,7 +39,7 @@ Order of vanishing function as a monoid homomorphism
 noncomputable
 def ordMonoidHom : R⁰ →* Multiplicative ℕ where
   toFun x := .ofAdd (Ring.ord R x).toNat
-  map_one' := by simp [OneMemClass.coe_one, isUnit_one, ord_of_isUnit]
+  map_one' := by simp
   map_mul' x y := by simp [ord_mul, ENat.toNat_add (ord_ne_top x.property) (ord_ne_top y.property)]
 
 @[simp]

@@ -119,6 +119,6 @@ theorem map_determinantalIdeal (f : R →+* S) :
   rw [determinantalIdeal, determinantalIdeal, Ideal.map_span]
   congr
   ext
-  simp [Set.mem_image, mem_determinantalMinors, Matrix.map_mvPolynomialMinor]
+  simp [mem_determinantalMinors, Matrix.map_mvPolynomialMinor]
 
 end MvPolynomial

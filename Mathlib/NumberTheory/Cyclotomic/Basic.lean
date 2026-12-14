@@ -695,7 +695,7 @@ instance : IsCyclotomicExtension {0} K (CyclotomicField 0 K) where
         Polynomial.isSplittingField_C 1
       let e : K ≃ₗ[K] (CyclotomicField 0 K) :=
         (Polynomial.IsSplittingField.algEquiv K (Polynomial.cyclotomic 0 K)).toLinearEquiv
-      simp [← LinearEquiv.finrank_eq e, finrank_self]
+      simp [← LinearEquiv.finrank_eq e]
     simp [Subalgebra.bot_eq_top_iff_finrank_eq_one.mpr finrank]
 
 omit [NeZero n]

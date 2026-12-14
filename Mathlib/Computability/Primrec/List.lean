@@ -48,7 +48,7 @@ private theorem list_casesOn' {f : α → List β} {g : α → σ} {h : α → �
       to₂ <|
         option_casesOn snd (hg.comp fst) (hh.comp₂ (fst.comp₂ Primrec₂.left) Primrec₂.right)).comp
       .id (encode_iff.2 hf)
-  option_some_iff.1 <| this.of_eq fun a => by rcases f a with - | ⟨b, l⟩ <;> simp [encodek]
+  option_some_iff.1 <| this.of_eq fun a => by rcases f a with - | ⟨b, l⟩ <;> simp
 
 set_option backward.privateInPublic true in
 private theorem list_foldl' {f : α → List β} {g : α → σ} {h : α → σ × β → σ}
@@ -159,7 +159,7 @@ theorem list_foldr {f : α → List β} {g : α → σ} {h : α → β × σ →
     (hg : Primrec g) (hh : Primrec₂ h) :
     Primrec fun a => (f a).foldr (fun b s => h a (b, s)) (g a) :=
   (list_foldl (list_reverse.comp hf) hg <| to₂ <| hh.comp fst <| (pair snd fst).comp snd).of_eq
-    fun a => by simp [List.foldl_reverse]
+    fun a => by simp
 
 theorem list_head? : Primrec (@List.head? α) :=
   (list_casesOn .id (const none) (option_some_iff.2 <| fst.comp snd).to₂).of_eq fun l => by
@@ -654,7 +654,7 @@ theorem const {n} : ∀ m, @Primrec' n fun _ => m
   | m + 1 => succ.comp _ fun _ => const m
 
 theorem head {n : ℕ} : @Primrec' n.succ head :=
-  (get 0).of_eq fun v => by simp [get_zero]
+  (get 0).of_eq fun v => by simp
 
 theorem tail {n f} (hf : @Primrec' n f) : @Primrec' n.succ fun v => f v.tail :=
   (hf.comp _ fun i => @get _ i.succ).of_eq fun v => by
@@ -763,7 +763,7 @@ theorem of_prim {n f} : Primrec f → @Primrec' n f :=
     (pred.comp₁ _ <|
           (this _ hf).comp₁ (fun m => Encodable.encode <| (@decode (List.Vector ℕ n) _ m).map f)
             Primrec'.encode).of_eq
-      fun i => by simp [encodek]
+      fun i => by simp
   fun f hf => by
   induction hf with
   | zero => exact const 0

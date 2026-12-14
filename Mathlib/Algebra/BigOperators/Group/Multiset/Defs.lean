@@ -86,7 +86,7 @@ theorem prod_pair (a b : M) : ({a, b} : Multiset M).prod = a * b := by
 
 @[to_additive (attr := simp)]
 theorem prod_replicate (n : ℕ) (a : M) : (replicate n a).prod = a ^ n := by
-  simp [replicate, List.prod_replicate]
+  simp [replicate]
 
 @[to_additive]
 theorem pow_count [DecidableEq M] (a : M) : a ^ s.count a = (s.filter (Eq a)).prod := by

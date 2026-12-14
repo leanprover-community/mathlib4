@@ -99,7 +99,7 @@ lemma _root_.Multiset.pi_coe (l : List ι) (fs : ∀ i, List (α i)) :
     ext i hi
     simp at hi
   | cons i l ih =>
-    simp [ih, Multiset.coe_bind, ← Multiset.cons_coe]
+    simp [ih, ← Multiset.cons_coe]
 
 lemma mem_pi {l : List ι} (fs : ∀ i, List (α i)) (f : ∀ i ∈ l, α i) :
     (f ∈ pi l fs) ↔ (∀ i (hi : i ∈ l), f i hi ∈ fs i) := by

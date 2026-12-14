@@ -80,7 +80,7 @@ theorem UniqueDiffWithinAt.pi (h : ∀ i ∈ I, UniqueDiffWithinAt 𝕜 (s i) (x
   classical
   rw [← Set.univ_pi_piecewise_univ]
   refine UniqueDiffWithinAt.univ_pi fun i => ?_
-  by_cases hi : i ∈ I <;> simp [*, uniqueDiffWithinAt_univ]
+  by_cases hi : i ∈ I <;> simp [*]
 
 /-- The product of a family of sets of unique differentiability is a set of unique
 differentiability. -/

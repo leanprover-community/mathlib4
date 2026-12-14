@@ -95,7 +95,7 @@ theorem toSubring_one :
 @[simp]
 theorem map_toSubring : (p.toSubring T hp).map (Subring.subtype T) = p := by
   ext n
-  simp [coeff_map]
+  simp
 
 variable (T : Subring R)
 

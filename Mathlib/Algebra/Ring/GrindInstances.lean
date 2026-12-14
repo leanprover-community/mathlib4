@@ -30,8 +30,8 @@ instance (priority := 100) Semiring.toGrindSemiring [s : Semiring α] :
     npow := ⟨fun a n => a^n⟩
     ofNat | 0 | 1 | n + 2 => inferInstance
     natCast := inferInstance
-    add_zero := by simp [add_zero]
-    mul_one := by simp [mul_one]
+    add_zero := by simp
+    mul_one := by simp
     zero_mul := by simp
     pow_zero a := by simp
     pow_succ a n := by simp [pow_succ]
@@ -40,7 +40,7 @@ instance (priority := 100) Semiring.toGrindSemiring [s : Semiring α] :
     | 1 => Nat.cast_one.symm
     | n + 2 => rfl
     ofNat_succ
-    | 0 => by simp [zero_add]
+    | 0 => by simp
     | 1 => by
       change Nat.cast 2 = 1 + 1
       rw [one_add_one_eq_two]
@@ -64,7 +64,7 @@ instance (priority := 100) Ring.toGrindRing [s : Ring α] :
     natCast := inferInstance
     intCast := inferInstance
     neg_zsmul i a := neg_zsmul a i
-    neg_add_cancel := by simp [neg_add_cancel]
+    neg_add_cancel := by simp
     intCast_ofNat
     | 0 => Int.cast_zero
     | 1 => Int.cast_one

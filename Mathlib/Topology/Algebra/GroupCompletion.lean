@@ -255,7 +255,7 @@ theorem AddMonoidHom.completion_zero :
   refine Completion.induction_on x ?_ ?_
   · apply isClosed_eq (AddMonoidHom.continuous_completion (0 : α →+ β) continuous_const)
     exact continuous_const
-  · simp [(0 : α →+ β).completion_coe continuous_const, coe_zero]
+  · simp [(0 : α →+ β).completion_coe continuous_const]
 
 theorem AddMonoidHom.completion_add {γ : Type*} [AddCommGroup γ] [UniformSpace γ]
     [IsUniformAddGroup γ] (f g : α →+ γ) (hf : Continuous f) (hg : Continuous g) :

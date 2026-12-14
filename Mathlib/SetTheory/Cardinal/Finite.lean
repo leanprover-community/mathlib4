@@ -82,7 +82,7 @@ lemma _root_.Set.Infinite.card_eq_zero {s : Set α} (hs : s.Infinite) : Nat.card
 lemma card_eq_zero : Nat.card α = 0 ↔ IsEmpty α ∨ Infinite α := by
   simp [← toNat_mk, mk_eq_zero_iff, aleph0_le_mk_iff]
 
-lemma card_ne_zero : Nat.card α ≠ 0 ↔ Nonempty α ∧ Finite α := by simp [card_eq_zero, not_or]
+lemma card_ne_zero : Nat.card α ≠ 0 ↔ Nonempty α ∧ Finite α := by simp [card_eq_zero]
 
 lemma card_pos_iff : 0 < Nat.card α ↔ Nonempty α ∧ Finite α := by
   simp [← toNat_mk, mk_eq_zero_iff, mk_lt_aleph0_iff]
@@ -163,7 +163,7 @@ lemma card_image_of_injOn {f : α → β} (hf : s.InjOn f) : Nat.card (f '' s) =
     simp_rw [Nat.card_eq_fintype_card, Set.card_image_of_inj_on hf]
   · have := hs.to_subtype
     have := (hs.image hf).to_subtype
-    simp [Nat.card_eq_zero_of_infinite]
+    simp
 
 lemma card_image_of_injective {f : α → β} (hf : Injective f) (s : Set α) :
     Nat.card (f '' s) = Nat.card s := card_image_of_injOn hf.injOn

@@ -135,7 +135,7 @@ theorem helly_theorem' {F : ι → Set E} {s : Finset ι}
   `a j ∈ ⋂ F '' (Set.univ \ {j}) ⊆ F i`. -/
   apply mem_of_subset_of_mem (s₁ := ⋂ k ∈ (s.erase j), F k)
   · apply iInter₂_subset
-    simp [mem_erase, ne_of_mem_of_not_mem hi hj]
+    simp [ne_of_mem_of_not_mem hi hj]
   · apply Nonempty.some_mem
 
 /-- **Helly's theorem** for finite families of convex sets in its classical form.

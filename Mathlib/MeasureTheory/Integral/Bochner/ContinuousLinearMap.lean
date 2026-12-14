@@ -226,7 +226,7 @@ theorem integral_smul_const {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] [C
   by_cases hf : Integrable f μ
   · exact ((1 : 𝕜 →L[𝕜] 𝕜).smulRight c).integral_comp_comm hf
   · by_cases hc : c = 0
-    · simp [hc, integral_zero, smul_zero]
+    · simp [hc]
     rw [integral_undef hf, integral_undef, zero_smul]
     rw [integrable_smul_const hc]
     simp_rw [hf, not_false_eq_true]

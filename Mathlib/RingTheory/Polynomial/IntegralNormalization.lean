@@ -61,7 +61,7 @@ theorem integralNormalization_coeff {i : ℕ} :
 theorem support_integralNormalization_subset :
     (integralNormalization p).support ⊆ p.support := by
   intro
-  simp +contextual [sum_def, integralNormalization, Finsupp.single_apply, mem_support_iff]
+  simp +contextual [sum_def, integralNormalization, Finsupp.single_apply]
 
 theorem integralNormalization_coeff_degree {i : ℕ} (hi : p.degree = i) :
     (integralNormalization p).coeff i = 1 := by rw [integralNormalization_coeff, ite_eq_left hi]

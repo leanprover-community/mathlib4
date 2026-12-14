@@ -40,7 +40,7 @@ theorem mem_span_C_X_sub_C_X_sub_C_iff_eval_eval_eq_zero {b : R[X]} {P : R[X][X]
 
 theorem ker_evalRingHom (x : R) : RingHom.ker (evalRingHom x) = Ideal.span {X - C x} := by
   ext y
-  simp [Ideal.mem_span_singleton, dvd_iff_isRoot, RingHom.mem_ker]
+  simp [Ideal.mem_span_singleton, dvd_iff_isRoot]
 
 @[simp]
 theorem ker_modByMonicHom {q : R[X]} (hq : q.Monic) :

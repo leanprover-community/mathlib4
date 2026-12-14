@@ -383,7 +383,7 @@ def dirac (x : β) (v : M) : VectorMeasure β M where
   m_iUnion' f f_meas f_disj := by
     by_cases hx : x ∈ ⋃ i, f i; swap
     · simp only [mem_iUnion, not_exists] at hx
-      simp [hx, hasSum_zero]
+      simp [hx]
     have : MeasurableSet (⋃ i, f i) := by
       apply MeasurableSet.iUnion f_meas
     simp only [f_meas, true_and, MeasurableSet.iUnion f_meas, hx, and_self, ↓reduceIte]

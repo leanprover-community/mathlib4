@@ -127,11 +127,11 @@ private lemma doublyStochastic_sum_perm_aux (M : Matrix n n R)
     gcongr
     rw [ssubset_iff_of_subset (monotone_filter_right _ _)]
     · simp_rw [mem_filter_univ, not_not, Prod.exists]
-      exact ⟨i, σ i, hMi'.ne', by simp [N, Equiv.toPEquiv_apply]⟩
+      exact ⟨i, σ i, hMi'.ne', by simp [N]⟩
     · rintro ⟨i', j'⟩ _ hN' hM'
       have hσ' : σ i' ≠ j' := by
         simpa [Equiv.toPEquiv_apply] using hσ i' j' hM'
-      exact hN' <| by simp [N, hM', hσ', Equiv.toPEquiv_apply]
+      exact hN' <| by simp [N, hM', hσ']
   obtain ⟨w, hw, hw'⟩ := ih _ hd' _ s' hs' this rfl
   refine ⟨w + fun σ' => if σ' = σ then M i (σ i) else 0, ?_⟩
   simp only [Pi.add_apply, add_smul, sum_add_distrib, hw', ite_smul, zero_smul,

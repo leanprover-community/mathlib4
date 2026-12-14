@@ -34,7 +34,7 @@ variable {S R : Type*} [AddMonoidWithOne R] [SetLike S R] (s : S)
 
 @[simp, aesop safe (rule_sets := [SetLike]), membership .]
 theorem natCast_mem [AddSubmonoidWithOneClass S R] (n : ℕ) : (n : R) ∈ s := by
-  induction n <;> simp [zero_mem, add_mem, one_mem, *]
+  induction n <;> simp [add_mem, *]
 
 @[simp, aesop safe (rule_sets := [SetLike])]
 lemma ofNat_mem [AddSubmonoidWithOneClass S R] (s : S) (n : ℕ) [n.AtLeastTwo] :

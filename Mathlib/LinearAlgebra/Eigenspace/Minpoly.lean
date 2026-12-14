@@ -53,7 +53,7 @@ variable {R : Type v} {M : Type w} [CommRing R] [AddCommGroup M] [Module R M] {f
 theorem aeval_apply_of_hasEigenvector (h : f.HasEigenvector μ x) :
     aeval f p x = p.eval μ • x := by
   refine p.induction_on ?_ ?_ ?_
-  · intro a; simp [Module.algebraMap_end_apply]
+  · intro a; simp
   · intro p q hp hq; simp [hp, hq, add_smul]
   · intro n a hna
     rw [mul_comm, pow_succ', mul_assoc, map_mul, mul_apply_eq_comp, mul_comm, hna]

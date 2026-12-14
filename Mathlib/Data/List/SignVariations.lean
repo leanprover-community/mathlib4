@@ -69,7 +69,7 @@ lemma signVariations_zero_cons (l : List α) :
 @[simp]
 lemma signVariations_filter_ne_zero (l : List α) :
     signVariations (l.filter (fun x => !decide (x = 0))) = signVariations l := by
-  simp [signVariations, filter_map, Function.comp_def, sign_eq_zero_iff]
+  simp [signVariations, filter_map, Function.comp_def]
 
 /-- A zero entry in second position does not change the sign variations. -/
 @[simp]
@@ -119,7 +119,7 @@ lemma signVariations_map_sign (l : List α) : signVariations (l.map sign) = sign
 lemma signVariations_cons_replicate_zero_append (a : α) (n : ℕ) (l : List α) :
     signVariations (a :: (replicate n 0 ++ l)) = signVariations (a :: l) := by
   have h : ((replicate n (0 : α) ++ l).map sign).filter (· ≠ 0) = (l.map sign).filter (· ≠ 0) := by
-    simp [filter_append]
+    simp
   simp only [signVariations, map_cons, filter_cons, h]
 
 /-- A list whose only nonzero entry is the head has no sign variations. -/

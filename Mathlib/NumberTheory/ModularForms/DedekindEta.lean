@@ -154,7 +154,7 @@ lemma logDeriv_qParam (h : ℝ) (z : ℂ) : logDeriv (𝕢 h) z = 2 * π * I / h
     ext
     grind [Periodic.qParam]
   rw [this, logDeriv_comp (by fun_prop) (by fun_prop), deriv_const_mul_id]
-  simp [logDeriv_exp]
+  simp
 
 lemma summable_logDeriv_one_sub_eta_q {z : ℂ} (hz : z ∈ ℍₒ) :
     Summable fun i ↦ logDeriv (1 - eta_q i ·) z := by

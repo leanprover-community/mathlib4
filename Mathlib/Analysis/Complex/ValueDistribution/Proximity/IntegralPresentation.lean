@@ -116,7 +116,7 @@ lemma integrable_integral_norm_cartanKernel (h : Meromorphic f) :
         _ ≤ log⁺ ‖f (circleMap 0 R β)‖ + log⁺ ‖-circleMap 0 1 α‖ + log 2 :=
           posLog_norm_add_le (f (circleMap 0 R β)) (-circleMap 0 1 α)
         _ = log⁺ ‖f (circleMap 0 R β)‖ + log 2 := by
-          simp [norm_circleMap_zero, add_comm]
+          simp [add_comm]
     rwa [integral_const, smul_eq_mul, mul_comm, measureReal_restrict_apply_univ,
       mul_comm, volume_real_Ioc_of_le two_pi_pos.le, sub_zero] at this
   exact Integrable.congr ((h_int_Term1.const_mul 2).sub (h_int_posLog.const_mul (2 * π)))

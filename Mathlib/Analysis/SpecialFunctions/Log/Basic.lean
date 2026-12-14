@@ -182,7 +182,7 @@ lemma lt_exp_of_log_lt (h : log x < y) : x < exp y := by
 
 theorem log_pos_iff (hx : 0 ≤ x) : 0 < log x ↔ 1 < x := by
   rcases hx.eq_or_lt with (rfl | hx)
-  · simp [zero_le_one]
+  · simp
   rw [← log_one]
   exact log_lt_log_iff zero_lt_one hx
 
@@ -217,7 +217,7 @@ theorem log_nonneg (hx : 1 ≤ x) : 0 ≤ log x :=
 
 theorem log_nonpos_iff (hx : 0 ≤ x) : log x ≤ 0 ↔ x ≤ 1 := by
   rcases hx.eq_or_lt with (rfl | hx)
-  · simp [zero_le_one]
+  · simp
   rw [← not_lt, log_pos_iff hx.le, not_lt]
 
 @[bound]

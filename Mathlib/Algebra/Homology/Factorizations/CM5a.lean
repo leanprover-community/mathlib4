@@ -166,7 +166,7 @@ lemma quasiIsoAt_π (i : ℤ) (hi : i ≤ n₀ := by lia) :
         (isZero_single_obj_X (.up ℤ) _ _ _ (by lia))).eq_of_src _ _
     refine ⟨homologyMap (σ K L n₁) i, ?_, ?_⟩
     · simp [← homologyMap_id, ← biprod.total, homologyMap_comp, this]
-    · simp [← homologyMap_comp, homologyMap_id]
+    · simp [← homologyMap_comp]
 
 variable (hf : ∀ i ≤ n₀, QuasiIsoAt f i)
 

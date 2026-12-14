@@ -437,13 +437,13 @@ theorem mul_X_comp : (p * X).comp r = p.comp r * r := by
 theorem X_pow_comp {k : ℕ} : (X ^ k).comp p = p ^ k := by
   induction k with
   | zero => simp
-  | succ k ih => simp [pow_succ, mul_X_comp, ih]
+  | succ k ih => simp [pow_succ, ih]
 
 @[simp]
 theorem mul_X_pow_comp {k : ℕ} : (p * X ^ k).comp r = p.comp r * r ^ k := by
   induction k with
   | zero => simp
-  | succ k ih => simp [ih, pow_succ, ← mul_assoc, mul_X_comp]
+  | succ k ih => simp [ih, pow_succ, ← mul_assoc]
 
 @[simp]
 theorem C_mul_comp : (C a * p).comp r = C a * p.comp r := by
@@ -629,7 +629,7 @@ theorem eval_pow (n : ℕ) : (p ^ n).eval x = p.eval x ^ n :=
 @[simp]
 theorem eval_comp : (p.comp q).eval x = p.eval (q.eval x) := by
   induction p using Polynomial.induction_on' with
-  | add r s hr hs => simp [add_comp, hr, hs]
+  | add r s hr hs => simp [hr, hs]
   | monomial n a => simp
 
 lemma isRoot_comp {R} [CommSemiring R] {p q : R[X]} {r : R} :

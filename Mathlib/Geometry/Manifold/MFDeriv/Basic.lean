@@ -432,7 +432,7 @@ theorem mdifferentiable_iff :
           DifferentiableOn 𝕜 (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
             ((extChartAt I x).target ∩
               (extChartAt I x).symm ⁻¹' f ⁻¹' (extChartAt I' y).source) := by
-  simp [← mdifferentiableOn_univ, mdifferentiableOn_iff, continuousOn_univ]
+  simp [← mdifferentiableOn_univ, mdifferentiableOn_iff]
 
 /-- One can reformulate smoothness as continuity and smoothness in any extended chart in the
 target. -/
@@ -441,7 +441,7 @@ theorem mdifferentiable_iff_target :
       Continuous f ∧ ∀ y : M',
         MDiff[f ⁻¹' (extChartAt I' y).source] (extChartAt I' y ∘ f) := by
   rw [← mdifferentiableOn_univ, mdifferentiableOn_iff_target]
-  simp [continuousOn_univ]
+  simp
 
 end IsManifold
 

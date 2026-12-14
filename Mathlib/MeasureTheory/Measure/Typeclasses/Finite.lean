@@ -234,13 +234,13 @@ theorem abs_measureReal_sub_le_measureReal_symmDiff [IsFiniteMeasure μ]
   abs_measureReal_sub_le_measureReal_symmDiff' hs ht (by finiteness) (by finiteness)
 
 instance {s : Finset ι} {μ : ι → Measure α} [∀ i, IsFiniteMeasure (μ i)] :
-    IsFiniteMeasure (∑ i ∈ s, μ i) where measure_univ_lt_top := by simp [measure_lt_top]
+    IsFiniteMeasure (∑ i ∈ s, μ i) where measure_univ_lt_top := by simp
 
 instance [Finite ι] {μ : ι → Measure α} [∀ i, IsFiniteMeasure (μ i)] :
     IsFiniteMeasure (.sum μ) where
   measure_univ_lt_top := by
     cases nonempty_fintype ι
-    simp [measure_lt_top]
+    simp
 
 end IsFiniteMeasure
 

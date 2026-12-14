@@ -516,7 +516,7 @@ theorem comap_exp_nhds_zero : comap exp (𝓝 0) = comap re atBot :=
 
 theorem comap_exp_nhdsNE : comap exp (𝓝[≠] 0) = comap re atBot := by
   have : (exp ⁻¹' {0})ᶜ = Set.univ := eq_univ_of_forall exp_ne_zero
-  simp [nhdsWithin, comap_exp_nhds_zero, this]
+  simp [nhdsWithin, this]
 
 theorem tendsto_exp_nhds_zero_iff {α : Type*} {l : Filter α} {f : α → ℂ} :
     Tendsto (fun x => exp (f x)) l (𝓝 0) ↔ Tendsto (fun x => re (f x)) l atBot := by

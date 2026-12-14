@@ -142,7 +142,7 @@ lemma ofCoconeObjIso_inv_naturality (i₁ i₂ : J) (hi : i₁ ≤ i₂) (hi₂ 
       (ofCocone c).map (homOfLE hi : (⟨i₁, Set.mem_Iic.mpr (hi.trans hi₂.le)⟩ : Set.Iic _) ⟶
         ⟨i₂, Set.mem_Iic.mpr hi₂.le⟩) =
       F.map (homOfLE hi) ≫ (ofCoconeObjIso c i₂ hi₂).inv := by
- simp [Eq.comm, Iso.comp_inv_eq, Category.assoc, ofCoconeObjIso_hom_naturality]
+ simp [Eq.comm, Iso.comp_inv_eq, ofCoconeObjIso_hom_naturality]
 
 /-- The isomorphism expressing that `ofCocone c` extends the functor `F`
 when `c : Cocone F`. -/

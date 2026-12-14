@@ -284,8 +284,8 @@ instance {FV : V → V → Type*} {CV : V → Type*} [∀ X Y, FunLike (FV X Y) 
     simpa using congr($(f.comm g) _)⟩
   ofHom f := ⟨ConcreteCategory.ofHom (C := V) f, fun g => ConcreteCategory.ext_apply fun x => by
     simpa [ConcreteCategory.hom_ofHom] using congr($(f.property g) x)⟩
-  hom_ofHom _ := by dsimp; ext; simp [ConcreteCategory.hom_ofHom]
-  ofHom_hom _ := by ext; simp [ConcreteCategory.ofHom_hom]
+  hom_ofHom _ := by dsimp; ext; simp
+  ofHom_hom _ := by ext; simp
   id_apply := ConcreteCategory.id_apply (C := V)
   comp_apply _ _ := ConcreteCategory.comp_apply (C := V) _ _
 

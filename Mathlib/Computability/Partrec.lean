@@ -151,7 +151,7 @@ theorem rfindOpt_mono {α} {f : ℕ → Option α} (H : ∀ {a m n}, m ≤ n →
     have h' := rfindOpt_dom.2 ⟨_, _, h⟩
     obtain ⟨k, hk⟩ := rfindOpt_spec ⟨h', rfl⟩
     have := (H (le_max_left _ _) h).symm.trans (H (le_max_right _ _) hk)
-    simp at this; simp [this, get_mem]⟩
+    simp at this; simp [this]⟩
 
 /-- `Nat.Partrec f` means that the partial function `f : ℕ →. ℕ` is partially recursive. -/
 protected inductive Partrec : (ℕ →. ℕ) → Prop
@@ -405,7 +405,7 @@ set_option backward.isDefEq.respectTransparency false in
 protected theorem bind {f : α →. β} {g : α → β →. σ} (hf : Partrec f) (hg : Partrec₂ g) :
     Partrec fun a => (f a).bind (g a) :=
   (hg.comp (Nat.Partrec.some.pair hf)).of_eq fun n => by
-    rcases e : decode (α := α) n <;> simp [Seq.seq, e, encodek]
+    rcases e : decode (α := α) n <;> simp [Seq.seq, e]
 
 theorem map {f : α →. β} {g : α → β → σ} (hf : Partrec f) (hg : Computable₂ g) :
     Partrec fun a => (f a).map (g a) := by
@@ -426,7 +426,7 @@ nonrec theorem comp {f : β →. σ} {g : α → β} (hf : Partrec f) (hg : Comp
     Partrec fun a => f (g a) :=
   (hf.comp hg).of_eq fun n => by
     simp only [PFun.coe_val, map_some, bind_eq_bind]
-    rcases e : decode (α := α) n with - | a <;> simp [encodek]
+    rcases e : decode (α := α) n with - | a <;> simp
 
 theorem nat_iff {f : ℕ →. ℕ} : Partrec f ↔ Nat.Partrec f := by simp [Partrec, map_id']
 
@@ -581,7 +581,7 @@ theorem bind_decode_iff {f : α → β → Option σ} :
         (Primrec.encdec.to_comp.comp snd) (const Option.none)
         ((ofOption (Computable.decode.comp snd)).map (hf.comp (fst.comp <| fst.comp fst) snd).to₂)
     refine this.of_eq fun a => ?_
-    simp; cases decode (α := β) a.2 <;> simp [encodek]⟩
+    simp; cases decode (α := β) a.2 <;> simp⟩
 
 theorem map_decode_iff {f : α → β → σ} :
     (Computable₂ fun a n => (decode (α := β) n).map (f a)) ↔ Computable₂ f := by
@@ -607,7 +607,7 @@ theorem option_casesOn {o : α → Option β} {f : α → σ} {g : α → β →
     @Computable _ σ _ _ fun a => Option.casesOn (o a) (f a) (g a) :=
   option_some_iff.1 <|
     (nat_casesOn (encode_iff.2 ho) (option_some_iff.2 hf) (map_decode_iff.2 hg)).of_eq fun a => by
-      cases o a <;> simp [encodek]
+      cases o a <;> simp
 
 theorem option_bind {f : α → Option β} {g : α → β → Option σ} (hf : Computable f)
     (hg : Computable₂ g) : Computable fun a => (f a).bind (g a) :=
@@ -693,7 +693,7 @@ theorem optionCasesOn_right {o : α → Option β} {f : α → σ} {g : α → �
     nat_casesOn_right (h := fun a n ↦ Part.bind (ofOption (decode n)) fun b ↦ g a b)
       (encode_iff.2 ho) hf.partrec <|
         ((@Computable.decode β _).comp snd).ofOption.bind (hg.comp (fst.comp fst) snd).to₂
-  this.of_eq fun a => by rcases o a with - | b <;> simp [encodek]
+  this.of_eq fun a => by rcases o a with - | b <;> simp
 
 theorem sumCasesOn_right {f : α → β ⊕ γ} {g : α → β → σ} {h : α → γ →. σ} (hf : Computable f)
     (hg : Computable₂ g) (hh : Partrec₂ h) :

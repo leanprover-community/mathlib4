@@ -120,7 +120,7 @@ instance [Star α] [TrivialStar α] : TrivialStar (Set α) where
   star_trivial s := by
     rw [← star_preimage]
     ext1
-    simp [star_trivial]
+    simp
 
 protected theorem star_inv [Group α] [StarMul α] (s : Set α) : s⁻¹⋆ = s⋆⁻¹ := by
   ext

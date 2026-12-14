@@ -91,20 +91,20 @@ theorem toMatrix_symm [DecidableEq m] [DecidableEq n] [Zero α] [One α] (f : m 
 theorem toMatrix_refl [DecidableEq n] [Zero α] [One α] :
     ((PEquiv.refl n).toMatrix : Matrix n n α) = 1 := by
   ext
-  simp [toMatrix_apply, Matrix.one_apply]
+  simp [Matrix.one_apply]
 
 @[simp]
 theorem toMatrix_toPEquiv_apply [DecidableEq n] [Zero α] [One α] (f : m ≃ n) (i) :
     f.toPEquiv.toMatrix i = Pi.single (f i) (1 : α) := by
   ext
-  simp [toMatrix_apply, Pi.single_apply, eq_comm]
+  simp [Pi.single_apply, eq_comm]
 
 @[simp]
 theorem transpose_toMatrix_toPEquiv_apply
     [DecidableEq m] [DecidableEq n] [Zero α] [One α] (f : m ≃ n) (j) :
     f.toPEquiv.toMatrixᵀ j = Pi.single (f.symm j) (1 : α) := by
   ext
-  simp [toMatrix_apply, Pi.single_apply, eq_comm, Equiv.eq_symm_apply]
+  simp [Pi.single_apply, eq_comm, Equiv.eq_symm_apply]
 
 theorem toMatrix_toPEquiv_mul [Fintype m] [DecidableEq m]
     [NonAssocSemiring α] (f : l ≃ m) (M : Matrix m n α) :

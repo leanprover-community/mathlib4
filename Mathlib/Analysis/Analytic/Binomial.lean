@@ -66,7 +66,7 @@ theorem binomialSeries_eq_ordinaryHypergeometricSeries {𝕂 : Type u} [Field �
     FormalMultilinearSeries.ofScalars_comp_neg_id]
   congr! with n
   rw [ordinaryHypergeometricCoefficient,
-    mul_inv_cancel_right₀ (by simp [ascPochhammer_eval_eq_zero_iff]; grind)]
+    mul_inv_cancel_right₀ (by simp; grind)]
   simp only [Ring.choose_eq_smul, Polynomial.descPochhammer_smeval_eq_ascPochhammer,
     Polynomial.ascPochhammer_smeval_cast, Polynomial.ascPochhammer_smeval_eq_eval,
     ascPochhammer_eval_neg_eq_descPochhammer, descPochhammer_eval_eq_ascPochhammer]
@@ -177,7 +177,7 @@ theorem one_div_sub_pow_hasFPowerSeriesOnBall_zero (a : ℕ) {z : ℂ} (hz : z �
   have := one_div_one_sub_pow_hasFPowerSeriesOnBall_zero a
   rw [← map_zero (z⁻¹ • 1 : ℂ →L[ℂ] ℂ)] at this
   have := this.compContinuousLinearMap
-  have H : 1 / ‖(z⁻¹ • 1 : ℂ →L[ℂ] ℂ)‖ₑ = ‖z‖ₑ := by simp [eNorm_smul, eNorm_inv, hz]
+  have H : 1 / ‖(z⁻¹ • 1 : ℂ →L[ℂ] ℂ)‖ₑ = ‖z‖ₑ := by simp [eNorm_smul, hz]
   simp only [one_div, FunLike.coe_smul, H, Function.comp_def] at this
   convert (this.const_smul (c := (z ^ (a + 1))⁻¹)).congr ?_
   · ext n
@@ -223,7 +223,7 @@ lemma one_div_sub_sq_sub_one_div_sq_hasFPowerSeriesOnBall_zero (w x : ℂ) (hw :
       using (one_div_sub_sq_hasFPowerSeriesOnBall_zero
         (z := w - x) (by simp [sub_eq_zero, hw])).comp_sub x
   · convert hasFPowerSeriesOnBall_const.mono _ le_top
-    · ext (_ | _) <;> simp [zpow_ofNat]
+    · ext (_ | _) <;> simp
     · simpa [sub_eq_zero]
 
 end Complex

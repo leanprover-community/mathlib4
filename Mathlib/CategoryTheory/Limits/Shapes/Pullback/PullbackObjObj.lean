@@ -431,7 +431,7 @@ def mapArrowLeft (sq : f₁' ⟶ f₁) :
       goal without the `simp`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
       proof was: `by simp only [id_obj, Category.assoc]; grind [sq.w, sq₁₃.isPullback.w]` -/
-      simp [Arrow.mk_right]; grind [sq.w, sq₁₃.isPullback.w])
+      simp; grind [sq.w, sq₁₃.isPullback.w])
   w := by
     apply PullbackObjObj.hom_ext
     · simp [← NatTrans.comp_app, ← map_comp, ← op_comp]
@@ -476,7 +476,7 @@ def mapArrowRight (sq : f₃ ⟶ f₃') :
       goal without the `simp`. It is not yet clear whether this is due to defeq abuse in
       Mathlib or a problem in the new canonicalizer; a minimization would help. The original
       proof was: `by grind [sq.w, sq₁₃.isPullback.w]` -/
-      simp [Arrow.mk_right]; grind [sq.w, sq₁₃.isPullback.w])
+      simp; grind [sq.w, sq₁₃.isPullback.w])
   w := by
     apply PullbackObjObj.hom_ext
     all_goals simp [← Functor.map_comp]
@@ -575,7 +575,7 @@ def adj (adj₂ : F ⊣₂ G) (X₁ : Arrow C₁) [HasPullbacks C₂] [HasPushou
     · simp [← homEquiv_symm_naturality_two, ← homEquiv_symm_naturality_three]
   left_triangle_components _ := by
     ext
-    · apply pushout.hom_ext <;> simp [← homEquiv_symm_naturality_two, ofHasPushout_pt]
+    · apply pushout.hom_ext <;> simp [← homEquiv_symm_naturality_two]
     · simp [← homEquiv_symm_naturality_two]
   right_triangle_components _ := by
     ext

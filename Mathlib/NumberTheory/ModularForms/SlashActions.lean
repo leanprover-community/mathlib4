@@ -176,12 +176,12 @@ theorem SL_smul_slash {α : Type*} [SMul α ℂ] [IsScalarTower α ℂ ℂ]
     (k : ℤ) (A : SL(2, ℤ)) (f : ℍ → ℂ) (c : α) :
     (c • f) ∣[k] A = c • f ∣[k] A := by
   ext τ : 1
-  simp [SL_slash_apply, Pi.smul_apply, smul_mul_assoc]
+  simp [SL_slash_apply, smul_mul_assoc]
 
 theorem is_invariant_const (A : SL(2, ℤ)) (x : ℂ) :
     Function.const ℍ x ∣[(0 : ℤ)] A = Function.const ℍ x := by
   funext
-  simp [SL_slash, slash_def, σ, zero_lt_one]
+  simp [SL_slash, slash_def, σ]
 
 /-- The constant function 1 is invariant under any element of `SL(2, ℤ)`. -/
 theorem is_invariant_one (A : SL(2, ℤ)) : (1 : ℍ → ℂ) ∣[(0 : ℤ)] A = (1 : ℍ → ℂ) :=

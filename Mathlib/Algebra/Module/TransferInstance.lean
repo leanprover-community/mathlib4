@@ -51,7 +51,7 @@ variable (R) in
 /-- Transfer `Module` across an `Equiv` -/
 protected abbrev module : Module R α where
   __ := e.distribMulAction R
-  zero_smul := by simp [e.smul_def, zero_smul]
+  zero_smul := by simp [e.smul_def]
   add_smul := by simp [e.smul_def, add_smul]
 
 variable (R) in

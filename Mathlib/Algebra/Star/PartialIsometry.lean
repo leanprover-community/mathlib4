@@ -68,7 +68,7 @@ end map
 
 @[simp] lemma _root_.isStarPartialIsometry_neg_iff [NonUnitalNonAssocRing R] [StarAddMonoid R] :
     IsStarPartialIsometry (-x) ↔ IsStarPartialIsometry x := by
-  simp [isStarPartialIsometry_iff, star_neg, neg_mul]
+  simp [isStarPartialIsometry_iff]
 
 protected alias ⟨_, neg⟩ := isStarPartialIsometry_neg_iff
 

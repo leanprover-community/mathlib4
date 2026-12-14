@@ -268,7 +268,7 @@ theorem orderOf_eq_one_iff : orderOf x = 1 ↔ x = 1 := by
 lemma pow_mod_orderOf (x : G) (n : ℕ) : x ^ (n % orderOf x) = x ^ n :=
   calc
     x ^ (n % orderOf x) = x ^ (n % orderOf x + orderOf x * (n / orderOf x)) := by
-        simp [pow_add, pow_mul, pow_orderOf_eq_one]
+        simp [pow_add, pow_mul]
     _ = x ^ n := by rw [Nat.mod_add_div]
 
 @[to_additive]
@@ -806,7 +806,7 @@ end Subgroup
 lemma zpow_mod_orderOf (x : G) (z : ℤ) : x ^ (z % (orderOf x : ℤ)) = x ^ z :=
   calc
     x ^ (z % (orderOf x : ℤ)) = x ^ (z % orderOf x + orderOf x * (z / orderOf x) : ℤ) := by
-        simp [zpow_add, zpow_mul, pow_orderOf_eq_one]
+        simp [zpow_add, zpow_mul]
     _ = x ^ z := by rw [Int.emod_add_mul_ediv]
 
 @[to_additive (attr := simp) zsmul_smul_addOrderOf]
@@ -1437,7 +1437,7 @@ theorem orderOf_apply_dvd_orderOf : ∀ i, orderOf (x i) ∣ orderOf x :=
 protected theorem IsOfFinOrder.pi [Finite ι] : (∀ i, IsOfFinOrder (x i)) → IsOfFinOrder x := by
   have := Fintype.ofFinite ι
   simp only [← orderOf_ne_zero_iff, Pi.orderOf]
-  simp [Finset.lcm_eq_zero_iff]
+  simp
 
 end Pi
 

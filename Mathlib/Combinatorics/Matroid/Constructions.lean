@@ -50,7 +50,7 @@ def emptyOn (α : Type*) : Matroid α where
   E := ∅
   IsBase := (· = ∅)
   Indep := (· = ∅)
-  indep_iff' := by simp [subset_empty_iff]
+  indep_iff' := by simp
   exists_isBase := ⟨∅, rfl⟩
   isBase_exchange := by rintro _ _ rfl; simp
   maximality := by rintro _ _ _ rfl -; exact ⟨∅, by simp [Maximal]⟩
@@ -64,7 +64,7 @@ def emptyOn (α : Type*) : Matroid α where
 
 theorem ground_eq_empty_iff : (M.E = ∅) ↔ M = emptyOn α := by
   simp only [emptyOn, ext_iff_indep, iff_self_and]
-  exact fun h ↦ by simp [h, subset_empty_iff]
+  exact fun h ↦ by simp [h]
 
 @[simp] theorem emptyOn_dual_eq : (emptyOn α)✶ = emptyOn α := by
   rw [← ground_eq_empty_iff]; rfl

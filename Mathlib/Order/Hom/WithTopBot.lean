@@ -307,7 +307,7 @@ lemma withTopWithBot_apply (f : LatticeHom α β) (a : WithTop <| WithBot α) :
 
 @[to_dual (attr := simp)]
 theorem withTopWithBot_id : (LatticeHom.id α).withTopWithBot = BoundedLatticeHom.id _ :=
-  DFunLike.coe_injective <| by simp [WithTop.map_id, WithBot.map_id]
+  DFunLike.coe_injective <| by simp
 
 @[to_dual (attr := simp)]
 theorem withTopWithBot_comp (f : LatticeHom β γ) (g : LatticeHom α β) :

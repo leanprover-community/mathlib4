@@ -78,7 +78,7 @@ def map {x₀ x₁ : X _⦋0⦌₂} (e : Edge x₀ x₁) (f : X ⟶ Y) :
 lemma map_id (x : X _⦋0⦌₂) (f : X ⟶ Y) :
     (Edge.id x).map f = Edge.id (f.app _ x) := by
   ext
-  simp [NatTrans.naturality_apply]
+  simp
 
 instance [Subsingleton (X _⦋1⦌₂)] {x y : X _⦋0⦌₂} :
     Subsingleton (X.Edge x y) where

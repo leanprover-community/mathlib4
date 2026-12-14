@@ -136,7 +136,7 @@ lemma Limits.CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements {f :
     obtain ⟨A', π, hπ, x₁, fac⟩ := h y hy
     exact ⟨A', π, hπ, x₁, fac⟩
   · rintro ⟨A', π, hπ, x, fac⟩
-    simp [← cancel_epi π, reassoc_of% fac, condition]
+    simp [← cancel_epi π, reassoc_of% fac]
 
 lemma ShortComplex.liftCycles_comp_homologyπ_eq_zero_iff_up_to_refinements
     {A : C} (x₂ : A ⟶ S.X₂) (hx₂ : x₂ ≫ S.g = 0) :
@@ -162,7 +162,7 @@ lemma ShortComplex.comp_homologyπ_eq_zero_iff_up_to_refinements
     z₂ ≫ S.homologyπ = 0 ↔
       ∃ (A' : C) (π : A' ⟶ A) (_ : Epi π) (x₁ : A' ⟶ S.X₁), π ≫ z₂ = x₁ ≫ S.toCycles := by
   obtain ⟨x₂, hx₂, rfl⟩ : ∃ (x₂ : A ⟶ S.X₂) (hx₂ : x₂ ≫ S.g = 0), z₂ = S.liftCycles x₂ hx₂ :=
-    ⟨z₂ ≫ S.iCycles, by simp, by simp [← cancel_mono S.iCycles, liftCycles_i]⟩
+    ⟨z₂ ≫ S.iCycles, by simp, by simp [← cancel_mono S.iCycles]⟩
   simp [liftCycles_comp_homologyπ_eq_zero_iff_up_to_refinements, ← cancel_mono S.iCycles]
 
 lemma ShortComplex.comp_homologyπ_eq_iff_up_to_refinements

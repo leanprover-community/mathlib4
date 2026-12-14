@@ -126,7 +126,7 @@ variable {A} [IsMulCommutative A] (f : G →* A)
 theorem commutator_le_ker : commutator G ≤ f.ker := by
   rw [commutator_eq_closure, Subgroup.closure_le]
   rintro x ⟨p, q, rfl⟩
-  simp [MonoidHom.mem_ker, mul_comm' (f p) (f q), commutatorElement_def]
+  simp [mul_comm' (f p) (f q), commutatorElement_def]
 
 /-- If `f : G → A` is a group homomorphism to an abelian group, then `lift f` is the unique map
 from the abelianization of `G` to `A` that factors through `f`. -/

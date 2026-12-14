@@ -43,7 +43,7 @@ def range : AffineSubspace R P₂ where
   smul_vsub_vadd_mem' := by
     simp only [Set.mem_range, forall_exists_index]
     intro c _ _ _ x₁ h₁ x₂ h₂ x₃ h₃
-    exact ⟨c • (x₁ -ᵥ x₂) +ᵥ x₃, by simp [map_vadd, ← h₁, ← h₂, ← h₃]⟩
+    exact ⟨c • (x₁ -ᵥ x₂) +ᵥ x₃, by simp [← h₁, ← h₂, ← h₃]⟩
 
 /-- The range of an affine map is nonempty. -/
 instance instNonemptyRange : Nonempty (range f) :=

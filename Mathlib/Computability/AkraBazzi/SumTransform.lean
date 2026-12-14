@@ -567,7 +567,7 @@ variable {g} {a} {b}
 
 lemma asympBound_def' {α} [Fintype α] (a b : α → ℝ) {n : ℕ} :
     asympBound g a b n = n ^ p a b * (1 + (∑ u ∈ range n, g u / u ^ (p a b + 1))) := by
-  simp [asympBound_def, sumTransform, mul_add, mul_one]
+  simp [asympBound_def, sumTransform, mul_add]
 
 section
 include R

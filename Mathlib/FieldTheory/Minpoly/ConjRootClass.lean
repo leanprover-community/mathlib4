@@ -93,7 +93,7 @@ open scoped Pointwise in
 @[simp]
 theorem carrier_neg (c : ConjRootClass K L) : carrier (-c) = - carrier c := by
   ext
-  simp [mem_carrier, ← mk_neg, neg_eq_iff_eq_neg]
+  simp [← mk_neg, neg_eq_iff_eq_neg]
 
 theorem exists_mem_carrier_add_eq_zero (x y : ConjRootClass K L) :
     (∃ a ∈ x.carrier, ∃ b ∈ y.carrier, a + b = 0) ↔ x = -y := by

@@ -347,7 +347,7 @@ theorem edist_integral_le_lintegral_edist
   exact ENNReal.ofReal_le_of_le_toReal (dist_integral_le_lintegral_edist hf hg)
 
 theorem integral_eq_zero_of_ae {f : α → G} (hf : f =ᵐ[μ] 0) : ∫ a, f a ∂μ = 0 := by
-  simp [integral_congr_ae hf, integral_zero]
+  simp [integral_congr_ae hf]
 
 theorem frequently_ae_ne_zero_of_integral_ne_zero {f : α → G}
     (h : ∫ a, f a ∂μ ≠ 0) : ∃ᶠ a in ae μ, f a ≠ 0 :=
@@ -952,7 +952,7 @@ variable {H : Type*} [NormedAddCommGroup H]
 theorem L1.norm_eq_integral_norm (f : α →₁[μ] H) : ‖f‖ = ∫ a, ‖f a‖ ∂μ := by
   simp only [eLpNorm, eLpNorm'_eq_lintegral_eNorm, ENNReal.toReal_one, ENNReal.rpow_one,
     Lp.norm_def, Lp.aestronglyMeasurable f, ite_eq_left, ENNReal.one_ne_top, one_ne_zero, div_one]
-  rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall (by simp [norm_nonneg]))
+  rw [integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall (by simp))
       (Lp.aestronglyMeasurable f).norm]
   simp
 
@@ -1005,7 +1005,7 @@ theorem integral_const (c : E) : ∫ _ : α, c ∂μ = μ.real univ • c := by
   · simp only [integral_eq_setToFun]
     exact setToFun_const (dominatedFinMeasAdditive_weightedSMul _) _
   by_cases hc : c = 0
-  · simp [hc, integral_zero]
+  · simp [hc]
   · simp [measureReal_def, (integrable_const_iff_isFiniteMeasure hc).not.2 hμ,
       integral_undef, MeasureTheory.not_isFiniteMeasure_iff.mp hμ]
 

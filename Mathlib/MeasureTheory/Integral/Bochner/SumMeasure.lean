@@ -210,7 +210,7 @@ theorem integral_fintype [Fintype X] (hf : Integrable f μ) :
     ∫ x, f x ∂μ = ∑ x, μ.real {x} • f x := by
   -- NB: Integrable f does not follow from Fintype, because the measure itself could be non-finite
   rw [← setIntegral_finset .univ, Finset.coe_univ, Measure.restrict_univ]
-  simp [Finset.coe_univ, hf]
+  simp [hf]
 
 @[simp] lemma integral_count [Fintype X] (f : X → E) :
     ∫ x, f x ∂.count = ∑ a, f a := by simp [integral_fintype]

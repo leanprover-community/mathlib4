@@ -70,7 +70,7 @@ def Presheaf.χ (m : F ⟶ G) : G ⟶ Functor.sieves C where
   app X := ↾fun x ↦ ⟨fun Y f => ∃ a, G.map f.op x = m.app (.op Y) a, by
     intro Y Z f ⟨a, ha⟩ g
     use F.map g.op a
-    simp [ha, NatTrans.naturality_apply]⟩
+    simp [ha]⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma Presheaf.comp_χ_eq (m : F ⟶ G) : m ≫ Presheaf.χ m =

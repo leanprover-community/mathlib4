@@ -257,7 +257,7 @@ theorem not_isField_of_isSquare_discr [NeZero (2 : K)] {a b : K}
   intro hfield
   let := hfield.toField
   have : (⟨r, -1⟩ : QuadraticAlgebra K a b) ∈ nonZeroDivisors (QuadraticAlgebra K a b) := by
-    simp [mem_nonZeroDivisors_iff_ne_zero, QuadraticAlgebra.ext_iff]
+    simp [QuadraticAlgebra.ext_iff]
   rw [← norm_mem_nonZeroDivisors_iff, show norm ⟨r, -1⟩ = 0 by rw [norm_def]; grind] at this
   exact zero_notMem_nonZeroDivisors this
 
@@ -303,14 +303,14 @@ def algEquivProdOfDiscrSq (hd : discr a b = s ^ 2) (hs : s ≠ 0) :
     (changeGeneratorEquiv _ 0 1 0 (by simp [hd]) (by simp)).symm.trans
     { (lift ⟨(s, -s), by ext <;> simp <;> ring⟩ : QuadraticAlgebra K (s ^ 2) 0 →ₐ[K] K × K) with
       invFun p := ⟨2⁻¹ * (p.1 + p.2), 2⁻¹ * (p.1 - p.2) / s⟩
-      left_inv _ := by ext <;> simp [lift_apply_apply] <;> field_simp <;> ring
-      right_inv _ := by ext <;> simp [lift_apply_apply] <;> field_simp <;> ring }
+      left_inv _ := by ext <;> simp <;> field_simp <;> ring
+      right_inv _ := by ext <;> simp <;> field_simp <;> ring }
 
 @[simp]
 theorem algEquivProdOfDiscrSq_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0)
     (z : QuadraticAlgebra K a b) :
     algEquivProdOfDiscrSq hd hs z = (z.re + (b + s) / 2 * z.im, z.re + (b - s) / 2 * z.im) := by
-  ext <;> simp [algEquivProdOfDiscrSq, lift_apply_apply] <;> ring
+  ext <;> simp [algEquivProdOfDiscrSq] <;> ring
 
 @[simp]
 theorem algEquivProdOfDiscrSq_symm_apply (hd : discr a b = s ^ 2) (hs : s ≠ 0) (p : K × K) :

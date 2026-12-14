@@ -106,7 +106,7 @@ theorem support_update [DecidableEq α] [DecidableEq M] :
 @[deprecated Finsupp.update_apply +typeChanged (since := "2026-07-04")]
 theorem coeff_update_apply [DecidableEq α] :
     (f.update a b).coeff a' = if a' = a then b else f.coeff a' := by
-  simp [coeff_update, Function.update_apply]
+  simp [Function.update_apply]
 
 @[deprecated Finsupp.update_apply +typeChanged (since := "2026-07-04")]
 theorem coeff_update_same : (f.update a b).coeff a = b := by
@@ -124,7 +124,7 @@ theorem update_eq_erase_add_single : f.update a b = f.erase a + single a b := by
 
 @[simp]
 theorem update_zero_eq_erase : f.update a 0 = f.erase a := by
-  classical ext; simp [coeff_erase_apply, Finsupp.erase_apply, Function.update_apply]
+  classical ext; simp [Finsupp.erase_apply, Function.update_apply]
 
 end update
 

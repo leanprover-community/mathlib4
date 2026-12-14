@@ -33,7 +33,7 @@ lemma intervalIntegral_pow_mul_exp_neg_le {k : ℕ} {M c : ℝ} (hM : 0 ≤ M) (
   rw [intervalIntegral.integral_of_le hM]
   calc ∫ x in Ioc (0 : ℝ) M, x ^ k * rexp (-(c * x))
     _ = ∫ x in Ioc (0 : ℝ) M, x ^ ((↑k + 1 : ℝ) - 1) * rexp (-(c * x)) := by
-        simp [add_sub_cancel_right, rpow_natCast]
+        simp
     _ ≤ ∫ x in Ioi (0 : ℝ), x ^ ((↑k + 1 : ℝ) - 1) * rexp (-(c * x)) := by
         apply setIntegral_mono_set hint _ Ioc_subset_Ioi_self.eventuallySubset
         filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx

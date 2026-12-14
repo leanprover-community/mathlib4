@@ -87,7 +87,7 @@ theorem continuousWithinAt_Ioi_iff_Ici {a : α} {f : α → β} :
 @[to_dual]
 theorem continuousWithinAt_inter_Ioi_iff_Ici {a : α} {f : α → β} {s : Set α} :
     ContinuousWithinAt f (s ∩ Ioi a) a ↔ ContinuousWithinAt f (s ∩ Ici a) a := by
-  simp [← Ici_sdiff_left, ← inter_sdiff_assoc, continuousWithinAt_sdiff_self]
+  simp [← Ici_sdiff_left, ← inter_sdiff_assoc]
 
 end PartialOrder
 

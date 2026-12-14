@@ -31,7 +31,7 @@ section CommMonoidWithZero
 variable [CommMonoidWithZero M₀] {s : Multiset M₀}
 
 lemma prod_eq_zero (h : (0 : M₀) ∈ s) : s.prod = 0 := by
-  rcases Multiset.exists_cons_of_mem h with ⟨s', hs'⟩; simp [hs', Multiset.prod_cons]
+  rcases Multiset.exists_cons_of_mem h with ⟨s', hs'⟩; simp [hs']
 
 variable [NoZeroDivisors M₀] [Nontrivial M₀] {s : Multiset M₀}
 

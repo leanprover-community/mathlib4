@@ -170,7 +170,7 @@ lemma charFun_eq_fourierIntegral' (t : E) :
     fourierChar_apply', Pi.ofNat_apply, Circle.smul_def, Circle.coe_exp, ofReal_mul, ofReal_ofNat,
     ofReal_inv, smul_eq_mul, mul_one]
   congr with x
-  rw [← mul_assoc, mul_inv_cancel₀ (by simp [pi_ne_zero]), one_mul]
+  rw [← mul_assoc, mul_inv_cancel₀ (by simp), one_mul]
 
 lemma norm_charFun_le (t : E) : ‖charFun μ t‖ ≤ μ.real Set.univ := by
   rw [charFun_eq_fourierIntegral]
@@ -287,7 +287,7 @@ lemma charFun_prod {μ : Measure E} {ν : Measure F} [SFinite μ] [SFinite ν]
       charFun μ (ofLp t).1 * charFun ν (ofLp t).2 := by
   simp_rw [charFun, prod_inner_apply, ← MeasurableEquiv.coe_toLp, ← integral_prod_mul,
     integral_map_equiv]
-  simp [ofReal_add, add_mul, Complex.exp_add]
+  simp [add_mul, Complex.exp_add]
 
 variable [CompleteSpace E] [CompleteSpace F] [SecondCountableTopology E] [SecondCountableTopology F]
     [BorelSpace E] [BorelSpace F]
@@ -316,7 +316,7 @@ lemma charFun_pi {μ : (i : ι) → Measure (E i)} [∀ i, SigmaFinite (μ i)] (
     charFun ((Measure.pi μ).map (toLp 2)) t = ∏ i, charFun (μ i) (t i) := by
   simp_rw [charFun, PiLp.inner_apply, ← MeasurableEquiv.coe_toLp, ← integral_fintype_prod_eq_prod,
     integral_map_equiv]
-  simp [ofReal_sum, Finset.sum_mul, Complex.exp_sum]
+  simp [Finset.sum_mul, Complex.exp_sum]
 
 variable [∀ i, CompleteSpace (E i)] [∀ i, SecondCountableTopology (E i)] [∀ i, BorelSpace (E i)]
 

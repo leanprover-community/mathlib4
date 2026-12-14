@@ -244,7 +244,7 @@ theorem logb_nonpos_iff (hx : 0 < x) : logb b x ≤ 0 ↔ x ≤ 1 := by
 
 theorem logb_nonpos_iff' (hx : 0 ≤ x) : logb b x ≤ 0 ↔ x ≤ 1 := by
   rcases hx.eq_or_lt with (rfl | hx)
-  · simp [zero_le_one]
+  · simp
   exact logb_nonpos_iff hb hx
 
 theorem logb_nonpos (hx : 0 ≤ x) (h'x : x ≤ 1) : logb b x ≤ 0 :=
@@ -457,7 +457,7 @@ lemma tendsto_abs_logb_atTop (hb : b ≠ -1 ∧ b ≠ 0 ∧ b ≠ 1) :
   wlog hb₀ : 0 < b generalizing b
   · exact (this (b := -b) (by simp [hb, neg_eq_iff_eq_neg]) (by linarith +splitNe)).congr (by simp)
   wlog hb₁ : 1 < b generalizing b
-  · exact (this (b := b⁻¹) (by simp [hb, inv_eq_iff_eq_inv, inv_neg]) (by simpa)
+  · exact (this (b := b⁻¹) (by simp [hb, inv_eq_iff_eq_inv]) (by simpa)
       ((one_lt_inv₀ hb₀).2 (by linarith +splitNe))).congr (by simp)
   refine (tendsto_logb_atTop hb₁).congr' ?_
   filter_upwards [eventually_ge_atTop 1] with x hx₁

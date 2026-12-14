@@ -94,7 +94,7 @@ theorem IsSimpleModule.nontrivial [IsSimpleModule R M] : Nontrivial M :=
       have h : (⊥ : Submodule R M) ≠ ⊤ := bot_ne_top
       contrapose! h
       ext x
-      simp [Submodule.mem_bot, Submodule.mem_top, h x]⟩⟩
+      simp [h x]⟩⟩
 
 variable {m : Submodule R M} {N : Type*} [AddCommGroup N] {R S M}
 
@@ -128,7 +128,7 @@ theorem covBy_iff_quot_is_simple {A B : Submodule R M} (hAB : A ≤ B) :
     A ⋖ B ↔ IsSimpleModule R (B ⧸ Submodule.comap B.subtype A) := by
   set f : Submodule R B ≃o Set.Iic B := B.mapIic with hf
   rw [covBy_iff_coatom_Iic hAB, isSimpleModule_iff_isCoatom, ← OrderIso.isCoatom_iff f, hf]
-  simp [-OrderIso.isCoatom_iff, Submodule.map_comap_subtype, inf_eq_right.2 hAB]
+  simp [-OrderIso.isCoatom_iff, inf_eq_right.2 hAB]
 
 namespace IsSimpleModule
 

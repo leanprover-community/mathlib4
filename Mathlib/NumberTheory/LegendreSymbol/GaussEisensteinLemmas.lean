@@ -118,17 +118,17 @@ private theorem eisenstein_lemma_aux₁ (p : ℕ) [Fact p.Prime] [hp2 : Fact (p 
     _ = (∑ x ∈ Ico 1 (p / 2).succ, ((a * x : ℕ) : ZMod p).val : ℕ) +
         (∑ x ∈ Ico 1 (p / 2).succ, a * x / p : ℕ) := by
       simp only [val_natCast]
-      simp [sum_add_distrib, ← mul_sum, Nat.cast_add, Nat.cast_mul, Nat.cast_sum, hp2]
+      simp [sum_add_distrib, ← mul_sum, hp2]
     _ = _ :=
       congr_arg (· + _) <|
         calc
           ((∑ x ∈ Ico 1 (p / 2).succ, ((a * x : ℕ) : ZMod p).val : ℕ) : ZMod 2) =
               ∑ x ∈ Ico 1 (p / 2).succ, (((a * x : ZMod p).valMinAbs +
                 if (a * x : ZMod p).val ≤ p / 2 then 0 else p : ℤ) : ZMod 2) := by
-            simp only [(val_eq_ite_valMinAbs _).symm]; simp [Nat.cast_sum]
+            simp only [(val_eq_ite_valMinAbs _).symm]; simp
           _ = #{x ∈ Ico 1 (p / 2).succ | p / 2 < (a * x.cast : ZMod p).val} +
               (∑ x ∈ Ico 1 (p / 2).succ, (a * x.cast : ZMod p).valMinAbs.natAbs : ℕ) := by
-            simp [add_comm, sum_add_distrib, Finset.sum_ite, hp2, Nat.cast_sum]
+            simp [add_comm, sum_add_distrib, Finset.sum_ite, hp2]
           _ = _ := by
             rw [Finset.sum_eq_multiset_sum, Ico_map_valMinAbs_natAbs_eq_Ico_map_id p a hap, ←
               Finset.sum_eq_multiset_sum]

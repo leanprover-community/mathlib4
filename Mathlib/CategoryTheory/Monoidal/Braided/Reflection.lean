@@ -108,7 +108,7 @@ theorem isIso_tfae : List.TFAE
     -- and conclude.
     have : (adj.unit.app d) ⊗ₘ (adj.unit.app d') =
         (adj.unit.app d ▷ d') ≫ (((L ⋙ R).obj _) ◁ adj.unit.app d') := by
-      simp [← tensorHom_id, ← id_tensorHom, tensorHom_comp_tensorHom]
+      simp [← tensorHom_id, ← id_tensorHom]
     rw [this, map_comp]
     infer_instance
   tfae_have 4 → 1

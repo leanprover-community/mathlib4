@@ -79,7 +79,7 @@ lemma pushforwardSections_unitHomEquiv
         (unitToPushforwardObjUnit φ ≫ (pushforward φ).map f) := by
   ext X
   have := unitToPushforwardObjUnit_val_app_apply φ (X := X) 1
-  simp [this, map_one]
+  simp [this]
   rfl
 
 variable [(pushforward.{u} φ).IsRightAdjoint]

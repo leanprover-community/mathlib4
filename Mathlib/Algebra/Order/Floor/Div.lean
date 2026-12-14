@@ -149,7 +149,7 @@ variable [FloorDiv α β] {a : α}
 
 @[simp] lemma smul_floorDiv [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) (b : β) :
     a • b ⌊/⌋ a = b :=
-  eq_of_forall_le_iff <| by simp [smul_le_smul_iff_of_pos_left, ha]
+  eq_of_forall_le_iff <| by simp [ha]
 
 end FloorDiv
 
@@ -161,7 +161,7 @@ variable [CeilDiv α β] {a : α}
 
 @[simp] lemma smul_ceilDiv [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) (b : β) :
     a • b ⌈/⌉ a = b :=
-  eq_of_forall_ge_iff <| by simp [smul_le_smul_iff_of_pos_left, ha]
+  eq_of_forall_ge_iff <| by simp [ha]
 
 end CeilDiv
 
@@ -195,7 +195,7 @@ instance instCeilDiv : CeilDiv ℕ ℕ where
   ceilDiv_gc a ha b c := by
     simp [div_le_iff_le_mul_add_pred ha, add_assoc, tsub_add_cancel_of_le <| succ_le_iff.2 ha]
   ceilDiv_nonpos a ha b := by simp_rw [ha.antisymm <| zero_le _, Nat.div_zero]
-  zero_ceilDiv a := by cases a <;> simp [Nat.div_eq_zero_iff]
+  zero_ceilDiv a := by cases a <;> simp
 
 @[simp] lemma floorDiv_eq_div (a b : ℕ) : a ⌊/⌋ b = a / b := rfl
 lemma ceilDiv_eq_add_pred_div (a b : ℕ) : a ⌈/⌉ b = (a + b - 1) / b := rfl

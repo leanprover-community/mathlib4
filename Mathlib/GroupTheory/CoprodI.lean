@@ -326,7 +326,7 @@ theorem fstIdx_cons {i} (m : M i) (w : Word M) (hmw : w.fstIdx ≠ some i) (h1 :
 @[simp]
 theorem prod_cons (i) (m : M i) (w : Word M) (h1 : m ≠ 1) (h2 : w.fstIdx ≠ some i) :
     prod (cons m w h2 h1) = of m * prod w := by
-  simp [cons, prod, List.map_cons, List.prod_cons]
+  simp [cons, prod]
 
 section
 variable [∀ i, DecidableEq (M i)]
@@ -478,7 +478,7 @@ instance summandAction (i) : MulAction (M i) (Word M) where
     simp [equivPair]
   mul_smul m m' w := by
     dsimp +instances [instHSMul]
-    simp [mul_assoc, ← equivPair_symm, Equiv.apply_symm_apply]
+    simp [mul_assoc, ← equivPair_symm]
 
 instance : MulAction (CoprodI M) (Word M) :=
   MulAction.ofEndHom (lift fun _ => MulAction.toEndHom)

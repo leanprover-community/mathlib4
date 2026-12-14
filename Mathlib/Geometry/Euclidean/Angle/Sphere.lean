@@ -169,7 +169,7 @@ theorem IsTangentAt_of_angle_eq_pi_div_two {s : Sphere P} {p q : P} (h : ∠ q p
     simp [Sphere.mem_orthRadius_iff_inner_left, h_ortho]
   rw [affineSpan_le]
   have hp : p ∈ s.orthRadius p := by
-    simp [Sphere.self_mem_orthRadius]
+    simp
   simp_rw [Set.insert_subset_iff, Set.singleton_subset_iff]
   exact ⟨hp, hq⟩
 

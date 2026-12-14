@@ -166,7 +166,7 @@ theorem mgf_zero' : mgf X μ 0 = μ.real Set.univ := by
   simp only [mgf, zero_mul, exp_zero, integral_const, smul_eq_mul, mul_one]
 
 theorem mgf_zero [IsProbabilityMeasure μ] : mgf X μ 0 = 1 := by
-  simp [mgf_zero']
+  simp
 
 theorem cgf_zero' : cgf X μ 0 = log (μ.real Set.univ) := by simp only [cgf, mgf_zero']
 

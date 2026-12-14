@@ -151,7 +151,7 @@ theorem comp_Hσ_eq_zero {Y : C} {n q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} (v : Hi
         add_neg_cancel]
     · intro j
       rw [comp_zsmul, comp_zsmul, δ_comp_σ_of_gt', v.comp_δ_eq_zero_assoc, zero_comp, zsmul_zero]
-      · simp [Fin.succ_ne_zero]
+      · simp
       · dsimp
         lia
       · simp only [Fin.succ_lt_succ_iff, j.succ_pos]

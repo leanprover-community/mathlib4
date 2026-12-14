@@ -224,7 +224,7 @@ lemma edge_lastDart (p : G.Walk v w) (hp : ¬ p.Nil) :
 
 theorem firstDart_eq {p : G.Walk v w} (h₁ : ¬ p.Nil) (h₂ : 0 < p.darts.length) :
     p.firstDart h₁ = p.darts[0] := by
-  simp [Dart.ext_iff, firstDart_toProd, darts_getElem_eq_getVert]
+  simp [Dart.ext_iff, darts_getElem_eq_getVert]
 
 theorem lastDart_eq {p : G.Walk v w} (h₁ : ¬ p.Nil) (h₂ : 0 < p.darts.length) :
     p.lastDart h₁ = p.darts[p.darts.length - 1] := by

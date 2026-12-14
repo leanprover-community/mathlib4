@@ -35,7 +35,7 @@ lemma LinearEquiv.isOfFinOrder_of_finite_of_span_eq_top_of_mapsTo
   have hm : m ∈ span R Φ := hΦ₂ ▸ Submodule.mem_top
   simp only [mul_left_iterate, mul_one, FunLike.coe_one_eq_id]
   refine Submodule.span_induction (fun x hx ↦ ?_) (by simp)
-    (fun x y _ _ hx hy ↦ by simp [map_add, hx, hy]) (fun t x _ hx ↦ by simp [hx]) hm
+    (fun x y _ _ hx hy ↦ by simp [hx, hy]) (fun t x _ hx ↦ by simp [hx]) hm
   rw [pow_apply_eq_iterate, ← he.1.coe_iterate_restrict ⟨x, hx⟩ k]
   replace hk : (e') ^ k = 1 := by simpa [IsPeriodicPt, IsFixedPt] using hk
   replace hk := congr($hk ⟨x, hx⟩)

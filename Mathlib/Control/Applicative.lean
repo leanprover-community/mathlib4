@@ -159,8 +159,8 @@ instance {α} [One α] [Mul α] : Applicative (Const α) where
 set_option backward.isDefEq.respectTransparency false in
 instance {α} [Monoid α] : LawfulApplicative (Const α) where
   map_pure _ _ := rfl
-  seq_pure _ _ := by simp [Const.map, map, Seq.seq, pure, mul_one]
-  pure_seq _ _ := by simp [Const.map, map, Seq.seq, pure, one_mul]
+  seq_pure _ _ := by simp [Const.map, map, Seq.seq, pure]
+  pure_seq _ _ := by simp [Const.map, map, Seq.seq, pure]
   seqLeft_eq _ _ := by simp [Seq.seq, SeqLeft.seqLeft]
   seqRight_eq _ _ := by simp [Seq.seq, SeqRight.seqRight]
   seq_assoc _ _ _ := by simp [Const.map, map, Seq.seq, mul_assoc]
@@ -172,8 +172,8 @@ instance {α} [Zero α] [Add α] : Applicative (AddConst α) where
 set_option backward.isDefEq.respectTransparency false in
 instance {α} [AddMonoid α] : LawfulApplicative (AddConst α) where
   map_pure _ _ := rfl
-  seq_pure _ _ := by simp [Const.map, map, Seq.seq, pure, add_zero]
-  pure_seq _ _ := by simp [Const.map, map, Seq.seq, pure, zero_add]
+  seq_pure _ _ := by simp [Const.map, map, Seq.seq, pure]
+  pure_seq _ _ := by simp [Const.map, map, Seq.seq, pure]
   seqLeft_eq _ _ := by simp [Seq.seq, SeqLeft.seqLeft]
   seqRight_eq _ _ := by simp [Seq.seq, SeqRight.seqRight]
   seq_assoc _ _ _ := by simp [Const.map, map, Seq.seq, add_assoc]

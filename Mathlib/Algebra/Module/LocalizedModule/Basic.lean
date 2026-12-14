@@ -562,7 +562,7 @@ instance IsLocalizedModule.of_linearEquiv (e : M' ≃ₗ[R] M'') [hf : IsLocaliz
     exact (Module.End.isUnit_iff _).mp <| hf.map_units s
   surj x := by
     obtain ⟨p, h⟩ := hf.surj (e.symm x)
-    exact ⟨p, by simp [← e.congr_arg h, Submonoid.smul_def, LinearEquiv.apply_symm_apply]⟩
+    exact ⟨p, by simp [← e.congr_arg h, Submonoid.smul_def]⟩
   exists_of_eq h := by
     simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       EmbeddingLike.apply_eq_iff_eq] at h
@@ -1381,7 +1381,7 @@ lemma subsingleton_of_subsingleton (S : Submonoid R) (g : M →ₗ[R] M') [IsLoc
   rw [subsingleton_iff S g]
   intro m
   use 1
-  simp [one_mem, Subsingleton.elim m 0]
+  simp [Subsingleton.elim m 0]
 
 end Subsingleton
 

@@ -130,6 +130,6 @@ theorem tsum_mul_indicator_Ico_natCast_div [NonAssocSemiring R] (hx : 0 < x) :
   rw [tsum_eq_sum (s := Ico ⌈u * x⌉₊ ⌈v * x⌉₊)]
   · refine sum_congr rfl fun n hn ↦ ?_
     simp_all [Nat.ceil_le, Nat.lt_ceil, le_div_iff₀, div_lt_iff₀]
-  · simp +contextual [Nat.ceil_le, Nat.lt_ceil, le_div_iff₀, div_lt_iff₀, hx]
+  · simp +contextual [Nat.lt_ceil, le_div_iff₀, div_lt_iff₀, hx]
 
 end summable

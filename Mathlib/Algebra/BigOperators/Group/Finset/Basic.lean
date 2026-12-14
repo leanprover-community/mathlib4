@@ -685,7 +685,7 @@ theorem pow_eq_prod_const (b : M) : ∀ n, b ^ n = ∏ _k ∈ range n, b := by s
 @[to_additive sum_nsmul_assoc]
 lemma prod_pow_eq_pow_sum (s : Finset ι) (f : ι → ℕ) (a : M) :
     ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i :=
-  cons_induction (by simp) (fun _ _ _ _ ↦ by simp [prod_cons, sum_cons, pow_add, *]) s
+  cons_induction (by simp) (fun _ _ _ _ ↦ by simp [pow_add, *]) s
 
 @[to_additive]
 theorem prod_flip {n : ℕ} (f : ℕ → M) :
@@ -1116,7 +1116,7 @@ lemma prod_map_prod {α : Type*} [CommMonoid M] {m : Multiset ι} {s : Finset α
   classical
   induction s using Finset.induction with
   | empty => simp
-  | insert a s ha ih => simp [Finset.prod_insert ha, prod_map_mul, ih]
+  | insert a s ha ih => simp [Finset.prod_insert ha, ih]
 
 variable [DecidableEq ι]
 

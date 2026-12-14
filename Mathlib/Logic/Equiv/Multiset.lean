@@ -42,7 +42,7 @@ def decodeMultiset (n : ℕ) : Option (Multiset α) :=
 
 /-- If `α` is encodable, then so is `Multiset α`. -/
 instance _root_.Multiset.encodable : Encodable (Multiset α) :=
-  ⟨encodeMultiset, decodeMultiset, fun s => by simp [encodeMultiset, decodeMultiset, encodek]⟩
+  ⟨encodeMultiset, decodeMultiset, fun s => by simp [encodeMultiset, decodeMultiset]⟩
 
 end Finset
 

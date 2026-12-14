@@ -564,7 +564,7 @@ theorem pow_card (x : ZMod p) : x ^ p = x := by
 theorem pow_card_pow {n : ℕ} (x : ZMod p) : x ^ p ^ n = x := by
   induction n with
   | zero => simp
-  | succ n ih => simp [pow_succ, pow_mul, ih, pow_card]
+  | succ n ih => simp [pow_succ, pow_mul, ih]
 
 @[simp]
 theorem frobenius_zmod (p : ℕ) [Fact p.Prime] : frobenius (ZMod p) p = RingHom.id _ := by

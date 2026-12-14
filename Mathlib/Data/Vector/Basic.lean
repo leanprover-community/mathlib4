@@ -119,7 +119,7 @@ theorem toList_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector 
 @[simp]
 theorem getElem_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector α n)
     (hp : ∀ x ∈ v.toList, p x) {i : ℕ} (hi : i < n) :
-    (v.pmap f hp)[i] = f v[i] (hp _ (by simp [getElem_def, List.getElem_mem])) := by
+    (v.pmap f hp)[i] = f v[i] (hp _ (by simp [getElem_def])) := by
   simp only [getElem_def, toList_pmap, List.getElem_pmap]
 
 theorem get_eq_get_toList (v : Vector α n) (i : Fin n) :
@@ -212,7 +212,7 @@ theorem empty_toList_eq_ff (v : Vector α (n + 1)) : v.toList.isEmpty = false :=
   | ⟨_ :: _, _⟩ => rfl
 
 theorem not_empty_toList (v : Vector α (n + 1)) : ¬v.toList.isEmpty := by
-  simp [empty_toList_eq_ff]
+  simp
 
 /-- Mapping under `id` does not change a vector. -/
 @[simp]
@@ -249,7 +249,7 @@ theorem get_zero : ∀ v : Vector α n.succ, get v 0 = head v
 theorem head_ofFn {n : ℕ} (f : Fin n.succ → α) : head (ofFn f) = f 0 := by
   rw [← get_zero, get_ofFn]
 
-theorem get_cons_zero (a : α) (v : Vector α n) : get (a ::ᵥ v) 0 = a := by simp [get_zero]
+theorem get_cons_zero (a : α) (v : Vector α n) : get (a ::ᵥ v) 0 = a := by simp
 
 /-- Accessing the nth element of a vector made up
 of one element `x : α` is `x` itself. -/
@@ -353,7 +353,7 @@ theorem scanl_get (i : Fin n) :
   induction n generalizing b with
   | zero =>
     have i0 : i = 0 := Fin.eq_zero _
-    simp [scanl_singleton, i0, get_zero]; simp [get_eq_get_toList]
+    simp [i0]; simp [get_eq_get_toList]
   | succ n hn =>
     rw [← cons_head_tail v]
     simp_rw [Nat.succ_eq_add_one, Nat.add_one_sub_one, scanl_cons, get_cons_succ]

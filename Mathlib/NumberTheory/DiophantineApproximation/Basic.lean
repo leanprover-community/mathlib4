@@ -542,7 +542,7 @@ theorem exists_rat_eq_convergent' {v : ℕ} (h : ContfracLegendre.Ass ξ u v) :
           rw [sub_eq_add_neg]
           norm_num
         use 1
-        simp [convergent, hξ₁, hξ₂, cast_sub, cast_one]
+        simp [convergent, hξ₁, hξ₂]
   · obtain ⟨huv₀, huv₁⟩ := aux₂ (Nat.cast_le.mpr ht) h
     have Hv : (v : ℚ) ≠ 0 := (Nat.cast_pos.mpr (zero_lt_one.trans ht)).ne'
     have huv₁' : (u - ⌊ξ⌋ * v).toNat < v := by zify; rwa [toNat_of_nonneg huv₀.le]

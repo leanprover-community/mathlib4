@@ -146,7 +146,7 @@ lemma parallelComp_sum_right {ι : Type*} [Countable ι] (κ : Kernel α β)
   simp_rw [Kernel.sum_apply, parallelComp_apply, Kernel.sum_apply, Measure.prod_sum_right]
 
 instance [IsMarkovKernel κ] [IsMarkovKernel η] : IsMarkovKernel (κ ∥ₖ η) :=
-  ⟨fun x ↦ ⟨by simp [parallelComp_apply_univ]⟩⟩
+  ⟨fun x ↦ ⟨by simp⟩⟩
 
 instance [IsZeroOrMarkovKernel κ] [IsZeroOrMarkovKernel η] : IsZeroOrMarkovKernel (κ ∥ₖ η) := by
   obtain rfl | _ := eq_zero_or_isMarkovKernel κ <;> obtain rfl | _ := eq_zero_or_isMarkovKernel η

@@ -390,7 +390,7 @@ theorem sum_div_factorial_le {α : Type*} [Field α] [LinearOrder α] [IsStrictO
       rw [← Nat.cast_pow, ← Nat.cast_mul, Nat.cast_le, add_comm]
       exact Nat.factorial_mul_pow_le_factorial
     _ = (n.factorial : α)⁻¹ * ∑ m ∈ range (j - n), (n.succ : α)⁻¹ ^ m := by
-      simp [← mul_sum, mul_comm, inv_pow]
+      simp [← mul_sum, mul_comm]
     _ = ((n.succ : α) - n.succ * (n.succ : α)⁻¹ ^ (j - n)) / (n.factorial * n) := by
       have h₁ : (n.succ : α) ≠ 1 :=
         @Nat.cast_one α _ ▸ mt Nat.cast_inj.1 (mt Nat.succ.inj (pos_iff_ne_zero.1 hn))
@@ -604,9 +604,9 @@ theorem exp_approx_succ {n} {x a₁ b₁ : ℝ} (m : ℕ) (e₁ : n + 1 = m) (a�
   convert
     mul_le_mul_of_nonneg_left (a := |x| ^ n / ↑(Nat.factorial n)) (le_sub_iff_add_le'.1 e) ?_
       using 1
-  · simp [mul_add, pow_succ', div_eq_mul_inv, abs_mul, abs_inv, Nat.factorial]
+  · simp [mul_add, pow_succ', div_eq_mul_inv, Nat.factorial]
     ac_rfl
-  · simp [div_nonneg, abs_nonneg]
+  · simp [div_nonneg]
 
 theorem exp_approx_end' {n} {x a b : ℝ} (m : ℕ) (e₁ : n + 1 = m) (rm : ℝ) (er : ↑m = rm)
     (h : |x| ≤ 1) (e : |1 - a| ≤ b - |x| / rm * ((rm + 1) / rm)) :

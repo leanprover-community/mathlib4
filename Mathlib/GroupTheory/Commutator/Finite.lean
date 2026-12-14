@@ -45,7 +45,7 @@ theorem commutator_pi_pi_of_finite {η : Type*} [Finite η] {Gs : η → Type*} 
       by_cases h : j = i
       · subst h
         simpa using hx
-      · simp [h, one_mem]
+      · simp [h]
 
 variable [Finite (commutatorSet G)]
 

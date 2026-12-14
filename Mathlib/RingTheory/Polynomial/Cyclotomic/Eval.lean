@@ -303,7 +303,7 @@ theorem cyclotomic_eval_lt_add_one_pow_totient {n : ℕ} {q : ℝ} (hn' : 3 ≤ 
 theorem cyclotomic_eval_le_add_one_pow_totient {q : ℝ} (hq' : 1 < q) :
     ∀ n, (cyclotomic n ℝ).eval q ≤ (q + 1) ^ totient n
   | 0 => by simp
-  | 1 => by simp [add_assoc, zero_le_one]
+  | 1 => by simp [add_assoc]
   | 2 => by simp
   | _ + 3 => (cyclotomic_eval_lt_add_one_pow_totient le_add_self hq').le
 

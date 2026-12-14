@@ -338,7 +338,7 @@ noncomputable def algEquivOfRing : R ≃ₐ[R] A :=
       (leftCancelEquiv A (linearEquiv R A)).symm
   have right : inv ∘ₗ Algebra.linearMap R A = LinearMap.id :=
     let ⟨s, hs⟩ := exists_finset ((linearEquiv R A).symm 1)
-    LinearMap.ext_ring <| by simp [inv, hs, sum_tmul, map_sum, ← (LinearEquiv.symm_apply_eq _).1 hs]
+    LinearMap.ext_ring <| by simp [inv, hs, sum_tmul, ← (LinearEquiv.symm_apply_eq _).1 hs]
   { linearEquivOfRightInverse (f := Algebra.linearMap R A) (g := inv) (LinearMap.ext_iff.1 right),
     Algebra.ofId R A with }
 

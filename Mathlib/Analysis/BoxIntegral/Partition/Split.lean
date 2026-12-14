@@ -172,7 +172,7 @@ theorem mem_split_iff : J ∈ split I i x ↔ ↑J = I.splitLower i x ∨ ↑J =
 
 theorem mem_split_iff' : J ∈ split I i x ↔
     (J : Set (ι → ℝ)) = ↑I ∩ { y | y i ≤ x } ∨ (J : Set (ι → ℝ)) = ↑I ∩ { y | x < y i } := by
-  simp [mem_split_iff, ← Box.withBotCoe_inj]
+  simp [← Box.withBotCoe_inj]
 
 @[simp]
 theorem iUnion_split (I : Box ι) (i : ι) (x : ℝ) : (split I i x).iUnion = I := by

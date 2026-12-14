@@ -124,7 +124,7 @@ namespace Fintype
 variable [Fintype ι]
 
 @[simp] lemma card_piFinset (s : ∀ i, Finset (α i)) :
-    #(piFinset s) = ∏ i, #(s i) := by simp [piFinset, card_map]
+    #(piFinset s) = ∏ i, #(s i) := by simp [piFinset]
 
 /-- This lemma is specifically designed to be used backwards, whence the specialisation to `Fin n`
 as the indexing type doesn't matter in practice. The more general forward direction lemma here is

@@ -120,6 +120,6 @@ lemma coe_negOnePow (R : Type*) [Ring R] (n : ℤ) :
     (n.negOnePow : R) = (-1 : R) ^ n.natAbs := by
   cases n with
   | ofNat n => exact cast_negOnePow_natCast R n
-  | negSucc n => simp [negOnePow_def, Units.val_pow_eq_pow_val]
+  | negSucc n => simp [negOnePow_def]
 
 end Int

@@ -30,14 +30,14 @@ theorem vAdd_apply_of_mem_strictPeriods {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
   rw [← congr($(slash_action_eqn f _ <| Γ.mem_strictPeriods_iff.mp hH) τ)]
   suffices GeneralLinearGroup.upperRightHom h • τ = h +ᵥ τ by
     simp_rw [slash_def, this]
-    simp [σ, denom, GeneralLinearGroup.val_det_apply, denom]
+    simp [σ, denom, denom]
   ext
-  simp [σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, num, add_comm]
+  simp [σ, num, denom, UpperHalfPlane.coe_smul, num, add_comm]
 
 theorem vAdd_width_periodic (N : ℕ) (k n : ℤ) (f : SlashInvariantForm (Gamma N) k) (z : ℍ) :
     f ((N * n : ℝ) +ᵥ z) = f z := by
   apply vAdd_apply_of_mem_strictPeriods
-  simp [strictPeriods_Gamma, AddSubgroup.mem_zmultiples_iff, mul_comm]
+  simp [AddSubgroup.mem_zmultiples_iff, mul_comm]
 
 theorem T_zpow_width_invariant (N : ℕ) (k n : ℤ) (f : SlashInvariantForm (Gamma N) k) (z : ℍ) :
     f (((ModularGroup.T ^ (N * n))) • z) = f z := by

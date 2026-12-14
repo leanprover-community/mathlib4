@@ -95,7 +95,7 @@ theorem natDegree_taylor (p : R[X]) (r : R) : natDegree (taylor r p) = natDegree
   refine map_natDegree_eq_natDegree _ ?_
   nontriviality R
   intro n c c0
-  simp [taylor_monomial, natDegree_C_mul_of_mul_ne_zero, natDegree_pow_X_add_C, c0]
+  simp [natDegree_C_mul_of_mul_ne_zero, c0]
 
 @[simp]
 theorem leadingCoeff_taylor : (taylor r f).leadingCoeff = f.leadingCoeff := by

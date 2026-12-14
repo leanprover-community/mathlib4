@@ -661,7 +661,7 @@ theorem selfZPow_of_neg {n : ℤ} (hn : n < 0) :
 theorem selfZPow_of_nonpos {n : ℤ} (hn : n ≤ 0) :
     selfZPow x B n = mk' _ (1 : R) (Submonoid.pow x n.natAbs) := by
   by_cases hn0 : n = 0
-  · simp [hn0, selfZPow_zero, Submonoid.pow_apply]
+  · simp [hn0, Submonoid.pow_apply]
   · simp [selfZPow_of_neg _ _ (lt_of_le_of_ne hn hn0)]
 
 @[simp]

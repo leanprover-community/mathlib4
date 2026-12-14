@@ -264,7 +264,7 @@ protected theorem inverse_eq_neg_mul_self {f : R⟦X⟧} (hf : IsExponential f) 
 protected theorem invOfUnit_eq_rescale_neg_one {f : R⟦X⟧} (hf : IsExponential f) :
     (f.invOfUnit 1) = rescale (-1) f := by
   rw [← IsUnit.mul_right_inj hf.isUnit, f.mul_invOfUnit, hf.self_mul_neg_eq_one]
-  simp [Units.val_one, hf.constantCoeff]
+  simp [hf.constantCoeff]
 
 protected theorem inv {f : R⟦X⟧} (hf : IsExponential f) : IsExponential (f.invOfUnit 1) := by
   simp [hf.invOfUnit_eq_rescale_neg_one, hf.neg]
@@ -312,7 +312,7 @@ instance (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
     simp only [RingHom.coe_comp, Function.comp_apply]
     apply congr_fun
     ext f n
-    simp [IsScalarTower.algebraMap_eq R S A, RingHom.coe_comp, Function.comp_apply]
+    simp [IsScalarTower.algebraMap_eq R S A]
 
 lemma subst_add_coe_eq_mul (f : ExponentialModule R) :
     subst (X₀ + X₁) (f : R⟦X⟧) = (subst X₀ (f : R⟦X⟧)) * (subst X₁ (f : R⟦X⟧)) := by

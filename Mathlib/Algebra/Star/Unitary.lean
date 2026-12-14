@@ -452,7 +452,7 @@ theorem coe_div (U₁ U₂ : unitary R) : ↑(U₁ / U₂) = (U₁ / U₂ : R) :
 @[norm_cast]
 theorem coe_zpow (U : unitary R) (z : ℤ) : ↑(U ^ z) = (U : R) ^ z := by
   cases z
-  · simp [SubmonoidClass.coe_pow]
+  · simp
   · simp [coe_inv]
 
 end GroupWithZero
@@ -463,7 +463,7 @@ variable [Ring R] [StarRing R]
 
 instance : Neg (unitary R) where
   neg U :=
-    ⟨-U, by simp [mem_iff, star_neg]⟩
+    ⟨-U, by simp [mem_iff]⟩
 
 @[norm_cast]
 theorem coe_neg (U : unitary R) : ↑(-U) = (-U : R) :=

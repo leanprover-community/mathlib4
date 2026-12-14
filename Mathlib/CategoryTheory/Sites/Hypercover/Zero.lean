@@ -239,7 +239,7 @@ def add (E : PreZeroHypercover.{w} S) {T : C} (f : T ⟶ S) : PreZeroHypercover.
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp] lemma presieve₀_add {T : C} (f : T ⟶ S) :
     (E.add f).presieve₀ = E.presieve₀ ⊔ .singleton f := by
-  simp [add, presieve₀_reindex, presieve₀_sum]
+  simp [add]
 
 /-- The single object pre-`0`-hypercover obtained from taking the coproduct of the components. -/
 @[simps I₀ X, simps -isSimp f, implicit_reducible]
@@ -451,7 +451,7 @@ lemma presieve₀_map : (E.map F).presieve₀ = E.presieve₀.map F :=
   (Presieve.map_ofArrows _).symm
 
 lemma sieve₀_map : (E.map F).sieve₀ = E.sieve₀.functorPushforward F := by
-  simp [← Sieve.generate_map_eq_functorPushforward, Presieve.map_ofArrows, map]
+  simp [← Sieve.generate_map_eq_functorPushforward, map]
 
 end Functoriality
 

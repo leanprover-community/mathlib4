@@ -425,7 +425,7 @@ theorem smul_starProjection_singleton {v : E} (w : E) :
   · rw [Submodule.mem_span_singleton]
     use ⟪v, w⟫
   · rw [← Submodule.mem_orthogonal', Submodule.mem_orthogonal_singleton_iff_inner_left]
-    simp [inner_sub_left, inner_smul_left, inner_self_eq_norm_sq_to_K, mul_comm]
+    simp [inner_sub_left, inner_smul_left, mul_comm]
 
 /-- Formula for orthogonal projection onto a single vector. -/
 theorem starProjection_singleton {v : E} (w : E) :
