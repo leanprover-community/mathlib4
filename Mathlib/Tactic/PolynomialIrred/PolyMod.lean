@@ -78,19 +78,16 @@ end Mathlib.Tactic.PolynomialIrred
 
 end
 
-namespace Mathlib.Tactic.PolynomialIrred
-
-/-- The polynomial with coefficients `f` reduced into `[0, p)` is `f` modulo `p`. -/
-theorem map_ofCoeffList_toNat_emod {p : ℕ} (hp0 : p ≠ 0) (f : List ℤ) :
-    (ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat)).map (Nat.castRingHom (ZMod p)) =
-      (ofCoeffList f).map (Int.castRingHom (ZMod p)) := by
-  simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp0]
-
-end Mathlib.Tactic.PolynomialIrred
-
 public section
 
 namespace Polynomial
+
+/-! ### Polynomials over `ℕ` from their values
+
+The coefficients of a polynomial over `ℕ` are the digits in base `b` of its value at `b` when they
+are below `b`, which holds when its value at `1` is below `b`. `mulModCheck` relies on this. -/
+
+-- TODO: move this section to a shared file.
 
 theorem eval_ofCoeffList_eq_ofDigits (l : List ℕ) (b : ℕ) :
     (ofCoeffList l).eval b = Nat.ofDigits b l := by
@@ -161,7 +158,10 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
     eq_of_eval_eq_of_eval_one_lt (b := b) (by simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2)
       (by simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2)
-  simpa [polyMod, map_ofCoeffList_toNat_emod hp0] using
+  have hf : (ofCoeffList (f.map fun a ↦ (a % (p : ℤ)).toNat)).map (Nat.castRingHom (ZMod p)) =
+      ofCoeffListZMod p f := by
+    simp [map_ofCoeffList, Function.comp_def, Int.emod_nonneg, hp0]
+  simpa [polyMod, hf] using
     congrArg (fun P ↦ Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f})
       (P.map (Nat.castRingHom (ZMod p)))) key
 
