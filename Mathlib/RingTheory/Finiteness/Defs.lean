@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Algebraize
 
 import Mathlib.Data.Set.Finite.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness conditions in commutative algebra
 
@@ -18,11 +21,11 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 ## Main declarations
 
-- `Submodule.FG`, `Ideal.FG`
-  These express that some object is finitely generated as *submodule* over some base ring.
+* `Submodule.FG`, `Ideal.FG`
+  These express that some object is finitely generated as _submodule_ over some base ring.
 
-- `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
-  all of these express that some object is finitely generated *as module* over some base ring.
+* `Module.Finite`, `RingHom.Finite`, `AlgHom.Finite`
+  all of these express that some object is finitely generated _as module_ over some base ring.
 
 ## TODO
 
@@ -60,6 +63,10 @@ theorem fg_iff_addSubgroup_fg {G : Type*} [AddCommGroup G] (P : Submodule ℤ G)
     P.FG ↔ IsAddFG P.toAddSubgroup := by
   simp_rw [fg_def, ← toAddSubgroup_inj, span_int_eq_addSubgroupClosure,
     AddSubgroup.isAddFG_iff_finite]
+
+lemma _root_.AddSubgroup.fg_toIntSubmodule_iff {G : Type*} [AddCommGroup G] (H : AddSubgroup G) :
+    H.toIntSubmodule.FG ↔ IsAddFG H :=
+  H.toIntSubmodule.fg_iff_addSubgroup_fg
 
 theorem fg_iff_exists_fin_generating_family {N : Submodule R M} :
     N.FG ↔ ∃ (n : ℕ) (s : Fin n → M), span R (range s) = N := by
@@ -105,9 +112,11 @@ namespace Ideal
 
 variable {R : Type*} [Semiring R]
 
-/-- An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
+/--
+An ideal of `R` is finitely generated if it is the span of a finite subset of `R`.
 
-This is defeq to `Submodule.FG`, but unfolds more nicely. -/
+This is defeq to `Submodule.FG`, but unfolds more nicely.
+-/
 def FG (I : Ideal R) : Prop :=
   ∃ S : Finset R, span ↑S = I
 

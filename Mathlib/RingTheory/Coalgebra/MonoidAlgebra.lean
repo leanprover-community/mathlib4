@@ -47,7 +47,7 @@ instance instIsCocomm [IsCocomm R A] : IsCocomm R A[X] := (coeffLinearEquiv R).c
 @[to_additive (attr := simp)]
 lemma counit_single (x : X) (a : A) :
     Coalgebra.counit (single x a) = Coalgebra.counit (R := R) a :=
-  Finsupp.counit_single _ _ _ _ _
+  Finsupp.counit_single ..
 
 @[to_additive]
 lemma comul_def :

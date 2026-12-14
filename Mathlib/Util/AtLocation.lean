@@ -11,6 +11,9 @@ public meta import Lean.Meta.Tactic.Simp.Main
 import Lean.Elab.Tactic.Location
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rewriting at specified locations
 
@@ -58,6 +61,7 @@ def Lean.Elab.Tactic.withNondepPropLocation (loc : Location) (atLocal : FVarId �
 
 /-- Collect the values from running the `atLocal` and `atTarget` methods on each of the locations
 selected by the given `loc`.
+
 * If `loc` is a list of locations, collects the results of running at each specified hypothesis (and
   finally the goal if `⊢` is included), and fails if any of the applications fail.
 * If `loc` is `*`, collects the results of running at the target and at the nondependent `Prop`
@@ -86,9 +90,11 @@ inductive BehaviorIfUnchanged where
   | error
 deriving BEq, Inhabited, Repr
 
-/-- Use the procedure `m` to rewrite the provided goal.
+/--
+Use the procedure `m` to rewrite the provided goal.
 
-Assumes `proc` is not surrounded by backticks. -/
+Assumes `proc` is not surrounded by backticks.
+-/
 def transformAtTarget (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (proc : String)
     (ifUnchanged : BehaviorIfUnchanged) (goal : MVarId) :
     ReaderT Simp.Context MetaM (Option MVarId) := do
@@ -111,13 +117,15 @@ def transformAtTarget (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (pro
     if unchanged then return goal
     applySimpResultToTarget goal tgt r
 
-/-- Use the procedure `m` to rewrite hypothesis `fvarId`.
+/--
+Use the procedure `m` to rewrite hypothesis `fvarId`.
 
 The `simpTheorems` of the simp-context carried with `m` will be modified to remove `fvarId`;
 this ensures that if the procedure `m` involves rewriting by this `SimpTheoremsArray`, then, e.g.,
 `h : x = y` is not transformed (by rewriting `h`) to `True`.
 
-Assumes `proc` is not surrounded by backticks. -/
+Assumes `proc` is not surrounded by backticks.
+-/
 def transformAtLocalDecl (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (proc : String)
     (ifUnchanged : BehaviorIfUnchanged) (mayCloseGoal : Bool) (fvarId : FVarId) (goal : MVarId) :
     ReaderT Simp.Context MetaM (Option MVarId) := do
@@ -137,9 +145,11 @@ def transformAtLocalDecl (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (
     | .silent => pure ()
   return (← applySimpResultToLocalDecl goal fvarId r mayCloseGoal).map Prod.snd
 
-/-- Use the procedure `m` to transform at specified locations (hypotheses and/or goal).
+/--
+Use the procedure `m` to transform at specified locations (hypotheses and/or goal).
 
-Assumes `proc` is not surrounded by backticks. -/
+Assumes `proc` is not surrounded by backticks.
+-/
 def transformAtLocation (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (proc : String)
     (loc : Location) (ifUnchanged : BehaviorIfUnchanged := .error)
     (mayCloseGoalFromHyp : Bool := false)
@@ -152,11 +162,13 @@ def transformAtLocation (m : Expr → ReaderT Simp.Context MetaM Simp.Result) (p
     (liftMetaTactic1 (transformAtTarget m proc ifUnchanged · ctx))
     fun _ ↦ throwError "`{proc}` made no progress anywhere"
 
-/-- Use the procedure `m` to transform at specified locations (hypotheses and/or goal).
+/--
+Use the procedure `m` to transform at specified locations (hypotheses and/or goal).
 
 In the wildcard case (`*`), filter out all dependent and/or non-`Prop` hypotheses.
 
-Assumes `proc` is not surrounded by backticks. -/
+Assumes `proc` is not surrounded by backticks.
+-/
 def transformAtNondepPropLocation (m : Expr → ReaderT Simp.Context MetaM Simp.Result)
     (proc : String) (loc : Location) (ifUnchanged : BehaviorIfUnchanged := .error)
     (mayCloseGoalFromHyp : Bool := false)

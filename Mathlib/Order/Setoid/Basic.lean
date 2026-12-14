@@ -10,6 +10,9 @@ public import Mathlib.Order.CompleteLattice.Basic
 
 import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence relations
 
@@ -412,10 +415,12 @@ def quotientKerEquivOfRightInverse (g : β → α) (hf : Function.RightInverse g
   left_inv a := Quotient.inductionOn a fun a => Quotient.sound' <| hf (f a)
   right_inv := hf
 
-/-- The quotient of α by the kernel of a surjective function f bijects with f's codomain.
+/--
+The quotient of α by the kernel of a surjective function f bijects with f's codomain.
 
 If a specific right-inverse of `f` is known, `Setoid.quotientKerEquivOfRightInverse` can be
-definitionally more useful. -/
+definitionally more useful.
+-/
 noncomputable def quotientKerEquivOfSurjective (hf : Surjective f) : Quotient (ker f) ≃ β :=
   quotientKerEquivOfRightInverse _ (Function.surjInv hf) (rightInverse_surjInv hf)
 
@@ -458,7 +463,7 @@ theorem mapOfSurjective_eq_map (h : ker f ≤ r) (hf : Surjective f) :
 /-- Given a function `f : α → β`, an equivalence relation `r` on `β` induces an equivalence
 relation on `α` defined by '`x ≈ y` iff `f(x)` is related to `f(y)` by `r`'.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev comap (f : α → β) (r : Setoid β) : Setoid α :=
   ⟨r on f, r.iseqv.comap _⟩
 
@@ -534,6 +539,18 @@ theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
 
 theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :=
   fun _ _ h => Relation.EqvGen.rel _ _ ⟨_, _, h, rfl, rfl⟩
+
+@[simp]
+theorem comap_bot (f : α → β) : comap f ⊥ = ker f := rfl
+
+@[simp]
+theorem comap_top (f : α → β) : comap f ⊤ = ⊤ := rfl
+
+theorem ker_comp (g : β → γ) (f : α → β) : ker (g ∘ f) = comap f (ker g) := rfl
+
+theorem ker_le_comap (f : α → β) (s : Setoid β) : ker f ≤ comap f s := by
+  rw [← comap_bot]
+  exact comap_monotone f bot_le
 
 theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     comap f (r.map f) = r := by
