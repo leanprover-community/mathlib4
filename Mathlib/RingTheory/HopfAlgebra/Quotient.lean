@@ -31,7 +31,7 @@ antipode, and the quotient by a Hopf ideal inherits a Hopf algebra structure.
 
 public section
 
-section RingCon
+namespace RingCon
 
 open HopfAlgebra
 
@@ -41,8 +41,8 @@ variable (R) in
 /-- A ring congruence `c` on an `R`-Hopf algebra is a Hopf algebra congruence if it is a
 bialgebra congruence along which the antipode also descends. -/
 @[mk_iff]
-class RingCon.IsHopfAlgebraCon [HopfAlgebraStruct R A] (c : RingCon A) : Prop
-    extends RingCon.IsBialgebraCon R c where
+class IsHopfAlgebraCon [HopfAlgebraStruct R A] (c : RingCon A) : Prop
+    extends IsBialgebraCon R c where
   antipode_rel : ∀ ⦃x y : A⦄, c x y → c (antipode R x) (antipode R y)
 
 section HopfAlgebraStruct
@@ -50,7 +50,7 @@ section HopfAlgebraStruct
 variable [HopfAlgebraStruct R A] (c : RingCon A) [hc : c.IsHopfAlgebraCon R]
 
 /-- The antipode of `c.Quotient`, sending `↑a` to `↑(antipode R a)`. -/
-instance RingCon.Quotient.instHopfAlgebraStruct : HopfAlgebraStruct R c.Quotient where
+instance Quotient.instHopfAlgebraStruct : HopfAlgebraStruct R c.Quotient where
   antipode :=
     { toFun := Quotient.map (antipode R) fun _ _ h ↦ hc.antipode_rel h
       map_add' := Quotient.ind₂ fun x y ↦
@@ -59,7 +59,7 @@ instance RingCon.Quotient.instHopfAlgebraStruct : HopfAlgebraStruct R c.Quotient
         congrArg ((↑) : A → c.Quotient) (map_smul (antipode R) r x) }
 
 @[simp]
-lemma RingCon.antipode_coe (a : A) : antipode R (a : c.Quotient) = ↑(antipode R a) := rfl
+lemma antipode_coe (a : A) : antipode R (a : c.Quotient) = ↑(antipode R a) := rfl
 
 end HopfAlgebraStruct
 
@@ -67,13 +67,13 @@ variable [HopfAlgebra R A] (c : RingCon A)
 
 /-- A bialgebra congruence is a Hopf algebra congruence if it lies below the kernel of the
 antipode followed by the quotient map, as a homomorphism into the opposite algebra. -/
-lemma RingCon.IsHopfAlgebraCon.of_le_ker {c : RingCon A} [c.IsBialgebraCon R]
+lemma IsHopfAlgebraCon.of_le_ker {c : RingCon A} [c.IsBialgebraCon R]
     (h : c ≤ ker ((AlgHom.op (c.mkₐ R)).comp (antipodeAlgHomOp R A)).toRingHom) :
     c.IsHopfAlgebraCon R where
   antipode_rel _ _ hxy := c.eq.1 <| MulOpposite.op_injective <| h hxy
 
 /-- The Hopf algebra structure on `c.Quotient` when `c` is a Hopf algebra congruence. -/
-noncomputable instance RingCon.Quotient.instHopfAlgebra [c.IsHopfAlgebraCon R] :
+noncomputable instance Quotient.instHopfAlgebra [c.IsHopfAlgebraCon R] :
     HopfAlgebra R c.Quotient :=
   .ofSurjective (c.mkBialgHom R) (c.mkBialgHom_surjective R) fun _ ↦ rfl
 

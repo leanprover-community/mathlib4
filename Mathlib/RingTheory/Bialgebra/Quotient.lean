@@ -37,9 +37,9 @@ underlying `R`-submodule is a coideal, then `A ⧸ I` is an `R`-bialgebra.
 
 @[expose] public section
 
-section RingCon
+namespace RingCon
 
-open Coalgebra TensorProduct
+open Bialgebra Coalgebra TensorProduct
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Bialgebra R A]
 
@@ -47,7 +47,7 @@ variable (R) in
 /-- A ring congruence `c` on an `R`-bialgebra is a bialgebra congruence if the counit and
 comultiplication descend to `c.Quotient`. -/
 @[mk_iff]
-class RingCon.IsBialgebraCon (c : RingCon A) : Prop where
+class IsBialgebraCon (c : RingCon A) : Prop where
   counit_eq : ∀ ⦃x y : A⦄, c x y → counit (R := R) x = counit y
   comul_eq : ∀ ⦃x y : A⦄, c x y →
     Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R) (comul x) =
@@ -55,57 +55,56 @@ class RingCon.IsBialgebraCon (c : RingCon A) : Prop where
 
 /-- A ring congruence is a bialgebra congruence if it lies below the kernels of the counit and
 of the comultiplication followed by the quotient map on both factors. -/
-lemma RingCon.IsBialgebraCon.of_le_ker {c : RingCon A}
-    (hcounit : c ≤ ker (Bialgebra.counitAlgHom R A).toRingHom)
-    (hcomul : c ≤ ker ((Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R)).comp
-      (Bialgebra.comulAlgHom R A)).toRingHom) :
+lemma IsBialgebraCon.of_le_ker {c : RingCon A} (hcounit : c ≤ ker (counitAlgHom R A).toRingHom)
+    (hcomul : c ≤ ker
+      ((Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R)).comp (comulAlgHom R A)).toRingHom) :
     c.IsBialgebraCon R :=
   ⟨hcounit, hcomul⟩
 
 variable (c : RingCon A) [hc : c.IsBialgebraCon R]
 
 /-- The counit on `c.Quotient`, as an `R`-algebra homomorphism. -/
-def RingCon.Quotient.counitAlgHom : c.Quotient →ₐ[R] R :=
+def Quotient.counitAlgHom : c.Quotient →ₐ[R] R :=
   c.liftₐ (Bialgebra.counitAlgHom R A) hc.counit_eq
 
 /-- The comultiplication on `c.Quotient`, as an `R`-algebra homomorphism. -/
-def RingCon.Quotient.comulAlgHom : c.Quotient →ₐ[R] c.Quotient ⊗[R] c.Quotient :=
+def Quotient.comulAlgHom : c.Quotient →ₐ[R] c.Quotient ⊗[R] c.Quotient :=
   c.liftₐ ((Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R)).comp (Bialgebra.comulAlgHom R A))
     hc.comul_eq
 
-lemma RingCon.Quotient.counit_comp_mkₐ :
+lemma Quotient.counit_comp_mkₐ :
     (counitAlgHom c).toLinearMap ∘ₗ (c.mkₐ R).toLinearMap = counit := rfl
 
-lemma RingCon.Quotient.comul_comp_mkₐ :
+lemma Quotient.comul_comp_mkₐ :
     (comulAlgHom c).toLinearMap ∘ₗ (c.mkₐ R).toLinearMap =
       TensorProduct.map (c.mkₐ R).toLinearMap (c.mkₐ R).toLinearMap ∘ₗ comul := rfl
 
 /-- The bialgebra structure on `c.Quotient` when `c` is a bialgebra congruence. -/
-instance RingCon.Quotient.instBialgebra : Bialgebra R c.Quotient := by
+instance Quotient.instBialgebra : Bialgebra R c.Quotient := by
   refine .ofAlgHom (comulAlgHom c) (counitAlgHom c) ?_ ?_ ?_ <;>
-    refine RingCon.Quotient.hom_extₐ (AlgHom.toLinearMap_injective ?_) <;>
+    refine Quotient.hom_extₐ (AlgHom.toLinearMap_injective ?_) <;>
     simp only [coassoc_simps, AlgHom.comp_toLinearMap, Algebra.TensorProduct.toLinearMap_map,
       comul_comp_mkₐ, counit_comp_mkₐ]
   · simp [coassoc_simps]
   · rw [CoassocSimps.map_counit_comp_comul_left]; rfl
   · rw [CoassocSimps.map_counit_comp_comul_right]; rfl
 
-@[simp] lemma RingCon.counit_coe (a : A) : counit (R := R) (a : c.Quotient) = counit a := rfl
+@[simp] lemma counit_coe (a : A) : counit (R := R) (a : c.Quotient) = counit a := rfl
 
-@[simp] lemma RingCon.comul_coe (a : A) :
+@[simp] lemma comul_coe (a : A) :
     comul (R := R) (a : c.Quotient) =
       TensorProduct.map (c.mkₐ R).toLinearMap (c.mkₐ R).toLinearMap (comul a) :=
   rfl
 
 variable (R) in
 /-- `c.mkₐ` as a bialgebra homomorphism. -/
-def RingCon.mkBialgHom : A →ₐc[R] c.Quotient :=
+def mkBialgHom : A →ₐc[R] c.Quotient :=
   .ofAlgHom (c.mkₐ R) rfl rfl
 
-@[simp] lemma RingCon.mkBialgHom_apply (a : A) : c.mkBialgHom R a = a := rfl
+@[simp] lemma mkBialgHom_apply (a : A) : c.mkBialgHom R a = a := rfl
 
 variable (R) in
-lemma RingCon.mkBialgHom_surjective : Function.Surjective (c.mkBialgHom R) :=
+lemma mkBialgHom_surjective : Function.Surjective (c.mkBialgHom R) :=
   c.mk'_surjective
 
 end RingCon
