@@ -134,7 +134,7 @@ lemma Matrix.coe_ofHomeomorph_symm :
   rfl
 
 @[simp]
-lemma Matrix.ofHomeomorph_toEquiv :
+lemma Matrix.toEquiv_ofHomeomorph :
     (Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).toEquiv = Matrix.of :=
   rfl
 
