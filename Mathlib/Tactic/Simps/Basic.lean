@@ -14,6 +14,9 @@ public import Mathlib.Tactic.Simps.NotationClass
 public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Util.AddRelatedDecl
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simps attribute
 
@@ -37,7 +40,7 @@ There are three attributes being defined here
   these notation classes instead of the projections of the superclasses.
   Example: if `Mul` is tagged with `@[notation_class]` then the projection used for `Semigroup`
   will be `fun α hα ↦ @Mul.mul α (@Semigroup.toMul α hα)` instead of `@Semigroup.mul`.
-  [this is not correctly implemented in Lean 4 yet]
+  (this is not correctly implemented in Lean 4 yet)
 
 ### Possible Future Improvements
 * If multiple declarations are generated from a `simps` without explicit projection names, then
@@ -152,11 +155,11 @@ syntax simpsArgsRest := simpsConfig (ppSpace ident)*
 declaration.
 
 Example:
-```lean
+```
 @[simps] def foo : ℕ × ℤ := (1, 2)
 ```
 derives two `simp` lemmas:
-```lean
+```
 @[simp] lemma foo_fst : foo.fst = 1
 @[simp] lemma foo_snd : foo.snd = 2
 ```
@@ -168,10 +171,10 @@ derives two `simp` lemmas:
 * If the structure is a class that has an instance to a notation class, like `Neg` or `Mul`,
   then this notation is used instead of the corresponding projection.
 * You can specify custom projections, by giving a declaration with name
-  `{StructureName}.Simps.{projectionName}`. See Note [custom simps projection].
+  `{StructureName}.Simps.{projectionName}`. See note "custom simps projection" below.
 
   Example:
-  ```lean
+  ```
   def Equiv.Simps.invFun (e : α ≃ β) : β → α := e.symm
   @[simps] def Equiv.trans (e₁ : α ≃ β) (e₂ : β ≃ γ) : α ≃ γ :=
   ⟨e₂ ∘ e₁, e₁.symm ∘ e₂.symm⟩
@@ -195,12 +198,12 @@ derives two `simp` lemmas:
     `Simps.Config.notRecursive` to override this behavior.
 
   Example:
-  ```lean
+  ```
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```lean
+  ```
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_snd_fst : foo.snd.fst = 3
   @[simp] lemma foo_snd_snd : foo.snd.snd = 4
@@ -212,12 +215,12 @@ derives two `simp` lemmas:
   This will create a lemma of the form `foo.proj1.proj2.proj3 = ...`.
 
   Example:
-  ```lean
+  ```
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps fst fst_fst snd] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```lean
+  ```
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_fst_fst : foo.fst.fst = 1
   @[simp] lemma foo_snd : foo.snd = {fst := 3, snd := 4}
@@ -225,13 +228,13 @@ derives two `simp` lemmas:
 * If one of the values is an eta-expanded structure, we will eta-reduce this structure.
 
   Example:
-  ```lean
+  ```
   structure EquivPlusData (α β) extends α ≃ β where
     data : Bool
   @[simps] def EquivPlusData.rfl {α} : EquivPlusData α α := { Equiv.refl α with data := true }
   ```
   generates the following:
-  ```lean
+  ```
   @[simp] lemma bar_toEquiv : ∀ {α : Sort*}, bar.toEquiv = Equiv.refl α
   @[simp] lemma bar_data : ∀ {α : Sort*}, bar.data = true
   ```
@@ -419,7 +422,7 @@ structure, used by the `@[simps]` attribute.
 
 * You can generate this with the command `initialize_simps_projections`.
 * If not generated, the `@[simps]` attribute will generate this automatically.
-* To change the default value, see Note [custom simps projection].
+* To change the default value, see note "custom simps projection" below.
 * The first argument is the list of names of the universe variables used in the structure
 * The second argument is an array that consists of the projection data for each projection.
 -/
