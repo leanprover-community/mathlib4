@@ -54,23 +54,25 @@ jobs:
       uses: ./workflow-actions/.github/actions/get-mathlib-ci
 
     - name: Update the merge-conflict label
+      env:
+        PR_BASE_REF: ${{ github.base_ref }}
       run: |
         cd pr-branch
         printf 'PR number: "%s"\n' "${{ github.event.pull_request.number }}"
         git config user.name "leanprover-community-mathlib4-bot"
         git config user.email "leanprover-community-mathlib4-bot@users.noreply.github.com"
 
-        if git merge origin/master --no-ff --no-commit
+        if git merge "refs/remotes/origin/${PR_BASE_REF}" --no-ff --no-commit
         then
           git merge --abort || true
-          echo "This PR does not have merge conflicts with master."
+          echo "This PR does not have merge conflicts with ${PR_BASE_REF}."
           # we use curl rather than octokit/request-action so that the job won't fail
           # (and send an annoying email) if the labels don't exist
           curl --request DELETE \
             --url https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/merge-conflict \
             --header 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}'
         else
-          echo "This PR has merge conflicts with master."
+          echo "This PR has merge conflicts with ${PR_BASE_REF}."
           # we use curl rather than octokit/request-action so that the job won't fail
           # (and send an annoying email) if the labels don't exist
           curl --request POST \
