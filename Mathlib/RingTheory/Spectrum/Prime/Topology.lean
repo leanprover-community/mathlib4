@@ -1105,7 +1105,7 @@ def idempotentPairEquivClopens : IdempotentPair R ≃o Clopens (PrimeSpectrum R)
     exact ⟨fun h ↦ basicOpen_injOn_isIdempotentElem
       (a.isIdempotentElem_fst.mul b.isIdempotentElem_fst) a.isIdempotentElem_fst h, (by rw [·])⟩
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias mulZeroAddOneEquivClopens := idempotentPairEquivClopens
 
 lemma isRetrocompact_zeroLocus_compl {s : Set R} (hs : s.Finite) :
@@ -1432,37 +1432,37 @@ lemma idempotentElemEquivClopens_symm_sup (s₁ s₂ : Clopens (PrimeSpectrum R)
     e (s₁ ⊔ s₂) = ⟨_, (e s₁).isIdempotentElem.add_sub_mul (e s₂).isIdempotentElem⟩ :=
   map_sup ..
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens := idempotentElemEquivClopens
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias basicOpen_isIdempotentElemEquivClopens_symm := basicOpen_idempotentElemEquivClopens_symm
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias coe_isIdempotentElemEquivClopens_apply := coe_idempotentElemEquivClopens_apply
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_apply_toOpens := idempotentElemEquivClopens_apply_toOpens
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_mul := idempotentElemEquivClopens_mul
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_one_sub := idempotentElemEquivClopens_one_sub
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_symm_inf := idempotentElemEquivClopens_symm_inf
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_symm_compl := idempotentElemEquivClopens_symm_compl
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_symm_top := idempotentElemEquivClopens_symm_top
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_symm_bot := idempotentElemEquivClopens_symm_bot
 
-@[deprecated (since := "2026-11-20")]
+@[deprecated (since := "2026-12-14")]
 alias isIdempotentElemEquivClopens_symm_sup := idempotentElemEquivClopens_symm_sup
 
 end PrimeSpectrum

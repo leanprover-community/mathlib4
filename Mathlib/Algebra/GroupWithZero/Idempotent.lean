@@ -22,16 +22,8 @@ assert_not_exists Ring
 variable {M₀ : Type*}
 
 namespace IsIdempotentElem
-section MulZeroClass
-variable [MulZeroClass M₀]
 
-lemma zero : IsIdempotentElem (0 : M₀) := mul_zero _
-
-instance : Zero { p : M₀ // IsIdempotentElem p } where zero := ⟨0, zero⟩
-
-@[simp] lemma coe_zero : ↑(0 : { p : M₀ // IsIdempotentElem p }) = (0 : M₀) := rfl
-
-end MulZeroClass
+lemma zero [MulZeroClass M₀] : IsIdempotentElem (0 : M₀) := mul_zero _
 
 section CancelMonoidWithZero
 variable {G₀ : Type*} [MonoidWithZero G₀] [IsLeftCancelMulZero G₀]
@@ -45,3 +37,13 @@ alias ⟨eq_zero_or_one, _⟩ := iff_eq_zero_or_one
 
 end CancelMonoidWithZero
 end IsIdempotentElem
+
+namespace IdempotentElem
+
+@[simps (attr := norm_cast)]
+instance [MulZeroClass M₀] : Zero (IdempotentElem M₀) where zero := ⟨0, .zero⟩
+
+end IdempotentElem
+
+@[deprecated (since := "2026-12-14")]
+alias IsIdempotentElem.coe_zero := IdempotentElem.coe_zero

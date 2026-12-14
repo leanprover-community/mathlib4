@@ -55,14 +55,6 @@ lemma _root_.isIdempotentElem_iff_one_sub_mul_self :
     IsIdempotentElem a ↔ (1 - a) * a = 0 := by
   rw [sub_mul, one_mul, sub_eq_zero, eq_comm, IsIdempotentElem]
 
-instance : Compl {a : R // IsIdempotentElem a} where compl a := ⟨1 - a, a.prop.one_sub⟩
-
-@[simp] lemma coe_compl (a : {a : R // IsIdempotentElem a}) : ↑aᶜ = (1 : R) - ↑a := rfl
-
-@[simp] lemma compl_compl (a : {a : R // IsIdempotentElem a}) : aᶜᶜ = a := by ext; simp
-@[simp] lemma zero_compl : (0 : {a : R // IsIdempotentElem a})ᶜ = 1 := by ext; simp
-@[simp] lemma one_compl : (1 : {a : R // IsIdempotentElem a})ᶜ = 0 := by ext; simp
-
 end NonAssocRing
 
 section Semiring
@@ -152,3 +144,29 @@ theorem sub_iff [NonUnitalRing R] [HasUniqueDiv R] {p q : R}
   simp [sub_mul, mul_sub, hp.eq, hpq.eq, two_nsmul, sub_add, sub_sub]
 
 end IsIdempotentElem
+
+namespace IdempotentElem
+
+variable [NonAssocRing R]
+
+instance : Compl (IdempotentElem R) where compl a := ⟨1 - a, a.isIdempotentElem.one_sub⟩
+
+@[simp, norm_cast] lemma coe_compl (a : IdempotentElem R) : ↑aᶜ = (1 : R) - ↑a := rfl
+
+@[simp] lemma compl_compl (a : IdempotentElem R) : aᶜᶜ = a := by ext; simp
+@[simp] lemma compl_zero : (0 : IdempotentElem R)ᶜ = 1 := by ext; simp
+@[simp] lemma compl_one : (1 : IdempotentElem R)ᶜ = 0 := by ext; simp
+
+end IdempotentElem
+
+@[deprecated (since := "2026-12-14")]
+alias IsIdempotentElem.coe_compl := IdempotentElem.coe_compl
+
+@[deprecated (since := "2026-12-14")]
+alias IsIdempotentElem.compl_compl := IdempotentElem.compl_compl
+
+@[deprecated (since := "2026-12-14")]
+alias IsIdempotentElem.zero_compl := IdempotentElem.compl_zero
+
+@[deprecated (since := "2026-12-14")]
+alias IsIdempotentElem.one_compl := IdempotentElem.compl_one
