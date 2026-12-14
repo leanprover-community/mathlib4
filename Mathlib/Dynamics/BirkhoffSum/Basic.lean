@@ -126,6 +126,19 @@ theorem birkhoffSum_const (f : α → α) (a : M) {n : ℕ} :
 
 end AddCommMonoid
 
+/-- The iterates of a variable-step map follow the original orbit at the Birkhoff sums
+of the step lengths, taken along the variable-step orbit. -/
+theorem Function.iterate_eq_iterate_birkhoffSum {α : Type*} {f g : α → α}
+    {steps : α → ℕ} (h : ∀ x, g x = f^[steps x] x) (n : ℕ) (x : α) :
+    g^[n] x = f^[birkhoffSum g steps n x] x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc
+      g^[n + 1] x = f^[steps (g^[n] x)] (g^[n] x) := by rw [iterate_succ_apply', h]
+      _ = f^[birkhoffSum g steps (n + 1) x] x := by
+        rw [birkhoffSum_succ_apply, add_comm, iterate_add_apply, ← ih]
+
 section AddCommGroup
 
 variable {α G : Type*} [AddCommGroup G]
