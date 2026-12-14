@@ -630,12 +630,12 @@ instance (priority := 100) normal_of_isMulCommutative [IsMulCommutative G] (H : 
 namespace Normal
 
 @[to_additive]
-theorem conj_inv_mem (nH : H.Normal) (n : G) (hn : n ∈ H) (g : G) :
+theorem conj_inv_left_mem (nH : H.Normal) (n : G) (hn : n ∈ H) (g : G) :
     g⁻¹ * n * g ∈ H := by
   convert nH.conj_mem n hn g⁻¹
   rw [inv_inv]
 
-@[to_additive, deprecated (since := "2026-11-12")] alias conj_mem' := conj_inv_mem
+@[to_additive, deprecated (since := "2026-11-12")] alias conj_mem' := conj_inv_left_mem
 
 @[to_additive]
 theorem mem_comm (nH : H.Normal) {a b : G} (h : a * b ∈ H) : b * a ∈ H := by

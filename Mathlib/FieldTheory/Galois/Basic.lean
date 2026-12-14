@@ -450,7 +450,7 @@ instance of_fixedField_normal_subgroup [IsGalois K L]
     apply normal_iff_forall_map_le'.mpr
     rintro σ x ⟨a, ha, rfl⟩ τ
     exact (symm_apply_eq σ).mp
-      (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_inv_mem hn τ.val τ.property σ⟩)
+      (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_inv_left_mem hn τ.val τ.property σ⟩)
 
 /-- If `H` is a normal Subgroup of `Gal(L / K)`, then `Gal(fixedField H / K)` is isomorphic to
 `Gal(L / K) ⧸ H`. -/
