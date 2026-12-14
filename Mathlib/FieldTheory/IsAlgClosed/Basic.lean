@@ -5,12 +5,15 @@ Authors: Kenny Lau
 -/
 module
 
-public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.FieldTheory.Extension
 public import Mathlib.FieldTheory.Perfect
-public import Mathlib.RingTheory.Localization.Integral
 
+import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.Localization.Integral
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Algebraically Closed Field
@@ -20,17 +23,17 @@ and prove some of their properties.
 
 ## Main Definitions
 
-- `IsAlgClosed k` is the typeclass saying `k` is an algebraically closed field, i.e. every
+* `IsAlgClosed k` is the typeclass saying `k` is an algebraically closed field, i.e. every
   polynomial in `k` splits.
 
-- `IsAlgClosure R K` is the typeclass saying `K` is an algebraic closure of `R`, where `R` is a
+* `IsAlgClosure R K` is the typeclass saying `K` is an algebraic closure of `R`, where `R` is a
   commutative ring. This means that the map from `R` to `K` is injective, and `K` is
   algebraically closed and algebraic over `R`
 
-- `IsAlgClosed.lift` is a map from an algebraic extension `L` of `R`, into any algebraically
+* `IsAlgClosed.lift` is a map from an algebraic extension `L` of `R`, into any algebraically
   closed extension of `R`.
 
-- `IsAlgClosure.equiv` is a proof that any two algebraic closures of the
+* `IsAlgClosure.equiv` is a proof that any two algebraic closures of the
   same field are isomorphic.
 
 ## Tags
@@ -39,13 +42,12 @@ algebraic closure, algebraically closed
 
 ## Main results
 
-- `IsAlgClosure.of_splits`: if `K / k` is algebraic, and every monic irreducible polynomial over
+* `IsAlgClosure.of_splits`: if `K / k` is algebraic, and every monic irreducible polynomial over
   `k` splits in `K`, then `K` is algebraically closed (in fact an algebraic closure of `k`).
   For the stronger fact that only requires every such polynomial has a root in `K`,
   see `IsAlgClosure.of_exists_root`.
 
-  Reference: <https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf>, Theorem 2
-
+  Reference: {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf`, Theorem 2
 -/
 
 @[expose] public section
@@ -195,6 +197,20 @@ theorem of_exists_root (H : ∀ p : k[X], p.Monic → Irreducible p → ∃ x, p
   obtain ⟨x, hx⟩ := H f h
   exact Splits.of_degree_eq_one (degree_eq_one_of_irreducible_of_root h hx)
 
+-- TODO : add universe-polymorphic version (algebraic extensions have the same cardinality)
+/--
+If `k` has no nontrivial finite extension, then `k` is algebraically closed.
+-/
+theorem of_finiteDimensional_imp_finrank_eq_one
+    (H : ∀ (l : Type u) [Field l] [Algebra k l] [FiniteDimensional k l], Module.finrank k l = 1) :
+    IsAlgClosed k :=
+  .of_exists_root _ fun f f_monic f_irr ↦
+    have := Fact.mk f_irr
+    have := f_monic.finite_adjoinRoot
+    exists_root_of_natDegree_eq_one <| by
+      rw [← finrank_quotient_span_eq_natDegree]
+      exact H (AdjoinRoot f)
+
 theorem of_ringEquiv (k' : Type u) [Field k'] (e : k ≃+* k')
     [IsAlgClosed k] : IsAlgClosed k' := by
   apply IsAlgClosed.of_exists_root
@@ -271,7 +287,7 @@ attribute [instance] IsAlgClosure.isAlgebraic
 
 theorem isAlgClosure_iff (K : Type v) [Field K] [Algebra k K] :
     IsAlgClosure k K ↔ IsAlgClosed K ∧ Algebra.IsAlgebraic k K :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.isAlgClosed, h.isAlgebraic⟩, fun h => ⟨h.1, h.2⟩⟩
 
 instance (priority := 100) IsAlgClosure.normal (R K : Type*) [Field R] [Field K] [Algebra R K]
     [IsAlgClosure R K] : Normal R K where
@@ -310,7 +326,7 @@ theorem eval_surjective {p : M[X]} (hp : p.natDegree ≠ 0) : Function.Surjectiv
 
 /-- If E/L/K is a tower of field extensions with E/L algebraic, and if M is an algebraically
   closed extension of K, then any embedding of L/K into M/K extends to an embedding of E/K.
-  Known as the extension lemma in https://math.stackexchange.com/a/687914. -/
+  Known as the extension lemma in {url}`https://math.stackexchange.com/a/687914`. -/
 theorem surjective_domRestrict_of_isAlgebraic {E : Type*}
     [Field E] [Algebra K E] [Algebra L E] [IsScalarTower K L E] [Algebra.IsAlgebraic L E] :
     Function.Surjective fun φ : E →ₐ[K] M ↦ φ.domRestrict L :=
@@ -460,8 +476,8 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
     (show Function.Injective (algebraMap S R) from hSR.injective))
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
-  simp only [RingEquiv.toRingHom_eq_coe, Function.comp_apply, RingHom.coe_comp,
-    AlgEquiv.coe_toRingEquiv, RingEquiv.coe_toRingHom]
+  simp only [RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
+    RingHom.coe_coe, Function.comp_apply]
   conv_lhs => rw [← hSR.symm_apply_apply x]
   change equivOfAlgebraic' R S L M (algebraMap R L (hSR x)) = _
   rw [AlgEquiv.commutes]
@@ -473,7 +489,7 @@ noncomputable def equivOfEquiv (hSR : S ≃+* R) : L ≃+* M :=
 @[simp]
 theorem equivOfEquiv_comp_algebraMap (hSR : S ≃+* R) :
     (↑(equivOfEquiv L M hSR) : L →+* M).comp (algebraMap S L) = (algebraMap R M).comp hSR :=
-  (equivOfEquivAux L M hSR).2
+  (equivOfEquivAux L M hSR).property
 
 @[simp]
 theorem equivOfEquiv_algebraMap (hSR : S ≃+* R) (s : S) :

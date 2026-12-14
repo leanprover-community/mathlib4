@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subrings
 
@@ -30,24 +33,17 @@ Notation used here:
 `(A : Subring R) (B : Subring S) (s : Set R)`
 
 * `Subring R` : the type of subrings of a ring `R`.
-
 * `instance : CompleteLattice (Subring R)` : the complete lattice structure on the subrings.
-
 * `Subring.center` : the center of a ring `R`.
-
 * `Subring.closure` : subring closure of a set, i.e., the smallest subring that includes the set.
 
 * `Subring.gi` : `closure : Set M → Subring M` and coercion `(↑) : Subring M → et M`
   form a `GaloisInsertion`.
-
 * `comap f B : Subring A` : the preimage of a subring `B` along the ring homomorphism `f`
-
 * `map f A : Subring B` : the image of a subring `A` along the ring homomorphism `f`.
 
 * `prod A B : Subring (R × S)` : the product of subrings
-
 * `f.range : Subring B` : the range of the ring homomorphism `f`.
-
 * `eqLocus f g : Subring R` : given ring homomorphisms `f g : R →+* S`,
      the subring of `R` where `f x = g x`
 
@@ -60,6 +56,7 @@ Lattice inclusion (e.g. `≤` and `⊓`) is used rather than set notation (`⊆`
 `∈` is defined as membership of a subring's underlying set.
 
 ## Tags
+
 subring, subrings
 -/
 
@@ -188,13 +185,20 @@ lemma toAddSubgroup_injective : (toAddSubgroup : Subring R → AddSubgroup R).In
 lemma toSubmonoid_injective : (fun s : Subring R => s.toSubmonoid).Injective :=
   fun _ _ h ↦ SetLike.ext (SetLike.ext_iff.mp h :)
 
+-- Not `@[simp]` since `simp` can already prove it.
+lemma toAddSubgroup_inj {s t : Subring R} : s.toAddSubgroup = t.toAddSubgroup ↔ s = t := by simp
+
+-- Not `@[simp]` since `simp` can prove it via `Subsemiring.toSubmonoid_inj`.
+lemma toSubmonoid_inj {s t : Subring R} : s.toSubmonoid = t.toSubmonoid ↔ s = t :=
+  toSubmonoid_injective.eq_iff
+
 instance : PartialOrder (Subring R) := .ofSetLike (Subring R)
 
 initialize_simps_projections Subring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subring` obtained from an element of a `SubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
+protected def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
     (s : S) : Subring R where
   carrier := s
   add_mem' := add_mem
@@ -329,29 +333,23 @@ protected theorem zsmul_mem {x : R} (hx : x ∈ s) (n : ℤ) : n • x ∈ s :=
 protected theorem pow_mem {R : Type*} [Ring R] (s : Subring R) {x : R} (hx : x ∈ s) (n : ℕ) :
     x ^ n ∈ s := pow_mem hx n
 
-@[simp, norm_cast]
 theorem coe_add (x y : s) : (↑(x + y) : R) = ↑x + ↑y :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_neg (x : s) : (↑(-x) : R) = -↑x :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_mul (x y : s) : (↑(x * y) : R) = ↑x * ↑y :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : s) : R) = 0 :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_one : ((1 : s) : R) = 1 :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_pow {R} [Ring R] (s : Subring R) (x : s) (n : ℕ) : ↑(x ^ n) = (x : R) ^ n :=
-  SubmonoidClass.coe_pow x n
+  rfl
 
 theorem coe_eq_zero_iff {x : s} : (x : R) = 0 ↔ x = 0 :=
   ⟨fun h => Subtype.ext (Trans.trans h s.coe_zero.symm), fun h => h.symm ▸ s.coe_zero⟩
@@ -405,14 +403,12 @@ theorem coe_toSubsemiring (s : Subring R) : (s.toSubsemiring : Set R) = s :=
 theorem mem_toSubmonoid {s : Subring R} {x : R} : x ∈ s.toSubmonoid ↔ x ∈ s :=
   Iff.rfl
 
-@[simp]
 theorem coe_toSubmonoid (s : Subring R) : (s.toSubmonoid : Set R) = s :=
   rfl
 
 theorem mem_toAddSubgroup {s : Subring R} {x : R} : x ∈ s.toAddSubgroup ↔ x ∈ s :=
   Iff.rfl
 
-@[simp]
 theorem coe_toAddSubgroup (s : Subring R) : (s.toAddSubgroup : Set R) = s :=
   rfl
 

@@ -20,11 +20,9 @@ an abbreviation for `Concept α α (· ≤ ·)`. This means we don't need to rep
 complete lattice; instead, the file simply proves that any order embedding into another complete
 lattice factors through it.
 
-## Todo
+## TODO
 
-- Build the order isomorphism `DedekindCut ℚ ≃o EReal`.
-
-- Make the `to_dual` tactic work so that some lemmas are created automatically, eg
+* Make the `to_dual` tactic work so that some lemmas are created automatically, eg
   `DedekindCut.le_principal_iff` from `DedekindCut.principal_le_iff`.
   See [https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3328958630]
 
@@ -48,7 +46,8 @@ For `A : DedekindCut α`, the sets `A.left` and `A.right` are related by
 `upperBounds A.left = A.right` and `lowerBounds A.right = A.left`.
 
 The theorem `DedekindCut.principalEmbedding_trans_factorEmbedding` proves that if `α` is a partial
-order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`. -/
+order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`.
+-/
 abbrev DedekindCut [Preorder α] := Concept α α (· ≤ ·)
 
 to_dual_name_hint Left Right
@@ -66,6 +65,9 @@ abbrev left (A : DedekindCut α) : Set α := A.extent
 /-- The right set of a Dedekind cut. This is an alias for `Concept.intent`. -/
 @[to_dual existing]
 abbrev right (A : DedekindCut α) : Set α := A.intent
+
+@[simp] theorem left_mk (l r : Set α) (hl hr) : left (mk l r hl hr) = l := rfl
+@[simp] theorem right_mk (l r : Set α) (hl hr) : right (mk l r hl hr) = r := rfl
 
 /-- See `DedekindCut.ext'` for a version using the right set instead. -/
 @[ext] theorem ext {A B : DedekindCut α} (h : A.left = B.left) : A = B := Concept.ext h
@@ -140,6 +142,22 @@ lemma principal_le_iff {a : α} {c : DedekindCut α} :
     principal a ≤ c ↔ a ∈ c.left := by
   simp only [← left_subset_left_iff, left_principal]
   exact ⟨fun h ↦ h self_mem_Iic, fun h y hy ↦ c.isLowerSet_left hy h⟩
+
+theorem biSup_principal_left (c : DedekindCut α) : ⨆ x ∈ c.left, principal x = c := by
+  refine le_antisymm (iSup₂_le <| by simp [principal_le_iff])
+    (right_subset_right_iff.mp fun x hx ↦ ?_)
+  rw [← upperBounds_left]
+  intro y hy
+  grw [← principal_le_principal]
+  exact (le_biSup _ hy).trans (le_principal_iff.2 hx)
+
+theorem biInf_principal_right (c : DedekindCut α) : ⨅ x ∈ c.right, principal x = c := by
+  refine le_antisymm (left_subset_left_iff.mp fun x hx ↦ ?_)
+    (le_iInf₂ <| by simp [le_principal_iff])
+  rw [← lowerBounds_right]
+  intro y hy
+  rw [← principal_le_principal]
+  exact (principal_le_iff.mpr hx).trans (biInf_le _ hy)
 
 /-- We can never have a computable decidable instance, for the same reason we can't on `Set α`. -/
 noncomputable instance : DecidableLE (DedekindCut α) :=

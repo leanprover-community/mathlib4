@@ -16,6 +16,9 @@ public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.NormNum.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Determinants of matrix literals by echelon decomposition
 
@@ -24,10 +27,10 @@ through the certificate `Echelon.Decomposition A L σ pivot` of its echelon deco
 
 ## Main definitions
 
-- `proveEchelonDet`: proves `A.det = v` for a square matrix literal `A` from its echelon
+* `proveEchelonDet`: proves `A.det = v` for a square matrix literal `A` from its echelon
   decomposition.
-- `detValue`: computes the value of the determinant from the decomposition data.
-- `certifyDiagProd`: computes the product of the diagonal of a list-based matrix literal with its
+* `detValue`: computes the value of the determinant from the decomposition data.
+* `certifyDiagProd`: computes the product of the diagonal of a list-based matrix literal with its
   proof.
 
 ## Implementation notes
@@ -65,7 +68,7 @@ def certifyDiagProd {u : Level} {m : Nat} {α : Q(Type u)} (rα : Q(CommRing $α
 /-- The value of the determinant read off the decomposition `data`, computed by `s * u / l`,
 where `u` and `l` are the diagonal products of `U` and `L` and `s` is the sign of the swaps.
 -/
-def detValue {u : Level} {α : Q(Type u)} (m : Nat) {V : Type} (model : Model α V)
+def detValue {u : Level} {α : Q(Type u)} (m : Nat) {V : Type} (model : ModelAux α V)
     (data : BareissData V) : MetaM (Option Q($α)) := do
   let ops := model.ops
   -- In positive characteristic a missing pivot leaves a diagonal entry that is a nonzero multiple

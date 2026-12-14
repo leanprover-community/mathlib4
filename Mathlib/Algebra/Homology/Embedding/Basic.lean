@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 import Mathlib.Tactic.Push
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Embeddings of complex shapes
 
 Given two complex shapes `c : ComplexShape ι` and `c' : ComplexShape ι'`,
@@ -29,28 +32,27 @@ category of an abelian category (TODO).
 
 ## Description of the API
 
-- The extension functor `e.extendFunctor C : HomologicalComplex C c ⥤ HomologicalComplex C c'`
+* The extension functor `e.extendFunctor C : HomologicalComplex C c ⥤ HomologicalComplex C c'`
   (extending by the zero object outside of the image of `e.f`) is defined in
   the file `Embedding.Extend`;
-- assuming `e.IsRelIff`, the restriction functor
+* assuming `e.IsRelIff`, the restriction functor
   `e.restrictionFunctor C : HomologicalComplex C c' ⥤ HomologicalComplex C c`
   is defined in the file `Embedding.Restriction`;
-- the stupid truncation functor
+* the stupid truncation functor
   `e.stupidTruncFunctor C : HomologicalComplex C c' ⥤ HomologicalComplex C c'`
   which is the composition of the two previous functors is defined in the file
   `Embedding.StupidTrunc`.
-- assuming `e.IsTruncGE`, we have truncation functors
+* assuming `e.IsTruncGE`, we have truncation functors
   `e.truncGE'Functor C : HomologicalComplex C c' ⥤ HomologicalComplex C c` and
   `e.truncGEFunctor C : HomologicalComplex C c' ⥤ HomologicalComplex C c'`
   (see the file `Embedding.TruncGE`), and a natural
   transformation `e.πTruncGENatTrans : 𝟭 _ ⟶ e.truncGEFunctor C` which is a quasi-isomorphism
   in degrees in the image of `e.f` (TODO);
-- assuming `e.IsTruncLE`, we have truncation functors
+* assuming `e.IsTruncLE`, we have truncation functors
   `e.truncLE'Functor C : HomologicalComplex C c' ⥤ HomologicalComplex C c` and
   `e.truncLEFunctor C : HomologicalComplex C c' ⥤ HomologicalComplex C c'`, and a natural
   transformation `e.ιTruncLENatTrans : e.truncGEFunctor C ⟶ 𝟭 _` which is a quasi-isomorphism
   in degrees in the image of `e.f` (TODO);
-
 -/
 
 @[expose] public section
@@ -64,6 +66,7 @@ namespace ComplexShape
 /-- An embedding of a complex shape `c : ComplexShape ι` into a complex shape
 `c' : ComplexShape ι'` consists of an injective map `f : ι → ι'` which satisfies
 a compatibility with respect to the relations `c.Rel` and `c'.Rel`. -/
+@[ext, to_dual self (relevant_arg := _)]
 structure Embedding where
   /-- the map between the underlying types of indices -/
   f : ι → ι'
@@ -76,7 +79,7 @@ variable {c c'}
 variable (e : Embedding c c')
 
 /-- The opposite embedding in `Embedding c.symm c'.symm` of `e : Embedding c c'`. -/
-@[simps]
+@[simps, implicit_reducible]
 def op : Embedding c.symm c'.symm where
   f := e.f
   injective_f := e.injective_f
@@ -84,9 +87,11 @@ def op : Embedding c.symm c'.symm where
 
 /-- An embedding of complex shapes `e` satisfies `e.IsRelIff` if the implication
 `e.rel` is an equivalence. -/
+@[to_dual self (relevant_arg := _)]
 class IsRelIff : Prop where
   rel' (i₁ i₂ : ι) (h : c'.Rel (e.f i₁) (e.f i₂)) : c.Rel i₁ i₂
 
+@[to_dual self]
 lemma rel_iff [e.IsRelIff] (i₁ i₂ : ι) : c'.Rel (e.f i₁) (e.f i₂) ↔ c.Rel i₁ i₂ := by
   constructor
   · apply IsRelIff.rel'
@@ -103,16 +108,19 @@ variable (f : ι → ι') (hf : Function.Injective f)
 
 /-- Constructor for embeddings between complex shapes when we have an equivalence
 `∀ (i₁ i₂ : ι), c.Rel i₁ i₂ ↔ c'.Rel (f i₁) (f i₂)`. -/
-@[simps]
+@[simps, implicit_reducible, to_dual self]
 def mk' : Embedding c c' where
   f := f
   injective_f := hf
   rel h := (iff _ _).1 h
 
-instance : (mk' c c' f hf iff).IsRelIff where
+@[to_dual self]
+instance IsRelIff.mk' : (mk' c c' f hf iff).IsRelIff where
   rel' _ _ h := (iff _ _).2 h
 
 end
+
+to_dual_name_hint LE GE, Up Down
 
 /-- The condition that the image of the map `e.f` of an embedding of
 complex shapes `e : Embedding c c'` is stable by `c'.next`. -/
@@ -120,23 +128,20 @@ class IsTruncGE : Prop extends e.IsRelIff where
   mem_next {j : ι} {k' : ι'} (h : c'.Rel (e.f j) k') :
     ∃ k, e.f k = k'
 
-lemma mem_next [e.IsTruncGE] {j : ι} {k' : ι'} (h : c'.Rel (e.f j) k') : ∃ k, e.f k = k' :=
-  IsTruncGE.mem_next h
-
 /-- The condition that the image of the map `e.f` of an embedding of
 complex shapes `e : Embedding c c'` is stable by `c'.prev`. -/
+@[to_dual (relevant_arg := _)]
 class IsTruncLE : Prop extends e.IsRelIff where
   mem_prev {i' : ι'} {j : ι} (h : c'.Rel i' (e.f j)) :
     ∃ i, e.f i = i'
 
-lemma mem_prev [e.IsTruncLE] {i' : ι'} {j : ι} (h : c'.Rel i' (e.f j)) : ∃ i, e.f i = i' :=
-  IsTruncLE.mem_prev h
+@[to_dual (rename := k' → i')]
+lemma mem_next [e.IsTruncGE] {j : ι} {k' : ι'} (h : c'.Rel (e.f j) k') : ∃ k, e.f k = k' :=
+  IsTruncGE.mem_next h
 
+@[to_dual]
 instance [e.IsTruncGE] : e.op.IsTruncLE where
   mem_prev h := e.mem_next h
-
-instance [e.IsTruncLE] : e.op.IsTruncGE where
-  mem_next h := e.mem_prev h
 
 open scoped Classical in
 /-- The map `ι' → Option ι` which sends `e.f i` to `some i` and the other elements to `none`. -/
@@ -175,99 +180,79 @@ section
 
 variable {A : Type*} [AddCommSemigroup A] [IsRightCancelAdd A] [One A]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The embedding from `up' a` to itself via (· + b). -/
-@[simps!]
+@[to_dual (attr := simps!, implicit_reducible)
+/-- The embedding from `down' a` to itself via (· + b). -/]
 def embeddingUp'Add (a b : A) : Embedding (up' a) (up' a) :=
   Embedding.mk' _ _ (· + b)
     (fun _ _ h => by simpa using h)
     (by dsimp; simp_rw [add_right_comm _ b a, add_right_cancel_iff, implies_true])
 
-set_option backward.isDefEq.respectTransparency false in
-instance (a b : A) : (embeddingUp'Add a b).IsRelIff := by dsimp [embeddingUp'Add]; infer_instance
+@[to_dual]
+instance (a b : A) : (embeddingUp'Add a b).IsRelIff := .mk' ..
 
+@[to_dual]
 instance (a b : A) : (embeddingUp'Add a b).IsTruncGE where
   mem_next {j _} h := ⟨j + a, (add_right_comm _ _ _).trans h⟩
 
-set_option backward.defeqAttrib.useBackward true in
-/-- The embedding from `down' a` to itself via (· + b). -/
-@[simps!]
-def embeddingDown'Add (a b : A) : Embedding (down' a) (down' a) :=
-  Embedding.mk' _ _ (· + b)
-    (fun _ _ h => by simpa using h)
-    (by dsimp; simp_rw [add_right_comm _ b a, add_right_cancel_iff, implies_true])
-
-set_option backward.isDefEq.respectTransparency false in
-instance (a b : A) : (embeddingDown'Add a b).IsRelIff := by
-  dsimp [embeddingDown'Add]; infer_instance
-
-instance (a b : A) : (embeddingDown'Add a b).IsTruncLE where
-  mem_prev {_ x} h := ⟨x + a, (add_right_comm _ _ _).trans h⟩
-
 end
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The obvious embedding from `up ℕ` to `up ℤ`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def embeddingUpNat : Embedding (up ℕ) (up ℤ) :=
   Embedding.mk' _ _ (fun n => n)
     (fun _ _ h => by simpa using h)
     (by dsimp; lia)
 
-set_option backward.isDefEq.respectTransparency false in
-instance : embeddingUpNat.IsRelIff := by dsimp [embeddingUpNat]; infer_instance
+instance : embeddingUpNat.IsRelIff := .mk' ..
 
 instance : embeddingUpNat.IsTruncGE where
   mem_next {j _} h := ⟨j + 1, h⟩
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The embedding from `down ℕ` to `up ℤ` with sends `n` to `-n`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def embeddingDownNat : Embedding (down ℕ) (up ℤ) :=
   Embedding.mk' _ _ (fun n => -n)
     (fun _ _ h => by simpa using h)
     (by dsimp; lia)
 
-set_option backward.isDefEq.respectTransparency false in
-instance : embeddingDownNat.IsRelIff := by dsimp [embeddingDownNat]; infer_instance
+instance : embeddingDownNat.IsRelIff := .mk' ..
 
-set_option backward.defeqAttrib.useBackward true in
 instance : embeddingDownNat.IsTruncLE where
   mem_prev {i j} h := ⟨j + 1, by dsimp at h ⊢; lia⟩
 
 variable (p : ℤ)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The embedding from `up ℕ` to `up ℤ` which sends `n : ℕ` to `p + n`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def embeddingUpIntGE : Embedding (up ℕ) (up ℤ) :=
   Embedding.mk' _ _ (fun n => p + n)
     (fun _ _ h => by dsimp at h; lia)
     (by dsimp; lia)
 
-set_option backward.isDefEq.respectTransparency false in
-instance : (embeddingUpIntGE p).IsRelIff := by dsimp [embeddingUpIntGE]; infer_instance
+instance : (embeddingUpIntGE p).IsRelIff := .mk' ..
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (embeddingUpIntGE p).IsTruncGE where
   mem_next {j _} h := ⟨j + 1, by dsimp at h ⊢; lia⟩
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The embedding from `down ℕ` to `up ℤ` which sends `n : ℕ` to `p - n`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def embeddingUpIntLE : Embedding (down ℕ) (up ℤ) :=
   Embedding.mk' _ _ (fun n => p - n)
     (fun _ _ h => by dsimp at h; lia)
     (by dsimp; lia)
 
-set_option backward.isDefEq.respectTransparency false in
-instance : (embeddingUpIntLE p).IsRelIff := by dsimp [embeddingUpIntLE]; infer_instance
+instance : (embeddingUpIntLE p).IsRelIff := .mk' ..
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (embeddingUpIntLE p).IsTruncLE where
   mem_prev {_ k} h := ⟨k + 1, by dsimp at h ⊢; lia⟩
 
-set_option backward.defeqAttrib.useBackward true in
+lemma embeddingUpIntGE_zero : embeddingUpIntGE 0 = embeddingUpNat := by
+  aesop
+
+lemma embeddingUpIntLE_zero : embeddingUpIntLE 0 = embeddingDownNat := by
+  aesop
+
 lemma notMem_range_embeddingUpIntLE_iff (n : ℤ) :
     (∀ (i : ℕ), (embeddingUpIntLE p).f i ≠ n) ↔ p < n := by
   constructor
@@ -278,7 +263,6 @@ lemma notMem_range_embeddingUpIntLE_iff (n : ℤ) :
     dsimp
     lia
 
-set_option backward.defeqAttrib.useBackward true in
 lemma notMem_range_embeddingUpIntGE_iff (n : ℤ) :
     (∀ (i : ℕ), (embeddingUpIntGE p).f i ≠ n) ↔ n < p := by
   constructor

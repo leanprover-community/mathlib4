@@ -9,6 +9,9 @@ public import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.Probability.Moments.Variance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covariance in Banach spaces
 
@@ -35,11 +38,9 @@ Let `μ` be a finite measure on a normed space `E` with the Borel σ-algebra. We
 ## Implementation notes
 
 The hypothesis that `μ` has a second moment is written as `MemLp id 2 μ` in the code.
-
 -/
 
 @[expose] public section
-
 
 open MeasureTheory ProbabilityTheory NormedSpace
 open scoped ENNReal NNReal Real Topology
@@ -92,10 +93,10 @@ lemma norm_toLpₗ_le [OpensMeasurableSpace E] (L : StrongDual 𝕜 E) :
       eLpNorm_exponent_top h_Lp.aestronglyMeasurable]
     simp only [eLpNormEssSup, id_eq]
     suffices (essSup (fun x ↦ ‖L x‖ₑ) μ).toReal ≤ (essSup (fun x ↦ ‖L‖ₑ * ‖x‖ₑ) μ).toReal by
-      rwa [ENNReal.essSup_const_mul, ENNReal.toReal_mul, toReal_enorm] at this
+      rwa [ENNReal.essSup_const_mul, ENNReal.toReal_mul, toReal_eNorm] at this
     gcongr
     · rw [ENNReal.essSup_const_mul]
-      have hid : essSup enorm μ ≠ ∞ := by
+      have hid : essSup eNorm μ ≠ ∞ := by
         change eLpNormEssSup id μ ≠ ∞
         rw [← eLpNorm_exponent_top h_Lp.aestronglyMeasurable]
         exact h_Lp.eLpNorm_ne_top
@@ -107,12 +108,12 @@ lemma norm_toLpₗ_le [OpensMeasurableSpace E] (L : StrongDual 𝕜 E) :
     refine this.trans_eq ?_
     simp only [ENNReal.toReal_mul]
     rw [← ENNReal.toReal_rpow, Real.mul_rpow (by positivity) (by positivity),
-      ← Real.rpow_mul (by positivity), mul_inv_cancel₀ h0.ne', Real.rpow_one, toReal_enorm]
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simp [hp]) hp_top h_Lp.aestronglyMeasurable,
+      ← Real.rpow_mul (by positivity), mul_inv_cancel₀ h0.ne', Real.rpow_one, toReal_eNorm]
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp [hp]) hp_top h_Lp.aestronglyMeasurable,
       ENNReal.toReal_rpow]
     simp
   rw [StrongDual.toLpₗ_apply h_Lp, Lp.norm_toLp,
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (f := ⇑L) (by simp [hp]) hp_top
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal (f := ⇑L) (by simp [hp]) hp_top
       (L.continuous.comp_aestronglyMeasurable h_Lp.aestronglyMeasurable)]
   simp only [one_div]
   refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
@@ -122,7 +123,7 @@ lemma norm_toLpₗ_le [OpensMeasurableSpace E] (L : StrongDual 𝕜 E) :
     rwa [ENNReal.ofReal_toReal]
     refine ENNReal.mul_ne_top (by simp) ?_
     have h := h_Lp.eLpNorm_ne_top
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simp [hp]) hp_top
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simp [hp]) hp_top
       h_Lp.aestronglyMeasurable] at h
     simpa [h0] using h
   calc ∫⁻ x, ‖L x‖ₑ ^ p.toReal ∂μ
@@ -242,31 +243,44 @@ noncomputable
 def covarianceBilinDual (μ : Measure E) : StrongDual ℝ E →L[ℝ] StrongDual ℝ E →L[ℝ] ℝ :=
   uncenteredCovarianceBilinDual (μ.map (fun x ↦ x - ∫ x, x ∂μ))
 
-omit [BorelSpace E] in
 lemma _root_.MeasureTheory.memLp_id_of_self_sub_integral {p : ℝ≥0∞}
     (h_Lp : MemLp (fun x ↦ x - ∫ y, y ∂μ) p μ) : MemLp id p μ := by
   have : (id : E → E) = fun x ↦ x - ∫ x, x ∂μ + ∫ x, x ∂μ := by ext; simp
   rw [this]
   apply h_Lp.add
   set c := ∫ x, x ∂μ
-  /- We need to check that the constant `c = ∫ x, x ∂μ` is in `L^p`. Note that we don't assume
+  /- It suffices to check that the constant `c = ∫ x, x ∂μ` is in `L^p`. Note that we don't assume
   that `μ` is finite, so this requires an argument. If the constant is zero, it's obvious.
   If it's nonzero, this means that `x` is integrable for `μ` (as otherwise the integral would be
   `0` by our choice of junk value), so `‖x‖ ^ (1/p)` is in `L^p`.
   The constant `c` is controlled by `2 ‖x - c‖` close to `0` (say when `‖x‖ ≤ ‖c‖ / 2`)
   and by a multiple of `‖x‖ ^ (1/p)` away from `0`. Those two functions
-  are in `L^p` by assumptions, so the constant `c` also is. -/
-  by_cases hx : c = 0
-  · simp [hx]
+  are in `L^p` by assumptions, so the constant `c` also is.
+  The case `p = 0` is handled separately: by `h_Lp`, the function `x - c` has finite measure
+  support, so `μ` is finite on the complement of `c`. As `id` is integrable and `c` is nonzero,
+  the measure of `{c}` is also finite, so `μ` is a finite measure. -/
+  by_cases hc : c = 0
+  · simp [hc]
+  have I : Integrable (fun (x : E) ↦ ‖x‖) μ := by
+    apply Integrable.norm
+    contrapose hc
+    exact integral_undef hc
   rcases eq_or_ne p 0 with rfl | hp0
-  · simp [aestronglyMeasurable_const]
+  · have B : (Function.support fun x ↦ ‖x - c‖ₑ) = {c}ᶜ := by ext; simp [sub_eq_zero]
+    simp only [memLp_zero_iff, B] at h_Lp
+    have C : μ {c} < ∞ := by
+      have := I.restrict (s := {c})
+      simp only [Integrable, Measure.restrict_singleton, HasFiniteIntegral, eNorm_norm,
+        lintegral_smul_measure, lintegral_dirac, smul_eq_mul, ENNReal.mul_lt_top_iff, eNorm_lt_top,
+        and_true, eNorm_eq_zero, hc, or_false] at this
+      rcases this.2 with h | h <;> simp [h]
+    have A : Function.support (fun (x : E) ↦ ‖c‖ₑ) = Set.univ := by ext; simp [hc]
+    simp only [memLp_zero_iff, aestronglyMeasurable_const, A, true_and]
+    apply lt_of_le_of_lt ?_ (ENNReal.add_lt_add h_Lp.2 C)
+    exact (measure_mono (by simp)).trans (measure_union_le _ _)
   rcases eq_or_ne p ∞ with rfl | hptop
   · exact memLp_top_const c
   apply (integrable_norm_rpow_iff (by fun_prop) hp0 hptop).1
-  have I : Integrable (fun (x : E) ↦ ‖x‖) μ := by
-    apply Integrable.norm
-    contrapose hx
-    exact integral_undef hx
   have := (h_Lp.integrable_norm_rpow hp0 hptop).const_mul (2 ^ p.toReal)
   apply (((I.const_mul (2 * ‖c‖ ^ (p.toReal - 1))).add this)).mono' (by fun_prop)
   filter_upwards [] with y
