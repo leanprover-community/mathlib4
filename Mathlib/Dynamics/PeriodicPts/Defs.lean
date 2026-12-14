@@ -207,6 +207,18 @@ theorem mk_mem_periodicPts (hn : 0 < n) (hx : IsPeriodicPt f n x) : x ∈ period
 theorem mem_periodicPts : x ∈ periodicPts f ↔ ∃ n > 0, IsPeriodicPt f n x :=
   Iff.rfl
 
+/-- An orbit visits each nonperiodic point at most once. -/
+theorem iterate_injOn_notMem_periodicPts (f : α → α) (x : α) :
+    {n | f^[n] x ∉ periodicPts f}.InjOn (f^[·] x) := by
+  have le_of_eq {m n : ℕ} (hm : f^[m] x ∉ periodicPts f)
+      (h : f^[m] x = f^[n] x) : n ≤ m := by
+    by_contra! hmn
+    refine hm (mk_mem_periodicPts (Nat.sub_pos_of_lt hmn) ?_)
+    change f^[n - m] (f^[m] x) = f^[m] x
+    rw [← iterate_add_apply, Nat.sub_add_cancel hmn.le, ← h]
+  intro m hm n hn h
+  exact le_antisymm (le_of_eq hn h.symm) (le_of_eq hm h)
+
 theorem periodicPts_subset_range : periodicPts f ⊆ range f := by
   intro x h
   rw [mem_periodicPts] at h
