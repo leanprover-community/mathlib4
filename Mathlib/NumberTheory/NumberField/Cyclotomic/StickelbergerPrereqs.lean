@@ -681,17 +681,26 @@ theorem IsCyclotomicExtension.Rat.gcd_inf {K : Type*} [Field K] [NumberField K]
       rw [← ht]
       exact pow_mem (mem_adjoin_simple_self ℚ _) t
 
+open Polynomial in
+/-- An automorphism `σ` sends `ζ` to `ζ ^ k` exactly when `autEquivPow` sends `σ` to `k`. -/
+theorem IsCyclotomicExtension.apply_eq_pow_iff_autEquivPow_eq {n : ℕ} [NeZero n] {K L : Type*}
+    [Field K] [CommRing L] [IsDomain L] [Algebra K L] [IsCyclotomicExtension {n} K L]
+    (h : Irreducible (cyclotomic n K)) {σ : Gal(L/K)} {k : ZMod n} {ζ : L}
+    (hζ : IsPrimitiveRoot ζ n) :
+    σ ζ = ζ ^ k.val ↔ autEquivPow L h σ = k := by
+  rw [autEquivPow_apply_of_pow_eq_one L h _ hζ.pow_eq_one, ← (hζ.isUnit (NeZero.ne n)).unit_spec,
+    ←  Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.ext_iff, pow_eq_pow_iff_modEq,
+    ← (hζ.isUnit_unit (NeZero.ne n)).eq_orderOf, ← ZMod.natCast_eq_natCast_iff,
+    ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
+
 -- TODO: use this to golf `IsCyclotomicExtension.Rat.galEquivZMod_restrictNormal_apply`.
 open NumberField IsCyclotomicExtension IsCyclotomicExtension.Rat in
 /-- An automorphism `σ` sends `ζ` to `ζ ^ k` exactly when `galEquivZMod` sends `σ` to `k`. -/
 theorem IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq {n : ℕ} [NeZero n]
     {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K] {σ : Gal(K/ℚ)}
     {k : ZMod n} {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
-    σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k := by
-  rw [galEquivZMod_apply_of_pow_eq n K σ hζ.pow_eq_one, ← (hζ.isUnit (NeZero.ne n)).unit_spec ,
-    ←  Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.ext_iff, pow_eq_pow_iff_modEq,
-    ← (hζ.isUnit_unit (NeZero.ne n)).eq_orderOf, ← ZMod.natCast_eq_natCast_iff,
-    ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
+    σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k :=
+  apply_eq_pow_iff_autEquivPow_eq _ hζ
 
 end Cyclotomic
 
