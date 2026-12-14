@@ -246,14 +246,8 @@ theorem commProb_le_index_center' :
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
   by_contra hG
-  -- `G ⧸ center G` is not cyclic, so `center G` has index at least `4`.
-  have hi : 4 ≤ (center G).index := not_lt.mp fun hi ↦ hG <| by
-    suffices IsCyclic (G ⧸ center G) from isMulCommutative_of_isCyclic_quotient_center_self G
-    have := (center G).index_pos
-    interval_cases hZ : (center G).index
-    · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ]; exact one_dvd 2)
-    · exact isCyclic_of_card_dvd_prime (p := 2) (by rw [← index_eq_card, hZ])
-    · exact isCyclic_of_card_dvd_prime (p := 3) (by rw [← index_eq_card, hZ])
+  have hi : 4 ≤ (center G).index :=
+    not_lt.mp fun hi ↦ hG (isMulCommutative_of_index_center_le_three G (by omega))
   refine h.not_ge (commProb_le_index_center'.trans ?_)
   have hi : (4 : ℚ) ≤ (center G).index := by exact_mod_cast hi
   have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
