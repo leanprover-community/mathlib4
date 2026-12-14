@@ -115,7 +115,7 @@ def toMonComon : Bimon C ⥤ Mon (Comon C) where
 variable {C}
 
 /-- Auxiliary definition for `ofMonComonObj`. -/
-@[simps! X, implicit_reducible]
+@[simps!, instance_reducible]
 def ofMonComonObjX (M : Mon (Comon C)) : Mon C := (Comon.forget C).mapMon.obj M
 
 @[simp]
@@ -274,12 +274,11 @@ theorem mul_counit (M : C) [BimonObj M] :
   simp only [BimonObj.mul_comul, tensorμ, Category.assoc]
 
 /-- Auxiliary definition for `Bimon.mk'`. -/
-@[simps X]
+@[instance_reducible]
 def mk'X (X : C) [BimonObj X] : Mon C := { X := X }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Construct an object of `Bimon C` from an object `X : C` and `BimonObj X` instance. -/
-@[simps X, implicit_reducible]
+@[instance_reducible]
 def mk' (X : C) [BimonObj X] : Bimon C where
   X := mk'X X
   comon :=
