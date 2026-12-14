@@ -8,10 +8,14 @@ module
 public import Mathlib.Control.Bitraversable.Lemmas
 public import Mathlib.Control.Traversable.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bitraversable instances
 
 This file provides `Bitraversable` instances for concrete bifunctors:
+
 * `Prod`
 * `Sum`
 * `Functor.Const`
@@ -21,7 +25,7 @@ This file provides `Bitraversable` instances for concrete bifunctors:
 
 ## References
 
-* Hackage: <https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html>
+* Hackage: {url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
 
 ## Tags
 
@@ -29,7 +33,6 @@ traversable bitraversable functor bifunctor applicative
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -61,7 +64,6 @@ instance : Bitraversable Sum where bitraverse := @Sum.bitraverse
 instance : LawfulBitraversable Sum := by
   constructor <;> intros <;> casesm _ ⊕ _ <;>
     simp [bitraverse, Sum.bitraverse, functor_norm] <;> rfl
-
 
 set_option linter.unusedVariables false in
 /-- The bitraverse function for `Const`. It throws away the second map. -/

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adjoint of operators on Hilbert spaces
@@ -38,12 +40,11 @@ finite-dimensional spaces.
 
 ## References
 
-* [Sheldon Axler, *Linear Algebra Done Right*][axler2024]
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
 
 ## Tags
 
 adjoint
-
 -/
 
 noncomputable section
@@ -59,7 +60,6 @@ variable [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] [InnerProductSpac
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 /-! ### Adjoint operator -/
-
 
 open InnerProductSpace
 
@@ -163,16 +163,17 @@ theorem eq_adjoint_iff (A : E →L[𝕜] F) (B : F →L[𝕜] E) : A = B† ↔ 
   ext x
   exact ext_inner_right 𝕜 fun y => by simp only [adjoint_inner_left, h x y]
 
-@[simp]
 theorem _root_.LinearMap.IsSymmetric.clm_adjoint_eq {A : E →L[𝕜] E} (hA : A.IsSymmetric) :
     A† = A := by
   rwa [eq_comm, eq_adjoint_iff A A]
 
-set_option backward.isDefEq.respectTransparency.types false in
-lemma adjoint_id : (.id 𝕜 E)† = .id 𝕜 E := by simp
+@[simp]
+lemma adjoint_id : (.id 𝕜 E)† = .id 𝕜 E :=
+  LinearMap.IsSymmetric.clm_adjoint_eq (by simp)
 
-set_option backward.isDefEq.respectTransparency.types false in
-lemma adjoint_one : (1 : E →L[𝕜] E)† = 1 := by simp
+@[simp]
+lemma adjoint_one : (1 : E →L[𝕜] E)† = 1 :=
+  LinearMap.IsSymmetric.clm_adjoint_eq (by simp)
 
 theorem _root_.Submodule.adjoint_subtypeL (U : Submodule 𝕜 E) [CompleteSpace U] :
     U.subtypeL† = U.orthogonalProjectionOnto := by
@@ -182,9 +183,6 @@ theorem _root_.Submodule.adjoint_subtypeL (U : Submodule 𝕜 E) [CompleteSpace 
 theorem _root_.Submodule.adjoint_orthogonalProjectionOnto (U : Submodule 𝕜 E) [CompleteSpace U] :
     (U.orthogonalProjectionOnto : E →L[𝕜] U)† = U.subtypeL := by
   rw [← U.adjoint_subtypeL, adjoint_adjoint]
-
-@[deprecated (since := "2026-05-05")] alias _root_.Submodule.adjoint_orthogonalProjection :=
-  Submodule.adjoint_orthogonalProjectionOnto
 
 theorem orthogonal_ker (T : E →L[𝕜] F) :
     T.kerᗮ = T†.range.topologicalClosure := by
@@ -222,10 +220,10 @@ theorem ker_le_ker_iff_range_le_range [FiniteDimensional 𝕜 E] {T U : E →L[�
     (hT : T.IsSymmetric) (hU : U.IsSymmetric) :
     U.ker ≤ T.ker ↔ T.range ≤ U.range := by
   refine ⟨fun h ↦ ?_, LinearMap.ker_le_ker_of_range hT hU⟩
-  have := FiniteDimensional.complete 𝕜 E
-  simpa [orthogonal_ker, hT, hU] using Submodule.orthogonal_le h
+  have := FiniteDimensional.completeSpace 𝕜 E
+  simpa [orthogonal_ker, hT.clm_adjoint_eq, hU.clm_adjoint_eq] using Submodule.orthogonal_le h
 
-/-- Infinite-dimensional version of 7.64(b) in [axler2024]. -/
+/-- Infinite-dimensional version of 7.64(b) in {cite "axler2024"}[Axler 2024]. -/
 theorem ker_adjoint_comp_self (T : E →L[𝕜] F) : (T† ∘L T).ker = T.ker := by
   refine le_antisymm (fun _ _ ↦ ?_) fun _ _ ↦ by simp_all
   rw [LinearMap.mem_ker, ← inner_self_eq_zero (𝕜 := 𝕜), coe_coe, ← adjoint_inner_left]
@@ -341,7 +339,7 @@ lemma _root_.InnerProductSpace.rankOne_comp {E G : Type*} [SeminormedAddCommGrou
 theorem lipschitzWith_adjoint_apply (f : E) :
     LipschitzWith ‖f‖₊ (fun T : F →L[𝕜] E ↦ T.adjoint f) :=
   .of_dist_le_mul fun x y ↦ by
-    simp only [dist_eq_norm, coe_nnnorm, ← sub_apply, ← map_sub]
+    simp only [dist_eq_norm, coe_nnNorm, ← sub_apply, ← map_sub]
     grw [le_opNorm, mul_comm, LinearIsometryEquiv.norm_map]
 
 end
@@ -351,7 +349,6 @@ end ContinuousLinearMap
 @[expose] public section
 
 /-! ### Self-adjoint operators -/
-
 
 namespace IsSelfAdjoint
 
@@ -433,14 +430,15 @@ theorem IsStarNormal.ker_adjoint_eq_ker (hT : IsStarNormal T) :
     (adjoint T).ker = T.ker :=
   Submodule.ext hT.adjoint_apply_eq_zero_iff
 
-/-- The range of a normal operator is pairwise orthogonal to its kernel.
+/--
+The range of a normal operator is pairwise orthogonal to its kernel.
 
 This is a weaker version of `LinearMap.IsSymmetric.orthogonal_range`
-but with stronger type class assumptions (i.e., `CompleteSpace`). -/
+but with stronger type class assumptions (i.e., `CompleteSpace`).
+-/
 theorem IsStarNormal.orthogonal_range (hT : IsStarNormal T) : T.rangeᗮ = T.ker :=
   T.orthogonal_range ▸ hT.ker_adjoint_eq_ker
 
-set_option backward.isDefEq.respectTransparency false in
 /- TODO: As we have a more general result of this for elements in non-unital C⋆-algebras
 (see `Mathlib/Analysis/CStarAlgebra/Projection.lean`), we will want to simplify the proof
 by using the complexification of an inner product space over `𝕜`. -/
@@ -548,12 +546,12 @@ variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F] [FiniteDimensiona
 /-- The adjoint of an operator from the finite-dimensional inner product space `E` to the
 finite-dimensional inner product space `F`. -/
 def adjoint : (E →ₗ[𝕜] F) ≃ₗ⋆[𝕜] F →ₗ[𝕜] E :=
-  haveI := FiniteDimensional.complete 𝕜 E
-  haveI := FiniteDimensional.complete 𝕜 F
+  haveI := FiniteDimensional.completeSpace 𝕜 E
+  haveI := FiniteDimensional.completeSpace 𝕜 F
   /- Note: Instead of the two instances above, the following works:
     ```
-      haveI := FiniteDimensional.complete 𝕜
-      haveI := FiniteDimensional.complete 𝕜
+      haveI := FiniteDimensional.completeSpace 𝕜
+      haveI := FiniteDimensional.completeSpace 𝕜
     ```
     But removing one of the `have`s makes it fail. The reason is that `E` and `F` don't live
     in the same universe, so the first `have` can no longer be used for `F` after its universe
@@ -564,34 +562,34 @@ def adjoint : (E →ₗ[𝕜] F) ≃ₗ⋆[𝕜] F →ₗ[𝕜] E :=
     LinearMap.toContinuousLinearMap.symm
 
 theorem adjoint_toContinuousLinearMap (A : E →ₗ[𝕜] F) :
-    haveI := FiniteDimensional.complete 𝕜 E
-    haveI := FiniteDimensional.complete 𝕜 F
+    haveI := FiniteDimensional.completeSpace 𝕜 E
+    haveI := FiniteDimensional.completeSpace 𝕜 F
     A.adjoint.toContinuousLinearMap = A.toContinuousLinearMap.adjoint :=
   rfl
 
 theorem adjoint_eq_toCLM_adjoint (A : E →ₗ[𝕜] F) :
-    haveI := FiniteDimensional.complete 𝕜 E
-    haveI := FiniteDimensional.complete 𝕜 F
+    haveI := FiniteDimensional.completeSpace 𝕜 E
+    haveI := FiniteDimensional.completeSpace 𝕜 F
     A.adjoint = A.toContinuousLinearMap.adjoint :=
   rfl
 
 theorem _root_.ContinuousLinearMap.adjoint_toLinearMap (A : E →L[𝕜] F) :
-    haveI := FiniteDimensional.complete 𝕜 E
-    haveI := FiniteDimensional.complete 𝕜 F
+    haveI := FiniteDimensional.completeSpace 𝕜 E
+    haveI := FiniteDimensional.completeSpace 𝕜 F
     A.toLinearMap.adjoint = A.adjoint.toLinearMap :=
   rfl
 
 /-- The fundamental property of the adjoint. -/
 theorem adjoint_inner_left (A : E →ₗ[𝕜] F) (x : E) (y : F) : ⟪adjoint A y, x⟫ = ⟪y, A x⟫ := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 F
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
   rw [← coe_toContinuousLinearMap A, adjoint_eq_toCLM_adjoint]
   exact ContinuousLinearMap.adjoint_inner_left _ x y
 
 /-- The fundamental property of the adjoint. -/
 theorem adjoint_inner_right (A : E →ₗ[𝕜] F) (x : E) (y : F) : ⟪x, adjoint A y⟫ = ⟪A x, y⟫ := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 F
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
   rw [← coe_toContinuousLinearMap A, adjoint_eq_toCLM_adjoint]
   exact ContinuousLinearMap.adjoint_inner_right _ x y
 
@@ -627,24 +625,24 @@ theorem IsSymmetric.adjoint_eq {A : E →ₗ[𝕜] E} (hA : A.IsSymmetric) :
 lemma adjoint_id : (.id : E →ₗ[𝕜] E).adjoint = .id := by simp
 lemma adjoint_one : (1 : E →ₗ[𝕜] E).adjoint = 1 := by simp
 
-/-- 7.6(b) from [axler2024].
+/-- 7.6(b) from {cite "axler2024"}[Axler 2024].
 See `ContinuousLinearMap.orthogonal_ker` for the infinite-dimensional version. -/
 lemma orthogonal_ker (A : E →ₗ[𝕜] F) : A.kerᗮ = A.adjoint.range := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 F
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.orthogonal_ker
 
-/-- 7.6(a) from [axler2024].
+/-- 7.6(a) from {cite "axler2024"}[Axler 2024].
 See `ContinuousLinearMap.orthogonal_range` for the infinite-dimensional version. -/
 lemma orthogonal_range (A : E →ₗ[𝕜] F) : A.rangeᗮ = A.adjoint.ker := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 F
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.orthogonal_range
 
-/-- 7.64(b) in [axler2024] -/
+/-- 7.64(b) in {cite "axler2024"}[Axler 2024] -/
 lemma ker_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).ker = A.ker := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 F
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.ker_adjoint_comp_self
 
 lemma ker_self_comp_adjoint (A : E →ₗ[𝕜] F) : (A ∘ₗ A.adjoint).ker = A.adjoint.ker := by
@@ -668,7 +666,7 @@ lemma self_comp_adjoint_injective_iff (A : E →ₗ[𝕜] F) :
     Function.Injective (A ∘ A.adjoint) ↔ Function.Injective A.adjoint := by
   simpa using A.adjoint.adjoint_comp_self_injective_iff
 
-/-- 7.64(c) in [axler2024]. -/
+/-- 7.64(c) in {cite "axler2024"}[Axler 2024]. -/
 lemma range_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).range = A.adjoint.range :=
   calc
     (A.adjoint ∘ₗ A).range = (A.adjoint ∘ₗ A).kerᗮ := by simp [orthogonal_ker]
@@ -677,7 +675,7 @@ lemma range_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).rang
 lemma range_self_comp_adjoint (A : E →ₗ[𝕜] F) : (A ∘ₗ A.adjoint).range = A.range := by
   simpa using A.adjoint.range_adjoint_comp_self
 
-/-- Part of 7.64(d) in [axler2024]. -/
+/-- Part of 7.64(d) in {cite "axler2024"}[Axler 2024]. -/
 theorem finrank_range_adjoint (A : E →ₗ[𝕜] F) :
     Module.finrank 𝕜 A.adjoint.range = Module.finrank 𝕜 A.range := calc
   _ = Module.finrank 𝕜 F - Module.finrank 𝕜 A.adjoint.ker := by
@@ -769,7 +767,7 @@ theorem isSymmetric_adjoint_mul_self (T : E →ₗ[𝕜] E) : IsSymmetric (T.adj
 /-- The Gram operator T†T is a positive operator. -/
 theorem re_inner_adjoint_mul_self_nonneg (T : E →ₗ[𝕜] E) (x : E) :
     0 ≤ re ⟪x, (T.adjoint * T) x⟫ := by
-  simp only [Module.End.mul_apply, adjoint_inner_right, inner_self_eq_norm_sq_to_K]
+  simp only [mul_apply_eq_comp, adjoint_inner_right, inner_self_eq_norm_sq_to_K]
   norm_cast
   exact sq_nonneg _
 
@@ -780,13 +778,13 @@ theorem im_inner_adjoint_mul_self_eq_zero (T : E →ₗ[𝕜] E) (x : E) :
   norm_cast
 
 theorem isSelfAdjoint_toContinuousLinearMap_iff (T : E →ₗ[𝕜] E) :
-    have := FiniteDimensional.complete 𝕜 E
+    have := FiniteDimensional.completeSpace 𝕜 E
     IsSelfAdjoint T.toContinuousLinearMap ↔ IsSelfAdjoint T := by
   simp [IsSelfAdjoint, star, adjoint,
     ContinuousLinearMap.toLinearMap_eq_iff_eq_toContinuousLinearMap]
 
 theorem _root_.ContinuousLinearMap.isSelfAdjoint_toLinearMap_iff (T : E →L[𝕜] E) :
-    have := FiniteDimensional.complete 𝕜 E
+    have := FiniteDimensional.completeSpace 𝕜 E
     IsSelfAdjoint T.toLinearMap ↔ IsSelfAdjoint T := by
   simp only [IsSelfAdjoint, star, adjoint, LinearEquiv.trans_apply,
     coe_toContinuousLinearMap_symm,
@@ -794,7 +792,7 @@ theorem _root_.ContinuousLinearMap.isSelfAdjoint_toLinearMap_iff (T : E →L[�
   rfl
 
 theorem isStarProjection_toContinuousLinearMap_iff {T : E →ₗ[𝕜] E} :
-    have := FiniteDimensional.complete 𝕜 E
+    have := FiniteDimensional.completeSpace 𝕜 E
     IsStarProjection (toContinuousLinearMap T) ↔ IsStarProjection T := by
   simp [isStarProjection_iff, isSelfAdjoint_toContinuousLinearMap_iff,
     ← ContinuousLinearMap.isIdempotentElem_toLinearMap_iff]
@@ -809,7 +807,7 @@ open LinearMap in
 theorem IsStarProjection.ext_iff {S T : E →ₗ[𝕜] E}
     (hS : IsStarProjection S) (hT : IsStarProjection T) :
     S = T ↔ LinearMap.range S = LinearMap.range T := by
-  have := FiniteDimensional.complete 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 E
   simpa using ContinuousLinearMap.IsStarProjection.ext_iff
     (S.isStarProjection_toContinuousLinearMap_iff.mpr hS)
     (T.isStarProjection_toContinuousLinearMap_iff.mpr hT)
@@ -818,7 +816,7 @@ alias ⟨_, IsStarProjection.ext⟩ := IsStarProjection.ext_iff
 
 theorem adjoint_innerₛₗ_apply (x : E) :
     adjoint (innerₛₗ 𝕜 x) = toSpanSingleton 𝕜 E x :=
-  have := FiniteDimensional.complete 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 E
   ext fun _ ↦ congr($(ContinuousLinearMap.adjoint_innerSL_apply x) _)
 
 theorem adjoint_toSpanSingleton (x : E) :
@@ -830,7 +828,7 @@ open Module End in
 in a finite-dimensional space. -/
 theorem _root_.Module.End.mem_invtSubmodule_adjoint_iff {T : E →ₗ[𝕜] E} {U : Submodule 𝕜 E} :
     U ∈ invtSubmodule T.adjoint ↔ Uᗮ ∈ invtSubmodule T :=
-  have := FiniteDimensional.complete 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 E
   ContinuousLinearMap.mem_invtSubmodule_adjoint_iff
 
 end LinearMap
@@ -871,8 +869,8 @@ omit [CompleteSpace H] [CompleteSpace K] in
 theorem _root_.LinearIsometryEquiv.adjoint_toLinearMap_eq_symm
     [FiniteDimensional 𝕜 H] [FiniteDimensional 𝕜 K] (e : H ≃ₗᵢ[𝕜] K) :
     LinearMap.adjoint e.toLinearMap = e.symm.toLinearMap :=
-  have := FiniteDimensional.complete 𝕜 H
-  have := FiniteDimensional.complete 𝕜 K
+  have := FiniteDimensional.completeSpace 𝕜 H
+  have := FiniteDimensional.completeSpace 𝕜 K
   congr($e.adjoint_eq_symm)
 
 @[simp]
@@ -897,12 +895,14 @@ end ContinuousLinearMap
 namespace LinearIsometryEquiv
 
 open ContinuousLinearMap ContinuousLinearEquiv in
-/-- An isometric linear equivalence of two Hilbert spaces induces an equivalence of
+/--
+An isometric linear equivalence of two Hilbert spaces induces an equivalence of
 ⋆-algebras of their endomorphisms.
 
 When `H = K`, this is exactly `Unitary.conjStarAlgAut`
 (see `Unitary.conjStarAlgEquiv_unitaryLinearIsometryEquiv` and
-`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`). -/
+`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`).
+-/
 def conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : (H →L[𝕜] H) ≃⋆ₐ[𝕜] (K →L[𝕜] K) :=
   .ofAlgEquiv e.toContinuousLinearEquiv.conjContinuousAlgEquiv fun x ↦ by
     simp [star_eq_adjoint, conjContinuousAlgEquiv_apply, ← toContinuousLinearEquiv_symm, comp_assoc]
@@ -925,7 +925,6 @@ theorem conjStarAlgEquiv_trans {G : Type*} [NormedAddCommGroup G] [InnerProductS
     [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (f : K ≃ₗᵢ[𝕜] G) :
     (e.trans f).conjStarAlgEquiv = e.conjStarAlgEquiv.trans f.conjStarAlgEquiv := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 open ContinuousLinearEquiv ContinuousLinearMap in
 theorem conjStarAlgEquiv_ext_iff (f g : H ≃ₗᵢ[𝕜] K) :
     f.conjStarAlgEquiv = g.conjStarAlgEquiv ↔ ∃ α : unitary 𝕜, f = α • g := by
@@ -1075,7 +1074,7 @@ theorem LinearIsometry.adjoint_comp_self' {E E' : Type*}
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
     [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [FiniteDimensional 𝕜 E'] (f : E →ₗᵢ[𝕜] E') :
     f.adjoint ∘ₗ f.toLinearMap = LinearMap.id := by
-  have := FiniteDimensional.complete 𝕜 E
-  have := FiniteDimensional.complete 𝕜 E'
+  have := FiniteDimensional.completeSpace 𝕜 E
+  have := FiniteDimensional.completeSpace 𝕜 E'
   ext x
   congrm $f.adjoint_comp_self x

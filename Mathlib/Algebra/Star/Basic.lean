@@ -53,7 +53,7 @@ class StarMemClass (S R : Type*) [Star R] [SetLike S R] : Prop where
 
 export StarMemClass (star_mem)
 
-attribute [aesop 90% (rule_sets := [SetLike])] star_mem
+attribute [aesop 90% (rule_sets := [SetLike]), membership .] star_mem
 
 namespace StarMemClass
 
@@ -73,6 +73,16 @@ class InvolutiveStar (R : Type u) extends Star R where
   star_involutive : Function.Involutive star
 
 export InvolutiveStar (star_involutive)
+
+@[simp]
+theorem star_dite [Star R] (P : Prop) [Decidable P] (a : P → R) (b : ¬P → R) :
+    star (if h : P then a h else b h) = if h : P then star (a h) else star (b h) :=
+  apply_dite star P a b
+
+@[simp]
+theorem star_ite [Star R] (P : Prop) [Decidable P] (a b : R) :
+    star (if P then a else b) = if P then star a else star b :=
+  apply_ite star P a b
 
 @[simp]
 theorem star_star [InvolutiveStar R] (r : R) : star (star r) = r :=
@@ -333,13 +343,15 @@ def starRingAut : RingAut R :=
   { starAddEquiv, starMulAut (R := R) with toFun := star, invFun := star }
 
 variable (R) in
-/-- `star` as a ring endomorphism, for commutative `R`. This is used to denote complex
+/--
+`star` as a ring endomorphism, for commutative `R`. This is used to denote complex
 conjugation, and is available under the notation `conj` in the scope `ComplexConjugate`.
 
 Note that this is the preferred form (over `starRingAut`, available under the same hypotheses)
 because the notation `E →ₗ⋆[R] F` for an `R`-conjugate-linear map (short for
 `E →ₛₗ[starRingEnd R] F`) does not pretty-print if there is a coercion involved, as would be the
-case for `(↑starRingAut : R →* R)`. -/
+case for `(↑starRingAut : R →* R)`.
+-/
 @[implicit_reducible]
 def starRingEnd : R →+* R where
   toFun := star
@@ -407,7 +419,8 @@ instance Int.instStarRing : StarRing ℤ := starRingOfComm
 instance Nat.instTrivialStar : TrivialStar ℕ := ⟨fun _ ↦ rfl⟩
 instance Int.instTrivialStar : TrivialStar ℤ := ⟨fun _ ↦ rfl⟩
 
-/-- A star module `A` over a star ring `R` is a module which is a star additive monoid,
+/--
+A star module `A` over a star ring `R` is a module which is a star additive monoid,
 and the two star structures are compatible in the sense
 `star (r • a) = star r • star a`.
 
@@ -456,8 +469,7 @@ export StarHomClass (map_star)
 
 end
 
-/-! ### Instances -/
-
+/-! ## Instances -/
 
 namespace Units
 
@@ -603,13 +615,16 @@ theorem op_star [Star R] (r : R) : op (star r) = star (op r) :=
 instance [InvolutiveStar R] : InvolutiveStar Rᵐᵒᵖ where
   star_involutive r := unop_injective (star_star r.unop)
 
+instance [Star R] [TrivialStar R] : TrivialStar Rᵐᵒᵖ where
+  star_trivial r := unop_injective (star_trivial r.unop)
+
 instance [Mul R] [StarMul R] : StarMul Rᵐᵒᵖ where
   star_mul x y := unop_injective (star_mul y.unop x.unop)
 
 instance [AddMonoid R] [StarAddMonoid R] : StarAddMonoid Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
-instance [NonUnitalSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
+instance [NonUnitalNonAssocSemiring R] [StarRing R] : StarRing Rᵐᵒᵖ where
   star_add x y := unop_injective (star_add x.unop y.unop)
 
 instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
@@ -618,14 +633,14 @@ instance {M : Type*} [Star R] [Star M] [SMul R M] [StarModule R M] :
 
 end MulOpposite
 
-/-- A commutative star monoid is a star module over its opposite via
-`Monoid.toOppositeMulAction`. -/
-instance StarSemigroup.toOpposite_starModule [CommMonoid R] [StarMul R] :
+/-- A commutative star magma is a star module over its opposite via
+`Mul.toOppositeSMul`. -/
+instance StarMul.toOppositeStarModule [CommMagma R] [StarMul R] :
     StarModule Rᵐᵒᵖ R :=
   ⟨fun r s => star_mul' s r.unop⟩
 
 variable (R) in
-/-- A *proper star* is when `star x * x = 0` implies `x = 0`. -/
+/-- A _proper star_ is when `star x * x = 0` implies `x = 0`. -/
 class IsProperStar [Mul R] [Zero R] [Star R] : Prop where
   eq_zero_of_star_mul_self_eq_zero {x : R} : star x * x = 0 → x = 0
 
@@ -656,3 +671,38 @@ instance {ι : Type*} {S : ι → Type*} [Π i, MulZeroClass (S i)] [Π i, Star 
 
 instance [NonUnitalNonAssocSemiring R] [StarAddMonoid R] [IsProperStar R] : IsProperStar Rᵐᵒᵖ where
   eq_zero_of_star_mul_self_eq_zero := by simp [← MulOpposite.op_star, ← MulOpposite.op_mul]
+
+section IsStarOrtho
+
+/-- Two elements `p` and `q` in a ⋆-ring are _star-orthogonal_ if `p * star q = 0`
+and `star q * p = 0`. If `p` and `q` are both self-adjoint, this reduces to `p * q = 0`
+(see `IsSelfAdjoint.isStarOrtho_iff_mul_eq_zero`).
+
+This is denoted `p ⋆⟂ q` with the notation available in the `StarRing` namespace. -/
+@[mk_iff]
+structure IsStarOrtho [NonUnitalSemiring R] [StarRing R] (p q : R) : Prop where
+  mul_star_eq_zero : p * star q = 0
+  star_mul_eq_zero : star q * p = 0
+
+@[inherit_doc]
+scoped[StarRing] infix:50 " ⋆⟂ " => IsStarOrtho
+
+open scoped StarRing
+
+variable [NonUnitalSemiring R] [StarRing R] {p q : R}
+
+lemma isStarOrtho_comm : p ⋆⟂ q ↔ q ⋆⟂ p := by
+  simp_rw [isStarOrtho_iff, ← star_eq_zero (x := p * star q), ← star_eq_zero (x := star q * p),
+    star_mul, star_star]
+
+protected alias ⟨IsStarOrtho.symm, _⟩ := isStarOrtho_comm
+
+instance : Std.Symm (· ⋆⟂ · : R → R → Prop) where
+  symm _ _ := .symm
+
+/-- A variant of `isStarOrtho_iff` which retains the ordering of the factors in the product, but
+instead moves the `star`. -/
+lemma isStarOrtho_iff' : p ⋆⟂ q ↔ p * star q = 0 ∧ star p * q = 0 := by
+  rw [isStarOrtho_iff, ← star_eq_zero (x := star p * q), star_mul, star_star]
+
+end IsStarOrtho

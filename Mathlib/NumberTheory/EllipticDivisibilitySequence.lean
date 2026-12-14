@@ -13,10 +13,14 @@ public import Mathlib.Data.Nat.DvdSequence
 public import Mathlib.Data.Nat.EvenOddRec
 public import Mathlib.GroupTheory.Perm.Sign
 
+import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Tactic.FinCases
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Elliptic divisibility sequences
@@ -27,29 +31,30 @@ sequence, as well as the canonical example of a normalised elliptic divisibility
 ## Mathematical background
 
 Let `R` be a commutative ring, and let `W` be a sequence of elements in `R` indexed by `ℤ`. The
-*elliptic relator* `ER(p, q, r, s) ∈ R` associated to `W` is given for all `p, q, r, s ∈ ℤ` by
+_elliptic relator_ `ER(p, q, r, s) ∈ R` associated to `W` is given for all `p, q, r, s ∈ ℤ` by
 `ER(p, q, r, s) := W(p+q+s)W(p-q)W(r+s)W(r) - W(p+r+s)W(p-r)W(q+s)W(q) + W(q+r+s)W(q-r)W(p+s)W(p)`.
-Call `W` an *elliptic net* if it satisfies the *elliptic relation* `ER(p, q, r, s) = 0` for all
+Call `W` an _elliptic net_ if it satisfies the _elliptic relation_ `ER(p, q, r, s) = 0` for all
 `p, q, r, s ∈ ℤ`. By a change of variables, `ER` is related to the symmetric relation `ERₐ` (see
 `IsEllipticNet.rel_eq` and `IsEllipticNet.atomRel_eq`), where `ERₐ(a, b, c, d) ∈ R` is given for all
 `a, b, c, d ∈ ℤ` by `ERₐ(a, b, c, d) := Wₐ(a, b)Wₐ(c, d) - Wₐ(a, c)Wₐ(b, d) + Wₐ(a, d)Wₐ(b, c)`
-defined in terms of *elliptic atoms* `Wₐ(a, b) := W((a + b) / 2)W((a - b) / 2)`.
+defined in terms of _elliptic atoms_ `Wₐ(a, b) := W((a + b) / 2)W((a - b) / 2)`.
 
-As a special case, `W` is an *elliptic sequence* if it satisfies `ER(p, q, r, 0) = 0` for all
-`p, q, r ∈ ℤ`. It is a *divisibility sequence* if it satisfies `W(k) ∣ W(n * k)` for all `k, n ∈ ℤ`,
-and an *elliptic divisibility sequence* (EDS) if it is a divisibility sequence that is elliptic. If
+As a special case, `W` is an _elliptic sequence_ if it satisfies `ER(p, q, r, 0) = 0` for all
+`p, q, r ∈ ℤ`. It is a _divisibility sequence_ if it satisfies `W(k) ∣ W(n * k)` for all `k, n ∈ ℤ`,
+and an _elliptic divisibility sequence_ (EDS) if it is a divisibility sequence that is elliptic. If
 `W` is an EDS, then `x • W` is also an EDS for any `x ∈ R`. It turns out that any EDS `W` can be
 normalised such that `W(1) = 1`, in which case it can be characterised completely by
 
-* the *even relations* `ER(m + 1, m - 1, 1, 0) = 0` for all `m ∈ ℤ`, or in other words that
+* the _even relations_ `ER(m + 1, m - 1, 1, 0) = 0` for all `m ∈ ℤ`, or in other words that
   `W(2m)W(2) = W(m - 1)²W(m)W(m + 2) - W(m - 2)W(m)W(m + 1)²` for all `m ∈ ℤ`, and
-* the *odd relations* `ER(m + 1, m, 1, 0) = 0` for all `m ∈ ℤ`, or in other words that
+* the _odd relations_ `ER(m + 1, m, 1, 0) = 0` for all `m ∈ ℤ`, or in other words that
   `W(2m + 1) = W(m + 2)W(m)³ - W(m - 1)W(m + 1)³` for all `m ∈ ℤ`,
 
 with initial values `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b` for some
-`b, c, d ∈ R`. This will be called the *canonical example of a normalised EDS* in this file.
+`b, c, d ∈ R`. This will be called the _canonical example of a normalised EDS_ in this file.
 
 Some examples of EDSs include
+
 * the identity sequence,
 * certain terms of Lucas sequences, and
 * division polynomials of elliptic curves.
@@ -71,8 +76,9 @@ Some examples of EDSs include
 
 ## Main statements
 
-* `IsEllipticSequence.normEDS`: `normEDS` satisfies `IsEllipticSequence`.
-* TODO: prove that a sequence satisfying `IsEllipticDvdSequence` can be normalised to a `normEDS`.
+* `IsEllipticDvdSequence.normEDS`: `normEDS` satisfies `IsEllipticDvdSequence`.
+* `IsEllipticDvdSequence.eq_smul_normEDS`: a sequence satisfying `IsEllipticDvdSequence` is a
+  scalar multiple of `normEDS`.
 
 ## Implementation notes
 
@@ -88,16 +94,16 @@ when `n` is even. This coincides with the definition in the references since bot
 
 One reason is to avoid the necessity for ring division by `b` in the inductive definition of
 `normEDS b c d (2 * (m + 3))`. The idea is that it can be shown that `normEDS b c d (2 * (m + 3))`
-always contains a factor of `b`, so it is possible to remove a factor of `b` *a posteriori*, but
+always contains a factor of `b`, so it is possible to remove a factor of `b` _a posteriori_, but
 stating this lemma requires first defining `normEDS b c d (2 * (m + 3))`, which requires having this
-factor of `b` *a priori*. Another reason is to allow the definition of univariate `n`-division
+factor of `b` _a priori_. Another reason is to allow the definition of univariate `n`-division
 polynomials of elliptic curves, omitting a factor of the bivariate `2`-division polynomial.
 
 ## References
 
-* [K Stange, *Elliptic Nets and Elliptic Curves*][stange2011]
-* [M Ward, *Memoir on Elliptic Divisibility Sequences*][ward1948]
-* [J Xu, *On Elliptic Sequences over Commutative Rings*][xu2026]
+* {cite "stange2011"}[K Stange, _Elliptic Nets and Elliptic Curves_]
+* {cite "ward1948"}[M Ward, _Memoir on Elliptic Divisibility Sequences_]
+* {cite "xu2026"}[J Xu, _On Elliptic Sequences over Commutative Rings_]
 
 ## Tags
 
@@ -416,6 +422,19 @@ protected lemma smul (h : IsEllipticSequence W) (x : R) : IsEllipticSequence <| 
 protected lemma comp (h : IsEllipticSequence W) (f : F) : IsEllipticSequence <| f ∘ W :=
   fun _ _ _ ↦ by rw [← IsEllipticNet.map_rel, h, map_zero]
 
+protected lemma zero (h : IsEllipticSequence W) (two : W 2 ∈ R⁰) : W 0 = 0 :=
+  pow_mem two 3 |>.right _ <| by grind only [rel, h 1 1 2]
+
+/-- An elliptic sequence is an odd function. -/
+protected lemma neg (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) : W.Odd := by
+  refine fun m ↦ eq_neg_of_add_eq_zero_left ?_
+  rcases m.even_or_odd' with ⟨m, rfl | rfl⟩ <;> apply pow_mem (mul_mem one two) 3 |>.right <;>
+  grind only [rel, h (1 - m) (1 + m) 2, h (1 + m) (1 - m) 2, h (-m) (m + 1) 1, h (1 + m) (-m) 1]
+
+lemma isEllipticNet (h : IsEllipticSequence W) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) :
+    IsEllipticNet W :=
+  of_even_odd (h.neg one two) one two (fun _ ↦ h ..) (fun _ ↦ h ..)
+
 /-- If a sequence satisfies the even and odd elliptic relations, then it is an elliptic sequence. -/
 theorem of_even_odd (neg : W.Odd) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
     (even : ∀ m : ℤ, rel W (m + 1) (m - 1) 1 0 = 0) (odd : ∀ m : ℤ, rel W (m + 1) m 1 0 = 0) :
@@ -500,10 +519,12 @@ lemma preNormEDS'_odd (m : ℕ) : preNormEDS' b c d (2 * (m + 2) + 1) =
   rw [show 2 * (m + 2) + 1 = 2 * m + 5 by rfl, preNormEDS', dite_eq_left <| even_two_mul m,
     m.mul_div_cancel_left two_pos]
 
-/-- The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
+/--
+The auxiliary sequence for a normalised EDS `W : ℤ → R`, with initial values
 `W(0) = 0`, `W(1) = 1`, `W(2) = 1`, `W(3) = c`, and `W(4) = d` and extra parameter `b`.
 
-This extends `preNormEDS'` by defining its values at negative integers. -/
+This extends `preNormEDS'` by defining its values at negative integers.
+-/
 def preNormEDS (n : ℤ) : R :=
   n.sign * preNormEDS' b c d n.natAbs
 
@@ -559,7 +580,7 @@ lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
   | nat m =>
     rcases m with _ | _ | _
     on_goal 1 2 => simp
-    simp_rw [Nat.cast_succ, Int.add_sub_cancel, Int.even_add_one, not_not, Int.even_coe_nat]
+    simp_rw [Nat.cast_succ, Int.add_sub_cancel, Int.even_add_one, not_not, Int.even_natCast]
     norm_cast
     simpa only [preNormEDS_ofNat] using preNormEDS'_odd ..
   | neg ih m =>
@@ -570,10 +591,12 @@ lemma preNormEDS_odd (m : ℤ) : preNormEDS b c d (2 * m + 1) =
       show -(m + 1 : ℤ) + 1 = -m by ring1, preNormEDS_neg, even_neg, Int.even_add_one, ite_not, ih]
     ring1
 
-/-- The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The 2-complement sequence `Wᶜ₂ : ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(2 * k)`. In other words, `W(k) * Wᶜ₂(k) = W(2 * k)` for all `k ∈ ℤ`.
 
-This is defined in terms of `preNormEDS`. -/
+This is defined in terms of `preNormEDS`.
+-/
 def complEDS₂ (k : ℤ) : R :=
   (preNormEDS (b ^ 4) c d (k - 1) ^ 2 * preNormEDS (b ^ 4) c d (k + 2) -
     preNormEDS (b ^ 4) c d (k - 2) * preNormEDS (b ^ 4) c d (k + 1) ^ 2) * if Even k then 1 else b
@@ -613,10 +636,12 @@ end PreNormEDS
 
 section NormEDS
 
-/-- The canonical example of a normalised EDS `W : ℤ → R`, with initial values
+/--
+The canonical example of a normalised EDS `W : ℤ → R`, with initial values
 `W(0) = 0`, `W(1) = 1`, `W(2) = b`, `W(3) = c`, and `W(4) = d * b`.
 
-This is defined in terms of `preNormEDS` whose even terms differ by a factor of `b`. -/
+This is defined in terms of `preNormEDS` whose even terms differ by a factor of `b`.
+-/
 def normEDS (n : ℤ) : R :=
   preNormEDS (b ^ 4) c d n * if Even n then b else 1
 
@@ -693,6 +718,7 @@ lemma normEDS_rel_odd (m : ℤ) : IsEllipticNet.rel (normEDS b c d) (m + 1) m 1 
 
 /--
 Strong recursion principle for a normalised EDS: if we have
+
 * `P 0`, `P 1`, `P 2`, `P 3`, and `P 4`,
 * for all `m : ℕ` we can prove `P (2 * (m + 3))` from `P k` for all `k < 2 * (m + 3)`, and
 * for all `m : ℕ` we can prove `P (2 * (m + 2) + 1)` from `P k` for all `k < 2 * (m + 2) + 1`,
@@ -730,10 +756,12 @@ section ComplEDS
 
 variable (k : ℤ)
 
-/-- The complement sequence `Wᶜ : ℤ × ℕ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The complement sequence `Wᶜ : ℤ × ℕ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`.
 
-This is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`. -/
+This is defined in terms of `normEDS` and agrees with `complEDS₂` when `n = 2`.
+-/
 def complEDS' : ℕ → R
   | 0 => 0
   | 1 => 1
@@ -764,10 +792,12 @@ lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
   rw [show 2 * (m + 1) + 1 = 2 * m + 3 by rfl, complEDS', dite_eq_right m.not_even_two_mul_add_one]
   simp [Nat.mul_add_div two_pos, add_assoc]
 
-/-- The complement sequence `Wᶜ : ℤ × ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
+/--
+The complement sequence `Wᶜ : ℤ × ℤ → R` for a normalised EDS `W : ℤ → R` that witnesses
 `W(k) ∣ W(n * k)`. In other words, `W(k) * Wᶜ(k, n) = W(n * k)` for all `k, n ∈ ℤ`.
 
-This extends `complEDS'` by defining its values at negative integers. -/
+This extends `complEDS'` by defining its values at negative integers.
+-/
 def complEDS (n : ℤ) : R :=
   n.sign * complEDS' b c d k n.natAbs
 
@@ -888,6 +918,18 @@ lemma map_complEDS (k n : ℤ) : f (complEDS b c d k n) = complEDS (f b) (f c) (
 
 end Map
 
+variable {W} in
+protected lemma IsEllipticSequence.ext {V : ℤ → R} (hW : IsEllipticSequence W)
+    (hV : IsEllipticSequence V) (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰) (h1 : W 1 = V 1) (h2 : W 2 = V 2)
+    (h3 : W 3 = V 3) (h4 : W 4 = V 4) : W = V :=
+  funext fun n ↦ by induction n using Int.negInduction with
+  | nat n =>
+    refine normEDSRec (by grind [hW.zero, hV.zero]) h1 h2 h3 h4 (fun m ↦ ?_) (fun m ↦ ?_) n <;>
+      intros <;> refine sub_eq_zero.mp <| pow_mem (mul_mem one two) 3 |>.right _ ?_ <;>
+        grind only [IsEllipticNet.rel, hW (m + 4) (m + 2) 1, hV (m + 4) (m + 2) 1,
+          hW (m + 3) (m + 2) 1, hV (m + 3) (m + 2) 1]
+  | neg hn n => rw [hW.neg one two, hV.neg (h1 ▸ one) (h2 ▸ two), hn]
+
 open Polynomial in
 /-- The canonical normalised EDS is an elliptic net. -/
 theorem IsEllipticNet.normEDS : IsEllipticNet <| normEDS b c d := by
@@ -900,3 +942,57 @@ theorem IsEllipticNet.normEDS : IsEllipticNet <| normEDS b c d := by
 /-- The canonical normalised EDS is an elliptic sequence. -/
 theorem IsEllipticSequence.normEDS : IsEllipticSequence <| normEDS b c d :=
   IsEllipticNet.normEDS b c d |>.isEllipticSequence
+
+variable {W} in
+/-- An elliptic divisibility sequence is a scalar multiple of the canonical normalised EDS. -/
+theorem IsEllipticDvdSequence.eq_smul_normEDS (h : IsEllipticDvdSequence W) (two : W 2 ∈ R⁰) :
+    ∃ b c d : R, W = (W 1 • normEDS b c d ·) := by
+  rcases h.right 1 2 ⟨2, by norm_num1⟩, h.right 1 3 ⟨3, by norm_num1⟩, h.right 2 4 ⟨2, by norm_num1⟩
+    with ⟨⟨b, hb⟩, ⟨c, hc⟩, ⟨d, hd⟩⟩
+  exact ⟨b, c, d, h.left.ext (IsEllipticSequence.normEDS b c d |>.smul _)
+    (mul_mem_nonZeroDivisors.mp <| hb ▸ two).left two (by simp) (by simp [hb]) (by simp [hc])
+    (by rw [hd, hb, normEDS_four]; ring1)⟩
+
+@[simp]
+lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
+  congrFun (g := id) (by apply IsEllipticSequence.ext <;>
+    simp [IsEllipticSequence.normEDS, IsEllipticSequence.id]) n
+
+@[simp]
+lemma complEDS₂_two_three_two (n : ℤ) : complEDS₂ (2 : ℤ) 3 2 n = 2 := by
+  grind only [complEDS₂_mul_b (2 : ℤ) 3 2 n, normEDS_two_three_two]
+
+@[simp]
+lemma complEDS'_two_three_two (k : ℤ) (n : ℕ) : complEDS' (2 : ℤ) 3 2 k n = n := by
+  induction n using complEDSRec <;> simp <;>
+    grind only [complEDS'_even, complEDS'_odd, complEDS₂_two_three_two, normEDS_two_three_two]
+
+@[simp]
+lemma complEDS_two_three_two (k n : ℤ) : complEDS 2 3 2 k n = n := by
+  simpa [complEDS] using n.sign_mul_natAbs
+
+open MvPolynomial in
+lemma normEDS_mul_complEDS (m n : ℤ) :
+    normEDS b c d m * complEDS b c d m n = normEDS b c d (n * m) := by
+  let N (m : ℤ) : MvPolynomial (Fin 3) ℤ := normEDS (X 0) (X 1) (X 2) m
+  suffices hN : N m * complEDS (X 0) (X 1) (X 2) m n = N (n * m) by
+    simpa [N] using congr(aeval ![b, c, d] $hN)
+  by_cases hm : m = 0
+  · simp [N, hm]
+  induction n using Int.negInduction with
+  | nat n => induction n using complEDSRec with
+    | zero | one => simp [N]
+    | even => rw [Nat.cast_mul, Nat.cast_ofNat, complEDS_even]; grind only [normEDS_mul_complEDS₂]
+    | odd k ih₁ ih₂ =>
+      apply mul_left_cancel₀ (a := N m) fun h ↦ hm <| by simpa [N] using congr(eval ![2, 3, 2] $h)
+      grind [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
+        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((k + 2) * m) ((k + 1) * m) 1]
+  | neg h n => simpa [N] using h n
+
+/-- The canonical normalised EDS is a divisibility sequence. -/
+theorem IsDvdSequence.normEDS : IsDvdSequence <| normEDS b c d :=
+  fun _ _ ⟨_, h⟩ ↦ h ▸ ⟨complEDS .., by rw [normEDS_mul_complEDS, mul_comm]⟩
+
+/-- The canonical normalised EDS is an elliptic divisibility sequence. -/
+theorem IsEllipticDvdSequence.normEDS : IsEllipticDvdSequence <| normEDS b c d :=
+  ⟨IsEllipticSequence.normEDS b c d, IsDvdSequence.normEDS b c d⟩

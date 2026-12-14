@@ -8,15 +8,19 @@ module
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
 public import Mathlib.NumberTheory.LSeries.Dirichlet
 
+import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Asymptotics of `ζ s` as `s → 1` or `s → 0`
 
 The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s → 1`.
 
-### Main results
+## Main results
 
 * `tendsto_riemannZeta_sub_one_div`: the limit of `ζ s - 1 / (s - 1)`, at the filter of punctured
   neighbourhoods of 1 in `ℂ`, exists and is equal to the Euler-Mascheroni constant `γ`.
@@ -30,7 +34,7 @@ The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s →
 * `riemannZeta_conj`: the conjugation symmetry `ζ (conj s) = conj (ζ s)` (valid for all `s`,
   since the junk value `ζ 1` is real).
 
-### Outline of arguments
+## Outline of arguments
 
 We consider the sum `F s = ∑' n : ℕ, f (n + 1) s`, where `s` is a real variable and
 `f n s = ∫ x in n..(n + 1), (x - n) / x ^ (s + 1)`. We show that `F s` is continuous on `[1, ∞)`,
@@ -67,9 +71,6 @@ noncomputable def termSum (s : ℝ) (N : ℕ) : ℝ := ∑ n ∈ Finset.range N,
 
 /-- Topological sum of `term`s. -/
 noncomputable def termTSum (s : ℝ) : ℝ := ∑' n, term (n + 1) s
-
-@[deprecated (since := "2026-05-27")] alias term_sum := termSum
-@[deprecated (since := "2026-05-27")] alias term_tsum := termTSum
 
 lemma term_nonneg (n : ℕ) (s : ℝ) : 0 ≤ term n s := by
   rw [term, intervalIntegral.integral_of_le (by simp)]
@@ -140,8 +141,6 @@ lemma termSum_one (N : ℕ) : termSum 1 N = log (N + 1) - harmonic (N + 1) + 1 :
     push_cast
     ring_nf
 
-@[deprecated (since := "2026-05-27")] alias term_sum_one := termSum_one
-
 /-- The topological sum of `ZetaAsymptotics.term (n + 1) 1` over all `n : ℕ` is `1 - γ`. This is
 proved by directly evaluating the sum of the first `N` terms and using the limit definition of `γ`.
 -/
@@ -179,10 +178,11 @@ lemma term_of_lt {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 1 < s) :
         rpow_neg (hv x hx).le, rpow_neg (hv x hx).le, one_div, rpow_add_one (hv x hx).ne', mul_comm,
         div_eq_mul_inv]
     _ = (∫ x : ℝ in n..(n + 1), x ^ (-s)) - n * (∫ x : ℝ in n..(n + 1), x ^ (-(s + 1))) := by
-      rw [intervalIntegral.integral_sub, intervalIntegral.integral_const_mul] <;>
-      [skip; apply IntervalIntegrable.const_mul] <;>
-      · refine intervalIntegral.intervalIntegrable_rpow (Or.inr <| notMem_uIcc_of_lt ?_ ?_)
-        · exact_mod_cast hn
+      rw [intervalIntegral.integral_sub, intervalIntegral.integral_const_mul]
+      on_goal 2 => apply IntervalIntegrable.const_mul
+      all_goals
+        refine intervalIntegral.intervalIntegrable_rpow (Or.inr <| notMem_uIcc_of_lt ?_ ?_)
+        · exact mod_cast hn
         · linarith
     _ = 1 / (s - 1) * (1 / n ^ (s - 1) - 1 / (n + 1) ^ (s - 1))
           - n / s * (1 / n ^ s - 1 / (n + 1) ^ s) := by
@@ -215,8 +215,6 @@ lemma termSum_of_lt (N : ℕ) {s : ℝ} (hs : 1 < s) :
       congr 1
       ring_nf
 
-@[deprecated (since := "2026-05-27")] alias term_sum_of_lt := termSum_of_lt
-
 /-- For `1 < s`, the topological sum of `ZetaAsymptotics.term (n + 1) s` over all `n : ℕ` is
 `1 / (s - 1) - ζ s / s`.
 -/
@@ -234,7 +232,7 @@ lemma termTSum_of_lt {s : ℝ} (hs : 1 < s) :
     exact tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop
   · rw [← sub_zero (tsum _)]
     apply (((Summable.hasSum ?_).tendsto_sum_nat).sub ?_).const_mul
-    · exact_mod_cast (summable_nat_add_iff 1).mpr (summable_one_div_nat_rpow.mpr hs)
+    · exact mod_cast (summable_nat_add_iff 1).mpr (summable_one_div_nat_rpow.mpr hs)
     · apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
               (h := fun n : ℕ ↦ (1 / ↑(n + 1) : ℝ) ^ (s - 1))
       · rw [show 𝓝 (0 : ℝ) = 𝓝 (0 ^ (s - 1)) by rw [zero_rpow]; linarith]
@@ -251,8 +249,6 @@ lemma termTSum_of_lt {s : ℝ} (hs : 1 < s) :
           rw [rpow_sub_one, ← div_mul, div_one, mul_comm, one_div, inv_rpow, ← div_eq_mul_inv]
           · norm_cast
           all_goals positivity
-
-@[deprecated (since := "2026-05-27")] alias term_tsum_of_lt := termTSum_of_lt
 
 /-- Reformulation of `ZetaAsymptotics.termTSum_of_lt` which is useful for some computations
 below. -/
@@ -283,11 +279,11 @@ lemma continuousOn_term (n : ℕ) :
     have : 1 < x := lt_of_le_of_lt (by simp) hx.1
     rw [norm_of_nonneg (div_nonneg (sub_nonneg.mpr hx.1.le) (by positivity)), Nat.cast_add_one]
     gcongr
-    · exact_mod_cast sub_nonneg.mpr hx.1.le
+    · exact mod_cast sub_nonneg.mpr hx.1.le
     · exact this.le
     · linarith
   · rw [← IntegrableOn, ← intervalIntegrable_iff_integrableOn_Ioc_of_le (by linarith)]
-    exact_mod_cast term_welldef (by lia : 0 < (n + 1)) zero_lt_one
+    exact mod_cast term_welldef (by lia : 0 < (n + 1)) zero_lt_one
   · rw [ae_restrict_iff' measurableSet_Ioc]
     filter_upwards with x hx
     refine continuousOn_of_forall_continuousAt (fun s (hs : 1 ≤ s) ↦ continuousAt_const.div ?_ ?_)
@@ -310,8 +306,6 @@ lemma continuousOn_termTSum : ContinuousOn termTSum (Ici 1) := by
   · rw [intervalIntegral.integral_of_le (by linarith)]
     refine setIntegral_nonneg measurableSet_Ioc (fun x hx ↦ div_nonneg ?_ (rpow_nonneg ?_ _))
     all_goals linarith [hx.1]
-
-@[deprecated (since := "2026-05-27")] alias continuousOn_term_tsum := continuousOn_termTSum
 
 /-- First version of the limit formula, with a limit over real numbers tending to 1 from above. -/
 lemma tendsto_riemannZeta_sub_one_div_nhds_right :
@@ -428,12 +422,14 @@ this particular value to it. -/
 lemma completedRiemannZeta_one : completedRiemannZeta 1 = (γ - log (4 * π)) / 2 :=
   (riemannZeta_one ▸ div_one (_ : ℂ) ▸ Gammaℝ_one ▸ riemannZeta_def_of_ne_zero one_ne_zero).symm
 
-/-- Formula for `Λ₀ 1`, where `Λ₀` is the entire function satisfying
+/--
+Formula for `Λ₀ 1`, where `Λ₀` is the entire function satisfying
 `Λ₀ s = π ^ (-s / 2) Γ(s / 2) ζ(s) + 1 / s + 1 / (1 - s)` away from `s = 0, 1`.
 
 Note that `s = 1` is _not_ a pole of `Λ₀`, so this statement (unlike `riemannZeta_one`) is
 a mathematically meaningful statement and is not dependent on Mathlib's particular conventions for
-division by zero. -/
+division by zero.
+-/
 lemma completedRiemannZeta₀_one : completedRiemannZeta₀ 1 = (γ - log (4 * ↑π)) / 2 + 1 := by
   have := completedRiemannZeta_eq 1
   rw [sub_self, div_zero, div_one, sub_zero, eq_sub_iff_add_eq] at this
@@ -582,10 +578,10 @@ lemma differentiable_riemannZeta₀ : Differentiable ℂ riemannZeta₀ := by
   rw [← differentiableOn_univ, ← differentiableOn_compl_singleton_and_continuousAt_iff
     (univ_mem : _ ∈ 𝓝 (1 : ℂ)), continuousAt_iff_punctured_nhds, ← compl_eq_univ_sdiff]
   constructor
-  · refine .congr (f := fun s ↦ riemannZeta s - (s - 1)⁻¹) ?_ (by simp +contextual [riemannZeta₀])
+  · refine .congr (f := fun s ↦ riemannZeta s - (s - 1)⁻¹) ?_ (by simp [riemannZeta₀])
     exact differentiableOn_riemannZeta.fun_sub (by fun_prop (disch := grind))
   · convert tendsto_nhdsWithin_congr ?_ tendsto_riemannZeta_sub_one_div <;>
-    simp +contextual [riemannZeta₀]
+    simp [riemannZeta₀]
 
 @[fun_prop]
 lemma differentiable_riemannZeta₁ : Differentiable ℂ riemannZeta₁ := by
@@ -639,7 +635,7 @@ lemma log_riemannZeta_add_log_sub_isBigO_ofReal :
     simp [log_riemannZeta_eq_neg_log_sub_add_ofReal hs]
   suffices DifferentiableAt ℝ (fun (s : ℝ) ↦ (riemannZeta₁ s).re.log) 1 by
     simpa using this.isBigO_sub
-  have : Differentiable ℝ riemannZeta₀ := by fun_prop
+  have : Differentiable ℝ riemannZeta₁ := by fun_prop
   fun_prop (disch := simp)
 
 lemma log_riemannZeta_add_log_sub_isLittleO_ofReal :

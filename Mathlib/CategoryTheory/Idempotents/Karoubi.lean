@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Karoubi envelope of a category
 
@@ -15,11 +18,10 @@ In this file, we define the Karoubi envelope `Karoubi C` of a category `C`.
 
 ## Main constructions and definitions
 
-- `Karoubi C` is the Karoubi envelope of a category `C`: it is an idempotent
+* `Karoubi C` is the Karoubi envelope of a category `C`: it is an idempotent
   complete category. It is also preadditive when `C` is preadditive.
-- `toKaroubi C : C ⥤ Karoubi C` is a fully faithful functor, which is an equivalence
+* `toKaroubi C : C ⥤ Karoubi C` is a fully faithful functor, which is an equivalence
   (`toKaroubiIsEquivalence`) when `C` is idempotent complete.
-
 -/
 
 @[expose] public section
@@ -218,7 +220,6 @@ instance : IsIdempotentComplete (Karoubi C) := by
   use ⟨p.f, by rw [hp, p_comp p]⟩
   simp [hp]
 
-set_option backward.defeqAttrib.useBackward true in
 instance [IsIdempotentComplete C] : (toKaroubi C).EssSurj :=
   ⟨fun P => by
     rcases IsIdempotentComplete.idempotents_split P.X P.p P.idem with ⟨Y, i, e, ⟨h₁, h₂⟩⟩
@@ -282,7 +283,6 @@ theorem decompId_p_naturality {P Q : Karoubi C} (f : P ⟶ Q) :
 theorem zsmul_hom [Preadditive C] {P Q : Karoubi C} (n : ℤ) (f : P ⟶ Q) : (n • f).f = n • f.f :=
   map_zsmul (inclusionHom P Q) n f
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `X : Karoubi C`, then `X` is a retract of `((toKaroubi C).obj X.X)`. -/
 @[simps]
 def retract (X : Karoubi C) : Retract X ((toKaroubi C).obj X.X) where

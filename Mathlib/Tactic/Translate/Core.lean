@@ -68,9 +68,11 @@ syntax relevantArgOption := &"relevant_arg" " := " hole <|> ident <|> num
 /--
 `(dont_translate := ...)` takes a list of type variables (separated by spaces) that should not be
 considered for translation. For example in
+
 ```
 lemma foo {α β : Type} [Group α] [Group β] (a : α) (b : β) : a * a⁻¹ = 1 ↔ b * b⁻¹ = 1
 ```
+
 we can choose to only translate `α` by writing `to_additive (dont_translate := β)`.
 -/
 
@@ -92,15 +94,15 @@ syntax bracketedOption := "(" attrOption <|> reorderOption <|>
 
 /-- A hint about the translated declaration
 
-- `existing` indicates that the translated form of the declaration is a pre-existing declaration.
+* `existing` indicates that the translated form of the declaration is a pre-existing declaration.
   This is useful when the value cannot be translated, either because of a limitation in the
   translation heuristics, or because the value/proof is genuinely different.
 
-- `self` indicates that the declaration translates to itself, up to some reordering of arguments.
+* `self` indicates that the declaration translates to itself, up to some reordering of arguments.
   If no arguments are reordered then the attribute is redundant, which the `translate.redundant`
   linter will warn about.
 
-- `none` indicates that the translated declaration should not get a user-facing name,
+* `none` indicates that the translated declaration should not get a user-facing name,
   instead being named like an auxiliary declaration. This is particularly useful for `to_dual` when
   using the `reassoc` attribute, because the dual of a right associated term is left associated,
   but we only want user-facing lemmas with right associated terms.
@@ -167,7 +169,6 @@ register_option linter.translate.warnInvalid : Bool := {
   defValue := true
   descr := "Linter used by translate attributes that warns when a translation was not added
     because of being invalid." }
-
 
 /-- Linter used by translate attributes that checks if the given declaration name is
     equal to the automatically generated name -/
@@ -255,7 +256,7 @@ structure Config : Type where
   relevantArg? : Option RelevantArg := .none
   /-- The attributes which we want to give to the original and translated declaration.
   For `simps` this will also add generated lemmas to the translation dictionary. -/
-  attrs : Array Syntax := #[]
+  attrs : Array Attribute := #[]
   /-- A list of positions of type variables that should not be translated. -/
   dontTranslate : List Nat := []
   /-- The `Syntax` element corresponding to the translation attribute,
@@ -303,13 +304,15 @@ def updateDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
     type ← b.unfoldInsertions type
   return (decl.updateType type, .min relevantArg₁ relevantArg₂)
 
-/-- Translate the source declaration and then run `addDecl`. If the kernel throws an error,
+/--
+Translate the source declaration and then run `addDecl`. If the kernel throws an error,
 try to emit a better error message.
 
 For efficiency in `to_dual`, we first run `updateDecl` without any `UnfoldBoundaries`,
 and only if that fails do we try to include them.
 The reason is that in the most common case, `to_dual` succeeds without needing to insert
-unfold boundaries, and figuring out whether to insert them can be quite expensive. -/
+unfold boundaries, and figuring out whether to insert them can be quite expensive.
+-/
 def updateAndAddDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
     (reorder : ArgReorder) (dont : List Nat) (rename : NameMap Name) :
     MetaM (ConstantInfo × RelevantArg) :=
@@ -410,7 +413,8 @@ def findAuxDecls (decl : ConstantInfo) (pre : Name) : CoreM (Array Name) := do
     else
       l
 
-/-- Return the `relevant_arg` option based on the computed `relevantArg`
+/--
+Return the `relevant_arg` option based on the computed `relevantArg`
 and optionally the given `relevant_arg` (`given?`).
 
 For terms, `relevantArg` can always be inferred from the type, so we trust `relevantArg`.
@@ -434,7 +438,8 @@ def getRelevantArg (t : TranslateData) (relevantArg : RelevantArg) (given? : Opt
         rather than `(relevant_arg := {relevantArg'})`.\nYou may remove the option."
   return relevantArg'
 
-/-- If `src` is a class projection or class constructor, ensure that the class itself
+/--
+If `src` is a class projection or class constructor, ensure that the class itself
 has a translation. This ensures that `relevant_arg` will be inferred correctly.
 
 For example, for `LE.le` and `GE.ge` we infer `(relevant_arg := α)` because `α` appears in `LE α`,
@@ -463,9 +468,9 @@ where
 /-- Translate the declaration `src` and recursively all declarations `rootSrc._proof_i`
 occurring in `src` using the `translations` dictionary.
 
-- `rootSrc` is the declaration that got the translation attribute and `rootTgt` is its target.
-- `src` is assumed to have a value available in the environment.
-- `reorder` and `rename` are only used for the translation of `src`.
+* `rootSrc` is the declaration that got the translation attribute and `rootTgt` is its target.
+* `src` is assumed to have a value available in the environment.
+* `reorder` and `rename` are only used for the translation of `src`.
 -/
 partial def transformDeclRec (t : TranslateData) (cfg : Config) (rootSrc rootTgt src : Name)
     (reorder : ArgReorder := {}) (rename : NameMap Name := {}) : CoreM Unit := do
@@ -770,7 +775,8 @@ def insertTranslationsChecked (t : TranslateData) (srcs tgts : Array Name) (cfg 
       Linter.logLintIf linter.translate.warnInvalid (← getRef) m!"\
         @[{t.attrName}] failed to add a translation from `{.ofConstName src}` \
         to any of `{tgts.map MessageData.ofConstName}`.\n\
-        Please silence this warning and add a translation manually. \
+        If this translation is not needed, feel free to silence this warning.\n\
+        Otherwise, please silence this warning and add a translation manually.\n\
         Errors:{errors}"
 
 /-- `translateLemmas` runs `runAttr` on all elements of `names` and adds translations between
@@ -845,10 +851,39 @@ where
       throwErrorAt old "rename rule for `{old.getId}` already specified"
     return rename.insert old.getId new.getId
 
+/--
+In a `deprecated` attribute without a target, if `declName` is an alias,
+set the deprecation target to the declaration it is an alias of.
+-/
+def setDeprecatedTarget (declName : Name) (attr : Attribute) : CoreM Attribute := do
+  if let `(attr| deprecated%$tk
+      $[$desc:str]? $[$typeChanged?]? $[(since := $since)]?) := attr.stx then
+    if let some info ← Batteries.Tactic.Alias.getAliasInfo? declName then
+      let stx ← `(attr| deprecated%$tk $(mkCIdent info.name)
+        $[$desc:str]? $[$typeChanged?]? $[(since := $since)]?)
+      return { attr with stx }
+  return attr
+
+/-- In a `deprecated` or `inherit_doc` attribute, translate the target declaration. -/
+def translateAttribute (t : TranslateData) (attr : Attribute) : CoreM Attribute := do
+  let translate (name : Syntax) : CoreM (Option Ident) := do
+    let name ← realizeGlobalConstNoOverload name
+    let some name := findTranslationName? (← getEnv) t name | return none
+    return mkCIdent name
+  match attr.stx with
+  | `(attr| deprecated%$tk $name $[$desc]? $[$typeChanged?]? $[(since := $since)]?) =>
+    let some name ← translate name | return attr
+    return { attr with stx := ← `(attr|
+      deprecated%$tk $name $[$desc]? $[$typeChanged?]? $[(since := $since)]?) }
+  | `(attr| inherit_doc $name) =>
+    let some name ← translate name | return attr
+    return { attr with stx := ← `(attr| inherit_doc $name)}
+  | _ => return attr
+
 /-- Elaboration of the configuration options for a translation attribute. It is assumed that
-- `stx[0]` is the attribute (e.g. `to_additive`)
-- `stx[1]` is the optional tracing `?`
-- `stx[2]` is the remaining `attrArgs`
+* `stx[0]` is the attribute (e.g. `to_additive`)
+* `stx[1]` is the optional tracing `?`
+* `stx[2]` is the remaining `attrArgs`
 
 TODO: Currently, we don't deduce any `dont_translate` arguments based on the type of `declName`.
 In the future we would like that the presence of `MonoidAlgebra k G` will automatically
@@ -901,7 +936,8 @@ def elabTranslationAttr (declName : Name) (stx : Syntax) : CoreM Config := do
     return {
       trace := !stx[1].isNone
       target := match tgt with | some tgt => tgt.getId | _ => Name.anonymous
-      doc, attrs, reorder?, relevantArg?, dontTranslate, existing, self, none, rename,
+      attrs := ← (← liftCommandElabM (elabAttrs attrs)).mapM (setDeprecatedTarget declName ·)
+      doc, reorder?, relevantArg?, dontTranslate, existing, self, none, rename,
       ref := match tgt with | some tgt => tgt.raw | _ => stx[0] }
   | _ => throwUnsupportedSyntax
 
@@ -910,10 +946,6 @@ mutual
 /-- Apply attributes to the original and translated declarations. -/
 partial def applyAttributes (t : TranslateData) (cfg : Config) (src tgt : Name) :
     TermElabM (Array Name) := do
-  if !cfg.existing && !cfg.none then
-    -- Copy the `instance` attribute, since it is nice to directly tag `instance` declarations.
-    copyInstanceAttribute src tgt
-    copyAliasAttribute t src tgt
   -- Warn users if the original declaration has an attribute
   if !cfg.existing && !cfg.none && linter.existingAttributeWarning.get (← getOptions) then
     let appliedAttrs ← getAllSimpAttrs src
@@ -936,8 +968,7 @@ partial def applyAttributes (t : TranslateData) (cfg : Config) (src tgt : Name) 
   -- add attributes
   -- the following is similar to `Term.ApplyAttributesCore`, but we hijack the implementation of
   -- `simps` and `to_additive`.
-  let attrs ← elabAttrs cfg.attrs
-  let (additiveAttrs, attrs) := attrs.partition (·.name == t.attrName)
+  let (additiveAttrs, attrs) := cfg.attrs.partition (·.name == t.attrName)
   let nestedDecls ←
     match h : additiveAttrs.size with
     | 0 => pure #[]
@@ -967,25 +998,9 @@ partial def applyAttributes (t : TranslateData) (cfg : Config) (src tgt : Name) 
           (impl · attr.stx attr.kind)
     else
       let mut attr := attr
-      -- Set the target of `(attr := deprecated)` when applied to an `alias`.
-      if attr.name == `deprecated then
-        if let some info ← Batteries.Tactic.Alias.getAliasInfo? src then
-          if let `(attr| deprecated%$tk $[$desc:str]? $[$typeChanged?]?
-              $[(since := $since)]?) := attr.stx then
-            attr := { attr with stx := ← `(attr|
-              deprecated%$tk $(mkCIdent info.name) $[$desc:str]? $[$typeChanged?]?
-                $[(since := $since)]?) }
       for decl in allDecls, i in 0...* do
         if i != 0 then
-          -- Translate the target of `(attr := deprecated)` if possible.
-          if attr.name == `deprecated then
-            if let `(attr| deprecated%$tk $name $[$desc]? $[$typeChanged?]?
-                $[(since := $since)]?) := attr.stx then
-              let name ← realizeGlobalConstNoOverload name
-              if let some name := findTranslationName? (← getEnv) t name then
-                attr := { attr with stx := ← `(attr|
-                  deprecated%$tk $(mkCIdent name) $[$desc]? $[$typeChanged?]?
-                    $[(since := $since)]?) }
+          attr ← translateAttribute t attr
         Term.applyAttributes decl #[attr]
   return nestedDecls
 
@@ -1049,6 +1064,11 @@ partial def addTranslationAttr (t : TranslateData) (src : Name) (cfg : Config)
     -- TODO: `Syntax.missing` means we do not add binders to the context,
     -- so the docstring is going to have incomplete syntax highlighting.
     addDocString tgt Syntax.missing doc |>.run'.run'
+  if !alreadyExists && !cfg.none then
+    -- Copy the attribute from an `instance` declaration.
+    copyInstanceAttribute src tgt
+    -- Copy the attribute from an `alias` declaration.
+    copyAliasAttribute t src tgt
   let nestedNames ← copyMetaData t cfg src tgt
   -- add pop-up information when mousing over the given translated name
   -- (the information will be over the attribute if no translated name is given)

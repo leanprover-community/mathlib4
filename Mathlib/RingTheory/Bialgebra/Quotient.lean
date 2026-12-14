@@ -11,11 +11,14 @@ public import Mathlib.RingTheory.Coalgebra.Quotient
 public import Mathlib.RingTheory.Congruence.Hom
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bialgebra structure on quotients
 
 If the counit and comultiplication of an `R`-bialgebra `A` descend along a ring congruence `c`,
-then `c.Quotient` is again an `R`-bialgebra. A *biideal* `I` of `A`, a two-sided ideal whose
+then `c.Quotient` is again an `R`-bialgebra. A _biideal_ `I` of `A`, a two-sided ideal whose
 underlying `R`-submodule is a coideal, induces such a congruence, so `A ⧸ I` is an `R`-bialgebra.
 
 ## Main definitions

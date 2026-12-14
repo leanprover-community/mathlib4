@@ -10,6 +10,9 @@ public import Mathlib.Computability.TuringMachine.StackTuringMachine
 public import Mathlib.Data.Num.Lemmas
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Modelling partial recursive functions using Turing machines
 
@@ -21,7 +24,6 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 ## Main definitions
 
 * `PartrecToTM2.tr`: A TM2 Turing machine which can evaluate `code` programs
-
 -/
 
 @[expose] public section
@@ -123,6 +125,7 @@ prove that only finitely many labels are accessible.) The labels are:
 
 In addition to these basic states, we define some additional subroutines that are used in the
 above:
+
 * `push'`, `peek'`, `pop'` are special versions of the builtins that use the local store to supply
   inputs and outputs.
 * `unrev`: special case `move false rev main` to move everything from `rev` back to `main`. Used as
@@ -145,15 +148,12 @@ the state `init c v` steps to `halt v'` in finitely many steps if and only if
 `Code.eval c v = some v'`.
 -/
 
-
-
 namespace PartrecToTM2
 
 section
 
 open ToPartrec
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The alphabet for the stacks in the program. `bit0` and `bit1` are used to represent `ℕ` values
 as lists of binary digits, `cons` is used to separate `List ℕ` values, and `consₗ` is used to
 separate `List (List ℕ)` values. See the section documentation. -/
@@ -406,7 +406,8 @@ def trCont : Cont → Cont'
   | Cont.comp c k => Cont'.comp c (trCont k)
   | Cont.fix c k => Cont'.fix c (trCont k)
 
-/-- We use `PosNum` to define the translation of binary natural numbers. A natural number is
+/--
+We use `PosNum` to define the translation of binary natural numbers. A natural number is
 represented as a little-endian list of `bit0` and `bit1` elements:
 
 ```
@@ -416,13 +417,15 @@ represented as a little-endian list of `bit0` and `bit1` elements:
     4 = [bit0, bit0, bit1]
 ```
 
-In particular, this representation guarantees no trailing `bit0`'s at the end of the list. -/
+In particular, this representation guarantees no trailing `bit0`'s at the end of the list.
+-/
 def trPosNum : PosNum → List Γ'
   | PosNum.one => [Γ'.bit1]
   | PosNum.bit0 n => Γ'.bit0 :: trPosNum n
   | PosNum.bit1 n => Γ'.bit1 :: trPosNum n
 
-/-- We use `Num` to define the translation of binary natural numbers. Positive numbers are
+/--
+We use `Num` to define the translation of binary natural numbers. Positive numbers are
 translated using `trPosNum`, and `trNum 0 = []`. So there are never any trailing `bit0`'s in
 a translated `Num`.
 
@@ -450,7 +453,8 @@ theorem trNat_zero : trNat 0 = [] := by rw [trNat, Nat.cast_zero]; rfl
 theorem trNat_default : trNat default = [] :=
   trNat_zero
 
-/-- Lists are translated with a `cons` after each encoded number.
+/--
+Lists are translated with a `cons` after each encoded number.
 For example:
 
 ```
@@ -465,7 +469,8 @@ def trList : List ℕ → List Γ'
   | [] => []
   | n::ns => trNat n ++ Γ'.cons :: trList ns
 
-/-- Lists of lists are translated with a `consₗ` after each encoded list.
+/--
+Lists of lists are translated with a `consₗ` after each encoded list.
 For example:
 
 ```
@@ -970,7 +975,7 @@ def trStmts₁ : Λ' → Finset Λ'
 theorem trStmts₁_trans {q q'} : q' ∈ trStmts₁ q → trStmts₁ q' ⊆ trStmts₁ q := by
   induction q with
   | move _ _ _ q q_ih => _ | clear _ _ q q_ih => _ | copy q q_ih => _ | push _ _ q q_ih => _
-  | read q q_ih => _ | succ q q_ih => _ | pred q₁ q₂ q₁_ih q₂_ih => _ | ret => _ <;>
+  | read q q_ih => _ | succ q q_ih => _ | pred q₁ q₂ q₁_ih q₂_ih => _ | ret => _
   all_goals
     simp +contextual only [trStmts₁, Finset.mem_insert, Finset.mem_union,
       or_imp, Finset.mem_singleton, Finset.Subset.refl, imp_true_iff, true_and]
@@ -992,7 +997,7 @@ theorem trStmts₁_trans {q q'} : q' ∈ trStmts₁ q → trStmts₁ q' ⊆ trSt
     · exact Or.inr (Or.inr <| Or.inr <| q₂_ih h h')
 
 theorem trStmts₁_self (q) : q ∈ trStmts₁ q := by
-  induction q <;> · first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
+  induction q <;> first | apply Finset.mem_singleton_self | apply Finset.mem_insert_self
 
 /-- The (finite!) set of machine states visited during the course of evaluation of `c`,
 including the state `ret k` but not any states after that (that is, the states visited while
@@ -1082,8 +1087,7 @@ theorem codeSupp_case (f g k) :
 @[simp]
 theorem codeSupp_fix (f k) :
     codeSupp (Code.fix f) k = trStmts₁ (trNormal (Code.fix f) k) ∪ codeSupp f (Cont'.fix f k) := by
-  simp [codeSupp, codeSupp', contSupp, Finset.union_assoc, Finset.union_left_comm,
-    Finset.union_left_idem]
+  simp [codeSupp, codeSupp', contSupp, Finset.union_assoc, Finset.union_left_comm]
 
 @[simp]
 theorem contSupp_cons₁ (fs k) :
@@ -1105,8 +1109,9 @@ theorem contSupp_comp (f k) : contSupp (Cont'.comp f k) = codeSupp f k :=
   rfl
 
 theorem contSupp_fix (f k) : contSupp (Cont'.fix f k) = codeSupp f (Cont'.fix f k) := by
-  simp +contextual [codeSupp, codeSupp', contSupp, Finset.union_assoc,
-    Finset.subset_iff, -Finset.singleton_union, -Finset.union_singleton]
+  symm; apply sup_of_le_right
+  intro x hx
+  simp [hx, contSupp, codeSupp']
 
 @[simp]
 theorem contSupp_halt : contSupp Cont'.halt = ∅ :=
