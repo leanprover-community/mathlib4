@@ -58,15 +58,16 @@ theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
   rfl
 
 /-- The `Matrix.trace` of a linear map is independent of basis. -/
-theorem toMatrix_trace_eq (f : M →ₗ[R] M) : (toMatrix b b f).trace = (toMatrix c c f).trace := by
+theorem trace_toMatrix_eq_trace_toMatrix (f : M →ₗ[R] M) :
+    (toMatrix b b f).trace = (toMatrix c c f).trace := by
   trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
   · simp [← toMatrix_comp]
   · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c]
 
-/-- `LinearMap.toMatrix_trace_eq` as an equivalence of linear maps. -/
+/-- `LinearMap.trace_toMatrix_eq_trace_toMatrix` as an equivalence of linear maps. -/
 theorem traceLinearMap_comp_toMatrix_eq : Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b =
     Matrix.traceLinearMap κ R R ∘ₗ (toMatrix c c).toLinearMap :=
-  LinearMap.ext (fun f ↦ toMatrix_trace_eq R b c f)
+  LinearMap.ext (fun f ↦ trace_toMatrix_eq_trace_toMatrix R b c f)
 
 @[deprecated "`LinearMap.traceAux` is being deprecated, `LinearMap.traceLinearMap_comp_toMatrix_eq`
   now proves this result (with `traceAux` unfolded)" (since := "2026-12-10")]
@@ -99,13 +100,13 @@ open scoped Classical in
 theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩]
-  apply toMatrix_trace_eq
+  apply trace_toMatrix_eq_trace_toMatrix
 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
   rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
-    toMatrix_trace_eq R b.reindexFinsetRange b]
+    trace_toMatrix_eq_trace_toMatrix R b.reindexFinsetRange b]
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
