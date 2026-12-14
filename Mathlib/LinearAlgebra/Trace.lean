@@ -96,7 +96,7 @@ open scoped Classical in
 finite basis then `trace R M = 0`.
 
 Given a finite basis, `trace R M` can be expanded using the backwards direction of
-`traceLinearMap_comp_toMatrix_eq_trace`. If no such basis exists, then `trace R M = 0` can be
+`traceLinearMap_comp_toMatrix`. If no such basis exists, then `trace R M = 0` can be
 obtained from `trace_eq_zero_of_isEmpty`.
 -/
 def trace : (M →ₗ[R] M) →ₗ[R] R :=
@@ -124,7 +124,7 @@ alias trace_eq_matrix_trace_of_finset := trace_eq_matrix_trace
 /-- `LinearMap.trace_eq_matrix_trace` (with the equality filped) as an equivalence of linear maps.
 -/
 @[simp]
-theorem traceLinearMap_comp_toMatrix_eq_trace :
+theorem traceLinearMap_comp_toMatrix :
     Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b = trace R M := by
   ext f
   simp [trace_eq_matrix_trace R b]
@@ -154,7 +154,7 @@ theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g 
   classical
   by_cases H : ∃ s : Finset M, Nonempty (Basis s R M)
   · simpa [trace_eq_matrix_trace R H.choose_spec.some, toMatrix_mul] using Matrix.trace_mul_comm _ _
-  · simp [trace, dite_eq_right H, -traceLinearMap_comp_toMatrix_eq_trace]
+  · simp [trace, dite_eq_right H, -traceLinearMap_comp_toMatrix]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
