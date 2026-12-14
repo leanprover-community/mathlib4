@@ -65,8 +65,6 @@ variable {p : ℕ} (n : ℕ)
 set_option hygiene false in
 local notation3 "𝒑" => span {(p : ℤ)}
 
-section Algebra
-
 variable {L : Type*} [Field L] {K F : Type*} [Field K] [NumberField K] [Field F] [Algebra K L]
   [Algebra F L]
 
@@ -345,31 +343,13 @@ theorem smul_gaussSum_eq_mul_gaussSum [CharP (𝓞 K ⧸ P) p] [NeZero P] (τ : 
 
 end GaloisAction
 
-end Algebra
-
-section IntermediateField
-
-variable {L : Type*} [Field L] [NumberField L] {K F : IntermediateField ℚ L}
-
-variable (P : Ideal (𝓞 K)) (𝓟 : Ideal (𝓞 L)) [P.HasTeichmullerLift n]
-
-variable {ζ : 𝓞 F} (hζ : IsPrimitiveRoot ζ p)
-
-attribute [local instance] ZMod.algebra
-
-attribute [local instance] Ideal.Quotient.field
-
-/-- The quotient `𝓞 K ⧸ P` is finite. -/
-local instance [NeZero P] : Fintype (𝓞 K ⧸ P) := Fintype.ofFinite (𝓞 K ⧸ P)
-
-local notation3 "𝓖" => Stickelberger.gaussSum
-
-local notation3 "𝓙" => Stickelberger.jacobiSum
+variable [NumberField L] [NumberField F]
 
 section restrictGaloisAction
 
 variable (p) [NeZero p] [NeZero n] [hn : Fact (n.Coprime p)] [IsCyclotomicExtension {p * n} ℚ L]
 
+omit [NumberField K] [Algebra K L] in
 variable {p} in
 theorem smul_traceChar_apply_eq_self [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F)) (x : 𝓞 K ⧸ P) :
     σ • (algebraMap (𝓞 F) (𝓞 L)).compAddChar (AddChar.traceChar (𝓞 K ⧸ P) hζ) x =
@@ -380,60 +360,68 @@ theorem smul_traceChar_apply_eq_self [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F)) (x
 
 variable [IsCyclotomicExtension {p} ℚ F] [IsCyclotomicExtension {n} ℚ K] (K F)
 
-/-- The isomorphism between `Gal(L/F)` and `(ZMod n)ˣ` given by restriction to `K`. -/
-def restrictGalEquivZMod : Gal(L/F) ≃* (ZMod n)ˣ :=
-  haveI := IsCyclotomicExtension.isAbelianGalois {p * n} ℚ L
-  MulEquiv.ofBijective (restrictRestrictAlgEquivMapHom ℚ K F L)
-    ⟨restrictRestrictAlgEquivMapHom_injective _ _ <|
-      have : IsCyclotomicExtension {p * n} ℚ (⊤ : IntermediateField ℚ L) :=
-        .equiv _ _ _ topEquiv.symm
-      have : IsCyclotomicExtension {p * n} ℚ ↑(K ⊔ F) := by
-        rw [mul_comm, ← Nat.Coprime.lcm_eq_mul hn.out]
-        exact isCyclotomicExtension_lcm_sup ℚ L n p K F
-      isCyclotomicExtension_eq {p * n} ℚ L _ _,
-    restrictRestrictAlgEquivMapHom_surjective _ _ <|
-      LinearDisjoint.inf_eq_bot <|
-        IsCyclotomicExtension.Rat.linearDisjoint_of_coprime n p K F hn.out⟩ |>.trans <|
-    IsCyclotomicExtension.Rat.galEquivZMod n K
+variable (L) in
+include hn in
+theorem isCyclotomicExtension_of_coprime : IsCyclotomicExtension {n} F L :=
+  have : IsCyclotomicExtension {p.lcm n} ℚ L := by
+    rwa [Nat.lcm_comm, hn.out.lcm_eq_mul, mul_comm]
+  IsCyclotomicExtension.of_lcm p n ℚ ..
 
-theorem restrictGalEquivZMod_apply [Normal ℚ K] (σ : Gal(L/F)) :
-    restrictGalEquivZMod p n K F σ =
-      IsCyclotomicExtension.Rat.galEquivZMod n K ((σ.restrictScalars ℚ).restrictNormal K) :=
-  rfl
+variable (L) in
+include L hn in
+theorem irreducible_cyclotomic_of_coprime : Irreducible (Polynomial.cyclotomic n F) := by
+  have := isCyclotomicExtension_of_coprime p n L F
+  rw [IsCyclotomicExtension.irreducible_cyclotomic_iff_finrank_eq_totient n F L,
+    ← mul_right_inj' (Module.finrank_pos.ne' : Module.finrank ℚ F ≠ 0), Module.finrank_mul_finrank,
+    IsCyclotomicExtension.Rat.finrank (p * n), IsCyclotomicExtension.Rat.finrank p,
+    Nat.totient_mul hn.out.symm]
+
+variable (L) in
+include hn in
+/-- The isomorphism between `Gal(L/F)` and `(ZMod n)ˣ` given by the action on the `n`-th roots of
+unity. -/
+def galToZModUnits : Gal(L/F) ≃* (ZMod n)ˣ :=
+  haveI := isCyclotomicExtension_of_coprime p n L F
+  IsCyclotomicExtension.autEquivPow L (irreducible_cyclotomic_of_coprime p n L F)
+
+variable (L) in
+include hn in
+theorem galToZModUnits_apply_of_pow_eq (σ : Gal(L/F)) {η : L} (hη : η ^ n = 1) :
+    σ η = η ^ (galToZModUnits p n L F σ : ZMod n).val :=
+  have := isCyclotomicExtension_of_coprime p n L F
+  IsCyclotomicExtension.autEquivPow_apply_of_pow_eq_one L _ σ hη
 
 variable {n K F P hζ}
 
-theorem restrictGalEquivZMod_apply_of_pow_eq (σ : Gal(L/F)) {η : K} (hη : η ^ n = 1) :
-    σ (algebraMap K L η) = (algebraMap K L η) ^ (restrictGalEquivZMod p n K F σ).val.val := by
-  have : Normal ℚ K := (IsCyclotomicExtension.isGalois {n} ℚ K).to_normal
-  rw [restrictGalEquivZMod_apply, ← map_pow,
-    ← IsCyclotomicExtension.Rat.galEquivZMod_apply_of_pow_eq _ _ _ hη,
-    AlgEquiv.restrictNormal_commutes, AlgEquiv.coe_restrictScalars]
+omit [NumberField K] [IsCyclotomicExtension {n} ℚ K] in
+theorem galToZModUnits_apply_algebraMap_of_pow_eq (σ : Gal(L/F)) {η : K} (hη : η ^ n = 1) :
+    σ (algebraMap K L η) = (algebraMap K L η) ^ (galToZModUnits p n L F σ).val.val :=
+  galToZModUnits_apply_of_pow_eq p n L F σ (by rw [← map_pow, hη, map_one])
 
-theorem smul_teichmuller_zpow_apply_eq_mul_restrictGalEquivZMod (σ : Gal(L/F)) (a : ℤ)
+theorem smul_teichmuller_zpow_apply_eq_mul_galToZModUnits (σ : Gal(L/F)) (a : ℤ)
     (x : 𝓞 K ⧸ P) :
     σ • (MulChar.teichmuller P n ^ (-a)).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x =
-      (MulChar.teichmuller P n ^ (-(a * (restrictGalEquivZMod p n K F σ).val.val))).ringHomComp
+      (MulChar.teichmuller P n ^ (-(a * (galToZModUnits p n L F σ).val.val))).ringHomComp
         (algebraMap (𝓞 K) (𝓞 L)) x := by
   let η : 𝓞 K := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger
   have hη := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger_isPrimitiveRoot
   rw [smul_eq_galRestrict_apply (𝓞 F), MulChar.map_ringHomComp_teichmuller_zpow_apply _ _
-    (restrictGalEquivZMod p n K F σ).val.val hη, neg_mul]
+    (galToZModUnits p n L F σ).val.val hη, neg_mul]
   rw [← smul_eq_galRestrict_apply]
   apply RingOfIntegers.coe_injective
   rw [algebraMap.smul', map_pow, ← IsScalarTower.algebraMap_apply, AlgEquiv.smul_def,
     IsScalarTower.algebraMap_apply (𝓞 K) K L]
-  exact restrictGalEquivZMod_apply_of_pow_eq p σ
+  exact galToZModUnits_apply_algebraMap_of_pow_eq p σ
     (hη.map_of_injective RingOfIntegers.coe_injective).pow_eq_one
 
 variable {p} in
-theorem smul_gaussSum_eq_mul_restrictGalEquivZMod [NeZero P] [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F))
+theorem smul_gaussSum_eq_mul_galToZModUnits [NeZero P] [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F))
     (a : ℤ) :
-    σ • 𝓖 n L P hζ a = 𝓖 n L P hζ (a * (restrictGalEquivZMod p n K F σ).val.val) := by
+    σ • 𝓖 n L P hζ a = 𝓖 n L P hζ (a * (galToZModUnits p n L F σ).val.val) := by
   rw [gaussSum_def, gaussSum_def, gaussSum, gaussSum, Finset.smul_sum]
   exact Finset.sum_congr rfl fun _ _ ↦ by
     rw [smul_mul', smul_traceChar_apply_eq_self,
-      smul_teichmuller_zpow_apply_eq_mul_restrictGalEquivZMod p]
+      smul_teichmuller_zpow_apply_eq_mul_galToZModUnits p]
 
 end restrictGaloisAction
 
@@ -467,6 +455,7 @@ def valGauss (a : ℤ) : ℕ := multiplicity 𝓟 (span {(𝓖 n L P hζ a : �
 
 variable {n P 𝓟 hζ}
 
+omit [NumberField L] [NumberField F] in
 theorem valGauss_congr {a b : ℤ} (h : a ≡ b [ZMOD n]) :
     valGauss n P 𝓟 hζ a = valGauss n P 𝓟 hζ b := by
   obtain ⟨k, rfl⟩ := Int.modEq_iff_add_fac.mp h
@@ -485,8 +474,8 @@ variable {n P 𝓟 hζ}
 open scoped Pointwise in
 theorem valGauss_smul (σ : Gal(L/F)) (a : ℤ) :
     valGauss n P (σ • 𝓟) hζ a =
-      valGauss n P 𝓟 hζ (a * (restrictGalEquivZMod p n K F σ⁻¹).val.val) := by
-  rw [valGauss, valGauss, ← smul_gaussSum_eq_mul_restrictGalEquivZMod, ← Set.smul_set_singleton,
+      valGauss n P 𝓟 hζ (a * (galToZModUnits p n L F σ⁻¹).val.val) := by
+  rw [valGauss, valGauss, ← smul_gaussSum_eq_mul_galToZModUnits, ← Set.smul_set_singleton,
     ← Ideal.smul_closure, ← multiplicity_smul σ⁻¹, inv_smul_smul]
 
 end ValGaussGalois
@@ -497,12 +486,12 @@ variable [Fact p.Prime] [P.IsMaximal] [P.LiesOver 𝒑] [NeZero P] [CharP (𝓞 
 
 variable {n P 𝓟 hζ}
 
-omit [P.LiesOver 𝒑] in
+omit [NumberField L] [NumberField F] [P.LiesOver 𝒑] in
 theorem valGauss_eq_zero_of_dvd {a : ℤ} (ha : (n : ℤ) ∣ a) :
     valGauss n P 𝓟 hζ a = 0 := by
   simp [valGauss, gaussSum_eq_neg_one_of_dvd _ ha]
 
-omit [P.LiesOver 𝒑] in
+omit [NumberField L] [NumberField F] [P.LiesOver 𝒑] in
 theorem valGauss_zero :
     valGauss n P 𝓟 hζ 0 = 0 :=
   valGauss_eq_zero_of_dvd (Int.dvd_zero _)
@@ -716,12 +705,13 @@ open scoped Pointwise
 
 open IsCyclotomicExtension.Rat
 
-variable {n} {m d : ℕ} {k : IntermediateField ℚ L} (𝔭 : Ideal (𝓞 k))
+variable {n} {m d : ℕ} {k : Type*} [Field k] [NumberField k] [Algebra k L] (𝔭 : Ideal (𝓞 k))
 
 section Teichmuller
 
 variable [Fact p.Prime] [P.IsMaximal] [NeZero P] [CharP (𝓞 K ⧸ P) p]
 
+omit [NumberField F] in
 theorem smul_gaussSum_pow_eq_self (hmd : n = m * d) (τ : Gal(L/K)) :
     τ • (𝓖 n L P hζ d ^ m) = 𝓖 n L P hζ d ^ m := by
   obtain ⟨e, he⟩ : ∃ e : (ZMod p)ˣ,
@@ -745,11 +735,11 @@ This reduces the computation of this ideal to that of the valuations `valGauss`.
 theorem span_singleton_gaussSum_eq_prod [Fact p.Prime] [NeZero n] [IsCyclotomicExtension {n} ℚ K]
     [P.IsMaximal] [P.LiesOver 𝒑] [CharP (𝓞 K ⧸ P) p] (a : ℤ) :
     span {𝓖 n L P hζ a} =
-      ∏ 𝓟 : primesOver 𝒑 (𝓞 L), 𝓟.val ^ valGauss n P 𝓟 hζ a := by
+      ∏ 𝓟 : primesOver 𝒑 (𝓞 L), 𝓟.val ^ valGauss n P 𝓟.val hζ a := by
   classical
   have hp : 𝒑 ≠ ⊥ := by simpa using NeZero.ne p
   have h₁ : span {𝓖 n L P hζ a} ≠ 0 := by simpa using gaussSum_ne_zero _
-  have h₂ : ∏ 𝓟 : primesOver 𝒑 (𝓞 L), 𝓟.val ^ valGauss n P 𝓟 hζ a ≠ 0 :=
+  have h₂ : ∏ 𝓟 : primesOver 𝒑 (𝓞 L), 𝓟.val ^ valGauss n P 𝓟.val hζ a ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun 𝓟 h𝓟 ↦ pow_ne_zero _ <|
       ne_bot_of_mem_primesOver hp (Subtype.mem 𝓟)
   rw [← associated_iff_eq, UniqueFactorizationMonoid.associated_iff_multiplicity_eq h₁ h₂]
@@ -779,13 +769,13 @@ open IsCyclotomicExtension
 variable [CharP (𝓞 K ⧸ P) p] [IsCyclotomicExtension {p} ℚ F] [IsCyclotomicExtension {p * n} ℚ L]
 
 theorem smul_gaussSum_eq_self [NeZero p] [Fact (n.Coprime p)] (hmd : n = m * d)
-    (E : IntermediateField ℚ L) [IsCyclotomicExtension {m * p} ℚ E] [Algebra F E]
-    [IsScalarTower F E L] (τ : Gal(L/E)) :
+    (E : Type*) [Field E] [CharZero E] [Algebra E L] [IsCyclotomicExtension {m * p} ℚ E]
+    [Algebra F E] [IsScalarTower F E L] (τ : Gal(L/E)) :
     τ • 𝓖 n L P hζ d = 𝓖 n L P hζ d := by
-  suffices d * (restrictGalEquivZMod p n K F (AlgEquiv.restrictScalars F τ)).val.val ≡
+  suffices d * (galToZModUnits p n L F (AlgEquiv.restrictScalars F τ)).val.val ≡
       d * 1 [ZMOD n] by
     change τ.restrictScalars F • 𝓖 n L P hζ d = 𝓖 n L P hζ d
-    rw [smul_gaussSum_eq_mul_restrictGalEquivZMod]
+    rw [smul_gaussSum_eq_mul_galToZModUnits]
     exact gaussSum_congr (by rwa [mul_one] at this)
   convert_to Int.ModEq (d * m) _ _
   · rw [← Nat.cast_mul, mul_comm, hmd]
@@ -793,12 +783,12 @@ theorem smul_gaussSum_eq_self [NeZero p] [Fact (n.Coprime p)] (hmd : n = m * d)
   rw [← Nat.cast_one, Int.natCast_modEq_iff]
   refine modEq_one_of_apply_eq_pow p hmd E (algebraMap K L (zeta n ℚ K)) ?_ τ _ ?_
   · exact (zeta_spec n ℚ K).map_of_injective <| FaithfulSMul.algebraMap_injective K L
-  · rw [← restrictGalEquivZMod_apply_of_pow_eq p _ (zeta_spec n ℚ K).pow_eq_one,
+  · rw [← galToZModUnits_apply_algebraMap_of_pow_eq p _ (zeta_spec n ℚ K).pow_eq_one,
       AlgEquiv.coe_restrictScalars]
 
 variable [Fact p.Prime] [hnp : Fact (n.Coprime p)] [P.IsMaximal]
 
-variable (k) in
+variable (L k) in
 /-- For `n = m * d`, the character `ω⁻ᵈ` has order `m`, and the `m`-th power of its Gauss sum
 lies in the subfield `k = ℚ(μ_m)` of `L`. Indeed, an element of `Gal(L/k)` fixes the values of
 `ω⁻ᵈ`, which are `m`-th roots of unity, and sends `ζ` to some `ζ ^ e`. So it multiplies the Gauss
@@ -806,31 +796,39 @@ sum by the `m`-th root of unity `ωᵈ(e)`, which disappears in the `m`-th power
 theorem exists_gaussSum_pow_eq_algebraMap (hmd : n = m * d) [IsCyclotomicExtension {m} ℚ k] :
     ∃ Γ : 𝓞 k, 𝓖 n L P hζ d ^ m = algebraMap (𝓞 k) (𝓞 L) Γ := by
   have : IsAbelianGalois ℚ L := IsCyclotomicExtension.isAbelianGalois {p * n} ℚ L
+  have : IsGalois K L := IsGalois.tower_top_of_isGalois ℚ K L
   let ξ := zeta (p * n) ℚ L
   have hξ := zeta_spec (p * n) ℚ L
   let η := ξ ^ d
   have hη : IsPrimitiveRoot η (m * p) := hξ.pow (NeZero.pos _) (by grind)
   let E := ℚ⟮η⟯
   have : IsCyclotomicExtension {m * p} ℚ E := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
-  let : Algebra F E := by
-    have : F ≤ E := isCyclotomicExtension_le_of_dvd _ _ _ _ _ _ (p.dvd_mul_left m)
-    exact (inclusion this).toRingHom.toAlgebra
-  have : IsScalarTower F E L := IsScalarTower.of_algebraMap_eq' rfl
-  obtain ⟨Γ₀, h₀⟩ : ∃ Γ₀ : K, Γ₀ = (𝓖 n L P hζ d ^ m : L) :=
+  let F' := (IsScalarTower.toAlgHom ℚ F L).fieldRange
+  have : IsCyclotomicExtension {p} ℚ F' := .equiv _ ℚ F (AlgHom.equivFieldRange _)
+  have hFE : F' ≤ E := isCyclotomicExtension_le_of_dvd _ _ _ _ _ _ (p.dvd_mul_left m)
+  let : Algebra F E := ((algebraMap F L).codRestrict E fun x ↦ hFE ⟨x, rfl⟩).toAlgebra
+  have : IsScalarTower F E L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  let K' := (IsScalarTower.toAlgHom ℚ K L).fieldRange
+  have : IsCyclotomicExtension {n} ℚ K' := .equiv _ ℚ K (AlgHom.equivFieldRange _)
+  let k' := (IsScalarTower.toAlgHom ℚ k L).fieldRange
+  have : IsCyclotomicExtension {m} ℚ k' := .equiv _ ℚ k (AlgHom.equivFieldRange _)
+  obtain ⟨Γ₀, h₀⟩ : ∃ Γ₀ : K, algebraMap K L Γ₀ = (𝓖 n L P hζ d ^ m : L) :=
     IsGaloisGroup.isInvariant.isInvariant _ fun τ : Gal(L/K) ↦
       mod_cast smul_gaussSum_pow_eq_self P hζ hmd τ
   obtain ⟨Γ₁, h₁⟩ : ∃ Γ₁ : E, Γ₁ = (𝓖 n L P hζ d ^ m : L) :=
     IsGaloisGroup.isInvariant.isInvariant _ fun τ : Gal(L/E) ↦ by
       rw [smul_pow', RingOfIntegers.coe_eq_algebraMap, ← algebraMap.smul',
         smul_gaussSum_eq_self P hζ hmd]
-  have hk : k = K ⊓ E := by
-    have := IsCyclotomicExtension.Rat.gcd_inf n (m * p) K E
+  have hk : k' = K' ⊓ E := by
+    have := IsCyclotomicExtension.Rat.gcd_inf n (m * p) K' E
     rw [hmd, Nat.gcd_mul_left, hnp.out.coprime_dvd_left (Dvd.intro_left m hmd.symm), mul_one]
       at this
-    exact IntermediateField.isCyclotomicExtension_eq {m} ℚ L k ↑(K ⊓ E)
-  let Γ : 𝓞 k := (⟨⟨𝓖 n L P hζ d ^ m, hk ▸ ⟨h₀ ▸ Subtype.coe_prop Γ₀, h₁ ▸ Subtype.coe_prop Γ₁⟩⟩,
-      isIntegral_algebraMap_iff.mp ((𝓖 n L P hζ d).isIntegral_coe.pow m)⟩ : 𝓞 k)
-  exact ⟨Γ, rfl⟩
+    exact IntermediateField.isCyclotomicExtension_eq {m} ℚ L k' ↑(K' ⊓ E)
+  obtain ⟨y, hy⟩ : (𝓖 n L P hζ d ^ m : L) ∈ k' :=
+    hk ▸ ⟨h₀ ▸ ⟨Γ₀, rfl⟩, h₁ ▸ Γ₁.prop⟩
+  refine ⟨⟨y, (isIntegral_algebraMap_iff (B := L)).mp ?_⟩, ?_⟩
+  · exact hy ▸ (𝓖 n L P hζ d).isIntegral_coe.pow m
+  · exact RingOfIntegers.ext hy.symm
 
 end GaussSumPow
 
@@ -953,19 +951,23 @@ variable {P 𝓟 hζ 𝔭}
 
 variable [hp : Fact (Nat.Prime p)] [IsCyclotomicExtension {p} ℚ F] [𝓟.IsMaximal]
 
-/-- The automorphism of `k` given by the image of `restrictGalEquivZMod τ` in `(ZMod m)ˣ` is the
+/-- The automorphism of `k` given by the image of `galToZModUnits τ` in `(ZMod m)ˣ` is the
 restriction of `τ` to `k`. -/
-theorem galEquivZMod_symm_unitsMap_restrictGalEquivZMod [NeZero f] [NeZero m] [Normal ℚ k]
+theorem galEquivZMod_symm_unitsMap_galToZModUnits [NeZero f] [NeZero m] [Normal ℚ k]
     (h : m ∣ p ^ f - 1) (τ : Gal(L/F)) :
-    (galEquivZMod m k).symm (ZMod.unitsMap h (restrictGalEquivZMod p (p ^ f - 1) K F τ)) =
+    (galEquivZMod m k).symm (ZMod.unitsMap h (galToZModUnits p (p ^ f - 1) L F τ)) =
       (τ.restrictScalars ℚ).restrictNormal k := by
-  have := IsCyclotomicExtension.isAbelianGalois {p * (p ^ f - 1)} ℚ L
-  have : NeZero (p * (p ^ f - 1)) := ⟨mul_ne_zero (NeZero.ne p) (NeZero.ne _)⟩
-  rw [MulEquiv.symm_apply_eq, restrictGalEquivZMod_apply,
-    galEquivZMod_restrictNormal_apply (p * (p ^ f - 1)) L K (dvd_mul_left _ p),
-    galEquivZMod_restrictNormal_apply (p * (p ^ f - 1)) L k (h.mul_left p |>.trans ?_),
-    ← MonoidHom.comp_apply, ZMod.unitsMap_comp]
-  rfl
+  have hη := IsCyclotomicExtension.zeta_spec m ℚ k
+  have hη_order : orderOf ((algebraMap k L) (IsCyclotomicExtension.zeta m ℚ k)) = m :=
+    (hη.map_of_injective (algebraMap k L).injective).eq_orderOf.symm
+  rw [MulEquiv.symm_apply_eq, eq_comm, Units.ext_iff,
+    ← IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq hη]
+  apply FaithfulSMul.algebraMap_injective k L
+  rw [AlgEquiv.restrictNormal_commutes, AlgEquiv.restrictScalars_apply,
+    galToZModUnits_apply_of_pow_eq p (p ^ f - 1), map_pow, IsOfFinOrder.pow_inj_mod
+      (orderOf_ne_zero_iff.mp (by grind [NeZero.ne m])), hη_order, ← ZMod.natCast_eq_natCast_iff',
+    ZMod.unitsMap_val, ZMod.natCast_val, ZMod.natCast_zmod_val]
+  rwa [← orderOf_dvd_iff_pow_eq_one, hη_order]
 
 variable [CharP (𝓞 K ⧸ P) p] {m f} [NeZero f]
 
@@ -989,23 +991,25 @@ variable (P 𝓟 hζ 𝔭)
 theorem mul_valGauss_eq [Fact (Odd p)] (hmf : orderOf (p : ZMod m) = f) (hmd : p ^ f - 1 = m * d)
     (hp' : p.Coprime m) [𝔭.IsMaximal] [𝔭.LiesOver 𝒑] [h𝓟 : 𝓟.LiesOver 𝔭] (𝔮 : 𝒑.primesOver (𝓞 k))
     (𝓠 : (𝔮 : Ideal (𝓞 k)).primesOver (𝓞 L)) :
-    m * valGauss (p ^ f - 1) P 𝓠 hζ d =
+    m * valGauss (p ^ f - 1) P (𝓠 : Ideal (𝓞 L)) hζ d =
       (p - 1) * ∑ i, (equivUnits m 𝔭 f hp' hmf (𝔮, i) : ZMod m).val := by
   have hd : 0 < d := Nat.pos_of_mul_pos_left (hmd ▸ NeZero.pos (p ^ f - 1))
   have := IsCyclotomicExtension.isAbelianGalois {p * (p ^ f - 1)} ℚ L
+  have : IsGalois F L := IsGalois.tower_top_of_isGalois ℚ F L
+  have : IsGalois ℚ k := IsCyclotomicExtension.isGalois {m} ℚ k
   have : 𝓠.val.LiesOver (under (𝓞 F) 𝓟) := by
     have : 𝓟.LiesOver 𝒑 := LiesOver.trans 𝓟 P _
     have : 𝓠.val.LiesOver 𝒑 := LiesOver.trans 𝓠.val 𝔮.val _
     exact liesOver_under_of_liesOver p
   obtain ⟨τ, hτ⟩ : ∃ τ, τ • 𝓟 = 𝓠 := exists_smul_eq_of_isGaloisGroup (under (𝓞 F) 𝓟) 𝓟 𝓠 Gal(L/F)
-  set a : (ZMod m)ˣ := ZMod.unitsMap ⟨d, hmd⟩ (restrictGalEquivZMod p (p ^ f - 1) K F τ⁻¹)
+  set a : (ZMod m)ˣ := ZMod.unitsMap ⟨d, hmd⟩ (galToZModUnits p (p ^ f - 1) L F τ⁻¹)
     with a_def
   rw [← hτ, valGauss_smul, valGauss_congr (b := d * a.val.val), mul_valGauss_eq_mul_sum hmd,
     sum_equivUnits hp' hmf a, Finset.sum_range]
   · refine congr_arg ((p - 1) * ·) <| Finset.sum_congr rfl fun i _ ↦ ?_
     rw [ZMod.val_mul, ← Nat.cast_pow, ZMod.val_natCast, Nat.mul_mod_mod]
   · rw [a_def, map_inv, map_inv, map_inv, map_inv, inv_inv,
-      galEquivZMod_symm_unitsMap_restrictGalEquivZMod]
+      galEquivZMod_symm_unitsMap_galToZModUnits]
     exact restrictNormal_smul_eq hτ
   · rw [show p ^ f - 2 = p ^ f - 1 - 1 by lia, Nat.le_sub_one_iff_lt (NeZero.pos _), hmd,
       mul_comm m, Nat.mul_lt_mul_left hd]
@@ -1062,7 +1066,8 @@ setting where everything is defined: `f` is the order of `p` modulo `m`, `p ^ f 
 `m`-th power of a Gauss sum, see `span_singleton_eq_prod_of_gaussSum_pow_eq`. -/
 theorem isPrincipal_prod_smul_pow_of_orderOf_eq (f d : ℕ) [NeZero f]
     (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L] (m : ℕ)
-    [NeZero m] (k : IntermediateField ℚ L) [IsCyclotomicExtension {m} ℚ k] (𝔭 : Ideal (𝓞 k))
+    [NeZero m] (k : Type*) [Field k] [NumberField k] [Algebra k L] [IsCyclotomicExtension {m} ℚ k]
+    (𝔭 : Ideal (𝓞 k))
     [𝔭.IsMaximal] [𝔭.LiesOver 𝒑] (hmd : p ^ f - 1 = m * d) (hpf : orderOf (p : ZMod m) = f) :
     Submodule.IsPrincipal (∏ a : (ZMod m)ˣ, (((galEquivZMod m k).symm a)⁻¹ • 𝔭) ^ a.val.val) := by
   have := isAbelianGalois {p * (p ^ f - 1)} ℚ L
@@ -1086,7 +1091,7 @@ theorem isPrincipal_prod_smul_pow_of_orderOf_eq (f d : ℕ) [NeZero f]
     refine ringChar.of_eq ?_
     rw [Ideal.ringChar_quot P, ← (liesOver_iff _ _).mp hP, absNorm_eq_natCard, Int.card_ideal_quot]
   obtain ⟨Γ, hΓ⟩ :=
-    exists_gaussSum_pow_eq_algebraMap P (zeta_spec p ℚ F).toInteger_isPrimitiveRoot k hmd
+    exists_gaussSum_pow_eq_algebraMap L P (zeta_spec p ℚ F).toInteger_isPrimitiveRoot k hmd
   exact ⟨Γ, by
     rw [Ideal.submodule_span_eq, span_singleton_eq_prod_of_gaussSum_pow_eq 𝓟 𝔭 hpf hmd hΓ]⟩
 
@@ -1119,22 +1124,8 @@ theorem isPrincipal_prod_smul_pow_of_coprime (k : Type*) [Field k] [NumberField 
     (zeta_spec (p * (p ^ f - 1)) ℚ L).pow (NeZero.pos _) <| by rw [hmd, mul_comm m, mul_assoc]
   let k₀ := ℚ⟮η⟯
   have : IsCyclotomicExtension {m} ℚ k₀ := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
-  let e : (𝓞 k₀) ≃+* (𝓞 k) :=
-    RingOfIntegers.mapRingEquiv <| (IsCyclotomicExtension.algEquiv {m} ℚ k₀ k).toRingEquiv
-  let 𝔭₀ := Ideal.comap (e : 𝓞 k₀ →+* 𝓞 k) 𝔭
-  have : 𝔭₀.LiesOver 𝒑 := Ideal.comap_liesOver 𝔭 𝒑 e.toIntAlgEquiv.toAlgHom
-  have ha {a} : ((galEquivZMod m k).symm a)⁻¹ • 𝔭 =
-      Ideal.mapHom e (((galEquivZMod m k₀).symm a)⁻¹ • 𝔭₀) := by
-    ext x
-    have := map_galEquivZMod_symm_smul (f := e.toRingHom) e.injective a (e.symm x)
-    simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, RingEquiv.apply_symm_apply] at this
-    rw [mapHom_apply, show Ideal.map (e : 𝓞 k₀ →+* 𝓞 k) _ = _ from
-      map_comap_of_equiv (e : 𝓞 k₀ ≃+* 𝓞 k), Ideal.mem_comap,
-      Ideal.mem_inv_pointwise_smul_iff, Ideal.mem_inv_pointwise_smul_iff, ← this]
-    exact Iff.rfl
-  simp_rw [ha, ← map_pow, ← map_prod]
-  exact Submodule.IsPrincipal.map_ringHom (e : 𝓞 k₀ →+* 𝓞 k) <|
-    isPrincipal_prod_smul_pow_of_orderOf_eq p f d L m k₀ 𝔭₀ hmd rfl
+  let : Algebra k L := ((algebraMap k₀ L).comp (algEquiv {m} ℚ k k₀ : k →+* k₀)).toAlgebra
+  exact isPrincipal_prod_smul_pow_of_orderOf_eq p f d L m k 𝔭 hmd rfl
 
 /-- **Stickelberger's theorem**: for `k = ℚ(μ_m)`, the element `∑ a • σₐ⁻¹` of `ℤ[Gal(k/ℚ)]`
 annihilates the class group of `k`, where `σₐ` sends `ζ` to `ζ ^ a` and `a` runs over the
@@ -1174,7 +1165,5 @@ theorem _root_.stickelberger_theorem (k : Type*) [Field k] [NumberField k] (m : 
     mem_isPrincipalSubmonoid_iff]
   exact isPrincipal_prod_smul_pow_of_coprime p k m 𝔭 <|
     (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_left m 2)
-
-end IntermediateField
 
 end Stickelberger
