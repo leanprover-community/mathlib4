@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Group.Submonoid.MulOpposite
 public import Mathlib.Algebra.Group.Submonoid.Operations
+public import Mathlib.Algebra.Group.Subsemigroup.DirectedSupClosed
 public import Mathlib.Data.Fintype.EquivFin
 
 import Mathlib.Data.Int.Basic
@@ -86,37 +87,35 @@ theorem mem_iSup_prop {p : Prop} {S : p → Submonoid M} {x : M} :
   simp +contextual [h]
 
 @[to_additive]
+instance : SetLike.DirectedSupClosed (Submonoid M) M :=
+  .of_mem_iSup fun {_} _ _ ↦ mem_iSup_of_directed
+
+@[to_additive]
 theorem coe_iSup_of_directed {ι} [Nonempty ι] {S : ι → Submonoid M} (hS : Directed (· ≤ ·) S) :
     ((⨆ i, S i : Submonoid M) : Set M) = ⋃ i, S i :=
-  Set.ext fun x ↦ by simp [mem_iSup_of_directed hS]
+  SetLike.coe_iSup_of_directed hS
 
 @[to_additive]
 theorem mem_sSup_of_directedOn {S : Set (Submonoid M)} (Sne : S.Nonempty)
-    (hS : DirectedOn (· ≤ ·) S) {x : M} : x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s := by
-  have : Nonempty S := Sne.to_subtype
-  simp [sSup_eq_iSup', mem_iSup_of_directed hS.directed_val]
+    (hS : DirectedOn (· ≤ ·) S) {x : M} : x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s :=
+  SetLike.mem_sSup_of_directedOn Sne hS
 
 @[to_additive]
 theorem coe_sSup_of_directedOn {S : Set (Submonoid M)} (Sne : S.Nonempty)
     (hS : DirectedOn (· ≤ ·) S) : (↑(sSup S) : Set M) = ⋃ s ∈ S, ↑s :=
-  Set.ext fun x => by simp [mem_sSup_of_directedOn Sne hS]
+  SetLike.coe_sSup_of_directedOn Sne hS
 
 @[to_additive]
 theorem isMulCommutative_iSup {ι : Sort*} [Nonempty ι]
     {S : ι → Submonoid M} [hS : ∀ i, IsMulCommutative (S i)]
-    (dir : Directed (· ≤ ·) S) : IsMulCommutative (⨆ i, S i : Submonoid M) := by
-  refine .of_setLike_mul_comm ?_
-  simp_rw [← SetLike.mem_coe, coe_iSup_of_directed dir, Set.mem_iUnion,
-    SetLike.mem_coe, forall_exists_index]
-  intro a i ha b j hb
-  obtain ⟨k, hik, hjk⟩ := dir i j
-  exact setLike_mul_comm (hik ha) (hjk hb)
+    (dir : Directed (· ≤ ·) S) : IsMulCommutative (⨆ i, S i : Submonoid M) :=
+  SetLike.isMulCommutative_iSup dir
 
 @[to_additive]
 instance instIsMulCommutative_iSup {ι : Type*} [Nonempty ι] [Preorder ι]
     [IsDirectedOrder ι] {S : ι →o Submonoid M} [hS : ∀ i, IsMulCommutative (S i)] :
     IsMulCommutative (⨆ i, S i : Submonoid M) :=
-  Submonoid.isMulCommutative_iSup S.monotone.directed_le
+  SetLike.isMulCommutative_iSup_of_orderHom S
 
 @[to_additive]
 theorem mem_sup_left {S T : Submonoid M} : ∀ {x : M}, x ∈ S → x ∈ S ⊔ T := by

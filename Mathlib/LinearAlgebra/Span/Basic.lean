@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Module.Submodule.Pointwise
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Order.CompactlyGenerated.Basic
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.CompactlyGenerated
 
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Module.Submodule.EqLocus
@@ -347,37 +348,29 @@ theorem iSup_induction' {ι : Sort*} (p : ι → Submodule R M) {motive : ∀ x,
   · rintro ⟨_, Cx⟩ ⟨_, Cy⟩
     exact ⟨_, add _ _ _ _ Cx Cy⟩
 
+instance : SetLike.DirectedSupClosed (Submodule R M) M :=
+  .of_mem_sSup fun {_} hne hdir ↦ mem_sSup_of_directed hne hdir
+
 theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → Submodule R M) :
-    ((⨆ i, S i : Submodule R M) : Set M) = ⋃ s : Finset ι, (⨆ i ∈ s, S i : Submodule R M) := by
-  rw [iSup_eq_iSup_finset, coe_iSup_of_directed _ <| Monotone.directed_le fun _ _ ↦ biSup_mono]
+    ((⨆ i, S i : Submodule R M) : Set M) = ⋃ s : Finset ι, (⨆ i ∈ s, S i : Submodule R M) :=
+  SetLike.coe_iSup_eq_iUnion_finset_coe_biSup S
 
 theorem singleton_span_isCompactElement (x : M) :
-    IsCompactElement (span R {x} : Submodule R M) := by
-  rw [isCompactElement_iff_le_of_directed_sSup_le]
-  intro d hemp hdir hsup
-  have : x ∈ (sSup d) := (mem_of_le_of_mem hsup) (mem_span_singleton_self x)
-  obtain ⟨y, ⟨hyd, hxy⟩⟩ := (mem_sSup_of_directed hemp hdir).mp this
-  exact ⟨y, ⟨hyd, by simpa only [span_le, singleton_subset_iff] ⟩⟩
+    IsCompactElement (span R {x} : Submodule R M) :=
+  SetLike.isCompactElement_singleton (Submodule.gi R M).gc x
 
 /-- The span of a finite subset is compact in the lattice of submodules. -/
 theorem finset_span_isCompactElement (S : Finset M) :
-    IsCompactElement (span R S : Submodule R M) := by
-  rw [span_eq_iSup_of_singleton_spans]
-  simp only [Finset.mem_coe]
-  rw [← Finset.sup_eq_iSup]
-  exact isCompactElement_finsetSup S fun x _ => singleton_span_isCompactElement x
+    IsCompactElement (span R S : Submodule R M) :=
+  SetLike.isCompactElement_finset (Submodule.gi R M).gc S
 
 /-- The span of a finite subset is compact in the lattice of submodules. -/
 theorem finite_span_isCompactElement (S : Set M) (h : S.Finite) :
     IsCompactElement (span R S : Submodule R M) :=
-  Finite.coe_toFinset h ▸ finset_span_isCompactElement h.toFinset
+  SetLike.isCompactElement_finite (Submodule.gi R M).gc h
 
-instance : IsCompactlyGenerated (Submodule R M) where
-  exists_isLUB s := by
-    refine ⟨(span R {·}) '' s, ?_, ?_⟩
-    · rintro _ ⟨x, _, rfl⟩
-      apply singleton_span_isCompactElement
-    · rw [isLUB_iff_sSup_eq, sSup_eq_iSup, iSup_image, ← span_eq_iSup_of_singleton_spans, span_eq]
+instance : IsCompactlyGenerated (Submodule R M) :=
+  SetLike.isCompactlyGenerated_of_galoisInsertion (Submodule.gi R M)
 
 variable {M' : Type*} [AddCommMonoid M'] [Module R M'] (q₁ q₁' : Submodule R M')
 

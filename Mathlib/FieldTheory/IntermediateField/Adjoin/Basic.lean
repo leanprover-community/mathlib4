@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Directed
 public import Mathlib.FieldTheory.Fixed
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.CompactlyGenerated
 
 import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
 import Mathlib.RingTheory.Adjoin.Dimension
@@ -206,38 +207,29 @@ end Tower
 
 open Set CompleteLattice
 
+instance : SetLike.DirectedSupClosed (IntermediateField F E) E :=
+  .of_coe_iSup fun {_} _ _ ↦ coe_iSup_of_directed
+
 /-- Adjoining a single element is compact in the lattice of intermediate fields. -/
-theorem adjoin_simple_isCompactElement (x : E) : IsCompactElement F⟮x⟯ := by
-  simp_rw [isCompactElement_iff_le_of_directed_sSup_le,
-    adjoin_simple_le_iff, sSup_eq_iSup', ← exists_prop]
-  intro s hne hs hx
-  have := hne.to_subtype
-  rwa [← SetLike.mem_coe, coe_iSup_of_directed hs.directed_val, mem_iUnion, Subtype.exists] at hx
+theorem adjoin_simple_isCompactElement (x : E) : IsCompactElement F⟮x⟯ :=
+  SetLike.isCompactElement_singleton (IntermediateField.gi (F := F) (E := E)).gc x
 
 /-- Adjoining a finite subset is compact in the lattice of intermediate fields. -/
 theorem adjoin_finset_isCompactElement (S : Finset E) :
-    IsCompactElement (adjoin F S : IntermediateField F E) := by
-  rw [← biSup_adjoin_simple]
-  simp_rw [Finset.mem_coe, ← Finset.sup_eq_iSup]
-  exact isCompactElement_finsetSup S fun x _ => adjoin_simple_isCompactElement x
+    IsCompactElement (adjoin F S : IntermediateField F E) :=
+  SetLike.isCompactElement_finset (IntermediateField.gi (F := F) (E := E)).gc S
 
 /-- Adjoining a finite subset is compact in the lattice of intermediate fields. -/
 theorem adjoin_finite_isCompactElement {S : Set E} (h : S.Finite) : IsCompactElement (adjoin F S) :=
-  Finite.coe_toFinset h ▸ adjoin_finset_isCompactElement h.toFinset
+  SetLike.isCompactElement_finite (IntermediateField.gi (F := F) (E := E)).gc h
 
 /-- The lattice of intermediate fields is compactly generated. -/
 instance : IsCompactlyGenerated (IntermediateField F E) :=
-  ⟨fun s =>
-    ⟨(fun x => F⟮x⟯) '' s,
-      ⟨by rintro t ⟨x, _, rfl⟩; exact adjoin_simple_isCompactElement x,
-        isLUB_iff_sSup_eq.mpr <| sSup_image.trans <| (biSup_adjoin_simple _).trans <|
-          le_antisymm (adjoin_le_iff.mpr le_rfl) <| subset_adjoin F (s : Set E)⟩⟩⟩
+  SetLike.isCompactlyGenerated_of_galoisInsertion (IntermediateField.gi (F := F) (E := E))
 
 theorem exists_finset_of_mem_iSup {ι : Type*} {f : ι → IntermediateField F E} {x : E}
-    (hx : x ∈ ⨆ i, f i) : ∃ s : Finset ι, x ∈ ⨆ i ∈ s, f i := by
-  have := (adjoin_simple_isCompactElement x).exists_finset_of_le_iSup f
-  simp only [adjoin_simple_le_iff] at this
-  exact this hx
+    (hx : x ∈ ⨆ i, f i) : ∃ s : Finset ι, x ∈ ⨆ i ∈ s, f i :=
+  (SetLike.mem_iSup_iff_exists_finset f).mp hx
 
 theorem exists_finset_of_mem_iSup' {ι : Type*} {f : ι → IntermediateField F E} {x : E}
     (hx : x ∈ ⨆ i, f i) : ∃ s : Finset (Σ i, f i), x ∈ ⨆ i ∈ s, F⟮(i.2 : E)⟯ := by

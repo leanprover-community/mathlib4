@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Group.Submonoid.Operations
+public import Mathlib.Algebra.Group.Subsemigroup.DirectedSupClosed
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -582,32 +583,30 @@ theorem mem_iSup_prop {p : Prop} {K : p → Subgroup G} {x : G} :
   simp +contextual [h]
 
 @[to_additive]
+instance : SetLike.DirectedSupClosed (Subgroup G) G :=
+  .of_mem_iSup fun {_} _ _ ↦ mem_iSup_of_directed
+
+@[to_additive]
 theorem coe_iSup_of_directed {ι} [Nonempty ι] {S : ι → Subgroup G} (hS : Directed (· ≤ ·) S) :
     ((⨆ i, S i : Subgroup G) : Set G) = ⋃ i, S i :=
-  Set.ext fun x ↦ by simp [mem_iSup_of_directed hS]
+  SetLike.coe_iSup_of_directed hS
 
 @[to_additive]
 theorem mem_sSup_of_directedOn {K : Set (Subgroup G)} (Kne : K.Nonempty) (hK : DirectedOn (· ≤ ·) K)
-    {x : G} : x ∈ sSup K ↔ ∃ s ∈ K, x ∈ s := by
-  have : Nonempty K := Kne.to_subtype
-  simp only [sSup_eq_iSup', mem_iSup_of_directed hK.directed_val, SetCoe.exists, exists_prop]
+    {x : G} : x ∈ sSup K ↔ ∃ s ∈ K, x ∈ s :=
+  SetLike.mem_sSup_of_directedOn Kne hK
 
 @[to_additive]
 theorem isMulCommutative_iSup {ι : Sort*} [Nonempty ι]
     {S : ι → Subgroup G} [hS : ∀ i, IsMulCommutative (S i)]
-    (dir : Directed (· ≤ ·) S) : IsMulCommutative (⨆ i, S i : Subgroup G) := by
-  refine .of_setLike_mul_comm ?_
-  simp_rw [← SetLike.mem_coe, coe_iSup_of_directed dir, Set.mem_iUnion,
-    SetLike.mem_coe, forall_exists_index]
-  intro a i ha b j hb
-  obtain ⟨k, hik, hjk⟩ := dir i j
-  exact setLike_mul_comm (hik ha) (hjk hb)
+    (dir : Directed (· ≤ ·) S) : IsMulCommutative (⨆ i, S i : Subgroup G) :=
+  SetLike.isMulCommutative_iSup dir
 
 @[to_additive]
 instance instIsMulCommutative_iSup {ι : Type*} [Nonempty ι] [Preorder ι] [IsDirectedOrder ι]
     {S : ι →o Subgroup G} [hS : ∀ i, IsMulCommutative (S i)] :
     IsMulCommutative (⨆ i, S i : Subgroup G) :=
-  isMulCommutative_iSup S.monotone.directed_le
+  SetLike.isMulCommutative_iSup_of_orderHom S
 
 variable {C : Type*} [CommGroup C] {s t : Subgroup C} {x : C}
 

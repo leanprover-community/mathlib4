@@ -6,6 +6,7 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
+public import Mathlib.Algebra.Group.Subsemigroup.DirectedSupClosed
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -79,21 +80,20 @@ theorem mem_iSup_prop {p : Prop} {S : p → Subsemigroup M} {x : M} :
   · simpa [h] using! id
 
 @[to_additive]
+instance : SetLike.DirectedSupClosed (Subsemigroup M) M :=
+  .of_mem_iSup fun {_} _ _ ↦ mem_iSup_of_directed
+
+@[to_additive]
 theorem coe_iSup_of_directed {S : ι → Subsemigroup M} (hS : Directed (· ≤ ·) S) :
     ((⨆ i, S i : Subsemigroup M) : Set M) = ⋃ i, S i :=
-  Set.ext fun x => by simp [mem_iSup_of_directed hS]
+  SetLike.coe_iSup_of_directed_of_coe_bot coe_bot hS
 
 /-- The supremum of a directed family of commutative subsemigroups is commutative. -/
 @[to_additive]
 theorem isMulCommutative_iSup {S : ι → Subsemigroup M}
     [hS : ∀ i, IsMulCommutative (S i)] (dir : Directed (· ≤ ·) S) :
-    IsMulCommutative (⨆ i, S i : Subsemigroup M) := by
-  refine .of_setLike_mul_comm ?_
-  simp_rw [← SetLike.mem_coe, coe_iSup_of_directed dir, Set.mem_iUnion,
-    SetLike.mem_coe, forall_exists_index]
-  intro a i ha b j hb
-  obtain ⟨k, hik, hjk⟩ := dir i j
-  exact setLike_mul_comm (hik ha) (hjk hb)
+    IsMulCommutative (⨆ i, S i : Subsemigroup M) :=
+  SetLike.isMulCommutative_iSup_of_coe_bot coe_bot dir
 
 /-- The supremum of a directed family of commutative subsemigroups is commutative. -/
 @[to_additive]
@@ -104,13 +104,13 @@ instance instIsMulCommutative_iSup {ι : Type*} [Preorder ι] [IsDirectedOrder �
 
 @[to_additive]
 theorem mem_sSup_of_directed_on {S : Set (Subsemigroup M)} (hS : DirectedOn (· ≤ ·) S) {x : M} :
-    x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s := by
-  simp only [sSup_eq_iSup', mem_iSup_of_directed hS.directed_val, SetCoe.exists, exists_prop]
+    x ∈ sSup S ↔ ∃ s ∈ S, x ∈ s :=
+  SetLike.mem_sSup_of_directedOn_of_coe_bot coe_bot hS
 
 @[to_additive]
 theorem coe_sSup_of_directed_on {S : Set (Subsemigroup M)} (hS : DirectedOn (· ≤ ·) S) :
     (↑(sSup S) : Set M) = ⋃ s ∈ S, ↑s :=
-  Set.ext fun x => by simp [mem_sSup_of_directed_on hS]
+  SetLike.coe_sSup_of_directedOn_of_coe_bot coe_bot hS
 
 @[to_additive]
 theorem mem_sup_left {S T : Subsemigroup M} : ∀ {x : M}, x ∈ S → x ∈ S ⊔ T := by

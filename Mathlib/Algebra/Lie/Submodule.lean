@@ -6,6 +6,7 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.CompactlyGenerated
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -679,16 +680,16 @@ theorem lieSpan_induction {p : (x : M) → x ∈ lieSpan R L s → Prop}
       lie_mem := fun ⟨_, hpy⟩ ↦ ⟨_, lie _ _ _ hpy⟩ }
   exact lieSpan_le (N := p) |>.mpr (fun y hy ↦ ⟨subset_lieSpan hy, mem y hy⟩) hx |>.elim fun _ ↦ id
 
+instance : SetLike.DirectedSupClosed (LieSubmodule R L M) M where
+  coe_sSup_of_directedOn' {s} hne hdir := by
+    have : Nonempty s := Set.nonempty_coe_sort.mpr hne
+    have := Submodule.coe_iSup_of_directed _ hdir.directed_val
+    simp_rw [← iSup_toSubmodule, Set.iUnion_coe_set, coe_toSubmodule] at this
+    rw [← this, SetLike.coe_set_eq, sSup_eq_iSup, iSup_subtype]
+
 lemma isCompactElement_lieSpan_singleton (m : M) :
-    IsCompactElement (lieSpan R L {m}) := by
-  rw [isCompactElement_iff_le_of_directed_sSup_le]
-  intro s hne hdir hsup
-  replace hsup : m ∈ (↑(sSup s) : Set M) := (mem_of_le_of_mem hsup) (subset_lieSpan rfl)
-  suffices (↑(sSup s) : Set M) = ⋃ N ∈ s, ↑N by simp_all
-  replace hne : Nonempty s := Set.nonempty_coe_sort.mpr hne
-  have := Submodule.coe_iSup_of_directed _ hdir.directed_val
-  simp_rw [← iSup_toSubmodule, Set.iUnion_coe_set, coe_toSubmodule] at this
-  rw [← this, SetLike.coe_set_eq, sSup_eq_iSup, iSup_subtype]
+    IsCompactElement (lieSpan R L {m}) :=
+  SetLike.isCompactElement_singleton (LieSubmodule.gi (R := R) (L := L) (M := M)).gc m
 
 @[simp]
 lemma sSup_image_lieSpan_singleton : sSup ((fun x ↦ lieSpan R L {x}) '' N) = N := by
@@ -699,9 +700,7 @@ lemma sSup_image_lieSpan_singleton : sSup ((fun x ↦ lieSpan R L {x}) '' N) = N
   exact hN' _ hm (subset_lieSpan rfl)
 
 instance instIsCompactlyGenerated : IsCompactlyGenerated (LieSubmodule R L M) :=
-  ⟨fun N ↦ ⟨(fun x ↦ lieSpan R L {x}) '' N, fun _ ⟨m, _, hm⟩ ↦
-    hm ▸ isCompactElement_lieSpan_singleton R L m,
-    isLUB_iff_sSup_eq.mpr N.sSup_image_lieSpan_singleton⟩⟩
+  SetLike.isCompactlyGenerated_of_galoisInsertion (LieSubmodule.gi (R := R) (L := L) (M := M))
 
 end LieSpan
 
