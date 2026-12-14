@@ -23,8 +23,8 @@ Let `C` refer to a category with pullbacks.
 
 ## References
 
-* [S. MacLane and I. Moerdijk, *Sheaves in geometry and logic: A first introduction to topos
-  theory*][MM92]
+* [S. MacLane and I. Moerdijk, _Sheaves in geometry and logic: A first introduction to topos
+  theory_][MM92]
 
 ## Tags
 

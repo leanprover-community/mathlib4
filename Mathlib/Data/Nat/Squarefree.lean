@@ -11,16 +11,21 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about squarefreeness of natural numbers
 
 A number is squarefree when it is not divisible by any squares except the squares of units.
 
 ## Main Results
-- `Nat.squarefree_iff_nodup_primeFactorsList`: A positive natural number `x` is squarefree iff
+
+* `Nat.squarefree_iff_nodup_primeFactorsList`: A positive natural number `x` is squarefree iff
   the list `factors x` has no duplicate factors.
 
 ## Tags
+
 squarefree, multiplicity
 -/
 
@@ -89,8 +94,6 @@ theorem Squarefree.ext_iff {n m : ℕ} (hn : Squarefree n) (hm : Squarefree m) :
 theorem squarefree_pow_iff {n k : ℕ} (hn : n ≠ 1) (hk : k ≠ 0) :
     Squarefree (n ^ k) ↔ Squarefree n ∧ k = 1 := by
   refine ⟨fun h => ?_, by rintro ⟨hn, rfl⟩; simpa⟩
-  rcases eq_or_ne n 0 with (rfl | -)
-  · simp [zero_pow hk] at h
   refine ⟨h.squarefree_of_dvd (dvd_pow_self _ hk), by_contradiction fun h₁ => ?_⟩
   have : 2 ≤ k := k.two_le_iff.mpr ⟨hk, h₁⟩
   apply hn (Nat.isUnit_iff.1 (h _ _))
@@ -424,7 +427,6 @@ end Int
 /-
 
 /-! ### Square-free prover -/
-
 
 open NormNum
 

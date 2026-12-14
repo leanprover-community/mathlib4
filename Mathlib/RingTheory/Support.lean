@@ -11,24 +11,29 @@ public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.QuotSMulTop
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Support of a module
 
 ## Main results
-- `Module.support`: The support of an `R`-module as a subset of `Spec R`.
-- `Module.mem_support_iff_exists_annihilator`: `p ∈ Supp M ↔ ∃ m, Ann(m) ≤ p`.
-- `Module.support_eq_empty_iff`: `Supp M = ∅ ↔ M = 0`
-- `Module.support_of_exact`: `Supp N = Supp M ∪ Supp P` for an exact sequence `0 → M → N → P → 0`.
-- `Module.support_eq_zeroLocus`: If `M` is `R`-finite, then `Supp M = Z(Ann(M))`.
-- `LocalizedModule.exists_subsingleton_away`:
+
+* `Module.support`: The support of an `R`-module as a subset of `Spec R`.
+* `Module.mem_support_iff_exists_annihilator`: `p ∈ Supp M ↔ ∃ m, Ann(m) ≤ p`.
+* `Module.support_eq_empty_iff`: `Supp M = ∅ ↔ M = 0`
+* `Module.support_of_exact`: `Supp N = Supp M ∪ Supp P` for an exact sequence `0 → M → N → P → 0`.
+* `Module.support_eq_zeroLocus`: If `M` is `R`-finite, then `Supp M = Z(Ann(M))`.
+* `LocalizedModule.exists_subsingleton_away`:
   If `M` is `R`-finite and `Mₚ = 0`, then `M[1/f] = 0` for some `p ∈ D(f)`.
 
 Also see `Mathlib/RingTheory/Spectrum/Prime/Module.lean` for other results
 depending on the Zariski topology.
 
 ## TODO
-- Connect to associated primes once we have them in mathlib.
-- Given an `R`-algebra `f : R → A` and a finite `R`-module `M`,
+
+* Connect to associated primes once we have them in mathlib.
+* Given an `R`-algebra `f : R → A` and a finite `R`-module `M`,
   `Supp_A (A ⊗ M) = f♯ ⁻¹ Supp M` where `f♯ : Spec A → Spec R`. (stacks#0BUR)
 -/
 
@@ -67,7 +72,7 @@ lemma Module.mem_support_iff' :
 lemma Module.mem_support_iff_exists_annihilator :
     p ∈ Module.support R M ↔ ∃ m : M, (R ∙ m).annihilator ≤ p.asIdeal := by
   rw [Module.mem_support_iff']
-  simp_rw [not_imp_not, IsConcreteLE.le_iff, Submodule.mem_annihilator_span_singleton]
+  simp_rw [not_imp_not, le_iff_mem_imp_mem, Submodule.mem_annihilator_span_singleton]
 
 lemma Module.mem_support_mono {p q : PrimeSpectrum R} (H : p ≤ q) (hp : p ∈ Module.support R M) :
     q ∈ Module.support R M := by
@@ -80,7 +85,7 @@ lemma Module.mem_support_iff_of_span_eq_top {s : Set M} (hs : Submodule.span R s
   · contrapose
     rw [notMem_support_iff, LocalizedModule.subsingleton_iff_ker_eq_top, ← top_le_iff,
       ← hs, Submodule.span_le, Set.subset_def]
-    simp_rw [IsConcreteLE.le_iff, Submodule.mem_annihilator_span_singleton, SetLike.mem_coe,
+    simp_rw [le_iff_mem_imp_mem, Submodule.mem_annihilator_span_singleton, SetLike.mem_coe,
       LocalizedModule.mem_ker_mkLinearMap_iff]
     push Not
     simp_rw [and_comm]
@@ -199,7 +204,7 @@ lemma Module.mem_support_iff_of_finite :
     p ∈ Module.support R M ↔ Module.annihilator R M ≤ p.asIdeal := by
   obtain ⟨s, hs⟩ := ‹Module.Finite R M›
   refine ⟨annihilator_le_of_mem_support, fun H ↦ (mem_support_iff_of_span_eq_top hs).mpr ?_⟩
-  simp only [IsConcreteLE.le_iff, Submodule.mem_annihilator_span_singleton] at H ⊢
+  simp only [le_iff_mem_imp_mem, Submodule.mem_annihilator_span_singleton] at H ⊢
   contrapose! H
   choose x hx hx' using Subtype.forall'.mp H
   refine ⟨s.attach.prod x, ?_, ?_⟩

@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.Module.LinearMap.Rat
 public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+
+import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Linear Functors
 
-An additive functor between two `R`-linear categories is called *linear*
+An additive functor between two `R`-linear categories is called _linear_
 if the induced map on hom types is a morphism of `R`-modules.
 
-## Implementation details
+## Implementation notes
 
 `Functor.Linear` is a `Prop`-valued class, defined by saying that
 for every two objects `X` and `Y`, the map
@@ -23,7 +27,6 @@ for every two objects `X` and `Y`, the map
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

@@ -6,9 +6,12 @@ Authors: Peter Pfaffelhuber
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 import Mathlib.Analysis.Matrix.Order
+import Mathlib.LinearAlgebra.Matrix.PosDef
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Gram Matrices
 

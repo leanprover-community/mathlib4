@@ -8,6 +8,9 @@ module
 public import Mathlib.ModelTheory.Algebra.Field.IsAlgClosed
 public import Mathlib.ModelTheory.Algebra.Ring.Definability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ax-Grothendieck
 
@@ -35,7 +38,6 @@ the Ax-Grothendieck Theorem were first formalized in Lean 3 by Joseph Hua
 -/
 
 @[expose] public section
-
 
 section
 

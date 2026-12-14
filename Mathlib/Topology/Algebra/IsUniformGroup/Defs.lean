@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform structure on topological groups
 
@@ -36,7 +39,7 @@ coincides with **both** the left and right uniform structures.
 
 See `Mathlib/Topology/Algebra/IsUniformGroup/Basic.lean` for further results.
 
-## Implementation Notes
+## Implementation notes
 
 Since the most frequent use case is `G` being a commutative additive groups, `Mathlib` originally
 did essentially all the theory under the assumption `IsUniformGroup G`.
@@ -645,7 +648,6 @@ theorem uniformity_eq_comap_nhds_one' : 𝓤 G = comap (fun p : G × G => p.2 * 
   rfl
 
 end IsTopologicalGroup
-
 
 section IsTopologicalGroup
 

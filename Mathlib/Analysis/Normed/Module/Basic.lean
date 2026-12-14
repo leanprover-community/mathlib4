@@ -26,13 +26,15 @@ open scoped NNReal ENNReal uniformity
 
 section SeminormedAddCommGroup
 
-/-- A normed space over a normed field is a vector space endowed with a norm which satisfies the
+/--
+A normed space over a normed field is a vector space endowed with a norm which satisfies the
 equality `‖c • x‖ = ‖c‖ ‖x‖`. We require only `‖c • x‖ ≤ ‖c‖ ‖x‖` in the definition, then prove
 `‖c • x‖ = ‖c‖ ‖x‖` in `norm_smul`.
 
 Note that since this requires `SeminormedAddCommGroup` and not `NormedAddCommGroup`, this
 typeclass can be used for "seminormed spaces" too, just as `Module` can be used for
-"semimodules". -/
+"semimodules".
+-/
 @[ext]
 class NormedSpace (𝕜 : Type*) (E : Type*) [NormedField 𝕜] [SeminormedAddCommGroup E]
     extends Module 𝕜 E where
@@ -48,10 +50,12 @@ instance (priority := 100) NormedSpace.toNormSMulClass : NormSMulClass 𝕜 E :=
   haveI : IsBoundedSMul 𝕜 E := .of_norm_smul_le NormedSpace.norm_smul_le
   NormedDivisionRing.toNormSMulClass
 
-/-- This is a shortcut instance, which was found to help with performance in
+/--
+This is a shortcut instance, which was found to help with performance in
 https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Normed.20modules/near/516757412.
 
-It is implied via `NormedSpace.toNormSMulClass`. -/
+It is implied via `NormedSpace.toNormSMulClass`.
+-/
 instance NormedSpace.toIsBoundedSMul : IsBoundedSMul 𝕜 E := inferInstance
 
 instance NormedField.toNormedSpace : NormedSpace 𝕜 𝕜 where norm_smul_le a b := norm_mul_le a b
@@ -262,7 +266,7 @@ section NormedAlgebra
 /-- A normed algebra `𝕜'` over `𝕜` is normed module that is also an algebra.
 
 See the implementation notes for `Algebra` for a discussion about non-unital algebras. Following
-the strategy there, a non-unital *normed* algebra can be written as:
+the strategy there, a non-unital _normed_ algebra can be written as:
 ```lean
 variable [NormedField 𝕜] [NonUnitalSeminormedRing 𝕜']
 variable [NormedSpace 𝕜 𝕜'] [SMulCommClass 𝕜 𝕜' 𝕜'] [IsScalarTower 𝕜 𝕜' 𝕜']
@@ -286,7 +290,7 @@ theorem norm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖ = ‖x‖ * �
   exact norm_smul _ _
 
 theorem nnNorm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖₊ = ‖x‖₊ * ‖(1 : 𝕜')‖₊ :=
-  Subtype.ext <| norm_algebraMap 𝕜' x
+  Nonneg.ext <| norm_algebraMap 𝕜' x
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap := nnNorm_algebraMap
 
@@ -311,7 +315,7 @@ theorem Algebra.norm_smul_one_eq_norm [NormOneClass 𝕜'] (x : 𝕜) : ‖x •
 /-- This is a simpler version of `nnNorm_algebraMap` when `‖1‖ = 1` in `𝕜'`. -/
 @[simp]
 theorem nnNorm_algebraMap' [NormOneClass 𝕜'] (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| norm_algebraMap' _ _
+  Nonneg.ext <| norm_algebraMap' _ _
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap' := nnNorm_algebraMap'
 
@@ -334,11 +338,11 @@ variable [NormOneClass 𝕜'] [NormedAlgebra ℝ 𝕜']
 
 @[simp]
 theorem norm_algebraMap_nnreal (x : ℝ≥0) : ‖algebraMap ℝ≥0 𝕜' x‖ = x :=
-  (norm_algebraMap' 𝕜' (x : ℝ)).symm ▸ Real.norm_of_nonneg x.prop
+  (norm_algebraMap' 𝕜' (x : ℝ)).symm ▸ Real.norm_of_nonneg x.val_nonneg
 
 @[simp]
 theorem nnNorm_algebraMap_nnReal (x : ℝ≥0) : ‖algebraMap ℝ≥0 𝕜' x‖₊ = x :=
-  Subtype.ext <| norm_algebraMap_nnreal 𝕜' x
+  Nonneg.ext <| norm_algebraMap_nnreal 𝕜' x
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap_nnreal := nnNorm_algebraMap_nnReal
 
@@ -366,15 +370,29 @@ theorem algebraMap_isometry [NormOneClass 𝕜'] : Isometry (algebraMap 𝕜 �
 instance NormedAlgebra.id : NormedAlgebra 𝕜 𝕜 :=
   { NormedField.toNormedSpace, Algebra.id 𝕜 with }
 
-/-- Any normed characteristic-zero division ring that is a normed algebra over the reals is also a
+/--
+Any normed characteristic-zero division ring that is a normed algebra over the reals is also a
 normed algebra over the rationals.
 
 Phrased another way, if `𝕜` is a normed algebra over the reals, then `AlgebraRat` respects that
-norm. -/
+norm.
+-/
 instance normedAlgebraRat {𝕜} [NormedDivisionRing 𝕜] [CharZero 𝕜] [NormedAlgebra ℝ 𝕜] :
     NormedAlgebra ℚ 𝕜 where
   norm_smul_le q x := by
     rw [← smul_one_smul ℝ q x, Rat.smul_one_eq_cast, norm_smul, Rat.norm_cast_real]
+
+instance NormedAlgebra.subsingleton_real {𝕜} [NormedRing 𝕜] :
+    Subsingleton (NormedAlgebra ℝ 𝕜) where
+  allEq P Q := by
+    have cont (S : NormedAlgebra ℝ 𝕜) : Continuous (@algebraMap ℝ 𝕜 _ _ S.toAlgebra) := by
+      rw [Algebra.algebraMap_eq_smul_one']
+      fun_prop
+    suffices P.toAlgebra = Q.toAlgebra by cases P; cases Q; congr
+    refine Algebra.algebra_ext _ _ <| congr_fun ?_
+    apply Rat.denseRange_cast.equalizer (cont P) (cont Q)
+    rw [← Rat.coe_castHom, ← RingHom.coe_comp, ← RingHom.coe_comp, ← DFunLike.ext'_iff]
+    exact RingHom.ext_rat ..
 
 instance PUnit.normedAlgebra : NormedAlgebra 𝕜 PUnit where
   norm_smul_le q _ := by simp only [norm_eq_zero, mul_zero, le_refl]
@@ -559,7 +577,7 @@ end RestrictScalars
 
 section Core
 /-!
-### Structures for constructing new normed spaces
+## Structures for constructing new normed spaces
 
 This section contains tools meant for constructing new normed spaces. These allow one to easily
 construct all the relevant instances (distances measures, etc) while proving only a minimal
@@ -805,10 +823,12 @@ lemma AddMonoidHom.continuous_of_isBounded_nhds_zero (f : G →+ H) (hs : s ∈ 
     _ = ε := by simp [hC₀.ne']
 
 attribute [local instance] IsUnital.toSeminormedRing in
-/-- A unital non-unital normed algebra is a normed algebra.
+/--
+A unital non-unital normed algebra is a normed algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedAlgebra {𝕜 A : Type*} [NormedField 𝕜]
     [NonUnitalSeminormedRing A] [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A]
     [IsUnital A] : NormedAlgebra 𝕜 A where

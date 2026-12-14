@@ -6,8 +6,12 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.PolynomialAlgebra
+
+import Mathlib.RingTheory.Localization.Ideal
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Localization of algebra maps
@@ -93,10 +97,11 @@ instance isLocalization_algebraMapSubmonoid_map_algHom (f : A →ₐ[R] B) :
   infer_instance
 
 /-- An algebra map `A →ₐ[R] B` induces an algebra map on localizations `Aₚ →ₐ[Rₚ] Bₚ`. -/
-noncomputable def mapₐ (f : A →ₐ[R] B) : Aₚ →ₐ[Rₚ] Bₚ :=
-  ⟨IsLocalization.map Bₚ f.toRingHom (Algebra.algebraMapSubmonoid_le_comap M f), fun r ↦ by
+noncomputable def mapₐ (f : A →ₐ[R] B) : Aₚ →ₐ[Rₚ] Bₚ where
+  __ := IsLocalization.map Bₚ f.toRingHom (Algebra.algebraMapSubmonoid_le_comap M f)
+  commutes' r := by
     obtain ⟨a, m, rfl⟩ := IsLocalization.exists_mk'_eq M r
-    simp [algebraMap_mk' (S := A), algebraMap_mk' (S := B), map_mk']⟩
+    simp [algebraMap_mk' (S := A), algebraMap_mk' (S := B), map_mk']
 
 @[simp]
 lemma mapₐ_coe (f : A →ₐ[R] B) :
@@ -151,11 +156,11 @@ open IsLocalization
 
 /-- The canonical linear map from the kernel of an algebra homomorphism to its localization. -/
 noncomputable def AlgHom.toKerIsLocalization (f : A →ₐ[R] B) :
-    RingHom.ker f →ₗ[A] RingHom.ker (mapₐ M Rₚ Aₚ Bₚ f) :=
+    RingHom.ker (f : A →+* B) →ₗ[A] RingHom.ker (mapₐ M Rₚ Aₚ Bₚ f : Aₚ →+* Bₚ) :=
   RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f)
 
 @[simp]
-lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : RingHom.ker f) :
+lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : RingHom.ker (f : A →+* B)) :
     AlgHom.toKerIsLocalization M Rₚ Aₚ Bₚ f x =
       RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f) x :=
   rfl
@@ -173,10 +178,12 @@ end Algebra
 namespace Polynomial
 
 attribute [local instance] Polynomial.algebra in
-/-- If `A` is the localization of `R` at a submonoid `S`, then `A[X]` is the localization of
+/--
+If `A` is the localization of `R` at a submonoid `S`, then `A[X]` is the localization of
 `R[X]` at `S.map Polynomial.C`.
 
-See also `MvPolynomial.isLocalization` for the multivariate case. -/
+See also `MvPolynomial.isLocalization` for the multivariate case.
+-/
 lemma isLocalization {R} [CommSemiring R] (S : Submonoid R) (A) [CommSemiring A] [Algebra R A]
     [IsLocalization S A] : IsLocalization (S.map C) A[X] :=
   isLocalizedModule_iff_isLocalization.mp <| (isLocalizedModule_iff_isBaseChange S A _).mpr <|

@@ -9,6 +9,9 @@ public import Mathlib.Logic.Function.Basic
 
 import Mathlib.Tactic.MkIffOfInductiveProp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additional lemmas about sum types
 
@@ -16,7 +19,6 @@ Most of the former contents of this file have been moved to Batteries.
 -/
 
 @[expose] public section
-
 
 universe u v w x
 
@@ -171,6 +173,19 @@ theorem swap_leftInverse : Function.LeftInverse (@swap α β) swap :=
 theorem swap_rightInverse : Function.RightInverse (@swap α β) swap :=
   swap_swap
 
+theorem swap_injective : Function.Injective (@swap α β) :=
+  swap_leftInverse.injective
+
+theorem swap_surjective : Function.Surjective (@swap α β) :=
+  swap_leftInverse.surjective
+
+theorem swap_bijective : Function.Bijective (@swap α β) :=
+  ⟨swap_injective, swap_surjective⟩
+
+@[simp]
+theorem swap_inj {x y : α ⊕ β} : swap x = swap y ↔ x = y :=
+  swap_injective.eq_iff
+
 mk_iff_of_inductive_prop Sum.LiftRel Sum.liftRel_iff
 
 namespace LiftRel
@@ -279,7 +294,7 @@ theorem map_bijective {f : α → γ} {g : β → δ} :
 end Sum
 
 /-!
-### Ternary sum
+## Ternary sum
 
 Abbreviations for the maps from the summands to `α ⊕ β ⊕ γ`. This is useful for pattern-matching.
 -/
@@ -304,7 +319,7 @@ def in₂ (c : γ) : α ⊕ (β ⊕ γ) :=
 end Sum3
 
 /-!
-### PSum
+## PSum
 -/
 
 namespace PSum

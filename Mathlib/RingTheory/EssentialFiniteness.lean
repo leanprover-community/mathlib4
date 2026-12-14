@@ -9,13 +9,17 @@ public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Essentially of finite type algebras
 
 ## Main results
-- `Algebra.EssFiniteType`: The class of essentially of finite type algebras. An `R`-algebra is
+
+* `Algebra.EssFiniteType`: The class of essentially of finite type algebras. An `R`-algebra is
   essentially of finite type if it is the localization of an algebra of finite type.
-- `Algebra.EssFiniteType.algHom_ext`: The algebra homomorphisms out from an algebra essentially of
+* `Algebra.EssFiniteType.algHom_ext`: The algebra homomorphisms out from an algebra essentially of
   finite type is determined by its values on a finite set.
 -/
 
@@ -281,7 +285,7 @@ lemma EssFiniteType.ext (hf : f.EssFiniteType) {g₁ g₂ : S →+* T}
     (h₁ : g₁.comp f = g₂.comp f) (h₂ : ∀ x ∈ hf.finset, g₁ x = g₂ x) : g₁ = g₂ := by
   algebraize [f, g₁.comp f]
   ext x
-  congrm $(Algebra.EssFiniteType.algHom_ext T
-   ⟨g₁, fun _ ↦ rfl⟩ ⟨g₂, DFunLike.congr_fun h₁.symm⟩ h₂) x
+  congrm $(Algebra.EssFiniteType.algHom_ext T { g₁ with commutes' _ := rfl }
+    { g₂ with commutes' := DFunLike.congr_fun h₁.symm } h₂) x
 
 end RingHom

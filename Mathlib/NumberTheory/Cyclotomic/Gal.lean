@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Galois group of cyclotomic extensions
 
@@ -38,7 +41,6 @@ it is always a subgroup, and if the `n`th cyclotomic polynomial is irreducible, 
 -/
 
 @[expose] public section
-
 
 variable {n : ℕ} [NeZero n] (K : Type*) [Field K] {L : Type*} {μ : L}
 

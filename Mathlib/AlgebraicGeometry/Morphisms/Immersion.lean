@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Immersions of schemes
 
@@ -17,10 +20,11 @@ is a locally closed embedding, and the induced morphisms of stalks are all surje
 if and only if it can be factored into a closed immersion followed by an open immersion.
 
 ## Main results
-- `isImmersion_iff_exists`:
+
+* `isImmersion_iff_exists`:
   A morphism is a (locally-closed) immersion if and only if it can be factored into
   a closed immersion followed by a (dominant) open immersion.
-- `isImmersion_iff_exists_of_quasiCompact`:
+* `isImmersion_iff_exists_of_quasiCompact`:
   A quasicompact morphism is a (locally-closed) immersion if and only if it can be factored into
   an open immersion followed by a closed immersion.
 -/
