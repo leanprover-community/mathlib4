@@ -197,23 +197,24 @@ theorem CStarAlgebra.extremePoints_unitClosedBall_eq :
   intro v w hv h1 h2
   let := spectralOrder A
   have := spectralOrderedRing A
-  generalize hp : star v * v = p
+  have hp : IsStarProjection (star v * v) := hv.isStarProjection_star_mul_self
+  set p := star v * v with hp_eq
   /- For any `c` such that it is in the closed unit ball, we have `star (c * p) * (c * p) ≤ p`.
   This is clear using `CStarAlgebra.star_left_conjugate_le_norm_smul`:
   `star (c * p) * (c * p) = star p * (star c * c) * p ≤ ‖star c * c‖ * star p * p = p`.  -/
   have hc {c : A} (hc : ‖c‖ ≤ 1) : star (c * p) * (c * p) ≤ p := by
-    rw [show star (c * p) * (c * p) = star p * (star c * c) * p by simp [mul_assoc]]
-    grw [star_left_conjugate_le_norm_smul .., CStarRing.norm_star_mul_self, hc, hc]
-    · simp [← hp, ← mul_assoc, hv.star_mul_mul_star_self]
+    grw [star_mul, ← mul_assoc, mul_assoc _ (star c), star_left_conjugate_le_norm_smul ..,
+      CStarRing.norm_star_mul_self, hc, hc]
+    · simp [hp.isSelfAdjoint.star_eq, hp.isIdempotentElem.eq]
     all_goals exact star_mul_self_nonneg _
+  have hvp : v * p = v := mul_assoc v .. ▸ hv.mul_star_mul_self
   /- And so using the fact that `‖v + w‖ ≤ 1` and `‖v - w‖ ≤ 1`, we get
   `2 • (p + star (w * p) * (w * p)) ≤ 2 • p`. Thus `w * p = 0`. -/
   have := calc
-    _ ≥ _ := add_le_add (hc h1) (hc h2)
+    p + p ≥ star ((v + w) * p) * ((v + w) * p) + star ((v - w) * p) * ((v - w) * p) :=
+      add_le_add (hc h1) (hc h2)
     _ = p + p + (star (w * p) * (w * p) + star (w * p) * (w * p)) := by
-      simp [add_mul, sub_mul, mul_add, ← hp, mul_sub, hv.star_mul_mul_star_self, ← mul_assoc]
-      grind
-  rw [ge_iff_le, add_le_iff_nonpos_right] at this
+      simp only [add_mul, sub_mul, hvp, star_add, star_sub, mul_add, mul_sub]
   rw [← star_mul_self_eq_zero]
   refine le_antisymm ?_ (star_mul_self_nonneg _)
   grw [← this, le_add_iff_nonneg_right, star_mul_self_nonneg]
