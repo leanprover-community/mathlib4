@@ -390,7 +390,7 @@ theorem ofPermHom_supportFinset :
       rw [← notMem_supportFinset_iff]
       have := g.cycleFactorsFinset_pairwise_disjoint c.prop d.prop
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_left] at this
-      exact this (by lia) hc
+      exact this (by lia -filterFacts) hc
     · simpa only [H, iff_false, not_not] using ⟨c, H, mem_supportFinset_iff.mp hc⟩
 
 @[deprecated (since := "2026-11-16")] alias ofPermHom_support := ofPermHom_supportFinset

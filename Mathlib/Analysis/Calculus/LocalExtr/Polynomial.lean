@@ -113,6 +113,8 @@ protected theorem Splits.derivative {p : ℝ[X]} (hp : p.Splits) : p.derivative.
 protected theorem Splits.iterate_derivative {p : ℝ[X]} (hp : p.Splits) :
     ∀ n, (derivative^[n] p).Splits
   | 0 => by simp [hp]
-  | n + 1 => Splits.iterate_derivative hp.derivative n
+  | n + 1 => by
+    rw [Function.iterate_succ_apply]
+    exact Splits.iterate_derivative hp.derivative n
 
 end Polynomial
