@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.CWComplex.Classical.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subcomplexes
 
@@ -20,7 +23,7 @@ The definition of subcomplexes is in the file `Mathlib/Topology/CWComplex/Classi
 
 ## References
 
-* [K. Jänich, *Topology*][Janich1984]
+* {cite "Janich1984"}[K. Jänich, _Topology_]
 -/
 
 public section
@@ -126,12 +129,10 @@ instance CWComplex.Subcomplex.instCWComplex [T2Space X] [CWComplex C] (E : Subco
     CWComplex (E : Set X) :=
   RelCWComplex.toCWComplex (E : Set X)
 
-@[simp]
 lemma CWComplex.Subcomplex.cell_def [T2Space X] [CWComplex C] (E : Subcomplex C)
     (n : ℕ) : cell (E : Set X) n = E.I (C := C) n :=
   rfl
 
-@[simp]
 lemma CWComplex.Subcomplex.map_def [T2Space X] [CWComplex C] (E : Subcomplex C) (n : ℕ)
     (i : E.I n) : map (C := E) n i = map (C := C) n i :=
   rfl

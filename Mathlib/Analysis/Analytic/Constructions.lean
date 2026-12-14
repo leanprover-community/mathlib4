@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Normed.Ring.Units
 
 import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Various ways to combine analytic functions
 
@@ -39,7 +42,7 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
 variable {𝕝 : Type*} [NormedDivisionRing 𝕝] [NormedAlgebra 𝕜 𝕝]
 
 /-!
-### Constants are analytic
+## Constants are analytic
 -/
 
 theorem hasFPowerSeriesOnBall_const {c : F} {e : E} :
@@ -70,7 +73,7 @@ theorem analyticOn_const {v : F} {s : Set E} : AnalyticOn 𝕜 (fun _ => v) s :=
   analyticOnNhd_const.analyticOn
 
 /-!
-### Addition, negation, subtraction, scalar multiplication
+## Addition, negation, subtraction, scalar multiplication
 -/
 
 section
@@ -266,7 +269,7 @@ lemma AnalyticOnNhd.div_const {f : E → 𝕝} (hf : AnalyticOnNhd 𝕜 f s) {c 
 end
 
 /-!
-### Cartesian products are analytic
+## Cartesian products are analytic
 -/
 
 /-- The radius of the Cartesian product of two formal series is the minimum of their radii. -/
@@ -282,7 +285,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       apply FormalMultilinearSeries.le_radius_of_isBigO
       refine (isBigO_of_le _ fun n ↦ ?_).trans this.isBigO
       rw [norm_mul, norm_norm, norm_mul, norm_norm]
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+      gcongr
       rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     · apply le_max_left
     · apply le_max_right
@@ -292,7 +295,7 @@ lemma FormalMultilinearSeries.radius_prod_eq_min
       (q.isLittleO_one_of_lt_radius hr.2)).isBigO
     refine (p.prod q).le_radius_of_isBigO ((isBigO_of_le _ fun n ↦ ?_).trans this)
     rw [norm_mul, norm_norm, ← add_mul, norm_mul]
-    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    gcongr
     rw [FormalMultilinearSeries.prod, ContinuousMultilinearMap.opNorm_prod]
     refine (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _)).trans ?_
     apply Real.le_norm_self
@@ -449,7 +452,7 @@ theorem AnalyticOn.curry_right
   fun y m ↦ (fa (x, y) m).curry_right
 
 /-!
-### Analyticity in Pi spaces
+## Analyticity in Pi spaces
 
 In this section, `f : Π i, E → Fm i` is a family of functions, i.e., each `f i` is a function,
 from `E` to a space `Fm i`. We discuss whether the family as a whole is analytic as a function
@@ -597,7 +600,7 @@ lemma analyticOnNhd_pi_iff :
 end
 
 /-!
-### Arithmetic on analytic functions
+## Arithmetic on analytic functions
 -/
 
 /-- Scalar multiplication is analytic (jointly in both variables). The statement is a little
@@ -730,7 +733,7 @@ lemma AnalyticOnNhd.zpow_nonneg {f : E → 𝕝} {s : Set E} {n : ℤ} (hf : Ana
   apply pow hf
 
 /-!
-### Composition with a linear map
+## Composition with a linear map
 -/
 
 section compContinuousLinearMap
@@ -795,7 +798,7 @@ theorem AnalyticOnNhd.compContinuousLinearMap (hf : AnalyticOnNhd 𝕜 f s) :
 end compContinuousLinearMap
 
 /-!
-### Restriction of scalars
+## Restriction of scalars
 -/
 
 section
@@ -843,9 +846,8 @@ lemma AnalyticOnNhd.restrictScalars (hf : AnalyticOnNhd 𝕜' f s) :
 
 end
 
-
 /-!
-### Inversion is analytic
+## Inversion is analytic
 -/
 
 section Geometric
@@ -1144,7 +1146,7 @@ theorem AnalyticOnNhd.div {f g : E → 𝕝} {s : Set E}
   (fa x m).div (ga x m) (g0 x m)
 
 /-!
-### Finite sums and products of analytic functions
+## Finite sums and products of analytic functions
 -/
 
 /-- Finite sums of analytic functions are analytic -/
@@ -1258,7 +1260,7 @@ theorem analyticAt_finprod {α : Type*} {A : Type*} [NormedCommRing A] [NormedAl
     apply analyticAt_const
 
 /-!
-### Unshifting
+## Unshifting
 -/
 
 section

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Limits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Limits in categories of sheaves of modules
 
 In this file, it is shown that under suitable assumptions,
