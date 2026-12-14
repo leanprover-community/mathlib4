@@ -103,11 +103,19 @@ theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M 
   rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩]
   apply trace_toMatrix_eq_trace_toMatrix
 
+/-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
+the corrseponding equivalence of linear maps see `trace_eq_traceLinearMap_comp_toMatrix`. -/
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
   rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
     trace_toMatrix_eq_trace_toMatrix R b.reindexFinsetRange b]
+
+/-- `LinearMap.trace_eq_matrix_trace` as an equivalence of linear maps. -/
+theorem trace_eq_traceLinearMap_comp_toMatrix :
+    trace R M = Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b := by
+  ext f
+  simp [trace_eq_matrix_trace R b]
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
