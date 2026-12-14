@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on `Submonoid`s
 
@@ -669,38 +672,7 @@ variable {F : Type*} [FunLike F M N] [mc : MonoidHomClass F M N]
 
 open Submonoid
 
-library_note «range copy pattern» /--
-For many categories (monoids, modules, rings, ...) the set-theoretic image of a morphism `f` is
-a subobject of the codomain. When this is the case, it is useful to define the range of a morphism
-in such a way that the underlying carrier set of the range subobject is definitionally
-`Set.range f`. In particular this means that the types `↥(Set.range f)` and `↥f.range` are
-interchangeable without proof obligations.
-
-A convenient candidate definition for range which is mathematically correct is `map ⊤ f`, just as
-`Set.range` could have been defined as `f '' Set.univ`. However, this lacks the desired definitional
-convenience, in that it both does not match `Set.range`, and that it introduces a redundant `x ∈ ⊤`
-term which clutters proofs. In such a case one may resort to the `copy`
-pattern. A `copy` function converts the definitional problem for the carrier set of a subobject
-into a one-off propositional proof obligation which one discharges while writing the definition of
-the definitionally convenient range (the parameter `hs` in the example below).
-
-A good example is the case of a morphism of monoids. A convenient definition for
-`MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
-definitional convenience, we first define `Submonoid.copy` as follows:
-```lean
-protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
-  { carrier  := s,
-    one_mem' := hs.symm ▸ S.one_mem',
-    mul_mem' := hs.symm ▸ S.mul_mem' }
-```
-and then finally define:
-```lean
-def mrange (f : M →* N) : Submonoid N :=
-  ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
-```
--/
-
-/-- The range of a `MonoidHom` is a `Submonoid`. See Note [range copy pattern]. -/
+/-- The range of a `MonoidHom` is a `Submonoid`. See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddMonoidHom` is an `AddSubmonoid`. -/]
 def mrange (f : F) : Submonoid N :=
   ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on `Subsemigroup`s
 
@@ -536,7 +539,8 @@ open Subsemigroup
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
-/-- The range of a semigroup homomorphism is a subsemigroup. See Note [range copy pattern]. -/
+/-- The range of a semigroup homomorphism is a subsemigroup.
+See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddHom` is an `AddSubsemigroup`. -/]
 def srange (f : M →ₙ* N) : Subsemigroup N :=
   ((⊤ : Subsemigroup M).map f).copy (Set.range f) Set.image_univ.symm
