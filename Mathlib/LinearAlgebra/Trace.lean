@@ -90,32 +90,48 @@ theorem traceAux_eq : traceAux R b = traceAux R c :=
 
 variable (M) in
 open scoped Classical in
-/-- Trace of an endomorphism independent of basis. -/
+/-- The trace of an endomorphism `M →ₗ[R] M` independent of basis.
+
+**Caution:** This definition does not impose `[Finite M]` or `[Free M]`, but if `M` does not have a
+finite basis then `trace R M = 0`.
+
+Given a finite basis, `trace R M` can be expanded using the backwards direction of
+`traceLinearMap_comp_toMatrix_eq_trace`. If no such basis exists, then `trace R M = 0` can be
+obtained from `trace_eq_zero_of_isEmpty`.
+-/
 def trace : (M →ₗ[R] M) →ₗ[R] R :=
+  /- We use a `Finset M` as the index type to encapsulate the underlying basis since a general index
+  `ι : Type*` would need additional `DecidableEq` and `Fintype` instance arguments which can't be
+  put in the existential quantifier due to proof irrelevance. -/
   if H : ∃ s : Finset M, Nonempty (Basis s R M) then
     Matrix.traceLinearMap H.choose R R ∘ₗ toMatrix H.choose_spec.some H.choose_spec.some
   else 0
 
-open scoped Classical in
-/-- Auxiliary lemma for `trace_eq_matrix_trace`. -/
-theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
-    trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
-  rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩]
-  apply trace_toMatrix_eq_trace_toMatrix
-
 /-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
-the corrseponding equivalence of linear maps see `trace_eq_traceLinearMap_comp_toMatrix`. -/
+the corrseponding equivalence of linear maps (with the equality flipped) see
+`trace_eq_traceLinearMap_comp_toMatrix`. -/
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   classical
-  rw [trace_eq_matrix_trace_of_finset R b.reindexFinsetRange,
-    trace_toMatrix_eq_trace_toMatrix R b.reindexFinsetRange b]
+  rw [trace, dite_eq_left ⟨Finset.univ.image b, ⟨b.reindexFinsetRange⟩⟩]
+  apply trace_toMatrix_eq_trace_toMatrix
 
-/-- `LinearMap.trace_eq_matrix_trace` as an equivalence of linear maps. -/
-theorem trace_eq_traceLinearMap_comp_toMatrix :
-    trace R M = Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b := by
+@[deprecated "This result is now a special case of `trace_eq_matrix_trace` (the proof of
+  `trace_eq_matrix_trace` has been refactored and no longer depends on this theorem)."
+  (since := "2026-12-14")]
+alias trace_eq_matrix_trace_of_finset := trace_eq_matrix_trace
+
+/-- `LinearMap.trace_eq_matrix_trace` (with the equality filped) as an equivalence of linear maps.
+-/
+@[simp]
+theorem traceLinearMap_comp_toMatrix_eq_trace :
+    Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b = trace R M := by
   ext f
   simp [trace_eq_matrix_trace R b]
+
+theorem trace_eq_zero_of_isEmpty (h : ∀ s : Finset M, IsEmpty (Basis s R M)) : trace R M = 0 := by
+  apply dite_eq_right
+  simp_rw [not_exists, not_nonempty_iff, h, forall_true_iff]
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
