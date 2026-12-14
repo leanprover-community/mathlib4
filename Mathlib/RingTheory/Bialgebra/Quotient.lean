@@ -92,8 +92,7 @@ instance Quotient.instBialgebra : Bialgebra R c.Quotient := by
 @[simp] lemma counit_coe (a : A) : counit (R := R) (a : c.Quotient) = counit a := rfl
 
 @[simp] lemma comul_coe (a : A) :
-    comul (R := R) (a : c.Quotient) =
-      TensorProduct.map (c.mkₐ R).toLinearMap (c.mkₐ R).toLinearMap (comul a) :=
+    comul (R := R) (a : c.Quotient) = Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R) (comul a) :=
   rfl
 
 variable (R) in
