@@ -13,6 +13,9 @@ import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.Topology.MetricSpace.PiNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weak dual of normed space
 
@@ -99,8 +102,8 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology
-* https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem
+* {url}`https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology`
+* {url}`https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem`
 
 ## Tags
 
@@ -151,7 +154,7 @@ end Bornology
 end WeakDual
 
 /-!
-### Weak star topology on duals of normed spaces
+## Weak star topology on duals of normed spaces
 
 In this section, we prove properties about the weak-\* topology on duals of normed spaces.
 We prove in particular that the canonical mapping `StrongDual 𝕜 E → WeakDual 𝕜 E` is continuous,
@@ -190,14 +193,14 @@ namespace WeakDual
 open NormedSpace
 
 /-!
-### Bornology and pointwise bounds
+## Bornology and pointwise bounds
 
 This section relates the inherited norm bornology (`IsBounded`) to the intrinsic
 von Neumann bornology of the weak-\* topology (`IsVonNBounded`).
 
 The following results justify using the norm bornology as the default instance: by the
 Uniform Boundedness Principle, it coincides with the von Neumann bornology whenever
-$E$ is a Banach space.
+`E` is a Banach space.
 -/
 
 variable (𝕜 E) in
@@ -228,7 +231,7 @@ theorem isBounded_iff_isVonNBounded [CompleteSpace E] {s : Set (WeakDual 𝕜 E)
     exact ⟨C, fun f hf ↦ hC ⟨StrongDual.toWeakDual f, hf⟩⟩
 
 /-!
-### Compactness of bounded closed sets
+## Compactness of bounded closed sets
 
 While the coercion `↑ : WeakDual 𝕜 E → (E → 𝕜)` is not a closed map, it sends _bounded_
 closed sets to closed sets.
@@ -248,7 +251,7 @@ theorem isCompact_of_bounded_of_closed [ProperSpace 𝕜] {s : Set (WeakDual �
       isClosed_image_coe_of_bounded_of_closed hb hc
 
 /-!
-### Closed balls
+## Closed balls
 -/
 
 /-- Closed balls in `StrongDual 𝕜 E` pull back to closed sets in `WeakDual 𝕜 E`. -/
@@ -276,7 +279,7 @@ theorem isCompact_closedBall [ProperSpace 𝕜] (x' : StrongDual 𝕜 E) (r : �
   isCompact_of_bounded_of_closed (isBounded_closedBall x' r) (isClosed_closedBall x' r)
 
 /-!
-### Polar sets in the weak dual space
+## Polar sets in the weak dual space
 -/
 
 section PolarSets
@@ -322,7 +325,7 @@ theorem isCompact_polar [ProperSpace 𝕜] {s : Set E} (s_nhds : s ∈ 𝓝 (0 :
 end PolarSets
 
 /-!
-### Sequential compactness
+## Sequential compactness
 -/
 
 open TopologicalSpace

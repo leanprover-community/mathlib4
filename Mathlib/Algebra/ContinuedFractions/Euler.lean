@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.ContinuedFractions.Determinant
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Euler continued fraction
 
@@ -31,8 +34,8 @@ fraction obtained by an explicit transformation of its coefficient stream.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula
-* [Wall, H.S., _Analytic Theory of Continued Fractions_][wall2018analytic]
+* {url}`https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula`
+* {cite "wall2018analytic"}[H. S. Wall, _Analytic Theory of Continued Fractions_]
 -/
 
 public section
@@ -44,13 +47,13 @@ variable {K : Type*} [Field K]
 variable {n : ℕ} {h : K} {ρ : Stream'.Seq K} {g : GenContFract K}
 
 /-- An _Euler continued fraction_ is a generalized continued fraction of the form
-$$
+$$`
   h + \cfrac{\rho_0}
             {1 - \cfrac{\rho_1}
                        {1 + \rho_1 - \cfrac{\rho_2}
                                            {1 + \rho_2 - \cfrac{\rho_3}
                                                                {1 + \rho_3 - \dots}}}}
-$$ -/
+` -/
 def IsEuler (g : GenContFract K) : Prop :=
   ∀ (n : ℕ) (aₙ bₙ : K), g.s.get? n = some ⟨aₙ, bₙ⟩ -> if n = 0 then bₙ = 1 else aₙ + bₙ = 1
 
@@ -214,9 +217,9 @@ private theorem nums_euler_aux : (euler h ρ).nums (n + 1) - (euler h ρ).nums n
   rcases ρ.get? (n' + 1) with _ | _ <;> simp
 
 /-- The numerators of an Euler continued fraction are given by the formula
-$$
+$$`
   A_n = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
-$$ -/
+` -/
 theorem nums_euler :
     (euler h ρ).nums n =
       h + ∑ i ∈ Finset.range n, ∏ j ∈ Finset.range (i + 1), (ρ.get? j).getD 0 := by
@@ -225,9 +228,9 @@ theorem nums_euler :
 
 /-- **Euler's continued fraction formula**: the convergents of an Euler continued fraction
 are given by the formula
-$$
+$$`
   \dfrac{A_n}{B_n} = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j
-$$
+`
 for example:
 
 * `A₀ / B₀ = h`

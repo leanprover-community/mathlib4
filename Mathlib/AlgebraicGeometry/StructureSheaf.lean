@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Sheaves.LocalPredicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The structure sheaf on `PrimeSpectrum R`.
 
@@ -41,7 +44,7 @@ boundaries.
 
 ## References
 
-* [Robin Hartshorne, _Algebraic Geometry_][har77]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 universe u
@@ -95,12 +98,12 @@ consisting of those functions which can locally be expressed as a ratio of
 
 Quoting Hartshorne:
 
-For an open set $U ⊆ Spec A$, we define $𝒪(U)$ to be the set of functions
-$s : U → ⨆_{𝔭 ∈ U} A_𝔭$, such that $s(𝔭) ∈ A_𝔭$ for each $𝔭$,
-and such that $s$ is locally a quotient of elements of $A$:
-to be precise, we require that for each $𝔭 ∈ U$, there is a neighborhood $V$ of $𝔭$,
-contained in $U$, and elements $a, f ∈ A$, such that for each $𝔮 ∈ V, f ∉ 𝔮$,
-and $s(𝔮) = a/f$ in $A_𝔮$.
+For an open set `U ⊆ Spec A`, we define `𝒪(U)` to be the set of functions
+$`s : U → ⨆_{𝔭 ∈ U} A_𝔭`, such that $`s(𝔭) ∈ A_𝔭` for each `𝔭`,
+and such that `s` is locally a quotient of elements of `A`:
+to be precise, we require that for each `𝔭 ∈ U`, there is a neighborhood `V` of `𝔭`,
+contained in `U`, and elements `a, f ∈ A`, such that for each `𝔮 ∈ V, f ∉ 𝔮`,
+and `s(𝔮) = a/f` in $`A_𝔮`.
 
 Now Hartshorne had the disadvantage of not knowing about dependent functions,
 so we replace his circumlocution about functions into a disjoint union with
@@ -876,7 +879,7 @@ end Stalk
 
 variable (R)
 
-/-- The structure sheaf on $Spec R$, valued in `CommRingCat`.
+/-- The structure sheaf on `Spec R`, valued in `CommRingCat`.
 
 This is provided as a bundled `SheafedSpace` as `Spec.SheafedSpace R` later. -/
 def _root_.AlgebraicGeometry.Spec.structureSheaf : Sheaf CommRingCat (PrimeSpectrum.Top R) :=

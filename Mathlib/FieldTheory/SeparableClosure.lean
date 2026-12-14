@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separable closure
 
@@ -22,15 +25,15 @@ This file contains basics about the (relative) separable closure of a field exte
 - `SeparableClosure`: the absolute separable closure, defined to be the relative separable
   closure inside the algebraic closure.
 
-- `Field.sepDegree F E`: the (infinite) separable degree $[E:F]_s$ of an algebraic extension
+- `Field.sepDegree F E`: the (infinite) separable degree $`[E:F]_s` of an algebraic extension
   `E / F` of fields, defined to be the degree of `separableClosure F E / F`. Later we will show
   that (`Field.finSepDegree_eq`, not in this file), if `Field.Emb F E` is finite, then this
   coincides with `Field.finSepDegree F E`.
 
-- `Field.insepDegree F E`: the (infinite) inseparable degree $[E:F]_i$ of an algebraic extension
+- `Field.insepDegree F E`: the (infinite) inseparable degree $`[E:F]_i` of an algebraic extension
   `E / F` of fields, defined to be the degree of `E / separableClosure F E`.
 
-- `Field.finInsepDegree F E`: the finite inseparable degree $[E:F]_i$ of an algebraic extension
+- `Field.finInsepDegree F E`: the finite inseparable degree $`[E:F]_i` of an algebraic extension
   `E / F` of fields, defined to be the degree of `E / separableClosure F E` as a natural number.
   It is zero if such field extension is not finite.
 
@@ -145,7 +148,7 @@ instance separableClosure.isAlgebraic : Algebra.IsAlgebraic F (separableClosure 
   ⟨fun x ↦ isAlgebraic_iff.2 (IsSeparable.isIntegral x.property).isAlgebraic⟩
 
 /-- The separable closure of `F` in `E` is separable over `F`. -/
-@[stacks 030K "$E_{sep}/F$ is separable"]
+@[stacks 030K "$`E_{sep}/F` is separable"]
 instance separableClosure.isSeparable : Algebra.IsSeparable F (separableClosure F E) :=
   ⟨fun x ↦ by simpa only [IsSeparable, minpoly_eq] using! x.property⟩
 

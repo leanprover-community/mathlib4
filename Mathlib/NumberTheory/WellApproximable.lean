@@ -9,6 +9,9 @@ public import Mathlib.Dynamics.Ergodic.AddCircle
 
 import Mathlib.MeasureTheory.Covering.LiminfLimsup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Well-approximable numbers and Gallagher's ergodic theorem
 
@@ -19,21 +22,22 @@ respect to the Lebesgue measure.
 Gallagher's theorem concerns the approximation of real numbers by rational numbers. The input is a
 sequence of distances `δ₁, δ₂, ...`, and the theorem concerns the set of real numbers `x` for which
 there are infinitely many solutions to:
-$$
+$$`
   |x - m/n| < δₙ,
-$$
+`
 where the rational number `m/n` is in lowest terms. The result is that for any `δ`, this set is
 either almost all `x` or almost no `x`.
 
 This result was proved by Gallagher in 1959
-[P. Gallagher, _Approximation by reduced fractions_][Gallagher1961]. It is formalised here as
+{cite "Gallagher1961"}[P. Gallagher, _Approximation by reduced fractions_]. It is formalised here as
 `AddCircle.addWellApproximable_ae_empty_or_univ` except with `x` belonging to the circle `ℝ ⧸ ℤ`
 since this turns out to be more natural.
 
 Given a particular `δ`, the Duffin-Schaeffer conjecture (now a theorem) gives a criterion for
 deciding which of the two cases in the conclusion of Gallagher's theorem actually occurs. It was
 proved by Koukoulopoulos and Maynard in 2019
-[D. Koukoulopoulos, J. Maynard, _On the Duffin-Schaeffer conjecture_][KoukoulopoulosMaynard2020].
+{cite "KoukoulopoulosMaynard2020"}[D. Koukoulopoulos, J. Maynard,
+_On the Duffin-Schaeffer conjecture_].
 We do _not_ include a formalisation of the Koukoulopoulos-Maynard result here.
 
 ## Main definitions and results:

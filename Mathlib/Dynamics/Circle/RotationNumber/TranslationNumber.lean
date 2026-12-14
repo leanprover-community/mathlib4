@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.SemiconjSup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Translation number of a monotone real map that commutes with `x ↦ x + 1`
 
 Let `f : ℝ → ℝ` be a monotone map such that `f (x + 1) = f x + 1` for all `x`. Then the limit
-$$
+$$`
   \tau(f)=\lim_{n\to\infty}{f^n(x)-x}{n}
-$$
+`
 exists and does not depend on `x`. This number is called the _translation number_ of `f`.
 Different authors use different notation for this number: `τ`, `ρ`, `rot`, etc
 
@@ -24,7 +27,7 @@ case of a continuous map `f` we also prove that `f` admits a point `x` such that
 only if `τ(f)=m/n`.
 
 Maps of this type naturally appear as lifts of orientation-preserving circle homeomorphisms. More
-precisely, let `f` be an orientation-preserving homeomorphism of the circle $S^1=ℝ/ℤ$, and
+precisely, let `f` be an orientation-preserving homeomorphism of the circle $`S^1=ℝ/ℤ`, and
 consider a real number `a` such that
 `⟦a⟧ = f 0`, where `⟦⟧` means the natural projection `ℝ → ℝ/ℤ`. Then there exists a unique
 continuous function `F : ℝ → ℝ` such that `F 0 = a` and `⟦F x⟧ = f ⟦x⟧` for all `x` (this fact is
@@ -66,8 +69,8 @@ We prove the following properties of `CircleDeg1Lift.translationNumber`.
   two actions of a group `G` on the circle by degree 1 maps (formally, `f₁` and `f₂` are two
   homomorphisms from `G →* CircleDeg1Lift`). If the translation numbers of `f₁ g` and `f₂ g` are
   equal to each other for all `g : G`, then these two actions are semiconjugate by some
-  `F : CircleDeg1Lift`. This is a version of Proposition 5.4 from [Étienne Ghys, Groupes
-  d'homéomorphismes du cercle et cohomologie bornée][ghys87:groupes].
+  `F : CircleDeg1Lift`. This is a version of Proposition 5.4 from
+  {cite "ghys87:groupes"}[Étienne Ghys, Groupes d'homéomorphismes du cercle et cohomologie bornée].
 
 ## Notation
 
@@ -89,7 +92,7 @@ preserving circle homeomorphisms for two reasons:
 
 ## References
 
-* [Étienne Ghys, Groupes d'homéomorphismes du cercle et cohomologie bornée][ghys87:groupes]
+* {cite "ghys87:groupes"}[É. Ghys, _Groupes d'homéomorphismes du cercle et cohomologie bornée_]
 
 ## TODO
 
@@ -117,7 +120,7 @@ open Function hiding Commute
 open scoped Topology
 
 /-!
-### Definition and monoid structure
+## Definition and monoid structure
 -/
 
 /-- A lift of a monotone degree one map `S¹ → S¹`. -/
@@ -245,7 +248,7 @@ theorem commute_iff_functionCommute {f g : CircleDeg1Lift} :
 @[deprecated (since := "2026-12-06")] alias commute_iff_commute := commute_iff_functionCommute
 
 /-!
-### Translate by a constant
+## Translate by a constant
 -/
 
 /-- The map `y ↦ x + y` as a `CircleDeg1Lift`. More precisely, we define a homomorphism from
@@ -280,7 +283,7 @@ theorem translate_iterate (x : ℝ) (n : ℕ) :
   rw [← coe_pow, ← Units.val_pow_eq_pow_val, translate_pow]
 
 /-!
-### Commutativity with integer translations
+## Commutativity with integer translations
 
 In this section we prove that `f` commutes with translations by an integer number.
 First we formulate these statements (for a natural or an integer number,
@@ -340,7 +343,7 @@ theorem map_fract_sub_fract_eq (x : ℝ) : f (fract x) - fract x = f x - x := by
   rw [Int.fract, f.map_sub_int, sub_sub_sub_cancel_right]
 
 /-!
-### Pointwise order on circle maps
+## Pointwise order on circle maps
 -/
 
 /-- Monotone circle maps form a lattice with respect to the pointwise order -/
@@ -385,7 +388,7 @@ theorem pow_mono {f g : CircleDeg1Lift} (h : f ≤ g) (n : ℕ) : f ^ n ≤ g ^ 
 theorem pow_monotone (n : ℕ) : Monotone fun f : CircleDeg1Lift => f ^ n := fun _ _ h => pow_mono h n
 
 /-!
-### Estimates on `(f * g) 0`
+## Estimates on `(f * g) 0`
 
 We prove the estimates `f 0 + ⌊g 0⌋ ≤ f (g 0) ≤ f 0 + ⌈g 0⌉` and some corollaries with added/removed
 floors and ceils.
@@ -461,7 +464,7 @@ theorem dist_map_zero_lt_of_semiconjBy {f g₁ g₂ : CircleDeg1Lift} (h : Semic
   dist_map_zero_lt_of_semiconj <| semiconjBy_iff_semiconj.1 h
 
 /-!
-### Limits at infinities and continuity
+## Limits at infinities and continuity
 -/
 
 protected theorem tendsto_atBot : Tendsto f atBot atBot :=
@@ -478,7 +481,7 @@ theorem continuous_iff_surjective : Continuous f ↔ Function.Surjective f :=
   ⟨fun h => h.surjective f.tendsto_atTop f.tendsto_atBot, f.monotone.continuous_of_surjective⟩
 
 /-!
-### Estimates on `(f^n) x`
+## Estimates on `(f^n) x`
 
 If we know that `f x` is `≤`/`<`/`≥`/`>`/`=` to `x + m`, then we have a similar estimate on
 `f^[n] x` and `x + n * m`.
@@ -530,7 +533,7 @@ theorem mul_floor_map_zero_le_floor_iterate_zero (n : ℕ) : ↑n * ⌊f 0⌋ �
   simp [floor_le]
 
 /-!
-### Definition of translation number
+## Definition of translation number
 -/
 
 noncomputable section
@@ -539,7 +542,7 @@ noncomputable section
 def transnumAuxSeq (n : ℕ) : ℝ :=
   (f ^ (2 ^ n : ℕ)) 0 / 2 ^ n
 
-/-- The translation number of a `CircleDeg1Lift`, $τ(f)=\lim_{n→∞}\frac{f^n(x)-x}{n}$. We use
+/-- The translation number of a `CircleDeg1Lift`, $`τ(f)=\lim_{n→∞}\frac{f^n(x)-x}{n}`. We use
 an auxiliary sequence `\frac{f^{2^n}(0)}{2^n}` to define `τ(f)` because some proofs are simpler
 this way. -/
 def translationNumber : ℝ :=
@@ -675,7 +678,7 @@ theorem tendsto_translation_number₀' :
 theorem tendsto_translation_number₀ : Tendsto (fun n : ℕ => (f ^ n) 0 / n) atTop (𝓝 <| τ f) :=
   (tendsto_add_atTop_iff_nat 1).1 (mod_cast f.tendsto_translation_number₀')
 
-/-- For any `x : ℝ` the sequence $\frac{f^n(x)-x}{n}$ tends to the translation number of `f`.
+/-- For any `x : ℝ` the sequence $`\frac{f^n(x)-x}{n}` tends to the translation number of `f`.
 In particular, this limit does not depend on `x`. -/
 theorem tendsto_translationNumber (x : ℝ) :
     Tendsto (fun n : ℕ => ((f ^ n) x - x) / n) atTop (𝓝 <| τ f) := by
@@ -822,8 +825,8 @@ orientation-preserving circle homeomorphisms. Suppose that for each `g : G` the 
 `f₁ g` and `f₂ g` have equal rotation numbers. Then there exists `F : CircleDeg1Lift` such that
 `F * f₁ g = f₂ g * F` for all `g : G`.
 
-This is a version of Proposition 5.4 from [Étienne Ghys, Groupes d'homéomorphismes du cercle et
-cohomologie bornée][ghys87:groupes]. -/
+This is a version of Proposition 5.4 from {cite "ghys87:groupes"}[Étienne Ghys, Groupes
+d'homéomorphismes du cercle et cohomologie bornée]. -/
 theorem semiconj_of_group_action_of_forall_translationNumber_eq {G : Type*} [Group G]
     (f₁ f₂ : G →* CircleDeg1Lift) (h : ∀ g, τ (f₁ g) = τ (f₂ g)) :
     ∃ F : CircleDeg1Lift, ∀ g, Semiconj F (f₁ g) (f₂ g) := by

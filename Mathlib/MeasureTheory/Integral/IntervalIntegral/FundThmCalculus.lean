@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental Theorem of Calculus
 
@@ -77,10 +80,10 @@ Let `(la, la')` be an `intervalIntegral.FTCFilter` pair of filters around `a` (i
 `intervalIntegral.FTCFilter a la la'`) and let `(lb, lb')` be an `intervalIntegral.FTCFilter` pair
 of filters around `b`. If `f` has finite limits `ca` and `cb` almost surely at `la'` and `lb'`,
 respectively, then
-$$
+$$`
   \int_{va}^{vb} f ∂μ - \int_{ua}^{ub} f ∂μ =
   \int_{ub}^{vb} cb ∂μ - \int_{ua}^{va} ca ∂μ + o(‖∫_{ua}^{va} 1 ∂μ‖ + ‖∫_{ub}^{vb} (1:ℝ) ∂μ‖)
-$$
+`
 as `ua` and `va` tend to `la` while `ub` and `vb` tend to `lb`.
 
 ### FTC-2 and corollaries
@@ -160,7 +163,7 @@ namespace intervalIntegral
 section FTC1
 
 /-!
-### Fundamental theorem of calculus, part 1, for any measure
+## Fundamental theorem of calculus, part 1, for any measure
 
 In this section we prove a few lemmas that can be seen as versions of FTC-1 for interval integrals
 w.r.t. any measure. Many theorems are formulated for one or two pairs of filters related by
@@ -467,7 +470,7 @@ end IsLocallyFiniteMeasure
 end
 
 /-!
-### Fundamental theorem of calculus-1 for Lebesgue measure
+## Fundamental theorem of calculus-1 for Lebesgue measure
 
 In this section we restate theorems from the previous section for Lebesgue measure.
 In particular, we prove that `∫ x in u..v, f x` is strictly differentiable in `(u, v)`
@@ -479,7 +482,7 @@ variable [CompleteSpace E]
   {u v ua ub va vb : ι → ℝ} [FTCFilter a la la'] [FTCFilter b lb lb']
 
 /-!
-#### Auxiliary `Asymptotics.IsLittleO` statements
+### Auxiliary `Asymptotics.IsLittleO` statements
 
 In this section we prove several lemmas that can be interpreted as strict differentiability of
 `(u, v) ↦ ∫ x in u..v, f x ∂μ` in `u` and/or `v` at a filter. The statements use
@@ -551,7 +554,7 @@ theorem integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_left
 open ContinuousLinearMap (fst snd smulRight smulRight_apply coe_fst' coe_snd' map_sub)
 
 /-!
-#### Strict differentiability
+### Strict differentiability
 
 In this section we prove that for a measurable function `f` integrable on `a..b`,
 
@@ -668,7 +671,7 @@ theorem _root_.Continuous.deriv_integral (f : ℝ → E) (hf : Continuous f) (a 
   (hf.integral_hasStrictDerivAt a b).hasDerivAt.deriv
 
 /-!
-#### Fréchet differentiability
+### Fréchet differentiability
 
 In this subsection we restate results from the previous subsection in terms of `HasFDerivAt`,
 `HasDerivAt`, `fderiv`, and `deriv`.
@@ -771,7 +774,7 @@ theorem deriv_integral_left (hf : IntervalIntegrable f volume a b)
   (integral_hasDerivAt_left hf hmeas hb).deriv
 
 /-!
-#### One-sided derivatives
+### One-sided derivatives
 -/
 
 /-- Let `f` be a measurable function integrable on `a..b`. The function `(u, v) ↦ ∫ x in u..v, f x`
@@ -943,14 +946,14 @@ theorem differentiableOn_integral_of_continuous {s : Set ℝ} (hcont : Continuou
 end FTC1
 
 /-!
-### Fundamental theorem of calculus, part 2
+## Fundamental theorem of calculus, part 2
 
 This section contains theorems pertaining to FTC-2 for interval integrals, i.e., the assertion
 that `∫ x in a..b, f' x = f b - f a` under suitable assumptions.
 
 The most classical version of this theorem assumes that `f'` is continuous. However, this is
 unnecessarily strong: the result holds if `f'` is just integrable. We prove the strong version,
-following [Rudin, _Real and Complex Analysis_ (Theorem 7.21)][rudin1987]. The proof is first
+following {cite "rudin1987"}[Rudin, _Real and Complex Analysis_ (Theorem 7.21)]. The proof is first
 given for real-valued functions, and then deduced for functions with a general target space. For
 a real-valued function `g`, it suffices to show that `g b - g a ≤ (∫ x in a..b, g' x) + ε` for all
 positive `ε`. To prove this, choose a lower-semicontinuous function `G'` with `g' < G'` and with
@@ -1219,7 +1222,7 @@ lemma integral_unitInterval_deriv_eq_sub [RCLike 𝕜] [NormedSpace 𝕜 E]
   · simp only [γ, Function.comp_apply, one_smul, zero_smul, add_zero]
 
 /-!
-### Automatic integrability for nonnegative derivatives
+## Automatic integrability for nonnegative derivatives
 -/
 
 /-- When the right derivative of a function is nonnegative, then it is automatically integrable. -/
