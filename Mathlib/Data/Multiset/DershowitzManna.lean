@@ -172,10 +172,6 @@ theorem wellFounded_isDershowitzMannaLT [WellFoundedLT α] :
 instance instWellFoundedIsDershowitzMannaLT [WellFoundedLT α] : WellFoundedRelation (Multiset α) :=
     ⟨IsDershowitzMannaLT, wellFounded_isDershowitzMannaLT⟩
 
-/-! ### Basic API -/
-
-section API
-
 variable {Y Z : Multiset α} {b : α}
 
 /-- Removing an element makes a multiset smaller. -/
@@ -186,65 +182,46 @@ lemma isDershowitzMannaLT_cons_self (a : α) (M : Multiset α) :
 /-- Replacing an element by finitely many strictly smaller elements makes a multiset smaller. -/
 lemma isDershowitzMannaLT_add_cons (hY : ∀ y ∈ Y, y < a) :
     IsDershowitzMannaLT (Y + M) (a ::ₘ M) := by
-  refine ⟨M, Y, {a}, ?_, ?_, ?_, ?_⟩
-  · simp only [empty_eq_zero, ne_eq, singleton_ne_zero, not_false_eq_true]
-  · rw [add_comm]
-  · rw [add_comm, singleton_add]
-  · simp only [mem_singleton, exists_eq_left]
-    apply hY
+  refine ⟨M, Y, {a}, by simp, add_comm .., ?_, by simpa⟩
+  rw [add_comm, singleton_add]
 
 /-- Introduction rule for `IsDershowitzMannaLT`, with the common part `M` written on the right. -/
 lemma isDershowitzMannaLT_add_right_of_forall (hZ : Z ≠ 0) (hYZ : ∀ y ∈ Y, ∃ z ∈ Z, y < z) :
-    IsDershowitzMannaLT (Y + M) (Z + M) := by
-  refine ⟨M, Y, Z, ?_, ?_, ?_, ?_⟩
-  · apply hZ
-  · rw [add_comm]
-  · rw [add_comm]
-  · apply hYZ
+    IsDershowitzMannaLT (Y + M) (Z + M) :=
+  ⟨M, Y, Z, hZ, add_comm .., add_comm .., hYZ⟩
 
-/-- `IsDershowitzMannaLT` is preserved by adding the same multiset on the right. -/
 lemma IsDershowitzMannaLT.add_right (h : IsDershowitzMannaLT M N) (P : Multiset α) :
     IsDershowitzMannaLT (M + P) (N + P) := by
   obtain ⟨X, Y, Z, hZ, rfl, rfl, hYZ⟩ := h
-  refine ⟨X + P, Y, Z, ?_, ?_, ?_, ?_⟩
-  · apply hZ
-  · rw [add_right_comm]
-  · rw [add_right_comm]
-  · apply hYZ
+  exact ⟨X + P, Y, Z, hZ, add_right_comm .., add_right_comm .., hYZ⟩
 
-/-- `IsDershowitzMannaLT` is preserved by adding the same multiset on the left. -/
 lemma IsDershowitzMannaLT.add_left (h : IsDershowitzMannaLT M N) (P : Multiset α) :
     IsDershowitzMannaLT (P + M) (P + N) := by
   simpa only [add_comm P] using h.add_right P
 
 @[simp]
 lemma isDershowitzMannaLT_singleton_iff : IsDershowitzMannaLT {a} {b} ↔ a < b := by
-  constructor
-  · intro hDM
-    obtain ⟨X, Y, Z, hZ, hM, hN, hYZ⟩ := hDM
-    have hX : X = 0 := by
-      have h1 := congrArg card hN
-      rw [card_singleton, card_add] at h1
-      have h2 : card Z ≠ 0 := by simpa using hZ
-      rw [← card_eq_zero]
-      omega
-    subst hX
-    rw [zero_add] at hM hN
-    subst hM hN
-    simpa using hYZ
-  · intro h
-    exact ⟨0, {a}, {b}, by simp, by simp, by simp, by simpa⟩
+  refine ⟨fun hDM ↦ ?_, fun h ↦ ⟨0, {a}, {b}, by simpa⟩⟩
+  obtain ⟨X, Y, Z, hZ, hM, hN, hYZ⟩ := hDM
+  have hX : X = 0 := by
+    have h1 := congrArg card hN
+    rw [card_singleton, card_add] at h1
+    have h2 : card Z ≠ 0 := by simpa using hZ
+    rw [← card_eq_zero]
+    lia
+  subst hX
+  rw [zero_add] at hM hN
+  subst hM hN
+  simpa using hYZ
 
-/-- The empty multiset is below every nonempty multiset. -/
 lemma isDershowitzMannaLT_zero_left (hN : N ≠ 0) : IsDershowitzMannaLT 0 N :=
   ⟨0, 0, N, hN, by simp, by simp, by simp⟩
 
-/-- Nothing is below the empty multiset. -/
 @[simp]
 lemma not_isDershowitzMannaLT_zero_right : ¬ IsDershowitzMannaLT M 0 := by
   rintro ⟨X, Y, Z, hZ, -, hN, -⟩
   simp only [empty_eq_zero] at hZ
-  exact hZ (add_eq_zero.1 hN.symm).2
+  exact hZ (add_eq_zero.mp hN.symm).2
 
 /-- `IsDershowitzMannaLT` is irreflexive for any preorder `α`, with no well-foundedness
 assumption: every nonempty finite multiset has an element that is below none of its elements. -/
@@ -270,6 +247,5 @@ instance : IsTrans (Multiset α) IsDershowitzMannaLT := ⟨fun _ _ _ ↦ IsDersh
 
 instance : Std.Irrefl (α := Multiset α) IsDershowitzMannaLT := ⟨isDershowitzMannaLT_irrefl⟩
 
-end API
 
 end Multiset
