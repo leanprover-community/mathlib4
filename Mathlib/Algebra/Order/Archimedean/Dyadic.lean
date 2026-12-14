@@ -21,9 +21,6 @@ public section
 
 namespace Dyadic
 
-@[norm_cast] theorem toRat_nsmul (n : ℕ) (x : Dyadic) : toRat (n • x) = n • toRat x := by simp
-@[norm_cast] theorem toRat_zsmul (n : ℤ) (x : Dyadic) : toRat (n • x) = n • toRat x := by simp
-
 instance : DenselyOrdered Dyadic where
   dense x y h := by
     refine ⟨(x + y) >>> 1, ?_, ?_⟩ <;>
@@ -34,6 +31,7 @@ instance : DenselyOrdered Dyadic where
 instance : Archimedean Dyadic where
   arch x y h := by
     have ⟨n, hn⟩ := exists_lt_nsmul (a := y.toRat) (mod_cast h) x.toRat
+    simp_rw [nsmul_eq_mul] at hn ⊢
     exact ⟨n, mod_cast hn.le⟩
 
 end Dyadic
