@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Triangulated.TriangleShift
 
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pretriangulated Categories
 
@@ -60,6 +63,7 @@ relative to that shift is called pretriangulated if the following hold:
     X' ───> Y' ───> Z' ───> X'⟦1⟧
         f'      g'      h'
   ```
+
   where the left square commutes, and whose rows are distinguished triangles,
   there exists a morphism `c : Z ⟶ Z'` such that `(a,b,c)` is a triangle morphism.
 -/

@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # TemperedDistribution
 
@@ -599,9 +602,11 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
 
 open FourierTransform
 
-/-- The Fourier transform of the delta distribution is equal to the volume.
+/--
+The Fourier transform of the delta distribution is equal to the volume.
 
-Informally, this is usually represented as `𝓕 δ = 1`. -/
+Informally, this is usually represented as `𝓕 δ = 1`.
+-/
 theorem fourier_delta_zero : 𝓕 (delta (0 : E)) = volume.toTemperedDistribution := by
   ext f
   simp [SchwartzMap.fourier_coe, Real.fourier_eq]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intrinsic frontier and interior
 
@@ -37,8 +40,8 @@ The main results are:
 
 ## References
 
-* Chapter 8 of [Barry Simon, *Convexity*][simon2011]
-* Chapter 1 of [Rolf Schneider, *Convex Bodies: The Brunn-Minkowski theory*][schneider2014].
+* Chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
+* Chapter 1 of {cite "schneider2014"}[Rolf Schneider, _Convex Bodies: The Brunn-Minkowski theory_].
 
 ## TODO
 

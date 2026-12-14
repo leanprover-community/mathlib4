@@ -14,6 +14,9 @@ import Mathlib.GroupTheory.Perm.DomMulAct
 import Mathlib.GroupTheory.Perm.Support.NoncommProd
 import Mathlib.GroupTheory.Rank
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centralizer of a permutation and cardinality of conjugacy classes in the symmetric groups
 
@@ -44,14 +47,11 @@ We compute this subgroup as follows.
   on `Equiv.Perm α` stabilizes `g.cycleFactorsFinset`.
   That induces an action of `Subgroup.centralizer {g}` on
   `g.cycleFactorsFinset` which is defined as an instance.
-
 * This action defines a group morphism `Equiv.Perm.OnCycleFactors.toPermHom g`
   from `Subgroup.centralizer {g}` to `Equiv.Perm g.cycleFactorsFinset`.
-
 * `Equiv.Perm.OnCycleFactors.range_toPermHom'` is the subgroup of
   `Equiv.Perm g.cycleFactorsFinset` consisting of permutations that
   preserve the cardinality of the support.
-
 * `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'` shows that
   the range of `Equiv.Perm.OnCycleFactors.toPermHom g`
   is the subgroup `Equiv.Perm.OnCycleFactors.toPermHom_range' g`
@@ -82,18 +82,14 @@ injectivity `Equiv.Perm.OnCycleFactors.kerParam_injective`, its range
 
 * `Equiv.Perm.OnCycleFactors.sign_kerParam_apply_apply` computes the signature
   of the permutation induced given by `Equiv.Perm.OnCycleFactors.kerParam`.
-
 * `Equiv.Perm.nat_card_centralizer g` computes the cardinality
   of the centralizer of `g`.
-
 * `Equiv.Perm.card_isConj_mul_eq g` computes the cardinality
   of the conjugacy class of `g`.
-
 * We now can compute the cardinality of the set of permutations with given cycle type.
   The condition for this cardinality to be zero is given by
   `Equiv.Perm.card_of_cycleType_eq_zero_iff`
   which is itself derived from `Equiv.Perm.exists_with_cycleType_iff`.
-
 * `Equiv.Perm.card_of_cycleType_mul_eq m` and `Equiv.Perm.card_of_cycleType m`
   compute this cardinality.
 -/
@@ -170,9 +166,11 @@ theorem toPermHom_apply (k : centralizer {g}) (c : g.cycleFactorsFinset) :
 theorem coe_toPermHom (k : centralizer {g}) (c : g.cycleFactorsFinset) :
     (toPermHom g k c : Perm α) = k * c * (k : Perm α)⁻¹ := rfl
 
-/-- The range of `Equiv.Perm.OnCycleFactors.toPermHom`.
+/--
+The range of `Equiv.Perm.OnCycleFactors.toPermHom`.
 
-The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'`. -/
+The equality is proved by `Equiv.Perm.OnCycleFactors.range_toPermHom_eq_range_toPermHom'`.
+-/
 def range_toPermHom' : Subgroup (Perm g.cycleFactorsFinset) where
   carrier := {τ | ∀ c, #(τ c).val.supportFinset = #c.val.supportFinset}
   one_mem' := by simp
