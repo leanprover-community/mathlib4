@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complete Multipartite Graphs
 
@@ -209,7 +212,7 @@ section CompleteEquipartiteGraph
 variable {r t : ℕ}
 
 /-- The **complete equipartite graph** in `r` parts each of _equal_ size `t` such that two
-vertices are adjacent if and only if they are in different parts, often denoted $K_r(t)$.
+vertices are adjacent if and only if they are in different parts, often denoted $`K_r(t)`.
 
 This is isomorphic to a corresponding `completeMultipartiteGraph` and `turanGraph`. The difference
 is that the former vertices are a product type.

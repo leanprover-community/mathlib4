@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Algebraic.Basic
 
 import Mathlib.RingTheory.Algebraic.Integral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rank theorems over domains
 
@@ -207,7 +210,7 @@ variable [Algebra.IsAlgebraic R S]
 
 /-- **Tower law over algebraic extensions of domains.**
 If `S` has no zero divisors, `S` is algebraic over `R`, and `M` is a `S`-module, then
-$$\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)$$.
+$$`\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)`.
 
 See `Algebra.IsAlgebraic.rank_mul_rank` for a non–universe polymorphic version, and
 `_root_.lift_rank_mul_lift_rank` for when your modules are free. -/
@@ -221,7 +224,7 @@ theorem lift_rank_mul_lift_rank :
 
 /-- **Tower law over algebraic extensions of domains.**
 If `S` has no zero divisors, `S` is algebraic over `R`, and `M` is a `S`-module, then
-$$\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)$$.
+$$`\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)`.
 
 See `Algebra.IsAlgebraic.lift_rank_mul_lift_rank` for a universe polymorphic version, and
 `_root_.rank_mul_rank` for when your modules are free. -/
@@ -234,7 +237,7 @@ theorem rank_mul_rank : rank R S * rank S M₁ = rank R M₁ := by
 
 /-- **Tower law over algebraic extensions of domains.**
 If `S` has no zero divisors, `S` is algebraic over `R`, and `M` is a `S`-module, then
-$$\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)$$.
+$$`\operatorname{rank}_R(S) * \operatorname{rank}_S(M) = \operatorname{rank}_R(M)`.
 
 See `Module.finrank_mul_finrank` for when your modules are free. -/
 theorem finrank_mul_finrank : finrank R S * finrank S M = finrank R M := by

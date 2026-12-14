@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.SkewAdjoint
 public import Mathlib.LinearAlgebra.SymplecticGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Classical Lie algebras
 
@@ -44,12 +47,12 @@ which approach should be preferred so the choice should be assumed to be somewha
 
 For the algebras of type `B` and `D`, there are two natural definitions. For example since the
 `2l × 2l` matrix:
-$$
+$$`
   J = \left[\begin{array}{cc}
               0_l & 1_l\\
               1_l & 0_l
             \end{array}\right]
-$$
+`
 defines a symmetric bilinear form equivalent to that defined by the identity matrix `I`, we can
 define the algebras of type `D` to be the Lie subalgebra of skew-adjoint matrices either for `J` or
 for `I`. Both definitions have their advantages (in particular the `J`-skew-adjoint matrices define
