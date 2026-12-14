@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Ideal.IsPrimary
 public import Mathlib.RingTheory.Ideal.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal primes
 

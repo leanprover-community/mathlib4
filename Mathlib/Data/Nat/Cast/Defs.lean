@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Init
 public import Mathlib.Tactic.OfNat
 public import Mathlib.Tactic.SplitIfs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of natural numbers
 

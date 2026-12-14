@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.List.Duplicate
 public import Mathlib.Data.List.Sort
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence between `Fin (length l)` and elements of a list
 

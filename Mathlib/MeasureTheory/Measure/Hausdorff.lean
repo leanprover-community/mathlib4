@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.MetricSeparated
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff measure and metric (outer) measures
 
@@ -104,7 +107,7 @@ dimension.
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.10][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.10]
 
 ## Tags
 

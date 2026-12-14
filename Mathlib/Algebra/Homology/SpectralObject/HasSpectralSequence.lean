@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Homology.SpectralSequence.ComplexShape
 public import Mathlib.Order.Fin.Clamp
 public import Mathlib.Order.WithBotTop
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Shapes of spectral sequences obtained from a spectral object
 

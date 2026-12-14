@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.Subsingleton
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions that are eventually constant along a filter
 

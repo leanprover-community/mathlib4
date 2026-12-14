@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unimodular elements and completion to a basis
 
@@ -33,7 +36,7 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primi
 
 ## References
 
-* [T. Y. Lam, _Serre's Problem on Projective Modules_][lam_2006].
+* {cite "lam_2006"}[T. Y. Lam, _Serre's Problem on Projective Modules_].
 -/
 
 public section

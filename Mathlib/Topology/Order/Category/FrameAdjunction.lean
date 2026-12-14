@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Category.Locale
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjunction between Locales and Topological Spaces
 
@@ -31,7 +34,7 @@ This adjunction provides a framework in which several Stone-type dualities fit.
 
 ## References
 
-* [J. Picado and A. Pultr, Frames and Locales: topology without points][picado2011frames]
+* {cite "picado2011frames"}[J. Picado and A. Pultr, Frames and Locales: topology without points]
 
 ## Tags
 

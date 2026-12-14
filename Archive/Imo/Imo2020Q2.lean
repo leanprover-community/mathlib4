@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.MeanInequalities
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2020 Q2
 

@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.SetFamily.Shatter
 
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Assouad's dual VC bound
 
@@ -33,10 +36,10 @@ for small `d`.
 
 ## References
 
-* [P. Assouad, _Densité et dimension_, Ann. Inst. Fourier **33** (3) (1983),
-  Theorem 2.13][assouad1983]
-* [J. Matoušek, _Lectures on Discrete Geometry_, Graduate Texts in
-  Mathematics **212**, Springer, 2002, §10.3 Lemma 10.3.3][matousek2002]
+* {cite "assouad1983"}[P. Assouad, _Densité et dimension_, Ann. Inst. Fourier **33** (3) (1983),
+  Theorem 2.13]
+* {cite "matousek2002"}[J. Matoušek, _Lectures on Discrete Geometry_, Graduate Texts in
+  Mathematics **212**, Springer, 2002, §10.3 Lemma 10.3.3]
 
 ## Tags
 

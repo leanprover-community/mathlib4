@@ -268,7 +268,7 @@ open Unitization
 
 /-- A non-unital star algebra homomorphism of complex C⋆-algebras is norm contractive. -/
 lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
-  let ψ := starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ : A →⋆ₙₐ[ℂ] B))
+  let ψ := starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))
   suffices ∀ x, ‖ψ x‖₊ ≤ ‖x‖₊ by simpa [ψ, nnNorm_inr] using this a
   refine nnNorm_apply_le_of_isSelfAdjoint ψ fun s hs ↦ ?_
   suffices this : spectralRadius ℂ (ψ s) ≤ spectralRadius ℂ s by

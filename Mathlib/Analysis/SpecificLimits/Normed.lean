@@ -60,7 +60,7 @@ theorem tendsto_intCast_atTop_cobounded
     Tendsto Int.cast atTop (Bornology.cobounded α) :=
   tendsto_intCast_atBot_sup_atTop_cobounded.mono_left le_sup_right
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 theorem isLittleO_pow_pow_of_lt_left {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₂ : r₁ < r₂) :
     (fun n : ℕ ↦ r₁ ^ n) =o[atTop] fun n ↦ r₂ ^ n :=
@@ -271,7 +271,7 @@ theorem AbsoluteValue.tendsto_div_one_add_pow_nhds_zero {v : AbsoluteValue R S} 
 
 end AbsoluteValue
 
-/-! ### Geometric series -/
+/-! ## Geometric series -/
 
 /-- A non-unital normed ring has summable geometric series if, for all `ξ` of norm `< 1`, the
 geometric series `∑' n, ξ ^ (n + 1)` converges. This holds both in non-unital complete normed rings
@@ -853,7 +853,7 @@ lemma exists_norm_le_of_cauchySeq (h : CauchySeq fun n ↦ ∑ k ∈ range n, f 
 
 end SummableLeGeometric
 
-/-! ### Summability tests based on comparison with geometric series -/
+/-! ## Summability tests based on comparison with geometric series -/
 
 theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGroup α]
     [CompleteSpace α] {f : ℕ → α} {r : ℝ} (hr₁ : r < 1)
@@ -939,7 +939,7 @@ end NormedDivisionRing
 
 section
 
-/-! ### Dirichlet and alternating series tests -/
+/-! ## Dirichlet and alternating series tests -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {b : ℝ} {f : ℕ → ℝ} {z : ℕ → E}
@@ -1005,7 +1005,7 @@ theorem Antitone.tendsto_alternating_series_of_tendsto_zero (hfa : Antitone f)
 
 end
 
-/-! ### Partial sum bounds on alternating convergent series -/
+/-! ## Partial sum bounds on alternating convergent series -/
 
 section
 
@@ -1112,7 +1112,7 @@ theorem alternating_series_error_bound
 end
 
 /-!
-### Factorial
+## Factorial
 -/
 
 /-- The series `∑' n, x ^ n / n!` is summable of any `x : ℝ`. See also `expSeries_div_summable`

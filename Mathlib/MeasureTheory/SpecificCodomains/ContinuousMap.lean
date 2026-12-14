@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Specific results about `ContinuousMap`-valued integration
 

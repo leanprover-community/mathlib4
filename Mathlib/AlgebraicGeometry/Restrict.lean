@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Open
 public import Mathlib.AlgebraicGeometry.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction of Schemes and Morphisms
 
