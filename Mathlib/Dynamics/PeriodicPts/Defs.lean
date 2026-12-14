@@ -13,6 +13,9 @@ public import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Order.Sub.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Periodic points
 
@@ -40,7 +43,7 @@ is a periodic point of `f` of period `n` if and only if `minimalPeriod f x | n`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Periodic_point
+* {url}`https://en.wikipedia.org/wiki/Periodic_point`
 -/
 
 @[expose] public section
