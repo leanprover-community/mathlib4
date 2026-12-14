@@ -162,7 +162,7 @@ lemma G2_S_action_eq_tsum_G2Term (z : ℍ) : ((z : ℂ) ^ 2)⁻¹ * G2 (S • z)
     rw [Summable.tsum_finsetSum (fun i hi ↦ ?_)]
     simpa using! linear_left_summable (ne_zero z) i (k := 2) (by simp)
   · apply HasSum.summable (a := -2 * π * I / z)
-    rw [hasSum_symmetricIco_int_iff, ← tendsto_comp_val_Ioi_atTop]
+    rw [hasSum_symmetricIco_int_iff, ← PNat.tendsto_comp_val_iff]
     exact tendsto_tsum_one_div_linear_sub_succ_eq z
   · have := G2Term_summable z
     rw [← ((finTwoArrowEquiv _).trans (.prodComm ..)).symm.summable_iff] at this

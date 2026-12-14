@@ -23,6 +23,7 @@ structure Pos (α : Type*) [Zero α] [LT α] where
   val : α
   /-- The underlying element is positive. -/
   val_pos : 0 < val
+deriving DecidableEq
 
 namespace Pos
 

@@ -3,9 +3,10 @@ Copyright (c) 2022 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-module
+module -- deprecated_module: ignore
 
 public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Pos.Field
 public import Mathlib.Algebra.Order.Positive.Ring
 
 set_option doc.verso true
@@ -18,6 +19,9 @@ In this file we prove that the set of positive elements of a linear ordered fiel
 ordered commutative group.
 -/
 
+deprecated_module "Use `Pos` from `Mathlib.Algebra.Order.Pos.Field` \
+  instead." (since := "2026-12-11")
+
 public section
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -26,14 +30,14 @@ namespace Positive
 
 instance Subtype.inv : Inv { x : K // 0 < x } := ⟨fun x => ⟨x⁻¹, inv_pos.2 x.property⟩⟩
 
-@[simp]
+@[deprecated "Use `Pos.coe_inv` instead." (since := "2026-12-11")]
 theorem coe_inv (x : { x : K // 0 < x }) : ↑x⁻¹ = (x⁻¹ : K) :=
   rfl
 
 instance : Pow { x : K // 0 < x } ℤ :=
   ⟨fun x n => ⟨(x : K) ^ n, zpow_pos x.property _⟩⟩
 
-@[simp]
+@[deprecated "Use `Pos.coe_zpow` instead." (since := "2026-12-11")]
 theorem coe_zpow (x : { x : K // 0 < x }) (n : ℤ) : ↑(x ^ n) = (x : K) ^ n :=
   rfl
 

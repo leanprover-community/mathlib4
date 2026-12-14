@@ -339,7 +339,7 @@ def affineOpenCoverOfIrrelevantLESpan {ι : Type*} (f : ι → A) {m : ι → �
 def affineOpenCover : (Proj 𝒜).AffineOpenCover :=
   affineOpenCoverOfIrrelevantLESpan 𝒜
     (ι := Σ i : PNat, 𝒜 i) (m := fun i ↦ i.1) (fun i ↦ i.2) (fun i ↦ i.2.property)
-    (fun i ↦ i.1.property) <| by
+    (fun i ↦ i.fst.pos) <| by
   classical
   intro z hz
   rw [← DirectSum.sum_support_decompose 𝒜 z]

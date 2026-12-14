@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.Order.Pos
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -89,18 +90,21 @@ set_option fun_prop.projDefaultTransparency true in
 def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     [IsStrictOrderedRing R] [PosMulReflectLT R]
     [TopologicalSpace R] [ContinuousInv₀ R] :
-    (Nonneg R)ˣ ≃ₜ { r : R // 0 < r } where
+    (Nonneg R)ˣ ≃ₜ Pos R where
   __ := Nonneg.unitsEquivPos R
   continuous_toFun := by
-    rw [Topology.IsEmbedding.subtypeVal.continuous_iff]
+    rw [Pos.isInducing_val.continuous_iff]
     exact Continuous.subtypeVal (p := (0 ≤ ·)) Units.continuous_val
   continuous_invFun := by
     rw [Units.continuous_iff]
     refine ⟨by fun_prop, ?_⟩
-    suffices Continuous fun (x : { r : R // 0 < r }) ↦ (x⁻¹ : R) by
+    suffices Continuous fun (x : Pos R) ↦ (x⁻¹ : R) by
       simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def]
     rw [continuous_iff_continuousAt]
-    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
+    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.val_ne_zero
+
+@[deprecated (since := "2026-12-11")]
+alias Nonneg.unitsHomeomorphPos_apply_coe := Nonneg.unitsHomeomorphPos_apply_val
 
 end Units
 

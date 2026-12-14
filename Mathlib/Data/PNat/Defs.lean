@@ -5,6 +5,7 @@ Authors: Mario Carneiro, Neil Strickland
 -/
 module
 
+public import Mathlib.Algebra.Order.Pos.Order
 public import Mathlib.Data.Int.Order.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.PNat.Notation
@@ -72,7 +73,7 @@ theorem natPred_succPNat (n : ℕ) : n.succPNat.natPred = n :=
 
 @[simp]
 theorem _root_.PNat.succPNat_natPred (n : ℕ+) : n.natPred.succPNat = n :=
-  Subtype.ext <| succ_pred_eq_of_pos n.property
+  Pos.ext <| succ_pred_eq_of_pos n.val_pos
 
 /-- Convert a natural number to a `PNat`. `n+1` is mapped to itself,
   and `0` becomes `1`. -/
@@ -114,17 +115,17 @@ theorem coe_lt_coe (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
 
 @[simp]
 theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.property
+  n.val_pos
 
 theorem eq {m n : ℕ+} : (m : ℕ) = n → m = n :=
-  Subtype.ext
+  Pos.ext
 
 theorem coe_injective : Function.Injective PNat.val :=
-  Subtype.coe_injective
+  Pos.val_injective
 
 @[simp]
 theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  n.property.ne'
+  n.val_pos.ne'
 
 instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
   ⟨a.ne_zero⟩
@@ -150,7 +151,7 @@ theorem one_coe : ((1 : ℕ+) : ℕ) = 1 :=
 
 @[simp, norm_cast]
 theorem coe_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
-  Subtype.coe_injective.eq_iff' one_coe
+  coe_injective.eq_iff' one_coe
 
 instance : WellFoundedRelation ℕ+ :=
   measure (fun (a : ℕ+) => (a : ℕ))
@@ -236,7 +237,7 @@ instance Int.canLiftPNat : CanLift ℤ ℕ+ (↑) ((0 < ·)) :=
 
 end CanLift
 
-/-- A `Subtype.mk`-free eliminator for `ℕ+`, exposing the underlying natural and its positivity.
+/-- A `Pos.mk`-free eliminator for `ℕ+`, exposing the underlying natural and its positivity.
 See `NNReal.recToNNReal` for why `basify` needs this shape. -/
 @[elab_as_elim, basify_elim]
 def PNat.recToPNat {C : ℕ+ → Sort*} (mk : ∀ (n : ℕ) (_pos : 0 < n), C n.toPNat') (t : ℕ+) :

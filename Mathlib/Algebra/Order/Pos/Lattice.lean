@@ -54,6 +54,12 @@ instance instDenselyOrdered [DenselyOrdered M] : DenselyOrdered (Pos M) where
     obtain ⟨c, hac, hcb⟩ := exists_between (coe_lt_coe.mpr h)
     exact ⟨⟨c, a.val_pos.trans hac⟩, hac, hcb⟩
 
+instance wellFoundedLT [WellFoundedLT M] : WellFoundedLT (Pos M) :=
+  InvImage.wf val wellFounded_lt
+
+instance wellFoundedGT [WellFoundedGT M] : WellFoundedGT (Pos M) :=
+  InvImage.wf val wellFounded_gt
+
 instance noMaxOrder [NoMaxOrder M] : NoMaxOrder (Pos M) where
   exists_gt a := let ⟨b, hb⟩ := exists_gt a.val; ⟨⟨b, a.val_pos.trans hb⟩, hb⟩
 

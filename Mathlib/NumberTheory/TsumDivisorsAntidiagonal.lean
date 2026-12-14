@@ -52,7 +52,7 @@ given by sending `n = a * b` to `(a, b)`. -/
 def sigmaAntidiagonalEquivProd : (Σ n : ℕ+, Nat.divisorsAntidiagonal n) ≃ ℕ+ × ℕ+ where
   toFun x := divisorsAntidiagonalFactors x.1 x.2
   invFun x :=
-    ⟨⟨x.1.val * x.2.val, mul_pos x.1.property x.2.property⟩, ⟨x.1, x.2⟩,
+    ⟨⟨x.fst.val * x.snd.val, mul_pos x.fst.pos x.snd.pos⟩, ⟨x.fst, x.snd⟩,
       by simp [Nat.mem_divisorsAntidiagonal]⟩
   left_inv := by
     rintro ⟨n, ⟨k, l⟩, h⟩
@@ -89,12 +89,13 @@ private lemma summable_divisorsAntidiagonal_aux (k : ℕ) {r : 𝕜} (hr : ‖r�
   · simp only [norm_mul, norm_pow, tsum_fintype, Finset.univ_eq_attach]
     apply Summable.of_nonneg_of_le (f := fun c : ℕ+ ↦ ‖(c : 𝕜) ^ (k + 1) * r ^ (c : ℕ)‖)
       (fun b ↦ Finset.sum_nonneg (fun _ _ ↦ mul_nonneg (by simp) (by simp))) (fun b ↦ ?_)
-      (by apply (summable_norm_pow_mul_geometric_of_norm_lt_one (k + 1) hr).subtype)
+      ((summable_norm_pow_mul_geometric_of_norm_lt_one (k + 1) hr).comp_injective
+        PNat.coe_injective)
     transitivity ∑ _ ∈ (b : ℕ).divisors, ‖(b : 𝕜)‖ ^ k * ‖r ^ (b : ℕ)‖
     · rw [(b : ℕ).divisorsAntidiagonal.sum_attach (fun x ↦ ‖(x.2 : 𝕜)‖ ^ _ * _ ^ (x.1 * x.2)),
           sum_divisorsAntidiagonal ((fun x y ↦ ‖(y : 𝕜)‖ ^ k * _ ^ (x * y)))]
       gcongr with i hi
-      · simpa using! le_of_dvd b.property (div_dvd_of_dvd (dvd_of_mem_divisors hi))
+      · simpa using! le_of_dvd b.pos (div_dvd_of_dvd (dvd_of_mem_divisors hi))
       · rw [norm_pow, mul_comm, Nat.div_mul_cancel (dvd_of_mem_divisors hi)]
     · simp only [norm_pow, Finset.sum_const, nsmul_eq_mul, ← mul_assoc, add_comm k 1, pow_add,
         pow_one, norm_mul]

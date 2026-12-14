@@ -203,7 +203,7 @@ Spec B[f(s)⁻¹]₀ ⟶ Spec A[s⁻¹]₀
 an affine open cover of `Proj ℬ` consisting of `D(f(s))` for `s ∈ A` positive degree. -/
 @[simps! I₀ f] noncomputable def mapAffineOpenCover : (Proj ℬ).AffineOpenCover :=
   affineOpenCoverOfIrrelevantLESpan _ (fun s : (affineOpenCover 𝒜).I₀ ↦ f s.2)
-    (fun s ↦ f.map_mem s.2.property) (fun s ↦ s.1.property) <|
+    (fun s ↦ f.map_mem s.snd.property) (fun s ↦ s.fst.pos) <|
     (toIdeal_le_toIdeal_iff.mpr hf).trans <|
     Ideal.map_le_of_le_comap <| (toIdeal_irrelevant_le _).mpr fun i hi x hx ↦
     Ideal.subset_span ⟨⟨⟨i, hi⟩, ⟨x, hx⟩⟩, rfl⟩
@@ -212,7 +212,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem map_comp : map (g.comp f) (irrelevant_le_map_comp hf hg) = map g hg ≫ map f hf := by
   refine (mapAffineOpenCover _ <| irrelevant_le_map_comp hf hg).openCover.hom_ext _ _ fun s ↦ ?_
   simp only [Scheme.AffineOpenCover.openCover_f, mapAffineOpenCover_f,
-    awayι_comp_map (g.comp f) _ s.1.property _ s.2.property]
+    awayι_comp_map (g.comp f) _ s.fst.pos _ s.snd.property]
   simp [awayι_comp_map_assoc _ _ _ _ (map_mem f s.2.property), awayι_comp_map _ _ _ _ s.2.property]
 
 set_option backward.isDefEq.respectTransparency false in

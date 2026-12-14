@@ -8,7 +8,7 @@ module
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Field.Canonical
 public import Mathlib.Algebra.Order.Nonneg.Ring
-public import Mathlib.Algebra.Order.Positive.Ring
+public import Mathlib.Algebra.Order.Pos.Basic
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
@@ -47,13 +47,15 @@ namespace Nonneg
 @[simps]
 def unitsEquivPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     [IsStrictOrderedRing R] [PosMulReflectLT R] :
-    (Nonneg R)ˣ ≃* { r : R // 0 < r } where
+    (Nonneg R)ˣ ≃* Pos R where
   toFun r := ⟨r, lt_of_le_of_ne r.val.property (Subtype.val_injective.ne r.ne_zero.symm)⟩
-  invFun r := ⟨⟨r.val, r.property.le⟩, ⟨r.val⁻¹, inv_nonneg.mpr r.property.le⟩,
-    by ext; simp [r.property.ne'], by ext; simp [r.property.ne']⟩
+  invFun r := ⟨⟨r.val, r.val_nonneg⟩, ⟨r.val⁻¹, inv_nonneg.mpr r.val_nonneg⟩,
+    by ext; simp [r.val_ne_zero], by ext; simp [r.val_ne_zero]⟩
   left_inv r := by ext; rfl
   right_inv r := by ext; rfl
   map_mul' _ _ := rfl
+
+@[deprecated (since := "2026-12-11")] alias unitsEquivPos_apply_coe := unitsEquivPos_apply_val
 
 section LinearOrderedDivisionSemiring
 
