@@ -33,7 +33,7 @@ variable {f : ℂ → ℂ} {R : ℝ}
 namespace Cartan
 
 /-!
-### Integrability of the Cartan Kernel
+## Integrability of the Cartan Kernel
 
 The proof of the integral presentation of the proximity function relies on an extended computation,
 applying Fubini's theorem to the Cartan kernel of integration. This section defines the kernel and

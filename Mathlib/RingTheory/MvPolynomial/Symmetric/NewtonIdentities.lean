@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Newton's Identities
 
@@ -33,7 +36,7 @@ terms).
 
 ## References
 
-See [zeilberger1984] for the combinatorial proof of Newton's identities.
+* {cite "zeilberger1984"}[D. Zeilberger, _A combinatorial proof of Newton's identities_]
 -/
 
 public section
