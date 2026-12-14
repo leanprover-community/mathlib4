@@ -78,12 +78,10 @@ lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree 
   · compute_degree <;> grind [one_ne_zero]
   · monicity <;> grind
 
-@[simp]
 lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
   (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
 include p in
-@[simp]
 lemma Monic.artinSchreier (a : F) : (artinSchreier a).Monic :=
   (isMonicOfDegree_artinSchreier p ..).monic
 
@@ -103,9 +101,8 @@ open AdjoinRoot Multiset Polynomial
 
 lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
-  have ⟨hdeg, hmon⟩ := isMonicOfDegree_artinSchreier p a
-  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos
-    (natDegree_artinSchreier p a ▸ hp.elim.pos)
+  have hdeg := natDegree_artinSchreier p a
+  have ⟨b, hb2, hb3⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
   refine (associated_of_dvd_of_natDegree_le hb3 (artinSchreier_ne_zero p a) ?_).irreducible hb2
   suffices b.natDegree ∣ (artinSchreier a).natDegree by
     rcases (show b.natDegree = 1 ∨ b.natDegree = p by grind [Nat.dvd_prime hp.elim]) with h | _
