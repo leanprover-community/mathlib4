@@ -89,7 +89,7 @@ protected theorem opow_mul_add {b e x y : Ordinal}
     CNF b (b ^ e * x + y) = (e, x) :: CNF b y := by
   have hb' := hb.ne_bot
   rw [CNF.ne_zero]
-  · rw [log_opow_mul_add hb hx hy, log_eq_zero hxb, add_zero,
+  · rw [log_opow_mul_add hb hx hy, log_eq_zero_of_right hxb, add_zero,
       mul_add_div _ (opow_ne_zero _ hb'), Ordinal.div_eq_zero_of_lt hy, add_zero,
       mul_add_mod_self, mod_eq_of_lt hy]
   · simp_all
@@ -105,7 +105,7 @@ protected theorem of_le_one {b o : Ordinal} (hb : b ≤ 1) (ho : o ≠ 0) : CNF 
   exacts [CNF.zero_left ho, CNF.one_left ho]
 
 protected theorem of_lt {b o : Ordinal} (ho : o ≠ 0) (hb : o < b) : CNF b o = [(0, o)] := by
-  rw [CNF.ne_zero ho, log_eq_zero hb, opow_zero, div_one, mod_one, zero_right]
+  rw [CNF.ne_zero ho, log_eq_zero_of_right hb, opow_zero, div_one, mod_one, zero_right]
 
 /-- Evaluating the Cantor normal form of an ordinal returns the ordinal. -/
 protected theorem foldr (b o : Ordinal) : (CNF b o).foldr (fun p r ↦ b ^ p.1 * p.2 + r) 0 = o := by

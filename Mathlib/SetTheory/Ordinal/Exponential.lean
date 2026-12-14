@@ -295,7 +295,7 @@ def log (b x : Ordinal) : Ordinal :=
   sSup ((b ^ ·) ⁻¹' Iic x)
 
 @[simp]
-theorem log_of_left_le_one {b : Ordinal} (h : b ≤ 1) (x : Ordinal) : log b x = 0 := by
+theorem log_eq_zero_of_left {b : Ordinal} (h : b ≤ 1) (x : Ordinal) : log b x = 0 := by
   obtain rfl | rfl := le_one_iff.1 h
   · apply (csSup_of_not_bddAbove _).trans sSup_empty
     by_contra hb
@@ -303,6 +303,8 @@ theorem log_of_left_le_one {b : Ordinal} (h : b ≤ 1) (x : Ordinal) : log b x =
     simp +contextual [one_le_iff_ne_zero]
   · simp_rw [log, one_opow, preimage_const]
     split_ifs <;> simp
+
+@[deprecated (since := "2026-12-14")] alias log_of_left_le_one := log_eq_zero_of_left
 
 theorem log_zero_left (x : Ordinal) : log 0 x = 0 := by simp
 theorem log_one_left (x : Ordinal) : log 1 x = 0 := by simp
@@ -347,7 +349,7 @@ theorem le_log_of_opow_le {b x c : Ordinal} (hb : 1 < b) (h : b ^ c ≤ x) : c �
 
 theorem opow_le_of_le_log {b x c : Ordinal} (hc : c ≠ 0) (h : c ≤ log b x) : b ^ c ≤ x := by
   obtain hb | hb := le_or_gt b 1
-  · rw [log_of_left_le_one hb] at h
+  · rw [log_eq_zero_of_left hb] at h
     exact (h.not_gt (pos_iff_ne_zero.2 hc)).elim
   · rwa [opow_le_iff_le_log' hb hc]
 
@@ -392,14 +394,26 @@ theorem opow_log_le_self (b : Ordinal) {x : Ordinal} (hx : x ≠ 0) : b ^ log b 
 theorem log_pos {b o : Ordinal} (hb : 1 < b) (ho : o ≠ 0) (hbo : b ≤ o) : 0 < log b o := by
   rwa [← add_one_le_iff, zero_add, ← opow_le_iff_le_log hb ho, opow_one]
 
-theorem log_eq_zero {b o : Ordinal} (hbo : o < b) : log b o = 0 := by
-  rcases eq_or_ne o 0 with (rfl | ho)
+theorem log_eq_zero_of_right {b x : Ordinal} (hbx : x < b) : log b x = 0 := by
+  rcases eq_or_ne x 0 with (rfl | hx)
   · exact log_zero_right b
   rcases le_or_gt b 1 with hb | hb
   · rcases le_one_iff.1 hb with (rfl | rfl)
-    · exact log_zero_left o
-    · exact log_one_left o
-  · rwa [← nonpos_iff_eq_zero, ← lt_add_one_iff, zero_add, ← lt_opow_iff_log_lt hb ho, opow_one]
+    · exact log_zero_left x
+    · exact log_one_left x
+  · rwa [← nonpos_iff_eq_zero, ← lt_add_one_iff, zero_add, ← lt_opow_iff_log_lt hb hx, opow_one]
+
+@[deprecated (since := "2026-12-14")] alias log_eq_zero := log_eq_zero_of_right
+
+@[simp]
+theorem log_eq_zero_iff {b x : Ordinal} : log b x = 0 ↔ b ≤ 1 ∨ x < b := by
+  constructor
+  · by_contra!
+    apply (le_log_of_opow_le (c := 1) this.2.1 (by simpa using this.2.2)).not_gt
+    simpa using this.1
+  · rintro (hb | hb)
+    · exact log_eq_zero_of_left hb x
+    · exact log_eq_zero_of_right hb
 
 @[gcongr, mono]
 theorem log_mono_right (b : Ordinal) {x y : Ordinal} (xy : x ≤ y) : log b x ≤ log b y := by
@@ -408,20 +422,20 @@ theorem log_mono_right (b : Ordinal) {x y : Ordinal} (xy : x ≤ y) : log b x �
   · obtain hb | hb := lt_or_ge 1 b
     · exact (opow_le_iff_le_log hb (hx.bot_lt.trans_le xy).ne').1 <|
         (opow_log_le_self _ hx).trans xy
-    · rw [log_of_left_le_one hb, log_of_left_le_one hb]
+    · rw [log_eq_zero_of_left hb, log_eq_zero_of_left hb]
 
 theorem log_le_self (b x : Ordinal) : log b x ≤ x := by
   obtain rfl | hx := eq_or_ne x 0
   · rw [log_zero_right]
   · obtain hb | hb := lt_or_ge 1 b
     · exact (right_le_opow _ hb).trans (opow_log_le_self b hx)
-    · simp_rw [log_of_left_le_one hb, zero_le]
+    · simp_rw [log_eq_zero_of_left hb, zero_le]
 
 @[simp]
 theorem log_one_right (b : Ordinal) : log b 1 = 0 := by
   obtain hb | hb := lt_or_ge 1 b
-  · exact log_eq_zero hb
-  · exact log_of_left_le_one hb 1
+  · exact log_eq_zero_of_right hb
+  · exact log_eq_zero_of_left hb 1
 
 theorem mod_opow_log_lt_self (b : Ordinal) {o : Ordinal} (ho : o ≠ 0) : o % (b ^ log b o) < o := by
   rcases eq_or_ne b 0 with (rfl | hb)
@@ -491,7 +505,7 @@ theorem add_log_le_log_mul {x y : Ordinal} (b : Ordinal) (hx : x ≠ 0) (hy : y 
   obtain hb | hb := lt_or_ge 1 b
   · rw [← opow_le_iff_le_log hb (mul_ne_zero hx hy), opow_add]
     exact mul_le_mul' (opow_log_le_self b hx) (opow_log_le_self b hy)
-  · simpa only [log_of_left_le_one hb, zero_add] using le_rfl
+  · simpa only [log_eq_zero_of_left hb, zero_add] using le_rfl
 
 @[deprecated opow_mul_lt_opow +typeChanged (since := "2026-06-01")]
 theorem omega0_opow_mul_nat_lt {a b : Ordinal} (h : a < b) (n : ℕ) : ω ^ a * n < ω ^ b :=
@@ -552,7 +566,7 @@ theorem iSup_pow_natCast {o : Ordinal} (ho : 0 < o) : ⨆ n : ℕ, o ^ n = o ^ �
 @[simp, norm_cast]
 lemma natCast_log (m n : ℕ) : ↑(Nat.log m n) = Ordinal.log ↑m ↑n := by
   obtain hm | hm := le_or_gt m 1
-  case inl => rw_mod_cast [Nat.log_of_left_le_one hm, log_of_left_le_one (mod_cast hm)]
+  case inl => rw_mod_cast [Nat.log_of_left_le_one hm, log_eq_zero_of_left (mod_cast hm)]
   obtain rfl | hn := eq_or_ne n 0
   case inl => simp
   rw_mod_cast [eq_comm, log_eq_iff (mod_cast hm) (mod_cast hn), ← Nat.log_eq_iff (.inr ⟨hm, hn⟩)]
