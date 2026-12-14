@@ -17,7 +17,7 @@ set_option doc.verso.suggestions false
 This file establishes many results about the variable sets of a multivariate polynomial.
 
 The _variable set_ of a polynomial $`P \in R[X]` is a `Finset` containing each $`x \in X`
-that appears in a monomial in $`P`.
+that appears in a monomial in `P`.
 
 ## Main declarations
 

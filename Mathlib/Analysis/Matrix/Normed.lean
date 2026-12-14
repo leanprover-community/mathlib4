@@ -261,7 +261,7 @@ end LinfLinf
 
 This section defines the matrix norm $`\|A\|_\infty = \operatorname{sup}_i (\sum_j \|A_{ij}\|)`.
 
-Note that this is equivalent to the operator norm, considering $`A` as a linear map between two
+Note that this is equivalent to the operator norm, considering `A` as a linear map between two
 $`L^\infty` spaces.
 -/
 

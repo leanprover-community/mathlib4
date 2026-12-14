@@ -14,7 +14,7 @@ set_option doc.verso.suggestions false
 /-!
 # Contractions
 
-Given modules $`M, N` over a commutative ring $`R`, this file defines the natural linear maps:
+Given modules `M, N` over a commutative ring `R`, this file defines the natural linear maps:
 $`M^* \otimes M \to R`, $`M \otimes M^* \to R`, and $`M^* \otimes N → Hom(M, N)`, as well as proving
 some basic properties of these maps.
 

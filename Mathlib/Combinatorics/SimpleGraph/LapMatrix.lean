@@ -172,7 +172,7 @@ theorem dotProduct_mulVec_degMatrix [CommSemiring R] (x : V → R) :
 
 variable (R)
 
-/-- Let $`L` be the graph Laplacian and let $`x \in \mathbb{R}`, then
+/-- Let `L` be the graph Laplacian and let $`x \in \mathbb{R}`, then
 $$`x^{\top} L x = \sum_{i \sim j} (x_{i}-x_{j})^{2}`,
 where $`\sim` denotes the adjacency relation -/
 theorem lapMatrix_toLinearMap₂' [Field R] [CharZero R] (x : V → R) :

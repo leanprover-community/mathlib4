@@ -36,7 +36,7 @@ open scoped MatrixGroups
 
 namespace Matrix
 
-/-- Projective general linear group $`PGL(n, R)`
+/-- Projective general linear group `PGL(n, R)`
 defined as the quotient of the general linear group by its center. -/
 def ProjGenLinGroup (n : Type*) [Fintype n] [DecidableEq n] (R : Type*) [CommRing R] : Type _ :=
   GL n R ⧸ Subgroup.center (GL n R)

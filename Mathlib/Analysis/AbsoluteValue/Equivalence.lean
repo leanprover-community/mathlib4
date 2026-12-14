@@ -305,7 +305,7 @@ theorem IsEquiv.log_div_log_pos (h : v.IsEquiv w) {a : F} (ha₀ : a ≠ 0) (ha�
   · exact div_pos (log_pos hwa) (log_pos (h.one_lt_iff.2 hwa))
 
 /--
-If $`v` and $`w` are two real absolute values on a field $`F`, equivalent in the sense that
+If `v` and `w` are two real absolute values on a field `F`, equivalent in the sense that
 $`v(x) \leq v(y)` if and only if $`w(x) \leq w(y)`, then $`\frac{\log (v(a))}{\log (w(a))}` is
 constant for all $`0 \neq a\in F` with $`v(a) \neq 1`.
 -/

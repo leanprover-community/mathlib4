@@ -63,7 +63,7 @@ In this section we will prove that a set `i` whose measure is negative contains 
 is used to prove the Hahn decomposition theorem.
 
 To prove this lemma, we will construct a sequence of measurable sets $`(A_n)_{n \in \mathbb{N}}`,
-such that, for all $`n`, $`s(A_{n + 1})` is close to maximal among subsets of
+such that, for all `n`, $`s(A_{n + 1})` is close to maximal among subsets of
 $`i \setminus \bigcup_{k \le n} A_k`.
 
 This sequence of sets does not necessarily exist. However, if this sequence terminates; that is,

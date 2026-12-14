@@ -14,7 +14,7 @@ set_option doc.verso.suggestions false
 /-!
 # Bases of dual vector spaces
 
-The dual space of an $`R`-module $`M` is the $`R`-module of $`R`-linear maps $`M \to R`.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 This file concerns bases on dual vector spaces.
 
 ## Main definitions
