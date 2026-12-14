@@ -184,7 +184,6 @@ class ConvergesInDegree
     IsIso (X.mapFourδ₂Toδ₁' ⊥ i₁ i₁' i₂ ⊤ bot_le h₁₁'.le
       (by simpa only [← hi₁', ← hi₂, ← hpq, ← hdata.hi₂ n i hi]
         using hdata.monotone_i₂ n (Order.pred_le i)) le_top n₀ n₁ n₂)
-  -- more conditions are needed for the strong convergence
 
 variable (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ)
 
@@ -228,11 +227,8 @@ lemma isIso_mapFourδ₂Toδ₁'_of_gt_of_convergesInDegree
   ConvergesInDegree.isIso_mapFourδ₂Toδ₁'_of_gt X hdata
     n i pq hi hpq i₁ i₁' i₂ hi₁ hi₁' hi₂ h₁₁' n₀ n₁ n₂ hn₁'
 
-variable [X.HasSpectralSequence data]
-
-namespace ConvergesInDegree
-
-end ConvergesInDegree
+noncomputable abbrev reindexFilteredObject : FilteredObject C (α n) :=
+  (X.filteredObject (hdata.deg n)).reindex (hdata.functor n)
 
 @[no_expose]
 noncomputable def grIso (n : σ) (i : α n)
@@ -252,6 +248,8 @@ noncomputable def grIso (n : σ) (i : α n)
           simp [eqToIso, abutmentFiltration]
           rfl))
 
+section
+
 variable [X.ConvergesInDegree hdata n]
 
 noncomputable def pageInfinityIsoOfConvergesInDegree'
@@ -269,9 +267,11 @@ noncomputable def pageInfinityIsoOfConvergesInDegree'
       hdata n i pq hi hpq _ _ _ rfl rfl rfl (by grind) n₀ n₁ n₂ hn₁'
     exact (asIso (X.mapFourδ₂Toδ₁' _ _ _ _ _ _ (by grind) _ _ _ _ _)).symm
 
+variable [X.HasSpectralSequence data]
+
 noncomputable def veryWeaklyConvergesToInDegree :
     (X.spectralSequence data).VeryWeaklyConvergesToInDegree s n
-      ((X.filteredObject (hdata.deg n)).reindex (hdata.functor n)) where
+      (X.reindexFilteredObject hdata n) where
   hasPageInfinityAt := X.hasPageInfinityAt_of_convergesInDegree hdata n
   grIso i pq hi hpq :=
     haveI := X.stationaryAt_of_convergesInDegree hdata n pq (by simp [← hpq])
@@ -284,8 +284,85 @@ noncomputable def veryWeaklyConvergesToInDegree :
         (by rw [← hdata.deg_stripe pq, ← hpq, s.stripe_position])
         (data.i₁ pq) (data.i₂ pq) rfl rfl (by simp)).symm
 
+end
+
+section
+
+open ComposableArrows
+
+class StronglyConvergesInDegree
+    (X : SpectralObject C ι) (hdata : data.CompatibleWithConvergenceStripes s) (n : σ) : Prop
+    extends X.ConvergesInDegree hdata n where
+  exists_isZero_obj_bot_le (X hdata n) : ∃ (i : α n) (hi : ¬ IsMin i),
+    IsZero ((X.H (hdata.deg n)).obj (.mk₁ (homOfLE bot_le : ⊥ ⟶ data.i₁ (s.position n i hi))))
+  isIso_H_map_twoδ₁Toδ₀'_of_lt (X hdata n) (i : α n) (pq : κ)
+      (hi : ¬ IsMin i) (hpq : s.position n i hi = pq)
+      (i₁ i₁' : ι) (hi₁ : data.i₁ pq = i₁) (hi₁' : hdata.i₂ n (Order.pred i) = i₁')
+      (h₁₁' : i₁' < i₁)
+      (n₁ : ℤ) (hn₁' : n₁ = hdata.deg n) :
+      IsIso ((X.H n₁).map (twoδ₂Toδ₁' ⊥ i₁' i₁ bot_le h₁₁'.le))
+  isIso_H_map_twoδ₁Toδ₀'_of_gt (X hdata n) (i : α n) (pq : κ)
+      (hi : ¬ IsMin i) (hpq : s.position n i hi = pq)
+      (i₁ i₁' : ι) (hi₁ : data.i₁ pq = i₁) (hi₁' : hdata.i₂ n (Order.pred i) = i₁')
+      (h₁₁' : i₁ < i₁')
+      (n₁ : ℤ) (hn₁' : n₁ = hdata.deg n) :
+      IsIso ((X.H n₁).map (twoδ₂Toδ₁' ⊥ i₁ i₁' bot_le h₁₁'.le))
+  -- more conditions are required for `exists_isIso_ι_app` below
+
+variable [X.StronglyConvergesInDegree hdata n]
+
+alias exists_isZero_obj_bot_le_of_stronglyConvergesInDegree :=
+  StronglyConvergesInDegree.exists_isZero_obj_bot_le
+
+lemma isIso_H_map_twoδ₂Toδ₁'_of_le_of_stronglyConvergesInDegree
+    (i : α n) (pq : κ)
+    (hi : ¬ IsMin i) (hpq : s.position n i hi = pq)
+    (i₁ i₁' : ι) (hi₁ : data.i₁ pq = i₁) (hi₁' : hdata.i₂ n (Order.pred i) = i₁')
+    (h₁₁' : i₁' ≤ i₁)
+    (n₁ : ℤ) (hn₁' : n₁ = hdata.deg n) :
+    IsIso ((X.H n₁).map (twoδ₂Toδ₁' ⊥ i₁' i₁ bot_le h₁₁')) := by
+  obtain h₁₁' | rfl := h₁₁'.lt_or_eq
+  · exact StronglyConvergesInDegree.isIso_H_map_twoδ₁Toδ₀'_of_lt X hdata n i pq hi hpq i₁ i₁'
+      hi₁ hi₁' h₁₁' n₁ hn₁'
+  · change IsIso ((X.H n₁).map (𝟙 _))
+    infer_instance
+
+lemma isIso_H_map_twoδ₂Toδ₁'_of_ge_of_stronglyConvergesInDegree
+    (i : α n) (pq : κ)
+    (hi : ¬ IsMin i) (hpq : s.position n i hi = pq)
+    (i₁ i₁' : ι) (hi₁ : data.i₁ pq = i₁) (hi₁' : hdata.i₂ n (Order.pred i) = i₁')
+    (h₁₁' : i₁ ≤ i₁')
+    (n₁ : ℤ) (hn₁' : n₁ = hdata.deg n) :
+    IsIso ((X.H n₁).map (twoδ₂Toδ₁' ⊥ i₁ i₁' bot_le h₁₁')) := by
+  obtain h₁₁' | rfl := h₁₁'.lt_or_eq
+  · exact StronglyConvergesInDegree.isIso_H_map_twoδ₁Toδ₀'_of_gt X hdata n i pq hi hpq i₁ i₁'
+      hi₁ hi₁' h₁₁' n₁ hn₁'
+  · change IsIso ((X.H n₁).map (𝟙 _))
+    infer_instance
+
+instance : (X.reindexFilteredObject hdata n).IsBounded where
+  exists_isZero_obj := by
+    obtain ⟨i, hi, h⟩ := X.exists_isZero_obj_bot_le_of_stronglyConvergesInDegree hdata n
+    refine ⟨Order.pred i, X.isZero_opcycles _ _ _ (h.of_iso ?_)⟩
+    by_cases! h' : hdata.i₂ n (Order.pred i) ≤ data.i₁ (s.position n i hi)
+    · have := X.isIso_H_map_twoδ₂Toδ₁'_of_le_of_stronglyConvergesInDegree
+        hdata n i _ hi rfl _ _ rfl rfl h' _ rfl
+      exact (asIso ((X.H (hdata.deg n)).map (twoδ₂Toδ₁' ⊥
+        (hdata.i₂ n (Order.pred i)) (data.i₁ (s.position n i hi)) _ _)))
+    · have := X.isIso_H_map_twoδ₂Toδ₁'_of_ge_of_stronglyConvergesInDegree
+        hdata n i _ hi rfl _ _ rfl rfl h'.le _ rfl
+      exact (asIso ((X.H (hdata.deg n)).map (twoδ₂Toδ₁' ⊥ (data.i₁ (s.position n i hi))
+        (hdata.i₂ n (Order.pred i)) _ _))).symm
+  exists_isIso_ι_app := by
+    sorry
+
+example [Nonempty (α n)] : (X.reindexFilteredObject hdata n).IsStronglyConvergent := by
+  infer_instance
+
+end
+
 instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
-    X.ConvergesInDegree coreE₂CohomologicalCompatibility n where
+    X.StronglyConvergesInDegree coreE₂CohomologicalCompatibility n where
   isIso_mapFourδ₂Toδ₁'_of_lt := by
     intro i pq hi hpq _ _ _ rfl rfl rfl h _ _ _ _ _ _
     have := coreE₂CohomologicalCompatibility.i₂_pred n i pq hpq
@@ -294,9 +371,29 @@ instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
     intro i pq hi hpq _ _ _ rfl rfl rfl h _ _ _ _ _ _
     have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
     grind
+  isIso_H_map_twoδ₁Toδ₀'_of_lt := by
+    intro i pq hi hpq _ _ rfl rfl h
+    have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
+    grind
+  isIso_H_map_twoδ₁Toδ₀'_of_gt := by
+    intro i pq hi hpq _ _ rfl rfl h
+    have := coreE₂CohomologicalCompatibility.i₂_pred n i _ hpq
+    grind
+  exists_isZero_obj_bot_le :=
+    ⟨1, by simp, X.isZero₁_of_isFirstQuadrant _ _ _ (by simp) _⟩
+
+noncomputable example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
+    (X.spectralSequence coreE₂Cohomological).VeryWeaklyConvergesToInDegree
+      SpectralSequence.cohomologicalStripes n
+        (X.reindexFilteredObject coreE₂CohomologicalCompatibility n) :=
+  X.veryWeaklyConvergesToInDegree coreE₂CohomologicalCompatibility n
+
+example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℤ) :
+    (X.reindexFilteredObject coreE₂CohomologicalCompatibility n).IsBounded := by
+  infer_instance
 
 instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℕ) :
-    X.ConvergesInDegree coreE₂CohomologicalNatCompatibility n where
+    X.StronglyConvergesInDegree coreE₂CohomologicalNatCompatibility n where
   isIso_mapFourδ₂Toδ₁'_of_lt := by
     intro i _ hi rfl _ _ _ rfl rfl rfl h n₀ n₁ n₂ hn₀ hn₁ hn₂
     obtain ⟨(_ | _ | i), hi⟩ := i
@@ -311,5 +408,27 @@ instance (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℕ) :
     rintro ⟨(_ | i), _⟩ _ hi rfl _ _ _ rfl rfl rfl h
     · exact (lt_irrefl (0 : EInt) h).elim
     · exact (lt_irrefl (WithBotTop.coe (i : ℤ)) (by rwa [Fin.orderPred_apply] at h)).elim
+  exists_isZero_obj_bot_le := by
+    refine ⟨1, fun h ↦ ?_, isZero₁_of_isFirstQuadrant _ _ _ _ (by simp) _⟩
+    have : (1 : Fin (n + 2)) = 0 := by rwa [isMin_iff_eq_bot] at h
+    simp at this
+  isIso_H_map_twoδ₁Toδ₀'_of_lt := by
+    rintro ⟨(_ | i), _⟩ _ hi rfl _ _ rfl rfl h
+    · simp [bot_eq_zero] at hi
+    · exact (lt_irrefl (WithBotTop.coe (i : ℤ)) (by rwa [Fin.orderPred_apply] at h)).elim
+  isIso_H_map_twoδ₁Toδ₀'_of_gt := by
+    rintro ⟨(_ | i), _⟩ _ hi rfl _ _ rfl rfl h
+    · simp [bot_eq_zero] at hi
+    · exact (lt_irrefl (WithBotTop.coe (i : ℤ)) (by rwa [Fin.orderPred_apply] at h)).elim
+
+noncomputable example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℕ) :
+    (X.spectralSequence coreE₂CohomologicalNat).VeryWeaklyConvergesToInDegree
+      SpectralSequence.cohomologicalStripesNat n
+        (X.reindexFilteredObject coreE₂CohomologicalNatCompatibility n) :=
+  X.veryWeaklyConvergesToInDegree coreE₂CohomologicalNatCompatibility n
+
+example (X : SpectralObject C EInt) [X.IsFirstQuadrant] (n : ℕ) :
+    (X.reindexFilteredObject coreE₂CohomologicalNatCompatibility n).IsBounded := by
+  infer_instance
 
 end CategoryTheory.Abelian.SpectralObject
