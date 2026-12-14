@@ -550,11 +550,9 @@ lemma posDef_E_eight : (E 8).PosDef := by
 
 /-- `E n` is positive definite if and only if `n ≤ 8`. -/
 lemma posDef_E_iff {n : ℕ} : (E n).PosDef ↔ n ≤ 8 := by
-  refine ⟨fun h ↦ ?_, fun hn ↦ ?_⟩
-  · by_contra! hn
-    grind [h.det_pos, E_det]
-  · rw [← E_submatrix_castLE hn]
-    exact posDef_E_eight.submatrix (Fin.castLE_injective hn)
+  refine ⟨fun h ↦ by grind [h.det_pos, E_det], fun hn ↦ ?_⟩
+  rw [← E_submatrix_castLE hn]
+  exact posDef_E_eight.submatrix (Fin.castLE_injective hn)
 
 lemma posDef_E_six : (E 6).PosDef := posDef_E_iff.mpr <| by grind
 lemma posDef_E_seven : (E 7).PosDef := posDef_E_iff.mpr <| by grind
