@@ -476,7 +476,7 @@ theorem optionEquivLeft_coeff_some_coeff_none
     classical
     simp only [Polynomial.coeff_monomial, Finsupp.single_apply, MvPolynomial.coeff_monomial,
       apply_ite, ite_apply, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
-    by_cases hj : j = n
+    by_cases hj : n = j
     · simp [hj]
     · rw [ite_eq_right hj]
       simp only [ite_eq_right_iff]
@@ -655,7 +655,7 @@ theorem finSuccEquiv_coeff_coeff (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (
       Polynomial.coeff_C_mul, coeff_C_mul, coeff_monomial, Fin.prod_univ_succ, Fin.cases_zero,
       Fin.cases_succ, ← _root_.map_prod, ← map_pow, Function.comp_apply]
     rw [← mul_boole, mul_comm (Polynomial.X ^ j 0), Polynomial.coeff_C_mul_X_pow]; congr 1
-    obtain rfl | hjmi := eq_or_ne j (m.cons i)
+    obtain rfl | hjmi := eq_or_ne (m.cons i) j
     · simpa only [cons_zero, cons_succ, ite_eq_left rfl, monomial_eq, C_1, one_mul,
         Finsupp.prod_pow] using! coeff_monomial m m (1 : R)
     · simp only [hjmi, ite_false]
@@ -667,7 +667,7 @@ theorem finSuccEquiv_coeff_coeff (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (
         rw [cons_tail] at hjmi
         contradiction
       simpa only [monomial_eq, C_1, one_mul, Finsupp.prod_pow, tail_apply,
-        ite_eq_right hmj.symm] using! coeff_monomial m j.tail (1 : R)
+        ite_eq_right hmj] using! coeff_monomial m j.tail (1 : R)
 
 theorem eval_eq_eval_mv_eval' (s : Fin n → R) (y : R) (f : MvPolynomial (Fin (n + 1)) R) :
     eval (Fin.cons y s : Fin (n + 1) → R) f =

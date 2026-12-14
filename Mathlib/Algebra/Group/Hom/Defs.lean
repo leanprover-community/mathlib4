@@ -692,6 +692,17 @@ theorem MonoidHom.copy_eq {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M �
     (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
+/-- A function `f : M → N` as a `OneHom` by setting its value at `1` to `1`. -/
+@[to_additive /-- A function `f : M → N` as a `ZeroHom` by setting its value at `0` to `0`. -/]
+def OneHom.ofFun [One M] [One N] [DecidableEq M] (f : M → N) : OneHom M N where
+  toFun := Function.update f 1 1
+  map_one' := Function.update_self ..
+
+@[to_additive (attr := simp)]
+theorem OneHom.coe_ofFun [One M] [One N] [DecidableEq M] (f : M → N) :
+    ⇑(OneHom.ofFun f) = Function.update f 1 1 :=
+  rfl
+
 @[to_additive]
 protected theorem OneHom.map_one [One M] [One N] (f : OneHom M N) : f 1 = 1 :=
   f.map_one'
@@ -1036,6 +1047,10 @@ instance [One M] [One N] : One (OneHom M N) := ⟨⟨fun _ => 1, rfl⟩⟩
 
 @[to_additive]
 instance [One M] [One N] : IsOneApply (OneHom M N) where
+
+@[to_additive (attr := simp)]
+theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
+  DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
 
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
