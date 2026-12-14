@@ -121,6 +121,12 @@ theorem gaussSum_add_of_dvd {k : ℤ} (hk : (n : ℤ) ∣ k) (a : ℤ) :
 theorem gaussSum_congr {a b : ℤ} (h : a ≡ b [ZMOD n]) : 𝓖 n L P hζ a = 𝓖 n L P hζ b := by
   rw [← gaussSum_add_of_dvd h.dvd a, add_sub_cancel]
 
+theorem gaussSum_mul_congr {m d : ℕ} (hmd : n = m * d) {a b : ℤ} (h : (a : ZMod m) = b) :
+    𝓖 n L P hζ (d * a) = 𝓖 n L P hζ (d * b) := by
+  refine gaussSum_congr ?_
+  rw [hmd, Nat.cast_mul, mul_comm]
+  exact ((ZMod.intCast_eq_intCast_iff _ _ _).mp h).mul_left'
+
 variable [NeZero n] [IsCyclotomicExtension {n} ℚ K]
 
 theorem gaussSum_mem_span_zeta_sub_one (a : ℤ) (ha : ¬ (n : ℤ) ∣ a) :
@@ -400,6 +406,26 @@ theorem galToZModUnits_apply_algebraMap_of_pow_eq (σ : Gal(L/F)) {η : K} (hη 
   galToZModUnits_apply_of_pow_eq p σ <|
     (map_pow _ η n).symm.trans <| (congr_arg _ hη).trans (map_one _)
 
+open IsCyclotomicExtension IsCyclotomicExtension.Rat in
+theorem galToZModUnits_eq_unitsMap_galEquivZMod (σ : Gal(L/F)) :
+    galToZModUnits p n F L σ =
+      ZMod.unitsMap (dvd_mul_left n p) (galEquivZMod (p * n) L (σ.restrictScalars ℚ)) := by
+  have := isCyclotomicExtension_of_coprime p n F L
+  have h := zeta_spec n F L
+  refine Units.ext_iff.mpr <| (apply_eq_pow_iff_autEquivPow_eq _ h).mp ?_
+  rw [← AlgEquiv.restrictScalars_apply ℚ, galEquivZMod_apply_of_pow_eq (p * n) L _
+    (by rw [mul_comm, pow_mul, h.pow_eq_one, one_pow]), ZMod.unitsMap_val, ← ZMod.natCast_val,
+    ZMod.val_natCast, pow_eq_pow_mod _ h.pow_eq_one]
+
+open IsCyclotomicExtension IsCyclotomicExtension.Rat in
+theorem galEquivZMod_restrictNormal_eq_unitsMap_galToZModUnits {m : ℕ} [NeZero m] (h : m ∣ n)
+    {k : Type*} [Field k] [NumberField k] [IsCyclotomicExtension {m} ℚ k] [Algebra k L]
+    [IsGalois ℚ k] (σ : Gal(L/F)) :
+    galEquivZMod m k ((σ.restrictScalars ℚ).restrictNormal k) =
+      ZMod.unitsMap h (galToZModUnits p n F L σ) := by
+  rw [galToZModUnits_eq_unitsMap_galEquivZMod, ZMod.unitsMap_unitsMap]
+  exact galEquivZMod_restrictNormal_apply (p * n) L k _ _
+
 theorem smul_teichmuller_zpow_apply_eq_mul_galToZModUnits (σ : Gal(L/F)) (a : ℤ)
     (x : 𝓞 K ⧸ P) :
     σ • (MulChar.teichmuller P n ^ (-a)).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x =
@@ -462,6 +488,11 @@ theorem valGauss_congr {a b : ℤ} (h : a ≡ b [ZMOD n]) :
     valGauss n P 𝓟 hζ a = valGauss n P 𝓟 hζ b := by
   obtain ⟨k, rfl⟩ := Int.modEq_iff_add_fac.mp h
   rw [valGauss, valGauss, gaussSum_add_of_dvd (dvd_mul_right _ _)]
+
+omit [NumberField L] [NumberField F] in
+theorem valGauss_mul_congr {m d : ℕ} (hmd : n = m * d) {a b : ℤ} (h : (a : ZMod m) = b) :
+    valGauss n P 𝓟 hζ (d * a) = valGauss n P 𝓟 hζ (d * b) := by
+  rw [valGauss, valGauss, gaussSum_mul_congr hmd h]
 
 end ValGauss
 
@@ -764,15 +795,10 @@ theorem smul_gaussSum_eq_self [NeZero p] [Fact (n.Coprime p)] (hmd : n = m * d)
     {E : Type*} [Field E] [CharZero E] [Algebra E L] [IsCyclotomicExtension {m * p} ℚ E]
     [Algebra F E] [IsScalarTower F E L] (τ : Gal(L/E)) :
     τ • 𝓖 n L P hζ d = 𝓖 n L P hζ d := by
-  suffices d * (galToZModUnits p n F L (AlgEquiv.restrictScalars F τ)).val.val ≡
-      d * 1 [ZMOD n] by
-    change τ.restrictScalars F • 𝓖 n L P hζ d = 𝓖 n L P hζ d
-    rw [smul_gaussSum_eq_mul_galToZModUnits]
-    exact gaussSum_congr (by rwa [mul_one] at this)
-  convert_to Int.ModEq (d * m) _ _
-  · rw [← Nat.cast_mul, mul_comm, hmd]
-  refine Int.ModEq.mul_left' ?_
-  rw [← Nat.cast_one, Int.natCast_modEq_iff]
+  change τ.restrictScalars F • 𝓖 n L P hζ d = 𝓖 n L P hζ d
+  rw [smul_gaussSum_eq_mul_galToZModUnits]
+  refine (gaussSum_mul_congr hmd (b := 1) ?_).trans (by rw [mul_one])
+  rw [Int.cast_natCast, Int.cast_one, ← Nat.cast_one, ZMod.natCast_eq_natCast_iff]
   refine modEq_one_of_apply_eq_pow p hmd E (algebraMap K L (zeta n ℚ K)) ?_ τ _ ?_
   · exact (zeta_spec n ℚ K).map_of_injective <| FaithfulSMul.algebraMap_injective K L
   · rw [← galToZModUnits_apply_algebraMap_of_pow_eq p _ (zeta_spec n ℚ K).pow_eq_one,
@@ -943,24 +969,6 @@ variable {m f} [hp : Fact p.Prime] [IsCyclotomicExtension {p} ℚ F]
 
 variable {P 𝓟 hζ 𝔭}
 
-/-- The automorphism of `k` given by the image of `galToZModUnits τ` in `(ZMod m)ˣ` is the
-restriction of `τ` to `k`. -/
-theorem galEquivZMod_symm_unitsMap_galToZModUnits [NeZero m] [NeZero f] [Normal ℚ k]
-    (h : m ∣ p ^ f - 1) (τ : Gal(L/F)) :
-    (galEquivZMod m k).symm (ZMod.unitsMap h (galToZModUnits p (p ^ f - 1) F L τ)) =
-      (τ.restrictScalars ℚ).restrictNormal k := by
-  have hη := IsCyclotomicExtension.zeta_spec m ℚ k
-  have hη_order : orderOf ((algebraMap k L) (IsCyclotomicExtension.zeta m ℚ k)) = m :=
-    (hη.map_of_injective (algebraMap k L).injective).eq_orderOf.symm
-  rw [MulEquiv.symm_apply_eq, eq_comm, Units.ext_iff,
-    ← IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq hη]
-  apply FaithfulSMul.algebraMap_injective k L
-  rw [AlgEquiv.restrictNormal_commutes, AlgEquiv.restrictScalars_apply,
-    galToZModUnits_apply_of_pow_eq p _
-      (orderOf_dvd_iff_pow_eq_one.mp ((dvd_of_eq hη_order).trans h)), map_pow,
-    IsOfFinOrder.pow_inj_mod (orderOf_ne_zero_iff.mp (by grind [NeZero.ne m])), hη_order,
-    ← ZMod.natCast_eq_natCast_iff', ZMod.unitsMap_val, ZMod.natCast_val, ZMod.natCast_zmod_val]
-
 variable [NeZero f] [CharP (𝓞 K ⧸ P) p]
 
 theorem mul_valGauss_eq_mul_sum [Fact (Odd p)]
@@ -998,17 +1006,17 @@ theorem mul_valGauss_eq [Fact (Odd p)] (hmf : orderOf (p : ZMod m) = f) (hmd : p
     with a_def
   have ha : (galEquivZMod m k).symm a⁻¹ • 𝔭 = 𝔮 := by
     rw [a_def, map_inv, map_inv, map_inv, map_inv, inv_inv,
-      galEquivZMod_symm_unitsMap_galToZModUnits]
+      ← galEquivZMod_restrictNormal_eq_unitsMap_galToZModUnits p (k := k),
+      MulEquiv.symm_apply_apply]
     exact restrictNormal_smul_eq hτ
-  rw [← hτ, valGauss_smul, valGauss_congr (b := d * a.val.val), mul_valGauss_eq_mul_sum hmd,
+  rw [← hτ, valGauss_smul, valGauss_mul_congr hmd (b := a.val.val)
+    (by simp [a_def, ZMod.unitsMap_val, -map_inv]), mul_valGauss_eq_mul_sum hmd,
     sum_equivUnits hp' hmf ha, Finset.sum_range]
   · refine congr_arg ((p - 1) * ·) <| Finset.sum_congr rfl fun i _ ↦ ?_
     rw [ZMod.val_mul, ← Nat.cast_pow, ZMod.val_natCast, Nat.mul_mod_mod]
   · rw [show p ^ f - 2 = p ^ f - 1 - 1 by lia, Nat.le_sub_one_iff_lt (NeZero.pos _), hmd,
       mul_comm m, Nat.mul_lt_mul_left hd]
     exact ZMod.val_lt _
-  · rw [congr_arg ((↑) : ℕ → ℤ) hmd, Nat.cast_mul, mul_comm (m : ℤ), ZMod.unitsMap_val]
-    exact Int.ModEq.mul_left' <| (ZMod.intCast_eq_intCast_iff _ _ m).mp <| by simp
 
 variable {P hζ}
 

@@ -96,6 +96,11 @@ theorem ZMod.orderOf_pow_sub_one (a k : ℕ) (ha : 1 < a) :
   exact Nat.dvd_antisymm (orderOf_dvd_iff_pow_eq_one.mpr ((key k).mpr dvd_rfl))
     ((key _).mp (pow_orderOf_eq_one _))
 
+@[simp]
+theorem ZMod.unitsMap_unitsMap {n m d : ℕ} (hm : n ∣ m) (hd : m ∣ d) (a : (ZMod d)ˣ) :
+    unitsMap hm (unitsMap hd a) = unitsMap (hm.trans hd) a :=
+  DFunLike.congr_fun (unitsMap_comp hm hd) a
+
 namespace FiniteField
 
 open Finset
