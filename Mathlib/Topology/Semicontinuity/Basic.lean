@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.Semicontinuity.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lower and Upper Semicontinuity
 
@@ -48,8 +51,8 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Closed_convex_function>
-* <https://en.wikipedia.org/wiki/Semi-continuity>
+* {url}`https://en.wikipedia.org/wiki/Closed_convex_function`
+* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
 
 In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : α → β → Prop`:
 
