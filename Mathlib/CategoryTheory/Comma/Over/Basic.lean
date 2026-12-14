@@ -360,18 +360,19 @@ lemma mkIdTerminal_from_left (Y : Over X) : (mkIdTerminal.from Y).left = Y.hom :
 @[to_dual]
 instance forget_faithful : (forget X).Faithful where
 
--- TODO: Show the converse holds if `T` has binary products.
+
 /--
-If `k.left` is an epimorphism, then `k` is an epimorphism. In other words, `Over.forget X` reflects
-epimorphisms.
+If `k.left` is an epimorphism, then `k` is an epimorphism. 
+In other words, `Over.forget X` reflects epimorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
-`CategoryTheory.Over.epi_left_of_epi`.
+`CategoryTheory.Over.epi_left_of_epi` (pushouts) and
+`CategoryTheory.Over.epi_left_of_epi_of_hasBinaryProducts` (binary products).
 -/
 @[to_dual
-/-- If `k.right` is a monomorphism, then `k` is a monomorphism. In other words, `Under.forget X`
-reflects monomorphisms.
+/-- If `k.right` is a monomorphism, then `k` is a monomorphism. In other words, `Under.forget X` reflects monomorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
-`CategoryTheory.Under.mono_right_of_mono`.
+`CategoryTheory.Under.mono_right_of_mono` (pullbacks) and
+`CategoryTheory.Under.mono_right_of_mono_of_hasBinaryCoproducts` (binary coproducts).
 -/]
 theorem epi_of_epi_left {f g : Over X} (k : f ⟶ g) [hk : Epi k.left] : Epi k :=
   (forget X).epi_of_epi_map hk

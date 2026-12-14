@@ -177,6 +177,21 @@ instance : (star X).IsRightAdjoint := ⟨_, ⟨forgetAdjStar X⟩⟩
 `Over.forget X` is equivalent to the existence of each binary product `X ⨯ -`. -/
 instance : (forget X).IsLeftAdjoint := ⟨_, ⟨forgetAdjStar X⟩⟩
 
+variable {X} in
+/-- If `C` has binary products and `k` is an epimorphism in `Over X`, then `k.left` is an
+epimorphism. This holds because `Over.forget X` is a left adjoint (of `Over.star X`), and left
+adjoints preserve epimorphisms.
+See also `Over.epi_left_of_epi`, which assumes that `C` has pushouts instead. -/
+theorem epi_left_of_epi_of_hasBinaryProducts {f g : Over X} (k : f ⟶ g) [Epi k] : Epi k.left :=
+  (forget X).map_epi k
+
+variable {X} in
+/-- If `C` has binary products, a morphism `k` in `Over X` is an epimorphism if and only if
+`k.left` is an epimorphism. -/
+theorem epi_iff_epi_left_of_hasBinaryProducts {f g : Over X} (k : f ⟶ g) :
+    Epi k ↔ Epi k.left :=
+  ⟨fun _ ↦ epi_left_of_epi_of_hasBinaryProducts k, fun _ ↦ epi_of_epi_left k⟩
+
 set_option backward.isDefEq.respectTransparency false in
 /-- Lifting to over `Y` and pulling back along `X ⟶ Y` is the same as lifting to over `X`. -/
 @[simps!]
@@ -302,7 +317,24 @@ instance : (costar X).IsLeftAdjoint := ⟨_, ⟨costarAdjForget X⟩⟩
 
 /-- Note that the binary coproducts assumption is necessary: the existence of a left adjoint to
 `Under.forget X` is equivalent to the existence of each binary coproduct `X ⨿ -`. -/
+
 instance : (forget X).IsRightAdjoint := ⟨_, ⟨costarAdjForget X⟩⟩
+
+variable {X} in
+/-- If `C` has binary coproducts and `k` is a monomorphism in `Under X`, then `k.right` is a
+monomorphism. This holds because `Under.forget X` is a right adjoint (of `Under.costar X`), and
+right adjoints preserve monomorphisms.
+See also `Under.mono_right_of_mono`, which assumes that `C` has pullbacks instead. -/
+theorem mono_right_of_mono_of_hasBinaryCoproducts {f g : Under X} (k : f ⟶ g) [Mono k] :
+    Mono k.right :=
+  (forget X).map_mono k
+
+variable {X} in
+/-- If `C` has binary coproducts, a morphism `k` in `Under X` is a monomorphism if and only if
+`k.right` is a monomorphism. -/
+theorem mono_iff_mono_right_of_hasBinaryCoproducts {f g : Under X} (k : f ⟶ g) :
+    Mono k ↔ Mono k.right :=
+  ⟨fun _ ↦ mono_right_of_mono_of_hasBinaryCoproducts k, fun _ ↦ mono_of_mono_right k⟩
 
 end HasBinaryCoproducts
 end Under
