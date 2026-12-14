@@ -43,9 +43,8 @@ field, for `QuadraticAlgebra K a b` to be a field.
 
 ## Implementation notes
 
-Over a field with `2 ≠ 0`, an instance derives `Fact (∀ r, r ^ 2 ≠ a + b * r)` from
-`Fact (¬ IsSquare (discr a b))`, so that the `Field` instance on `QuadraticAlgebra K a b` is
-inferred from the non-squareness of the discriminant alone.
+Over a field with `2 ≠ 0`, the `Field` instance on `QuadraticAlgebra K a b` is inferred from
+`[Fact (¬ IsSquare (discr a b))]`.
 -/
 
 public section
@@ -275,8 +274,7 @@ theorem isField_iff_not_isSquare_discr [NeZero (2 : K)] {a b : K} :
   have : Fact (¬ IsSquare (discr a b)) := ⟨h⟩
   exact Field.toIsField (QuadraticAlgebra K a b)
 
--- The general bridge makes the `Field` instance inferable from `¬ IsSquare (discr a b)`
--- if `2 ≠ 0` in the field.
+-- The `Field` instance is inferred from `¬ IsSquare (discr a b)` if `2 ≠ 0` in the field.
 example {a b : ℚ} [Fact (¬ IsSquare (discr a b))] : Field (QuadraticAlgebra ℚ a b) := inferInstance
 
 end field

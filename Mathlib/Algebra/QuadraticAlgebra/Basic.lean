@@ -39,17 +39,13 @@ We prove:
   `w : QuadraticAlgebra R a b` isn't a zero divisor iff
   `w.norm` isn't a zero divisor in `R`.
 
-* If `K` is a field, and `∀ r, r ^ 2 ≠ a + b * r`, then `QuadraticAlgebra K a b` is a field.
-
 ## Implementation notes
 
-The `Field` instance on `QuadraticAlgebra K a b` takes the condition that `X ^ 2 - b * X - a` has
-no root as an instance argument `[Fact (∀ r, r ^ 2 ≠ a + b * r)]`, since instance search cannot
-deduce it. When `b = 0`, it is also inferred from `[Fact (¬ IsSquare a)]`, and over a field
-with `2 ≠ 0`, from `[Fact (¬ IsSquare (discr a b))]`
-(see `Mathlib.Algebra.QuadraticAlgebra.Discriminant`). If this condition follows from the other
-hypotheses of a result, then the result should provide the `Fact` with a `haveI` in its statement
-rather than take it as an instance argument.
+If `K` is a field, then `QuadraticAlgebra K a b` is a field if and only if `X ^ 2 - b * X - a` has
+no root in `K`. The `Field` instance takes this condition as `[Fact (∀ r, r ^ 2 ≠ a + b * r)]`,
+which is inferred from `[Fact (¬ IsSquare a)]` when `b = 0`. (In
+`Mathlib/Algebra/QuadraticAlgebra/Discriminant.lean`, it is also inferred from
+`[Fact (¬ IsSquare (discr a b))]` when `2 ≠ 0` in `K`.)
 -/
 
 @[expose] public section
