@@ -218,6 +218,8 @@ theorem CStarAlgebra.mem_extremePoints_unitClosedBall_iff {x : A} :
       add_le_add (hc h1) (hc h2)
     _ = p + p + (star (w * p) * (w * p) + star (w * p) * (w * p)) := by
       simp only [add_mul, sub_mul, hvp, star_add, star_sub, mul_add, mul_sub]
+      grind
+  rw [ge_iff_le, add_le_iff_nonpos_right] at this
   rw [← star_mul_self_eq_zero]
   refine le_antisymm ?_ (star_mul_self_nonneg _)
   grw [← this, le_add_iff_nonneg_right, star_mul_self_nonneg]
