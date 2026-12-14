@@ -106,6 +106,22 @@ theorem exists_lt_apply_of_mem_periodicPts [LinearOrder α]
     ∃ b ∈ periodicOrbit f x, b < f b :=
   exists_apply_lt_of_mem_periodicPts (α := αᵒᵈ) hx hnfix
 
+/-- An orbit that visits a finite set infinitely often reaches a periodic point in that set. -/
+theorem exists_iterate_mem_inter_periodicPts_of_infinite_preimage {s : Set α}
+    (hs : s.Finite) (h : ((f^[·] x) ⁻¹' s).Infinite) :
+    ∃ n, f^[n] x ∈ s ∩ periodicPts f := by
+  by_contra hnone
+  refine h (hs.preimage ?_)
+  intro i hi j hj hij
+  have mem_periodic {m n : ℕ} (hmn : m < n) (heq : f^[m] x = f^[n] x) :
+      f^[m] x ∈ periodicPts f := by
+    refine mk_mem_periodicPts (Nat.sub_pos_of_lt hmn) ?_
+    change f^[n - m] (f^[m] x) = f^[m] x
+    rw [← iterate_add_apply, Nat.sub_add_cancel hmn.le, ← heq]
+  exact le_antisymm
+    (le_of_not_gt fun hlt ↦ hnone ⟨j, hj, mem_periodic hlt hij.symm⟩)
+    (le_of_not_gt fun hlt ↦ hnone ⟨i, hi, mem_periodic hlt hij⟩)
+
 section Fintype
 
 open Fintype
