@@ -57,7 +57,8 @@ theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
     traceAux R b f = Matrix.trace (LinearMap.toMatrix b b f) :=
   rfl
 
-/-- The `Matrix.trace` of a linear map is independent of basis. -/
+/-- The `Matrix.trace` of a linear map is independent of basis. For the corresponding equivalence of
+linear maps see `LinearMap.traceLinearMap_comp_toMatrix_eq`. -/
 theorem trace_toMatrix_eq_trace_toMatrix (f : M →ₗ[R] M) :
     (toMatrix b b f).trace = (toMatrix c c f).trace := by
   trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
