@@ -9,6 +9,9 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order homomorphisms
 
@@ -236,7 +239,7 @@ protected theorem monotone (f : α →o β) : Monotone f :=
 protected theorem mono (f : α →o β) : Monotone f :=
   f.monotone
 
-/-- See Note [custom simps projection]. We give this manually so that we use `toFun` as the
+/-- See {library_note}`custom simps projection`. We give this manually so that we use `toFun` as the
 projection directly instead. -/
 def Simps.coe (f : α →o β) : α → β := f
 
@@ -590,8 +593,7 @@ abbrev id : α ↪o α :=
   RelEmbedding.refl (· ≤ ·)
 
 @[simp]
-theorem coe_id : ⇑(id α) = _root_.id :=
-  rfl
+theorem coe_id : ⇑(id α) = _root_.id := rfl
 
 @[simp]
 theorem id_toEmbedding : (id α).toEmbedding = Function.Embedding.refl α :=
@@ -667,8 +669,7 @@ protected theorem wellFoundedLT [i : WellFoundedLT β] (f : α ↪o β) : WellFo
   f.wellFounded i
 
 /-- To define an order embedding from a partial order to a preorder it suffices to give a function
-together with a proof that it satisfies `f a ≤ f b ↔ a ≤ b`.
--/
+together with a proof that it satisfies `f a ≤ f b ↔ a ≤ b`. -/
 @[to_dual self]
 def ofMapLEIff {α β} [PartialOrder α] [Preorder β] (f : α → β) (hf : ∀ a b, f a ≤ f b ↔ a ≤ b) :
     α ↪o β :=
