@@ -369,7 +369,7 @@ The converse does not hold without additional assumptions on the underlying cate
 `CategoryTheory.Over.epi_left_of_epi_of_hasBinaryProducts` (binary products).
 -/
 @[to_dual
-/-- If `k.right` is a monomorphism, then `k` is a monomorphism. 
+/-- If `k.right` is a monomorphism, then `k` is a monomorphism.
 In other words `Under.forget X` reflects monomorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
 `CategoryTheory.Under.mono_right_of_mono` (pullbacks) and
