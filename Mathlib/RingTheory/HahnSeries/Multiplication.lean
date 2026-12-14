@@ -251,17 +251,6 @@ instance instBaseModule : Module R (HahnModule Γ R V) where
   add_smul a b x := by ext; simp [add_smul]
   zero_smul x := by ext; simp
 
-/-- The isomorphism between HahnSeries and HahnModules, as a linear map. -/
-@[simps]
-def lof (R : Type*) {V} [Semiring R] [AddCommMonoid V] [Module R V] :
-    HahnSeries Γ V ≃ₗ[R] HahnModule Γ R V where
-  toFun := of R
-  map_add' := of_add
-  map_smul' := of_smul
-  invFun := (of R).symm
-  left_inv := congrFun rfl
-  right_inv := congrFun rfl
-
 end Module
 
 end BaseStructure
