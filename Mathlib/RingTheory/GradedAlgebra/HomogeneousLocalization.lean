@@ -763,7 +763,6 @@ set_option backward.isDefEq.respectTransparency.types false in
   obtain ⟨⟨i, x, s, hs⟩, rfl⟩ := x.mk_surjective
   simp [localRingHom, map_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsLocalHom (localRingHom f I J hIJ) where
   map_nonunit x hx := by
     rw [← isUnit_iff_isUnit_val] at hx ⊢

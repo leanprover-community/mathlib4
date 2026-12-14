@@ -38,7 +38,7 @@ namespace Mathlib.Tactic.Module
 
 @[expose] section
 
-/-! ### Theory of lists of pairs (scalar, vector)
+/-! ## Theory of lists of pairs (scalar, vector)
 
 This section contains the lemmas which are orchestrated by the `match_scalars` and `module` tactics
 to prove goals in modules.  The basic object which these lemmas concern is `NF R M`, a type synonym
@@ -240,7 +240,7 @@ end
 meta section
 variable {u v : Level}
 
-/-! ### Lists of expressions representing scalars and vectors, and operations on such lists -/
+/-! ## Lists of expressions representing scalars and vectors, and operations on such lists -/
 
 /-- Basic meta-code "normal form" object of the `match_scalars` and `module` tactics: a type synonym
 for a list of ordered triples comprising expressions representing terms of two types `R` and `M`
@@ -417,7 +417,7 @@ def matchRings (l₁ : qNF R₁ M) (l₂ : qNF R₂ M) (r : Q($R₂)) (x : Q($M)
 
 end qNF
 
-/-! ### Core of the `module` tactic -/
+/-! ## Core of the `module` tactic -/
 
 variable {M : Q(Type v)}
 

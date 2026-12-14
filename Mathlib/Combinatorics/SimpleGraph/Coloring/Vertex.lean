@@ -12,6 +12,9 @@ public import Mathlib.Order.Setoid.Partition
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Graph Coloring
 
@@ -41,8 +44,8 @@ the colors.
 ## TODO
 
   * Gather material from:
-    * https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean
-    * https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean
+    * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
+    * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
 
   * Trees
 

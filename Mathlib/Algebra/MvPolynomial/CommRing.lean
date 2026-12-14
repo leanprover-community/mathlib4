@@ -87,7 +87,7 @@ theorem notMem_support_sub_monomial_sub_monomial (d d' : σ →₀ ℕ) (c : R)
     (hdd' : d ≠ d') (hc : p.coeff d = c) :
     d ∉ (p - (monomial d c - monomial d' c)).support := by
   classical
-  simp [hdd'.symm, hc]
+  simp [hdd', hc]
 
 /-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p` and `d ≠ d'`,
 leaves the support inside `p.support.erase d ∪ {d'}`. -/

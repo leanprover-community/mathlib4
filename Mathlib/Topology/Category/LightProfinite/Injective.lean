@@ -11,6 +11,9 @@ public import Mathlib.Topology.Category.LightProfinite.AsLimit
 import Mathlib.CategoryTheory.Functor.OfSequence
 import Mathlib.Topology.Category.CompHausLike.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Injectivity of light profinite spaces
 
@@ -30,8 +33,8 @@ category `LightProfinite`. The proof uses an inductive extension argument along 
 
 ## References
 
-* <https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5>
-* <https://www.youtube.com/watch?v=_4G582SIo28&t=3187s>
+* {url}`https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5`
+* {url}`https://www.youtube.com/watch?v=_4G582SIo28&t=3187s`
 -/
 
 public section
