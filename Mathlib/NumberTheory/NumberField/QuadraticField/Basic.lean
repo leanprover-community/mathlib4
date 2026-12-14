@@ -77,7 +77,7 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
     Algebra.IsQuadraticExtension.exists_algEquiv_quadraticAlgebra (R := ℤ) (A := 𝓞 K)
   rw [discr_eq_quadraticAlgebra_discr f.toRingEquiv, ← QuadraticAlgebra.discr_intCast]
   exact ⟨(IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv).toRatAlgEquiv.trans
-    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b rfl)⟩
+    (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b)⟩
 
 /-- The square root of `discr K` lies in `K`. -/
 theorem exists_sq_eq_discr : ∃ x : K, x ^ 2 = discr K := by

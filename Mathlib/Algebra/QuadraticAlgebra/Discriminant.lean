@@ -122,7 +122,7 @@ theorem discr_eq_im_sq_mul_discr (hf : Function.Injective f) :
 
 /-- If `2` is a unit and `discr a b = d`, then `QuadraticAlgebra R a b` is isomorphic to the
 standard form `QuadraticAlgebra R d 0`. -/
-def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d) :
+def algEquivDiscrZero [Invertible (2 : R)] (a b : R) {d : R} (h : discr a b = d := by rfl) :
     QuadraticAlgebra R a b ≃ₐ[R] QuadraticAlgebra R d 0 :=
   (changeGeneratorEquiv a b (unitOfInvertible (2 : R)) (-b)
     (by grind [discr_def, val_unitOfInvertible]) (by grind [val_unitOfInvertible])).symm
