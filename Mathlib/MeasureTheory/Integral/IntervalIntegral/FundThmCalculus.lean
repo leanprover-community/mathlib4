@@ -20,8 +20,7 @@ set_option doc.verso.suggestions false
 # Fundamental Theorem of Calculus
 
 We prove various versions of the
-fundamental theorem of calculus
-({url}`https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus`)
+[fundamental theorem of calculus](https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus)
 for interval integrals in `ℝ`.
 
 Recall that its first version states that the function `(u, v) ↦ ∫ x in u..v, f x` has derivative

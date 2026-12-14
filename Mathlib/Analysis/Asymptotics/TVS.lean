@@ -46,8 +46,7 @@ from normed vector spaces to topological vector spaces.
 The definitions are motivated by
 {url}`https://en.wikipedia.org/wiki/Fr%C3%A9chet_derivative#Generalization_to_topological_vector_spaces`
 but the definition there doesn't work for topological vector spaces over general normed fields.
-This Zulip discussion
-({url}`https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/generalizing.20deriv.20to.20TVS`)
+[This Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/generalizing.20deriv.20to.20TVS)
 led to the current choice of the definition of `Asymptotics.IsLittleOTVS`,
 and `Asymptotics.IsBigOTVS` was defined in a similar manner.
 

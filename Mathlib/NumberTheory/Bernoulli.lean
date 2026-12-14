@@ -42,8 +42,8 @@ $$`\sum B_n\frac{t^n}{n!}=\frac{t}{1-e^{-t}}`
 although that happens to not be the definition in mathlib (this is an _implementation
 detail_ and need not concern the mathematician).
 
-Note that $`B_1=-1/2`, meaning that we are using the $`B_n^-` from Wikipedia,
-{url}`https://en.wikipedia.org/wiki/Bernoulli_number`.
+Note that $`B_1=-1/2`, meaning that we are using the $`B_n^-` of
+[from Wikipedia](https://en.wikipedia.org/wiki/Bernoulli_number).
 
 ## Implementation detail
 

@@ -58,8 +58,9 @@ Sum of iterated derivatives of a polynomial, as a linear map
 
 This definition does not allow different weights for the derivatives. It is likely that it could be
 extended to allow them, but this was not needed for the initial use case (the integration by parts
-of the integral $`I_i` in the Lindemann-Weierstrass theorem,
-{url}`https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem`).
+of the integral $`I_i` in the
+[Lindemann-Weierstrass](https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem)
+theorem).
 -/
 noncomputable def sumIDeriv : R[X] →ₗ[R] R[X] :=
   Finsupp.lsum ℕ (fun _ ↦ LinearMap.id) ∘ₗ derivativeFinsupp

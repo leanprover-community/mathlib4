@@ -24,7 +24,7 @@ times.
 * `Nat.Partition.card_restricted_eq_card_countRestricted`: Glaisher's theorem.
 * `Nat.Partition.card_odds_eq_card_distincts`: Euler's partition theorem, a special case
   of Glaisher's theorem when `m = 2`. This is also Theorem 45 from the
-  100 Theorems List ({url}`https://www.cs.ru.nl/~freek/100/`).
+  [100 Theorems List](https://www.cs.ru.nl/~freek/100/).
 
 ## Proof outline
 
