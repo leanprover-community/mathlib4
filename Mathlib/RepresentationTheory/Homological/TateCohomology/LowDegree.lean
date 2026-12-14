@@ -50,8 +50,8 @@ namespace zeroIso
   and the corresponding parts of the Tate complex. -/
 def isoShortComplexH0 :
     (tateComplex M).sc 0 ≅ sc M :=
-  (tateComplex M).isoSc' (-1) 0 1 (by simp) (by simp) ≪≫
-    ShortComplex.isoMk (by exact chainsIso₀ M) (cochainsIso₀ M) (cochainsIso₁ M)
+  ((tateComplex M).isoSc' (-1) 0 1 (by simp) (by simp) :) ≪≫
+    ShortComplex.isoMk (chainsIso₀ M) (cochainsIso₀ M) (cochainsIso₁ M)
       (Rep.tateNorm_comp_cochainsIso₀_hom M).symm (comp_d₀₁_eq M)
 
 end zeroIso
