@@ -385,7 +385,9 @@ theorem ramificationIdxIn_sup_eq_lcm {K : Type*} [Field K] [NumberField K] [IsGa
   rw [← card_inertia_eq_ramificationIdxIn (G := Gal(K/ℚ)) _ 𝔓,
     ← Subgroup.lcm_index_eq_card_of_isCyclic_of_inf_eq_bot this]
   congr
-  · have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf E.fixingSubgroup) =
+  · have : IsGaloisGroup E.fixingSubgroup E K := .intermediateField _ _ _ _
+    have : IsGaloisGroup E.fixingSubgroup (𝓞 E) (𝓞 K) := .of_isFractionRing _ _ _ E K
+    have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf E.fixingSubgroup) =
         (under (𝓞 E) 𝔓).ramificationIdxIn (𝓞 K) := by
       rw [← card_inertia_eq_ramificationIdxIn (G := E.fixingSubgroup) _ 𝔓]
       exact Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦ Iff.rfl
@@ -393,7 +395,9 @@ theorem ramificationIdxIn_sup_eq_lcm {K : Type*} [Field K] [NumberField K] [IsGa
       Nat.card_congr (E.fixingSubgroup.subgroupOfEquivComm (inertia Gal(K/ℚ) 𝔓)).toEquiv, h,
       card_inertia_eq_ramificationIdxIn (span {(p : ℤ)}), mul_comm,
       ramificationIdxIn_mul_ramificationIdxIn _ Gal(E/ℚ) _ Gal(K/ℚ) Gal(K/E)]
-  · have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf F.fixingSubgroup) =
+  · have : IsGaloisGroup F.fixingSubgroup F K := .intermediateField _ _ _ _
+    have : IsGaloisGroup F.fixingSubgroup (𝓞 F) (𝓞 K) := .of_isFractionRing _ _ _ F K
+    have h : Nat.card ((inertia Gal(K/ℚ) 𝔓).subgroupOf F.fixingSubgroup) =
         (under (𝓞 F) 𝔓).ramificationIdxIn (𝓞 K) := by
       rw [← card_inertia_eq_ramificationIdxIn (G := F.fixingSubgroup) _ 𝔓]
       exact Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦ Iff.rfl
