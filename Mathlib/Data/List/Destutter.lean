@@ -276,6 +276,14 @@ theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: 
     (List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length :=
   Sublist.length_destutter'_mono_aux h|>.1
 
+/-- `List.destutter` on a relation like `≠`, whose negation is an equivalence, has length monotonic
+under `List.Sublist`. -/
+theorem Sublist.length_destutter_mono [IsEquiv α Rᶜ] : ∀ {l₁ l₂ : List α}, l₁ <+ l₂ →
+    (List.destutter R l₁).length ≤ (List.destutter R l₂).length
+  | l₁, [] => by simp
+  | [], l₂ => by simp
+  | (c :: cs), (d :: ds) => (Sublist.length_destutter'_mono cs ds ·)
+
 /-- `List.destutter'` on a relation like ≠, whose negation is an equivalence, has length
 monotonic under List.cons -/
 theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
@@ -285,9 +293,8 @@ theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
 /-- `List.destutter` on a relation like ≠, whose negation is an equivalence, has length
 monotone under List.cons -/
 theorem length_destutter_le_length_destutter_cons [IsEquiv α Rᶜ] :
-    ∀ {l : List α}, (l.destutter R).length ≤ ((a :: l).destutter R).length
-  | [] => by simp [destutter]
-  | b :: l => le_length_destutter'_cons
+    ∀ {l : List α}, (l.destutter R).length ≤ ((a :: l).destutter R).length :=
+  Sublist.length_destutter_mono (sublist_cons_self _ _)
 
 variable {l l₁ l₂}
 
