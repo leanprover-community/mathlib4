@@ -52,7 +52,7 @@ If `R` is a ring of characteristic `p`, then `WittVector p R` is a ring of chara
 The canonical example is `WittVector p (ZMod p)`,
 which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 -/
-structure WittVector (p : ℕ) (R : Type*) where
+structure WittVector (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] where
   /-- Construct a Witt vector `mk p x : 𝕎 R` from a sequence `x` of elements of `R`. -/
   mk (p) ::
   /--
@@ -64,7 +64,9 @@ structure WittVector (p : ℕ) (R : Type*) where
 
 /-- Construct a Witt vector `mk' x : 𝕎 R` from a sequence `x` of elements of `R`. -/
 @[deprecated WittVector.mk (since := "2026-09-03")]
-def WittVector.mk' {p : ℕ} {R : Type*} (coeff : ℕ → R) : WittVector p R := WittVector.mk p coeff
+def WittVector.mk' {p : ℕ} [Fact p.Prime]
+    {R : Type*} [CommRing R] (coeff : ℕ → R) : WittVector p R :=
+  WittVector.mk p coeff
 
 section Notation
 
@@ -76,7 +78,7 @@ meta def WittVector.delabMk : Delab := delabApp
 
 end Notation
 
-variable {p : ℕ}
+variable {p : ℕ} [hp : Fact p.Prime]
 
 /- We cannot make this `localized` notation, because the `p` on the RHS doesn't occur on the left
 Hiding the `p` in the notation is very convenient, so we opt for repeating the `local notation`
@@ -85,7 +87,7 @@ local notation "𝕎" => WittVector p -- type as `\bbW`
 
 namespace WittVector
 
-variable {R : Type*}
+variable {R : Type*} [CommRing R]
 
 @[ext]
 theorem ext {x y : 𝕎 R} (h : ∀ n, x.coeff n = y.coeff n) : x = y := by
@@ -103,19 +105,6 @@ variable (p)
 @[simp]
 theorem coeff_mk (x : ℕ → R) : (mk p x).coeff = x :=
   rfl
-
-/-- These instances are not needed for the rest of the development,
-but it is interesting to establish early on that `WittVector p` is a lawful functor. -/
-instance : Functor (WittVector p) where
-  map f v := mk p (f ∘ v.coeff)
-  mapConst a _ := mk p fun _ => a
-
-instance : LawfulFunctor (WittVector p) where
-  map_const := rfl
-  id_map _ := rfl
-  comp_map _ _ _ := rfl
-
-variable [hp : Fact p.Prime] [CommRing R]
 
 open MvPolynomial
 
@@ -321,7 +310,7 @@ theorem one_coeff_eq_of_pos (n : ℕ) (hn : 0 < n) : coeff (1 : 𝕎 R) n = 0 :=
 variable {p R}
 
 @[simp]
-theorem v2_coeff {p' R'} (x y : WittVector p' R') (i : Fin 2) :
+theorem v2_coeff {p' R'} [Fact p'.Prime] [CommRing R'] (x y : WittVector p' R') (i : Fin 2) :
     (![x, y] i).coeff = ![x.coeff, y.coeff] i := by fin_cases i <;> simp
 
 theorem add_coeff (x y : 𝕎 R) (n : ℕ) :
