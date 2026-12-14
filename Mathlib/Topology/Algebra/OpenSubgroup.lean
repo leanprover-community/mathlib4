@@ -398,9 +398,6 @@ alias isClosed_of_discrete := isClosed_of_discreteTopology
 /-- A locally compact additive subgroup of a Hausdorff topological additive group is closed. -/]
 theorem isClosed_of_locallyCompactSpace [T2Space G] {H : Subgroup G} [LocallyCompactSpace H] :
     IsClosed (H : Set G) := by
-  -- It suffices to show that `H` is locally closed at `1`. Let `K` be a compact neighborhood of
-  -- `1` in `H` and `U` an open neighborhood of `1` in `G` with `U ∩ H ⊆ K`. Since `K` is closed
-  -- in `G`, we get `U ∩ closure H ⊆ closure (U ∩ H) ⊆ K ⊆ H`.
   refine H.isClosed_of_isLocallyClosedAt H.one_mem ?_
   obtain ⟨K, hK, hK1⟩ := exists_compact_mem_nhds (1 : H)
   rw [Topology.IsInducing.subtypeVal.nhds_eq_comap, Filter.mem_comap] at hK1
