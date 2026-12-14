@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.UniformSpace.DiscreteUniformity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of Cauchy filters in uniform spaces. Complete uniform spaces. Totally bounded subsets.
 -/
@@ -808,7 +811,7 @@ theorem isCompact_closure_interUnionBalls {p : ℕ → Prop} {U : ℕ → SetRel
   exact totallyBounded_interUnionBalls H xs u
 
 /-!
-### Sequentially complete space
+## Sequentially complete space
 
 In this section we prove that a uniform space is complete provided that it is sequentially complete
 (i.e., any Cauchy sequence converges) and its uniformity filter admits a countable generating set.

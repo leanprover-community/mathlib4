@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smoothness of standard maps associated to the product of manifolds
 
@@ -346,7 +349,7 @@ end prodMap
 section PiSpace
 
 /-!
-### Regularity of functions with codomain `Π i, M i`
+## Regularity of functions with codomain `Π i, M i`
 -/
 
 variable {ι : Type*} [Fintype ι] {Mi Hi Ei : ι → Type*}
