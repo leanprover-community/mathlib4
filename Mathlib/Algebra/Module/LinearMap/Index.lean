@@ -118,7 +118,7 @@ open Submodule in
   -- `0 → f.ker → (g ∘ₗ f).ker → g.ker → f.coker → (g ∘ₗ f).coker → g.coker → 0`
   have aux : f.range ≤ comap g (g ∘ₗ f).range := by rw [← map_le_iff_le_comap, range_comp]
   let f₀ : f.ker →ₗ[k] (g ∘ₗ f).ker := inclusion <| ker_le_ker_comp f g
-  let f₁ : (g ∘ₗ f).ker →ₗ[k] g.ker := f.restrict <| Set.mapsTo_iff_subset_preimage.mpr fun _ h ↦ h
+  let f₁ : (g ∘ₗ f).ker →ₗ[k] g.ker := f.restrict <| .of_subset_preimage fun _ h ↦ h
   let f₂ : g.ker →ₗ[k] N ⧸ f.range := f.range.mkQ ∘ₗ g.ker.subtype
   let f₃ : (N ⧸ f.range) →ₗ[k] P ⧸ (g ∘ₗ f).range := f.range.mapQ (g ∘ₗ f).range g aux
   let f₄ : (P ⧸ (g ∘ₗ f).range) →ₗ[k] P ⧸ g.range := factor <| range_comp_le_range f g

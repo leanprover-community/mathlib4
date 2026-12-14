@@ -113,11 +113,9 @@ section MapsTo
 theorem mapsTo_iff_image_subset : MapsTo f s t ↔ f '' s ⊆ t :=
   image_subset_iff.symm
 
-theorem MapsTo.subset_preimage (hf : MapsTo f s t) : s ⊆ f ⁻¹' t := hf
-
 theorem mapsTo_iff_subset_preimage : MapsTo f s t ↔ s ⊆ f ⁻¹' t := Iff.rfl
 
-alias ⟨_, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
+alias ⟨MapsTo.subset_preimage, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
 
 theorem mapsTo_prodMap_diagonal : MapsTo (Prod.map f f) (diagonal α) (diagonal β) :=
   mapsTo_iff_subset_preimage.mpr <| diagonal_subset_iff.2 fun _ => rfl

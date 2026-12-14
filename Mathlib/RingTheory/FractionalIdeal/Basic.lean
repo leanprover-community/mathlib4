@@ -144,7 +144,7 @@ noncomputable abbrev equivNumOfIsSMulRegular [FaithfulSMul R P] {I : FractionalI
       ⟨fun _ _ hxy ↦ ?_, fun ⟨y, hy⟩ ↦ ?_⟩)
     (Submodule.equivMapOfInjective (Algebra.linearMap R P)
       (FaithfulSMul.algebraMap_injective R P) (num I)).symm
-  · refine Set.mapsTo_iff_subset_preimage.mpr fun _ hx ↦ ?_
+  · refine .of_subset_preimage fun _ hx ↦ ?_
     rw [← den_mul_self_eq_num]
     exact Submodule.smul_mem_pointwise_smul _ _ _ hx
   · simpa [reg.eq_iff, LinearMap.restrict_apply] using hxy

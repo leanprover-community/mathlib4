@@ -49,7 +49,7 @@ alias AffineMap.restrict.linear_aux := AffineMap.restrict_linear_aux
 theorem AffineMap.restrict_mapsTo_linear {φ : P₁ →ᵃ[k] P₂} {E : AffineSubspace k P₁}
     {F : AffineSubspace k P₂} (hEF : E.map φ ≤ F) :
     Set.MapsTo φ.linear E.direction F.direction :=
-  Set.mapsTo_iff_subset_preimage.mpr (AffineMap.restrict_linear_aux hEF)
+  .of_subset_preimage (AffineMap.restrict_linear_aux hEF)
 
 /-- Restrict domain and codomain of an affine map to the given subspaces. -/
 def AffineMap.restrict (φ : P₁ →ᵃ[k] P₂) {E : AffineSubspace k P₁} {F : AffineSubspace k P₂}

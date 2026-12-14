@@ -812,14 +812,14 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V]
 
 open Module.Basis in
 theorem LinearMap.det_eq_det_mul_det (e : V →ₗ[R] V) (he : W ≤ W.comap e) :
-    e.det = (e.restrict (mapsTo_iff_subset_preimage.mpr he)).det * (W.mapQ W e he).det := by
+    e.det = (e.restrict (.of_subset_preimage he)).det * (W.mapQ W e he).det := by
   let m := Module.Free.ChooseBasisIndex R W
   let bW : Basis m R W := Module.Free.chooseBasis R W
   let n := Module.Free.ChooseBasisIndex R (V ⧸ W)
   let bQ : Basis n R (V ⧸ W) := Module.Free.chooseBasis R (V ⧸ W)
   let b := sumQuot bW bQ
   let A : Matrix m m R :=
-    LinearMap.toMatrix bW bW (e.restrict (mapsTo_iff_subset_preimage.mpr he))
+    LinearMap.toMatrix bW bW (e.restrict (.of_subset_preimage he))
   let B : Matrix m n R := Matrix.of fun i l ↦
     ((sumQuot bW bQ).repr (e ((sumQuot bW bQ) (Sum.inr l)))) (Sum.inl i)
   let D : Matrix n n R := LinearMap.toMatrix bQ bQ (W.mapQ W e he)
