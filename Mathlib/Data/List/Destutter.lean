@@ -275,11 +275,6 @@ theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: 
 
 /-- `List.destutter'` on a relation like ≠, whose negation is an equivalence, has length
 monotonic under List.cons -/
-/-
-TODO: Replace this lemma by the more general version:
-theorem Sublist.length_destutter'_mono [IsEquiv α Rᶜ] (h : a :: l₁ <+ b :: l₂) :
-    (List.destutter' R a l₁).length ≤ (List.destutter' R b l₂).length
--/
 theorem le_length_destutter'_cons [IsEquiv α Rᶜ] :
     ∀ {l : List α}, (l.destutter' R b).length ≤ ((b :: l).destutter' R a).length :=
   Sublist.length_destutter'_mono _ _ (sublist_cons_self _ _)
