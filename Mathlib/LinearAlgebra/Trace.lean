@@ -107,31 +107,31 @@ def trace : (M →ₗ[R] M) →ₗ[R] R :=
     Matrix.traceLinearMap H.choose R R ∘ₗ toMatrix H.choose_spec.some H.choose_spec.some
   else 0
 
-/-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
-the corrseponding equivalence of linear maps (with the equality flipped) see
-`trace_eq_traceLinearMap_comp_toMatrix`. -/
-theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
-    trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
-  classical
-  rw [trace, dite_eq_left ⟨Finset.univ.image b, ⟨b.reindexFinsetRange⟩⟩]
-  apply trace_toMatrix_eq_trace_toMatrix
-
-@[deprecated "This result is now a special case of `trace_eq_matrix_trace` (the proof of
-  `trace_eq_matrix_trace` has been refactored and no longer depends on this theorem)."
-  (since := "2026-12-14")]
-alias trace_eq_matrix_trace_of_finset := trace_eq_matrix_trace
-
 /-- `LinearMap.trace_eq_matrix_trace` (with the equality filped) as an equivalence of linear maps.
 -/
 @[simp]
 theorem traceLinearMap_comp_toMatrix :
     Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b = trace R M := by
-  ext f
-  simp [trace_eq_matrix_trace R b]
+  classical
+  ext
+  rw [trace, dite_eq_left ⟨Finset.univ.image b, ⟨b.reindexFinsetRange⟩⟩]
+  apply trace_toMatrix_eq_trace_toMatrix
 
 theorem trace_eq_zero_of_isEmpty (h : ∀ s : Finset M, IsEmpty (Basis s R M)) : trace R M = 0 := by
   apply dite_eq_right
   simp_rw [not_exists, not_nonempty_iff, h, forall_true_iff]
+
+/-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
+the corrseponding equivalence of linear maps (with the equality flipped) see
+`trace_eq_traceLinearMap_comp_toMatrix`. -/
+theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
+    trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
+  simp [← traceLinearMap_comp_toMatrix R b, -traceLinearMap_comp_toMatrix]
+
+@[deprecated "This result is now a special case of `trace_eq_matrix_trace` (the proof of
+  `trace_eq_matrix_trace` has been refactored and no longer depends on this theorem)."
+  (since := "2026-12-14")]
+alias trace_eq_matrix_trace_of_finset := trace_eq_matrix_trace
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
