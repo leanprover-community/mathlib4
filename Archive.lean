@@ -2,6 +2,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 
 public import Archive.Arithcc
 public import Archive.Collatz.ParityCertificate
+public import Archive.Collatz.ParityTailReduction
 public import Archive.Examples.Eisenstein
 public import Archive.Examples.IfNormalization.Result
 public import Archive.Examples.IfNormalization.Statement
