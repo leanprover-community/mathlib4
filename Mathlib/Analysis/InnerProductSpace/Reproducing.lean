@@ -425,8 +425,8 @@ variable (K) in
 def OfKernel := UniformSpace.Completion (OfKernelAux K)
 -- deriving NormedAddCommGroup, InnerProductSpace 𝕜, CompleteSpace
 
--- TODO: replace the`NormedAddCommGroup`, `InnerProductSpace 𝕜` and `CompleteSpace` instances below
--- once `deriving` is fixed. See
+-- TODO: replace the `NormedAddCommGroup`, `InnerProductSpace 𝕜` and `CompleteSpace` instances
+-- below once `deriving` is fixed. See
 -- https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/near/578850754
 
 @[no_expose]
