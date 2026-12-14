@@ -37,16 +37,12 @@ variable {n : ℕ}
 private lemma isFiniteCartan_addLeaf_A_window {u : Fin n} {a b : ℤ} {m : ℕ} (s : ℕ) (k : Fin m)
     (hs : s + m ≤ n) (hk : s + k.val = u.val) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A m) k a b).IsFiniteCartan := by
-  let g : Fin (m + 1) → Fin (n + 1) :=
-    Fin.lastCases (Fin.last n) fun i ↦ (⟨s + i, by lia⟩ : Fin n).castSucc
-  have hg : Injective g := by
-    intro i j hij
-    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-      simp_all [g, Fin.ext_iff] <;> lia
-  convert h.submatrix hg using 1
+  obtain rfl : u = Fin.castLE hs (Fin.natAdd s k) := Fin.ext (by simp [hk])
+  convert h.addLeaf_submatrix_of_injective
+    ((Fin.castLE_injective hs).comp (Fin.natAdd_injective m s)) using 2
   ext i j
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-    simp [g, -Fin.castSucc_mk, A, Fin.ext_iff] <;> lia
+  simp [A, Fin.ext_iff]
+  lia
 
 /-! ### Attaching a leaf to an end -/
 
@@ -64,13 +60,6 @@ private lemma addLeaf_A_end_eq_B (u : Fin n) (hu : u.val + 1 = n) :
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp [A, B, Fin.ext_iff] <;> lia
 
-/-- Attaching a leaf to the end of `Aₙ` with `a = -1` and `b = -2` gives `Cₙ₊₁`. -/
-private lemma addLeaf_A_end_eq_C (u : Fin n) (hu : u.val + 1 = n) :
-    addLeaf (A n) u (-1) (-2) = C (n + 1) := by
-  ext i j
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-    simp [A, C, Fin.ext_iff] <;> lia
-
 /-- If `n ≥ 2`, attaching a leaf to the end of `Aₙ` by a triple bond does not give a finite Cartan
 matrix. -/
 private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
@@ -84,28 +73,24 @@ private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (h
 private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
     (ha : a ≠ 0) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A n) u a b).HasDynkinType := by
-  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ :
-      a = -1 ∧ b = -1 ∨ a = -1 ∧ b = -2 ∨ a = -2 ∧ b = -1 ∨ a = -1 ∧ b = -3 ∨ a = -3 ∧ b = -1 := by
-    simpa [ha] using h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+  -- by transposing we may assume `a ≤ b`
+  wlog hab : a ≤ b generalizing a b with H
+  · rw [← HasDynkinType.transpose_iff, addLeaf_transpose, A_transpose]
+    rw [← IsFiniteCartan.transpose_iff, addLeaf_transpose, A_transpose] at h
+    exact H (by simpa using (h.zero_comm u.castSucc (Fin.last n)).not.mpr (by simpa using ha))
+      h (by lia)
+  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ :
+      a = -1 ∧ b = -1 ∨ a = -2 ∧ b = -1 ∨ a = -3 ∧ b = -1 := by
+    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last u)
+    simp [ha] at this
+    lia
   -- `Aₙ₊₁`
   · exact ⟨.A _, .refl _, addLeaf_A_end_eq_A u hu⟩
-  -- `Cₙ₊₁`, or `B₂` if `n = 1`
-  · obtain rfl | hn : n = 1 ∨ 2 ≤ n := by lia
-    · obtain rfl : u = 0 := Subsingleton.elim _ _
-      exact ⟨.B 2, Fin.revPerm, by decide⟩
-    · exact ⟨.C _, .refl _, addLeaf_A_end_eq_C u hu⟩
   -- `Bₙ₊₁`
   · exact ⟨.B _, .refl _, addLeaf_A_end_eq_B u hu⟩
   -- `G₂` if `n = 1`, otherwise `u` has four bonds
-  · obtain hn | hn : n = 1 ∨ 2 ≤ n := by lia
-    · subst hn
-      obtain rfl : u = 0 := Subsingleton.elim _ _
-      exact ⟨.G₂, Equiv.swap 0 1, by decide⟩
-    · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
-  -- `G₂` if `n = 1`, otherwise `u` has four bonds
-  · obtain hn | hn : n = 1 ∨ 2 ≤ n := by lia
-    · subst hn
-      obtain rfl : u = 0 := Subsingleton.elim _ _
+  · obtain rfl | hn : n = 1 ∨ 2 ≤ n := by lia
+    · obtain rfl : u = 0 := Subsingleton.elim _ _
       exact ⟨.G₂, .refl _, by decide⟩
     · exact (not_isFiniteCartan_addLeaf_A_end_triple hu hn (by norm_num) h).elim
 
@@ -181,19 +166,16 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
     (addLeaf (A n) u a b).HasDynkinType := by
   -- by symmetry we may assume `n - 1 - u ≤ u`
   wlog hu : n ≤ 2 * u.val + 1 generalizing u with H
-  · have hrev := A_submatrix_revPerm n
-    rw [← hrev, addLeaf_submatrix] at h ⊢
+  · rw [← A_submatrix_revPerm n, addLeaf_submatrix] at h ⊢
     simp only [IsFiniteCartan.submatrix_equiv_iff, HasDynkinType.submatrix_iff] at h ⊢
     exact H (by simpa using h) (by simp; lia)
   -- `u` is the end of the path
   obtain hend | hint : u.val + 1 = n ∨ u.val + 1 < n := by lia
   · exact hasDynkinType_addLeaf_A_end hend ha h
-  obtain ⟨rfl, rfl⟩ | hm : a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
-    simpa using h.eq_neg_one_and_eq_neg_one_or_two_le_mul (i := u.castSucc) (j := Fin.last n)
-      (by simpa using ha)
-  swap
-  -- multiple bond at an interior index
-  · exact (not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm h).elim
+  -- a multiple bond at an interior index is impossible
+  obtain ⟨rfl, rfl⟩ : a = -1 ∧ b = -1 :=
+    (h.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul ha).resolve_right fun hm ↦
+      not_isFiniteCartan_addLeaf_A_interior_multiple (by lia) hint hm h
   -- `Dₙ₊₁`
   obtain h1 | h2 | h3 : u.val + 2 = n ∨ u.val + 3 = n ∨ u.val + 3 < n := by lia
   · exact ⟨.D _, _, addLeaf_A_penultimate_eq_D u h1⟩
