@@ -95,7 +95,38 @@ end IsStrictOrderedRing
 end PartialOrder
 
 section LinearOrder
-variable [LinearOrder R] [IsStrictOrderedRing R] {n : ℕ} {x : R}
+variable [LinearOrder R]
+
+/-- The mean of the first `n + 1` powers of a nonnegative element is bounded above by
+the arithmetic mean of its first and last powers, with denominators cleared. -/
+lemma two_mul_geom_sum_le [IsOrderedRing R] {x : R} (hx : 0 ≤ x) (n : ℕ) :
+    2 * (∑ i ∈ range (n + 1), x ^ i) ≤ (n + 1) • (1 + x ^ n) := by
+  have hreflect : (∑ i ∈ range (n + 1), x ^ (n - i)) = ∑ i ∈ range (n + 1), x ^ i := by
+    simpa only [Nat.add_sub_cancel] using sum_range_reflect (fun i ↦ x ^ i) (n + 1)
+  calc
+    2 * (∑ i ∈ range (n + 1), x ^ i) =
+        ∑ i ∈ range (n + 1), (x ^ i + x ^ (n - i)) := by
+      rw [sum_add_distrib, hreflect, two_mul]
+    _ ≤ ∑ _ ∈ range (n + 1), (1 + x ^ n) := by
+      apply sum_le_sum
+      intro i hi
+      have hin : i ≤ n := Nat.le_of_lt_succ (mem_range.mp hi)
+      have hsign : 0 ≤ (x ^ i - 1) * (x ^ (n - i) - 1) := by
+        rcases le_total 1 x with h | h
+        · exact mul_nonneg (sub_nonneg.mpr (one_le_pow₀ h)) (sub_nonneg.mpr (one_le_pow₀ h))
+        · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (pow_le_one₀ hx h))
+            (sub_nonpos.mpr (pow_le_one₀ hx h))
+      rw [sub_mul, mul_sub, mul_one, one_mul, ← pow_add, Nat.add_sub_of_le hin] at hsign
+      have hle : x ^ (n - i) - 1 + x ^ i ≤ x ^ n :=
+        le_sub_iff_add_le.mp (sub_nonneg.mp hsign)
+      calc
+        x ^ i + x ^ (n - i) = (x ^ (n - i) - 1 + x ^ i) + 1 := by
+          rw [add_right_comm, sub_add_cancel, add_comm]
+        _ ≤ x ^ n + 1 := add_le_add_left hle 1
+        _ = 1 + x ^ n := add_comm _ _
+    _ = _ := by rw [sum_const, card_range]
+
+variable [IsStrictOrderedRing R] {n : ℕ} {x : R}
 
 lemma geom_sum_pos' (hx : 0 < x + 1) (hn : n ≠ 0) : 0 < ∑ i ∈ range n, x ^ i := by
   obtain _ | _ | n := n
