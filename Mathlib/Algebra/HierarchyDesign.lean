@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Documentation of the algebraic hierarchy
 
@@ -88,7 +91,7 @@ when applicable:
 * Definitions for transferring the proof fields of instances along
   injective or surjective functions that agree on the data fields,
   like `Function.Injective.monoid` and `Function.Surjective.monoid`.
-  We make these definitions `abbrev`, see note [reducible non-instances].
+  We make these definitions `abbrev`, see note "reducible non-instances" below.
   See `Mathlib/Algebra/Group/InjSurj.lean` for more examples.
   ```
   abbrev Function.Injective.Z [Z M₂] (f : M₁ → M₂) (hf : f.Injective)
@@ -300,7 +303,7 @@ theorem isMulCommutative_closure {G : Type*} [Group G] {k : Set G}
     (hcomm : k.Pairwise Commute) :
     IsMulCommutative (closure k)
 ```
-or even *instances* such as
+or even _instances_ such as
 ```
 instance Subgroup.instIsMulCommutative_closure {S G : Type*} [Group G] [SetLike S G]
     [MulMemClass S G] (s : S) [IsMulCommutative s] :
