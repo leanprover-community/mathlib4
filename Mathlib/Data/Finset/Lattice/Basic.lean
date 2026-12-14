@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.FinsetOps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structure on finite sets
 
@@ -21,7 +24,6 @@ There is a natural lattice structure on the subsets of a set.
 In Lean, we use lattice notation to talk about things involving unions and intersections. See
 `Mathlib/Order/Lattice.lean`. For the lattice structure on finsets, `⊥` is called `bot` with
 `⊥ = ∅` and `⊤` is called `top` with `⊤ = univ`.
-
 
 ## Implementation notes
 

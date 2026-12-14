@@ -11,6 +11,9 @@ public import Mathlib.Algebra.MvPolynomial.Expand
 
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Witt polynomials
 
@@ -51,13 +54,11 @@ In this file we use the following notation
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
-
 
 open MvPolynomial
 
@@ -67,15 +68,20 @@ open Finsupp (single)
 
 --attribute [-simp] coe_eval₂_hom
 
-variable (p : ℕ)
+variable (p : ℕ) [hp : Fact p.Prime]
 variable (R : Type*) [CommRing R]
 
-/-- `wittPolynomial p R n` is the `n`-th Witt polynomial
+/--
+`wittPolynomial p R n` is the `n`-th Witt polynomial
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 It is defined as:
 
-`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`. -/
-noncomputable def wittPolynomial (n : ℕ) : MvPolynomial ℕ R :=
+`∑_{i ≤ n} p^i X_i^{p^{n-i}} ∈ R[X_0, X_1, X_2, …]`.
+-/
+-- this definition is only correct when `p` is prime
+@[nolint unusedArguments]
+noncomputable def wittPolynomial (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R]
+    (n : ℕ) : MvPolynomial ℕ R :=
   ∑ i ∈ range (n + 1), monomial (single i (p ^ (n - i))) ((p : R) ^ i)
 
 theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
@@ -87,7 +93,6 @@ theorem wittPolynomial_eq_sum_C_mul_X_pow (n : ℕ) :
 
 /-! We set up notation locally to this file, to keep statements short and comprehensible.
 This allows us to simply write `W n` or `W_ ℤ n`. -/
-
 
 -- Notation with ring of coefficients explicit
 set_option quotPrecheck false in
@@ -117,7 +122,7 @@ theorem map_wittPolynomial (f : R →+* S) (n : ℕ) : map f (W n) = W n := by
 variable (R)
 
 @[simp]
-theorem constantCoeff_wittPolynomial [hp : Fact p.Prime] (n : ℕ) :
+theorem constantCoeff_wittPolynomial (n : ℕ) :
     constantCoeff (wittPolynomial p R n) = 0 := by
   simp only [wittPolynomial, map_sum, constantCoeff_monomial]
   rw [sum_eq_zero]
@@ -185,12 +190,13 @@ of the polynomial algebra `MvPolynomial ℕ R`.
 The polynomials `xInTermsOfW` give the coordinate transformation in the backwards direction.
 -/
 
-
 /-- The `xInTermsOfW p R n` is the polynomial on the basis of Witt polynomials
 that corresponds to the ordinary `X n`. -/
-noncomputable def xInTermsOfW [Invertible (p : R)] : ℕ → MvPolynomial ℕ R
+@[nolint unusedArguments] noncomputable
+def xInTermsOfW (p : ℕ) [Fact p.Prime] (R : Type*) [CommRing R] [Invertible (p : R)] :
+    ℕ → MvPolynomial ℕ R
   | n => (X n - ∑ i : Fin n,
-          C ((p : R) ^ (i : ℕ)) * xInTermsOfW i ^ p ^ (n - (i : ℕ))) * C ((⅟p : R) ^ n)
+          C ((p : R) ^ (i : ℕ)) * xInTermsOfW p R i ^ p ^ (n - (i : ℕ))) * C ((⅟p : R) ^ n)
 
 theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
     (X n - ∑ i ∈ range n, C ((p : R) ^ i) *
@@ -198,7 +204,7 @@ theorem xInTermsOfW_eq [Invertible (p : R)] {n : ℕ} : xInTermsOfW p R n =
   rw [xInTermsOfW, ← Fin.sum_univ_eq_sum_range]
 
 @[simp]
-theorem constantCoeff_xInTermsOfW [hp : Fact p.Prime] [Invertible (p : R)] (n : ℕ) :
+theorem constantCoeff_xInTermsOfW [Invertible (p : R)] (n : ℕ) :
     constantCoeff (xInTermsOfW p R n) = 0 := by
   induction n using Nat.strongRecOn with | ind n IH => ?_
   rw [xInTermsOfW_eq, mul_comm, map_mul, map_sub, map_sum, constantCoeff_C,
@@ -214,8 +220,6 @@ theorem xInTermsOfW_zero [Invertible (p : R)] : xInTermsOfW p R 0 = X 0 := by
   rw [xInTermsOfW_eq, range_zero, sum_empty, pow_zero, C_1, mul_one, sub_zero]
 
 section PPrime
-
-variable [hp : Fact p.Prime]
 
 theorem xInTermsOfW_vars_aux (n : ℕ) :
     n ∈ (xInTermsOfW p ℚ n).vars ∧ (xInTermsOfW p ℚ n).vars ⊆ range (n + 1) := by

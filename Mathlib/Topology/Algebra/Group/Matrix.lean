@@ -12,6 +12,9 @@ public import Mathlib.Topology.Instances.Matrix
 
 import Mathlib.Topology.Algebra.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on matrix groups
 
@@ -27,7 +30,7 @@ variable {n R S : Type*} [Fintype n] [DecidableEq n]
   [CommRing R] [TopologicalSpace R] [CommRing S] [TopologicalSpace S] {f : R →+* S}
 
 /-!
-### Topology of the general linear group
+## Topology of the general linear group
 -/
 
 namespace Matrix.GeneralLinearGroup
@@ -68,14 +71,15 @@ lemma continuous_upperRightHom {R : Type*} [Ring R] [TopologicalSpace R] [IsTopo
     Continuous (upperRightHom (R := R)) := by
   simp only [continuous_induced_rng, Function.comp_def, upperRightHom_apply,
     Units.embedProduct_apply, Units.inv_mk, continuous_prodMk, MulOpposite.unop_op]
-  constructor <;>
-  · refine continuous_matrix fun i j ↦ ?_
+  constructor
+  all_goals
+    refine continuous_matrix fun i j ↦ ?_
     fin_cases i <;> fin_cases j <;> simp [continuous_const, continuous_neg, continuous_id']
 
 end Matrix.GeneralLinearGroup
 
 /-!
-### Topology of the special linear group
+## Topology of the special linear group
 -/
 namespace Matrix.SpecialLinearGroup
 
@@ -133,7 +137,7 @@ instance isTopologicalGroup : IsTopologicalGroup (SL n R) where
 @[deprecated (since := "2026-08-21")] alias topologicalGroup := isTopologicalGroup
 
 /-!
-### Mapping `SL(n, R)` to `GL(n, R)`
+## Mapping `SL(n, R)` to `GL(n, R)`
 -/
 section toGL
 
@@ -171,7 +175,7 @@ end toGL
 section mapGL
 
 /-!
-### Shortcuts for the composite `SL(n, R) → GL(n, S)`
+## Shortcuts for the composite `SL(n, R) → GL(n, S)`
 -/
 variable [Algebra R S] [IsTopologicalRing S]
 

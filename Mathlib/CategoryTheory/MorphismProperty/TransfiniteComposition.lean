@@ -118,7 +118,7 @@ noncomputable def iic (j : J) :
       obtain ⟨i', hi'⟩ := hi
       exact ⟨j, lt_of_lt_of_le hi' i'.property⟩)
     rw [← W.arrow_mk_mem_toSet_iff] at this ⊢
-    have eq : Arrow.mk ((Subtype.mono_coe _).functor.map (homOfLE (Order.le_succ i))) =
+    have eq : Arrow.mk ((Subtype.val_monotone _).functor.map (homOfLE (Order.le_succ i))) =
       Arrow.mk (homOfLE (Order.le_succ i.val)) :=
         Arrow.ext rfl (Set.Iic.coe_succ_of_not_isMax hi) rfl
     replace eq := congr(h.F.mapArrow.obj $eq)
@@ -132,7 +132,7 @@ noncomputable def ici (j : J) :
   map_mem i hi := by
     have := h.map_mem i.val (Set.not_isMax_coe _ hi)
     rw [← W.arrow_mk_mem_toSet_iff] at this ⊢
-    have eq : Arrow.mk ((Subtype.mono_coe _).functor.map (homOfLE (Order.le_succ i))) =
+    have eq : Arrow.mk ((Subtype.val_monotone _).functor.map (homOfLE (Order.le_succ i))) =
       Arrow.mk (homOfLE (Order.le_succ i.val)) :=
         Arrow.ext rfl (coe_succ_of_mem (i.property.trans (Order.le_succ _))) rfl
     replace eq := congr(h.F.mapArrow.obj $eq)
@@ -387,6 +387,15 @@ lemma transfiniteCompositions_le_iff {P Q : MorphismProperty C}
   · exact (le_transfiniteCompositions P).trans
   · intro h
     exact (transfiniteCompositions_monotone.{w} h).trans Q.transfiniteCompositions_le
+
+instance (W : MorphismProperty D)
+    (J : Type w) [LinearOrder J] [SuccOrder J] [OrderBot J] [WellFoundedLT J]
+    [W.IsStableUnderTransfiniteCompositionOfShape J] (F : C ⥤ D)
+    [PreservesWellOrderContinuousOfShape J F] [PreservesColimitsOfShape J F] :
+    (W.inverseImage F).IsStableUnderTransfiniteCompositionOfShape J where
+  le := by
+    intro X Y f ⟨hf⟩
+    exact W.transfiniteCompositionsOfShape_le _ _ hf.map.mem
 
 namespace TransfiniteCompositionOfShape
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.Maps.Proper.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spectral maps
 
@@ -26,7 +29,6 @@ Once we have `SpectralSpace`, `IsSpectralMap` should move to `Mathlib/Topology/S
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -74,9 +76,11 @@ structure SpectralMap (α β : Type*) [TopologicalSpace α] [TopologicalSpace β
 
 section
 
-/-- `SpectralMapClass F α β` states that `F` is a type of spectral maps.
+/--
+`SpectralMapClass F α β` states that `F` is a type of spectral maps.
 
-You should extend this class when you extend `SpectralMap`. -/
+You should extend this class when you extend `SpectralMap`.
+-/
 class SpectralMapClass (F α β : Type*) [TopologicalSpace α] [TopologicalSpace β]
     [FunLike F α β] : Prop where
   /-- statement that `F` is a type of spectral maps -/
@@ -89,7 +93,7 @@ export SpectralMapClass (map_spectral)
 attribute [simp] map_spectral
 
 /-- Turn a bundled morphism with a `SpectralMapClass` instance into a `SpectralMap`. -/
-def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
+protected def SpectralMap.ofClass [TopologicalSpace α] [TopologicalSpace β] [FunLike F α β]
     [SpectralMapClass F α β] (f : F) : SpectralMap α β where
   toFun := f
   spectral' := map_spectral f
@@ -100,7 +104,6 @@ instance (priority := 100) SpectralMapClass.toContinuousMapClass [TopologicalSpa
   { ‹SpectralMapClass F α β› with map_continuous := fun f => (map_spectral f).continuous }
 
 /-! ### Spectral maps -/
-
 
 namespace SpectralMap
 
@@ -119,8 +122,11 @@ instance : SpectralMapClass (SpectralMap α β) α β where
   map_spectral f := f.spectral'
 
 @[simp]
+theorem coe_toContinuousMap (f : SpectralMap α β) : ⇑f.toContinuousMap = f := rfl
+
+@[simp]
 protected theorem coe_ofClass [FunLike F α β] [SpectralMapClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(SpectralMap.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : SpectralMap α β} : f.toFun = (f : α → β) :=
@@ -173,14 +179,17 @@ theorem coe_comp (f : SpectralMap β γ) (g : SpectralMap α β) : (f.comp g : �
 theorem comp_apply (f : SpectralMap β γ) (g : SpectralMap α β) (a : α) : (f.comp g) a = f (g a) :=
   rfl
 
+@[deprecated ContinuousMap.coe_ofClass +typeChanged (since := "2026-11-25")]
 theorem coe_comp_continuousMap (f : SpectralMap β γ) (g : SpectralMap α β) :
-    f ∘ g = (f : ContinuousMap β γ) ∘ (g : ContinuousMap α β) :=
+    f ∘ g = (ContinuousMap.ofClass f) ∘ (ContinuousMap.ofClass g) :=by
   rfl
 
 @[simp]
-theorem coe_comp_continuousMap' (f : SpectralMap β γ) (g : SpectralMap α β) :
-    (f.comp g : ContinuousMap α γ) = (f : ContinuousMap β γ).comp g :=
+theorem toContinuousMap_comp (f : SpectralMap β γ) (g : SpectralMap α β) :
+    (f.comp g).toContinuousMap = f.toContinuousMap.comp g.toContinuousMap :=
   rfl
+
+@[deprecated (since := "2026-11-25")] alias coe_comp_continuousMap' := toContinuousMap_comp
 
 @[simp]
 theorem comp_assoc (f : SpectralMap γ δ) (g : SpectralMap β γ) (h : SpectralMap α β) :

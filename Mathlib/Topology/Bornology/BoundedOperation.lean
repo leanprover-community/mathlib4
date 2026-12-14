@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounded operations
 
@@ -163,6 +166,7 @@ open Filter Bornology
 
 /-
 TODO:
+
 * Generalize the following to bornologies and `BoundedFoo` classes.
 * Add `BoundedNeg`, `BoundedInv` and `BoundedDiv` in the process.
 -/
