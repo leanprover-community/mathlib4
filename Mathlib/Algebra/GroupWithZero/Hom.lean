@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.GroupWithZero.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid with zero and group with zero homomorphisms
 
@@ -61,6 +64,11 @@ instance [Zero M] [MulZeroClass N] : Mul (ZeroHom M N) where
       map_zero' := by simp }
 
 instance [Zero M] [MulZeroClass N] : IsMulApply (ZeroHom M N) where
+
+@[simp]
+theorem ofFun_mul [Zero M] [MulZeroClass N] [DecidableEq M] (f g : M → N) :
+    ofFun (f * g) = ofFun f * ofFun g :=
+  ext fun x ↦ by by_cases hx : x = 0 <;> simp [hx]
 
 theorem mul_comp [Zero M] [Zero N] [MulZeroClass P] (g₁ g₂ : ZeroHom N P) (f : ZeroHom M N) :
     (g₁ * g₂).comp f = g₁.comp f * g₂.comp f := rfl

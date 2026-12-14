@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Construct a tripartite graph from its triangles
 
@@ -15,10 +18,10 @@ This file contains the construction of a simple graph on `α ⊕ β ⊕ γ` from
 
 We call
 
-* `t : Finset (α × β × γ)` the set of *triangle indices* (its elements are not triangles within the
+* `t : Finset (α × β × γ)` the set of _triangle indices_ (its elements are not triangles within the
   graph but instead index them).
-* *explicit* a triangle of the constructed graph coming from a triangle index.
-* *accidental* a triangle of the constructed graph not coming from a triangle index.
+* _explicit_ a triangle of the constructed graph coming from a triangle index.
+* _accidental_ a triangle of the constructed graph not coming from a triangle index.
 
 The two important properties of this construction are:
 

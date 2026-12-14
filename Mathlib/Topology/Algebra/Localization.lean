@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.MonoidLocalization.Basic
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.Topology.Algebra.Ring.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localization of topological rings
 

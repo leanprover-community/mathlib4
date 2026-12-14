@@ -77,7 +77,7 @@ theorem not_analyticAt_zero : ¬ AnalyticAt ℝ expNegInvGlue 0 := by
     (by simp [hr]) (by simp [Set.Iic_def]) (by simp [abs_of_pos, hr])
 
 /-!
-### Smoothness of `expNegInvGlue`
+## Smoothness of `expNegInvGlue`
 
 In this section we prove that the function `f = expNegInvGlue` is infinitely smooth. To do
 this, we show that $g_p(x)=p(x^{-1})f(x)$ is infinitely smooth for any polynomial `p` with real

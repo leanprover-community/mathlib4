@@ -16,9 +16,9 @@ the equivalence are measurable functions.
 
 ## Main definitions
 
-* `MeasurableEmbedding`: a map `f : α → β` is called a *measurable embedding* if it is injective,
+* `MeasurableEmbedding`: a map `f : α → β` is called a _measurable embedding_ if it is injective,
   measurable, and sends measurable sets to measurable sets.
-* `MeasurableEquiv`: an equivalence `α ≃ β` is a *measurable equivalence* if its forward and inverse
+* `MeasurableEquiv`: an equivalence `α ≃ β` is a _measurable equivalence_ if its forward and inverse
   functions are measurable.
 
 We prove a multitude of elementary lemmas about these, and one more substantial theorem:
@@ -44,7 +44,7 @@ universe uι
 
 variable {α β γ δ δ' : Type*} {ι : Sort uι} {s t u : Set α}
 
-/-- A map `f : α → β` is called a *measurable embedding* if it is injective, measurable, and sends
+/-- A map `f : α → β` is called a _measurable embedding_ if it is injective, measurable, and sends
 measurable sets to measurable sets. The latter assumption can be replaced with “`f` has measurable
 inverse `g : Set.range f → α`”, see `MeasurableEmbedding.measurable_rangeSplitting`,
 `MeasurableEmbedding.of_measurable_inverse_range`, and

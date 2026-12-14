@@ -12,16 +12,19 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homogeneous Localization
 
 ## Notation
 
-- `ι` is a commutative monoid;
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ι → σ` is the grading of `A`;
-- `x : Submonoid A` is a submonoid
+* `ι` is a commutative monoid;
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ι → σ` is the grading of `A`;
+* `x : Submonoid A` is a submonoid
 
 ## Main definitions and results
 
@@ -65,7 +68,7 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
@@ -760,7 +763,6 @@ set_option backward.isDefEq.respectTransparency.types false in
   obtain ⟨⟨i, x, s, hs⟩, rfl⟩ := x.mk_surjective
   simp [localRingHom, map_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsLocalHom (localRingHom f I J hIJ) where
   map_nonunit x hx := by
     rw [← isUnit_iff_isUnit_val] at hx ⊢

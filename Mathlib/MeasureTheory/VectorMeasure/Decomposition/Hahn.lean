@@ -72,13 +72,13 @@ $i \setminus \bigcup_{k = 0}^\infty A_k$ is the required negative set.
 
 To implement this in Lean, we define several auxiliary definitions.
 
-- given the sets `i` and the natural number `n`, `ExistsOneDivLT s i n` is the property that
+* given the sets `i` and the natural number `n`, `ExistsOneDivLT s i n` is the property that
   there exists a measurable set `k ⊆ i` such that `1 / (n + 1) < s k`.
-- given the sets `i` and that `i` is not negative, `findExistsOneDivLT s i` is the
+* given the sets `i` and that `i` is not negative, `findExistsOneDivLT s i` is the
   least natural number `n` such that `ExistsOneDivLT s i n`.
-- given the sets `i` and that `i` is not negative, `someExistsOneDivLT` chooses the set
+* given the sets `i` and that `i` is not negative, `someExistsOneDivLT` chooses the set
   `k` from `ExistsOneDivLT s i (findExistsOneDivLT s i)`.
-- lastly, given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively
+* lastly, given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined inductively
   where
   `restrictNonposSeq s i 0 = someExistsOneDivLT s (i \ ∅)` and
   `restrictNonposSeq s i (n + 1) = someExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq k)`.

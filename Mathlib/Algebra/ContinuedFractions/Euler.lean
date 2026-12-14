@@ -32,7 +32,7 @@ fraction obtained by an explicit transformation of its coefficient stream.
 ## References
 
 * https://en.wikipedia.org/wiki/Euler%27s_continued_fraction_formula
-* [Wall, H.S., *Analytic Theory of Continued Fractions*][wall2018analytic]
+* [Wall, H.S., _Analytic Theory of Continued Fractions_][wall2018analytic]
 -/
 
 public section
@@ -43,7 +43,7 @@ variable {K : Type*} [Field K]
 
 variable {n : ℕ} {h : K} {ρ : Stream'.Seq K} {g : GenContFract K}
 
-/-- An *Euler continued fraction* is a generalized continued fraction of the form
+/-- An _Euler continued fraction_ is a generalized continued fraction of the form
 $$
   h + \cfrac{\rho_0}
             {1 - \cfrac{\rho_1}
@@ -230,10 +230,10 @@ $$
 $$
 for example:
 
-- `A₀ / B₀ = h`
-- `A₁ / B₁ = h + ρ₀`
-- `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`
-- `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁` -/
+* `A₀ / B₀ = h`
+* `A₁ / B₁ = h + ρ₀`
+* `A₂ / B₂ = h + ρ₀ + ρ₀ * ρ₁`
+* `Aₙ / Bₙ = h + ρ₀ + ρ₀ * ρ₁ + ρ₀ * ρ₁ * ρ₂ + ... + ρ₀ * ρ₁ * ρ₂ * ... * ρₙ₋₁` -/
 @[wikidata Q5361532]
 theorem convs_euler :
     (euler h ρ).convs n =

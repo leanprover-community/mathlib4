@@ -16,6 +16,9 @@ public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.NormNum.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Determinants of matrix literals by echelon decomposition
 

@@ -266,7 +266,7 @@ section NormedAlgebra
 /-- A normed algebra `𝕜'` over `𝕜` is normed module that is also an algebra.
 
 See the implementation notes for `Algebra` for a discussion about non-unital algebras. Following
-the strategy there, a non-unital *normed* algebra can be written as:
+the strategy there, a non-unital _normed_ algebra can be written as:
 ```lean
 variable [NormedField 𝕜] [NonUnitalSeminormedRing 𝕜']
 variable [NormedSpace 𝕜 𝕜'] [SMulCommClass 𝕜 𝕜' 𝕜'] [IsScalarTower 𝕜 𝕜' 𝕜']
@@ -290,7 +290,7 @@ theorem norm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖ = ‖x‖ * �
   exact norm_smul _ _
 
 theorem nnNorm_algebraMap (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖₊ = ‖x‖₊ * ‖(1 : 𝕜')‖₊ :=
-  Subtype.ext <| norm_algebraMap 𝕜' x
+  Nonneg.ext <| norm_algebraMap 𝕜' x
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap := nnNorm_algebraMap
 
@@ -315,7 +315,7 @@ theorem Algebra.norm_smul_one_eq_norm [NormOneClass 𝕜'] (x : 𝕜) : ‖x •
 /-- This is a simpler version of `nnNorm_algebraMap` when `‖1‖ = 1` in `𝕜'`. -/
 @[simp]
 theorem nnNorm_algebraMap' [NormOneClass 𝕜'] (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| norm_algebraMap' _ _
+  Nonneg.ext <| norm_algebraMap' _ _
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap' := nnNorm_algebraMap'
 
@@ -338,11 +338,11 @@ variable [NormOneClass 𝕜'] [NormedAlgebra ℝ 𝕜']
 
 @[simp]
 theorem norm_algebraMap_nnreal (x : ℝ≥0) : ‖algebraMap ℝ≥0 𝕜' x‖ = x :=
-  (norm_algebraMap' 𝕜' (x : ℝ)).symm ▸ Real.norm_of_nonneg x.prop
+  (norm_algebraMap' 𝕜' (x : ℝ)).symm ▸ Real.norm_of_nonneg x.val_nonneg
 
 @[simp]
 theorem nnNorm_algebraMap_nnReal (x : ℝ≥0) : ‖algebraMap ℝ≥0 𝕜' x‖₊ = x :=
-  Subtype.ext <| norm_algebraMap_nnreal 𝕜' x
+  Nonneg.ext <| norm_algebraMap_nnreal 𝕜' x
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_algebraMap_nnreal := nnNorm_algebraMap_nnReal
 
@@ -577,7 +577,7 @@ end RestrictScalars
 
 section Core
 /-!
-### Structures for constructing new normed spaces
+## Structures for constructing new normed spaces
 
 This section contains tools meant for constructing new normed spaces. These allow one to easily
 construct all the relevant instances (distances measures, etc) while proving only a minimal

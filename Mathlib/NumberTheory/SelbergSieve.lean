@@ -30,8 +30,8 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 ## References
 
-* [Heath-Brown, *Lectures on sieves*][heathbrown2002lecturessieves]
-* [Koukoulopoulos, *The Distribution of Prime Numbers*][MR3971232]
+* [Heath-Brown, _Lectures on sieves_][heathbrown2002lecturessieves]
+* [Koukoulopoulos, _The Distribution of Prime Numbers_][MR3971232]
 -/
 
 @[expose] public section

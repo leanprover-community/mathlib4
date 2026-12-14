@@ -41,13 +41,13 @@ needed.
 
 ## TODO
 
-- Introduce dilation equivs.
-- Refactor the `Isometry` API to match the `*HomClass` API below.
+* Introduce dilation equivs.
+* Refactor the `Isometry` API to match the `*HomClass` API below.
 
 ## References
 
 - https://en.wikipedia.org/wiki/Dilation_(metric_space)
-- [Marcel Berger, *Geometry*][berger1987]
+- [Marcel Berger, _Geometry_][berger1987]
 -/
 
 @[expose] public section

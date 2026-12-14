@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Renaming variables of polynomials
 
@@ -22,18 +25,18 @@ which modifies the set of variables.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ α : Type*` (indexing the variables)
+* `σ τ α : Type*` (indexing the variables)
 
-+ `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
+* `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `r : R` elements of the coefficient ring
+* `r : R` elements of the coefficient ring
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ α`
+* `p : MvPolynomial σ α`
 -/
 
 @[expose] public section
@@ -52,9 +55,8 @@ section Rename
 def rename (f : σ → τ) : MvPolynomial σ R →ₐ[R] MvPolynomial τ R :=
   AddMonoidAlgebra.mapDomainAlgHom _ _ (mapDomain.addMonoidHom f)
 
-set_option backward.isDefEq.respectTransparency.types false in
-theorem rename_C (f : σ → τ) (r : R) : rename f (C r) = C r := by
-  unfold rename C monomial MvPolynomial; simp
+theorem rename_C (f : σ → τ) (r : R) : rename f (C r) = C r :=
+  (rename f).commutes r
 
 @[simp]
 theorem rename_X (f : σ → τ) (i : σ) : rename f (X i : MvPolynomial σ R) = X (f i) := by
@@ -187,7 +189,7 @@ lemma coeff_killCompl {s} :
     rw [killCompl_monomial]
     split_ifs with h
     · simp [← (Finsupp.mapDomain_injective hf).eq_iff, u.mapDomain_comapDomain _ hf h]
-    · simp only [coeff_zero, Finsupp.zero_apply, coeff_monomial, right_eq_ite_iff]
+    · simp only [coeff_zero, zero_apply, coeff_monomial, right_eq_ite_iff]
       intro rfl
       contrapose! h
       apply subset_trans <| SetLike.coe_subset_coe.mpr Finsupp.mapDomain_support
@@ -414,7 +416,7 @@ theorem coeff_rename_mapDomain (f : σ → τ) (hf : Injective f) (φ : MvPolyno
     rw [rename_monomial, coeff_monomial, coeff_monomial]
     simp only [(Finsupp.mapDomain_injective hf).eq_iff]
   | add =>
-    simp only [*, map_add, coeff_add, Finsupp.add_apply]
+    simp [*]
 
 @[simp]
 theorem coeff_rename_embDomain (f : σ ↪ τ) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) :

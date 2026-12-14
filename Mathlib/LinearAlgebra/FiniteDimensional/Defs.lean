@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.LinearAlgebra.Dimension.Free
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional vector spaces
 
@@ -50,8 +53,8 @@ For basic results that do not need the `FiniteDimensional` class, import
 
 Preservation of finite-dimensionality and formulas for the dimension are given for
 
-- submodules (`FiniteDimensional.finiteDimensional_submodule`)
-- linear equivs, in `LinearEquiv.finiteDimensional`
+* submodules (`FiniteDimensional.finiteDimensional_submodule`)
+* linear equivs, in `LinearEquiv.finiteDimensional`
 
 ## Implementation notes
 

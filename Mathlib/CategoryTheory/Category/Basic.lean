@@ -13,6 +13,10 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.TryThis
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option doc.verso.module false
+
 /-!
 # Categories
 
@@ -95,23 +99,23 @@ input parameter types. For example:
 * `HasLimitsOfSize.{v₁, u₁} (C : Type u) [Category.{v} C]` — the shape universes `v₁, u₁`
   are not determined by `C`
 * `Small.{w} (α : Type v)` — the target universe `w` is not determined by `α`
-  (but `v` is determined by `α`, so `v` *is* an output)
+  (but `v` is determined by `α`, so `v` _is_ an output)
 * `Functor.IsContinuous.{t} (F) (J) (K)` — the sheaf type universe `t` is not determined
   by `F`, `J`, `K`
 * `UnivLE.{u, v}` — has no input parameters at all
 
-By default (since https://github.com/leanprover/lean4/pull/12286), Lean treats any universe
+By default (since {url}`https://github.com/leanprover/lean4/pull/12286`), Lean treats any universe
 parameter not occurring in input types as an output parameter, and erases it from typeclass
 resolution cache keys. This means that queries differing only in such a universe share a
 cache entry — the first result found is reused.
 
 This is correct when the universe truly is determined by the inputs (e.g., `v` in
-`Small.{w} (α : Type v)`), but incorrect when the universe is part of the *question*
+`Small.{w} (α : Type v)`), but incorrect when the universe is part of the _question_
 (e.g., `v` in `Category.{v} C`). Cache collisions cause "stuck at solving universe constraint"
 errors or silent misresolution.
 
 The `@[univ_out_params]` attribute
-(from https://github.com/leanprover/lean4/pull/12423) overrides the default:
+(from {url}`https://github.com/leanprover/lean4/pull/12423`) overrides the default:
 * `@[univ_out_params]` — no universe parameters are output (all kept in cache key)
 * `@[univ_out_params v]` — only `v` is output
 
@@ -161,7 +165,7 @@ open Lean Meta Elab.Tactic in
 doing the more expensive `aesop` tactic.
 
 This gives a speedup because `simp` (called by `aesop`) can be very slow.
-https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
+{url}`https://github.com/leanprover-community/mathlib4/pull/25475` contains measurements from June 2025.
 
 Implementation notes:
 
@@ -170,7 +174,7 @@ Implementation notes:
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.
   Starting a proof with `refine id ?_` is a trick to make sure that the proof has exactly
   the expected type, in this case `2 = 1 + 1`. See also
-  https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof
+  {url}`https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof`
 * `apply_rfl`:
   `rfl` is a macro that attempts both `eq_refl` and `apply_rfl`. Since `apply_rfl`
   subsumes `eq_refl`, we can use `apply_rfl` instead. This fails twice as fast as `rfl`.

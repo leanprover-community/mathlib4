@@ -78,7 +78,7 @@ instance _root_.LinearMap.CompatibleSMul.finsupp_dom [SMulZeroClass R M] [Distri
 
 instance _root_.LinearMap.CompatibleSMul.finsupp_cod [SMul R M] [SMulZeroClass R N]
     [LinearMap.CompatibleSMul M N R S] : LinearMap.CompatibleSMul M (ι →₀ N) R S where
-  map_smul f r m := by ext i; apply ((lapply i).comp f).map_smul_of_tower
+  map_smul f r m := by ext i; apply ((FunLike.evalLinearMap S (ι →₀ N) i).comp f).map_smul_of_tower
 
 end CompatibleSMul
 

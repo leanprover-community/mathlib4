@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra instance on adic completion
 
@@ -17,9 +20,9 @@ completion of any module is a module over the adic completion of the ring.
 
 ## Main definitions
 
-- `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
+* `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
 
-- `AdicCompletion.liftRingHom`: given a compatible family of ring maps
+* `AdicCompletion.liftRingHom`: given a compatible family of ring maps
   `R →+* S ⧸ I ^ n`, the lift ring map `R →+* AdicCompletion I S`.
 
 ## Implementation notes
