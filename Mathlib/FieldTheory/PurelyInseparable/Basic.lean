@@ -368,14 +368,13 @@ is an epimorphism in the category of fields. -/
 theorem injective_comp_algebraMap [CommRing L] [IsReduced L] :
     Function.Injective fun f : E →+* L ↦ f.comp (algebraMap F E) := fun f g heq ↦ by
   ext x
-  let q := ringExpChar F
   have := ringExpChar.expChar F
-  obtain ⟨n, y, h⟩ := IsPurelyInseparable.pow_mem F q x
+  obtain ⟨n, y, h⟩ := IsPurelyInseparable.pow_mem F _ x
   replace heq := congr($heq y)
   simp_rw [RingHom.comp_apply, h, map_pow] at heq
   nontriviality L
-  have := expChar_of_injective_ringHom (f.comp (algebraMap F E)).injective q
-  exact iterateFrobenius_inj L q n heq
+  have := expChar_of_injective_ringHom (f.comp (algebraMap F E)).injective _
+  exact iterateFrobenius_inj L _ n heq
 
 theorem injective_restrictDomain [CommRing L] [IsReduced L] [Algebra R L] [IsScalarTower R F E] :
     Function.Injective (AlgHom.domRestrict (A := R) F (C := E) (D := L)) := fun _ _ eq ↦
@@ -471,7 +470,7 @@ instance IsPurelyInseparable.normal [IsPurelyInseparable F E] : Normal F E where
   toIsAlgebraic := isAlgebraic F E
   splits' x := by
     have := ringExpChar.expChar F
-    obtain ⟨n, h⟩ := IsPurelyInseparable.minpoly_eq_X_sub_C_pow F (ringExpChar F) x
+    obtain ⟨n, h⟩ := IsPurelyInseparable.minpoly_eq_X_sub_C_pow F _ x
     rw [h]
     exact Splits.pow (Splits.X_sub_C _) _
 
@@ -694,10 +693,9 @@ lemma IsPurelyInseparable.exists_pow_pow_mem_range_tensorProduct_of_expChar
 
 lemma IsPurelyInseparable.exists_pow_mem_range_tensorProduct [IsPurelyInseparable k K]
     (x : R ⊗[k] K) : ∃ n > 0, x ^ n ∈ (algebraMap R (R ⊗[k] K)).range := by
-  let q := ringExpChar k
   have := ringExpChar.expChar k
-  obtain ⟨n, hr⟩ := exists_pow_pow_mem_range_tensorProduct_of_expChar q x
-  refine ⟨q ^ n, pow_pos ?_ _, hr⟩
-  obtain (hq | hq) := expChar_is_prime_or_one k q <;> simp [hq, Nat.Prime.pos]
+  obtain ⟨n, hr⟩ := exists_pow_pow_mem_range_tensorProduct_of_expChar _ x
+  refine ⟨(ringExpChar k) ^ n, pow_pos ?_ _, hr⟩
+  obtain (hq | hq) := expChar_is_prime_or_one k _ <;> simp [hq, Nat.Prime.pos]
 
 end
