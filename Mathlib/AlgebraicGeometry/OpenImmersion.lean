@@ -11,6 +11,9 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
 import Mathlib.CategoryTheory.Limits.Preorder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Open immersions of schemes
 -/
@@ -864,6 +867,7 @@ set_option backward.isDefEq.respectTransparency.types false in
   Y ---g---> Z
 
 ```
+
 is a pullback square and `g` is an open immersion, then the stalk map induced by `snd` at `p`
 is isomorphic to the stalk map of `f` at `fst p`.
 -/

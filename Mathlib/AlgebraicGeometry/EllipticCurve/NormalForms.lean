@@ -16,7 +16,7 @@ This file defines some normal forms of Weierstrass equations of elliptic curves.
 
 The following normal forms are in [silverman2009], section III.1, page 42.
 
-- `WeierstrassCurve.IsCharNeTwoNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharNeTwoNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₂X² + a₄X + a₆`. It is the normal form of characteristic ≠ 2.
 
   If 2 is invertible in the ring (for example, if it is a field of characteristic ≠ 2),
@@ -26,7 +26,7 @@ The following normal forms are in [silverman2009], section III.1, page 42.
 
 The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
 
-- `WeierstrassCurve.IsShortNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsShortNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₄X + a₆`. It is the normal form of characteristic ≠ 2 or 3, and
   also the normal form of characteristic = 3 and j = 0.
 
@@ -40,7 +40,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toShortNFOfCharThree`
   and `WeierstrassCurve.toShortNFOfCharThree_spec`).
 
-- `WeierstrassCurve.IsCharThreeJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharThreeJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² = X³ + a₂X² + a₆`. It is the normal form of characteristic = 3 and j ≠ 0.
 
   If the field is of characteristic = 3, then for any `WeierstrassCurve` with `b₂ ≠ 0` (for an
@@ -48,7 +48,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharThreeNF`
   and `WeierstrassCurve.toCharThreeNF_spec_of_b₂_ne_zero`).
 
-- `WeierstrassCurve.IsCharThreeNF` is the combination of the above two, that is, asserts that
+* `WeierstrassCurve.IsCharThreeNF` is the combination of the above two, that is, asserts that
   a `WeierstrassCurve` is of form `Y² = X³ + a₂X² + a₆` or `Y² = X³ + a₄X + a₆`.
   It is the normal form of characteristic = 3.
 
@@ -57,7 +57,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   (`WeierstrassCurve.exists_variableChange_isCharThreeNF`).
   See also `WeierstrassCurve.toCharThreeNF` and `WeierstrassCurve.toCharThreeNF_spec`.
 
-- `WeierstrassCurve.IsCharTwoJEqZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharTwoJEqZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² + a₃Y = X³ + a₄X + a₆`. It is the normal form of characteristic = 2 and j = 0.
 
   If the ring is of characteristic = 2, then for any `WeierstrassCurve` with `a₁ = 0` (for an
@@ -65,7 +65,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharTwoJEqZeroNF`
   and `WeierstrassCurve.toCharTwoJEqZeroNF_spec`).
 
-- `WeierstrassCurve.IsCharTwoJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
+* `WeierstrassCurve.IsCharTwoJNeZeroNF` is a type class which asserts that a `WeierstrassCurve` is
   of form `Y² + XY = X³ + a₂X² + a₆`. It is the normal form of characteristic = 2 and j ≠ 0.
 
   If the field is of characteristic = 2, then for any `WeierstrassCurve` with `a₁ ≠ 0` (for an
@@ -73,7 +73,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
   change it into such normal form (see `WeierstrassCurve.toCharTwoJNeZeroNF`
   and `WeierstrassCurve.toCharTwoJNeZeroNF_spec`).
 
-- `WeierstrassCurve.IsCharTwoNF` is the combination of the above two, that is, asserts that
+* `WeierstrassCurve.IsCharTwoNF` is the combination of the above two, that is, asserts that
   a `WeierstrassCurve` is of form `Y² + XY = X³ + a₂X² + a₆` or
   `Y² + a₃Y = X³ + a₄X + a₆`. It is the normal form of characteristic = 2.
 
@@ -84,7 +84,7 @@ The following normal forms are in [silverman2009], Appendix A, Proposition 1.1.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* [J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
 
 ## Tags
 

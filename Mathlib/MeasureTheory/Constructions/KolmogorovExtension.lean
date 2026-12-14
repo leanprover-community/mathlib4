@@ -14,6 +14,9 @@ public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 import Mathlib.MeasureTheory.Measure.AddContent.CompactSystem
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kolmogorov extension theorem
 

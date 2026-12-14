@@ -27,22 +27,15 @@ Notation used here:
 `(A : Subring R) (B : Subring S) (s : Set R)`
 
 * `instance : CompleteLattice (Subring R)` : the complete lattice structure on the subrings.
-
 * `Subring.center` : the center of a ring `R`.
-
 * `Subring.closure` : subring closure of a set, i.e., the smallest subring that includes the set.
-
 * `Subring.gi` : `closure : Set M → Subring M` and coercion `(↑) : Subring M → et M`
   form a `GaloisInsertion`.
-
 * `comap f B : Subring A` : the preimage of a subring `B` along the ring homomorphism `f`
-
 * `map f A : Subring B` : the image of a subring `A` along the ring homomorphism `f`.
 
 * `prod A B : Subring (R × S)` : the product of subrings
-
 * `f.range : Subring B` : the range of the ring homomorphism `f`.
-
 * `eqLocus f g : Subring R` : given ring homomorphisms `f g : R →+* S`,
      the subring of `R` where `f x = g x`
 
@@ -811,9 +804,11 @@ variable {s : Subring R}
 
 open Subring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a subsemiring.
+/--
+Restriction of a ring homomorphism to its range interpreted as a subsemiring.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →+* S) : R →+* f.range :=
   f.codRestrict f.range fun x => ⟨x, rfl⟩
 

@@ -254,10 +254,12 @@ end CommSemiring
 
 section HasDistribNeg
 
-/-- Typeclass for a negation operator that distributes across multiplication.
+/--
+Typeclass for a negation operator that distributes across multiplication.
 
 This is useful for dealing with submonoids of a ring that contain `-1` without having to duplicate
-lemmas. -/
+lemmas.
+-/
 class HasDistribNeg (α : Type*) [Mul α] extends InvolutiveNeg α where
   /-- Negation is left distributive over multiplication -/
   neg_mul : ∀ x y : α, -x * y = -(x * y)
@@ -521,54 +523,70 @@ variable {A : Type*}
 
 attribute [local instance] IsUnital.toMulOneClass
 
-/-- A unital non-associative semiring is a non-associative semiring.
+/--
+A unital non-associative semiring is a non-associative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocSemiring [NonUnitalNonAssocSemiring A] [IsUnital A] : NonAssocSemiring A where
 
-/-- A unital non-unital non-associative commutative semiring is a non-associative
+/--
+A unital non-unital non-associative commutative semiring is a non-associative
 commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommSemiring [NonUnitalNonAssocCommSemiring A] [IsUnital A] :
     NonAssocCommSemiring A where
 
-/-- A unital non-unital semiring is a semiring.
+/--
+A unital non-unital semiring is a semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toSemiring [NonUnitalSemiring A] [IsUnital A] : Semiring A where
 
-/-- A unital non-unital commutative semiring is a commutative semiring.
+/--
+A unital non-unital commutative semiring is a commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommSemiring [NonUnitalCommSemiring A] [IsUnital A] : CommSemiring A where
 
-/-- A unital non-unital non-associative ring is a non-associative ring.
+/--
+A unital non-unital non-associative ring is a non-associative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocRing [NonUnitalNonAssocRing A] [IsUnital A] : NonAssocRing A where
 
-/-- A unital non-unital non-associative commutative ring is a non-associative commutative ring.
+/--
+A unital non-unital non-associative commutative ring is a non-associative commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommRing [NonUnitalNonAssocCommRing A] [IsUnital A] : NonAssocCommRing A where
 
-/-- A unital non-unital ring is a ring.
+/--
+A unital non-unital ring is a ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toRing [NonUnitalRing A] [IsUnital A] : Ring A where
 
-/-- A unital non-unital commutative ring is a commutative ring.
+/--
+A unital non-unital commutative ring is a commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommRing [NonUnitalCommRing A] [IsUnital A] : CommRing A where
 
 end IsUnital

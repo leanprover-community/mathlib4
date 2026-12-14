@@ -31,11 +31,13 @@ joined only to a given index.
 ## Main definitions
 
 ### Exceptional types and the E family
+
 * `CartanMatrix.E` : The Cartan matrix of type Eₙ
 * `CartanMatrix.F₄` : The Cartan matrix of type F₄
 * `CartanMatrix.G₂` : The Cartan matrix of type G₂
 
 ### Classical types
+
 * `CartanMatrix.A` : The Cartan matrix of type Aₙ₋₁ (corresponding to sl(n))
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))
@@ -46,8 +48,8 @@ joined only to a given index.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] plates I -- IX
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
+* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] plates I -- IX
+* [J. Humphreys, _Introduction to Lie Algebras and Representation Theory_][humphreys1972]
   Chapter 11
 
 ## Tags
@@ -554,6 +556,13 @@ lemma mul_eq_one_iff {i j : ι} :
   have := hM.offDiag_nonpos i j hij
   rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
 
+lemma eq_neg_one_and_eq_neg_one_or_two_le_mul {i j : ι} (h : M i j ≠ 0) :
+    M i j = -1 ∧ M j i = -1 ∨ 2 ≤ M i j * M j i := by
+  rw [← hM.mul_eq_one_iff]
+  have := mul_ne_zero h <| (hM.zero_comm i j).not.mp h
+  have := hM.mul_nonneg_of_ne i j
+  lia
+
 section Submatrix
 
 variable {κ : Type*}
@@ -610,6 +619,9 @@ lemma exists_mul_mulVec_pos {x : ι → ℤ} (hx : x ≠ 0) :
     ∃ i, 0 < x i * (M *ᵥ x) i := by
   by_contra! hc
   exact hx <| hM.eq_zero_iff_forall.mpr hc
+
+lemma mulVec_eq_zero_iff {x : ι → ℤ} : M *ᵥ x = 0 ↔ x = 0 :=
+  ⟨fun h ↦ hM.eq_zero_iff_forall'.mpr (by simp [h]), by rintro rfl; simp⟩
 
 lemma det_ne_zero : M.det ≠ 0 := by
   by_contra h
@@ -852,6 +864,13 @@ See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
 
 @[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
   simp [addLeaf]
+
+lemma addLeaf_apply_apply (i j : Fin (n + 1)) :
+    addLeaf M k a b i j =
+      if hi : (i : ℕ) < n then
+        if hj : (j : ℕ) < n then M ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = k then a else 0
+      else if (j : ℕ) < n then (if (j : ℕ) = k then b else 0) else 2 := by
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [Fin.ext_iff]
 
 lemma reindex_addLeaf'_eq_addLeaf :
     letI e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv

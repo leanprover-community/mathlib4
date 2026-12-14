@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Encode
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matching with a RefinedDiscrTree
 
@@ -199,18 +202,18 @@ private def matchEverything (root : Std.HashMap Key TrieIndex) : TreeM α (Match
 Types are counted less towards the total matching score.
 The reason is that types are usually implicit arguments. For example
 
-- If the goal is `(1 : ℕ) = 1`, we could find
-  - `rfl (a : α) : a = a`.
+* If the goal is `(1 : ℕ) = 1`, we could find
+  * `rfl (a : α) : a = a`.
     This gets extra points for matching `1`
-  - `Nat.succ.inj (n m : ℕ) (h : n.succ = m.succ) : n = m`.
+  * `Nat.succ.inj (n m : ℕ) (h : n.succ = m.succ) : n = m`.
     This gets extra points for matching `ℕ`
 
   Clearly, `rfl` is better.
 
-- If we rewrite `|(0 : ℝ)|`, we could find
-  - `abs_zero : |(0 : α)| = 0`
+* If we rewrite `|(0 : ℝ)|`, we could find
+  * `abs_zero : |(0 : α)| = 0`
     This gets extra points for matching `0`
-  - `Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|`
+  * `Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|`
     This gets extra points for matching `ℝ`
 
   Clearly, `abs_zero` is better
