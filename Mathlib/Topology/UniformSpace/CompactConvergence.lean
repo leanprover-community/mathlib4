@@ -22,12 +22,12 @@ and also prove its basic properties.
 
 ## Main definitions
 
-- `ContinuousMap.toUniformOnFunIsCompact`:
+* `ContinuousMap.toUniformOnFunIsCompact`:
   natural embedding of `C(α, β)`
   into the space `α →ᵤ[{K | IsCompact K}] β` of all maps `α → β`
   with the uniform space structure of uniform convergence on compacts.
 
-- `ContinuousMap.compactConvergenceUniformSpace`:
+* `ContinuousMap.compactConvergenceUniformSpace`:
   the `UniformSpace` structure on `C(α, β)` induced by the map above.
 
 ## Main results

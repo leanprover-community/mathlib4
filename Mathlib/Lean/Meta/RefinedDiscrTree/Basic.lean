@@ -8,6 +8,9 @@ module
 public import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Definitions for `RefinedDiscrTree`
 
@@ -253,9 +256,9 @@ Discrimination tree trie. See `RefinedDiscrTree`.
 
 A `Trie` will normally have exactly one of the following
 
-- nonempty `values`
-- nonempty `stars`, `labelledStars` and/or `children`
-- nonempty `pending`
+* nonempty `values`
+* nonempty `stars`, `labelledStars` and/or `children`
+* nonempty `pending`
 
 But defining it as a structure that can have all at the same time turns out to be easier.
 -/
@@ -297,9 +300,9 @@ namespace RefinedDiscrTree
 variable {α : Type}
 
 /-- Format a `RefinedDiscrTree` as a flowchart.
-- Non-terminal nodes are of the form `{key} =>`, followed by all of the following nodes,
+* Non-terminal nodes are of the form `{key} =>`, followed by all of the following nodes,
   indented with 2 more spaces.
-- Terminal nodes have either "entries", containing the return values,
+* Terminal nodes have either "entries", containing the return values,
   or "pending entries", for nodes that have not been evaluated/expanded.
 
 For example:

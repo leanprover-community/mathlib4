@@ -10,18 +10,21 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of filters on sets
 
-A *filter* on a type `α` is a collection of sets of `α` which contains the whole `α`,
+A _filter_ on a type `α` is a collection of sets of `α` which contains the whole `α`,
 is upwards-closed, and is stable under intersection. They are mostly used to
 abstract two related kinds of ideas:
 
-* *limits*, including finite or infinite limits of sequences, finite or infinite limits of functions
+* _limits_, including finite or infinite limits of sequences, finite or infinite limits of functions
   at a point or at infinity, etc...
-* *things happening eventually*, including things happening for large enough `n : ℕ`, or near enough
+* _things happening eventually_, including things happening for large enough `n : ℕ`, or near enough
   a point `x`, or for close enough pairs of points, or things happening almost everywhere in the
-  sense of measure theory. Dually, filters can also express the idea of *things happening often*:
+  sense of measure theory. Dually, filters can also express the idea of _things happening often_:
   for arbitrarily large `n`, or at a point in any neighborhood of given a point etc...
 
 ## Main definitions
@@ -57,10 +60,10 @@ rather late in this file in order to immediately relate them to the lattice stru
 
 ## References
 
-*  [N. Bourbaki, *General Topology*][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`, which
-we do *not* require. This gives `Filter X` better formal properties, in particular a bottom element
+we do _not_ require. This gives `Filter X` better formal properties, in particular a bottom element
 `⊥` for its lattice structure, at the cost of including the assumption
 `[NeBot f]` in a number of lemmas and definitions.
 -/

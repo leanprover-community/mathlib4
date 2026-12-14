@@ -14,6 +14,9 @@ public import Mathlib.Topology.Algebra.Support
 
 import Mathlib.Algebra.Group.Pointwise.Set.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid actions continuous in the second variable
 

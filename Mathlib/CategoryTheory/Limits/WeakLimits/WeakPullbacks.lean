@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weak pullbacks
 

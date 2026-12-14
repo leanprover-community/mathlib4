@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Algebra.Order.Field.Pointwise
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Generalized polar coordinate change
 

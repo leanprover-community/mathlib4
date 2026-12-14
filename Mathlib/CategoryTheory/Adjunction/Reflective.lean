@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.HomCongr
 
 import Mathlib.CategoryTheory.Functor.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reflective functors
 
@@ -33,7 +36,7 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃}
 variable [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E]
 
 /--
-A functor is *reflective*, or *a reflective inclusion*, if it is fully faithful and right adjoint.
+A functor is _reflective_, or _a reflective inclusion_, if it is fully faithful and right adjoint.
 -/
 class Reflective (R : D ⥤ C) extends R.Full, R.Faithful where
   /-- a choice of a left adjoint to `R` -/

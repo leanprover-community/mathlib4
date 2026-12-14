@@ -14,6 +14,9 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity of scalar multiplication by positive elements
 
@@ -49,7 +52,7 @@ We use the following four typeclasses to reason about right scalar multiplicatio
 * `SMulPosReflectLT`: If `b ≥ 0`, then `a₁ • b < a₂ • b` implies `a₁ < a₂`.
 * `SMulPosReflectLE`: If `b > 0`, then `a₁ • b ≤ a₂ • b` implies `a₁ ≤ a₂`.
 
-Furthermore, in a *module*, i.e. a group acted on by a ring, `PosSMulMono` and `SMulPosMono` are
+Furthermore, in a _module_, i.e. a group acted on by a ring, `PosSMulMono` and `SMulPosMono` are
 equivalent (they are both the same as `∀ r ≥ 0, ∀ m ≥ 0, 0 ≤ r • m`),
 and similarly for `PosSMulStrictMono` and `SMulPosStrictMono`.
 To avoid dangerous instances going both, we have the extra two typeclasses:

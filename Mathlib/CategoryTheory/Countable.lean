@@ -9,6 +9,9 @@ public import Mathlib.Basic.Countable.Small
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.FinCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countable categories
 

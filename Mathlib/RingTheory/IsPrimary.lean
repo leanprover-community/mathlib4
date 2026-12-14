@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Ideal.Colon
 
 import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Primary submodules
 
@@ -29,7 +32,7 @@ to define the nilpotency of `r : R`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
   Chapter 4, Exercise 21.
 -/
 

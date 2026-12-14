@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Euclidean.Sphere.PolePolar
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tangency for spheres.
 

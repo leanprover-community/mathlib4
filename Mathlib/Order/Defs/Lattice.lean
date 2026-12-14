@@ -10,6 +10,9 @@ public import Mathlib.Order.Notation
 
 import Mathlib.Tactic.GRewrite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi-)lattices
 
@@ -59,7 +62,7 @@ class SemilatticeSup (α : Type u) extends PartialOrder α where
   protected le_sup_left : ∀ a b : α, a ≤ sup a b
   /-- The supremum is an upper bound on the second argument -/
   protected le_sup_right : ∀ a b : α, b ≤ sup a b
-  /-- The supremum is the *least* upper bound -/
+  /-- The supremum is the _least_ upper bound -/
   protected sup_le : ∀ a b c : α, a ≤ c → b ≤ c → sup a b ≤ c
 
 /-- A `SemilatticeInf` is a meet-semilattice, that is, a partial order
@@ -73,7 +76,7 @@ class SemilatticeInf (α : Type u) extends PartialOrder α where
   protected inf_le_left : ∀ a b : α, inf a b ≤ a
   /-- The infimum is a lower bound on the second argument -/
   protected inf_le_right : ∀ a b : α, inf a b ≤ b
-  /-- The infimum is the *greatest* lower bound -/
+  /-- The infimum is the _greatest_ lower bound -/
   protected le_inf : ∀ a b c : α, a ≤ b → a ≤ c → a ≤ inf b c
 
 attribute [to_dual existing] SemilatticeSup.casesOn
