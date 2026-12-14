@@ -18,6 +18,9 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Order.Filter.AtTopBot.ModEq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A collection of specific limit computations
 
@@ -81,15 +84,15 @@ theorem isLittleO_pow_pow_of_abs_lt_left {r₁ r₂ : ℝ} (h : |r₁| < |r₂|)
 open List in
 /-- Various statements equivalent to the fact that `f n` grows exponentially slower than `R ^ n`.
 
-* 0: $f n = o(a ^ n)$ for some $-R < a < R$;
-* 1: $f n = o(a ^ n)$ for some $0 < a < R$;
-* 2: $f n = O(a ^ n)$ for some $-R < a < R$;
-* 3: $f n = O(a ^ n)$ for some $0 < a < R$;
-* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $|f n| ≤ Ca^n$
+* 0: $`f n = o(a ^ n)` for some `-R < a < R`;
+* 1: $`f n = o(a ^ n)` for some `0 < a < R`;
+* 2: $`f n = O(a ^ n)` for some `-R < a < R`;
+* 3: $`f n = O(a ^ n)` for some `0 < a < R`;
+* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $`|f n| ≤ Ca^n`
   for all `n`;
-* 5: there exists `0 < a < R` and a positive `C` such that $|f n| ≤ Ca^n$ for all `n`;
-* 6: there exists `a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`;
-* 7: there exists `0 < a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`.
+* 5: there exists `0 < a < R` and a positive `C` such that $`|f n| ≤ Ca^n` for all `n`;
+* 6: there exists `a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`;
+* 7: there exists `0 < a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`.
 
 NB: For backwards compatibility, if you add more items to the list, please append them at the end of
 the list. -/
@@ -1145,7 +1148,7 @@ section NormedAddCommGroup
 variable [SeminormedRing K] [SeminormedAddCommGroup E]
 variable [Module K E] [NormSMulClass K E]
 
-/-- If `‖f x‖` tends to infinity while `‖f x • g x‖ stays bounded, then `g x` tends to zero. -/
+/-- If `‖f x‖` tends to infinity while `‖f x • g x‖` stays bounded, then `g x` tends to zero. -/
 lemma tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded {f : α → K} {g : α → E}
     {l : Filter α} (hmul : IsBoundedUnder (· ≤ ·) l fun x ↦ ‖f x • g x‖)
     (hf : Tendsto f l (cobounded K)) :
