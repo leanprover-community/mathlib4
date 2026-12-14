@@ -295,13 +295,6 @@ theorem linearIndependent_le_span'' {ι : Type v} {v : ι → M} (i : LinearInde
                Span.finsupp_linearCombination_repr] at h
     exact i h
 
-/-- Let `R` satisfy the strong rank condition. If `m` elements of a free rank `n` `R`-module are
-linearly independent, then `m ≤ n`. -/
-@[deprecated "Use `LinearIndependent.fintype_card_le_finrank` instead." (since := "2026-12-14")]
-theorem Basis.card_le_card_of_linearIndependent_aux {R : Type*} [Semiring R] [StrongRankCondition R]
-    (n : ℕ) {m : ℕ} (v : Fin m → Fin n → R) : LinearIndependent R v → m ≤ n := fun h => by
-  simpa using linearIndependent_le_basis (Pi.basisFun R (Fin n)) v h
-
 -- When the basis is not infinite this need not be true!
 /-- Over any ring `R` satisfying the strong rank condition,
 if `b` is an infinite basis for a module `M`,
@@ -368,6 +361,13 @@ theorem mk_eq_rank'.{m} (v : Basis ι R M) :
   Cardinal.lift_umax_eq.{w, v, m}.mpr v.mk_eq_rank
 
 end Module.Basis
+
+/-- Let `R` satisfy the strong rank condition. If `m` elements of a free rank `n` `R`-module are
+linearly independent, then `m ≤ n`. -/
+@[deprecated Module.Basis.card_le_card_of_linearIndependent +typeChanged (since := "2026-12-14")]
+theorem Basis.card_le_card_of_linearIndependent_aux {R : Type*} [Semiring R] [StrongRankCondition R]
+    (n : ℕ) {m : ℕ} (v : Fin m → Fin n → R) : LinearIndependent R v → m ≤ n := fun h => by
+  simpa using linearIndependent_le_basis (Pi.basisFun R (Fin n)) v h
 
 theorem rank_span {v : ι → M} (hv : LinearIndependent R v) :
     Module.rank R ↑(span R (range v)) = #(range v) := by
