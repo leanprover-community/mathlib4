@@ -12,7 +12,6 @@ public meta import Qq
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.ZMod.Defs
-public import Mathlib.RingTheory.Coprime.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 /-!
@@ -20,11 +19,45 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 `mulModCheck` checks a product of polynomials modulo a prime `p` and a polynomial `f` on lists of
 coefficients, by evaluating both sides of an equation over `ℕ` at one large number.
-`evalMul`, `evalPow` and `proveEqX?` use it to prove products, powers and equations in `𝔽ₚ[X]/(f)`,
-and `proveIsCoprime?` to prove coprimality to `f`.
+`evalMul`, `evalPow` and `proveEqX?` use it to prove products, powers and equations in `𝔽ₚ[X]/(f)`.
 -/
 
 open Polynomial
+
+public meta section
+
+open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead)
+
+namespace Mathlib.Tactic.PolynomialIrred
+
+/- This section is copied from `Mathlib.Tactic.RealRootCount.SturmCertificate`, with `ℚ`
+generalised to `K`.
+TODO: refactor the two files to share it. -/
+
+-- These are the classes that `ZMod p` has for every `p`, so that the tactic needs no
+-- `Fact p.Prime` to compute in `ZMod p`.
+variable {K : Type*} [CommRing K] [Inv K] [DecidableEq K]
+
+/-- Compute the division of the polynomials that `p` and `q` represent, when `K` is a field.
+
+Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
+Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
+def divMod (p q : List K) : List K × List K := Id.run do
+  let q := q.rdropWhile (· == 0)
+  if q.isEmpty then return ([], p.rdropWhile (· == 0))
+  let mut rem := p.rdropWhile (· == 0)
+  let mut quot : List K := []
+  for _ in [0:rem.length + 1 - q.length] do
+    if rem.length < q.length then break
+    let c := coeffLead rem * (coeffLead q)⁻¹
+    let shift := List.replicate (rem.length - q.length) 0
+    quot := coeffAddSmul c (shift ++ [1]) quot
+    rem := (coeffAddSmul (-c) (shift ++ q) rem).rdropWhile (· == 0)
+  return (quot, rem)
+
+end Mathlib.Tactic.PolynomialIrred
+
+end
 
 namespace Mathlib.Tactic.PolynomialIrred
 
@@ -87,11 +120,11 @@ noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℤ) : (ZMod p)[X] :=
   (ofCoeffList f).map (Int.castRingHom (ZMod p))
 
 /-- The class of `g` in `𝔽ₚ[X]/(f)`, where `f` and `g` are lists of coefficients. -/
-noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
+@[expose] noncomputable def polyMod (p : ℕ) (f : List ℤ) (g : List ℕ) :
     (ZMod p)[X] ⧸ Ideal.span {ofCoeffListZMod p f} :=
   Ideal.Quotient.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
-variable {b p : ℕ} {f : List ℤ} {g h q r c u : List ℕ}
+variable {b p : ℕ} {f : List ℤ} {g h q r c : List ℕ}
 
 theorem polyMod_one : polyMod p f [1] = 1 := by
   simp [polyMod, ofCoeffList_cons]
@@ -112,17 +145,6 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hp0 : p ≠ 0)
   simpa [polyMod, map_ofCoeffList_toNat_emod hp0] using
     congrArg (fun P ↦ Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f})
       (P.map (Nat.castRingHom (ZMod p)))) key
-
-theorem isCoprime_X_pow_sub_X_of_mul_eq {n : ℕ} (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
-    (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
-    IsCoprime (ofCoeffListZMod p f) (X ^ n - X) := by
-  let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
-  obtain ⟨c, hc⟩ : ofCoeffListZMod p f ∣ v * (X ^ n - X) - 1 := by
-    rw [← hg] at hmul
-    rw [← Ideal.Quotient.eq_zero_iff_dvd]
-    simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
-  refine ⟨-c, v, ?_⟩
-  rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
 
 theorem polyMod_eq_of_mul_one_eq (hmul : polyMod p f g * polyMod p f [1] = polyMod p f r) :
     polyMod p f g = polyMod p f r := by
@@ -148,44 +170,16 @@ open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffLead coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-section CommRing
-
--- These are the classes that `ZMod p` has for every `p`, so that the tactic needs no
--- `Fact p.Prime` to compute in `ZMod p`.
-variable {K : Type*} [CommRing K] [Inv K] [DecidableEq K]
-
--- TODO: share `divMod` with `Mathlib.Tactic.RealRootCount`.
-
-/-- Compute the division of the polynomials that `p` and `q` represent, when `K` is a field.
-
-Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
-Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
-def divMod (p q : List K) : List K × List K := Id.run do
-  let q := q.rdropWhile (· == 0)
-  if q.isEmpty then return ([], p.rdropWhile (· == 0))
-  let mut rem := p.rdropWhile (· == 0)
-  let mut quot : List K := []
-  for _ in [0:rem.length + 1 - q.length] do
-    if rem.length < q.length then break
-    let c := coeffLead rem * (coeffLead q)⁻¹
-    let shift := List.replicate (rem.length - q.length) 0
-    quot := coeffAddSmul c (shift ++ [1]) quot
-    rem := (coeffAddSmul (-c) (shift ++ q) rem).rdropWhile (· == 0)
-  return (quot, rem)
-
 /-- The inverse of `a` modulo `f` by the extended Euclidean algorithm, when they are coprime and
 `K` is a field. -/
-def invMod (f a : List K) : List K := Id.run do
+def invMod {K : Type*} [CommRing K] [Inv K] [DecidableEq K] (f a : List K) : List K := Id.run do
   let mut (r₀, r₁) := (f, a.rdropWhile (· == 0))
   let mut (t₀, t₁) : List K × List K := ([], [1])
-  for _ in [0:f.length] do
+  while !r₁.isEmpty do
     let (quot, rem) := divMod r₀ r₁
-    if rem.isEmpty then break
     (r₀, r₁) := (r₁, rem)
     (t₀, t₁) := (t₁, coeffAddSmul (-1) (coeffMul quot t₁) t₀)
-  return coeffAddSmul (coeffLead r₁)⁻¹ t₁ []
-
-end CommRing
+  return coeffAddSmul (coeffLead r₀)⁻¹ t₀ []
 
 /-- A list of coefficients as natural numbers, with a term for it. -/
 structure CoeffListLit where
@@ -244,20 +238,6 @@ partial def evalPow (g : CoeffListLit) (e : ℕ) :
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
       let ⟨w, hw⟩ := evalMul b fp fQ hp0 z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
-
-/-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
-proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` of `g - X`, with the
-product `u * g = 1 + X * u`. -/
-def proveIsCoprime? (g : CoeffListLit) {e : Q(ℕ)}
-    (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
-    Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
-  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
-  have u := CoeffListLit.ofZMod (invMod fp d)
-  let (quot, rem) := divMod (coeffMul u.toZMod d) fp
-  if rem == [1] then
-    have hmul := certifyMul b fp fQ hp0 u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
-    some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
-  else none
 
 /-- Proves that `g` is `X` in `𝔽ₚ[X]/(f)` (`none` when it is not), from the product
 `g * 1 = X`. -/

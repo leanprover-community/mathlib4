@@ -7,6 +7,7 @@ module
 
 public meta import Mathlib.Tactic.PolynomialIrred.PolyMod
 public meta import Mathlib.Util.Qq
+public import Mathlib.RingTheory.Coprime.Basic
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.Primality
 
@@ -44,6 +45,18 @@ private theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
   have key (l : List ℤ) (hl : ∀ a ∈ l, k ∣ a) : k ∣ (coeffGcd l : ℤ) := by
     induction l <;> simp_all [coeffGcd, Int.dvd_coe_gcd_iff]
   exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
+
+theorem isCoprime_X_pow_sub_X_of_mul_eq {p n : ℕ} {f : List ℤ} {g u : List ℕ}
+    (hg : polyMod p f [0, 1] ^ n = polyMod p f g)
+    (hmul : polyMod p f u * polyMod p f g = polyMod p f (1 :: u)) :
+    IsCoprime (ofCoeffListZMod p f) (X ^ n - X) := by
+  let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
+  obtain ⟨c, hc⟩ : ofCoeffListZMod p f ∣ v * (X ^ n - X) - 1 := by
+    rw [← hg] at hmul
+    rw [← Ideal.Quotient.eq_zero_iff_dvd]
+    simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
+  refine ⟨-c, v, ?_⟩
+  rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
 
 /-- The invariant of the Rabin check loop after `m` rounds, for `f` of degree `n`.
 `pow_eq` states that `X ^ p ^ m` is `g` in `𝔽ₚ[X]/(f)`.
@@ -94,8 +107,23 @@ end
 public meta section
 
 open Lean Meta Qq
+open Mathlib.Tactic.RealRootCount (coeffAddSmul coeffMul)
 
 namespace Mathlib.Tactic.PolynomialIrred
+
+/-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
+proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` of `g - X`, with the
+product `u * g = 1 + X * u`. -/
+def proveIsCoprime? {p : ℕ} (b : ℕ) (fp : List (ZMod p)) (fQ : Q(List ℤ)) (hp0 : Q($p ≠ 0))
+    (g : CoeffListLit) {e : Q(ℕ)} (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
+    Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
+  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
+  have u := CoeffListLit.ofZMod (invMod fp d)
+  let (quot, rem) := divMod (coeffMul u.toZMod d) fp
+  if rem == [1] then
+    have hmul := certifyMul b fp fQ hp0 u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
+    some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
+  else none
 
 /-- The state of Rabin's test modulo `p` on the polynomial with coefficients `fQ` and degree `n`. -/
 structure RabinState (p : ℕ) (fQ : Q(List ℤ)) (n : ℕ) where
