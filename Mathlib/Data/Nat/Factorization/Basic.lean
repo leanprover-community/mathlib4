@@ -10,6 +10,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic lemmas on prime factorizations
 -/
@@ -21,10 +24,9 @@ open Finset List Finsupp
 namespace Nat
 variable {a b m n p : ℕ}
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 /-! ## Lemmas characterising when `n.factorization p = 0` -/
-
 
 theorem factorization_eq_zero_of_lt {n p : ℕ} (h : n < p) : n.factorization p = 0 :=
   Finsupp.notMem_support_iff.mp (mt le_of_mem_primeFactors (not_le_of_gt h))
@@ -53,7 +55,7 @@ theorem factorization_eq_zero_iff' (n : ℕ) : n.factorization = 0 ↔ n = 0 ∨
 theorem factorization_prod_apply {α : Type*} {p : ℕ}
     {S : Finset α} {g : α → ℕ} (hS : ∀ x ∈ S, g x ≠ 0) :
     (S.prod g).factorization p = S.sum fun x => (g x).factorization p := by
-  rw [factorization_prod hS, finsetSum_apply]
+  rw [factorization_prod hS, sum_apply]
 
 /-- A product over `n.factorization` can be written as a product over `n.primeFactors`; -/
 lemma prod_factorization_eq_prod_primeFactors {β : Type*} [CommMonoid β] (f : ℕ → ℕ → β) :
@@ -79,7 +81,7 @@ theorem eq_pow_of_factorization_eq_single {n p k : ℕ} (hn : n ≠ 0)
 
 /-- The only prime factor of prime `p` is `p` itself. -/
 theorem Prime.eq_of_factorization_pos {p q : ℕ} (hp : Prime p) (h : p.factorization q ≠ 0) :
-    p = q := by simpa [hp.factorization, single_apply] using h
+    p = q := by simpa [hp.factorization, single_apply, eq_comm] using h
 
 /-! ### Equivalence between `ℕ+` and `ℕ →₀ ℕ` with support in the primes. -/
 
@@ -437,7 +439,6 @@ theorem factorization_eq_card_pow_dvd_of_lt (hm : m.Prime) (hn : 0 < n) (hb : n 
 
 /-! ### Factorization and coprimes -/
 
-
 /-- If `p` is a prime factor of `a` then the power of `p` in `a` is the same that in `a * b`,
 for any `b` coprime to `a`. -/
 theorem factorization_eq_of_coprime_left {p a b : ℕ} (hab : Coprime a b)
@@ -501,8 +502,8 @@ lemma pairwise_coprime_pow_primeFactors_factorization :
   intro p1 p2 hp
   refine Nat.Coprime.pow (n.factorization p1) (n.factorization p2) ?_
   refine (Nat.coprime_primes ?_ ?_).mpr <| Subtype.coe_ne_coe.mpr hp
-  · exact Nat.prime_of_mem_primeFactors p1.2
-  · exact Nat.prime_of_mem_primeFactors p2.2
+  · exact Nat.prime_of_mem_primeFactors p1.property
+  · exact Nat.prime_of_mem_primeFactors p2.property
 
 theorem dvd_prod_primeFactors_pow_self {n : ℕ} (hn : n ≠ 0) :
     n ∣ (∏ p ∈ n.primeFactors, p) ^ n := by

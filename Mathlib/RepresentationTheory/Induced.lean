@@ -7,11 +7,14 @@ module
 
 public import Mathlib.RepresentationTheory.Coinvariants
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induced representations
 
 Given a commutative ring `k`, a group homomorphism `φ : G →* H`, and a `k`-linear
-`G`-representation `A`, this file introduces the induced representation $Ind_G^H(A)$ of `A` as
+`G`-representation `A`, this file introduces the induced representation $`Ind_G^H(A)` of `A` as
 an `H`-representation.
 
 By `ind φ A` we mean the `(k[H] ⊗[k] A)_G` with the `G`-representation on `k[H]` defined by `φ`.
@@ -38,7 +41,6 @@ is used to prove Shapiro's lemma in
   `A : Rep k G`, this is a natural isomorphism between the functor sending `B : Rep k H` to
   `(Ind(φ)(A) ⊗ B)_H` and the one sending `B` to `(A ⊗ Res(φ)(B))_G`. Used to prove Shapiro's
   lemma.
-
 -/
 
 @[expose] public section
@@ -105,7 +107,7 @@ noncomputable abbrev ind : Rep k H := Rep.of (A.ρ.ind φ)
 a morphism of `H`-representations `(k[H] ⊗[k] A)_G ⟶ (k[H] ⊗[k] B)_G`. -/
 noncomputable def indMap {A B : Rep k G} (f : A ⟶ B) : ind φ A ⟶ ind φ B := Rep.ofHom
   ⟨Representation.Coinvariants.map _ _ ⟨f.hom.toLinearMap.lTensor _, by
-    simp [LinearMap.lTensor_comp_map, f.hom.2, LinearMap.map_comp_lTensor]⟩,
+    simp [LinearMap.lTensor_comp_map, f.hom.isIntertwining', LinearMap.map_comp_lTensor]⟩,
     fun g ↦ by ext; simp⟩
 
 variable (k) in

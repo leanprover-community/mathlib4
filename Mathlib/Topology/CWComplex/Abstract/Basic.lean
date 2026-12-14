@@ -23,19 +23,20 @@ This file defines (relative) CW-complexes using a categorical approach.
 
 * `CWComplex`: A CW-complex is a relative CW-complex whose `sk 0` (i.e., $(-1)$-skeleton) is empty.
 
-## Implementation Notes
+## Implementation notes
 
 This file provides a categorical approach to CW complexes,
 defining them via colimits and transfinite compositions.
 For a classical approach that defines CW complexes via explicit cells and attaching maps,
 see `Mathlib/Topology/CWComplex/Classical/Basic.lean`.
 The two approaches are equivalent but serve different purposes:
+
 * This approach is more suitable for categorical arguments and generalizations
 * The classical approach is more convenient for concrete geometric arguments
 
 ## References
 
-* [R. Fritsch and R. Piccinini, *Cellular Structures in Topology*][fritsch-piccinini1990]
+* [R. Fritsch and R. Piccinini, _Cellular Structures in Topology_][fritsch-piccinini1990]
 
 ## TODO
 
@@ -47,7 +48,6 @@ The two approaches are equivalent but serve different purposes:
 public section
 
 open TopCat
-
 
 universe u
 

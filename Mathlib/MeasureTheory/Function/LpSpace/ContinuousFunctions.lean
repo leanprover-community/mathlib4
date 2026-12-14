@@ -10,13 +10,15 @@ public import Mathlib.Topology.ContinuousMap.Compact
 
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous functions in Lp space
 
 When `α` is a topological space equipped with a finite Borel measure, there is a bounded linear map
 from the normed space of bounded continuous functions (`α →ᵇ E`) to `Lp E p μ`. We construct this
 as `BoundedContinuousFunction.toLp`.
-
 -/
 
 @[expose] public section
@@ -45,7 +47,7 @@ namespace BoundedContinuousFunction
 
 /-- A bounded continuous function is in `L∞`. -/
 theorem memLp_top (f : α →ᵇ E) : MemLp f ⊤ μ := by
-  rw [memLp_iff, eLpNorm_exponent_top (by fun_prop)]
+  rw [memLp_exponent_top (by fun_prop)]
   exact eLpNormEssSup_lt_top_of_ae_bound <| univ_mem' (id norm_coe_le_norm f)
 
 variable [IsFiniteMeasure μ]

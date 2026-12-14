@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Functor
 public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The Kan extension functor
 
 Given a functor `L : C ⥤ D`, we define the left Kan extension functor
@@ -21,7 +24,6 @@ with `L` (see `Functor.lanAdjunction`).
 Similarly, we define the right Kan extension functor
 `L.ran : (C ⥤ H) ⥤ (D ⥤ H)` which sends a functor `F : C ⥤ H` to its
 right Kan extension along `L`.
-
 -/
 
 @[expose] public section
@@ -243,7 +245,6 @@ lemma ι_colimitIsoColimitGrothendieck_hom (X : C) :
   exact (ι_colimitIsoColimitGrothendieck_inv L G ⟨L.obj X, .mk (𝟙 _)⟩).symm
 
 end HasPointwiseLeftKanExtension
-
 
 section
 

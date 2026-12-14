@@ -5,7 +5,7 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.Algebra.Group.Int.TypeTags
+public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
@@ -40,7 +40,7 @@ This file defines the Selmer group $K(S, n)$ and some basic facts.
 
 ## Notation
 
-* `K⟮S, n⟯`: the Selmer group with parameters `K`, `S`, and `n`.
+* `K⟮S, n⟯`: the Selmer group with parameters `K`, `S`, and `n` (with `open IsDedekindDomain`).
 
 ## Implementation notes
 
@@ -63,15 +63,13 @@ class group, selmer group, unit group
 
 @[expose] public section
 
-set_option quotPrecheck false
-local notation K "/" n => Kˣ ⧸ (powMonoidHom n : Kˣ →* Kˣ).range
+local notation K "/" n => Units.ModPow K n
 
 namespace IsDedekindDomain
 
 noncomputable section
 
 open WithZero
-open scoped WithZero nonZeroDivisors
 
 universe u v
 
@@ -80,45 +78,45 @@ variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
 
 /-! ### Valuations of non-zero elements -/
 
-
 namespace HeightOneSpectrum
 
 /-- The multiplicative `v`-adic valuation on `Kˣ`. -/
-def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
-  let hx := IsLocalization.sec R⁰ (x : K)
-  Multiplicative.ofAdd <|
-    (-(Associates.mk v.asIdeal).count (Associates.mk <| Ideal.span {hx.fst}).factors : ℤ) -
-      (-(Associates.mk v.asIdeal).count (Associates.mk <| Ideal.span {(hx.snd : R)}).factors : ℤ)
-
-set_option backward.isDefEq.respectTransparency.types false in
-@[simp]
-theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
-    (v.valuationOfNeZeroToFun x : ℤᵐ⁰) = v.valuation K x := by
-  classical
-  rw [show v.valuation K x = _ * _ by rw [valuation_def]; rfl]
-  rw [Units.val_inv_eq_inv_val]
-  change _ = ite _ _ _ * (ite _ _ _)⁻¹
-  simp_rw [IsLocalization.toLocalizationMap_sec, SubmonoidClass.coe_subtype,
-    ite_eq_right <| IsLocalization.sec_fst_ne_zero x.ne_zero,
-    ite_eq_right (nonZeroDivisors.coe_ne_zero _),
-    ← exp_neg, ← exp_add, valuationOfNeZeroToFun, ← sub_eq_add_neg, exp]
-
-/-- The multiplicative `v`-adic valuation on `Kˣ`. -/
-def valuationOfNeZero : Kˣ →* Multiplicative ℤ where
-  toFun := v.valuationOfNeZeroToFun
-  map_one' := by rw [← WithZero.coe_inj, valuationOfNeZeroToFun_eq]; exact map_one _
-  map_mul' _ _ := by
-    rw [← WithZero.coe_inj, WithZero.coe_mul]
-    simp only [valuationOfNeZeroToFun_eq]; exact map_mul _ _ _
+def valuationOfNeZero : Kˣ →* Multiplicative ℤ :=
+  unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
 
 @[simp]
 theorem valuationOfNeZero_eq (x : Kˣ) : (v.valuationOfNeZero x : ℤᵐ⁰) = v.valuation K x :=
-  valuationOfNeZeroToFun_eq v x
+  coe_unitsWithZeroEquiv_eq_units_val _
+
+/-- The multiplicative `v`-adic valuation on `Kˣ`, as a function. -/
+@[deprecated valuationOfNeZero +typeChanged (since := "2026-11-29")]
+def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
+  v.valuationOfNeZero x
+
+@[deprecated valuationOfNeZero_eq +typeChanged (since := "2026-11-29")]
+theorem valuationOfNeZeroToFun_eq (x : Kˣ) :
+    (v.valuationOfNeZeroToFun x : ℤᵐ⁰) = v.valuation K x :=
+  v.valuationOfNeZero_eq x
+
+theorem valuationOfNeZero_eq_iff {x : Kˣ} {m : Multiplicative ℤ} :
+    v.valuationOfNeZero x = m ↔ v.valuation K x = m := by
+  rw [← WithZero.coe_inj, valuationOfNeZero_eq]
+
+@[simp]
+theorem toAdd_valuationOfNeZero_eq_log (x : Kˣ) :
+    (v.valuationOfNeZero x).toAdd = log (v.valuation K x) :=
+  congr(log $(v.valuationOfNeZero_eq x))
+
+variable (K) in
+theorem valuationOfNeZero_surjective : Function.Surjective (v.valuationOfNeZero (K := K)) := by
+  intro m
+  obtain ⟨x, hx⟩ := v.valuation_surjective K m
+  exact ⟨.mk0 x fun h ↦ by simp [h] at hx, v.valuationOfNeZero_eq_iff.mpr hx⟩
 
 @[simp]
 theorem valuation_of_unit_eq (x : Rˣ) :
     v.valuationOfNeZero (Units.map (algebraMap R K : R →* K) x) = 1 := by
-  rw [← WithZero.coe_inj, valuationOfNeZero_eq, Units.coe_map, eq_iff_le_not_lt]
+  rw [valuationOfNeZero_eq_iff, Units.coe_map, eq_iff_le_not_lt]
   constructor
   · exact v.valuation_le_one x
   · obtain ⟨x, _, hx, _⟩ := x
@@ -130,42 +128,47 @@ theorem valuation_of_unit_eq (x : Rˣ) :
     exact v.intValuation_le_one _
 
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
-def valuationOfNeZeroMod (n : ℕ) : (K / n) →* Multiplicative (ZMod n) :=
-  -- TODO: this definition does a lot of defeq abuse between `Multiplicative` and `Additive`,
-  -- so we need `erw` below.
-  (Int.quotientZMultiplesNatEquivZMod n).toMultiplicative.toMonoidHom.comp <|
-    QuotientGroup.map (powMonoidHom n : Kˣ →* Kˣ).range
-      (AddSubgroup.toSubgroup (AddSubgroup.zmultiples (n : ℤ)))
-      v.valuationOfNeZero
-      (by
-        rintro _ ⟨x, rfl⟩
-        exact
-          ⟨v.valuationOfNeZero x, by simp only [powMonoidHom_apply, map_pow, Int.toAdd_pow]; rfl⟩)
+def valuationOfNeZeroMod (n : ℕ) : (K/n) →* Multiplicative (ZMod n) :=
+  QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.valuationOfNeZero) <| by
+    rintro _ ⟨x, rfl⟩
+    simp
 
 @[simp]
+theorem valuationOfNeZeroMod_mk (n : ℕ) (x : Kˣ) :
+    v.valuationOfNeZeroMod n (x : K/n) = .ofAdd ((v.valuationOfNeZero x).toAdd : ZMod n) :=
+  rfl
+
+theorem valuationOfNeZeroMod_mk_eq_one_iff {n : ℕ} {x : Kˣ} :
+    v.valuationOfNeZeroMod n (x : K/n) = 1 ↔ (n : ℤ) ∣ log (v.valuation K x) := by
+  simp [ZMod.intCast_zmod_eq_zero_iff_dvd]
+
 theorem valuation_of_unit_mod_eq (n : ℕ) (x : Rˣ) :
-    v.valuationOfNeZeroMod n (Units.map (algebraMap R K : R →* K) x : K / n) = 1 := by
-  -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
-  erw [valuationOfNeZeroMod, MonoidHom.comp_apply, ← QuotientGroup.coe_mk',
-    QuotientGroup.map_mk' (G := Kˣ) (N := MonoidHom.range (powMonoidHom n)),
-    valuation_of_unit_eq, QuotientGroup.mk_one, map_one]
+    v.valuationOfNeZeroMod n (Units.map (algebraMap R K : R →* K) x : K/n) = 1 := by
+  simp
 
 end HeightOneSpectrum
 
 /-! ### Selmer groups -/
 
-
 variable {S S' : Set <| HeightOneSpectrum R} {n : ℕ}
 
 /-- The Selmer group `K⟮S, n⟯`. -/
-def selmerGroup : Subgroup <| K / n where
+def selmerGroup : Subgroup <| K/n where
   carrier := {x : K/n | ∀ (v) (_ : v ∉ S), (v : HeightOneSpectrum R).valuationOfNeZeroMod n x = 1}
   one_mem' _ _ := by rw [map_one]
   mul_mem' hx hy v hv := by rw [map_mul, hx v hv, hy v hv, one_mul]
   inv_mem' hx v hv := by rw [map_inv, hx v hv, inv_one]
 
--- Porting note: was `scoped[SelmerGroup]` but that does not work even using `open SelmerGroup`
-local notation K "⟮" S "," n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
+-- TODO: add a delaborator.
+@[inherit_doc selmerGroup]
+scoped notation:max K "⟮" S ", " n "⟯" => @selmerGroup _ _ _ K _ _ _ S n
+
+theorem mem_selmerGroup_iff {x : K/n} : x ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, v.valuationOfNeZeroMod n x = 1 :=
+  .rfl
+
+theorem mk_mem_selmerGroup_iff {x : Kˣ} :
+    (x : K/n) ∈ K⟮S,n⟯ ↔ ∀ v ∉ S, (n : ℤ) ∣ log (v.valuation K x) :=
+  mem_selmerGroup_iff.trans <| forall₂_congr fun v _ ↦ v.valuationOfNeZeroMod_mk_eq_one_iff
 
 namespace selmerGroup
 
@@ -173,12 +176,12 @@ theorem monotone (hS : S ≤ S') : K⟮S,n⟯ ≤ K⟮S',n⟯ := fun _ hx v => h
 
 /-- The multiplicative `v`-adic valuations on `K⟮S, n⟯` for all `v ∈ S`. -/
 def valuation : K⟮S,n⟯ →* S → Multiplicative (ZMod n) where
-  toFun x v := (v : HeightOneSpectrum R).valuationOfNeZeroMod n (x : K / n)
+  toFun x v := (v : HeightOneSpectrum R).valuationOfNeZeroMod n (x : K/n)
   map_one' := funext fun _ => map_one _
   map_mul' x y := by simp only [Subgroup.coe_mul, map_mul]; rfl
 
 theorem valuation_ker_eq :
-    valuation.ker = K⟮(∅ : Set <| HeightOneSpectrum R),n⟯.subgroupOf (K⟮S,n⟯) := by
+    valuation.ker = K⟮(∅ : Set <| HeightOneSpectrum R),n⟯.subgroupOf K⟮S,n⟯ := by
   ext ⟨_, hx⟩
   constructor
   · intro hx' v _
@@ -224,7 +227,7 @@ theorem fromUnit_ker [hn : Fact <| 0 < n] :
       by simp only [powMonoidHom_apply, RingHom.toMonoidHom_eq_coe, map_pow]⟩
 
 /-- The injection induced by the natural homomorphism from `Rˣ` to `K⟮∅, n⟯`. -/
-def fromUnitLift [Fact <| 0 < n] : (R / n) →* K⟮(∅ : Set <| HeightOneSpectrum R),n⟯ :=
+def fromUnitLift [Fact <| 0 < n] : (R/n) →* K⟮(∅ : Set <| HeightOneSpectrum R),n⟯ :=
   (QuotientGroup.kerLift _).comp
     (QuotientGroup.quotientMulEquivOfEq (fromUnit_ker (R := R))).symm.toMonoidHom
 

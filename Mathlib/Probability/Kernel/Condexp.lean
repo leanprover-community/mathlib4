@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.CondDistrib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kernel associated with a conditional expectation
 
@@ -27,11 +30,9 @@ on `Ω` allows us to do so.
 ## Main statements
 
 * `condExp_ae_eq_integral_condExpKernel`: `μ[f | m] =ᵐ[μ] fun ω => ∫ y, f y ∂(condExpKernel μ m ω)`.
-
 -/
 
 public section
-
 
 open MeasureTheory Set Filter TopologicalSpace
 
