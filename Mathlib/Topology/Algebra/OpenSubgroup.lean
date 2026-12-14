@@ -404,9 +404,9 @@ theorem isClosed_of_locallyCompactSpace [T2Space G] {H : Subgroup G} [LocallyCom
   obtain ⟨U, hU, hUK⟩ := hK1
   refine isLocallyClosedAt_iff_exists_inter_closure_subset.mpr
     ⟨interior U, interior_mem_nhds.mpr hU, ?_⟩
-  grw [isOpen_interior.inter_closure, closure_minimal _ (hK.image continuous_subtype_val).isClosed]
+  grw [isOpen_interior.inter_closure, closure_minimal _ (hK.image continuous_subtypeVal).isClosed]
   · rintro _ ⟨x, _, rfl⟩
-    exact x.2
+    exact x.property
   · intro x hx
     exact ⟨⟨x, hx.2⟩, hUK (interior_subset (s := U) hx.1), rfl⟩
 
