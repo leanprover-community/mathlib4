@@ -7,11 +7,14 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import Mathlib.CategoryTheory.Category.Cat.CartesianClosed
-public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 
 import Mathlib.AlgebraicTopology.SimplexCategory.MorphismProperty
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 import Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The adjunction between the nerve and the homotopy category functor
@@ -384,7 +387,6 @@ open SSet
 isomorphism, the composite of the adjunctions `SSet.coskAdj 2` and `nerve₂Adj`. -/
 noncomputable def nerveAdjunction : hoFunctor ⊣ nerveFunctor :=
   Adjunction.ofNatIsoRight ((SSet.coskAdj 2).comp Truncated.nerve₂Adj) Nerve.cosk₂Iso.symm
-
 
 /-- Repleteness exists for full and faithful functors but not fully faithful functors, which is
 why we do this inefficiently. -/

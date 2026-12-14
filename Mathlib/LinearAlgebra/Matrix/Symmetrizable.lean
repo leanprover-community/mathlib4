@@ -12,13 +12,15 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetrizable Matrices
 
 A matrix `M` is symmetrizable if there exists a diagonal matrix `D` such that `D * M` is symmetric.
 If furthermore the diagonal entries of `D` are positive, `M` is said to be positively
 symmetrizable.
-
 -/
 
 public section
@@ -27,6 +29,11 @@ namespace Matrix
 
 variable {ι κ R : Type*} {M N : Matrix ι ι R}
 
+lemma isSymm_diagonal_mul_iff [Fintype ι] [DecidableEq ι] [NonUnitalNonAssocSemiring R]
+    {d : ι → R} :
+    (diagonal d * M).IsSymm ↔ ∀ i j, d i * M i j = d j * M j i := by
+  simp [IsSymm, ← ext_iff, diagonal_mul, eq_comm]
+
 /-- A matrix is symmetrizable if it is symmetric when multiplied by a diagonal matrix of diagonal
 entries that do not divide zero. -/
 def IsSymmetrizable [MonoidWithZero R] (M : Matrix ι ι R) : Prop :=
@@ -34,17 +41,18 @@ def IsSymmetrizable [MonoidWithZero R] (M : Matrix ι ι R) : Prop :=
 
 section IsSymmetrizable
 
-lemma IsSymm.IsSymmetrizable [MonoidWithZero R] (h : M.IsSymm) :
+lemma IsSymmetrizable.of_isEmpty [Semiring R] [IsEmpty ι] :
+    M.IsSymmetrizable :=
+  ⟨1, isEmptyElim, isEmptyElim⟩
+
+lemma IsSymm.isSymmetrizable [MonoidWithZero R] (h : M.IsSymm) :
     M.IsSymmetrizable := by
   use 1
   simp [h.apply]
 
 lemma isSymmetrizable_iff [DecidableEq ι] [Fintype ι] [Semiring R] :
     M.IsSymmetrizable ↔ ∃ d : ι → R, (∀ i, d i ∈ nonZeroDivisors R) ∧ (diagonal d * M).IsSymm := by
-  refine ⟨fun ⟨d, hd, h⟩ ↦ ⟨d, hd, ?_⟩, fun ⟨d, hd, h⟩ ↦ ⟨d, hd, fun i j ↦ ?_⟩⟩
-  · ext i j
-    rw [diagonal_mul, transpose_apply, diagonal_mul, h i j]
-  · rw [← diagonal_mul, ← diagonal_mul, h.apply i j]
+  simp_rw [isSymm_diagonal_mul_iff, IsSymmetrizable]
 
 lemma isSymmetrizable_iff' [Field R] [DecidableEq ι] [Fintype ι] (M : Matrix ι ι R) :
     M.IsSymmetrizable ↔ ∃ d : ι → R, IsUnit (diagonal d) ∧ (diagonal d * M).IsSymm := by
@@ -99,7 +107,7 @@ lemma isSymmetrizable_iff_of_pairwise_eq [MonoidWithZero R] (h : Pairwise fun i 
     · rw [h hij, hM, h hij.symm]
 
 @[simp]
-lemma isSymmetrizable_iff_add_diagonal [DecidableEq ι] [Semiring R] (d : ι → R) :
+lemma isSymmetrizable_add_diagonal_iff [DecidableEq ι] [Semiring R] (d : ι → R) :
     (M + diagonal d).IsSymmetrizable ↔ M.IsSymmetrizable := by
   rw [isSymmetrizable_iff_of_pairwise_eq]
   intro _ _ h
@@ -115,12 +123,16 @@ def IsPosSymmetrizable [Semiring R] [LT R]
 
 section IsPosSymmetrizable
 
+lemma IsPosSymmetrizable.of_isEmpty [Semiring R] [LT R] [IsEmpty ι] :
+    M.IsPosSymmetrizable :=
+  ⟨1, isEmptyElim, isEmptyElim⟩
+
 lemma IsPosSymmetrizable.isSymmetrizable [Semiring R] [IsDomain R] [Preorder R]
     (h : M.IsPosSymmetrizable) : M.IsSymmetrizable := by
   obtain ⟨d, hd, h⟩ := h
   exact ⟨d, fun i ↦ mem_nonZeroDivisors_iff_ne_zero.mpr (hd i).ne.symm, h⟩
 
-lemma IsSymm.IsPosSymmetrizable [Semiring R] [IsDomain R] [PartialOrder R] [ZeroLEOneClass R]
+lemma IsSymm.isPosSymmetrizable [Semiring R] [IsDomain R] [PartialOrder R] [ZeroLEOneClass R]
     (h : M.IsSymm) :
     IsPosSymmetrizable M := by
   use 1
@@ -128,10 +140,7 @@ lemma IsSymm.IsPosSymmetrizable [Semiring R] [IsDomain R] [PartialOrder R] [Zero
 
 lemma isPosSymmetrizable_iff [DecidableEq ι] [Fintype ι] [Semiring R] [LT R] :
     M.IsPosSymmetrizable ↔ ∃ d : ι → R, (∀ i, 0 < d i) ∧ (diagonal d * M).IsSymm := by
-  refine ⟨fun ⟨d, hd, h⟩ ↦ ⟨d, hd, ?_⟩, fun ⟨d, hd, h⟩ ↦ ⟨d, hd, fun i j ↦ ?_⟩⟩
-  · ext i j
-    rw [diagonal_mul, transpose_apply, diagonal_mul, h i j]
-  · rw [← diagonal_mul, ← diagonal_mul, h.apply i j]
+  simp_rw [isSymm_diagonal_mul_iff, IsPosSymmetrizable]
 
 lemma IsPosSymmetrizable.transpose [Finite ι] [CommSemiring R] [IsDomain R] [PartialOrder R]
     [ZeroLEOneClass R] [PosMulStrictMono R] (h : M.IsPosSymmetrizable) :
@@ -174,7 +183,7 @@ lemma isPosSymmetrizable_iff_of_pairwise_eq [Semiring R] [LT R]
     · rw [h hij, hM, h hij.symm]
 
 @[simp]
-lemma isPosSymmetrizable_iff_add_diagonal [DecidableEq ι] [Semiring R] [LT R] (d : ι → R) :
+lemma isPosSymmetrizable_add_diagonal_iff [DecidableEq ι] [Semiring R] [LT R] (d : ι → R) :
     (M + diagonal d).IsPosSymmetrizable ↔ M.IsPosSymmetrizable := by
   rw [isPosSymmetrizable_iff_of_pairwise_eq]
   intro _ _ h

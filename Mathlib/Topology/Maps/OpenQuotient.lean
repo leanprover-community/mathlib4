@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Maps.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Open quotient maps
 
@@ -16,9 +19,9 @@ We use the latter characterization as a definition.
 
 Many important quotient maps are open quotient maps, including
 
-- the quotient map from a topological space to its quotient by the action of a group;
-- the quotient map from a topological group to its quotient by a normal subgroup;
-- the quotient map from a topological space to its separation quotient.
+* the quotient map from a topological space to its quotient by the action of a group;
+* the quotient map from a topological group to its quotient by a normal subgroup;
+* the quotient map from a topological space to its separation quotient.
 
 Contrary to general quotient maps,
 the category of open quotient maps is closed under `Prod.map`.
@@ -47,7 +50,8 @@ theorem of_isOpenMap_isQuotientMap (ho : IsOpenMap f) (hq : IsQuotientMap f) :
 
 theorem comp {g : Y → Z} (hg : IsOpenQuotientMap g) (hf : IsOpenQuotientMap f) :
     IsOpenQuotientMap (g ∘ f) :=
-  ⟨.comp hg.1 hf.1, .comp hg.2 hf.2, .comp hg.3 hf.3⟩
+  ⟨.comp hg.surjective hf.surjective, .comp hg.continuous hf.continuous,
+    .comp hg.isOpenMap hf.isOpenMap⟩
 
 theorem of_comp {g : Y → Z} (hf : Continuous f) (f_surj : Surjective f) (hg : Continuous g)
     (h : IsOpenQuotientMap (g ∘ f)) : IsOpenQuotientMap g :=
@@ -103,6 +107,7 @@ Given the following diagram with `f` inducing, `p` surjective,
 `q` an open quotient map, and `g` injective. Suppose the image of `A` in `B` is stable
 under the equivalence mod `q`, then the coinduced topology on `C` (from `A`)
 coincides with the induced topology (from `D`).
+
 ```
 A -f→ B
 ∣     ∣
@@ -127,7 +132,7 @@ lemma coinduced_eq_induced_of_isOpenQuotientMap_of_isInducing
     ← hq.isQuotientMap.isOpen_preimage]
   constructor
   · rintro ⟨V, hV, e⟩
-    refine ⟨V, hq.continuous.1 _ (hq.isOpenMap _ hV), ?_⟩
+    refine ⟨V, hq.continuous.isOpen_preimage _ (hq.isOpenMap _ hV), ?_⟩
     ext x
     obtain ⟨x, rfl⟩ := hp x
     constructor

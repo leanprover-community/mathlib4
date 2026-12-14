@@ -146,8 +146,8 @@ theorem coe_eq_univ : (s : Set α) = univ ↔ s = ⊥ := by simp [SetLike.ext'_i
 theorem coe_eq_empty : (s : Set α) = ∅ ↔ s = ⊤ := by simp [SetLike.ext'_iff]
 
 @[to_dual (attr := simp, norm_cast)]
-lemma coe_nonempty : (s : Set α).Nonempty ↔ s ≠ ⊤ :=
-  nonempty_iff_ne_empty.trans coe_eq_empty.not
+lemma coe_nonempty : (s : Set α).Nonempty ↔ s ≠ ⊤ := by
+  simp [← ne_empty_iff_nonempty]
 
 @[to_dual (attr := simp, norm_cast)]
 theorem coe_sup (s t : UpperSet α) : (↑(s ⊔ t) : Set α) = (s : Set α) ∩ t :=
@@ -376,7 +376,6 @@ theorem coe_map : (map f s : Set β) = f '' s :=
 @[to_dual (attr := simp)]
 theorem compl_map : (map f s).compl = LowerSet.map f s.compl :=
   SetLike.coe_injective (Set.image_compl_eq f.bijective).symm
-
 
 end Map
 

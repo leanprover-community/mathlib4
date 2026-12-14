@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Filter.CardinalInter
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The cocardinal filter
 
@@ -31,7 +34,7 @@ of `c` sets of `c` elements to have `c` elements, we need that `c` is a regular 
 def cocardinal (hreg : c.IsRegular) : Filter α := by
   apply ofCardinalUnion {s | Cardinal.mk s < c} (natCast_lt_aleph0.trans_le hreg.aleph0_le)
   · refine fun s hS hSc ↦ lt_of_le_of_lt (mk_sUnion_le _) <| mul_lt_of_lt hreg.aleph0_le hS ?_
-    apply iSup_lt_of_lt_cof_ord _ fun i ↦ hSc i.1 i.2
+    apply iSup_lt_of_lt_cof_ord _ fun i ↦ hSc i.val i.property
     rwa [hreg.cof_ord]
   · exact fun _ hSc _ ht ↦ lt_of_le_of_lt (mk_le_mk_of_subset ht) hSc
 
@@ -82,7 +85,7 @@ theorem compl_mem_cocardinal_of_card_lt {s : Set α} (hs : #s < c) :
 
 theorem _root_.Set.Finite.compl_mem_cocardinal {s : Set α} (hs : s.Finite) :
     sᶜ ∈ cocardinal α hreg :=
-  compl_mem_cocardinal_of_card_lt <| lt_of_lt_of_le (Finite.lt_aleph0 hs) (hreg.aleph0_le)
+  compl_mem_cocardinal_of_card_lt <| hs.mk_lt_aleph0.trans_le hreg.aleph0_le
 
 theorem eventually_cocardinal_notMem_of_card_lt {s : Set α} (hs : #s < c) :
     ∀ᶠ x in cocardinal α hreg, x ∉ s :=
@@ -90,7 +93,7 @@ theorem eventually_cocardinal_notMem_of_card_lt {s : Set α} (hs : #s < c) :
 
 theorem _root_.Finset.eventually_cocardinal_notMem (s : Finset α) :
     ∀ᶠ x in cocardinal α hreg, x ∉ s :=
-  eventually_cocardinal_notMem_of_card_lt <| (finset_card_lt_aleph0 s).trans_le (hreg.aleph0_le)
+  eventually_cocardinal_notMem_of_card_lt <| (mk_finset_lt_aleph0 s).trans_le hreg.aleph0_le
 
 theorem eventually_cocardinal_ne (x : α) : ∀ᶠ a in cocardinal α hreg, a ≠ x := by
   simpa [Set.finite_singleton x] using hreg.nat_lt 1

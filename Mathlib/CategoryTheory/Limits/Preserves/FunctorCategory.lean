@@ -6,9 +6,11 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Functor.KanExtension.Yoneda
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Preservation of (co)limits in the functor category
@@ -24,11 +26,10 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 ## References
 
-https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits#preservation_by_functor_categories_and_localizations
+{url}`https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits#preservation_by_functor_categories_and_localizations`
 -/
 
 @[expose] public section
-
 
 universe w w' v v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -43,7 +44,8 @@ section
 variable {C : Type u} [Category.{v₁} C]
 variable {D : Type u₂} [Category.{u} D]
 
-/-- If `X × -` preserves colimits in `D` for any `X : D`, then the product functor `F ⨯ -` for
+/--
+If `X × -` preserves colimits in `D` for any `X : D`, then the product functor `F ⨯ -` for
 `F : C ⥤ D` also preserves colimits.
 
 Note this is (mathematically) a special case of the statement that

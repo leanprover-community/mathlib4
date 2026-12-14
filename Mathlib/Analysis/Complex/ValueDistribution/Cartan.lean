@@ -17,8 +17,8 @@ This file establishes Cartan's classic formula,
 `ValueDistribution.characteristic_top_eq_circleAverage_add_circleAverage`, describing the
 characteristic function `characteristic f ⊤ r` as a sum of two circle averages,
 
-- `circleAverage (logCounting f · r) 0 1` and
-- `circleAverage (fun a ↦ log ‖meromorphicTrailingCoeffAt (f · - a) 0‖) 0 1`.
+* `circleAverage (logCounting f · r) 0 1` and
+* `circleAverage (fun a ↦ log ‖meromorphicTrailingCoeffAt (f · - a) 0‖) 0 1`.
 
 As a corollary, Cartan's formula implies the (surprisingly non-trivial) fact that the
 characteristic function is monotone; this is stated in
@@ -29,7 +29,7 @@ This file also establishes circle integrability of the function
 
 ## References
 
-See Section VI.2 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
+See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][MR886677] for a detailed
 discussion.
 -/
 
@@ -87,7 +87,7 @@ theorem circleIntegrable_log_meromorphicTrailingCoeffAt :
     aesop
   · apply CircleIntegrable.congr_codiscreteWithin
      (eventuallyEq_log_trailingCoeff_of_meromorphicOrderAt_eq_zero (not_not.1 h) hzero)
-    simpa [norm_sub_rev] using circleIntegrable_log_norm_sub_const 1
+    fun_prop
   · apply (circleIntegrable_congr _).2 (circleIntegrable_const 0 0 1)
     exact fun _ ↦ log_trailingCoeff_eq_zero_on_unitSphere hpos
 

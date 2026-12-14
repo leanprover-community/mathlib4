@@ -33,14 +33,14 @@ submodule, multiplicative action
 
 @[expose] public section
 
-
 open Function
 
 universe u u' u'' v
 
 variable {S : Type u'} {T : Type u''} {R : Type u} {M : Type v}
 
-/-- `SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`SMulMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 scalar action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
@@ -51,11 +51,13 @@ class SMulMemClass (S : Type*) (R : outParam Type*) (M : Type*) [SMul R M] [SetL
   /-- Multiplication by a scalar on an element of the set remains in the set. -/
   smul_mem : ∀ {s : S} (r : R) {m : M}, m ∈ s → r • m ∈ s
 
-/-- `VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
+/--
+`VAddMemClass S R M` says `S` is a type of subsets `s ≤ M` that are closed under the
 additive action of `R` on `M`.
 
 Note that only `R` is marked as an `outParam` here, since `M` is supplied by the `SetLike`
-class instead. -/
+class instead.
+-/
 class VAddMemClass (S : Type*) (R : outParam Type*) (M : Type*) [VAdd R M] [SetLike S M] :
     Prop where
   /-- Addition by a scalar with an element of the set remains in the set. -/
@@ -88,7 +90,7 @@ variable [SMul R M] [SetLike S M] [hS : SMulMemClass S R M] (s : S)
 /-- A subset closed under the scalar action inherits that action. -/
 @[to_additive /-- A subset closed under the additive action inherits that action. -/]
 instance (priority := 50) smul : SMul R s :=
-  ⟨fun r x => ⟨r • x.1, smul_mem r x.2⟩⟩
+  ⟨fun r x => ⟨r • x.val, smul_mem r x.property⟩⟩
 
 @[to_additive] instance (priority := 50) [SMul T M] [SMulMemClass S T M] [SMulCommClass T R M] :
     SMulCommClass T R s where
@@ -98,7 +100,7 @@ instance (priority := 50) smul : SMul R s :=
   left_cancel' x _ _ eq := Subtype.ext <| IsLeftCancelSMul.left_cancel x _ _ congr($eq)
 
 @[to_additive] instance (priority := 50) [IsCancelSMul R M] : IsCancelSMul R s where
-  right_cancel' _ _ x eq := IsCancelSMul.right_cancel _ _ x.1 congr($eq)
+  right_cancel' _ _ x eq := IsCancelSMul.right_cancel _ _ x.val congr($eq)
 
 /-- This can't be an instance because Lean wouldn't know how to find `N`, but we can still use
 this to manually derive `SMulMemClass` on specific types. -/
@@ -124,7 +126,7 @@ theorem mk_smul_mk (r : R) (x : M) (hx : x ∈ s) : r • (⟨x, hx⟩ : s) = �
   rfl
 
 @[to_additive]
-theorem smul_def (r : R) (x : s) : r • x = ⟨r • x, smul_mem r x.2⟩ :=
+theorem smul_def (r : R) (x : s) : r • x = ⟨r • x, smul_mem r x.property⟩ :=
   rfl
 
 @[simp]
@@ -158,10 +160,10 @@ variable {N α : Type*} [SetLike S α] [SMul M N] [SMul M α] [Monoid N]
 /-- A subset closed under the scalar action inherits that action. -/
 @[to_additive /-- A subset closed under the additive action inherits that action. -/]
 instance (priority := 50) smul' : SMul M s where
-  smul r x := ⟨r • x.1, smul_one_smul N r x.1 ▸ smul_mem _ x.2⟩
+  smul r x := ⟨r • x.val, smul_one_smul N r x.val ▸ smul_mem _ x.property⟩
 
 instance (priority := 50) : IsScalarTower M N s where
-  smul_assoc m n x := Subtype.ext (smul_assoc m n x.1)
+  smul_assoc m n x := Subtype.ext (smul_assoc m n x.val)
 
 @[to_additive (attr := simp, norm_cast)]
 protected theorem val_smul_of_tower (r : M) (x : s) : (↑(r • x) : α) = r • (x : α) :=
@@ -174,7 +176,7 @@ theorem mk_smul_of_tower_mk (r : M) (x : α) (hx : x ∈ s) :
 
 @[to_additive]
 theorem smul_of_tower_def (r : M) (x : s) :
-    r • x = ⟨r • x, smul_one_smul N r x.1 ▸ smul_mem _ x.2⟩ :=
+    r • x = ⟨r • x, smul_one_smul N r x.val ▸ smul_mem _ x.property⟩ :=
   rfl
 
 @[to_additive] instance (priority := 50) [SMulCommClass M N α] : SMulCommClass M N s where
@@ -299,10 +301,10 @@ theorem smul_mem (r : R) (h : x ∈ p) : r • x ∈ p :=
   p.smul_mem' r h
 
 @[to_additive]
-instance : SMul R p where smul c x := ⟨c • x.1, smul_mem _ c x.2⟩
+instance : SMul R p where smul c x := ⟨c • x.val, smul_mem _ c x.property⟩
 
 variable {p} in
-@[to_additive (attr := norm_cast, simp)]
+@[to_additive]
 theorem val_smul (r : R) (x : p) : (↑(r • x) : M) = r • (x : M) :=
   rfl
 
@@ -373,7 +375,7 @@ theorem smul_of_tower_mem (s : S) {x : M} (h : x ∈ p) : s • x ∈ p := by
   exact p.smul_mem _ h
 
 @[to_additive]
-instance smul' : SMul S p where smul c x := ⟨c • x.1, smul_of_tower_mem _ c x.2⟩
+instance smul' : SMul S p where smul c x := ⟨c • x.val, smul_of_tower_mem _ c x.property⟩
 
 @[to_additive]
 instance isScalarTower : IsScalarTower S R p where
@@ -384,7 +386,7 @@ instance isScalarTower' {S' : Type*} [SMul S' R] [SMul S' S] [SMul S' M] [IsScal
     [IsScalarTower S' S M] : IsScalarTower S' S p where
   smul_assoc s r x := Subtype.ext <| smul_assoc s r (x : M)
 
-@[to_additive (attr := norm_cast, simp)]
+@[to_additive]
 theorem val_smul_of_tower (s : S) (x : p) : ((s • x : p) : M) = s • (x : M) :=
   rfl
 
@@ -506,7 +508,7 @@ theorem neg_mem_iff : -x ∈ p ↔ x ∈ p :=
     exact neg_mem _ h, neg_mem _⟩
 
 instance : Neg p :=
-  ⟨fun x => ⟨-x.1, neg_mem _ x.2⟩⟩
+  ⟨fun x => ⟨-x.val, neg_mem _ x.property⟩⟩
 
 @[simp, norm_cast]
 theorem val_neg (x : p) : ((-x : p) : M) = -x :=
@@ -531,7 +533,6 @@ namespace SubMulAction
 
 /- The inclusion of a `SubMulAction`, as an equivariant map -/
 variable {M α : Type*} [Monoid M] [MulAction M α]
-
 
 /-- The inclusion of a SubMulAction into the ambient set, as an equivariant map -/
 @[to_additive /-- The inclusion of a SubAddAction into the ambient set, as an equivariant map. -/]
@@ -595,7 +596,7 @@ lemma smul_mem_fixedPoints_of_normal [hH : H.Normal]
     g • a ∈ MulAction.fixedPoints H α := by
   intro h
   rw [Subgroup.smul_def, ← inv_smul_eq_iff, smul_smul, smul_smul]
-  exact ha ⟨_, hH.conj_mem' _ h.2 _⟩
+  exact ha ⟨_, hH.conj_mem' _ h.property _⟩
 
 /-- The set of fixed points of a normal subgroup is stable under the group action. -/
 @[to_additive /-- The set of fixed points of a normal subgroup is stable under the group action. -/]

@@ -8,15 +8,18 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas for action of ideals on submodules of `Finsupp`
 -/
 
 public section
 
-variable (R : Type*) [CommRing R]
+variable (R : Type*) [Semiring R]
 
-lemma Finsupp.submodule_smul {M : Type*} [AddCommGroup M] [Module R M]
+lemma Finsupp.submodule_smul {M : Type*} [AddCommMonoid M] [Module R M]
     (ι : Type*) (p : ι → Submodule R M) (I : Ideal R) :
     Finsupp.submodule (fun i ↦ I • p i) = I • Finsupp.submodule p := by
   simp only [Finsupp.submodule_eq_iSup, Submodule.map_smul'', ← Submodule.smul_iSup]
