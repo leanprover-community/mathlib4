@@ -13,6 +13,10 @@ public import Mathlib.Order.Interval.Set.WithBotTop
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+
 /-!
 # Extended non-negative reals
 
@@ -98,8 +102,8 @@ open Function Set NNReal
 
 variable {α : Type*}
 
-/-- The extended nonnegative real numbers. This is usually denoted [0, ∞],
-  and is relevant as the codomain of a measure. -/
+/-- The extended nonnegative real numbers. This is usually denoted `[0, ∞]`,
+and is relevant as the codomain of a measure. -/
 def ENNReal := WithTop ℝ≥0
 
 @[inherit_doc]

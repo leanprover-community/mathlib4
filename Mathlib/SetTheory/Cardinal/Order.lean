@@ -14,6 +14,9 @@ public import Mathlib.SetTheory.Cardinal.SchroederBernstein
 
 import Mathlib.Order.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order on cardinal numbers
 
@@ -51,7 +54,7 @@ That is reflected in this file containing both the order and algebra structure.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Cardinal_number>
+* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
 
 ## Tags
 

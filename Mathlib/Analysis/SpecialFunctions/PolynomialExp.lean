@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of `P(x) / e ^ x` for a polynomial `P`
 
@@ -17,9 +20,9 @@ line.
 
 ## Main statements
 
-* `Polynomial.tendsto_div_exp_atTop`: $\lim_{x\to\infty}P(x)/e^x=0$.
-* `Polynomial.tendsto_mul_exp_atBot`: $\lim_{x\to-\infty}P(x)e^x=0$.
-* `Polynomial.tendsto_mul_exp_neg_mul_atTop`: $\lim_{x\to\infty}P(x)e^{-cx}=0$ for $c>0$.
+* `Polynomial.tendsto_div_exp_atTop`: $`\lim_{x\to\infty}P(x)/e^x=0`.
+* `Polynomial.tendsto_mul_exp_atBot`: $`\lim_{x\to-\infty}P(x)e^x=0`.
+* `Polynomial.tendsto_mul_exp_neg_mul_atTop`: $`\lim_{x\to\infty}P(x)e^{-cx}=0` for $`c>0`.
 
 ## Tags
 

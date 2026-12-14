@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compositions
 
@@ -86,7 +89,7 @@ Composition, partition
 
 ## References
 
-<https://en.wikipedia.org/wiki/Composition_(combinatorics)>
+{url}`https://en.wikipedia.org/wiki/Composition_(combinatorics)`
 -/
 
 @[expose] public section
