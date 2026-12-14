@@ -58,8 +58,6 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
 
--- type as `\bbW`
-
 namespace WittVector
 
 /-- `f : α → β` induces a map from `𝕎 α` to `𝕎 β` by applying `f` componentwise.
