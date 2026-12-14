@@ -19,7 +19,7 @@ set_option doc.verso.suggestions false
 
 This file proves the pentagonal number theorem for `‖x‖ < 1` in a complete normed ring (e.g. `ℂ`):
 
-$$` \prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k} `
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k}`
 
 where $`a_k = k(3k - 1)/2` are the pentagonal numbers. We state the theorem in two parts by
 introducing the Euler function `eulerFunction`, defined as a power series whose coefficients are

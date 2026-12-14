@@ -16,7 +16,7 @@ set_option doc.verso.suggestions false
 
 This file proves the infinite product formula
 
-$$` \sin \pi z = \pi z \prod_{n = 1}^\infty \left(1 - \frac{z ^ 2}{n ^ 2}\right) `
+$$`\sin \pi z = \pi z \prod_{n = 1}^\infty \left(1 - \frac{z ^ 2}{n ^ 2}\right)`
 
 for any real or complex `z`. Our proof closely follows the article
 {cite "salwinski2018"}[Salwinski, _Euler's Sine Product Formula: An Elementary Proof_]: the basic

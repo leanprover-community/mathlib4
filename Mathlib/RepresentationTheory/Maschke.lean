@@ -53,7 +53,7 @@ just as a `k`-linear map.
 
 We now construct a retraction of the inclusion as a `k[G]`-linear map,
 by the formula
-$$` \frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -). `
+$$`\frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -).`
 -/
 
 namespace LinearMap
@@ -112,7 +112,7 @@ theorem sumOfConjugatesEquivariant_apply (v : W) :
 section
 
 /-- We construct our `k[G]`-linear retraction of `i` as
-$$` \frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -). `
+$$`\frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -).`
 -/
 def equivariantProjection : W →ₗ[k[G]] V :=
   (Fintype.card G : k)⁻¹ʳ • π.sumOfConjugatesEquivariant G

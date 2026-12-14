@@ -18,11 +18,11 @@ Let `K` be the field of fractions of a Dedekind domain `R`. For any set `S` of p
 height one spectrum of `R`, and for any natural number `n`, the Selmer group `K(S, n)` is defined to
 be the subgroup of the unit group $`K^\times` modulo `n`-th powers where each element has `v`-adic
 valuation divisible by `n` for all prime ideals `v` away from `S`. In other words, this is precisely
-$$` K(S, n) := \{x(K^\times)^n \in K^\times / (K^\times)^n \ \mid \
-                \forall v \notin S, \ \mathrm{ord}_v(x) \equiv 0 \pmod n\}. `
+$$`K(S, n) := \{x(K^\times)^n \in K^\times / (K^\times)^n \ \mid \
+                \forall v \notin S, \ \mathrm{ord}_v(x) \equiv 0 \pmod n\}.`
 
 There is a fundamental short exact sequence
-$$` 1 \to R_S^\times / (R_S^\times)^n \to K(S, n) \to \mathrm{Cl}_S(R)[n] \to 0, `
+$$`1 \to R_S^\times / (R_S^\times)^n \to K(S, n) \to \mathrm{Cl}_S(R)[n] \to 0,`
 where $`R_S^\times` is the `S`-unit group of `R` and $`\mathrm{Cl}_S(R)` is the `S`-class group of
 `R`. If the flanking groups are both finite, then `K(S, n)` is finite by the first isomorphism
 theorem. Such is the case when `R` is the ring of integers of a number field `K`, `S` is finite, and

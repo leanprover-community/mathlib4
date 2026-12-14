@@ -41,7 +41,7 @@ set_option doc.verso.suggestions false
 ## TODO
 
 * Treat the case of diagonal quadratic polynomials,
-  $` \sum c_i X_i ^ 2`. For irreducibility, one will need that
+  $`\sum c_i X_i ^ 2`. For irreducibility, one will need that
   there are at least 3 nonzero values of `c`,
   and that the only common divisors to all `c i` are units.
 
