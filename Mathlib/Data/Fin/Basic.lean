@@ -182,6 +182,8 @@ theorem min_val {a : Fin n} : min (a : ℕ) n = a := by simp
 
 theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
+-- TODO: the example in the following docstring is stale: it uses Lean 3 syntax, and once
+-- updated, the definition is accepted even without this instance.
 /-- Use the ordering on `Fin n` for checking recursive definitions.
 
 For example, the following definition is not accepted by the termination checker,

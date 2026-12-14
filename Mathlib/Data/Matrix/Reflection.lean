@@ -121,8 +121,8 @@ def dotProductᵣ [Mul α] [Add α] [Zero α] {m} (a b : Fin m → α) : α :=
 /-- This can be used to prove
 ```
 example (a b c d : α) [Mul α] [AddCommMonoid α] :
-  dot_product ![a, b] ![c, d] = a * c + b * d :=
-(dot_productᵣ_eq _ _).symm
+  dotProduct ![a, b] ![c, d] = a * c + b * d :=
+(dotProductᵣ_eq _ _).symm
 ```
 -/
 @[simp]

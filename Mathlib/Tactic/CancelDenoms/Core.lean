@@ -315,7 +315,7 @@ end CancelDenoms
 It works on propositions that are field-valued inequalities.
 
 ```
-variable [LinearOrderedField α] (a b c : α)
+variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α] (a b c : α)
 
 example (h : a / 5 + b / 4 < c) : 4*a + 5*b < 20*c := by
   cancel_denoms at h
