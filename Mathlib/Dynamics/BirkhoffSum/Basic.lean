@@ -126,7 +126,7 @@ theorem birkhoffSum_const (f : α → α) (a : M) {n : ℕ} :
 
 theorem birkhoffSum_const_apply (f : α → α) (a : M) (n : ℕ) (x : α) :
     birkhoffSum f (fun _ ↦ a) n x = n • a :=
-  birkhoffSum_apply_of_comp_eq rfl n x
+  (congrFun (birkhoffSum_const _ _)) _
 
 end AddCommMonoid
 
