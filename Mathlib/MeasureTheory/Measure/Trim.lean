@@ -68,6 +68,10 @@ lemma trim_eq_map (hm : m ≤ m0) : μ.trim hm = @Measure.map _ _ _ m id μ := b
   refine @Measure.ext α m _ _ (fun s hs ↦ ?_)
   rw [Measure.map_apply (measurable_id'' hm) hs, trim_measurableSet_eq hm hs, Set.preimage_id]
 
+@[gcongr, mono]
+theorem trim_mono {ν : Measure α} (hm : m ≤ m0) (h : μ ≤ ν) : μ.trim hm ≤ ν.trim hm := by
+  simp [trim_eq_map hm, Measure.map_mono h (measurable_id'' hm)]
+
 lemma map_trim_comap {f : α → β} (hf : Measurable f) :
     @Measure.map _ _ (mβ.comap f) _ f (μ.trim hf.comap_le) = μ.map f := by
   ext s hs
@@ -86,6 +90,15 @@ lemma ae_map_iff_ae_trim {f : α → β} (hf : Measurable f)
 
 lemma trim_add {ν : Measure α} (hm : m ≤ m0) : (μ + ν).trim hm = μ.trim hm + ν.trim hm :=
   @Measure.ext _ m _ _ (fun s hs ↦ by simp [trim_measurableSet_eq hm hs])
+
+lemma trim_sum {ι : Type*} (hm : m ≤ m0) (μ : ι → Measure α) :
+    (Measure.sum μ).trim hm = Measure.sum fun i ↦ (μ i).trim hm := by
+  refine @Measure.ext _ m _ _ fun s hs ↦ ?_
+  simp [Measure.sum_apply, trim_measurableSet_eq, hs, hm _ hs]
+
+lemma trim_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+    (hm : m ≤ m0) (c : R) : (c • μ).trim hm = c • μ.trim hm :=
+  @Measure.ext _ m _ _ fun s hs ↦ by simp [trim_measurableSet_eq hm hs]
 
 theorem measure_eq_zero_of_trim_eq_zero (hm : m ≤ m0) (h : μ.trim hm s = 0) : μ s = 0 := by
   grw [← nonpos_iff_eq_zero, ← h, le_trim hm]
