@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `norm_num` extension for `IsCoprime`
 
 This module defines a `norm_num` extension for `IsCoprime` over `ℤ`.
@@ -18,7 +21,7 @@ it does not correspond to the usual notion of coprime.)
 
 public meta section
 
-namespace Tactic
+namespace Mathlib.Meta
 
 namespace NormNum
 
@@ -64,4 +67,4 @@ def evalIntIsCoprime : NormNumExt where eval {_ _} e := do
 
 end NormNum
 
-end Tactic
+end Mathlib.Meta

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Borel-Cantelli lemma, part 1
 
@@ -16,13 +19,13 @@ then a.e. all points belong to finitely many sets of the family.
 
 We prove several versions of this lemma:
 
-- `MeasureTheory.ae_finite_setOf_mem`: as stated above;
-- `MeasureTheory.measure_limsup_cofinite_eq_zero`:
+* `MeasureTheory.ae_finite_setOfPred_mem`: as stated above;
+* `MeasureTheory.measure_limsup_cofinite_eq_zero`:
   in terms of `Filter.limsup` along `Filter.cofinite`;
-- `MeasureTheory.measure_limsup_atTop_eq_zero`:
+* `MeasureTheory.measure_limsup_atTop_eq_zero`:
   in terms of `Filter.limsup` along `(Filter.atTop : Filter ℕ)`.
 
-For the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+For the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`.
 -/
 
@@ -36,11 +39,11 @@ namespace MeasureTheory
 variable {α ι F : Type*} [FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α] [Countable ι] {μ : F}
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the cofinite filter is a null set.
 
-Note: for the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+Note: for the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`. -/
 theorem measure_limsup_cofinite_eq_zero {s : ι → Set α} (hs : ∑' i, μ (s i) ≠ ∞) :
     μ (limsup s cofinite) = 0 := by
@@ -53,39 +56,45 @@ theorem measure_limsup_cofinite_eq_zero {s : ι → Set α} (hs : ∑' i, μ (s 
     _ ≤ ∑' i : {i // i ∉ t}, μ (s i) := measure_iUnion_le _
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a sequence of sets such that `∑' i, μ (s i)` is finite,
 then the limit superior of the `s i` along the `atTop` filter is a null set.
 
-Note: for the *second* Borel-Cantelli lemma (applying to independent sets in a probability space),
+Note: for the _second_ Borel-Cantelli lemma (applying to independent sets in a probability space),
 see `ProbabilityTheory.measure_limsup_eq_one`. -/
 theorem measure_limsup_atTop_eq_zero {s : ℕ → Set α} (hs : ∑' i, μ (s i) ≠ ∞) :
     μ (limsup s atTop) = 0 := by
   rw [← Nat.cofinite_eq_atTop, measure_limsup_cofinite_eq_zero hs]
 
 /-- One direction of the **Borel-Cantelli lemma**
-(sometimes called the "*first* Borel-Cantelli lemma"):
+(sometimes called the "_first_ Borel-Cantelli lemma"):
 if `(s i)` is a countable family of sets such that `∑' i, μ (s i)` is finite,
 then a.e. all points belong to finitely many sets of the family. -/
-theorem ae_finite_setOf_mem {s : ι → Set α} (h : ∑' i, μ (s i) ≠ ∞) :
+theorem ae_finite_setOfPred_mem {s : ι → Set α} (h : ∑' i, μ (s i) ≠ ∞) :
     ∀ᵐ x ∂μ, {i | x ∈ s i}.Finite := by
   rw [ae_iff, ← measure_limsup_cofinite_eq_zero h]
   congr 1 with x
   simp [mem_limsup_iff_frequently_mem, Filter.Frequently]
 
+@[deprecated (since := "2026-07-09")]
+alias ae_finite_setOf_mem := ae_finite_setOfPred_mem
+
 /-- A version of the **Borel-Cantelli lemma**: if `pᵢ` is a sequence of predicates such that
 `∑' i, μ {x | pᵢ x}` is finite, then the measure of `x` such that `pᵢ x` holds frequently as `i → ∞`
 (or equivalently, `pᵢ x` holds for infinitely many `i`) is equal to zero. -/
-theorem measure_setOf_frequently_eq_zero {p : ℕ → α → Prop} (hp : ∑' i, μ { x | p i x } ≠ ∞) :
+theorem measure_setOfPred_frequently_eq_zero {p : ℕ → α → Prop} (hp : ∑' i, μ { x | p i x } ≠ ∞) :
     μ { x | ∃ᶠ n in atTop, p n x } = 0 := by
-  simpa only [limsup_eq_iInf_iSup_of_nat, frequently_atTop, ← bex_def, setOf_forall,
-    setOf_exists] using! measure_limsup_atTop_eq_zero hp
+  simpa only [limsup_eq_iInf_iSup_of_nat, frequently_atTop, ← bex_def, ofPred_forall,
+    ofPred_exists] using! measure_limsup_atTop_eq_zero hp
+
+@[deprecated (since := "2026-07-09")]
+alias measure_setOf_frequently_eq_zero := measure_setOfPred_frequently_eq_zero
 
 /-- A version of the **Borel-Cantelli lemma**: if `sᵢ` is a sequence of sets such that
 `∑' i, μ sᵢ` is finite, then for almost all `x`, `x` does not belong to `sᵢ` for large `i`. -/
 theorem ae_eventually_notMem {s : ℕ → Set α} (hs : (∑' i, μ (s i)) ≠ ∞) :
     ∀ᵐ x ∂μ, ∀ᶠ n in atTop, x ∉ s n :=
-  measure_setOf_frequently_eq_zero hs
+  measure_setOfPred_frequently_eq_zero hs
 
 theorem measure_liminf_cofinite_eq_zero [Infinite ι] {s : ι → Set α} (h : ∑' i, μ (s i) ≠ ∞) :
     μ (liminf s cofinite) = 0 := by
@@ -100,15 +109,15 @@ theorem measure_liminf_atTop_eq_zero {s : ℕ → Set α} (h : (∑' i, μ (s i)
 -- Need to specify `α := Set α` below because of diamond; see https://github.com/leanprover-community/mathlib4/pull/19041
 theorem limsup_ae_eq_of_forall_ae_eq (s : ℕ → Set α) {t : Set α}
     (h : ∀ n, s n =ᵐ[μ] t) : limsup (α := Set α) s atTop =ᵐ[μ] t := by
-  simp only [eventuallyEq_set, ← eventually_countable_forall] at h
-  refine eventuallyEq_set.2 <| h.mono fun x hx ↦ ?_
+  simp only [eventuallyEqSet_iff, ← eventually_countable_forall] at h
+  refine eventuallyEqSet_iff.2 <| h.mono fun x hx ↦ ?_
   simp [mem_limsup_iff_frequently_mem, hx]
 
 -- Need to specify `α := Set α` above because of diamond; see https://github.com/leanprover-community/mathlib4/pull/19041
 theorem liminf_ae_eq_of_forall_ae_eq (s : ℕ → Set α) {t : Set α}
     (h : ∀ n, s n =ᵐ[μ] t) : liminf (α := Set α) s atTop =ᵐ[μ] t := by
-  simp only [eventuallyEq_set, ← eventually_countable_forall] at h
-  refine eventuallyEq_set.2 <| h.mono fun x hx ↦ ?_
+  simp only [eventuallyEqSet_iff, ← eventually_countable_forall] at h
+  refine eventuallyEqSet_iff.2 <| h.mono fun x hx ↦ ?_
   simp only [mem_liminf_iff_eventually_mem, hx, eventually_const]
 
 end MeasureTheory

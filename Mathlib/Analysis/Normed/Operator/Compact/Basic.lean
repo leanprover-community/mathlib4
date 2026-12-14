@@ -5,9 +5,10 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.Bounded
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Compact operators
@@ -27,7 +28,7 @@ In this file we define compact linear operators between two topological vector s
 * `IsCompactOperator.clm_comp` : postcomposing a compact operator by a continuous linear map
   gives a compact operator
 * `IsCompactOperator.continuous` : compact operators are automatically continuous
-* `isClosed_setOf_isCompactOperator` : the set of compact operators is closed for the operator
+* `isClosed_setOfPred_isCompactOperator` : the set of compact operators is closed for the operator
   norm
 
 Note that results linking compact operators with `FiniteDimensional` are in a separate file
@@ -36,7 +37,7 @@ in order to avoid a heavy import. There, we prove :
 * `isCompactOperator_id_iff_finiteDimensional` : the identity of `E` is compact if and only if
   `E` has finite dimension.
 
-## Implementation details
+## Implementation notes
 
 We define `IsCompactOperator` as a predicate, because the space of compact operators inherits all
 of its structure from the space of continuous linear maps (e.g we want to have the usual operator
@@ -49,7 +50,7 @@ coercing from continuous linear maps to linear maps often needs type ascriptions
 
 ## References
 
-* [N. Bourbaki, *Théories Spectrales*, Chapitre 3][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre 3]
 
 ## Tags
 
@@ -58,15 +59,16 @@ Compact operator
 
 @[expose] public section
 
-
 open Function Set Filter Bornology Metric Pointwise Topology
 
-/-- A compact operator between two topological vector spaces. This definition is usually
+/--
+A compact operator between two topological vector spaces. This definition is usually
 given as "there exists a neighborhood of zero whose image is contained in a compact set",
 but we choose a definition which involves fewer existential quantifiers and replaces images
 with preimages.
 
-We prove the equivalence in `isCompactOperator_iff_exists_mem_nhds_image_subset_compact`. -/
+We prove the equivalence in `isCompactOperator_iff_exists_mem_nhds_image_subset_compact`.
+-/
 @[wikidata Q1780743]
 def IsCompactOperator {M₁ M₂ : Type*} [Zero M₁] [TopologicalSpace M₁] [TopologicalSpace M₂]
     (f : M₁ → M₂) : Prop :=
@@ -85,9 +87,6 @@ theorem isCompactOperator_id_iff_locallyCompactSpace {E : Type*}
 alias ⟨LocallyCompactSpace.of_isCompactOperator_id, _⟩ :=
   isCompactOperator_id_iff_locallyCompactSpace
 
-@[deprecated (since := "2026-03-04")] alias IsCompactOperator.locallyCompactSpace :=
-  LocallyCompactSpace.of_isCompactOperator_id
-
 lemma isCompactOperator_id {E : Type*} [AddGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
     [LocallyCompactSpace E] : IsCompactOperator (id : E → E) :=
   isCompactOperator_id_iff_locallyCompactSpace.2 ‹_›
@@ -96,7 +95,7 @@ section Characterizations
 
 section
 
-variable {R₁ : Type*} [Semiring R₁] {M₁ M₂ : Type*}
+variable {M₁ M₂ : Type*}
   [TopologicalSpace M₁] [AddCommMonoid M₁] [TopologicalSpace M₂]
 
 theorem isCompactOperator_iff_exists_mem_nhds_image_subset_compact (f : M₁ → M₂) :
@@ -320,32 +319,36 @@ end CodRestrict
 
 section Restrict
 
-variable {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂] {σ₁₂ : R₁ →+* R₂}
+variable {R₁ R₂ : Type*} [Semiring R₁] [Semiring R₂]
   {M₁ M₂ : Type*} [TopologicalSpace M₁] [UniformSpace M₂]
   [AddCommMonoid M₁] [AddCommMonoid M₂] [Module R₁ M₁]
   [Module R₂ M₂]
 
-/-- If a compact operator preserves a closed submodule, its restriction to that submodule is
+/--
+If a compact operator preserves a closed submodule, its restriction to that submodule is
 compact.
 
 Note that, following mathlib's convention in linear algebra, `restrict` designates the restriction
 of an endomorphism `f : E →ₗ E` to an endomorphism `f' : ↥V →ₗ ↥V`. To prove that the restriction
 `f' : ↥U →ₛₗ ↥V` of a compact operator `f : E →ₛₗ F` is compact, apply
 `IsCompactOperator.codRestrict` to `f ∘ U.subtypeL`, which is compact by
-`IsCompactOperator.comp_clm`. -/
+`IsCompactOperator.comp_clm`.
+-/
 theorem IsCompactOperator.restrict {f : M₁ →ₗ[R₁] M₁} (hf : IsCompactOperator f)
     {V : Submodule R₁ M₁} (hV : ∀ v ∈ V, f v ∈ V) (h_closed : IsClosed (V : Set M₁)) :
     IsCompactOperator (f.restrict hV) :=
   (hf.comp_clm V.subtypeL).codRestrict (SetLike.forall.2 hV) h_closed
 
-/-- If a compact operator preserves a complete submodule, its restriction to that submodule is
+/--
+If a compact operator preserves a complete submodule, its restriction to that submodule is
 compact.
 
 Note that, following mathlib's convention in linear algebra, `restrict` designates the restriction
 of an endomorphism `f : E →ₗ E` to an endomorphism `f' : ↥V →ₗ ↥V`. To prove that the restriction
 `f' : ↥U →ₛₗ ↥V` of a compact operator `f : E →ₛₗ F` is compact, apply
 `IsCompactOperator.codRestrict` to `f ∘ U.subtypeL`, which is compact by
-`IsCompactOperator.comp_clm`. -/
+`IsCompactOperator.comp_clm`.
+-/
 theorem IsCompactOperator.restrict' [T0Space M₂] {f : M₂ →ₗ[R₂] M₂}
     (hf : IsCompactOperator f) {V : Submodule R₂ M₂} (hV : ∀ v ∈ V, f v ∈ V)
     [hcomplete : CompleteSpace V] : IsCompactOperator (f.restrict hV) :=
@@ -378,7 +381,7 @@ theorem IsCompactOperator.continuous {f : M₁ →ₛₗ[σ₁₂] M₂} (hf : I
   have hcnz : c ≠ 0 := ne_zero_of_norm_ne_zero (hr.trans hc).ne.symm
   -- We have `f ⁻¹' ((σ₁₂ c⁻¹) • K) = c⁻¹ • f ⁻¹' K ∈ 𝓝 0`. Thus, showing that
   -- `(σ₁₂ c⁻¹) • K ⊆ U` is enough to deduce that `f ⁻¹' U ∈ 𝓝 0`.
-  suffices (σ₁₂ <| c⁻¹) • K ⊆ U by
+  suffices (σ₁₂ c⁻¹) • K ⊆ U by
     grw [← this]
     have : IsUnit c⁻¹ := hcnz.isUnit.inv
     rwa [mem_map, this.preimage_smul_setₛₗ σ₁₂, set_smul_mem_nhds_zero_iff (inv_ne_zero hcnz)]
@@ -415,7 +418,7 @@ end Continuous
 
 /-- The set of compact operators from a normed space to a complete topological vector space is
 closed. -/
-theorem isClosed_setOf_isCompactOperator {𝕜₁ 𝕜₂ : Type*} [NontriviallyNormedField 𝕜₁]
+theorem isClosed_setOfPred_isCompactOperator {𝕜₁ 𝕜₂ : Type*} [NontriviallyNormedField 𝕜₁]
     [NormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ M₂ : Type*} [SeminormedAddCommGroup M₁]
     [AddCommGroup M₂] [NormedSpace 𝕜₁ M₁] [Module 𝕜₂ M₂] [UniformSpace M₂] [IsUniformAddGroup M₂]
     [ContinuousConstSMul 𝕜₂ M₂] [T2Space M₂] [CompleteSpace M₂] :
@@ -447,16 +450,19 @@ theorem isClosed_setOf_isCompactOperator {𝕜₁ 𝕜₂ : Type*} [Nontrivially
   rcases hTv with ⟨t, ht, htx⟩
   refine ⟨t, ht, ?_⟩
   rw [mem_preimage, mem_vadd_set_iff_neg_vadd_mem, vadd_eq_add, neg_add_eq_sub] at htx ⊢
-  convert! hVU _ htx _ (huv x hx) using 1
+  convert hVU _ htx _ (huv x hx) using 1
   rw [sub_apply]
   abel
+
+@[deprecated (since := "2026-07-09")]
+alias isClosed_setOf_isCompactOperator := isClosed_setOfPred_isCompactOperator
 
 theorem compactOperator_topologicalClosure {𝕜₁ 𝕜₂ : Type*} [NontriviallyNormedField 𝕜₁]
     [NormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ M₂ : Type*} [SeminormedAddCommGroup M₁]
     [AddCommGroup M₂] [NormedSpace 𝕜₁ M₁] [Module 𝕜₂ M₂] [UniformSpace M₂] [IsUniformAddGroup M₂]
     [ContinuousConstSMul 𝕜₂ M₂] [T2Space M₂] [CompleteSpace M₂] :
     (compactOperator σ₁₂ M₁ M₂).topologicalClosure = compactOperator σ₁₂ M₁ M₂ :=
-  SetLike.ext' isClosed_setOf_isCompactOperator.closure_eq
+  SetLike.ext' isClosed_setOfPred_isCompactOperator.closure_eq
 
 theorem isCompactOperator_of_tendsto {ι 𝕜₁ 𝕜₂ : Type*} [NontriviallyNormedField 𝕜₁]
     [NormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ M₂ : Type*} [SeminormedAddCommGroup M₁]
@@ -464,4 +470,4 @@ theorem isCompactOperator_of_tendsto {ι 𝕜₁ 𝕜₂ : Type*} [NontriviallyN
     [ContinuousConstSMul 𝕜₂ M₂] [T2Space M₂] [CompleteSpace M₂] {l : Filter ι} [l.NeBot]
     {F : ι → M₁ →SL[σ₁₂] M₂} {f : M₁ →SL[σ₁₂] M₂} (hf : Tendsto F l (𝓝 f))
     (hF : ∀ᶠ i in l, IsCompactOperator (F i)) : IsCompactOperator f :=
-  isClosed_setOf_isCompactOperator.mem_of_tendsto hf hF
+  isClosed_setOfPred_isCompactOperator.mem_of_tendsto hf hF

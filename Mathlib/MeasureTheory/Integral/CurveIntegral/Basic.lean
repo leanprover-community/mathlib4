@@ -5,11 +5,15 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Field.Pointwise
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import Mathlib.Analysis.Calculus.Deriv.AffineMap
-public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+
+import Mathlib.Algebra.Order.Field.Pointwise
+import Mathlib.Analysis.Calculus.Deriv.AffineMap
+import Mathlib.Analysis.Calculus.Deriv.Shift
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Integral of a 1-form along a path
@@ -17,12 +21,12 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 In this file we define the integral of a 1-form along a path indexed by `[0, 1]`
 and prove basic properties of this operation.
 
-The integral `∫ᶜ x in γ, ω x` is defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
+The integral `∫ᶜ x in γ, ω x` is defined as $`\int_0^1 \omega(\gamma(t))(\gamma'(t))`.
 More precisely, we use
 
-- `Path.extend γ t` instead of `γ t`, because both derivatives and `intervalIntegral`
+* `Path.extend γ t` instead of `γ t`, because both derivatives and `intervalIntegral`
   expect globally defined functions;
-- `derivWithin γ.extend (Set.Icc 0 1) t`, not `deriv γ.extend t`, for the derivative,
+* `derivWithin γ.extend (Set.Icc 0 1) t`, not `deriv γ.extend t`, for the derivative,
   so that it takes meaningful values at `t = 0` and `t = 1`,
   even though this does not affect the integral.
 
@@ -34,15 +38,15 @@ allows us to avoid inserting `ContinuousLinearMap.restrictScalars` here and ther
 
 ## Main definitions
 
-- `curveIntegral ω γ`, notation `∫ᶜ x in γ, ω x`, is the integral of a 1-form `ω` along a path `γ`.
-- `CurveIntegrable ω γ` is the predicate saying that the above integral makes sense.
+* `curveIntegral ω γ`, notation `∫ᶜ x in γ, ω x`, is the integral of a 1-form `ω` along a path `γ`.
+* `CurveIntegrable ω γ` is the predicate saying that the above integral makes sense.
 
 ## Main results
 
 We prove that `curveIntegral` behaves well with respect to
 
-- operations on `Path`s, see `curveIntegral_refl`, `curveIntegral_symm`, `curveIntegral_trans` etc;
-- algebraic operations on 1-forms, see `curveIntegral_add` etc.
+* operations on `Path`s, see `curveIntegral_refl`, `curveIntegral_symm`, `curveIntegral_trans` etc;
+* algebraic operations on 1-forms, see `curveIntegral_add` etc.
 
 We also show that the derivative of `fun b ↦ ∫ᶜ x in Path.segment a b, ω x`
 has derivative `ω a` at `b = a`.
@@ -58,10 +62,10 @@ is called “line integral”, “path integral”, “curve integral”, or “
 
 We use the name “curve integral” instead of other names for the following reasons:
 
-- for many people whose mother tongue is not English,
+* for many people whose mother tongue is not English,
   “line integral” sounds like an integral along a straight line;
 
-- we reserve the name "path integral" for Feynman-style integrals over the space of paths.
+* we reserve the name "path integral" for Feynman-style integrals over the space of paths.
 
 ### Usage of `ContinuousLinearMap`s for 1-forms
 
@@ -71,7 +75,7 @@ this file uses `E → E →L[𝕜] F` instead of continuous alternating maps for
 
 ### Differentiability assumptions
 
-The definitions in this file make sense if the path is a piecewise $C^1$ curve.
+The definitions in this file make sense if the path is a piecewise $`C^1` curve.
 Poincaré lemma (formalization WIP, see #24019) implies that for a closed 1-form on an open set `U`,
 the integral depends on the homotopy class of the path only,
 thus we can define the integral along a continuous path
@@ -87,8 +91,9 @@ and a future formalization of Poincaré lemma.
 
 @[expose] public section
 
-open Metric MeasureTheory Topology Set Interval AffineMap Convex Filter
-open scoped Pointwise unitInterval
+open Metric MeasureTheory Set AffineMap Convex Filter
+
+open scoped Topology Interval Pointwise unitInterval
 
 section Defs
 
@@ -99,12 +104,13 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
 
 This definition is used to factor out common parts of lemmas
 about `CurveIntegrable` and `curveIntegral`. -/
-noncomputable irreducible_def curveIntegralFun (lemma := curveIntegralFun_def')
-    (ω : E → E →L[𝕜] F) (γ : Path a b) (t : ℝ) : F :=
+@[no_expose] noncomputable def curveIntegralFun (ω : E → E →L[𝕜] F) (γ : Path a b) (t : ℝ) : F :=
   letI : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
   ω (γ.extend t) (derivWithin γ.extend I t)
 
-/-- A 1-form `ω` is *curve integrable* along a path `γ`,
+alias curveIntegralFun_def' := curveIntegralFun.eq_def
+
+/-- A 1-form `ω` is _curve integrable_ along a path `γ`,
 if the function `curveIntegralFun ω γ t = ω (γ t) (γ' t)` is integrable on `[0, 1]`.
 
 The actual definition uses `Path.extend γ`,
@@ -114,15 +120,16 @@ def CurveIntegrable (ω : E → E →L[𝕜] F) (γ : Path a b) : Prop :=
   IntervalIntegrable (curveIntegralFun ω γ) volume 0 1
 
 /-- Integral of a 1-form `ω : E → E →L[𝕜] F` along a path `γ`,
-defined as $\int_0^1 \omega(\gamma(t))(\gamma'(t))$.
+defined as $`\int_0^1 \omega(\gamma(t))(\gamma'(t))`.
 
 The actual definition uses `curveIntegralFun` which uses `Path.extend γ`
 and `derivWithin (Path.extend γ) (Set.Icc 0 1) t`,
 because calculus-related definitions in Mathlib expect globally defined functions as arguments. -/
-noncomputable irreducible_def curveIntegral (lemma := curveIntegral_def')
-    (ω : E → E →L[𝕜] F) (γ : Path a b) : F :=
+@[no_expose] noncomputable def curveIntegral (ω : E → E →L[𝕜] F) (γ : Path a b) : F :=
   letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   ∫ t in 0..1, curveIntegralFun ω γ t
+
+alias curveIntegral_def' := curveIntegral.eq_def
 
 @[inherit_doc curveIntegral]
 notation3 "∫ᶜ "(...)" in " γ ", "r:67:(scoped ω => curveIntegral ω γ) => r
@@ -131,7 +138,7 @@ notation3 "∫ᶜ "(...)" in " γ ", "r:67:(scoped ω => curveIntegral ω γ) =>
 thus it is defined as zero whenever the codomain is not a complete space. -/
 theorem curveIntegral_of_not_completeSpace (h : ¬CompleteSpace F) (ω : E → E →L[𝕜] F)
     (γ : Path a b) : ∫ᶜ x in γ, ω x = 0 := by
-  simp [curveIntegral, intervalIntegral, integral, h]
+  simp [curveIntegral, intervalIntegral, integral_of_not_completeSpace, h]
 
 theorem curveIntegralFun_def [NormedSpace ℝ E] (ω : E → E →L[𝕜] F) (γ : Path a b) (t : ℝ) :
     curveIntegralFun ω γ t = ω (γ.extend t) (derivWithin γ.extend I t) := by
@@ -221,7 +228,7 @@ theorem curveIntegralFun_trans_of_lt_half (ω : E → E →L[𝕜] F) (γab : Pa
   have H₁ : (γab.trans γbc).extend =ᶠ[𝓝 t] (fun s ↦ γab.extend (2 * s)) :=
     (eventually_le_nhds ht).mono fun _ ↦ Path.extend_trans_of_le_half _ _
   have H₂ : (2 : ℝ) • I =ᶠ[𝓝 (2 * t)] I := by
-    rw [LinearOrderedField.smul_Icc two_pos, mul_zero, mul_one, ← nhdsWithin_eq_iff_eventuallyEq]
+    rw [LinearOrderedField.smul_Icc two_pos, mul_zero, mul_one, ← nhdsWithin_eq_iff_eventuallyEqSet]
     rcases lt_trichotomy t 0 with ht₀ | rfl | ht₀
     · rw [notMem_closure_iff_nhdsWithin_eq_bot.mp, notMem_closure_iff_nhdsWithin_eq_bot.mp] <;>
         simp_intro h <;> linarith
@@ -309,7 +316,7 @@ theorem curveIntegral_segment [NormedSpace ℝ E] [NormedSpace ℝ F] (ω : E �
 @[simp]
 theorem curveIntegral_segment_const [NormedSpace ℝ E] [CompleteSpace F] (ω : E →L[𝕜] F) (a b : E) :
     ∫ᶜ _ in .segment a b, ω = ω (b - a) := by
-  letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   simp [curveIntegral_segment]
 
 /-- If `‖ω z‖ ≤ C` at all points of the segment `[a -[ℝ] b]`,
@@ -317,7 +324,7 @@ then the curve integral `∫ᶜ x in .segment a b, ω x` has norm at most `C * �
 theorem norm_curveIntegral_segment_le [NormedSpace ℝ E] {C : ℝ} (h : ∀ z ∈ [a -[ℝ] b], ‖ω z‖ ≤ C) :
     ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ := calc
   ‖∫ᶜ x in .segment a b, ω x‖ ≤ C * ‖b - a‖ * |1 - 0| := by
-    letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+    let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
     rw [curveIntegral_segment]
     refine intervalIntegral.norm_integral_le_of_norm_le_const fun t ht ↦ ?_
     rw [segment_eq_image_lineMap] at h
@@ -326,7 +333,7 @@ theorem norm_curveIntegral_segment_le [NormedSpace ℝ E] {C : ℝ} (h : ∀ z �
   _ = C * ‖b - a‖ := by simp
 
 /-- If a 1-form `ω` is continuous on a set `s`,
-then it is curve integrable along any $C^1$ path in this set. -/
+then it is curve integrable along any $`C^1` path in this set. -/
 theorem ContinuousOn.curveIntegrable_of_contDiffOn [NormedSpace ℝ E] {s : Set E}
     (hω : ContinuousOn ω s) (hγ : ContDiffOn ℝ 1 γ.extend I) (hγs : ∀ t, γ t ∈ s) :
     CurveIntegrable ω γ := by
@@ -360,7 +367,7 @@ protected theorem CurveIntegrable.add (h₁ : CurveIntegrable ω₁ γ) (h₂ : 
 -- TODO: `to_fun` generates wrong lemma name
 theorem curveIntegral_add (h₁ : CurveIntegrable ω₁ γ) (h₂ : CurveIntegrable ω₂ γ) :
     curveIntegral (ω₁ + ω₂) γ = ∫ᶜ x in γ, ω₁ x + ∫ᶜ x in γ, ω₂ x := by
-  letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   simp only [curveIntegral, curveIntegralFun_add]
   exact intervalIntegral.integral_add h₁ h₂
 
@@ -426,7 +433,6 @@ theorem curveIntegral_fun_sub (h₁ : CurveIntegrable ω₁ γ) (h₂ : CurveInt
     ∫ᶜ x in γ, (ω₁ x - ω₂ x) = ∫ᶜ x in γ, ω₁ x - ∫ᶜ x in γ, ω₂ x :=
   curveIntegral_sub h₁ h₂
 
-
 section RestrictScalars
 
 variable {𝕝 : Type*} [RCLike 𝕝] [NormedSpace 𝕝 F] [NormedSpace 𝕝 E]
@@ -436,7 +442,7 @@ variable {𝕝 : Type*} [RCLike 𝕝] [NormedSpace 𝕝 F] [NormedSpace 𝕝 E]
 theorem curveIntegralFun_restrictScalars :
     curveIntegralFun (fun t ↦ (ω t).restrictScalars 𝕝) γ = curveIntegralFun ω γ := by
   ext
-  letI : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
+  let : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
   simp [curveIntegralFun_def]
 
 @[simp]
@@ -447,7 +453,7 @@ theorem curveIntegrable_restrictScalars_iff :
 @[simp]
 theorem curveIntegral_restrictScalars :
     ∫ᶜ x in γ, (ω x).restrictScalars 𝕝 = ∫ᶜ x in γ, ω x := by
-  letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   simp [curveIntegral_def]
 
 end RestrictScalars
@@ -473,7 +479,7 @@ theorem curveIntegrable_smul_iff : CurveIntegrable (c • ω) γ ↔ c = 0 ∨ C
 
 @[simp]
 theorem curveIntegral_smul : curveIntegral (c • ω) γ = c • curveIntegral ω γ := by
-  letI : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
+  let : NormedSpace ℝ F := .restrictScalars ℝ 𝕜 F
   simp [curveIntegral_def, intervalIntegral.integral_smul]
 
 @[simp]
@@ -519,7 +525,7 @@ theorem HasFDerivWithinAt.curveIntegral_segment_source' (hs : Convex ℝ s)
   intro ε hε
   obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > 0,
       ball a δ ∩ s ⊆ {z | ContinuousWithinAt ω s z ∧ dist (ω z) (ω a) ≤ ε} := by
-    rw [← Metric.mem_nhdsWithin_iff, setOf_and, inter_mem_iff]
+    rw [← Metric.mem_nhdsWithin_iff, ofPred_and, inter_mem_iff]
     exact ⟨hω, (hω.self_of_nhdsWithin ha).eventually <| closedBall_mem_nhds _ hε⟩
   rw [eventually_nhdsWithin_iff]
   filter_upwards [Metric.ball_mem_nhds _ hδ₀] with b hb hbs

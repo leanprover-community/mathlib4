@@ -5,25 +5,27 @@ Authors: Peter Nelson, Jun Kwon
 -/
 module
 
-public import Mathlib.Data.Set.Basic
 public import Mathlib.Data.Sym.Sym2
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multigraphs
 
 A multigraph is a set of vertices and a set of edges,
 together with incidence data that associates each edge `e`
-with an unordered pair `s(x,y)` of vertices called the *ends* of `e`.
-The pair of `e` and `s(x,y)` is called a *link*.
-The vertices `x` and `y` may be equal, in which case `e` is a *loop*.
+with an unordered pair `s(x,y)` of vertices called the _ends_ of `e`.
+The pair of `e` and `s(x,y)` is called a _link_.
+The vertices `x` and `y` may be equal, in which case `e` is a _loop_.
 There may be more than one edge with the same ends.
 
-If a multigraph has no loops and has at most one edge for every given ends, it is called *simple*,
+If a multigraph has no loops and has at most one edge for every given ends, it is called _simple_,
 and these objects are also formalized as `SimpleGraph`.
 
 This module defines `Graph α β` for a vertex type `α` and an edge type `β`,
 and gives basic API for incidence, adjacency and extensionality.
-The design broadly follows [Chou1994].
+The design broadly follows {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -68,6 +70,10 @@ the vertex or edge set. This is an issue, but is likely amenable to automation.
 Reflecting written mathematics, we use the compact notations `V(G)` and `E(G)` to
 refer to the `vertexSet` and `edgeSet` of `G : Graph α β`.
 If `G.IsLink e x y` then we refer to `e` as `edge` and `x` and `y` as `left` and `right` in names.
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 -/
 
 @[expose] public section
@@ -76,7 +82,8 @@ variable {α β : Type*} {x y z u v w : α} {e f : β}
 
 open Set
 
-/-- A multigraph with vertices of type `α` and edges of type `β`,
+/--
+A multigraph with vertices of type `α` and edges of type `β`,
 as described by vertex and edge sets `vertexSet : Set α` and `edgeSet : Set β`,
 and a predicate `IsLink` describing whether an edge `e : β` has vertices `x y : α` as its ends.
 
@@ -143,8 +150,11 @@ lemma isLink_comm : G.IsLink e x y ↔ G.IsLink e y x :=
 lemma exists_isLink_of_mem_edgeSet (h : e ∈ E(G)) : ∃ x y, G.IsLink e x y :=
   (edge_mem_iff_exists_isLink ..).1 h
 
-lemma edgeSet_eq_setOf_exists_isLink : E(G) = {e | ∃ x y, G.IsLink e x y} :=
+lemma edgeSet_eq_setOfPred_exists_isLink : E(G) = {e | ∃ x y, G.IsLink e x y} :=
   Set.ext G.edge_mem_iff_exists_isLink
+
+@[deprecated (since := "2026-07-09")]
+alias edgeSet_eq_setOf_exists_isLink := edgeSet_eq_setOfPred_exists_isLink
 
 lemma IsLink.left_eq_or_eq (h : G.IsLink e x y) (h' : G.IsLink e z w) : x = z ∨ x = w :=
   G.eq_or_eq_of_isLink_of_isLink h h'
@@ -354,10 +364,10 @@ to the definition of `Graph`, so it doesn't require equality of the edge sets.) 
 protected lemma ext {G₁ G₂ : Graph α β} (hV : V(G₁) = V(G₂))
     (h : ∀ e x y, G₁.IsLink e x y ↔ G₂.IsLink e x y) : G₁ = G₂ := by
   rw [← G₁.mk_eq_self G₁.edge_mem_iff_exists_isLink, ← G₂.mk_eq_self G₂.edge_mem_iff_exists_isLink]
-  convert! rfl using 2
+  convert rfl using 2
   · exact hV.symm
   · simp [funext_iff, h]
-  simp [edgeSet_eq_setOf_exists_isLink, h]
+  simp [edgeSet_eq_setOfPred_exists_isLink, h]
 
 /-- Two graphs with the same vertex set and unary incidences are equal. -/
 lemma ext_inc {G₁ G₂ : Graph α β} (hV : V(G₁) = V(G₂)) (h : ∀ e x, G₁.Inc e x ↔ G₂.Inc e x) :
@@ -540,8 +550,6 @@ abbrev bouquet (v : α) (edgeSet : Set β) : Graph α β :=
   banana v v edgeSet
 
 lemma vertexSet_bouquet (v : α) (edgeSet : Set β) : V(bouquet v edgeSet) = {v} := by simp
-
-@[deprecated (since := "2026-04-09")] alias bouquet_vertexSet := vertexSet_bouquet
 
 lemma bouquet_isLink (v : α) (edgeSet : Set β) :
     (bouquet v edgeSet).IsLink e x y ↔ e ∈ edgeSet ∧ x = v ∧ y = v := by simp

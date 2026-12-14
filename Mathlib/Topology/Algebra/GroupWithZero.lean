@@ -5,10 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Units.Equiv
 public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Homeomorph.Lemmas
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological group with zero
@@ -36,14 +37,13 @@ as homeomorphisms.
 open Topology Filter Function
 
 /-!
-### A `DivInvMonoid` with continuous multiplication
+## A `DivInvMonoid` with continuous multiplication
 
 If `G₀` is a `DivInvMonoid` with continuous `(*)`, then `(/y)` is continuous for any `y`. In this
 section we prove lemmas that immediately follow from this fact providing `*.div_const` dot-style
 operations on `Filter.Tendsto`, `ContinuousAt`, `ContinuousWithinAt`, `ContinuousOn`, and
 `Continuous`.
 -/
-
 
 variable {α β G₀ : Type*}
 
@@ -90,7 +90,7 @@ variable [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀] 
   {s : Set α} {a : α}
 
 /-!
-### Continuity of `fun x ↦ x⁻¹` at a non-zero point
+## Continuity of `fun x ↦ x⁻¹` at a non-zero point
 
 We define `ContinuousInv₀` to be a `GroupWithZero` such that the operation `x ↦ x⁻¹`
 is continuous at all nonzero points. In this section we prove dot-style `*.inv₀` lemmas for
@@ -151,12 +151,12 @@ variable (G₀) in
 /-- If a group with zero has continuous inversion, then the inversion map restricts to an
 auto-homeomorphism on the set of nonzero elements. -/
 def Homeomorph.inv₀ : {g : G₀ // g ≠ 0} ≃ₜ {g : G₀ // g ≠ 0} where
-  toFun g := ⟨g⁻¹, inv_ne_zero g.2⟩
-  invFun g := ⟨g⁻¹, inv_ne_zero g.2⟩
+  toFun g := ⟨g⁻¹, inv_ne_zero g.property⟩
+  invFun g := ⟨g⁻¹, inv_ne_zero g.property⟩
   left_inv _ := by simp
   right_inv _ := by simp
-  continuous_toFun := continuous_induced_rng.mpr continuousOn_inv₀.restrict
-  continuous_invFun := continuous_induced_rng.mpr continuousOn_inv₀.restrict
+  continuous_toFun := continuous_induced_rng.mpr continuousOn_inv₀.domRestrict
+  continuous_invFun := continuous_induced_rng.mpr continuousOn_inv₀.domRestrict
 
 end GroupWithZero
 
@@ -177,7 +177,7 @@ lemma tendsto_inv_iff₀ {l : Filter α} {f : α → G₀} (hx : x ≠ 0) :
 end NhdsInv
 
 /-!
-### Continuity of division
+## Continuity of division
 
 If `G₀` is a `GroupWithZero` with `x ↦ x⁻¹` continuous at all nonzero points and `(*)`, then
 division `(/)` is continuous at any point where the denominator is continuous.
@@ -191,6 +191,18 @@ variable [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀] [C
 theorem Filter.Tendsto.div {l : Filter α} {a b : G₀} (hf : Tendsto f l (𝓝 a))
     (hg : Tendsto g l (𝓝 b)) (hy : b ≠ 0) : Tendsto (f / g) l (𝓝 (a / b)) := by
   simpa only [div_eq_mul_inv] using! hf.mul (hg.inv₀ hy)
+
+/-- If `f → a` and `g → b` along a nontrivial filter, valued in a Hausdorff
+`GroupWithZero` with continuous multiplication and `ContinuousInv₀`, and `b ≠ 0`,
+then `f / g → 1` if and only if `a = b`. -/
+theorem tendsto_div_nhds_one_iff_eq₀
+    {l : Filter α} [l.NeBot] [T2Space G₀] {a b : G₀}
+    (hf : Tendsto f l (𝓝 a)) (hg : Tendsto g l (𝓝 b)) (hb : b ≠ 0) :
+    Tendsto (fun x ↦ f x / g x) l (𝓝 1) ↔ a = b :=
+  ⟨fun hfg => (div_eq_one_iff_eq hb).mp (tendsto_nhds_unique (hf.div hg hb) hfg),
+   fun hab => (div_eq_one_iff_eq hb).mpr hab ▸ hf.div hg hb⟩
+
+alias ⟨eq_of_tendsto_div_nhds_one₀, _⟩ := tendsto_div_nhds_one_iff_eq₀
 
 theorem Filter.tendsto_mul_iff_of_ne_zero [T1Space G₀] {f g : α → G₀} {l : Filter α} {x y : G₀}
     (hg : Tendsto g l (𝓝 y)) (hy : y ≠ 0) :
@@ -262,8 +274,7 @@ theorem Continuous.comp_div_cases {f g : α → G₀} (h : α → G₀ → β) (
 
 end Div
 
-/-! ### Left and right multiplication as homeomorphisms -/
-
+/-! ## Left and right multiplication as homeomorphisms -/
 
 namespace Homeomorph
 

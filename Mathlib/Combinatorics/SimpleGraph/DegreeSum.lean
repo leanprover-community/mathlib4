@@ -6,9 +6,11 @@ Authors: Kyle Miller
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Combinatorics.SimpleGraph.Dart
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.ZMod.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Degree-sum formula and handshaking lemma
@@ -19,11 +21,11 @@ a corollary, is that the number of odd-degree vertices is even.
 
 ## Main definitions
 
-- `SimpleGraph.sum_degrees_eq_twice_card_edges` is the degree-sum formula.
-- `SimpleGraph.even_card_odd_degree_vertices` is the handshaking lemma.
-- `SimpleGraph.odd_card_odd_degree_vertices_ne` is that the number of odd-degree
+* `SimpleGraph.sum_degrees_eq_twice_card_edges` is the degree-sum formula.
+* `SimpleGraph.even_card_odd_degree_vertices` is the handshaking lemma.
+* `SimpleGraph.odd_card_odd_degree_vertices_ne` is that the number of odd-degree
   vertices different from a given odd-degree vertex is odd.
-- `SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree` is that the existence of an
+* `SimpleGraph.exists_ne_odd_degree_of_exists_odd_degree` is that the existence of an
   odd-degree vertex implies the existence of another one.
 
 ## Implementation notes
@@ -69,7 +71,7 @@ theorem dart_fst_fiber_card_eq_degree [DecidableEq V] (v : V) :
     card_image_of_injective univ (G.dartOfNeighborSet_injective v)
 
 theorem dart_card_eq_sum_degrees : Fintype.card G.Dart = ∑ v, G.degree v := by
-  haveI := Classical.decEq V
+  have := Classical.decEq V
   simp only [← card_univ, ← dart_fst_fiber_card_eq_degree]
   exact card_eq_sum_card_fiberwise (by simp)
 
@@ -82,7 +84,7 @@ theorem dart_edge_fiber_card [DecidableEq V] (e : Sym2 V) (h : e ∈ G.edgeSet) 
     #{d : G.Dart | d.edge = e} = 2 := by
   obtain ⟨v, w⟩ := e
   let d : G.Dart := ⟨(v, w), h⟩
-  convert! congr_arg card d.edge_fiber
+  convert! congr(card $d.edge_fiber)
   rw [card_insert_of_notMem, card_singleton]
   rw [mem_singleton]
   exact d.symm_ne.symm
@@ -107,9 +109,11 @@ lemma two_mul_card_edgeFinset : 2 * #G.edgeFinset = #(univ.filter fun (x, y) ↦
   refine card_bij' (fun d _ ↦ (d.fst, d.snd)) (fun xy h ↦ ⟨xy, (mem_filter.1 h).2⟩) ?_ ?_ ?_ ?_
     <;> simp
 
-/-- The degree-sum formula only counting over the vertices that form edges.
+/--
+The degree-sum formula only counting over the vertices that form edges.
 
-See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version. -/
+See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version.
+-/
 theorem sum_degrees_support_eq_twice_card_edges :
     ∑ v ∈ G.support, G.degree v = 2 * #G.edgeFinset := by
   classical
@@ -125,19 +129,18 @@ end DegreeSum
 /-- The handshaking lemma.  See also `SimpleGraph.sum_degrees_eq_twice_card_edges`. -/
 theorem even_card_odd_degree_vertices [Fintype V] [DecidableRel G.Adj] :
     Even #{v | Odd (G.degree v)} := by
-  classical
-    have h := congr_arg (fun n => ↑n : ℕ → ZMod 2) G.sum_degrees_eq_twice_card_edges
-    simp only [ZMod.natCast_self, zero_mul, Nat.cast_mul] at h
-    rw [Nat.cast_sum, ← sum_filter_ne_zero] at h
-    rw [sum_congr (g := fun _v ↦ (1 : ZMod 2)) rfl] at h
-    · simp only [mul_one, nsmul_eq_mul, sum_const, Ne] at h
-      rw [← ZMod.natCast_eq_zero_iff_even]
-      convert! h
-      exact ZMod.natCast_ne_zero_iff_odd.symm
-    · intro v
-      rw [mem_filter_univ, Ne, ZMod.natCast_eq_zero_iff_even, ZMod.natCast_eq_one_iff_odd,
-        ← Nat.not_even_iff_odd]
-      tauto
+  have h := congr(($G.sum_degrees_eq_twice_card_edges : ZMod 2))
+  simp only [ZMod.natCast_self, zero_mul, Nat.cast_mul] at h
+  rw [Nat.cast_sum, ← sum_filter_ne_zero] at h
+  rw [sum_congr (g := fun _v ↦ (1 : ZMod 2)) rfl] at h
+  · simp only [mul_one, nsmul_eq_mul, sum_const, Ne] at h
+    rw [← ZMod.natCast_eq_zero_iff_even]
+    convert! h
+    exact ZMod.natCast_ne_zero_iff_odd.symm
+  · intro v
+    rw [mem_filter_univ, Ne, ZMod.natCast_eq_zero_iff_even, ZMod.natCast_eq_one_iff_odd,
+      ← Nat.not_even_iff_odd]
+    tauto
 
 theorem odd_card_odd_degree_vertices_ne [Fintype V] [DecidableEq V] [DecidableRel G.Adj] (v : V)
     (h : Odd (G.degree v)) : Odd #{w | w ≠ v ∧ Odd (G.degree w)} := by
@@ -160,7 +163,7 @@ theorem odd_card_odd_degree_vertices_ne [Fintype V] [DecidableEq V] [DecidableRe
 
 theorem exists_ne_odd_degree_of_exists_odd_degree [Fintype V] [DecidableRel G.Adj] (v : V)
     (h : Odd (G.degree v)) : ∃ w : V, w ≠ v ∧ Odd (G.degree w) := by
-  haveI := Classical.decEq V
+  have := Classical.decEq V
   rcases G.odd_card_odd_degree_vertices_ne v h with ⟨k, hg⟩
   have hg' : 0 < #{w | w ≠ v ∧ Odd (G.degree w)} := by
     rw [hg]

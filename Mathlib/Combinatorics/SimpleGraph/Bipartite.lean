@@ -5,11 +5,12 @@ Authors: Mitchell Horner
 -/
 module
 
-public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bipartite graphs
@@ -23,14 +24,13 @@ This file proves results about bipartite simple graphs, including several double
   that `v ∈ s` and `w ∈ t`, or `v ∈ t` and `w ∈ s`.
 
   Note that in this implementation, if `G.IsBipartiteWith s t`, `s ∪ t` need not cover the vertices
-  of `G`, instead `s ∪ t` is only required to cover the *support* of `G`, that is, the vertices
+  of `G`, instead `s ∪ t` is only required to cover the _support_ of `G`, that is, the vertices
   that form edges in `G`. This definition is equivalent to the expected definition. If `s` and `t`
   do not cover all the vertices, one recovers a covering of all the vertices by unioning the
   missing vertices `(s ∪ t)ᶜ` to either `s` or `t`.
 
 * `SimpleGraph.IsBipartite`: Predicate for a simple graph to be bipartite.
   `G.IsBipartite` is defined as an abbreviation for `G.Colorable 2`.
-
 * `SimpleGraph.isBipartite_iff_exists_isBipartiteWith` is the proof that `G.IsBipartite` iff
   `G.IsBipartiteWith s t`.
 
@@ -52,7 +52,6 @@ This file proves results about bipartite simple graphs, including several double
 
 * `SimpleGraph.between`; the simple graph `G.between s t` is the subgraph of `G` containing edges
   that connect a vertex in the set `s` to a vertex in the set `t`.
-
 * `SimpleGraph.bipartiteDoubleCover`; the simple graph `G.bipartiteDoubleCover` has two vertices
   `inl v` and `inr v` for each vertex `v` in `G` such that `inl v` (`inr v`) is adjacent to `inr w`
   (`inl w`) iff `v` is adjacent to `w` in `G`.
@@ -69,7 +68,6 @@ relation `r : α → β → Prop`, see `Mathlib/Combinatorics/Enumerative/Double
 -/
 
 @[expose] public section
-
 
 open Finset Fintype
 
@@ -106,7 +104,7 @@ theorem IsBipartiteWith.mem_of_mem_adj
 theorem isBipartiteWith_neighborSet (h : G.IsBipartiteWith s t) (hv : v ∈ s) :
     G.neighborSet v = { w ∈ t | G.Adj v w } := by
   ext w
-  rw [mem_neighborSet, Set.mem_setOf_eq, iff_and_self]
+  rw [mem_neighborSet, Set.mem_ofPred_eq, iff_and_self]
   exact h.mem_of_mem_adj hv
 
 /-- If `G.IsBipartiteWith s t` and `v ∈ s`, then the neighbor set of `v` is a subset of `t`. -/
@@ -132,7 +130,7 @@ theorem IsBipartiteWith.mem_of_mem_adj'
 theorem isBipartiteWith_neighborSet' (h : G.IsBipartiteWith s t) (hw : w ∈ t) :
     G.neighborSet w = { v ∈ s | G.Adj v w } := by
   ext v
-  rw [mem_neighborSet, adj_comm, Set.mem_setOf_eq, iff_and_self]
+  rw [mem_neighborSet, adj_comm, Set.mem_ofPred_eq, iff_and_self]
   exact h.mem_of_mem_adj' hw
 
 /-- If `G.IsBipartiteWith s t` and `w ∈ t`, then the neighbor set of `w` is a subset of `s`. -/
@@ -232,10 +230,12 @@ theorem isBipartiteWith_degree_le' (h : G.IsBipartiteWith s t) (hw : w ∈ t) : 
 
 end
 
-/-- If `G.IsBipartiteWith s t`, then the sum of the degrees of vertices in `s` is equal to the sum
+/--
+If `G.IsBipartiteWith s t`, then the sum of the degrees of vertices in `s` is equal to the sum
 of the degrees of vertices in `t`.
 
-See `Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow`. -/
+See `Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow`.
+-/
 theorem isBipartiteWith_sum_degrees_eq [G.LocallyFinite] (h : G.IsBipartiteWith s t) :
     ∑ v ∈ s, G.degree v = ∑ w ∈ t, G.degree w := by
   classical
@@ -250,6 +250,10 @@ theorem isBipartiteWith_sum_degrees_eq [G.LocallyFinite] (h : G.IsBipartiteWith 
     sum_attach t fun v ↦ #(bipartiteBelow G.Adj s v)]
   exact sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow G.Adj
 
+protected theorem IsBipartiteWith.completeBipartiteGraph (V W : Type*) :
+    (completeBipartiteGraph V W).IsBipartiteWith (.range .inl) (.range .inr) := by
+  grind [IsBipartiteWith]
+
 variable [Fintype V] [DecidableRel G.Adj]
 
 lemma isBipartiteWith_sum_degrees_eq_twice_card_edges [DecidableEq V] (h : G.IsBipartiteWith s t) :
@@ -260,10 +264,12 @@ lemma isBipartiteWith_sum_degrees_eq_twice_card_edges [DecidableEq V] (h : G.IsB
   intro v _ hv
   rwa [Set.mem_toFinset, ← degree_eq_zero_iff_notMem_support] at hv
 
-/-- The degree-sum formula for bipartite graphs, summing over the "left" part.
+/--
+The degree-sum formula for bipartite graphs, summing over the "left" part.
 
 See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version, and
-`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges'` for the version from the "right". -/
+`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges'` for the version from the "right".
+-/
 theorem isBipartiteWith_sum_degrees_eq_card_edges (h : G.IsBipartiteWith s t) :
     ∑ v ∈ s, G.degree v = #G.edgeFinset := by
   classical
@@ -271,10 +277,12 @@ theorem isBipartiteWith_sum_degrees_eq_card_edges (h : G.IsBipartiteWith s t) :
     sum_union (disjoint_coe.mp h.disjoint), two_mul, add_right_inj]
   exact isBipartiteWith_sum_degrees_eq h
 
-/-- The degree-sum formula for bipartite graphs, summing over the "right" part.
+/--
+The degree-sum formula for bipartite graphs, summing over the "right" part.
 
 See `SimpleGraph.sum_degrees_eq_twice_card_edges` for the general version, and
-`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges` for the version from the "left". -/
+`SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges` for the version from the "left".
+-/
 theorem isBipartiteWith_sum_degrees_eq_card_edges' (h : G.IsBipartiteWith s t) :
     ∑ v ∈ t, G.degree v = #G.edgeFinset := isBipartiteWith_sum_degrees_eq_card_edges h.symm
 
@@ -292,14 +300,14 @@ lemma IsBipartite.exists_isBipartiteWith (h : G.IsBipartite) : ∃ s t, G.IsBipa
   refine ⟨{v | c v = 0}, {v | c v = 1}, by aesop (add simp [Set.disjoint_left]), ?_⟩
   rintro v w hvw
   apply hc at hvw
-  simp [Set.mem_setOf_eq] at hvw ⊢
+  simp [Set.mem_ofPred_eq] at hvw ⊢
   lia
 
 /-- If a simple graph `G` has a bipartition, then it is bipartite. -/
 lemma IsBipartiteWith.isBipartite {s t : Set V} (h : G.IsBipartiteWith s t) : G.IsBipartite := by
   refine ⟨s.indicator 1, fun {v w} hw ↦ ?_⟩
-  obtain (⟨hs, ht⟩ | ⟨ht, hs⟩) := h.2 hw <;>
-    { replace ht : _ ∉ s := h.1.subset_compl_left ht; simp [hs, ht] }
+  obtain (⟨hs, ht⟩ | ⟨ht, hs⟩) := h.mem_of_adj hw <;>
+    { replace ht : _ ∉ s := h.disjoint.subset_compl_left ht; simp [hs, ht] }
 
 /-- `G.IsBipartite` if and only if `G.IsBipartiteWith s t`. -/
 theorem isBipartite_iff_exists_isBipartiteWith :
@@ -316,12 +324,21 @@ theorem chromaticNumber_eq_two_iff : G.chromaticNumber = 2 ↔ G.IsBipartite ∧
       ⟨fun h ↦ h.trans <| chromaticNumber_le_two_iff_isBipartite.mpr h₁,
        fun h ↦ h.trans <| two_le_chromaticNumber_iff_ne_bot.mpr h₂⟩⟩
 
+variable (V) in
+theorem IsBipartite.bot : (⊥ : SimpleGraph V).IsBipartite :=
+  ⟨0, by simp⟩
+
+theorem IsBipartite.completeBipartiteGraph (V W : Type*) :
+    (completeBipartiteGraph V W).IsBipartite :=
+  IsBipartiteWith.completeBipartiteGraph V W |>.isBipartite
+
 end IsBipartite
 
 section Copy
 
 variable {α β : Type*} [Fintype α] [Fintype β]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A "left" subset of `card α` vertices and a "right" subset of `card β` vertices such that every
 vertex in the "left" subset is adjacent to every vertex in the "right" subset gives rise to a copy
 of a complete bipartite graph. -/
@@ -416,7 +433,7 @@ in `G`. -/
 lemma neighborSet_subset_between_union (hv : v ∈ s) :
     G.neighborSet v ⊆ (G.between s sᶜ).neighborSet v ∪ s := by
   intro w hadj
-  rw [neighborSet, Set.mem_union, Set.mem_setOf, between_adj]
+  rw [neighborSet, Set.mem_union, Set.mem_ofPred, between_adj]
   by_cases hw : w ∈ s
   · exact Or.inr hw
   · exact Or.inl ⟨hadj, Or.inl ⟨hv, hw⟩⟩
@@ -426,12 +443,12 @@ in `G`. -/
 lemma neighborSet_subset_between_union_compl (hw : w ∈ sᶜ) :
     G.neighborSet w ⊆ (G.between s sᶜ).neighborSet w ∪ sᶜ := by
   intro v hadj
-  rw [neighborSet, Set.mem_union, Set.mem_setOf, between_adj]
+  rw [neighborSet, Set.mem_union, Set.mem_ofPred, between_adj]
   by_cases hv : v ∈ s
   · exact Or.inl ⟨hadj, Or.inr ⟨hw, hv⟩⟩
   · exact Or.inr hv
 
-variable [DecidableEq V] [Fintype V] {s t : Finset V} [DecidableRel G.Adj]
+variable [DecidableEq V] [Fintype V] {s : Finset V} [DecidableRel G.Adj]
 
 /-- The neighbor finset of `v ∈ s` in `G.between s sᶜ` excludes the vertices in `s` adjacent to `v`
 in `G`. -/
@@ -476,7 +493,7 @@ theorem edgeSet_completeBipartiteGraph :
     .range (fun x : W₁ × W₂ ↦ s(.inl x.1, .inr x.2)) := by
   refine Set.ext <| Sym2.ind fun u v ↦ ⟨fun h ↦ ?_, fun ⟨⟨a, b⟩, z⟩ ↦ ?_⟩
   · cases u <;> cases v <;> simp_all
-  · grind [completeBipartiteGraph_adj, mem_edgeSet]
+  · grind [mem_edgeSet]
 
 theorem encard_edgeSet_completeBipartiteGraph :
     (completeBipartiteGraph W₁ W₂).edgeSet.encard = ENat.card W₁ * ENat.card W₂ := by
@@ -541,6 +558,7 @@ theorem bipartiteDoubleCover_le : G.bipartiteDoubleCover ≤ completeBipartiteGr
   | .inl _, .inr _ | .inr _, .inl _ => by simp
   | .inl _, .inl _ | .inr _, .inr _ => by simp at hadj
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The bipartite double cover of `G` has twice the number of edges as `G`. -/
 theorem card_edgeFinset_bipartiteDoubleCover [Fintype V] [DecidableRel G.Adj] :
     #G.bipartiteDoubleCover.edgeFinset = 2 * #G.edgeFinset := by

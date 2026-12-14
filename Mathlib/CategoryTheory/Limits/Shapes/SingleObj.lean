@@ -8,8 +8,11 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 public import Mathlib.CategoryTheory.SingleObj
-public import Mathlib.Data.Setoid.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Order.Setoid.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # (Co)limits of functors out of `SingleObj M`
@@ -20,10 +23,8 @@ We characterise (co)limits of shape `SingleObj M`. Currently only in the categor
 
 * `SingleObj.Types.limitEquivFixedPoints`: The limit of `J : SingleObj G ⥤ Type u` is the fixed
   points of `J.obj (SingleObj.star G)` under the induced action.
-
 * `SingleObj.Types.colimitEquivQuotient`: The colimit of `J : SingleObj G ⥤ Type u` is the
   quotient of `J.obj (SingleObj.star G)` by the induced action.
-
 -/
 
 @[expose] public section
@@ -98,6 +99,9 @@ def colimitTypeRelEquivOrbitRelQuotient :
   left_inv := fun x => Quot.inductionOn x (fun _ ↦ rfl)
   right_inv := fun x => Quot.inductionOn x (fun _ ↦ rfl)
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The colimit of `J : SingleObj G ⥤ Type u` is equivalent to the quotient of
 `J.obj (SingleObj.star G)` by the induced action. -/
 @[simps!]

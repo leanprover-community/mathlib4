@@ -5,13 +5,14 @@ Authors: Aaron Liu, Adam Topaz
 -/
 module
 
+public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.RingTheory.Valuation.Basic
-public import Mathlib.Data.NNReal.Defs
-public import Mathlib.Topology.Defs.Filter
-public import Mathlib.Order.Filter.Bases.Basic
+public import Mathlib.Tactic.Continuity
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Valuative Relations
 
 In this file we introduce a class called `ValuativeRel R` for a ring `R`.
@@ -19,29 +20,28 @@ This bundles a relation `vle : R → R → Prop` on `R` which mimics a
 preorder on `R` arising from a valuation.
 We introduce the notation `x ≤ᵥ y` for this relation.
 
-Recall that the equivalence class of a valuation is *completely* characterized by
+Recall that the equivalence class of a valuation is _completely_ characterized by
 such a preorder. Thus, we can think of `ValuativeRel R` as a way of
 saying that `R` is endowed with an equivalence class of valuations.
 
 ## Main Definitions
 
-- `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
+* `ValuativeRel R` endows a semiring `R` with a relation "arising from a valuation". When `R` is a
   ring, this is equivalent to fixing an equivalence class of valuations on `R`.
   Use the notation `x ≤ᵥ y` for this relation.
-- `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
+* `ValuativeRel.valuation R` is the "canonical" valuation associated to `ValuativeRel R`,
   taking values in `ValuativeRel.ValueGroupWithZero R`.
-- Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
+* Given a valuation `v` on `R` and an instance `[ValuativeRel R]`, writing `[v.Compatible]`
   ensures that the relation `x ≤ᵥ y` is equivalent to `v x ≤ v y`. Note that
   it is possible to have `[v.Compatible]` and `[w.Compatible]` for two different valuations on `R`.
-- Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
+* Given `[ValuativeRel A]`, `[ValuativeRel B]` and `[Algebra A B]`, the class
   `[ValuativeExtension A B]` ensures that the algebra map `A → B` is compatible with the valuations
   on `A` and `B`. For example, this can be used to talk about extensions of valued fields.
-
 
 ## Remark
 
 The last two axioms in `ValuativeRel`, namely `vle_mul_cancel` and `not_vle_one_zero`, are
-used to ensure that we have a well-behaved valuation taking values in a *value group* (with zero).
+used to ensure that we have a well-behaved valuation taking values in a _value group_ (with zero).
 In principle, it should be possible to drop these two axioms and obtain a value monoid,
 however, such a value monoid would not necessarily embed into an ordered abelian group with zero.
 Similarly, without these axioms, the support of the valuation need not be a prime ideal.
@@ -57,6 +57,7 @@ The `ValuativeRel` class should eventually replace the existing `Valued` typecla
 Once such a refactor happens, `ValuativeRel` could be renamed to `Valued`.
 
 ## TODO
+
 Split this file. For instance, the universal properties of `ValueGroupWithZero` and definition of
 `IsRankLeOne` could be separated out.
 -/
@@ -105,20 +106,10 @@ class ValuativePreorder (R : Type*) [Semiring R] [ValuativeRel R] [Preorder R] w
 
 namespace ValuativeRel
 
-@[deprecated (since := "2025-12-20")] alias Rel := vle
-@[deprecated (since := "2025-12-20")] alias rel_total := vle_total
-@[deprecated (since := "2025-12-20")] alias rel_trans := vle_trans
-@[deprecated (since := "2025-12-20")] alias rel_add := vle_add
-@[deprecated (since := "2025-12-20")] alias rel_mul_right := mul_vle_mul_left
-@[deprecated (since := "2025-12-20")] alias rel_mul_cancel := vle_mul_cancel
-@[deprecated (since := "2025-12-20")] alias not_rel_one_zero := not_vle_one_zero
-
 variable {R : Type*} [Semiring R] [ValuativeRel R] {x x' y y' z : R}
 
 /-- The valuation less-than relation, defined as `x <ᵥ y ↔ ¬ y ≤ᵥ x`. -/
 def vlt (x y : R) : Prop := ¬ y ≤ᵥ x
-
-@[deprecated (since := "2025-12-20")] alias SRel := vlt
 
 @[inherit_doc] infix:50 " <ᵥ " => ValuativeRel.vlt
 
@@ -136,11 +127,6 @@ macro_rules | `($a =ᵥ $b) => `(binrel% ValuativeRel.veq $a $b)
 @[simp, grind =] lemma not_vle : ¬ x ≤ᵥ y ↔ y <ᵥ x := .rfl
 @[simp, grind =] lemma not_vlt : ¬ x <ᵥ y ↔ y ≤ᵥ x := not_vle.not_left
 lemma veq_def : x =ᵥ y ↔ x ≤ᵥ y ∧ y ≤ᵥ x := .rfl
-
-@[deprecated not_vle (since := "2025-12-20")]
-lemma srel_iff : x <ᵥ y ↔ ¬ y ≤ᵥ x := Iff.rfl
-
-@[deprecated (since := "2025-12-20")] alias not_srel_iff := not_vlt
 
 protected alias ⟨_, vle.not_vlt⟩ := not_vlt
 protected alias ⟨_, vlt.not_vle⟩ := not_vle
@@ -166,17 +152,11 @@ protected alias veq.not_vgt := not_vgt_of_veq
 @[simp, refl] lemma vle_refl (x : R) : x ≤ᵥ x := or_self_iff.1 <| vle_total x x
 lemma vle_rfl : x ≤ᵥ x := vle_refl x
 
-@[deprecated (since := "2025-12-20")] alias rel_refl := vle_refl
-@[deprecated (since := "2025-12-20")] alias rel_rfl := vle_rfl
-
 protected alias vle.refl := vle_refl
 protected alias vle.rfl := vle_rfl
 
 instance : @Std.Refl R (· ≤ᵥ ·) where
   refl _ := vle_rfl
-
-@[deprecated (since := "2025-12-20")] protected alias Rel.refl := vle.refl
-@[deprecated (since := "2025-12-20")] protected alias Rel.rfl := vle.rfl
 
 @[simp, refl] lemma veq_refl (x : R) : x =ᵥ x := AntisymmRel.rfl
 lemma veq_rfl : x =ᵥ x := veq_refl x
@@ -191,8 +171,6 @@ instance : @Std.Refl R (· =ᵥ ·) where
 theorem zero_vle (x : R) : 0 ≤ᵥ x := by
   simpa using mul_vle_mul_left ((vle_total 0 1).resolve_right not_vle_one_zero) x
 
-@[deprecated (since := "2025-12-20")] alias zero_rel := zero_vle
-
 @[simp]
 theorem not_vlt_zero (x : R) : ¬ x <ᵥ 0 := by
   simp
@@ -204,32 +182,18 @@ theorem vlt.ne_zero (h : x <ᵥ y) : y ≠ 0 := by
 lemma zero_vlt_one : (0 : R) <ᵥ 1 :=
   not_vle_one_zero
 
-@[deprecated (since := "2025-12-20")] alias zero_srel_one := zero_vlt_one
-
-@[deprecated mul_vle_mul_left (since := "2026-01-06")]
-lemma vle_mul_right (z) (h : x ≤ᵥ y) : x * z ≤ᵥ y * z :=
-  mul_vle_mul_left h z
-
 lemma mul_vle_mul_right (h : x ≤ᵥ y) (z) : z * x ≤ᵥ z * y :=
   vle_trans (veq_mul_comm _ _).1 (vle_trans (mul_vle_mul_left h z) ((veq_mul_comm _ _).1))
-
-@[deprecated (since := "2025-12-20")] alias rel_mul_left := mul_vle_mul_right
 
 instance : @Trans R R R vle vle vle where
   trans := vle_trans
 
 protected alias vle.trans := vle_trans
 
-@[deprecated (since := "2025-12-20")] protected alias Rel.trans := vle.trans
-
 lemma vle_trans' (h1 : y ≤ᵥ z) (h2 : x ≤ᵥ y) : x ≤ᵥ z :=
   h2.trans h1
 
-@[deprecated (since := "2025-12-20")] alias rel_trans' := vle_trans'
-
 protected alias vle.trans' := vle_trans'
-
-@[deprecated (since := "2025-12-20")] protected alias Rel.trans' := vle.trans'
 
 lemma veq_trans (h1 : x =ᵥ y) (h2 : y =ᵥ z) : x =ᵥ z :=
   AntisymmRel.trans h1 h2
@@ -252,20 +216,12 @@ instance : @Trans R R R vle veq vle where
 lemma vlt_of_vlt_of_vle (h1 : x <ᵥ y) (h2 : y ≤ᵥ z) : x <ᵥ z :=
   fun h ↦ (h1 (vle_trans h2 h)).elim
 
-@[deprecated (since := "2025-12-20")] alias srel_of_srel_of_rel := vlt_of_vlt_of_vle
-
 alias vlt.trans_vle := vlt_of_vlt_of_vle
-
-@[deprecated (since := "2025-12-20")] alias SRel.trans_rel := vlt.trans_vle
 
 lemma vlt_of_vle_of_vlt (h1 : x ≤ᵥ y) (h2 : y <ᵥ z) : x <ᵥ z :=
   fun h ↦ (h2 (vle_trans h h1)).elim
 
-@[deprecated (since := "2025-12-20")] alias srel_of_rel_of_srel := vlt_of_vle_of_vlt
-
 alias vle.trans_vlt := vlt_of_vle_of_vlt
-
-@[deprecated (since := "2025-12-20")] alias Rel.trans_srel := srel_of_rel_of_srel
 
 instance : @Trans R R R vlt vle vlt where
   trans := vlt_of_vlt_of_vle
@@ -276,12 +232,8 @@ instance : @Trans R R R vle vlt vlt where
 lemma vlt.vle (h : x <ᵥ y) : x ≤ᵥ y :=
   (vle_total _ _).resolve_right h
 
-@[deprecated (since := "2025-12-20")] alias SRel.rel := vlt.vle
-
 lemma vlt.trans (h1 : x <ᵥ y) (h2 : y <ᵥ z) : x <ᵥ z :=
   h1.trans_vle h2.vle
-
-@[deprecated (since := "2025-12-20")] alias SRel.trans := vlt.trans
 
 instance : @Trans R R R vlt vlt vlt where
   trans := vlt.trans
@@ -306,12 +258,8 @@ theorem vlt_imp_vlt_of_vle_of_vle (h1 : x ≤ᵥ x') (h2 : y' ≤ᵥ y) : x' <�
 lemma mul_vle_mul {x x' y y' : R} (h1 : x ≤ᵥ y) (h2 : x' ≤ᵥ y') : x * x' ≤ᵥ y * y' :=
   (mul_vle_mul_left h1 _).trans (mul_vle_mul_right h2 _)
 
-@[deprecated (since := "2025-12-20")] alias mul_rel_mul := mul_vle_mul
-
 @[simp] lemma mul_vle_mul_iff_left (hz : 0 <ᵥ z) : x * z ≤ᵥ y * z ↔ x ≤ᵥ y :=
   ⟨vle_mul_cancel hz, (mul_vle_mul_left · _)⟩
-
-@[deprecated (since := "2025-12-20")] alias mul_rel_mul_iff_left := mul_vle_mul_iff_left
 
 @[simp] lemma mul_vle_mul_iff_right (hx : 0 <ᵥ x) : x * y ≤ᵥ x * z ↔ y ≤ᵥ z := by
   refine ⟨fun h ↦ ?_ , fun h ↦ ?_⟩
@@ -320,23 +268,15 @@ lemma mul_vle_mul {x x' y y' : R} (h1 : x ≤ᵥ y) (h2 : x' ≤ᵥ y') : x * x'
   · grw [veq_mul_comm, veq_mul_comm (x := x)]
     rwa [mul_vle_mul_iff_left hx]
 
-@[deprecated (since := "2025-12-20")] alias mul_rel_mul_iff_right := mul_vle_mul_iff_right
-
 @[simp] lemma mul_vlt_mul_iff_left (hz : 0 <ᵥ z) : x * z <ᵥ y * z ↔ x <ᵥ y :=
   (mul_vle_mul_iff_left hz).not
 
 @[gcongr] alias ⟨_, mul_vlt_mul_left⟩ := mul_vlt_mul_iff_left
-@[deprecated (since := "2026-01-06")] alias vlt_mul_right := mul_vlt_mul_left
-
-@[deprecated (since := "2025-12-20")] alias mul_srel_mul_iff_left := mul_vlt_mul_iff_left
 
 @[simp] lemma mul_vlt_mul_iff_right (hx : 0 <ᵥ x) : x * y <ᵥ x * z ↔ y <ᵥ z :=
   (mul_vle_mul_iff_right hx).not
 
 @[gcongr] alias ⟨_, mul_vlt_mul_right⟩ := mul_vlt_mul_iff_right
-@[deprecated (since := "2026-01-06")] alias vlt_mul_left := mul_vlt_mul_right
-
-@[deprecated (since := "2025-12-20")] alias mul_srel_mul_iff_right := mul_vlt_mul_iff_right
 
 @[gcongr]
 lemma mul_veq_mul (h1 : x =ᵥ y) (h2 : x' =ᵥ y') : x * x' =ᵥ y * y' :=
@@ -351,15 +291,11 @@ lemma veq_mul_mul_mul_comm (x y z w : R) : x * y * (z * w) =ᵥ x * z * (y * w) 
 theorem vle_add_cases (x y : R) : x + y ≤ᵥ x ∨ x + y ≤ᵥ y :=
   (vle_total y x).imp (fun h => vle_add .rfl h) (fun h => vle_add h .rfl)
 
-@[deprecated (since := "2025-12-20")] alias rel_add_cases := vle_add_cases
-
 @[simp] lemma zero_vlt_mul (hx : 0 <ᵥ x) (hy : 0 <ᵥ y) : 0 <ᵥ x * y := by
   contrapose hy
   rw [not_vlt] at hy ⊢
   grw [show (0 : R) = x * 0 by simp, veq_mul_comm, veq_mul_comm x] at hy
   exact vle_mul_cancel hx hy
-
-@[deprecated (since := "2025-12-20")] alias zero_srel_mul := zero_vlt_mul
 
 variable (R) in
 /-- The submonoid of elements `x : R` whose valuation is positive. -/
@@ -369,8 +305,6 @@ def posSubmonoid : Submonoid R where
   one_mem' := zero_vlt_one
 
 @[simp] lemma zero_vlt_coe_posSubmonoid (x : posSubmonoid R) : 0 <ᵥ x.val := x.prop
-
-@[deprecated (since := "2025-12-20")] alias zero_srel_coe_posSubmonoid := zero_vlt_coe_posSubmonoid
 
 @[simp]
 lemma posSubmonoid_def (x : R) : x ∈ posSubmonoid R ↔ 0 <ᵥ x := Iff.rfl
@@ -390,7 +324,7 @@ lemma val_posSubmonoid_ne_zero (x : posSubmonoid R) : (x : R) ≠ 0 := by
 
 variable (R) in
 /-- The setoid used to construct `ValueGroupWithZero R`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def valueSetoid : Setoid (R × posSubmonoid R) where
   r := fun (x, s) (y, t) => x * t ≤ᵥ y * s ∧ y * s ≤ᵥ x * t
   iseqv := {
@@ -556,8 +490,9 @@ instance : CommMonoidWithZero (ValueGroupWithZero R) where
   mul_comm a b := by
     induction a using ValueGroupWithZero.ind
     induction b using ValueGroupWithZero.ind
-    apply ValuativeRel.ValueGroupWithZero.sound <;>
-    · simp only [Submonoid.coe_mul]
+    apply ValuativeRel.ValueGroupWithZero.sound
+    all_goals
+      simp only [Submonoid.coe_mul]
       nth_grw 2 [veq_mul_comm]
       nth_grw 6 [veq_mul_comm]
   npow n := ValueGroupWithZero.lift (fun a b => ValueGroupWithZero.mk (a ^ n) (b ^ n)) <| by
@@ -684,7 +619,7 @@ instance : Inv (ValueGroupWithZero R) where
     · absurd hx
       apply vle_mul_cancel t.prop
       simpa using vle_trans h₁ (mul_vle_mul_left hy s)
-    · simp only [dif_neg hx, dif_neg hy]
+    · simp only [dite_eq_right hx, dite_eq_right hy]
       apply ValueGroupWithZero.sound
       · grw [veq_mul_comm, veq_mul_comm _ x]
         simpa using h₂
@@ -693,7 +628,7 @@ instance : Inv (ValueGroupWithZero R) where
 
 @[simp]
 theorem ValueGroupWithZero.inv_mk (x : R) (y : posSubmonoid R) (hx : ¬x ≤ᵥ 0) :
-    (ValueGroupWithZero.mk x y)⁻¹ = ValueGroupWithZero.mk (y : R) ⟨x, hx⟩ := dif_neg hx
+    (ValueGroupWithZero.mk x y)⁻¹ = ValueGroupWithZero.mk (y : R) ⟨x, hx⟩ := dite_eq_right hx
 
 /-- The value group-with-zero is a linearly ordered commutative group with zero. -/
 instance : LinearOrderedCommGroupWithZero (ValueGroupWithZero R) where
@@ -704,7 +639,7 @@ instance : LinearOrderedCommGroupWithZero (ValueGroupWithZero R) where
     rw [← ValueGroupWithZero.mk_zero 1, ← ValueGroupWithZero.mk_one_one,
       ValueGroupWithZero.mk_le_mk] at h
     simp [not_vle_one_zero] at h
-  inv_zero := dif_pos .rfl
+  inv_zero := dite_eq_left .rfl
   mul_inv_cancel := ValueGroupWithZero.ind fun x y h => by
     rw [ne_eq, ← ValueGroupWithZero.mk_zero 1, ValueGroupWithZero.mk_eq_mk] at h
     simp only [Submonoid.coe_one, mul_one, zero_mul, zero_vle, and_true] at h
@@ -755,7 +690,7 @@ lemma ValueGroupWithZero.mk_eq_div (r : R) (s : posSubmonoid R) :
   simp [valuation, mk_eq_mk]
 
 /-- Construct a valuative relation on a ring using a valuation. -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofValuation
     {S Γ : Type*} [Ring S]
     [LinearOrderedCommGroupWithZero Γ]
@@ -772,7 +707,7 @@ def ofValuation
   not_vle_one_zero := by simp
   vle_mul_comm := by simp [map_mul, mul_comm]
 
-lemma _root_.Valuation.Compatible.ofValuation
+instance _root_.Valuation.Compatible.ofValuation
     {S Γ : Type*} [Ring S]
     [LinearOrderedCommGroupWithZero Γ]
     (v : Valuation S Γ) :
@@ -781,15 +716,22 @@ lemma _root_.Valuation.Compatible.ofValuation
   letI := ValuativeRel.ofValuation v
   ⟨fun _ _ ↦ Iff.rfl⟩
 
-lemma isEquiv {Γ₁ Γ₂ : Type*}
-    [LinearOrderedCommMonoidWithZero Γ₁]
-    [LinearOrderedCommMonoidWithZero Γ₂]
-    (v₁ : Valuation R Γ₁)
-    (v₂ : Valuation R Γ₂)
-    [v₁.Compatible] [v₂.Compatible] :
-    v₁.IsEquiv v₂ := by
+variable {Γ₁ Γ₂ : Type*} [LinearOrderedCommMonoidWithZero Γ₁] [LinearOrderedCommMonoidWithZero Γ₂]
+  (v₁ : Valuation R Γ₁) (v₂ : Valuation R Γ₂) [v₁.Compatible]
+
+lemma isEquiv [v₂.Compatible] : v₁.IsEquiv v₂ := by
   intro x y
   simp_rw [← Valuation.Compatible.vle_iff_le]
+
+variable {v₁ v₂} in
+lemma _root_.Valuation.IsEquiv.compatible (h : v₁.IsEquiv v₂) : v₂.Compatible where
+  vle_iff_le x y := by
+    rw [Valuation.Compatible.vle_iff_le (v := v₁), h]
+
+lemma isEquiv_ofValuation {S Γ : Type*} [Ring S] [LinearOrderedCommGroupWithZero Γ]
+    (v : Valuation S Γ) : v.IsEquiv (ofValuation v).valuation := by
+  let := ofValuation v
+  exact isEquiv v (ofValuation v).valuation
 
 end Valuation
 
@@ -806,12 +748,8 @@ variable {x y : R}
 lemma vle_iff_le : x ≤ᵥ y ↔ v x ≤ v y :=
   Compatible.vle_iff_le _ _
 
-@[deprecated (since := "2025-12-20")] alias rel_iff_le := vle_iff_le
-
 lemma vlt_iff_lt : x <ᵥ y ↔ v x < v y := by
   simp [lt_iff_not_ge, ← Compatible.vle_iff_le]
-
-@[deprecated (since := "2025-12-20")] alias srel_iff_lt := vlt_iff_lt
 
 lemma veq_iff_eq : x =ᵥ y ↔ v x = v y := by
   simp_rw [veq_def, vle_iff_le v, antisymm_iff]
@@ -821,18 +759,26 @@ lemma vlt_one_iff : x <ᵥ 1 ↔ v x < 1 := by simp [v.vlt_iff_lt]
 lemma one_vle_iff : 1 ≤ᵥ x ↔ 1 ≤ v x := by simp [v.vle_iff_le]
 lemma one_vlt_iff : 1 <ᵥ x ↔ 1 < v x := by simp [v.vlt_iff_lt]
 
-@[deprecated (since := "2025-12-20")] alias rel_one_iff := vle_one_iff
-@[deprecated (since := "2025-12-20")] alias srel_one_iff := vlt_one_iff
-@[deprecated (since := "2025-12-20")] alias one_rel_iff := one_vle_iff
-@[deprecated (since := "2025-12-20")] alias one_srel_iff := one_vlt_iff
+theorem _root_.Valuation.compatible_iff_isEquiv (v : Valuation R Γ₀) :
+    v.Compatible ↔ v.IsEquiv (valuation R) :=
+  ⟨fun _ ↦ isEquiv _ _, fun h ↦ h.symm.compatible⟩
 
 @[simp]
-lemma apply_posSubmonoid_ne_zero (x : posSubmonoid R) : v (x : R) ≠ 0 := by
+lemma apply_posSubmonoid_ne_zero (x : posSubmonoid R) : v x ≠ 0 := by
   simp [(isEquiv v (valuation R)).eq_zero, valuation_posSubmonoid_ne_zero]
 
 @[simp]
 lemma apply_posSubmonoid_pos (x : posSubmonoid R) : 0 < v x :=
-  zero_lt_iff.mpr <| v.apply_posSubmonoid_ne_zero x
+  (v.apply_posSubmonoid_ne_zero x).pos
+
+variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) [v.Compatible]
+
+/-- The restriction of a compatible valuation to its image group is compatible. -/
+instance restrict_compatible : v.restrict.Compatible where
+  vle_iff_le x y := by rw [v.vle_iff_le, restrict_le_iff]
+
+lemma lt_div_iff_mul_vlt {z : R} (hz : 0 <ᵥ z) : v x < v y / v z ↔ x * z <ᵥ y := by
+  rw [lt_div_iff₀ (v.apply_posSubmonoid_pos ⟨z, hz⟩), ← map_mul, v.vlt_iff_lt]
 
 end Valuation
 
@@ -902,50 +848,22 @@ section Ring
 
 variable {R : Type*} [Ring R] [ValuativeRel R] {a b c d : R}
 
-@[deprecated (since := "2026-01-06")] alias vle_mul_right_iff := mul_vle_mul_iff_left
-
-@[deprecated (since := "2025-12-20")] alias rel_mul_right_iff := vle_mul_right_iff
-
-@[deprecated (since := "2026-01-06")] alias vle_mul_left_iff := mul_vle_mul_iff_right
-
-@[deprecated (since := "2025-12-20")] alias rel_mul_left_iff := mul_vle_mul_iff_right
-
-@[deprecated (since := "2026-01-06")] alias vlt_mul_right_iff := mul_vlt_mul_iff_left
-
-@[deprecated (since := "2025-12-20")] alias srel_mul_right_iff := mul_vlt_mul_iff_left
-
-@[deprecated (since := "2025-12-20")] alias srel_mul_right := mul_vlt_mul_right
-
-@[deprecated (since := "2026-01-06")] alias vlt_mul_left_iff := mul_vlt_mul_iff_right
-
-@[deprecated (since := "2025-12-20")] alias srel_mul_left_iff := mul_vlt_mul_iff_right
-
-@[deprecated (since := "2025-12-20")] alias srel_mul_left := mul_vlt_mul_right
-
 lemma mul_vlt_mul_of_vlt_of_vle (hab : a <ᵥ b) (hcd : c ≤ᵥ d) (hd : 0 <ᵥ d) :
     a * c <ᵥ b * d :=
   (mul_vle_mul_right hcd _).trans_vlt (mul_vlt_mul_left hd hab)
-
-@[deprecated (since := "2025-12-20")] alias mul_srel_mul_of_srel_of_rel := mul_vlt_mul_of_vlt_of_vle
 
 lemma mul_vlt_mul_of_vle_of_vlt (hab : a ≤ᵥ b) (hcd : c <ᵥ d) (ha : 0 <ᵥ a) :
     a * c <ᵥ b * d :=
   (mul_vlt_mul_right ha hcd).trans_vle (mul_vle_mul_left hab _)
 
-@[deprecated (since := "2025-12-20")] alias mul_srel_mul_of_rel_of_srel := mul_vlt_mul_of_vle_of_vlt
-
 @[gcongr]
 lemma mul_vlt_mul (hab : a <ᵥ b) (hcd : c <ᵥ d) : a * c <ᵥ b * d :=
   (mul_vle_mul_right hcd.vle _).trans_vlt (mul_vlt_mul_left ((zero_vle c).trans_vlt hcd) hab)
-
-@[deprecated (since := "2025-12-20")] alias mul_srel_mul := mul_vlt_mul
 
 lemma pow_vle_pow (hab : a ≤ᵥ b) (n : ℕ) : a ^ n ≤ᵥ b ^ n := by
   induction n with
   | zero => simp
   | succ _ hn => simp [pow_succ, mul_vle_mul hn hab]
-
-@[deprecated (since := "2025-12-20")] alias pow_rel_pow := pow_vle_pow
 
 lemma pow_vlt_pow (hab : a <ᵥ b) {n : ℕ} (hn : n ≠ 0) : a ^ n <ᵥ b ^ n := by
   induction n using Nat.twoStepInduction with
@@ -953,19 +871,13 @@ lemma pow_vlt_pow (hab : a <ᵥ b) {n : ℕ} (hn : n ≠ 0) : a ^ n <ᵥ b ^ n :
   | one => simpa
   | more _ _ => simp_all [pow_succ, mul_vlt_mul]
 
-@[deprecated (since := "2025-12-20")] alias pow_srel_pow := pow_vlt_pow
-
 lemma pow_vle_pow_of_vle_one (ha : a ≤ᵥ 1) {n m : ℕ} (hnm : n ≤ m) : a ^ m ≤ᵥ a ^ n := by
   obtain ⟨m, rfl⟩ := exists_add_of_le hnm
   simpa [pow_add] using mul_vle_mul_right (pow_vle_pow ha m) _
 
-@[deprecated (since := "2025-12-20")] alias pow_rel_pow_of_rel_one := pow_vle_pow_of_vle_one
-
 lemma pow_vle_pow_of_one_vle (ha : 1 ≤ᵥ a) {n m : ℕ} (hnm : n ≤ m) : a ^ n ≤ᵥ a ^ m := by
   obtain ⟨m, rfl⟩ := exists_add_of_le hnm
   simpa [pow_add] using mul_vle_mul_right (pow_vle_pow ha m) _
-
-@[deprecated (since := "2025-12-20")] alias pow_rel_pow_of_one_rel := pow_vle_pow_of_one_vle
 
 end Ring
 
@@ -977,13 +889,9 @@ variable {K : Type*} [DivisionRing K] [ValuativeRel K] {a b c x : K}
 lemma vle_zero_iff : a ≤ᵥ 0 ↔ a = 0 := by
   rw [← supp_def, Ideal.eq_bot_of_prime (supp K), Ideal.mem_bot]
 
-@[deprecated (since := "2025-12-20")] alias rel_zero_iff := vle_zero_iff
-
 @[simp]
 lemma zero_vlt_iff : 0 <ᵥ a ↔ a ≠ 0 := by
   simp [vlt]
-
-@[deprecated (since := "2025-12-20")] alias zero_srel_iff := zero_vlt_iff
 
 @[simp]
 lemma zero_veq_iff : a =ᵥ 0 ↔ a = 0 where
@@ -997,42 +905,26 @@ lemma veq_zero_iff : 0 =ᵥ a ↔ 0 = a := by
 lemma vle_div_iff (hc : c ≠ 0) : a ≤ᵥ b / c ↔ a * c ≤ᵥ b := by
   rw [← mul_vle_mul_iff_left (by simpa), div_mul_cancel₀ _ (by lia)]
 
-@[deprecated (since := "2025-12-20")] alias rel_div_iff := vle_div_iff
-
 lemma div_vle_iff (hc : c ≠ 0) : a / c ≤ᵥ b ↔ a ≤ᵥ b * c := by
   rw [← mul_vle_mul_iff_left (by simpa), div_mul_cancel₀ _ (by lia)]
-
-@[deprecated (since := "2025-12-20")] alias div_rel_iff := div_vle_iff
 
 lemma one_vle_div_iff (hb : b ≠ 0) : 1 ≤ᵥ a / b ↔ b ≤ᵥ a := by
   simp [vle_div_iff hb]
 
-@[deprecated (since := "2025-12-20")] alias one_rel_div_iff := one_vle_div_iff
-
 lemma div_vle_one_iff (hb : b ≠ 0) : a / b ≤ᵥ 1 ↔ a ≤ᵥ b := by
   simp [div_vle_iff hb]
-
-@[deprecated (since := "2025-12-20")] alias div_rel_one_iff := div_vle_one_iff
 
 lemma one_vle_inv (hx : x ≠ 0) : 1 ≤ᵥ x⁻¹ ↔ x ≤ᵥ 1 := by
   simpa using one_vle_div_iff (a := 1) hx
 
-@[deprecated (since := "2025-12-20")] alias one_rel_inv := one_vle_inv
-
 lemma inv_vle_one (hx : x ≠ 0) : x⁻¹ ≤ᵥ 1 ↔ 1 ≤ᵥ x := by
   simpa using div_vle_one_iff (a := 1) hx
-
-@[deprecated (since := "2025-12-20")] alias inv_rel_one := inv_vle_one
 
 lemma inv_vlt_one (hx : x ≠ 0) : x⁻¹ <ᵥ 1 ↔ 1 <ᵥ x :=
   (one_vle_inv hx).not
 
-@[deprecated (since := "2025-12-20")] alias inv_srel_one := inv_vlt_one
-
 lemma one_vlt_inv (hx : x ≠ 0) : 1 <ᵥ x⁻¹ ↔ x <ᵥ 1 :=
   (inv_vle_one hx).not
-
-@[deprecated (since := "2025-12-20")] alias one_srel_inv := one_vlt_inv
 
 end DivisionRing
 
@@ -1052,7 +944,7 @@ class IsRankLeOne where
   nonempty : Nonempty (RankLeOneStruct R)
 
 variable (R) in
-/-- We say that a valuative relation on a ring is *nontrivial* if the
+/-- We say that a valuative relation on a ring is _nontrivial_ if the
   value group-with-zero is nontrivial, meaning that it has an element
   which is different from 0 and 1. -/
 class IsNontrivial where
@@ -1062,8 +954,8 @@ lemma IsNontrivial.exists_lt_one [IsNontrivial R] :
     ∃ γ : ValueGroupWithZero R, 0 < γ ∧ γ < 1 := by
   obtain ⟨γ, h0, h1⟩ := IsNontrivial.condition (R := R)
   obtain h1 | h1 := lt_or_lt_iff_ne.mpr h1
-  · exact ⟨γ, zero_lt_iff.mpr h0, h1⟩
-  · exact ⟨γ⁻¹, by simpa [zero_lt_iff], by simp [inv_lt_one_iff₀, h0, h1]⟩
+  · exact ⟨γ, h0.pos, h1⟩
+  · exact ⟨γ⁻¹, by simpa [pos_iff_ne_zero], by simp [inv_lt_one_iff₀, h0, h1]⟩
 
 lemma isNontrivial_iff_nontrivial_units :
     IsNontrivial R ↔ Nontrivial (ValueGroupWithZero R)ˣ := by
@@ -1180,9 +1072,9 @@ isomorphic to the subgroup (with zero) generated by `v '' R` for any compatible 
 `ValueGroupWithZero.embed v` is exactly this isomorphism map; it will later be upgraded to
 `ValueGroupWithZero.orderMonoidIso v`. -/
 noncomputable
-def embed [v.Compatible] : ValueGroupWithZero R →*₀ ValueGroup₀ (.ofClass v) where
+def embed [v.Compatible] : ValueGroupWithZero R →*₀ v.ValueGroup₀ where
   toFun := ValueGroupWithZero.lift
-    (fun r s ↦ (restrict₀ (.ofClass v) r / (restrict₀ (.ofClass v) s))) <| by
+    (fun r s ↦ restrict₀ v r / (restrict₀ (v : R →*₀ Γ) s)) <| by
     intro x y r s
     simp only [Valuation.Compatible.vle_iff_le (v := v), map_mul, ← and_imp, ← le_antisymm_iff]
     rw [div_eq_div_iff]
@@ -1198,18 +1090,19 @@ def embed [v.Compatible] : ValueGroupWithZero R →*₀ ValueGroup₀ (.ofClass 
       Submonoid.coe_mul, Subtype.forall, posSubmonoid_def]
     intro x y z hz w hw
     split_ifs
-    all_goals simp_all
+    all_goals simp
     simp [field, ← WithZero.coe_mul, ← Units.val_inj]
 
 /-- The element `.mk x s` in `ValueGroupWithZero R` is sent to `v x / v s` in the
 image group of `v`. -/
 @[simp]
 lemma embed_mk [v.Compatible] (x : R) (s : posSubmonoid R) :
-    embed v (.mk x s) = (restrict₀ (.ofClass v) x / (restrict₀ (.ofClass v) s)) :=
+    embed v (.mk x s) = restrict₀ v x / (restrict₀ (v : R →*₀ Γ) s) :=
   rfl
 
 /--
 The triangle in the following diagram is commutative:
+
 ```
       restrict₀ v                embedding
     R –––––––––––> ValueGroup₀ v –––––––––> Γ
@@ -1219,17 +1112,19 @@ The triangle in the following diagram is commutative:
     ∨             /
 ValueGroupWithZero R
 ```
+
 where the first row is the map `v` factored through its image group (with zero) in `Γ`.
 -/
 @[simp]
 lemma embed_valuation_eq_restrict₀ [v.Compatible] (x : R) :
-    embed v (valuation R x) = ValueGroup₀.restrict₀ (.ofClass v) x := by
+    embed v (valuation R x) = ValueGroup₀.restrict₀ (v : R →*₀ Γ) x := by
   convert! embed_mk v x 1
   simp
 
 /--
 When `v` is `valuation R`, in the following commutative diagram where the first row is the map `v`
 factored through its image group (with zero),
+
 ```
                                  embedding
     R –––––––––––> ValueGroup₀ v –––––-–––> ValueGroupWithZero R
@@ -1239,6 +1134,7 @@ factored through its image group (with zero),
     ∨             /
 ValueGroupWithZero R
 ```
+
 the map from `ValueGroupWithZero R` to itself is identity.
 -/
 @[simp]
@@ -1255,12 +1151,13 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
   rw [← embedding_strictMono.lt_iff_lt]
   simp only [map_div₀]
   rw [div_lt_div_iff₀] at h ⊢
-  any_goals simp only [zero_lt_iff, ne_eq, Valuation.apply_posSubmonoid_ne_zero, not_false_eq_true]
+  any_goals
+    simp only [pos_iff_ne_zero, ne_eq, Valuation.apply_posSubmonoid_ne_zero, not_false_eq_true]
   · rw [← map_mul, ← map_mul, (isEquiv (valuation R) v).lt_iff_lt] at h
     simp only [embed, coe_mk, ZeroHom.coe_mk, lift_valuation,
       OneMemClass.coe_one, map_one, div_one]
-    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.1,
-      embedding_restrict₀ s.1]
+    rw [embedding_restrict₀ a, embedding_restrict₀ b, embedding_restrict₀ r.val,
+      embedding_restrict₀ s.val]
     simpa using h
   · simp [restrict₀_apply, embed]
   · simp [restrict₀_apply, embed]
@@ -1268,6 +1165,7 @@ lemma embed_strictMono [v.Compatible] : StrictMono (embed v) := by
 /--
 When we have `h : w.IsEquiv v`, the image group (with zero) of `v` is
 isomorphic to that of `w` via `h.orderMonoidIso`. Then the following diagram is commutative:
+
 ```
               ValueGroup₀ w
                 ∧      |
@@ -1281,21 +1179,21 @@ ValueGroupWithZero R   | h.orderMonoidIso
 ```
 -/
 @[simp]
-theorem orderMonoidIso_embed [v.Compatible] {Γ' : Type*} [LinearOrderedCommGroupWithZero Γ']
+theorem orderMonoidIso₀_embed [v.Compatible] {Γ' : Type*} [LinearOrderedCommGroupWithZero Γ']
     (w : Valuation R Γ') [w.Compatible] (x : ValueGroupWithZero R) (h : w.IsEquiv v) :
-    h.orderMonoidIso
-    (embed w x) = embed v x := by
-  simp only [embed, ← Valuation.restrict_def, coe_mk, ZeroHom.coe_mk]
+    h.orderMonoidIso₀ (embed w x) = embed v x := by
+  simp only [embed, coe_mk, ZeroHom.coe_mk]
   induction x using ValueGroupWithZero.ind with
-  | mk r s =>
-    simp
+  | mk r s => simp [Valuation.IsEquiv.orderMonoidIso₀_spec₀]
+
+@[deprecated (since := "2026-10-08")] alias orderMonoidIso_embed := orderMonoidIso₀_embed
 
 /-- If a valuation `v` is compatible with the valuative relation, then `ValueGroupWithZero R`
 is isomorphic to the image group (with zero) of `v` as an ordered group with zero. -/
 noncomputable
-def orderMonoidIso [v.Compatible] : ValueGroupWithZero R ≃*o ValueGroup₀ (.ofClass v) where
+def orderMonoidIso [v.Compatible] : ValueGroupWithZero R ≃*o v.ValueGroup₀ where
   __ := embed v
-  invFun x := embedding ((isEquiv v (valuation R)).orderMonoidIso x)
+  invFun x := embedding ((isEquiv v (valuation R)).orderMonoidIso₀ x)
   left_inv x := by simp
   right_inv := Function.rightInverse_of_injective_of_leftInverse
       (by rw [← Function.comp_def, EquivLike.injective_comp]
@@ -1306,14 +1204,14 @@ def orderMonoidIso [v.Compatible] : ValueGroupWithZero R ≃*o ValueGroup₀ (.o
 `orderMonoidIso`. -/
 @[simp]
 lemma orderMonoidIso_mk [v.Compatible] (x : R) (s : posSubmonoid R) :
-    orderMonoidIso v (.mk x s) = restrict₀ (.ofClass v) x / (restrict₀ (.ofClass v) s) :=
+    orderMonoidIso v (.mk x s) = restrict₀ v x / (restrict₀ (v : R →*₀ Γ) s) :=
   rfl
 
 /-- This is the same as `ValuativeRel.ValueGroupWithZero.embed_valuation_eq_restrict₀`,
 where `embed` is upgraded to `orderMonoidIso`. -/
 @[simp]
 lemma orderMonoidIso_valuation_eq_restrict₀ [v.Compatible] (x : R) :
-    orderMonoidIso v (valuation R x) = restrict₀ (.ofClass v) x :=
+    orderMonoidIso v (valuation R x) = restrict₀ (v : R →*₀ Γ) x :=
   embed_valuation_eq_restrict₀ v x
 
 /-- This is the same as `ValuativeRel.ValueGroupWithZero.embedding_embed_valuation_eq`, where
@@ -1327,21 +1225,17 @@ lemma embedding_orderMonoidIso_valuation_eq (γ : ValueGroupWithZero R) :
 lemma orderMonoidIso_strictMono [v.Compatible] : StrictMono (orderMonoidIso v) :=
   embed_strictMono v
 
-/-- The map `embedding ∘ orderMonoidIso (valuation R))` is identity. -/
+/-- The map `embedding ∘ orderMonoidIso (valuation R)` is identity. -/
 lemma leftInverse_embedding_orderMonoidIso : Function.LeftInverse embedding
     (orderMonoidIso (valuation R)) :=
   embedding_orderMonoidIso_valuation_eq
-
-/-- The isomorphism between `ValueGroupWithZero R` and `ValueGroup₀ (valuation R)`. -/
-@[deprecated "use ValueGroupWithZero.orderMonoidIso instead" (since := "2026-03-17")]
-def valueGroupWithZero_equiv_valueGroup₀ := orderMonoidIso (valuation R)
 
 end ValueGroupWithZero
 
 open ValueGroupWithZero
 
 @[simp]
-lemma valuation_lt_symm_orderMonoidIso [v.Compatible] (γ : ValueGroup₀ (.ofClass v)) (x : R) :
+lemma valuation_lt_symm_orderMonoidIso [v.Compatible] (γ : v.ValueGroup₀) (x : R) :
     valuation R x < (orderMonoidIso v).symm γ ↔ v.restrict x < γ :=
   calc
     _ ↔ orderMonoidIso v _ < orderMonoidIso v _ := (map_lt_map_iff (orderMonoidIso v)).symm
@@ -1366,7 +1260,7 @@ we say that `B|A` is a valuative extension if the valuative relation on `A` is
 induced by the one on `B`. -/
 class ValuativeExtension (A B : Type*) [CommSemiring A] [Semiring B] [ValuativeRel A]
     [ValuativeRel B] [Algebra A B] where
-  vle_iff_vle (a b : A) : algebraMap A B a ≤ᵥ algebraMap A B b ↔ a ≤ᵥ b
+  vle_iff_vle {a b : A} : algebraMap A B a ≤ᵥ algebraMap A B b ↔ a ≤ᵥ b
 
 namespace ValuativeExtension
 
@@ -1379,10 +1273,15 @@ section Semiring
 variable [CommSemiring A] [Semiring B] [ValuativeRel A] [ValuativeRel B]
   [Algebra A B] [ValuativeExtension A B]
 
-lemma vlt_iff_vlt {a b : A} : algebraMap A B a <ᵥ algebraMap A B b ↔ a <ᵥ b := by
-  rw [← not_vle, vle_iff_vle, not_vle]
+attribute [simp] vle_iff_vle
 
-@[deprecated (since := "2025-12-20")] alias srel_iff_srel := vlt_iff_vlt
+@[simp]
+lemma vlt_iff_vlt {a b : A} : algebraMap A B a <ᵥ algebraMap A B b ↔ a <ᵥ b :=
+  vle_iff_vle.not
+
+@[simp]
+lemma veq_iff_veq {a b : A} : algebraMap A B a =ᵥ algebraMap A B b ↔ a =ᵥ b :=
+  vle_iff_vle.and vle_iff_vle
 
 variable (A B) in
 /-- The morphism of `posSubmonoid`s associated to an algebra map.

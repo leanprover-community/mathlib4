@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prod instances for additive and multiplicative actions
 
@@ -40,7 +43,7 @@ This was not done as part of the port in order to stay as close as possible to t
 
 assert_not_exists MonoidWithZero
 
-variable {M N P E α β : Type*}
+variable {M N P α β : Type*}
 
 namespace Prod
 

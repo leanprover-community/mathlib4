@@ -5,9 +5,12 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.IsConnected
 public import Mathlib.CategoryTheory.Filtered.Final
-public import Mathlib.CategoryTheory.Comma.StructuredArrow.CommaMap
+
+import Mathlib.CategoryTheory.Comma.StructuredArrow.CommaMap
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finality of Projections in Comma Categories
@@ -24,7 +27,7 @@ and `A` and `B` are filtered.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Lemma 3.4.3 -- 3.4.5
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 3.4.3 -- 3.4.5
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace CategoryTheory
 
 namespace Comma
 
-open Limits Functor CostructuredArrow
+open CategoryTheory.Functor
 
 variable {A : Type u₁} [Category.{v₁} A]
 variable {B : Type u₂} [Category.{v₂} B]
@@ -71,7 +74,6 @@ lemma isCofiltered_of_isCofiltered_costructuredArrow [IsCofiltered A] [IsCofilte
       exact ⟨⟨i₀, IsCofiltered.eq u.right v.right, L.map (β ≫ va₁) ≫ Q.hom⟩,
         ⟨β ≫ va₂, IsCofiltered.eqHom u.right v.right, by cat_disch⟩, by cat_disch⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma initial_fst_of_isCofiltered_costructuredArrow [IsCofiltered A] [IsCofiltered B]
     [∀ b, IsCofiltered (CostructuredArrow L (R.obj b))] : (fst L R).Initial := by
   have := isCofiltered_of_isCofiltered_costructuredArrow L R
@@ -137,8 +139,8 @@ connected. -/
 instance isConnected_comma_of_initial [IsConnected B] [L.Initial] : IsConnected (Comma L R) := by
   rwa [isConnected_iff_of_initial (snd L R)]
 
-set_option backward.defeqAttrib.useBackward true in
-/-- Let the following diagram commute up to isomorphism:
+/--
+Let the following diagram commute up to isomorphism:
 
 ```
       L       R
@@ -151,14 +153,15 @@ set_option backward.defeqAttrib.useBackward true in
 ```
 
 Let `F`, `G`, `R` and `R'` be final and `B` be filtered. Then, the induced functor between the comma
-categories of the first and second row of the diagram is final. -/
+categories of the first and second row of the diagram is final.
+-/
 lemma map_final {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B] {T : Type u₃}
     [Category.{v₃} T] {L : A ⥤ T} {R : B ⥤ T} {A' : Type u₄} [Category.{v₄} A'] {B' : Type u₅}
     [Category.{v₅} B'] {T' : Type u₆} [Category.{v₆} T'] {L' : A' ⥤ T'} {R' : B' ⥤ T'} {F : A ⥤ A'}
     {G : B ⥤ B'} {H : T ⥤ T'} (iL : F ⋙ L' ≅ L ⋙ H) (iR : G ⋙ R' ≅ R ⋙ H) [IsFiltered B]
     [R.Final] [R'.Final] [F.Final] [G.Final] :
     (Comma.map iL.hom iR.inv).Final := ⟨fun ⟨i₂, j₂, u₂⟩ => by
-  haveI := final_of_natIso iR
+  have := final_of_natIso iR
   rw [isConnected_iff_of_equivalence (StructuredArrow.commaMapEquivalence iL.hom iR.inv _)]
   have : StructuredArrow.map₂ u₂ iR.hom ≅ StructuredArrow.post j₂ G R' ⋙
       StructuredArrow.map₂ (G := 𝟭 _) (F := 𝟭 _) (R' := R ⋙ H) u₂ iR.hom ⋙
@@ -171,7 +174,7 @@ lemma map_final {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v
     isoWhiskerLeft _ ((StructuredArrow.map₂CompMap₂Iso _ _ _ _).symm ≪≫
       isoWhiskerLeft _ (StructuredArrow.preIsoMap₂ _ _ _).symm) ≪≫
     isoWhiskerRight (StructuredArrow.postIsoMap₂ j₂ G R').symm _
-  haveI := final_of_natIso this.symm
+  have := final_of_natIso this.symm
   rw [IsIso.Iso.inv_inv]
   infer_instance⟩
 

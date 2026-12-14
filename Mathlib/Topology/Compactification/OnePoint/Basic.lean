@@ -8,7 +8,11 @@ module
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Sets.Opens
+
 import Mathlib.Topology.WithTopology
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The one-point compactification
@@ -38,7 +42,6 @@ one point compactification, Alexandroff compactification, compactness
 
 @[expose] public section
 
-
 open Set Filter Topology
 
 /-!
@@ -47,7 +50,6 @@ open Set Filter Topology
 In this section we define `OnePoint X` to be the disjoint union of `X` and `∞`, implemented as
 `Option X`. Then we restate some lemmas about `Option X` for `OnePoint X`.
 -/
-
 
 variable {X Y : Type*}
 
@@ -81,6 +83,9 @@ lemma some_eq_iff (x₁ x₂ : X) : (some x₁ = some x₂) ↔ (x₁ = x₂) :=
 instance : CoeTC X (OnePoint X) := ⟨some⟩
 
 instance : Inhabited (OnePoint X) := ⟨∞⟩
+
+instance [IsEmpty X] : Subsingleton (OnePoint X) :=
+  inferInstanceAs <| Subsingleton (Option X)
 
 protected lemma «forall» {p : OnePoint X → Prop} :
     (∀ (x : OnePoint X), p x) ↔ p ∞ ∧ ∀ (x : X), p x :=
@@ -134,9 +139,6 @@ theorem range_coe_union_infty : range ((↑) : X → OnePoint X) ∪ {∞} = uni
 @[simp]
 theorem insert_infty_range_coe : insert ∞ (range (@some X)) = univ :=
   insert_none_range_some _
-
-@[deprecated "Use simp" (since := "2025-11-22")]
-theorem range_coe_inter_infty : range ((↑) : X → OnePoint X) ∩ {∞} = ∅ := by simp
 
 @[simp]
 theorem compl_range_coe : (range ((↑) : X → OnePoint X))ᶜ = {∞} :=
@@ -193,7 +195,6 @@ Then we reformulate this definition in a few different ways, and prove that
 `(↑) : X → OnePoint X` is an open embedding. If `X` is not a compact space, then we also prove
 that `(↑)` has dense range, so it is a dense embedding.
 -/
-
 
 variable [TopologicalSpace X]
 
@@ -263,7 +264,7 @@ theorem infty_mem_opensOfCompl {s : Set X} (h₁ : IsClosed s) (h₂ : IsCompact
     ∞ ∈ opensOfCompl s h₁ h₂ :=
   mem_compl infty_notMem_image_coe
 
-@[continuity]
+@[continuity, fun_prop]
 theorem continuous_coe : Continuous ((↑) : X → OnePoint X) :=
   continuous_def.mpr fun _s hs => hs.right
 
@@ -406,9 +407,10 @@ noncomputable def continuousMapDiscreteEquiv (Y : Type*) [DiscreteTopology X] [T
   toFun f := ⟨(f ·), ⟨f ∞, continuous_iff_from_discrete _ |>.mp (map_continuous f)⟩⟩
   invFun f :=
     { toFun := fun x => match x with
-        | ∞ => Classical.choose f.2
-        | some x => f.1 x
-      continuous_toFun := continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.2 }
+        | ∞ => Classical.choose f.property
+        | some x => f.val x
+      continuous_toFun :=
+        continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.property }
   left_inv f := by
     ext x
     refine OnePoint.rec ?_ ?_ x
@@ -491,7 +493,7 @@ In this section we prove that `OnePoint X` is a compact space; it is a T₀ (res
 the original space satisfies the same separation axiom. If the original space is a locally compact
 Hausdorff space, then `OnePoint X` is a normal (hence, T₃ and Hausdorff) space.
 
-Finally, if the original space `X` is *not* compact and is a preconnected space, then
+Finally, if the original space `X` is _not_ compact and is a preconnected space, then
 `OnePoint X` is a connected space.
 -/
 
@@ -509,7 +511,7 @@ instance : CompactSpace (OnePoint X) where
 instance [T0Space X] : T0Space (OnePoint X) := by
   refine ⟨fun x y hxy => ?_⟩
   rcases inseparable_iff.1 hxy with (⟨rfl, rfl⟩ | ⟨x, rfl, y, rfl, h⟩)
-  exacts [rfl, congr_arg some h.eq]
+  exacts [rfl, congr(some $h.eq)]
 
 /-- The one point compactification of a `T1Space` space is a `T1Space`. -/
 instance [T1Space X] : T1Space (OnePoint X) where
@@ -635,7 +637,8 @@ def onePointCongr (h : X ≃ₜ Y) : OnePoint X ≃ₜ OnePoint Y where
 
 end Homeomorph
 
-/-- A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
+/--
+A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
 cannot be generalized from `T2Space` to `T1Space`.
 
 Let `α = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `β` be the same space

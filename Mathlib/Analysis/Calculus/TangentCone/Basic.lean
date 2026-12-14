@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Analysis.Calculus.TangentCone.Defs
 public import Mathlib.Topology.Algebra.Group.Basic
-public import Mathlib.LinearAlgebra.Span.Basic
+
+import Mathlib.LinearAlgebra.Span.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basic properties of tangent cones and sets with unique differentiability property
@@ -18,7 +22,7 @@ and `UniqueDiffOn`.
 
 public section
 
-open Filter Set Metric
+open Filter Set
 open scoped Topology Pointwise
 
 variable {𝕜 E : Type*}
@@ -29,7 +33,7 @@ variable [AddCommGroup E] [SMul 𝕜 E] [TopologicalSpace E] {s t : Set E} {x : 
 
 @[gcongr]
 theorem tangentConeAt_mono (h : s ⊆ t) : tangentConeAt 𝕜 s x ⊆ tangentConeAt 𝕜 t x := by
-  simp only [tangentConeAt_def, setOf_subset_setOf]
+  simp only [tangentConeAt_def, ofPred_subset_ofPred]
   refine fun y hy ↦ hy.mono ?_
   gcongr
 
@@ -40,7 +44,7 @@ respect to `𝕜` is contained in the tangent cone of `s` at `x` with respect to
 theorem tangentConeAt_mono_field
     {𝕜' : Type*} [Monoid 𝕜'] [SMul 𝕜 𝕜'] [MulAction 𝕜' E] [IsScalarTower 𝕜 𝕜' E] :
     tangentConeAt 𝕜 s x ⊆ tangentConeAt 𝕜' s x := by
-  simp only [tangentConeAt_def, setOf_subset_setOf]
+  simp only [tangentConeAt_def, ofPred_subset_ofPred]
   refine fun y hy ↦ hy.mono ?_
   rw [← smul_one_smul (Filter 𝕜')]
   grw [le_top (a := ⊤ • 1)]
@@ -49,7 +53,7 @@ theorem Filter.HasBasis.tangentConeAt_eq_biInter_closure {ι} {p : ι → Prop} 
     (h : (𝓝 0).HasBasis p U) :
     tangentConeAt 𝕜 s x = ⋂ (i) (_ : p i), closure ((univ : Set 𝕜) • (U i ∩ (x + ·) ⁻¹' s)) := by
   ext y
-  simp only [tangentConeAt_def, mem_setOf_eq, mem_iInter₂, ← map₂_smul, ← map_prod_eq_map₂,
+  simp only [tangentConeAt_def, mem_ofPred_eq, mem_iInter₂, ← map₂_smul, ← map_prod_eq_map₂,
     ((nhdsWithin_hasBasis h _).top_prod.map _).clusterPt_iff_forall_mem_closure, image_prod,
     image2_smul]
 
@@ -61,7 +65,7 @@ variable [ContinuousAdd E]
 
 theorem tangentConeAt_mono_nhds (h : 𝓝[s] x ≤ 𝓝[t] x) :
     tangentConeAt 𝕜 s x ⊆ tangentConeAt 𝕜 t x := by
-  simp only [tangentConeAt_def, setOf_subset_setOf]
+  simp only [tangentConeAt_def, ofPred_subset_ofPred]
   refine fun y hy ↦ hy.mono ?_
   gcongr _ • ?_
   rw [nhdsWithin_le_iff]
@@ -126,7 +130,7 @@ theorem uniqueDiffWithinAt_congr (st : 𝓝[s] x = 𝓝[t] x) :
 
 theorem uniqueDiffWithinAt_inter (ht : t ∈ 𝓝 x) :
     UniqueDiffWithinAt 𝕜 (s ∩ t) x ↔ UniqueDiffWithinAt 𝕜 s x :=
-  uniqueDiffWithinAt_congr <| (nhdsWithin_restrict' _ ht).symm
+  uniqueDiffWithinAt_congr (nhdsWithin_restrict' _ ht).symm
 
 theorem UniqueDiffWithinAt.inter (hs : UniqueDiffWithinAt 𝕜 s x) (ht : t ∈ 𝓝 x) :
     UniqueDiffWithinAt 𝕜 (s ∩ t) x :=
@@ -137,7 +141,7 @@ theorem UniqueDiffOn.inter (hs : UniqueDiffOn 𝕜 s) (ht : IsOpen t) : UniqueDi
 
 theorem uniqueDiffWithinAt_inter' (ht : t ∈ 𝓝[s] x) :
     UniqueDiffWithinAt 𝕜 (s ∩ t) x ↔ UniqueDiffWithinAt 𝕜 s x :=
-  uniqueDiffWithinAt_congr <| (nhdsWithin_restrict'' _ ht).symm
+  uniqueDiffWithinAt_congr (nhdsWithin_restrict'' _ ht).symm
 
 theorem UniqueDiffWithinAt.inter' (hs : UniqueDiffWithinAt 𝕜 s x) (ht : t ∈ 𝓝[s] x) :
     UniqueDiffWithinAt 𝕜 (s ∩ t) x :=
@@ -152,9 +156,6 @@ theorem zero_mem_tangentConeAt (hx : x ∈ closure s) :
   · simpa
   · simp only [Pi.one_apply, one_smul]
     exact Continuous.tendsto' (by fun_prop) _ _ (by simp)
-
-@[deprecated (since := "2026-01-21")]
-alias zero_mem_tangentCone := zero_mem_tangentConeAt
 
 @[simp]
 theorem zero_mem_tangentConeAt_iff : 0 ∈ tangentConeAt 𝕜 s x ↔ x ∈ closure s :=
@@ -180,9 +181,9 @@ theorem AccPt.of_mem_tangentConeAt_ne_zero [T2Space E] {y : E} (hy : y ∈ tange
 
 theorem UniqueDiffWithinAt.accPt [T2Space E] [Nontrivial E] (h : UniqueDiffWithinAt 𝕜 s x) :
     AccPt x (𝓟 s) := by
-  by_contra! h'
+  by_contra h'
   have : Dense (Submodule.span 𝕜 (0 : Set E) : Set E) :=
-    h.1.mono <| by gcongr; exact tangentConeAt_subset_zero h'
+    h.dense_tangentConeAt.mono <| by gcongr; exact tangentConeAt_subset_zero h'
   simp [dense_iff_closure_eq] at this
 
 end Module
@@ -205,7 +206,7 @@ variable [(𝓝[≠] (0 : 𝕜)).NeBot]
 
 @[simp]
 theorem tangentConeAt_univ : tangentConeAt 𝕜 univ x = univ := by
-  simp [tangentConeAt]
+  simp [tangentConeAt_def]
 
 theorem tangentConeAt_of_mem_nhds [ContinuousAdd E] (h : s ∈ 𝓝 x) : tangentConeAt 𝕜 s x = univ := by
   rw [← s.univ_inter, tangentConeAt_inter_nhds h, tangentConeAt_univ]
@@ -215,7 +216,7 @@ end TVS
 section UniqueDiff
 
 /-!
-### Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
+## Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
 
 This section is devoted to properties of the predicates `UniqueDiffWithinAt` and `UniqueDiffOn`. -/
 
@@ -272,7 +273,7 @@ section DivisionSemiring
 
 variable [DivisionSemiring 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
   [TopologicalSpace 𝕜] [(𝓝[≠] (0 : 𝕜)).NeBot] [ContinuousSMul 𝕜 E]
-  {x y : E} {s t : Set E}
+  {x : E} {s : Set E}
 
 @[simp]
 theorem uniqueDiffWithinAt_univ : UniqueDiffWithinAt 𝕜 univ x := by

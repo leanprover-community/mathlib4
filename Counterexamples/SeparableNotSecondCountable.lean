@@ -3,7 +3,12 @@ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury G. Kudryashov
 -/
-import Mathlib.Analysis.Real.Cardinality
+module
+
+public import Mathlib.Analysis.Real.Cardinality
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Example of a linear order which is a separable space but is not a second countable topology
@@ -15,6 +20,8 @@ The example is `ℝ ×ₗ Bool` which is the real line with each point duplicate
 so that the duplicate is greater than the original point
 and points with different real values are compared by these values.
 -/
+
+public section
 
 open Set TopologicalSpace
 
@@ -44,8 +51,8 @@ instance instSeparableSpace : SeparableSpace (ℝ ×ₗ Bool) := by
 theorem not_secondCountableTopology : ¬SecondCountableTopology (ℝ ×ₗ Bool) := by
   intro h
   have : {x : ℝ ×ₗ Bool | (ofLex x).2}.Countable := by
-    simpa [Prod.Lex.covBy_iff, Bool.covBy_iff, exists_or, not_covBy, (Bool.le_true _).not_gt,
-      (Bool.false_le _).lt_iff_ne] using countable_setOf_covBy_left (α := ℝ ×ₗ Bool)
+    simpa [Prod.Lex.covBy_iff, not_covBy_of_denselyOrdered, (Bool.le_true _).not_gt,
+      (Bool.false_le _).lt_iff_ne] using countable_setOfPred_covBy_left (α := ℝ ×ₗ Bool)
   refine not_countable_univ <| (this.image fun x ↦ (ofLex x).1).mono fun x _ ↦ ?_
   exact ⟨toLex (x, true), rfl, rfl⟩
 

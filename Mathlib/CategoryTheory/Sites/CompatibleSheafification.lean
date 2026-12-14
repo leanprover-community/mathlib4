@@ -8,15 +8,17 @@ module
 public import Mathlib.CategoryTheory.Sites.CompatiblePlus
 public import Mathlib.CategoryTheory.Sites.ConcreteSheafification
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
+# Compatibility of sheafification with functors
 
 In this file, we prove that sheafification is compatible with functors which
 preserve the correct limits and colimits.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory.GrothendieckTopology
 
@@ -41,13 +43,15 @@ variable [∀ X : C, PreservesColimitsOfShape (J.Cover X)ᵒᵖ F]
 variable [∀ (X : C) (W : J.Cover X) (P : Cᵒᵖ ⥤ D), PreservesLimit (W.index P).multicospan F]
 variable (P : Cᵒᵖ ⥤ D)
 
-/-- The isomorphism between the sheafification of `P` composed with `F` and
+/--
+The isomorphism between the sheafification of `P` composed with `F` and
 the sheafification of `P ⋙ F`.
 
 Use the lemmas `whisker_right_to_sheafify_sheafify_comp_iso_hom`,
 `to_sheafify_comp_sheafify_comp_iso_inv` and `sheafify_comp_iso_inv_eq_sheafify_lift` to reduce
 the components of this isomorphism to a state that can be handled using the universal property
-of sheafification. -/
+of sheafification.
+-/
 noncomputable def sheafifyCompIso : J.sheafify P ⋙ F ≅ J.sheafify (P ⋙ F) :=
   J.plusCompIso _ _ ≪≫ (J.plusFunctor _).mapIso (J.plusCompIso _ _)
 
@@ -63,6 +67,7 @@ noncomputable def sheafificationWhiskerLeftIso (P : Cᵒᵖ ⥤ D)
   refine isoWhiskerRight ?_ _
   exact J.plusFunctorWhiskerLeftIso _
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem sheafificationWhiskerLeftIso_hom_app (P : Cᵒᵖ ⥤ D) (F : D ⥤ E)
@@ -73,6 +78,7 @@ theorem sheafificationWhiskerLeftIso_hom_app (P : Cᵒᵖ ⥤ D) (F : D ⥤ E)
   dsimp [sheafificationWhiskerLeftIso, sheafifyCompIso]
   simp only [sheafify, Category.comp_id]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem sheafificationWhiskerLeftIso_inv_app (P : Cᵒᵖ ⥤ D) (F : D ⥤ E)
@@ -94,6 +100,7 @@ noncomputable def sheafificationWhiskerRightIso :
   refine (associator _ _ _).symm ≪≫ ?_
   exact isoWhiskerRight (J.plusFunctorWhiskerRightIso _) (J.plusFunctor E)
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem sheafificationWhiskerRightIso_hom_app :
@@ -101,6 +108,7 @@ theorem sheafificationWhiskerRightIso_hom_app :
   dsimp [sheafificationWhiskerRightIso, sheafifyCompIso]
   simp only [sheafify, Category.id_comp, Category.comp_id]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem sheafificationWhiskerRightIso_inv_app :
@@ -108,6 +116,7 @@ theorem sheafificationWhiskerRightIso_inv_app :
   dsimp [sheafificationWhiskerRightIso, sheafifyCompIso]
   simp only [sheafify, Category.id_comp, Category.comp_id]
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp, reassoc]
 theorem whiskerRight_toSheafify_sheafifyCompIso_hom :

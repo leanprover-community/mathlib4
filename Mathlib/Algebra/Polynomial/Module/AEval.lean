@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Action of the polynomial ring on module induced by an algebra element.
 
@@ -31,7 +34,7 @@ namespace Module
 /--
 Suppose `a` is an element of an `R`-algebra `A` and `M` is an `A`-module.
 Loosely speaking, `Module.AEval R M a` is the `R[X]`-module with elements `m : M`,
-where the action of a polynomial $f$ is given by $f • m = f(a) • m$.
+where the action of a polynomial `f` is given by `f • m = f(a) • m`.
 
 More precisely, `Module.AEval R M a` has elements `Module.AEval.of R M a m` for `m : M`,
 and the action of `f` is `f • (of R M a m) = of R M a ((aeval a f) • m)`.
@@ -54,7 +57,7 @@ instance instFiniteOrig [Module.Finite R M] : Module.Finite R <| AEval R M a :=
   inferInstanceAs <| Module.Finite R M
 
 noncomputable instance instModulePolynomial : Module R[X] <| AEval R M a :=
-  compHom M (aeval a).toRingHom
+  compHom M ((aeval a : R[X] →ₐ[R] A) : R[X] →+* A)
 
 variable (R M)
 /--
@@ -113,19 +116,19 @@ def _root_.LinearEquiv.ofAEval {N} [AddCommMonoid N] [Module R N] [Module R[X] N
   right_inv x := by simp [LinearMap.ofAEval]
 
 lemma annihilator_eq_ker_aeval [FaithfulSMul A M] :
-    annihilator R[X] (AEval R M a) = RingHom.ker (aeval a) := by
+    annihilator R[X] (AEval R M a) = (aeval a).ker  := by
   ext p
   simp_rw [mem_annihilator, RingHom.mem_ker]
   change (∀ m : M, aeval a p • m = 0) ↔ _
-  exact ⟨fun h ↦ eq_of_smul_eq_smul (α := M) <| by simp [h], fun h ↦ by simp [h]⟩
+  exact ⟨fun h ↦ eq_of_smul_eq_smul (α := M) <| by simp [h], by simp +contextual⟩
 
 @[simp]
 lemma annihilator_top_eq_ker_aeval [FaithfulSMul A M] :
-    (⊤ : Submodule R[X] <| AEval R M a).annihilator = RingHom.ker (aeval a) := by
+    (⊤ : Submodule R[X] <| AEval R M a).annihilator = (aeval a).ker := by
   ext p
   simp only [Submodule.mem_annihilator, Submodule.mem_top, forall_true_left, RingHom.mem_ker]
   change (∀ m : M, aeval a p • m = 0) ↔ _
-  exact ⟨fun h ↦ eq_of_smul_eq_smul (α := M) <| by simp [h], fun h ↦ by simp [h]⟩
+  exact ⟨fun h ↦ eq_of_smul_eq_smul (α := M) <| by simp [h], by simp +contextual⟩
 
 section Submodule
 
@@ -141,7 +144,8 @@ noncomputable def mapSubmodule :
         rintro f - ⟨m : M, h : m ∈ (p : Submodule R M), rfl⟩
         simp only [AddSubsemigroup.mem_carrier, AddSubmonoid.mem_toSubsemigroup,
           AddSubmonoid.mem_map, Submodule.mem_toAddSubmonoid]
-        exact ⟨aeval a f • m, aeval_apply_smul_mem_of_le_comap' h f a p.2, of_aeval_smul a f m⟩ }
+        exact ⟨aeval a f • m, aeval_apply_smul_mem_of_le_comap' h f a p.property,
+          of_aeval_smul a f m⟩ }
   invFun q := ⟨(Submodule.orderIsoMapComap (of R M a)).symm (q.restrictScalars R), fun m hm ↦ by
     simpa [← X_smul_of] using! q.smul_mem (X : R[X]) hm⟩
   left_inv p := by ext; simp
@@ -167,6 +171,7 @@ def equiv_mapSubmodule :
   map_add' x y := rfl
   map_smul' t x := rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The natural `R[X]`-linear equivalence between the two ways to represent an invariant submodule.
 -/
 noncomputable def restrict_equiv_mapSubmodule :
@@ -181,8 +186,8 @@ end AEval
 variable (φ : M →ₗ[R] M)
 /--
 Given and `R`-module `M` and a linear map `φ : M →ₗ[R] M`, `Module.AEval' φ` is loosely speaking
-the `R[X]`-module with elements `m : M`, where the action of a polynomial $f$ is given by
-$f • m = f(a) • m$.
+the `R[X]`-module with elements `m : M`, where the action of a polynomial `f` is given by
+`f • m = f(a) • m`.
 
 More precisely, `Module.AEval' φ` has elements `Module.AEval'.of φ m` for `m : M`,
 and the action of `f` is `f • (of φ m) = of φ ((aeval φ f) • m)`.
