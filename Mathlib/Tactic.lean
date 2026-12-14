@@ -329,8 +329,10 @@ public import Mathlib.Tactic.Peel
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.Polynomial.Core
 public import Mathlib.Tactic.PolynomialIrred
+public import Mathlib.Tactic.PolynomialIrred.ListPolynomial
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.PolynomialIrred.Rabin
+public import Mathlib.Tactic.PolynomialIrred.ToMove
 public import Mathlib.Tactic.Polyrith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Positivity.Basic
