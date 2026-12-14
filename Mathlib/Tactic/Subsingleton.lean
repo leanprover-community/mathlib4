@@ -8,6 +8,9 @@ module
 public meta import Lean.Meta.Tactic.Refl
 public import Mathlib.Basic.Logic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `subsingleton` tactic
 
@@ -109,7 +112,7 @@ namespace Mathlib.Tactic
 
 /--
 `subsingleton` proves the main goal of the form `∀ a ... b, x = y` or `∀ a ... b, x ≍ y` using the
-fact that the type(s) of `x` and `y` are *subsingletons* (a type with exactly zero or one elements).
+fact that the type(s) of `x` and `y` are _subsingletons_ (a type with exactly zero or one elements).
 If `subsingleton` cannot close the goal, it fails.
 
 Techniques the `subsingleton` tactic can apply:

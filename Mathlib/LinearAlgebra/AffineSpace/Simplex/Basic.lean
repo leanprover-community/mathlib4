@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Restrict
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simplex in affine space
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The root system associated with a Lie algebra
 

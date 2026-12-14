@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Riemannian manifolds
 
 A Riemannian manifold `M` is a real manifold such that its tangent spaces are endowed with an
@@ -77,7 +80,7 @@ the tangent spaces.
 
 This is a `Prop`-valued typeclass, on top of existing data.
 
-If you need to *construct* a distance using a Riemannian structure,
+If you need to _construct_ a distance using a Riemannian structure,
 see `EMetricSpace.ofRiemannianMetric`. -/
 class IsRiemannianManifold : Prop where
   out (x y : M) : edist x y = riemannianEDist I x y
@@ -87,7 +90,7 @@ end
 section
 
 /-!
-### Riemannian structure on an inner product vector space
+## Riemannian structure on an inner product vector space
 
 We endow an inner product vector space with the canonical Riemannian metric, given by the
 inner product of the vector space in each of the tangent spaces, and we show that this construction
@@ -191,7 +194,7 @@ end
 section
 
 /-!
-### Constructing a distance from a Riemannian structure
+## Constructing a distance from a Riemannian structure
 
 Let `M` be a real manifold with a Riemannian structure. We construct the associated distance and
 show that the associated topology coincides with the pre-existing topology. Therefore, one may

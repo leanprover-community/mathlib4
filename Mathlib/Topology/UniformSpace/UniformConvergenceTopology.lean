@@ -19,7 +19,7 @@ This file endows `α → β` with the topologies / uniform structures of
 
 Since `α → β` is already endowed with the topologies and uniform structures of pointwise
 convergence, we introduce type aliases `UniformFun α β` (denoted `α →ᵤ β`) and
-`UniformOnFun α β 𝔖` (denoted `α →ᵤ[𝔖] β`) and we actually endow *these* with the structures
+`UniformOnFun α β 𝔖` (denoted `α →ᵤ[𝔖] β`) and we actually endow _these_ with the structures
 of uniform and `𝔖`-convergence respectively.
 
 Usual examples of the second construction include:
@@ -127,7 +127,7 @@ connection API to do most of the work.
 
 ## References
 
-* [N. Bourbaki, *General Topology, Chapter X*][bourbaki1966]
+* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
 
 ## Tags
 

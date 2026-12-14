@@ -85,7 +85,7 @@ such ring has only one maximal ideal, and hence it is a complete local ring.
 
 ## References
 
-- [Washington, Lawrence C. *Introduction to cyclotomic fields.*][washington_cyclotomic]
+- [Washington, Lawrence C. _Introduction to cyclotomic fields._][washington_cyclotomic]
 -/
 
 @[expose] public section

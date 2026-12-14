@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Equivalence of real-valued absolute values
 
-Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are *equivalent* if there exists a
+Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are _equivalent_ if there exists a
 positive real number `c` such that `v₁ x ^ c = v₂ x` for all `x : R`.
 -/
 
@@ -24,7 +24,7 @@ section OrderedSemiring
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S]
   (v w : AbsoluteValue R S)
 
-/-- Two absolute values `v` and `w` are *equivalent* if `v x ≤ v y` precisely when
+/-- Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
 `w x ≤ w y`.
 
 Note that for real absolute values this condition is equivalent to the existence of a positive

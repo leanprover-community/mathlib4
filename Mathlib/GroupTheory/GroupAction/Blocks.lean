@@ -13,6 +13,9 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
@@ -46,7 +49,7 @@ The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## References
 
-We follow [Wielandt-1964].
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 @[expose] public section
@@ -704,10 +707,10 @@ theorem subsingleton_of_card_lt [Finite X] (hB : IsBlock G B)
   For G = ℤ acting on itself, a = 0 and B = ℕ, the translates `k • B` of the statement
   are just `k + ℕ`, for `k ≤ 0`, and the corresponding intersection is `ℕ`, which is not a block.
   (Remark by Thomas Browning) -/
-/-- The intersection of the translates of a *finite* subset which contain a given point
+/-- The intersection of the translates of a _finite_ subset which contain a given point
 is a block (Wielandt, th. 7.3). -/
 @[to_additive
-  /-- The intersection of the translates of a *finite* subset which contain a given point
+  /-- The intersection of the translates of a _finite_ subset which contain a given point
   is a block (Wielandt, th. 7.3). -/]
 theorem of_subset (a : X) (hfB : B.Finite) :
     IsBlock G (⋂ (k : G) (_ : a ∈ k • B), k • B) := by

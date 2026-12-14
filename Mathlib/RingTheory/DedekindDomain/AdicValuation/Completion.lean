@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.Topology.Algebra.Valued.WithVal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completions of Dedekind domains with respect to adic valuations
 

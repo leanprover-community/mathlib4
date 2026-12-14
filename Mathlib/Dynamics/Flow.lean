@@ -13,6 +13,9 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flows and invariant sets
 
@@ -40,7 +43,7 @@ open Set Function
 variable {τ α : Type*}
 
 /-!
-### Invariant sets
+## Invariant sets
 -/
 section Invariant
 
@@ -75,7 +78,7 @@ theorem isForwardInvariant_iff_isInvariant [Preorder τ] [Zero τ] [IsBotZeroCla
 end Invariant
 
 /-!
-### Flows
+## Flows
 -/
 
 variable (τ α) in
@@ -261,7 +264,7 @@ end Orbit
 variable {β γ : Type*} [TopologicalSpace β] [TopologicalSpace γ] (ψ : Flow τ β) (χ : Flow τ γ)
 
 /-- Given flows `ϕ` by `τ` on `α` and `ψ` by `τ` on `β`, a function `π : α → β` is called a
-*semiconjugacy* from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
+_semiconjugacy_ from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
 all `t : τ`. -/
 structure IsSemiconjugacy (π : α → β) (ϕ : Flow τ α) (ψ : Flow τ β) : Prop where
   cont : Continuous π

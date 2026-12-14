@@ -18,16 +18,16 @@ import Mathlib.Data.Fintype.Shrink
 We prove the Hales-Jewett theorem. We deduce Van der Waerden's theorem and the multidimensional
 Hales-Jewett theorem as corollaries.
 
-The Hales-Jewett theorem is a result in Ramsey theory dealing with *combinatorial lines*. Given
+The Hales-Jewett theorem is a result in Ramsey theory dealing with _combinatorial lines_. Given
 an 'alphabet' `α : Type*` and `a b : α`, an example of a combinatorial line in `α^5` is
 `{ (a, x, x, b, x) | x : α }`. See `Combinatorics.Line` for a precise general definition. The
 Hales-Jewett theorem states that for any fixed finite types `α` and `κ`, there exists a (potentially
 huge) finite type `ι` such that whenever `ι → α` is `κ`-colored (i.e. for any coloring
 `C : (ι → α) → κ`), there exists a monochromatic line. We prove the Hales-Jewett theorem using
-the idea of *color focusing* and a *product argument*. See the proof of
+the idea of _color focusing_ and a _product argument_. See the proof of
 `Combinatorics.Line.exists_mono_in_high_dimension'` for details.
 
-*Combinatorial subspaces* are higher-dimensional analogues of combinatorial lines. See
+_Combinatorial subspaces_ are higher-dimensional analogues of combinatorial lines. See
 `Combinatorics.Subspace`. The multidimensional Hales-Jewett theorem generalises the statement above
 from combinatorial lines to combinatorial subspaces of a fixed dimension.
 

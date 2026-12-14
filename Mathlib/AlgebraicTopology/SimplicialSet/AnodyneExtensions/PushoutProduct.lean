@@ -15,6 +15,9 @@ import Mathlib.AlgebraicTopology.SimplicialSet.PushoutProduct
 import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction
 import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Anodyne extensions and pushout-products, fibrations and pullbacks
 

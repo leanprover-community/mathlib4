@@ -10,6 +10,9 @@ public import Mathlib.Topology.Bornology.Absorbs
 
 import Mathlib.Topology.Baire.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absorbent sets in Baire spaces
 
