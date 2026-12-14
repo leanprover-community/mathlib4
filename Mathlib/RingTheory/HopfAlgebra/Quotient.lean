@@ -37,26 +37,25 @@ open HopfAlgebra
 
 variable {R A : Type*} [CommSemiring R] [Semiring A]
 
+section HopfAlgebraStruct
+
+variable [HopfAlgebraStruct R A]
+
 variable (R) in
 /-- A ring congruence `c` on an `R`-Hopf algebra is a Hopf algebra congruence if it is a
 bialgebra congruence along which the antipode also descends. -/
 @[mk_iff]
-class IsHopfAlgebraCon [HopfAlgebraStruct R A] (c : RingCon A) : Prop
-    extends IsBialgebraCon R c where
+class IsHopfAlgebraCon (c : RingCon A) : Prop extends IsBialgebraCon R c where
   antipode_rel : ∀ ⦃x y : A⦄, c x y → c (antipode R x) (antipode R y)
 
-section HopfAlgebraStruct
-
-variable [HopfAlgebraStruct R A] (c : RingCon A) [hc : c.IsHopfAlgebraCon R]
+variable (c : RingCon A) [hc : c.IsHopfAlgebraCon R]
 
 /-- The antipode of `c.Quotient`, sending `↑a` to `↑(antipode R a)`. -/
 instance Quotient.instHopfAlgebraStruct : HopfAlgebraStruct R c.Quotient where
   antipode :=
-    { toFun := Quotient.map (antipode R) fun _ _ h ↦ hc.antipode_rel h
-      map_add' := Quotient.ind₂ fun x y ↦
-        congrArg ((↑) : A → c.Quotient) (map_add (antipode R) x y)
-      map_smul' r := Quotient.ind fun x ↦
-        congrArg ((↑) : A → c.Quotient) (map_smul (antipode R) r x) }
+    { toFun := Quotient.map (antipode R) hc.antipode_rel
+      map_add' := Quotient.ind₂ fun x y ↦ congrArg c.mk' (map_add (antipode R) x y)
+      map_smul' r := Quotient.ind fun x ↦ congrArg c.mk' (map_smul (antipode R) r x) }
 
 @[simp]
 lemma antipode_coe (a : A) : antipode R (a : c.Quotient) = ↑(antipode R a) := rfl
