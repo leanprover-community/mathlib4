@@ -207,7 +207,7 @@ theorem commProb_le_index_center :
     · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
       change p * n ≤ n + (p * n - n)
       have : n ≤ p * n := Nat.le_mul_of_pos_left n hp
-      omega
+      lia
     · have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
         hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g))) (index_dvd_card _)
       refine (Nat.mul_le_mul_right _ hi).trans_eq ?_
@@ -236,7 +236,7 @@ theorem commProb_le_index_center' :
   · rw [hi.antisymm (center G).index_pos]
     norm_num [commProb_le_one]
   have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
-    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; omega)).two_le
+    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; lia)).two_le
   refine commProb_le_index_center.trans ?_
   have hi : (2 : ℚ) ≤ (center G).index := by exact_mod_cast hi
   have hp : (2 : ℚ) ≤ (Nat.card G).minFac := by exact_mod_cast hp
@@ -247,7 +247,7 @@ theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
   by_contra hG
   have hi : 4 ≤ (center G).index :=
-    not_lt.mp fun hi ↦ hG (isMulCommutative_of_index_center_le_three G (by omega))
+    not_lt.mp fun hi ↦ hG (isMulCommutative_of_index_center_le_three G (by lia))
   refine h.not_ge (commProb_le_index_center'.trans ?_)
   have hi : (4 : ℚ) ≤ (center G).index := by exact_mod_cast hi
   have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
@@ -276,13 +276,13 @@ theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpote
       have hp : (0 : ℚ) < p := by positivity
       rw [div_le_div_iff₀ hm hp, add_mul, div_mul_cancel₀ _ hm.ne'] at hc
       exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ m + p)
-    rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by omega))] at h
+    rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by lia))] at h
     have hlt : m < 2 * k := by exact_mod_cast (by linarith : (m : ℚ) < 2 * k)
     rcases hp.eq_or_lt with h2 | h3
     · obtain ⟨j, hj⟩ : 2 ∣ m := h2 ▸ Nat.minFac_dvd m
       rw [← h2] at hk
-      omega
-    · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by omega : 3 ≤ p) (by omega : 2 ≤ m)]
+      lia
+    · nlinarith [Nat.mul_le_mul_left p hlt, Nat.mul_le_mul (by lia : 3 ≤ p) (by lia : 2 ≤ m)]
   refine of_quotient_center_nilpotent
     (ih _ ?_ (h.trans_le (center G).commProb_le_commProb_quotient) rfl)
   rw [← hn, (center G).card_eq_card_quotient_mul_card_subgroup]
