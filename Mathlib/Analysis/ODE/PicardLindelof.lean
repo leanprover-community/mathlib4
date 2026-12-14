@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.Contracting
 
 import Mathlib.Topology.Algebra.Order.Floor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Picard-Lindelöf (Cauchy-Lipschitz) Theorem
 
@@ -29,7 +32,7 @@ In other words, there exists a local flow `α : E → ℝ → E` defined on `clo
 
 The proof relies on demonstrating the existence of a solution `α` to the following integral
 equation:
-$$\alpha(t) = x_0 + \int_{t_0}^t f(\tau, \alpha(\tau))\,\mathrm{d}\tau.$$
+$$`\alpha(t) = x_0 + \int_{t_0}^t f(\tau, \alpha(\tau))\,\mathrm{d}\tau.`
 This is done via the contraction mapping theorem, applied to the space of Lipschitz continuous
 functions from a closed interval to a Banach space. The needed contraction map is constructed by
 repeated applications of the right-hand side of this equation.
@@ -110,8 +113,8 @@ lemma picard_apply {x₀ : E} {t : ℝ} : picard f t₀ x₀ α t = x₀ + ∫ �
 
 lemma picard_apply₀ {x₀ : E} : picard f t₀ x₀ α t₀ = x₀ := by simp
 
-/-- Given a $C^n$ time-dependent vector field `f` and a $C^n$ curve `α`, the composition `f t (α t)`
-is $C^n$ in `t`. -/
+/-- Given a $`C^n` time-dependent vector field `f` and a $`C^n` curve `α`, the composition
+`f t (α t)` is $`C^n` in `t`. -/
 lemma contDiffOn_comp {n : WithTop ℕ∞}
     (hf : ContDiffOn ℝ n (uncurry f) (s ×ˢ u))
     (hα : ContDiffOn ℝ n α s) (hmem : ∀ t ∈ s, α t ∈ u) :
@@ -361,7 +364,7 @@ lemma dist_iterate_next_apply_le (hf : IsPicardLindelof f t₀ x₀ a r L K)
           ← Nat.cast_succ, ← Nat.cast_mul, ← Nat.factorial_succ, Nat.abs_cast, ← mul_pow]
 
 /-- The `n`-th iterate of `next` is Lipschitz continuous with respect to `FunSpace`, with constant
-$(K \max(t_{\mathrm{max}}, t_{\mathrm{min}})^n / n!$. -/
+$`(K \max(t_{\mathrm{max}}, t_{\mathrm{min}})^n / n!`. -/
 lemma dist_iterate_next_iterate_next_le (hf : IsPicardLindelof f t₀ x₀ a r L K)
     (hx : x ∈ closedBall x₀ r) (α β : FunSpace t₀ x₀ r L) (n : ℕ) :
     dist ((next hf hx)^[n] α) ((next hf hx)^[n] β) ≤
@@ -512,8 +515,8 @@ lemma picard_eq_of_hasDerivAt {t : ℝ}
   apply HasDerivAt.hasDerivWithinAt
   exact hα t' (Ioo_subset_Icc_self ht') |>.hasDerivAt <| Icc_mem_nhds ht'.1 ht'.2
 
-/-- If the time-dependent vector field `f` is $C^n$ and the curve `α` is continuous, then
-`picard f t₀ x₀ α` is also $C^n$. This version works for `n : ℕ`. -/
+/-- If the time-dependent vector field `f` is $`C^n` and the curve `α` is continuous, then
+`picard f t₀ x₀ α` is also $`C^n`. This version works for `n : ℕ`. -/
 lemma contDiffOn_nat_picard_Icc
     (ht₀ : t₀ ∈ Icc tmin tmax) {n : ℕ}
     (hf : ContDiffOn ℝ n (uncurry f) ((Icc tmin tmax) ×ˢ u))
@@ -540,8 +543,8 @@ lemma contDiffOn_nat_picard_Icc
     rw [eq_of_mem_singleton ht]
     exact contDiffWithinAt_singleton
 
-/-- If the time-dependent vector field `f` is $C^n$ and the curve `α` is continuous, then
-`picard f t₀ x₀ α` is also $C^n$. This version works for `n : ℕ∞`.
+/-- If the time-dependent vector field `f` is $`C^n` and the curve `α` is continuous, then
+`picard f t₀ x₀ α` is also $`C^n`. This version works for `n : ℕ∞`.
 
 TODO: Extend to the analytic `n = ⊤` case. -/
 lemma contDiffOn_enat_picard_Icc
@@ -557,7 +560,7 @@ lemma contDiffOn_enat_picard_Icc
     exact fun k ↦ contDiffOn_nat_picard_Icc ht₀ (hf k) hα hmem x₀ heqon
   | coe n => exact contDiffOn_nat_picard_Icc ht₀ hf hα hmem x₀ heqon
 
-/-- Solutions to ODEs defined by $C^n$ vector fields are also $C^n$. -/
+/-- Solutions to ODEs defined by $`C^n` vector fields are also $`C^n`. -/
 theorem contDiffOn_enat_Icc_of_hasDerivWithinAt {n : ℕ∞}
     (hf : ContDiffOn ℝ n (uncurry f) ((Icc tmin tmax) ×ˢ u))
     (hα : ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t)

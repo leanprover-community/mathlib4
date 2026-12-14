@@ -12,6 +12,9 @@ public import Mathlib.Basic.Real.ConjExponents
 
 import Mathlib.Analysis.Convex.Jensen
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mean value inequalities
 
@@ -25,12 +28,12 @@ integrals of some of these inequalities are available in
 ### AM-GM inequality:
 
 The inequality says that the geometric mean of a tuple of non-negative numbers is less than or equal
-to their arithmetic mean. We prove the weighted version of this inequality: if $w$ and $z$
-are two non-negative vectors and $\sum_{i\in s} w_i=1$, then
-$$
+to their arithmetic mean. We prove the weighted version of this inequality: if `w` and `z`
+are two non-negative vectors and $`\sum_{i\in s} w_i=1`, then
+$$`
 \prod_{i\in s} z_i^{w_i} ≤ \sum_{i\in s} w_iz_i.
-$$
-The classical version is a special case of this inequality for $w_i=\frac{1}{n}$.
+`
+The classical version is a special case of this inequality for $`w_i=\frac{1}{n}`.
 
 We prove a few versions of this inequality. Each of the following lemmas comes in three versions:
 a version for real-valued non-negative functions is in the `Real` namespace, a version for
@@ -45,12 +48,12 @@ is in the `ENNReal` namespace.
 ### HM-GM inequality:
 
 The inequality says that the harmonic mean of a tuple of positive numbers is less than or equal
-to their geometric mean. We prove the weighted version of this inequality: if $w$ and $z$
-are two positive vectors and $\sum_{i\in s} w_i=1$, then
-$$
+to their geometric mean. We prove the weighted version of this inequality: if `w` and `z`
+are two positive vectors and $`\sum_{i\in s} w_i=1`, then
+$$`
 1/(\sum_{i\in s} w_i/z_i) ≤ \prod_{i\in s} z_i^{w_i}
-$$
-The classical version is proven as a special case of this inequality for $w_i=\frac{1}{n}$.
+`
+The classical version is proven as a special case of this inequality for $`w_i=\frac{1}{n}`.
 
 The inequalities are proven only for real-valued positive functions on `Finset`s, and namespaced in
 `Real`. The weighted version follows as a corollary of the weighted AM-GM inequality.
@@ -58,10 +61,10 @@ The inequalities are proven only for real-valued positive functions on `Finset`s
 ### Young's inequality
 
 Young's inequality says that for non-negative numbers `a`, `b`, `p`, `q` such that
-$\frac{1}{p}+\frac{1}{q}=1$ we have
-$$
+$`\frac{1}{p}+\frac{1}{q}=1` we have
+$$`
 ab ≤ \frac{a^p}{p} + \frac{b^q}{q}.
-$$
+`
 
 This inequality is a special case of the AM-GM inequality. It is then used to prove Hölder's
 inequality (see below).
@@ -69,36 +72,36 @@ inequality (see below).
 ### Hölder's inequality
 
 The inequality says that for two conjugate exponents `p` and `q` (i.e., for two positive numbers
-such that $\frac{1}{p}+\frac{1}{q}=1$) and any two non-negative vectors their inner product is
-less than or equal to the product of the $L_p$ norm of the first vector and the $L_q$ norm of the
+such that $`\frac{1}{p}+\frac{1}{q}=1`) and any two non-negative vectors their inner product is
+less than or equal to the product of the $`L_p` norm of the first vector and the $`L_q` norm of the
 second vector:
-$$
+$$`
 \sum_{i\in s} a_ib_i ≤ \sqrt[p]{\sum_{i\in s} a_i^p}\sqrt[q]{\sum_{i\in s} b_i^q}.
-$$
+`
 
 We give versions of this result in `ℝ`, `ℝ≥0` and `ℝ≥0∞`.
 
 There are at least two short proofs of this inequality. In our proof we prenormalize both vectors,
-then apply Young's inequality to each $a_ib_i$. Another possible proof would be to deduce this
+then apply Young's inequality to each $`a_ib_i`. Another possible proof would be to deduce this
 inequality from the generalized mean inequality for well-chosen vectors and weights.
 
 As a consequence, we prove Lyapunov's inequality (`NNReal.lyapunov_inequality`): the weighted
-moments $t \mapsto \sum_{i\in s} w_i f_i^t$ are log-convex on $[0, \infty)$.
+moments $`t \mapsto \sum_{i\in s} w_i f_i^t` are log-convex on $`[0, \infty)`.
 
 ### Minkowski's inequality
 
 The inequality says that for `p ≥ 1` the function
-$$
+$$`
 \|a\|_p=\sqrt[p]{\sum_{i\in s} a_i^p}
-$$
-satisfies the triangle inequality $\|a+b\|_p\le \|a\|_p+\|b\|_p$.
+`
+satisfies the triangle inequality $`\|a+b\|_p\le \|a\|_p+\|b\|_p`.
 
 We give versions of this result in `Real`, `ℝ≥0` and `ℝ≥0∞`.
 
-We deduce this inequality from Hölder's inequality. Namely, Hölder inequality implies that $\|a\|_p$
-is the maximum of the inner product $\sum_{i\in s}a_ib_i$ over `b` such that $\|b\|_q\le 1$. Now
-Minkowski's inequality follows from the fact that the maximum value of the sum of two functions is
-less than or equal to the sum of the maximum values of the summands.
+We deduce this inequality from Hölder's inequality. Namely, Hölder inequality implies that
+$`\|a\|_p` is the maximum of the inner product $`\sum_{i\in s}a_ib_i` over `b` such that
+$`\|b\|_q\le 1`. Now Minkowski's inequality follows from the fact that the maximum value of the sum
+of two functions is less than or equal to the sum of the maximum values of the summands.
 
 ## TODO
 
