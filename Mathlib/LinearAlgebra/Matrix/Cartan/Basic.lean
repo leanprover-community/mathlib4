@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
+import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormDet
 import Mathlib.Tactic.Simproc.IsIndecomposable
@@ -116,6 +117,17 @@ lemma E_eight_eq :
 /-- Deprecated alias for `E 8`. -/
 @[deprecated "Use `E 8` instead" (since := "2026-07-29")]
 abbrev E₈ : Matrix (Fin 8) (Fin 8) ℤ := E 8
+
+lemma E_nine_eq :
+    E 9 = !![ 2,  0, -1,  0,  0,  0,  0,  0,  0;
+              0,  2,  0, -1,  0,  0,  0,  0,  0;
+             -1,  0,  2, -1,  0,  0,  0,  0,  0;
+              0, -1, -1,  2, -1,  0,  0,  0,  0;
+              0,  0,  0, -1,  2, -1,  0,  0,  0;
+              0,  0,  0,  0, -1,  2, -1,  0,  0;
+              0,  0,  0,  0,  0, -1,  2, -1,  0;
+              0,  0,  0,  0,  0,  0, -1,  2, -1;
+              0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
 
 /-- The Cartan matrix of type F₄. See [bourbaki1968] plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
@@ -237,6 +249,10 @@ theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
     · lia
     · rintro rfl
       simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
+
+@[simp] lemma E_submatrix_castLE {m n : ℕ} (h : m ≤ n) :
+    (E n).submatrix (Fin.castLE h) (Fin.castLE h) = E m := by
+  ext; simp [E]
 
 /-! ### Small cases -/
 
@@ -507,6 +523,46 @@ theorem isIndecomposable_F₄ : F₄.IsIndecomposable := by
 theorem isIndecomposable_G₂ : G₂.IsIndecomposable := by
   simp only [G₂, reduceIsIndecomposable]
 
+section PosDef
+
+lemma posSemidef_E_nine : (E 9).PosSemidef := by
+  refine posSemidef_iff_dotProduct_mulVec.2 ⟨by simp [E_isSymm], fun x ↦ ?_⟩
+  simp [E_nine_eq, dotProduct, mulVec, Fin.sum_univ_succ]
+  linarith [sq_nonneg (2 * x 0 - x 2), sq_nonneg (2 * x 1 - x 3), sq_nonneg (3 * x 2 - 2 * x 3),
+    sq_nonneg (5 * x 3 - 6 * x 4), sq_nonneg (4 * x 4 - 5 * x 5), sq_nonneg (3 * x 5 - 4 * x 6),
+    sq_nonneg (2 * x 6 - 3 * x 7), sq_nonneg (x 7 - 2 * x 8)]
+
+/-- `E n` is positive semidefinite if and only if `n ≤ 9`. -/
+@[simp] lemma posSemidef_E_iff {n : ℕ} : (E n).PosSemidef ↔ n ≤ 9 := by
+  refine ⟨fun h ↦ ?_, fun hn ↦ by simpa using posSemidef_E_nine.submatrix (Fin.castLE hn)⟩
+  by_contra! hn
+  apply h.submatrix (Fin.castLE hn) |>.dotProduct_mulVec_nonneg
+    ![5, 6, 9, 13, 11, 9, 7, 5, 3, 2] |>.not_gt
+  rw [E_submatrix_castLE]
+  decide
+
+alias ⟨_, posSemidef_E_of_le⟩ := posSemidef_E_iff
+
+lemma posDef_E_eight : (E 8).PosDef := by
+  have h := posSemidef_E_iff.mpr (by simp : 8 ≤ 9)
+  rw [posDef_iff_dotProduct_mulVec]
+  refine ⟨h.isHermitian, fun x hx ↦ (h.dotProduct_mulVec_nonneg x).lt_of_ne' fun h0 ↦ hx ?_⟩
+  have := h.dotProduct_mulVec_zero_iff.mp h0
+  simp [E_eight_eq, funext_iff, Fin.forall_fin_succ, dotProduct, Fin.sum_univ_succ] at this ⊢
+  grind
+
+/-- `E n` is positive definite if and only if `n ≤ 8`. -/
+@[simp] lemma posDef_E_iff {n : ℕ} : (E n).PosDef ↔ n ≤ 8 := by
+  refine ⟨fun h ↦ by grind [h.det_pos, E_det], fun hn ↦ ?_⟩
+  rw [← E_submatrix_castLE hn]
+  exact posDef_E_eight.submatrix (Fin.castLE_injective hn)
+
+alias ⟨_, posDef_E_of_le⟩ := posDef_E_iff
+
+lemma posDef_E_six : (E 6).PosDef := by simp
+lemma posDef_E_seven : (E 7).PosDef := by simp
+
+end PosDef
 end Properties
 
 end CartanMatrix
