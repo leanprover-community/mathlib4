@@ -369,10 +369,11 @@ The converse does not hold without additional assumptions on the underlying cate
 `CategoryTheory.Over.epi_left_of_epi_of_hasBinaryProducts` (binary products).
 -/
 @[to_dual
-/-- If `k.right` is a monomorphism, then `k` is a monomorphism. In other words, `Under.forget X` reflects monomorphisms.
+/-- If `k.right` is a monomorphism, then `k` is a monomorphism. 
+In other words `Under.forget X` reflects monomorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
 `CategoryTheory.Under.mono_right_of_mono` (pullbacks) and
-`CategoryTheory.Under.mono_right_of_mono_of_hasBinaryCoproducts` (binary coproducts).
+`CategoryTheory.Under.mono_right_of_mono_of_hasBinaryCoproducts`.
 -/]
 theorem epi_of_epi_left {f g : Over X} (k : f ⟶ g) [hk : Epi k.left] : Epi k :=
   (forget X).epi_of_epi_map hk
