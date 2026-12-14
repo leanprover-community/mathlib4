@@ -63,6 +63,15 @@ lemma IsBialgebraCon.of_le_ker {c : RingCon A} (hcounit : c ≤ ker (counitAlgHo
 
 variable (c : RingCon A) [hc : c.IsBialgebraCon R]
 
+variable (R) in
+lemma IsBialgebraCon.le_ker_counit : c ≤ ker (counitAlgHom R A).toRingHom :=
+  hc.counit_eq
+
+variable (R) in
+lemma IsBialgebraCon.le_ker_comul :
+    c ≤ ker ((Algebra.TensorProduct.map (c.mkₐ R) (c.mkₐ R)).comp (comulAlgHom R A)).toRingHom :=
+  hc.comul_eq
+
 /-- The counit on `c.Quotient`, as an `R`-algebra homomorphism. -/
 def Quotient.counitAlgHom : c.Quotient →ₐ[R] R :=
   c.liftₐ (Bialgebra.counitAlgHom R A) hc.counit_eq

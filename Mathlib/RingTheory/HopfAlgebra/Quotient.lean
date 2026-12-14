@@ -71,7 +71,12 @@ lemma IsHopfAlgebraCon.of_le_ker [c.IsBialgebraCon R]
     c.IsHopfAlgebraCon R where
   antipode_rel _ _ hxy := c.eq.1 <| MulOpposite.op_injective <| h hxy
 
-variable (c) [c.IsHopfAlgebraCon R]
+variable (c) [hc : c.IsHopfAlgebraCon R]
+
+variable (R) in
+lemma IsHopfAlgebraCon.le_ker_antipode :
+    c ≤ ker ((AlgHom.op (c.mkₐ R)).comp (antipodeAlgHomOp R A)).toRingHom :=
+  fun _ _ hxy ↦ congrArg MulOpposite.op <| c.eq.2 <| hc.antipode_rel hxy
 
 /-- The Hopf algebra structure on `c.Quotient` when `c` is a Hopf algebra congruence. -/
 noncomputable instance Quotient.instHopfAlgebra : HopfAlgebra R c.Quotient :=
