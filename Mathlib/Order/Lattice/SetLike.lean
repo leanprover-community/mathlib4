@@ -21,7 +21,7 @@ We also prove lemmas about lattice operations agreeing with set operations.
 * `IsMemSup` : supremum agrees with union
 -/
 
-public section
+@[expose] public section
 
 section defs
 
