@@ -101,17 +101,6 @@ lake build Mathlib:docs
 The last step may take a while (>20 minutes).
 The HTML files can then be found in `.lake/build/doc`.
 
-## Transitioning from Lean 3
-
-For users familiar with Lean 3 who want to get up to speed in Lean 4 and migrate their existing
-Lean 3 code we have:
-
-- A [survival guide](https://github.com/leanprover-community/mathlib4/wiki/Lean-4-survival-guide-for-Lean-3-users)
-  for Lean 3 users
-- [Instructions to run `mathport`](https://github.com/leanprover-community/mathport#running-on-a-project-other-than-mathlib)
-  on a project other than mathlib. `mathport` is the tool the community used to port the entirety
-  of `mathlib` from Lean 3 to Lean 4.
-
 ### Dependencies
 
 If you are a mathlib contributor and want to update dependencies, use `lake update`,
