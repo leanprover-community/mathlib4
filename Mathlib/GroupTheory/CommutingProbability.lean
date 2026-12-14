@@ -205,8 +205,6 @@ theorem commProb_le_index_center :
       p * Nat.card (centralizer {g}) ≤ n + if g ∈ center G then p * n - n else 0 := by
     split_ifs with hg
     · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
-      change p * n ≤ n + (p * n - n)
-      have : n ≤ p * n := Nat.le_mul_of_pos_left n hp
       lia
     · have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
         hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g))) (index_dvd_card _)
