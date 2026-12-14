@@ -67,7 +67,6 @@ variable {R} {ι M : Type*} [CommSemiring R] [Semiring A] [AddCommMonoid M]
 variable [Algebra R A] [Module A M] [Module R M] [IsScalarTower R A M]
 variable (b : Basis ι R M) (h : Function.Bijective (algebraMap R A))
 
-
 /-- If `R` and `A` have a bijective `algebraMap R A` and act identically on `M`,
 then a basis for `M` as `R`-module is also a basis for `M` as `R'`-module. -/
 @[simps! -isSimp repr_apply_apply]
@@ -144,8 +143,7 @@ theorem smulTower_apply (ij) : (b.smulTower c) ij = b ij.1 • c ij.2 := by
   obtain ⟨i, j⟩ := ij
   rw [Basis.apply_eq_iff]
   ext ⟨i', j'⟩
-  rw [Basis.smulTower_repr, map_smul, Basis.repr_self, Finsupp.smul_apply,
-    Finsupp.single_apply]
+  rw [Basis.smulTower_repr, map_smul, Basis.repr_self, smul_apply, Finsupp.single_apply]
   dsimp only
   split_ifs with hi
   · simp [hi, Finsupp.single_apply]

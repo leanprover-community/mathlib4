@@ -10,6 +10,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The category of monoids in a monoidal category.
@@ -30,8 +32,7 @@ Please read the documentation in `Mathlib/Tactic/Attr/Register.lean` for full de
 ## TODO
 
 * Check that `Mon MonCat ≌ CommMonCat`, via the Eckmann-Hilton argument.
-  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first,
-  available in https://github.com/leanprover-community/mathlib3/pull/3463)
+  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first.)
 * More generally, check that `Mon (Mon C) ≌ CommMon C` when `C` is braided.
 * Check that `Mon TopCat ≌ [bundled topological monoids]`.
 * Check that `Mon AddCommGrpCat ≌ RingCat`.
@@ -64,7 +65,8 @@ class AddMonObj (X : C) where
   -- The heuristic is that unitors and associators "don't have much weight".
   add_assoc (X) : (add ▷ X) ≫ add = (α_ X X X).hom ≫ (X ◁ add) ≫ add := by cat_disch
 
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -243,7 +245,8 @@ structure AddMon where
   [addMon : AddMonObj X]
 
 variable (C) in
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -260,6 +263,7 @@ namespace Mon
 variable (C) in
 /-- The trivial monoid object. We later show this is initial in `Mon C`.
 -/
+@[to_additive (attr := simps!, instance_reducible)
 @[to_additive (attr := simps!, instance_reducible)
 /-- The trivial additive monoid object. We later show this is initial in `AddMon C` -/]
 def trivial : Mon C := mk (𝟙_ C)
@@ -662,10 +666,10 @@ instance monMonoidalStruct : MonoidalCategoryStruct (Mon C) where
 @[to_additive (attr := simp)]
 lemma tensorUnit_X : (𝟙_ (Mon C)).X = 𝟙_ C := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_one : η[(𝟙_ (Mon C)).X] = 𝟙 (𝟙_ C) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_mul : μ[(𝟙_ (Mon C)).X] = (λ_ (𝟙_ C)).hom := rfl
 
 @[to_additive (attr := simp)]
@@ -699,10 +703,10 @@ lemma associator_hom_hom (X Y Z : Mon C) : (α_ X Y Z).hom.hom = (α_ X.X Y.X Z.
 @[to_additive (attr := simp)]
 lemma associator_inv_hom (X Y Z : Mon C) : (α_ X Y Z).inv.hom = (α_ X.X Y.X Z.X).inv := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_one (M N : Mon C) : η[(M ⊗ N).X] = (λ_ (𝟙_ C)).inv ≫ (η[M.X] ⊗ₘ η[N.X]) := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensor_mul (M N : Mon C) : μ[(M ⊗ N).X] = tensorμ M.X N.X M.X N.X ≫ (μ[M.X] ⊗ₘ μ[N.X]) := rfl
 
 @[to_additive]
@@ -742,7 +746,7 @@ end Mon
 /-!
 We next show that if `C` is symmetric, then `Mon C` is braided, and indeed symmetric.
 
-Note that `Mon C` is *not* braided in general when `C` is only braided.
+Note that `Mon C` is _not_ braided in general when `C` is only braided.
 
 The more interesting construction is the 2-category of monoids in `C`,
 bimodules between the monoids, and intertwiners between the bimodules.
@@ -846,12 +850,14 @@ open MonObj
 
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
-/-- A lax monoidal functor takes monoid objects to monoid objects.
+/--
+A lax monoidal functor takes monoid objects to monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `Mon C ⥤ Mon D`.
 -/
 @[to_additive (attr := simps, implicit_reducible)
-/-- A lax monoidal functor takes additive monoid objects to additive monoid objects.
+/--
+A lax monoidal functor takes additive monoid objects to additive monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `AddMon C ⥤ AddMon D`.
 -/]
@@ -1035,7 +1041,6 @@ open CategoryTheory.Functor
 namespace Adjunction
 variable {F : C ⥤ D} {G : D ⥤ C} (a : F ⊣ G) [F.Monoidal] [G.LaxMonoidal] [a.IsMonoidal]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- An adjunction of monoidal functors lifts to an adjunction of their lifts to monoid objects. -/
 @[to_additive (attr := simps)
 /-- An adjunction of monoidal functors lifts to an adjunction of their lifts to additive
@@ -1118,8 +1123,6 @@ def unitIso :
   NatIso.ofComponents
     (fun F ↦ LaxMonoidalFunctor.isoOfComponents (fun _ ↦ F.mapIso (eqToIso (by ext))))
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 /-- Auxiliary definition for `counitIso`. -/
 @[to_additive (attr := simps!) /-- Auxiliary definition for `counitIso`. -/]
 def counitIsoAux (F : Mon C) :

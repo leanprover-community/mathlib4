@@ -54,8 +54,6 @@ def carmichael : ArithmeticFunction ℕ where
     | n + 1 => Nat.find <| ExponentExists.of_finite (G := (ZMod (n + 1))ˣ)
   map_zero' := rfl
 
-@[deprecated (since := "2026-05-06")] alias Carmichael := carmichael
-
 @[inherit_doc]
 scoped[ArithmeticFunction.carmichael] notation "λ" => ArithmeticFunction.carmichael
 
@@ -153,8 +151,9 @@ theorem carmichael_two_pow_of_ne_two {n : ℕ} (hn : n ≠ 2) :
 
 theorem two_mul_carmichael_two_pow_of_three_le_eq_totient {n : ℕ} (hn : 3 ≤ n) :
     2 * carmichael (2 ^ n) = (2 ^ n).totient := by
-  rw [carmichael_two_pow_of_ne_two, ← pow_succ', totient_prime_pow prime_two] <;>
-  · #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
+  rw [carmichael_two_pow_of_ne_two, ← pow_succ', totient_prime_pow prime_two]
+  all_goals
+    #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
     lia +mbtc
 

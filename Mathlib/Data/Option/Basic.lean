@@ -12,7 +12,10 @@ public import Mathlib.Data.Option.Defs
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Logic.Relator
 
-import Batteries.Tactic.Lint.Simp
+import Batteries.Linter.Simp
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Option of a type
@@ -22,6 +25,7 @@ This file develops the basic theory of option types.
 If `α` is a type, then `Option α` can be understood as the type with one more element than `α`.
 `Option α` has terms `some a`, where `a : α`, and `none`, which is the added element.
 This is useful in multiple ways:
+
 * It is the prototype of addition of terms to a type. See for example `WithBot α` which uses
   `none` as an element smaller than all others.
 * It can be used to define failsafe partial functions, which return `some the_result_we_expect`
@@ -87,7 +91,7 @@ theorem bind_eq_bind' {α β : Type u} {f : α → Option β} {x : Option α} : 
 theorem map_coe {α β} {a : α} {f : α → β} : f <$> (a : Option α) = ↑(f a) :=
   rfl
 
-@[simp]
+@[deprecated map_some (since := "2026-11-26")]
 theorem map_coe' {a : α} {f : α → β} : Option.map f (a : Option α) = ↑(f a) :=
   rfl
 
@@ -167,7 +171,6 @@ theorem casesOn'_none (x : β) (f : α → β) : casesOn' none x f = x :=
 theorem casesOn'_some (x : β) (f : α → β) (a : α) : casesOn' (some a) x f = f a :=
   rfl
 
-@[simp]
 theorem casesOn'_coe (x : β) (f : α → β) (a : α) : casesOn' (a : Option α) x f = f a :=
   rfl
 

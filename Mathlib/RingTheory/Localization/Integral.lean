@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.Localization.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral and algebraic elements of a fraction field
 
@@ -22,7 +25,6 @@ commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommRing R] (M : Submonoid R) {S : Type*} [CommRing S]
 variable [Algebra R S]
@@ -335,7 +337,8 @@ lemma isIntegral_of_isIntegral_adjoin_of_mul_eq_one
   obtain ⟨q, hqm, hqt⟩ : φ.IsIntegralElem t := by
     obtain ⟨p, hpm, hpt⟩ := ht
     have : p.map (algebraMap _ S) ∈ lifts φ.toRingHom := (lifts_iff_coeff_lifts _).mpr
-      (by simp [← AlgHom.mem_range, φ, ← Algebra.adjoin_singleton_eq_range_aeval])
+      (by simp [← AlgHom.mem_range, -AlgHom.mem_range', φ,
+        ← Algebra.adjoin_singleton_eq_range_aeval])
     obtain ⟨q, hqp, hqd, hqm⟩ := lifts_and_degree_eq_and_monic this (hpm.map _)
     exact ⟨q, hqm, by rw [← eval_map, hqp, eval_map, hpt]⟩
   let N := q.support.sup (q.coeff · |>.natDegree)

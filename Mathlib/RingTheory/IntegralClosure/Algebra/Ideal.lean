@@ -7,16 +7,21 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrality over ideals
 
 ## Main results
-- `Polynomial.exists_monic_aeval_eq_zero_forall_mem_of_mem_map`:
+
+* `Polynomial.exists_monic_aeval_eq_zero_forall_mem_of_mem_map`:
   If `S` is an integral `R`-algebra, and `I` is an ideal of `R`,
   then any `x ∈ IS` is integral over `I`, i.e. it is a root
   of some monic polynomial in `R[X]` whose non-leading coefficients are in `I`.
 
-## Note
+## Implementation notes
+
 We actually prove something stronger, namely that the `Xⁿ⁻ⁱ`-th coefficient lives in `Iⁿ`.
 This is the definition that `x` is integral over `I` in https://stacks.math.columbia.edu/tag/00H2.
 -/
@@ -33,7 +38,7 @@ lemma coeff_mem_pow_of_mem_adjoin_C_mul_X {R : Type*} [CommRing R]
   induction hP using Algebra.adjoin_induction generalizing i with
   | mem x hx =>
     obtain ⟨r, hrI, rfl⟩ := hx
-    simp +contextual [coeff_X, apply_ite, hrI, @eq_comm _ 1]
+    simp +contextual [coeff_X, apply_ite, hrI]
   | algebraMap r => simp +contextual [coeff_C, apply_ite]
   | add x y hx hy _ _ => aesop
   | mul x y _ _ hx hy =>
