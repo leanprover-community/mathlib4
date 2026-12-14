@@ -53,7 +53,8 @@ theorem digits_eval {b : ℕ} {p : ℕ[X]} (hp : ∀ i, p.coeff i < b) :
   rw [List.getElem_eq_getD 0, ← coeff_ofCoeffList, ofCoeffList_reverse_coeffList]
   exact hp i
 
-theorem coeff_le_eval_one (p : ℕ[X]) (i : ℕ) : p.coeff i ≤ p.eval 1 := by
+theorem coeff_le_eval_one {R : Type*} [Semiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
+    (p : R[X]) (i : ℕ) : p.coeff i ≤ p.eval 1 := by
   by_cases hi : i ∈ p.support
   · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
   · simp [notMem_support_iff.mp hi]

@@ -44,11 +44,10 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
   match cert with
   | some (.rabin p) => ofExcept (← proveRabin p l hprim)
   | none =>
-    let smallPrimes := Primality.smallPrimes rabinSearchBound
     -- TODO: a prime that does not work can take all `n` rounds of Rabin's test to be rejected,
     -- where `n` is the degree. Testing coprimality in every round up to `n / 2` would reject it
     -- sooner, but would add unneeded tests for a prime that works.
-    for p in smallPrimes do
+    for p in Primality.smallPrimes rabinSearchBound do
       if let .ok pf ← proveRabin p l hprim then return pf
     throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound} \
       that does not divide its leading coefficient"
@@ -93,8 +92,8 @@ theorem eq_ofCoeffList_cons {p : ℤ[X]} {l : List ℤ} (a : ℤ) (h : p = ofCoe
 def certifyHorner (l : List ℤ) : (p : Q(ℤ[X])) × Q($p = ofCoeffList $l) :=
   match l with
   | [] => ⟨q(0), q(ofCoeffList_nil.symm)⟩
-  | a :: l =>
-    let ⟨p, h⟩ := certifyHorner l
+  | a :: t =>
+    let ⟨p, h⟩ := certifyHorner t
     ⟨q(C $a + X * $p), q(eq_ofCoeffList_cons $a $h)⟩
 
 /-- Proves `f = ofCoeffList l` with the `polynomial` tactic, for the coefficients `l` of `f`. -/
