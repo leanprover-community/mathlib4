@@ -362,7 +362,7 @@ instance forget_faithful : (forget X).Faithful where
 
 
 /--
-If `k.left` is an epimorphism, then `k` is an epimorphism. 
+If `k.left` is an epimorphism, then `k` is an epimorphism.
 In other words, `Over.forget X` reflects epimorphisms.
 The converse does not hold without additional assumptions on the underlying category, see
 `CategoryTheory.Over.epi_left_of_epi` (pushouts) and
