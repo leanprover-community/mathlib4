@@ -5,14 +5,19 @@ Authors: Neil Strickland
 -/
 module
 
-public import Mathlib.Tactic.Ring
 public import Mathlib.Data.PNat.Prime
+
+import Mathlib.Tactic.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Euclidean algorithm for ℕ
 
 This file sets up a version of the Euclidean algorithm that only works with natural numbers.
 Given `0 < a, b`, it computes the unique `(w, x, y, z, d)` such that the following identities hold:
+
 * `a = (w + x) d`
 * `b = (y + z) d`
 * `w * z = x * y + 1`
@@ -35,7 +40,6 @@ See `Nat.Xgcd` for a very similar algorithm allowing values in `ℤ`.
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -141,7 +145,7 @@ theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   let ⟨wp, x, y, zp, ap, bp⟩ := u
   constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
     simp only [← coe_inj, mul_coe, mk_coe] at *
-  · simp_all [← h]; ring
+  · simp [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,
       Nat.add_right_cancel_iff] at h
     rw [← h]; ring
@@ -421,8 +425,8 @@ theorem gcd_props :
   let hv : Prod.mk (w * d + x * ur.b : ℕ) (y * d + z * ur.b : ℕ) = ⟨a, b⟩ :=
     u.reduce_v.trans (XgcdType.start_v a b)
   rw [← hb, ← add_mul, ← add_mul, ← ha', ← hb'] at hv
-  have ha'' : (a : ℕ) = a' * d := (congr_arg Prod.fst hv).symm
-  have hb'' : (b : ℕ) = b' * d := (congr_arg Prod.snd hv).symm
+  have ha'' : (a : ℕ) = a' * d := congr($(hv).fst).symm
+  have hb'' : (b : ℕ) = b' * d := congr($(hv).snd).symm
   constructor
   · exact eq ha''
   constructor

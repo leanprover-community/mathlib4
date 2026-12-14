@@ -5,13 +5,17 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.DirectSum.LinearMap
 public import Mathlib.Algebra.Lie.InvariantForm
 public import Mathlib.Algebra.Lie.Weights.Cartan
 public import Mathlib.Algebra.Lie.Weights.Linear
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
-public import Mathlib.LinearAlgebra.PID
+
+import Mathlib.Algebra.DirectSum.LinearMap
+import Mathlib.LinearAlgebra.PID
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The trace and Killing forms of a Lie algebra.
@@ -66,9 +70,11 @@ lemma traceForm_isSymm : LinearMap.IsSymm (traceForm R L M) := ⟨LieModule.trac
 @[simp] lemma traceForm_flip : LinearMap.flip (traceForm R L M) = traceForm R L M :=
   Eq.symm <| LinearMap.ext₂ <| traceForm_comm R L M
 
-/-- The trace form of a Lie module is compatible with the action of the Lie algebra.
+/--
+The trace form of a Lie module is compatible with the action of the Lie algebra.
 
-See also `LieModule.traceForm_apply_lie_apply'`. -/
+See also `LieModule.traceForm_apply_lie_apply'`.
+-/
 lemma traceForm_apply_lie_apply (x y z : L) :
     traceForm R L M ⁅x, y⁆ z = traceForm R L M x ⁅y, z⁆ := by
   calc traceForm R L M ⁅x, y⁆ z
@@ -144,7 +150,7 @@ lemma traceForm_genWeightSpace_eq [Module.Free R M]
   have h₂ : χ x • d • χ y = d • (χ x * χ y) := by
     simpa [nsmul_eq_mul, smul_eq_mul] using mul_left_comm (χ x) d (χ y)
   have := traceForm_eq_zero_of_isNilpotent R L (shiftedGenWeightSpace R L M χ)
-  replace this := LinearMap.congr_fun (LinearMap.congr_fun this x) y
+  replace this := congr($this x y)
   rwa [LinearMap.zero_apply, LinearMap.zero_apply, traceForm_apply_apply,
     shiftedGenWeightSpace.toEnd_eq, shiftedGenWeightSpace.toEnd_eq,
     ← LinearEquiv.conj_comp, LinearMap.trace_conj', LinearMap.comp_sub, LinearMap.sub_comp,
@@ -367,9 +373,11 @@ end LieSubmodule
 
 section LieAlgebra
 
-/-- A finite, free (as an `R`-module) Lie algebra `L` carries a bilinear form on `L`.
+/--
+A finite, free (as an `R`-module) Lie algebra `L` carries a bilinear form on `L`.
 
-This is a specialisation of `LieModule.traceForm` to the adjoint representation of `L`. -/
+This is a specialisation of `LieModule.traceForm` to the adjoint representation of `L`.
+-/
 noncomputable abbrev killingForm : LinearMap.BilinForm R L := LieModule.traceForm R L L
 
 open LieAlgebra in

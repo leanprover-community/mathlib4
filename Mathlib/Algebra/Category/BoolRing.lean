@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Algebra.Ring.BooleanRing
 public import Mathlib.Order.Category.BoolAlg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Boolean rings
 
@@ -20,7 +23,6 @@ Finish the equivalence with `BoolAlg`.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -122,7 +124,7 @@ instance BoolAlg.hasForgetToBoolRing : HasForget₂ BoolAlg BoolRing where
 def boolRingCatEquivBoolAlg : BoolRing ≌ BoolAlg where
   functor := forget₂ BoolRing BoolAlg
   inverse := forget₂ BoolAlg BoolRing
-  unitIso := NatIso.ofComponents (fun X => BoolRing.Iso.mk <|
+  unitIso := NatIso.ofComponents (fun X => BoolRing.Iso.mk
     (RingEquiv.asBoolRingAsBoolAlg X).symm) fun {_ _} _ => rfl
   counitIso := NatIso.ofComponents (fun X => BoolAlg.Iso.mk <|
     OrderIso.asBoolAlgAsBoolRing X) fun {_ _} _ => rfl

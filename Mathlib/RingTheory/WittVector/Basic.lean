@@ -9,6 +9,9 @@ public import Mathlib.Algebra.MvPolynomial.Counit
 public import Mathlib.Algebra.MvPolynomial.Invertible
 public import Mathlib.RingTheory.WittVector.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Witt vectors
 
@@ -31,7 +34,7 @@ satisfy the axioms of a commutative ring.
 
 We use notation `𝕎 R`, entered `\bbW`, for the Witt vectors over `R`.
 
-## Implementation details
+## Implementation notes
 
 As we prove that the ghost components respect the ring operations, we face a number of repetitive
 proofs. To avoid duplicating code we factor these proofs into a custom tactic, only slightly more
@@ -40,21 +43,17 @@ in this file.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
-
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
 open MvPolynomial Function
 
-variable {p : ℕ} {R S : Type*} [CommRing R] [CommRing S]
-variable {α : Type*} {β : Type*}
+variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
@@ -66,19 +65,19 @@ namespace WittVector
 
 /-- `f : α → β` induces a map from `𝕎 α` to `𝕎 β` by applying `f` componentwise.
 If `f` is a ring homomorphism, then so is `f`, see `WittVector.map f`. -/
-def mapFun (f : α → β) : 𝕎 α → 𝕎 β := fun x => mk _ (f ∘ x.coeff)
+def mapFun (f : R → S) : 𝕎 R → 𝕎 S := fun x => mk _ (f ∘ x.coeff)
 
 namespace mapFun
 
-theorem injective (f : α → β) (hf : Injective f) : Injective (mapFun f : 𝕎 α → 𝕎 β) :=
-  fun _ _ h => ext fun n => hf (congr_arg (fun x => coeff x n) h :)
+theorem injective (f : R → S) (hf : Injective f) : Injective (mapFun f : 𝕎 R → 𝕎 S) :=
+  fun _ _ h => ext fun n => hf congr(coeff $h n)
 
-theorem surjective (f : α → β) (hf : Surjective f) : Surjective (mapFun f : 𝕎 α → 𝕎 β) := fun x =>
+theorem surjective (f : R → S) (hf : Surjective f) : Surjective (mapFun f : 𝕎 R → 𝕎 S) := fun x =>
   ⟨mk _ fun n => Classical.choose <| hf <| x.coeff n,
     by ext n; simp only [mapFun, coeff_mk, comp_apply, Classical.choose_spec (hf (x.coeff n))]⟩
 
 /-- Auxiliary tactic for showing that `mapFun` respects the ring operations. -/
-macro "map_fun_tac" : tactic => `(tactic| (
+local macro "map_fun_tac" : tactic => `(tactic| (
   -- TODO: the Lean 3 version of this tactic was more functional
   ext n
   simp only [mapFun, mk, comp_apply, zero_coeff, map_zero,
@@ -90,7 +89,6 @@ macro "map_fun_tac" : tactic => `(tactic| (
   ext ⟨i, k⟩ <;>
     fin_cases i <;> rfl))
 
-variable [Fact p.Prime]
 -- Porting note: using `(x y : 𝕎 R)` instead of `(x y : WittVector p R)` produced sorries.
 variable (f : R →+* S) (x y : WittVector p R)
 
@@ -147,7 +145,7 @@ elab "ghost_fun_tac " φ:term ", " fn:term : tactic => do
   simp only [wittZero, OfNat.ofNat, Zero.zero, wittOne, One.one,
     HAdd.hAdd, Add.add, HSub.hSub, Sub.sub, Neg.neg, HMul.hMul, Mul.mul, HPow.hPow, Pow.pow,
     wittNSMul, wittZSMul, HSMul.hSMul, SMul.smul]
-  simpa +unfoldPartialApp [WittVector.ghostFun, aeval_rename, aeval_bind₁,
+  simpa +unfoldPartialApp [WittVector.ghostFun, aeval_rename, comp_aeval_apply _ (aeval _),
     comp, uncurry, peval, eval] using! this
   )))
 
@@ -158,11 +156,10 @@ section GhostFun
 -- The following lemmas are not `@[simp]` because they will be bundled in `ghostMap` later on.
 
 @[local simp]
-theorem matrix_vecEmpty_coeff {R} (i j) :
-    @coeff p R (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
+theorem matrix_vecEmpty_coeff {R} [CommRing R] (i j) :
+    @coeff p _ R _ (Matrix.vecEmpty i) j = (Matrix.vecEmpty i : ℕ → R) j := by
   rcases i with ⟨_ | _ | _ | _ | i_val, ⟨⟩⟩
 
-variable [Fact p.Prime]
 variable (x y : WittVector p R)
 
 set_option backward.privateInPublic true in
@@ -216,18 +213,15 @@ private def ghostEquiv' [Invertible (p : R)] : 𝕎 R ≃ (ℕ → R) where
   left_inv := by
     intro x
     ext n
-    have := bind₁_wittPolynomial_xInTermsOfW p R n
+    have := aeval_wittPolynomial_xInTermsOfW p R n
     apply_fun aeval x.coeff at this
-    simpa +unfoldPartialApp only [aeval_bind₁, aeval_X, ghostFun,
+    simpa +unfoldPartialApp only [comp_aeval_apply, aeval_X, ghostFun,
       aeval_wittPolynomial]
   right_inv := by
     intro x
     ext n
-    have := bind₁_xInTermsOfW_wittPolynomial p R n
-    apply_fun aeval x at this
-    simpa only [aeval_bind₁, aeval_X, ghostFun, aeval_wittPolynomial]
-
-variable [Fact p.Prime]
+    simpa [ghostFun, aeval_wittPolynomial] using
+      congrArg (aeval x) (aeval_xInTermsOfW_wittPolynomial p R n)
 
 private local instance comm_ring_aux₁ : CommRing (𝕎 (MvPolynomial R ℚ)) :=
   (ghostEquiv' p (MvPolynomial R ℚ)).injective.commRing ghostFun ghostFun_zero ghostFun_one

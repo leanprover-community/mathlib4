@@ -5,11 +5,14 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
+public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Tactic.NormNum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Formal (multivariate) power series
@@ -23,36 +26,36 @@ We provide the natural inclusion from multivariate polynomials to multivariate f
 
 ## Main definitions
 
-- `MvPowerSeries.C`: constant power series
+* `MvPowerSeries.C`: constant power series
 
-- `MvPowerSeries.X`: the indeterminates
+* `MvPowerSeries.X`: the indeterminates
 
-- `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
+* `MvPowerSeries.coeff`, `MvPowerSeries.constantCoeff`:
   the coefficients of a `MvPowerSeries`, its constant coefficient
 
-- `MvPowerSeries.monomial`: the monomials
+* `MvPowerSeries.monomial`: the monomials
 
-- `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
+* `MvPowerSeries.coeff_mul`: computes the coefficients of the product of two `MvPowerSeries`
 
-- `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
+* `MvPowerSeries.coeff_prod` : computes the coefficients of products of `MvPowerSeries`
 
-- `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
+* `MvPowerSeries.coeff_pow` : computes the coefficients of powers of a `MvPowerSeries`
 
-- `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
+* `MvPowerSeries.coeff_eq_zero_of_constantCoeff_nilpotent`: if the constant coefficient
   of a `MvPowerSeries` is nilpotent, then some coefficients of its powers are automatically zero
 
-- `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
+* `MvPowerSeries.map`: apply a `RingHom` to the coefficients of a `MvPowerSeries` (as a `RingHom`).
 
-- `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
+* `MvPowerSeries.X_pow_dvd_iff`, `MvPowerSeries.X_dvd_iff`: equivalent
   conditions for (a power of) an indeterminate to divide a `MvPowerSeries`
 
-- `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
-
+* `MvPolynomial.toMvPowerSeries`: the canonical coercion from `MvPolynomial` to `MvPowerSeries`
 
 ## Note
 
 This file sets up the (semi)ring structure on multivariate power series:
 additional results are in:
+
 * `Mathlib/RingTheory/MvPowerSeries/Inverse.lean` : invertibility,
   formal power series over a local ring form a local ring;
 * `Mathlib/RingTheory/MvPowerSeries/Trunc.lean`: truncation of power series.
@@ -71,11 +74,9 @@ Unfortunately there is not yet enough API to show that they are the completion
 of the ring of multivariate polynomials. However, we provide most of the infrastructure
 that is needed to do this. Once I-adic completion (topological or algebraic) is available
 it should not be hard to fill in the details.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -154,7 +155,7 @@ theorem monomial_def [DecidableEq σ] (n : σ →₀ ℕ) :
     monomial n = LinearMap.single R (fun _ ↦ R) n := by
   rw [monomial]
   -- unify the `Decidable` arguments
-  convert! rfl
+  convert rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem coeff_monomial [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
@@ -358,7 +359,7 @@ theorem coeff_C_of_ne_zero {n : σ →₀ ℕ} (h : n ≠ 0) (a : R) : coeff n (
 @[simp]
 theorem coeff_add_single_C {m : ℕ} [NeZero m] {n : σ →₀ ℕ} (a : R) (i : σ) :
     coeff (n + single i m) (C a) = 0 :=
-  coeff_C_of_ne_zero (fun H ↦ by simpa [NeZero.ne] using congr($(H) i)) a
+  coeff_C_of_ne_zero (fun H ↦ by simpa [NeZero.ne] using congr($H i)) a
 
 @[grind inj]
 theorem C_injective : Function.Injective (C : R → MvPowerSeries σ R) := by
@@ -490,7 +491,7 @@ theorem X_inj [Nontrivial R] {s t : σ} : (X s : MvPowerSeries σ R) = X t ↔ s
   ⟨by
     classical
     intro h
-    replace h := congr_arg (coeff (single s 1)) h
+    replace h := congr(coeff (single s 1) $h)
     rw [coeff_X, ite_eq_left rfl, coeff_X] at h
     split_ifs at h with H
     · rw [Finsupp.single_eq_single_iff] at H
@@ -613,7 +614,7 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     dsimp at h
     subst i
     rw [mem_antidiagonal] at hij
-    rw [← hij, Finsupp.add_apply, Finsupp.single_eq_same]
+    rw [← hij, add_apply, Finsupp.single_eq_same]
     exact Nat.le_add_right n _
   · intro h
     refine ⟨fun m => coeff (m + single s n) φ, ?_⟩
@@ -621,7 +622,7 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
     by_cases H : m - single s n + single s n = m
     · rw [coeff_mul, Finset.sum_eq_single (single s n, m - single s n)]
       · rw [coeff_X_pow, ite_eq_left rfl, one_mul]
-        simpa using! congr_arg (fun m : σ →₀ ℕ => coeff m φ) H.symm
+        simpa using! congr(coeff $H.symm φ)
       · rintro ⟨i, j⟩ hij hne
         rw [mem_antidiagonal] at hij
         rw [coeff_X_pow]
@@ -646,7 +647,8 @@ theorem X_pow_dvd_iff {s : σ} {n : ℕ} {φ : MvPowerSeries σ R} :
           apply H
           rw [← hij, hi]
           ext
-          rw [coe_add, coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left, add_comm]
+          rw [FunLike.coe_add, FunLike.coe_add, Pi.add_apply, Pi.add_apply, add_tsub_cancel_left,
+            add_comm]
         · exact zero_mul _
       · contrapose! H
         ext t
@@ -703,7 +705,7 @@ theorem coeff_prod [DecidableEq ι] [DecidableEq σ]
         Prod.forall, Prod.mk.injEq]
       rintro u v rfl u' v' huv h k - l - hkl
       obtain rfl : u' = u := by
-        simpa only [Finsupp.coe_update, Function.update_self] using DFunLike.congr_fun hkl a
+        simpa only [Finsupp.coe_update, Function.update_self] using congr($hkl a)
       simp only [add_right_inj] at huv
       exact h rfl huv.symm
 
@@ -730,7 +732,7 @@ theorem monomial_pow (m : σ →₀ ℕ) (a : R) (n : ℕ) :
 
 /-- Vanishing of coefficients of powers of multivariate power series
 when the constant coefficient is nilpotent
-[N. Bourbaki, *Algebra II*, Chapter 4, §4, n°2, proposition 3][bourbaki1981] -/
+{cite "bourbaki1981"}[N. Bourbaki, _Algebra II_, Chapter 4, §4, n°2, proposition 3] -/
 theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : ℕ}
     (hf : constantCoeff f ^ m = 0) {d : σ →₀ ℕ} {n : ℕ} (hn : m + degree d ≤ n) :
     coeff d (f ^ n) = 0 := by
@@ -759,7 +761,7 @@ theorem coeff_eq_zero_of_constantCoeff_nilpotent {f : MvPowerSeries σ R} {m : �
   simp only [add_comm m, Nat.add_le_add_iff_right, ← hk.1,
     ← sum_sdiff (hs), sum_eq_zero (s := s) hs'', add_zero]
   rw [← hs_def]
-  convert! Finset.card_nsmul_le_sum (range n \ s) (fun x ↦ degree (k x)) 1 _
+  convert Finset.card_nsmul_le_sum (range n \ s) (fun x ↦ degree (k x)) 1 _
   · simp only [smul_eq_mul, mul_one]
   · simp only [degree_eq_weight_one, map_sum]
   · simp only [hs_def, mem_filter, mem_sdiff, mem_range, not_and, and_imp]
@@ -816,7 +818,6 @@ instance [Nonempty σ] [Nontrivial R] : Nontrivial (Subalgebra R (MvPowerSeries 
       simp [algebraMap_apply, coeff_C]⟩⟩
 
 end Algebra
-
 
 end MvPowerSeries
 

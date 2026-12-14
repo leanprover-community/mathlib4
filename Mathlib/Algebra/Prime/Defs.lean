@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Irreducible.Defs
 public import Mathlib.Algebra.GroupWithZero.Divisibility
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Prime elements
 
@@ -38,7 +41,7 @@ section Prime
 
 variable [CommMonoidWithZero M]
 
-/-- An element `p` of a commutative monoid with zero (e.g., a ring) is called *prime*,
+/-- An element `p` of a commutative monoid with zero (e.g., a ring) is called _prime_,
 if it's not zero, not a unit, and `p ∣ a * b → p ∣ a ∨ p ∣ b` for all `a`, `b`. -/
 def Prime (p : M) : Prop :=
   p ≠ 0 ∧ ¬IsUnit p ∧ ∀ a b, p ∣ a * b → p ∣ a ∨ p ∣ b
@@ -110,6 +113,13 @@ theorem Irreducible.not_dvd_one [CommMonoid M] {p : M} (hp : Irreducible p) : ¬
 theorem Irreducible.not_dvd_unit [CommMonoid M] {p : M} (u : Mˣ) (hp : Irreducible p) :
     ¬ p ∣ u :=
   hp.not_dvd_isUnit u.isUnit
+
+theorem Irreducible.isUnit_of_mul_self_dvd [CommMonoid M] {p a : M} (hp : Irreducible p)
+    (ha : a * a ∣ p) : IsUnit a := by
+  obtain ⟨b, hb⟩ := ha
+  obtain h | h := hp.isUnit_or_isUnit (mul_assoc a a b ▸ hb)
+  · exact h
+  · exact isUnit_of_mul_isUnit_left h
 
 @[simp]
 theorem not_irreducible_zero [MonoidWithZero M] : ¬Irreducible (0 : M)

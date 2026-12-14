@@ -5,23 +5,20 @@ Authors: Adam Topaz, Junyan Xu, Jack McKoen
 -/
 module
 
-public import Mathlib.RingTheory.Valuation.ValuationRing
-public import Mathlib.RingTheory.Localization.AsSubring
-public import Mathlib.Algebra.Algebra.Subalgebra.Tower
-public import Mathlib.Algebra.Ring.Subring.Pointwise
 public import Mathlib.Algebra.Ring.Action.Field
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Mathlib.RingTheory.KrullDimension.Basic
+public import Mathlib.Algebra.Ring.Subring.Pointwise
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.Valuation.ValuationRing
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # Valuation subrings of a field
 
 ## Projects
 
 The order structure on `ValuationSubring K`.
-
 -/
 
 @[expose] public section
@@ -32,7 +29,8 @@ noncomputable section
 
 variable (K : Type u) [Field K]
 
-/-- A valuation subring of a field `K` is a subring `A` such that for every `x : K`,
+/--
+A valuation subring of a field `K` is a subring `A` such that for every `x : K`,
 either `x ∈ A` or `x⁻¹ ∈ A`.
 
 This is equivalent to being maximal in the domination order
@@ -53,7 +51,7 @@ instance : SetLike (ValuationSubring K) K where
     replace h := SetLike.coe_injective h
     congr
 
-instance : PartialOrder (ValuationSubring K) := .ofSetLike (ValuationSubring K) K
+instance : PartialOrder (ValuationSubring K) := .ofSetLike (ValuationSubring K)
 
 theorem mem_carrier (x : K) : x ∈ A.carrier ↔ x ∈ A := Iff.refl _
 
@@ -85,15 +83,23 @@ instance : SubringClass (ValuationSubring K) K where
 theorem toSubring_injective : Function.Injective (toSubring : ValuationSubring K → Subring K) :=
   fun x y h => by cases x; cases y; congr
 
+@[simp]
+theorem toSubring_inj {A B : ValuationSubring K} : A.toSubring = B.toSubring ↔ A = B :=
+  toSubring_injective.eq_iff
+
 instance : CommRing A := inferInstanceAs <| CommRing A.toSubring
 
 instance : IsDomain A := inferInstanceAs <| IsDomain A.toSubring
 
 instance : Top (ValuationSubring K) :=
-  Top.mk <| { (⊤ : Subring K) with mem_or_inv_mem' := fun _ => Or.inl trivial }
+  Top.mk { (⊤ : Subring K) with mem_or_inv_mem' := fun _ => Or.inl trivial }
 
 @[simp]
 theorem toSubring_top : (⊤ : ValuationSubring K).toSubring = ⊤ := rfl
+
+@[simp]
+theorem toSubring_eq_top {A : ValuationSubring K} : A.toSubring = ⊤ ↔ A = ⊤ :=
+  toSubring_injective.eq_iff' toSubring_top
 
 @[simp]
 theorem mem_top (x : K) : x ∈ (⊤ : ValuationSubring K) :=
@@ -158,7 +164,7 @@ instance : IsFractionRing A K where
     rcases A.mem_or_inv_mem z with hh | hh
     · use (⟨z, hh⟩, 1); simp
     · refine ⟨⟨1, ⟨⟨_, hh⟩, ?_⟩⟩, mul_inv_cancel₀ h⟩
-      exact mem_nonZeroDivisors_iff_ne_zero.2 fun c => h (inv_eq_zero.mp (congr_arg Subtype.val c))
+      exact mem_nonZeroDivisors_iff_ne_zero.2 fun c => h (inv_eq_zero.mp congr($(c).val))
   exists_of_eq {a b} h := ⟨1, by ext; simpa using h⟩
 
 /-- The value group of the valuation associated to `A`. Note: it is actually a group with zero. -/
@@ -177,7 +183,7 @@ theorem valuation_le_one (a : A) : A.valuation a ≤ 1 :=
 
 theorem mem_of_valuation_le_one (x : K) (h : A.valuation x ≤ 1) : x ∈ A :=
   let ⟨a, ha⟩ := (ValuationRing.mem_integer_iff A K x).1 h
-  ha ▸ a.2
+  ha ▸ a.property
 
 @[simp]
 theorem valuation_le_one_iff (x : K) : A.valuation x ≤ 1 ↔ x ∈ A :=
@@ -240,7 +246,7 @@ section Order
 
 instance : SemilatticeSup (ValuationSubring K) :=
   { (inferInstance : PartialOrder (ValuationSubring K)) with
-    sup := fun R S => ofLE R (R.toSubring ⊔ S.toSubring) <| le_sup_left
+    sup := fun R S => ofLE R (R.toSubring ⊔ S.toSubring) le_sup_left
     le_sup_left := fun R S _ hx => (le_sup_left : R.toSubring ≤ R.toSubring ⊔ S.toSubring) hx
     le_sup_right := fun R S _ hx => (le_sup_right : S.toSubring ≤ R.toSubring ⊔ S.toSubring) hx
     sup_le := fun R S T hR hT _ hx => (sup_le hR hT : R.toSubring ⊔ S.toSubring ≤ T.toSubring) hx }
@@ -338,7 +344,7 @@ theorem idealOfLE_ofPrime (A : ValuationSubring K) (P : Ideal A) [P.IsPrime] :
 theorem ofPrime_idealOfLE (R S : ValuationSubring K) (h : R ≤ S) :
     ofPrime R (idealOfLE R S h) = S := by
   ext x; constructor
-  · rintro ⟨a, r, hr, rfl⟩; apply mul_mem; · exact h a.2
+  · rintro ⟨a, r, hr, rfl⟩; apply mul_mem; · exact h a.property
     · rw [← valuation_le_one_iff, map_inv₀, ← inv_one, inv_le_inv₀]
       · exact not_lt.1 ((not_iff_not.2 <| valuation_lt_one_iff S _).1 hr)
       · simpa [Valuation.pos_iff] using fun hr₀ ↦ hr₀ ▸ hr <| Ideal.zero_mem (R.idealOfLE S h)
@@ -375,15 +381,15 @@ theorem idealOfLE_le_of_le (R S : ValuationSubring K) (hR : A ≤ R) (hS : A ≤
 
 /-- The equivalence between coarsenings of a valuation ring and its prime ideals. -/
 @[simps apply]
-def primeSpectrumEquiv : PrimeSpectrum A ≃ {S // A ≤ S} where
+def primeSpectrumEquiv : PrimeSpectrum A ≃ Set.Ici A where
   toFun P := ⟨ofPrime A P.asIdeal, le_ofPrime _ _⟩
-  invFun S := ⟨idealOfLE _ S S.2, inferInstance⟩
+  invFun S := ⟨idealOfLE _ S (Set.mem_Ici.1 S.property), inferInstance⟩
   left_inv P := by ext1; simp
   right_inv S := by ext1; simp
 
 /-- An ordered variant of `primeSpectrumEquiv`. -/
 @[simps!]
-def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
+def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o Set.Ici A :=
   { OrderDual.ofDual.trans (primeSpectrumEquiv A) with
     map_rel_iff' {a b} :=
       ⟨a.rec <| fun a => b.rec <| fun b => fun h => by
@@ -391,15 +397,15 @@ def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
           (le_ofPrime A (PrimeSpectrum.asIdeal _)) h,
       fun h => by apply ofPrime_le_of_le; exact h⟩ }
 
-instance le_total_ideal : @Std.Total {S // A ≤ S} (· ≤ ·) := by
+instance le_total_ideal : @Std.Total (Set.Ici A) (· ≤ ·) := by
   classical
-  let _ : @Std.Total (PrimeSpectrum A) (· ≤ ·) := ⟨fun ⟨x, _⟩ ⟨y, _⟩ => LE.total.total x y⟩
+  let _ : @Std.Total (PrimeSpectrum A) (· ≤ ·) := ⟨fun ⟨x, _⟩ ⟨y, _⟩ => le_total x y⟩
   exact (primeSpectrumOrderEquiv A).symm.toRelEmbedding.total
 
 open scoped Classical in
-instance linearOrderOverring : LinearOrder {S // A ≤ S} where
-  le_total := (le_total_ideal A).1
-  max_def a b := congr_fun₂ sup_eq_maxDefault a b
+instance linearOrderOverring : LinearOrder (Set.Ici A) where
+  le_total := (le_total_ideal A).total
+  max_def a b := congr($sup_eq_maxDefault a b)
   toDecidableLE := _
 
 section
@@ -411,7 +417,7 @@ theorem eq_self_or_eq_top_of_le (hle : A ≤ B) : A = B ∨ B = ⊤ := by
   obtain h | h := IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (A.primeSpectrumEquiv.symm ⟨B, hle⟩)
   all_goals
     replace h := congr(primeSpectrumEquiv A $h)
-    simp_all
+    simp_all [Subtype.ext_iff]
 
 theorem eq_of_le_of_ne_top (hle : A ≤ B) (hTop : B ≠ ⊤) : A = B := by
   obtain h | h := eq_self_or_eq_top_of_le hle <;> simp_all
@@ -596,7 +602,8 @@ def nonunitsOrderEmbedding : ValuationSubring K ↪o (NonUnitalSubring K)ᵒᵈ 
 
 variable {A}
 
-/-- The elements of `A.nonunits` are those of the maximal ideal of `A` after coercion to `K`.
+/--
+The elements of `A.nonunits` are those of the maximal ideal of `A` after coercion to `K`.
 
 See also `mem_nonunits_iff_exists_mem_maximalIdeal`, which gets rid of the coercion to `K`,
 at the expense of a more complicated right-hand side.
@@ -610,7 +617,8 @@ theorem nonunits_le : A.nonunits ≤ A.toNonUnitalSubring := fun _a ha =>
 theorem nonunits_subset : (A.nonunits : Set K) ⊆ A :=
   nonunits_le
 
-/-- The elements of `A.nonunits` are those of the maximal ideal of `A`.
+/--
+The elements of `A.nonunits` are those of the maximal ideal of `A`.
 
 See also `coe_mem_nonunits_iff`, which has a simpler right-hand side but requires the element
 to be in `A` already.
@@ -700,8 +708,8 @@ the units of `A` to the units of the residue field of `A`. -/
 def principalUnitGroupEquiv :
     A.principalUnitGroup ≃* (Units.map (IsLocalRing.residue A).toMonoidHom).ker where
   toFun x :=
-    ⟨A.unitGroupMulEquiv ⟨_, A.principal_units_le_units x.2⟩,
-      A.coe_mem_principalUnitGroup_iff.1 x.2⟩
+    ⟨A.unitGroupMulEquiv ⟨_, A.principal_units_le_units x.property⟩,
+      A.coe_mem_principalUnitGroup_iff.1 x.property⟩
   invFun := fun ⟨x, hx⟩ ↦
     ⟨A.unitGroupMulEquiv.symm x, by
       rw [A.coe_mem_principalUnitGroup_iff]
@@ -720,7 +728,7 @@ theorem principalUnitGroup_symm_apply (a : (Units.map (IsLocalRing.residue A).to
 
 /-- The canonical map from the unit group of `A` to the units of the residue field of `A`. -/
 def unitGroupToResidueFieldUnits : A.unitGroup →* (IsLocalRing.ResidueField A)ˣ :=
-  MonoidHom.comp (Units.map <| (Ideal.Quotient.mk _).toMonoidHom) A.unitGroupMulEquiv.toMonoidHom
+  MonoidHom.comp (Units.map (Ideal.Quotient.mk _).toMonoidHom) A.unitGroupMulEquiv.toMonoidHom
 
 @[simp]
 theorem coe_unitGroupToResidueFieldUnits_apply (x : A.unitGroup) :
@@ -772,16 +780,17 @@ The lemmas in this section are copied from the file `Mathlib/Algebra/Ring/Subrin
 try to keep these in sync.
 -/
 
-
 section PointwiseActions
 
 open scoped Pointwise
 
 variable {G : Type*} [Group G] [MulSemiringAction G K]
 
-/-- The action on a valuation subring corresponding to applying the action to every element.
+/--
+The action on a valuation subring corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 def pointwiseHasSMul : SMul G (ValuationSubring K) where
   smul g S := -- TODO: if we add `ValuationSubring.map` at a later date, we should use it here
@@ -801,11 +810,13 @@ theorem coe_pointwise_smul (g : G) (S : ValuationSubring K) : ↑(g • S) = g �
 theorem pointwise_smul_toSubring (g : G) (S : ValuationSubring K) :
     (g • S).toSubring = g • S.toSubring := rfl
 
-/-- The action on a valuation subring corresponding to applying the action to every element.
+/--
+The action on a valuation subring corresponding to applying the action to every element.
 
 This is available as an instance in the `Pointwise` locale.
 
-This is a stronger version of `ValuationSubring.pointwiseSMul`. -/
+This is a stronger version of `ValuationSubring.pointwiseSMul`.
+-/
 @[instance_reducible]
 def pointwiseMulAction : MulAction G (ValuationSubring K) :=
   toSubring_injective.mulAction toSubring pointwise_smul_toSubring
@@ -870,6 +881,40 @@ theorem comap_comap (A : ValuationSubring J) (g : L →+* J) (f : K →+* L) :
 
 end
 
+section IsTrivialOn
+
+variable {k : Type*} [CommSemiring k] [Algebra k K]
+
+theorem algebraMap_mem_of_isTrivialOn [A.valuation.IsTrivialOn k] (a : k) :
+    algebraMap k K a ∈ A :=
+  (A.valuation_le_one_iff _).mp (Valuation.IsTrivialOn.valuation_algebraMap_le_one A.valuation a)
+
+theorem smul_mem_of_isTrivialOn [A.valuation.IsTrivialOn k] (c : k) {x : K} (hx : x ∈ A) :
+    c • x ∈ A := by
+  rw [Algebra.smul_def]
+  exact A.mul_mem _ _ (A.algebraMap_mem_of_isTrivialOn c) hx
+
+/-- If `A.valuation` is trivial on `k`, then the image of `k` under `algebraMap k K` lies in `A`,
+turning `A` into a `k`-algebra. The scalar action is the restriction of the action of `k` on `K`. -/
+instance algebraOfIsTrivialOn [A.valuation.IsTrivialOn k] : Algebra k A where
+  smul c x      := ⟨c • (x : K), A.smul_mem_of_isTrivialOn c x.property⟩
+  algebraMap    := (algebraMap k K).codRestrict A A.algebraMap_mem_of_isTrivialOn
+  commutes' _ _ := Subtype.ext <| Algebra.commutes ..
+  smul_def' _ _ := Subtype.ext <| Algebra.smul_def ..
+
+@[simp, norm_cast]
+theorem coe_algebraMap_of_isTrivialOn [A.valuation.IsTrivialOn k] (c : k) :
+    (algebraMap k A c : K) = algebraMap k K c := rfl
+
+@[simp, norm_cast]
+theorem coe_smul_of_isTrivialOn [A.valuation.IsTrivialOn k] (c : k) (x : A) :
+    ((c • x : A) : K) = c • (x : K) := rfl
+
+instance isScalarTowerOfIsTrivialOn [A.valuation.IsTrivialOn k] : IsScalarTower k A K :=
+  IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+
+end IsTrivialOn
+
 end ValuationSubring
 
 namespace Valuation
@@ -882,5 +927,11 @@ theorem mem_unitGroup_iff : x ∈ v.valuationSubring.unitGroup ↔ v x = 1 :=
 theorem mem_maximalIdeal_iff {a : v.valuationSubring} :
     a ∈ IsLocalRing.maximalIdeal (v.valuationSubring) ↔ v a < 1 :=
   Integer.not_isUnit_iff_valuation_lt_one
+
+/-- If `v : Valuation K Γ` is trivial on `A`, then so is the valuation of its valuation subring. -/
+instance isTrivialOn_valuationSubring_valuation (A : Type*) [CommSemiring A] [Algebra A K]
+    (v : Valuation K Γ) [IsTrivialOn A v] :
+    IsTrivialOn A v.valuationSubring.valuation :=
+  v.isEquiv_valuation_valuationSubring.isTrivialOn inferInstance
 
 end Valuation
