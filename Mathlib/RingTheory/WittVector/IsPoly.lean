@@ -212,7 +212,7 @@ instance comp {g f} [hg : IsPoly p g] [hf : IsPoly p f] :
 end IsPoly
 
 /-- A binary function `f : Π R, 𝕎 R → 𝕎 R → 𝕎 R` on Witt vectors
-is said to be *polynomial* if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
+is said to be _polynomial_ if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
 coefficient of `f x y` is given by evaluating `φₙ` at the coefficients of `x` and `y`.
 
 See also `WittVector.IsPoly` for the unary variant.

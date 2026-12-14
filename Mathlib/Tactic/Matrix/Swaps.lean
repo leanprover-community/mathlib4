@@ -10,6 +10,9 @@ public import Mathlib.Data.Fin.Tuple.Reflection  -- shake: keep (Qq dependency)
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.LinearAlgebra.Matrix.Defs  -- shake: keep (Qq dependency)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Permutations from lists of swaps
 

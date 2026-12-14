@@ -28,7 +28,7 @@ In addition we provide a class `TietzeExtension` encoding the idea that a topolo
 satisfies the Tietze extension theorem. This allows us to get a version of the Tietze extension
 theorem that simultaneously applies to `ℝ`, `ℝ × ℝ`, `ℂ`, `ι → ℝ`, `ℝ≥0` et cetera. At some point
 in the future, it may be desirable to provide instead a more general approach via
-*absolute retracts*, but the current implementation covers the most common use cases easily.
+_absolute retracts_, but the current implementation covers the most common use cases easily.
 
 ## Implementation notes
 
@@ -96,7 +96,7 @@ theorem ContinuousMap.exists_extension' (he : IsClosedEmbedding e) (f : C(X₁, 
 satisfy `[TietzeExtension t]`. For example, `Metric.ball` in `ℝ` only satisfies it when
 the radius is strictly positive, so finding this as an instance will fail.
 
-Instead, it is intended to be used as a constructor for theorems about sets which *do* satisfy
+Instead, it is intended to be used as a constructor for theorems about sets which _do_ satisfy
 `[TietzeExtension t]` under some hypotheses. -/
 theorem ContinuousMap.exists_forall_mem_restrict_eq (hs : IsClosed s)
     {Y : Type v} [TopologicalSpace Y] (f : C(s, Y))
@@ -109,7 +109,7 @@ theorem ContinuousMap.exists_forall_mem_restrict_eq (hs : IsClosed s)
 satisfy `[TietzeExtension t]`. For example, `Metric.ball` in `ℝ` only satisfies it when
 the radius is strictly positive, so finding this as an instance will fail.
 
-Instead, it is intended to be used as a constructor for theorems about sets which *do* satisfy
+Instead, it is intended to be used as a constructor for theorems about sets which _do_ satisfy
 `[TietzeExtension t]` under some hypotheses. -/
 theorem ContinuousMap.exists_extension_forall_mem (he : IsClosedEmbedding e)
     {Y : Type v} [TopologicalSpace Y] (f : C(X₁, Y))

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Multiply preprimitive actions
 
 Let `G` be a group acting on a type `α`.

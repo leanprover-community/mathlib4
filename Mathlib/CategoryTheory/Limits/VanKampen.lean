@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.StrictInitial
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Universal colimits and van Kampen colimits
 
@@ -26,7 +29,7 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 ## References
 
 - https://ncatlab.org/nlab/show/van+Kampen+colimit
-- [Stephen Lack and Paweł Sobociński, Adhesive Categories][adhesive2004]
+- {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 
 @[expose] public section

@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Monotone
 public import Mathlib.Order.Cover
 public import Mathlib.Order.LatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Modular Lattices
 
@@ -45,7 +48,7 @@ We define (semi)modularity typeclasses as Prop-valued mixins.
 
 ## References
 
-* [Manfred Stern, *Semimodular lattices. Theory and applications*][stern2009]
+* {cite "stern2009"}[Manfred Stern, _Semimodular lattices. Theory and applications_]
 * [Wikipedia, Modular Lattice](https://en.wikipedia.org/wiki/Modular_lattice)
 
 ## TODO

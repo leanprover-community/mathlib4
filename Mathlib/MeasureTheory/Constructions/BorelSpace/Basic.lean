@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Topology.GDelta.MetrizableSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Borel (measurable) space
 
@@ -186,6 +189,10 @@ instance (priority := 100) BorelSpace.opensMeasurable {α : Type*} [TopologicalS
 
 instance Subtype.borelSpace {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [hα : BorelSpace α] (p : α → Prop) : BorelSpace (Subtype p) :=
+  ⟨by borelize α; symm; apply borel_comap⟩
+
+instance Nonneg.borelSpace {α : Type*} [Zero α] [LE α] [TopologicalSpace α] [MeasurableSpace α]
+    [hα : BorelSpace α] : BorelSpace (Nonneg α) :=
   ⟨by borelize α; symm; apply borel_comap⟩
 
 instance Countable.instBorelSpace [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
@@ -727,10 +734,10 @@ instance Real.borelSpace : BorelSpace ℝ :=
   ⟨rfl⟩
 
 instance NNReal.measurableSpace : MeasurableSpace ℝ≥0 :=
-  inferInstanceAs <| MeasurableSpace (Subtype _)
+  inferInstanceAs <| MeasurableSpace (Nonneg ℝ)
 
 instance NNReal.borelSpace : BorelSpace ℝ≥0 :=
-  inferInstanceAs <| BorelSpace (Subtype _)
+  inferInstanceAs <| BorelSpace (Nonneg ℝ)
 
 instance ENNReal.measurableSpace : MeasurableSpace ℝ≥0∞ :=
   borel ℝ≥0∞

@@ -10,6 +10,9 @@ public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Monotonicity.Attr
 public import Mathlib.Tactic.SetLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclass for types with a set-like extensionality property
 
@@ -102,7 +105,7 @@ If you declare an unbundled subclass of `SetLike`, for example:
 class MulMemClass (S : Type*) (M : Type*) [Mul M] [SetLike S M] where
   ...
 ```
-Then you should *not* repeat the `outParam` declaration so `SetLike` will supply the value instead.
+Then you should _not_ repeat the `outParam` declaration so `SetLike` will supply the value instead.
 This ensures your subclass will not have issues with synthesis of the `[Mul M]` parameter starting
 before the value of `M` is known.
 -/

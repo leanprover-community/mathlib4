@@ -50,8 +50,8 @@ that for all `a, b : α` where `a ≤ b`, the equations `x ⊔ a = b` and `x ⊓
 ## References
 
 * <https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations>
-* [*Postulates for Boolean Algebras and Generalized Boolean Algebras*, M.H. Stone][Stone1935]
-* [*Lattice Theory: Foundation*, George Grätzer][Gratzer2011]
+* [_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone][Stone1935]
+* [_Lattice Theory: Foundation_, George Grätzer][Gratzer2011]
 
 ## Tags
 

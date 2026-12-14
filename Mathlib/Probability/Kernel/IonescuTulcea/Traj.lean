@@ -17,7 +17,7 @@ import Mathlib.Probability.Kernel.SetIntegral
 /-!
 # Ionescu-Tulcea theorem
 
-This file proves the *Ionescu-Tulcea theorem*. The idea of the statement is as follows:
+This file proves the _Ionescu-Tulcea theorem_. The idea of the statement is as follows:
 consider a family of kernels `κ : (n : ℕ) → Kernel (Π i : Iic n, X i) (X (n + 1))`.
 One can interpret `κ n` as a kernel which takes as an input the trajectory of a point started in
 `X 0` and moving `X 0 → X 1 → X 2 → ... → X n` and which outputs the distribution of the next
@@ -72,9 +72,9 @@ family of measures using `inducedFamily` and `partialTraj κ a`. Then we build a
 ## References
 
 We follow the proof of Theorem 8.24 in
-[O. Kallenberg, *Foundations of Modern Probability*][kallenberg2021]. For a more detailed proof
+[O. Kallenberg, _Foundations of Modern Probability_][kallenberg2021]. For a more detailed proof
 in the case of constant kernels (i.e. measures),
-see Proposition 10.6.1 in [D. L. Cohn, *Measure Theory*][cohn2013measure].
+see Proposition 10.6.1 in [D. L. Cohn, _Measure Theory_][cohn2013measure].
 
 ## Tags
 
@@ -509,7 +509,7 @@ theorem measurable_trajFun (a : ℕ) : Measurable (trajFun κ a) := by
     simpa [measure_compl mt (measure_ne_top _ _)] using Measurable.const_sub ht _
   · simpa [measure_iUnion disf mf] using Measurable.tsum hf
 
-/-- *Ionescu-Tulcea Theorem* : Given a family of kernels `κ n` taking variables in `Iic n` with
+/-- _Ionescu-Tulcea Theorem_ : Given a family of kernels `κ n` taking variables in `Iic n` with
 value in `X (n + 1)`, the kernel `traj κ a` takes a variable `x` depending on the
 variables `i ≤ a` and associates to it a kernel on trajectories depending on all variables,
 where the entries with index `≤ a` are those of `x`, and then one follows iteratively the
