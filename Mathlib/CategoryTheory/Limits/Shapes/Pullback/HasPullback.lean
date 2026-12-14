@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # HasPullback
 
@@ -18,7 +21,6 @@ pullbacks.
 
 * `HasPullback f g`: this is an abbreviation for `HasLimit (cospan f g)`, and is a typeclass used to
   express the fact that a given pair of morphisms has a pullback.
-
 * `HasPullbacks`: expresses the fact that `C` admits all pullbacks, it is implemented as an
   abbreviation for `HasLimitsOfShape WalkingCospan C`
 
@@ -53,13 +55,11 @@ pullbacks.
 
 * The following API is available for using the universal property of `pullback f g`:
   `lift`, `lift_fst`, `lift_snd`, `lift'`, `hom_ext` (for uniqueness).
-
 * `pullback.map` is the induced map between pullbacks `W ×ₛ X ⟶ Y ×ₜ Z` given pointwise
   (compatible) maps `W ⟶ Y`, `X ⟶ Z` and `S ⟶ T`.
 
 * `pullbackComparison`: Given a functor `G`, this is the natural morphism
   `G.obj (pullback f g) ⟶ pullback (G.map f) (G.map g)`
-
 * `pullbackSymmetry` provides the natural isomorphism `pullback f g ≅ pullback g f`
 
 (The dual results for pushouts are also available)

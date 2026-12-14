@@ -98,14 +98,10 @@ theorem coe_mk (e : PartialEquiv X Y) (h₁ h₂ h₃ h₄) :
     (OpenPartialHomeomorph.mk (.mk e h₁ h₂) h₃ h₄ : X → Y) = e :=
   rfl
 
-@[deprecated (since := "2026-05-20")] alias mk_coe := coe_mk
-
 @[simp, mfld_simps]
 theorem coe_mk_symm (e : PartialEquiv X Y) (h₁ h₂ h₃ h₄) :
     ((OpenPartialHomeomorph.mk (.mk e h₁ h₂) h₃ h₄).symm : Y → X) = e.symm :=
   rfl
-
-@[deprecated (since := "2026-05-20")] alias mk_coe_symm := coe_mk_symm
 
 theorem toPartialHomeomorph_injective :
     Injective (toPartialHomeomorph : OpenPartialHomeomorph X Y → PartialHomeomorph X Y)
@@ -118,25 +114,21 @@ theorem toPartialEquiv_injective :
 /- Register a few simp lemmas to make sure that `simp` puts the application of a local
 homeomorphism in its normal form, i.e., in terms of its coercion to a function. -/
 
-@[simp, mfld_simps]
+@[mfld_simps]
 theorem toFun_eq_coe (e : OpenPartialHomeomorph X Y) : e.toFun = e :=
   rfl
 
-@[simp, mfld_simps]
+@[mfld_simps]
 theorem invFun_eq_coe (e : OpenPartialHomeomorph X Y) : e.invFun = e.symm :=
   rfl
 
-@[simp, mfld_simps]
+@[mfld_simps]
 theorem coe_toPartialEquiv : (e.toPartialEquiv : X → Y) = e :=
   rfl
 
-@[deprecated (since := "2026-05-18")] alias coe_coe := coe_toPartialEquiv
-
-@[simp, mfld_simps]
+@[mfld_simps]
 theorem coe_toPartialEquiv_symm : (e.toPartialEquiv.symm : Y → X) = e.symm :=
   rfl
-
-@[deprecated (since := "2026-05-18")] alias coe_coe_symm := coe_toPartialEquiv_symm
 
 @[simp, mfld_simps]
 theorem map_source {x : X} (h : x ∈ e.source) : e x ∈ e.target :=
@@ -176,8 +168,6 @@ protected theorem mapsTo : MapsTo e e.source e.target := fun _ => e.map_source
 
 protected theorem mapsTo_symm : MapsTo e.symm e.target e.source :=
   e.symm.mapsTo
-
-@[deprecated (since := "2026-05-28")] alias symm_mapsTo := OpenPartialHomeomorph.mapsTo_symm
 
 protected theorem leftInvOn : LeftInvOn e.symm e e.source := fun _ => e.left_inv
 
@@ -220,15 +210,11 @@ def replacePartialEquiv (e : OpenPartialHomeomorph X Y) (e' : PartialEquiv X Y)
   open_source := h ▸ e.open_source
   open_target := h ▸ e.open_target
 
-@[deprecated (since := "2026-05-19")] alias replaceEquiv := replacePartialEquiv
-
 theorem replacePartialEquiv_eq_self (e' : PartialEquiv X Y)
     (h : e.toPartialEquiv = e') : e.replacePartialEquiv e' h = e := by
   cases e
   subst e'
   rfl
-
-@[deprecated (since := "2026-05-20")] alias replaceEquiv_eq_self := replacePartialEquiv_eq_self
 
 /-- Two open partial homeomorphisms are equal when they have equal `toFun`, `invFun` and `source`.
 It is not sufficient to have equal `toFun` and `source`, as this only determines `invFun` on

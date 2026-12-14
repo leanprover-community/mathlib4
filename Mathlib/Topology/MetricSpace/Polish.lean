@@ -11,6 +11,9 @@ public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.GDelta.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polish spaces
 
@@ -54,7 +57,6 @@ open scoped Uniformity
 variable {α : Type*} {β : Type*}
 
 /-! ### Basic properties of Polish spaces -/
-
 
 /-- A Polish space is a topological space with second countable topology, that can be endowed
 with a metric for which it is complete.

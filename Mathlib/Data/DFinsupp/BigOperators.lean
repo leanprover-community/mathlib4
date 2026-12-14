@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Data.DFinsupp.Ext
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dependent functions with finite support
 
@@ -430,7 +433,6 @@ We provide these for `AddMonoidHom`, `MonoidHom`, `RingHom`, `AddEquiv`, and `Mu
 Lemmas for `LinearMap` and `LinearEquiv` are in another file.
 -/
 
-
 section
 
 variable [DecidableEq ι]
@@ -453,7 +455,6 @@ theorem dfinsuppProd_apply [MulOneClass R] [CommMonoid S] (f : Π₀ i, β i) (g
 end MonoidHom
 
 /-! The above lemmas, repeated for `DFinsupp.sumAddHom`. -/
-
 
 namespace AddMonoidHom
 

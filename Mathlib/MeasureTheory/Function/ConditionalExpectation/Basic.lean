@@ -18,6 +18,7 @@ function `μ[f | m]` which is integrable and verifies `∫ x in s, μ[f | m] x �
 for all `m`-measurable sets `s`. It is unique as an element of `L¹`.
 
 The construction is done in four steps:
+
 * Define the conditional expectation of an `L²` function, as an element of `L²`. This is the
   orthogonal projection on the subspace of almost everywhere `m`-measurable functions.
 * Show that the conditional expectation of the indicator of a measurable set with finite measure
@@ -93,9 +94,10 @@ variable (m) in
 /-- Conditional expectation of a function, with notation `μ[f | m]`.
 
 It is defined as 0 if any one of the following conditions is true:
-- `m` is not a sub-σ-algebra of `m₀`,
-- `μ` is not σ-finite with respect to `m`,
-- `f` is not integrable. -/
+
+* `m` is not a sub-σ-algebra of `m₀`,
+* `μ` is not σ-finite with respect to `m`,
+* `f` is not integrable. -/
 @[wikidata Q772232]
 noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then

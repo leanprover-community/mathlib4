@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Logic.Equiv.Prod
 public import Mathlib.Tactic.TermCongr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoid, group etc. structures on `M × N`
 
@@ -111,7 +114,7 @@ instance [Monoid M] [Monoid N] [HasUniqueRoots M] [HasUniqueRoots N] :
   pow_left_injective n hn a b hab := by
     ext <;> apply pow_left_injective hn; exacts [congr(($hab).1), congr(($hab).2)]
 
-@[to_additive Prod.subNegMonoid]
+@[to_additive]
 instance [DivInvMonoid G] [DivInvMonoid H] : DivInvMonoid (G × H) where
   div_eq_mul_inv _ _ := by ext <;> exact div_eq_mul_inv ..
   zpow z a := ⟨ZPow.zpow z a.1, ZPow.zpow z a.2⟩
@@ -680,7 +683,6 @@ theorem embedProduct_injective (α : Type*) [Monoid α] : Function.Injective (em
 end Units
 
 /-! ### Multiplication and division as homomorphisms -/
-
 
 section BundledMulDiv
 

@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Residue Field of local rings
 
@@ -135,8 +138,14 @@ noncomputable def mapEquiv (f : R ≃+* S) :
     IsLocalRing.ResidueField R ≃+* IsLocalRing.ResidueField S where
   toFun := map (f : R →+* S)
   invFun := map (f.symm : S →+* R)
-  left_inv x := by simp only [map_map, RingEquiv.symm_comp, map_id, RingHom.id_apply]
-  right_inv x := by simp only [map_map, RingEquiv.comp_symm, map_id, RingHom.id_apply]
+  left_inv x := by
+    rw [map_map]
+    convert map_id_apply x
+    ext; simp
+  right_inv x := by
+    rw [map_map]
+    convert map_id_apply x
+    ext; simp
   map_mul' := map_mul _
   map_add' := map_add _
 
@@ -218,9 +227,11 @@ omit [IsLocalRing R]
 
 variable [Algebra R S] [Algebra R T]
 
-/-- A local algebra homomorphism induces an algebra homomorphism on the residue fields.
+/--
+A local algebra homomorphism induces an algebra homomorphism on the residue fields.
 
-See `mapAlgHom'` for a variant where the base ring `R` is also quotiented. -/
+See `mapAlgHom'` for a variant where the base ring `R` is also quotiented.
+-/
 noncomputable def mapAlgHom (e : S →ₐ[R] T) [IsLocalHom e] :
     ResidueField S →ₐ[R] ResidueField T where
   __ := map e
@@ -233,9 +244,11 @@ theorem mapAlgHom_residue (e : S →ₐ[R] T) [IsLocalHom e] (x : S) :
     mapAlgHom e (residue S x) = residue T (e x) :=
   rfl
 
-/-- A local algebra isomorphism induces an algebra isomorphism on the residue fields.
+/--
+A local algebra isomorphism induces an algebra isomorphism on the residue fields.
 
-See `mapAlgEquiv'` for a variant where the base ring `R` is also quotiented. -/
+See `mapAlgEquiv'` for a variant where the base ring `R` is also quotiented.
+-/
 noncomputable def mapAlgEquiv (e : S ≃ₐ[R] T) : ResidueField S ≃ₐ[R] ResidueField T where
   __ := mapAlgHom e.toAlgHom
   __ := mapEquiv e.toRingEquiv
@@ -247,9 +260,11 @@ theorem mapAlgEquiv_residue (e : S ≃ₐ[R] T) (x : S) :
 
 variable [IsLocalHom (algebraMap R S)] [IsLocalHom (algebraMap R T)]
 
-/-- A local algebra homomorphism induces an algebra homomorphism on the residue fields.
+/--
+A local algebra homomorphism induces an algebra homomorphism on the residue fields.
 
-See `mapAlgHom` for a variant where the base ring `R` is not quotiented. -/
+See `mapAlgHom` for a variant where the base ring `R` is not quotiented.
+-/
 noncomputable def mapAlgHom' (e : S →ₐ[R] T) [IsLocalHom e] :
     ResidueField S →ₐ[ResidueField R] ResidueField T :=
   (mapAlgHom e).extendScalarsOfSurjective residue_surjective
@@ -259,9 +274,11 @@ theorem mapAlgHom'_residue [IsLocalRing R] (e : S →ₐ[R] T) [IsLocalHom e] (x
     mapAlgHom' e (residue S x) = residue T (e x) :=
   rfl
 
-/-- A local algebra isomorphism induces an algebra isomorphism on the residue fields.
+/--
+A local algebra isomorphism induces an algebra isomorphism on the residue fields.
 
-See `mapAlgEquiv` for a variant where the base ring `R` is not quotiented. -/
+See `mapAlgEquiv` for a variant where the base ring `R` is not quotiented.
+-/
 noncomputable def mapAlgEquiv' (e : S ≃ₐ[R] T) :
     ResidueField S ≃ₐ[ResidueField R] ResidueField T :=
   (mapAlgEquiv e).extendScalarsOfSurjective residue_surjective

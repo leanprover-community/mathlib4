@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetric linear maps in an inner product space
 
@@ -36,7 +39,6 @@ self-adjoint, symmetric
 
 @[expose] public section
 
-
 open RCLike
 
 open scoped ComplexConjugate
@@ -51,7 +53,6 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 namespace LinearMap
 
 /-! ### Symmetric operators -/
-
 
 /-- A (not necessarily bounded) operator on an inner product space is symmetric, if for all
 `x`, `y`, we have `⟪T x, y⟫ = ⟪x, T y⟫`. -/
@@ -301,25 +302,14 @@ theorem _root_.Submodule.isSymmetric_projection_iff
     rw [isOrtho_iff_inner_eq] at h
     simp [inner_add_right, inner_add_left, h, inner_eq_zero_symm]
 
-@[deprecated (since := "2026-05-05")] alias _root_.Submodule.IsCompl.projection_isSymmetric_iff :=
-  _root_.Submodule.isSymmetric_projection_iff
-
 open Submodule in
 theorem _root_.Submodule.isSymmetricProjection_projection_iff
     {U V : Submodule 𝕜 E} (hUV : IsCompl U V) :
     (U.projection V hUV).IsSymmetricProjection ↔ U ⟂ V := by
   simp [isSymmetricProjection_iff, isSymmetric_projection_iff, isIdempotentElem_projection]
 
-@[deprecated (since := "2026-05-05")] alias
-  _root_.Submodule.IsCompl.projection_isSymmetricProjection_iff :=
-  _root_.Submodule.isSymmetricProjection_projection_iff
-
 alias ⟨_, _root_.Submodule.isSymmetricProjection_projection_of_isOrtho⟩ :=
   _root_.Submodule.isSymmetricProjection_projection_iff
-
-@[deprecated (since := "2026-05-05")] alias
-  _root_.Submodule.IsCompl.projection_isSymmetricProjection_of_isOrtho :=
-  _root_.Submodule.isSymmetricProjection_projection_of_isOrtho
 
 open Submodule LinearMap in
 /-- An idempotent operator is symmetric if and only if its range is

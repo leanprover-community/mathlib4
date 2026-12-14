@@ -195,10 +195,12 @@ open Function
 variable (R M N : Type*)
 variable [CommSemiring R] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
 
-/-- A reflexive module is one for which the natural map to its double dual is a bijection.
+/--
+A reflexive module is one for which the natural map to its double dual is a bijection.
 
 Any finitely-generated projective module (and thus any finite-dimensional vector space)
-is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`. -/
+is reflexive. See `Module.instIsReflexiveOfFiniteOfProjective`.
+-/
 class IsReflexive : Prop where
   /-- A reflexive module is one for which the natural map to its double dual is a bijection. -/
   bijective_dual_eval' : Bijective (Dual.eval R M)

@@ -13,6 +13,9 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 import Mathlib.Logic.Small.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free modules
 
@@ -50,11 +53,13 @@ lemma Free.exists_set [Free R M] : ∃ S : Set M, Nonempty (Basis S R M) :=
 theorem free_iff_set : Free R M ↔ ∃ S : Set M, Nonempty (Basis S R M) :=
   ⟨fun _ ↦ Free.exists_set .., fun ⟨S, hS⟩ ↦ ⟨nonempty_sigma.2 ⟨S, hS⟩⟩⟩
 
-/-- If `M` fits in universe `w`, then freeness is equivalent to existence of a basis in that
+/--
+If `M` fits in universe `w`, then freeness is equivalent to existence of a basis in that
 universe.
 
 Note that if `M` does not fit in `w`, the reverse direction of this implication is still true as
-`Module.Free.of_basis`. -/
+`Module.Free.of_basis`.
+-/
 theorem free_def [Small.{w, v} M] : Free R M ↔ ∃ I : Type w, Nonempty (Basis I R M) where
   mp h :=
     ⟨Shrink (Set.range h.exists_basis.some.2),
@@ -96,7 +101,7 @@ This definition is parameterized over an extra `Semiring S`,
 such that `SMulCommClass R S M'` holds.
 If `R` is commutative, you can set `S := R`; if `R` is not commutative,
 you can recover an `AddEquiv` by setting `S := ℕ`.
-See library note [bundled maps over different rings]. -/
+See {library_note}`bundled maps over different rings`. -/
 noncomputable def constr {S : Type z} [Semiring S] [Module S N] [SMulCommClass R S N] :
     (ChooseBasisIndex R M → N) ≃ₗ[S] M →ₗ[R] N :=
   Basis.constr (chooseBasis R M) S
@@ -108,6 +113,8 @@ instance (priority := 100) instIsTorsionFree : IsTorsionFree R M :=
 instance [Nontrivial M] : Nonempty (Module.Free.ChooseBasisIndex R M) :=
   (Module.Free.chooseBasis R M).index_nonempty
 
+/-- A nontrivial free module over an infinite ring is infinite. See
+`Module.infinite_of_rank_pos` for a version that does not assume the module to be free. -/
 theorem infinite [Infinite R] [Nontrivial M] : Infinite M :=
   (Equiv.infinite_iff (chooseBasis R M).repr.toEquiv).mpr Finsupp.infinite_of_right
 

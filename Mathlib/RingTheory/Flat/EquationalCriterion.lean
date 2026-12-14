@@ -12,20 +12,21 @@ public import Mathlib.RingTheory.Flat.Tensor
 /-! # The equational criterion for flatness
 
 Let $M$ be a module over a commutative ring $R$. Let us say that a relation
-$\sum_{i \in \iota} f_i x_i = 0$ in $M$ is *trivial* (`Module.IsTrivialRelation`) if there exist a
+$\sum_{i \in \iota} f_i x_i = 0$ in $M$ is _trivial_ (`Module.IsTrivialRelation`) if there exist a
 finite index type $\kappa$ = `Fin k`, elements $(y_j)_{j \in \kappa}$ of $M$,
 and elements $(a_{ij})_{i \in \iota, j \in \kappa}$ of $R$ such that for all $i$,
 $$x_i = \sum_j a_{ij} y_j$$
 and for all $j$,
 $$\sum_i f_i a_{ij} = 0.$$
 
-The *equational criterion for flatness* [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK)
+The _equational criterion for flatness_ [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK)
 (`Module.Flat.iff_forall_isTrivialRelation`) states that $M$ is flat if and only if every relation
 in $M$ is trivial.
 
 The equational criterion for flatness can be stated in the following form
 (`Module.Flat.iff_forall_exists_factorization`). Let $M$ be an $R$-module. Then the following two
 conditions are equivalent:
+
 * $M$ is flat.
 * For finite free modules $R^l$, all elements $f \in R^l$, and all linear maps
   $x \colon R^l \to M$ such that $x(f) = 0$, there exist a finite free module $R^k$ and
@@ -103,6 +104,7 @@ variable (R M) in
 /-- **Equational criterion for flatness**, combined form.
 
 Let $M$ be a module over a commutative ring $R$. The following are equivalent:
+
 * $M$ is flat.
 * For all ideals $I \subseteq R$, the map $I \otimes M \to M$ is injective.
 * Every $\sum_i f_i \otimes x_i$ that vanishes in $R \otimes M$ vanishes trivially.
@@ -145,7 +147,7 @@ theorem tfae_equational_criterion : List.TFAE [
       intro i
       simpa [linearCombination_apply, sum_fintype, Finsupp.single_apply] using ha'y' i
     · ext j
-      simp only [linearCombination_apply, zero_smul, implies_true, sum_fintype, finsetSum_apply]
+      simp only [linearCombination_apply, zero_smul, implies_true, sum_fintype, sum_apply]
       exact ha' j
   tfae_have 5 → 4
   | h₅, l, f, x, hfx => by
@@ -156,8 +158,8 @@ theorem tfae_equational_criterion : List.TFAE [
     refine ⟨k, fun i ↦ a' (single i 1), fun j ↦ y' (single j 1), fun i ↦ ?_, fun j ↦ ?_⟩
     · simpa [x', ← map_smul, ← map_sum, smul_single] using
         congr($ha'y' (.single i 1))
-    · simp_rw [← smul_eq_mul, ← Finsupp.smul_apply, ← map_smul, ← finsetSum_apply, ← map_sum,
-        smul_single, smul_eq_mul, mul_one,
+    · simp_rw [← smul_eq_mul, ← smul_apply, ← map_smul, ← sum_apply, ← map_sum, smul_single,
+        smul_eq_mul, mul_one,
         ← (fun _ ↦ equivFunOnFinite_symm_apply_apply _ _ : ∀ x, f' x = f x), univ_sum_single]
       simpa using congr($ha' j)
   tfae_finish
@@ -278,9 +280,6 @@ theorem exists_factorization_of_finitePresentation [Flat R M] {P : Type*} [AddCo
   apply (cancel_right ϕ.symm.surjective).mp
   apply (cancel_right K.mkQ_surjective).mp
   simpa [comp_assoc]
-
-@[deprecated (since := "2026-05-23")]
-alias exists_factorization_of_isFinitelyPresented := exists_factorization_of_finitePresentation
 
 @[stacks 00NX "(1) → (2)"]
 theorem projective_of_finitePresentation [Flat R M] [FinitePresentation R M] : Projective R M :=

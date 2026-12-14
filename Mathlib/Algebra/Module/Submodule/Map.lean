@@ -273,6 +273,10 @@ section submoduleOf
 def submoduleOf (p q : Submodule R M) : Submodule R q :=
   Submodule.comap q.subtype p
 
+@[simp] lemma mem_submoduleOf {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
+    {p q : Submodule R M} {x : q} : x ∈ p.submoduleOf q ↔ (x : M) ∈ p :=
+  Iff.rfl
+
 theorem map_subtype_submoduleOf (p q : Submodule R M) :
     map q.subtype (p.submoduleOf q) = p ⊓ q := by
   ext; simp [submoduleOf]
@@ -666,10 +670,12 @@ variable [Semiring R] [Semiring R₂]
 variable [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂]
 variable {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R}
 
-/-- The `LinearMap` from the preimage of a submodule to itself.
+/--
+The `LinearMap` from the preimage of a submodule to itself.
 
 This is the linear version of `AddMonoidHom.addSubmonoidComap`
-and `AddMonoidHom.addSubgroupComap`. -/
+and `AddMonoidHom.addSubgroupComap`.
+-/
 @[simps!]
 def submoduleComap (f : M →ₛₗ[σ₁₂] M₂) (q : Submodule R₂ M₂) : q.comap f →ₛₗ[σ₁₂] q :=
   f.restrict fun _ ↦ Submodule.mem_comap.1
@@ -681,13 +687,15 @@ theorem submoduleComap_surjective_of_surjective (f : M →ₛₗ[σ₁₂] M₂)
   apply Subtype.val_injective
   simp [hx]
 
-/-- A linear map between two modules restricts to a linear map from any submodule p of the
+/--
+A linear map between two modules restricts to a linear map from any submodule p of the
 domain onto the image of that submodule.
 
 This is the linear version of `AddMonoidHom.addSubmonoidMap` and `AddMonoidHom.addSubgroupMap`.
 
 TODO: Consider making this an `abbrev`, dropping its API, and renaming to something like
-`restrictSubmodule`. -/
+`restrictSubmodule`.
+-/
 def submoduleMap [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) :
     p →ₛₗ[σ₁₂] p.map f :=
   f.restrict fun x hx ↦ Submodule.mem_map.mpr ⟨x, hx, rfl⟩
@@ -759,12 +767,14 @@ variable {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPai
 variable (e : M ≃ₛₗ[σ₁₂] M₂)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A linear equivalence of two modules restricts to a linear equivalence from any submodule
+/--
+A linear equivalence of two modules restricts to a linear equivalence from any submodule
 `p` of the domain onto the image of that submodule.
 
 This is the linear version of `AddEquiv.submonoidMap` and `AddEquiv.subgroupMap`.
 
-This is `LinearEquiv.ofSubmodule'` but with `map` on the right instead of `comap` on the left. -/
+This is `LinearEquiv.ofSubmodule'` but with `map` on the right instead of `comap` on the left.
+-/
 def submoduleMap (p : Submodule R M) : p ≃ₛₗ[σ₁₂] ↥(p.map (e : M →ₛₗ[σ₁₂] M₂) : Submodule R₂ M₂) :=
   { ((e : M →ₛₗ[σ₁₂] M₂).domRestrict p).codRestrict (p.map (e : M →ₛₗ[σ₁₂] M₂)) fun x =>
       ⟨x, by

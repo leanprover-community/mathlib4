@@ -58,7 +58,6 @@ reflexive.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 universe v v₂ u u₂
@@ -556,7 +555,6 @@ lemma reflexiveCoforkEquivCofork_functor_obj_π (G : ReflexiveCofork F) :
   rw [ReflexiveCofork.π, Cofork.π]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma reflexiveCoforkEquivCofork_inverse_obj_π
@@ -631,7 +629,6 @@ walking reflexive pair -/
 def colimitOfIsReflexivePairIsoCoequalizer :
     colimit (ofIsReflexivePair f g) ≅ coequalizer f g :=
   @reflexiveCoequalizerIsoCoequalizer _ _ (ofIsReflexivePair f g) h
-
 
 @[reassoc (attr := simp)]
 lemma ι_colimitOfIsReflexivePairIsoCoequalizer_hom :

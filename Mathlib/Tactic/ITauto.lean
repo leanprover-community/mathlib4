@@ -17,7 +17,7 @@ public import Mathlib.Util.AtomM
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-[Dyckhoff, *Contraction-free sequent calculi for intuitionistic logic*][dyckhoff_1992].
+[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_][dyckhoff_1992].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
@@ -82,7 +82,6 @@ propositional logic, intuitionistic logic, decision procedure
 -/
 
 public meta section
-
 
 open Std (TreeMap TreeSet)
 
@@ -400,7 +399,8 @@ def whenOk : Bool → IProp → StateM Nat (Bool × Proof) → StateM Nat (Bool 
 
 mutual
 
-/-- The search phase, which deals with the level 3 rules, which are rules that are not validity
+/--
+The search phase, which deals with the level 3 rules, which are rules that are not validity
 preserving and so require proof search. One obvious one is the or-introduction rule: we prove
 `A ∨ B` by proving `A` or `B`, and we might have to try one and backtrack.
 
@@ -410,7 +410,8 @@ assumption), and `(A₁ → A₂) → C ⊢ B`. We decompose the double implicat
 prove `A₁ → A₂`, which can be written `A₂ → C, A₁ ⊢ A₂` (where we used `A₁` to simplify
 `(A₁ → A₂) → C`), and one to use the consequent, `C ⊢ B`. The search here is that there are
 potentially many implications to split like this, and we have to try all of them if we want to be
-complete. -/
+complete.
+-/
 partial def search (Γ : Context) (B : IProp) : StateM Nat (Bool × Proof) := do
   if let some p := Γ[B]? then return (true, p)
   fun n =>
@@ -434,7 +435,8 @@ partial def search (Γ : Context) (B : IProp) : StateM Nat (Bool × Proof) := do
     | r => r
   else ((false, .sorry), n)
 
-/-- The main prover. This receives a context of proven or assumed lemmas and a target proposition,
+/--
+The main prover. This receives a context of proven or assumed lemmas and a target proposition,
 and returns a proof or `none` (with state for the fresh variable generator).
 The intuitionistic logic rules are separated into three groups:
 
@@ -634,7 +636,8 @@ partial def applyProof (g : MVarId) (Γ : NameMap Expr) (p : Proof) : MetaM Unit
     let (e, g) ← g.intro1; g.withContext do
       applyProof g (Γ.insert e.name (.fvar e)) (p.app (.hyp e.name))
 
-/-- A decision procedure for intuitionistic propositional logic.
+/--
+A decision procedure for intuitionistic propositional logic.
 
 * `useDec` will add `a ∨ ¬ a` to the context for every decidable atomic proposition `a`.
 * `useClassical` will allow `a ∨ ¬ a` to be added even if the proposition is not decidable,

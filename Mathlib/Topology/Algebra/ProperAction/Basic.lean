@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 
 import Mathlib.Topology.LocalAtTarget
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper group action
 
@@ -30,7 +33,7 @@ ultrafilters and show the transfer of proper action to a closed subgroup.
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 ## Tags
 
@@ -207,10 +210,10 @@ instance QuotientGroup.instT2Space [IsTopologicalGroup G] {H : Subgroup G} [IsCl
   t2Space_quotient_mulAction_of_properSMul
 
 /-- If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g • t, t)` is still
-proper for *any* subset `T` of `X`. -/
+proper for _any_ subset `T` of `X`. -/
 @[to_additive
 /-- If `G` acts on `X` properly, then the map `G × T → X × T, (g, t) ↦ (g +ᵥ t, t)` is still
-proper for *any* subset `T` of `X`. -/]
+proper for _any_ subset `T` of `X`. -/]
 lemma ProperSMul.isProperMap_smul_pair_set [ProperSMul G X] {t : Set X} :
     IsProperMap (fun (gx : G × t) ↦ ((gx.1 • gx.2, gx.2) : X × t)) := by
   let Φ : G × X → X × X := fun gx ↦ (gx.1 • gx.2, gx.2)
@@ -225,14 +228,14 @@ lemma ProperSMul.isProperMap_smul_pair_set [ProperSMul G X] {t : Set X} :
   exact β.symm.isProperMap.comp (Φ_proper.restrictPreimage (snd ⁻¹' t)) |>.comp α.isProperMap
 
 open scoped Pointwise in
-/-- If `G` acts on `X` properly, the set `s • t` is closed when `s : Set G` is *closed* and
-`t : Set X` is *compact*.
+/-- If `G` acts on `X` properly, the set `s • t` is closed when `s : Set G` is _closed_ and
+`t : Set X` is _compact_.
 
 See also `IsClosed.smul_left_of_isCompact` for a version with the assumptions on `s` and `t`
 reversed. -/
 @[to_additive
-/-- If `G` acts on `X` properly, the set `s +ᵥ t` is closed when `s : Set G` is *closed* and
-`t : Set X` is *compact*. In particular, this applies when the action comes from an
+/-- If `G` acts on `X` properly, the set `s +ᵥ t` is closed when `s : Set G` is _closed_ and
+`t : Set X` is _compact_. In particular, this applies when the action comes from an
 `IsTopologicalAddTorsor`.
 
 See also `IsClosed.vadd_left_of_isCompact` for a version with the assumptions on `s` and `t`

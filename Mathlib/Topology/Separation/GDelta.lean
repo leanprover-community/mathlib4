@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separation properties of topological spaces.
 
@@ -57,10 +60,9 @@ theorem Set.Finite.isGδ [FirstCountableTopology X] {s : Set X} [T1Space X] (hs 
     IsGδ s :=
   Finite.induction_on _ hs .empty fun _ _ ↦ .union (.singleton _)
 
-
 section PerfectlyNormal
 
-/-- A topological space `X` is a *perfectly normal space* provided it is normal and
+/-- A topological space `X` is a _perfectly normal space_ provided it is normal and
 closed sets are Gδ. -/
 class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop extends NormalSpace X where
     closed_gdelta : ∀ ⦃h : Set X⦄, IsClosed h → IsGδ h

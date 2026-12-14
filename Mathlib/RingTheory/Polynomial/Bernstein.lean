@@ -13,6 +13,9 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Eval.SMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bernstein polynomials
 
@@ -24,6 +27,7 @@ bernsteinPolynomial (R : Type*) [CommRing R] (n ν : ℕ) : R[X] :=
 and the fact that for `ν : Fin (n+1)` these are linearly independent over `ℚ`.
 
 We prove the basic identities
+
 * `(Finset.range (n + 1)).sum (fun ν ↦ bernsteinPolynomial R n ν) = 1`
 * `(Finset.range (n + 1)).sum (fun ν ↦ ν • bernsteinPolynomial R n ν) = n • X`
 * `(Finset.range (n + 1)).sum (fun ν ↦ (ν * (ν-1)) • bernsteinPolynomial R n ν) = (n * (n-1)) • X^2`
@@ -37,7 +41,6 @@ to `f`.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Nat (choose)
@@ -48,7 +51,8 @@ open scoped Polynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- `bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
+/--
+`bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
 
 Although the coefficients are integers, it is convenient to work over an arbitrary commutative ring.
 -/
@@ -197,7 +201,6 @@ Rather than redoing the work of evaluating the derivatives at 1,
 we use the symmetry of the Bernstein polynomials.
 -/
 
-
 theorem iterate_derivative_at_1_eq_zero_of_lt (n : ℕ) {ν k : ℕ} :
     k < n - ν → (Polynomial.derivative^[k] (bernsteinPolynomial R n ν)).eval 1 = 0 := by
   intro w
@@ -259,7 +262,8 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
       · intro x y _ _ hx hy; simp [hx, hy]
       · intro a x _ h; simp [h]
 
-/-- The Bernstein polynomials are linearly independent.
+/--
+The Bernstein polynomials are linearly independent.
 
 We prove by induction that the collection of `bernsteinPolynomial n ν` for `ν = 0, ..., k`
 are linearly independent.
@@ -384,7 +388,7 @@ theorem variance (n : ℕ) :
     _ = _ := p
     _ = _ := ?_
   · congr 1; simp only [← natCast_mul, push_cast]
-    cases k <;> · simp; ring
+    cases k <;> simp <;> ring
   · simp only [← natCast_mul, push_cast]
     cases n
     · simp

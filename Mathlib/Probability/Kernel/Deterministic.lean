@@ -44,7 +44,7 @@ composition is deterministic, the equation fails.
 
 * [A synthetic approach to
   Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]
-* [Moss and Perrone, *A category-theoretic proof of the ergodic decomposition theorem*][moss2023]
+* [Moss and Perrone, _A category-theoretic proof of the ergodic decomposition theorem_][moss2023]
 -/
 
 public section
