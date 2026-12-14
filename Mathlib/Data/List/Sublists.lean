@@ -14,6 +14,9 @@ import Mathlib.Data.List.Perm.Basic
 import Mathlib.Data.Prod.Basic
 import Mathlib.Tactic.Finiteness.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # sublists
 
 `List.Sublists` gives a list of all (not necessarily contiguous) sublists of a list.
@@ -31,7 +34,7 @@ open Nat
 
 namespace List
 
-/-! ### sublists -/
+/-! ## sublists -/
 
 @[simp]
 theorem sublists'_nil : sublists' (@nil α) = [[]] :=
@@ -58,7 +61,7 @@ theorem sublists'_eq_sublists'Aux (l : List α) :
     sublists' l = l.foldr (fun a r => sublists'Aux a r r) [[]] := by
   simp only [sublists', sublists'Aux_eq_array_foldl]
   rw [← List.foldr_hom Array.toList]
-  · intros; congr
+  intros; congr
 
 theorem sublists'Aux_eq_map (a : α) (r₁ : List (List α)) : ∀ (r₂ : List (List α)),
     sublists'Aux a r₁ r₂ = r₂ ++ map (cons a) r₁ :=
@@ -179,7 +182,7 @@ theorem map_pure_sublist_sublists (l : List α) : map pure l <+ sublists l := by
               singleton_sublist.2 <| mem_map.2 ⟨[], mem_sublists.2 (nil_sublist _), by rfl⟩).trans
           ((append_sublist_append_right _).2 ih)
 
-/-! ### sublistsLen -/
+/-! ## sublistsLen -/
 
 /-- Auxiliary function to construct the list of all sublists of a given length. Given an
 integer `n`, a list `l`, a function `f` and an auxiliary list `L`, it returns the list made of

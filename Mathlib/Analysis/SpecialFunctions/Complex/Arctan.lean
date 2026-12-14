@@ -9,18 +9,20 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 import Mathlib.Algebra.Order.Interval.Set.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complex arctangent
 
 This file defines the complex arctangent `Complex.arctan` as
-$$\arctan z = -\frac i2 \log \frac{1 + zi}{1 - zi}$$
+$$`\arctan z = -\frac i2 \log \frac{1 + zi}{1 - zi}`
 and shows that it extends `Real.arctan` to the complex plane. Its Taylor series expansion
-$$\arctan z = \frac{(-1)^n}{2n + 1} z^{2n + 1},\ |z|<1$$
+$$`\arctan z = \frac{(-1)^n}{2n + 1} z^{2n + 1},\ |z|<1`
 is proved in `Complex.hasSum_arctan`.
 -/
 
 @[expose] public section
-
 
 namespace Complex
 
@@ -46,7 +48,7 @@ theorem tan_arctan {z : ℂ} (h₁ : z ≠ I) (h₂ : z ≠ -I) : tan (arctan z)
   have key : exp (2 * (arctan z * I)) = (1 + z * I) / (1 - z * I) := by
     rw [arctan, ← mul_rotate, ← mul_assoc,
       show 2 * (I * (-I / 2)) = 1 by simp [field], one_mul, exp_log]
-    · exact div_ne_zero z₁ z₂
+    exact div_ne_zero z₁ z₂
   -- multiply top and bottom by `1 - z * I`
   rw [key, ← mul_div_mul_right _ _ z₂, sub_mul, add_mul, div_mul_cancel₀ _ z₂, one_mul,
     show _ / _ * I = -(I * I) * z by ring, I_mul_I, neg_neg, one_mul]

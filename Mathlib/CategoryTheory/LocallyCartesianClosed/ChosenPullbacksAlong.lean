@@ -10,29 +10,31 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chosen pullbacks along a morphism
 
 ## Main declarations
 
-- `ChosenPullbacksAlong` : For a morphism `f : Y ⟶ X` in `C`, the type class
+* `ChosenPullbacksAlong` : For a morphism `f : Y ⟶ X` in `C`, the type class
   `ChosenPullbacksAlong f` provides the data of a pullback functor `Over X ⥤ Over Y`
   as a right adjoint to `Over.map f`.
 
 ## Main results
 
-- We prove that `ChosenPullbacksAlong` has good closure properties: isos have chosen pullbacks,
+* We prove that `ChosenPullbacksAlong` has good closure properties: isos have chosen pullbacks,
   and composition of morphisms with chosen pullbacks have chosen pullbacks.
 
-- We prove that chosen pullbacks yield usual pullbacks: `ChosenPullbacksAlong.isPullback`
+* We prove that chosen pullbacks yield usual pullbacks: `ChosenPullbacksAlong.isPullback`
   proves that for morphisms `f` and `g` with the same codomain, the object
   `ChosenPullbacksAlong.pullbackObj f g` together with morphisms
   `ChosenPullbacksAlong.fst f g` and `ChosenPullbacksAlong.snd f g` form a pullback square
   over `f` and `g`.
 
-- We prove that in cartesian monoidal categories, morphisms to the terminal tensor unit and
+* We prove that in cartesian monoidal categories, morphisms to the terminal tensor unit and
   the product projections have chosen pullbacks.
-
 -/
 
 @[expose] public section
@@ -97,7 +99,6 @@ theorem pullbackId_hom_counit (X : C) [ChosenPullbacksAlong (𝟙 X)] :
   have := Adjunction.rightAdjointUniq_hom_counit (mapPullbackAdj (𝟙 X)) (id X).mapPullbackAdj
   rw [pullbackId, Adjunction.rightAdjointUniq_hom_counit]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Every isomorphism has a functorial choice of pullbacks. -/
 @[simps, instance_reducible]
 def iso {Y X : C} (f : Y ≅ X) : ChosenPullbacksAlong f.hom where
@@ -140,7 +141,6 @@ theorem pullbackComp_hom_counit {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z)
       (mapPullbackAdj (f ≫ g)).counit := by
   rw [pullbackComp, Adjunction.rightAdjointUniq_hom_counit]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- In cartesian monoidal categories, any morphism to the terminal tensor unit has a functorial
 choice of pullbacks. -/
 @[instance_reducible, simps]
@@ -151,7 +151,6 @@ def cartesianMonoidalCategoryToUnit [CartesianMonoidalCategory C] {X : C} (f : X
   mapPullbackAdj.unit.app T := Over.homMk (lift (𝟙 _) (T.hom))
   mapPullbackAdj.counit.app U := Over.homMk (fst _ _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- In cartesian monoidal categories, the first product projections `fst` have a functorial choice
 of pullbacks. -/
 @[simps, instance_reducible]
@@ -162,7 +161,6 @@ def cartesianMonoidalCategoryFst [CartesianMonoidalCategory C] (X Y : C) :
   mapPullbackAdj.unit.app T := Over.homMk (lift (𝟙 _) (T.hom ≫ snd _ _))
   mapPullbackAdj.counit.app U := Over.homMk (fst _ _)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- In cartesian monoidal categories, the second product projections `snd` have a functorial choice
 of pullbacks. -/
 @[simps, instance_reducible]
@@ -259,6 +257,7 @@ Y' ⟶ Y
   ↗   ↗
 Z' ⟶ Z
 ```
+
 if the morphisms `g'` and `g` both have chosen pullbacks, then we get an induced morphism
 `pullbackMap f g f' g' comm₁ comm₂` from the chosen pullback of
 `f' : Y' ⟶ X'` along `g'` to the chosen pullback of `f : Y ⟶ X` along `g`.
@@ -327,7 +326,6 @@ theorem isPullback : IsPullback (fst f g) (snd f g) f g where
   w := condition
   isLimit' := ⟨isLimitPullbackCone f g⟩
 
-set_option backward.defeqAttrib.useBackward true in
 attribute [local simp] condition in
 /-- If `g` has a chosen pullback, then `Over.ChosenPullbacksAlong.fst f g` has a chosen pullback. -/
 @[instance_reducible]

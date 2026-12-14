@@ -6,14 +6,17 @@ Authors: Dagur Asgeirsson
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialCategory.Basic
-/-!
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # The simplicial nerve of a simplicial category
 
 This file defines the simplicial nerve (sometimes called homotopy coherent nerve) of a simplicial
 category.
 
-We define the *simplicial thickening* of a linear order `J` as the simplicial category whose hom
+We define the _simplicial thickening_ of a linear order `J` as the simplicial category whose hom
 objects `i ⟶ j` are given by the nerve of the poset of "paths" from `i` to `j` in `J`. This is the
 poset of subsets of the interval `[i, j]` in `J`, containing the endpoints.
 
@@ -33,7 +36,8 @@ the linear order `Fin (n + 1)` to `C`, in other words
 * Define the functor from topological spaces to anima.
 
 ## References
-* [Jacob Lurie, *Higher Topos Theory*, Section 1.1.5][LurieHTT]
+
+* {cite "LurieHTT"}[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5]
 -/
 
 @[expose] public section
@@ -113,7 +117,7 @@ Composition of morphisms in `SimplicialThickening J`, as a functor `(i ⟶ j) ×
 def compFunctor {J : Type*} [LinearOrder J]
     (i j k : SimplicialThickening J) : (i ⟶ j) × (j ⟶ k) ⥤ (i ⟶ k) where
   obj x := x.1 ≫ x.2
-  map f := ⟨⟨⟨Set.union_subset_union f.1.1.1.1 f.2.1.1.1⟩⟩⟩
+  map f := ⟨⟨⟨Set.union_subset_union f.1.hom.down.down f.2.hom.down.down⟩⟩⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
@@ -137,7 +141,7 @@ abbrev functorMap {J K : Type u} [LinearOrder J] [LinearOrder K]
   obj I := ⟨f '' I.I, Set.mem_image_of_mem f I.left, Set.mem_image_of_mem f I.right,
     by rintro _ ⟨k, hk, rfl⟩; exact f.monotone (I.left_le k hk),
     by rintro _ ⟨k, hk, rfl⟩; exact f.monotone (I.le_right k hk)⟩
-  map f := ⟨⟨⟨Set.image_mono f.1.1.1⟩⟩⟩
+  map f := ⟨⟨⟨Set.image_mono f.hom.down.down⟩⟩⟩
 
 attribute [local simp] nerveMap_app
 

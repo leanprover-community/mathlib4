@@ -10,17 +10,21 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Segments in vector spaces
 
 In a 𝕜-vector space, we define the following objects and properties.
+
 * `segment 𝕜 x y`: Closed segment joining `x` and `y`.
 * `openSegment 𝕜 x y`: Open segment joining `x` and `y`.
 
 ## Notation
 
 We provide the following notation:
+
 * `[x -[𝕜] y] = segment 𝕜 x y` in scope `Convex`
 
 ## TODO
@@ -443,11 +447,10 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-#### Segments in an ordered space
+## Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/
-
 
 section OrderedSemiring
 
@@ -503,6 +506,7 @@ theorem Convex.min_le_combo (x y : E) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b
     min x y ≤ a • x + b • y :=
   (segment_subset_uIcc x y ⟨_, _, ha, hb, hab, rfl⟩).1
 
+@[to_dual existing (dont_translate := 𝕜) min_le_combo]
 theorem Convex.combo_le_max (x y : E) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     a • x + b • y ≤ max x y :=
   (segment_subset_uIcc x y ⟨_, _, ha, hb, hab, rfl⟩).2
@@ -605,7 +609,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {x y : 𝕜}
 protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
     Icc x y ⊆ segment (Nonneg 𝕜) x y := by
   intro a ⟨hxa, hay⟩
-  rw [← Subtype.coe_le_coe] at hxa hay
+  rw [← Nonneg.val_le_val] at hxa hay
   rcases Icc_subset_segment ⟨hxa, hay⟩ with ⟨t₁, t₂, t₁_nonneg, t₂_nonneg, t_add, hta⟩
   refine ⟨⟨t₁, t₁_nonneg⟩, ⟨t₂, t₂_nonneg⟩, zero_le, zero_le, ?_, ?_⟩ <;>
   ext <;> simpa

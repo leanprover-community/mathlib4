@@ -9,15 +9,18 @@ public import Mathlib.Tactic.ClickSuggestions.FindPremises
 
 meta import Mathlib.Tactic.ClickSuggestions.FindPremises
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# generating lemma suggestions, given the the shortlist of candidate lemmas
+# generating lemma suggestions, given the shortlist of candidate lemmas
 -/
 
 meta section
 
 namespace Mathlib.Tactic.ClickSuggestions
 
-open Lean ProofWidgets Jsx
+open Lean ProofWidgets
 
 /-- An array of candidate lemmas, corresponding to a single section. -/
 inductive Candidates where
@@ -38,7 +41,8 @@ open Meta.RefinedDiscrTree in
 of sections of candidates, where each section corresponds to one kind of match with the
 discrimination tree. -/
 @[specialize]
-def getCandidatesAux (rwInfo : RwInfo) (gpos : Array GrwPos) (reportProgress : String → BaseIO Unit)
+def getCandidatesAux (rwInfo : RwInfo) (grwInfo? : Option GrwInfo)
+    (reportProgress : String → BaseIO Unit)
     (rw : Expr → MetaM (MatchResult RwLemma)) (grw : Expr → MetaM (MatchResult GrwLemma))
     (app : Expr → MetaM (MatchResult ApplyLemma)) (appAt : Expr → MetaM (MatchResult ApplyAtLemma))
     : ClickSuggestionsM (Array Candidates) := do
@@ -46,9 +50,8 @@ def getCandidatesAux (rwInfo : RwInfo) (gpos : Array GrwPos) (reportProgress : S
   /- The order in which we show the suggestions for the same pattern for different tactics
   depends on the following insertion order.
   We choose the order `grw` => `rw` => `apply(at)`. -/
-  if !gpos.isEmpty then
+  if let some grwInfo := grwInfo? then
     reportProgress "grw"
-    let grwInfo := { rwInfo with gpos }
     cands := cands ++ (← grw rwInfo.subExpr).elts.map fun _ ↦ (·.map (.grw grwInfo))
   reportProgress "rw"
   let mut rwInfo := rwInfo
@@ -70,19 +73,19 @@ def getCandidatesAux (rwInfo : RwInfo) (gpos : Array GrwPos) (reportProgress : S
 
 /-- Get the candidate theorems from imported files. -/
 @[specialize]
-def getImportCandidates (rwInfo : RwInfo) (gpos : Array GrwPos)
+def getImportCandidates (rwInfo : RwInfo) (grwInfo? : Option GrwInfo)
     (reportProgress : String → BaseIO Unit) :
     ClickSuggestionsM (Array Candidates) :=
-  getCandidatesAux rwInfo gpos reportProgress
+  getCandidatesAux rwInfo grwInfo? reportProgress
     (getImportMatches rwRef) (getImportMatches grwRef)
     (getImportMatches appRef) (getImportMatches appAtRef)
 
 /-- Get the candidate theorems from `pres`.
 Used for current file declarations and local hypotheses -/
-def getCandidates (rwInfo : RwInfo) (gpos : Array GrwPos)
+def getCandidates (rwInfo : RwInfo) (grwInfo? : Option GrwInfo)
     (pres : PreDiscrTrees) :
     ClickSuggestionsM (Array Candidates) :=
-  getCandidatesAux rwInfo gpos (fun _ ↦ pure ())
+  getCandidatesAux rwInfo grwInfo? (fun _ ↦ pure ())
     (getMatches pres.rw.toRefinedDiscrTree) (getMatches pres.grw.toRefinedDiscrTree)
     (getMatches pres.app.toRefinedDiscrTree) (getMatches pres.appAt.toRefinedDiscrTree)
 
@@ -108,7 +111,7 @@ private partial def foldTasksM {α β} (tasks : Array (Task β)) (init : α) (f 
 /-- Spawn tasks for the given candidate premises and
 return an HTML that shows the incoming results -/
 def runSuggestions (kind : SectionKind) (assignableMVars : Array Expr) :
-    Candidates → ClickSuggestionsM Html
+    Candidates → ClickSuggestionsM ProofWidgets.Html
   | .rw info arr => go "rw" (·.isDuplicate ·) arr (·.name) (·.try info assignableMVars)
   | .grw info arr => go "grw" (·.isDuplicate ·) arr (·.name) (·.try info assignableMVars)
   | .app arr => go "apply" (·.isDuplicate ·) arr (·.name) (·.try assignableMVars)
@@ -117,19 +120,20 @@ where
   @[specialize]
   go {α β} [Ord α] [Inhabited α] (tactic : String) (isDup : α → α → MetaM Bool)
       (candidates : Array β) (premise : β → Premise)
-      (mkSuggestion : β → ClickSuggestionsM (Result α)) : ClickSuggestionsM Html := do
+      (mkSuggestion : β → ClickSuggestionsM (Result α)) :
+      ClickSuggestionsM ProofWidgets.Html := do
     let (html, token) ← mkRefreshComponent
     let tasks ← candidates.mapM fun lem ↦ spawnTask (premise lem) (mkSuggestion lem)
     discard <| BaseIO.asTask (prio := .dedicated) <| (← saveCtxM <| trackingComputation tactic do
       discard <| foldTasksM tasks ({} : SectionState α) fun s ↦ fun
         | .ok (some res) => do
           let s ← s.insertResult res isDup
-          token.updateLazy (renderSection tactic kind s)
+          token.updateLazy (renderSection kind s)
           return s
         | .ok none => pure s
         | .error e => do
           let s := { s with errors := s.errors.push e }
-          token.updateLazy (renderSection tactic kind s)
+          token.updateLazy (renderSection kind s)
           return s
       ).catchExceptions fun ex ↦ do
         if let .internal ex := ex then
@@ -154,7 +158,7 @@ def findRflTarget? (root subExpr : Expr) (rwKind : RwKind) : ClickSuggestionsM (
   catch _ =>
     return none
 
-/-- Compute the library rearch suggestions. This uses `token` to incrementally update the output. -/
+/-- Compute the library search suggestions. This uses `token` to incrementally update the output. -/
 public def librarySearchSuggestions (rootExpr subExpr : Expr) (lctx : LocalContext)
     (rwKind : RwKind) (parentDecl? : Option Name)
     (token : RefreshToken) : ClickSuggestionsM Unit := do
@@ -163,48 +167,50 @@ public def librarySearchSuggestions (rootExpr subExpr : Expr) (lctx : LocalConte
 
   let pos := (← read).pos
   let fvarId? := (← read).hyp?
-  let gpos ← getGrwPos? rootExpr subExpr pos fvarId?.isSome
   let rflTarget? ← Meta.withLCtx lctx {} <| findRflTarget? rootExpr subExpr rwKind
   let rwInfo := { rootExpr, subExpr, rflTarget?, pos, rwKind }
+  let grwInfo? :=
+    (← getGrwInfo? rootExpr subExpr pos fvarId?.isSome).map fun (rels, goals) ↦
+      { rootExpr, subExpr, rflTarget?, rwKind, rels, goals }
   let assignableMVars := Array.map Expr.mvar <| ←
     (subExpr.collectMVars {}).result.filterM (not <$> ·.isReadOnlyOrSyntheticOpaque)
   let choice : Choice := {
     rw := true
-    grw := !gpos.isEmpty
+    grw := grwInfo?.isSome
     app := pos == .root && fvarId?.isNone
     appAt := pos == .root && fvarId?.isSome
   }
 
   Core.checkInterrupted
-  token.update <div> loading local hypotheses ⏳️ </div>
+  token.update jsx%{<div> loading local hypotheses ⏳️ </div>}
   let pres ← computeLCtxDiscrTrees choice lctx fvarId?
   Core.checkInterrupted
-  for cand in ← getCandidates rwInfo gpos pres do
+  for cand in ← getCandidates rwInfo grwInfo? pres do
     sections := sections.push (← runSuggestions .hyp assignableMVars cand)
 
   Core.checkInterrupted
-  token.update <div>
+  token.update jsx%{<div>
     {.element "div" #[] sections}
     <div> loading theorem in the current file ⏳️ </div>
-    </div>
+    </div>}
   let pres ← computeModuleDiscrTrees choice parentDecl?
   Core.checkInterrupted
-  for cand in ← getCandidates rwInfo gpos pres do
+  for cand in ← getCandidates rwInfo grwInfo? pres do
     sections := sections.push (← runSuggestions .currFile assignableMVars cand)
 
   Core.checkInterrupted
-  token.update <div>
+  token.update jsx%{<div>
     {.element "div" #[] sections}
     <div> initializing discrimination trees ⏳️ </div>
-    </div>
+    </div>}
   computeImportDiscrTrees choice
   Core.checkInterrupted
   let reportProgress (tac : String) :=
-    token.update <div>
+    token.update jsx%{<div>
       {.element "div" #[] sections}
-      <div> {.text s!"loading imported `{tac}` theorems ⏳️"} </div>
-      </div>
-  for cand in ← getImportCandidates rwInfo gpos reportProgress do
+      <div>{.text s!"loading imported `{tac}` theorems ⏳️"}</div>
+      </div>}
+  for cand in ← getImportCandidates rwInfo grwInfo? reportProgress do
     sections := sections.push (← runSuggestions .imported assignableMVars cand)
 
   token.update <| .element "div" #[] sections

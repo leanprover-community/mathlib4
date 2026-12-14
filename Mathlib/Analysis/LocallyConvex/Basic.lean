@@ -9,6 +9,10 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Topology.Bornology.Absorbs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local convexity
 
@@ -24,12 +28,14 @@ of norm less than `1`.
 ## Main declarations
 
 For a module over a normed ring:
+
 * `Absorbs`: A set `s` absorbs a set `t` if all large scalings of `s` contain `t`.
 * `Absorbent`: A set `s` is absorbent if every point eventually belongs to all large scalings of
   `s`.
 * `Balanced`: A set `s` is balanced if `a • s ⊆ s` for all `a` of norm less than `1`.
 
 ## Main Results
+
 * `Absorbent.submodule_eq_top` shows that when the base field is nontrivially normed, an absorbent
   submodule is actually the whole space. As an application, we show in
   `Absorbent.subset_image_iff_surjective` that a linear function is surjective if and only if its
@@ -37,7 +43,7 @@ For a module over a normed ring:
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -163,6 +169,11 @@ theorem Balanced.sub (hs : Balanced 𝕜 s) (ht : Balanced 𝕜 t) : Balanced �
   exact hs.add ht.neg
 
 theorem balanced_zero : Balanced 𝕜 (0 : Set E) := fun _a _ha => (smul_zero _).subset
+
+theorem Balanced.image [AddCommGroup F] [Module 𝕜 F] (hs : Balanced 𝕜 s)
+    (f : E →ₗ[𝕜] F) : Balanced 𝕜 (f '' s) := by
+  rintro a ha _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+  exact ⟨a • x, hs a ha (smul_mem_smul_set hx), by rw [map_smul]⟩
 
 end Module
 

@@ -9,12 +9,15 @@ public import Mathlib.CategoryTheory.Limits.Final
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finality on Costructured Arrow categories
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Proposition 3.1.8(i)
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 3.1.8(i)
 -/
 
 public section
@@ -70,7 +73,6 @@ end Small
 variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
 variable {T : Type u₃} [Category.{v₃} T]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- A functor `L : A ⥤ T` is final if there is a final functor `R : B ⥤ T` such that for all
 `b : B`, the canonical functor `CostructuredArrow L (R.obj b) ⥤ Over (R.obj b)` is final. -/

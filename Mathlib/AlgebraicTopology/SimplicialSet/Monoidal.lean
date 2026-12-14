@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monoidal category structure on simplicial sets
 
@@ -21,7 +24,6 @@ the `SSet` if a category of functors to the category
 of types and that the category of types have chosen
 finite products. As a result, we obtain a monoidal
 category structure on `SSet`.
-
 -/
 
 @[expose] public section
@@ -127,7 +129,7 @@ namespace Subcomplex
 /-- The external product of subcomplexes of simplicial sets. -/
 @[simps]
 def prod {X Y : SSet.{u}} (A : X.Subcomplex) (B : Y.Subcomplex) : (X ⊗ Y).Subcomplex where
-  obj Δ := (A.obj Δ).prod (B.obj Δ)
+  obj Δ := A.obj Δ ×ˢ B.obj Δ
   map i _ hx := ⟨A.map i hx.1, B.map i hx.2⟩
 
 lemma prod_monotone {X Y : SSet.{u}}
@@ -143,7 +145,6 @@ lemma prod_le_prod_top {X Y : SSet.{u}} (A : X.Subcomplex) (B : Y.Subcomplex) :
     A.prod B ≤ A.prod ⊤ :=
   prod_monotone (by rfl) le_top
 
-set_option backward.isDefEq.respectTransparency false in
 lemma range_tensorHom {X₁ X₂ Y₁ Y₂ : SSet.{u}} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) :
     range (f₁ ⊗ₘ f₂) = (range f₁).prod (range f₂) := by
   ext m ⟨y₁, y₂⟩
@@ -248,11 +249,9 @@ variable {X Y : SSet.{u}} (S : X.Subcomplex) (T : Y.Subcomplex)
 /-- Given `S ≤ X` and `T ≤ Y`, this is the subcomplex of `X ⊗ Y` given by `(X ⊗ T) ⊔ (S ⊗ Y)`. -/
 def unionProd : (X ⊗ Y).Subcomplex := ((⊤ : X.Subcomplex).prod T) ⊔ (S.prod ⊤)
 
-set_option backward.defeqAttrib.useBackward true in
 lemma mem_unionProd_iff {n : SimplexCategoryᵒᵖ} (x : (X ⊗ Y).obj n) :
     dsimp% x ∈ (unionProd S T).obj _ ↔ x.2 ∈ T.obj _ ∨ x.1 ∈ S.obj _ := by
-  dsimp [unionProd, Set.prod]
-  cat_disch
+  simp [unionProd, Set.mem_prod (α := X.obj n)]
 
 lemma top_prod_le_unionProd : (⊤ : X.Subcomplex).prod T ≤ S.unionProd T := le_sup_left
 
@@ -291,11 +290,7 @@ lemma ι₂_ι : ι₂ S T ≫ (unionProd S T).ι = S.ι ▷ Y := rfl
 
 lemma bicartSq : BicartSq (S.prod T) ((⊤ : X.Subcomplex).prod T) (S.prod ⊤) (unionProd S T) where
   sup_eq := rfl
-  inf_eq := by
-    ext n ⟨x, y⟩
-    change _ ∧ _ ↔ _
-    simp [prod, Set.prod, Membership.mem, Set.Mem, Set.ofPred]
-    tauto
+  inf_eq := by ext n; simp [Set.mem_prod (α := X.obj n), and_comm]
 
 lemma isPushout : IsPushout (S.ι ▷ (T : SSet)) ((S : SSet) ◁ T.ι)
     (unionProd.ι₁ S T) (unionProd.ι₂ S T) :=
@@ -304,7 +299,6 @@ lemma isPushout : IsPushout (S.ι ▷ (T : SSet)) ((S : SSet) ◁ T.ι)
     (prodIso _ _ ≪≫ whiskerLeftIso _ (topIso Y))
     (Iso.refl _) rfl rfl rfl rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma preimage_β_hom : (unionProd S T).preimage (β_ _ _).hom = unionProd T S := by
   ext n ⟨x, y⟩

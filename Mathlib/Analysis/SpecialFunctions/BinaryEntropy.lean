@@ -344,9 +344,9 @@ lemma deriv2_qaryEntropy :
       rw [deriv_fun_sub ?_ (differentiableAt_log xne0)]
       · rw [deriv.log differentiableAt_fun_id xne0]
         simp only [deriv_id'', one_div]
-        · have {q : ℝ} (p : ℝ) : DifferentiableAt ℝ (fun p => q - p) p := by fun_prop
-          simp [field, sub_ne_zero_of_ne xne1.symm, this]
-          ring
+        have {q : ℝ} (p : ℝ) : DifferentiableAt ℝ (fun p => q - p) p := by fun_prop
+        simp [field, sub_ne_zero_of_ne xne1.symm, this]
+        ring
       · apply DifferentiableAt.add
         · simp only [differentiableAt_const]
         exact DifferentiableAt.log (by fun_prop) (sub_ne_zero.mpr xne1.symm)
@@ -411,7 +411,7 @@ lemma qaryEntropy_strictAntiOn (qLe2 : 2 ≤ q) :
     · simp only [sub_neg, gt_iff_lt]
       rw [← log_mul (by linarith) (by linarith)]
       apply Real.strictMonoOn_log (mem_Ioi.mpr (show 0 < (↑q - 1) * (1 - p) by nlinarith))
-      · simp_all only [mem_Ioi]
+      · simp only [mem_Ioi]
         linarith
       · have qpos : 0 < (q : ℝ) := by positivity
         ring_nf
@@ -441,10 +441,10 @@ lemma strictConcaveOn_qaryEntropy : StrictConcaveOn ℝ (Icc 0 1) (qaryEntropy q
   apply strictConcaveOn_of_deriv2_neg (convex_Icc 0 1) qaryEntropy_continuous.continuousOn
   intro p hp
   rw [deriv2_qaryEntropy]
-  · simp_all only [interior_Icc, mem_Ioo]
-    apply div_neg_of_neg_of_pos
-    · norm_num [show 0 < log 2 by positivity]
-    · simp_all only [mul_pos_iff_of_pos_left, sub_pos]
+  simp_all only [interior_Icc, mem_Ioo]
+  apply div_neg_of_neg_of_pos
+  · norm_num [show 0 < log 2 by positivity]
+  · simp_all only [mul_pos_iff_of_pos_left, sub_pos]
 
 lemma strictConcave_binEntropy : StrictConcaveOn ℝ (Icc 0 1) binEntropy :=
   qaryEntropy_two ▸ strictConcaveOn_qaryEntropy

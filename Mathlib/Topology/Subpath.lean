@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 import Batteries.Data.Fin.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subpaths and concatenation of paths
 
@@ -38,18 +41,6 @@ namespace Path
 /-!
 ## Subpaths
 -/
-
-@[deprecated (since := "2026-03-20")]
-alias subpathAux := Icc.convexComb
-
-@[deprecated (since := "2026-03-20")]
-alias subpathAux_zero := Icc.convexComb_zero
-
-@[deprecated (since := "2026-03-20")]
-alias subpathAux_one := Icc.convexComb_one
-
-@[deprecated (since := "2026-03-20")]
-alias subpathAux_continuous := Icc.continuous_convexComb_prod
 
 /-- The subpath of `γ` from `t₀` to `t₁`. -/
 def subpath (γ : Path a b) (t₀ t₁ : I) : Path (γ t₀) (γ t₁) where
@@ -209,7 +200,6 @@ theorem concat_one (p : Fin 2 → X) (F) :
 theorem concat_two (p : Fin 3 → X) (F) :
     Homotopic (concat p F) ((F 0).trans (F 1)) := by
   simpa [concat_succ] using hcomp ⟨Homotopy.reflTrans _⟩ (refl _)
-
 
 /-- Alternative to `Path.Homotopy.concatHcomp` in terms of `Path.Homotopic`. -/
 theorem concat_hcomp (p : Fin (n + 1) → X) (F G : (k : Fin n) → Path (p k.castSucc) (p k.succ))
