@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonempty
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connected components of simplicial sets
 
@@ -21,10 +24,9 @@ of a simplicial sets. We also introduce typeclasses
 * Show `π₀ X` is a coequalizer of the two face maps `X _⦋1⦌ → X _⦋0⦌` (@joelriou)
 * Show `π₀ X` identifies to the colimit of `X` as a functor to types
 
-## References:
+## References
 
-- [Kerodon 00G5: Connected Components of Simplicial Sets](https://kerodon.net/tag/00G5)
-
+* [Kerodon 00G5: Connected Components of Simplicial Sets](https://kerodon.net/tag/00G5)
 -/
 
 @[expose] public section
@@ -131,12 +133,12 @@ def isColimitCoforkπ₀ : IsColimit X.coforkπ₀ :=
   Cofork.IsColimit.mk _
     (fun s ↦ ↾π₀.lift s.π (fun x₀ x₁ e ↦ by
       simpa only [← e.src_eq, ← e.tgt_eq] using!
-        ConcreteCategory.congr_hom s.condition e.edge))
+        congr($s.condition e.edge)))
     (fun s ↦ rfl)
     (fun s m hm ↦ by
       ext (x : π₀ X)
       induction x
-      exact ConcreteCategory.congr_hom hm _)
+      congrm $hm _)
 
 /-- The colimit cofork exhibiting the natural transformation
 `toπ₀NatTrans : SSet.evaluation.obj (op ⦋0⦌) ⟶ π₀Functor`
@@ -152,7 +154,7 @@ of the two face maps `δ (0 : Fin 2)` and `δ 1`, considered
 as natural transformations. -/
 def isColimitCoforkπ₀Functor : IsColimit coforkπ₀Functor.{u} :=
   evaluationJointlyReflectsColimits _ (fun X ↦
-    (isColimitMapCoconeCoforkEquiv _ _).2 X.isColimitCoforkπ₀)
+    (isColimitMapCoconeCoforkEquiv _ _).invFun X.isColimitCoforkπ₀)
 
 variable (X)
 

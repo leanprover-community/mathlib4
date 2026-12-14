@@ -6,15 +6,20 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.Convex.Topology
-public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.Topology.Algebra.Module.Cardinality
+
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Analysis.Normed.Module.Convex
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Connectedness of subsets of vector spaces
 
 We show several results related to the (path)-connectedness of subsets of real vector spaces:
+
 * `Set.Countable.isPathConnected_compl_of_one_lt_rank` asserts that the complement of a countable
   set is path-connected in a space of dimension `> 1`.
 * `isPathConnected_compl_singleton_of_one_lt_rank` is the special case of the complement of a
@@ -91,7 +96,7 @@ theorem Set.Countable.isPathConnected_compl_of_one_lt_rank
     rw [sub_eq_add_neg _ x]
     apply Eq.subset
     apply segment_inter_eq_endpoint_of_linearIndependent_of_ne _ htt'.symm
-    convert! hy.units_smul ![-1, 1]
+    convert hy.units_smul ![-1, 1]
     simp [← List.ofFn_inj]
   obtain ⟨t, ht⟩ : Set.Nonempty ({t : ℝ | ([c + x -[ℝ] c + t • y] ∩ s).Nonempty}
       ∪ {t : ℝ | ([c - x -[ℝ] c + t • y] ∩ s).Nonempty})ᶜ := ((A.union B).dense_compl ℝ).nonempty
@@ -101,12 +106,12 @@ theorem Set.Countable.isPathConnected_compl_of_one_lt_rank
   have JA : JoinedIn sᶜ a z := by
     apply JoinedIn.of_segment_subset
     rw [subset_compl_iff_disjoint_right, disjoint_iff_inter_eq_empty]
-    convert! ht.2
+    convert ht.2
     exact Ia.symm
   have JB : JoinedIn sᶜ b z := by
     apply JoinedIn.of_segment_subset
     rw [subset_compl_iff_disjoint_right, disjoint_iff_inter_eq_empty]
-    convert! ht.1
+    convert ht.1
     exact Ib.symm
   exact JA.trans JB.symm
 

@@ -5,14 +5,16 @@ Authors: Eric Rodriguez
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Defs
-public import Mathlib.Algebra.Ring.Defs
-public import Mathlib.Algebra.Order.Ring.Defs
-public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
-public import Mathlib.Data.Multiset.Defs
-public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.Algebra.Group.Int.Defs
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
+
+import Mathlib.Data.Fintype.Defs
+import Mathlib.Data.Multiset.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sign type
@@ -22,7 +24,6 @@ This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic inst
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false in
 -- Don't generate unnecessary `sizeOf_spec` lemmas which the `simpNF` linter will complain about.
 set_option genSizeOfSpec false in
 /-- The type of signs. -/
@@ -225,7 +226,7 @@ instance (s : SignType) : CoeDep SignType s α :=
 lemma map_cast' {β : Type*} [One β] [Neg β] [Zero β]
     (f : α → β) (h₁ : f 1 = 1) (h₂ : f 0 = 0) (h₃ : f (-1) = -1) (s : SignType) :
     f s = s := by
-  cases s <;> simp only [SignType.cast, h₁, h₂, h₃]
+  cases s <;> simp [SignType.cast, h₁, h₂, h₃]
 
 /-- Casting out of `SignType` respects composition with suitable bundled homomorphism types. -/
 lemma map_cast {α β F : Type*} [AddGroupWithOne α] [One β] [SubtractionMonoid β]

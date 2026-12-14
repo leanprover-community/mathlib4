@@ -6,18 +6,21 @@ Authors: Oliver Nash, Antoine Labelle
 module
 
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Contractions
 
-Given modules $M, N$ over a commutative ring $R$, this file defines the natural linear maps:
-$M^* \otimes M \to R$, $M \otimes M^* \to R$, and $M^* \otimes N → Hom(M, N)$, as well as proving
+Given modules `M, N` over a commutative ring `R`, this file defines the natural linear maps:
+$`M^* \otimes M \to R`, $`M \otimes M^* \to R`, and $`M^* \otimes N → Hom(M, N)`, as well as proving
 some basic properties of these maps.
 
 It also constructs linear equivalences between tensor products of hom modules and hom modules of
 tensor products:
+
 * `lTensorHomEquivHomLTensor`: `P ⊗ Hom(M, Q) ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `rTensorHomEquivHomRTensor`: `Hom(M, P) ⊗ Q ≃ₗ Hom(M, P ⊗ Q)` for `M` finite projective
 * `TensorProduct.homTensorHomEquiv`: `Hom(M, P) ⊗ Hom(N, Q) ≃ₗ Hom(M ⊗ N, P ⊗ Q)` for `M`, `N`
@@ -135,7 +138,7 @@ theorem toMatrix_dualTensorHom {m : Type*} {n : Type*} [Fintype m] [Finite n] [D
   by_cases hij : i = i' ∧ j = j'
   · simp [LinearMap.toMatrix_apply, hij]
   · rw [and_iff_not_or_not, Classical.not_not] at hij
-    rcases hij with hij | hij <;> simp [LinearMap.toMatrix_apply, Finsupp.single_eq_pi_single, hij]
+    rcases hij with hij | hij <;> simp [LinearMap.toMatrix_apply, Finsupp.coe_single, hij]
 
 section
 
@@ -146,8 +149,8 @@ private theorem finite_projective_of_one_mem_range_dualTensorHom :
     Module.Finite R M ∧ Projective R M := by
   have ⟨t, eq⟩ := h
   obtain ⟨s, rfl⟩ := TensorProduct.exists_finset t
-  let f : (s → R) →ₗ[R] M := Fintype.linearCombination R (·.1.2)
-  have : f ∘ₗ pi (·.1.1) = 1 := by
+  let f : (s → R) →ₗ[R] M := Fintype.linearCombination R (·.val.2)
+  have : f ∘ₗ pi (·.val.1) = 1 := by
     ext; simp [f, ← eq, Fintype.linearCombination_apply, ← s.sum_coe_sort]
   exact ⟨.of_surjective f (surjective_of_comp_eq_id _ _ this), .of_split _ f this⟩
 
@@ -168,7 +171,7 @@ section Fintype
 variable [DecidableEq ι] [Fintype ι] (b : Basis ι R M)
 
 attribute [-ext] AlgebraTensorModule.curry_injective in
-/-- If `M` is free, the natural linear map $M^* ⊗ N → Hom(M, N)$ is an equivalence. This function
+/-- If `M` is free, the natural linear map $`M^* ⊗ N → Hom(M, N)` is an equivalence. This function
 provides this equivalence in return for a basis of `M`. -/
 -- We manually create simp-lemmas because `@[simps]` generates a malformed lemma
 noncomputable def dualTensorHomEquivOfBasis : Module.Dual R M ⊗[R] N ≃ₗ[R] M →ₗ[R] N :=
@@ -242,7 +245,7 @@ theorem dualTensorHom_bijective_of_comp_eq_id_right (f : N →ₗ[R] P) (g : P �
   right := .of_comp (g := g.lTensor _) <| by
     rw [← coe_comp, dualTensorHom_comp_lTensor, coe_comp]
     refine (surjective_of_comp_eq_id (f.compRight R) _ ?_).comp h.2
-    ext; exact congr($comp_eq_id _)
+    ext; congrm $comp_eq_id _
 
 theorem dualTensorHom_fun_bijective [Finite ι] (h : Function.Bijective (dualTensorHom R M N)) :
     Function.Bijective (dualTensorHom R M (ι → N)) :=
@@ -277,10 +280,10 @@ lemma dualTensorHom_bijective : Function.Bijective (dualTensorHom R M N) := by
       ← coe_dualTensorHomEquivOfBasis (Pi.basisFun ..)]
     refine (surjective_of_comp_eq_id (f.lcomp R N) _ ?_).comp (EquivLike.surjective _)
     ext φ x
-    exact congr(φ ($eq x))
+    congrm φ ($eq x)
 
 variable (R M N) in
-/-- If `M` is finite projective, the natural map $M^* ⊗ N → Hom(M, N)$ is an equivalence. -/
+/-- If `M` is finite projective, the natural map $`M^* ⊗ N → Hom(M, N)` is an equivalence. -/
 noncomputable def dualTensorHomEquiv : Dual R M ⊗[R] N ≃ₗ[R] M →ₗ[R] N :=
   .ofBijective (dualTensorHom R M N) dualTensorHom_bijective
 
@@ -405,11 +408,12 @@ section
 variable [Module.Finite R M] [Module.Finite R N] [Projective R M] [Projective R N]
 
 variable (R M N) in
-/-- A linear equivalence between `Dual M ⊗ Dual N` and `Dual (M ⊗ N)` when `M` and `N` are finite
+/--
+A linear equivalence between `Dual M ⊗ Dual N` and `Dual (M ⊗ N)` when `M` and `N` are finite
 projective modules. It sends `f ⊗ g` to the composition of `TensorProduct.map f g` with the natural
 isomorphism `R ⊗ R ≃ R`.
 
-Note that `dualDistribEquiv` is not defined directly in terms of `dualDistri`, but the
+Note that `dualDistribEquiv` is not defined directly in terms of `dualDistrib`, but the
 equivalence between the two is given by `toLinearMap_dualDistribEquiv` and
 `dualDistribEquiv_tmul_tmul`.
 -/

@@ -5,8 +5,12 @@ Authors: Winston Yin
 -/
 module
 
-public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.Analysis.ODE.PicardLindelof
+
+import Mathlib.Analysis.ODE.Gronwall
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Existence and uniqueness of solutions to ODEs
@@ -59,7 +63,7 @@ theorem exists_eq_forall_mem_Icc_hasDerivWithinAt
       ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t := by
   obtain ⟨α, hα⟩ := FunSpace.exists_isFixedPt_next hf hx
   refine ⟨α.compProj, by rw [FunSpace.compProj_val, ← hα, FunSpace.next_apply₀], fun t ht ↦ ?_⟩
-  apply hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
+  apply hasDerivWithinAt_picard_Icc t₀.property hf.continuousOn_uncurry
     α.continuous_compProj.continuousOn (fun _ ht' ↦ α.compProj_mem_closedBall hf.mul_max_le)
     x ht |>.congr_of_mem _ ht
   intro t' ht'
@@ -92,7 +96,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
   · rw [hα']
     beta_reduce
     rw [dite_eq_left hx, FunSpace.compProj_apply]
-    apply hasDerivWithinAt_picard_Icc t₀.2 hf.continuousOn_uncurry
+    apply hasDerivWithinAt_picard_Icc t₀.property hf.continuousOn_uncurry
       (α x hx |>.continuous_compProj.continuousOn)
       (fun _ ht' ↦ α x hx |>.compProj_mem_closedBall hf.mul_max_le)
       x ht |>.congr_of_mem _ ht
@@ -131,7 +135,7 @@ theorem exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt
 
 end IsPicardLindelof
 
-/-! ## $C^1$ vector field -/
+/-! ## $`C^1` vector field -/
 
 namespace ContDiffAt
 
@@ -185,7 +189,7 @@ end ContDiffAt
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {v : ℝ → E → E} {s : ℝ → Set E} {K : ℝ≥0} {f g : ℝ → E} {a b t₀ : ℝ}
 
-/-- There exists only one solution of an ODE $\dot x=v(t, x)$ in a set `s ⊆ ℝ × E` with
+/-- There exists only one solution of an ODE $`\dot x=v(t, x)` in a set `s ⊆ ℝ × E` with
 a given initial value provided that the RHS is Lipschitz continuous in `x` within `s`,
 and we consider only solutions included in `s`.
 
@@ -236,12 +240,12 @@ theorem ODE_solution_unique_of_mem_Icc_left
     (hf.comp continuousOn_neg hmt1) _ (fun _ ht ↦ hfs _ (hmt2 ht))
     (hg.comp continuousOn_neg hmt1) _ (fun _ ht ↦ hgs _ (hmt2 ht)) (by simp [hb])
   · intro t ht
-    convert!
+    convert
       HasFDerivWithinAt.comp_hasDerivWithinAt t (hf' (-t) (hmt2 ht))
         (hasDerivAt_neg t).hasDerivWithinAt (hmt3 t)
     simp
   · intro t ht
-    convert!
+    convert
       HasFDerivWithinAt.comp_hasDerivWithinAt t (hg' (-t) (hmt2 ht))
         (hasDerivAt_neg t).hasDerivWithinAt (hmt3 t)
     simp
@@ -321,7 +325,7 @@ theorem ODE_solution_unique_of_eventually
     (Real.ball_eq_Ioo t₀ ε ▸ mem_ball_self hε)
     (fun _ ht ↦ (h _ ht).2.1) (fun _ ht ↦ (h _ ht).2.2) heq
 
-/-- There exists only one solution of an ODE $\dot x=v(t, x)$ with
+/-- There exists only one solution of an ODE $`\dot x=v(t, x)` with
 a given initial value provided that the RHS is Lipschitz continuous in `x`. -/
 theorem ODE_solution_unique
     (hv : ∀ t, LipschitzWith K (v t))
@@ -335,7 +339,7 @@ theorem ODE_solution_unique
   ODE_solution_unique_of_mem_Icc_right (fun t _ => (hv t).lipschitzOnWith) hf hf' hfs hg hg'
     (fun _ _ => trivial) ha
 
-/-- There exists only one global solution to an ODE $\dot x=v(t, x)$ with a given initial value
+/-- There exists only one global solution to an ODE $`\dot x=v(t, x)` with a given initial value
 provided that the RHS is Lipschitz continuous. -/
 theorem ODE_solution_unique_univ
     (hv : ∀ t, LipschitzOnWith K (v t) (s t))
