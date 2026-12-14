@@ -399,7 +399,7 @@ protected theorem StrictBlockTriangular.mul [Fintype m] [NonUnitalNonAssocSemiri
     (M * N).StrictBlockTriangular b :=
   hM.mul_blockTriangular hN.blockTriangular
 
-theorem BlockTriangular.diag_mul [Fintype m] [NonUnitalNonAssocSemiring R] [LinearOrder α]
+theorem BlockTriangular.diag_mul [Fintype m] [NonUnitalNonAssocSemiring R]
     {b : m → α} (hb : Function.Injective b)
     (hM : M.BlockTriangular b) (hN : N.BlockTriangular b) :
     (M * N).diag = M.diag * N.diag := by
