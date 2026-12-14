@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of continuously polynomial functions
 
 We expand the API around continuously polynomial functions. Notably, we show that this class is
@@ -42,11 +45,15 @@ theorem hasFiniteFPowerSeriesAt_const {c : F} {e : E} :
     HasFiniteFPowerSeriesAt (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e 1 :=
   ⟨⊤, hasFiniteFPowerSeriesOnBall_const⟩
 
-theorem CPolynomialAt_const {v : F} : CPolynomialAt 𝕜 (fun _ => v) x :=
+protected theorem CPolynomialAt.const {v : F} : CPolynomialAt 𝕜 (fun _ ↦ v) x :=
   ⟨constFormalMultilinearSeries 𝕜 E v, 1, hasFiniteFPowerSeriesAt_const⟩
 
-theorem CPolynomialOn_const {v : F} : CPolynomialOn 𝕜 (fun _ => v) s :=
-  fun _ _ => CPolynomialAt_const
+@[deprecated (since := "2026-11-30")] alias CPolynomialAt_const := CPolynomialAt.const
+
+protected theorem CPolynomialOn.const {v : F} : CPolynomialOn 𝕜 (fun _ ↦ v) s :=
+  fun _ _ ↦ .const
+
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_const := CPolynomialOn.const
 
 set_option backward.isDefEq.respectTransparency false in
 theorem HasFiniteFPowerSeriesOnBall.add (hf : HasFiniteFPowerSeriesOnBall f pf x n r)
@@ -141,7 +148,7 @@ theorem CPolynomialOn.prodMk {g : E → G} (hf : CPolynomialOn 𝕜 f s) (hg : C
   fun x hx ↦ (hf x hx).prodMk (hg x hx)
 
 /-!
-### Continuous multilinear maps
+## Continuous multilinear maps
 
 We show that continuous multilinear maps are continuously polynomial, and therefore analytic.
 -/
@@ -292,7 +299,7 @@ lemma analyticWithinAt_compContinuousLinearMapCLM (s : Set (E →L[𝕜] F)) (f�
 end ContinuousAlternatingMap
 
 /-!
-### Continuous linear maps into continuous multilinear maps
+## Continuous linear maps into continuous multilinear maps
 
 We show that a continuous linear map into continuous multilinear maps is continuously polynomial
 (as a function of two variables, i.e., uncurried). Therefore, it is also analytic.

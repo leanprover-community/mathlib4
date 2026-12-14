@@ -74,7 +74,7 @@ public theorem IsPowMul.unique [CompleteSpace K] {f g : AlgebraNorm K L}
 /-- Uniqueness of multiplicative algebra norms over complete normed fields. -/
 public theorem MulAlgebraNorm.unique [CompleteSpace K] (f g : MulAlgebraNorm K L) : f = g := by
   simpa [DFunLike.ext_iff] using
-    IsPowMul.unique (f := f.toAlgebraNorm) (g := g.toAlgebraNorm) f.isPowMul g.isPowMul
+    IsPowMul.unique (f := f.toAlgebraNorm) (g := g.toAlgebraNorm) (.ofHom f) (.ofHom g)
 
 /-- A power-multiplicative algebra norm over a complete normed field is multiplicative. -/
 @[expose]

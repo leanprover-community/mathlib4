@@ -7,10 +7,14 @@ module
 
 public import Mathlib.Algebra.Algebra.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of non-unital algebras
 
 This file defines morphisms between two types, each of which carries:
+
 * an addition,
 * an additive zero,
 * a multiplication,
@@ -163,7 +167,7 @@ instance : FunLike (A →ₛₙₐ[φ] B) A B where
 theorem toFun_eq_coe (f : A →ₛₙₐ[φ] B) : f.toFun = ⇑f :=
   rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →ₛₙₐ[φ] B) : A → B := f
 
 initialize_simps_projections NonUnitalAlgHom
@@ -430,6 +434,11 @@ theorem inr_apply (x : B) : inr R A B x = (0, x) :=
   rfl
 
 end Prod
+
+/-- Interpret a non-unital algebra morphism as a non-unital ring morphism. -/
+def toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : A →ₙ+* B := NonUnitalRingHomClass.toNonUnitalRingHom f
+
+@[simp] lemma coe_toNonUnitalRingHom (f : A →ₛₙₐ[φ] B) : ⇑f.toNonUnitalRingHom = f := rfl
 
 end NonUnitalAlgHom
 

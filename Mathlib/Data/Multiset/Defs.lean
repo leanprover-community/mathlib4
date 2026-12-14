@@ -11,6 +11,9 @@ public import Mathlib.Order.Monotone.Defs
 public import Mathlib.Order.RelClasses
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multisets
 
@@ -24,12 +27,10 @@ importing `Multiset.Defs`.
 ## Main definitions
 
 * `Multiset`: the type of finite sets with duplicates allowed.
-
 * `Coe (List α) (Multiset α)`: turn a list into a multiset by forgetting the order.
 * `Multiset.pmap`: map a partial function defined on a superset of the multiset's elements.
 * `Multiset.attach`: add a proof of membership to the elements of the multiset.
 * `Multiset.card`: number of elements of a multiset (counted with repetition).
-
 * `Membership α (Multiset α)` instance: `x ∈ s` if `x` has multiplicity at least one in `s`.
 * `Subset (Multiset α)` instance: `s ⊆ t` if every `x ∈ s` also enjoys `x ∈ t`.
 * `PartialOrder (Multiset α)` instance: `s ≤ t` if all `x` have multiplicity in
@@ -367,7 +368,8 @@ end Nodup
 
 section SizeOf
 
-/-- Defines a size for a multiset by referring to the size of the underlying list.
+/--
+Defines a size for a multiset by referring to the size of the underlying list.
 
 This has to be defined before the definition of `Finset`, otherwise its automatically generated
 `SizeOf` instance will be wrong.
