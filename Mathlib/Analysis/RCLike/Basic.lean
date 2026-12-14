@@ -16,6 +16,11 @@ public import Mathlib.Analysis.Normed.Ring.Finite
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.LinearCombination
 
+import Batteries.Classes.Cast
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
 
@@ -38,7 +43,7 @@ The coercion from reals into an `RCLike` field is done by registering `RCLike.of
 a `CoeTC`. For this to work, we must proceed carefully to avoid problems involving circular
 coercions in the case `K=ℝ`; in particular, we cannot use the plain `Coe` and must set
 priorities carefully. This problem was already solved for `ℕ`, and we copy the solution detailed
-in `Mathlib/Data/Nat/Cast/Defs.lean`. See also Note [coercion into rings] for more details.
+in `Mathlib/Data/Nat/Cast/Defs.lean`. See also {library_note}`coercion into rings` for more details.
 
 In addition, several lemmas need to be set at priority 900 to make sure that they do not override
 their counterparts in `Mathlib/Analysis/Complex/Basic.lean` (which causes linter errors).
@@ -99,7 +104,7 @@ namespace RCLike
 @[coe] abbrev ofReal : ℝ → K := Algebra.cast
 
 /-- The priority must be set at 900 to ensure that coercions are tried in the right order.
-See Note [coercion into rings], or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
+See {library_note}`coercion into rings`, or `Mathlib/Data/Nat/Cast/Basic.lean` for more details. -/
 noncomputable instance (priority := 900) algebraMapCoe : CoeTC ℝ K :=
   ⟨ofReal⟩
 
