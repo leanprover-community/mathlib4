@@ -9,6 +9,9 @@ public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.UpperLower.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The complete lattice structure on `UpperSet`/`LowerSet`
 
@@ -38,8 +41,8 @@ instance : SetLike (UpperSet α) α where
   coe := UpperSet.carrier
   coe_injective s t h := by cases s; cases t; congr
 
-/-- See Note [custom simps projection]. -/
-@[to_dual /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_dual /-- See {library_note}`custom simps projection`. -/]
 def Simps.coe (s : UpperSet α) : Set α := s
 
 initialize_simps_projections UpperSet (carrier → coe, as_prefix coe)

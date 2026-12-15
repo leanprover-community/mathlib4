@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.RestrictedYoneda
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise left Kan extension along the Yoneda embedding
 
@@ -26,7 +29,7 @@ see `Presheaf.restrictedShrinkYonedaAdjunction`.
 
 ## References
 
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * https://ncatlab.org/nlab/show/Yoneda+extension
 -/
 

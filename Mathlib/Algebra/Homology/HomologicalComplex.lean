@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.Basic
 public import Mathlib.CategoryTheory.GradedObject
 public import Mathlib.CategoryTheory.Subobject.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homological complexes.
 
@@ -45,7 +48,8 @@ open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 variable {ι : Type*}
 variable (V : Type u) [Category.{v} V] [HasZeroMorphisms V]
 
-/-- A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
+/--
+A `HomologicalComplex V c` with a "shape" controlled by `c : ComplexShape ι`
 has chain groups `X i` (objects in `V`) indexed by `i : ι`,
 and a differential `d i j` whenever `c.Rel i j`.
 
@@ -712,7 +716,8 @@ lemma mk_d (n : ℕ) :
   rw [dite_eq_left (by rfl), eqToHom_refl, id_comp]
   rfl
 
-/-- A simpler inductive constructor for `ℕ`-indexed chain complexes.
+/--
+A simpler inductive constructor for `ℕ`-indexed chain complexes.
 
 You provide explicitly the first differential,
 then a function which takes a differential,
@@ -789,7 +794,8 @@ variable (P Q : ChainComplex V ℕ) (zero : P.X 0 ⟶ Q.X 0) (one : P.X 1 ⟶ Q.
           f' ≫ Q.d (n + 1) n = P.d (n + 1) n ≫ f),
       Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 2), f'' ≫ Q.d (n + 2) (n + 1) = P.d (n + 2) (n + 1) ≫ p.2.1)
 
-/-- An auxiliary construction for `mkHom`.
+/--
+An auxiliary construction for `mkHom`.
 
 Here we build by induction a family of commutative squares,
 but don't require at the type level that these successive commutative squares actually agree.

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.ToTensorPower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The free product of $R$-algebras
 
@@ -40,7 +43,7 @@ general $R$-algebras.
 
 ## TODO
 
-- Induction principle for `FreeProduct`
+* Induction principle for `FreeProduct`
 -/
 
 @[expose] public section
