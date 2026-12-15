@@ -623,7 +623,6 @@ lemma comp_aeval_apply {B : Type*} [CommSemiring B] [Algebra R B] (φ : S₁ →
     φ (aeval f p) = aeval (fun i ↦ φ (f i)) p := by
   rw [← comp_aeval, AlgHom.coe_comp, comp_apply]
 
-@[simp]
 theorem map_aeval {B : Type*} [CommSemiring B] (g : σ → S₁) (φ : S₁ →+* B) (p : MvPolynomial σ R) :
     φ (aeval g p) = eval₂Hom (φ.comp (algebraMap R S₁)) (fun i => φ (g i)) p := by
   rw [← comp_eval₂Hom]
@@ -717,6 +716,28 @@ theorem aeval_sum {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) :
 theorem aeval_prod {ι : Type*} (s : Finset ι) (φ : ι → MvPolynomial σ R) :
     aeval f (∏ i ∈ s, φ i) = ∏ i ∈ s, aeval f (φ i) :=
   map_prod (MvPolynomial.aeval f) _ _
+
+variable (p) in
+theorem dvd_aeval_sub_of_forall_dvd_sub {S : Type*} [CommRing S] [Algebra R S] {f g : σ → S} {a : S}
+    (ha : ∀ i : σ, a ∣ f i - g i) : a ∣ p.aeval f - p.aeval g := by
+  induction p using MvPolynomial.induction_on with
+  | C => simp
+  | add p q ihp ihq =>
+    rw [map_add, map_add, add_sub_add_comm]
+    exact dvd_add ihp ihq
+  | mul_X p i ih =>
+    rw [map_mul, map_mul, aeval_X, aeval_X]
+    obtain ⟨b, hb⟩ := ih
+    obtain ⟨c, hc⟩ := ha i
+    refine ⟨p.aeval f * c + g i * b, ?_⟩
+    rw [mul_add, mul_left_comm, ← hc, ← mul_assoc, mul_right_comm, ← hb, mul_sub, sub_mul,
+      sub_add_sub_cancel]
+
+theorem dvd_eval_sub_of_forall_dvd_sub {R : Type*} [CommRing R] (p : MvPolynomial σ R)
+    {f g : σ → R} {a : R} (ha : ∀ i : σ, a ∣ f i - g i) :
+    a ∣ p.eval f - p.eval g := by
+  rw [← aeval_eq_eval, ← aeval_eq_eval]
+  exact dvd_aeval_sub_of_forall_dvd_sub p ha
 
 variable (R)
 

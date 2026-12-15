@@ -10,6 +10,9 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuously differentiable functions supported in a given compact set
 
@@ -67,8 +70,8 @@ In the `Distributions` scope, we introduce the following notations:
 * Having the parameter `n` (instead of just using smooth functions) is useful because
   it allows us to track the regularity of our operations, which will tell us how the order
   of a distribution behaves under the transpose of said operation. For example, the fact
-  that differentiation of test functions *decreases* regularity by (at most) one will imply that
-  differentiation of distributions *increases* their order by (at most) one. This comes
+  that differentiation of test functions _decreases_ regularity by (at most) one will imply that
+  differentiation of distributions _increases_ their order by (at most) one. This comes
   with the downside of many regularity parameters; we considered specializing all the
   definitions to the (most common) smooth case, but we believe it is better to wait and see
   what is more practical to use later on.
@@ -170,7 +173,7 @@ protected theorem compact_supp (f : 𝓓^{n}_{K}(E, F)) : HasCompactSupport f :=
 theorem toFun_eq_coe {f : 𝓓^{n}_{K}(E, F)} : f.toFun = (f : E → F) :=
   rfl
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (f : 𝓓^{n}_{K}(E, F)) : E → F := f
 
 initialize_simps_projections ContDiffMapSupportedIn (toFun → coe, as_prefix coe)
@@ -1016,7 +1019,7 @@ lemma norm_integralAgainstBilinLM_le {B : F₁ →L[𝕜] F₂ →L[𝕜] F₃} 
 
 -- TODO: semilinearize
 /-- Given a continuous `𝕜`-bilinear map `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃`, a measure `μ` on `E`,
-and a function `φ : E → F₂` which is integrable on `K`, this is the *continuous* `𝕜`-linear map
+and a function `φ : E → F₂` which is integrable on `K`, this is the _continuous_ `𝕜`-linear map
 `f ↦ ∫ x, B (f x) (φ x) ∂μ` from `𝓓^{n}_{K}(E, F₁)` to `F₃`. Otherwise, this is the zero map. -/
 noncomputable def integralAgainstBilinCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (μ : Measure E) (φ : E → F₂) :
     𝓓^{n}_{K}(E, F₁) →L[𝕜] F₃ :=
@@ -1057,7 +1060,7 @@ variable {𝕜} {F₁ F₂ F₃ G : Type*} [NormedAlgebra ℝ 𝕜]
 
 open ContinuousLinearMap Finset
 
-/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on 𝓓^{n}_{K}(E, F₁),
+/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_{K}(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function.
 
 TODO: Introduce a type of bundled C^k functions. -/

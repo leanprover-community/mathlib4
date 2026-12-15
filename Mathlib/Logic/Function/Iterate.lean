@@ -190,6 +190,11 @@ theorem Iterate.rec_zero (motive : α → Sort*) {f : α → α} (app : ∀ a, m
     {a : α} (arg : motive a) : Iterate.rec motive arg app 0 = arg :=
   rfl
 
+/-- The `Iff` version of `Function.Iterate.rec`. -/
+theorem iterate_iff {f : α → α} {P : α → Prop} (hf : ∀ x, P (f x) ↔ P x) (n : ℕ) (x : α) :
+    P (f^[n] x) ↔ P x :=
+  Iterate.rec _ .rfl (fun a ↦ (hf a).trans) _
+
 variable {f} {m n : ℕ} {a : α}
 
 theorem LeftInverse.iterate {g : α → α} (hg : LeftInverse g f) (n : ℕ) :
