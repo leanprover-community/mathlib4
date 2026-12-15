@@ -24,7 +24,7 @@ which it searches for or takes from the user. The kinds of certificates are the 
 
 public meta section
 
-open Lean Meta Elab Tactic Qq Polynomial
+open Lean Meta Elab Tactic Qq Polynomial Mathlib.Tactic.Polynomial
 
 namespace Mathlib.Tactic.PolynomialIrred
 

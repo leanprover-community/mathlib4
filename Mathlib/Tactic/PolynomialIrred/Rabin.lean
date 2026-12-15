@@ -107,7 +107,7 @@ end
 
 public meta section
 
-open Lean Meta Qq
+open Lean Meta Qq Mathlib.Tactic.Polynomial
 
 namespace Mathlib.Tactic.PolynomialIrred
 
@@ -119,7 +119,7 @@ def proveIsCoprime? (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
     Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
   let d : List ℕ := (coeffAddSmul (p - 1) [0, 1] g.coeffs).map (· % p)
   have u := CoeffListLit.ofList (invMod p fp d)
-  let (quot, rem) := divModNat p (coeffMul u.coeffs d) fp
+  let (quot, rem) := divModFp p (coeffMul u.coeffs d) fp
   if rem == [1] then
     let hmul := certifyMul p fp fQ u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
     some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
