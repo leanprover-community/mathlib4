@@ -222,7 +222,7 @@ lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 
   exact h₀ hp.eventually_eq_zero
 
 variable (f z₀) in
-lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
+lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z : 𝕜) :
     (z - z₀) ^ analyticOrderNatAt f z₀ • (dslope · z₀) ^[analyticOrderNatAt f z₀] f z = f z := by
   rcases em (AnalyticAt 𝕜 f z₀) with ⟨p, hp⟩ | hf
   · rw [hp.analyticOrderNatAt_eq_order, hp.eq_pow_order_mul_iterate_dslope]
@@ -921,7 +921,7 @@ Then there exists a function `g` analytic on a neighborhood of `U` such that
 - `g z ≠ 0` for all `z ∈ U`;
 - `f z = (∏ x ∈ s, (z - x) ^ analyticOrderNatAt f x) • g z` for all `z`.
 -/
-theorem exists_eq_prod_sub_pow_analyticOrderNatAt_smul_nonzero (hfU : AnalyticOnNhd 𝕜 f U)
+theorem exists_eq_prod_sub_pow_analyticOrderNatAt_smul_ne_zero (hfU : AnalyticOnNhd 𝕜 f U)
     (hU_conn : IsPreconnected U) (hf₀ : ¬EqOn f 0 U)
     {s : Finset 𝕜} (hs : ∀ x, x ∈ s ↔ x ∈ U ∧ f x = 0) :
     ∃ (g : 𝕜 → E),
