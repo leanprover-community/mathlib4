@@ -13,9 +13,7 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 /-!
 # Classification of finite Cartan matrices
 
-The classification removes one index at a time: an indecomposable finite Cartan matrix is obtained
-from a smaller one by attaching a leaf (`CartanMatrix.addLeaf`). This file determines, for each
-Cartan matrix of finite type, which leaves can be attached.
+The file contains a partial proof of the classification of Cartan matrices of finite type.
 
 ## Main results
 
@@ -24,15 +22,13 @@ Cartan matrix of finite type, which leaves can be attached.
 * `Matrix.not_isFiniteCartan_addLeaf_F₄`, `Matrix.not_isFiniteCartan_addLeaf_G₂`: no leaf can be
   attached to `F₄` or `G₂`.
 
-## Implementation notes
+## TODO
 
-For a leaf attached at a general index `u` of `Aₙ`, we pass to the submatrix on a few indices
-around `u`, which is a fixed small matrix, and conclude with `decide`.
+Complete the classification
 
 ## References
 
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
-  §11.4
+* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972] §11.4
 -/
 
 public section
