@@ -11,6 +11,9 @@ public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.Data.Fintype.WithZeroOne
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A homogeneous ideal that is homogeneously prime but not prime
 

@@ -10,6 +10,9 @@ public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Monotonicity.Attr
 public import Mathlib.Tactic.SetLike
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclass for types with a set-like extensionality property
 
@@ -34,6 +37,7 @@ an instance is automatically available when defining a `PartialOrder` as
 `.ofSetLike (MySubobject X)`.
 
 A typical subobject should be declared as:
+
 ```
 structure MySubobject (X : Type*) [ObjectTypeclass X] where
   (carrier : Set X)
@@ -68,10 +72,12 @@ end MySubobject
 ```
 
 An alternative to `SetLike` could have been an extensional `Membership` typeclass:
+
 ```
 class ExtMembership (α : out_param <| Type u) (β : Type v) extends Membership α β where
   (ext_iff : ∀ {s t : β}, s = t ↔ ∀ (x : α), x ∈ s ↔ x ∈ t)
 ```
+
 While this is equivalent, `SetLike` conveniently uses a carrier set projection directly.
 
 ## Tags
@@ -99,7 +105,7 @@ If you declare an unbundled subclass of `SetLike`, for example:
 class MulMemClass (S : Type*) (M : Type*) [Mul M] [SetLike S M] where
   ...
 ```
-Then you should *not* repeat the `outParam` declaration so `SetLike` will supply the value instead.
+Then you should _not_ repeat the `outParam` declaration so `SetLike` will supply the value instead.
 This ensures your subclass will not have issues with synthesis of the `[Mul M]` parameter starting
 before the value of `M` is known.
 -/
@@ -241,7 +247,8 @@ section default
 
 variable (A : Type*) {B : Type*}
 
-/-- The order induced from a `Membership` instance by inclusion.
+/--
+The order induced from a `Membership` instance by inclusion.
 
 An order defined this way automatically makes available an instance of `IsMemLE`.
 -/
@@ -253,7 +260,8 @@ An order defined this way automatically makes available an instance of `IsMemLE`
 instance [Membership B A] : letI := LE.ofMembership A; IsMemLE A B :=
   letI := LE.ofMembership A; { le_iff_mem_imp_mem := .rfl }
 
-/-- The preorder induced from a `Membership` instance by inclusion.
+/--
+The preorder induced from a `Membership` instance by inclusion.
 
 A preorder defined this way automatically makes available an instance of `IsMemLE`.
 -/
@@ -262,7 +270,8 @@ A preorder defined this way automatically makes available an instance of `IsMemL
   le_refl _ _ h := h
   le_trans _ _ _ h₁ h₂ _ h₃ := h₂ (h₁ h₃)
 
-/-- The partial order induced from a `SetLike` instance by inclusion.
+/--
+The partial order induced from a `SetLike` instance by inclusion.
 
 A partial order defined this way automatically makes available an instance of `IsMemLE`.
 -/
@@ -278,6 +287,10 @@ variable {A B : Type*} [Membership B A]
 
 theorem not_le_iff_exists_mem_notMem [LE A] [IsMemLE A B] {p q : A} :
     ¬p ≤ q ↔ ∃ x ∈ p, x ∉ q := by simp [le_iff_mem_imp_mem]
+
+-- Intended to fire on goals of the form `p ≤ q`.
+-- `grind` moves the goal to the set of false statements.
+grind_pattern [membership] not_le_iff_exists_mem_notMem => p ≤ q where guard ¬p ≤ q
 
 theorem lt_iff_le_and_exists_mem_notMem [Preorder A] [IsMemLE A B] {p q : A} :
     p < q ↔ p ≤ q ∧ ∃ x ∈ q, x ∉ p := by rw [lt_iff_le_not_ge, not_le_iff_exists_mem_notMem]

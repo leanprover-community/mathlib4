@@ -11,6 +11,9 @@ public import Mathlib.Data.Set.BooleanAlgebra
 public import Mathlib.Order.Hom.BoundedLattice
 public import Mathlib.Order.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice operations on finsets
 
@@ -30,7 +33,7 @@ variable {F α β γ ι : Type*}
 
 namespace Finset
 
-/-! ### sup and inf -/
+/-! ## sup and inf -/
 
 section Sup
 
@@ -266,7 +269,7 @@ lemma sup_eq_one [One α] [IsBotOneClass α] : s.sup f = 1 ↔ ∀ i ∈ s, f i 
 @[to_dual (attr := simp)]
 lemma sup_disjSum (s : Finset β) (t : Finset γ) (f : β ⊕ γ → α) :
     (s.disjSum t).sup f = (s.sup fun x ↦ f (.inl x)) ⊔ (t.sup fun x ↦ f (.inr x)) :=
-  congr(fold _ $(bot_sup_eq _ |>.symm) _ _).trans (fold_disjSum _ _ _ _ _ _)
+  congr(fold _ $(bot_sup_eq _ |>.symm) _ _).trans (fold_disjSum ..)
 
 @[to_dual (attr := simp)]
 theorem sup_eq_bot_of_isEmpty [IsEmpty β] (f : β → α) (S : Finset β) : S.sup f = ⊥ := by
@@ -400,7 +403,7 @@ theorem inf_sdiff_right (hs : s.Nonempty) (f : ι → α) (a : α) :
 
 theorem inf_himp_right (s : Finset ι) (f : ι → α) (a : α) :
     (s.inf fun b => f b ⇨ a) = s.sup f ⇨ a :=
-  @sup_sdiff_left αᵒᵈ _ _ _ _ _
+  @sup_sdiff_left αᵒᵈ ..
 
 theorem sup_himp_right (hs : s.Nonempty) (f : ι → α) (a : α) :
     (s.sup fun b => f b ⇨ a) = s.inf f ⇨ a :=

@@ -8,6 +8,9 @@ module
 public meta import Lean.Meta.CoeAttr
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `funProp` metaprogramming for bundled morphisms
 
@@ -20,9 +23,11 @@ morphism `f` it looks like `.app (.app coe f) x` where `f`. In mathlib `coe` is 
 
 The main difference when working with expression involving morphisms is that the notion the head of
 expression changes. For example in:
+
 ```
   coe (f a) b
 ```
+
 the head of expression is considered to be `f` and not `coe`.
 -/
 
@@ -68,11 +73,13 @@ def isMorApp? (e : Expr) : MetaM (Option App) := do
   else
     return none
 
-/-- Previously, `fun_prop` incorrectly switched to default transparency when reducing an
+/--
+Previously, `fun_prop` incorrectly switched to default transparency when reducing an
 expression if a projection was applied to it. Setting this option to true restores this
 behavior.
 
-Note that this option is only for backward compatibility and will be removed in the future. -/
+Note that this option is only for backward compatibility and will be removed in the future.
+-/
 register_option fun_prop.projDefaultTransparency : Bool := {
   descr := "Previously, `fun_prop` incorrectly switched to default transparency when reducing an \
     expression if a projection was applied to it. Setting this option to true restores this \

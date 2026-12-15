@@ -13,6 +13,10 @@ public import Mathlib.Order.Interval.Set.WithBotTop
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+
 /-!
 # Extended non-negative reals
 
@@ -39,25 +43,25 @@ exponent: this and other properties is shown in `Mathlib.Basic.ENNReal.Inv`.
 * `ℝ≥0∞`: the extended nonnegative real numbers `[0, ∞]`; defined as `WithTop ℝ≥0`; it is
   equipped with the following structures:
 
-  - coercion from `ℝ≥0` defined in the natural way;
+  * coercion from `ℝ≥0` defined in the natural way;
 
-  - the natural structure of a complete dense linear order: `↑p ≤ ↑q ↔ p ≤ q` and `∀ a, a ≤ ∞`;
+  * the natural structure of a complete dense linear order: `↑p ≤ ↑q ↔ p ≤ q` and `∀ a, a ≤ ∞`;
 
-  - `a + b` is defined so that `↑p + ↑q = ↑(p + q)` for `(p q : ℝ≥0)` and `a + ∞ = ∞ + a = ∞`;
+  * `a + b` is defined so that `↑p + ↑q = ↑(p + q)` for `(p q : ℝ≥0)` and `a + ∞ = ∞ + a = ∞`;
 
-  - `a * b` is defined so that `↑p * ↑q = ↑(p * q)` for `(p q : ℝ≥0)`, `0 * ∞ = ∞ * 0 = 0`, and
+  * `a * b` is defined so that `↑p * ↑q = ↑(p * q)` for `(p q : ℝ≥0)`, `0 * ∞ = ∞ * 0 = 0`, and
     `a * ∞ = ∞ * a = ∞` for `a ≠ 0`;
 
-  - `a - b` is defined as the minimal `d` such that `a ≤ d + b`; this way we have
+  * `a - b` is defined as the minimal `d` such that `a ≤ d + b`; this way we have
     `↑p - ↑q = ↑(p - q)`, `∞ - ↑p = ∞`, `↑p - ∞ = ∞ - ∞ = 0`; note that there is no negation, only
     subtraction;
 
   The addition and multiplication defined this way together with `0 = ↑0` and `1 = ↑1` turn
   `ℝ≥0∞` into a canonically ordered commutative semiring of characteristic zero.
 
-  - `a⁻¹` is defined as `Inf {b | 1 ≤ a * b}`. This way we have `(↑p)⁻¹ = ↑(p⁻¹)` for
+  * `a⁻¹` is defined as `Inf {b | 1 ≤ a * b}`. This way we have `(↑p)⁻¹ = ↑(p⁻¹)` for
     `p : ℝ≥0`, `p ≠ 0`, `0⁻¹ = ∞`, and `∞⁻¹ = 0`.
-  - `a / b` is defined as `a * b⁻¹`.
+  * `a / b` is defined as `a * b⁻¹`.
 
   This inversion and division include `Inv` and `Div` instances on `ℝ≥0∞`,
   making it into a `DivInvOneMonoid`. Further properties of these are shown in
@@ -65,16 +69,16 @@ exponent: this and other properties is shown in `Mathlib.Basic.ENNReal.Inv`.
 
 * Coercions to/from other types:
 
-  - coercion `ℝ≥0 → ℝ≥0∞` is defined as `Coe`, so one can use `(p : ℝ≥0)` in a context that
+  * coercion `ℝ≥0 → ℝ≥0∞` is defined as `Coe`, so one can use `(p : ℝ≥0)` in a context that
     expects `a : ℝ≥0∞`, and Lean will apply `coe` automatically;
 
-  - `ENNReal.toNNReal` sends `↑p` to `p` and `∞` to `0`;
+  * `ENNReal.toNNReal` sends `↑p` to `p` and `∞` to `0`;
 
-  - `ENNReal.toReal := coe ∘ ENNReal.toNNReal` sends `↑p`, `p : ℝ≥0` to `(↑p : ℝ)` and `∞` to `0`;
+  * `ENNReal.toReal := coe ∘ ENNReal.toNNReal` sends `↑p`, `p : ℝ≥0` to `(↑p : ℝ)` and `∞` to `0`;
 
-  - `ENNReal.ofReal := coe ∘ Real.toNNReal` sends `x : ℝ` to `↑⟨max x 0, _⟩`
+  * `ENNReal.ofReal := coe ∘ Real.toNNReal` sends `x : ℝ` to `↑⟨max x 0, _⟩`
 
-  - `ENNReal.neTopEquivNNReal` is an equivalence between `{a : ℝ≥0∞ // a ≠ 0}` and `ℝ≥0`.
+  * `ENNReal.neTopEquivNNReal` is an equivalence between `{a : ℝ≥0∞ // a ≠ 0}` and `ℝ≥0`.
 
 ## Implementation notes
 
@@ -98,8 +102,8 @@ open Function Set NNReal
 
 variable {α : Type*}
 
-/-- The extended nonnegative real numbers. This is usually denoted [0, ∞],
-  and is relevant as the codomain of a measure. -/
+/-- The extended nonnegative real numbers. This is usually denoted `[0, ∞]`,
+and is relevant as the codomain of a measure. -/
 def ENNReal := WithTop ℝ≥0
 
 @[inherit_doc]
@@ -281,7 +285,7 @@ theorem ofNNReal_toNNReal (x : ℝ) : (Real.toNNReal x : ℝ≥0∞) = ENNReal.o
 
 @[simp, norm_cast, basify_op ←] theorem coe_one : ↑(1 : ℝ≥0) = (1 : ℝ≥0∞) := rfl
 
-@[simp] theorem toReal_nonneg {a : ℝ≥0∞} : 0 ≤ a.toReal := a.toNNReal.property
+@[simp] theorem toReal_nonneg {a : ℝ≥0∞} : 0 ≤ a.toReal := a.toNNReal.val_nonneg
 
 @[norm_cast] theorem coe_toNNReal_eq_toReal (z : ℝ≥0∞) : (z.toNNReal : ℝ) = z.toReal := rfl
 
@@ -430,15 +434,15 @@ theorem toNNReal_eq_toNNReal_iff (x y : ℝ≥0∞) :
 
 theorem toReal_eq_toReal_iff (x y : ℝ≥0∞) :
     x.toReal = y.toReal ↔ x = y ∨ x = 0 ∧ y = ⊤ ∨ x = ⊤ ∧ y = 0 := by
-  simp only [ENNReal.toReal, NNReal.coe_inj, toNNReal_eq_toNNReal_iff]
+  simp [ENNReal.toReal, toNNReal_eq_toNNReal_iff]
 
 theorem toNNReal_eq_toNNReal_iff' {x y : ℝ≥0∞} (hx : x ≠ ⊤) (hy : y ≠ ⊤) :
     x.toNNReal = y.toNNReal ↔ x = y := by
-  simp only [ENNReal.toNNReal_eq_toNNReal_iff x y, hx, hy, and_false, false_and, or_false]
+  simp [ENNReal.toNNReal_eq_toNNReal_iff x y, hx, hy]
 
 theorem toReal_eq_toReal_iff' {x y : ℝ≥0∞} (hx : x ≠ ⊤) (hy : y ≠ ⊤) :
     x.toReal = y.toReal ↔ x = y := by
-  simp only [ENNReal.toReal, NNReal.coe_inj, toNNReal_eq_toNNReal_iff' hx hy]
+  simp [ENNReal.toReal, toNNReal_eq_toNNReal_iff' hx hy]
 
 theorem one_lt_two : (1 : ℝ≥0∞) < 2 := Nat.one_lt_ofNat
 
@@ -640,37 +644,37 @@ theorem iUnion_Iic_natCast : ⋃ n : ℕ, Iic (n : ℝ≥0∞) = {∞}ᶜ :=
 
 @[simp]
 theorem iUnion_Ioc_natCast : ⋃ n : ℕ, Ioc a n = Ioi a \ {∞} := by
-  simp only [← Ioi_inter_Iic, ← inter_iUnion, iUnion_Iic_natCast, sdiff_eq]
+  simp [← Ioi_inter_Iic, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ioc_coe_nat := iUnion_Ioc_natCast
 
 @[simp]
 theorem iUnion_Ioo_natCast : ⋃ n : ℕ, Ioo a n = Ioi a \ {∞} := by
-  simp only [← Ioi_inter_Iio, ← inter_iUnion, iUnion_Iio_natCast, sdiff_eq]
+  simp [← Ioi_inter_Iio, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ioo_coe_nat := iUnion_Ioo_natCast
 
 @[simp]
 theorem iUnion_Icc_natCast : ⋃ n : ℕ, Icc a n = Ici a \ {∞} := by
-  simp only [← Ici_inter_Iic, ← inter_iUnion, iUnion_Iic_natCast, sdiff_eq]
+  simp [← Ici_inter_Iic, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Icc_coe_nat := iUnion_Icc_natCast
 
 @[simp]
 theorem iUnion_Ico_natCast : ⋃ n : ℕ, Ico a n = Ici a \ {∞} := by
-  simp only [← Ici_inter_Iio, ← inter_iUnion, iUnion_Iio_natCast, sdiff_eq]
+  simp [← Ici_inter_Iio, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ico_coe_nat := iUnion_Ico_natCast
 
 @[simp]
 theorem iInter_Ici_natCast : ⋂ n : ℕ, Ici (n : ℝ≥0∞) = {∞} := by
-  simp only [← compl_Iio, ← compl_iUnion, iUnion_Iio_natCast, compl_compl]
+  simp [← compl_Iio, ← compl_iUnion]
 
 @[deprecated (since := "2026-10-13")] alias iInter_Ici_coe_nat := iInter_Ici_natCast
 
 @[simp]
 theorem iInter_Ioi_natCast : ⋂ n : ℕ, Ioi (n : ℝ≥0∞) = {∞} := by
-  simp only [← compl_Iic, ← compl_iUnion, iUnion_Iic_natCast, compl_compl]
+  simp [← compl_Iic, ← compl_iUnion]
 
 @[deprecated (since := "2026-10-13")] alias iInter_Ioi_coe_nat := iInter_Ioi_natCast
 

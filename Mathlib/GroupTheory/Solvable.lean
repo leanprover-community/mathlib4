@@ -12,6 +12,9 @@ public import Mathlib.SetTheory.Cardinal.Order
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.Perm.ViaEmbedding
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Solvable Groups
 

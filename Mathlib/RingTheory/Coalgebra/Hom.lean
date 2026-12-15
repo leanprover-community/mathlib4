@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homomorphisms of `R`-coalgebras
 
@@ -66,7 +69,7 @@ variable {R A B F : Type*} [CommSemiring R]
 
 /-- Turn an element of a type `F` satisfying `CoalgHomClass F R A B` into an actual
 `CoalgHom`. -/
-def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
+protected def _root_.CoalgHom.ofClass (f : F) : A →ₗc[R] B :=
   { (f : A →ₗ[R] B) with
     toFun := f
     counit_comp := CoalgHomClass.counit_comp f
@@ -109,7 +112,7 @@ instance coalgHomClass : CoalgHomClass (A →ₗc[R] B) R A B where
   counit_comp := fun f => f.counit_comp
   map_comp_comul := fun f => f.map_comp_comul
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R α β : Type*} [CommSemiring R]
     [AddCommMonoid α] [Module R α] [AddCommMonoid β]
     [Module R β] [CoalgebraStruct R α] [CoalgebraStruct R β]
@@ -119,7 +122,7 @@ initialize_simps_projections CoalgHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [CoalgHomClass F R A B] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(CoalgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-09")] alias coe_coe := CoalgHom.coe_ofClass

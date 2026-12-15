@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Division
 public import Mathlib.Algebra.Polynomial.EraseLead
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction on polynomials
 

@@ -9,12 +9,16 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.Functor.Const
 public import Mathlib.Data.Prod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cartesian products of categories
 
 We define the category instance on `C × D` when `C` and `D` are categories.
 
 We define:
+
 * `sectL C Z` : the functor `C ⥤ C × D` given by `X ↦ ⟨X, Z⟩`
 * `sectR Z D` : the functor `D ⥤ C × D` given by `Y ↦ ⟨Z, Y⟩`
 * `fst`       : the functor `⟨X, Y⟩ ↦ X`

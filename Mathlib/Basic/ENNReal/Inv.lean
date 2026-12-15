@@ -9,6 +9,9 @@ public import Mathlib.Basic.ENNReal.Operations
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Results about division in extended non-negative reals
 
@@ -20,16 +23,16 @@ with integer exponent.
 
 A few order isomorphisms are worthy of mention:
 
-  - `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
+  * `OrderIso.invENNReal : ℝ≥0∞ ≃o ℝ≥0∞ᵒᵈ`: The map `x ↦ x⁻¹` as an order isomorphism to the dual.
 
-  - `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
+  * `orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞)`: The birational order isomorphism between
     `ℝ≥0∞` and the unit interval `Set.Iic (1 : ℝ≥0∞)` given by `x ↦ (x⁻¹ + 1)⁻¹` with inverse
     `x ↦ (x⁻¹ - 1)⁻¹`
 
-  - `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
+  * `orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a`: Order isomorphism between an initial
     interval in `ℝ≥0∞` and an initial interval in `ℝ≥0` given by the identity map.
 
-  - `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
+  * `orderIsoUnitIntervalBirational : ℝ≥0∞ ≃o Icc (0 : ℝ) 1`: An order isomorphism between
     the extended nonnegative real numbers and the unit interval. This is `orderIsoIicOneBirational`
     composed with the identity order isomorphism between `Iic (1 : ℝ≥0∞)` and `Icc (0 : ℝ) 1`.
 -/
@@ -49,7 +52,7 @@ variable {a b c d : ℝ≥0∞} {r p q : ℝ≥0}
 protected theorem div_eq_inv_mul : a / b = b⁻¹ * a := by rw [div_eq_mul_inv, mul_comm]
 
 protected theorem div_right_comm : a / b / c = a / c / b := by
-  simp only [div_eq_mul_inv, mul_right_comm]
+  simp [div_eq_mul_inv, mul_right_comm]
 
 @[simp] theorem inv_zero : (0 : ℝ≥0∞)⁻¹ = ∞ :=
   show sInf { b : ℝ≥0∞ | 1 ≤ 0 * b } = ∞ by simp
@@ -92,7 +95,7 @@ instance : DivInvOneMonoid ℝ≥0∞ :=
     inv_one := by simpa only [coe_inv one_ne_zero, coe_one] using coe_inj.2 inv_one }
 
 protected theorem inv_pow : ∀ {a : ℝ≥0∞} {n : ℕ}, (a ^ n)⁻¹ = a⁻¹ ^ n
-  | _, 0 => by simp only [pow_zero, inv_one]
+  | _, 0 => by simp
   | ⊤, n + 1 => by simp [top_pow]
   | (a : ℝ≥0), n + 1 => by
     rcases eq_or_ne a 0 with (rfl | ha)
@@ -190,10 +193,10 @@ protected lemma mul_div_cancel (ha₀ : a ≠ 0) (ha : a ≠ ∞) : a * (b / a) 
   ENNReal.mul_div_cancel' (by simp [ha₀]) (by simp [ha])
 
 protected theorem mul_comm_div : a / b * c = a * (c / b) := by
-  simp only [div_eq_mul_inv, mul_left_comm, mul_comm]
+  simp [div_eq_mul_inv, mul_left_comm, mul_comm]
 
 protected theorem mul_div_right_comm : a * b / c = a / c * b := by
-  simp only [div_eq_mul_inv, mul_right_comm]
+  simp [div_eq_mul_inv, mul_right_comm]
 
 instance : InvolutiveInv ℝ≥0∞ where
   inv_inv a := by
@@ -210,7 +213,7 @@ protected alias ⟨_, Finiteness.inv_ne_top⟩ := ENNReal.inv_ne_top
 
 @[simp]
 theorem inv_lt_top {x : ℝ≥0∞} : x⁻¹ < ∞ ↔ 0 < x := by
-  simp only [lt_top_iff_ne_top, inv_ne_top, pos_iff_ne_zero]
+  simp [lt_top_iff_ne_top, pos_iff_ne_zero]
 
 theorem div_lt_top {x y : ℝ≥0∞} (h1 : x ≠ ∞) (h2 : y ≠ 0) : x / y < ∞ :=
   mul_lt_top h1.lt_top (inv_ne_top.mpr h2).lt_top
@@ -617,7 +620,7 @@ def orderIsoIicOneBirational : ℝ≥0∞ ≃o Iic (1 : ℝ≥0∞) := by
     (fun x y hxy => ?_) (fun x => (x.val⁻¹ - 1)⁻¹) fun x => Subtype.ext ?_
   · simpa only [Subtype.mk_lt_mk, ENNReal.inv_lt_inv, ENNReal.add_lt_add_iff_right one_ne_top]
   · have : (1 : ℝ≥0∞) ≤ x.val⁻¹ := ENNReal.one_le_inv.2 x.property
-    simp only [inv_inv, tsub_add_cancel_of_le this]
+    simp [tsub_add_cancel_of_le this]
 
 @[simp]
 theorem orderIsoIicOneBirational_symm_apply (x : Iic (1 : ℝ≥0∞)) :
@@ -633,7 +636,7 @@ def orderIsoIicCoe (a : ℝ≥0) : Iic (a : ℝ≥0∞) ≃o Iic a :=
       left_inv := fun _ => Subtype.ext <| toNNReal_coe _
       right_inv := fun x => Subtype.ext <| coe_toNNReal (ne_top_of_le_ne_top coe_ne_top x.property)
       map_rel_iff' := fun {_ _} => by
-        simp only [Equiv.coe_fn_mk, Subtype.mk_le_mk, coe_le_coe, Subtype.coe_le_coe] }
+        simp }
 
 @[simp]
 theorem orderIsoIicCoe_symm_apply_coe (a : ℝ≥0) (b : Iic a) :
@@ -682,9 +685,9 @@ theorem exists_inv_two_pow_lt (ha : a ≠ 0) : ∃ n : ℕ, 2⁻¹ ^ n < a := by
 @[simp, norm_cast]
 theorem coe_zpow (hr : r ≠ 0) (n : ℤ) : (↑(r ^ n) : ℝ≥0∞) = (r : ℝ≥0∞) ^ n := by
   rcases n with n | n
-  · simp only [Int.ofNat_eq_natCast, coe_pow, zpow_natCast]
+  · simp
   · have : r ^ n.succ ≠ 0 := pow_ne_zero (n + 1) hr
-    simp only [zpow_negSucc, coe_inv this, coe_pow]
+    simp [coe_inv this]
 
 lemma zero_zpow_def (n : ℤ) : (0 : ℝ≥0∞) ^ n = if n = 0 then 1 else if 0 < n then 0 else ⊤ := by
   obtain ((_ | n) | n) := n <;> simp [-Nat.cast_add, -Int.natCast_add]
@@ -695,13 +698,12 @@ lemma top_zpow_def (n : ℤ) : (⊤ : ℝ≥0∞) ^ n = if n = 0 then 1 else if 
 theorem zpow_pos (ha : a ≠ 0) (h'a : a ≠ ∞) (n : ℤ) : 0 < a ^ n := by
   cases n
   · simpa using ENNReal.pow_pos ha.bot_lt _
-  · simp only [h'a, pow_eq_top_iff, zpow_negSucc, Ne, ENNReal.inv_pos, false_and,
-      not_false_eq_true]
+  · simp [h'a, Ne]
 
 theorem zpow_lt_top (ha : a ≠ 0) (h'a : a ≠ ∞) (n : ℤ) : a ^ n < ∞ := by
   cases n
   · simpa using ENNReal.pow_lt_top h'a.lt_top
-  · simp only [ENNReal.pow_pos ha.bot_lt, zpow_negSucc, inv_lt_top]
+  · simp [ENNReal.pow_pos ha.bot_lt]
 
 @[aesop (rule_sets := [finiteness]) unsafe apply]
 lemma zpow_ne_top {a : ℝ≥0∞} (ha : a ≠ 0) (h'a : a ≠ ∞) (n : ℤ) : a ^ n ≠ ∞ :=
@@ -765,7 +767,7 @@ theorem zpow_le_of_le {x : ℝ≥0∞} (hx : 1 ≤ x) {a b : ℤ} (h : a ≤ b) 
   · apply absurd h (not_le_of_gt _)
     exact lt_of_lt_of_le (Int.negSucc_lt_zero _) (Int.natCast_nonneg _)
   · simp only [zpow_negSucc, Int.ofNat_eq_natCast, zpow_natCast]
-    refine (ENNReal.inv_le_one.2 ?_).trans ?_ <;> exact one_le_pow_of_one_le' hx _
+    refine (ENNReal.inv_le_one.2 ?_).trans ?_ <;> grw [← hx, one_pow]
   · simp only [zpow_negSucc, ENNReal.inv_le_inv]
     apply pow_right_mono₀ hx
     simpa only [← Int.ofNat_le, neg_le_neg_iff, Int.natCast_add, Int.ofNat_one] using! h
@@ -777,7 +779,7 @@ protected theorem zpow_add {x : ℝ≥0∞} (hx : x ≠ 0) (h'x : x ≠ ∞) (m 
     x ^ (m + n) = x ^ m * x ^ n := by
   lift x to ℝ≥0 using h'x
   replace hx : x ≠ 0 := by simpa only [Ne, coe_eq_zero] using hx
-  simp only [← coe_zpow hx, zpow_add₀ hx, coe_mul]
+  simp [← coe_zpow hx, zpow_add₀ hx]
 
 protected theorem zpow_neg (x : ℝ≥0∞) (m : ℤ) : x ^ (-m) = (x ^ m)⁻¹ := by
   obtain hx₀ | hx₀ := eq_or_ne x 0
@@ -841,18 +843,20 @@ lemma iSup_mul (f : ι → ℝ≥0∞) (a : ℝ≥0∞) : (⨆ i, f i) * a = ⨆
   simp [mul_comm, mul_iSup]
 
 lemma mul_sSup {a : ℝ≥0∞} : a * sSup s = ⨆ b ∈ s, a * b := by
-  simp only [sSup_eq_iSup, mul_iSup]
+  simp [sSup_eq_iSup, mul_iSup]
 
 lemma sSup_mul {a : ℝ≥0∞} : sSup s * a = ⨆ b ∈ s, b * a := by
-  simp only [sSup_eq_iSup, iSup_mul]
+  simp [sSup_eq_iSup, iSup_mul]
 
 lemma iSup_div (f : ι → ℝ≥0∞) (a : ℝ≥0∞) : iSup f / a = ⨆ i, f i / a := iSup_mul ..
 lemma sSup_div (s : Set ℝ≥0∞) (a : ℝ≥0∞) : sSup s / a = ⨆ b ∈ s, b / a := sSup_mul ..
 
-/-- Very general version for distributivity of multiplication over an infimum.
+/--
+Very general version for distributivity of multiplication over an infimum.
 
 See `ENNReal.mul_iInf_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.mul_iInf` for the special case assuming `Nonempty ι`. -/
+`ENNReal.mul_iInf` for the special case assuming `Nonempty ι`.
+-/
 lemma mul_iInf' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = 0 → Nonempty ι) :
     a * ⨅ i, f i = ⨅ i, a * f i := by
   obtain rfl | ha₀ := eq_or_ne a 0
@@ -865,24 +869,30 @@ lemma mul_iInf' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ :
       exact fun i ↦ top_mul fun hi ↦ hf ⟨i, hi⟩
   · exact (mulLeftOrderIso _ <| isUnit_iff.2 ⟨ha₀, ha⟩).map_iInf _
 
-/-- Very general version for distributivity of multiplication over an infimum.
+/--
+Very general version for distributivity of multiplication over an infimum.
 
 See `ENNReal.iInf_mul_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.iInf_mul` for the special case assuming `Nonempty ι`. -/
+`ENNReal.iInf_mul` for the special case assuming `Nonempty ι`.
+-/
 lemma iInf_mul' (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = 0 → Nonempty ι) :
     (⨅ i, f i) * a = ⨅ i, f i * a := by simpa only [mul_comm a] using mul_iInf' hinfty h₀
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
 
 See `ENNReal.mul_iInf'` for the general case, and `ENNReal.iInf_mul` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ 0`, and `ENNReal`. -/
+assumes `Nonempty ι` but does not require `a ≠ 0`, and `ENNReal`.
+-/
 lemma mul_iInf_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : a * ⨅ i, f i = ⨅ i, a * f i :=
   mul_iInf' (by simp [ha]) (by simp [ha₀])
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then right multiplication by `a` maps infimum to infimum.
 
 See `ENNReal.iInf_mul'` for the general case, and `ENNReal.iInf_mul` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ 0`. -/
+assumes `Nonempty ι` but does not require `a ≠ 0`.
+-/
 lemma iInf_mul_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : (⨅ i, f i) * a = ⨅ i, f i * a :=
   iInf_mul' (by simp [ha]) (by simp [ha₀])
 
@@ -896,17 +906,21 @@ case that assumes `a ≠ 0` but does not require `Nonempty ι`. -/
 lemma iInf_mul [Nonempty ι] (hinfty : a = ∞ → ⨅ i, f i = 0 → ∃ i, f i = 0) :
     (⨅ i, f i) * a = ⨅ i, f i * a := iInf_mul' hinfty fun _ ↦ ‹Nonempty ι›
 
-/-- Very general version for distributivity of division over an infimum.
+/--
+Very general version for distributivity of division over an infimum.
 
 See `ENNReal.iInf_div_of_ne` for the special case assuming `a ≠ 0` and `a ≠ ∞`, and
-`ENNReal.iInf_div` for the special case assuming `Nonempty ι`. -/
+`ENNReal.iInf_div` for the special case assuming `Nonempty ι`.
+-/
 lemma iInf_div' (hinfty : a = 0 → ⨅ i, f i = 0 → ∃ i, f i = 0) (h₀ : a = ∞ → Nonempty ι) :
     (⨅ i, f i) / a = ⨅ i, f i / a := iInf_mul' (by simpa) (by simpa)
 
-/-- If `a ≠ 0` and `a ≠ ∞`, then division by `a` maps infimum to infimum.
+/--
+If `a ≠ 0` and `a ≠ ∞`, then division by `a` maps infimum to infimum.
 
 See `ENNReal.iInf_div'` for the general case, and `ENNReal.iInf_div` for another special case that
-assumes `Nonempty ι` but does not require `a ≠ ∞`. -/
+assumes `Nonempty ι` but does not require `a ≠ ∞`.
+-/
 lemma iInf_div_of_ne (ha₀ : a ≠ 0) (ha : a ≠ ∞) : (⨅ i, f i) / a = ⨅ i, f i / a :=
   iInf_div' (by simp [ha₀]) (by simp [ha])
 
@@ -985,7 +999,7 @@ theorem ofReal_div_of_pos {x y : ℝ} (hy : 0 < y) :
   rw [div_eq_mul_inv, toNNReal_mul, toNNReal_inv, div_eq_mul_inv]
 
 @[simp] theorem toReal_inv (a : ℝ≥0∞) : a⁻¹.toReal = a.toReal⁻¹ := by
-  simp only [ENNReal.toReal, toNNReal_inv, NNReal.coe_inv]
+  simp [ENNReal.toReal]
 
 @[simp] theorem toReal_div (a b : ℝ≥0∞) : (a / b).toReal = a.toReal / b.toReal := by
   rw [div_eq_mul_inv, toReal_mul, toReal_inv, div_eq_mul_inv]

@@ -51,11 +51,12 @@ of cardinality `n`.
 
 ## References
 
-* [J. Elliott, *Binomial rings, integer-valued polynomials, and λ-rings*][elliott2006binomial]
+* [J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_][elliott2006binomial]
 
 ## TODO
 
 Further results in Elliot's paper:
+
 * A CommRing is binomial if and only if it admits a λ-ring structure with trivial Adams operations.
 * The free commutative binomial ring on a set `X` is the ring of integer-valued polynomials in the
   variables `X`.  (also, noncommutative version?)
@@ -144,7 +145,7 @@ theorem ascPochhammer_succ_succ (r : R) (k : ℕ) :
   simp only [smeval_one, npow_one, npow_zero, one_smul]
   rw [← C_eq_natCast, smeval_C, npow_zero, add_assoc, add_mul, add_comm 1, @nsmul_one, add_mul]
   rw [← @nsmul_eq_mul, @add_rotate', @succ_nsmul, add_assoc]
-  simp_all only [Nat.cast_id, nsmul_eq_mul, one_mul]
+  simp only [Nat.cast_id, nsmul_eq_mul, one_mul]
 
 theorem multichoose_succ_succ (r : R) (k : ℕ) :
     multichoose (r + 1) (k + 1) = multichoose r (k + 1) + multichoose (r + 1) k := by
