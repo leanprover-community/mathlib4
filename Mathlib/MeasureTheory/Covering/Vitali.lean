@@ -26,7 +26,7 @@ together with a size function `δ` (think "radius" or "diameter").
 
 We deduce the measurable Vitali covering theorem. Assume one is given a family `t` of closed sets
 with nonempty interior, such that each `a ∈ t` is included in a ball `B (x, r)` and covers a
-definite proportion of the ball `B (x, 6 r)` for a given measure `μ` (think of the situation
+definite proportion of the ball `B (x, 3 r)` for a given measure `μ` (think of the situation
 where `μ` is a doubling measure and `t` is a family of balls). Consider a set `s` at which the
 family is fine, i.e., every point of `s` belongs to arbitrarily small elements of `t`. Then one
 can extract from `t` a disjoint subfamily that covers almost all `s`. It is proved in
