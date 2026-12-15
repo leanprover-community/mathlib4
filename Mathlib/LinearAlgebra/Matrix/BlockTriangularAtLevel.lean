@@ -13,15 +13,17 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 The motivating case is an upper triangular matrix whose first `k` diagonals on or above the main
 diagonal vanish. This file studies this concept in the generality of block triangular matrices.
 
-`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever the closed interval from
-`b i` to `b j` contains at most `k` elements. The block labels belong to a locally finite linear
-order, and `k` is a natural number. Levels zero and one recover `Matrix.BlockTriangular` and
-`Matrix.StrictBlockTriangular`, respectively.
+`Matrix.BlockTriangularAtLevel M b k` says that `M i j = 0` whenever the signed distance from
+`b i` to `b j` is less than the integer `k`. The block labels belong to a locally finite linear
+order. Levels zero and one recover `Matrix.BlockTriangular` and `Matrix.StrictBlockTriangular`,
+respectively. Negative levels allow entries on a specified number of subdiagonals.
 
 The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 
 ## Main definitions
 
+* `Order.signedDist`: the signed number of steps between two elements of a locally finite
+  linear order.
 * `Matrix.BlockTriangularAtLevel`: block triangularity with a specified number of vanishing
   diagonals.
 * `Matrix.IsUpperTriangularAtLevel` and `Matrix.IsLowerTriangularAtLevel`: the upper and lower
@@ -41,11 +43,88 @@ matrix, block triangular, commutator
 
 @[expose] public section
 
-open Function OrderDual
+section SignedDist
+
+open Finset OrderDual
+
+namespace Order
+
+variable {α : Type*} [LinearOrder α] [LocallyFiniteOrder α] {a b c : α}
+
+/-- The signed number of steps from `a` to `b` in a locally finite linear order. -/
+def signedDist (a b : α) : ℤ :=
+  #(Ico a b) - #(Ico b a)
+
+@[simp]
+theorem signedDist_self (a : α) : signedDist a a = 0 := by
+  simp [signedDist]
+
+theorem signedDist_of_le (h : a ≤ b) : signedDist a b = #(Ico a b) := by
+  simp [signedDist, Ico_eq_empty_of_le h]
+
+theorem signedDist_of_ge (h : b ≤ a) : signedDist a b = -#(Ico b a) := by
+  simp [signedDist, Ico_eq_empty_of_le h]
+
+theorem signedDist_swap (a b : α) : signedDist b a = -signedDist a b := by
+  simp only [signedDist, neg_sub]
+
+theorem signedDist_lt_zero_iff : signedDist a b < 0 ↔ b < a := by
+  rcases le_or_gt a b with h | h
+  · rw [signedDist_of_le h]
+    exact iff_of_false (not_lt.mpr (Nat.cast_nonneg _)) (not_lt.mpr h)
+  · rw [signedDist_of_ge h.le]
+    exact iff_of_true (neg_neg_of_pos (Nat.cast_pos.mpr (card_pos.mpr (nonempty_Ico.mpr h)))) h
+
+theorem signedDist_nonneg_iff : 0 ≤ signedDist a b ↔ a ≤ b :=
+  not_lt.symm.trans (signedDist_lt_zero_iff.not.trans not_lt)
+
+theorem signedDist_nonpos_iff : signedDist a b ≤ 0 ↔ b ≤ a := by
+  rw [← neg_nonneg, ← signedDist_swap, signedDist_nonneg_iff]
+
+theorem signedDist_cycle_of_le (hab : a ≤ b) (hbc : b ≤ c) :
+    signedDist a b + signedDist b c + signedDist c a = 0 := by
+  rw [signedDist_of_le hab, signedDist_of_le hbc, signedDist_of_ge (hab.trans hbc),
+    ← Ico_union_Ico_eq_Ico hab hbc, card_union_of_disjoint (Ico_disjoint_Ico_consecutive a b c),
+    Nat.cast_add]
+  abel
+
+theorem signedDist_add_signedDist (a b c : α) :
+    signedDist a b + signedDist b c = signedDist a c := by
+  rw [← sub_eq_zero, signedDist_swap c a, sub_neg_eq_add]
+  wlog hab : a ≤ b generalizing a b c
+  · linarith [this b a c ((le_total a b).resolve_left hab),
+      signedDist_swap a b, signedDist_swap b c, signedDist_swap c a]
+  rcases le_total b c with hbc | hcb
+  · exact signedDist_cycle_of_le hab hbc
+  rcases le_total a c with hac | hca
+  · linarith [signedDist_cycle_of_le hac hcb,
+      signedDist_swap a b, signedDist_swap b c, signedDist_swap c a]
+  · linarith [signedDist_cycle_of_le hca hab]
+
+@[simp]
+theorem signedDist_toDual (a b : α) :
+    signedDist (toDual a) (toDual b) = signedDist b a := by
+  simp only [signedDist, card_Ico_eq_card_Icc_sub_one, Icc_toDual, card_map]
+
+theorem signedDist_lt_iff_card_Icc_le (n : ℕ) :
+    signedDist a b < (n : ℤ) ↔ (Icc a b).card ≤ n := by
+  by_cases h : a ≤ b
+  · rw [signedDist_of_le h, Icc_eq_cons_Ico h, card_cons]
+    omega
+  · have h' : b < a := lt_of_not_ge h
+    have hd := signedDist_lt_zero_iff.mpr h'
+    rw [Icc_eq_empty h, card_empty]
+    omega
+
+end Order
+
+end SignedDist
+
+open Function Order OrderDual
 
 namespace Matrix
 
-variable {α m n R : Type*} {M N : Matrix m m R} {b : m → α} {k l : ℕ}
+variable {α m n R : Type*} {M N : Matrix m m R} {b : m → α} {k l : ℤ}
 
 section LinearOrder
 
@@ -55,20 +134,22 @@ section Zero
 
 variable [Zero R]
 
-/-- Entries vanish when the interval between their block labels has at most `k` elements. -/
-def BlockTriangularAtLevel (M : Matrix m m R) (b : m → α) (k : ℕ) : Prop :=
-  ∀ ⦃i j⦄, (Finset.Icc (b i) (b j)).card ≤ k → M i j = 0
+/-- Entries vanish when the signed distance between their block labels is less than `k`. -/
+def BlockTriangularAtLevel (M : Matrix m m R) (b : m → α) (k : ℤ) : Prop :=
+  ∀ ⦃i j⦄, signedDist (b i) (b j) < k → M i j = 0
 
-/-- `M` is upper triangular at level `k`: entries below the diagonal vanish, together with the
-first `k` diagonals on or above it. -/
+/-- `M` is upper triangular at level `k`: for `k ≥ 0`, entries below the diagonal vanish,
+together with the first `k` diagonals on or above it. For `k < 0`, nonzero entries can also
+occur on the first `-k` subdiagonals. -/
 abbrev IsUpperTriangularAtLevel [LinearOrder m] [LocallyFiniteOrder m]
-    (M : Matrix m m R) (k : ℕ) : Prop :=
+    (M : Matrix m m R) (k : ℤ) : Prop :=
   M.BlockTriangularAtLevel id k
 
-/-- `M` is lower triangular at level `k`: entries above the diagonal vanish, together with the
-first `k` diagonals on or below it. -/
+/-- `M` is lower triangular at level `k`: for `k ≥ 0`, entries above the diagonal vanish,
+together with the first `k` diagonals on or below it. For `k < 0`, nonzero entries can also
+occur on the first `-k` superdiagonals. -/
 abbrev IsLowerTriangularAtLevel [LinearOrder m] [LocallyFiniteOrder m]
-    (M : Matrix m m R) (k : ℕ) : Prop :=
+    (M : Matrix m m R) (k : ℤ) : Prop :=
   M.BlockTriangularAtLevel toDual k
 
 @[simp]
@@ -87,17 +168,17 @@ theorem blockTriangularAtLevel_reindex_iff {b : n → α} {e : m ≃ n} :
 
 protected theorem BlockTriangularAtLevel.transpose :
     M.BlockTriangularAtLevel b k → Mᵀ.BlockTriangularAtLevel (toDual ∘ b) k :=
-  swap
+  fun h i j hij => h (by simpa only [Function.comp_apply, signedDist_toDual] using hij)
 
 @[simp]
 protected theorem blockTriangularAtLevel_transpose_iff {b : m → αᵒᵈ} :
     Mᵀ.BlockTriangularAtLevel b k ↔ M.BlockTriangularAtLevel (ofDual ∘ b) k :=
-  forall_comm
+  ⟨fun h => h.transpose, fun h => h.transpose⟩
 
 @[simp]
 theorem isUpperTriangularAtLevel_transpose_iff [LinearOrder m] [LocallyFiniteOrder m] :
     Mᵀ.IsUpperTriangularAtLevel k ↔ M.IsLowerTriangularAtLevel k :=
-  forall_comm
+  Matrix.blockTriangularAtLevel_transpose_iff (α := mᵒᵈ)
 
 @[simp]
 protected theorem BlockTriangularAtLevel.zero :
@@ -105,20 +186,19 @@ protected theorem BlockTriangularAtLevel.zero :
 
 instance decidableBlockTriangularAtLevel [DecidableEq R] [Fintype m] :
     Decidable (M.BlockTriangularAtLevel b k) :=
-  decidable_of_iff (∀ ij : m × m, (Finset.Icc (b ij.1) (b ij.2)).card ≤ k → M ij.1 ij.2 = 0)
+  decidable_of_iff (∀ ij : m × m, signedDist (b ij.1) (b ij.2) < k → M ij.1 ij.2 = 0)
     ⟨fun h i j hij => h (i, j) hij, fun h _ hij => h hij⟩
 
 @[simp]
 theorem blockTriangularAtLevel_zero_iff :
     M.BlockTriangularAtLevel b 0 ↔ M.BlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Nat.le_zero, Finset.card_eq_zero, Finset.Icc_eq_empty_iff,
-    not_le, BlockTriangular]
+  simp only [BlockTriangularAtLevel, signedDist_lt_zero_iff, BlockTriangular]
 
 @[simp]
 theorem blockTriangularAtLevel_one_iff :
     M.BlockTriangularAtLevel b 1 ↔ M.StrictBlockTriangular b := by
-  simp only [BlockTriangularAtLevel, Finset.card_le_one_iff_subsingleton, Finset.coe_Icc,
-    Set.subsingleton_Icc_iff, StrictBlockTriangular]
+  simp only [BlockTriangularAtLevel, ← Int.le_sub_one_iff, sub_self, signedDist_nonpos_iff,
+    StrictBlockTriangular]
 
 end Zero
 
@@ -194,10 +274,10 @@ section Order
 variable [LinearOrder α] [LocallyFiniteOrder α] [Zero R]
 
 theorem BlockTriangularAtLevel.of_le (hM : M.BlockTriangularAtLevel b k) (hlk : l ≤ k) :
-    M.BlockTriangularAtLevel b l := fun _ _ hij => hM (hij.trans hlk)
+    M.BlockTriangularAtLevel b l := fun _ _ hij => hM (hij.trans_le hlk)
 
-theorem BlockTriangularAtLevel.blockTriangular (hM : M.BlockTriangularAtLevel b k) :
-    M.BlockTriangular b := blockTriangularAtLevel_zero_iff.mp (hM.of_le (Nat.zero_le k))
+theorem BlockTriangularAtLevel.blockTriangular (hM : M.BlockTriangularAtLevel b k) (hk : 0 ≤ k) :
+    M.BlockTriangular b := blockTriangularAtLevel_zero_iff.mp (hM.of_le hk)
 
 theorem BlockTriangularAtLevel.strictBlockTriangular
     (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.StrictBlockTriangular b :=
@@ -215,13 +295,16 @@ theorem BlockTriangularAtLevel.eq_zero_of_range_subset {lo hi : α}
     (hM : M.BlockTriangularAtLevel b k) (hb : Set.range b ⊆ Set.Icc lo hi)
     (hk : (Finset.Icc lo hi).card ≤ k) : M = 0 := by
   ext i j
-  apply hM
-  exact (Finset.card_le_card (Finset.Icc_subset_Icc (hb ⟨i, rfl⟩).1 (hb ⟨j, rfl⟩).2)).trans hk
+  apply hM.of_le hk
+  rw [signedDist_lt_iff_card_Icc_le]
+  exact Finset.card_le_card (Finset.Icc_subset_Icc (hb ⟨i, rfl⟩).1 (hb ⟨j, rfl⟩).2)
 
 theorem BlockTriangularAtLevel.eq_zero_of_card_le [Fintype α]
     (hM : M.BlockTriangularAtLevel b k) (hk : Fintype.card α ≤ k) : M = 0 := by
   ext i j
-  exact hM ((Finset.card_le_univ _).trans hk)
+  apply hM.of_le hk
+  rw [signedDist_lt_iff_card_Icc_le]
+  exact Finset.card_le_univ _
 
 end Order
 
@@ -234,30 +317,22 @@ protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
     (M * N).BlockTriangularAtLevel b (k + l) := by
   intro i j hij
   apply Finset.sum_eq_zero
-  intro a ha
-  by_cases! hai : b a < b i
-  · simp only [hM.blockTriangular hai, zero_mul]
-  by_cases! haj : b j < b a
-  · simp only [hN.blockTriangular haj, mul_zero]
-  have h₁ : Finset.Icc (b i) (b a) ∪ Finset.Icc (b a) (b j) = Finset.Icc (b i) (b j) := by grind
-  have h₂ : Finset.Icc (b i) (b a) ∩ Finset.Icc (b a) (b j) = {b a} := by grind
-  have h₃ := Finset.card_union_add_card_inter (Finset.Icc (b i) (b a)) (Finset.Icc (b a) (b j))
-  rw [h₁, h₂, Finset.card_singleton] at h₃
-  by_cases hk : (Finset.Icc (b i) (b a)).card ≤ k
-  · simp only [hM hk, zero_mul]
-  have hl : (Finset.Icc (b a) (b j)).card ≤ l := by omega
-  simp only [hN hl, mul_zero]
+  intro a _
+  have hd := signedDist_add_signedDist (b i) (b a) (b j)
+  by_cases h : signedDist (b i) (b a) < k
+  · simp only [hM h, zero_mul]
+  · have h' : signedDist (b a) (b j) < l := by omega
+    simp only [hN h', mul_zero]
 
 theorem BlockTriangularAtLevel.mul_blockTriangular [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangular b) :
-    (M * N).BlockTriangularAtLevel b k :=
-  hM.mul (blockTriangularAtLevel_zero_iff.mpr hN)
+    (M * N).BlockTriangularAtLevel b k := by
+  simpa only [add_zero] using hM.mul (blockTriangularAtLevel_zero_iff.mpr hN)
 
 theorem BlockTriangular.mul_blockTriangularAtLevel [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangular b) (hN : N.BlockTriangularAtLevel b k) :
     (M * N).BlockTriangularAtLevel b k := by
-  rw [← Nat.zero_add k]
-  exact (blockTriangularAtLevel_zero_iff.mpr hM).mul hN
+  simpa only [zero_add] using (blockTriangularAtLevel_zero_iff.mpr hM).mul hN
 
 theorem BlockTriangularAtLevel.mul_strictBlockTriangular [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.StrictBlockTriangular b) :
@@ -267,14 +342,15 @@ theorem BlockTriangularAtLevel.mul_strictBlockTriangular [NonUnitalNonAssocSemir
 theorem StrictBlockTriangular.mul_blockTriangularAtLevel [NonUnitalNonAssocSemiring R]
     (hM : M.StrictBlockTriangular b) (hN : N.BlockTriangularAtLevel b k) :
     (M * N).BlockTriangularAtLevel b (k + 1) := by
-  simpa only [Nat.add_comm] using (blockTriangularAtLevel_one_iff.mpr hM).mul hN
+  simpa only [add_comm] using (blockTriangularAtLevel_one_iff.mpr hM).mul hN
 
 protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
     (hM : M.BlockTriangularAtLevel b k) (p : ℕ) :
-    (M ^ p).BlockTriangularAtLevel b (p * k) := by
+    (M ^ p).BlockTriangularAtLevel b ((p : ℤ) * k) := by
   induction p with
-  | zero => simp only [pow_zero, zero_mul, blockTriangularAtLevel_zero_iff, blockTriangular_one]
-  | succ p ih => simpa only [pow_succ, Nat.succ_mul] using ih.mul hM
+  | zero => simp only [pow_zero, Nat.cast_zero, zero_mul, blockTriangularAtLevel_zero_iff,
+      blockTriangular_one]
+  | succ p ih => simpa only [pow_succ, Nat.cast_add, Nat.cast_one, add_mul, one_mul] using ih.mul hM
 
 end Multiplication
 
@@ -328,7 +404,7 @@ theorem BlockTriangularAtLevel.commutator
     [LinearOrder α] [LocallyFiniteOrder α] [NonUnitalRing R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
     ⁅M, N⁆.BlockTriangularAtLevel b (k + l) :=
-  (hM.mul hN).sub (by simpa only [Nat.add_comm] using hN.mul hM)
+  (hM.mul hN).sub (by simpa only [add_comm] using hN.mul hM)
 
 variable [LinearOrder m] [CommRing R]
 
