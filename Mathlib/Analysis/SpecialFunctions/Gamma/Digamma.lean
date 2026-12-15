@@ -354,19 +354,31 @@ theorem gaussTerm_eq (n : ℕ) : gaussTerm s n = (s - 1) / ((n + 1) * (s + n)) :
   rw [gaussTerm, div_sub_div _ _ n.cast_add_one_ne_zero (by grind [hs n])]
   ring_nf
 
+theorem summableLocallyUniformlyOn_gaussTerm :
+    SummableLocallyUniformlyOn (fun n s ↦ gaussTerm s n) gammaAnalyticSet := by
+  apply SummableLocallyUniformlyOn.of_locally_bounded_eventually isOpen_gammaAnalyticSet
+  intro K hK hKc
+  obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hKc.isBounded
+  refine ⟨(2 * (R + 1) / · ^ 2), ?_, ?_⟩
+  · apply ((Real.summable_one_div_nat_pow.mpr one_lt_two).mul_left (2 * (R + 1))).congr
+    grind
+  · rw [Nat.cofinite_eq_atTop]
+    filter_upwards [eventually_ge_atTop (2 * ⌈R⌉₊ + 1)] with n hn s hs
+    have := hR s hs
+    have : (2 * ⌈R⌉₊ + 1 : ℝ) ≤ n := mod_cast hn
+    have : (0 : ℝ) < n := by grind
+    rw [gaussTerm_eq (hK hs), norm_div, norm_mul]
+    norm_cast; push_cast
+    have : ↑n ^ 2 / 2 ≤ (↑n + 1) * ‖s + ↑n‖ := by
+      have := norm_sub_le_norm_add (n : ℂ) s
+      rw [norm_natCast, add_comm] at this
+      nlinarith [Nat.le_ceil R]
+    grw [← this]
+    field_simp; grind [norm_sub_le, norm_one]
+
 include hs in
-theorem summable_gaussTerm : Summable (gaussTerm s) := by
-  apply Summable.of_norm_bounded_eventually_nat (g := fun n : ℕ ↦ 2 * ‖s - 1‖ / n ^ 2)
-  · exact ((Real.summable_one_div_nat_pow.mpr one_lt_two).mul_left (2 * ‖s - 1‖)).congr fun _ ↦ by
-      ring
-  · filter_upwards [eventually_ge_atTop (2 * ⌈‖s‖⌉₊ + 1)] with n hn
-    have : (2 * ⌈‖s‖⌉₊ + 1 : ℝ) ≤ n := mod_cast hn
-    have : (0 : ℝ) < n := by linarith
-    have : n / 2 ≤ ‖s + n‖ := by
-      grind [add_comm, norm_sub_le_norm_add, norm_natCast, Nat.le_ceil ‖s‖]
-    grw [gaussTerm_eq hs, norm_div, norm_mul, (by norm_cast : ‖(n : ℂ) + 1‖ = n + 1),
-      (by nlinarith : (n + 1) * ‖s + n‖ ≥ n ^ 2 / 2)]
-    ring_nf; rfl
+theorem summable_gaussTerm : Summable (gaussTerm s) :=
+  summableLocallyUniformlyOn_gaussTerm.summable hs
 
 include hx in
 theorem partialSum_gaussTerm_ofReal (N : ℕ) : ∑ k ∈ .range N, gaussTerm x k
@@ -422,26 +434,7 @@ theorem gaussErr_ofReal : gaussErr x = 0 := by
   simpa [hasSum_iff_tendsto_nat_of_summable_norm hsum, this] using tendsto_digamma_diff.add_const _
 
 theorem differentiableOn_gaussSeries : DifferentiableOn ℂ gaussSeries gammaAnalyticSet := by
-  obtain ⟨g, hg⟩ : SummableLocallyUniformlyOn (fun n s ↦ gaussTerm s n) gammaAnalyticSet := by
-    apply SummableLocallyUniformlyOn.of_locally_bounded_eventually isOpen_gammaAnalyticSet
-    intro K hK hKc
-    obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hKc.isBounded
-    refine ⟨(2 * (R + 1) / · ^ 2), ?_, ?_⟩
-    · apply ((Real.summable_one_div_nat_pow.mpr one_lt_two).mul_left (2 * (R + 1))).congr
-      grind
-    · rw [Nat.cofinite_eq_atTop]
-      filter_upwards [eventually_ge_atTop (2 * ⌈R⌉₊ + 1)] with n hn s hs
-      have := hR s hs
-      have : (2 * ⌈R⌉₊ + 1 : ℝ) ≤ n := mod_cast hn
-      have : (0 : ℝ) < n := by grind
-      rw [gaussTerm_eq (hK hs), norm_div, norm_mul]
-      norm_cast; push_cast
-      have : ↑n ^ 2 / 2 ≤ (↑n + 1) * ‖s + ↑n‖ := by
-        have := norm_sub_le_norm_add (n : ℂ) s
-        rw [norm_natCast, add_comm] at this
-        nlinarith [Nat.le_ceil R]
-      grw [← this]
-      field_simp; grind [norm_sub_le, norm_one]
+  obtain ⟨g, hg⟩ := summableLocallyUniformlyOn_gaussTerm
   refine ((hg.differentiableOn (Eventually.of_forall (fun _ ↦ ?_)) isOpen_gammaAnalyticSet).congr
     (fun s hs ↦ hg.tsum_eqOn hs)).const_add _
   refine DifferentiableOn.fun_sum fun n _ ↦ ?_
