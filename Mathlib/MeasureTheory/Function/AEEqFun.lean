@@ -133,7 +133,7 @@ def cast (f : α →ₘ[μ] β) : α → β :=
     const α <| Classical.choose h else
     AEStronglyMeasurable.mk _ (Quotient.out f : { f : α → β // AEStronglyMeasurable f μ }).property
 
-/-- A measurable representative of an `AEEqFun` `[f]` -/
+/-- A measurable representative of `[f] : α →ₘ[μ] β` -/
 instance instCoeFun : CoeFun (α →ₘ[μ] β) fun _ => α → β := ⟨cast⟩
 
 @[fun_prop]
