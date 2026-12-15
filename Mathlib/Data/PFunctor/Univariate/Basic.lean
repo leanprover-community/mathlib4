@@ -119,6 +119,30 @@ theorem map_id : P.map (@id α) = id := rfl
 
 theorem map_comp_map (f : α → β) (g : β → γ) : P.map g ∘ P.map f = P.map (g ∘ f) := rfl
 
+/--
+When {name}`P` is a polynomial functor and {name}`α` is nonempty,
+the induced map of indexed products {lean}`P (Π x : α, β x) → Π x : α, P (β x)` is injective.
+-/
+theorem map_pi_injective {α : Type*} {β : α → Type*} [Nonempty α] : Function.Injective
+    fun (x : P ((x : α) → β x)) (c : α) => P.map (Function.eval c) x := by
+  intro x y hxy
+  cases x
+  cases y
+  cases congr(($hxy Classical.ofNonempty).fst)
+  exact congr(.mk _ fun i j => ($hxy j).snd i)
+
+/--
+When {name}`P` is a polynomial functor,
+the induced map of binary products {lean}`P (α × β) → P α × P β` is injective.
+-/
+theorem map_prod_injective {α β : Type*} :
+    Function.Injective fun (x : P (α × β)) => (P.map Prod.fst x, P.map Prod.snd x) := by
+  intro x y hxy
+  cases x
+  cases y
+  cases congr(($hxy).fst.fst)
+  exact congr(.mk _ fun i => (($hxy).fst.snd i, ($hxy).snd.snd i))
+
 instance : LawfulFunctor (Obj.{v} P) where
   map_const := rfl
   id_map x := P.id_map x
