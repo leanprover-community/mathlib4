@@ -262,7 +262,7 @@ theorem subtype_comp_restrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R 
 theorem restrict_eq_codRestrict_domRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
     {q : Submodule R₂ M₂} (hf : MapsTo f p q) :
     f.restrict hf = (f.domRestrict p).codRestrict q
-      fun x ↦ (domRestrict_apply f p x).symm ▸ hf x.property :=
+      fun x ↦ (domRestrict_apply f p x) ▸ hf x.property :=
   rfl
 
 theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
