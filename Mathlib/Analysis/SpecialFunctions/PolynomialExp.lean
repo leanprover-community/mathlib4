@@ -37,19 +37,16 @@ open scoped Topology
 
 namespace Polynomial
 
-/-- The function `p.eval x / exp x` tends to `0` at `+∞`, for any polynomial `p`. -/
 theorem tendsto_div_exp_atTop (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x / exp x) atTop (𝓝 0) := by
   induction p using Polynomial.induction_on' with
   | monomial n c => simpa [exp_neg, div_eq_mul_inv, mul_assoc]
     using tendsto_const_nhds.mul (tendsto_pow_mul_exp_neg_atTop_nhds_zero n)
   | add p q hp hq => simpa [add_div] using hp.add hq
 
-/-- The function `p.eval x * exp x` tends to `0` at `-∞`. -/
 theorem tendsto_mul_exp_atBot (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x * exp x) atBot (𝓝 0) := by
   simpa [Function.comp_def, exp_neg] using
     (tendsto_div_exp_atTop (p.comp (-X))).comp tendsto_neg_atBot_atTop
 
-/-- The function `p.eval x * exp (-(b * x))` tends to `0` at `+∞`, for `b > 0`. -/
 theorem tendsto_mul_exp_neg_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (-(b * x))) atTop (𝓝 0) := by
   induction p using Polynomial.induction_on' with
