@@ -300,7 +300,7 @@ end LineDerivCLM
 section Multiplication
 
 variable (Ω F) in
-/-- Multiplication with a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`.
+/-- Multiplication by a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`.
 Takes junk value 0 if `g` is not C^n. -/
 noncomputable def smulLeftCLM (n : ℕ∞) (g : E → ℝ) :
     𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
