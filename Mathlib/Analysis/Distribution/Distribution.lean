@@ -299,9 +299,10 @@ end LineDerivCLM
 
 section Multiplication
 
-variable (Ω F n) in
-/-- Multiplication with a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`. -/
-noncomputable def smulLeftCLM (n := ⊤) (g : E → ℝ) :
+variable (Ω F) in
+/-- Multiplication with a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`.
+Takes junk value 0 if `g` is not C^n. -/
+noncomputable def smulLeftCLM (n : ℕ∞) (g : E → ℝ) :
     𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
   (TestFunction.smulLeftCLM Ω ℝ n g).precompCompactConvergenceCLM _
 
@@ -309,11 +310,6 @@ noncomputable def smulLeftCLM (n := ⊤) (g : E → ℝ) :
 theorem smulLeftCLM_apply_apply (g : E → ℝ) (T : 𝓓'^{n}(Ω, F)) (f : 𝓓^{n}(Ω, ℝ)) :
     smulLeftCLM Ω F n g T f = T (TestFunction.smulLeftCLM Ω ℝ n g f) :=
   rfl
-
-@[simp]
-theorem smulLeftCLM_const (c : ℝ) (T : 𝓓'^{n}(Ω, F)) :
-    smulLeftCLM Ω F n (fun _ : E ↦ c) T = c • T := by
-  ext1 f; simp
 
 @[simp]
 theorem smulLeftCLM_smulLeftCLM_apply {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁)
@@ -327,11 +323,6 @@ theorem smulLeftCLM_compL_smulLeftCLM {g₁ g₂ : E → ℝ} (hg₁ : ContDiff 
     smulLeftCLM Ω F n g₂ ∘L smulLeftCLM Ω F n g₁ = smulLeftCLM Ω F n (g₁ * g₂) := by
   ext1 T
   exact smulLeftCLM_smulLeftCLM_apply hg₁ hg₂ T
-
-theorem smulLeftCLM_smul {g : E → ℝ} (hg : ContDiff ℝ n g) (c : ℝ) :
-    smulLeftCLM Ω F n (c • g) = c • smulLeftCLM Ω F n g := by
-  ext T f
-  simp [TestFunction.smulLeftCLM_smul hg]
 
 theorem smulLeftCLM_add {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
     smulLeftCLM Ω F n (g₁ + g₂) = smulLeftCLM Ω F n g₁ + smulLeftCLM Ω F n g₂ := by
@@ -349,6 +340,7 @@ theorem smulLeftCLM_neg {g : E → ℝ} (hg : ContDiff ℝ n g) :
   simp [TestFunction.smulLeftCLM_neg hg]
 
 end Multiplication
+
 section ofFun
 
 open MeasureTheory
