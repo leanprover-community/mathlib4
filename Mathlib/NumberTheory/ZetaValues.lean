@@ -309,7 +309,7 @@ theorem hasSum_one_div_pow_mul_fourier_mul_bernoulliFun {k : ℕ} (hk : 2 ≤ k)
       HasSum (fun (n : ℤ) ↦ 1 / (n : ℂ) ^ k * AddCircle.fourier n y)
         (-(2 * (π : ℂ) * I) ^ k / k ! * bernoulliFun k y) by
     rw [← insert_right_Ico (zero_le_one' ℝ), mem_insert_iff, or_comm] at hx
-    rcases hx with (hx | rfl)
+    rcases hmk_period
     · exact this hx
     · convert this (left_mem_Ico.mpr zero_lt_one) using 1
       · rw [AddCircle.coe_period, QuotientAddGroup.mk_zero]

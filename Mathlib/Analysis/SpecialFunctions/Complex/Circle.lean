@@ -388,7 +388,7 @@ theorem toCircle_apply_mk (x : ℝ) : @toCircle T x = Circle.exp (2 * π / T * x
 theorem toCircle_add (x y : AddCircle T) : toCircle (x + y) = toCircle x * toCircle y := by
   induction x using QuotientAddGroup.induction_on
   induction y using QuotientAddGroup.induction_on
-  simp_rw [← coe_add, toCircle_apply_mk, mul_add, Circle.exp_add]
+  simp_rw [← mk_add, toCircle_apply_mk, mul_add, Circle.exp_add]
 
 @[simp] lemma toCircle_zero : toCircle (0 : AddCircle T) = 1 := by
   rw [← QuotientAddGroup.mk_zero, toCircle_apply_mk, mul_zero, Circle.exp_zero]

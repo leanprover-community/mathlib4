@@ -207,33 +207,51 @@ section LinearOrderedAddCommGroup
 
 variable [AddCommGroup 𝕜] (p : 𝕜)
 
-theorem coe_nsmul {n : ℕ} {x : 𝕜} : (↑(n • x) : AddCircle p) = n • (x : AddCircle p) :=
+theorem mk_nsmul {n : ℕ} {x : 𝕜} : (↑(n • x) : AddCircle p) = n • (x : AddCircle p) :=
   rfl
 
-theorem coe_zsmul {n : ℤ} {x : 𝕜} : (↑(n • x) : AddCircle p) = n • (x : AddCircle p) :=
+@[deprecated (since := "2026-12-15")] alias coe_nsmul := mk_nsmul
+
+theorem mk_zsmul {n : ℤ} {x : 𝕜} : (↑(n • x) : AddCircle p) = n • (x : AddCircle p) :=
   rfl
 
-theorem coe_add (x y : 𝕜) : (↑(x + y) : AddCircle p) = (x : AddCircle p) + (y : AddCircle p) :=
+@[deprecated (since := "2026-12-15")] alias coe_zsmul := mk_zsmul
+
+theorem mk_add (x y : 𝕜) : (↑(x + y) : AddCircle p) = (x : AddCircle p) + (y : AddCircle p) :=
   rfl
 
-theorem coe_sub (x y : 𝕜) : (↑(x - y) : AddCircle p) = (x : AddCircle p) - (y : AddCircle p) :=
+@[deprecated (since := "2026-12-15")] alias coe_add := mk_add
+
+theorem mk_sub (x y : 𝕜) : (↑(x - y) : AddCircle p) = (x : AddCircle p) - (y : AddCircle p) :=
   rfl
 
-theorem coe_neg {x : 𝕜} : (↑(-x) : AddCircle p) = -(x : AddCircle p) :=
+@[deprecated (since := "2026-12-15")] alias coe_sub := mk_sub
+
+theorem mk_neg {x : 𝕜} : (↑(-x) : AddCircle p) = -(x : AddCircle p) :=
   rfl
+
+@[deprecated (since := "2026-12-15")] alias coe_neg := mk_neg
 
 @[norm_cast]
-theorem coe_zero : ↑(0 : 𝕜) = (0 : AddCircle p) :=
+theorem mk_zero : ↑(0 : 𝕜) = (0 : AddCircle p) :=
   rfl
 
-theorem coe_eq_zero_iff {x : 𝕜} : (x : AddCircle p) = 0 ↔ ∃ n : ℤ, n • p = x := by
+@[deprecated (since := "2026-12-15")] alias coe_zero := mk_zero
+
+theorem mk_eq_zero_iff {x : 𝕜} : (x : AddCircle p) = 0 ↔ ∃ n : ℤ, n • p = x := by
   simp [AddSubgroup.mem_zmultiples_iff]
 
-theorem coe_period : (p : AddCircle p) = 0 :=
+@[deprecated (since := "2026-12-15")] alias coe_eq_zero_iff := mk_eq_zero_iff
+
+theorem mk_period : (p : AddCircle p) = 0 :=
   (QuotientAddGroup.eq_zero_iff p).2 <| mem_zmultiples p
 
-theorem coe_add_period (x : 𝕜) : ((x + p : 𝕜) : AddCircle p) = x := by
-  rw [coe_add, ← eq_sub_iff_add_eq', sub_self, coe_period]
+@[deprecated (since := "2026-12-15")] alias coe_period := mk_period
+
+theorem mk_add_period (x : 𝕜) : ((x + p : 𝕜) : AddCircle p) = x := by
+  rw [mk_add, ← eq_sub_iff_add_eq', sub_self, mk_period]
+
+@[deprecated (since := "2026-12-15")] alias coe_add_period := mk_add_period
 
 @[continuity, nolint unusedArguments]
 protected theorem continuous_mk' [TopologicalSpace 𝕜] :
@@ -256,7 +274,7 @@ theorem card_torsion_le_of_isSMulRegular (n : ℕ) (h0 : n ≠ 0) (hn : IsSMulRe
     rw [← (Int.divModEquiv n).symm_apply_apply m', Int.divModEquiv_symm_apply] at hm
     set m := m'.divModEquiv n
     use m.2, y - m.1 • p
-    simp_rw [mk_sub, mk_zsmul, sub_eq_self, coe_period, smul_zero]
+    simp_rw [mk_sub, mk_zsmul, sub_eq_self, mk_period, smul_zero]
     rw [smul_sub, sub_eq_iff_eq_add, ← hm, add_comm]
     simp [add_smul, mul_comm, mul_smul]
   choose f hf using this
@@ -301,9 +319,9 @@ theorem finite_setOfPred_addOrderOf_eq {n : ℕ} (hn : 0 < n) :
 @[deprecated (since := "2026-07-09")]
 alias finite_setOf_addOrderOf_eq := finite_setOfPred_addOrderOf_eq
 
-theorem coe_eq_zero_of_pos_iff (hp : 0 < p) {x : 𝕜} (hx : 0 < x) :
+theorem mk_eq_zero_of_pos_iff (hp : 0 < p) {x : 𝕜} (hx : 0 < x) :
     (x : AddCircle p) = 0 ↔ ∃ n : ℕ, n • p = x := by
-  rw [coe_eq_zero_iff]
+  rw [mk_eq_zero_iff]
   constructor <;> rintro ⟨n, rfl⟩
   · replace hx : 0 < n := by
       contrapose! hx
@@ -311,17 +329,21 @@ theorem coe_eq_zero_of_pos_iff (hp : 0 < p) {x : 𝕜} (hx : 0 < x) :
     exact ⟨n.toNat, by rw [← natCast_zsmul, Int.toNat_of_nonneg hx.le]⟩
   · exact ⟨(n : ℤ), by simp⟩
 
+@[deprecated (since := "2026-12-15")] alias coe_eq_zero_of_pos_iff := mk_eq_zero_of_pos_iff
+
 /-- The quotient map `𝕜 → AddCircle p` is injective on `[a, a + p)`. -/
-theorem injOn_coe_Ico (a : 𝕜) : InjOn ((↑) : 𝕜 → AddCircle p) (Ico a (a + p)) := by
+theorem injOn_mk_Ico (a : 𝕜) : InjOn ((↑) : 𝕜 → AddCircle p) (Ico a (a + p)) := by
   rintro x ⟨hx₀, hx⟩ y ⟨hy₀, hy⟩ hxy
   have hp : 0 < p := by grind only
-  obtain ⟨n, hn⟩ : ∃ n : ℤ, n • p = x - y := by rw [← coe_eq_zero_iff, coe_sub, hxy, sub_self]
+  obtain ⟨n, hn⟩ : ∃ n : ℤ, n • p = x - y := by rw [← mk_eq_zero_iff, mk_sub, hxy, sub_self]
   have : |x - y| < p := by grind
   rw [← hn, abs_zsmul, abs_of_pos hp] at this
   simp_all [sub_eq_zero, eq_comm]
 
+@[deprecated (since := "2026-12-15")] alias injOn_coe_Ico := injOn_mk_Ico
+
 instance [hp : Fact (0 < p)] [DenselyOrdered 𝕜] : Infinite (AddCircle p) :=
-  .of_injective _ (zero_add p ▸ injOn_coe_Ico p 0).injective
+  .of_injective _ (zero_add p ▸ injOn_mk_Ico p 0).injective
 
 variable [hp : Fact (0 < p)] (a : 𝕜) [Archimedean 𝕜]
 
@@ -347,33 +369,45 @@ def liftIoc (f : 𝕜 → B) : AddCircle p → B :=
 
 variable {p a}
 
-theorem equivIco_coe_eq {x : 𝕜} (hx : x ∈ Ico a (a + p)) : (equivIco p a) x = ⟨x, hx⟩ := by
+theorem equivIco_mk_eq {x : 𝕜} (hx : x ∈ Ico a (a + p)) : (equivIco p a) x = ⟨x, hx⟩ := by
   rw [← Equiv.eq_symm_apply, equivIco, QuotientAddGroup.equivIcoMod_symm_apply]
 
-theorem equivIoc_coe_eq {x : 𝕜} (hx : x ∈ Ioc a (a + p)) : (equivIoc p a) x = ⟨x, hx⟩ := by
+@[deprecated (since := "2026-12-15")] alias equivIco_coe_eq := equivIco_mk_eq
+
+theorem equivIoc_mk_eq {x : 𝕜} (hx : x ∈ Ioc a (a + p)) : (equivIoc p a) x = ⟨x, hx⟩ := by
   rw [← Equiv.eq_symm_apply, equivIoc, QuotientAddGroup.equivIocMod_symm_apply]
 
+@[deprecated (since := "2026-12-15")] alias equivIoc_coe_eq := equivIoc_mk_eq
+
 @[simp]
-lemma coe_equivIco {y : AddCircle p} :
+lemma mk_equivIco {y : AddCircle p} :
     (equivIco p a y : AddCircle p) = y :=
   (equivIco p a).left_inv y
 
+@[deprecated (since := "2026-12-15")] alias coe_equivIco := mk_equivIco
+
 @[simp]
-lemma coe_equivIoc {y : AddCircle p} :
+lemma mk_equivIoc {y : AddCircle p} :
     (equivIoc p a y : AddCircle p) = y :=
   (equivIoc p a).left_inv y
 
-lemma equivIco_coe_of_mem {y : 𝕜} (hy : y ∈ Ico a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias coe_equivIoc := mk_equivIoc
+
+lemma equivIco_mk_of_mem {y : 𝕜} (hy : y ∈ Ico a (a + p)) :
     equivIco p a y = y := by
   have : equivIco p a y = ⟨y, hy⟩ := (equivIco p a).right_inv ⟨y, hy⟩
   simp [this]
 
-lemma equivIoc_coe_of_mem {y : 𝕜} (hy : y ∈ Ioc a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias equivIco_coe_of_mem := equivIco_mk_of_mem
+
+lemma equivIoc_mk_of_mem {y : 𝕜} (hy : y ∈ Ioc a (a + p)) :
     equivIoc p a y = y := by
   have : equivIoc p a y = ⟨y, hy⟩ := (equivIoc p a).right_inv ⟨y, hy⟩
   simp [this]
 
-theorem coe_eq_coe_iff_of_mem_Ico {x y : 𝕜} (hx : x ∈ Ico a (a + p)) (hy : y ∈ Ico a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias equivIoc_coe_of_mem := equivIoc_mk_of_mem
+
+theorem mk_eq_mk_iff_of_mem_Ico {x y : 𝕜} (hx : x ∈ Ico a (a + p)) (hy : y ∈ Ico a (a + p)) :
     (x : AddCircle p) = y ↔ x = y := by
   refine ⟨fun h => ?_, by tauto⟩
   suffices (⟨x, hx⟩ : Ico a (a + p)) = ⟨y, hy⟩ by exact Subtype.mk.inj this
@@ -381,8 +415,10 @@ theorem coe_eq_coe_iff_of_mem_Ico {x y : 𝕜} (hx : x ∈ Ico a (a + p)) (hy : 
   rw [← (equivIco p a).right_inv ⟨x, hx⟩, ← (equivIco p a).right_inv ⟨y, hy⟩]
   exact h
 
-/-- Ioc version of `coe_eq_coe_iff_of_mem_Ico`. -/
-lemma coe_eq_coe_iff_of_mem_Ioc {x y : 𝕜} (hx : x ∈ Ioc a (a + p)) (hy : y ∈ Ioc a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias coe_eq_coe_iff_of_mem_Ico := mk_eq_mk_iff_of_mem_Ico
+
+/-- Ioc version of `mk_eq_mk_iff_of_mem_Ico`. -/
+lemma mk_eq_mk_iff_of_mem_Ioc {x y : 𝕜} (hx : x ∈ Ioc a (a + p)) (hy : y ∈ Ioc a (a + p)) :
     (x : AddCircle p) = y ↔ x = y := by
   refine ⟨fun h => ?_, by tauto⟩
   suffices (⟨x, hx⟩ : Ioc a (a + p)) = ⟨y, hy⟩ by exact Subtype.mk.inj this
@@ -390,35 +426,48 @@ lemma coe_eq_coe_iff_of_mem_Ioc {x y : 𝕜} (hx : x ∈ Ioc a (a + p)) (hy : y 
   rw [← (equivIoc p a).right_inv ⟨x, hx⟩, ← (equivIoc p a).right_inv ⟨y, hy⟩]
   exact h
 
-theorem liftIco_coe_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ico a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias coe_eq_coe_iff_of_mem_Ioc := mk_eq_mk_iff_of_mem_Ioc
+
+-- TODO: rename to apply_mk instead!
+theorem liftIco_mk_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ico a (a + p)) :
     liftIco p a f ↑x = f x := by
-  simp [liftIco, equivIco_coe_eq hx]
+  simp [liftIco, equivIco_mk_eq hx]
 
-theorem liftIoc_coe_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ioc a (a + p)) :
+@[deprecated (since := "2026-12-15")] alias liftIco_coe_apply := liftIco_mk_apply
+
+theorem liftIoc_mk_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ioc a (a + p)) :
     liftIoc p a f ↑x = f x := by
-  simp [liftIoc, equivIoc_coe_eq hx]
+  simp [liftIoc, equivIoc_mk_eq hx]
 
-theorem liftIco_coe_apply_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a x : 𝕜) :
+@[deprecated (since := "2026-12-15")] alias liftIoc_coe_apply := liftIoc_mk_apply
+
+theorem liftIco_mk_apply_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a x : 𝕜) :
     liftIco p a f ↑x = f x := by
   simp [liftIco, equivIco, ← self_sub_toIcoDiv_zsmul, hf.sub_zsmul_eq]
 
-theorem liftIoc_coe_apply_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a x : 𝕜) :
+@[deprecated (since := "2026-12-15")]
+alias liftIco_coe_apply_of_periodic := liftIco_mk_apply_of_periodic
+
+theorem liftIoc_mk_apply_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a x : 𝕜) :
     liftIoc p a f ↑x = f x := by
   simp [liftIoc, equivIoc, ← self_sub_toIocDiv_zsmul, hf.sub_zsmul_eq]
 
+@[deprecated (since := "2026-12-15")]
+alias liftIoc_coe_apply_of_periodic := liftIoc_mk_apply_of_periodic
+
 theorem liftIco_comp_mk_eq_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) :
     liftIco p a f ∘ QuotientAddGroup.mk = f := by
-  ext; apply liftIco_coe_apply_of_periodic hf
+  ext; apply liftIco_mk_apply_of_periodic hf
 
 theorem liftIoc_comp_mk_eq_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) :
     liftIoc p a f ∘ QuotientAddGroup.mk = f := by
-  ext; apply liftIoc_coe_apply_of_periodic hf
+  ext; apply liftIoc_mk_apply_of_periodic hf
 
 theorem liftIco_eq_periodicLift {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) : liftIco p a f = hf.lift :=
-  funext fun q ↦ QuotientAddGroup.induction_on q (liftIco_coe_apply_of_periodic hf a)
+  funext fun q ↦ QuotientAddGroup.induction_on q (liftIco_mk_apply_of_periodic hf a)
 
 theorem liftIoc_eq_periodicLift {f : 𝕜 → B} (hf : f.Periodic p) (a : 𝕜) : liftIoc p a f = hf.lift :=
-  funext fun q ↦ QuotientAddGroup.induction_on q (liftIoc_coe_apply_of_periodic hf a)
+  funext fun q ↦ QuotientAddGroup.induction_on q (liftIoc_mk_apply_of_periodic hf a)
 
 theorem liftIco_eq_liftIco_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a a' : 𝕜) :
     liftIco p a f = liftIco p a' f := by
@@ -434,9 +483,9 @@ theorem liftIco_eq_liftIoc_of_periodic {f : 𝕜 → B} (hf : f.Periodic p) (a a
 
 theorem liftIoc_eq_liftIco_of_ne {f : 𝕜 → B} {x : AddCircle p}
     (x_ne_a : x ≠ a) : liftIoc p a f x = liftIco p a f x := by
-  have x_eq_b : x = ↑(equivIco p a x) := coe_equivIco.symm
-  rw [x_eq_b, liftIco_coe_apply (equivIco p a x).coe_prop]
-  exact liftIoc_coe_apply (by grind)
+  have x_eq_b : x = ↑(equivIco p a x) := mk_equivIco.symm
+  rw [x_eq_b, liftIco_mk_apply (equivIco p a x).coe_prop]
+  exact liftIoc_mk_apply (by grind)
 
 lemma liftIco_comp_apply {α β : Type*} {f : 𝕜 → α} {g : α → β} {a : 𝕜} {x : AddCircle p} :
     liftIco p a (g ∘ f) x = g (liftIco p a f x) := rfl
@@ -444,22 +493,28 @@ lemma liftIco_comp_apply {α β : Type*} {f : 𝕜 → α} {g : α → β} {a : 
 lemma liftIoc_comp_apply {α β : Type*} {f : 𝕜 → α} {g : α → β} {a : 𝕜} {x : AddCircle p} :
     liftIoc p a (g ∘ f) x = g (liftIoc p a f x) := rfl
 
-lemma eq_coe_Ico (a : AddCircle p) : ∃ b ∈ Ico 0 p, ↑b = a := by
+lemma eq_mk_Ico (a : AddCircle p) : ∃ b ∈ Ico 0 p, ↑b = a := by
   let b := QuotientAddGroup.equivIcoMod hp.out 0 a
   exact ⟨b.val, by simpa only [zero_add] using b.property,
     (QuotientAddGroup.equivIcoMod hp.out 0).symm_apply_apply a⟩
 
-/-- `Ioc` version of `eq_coe_Ico`. -/
-lemma eq_coe_Ioc (a : AddCircle p) : ∃ b ∈ Ioc 0 p, ↑b = a := by
+@[deprecated (since := "2026-12-15")] alias eq_coe_Ico := eq_mk_Ico
+
+/-- `Ioc` version of `eq_mk_Ico`. -/
+lemma eq_mk_Ioc (a : AddCircle p) : ∃ b ∈ Ioc 0 p, ↑b = a := by
   let b := QuotientAddGroup.equivIocMod hp.out 0 a
   exact ⟨b.val, by simpa only [zero_add] using b.property,
     (QuotientAddGroup.equivIocMod hp.out 0).symm_apply_apply a⟩
 
-lemma coe_eq_zero_iff_of_mem_Ico (ha : a ∈ Ico 0 p) :
+@[deprecated (since := "2026-12-15")] alias eq_coe_Ioc := eq_mk_Ioc
+
+lemma mk_eq_zero_iff_of_mem_Ico (ha : a ∈ Ico 0 p) :
     (a : AddCircle p) = 0 ↔ a = 0 := by
   have h0 : 0 ∈ Ico 0 (0 + p) := by simpa [zero_add, left_mem_Ico] using hp.out
   have ha' : a ∈ Ico 0 (0 + p) := by rwa [zero_add]
-  rw [← AddCircle.coe_eq_coe_iff_of_mem_Ico ha' h0, QuotientAddGroup.mk_zero]
+  rw [← AddCircle.mk_eq_mk_iff_of_mem_Ico ha' h0, QuotientAddGroup.mk_zero]
+
+@[deprecated (since := "2026-12-15")] alias coe_eq_zero_iff_of_mem_Ico := mk_eq_zero_iff_of_mem_Ico
 
 variable (p a)
 
@@ -496,7 +551,7 @@ theorem continuousAt_equivIoc (hx : x ≠ a) : ContinuousAt (equivIoc p a) x := 
   target := {↑a}ᶜ
   map_source' := by
     intro x hx hx'
-    exact hx.1.ne' ((coe_eq_coe_iff_of_mem_Ico (Ioo_subset_Ico_self hx)
+    exact hx.1.ne' ((mk_eq_mk_iff_of_mem_Ico (Ioo_subset_Ico_self hx)
       (left_mem_Ico.mpr (lt_add_of_pos_right a hp.out))).mp hx')
   map_target' := by
     intro x hx
@@ -517,34 +572,40 @@ end Continuity
 /-- The image of the closed-open interval `[a, a + p)` under the quotient map `𝕜 → AddCircle p` is
 the entire space. -/
 @[simp]
-theorem coe_image_Ico_eq : ((↑) : 𝕜 → AddCircle p) '' Ico a (a + p) = univ := by
+theorem mk_image_Ico_eq : ((↑) : 𝕜 → AddCircle p) '' Ico a (a + p) = univ := by
   rw [image_eq_range]
   exact (equivIco p a).symm.range_eq_univ
+
+@[deprecated (since := "2026-12-15")] alias coe_image_Ico_eq := mk_image_Ico_eq
 
 /-- The image of the closed-open interval `[a, a + p)` under the quotient map `𝕜 → AddCircle p` is
 the entire space. -/
 @[simp]
-theorem coe_image_Ioc_eq : ((↑) : 𝕜 → AddCircle p) '' Ioc a (a + p) = univ := by
+theorem mk_image_Ioc_eq : ((↑) : 𝕜 → AddCircle p) '' Ioc a (a + p) = univ := by
   rw [image_eq_range]
   exact (equivIoc p a).symm.range_eq_univ
+
+@[deprecated (since := "2026-12-15")] alias coe_image_Ioc_eq := mk_image_Ioc_eq
 
 /-- The image of the closed interval `[0, p]` under the quotient map `𝕜 → AddCircle p` is the
 entire space. -/
 @[simp]
-theorem coe_image_Icc_eq : ((↑) : 𝕜 → AddCircle p) '' Icc a (a + p) = univ :=
-  eq_top_mono (image_mono Ico_subset_Icc_self) <| coe_image_Ico_eq _ _
+theorem mk_image_Icc_eq : ((↑) : 𝕜 → AddCircle p) '' Icc a (a + p) = univ :=
+  eq_top_mono (image_mono Ico_subset_Icc_self) <| mk_image_Ico_eq _ _
+
+@[deprecated (since := "2026-12-15")] alias coe_image_Icc_eq := mk_image_Icc_eq
 
 /-- If functions on AddCircle agree on the image of the interval `[a, a + p)` then they are equal -/
 lemma Ico_ext {α : Type*} {f g : AddCircle p → α} (a : 𝕜)
     (h : ∀ x ∈ Ico a (a + p), f x = g x) : f = g := by
-  rw [← Set.eqOn_univ, ← coe_image_Ico_eq p a]
+  rw [← Set.eqOn_univ, ← mk_image_Ico_eq p a]
   rintro - ⟨x, hx, rfl⟩
   exact h x hx
 
 /-- If functions on AddCircle agree on the image of the interval `(a, a + p]` then they are equal -/
 lemma Ioc_ext {α : Type*} {f g : AddCircle p → α} (a : 𝕜)
     (h : ∀ x ∈ Ioc a (a + p), f x = g x) : f = g := by
-  rw [← Set.eqOn_univ, ← coe_image_Ioc_eq p a]
+  rw [← Set.eqOn_univ, ← mk_image_Ioc_eq p a]
   rintro - ⟨x, hx, rfl⟩
   exact h x hx
 
@@ -574,7 +635,7 @@ theorem equivAddCircle_eq [LinearOrder 𝕜] [IsOrderedAddMonoid 𝕜] [Archimed
     [hp : Fact (0 < p)] (hq : q ≠ 0) :
     ⇑(equivAddCircle p q hp.out.ne' hq)
       = fun x ↦ ((equivIco p 0 x : 𝕜) * (p⁻¹ * q) : AddCircle q) := by
-  grind [coe_equivIco, equivAddCircle_apply_mk]
+  grind [mk_equivIco, equivAddCircle_apply_mk]
 
 section
 variable [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
@@ -604,11 +665,11 @@ end
 
 lemma natCast_div_mul_eq_nsmul (r : 𝕜) (m : ℕ) :
     (↑(↑m / q * r) : AddCircle p) = m • (r / q : AddCircle p) := by
-  rw [mul_comm_div, ← nsmul_eq_mul, coe_nsmul]
+  rw [mul_comm_div, ← nsmul_eq_mul, mk_nsmul]
 
 lemma intCast_div_mul_eq_zsmul (r : 𝕜) (m : ℤ) :
     (↑(↑m / q * r) : AddCircle p) = m • (r / q : AddCircle p) := by
-  rw [mul_comm_div, ← zsmul_eq_mul, coe_zsmul]
+  rw [mul_comm_div, ← zsmul_eq_mul, mk_zsmul]
 
 variable [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [hp : Fact (0 < p)]
 
@@ -617,9 +678,11 @@ section FloorRing
 variable [FloorRing 𝕜]
 
 @[simp]
-theorem coe_equivIco_mk_apply (x : 𝕜) :
+theorem mk_equivIco_mk_apply (x : 𝕜) :
     (equivIco p 0 <| QuotientAddGroup.mk x : 𝕜) = Int.fract (x / p) * p :=
   toIcoMod_eq_fract_mul _ x
+
+@[deprecated (since := "2026-12-15")] alias coe_equivIco_mk_apply := mk_equivIco_mk_apply
 
 @[deprecated "use the `IsDivisibleBy` instance, which can be inferred automatically" +typeChanged
 (since := "2026-12-11")]
@@ -633,8 +696,10 @@ instance : DivisibleBy (AddCircle p) ℤ where
     exact (equivIco p 0).symm_apply_apply x
 
 omit [IsStrictOrderedRing 𝕜] in
-@[simp] lemma coe_fract (x : 𝕜) : (↑(Int.fract x) : AddCircle (1 : 𝕜)) = x := by
+@[simp] lemma mk_fract (x : 𝕜) : (↑(Int.fract x) : AddCircle (1 : 𝕜)) = x := by
   simp [← Int.self_sub_floor, mem_zmultiples_iff]
+
+@[deprecated (since := "2026-12-15")] alias coe_fract := mk_fract
 
 end FloorRing
 
@@ -645,9 +710,9 @@ variable {p}
 theorem addOrderOf_period_div {n : ℕ} (h : 0 < n) : addOrderOf ((p / n : 𝕜) : AddCircle p) = n := by
   rw [addOrderOf_eq_iff h]
   replace h : 0 < (n : 𝕜) := Nat.cast_pos.2 h
-  refine ⟨?_, fun m hn h0 => ?_⟩ <;> simp only [Ne, ← coe_nsmul, nsmul_eq_mul]
-  · rw [mul_div_cancel₀ _ h.ne', coe_period]
-  rw [coe_eq_zero_of_pos_iff p hp.out (mul_pos (Nat.cast_pos.2 h0) <| div_pos hp.out h)]
+  refine ⟨?_, fun m hn h0 => ?_⟩ <;> simp only [Ne, ← mk_nsmul, nsmul_eq_mul]
+  · rw [mul_div_cancel₀ _ h.ne', mk_period]
+  rw [mk_eq_zero_of_pos_iff p hp.out (mul_pos (Nat.cast_pos.2 h0) <| div_pos hp.out h)]
   rintro ⟨k, hk⟩
   rw [mul_div, eq_div_iff h.ne', nsmul_eq_mul, mul_right_comm, ← Nat.cast_mul,
     (mul_left_injective₀ hp.out.ne').eq_iff, Nat.cast_inj, mul_comm] at hk
@@ -671,15 +736,17 @@ theorem addOrderOf_div_of_gcd_eq_one' {m : ℤ} {n : ℕ} (hn : 0 < n) (h : m.na
   cases m
   · simp only [Int.ofNat_eq_natCast, Int.cast_natCast, Int.natAbs_natCast] at h ⊢
     exact addOrderOf_div_of_gcd_eq_one hn h
-  · simp only [Int.cast_negSucc, neg_div, neg_mul, coe_neg, addOrderOf_neg]
+  · simp only [Int.cast_negSucc, neg_div, neg_mul, mk_neg, addOrderOf_neg]
     exact addOrderOf_div_of_gcd_eq_one hn h
 
-theorem addOrderOf_coe_rat {q : ℚ} : addOrderOf (↑(↑q * p) : AddCircle p) = q.den := by
+theorem addOrderOf_mk_rat {q : ℚ} : addOrderOf (↑(↑q * p) : AddCircle p) = q.den := by
   have : (↑(q.den : ℤ) : 𝕜) ≠ 0 := by
     norm_cast
     exact q.pos.ne.symm
   rw [← q.num_divInt_den, Rat.cast_divInt_of_ne_zero _ this, Int.cast_natCast, Rat.num_divInt_den,
     addOrderOf_div_of_gcd_eq_one' q.pos q.reduced]
+
+@[deprecated (since := "2026-12-15")] alias addOrderOf_coe_rat := addOrderOf_mk_rat
 
 protected theorem nsmul_eq_zero_iff {u : AddCircle p} {n : ℕ} (h : 0 < n) :
     n • u = 0 ↔ ∃ m < n, ↑(↑m / ↑n * p) = u := by
@@ -688,15 +755,15 @@ protected theorem nsmul_eq_zero_iff {u : AddCircle p} {n : ℕ} (h : 0 < n) :
     rintro ⟨m, -, rfl⟩
     constructor; rw [mul_comm, eq_comm]
     exact gcd_mul_addOrderOf_div_eq p m h
-  rw [← coe_nsmul, coe_eq_zero_iff] at hk
+  rw [← mk_nsmul, mk_eq_zero_iff] at hk
   obtain ⟨a, ha⟩ := hk
   refine ⟨a.natMod n, Int.natMod_lt h.ne', ?_⟩
   have h0 : (n : 𝕜) ≠ 0 := Nat.cast_ne_zero.2 h.ne'
   rw [nsmul_eq_mul, mul_comm, ← div_eq_iff h0, ← a.ediv_mul_add_emod n, add_smul, add_div,
     zsmul_eq_mul, Int.cast_mul, Int.cast_natCast, mul_assoc, ← mul_div, mul_comm _ p,
     mul_div_cancel_right₀ p h0] at ha
-  rw [← ha, coe_add, ← Int.cast_natCast, Int.natMod, Int.toNat_of_nonneg, zsmul_eq_mul,
-    mul_div_right_comm, eq_comm, add_eq_right, ← zsmul_eq_mul, coe_zsmul, coe_period, smul_zero]
+  rw [← ha, mk_add, ← Int.cast_natCast, Int.natMod, Int.toNat_of_nonneg, zsmul_eq_mul,
+    mul_div_right_comm, eq_comm, add_eq_right, ← zsmul_eq_mul, mk_zsmul, mk_period, smul_zero]
   exact Int.emod_nonneg _ (mod_cast h.ne')
 
 theorem addOrderOf_eq_pos_iff {u : AddCircle p} {n : ℕ} (h : 0 < n) :
@@ -795,7 +862,7 @@ def equivIccQuot : 𝕋 ≃ Quot (EndpointIdent p a) where
   invFun x :=
     Quot.liftOn x (↑) <| by
       rintro _ _ ⟨_⟩
-      exact (coe_add_period p a).symm
+      exact (mk_add_period p a).symm
   left_inv := (equivIco p a).symm_apply_apply
   right_inv :=
     Quot.ind <| by
@@ -856,11 +923,11 @@ variable {p a}
 theorem liftIoc_eq_liftIco {f : 𝕜 → B} (hf : f a = f (a + p)) :
     liftIoc p a f = liftIco p a f := by
   ext q
-  obtain ⟨x, hx, rfl⟩ := by simpa only [mem_image] using coe_image_Ico_eq p a ▸ mem_univ q
-  rw [liftIco_coe_apply hx]
+  obtain ⟨x, hx, rfl⟩ := by simpa only [mem_image] using mk_image_Ico_eq p a ▸ mem_univ q
+  rw [liftIco_mk_apply hx]
   obtain (⟨rfl, -⟩ | h) := by rwa [mem_Ico, le_iff_eq_or_lt, or_and_right] at hx
-  · rw [← coe_add_period, liftIoc_coe_apply (by simp [hp.out]), hf]
-  · exact liftIoc_coe_apply ⟨h.1, h.2.le⟩
+  · rw [← mk_add_period, liftIoc_mk_apply (by simp [hp.out]), hf]
+  · exact liftIoc_mk_apply ⟨h.1, h.2.le⟩
 
 theorem liftIco_eq_lift_Icc {f : 𝕜 → B} (h : f a = f (a + p)) :
     liftIco p a f =
@@ -881,11 +948,15 @@ theorem liftIoc_eq_lift_Icc {f : 𝕜 → B} (h : f a = f (a + p)) :
   rw [← liftIco_eq_lift_Icc h]
   exact liftIoc_eq_liftIco h
 
-theorem liftIco_zero_coe_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ico 0 p) : liftIco p 0 f ↑x = f x :=
-  liftIco_coe_apply (by rwa [zero_add])
+theorem liftIco_zero_mk_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ico 0 p) : liftIco p 0 f ↑x = f x :=
+  liftIco_mk_apply (by rwa [zero_add])
 
-theorem liftIoc_zero_coe_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ioc 0 p) : liftIoc p 0 f ↑x = f x :=
-  liftIoc_coe_apply (by rwa [zero_add])
+@[deprecated (since := "2026-12-15")] alias liftIco_zero_coe_apply := liftIco_zero_mk_apply
+
+theorem liftIoc_zero_mk_apply {f : 𝕜 → B} {x : 𝕜} (hx : x ∈ Ioc 0 p) : liftIoc p 0 f ↑x = f x :=
+  liftIoc_mk_apply (by rwa [zero_add])
+
+@[deprecated (since := "2026-12-15")] alias liftIoc_zero_coe_apply := liftIoc_zero_mk_apply
 
 variable [TopologicalSpace 𝕜] [OrderTopology 𝕜]
 

@@ -36,7 +36,7 @@ variable (p : ℝ)
 def zsmulLoop (x : ℝ) (n : ℤ) : Path (x : AddCircle p) x where
   toFun t := n • (t * p : ℝ) + x
   source' := by simp
-  target' := by simp [coe_period]
+  target' := by simp [mk_period]
   continuous_toFun := by fun_prop
 
 @[simp]
