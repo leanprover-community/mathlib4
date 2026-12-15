@@ -487,9 +487,11 @@ lemma splits_mul_iff_right (hf₀ : f ≠ 0) (hg : f.Splits) : (f * g).Splits �
 alias ⟨Splits.of_X_mul, _⟩ := splits_X_mul
 alias ⟨Splits.of_mul_X, _⟩ := splits_mul_X
 
-theorem Splits.of_dvd (hg : Splits g) (hg₀ : g ≠ 0) (hfg : f ∣ g) : Splits f := by
+theorem Splits.dvd (hg : Splits g) (hg₀ : g ≠ 0) (hfg : f ∣ g) : Splits f := by
   obtain ⟨g, rfl⟩ := hfg
   exact ((splits_mul (by simp_all) (by simp_all)).mp hg).1
+
+@[deprecated (since := "2026-12-15")] alias Splits.of_dvd := Splits.dvd
 
 theorem splits_prod_iff {ι : Type*} {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, f i ≠ 0) :
     (∏ x ∈ s, f x).Splits ↔ ∀ x ∈ s, (f x).Splits :=
