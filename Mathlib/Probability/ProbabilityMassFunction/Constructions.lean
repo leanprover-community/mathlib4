@@ -9,6 +9,9 @@ public import Mathlib.Control.ULiftable
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Specific Constructions of Probability Mass Functions
 
@@ -143,7 +146,7 @@ instance : LawfulMonad PMF := LawfulMonad.mk'
 
 /--
 This instance allows `do` notation for `PMF` to be used across universes, for instance as
-```lean4
+```code lean
 example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
   let ⟨n⟩ ← ULiftable.up x
   pure n
