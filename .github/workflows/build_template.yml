@@ -60,49 +60,44 @@ jobs:
     steps:
       - name: Get changed files
         id: changes
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ inputs.pr_branch_ref }}
-        shell: python3 -I {0}
-        run: |
-          import json, os, subprocess
-          from pathlib import Path
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        with:
+          script: |
+            const { data: { files } } = await github.request('GET /repos/{owner}/{repo}/compare/{basehead}', {
+              ...context.repo, basehead: 'master...' + process.env.HEAD_SHA, per_page: 1,
+            });
+            const paths = files.flatMap(f => [f.filename, f.previous_filename]).filter(Boolean);
+            const config = paths.find(p => ['lean-toolchain', 'lakefile.lean', 'lake-manifest.json'].includes(p));
+            const modules = paths.filter(p => p.startsWith('Mathlib/') && p.endsWith('.lean'));
 
-          url = f"repos/{os.environ['GITHUB_REPOSITORY']}/compare/master...{os.environ['HEAD_SHA']}?per_page=1"
-          changes = json.loads(subprocess.check_output([
-              "gh", "api", url, "--jq", "[.files[] | [.filename, (.previous_filename // empty)]]"
-          ]))
-          paths = {p for change in changes for p in change}
-          modules = [p for p in paths if p.startswith("Mathlib/") and p.endswith(".lean")]
-
-          # Skip checkout and Lean setup when the paths suffice.
-          if len(changes) >= 300:  # GitHub caps the list at 300 files.
-              prediction = "pr-large (300 or more changed files)"
-          elif config := paths & {"lean-toolchain", "lakefile.lean", "lake-manifest.json"}:
-              prediction = f"pr-large ({min(config)} changed)"
-          elif not modules:
-              prediction = "pr (0 Mathlib modules)"
-          else:
-              Path("modules.json").write_text(json.dumps(modules))
-              prediction = ""
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print(f"prediction={prediction}", file=out)
+            // Skip checkout and Lean setup when the paths suffice.
+            if (files.length >= 300) { // GitHub caps the list at 300 files.
+              core.setOutput('prediction', 'pr-large (300 or more changed files)');
+            } else if (config) {
+              core.setOutput('prediction', `pr-large (${config} changed)`);
+            } else if (!modules.length) {
+              core.setOutput('prediction', 'pr (0 Mathlib modules)');
+            } else {
+              core.setOutput('modules', modules);
+              const { data: file } = await github.rest.repos.getContent({
+                ...context.repo, path: 'lean-toolchain', ref: process.env.WORKFLOW_SHA,
+              });
+              require('node:fs').writeFileSync('lean-toolchain', Buffer.from(file.content, 'base64'));
+            }
 
       - name: Install the workflow's Lean toolchain
-        if: steps.changes.outputs.prediction == ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        if: steps.changes.outputs.modules != ''
         shell: bash
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/contents/lean-toolchain?ref=$WORKFLOW_SHA" \
-            -H 'Accept: application/vnd.github.raw+json' > lean-toolchain
           curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           lean=$("$HOME/.elan/bin/elan" which lean)
           echo "LEAN=$lean" >> "$GITHUB_ENV"
 
       - name: Check out PR sources
-        if: steps.changes.outputs.prediction == ''
+        if: steps.changes.outputs.modules != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.pr_branch_ref }}
@@ -115,49 +110,51 @@ jobs:
             /Mathlib/
 
       - name: Count affected modules
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
+          MODULES: ${{ steps.changes.outputs.modules }}
           PREDICTION: ${{ steps.changes.outputs.prediction }}
-        shell: python3 -I {0}
-        run: |
-          import json, os, subprocess
-          from collections import defaultdict
-          from pathlib import Path
+        with:
+          script: |
+            let prediction = process.env.PREDICTION;
+            if (!prediction) {
+              const { execFileSync } = require('node:child_process');
+              const opts = {
+                cwd: 'pr-branch', env: { PATH: process.env.PATH }, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+              };
+              const entries = execFileSync('git', [
+                'ls-files', '--stage', '-z', '--', 'Mathlib.lean', 'Mathlib/*.lean',
+              ], opts);
+              const files = entries.split('\0').slice(0, -1).map(entry => {
+                // Only pass regular files to Lean, one path per line.
+                if (!entry.startsWith('100') || /[\r\n]/.test(entry)) throw Error('Unsupported Lean source path');
+                return entry.slice(entry.indexOf('\t') + 1);
+              });
+              const { imports } = JSON.parse(execFileSync(process.env.LEAN, ['--deps-json', '--stdin'], {
+                ...opts, input: files.join('\n') + '\n',
+              }));
+              if (imports.length !== files.length) throw Error('Incomplete Lean header scan');
 
-          def module(path):
-              return str(path).removesuffix(".lean").replace("/", ".")
-
-          prediction = os.environ["PREDICTION"]
-          if not prediction:
-              seen = set(map(module, json.loads(Path("modules.json").read_text())))
-              os.chdir("pr-branch")
-              if Path("Mathlib").is_symlink():
-                  raise ValueError("Mathlib must be a directory")
-              files = [Path("Mathlib.lean"), *Path("Mathlib").rglob("*.lean")]
-              if any(p.is_symlink() or "\n" in str(p) or "\r" in str(p) for p in files):
-                  raise ValueError("Unsupported Lean source path")
-              data = subprocess.check_output(
-                  [os.environ["LEAN"], "--deps-json", "--stdin"],
-                  input="\n".join(map(str, files)) + "\n", text=True
-              )
-              importers = defaultdict(set)
-              headers = json.loads(data)["imports"]
-              if len(headers) != len(files):
-                  raise ValueError("Incomplete Lean header scan")
-              for path, header in zip(files, headers):
-                  for dep in header["result"]["imports"]:
-                      importers[dep["module"]].add(module(path))
-
-              pending = list(seen)
-              while pending:
-                  new = importers[pending.pop()] - seen
-                  seen.update(new)
-                  pending.extend(new)
-              runner = "pr-large" if len(seen) >= 2000 else "pr"
-              prediction = f"{runner} ({len(seen)} Mathlib modules)"
-
-          print(f"::notice::Predicted runner: {prediction}")
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-              print(f"Predicted runner: {prediction}", file=out)
+              const moduleName = path => path.slice(0, -5).replaceAll('/', '.');
+              const importers = new Map();
+              for (const [i, header] of imports.entries()) {
+                const name = moduleName(files[i]);
+                for (const dep of header.result.imports) {
+                  if (!importers.has(dep.module)) importers.set(dep.module, []);
+                  importers.get(dep.module).push(name);
+                }
+              }
+              // Set iteration also visits modules added during the loop.
+              const seen = new Set(JSON.parse(process.env.MODULES).map(moduleName));
+              for (const mod of seen) {
+                for (const next of importers.get(mod) ?? []) seen.add(next);
+              }
+              const runner = seen.size >= 2000 ? 'pr-large' : 'pr';
+              prediction = `${runner} (${seen.size} Mathlib modules)`;
+            }
+            const message = 'Predicted runner: ' + prediction;
+            core.notice(message);
+            await core.summary.addRaw(message).write();
 
   build:
     name: Build
@@ -1239,6 +1236,11 @@ jobs:
           python3 scripts/yaml_check.py docs/100.yaml docs/1000.yaml docs/overview.yaml docs/undergrad.yaml
           lake exe check-yaml
 
+      - name: generate our import graph
+        run: |
+          mkdir -p "$RUNNER_TEMP/import-graph"
+          lake exe graph "$RUNNER_TEMP/import-graph/import_graph.dot"
+
       - name: wait for the declaration dump
         wait: dump
 
@@ -1257,7 +1259,7 @@ jobs:
           fi
           ## The outputs written above, so that a missing one fails this build rather than
           ## `decls-diff.yml` or `crossrefs-diff.yml` for every PR based on this commit. New outputs need not be listed.
-          for f in api.jsonl imports.json pr_number.txt crossrefs.json; do
+          for f in api.jsonl imports.json import_graph.dot pr_number.txt crossrefs.json; do
             if [ ! -f "$DIR/$f" ]; then
               echo "Refusing to upload: $f is missing." >&2
               exit 1
@@ -1265,7 +1267,7 @@ jobs:
           done
           ls -la -- "$DIR"
 
-      - name: upload the declaration dumps
+      - name: upload the import graph
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: import-graph
@@ -1275,7 +1277,7 @@ jobs:
           ## can consume the dumps from the artifact. Other branches: 7 days.
           retention-days: ${{ github.ref == 'refs/heads/master' && '90' || '7' }}
 
-      - name: clean up the declaration dumps
+      - name: clean up the import graph files
         run: rm -rf "$RUNNER_TEMP/import-graph"
 
       - name: check all scripts build successfully
