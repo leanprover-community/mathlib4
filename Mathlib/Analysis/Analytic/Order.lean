@@ -204,7 +204,7 @@ lemma HasFPowerSeriesAt.analyticOrderAt_eq_order {p : FormalMultilinearSeries �
     (hp : HasFPowerSeriesAt f p z₀) (hp₀ : p ≠ 0) : analyticOrderAt f z₀ = p.order := by
   rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
   exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
-    hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
+    hp.iterate_dslope_order_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
 
 lemma HasFPowerSeriesAt.analyticOrderNatAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
     (hp : HasFPowerSeriesAt f p z₀) : analyticOrderNatAt f z₀ = p.order := by
@@ -217,7 +217,7 @@ lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 
     (dslope · z₀)^[analyticOrderNatAt f z₀] f z₀ ≠ 0 := by
   rcases h with ⟨p, hp⟩
   rw [hp.analyticOrderNatAt_eq_order]
-  refine hp.iterate_dslope_fslope_ne_zero ?_
+  refine hp.iterate_dslope_order_ne_zero ?_
   rintro rfl
   exact h₀ hp.eventually_eq_zero
 
