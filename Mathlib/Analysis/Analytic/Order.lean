@@ -225,16 +225,6 @@ lemma sub_pow_analyticOrderNatAt_smul_iterate_dslope (z) :
   · rw [hp.analyticOrderNatAt_eq_order, hp.eq_pow_order_mul_iterate_dslope]
   · simp [analyticOrderNatAt_of_not_analyticAt hf]
 
-@[simp]
-lemma analyticAt_iterate_dslope_analyticOrderNatAt_iff {z} :
-    AnalyticAt 𝕜 ((dslope · z₀)^[analyticOrderNatAt f z₀] f) z ↔ AnalyticAt 𝕜 f z := by
-  rcases eq_or_ne z z₀ with rfl | hne
-  · by_cases hf : AnalyticAt 𝕜 f z
-    · simp [hf, hf.iterate_dslope]
-    · simp [analyticOrderNatAt_of_not_analyticAt hf]
-  · conv_rhs => rw [← funext (sub_pow_analyticOrderNatAt_smul_iterate_dslope f z₀)]
-    exact analyticAt_iff_analytic_fun_smul (by fun_prop) (by simp [sub_eq_zero, hne])
-
 /-- The order of a constant function is `⊤` if the constant is zero and `0` otherwise. -/
 @[simp] theorem analyticOrderAt_const (z₀ : 𝕜) (e : E) [Decidable (e = 0)] :
     analyticOrderAt (fun _ ↦ e) z₀ = if e = 0 then ⊤ else 0 := by
@@ -342,7 +332,7 @@ lemma analyticOrderAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 
   by_cases hg : AnalyticAt 𝕜 g z₀
   · rw [analyticOrderAt_smul hf hg, analyticOrderAt_eq_zero.mpr (.inr hf₀), zero_add]
   · rw [analyticOrderAt_of_not_analyticAt hg, analyticOrderAt_of_not_analyticAt]
-    rwa [analyticAt_iff_analytic_fun_smul hf hf₀] at hg
+    rwa [← analyticAt_fun_smul_iff_right hf hf₀] at hg
 
 @[to_fun analyticOrderNatAt_fun_smul_of_left_ne_zero]
 lemma analyticOrderNatAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀)
@@ -382,7 +372,7 @@ lemma exists_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
     rcases ihs with ⟨g, hg, hfg₀, hfg⟩
     refine ⟨(dslope · a)^[analyticOrderNatAt g a] g, fun x ↦ ?_,
       ⟨fun hfa hfa₀ ↦ ?_, fun x hxs hfx hfx₀ ↦ ?_⟩, fun x ↦ ?_⟩
-    · rw [← hg, analyticAt_iterate_dslope_analyticOrderNatAt_iff]
+    · rw [← hg, analyticAt_iterate_dslope]
     · refine ((hg a).mpr hfa).iterate_dslope_analyticOrderNatAt_ne_zero ?_
       exact fun hga₀ ↦ hfa₀ <| hga₀.mono fun x hx ↦ by simp [hfg, hx]
     · specialize hfg₀ x hxs hfx hfx₀
