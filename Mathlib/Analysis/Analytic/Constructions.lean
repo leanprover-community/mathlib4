@@ -922,7 +922,7 @@ lemma alternatingGeometricSeries_apply_norm [NormOneClass A] (n : ℕ) :
     ‖alternatingGeometricSeries 𝕜 A n‖ = 1 := by
   simp [alternatingGeometricSeries]
 
-lemma one_le_alternatingGeometricSeries_radius [Nontrivial A] :
+lemma one_le_alternatingGeometricSeries_radius :
     1 ≤ (alternatingGeometricSeries 𝕜 A).radius := by
   simpa only [FormalMultilinearSeries.radius_compNeg,
     alternatingGeometricSeries_eq_formalMultilinearSeries_geometric_comp_neg]
@@ -932,20 +932,18 @@ lemma alternatingGeometricSeries_radius [NormOneClass A] :
     (alternatingGeometricSeries 𝕜 A).radius = 1 :=
   FormalMultilinearSeries.ofScalars_radius_eq_of_tendsto A _ one_ne_zero (by simp)
 
-lemma hasFPowerSeriesOnBall_inverse_one_add [HasSummableGeomSeries A] [Nontrivial A] :
+lemma hasFPowerSeriesOnBall_inverse_one_add [HasSummableGeomSeries A] :
     HasFPowerSeriesOnBall (fun x : A ↦ Ring.inverse (1 + x))
       (alternatingGeometricSeries 𝕜 A) 0 1 := by
   rw [alternatingGeometricSeries_eq_formalMultilinearSeries_geometric_comp_neg]
-  convert_to HasFPowerSeriesOnBall ((fun x ↦ Ring.inverse (1 - x)) ∘ (-ContinuousLinearMap.id 𝕜 A))
-    ((formalMultilinearSeries_geometric 𝕜 A).compContinuousLinearMap (-ContinuousLinearMap.id 𝕜 A))
-    0 1
-  · ext; simp
-  convert HasFPowerSeriesOnBall.compContinuousLinearMap _ (r := 1)
-  · simp [← ofReal_norm]
-  · simpa using (hasFPowerSeriesOnBall_inverse_one_sub 𝕜 A)
+  have : HasFPowerSeriesOnBall (fun x ↦ (1 - x)⁻¹ʳ) (formalMultilinearSeries_geometric 𝕜 A)
+      ((-ContinuousLinearMap.id 𝕜 A) 0) 1 := by
+    simpa using (hasFPowerSeriesOnBall_inverse_one_sub 𝕜 A)
+  convert this.compContinuousLinearMap.mono one_pos ?_ <;>
+    simp [ContinuousLinearMap.eNorm_id_le]
 
 @[fun_prop]
-lemma analyticAt_inverse_one_add [HasSummableGeomSeries A] [Nontrivial A] :
+lemma analyticAt_inverse_one_add [HasSummableGeomSeries A] :
     AnalyticAt 𝕜 (fun x : A ↦ Ring.inverse (1 + x)) 0 :=
   ⟨_, ⟨_, hasFPowerSeriesOnBall_inverse_one_add 𝕜 A⟩⟩
 

@@ -46,7 +46,7 @@ theorem hasProd_empty [IsEmpty β] : HasProd f 1 L := by
   convert hasProd_one
 
 @[to_additive (attr := nontriviality)]
-theorem HasProd.of_subsingleton_cod [Subsingleton α] : HasProd f 1 L := by
+theorem HasProd.of_subsingleton_cod [Subsingleton α] (a := 1) : HasProd f a L := by
   convert hasProd_one
 
 @[to_additive (attr := simp)]
