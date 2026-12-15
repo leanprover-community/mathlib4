@@ -13,9 +13,6 @@ public import Mathlib.Util.AtomM
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.ExtendDoc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Following Are Equivalent (TFAE)
 
@@ -110,14 +107,14 @@ destructuring, and goal creation.
 * `tfae_have i → j := t ?a` creates a new goal for `?a`.
 
 Examples:
-```code lean
+```lean4
 example (h : P → R) : TFAE [P, Q, R] := by
   tfae_have 1 → 3 := h
   -- The resulting context now includes `tfae_1_to_3 : P → R`.
   sorry
 ```
 
-```code lean
+```lean4
 -- An example of `tfae_have` and `tfae_finish`:
 example : TFAE [P, Q, R] := by
   tfae_have 1 → 2 := sorry /- proof of P → Q -/
@@ -126,7 +123,7 @@ example : TFAE [P, Q, R] := by
   tfae_finish
 ```
 
-```code lean
+```lean4
 -- All features of `have` are supported by `tfae_have`:
 example : TFAE [P, Q] := by
   -- assert `tfae_1_to_2 : P → Q`:
@@ -157,7 +154,7 @@ of hypotheses of the form `Pᵢ → Pⱼ` or `Pᵢ ↔ Pⱼ` have been introduce
 `tfae_have` can be used to conveniently introduce these hypotheses; see `tfae_have`.
 
 Example:
-```code lean
+```lean4
 example : TFAE [P, Q, R] := by
   tfae_have 1 → 2 := sorry /- proof of P → Q -/
   tfae_have 2 → 1 := sorry /- proof of Q → P -/

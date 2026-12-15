@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators
 
