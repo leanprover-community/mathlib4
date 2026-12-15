@@ -37,8 +37,7 @@ We provide a formalization of proofs of the following versions of the _Gelfand-M
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
-{cite "ostrowski1916"}[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_
-  (Section 7)].
+{cite "ostrowski1916"}[Ostrowski 1916] (Section 7).
 See also the concise version provided by Peter Scholze on
 [Math Overflow](https://mathoverflow.net/questions/10535/ways-to-prove-the-fundamental-theorem-of-algebra/420803#420803).
 
@@ -112,6 +111,11 @@ is less than `M` for `(a', b') ∈ U`. For such `(a', b')`, it follows that
 which is bounded by `(M ^ n + c ^ n) / M ^ (n - 1) = M * (1 + (c / M) ^ n)`, where
 `c = ‖(a' - a) • x - (b' - b) • 1‖ < M`. So, letting `n` tend to infinity, we obtain that
 `M ≤ ‖x ^ 2 - a' • x + b' • 1‖ ≤ M`, as desired.
+
+## References
+
+* {cite "ostrowski1916"}[A. Ostrowski,
+  _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_]
 -/
 
 @[expose] public section

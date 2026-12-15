@@ -52,6 +52,11 @@ example : UniqueProds ℕ+ := inferInstance
 about the grading type and then a generic statement of the form "look at the coefficient of the
 'unique product/sum'".
 The file `Algebra/MonoidAlgebra/NoZeroDivisors` contains several examples of this use.
+
+## References
+
+* {cite "Strojnowski1980"}[A. Strojnowski, _A note on u.p. groups_]
+* {cite "Okninski1991"}[J. Okniński, _Semigroup Algebras_]
 -/
 
 @[expose] public section
@@ -356,7 +361,7 @@ open MulOpposite in
   mul_right_cancel _ _ _ h :=
     op_injective <| toIsLeftCancelMul.mul_left_cancel _ <| unop_injective h
 
-/-! Two theorems in {cite "Strojnowski1980"}[Andrzej Strojnowski, _A note on u.p. groups_] -/
+/-! Two theorems in {cite "Strojnowski1980"}[Strojnowski 1980] -/
 
 /-- `UniqueProds G` says that for any two nonempty `Finset`s `A` and `B` in `G`, `A × B`
   contains a unique pair with the `UniqueMul` property. Strojnowski showed that if `G` is
@@ -379,7 +384,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  {cite "Okninski1991"}[J. Okniński, _Semigroup Algebras_]. -/
+  {cite "Okninski1991"}[Okniński 1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by

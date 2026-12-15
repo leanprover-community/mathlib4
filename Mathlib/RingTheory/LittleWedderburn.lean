@@ -29,9 +29,9 @@ This file proves Wedderburn's Little Theorem.
 A couple simple generalisations are possible:
 
 * A finite ring is commutative iff all its nilpotents lie in the center.
-  {cite "chintala2020"}[Chintala, Vineeth, _Sorry, the Nilpotents Are in the Center_]
+  {cite "chintala2020"}[Chintala 2020]
 * A ring is commutative if all its elements have finite order.
-  {cite "dolan1976"}[Dolan, S. W., _A Proof of Jacobson's Theorem_]
+  {cite "dolan1976"}[Dolan 1976]
 
 When alternativity is added to Mathlib, one could formalise the Artin-Zorn theorem, which states
 that any finite alternative division ring is in fact a field.
@@ -40,6 +40,11 @@ that any finite alternative division ring is in fact a field.
 If interested, generalisations to semifields could be explored. The theory of semi-vector spaces is
 not clear, but assuming that such a theory could be found where every module considered in the
 below proof is free, then the proof works nearly verbatim.
+
+## References
+
+* {cite "chintala2020"}[V. Chintala, _Sorry, the Nilpotents Are in the Center_]
+* {cite "dolan1976"}[S. W. Dolan, _A Proof of Jacobson's Theorem_]
 -/
 
 open scoped Polynomial

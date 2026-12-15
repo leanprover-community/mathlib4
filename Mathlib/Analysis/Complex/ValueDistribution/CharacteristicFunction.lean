@@ -23,15 +23,19 @@ measure the "complexity" of objects. For rational functions, the characteristic 
 the degree times the logarithm, much like the logarithmic height in number theory reflects the
 degree of an algebraic number.
 
-See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or
-Section 1.1 of {cite "MR3156076"}[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex
-Variables and Diophantine Approximation_] for a detailed discussion.
+See Section VI.2 of {cite "MR886677"}[Lang 1987] or Section 1.1 of
+{cite "MR3156076"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 
 ## TODO
 
 * Characterize rational functions in terms of the growth rate of their characteristic function, as
-  discussed in Theorem 2.6 on p. 170 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic
-  Spaces_].
+  discussed in Theorem 2.6 on p. 170 of {cite "MR886677"}[Lang 1987].
+
+## References
+
+* {cite "MR886677"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "MR3156076"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several Complex Variables
+  and Diophantine Approximation_]
 -/
 
 open scoped Finset

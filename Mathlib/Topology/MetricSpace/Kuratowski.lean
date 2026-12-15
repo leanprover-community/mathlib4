@@ -16,6 +16,10 @@ set_option doc.verso.suggestions false
 
 Any separable metric space can be embedded isometrically in `ℓ^∞(ℕ, ℝ)`.
 Any partially defined Lipschitz map into `ℓ^∞` can be extended to the whole space.
+
+## References
+
+* {cite "Naor-2015"}[A. Naor, _Metric Embeddings and Lipschitz Extensions_]
 -/
 
 @[expose] public section
@@ -106,7 +110,7 @@ def kuratowskiEmbedding (α : Type u) [MetricSpace α] [SeparableSpace α] : α 
 
 /--
 The Kuratowski embedding is an isometry.
-Theorem 2.1 of {cite "Naor-2015"}[Assaf Naor, _Metric Embeddings and Lipschitz Extensions_]. -/
+Theorem 2.1 of {cite "Naor-2015"}[Naor 2015]. -/
 protected theorem kuratowskiEmbedding.isometry (α : Type u) [MetricSpace α] [SeparableSpace α] :
     Isometry (kuratowskiEmbedding α) :=
   Classical.choose_spec (exists_isometric_embedding α)
@@ -122,7 +126,7 @@ nonrec def NonemptyCompacts.kuratowskiEmbedding (α : Type u) [MetricSpace α] [
 A function `f : α → ℓ^∞(ι, ℝ)` which is `K`-Lipschitz on a subset `s` admits a `K`-Lipschitz
 extension to the whole space.
 
-Theorem 2.2 of {cite "Naor-2015"}[Assaf Naor, _Metric Embeddings and Lipschitz Extensions_]
+Theorem 2.2 of {cite "Naor-2015"}[Naor 2015]
 
 The same result for the case of a finite type `ι` is implemented in
 `LipschitzOnWith.extend_pi`.
