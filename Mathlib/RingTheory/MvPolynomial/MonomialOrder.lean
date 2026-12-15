@@ -1165,9 +1165,9 @@ lemma coeff_mul_of_degree_add_degree_le {d : σ →₀ ℕ} {f g : MvPolynomial 
       if m.degree f + m.degree g = d then m.leadingCoeff f * m.leadingCoeff g else 0 := by
   split_ifs with h'
   · rw [← h', coeff_mul_of_degree_add]
-  rw [← notMem_support_iff]
-  apply m.notMem_support_of_degree_lt'
-  exact lt_of_le_of_lt m.degree_mul_le <| lt_of_le_of_ne h <| m.toSyn.apply_eq_iff_eq.not.mpr h'
+  exact m.coeff_eq_zero_of_lt <|
+    lt_of_le_of_lt m.degree_mul_le <| lt_of_le_of_ne h <| m.toSyn.apply_eq_iff_eq.not.mpr h'
+
 
 lemma coeff_mul_of_withBotDegree_add_withBotDegree_le {d : σ →₀ ℕ} {f g : MvPolynomial σ R}
     [Decidable (m.withBotDegree f + m.withBotDegree g = d)]
