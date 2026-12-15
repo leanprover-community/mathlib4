@@ -387,8 +387,8 @@ product of the determinants of its restrictions. -/
 theorem det_eq_det_restrict_mul_of_isCompl {p q : Submodule R M} (h : IsCompl p q)
     [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
     {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
-    f.det = (f.restrict (.of_mem_invtSubmodule _ hp)).det *
-      (f.restrict (.of_mem_invtSubmodule _ hq)).det := by
+    f.det = (f.restrict (.of_mem_invtSubmodule hp)).det *
+      (f.restrict (.of_mem_invtSubmodule hq)).det := by
   rw [← det_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
     LinearEquiv.conj_apply, comp_assoc, LinearMap.det_conj]
 

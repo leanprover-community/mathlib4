@@ -58,7 +58,7 @@ def IsSemisimple := IsSemisimpleModule R[X] (AEval' f)
 submodules. -/
 def IsFinitelySemisimple : Prop :=
   ∀ p (hp : p ∈ invtSubmodule f), Module.Finite R p → IsSemisimple (LinearMap.restrict f
-    (.of_mem_invtSubmodule _ hp))
+    (.of_mem_invtSubmodule hp))
 
 variable {f}
 
@@ -79,9 +79,9 @@ lemma isSemisimple_iff :
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma isSemisimple_restrict_iff (p) (hp : p ∈ invtSubmodule f) :
-    IsSemisimple (LinearMap.restrict f (.of_mem_invtSubmodule _ hp)) ↔
+    IsSemisimple (LinearMap.restrict f (.of_mem_invtSubmodule hp)) ↔
     ∀ q ∈ f.invtSubmodule, q ≤ p → ∃ r ≤ p, r ∈ f.invtSubmodule ∧ Disjoint q r ∧ q ⊔ r = p := by
-  let e : Submodule R[X] (AEval' (f.restrict (.of_mem_invtSubmodule _ hp)))
+  let e : Submodule R[X] (AEval' (f.restrict (.of_mem_invtSubmodule hp)))
      ≃o Iic (AEval.mapSubmodule R M f ⟨p, hp⟩) :=
     (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp).trans
       (Submodule.mapIic _)
@@ -100,7 +100,7 @@ See also `Module.End.isFinitelySemisimple_iff`.
 lemma isFinitelySemisimple_iff' :
     f.IsFinitelySemisimple ↔ ∀ p (hp : p ∈ invtSubmodule f),
       Module.Finite R p →
-        IsSemisimple (LinearMap.restrict f (.of_mem_invtSubmodule _ hp)) :=
+        IsSemisimple (LinearMap.restrict f (.of_mem_invtSubmodule hp)) :=
   Iff.rfl
 
 /-- A characterisation of `Module.End.IsFinitelySemisimple` using only the lattice of submodules of
@@ -142,9 +142,9 @@ lemma eq_zero_of_isNilpotent_isSemisimple (hn : IsNilpotent f) (hs : f.IsSemisim
 lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
     (hn : IsNilpotent f) (hs : IsFinitelySemisimple f) : f = 0 := by
   have (p) (hp₁ : p ∈ f.invtSubmodule) (hp₂ : Module.Finite R p) :
-      f.restrict (.of_mem_invtSubmodule _ hp₁) = 0 := by
+      f.restrict (.of_mem_invtSubmodule hp₁) = 0 := by
     specialize hs p hp₁ hp₂
-    replace hn := isNilpotent.restrict (.of_mem_invtSubmodule _ hp₁) hn
+    replace hn := isNilpotent.restrict (.of_mem_invtSubmodule hp₁) hn
     exact eq_zero_of_isNilpotent_isSemisimple hn hs
   ext x
   obtain ⟨k : ℕ, hk : f ^ k = 0⟩ := hn
@@ -173,7 +173,7 @@ lemma isSemisimple_sub_algebraMap_iff {μ : R} :
 
 lemma IsSemisimple.restrict {p : Submodule R M} (hp : MapsTo f p p) (hf : f.IsSemisimple) :
     IsSemisimple (f.restrict hp) := by
-  have hp' := hp.mem_invtSubmodule f
+  have hp' := hp.mem_invtSubmodule
   rw [IsSemisimple] at hf ⊢
   let e : Submodule R[X] (AEval' (f.restrict hp)) ≃o Iic (AEval.mapSubmodule R M f ⟨p, hp'⟩) :=
     (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp').trans <|
@@ -182,7 +182,7 @@ lemma IsSemisimple.restrict {p : Submodule R M} (hp : MapsTo f p p) (hf : f.IsSe
 
 lemma IsSemisimple.isFinitelySemisimple (hf : f.IsSemisimple) :
     f.IsFinitelySemisimple :=
-  isFinitelySemisimple_iff'.mp fun _ hp _ ↦ hf.restrict (.of_mem_invtSubmodule _ hp)
+  isFinitelySemisimple_iff'.mp fun _ hp _ ↦ hf.restrict (.of_mem_invtSubmodule hp)
 
 @[simp]
 lemma isFinitelySemisimple_iff_isSemisimple [Module.Finite R M] :
@@ -204,10 +204,10 @@ lemma IsFinitelySemisimple.restrict {p : Submodule R M} (hp : MapsTo f p p)
     (hf : f.IsFinitelySemisimple) :
     IsFinitelySemisimple (f.restrict hp) := by
   intro q hq₁ hq₂
-  have := invtSubmodule.map_subtype_mem_of_mem_invtSubmodule f (hp.mem_invtSubmodule f) hq₁
+  have := invtSubmodule.map_subtype_mem_of_mem_invtSubmodule f hp.mem_invtSubmodule hq₁
   let e : q ≃ₗ[R] q.map p.subtype := p.equivSubtypeMap q
-  rw [e.isSemisimple_iff ((f.restrict hp).restrict (.of_mem_invtSubmodule _ hq₁))
-    (f.restrict (.of_mem_invtSubmodule _ this)) rfl]
+  rw [e.isSemisimple_iff ((f.restrict hp).restrict (.of_mem_invtSubmodule hq₁))
+    (f.restrict (.of_mem_invtSubmodule this)) rfl]
   exact hf _ this (Finite.map q p.subtype)
 
 end CommRing
