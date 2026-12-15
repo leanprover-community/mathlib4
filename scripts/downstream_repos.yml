@@ -237,3 +237,6 @@
     build: make.yml
     release-tag: create-release.yml
     update: upgrade.yml
+- github: https://github.com/frederico-cancado/quadraticPST
+  default_branch: main
+  name: 'Perfect state transfer at distance d: the quadratic construction'
