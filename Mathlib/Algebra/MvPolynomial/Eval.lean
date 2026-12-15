@@ -618,10 +618,11 @@ theorem comp_aeval {B : Type*} [CommSemiring B] [Algebra R B] (φ : S₁ →ₐ[
   ext i
   simp
 
-lemma comp_aeval_apply {B : Type*} [CommSemiring B] [Algebra R B] (φ : S₁ →ₐ[R] B)
+lemma comp_aeval_apply {B : Type*} [CommSemiring B] [Algebra R B]
+    {F : Type*} [FunLike F S₁ B] [AlgHomClass F R S₁ B] (φ : F)
     (p : MvPolynomial σ R) :
     φ (aeval f p) = aeval (fun i ↦ φ (f i)) p := by
-  rw [← comp_aeval, AlgHom.coe_comp, comp_apply]
+  rw [← AlgHom.coe_ofClass, ← comp_aeval, AlgHom.coe_comp, comp_apply]
 
 theorem map_aeval {B : Type*} [CommSemiring B] (g : σ → S₁) (φ : S₁ →+* B) (p : MvPolynomial σ R) :
     φ (aeval g p) = eval₂Hom (φ.comp (algebraMap R S₁)) (fun i => φ (g i)) p := by
