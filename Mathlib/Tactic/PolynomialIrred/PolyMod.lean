@@ -31,8 +31,8 @@ public section
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- `Nat.ofDigits b l` for kernel reduction. It is written with the recursor and with `Nat.add` and
-`Nat.mul`, which the kernel reduces in 3 steps per entry of `l` where `Nat.ofDigits` takes 13. -/
+/-- `Nat.ofDigits b l` written with the eliminator directly for smaller kernel steps (around 1/4
+of the kernel steps only). -/
 @[expose] noncomputable def ofDigits_k (b : ℕ) (l : List ℕ) : ℕ :=
   List.rec 0 (fun a _ v ↦ Nat.add a (Nat.mul b v)) l
 
