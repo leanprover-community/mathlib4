@@ -63,9 +63,9 @@ inner product space, Hilbert space, norm
 
 ## References
 
-* ‍\[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be formalized in
+* \[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be formalized in
   Coq_\]\[clementmartin2016\]
-* ‍\[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal proof of the
+* \[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal proof of the
   Lax–Milgram theorem_\]\[boldoetal2017\]
 
 The Coq code is available at the following address: [

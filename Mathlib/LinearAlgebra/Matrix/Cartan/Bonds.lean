@@ -36,7 +36,7 @@ Taking `s` to be a single node gives Humphreys' step (4); taking `s` to be a pat
 
 ## References
 
-* ‍\[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_\]\[humphreys1972\] §11.4
+* \[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_\]\[humphreys1972\] §11.4
 -/
 
 public section

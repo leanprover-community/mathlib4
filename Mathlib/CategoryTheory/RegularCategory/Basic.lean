@@ -36,7 +36,7 @@ semantics for regular logic.
 
 ## References
 
-* ‍\[Marino Gran, An Introduction to Regular Categories\]\[Gran2021\]
+* \[Marino Gran, An Introduction to Regular Categories\]\[Gran2021\]
 * [https://ncatlab.org/nlab/show/regular+category](https://ncatlab.org/nlab/show/regular+category)
 -/
 

@@ -39,7 +39,7 @@ See \[avigad-carneiro-hudon2019\] for more details.
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  ‍\[_Data Types as Quotients of Polynomial Functors_\]\[avigad-carneiro-hudon2019\]
+  \[_Data Types as Quotients of Polynomial Functors_\]\[avigad-carneiro-hudon2019\]
 -/
 
 @[expose] public section

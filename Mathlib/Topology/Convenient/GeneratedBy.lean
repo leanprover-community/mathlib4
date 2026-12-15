@@ -31,9 +31,9 @@ we say that `Y` is `X`-generated (typeclass `IsGeneratedBy X Y`).
 
 ## References
 
-* ‍\[Rainer M. Vogt, _Convenient categories of topological spaces
+* \[Rainer M. Vogt, _Convenient categories of topological spaces
   for homotopy theory_\]\[vogt-1971\]
-* ‍\[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
+* \[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
   categories of (core) compactly generated spaces_\]\[escardo-lawson-simpson-2004\]
 -/
 

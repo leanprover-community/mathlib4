@@ -24,8 +24,8 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## References
 
-* ‍\[stacks-project\]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
-* ‍\[lam\_reyes\_2009\]: _Oka and Ako ideal families in commutative rings_, 2009
+* \[stacks-project\]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+* \[lam\_reyes\_2009\]: _Oka and Ako ideal families in commutative rings_, 2009
 -/
 
 public section

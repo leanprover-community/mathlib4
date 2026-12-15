@@ -31,7 +31,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* ‍\[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+* \[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
   Topics_\]\[Lorenz2008\]
 -/
 

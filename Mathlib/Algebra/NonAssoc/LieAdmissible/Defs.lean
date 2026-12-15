@@ -41,7 +41,7 @@ documentation of `Algebra`.
 
 ## References
 
-‍\[Munthe-Kaas, H.Z., Lundervold, A. *On Post-Lie Algebras, Lie–Butcher Series and Moving
+\[Munthe-Kaas, H.Z., Lundervold, A. *On Post-Lie Algebras, Lie–Butcher Series and Moving
 Frames.*\]\[munthe-kaas\_lundervold\_2013\]
 -/
 

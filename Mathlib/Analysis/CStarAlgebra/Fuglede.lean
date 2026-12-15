@@ -21,7 +21,7 @@ set_option doc.verso.suggestions false
 Let `A` be a C⋆-algebra, and let `a b x : A`. The Fuglede–Putnam–Rosenblum theorem states that
 if `a` and `b` are normal and `x` intertwines `a` and `b` (i.e., `SemiconjBy x a b`, that is,
 `x * a = b * x`), then `x` also intertwines `star a` and `star b`. Fuglede's original result
-‍\[fuglede1950\] was for `a = b` (i.e., if `x` commutes with `a`, then `x` also commutes with
+\[fuglede1950\] was for `a = b` (i.e., if `x` commutes with `a`, then `x` also commutes with
 `star a`), and Putnam \[putnam1951\] extended it to intertwining elements.
 
 Rosenblum \[rosenblum1958\] later gave the elementary proof formalized here using Liouville's
@@ -51,10 +51,10 @@ the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
 
 ## References
 
-* ‍\[fuglede1950\] Bent Fuglede, "A commutativity theorem for normal operators"
-* ‍\[putnam1951\] C. R. Putnam, "On normal operators in Hilbert space"
-* ‍\[rosenblum1958\] M. Rosenblum, "On a theorem of Fuglede and Putnam"
-* ‍\[cater1961\] S. Cater, "Observations on a paper by Rosenblum"
+* \[fuglede1950\] Bent Fuglede, "A commutativity theorem for normal operators"
+* \[putnam1951\] C. R. Putnam, "On normal operators in Hilbert space"
+* \[rosenblum1958\] M. Rosenblum, "On a theorem of Fuglede and Putnam"
+* \[cater1961\] S. Cater, "Observations on a paper by Rosenblum"
 -/
 
 open NormedSpace selfAdjoint Bornology Complex

@@ -32,7 +32,7 @@ is thin.
 
 ## References
 
-* ‍\[Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
+* \[Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
   proof of normalization for monoids\]\[beylin1996\]
 -/
 

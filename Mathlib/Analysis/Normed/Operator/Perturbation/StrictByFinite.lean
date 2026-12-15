@@ -41,7 +41,7 @@ theorem, so there is no significant restriction on the field.
 ## Implementation notes
 
 This file covers almost exactly the content of
-‍\[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1\]\[bourbaki2023\]. However,
+\[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1\]\[bourbaki2023\]. However,
 there are two notable changes compared to Bourbaki :
 
 * We treat all topological vector spaces over complete nontrivially normed fields,
@@ -57,7 +57,7 @@ with Bourbaki's proof.
 
 ## References
 
-* ‍\[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1\]\[bourbaki2023\]
+* \[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 1\]\[bourbaki2023\]
 -/
 
 open Topology Set Submodule Function ContinuousLinearMap

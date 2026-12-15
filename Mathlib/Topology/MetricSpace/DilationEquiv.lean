@@ -21,7 +21,7 @@ We also develop basic API about these equivalences.
 ## TODO
 
 * Add missing lemmas (compare to other `*Equiv` structures).
-* ‍\[after-port\] Add `DilationEquivInstance` for `IsometryEquiv`.
+* \[after-port\] Add `DilationEquivInstance` for `IsometryEquiv`.
 -/
 
 @[expose] public section

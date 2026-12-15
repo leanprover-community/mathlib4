@@ -24,7 +24,7 @@ which are known to be GCD Domains.
 
 ## References
 
-* ‍\[stacks-project\]: The Stacks project, [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
+* \[stacks-project\]: The Stacks project, [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
 -/
 
 open scoped nonZeroDivisors

@@ -39,7 +39,7 @@ from the coproduct to the target.
 
 ## References
 
-* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
+* \[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
 * [nLab, _Coherent Coverage_](https://ncatlab.org/nlab/show/coherent+coverage)
 -/
 

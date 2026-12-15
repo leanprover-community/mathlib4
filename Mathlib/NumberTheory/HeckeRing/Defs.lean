@@ -58,8 +58,8 @@ subsemigroup loses no generality, since `H₁ ≤ Δ` already forces `1 ∈ Δ`.
 
 ## References
 
-* ‍\[G. Shimura, _Introduction to the arithmetic theory of automorphic functions_\]\[shimura1971\]
-* ‍\[A. Krieg, _Hecke algebras_\]\[krieg1990\]
+* \[G. Shimura, _Introduction to the arithmetic theory of automorphic functions_\]\[shimura1971\]
+* \[A. Krieg, _Hecke algebras_\]\[krieg1990\]
 -/
 
 @[expose] public section

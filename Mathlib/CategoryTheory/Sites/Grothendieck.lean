@@ -39,7 +39,7 @@ Grothendieck topology, coverage, pretopology, site
 ## References
 
 * [nLab, _Grothendieck topology_](https://ncatlab.org/nlab/show/Grothendieck+topology)
-* ‍\[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_\]\[MM92\]
+* \[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_\]\[MM92\]
 
 ## Implementation notes
 

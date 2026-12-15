@@ -47,13 +47,13 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 ## References
 
-* ‍\[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+* \[P. Berthelot (1974), _Cohomologie cristalline des schémas de
   caractéristique $`p` > 0_\]\[Berthelot-1974\]
-* ‍\[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+* \[P. Berthelot and A. Ogus (1978), _Notes on crystalline
   cohomology_\]\[BerthelotOgus-1978\]
-* ‍\[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+* \[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
   modules_\]\[Roby-1963\]
-* ‍\[N. Roby (1965), _Les algèbres à puissances dividées_\]\[Roby-1965\]
+* \[N. Roby (1965), _Les algèbres à puissances dividées_\]\[Roby-1965\]
 
 ## Discussion
 
@@ -240,7 +240,7 @@ theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ 
 If J is another ideal of A with divided powers,
 then the divided powers of I and J coincide on I • J
 
-‍\[Berthelot-1974\], 1.6.1 (ii)
+\[Berthelot-1974\], 1.6.1 (ii)
 -/
 theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a ∈ I • J) :
     hI.dpow n a = hJ.dpow n a := by
@@ -259,7 +259,7 @@ theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a 
 /--
 A product of divided powers is a multinomial coefficient times the divided power
 
-‍\[Roby-1965\], formula (III')
+\[Roby-1965\], formula (III')
 -/
 theorem prod_dpow {ι : Type*} {s : Finset ι} {n : ι → ℕ} (ha : a ∈ I) :
     (s.prod fun i ↦ hI.dpow (n i) a) = multinomial s n * hI.dpow (s.sum n) a := by

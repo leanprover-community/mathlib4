@@ -29,15 +29,15 @@ bound for large enough `n`. This proves the result holds for large enough `n`, a
 an explicit list of primes is provided which covers the remaining cases.
 
 As in the \[Metamath implementation\]\[carneiro2015arithmetic\], we rely on some optimizations from
-‍\[Shigenori Tochiori\]\[tochiori\_bertrand\]. In particular we use the cleaner bound on the central
+\[Shigenori Tochiori\]\[tochiori\_bertrand\]. In particular we use the cleaner bound on the central
 binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References
 
-* ‍\[M. Aigner and G. M. Ziegler _Proofs from THE BOOK_\]\[aigner1999proofs\]
-* ‍\[S. Tochiori, _Considering the Proof of “There is a Prime between n and
+* \[M. Aigner and G. M. Ziegler _Proofs from THE BOOK_\]\[aigner1999proofs\]
+* \[S. Tochiori, _Considering the Proof of “There is a Prime between n and
   2n”_\]\[tochiori\_bertrand\]
-* ‍\[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's
+* \[M. Carneiro, _Arithmetic in Metamath, Case Study: Bertrand's
   Postulate_\]\[carneiro2015arithmetic\]
 
 ## Tags

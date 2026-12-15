@@ -39,9 +39,9 @@ The following are notations in the `OrderType` namespace:
 ## References
 
 * [https://en.wikipedia.org/wiki/Order\_type](https://en.wikipedia.org/wiki/Order_type)
-* ‍\[Dauben, J. W., Georg Cantor: His Mathematics and Philosophy of the Infinite. Princeton,
+* \[Dauben, J. W., Georg Cantor: His Mathematics and Philosophy of the Infinite. Princeton,
   NJ: Princeton University Press, 1990.\]\[dauben\_1990\]
-* ‍\[Enderton, Herbert B., Elements of Set Theory. United Kingdom: Academic Press,
+* \[Enderton, Herbert B., Elements of Set Theory. United Kingdom: Academic Press,
   1977.\]\[enderton\_1977\]
 
 ## Tags

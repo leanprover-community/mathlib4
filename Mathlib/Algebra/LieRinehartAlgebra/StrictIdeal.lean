@@ -29,14 +29,14 @@ This can be defined independently of `R` and of most Lie-Rinehart algebra axioms
 
 The strict notion corresponds to ideals which realize kernels of Lie-Rinehart homomorphisms over the
 identity algebra map of `A`. Strict ideals are simply called ideals in
-‍\[castiglioni\_garcia-martinez\_ladra\_2018\]. We use the word strict, because more flexible
+\[castiglioni\_garcia-martinez\_ladra\_2018\]. We use the word strict, because more flexible
 notions of ideals exist, see \[albuquerque\_barreiro\_calderon\_sanchez\_2021\].
 
 ## References
 
-* ‍\[J. L. Castiglioni, X. García-Martínez, M. Ladra, _Universal central extensions of Lie-Rinehart
+* \[J. L. Castiglioni, X. García-Martínez, M. Ladra, _Universal central extensions of Lie-Rinehart
   algebras_\]\[castiglioni\_garcia-martinez\_ladra\_2018\]
-* ‍\[H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
+* \[H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
   _Split Lie-Rinehart algebras_\]\[albuquerque\_barreiro\_calderon\_sanchez\_2021\]
 -/
 

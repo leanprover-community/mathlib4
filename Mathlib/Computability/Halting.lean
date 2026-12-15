@@ -17,7 +17,7 @@ A universal partial recursive function, Rice's theorem, and the halting problem.
 
 ## References
 
-* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+* \[Mario Carneiro, _Formalizing computability theory via partial recursive
   functions_\]\[carneiro2019\]
 -/
 

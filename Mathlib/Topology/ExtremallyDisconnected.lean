@@ -30,7 +30,7 @@ compact Hausdorff spaces.
 
 ## References
 
-‍\[Gleason, _Projective topological spaces_\]\[gleason1958\]
+\[Gleason, _Projective topological spaces_\]\[gleason1958\]
 -/
 
 @[expose] public section

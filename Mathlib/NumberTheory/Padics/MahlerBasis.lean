@@ -35,9 +35,9 @@ for his bachelor's thesis at ETH Zürich.
 
 ## References
 
-* ‍\[R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous functions of a
+* \[R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous functions of a
   p-adic variable by polynomials_\]\[bojanic74\]
-* ‍\[P. Colmez, _Fonctions d'une variable p-adique_\]\[colmez2010\]
+* \[P. Colmez, _Fonctions d'une variable p-adique_\]\[colmez2010\]
 
 ## Tags
 

@@ -40,7 +40,7 @@ There are three attributes being defined here
   these notation classes instead of the projections of the superclasses.
   Example: if `Mul` is tagged with `@[notation_class]` then the projection used for `Semigroup`
   will be `fun α hα ↦ @Mul.mul α (@Semigroup.toMul α hα)` instead of `@Semigroup.mul`.
-  ‍\[this is not correctly implemented in Lean 4 yet\]
+  \[this is not correctly implemented in Lean 4 yet\]
 
 ### Possible Future Improvements
 

@@ -43,7 +43,7 @@ independent. The fact that it spans is proved directly in
 
 ## References
 
-* ‍\[scholze2019condensed\], Theorem 5.4.
+* \[scholze2019condensed\], Theorem 5.4.
 -/
 
 @[expose] public section
