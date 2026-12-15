@@ -77,8 +77,6 @@ and a monomial order `m : MonomialOrder σ`.
 [Becker-Weispfenning1993]
 -/
 
-set_option linter.style.longFile 1600
-
 @[expose] public section
 
 namespace MonomialOrder
