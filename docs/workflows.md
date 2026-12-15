@@ -47,7 +47,13 @@ for fork permissions and recovery procedures.
 ### The main CI pipelines above all use this reusable workflow for the base logic:
 | File  | Description |
 |---|---|
-| [`build_template.yml`](../.github/workflows/build_template.yml) | Reusable CI workflow (`workflow_call`) that performs Lean setup, build/test/lint steps, cache/artifact handling, and reporting. Cache uploads have a 20-minute timeout; post-build checks have a 30-minute timeout. With the input `route: predict`, the `route` job runs `scripts/route/route_build.py` from [mathlib-ci](https://github.com/leanprover-community/mathlib-ci/tree/master/scripts/route) before the build. The script predicts how many modules the build compiles, and marks the build large at 2,000 modules or more. A large build runs on the runner label `large` when the repository variable `MATHLIB_CI_LARGE_BUILDS` is `true`. |
+| [`build_template.yml`](../.github/workflows/build_template.yml) | Reusable CI workflow (`workflow_call`) that performs Lean setup, build/test/lint steps, cache/artifact handling, and reporting. Cache uploads have a 20-minute timeout; post-build checks have a 30-minute timeout. |
+
+For PRs, branch pushes other than `master`, and Bors `trying` runs, [the routing script](https://github.com/leanprover-community/mathlib-ci/tree/master/scripts/route)
+uses the import graph from a master build to predict how many Mathlib modules need to rebuild.
+It marks builds of at least 2,000 modules as large. Bors `staging` batches always count as large.
+Set `MATHLIB_CI_LARGE_BUILDS` to `true` to send large builds to the `large` runner pool.
+Until then, CI only logs the prediction. Tests and lint always use the usual pool.
 
 ## Pull requests
 

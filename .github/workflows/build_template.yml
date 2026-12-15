@@ -22,12 +22,8 @@ on:
         type: string
         required: true
       route:
-        # `predict` runs the `route` job, which marks `build` large by its predicted
-        # cascade; `large` marks it large; empty marks nothing. A large build runs on
-        # the label `large` when the repository variable MATHLIB_CI_LARGE_BUILDS is `true`.
+        # `predict` estimates the build size. `large` skips prediction. Empty disables routing.
         type: string
-        required: false
-        default: ''
       cache_environment:
         # GitHub environment for the `upload_cache` and `upload_test_cache` jobs. Its only
         # role is to fix the OIDC `sub` claim to `...:environment:<name>`, which the cache
@@ -58,7 +54,6 @@ jobs:
     if: ${{ inputs.route == 'predict' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # A failure marks the build as not large.
     continue-on-error: true
     permissions:
       contents: read
@@ -67,7 +62,8 @@ jobs:
       large: ${{ steps.route.outputs.large }}
       modules: ${{ steps.route.outputs.modules }}
     steps:
-      - name: Checkout local actions
+      - &checkout_local_actions
+        name: Checkout local actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
@@ -84,14 +80,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEAD_SHA: ${{ inputs.pr_branch_ref }}
         run: python3 "${CI_SCRIPTS_DIR}/route/route_build.py"
 
   build:
     name: Build
-    needs: [route]
-    if: ${{ !cancelled() }} # also after a skipped or failed `route`
-    runs-on: ${{ (vars.MATHLIB_CI_LARGE_BUILDS == 'true' && (inputs.route == 'large' || needs.route.outputs.large == 'true')) && 'large' || inputs.runs_on }}
+    needs: route
+    if: ${{ !cancelled() }} # Build even if prediction failed or was skipped.
+    runs-on: >-
+      ${{ vars.MATHLIB_CI_LARGE_BUILDS == 'true' &&
+          (inputs.route == 'large' || needs.route.outputs.large == 'true') &&
+          'large' || inputs.runs_on }}
     # This job builds (potentially fork) PR code, so it must not inherit any
     # write-capable token. `actions: read` lets get-tools and get-cache download
     # artifacts from master's runs.
@@ -128,14 +127,7 @@ jobs:
         run: |
           # We just populate the env vars for this step to make them viewable in the logs
 
-      - name: Checkout local actions
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          fetch-depth: 1
-          sparse-checkout: .github/actions
-          path: workflow-actions
-          persist-credentials: false # no later step needs git credentials
+      - *checkout_local_actions
 
       # Validate lake-manifest.json before setup downloads dependencies.
       # Check that dependencies use allowed repositories and references, with full commit hashes.
@@ -245,17 +237,19 @@ jobs:
           cd pr-branch
           du .lake/build/lib/lean/Mathlib || echo "This code should be unreachable"
 
-      # The `route` job of later builds reads this graph. The upload follows the build
-      # step, so the graph exists a few minutes after the push.
+      # Publish early for PRs based on this commit. Routing must not block the cache upload.
       - name: generate the import graph
-        if: ${{ inputs.publish_cache }}
+        id: graph
+        if: inputs.publish_cache
+        continue-on-error: true
         run: |
           cd pr-branch
           lake exe graph .lake/import_graph.dot
-          [ -f .lake/import_graph.dot ] && [ ! -L .lake/import_graph.dot ]
+          [[ -f .lake/import_graph.dot && ! -L .lake/import_graph.dot ]]
 
       - name: upload the import graph
-        if: ${{ inputs.publish_cache }}
+        if: steps.graph.outcome == 'success'
+        continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: import-graph-dot
@@ -523,14 +517,7 @@ jobs:
       run: # setup-build-env creates the paths below that the runner image can lack.
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI -- bash -euxo pipefail {0}
     steps:
-      - name: Checkout local actions
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          fetch-depth: 1
-          sparse-checkout: .github/actions
-          path: workflow-actions
-          persist-credentials: false # no later step needs git credentials
+      - *checkout_local_actions
 
       # Shared self-hosted setup (see the action).
       - name: Set up build environment
@@ -1214,7 +1201,7 @@ jobs:
           done
           ls -la -- "$DIR"
 
-      # `decls-diff.yml` downloads the artifact by this name.
+      # Both decls-diff.yml and crossref-diff.yml use this artifact name.
       - name: upload the declaration dumps
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -1225,7 +1212,7 @@ jobs:
           ## can consume the dumps from the artifact. Other branches: 7 days.
           retention-days: ${{ github.ref == 'refs/heads/master' && '90' || '7' }}
 
-      - name: clean up the import graph files
+      - name: clean up the declaration dumps
         run: rm -rf "$RUNNER_TEMP/import-graph"
 
       - name: check all scripts build successfully
@@ -1274,14 +1261,7 @@ jobs:
     needs: [style_lint, build, test_lint, post_steps]
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout local actions
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          fetch-depth: 1
-          sparse-checkout: .github/actions
-          path: workflow-actions
-          persist-credentials: false # no later step needs git credentials
+      - *checkout_local_actions
 
       - id: PR
         name: Find the PR
