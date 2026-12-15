@@ -10,6 +10,12 @@ public import Mathlib.LinearAlgebra.AffineSpace.Independent
 public import Mathlib.LinearAlgebra.AffineSpace.Pointwise
 public import Mathlib.LinearAlgebra.Basis.SMul
 
+import Mathlib.Algebra.Group.Action.FunLike
+import Mathlib.Algebra.Module.FunLike
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine bases and barycentric coordinates
 
@@ -42,7 +48,6 @@ barycentric coordinate of `q : P` is `1 - fᵢ (q -ᵥ p i)`.
 ## TODO
 
 * Construct the affine equivalence between `P` and `finsuppAffineCoords ι k`.
-
 -/
 
 open scoped Finset
@@ -88,9 +93,11 @@ universe u₁ u₂ u₃ u₄
 /-- An affine basis is a family of affine-independent points whose span is the top subspace. -/
 structure AffineBasis (ι : Type u₁) (k : Type u₂) {V : Type u₃} (P : Type u₄) [AddCommGroup V]
   [AffineSpace V P] [Ring k] [Module k V] where
-  /-- The underlying family of points.
+  /--
+  The underlying family of points.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   protected toFun : ι → P
   protected ind' : AffineIndependent k toFun
   protected tot' : affineSpan k (range toFun) = ⊤
@@ -131,7 +138,7 @@ protected theorem nonempty : Nonempty ι :=
 def reindex (e : ι ≃ ι') : AffineBasis ι' k P :=
   ⟨b ∘ e.symm, b.ind.comp_embedding e.symm.toEmbedding, by
     rw [e.symm.surjective.range_comp]
-    exact b.3⟩
+    exact b.tot'⟩
 
 @[simp, norm_cast]
 theorem coe_reindex : ⇑(b.reindex e) = b ∘ e.symm :=
@@ -145,11 +152,13 @@ theorem reindex_apply (i' : ι') : b.reindex e i' = b (e.symm i') :=
 theorem reindex_refl : b.reindex (Equiv.refl _) = b :=
   ext rfl
 
-/-- Given an affine basis for an affine space `P`, if we single out one member of the family, we
+/--
+Given an affine basis for an affine space `P`, if we single out one member of the family, we
 obtain a linear basis for the model space `V`.
 
 The linear basis corresponding to the singled-out member `i : ι` is indexed by `{j : ι // j ≠ i}`
-and its `j`th element is `b j -ᵥ b i`. (See `basisOf_apply`.) -/
+and its `j`th element is `b j -ᵥ b i`. (See `basisOf_apply`.)
+-/
 noncomputable def basisOf (i : ι) : Basis { j : ι // j ≠ i } k V :=
   Basis.mk ((affineIndependent_iff_linearIndependent_vsub k b i).mp b.ind)
     (by
@@ -297,20 +306,22 @@ instance instVAdd : VAdd V (AffineBasis ι k P) where
       tot' := by rw [Pi.vadd_def, ← vadd_set_range, ← AffineSubspace.pointwise_vadd_span, b.tot,
         AffineSubspace.pointwise_vadd_top] }
 
-@[simp, norm_cast] lemma coe_vadd (v : V) (b : AffineBasis ι k P) : ⇑(v +ᵥ b) = v +ᵥ ⇑b := rfl
+instance : IsVAddApply V (AffineBasis ι k P) where
+
+@[deprecated FunLike.coe_vadd +typeChanged (since := "2026-10-26")]
+lemma coe_vadd (v : V) (b : AffineBasis ι k P) : ⇑(v +ᵥ b) = v +ᵥ ⇑b := rfl
 
 @[simp] lemma basisOf_vadd (v : V) (b : AffineBasis ι k P) : (v +ᵥ b).basisOf = b.basisOf := by
   ext
   simp
 
-instance instAddAction : AddAction V (AffineBasis ι k P) :=
-  DFunLike.coe_injective.addAction _ coe_vadd
+instance instAddAction : AddAction V (AffineBasis ι k P) := fast_instance% FunLike.addAction
 
 @[simp] lemma coord_vadd (v : V) (b : AffineBasis ι k P) :
     (v +ᵥ b).coord i = (b.coord i).comp (AffineEquiv.constVAdd k P v).symm := by
   ext p
-  simp only [coord, ne_eq, basisOf_vadd, coe_vadd, Pi.vadd_apply, Basis.coe_sumCoords,
-    AffineMap.coe_mk, AffineEquiv.constVAdd_symm, AffineMap.coe_comp, AffineEquiv.coe_toAffineMap,
+  simp only [coord, ne_eq, basisOf_vadd, vadd_apply, Basis.coe_sumCoords, AffineMap.coe_mk,
+    AffineEquiv.constVAdd_symm, AffineMap.coe_comp, AffineEquiv.coe_toAffineMap,
     Function.comp_apply, AffineEquiv.constVAdd_apply, sub_right_inj]
   congr! 1
   rw [vadd_vsub_assoc, neg_add_eq_sub, vsub_vadd_eq_vsub_sub]
@@ -320,10 +331,12 @@ variable [Group G] [Group G']
 variable [DistribMulAction G V] [DistribMulAction G' V]
 variable [SMulCommClass G k V] [SMulCommClass G' k V]
 
-/-- In an affine space that is also a vector space, an `AffineBasis` can be scaled.
+/--
+In an affine space that is also a vector space, an `AffineBasis` can be scaled.
 
 TODO: generalize to include `SMul (P ≃ᵃ[k] P) (AffineBasis ι k P)`, which acts on `P` with a `VAdd`
-version of a `DistribMulAction`. -/
+version of a `DistribMulAction`.
+-/
 instance instSMul : SMul G (AffineBasis ι k V) where
   smul a b :=
     { toFun := a • ⇑b,
@@ -332,17 +345,20 @@ instance instSMul : SMul G (AffineBasis ι k V) where
         rw [Pi.smul_def, ← smul_set_range, ← AffineSubspace.smul_span, b.tot,
           AffineSubspace.smul_top (Group.isUnit a)] }
 
-@[simp, norm_cast] lemma coe_smul (a : G) (b : AffineBasis ι k V) : ⇑(a • b) = a • ⇑b := rfl
+instance : IsSMulApply G (AffineBasis ι k V) where
+
+@[deprecated FunLike.coe_smul +typeChanged (since := "2026-10-26")]
+lemma coe_smul (a : G) (b : AffineBasis ι k V) : ⇑(a • b) = a • ⇑b := rfl
 
 /-- TODO: generalize to include `SMul (P ≃ᵃ[k] P) (AffineBasis ι k P)`, which acts on `P` with a
 `VAdd` version of a `DistribMulAction`. -/
-instance [SMulCommClass G G' V] : SMulCommClass G G' (AffineBasis ι k V) where
-  smul_comm _g _g' _b := DFunLike.ext _ _ fun _ => smul_comm _ _ _
+instance [SMulCommClass G G' V] : SMulCommClass G G' (AffineBasis ι k V) :=
+  FunLike.smulCommClass
 
 /-- TODO: generalize to include `SMul (P ≃ᵃ[k] P) (AffineBasis ι k P)`, which acts on `P` with a
 `VAdd` version of a `DistribMulAction`. -/
-instance [SMul G G'] [IsScalarTower G G' V] : IsScalarTower G G' (AffineBasis ι k V) where
-  smul_assoc _g _g' _b := DFunLike.ext _ _ fun _ => smul_assoc _ _ _
+instance [SMul G G'] [IsScalarTower G G' V] : IsScalarTower G G' (AffineBasis ι k V) :=
+  FunLike.isScalarTower
 
 @[simp] lemma basisOf_smul (a : G) (b : AffineBasis ι k V) (i : ι) :
     (a • b).basisOf i = a • b.basisOf i := by ext j; simp [smul_sub]
@@ -357,8 +373,7 @@ instance [SMul G G'] [IsScalarTower G G' V] : IsScalarTower G G' (AffineBasis ι
 
 /-- TODO: generalize to include `SMul (P ≃ᵃ[k] P) (AffineBasis ι k P)`, which acts on `P` with a
 `VAdd` version of a `DistribMulAction`. -/
-instance instMulAction : MulAction G (AffineBasis ι k V) :=
-  DFunLike.coe_injective.mulAction _ coe_smul
+instance instMulAction : MulAction G (AffineBasis ι k V) := fast_instance% FunLike.mulAction
 
 end SMul
 end Ring

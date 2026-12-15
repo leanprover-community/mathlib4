@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1963 Q5
 
@@ -14,7 +17,6 @@ Prove that `cos (π / 7) - cos (2 * π / 7) + cos (3 * π / 7) = 1 / 2`.
 
 The main idea of the proof is to multiply both sides by `2 * sin (π / 7)`, then the result follows
 through basic algebraic manipulations with the use of some trigonometric identities.
-
 -/
 
 @[expose] public section

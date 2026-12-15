@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Prod
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Products of subalgebras
 
@@ -19,7 +22,6 @@ In this file we define the product of two subalgebras as a subalgebra of the pro
 -/
 
 @[expose] public section
-
 
 namespace Subalgebra
 

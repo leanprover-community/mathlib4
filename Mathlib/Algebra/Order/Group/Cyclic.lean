@@ -5,9 +5,13 @@ Authors: María Inés de Frutos-Fernández, Filippo A. E. Nuccio
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Basic
-public import Mathlib.Algebra.Order.Group.Subgroup
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+import Mathlib.Algebra.Order.Group.Basic
+import Mathlib.Algebra.Order.Group.Subgroup
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Cyclic linearly ordered groups
@@ -15,9 +19,9 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 This file contains basic results about cyclic linearly ordered groups and cyclic subgroups of
 linearly ordered groups.
 
-The definitions `LinearOrderedCommGroup.Subgroup.genLTOne` (*resp.*
+The definitions `LinearOrderedCommGroup.Subgroup.genLTOne` (_resp._
 `LinearOrderedCommGroup.genLTOne`) yields a generator of a non-trivial subgroup of a linearly
-ordered commutative group with (*resp.* of a non-trivial linearly ordered commutative group) that
+ordered commutative group with (_resp._ of a non-trivial linearly ordered commutative group) that
 is strictly less than `1`. The corresponding additive definitions are also provided.
 -/
 
@@ -37,7 +41,7 @@ variable (H : Subgroup G) [Nontrivial H] [hH : IsCyclic H]
 
 @[to_additive exists_neg_generator]
 lemma exists_generator_lt_one : ∃ (a : G), a < 1 ∧ Subgroup.zpowers a = H := by
-  obtain ⟨a, ha⟩ := H.isCyclic_iff_exists_zpowers_eq_top.mp hH
+  obtain ⟨a, ha⟩ := H.isCyclic_iff_exists_zpowers_eq.mp hH
   obtain ha1 | rfl | ha1 := lt_trichotomy a 1
   · exact ⟨a, ha1, ha⟩
   · rw [Subgroup.zpowers_one_eq_bot] at ha
@@ -68,7 +72,7 @@ lemma genLTOne_unique {g : G} (hg : g < 1) (hH : Subgroup.zpowers g = H) : g = H
   rw [← H.genLTOne_zpowers_eq_top] at hH
   rcases (Subgroup.zpowers_eq_zpowers_iff hg').mp hH with _ | h
   · assumption
-  rw [← one_lt_inv', h] at hg
+  rw [← one_lt_inv, h] at hg
   exact (not_lt_of_gt hg <| Subgroup.genLTOne_lt_one _).elim
 
 lemma genLTOne_unique_of_zpowers_eq {g1 g2 : G} (hg1 : g1 < 1) (hg2 : g2 < 1)
@@ -76,13 +80,9 @@ lemma genLTOne_unique_of_zpowers_eq {g1 g2 : G} (hg1 : g1 < 1) (hg2 : g2 < 1)
   rcases (Subgroup.zpowers g2).bot_or_nontrivial with (h' | h')
   · rw [h'] at h
     simp_all only [Subgroup.zpowers_eq_bot]
-  · have h1 : IsCyclic ↥(Subgroup.zpowers g2) := by
-      rw [Subgroup.isCyclic_iff_exists_zpowers_eq_top]; use g2
-    have h2 : Nontrivial ↥(Subgroup.zpowers g1) := by rw [h]; exact h'
-    have h3 : IsCyclic ↥(Subgroup.zpowers g1) := by rw [h]; exact h1
-    simp only [(Subgroup.zpowers g2).genLTOne_unique hg1 h]
-    simp only [← h]
-    simp only [(Subgroup.zpowers g1).genLTOne_unique hg2 h.symm]
+  · have : Nontrivial (Subgroup.zpowers g1) := h ▸ h'
+    rw [(Subgroup.zpowers g2).genLTOne_unique hg1 h]
+    simp_rw [← h, (Subgroup.zpowers g1).genLTOne_unique hg2 h.symm]
 
 end Subgroup
 

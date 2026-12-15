@@ -5,8 +5,13 @@ Authors: Johannes Hölzl, Kim Morrison
 -/
 module
 
+public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.FiniteSupport.Defs
+public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Data.Multiset.Find
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Type of functions with finite support
@@ -18,10 +23,8 @@ on `α` except on a finite set.
 Functions with finite support are used (at least) in the following parts of the library:
 
 * `MonoidAlgebra R M` and `AddMonoidAlgebra R M` are defined as `M →₀ R`;
-
 * polynomials and multivariate polynomials are defined as `AddMonoidAlgebra`s, hence they use
   `Finsupp` under the hood;
-
 * the linear combination of a family of vectors `v i` with coefficients `f i` (as used, e.g., to
   define linearly independent family `LinearIndependent`) is defined as a map
   `Finsupp.linearCombination : (ι → M) → (ι →₀ R) →ₗ[R] M`.
@@ -30,7 +33,7 @@ Some other constructions are naturally equivalent to `α →₀ M` with some `α
 in a different way in the library:
 
 * `Multiset α ≃+ α →₀ ℕ`;
-* `FreeAbelianGroup α ≃+ α →₀ ℤ`.
+* `FreeAddCommGroup α ≃+ α →₀ ℤ`.
 
 Most of the theory assumes that the range is a commutative additive monoid. This gives us the big
 sum operator as a powerful way to construct `Finsupp` elements, which is defined in
@@ -56,11 +59,8 @@ We also use the following convention for `Type*` variables in this file
 
 * `α`, `β`: types with no additional structure that appear as the first argument to `Finsupp`
   somewhere in the statement;
-
 * `ι` : an auxiliary index type;
-
 * `M`, `N`, `O`: types with `Zero` or `(Add)(Comm)Monoid` structure;
-
 * `G`, `H`: groups (commutative or not, multiplicative or additive);
 
 ## Implementation notes
@@ -70,7 +70,6 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 ## TODO
 
 * Expand the list of definitions and important lemmas to the module docstring.
-
 -/
 
 @[expose] public section
@@ -100,7 +99,6 @@ infixr:25 " →₀ " => Finsupp
 namespace Finsupp
 
 /-! ### Basic declarations about `Finsupp` -/
-
 
 section Basic
 
@@ -139,10 +137,13 @@ theorem coe_mk (f : α → M) (s : Finset α) (h : ∀ a, a ∈ s ↔ f a ≠ 0)
 instance instZero : Zero (α →₀ M) :=
   ⟨⟨∅, 0, fun _ => ⟨fun h ↦ (notMem_empty _ h).elim, fun H => (H rfl).elim⟩⟩⟩
 
-@[simp, norm_cast] lemma coe_zero : ⇑(0 : α →₀ M) = 0 := rfl
+instance : IsZeroApply (α →₀ M) where
 
-@[grind =]
-theorem zero_apply {a : α} : (0 : α →₀ M) a = 0 :=
+@[deprecated FunLike.coe_zero +typeChanged (since := "2026-12-11")]
+lemma coe_zero : ⇑(0 : α →₀ M) = 0 := rfl
+
+@[deprecated zero_apply +typeChanged (since := "2026-12-11")]
+protected theorem zero_apply {a : α} : (0 : α →₀ M) a = 0 :=
   rfl
 
 @[simp, grind =]
@@ -165,7 +166,7 @@ theorem fun_support_eq (f : α →₀ M) : Function.support f = f.support :=
 theorem notMem_support_iff {f : α →₀ M} {a} : a ∉ f.support ↔ f a = 0 :=
   not_iff_comm.1 mem_support_iff.symm
 
-@[simp, norm_cast]
+@[deprecated FunLike.coe_zero_iff +typeChanged (since := "2026-12-11")]
 theorem coe_eq_zero {f : α →₀ M} : (f : α → M) = 0 ↔ f = 0 := by rw [← coe_zero, DFunLike.coe_fn_eq]
 
 theorem ext_iff' {f g : α →₀ M} : f = g ↔ f.support = g.support ∧ ∀ x ∈ f.support, f x = g x :=
@@ -220,7 +221,6 @@ theorem unique_ext [Unique α] {f g : α →₀ M} (h : f default = g default) :
 end Basic
 
 /-! ### Declarations about `onFinset` -/
-
 
 section OnFinset
 
@@ -291,7 +291,6 @@ end OfSupportFinite
 
 /-! ### Declarations about `mapRange` -/
 
-
 section MapRange
 
 variable [Zero M] [Zero N] [Zero O]
@@ -345,6 +344,9 @@ theorem support_mapRange {f : M → N} {hf : f 0 = 0} {g : α →₀ M} :
 
 theorem support_mapRange_of_injective {e : M → N} (he0 : e 0 = 0) (f : ι →₀ M)
     (he : Function.Injective e) : (Finsupp.mapRange e he0 f).support = f.support := by grind
+
+theorem support_mapRange_eq {f : M → N} (hf : f 0 = 0) (g : α →₀ M)
+    (h : ∀ x, f x = 0 → x = 0) : (g.mapRange f hf).support = g.support := by grind
 
 lemma range_mapRange (e : M → N) (he₀ : e 0 = 0) :
     Set.range (Finsupp.mapRange (α := α) e he₀) = {g | ∀ i, g i ∈ Set.range e} := by
@@ -403,7 +405,6 @@ end Equiv
 
 /-! ### Declarations about `embDomain` -/
 
-
 section EmbDomain
 
 variable [Zero M] [Zero N]
@@ -415,7 +416,7 @@ def embDomain (f : α ↪ β) (v : α →₀ M) : β →₀ M where
   support := v.support.map f
   toFun b :=
     haveI := Classical.decEq β
-    match v.support.1.find? (fun a => f a = b) (by intro x; grind) with
+    match v.support.val.find? (fun a => f a = b) (by intro x; grind) with
     | some a => v a
     | none => 0
   mem_support_toFun a₂ := by grind
@@ -469,7 +470,6 @@ end EmbDomain
 
 /-! ### Declarations about `zipWith` -/
 
-
 section ZipWith
 
 variable [Zero M] [Zero N] [Zero O]
@@ -497,3 +497,33 @@ theorem support_zipWith [D : DecidableEq α] {f : M → N → O} {hf : f 0 0 = 0
 end ZipWith
 
 end Finsupp
+
+namespace Qq
+open Lean Meta
+
+/--
+Match a type `α : Type u` against `X →₀ R`, returning `X` and `R` along with proofs that
+`u = max uX uR` and `α = (X →₀ R)`.
+
+Qq cannot match `α` against `~q($X →₀ $R)` directly, since that needs solving the universe
+constraint `u =?= max ?uX ?uR`, so we introduce the level metavariables by hand.
+-/
+meta def matchFinsupp {u : Level} (α : Q(Type u)) : MetaM <| Option <|
+    (uX uR : Level) × (X : Q(Type uX)) × (R : Q(Type uR)) × (instZero : Q(Zero $R)) ×'
+      (_ : u =QL max uX uR) ×' ($α =Q @Finsupp $X $R $instZero) :=
+  withNewMCtxDepth do
+    let uX ← mkFreshLevelMVar
+    let uR ← mkFreshLevelMVar
+    let X ← mkFreshExprMVarQ q(Type uX)
+    let R ← mkFreshExprMVarQ q(Type uR)
+    let instZero ← mkFreshExprMVarQ q(Zero $R)
+    let .defEq _ ← isLevelDefEqQ ql(u) ql(max uX uR) | pure none
+    let .defEq _ ← isDefEqQ q($α) q(@Finsupp $X $R $instZero) | pure none
+    let ⟨uX, _⟩ ← instantiateLevelMVarsQ uX
+    let ⟨uR, _⟩ ← instantiateLevelMVarsQ uR
+    let ⟨X, _⟩ ← instantiateMVarsQ' X
+    let ⟨R, _⟩ ← instantiateMVarsQ' R
+    let ⟨instZero, _⟩ ← instantiateMVarsQ' instZero
+    return some ⟨uX, uR, X, R, instZero, ⟨⟩, ⟨⟩⟩
+
+end Qq

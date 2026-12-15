@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Module.Field
 import Mathlib.Order.Bounds.OrderIso
 import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bounds on scalar multiplication of set
 
@@ -41,7 +44,6 @@ lemma BddAbove.smul_of_nonneg (hs : BddAbove s) (ha : 0 ≤ a) : BddAbove (a •
   (monotone_smul_left_of_nonneg ha).map_bddAbove hs
 
 end PosSMulMono
-
 
 section
 variable [Preorder α] [Preorder β] [GroupWithZero α] [Zero β] [MulActionWithZero α β]

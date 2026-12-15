@@ -7,9 +7,13 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
-public import Mathlib.Algebra.Group.Submonoid.Finite
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.SetTheory.Cardinal.NatCard
+
+import Mathlib.Algebra.Group.Submonoid.Finite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Subgroups
@@ -17,6 +21,7 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 This file provides some result on multiplicative and additive subgroups in the finite context.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -41,7 +46,6 @@ end Subgroup
 /-!
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
-
 
 namespace Subgroup
 
