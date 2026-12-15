@@ -14,6 +14,9 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Ahlswede-Zhang identity
 
@@ -40,7 +43,7 @@ inequality since for an antichain `𝒜` and every `A ∈ 𝒜` we have
 
 ## References
 
-* [R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_](https://doi.org/10.1016/0001-8708(90)90023-G)
+* {cite "AhlswedeZhang1990"}[R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_]
 * [D. T. Tru, _An AZ-style identity and Bollobás deficiency_](https://doi.org/10.1016/j.jcta.2007.03.005)
 -/
 
