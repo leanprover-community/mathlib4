@@ -692,21 +692,23 @@ protected theorem isPosSymmetrizable : M.IsPosSymmetrizable := by
   exact .mk_of_forall_ne (k := v) e' he' aux' ⟨|M v w|, abs_pos.mpr hvw, |M w v| * e' w,
     mul_pos (abs_pos.mpr <| (hM.zero_comm v w).not.mp hvw) (he' w), aux⟩
 
+lemma nonneg_of_mulVec_nonneg {u : ι → ℤ} (hMu : 0 ≤ M *ᵥ u) : 0 ≤ u := by
+  suffices u ⊓ 0 = 0 from inf_eq_right.mp this
+  have h₁ : u ⊓ 0 ≤ u := inf_le_left
+  have h₂ : u ⊓ 0 ≤ 0 := inf_le_right
+  refine hM.eq_zero_iff_forall.mpr fun i ↦
+    (mul_nonpos_of_nonpos_of_nonneg (h₂ i) (hMu i)).trans' ?_
+  simp_rw [mulVec, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_sum fun j _ ↦ ?_
+  rcases eq_or_ne i j with rfl | hij
+  · rcases le_total (u i) 0 with h | h <;> simp [h]
+  · exact mul_le_mul_of_nonpos_left
+      (mul_le_mul_of_nonpos_left (h₁ j) (hM.offDiag_nonpos i j hij)) (h₂ i)
+
 lemma exists_pos_and_mulVec_pos : ∃ u : ι → ℤ, (∀ i, 0 < u i) ∧ (∀ i, 0 < (M *ᵥ u) i) := by
   obtain ⟨u, hMu⟩ : ∃ u, ∀ i, 0 < (M *ᵥ u) i :=
     ⟨M.adjugate *ᵥ M.det, by simp [mul_adjugate, mul_self_pos.mpr hM.det_ne_zero]⟩
-  have hu : 0 ≤ u := by
-    suffices u ⊓ 0 = 0 from inf_eq_right.mp this
-    have h₁ : u ⊓ 0 ≤ u := inf_le_left
-    have h₂ : u ⊓ 0 ≤ 0 := inf_le_right
-    refine hM.eq_zero_iff_forall.mpr fun i ↦
-      (mul_nonpos_of_nonpos_of_nonneg (h₂ i) (hMu i).le).trans' ?_
-    simp_rw [mulVec, dotProduct, Finset.mul_sum]
-    refine Finset.sum_le_sum fun j _ ↦ ?_
-    rcases eq_or_ne i j with rfl | hij
-    · rcases le_total (u i) 0 with h | h <;> simp [h]
-    · exact mul_le_mul_of_nonpos_left
-        (mul_le_mul_of_nonpos_left (h₁ j) (hM.offDiag_nonpos i j hij)) (h₂ i)
+  have hu : 0 ≤ u := hM.nonneg_of_mulVec_nonneg fun i ↦ (hMu i).le
   refine ⟨u, fun i ↦ ?_, hMu⟩
   suffices 0 < ∑ j ∈ {i}, M i j * u j by simpa [hM.diag] using this
   exact (hMu i).trans_le <| Finset.sum_le_sum_of_subset_of_nonpos (Finset.subset_univ _)

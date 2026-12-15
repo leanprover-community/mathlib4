@@ -24,6 +24,8 @@ basic step in the classification of finite Cartan matrices, which removes one le
 
 * `Matrix.IsFiniteCartan.addLeaf_submatrix_of_injective`: restricting the old indices preserves
   being a finite Cartan matrix.
+* `Matrix.IsFiniteCartan.le_one_of_addLeaf_of_mulVec_le`: a constraint on test vectors for a
+  finite Cartan matrix obtained by attaching a leaf.
 * `Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le`: a test vector showing that attaching a leaf
   does not give a finite Cartan matrix.
 -/
@@ -116,27 +118,32 @@ lemma _root_.Matrix.IsFiniteCartan.addLeaf_submatrix_of_injective {m : ℕ} {f :
   rw [this]
   exact h.submatrix hg
 
-lemma _root_.Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le (ha : a ≠ 0) (x : Fin n → ℤ)
-    (hxk : x k = 2 := by decide)
-    (hx : ∀ i, 0 ≤ x i := by decide)
-    (hMx : ∀ i, (M *ᵥ x) i ≤ if i = k then 1 else 0 := by decide) :
-    ¬ (addLeaf M k a b).IsFiniteCartan := fun h ↦ by
+lemma _root_.Matrix.IsFiniteCartan.le_one_of_addLeaf_of_mulVec_le (ha : a ≠ 0) (x : Fin n → ℤ)
+    (hM : (addLeaf M k a b).IsFiniteCartan)
+    (hMx : M *ᵥ x ≤ Pi.single k 1 := by decide) :
+    x k ≤ 1 := by
+  by_contra! hxk
   have hab : a < 0 ∧ b < 0 := by
-    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last k)
-    simp [ha] at this
-    lia
-  suffices (Fin.snoc x 1 : Fin (n + 1) → ℤ) = 0 by simpa using congr_fun this (Fin.last n)
-  refine h.eq_zero_iff_forall.mpr fun i ↦ ?_
+    have := hM.pair_apply_apply_mem_set (Fin.castSucc_ne_last k)
+    aesop
+  suffices 0 ≤ -(Fin.snoc x 1 : Fin (n + 1) → ℤ) by simpa using this (Fin.last n)
+  refine hM.nonneg_of_mulVec_nonneg fun i ↦ ?_
+  rw [mulVec_neg, Pi.neg_apply, Pi.zero_apply, neg_nonneg]
   induction i using Fin.lastCases with
-  | last => simp [mulVec, dotProduct, Fin.sum_univ_castSucc, hxk]; lia
+  | last => simp [mulVec, dotProduct, Fin.sum_univ_castSucc]; nlinarith
   | cast i =>
-    have hMx := hMx i
+    have hMx : (M *ᵥ x) i ≤ if i = k then 1 else 0 := by simpa [Pi.single_apply] using hMx i
     have : (addLeaf M k a b *ᵥ Fin.snoc x 1) i.castSucc = (M *ᵥ x) i + if i = k then a else 0 := by
       simp [mulVec, dotProduct, Fin.sum_univ_castSucc]
-    rw [Fin.snoc_castSucc, this]
-    split_ifs at hMx ⊢ with hi
-    · subst hi; rw [hxk]; lia
-    · simpa using mul_nonpos_of_nonneg_of_nonpos (hx i) hMx
+    rw [this]
+    split_ifs at hMx ⊢ <;> lia
+
+lemma _root_.Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le (ha : a ≠ 0) (x : Fin n → ℤ)
+    (hxk : 2 ≤ x k := by decide)
+    (hMx : M *ᵥ x ≤ Pi.single k 1 := by decide) :
+    ¬ (addLeaf M k a b).IsFiniteCartan := fun hM ↦ by
+  have := hM.le_one_of_addLeaf_of_mulVec_le ha x hMx
+  lia
 
 end CartanMatrix
 
