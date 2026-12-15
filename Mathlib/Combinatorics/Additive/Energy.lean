@@ -44,7 +44,7 @@ It's possibly interesting to have
 (whose density in `G × G × G` is `mulEnergy s t`) as a standalone definition.
 -/
 
-open scoped BigOperators Pointwise
+open scoped Pointwise
 
 public section
 
@@ -132,16 +132,7 @@ lemma mulEnergy_eq_zero_iff : Eₘ[s, t] = 0 ↔ s = ∅ ∨ t = ∅ := by
 @[to_additive] lemma mulEnergy_self_eq_zero_iff : Eₘ[s] = 0 ↔ s = ∅ := by
   rw [mulEnergy_eq_zero_iff, or_self_iff]
 
-lemma addEnergy_eq_card_filter {M : Type*} [Fintype M] [DecidableEq M] [AddCancelMonoid M]
-    (s t : Finset M) :
-    E[s, t] =
-      #{x ∈ ((s ×ˢ t) ×ˢ s ×ˢ t) | x.1.1 + x.1.2 = x.2.1 + x.2.2} / Fintype.card M ^ 3 := by
-  unfold addEnergy
-  congr 2
-  exact card_equiv (.prodProdProdComm _ _ _ _) (by simp [and_and_and_comm])
-
--- TODO: Why does `to_additive` fail here?
-@[to_additive existing]
+@[to_additive]
 lemma mulEnergy_eq_card_filter (s t : Finset M) :
     Eₘ[s, t] =
       #{x ∈ ((s ×ˢ t) ×ˢ s ×ˢ t) | x.1.1 * x.1.2 = x.2.1 * x.2.2} / Fintype.card M ^ 3 := by
@@ -149,36 +140,18 @@ lemma mulEnergy_eq_card_filter (s t : Finset M) :
   congr 2
   exact card_equiv (.prodProdProdComm _ _ _ _) (by simp [and_and_and_comm])
 
-set_option backward.isDefEq.respectTransparency false in
-lemma addEnergy_eq_sum_sq' {M : Type*} [Fintype M] [DecidableEq M] [AddCancelMonoid M]
-    (s t : Finset M) :
-    E[s, t] = (∑ a ∈ s + t, #{xy ∈ s ×ˢ t | xy.1 + xy.2 = a} ^ 2) / Fintype.card M ^ 3 := by
-  simp_rw [addEnergy_eq_card_filter, sq, ← card_product]
-  rw [← card_disjiUnion]
-  swap
-  · aesop (add simp [Set.PairwiseDisjoint, Set.Pairwise, disjoint_left])
-  · congr
-    aesop (add unsafe add_mem_add)
-
-set_option backward.isDefEq.respectTransparency false in
-@[to_additive existing]
+@[to_additive]
 lemma mulEnergy_eq_sum_sq' (s t : Finset M) :
     Eₘ[s, t] = (∑ a ∈ s * t, #{xy ∈ s ×ˢ t | xy.1 * xy.2 = a} ^ 2) / Fintype.card M ^ 3 := by
-  simp_rw [mulEnergy_eq_card_filter, sq, ← card_product]
-  rw [← card_disjiUnion]
-  swap
-  · aesop (add simp [Set.PairwiseDisjoint, Set.Pairwise, disjoint_left])
-  · congr
-    aesop (add unsafe mul_mem_mul)
+  rw [mulEnergy_eq_card_filter,
+    card_eq_sum_card_fiberwise (f := fun x ↦ x.1.1 * x.1.2) (t := s * t)]
+  · congr! 3 with a
+    rw [sq, ← card_product]
+    congr 1
+    aesop
+  · simp +contextual [Set.MapsTo, Set.mul_mem_mul]
 
-lemma addEnergy_eq_sum_sq {M : Type*} [Fintype M] [DecidableEq M] [AddCancelMonoid M]
-    (s t : Finset M) :
-    E[s, t] = (∑ a, #{xy ∈ s ×ˢ t | xy.1 + xy.2 = a} ^ 2) / Fintype.card M ^ 3 := by
-  rw [addEnergy_eq_sum_sq']
-  congr 2
-  exact Fintype.sum_subset <| by aesop (add simp [filter_eq_empty_iff, add_mem_add])
-
-@[to_additive existing]
+@[to_additive]
 lemma mulEnergy_eq_sum_sq (s t : Finset M) :
     Eₘ[s, t] = (∑ a, #{xy ∈ s ×ˢ t | xy.1 * xy.2 = a} ^ 2) / Fintype.card M ^ 3 := by
   rw [mulEnergy_eq_sum_sq']
