@@ -144,7 +144,7 @@ that haven't been formalised at all yet and only depend on the material here are
 ## References
 
 * {cite "zemmour2013diffeology"}[Patrick Iglesias-Zemmour, _Diffeology_]
-* <https://ncatlab.org/nlab/show/diffeological+space>
+* {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
 
