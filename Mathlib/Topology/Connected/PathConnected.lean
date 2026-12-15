@@ -528,7 +528,7 @@ lemma isPathConnected_sUnion {S : Set (Set X)} (hS : S.Nonempty)
   obtain ⟨i, hi, hyi⟩ := mem_sUnion.mp hy
   exact (hS1 i hi).joinedIn x (mem_sInter.mp hx i hi) y hyi |>.mono (subset_sUnion_of_mem hi)
 
-lemma isPathConnected_iUnion {ι : Sort*} [Nonempty ι] (f : ι → Set X)
+lemma isPathConnected_iUnion {ι : Sort*} [Nonempty ι] {f : ι → Set X}
     (hf1 : ∀ i, IsPathConnected (f i)) (hf2 : (⋂ i, f i).Nonempty) :
     IsPathConnected (⋃ i, f i) :=
   isPathConnected_sUnion (range_nonempty f) (by simpa) (by simpa using hf2)
