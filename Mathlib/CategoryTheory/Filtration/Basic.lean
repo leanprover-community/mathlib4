@@ -89,14 +89,18 @@ lemma isZero_obj_of_isZero [HasZeroMorphisms C] (F : Filtration X I) (hX : IsZer
   rw [IsZero.iff_id_eq_zero, ← cancel_mono (F.ι.app i)]
   apply hX.eq_of_tgt
 
+/-- Given an object `X` and an index category `I`, this is the "constant"
+filtration of `X` which maps any `i : I` to the identity `𝟙 X : X ⟶ X`. -/
 @[simps, implicit_reducible]
 def const : Filtration X I where
   toMonoOver := (Functor.const _).obj (.mk (𝟙 X))
 
 @[simp]
 lemma const_ι_app (i : I) :
-    (const (X := X)).ι.app i = 𝟙 _ := by rfl
+    (const (X := X)).ι.app i = 𝟙 X := by rfl
 
+/-- If `F : Filtration X I` and `G : J ⥤ I`, this is the filtration of `X`
+indexed by `J` that is obtained by reindexing. -/
 @[simps, implicit_reducible]
 def reindex (F : Filtration X I) {J : Type*} [Category* J] (G : J ⥤ I) : Filtration X J where
   toMonoOver := G ⋙ F.toMonoOver
@@ -175,6 +179,8 @@ def isoMk {F G : FilteredObject C I}
     rw [← cancel_mono iso.hom, Category.assoc, ← comm]
     simp)
 
+/-- If `F` is a filtered object indexed by `I` and `G : J ⥤ I`, this is the
+filtered object indexed by `J` obtained by reindexing. -/
 @[simps, implicit_reducible]
 def reindex (F : FilteredObject C I) {J : Type*} [Category* J] (G : J ⥤ I) :
     FilteredObject C J where
@@ -204,6 +210,9 @@ instance : (isStrictHom C I).IsMultiplicative where
   id_mem _ := inferInstance
   comp_mem _ _ _ _ := inferInstance
 
+/-- Given an object `X` and an index category `I`, this is the filtered object
+which consists of the object `X` that is equipped with the "constant"
+filtration which maps any `i : I` to the identity `𝟙 X : X ⟶ X`. -/
 @[simps, implicit_reducible]
 def const : C ⥤ FilteredObject C I where
   obj X := { X := X, filtration := .const }
@@ -220,6 +229,8 @@ def forget : FilteredObject C I ⥤ C where
 instance {F G : FilteredObject C I} (f : F ⟶ G) [IsIso f] : IsIso f.hom :=
   inferInstanceAs (IsIso (forget.map f))
 
+/-- The functor `FilteredObject C I ⥤ I ⥤ C` which sends a filtered object
+to the underlying diagram. -/
 @[implicit_reducible, simps]
 def diagramFunctor : FilteredObject C I ⥤ I ⥤ C where
   obj F := F.filtration.diagram
@@ -228,6 +239,8 @@ def diagramFunctor : FilteredObject C I ⥤ I ⥤ C where
 instance {F G : FilteredObject C I} (f : F ⟶ G) [IsIso f] : IsIso f.natTrans :=
   inferInstanceAs (IsIso (diagramFunctor.map f))
 
+/-- The reindexing functor `FilteredObject C I ⥤ FilteredObject C J` inducing
+by `G : J ⥤ I`. -/
 @[simps, implicit_reducible]
 def reindexFunctor {J : Type*} [Category* J] (G : J ⥤ I) :
     FilteredObject C I ⥤ FilteredObject C J where

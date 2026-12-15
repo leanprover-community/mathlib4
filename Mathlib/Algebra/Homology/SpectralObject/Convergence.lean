@@ -31,7 +31,7 @@ noncomputable def abutmentFiltrationObj (n : ℤ) (i : ι) : C :=
   X.opcycles (homOfLE bot_le : ⊥ ⟶ i) (homOfLE le_top : i ⟶ ⊤) n
 
 @[no_expose]
-noncomputable def abutmentFiltrationι (n : ℤ) (i : ι) :
+noncomputable abbrev abutmentFiltrationι (n : ℤ) (i : ι) :
     X.abutmentFiltrationObj n i ⟶ X.abutment n :=
   X.fromOpcycles _ _ _ (by simp) n
 
@@ -62,7 +62,7 @@ instance (n : ℤ) (j₁ j₂ : ι) (h : j₁ ≤ j₂) :
     Mono (X.abutmentFiltrationMap n j₁ j₂ h) :=
   mono_of_mono_fac (X.abutmentFiltrationMap_ι n j₁ j₂)
 
-@[simps!, implicit_reducible]
+@[simps, implicit_reducible]
 noncomputable def abutmentFiltration (n : ℤ) :
     Filtration (X.abutment n) ι where
   toMonoOver.obj i := MonoOver.mk (X.abutmentFiltrationι n i)
@@ -248,10 +248,7 @@ noncomputable def grIso (n : σ) (i : α n)
   Filtration.grIsoOfShortExact _ (Order.pred i) i rfl _
     (X.abutmentFiltrationShortComplex_shortExact n₀ n₁ n₂ i₁ i₂
       (by simpa only [← hi₁, ← hi₂] using hdata.monotone_i₂ n (Order.pred_le i)))
-        (Arrow.isoMk (eqToIso (by subst hi₁; rfl)) (eqToIso (by subst hi₂; rfl)) (by
-          subst hi₁ hi₂
-          simp [eqToIso, abutmentFiltration]
-          rfl))
+        (Arrow.isoMk (eqToIso (by subst hi₁; rfl)) (eqToIso (by subst hi₂; rfl)))
 
 section
 

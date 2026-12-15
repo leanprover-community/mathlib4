@@ -69,7 +69,7 @@ instance {S T : MonoOver X} (f : S ⟶ T) :
   mono_of_mono_fac f.hom.w
 
 /-- Construct a `MonoOver X`. -/
-@[simps]
+@[simps, implicit_reducible]
 def mk {X A : C} (f : A ⟶ X) [hf : Mono f] : MonoOver X where
   obj := Over.mk f
   property := hf

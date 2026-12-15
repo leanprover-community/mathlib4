@@ -74,11 +74,14 @@ namespace Filtration
 
 variable {X : C}
 
+/-- If `F : Filtration X I`, this is the obvious cocone for `F.diagram` with point `X`. -/
 @[expose, simps, implicit_reducible]
 def coconeDiagram (F : Filtration X I) : Cocone F.diagram where
   pt := X
   ι := F.ι
 
+/-- A filtration `F : Filtration X I` is weakly convergent if
+`X` identifies to the colimit of `F.diagram : I ⥤ C`. -/
 class IsWeaklyConvergent (F : Filtration X I) : Prop where
   nonempty_isColimit : Nonempty (IsColimit F.coconeDiagram)
 
@@ -90,13 +93,22 @@ lemma IsWeaklyConvergent.of_isZero [HasZeroMorphisms C] {F : Filtration X I} (hX
     uniq _ _ _ := hX.eq_of_src ..
   }⟩
 
+/-- If a filtration `F : Filtration X I` is weakly convergent, then `X` is the colimit
+of `F.diagram : I ⥤ C`. -/
 noncomputable def isColimitCoconeDiagram (F : Filtration X I) [F.IsWeaklyConvergent] :
     IsColimit F.coconeDiagram :=
   IsWeaklyConvergent.nonempty_isColimit.some
 
+/-- A filtration `F : Filtration X I` is convergent if it is weakly convergent
+(i.e. `X` is the colimit of `F.diagram : I ⥤ C`) and "the intersection of the objects
+`F.obj i` for all `i : I`", which we express by saying that for any cone `c` of
+`F.diagram`, the morphism `c.π = 0`. When `C` has a zero object, this second
+condition is equivalent to saying that the zero object is the limit of `F.diagram`. -/
 class IsConvergent [HasZeroMorphisms C] (F : Filtration X I) : Prop
     extends F.IsWeaklyConvergent where
   π_eq_zero (F) (c : Cone F.diagram) : c.π = 0
+
+variable (F : Filtration X I)
 
 attribute [simp] IsConvergent.π_eq_zero
 
@@ -109,14 +121,22 @@ section
 
 variable [HasZeroMorphisms C] [HasZeroObject C]
 
+/-- If `F : Filtration X I`, this is the cone for `F.diagram` with point `0`.
+It is a limit when `F` is convergent. -/
 @[expose, simps, implicit_reducible]
 noncomputable def coneDiagram (F : Filtration X I) : Cone F.diagram where
   pt := 0
   π := 0
 
+/-- If `F : Filtration X I` is convergent, the limit of `F.diagram` is zero. -/
 noncomputable def isLimitConeDiagram (F : Filtration X I) [F.IsConvergent] :
     IsLimit F.coneDiagram where
   lift _ := 0
+
+lemma IsConvergent.iff_nonempty_coneDiagram {F : Filtration X I} [F.IsWeaklyConvergent] :
+    F.IsConvergent ↔ Nonempty (IsLimit F.coneDiagram) :=
+  ⟨fun _ ↦ ⟨F.isLimitConeDiagram⟩, fun ⟨h⟩ ↦
+    { π_eq_zero c := by ext; simp [← h.fac c] }⟩
 
 end
 
@@ -124,6 +144,9 @@ section
 
 variable [HasZeroMorphisms C] [HasCokernels C] (F : Filtration X I)
 
+/-- A filtration `F : Filtration X I` is strongly convergent if it is weakly convergent
+(i.e. `X` is the colimit of `F.diagram : I ⥤ C`) and `X` is the limit over all `i : I`
+of the cokernel of `F.obj i ⟶ X`. This implies `F.IsConvergent` when `I` is cofiltered. -/
 class IsStronglyConvergent (F : Filtration X I) : Prop
     extends F.IsWeaklyConvergent where
   nonempty_isLimit : Nonempty (IsLimit F.coneCokernelιAppFunctor)
@@ -229,9 +252,12 @@ lemma isEventuallyConstantTo_cokernelιAppFunctor_of_isZero
       inv_hom_id := hi.eq_of_src .. }
   exact (cokernel.mapIso (F.ι.app j) (F.ι.app i) e (Iso.refl _) (hj.eq_of_src ..)).isIso_hom
 
+/-- A filtration `F : Filtration X I` is bounded if these exists `i : I` such
+that `F.obj i` is zero and a `j : I` such that `F.ι.app j : F.obj j ⟶ X` is an isomorphism.
+If `I` is filtered and cofiltered, this implies that `F` is strongly convergent. -/
 class IsBounded (F : Filtration X I) : Prop where
   exists_isZero_obj (F) : ∃ (i : I), IsZero (F.obj i)
-  exists_isIso_ι_app (F) : ∃ (i : I), IsIso (F.ι.app i)
+  exists_isIso_ι_app (F) : ∃ (j : I), IsIso (F.ι.app j)
 
 export IsBounded (exists_isZero_obj exists_isIso_ι_app)
 
@@ -257,12 +283,19 @@ instance [IsFiltered I] [IsCofiltered I] [HasZeroMorphisms C] [HasCokernels C]
       cokernel.π_of_zero (hi.eq_of_src ..)
     exact ⟨(F.isEventuallyConstantTo_cokernelιAppFunctor_of_isZero i hi).isLimitOfIsIso _⟩
 
+/-- A filtration `F : Filtration X J` collapses at `j` when `j` is a not a minimal element,
+`F.obj (Order.pred j)` is the zero object and `F.obj j ⟶ X` is an isomorphism. This implies
+that `X` identifies to `F.gr i`, see `Filtration.isoGrOfCollapsesAt`. -/
 class CollapsesAt [PredOrder J] (F : Filtration X J) (j : J) : Prop where
   not_isMin (F j) : ¬ IsMin j
   isZero_obj_pred (F j) : IsZero (F.obj (Order.pred j))
   isIso_ι_app (F j) : IsIso (F.ι.app j)
 
 attribute [instance] CollapsesAt.isIso_ι_app
+
+lemma not_isMin_of_collapsesAt [PredOrder J] (F : Filtration X J) (j : J) [F.CollapsesAt j] :
+    ¬ IsMin j :=
+  CollapsesAt.not_isMin F j
 
 lemma isZero_obj_of_collapsesAt
     [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j : J)
@@ -289,12 +322,34 @@ lemma isZero_gr_of_collapsesAt
   · have := F.isIso_map_of_hom (homOfLE (Order.le_pred_of_lt hij)) (homOfLE (Order.pred_le i))
     exact isZero_cokernel_of_epi _
 
+instance [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i : J)
+    [F.CollapsesAt i] :
+    IsIso (F.πGr i) :=
+  F.isIso_πGr i (F.isZero_obj_of_collapsesAt _ i
+    (Order.pred_lt_iff_not_isMin.mpr (F.not_isMin_of_collapsesAt i)))
+
+noncomputable def isoGrOfCollapsesAt
+    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i : J)
+    [F.CollapsesAt i] :
+    X ≅ F.gr i :=
+  (asIso (F.ι.app i)).symm ≪≫ asIso (F.πGr i)
+
+@[reassoc (attr := simp)]
+lemma ι_app_isoGrOfCollapsesAt_hom
+    [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i : J)
+    [F.CollapsesAt i] :
+    F.ι.app i ≫ (F.isoGrOfCollapsesAt i).hom = F.πGr i := by
+  simp [isoGrOfCollapsesAt]
+
 lemma IsBounded.of_collapsesAt [PredOrder J] (F : Filtration X J) (j : J)
     [F.CollapsesAt j] :
     F.IsBounded where
   exists_isZero_obj := ⟨_, CollapsesAt.isZero_obj_pred F j⟩
   exists_isIso_ι_app := ⟨j, inferInstance⟩
 
+/-- If `F : Filtration X J`, `i j : I`, this typeclass `F.CollapsesAsSESAt i j`
+contains condition which allow to construct a short exact sequence
+`0 ⟶ F.gr i ⟶ X ⟶ F.gr j ⟶ 0`, see `Filtration.shortExact_shortComplexOfCollapsesAsSESAt`. -/
 class CollapsesAsSESAt [PredOrder J] (F : Filtration X J) (i j : J) : Prop where
   not_isMin (F i j) : ¬ IsMin i
   lt (F i j) : i < j

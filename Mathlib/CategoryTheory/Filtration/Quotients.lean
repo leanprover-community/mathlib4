@@ -204,6 +204,10 @@ noncomputable def πGr (j : J) : G.obj j ⟶ G.gr j :=
   cokernel.π _
 deriving Epi
 
+lemma isIso_πGr (j : J) (h : IsZero (G.obj (Order.pred j))) :
+    IsIso (G.πGr j) :=
+  cokernel.π_of_zero (h.eq_of_src ..)
+
 @[reassoc]
 lemma map_πGr_eq_zero (i j : J) (hij : i ≤ Order.pred j := by grind) :
     G.diagram.map (homOfLE (hij.trans (Order.pred_le j)))  ≫ G.πGr j = 0 := by
@@ -365,7 +369,7 @@ lemma Hom.mapGr_id (F : FilteredObject C J) (j : J) :
     Hom.mapGr (𝟙 F) j = 𝟙 _ :=
   (grFunctor j).map_id _
 
-@[reassoc (attr := simp)]
+@[simp, reassoc]
 lemma Hom.mapGr_comp
     {F G H : FilteredObject C J} (f : F ⟶ G) (g : G ⟶ H) (j : J) :
     (f ≫ g).mapGr j = f.mapGr j ≫ g.mapGr j :=

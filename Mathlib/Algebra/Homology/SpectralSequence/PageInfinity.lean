@@ -277,7 +277,7 @@ lemma Hom.mapPageInfinity_id :
   · simp [← Hom.edgeMono_hom_f_edgeEpi (𝟙 E) pq (E.rMin pq)]
   · exact (E.isZero_pageInfinity pq h).eq_of_src ..
 
-@[reassoc (attr := simp)]
+@[simp, reassoc]
 lemma Hom.mapPageInfinity_comp [E'.HasPageInfinityAt pq] :
     (f ≫ g).mapPageInfinity pq = f.mapPageInfinity pq ≫ g.mapPageInfinity pq := by
   by_cases hE : E.HasPageInfinityAt pq
