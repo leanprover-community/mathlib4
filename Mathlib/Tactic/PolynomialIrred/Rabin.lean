@@ -114,14 +114,14 @@ namespace Mathlib.Tactic.PolynomialIrred
 /-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
 proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` of `g - X`, with the
 product `u * g = 1 + X * u`. -/
-def proveIsCoprime? {p : ℕ} (fp : List (ZMod p)) (fQ : Q(List ℕ))
+def proveIsCoprime? (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
     (g : CoeffListLit) {e : Q(ℕ)} (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
     Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
-  let d : List (ZMod p) := coeffAddSmul (-1) [0, 1] g.toZMod
-  have u := CoeffListLit.ofZMod (invMod fp d)
-  let (quot, rem) := divMod (coeffMul u.toZMod d) fp
+  let d : List ℕ := (coeffAddSmul (p - 1) [0, 1] g.coeffs).map (· % p)
+  have u := CoeffListLit.ofList (invMod p fp d)
+  let (quot, rem) := divModNat p (coeffMul u.coeffs d) fp
   if rem == [1] then
-    let hmul := certifyMul fp fQ u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
+    let hmul := certifyMul p fp fQ u g quot ⟨1 :: u.coeffs, q(1 :: $(u.lit))⟩
     some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
   else none
 
@@ -141,16 +141,16 @@ def RabinState.init (p : ℕ) (fQ : Q(List ℕ)) (n : ℕ) : RabinState p fQ n :
 /-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not coprime
 to the polynomial, which is then not irreducible modulo `p`). -/
 def RabinState.next? {p : ℕ} {fQ : Q(List ℕ)} {n : ℕ} (s : RabinState p fQ n)
-    (fp : List (ZMod p)) : Option (RabinState p fQ n) := do
+    (fp : List ℕ) : Option (RabinState p fQ n) := do
   let ⟨m, g, hm⟩ := s
   let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
-      let h ← proveIsCoprime? fp fQ g q(($hm).pow_eq)
+      let h ← proveIsCoprime? p fp fQ g q(($hm).pow_eq)
       pure q(fun _ ↦ $h)
     else
       have hd : Q(decide ($m ∣ $n) = false) := (q(Eq.refl false) : Expr)
       pure q(fun hmn ↦ absurd hmn (of_decide_eq_false $hd))
-  let ⟨g', hg⟩ := evalPow fp fQ g p
+  let ⟨g', hg⟩ := evalPow p fp fQ g p
   return ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
 /-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least
@@ -167,8 +167,8 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
   -- One term for `f`, shared by every statement below (each `$f` would build its own copy).
   have fQ : Q(List ℤ) := toExpr f
   have hprim : Q(coeffGcd $fQ = 1) := hprim
-  let fp : List (ZMod p) := f.map Int.cast
-  have fpQ : Q(List ℕ) := toExpr (fp.map ZMod.val)
+  let fp : List ℕ := f.map (·.natMod p)
+  have fpQ : Q(List ℕ) := toExpr fp
   have n : ℕ := f.length - 1
   let mut s := RabinState.init p fpQ n
   while s.m < n do

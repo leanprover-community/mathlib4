@@ -5,7 +5,7 @@ Authors: Rao Xiaojia
 -/
 module
 
-public meta import Mathlib.Data.ZMod.Basic
+public meta import Mathlib.Data.List.DropRight
 public meta import Qq
 public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
@@ -13,6 +13,8 @@ public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.Tactic.PolynomialIrred.ListPolynomial
 public import Mathlib.Tactic.PolynomialIrred.ToMove
+
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Arithmetic modulo a prime and a polynomial
@@ -84,16 +86,34 @@ open Lean Qq
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- The inverse of `a` modulo `f` by the extended Euclidean algorithm, when they are coprime and
-`K` is a field. -/
-def invMod {K : Type*} [CommRing K] [Inv K] [DecidableEq K] (f a : List K) : List K := Id.run do
+/-- The division of `g` by `f` modulo the prime `p`, where the coefficients of `f` are below `p`
+and the last one is nonzero.
+
+Returns `(quot, rem)` with `g ≡ quot * f + rem` modulo `p`, coefficients below `p`, and `rem`
+shorter than `f`. -/
+def divModNat (p : ℕ) (g f : List ℕ) : List ℕ × List ℕ := Id.run do
+  -- `a ^ (p - 2)` is the inverse of `a` modulo `p`.
+  let inv := Nat.powMod (coeffLead f) (p - 2) p
+  let mut rem := (g.map (· % p)).rdropWhile (· == 0)
+  let mut quot : List ℕ := []
+  for _ in [0:rem.length + 1 - f.length] do
+    if rem.length < f.length then break
+    let c := coeffLead rem * inv % p
+    let shift := List.replicate (rem.length - f.length) 0
+    quot := coeffAddSmul c (shift ++ [1]) quot
+    rem := ((coeffAddSmul (p - c) (shift ++ f) rem).map (· % p)).rdropWhile (· == 0)
+  return (quot, rem)
+
+/-- The inverse of `a` modulo `f` and the prime `p` by the extended Euclidean algorithm, when they
+are coprime modulo `p`. The coefficients of `f` and `a` are below `p`. -/
+def invMod (p : ℕ) (f a : List ℕ) : List ℕ := Id.run do
   let mut (r₀, r₁) := (f, a.rdropWhile (· == 0))
-  let mut (t₀, t₁) : List K × List K := ([], [1])
+  let mut (t₀, t₁) : List ℕ × List ℕ := ([], [1])
   while !r₁.isEmpty do
-    let (quot, rem) := divMod r₀ r₁
+    let (quot, rem) := divModNat p r₀ r₁
     (r₀, r₁) := (r₁, rem)
-    (t₀, t₁) := (t₁, coeffAddSmul (-1) (coeffMul quot t₁) t₀)
-  return coeffAddSmul (coeffLead r₀)⁻¹ t₀ []
+    (t₀, t₁) := (t₁, (coeffAddSmul (p - 1) (coeffMul quot t₁) t₀).map (· % p))
+  return (coeffAddSmul (Nat.powMod (coeffLead r₀) (p - 2) p) t₀ []).map (· % p)
 
 /-- A list of coefficients as natural numbers, with a term for it. -/
 structure CoeffListLit where
@@ -102,26 +122,22 @@ structure CoeffListLit where
   /-- A term for `coeffs`. -/
   lit : Q(List ℕ)
 
-/-- The values of the coefficients `g`, with their literal. -/
-def CoeffListLit.ofZMod {p : ℕ} (g : List (ZMod p)) : CoeffListLit :=
-  ⟨g.map ZMod.val, toExpr (g.map ZMod.val)⟩
-
-/-- The coefficients of `g` modulo `p`. -/
-def CoeffListLit.toZMod {p : ℕ} (g : CoeffListLit) : List (ZMod p) := g.coeffs.map Nat.cast
+/-- The list `l` with its literal. -/
+def CoeffListLit.ofList (l : List ℕ) : CoeffListLit := ⟨l, toExpr l⟩
 
 /- The functions below take the modulus twice. Their statements share the term `fQ` for its
 coefficients, and their computations use the values `fp` of those coefficients modulo `p`. -/
-variable {p : ℕ} (fp : List (ZMod p)) (fQ : Q(List ℕ))
+variable (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
 
 /-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `quot` is the quotient of
 `g * h - r` by `f` modulo `p`, the coefficients of `g`, `h` and `r` are below `p`, and `g`, `h` and
 `quot` have at most as many coefficients as `f`. -/
-def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
+def certifyMul (g h : CoeffListLit) (quot : List ℕ) (r : CoeffListLit) :
     Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
       polyMod $p $fQ $(r.lit)) :=
-  have negQuot := CoeffListLit.ofZMod (quot.map (-·))
+  have negQuot := CoeffListLit.ofList (quot.map fun a ↦ (p - a) % p)
   have c : Q(List ℕ) := toExpr <| (coeffAddSmul 1 (coeffMul g.coeffs h.coeffs)
-    (coeffMul negQuot.coeffs (fp.map ZMod.val))).map (· / p)
+    (coeffMul negQuot.coeffs fp)).map (· / p)
   -- The two sides of the equation that `mulModCheck` tests below have a value at `1` below `b`
   -- (the left side is a sum of two products of polynomials with at most `fp.length` coefficients,
   -- all below `p`, and the right side equals it).
@@ -135,9 +151,9 @@ def certifyMul (g h : CoeffListLit) (quot : List (ZMod p)) (r : CoeffListLit) :
 def evalMul (g h : CoeffListLit) : (r : CoeffListLit) ×
     Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
       polyMod $p $fQ $(r.lit)) :=
-  let (quot, rem) := divMod (coeffMul g.toZMod h.toZMod) fp
-  have r := CoeffListLit.ofZMod rem
-  ⟨r, certifyMul fp fQ g h quot r⟩
+  let (quot, rem) := divModNat p (coeffMul g.coeffs h.coeffs) fp
+  have r := CoeffListLit.ofList rem
+  ⟨r, certifyMul p fp fQ g h quot r⟩
 
 /-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
 `polyMod p f g ^ e = polyMod p f r` by repeated squaring. -/
@@ -148,13 +164,13 @@ partial def evalPow (g : CoeffListLit) (e : ℕ) :
   | e =>
     have e₂ : ℕ := e / 2
     let ⟨y, hy⟩ := evalPow g e₂
-    let ⟨z, hz⟩ := evalMul fp fQ y y
+    let ⟨z, hz⟩ := evalMul p fp fQ y y
     if e % 2 = 0 then
       have he : Q($e = 2 * $e₂) := (q(Eq.refl $e) : Expr)
       ⟨z, q(pow_eq_of_eq_two_mul $he $hy $hz)⟩
     else
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
-      let ⟨w, hw⟩ := evalMul fp fQ z g
+      let ⟨w, hw⟩ := evalMul p fp fQ z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
 end Mathlib.Tactic.PolynomialIrred
