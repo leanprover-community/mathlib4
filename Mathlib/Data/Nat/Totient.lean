@@ -6,13 +6,17 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
-public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Cast.Field
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Nat.Factorization.Induction
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Euler's totient function
@@ -33,7 +37,8 @@ open Finset
 namespace Nat
 
 /-- Euler's totient function. This counts the number of naturals strictly less than `n` which are
-coprime with `n`. -/
+coprime with `n`. See `ArithmeticFunction.totient` for the bundled version, as an arithmetic
+function. -/
 @[oeis A000010 "the sequence skips `n = 0`"]
 def totient (n : ℕ) : ℕ := #{a ∈ range n | n.Coprime a}
 
@@ -277,10 +282,9 @@ theorem totient_coprime_totient_iff (m n : ℕ) :
     rintro (h | h) <;> rw [h]
     exacts [Nat.coprime_one_left _, Nat.coprime_one_right _]
 
-/-! ### Euler's product formula for the totient function
+/-! ## Euler's product formula for the totient function
 
 We prove several different statements of this formula. -/
-
 
 /-- Euler's product formula for the totient function. -/
 theorem totient_eq_prod_factorization {n : ℕ} (hn : n ≠ 0) :
@@ -450,14 +454,13 @@ open Lean Meta Qq
 
 /-- Extension for `Nat.totient`. -/
 @[positivity Nat.totient _]
-meta def evalNatTotient : PositivityExt where eval {u α} z p e :=
-  match p with | none => pure .none | some p => do
+meta def evalNatTotient : PositivityExt where eval {u α} z _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.totient $n) =>
-    match ← core z p n with
-    | .positive pa =>
-      assumeInstancesCommute
-      return .positive q(Nat.totient_pos.mpr $pa)
+    let p ← synthInstanceQ q(PartialOrder ℕ)
+    assumeInstancesCommute
+    match (← core z (some p) n).toNonzero z with
+    | some nn => return .nonzero q((Nat.totient_pos.mpr (Nat.pos_of_ne_zero $nn)).ne')
     | _ => failure
   | _, _, _ => throwError "not Nat.totient"
 

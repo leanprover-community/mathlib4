@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Algebra.Lie.Prod
 public import Mathlib.RingTheory.Derivation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie Algebra Structure on Derivations
 
@@ -19,7 +22,6 @@ public import Mathlib.RingTheory.Derivation.Basic
 
 @[expose] public section
 
-
 namespace Derivation
 
 variable {R : Type*} [CommRing R]
@@ -29,7 +31,6 @@ variable {D1 D2 : Derivation R A A} (a : A)
 section LieStructures
 
 /-! ### Lie structures -/
-
 
 /-- The commutator of derivations is again a derivation. -/
 instance : Bracket (Derivation R A A) (Derivation R A A) :=

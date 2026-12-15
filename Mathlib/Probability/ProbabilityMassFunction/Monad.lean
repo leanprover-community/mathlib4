@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monad Operations for Probability Mass Functions
 
@@ -20,7 +23,6 @@ so that the second argument only needs to be defined on the support of the first
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

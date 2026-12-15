@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Character space of a topological algebra
 
@@ -17,7 +20,6 @@ are also algebra homomorphisms. This space is used in the Gelfand transform, whi
 isomorphism between a commutative C⋆-algebra and continuous functions on the character space
 of the algebra. This, in turn, is used to construct the continuous functional calculus on
 C⋆-algebras.
-
 
 ## Implementation notes
 
@@ -33,7 +35,6 @@ character space, Gelfand transform, functional calculus
 -/
 
 @[expose] public section
-
 
 namespace WeakDual
 
@@ -125,7 +126,7 @@ theorem union_zero_isClosed [T2Space 𝕜] [ContinuousMul 𝕜] :
   exact
     isClosed_iInter fun x =>
       isClosed_iInter fun y =>
-        isClosed_eq (eval_continuous _) <| (eval_continuous _).mul (eval_continuous _)
+        isClosed_eq (by fun_prop) (by fun_prop)
 
 end NonUnitalNonAssocSemiring
 
@@ -172,7 +173,7 @@ theorem eq_set_map_one_map_mul [Nontrivial 𝕜] :
 protected theorem isClosed [Nontrivial 𝕜] [T2Space 𝕜] [ContinuousMul 𝕜] :
     IsClosed (characterSpace 𝕜 A) := by
   rw [eq_set_map_one_map_mul, Set.ofPred_and]
-  refine IsClosed.inter (isClosed_eq (eval_continuous _) continuous_const) ?_
+  refine IsClosed.inter (isClosed_eq (by fun_prop) continuous_const) ?_
   simpa only [(union_zero 𝕜 A).symm] using union_zero_isClosed _ _
 
 end Unital
@@ -185,11 +186,11 @@ variable [CommRing 𝕜] [NoZeroDivisors 𝕜] [TopologicalSpace 𝕜] [Continuo
 theorem apply_mem_spectrum [Nontrivial 𝕜] (φ : characterSpace 𝕜 A) (a : A) : φ a ∈ spectrum 𝕜 a :=
   AlgHom.apply_mem_spectrum φ a
 
-theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : RingHom.ker φ = RingHom.ker ψ) : φ = ψ := by
+theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : (φ : A →+* 𝕜).ker = (ψ : A →+* 𝕜).ker) : φ = ψ := by
   ext x
-  have : x - algebraMap 𝕜 A (ψ x) ∈ RingHom.ker φ := by
-    simpa only [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes] using! sub_self (ψ x)
-  rwa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] at this
+  have : x - algebraMap 𝕜 A (ψ x) ∈ (φ : A →+* 𝕜).ker := by
+    simp [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes]
+  simpa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] using this
 
 end Ring
 
@@ -201,7 +202,7 @@ variable [Field 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜] [ContinuousCo
 variable [Ring A] [TopologicalSpace A] [Algebra 𝕜 A]
 
 /-- The `RingHom.ker` of `φ : characterSpace 𝕜 A` is maximal. -/
-instance ker_isMaximal (φ : characterSpace 𝕜 A) : (RingHom.ker φ).IsMaximal :=
+instance ker_isMaximal (φ : characterSpace 𝕜 A) : (φ : A →+* 𝕜).ker.IsMaximal :=
   RingHom.ker_isMaximal_of_surjective φ fun z ↦ ⟨algebraMap 𝕜 A z, by simp [AlgHomClass.commutes]⟩
 
 end Kernel
@@ -220,11 +221,11 @@ The character space itself consists of all algebra homomorphisms from `A` to `�
 noncomputable def gelfandTransform : A →ₐ[𝕜] C(characterSpace 𝕜 A, 𝕜) where
   toFun a :=
     { toFun := fun φ => φ a
-      continuous_toFun := (eval_continuous a).comp continuous_induced_dom }
-  map_one' := by ext a; simp only [coe_mk, coe_one, Pi.one_apply, map_one a]
-  map_mul' a b := by ext; simp only [map_mul, coe_mk, coe_mul, Pi.mul_apply]
-  map_zero' := by ext; simp only [map_zero, coe_mk, coe_zero, Pi.zero_apply]
-  map_add' a b := by ext; simp only [map_add, coe_mk, coe_add, Pi.add_apply]
+      continuous_toFun := continuous_eval continuous_induced_dom a }
+  map_one' := by ext a; simp
+  map_mul' a b := by ext; simp
+  map_zero' := by ext; simp
+  map_add' a b := by ext; simp
   commutes' k := by ext; simp [AlgHomClass.commutes]
 
 end GelfandTransform

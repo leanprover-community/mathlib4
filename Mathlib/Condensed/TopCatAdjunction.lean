@@ -8,6 +8,9 @@ module
 public import Mathlib.Condensed.TopComparison
 public import Mathlib.Topology.Category.CompactlyGenerated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The adjunction between condensed sets and topological spaces
 
@@ -165,7 +168,6 @@ The functor from topological spaces to condensed sets restricted to compactly ge
 noncomputable def compactlyGeneratedToCondensedSet :
     CompactlyGenerated.{u, u + 1} ⥤ CondensedSet.{u} :=
   compactlyGeneratedToTop ⋙ topCatToCondensedSet
-
 
 /--
 The adjunction `condensedSetToTopCat ⊣ topCatToCondensedSet` restricted to compactly generated

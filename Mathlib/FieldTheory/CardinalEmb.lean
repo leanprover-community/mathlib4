@@ -9,16 +9,19 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.LinearAlgebra.FreeAlgebra
 public import Mathlib.Order.DirectedInverseSystem
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Number of embeddings of an algebraic extension of infinite separable degree
 
 ## Main results
 
-- `Field.Emb.cardinal_eq_two_pow_rank` : if `E/F` is an algebraic separable field extension
+* `Field.Emb.cardinal_eq_two_pow_rank` : if `E/F` is an algebraic separable field extension
   of infinite degree, then `#(Field.Emb F E) = 2 ^ Module.rank F E`.
   This is in contrast to the case of finite degree, where `#(Field.Emb F E) = Module.rank F E`.
 
-- `Field.Emb.cardinal_eq_two_pow_sepDegree`: more generally, if `E/F` is an algebraic
+* `Field.Emb.cardinal_eq_two_pow_sepDegree`: more generally, if `E/F` is an algebraic
   extension of infinite separable degree, then `#(Field.Emb F E) = 2 ^ Field.sepDegree F E`.
 
 ## Sketch of the proof
@@ -122,7 +125,7 @@ def leastExt : ι → ι :=
       rw [adjoin_basis_eq_top, ← eq_top_iff] at this
       apply_fun Module.rank F at this
       refine ne_of_lt ?_ this
-      conv_rhs => rw [topEquiv.toLinearEquiv.rank_eq]
+      rw [IntermediateField.rank_top']
       have := mk_Iio_lt i (by simp)
       rw [mk_toType, card_ord] at this
       obtain eq | lt := rank_inf.out.eq_or_lt
@@ -130,9 +133,9 @@ def leastExt : ι → ι :=
         have : FiniteDimensional F (adjoin F s) :=
           finiteDimensional_adjoin fun x _ ↦ (IsAlgebraic.isAlgebraic x).isIntegral
         exact (Module.rank_lt_aleph0 _ _).trans_eq eq
-      · exact (Subalgebra.equivOfEq _ _ <| adjoin_toSubalgebra_of_isAlgebraic
-          fun x _ ↦ IsAlgebraic.isAlgebraic x) |>.toLinearEquiv.rank_eq.trans_lt <|
-          (Algebra.rank_adjoin_le _).trans_lt (max_lt (mk_range_le.trans_lt this) lt)
+      · rw [← IntermediateField.rank_eq_rank_subalgebra,
+          adjoin_toSubalgebra_of_isAlgebraic fun x _ ↦ IsAlgebraic.isAlgebraic x]
+        exact (Algebra.rank_adjoin_le _).trans_lt (max_lt (mk_range_le.trans_lt this) lt)
 
 local notation "φ" => leastExt F E
 
@@ -186,8 +189,7 @@ theorem succEquiv_coherence (i : ι) (f) : (succEquiv i f).1 =
 instance (i : ι) : FiniteDimensional (E⟮<i⟯) (E⟮<i⟯⟮b (φ i)⟯) :=
   adjoin.finiteDimensional ((Algebra.IsAlgebraic.tower_top (K := F) _).isAlgebraic _).isIntegral
 
-theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ :=
-  lt_aleph0_of_finite _
+theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ := by simp
 
 open WithTop in
 /-- Extend the family `E⟮<i⟯, i : ι` by adjoining a top element. -/
@@ -248,7 +250,7 @@ section Lim
 variable {i : WithTop (Module.rank F E).ord.ToType} -- WithTop ι doesn't work
 
 theorem directed_filtration : Directed (· ≤ ·) fun j : Iio i ↦ filtration j.val :=
-  (filtration.monotone.comp <| Subtype.mono_coe _).directed_le
+  (filtration.monotone.comp <| Subtype.val_monotone _).directed_le
 
 variable (hi : IsSuccPrelimit i)
 include hi

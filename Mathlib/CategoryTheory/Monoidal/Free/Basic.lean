@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The free monoidal category over a type
 
@@ -24,7 +27,6 @@ theorem. Both of these properties are proved in the file `Coherence.lean`.
 -/
 
 @[expose] public section
-
 
 universe v' u u'
 
@@ -285,7 +287,6 @@ def projectObj : F C → D
   | FreeMonoidalCategory.tensor X Y => projectObj X ⊗ projectObj Y
 
 section
-
 
 open Hom
 

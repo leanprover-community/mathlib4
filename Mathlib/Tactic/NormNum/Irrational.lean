@@ -12,12 +12,16 @@ public import Mathlib.Tactic.Rify
 
 import Mathlib.Tactic.Qify
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `norm_num` extension for `Irrational`
 
 This module defines a `norm_num` extension for `Irrational x ^ y` for rational `x` and `y`. It also
 supports `Irrational √x` expressions.
 
-## Implementation details
+## Implementation notes
+
 To prove that `(a / b) ^ (p / q)` is irrational, we reduce the problem to showing that `(a / b) ^ p`
 is not a `q`-th power of any rational number. This, in turn, reduces to proving that either `a` or
 `b` is not a `q`-th power of a natural number, assuming `p` and `q` are coprime.
@@ -25,6 +29,7 @@ To show that a given `n : ℕ` is not a `q`-th power, we find a natural number `
 such that `k ^ q < n < (k + 1) ^ q`, using binary search.
 
 ## TODO
+
 Disprove `Irrational x` for rational `x`.
 -/
 
@@ -61,7 +66,7 @@ private theorem not_power_nat_pow {n p q : ℕ} (h_coprime : p.Coprime q) (hq : 
     rwa [Nat.factorization_pow, n.factorization_prod_pow_eq_self_of_le_factorization ?_]
     exact hf ▸ le_self_nsmul zero_le (by lia)
   ext z
-  rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.mapRange_apply, Nat.mul_div_cancel']
+  rw [smul_apply, smul_eq_mul, Finsupp.mapRange_apply, Nat.mul_div_cancel']
   simpa using h_coprime.symm.dvd_of_dvd_mul_left ⟨_, by simpa using congr(Nat.factorization $h z)⟩
 
 private theorem not_power_nat_of_bounds {n k d : ℕ}
@@ -69,8 +74,8 @@ private theorem not_power_nat_of_bounds {n k d : ℕ}
     n ≠ m ^ d := by
   intro h
   rw [h] at h_left h_right
-  have : k < m := lt_of_pow_lt_pow_left' d h_left
-  have : m < k + 1 := lt_of_pow_lt_pow_left' d h_right
+  have : k < m := lt_of_pow_lt_pow_left d h_left
+  have : m < k + 1 := lt_of_pow_lt_pow_left d h_right
   lia
 
 private theorem not_power_nat_pow_of_bounds {n k p q : ℕ}

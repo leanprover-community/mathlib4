@@ -37,8 +37,9 @@ which has contributions from Ramon Fernandez Mir, Kevin Buzzard, Kenny Lau,
 and Chris Hughes (on an earlier repository).
 
 ## References
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+
+* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
+* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
 -/
 
 @[expose] public section
@@ -126,7 +127,8 @@ theorem primeSpectrumProd_symm_inr_asIdeal (x : PrimeSpectrum S) :
   cases x
   rfl
 
-/-- The zero locus of a set `s` of elements of a commutative (semi)ring `R` is the set of all
+/--
+The zero locus of a set `s` of elements of a commutative (semi)ring `R` is the set of all
 prime ideals of the ring that contain the set `s`.
 
 An element `f` of `R` can be thought of as a dependent function on the prime spectrum of `R`.
@@ -146,7 +148,8 @@ theorem zeroLocus_span (s : Set R) : zeroLocus (Ideal.span s : Set R) = zeroLocu
   ext x
   exact (Submodule.gi R R).gc s x.asIdeal
 
-/-- The vanishing ideal of a set `t` of points of the prime spectrum of a commutative ring `R` is
+/--
+The vanishing ideal of a set `t` of points of the prime spectrum of a commutative ring `R` is
 the intersection of all the prime ideals in the set `t`.
 
 An element `f` of `R` can be thought of as a dependent function on the prime spectrum of `R`.
