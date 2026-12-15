@@ -49,10 +49,6 @@ for fork permissions and recovery procedures.
 |---|---|
 | [`build_template.yml`](../.github/workflows/build_template.yml) | Reusable CI workflow (`workflow_call`) that performs Lean setup, build/test/lint steps, cache/artifact handling, and reporting. Cache uploads have a 20-minute timeout; post-build checks have a 30-minute timeout. |
 
-The [predictor](https://github.com/leanprover-community/mathlib-ci/tree/master/scripts/route) runs
-in parallel with PR builds. It records `pr` or `pr-large` and the estimated module count in the job summary.
-Both use the `pr` pool for now. Bors skips prediction on both `staging` and `trying`.
-
 ## Pull requests
 
 Primary trigger for this section: PR/merge-queue events (`pull_request`, `pull_request_target`).
