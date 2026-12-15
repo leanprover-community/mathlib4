@@ -329,19 +329,19 @@ lemma analyticOrderNatAt_smul {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) 
   unfold analyticOrderNatAt
   rw [analyticOrderAt_smul hf hg, ENat.toNat_add] <;> rwa [ne_eq, analyticOrderAt_eq_top]
 
-@[to_fun analyticOrderAt_fun_smul_of_left_ne_zero]
-lemma analyticOrderAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hf₀ : f z₀ ≠ 0) :
+@[to_fun analyticOrderAt_fun_smul_eq_right]
+lemma analyticOrderAt_smul_eq_right {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀) (hf₀ : f z₀ ≠ 0) :
     analyticOrderAt (f • g) z₀ = analyticOrderAt g z₀ := by
   by_cases hg : AnalyticAt 𝕜 g z₀
   · rw [analyticOrderAt_smul hf hg, analyticOrderAt_eq_zero.mpr (.inr hf₀), zero_add]
   · rw [analyticOrderAt_of_not_analyticAt hg, analyticOrderAt_of_not_analyticAt]
     rwa [← analyticAt_fun_smul_iff_right hf hf₀] at hg
 
-@[to_fun analyticOrderNatAt_fun_smul_of_left_ne_zero]
-lemma analyticOrderNatAt_smul_of_left_ne_zero {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀)
+@[to_fun analyticOrderNatAt_fun_smul_eq_right]
+lemma analyticOrderNatAt_smul_eq_right {f : 𝕜 → 𝕜} (hf : AnalyticAt 𝕜 f z₀)
     (hf₀ : f z₀ ≠ 0) :
     analyticOrderNatAt (f • g) z₀ = analyticOrderNatAt g z₀ := by
-  simp only [analyticOrderNatAt, analyticOrderAt_smul_of_left_ne_zero hf hf₀]
+  simp only [analyticOrderNatAt, analyticOrderAt_smul_eq_right hf hf₀]
 
 
 variable (f) in
@@ -382,7 +382,7 @@ lemma exists_eq_prod_sub_pow_analyticOrderNatAt_smul (s : Finset 𝕜) :
       rw [← sub_pow_analyticOrderNatAt_smul_iterate_dslope g a] at hfg₀
       exact right_ne_zero_of_smul hfg₀
     · have hord : analyticOrderNatAt f a = analyticOrderNatAt g a := by
-        rw [funext hfg, analyticOrderNatAt_fun_smul_of_left_ne_zero]
+        rw [funext hfg, analyticOrderNatAt_fun_smul_eq_right]
         · fun_prop
         · simp [Finset.prod_eq_zero_iff, sub_eq_zero, has]
       rw [hfg, mul_comm, mul_smul, hord, sub_pow_analyticOrderNatAt_smul_iterate_dslope]
