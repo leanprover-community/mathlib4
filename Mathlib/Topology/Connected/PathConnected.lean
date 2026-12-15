@@ -520,7 +520,7 @@ theorem isPathConnected_pathComponent : IsPathConnected (pathComponent x) := by
   rw [← pathComponentIn_univ]
   exact isPathConnected_pathComponentIn (mem_univ x)
 
-lemma IsPathConnected.sUnion {S : Set (Set X)} (hS : S.Nonempty)
+lemma isPathConnected_sUnion {S : Set (Set X)} (hS : S.Nonempty)
     (hS1 : ∀ s ∈ S, IsPathConnected s) (hS2 : (⋂₀ S).Nonempty) :
     IsPathConnected (⋃₀ S) := by
   obtain ⟨x, hx⟩ := hS2
@@ -528,15 +528,15 @@ lemma IsPathConnected.sUnion {S : Set (Set X)} (hS : S.Nonempty)
   obtain ⟨i, hi, hyi⟩ := mem_sUnion.mp hy
   exact (hS1 i hi).joinedIn x (mem_sInter.mp hx i hi) y hyi |>.mono (subset_sUnion_of_mem hi)
 
-lemma IsPathConnected.iUnion {ι : Sort*} [Nonempty ι] (f : ι → Set X)
+lemma isPathConnected_iUnion {ι : Sort*} [Nonempty ι] (f : ι → Set X)
     (hf1 : ∀ i, IsPathConnected (f i)) (hf2 : (⋂ i, f i).Nonempty) :
     IsPathConnected (⋃ i, f i) :=
-  .sUnion (range_nonempty f) (by simpa) (by simpa using hf2)
+  isPathConnected_sUnion (range_nonempty f) (by simpa) (by simpa using hf2)
 
 theorem IsPathConnected.union {U V : Set X} (hU : IsPathConnected U) (hV : IsPathConnected V)
     (hUV : (U ∩ V).Nonempty) : IsPathConnected (U ∪ V) := by
   rw [← sUnion_pair]
-  exact .sUnion (insert_nonempty ..) (by simp_all) (by simpa)
+  exact isPathConnected_sUnion (insert_nonempty ..) (by simp_all) (by simpa)
 
 /-- If a set `W` is path-connected, then it is also path-connected when seen as a set in a smaller
 ambient type `U` (when `U` contains `W`). -/
