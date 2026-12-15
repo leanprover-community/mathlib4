@@ -12,6 +12,9 @@ public import Mathlib.Geometry.Euclidean.Projection
 
 import Mathlib.Analysis.Normed.Affine.Convex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spheres
 

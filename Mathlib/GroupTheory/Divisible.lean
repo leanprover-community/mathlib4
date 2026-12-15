@@ -13,6 +13,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.Data.Rat.Cast.CharZero
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Divisible and rootable groups
 

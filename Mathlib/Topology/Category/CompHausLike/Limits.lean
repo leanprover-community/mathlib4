@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Extensive
 public import Mathlib.Topology.Category.CompHausLike.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Explicit limits and colimits
 

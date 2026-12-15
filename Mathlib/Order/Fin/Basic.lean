@@ -11,6 +11,9 @@ public import Mathlib.Data.Fin.Rev
 public import Mathlib.Order.Heyting.Basic
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Fin n` forms a bounded linear order
 

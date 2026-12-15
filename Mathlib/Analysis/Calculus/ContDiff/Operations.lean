@@ -11,6 +11,9 @@ public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
 
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Higher differentiability of usual operations
 

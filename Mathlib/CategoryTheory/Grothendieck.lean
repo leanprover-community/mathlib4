@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Category.Cat.AsSmall
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Elements
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Grothendieck construction
 

@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free groupoid on a category
 

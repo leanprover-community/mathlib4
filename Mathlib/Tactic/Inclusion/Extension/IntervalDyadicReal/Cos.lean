@@ -99,7 +99,8 @@ The constants are chosen as follows:
   argument and `1` from the factorial), so `p / (2 * ⌊√prec⌋ + 1) + 1` terms bring the remainder
   below `2 ^ (-p)`.
 - `p` adds to `prec` two bits for each doubling, which multiplies an error by at most `4`, and `8`
-  guard bits, so that the result has width at most `2 ^ (-prec)` when `I` is a point.
+  guard bits, so that the resulting interval is at most `2 ^ (-prec)` wider than the true
+  range of `Real.cos I` at either end.
 -/
 @[expose]
 def cos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=

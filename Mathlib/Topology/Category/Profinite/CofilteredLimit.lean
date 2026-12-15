@@ -11,6 +11,9 @@ public import Mathlib.Topology.Category.TopCat.Limits.Konig
 import Mathlib.Topology.Category.TopCat.Limits.Cofiltered
 import Mathlib.Topology.DiscreteQuotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofiltered limits of profinite sets.
 

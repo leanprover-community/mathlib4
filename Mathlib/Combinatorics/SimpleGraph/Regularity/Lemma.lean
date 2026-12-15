@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Increment
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Szemerédi's Regularity Lemma
 
@@ -60,7 +63,7 @@ We currently only prove the equipartition version of SRL.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 public section

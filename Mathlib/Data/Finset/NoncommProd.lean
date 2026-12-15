@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 
 import Mathlib.Data.Fintype.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Products (respectively, sums) over a finset or a multiset.
 

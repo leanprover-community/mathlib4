@@ -8,6 +8,9 @@ module
 public import Mathlib.ModelTheory.DirectLimit
 public import Mathlib.Order.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial Isomorphisms
 
