@@ -330,6 +330,7 @@ public import Mathlib.Tactic.Peel
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.Polynomial.CoeffList
 public import Mathlib.Tactic.Polynomial.Core
+public import Mathlib.Tactic.Polynomial.Parser
 public import Mathlib.Tactic.PolynomialIrred
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.PolynomialIrred.Rabin

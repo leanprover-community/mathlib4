@@ -110,20 +110,18 @@ def CoeffListLit.ofList (l : List ℕ) : CoeffListLit := ⟨l, toExpr l⟩
 coefficients, and their computations use the values `fp` of those coefficients modulo `p`. -/
 variable (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
 
-/-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `quot` is the quotient of
-`g * h - r` by `f` modulo `p`, the coefficients of `g`, `h` and `r` are below `p`, and `g`, `h` and
-`quot` have at most as many coefficients as `f`. -/
-def certifyMul (g h : CoeffListLit) (quot : List ℕ) (r : CoeffListLit) :
-    Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
-      polyMod $p $fQ $(r.lit)) :=
+/-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `gh` is the product of `g` and
+`h`, `quot` is the quotient of `g * h - r` by `f` modulo `p`, the coefficients of `g`, `h` and `r`
+are below `p`, and `g`, `h` and `quot` have at most as many coefficients as `f`. -/
+def certifyMul (g h : Q(List ℕ)) (gh quot : List ℕ) (r : Q(List ℕ)) :
+    Q((polyMod $p $fQ $g) * (polyMod $p $fQ $h) = polyMod $p $fQ $r) :=
   have negQuot := CoeffListLit.ofList (quot.map fun a ↦ (p - a) % p)
-  have c : Q(List ℕ) := toExpr <| (coeffAddSmul 1 (coeffMul g.coeffs h.coeffs)
-    (coeffMul negQuot.coeffs fp)).map (· / p)
+  have c : Q(List ℕ) := toExpr <| (coeffAddSmul 1 gh (coeffMul negQuot.coeffs fp)).map (· / p)
   -- The two sides of the equation that `mulModCheck` tests below have a value at `1` below `b`
   -- (the left side is a sum of two products of polynomials with at most `fp.length` coefficients,
   -- all below `p`, and the right side equals it).
   have b : ℕ := 2 * (fp.length * p) ^ 2
-  have hc : Q(mulModCheck $b $p $fQ $(g.lit) $(h.lit) $(negQuot.lit) $(r.lit) $c = true) :=
+  have hc : Q(mulModCheck $b $p $fQ $g $h $(negQuot.lit) $r $c = true) :=
     reflBoolTrue
   q(polyMod_mul_polyMod_of_mulModCheck $hc)
 
@@ -132,9 +130,10 @@ def certifyMul (g h : CoeffListLit) (quot : List ℕ) (r : CoeffListLit) :
 def evalMul (g h : CoeffListLit) : (r : CoeffListLit) ×
     Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
       polyMod $p $fQ $(r.lit)) :=
-  let (quot, rem) := divModFp p (coeffMul g.coeffs h.coeffs) fp
+  let gh := coeffMul g.coeffs h.coeffs
+  let (quot, rem) := divModFp p gh fp
   have r := CoeffListLit.ofList rem
-  ⟨r, certifyMul p fp fQ g h quot r⟩
+  ⟨r, certifyMul p fp fQ g.lit h.lit gh quot r.lit⟩
 
 /-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
 `polyMod p f g ^ e = polyMod p f r` by repeated squaring. -/

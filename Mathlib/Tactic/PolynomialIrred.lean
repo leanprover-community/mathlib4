@@ -7,6 +7,7 @@ module
 
 public meta import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.Polynomial.Parser
 public import Mathlib.Tactic.PolynomialIrred.Rabin
 
 import Mathlib.Algebra.Polynomial.RingDivision
@@ -84,31 +85,6 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
       that does not divide its leading coefficient"
 
 section CoeffList
-
--- TODO: share this section with `Mathlib.Tactic.RealRootCount` once #46276 lands.
-
-/-- The rational value of `e`, by `norm_num`. -/
-def ratOf (e : Expr) : MetaM ℚ := do
-  let ⟨u, α, e⟩ ← inferTypeQ' e
-  let some q := (← observing? (Mathlib.Meta.NormNum.derive (u := u) (α := α) e)).bind (·.toRat)
-    | throwError "unsupported term{indentExpr e}\nin an explicit polynomial"
-  return q
-
-/-- The coefficients of a polynomial expression, constant term first. -/
-partial def coeffsOf (e : Expr) : MetaM (List ℚ) := do
-  match_expr e with
-  | HAdd.hAdd _ _ _ _ p q => return coeffAddSmul 1 (← coeffsOf p) (← coeffsOf q)
-  | HSub.hSub _ _ _ _ p q => return coeffAddSmul (-1) (← coeffsOf q) (← coeffsOf p)
-  | Neg.neg _ _ p => return coeffAddSmul (-1) (← coeffsOf p) []
-  | HMul.hMul _ _ _ _ p q => return coeffMul (← coeffsOf p) (← coeffsOf q)
-  | HPow.hPow _ _ _ _ p k =>
-    return (List.replicate (← ratOf k).num.toNat (← coeffsOf p)).foldl coeffMul [1]
-  | Polynomial.X _ _ => return [0, 1]
-  | DFunLike.coe _ _ _ _ f c =>
-    match_expr f with
-    | Polynomial.C _ _ => return [← ratOf c]
-    | _ => return [← ratOf e]
-  | _ => return [← ratOf e]
 
 /-- The integer coefficients of the explicit polynomial `f`, constant term first and without
 trailing zeros (`norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers). -/
