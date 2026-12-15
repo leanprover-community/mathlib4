@@ -26,8 +26,8 @@ basic step in the classification of finite Cartan matrices, which removes one le
   being a finite Cartan matrix.
 * `Matrix.IsFiniteCartan.le_one_of_addLeaf_of_mulVec_le`: a constraint on test vectors for a
   finite Cartan matrix obtained by attaching a leaf.
-* `Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le`: a test vector showing that attaching a leaf
-  does not give a finite Cartan matrix.
+* `Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le`: a test vector showing that
+  `addLeaf M k a b` is a finite Cartan matrix only if `a = 0` and `b = 0`.
 -/
 
 open Function Matrix
@@ -38,7 +38,7 @@ namespace CartanMatrix
 
 open Matrix
 
-/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
+/-- Given an `n × n` matrix `M`, this builds an `(n + 1) × (n + 1)` block matrix with `M` in the
 top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
 `1 × n` and `n × 1` blocks, with prescibed non-zero values.
 
@@ -138,10 +138,13 @@ lemma _root_.Matrix.IsFiniteCartan.le_one_of_addLeaf_of_mulVec_le (ha : a ≠ 0)
     rw [this]
     split_ifs at hMx ⊢ <;> lia
 
-lemma _root_.Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le (ha : a ≠ 0) (x : Fin n → ℤ)
+lemma _root_.Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le
+    (hM : (addLeaf M k a b).IsFiniteCartan) (x : Fin n → ℤ)
     (hxk : 2 ≤ x k := by decide)
     (hMx : M *ᵥ x ≤ Pi.single k 1 := by decide) :
-    ¬ (addLeaf M k a b).IsFiniteCartan := fun hM ↦ by
+    a = 0 ∧ b = 0 := by
+  suffices a = 0 from ⟨this, by simpa [this] using hM.zero_comm k.castSucc (Fin.last n)⟩
+  by_contra ha
   have := hM.le_one_of_addLeaf_of_mulVec_le ha x hMx
   lia
 
