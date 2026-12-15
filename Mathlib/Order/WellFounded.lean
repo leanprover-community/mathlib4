@@ -378,7 +378,8 @@ variable [Nonempty α]
 variable (f s) in
 /-- Given a function `f : α → β` and a set `s : Set α`, `Function.argminOn f s` is an element `a`
 of `s` such that `f b < f a` holds for no `b ∈ s`, provided that such an element exists
-(see `Function.HasArgminOn`). Otherwise, it is an arbitrary element of `α`.
+(see `Function.HasArgminOn`). Otherwise, it is an arbitrary element of `s`
+if `s` is nonempty, and an arbitrary element of `α` if `s = ∅`.
 
 If `<` on `β` is well-founded, then such an element exists for any nonempty `s`,
 see `Function.hasArgminOn_iff_nonempty`.
@@ -388,7 +389,8 @@ See also `Set.Finite.exists_minimalFor` and related lemmas for the case when `α
 @[to_dual
 /-- Given a function `f : α → β` and a set `s : Set α`, `Function.argmaxOn f s` is an element `a`
 of `s` such that `f a < f b` holds for no `b ∈ s`, provided that such an element exists
-(see `Function.HasArgmaxOn`). Otherwise, it is an arbitrary element of `α`.
+(see `Function.HasArgmaxOn`). Otherwise, it is an arbitrary element of `s`
+if `s` is nonempty, and an arbitrary element of `α` if `s = ∅`.
 
 If `>` on `β` is well-founded, then such an element exists for any nonempty `s`,
 see `Function.hasArgmaxOn_iff_nonempty`.
@@ -397,7 +399,8 @@ See also `Set.Finite.exists_maximalFor` and related lemmas for the case when `α
 -/]
 noncomputable def argminOn : α :=
   open scoped Classical in
-  if h : HasArgminOn f s then h.choose else Classical.arbitrary α
+  if h : HasArgminOn f s then h.choose
+  else if hs : s.Nonempty then hs.some else Classical.arbitrary α
 
 variable (f) in
 /-- Given a function `f : α → β`, `Function.argmin f` is an element `a` such that `f b < f a`
@@ -423,8 +426,10 @@ theorem HasArgminOn.argminOn_spec (h : HasArgminOn f s) :
   simpa only [argminOn, h, ↓reduceDIte] using h.choose_spec
 
 @[to_dual (attr := simp)]
-theorem argminOn_mem (h : HasArgminOn f s) : argminOn f s ∈ s :=
-  h.argminOn_spec.1
+theorem argminOn_mem (hs : s.Nonempty) : argminOn f s ∈ s := by
+  by_cases h : HasArgminOn f s
+  · exact h.argminOn_spec.1
+  · simpa only [argminOn, h, hs, ↓reduceDIte] using hs.some_mem
 
 @[to_dual not_argmaxOn_lt]
 theorem not_lt_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
@@ -456,7 +461,7 @@ variable [Nonempty α]
 
 @[to_dual]
 theorem minimalFor_argminOn (h : HasArgminOn f s) : MinimalFor (· ∈ s) f (argminOn f s) :=
-  ⟨argminOn_mem h, fun _b hb hle ↦ not_lt_iff_le_imp_ge.mp (not_lt_argminOn h hb) hle⟩
+  ⟨argminOn_mem h.nonempty, fun _b hb hle ↦ not_lt_iff_le_imp_ge.mp (not_lt_argminOn h hb) hle⟩
 
 @[to_dual]
 theorem minimalFor_argmin (h : HasArgminOn f .univ) : MinimalFor (fun _ ↦ True) f (argmin f) :=

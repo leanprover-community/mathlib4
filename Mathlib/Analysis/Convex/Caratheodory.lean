@@ -167,12 +167,12 @@ private theorem hasArgminOn_card :
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_subseteq : ↑(minCardFinsetOfMemConvexHull hx) ⊆ s :=
-  (Function.argminOn_mem (hasArgminOn_card hx)).1
+  (Function.argminOn_mem (hasArgminOn_card hx).nonempty).1
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem mem_minCardFinsetOfMemConvexHull :
     x ∈ convexHull 𝕜 (minCardFinsetOfMemConvexHull hx : Set E) :=
-  (Function.argminOn_mem (hasArgminOn_card hx)).2
+  (Function.argminOn_mem (hasArgminOn_card hx).nonempty).2
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_nonempty : (minCardFinsetOfMemConvexHull hx).Nonempty := by

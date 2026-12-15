@@ -366,7 +366,7 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
     lift t to Finset E using s.finite_toSet.subset hts
     exact ⟨t, ht⟩
   let s := Function.argminOn d {s | IsTranscendenceBasis F ((↑) : s → E)}
-  have hs : s ∈ _ := Function.argminOn_mem Hexists.hasArgminOn
+  have hs : s ∈ _ := Function.argminOn_mem Hexists
   refine ⟨s, hs, fun t ht ↦ not_lt_iff_le_imp_ge.mp fun H ↦ ?_⟩
   have : t.Finite := by
     simp [Set.Finite, ← Cardinal.mk_lt_aleph0_iff, ht.cardinalMk_eq hs, Cardinal.natCast_lt_aleph0]
