@@ -246,7 +246,6 @@ lemma mapsTo_smul_one
 -- TODO Consider defining `Algebra R (p.compatibleMaps p)`, `AlgHom` version of `LinearMap.restrict`
 lemma restrict_smul_one
     {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {p : Submodule R M} (μ : R) :
-    (μ : R) :
     (μ • 1 : Module.End R M).restrict (mapsTo_smul_one μ) = μ • (1 : Module.End R p) :=
   rfl
 
