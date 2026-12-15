@@ -6627,9 +6627,11 @@ public import Mathlib.Order.WithBot
 public import Mathlib.Order.WithBotTop
 public import Mathlib.Order.Zorn
 public import Mathlib.Order.ZornAtoms
+public import Mathlib.Probability.BerryEsseen.Basic
+public import Mathlib.Probability.BerryEsseen.Concentration
 public import Mathlib.Probability.BerryEsseen.Gaussian
 public import Mathlib.Probability.BerryEsseen.SteinSolution
-public import Mathlib.Probability.BerryEsseen.Concentration
+public import Mathlib.Probability.BerryEsseen.SteinTerm
 public import Mathlib.Probability.BorelCantelli
 public import Mathlib.Probability.BrownianMotion.Basic
 public import Mathlib.Probability.BrownianMotion.GaussianProjectiveFamily
