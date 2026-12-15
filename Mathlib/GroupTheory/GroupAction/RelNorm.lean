@@ -147,8 +147,7 @@ theorem coe_relNorm_apply (x : submonoid H M) :
 
 theorem coe_relNorm_eq_pow_of_mem_fixedPoints (x : submonoid H M)
     (hx : (x : M) ∈ fixedPoints G M) : (relNorm H x : M) = (x : M) ^ Fintype.card (G ⧸ H) := by
-  simp [coe_relNorm_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H
-    ⟨(x : M), mem_fixedPoints_of_mem_submonoid x.property⟩ hx]
+  simp [coe_relNorm_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H x hx]
 
 end CommMonoid
 
