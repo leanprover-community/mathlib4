@@ -58,7 +58,7 @@ where the diagram commutes, the action by `R` commutes with everything, and the 
 Typically this is most useful with `B = R` as `Algebra.lsmul R R A : A →ₐ[R] Module.End R M`.
 However this can be used to get the fact that left-multiplication by `A` is right `A`-linear, and
 vice versa, as
-```
+```code lean
 example : A →ₐ[R] Module.End Aᵐᵒᵖ A := Algebra.lsmul R Aᵐᵒᵖ A
 example : Aᵐᵒᵖ →ₐ[R] Module.End A A := Algebra.lsmul R A A
 ```

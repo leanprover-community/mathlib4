@@ -57,7 +57,7 @@ As a result, there are two ways to talk about an `R`-algebra `A` when `A` is a s
 The first approach implies the second via typeclass search; so any lemma stated with the second set
 of arguments will automatically apply to the first set. Typeclass search does not know that the
 second approach implies the first, but this can be shown with:
-```
+```code lean
 example {R A : Type*} [CommSemiring R] [Semiring A]
   [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] : Algebra R A :=
 Algebra.ofModule smul_mul_assoc mul_smul_comm

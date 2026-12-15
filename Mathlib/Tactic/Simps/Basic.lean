@@ -155,11 +155,11 @@ syntax simpsArgsRest := simpsConfig (ppSpace ident)*
 declaration.
 
 Example:
-```
+```code lean
 @[simps] def foo : ℕ × ℤ := (1, 2)
 ```
 derives two `simp` lemmas:
-```
+```code lean
 @[simp] lemma foo_fst : foo.fst = 1
 @[simp] lemma foo_snd : foo.snd = 2
 ```
@@ -174,7 +174,7 @@ derives two `simp` lemmas:
   `{StructureName}.Simps.{projectionName}`. See note "custom simps projection" below.
 
   Example:
-  ```
+  ```code lean
   def Equiv.Simps.invFun (e : α ≃ β) : β → α := e.symm
   @[simps] def Equiv.trans (e₁ : α ≃ β) (e₂ : β ≃ γ) : α ≃ γ :=
   ⟨e₂ ∘ e₁, e₁.symm ∘ e₂.symm⟩
@@ -198,12 +198,12 @@ derives two `simp` lemmas:
     `Simps.Config.notRecursive` to override this behavior.
 
   Example:
-  ```
+  ```code lean
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```
+  ```code lean
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_snd_fst : foo.snd.fst = 3
   @[simp] lemma foo_snd_snd : foo.snd.snd = 4
@@ -215,12 +215,12 @@ derives two `simp` lemmas:
   This will create a lemma of the form `foo.proj1.proj2.proj3 = ...`.
 
   Example:
-  ```
+  ```code lean
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps fst fst_fst snd] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```
+  ```code lean
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_fst_fst : foo.fst.fst = 1
   @[simp] lemma foo_snd : foo.snd = {fst := 3, snd := 4}
@@ -228,13 +228,13 @@ derives two `simp` lemmas:
 * If one of the values is an eta-expanded structure, we will eta-reduce this structure.
 
   Example:
-  ```
+  ```code lean
   structure EquivPlusData (α β) extends α ≃ β where
     data : Bool
   @[simps] def EquivPlusData.rfl {α} : EquivPlusData α α := { Equiv.refl α with data := true }
   ```
   generates the following:
-  ```
+  ```code lean
   @[simp] lemma bar_toEquiv : ∀ {α : Sort*}, bar.toEquiv = Equiv.refl α
   @[simp] lemma bar_data : ∀ {α : Sort*}, bar.data = true
   ```

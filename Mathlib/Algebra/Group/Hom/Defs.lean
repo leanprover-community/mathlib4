@@ -227,7 +227,7 @@ with `mid` priority in order to ensure that they are not tried first.
 
 We do not use `low`, to allow bundled morphisms to unfold themselves with `low` priority such that
 the generic morphism lemmas are applied first. For instance, we might have
-```
+```code lean
 def fooMonoidHom : M →* N where
   toFun := foo; map_one' := sorry; map_mul' := sorry
 
