@@ -25,7 +25,7 @@ namespace Nonneg
 
 lemma image_val [LE M] {s : Set (Nonneg M)} : val '' s = {x : M | ∃ h : 0 ≤ x, ⟨x, h⟩ ∈ s} := by
   ext x
-  simp only [Set.mem_image, Set.mem_ofPred_eq]
+  simp only [Set.mem_image, Set.mem_ofPred]
   exact ⟨by rintro ⟨⟨y, hy⟩, h, rfl⟩; exact ⟨hy, h⟩, fun ⟨h, hs⟩ ↦ ⟨⟨x, h⟩, hs, rfl⟩⟩
 
 section Preorder
