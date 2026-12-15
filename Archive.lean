@@ -9,6 +9,7 @@ public import Archive.Examples.Kuratowski
 public import Archive.Examples.MersennePrimes
 public import Archive.Examples.PropEncodable
 public import Archive.Hairer
+public import Archive.HilbertOctant
 public import Archive.Imo.Imo1959Q1
 public import Archive.Imo.Imo1959Q2
 public import Archive.Imo.Imo1960Q1
