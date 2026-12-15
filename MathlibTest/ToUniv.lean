@@ -147,9 +147,8 @@ run_meta do
   guard <| isPrivateName n
   guard <| !isPrivateName (← realizeGlobalConstNoOverload (mkIdent `pub_univ))
 
-/-! `(attr := ...)` applies attributes to the new declaration only. -/
+/-! `(attr := ...)` applies attributes to both the original and the new declaration. -/
 
-@[to_additive]
 theorem mul_comm_of_mem [Mul X] {s : Set X} (hc : ∀ a ∈ s, ∀ b ∈ s, a * b = b * a) {x y : X}
     (hx : x ∈ s) (hy : y ∈ s) : x * y = y * x :=
   hc x hx y hy
@@ -166,6 +165,20 @@ info: add_comm_of_forall.{u_1} {X : Type u_1} [Add X] (hc : ∀ (a b : X), a + b
 -/
 #guard_msgs (whitespace := lax) in #check add_comm_of_forall
 
+/--
+info: add_comm_of_mem.{u_1} {X : Type u_1} [Add X] {s : Set X} (hc : ∀ (a : X), a ∈ s → ∀ (b : X), b ∈ s → a + b = b + a)
+  {x y : X} (hx : x ∈ s) (hy : y ∈ s) : x + y = y + x
+-/
+#guard_msgs (whitespace := lax) in #check add_comm_of_mem
+
 @[to_univ mul_idem (drop := hx) (attr := simp)]
 theorem mul_idem_of_mem [Mul X] {s : Set X} (h : ∀ x ∈ s, x * x = x) {x : X} (hx : x ∈ s) :
     x * x = x := h x hx
+
+-- Both lemmas are `simp` lemmas.
+open Lean Meta in
+run_meta do
+  let simpThms ← getSimpTheorems
+  for n in [``mul_idem_of_mem, ``mul_idem] do
+    let n ← realizeGlobalConstNoOverload (mkIdent n)
+    unless simpThms.lemmaNames.contains (.decl n) do throwError "{n} is not a simp lemma"

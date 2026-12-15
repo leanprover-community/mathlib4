@@ -67,8 +67,9 @@ with a `Set`-valued argument specialized to `Set.univ`.
   becomes an explicit argument.
 * If the lemma has more than one `Set`-valued argument,
   the arguments to specialize must be given in `(sets := s t ...)`.
-* Attributes for the new lemma can be provided with `(attr := simp, ...)`.
-  Unlike `@[reassoc]`, these attributes are *not* applied to the original lemma.
+* `(attr := simp, to_additive, ...)` applies the given attributes to both the original lemma
+  and the new one (in this order), as in `@[reassoc]`. To tag only the new lemma,
+  use `attribute [...] newName` after the declaration.
 
 The name `newName` is resolved relative to the namespace of the original declaration
 (e.g., `@[to_univ bar]` on `Foo.foo` generates `Foo.bar`); use `_root_.newName` to override this.
@@ -264,6 +265,7 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
           #[{ suggestion := .string text, span? := span }] (ref? := span))
     Term.TermElabM.run' do
       let attrs ← elabOptAttrArg optAttr
+      Term.applyAttributes src attrs
       Term.applyAttributes tgt attrs
       Term.addTermInfo' tgtId (← mkConstWithLevelParams tgt) (isBinder := true)
   return tgt
