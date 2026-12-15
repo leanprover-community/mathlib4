@@ -45,6 +45,120 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
+  # Measure the cost separately. Build always uses the pr pool for PRs.
+  predict:
+    name: Predict PR runner
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Get changed files
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ inputs.pr_branch_ref }}
+        shell: python3 -I {0}
+        run: |
+          import json, os, subprocess
+          from pathlib import Path
+
+          url = f"repos/{os.environ['GITHUB_REPOSITORY']}/compare/master...{os.environ['HEAD_SHA']}?per_page=1"
+          changes = json.loads(subprocess.check_output([
+              "gh", "api", url, "--jq", "[.files[] | [.filename, (.previous_filename // empty)]]"
+          ]))
+          paths = {p for change in changes for p in change}
+          modules = [p for p in paths if p.startswith("Mathlib/") and p.endswith(".lean")]
+
+          # Skip checkout and Lean setup when the paths suffice.
+          if len(changes) >= 300:  # GitHub caps the list at 300 files.
+              prediction = "pr-large (300 or more changed files)"
+          elif config := paths & {"lean-toolchain", "lakefile.lean", "lake-manifest.json"}:
+              prediction = f"pr-large ({min(config)} changed)"
+          elif not modules:
+              prediction = "pr (0 Mathlib modules)"
+          else:
+              Path("modules.json").write_text(json.dumps(modules))
+              prediction = ""
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"prediction={prediction}", file=out)
+
+      - name: Install the workflow's Lean toolchain
+        if: steps.changes.outputs.prediction == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+        shell: bash
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/lean-toolchain?ref=$WORKFLOW_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' > lean-toolchain
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          lean=$("$HOME/.elan/bin/elan" which lean)
+          echo "LEAN=$lean" >> "$GITHUB_ENV"
+
+      - name: Check out PR sources
+        if: steps.changes.outputs.prediction == ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.pr_branch_ref }}
+          path: pr-branch
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true # Only parse import headers with the workflow's Lean.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Mathlib.lean
+            /Mathlib/
+
+      - name: Count affected modules
+        env:
+          PREDICTION: ${{ steps.changes.outputs.prediction }}
+        shell: python3 -I {0}
+        run: |
+          import json, os, subprocess
+          from collections import defaultdict
+          from pathlib import Path
+
+          def module(path):
+              return str(path).removesuffix(".lean").replace("/", ".")
+
+          prediction = os.environ["PREDICTION"]
+          if not prediction:
+              seen = set(map(module, json.loads(Path("modules.json").read_text())))
+              os.chdir("pr-branch")
+              if Path("Mathlib").is_symlink():
+                  raise ValueError("Mathlib must be a directory")
+              files = [Path("Mathlib.lean"), *Path("Mathlib").rglob("*.lean")]
+              if any(p.is_symlink() or "\n" in str(p) or "\r" in str(p) for p in files):
+                  raise ValueError("Unsupported Lean source path")
+              data = subprocess.check_output(
+                  [os.environ["LEAN"], "--deps-json", "--stdin"],
+                  input="\n".join(map(str, files)) + "\n", text=True
+              )
+              importers = defaultdict(set)
+              headers = json.loads(data)["imports"]
+              if len(headers) != len(files):
+                  raise ValueError("Incomplete Lean header scan")
+              for path, header in zip(files, headers):
+                  for dep in header["result"]["imports"]:
+                      importers[dep["module"]].add(module(path))
+
+              pending = list(seen)
+              while pending:
+                  new = importers[pending.pop()] - seen
+                  seen.update(new)
+                  pending.extend(new)
+              runner = "pr-large" if len(seen) >= 2000 else "pr"
+              prediction = f"{runner} ({len(seen)} Mathlib modules)"
+
+          print(f"::notice::Predicted runner: {prediction}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print(f"Predicted runner: {prediction}", file=out)
+
   build:
     name: Build
     runs-on: ${{ inputs.runs_on }}
@@ -153,32 +267,10 @@ jobs:
 
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
-        id: cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
-
-      # Measure on the existing pr runner. Both Bors branches skip prediction.
-      - name: Predict PR runner
-        if: >-
-          steps.cache.outputs.changed_files != '' &&
-          (github.event_name == 'pull_request_target' ||
-           (github.event_name == 'push' && github.ref_type == 'branch' &&
-            github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying'))
-        continue-on-error: true
-        shell: bash
-        env:
-          CHANGED_FILES: ${{ steps.cache.outputs.changed_files }}
-        run: |
-          cd pr-branch
-          # Use the workflow's script and the trusted toolchain. Only parse PR headers.
-          prediction=$(timeout 10s landrun --rox /usr --rw /dev --rox /home/lean/.elan \
-            --rox /home/lean/actions-runner/_work --env PATH -- \
-            python3 -I ../workflow-actions/.github/actions/get-cache/predict.py \
-            "$TRUSTED_LEAN_PREFIX/bin/lean" <<< "$CHANGED_FILES")
-          echo "::notice::$prediction"
-          echo "$prediction" >> "$GITHUB_STEP_SUMMARY"
 
       - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
         id: mk_all

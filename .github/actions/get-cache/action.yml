@@ -13,10 +13,6 @@ inputs:
   cache_bin:
     description: Path to the trusted `cache` binary, relative to `working_directory`.
     required: true
-outputs:
-  changed_files:
-    description: JSON list of paths per changed file, including both names of a rename.
-    value: ${{ steps.resolve.outputs.changed_files }}
 runs:
   using: composite
   steps:
@@ -61,12 +57,9 @@ runs:
 
         # This PR's merge-base with master (+ its commit date), and the cutoff below which
         # snapshots have expired (retention ~14d).
-        # The first page includes the changed files. Reuse them for PR runner prediction.
-        mb_info=$(api "repos/leanprover-community/mathlib4/compare/master...${HEAD_SHA}?per_page=1" \
-          --jq '(.merge_base_commit | "\(.sha) \(.commit.committer.date) ") +
-                ([.files[] | [.filename, (.previous_filename // empty)]] | @json)')
-        read -r mb mb_date changed_files <<< "$mb_info"
-        echo "changed_files=$changed_files" >> "$GITHUB_OUTPUT"
+        mb_info=$(api "repos/leanprover-community/mathlib4/compare/master...${HEAD_SHA}" \
+          --jq '.merge_base_commit | "\(.sha) \(.commit.committer.date)"')
+        read -r mb mb_date <<< "${mb_info}"
         cutoff=$(date -u -d '13 days ago' +%Y-%m-%dT%H:%M:%SZ)
 
         # Prefer the merge-base's snapshot (while still retained), then the newest one
