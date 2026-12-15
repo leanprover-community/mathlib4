@@ -5,21 +5,34 @@ Authors: Ambrose Tang
 -/
 module
 
+public import Mathlib.LinearAlgebra.Matrix.Cartan.AddLeaf
 public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 
 import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 
 /-!
-# Attaching a leaf to `Aₙ`
+# Classification of finite Cartan matrices
 
-If `addLeaf (A n) u a b` is a finite Cartan matrix, it is one of
-`Aₙ₊₁, Bₙ₊₁, Cₙ₊₁, Dₙ₊₁, E₆, E₇, E₈, G₂`. For general `u`, we pass to the submatrix on a few
-indices around `u` and use `decide`.
+The classification removes one index at a time: an indecomposable finite Cartan matrix is obtained
+from a smaller one by attaching a leaf (`CartanMatrix.addLeaf`). This file determines, for each
+Cartan matrix of finite type, which leaves can be attached.
 
 ## Main results
 
 * `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_A`: if `addLeaf (A n) u a b` is a finite Cartan
-  matrix, it has Dynkin type.
+  matrix, it is one of `Aₙ₊₁, Bₙ₊₁, Cₙ₊₁, Dₙ₊₁, E₆, E₇, E₈, G₂` after relabelling.
+* `Matrix.not_isFiniteCartan_addLeaf_F₄`, `Matrix.not_isFiniteCartan_addLeaf_G₂`: no leaf can be
+  attached to `F₄` or `G₂`.
+
+## Implementation notes
+
+For a leaf attached at a general index `u` of `Aₙ`, we pass to the submatrix on a few indices
+around `u`, which is a fixed small matrix, and conclude with `decide`.
+
+## References
+
+* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
+  §11.4
 -/
 
 public section
@@ -69,7 +82,8 @@ private lemma not_isFiniteCartan_addLeaf_A_end_triple {u : Fin n} {a b : ℤ} (h
   simp [Finset.sum_insert, addLeaf_apply_apply, A] at this
   lia
 
-/-- Attaching a leaf to the end of `Aₙ` gives `Aₙ₊₁`, `Bₙ₊₁`, `Cₙ₊₁`, `B₂` or `G₂`. -/
+/-- Attaching a leaf to the end of `Aₙ` gives `Aₙ₊₁`, `Bₙ₊₁` or `Cₙ₊₁` (the last by transposing), or
+`G₂` when `n = 1`. -/
 private lemma hasDynkinType_addLeaf_A_end {u : Fin n} {a b : ℤ} (hu : u.val + 1 = n)
     (ha : a ≠ 0) (h : (addLeaf (A n) u a b).IsFiniteCartan) :
     (addLeaf (A n) u a b).HasDynkinType := by
@@ -185,5 +199,23 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A {u : Fin n} {a b : ℤ}
     · exact (not_isFiniteCartan_addLeaf_A_affine_E8 h5 (by lia) h).elim
   -- containing `E₇⁽¹⁾`
   · exact (not_isFiniteCartan_addLeaf_A_affine_E7 (by lia) h3 h).elim
+
+/-! ### `F₄` and `G₂` -/
+
+-- TODO Upgrade this to `(addLeaf F₄ k a b).IsFiniteCartan ↔ a = 0 ∧ b = 0`
+theorem not_isFiniteCartan_addLeaf_F₄ (k : Fin 4) {a b : ℤ} (ha : a ≠ 0) :
+    ¬ (addLeaf F₄ k a b).IsFiniteCartan := by
+  fin_cases k
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![2, 3, 2, 1]
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![1, 2, 1, 0]
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![0, 2, 2, 1]
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![2, 4, 3, 2]
+
+-- TODO Upgrade this to `(addLeaf G₂ k a b).IsFiniteCartan ↔ a = 0 ∧ b = 0`
+theorem not_isFiniteCartan_addLeaf_G₂ (k : Fin 2) {a b : ℤ} (ha : a ≠ 0) :
+    ¬ (addLeaf G₂ k a b).IsFiniteCartan := by
+  fin_cases k
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![2, 1]
+  · exact not_isFiniteCartan_addLeaf_of_mulVec_le ha ![3, 2]
 
 end Matrix

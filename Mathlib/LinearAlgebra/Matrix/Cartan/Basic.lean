@@ -25,9 +25,6 @@ It also defines the predicate that a matrix is a finite-type Cartan matrix `Matr
 and shows that two distinct indices of such a matrix are joined by at most a triple bond
 (`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
-Finally, it defines `CartanMatrix.addLeaf`, which adds to a matrix indexed by `Fin n` a new index
-joined only to a given index.
-
 ## Main definitions
 
 ### Exceptional types and the E family
@@ -42,9 +39,6 @@ joined only to a given index.
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))
 * `CartanMatrix.D` : The Cartan matrix of type Dₙ (corresponding to so(2n))
-
-### Attaching a leaf
-* `CartanMatrix.addLeaf` : Add a new index joined only to a given index
 
 ## References
 
@@ -820,119 +814,5 @@ lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
   interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
-
-end
-
-/-! ### Attaching a leaf -/
-
-public section
-
-namespace CartanMatrix
-
-open Matrix
-
-/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
-top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
-`1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
-
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
-@[expose] def addLeaf' {ι : Type*} [DecidableEq ι] (M : Matrix ι ι ℤ) (k : ι) (a b : ℤ) :
-    Matrix (ι ⊕ Fin 1) (ι ⊕ Fin 1) ℤ :=
-  fromBlocks M (single k 0 a) (single 0 k b) !![2]
-
-variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
-
-open Fin in
-/-- A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
-
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
-@[expose] def addLeaf :
-    Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
-  .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)
-
-@[simp] lemma addLeaf_castSucc_castSucc (i j : Fin n) :
-    addLeaf M k a b i.castSucc j.castSucc = M i j := by
-  simp [addLeaf]
-
-@[simp] lemma addLeaf_castSucc_last (i : Fin n) :
-    addLeaf M k a b i.castSucc (Fin.last n) = if i = k then a else 0 := by
-  simp [addLeaf, Pi.single_apply]
-
-@[simp] lemma addLeaf_last_castSucc (j : Fin n) :
-    addLeaf M k a b (Fin.last n) j.castSucc = if j = k then b else 0 := by
-  simp [addLeaf, Pi.single_apply]
-
-@[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
-  simp [addLeaf]
-
-lemma addLeaf_apply_apply (i j : Fin (n + 1)) :
-    addLeaf M k a b i j =
-      if hi : (i : ℕ) < n then
-        if hj : (j : ℕ) < n then M ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = k then a else 0
-      else if (j : ℕ) < n then (if (j : ℕ) = k then b else 0) else 2 := by
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [Fin.ext_iff]
-
-lemma reindex_addLeaf'_eq_addLeaf :
-    letI e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv
-    (addLeaf' M k a b).reindex e e = addLeaf M k a b := by
-  ext i j
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-    simp [single_apply, eq_comm, addLeaf']
-
-@[simp]
-lemma addLeaf_transpose : (addLeaf M k a b)ᵀ = addLeaf Mᵀ k b a := by
-  ext i j
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
-
-lemma addLeaf_submatrix (σ : Equiv.Perm (Fin n)) :
-    letI e : Equiv.Perm (Fin <| n + 1) := σ.viaFintypeEmbedding Fin.castSuccEmb
-    addLeaf (M.submatrix σ σ) k a b = (addLeaf M (σ k) a b).submatrix e e := by
-  ext i j
-  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-    simp [σ.injective.eq_iff]
-
-variable {M k a b}
-
-lemma _root_.Matrix.IsGeneralizedCartan.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul
-    (h : (addLeaf M k a b).IsGeneralizedCartan) (ha : a ≠ 0) :
-    a = -1 ∧ b = -1 ∨ 2 ≤ a * b := by
-  replace ha : addLeaf M k a b k.castSucc (Fin.last n) ≠ 0 := by simpa using ha
-  simpa using h.eq_neg_one_and_eq_neg_one_or_two_le_mul ha
-
-lemma _root_.Matrix.IsFiniteCartan.addLeaf_submatrix_of_injective {m : ℕ} {f : Fin m → Fin n}
-    (hf : Injective f) {k : Fin m} (h : (addLeaf M (f k) a b).IsFiniteCartan) :
-    (addLeaf (M.submatrix f f) k a b).IsFiniteCartan := by
-  let g : Fin (m + 1) → Fin (n + 1) := Fin.snoc (Fin.castSucc ∘ f) (Fin.last n)
-  have hg : Injective g :=
-    Fin.snoc_injective_of_injective ((Fin.castSucc_injective n).comp hf) (by simp)
-  have : addLeaf (M.submatrix f f) k a b = (addLeaf M (f k) a b).submatrix g g := by
-    ext i j
-    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [g, hf.eq_iff]
-  rw [this]
-  exact h.submatrix hg
-
-lemma _root_.Matrix.not_isFiniteCartan_addLeaf_of_mulVec_le (ha : a ≠ 0) (x : Fin n → ℤ)
-    (hxk : x k = 2 := by decide)
-    (hx : ∀ i, 0 ≤ x i := by decide)
-    (hMx : ∀ i, (M *ᵥ x) i ≤ if i = k then 1 else 0 := by decide) :
-    ¬ (addLeaf M k a b).IsFiniteCartan := fun h ↦ by
-  have hab : a < 0 ∧ b < 0 := by
-    have := h.pair_apply_apply_mem_set (Fin.castSucc_ne_last k)
-    simp [ha] at this
-    lia
-  suffices (Fin.snoc x 1 : Fin (n + 1) → ℤ) = 0 by simpa using congr_fun this (Fin.last n)
-  refine h.eq_zero_iff_forall.mpr fun i ↦ ?_
-  induction i using Fin.lastCases with
-  | last => simp [mulVec, dotProduct, Fin.sum_univ_castSucc, hxk]; lia
-  | cast i =>
-    have hMx := hMx i
-    have : (addLeaf M k a b *ᵥ Fin.snoc x 1) i.castSucc = (M *ᵥ x) i + if i = k then a else 0 := by
-      simp [mulVec, dotProduct, Fin.sum_univ_castSucc]
-    rw [Fin.snoc_castSucc, this]
-    split_ifs at hMx ⊢ with hi
-    · subst hi; rw [hxk]; lia
-    · simpa using mul_nonpos_of_nonneg_of_nonpos (hx i) hMx
-
-end CartanMatrix
 
 end
