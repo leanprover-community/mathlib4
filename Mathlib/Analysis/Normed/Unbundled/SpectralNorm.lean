@@ -29,7 +29,7 @@ algebraic closure of `ℚ_[p]`, for example.
 
 ## Details
 
-We define the spectral value and the spectral norm. We prove the norm extension theorem ‍\[S. Bosch,
+We define the spectral value and the spectral norm. We prove the norm extension theorem \[S. Bosch,
 U. Güntzer, R. Remmert, _Non-Archimedean Analysis_ (Theorem 3.2.1/2)\]\[bosch-guntzer-remmert\] :
 given a nonarchimedean normed field `K` and an algebraic extension `L/K`, the spectral norm is a
 power-multiplicative `K`-algebra norm on `L` extending the norm on `K`. All `K`-algebra
@@ -74,7 +74,7 @@ _Non-Archimedean Analysis_ (Proposition 3.1.2/1)\]\[bosch-guntzer-remmert\].
 
 ## References
 
-* ‍\[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_\]\[bosch-guntzer-remmert\]
+* \[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_\]\[bosch-guntzer-remmert\]
 
 ## Tags
 
@@ -236,7 +236,7 @@ variable {K : Type*} [NormedField K] {L : Type*} [Field L] [Algebra K L]
 open Nat in
 /--
 The norm of any root of `p` is bounded by the spectral value of `p`. See
-‍\[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
+\[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_
 (Proposition 3.1.2/1(1))\]\[bosch-guntzer-remmert\].
 -/
 theorem norm_root_le_spectralValue {f : AlgebraNorm K L} (hf_pm : IsPowMul f)

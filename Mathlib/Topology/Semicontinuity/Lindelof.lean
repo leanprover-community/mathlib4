@@ -37,7 +37,7 @@ equipped with the order topology.
 
 ## References
 
-* ‍\[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I\]\[bourbaki1974\] (this appendix
+* \[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I\]\[bourbaki1974\] (this appendix
   does not seem to exist in the English translation)
 -/
 
@@ -56,7 +56,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the infimum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-‍\[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3\]\[bourbaki1974\]
+\[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3\]\[bourbaki1974\]
 
 See the module docstring for a discussion of the assumptions on `E`.
 -/
@@ -95,7 +95,7 @@ functions then, assuming that `X` is hereditarily Lindelöf (for example, second
 `s` can in fact be written as the supremum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-‍\[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3\]\[bourbaki1974\]
+\[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3\]\[bourbaki1974\]
 
 See the module docstring for a discussion of the assumptions on `E`.
 -/

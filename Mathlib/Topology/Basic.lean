@@ -25,8 +25,8 @@ https://leanprover-community.github.io/theories/topology.html](https://leanprove
 
 ## References
 
-* ‍\[N. Bourbaki, _General Topology_\]\[bourbaki1966\]
-* ‍\[I. M. James, _Topologies and Uniformities_\]\[james1999\]
+* \[N. Bourbaki, _General Topology_\]\[bourbaki1966\]
+* \[I. M. James, _Topologies and Uniformities_\]\[james1999\]
 
 ## Tags
 

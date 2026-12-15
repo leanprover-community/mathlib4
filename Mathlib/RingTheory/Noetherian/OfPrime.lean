@@ -22,7 +22,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* ‍\[cohen1950\]: _Commutative rings with restricted minimum condition_, I. S. Cohen, Theorem 2
+* \[cohen1950\]: _Commutative rings with restricted minimum condition_, I. S. Cohen, Theorem 2
 -/
 
 public section

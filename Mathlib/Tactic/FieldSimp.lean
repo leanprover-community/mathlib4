@@ -544,7 +544,7 @@ partial def normalize (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type
 
 /--
 Given `x` in a commutative group-with-zero, construct a new expression in the standard form
-‍\*\*\* / \*\*\* (all denominators at the end) which is equal to `x`.
+\*\*\* / \*\*\* (all denominators at the end) which is equal to `x`.
 -/
 def reduceExprQ (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     (iM : Q(CommGroupWithZero $M)) (x : Q($M)) : AtomM (Σ x' : Q($M), Q($x = $x')) := do
@@ -607,7 +607,7 @@ def reduceLtQ (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
 
 /--
 Given `x` in a commutative group-with-zero, construct a new expression in the standard form
-‍\*\*\* / \*\*\* (all denominators at the end) which is equal to `x`.
+\*\*\* / \*\*\* (all denominators at the end) which is equal to `x`.
 -/
 def reduceExpr (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type)) (x : Expr) :
     AtomM Simp.Result := do

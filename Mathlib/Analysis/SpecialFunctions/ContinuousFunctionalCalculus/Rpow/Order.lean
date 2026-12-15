@@ -34,7 +34,7 @@ C⋆-algebra. The proof makes use of the integral representation of `rpow` in
 
 ## References
 
-* ‍\[carlen2010\] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
+* \[carlen2010\] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
   (see Lemma 2.8)
 -/
 

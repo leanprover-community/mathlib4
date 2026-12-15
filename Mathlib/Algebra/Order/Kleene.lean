@@ -39,7 +39,7 @@ Kleene star, such that (informally) `a∗ = 1 + a + a * a + a * a * a + ...`
 
 ## References
 
-* ‍\[D. Kozen, _A completeness theorem for Kleene algebras and the algebra of regular
+* \[D. Kozen, _A completeness theorem for Kleene algebras and the algebra of regular
   events_\]\[kozen1994\]
 * https://planetmath.org/idempotentsemiring
 * https://encyclopediaofmath.org/wiki/Idempotent\_semi-ring

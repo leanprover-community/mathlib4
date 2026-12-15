@@ -55,8 +55,8 @@ special case.
 
 ## References
 
-* ‍\[Behrends, M-structure and the Banach-Stone Theorem\]\[behrends1979\]
-* ‍\[Harmand, Werner, Werner, M-ideals in Banach spaces and Banach
+* \[Behrends, M-structure and the Banach-Stone Theorem\]\[behrends1979\]
+* \[Harmand, Werner, Werner, M-ideals in Banach spaces and Banach
   algebras\]\[harmandwernerwerner1993\]
 
 ## Tags

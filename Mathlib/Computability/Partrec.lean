@@ -29,7 +29,7 @@ least natural number `n` for which `f n = 0`, or diverges if such `n` doesn't ex
 
 ## References
 
-* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+* \[Mario Carneiro, _Formalizing computability theory via partial recursive
   functions_\]\[carneiro2019\]
 -/
 

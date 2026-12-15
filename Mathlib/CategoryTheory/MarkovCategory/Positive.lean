@@ -39,9 +39,9 @@ deterministic process.
 
 ## References
 
-* ‍\[Fritz, _A synthetic approach to Markov kernels, conditional independence
+* \[Fritz, _A synthetic approach to Markov kernels, conditional independence
   and theorems on sufficient statistics_, Def. 11.22\]\[fritz2020\]
-* ‍\[Moss and Perrone, _A category-theoretic proof of the ergodic decomposition
+* \[Moss and Perrone, _A category-theoretic proof of the ergodic decomposition
   theorem_\]\[moss2023\]
 -/
 

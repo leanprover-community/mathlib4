@@ -51,7 +51,7 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## References
 
-* ‍\[carlen2010\] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
+* \[carlen2010\] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
   (see Lemma 2.8)
 -/
 

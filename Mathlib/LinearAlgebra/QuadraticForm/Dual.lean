@@ -129,7 +129,7 @@ set_option backward.defeqAttrib.useBackward true in
 /--
 The isometry sending `(Q.prod <| -Q)` to `(QuadraticForm.dualProd R M)`.
 
-This is `σ` from Proposition 4.8, page 84 of ‍\[_Hermitian K-Theory and Geometric
+This is `σ` from Proposition 4.8, page 84 of \[_Hermitian K-Theory and Geometric
 Applications_\]\[hyman1973\]; though we swap the order of the pairs.
 -/
 @[simps!]

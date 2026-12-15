@@ -87,7 +87,7 @@ See also `WeierstrassCurve.toCharTwoNF` and `WeierstrassCurve.toCharTwoNF_spec`.
 
 ## References
 
-* ‍\[J Silverman, _The Arithmetic of Elliptic Curves_\]\[silverman2009\]
+* \[J Silverman, _The Arithmetic of Elliptic Curves_\]\[silverman2009\]
 
 ## Tags
 

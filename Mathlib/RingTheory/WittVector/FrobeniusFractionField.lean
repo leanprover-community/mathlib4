@@ -30,7 +30,7 @@ polynomial equation in `k`. We must define these as generic polynomials using Wi
 Preliminary work is done in the dependency `RingTheory.WittVector.MulCoeff`
 to isolate the `n+1`st coefficients of `x` and `y` in the `n+1`st coefficient of `x*y`.
 
-This construction is described in Dupuis, Lewis, and Macbeth, ‍\[Formalized functional analysis via
+This construction is described in Dupuis, Lewis, and Macbeth, \[Formalized functional analysis via
 semilinear maps\]\[dupuis-lewis-macbeth2022\]. We approximately follow an approach sketched on
 MathOverflow: [
 https://mathoverflow.net/questions/62468/about-frobenius-of-witt-vectors](https://mathoverflow.net/questions/62468/about-frobenius-of-witt-vectors)

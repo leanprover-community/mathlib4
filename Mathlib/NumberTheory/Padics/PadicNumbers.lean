@@ -56,8 +56,8 @@ Coercions from `ℚ` to `ℚ_[p]` are set up to work with the `norm_cast` tactic
 
 ## References
 
-* ‍\[F. Q. Gouvêa, _p-adic numbers_\]\[gouvea1997\]
-* ‍\[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\]
+* \[F. Q. Gouvêa, _p-adic numbers_\]\[gouvea1997\]
+* \[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\]
 * [https://en.wikipedia.org/wiki/P-adic\_number](https://en.wikipedia.org/wiki/P-adic_number)
 
 ## Tags

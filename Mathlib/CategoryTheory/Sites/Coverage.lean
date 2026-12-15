@@ -48,7 +48,7 @@ All definitions are in the `CategoryTheory` namespace.
 We don't follow any particular reference, but the arguments can probably be distilled from
 the following sources:
 
-* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
+* \[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * [nLab, _Coverage_](https://ncatlab.org/nlab/show/coverage)
 -/
 

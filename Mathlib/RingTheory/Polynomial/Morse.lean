@@ -36,7 +36,7 @@ Such polynomials are called _Morse functions_ in Section 4.4 of \[serre-galois\]
 
 ## References
 
-* ‍\[J. P. Serre, _Topics in Galois Theory_\]\[serre-galois\], Section 4.4
+* \[J. P. Serre, _Topics in Galois Theory_\]\[serre-galois\], Section 4.4
 -/
 
 public section

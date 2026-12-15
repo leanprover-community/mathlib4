@@ -36,7 +36,7 @@ in the proof of the uniformization theorem for accessible categories.
 
 ## References
 
-* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+* \[Adámek, J. and Rosický, J., _Locally presentable and accessible
   categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 

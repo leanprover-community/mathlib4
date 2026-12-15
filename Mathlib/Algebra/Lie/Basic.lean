@@ -47,7 +47,7 @@ are partially unbundled.
 
 ## References
 
-* ‍\[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_\]\[bourbaki1975\]
+* \[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_\]\[bourbaki1975\]
 
 ## Tags
 

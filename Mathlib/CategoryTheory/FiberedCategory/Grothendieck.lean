@@ -22,7 +22,7 @@ category `F(S)`.
 
 ## References
 
-‍\[vistoli2004\] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
+\[vistoli2004\] "Notes on Grothendieck Topologies, Fibered Categories and Descent Theory" by
 Angelo Vistoli
 -/
 

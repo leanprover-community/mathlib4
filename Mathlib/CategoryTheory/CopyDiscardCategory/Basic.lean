@@ -32,9 +32,9 @@ The key axioms ensure tensor products respect the comonoid structure.
 
 ## References
 
-* ‍\[Cho and Jacobs, _Disintegration and Bayesian inversion via string
+* \[Cho and Jacobs, _Disintegration and Bayesian inversion via string
   diagrams_\]\[cho\_jacobs\_2019\]
-* ‍\[Fritz, _A synthetic approach to Markov kernels, conditional independence
+* \[Fritz, _A synthetic approach to Markov kernels, conditional independence
   and theorems on sufficient statistics_\]\[fritz2020\]
 
 ## Tags

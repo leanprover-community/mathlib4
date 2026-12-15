@@ -35,10 +35,10 @@ take a perfectoid field as the input.
 
 ## References
 
-* ‍\[Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps
+* \[Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps
   Local; Construction d'un Anneau de Barsotti-Tate_\]\[fontaine1982certains\]
-* ‍\[Fontaine, _Le corps des périodes p-adiques_\]\[fontaine1994corps\]
-* ‍\[Scholze, _p-adic Hodge theory for rigid-analytic varieties_\]\[scholze2013adic\]
+* \[Fontaine, _Le corps des périodes p-adiques_\]\[fontaine1994corps\]
+* \[Scholze, _p-adic Hodge theory for rigid-analytic varieties_\]\[scholze2013adic\]
 
 ## Tags
 

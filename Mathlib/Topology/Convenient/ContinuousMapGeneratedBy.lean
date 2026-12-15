@@ -20,7 +20,7 @@ the composition `g ∘ f` is continuous.
 
 ## References
 
-* ‍\[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
+* \[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
   categories of (core) compactly generated spaces_\]\[escardo-lawson-simpson-2004\]
 -/
 

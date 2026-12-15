@@ -30,7 +30,7 @@ a denominator `s : S`.
 ## References
 
 * [https://ncatlab.org/nlab/show/Ore+localization](https://ncatlab.org/nlab/show/Ore+localization)
-* ‍\[Zoran Škoda, _Noncommutative localization in noncommutative geometry_\]\[skoda2006\]
+* \[Zoran Škoda, _Noncommutative localization in noncommutative geometry_\]\[skoda2006\]
 
 ## Tags
 

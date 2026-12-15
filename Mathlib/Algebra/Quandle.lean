@@ -32,7 +32,7 @@ algebra on itself, defined by `act x y = Ad (exp x) y`.
 
 Quandles and racks were independently developed by multiple
 mathematicians.  David Joyce introduced quandles in his thesis
-‍\[Joyce1982\] to define an algebraic invariant of knot and link
+\[Joyce1982\] to define an algebraic invariant of knot and link
 complements that is analogous to the fundamental group of the
 exterior, and he showed that the quandle associated to an oriented
 knot is invariant up to orientation-reversed mirror image.  Racks were

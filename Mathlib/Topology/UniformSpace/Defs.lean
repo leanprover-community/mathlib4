@@ -105,8 +105,8 @@ below.
 
 The formalization uses the books:
 
-* ‍\[N. Bourbaki, _General Topology_\]\[bourbaki1966\]
-* ‍\[I. M. James, _Topologies and Uniformities_\]\[james1999\]
+* \[N. Bourbaki, _General Topology_\]\[bourbaki1966\]
+* \[I. M. James, _Topologies and Uniformities_\]\[james1999\]
 
 But it makes a more systematic use of the filter library.
 -/

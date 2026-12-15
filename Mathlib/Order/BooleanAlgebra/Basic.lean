@@ -21,8 +21,8 @@ classes related to Boolean algebras as defined in `Mathlib/Order/BooleanAlgebra/
 
 * [
   https://en.wikipedia.org/wiki/Boolean\_algebra\_(structure)#Generalizations](https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations)
-* ‍\[_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone\]\[Stone1935\]
-* ‍\[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
+* \[_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone\]\[Stone1935\]
+* \[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
 
 ## Tags
 
@@ -40,7 +40,7 @@ variable {α : Type u} {β : Type*} {x y z : α}
 
 Some of the lemmas in this section are from:
 
-* ‍\[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
+* \[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
 * [
   https://ncatlab.org/nlab/show/relative+complement](https://ncatlab.org/nlab/show/relative+complement)
 * [

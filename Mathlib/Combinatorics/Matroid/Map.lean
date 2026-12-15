@@ -93,9 +93,9 @@ For this reason, `Matroid.map` requires injectivity to be well-defined in genera
 
 ## References
 
-* ‍\[E. Aigner-Horev, J. Carmesin, J. Fröhlich, Infinite Matroid Union\]\[aignerhorev2012infinite\]
-* ‍\[H. Perfect, Independence Spaces and Combinatorial Problems\]\[perfect1969matroid\]
-* ‍\[J. Oxley, Matroid Theory\]\[oxley2011\]
+* \[E. Aigner-Horev, J. Carmesin, J. Fröhlich, Infinite Matroid Union\]\[aignerhorev2012infinite\]
+* \[H. Perfect, Independence Spaces and Combinatorial Problems\]\[perfect1969matroid\]
+* \[J. Oxley, Matroid Theory\]\[oxley2011\]
 -/
 
 @[expose] public section

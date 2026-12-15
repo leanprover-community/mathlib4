@@ -36,7 +36,7 @@ The present theory focuses on the univariate case for qpfs
 
 ## References
 
-* ‍\[Jeremy Avigad, Mario M. Carneiro and Simon Hudon, _Data Types as Quotients of Polynomial
+* \[Jeremy Avigad, Mario M. Carneiro and Simon Hudon, _Data Types as Quotients of Polynomial
   Functors_\]\[avigad-carneiro-hudon2019\]
 -/
 

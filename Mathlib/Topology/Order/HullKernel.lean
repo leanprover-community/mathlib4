@@ -47,8 +47,8 @@ primitive spectrum of the lattice of M-ideals of a Banach space.
 
 ## References
 
-* ‍\[Gierz et al, _A Compendium of Continuous Lattices_\]\[GierzEtAl1980\]
-* ‍\[Henriksen et al, _Joincompact spaces, continuous lattices and
+* \[Gierz et al, _A Compendium of Continuous Lattices_\]\[GierzEtAl1980\]
+* \[Henriksen et al, _Joincompact spaces, continuous lattices and
   C⋆-algebras_\]\[henriksen\_et\_al1997\]
 
 ## Tags

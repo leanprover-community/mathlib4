@@ -39,13 +39,13 @@ In this file we show that, for certain choices of a commutative (semi)ring `A` a
 
 ## References
 
-* ‍\[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+* \[P. Berthelot (1974), _Cohomologie cristalline des schémas de
   caractéristique $`p` > 0_\]\[Berthelot-1974\]
-* ‍\[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+* \[P. Berthelot and A. Ogus (1978), _Notes on crystalline
   cohomology_\]\[BerthelotOgus-1978\]
-* ‍\[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+* \[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
   modules_\]\[Roby-1963\]
-* ‍\[N. Roby (1965), _Les algèbres à puissances dividées_\]\[Roby-1965\]
+* \[N. Roby (1965), _Les algèbres à puissances dividées_\]\[Roby-1965\]
 -/
 
 @[expose] public section

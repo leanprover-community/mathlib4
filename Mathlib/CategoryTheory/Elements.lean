@@ -29,7 +29,7 @@ so this is mostly just a more convenient API. We prove the equivalence in
 
 ## References
 
-* ‍\[Emily Riehl, _Category Theory in Context_, Section 2.4\]\[riehl2017\]
+* \[Emily Riehl, _Category Theory in Context_, Section 2.4\]\[riehl2017\]
 * [
   https://en.wikipedia.org/wiki/Category\_of\_elements](https://en.wikipedia.org/wiki/Category_of_elements)
 * [

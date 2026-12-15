@@ -57,7 +57,7 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 ## References
 
 * [https://en.wikipedia.org/wiki/Separation\_axiom](https://en.wikipedia.org/wiki/Separation_axiom)
-* ‍\[Willard's _General Topology_\]\[zbMATH02107988\]
+* \[Willard's _General Topology_\]\[zbMATH02107988\]
 -/
 
 @[expose] public section

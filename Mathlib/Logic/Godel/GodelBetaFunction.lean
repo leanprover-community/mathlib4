@@ -40,7 +40,7 @@ and other key results from the repository https://github.com/iehality/lean4-logi
 
 ## References
 
-* ‍\[R. Kaye, _Models of Peano arithmetic_\]\[kaye1991\]
+* \[R. Kaye, _Models of Peano arithmetic_\]\[kaye1991\]
 * [
   https://en.wikipedia.org/wiki/G%C3%B6del%27s\_%CE%B2\_function](https://en.wikipedia.org/wiki/G%C3%B6del%27s_%CE%B2_function)
 

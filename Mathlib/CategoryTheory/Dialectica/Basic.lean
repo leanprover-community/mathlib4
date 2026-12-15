@@ -32,7 +32,7 @@ Categories](https://github.com/vcvpaiva/DialecticaCategories).
 
 ## References
 
-* ‍\[Valeria de Paiva, The Dialectica Categories.\]\[dialectica1989\]
+* \[Valeria de Paiva, The Dialectica Categories.\]\[dialectica1989\]
   ([pdf](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.pdf))
 -/
 

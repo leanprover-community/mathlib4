@@ -425,7 +425,7 @@ Amem 4 {1, 2, 3} = false
 
 To see the difference with `Emem`, we need a preorder that is not a partial order.
 For example, suppose we compare pairs of numbers using only their first coordinate. Then:
-‍\-- TODO: Verify below example
+\-- TODO: Verify below example
 
 ```
 Emem (0, 1) {(0, 0), (1, 2)} = false
