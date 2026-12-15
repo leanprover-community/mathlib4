@@ -321,7 +321,7 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
 /-- Reindexing rows and columns can only decrease the rank.
 Infinite rank is excluded, because Matrix.rank converts it to 0. -/
 theorem rank_submatrix_le_of_eRank_ne_top [Semiring R]
-    (A : Matrix m n R) (h : A.eRank ≠ ⊤) (r : m₀ → m) (c : n₀ → n) :
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) (h : A.eRank ≠ ⊤) :
     (A.submatrix r c).rank ≤ A.rank := by
   simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) h
 
@@ -329,8 +329,8 @@ theorem rank_submatrix_le_of_eRank_ne_top [Semiring R]
 assuming the matrix has finitely many columns. -/
 theorem rank_submatrix_le_of_finite_width [Semiring R] [StrongRankCondition R] [Finite n]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
-  rank_submatrix_le_of_eRank_ne_top A
-    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width) r c
+  rank_submatrix_le_of_eRank_ne_top A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width
 
 @[deprecated (since := "2026-12-15")] alias rank_submatrix_le := rank_submatrix_le_of_finite_width
 
@@ -338,8 +338,8 @@ theorem rank_submatrix_le_of_finite_width [Semiring R] [StrongRankCondition R] [
 assuming the matrix has finitely many rows. -/
 theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] [Finite m]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
-  rank_submatrix_le_of_eRank_ne_top A
-    (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height) r c
+  rank_submatrix_le_of_eRank_ne_top A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
