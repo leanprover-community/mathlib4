@@ -282,12 +282,12 @@ protected theorem dist_smul (r : ℝ≥0) (x y : E) : dist (r • x) (r • y) =
   simp [smul_def, dist_smul₀]
 
 @[simp]
-protected theorem nndist_smul (r : ℝ≥0) (x y : E) : nndist (r • x) (r • y) = r * nndist x y :=
+protected theorem nnDist_smul (r : ℝ≥0) (x y : E) : nnDist (r • x) (r • y) = r * nnDist x y :=
   NNReal.eq <| NNReal.dist_smul r x y
 
 @[simp]
-protected theorem edist_smul (r : ℝ≥0) (x y : E) : edist (r • x) (r • y) = r * edist x y := by
-  simp only [edist_nndist, NNReal.nndist_smul, ENNReal.coe_mul]
+protected theorem eDist_smul (r : ℝ≥0) (x y : E) : edist (r • x) (r • y) = r * edist x y := by
+  simp [← coe_nnreal_ennreal_nnDist]
 
 end Module
 
