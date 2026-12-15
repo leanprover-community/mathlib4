@@ -200,14 +200,17 @@ lemma analyticOrderAt_congr (hfg : f =ᶠ[𝓝 z₀] g) :
   · rw [analyticOrderAt_of_not_analyticAt hf,
       analyticOrderAt_of_not_analyticAt fun hg ↦ hf <| hg.congr hfg.symm]
 
+lemma HasFPowerSeriesAt.analyticOrderAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
+    (hp : HasFPowerSeriesAt f p z₀) (hp₀ : p ≠ 0) : analyticOrderAt f z₀ = p.order := by
+  rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
+  exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
+    hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
+
 lemma HasFPowerSeriesAt.analyticOrderNatAt_eq_order {p : FormalMultilinearSeries 𝕜 𝕜 E}
     (hp : HasFPowerSeriesAt f p z₀) : analyticOrderNatAt f z₀ = p.order := by
   rcases eq_or_ne p 0 with rfl | hp₀
   · simp [analyticOrderNatAt, analyticOrderAt_congr hp.eventually_eq_zero, ← Pi.zero_def]
-  · suffices analyticOrderAt f z₀ = p.order by simp [this, analyticOrderNatAt]
-    rw [AnalyticAt.analyticOrderAt_eq_natCast ⟨p, hp⟩]
-    exact ⟨(dslope · z₀)^[p.order] f, AnalyticAt.iterate_dslope ⟨p, hp⟩ _ _,
-      hp.iterate_dslope_fslope_ne_zero hp₀, .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
+  · simp [analyticOrderNatAt, hp.analyticOrderAt_eq_order hp₀]
 
 lemma AnalyticAt.iterate_dslope_analyticOrderNatAt_ne_zero (h : AnalyticAt 𝕜 f z₀)
     (h₀ : ¬f =ᶠ[𝓝 z₀] 0) :
