@@ -47,7 +47,7 @@ lemma IsAbelianGalois.tower_top [IsAbelianGalois K M] :
       (mul_comm (x.restrictScalars K) (y.restrictScalars K)) }
 
 variable {K L M} in
-omit [IsScalarTower K L M] [Algebra L M] in
+omit [Algebra L M] in
 lemma IsAbelianGalois.of_algHom (f : L →ₐ[K] M) [IsAbelianGalois K M] :
     IsAbelianGalois K L :=
   letI := f.toRingHom.toAlgebra

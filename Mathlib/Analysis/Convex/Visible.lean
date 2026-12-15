@@ -41,7 +41,6 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsOrderedRing 𝕜]
   [AddCommGroup V] [Module 𝕜 V] [AddTorsor V P]
   {s t : Set P} {x y z : P}
 
-omit [IsOrderedRing 𝕜] in
 variable (𝕜) in
 /-- Two points are visible to each other through a set if no point of that set lies strictly
 between them.

@@ -698,8 +698,6 @@ instance : IsCyclotomicExtension {0} K (CyclotomicField 0 K) where
       simp [← LinearEquiv.finrank_eq e, finrank_self]
     simp [Subalgebra.bot_eq_top_iff_finrank_eq_one.mpr finrank]
 
-omit [NeZero n]
-
 instance [CharZero K] : IsCyclotomicExtension {n} K (CyclotomicField n K) :=
   match n with
   | 0 => inferInstance

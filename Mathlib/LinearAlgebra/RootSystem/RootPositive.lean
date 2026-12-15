@@ -107,7 +107,7 @@ variable {P : RootPairing ι R M N} [P.IsValuedIn S] (B : P.RootPositiveForm S) 
 
 namespace RootPositiveForm
 
-omit [Module S M] [IsScalarTower S R M] in
+omit [Module S M] in
 lemma form_apply_root_ne_zero (i : ι) :
     B.form (P.root i) (P.root i) ≠ 0 := by
   obtain ⟨s, hs, hs'⟩ := B.exists_pos_eq i
@@ -121,7 +121,7 @@ lemma form_apply_root_ne_zero (i : ι) :
   ne_zero := B.form_apply_root_ne_zero
   isOrthogonal_reflection := B.isOrthogonal_reflection
 
-omit [Module S M] [IsScalarTower S R M] in
+omit [Module S M] in
 lemma two_mul_apply_root_root :
     2 * B.form (P.root i) (P.root j) = P.pairing i j * B.form (P.root j) (P.root j) :=
   B.toInvariantForm.two_mul_apply_root_root i j

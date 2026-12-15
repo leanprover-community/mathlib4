@@ -348,7 +348,6 @@ include hpb in
 lemma isPullback : IsPullback (pullbackCone f g pb).fst (pullbackCone f g pb).snd f g :=
   ⟨⟨pullbackCone_condition f g pb⟩, ⟨isLimitPullbackCone f g pb hpb⟩⟩
 
-omit pb
 variable [HasPullbacks C]
 
 instance : HasPullback f g :=
