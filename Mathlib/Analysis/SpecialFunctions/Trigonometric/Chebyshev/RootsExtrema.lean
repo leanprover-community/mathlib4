@@ -66,6 +66,25 @@ theorem one_lt_eval_T_real {n : ℤ} (hn : n ≠ 0) {x : ℝ} (hx : 1 < x) :
   rw [← cosh_arcosh (le_of_lt hx), T_real_cosh, one_lt_cosh, mul_ne_zero_iff]
   exact ⟨by norm_cast, by assumption⟩
 
+/-- The Chebyshev polynomial `T n` is monotone on `[1, ∞)`. -/
+theorem monotoneOn_eval_T_real (n : ℤ) : MonotoneOn (fun x ↦ (T ℝ n).eval x) (Set.Ici 1) := by
+  intro x hx y hy hxy
+  dsimp only
+  rw [← cosh_arcosh hx, ← cosh_arcosh hy, T_real_cosh, T_real_cosh, cosh_le_cosh, abs_mul,
+    abs_mul, abs_of_nonneg (arcosh_nonneg hx), abs_of_nonneg (arcosh_nonneg hy)]
+  gcongr
+  exact (arcosh_le_arcosh (by grind) (by grind)).mpr hxy
+
+/-- For `n ≠ 0`, the Chebyshev polynomial `T n` is strictly monotone on `[1, ∞)`. -/
+theorem strictMonoOn_eval_T_real {n : ℤ} (hn : n ≠ 0) :
+    StrictMonoOn (fun x ↦ (T ℝ n).eval x) (Set.Ici 1) := by
+  intro x hx y hy hxy
+  dsimp only
+  rw [← cosh_arcosh hx, ← cosh_arcosh hy, T_real_cosh, T_real_cosh, cosh_lt_cosh, abs_mul,
+    abs_mul, abs_of_nonneg (arcosh_nonneg hx), abs_of_nonneg (arcosh_nonneg hy)]
+  exact mul_lt_mul_of_pos_left ((arcosh_lt_arcosh (by grind) (by grind)).mpr hxy)
+    (abs_pos.mpr (Int.cast_ne_zero.mpr hn))
+
 theorem one_le_negOnePow_mul_eval_T_real (n : ℤ) {x : ℝ} (hx : x ≤ -1) :
     1 ≤ n.negOnePow * (T ℝ n).eval x := by
   rw [← neg_neg x, T_eval_neg]
