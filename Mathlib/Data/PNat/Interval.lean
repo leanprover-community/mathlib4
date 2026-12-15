@@ -30,59 +30,59 @@ variable (a b : ℕ+)
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ+ :=
   (Positive.orderIsoIoi (M := ℕ)).locallyFiniteOrder
 
-theorem map_coe_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
+theorem map_val_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Icc, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem map_coe_Ico : (Ico a b).map ⟨(↑), coe_injective⟩ = Ico (a : ℕ) b := by
+theorem map_val_Ico : (Ico a b).map ⟨(↑), coe_injective⟩ = Ico (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ico, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans_le hn.left⟩, hn, rfl⟩⟩
 
-theorem map_coe_Ioc : (Ioc a b).map ⟨(↑), coe_injective⟩ = Ioc (a : ℕ) b := by
+theorem map_val_Ioc : (Ioc a b).map ⟨(↑), coe_injective⟩ = Ioc (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ioc, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem map_coe_Ioo : (Ioo a b).map ⟨(↑), coe_injective⟩ = Ioo (a : ℕ) b := by
+theorem map_val_Ioo : (Ioo a b).map ⟨(↑), coe_injective⟩ = Ioo (a : ℕ) b := by
   ext n
   simp only [mem_map, mem_Ioo, Embedding.coeFn_mk]
   refine ⟨fun ⟨x, hx, hxn⟩ ↦ hxn ▸ hx, fun hn ↦ ⟨⟨n, a.pos.trans hn.left⟩, hn, rfl⟩⟩
 
-theorem map_coe_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ) b :=
-  map_coe_Icc _ _
+theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ) b :=
+  map_val_Icc _ _
 
-@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Icc := map_coe_Icc
-@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ico := map_coe_Ico
-@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_coe_Ioc
-@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_coe_Ioo
-@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_coe_uIcc
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Icc := map_val_Icc
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ico := map_val_Ico
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_val_Ioc
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
+@[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Icc : #(Icc a b) = b + 1 - a := by
-  rw [← Nat.card_Icc, ← map_coe_Icc, card_map]
+  rw [← Nat.card_Icc, ← map_val_Icc, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ico : #(Ico a b) = b - a := by
-  rw [← Nat.card_Ico, ← map_coe_Ico, card_map]
+  rw [← Nat.card_Ico, ← map_val_Ico, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioc : #(Ioc a b) = b - a := by
-  rw [← Nat.card_Ioc, ← map_coe_Ioc, card_map]
+  rw [← Nat.card_Ioc, ← map_val_Ioc, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_Ioo : #(Ioo a b) = b - a - 1 := by
-  rw [← Nat.card_Ioo, ← map_coe_Ioo, card_map]
+  rw [← Nat.card_Ioo, ← map_val_Ioo, card_map]
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem card_uIcc : #(uIcc a b) = (b - a : ℤ).natAbs + 1 := by
-  rw [← Nat.card_uIcc, ← map_coe_uIcc, card_map]
+  rw [← Nat.card_uIcc, ← map_val_uIcc, card_map]
 
 theorem card_fintype_Icc : Fintype.card (Set.Icc a b) = b + 1 - a := by
   rw [← card_Icc, Fintype.card_ofFinset]

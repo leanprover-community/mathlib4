@@ -5,8 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Logic.Function.Defs
-public import Mathlib.Tactic.Ext
+public import Mathlib.Init
 
 /-!
 # The type of positive elements
@@ -17,7 +16,6 @@ public import Mathlib.Tactic.Ext
 variable {α : Type*}
 
 /-- The type of positive elements of `α`. -/
-@[ext]
 structure Positive (α : Type*) [Zero α] [LT α] where
   /-- The underlying element. -/
   val : α
@@ -37,10 +35,12 @@ instance : CoeOut (Positive α) α := ⟨val⟩
 
 @[simp] lemma mk_val (a : Positive α) : (⟨a.val, a.val_pos⟩ : Positive α) = a := rfl
 
-lemma val_injective : Function.Injective (val : Positive α → α) := fun _ _ ↦ Positive.ext
-
 @[simp, norm_cast] lemma val_inj : (a : α) = b ↔ a = b :=
-  ⟨fun h ↦ val_injective h, congrArg val⟩
+  ⟨fun h ↦ by cases a; cases b; cases h; rfl, congrArg val⟩
+
+protected lemma ext {a b : Positive α} (val : a.val = b.val) : a = b := val_inj.mp val
+
+protected lemma ext_iff : a = b ↔ a.val = b.val := val_inj.symm
 
 @[norm_cast] lemma val_ne_val : (a : α) ≠ b ↔ a ≠ b := not_congr val_inj
 

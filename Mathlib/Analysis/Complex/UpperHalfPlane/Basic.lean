@@ -5,7 +5,7 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Basic
+public import Mathlib.Algebra.Order.Positive.Ring
 public import Mathlib.Analysis.Complex.Basic
 
 set_option doc.verso true

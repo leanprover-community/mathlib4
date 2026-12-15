@@ -1,14 +1,19 @@
 /-
-Copyright (c) 2026 Jireh Loreaux. All rights reserved.
+Copyright (c) 2022 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Jireh Loreaux
+Authors: Yury Kudryashov, Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Basic
+public import Mathlib.Algebra.Order.Positive.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-# Group structure on the type of positive elements
+# Algebraic structures on the set of positive numbers
+
+In this file we prove that the set of positive elements of an ordered group with zero is a group.
 -/
 
 @[expose] public section

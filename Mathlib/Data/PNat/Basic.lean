@@ -6,7 +6,7 @@ Authors: Mario Carneiro, Ralf Stephan, Neil Strickland, Ruben Van de Velde
 module
 
 public import Mathlib.Algebra.Order.Positive.Lattice
-public import Mathlib.Algebra.Order.Positive.Monoid
+public import Mathlib.Algebra.Order.Positive.Ring
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Basic

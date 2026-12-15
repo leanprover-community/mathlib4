@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Defs
+public import Mathlib.Algebra.Order.Positive.Basic
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Lift
 

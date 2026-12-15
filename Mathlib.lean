@@ -1128,13 +1128,14 @@ public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.Algebra.Order.PUnit
 public import Mathlib.Algebra.Order.Pi
+public import Mathlib.Algebra.Order.Positive.Add
 public import Mathlib.Algebra.Order.Positive.Basic
 public import Mathlib.Algebra.Order.Positive.Defs
 public import Mathlib.Algebra.Order.Positive.Field
 public import Mathlib.Algebra.Order.Positive.Interval
 public import Mathlib.Algebra.Order.Positive.Lattice
-public import Mathlib.Algebra.Order.Positive.Monoid
 public import Mathlib.Algebra.Order.Positive.Order
+public import Mathlib.Algebra.Order.Positive.Ring
 public import Mathlib.Algebra.Order.Quantale
 public import Mathlib.Algebra.Order.Rearrangement
 public import Mathlib.Algebra.Order.Ring.Abs

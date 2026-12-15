@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Defs
+public import Mathlib.Algebra.Order.Positive.Basic
 public import Mathlib.Topology.Constructions
 
 /-!
@@ -28,12 +28,12 @@ lemma isInducing_val : IsInducing (val : Positive M → M) := ⟨rfl⟩
 @[fun_prop]
 lemma isEmbedding_val : IsEmbedding (val : Positive M → M) := ⟨isInducing_val, val_injective⟩
 
-@[continuity, fun_prop]
+@[fun_prop]
 lemma continuous_val : Continuous (val : Positive M → M) := isInducing_val.continuous
 
 end Positive
 
-@[continuity, fun_prop]
+@[fun_prop]
 lemma Continuous.positiveMk {X : Type*} [TopologicalSpace X] {f : X → M} (hf : Continuous f)
     (hf₀ : ∀ x, 0 < f x) : Continuous fun x ↦ (⟨f x, hf₀ x⟩ : Positive M) :=
   Positive.isInducing_val.continuous_iff.mpr hf
