@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Frames, completely distributive lattices and complete Boolean algebras
 
@@ -44,7 +47,8 @@ distributive lattice.
 ## References
 
 * [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra III_]
+
 -/
 
 @[expose] public section
@@ -668,7 +672,7 @@ end CompleteBooleanAlgebra
 A complete atomic Boolean algebra is a complete Boolean algebra
 that is also completely distributive.
 
-We take iSup_iInf_eq as the definition here,
+We take `iSup_iInf_eq` as the definition here,
 and prove later on that this implies atomicity.
 -/
 -- We do not directly extend `CompletelyDistribLattice` to avoid having the `hnot` field

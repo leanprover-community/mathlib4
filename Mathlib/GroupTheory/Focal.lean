@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Transfer
 
 import Mathlib.GroupTheory.Abelianization.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Focal Subgroup Theorem
 
@@ -33,7 +36,8 @@ This file defines the focal subgroup and proves the Focal Subgroup Theorem.
 
 ## References
 
-* [D. Gorenstein, _Finite Groups_][Gorenstein1968]
+* {cite "Gorenstein1968"}[D. Gorenstein, _Finite Groups_]
+
 -/
 
 @[expose] public section
@@ -85,8 +89,8 @@ lemma focalSubgroup_le : focalSubgroup H ≤ H := by
 theorem map_focalSubgroupOf : H.focalSubgroupOf.map H.subtype = H.focalSubgroup :=
   map_subgroupOf_eq_of_le H.focalSubgroup_le
 
-/-- Lemma: H* is a normal subgroup of H. -/
-@[to_additive /-- Lemma: H* is a normal subgroup of H. -/]
+/-- Lemma: `H*` is a normal subgroup of H. -/
+@[to_additive /-- Lemma: `H*` is a normal subgroup of H. -/]
 instance : Normal (focalSubgroupOf H) := by
   rw [focalSubgroupOf_def, normal_subgroupOf_iff (focalSubgroup_le H)]
   intro n g hn hg

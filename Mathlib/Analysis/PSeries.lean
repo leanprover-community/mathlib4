@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SumOverResidueClass
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence of `p`-series
 
@@ -42,9 +45,10 @@ partial sums of the other series.
 /--
 A sequence `u` has the property that its ratio of successive differences is bounded
 when there is a positive real number `C` such that, for all n ∈ ℕ,
-(u (n + 2) - u (n + 1)) ≤ C * (u (n + 1) - u n)
+`(u (n + 2) - u (n + 1)) ≤ C * (u (n + 1) - u n)`
 -/
-def SuccDiffBounded (C : ℕ) (u : ℕ → ℕ) : Prop :=
+def SuccDiffBounded
+ (C : ℕ) (u : ℕ → ℕ) : Prop :=
   ∀ n : ℕ, u (n + 2) - u (n + 1) ≤ C • (u (n + 1) - u n)
 
 namespace Finset

@@ -10,6 +10,9 @@ public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `abel` tactic
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.RingTheory.Localization.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localized Module
 
@@ -51,8 +54,9 @@ variable (T : Type*) [CommSemiring T] [Algebra R T] [IsLocalization S T]
 variable (T' : Type*) [CommSemiring T'] [Algebra R T'] [IsLocalization S T']
 
 /-- The equivalence relation on `M × S` where `(m1, s1) ≈ (m2, s2)` if and only if
-for some (u : S), u * (s2 • m1 - s1 • m2) = 0 -/
-def r (a b : M × S) : Prop :=
+for some `(u : S)`, `u * (s2 • m1 - s1 • m2) = 0` -/
+def r (a b
+ : M × S) : Prop :=
   ∃ u : S, u • b.2 • a.1 = u • a.2 • b.1
 
 lemma oreEqv_eq_r : (OreLocalization.oreEqv S M).r = r S M := by
@@ -156,7 +160,7 @@ theorem mk_neg {M : Type*} [AddCommGroup M] [Module R M] {m : M} {s : S} :
 The multiplication on the localized module.
 Note that this gives a diamond with the instance on `R[S⁻¹]` (which does not require commutativity),
 but is defeq to it under `with_reducible_and_instances`.
-See https://github.com/leanprover-community/mathlib4/pull/25671 for an approach to generalize this
+See {url}`https://github.com/leanprover-community/mathlib4/pull/25671` for an approach to generalize this
 but it requires right `R` actions on `R`-algebras.
 -/
 protected def mul {A : Type*} [Semiring A] [Algebra R A] {S : Submonoid R}

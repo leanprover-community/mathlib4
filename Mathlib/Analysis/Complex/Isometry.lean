@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
 
 import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isometries of the Complex Plane
 
@@ -23,7 +26,8 @@ The proof involves:
 The proof of `linear_isometry_complex_aux` is separated in the following parts:
 1. show that the real parts match up: `LinearIsometry.re_apply_eq_re`
 2. show that I maps to either I or -I
-3. every z is a linear combination of a + b * I
+3. every z is a linear combination of `a + b * I`
+
 
 ## References
 

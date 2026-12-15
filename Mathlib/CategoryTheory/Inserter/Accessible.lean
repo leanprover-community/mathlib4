@@ -15,6 +15,9 @@ import Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc
 import Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Inserter categories are accessible
 
 In this file, we show that categories of inserters are accessible in good situations.
@@ -26,12 +29,12 @@ that `F` and `G` preserve `Λ`-indexed colimits, we show that the category `Inse
 is κ-accessible and that its κ-presentable objects are exactly objects `E : Inserter F G` such that
 `E.obj` is a κ-presentable object of `K`.
 
-This is [L. Positselski, *Notes On Limits of Accessible Categories*, Theorem 4.1][positselski2024].
+This is {cite "positselski2024"}[Positselski 2024], Theorem 4.1.
 We follow the proof from this reference.
 
 ## References
 
-- [L. Positselski, *Notes On Limits of Accessible Categories*][positselski2024]
+- {cite "positselski2024"}[L. Positselski, _Notes On Limits of Accessible Categories_]
 
 ## TODOs
 
@@ -142,7 +145,7 @@ local macro "iio% " i:term:max j:term:max : term => `((⟨$i, by valid⟩ : Set.
 local macro "iic% " i:term:max j:term:max : term => `((⟨$i, by valid⟩ : Set.Iic $j))
 
 /-- A structure that partially encodes the chain to be constructed for the proof of
-Lemma 4.5 from [positselski2024], with its requirements.
+Lemma 4.5 from {cite "positselski2024"}[Positselski 2024], with its requirements.
 
 Given an inserter `F(E) ⟶ G(E)`, a regular cardinal κ and an element `i` in a `SuccOrder Λ`,
 the structure `PartialChainUpTo κ Λ E j` encodes the data of a
@@ -190,7 +193,7 @@ structure PartialChainUpTo (Λ : Type*) [Preorder Λ] [SuccOrder Λ]
   /-- A functorial assignment `j ↦ ξⱼ` (for `j ≤ i`) of κ-presentable objects of `K`
   equipped with a structure map to the underlying object of the inserter `E`. -/
   ξ : Set.Iic i ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj
-  /-- A structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξₖ) for all `j < k ≤ i`. -/
+  /-- A structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξₖ)` for all `j < k ≤ i`. -/
   ψ (j k : Λ) (hj : j < k := by valid) (hk : k ≤ i := by valid) :
     F.obj (ξ.obj (iic% j i)).left.obj ⟶ G.obj (ξ.obj (iic% k i)).left.obj
   sq₁ (j : Λ) (hj : j < i := by valid) :
@@ -811,7 +814,7 @@ a functor out of Λ. This is similar to the construction `ISeg.ξ`: the value at
 (recall that `Sᵢ` is a `PartialChainUpTo κ Λ E i`).
 
 Functors constructed this way are going to be the chains that we use for the proof of
-[positselski2024], 4.5. -/
+{cite "positselski2024"}[Positselski 2024], 4.5. -/
 @[implicit_reducible]
 def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj where
   obj := S.ξ
@@ -832,7 +835,8 @@ def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj whe
 
 /-- Given, `S : Seg κ Λ E` and `u < v`,
 this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
-(recall that `S.ξ u is `Sᵥ.ξ u` for all `u ≤ v`). -/
+(recall that `S.ξ u` is `Sᵥ.ξ u`
+ for all `u ≤ v`). -/
 def ψ (u v : Λ) (huv : u < v := by valid) :
     F.obj (S.functor.obj u).left.obj ⟶ G.obj (S.functor.obj v).left.obj :=
   F.map (S.ξObjIso u v huv.le).hom.left.hom ≫
@@ -1086,7 +1090,7 @@ G(T) ------------> G(U) --> F(E)
 ```
 where `U` is κ-presentable.
 
-This is Lemma 4.5 in [positselski2024]
+This is Lemma 4.5 in {cite "positselski2024"}[Positselski 2024]
 -/
 lemma exists_Δ_of_pentagon
     [IsCardinalAccessibleCategory K κ]
