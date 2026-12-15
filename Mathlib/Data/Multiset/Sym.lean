@@ -81,18 +81,8 @@ protected theorem Nodup.sym2 {m : Multiset α} (h : m.Nodup) : m.sym2.Nodup :=
 /-- If `x` occurs `n` times in `m`, then `s(x, x)` occurs `Nat.choose (n + 1) 2` times in `m.sym2`.
 Each occurrence of `x` can be paired with itself. -/
 theorem count_mk_self_sym2 [DecidableEq α] (m : Multiset α) (x : α) :
-    count s(x, x) m.sym2 = Nat.choose (count x m + 1) 2 := by
-  induction m using Multiset.induction_on with
-  | empty => rfl
-  | cons a s ih =>
-    rw [sym2_cons, count_cons]
-    obtain rfl | hxa := eq_or_ne x a
-    · simp only [map_cons, cons_add, count_cons_self, count_add, ↓reduceIte, ih]
-      have : count s(x, x) (map (s(x, ·)) s) = count x s :=
-        count_map_eq_count' (Sym2.mkEmbedding x) s (Sym2.mkEmbedding x).injective x
-      rw [this, Nat.choose_succ_succ' (count x s + 1) 1, Nat.choose_one_right]
-      grind
-    · aesop
+    count s(x, x) m.sym2 = Nat.choose (count x m + 1) 2 :=
+  m.inductionOn fun xs ↦ by simp [List.count_mk_self_sym2]
 
 open scoped List in
 @[simp, mono]

@@ -201,6 +201,19 @@ theorem length_sym2 {xs : List α} : xs.sym2.length = Nat.choose (xs.length + 1)
     rw [List.sym2, length_append, length_map, length_cons,
         Nat.choose_succ_succ, ← ih, Nat.choose_one_right]
 
+/-- If `x` occurs `n` times in `xs`, then `s(x, x)` occurs `Nat.choose (n + 1) 2` times in
+`xs.sym2`. Each occurrence of `x` can be paired with itself. -/
+theorem count_mk_self_sym2 [DecidableEq α] (xs : List α) (x : α) :
+    xs.sym2.count s(x, x) = Nat.choose (xs.count x + 1) 2 := by
+  induction xs with
+  | nil => rfl
+  | cons y xs ih =>
+    rw [List.sym2, count_append]
+    obtain rfl | hyx := eq_or_ne y x
+    · rw [count_map_of_injective _ (s(y, ·)) (Sym2.mkEmbedding y).injective, count_cons_self,
+        Nat.choose_succ_succ, ← ih, Nat.choose_one_right]
+    · simp [count_eq_zero, hyx, ih]
+
 end Sym2
 
 section Sym
