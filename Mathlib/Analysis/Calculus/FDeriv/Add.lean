@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive operations on derivatives
 
@@ -45,7 +48,7 @@ variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 variable {R : Type*} [Monoid R] [DistribMulAction R F] [SMulCommClass 𝕜 R F]
   [ContinuousConstSMul R F]
 
-/-! ### Derivative of a function multiplied by a constant -/
+/-! ## Derivative of a function multiplied by a constant -/
 
 @[to_fun]
 theorem HasFDerivAtFilter.const_smul (h : HasFDerivAtFilter f f' L) (c : R) :
@@ -99,15 +102,11 @@ lemma differentiableAt_smul_iff (c : R) [Invertible c] :
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
-theorem fderivWithin_fun_const_smul (hxs : UniqueDiffWithinAt 𝕜 s x)
-    (h : DifferentiableWithinAt 𝕜 f s x) (c : R) :
-    fderivWithin 𝕜 (fun y => c • f y) s x = c • fderivWithin 𝕜 f s x :=
-  (h.hasFDerivWithinAt.const_smul c).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_const_smul]
 theorem fderivWithin_const_smul (hxs : UniqueDiffWithinAt 𝕜 s x)
     (h : DifferentiableWithinAt 𝕜 f s x) (c : R) :
     fderivWithin 𝕜 (c • f) s x = c • fderivWithin 𝕜 f s x :=
-  fderivWithin_fun_const_smul hxs h c
+  (h.hasFDerivWithinAt.const_smul c).fderivWithin hxs
 
 /-- A version of `fderivWithin_const_smul` without differentiability hypothesis:
 in return, the constant `c` must be invertible, i.e. if `R` is a field. -/
@@ -122,10 +121,7 @@ theorem fderivWithin_const_smul_of_invertible (c : R) [Invertible c]
     simp [fderivWithin_zero_of_not_differentiableWithinAt h,
       fderivWithin_zero_of_not_differentiableWithinAt this]
 
-theorem fderiv_fun_const_smul (h : DifferentiableAt 𝕜 f x) (c : R) :
-    fderiv 𝕜 (fun y => c • f y) x = c • fderiv 𝕜 f x :=
-  (h.hasFDerivAt.const_smul c).fderiv
-
+@[to_fun fderiv_fun_const_smul]
 theorem fderiv_const_smul (h : DifferentiableAt 𝕜 f x) (c : R) :
     fderiv 𝕜 (c • f) x = c • fderiv 𝕜 f x :=
   (h.hasFDerivAt.const_smul c).fderiv
@@ -145,11 +141,13 @@ variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [Continuous
 variable {R : Type*} [DivisionSemiring R] [Module R F] [SMulCommClass 𝕜 R F]
   [ContinuousConstSMul R F] [T2Space F]
 
-/-- Special case of `fderivWithin_const_smul_of_invertible` over a division semiring: any constant
+/--
+Special case of `fderivWithin_const_smul_of_invertible` over a division semiring: any constant
 is allowed.
 
 TODO: This would work for scalars in a `GroupWithZero` if we had a `DistribMulActionWithZero`
-typeclass. -/
+typeclass.
+-/
 lemma fderivWithin_const_smul_field (c : R) (hs : UniqueDiffWithinAt 𝕜 s x) :
     fderivWithin 𝕜 (c • f) s x = c • fderivWithin 𝕜 f s x := by
   obtain (rfl | ha) := eq_or_ne c 0
@@ -167,7 +165,8 @@ lemma fderivWithin_const_smul_field' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} 
 allowed.
 
 TODO: This would work for scalars in a `GroupWithZero` if we had a `DistribMulActionWithZero`
-typeclass. -/
+typeclass.
+-/
 lemma fderiv_const_smul_field (c : R) : fderiv 𝕜 (c • f) = c • fderiv 𝕜 f := by
   simp_rw [← fderivWithin_univ]
   ext x
@@ -184,7 +183,7 @@ lemma fderivWithin_neg' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} :
 
 section Add
 
-/-! ### Derivative of the sum of two functions -/
+/-! ## Derivative of the sum of two functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -229,25 +228,16 @@ theorem Differentiable.add (hf : Differentiable 𝕜 f) (hg : Differentiable �
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
--- TODO: `@[to_fun]` gives incorrect lemma name
+@[to_fun fderivWithin_fun_add]
 theorem fderivWithin_add (hxs : UniqueDiffWithinAt 𝕜 s x) (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
     fderivWithin 𝕜 (f + g) s x = fderivWithin 𝕜 f s x + fderivWithin 𝕜 g s x :=
   (hf.hasFDerivWithinAt.add hg.hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderivWithin_fun_add (hxs : UniqueDiffWithinAt 𝕜 s x) (hf : DifferentiableWithinAt 𝕜 f s x)
-    (hg : DifferentiableWithinAt 𝕜 g s x) :
-    fderivWithin 𝕜 (fun y => f y + g y) s x = fderivWithin 𝕜 f s x + fderivWithin 𝕜 g s x :=
-  fderivWithin_add hxs hf hg
-
--- TODO: `@[to_fun]` gives incorrect lemma name
+@[to_fun fderiv_fun_add]
 theorem fderiv_add (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
     fderiv 𝕜 (f + g) x = fderiv 𝕜 f x + fderiv 𝕜 g x :=
   (hf.hasFDerivAt.add hg.hasFDerivAt).fderiv
-
-theorem fderiv_fun_add (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
-    fderiv 𝕜 (fun y => f y + g y) x = fderiv 𝕜 f x + fderiv 𝕜 g x :=
-  fderiv_add hf hg
 
 end Add
 
@@ -399,7 +389,7 @@ end AddConst
 
 section Sum
 
-/-! ### Derivative of a finite sum of functions -/
+/-! ## Derivative of a finite sum of functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -471,7 +461,7 @@ end Sum
 
 section Neg
 
-/-! ### Derivative of the negative of a function -/
+/-! ## Derivative of the negative of a function -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -499,39 +489,24 @@ theorem DifferentiableWithinAt.neg (h : DifferentiableWithinAt 𝕜 f s x) :
     DifferentiableWithinAt 𝕜 (-f) s x :=
   h.hasFDerivWithinAt.neg.differentiableWithinAt
 
-@[simp]
-theorem differentiableWithinAt_fun_neg_iff :
-    DifferentiableWithinAt 𝕜 (fun y => -f y) s x ↔ DifferentiableWithinAt 𝕜 f s x :=
-  ⟨fun h => by simpa only [neg_neg] using h.fun_neg, fun h => h.neg⟩
-
-@[simp]
+@[to_fun (attr := simp) differentiableWithinAt_fun_neg_iff]
 theorem differentiableWithinAt_neg_iff :
     DifferentiableWithinAt 𝕜 (-f) s x ↔ DifferentiableWithinAt 𝕜 f s x :=
-  ⟨fun h => by simpa only [neg_neg] using h.neg, fun h => h.neg⟩
+  ⟨fun h ↦ by simpa only [neg_neg] using h.neg, fun h ↦ h.neg⟩
 
 @[to_fun (attr := fun_prop)]
 theorem DifferentiableAt.neg (h : DifferentiableAt 𝕜 f x) : DifferentiableAt 𝕜 (-f) x :=
   h.hasFDerivAt.neg.differentiableAt
 
-@[simp]
-theorem differentiableAt_fun_neg_iff :
-    DifferentiableAt 𝕜 (fun y => -f y) x ↔ DifferentiableAt 𝕜 f x :=
-  ⟨fun h => by simpa only [neg_neg] using h.fun_neg, fun h => h.neg⟩
-
-@[simp]
+@[to_fun (attr := simp) differentiableAt_fun_neg_iff]
 theorem differentiableAt_neg_iff : DifferentiableAt 𝕜 (-f) x ↔ DifferentiableAt 𝕜 f x :=
-  ⟨fun h => by simpa only [neg_neg] using h.neg, fun h => h.neg⟩
+  ⟨fun h ↦ by simpa only [neg_neg] using h.neg, fun h ↦ h.neg⟩
 
 @[to_fun (attr := fun_prop)]
 theorem DifferentiableOn.neg (h : DifferentiableOn 𝕜 f s) : DifferentiableOn 𝕜 (-f) s :=
   fun x hx => (h x hx).neg
 
-@[simp]
-theorem differentiableOn_fun_neg_iff :
-    DifferentiableOn 𝕜 (fun y => -f y) s ↔ DifferentiableOn 𝕜 f s :=
-  ⟨fun h => by simpa only [neg_neg] using h.fun_neg, fun h => h.neg⟩
-
-@[simp]
+@[to_fun (attr := simp) differentiableOn_fun_neg_iff]
 theorem differentiableOn_neg_iff : DifferentiableOn 𝕜 (-f) s ↔ DifferentiableOn 𝕜 f s :=
   ⟨fun h => by simpa only [neg_neg] using h.neg, fun h => h.neg⟩
 
@@ -539,44 +514,33 @@ theorem differentiableOn_neg_iff : DifferentiableOn 𝕜 (-f) s ↔ Differentiab
 theorem Differentiable.neg (h : Differentiable 𝕜 f) : Differentiable 𝕜 (-f) := fun x =>
   (h x).neg
 
-@[simp]
-theorem differentiable_fun_neg_iff : (Differentiable 𝕜 fun y => -f y) ↔ Differentiable 𝕜 f :=
-  ⟨fun h => by simpa only [neg_neg] using h.fun_neg, fun h => h.neg⟩
-
-@[simp]
+@[to_fun (attr := simp) differentiable_fun_neg_iff]
 theorem differentiable_neg_iff : Differentiable 𝕜 (-f) ↔ Differentiable 𝕜 f :=
   ⟨fun h => by simpa only [neg_neg] using h.neg, fun h => h.neg⟩
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
-theorem fderivWithin_fun_neg (hxs : UniqueDiffWithinAt 𝕜 s x) :
-    fderivWithin 𝕜 (fun y => -f y) s x = -fderivWithin 𝕜 f s x := by
+/-- For the special case `E = 𝕜` without a `UniqueDiffWithinAt 𝕜 s x` hypothesis, see
+`fderivWithin_neg'`. -/
+@[to_fun fderivWithin_fun_neg]
+theorem fderivWithin_neg (hxs : UniqueDiffWithinAt 𝕜 s x) :
+    fderivWithin 𝕜 (-f) s x = -fderivWithin 𝕜 f s x := by
   by_cases h : DifferentiableWithinAt 𝕜 f s x
   · exact h.hasFDerivWithinAt.neg.fderivWithin hxs
   · rw [fderivWithin_zero_of_not_differentiableWithinAt h,
       fderivWithin_zero_of_not_differentiableWithinAt, neg_zero]
     simpa
 
-/-- Version of `fderivWithin_fun_neg` where the function is written `-f` instead of `fun y ↦ -f y`.
-For the special case `E = 𝕜` without a `UniqueDiffWithinAt 𝕜 s x` hypothesis, see
-`fderivWithin_neg'`. -/
-theorem fderivWithin_neg (hxs : UniqueDiffWithinAt 𝕜 s x) :
-    fderivWithin 𝕜 (-f) s x = -fderivWithin 𝕜 f s x :=
-  fderivWithin_fun_neg hxs
-
-@[simp]
-theorem fderiv_fun_neg : fderiv 𝕜 (fun y => -f y) x = -fderiv 𝕜 f x := by
-  simp [← fderivWithin_univ, fderivWithin_fun_neg]
-
 /-- Version of `fderiv_neg` where the function is written `-f` instead of `fun y ↦ - f y`. -/
-theorem fderiv_neg : fderiv 𝕜 (-f) x = -fderiv 𝕜 f x :=
-  fderiv_fun_neg
+@[to_fun (attr := simp) fderiv_fun_neg]
+theorem fderiv_neg : fderiv 𝕜 (-f) x = -fderiv 𝕜 f x := by
+  simp [← fderivWithin_univ, fderivWithin_neg]
 
 end Neg
 
 section Sub
 
-/-! ### Derivative of the difference of two functions -/
+/-! ## Derivative of the difference of two functions -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -683,23 +647,16 @@ lemma Differentiable.sub_iff_right (hg : Differentiable 𝕜 f) :
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
-theorem fderivWithin_fun_sub (hxs : UniqueDiffWithinAt 𝕜 s x) (hf : DifferentiableWithinAt 𝕜 f s x)
-    (hg : DifferentiableWithinAt 𝕜 g s x) :
-    fderivWithin 𝕜 (fun y => f y - g y) s x = fderivWithin 𝕜 f s x - fderivWithin 𝕜 g s x :=
-  (hf.hasFDerivWithinAt.sub hg.hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_sub]
 theorem fderivWithin_sub (hxs : UniqueDiffWithinAt 𝕜 s x) (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
     fderivWithin 𝕜 (f - g) s x = fderivWithin 𝕜 f s x - fderivWithin 𝕜 g s x :=
-  fderivWithin_fun_sub hxs hf hg
+  (hf.hasFDerivWithinAt.sub hg.hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderiv_fun_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
-    fderiv 𝕜 (fun y => f y - g y) x = fderiv 𝕜 f x - fderiv 𝕜 g x :=
-  (hf.hasFDerivAt.sub hg.hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_sub]
 theorem fderiv_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
     fderiv 𝕜 (f - g) x = fderiv 𝕜 f x - fderiv 𝕜 g x :=
-  fderiv_fun_sub hf hg
+  (hf.hasFDerivAt.sub hg.hasFDerivAt).fderiv
 
 end Sub
 
@@ -819,6 +776,7 @@ theorem Differentiable.const_sub (hf : Differentiable 𝕜 f) (c : F) :
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
+-- TODO: this should be called fderivWithin_fun_const_sub
 theorem fderivWithin_const_sub (hxs : UniqueDiffWithinAt 𝕜 s x) (c : F) :
     fderivWithin 𝕜 (fun y => c - f y) s x = -fderivWithin 𝕜 f s x := by
   simp only [sub_eq_add_neg, fderivWithin_const_add, fderivWithin_fun_neg, hxs]
@@ -830,7 +788,7 @@ end SubConst
 
 section CompAdd
 
-/-! ### Derivative of the composition with a translation -/
+/-! ## Derivative of the composition with a translation -/
 
 open scoped Pointwise Topology
 

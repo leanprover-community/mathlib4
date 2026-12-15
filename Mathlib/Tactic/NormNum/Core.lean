@@ -349,7 +349,8 @@ open Lean Elab Tactic
   Conv.applySimpResult
     (← deriveSimp ctx simprocs (useSimp := true) (← instantiateMVars (← Conv.getLhs)))
 
-/-- `#norm_num e`, where `e` is an expression, will print the `norm_num` form of `e`.
+/--
+`#norm_num e`, where `e` is an expression, will print the `norm_num` form of `e`.
 Unlike `norm_num`, this command does not fail when no simplifications are made.
 `#norm_num` understands local variables, so you can use them to introduce parameters.
 

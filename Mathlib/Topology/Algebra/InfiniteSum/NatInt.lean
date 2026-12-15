@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Order.Filter.AtTopBot.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sums and products over `ℕ` and `ℤ`
 
