@@ -52,7 +52,7 @@ variable (F : Type*) [Field F] (E : Type*) [Field E] [Algebra F E]
 
 /-! ### Primitive element theorem for finite fields -/
 
-/-- **Primitive element theorem** assuming E is finite. -/
+/-- *Primitive element theorem* assuming E is finite. -/
 @[stacks 09HY "second part"]
 theorem exists_primitive_element_of_finite_top [Finite E] : ∃ α : E, F⟮α⟯ = ⊤ := by
   obtain ⟨α, hα⟩ := @IsCyclic.exists_generator Eˣ _ _
@@ -203,7 +203,7 @@ section SeparableAssumption
 
 variable [FiniteDimensional F E] [Algebra.IsSeparable F E]
 
-/-- **Primitive element theorem**: a finite separable field extension `E` of `F` has a
+/-- *Primitive element theorem*: a finite separable field extension `E` of `F` has a
   primitive element, i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`. -/
 @[stacks 030N "The moreover part"]
 theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by
@@ -328,7 +328,7 @@ theorem finite_intermediateField_of_exists_primitive_element [Algebra.IsAlgebrai
   -- Therefore there are only finitely many intermediate fields
   exact Finite.of_injective g hinj
 
-/-- **Steinitz theorem**: an algebraic extension `E` of `F` has a
+/-- *Steinitz theorem*: an algebraic extension `E` of `F` has a
   primitive element (i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`)
   if and only if there exist only finitely many intermediate fields between `E` and `F`. -/
 @[stacks 030N "Equivalence of (1) & (2)"]

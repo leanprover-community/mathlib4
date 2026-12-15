@@ -112,7 +112,7 @@ lemma preGNS_norm_def' (f : A →ₚ[ℂ] ℂ) (a : f.PreGNS) :
 
 variable {F : Type*} [FunLike F A ℂ] [LinearMapClass F ℂ A ℂ] [OrderHomClass F A ℂ]
 
-/-- The **Cauchy--Schwarz** lemma for positive linear functionals on a non-unital
+/-- The *Cauchy--Schwarz* lemma for positive linear functionals on a non-unital
 star-ordered `ℂ`-algebra. -/
 lemma norm_map_star_mul_le (f : F) (x y : A) :
     ‖f (star x * y)‖ ≤ √‖f (star x * x)‖ * √‖f (star y * y)‖ := by
@@ -126,7 +126,7 @@ lemma norm_map_star_mul_sq_le (f : F) (x y : A) :
     ‖f (star x * y)‖ ^ 2 ≤ ‖f (star x * x)‖ * ‖f (star y * y)‖ := by
   grw [norm_map_star_mul_le, mul_pow]; simp
 
-/-- The **Cauchy--Schwarz** lemma for positive linear functionals on a non-unital
+/-- The *Cauchy--Schwarz* lemma for positive linear functionals on a non-unital
 star-ordered `ℂ`-algebra. -/
 lemma norm_map_mul_star_le (f : F) (x y : A) :
     ‖f (x * star y)‖ ≤ √‖f (x * star x)‖ * √‖f (y * star y)‖ := by
