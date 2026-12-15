@@ -361,8 +361,8 @@ section RowLens
 /-! ## The list of row lengths of a Young diagram
 
 This section defines `μ.rowLens : List ℕ`, the list of row lengths of a Young diagram `μ`.
-- `YoungDiagram.rowLens_sorted` : It is weakly decreasing (`List.SortedGE`).
-- `YoungDiagram.rowLens_pos` : It is strictly positive.
+* `YoungDiagram.rowLens_sorted` : It is weakly decreasing (`List.SortedGE`).
+* `YoungDiagram.rowLens_pos` : It is strictly positive.
 -/
 
 /-- List of row lengths of a Young diagram -/
