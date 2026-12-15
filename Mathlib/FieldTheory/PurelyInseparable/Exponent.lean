@@ -189,7 +189,8 @@ theorem elemExponent_le_of_pow_mem {a : L} {n : ℕ}
   · obtain ⟨y, hy⟩ := RingHom.mem_range.mp h
     let f := X ^ ringExpChar K ^ n - C y
     have hf₁ : f.aeval a = 0 := by rwa [map_sub, aeval_C, aeval_X_pow, sub_eq_zero, eq_comm]
-    have hf₂ : f.Monic := monic_X_pow_sub_C y <| Nat.pos_iff_ne_zero.mp <| expChar_pow_pos K _ _
+    have hf₂ : f.Monic :=
+      monic_X_pow_sub_C y <| Nat.pos_iff_ne_zero.mp <| expChar_pow_pos K (ringExpChar K) n
     have hf₃ : f.natDegree = ringExpChar K ^ n := by
       rw [natDegree_sub_C, natDegree_pow, natDegree_X, mul_one]
     exact (Nat.pow_le_pow_iff_right <| Nat.Prime.one_lt hp).mp <|
