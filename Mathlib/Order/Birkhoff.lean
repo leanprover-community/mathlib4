@@ -11,6 +11,9 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.Interval.Finset.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birkhoff representation
 
@@ -46,7 +49,7 @@ partial orders. TODO: extend to morphisms.
 
 ## References
 
-* [G. Birkhoff, *Rings of sets*][birkhoff1937]
+* {cite "birkhoff1937"}[G. Birkhoff, _Rings of sets_]
 
 ## Tags
 

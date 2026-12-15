@@ -24,14 +24,14 @@ Note: the argument by Deligne is reproduced (without reference) in the book
 by Adámek and Rosický (theorem 1.5), but with a mistake:
 the construction by Deligne involves considering diagrams
 (see `CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal`)
-which are not necessarily *subcategories* (the class of morphisms `W` does not
+which are not necessarily _subcategories_ (the class of morphisms `W` does not
 have to be multiplicative.)
 
 ## References
 
-* [Alexander Grothendieck and Jean-Louis Verdier, *Exposé I : Préfaisceaux*,
+* [Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
   SGA 4 I 8.1.6][sga-4-tome-1]
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
 -/
 
 @[expose] public section

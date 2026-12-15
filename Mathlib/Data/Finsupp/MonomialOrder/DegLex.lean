@@ -20,8 +20,8 @@ and `MonomialOrder.degLex_lt_iff` rewrite the ordering as comparisons in the typ
 
 ## References
 
-* [Cox, Little and O'Shea, *Ideals, varieties, and algorithms*][coxlittleoshea1997]
-* [Becker and Weispfenning, *Gröbner bases*][Becker-Weispfenning1993]
+* [Cox, Little and O'Shea, _Ideals, varieties, and algorithms_][coxlittleoshea1997]
+* [Becker and Weispfenning, _Gröbner bases_][Becker-Weispfenning1993]
 -/
 
 @[expose] public section

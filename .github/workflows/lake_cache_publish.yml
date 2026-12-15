@@ -63,7 +63,7 @@ jobs:
     # `build_template.yml`. It runs Mathlib code, so it gets no credential and
     # no OIDC token.
     # The `publish` job reads its result as data. `actions: read` lets
-    # get-tools and get-cache download artifacts from master's runs.
+    # get-cache download the `cache-snapshot` artifact from master's runs.
     permissions:
       contents: read
       actions: read
@@ -370,18 +370,35 @@ jobs:
         working-directory: downstream
         run: lake exe cache get Partial
 
+      # When a download fails, `lake build` compiles the module and logs the
+      # error only with `-v`. Lake does not retry this download, and on Windows
+      # `curl` crashes at random. A second attempt starts from an empty Lake
+      # cache and empty build directories, so a module that the cache cannot
+      # supply fails both attempts.
       - name: lake build Partial
         working-directory: downstream
         run: |
           set -o pipefail
-          lake build Partial 2>&1 | tee partial.log
-          echo "Fetched: $(grep -cE '\] Fetched ' partial.log || true)"
-          rebuilt="$(grep -E '\] Built ' partial.log | grep -v '\] Built Partial' || true)"
-          if [ -n "${rebuilt}" ]; then
-            echo "::error::lake build Partial compiled $(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ') module(s) outside the project after lake exe cache get Partial:"
+          for attempt in 1 2; do
+            lake build Partial 2>&1 | tee partial.log
+            echo "Fetched: $(grep -cE '\] Fetched ' partial.log || true)"
+            rebuilt="$(grep -E '\] Built ' partial.log | grep -v '\] Built Partial' || true)"
+            if [ -z "${rebuilt}" ]; then
+              exit 0
+            fi
+            count="$(printf '%s\n' "${rebuilt}" | wc -l | tr -d ' ')"
+            if [ "${attempt}" = 2 ]; then
+              echo "::error::lake build Partial compiled ${count} module(s) outside the project after lake exe cache get Partial, in both attempts:"
+              printf '%s\n' "${rebuilt}"
+              exit 1
+            fi
+            echo "::warning::lake build Partial compiled ${count} module(s) outside the project after lake exe cache get Partial. Note: The step tries again with an empty Lake cache."
             printf '%s\n' "${rebuilt}"
-            exit 1
-          fi
+            cache_dir="$(lake env printenv LAKE_CACHE_DIR)"
+            test -n "${cache_dir}"
+            rm -rf "${cache_dir}" .lake/build .lake/packages/*/.lake
+            lake exe cache get Partial
+          done
 
       - name: lake exe cache get
         working-directory: downstream
@@ -406,8 +423,28 @@ jobs:
     needs: [stage, publish, consume]
     if: failure() && github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      actions: read
     steps:
+      # The message lists every job of the run with its result. Without the
+      # list, the message has only the link to the run.
+      - name: List the jobs
+        id: jobs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          list="$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs" \
+            --jq '.jobs[] | select(.name != "Report failure")
+              | "- \({"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}[.conclusion] // "❔") [\(.name)](\(.html_url))"')"
+          {
+            echo 'list<<EOF'
+            printf '%s\n' "${list}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Post failure message on Zulip
         uses: zulip/github-actions-zulip/send-message@f675f2b4eb2a95fae974215476dcb7ad8dfeff6b # v2.0.2
         with:
@@ -416,6 +453,7 @@ jobs:
           organization-url: 'https://leanprover.zulipchat.com'
           to: 'ecosystem infrastructure'
           type: 'stream'
-          topic: 'Lake cache publish failure'
+          topic: 'mathlib lake cache publish failure'
           content: |
             ❌ Lake cache publish [failed](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) on ${{ env.BUILT_SHA }}
+            ${{ steps.jobs.outputs.list }}

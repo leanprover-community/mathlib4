@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Path
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Path connectedness
 
@@ -723,10 +726,12 @@ instance (priority := 100) PathConnectedSpace.connectedSpace [PathConnectedSpace
   rw [← univ_subset_iff]
   exact (by simpa using hx : pathComponent x = univ) ▸ pathComponent_subset_component x
 
-/-- A path-connected set is connected.
+/--
+A path-connected set is connected.
 
 (See `Counterexamples.TopologistsSineCurve` for the standard counterexample showing that the
-converse is false.) -/
+converse is false.)
+-/
 theorem IsPathConnected.isConnected (hF : IsPathConnected F) : IsConnected F := by
   rw [isConnected_iff_connectedSpace]
   rw [isPathConnected_iff_pathConnectedSpace] at hF
