@@ -30,9 +30,17 @@ open Limits
 
 variable {C : Type*} [Category* C] [Abelian C] {X Y : C} (f : X ⟶ Y)
 
+/-- In an abelian category, if `f : X ⟶ Y` is a monomorphism,
+then `X` is the kernel of `cokernel.π f : Y ⟶ cokernel f`. -/
 noncomputable def isLimitKernelForkOfιCokernelCondition [Mono f] :
     IsLimit (KernelFork.ofι _ (cokernel.condition f)) :=
   monoIsKernelOfCokernel _ (colimit.isColimit _)
+
+/-- In an abelian category, if `f : X ⟶ Y` is an epimorphism,
+then `Y` is the cokernel of `kernel.ι f : kernel f ⟶ X`. -/
+noncomputable def isColimitCokernelCoforkOfπKernelCondition [Epi f] :
+    IsColimit (CokernelCofork.ofπ _ (kernel.condition f)) :=
+  epiIsCokernelOfKernel _ (limit.isLimit _)
 
 end Abelian
 
@@ -328,6 +336,8 @@ instance [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J
   F.isIso_πGr i (F.isZero_obj_of_collapsesAt _ i
     (Order.pred_lt_iff_not_isMin.mpr (F.not_isMin_of_collapsesAt i)))
 
+/-- If a filtration `F : Filtration X J` collapses at `i : J`, then this is
+the induced isomorphism `X ≅ F.gr i`. -/
 noncomputable def isoGrOfCollapsesAt
     [HasZeroMorphisms C] [HasCokernels C] [PredOrder J] (F : Filtration X J) (i : J)
     [F.CollapsesAt i] :
@@ -497,15 +507,19 @@ end Filtration
 
 namespace FilteredObject
 
+/-- A filtered object is weakly convergent if the underlying filtration is. -/
 abbrev IsWeaklyConvergent (F : FilteredObject C I) : Prop :=
   F.filtration.IsWeaklyConvergent
 
+/-- A filtered object is convergent if the underlying filtration is. -/
 abbrev IsConvergent [HasZeroMorphisms C] (F : FilteredObject C I) : Prop :=
   F.filtration.IsConvergent
 
+/-- A filtered object is strongly convergent if the underlying filtration is. -/
 abbrev IsStronglyConvergent [HasZeroMorphisms C] [HasCokernels C] (F : FilteredObject C I) : Prop :=
   F.filtration.IsStronglyConvergent
 
+/-- A filtered object is bounded if the underlying filtration is. -/
 abbrev IsBounded (F : FilteredObject C I) : Prop :=
   F.filtration.IsBounded
 

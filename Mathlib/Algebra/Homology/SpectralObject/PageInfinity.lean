@@ -400,6 +400,8 @@ lemma spectralSequence_edgeEpiSteps_compatibility
 
 variable [OrderBot ι] [OrderTop ι]
 
+/-- If `X` is a spectral object, that `n₀`, `n₁`, `n₂` are consecutive
+integers, and `i ≤ j`, this is the object `E^n₁(⊥ ≤ i ≤ j ≤ ⊤)`. -/
 @[implicit_reducible]
 noncomputable def pageInfinity (n₀ n₁ n₂ : ℤ)
     (i j : ι) (hij : i ≤ j := by lia)
@@ -413,6 +415,8 @@ variable (n₀ n₁ n₂ : ℤ)
   (isZero₀ : IsZero ((X.H n₂).obj (mk₁ (homOfLE bot_le : ⊥ ⟶ i₀))))
   (isZero₃ : IsZero ((X.H n₀).obj (mk₁ (homOfLE le_top : i₃ ⟶ ⊤))))
 
+/-- `X.pageInfinity n₀ n₁ n₂ i₁ i₂` identifies to `E^n₁(i₀ ≤ i₁ ≤ i₂ ≤ i₃`)
+when `H^{n₁ + 1}(⊥ ⟶ i₀)` and `H^{n₁ - 1}(i₃ ⟶ ⊤)` vanish. -/
 noncomputable def pageInfinityIsoE
     (hi₀₁ : i₀ ≤ i₁ := by lia) (hi₁₂ : i₁ ≤ i₂ := by lia) (hi₂₃ : i₂ ≤ i₃ := by lia)
     (hn₁ : n₀ + 1 = n₁ := by lia) (hn₂ : n₁ + 1 = n₂ := by lia) :
