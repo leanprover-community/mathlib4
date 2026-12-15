@@ -102,15 +102,14 @@ open AdjoinRoot Multiset Polynomial
 lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
   have hdeg := natDegree_artinSchreier p a
+  have h_nezero := artinSchreier_ne_zero p a
   have ⟨b, hb_irr, hb_div⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
-  refine (associated_of_dvd_of_natDegree_le hb_div
-    (artinSchreier_ne_zero p a) ?_).irreducible hb_irr
-  suffices b.natDegree ∣ (artinSchreier a).natDegree by
-    rcases (show b.natDegree = 1 ∨ b.natDegree = p by grind [Nat.dvd_prime hp.elim]) with h | _
-    · have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
-      rw [eq_zero_iff_forall_notMem] at hr
-      grind [hr x, mem_roots, IsRoot.dvd]
-    · simp_all
+  refine (associated_of_dvd_of_natDegree_le hb_div h_nezero ?_).irreducible hb_irr
+  have hdeg1 : b.natDegree ≠ 1 := by
+    by_contra h
+    have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
+    grind [(mem_roots h_nezero).mpr (IsRoot.dvd hx hb_div)]
+  suffices b.natDegree ∣ (artinSchreier a).natDegree by simp_all [hp.out.dvd_iff_eq]
   refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc_mon hc_irr hc_div ↦ ?_
   have := Fact.mk hc_irr
   have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
