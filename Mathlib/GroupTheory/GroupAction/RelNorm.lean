@@ -197,15 +197,12 @@ def relTrace : addSubmonoid H M →+ addSubmonoid G M where
     simp
 
 theorem coe_relTrace_apply (x : addSubmonoid H M) :
-    (relTrace H x : M) =
-      ∑ q : G ⧸ H, fixedPointsSubgroupEquiv H
-        ⟨(x : M), mem_fixedPoints_of_mem_addSubmonoid x.property⟩ q :=
+    (relTrace H x : M) = ∑ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
   rfl
 
 theorem coe_relTrace_eq_nsmul_of_mem_fixedPoints (x : addSubmonoid H M)
     (hx : (x : M) ∈ fixedPoints G M) : (relTrace H x : M) = Fintype.card (G ⧸ H) • (x : M) := by
-  simp [coe_relTrace_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H
-    ⟨(x : M), mem_fixedPoints_of_mem_addSubmonoid x.property⟩ hx]
+  simp [coe_relTrace_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H x hx]
 
 end AddCommMonoid
 
