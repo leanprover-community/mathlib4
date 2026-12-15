@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.SplittingField.Construction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Primitive Element Theorem
 
@@ -32,7 +35,7 @@ requires more unfolding without much obvious benefit.
 ## Tags
 
 primitive element, separable field extension, separable extension, intermediate field, adjoin,
-exists_adjoin_simple_eq_top
+`exists_adjoin_simple_eq_top`
 -/
 
 @[expose] public section

@@ -19,6 +19,9 @@ public import Mathlib.RingTheory.AlgebraTower
 
 import Mathlib.RingTheory.Ideal.Span
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear maps and matrices
 
@@ -67,7 +70,7 @@ and (presumably) adding `_left` where necessary.
 
 ## Tags
 
-linear_map, matrix, linear_equiv, diagonal, det, trace
+`linear_map`, matrix, `linear_equiv`, diagonal, det, trace
 -/
 
 @[expose] public section

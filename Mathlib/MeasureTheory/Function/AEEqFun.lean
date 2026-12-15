@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Order.Filter.Germ.Basic
 public import Mathlib.Topology.ContinuousMap.Algebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Almost everywhere equal functions
 
@@ -63,7 +66,7 @@ See `Mathlib/MeasureTheory/Function/L1Space/AEEqFun.lean` for `L¹` space.
 
 ## Tags
 
-function space, almost everywhere equal, `L⁰`, ae_eq_fun
+function space, almost everywhere equal, `L⁰`, `ae_eq_fun`
 -/
 
 @[expose] public section
@@ -130,7 +133,7 @@ def cast (f : α →ₘ[μ] β) : α → β :=
     const α <| Classical.choose h else
     AEStronglyMeasurable.mk _ (Quotient.out f : { f : α → β // AEStronglyMeasurable f μ }).property
 
-/-- A measurable representative of an `AEEqFun` [f] -/
+/-- A measurable representative of an `AEEqFun` `[f]` -/
 instance instCoeFun : CoeFun (α →ₘ[μ] β) fun _ => α → β := ⟨cast⟩
 
 @[fun_prop]

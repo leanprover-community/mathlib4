@@ -13,8 +13,11 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Cosine enclosures for interval_dyadic_real
+# Cosine enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.cos` of an interval.
