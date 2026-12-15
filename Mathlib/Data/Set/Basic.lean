@@ -569,7 +569,7 @@ theorem univ_eq_empty_iff : (univ : Set α) = ∅ ↔ IsEmpty α :=
 theorem empty_ne_univ [Nonempty α] : (∅ : Set α) ≠ univ := fun e =>
   not_isEmpty_of_nonempty α <| univ_eq_empty_iff.1 e.symm
 
-@[simp, grind ←]
+@[simp, grind ←, univ_simps]
 theorem subset_univ (s : Set α) : s ⊆ univ := fun _ _ => trivial
 
 @[simp, grind =]
@@ -821,10 +821,10 @@ theorem inter_eq_inter_mono_right {u₁ u₂ : Set α} (h : s ∩ u₁ = t ∩ u
     s ∩ u₂ = t ∩ u₂ :=
   inf_eq_inf_mono_right h hu
 
-@[mfld_simps]
+@[mfld_simps, univ_simps]
 theorem inter_univ (a : Set α) : a ∩ univ = a := inf_top_eq _
 
-@[mfld_simps]
+@[mfld_simps, univ_simps]
 theorem univ_inter (a : Set α) : univ ∩ a = a := top_inf_eq _
 
 theorem inter_subset_inter (h₁ : s₁ ⊆ t₁) (h₂ : s₂ ⊆ t₂) : s₁ ∩ s₂ ⊆ t₁ ∩ t₂ := by gcongr

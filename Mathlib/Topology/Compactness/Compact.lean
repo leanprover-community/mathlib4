@@ -797,6 +797,7 @@ lemma generalized_tube_lemma_right {s : Set X} (hs : IsCompact s) {t t' : Set Y}
 instance (priority := 10) Subsingleton.compactSpace [Subsingleton X] : CompactSpace X :=
   ⟨subsingleton_univ.isCompact⟩
 
+@[univ_simps]
 theorem isCompact_univ_iff : IsCompact (univ : Set X) ↔ CompactSpace X :=
   ⟨fun h => ⟨h⟩, fun h => h.isCompact_univ⟩
 

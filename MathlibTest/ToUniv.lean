@@ -1,0 +1,130 @@
+module
+
+import Mathlib.Tactic.ToUniv
+import Mathlib.Data.Set.Operations
+
+open Set
+
+set_option linter.unusedVariables false
+
+variable {X Y : Type*}
+
+/-! Toy versions of `CompactSpace`, `IsCompact`, `ContinuousOn`, `Continuous`. -/
+
+class MySpace (X : Type*) : Prop where
+  out : True
+
+def MyCompact (s : Set X) : Prop := True
+def MyContOn (f : X → Y) (s : Set X) : Prop := True
+def MyCont (f : X → Y) : Prop := True
+
+@[univ_simps] theorem myCompact_univ_iff : MyCompact (univ : Set X) ↔ MySpace X :=
+  ⟨fun _ => ⟨trivial⟩, fun _ => trivial⟩
+@[univ_simps] theorem myContOn_univ {f : X → Y} : MyContOn f univ ↔ MyCont f := .rfl
+@[univ_simps] theorem mem_univ' (x : X) : x ∈ (univ : Set X) ↔ True := iff_of_true trivial trivial
+@[univ_simps] theorem image_univ' (f : X → Y) : f '' univ = range f := by
+  ext; simp [mem_image, mem_range]
+
+
+/-! Basic usage: `hs` becomes an instance, `hf` is simplified. -/
+
+@[to_univ _root_.myCompact_range]
+theorem MyCompact.image_of_contOn {f : X → Y} {s : Set X} (hs : MyCompact s)
+    (hf : MyContOn f s) : MyCompact (f '' s) := trivial
+
+/--
+info: myCompact_range.{u_1, u_2} {X : Type u_1} [MySpace X] {Y : Type u_2} {f : X → Y} (hf : MyCont f) :
+  MyCompact (range f)
+-/
+#guard_msgs (whitespace := lax) in #check myCompact_range
+
+/-! The new name is relative to the namespace of the original declaration. -/
+
+@[to_univ range]
+theorem MyCompact.image {f : X → Y} {s : Set X} (hs : MyCompact s) : MyCompact (f '' s) := trivial
+
+/-- info: MyCompact.range.{u_1, u_2} {X : Type u_1} [MySpace X] {Y : Type u_2} {f : X → Y} :
+  MyCompact (range f) -/
+#guard_msgs (whitespace := lax) in #check MyCompact.range
+
+/-! Hypotheses that become `True` are dropped. -/
+
+@[to_univ foo_univ (drop := hx)]
+theorem foo {f : X → Y} {s : Set X} (hx : ∀ x ∈ s, f x = f x) (hf : MyContOn f s) :
+    MyCompact (f '' s) := trivial
+
+/-- info: foo_univ.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} (hf : MyCont f) :
+  MyCompact (range f) -/
+#guard_msgs (whitespace := lax) in #check foo_univ
+
+/--
+warning: `to_univ` dropped the hypotheses [hx], but `(drop := ...)` lists []
+
+Hint: Update the list of dropped hypotheses:
+  foo_univ' ̲(̲d̲r̲o̲p̲ ̲:̲=̲ ̲h̲x̲)̲
+-/
+#guard_msgs in
+attribute [to_univ foo_univ'] foo
+
+/--
+warning: `to_univ` dropped the hypotheses [hx], but `(drop := ...)` lists [hx, hf]
+
+Hint: Update the list of dropped hypotheses:
+   ̲(drop := h̵x̵ ̵h̵f̵)̵h̲x̲)̲
+-/
+#guard_msgs in
+attribute [to_univ foo_univ'' (drop := hx hf)] foo
+
+/-! Several `Set` arguments. -/
+
+theorem two {s t : Set X} (hs : MyCompact s) (ht : MyCompact t) : MyCompact (s ∩ t) := trivial
+
+/--
+error: `to_univ`: the declaration has several arguments of type `Set _`: [s, t]; use `(sets := ...)` to choose some of them
+-/
+#guard_msgs in
+attribute [to_univ two_univ] two
+
+attribute [to_univ two_univ_right (sets := t)] two
+
+/-- info: two_univ_right.{u_1} {X : Type u_1} [MySpace X] {s : Set X} (hs : MyCompact s) :
+  MyCompact (s ∩ univ) -/
+#guard_msgs (whitespace := lax) in #check two_univ_right
+
+/-! The second hypothesis becomes an instance that is already available, so it is dropped. -/
+
+attribute [to_univ two_univ_univ (sets := s t) (drop := ht)] two
+
+/-- info: two_univ_univ.{u_1} {X : Type u_1} [MySpace X] : MyCompact (univ ∩ univ) -/
+#guard_msgs (whitespace := lax) in #check two_univ_univ
+
+/--
+error: `to_univ`: u is not an argument of type `Set _`; available arguments: [s, t]
+-/
+#guard_msgs in
+attribute [to_univ two_univ_u (sets := u)] two
+
+/-! Instance arguments are moved after existing instance arguments. -/
+
+class MyTop (X : Type*) where
+  out : True
+
+@[to_univ inst_univ]
+theorem inst [MyTop X] {s : Set X} (x : X) (hs : MyCompact s) (hf : MyContOn (id : X → X) s) :
+    Nonempty X := ⟨x⟩
+
+/-- info: inst_univ.{u_1} {X : Type u_1} [MyTop X] [MySpace X] (x : X) (hf : MyCont id) :
+  Nonempty X -/
+#guard_msgs (whitespace := lax) in #check inst_univ
+
+/-! Errors. -/
+
+/-- error: `to_univ`: the declaration has no arguments of type `Set _` -/
+#guard_msgs in
+@[to_univ no_set_univ]
+theorem no_set (x : X) : x = x := rfl
+
+/-- error: `to_univ` can only be used on theorems (proofs of propositions) -/
+#guard_msgs in
+@[to_univ some_def_univ]
+def someDef (s : Set X) : Set X := s

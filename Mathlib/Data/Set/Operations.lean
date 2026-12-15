@@ -105,7 +105,7 @@ theorem notMem_ofPred_iff {a : α} {p : α → Prop} : a ∉ { x | p x } ↔ ¬p
 
 @[deprecated (since := "2026-07-09")] alias setOf_mem_eq := ofPred_mem_eq
 
-@[simp, mfld_simps, grind ←, push]
+@[simp, mfld_simps, grind ←, push, univ_simps]
 theorem mem_univ (x : α) : x ∈ @univ α := trivial
 
 /-! ### Operations -/

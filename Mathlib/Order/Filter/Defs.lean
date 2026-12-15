@@ -107,7 +107,7 @@ protected theorem mem_mk {t : Set (Set α)} {h₁ h₂ h₃} : s ∈ mk t h₁ h
 protected theorem mem_sets : s ∈ f.sets ↔ s ∈ f :=
   Iff.rfl
 
-@[simp]
+@[simp, univ_simps]
 theorem univ_mem : univ ∈ f :=
   f.univ_sets
 

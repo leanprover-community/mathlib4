@@ -27,6 +27,13 @@ public meta section
 /-- Simp set for `functor_norm` -/
 register_simp_attr functor_norm
 
+/-- Simp set used by the `@[to_univ]` attribute to simplify the hypotheses and the conclusion
+of a lemma after one of its `Set` arguments is specialized to `Set.univ`.
+
+Tag lemmas like `continuousWithinAt_univ : ContinuousWithinAt f univ x ↔ ContinuousAt f x`
+or `isCompact_univ_iff : IsCompact univ ↔ CompactSpace X` with this attribute. -/
+register_simp_attr univ_simps
+
 -- Porting note:
 -- in mathlib3 we declared `monad_norm` using:
 --   mk_simp_attribute monad_norm none with functor_norm
