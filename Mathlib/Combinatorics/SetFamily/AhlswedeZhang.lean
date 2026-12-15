@@ -44,7 +44,7 @@ inequality since for an antichain `𝒜` and every `A ∈ 𝒜` we have
 ## References
 
 * {cite "AhlswedeZhang1990"}[R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_]
-* [D. T. Tru, _An AZ-style identity and Bollobás deficiency_](https://doi.org/10.1016/j.jcta.2007.03.005)
+* {cite "Thu2007"}[T. D. Thu, _An AZ-style identity and Bollobás deficiency_]
 -/
 
 @[expose] public section
