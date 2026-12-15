@@ -45,7 +45,7 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
-  # Measure the cost separately. Build always uses the pr pool for PRs.
+  # Experiment -- predict if this is a large or a small change
   predict:
     name: Predict PR runner
     if: >-
@@ -60,6 +60,7 @@ jobs:
     steps:
       - name: Get changed files
         id: changes
+        continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           HEAD_SHA: ${{ inputs.pr_branch_ref }}
@@ -84,7 +85,9 @@ jobs:
             }
 
       - name: Check out PR sources
-        if: steps.changes.outputs.modules != ''
+        id: checkout
+        if: steps.changes.outcome == 'success' && steps.changes.outputs.modules != ''
+        continue-on-error: true
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.pr_branch_ref }}
@@ -97,6 +100,10 @@ jobs:
             /Mathlib/
 
       - name: Count affected modules
+        if: >-
+          steps.changes.outcome == 'success' &&
+          (steps.changes.outputs.prediction != '' || steps.checkout.outcome == 'success')
+        continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           MODULES: ${{ steps.changes.outputs.modules }}
@@ -123,8 +130,14 @@ jobs:
                   }
                 }
               }
-              scan('Mathlib.lean');
-              scan('Mathlib');
+              try {
+                scan('Mathlib.lean');
+                scan('Mathlib');
+              } catch {
+                // File errors can contain PR-controlled paths.
+                core.warning('Could not read Mathlib sources. Skipping prediction.');
+                return;
+              }
 
               // Set iteration also visits modules added during the loop.
               const seen = new Set(JSON.parse(process.env.MODULES));
