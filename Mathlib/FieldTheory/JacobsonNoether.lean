@@ -50,8 +50,7 @@ separate variables constrained by certain relations.
 
 ## References
 
-* [
-  https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/](https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/)
+* {url}`https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/`
 -/
 
 public section

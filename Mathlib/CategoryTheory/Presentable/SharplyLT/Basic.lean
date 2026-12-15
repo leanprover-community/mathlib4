@@ -19,13 +19,13 @@ set_option doc.verso.suggestions false
 In this file, we introduce the predicate `Cardinal.SharplyLT`. Given two regular
 cardinals `κ₁ < κ₂`, this condition can be described in different ways:
 (i) the category `CardinalDirectedPoset κ₁` (of `κ₁`-directed partially ordered
-  types, with order embeddings as morphisms), is `κ₂`-accessible;
+types, with order embeddings as morphisms), is `κ₂`-accessible;
 (ii) any `κ₁`-accessible category is `κ₂`-accessible.
 (iii) for any type `X` of cardinality `< κ₂`, there exists a cofinal set of
-  cardinality `< κ₂` in the subtype of subsets of `X` of cardinality `< κ₁`;
+cardinality `< κ₂` in the subtype of subsets of `X` of cardinality `< κ₁`;
 (iv) for any `κ₁`-directed partially ordered type `X` and any subset `A` of `X`
-  of cardinality `< κ₂`, there exists a `κ₁`-directed subset `B` of `X` containing `A`
-  that is of cardinality `< κ₂`.
+of cardinality `< κ₂`, there exists a `κ₁`-directed subset `B` of `X` containing `A`
+that is of cardinality `< κ₂`.
 The equivalence of these conditions (i)-(iv) is Theorem 2.11 in the book by Adámek and Rosický.
 Here, we take (i) as the definition, and the equivalence between the various definitions
 is obtained in the lemma `Cardinal.SharplyLT.tfae`. In particular, using (ii),
@@ -36,8 +36,8 @@ in the proof of the uniformization theorem for accessible categories.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
-  _Locally presentable and accessible categories_]
+* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 
 universe w v u

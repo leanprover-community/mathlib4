@@ -39,7 +39,7 @@ to monoid objects.
 
 ## References
 
-See [https://stacks.math.columbia.edu/tag/0FFL](https://stacks.math.columbia.edu/tag/0FFL).
+See {url}`https://stacks.math.columbia.edu/tag/0FFL`.
 -/
 
 @[expose] public section

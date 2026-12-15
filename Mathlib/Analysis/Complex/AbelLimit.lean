@@ -30,8 +30,8 @@ left with angle less than `π`.
 
 ## References
 
-* https://planetmath.org/proofofabelslimittheorem
-* https://en.wikipedia.org/wiki/Abel%27s\_theorem
+* {url}`https://planetmath.org/proofofabelslimittheorem`
+* {url}`https://en.wikipedia.org/wiki/Abel%27s_theorem`
 -/
 
 @[expose] public section

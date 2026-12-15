@@ -15,15 +15,15 @@ set_option doc.verso.suggestions false
 
 The main technical result of this file is the Grönwall-like inequality
 `norm_le_gronwallBound_of_norm_deriv_right_le`. It states that if `f : ℝ → E` satisfies `‖f a‖ ≤ δ`
-and `∀ x ∈ [a, b), ‖f' x‖ ≤ K * ‖f x‖ + ε`, then for all `x ∈ [a, b]` we have `‖f x‖ ≤ δ * exp (K *
-x) + (ε / K) * (exp (K * x) - 1)`.
+and `∀ x ∈ [a, b), ‖f' x‖ ≤ K * ‖f x‖ + ε`, then for all `x ∈ [a, b]` we have
+`‖f x‖ ≤ δ * exp (K * x) + (ε / K) * (exp (K * x) - 1)`.
 
 Then we use this inequality to prove some estimates on the possible rate of growth of the distance
 between two approximate or exact solutions of an ordinary differential equation.
 
-The proofs are based on {cite "HubbardWest-ode"}[Hubbard and West, _Differential Equations: A
-Dynamical Systems Approach_], Sec. 4.5, where `norm_le_gronwallBound_of_norm_deriv_right_le` is
-called “Fundamental Inequality”.
+The proofs are based on \[Hubbard and West, _Differential Equations: A Dynamical Systems Approach_,
+Sec. 4.5\]\[HubbardWest-ode\], where `norm_le_gronwallBound_of_norm_deriv_right_le` is called
+“Fundamental Inequality”.
 
 ## TODO
 
@@ -39,7 +39,7 @@ open scoped Topology NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-! ### Technical lemmas about `gronwallBound` -/
+/-! # Technical lemmas about `gronwallBound` -/
 
 /-- Upper bound used in several Grönwall-like inequalities. -/
 noncomputable def gronwallBound (δ K ε x : ℝ) : ℝ :=
@@ -102,15 +102,17 @@ lemma gronwallBound_mono {δ K ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (hK :
   · have hK_pos : 0 < K := by positivity
     gcongr
 
-/-! ### Inequality and corollaries -/
+/-! # Inequality and corollaries -/
 
-/-- A Grönwall-like inequality: if `f : ℝ → ℝ` is continuous on `[a, b]` and satisfies
+/--
+A Grönwall-like inequality: if `f : ℝ → ℝ` is continuous on `[a, b]` and satisfies
 the inequalities `f a ≤ δ` and
 `∀ x ∈ [a, b), liminf_{z→x+0} (f z - f x)/(z - x) ≤ K * (f x) + ε`, then `f x`
 is bounded by `gronwallBound δ K ε (x - a)` on `[a, b]`.
 
 See also `norm_le_gronwallBound_of_norm_deriv_right_le` for a version bounding `‖f x‖`,
-`f : ℝ → E`. -/
+`f : ℝ → E`.
+-/
 theorem le_gronwallBound_of_liminf_deriv_right_le {f f' : ℝ → ℝ} {δ K ε : ℝ} {a b : ℝ}
     (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ico a b, ∀ r, f' x < r → ∃ᶠ z in 𝓝[>] x, (z - x)⁻¹ * (f z - f x) < r)

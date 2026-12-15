@@ -47,10 +47,9 @@ The jump is defined algebraically, through the reduced representation `f = f.num
 `rootMultiplicity x f.denom` is odd, and only poles of odd order make `f` change sign. At such a
 pole the direction of the jump is the sign of `f.num * f.denom` (which is equal to the sign of `f`)
 immediately to the right of `x`, that is `signRight x (f.num * f.denom)`. For an arbitrary
-representation `f = q / p`, `RatFunc.jump_div` recovers the formula of
-{cite "li2014"}[Li 2014]: the jump is `signRight x (p * q)` when
-`rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated subtraction), and `0`
-otherwise.
+representation `f = q / p`, `RatFunc.jump_div` recovers the formula of \[li2014\]: the jump is
+`signRight x (p * q)` when `rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated
+subtraction), and `0` otherwise.
 
 Most results hold over any linearly ordered field. Those computing a Cauchy index from the signs
 of a polynomial at the endpoints of the interval rely on the intermediate value theorem for
@@ -61,8 +60,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
-* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
+* ‍\[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_\]\[basu2006\]
+* ‍\[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs\]\[li2014\]
 -/
 
 open Polynomial Set SignType
@@ -72,7 +71,7 @@ public noncomputable section
 
 namespace RatFunc
 
-/-! ### The jump of a rational function at a point -/
+/-! # The jump of a rational function at a point -/
 
 variable {K : Type*} [Field K] [LinearOrder K]
 
@@ -217,7 +216,7 @@ theorem jump_derivative_mul_div [IsStrictOrderedRing K] {p : K[X]} {x : K}
   · simp [Nat.sub_eq_zero_of_le ((rootMultiplicity_pos hq).mpr hq0), hq0]
   · simp [rootMultiplicity_eq_zero hq0, signRight_of_eval_ne_zero hq0]
 
-/-! ### The `jump` of an inverse -/
+/-! # The `jump` of an inverse -/
 
 /-- The jump of `1 / p` at `x`: the sign of `p` to the right of `x` if `x` is a root of `p` of odd
 multiplicity, and `0` otherwise. -/
@@ -248,7 +247,7 @@ theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
   have := jump_div_add_jump_div f.denom f.num
   rwa [num_div_denom, ← inv_div, num_div_denom, mul_comm] at this
 
-/-! ### The Cauchy index -/
+/-! # The Cauchy index -/
 
 /-- The Cauchy index of the rational function `f` on the open interval `(a, b)`: the sum of the
 jumps of `f` at its poles in `(a, b)`. The roots of `f.denom` are exactly the poles of `f`. -/
@@ -325,7 +324,7 @@ theorem cauchyIndex_neg [IsStrictOrderedRing K] (f : K⟮X⟯) :
   rw [← neg_one_smul K f, cauchyIndex_smul]
   simp
 
-/-! ### Modifying the interval -/
+/-! # Modifying the interval -/
 
 /-- The Cauchy index vanishes on an interval without poles. -/
 theorem cauchyIndex_eq_zero_of_forall_eval_denom_ne_zero {f : K⟮X⟯} {a b : K}
@@ -375,7 +374,7 @@ theorem cauchyIndex_div_toRatFunc [IsStrictOrderedRing K] {g : K[X]} {s : SignTy
   rw [Finset.mem_filter] at hx
   rw [jump_div_toRatFunc (hgx hx.2), hg x hx.2]
 
-/-! ### The Cauchy index of a rational function and of its inverse -/
+/-! # The Cauchy index of a rational function and of its inverse -/
 
 /-- The Cauchy indices of `q / p` and `p / q` add up to the Cauchy index of `1 / (p * q)`. -/
 theorem cauchyIndex_div_add_cauchyIndex_div [IsStrictOrderedRing K] (p q : K[X]) :
@@ -411,7 +410,7 @@ theorem sum_sign_eval_eq_cauchyIndex [IsStrictOrderedRing K] (p q : K[X]) (a b :
   rw [Finset.mem_filter, Multiset.mem_toFinset, mem_roots hp] at hx
   rw [jump_derivative_mul_div hp hx.1]
 
-/-! ### Computing the Cauchy index from signs at the endpoints -/
+/-! # Computing the Cauchy index from signs at the endpoints -/
 
 section Real
 

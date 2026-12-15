@@ -50,7 +50,7 @@ classical consequences such as the transcendence of `e` and `π`.
 ## Proof outline
 
 The proof of `Complex.linearIndependent_exp` is based on
-{cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_]. Suppose by contradiction that
+‍\[Jacobson, _Basic Algebra I, 4.12_\]\[jacobson1974\]. Suppose by contradiction that
 `∑ i, v i * exp (u i) = 0`, where the `u i` are pairwise distinct algebraic numbers and the `v i`
 are algebraic numbers that are not all zero.
 
@@ -73,7 +73,7 @@ are algebraic numbers that are not all zero.
 
 ## References
 
-* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
+* ‍\[Jacobson, _Basic Algebra I, 4.12_\]\[jacobson1974\]
 -/
 
 @[expose] public section

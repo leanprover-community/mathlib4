@@ -46,15 +46,17 @@ which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## References
 
-* {cite "ruzsa2009"}[I. Ruzsa, _Sumsets and structure_]
+* ‍\[Ruzsa, Imre, _Sumsets and structure_\]\[ruzsa2009\]
 -/
 
 @[expose] public section
 
 open Finset
 
-/-- The Schnirelmann density is defined as the infimum of $`|A ∩ {1, ..., n}| / n` as n ranges over
-the positive naturals. -/
+/--
+The Schnirelmann density is defined as the infimum of $`|A ∩ {1, ..., n}| / n` as n ranges over
+the positive naturals.
+-/
 noncomputable def schnirelmannDensity (A : Set ℕ) [DecidablePred (· ∈ A)] : ℝ :=
   ⨅ n : {n : ℕ // 0 < n}, #{a ∈ Ioc 0 n | a ∈ A} / n
 

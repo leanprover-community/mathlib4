@@ -25,8 +25,7 @@ that:
   `QuadraticMap.polar_smul_left`, `QuadraticMap.polar_smul_right`:
   the map `QuadraticMap.polar Q := fun x y ↦ Q (x + y) - Q x - Q y` is bilinear.
 
-This notion generalizes to commutative semirings using the approach in
-{cite "izhakian2016"}[Izhakian–Knebusch–Rowen 2016] which
+This notion generalizes to commutative semirings using the approach in \[izhakian2016\]\[\] which
 requires that there be a (possibly non-unique) companion bilinear map `B` such that
 `∀ x y, Q (x + y) = Q x + Q y + B x y`. Over a ring, this `B` is precisely `QuadraticMap.polar Q`.
 
@@ -66,14 +65,14 @@ the correct definition of a quadratic maps in the noncommutative setting would r
 substantial refactors from the current version, such that $`Q(rm) = rQ(m)r^*` for some
 suitable conjugation $`r^*`.
 
-The [Zulip thread](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Quadratic.20Maps/near/395529867)
+The [Zulip
+thread](https://leanprover.zulipchat.com/#narrow/stream/116395-maths/topic/Quadratic.20Maps/near/395529867)
 has some further discussion.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Quadratic_form`
-* {url}`https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms`
-* {cite "izhakian2016"}[Z. Izhakian, M. Knebusch, L. Rowen, _Supertropical quadratic forms I_]
+* https://en.wikipedia.org/wiki/Quadratic\_form
+* https://en.wikipedia.org/wiki/Discriminant#Quadratic\_forms
 
 ## Tags
 
@@ -95,9 +94,10 @@ variable [CommRing R] [AddCommGroup M] [AddCommGroup N]
 
 namespace QuadraticMap
 
-/-- Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
+/--
+Up to a factor 2, `Q.polar` is the associated bilinear map for a quadratic map `Q`.
 
-Source of this name: {url}`https://en.wikipedia.org/wiki/Quadratic_form#Generalization`
+Source of this name: https://en.wikipedia.org/wiki/Quadratic\_form#Generalization
 -/
 def polar (f : M → N) (x y : M) :=
   f (x + y) - f x - f y
@@ -651,7 +651,7 @@ end NonUnitalNonAssocSemiring
 end QuadraticMap
 
 /-!
-### Associated bilinear maps
+# Associated bilinear maps
 
 If multiplication by 2 is invertible on the target module `N` of
 `QuadraticMap R M N`, then there is a linear bijection `QuadraticMap.associated`
@@ -1004,7 +1004,7 @@ end Associated
 
 section IsOrtho
 
-/-! ### Orthogonality -/
+/-! # Orthogonality -/
 
 section CommSemiring
 variable [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
@@ -1154,7 +1154,7 @@ end QuadraticMap
 section
 
 /-!
-### Quadratic forms and matrices
+# Quadratic forms and matrices
 
 Connect quadratic forms and matrices, in order to explicitly compute with them.
 The convention is twos out, so there might be a factor 2⁻¹ in the entries of the

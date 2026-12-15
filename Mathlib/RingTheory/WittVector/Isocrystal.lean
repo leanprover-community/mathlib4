@@ -26,7 +26,7 @@ Any one-dimensional isocrystal is isomorphic to `φ(p^m • x) : K(p,k) → K(p,
 
 This file proves this one-dimensional case of the classification theorem.
 The construction is described in Dupuis, Lewis, and Macbeth,
-{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
+‍\[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\].
 
 ## Main declarations
 
@@ -49,11 +49,10 @@ This file introduces notation in the scope `Isocrystal`.
 
 ## References
 
-* {cite "dupuis-lewis-macbeth2022"}[F. Dupuis, R. Y. Lewis, H. Macbeth,
-  _Formalized functional analysis with semilinear maps_]
-* {cite "manin1963"}[J. I. Manin,
-  _Theory of commutative formal groups over fields of finite characteristic_]
-* {url}`https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf`
+* ‍\[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\]
+* ‍\[Theory of commutative formal groups over fields of finite characteristic\]\[manin1963\]
+* [
+  https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf](https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf)
 -/
 
 @[expose] public section
@@ -76,7 +75,7 @@ section PerfectRing
 
 variable [IsDomain k] [CharP k p] [PerfectRing k p]
 
-/-! ### Frobenius-linear maps -/
+/-! # Frobenius-linear maps -/
 
 /-- The Frobenius automorphism of `k` induces an automorphism of `K`. -/
 def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
@@ -107,7 +106,7 @@ scoped[Isocrystal]
   notation3:50 M " ≃ᶠˡ[" p ", " k "] " M₂ =>
     LinearEquiv (WittVector.FractionRing.frobeniusRingHom p k) M M₂
 
-/-! ### Isocrystals -/
+/-! # Isocrystals -/
 
 /-- An isocrystal is a vector space over the field `K(p, k)` additionally equipped with a
 Frobenius-linear automorphism.
@@ -152,7 +151,7 @@ end PerfectRing
 
 open scoped Isocrystal
 
-/-! ### Classification of isocrystals in dimension 1 -/
+/-! # Classification of isocrystals in dimension 1 -/
 
 /-- Type synonym for `K(p, k)` to carry the standard 1-dimensional isocrystal structure
 of slope `m : ℤ`.

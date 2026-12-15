@@ -56,10 +56,10 @@ prove the version with a sum here, as it is simpler and more relevant for algori
 
 ## References
 
-* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
-* {cite "leighton1996"}[T. Leighton, _Notes on better master theorems for divide-and-conquer
-  recurrences_]
-* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
+* ‍\[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_\]\[akrabazzi1998\]
+* ‍\[T. Leighton, _Notes on better master theorems for divide-and-conquer
+  recurrences_\]\[leighton1996\]
+* ‍\[M. Eberl, _Asymptotic reasoning in a proof assistant_\]\[eberl2021\]
 -/
 
 public section
@@ -75,7 +75,7 @@ variable [Nonempty α] (R : AkraBazziRecurrence T g a b r)
 local notation "ε" => smoothingFn
 
 /-!
-### Technical lemmas
+# Technical lemmas
 
 The next several lemmas are technical results leading up to `rpow_p_mul_one_sub_smoothingFn_le` and
 `rpow_p_mul_one_add_smoothingFn_ge`, which are key steps in the main proof.
@@ -436,7 +436,7 @@ lemma rpow_p_mul_one_add_smoothingFn_ge :
   exact hn
 
 /-!
-### Main proof
+# Main proof
 
 This final section proves the Akra-Bazzi theorem.
 -/

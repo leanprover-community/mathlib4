@@ -63,10 +63,8 @@ The measure is denoted `volume`.
 
 ## References
 
-* [
-  https://en.wikipedia.org/wiki/Measure\_(mathematics)](https://en.wikipedia.org/wiki/Measure_(mathematics))
-* [
-  https://en.wikipedia.org/wiki/Almost\_everywhere](https://en.wikipedia.org/wiki/Almost_everywhere)
+* {url}`https://en.wikipedia.org/wiki/Measure_(mathematics)`
+* {url}`https://en.wikipedia.org/wiki/Almost_everywhere`
 
 ## Tags
 

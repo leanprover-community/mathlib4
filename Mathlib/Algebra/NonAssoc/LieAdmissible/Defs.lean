@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.Algebra.NonAssoc.PreLie.Basic
 
-import Mathlib.Algebra.HierarchyDesign
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -19,6 +17,7 @@ set_option doc.verso.suggestions false
 
 We define a Lie-admissible ring as a nonunital nonassociative ring such that the associator
 satisfies the identity
+
 ```
 associator x y z + associator z x y + associator y z x =
   associator y x z + associator z y x + associator x z y
@@ -42,8 +41,8 @@ documentation of `Algebra`.
 
 ## References
 
-{cite "munthe-kaas_lundervold_2013"}[Munthe-Kaas, H.Z., Lundervold, A. **On Post-Lie Algebras,
-Lie–Butcher Series and Moving Frames.**]
+‍\[Munthe-Kaas, H.Z., Lundervold, A. *On Post-Lie Algebras, Lie–Butcher Series and Moving
+Frames.*\]\[munthe-kaas\_lundervold\_2013\]
 -/
 
 public section
@@ -142,8 +141,10 @@ namespace Ring
 
 variable [Ring L]
 
-/-- Every ring is Lie-admissible.
-See {library_note}`reducible non-instances`. -/
+/--
+Every ring is Lie-admissible.
+See note \[reducible non-instances\].
+-/
 abbrev instLieAdmissibleRing : LieAdmissibleRing L where
   assoc_def := by
     suffices ∀ a b c : L, associator a b c = 0 by simp
@@ -156,8 +157,10 @@ namespace Algebra
 variable [Ring L] [Algebra R L]
 attribute [local instance] Ring.instLieAdmissibleRing
 
-/-- Every algebra is Lie-admissible.
-See {library_note}`reducible non-instances`. -/
+/--
+Every algebra is Lie-admissible.
+See note \[reducible non-instances\].
+-/
 abbrev instLieAdmissibleAlgebra : LieAdmissibleAlgebra R L where
   smul_comm := by simp
 

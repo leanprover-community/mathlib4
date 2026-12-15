@@ -27,11 +27,7 @@ Let `X` be a compact Hausdorff space.
 
 ## References
 
-See {cite "miraglia2006introduction"}[Miraglia 2006], Chapter 21 for a proof that
-`CompHaus` has enough projectives.
-
-* {cite "miraglia2006introduction"}[F. Miraglia,
-  _An Introduction to Partially Ordered Structures and Sheaves_]
+See \[miraglia2006introduction\] Chapter 21 for a proof that `CompHaus` has enough projectives.
 -/
 
 @[expose] public section

@@ -32,13 +32,12 @@ algebra on itself, defined by `act x y = Ad (exp x) y`.
 
 Quandles and racks were independently developed by multiple
 mathematicians.  David Joyce introduced quandles in his thesis
-({cite "Joyce1982"}[Joyce 1982]) to define an algebraic
-invariant of knot and link complements that is analogous to the fundamental group of the
+‍\[Joyce1982\] to define an algebraic invariant of knot and link
+complements that is analogous to the fundamental group of the
 exterior, and he showed that the quandle associated to an oriented
 knot is invariant up to orientation-reversed mirror image.  Racks were
 used by Fenn and Rourke for framed codimension-2 knots and
-links in {cite "FennRourke1992"}[Fenn–Rourke 1992]. Unital
-shelves are discussed in {cite "crans2017"}[Crans–Mukherjee–Przytycki 2017].
+links in \[FennRourke1992\]. Unital shelves are discussed in \[crans2017\].
 
 The name "rack" came from wordplay by Conway and Wraith for the "wrack
 and ruin" of forgetting everything but the conjugation operation for a
@@ -84,16 +83,8 @@ Use `open quandles` to use these.
   of a module over `Z[t,t⁻¹]`.
 * If `G` is a group, `H` a subgroup, and `z` in `H`, then there is a quandle `(G/H;z)` defined by
   `yH ◃ xH = yzy⁻¹xH`.  Every homogeneous quandle (i.e., a quandle `Q` whose automorphism group acts
-  transitively on `Q` as a set) is isomorphic to such a quandle.
-  There is a generalization to this arbitrary quandles in {cite "Joyce1982"}[Joyce's paper (Theorem
-  7.2)].
-
-## References
-
-* {cite "Joyce1982"}[D. Joyce, _A classifying invariant of knots, the knot quandle_]
-* {cite "FennRourke1992"}[R. Fenn, C. Rourke, _Racks and links in codimension two_]
-* {cite "crans2017"}[A. S. Crans, S. Mukherjee, J. H. Przytycki,
-  _On homology of associative shelves_]
+  transitively on `Q` as a set) is isomorphic to such a quandle. There is a generalization to this
+  arbitrary quandles in \[Joyce's paper (Theorem 7.2)\]\[Joyce1982\].
 
 ## Tags
 
@@ -135,7 +126,8 @@ structure ShelfHom (S₁ : Type*) (S₂ : Type*) [Shelf S₁] [Shelf S₂] where
   /-- The homomorphism property of a Shelf Homomorphism -/
   map_act' : ∀ {x y : S₁}, toFun (Shelf.act x y) = Shelf.act (toFun x) (toFun y)
 
-/-- A _rack_ is an automorphic set (a set with an action on itself by
+/--
+A _rack_ is an automorphic set (a set with an action on itself by
 bijections) that is self-distributive.  It is a shelf such that each
 element's action is invertible.
 
@@ -238,7 +230,8 @@ theorem self_distrib_inv {x y z : R} : x ◃⁻¹ y ◃⁻¹ z = (x ◃⁻¹ y) 
   rw [← left_cancel (x ◃⁻¹ y), right_inv, ← left_cancel x, right_inv, self_distrib]
   repeat' rw [right_inv]
 
-/-- The _adjoint action_ of a rack on itself is `op'`, and the adjoint
+/--
+The _adjoint action_ of a rack on itself is `op'`, and the adjoint
 action of `x ◃ y` is the conjugate of the action of `y` by the action
 of `x`. It is another way to understand the self-distributivity axiom.
 
@@ -472,7 +465,7 @@ def toConj (R : Type*) [Rack R] : R →◃ Quandle.Conj (R ≃ R) where
 section EnvelGroup
 
 /-!
-### Universal enveloping group of a rack
+# Universal enveloping group of a rack
 
 The universal enveloping group `EnvelGroup R` of a rack `R` is the
 universal group such that every rack homomorphism `R →◃ conj G` is

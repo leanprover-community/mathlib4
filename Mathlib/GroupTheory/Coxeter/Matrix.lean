@@ -28,8 +28,8 @@ that in this file.
 
 ## Implementation notes
 
-In some texts on Coxeter groups, each entry $`M_{i,i'}` of a Coxeter matrix can be either a
-positive integer or $`\infty`. In our treatment of Coxeter matrices, we use the value $0$ instead of
+In some texts on Coxeter groups, each entry $`M_{i,i'}` of a Coxeter matrix can be either a positive
+integer or $`\infty`. In our treatment of Coxeter matrices, we use the value $`0` instead of
 $`\infty`. This will turn out to have some fortunate consequences when defining the Coxeter group of
 a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
@@ -57,7 +57,7 @@ a Coxeter matrix and the standard geometric representation of a Coxeter group.
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] chapter IV
+* ‍\[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_\]\[bourbaki1968\] chapter IV
   pages 4--5, 13--15
 * [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 -/
@@ -98,9 +98,11 @@ theorem reindex_apply (i i' : B') : M.reindex e i i' = M (e.symm i) (e.symm i') 
 
 variable (n : ℕ)
 
-/-- The Coxeter matrix of type Aₙ.
+/--
+The Coxeter matrix of type Aₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
     o --- o --- o ⬝ ⬝ ⬝ ⬝ o --- o
 ```
@@ -113,9 +115,11 @@ protected def A : CoxeterMatrix (Fin n) where
   diagonal := by simp
   off_diagonal := by aesop
 
-/-- The Coxeter matrix of type Bₙ.
+/--
+The Coxeter matrix of type Bₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        4
     o --- o --- o ⬝ ⬝ ⬝ ⬝ o --- o
@@ -134,9 +138,11 @@ protected def B : CoxeterMatrix (Fin n) where
 then join n - 1 to n - 3 instead. For n ≥ 4, this gives a fork at n - 3 with tips n - 2 and n - 1.
 For n = 2, both n - 2 and n - 3 are 0. The first branch removes the only edge, giving D₂ = A₁ × A₁.
 For n = 3, the resulting path is 1 — 0 — 2, so D₃ is A₃ up to reindexing. -/
-/-- The Coxeter matrix of type Dₙ.
+/--
+The Coxeter matrix of type Dₙ.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
     o
      \
@@ -155,9 +161,11 @@ protected def D : CoxeterMatrix (Fin n) where
   diagonal := by simp
   off_diagonal := by aesop
 
-/-- The Coxeter matrix of type I₂(m).
+/--
+The Coxeter matrix of type I₂(m).
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
      m + 2
     o --- o
@@ -170,9 +178,11 @@ protected def I (m : ℕ) : CoxeterMatrix (Fin 2) where
   off_diagonal := by simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₆.
+/--
+The Coxeter matrix of type E₆.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -188,9 +198,11 @@ def E₆ : CoxeterMatrix (Fin 6) where
           2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₇.
+/--
+The Coxeter matrix of type E₇.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -207,9 +219,11 @@ def E₇ : CoxeterMatrix (Fin 7) where
           2, 2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type E₈.
+/--
+The Coxeter matrix of type E₈.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
                 o
                 |
@@ -227,9 +241,11 @@ def E₈ : CoxeterMatrix (Fin 8) where
           2, 2, 2, 2, 2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type F₄.
+/--
+The Coxeter matrix of type F₄.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
              4
     o --- o --- o --- o
@@ -242,9 +258,11 @@ def F₄ : CoxeterMatrix (Fin 4) where
           2, 2, 3, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type G₂.
+/--
+The Coxeter matrix of type G₂.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        6
     o --- o
@@ -255,9 +273,11 @@ def G₂ : CoxeterMatrix (Fin 2) where
           6, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type H₃.
+/--
+The Coxeter matrix of type H₃.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        5
     o --- o --- o
@@ -269,9 +289,11 @@ def H₃ : CoxeterMatrix (Fin 3) where
           2, 5, 1]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The Coxeter matrix of type H₄.
+/--
+The Coxeter matrix of type H₄.
 
 The corresponding Coxeter-Dynkin diagram is:
+
 ```
        5
     o --- o --- o --- o

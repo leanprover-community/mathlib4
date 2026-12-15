@@ -31,7 +31,7 @@ coverage, pretopology, site
 ## References
 
 * [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* ‍\[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_\]\[MM92\]
 * [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
@@ -48,6 +48,8 @@ open Category Limits Presieve
 variable {C : Type u} [Category.{v} C] [HasPullbacks C]
 variable (C)
 
+
+set_option doc.verso false
 /--
 A (Grothendieck) pretopology on `C` consists of a collection of families of morphisms with a fixed
 target `X` for every object `X` in `C`, called "coverings" of `X`, which satisfies the following
@@ -60,10 +62,10 @@ three axioms:
 In some sense, a pretopology can be seen as Grothendieck topology with weaker saturation conditions,
 in that each covering is not necessarily downward closed.
 
-See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or
-{cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Definition 2. -/
+See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or [MM92] Chapter III,
+Section 2, Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
-and {cite \"MM92\"}[MM92] calls this a basis for a topology."]
+and [MM92] calls this a basis for a topology."]
 structure Pretopology extends Precoverage C where
   /-- For all `X : C`, the coverings of `X` (sets of families of morphisms with target `X`) -/
   has_isos : ∀ ⦃X Y⦄ (f : Y ⟶ X) [IsIso f], Presieve.singleton f ∈ coverings X
@@ -72,6 +74,8 @@ structure Pretopology extends Precoverage C where
     ∀ ⦃X : C⦄ (S : Presieve X) (Ti : ∀ ⦃Y⦄ (f : Y ⟶ X), S f → Presieve Y),
       S ∈ coverings X → (∀ ⦃Y⦄ (f) (H : S f), Ti f H ∈ coverings Y) → S.bind Ti ∈ coverings X
 
+
+set_option doc.verso true
 namespace Pretopology
 
 instance : CoeFun (Pretopology C) fun _ => ∀ X : C, Set (Presieve X) :=
@@ -106,10 +110,11 @@ instance : Inhabited (Pretopology C) :=
 
 variable {C}
 
-/-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
+/--
+A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
-See also {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equation (2).
+See also \[MM92\] Chapter III, Section 2, Equation (2).
 -/
 @[stacks 00ZC]
 def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
@@ -135,9 +140,10 @@ theorem mem_toGrothendieck (K : Pretopology C) (X S) :
 end Pretopology
 
 variable {C} in
-/-- The largest pretopology generating the given Grothendieck topology.
+/--
+The largest pretopology generating the given Grothendieck topology.
 
-See {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equations (3,4).
+See \[MM92\] Chapter III, Section 2, Equations (3,4).
 -/
 def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopology C where
   coverings X := {R | Sieve.generate R ∈ J X}

@@ -47,9 +47,9 @@ have the finite intersection property, so their intersection is nonempty.
 
 ## References
 
-* {cite "debruijnerdos1951"}[N. G. de Bruijn, P. Erdős, _A colour problem for infinite graphs and a
-  problem in the theory of relations_]
-* {cite "rado1949"}[R. Rado, _Axiomatic treatment of rank in infinite sets_]
+* ‍\[N. G. de Bruijn, P. Erdős, _A colour problem for infinite graphs and a problem in the theory
+  of relations_\]\[debruijnerdos1951\]
+* ‍\[R. Rado, _Axiomatic treatment of rank in infinite sets_\]\[rado1949\]
 -/
 
 public section

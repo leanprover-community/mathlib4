@@ -26,15 +26,16 @@ Everything holds for the algebra versions where `L` is also an `R`-Module over a
 
 ## Main definitions
 
-  All are a defined as a `NonUnitalNonAssocRing` whose `associator` satisfies an identity.
-  * `LeftPreLieRing`
-  * `RightPreLieRing`
-  * `LeftPreLieAlgebra`
-  * `RightPreLieAlgebra`
+All are a defined as a `NonUnitalNonAssocRing` whose `associator` satisfies an identity.
+
+* `LeftPreLieRing`
+* `RightPreLieRing`
+* `LeftPreLieAlgebra`
+* `RightPreLieAlgebra`
 
 ## Main results
 
-  * Every `LeftPreLieRing` is a `RightPreLieRing` with the opposite multiplication.
+* Every `LeftPreLieRing` is a `RightPreLieRing` with the opposite multiplication.
 
 ## Implementation notes
 
@@ -43,10 +44,11 @@ Perhaps one could be favored but there is no real reason to.
 
 ## References
 
-{cite "chapoton_livernet_2001"}[F. Chapoton, M. Livernet, _Pre-Lie algebras and the rooted trees
-operad_] {cite "manchon_2011"}[D. Manchon, _A short survey on pre-Lie algebras_]
-{cite "oudom_guin_2008"}[J.-M. Oudom, D. Guin, _On the Lie enveloping algebra of a pre-Lie algebra_]
-{url}`https://ncatlab.org/nlab/show/pre-Lie+algebra`
+‍\[F. Chapoton, M. Livernet, _Pre-Lie algebras and the rooted trees
+operad_\]\[chapoton\_livernet\_2001\] ‍\[D. Manchon, _A short survey on pre-Lie
+algebras_\]\[manchon\_2011\] ‍\[J.-M. Oudom, D. Guin, _On the Lie enveloping algebra of a pre-Lie
+algebra_\]\[oudom\_guin\_2008\] [
+https://ncatlab.org/nlab/show/pre-Lie+algebra](https://ncatlab.org/nlab/show/pre-Lie+algebra)
 -/
 
 public section

@@ -98,15 +98,15 @@ the uniformity filter `𝓤 X : Filter (X × X)`.
 
 The structure `UniformSpace X` bundles a uniform structure on `X`, a topology on `X` and
 an assumption saying those are compatible. This may not seem mathematically reasonable at first,
-but is in fact an instance of the forgetful inheritance pattern. See
-{library_note}`forgetful inheritance` below.
+but is in fact an instance of the forgetful inheritance pattern. See Note \[forgetful inheritance\]
+below.
 
 ## References
 
 The formalization uses the books:
 
-* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
-* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
+* ‍\[N. Bourbaki, _General Topology_\]\[bourbaki1966\]
+* ‍\[I. M. James, _Topologies and Uniformities_\]\[james1999\]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -119,9 +119,7 @@ open scoped Topology
 
 universe u v ua ub uc ud
 
-/-!
-### Relations, seen as `SetRel α α`
--/
+/-! # Relations, seen as `SetRel α α` -/
 
 variable {α : Type ua} {β : Type ub} {γ : Type uc} {ι : Sort*}
 
@@ -189,13 +187,15 @@ theorem UniformSpace.Core.nhds_toTopologicalSpace {α : Type u} (u : Core α) (x
 
 -- the topological structure is embedded in the uniform structure
 -- to avoid instance diamond issues. See Note [forgetful inheritance].
-/-- A uniform space is a generalization of the "uniform" topological aspects of a
-  metric space. It consists of a filter on `α × α` called the "uniformity", which
-  satisfies properties analogous to the reflexivity, symmetry, and triangle properties
-  of a metric.
+/--
+A uniform space is a generalization of the "uniform" topological aspects of a
+metric space. It consists of a filter on `α × α` called the "uniformity", which
+satisfies properties analogous to the reflexivity, symmetry, and triangle properties
+of a metric.
 
-  A metric space has a natural uniformity, and a uniform space has a natural topology.
-  A topological group also has a natural uniformity, even when it is not metrizable. -/
+A metric space has a natural uniformity, and a uniform space has a natural topology.
+A topological group also has a natural uniformity, even when it is not metrizable.
+-/
 @[wikidata Q652446]
 class UniformSpace (α : Type u) extends TopologicalSpace α where
   /-- The uniformity filter. -/
@@ -425,9 +425,7 @@ theorem comp_comp_symm_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 �
     _ ⊆ w ○ w := by gcongr
     _ ⊆ s := w_sub
 
-/-!
-### Balls in uniform spaces
--/
+/-! # Balls in uniform spaces -/
 
 namespace UniformSpace
 
@@ -503,9 +501,7 @@ lemma isCover_iff_subset_iUnion_ball {U : SetRel β β} [U.IsSymm] {s N : Set β
 
 end UniformSpace
 
-/-!
-### Neighborhoods in uniform spaces
--/
+/-! # Neighborhoods in uniform spaces -/
 
 open SetRel
 
@@ -657,7 +653,7 @@ theorem Filter.HasBasis.biInter_biUnion_ball {p : ι → Prop} {U : ι → SetRe
   ext x
   simp [mem_closure_iff_nhds_basis (nhds_basis_uniformity' h), SetRel.ball]
 
-/-! ### Uniform continuity -/
+/-! # Uniform continuity -/
 
 variable [UniformSpace β]
 

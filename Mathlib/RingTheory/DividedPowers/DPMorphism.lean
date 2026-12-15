@@ -10,7 +10,8 @@ public import Mathlib.RingTheory.DividedPowers.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Divided power morphisms
+/-!
+# Divided power morphisms
 
 Let `A` and `B` be commutative (semi)rings, let `I` be an ideal of `A` and let `J` be an ideal of
 `B`. Given divided power structures on `I` and `J`, a ring morphism `A →+* B` is a _divided
@@ -42,14 +43,13 @@ cohomology.
 
 ## References
 
-* {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0_]
-* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline
-  cohomology_]
-
-* {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des
-  modules_]
-* {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_]
+* ‍\[P. Berthelot, _Cohomologie cristalline des schémas de
+  caractéristique $`p` > 0_\]\[Berthelot-1974\]
+* ‍\[P. Berthelot and A. Ogus, _Notes on crystalline
+  cohomology_\]\[BerthelotOgus-1978\]
+* ‍\[N. Roby, _Lois polynomes et lois formelles en théorie des
+  modules_\]\[Roby-1963\]
+* ‍\[N. Roby, _Les algèbres à puissances dividées_\]\[Roby-1965\]
 -/
 
 @[expose] public section
@@ -135,9 +135,11 @@ def mk' {f : A →+* B} (hf : IsDPMorphism hI hJ f) : DPMorphism hI hJ :=
 variable (hI hJ)
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- Given a ring homomorphism `A → B` and ideals `I ⊆ A` and `J ⊆ B` such that `I.map f ≤ J`,
-  this is the `A`-ideal on which `f (hI.dpow n x) = hJ.dpow n (f x)`.
-  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Proposition 2). -/
+/--
+Given a ring homomorphism `A → B` and ideals `I ⊆ A` and `J ⊆ B` such that `I.map f ≤ J`,
+this is the `A`-ideal on which `f (hI.dpow n x) = hJ.dpow n (f x)`.
+See \[N. Roby, _Les algèbres à puissances dividées_ (Proposition 2)\]\[Roby-1965\].
+-/
 def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J) : Ideal A where
   carrier  := {x ∈ I | ∀ n : ℕ, f (hI.dpow n (x : A)) = hJ.dpow n (f (x : A))}
   add_mem' := fun hx hy ↦ by
@@ -160,9 +162,11 @@ def _root_.DividedPowers.ideal_from_ringHom {f : A →+* B} (hf : I.map f ≤ J)
       hJ.dpow_mul (hf (mem_map_of_mem f hx.1)), hx.2 n]
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- The `DPMorphism` induced by a ring morphism, given that divided powers are compatible on a
-  generating set.
-  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Proposition 3). -/
+/--
+The `DPMorphism` induced by a ring morphism, given that divided powers are compatible on a
+generating set.
+See \[N. Roby, _Les algèbres à puissances dividées_ (Proposition 3)\]\[Roby-1965\].
+-/
 def fromGens {f : A →+* B} {S : Set A} (hS : I = span S) (hf : I.map f ≤ J)
     (h : ∀ {n : ℕ}, ∀ x ∈ S, f (hI.dpow n x) = hJ.dpow n (f x)) : DPMorphism hI hJ where
   toRingHom          := f
@@ -241,10 +245,11 @@ theorem dpow_comp_from_gens {S : Set A} (hS : I = span S) (hS' : ∀ s ∈ S, f 
     ∀ {n}, ∀ a ∈ I, hJ.dpow n (f a) = f (hI.dpow n a) :=
   (IsDPMorphism.on_span hI hJ hS hS' hdp).dpow_comp
 
-/-- If two divided power structures on the ideal `I` agree on a generating set, then they are
-  equal.
-  See {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_] (Corollary to
-  Proposition 3). -/
+/--
+If two divided power structures on the ideal `I` agree on a generating set, then they are
+equal.
+See \[N. Roby, _Les algèbres à puissances dividées_ (Corollary to Proposition 3)\]\[Roby-1965\].
+-/
 theorem dpow_eq_from_gens {S : Set A} (hS : I = span S)
     (hdp : ∀ {n : ℕ}, ∀ a ∈ S, hI.dpow n a = hI'.dpow n a) : hI' = hI := by
   ext n a

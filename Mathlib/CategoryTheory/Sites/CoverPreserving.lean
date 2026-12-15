@@ -34,7 +34,7 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 ## References
 
-* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
 * https://stacks.math.columbia.edu/tag/00WU
 -/
 
@@ -169,8 +169,10 @@ lemma Functor.isContinuous_of_coverPreserving (hF₁ : CompatiblePreserving.{max
       simpa using! congrArg _ ((hy₁ g hg).trans (hy₂ g hg).symm)
 
 variable (F J K) in
-/-- Continuous functors send covering sieves to covering sieves.
-The converse is false, see {cite "sga-4-tome-1"}[SGA4, III, Exemple 1.9.3]. -/
+/--
+Continuous functors send covering sieves to covering sieves.
+The converse is false, see \[SGA4, III, Exemple 1.9.3\]\[sga-4-tome-1\].
+-/
 lemma CoverPreserving.of_isContinuous [F.IsContinuous J K] : CoverPreserving J K F where
   cover_preserve {X S} hS := by
     rw [K.mem_iff_isSheafFor_closedSieves]

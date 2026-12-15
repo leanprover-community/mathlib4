@@ -56,8 +56,8 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
-* {cite "zbMATH02107988"}[S. Willard, _General Topology_]
+* [https://en.wikipedia.org/wiki/Separation\_axiom](https://en.wikipedia.org/wiki/Separation_axiom)
+* ‍\[Willard's _General Topology_\]\[zbMATH02107988\]
 -/
 
 @[expose] public section
@@ -917,8 +917,10 @@ theorem isOpen_inter_eq_singleton_of_mem_discrete {s : Set X} (hs : IsDiscrete s
   obtain ⟨t, ht_sub, ht_open, ht_x⟩ := mem_nhds_iff.mp hU_nhds
   grind
 
-/-- For point `x` in a discrete subset `s` of a topological space, there is a set `U`
+/--
+For point `x` in a discrete subset `s` of a topological space, there is a set `U`
 such that
+
 1. `U` is a punctured neighborhood of `x` (i.e. `U ∪ {x}` is a neighbourhood of `x`),
 2. `U` is disjoint from `s`.
 -/
@@ -949,7 +951,7 @@ lemma Function.update_eventuallyEq_nhdsNE
     Function.update f a b =ᶠ[𝓝[≠] a'] f :=
   (Function.update_eventuallyEq_cofinite f a b).filter_mono (nhdsNE_le_cofinite a')
 
-/-! ### R₁ (preregular) spaces -/
+/-! # R₁ (preregular) spaces -/
 
 section R1Space
 
@@ -1198,7 +1200,7 @@ theorem Bornology.relativelyCompact_eq_inCompact :
   Bornology.ext _ _ Filter.coclosedCompact_eq_cocompact
 
 /-!
-### Lemmas about a weakly locally compact R₁ space
+# Lemmas about a weakly locally compact R₁ space
 
 In fact, a space with these properties is locally compact and regular.
 Some lemmas are formulated using the latter assumptions below.

@@ -31,7 +31,7 @@ This deviates from the textbook definition of primitive recursive functions,
 which instead work with _`n`-ary_ functions. We formalize the textbook
 definition in `Nat.Primrec'`. `Nat.Primrec'.prim_iff` then proves it is
 equivalent to our chosen formulation. For more discussion of this and
-other design choices in this formalization, see {cite "carneiro2019"}[Carneiro 2019].
+other design choices in this formalization, see \[carneiro2019\].
 
 ## Main definitions
 
@@ -42,8 +42,8 @@ other design choices in this formalization, see {cite "carneiro2019"}[Carneiro 2
 
 ## References
 
-* {cite "carneiro2019"}[M. M. Carneiro,
-  _Formalizing computability theory via partial recursive functions_]
+* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+  functions_\]\[carneiro2019\]
 -/
 
 @[expose] public section

@@ -25,11 +25,14 @@ and prove some of their properties.
 
 * `IsAlgClosed k` is the typeclass saying `k` is an algebraically closed field, i.e. every
   polynomial in `k` splits.
+
 * `IsAlgClosure R K` is the typeclass saying `K` is an algebraic closure of `R`, where `R` is a
   commutative ring. This means that the map from `R` to `K` is injective, and `K` is
   algebraically closed and algebraic over `R`
+
 * `IsAlgClosed.lift` is a map from an algebraic extension `L` of `R`, into any algebraically
   closed extension of `R`.
+
 * `IsAlgClosure.equiv` is a proof that any two algebraic closures of the
   same field are isomorphic.
 
@@ -44,9 +47,7 @@ algebraic closure, algebraically closed
   For the stronger fact that only requires every such polynomial has a root in `K`,
   see `IsAlgClosure.of_exists_root`.
 
-  Reference: [
-  https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf](https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf),
-  Theorem 2
+  Reference: {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf`, Theorem 2
 -/
 
 @[expose] public section
@@ -325,7 +326,7 @@ theorem eval_surjective {p : M[X]} (hp : p.natDegree ≠ 0) : Function.Surjectiv
 
 /-- If E/L/K is a tower of field extensions with E/L algebraic, and if M is an algebraically
   closed extension of K, then any embedding of L/K into M/K extends to an embedding of E/K.
-  Known as the extension lemma in https://math.stackexchange.com/a/687914. -/
+  Known as the extension lemma in {url}`https://math.stackexchange.com/a/687914`. -/
 theorem surjective_domRestrict_of_isAlgebraic {E : Type*}
     [Field E] [Algebra K E] [Algebra L E] [IsScalarTower K L E] [Algebra.IsAlgebraic L E] :
     Function.Surjective fun φ : E →ₐ[K] M ↦ φ.domRestrict L :=

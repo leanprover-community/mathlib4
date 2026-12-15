@@ -43,8 +43,8 @@ such examples.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Principal\_homogeneous\_space
-* https://en.wikipedia.org/wiki/Affine\_space
+* {url}`https://en.wikipedia.org/wiki/Principal_homogeneous_space`
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
 -/
 
 @[expose] public section

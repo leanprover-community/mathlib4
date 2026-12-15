@@ -16,10 +16,10 @@ set_option doc.verso.suggestions false
 /-!
 # Distributions
 
-Let `E` be a real **finite-dimensional normed space**, `Ω` an open subset of `E`,
-and `F` a real **locally convex topological vector space**.
+Let `E` be a real *finite-dimensional normed space*, `Ω` an open subset of `E`,
+and `F` a real *locally convex topological vector space*.
 
-An **`F`-valued distribution on `Ω`** is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
+An *`F`-valued distribution on `Ω`* is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
 defined on the space `𝓓(Ω, ℝ)` of real-valued test functions, and taking values in `F`.
 In particular, if `𝕜` is an `RCLike` field, `𝓓'(Ω, 𝕜)` is the usual notion of real or complex
 distribution on `Ω`.
@@ -74,7 +74,7 @@ do not hesitate to refactor to a `def` instead.
 
 The theory of vector-valued distributions is not as well-known as its scalar-valued analog. The
 definition we choose is studied in
-{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_].
+‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\].
 
 Let us give two examples of how we plan to use this level of generality:
 
@@ -125,30 +125,29 @@ Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace to
 ### Choice of topology
 
 Our choice of the compact convergence topology on `𝓓'^{n}(Ω, F)` follows
-{cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_], §2, p. 49.
+‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49\]\[schwartz1957\].
 
 Note that, since `𝓓(Ω, ℝ)` is a Montel space, the topology on `𝓓'(Ω, F)` is also that of
 bounded convergence. Hence, our definition also agrees with
-{cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3.
+‍\[L. Schwartz, _Théorie des distributions_, Chapitre III, §3\]\[schwartz1950\].
 
-When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space
-(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §2, p. 71),
-hence these two topologies have no reason to be the same. Schwartz uses compact convergence as a
-default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_],
-§2, p. 50), which we follow here.
+When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space (see \[L. Schwartz, _Théorie
+des distributions_, Chapitre III, §2, p. 71\]\[schwartz1950\]), hence these two topologies have no
+reason to be the same. Schwartz uses compact convergence as a default (see \[L. Schwartz, _Théorie
+des distributions à valeurs vectorielles_, §2, p. 50\]\[schwartz1957\]), which we follow here.
 
-Finally, note that a **sequence** of distributions converges in `𝓓'(Ω, F)` if and only if it
+Finally, note that a *sequence* of distributions converges in `𝓓'(Ω, F)` if and only if it
 converges pointwise
-(see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3, Théorème
-XIII). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While
-this gives the same converging sequences as the topology of bounded/compact convergence, this is no
+(see \[L. Schwartz, _Théorie des distributions_, Chapitre III, §3, Théorème XIII\]\[schwartz1950\]).
+Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While this
+gives the same converging sequences as the topology of bounded/compact convergence, this is no
 longer true for general filters.
 
 ## References
 
-* {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_]
-* {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_]
-* {cite "hormander2003"}[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_]
+* ‍\[L. Schwartz, _Théorie des distributions_\]\[schwartz1950\]
+* ‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\]
+* ‍\[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_\]\[hormander2003\]
 -/
 
 @[expose] public section

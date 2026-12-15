@@ -45,6 +45,7 @@ working with.
 * If `f : X ⟶ Y`, then the map `factorThruImage f : X ⟶ image f` is an epimorphism, and the map
   `factorThruCoimage f : coimage f ⟶ Y` is a monomorphism.
 * Factoring through the image and coimage is a strong epi-mono factorisation. This means that
+
   * every abelian category has images. We provide the isomorphism
     `imageIsoImage : abelian.image f ≅ limits.image f`.
   * the canonical morphism `coimageImageComparison : coimage f ⟶ image f`
@@ -80,8 +81,8 @@ convention:
 
 ## References
 
-* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
-* {cite "aluffi2016"}[P. Aluffi, _Algebra: Chapter 0_]
+* ‍\[F. Borceux, _Handbook of Categorical Algebra 2_\]\[borceux-vol2\]
+* ‍\[P. Aluffi, _Algebra: Chapter 0_\]\[aluffi2016\]
 -/
 
 @[expose] public section
@@ -642,9 +643,10 @@ section EpiPullback
 
 variable {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z)
 
-/-- In an abelian category, the pullback of an epimorphism is an epimorphism.
-    Proof from {cite "aluffi2016"}[Aluffi 2016], IX.2.3, cf.
-    {cite "borceux-vol2"}[Borceux 1994], 1.7.6 -/
+/--
+In an abelian category, the pullback of an epimorphism is an epimorphism.
+Proof from \[aluffi2016, IX.2.3\], cf. \[borceux-vol2, 1.7.6\]
+-/
 instance epi_pullback_of_epi_f [Epi f] : Epi (pullback.snd f g) :=
   -- It will suffice to consider some morphism e : Y ⟶ R such that
     -- pullback.snd f g ≫ e = 0 and show that e = 0.

@@ -21,7 +21,7 @@ homogeneous tensors by:
 
 $$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
+where $`A` and $`B` are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, as is the type
@@ -43,7 +43,7 @@ multiplication follows trivially from this after some point-free nonsense.
 ## References
 
 * https://math.stackexchange.com/q/202718/1896
-* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
+* ‍\[_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)\]\[bourbaki1989\]
 -/
 
 @[expose] public section
@@ -100,9 +100,11 @@ theorem gradedCommAux_comp_gradedCommAux :
   rw [gradedCommAux_lof_tmul, LinearMap.map_smul_of_tower, gradedCommAux_lof_tmul, smul_smul,
     mul_comm i.2 i.1, Int.units_mul_self, one_smul]
 
-/-- The braiding operation for tensor products of externally `ι`-graded algebras.
+/--
+The braiding operation for tensor products of externally `ι`-graded algebras.
 
-This sends $`a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
+This sends $`a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`.
+-/
 def gradedComm :
     (⨁ i, 𝒜 i) ⊗[R] (⨁ i, ℬ i) ≃ₗ[R] (⨁ i, ℬ i) ⊗[R] (⨁ i, 𝒜 i) := by
   refine TensorProduct.directSum R R 𝒜 ℬ ≪≫ₗ ?_ ≪≫ₗ (TensorProduct.directSum R R ℬ 𝒜).symm

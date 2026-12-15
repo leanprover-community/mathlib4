@@ -20,8 +20,8 @@ This file contains a recurrence formula for the characteristic polynomial of an 
 matrix, in a noncomputable and a computable form, and a proof that the recurrence computes
 `Matrix.charpoly`.
 
-The recurrence comes from equation 5.1 of {cite "rehmanipsen2011"}[Rehman-Ipsen]. For an `n × n`
-upper Hessenberg matrix `H` it successively computes the characteristic polynomials
+The recurrence comes from equation 5.1 of \[Rehman-Ipsen\]\[rehmanipsen2011\]. For an `n × n` upper
+Hessenberg matrix `H` it successively computes the characteristic polynomials
 `pᵢ(X) = det (X * I - Hᵢ)` of the leading principal submatrices `Hᵢ` of order `i`:
 
 ```
@@ -109,8 +109,8 @@ In the formalization:
 
 ## References
 
-* {cite "rehmanipsen2011"}[R. Rehman, I. C. F. Ipsen,
-  _La Budde's method for computing characteristic polynomials_]
+* ‍\[Rizwana Rehman, Ilse C. F. Ipsen,
+  _La Budde's method for computing characteristic polynomials_\]\[rehmanipsen2011\]
 -/
 
 public section
@@ -149,7 +149,8 @@ theorem hessP_succ (k : ℕ) :
 
 theorem hessCharpoly_eq : hessCharpoly n H = hessP n H n := rfl
 
-/-! ## The recurrence on coefficient lists
+/-!
+# The recurrence on coefficient lists
 
 This section defines the recurrence on a polynomial representation (lists of coefficients) that the
 kernel can compute.
@@ -246,7 +247,7 @@ end Mathlib.Tactic.Hessenberg
 
 end
 
-/-! ## Correctness of the recurrence -/
+/-! # Correctness of the recurrence -/
 
 open Polynomial Finset
 
@@ -334,7 +335,7 @@ open Matrix
 
 variable {R : Type*} [CommRing R]
 
-/-! ## The last-column expansion of the determinant of an upper Hessenberg matrix -/
+/-! # The last-column expansion of the determinant of an upper Hessenberg matrix -/
 
 section Expansion
 
@@ -389,7 +390,7 @@ end Expansion
 
 variable {n : ℕ}
 
-/-! ## The recurrence computes the characteristic polynomial -/
+/-! # The recurrence computes the characteristic polynomial -/
 
 /-- Computation of the characteristic polynomial of an upper Hessenberg matrix by Laplace expansion
 of the determinant of its characteristic matrix. -/

@@ -47,8 +47,7 @@ In generalized Boolean algebras, the symmetric difference operator is:
 The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
 Proof from the Book" by John McCuan:
 
-* [
-  https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf](https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf)
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 
 ## Tags
 
@@ -587,7 +586,7 @@ theorem Codisjoint.bihimp_inf_bihimp_le_right (h : Codisjoint b c) : a ⇔ b ⊓
 
 end BooleanAlgebra
 
-/-! # Prod -/
+/-! ### Prod -/
 
 section Prod
 
@@ -603,7 +602,7 @@ theorem symmDiff_snd [GeneralizedCoheytingAlgebra α] [GeneralizedCoheytingAlgeb
 
 end Prod
 
-/-! # Pi -/
+/-! ### Pi -/
 
 namespace Pi
 

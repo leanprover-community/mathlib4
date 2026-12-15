@@ -28,7 +28,7 @@ Skew polynomials are represented as `SkewMonoidAlgebra R (Multiplicative ℕ)`,
 where `R` is usually at least a Semiring. In this file, we define `SkewPolynomial`
 and provide basic instances.
 
-**Note**: To register the endomorphism `φ` see notation below.
+*Note*: To register the endomorphism `φ` see notation below.
 
 ## Notation
 
@@ -71,22 +71,19 @@ uses an acting `AddMonoid M` and so we need to use `Multiplicative ℕ` for the 
 For associativity to hold, there should be an instance of
 `MulSemiringAction (Multiplicative ℕ) R` present in the context.
 For example, in the context of $`\mathbb{F}_q`-linear polynomials, this can be the
-$q$-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
+$`q`-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
 
 ## References
 
-The definition is inspired by Chapter 3 of {cite "Papikian2023"}[Papikian 2023].
-
-* {cite "Papikian2023"}[M. Papikian, _Drinfeld Modules_]
-* {cite "ore33"}[O. Ore, _Theory of Non-Commutative Polynomials_]
+The definition is inspired by Chapter 3 of \[Papikian2023\].
 
 ## Tags
 
 Skew Polynomials, Twisted Polynomials.
 
-Note that {cite "ore33"}[Ore 1933] proposes a more general
-definition of skew polynomial ring, where the multiplication is determined by
-$`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and `δ` is a derivation.
+Note that \[ore33\] proposes a more general definition of skew polynomial ring, where the
+multiplication is determined by  $`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and
+`δ` is a derivation.
 -/
 
 @[expose] public section

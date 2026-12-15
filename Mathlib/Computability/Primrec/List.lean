@@ -20,8 +20,8 @@ relate to operation on lists.
 
 ## References
 
-* {cite "carneiro2019"}[M. M. Carneiro,
-  _Formalizing computability theory via partial recursive functions_]
+* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+  functions_\]\[carneiro2019\]
 -/
 
 @[expose] public section

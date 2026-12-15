@@ -30,7 +30,7 @@ if the `n`-th coefficient of the characteristic polynomial of `ad R L x` is non-
 
 ## References
 
-* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
+* ‍\[barnes1967\]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
 -/
 
 @[expose] public section

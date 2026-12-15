@@ -24,10 +24,8 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## References
 
-* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
-  [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
-* {cite "lam_reyes_2009"}[T. Y. Lam, M. L. Reyes,
-  _Oka and Ako ideal families in commutative rings_], 2009
+* ‍\[stacks-project\]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+* ‍\[lam\_reyes\_2009\]: _Oka and Ako ideal families in commutative rings_, 2009
 -/
 
 public section
@@ -60,11 +58,14 @@ theorem isPrime_of_maximal_not {I : Ideal R} (hI : Maximal (¬P ·) I) : I.IsPri
       (fun H ↦ hb <| H ▸ mem_colon_span_singleton.2 (mul_comm a b ▸ hab))
     exact hI.prop (hP.oka h₁ h₂)
 
-/-- If a ring `R` verify:
+/--
+If a ring `R` verify:
+
 1. All prime ideals of `R` satisfy an Oka predicate `P`.
 2. One ideal not satisfying `P` implies that there is an ideal maximal for not satisfying `P`.
 
-Then all the ideals of `R` satisfy `P`. -/
+Then all the ideals of `R` satisfy `P`.
+-/
 theorem forall_of_forall_prime (hmax : ∀ I, ¬P I → ∃ I, Maximal (¬P ·) I)
     (hprime : ∀ I, I.IsPrime → P I) (I : Ideal R) : P I := by
   by_contra hI

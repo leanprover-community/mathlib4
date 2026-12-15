@@ -16,6 +16,7 @@ set_option doc.verso.suggestions false
 
 In this file we work with _contents_. A content `λ` is a function from a certain class of subsets
 (such as the compact subsets) to `ℝ≥0` that is
+
 * additive: If `K₁` and `K₂` are disjoint sets in the domain of `λ`,
   then `λ(K₁ ∪ K₂) = λ(K₁) + λ(K₂)`;
 * subadditive: If `K₁` and `K₂` are in the domain of `λ`, then `λ(K₁ ∪ K₂) ≤ λ(K₁) + λ(K₂)`;
@@ -51,8 +52,9 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
-* {url}`https://en.wikipedia.org/wiki/Content_(measure_theory)`
+* ‍\[P. R. Halmos, _Measure Theory_\]\[halmos1950measure\], §53
+* [
+  https://en.wikipedia.org/wiki/Content\_(measure\_theory)](https://en.wikipedia.org/wiki/Content_(measure_theory))
 -/
 
 open scoped Finset

@@ -40,8 +40,8 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 
 ## References
 
-* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
-  _Analysis in Banach spaces_]
+* ‍\[Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
+  Springer, 2016.\]\[Hytonen\_VanNeerven\_Veraar\_Wies\_2016\]
 -/
 
 @[expose] public section
@@ -86,7 +86,7 @@ end Definitions
 
 open MeasureTheory
 
-/-! ## Strongly measurable functions -/
+/-! # Strongly measurable functions -/
 
 section StronglyMeasurable
 variable {_ : MeasurableSpace α} {f : α → β} {g : ℕ → α} {m : ℕ}
@@ -606,9 +606,7 @@ protected theorem leOnePart [Group β] [Lattice β] [ContinuousSup β] [Continuo
 
 end Order
 
-/-!
-### Big operators: `∏` and `∑`
--/
+/-! # Big operators: `∏` and `∑` -/
 
 section Monoid
 
@@ -832,11 +830,13 @@ protected theorem piecewise {m : MeasurableSpace α} [TopologicalSpace β] {s : 
   · simpa [@Set.piecewise_eq_of_notMem _ _ _ _ _ (fun _ => Classical.propDecidable _) _ hx,
       hx] using hg.tendsto_approx x
 
-/-- this is slightly different from `StronglyMeasurable.piecewise`. It can be used to show
+/--
+this is slightly different from `StronglyMeasurable.piecewise`. It can be used to show
 `StronglyMeasurable (ite (x=0) 0 1)` by
-`exact StronglyMeasurable.ite (measurableSet_singleton 0) stronglyMeasurable_const
-stronglyMeasurable_const`, but replacing `StronglyMeasurable.ite` by
-`StronglyMeasurable.piecewise` in that example proof does not work. -/
+`exact StronglyMeasurable.ite (measurableSet_singleton 0) stronglyMeasurable_const stronglyMeasurable_const`,
+but replacing `StronglyMeasurable.ite` by `StronglyMeasurable.piecewise` in that example proof does
+not work.
+-/
 protected theorem ite {_ : MeasurableSpace α} [TopologicalSpace β] {p : α → Prop}
     {_ : DecidablePred p} (hp : MeasurableSet { a : α | p a }) (hf : StronglyMeasurable f)
     (hg : StronglyMeasurable g) : StronglyMeasurable fun x => ite (p x) (f x) (g x) :=
@@ -1004,11 +1004,13 @@ protected theorem nnNorm {_ : MeasurableSpace α} {β : Type*} [SeminormedAddCom
 
 @[deprecated (since := "2026-10-31")] protected alias nnnorm := StronglyMeasurable.nnNorm
 
-/-- The `eNorm` of a strongly measurable function is measurable.
+/--
+The `eNorm` of a strongly measurable function is measurable.
 
 Unlike `StrongMeasurable.norm` and `StronglyMeasurable.nnNorm`, this lemma proves measurability,
-**not** strong measurability. This is an intentional decision: for functions taking values in
-ℝ≥0∞, measurability is much more useful than strong measurability. -/
+*not* strong measurability. This is an intentional decision: for functions taking values in
+ℝ≥0∞, measurability is much more useful than strong measurability.
+-/
 @[fun_prop]
 protected theorem eNorm {_ : MeasurableSpace α} {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {f : α → ε} (hf : StronglyMeasurable f) : Measurable (‖f ·‖ₑ) :=
@@ -1114,7 +1116,7 @@ theorem exists_spanning_measurableSet_norm_le [SeminormedAddCommGroup β] {m m0 
 
 end StronglyMeasurable
 
-/-! ## Finitely strongly measurable functions -/
+/-! # Finitely strongly measurable functions -/
 
 theorem finStronglyMeasurable_zero {α β} {m : MeasurableSpace α} {μ : Measure α} [Zero β]
     [TopologicalSpace β] : FinStronglyMeasurable (0 : α → β) μ :=

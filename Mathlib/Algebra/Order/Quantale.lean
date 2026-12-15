@@ -18,8 +18,7 @@ set_option doc.verso.suggestions false
 
 Quantales are the non-commutative generalization of locales/frames and as such are linked
 to point-free topology and order theory. Applications are found throughout logic,
-quantum mechanics, and computer science (see e.g. {cite "Vickers1989"}[Vickers 1989];
-{cite "Mulvey1986"}[Mulvey 1986]).
+quantum mechanics, and computer science (see e.g. \[Vickers1989\] and \[Mulvey1986\]).
 
 The most general definition of quantale occurring in literature, is that a quantale is a semigroup
 distributing over a complete sup-semilattice. In our definition below, we use the fact that
@@ -38,11 +37,9 @@ integral, and involutive quantales easier to add on later.
 * `IsQuantale` and `IsAddQuantale` : Typeclass mixin for a (additive) semigroup distributing
   over a complete lattice, i.e satisfying `x * (sSup s) = ⨆ y ∈ s, x * y` and
   `(sSup s) * y = ⨆ x ∈ s, x * y`;
-
 * `Quantale` and `AddQuantale` : Structures serving as a typeclass alias, so one can write
   `variable? [Quantale α]` instead of `variable [Semigroup α] [CompleteLattice α] [IsQuantale α]`,
   and similarly for the additive variant.
-
 * `leftMulResiduation`, `rightMulResiduation`, `leftAddResiduation`, `rightAddResiduation` :
   Defining the left- and right- residuations of the semigroup (see notation below).
 * Finally, we provide basic distributivity laws for sSup into iSup and sup, monotonicity of
@@ -55,12 +52,9 @@ integral, and involutive quantales easier to add on later.
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Quantale`
-{url}`https://encyclopediaofmath.org/wiki/Quantale`
-{url}`https://ncatlab.org/nlab/show/quantale`
-
-* {cite "Vickers1989"}[S. Vickers, _Topology via Logic_]
-* {cite "Mulvey1986"}[C. J. Mulvey, _&_]
+[https://en.wikipedia.org/wiki/Quantale](https://en.wikipedia.org/wiki/Quantale)
+[https://encyclopediaofmath.org/wiki/Quantale](https://encyclopediaofmath.org/wiki/Quantale)
+[https://ncatlab.org/nlab/show/quantale](https://ncatlab.org/nlab/show/quantale)
 -/
 
 @[expose] public section

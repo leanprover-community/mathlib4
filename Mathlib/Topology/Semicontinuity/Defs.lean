@@ -59,8 +59,8 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 ## References
 
-* [https://en.wikipedia.org/wiki/Semi-continuity](https://en.wikipedia.org/wiki/Semi-continuity)
-* [https://en.wikipedia.org/wiki/Hemicontinuity](https://en.wikipedia.org/wiki/Hemicontinuity)
+* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
+* {url}`https://en.wikipedia.org/wiki/Hemicontinuity`
 -/
 
 @[expose] public section
@@ -71,17 +71,15 @@ open Set Function Filter
 
 variable {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace γ]
 
-/-! # Main definitions -/
+/-! ## Main definitions -/
 
 section Semicontinuous
 
-/--
-A relation `r : α → β → Prop` is semicontinuous within `s` at `x : α`, if whenever `r x y`
+/-- A relation `r : α → β → Prop` is semicontinuous within `s` at `x : α`, if whenever `r x y`
 is true, it is also true for all `x'` sufficiently close to `x` within `s`.
 
 This notion generalizes lower and upper semicontinuity of functions, as well as
-lower and upper hemicontinuity of set-valued correspondences.
--/
+lower and upper hemicontinuity of set-valued correspondences. -/
 def SemicontinuousWithinAt (r : α → β → Prop) (s : Set α) (x : α) :=
   ∀ y, r x y → ∀ᶠ x' in 𝓝[s] x, r x' y
 
@@ -219,7 +217,7 @@ theorem Semicontinuous.inf {r' : α → β → Prop} (h : Semicontinuous r) (h' 
 theorem Semicontinuous.sup {r' : α → β → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
     Semicontinuous (r ⊔ r') := fun a ↦ (h a).sup (h' a)
 
-/-! # Constants -/
+/-! ### Constants -/
 
 theorem SemicontinuousWithinAt.const {f : β → Prop} : SemicontinuousWithinAt (fun _x => f) s x :=
   fun _y hy => Filter.Eventually.of_forall fun _x => hy
@@ -233,7 +231,7 @@ theorem SemicontinuousOn.const {f : β → Prop} : SemicontinuousOn (fun _x => f
 theorem Semicontinuous.const {f : β → Prop} : Semicontinuous fun _x : α => f := fun _x =>
   SemicontinuousAt.const
 
-/-! # Precomposition with a continuous map -/
+/-! ### Precomposition with a continuous map -/
 
 variable {x : γ} {g : γ → α} {s : Set γ} {t : Set α}
 
@@ -263,7 +261,7 @@ end Semicontinuous
 
 section Preorder
 
-/-! # Lower and Upper Semicontinuity -/
+/-! ## Lower and Upper Semicontinuity -/
 
 variable [Preorder β] {f g : α → β} {x : α} {s t : Set α} {y z : β}
 
@@ -339,9 +337,11 @@ lemma lowerSemicontinuous_iff {f : α → β} :
 
 end Definitions
 
-/-! # Lower semicontinuous functions -/
+/-!
+### Lower semicontinuous functions
+-/
 
-/-! # Basic dot notation interface for lower semicontinuity -/
+/-! #### Basic dot notation interface for lower semicontinuity -/
 
 @[to_dual]
 theorem LowerSemicontinuousWithinAt.mono (h : LowerSemicontinuousWithinAt f s x) (hst : t ⊆ s) :
@@ -404,7 +404,7 @@ theorem LowerSemicontinuous.lowerSemicontinuousOn (h : LowerSemicontinuous f) (s
     LowerSemicontinuousOn f s :=
   h.semicontinuousOn s
 
-/-! # Constants -/
+/-! #### Constants -/
 
 @[to_dual]
 theorem lowerSemicontinuousWithinAt_const : LowerSemicontinuousWithinAt (fun _x => z) s x :=
@@ -422,7 +422,7 @@ theorem lowerSemicontinuousOn_const : LowerSemicontinuousOn (fun _x => z) s :=
 theorem lowerSemicontinuous_const : LowerSemicontinuous fun _x : α => z :=
   Semicontinuous.const
 
-/-! # Composition -/
+/-! #### Composition -/
 section
 
 variable {g : γ → α} {x : γ} {t : Set γ}
@@ -499,7 +499,7 @@ end LinearOrder
 
 section Hemi
 
-/-! # Lower and Upper Hemicontinuity -/
+/-! ## Lower and Upper Hemicontinuity -/
 
 variable [TopologicalSpace β]
 
@@ -588,9 +588,11 @@ lemma upperHemicontinuous_iff {f : α → Set β} :
 
 end Definitions
 
-/-! # Lower hemicontinuous functions -/
+/-!
+### Lower hemicontinuous functions
+-/
 
-/-! # Basic dot notation interface for lower hemicontinuity -/
+/-! #### Basic dot notation interface for lower hemicontinuity -/
 
 variable {f g : α → Set β} {x : α} {s t : Set α} {y z : Set β}
 
@@ -676,7 +678,7 @@ lemma lowerHemicontinuous_iff_frequently :
 alias ⟨LowerHemicontinuous.frequently, LowerHemicontinuous.of_frequently⟩ :=
   lowerHemicontinuous_iff_frequently
 
-/-! # Constants -/
+/-! #### Constants -/
 
 theorem LowerHemicontinuousWithinAt.const : LowerHemicontinuousWithinAt (fun _x => z) s x :=
   SemicontinuousWithinAt.const
@@ -690,7 +692,7 @@ theorem LowerHemicontinuousOn.const : LowerHemicontinuousOn (fun _x => z) s :=
 theorem LowerHemicontinuous.const : LowerHemicontinuous fun _x : α => z :=
   Semicontinuous.const
 
-/-! # Composition -/
+/-! #### Composition -/
 section
 
 variable {g : γ → α} {x : γ} {t : Set γ}
@@ -717,9 +719,11 @@ theorem LowerHemicontinuous.comp
 
 end
 
-/-! # Upper hemicontinuous functions -/
+/-!
+### Upper hemicontinuous functions
+-/
 
-/-! # Basic dot notation interface for upper hemicontinuity -/
+/-! #### Basic dot notation interface for upper hemicontinuity -/
 
 theorem UpperHemicontinuousWithinAt.mono (h : UpperHemicontinuousWithinAt f s x) (hst : t ⊆ s) :
     UpperHemicontinuousWithinAt f t x :=
@@ -802,7 +806,7 @@ lemma upperHemicontinuous_iff_frequently :
 alias ⟨UpperHemicontinuous.frequently, UpperHemicontinuous.of_frequently⟩ :=
   upperHemicontinuous_iff_frequently
 
-/-! # Constants -/
+/-! #### Constants -/
 
 theorem UpperHemicontinuousWithinAt.const : UpperHemicontinuousWithinAt (fun _x => z) s x :=
   SemicontinuousWithinAt.const
@@ -816,7 +820,7 @@ theorem UpperHemicontinuousOn.const : UpperHemicontinuousOn (fun _x => z) s :=
 theorem UpperHemicontinuous.const : UpperHemicontinuous fun _x : α => z :=
   Semicontinuous.const
 
-/-! # Composition -/
+/-! #### Composition -/
 
 section
 
@@ -849,9 +853,9 @@ end Hemi
 
 section Sections
 
-/-! # Open lower sections -/
+/-! ## Open lower sections -/
 
-/-! # Definitions -/
+/-! ### Definitions -/
 
 /-- A function `f : α → Set β` has open lower sections on `s` if it has open lower sections within
 `s` at every `x ∈ s`. -/
@@ -869,7 +873,7 @@ variable {f g : α → Set β} {x : α} {s t : Set α} {z : Set β}
 theorem hasOpenLowerSections_iff_isOpen : HasOpenLowerSections f ↔ ∀ b, IsOpen {x | b ∈ f x} := by
   simp [semicontinuous_iff_isOpen]
 
-/-! # Basic dot notation interface -/
+/-! ### Basic dot notation interface -/
 
 theorem HasOpenLowerSectionsOn.mono (h : HasOpenLowerSectionsOn f s) (hst : t ⊆ s) :
     HasOpenLowerSectionsOn f t :=
@@ -887,7 +891,7 @@ theorem HasOpenLowerSections.hasOpenLowerSectionsOn (h : HasOpenLowerSections f)
     HasOpenLowerSectionsOn f s :=
   h.semicontinuousOn s
 
-/-! # Constants -/
+/-! ### Constants -/
 
 theorem HasOpenLowerSectionsOn.const : HasOpenLowerSectionsOn (fun _x => z) s :=
   SemicontinuousOn.const
@@ -895,7 +899,7 @@ theorem HasOpenLowerSectionsOn.const : HasOpenLowerSectionsOn (fun _x => z) s :=
 theorem HasOpenLowerSections.const : HasOpenLowerSections fun _x : α => z :=
   Semicontinuous.const
 
-/-! # Intersection and Union -/
+/-! ### Intersection and Union -/
 
 theorem HasOpenLowerSectionsOn.inter {f g : α → Set β} {s : Set α} (hf : HasOpenLowerSectionsOn f s)
   (hg : HasOpenLowerSectionsOn g s) : HasOpenLowerSectionsOn (fun x ↦ f x ∩ g x) s := hf.inf hg
@@ -909,7 +913,7 @@ theorem HasOpenLowerSections.inter {f g : α → Set β} (hf : HasOpenLowerSecti
 theorem HasOpenLowerSections.union {f g : α → Set β} (hf : HasOpenLowerSections f)
   (hg : HasOpenLowerSections g) : HasOpenLowerSections (fun x ↦ f x ∪ g x) := hf.sup hg
 
-/-! # Composition -/
+/-! ### Composition -/
 
 section
 
@@ -930,8 +934,7 @@ end Sections
 
 section Graph
 
-/-!
-# Correspondence Graphs (CGraph)
+/-! ## Correspondence Graphs (CGraph)
 
 We define the graph of a correspondence `f : α → Set β` to be the set of all pairs
 `(x, y) : α × β` such that `y ∈ f x`. We use the term `CGraph` to refer to this construct.
@@ -964,8 +967,7 @@ theorem HasOpenCGraph.comp {f : α → Set β} (hf : HasOpenCGraph f) (hg : Cont
 
 end
 
-/-!
-# Implications
+/-! ### Implications
 
 A correspondence with an open graph has open lower sections. And a correspondence
 with open lower sections is lower hemicontinuous.

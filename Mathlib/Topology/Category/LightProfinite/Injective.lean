@@ -33,10 +33,8 @@ category `LightProfinite`. The proof uses an inductive extension argument along 
 
 ## References
 
-* [
-  https://kskedlaya.org/condensed/sec\_profinite\_set.html#sec\_profinite\_set-5](https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5)
-* [
-  https://www.youtube.com/watch?v=\_4G582SIo28&t=3187s](https://www.youtube.com/watch?v=_4G582SIo28&t=3187s)
+* {url}`https://kskedlaya.org/condensed/sec_profinite_set.html#sec_profinite_set-5`
+* {url}`https://www.youtube.com/watch?v=_4G582SIo28&t=3187s`
 -/
 
 public section
@@ -47,17 +45,14 @@ open Set Topology CategoryTheory Limits
 
 namespace Profinite
 
-/--
-This is the key statement for the inductive proof of injectivity of light profinite spaces.
+/-- This is the key statement for the inductive proof of injectivity of light profinite spaces.
 Given a commutative square
-
 ```
 X >-f->  Y
 |g       |g'
 v        v
 S -f'->> T
 ```
-
 where `Y` is profinite, `S` is finite, `f` is injective and `f'` is surjective,
 there exists a diagonal map `k : Y → S` making the diagram commute.
 -/

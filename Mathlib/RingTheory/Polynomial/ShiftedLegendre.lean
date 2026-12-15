@@ -24,8 +24,7 @@ polynomial in `ℤ[X]`. We prove some basic properties of the Legendre polynomia
 
 ## References
 
-* [
-  https://en.wikipedia.org/wiki/Legendre\_polynomials](https://en.wikipedia.org/wiki/Legendre_polynomials)
+* {url}`https://en.wikipedia.org/wiki/Legendre_polynomials`
 
 ## Tags
 

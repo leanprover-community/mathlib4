@@ -44,8 +44,9 @@ without first determining the normalizations once and for all.
 
 ## References
 
-* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_] Chapter VI §3, Valuations.
-* {url}`https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations`
+* ‍\[N. Bourbaki, _Commutative Algebra_\]\[bourbaki1989b\] Chapter VI §3, Valuations.
+* [
+  https://en.wikipedia.org/wiki/Valuation\_(algebra)#Extension\_of\_valuations](https://en.wikipedia.org/wiki/Valuation_(algebra)#Extension_of_valuations)
 
 ## Tags
 

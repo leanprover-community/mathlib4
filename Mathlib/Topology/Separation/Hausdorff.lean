@@ -65,8 +65,8 @@ If the space is also compact:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
-* {cite "zbMATH02107988"}[S. Willard, _General Topology_]
+* [https://en.wikipedia.org/wiki/Separation\_axiom](https://en.wikipedia.org/wiki/Separation_axiom)
+* ‍\[Willard's _General Topology_\]\[zbMATH02107988\]
 -/
 
 @[expose] public section
@@ -231,13 +231,15 @@ lemma IsCompact.disjoint_nhdsSet_nhds {X : Type u_1} [TopologicalSpace X] [T2Spa
   simpa using SeparatedNhds.disjoint_nhdsSet <| .of_isCompact_isCompact_isClosed H1
     isCompact_singleton isClosed_singleton <| disjoint_singleton_right.mpr H2
 
-/-- If a function `f` is
+/--
+If a function `f` is
 
 * injective on a compact set `s`;
 * continuous at every point of this set;
 * injective on a neighborhood of each point of this set,
 
-then it is injective on a neighborhood of this set. -/
+then it is injective on a neighborhood of this set.
+-/
 theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T2Space Y] {f : X → Y} {s : Set X} (inj : InjOn f s) (sc : IsCompact s)
     (fc : ∀ x ∈ s, ContinuousAt f x) (loc : ∀ x ∈ s, ∃ u ∈ 𝓝 x, InjOn f u) :
@@ -252,13 +254,15 @@ theorem Set.InjOn.exists_mem_nhdsSet {X Y : Type*} [TopologicalSpace X] [Topolog
   rw [← eventually_nhdsSet_iff_forall, sc.nhdsSet_prod_eq sc] at this
   exact eventually_prod_self_iff.1 this
 
-/-- If a function `f` is
+/--
+If a function `f` is
 
 * injective on a compact set `s`;
 * continuous at every point of this set;
 * injective on a neighborhood of each point of this set,
 
-then it is injective on an open neighborhood of this set. -/
+then it is injective on an open neighborhood of this set.
+-/
 theorem Set.InjOn.exists_isOpen_superset {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [T2Space Y] {f : X → Y} {s : Set X} (inj : InjOn f s) (sc : IsCompact s)
     (fc : ∀ x ∈ s, ContinuousAt f x) (loc : ∀ x ∈ s, ∃ u ∈ 𝓝 x, InjOn f u) :
@@ -272,7 +276,7 @@ section limUnder
 variable [T2Space X] {f : Filter X}
 
 /-!
-### Properties of `lim` and `limUnder`
+# Properties of `lim` and `limUnder`
 
 In this section we use explicit `Nonempty X` instances for `lim` and `limUnder`. This way the lemmas
 are useful without a `Nonempty X` instance.
@@ -329,7 +333,7 @@ theorem limUnder_nhdsWithin_id {x : X} {s : Set X} (h : x ∈ closure s) :
 end limUnder
 
 /-!
-### `T2Space` constructions
+# `T2Space` constructions
 
 We use two lemmas to prove that various standard constructions generate Hausdorff spaces from
 Hausdorff spaces:

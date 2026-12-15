@@ -56,9 +56,8 @@ colimit, representable, presheaf, free cocompletion
 
 ## References
 
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* ‍\[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_\]\[MM92\]
 * https://ncatlab.org/nlab/show/Yoneda+extension
-* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -180,11 +179,12 @@ def functorToRepresentables (P : Cᵒᵖ ⥤ Type max w v₁) :
   (Functor.Elements.π P).leftOp ⋙ uliftYoneda.{w}
 
 set_option backward.defeqAttrib.useBackward true in
-/-- This is a cocone with point `P` for the functor `functorToRepresentables P`. It is shown in
+/--
+This is a cocone with point `P` for the functor `functorToRepresentables P`. It is shown in
 `colimitOfRepresentable P` that this cocone is a colimit: that is, we have exhibited an arbitrary
 presheaf `P` as a colimit of representables.
 
-The construction of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I, Section 5, Corollary 3.
+The construction of \[MM92\], Chapter I, Section 5, Corollary 3.
 -/
 @[simps, deprecated "See `denseAtUliftYoneda`" (since := "2026-08-17")]
 def coconeOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
@@ -209,10 +209,11 @@ theorem coconeOfRepresentable_naturality
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
+/--
+The cocone with point `P` given by `coconeOfRepresentable` is a colimit:
 that is, we have exhibited an arbitrary presheaf `P` as a colimit of representables.
 
-The result of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I, Section 5, Corollary 3.
+The result of \[MM92\], Chapter I, Section 5, Corollary 3.
 -/
 @[deprecated denseAtUliftYoneda +typeChanged (since := "2026-08-17")]
 def colimitOfRepresentable (P : Cᵒᵖ ⥤ Type max w v₁) :
@@ -256,11 +257,12 @@ variable [uliftYoneda.{max w v₂}.HasPointwiseLeftKanExtension A]
 @[deprecated (since := "2026-08-18")] alias isLeftKanExtension_of_preservesColimits :=
  isLeftKanExtension_along_uliftYoneda_of_preservesColimits
 
-/-- Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
+/--
+Show that `uliftYoneda.leftKanExtension A` is the unique colimit-preserving
 functor which extends `A` to the presheaf category.
 
-The second part of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I,
-Section 5, Corollary 4. See Property 3 of https://ncatlab.org/nlab/show/Yoneda+extension#properties.
+The second part of \[MM92\], Chapter I, Section 5, Corollary 4.
+See Property 3 of https://ncatlab.org/nlab/show/Yoneda+extension#properties.
 -/
 @[deprecated "No replacement" (since := "2026-08-17")]
 noncomputable def uniqueExtensionAlongULiftYoneda (L : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ ℰ)
@@ -414,11 +416,13 @@ def tautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
   pt := P
   ι := { app X := X.hom }
 
-/-- The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
-    representables. (In this version, we allow the presheaf `P` to have values in
-    a larger universe.)
+/--
+The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
+representables. (In this version, we allow the presheaf `P` to have values in
+a larger universe.)
 
-    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
+Proposition 2.6.3(i) in \[Kashiwara2006\]
+-/
 @[deprecated "denseAtUliftYoneda" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone' (P : Cᵒᵖ ⥤ Type max w v₁) :
     IsColimit (tautologicalCocone'.{w} P) :=
@@ -434,10 +438,12 @@ def tautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
   pt := P
   ι := { app X := X.hom }
 
-/-- The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
-    representables.
+/--
+The tautological cocone with point `P` is a colimit cocone, exhibiting `P` as a colimit of
+representables.
 
-    Proposition 2.6.3(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
+Proposition 2.6.3(i) in \[Kashiwara2006\]
+-/
 @[deprecated "See `denseAtYoneda`" (since := "2026-09-20")]
 noncomputable def isColimitTautologicalCocone (P : Cᵒᵖ ⥤ Type v₁) :
     IsColimit (tautologicalCocone P) :=

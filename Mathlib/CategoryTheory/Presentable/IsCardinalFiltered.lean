@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # κ-filtered category
+/-!
+# κ-filtered category
 
 If `κ` is a regular cardinal, we introduce the notion of `κ`-filtered
 category `J`: it means that any functor `A ⥤ J` from a small category such
@@ -26,8 +27,8 @@ if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
-  _Locally presentable and accessible categories_]
+* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 
 @[expose] public section
@@ -287,7 +288,9 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
   exact ⟨l, b, fun i ↦ by grind⟩
 
 variable (J κ) in
-/-- A category is `κ`-filtered iff
+/--
+A category is `κ`-filtered iff
+
 1. any family of objects of cardinality `< κ` admits a map towards a common object, and
 2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between _fixed_ objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.

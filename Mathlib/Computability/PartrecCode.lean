@@ -40,8 +40,8 @@ of some code.
 
 ## References
 
-* {cite "carneiro2019"}[M. M. Carneiro,
-  _Formalizing computability theory via partial recursive functions_]
+* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+  functions_\]\[carneiro2019\]
 -/
 
 @[expose] public section
@@ -445,7 +445,9 @@ theorem computable_recOn {α σ} [Primcodable α] [Primcodable σ] {c : α → C
 
 end
 
-/-- The interpretation of a `Nat.Partrec.Code` as a partial function.
+/--
+The interpretation of a `Nat.Partrec.Code` as a partial function.
+
 * `Nat.Partrec.Code.zero`: The constant zero function.
 * `Nat.Partrec.Code.succ`: The successor function.
 * `Nat.Partrec.Code.left`: Left unpairing of a pair of ℕ (encoded by `Nat.pair`)
@@ -453,6 +455,7 @@ end
 * `Nat.Partrec.Code.pair`: Pairs the outputs of argument codes using `Nat.pair`.
 * `Nat.Partrec.Code.comp`: Composition of two argument codes.
 * `Nat.Partrec.Code.prec`: Primitive recursion. Given an argument of the form `Nat.pair a n`:
+
   * If `n = 0`, returns `eval cf a`.
   * If `n = succ k`, returns `eval cg (pair a (pair k (eval (prec cf cg) (pair a k))))`
 * `Nat.Partrec.Code.rfind'`: Minimization starting at a provided value. Given an argument of the

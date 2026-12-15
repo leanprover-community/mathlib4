@@ -22,11 +22,7 @@ set_option doc.verso.suggestions false
 ## Main statements
 
 * `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-* `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
-
-## References
-
-* {cite "cohn_1995"}[P. M. Cohn, _Skew Fields: Theory of General Division Rings_]
+* `rank_quotient_add_rank_of_isDomain`: The *rank-nullity theorem* for commutative domains.
 -/
 
 public section
@@ -281,8 +277,10 @@ section Ring
 
 variable {R} [Ring R] [IsDomain R]
 
-/-- A domain that is not (left) Ore is of infinite rank.
-See {cite "cohn_1995"}[Cohn 1995], Proposition 1.3.6 -/
+/--
+A domain that is not (left) Ore is of infinite rank.
+See \[cohn\_1995\] Proposition 1.3.6
+-/
 lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R⁰)) :
     ℵ₀ ≤ Module.rank R R := by
   rw [← not_nonempty_iff, OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors] at hS

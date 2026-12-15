@@ -13,19 +13,20 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Vanishing of elements in a tensor product of two modules
+/-!
+# Vanishing of elements in a tensor product of two modules
 
-Let $M$ and $N$ be modules over a commutative ring $R$. Recall that every element of $`M \otimes N`
-can be written as a finite sum $`\sum_{i} m_i \otimes n_i` of pure tensors
+Let $`M` and $`N` be modules over a commutative ring $`R`. Recall that every element of
+$`M \otimes N` can be written as a finite sum $`\sum_{i} m_i \otimes n_i` of pure tensors
 (`TensorProduct.exists_finset`). We would like to determine under what circumstances such an
 expression vanishes.
 
 Let us say that an expression $`\sum_{i \in \iota} m_i \otimes n_i` in $`M \otimes N`
 _vanishes trivially_ (`TensorProduct.VanishesTrivially`) if there exist a finite index type
-$`\kappa` = `Fin k`, elements $`(y_j)_{j \in \kappa}` of $N$, and elements
-$`(a_{ij})_{i \in \iota, j \in \kappa}` of $R$ such that for all $i$,
+$`\kappa` = `Fin k`, elements $`(y_j)_{j \in \kappa}` of $`N`, and elements
+$`(a_{ij})_{i \in \iota, j \in \kappa}` of $`R` such that for all $`i`,
 $$`n_i = \sum_j a_{ij} y_j`
-and for all $j$,
+and for all $`j`,
 $$`\sum_i a_{ij} m_i = 0.`
 (The terminology "trivial" comes from [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK).)
 It is not difficult to show (`TensorProduct.sum_tmul_eq_zero_of_vanishesTrivially`) that if
@@ -33,10 +34,10 @@ $`\sum_i m_i \otimes n_i` vanishes trivially, then it vanishes; that is,
 $`\sum_i m_i \otimes n_i = 0`.
 
 The _equational criterion for vanishing_ (`TensorProduct.vanishesTrivially_iff_sum_tmul_eq_zero`),
-which appears as
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
-states that if the elements $`m_i` generate the module $M$, then $`\sum_i m_i \otimes n_i = 0` if
-and only if the expression $`\sum_i m_i \otimes n_i` vanishes trivially.
+which appears as ‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma
+8.16)\]\[altman2021term\], states that if the elements $`m_i` generate the module $`M`, then
+$`\sum_i m_i \otimes n_i = 0` if and only if the expression $`\sum_i m_i \otimes n_i` vanishes
+trivially.
 
 We also prove the following generalization
 (`TensorProduct.vanishesTrivially_iff_sum_tmul_eq_zero_of_rTensor_injective`). If the submodule
@@ -52,11 +53,11 @@ is injective for every submodule $`M' \subseteq M`.
 
 ## References
 
-* {cite "altman2021term"}[A. Altman, S. Kleiman, _A term of commutative algebra_] (Lemma 8.16)
+* ‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\]
 
 ## TODO
 
-* Prove the same theorems with $M$ and $N$ swapped.
+* Prove the same theorems with $`M` and $`N` swapped.
 -/
 
 public section
@@ -72,15 +73,14 @@ namespace TensorProduct
 variable {ι : Type*} [Fintype ι] {m : ι → M} {n : ι → N}
 
 variable (m n) in
-/-- An expression $`\sum_i m_i \otimes n_i` in $`M \otimes N`
-_vanishes trivially_ if there exist a finite index type $`\kappa` = `Fin k`,
-elements $`(y_j)_{j \in \kappa}` of $N$, and elements $`(a_{ij})_{i \in \iota, j \in \kappa}` of $R$
-such that for all $i$,
-$$`n_i = \sum_j a_{ij} y_j`
-and for all $j$,
-$$`\sum_i a_{ij} m_i = 0.`
-Note that this condition is not symmetric in $M$ and $N$.
-(The terminology "trivial" comes from [Stacks 00HK](https://stacks.math.columbia.edu/tag/00HK).) -/
+/--
+An expression $`\sum_i m_i \otimes n_i` in $`M \otimes N` _vanishes trivially_ if there exist a
+finite index type $`\kappa` = `Fin k`, elements $`(y_j)_{j \in \kappa}` of $`N`, and elements
+$`(a_{ij})_{i \in \iota, j \in \kappa}` of $`R` such that for all $`i`, $$`n_i = \sum_j a_{ij} y_j`
+and for all $`j`, $$`\sum_i a_{ij} m_i = 0.` Note that this condition is not symmetric in $`M` and
+$`N`. (The terminology "trivial" comes from [Stacks
+00HK](https://stacks.math.columbia.edu/tag/00HK).)
+-/
 abbrev VanishesTrivially : Prop :=
   ∃ (k : ℕ) (a : ι → Fin k → R) (y : Fin k → N),
     (∀ i, n i = ∑ j, a i j • y j) ∧ ∀ j, ∑ i, a i j • m i = 0
@@ -101,12 +101,14 @@ theorem _root_.Equiv.vanishesTrivially_comp {κ} [Fintype κ] (e : κ ≃ ι) :
 
 variable (R)
 
-/-- **Equational criterion for vanishing**
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
+/--
+*Equational criterion for vanishing*
+‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\],
 backward direction.
 
 If the expression $`\sum_i m_i \otimes n_i` vanishes trivially, then it vanishes.
-That is, $`\sum_i m_i \otimes n_i = 0`. -/
+That is, $`\sum_i m_i \otimes n_i = 0`.
+-/
 theorem sum_tmul_eq_zero_of_vanishesTrivially (hmn : VanishesTrivially R m n) :
     ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) := by
   obtain ⟨k, a, y, h₁, h₂⟩ := hmn
@@ -114,12 +116,14 @@ theorem sum_tmul_eq_zero_of_vanishesTrivially (hmn : VanishesTrivially R m n) :
   rw [Finset.sum_comm]
   simp_rw [← tmul_smul, ← smul_tmul, ← sum_tmul, h₂, zero_tmul, Finset.sum_const_zero]
 
-/-- **Equational criterion for vanishing**
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
+/--
+*Equational criterion for vanishing*
+‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\],
 forward direction.
 
-Assume that the $`m_i` generate $M$. If the expression $`\sum_i m_i \otimes n_i`
-vanishes, then it vanishes trivially. -/
+Assume that the $`m_i` generate $`M`. If the expression $`\sum_i m_i \otimes n_i`
+vanishes, then it vanishes trivially.
+-/
 theorem vanishesTrivially_of_sum_tmul_eq_zero (hm : Submodule.span R (Set.range m) = ⊤)
     (hmn : ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N)) : VanishesTrivially R m n := by
   -- Define a map $G \colon R^\iota \to M$ whose matrix entries are the $m_i$. It is surjective.
@@ -175,22 +179,26 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero (hm : Submodule.span R (Set.range 
     simpa only [hG, linearCombination_apply, zero_smul, implies_true, Finsupp.sum_fintype] using
       mem_ker.mp hk
 
-/-- **Equational criterion for vanishing**
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16).
+/--
+*Equational criterion for vanishing*
+‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\].
 
-Assume that the $`m_i` generate $M$. Then the expression $`\sum_i m_i \otimes n_i` vanishes
-trivially if and only if it vanishes. -/
+Assume that the $`m_i` generate $`M`. Then the expression $`\sum_i m_i \otimes n_i` vanishes
+trivially if and only if it vanishes.
+-/
 theorem vanishesTrivially_iff_sum_tmul_eq_zero (hm : Submodule.span R (Set.range m) = ⊤) :
     VanishesTrivially R m n ↔ ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) :=
   ⟨sum_tmul_eq_zero_of_vanishesTrivially R, vanishesTrivially_of_sum_tmul_eq_zero R hm⟩
 
-/-- **Equational criterion for vanishing**
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
+/--
+*Equational criterion for vanishing*
+‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\],
 forward direction, generalization.
 
 Assume that the submodule $`M' \subseteq M` generated by the $`m_i`
 satisfies the property that the map $`M' \otimes N \to M \otimes N` is injective. If the expression
-$`\sum_i m_i \otimes n_i` vanishes, then it vanishes trivially. -/
+$`\sum_i m_i \otimes n_i` vanishes, then it vanishes trivially.
+-/
 theorem vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective
     (hm : Injective (rTensor N (span R (Set.range m)).subtype))
     (hmn : ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N)) : VanishesTrivially R m n := by
@@ -210,24 +218,27 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective
   convert (injective_iff_map_eq_zero' _).mp (injective_subtype (span R (Set.range m))) _
   simp [m'_eq]
 
-/-- **Equational criterion for vanishing**
-{cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
+/--
+*Equational criterion for vanishing*
+‍\[A. Altman and S. Kleiman, _A term of commutative algebra_ (Lemma 8.16)\]\[altman2021term\],
 generalization.
 
 Assume that the submodule $`M' \subseteq M` generated by the $`m_i` satisfies the
 property that the map $`M' \otimes N \to M \otimes N` is injective. Then the expression
-$`\sum_i m_i \otimes n_i` vanishes trivially if and only if it vanishes. -/
+$`\sum_i m_i \otimes n_i` vanishes trivially if and only if it vanishes.
+-/
 theorem vanishesTrivially_iff_sum_tmul_eq_zero_of_rTensor_injective
     (hm : Injective (rTensor N (span R (Set.range m)).subtype)) :
     VanishesTrivially R m n ↔ ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) :=
   ⟨sum_tmul_eq_zero_of_vanishesTrivially R,
     vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective R hm⟩
 
-/-- Converse of `TensorProduct.vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective`.
+/--
+Converse of `TensorProduct.vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective`.
 
 Assume that every expression $`\sum_i m_i \otimes n_i` which vanishes also vanishes trivially.
-Then, for every submodule $`M' \subseteq M`, the map $`M' \otimes N \to M \otimes N` is
-injective. -/
+Then, for every submodule $`M' \subseteq M`, the map $`M' \otimes N \to M \otimes N` is injective.
+-/
 theorem rTensor_injective_of_forall_vanishesTrivially
     (hMN : ∀ {l : ℕ} {m : Fin l → M} {n : Fin l → N},
       ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) → VanishesTrivially R m n)
@@ -248,8 +259,10 @@ theorem rTensor_injective_of_forall_vanishesTrivially
   convert (injective_iff_map_eq_zero' _).mp (injective_subtype M') _
   simp
 
-/-- Every expression $`\sum_i m_i \otimes n_i` which vanishes also vanishes trivially if and only if
-for every submodule $`M' \subseteq M`, the map $`M' \otimes N \to M \otimes N` is injective. -/
+/--
+Every expression $`\sum_i m_i \otimes n_i` which vanishes also vanishes trivially if and only if
+for every submodule $`M' \subseteq M`, the map $`M' \otimes N \to M \otimes N` is injective.
+-/
 theorem forall_vanishesTrivially_iff_forall_rTensor_injective :
     (∀ {l : ℕ} {m : Fin l → M} {n : Fin l → N},
       ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) → VanishesTrivially R m n) ↔
@@ -260,9 +273,11 @@ theorem forall_vanishesTrivially_iff_forall_rTensor_injective :
   · intro h k m n hmn
     exact vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective R (h _) hmn
 
-/-- Every expression $`\sum_i m_i \otimes n_i` which vanishes also vanishes trivially if and only if
+/--
+Every expression $`\sum_i m_i \otimes n_i` which vanishes also vanishes trivially if and only if
 for every finitely generated submodule $`M' \subseteq M`, the map $`M' \otimes N \to M \otimes N` is
-injective. -/
+injective.
+-/
 theorem forall_vanishesTrivially_iff_forall_fg_rTensor_injective :
     (∀ {l : ℕ} {m : Fin l → M} {n : Fin l → N},
       ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) → VanishesTrivially R m n) ↔
@@ -274,8 +289,10 @@ theorem forall_vanishesTrivially_iff_forall_fg_rTensor_injective :
     exact vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective R
       (h _ (fg_span (Set.finite_range _))) hmn
 
-/-- If the map $`M' \otimes N \to M \otimes N` is injective for every finitely generated submodule
-$`M' \subseteq M`, then it is in fact injective for every submodule $`M' \subseteq M`. -/
+/--
+If the map $`M' \otimes N \to M \otimes N` is injective for every finitely generated submodule
+$`M' \subseteq M`, then it is in fact injective for every submodule $`M' \subseteq M`.
+-/
 theorem rTensor_injective_of_forall_fg_rTensor_injective
     (hMN : ∀ (M' : Submodule R M) (_ : M'.FG), Injective (rTensor N M'.subtype))
     (M' : Submodule R M) : Injective (rTensor N M'.subtype) :=

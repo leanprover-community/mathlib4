@@ -36,9 +36,9 @@ While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex co
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Convex_cone`
-* {cite "boydVandenberghe2004"}[S. P. Boyd, L. Vandenberghe, _Convex Optimization_]
-* {cite "welzl_garter"}[E. Welzl, B. Gärtner, _Cone Programming_]
+* https://en.wikipedia.org/wiki/Convex\_cone
+* ‍\[Stephen P. Boyd and Lieven Vandenberghe, _Convex Optimization_\]\[boydVandenberghe2004\]
+* ‍\[Emo Welzl and Bernd Gärtner, _Cone Programming_\]\[welzl\_garter\]
 -/
 
 @[expose] public section
@@ -49,7 +49,7 @@ open Set LinearMap Pointwise
 
 variable {𝕜 R G M N O : Type*}
 
-/-! ### Definition of `ConvexCone` and basic properties -/
+/-! # Definition of `ConvexCone` and basic properties -/
 
 section Definitions
 
@@ -265,7 +265,7 @@ theorem smul_mem_iff {c : 𝕜} (hc : 0 < c) {x : M} : c • x ∈ C ↔ x ∈ C
 end MulAction
 end LinearOrderedField
 
-/-! ### Convex cones with extra properties -/
+/-! # Convex cones with extra properties -/
 
 section OrderedSemiring
 
@@ -507,7 +507,7 @@ end ConvexCone
 
 namespace Submodule
 
-/-! ### Submodules are cones -/
+/-! # Submodules are cones -/
 
 section OrderedSemiring
 
@@ -546,7 +546,7 @@ end OrderedSemiring
 
 end Submodule
 
-/-! ### Positive cone of an ordered module -/
+/-! # Positive cone of an ordered module -/
 
 namespace ConvexCone
 

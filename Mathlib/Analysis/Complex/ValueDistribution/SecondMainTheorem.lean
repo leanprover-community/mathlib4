@@ -18,8 +18,8 @@ set_option doc.verso.suggestions false
 This file will, in the future, establish the second main theorem of Value Distribution Theory. At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
-detailed discussion. A full formalized proof of the second main theorem is available at
+See Section VI.4 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] for a detailed
+discussion. A full formalized proof of the second main theorem is available at
 https://github.com/kebekus/ProjectVD
 -/
 
@@ -30,9 +30,9 @@ open Finset
 namespace Real
 
 /-!
-## The Separation Lemma
+# The Separation Lemma
 
-This section proves the pointwise **separation lemma**, over a general normed field.
+This section proves the pointwise *separation lemma*, over a general normed field.
 -/
 
 variable {𝕜 : Type*} [NormedField 𝕜]

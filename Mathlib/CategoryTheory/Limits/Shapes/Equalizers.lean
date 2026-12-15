@@ -25,6 +25,7 @@ A coequalizer is the dual concept.
 * `WalkingParallelPair` is the indexing category used for (co)equalizer diagrams
 * `parallelPair` is a functor from `WalkingParallelPair` to our category `C`.
 * a `fork` is a cone over a parallel pair.
+
   * there is really only one interesting morphism in a fork: the arrow from the vertex of the fork
     to the domain of f and g. It is called `fork.ι`.
 * an `equalizer` is now just a `limit (parallelPair f g)`
@@ -45,7 +46,7 @@ general limits can be used.
 
 ## References
 
-* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
+* ‍\[F. Borceux, _Handbook of Categorical Algebra 1_\]\[borceux-vol1\]
 -/
 
 @[expose] public section
@@ -486,21 +487,25 @@ theorem Fork.IsLimit.homIso_natural {X Y : C} {f g : X ⟶ Y} {t : Fork f g} (ht
     (Fork.IsLimit.homIso ht _ (q ≫ k) : Z' ⟶ X) = q ≫ (Fork.IsLimit.homIso ht _ k : Z ⟶ X) :=
   Category.assoc _ _ _
 
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 equalizers. Given `F : WalkingParallelPair ⥤ C`, which is really the same as
 `parallelPair (F.map left) (F.map right)`, and a fork on `F.map left` and `F.map right`,
 we get a cone on `F`.
 
 If you're thinking about using this, have a look at `hasEqualizers_of_hasLimit_parallelPair`,
-which you may find to be an easier way of achieving your goal. -/
+which you may find to be an easier way of achieving your goal.
+-/
 @[to_dual
-/-- This is a helper construction that can be useful when verifying that a category has all
+/--
+This is a helper construction that can be useful when verifying that a category has all
 coequalizers. Given `F : WalkingParallelPair ⥤ C`, which is really the same as
 `parallelPair (F.map left) (F.map right)`, and a cofork on `F.map left` and `F.map right`,
 we get a cocone on `F`.
 
 If you're thinking about using this, have a look at `hasCoequalizers_of_hasColimit_parallelPair`,
-which you may find to be an easier way of achieving your goal. -/]
+which you may find to be an easier way of achieving your goal.
+-/]
 def Cone.ofFork {F : WalkingParallelPair ⥤ C} (t : Fork (F.map left) (F.map right)) : Cone F where
   pt := t.pt
   π :=

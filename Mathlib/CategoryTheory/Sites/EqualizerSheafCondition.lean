@@ -23,13 +23,12 @@ equalizer diagrams.
 * In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
   equivalent to that of https://stacks.math.columbia.edu/tag/00VM (and combined with
   `isSheaf_pretopology`, this shows the notions of `IsSheaf` are exactly equivalent.)
-
 * In `Equalizer.Sieve.equalizer_sheaf_condition`, the sheaf condition at a sieve is shown to be
-  equivalent to that of Equation (3) p. 122 in {cite "MM92"}[Mac Lane–Moerdijk 1992].
+  equivalent to that of Equation (3) p. 122 in Maclane-Moerdijk \[MM92\].
 
 ## References
 
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_],
+* ‍\[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 -/
@@ -50,8 +49,8 @@ variable {C : Type u} [Category.{v} C] (P : Cᵒᵖ ⥤ Type (max v u)) {X : C} 
 noncomputable section
 
 /--
-The middle object of the fork diagram given in Equation (3) of
-{cite "MM92"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the Stacks entry.
+The middle object of the fork diagram given in Equation (3) of \[MM92\], as well as the fork diagram
+of the Stacks entry.
 -/
 @[stacks 00VM "This is the middle object of the fork diagram there."]
 abbrev FirstObj : Type (max v u) :=
@@ -84,22 +83,23 @@ instance : Inhabited (FirstObj P ((⊥ : Sieve X) : Presieve X)) :=
   inferInstanceAs <| Inhabited (FirstObj P (⊥ : Presieve X))
 
 /--
-The left morphism of the fork diagram given in Equation (3) of
-{cite "MM92"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the Stacks entry.
+The left morphism of the fork diagram given in Equation (3) of \[MM92\], as well as the fork diagram
+of the Stacks entry.
 -/
 @[stacks 00VM "This is the left morphism of the fork diagram there."]
 def forkMap : P.obj (op X) ⟶ FirstObj P R :=
   Pi.lift fun f => P.map f.2.val.op
 
 /-!
-This section establishes the equivalence between the sheaf condition of Equation (3) of
-{cite "MM92"}[Mac Lane–Moerdijk 1992] and the definition of `IsSheafFor`.
+This section establishes the equivalence between the sheaf condition of Equation (3) \[MM92\] and
+the definition of `IsSheafFor`.
 -/
 
 namespace Sieve
 
-/-- The rightmost object of the fork diagram of Equation (3) of
-{cite "MM92"}[Mac Lane–Moerdijk 1992], which contains the data used to check a family is compatible.
+/--
+The rightmost object of the fork diagram of Equation (3) \[MM92\], which contains the data used
+to check a family is compatible.
 -/
 abbrev SecondObj : Type (max v u) :=
   ∏ᶜ fun f : Σ (Y Z : _) (_ : Z ⟶ Y), { f' : Y ⟶ X // S f' } => P.obj (op f.2.1)
@@ -116,7 +116,7 @@ lemma SecondObj.ext (z₁ z₂ : SecondObj P S) (h : ∀ (Y Z : C) (g : Z ⟶ Y)
 
 variable (P S)
 
-/-- The map `p` of Equations (3,4) of {cite "MM92"}[Mac Lane–Moerdijk 1992]. -/
+/-- The map `p` of Equations (3,4) \[MM92\]. -/
 def firstMap : FirstObj P (S : Presieve X) ⟶ SecondObj P S :=
   Pi.lift fun fg =>
     Pi.π _ (⟨_, _, S.downward_closed fg.2.2.2.property fg.2.2.1⟩ : Σ Y, { f : Y ⟶ X // S f })
@@ -124,7 +124,7 @@ def firstMap : FirstObj P (S : Presieve X) ⟶ SecondObj P S :=
 instance : Inhabited (SecondObj P (⊥ : Sieve X)) :=
   ⟨firstMap _ _ default⟩
 
-/-- The map `a` of Equations (3,4) of {cite "MM92"}[Mac Lane–Moerdijk 1992]. -/
+/-- The map `a` of Equations (3,4) \[MM92\]. -/
 def secondMap : FirstObj P (S : Presieve X) ⟶ SecondObj P S :=
   Pi.lift fun fg => Pi.π _ ⟨_, fg.2.2.2⟩ ≫ P.map fg.2.2.1.op
 

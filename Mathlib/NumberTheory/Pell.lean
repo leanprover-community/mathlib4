@@ -17,10 +17,10 @@ set_option doc.verso.suggestions false
 /-!
 # Pell's Equation
 
-_Pell's Equation_ is the equation $`x^2 - d y^2 = 1`, where $d$ is a positive integer
-that is not a square, and one is interested in solutions in integers $x$ and $y$.
+_Pell's Equation_ is the equation $`x^2 - d y^2 = 1`, where $`d` is a positive integer
+that is not a square, and one is interested in solutions in integers $`x` and $`y`.
 
-In this file, we aim at providing all of the essential theory of Pell's Equation for general $d$
+In this file, we aim at providing all of the essential theory of Pell's Equation for general $`d`
 (as opposed to the contents of `NumberTheory.PellMatiyasevic`, which is specific to the case
 $`d = a^2 - 1` for some $`a > 1`).
 
@@ -30,13 +30,13 @@ properties.
 
 We then prove the following
 
-**Theorem.** Let $d$ be a positive integer that is not a square. Then the equation
+*Theorem.* Let $`d` be a positive integer that is not a square. Then the equation
 $`x^2 - d y^2 = 1` has a nontrivial (i.e., with $`y \ne 0`) solution in integers.
 
 See `Pell.exists_of_not_isSquare` and `Pell.Solution₁.exists_nontrivial_of_not_isSquare`.
 
 We then define the _fundamental solution_ to be the solution
-with smallest $x$ among all solutions satisfying $`x > 1` and $`y > 0`.
+with smallest $`x` among all solutions satisfying $`x > 1` and $`y > 0`.
 We show that every solution is a power (in the sense of the group structure mentioned above)
 of the fundamental solution up to a (common) sign,
 see `Pell.IsFundamental.eq_zpow_or_neg_zpow`, and that a (positive) solution has this property
@@ -44,8 +44,8 @@ if and only if it is fundamental, see `Pell.pos_generator_iff_fundamental`.
 
 ## References
 
-* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen,
-  _A classical introduction to modern number theory_] (Section 17.5)
+* ‍\[K. Ireland, M. Rosen, _A classical introduction to modern number theory_
+  (Section 17.5)\]\[IrelandRosen1990\]
 
 ## Tags
 
@@ -62,7 +62,7 @@ Pell's equation
 namespace Pell
 
 /-!
-### Group structure of the solution set
+# Group structure of the solution set
 
 We define a structure of a commutative multiplicative group with distributive negation
 on the set of all solutions to the Pell equation `x^2 - d*y^2 = 1`.
@@ -313,9 +313,7 @@ end Solution₁
 
 section Existence
 
-/-!
-### Existence of nontrivial solutions
--/
+/-! # Existence of nontrivial solutions -/
 
 variable {d : ℤ}
 
@@ -418,7 +416,8 @@ end Solution₁
 
 end Existence
 
-/-! ### Fundamental solutions
+/-!
+# Fundamental solutions
 
 We define the notion of a _fundamental solution_ of Pell's equation and
 show that it exists and is unique (when `d` is positive and non-square)

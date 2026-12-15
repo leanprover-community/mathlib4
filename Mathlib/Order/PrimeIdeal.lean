@@ -26,8 +26,7 @@ structure, such as a bottom element, a top element, or a join-semilattice struct
 
 ## References
 
-* [
-  https://en.wikipedia.org/wiki/Ideal\_(order\_theory)](https://en.wikipedia.org/wiki/Ideal_(order_theory))
+- {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
 
 ## Tags
 

@@ -29,7 +29,7 @@ quasiconcavity, and monotonicity implies quasilinearity.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Quasiconvex\_function
+* {url}`https://en.wikipedia.org/wiki/Quasiconvex_function`
 -/
 
 @[expose] public section

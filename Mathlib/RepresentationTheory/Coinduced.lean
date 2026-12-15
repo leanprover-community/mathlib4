@@ -22,7 +22,7 @@ By `coind φ A` we mean the submodule of functions `H → A` such that for all `
 `f (φ g * h) = ρ g (f h)`. We define a representation of `H` on this submodule by sending `h : H`
 and `f : coind φ A` to the function `H → A` sending `h₁` to `f (h₁ * h)`.
 
-Alternatively, we could define $`Coind_G^H(A)` as the morphisms $`Hom(k[H], A)` in the category
+Alternatively, we could define $`Coind_G^H(A)` as the morphisms `Hom(k[H], A)` in the category
 `Rep k G`, which we equip with the `H`-representation sending `h : H` and `f : k[H] ⟶ A` to the
 representation morphism sending `r · h₁` to `r • f (h₁ * h)`. We include this definition as
 `coind' φ A` and prove the two representations are isomorphic.

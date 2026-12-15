@@ -43,8 +43,8 @@ so we could deduce the facts here from an equivalence `HopfAlgCat R ≌ Hopf (Mo
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Hopf_algebra`
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§III.3)
+* [https://en.wikipedia.org/wiki/Hopf\_algebra](https://en.wikipedia.org/wiki/Hopf_algebra)
+* ‍\[C. Kassel, _Quantum Groups_ (§III.3)\]\[Kassel1995\]
 -/
 
 public section

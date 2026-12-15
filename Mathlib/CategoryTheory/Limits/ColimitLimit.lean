@@ -36,7 +36,7 @@ is that when `C = Type`, filtered colimits commute with finite limits.
 
 ## References
 
-* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.13
+* ‍\[F. Borceux, _Handbook of Categorical Algebra 1_\]\[borceux-vol1\], Section 2.13
 * [Stacks: Filtered colimits](https://stacks.math.columbia.edu/tag/002W)
 -/
 
@@ -68,7 +68,8 @@ theorem map_id_right_eq_curry_swap_map {j j' : J} {f : j ⟶ j'} {k : K} :
 variable [HasLimitsOfShape J C]
 variable [HasColimitsOfShape K C]
 
-/-- The universal morphism
+/--
+The universal morphism
 $`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)`.
 -/
 noncomputable def colimitLimitToLimitColimit :

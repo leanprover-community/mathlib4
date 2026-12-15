@@ -288,6 +288,11 @@ def instL2OpNormedSpace : NormedSpace 𝕜 (Matrix m n 𝕜) where
 
 scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instL2OpNormedSpace
 
+lemma instL2OpProperSpace : ProperSpace (Matrix m n 𝕜) :=
+  FiniteDimensional.proper 𝕜 _
+
+scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instL2OpProperSpace
+
 /-- The normed ring structure on `Matrix n n 𝕜` arising from the operator norm given by the
 identification with (continuous) linear endomorphisms of `EuclideanSpace 𝕜 n`. -/
 @[instance_reducible]
@@ -449,3 +454,27 @@ lemma linfty_opNorm_le_sqrt_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
   simpa using NNReal.coe_le_coe.mpr (linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm A)
 
 end Matrix
+
+section Compact
+
+namespace Matrix
+
+variable [RCLike 𝕜] [Fintype n] [DecidableEq n]
+
+/-- The unitary group of `n × n` matrices over `ℝ` or `ℂ` is compact.
+See `Matrix.isCompact_unitary_of_cstarAlgebra` for matrices over a proper C⋆-algebra. -/
+protected lemma isCompact_unitary : IsCompact (unitary (Matrix n n 𝕜) : Set (Matrix n n 𝕜)) :=
+  open scoped Norms.L2Operator in isCompact_unitary
+
+instance : CompactSpace (unitary (Matrix n n 𝕜)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary
+
+lemma isCompact_specialUnitaryGroup : IsCompact (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
+  Matrix.isCompact_unitary.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
+
+instance : CompactSpace (specialUnitaryGroup n 𝕜) :=
+  isCompact_iff_compactSpace.mp isCompact_specialUnitaryGroup
+
+end Matrix
+
+end Compact

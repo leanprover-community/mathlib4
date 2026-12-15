@@ -13,7 +13,8 @@ import Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Presentable objects
+/-!
+# Presentable objects
 
 A functor `F : C ⥤ D` is `κ`-accessible (`Functor.IsCardinalAccessible`)
 if it commutes with colimits of shape `J` where `J` is any `κ`-filtered category
@@ -27,8 +28,8 @@ Similarly as for accessible functors, we define a type class `IsPresentable`.
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
-  _Locally presentable and accessible categories_]
+* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+  categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 
 @[expose] public section
@@ -397,8 +398,10 @@ lemma IsCardinalPresentable.exists_eq_of_isColimit'_of_hasCardinalLT
   have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall X κ J
   exists_eq_of_preservesColimit_coyoneda_self_of_hasCardinalLT _ hc hι f hf
 
-/-- In a category `C`, given a diagram `F : J ⥤ C` where `J` is κ-filtered
+/--
+In a category `C`, given a diagram `F : J ⥤ C` where `J` is κ-filtered
 and a commutative square
+
 ```
  X₀ ------> X₁
  |          |

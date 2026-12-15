@@ -47,8 +47,7 @@ of the lower topology to the spectrum of a complete lattice coincides with the h
 
 ## References
 
-* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
-  Scott, _A Compendium of Continuous Lattices_]
+* ‍\[Gierz et al, _A Compendium of Continuous Lattices_\]\[GierzEtAl1980\]
 
 ## Tags
 

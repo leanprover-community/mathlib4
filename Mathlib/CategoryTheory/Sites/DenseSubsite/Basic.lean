@@ -35,6 +35,7 @@ that factors through images of the functor for each object in `D`.
   categories `Sheaf J A ≌ Sheaf K A` when `(C, J)` is a dense subsite of `(D, K)` and
   the pushforward functor `Sheaf K A ⥤ Sheaf J A` is an equivalence, which we show
   in two situations:
+
   * the sites are small and `A` has suitable limits (see the file
     `Mathlib/CategoryTheory/Sites/DenseSubsite/SheafEquiv.lean`).
   * the category `A` has limits of size `w` and `G` is `1`-hypercover cover dense
@@ -43,7 +44,7 @@ that factors through images of the functor for each object in `D`.
 
 ## References
 
-* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.2.
 * https://ncatlab.org/nlab/show/dense+sub-site
 * https://ncatlab.org/nlab/show/comparison+lemma
 -/
@@ -86,8 +87,9 @@ theorem Presieve.in_coverByImage (G : C ⥤ D) {X : D} {Y : C} (f : G.obj Y ⟶ 
     Presieve.coverByImage G X f :=
   ⟨⟨Y, 𝟙 _, f, by simp⟩⟩
 
-/-- A functor `G : (C, J) ⥤ (D, K)` is cover dense if for each object in `D`,
-  there exists a covering sieve in `D` that factors through images of `G`.
+/--
+A functor `G : (C, J) ⥤ (D, K)` is cover dense if for each object in `D`,
+there exists a covering sieve in `D` that factors through images of `G`.
 
 This definition can be found in https://ncatlab.org/nlab/show/dense+sub-site Definition 2.2.
 -/

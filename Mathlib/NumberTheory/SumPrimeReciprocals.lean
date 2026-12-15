@@ -25,10 +25,8 @@ converges if and only if `r < -1`; see `Nat.Primes.summable_rpow`.
 
 ## References
 
-See the sixth proof for the infinity of primes in Chapter 1 of
-{cite "aigner1999proofs"}[Aigner–Ziegler 1998]. The proof is due to Erdős.
-
-* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_]
+See the sixth proof for the infinity of primes in Chapter 1 of \[aigner1999proofs\].
+The proof is due to Erdős.
 -/
 
 open scoped Finset

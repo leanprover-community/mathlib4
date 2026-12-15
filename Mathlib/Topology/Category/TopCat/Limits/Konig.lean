@@ -16,9 +16,9 @@ set_option doc.verso.suggestions false
 
 A topological version of Kőnig's lemma is that the inverse limit of nonempty compact Hausdorff
 spaces is nonempty.  (Note: this can be generalized further to inverse limits of nonempty compact
-T0 spaces, where all the maps are closed maps; see {cite "Stone1979"}[Stone 1979] --- however there
-is an erratum for Theorem 4 that the element in the inverse limit can have cofinally many components
-that are not closed points.)
+T0 spaces, where all the maps are closed maps; see \[Stone1979\] --- however there is an erratum
+for Theorem 4 that the element in the inverse limit can have cofinally many components that are
+not closed points.)
 
 We give this in a more general form, which is that cofiltered limits
 of nonempty compact Hausdorff spaces are nonempty
@@ -31,11 +31,8 @@ The theorem is specialized to nonempty finite types (which are compact Hausdorff
 discrete topology) in lemmas `nonempty_sections_of_finite_cofiltered_system` and
 `nonempty_sections_of_finite_inverse_system` in `Mathlib/CategoryTheory/CofilteredSystem.lean`.
 
-(See {url}`https://stacks.math.columbia.edu/tag/086J` for the Set version.)
-
-## References
-
-* {cite "Stone1979"}[A. H. Stone, _Inverse limits of compact spaces_]
+(See [https://stacks.math.columbia.edu/tag/086J](https://stacks.math.columbia.edu/tag/086J) for the
+Set version.)
 -/
 
 @[expose] public section

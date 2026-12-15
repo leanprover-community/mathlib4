@@ -49,8 +49,9 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* {cite "ginsburg1964"}[S. Ginsburg, E. H. Spanier, _Bounded ALGOL-Like Languages_]
-* {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
+* ‍\[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_\]\[ginsburg1964\]
+* ‍\[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
+  Monoids_\]\[eilenberg1969\]
 -/
 
 open scoped Finset

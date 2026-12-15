@@ -60,7 +60,7 @@ We decided not to implement bundled polytopes until a clear use case comes up.
 
 ## References
 
-* {cite "ziegler1995"}[G. M. Ziegler, _Lectures on Polytopes_]
+* ‍\[G. M. Ziegler, _Lectures on Polytopes_\]\[ziegler1995\]
 -/
 
 public section
@@ -77,8 +77,10 @@ variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R]
 variable [ConvexSpace R X]
 
 variable (R) in
-/-- A set is a _polytope_ if it is the convex hull of finitely many points. This is the
-V-definition of a convex polytope. -/
+/--
+A set is a _polytope_ if it is the convex hull of finitely many points. This is the
+V-definition of a convex polytope.
+-/
 def IsPolytope (P : Set X) : Prop := ∃ t : Finset X, convexHull R t = P
 
 end Semiring

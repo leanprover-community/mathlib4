@@ -36,7 +36,7 @@ function, and proves its key properties including invariance under the generator
 
 ## References
 
-* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_], section
+* ‍\[F. Diamond and J. Shurman, _A First Course in Modular Forms_\]\[diamondshurman2005\], section
   1.2
 -/
 

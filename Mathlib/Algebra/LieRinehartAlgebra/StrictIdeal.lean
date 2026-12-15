@@ -27,18 +27,17 @@ This can be defined independently of `R` and of most Lie-Rinehart algebra axioms
 
 ## Remark on strictness
 
-The strict notion corresponds to ideals which realize kernels of Lie-Rinehart homomorphisms over
-the identity algebra map of `A`. Strict ideals are simply called ideals in
-{cite "castiglioni_garcia-martinez_ladra_2018"}[Castiglioni–García-Martínez–Ladra 2018]. We use
-the word strict, because more flexible notions of ideals exist, see
-{cite "albuquerque_barreiro_calderon_sanchez_2021"}[Albuquerque et al. 2021].
+The strict notion corresponds to ideals which realize kernels of Lie-Rinehart homomorphisms over the
+identity algebra map of `A`. Strict ideals are simply called ideals in
+‍\[castiglioni\_garcia-martinez\_ladra\_2018\]. We use the word strict, because more flexible
+notions of ideals exist, see \[albuquerque\_barreiro\_calderon\_sanchez\_2021\].
 
 ## References
 
-* {cite "castiglioni_garcia-martinez_ladra_2018"}[J. L. Castiglioni, X. García-Martínez, M. Ladra,
-  _Universal central extensions of Lie-Rinehart algebras_]
-* {cite "albuquerque_barreiro_calderon_sanchez_2021"}[H. Albuquerque, E. Barreiro, A. J. Calderón,
-  J. M. Sánchez, _Split Lie-Rinehart algebras_]
+* ‍\[J. L. Castiglioni, X. García-Martínez, M. Ladra, _Universal central extensions of Lie-Rinehart
+  algebras_\]\[castiglioni\_garcia-martinez\_ladra\_2018\]
+* ‍\[H. Albuquerque, E. Barreiro, A. J. Calderón, J. M. Sánchez,
+  _Split Lie-Rinehart algebras_\]\[albuquerque\_barreiro\_calderon\_sanchez\_2021\]
 -/
 
 public section

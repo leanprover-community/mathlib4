@@ -24,15 +24,15 @@ We provide `Submonoid.center`, `AddSubmonoid.center`, `Subgroup.center`, `AddSub
 
 ## References
 
-* {cite "cabreragarciarodriguezpalacios2014"}[M. Cabrera García, Á. Rodríguez Palacios,
-  _Non-associative normed algebras. Volume 1_]
+* ‍\[Cabrera García and Rodríguez Palacios, Non-associative normed algebras.
+  Volume 1\]\[cabreragarciarodriguezpalacios2014\]
 -/
 
 @[expose] public section
 
 assert_not_exists RelIso Finset
 
-/-! ### `Set.center` as a `Subsemigroup`. -/
+/-! # `Set.center` as a `Subsemigroup`. -/
 
 variable (M)
 namespace Subsemigroup

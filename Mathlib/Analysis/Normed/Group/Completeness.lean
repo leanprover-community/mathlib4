@@ -25,10 +25,9 @@ series.
 
 ## References
 
-* {cite "bergh_lofstrom_1976"}[J. Bergh, J. Löfström, _Interpolation Spaces_]:
-  `NormedAddCommGroup.completeSpace_of_summable_imp_tendsto` and
-  `NormedAddCommGroup.summable_imp_tendsto_of_complete` correspond to the two directions of Lemma
-  2.2.1.
+* ‍\[bergh\_lofstrom\_1976\] `NormedAddCommGroup.completeSpace_of_summable_imp_tendsto` and
+  `NormedAddCommGroup.summable_imp_tendsto_of_complete` correspond to the two directions of
+  Lemma 2.2.1.
 
 ## Tags
 

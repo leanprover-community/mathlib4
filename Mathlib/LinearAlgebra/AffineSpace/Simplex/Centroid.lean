@@ -36,8 +36,8 @@ of the simplex.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Median\_(geometry)
-* https://en.wikipedia.org/wiki/Commandino%27s\_theorem
+* {url}`https://en.wikipedia.org/wiki/Median_(geometry)`
+* {url}`https://en.wikipedia.org/wiki/Commandino%27s_theorem`
 -/
 
 @[expose] public section

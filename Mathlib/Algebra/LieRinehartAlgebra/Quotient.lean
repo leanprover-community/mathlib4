@@ -23,13 +23,13 @@ structure of a Lie-Rinehart algebra.
 
 ## Implementation notes
 
-Quotients by strict ideals appear in {cite "huebschmann_1999"}[Huebschmann 1999] in the form
-of extensions; in our notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
+Quotients by strict ideals appear in \[huebschmann\_1999\] in the form of extensions; in our
+notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 
 ## References
 
-* {cite "huebschmann_1999"}[J. Huebschmann,
-  _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_]
+* ‍\[J. Huebschmann,
+  _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_\]\[huebschmann\_1999\]
 -/
 
 public section

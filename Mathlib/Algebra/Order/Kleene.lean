@@ -39,11 +39,11 @@ Kleene star, such that (informally) `a∗ = 1 + a + a * a + a * a * a + ...`
 
 ## References
 
-* {cite "kozen1994"}[D. Kozen, _A completeness theorem for Kleene algebras and the algebra of
-  regular events_]
+* ‍\[D. Kozen, _A completeness theorem for Kleene algebras and the algebra of regular
+  events_\]\[kozen1994\]
 * https://planetmath.org/idempotentsemiring
-* {url}`https://encyclopediaofmath.org/wiki/Idempotent_semi-ring`
-* {url}`https://planetmath.org/kleene_algebra`
+* https://encyclopediaofmath.org/wiki/Idempotent\_semi-ring
+* https://planetmath.org/kleene\_algebra
 
 ## TODO
 
@@ -78,8 +78,10 @@ class KStar (α : Type*) where
 
 open scoped Computability
 
-/-- A Kleene algebra is an idempotent semiring with an additional unary operator `kstar`
+/--
+A Kleene algebra is an idempotent semiring with an additional unary operator `kstar`
 (for Kleene star) that satisfies the following properties:
+
 * `1 ≤ a∗`
 * `a * a∗ ≤ a∗`
 * `a∗ * a ≤ a∗`

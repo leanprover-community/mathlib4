@@ -33,7 +33,7 @@ is represented by a Galois object.
 
 ## References
 
-* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
+* ‍\[lenstraGSchemes\]: H. W. Lenstra. Galois theory for schemes.
 -/
 
 public section
@@ -50,7 +50,8 @@ namespace PreGaloisCategory
 
 section Decomposition
 
-/-! ### Decomposition in connected components
+/-!
+# Decomposition in connected components
 
 To show that an object `X` of a Galois category admits a decomposition into connected objects,
 we proceed by induction on the cardinality of the fiber under an arbitrary fiber functor.
@@ -168,7 +169,8 @@ end Decomposition
 
 section GaloisRep
 
-/-! ### Galois representative of fiber
+/-!
+# Galois representative of fiber
 
 If `X` is any object, then its fiber is represented by some Galois object: There exists
 a Galois object `A` and an element `a` in the fiber of `A` such that the
@@ -180,7 +182,7 @@ that has at each index `x : F.obj X` the element `x`.
 
 This `A` is Galois and evaluation at `a` is bijective.
 
-Reference: {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_], 3.14
+Reference: \[lenstraGSchemes, 3.14\]
 -/
 
 variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F]

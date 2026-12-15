@@ -45,11 +45,13 @@ and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
 
 open Algebra
 
-/-- `D : Derivation R A M` is an `R`-linear map from `A` to `M` that satisfies the `leibniz`
+/--
+`D : Derivation R A M` is an `R`-linear map from `A` to `M` that satisfies the `leibniz`
 equality. We also require that `D 1 = 0`. See `Derivation.mk'` for a constructor that deduces this
 assumption from the Leibniz rule when `M` is cancellative.
 
-TODO: update this when bimodules are defined. -/
+TODO: update this when bimodules are defined.
+-/
 structure Derivation (R : Type*) (A : Type*) (M : Type*)
     [CommSemiring R] [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M]
     extends A →ₗ[R] M where
@@ -83,7 +85,7 @@ instance : AddMonoidHomClass (Derivation R A M) A M where
 theorem toFun_eq_coe : D.toFun = ⇑D :=
   rfl
 
-/-- See {library_note}`custom simps projection` -/
+/-- See Note \[custom simps projection\] -/
 def Simps.apply (D : Derivation R A M) : A → M := D
 
 initialize_simps_projections Derivation (toFun → apply)
@@ -389,9 +391,8 @@ variable {F : Type*} [FunLike F A M] [AlgHomClass F R A M]
 
 /--
 Lift a derivation via an algebra homomorphism `f` with a right inverse such that
-`f(x) = 0 → f(d(x)) = 0`. This gives the derivation `f ∘ d ∘ f⁻¹`.
-This is needed for an argument in {cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite
-terms].
+`f(x) = 0 → f(d(x)) = 0`. This gives the derivation `f ∘ d ∘ f⁻¹`. This is needed for an argument in
+‍\[Rosenlicht, M. Integration in finite terms\]\[Rosenlicht\_1972\].
 -/
 def liftOfRightInverse {f : F} {f_inv : M → A} (hf : Function.RightInverse f_inv f)
     ⦃d : Derivation R A A⦄ (hd : ∀ x, f x = 0 → f (d x) = 0) : Derivation R M M where

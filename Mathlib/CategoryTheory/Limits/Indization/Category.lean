@@ -29,8 +29,7 @@ it preserves finite limits and finite colimits.
 This file will mainly collect results about ind-objects (stated in terms of `IsIndObject`) and
 reinterpret them in terms of `Ind C`.
 
-Adopting the theorem numbering of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006], we show
-the following properties:
+Adopting the theorem numbering of \[Kashiwara2006\], we show the following properties:
 
 Limits:
 
@@ -61,7 +60,7 @@ Note that:
 
 ## References
 
-* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Chapter 6
+* ‍\[M. Kashiwara, P. Schapira, _Categories and Sheaves_\]\[Kashiwara2006\], Chapter 6
 -/
 
 @[expose] public section
@@ -214,9 +213,10 @@ instance : RepresentablyCoflat (Ind.yoneda (C := C)) := by
 noncomputable instance : PreservesFiniteColimits (Ind.yoneda (C := C)) :=
   preservesFiniteColimits_of_coflat _
 
-/-- This is the functor `(I ⥤ C) ⥤ Ind C` that sends a functor `F` to `colim (Y ∘ F)`, where `Y`
-is the Yoneda embedding. It is known as "ind-lim" and denoted `“colim”` in
-{cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
+/--
+This is the functor `(I ⥤ C) ⥤ Ind C` that sends a functor `F` to `colim (Y ∘ F)`, where `Y`
+is the Yoneda embedding. It is known as "ind-lim" and denoted `“colim”` in \[Kashiwara2006\].
+-/
 protected noncomputable def Ind.lim (I : Type v) [SmallCategory I] [IsFiltered I] :
     (I ⥤ C) ⥤ Ind C :=
   (whiskeringRight _ _ _).obj Ind.yoneda ⋙ colim

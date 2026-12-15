@@ -32,8 +32,8 @@ This file also establishes circle integrability of the function
 
 ## References
 
-See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
-detailed discussion.
+See Section VI.2 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] for a detailed
+discussion.
 -/
 
 public section
@@ -44,9 +44,7 @@ variable {f : ℂ → ℂ} {R : ℝ}
 
 namespace ValueDistribution
 
-/-!
-## Terms in Cartan's formula
--/
+/-! # Terms in Cartan's formula -/
 
 private lemma log_trailingCoeff_eq_zero_on_unitSphere {a : ℂ} (h : 0 < meromorphicOrderAt f 0)
     (ha : a ∈ sphere 0 |1|) :
@@ -161,12 +159,10 @@ theorem circleIntegrable_logCounting (h : Meromorphic f) :
   simpa using eq_sub_of_add_eq
     (logCounting_add_log_trailingCoeff_eq_circleAverage_add_logCounting_top h hR _)
 
-/-!
-## Cartan's formula
--/
+/-! # Cartan's formula -/
 
 /--
-**Cartan's formula** with the additive constant written explicitly as a circle average of the
+*Cartan's formula* with the additive constant written explicitly as a circle average of the
 logarithm of the first nonzero Laurent coefficient of `f - a` at the origin.
 
 See `circleIntegrable_logCounting` and `circleIntegrable_log_meromorphicTrailingCoeffAt` for the
@@ -208,9 +204,7 @@ theorem characteristic_top_eq_circleAverage_add_const (h : Meromorphic f) :
   ⟨circleAverage (fun a ↦ log ‖meromorphicTrailingCoeffAt (f · - a) 0‖) 0 1,
     fun _ hr ↦ characteristic_top_eq_circleAverage_add_circleAverage h hr⟩
 
-/-!
-## Application: Monotonicity of the Characteristic Function
--/
+/-! # Application: Monotonicity of the Characteristic Function -/
 
 /--
 The characteristic function is monotone on `(0, ∞)`. This result is surprisingly non-trivial, given

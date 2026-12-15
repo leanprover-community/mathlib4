@@ -17,8 +17,8 @@ set_option doc.verso.suggestions false
 /-!
 # The Fourier-Motzkin elimination procedure
 
-The Fourier-Motzkin procedure is a variable elimination method for linear inequalities. [
-https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin\_elimination](https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination)
+The Fourier-Motzkin procedure is a variable elimination method for linear inequalities.
+{url}`https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination`
 
 Given a set of linear inequalities `comps = {tᵢ Rᵢ 0}`,
 we aim to eliminate a single variable `a` from the set.
@@ -44,7 +44,7 @@ open Std (format ToFormat TreeSet)
 namespace Mathlib.Tactic.Linarith
 
 /-!
-# Datatypes
+## Datatypes
 
 The `CompSource` and `PComp` datatypes are specific to the FM elimination routine;
 they are not shared with other components of `linarith`.
@@ -101,7 +101,6 @@ and `PComp.vars` contain variable indices.
 * `PComp.implicit` contains the variables that have been implicitly eliminated from `PComp`.
   A variable `n` is said to be _implicitly eliminated_ in `p` if it satisfies the following
   properties:
-
   * `n` appears in some inequality in the historical set (i.e. in `p.vars`).
   * `n` does not appear in `p.c.vars` (i.e. it has been eliminated).
   * `n` was not effectively eliminated.
@@ -139,7 +138,7 @@ This test is an overapproximation to minimality. It gives necessary but not suff
 If the history of `c` is minimal, then `c.maybeMinimal` is true,
 but `c.maybeMinimal` may also be true for some `c` with non-minimal history.
 Thus, if `c.maybeMinimal` is false, `c` is known not to be minimal and must be redundant.
-See https://doi.org/10.1016/B978-0-444-88771-9.50019-2 (Theorem 13).
+See {url}`https://doi.org/10.1016/B978-0-444-88771-9.50019-2` (Theorem 13).
 The condition described there considers only implicitly eliminated variables that have been
 officially eliminated from the system. This is not the case for every implicitly eliminated
 variable. Consider eliminating `z` from `{x + y + z < 0, x - y - z < 0}`. The result is the set
@@ -179,7 +178,7 @@ additional fields of `PComp`.
   `vars` but not `c.vars` or `effective`.
 
 (Note that the description of the implicitly eliminated variables of `c1 + c2` in the algorithm
-described in Section 6 of https://doi.org/10.1016/B978-0-444-88771-9.50019-2 seems to be wrong:
+described in Section 6 of {url}`https://doi.org/10.1016/B978-0-444-88771-9.50019-2` seems to be wrong:
 that says it should be `(c1.implicit.union' c2.implicit).sdiff explicit`.
 Since the implicitly eliminated sets start off empty for the assumption,
 this formula would leave them always empty.)
@@ -216,7 +215,7 @@ instance : ToString PComp :=
 /-- A collection of comparisons. -/
 abbrev PCompSet := TreeSet PComp PComp.cmp
 
-/-! # Elimination procedure -/
+/-! ## Elimination procedure -/
 
 /-- If `c1` and `c2` both contain variable `a` with opposite coefficients,
 produces `v1` and `v2` such that `a` has been cancelled in `v1*c1 + v2*c2`. -/

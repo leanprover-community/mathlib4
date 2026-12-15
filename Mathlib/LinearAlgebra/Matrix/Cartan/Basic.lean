@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
+import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormDet
 import Mathlib.Tactic.Simproc.IsIndecomposable
@@ -47,12 +48,13 @@ joined only to a given index.
 * `CartanMatrix.D` : The Cartan matrix of type Dₙ (corresponding to so(2n))
 
 ### Attaching a leaf
+
 * `CartanMatrix.addLeaf` : Add a new index joined only to a given index
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
-* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
+* ‍\[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_\]\[bourbaki1968\] plates I -- IX
+* ‍\[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_\]\[humphreys1972\]
   Chapter 11
 
 ## Tags
@@ -66,7 +68,7 @@ open Function Matrix Set
 
 namespace CartanMatrix
 
-/-! ### Exceptional Cartan matrices -/
+/-! # Exceptional Cartan matrices -/
 
 /-- The generalized Cartan matrix of type Eₙ, extending E₆, E₇, E₈ by the same Dynkin-diagram
 pattern. -/
@@ -78,8 +80,7 @@ def E (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       (2 ≤ i.val ∧ i.val + 1 = j.val) ∨ (2 ≤ j.val ∧ j.val + 1 = i.val)
     then -1 else 0
 
-/-- `E 6` is the Cartan matrix of type E₆. See {cite "bourbaki1968"}[Bourbaki 2002], plate V,
-page 277. -/
+/-- `E 6` is the Cartan matrix of type E₆. See \[bourbaki1968\] plate V, page 277. -/
 lemma E_six_eq :
     E 6 = !![ 2,  0, -1,  0,  0,  0;
               0,  2,  0, -1,  0,  0;
@@ -92,8 +93,7 @@ lemma E_six_eq :
 @[deprecated "Use `E 6` instead" (since := "2026-07-29")]
 abbrev E₆ : Matrix (Fin 6) (Fin 6) ℤ := E 6
 
-/-- `E 7` is the Cartan matrix of type E₇. See {cite "bourbaki1968"}[Bourbaki 2002], plate VI,
-page 281. -/
+/-- `E 7` is the Cartan matrix of type E₇. See \[bourbaki1968\] plate VI, page 281. -/
 lemma E_seven_eq :
     E 7 = !![ 2,  0, -1,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0;
@@ -107,8 +107,7 @@ lemma E_seven_eq :
 @[deprecated "Use `E 7` instead" (since := "2026-07-29")]
 abbrev E₇ : Matrix (Fin 7) (Fin 7) ℤ := E 7
 
-/-- `E 8` is the Cartan matrix of type E₈. See {cite "bourbaki1968"}[Bourbaki 2002], plate VII,
-page 285. -/
+/-- `E 8` is the Cartan matrix of type E₈. See \[bourbaki1968\] plate VII, page 285. -/
 lemma E_eight_eq :
     E 8 = !![ 2,  0, -1,  0,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0,  0;
@@ -123,20 +122,33 @@ lemma E_eight_eq :
 @[deprecated "Use `E 8` instead" (since := "2026-07-29")]
 abbrev E₈ : Matrix (Fin 8) (Fin 8) ℤ := E 8
 
-/-- The Cartan matrix of type F₄. See {cite "bourbaki1968"}[Bourbaki 2002], plate VIII, page 288. -/
+lemma E_nine_eq :
+    E 9 = !![ 2,  0, -1,  0,  0,  0,  0,  0,  0;
+              0,  2,  0, -1,  0,  0,  0,  0,  0;
+             -1,  0,  2, -1,  0,  0,  0,  0,  0;
+              0, -1, -1,  2, -1,  0,  0,  0,  0;
+              0,  0,  0, -1,  2, -1,  0,  0,  0;
+              0,  0,  0,  0, -1,  2, -1,  0,  0;
+              0,  0,  0,  0,  0, -1,  2, -1,  0;
+              0,  0,  0,  0,  0,  0, -1,  2, -1;
+              0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
+
+/-- The Cartan matrix of type F₄. See \[bourbaki1968\] plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
   !![ 2, -1,  0,  0;
      -1,  2, -2,  0;
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/-- The Cartan matrix of type G₂. See {cite "bourbaki1968"}[Bourbaki 2002], plate IX, page 290. We
-use the transpose of Bourbaki's matrix for consistency with F₄. -/
+/--
+The Cartan matrix of type G₂. See \[bourbaki1968\] plate IX, page 290.
+We use the transpose of Bourbaki's matrix for consistency with F₄.
+-/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]
 
-/-! ### Classical Cartan matrices -/
+/-! # Classical Cartan matrices -/
 
 /-- The Cartan matrix of type Aₙ₋₁ (rank n-1, corresponding to sl(n)). -/
 def A (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
@@ -163,11 +175,13 @@ def C (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       if i.val = n - 1 then -2 else -1
     else 0
 
-/-- The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
+/--
+The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
 
 Note that rows are columns have the opposite ordering to Bourbaki. Thus the first three nodes in the
 corresponding Dynkin diagram are the non-linear part of the diagram. See `CartanMatrix.D_three` and
-`CartanMatrix.D_four`. -/
+`CartanMatrix.D_four`.
+-/
 def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j =>
     if i = j then 2
@@ -178,7 +192,7 @@ def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
     else if j.val + 1 = i.val ∧ j.val ≥ 2 then -1
     else 0
 
-/-! ### Properties -/
+/-! # Properties -/
 
 section Properties
 
@@ -201,7 +215,7 @@ theorem C_off_diag_nonpos (i j : Fin n) (h : i ≠ j) : C n i j ≤ 0 := by
 theorem D_off_diag_nonpos (i j : Fin n) (h : i ≠ j) : D n i j ≤ 0 := by
   simp only [D, Matrix.of_apply]; split_ifs <;> lia
 
-/-! ### Transpose properties -/
+/-! # Transpose properties -/
 
 @[simp] theorem A_transpose : (A n).transpose = A n := by
   ext; simp only [A, transpose_apply, of_apply]; grind
@@ -219,7 +233,7 @@ theorem A_isSymm : (A n).IsSymm := A_transpose n
 
 theorem D_isSymm : (D n).IsSymm := D_transpose n
 
-/-! ### Symmetries -/
+/-! # Symmetries -/
 
 /-- Reversing the order of the indices is a symmetry of the path `Aₙ`. -/
 theorem A_submatrix_revPerm :
@@ -244,7 +258,11 @@ theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
     · rintro rfl
       simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
 
-/-! ### Small cases -/
+@[simp] lemma E_submatrix_castLE {m n : ℕ} (h : m ≤ n) :
+    (E n).submatrix (Fin.castLE h) (Fin.castLE h) = E m := by
+  ext; simp [E]
+
+/-! # Small cases -/
 
 theorem A_one : A 1 = !![2] := by decide
 
@@ -281,7 +299,7 @@ theorem D_four : D 4 = !![ 2,  0, -1,  0;
                           -1, -1,  2, -1;
                            0,  0, -1,  2] := by decide
 
-/-! ### Exceptional matrix diagonal entries -/
+/-! # Exceptional matrix diagonal entries -/
 
 @[simp] theorem E_diag (n : ℕ) (i : Fin n) : E n i i = 2 := by
   simp [E]
@@ -299,7 +317,7 @@ theorem E₈_diag (i : Fin 8) : E 8 i i = 2 := E_diag 8 i
 
 @[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> decide
 
-/-! ### Exceptional matrix off-diagonal entries -/
+/-! # Exceptional matrix off-diagonal entries -/
 
 theorem E_off_diag_nonpos (n : ℕ) (i j : Fin n) (h : i ≠ j) : E n i j ≤ 0 := by
   simp only [E, of_apply]
@@ -323,7 +341,7 @@ theorem F₄_off_diag_nonpos (i j : Fin 4) (h : i ≠ j) : F₄ i j ≤ 0 := by
 theorem G₂_off_diag_nonpos (i j : Fin 2) (h : i ≠ j) : G₂ i j ≤ 0 := by
   fin_cases i <;> fin_cases j <;> simp_all [G₂]
 
-/-! ### Exceptional matrix transpose properties -/
+/-! # Exceptional matrix transpose properties -/
 
 @[simp] theorem E_transpose (n : ℕ) : (E n).transpose = E n := by
   ext i j
@@ -350,7 +368,7 @@ theorem E₇_isSymm : (E 7).IsSymm := E_isSymm 7
 @[deprecated "Use `E_isSymm` instead" (since := "2026-08-11")]
 theorem E₈_isSymm : (E 8).IsSymm := E_isSymm 8
 
-/-! ### Exceptional matrix determinants -/
+/-! # Exceptional matrix determinants -/
 
 theorem G₂_det : G₂.det = 1 := by decide
 
@@ -513,6 +531,46 @@ theorem isIndecomposable_F₄ : F₄.IsIndecomposable := by
 theorem isIndecomposable_G₂ : G₂.IsIndecomposable := by
   simp only [G₂, reduceIsIndecomposable]
 
+section PosDef
+
+lemma posSemidef_E_nine : (E 9).PosSemidef := by
+  refine posSemidef_iff_dotProduct_mulVec.2 ⟨by simp [E_isSymm], fun x ↦ ?_⟩
+  simp [E_nine_eq, dotProduct, mulVec, Fin.sum_univ_succ]
+  linarith [sq_nonneg (2 * x 0 - x 2), sq_nonneg (2 * x 1 - x 3), sq_nonneg (3 * x 2 - 2 * x 3),
+    sq_nonneg (5 * x 3 - 6 * x 4), sq_nonneg (4 * x 4 - 5 * x 5), sq_nonneg (3 * x 5 - 4 * x 6),
+    sq_nonneg (2 * x 6 - 3 * x 7), sq_nonneg (x 7 - 2 * x 8)]
+
+/-- `E n` is positive semidefinite if and only if `n ≤ 9`. -/
+@[simp] lemma posSemidef_E_iff {n : ℕ} : (E n).PosSemidef ↔ n ≤ 9 := by
+  refine ⟨fun h ↦ ?_, fun hn ↦ by simpa using posSemidef_E_nine.submatrix (Fin.castLE hn)⟩
+  by_contra! hn
+  apply h.submatrix (Fin.castLE hn) |>.dotProduct_mulVec_nonneg
+    ![5, 6, 9, 13, 11, 9, 7, 5, 3, 2] |>.not_gt
+  rw [E_submatrix_castLE]
+  decide
+
+alias ⟨_, posSemidef_E_of_le⟩ := posSemidef_E_iff
+
+lemma posDef_E_eight : (E 8).PosDef := by
+  have h := posSemidef_E_iff.mpr (by simp : 8 ≤ 9)
+  rw [posDef_iff_dotProduct_mulVec]
+  refine ⟨h.isHermitian, fun x hx ↦ (h.dotProduct_mulVec_nonneg x).lt_of_ne' fun h0 ↦ hx ?_⟩
+  have := h.dotProduct_mulVec_zero_iff.mp h0
+  simp [E_eight_eq, funext_iff, Fin.forall_fin_succ, dotProduct, Fin.sum_univ_succ] at this ⊢
+  grind
+
+/-- `E n` is positive definite if and only if `n ≤ 8`. -/
+@[simp] lemma posDef_E_iff {n : ℕ} : (E n).PosDef ↔ n ≤ 8 := by
+  refine ⟨fun h ↦ by grind [h.det_pos, E_det], fun hn ↦ ?_⟩
+  rw [← E_submatrix_castLE hn]
+  exact posDef_E_eight.submatrix (Fin.castLE_injective hn)
+
+alias ⟨_, posDef_E_of_le⟩ := posDef_E_iff
+
+lemma posDef_E_six : (E 6).PosDef := by simp
+lemma posDef_E_seven : (E 7).PosDef := by simp
+
+end PosDef
 end Properties
 
 end CartanMatrix
@@ -561,6 +619,13 @@ lemma mul_eq_one_iff {i j : ι} :
   have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
   have := hM.offDiag_nonpos i j hij
   rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
+
+lemma eq_neg_one_and_eq_neg_one_or_two_le_mul {i j : ι} (h : M i j ≠ 0) :
+    M i j = -1 ∧ M j i = -1 ∨ 2 ≤ M i j * M j i := by
+  rw [← hM.mul_eq_one_iff]
+  have := mul_ne_zero h <| (hM.zero_comm i j).not.mp h
+  have := hM.mul_nonneg_of_ne i j
+  lia
 
 section Submatrix
 
@@ -618,6 +683,9 @@ lemma exists_mul_mulVec_pos {x : ι → ℤ} (hx : x ≠ 0) :
     ∃ i, 0 < x i * (M *ᵥ x) i := by
   by_contra! hc
   exact hx <| hM.eq_zero_iff_forall.mpr hc
+
+lemma mulVec_eq_zero_iff {x : ι → ℤ} : M *ᵥ x = 0 ↔ x = 0 :=
+  ⟨fun h ↦ hM.eq_zero_iff_forall'.mpr (by simp [h]), by rintro rfl; simp⟩
 
 lemma det_ne_zero : M.det ≠ 0 := by
   by_contra h
@@ -819,7 +887,7 @@ end Matrix.IsFiniteCartan
 
 end
 
-/-! ### Attaching a leaf -/
+/-! # Attaching a leaf -/
 
 public section
 
@@ -827,11 +895,13 @@ namespace CartanMatrix
 
 open Matrix
 
-/-- Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
+/--
+Given an `n × n` matrix `M`, this builds a an `(n + 1) × (n + 1)` block matrix with `M` in the
 top-left block, `!![2]` in the `1 x 1` bottom-right block, and singleton vectors in the
 `1 × (n + 1)` and `(n + 1) × 1` blocks, with prescibed non-zero values.
 
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`.
+-/
 @[expose] def addLeaf' {ι : Type*} [DecidableEq ι] (M : Matrix ι ι ℤ) (k : ι) (a b : ℤ) :
     Matrix (ι ⊕ Fin 1) (ι ⊕ Fin 1) ℤ :=
   fromBlocks M (single k 0 a) (single 0 k b) !![2]
@@ -839,9 +909,11 @@ See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
 variable {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (k : Fin n) (a b : ℤ)
 
 open Fin in
-/-- A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
+/--
+A variant of `CartanMatrix.addLeaf'` which is specialised to `Fin`-indexed matrices.
 
-See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
+See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`.
+-/
 @[expose] def addLeaf :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℤ :=
   .of <| snoc (fun i ↦ snoc (M i) ((Pi.single k a : Fin n → ℤ) i)) (snoc (Pi.single k b) 2)
@@ -860,6 +932,13 @@ See also `CartanMatrix.reindex_addLeaf'_eq_addLeaf`. -/
 
 @[simp] lemma addLeaf_last_last : addLeaf M k a b (Fin.last n) (Fin.last n) = 2 := by
   simp [addLeaf]
+
+lemma addLeaf_apply_apply (i j : Fin (n + 1)) :
+    addLeaf M k a b i j =
+      if hi : (i : ℕ) < n then
+        if hj : (j : ℕ) < n then M ⟨i, hi⟩ ⟨j, hj⟩ else if (i : ℕ) = k then a else 0
+      else if (j : ℕ) < n then (if (j : ℕ) = k then b else 0) else 2 := by
+  induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp [Fin.ext_iff]
 
 lemma reindex_addLeaf'_eq_addLeaf :
     letI e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv

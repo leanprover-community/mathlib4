@@ -30,13 +30,13 @@ Basic API for `orthogonalProjectionOnto` and `starProjection` is developed.
 
 The orthogonal projection construction is adapted from
 
-* {cite "clementmartin2016"}[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be
-  formalized in Coq_]
-* {cite "boldoetal2017"}[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal
-  proof of the Lax–Milgram theorem_]
+* ‍\[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be formalized in
+  Coq_\]\[clementmartin2016\]
+* ‍\[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal proof of the
+  Lax–Milgram theorem_\]\[boldoetal2017\]
 
-The Coq code is available at the following address:
-{url}`http://www.lri.fr/~sboldo/elfic/index.html`
+The Coq code is available at the following address: [
+http://www.lri.fr/~sboldo/elfic/index.html](http://www.lri.fr/~sboldo/elfic/index.html)
 -/
 
 @[expose] public section

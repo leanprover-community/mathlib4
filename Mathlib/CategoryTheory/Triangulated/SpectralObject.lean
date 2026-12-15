@@ -24,7 +24,7 @@ objects in a pretriangulated category `C` indexed by the category `ι`.
 
 ## References
 
-* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], II.4
+* ‍\[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_, II.4\]\[verdier1996\]
 -/
 
 @[expose] public section

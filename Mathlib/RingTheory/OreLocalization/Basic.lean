@@ -18,8 +18,8 @@ This file proves results on the localization of rings (monoids with zeros) over 
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/Ore+localization`
-* {cite "skoda2006"}[Z. Škoda, _Noncommutative localization in noncommutative geometry_]
+* [https://ncatlab.org/nlab/show/Ore+localization](https://ncatlab.org/nlab/show/Ore+localization)
+* ‍\[Zoran Škoda, _Noncommutative localization in noncommutative geometry_\]\[skoda2006\]
 
 ## Tags
 

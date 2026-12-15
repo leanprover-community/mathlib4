@@ -39,7 +39,7 @@ Such arrangements of `k` stars and `n-1` bars are in 1-1 correspondence with mul
 over an alphabet of size `n`, and are counted by `choose (n + k - 1) k`.
 
 Note that this problem is one component of Gian-Carlo Rota's "Twelvefold Way"
-https://en.wikipedia.org/wiki/Twelvefold\_way
+{url}`https://en.wikipedia.org/wiki/Twelvefold_way`
 
 ## Formal statement
 

@@ -31,8 +31,8 @@ In this file we define `lipschitzGroup`, `pinGroup` and `spinGroup` and show the
 The definition of the Lipschitz group
 $`\{ x \in \mathop{\mathcal{C}\ell} | x \text{ is invertible and } x v x^{-1} ∈ V \}` is given by:
 
-* {cite "fulton2004"}[W. Fulton, J. Harris, _Representation Theory_], Chapter 20
-* {url}`https://en.wikipedia.org/wiki/Clifford_algebra#Lipschitz_group`
+* ‍\[fulton2004\], Chapter 20
+* https://en.wikipedia.org/wiki/Clifford\_algebra#Lipschitz\_group
 
 But they presumably form a group only in finite dimensions. So we define `lipschitzGroup` with
 closure of all the invertible elements in the form of `ι Q m`, and we show this definition is

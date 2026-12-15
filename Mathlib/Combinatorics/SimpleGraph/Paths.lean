@@ -24,12 +24,11 @@ In a simple graph,
 * A _cycle_ is a nonempty trail whose first and last vertices are the
   same and whose vertices except for the first appear no more than once.
 
-**Warning:** graph theorists mean something different by "path" than do homotopy theorists.
+*Warning:* graph theorists mean something different by "path" than do homotopy theorists.
 A "walk" in graph theory is a "path" in homotopy theory.
 Another warning: some graph theorists use "path" and "simple path" for "walk" and "path."
 
-Some definitions and theorems have inspiration from multigraph counterparts in
-{cite "Chou1994"}[Chou 1994].
+Some definitions and theorems have inspiration from multigraph counterparts in \[Chou1994\].
 
 ## Main definitions
 
@@ -37,10 +36,6 @@ Some definitions and theorems have inspiration from multigraph counterparts in
 * `SimpleGraph.Path`
 * `SimpleGraph.Path.map` for the induced map on paths,
   given an (injective) graph homomorphism.
-
-## References
-
-* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 
 ## Tags
 
@@ -62,7 +57,7 @@ namespace Walk
 
 variable {G G'} {u u' v w : V} {p : G.Walk u v} {f : G →g G'}
 
-/-! ### Trails, paths, circuits, cycles -/
+/-! # Trails, paths, circuits, cycles -/
 
 /-- A _trail_ is a walk with no repeating edges. -/
 @[mk_iff isTrail_def]
@@ -478,7 +473,7 @@ lemma exists_isPath_forall_isPath_length_le_length (G : SimpleGraph V) [Nonempty
   have := hn ⟨u', v', p', hp', rfl⟩
   lia
 
-/-! ### About paths -/
+/-! # About paths -/
 
 instance [DecidableEq V] {u v : V} (p : G.Walk u v) : Decidable p.IsPath := by
   rw [isPath_def]
@@ -601,7 +596,7 @@ theorem IsPath.injOn_support_of_isPath_map (h : (p.map f).IsPath) :
   apply this
   simpa
 
-/-! ### About cycles -/
+/-! # About cycles -/
 
 -- TODO: These results could possibly be less laborious with a periodic function getCycleVert
 lemma IsCycle.getVert_injOn {p : G.Walk u u} (hpc : p.IsCycle) :
@@ -654,7 +649,7 @@ theorem isCycle_iff_isPath_dropLast_and_le_length {p : G.Walk v v} :
     p.IsCycle ↔ p.dropLast.IsPath ∧ 3 ≤ p.length := by
   rw [isPath_dropLast_iff_isPath_tail, isCycle_iff_isPath_tail_and_le_length]
 
-/-! ### Walk decompositions -/
+/-! # Walk decompositions -/
 
 section WalkDecomp
 
@@ -755,7 +750,7 @@ theorem IsTrail.isPath_iff_isSubwalk_imp_not_isCycle {u v} {p : G.Walk u v} (ht 
 
 end Walk
 
-/-! ### Type of paths -/
+/-! # Type of paths -/
 
 /-- The type for paths between two vertices. -/
 abbrev Path (u v : V) := { p : G.Walk u v // p.IsPath }
@@ -815,7 +810,7 @@ theorem cons_isCycle {u v : V} (p : G.Path v u) (h : G.Adj u v)
 
 end Path
 
-/-! ### Walks to paths -/
+/-! # Walks to paths -/
 
 namespace Walk
 
@@ -1013,7 +1008,8 @@ theorem darts_toPath_subset_darts (p : G.Walk u v) : (p.toPath : G.Walk u v).dar
 theorem edges_toPath_subset_edges (p : G.Walk u v) : (p.toPath : G.Walk u v).edges ⊆ p.edges :=
   p.edges_bypass_subset_edges
 
-/-- Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
+/--
+Bypass repeated vertices like `Walk.bypass`, except the starting vertex.
 
 This is intended to be used for closed walks, for which `Walk.bypass` unhelpfully returns the empty
 walk.
@@ -1115,7 +1111,7 @@ theorem exists_isCycle_forall_isCircuit_length_le_length {v : V}
 
 end Walk
 
-/-! ### Mapping paths -/
+/-! # Mapping paths -/
 
 namespace Walk
 
@@ -1243,7 +1239,7 @@ theorem mapEmbedding_injective (f : G ↪g G') (u v : V) :
 
 end Path
 
-/-! ### Transferring between graphs -/
+/-! # Transferring between graphs -/
 
 namespace Walk
 
@@ -1276,7 +1272,7 @@ protected alias ⟨_, IsCycle.transfer⟩ := isCycle_transfer
 
 end Walk
 
-/-! ### Inducing -/
+/-! # Inducing -/
 
 namespace Walk
 
@@ -1300,7 +1296,7 @@ lemma isCycle_induce {hc : ∀ x ∈ c.support, x ∈ s} : (c.induce s hc).IsCyc
 
 end Walk
 
-/-! ## Deleting edges -/
+/-! # Deleting edges -/
 
 namespace Walk
 

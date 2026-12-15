@@ -39,8 +39,7 @@ Partition
 
 ## References
 
-[
-https://en.wikipedia.org/wiki/Partition\_(number\_theory)](https://en.wikipedia.org/wiki/Partition_(number_theory))
+{url}`https://en.wikipedia.org/wiki/Partition_(number_theory)`
 -/
 
 @[expose] public section

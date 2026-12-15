@@ -28,16 +28,19 @@ This file contains basic results on dual vector spaces.
 ## Main definitions
 
 * Submodules:
+
   * `Submodule.dualRestrict_comap W'` is the dual annihilator of `W' : Submodule R (Dual R M)`,
     pulled back along `Module.Dual.eval R M`.
   * `Submodule.dualCopairing W` is the canonical pairing between `W.dualAnnihilator` and `M ⧸ W`.
     It is nondegenerate for vector spaces (`subspace.dualCopairing_nondegenerate`).
 * Vector spaces:
+
   * `Subspace.dualLift W` is an arbitrary section (using choice) of `Submodule.dualRestrict W`.
 
 ## Main results
 
 * Annihilators:
+
   * `LinearMap.ker_dual_map_eq_dualAnnihilator_range` says that
     `f.dual_map.ker = f.range.dualAnnihilator`
   * `LinearMap.range_dual_map_eq_dualAnnihilator_ker_of_subtype_range_surjective` says that
@@ -49,6 +52,7 @@ This file contains basic results on dual vector spaces.
     `M ⧸ W.dualCoannihilator →ₗ[R] Dual R W`.
     It is a perfect pairing when `R` is a field and `W` is finite-dimensional.
 * Vector spaces:
+
   * `Subspace.dualAnnihilator_dualCoannihilator_eq` says that the double dual annihilator,
     pulled back ground `Module.Dual.eval`, is the original submodule.
   * `Subspace.dualAnnihilator_gci` says that `module.dualAnnihilator_gc R M` is an
@@ -60,6 +64,7 @@ This file contains basic results on dual vector spaces.
   * `Subspace.is_compl_dualAnnihilator` says that the dual annihilator carries complementary
     subspaces to complementary subspaces.
 * Finite-dimensional vector spaces:
+
   * `Subspace.orderIsoFiniteCodimDim` is the antitone order isomorphism between
     finite-codimensional subspaces of `V` and finite-dimensional subspaces of `Dual K V`.
   * `Subspace.orderIsoFiniteDimensional` is the antitone order isomorphism between
@@ -398,9 +403,11 @@ theorem _root_.FiniteDimensional.mem_span_of_iInf_ker_le_ker [FiniteDimensional 
     exact ⟨L i, Submodule.subset_span ⟨i, rfl⟩, (apply_evalEquiv_symm_apply 𝕜 E _ φ).symm⟩
   simp only [apply_evalEquiv_symm_apply, φs, φne] at this
 
-/-- Given some linear forms $`L_1, ..., L_n, K` over a vector space $`E`, if
+/--
+Given some linear forms $`L_1, ..., L_n, K` over a vector space $`E`, if
 $`\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)`, then $`K` is in the space generated
-by $`L_1, ..., L_n`. -/
+by $`L_1, ..., L_n`.
+-/
 theorem _root_.mem_span_of_iInf_ker_le_ker [Finite ι] {L : ι → E →ₗ[𝕜] 𝕜} {K : E →ₗ[𝕜] 𝕜}
     (h : ⨅ i, ker (L i) ≤ ker K) : K ∈ span 𝕜 (range L) := by
   have _ := Fintype.ofFinite ι
@@ -652,11 +659,13 @@ theorem range_dualMap_mkQ_eq (W : Submodule R M) :
   · intro hφ
     exists W.dualCopairing ⟨φ, hφ⟩
 
-/-- Equivalence $`(M/W)^* \cong \operatorname{ann}(W)`. That is, there is a one-to-one
+/--
+Equivalence $`(M/W)^* \cong \operatorname{ann}(W)`. That is, there is a one-to-one
 correspondence between the dual of `M ⧸ W` and those elements of the dual of `M` that
 vanish on `W`.
 
-The inverse of this is `Submodule.dualCopairing`. -/
+The inverse of this is `Submodule.dualCopairing`.
+-/
 def dualQuotEquivDualAnnihilator (W : Submodule R M) :
     Module.Dual R (M ⧸ W) ≃ₗ[R] W.dualAnnihilator :=
   LinearEquiv.ofLinearMap

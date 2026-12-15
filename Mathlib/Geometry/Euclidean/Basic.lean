@@ -37,7 +37,7 @@ theorems that need it.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euclidean\_space
+* {url}`https://en.wikipedia.org/wiki/Euclidean_space`
 -/
 
 public section
@@ -47,7 +47,7 @@ open scoped RealInnerProductSpace
 namespace EuclideanGeometry
 
 /-!
-# Geometrical results on Euclidean affine spaces
+### Geometrical results on Euclidean affine spaces
 
 This section develops some geometrical definitions and results on
 Euclidean affine spaces.

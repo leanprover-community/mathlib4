@@ -24,8 +24,8 @@ affine. We formalize it in three definitions:
 * `IsometryEquiv.toRealAffineIsometryEquiv` : given `f : PE ≃ᵢ PF`, returns an affine isometry
   equivalence `g : PE ≃ᵃⁱ[ℝ] PF` whose underlying `IsometryEquiv` is `f`
 
-The formalization is based on {cite "Vaisala_2003"}[Jussi Väisälä, _A Proof of the Mazur-Ulam
-Theorem_].
+The formalization is based on \[Jussi Väisälä, _A Proof of the Mazur-Ulam
+Theorem_\]\[Vaisala\_2003\].
 
 ## Tags
 

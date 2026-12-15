@@ -46,8 +46,8 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
-  _An Introduction to the Theory of Numbers_]
+* ‍\[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
+  Joseph_\]\[hardy2008introduction\]
 -/
 
 @[expose] public section
@@ -314,7 +314,7 @@ theorem of_den_mono : (of v).dens n ≤ (of v).dens (n + 1) := by
 section ErrorTerm
 
 /-!
-### Approximation of Error Term
+# Approximation of Error Term
 
 Next we derive some approximations for the error term when computing a continued fraction up a given
 position, i.e. bounds for the term `|v - (GenContFract.of v).convs n|`.

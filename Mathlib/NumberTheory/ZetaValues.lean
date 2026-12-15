@@ -190,7 +190,9 @@ theorem bernoulliFun_mul (k : ℕ) {m : ℕ} (m0 : m ≠ 0) (x : ℝ) :
       Nat.cast_eq_zero, m0, false_or] at i
     simpa only [i] using fc
 
-/-! # Values at 1/2 -/
+/-!
+### Values at 1/2
+-/
 
 theorem bernoulliFun_eval_half_eq_zero (k : ℕ) : bernoulliFun (2 * k + 1) 2⁻¹ = 0 := by
   have h := bernoulliFun_eval_one_sub (k := 2 * k + 1) (x := 2⁻¹)

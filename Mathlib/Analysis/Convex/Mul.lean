@@ -19,8 +19,8 @@ This file proves that the product of convex functions is convex, provided they m
 As corollaries, we also prove that `x ↦ x ^ n` is convex
 
 * `Even.convexOn_pow`: for even `n : ℕ`.
-* `convexOn_pow`: over $`[0, +∞)` for `n : ℕ`.
-* `convexOn_zpow`: over $`(0, +∞)` For `n : ℤ`.
+* `convexOn_pow`: over `[0, +∞)` for `n : ℕ`.
+* `convexOn_zpow`: over `(0, +∞)` For `n : ℤ`.
 -/
 
 public section

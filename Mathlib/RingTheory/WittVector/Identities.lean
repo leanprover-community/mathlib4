@@ -22,13 +22,12 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 
 * `frobenius_verschiebung`: the composition of Frobenius and Verschiebung is multiplication by `p`
 * `verschiebung_mul_frobenius`: the “projection formula”: `V(x * F y) = V x * y`
-* `iterate_verschiebung_mul_coeff`: an identity from
-  {cite "Haze09"}[Hazewinkel 2009], 6.2
+* `iterate_verschiebung_mul_coeff`: an identity from \[Haze09\] 6.2
 
 ## References
 
-* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
-* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
+* ‍\[Hazewinkel, _Witt Vectors_\]\[Haze09\]
+* ‍\[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_\]\[CL21\]
 -/
 
 public section
@@ -149,9 +148,7 @@ theorem verschiebung_frobenius_comm [CharP R p] :
     Function.Commute (verschiebung : 𝕎 R → 𝕎 R) frobenius := fun x => by
   rw [verschiebung_frobenius, frobenius_verschiebung]
 
-/-!
-## Iteration lemmas
--/
+/-! # Iteration lemmas -/
 
 open Function
 
@@ -208,8 +205,7 @@ theorem iterate_frobenius_coeff (x : 𝕎 R) (i k : ℕ) :
   | zero => simp
   | succ i ih => rw [iterate_succ_apply', coeff_frobenius_charP, ih]; ring_nf
 
-/-- This is a slightly specialized form of {cite "Haze09"}[Hazewinkel, _Witt Vectors_] 6.2
-equation 5. -/
+/-- This is a slightly specialized form of \[Hazewinkel, _Witt Vectors_\]\[Haze09\] 6.2 equation 5. -/
 theorem iterate_verschiebung_mul_coeff (x y : 𝕎 R) (i j : ℕ) :
     (verschiebung^[i] x * verschiebung^[j] y).coeff (i + j) =
       x.coeff 0 ^ p ^ j * y.coeff 0 ^ p ^ i := by

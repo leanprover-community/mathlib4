@@ -32,7 +32,7 @@ We also define a typeclass `MeasureTheory.OuterMeasureClass`.
 
 ## References
 
-[https://en.wikipedia.org/wiki/Outer\_measure](https://en.wikipedia.org/wiki/Outer_measure)
+{url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 

@@ -27,14 +27,12 @@ Let `R` be a (not necessary commutative) ring.
 
 It is also useful to consider the following stronger conditions:
 
-- The _rank condition_, witnessed by the type class `RankCondition R`, states that
+* The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
-
-- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
+* The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
-
-- `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
+* `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 
@@ -43,18 +41,13 @@ It is also useful to consider the following stronger conditions:
 * `IsNoetherianRing.orzechProperty` (defined in `Mathlib/RingTheory/Noetherian/Orzech.lean`) :
   any left-Noetherian ring satisfies the Orzech property.
   This applies in particular to division rings.
-
 * `strongRankCondition_of_orzechProperty` : the Orzech property implies the strong rank condition
   (for non-trivial rings).
-
 * `IsNoetherianRing.strongRankCondition` : every nontrivial left-Noetherian ring satisfies the
   strong rank condition (and so in particular every division ring or field).
-
 * `rankCondition_of_strongRankCondition` : the strong rank condition implies the rank condition.
-
 * `invariantBasisNumber_of_rankCondition` : the rank condition implies the
   invariant basis number property.
-
 * `invariantBasisNumber_of_nontrivial_of_commRing`: a nontrivial commutative ring satisfies
   the invariant basis number property.
 
@@ -64,8 +57,8 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 
 ## Counterexamples to converse results
 
-The following examples can be found in {cite "lam_1999"}[Lam 1999]
-(see also {url}`https://math.stackexchange.com/questions/4711904`):
+The following examples can be found in the book of Lam \[lam\_1999\] (see also [
+https://math.stackexchange.com/questions/4711904](https://math.stackexchange.com/questions/4711904)):
 
 * Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
@@ -87,13 +80,13 @@ variants) should be formalized.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Invariant_basis_number`
+* https://en.wikipedia.org/wiki/Invariant\_basis\_number
 * https://mathoverflow.net/a/2574/
-* {cite "lam_1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
-* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
-* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
-* {cite "ribenboim1971"}[P. Ribenboim,
-  _Épimorphismes de modules qui sont nécessairement des isomorphismes_]
+* ‍\[Lam, T. Y. _Lectures on Modules and Rings_\]\[lam\_1999\]
+* ‍\[Orzech, Morris. _Onto endomorphisms are isomorphisms_\]\[orzech1971\]
+* ‍\[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_\]\[djokovic1973\]
+* ‍\[Ribenboim, Paulo.
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_\]\[ribenboim1971\]
 
 ## Tags
 
@@ -252,17 +245,18 @@ instance (priority := 100) IsNoetherianRing.strongRankCondition : StrongRankCond
 end
 
 /-!
-  We want to show that nontrivial commutative rings have invariant basis number. The idea is to
-  take a maximal ideal `I` of `R` and use an isomorphism `R^n ≃ R^m` of `R` modules to produce an
-  isomorphism `(R/I)^n ≃ (R/I)^m` of `R/I`-modules, which will imply `n = m` since `R/I` is a field
-  and we know that fields have invariant basis number.
+We want to show that nontrivial commutative rings have invariant basis number. The idea is to
+take a maximal ideal `I` of `R` and use an isomorphism `R^n ≃ R^m` of `R` modules to produce an
+isomorphism `(R/I)^n ≃ (R/I)^m` of `R/I`-modules, which will imply `n = m` since `R/I` is a field
+and we know that fields have invariant basis number.
 
-  We construct the isomorphism in two steps:
-  1. We construct the ring `R^n/I^n`, show that it is an `R/I`-module and show that there is an
-     isomorphism of `R/I`-modules `R^n/I^n ≃ (R/I)^n`. This isomorphism is called
-     `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
-  2. We construct an isomorphism of `R/I`-modules `R^n/I^n ≃ R^m/I^m` using the isomorphism
-     `R^n ≃ R^m`.
+We construct the isomorphism in two steps:
+
+1. We construct the ring `R^n/I^n`, show that it is an `R/I`-module and show that there is an
+   isomorphism of `R/I`-modules `R^n/I^n ≃ (R/I)^n`. This isomorphism is called
+   `Ideal.piQuotEquiv` and is located in the file `Mathlib/RingTheory/Ideal/Quotient/Basic.lean`.
+2. We construct an isomorphism of `R/I`-modules `R^n/I^n ≃ R^m/I^m` using the isomorphism
+   `R^n ≃ R^m`.
 -/
 
 section
@@ -299,13 +293,14 @@ attribute [local instance] Ideal.Quotient.field
 Nontrivial commutative rings satisfy the invariant basis number property.
 
 There are two stronger results in mathlib:
-1.  `CommRing.orzechProperty` in `Mathlib.RingTheory.FiniteType`,
-    which says that any commutative ring satisfies the Orzech property, and hence
-    (by `strongRankCondition_of_orzechProperty`) that nontrivial commutative rings satisfy
-    the strong rank condition. A shortcut instance `commRing_strongRankCondition` is also provided.
-2.  `rankCondition_of_nontrivial_of_commSemiring` in
-    `Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber`, which says that
-    any nontrivial commutative semiring satisfies the rank condition.
+
+1. `CommRing.orzechProperty` in `Mathlib.RingTheory.FiniteType`,
+   which says that any commutative ring satisfies the Orzech property, and hence
+   (by `strongRankCondition_of_orzechProperty`) that nontrivial commutative rings satisfy
+   the strong rank condition. A shortcut instance `commRing_strongRankCondition` is also provided.
+2. `rankCondition_of_nontrivial_of_commSemiring` in
+   `Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber`, which says that
+   any nontrivial commutative semiring satisfies the rank condition.
 
 We prove this instance here anyway to reduce the required imports.
 -/

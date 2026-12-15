@@ -53,16 +53,12 @@ discrete, we use the name `IsRankOneDiscrete` to refer to discrete valuations in
 * `Valuation.valuationSubring_isDiscreteValuationRing` : If `v` is a valuation on a field `K`
   whose value group is cyclic and nontrivial, then `v.valuationSubring` is a discrete
   valuation ring. This instance is the formalization of Chapter I, Section 1, Proposition 1 in
-  {cite "serre1968"}[Serre 1968].
+  ‍\[serre1968\].
 
 ## TODO
 
-* Relate discrete valuations and discrete valuation rings (contained in the project
-  {url}`https://github.com/mariainesdff/LocalClassFieldTheory`)
-
-## References
-
-* {cite "serre1968"}[J.-P. Serre, _Corps locaux_]
+* Relate discrete valuations and discrete valuation rings (contained in the project [
+  https://github.com/mariainesdff/LocalClassFieldTheory](https://github.com/mariainesdff/LocalClassFieldTheory))
 -/
 
 @[expose] public section
@@ -174,7 +170,7 @@ theorem generator_eq_exp_neg_one_of_mem_range (hπ : exp (-1) ∈ Set.range v) :
   apply Subgroup.genLTOne_unique
   · exact compareOfLessAndEq_eq_lt.mp rfl
   · ext n
-    simp_all only [Int.reduceNeg, exp_neg, Subgroup.mem_zpowers_iff, mem_valueGroup_iff_of_comm,
+    simp only [Int.reduceNeg, exp_neg, Subgroup.mem_zpowers_iff, mem_valueGroup_iff_of_comm,
       ne_eq]
     refine ⟨fun ⟨k, h⟩ ↦ ?_ , fun _ ↦ ⟨-WithZero.log n, by aesop⟩⟩
     rw [← h]

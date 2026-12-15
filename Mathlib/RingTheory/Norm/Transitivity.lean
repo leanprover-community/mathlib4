@@ -20,8 +20,7 @@ about the roots of the minimal polynomial of `s` over `R`.
 
 ## References
 
-* {cite "silvester2000"}[J. R. Silvester, _Determinants of Block Matrices_], The
-  Mathematical Gazette (2000).
+* ‍\[silvester2000\] Silvester, _Determinants of Block Matrices_, The Mathematical Gazette (2000).
 -/
 
 @[expose] public section
@@ -197,8 +196,10 @@ theorem LinearMap.det_restrictScalars [AddCommGroup A] [Module R A] [Module S A]
   rw [Algebra.norm_eq_matrix_det bS, ← AlgHom.coe_toRingHom, ← det_toMatrix bA, det_det,
     ← det_toMatrix (bS.smulTower' bA), restrictScalars_toMatrix, RingHom.coe_coe]
 
-/-- Let A/S/R be a tower of finite free tower of rings (with R and S commutative).
-Then $`\text{Norm}_{A/R} = \text{Norm}_{A/S} \circ \text{Norm}_{S/R}`. -/
+/--
+Let A/S/R be a tower of finite free tower of rings (with R and S commutative).
+Then $`\text{Norm}_{A/R} = \text{Norm}_{A/S} \circ \text{Norm}_{S/R}`.
+-/
 theorem Algebra.norm_norm {A} [Ring A] [Algebra R A] [Algebra S A]
     [IsScalarTower R S A] [Module.Free S A] {a : A} :
     norm R (norm S a) = norm R a := by

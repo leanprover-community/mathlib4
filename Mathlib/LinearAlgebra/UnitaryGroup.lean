@@ -34,7 +34,7 @@ We also define the orthogonal group `Matrix.orthogonalGroup n R`, where `R` is a
 
 ## References
 
-* https://en.wikipedia.org/wiki/Unitary\_group
+* {url}`https://en.wikipedia.org/wiki/Unitary_group`
 
 ## Tags
 
@@ -49,7 +49,7 @@ namespace Matrix
 
 open LinearMap Matrix
 
-/-! # Statements which hold over non-commutative rings. -/
+/-! ### Statements which hold over non-commutative rings. -/
 section
 variable {m n R : Type*}
 variable [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n] [Semiring R] [StarRing R]

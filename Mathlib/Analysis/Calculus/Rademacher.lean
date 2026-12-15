@@ -44,7 +44,7 @@ elementary but maybe the most elegant once necessary prerequisites are set up.
 
 ## References
 
-* {cite "mattila1995"}[P. Mattila, _Geometry of sets and measures in Euclidean spaces_], Theorem 7.3
+* ‍\[Pertti Mattila, Geometry of sets and measures in Euclidean spaces, Theorem 7.3\]\[Federer1996\]
 -/
 
 public section
@@ -61,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace LipschitzWith
 
 /-!
-### Step 1: A Lipschitz function is ae differentiable in any given direction
+# Step 1: A Lipschitz function is ae differentiable in any given direction
 
 This follows from the one-dimensional result that a Lipschitz function on `ℝ` has bounded
 variation, and is therefore ae differentiable, together with a Fubini argument.
@@ -96,7 +96,7 @@ theorem locallyIntegrable_lineDeriv (hf : LipschitzWith C f) (v : E) :
   (hf.memLp_lineDeriv v).locallyIntegrable le_top
 
 /-!
-### Step 2: the ae line derivative is linear
+# Step 2: the ae line derivative is linear
 
 Surprisingly, this is the hardest step. We prove it using an elegant but slightly sophisticated
 argument by Morrey, with a distributional flavor: we integrate against a smooth function, and push
@@ -242,9 +242,7 @@ theorem ae_lineDeriv_sum_eq
       hf.continuous
   · exact ((g_comp.fderiv ℝ).comp_left rfl).mul_right
 
-/-!
-### Step 3: construct the derivative using the line derivatives along a basis
--/
+/-! # Step 3: construct the derivative using the line derivatives along a basis -/
 
 theorem ae_exists_fderiv_of_countable
     (hf : LipschitzWith C f) {s : Set E} (hs : s.Countable) :
