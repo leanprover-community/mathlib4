@@ -1,6 +1,7 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
 public import Archive.Arithcc
+public import Archive.Collatz.ResiduePlateaus
 public import Archive.Examples.Eisenstein
 public import Archive.Examples.IfNormalization.Result
 public import Archive.Examples.IfNormalization.Statement
