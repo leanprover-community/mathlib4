@@ -423,7 +423,7 @@ theorem smulLeftCLM_ofFun [LocallyCompactSpace E] {g : E → ℝ} (hg : ContDiff
     hf.continuousOn_smul Ω.isOpen.isLocallyClosed hg.continuous.continuousOn
   ext φ
   rw [smulLeftCLM_apply_apply, ofFun_apply hf, ofFun_apply hgf]
-  refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
+  congr with x
   simp only [TestFunction.smulLeftCLM_apply_apply hg, smul_comm (φ x), smul_assoc]
 
 @[simp] theorem ofFun_dirac_eq_delta (x : E) :
