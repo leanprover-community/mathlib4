@@ -20,8 +20,8 @@ as Eulerian circuits).
 ## Main definitions
 
 * `SimpleGraph.Walk.IsEulerian` is the predicate that a trail is an Eulerian trail.
-* `SimpleGraph.Walk.IsTrail.even_countP_edges_iff` gives a condition on the number of edges
-  in a trail that can be incident to a given vertex.
+* `SimpleGraph.Walk.even_countP_edges_iff` characterizes the parity of the number of
+  edge occurrences incident to a given vertex in a walk.
 * `SimpleGraph.Walk.IsEulerian.even_degree_iff` gives a condition on the degrees of vertices
   when there exists an Eulerian trail.
 * `SimpleGraph.Walk.IsEulerian.card_odd_degree` gives the possible numbers of odd-degree
@@ -50,6 +50,14 @@ abbrev IsTrail.edgesFinset (h : p.IsTrail) : Finset (Sym2 V) :=
   ⟨p.edges, Multiset.coe_nodup.mpr h.edges_nodup⟩
 
 variable [DecidableEq V]
+
+/-- In a walk, the edge occurrences incident to a vertex have even count unless the vertex
+is exactly one of the two endpoints. Repeated traversals are counted with multiplicity. -/
+theorem even_countP_edges_iff (p : G.Walk u v) (x : V) :
+    Even (p.edges.countP fun e ↦ x ∈ e) ↔ u ≠ v → x ≠ u ∧ x ≠ v := by
+  induction p with
+  | nil => simp
+  | cons huv p ih => grind [edges_cons, G.irrefl]
 
 theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
     Even (p.edges.countP fun e ↦ x ∈ e) ↔ u ≠ v → x ≠ u ∧ x ≠ v := by
