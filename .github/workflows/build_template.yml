@@ -135,7 +135,7 @@ jobs:
                 scan('Mathlib');
               } catch {
                 // File errors can contain PR-controlled paths.
-                core.warning('Could not read Mathlib sources. Skipping prediction.');
+                core.info('Could not read Mathlib sources. Skipping prediction.');
                 return;
               }
 
@@ -147,9 +147,7 @@ jobs:
               const runner = seen.size >= 2000 ? 'pr-large' : 'pr';
               prediction = `${runner} (${seen.size} Mathlib modules)`;
             }
-            const message = 'Predicted runner: ' + prediction;
-            core.notice(message);
-            await core.summary.addRaw(message).write();
+            core.info(`Predicted runner: ${prediction}`);
 
   build:
     name: Build
