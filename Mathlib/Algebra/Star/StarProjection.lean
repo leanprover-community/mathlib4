@@ -53,10 +53,7 @@ lemma _root_.isStarProjection_iff_star_mul_self_eq_self [Mul R] [StarMul R] :
 
 lemma _root_.isStarProjection_iff_mul_star_self_eq_self [Mul R] [StarMul R] :
     IsStarProjection p ↔ p * star p = p := by
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · simp [h.isSelfAdjoint.star_eq, h.isIdempotentElem.eq]
-  · have : star p = p := by rw [← h]; simp
-    grind [isStarProjection_iff']
+  simpa [← star_inj (y := p)] using isStarProjection_iff_star_mul_self_eq_self (p := star p)
 
 theorem isStarNormal [Mul R] [Star R]
     (hp : IsStarProjection p) : IsStarNormal p :=
