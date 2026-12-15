@@ -36,7 +36,7 @@ The two approaches are equivalent but serve different purposes:
 
 ## References
 
-* [R. Fritsch and R. Piccinini, *Cellular Structures in Topology*][fritsch-piccinini1990]
+* [R. Fritsch and R. Piccinini, _Cellular Structures in Topology_][fritsch-piccinini1990]
 
 ## TODO
 

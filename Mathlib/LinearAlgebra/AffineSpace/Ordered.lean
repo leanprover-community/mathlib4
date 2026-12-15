@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.Slope
 
 import Mathlib.Algebra.Order.Module.Synonym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered modules as affine spaces
 
