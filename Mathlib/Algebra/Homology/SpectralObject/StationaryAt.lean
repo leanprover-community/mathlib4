@@ -27,12 +27,24 @@ variable {C ι κ : Type*} [Category C] [Abelian C] [Preorder ι]
   {c : ℤ → ComplexShape κ} {r₀ : ℤ}
   (data : SpectralSequenceDataCore ι c r₀)
 
+/-- If `X : SpectralObject C ι` is a spectral object and we have
+`SpectralSequenceDataCore ι c r₀`, we say that `X` is stationary at `pq : κ`
+when certain objects `(X.H _).obj _` vanish. This is used in order
+to show that the infinity page of the spectral sequence attached to `X`
+exists at `pq` and to "compute" it in terms of the spectral object, see the
+isomorphism `SpectralObject.spectralSequencePageInfinityIso`. -/
 class StationaryAt (pq : κ) : Prop where
   exists_isZero₀ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
     IsZero ((X.H (data.deg pq + 1)).obj (mk₁ (homOfLE hij)))
   exists_isZero₃ : ∃ (k : ℕ), ∀ (i j : ι) (hij : i ≤ j) (_ : data.i₃ (r₀ + k) pq ≤ i),
     IsZero ((X.H (data.deg pq - 1)).obj (mk₁ (homOfLE hij)))
 
+/-- If `X : SpectralObject C ι` is a spectral object and we have
+`SpectralSequenceDataCore ι c r₀`, we say that `X` is stationary if
+`X.StationaryAt pq` holds for all `pq`. This is used in order
+to show that the infinity page of the spectral sequence attached to `X`
+exists and to "compute" it in terms of the spectral object, see the
+isomorphism `SpectralObject.spectralSequencePageInfinityIso`. -/
 class Stationary where
   stationaryAt (pq : κ) : X.StationaryAt data pq := by infer_instance
 
@@ -42,6 +54,7 @@ section
 
 variable (pq : κ)
 
+/-- Auxiliary definition for `SpectralObject.stationaryPage`. -/
 def stationarySet (pq : κ) : Set ℕ :=
   .ofPred fun k ↦
     (∀ (i j : ι) (hij : i ≤ j) (_ : j ≤ data.i₀ (r₀ + k) pq),
@@ -59,6 +72,8 @@ lemma nonempty_stationarySet :
     fun i j hij hi ↦ hpq.exists_isZero₃.choose_spec i j hij
       ((data.monotone_i₃ _ _ _ (by lia) (by simp)).trans hi)⟩⟩
 
+/-- If a spectral object is stationary at `pq`, this is the number of page from which
+the differentials to and from the object in position `pq` all vanish. -/
 @[no_expose]
 noncomputable def stationaryPage : ℤ :=
   r₀ + (Nat.lt_wfRel.wf).min (X.stationarySet data pq) (X.nonempty_stationarySet data pq)
@@ -105,6 +120,9 @@ section
 variable [OrderBot ι] [OrderTop ι] [HasSpectralSequence X data]
   (n₀ n₁ n₂ : ℤ) (hn₁' : n₁ = data.deg pq)
 
+/-- When a spectral object is stationary, the infinity page of the associated
+spectral sequence can be described directly in terms of the spectral object
+(`SpectralObject.pageInfinity`) -/
 @[no_expose]
 noncomputable def spectralSequencePageInfinityIso
     (i₁ i₂ : ι) (hi₁ : i₁ = data.i₁ pq) (hi₂ : i₂ = data.i₂ pq)

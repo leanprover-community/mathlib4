@@ -76,6 +76,8 @@ section
 
 variable [HasCokernel f] [∀ j, HasCokernel (f.app j)]
 
+/-- When `f` is a natural transformation such that the cokernel of `f.app i` exists
+for all `i`, this is the isomorphism `(cokernel f).obj j ≅ cokernel (f.app j)`. -/
 @[no_expose]
 noncomputable def cokernelObjIso (j : J) : (cokernel f).obj j ≅ cokernel (f.app j) :=
   haveI := evaluation_preservesColimit_of_hasCokernel_app f j
@@ -91,6 +93,10 @@ lemma π_cokernelObjIso_hom (j : J) :
     (CokernelCofork.mapIsColimit _ (cokernelIsCokernel f) ((evaluation _ _).obj j))
       (cokernelIsCokernel (f.app j)) .one
 
+
+/-- When `f` is a natural transformation such that the cokernel of `f.app i` exists
+for all `i`, this is the isomorphism of arrows between
+`(cokernel.π f).app j` and `cokernel.π (f.app j)`. -/
 @[simps!]
 noncomputable def cokernelπAppArrowIso (j : J) :
     Arrow.mk ((cokernel.π f).app j) ≅ Arrow.mk (cokernel.π (f.app j)) :=
@@ -107,6 +113,10 @@ lemma cokernelObjIso_hom_cokernel_map {i j : J} (g : i ⟶ j) :
     (cokernel f).map g ≫ (cokernelObjIso f j).hom := by
   simp [← cancel_epi ((cokernel.π f).app i), ← NatTrans.naturality_assoc]
 
+/-- When `f` is a natural transformation such that the cokernel of `f.app i` exists
+for all `i`, this is the isomorphism of arrows between
+`(cokernel f).map g` and `cokernel.map (f.app i) (f.app j) (F₁.map g) (F₂.map g) _`
+for any morphism `g : i ⟶ j`. -/
 noncomputable def cokernelMapArrowIso {i j : J} (g : i ⟶ j) :
     Arrow.mk ((cokernel f).map g) ≅
       Arrow.mk (cokernel.map (f.app i) (f.app j) (F₁.map g) (F₂.map g) (by simp)) :=
