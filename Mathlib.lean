@@ -8228,6 +8228,7 @@ public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 public import Mathlib.Topology.Algebra.Valued.WithVal
 public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import Mathlib.Topology.Algebra.WithTopology
 public import Mathlib.Topology.Algebra.WithZeroTopology
 public import Mathlib.Topology.ApproximateUnit
 public import Mathlib.Topology.Baire.Absorbent
@@ -8624,6 +8625,7 @@ public import Mathlib.Topology.Order.SuccPred
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Order.WithTop
+public import Mathlib.Topology.Order.WithTopology
 public import Mathlib.Topology.Partial
 public import Mathlib.Topology.PartialHomeomorph.Basic
 public import Mathlib.Topology.PartialHomeomorph.Defs
