@@ -191,11 +191,11 @@ section nsmul
   | n + 1 => by simp [succ_nsmul, nsmul_one n]
 
 lemma Nat.cast_mul_eq_nsmul {A} [AddMonoidWithOne A] (n m : ℕ) :
-    ((n * m : ℕ) : A) = n • (m : A) := by
+    (↑(n * m : ℕ) : A) = n • (m : A) := by
   rw [← nsmul_one, ← nsmul_one, mul_nsmul']
 
 lemma Nat.cast_mul_eq_nsmul' {A} [AddMonoidWithOne A] (n m : ℕ) :
-    ((n * m : ℕ) : A) = m • (n : A) :=
+    (↑(n * m : ℕ) : A) = m • (n : A) :=
   Nat.mul_comm m n ▸ Nat.cast_mul_eq_nsmul m n
 
 end nsmul
