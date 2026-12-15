@@ -86,7 +86,7 @@ order isomorphism `α ≃ ℕ` or `α ≃ ℤ`, depending on whether we have `Or
 
 We can provide `SuccOrder α` from `LinearOrder α` and `LocallyFiniteOrder α` using
 
-```
+```code lean
 lemma exists_min_greater [LinearOrder α] [LocallyFiniteOrder α] {x ub : α} (hx : x < ub) :
     ∃ lub, x < lub ∧ ∀ y, x < y → lub ≤ y := by
   -- very non-golfed
