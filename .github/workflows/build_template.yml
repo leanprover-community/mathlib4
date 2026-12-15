@@ -46,14 +46,13 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
-  # A fork PR can target master, so check the event before the branch.
-  route:
-    name: Route
+  # Measure in parallel. Build still uses the pr pool for both predictions.
+  predict:
+    name: Predict PR runner
     if: >-
-      vars.MATHLIB_CI_LARGE_BUILDS == 'true' &&
-      (github.event_name == 'pull_request_target' ||
-       (github.event_name == 'push' && github.ref_type == 'branch' &&
-        github.ref_name != 'master' && github.ref_name != 'staging'))
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
     runs-on: ubuntu-latest
     timeout-minutes: 1
     continue-on-error: true
@@ -61,9 +60,9 @@ jobs:
       contents: read
       actions: read
     outputs:
-      large: ${{ steps.route.outputs.large }}
-      modules: ${{ steps.route.outputs.modules }}
-    steps: &predict_build_size
+      runner: ${{ steps.predict.outputs.runner }}
+      modules: ${{ steps.predict.outputs.modules }}
+    steps:
       - &checkout_local_actions
         name: Checkout local actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,38 +77,16 @@ jobs:
         uses: ./workflow-actions/.github/actions/get-mathlib-ci
 
       - name: Predict the build size
-        id: route
+        id: predict
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           HEAD_SHA: ${{ inputs.pr_branch_ref }}
         run: timeout 20s python3 "${CI_SCRIPTS_DIR}/route/route_build.py"
 
-  # While we only log predictions, the build can start without waiting for one.
-  observe:
-    name: Record build size
-    if: >-
-      vars.MATHLIB_CI_LARGE_BUILDS != 'true' &&
-      (github.event_name == 'pull_request_target' ||
-       (github.event_name == 'push' && github.ref_type == 'branch' &&
-        github.ref_name != 'master' && github.ref_name != 'staging'))
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
-    continue-on-error: true
-    permissions:
-      contents: read
-      actions: read
-    steps: *predict_build_size
-
   build:
     name: Build
-    needs: route
-    if: ${{ !cancelled() }} # Build even if prediction failed or was skipped.
-    # Only staging batches use the bors pool. Treat the whole batch as large.
-    runs-on: >-
-      ${{ vars.MATHLIB_CI_LARGE_BUILDS == 'true' &&
-          (inputs.runs_on == 'bors' || needs.route.outputs.large == 'true') &&
-          'large' || inputs.runs_on }}
+    runs-on: ${{ inputs.runs_on }}
     # This job builds (potentially fork) PR code, so it must not inherit any
     # write-capable token. `actions: read` lets get-tools and get-cache download
     # artifacts from master's runs.
@@ -140,8 +117,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
           CONCURRENCY_GROUP: ${{ inputs.concurrency_group }}
-          ROUTE_LARGE: ${{ inputs.runs_on == 'bors' || needs.route.outputs.large }}
-          ROUTE_MODULES: ${{ needs.route.outputs.modules }}
         shell: bash # there is no script body, so this is safe to "run" outside landrun.
         run: |
           # We just populate the env vars for this step to make them viewable in the logs
@@ -1176,7 +1151,7 @@ jobs:
           lake exe check-yaml
 
       # Keep graph generation on the hosted runner, off the build and cache upload path.
-      # Only master supplies graphs. Route downloads just the graph, without declaration dumps.
+      # Only master supplies graphs. The predictor downloads just the graph.
       - name: generate the import graph
         id: graph
         if: inputs.publish_cache
