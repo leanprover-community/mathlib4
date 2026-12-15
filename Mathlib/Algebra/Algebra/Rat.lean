@@ -69,6 +69,12 @@ instance _root_.DivisionRing.toRatAlgebra : Algebra ℚ R where
   algebraMap := castHom _
   commutes' := cast_commute
 
+theorem cast_mul_eq_qsmul (n m : ℚ) : ((n * m : ℚ) : R) = n • (m : R) := by
+  rw [← smul_one_eq_cast, ← smul_one_eq_cast, mul_smul]
+
+theorem cast_mul_eq_qsmul' (n m : ℚ) : ((n * m : ℚ) : R) = m • (n : R) :=
+  mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
+
 instance _root_.RingHomClass.toLinearMapClassRat [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
