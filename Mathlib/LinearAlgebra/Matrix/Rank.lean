@@ -318,23 +318,23 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
   have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
   rank_mul_eq_right_of_det_ne_zero A B hdet
 
-theorem rank_submatrix_le_of_finiteRank [Semiring R]
-    (A : Matrix m n R) (finiteRank : A.eRank ≠ ⊤) (r : m₀ → m) (c : n₀ → n) :
+theorem rank_submatrix_le_of_eRank_ne_top [Semiring R]
+    (A : Matrix m n R) (h : A.eRank ≠ ⊤) (r : m₀ → m) (c : n₀ → n) :
     (A.submatrix r c).rank ≤ A.rank := by
-  simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) finiteRank
+  simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) h
 
 /-- Taking a subset of the rows and columns reduces the rank,
 assuming the matrix has finitely many columns. -/
 theorem rank_submatrix_le [Semiring R] [StrongRankCondition R] [Finite n]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
-  rank_submatrix_le_of_finiteRank A
+  rank_submatrix_le_of_eRank_ne_top A
     (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width) r c
 
 /-- Taking a subset of the rows and columns reduces the rank,
 assuming the matrix has finitely many rows. -/
 theorem rank_submatrix_le' [Semiring R] [StrongRankCondition R] [Finite m]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
-  rank_submatrix_le_of_finiteRank A
+  rank_submatrix_le_of_eRank_ne_top A
     (ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height) r c
 
 @[simp]
