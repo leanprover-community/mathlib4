@@ -100,7 +100,7 @@ theorem ext {F G : IncFiltration ι α} (h : ∀ i, F i = G i) : F = G :=
 theorem le_of_le (F : IncFiltration ι α) ⦃i j : ι⦄ (h : i ≤ j) : F i ≤ F j :=
   F.le_of_le' h
 
-@[to_dual (dont_translate := α) (attr := simp)]
+@[to_dual (dont_translate := α)]
 theorem lt_eq (F : IncFiltration ι α) (i : ι) :
     F.lt i = ⨆ (j) (_ : j < i), F j :=
   F.lt_eq' i
@@ -128,15 +128,15 @@ def copy (F : IncFiltration ι α) (f : ι → α) (hf : ⇑F = f) (lt' : ι →
   lt := lt'
   lt_eq' i := by rw [← hlt, ← hf]; exact F.lt_eq' i
 
-@[to_dual (dont_translate := α), simp]
+@[to_dual (dont_translate := α)]
 theorem copy_apply (F : IncFiltration ι α) (f : ι → α) (hf : ⇑F = f) (lt' : ι → α)
     (hlt : F.lt = lt') (i : ι) : F.copy f hf lt' hlt i = f i := rfl
 
-@[to_dual (dont_translate := α), simp]
+@[to_dual (dont_translate := α)]
 theorem copy_lt (F : IncFiltration ι α) (f : ι → α) (hf : ⇑F = f) (lt' : ι → α)
     (hlt : F.lt = lt') (i : ι) : (F.copy f hf lt' hlt).lt i = lt' i := rfl
 
-@[to_dual (dont_translate := α), simp]
+@[to_dual (dont_translate := α)]
 theorem lt_eq_pred [PredOrder ι] [NoMinOrder ι] (F : IncFiltration ι α) (i : ι) :
     F.lt i = F (Order.pred i) := by
   rw [F.lt_eq]
@@ -145,7 +145,7 @@ theorem lt_eq_pred [PredOrder ι] [NoMinOrder ι] (F : IncFiltration ι α) (i :
     exact F.le_of_le (Order.le_pred_of_lt hj)
   · exact le_iSup₂_of_le (Order.pred i) (Order.pred_lt i) le_rfl
 
-@[to_dual (dont_translate := α), simp]
+@[to_dual (dont_translate := α)]
 theorem lt_succ_eq {ι : Type*} [LinearOrder ι] [SuccOrder ι] [NoMaxOrder ι]
     (F : IncFiltration ι α) (i : ι) :
     F.lt (Order.succ i) = F i := by
