@@ -23,7 +23,7 @@ goal. Instead, new goals are created for differences between the type
 of `e` and the goal using the same strategies as the `congr!` tactic.
 For example, in the proof state
 
-```code lean
+```
 n : ℕ,
 e : Prime (2 * n + 1)
 ⊢ Prime (n + n + 1)
@@ -31,7 +31,7 @@ e : Prime (2 * n + 1)
 
 the tactic `convert e` will change the goal to
 
-```code lean
+```
 ⊢ n + n = 2 * n
 ```
 
