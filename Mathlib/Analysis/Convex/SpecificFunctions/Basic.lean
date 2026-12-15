@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Convex.Slope
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Collection of convex functions
 
@@ -15,11 +18,11 @@ In this file we prove that the following functions are convex or strictly convex
 
 * `strictConvexOn_exp` : The exponential function is strictly convex.
 * `strictConcaveOn_log_Ioi`, `strictConcaveOn_log_Iio`: `Real.log` is strictly concave on
-  $(0, +∞)$ and $(-∞, 0)$ respectively.
-* `convexOn_rpow`, `strictConvexOn_rpow` : For `p : ℝ`, `fun x ↦ x ^ p` is convex on $[0, +∞)$ when
+  `(0, +∞)` and `(-∞, 0)` respectively.
+* `convexOn_rpow`, `strictConvexOn_rpow` : For `p : ℝ`, `fun x ↦ x ^ p` is convex on `[0, +∞)` when
   `1 ≤ p` and strictly convex when `1 < p`.
 
-The proofs in this file are deliberately elementary, *not* by appealing to the sign of the second
+The proofs in this file are deliberately elementary, _not_ by appealing to the sign of the second
 derivative. This is in order to keep this file early in the import hierarchy, since it is on the
 path to Hölder's and Minkowski's inequalities and after that to Lp spaces and most of measure
 theory.
@@ -91,6 +94,10 @@ theorem strictConcaveOn_log_Ioi : StrictConcaveOn ℝ (Ioi 0) log := by
       _ < -log (x / y) := by linarith [log_lt_sub_one_of_pos hxy' hxy'']
       _ = -(log x - log y) := by rw [log_div hx.ne' hy.ne']
       _ = log y - log x := by ring
+
+/-- `fun x ↦ Real.log (1 + x)` is strictly concave on `(-1, +∞)`. -/
+theorem strictConcaveOn_log_one_add : StrictConcaveOn ℝ (Ioi (-1)) (fun x ↦ log (1 + x)) :=
+  (strictConcaveOn_log_Ioi.translate_right 1).subset (by grind) (convex_Ioi _)
 
 /-- **Bernoulli's inequality** for real exponents, strict version: for `1 < p` and `-1 ≤ s`, with
 `s ≠ 0`, we have `1 + p * s < (1 + s) ^ p`. -/
@@ -222,7 +229,7 @@ private theorem strictConvexOn_rpow_Ioi {p : ℝ} (hp : p < 0 ∨ 1 < p) :
     field_simp at this ⊢
     grind
 
-/-- For `p : ℝ` with `1 < p`, `fun x ↦ x ^ p` is strictly convex on $[0, +∞)$. -/
+/-- For `p : ℝ` with `1 < p`, `fun x ↦ x ^ p` is strictly convex on `[0, +∞)`. -/
 theorem strictConvexOn_rpow {p : ℝ} (hp : 1 < p) : StrictConvexOn ℝ (Ici 0) fun x : ℝ ↦ x ^ p := by
   apply LinearOrder.strictConvexOn_of_lt (convex_Ici 0)
   intro x (hx : 0 ≤ x) y (hy : 0 ≤ y) hxy a b ha hb hab
@@ -238,7 +245,7 @@ theorem convexOn_rpow {p : ℝ} (hp : 1 ≤ p) : ConvexOn ℝ (Ici 0) fun x : �
   · simpa using! convexOn_id (convex_Ici _)
   exact (strictConvexOn_rpow hp).convexOn
 
-/-- For `p : ℝ` with `p < 0`, `fun x ↦ x ^ p` is strictly convex on $(0, +∞)$. -/
+/-- For `p : ℝ` with `p < 0`, `fun x ↦ x ^ p` is strictly convex on `(0, +∞)`. -/
 theorem StrictConvexOn.rpow_of_neg {p : ℝ} (hp : p < 0) :
     StrictConvexOn ℝ (Ioi 0) fun x : ℝ ↦ x ^ p := strictConvexOn_rpow_Ioi (.inl hp)
 

@@ -99,7 +99,7 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange
       AlgebraTensorModule.cancelBaseChange_tmul]
     simp
   rw [← this]
-  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).comp_injective _).symm
-  exact ((AlgebraTensorModule.cancelBaseChange _ _ _ _ _).symm.injective_comp _).symm
+  refine .trans ?_ ((AlgebraTensorModule.cancelBaseChange ..).comp_injective _).symm
+  exact ((AlgebraTensorModule.cancelBaseChange ..).symm.injective_comp _).symm
 
 end Algebra

@@ -156,7 +156,8 @@ initialize_simps_projections AddSubmonoid (carrier → coe, as_prefix coe)
 /-- The actual `Submonoid` obtained from an element of a `SubmonoidClass` -/
 @[to_additive (attr := simps) /-- The actual `AddSubmonoid` obtained from an element of a
 `AddSubmonoidClass` -/]
-def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) : Submonoid M :=
+protected def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) :
+    Submonoid M :=
   ⟨⟨s, MulMemClass.mul_mem⟩, OneMemClass.one_mem s⟩
 
 @[to_additive]
