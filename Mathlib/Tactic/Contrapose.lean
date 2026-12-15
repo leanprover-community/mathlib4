@@ -63,7 +63,7 @@ turns it into `⊢ ¬ P ↔ ¬ Q`.
 
 Examples:
 ```code lean
-variables (P Q R : Prop)
+variable (P Q R : Prop)
 
 example (H : ¬ Q → ¬ P) : P → Q := by
   contrapose
