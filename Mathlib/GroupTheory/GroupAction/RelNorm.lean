@@ -142,9 +142,7 @@ def relNorm : submonoid H M →* submonoid G M where
     simp [smul_mul']
 
 theorem coe_relNorm_apply (x : submonoid H M) :
-    (relNorm H x : M) =
-      ∏ q : G ⧸ H, fixedPointsSubgroupEquiv H
-        ⟨(x : M), mem_fixedPoints_of_mem_submonoid x.property⟩ q :=
+    (relNorm H x : M) = ∏ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
   rfl
 
 theorem coe_relNorm_eq_pow_of_mem_fixedPoints (x : submonoid H M)
