@@ -1,7 +1,8 @@
 module
 
 import Mathlib.Tactic.ToUniv
-import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Operations
+import Mathlib.Tactic.ToAdditive
 
 open Set
 
@@ -128,3 +129,43 @@ theorem no_set (x : X) : x = x := rfl
 #guard_msgs in
 @[to_univ some_def_univ]
 def someDef (s : Set X) : Set X := s
+
+/-! Privacy: the new declaration is private iff the original one is. -/
+
+@[to_univ priv_univ]
+private theorem priv {s : Set X} (hs : MyCompact s) : MyCompact s := hs
+
+@[to_univ pub_univ]
+public theorem pub {X : Type*} {s : Set X} (hs : s.Nonempty) : s.Nonempty := hs
+
+/-- info: priv_univ.{u_1} {X : Type u_1} [MySpace X] : MySpace X -/
+#guard_msgs in #check priv_univ
+
+open Lean in
+run_meta do
+  let n ← realizeGlobalConstNoOverload (mkIdent `priv_univ)
+  guard <| isPrivateName n
+  guard <| !isPrivateName (← realizeGlobalConstNoOverload (mkIdent `pub_univ))
+
+/-! `(attr := ...)` applies attributes to the new declaration only. -/
+
+@[to_additive]
+theorem mul_comm_of_mem [Mul X] {s : Set X} (hc : ∀ a ∈ s, ∀ b ∈ s, a * b = b * a) {x y : X}
+    (hx : x ∈ s) (hy : y ∈ s) : x * y = y * x :=
+  hc x hx y hy
+
+attribute [to_univ mul_comm_of_forall (drop := hx hy) (attr := to_additive)] mul_comm_of_mem
+
+/--
+info: mul_comm_of_forall.{u_1} {X : Type u_1} [Mul X] (hc : ∀ (a b : X), a * b = b * a) {x y : X} : x * y = y * x
+-/
+#guard_msgs (whitespace := lax) in #check mul_comm_of_forall
+
+/--
+info: add_comm_of_forall.{u_1} {X : Type u_1} [Add X] (hc : ∀ (a b : X), a + b = b + a) {x y : X} : x + y = y + x
+-/
+#guard_msgs (whitespace := lax) in #check add_comm_of_forall
+
+@[to_univ mul_idem (drop := hx) (attr := simp)]
+theorem mul_idem_of_mem [Mul X] {s : Set X} (h : ∀ x ∈ s, x * x = x) {x : X} (hx : x ∈ s) :
+    x * x = x := h x hx

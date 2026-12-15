@@ -222,10 +222,14 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
   let expected : Array Name ← drop?.mapM (fun
     | `(dropArg| (drop := $ids*)) => pure (ids.map (·.getId))
     | _ => throwUnsupportedSyntax) <&> (·.getD #[])
+  -- The new declaration is private if and only if the original one is.
+  let isPrivate := isPrivateName src
   let tgt := tgtId.getId
   let tgt := if tgt.getRoot == `_root_ then tgt.replacePrefix `_root_ .anonymous
-    else src.getPrefix ++ tgt
-  MetaM.run' do
+    else (privateToUserName src).getPrefix ++ tgt
+  let env ← getEnv
+  let tgt := if isPrivate then mkPrivateName env tgt else tgt
+  withExporting (isExporting := !isPrivate) <| MetaM.run' do
     checkNotAlreadyDeclared tgt
     let info ← withoutExporting <| getConstInfo src
     unless (← isProp info.type) do
@@ -237,7 +241,8 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
     let newValue ← instantiateMVars newValue
     addDeclarationRangesFromSyntax tgt (← getRef) tgtId
     warnIfImplicitIllTyped ref tgt newType
-    addDecl <| ← mkThmOrUnsafeDef
+    -- Theorem bodies are never exposed.
+    withoutExporting <| addDecl <| ← mkThmOrUnsafeDef
       { levelParams := info.levelParams, type := newType, name := tgt, value := newValue }
     if isProtected (← getEnv) src then
       setEnv <| addProtected (← getEnv) tgt
