@@ -239,8 +239,8 @@ lemma restrict_comp {p : Submodule R M} {p₂ : Submodule R₂ M₂} {p₃ : Sub
   rfl
 
 lemma mapsTo_smul_one
-    {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {p : Submodule R M}
-    (μ : R) : MapsTo (μ • (1 : Module.End R M)) p p :=
+    {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] {p : Submodule R M} (μ : R) :
+    MapsTo (μ • (1 : Module.End R M)) p p :=
   fun _ ↦ p.smul_mem μ
 
 -- TODO Consider defining `Algebra R (p.compatibleMaps p)`, `AlgHom` version of `LinearMap.restrict`
