@@ -78,27 +78,33 @@ end HasSum
 
 namespace HasFPowerSeriesAt
 
-theorem has_fpower_series_iterate_dslope_fslope (n : ℕ) (hp : HasFPowerSeriesAt f p z₀) :
+theorem iterate_dslope_fslope (n : ℕ) (hp : HasFPowerSeriesAt f p z₀) :
     HasFPowerSeriesAt ((swap dslope z₀)^[n] f) (fslope^[n] p) z₀ := by
   induction n generalizing f p with
   | zero => exact hp
-  | succ n ih => simpa using ih (dslope_fslope hp)
+  | succ n ih => simpa using ih hp.dslope_fslope
 
-theorem iterate_dslope_fslope_ne_zero (hp : HasFPowerSeriesAt f p z₀) (h : p ≠ 0) :
+@[deprecated (since := "2026-12-15")]
+alias has_fpower_series_iterate_dslope_fslope := iterate_dslope_fslope
+
+theorem iterate_dslope_order_ne_zero (hp : HasFPowerSeriesAt f p z₀) (h : p ≠ 0) :
     (swap dslope z₀)^[p.order] f z₀ ≠ 0 := by
-  rw [← coeff_zero (has_fpower_series_iterate_dslope_fslope p.order hp) 1]
+  rw [← coeff_zero (iterate_dslope_fslope p.order hp) 1]
   simpa [coeff_eq_zero] using apply_order_ne_zero h
+
+@[deprecated (since := "2026-12-15")]
+alias iterate_dslope_fslope_ne_zero := iterate_dslope_order_ne_zero
 
 theorem eq_pow_order_mul_iterate_dslope (hp : HasFPowerSeriesAt f p z₀) (z : 𝕜) :
     f z = (z - z₀) ^ p.order • (swap dslope z₀)^[p.order] f z := by
   refine (pow_sub_smul_iterate_dslope_of_zero _ (fun k hk ↦ ?_) z).symm
-  rw [← (has_fpower_series_iterate_dslope_fslope k hp).coeff_zero 1, ← coeff, coeff_iterate_fslope,
+  rw [← (iterate_dslope_fslope k hp).coeff_zero 1, ← coeff, coeff_iterate_fslope,
     zero_add, coeff, p.apply_eq_zero_of_lt_order hk, _root_.zero_apply]
 
 theorem locally_ne_zero (hp : HasFPowerSeriesAt f p z₀) (h : p ≠ 0) : ∀ᶠ z in 𝓝[≠] z₀, f z ≠ 0 := by
   rw [eventually_nhdsWithin_iff]
-  have h2 := (has_fpower_series_iterate_dslope_fslope p.order hp).continuousAt
-  have h3 := h2.eventually_ne (iterate_dslope_fslope_ne_zero hp h)
+  have h2 := (iterate_dslope_fslope p.order hp).continuousAt
+  have h3 := h2.eventually_ne (iterate_dslope_order_ne_zero hp h)
   filter_upwards [h3] with z e1 e2
   simpa [eq_pow_order_mul_iterate_dslope hp, e1, e2] using pow_ne_zero p.order (sub_ne_zero.mpr e2)
 
@@ -192,7 +198,7 @@ theorem exists_eventuallyEq_pow_smul_ne_zero_iff (hf : AnalyticAt 𝕜 f z₀) :
     exact pow_ne_zero _ (sub_ne_zero.mpr hz)
   · intro hf_ne
     rcases hf with ⟨p, hp⟩
-    exact ⟨p.order, _, ⟨_, hp.has_fpower_series_iterate_dslope_fslope p.order⟩,
+    exact ⟨p.order, _, ⟨_, hp.iterate_dslope_fslope p.order⟩,
       hp.iterate_dslope_fslope_ne_zero (hf_ne.imp hp.locally_zero_iff.mpr),
       .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
 
