@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 # Sub-Gaussian random variables
 
 This presentation of sub-Gaussian random variables is inspired by section 2.5 of
-{cite "vershynin2018high"}[vershynin2018high]. Let `X` be a random variable. Consider the following
+{cite "vershynin2018high"}[Vershynin 2018]. Let `X` be a random variable. Consider the following
 five properties, in which `Kᵢ` are positive reals,
 * (i) for all `t ≥ 0`, `ℙ(|X| ≥ t) ≤ 2 * exp(-t^2 / K₁^2)`,
 * (ii) for all `p : ℕ` with `1 ≤ p`, `𝔼[|X|^p]^(1/p) ≤ K₂ sqrt(p)`,

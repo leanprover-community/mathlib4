@@ -65,7 +65,7 @@ errata to this book, the implication (ii) → (i) is wrong when `κ = ℵ₀`).
 
 ## References
 
-* {cite "Adamek_Rosicky_1994"}[Adámek, J. and Rosický, J.,
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
   _Locally presentable and accessible categories_]
 -/
 
