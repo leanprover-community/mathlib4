@@ -208,7 +208,7 @@ end
 /-- Restrict domain and codomain of a linear map. -/
 def restrict (f : M →ₛₗ[σ₁₂] M₂) {p : Submodule R M} {q : Submodule R₂ M₂} (hf : MapsTo f p q) :
     p →ₛₗ[σ₁₂] q :=
-  (f.domRestrict p).codRestrict q <| SetLike.forall.2 hf
+  (f.domRestrict p).codRestrict q <| SetLike.forall.mpr hf
 
 @[simp]
 theorem coe_restrict_apply {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {q : Submodule R₂ M₂}
@@ -261,8 +261,7 @@ theorem subtype_comp_restrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R 
 
 theorem restrict_eq_codRestrict_domRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
     {q : Submodule R₂ M₂} (hf : MapsTo f p q) :
-    f.restrict hf = (f.domRestrict p).codRestrict q
-      fun x ↦ (domRestrict_apply f _ _) ▸ hf x.property :=
+    f.restrict hf = ((f.domRestrict p).codRestrict q <| SetLike.forall.mpr hf) :=
   rfl
 
 theorem restrict_eq_domRestrict_codRestrict {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M}
