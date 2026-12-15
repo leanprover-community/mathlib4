@@ -41,8 +41,8 @@ but rather extend the relation properties as needed.
 
 ## References
 
-* [D. Windisch, *Equivalent characterizations of non-Archimedean uniform spaces*][windisch2021]
-* [A. C. M. van Rooij, *Non-Archimedean uniformities*][rooij1970]
+* [D. Windisch, _Equivalent characterizations of non-Archimedean uniform spaces_][windisch2021]
+* [A. C. M. van Rooij, _Non-Archimedean uniformities_][rooij1970]
 -/
 
 public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Control.Bitraversable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bitraversable Lemmas
 
@@ -26,7 +29,7 @@ with the applicatives `id` and `comp`
 
 ## References
 
-* Hackage: <https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html>
+* Hackage: {url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
 
 ## Tags
 
@@ -34,7 +37,6 @@ traversable bitraversable functor bifunctor applicative
 -/
 
 public section
-
 
 universe u
 

@@ -5,10 +5,13 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
+public import Batteries.Logic.Equiv
 public import Mathlib.Basic.FunLike.Equiv
 public import Mathlib.Data.Quot
 public import Mathlib.Data.Subtype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Equivalence between types
@@ -17,7 +20,6 @@ In this file we define two types:
 
 * `Equiv α β` a.k.a. `α ≃ β`: a bijective map `α → β` bundled with its inverse map; we use this (and
   not equality!) to express that various `Type`s or `Sort`s are equivalent.
-
 * `Equiv.Perm α`: the group of permutations `α ≃ α`. More lemmas about `Equiv.Perm` can be found in
   `Mathlib/GroupTheory/Perm/`.
 
@@ -25,21 +27,21 @@ Then we define
 
 * canonical isomorphisms between various types: e.g.,
 
-  - `Equiv.refl α` is the identity map interpreted as `α ≃ α`;
+  * `Equiv.refl α` is the identity map interpreted as `α ≃ α`;
 
 * operations on equivalences: e.g.,
 
-  - `Equiv.symm e : β ≃ α` is the inverse of `e : α ≃ β`;
+  * `Equiv.symm e : β ≃ α` is the inverse of `e : α ≃ β`;
 
-  - `Equiv.trans e₁ e₂ : α ≃ γ` is the composition of `e₁ : α ≃ β` and `e₂ : β ≃ γ` (note the order
+  * `Equiv.trans e₁ e₂ : α ≃ γ` is the composition of `e₁ : α ≃ β` and `e₂ : β ≃ γ` (note the order
     of the arguments!);
 
 * definitions that transfer some instances along an equivalence. By convention, we transfer
   instances from right to left.
 
-  - `Equiv.inhabited` takes `e : α ≃ β` and `[Inhabited β]` and returns `Inhabited α`;
-  - `Equiv.unique` takes `e : α ≃ β` and `[Unique β]` and returns `Unique α`;
-  - `Equiv.decidableEq` takes `e : α ≃ β` and `[DecidableEq β]` and returns `DecidableEq α`.
+  * `Equiv.inhabited` takes `e : α ≃ β` and `[Inhabited β]` and returns `Inhabited α`;
+  * `Equiv.unique` takes `e : α ≃ β` and `[Unique β]` and returns `Unique α`;
+  * `Equiv.decidableEq` takes `e : α ≃ β` and `[DecidableEq β]` and returns `DecidableEq α`.
 
   More definitions of this kind can be found in other files.
   E.g., `Mathlib/Algebra/Group/TransferInstance.lean` does it for `Group`,
@@ -61,22 +63,6 @@ universe u v w z
 
 variable {α : Sort u} {β : Sort v} {γ : Sort w}
 
-/-- `α ≃ β` is the type of functions from `α → β` with a two-sided inverse. -/
-structure Equiv (α β : Sort*) where
-  /-- The forward map of an equivalence.
-
-  Do NOT use directly. Use the coercion instead. -/
-  protected toFun : α → β
-  /-- The backward map of an equivalence.
-
-  Do NOT use `e.invFun` directly. Use the coercion of `e.symm` instead. -/
-  protected invFun : β → α
-  protected left_inv : LeftInverse invFun toFun := by intro; first | rfl | ext <;> rfl
-  protected right_inv : RightInverse invFun toFun := by intro; first | rfl | ext <;> rfl
-
-@[inherit_doc]
-infixl:25 " ≃ " => Equiv
-
 /-- Turn an element of a type `F` satisfying `EquivLike F α β` into an actual
 `Equiv`. This is declared as the default coercion from `F` to `α ≃ β`. -/
 @[coe]
@@ -89,10 +75,6 @@ def EquivLike.toEquiv {F} [EquivLike F α β] (f : F) : α ≃ β where
 /-- Any type satisfying `EquivLike` can be cast into `Equiv` via `EquivLike.toEquiv`. -/
 instance {F} [EquivLike F α β] : CoeTC F (α ≃ β) :=
   ⟨EquivLike.toEquiv⟩
-
-/-- `Perm α` is the type of bijections from `α` to itself. -/
-abbrev Equiv.Perm (α : Sort*) :=
-  Equiv α α
 
 namespace Equiv
 
@@ -134,16 +116,7 @@ protected theorem Perm.congr_arg {f : Equiv.Perm α} {x x' : α} : x = x' → f 
 protected theorem Perm.congr_fun {f g : Equiv.Perm α} (h : f = g) (x : α) : f x = g x :=
   Equiv.congr_fun h x
 
-/-- Any type is equivalent to itself. -/
-@[refl] protected def refl (α : Sort*) : α ≃ α := ⟨id, id, fun _ => rfl, fun _ => rfl⟩
-
-instance inhabited' : Inhabited (α ≃ α) := ⟨Equiv.refl α⟩
-
-/-- Inverse of an equivalence `e : α ≃ β`. -/
-@[symm, implicit_reducible]
-protected def symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun, e.right_inv, e.left_inv⟩
-
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : α ≃ β) : β → α := e.symm
 
 initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
@@ -152,17 +125,6 @@ initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
 theorem left_inv' (e : α ≃ β) : Function.LeftInverse e.symm e := e.left_inv
 /-- Restatement of `Equiv.right_inv` in terms of `Function.RightInverse`. -/
 theorem right_inv' (e : α ≃ β) : Function.RightInverse e.symm e := e.right_inv
-
-@[simp] lemma symm_mk (f : α → β) (g hl hr) : (mk f g hl hr).symm = mk g f hr hl := rfl
-
-/-- Composition of equivalences `e₁ : α ≃ β` and `e₂ : β ≃ γ`. -/
-@[trans]
-protected def trans (e₁ : α ≃ β) (e₂ : β ≃ γ) : α ≃ γ :=
-  ⟨e₂ ∘ e₁, e₁.symm ∘ e₂.symm, e₂.left_inv.comp e₁.left_inv, e₂.right_inv.comp e₁.right_inv⟩
-
-@[simps]
-instance : Trans Equiv Equiv Equiv where
-  trans := Equiv.trans
 
 /-- `Equiv.symm` defines an equivalence between `α ≃ β` and `β ≃ α`. -/
 @[simps! (attr := grind =)]
@@ -221,14 +183,7 @@ protected abbrev inhabited [Inhabited β] (e : α ≃ β) : Inhabited α := ⟨e
 /-- If `α ≃ β` and `β` is a singleton type, then so is `α`. -/
 protected abbrev unique [Unique β] (e : α ≃ β) : Unique α := e.symm.surjective.unique
 
-/-- Equivalence between equal types. -/
-protected def cast {α β : Sort _} (h : α = β) : α ≃ β where
-  toFun := cast h
-  invFun := cast h.symm
-  left_inv := by grind
-  right_inv := by grind
-
-@[simp] theorem coe_fn_symm_mk (f : α → β) (g l r) : ((Equiv.mk f g l r).symm : β → α) = g := rfl
+theorem coe_fn_symm_mk (f : α → β) (g l r) : ((Equiv.mk f g l r).symm : β → α) = g := rfl
 
 @[simp] theorem coe_refl : (Equiv.refl α : α → α) = id := rfl
 
@@ -271,22 +226,11 @@ theorem Perm.coe_subsingleton {α : Type*} [Subsingleton α] (e : Perm α) : (e 
 theorem symm_trans_apply (f : α ≃ β) (g : β ≃ γ) (a : γ) :
     (f.trans g).symm a = f.symm (g.symm a) := rfl
 
-@[simp, grind =]
-theorem symm_trans (f : α ≃ β) (g : β ≃ γ) : (f.trans g).symm = g.symm.trans f.symm := rfl
-
 theorem symm_symm_apply (f : α ≃ β) (b : α) : f.symm.symm b = f b := rfl
 
 theorem apply_eq_iff_eq (f : α ≃ β) {x y : α} : f x = f y ↔ x = y := EquivLike.apply_eq_iff_eq f
 
 @[simp] theorem cast_apply {α β} (h : α = β) (x : α) : Equiv.cast h x = cast h x := rfl
-
-theorem cast_symm {α β} (h : α = β) : Equiv.cast h.symm = (Equiv.cast h).symm := rfl
-
-@[simp] theorem cast_refl {α} (h : α = α := rfl) : Equiv.cast h = Equiv.refl α := rfl
-
-theorem cast_trans {α β γ} (h : α = β) (h2 : β = γ) :
-    Equiv.cast (h.trans h2) = (Equiv.cast h).trans (Equiv.cast h2) :=
-  ext fun x => by subst h h2; rfl
 
 theorem cast_eq_iff_heq {α β} (h : α = β) {a : α} {b : β} : Equiv.cast h a = b ↔ a ≍ b := by
   subst h; simp
@@ -299,23 +243,8 @@ theorem eq_symm_apply {α β} (e : α ≃ β) {x y} : y = e.symm x ↔ e y = x :
 theorem apply_eq_iff_eq_symm_apply {x : α} {y : β} (f : α ≃ β) : f x = y ↔ x = f.symm y :=
   f.eq_symm_apply.symm
 
-@[simp, grind =] theorem symm_symm (e : α ≃ β) : e.symm.symm = e := rfl
-
 theorem symm_bijective : Function.Bijective (Equiv.symm : (α ≃ β) → β ≃ α) :=
   Function.bijective_iff_has_inverse.mpr ⟨_, symm_symm, symm_symm⟩
-
-@[simp] theorem trans_refl (e : α ≃ β) : e.trans (Equiv.refl β) = e := by grind
-
-@[simp, grind =] theorem refl_symm : (Equiv.refl α).symm = Equiv.refl α := rfl
-
-@[simp] theorem refl_trans (e : α ≃ β) : (Equiv.refl α).trans e = e := by cases e; rfl
-
-@[simp] theorem symm_trans_self (e : α ≃ β) : e.symm.trans e = Equiv.refl β := by grind
-
-@[simp] theorem self_trans_symm (e : α ≃ β) : e.trans e.symm = Equiv.refl α := by grind
-
-theorem trans_assoc {δ} (ab : α ≃ β) (bc : β ≃ γ) (cd : γ ≃ δ) :
-    (ab.trans bc).trans cd = ab.trans (bc.trans cd) := by grind
 
 theorem trans_cancel_left (e : α ≃ β) (f : β ≃ γ) (g : α ≃ γ) :
     e.trans f = g ↔ f = e.symm.trans g := by
@@ -470,7 +399,8 @@ theorem arrowCongr_comp {α₁ β₁ γ₁ α₂ β₂ γ₂ : Sort*} (ea : α�
 @[simp, grind =] theorem arrowCongr_symm {α₁ α₂ β₁ β₂ : Sort*} (e₁ : α₁ ≃ α₂) (e₂ : β₁ ≃ β₂) :
     (arrowCongr e₁ e₂).symm = arrowCongr e₁.symm e₂.symm := rfl
 
-/-- A version of `Equiv.arrowCongr` in `Type`, rather than `Sort`.
+/--
+A version of `Equiv.arrowCongr` in `Type`, rather than `Sort`.
 
 The `equiv_rw` tactic is not able to use the default `Sort` level `Equiv.arrowCongr`,
 because Lean's universe rules will not unify `?l_1` with `imax (1 ?m_1)`.
@@ -678,7 +608,7 @@ abbrev sigmaCongrRight {α} {β : α → Sort _} (F : ∀ a, Perm (β a)) : Perm
     (sigmaCongrRight F).symm = sigmaCongrRight fun a => (F a).symm :=
   rfl
 
-@[simp] theorem sigmaCongrRight_refl {α} {β : α → Sort _} :
+theorem sigmaCongrRight_refl {α} {β : α → Sort _} :
     (sigmaCongrRight fun a => Equiv.refl (β a)) = Equiv.refl (Σ a, β a) :=
   rfl
 

@@ -28,7 +28,14 @@ open Set Topology TopologicalSpace
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (X) in
-/-- The small inductive dimension of a topological space. -/
+/--
+The small inductive dimension of a topological space, defined in terms of the
+`HasSmallInductiveDimensionLT` predicate.
+
+If `X` is empty, its small inductive dimension is `⊥`. Otherwise, if `n : ℕ` is the smallest natural
+with `HasSmallInductiveDimensionLE X n`, then `smallInductiveDimension X = n`. If no natural number
+has this property, then `HasSmallInductiveDimensionLT X = ⊤`.
+-/
 noncomputable def smallInductiveDimension : WithBot ℕ∞ :=
   sInf {n | ∀ i : ℕ, n < i → HasSmallInductiveDimensionLT X i}
 

@@ -25,7 +25,6 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-
 universe u v w
 
 open Polynomial
@@ -100,14 +99,14 @@ theorem coeff_expand {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
       rw [ite_eq_right]
       intro hb3
       apply hb2
-      rw [← hb3, Nat.mul_div_cancel_left b hp]
+      rw [hb3, Nat.mul_div_cancel_left b hp]
     · intro hn
       rw [notMem_support_iff.1 hn]
       split_ifs <;> rfl
   · rw [Finset.sum_eq_zero]
     intro k _
     rw [ite_eq_right]
-    exact fun hkn => h ⟨k, hkn.symm⟩
+    exact fun hkn => h ⟨k, hkn⟩
 
 @[simp]
 theorem coeff_expand_mul {p : ℕ} (hp : 0 < p) (f : R[X]) (n : ℕ) :
@@ -169,7 +168,7 @@ theorem map_expand {p : ℕ} {f : R →+* S} {q : R[X]} :
   · simp [hp]
   ext
   rw [coeff_map, coeff_expand (Nat.pos_of_ne_zero hp), coeff_expand (Nat.pos_of_ne_zero hp)]
-  split_ifs <;> simp_all
+  split_ifs <;> simp
 
 @[simp]
 theorem expand_eval (p : ℕ) (P : R[X]) (r : R) : eval r (expand R p P) = eval (r ^ p) P := by
@@ -188,7 +187,7 @@ noncomputable def contract (p : ℕ) (f : R[X]) : R[X] :=
 
 theorem coeff_contract {p : ℕ} (hp : p ≠ 0) (f : R[X]) (n : ℕ) :
     (contract p f).coeff n = f.coeff (n * p) := by
-  simp only [contract, coeff_monomial, Finsupp.single_apply, sum_ite_eq', finsetSum_coeff,
+  simp only [contract, coeff_monomial, Finsupp.single_apply, sum_ite_eq, finsetSum_coeff,
     mem_range, not_lt, ite_eq_left_iff]
   intro hn
   apply (coeff_eq_zero_of_natDegree_lt _).symm

@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lebesgue decomposition
 
@@ -42,7 +45,6 @@ Lebesgue decomposition theorem
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -148,12 +150,14 @@ nonrec theorem mutuallySingular_singularPart (s : SignedMeasure α) (μ : Measur
 
 end
 
-/-- The Radon-Nikodym derivative between a signed measure and a positive measure.
+/--
+The Radon-Nikodym derivative between a signed measure and a positive measure.
 
 `rnDeriv s μ` satisfies `μ.withDensityᵥ (s.rnDeriv μ) = s`
 if and only if `s` is absolutely continuous with respect to `μ` and this fact is known as
 `MeasureTheory.SignedMeasure.absolutelyContinuous_iff_withDensity_rnDeriv_eq`
-and can be found in `Mathlib/MeasureTheory/Measure/Decomposition/RadonNikodym.lean`. -/
+and can be found in `Mathlib/MeasureTheory/Measure/Decomposition/RadonNikodym.lean`.
+-/
 def rnDeriv (s : SignedMeasure α) (μ : Measure α) : α → ℝ := fun x =>
   (s.toJordanDecomposition.posPart.rnDeriv μ x).toReal -
     (s.toJordanDecomposition.negPart.rnDeriv μ x).toReal
@@ -172,11 +176,12 @@ theorem measurable_rnDeriv (s : SignedMeasure α) (μ : Measure α) : Measurable
   fun_prop
 
 theorem integrable_rnDeriv (s : SignedMeasure α) (μ : Measure α) : Integrable (rnDeriv s μ) μ := by
-  refine Integrable.sub ?_ ?_ <;>
-    · constructor
-      · apply Measurable.aestronglyMeasurable
-        fun_prop
-      exact hasFiniteIntegral_toReal_of_lintegral_ne_top (lintegral_rnDeriv_lt_top _ μ).ne
+  refine Integrable.sub ?_ ?_
+  all_goals
+    constructor
+    · apply Measurable.aestronglyMeasurable
+      fun_prop
+    exact hasFiniteIntegral_toReal_of_lintegral_ne_top (lintegral_rnDeriv_lt_top _ μ).ne
 
 variable (s μ)
 

@@ -14,6 +14,9 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Index of a Subgroup
 
@@ -22,20 +25,20 @@ Several theorems proved in this file are known as Lagrange's theorem.
 
 ## Main definitions
 
-- `H.index` : the index of `H : Subgroup G` as a natural number,
+* `H.index` : the index of `H : Subgroup G` as a natural number,
   and returns 0 if the index is infinite.
-- `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
+* `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
   and returns 0 if the relative index is infinite.
 
 ## Main results
 
-- `card_mul_index` : `Nat.card H * H.index = Nat.card G`
-- `index_mul_card` : `H.index * Nat.card H = Nat.card G`
-- `index_dvd_card` : `H.index ∣ Nat.card G`
-- `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
-- `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
-- `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
-- `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
+* `card_mul_index` : `Nat.card H * H.index = Nat.card G`
+* `index_mul_card` : `H.index * Nat.card H = Nat.card G`
+* `index_dvd_card` : `H.index ∣ Nat.card G`
+* `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
+* `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
+* `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
+* `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
 -/
 
 @[expose] public section
@@ -543,10 +546,6 @@ lemma disjoint_of_coprime_natCard (h : Nat.card H |>.Coprime <| Nat.card K) : Di
   disjoint_iff.mpr <| card_eq_one.mp <| Nat.eq_one_of_dvd_coprimes h
     (card_dvd_of_le inf_le_left) (card_dvd_of_le inf_le_right)
 
-@[to_additive (attr := deprecated disjoint_of_coprime_natCard +typeChanged (since := "2026-05-28"))]
-lemma inf_eq_bot_of_coprime (h : Nat.Coprime (Nat.card H) (Nat.card K)) : H ⊓ K = ⊥ :=
-  disjoint_iff.mp <| disjoint_of_coprime_natCard h
-
 @[to_additive]
 theorem index_ne_zero_of_finite [hH : Finite (G ⧸ H)] : H.index ≠ 0 := by
   cases nonempty_fintype (G ⧸ H)
@@ -847,10 +846,6 @@ lemma isFiniteRelIndex_of_le_left (L : Subgroup G) [H.IsFiniteRelIndex L] (h : H
     K.IsFiniteRelIndex L := by
   rw [isFiniteRelIndex_iff_finiteIndex] at *
   exact finiteIndex_of_le <| subgroupOf_mono L h
-
-@[deprecated (since := "2026-05-09")] alias isFiniteRelIndex_of_le := isFiniteRelIndex_of_le_left
-@[deprecated (since := "2026-05-09")] alias
-  _root_.AddSubgroup.isFiniteRelIndex_of_le := AddSubgroup.isFiniteRelIndex_of_le_left
 
 variable (H) in
 @[to_additive]

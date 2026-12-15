@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 import Mathlib.Data.Matrix.Reflection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Unitary Group
 
@@ -31,7 +34,7 @@ We also define the orthogonal group `Matrix.orthogonalGroup n R`, where `R` is a
 
 ## References
 
-* https://en.wikipedia.org/wiki/Unitary_group
+* {url}`https://en.wikipedia.org/wiki/Unitary_group`
 
 ## Tags
 
@@ -39,7 +42,6 @@ matrix group, group, unitary group, orthogonal group
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -153,7 +155,8 @@ instance coeMatrix : Coe (unitaryGroup n α) (Matrix n n α) :=
 
 instance coeFun : CoeFun (unitaryGroup n α) fun _ => n → n → α where coe A := A.val
 
-/-- `Matrix.UnitaryGroup.toLin' A` is matrix multiplication of vectors by `A`, as a linear map.
+/--
+`Matrix.UnitaryGroup.toLin' A` is matrix multiplication of vectors by `A`, as a linear map.
 
 After the group structure on `Matrix.unitaryGroup n` is defined, we show in
 `Matrix.UnitaryGroup.toLinearEquiv` that this gives a linear equivalence.
@@ -181,15 +184,15 @@ variable (A B : unitaryGroup n α)
 
 @[simp] theorem inv_val : ↑A⁻¹ = (star A : Matrix n n α) := rfl
 
-@[simp] theorem inv_apply : ⇑A⁻¹ = (star A : Matrix n n α) := rfl
+theorem inv_apply : ⇑A⁻¹ = (star A : Matrix n n α) := rfl
 
-@[simp] theorem mul_val : ↑(A * B) = A.val * B.val := rfl
+theorem mul_val : ↑(A * B) = A.val * B.val := rfl
 
-@[simp] theorem mul_apply : ⇑(A * B) = A.val * B.val := rfl
+theorem mul_apply : ⇑(A * B) = A.val * B.val := rfl
 
-@[simp] theorem one_val : ↑(1 : unitaryGroup n α) = (1 : Matrix n n α) := rfl
+theorem one_val : ↑(1 : unitaryGroup n α) = (1 : Matrix n n α) := rfl
 
-@[simp] theorem one_apply : ⇑(1 : unitaryGroup n α) = (1 : Matrix n n α) := rfl
+theorem one_apply : ⇑(1 : unitaryGroup n α) = (1 : Matrix n n α) := rfl
 
 @[simp]
 theorem toLin'_mul : toLin' (A * B) = (toLin' A).comp (toLin' B) :=

@@ -27,7 +27,7 @@ see `CategoryTheory.Abelian.isTorsionClass_iff`.
 
 ## References
 
-* [S. E. Dickson, *A torsion theory for Abelian categories*][dickson1966]
+* [S. E. Dickson, _A torsion theory for Abelian categories_][dickson1966]
 -/
 
 @[expose] public section

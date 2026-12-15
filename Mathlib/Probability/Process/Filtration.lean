@@ -39,7 +39,6 @@ filtration, stochastic process
 
 @[expose] public section
 
-
 open Filter TopologicalSpace
 
 open scoped MeasureTheory NNReal ENNReal Topology
@@ -403,9 +402,11 @@ instance [𝓕.IsComplete μ] {i : ι} : (μ.trim (𝓕.le i)).IsComplete :=
   ⟨fun _ hs ↦ IsComplete.measurableSet_of_null (measure_eq_zero_of_trim_eq_zero (𝓕.le i) hs) i⟩
 
 variable (𝓕) in
-/-- If a filtration `𝓕` on a nonempty type is complete with respect to `μ`, then `μ` is complete.
+/--
+If a filtration `𝓕` on a nonempty type is complete with respect to `μ`, then `μ` is complete.
 
-This is not an instance since `𝓕` cannot be inferred from the goal. -/
+This is not an instance since `𝓕` cannot be inferred from the goal.
+-/
 lemma IsComplete.isComplete_measure [Nonempty ι] [𝓕.IsComplete μ] : μ.IsComplete :=
   ⟨fun _ hs ↦ 𝓕.le (Classical.arbitrary ι) _ (IsComplete.measurableSet_of_null hs _)⟩
 

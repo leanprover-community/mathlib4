@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Meromorphic functions
 
@@ -378,7 +381,7 @@ protected theorem deriv [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} (h : Merom
       =ᶠ[𝓝[≠] x] fun z ↦ (n * (z - x) ^ (n - 1)) • g z + (z - x) ^ n • _root_.deriv g z := by
     filter_upwards [eventually_nhdsWithin_of_eventually_nhds h₁g.eventually_analyticAt,
       eventually_nhdsWithin_of_forall fun _ a ↦ a] with z₀ h₁ h₂
-    rw [deriv_fun_smul (DifferentiableAt.zpow (by fun_prop) (by simp_all [sub_ne_zero_of_ne h₂]))
+    rw [deriv_fun_smul (DifferentiableAt.zpow (by fun_prop) (by simp [sub_ne_zero_of_ne h₂]))
       (by fun_prop), add_comm, deriv_comp_sub_const (f := (· ^ n))]
     aesop
   rw [MeromorphicAt.meromorphicAt_congr (Filter.EventuallyEq.nhdsNE_deriv h₂g),
@@ -430,7 +433,7 @@ end smul_iff
 
 section composition
 /-!
-### Composition with an analytic function
+## Composition with an analytic function
 -/
 
 variable
@@ -487,7 +490,6 @@ theorem meromorphicAt_comp_sub_const_iff_meromorphicAt {c : 𝕜} {f : 𝕜 → 
   simp_rw [sub_eq_add_neg, meromorphicAt_comp_add_const_iff_meromorphicAt]
 
 end composition
-
 
 /-- Meromorphy of a function on a set. -/
 @[fun_prop]

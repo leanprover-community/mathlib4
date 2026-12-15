@@ -55,7 +55,6 @@ matrix group, group, matrix inverse
 
 @[expose] public section
 
-
 namespace Matrix
 
 universe u v
@@ -405,9 +404,11 @@ def center_equiv_rootsOfUnity' (i : n) :
     simp
 
 open scoped Classical in
-/-- An equivalence of groups, from the center of the special linear group to the roots of unity.
+/--
+An equivalence of groups, from the center of the special linear group to the roots of unity.
 
-See also `center_equiv_rootsOfUnity'`. -/
+See also `center_equiv_rootsOfUnity'`.
+-/
 noncomputable def center_equiv_rootsOfUnity :
     center (SpecialLinearGroup n R) ≃* rootsOfUnity (max (Fintype.card n) 1) R :=
   (isEmpty_or_nonempty n).by_cases
@@ -513,16 +514,18 @@ theorem fin_two_exists_eq_mk_of_apply_zero_one_eq_zero {R : Type*} [Field R] (g 
 
 lemma isCoprime_row (A : SL(2, R)) (i : Fin 2) : IsCoprime (A i 0) (A i 1) := by
   refine match i with
-  | 0 => ⟨A 1 1, -(A 1 0), ?_⟩
-  | 1 => ⟨-(A 0 1), A 0 0, ?_⟩ <;>
-  · simp_rw [det_coe A ▸ det_fin_two A.val]
+    | 0 => ⟨A 1 1, -(A 1 0), ?_⟩
+    | 1 => ⟨-(A 0 1), A 0 0, ?_⟩
+  all_goals
+    simp_rw [det_coe A ▸ det_fin_two A.val]
     ring
 
 lemma isCoprime_col (A : SL(2, R)) (j : Fin 2) : IsCoprime (A 0 j) (A 1 j) := by
   refine match j with
-  | 0 => ⟨A 1 1, -(A 0 1), ?_⟩
-  | 1 => ⟨-(A 1 0), A 0 0, ?_⟩ <;>
-  · simp_rw [det_coe A ▸ det_fin_two A.val]
+    | 0 => ⟨A 1 1, -(A 0 1), ?_⟩
+    | 1 => ⟨-(A 1 0), A 0 0, ?_⟩
+  all_goals
+    simp_rw [det_coe A ▸ det_fin_two A.val]
     ring
 
 end SpecialCases
@@ -545,9 +548,10 @@ lemma exists_SL2_col {a b : R} (hab : IsCoprime a b) (j : Fin 2) :
     ∃ g : SL(2, R), g 0 j = a ∧ g 1 j = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match j with
-  | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, rfl, rfl⟩
-  | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, rfl, rfl⟩ <;>
-  · rw [Matrix.det_fin_two_of, ← h]
+    | 0 => ⟨⟨!![a, -v; b, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, a; -u, b], ?_⟩, rfl, rfl⟩
+  all_goals
+    rw [Matrix.det_fin_two_of, ← h]
     ring
 
 /-- Given any pair of coprime elements of `R`, there exists a matrix in `SL(2, R)` having those
@@ -556,9 +560,10 @@ lemma exists_SL2_row {a b : R} (hab : IsCoprime a b) (i : Fin 2) :
     ∃ g : SL(2, R), g i 0 = a ∧ g i 1 = b := by
   obtain ⟨u, v, h⟩ := hab
   refine match i with
-  | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, rfl, rfl⟩
-  | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, rfl, rfl⟩ <;>
-  · rw [Matrix.det_fin_two_of, ← h]
+    | 0 => ⟨⟨!![a, b; -v, u], ?_⟩, rfl, rfl⟩
+    | 1 => ⟨⟨!![v, -u; a, b], ?_⟩, rfl, rfl⟩
+  all_goals
+    rw [Matrix.det_fin_two_of, ← h]
     ring
 
 /-- A vector with coprime entries, right-multiplied by a matrix in `SL(2, R)`, has
@@ -923,12 +928,14 @@ open scoped MatrixGroups
 
 open Matrix Matrix.SpecialLinearGroup
 
-/-- The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
+/--
+The matrix `S = [[0, -1], [1, 0]]` as an element of `SL(2, ℤ)`.
 
 This element acts naturally on the Euclidean plane as a rotation about the origin by `π / 2`.
 
 This element also acts naturally on the hyperbolic plane as rotation about `i` by `π`. It
-represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry. -/
+represents the Möbius transformation `z ↦ -1/z` and is an involutive elliptic isometry.
+-/
 def S : SL(2, ℤ) := .mk !![0, -1; 1, 0] (by simp [det_fin_two_of])
 
 /-- The matrix `T = [[1, 1], [0, 1]]` as an element of `SL(2, ℤ)`. -/
