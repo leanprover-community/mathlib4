@@ -717,8 +717,8 @@ lemma degree_mul' [NoZeroDivisors R] {f g : MvPolynomial σ R} (hf : f * g ≠ 0
   apply ne_zero_and_ne_zero_of_mul at hf
   exact m.degree_mul hf.1 hf.2
 
-lemma notMem_support_of_degree_lt {f g : MvPolynomial σ R} (h : m.degree f ≺[m] m.degree g) :
-    m.degree g ∉ f.support := by
+lemma notMem_support_of_degree_lt {f : MvPolynomial σ R} {a} (h : m.degree f ≺[m] a) :
+    a ∉ f.support := by
   simp [coeff_eq_zero_of_lt h]
 
 theorem leadingCoeff_prod_of_mem_nonZeroDivisors {ι : Type*}
@@ -1141,10 +1141,6 @@ lemma withBotDegree_le_coe_degree (f : MvPolynomial σ R) : m.withBotDegree f �
   by_cases hf : f = 0
   · simp [hf]
   simp [m.withBotDegree_eq_coe_degree_iff f |>.mpr hf]
-
-lemma notMem_support_of_degree_lt' {a} {f : MvPolynomial σ R} (h : m.degree f ≺[m] a) :
-    a ∉ f.support := by
-  simp [coeff_eq_zero_of_lt h]
 
 lemma degree_le_of_withBotDegree_le_coe {e : m.syn} {f : MvPolynomial σ R}
     (h : m.toWithBotSyn (m.withBotDegree f) ≤ e) :
