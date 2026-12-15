@@ -104,7 +104,7 @@ theorem fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints (hx : (x : X) ∈ fixe
 /-- For `H` normal, `fixedPointsSubgroupEquiv H x q` is `q • x` for the action of `G ⧸ H` on the
 `H`-fixed points. -/
 theorem fixedPointsSubgroupEquiv_apply_eq_coe_smul [H.Normal] (q : G ⧸ H) :
-    fixedPointsSubgroupEquiv H x q = ((q • x : fixedPoints H X) : X) := by
+    fixedPointsSubgroupEquiv H x q = (q • x :) := by
   induction q using QuotientGroup.induction_on
   rfl
 
