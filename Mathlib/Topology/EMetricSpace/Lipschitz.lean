@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Topology.EMetricSpace.Diam
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lipschitz continuous functions
 
@@ -365,7 +368,7 @@ protected lemma const (b : β) : LocallyLipschitz (fun _ : α ↦ b) :=
   (LipschitzWith.const b).locallyLipschitz
 
 /-- A locally Lipschitz function is continuous. (The converse is false: for example,
-$x ↦ \sqrt{x}$ is continuous, but not locally Lipschitz at 0.) -/
+$`x ↦ \sqrt{x}` is continuous, but not locally Lipschitz at 0.) -/
 protected theorem continuous {f : α → β} (hf : LocallyLipschitz f) : Continuous f := by
   rw [continuous_iff_continuousAt]
   intro x
