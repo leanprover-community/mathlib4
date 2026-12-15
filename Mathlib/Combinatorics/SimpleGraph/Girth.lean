@@ -104,6 +104,33 @@ lemma IsContained.egirth_le (h : G ⊑ G') : G'.egirth ≤ G.egirth := by
 lemma Iso.egirth_eq (f : G ≃g G') : G.egirth = G'.egirth :=
   le_antisymm f.isContained'.egirth_le f.isContained.egirth_le
 
+variable {a b : α}
+
+/-- If no cycle of length four starts at `a`, then `a` and any distinct vertex `b`
+have at most one common neighbor. -/
+theorem commonNeighbors_subsingleton_of_no_four_cycle
+    (h : ∀ w : G.Walk a a, w.IsCycle → w.length ≠ 4) (hab : a ≠ b) :
+    (G.commonNeighbors a b).Subsingleton := by
+  intro x hx y hy
+  obtain ⟨hax, hbx⟩ := G.mem_commonNeighbors.mp hx
+  obtain ⟨hay, hby⟩ := G.mem_commonNeighbors.mp hy
+  by_contra hxy
+  let p : G.Walk x a := .cons hbx.symm (.cons hby (.cons hay.symm .nil))
+  have hp : p.IsPath := by
+    simp [p, Walk.isPath_def, hbx.ne.symm, hxy, hax.ne.symm, hby.ne, hab.symm, hay.ne.symm]
+  have hclose : s(a, x) ∉ p.edges := by
+    simp [p, hax.ne, hab, hay.ne, hxy]
+  exact h (.cons hax p) ((p.cons_isCycle_iff hax).mpr ⟨hp, hclose⟩) rfl
+
+/-- In a graph with extended girth at least five, distinct vertices have at most one common
+neighbor. This includes acyclic graphs. -/
+theorem commonNeighbors_subsingleton_of_five_le_egirth (h : 5 ≤ G.egirth) (hab : a ≠ b) :
+    (G.commonNeighbors a b).Subsingleton := by
+  refine commonNeighbors_subsingleton_of_no_four_cycle (fun w hw hlen ↦ ?_) hab
+  have hle := h.trans hw.egirth_le_length
+  rw [hlen] at hle
+  exact (by decide : ¬ (5 : ℕ∞) ≤ 4) hle
+
 end egirth
 
 section girth
