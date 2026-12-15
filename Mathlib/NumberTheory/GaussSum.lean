@@ -318,8 +318,10 @@ theorem Char.card_pow_card {F : Type*} [Field F] [Fintype F] {F' : Type*} [Field
     {χ : MulChar F F'} (hχ₁ : χ ≠ 1) (hχ₂ : IsQuadratic χ)
     (hch₁ : ringChar F' ≠ ringChar F) (hch₂ : ringChar F' ≠ 2) :
     (χ (-1) * Fintype.card F) ^ (Fintype.card F' / 2) = χ (Fintype.card F') := by
-  obtain ⟨n, hp, hc⟩ := FiniteField.card F (ringChar F)
-  obtain ⟨n', hp', hc'⟩ := FiniteField.card F' (ringChar F')
+  have := ringChar.charP F
+  have := ringChar.charP F'
+  obtain ⟨n, hp, hc⟩ := FiniteField.card F _
+  obtain ⟨n', hp', hc'⟩ := FiniteField.card F' _
   let ψ := FiniteField.primitiveChar F F' hch₁
   let FF' := CyclotomicField ψ.n F'
   have hchar := Algebra.ringChar_eq F' FF'
@@ -356,7 +358,8 @@ set_option backward.isDefEq.respectTransparency false in
 theorem FiniteField.two_pow_card {F : Type*} [Fintype F] [Field F] (hF : ringChar F ≠ 2) :
     (2 : F) ^ (Fintype.card F / 2) = χ₈ (Fintype.card F) := by
   have hp2 (n : ℕ) : (2 ^ n : F) ≠ 0 := pow_ne_zero n (Ring.two_ne_zero hF)
-  obtain ⟨n, hp, hc⟩ := FiniteField.card F (ringChar F)
+  have := ringChar.charP F
+  obtain ⟨n, hp, hc⟩ := FiniteField.card F _
   -- we work in `FF`, the eighth cyclotomic field extension of `F`
   let FF := CyclotomicField 8 F
   have hchar := Algebra.ringChar_eq F FF

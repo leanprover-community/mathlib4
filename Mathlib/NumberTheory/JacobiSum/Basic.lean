@@ -208,7 +208,8 @@ field `F'` such that `χ`, `φ` and `χφ` are all nontrivial and `char F' ≠ c
 lemma jacobiSum_mul_jacobiSum_inv (h : ringChar F' ≠ ringChar F) {χ φ : MulChar F F'} (hχ : χ ≠ 1)
     (hφ : φ ≠ 1) (hχφ : χ * φ ≠ 1) :
     jacobiSum χ φ * jacobiSum χ⁻¹ φ⁻¹ = Fintype.card F := by
-  obtain ⟨n, hp, hc⟩ := FiniteField.card F (ringChar F)
+  have := ringChar.charP F
+  obtain ⟨n, hp, hc⟩ := FiniteField.card F _
   -- Obtain primitive additive character `ψ : F → FF'`.
   let ψ := FiniteField.primitiveChar F F' h
   -- the target field of `ψ`

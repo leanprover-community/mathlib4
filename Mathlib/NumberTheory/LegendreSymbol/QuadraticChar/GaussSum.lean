@@ -105,7 +105,8 @@ theorem FiniteField.isSquare_odd_prime_iff (hF : ringChar F ≠ 2) {p : ℕ} [Fa
     IsSquare (p : F) ↔ quadraticChar (ZMod p) (χ₄ (Fintype.card F) * Fintype.card F) ≠ -1 := by
   classical
   rcases eq_or_ne (ringChar F) p with rfl | hFp
-  · obtain ⟨q, hq, hq'⟩ := FiniteField.card F (ringChar F)
+  · have := ringChar.charP F
+    obtain ⟨q, hq, hq'⟩ := FiniteField.card F _
     simp [hq']
   · rwa [← Iff.not_left quadraticChar_neg_one_iff_not_isSquare, quadraticChar_odd_prime hF hp]
 
