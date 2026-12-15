@@ -275,7 +275,7 @@ that negation. These include `by_cases!`, `contrapose!` and `by_contra!`.
 
 Example:
 
-```
+```code lean
 example (h : ¬ ∀ ε > 0, ∃ δ > 0, ∀ x, |x - x₀| ≤ δ → |f x - y₀| ≤ ε) :
     ∃ ε > 0, ∀ δ > 0, ∃ x, |x - x₀| ≤ δ ∧ ε < |f x - y₀| := by
   push_neg at h

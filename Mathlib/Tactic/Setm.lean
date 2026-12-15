@@ -107,7 +107,7 @@ complicated subexpression appearing in the goal or a hypothesis.
   `loc`.
 
 Examples:
-```
+```code lean
 example : ∃ n, n = 2 ^ 10 - 1 := by
   setm ∃ _, _ = ?a
   /-
@@ -118,7 +118,7 @@ example : ∃ n, n = 2 ^ 10 - 1 := by
 ```
 
 `using h` matches against `h` instead of the goal:
-```
+```code lean
 example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h
   /-
@@ -130,7 +130,7 @@ example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
 ```
 
 `at h₂` rewrites `h₂` so that it uses `a`:
-```
+```code lean
 example (h₁ : 1 + 2 = 3) (h₂ : 2 + 2 = 4) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h₁ at h₂
   /-

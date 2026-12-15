@@ -29,7 +29,7 @@ See also `exists`: `exists e₁, e₂, ⋯` is equivalent to `existsi e₁, e₂
 
 Examples:
 
-```
+```code lean
 example : ∃ x : Nat, x = x := by
   existsi 42
   rfl

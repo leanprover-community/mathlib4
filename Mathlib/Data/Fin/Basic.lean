@@ -188,7 +188,7 @@ theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
 For example, the following definition is not accepted by the termination checker,
 unless we declare the `WellFoundedRelation` instance:
-```
+```code lean
 def factorial {n : ℕ} : Fin n → ℕ
   | ⟨0, _⟩ := 1
   | ⟨i + 1, hi⟩ := (i + 1) * factorial ⟨i, i.lt_succ_self.trans hi⟩

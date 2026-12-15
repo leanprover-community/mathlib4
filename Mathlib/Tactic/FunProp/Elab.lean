@@ -48,11 +48,11 @@ documentation for `Mathlib/Tactic/FunProp.lean` for a detailed explanation.
 
 Examples:
 
-```
+```code lean
 example : Continuous (fun x : ℝ ↦ x * sin x) := by fun_prop
 ```
 
-```
+```code lean
 -- Solving `ContinuousAt`/`Within`/`On` goals might require using dischargers:
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x : ℝ ↦ 1/x) y := by
   fun_prop

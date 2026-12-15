@@ -23,7 +23,7 @@ the exact form the user wrote.
 
 Example:
 
-```
+```code lean
 example {α} (f : α → α) (h : Function.Injective f) : ∀ x y, f x = f y → x = y := by
   intro x y
   assume f x = f y

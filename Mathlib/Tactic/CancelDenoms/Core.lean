@@ -314,7 +314,7 @@ end CancelDenoms
 `cancel_denoms` attempts to remove numerals from the denominators of fractions.
 It works on propositions that are field-valued inequalities.
 
-```
+```code lean
 variable {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α] (a b c : α)
 
 example (h : a / 5 + b / 4 < c) : 4*a + 5*b < 20*c := by

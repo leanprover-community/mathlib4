@@ -43,7 +43,7 @@ walkthrough:
 3. Fill in the details. This is where you start talking about chains.
 
 A typical proof using Zorn could look like this
-```
+```code lean
 lemma zorny_lemma : zorny_statement := by
   let s : Set α := {x | whatever x}
   suffices ∃ x ∈ s, ∀ y ∈ s, y ⊆ x → y = x by -- or with another operator xxx
@@ -75,7 +75,7 @@ variable {α : Type*} {r : α → α → Prop} {c : Set α}
 /-- Local notation for the relation being considered. -/
 local infixl:50 " ≺ " => r
 
-/-- **Zorn's lemma**
+/-- *Zorn's lemma*
 
 If every chain has an upper bound, then there exists a maximal element. -/
 theorem exists_maximal_of_chains_bounded (h : ∀ c, IsChain r c → ∃ ub, ∀ a ∈ c, a ≺ ub)

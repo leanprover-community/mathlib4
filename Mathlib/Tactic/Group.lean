@@ -62,7 +62,7 @@ For additive commutative groups, use the `abel` tactic instead.
 * `group at l1 l2 ...` normalizes at the given locations.
 
 Example:
-```
+```code lean
 example {G : Type} [Group G] (a b c d : G) (h : c = (a*b^2)*((b*b)⁻¹*a⁻¹)*d) : a*c*d⁻¹ = a := by
   group at h -- normalizes `h` which becomes `h : c = d`
   rw [h]     -- the goal is now `a*d*d⁻¹ = a`

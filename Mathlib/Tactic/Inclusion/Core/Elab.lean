@@ -43,7 +43,7 @@ radius" to sets of `ℂ`, etc.
 
 The most important example, however, is `IntervalBool` to `Prop`:
 
-```
+```code lean
 def IntervalBool.toPropSet : IntervalBool → Set Prop
   | true => {True}
   | false => {False}
@@ -87,7 +87,7 @@ The `InclusionM` phase uses inclusion extensions:
 
 (In `Inclusion/Core/Extensions`)
 
-```
+```code lean
 structure InclusionExt where
   declName : Name := by exact decl_name%
   family : Name
@@ -122,7 +122,7 @@ This phase uses hypothesis extensions:
 
 (In `Inclusion/Core/Extensions`)
 
-```
+```code lean
 structure HypothesisExt where
   declName : Name := by exact decl_name%
   family : Name
@@ -177,7 +177,7 @@ refactoring) which will be added later are:
 
 One can directly write inclusion and hypothesis extensions like:
 
-```
+```code lean
 @[inclusion_ext (_ : ℝ)]
 meta def mkRealIVar : InclusionExt :=
   mkNDIVarExt `interval_dyadic_real
@@ -185,7 +185,7 @@ meta def mkRealIVar : InclusionExt :=
     (Interval.mkBinarySplitCover q(binarySplit))
 ```
 
-```
+```code lean
 @[hypothesis_ext _ ∧ _]
 meta def andHyp : HypothesisExt where
   family := `core
@@ -232,14 +232,14 @@ API for defining extensions that doesn't even require metaprogramming. Instead y
 to a theorem which must be formatted in a specific way. We give these a special name
 `InclusionOp`s and `HypothesisOp`s. Here are some examples:
 
-```
+```code lean
 @[inclusion_op interval_dyadic_real]
 theorem add_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ J) :
     x + y ∈ I.add J :=
   Interval.add_mem Dyadic.toRealAddMonoidHom hx hy
 ```
 
-```
+```code lean
 @[hypothesis_op interval_dyadic_real]
 theorem Iic_mem_of_le {x y : ℝ} {I : Interval Dyadic} (hxy : x ≤ y) (hy : y ∈ I) :
     x ∈ Interval.Iic I.ub :=

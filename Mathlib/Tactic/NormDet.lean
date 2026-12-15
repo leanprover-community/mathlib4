@@ -103,7 +103,7 @@ over a commutative ring.
 
 Examples:
 
-```
+```code lean
 example : Matrix.det (R := ℤ) !![1, 2; 3, 4] = -2 := by
   eval_det
 

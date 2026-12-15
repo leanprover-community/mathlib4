@@ -87,7 +87,7 @@ Implementation note: this is a reason `Finite α` is not defined as `Nonempty (F
 Every `Fintype` instance provides a `Finite` instance via `Finite.of_fintype`.
 Conversely, one can noncomputably create a `Fintype` instance from a `Finite` instance
 via `Fintype.ofFinite`. In a proof one might write
-```
+```code lean
   have := Fintype.ofFinite α
 ```
 to obtain such an instance.

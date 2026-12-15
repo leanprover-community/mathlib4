@@ -71,7 +71,7 @@ This is an auxiliary definition used for constructing an instance of the non-uni
 functional calculus given an instance of the unital one on the unitization.
 
 This is the natural non-unital star homomorphism obtained from the chain
-```
+```code lean
 calc
   C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] C(σₙ 𝕜 a, 𝕜) := ContinuousMapZero.toContinuousMapHom
   _             ≃⋆[𝕜] C(σ 𝕜 (↑a : A⁺¹), 𝕜) := Homeomorph.compStarAlgEquiv'
@@ -242,7 +242,7 @@ This is an auxiliary definition used for constructing an instance of the unital 
 functional calculus on `Unitization 𝕜 A` given an instance of the non-unital one on `A`.
 
 This is the natural star homomorphism obtained from the chain
-```
+```code lean
 calc
   C(σ 𝕜 x, 𝕜) ≃⋆ₐ[𝕜] C(σₙ 𝕜 x.snd, 𝕜) := Homeomorph.compStarAlgEquiv'
   _           ≃⋆ₐ[𝕜] Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ :=

@@ -155,7 +155,7 @@ roots is a root, they cannot make an acute angle.
 
 To see that this lemma fails for `𝔤₂`, let `α` (short) and `β` (long) be a base. Then the roots
 `α + β` and `2α + β` make an angle `π / 3` even though `3α + 2β` is a root. We can even witness as:
-```
+```code lean
 example (P : RootPairing ι R M N) [P.EmbeddedG2] :
     P.pairingIn ℤ (EmbeddedG2.shortAddLong P) (EmbeddedG2.twoShortAddLong P) = 1 := by
   simp

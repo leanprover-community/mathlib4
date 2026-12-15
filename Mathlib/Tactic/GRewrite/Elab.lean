@@ -199,7 +199,7 @@ To rewrite only in the `n`-th position, use `nth_grw n`.
 
 Examples:
 
-```
+```code lean
 variable {a b c d n : ℤ}
 
 example (h₁ : a < b) (h₂ : b ≤ c) : a + d ≤ c + d := by

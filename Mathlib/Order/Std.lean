@@ -18,13 +18,13 @@ from Std ones.
 
 When all instances are present, the factories may be used without arguments:
 
-```
+```code lean
 instance : LinearOrder X := .ofStd X
 ```
 
 Otherwise, it may be necessary to provide some instances manually:
 
-```
+```code lean
 instance : LinearOrder X := .ofStd X
   { lawfulOrderOrd := sorry }
 ```

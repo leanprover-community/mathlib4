@@ -16,7 +16,7 @@ set_option doc.verso.suggestions false
 Linter for global attributes created via `attribute [...] in` declarations.
 
 The syntax `attribute [instance] instName in` can be used to accidentally create a global instance.
-This is **not** obvious from reading the code, and in fact happened twice during the port,
+This is *not* obvious from reading the code, and in fact happened twice during the port,
 hence, we lint against it.
 
 _Example_: before this was discovered, `Mathlib/Topology/Category/TopCat/Basic.lean`

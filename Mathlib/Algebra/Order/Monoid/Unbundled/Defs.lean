@@ -43,7 +43,7 @@ on top of order/algebraic assumptions.
 A formal remark is that normally `CovariantClass` uses the `(≤)`-relation, while
 `ContravariantClass` uses the `(<)`-relation. This need not be the case in general, but seems to be
 the most common usage. In the opposite direction, the implication
-```
+```code lean
 [Semigroup α] [PartialOrder α] [ContravariantClass α α (*) (≤)] → LeftCancelSemigroup α
 ```
 holds -- note the `Co*ntra*` assumption on the `(≤)`-relation.
@@ -52,7 +52,7 @@ holds -- note the `Co*ntra*` assumption on the `(≤)`-relation.
 
 We stick to the convention of using `Function.swap (*)` (or `Function.swap (+)`), for the
 typeclass assumptions, since `Function.swap` is slightly better behaved than `flip`.
-However, sometimes as a **non-typeclass** assumption, we prefer `flip (*)` (or `flip (+)`),
+However, sometimes as a *non-typeclass* assumption, we prefer `flip (*)` (or `flip (+)`),
 as it is easier to use.
 
 ## TODO

@@ -60,7 +60,7 @@ variable [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M] [Module S
 ```
 With the assumptions above we can't directly state our map as we have no `Module R M` structure, but
 `RestrictScalars` permits it to be written as:
-```
+```code lean
 -- an `R`-module structure on `M` is provided by `RestrictScalars` which is compatible
 example : RestrictScalars R S M →ₗ[R] S := sorry
 ```

@@ -195,7 +195,7 @@ on scalar types).
 
 Examples:
 
-```
+```code lean
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by
   module_nf

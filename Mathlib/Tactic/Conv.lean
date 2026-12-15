@@ -87,7 +87,7 @@ The arguments `in` are the same as those as the in `pattern`.
 In fact, `conv in pat => cs` is a macro for `conv => pattern pat; cs`.
 
 The syntax also supports the `occs` clause. Example:
-```
+```code lean
 conv in (occs := *) x + y => rw [add_comm]
 ```
 -/

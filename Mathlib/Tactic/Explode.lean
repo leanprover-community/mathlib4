@@ -158,7 +158,7 @@ proof or the Metamath proof style.
 
 For example, exploding the following theorem:
 
-```
+```code lean
 #explode iff_of_true
 ```
 
@@ -228,11 +228,11 @@ These are the main constructor types:
 The output of `#explode` is a Fitch-style proof in a four-column diagram modeled after Metamath
 proof displays like [this](http://us.metamath.org/mpeuni/ru.html). The headers of the columns are
 "Step", "Hyp", "Ref", "Type" (or "Expression" in the case of Metamath):
-* **Step**: An increasing sequence of numbers for each row in the proof, used in the Hyp fields.
-* **Hyp**: The direct children of the current step. These are step numbers for the subexpressions
+* *Step*: An increasing sequence of numbers for each row in the proof, used in the Hyp fields.
+* *Hyp*: The direct children of the current step. These are step numbers for the subexpressions
   for this step's expression. For theorem applications, it's the theorem arguments, and for
   foralls it is all the bound variables and the conclusion.
-* **Ref**: The name of the theorem being applied. This is well-defined in Metamath, but in Lean
+* *Ref*: The name of the theorem being applied. This is well-defined in Metamath, but in Lean
   there are some special steps that may have long names because the structure of proof terms doesn't
   exactly match this mold.
   * If the theorem is `foo (x y : Z) : A x -> B y -> C x y`:
@@ -253,7 +253,7 @@ proof displays like [this](http://us.metamath.org/mpeuni/ru.html). The headers o
     of the body of the lambda, starting at a proof step labeled with the name of the lambda variable
     and its type, and ending with the `∀I` step. Metamath doesn't have steps like this, but the
     style is based on Fitch proofs in first-order logic.
-* **Type**: This contains the type of the proof term, the theorem being proven at the current step.
+* *Type*: This contains the type of the proof term, the theorem being proven at the current step.
 
 Also, it is common for a Lean theorem to begin with a sequence of lambdas introducing local
 constants of the theorem. In order to minimize the indentation level, the `∀I` steps at the end of

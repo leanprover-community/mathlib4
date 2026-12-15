@@ -20,7 +20,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```
+```code lean
 variable (R : Type) [CommRing R]
 
 name_power_vars X, Y, Z over R
@@ -42,7 +42,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```
+```code lean
 variable (R : Type) [CommRing R]
 
 name_power_vars X, Y, Z over R
