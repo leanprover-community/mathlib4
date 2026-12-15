@@ -22,7 +22,7 @@ The file contains a partial proof of the classification of Cartan matrices of fi
 * `Matrix.not_isFiniteCartan_addLeaf_F₄`, `Matrix.not_isFiniteCartan_addLeaf_G₂`: no leaf can be
   attached to `F₄` or `G₂`.
 
-## TODO
+## TODO
 
 Complete the classification
 
