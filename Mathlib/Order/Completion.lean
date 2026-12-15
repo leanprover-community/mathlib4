@@ -41,7 +41,7 @@ open Concept Set
 variable {α β : Type*}
 
 variable (α) in
-/-- The **Dedekind-MacNeille completion** of a partial order is the smallest complete lattice that
+/-- The *Dedekind-MacNeille completion* of a partial order is the smallest complete lattice that
 contains it. We define here the type of Dedekind cuts of `α` as the `Concept` lattice of the `≤`
 relation of `α`.
 
@@ -198,7 +198,7 @@ theorem principal_sSup_left (A : DedekindCut α) : principal (sSup A.left) = A :
 /-- Any order embedding `β ↪o α` into a complete lattice `α` factors through `DedekindCut β`.
 
 This map is defined so that `factorEmbedding f A = sSup (f '' A.left)`. Although the construction
-`factorEmbedding f A = sInf (f '' A.right)` would also work, these do **not** in general give equal
+`factorEmbedding f A = sInf (f '' A.right)` would also work, these do *not* in general give equal
 embeddings. -/
 def factorEmbedding (f : β ↪o α) : DedekindCut β ↪o α :=
   .ofMapLEIff (fun A ↦ sSup (f '' A.left)) <| by
@@ -229,7 +229,7 @@ theorem principalEmbedding_trans_factorEmbedding (f : β ↪o α) :
 
 /-- `DedekindCut.principal` as an `OrderIso`.
 
-This provides the second half of the **fundamental theorem of concept lattices**: every complete
+This provides the second half of the *fundamental theorem of concept lattices*: every complete
 lattice is isomorphic to a concept lattice (its own Dedekind completion).
 
 See `Concept.instCompleteLattice` for the first half. -/
