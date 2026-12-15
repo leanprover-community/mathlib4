@@ -425,11 +425,15 @@ theorem HasArgminOn.argminOn_spec (h : HasArgminOn f s) :
     argminOn f s ∈ s ∧ ∀ b ∈ s, ¬f b < f (argminOn f s) := by
   simpa only [argminOn, h, ↓reduceDIte] using h.choose_spec
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem argminOn_mem (hs : s.Nonempty) : argminOn f s ∈ s := by
   by_cases h : HasArgminOn f s
   · exact h.argminOn_spec.1
   · simpa only [argminOn, h, hs, ↓reduceDIte] using hs.some_mem
+
+@[to_dual (attr := simp)]
+theorem argminOn_mem_iff : argminOn f s ∈ s ↔ s.Nonempty :=
+  ⟨(⟨_, ·⟩), argminOn_mem⟩
 
 @[to_dual not_argmaxOn_lt]
 theorem not_lt_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
@@ -450,7 +454,7 @@ theorem hasArgminOn_iff_exists_minimalFor : HasArgminOn f s ↔ ∃ a, MinimalFo
   simp only [HasArgminOn, MinimalFor, lt_iff_le_not_ge, not_and, not_not]
 
 @[to_dual]
-theorem MinimalFor.hasArgminOn (h : MinimalFor (· ∈ s) f a) : HasArgminOn f s :=
+theorem _root_.MinimalFor.hasArgminOn (h : MinimalFor (· ∈ s) f a) : HasArgminOn f s :=
   hasArgminOn_iff_exists_minimalFor.2 ⟨a, h⟩
 
 @[to_dual]
@@ -478,7 +482,7 @@ variable [LinearOrder β]
 
 @[to_dual]
 theorem hasArgminOn_iff_exists_forall_le : HasArgminOn f s ↔ ∃ a ∈ s, ∀ b ∈ s, f a ≤ f b := by
-  simp only [HasArgminOn, not_lt]
+  simp [HasArgminOn]
 
 variable [Nonempty α]
 
@@ -489,6 +493,11 @@ theorem argminOn_le (h : HasArgminOn f s) (hb : b ∈ s) : f (argminOn f s) ≤ 
 @[to_dual le_argmax]
 theorem argmin_le (h : HasArgminOn f .univ) (a : α) : f (argmin f) ≤ f a :=
   not_lt.mp <| not_lt_argmin h a
+
+@[to_dual]
+theorem isLeast_argminOn (h : HasArgminOn f s) : IsLeast (f '' s) (f (argminOn f s)) :=
+  ⟨Set.mem_image_of_mem f (argminOn_mem h.nonempty),
+    Set.forall_mem_image.2 fun _ hb ↦ argminOn_le h hb⟩
 
 end LinearOrder
 

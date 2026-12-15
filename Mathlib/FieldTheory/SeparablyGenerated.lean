@@ -208,7 +208,7 @@ lemma exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow
   obtain ⟨F, ⟨hF₀, hFa⟩, hFmin⟩ :
       ∃ F ∈ S, ∀ G : MvPolynomial ι k, G ≠ 0 → G.aeval a = 0 → totalDegree F ≤ totalDegree G := by
     suffices S.Nonempty from
-      ⟨Function.argminOn totalDegree S, Function.argminOn_mem this,
+      ⟨totalDegree.argminOn S, Function.argminOn_mem this,
         fun _ h₁ h₂ ↦ Function.argminOn_le this.hasArgminOn ⟨h₁, h₂⟩⟩
     suffices ¬ AlgebraicIndependent k a by simpa [S, algebraicIndependent_iff, and_comm] using! this
     intro h

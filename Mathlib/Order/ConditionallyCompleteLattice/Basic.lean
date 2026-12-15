@@ -359,14 +359,18 @@ open Function
 variable [WellFoundedLT α]
 
 @[to_dual]
-theorem sInf_eq_argmin_on (hs : s.Nonempty) : sInf s = argminOn id s :=
-  IsLeast.csInf_eq ⟨argminOn_mem hs,
-    fun _ ha => argminOn_le (f := id) hs.hasArgminOn ha⟩
+theorem sInf_eq_argminOn (hs : s.Nonempty) : sInf s = argminOn id s := by
+  simpa using (isLeast_argminOn (f := id) hs.hasArgminOn).csInf_eq
+
+@[to_dual]
+alias sInf_eq_argmin_on := sInf_eq_argminOn
+
+attribute [deprecated sInf_eq_argminOn (since := "2026-12-15")] sInf_eq_argmin_on
+attribute [deprecated sSup_eq_argmaxOn (since := "2026-12-15")] sSup_eq_argmax_on
 
 @[to_dual]
 theorem isLeast_csInf (hs : s.Nonempty) : IsLeast s (sInf s) := by
-  rw [sInf_eq_argmin_on hs]
-  exact ⟨argminOn_mem hs, fun a ha => argminOn_le (f := id) hs.hasArgminOn ha⟩
+  simpa [sInf_eq_argminOn hs] using isLeast_argminOn (f := id) hs.hasArgminOn
 
 @[to_dual csSup_le_iff_of_wellFoundedGT]
 theorem le_csInf_iff_of_wellFoundedLT (hs : s.Nonempty) : b ≤ sInf s ↔ b ∈ lowerBounds s :=
