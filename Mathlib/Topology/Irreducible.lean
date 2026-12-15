@@ -9,6 +9,9 @@ public import Mathlib.Topology.DiscreteSubset
 
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Irreducibility in topological spaces
 
@@ -25,9 +28,9 @@ In informal mathematics, irreducible spaces are assumed to be nonempty.
 We formalise the predicate without that assumption as `IsPreirreducible`.
 In other words, the only difference is whether the empty space counts as irreducible.
 There are good reasons to consider the empty space to be “too simple to be simple”
-See also https://ncatlab.org/nlab/show/too+simple+to+be+simple,
+See also {url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple`,
 and in particular
-https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions.
+{url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions`.
 -/
 
 @[expose] public section

@@ -41,11 +41,13 @@ universe u
 
 variable {α : Type u}
 
-/-- Units of a `Monoid`, bundled version. Notation: `αˣ`.
+/--
+Units of a `Monoid`, bundled version. Notation: `αˣ`.
 
 An element of a `Monoid` is a unit if it has a two-sided inverse.
 This version bundles the inverse element so that it can be computed.
-For a predicate see `IsUnit`. -/
+For a predicate see `IsUnit`.
+-/
 structure Units (α : Type u) [Monoid α] where
   /-- The underlying value in the base `Monoid`. -/
   val : α
@@ -62,7 +64,8 @@ attribute [coe] Units.val
 postfix:1024 "ˣ" => Units
 
 -- We don't provide notation for the additive version, because its use is somewhat rare.
-/-- Units of an `AddMonoid`, bundled version.
+/--
+Units of an `AddMonoid`, bundled version.
 
 An element of an `AddMonoid` is a unit if it has a two-sided additive inverse.
 This version bundles the inverse element so that it can be computed.

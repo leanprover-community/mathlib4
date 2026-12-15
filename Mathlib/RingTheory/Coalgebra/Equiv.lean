@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of `R`-coalgebras
 
@@ -54,7 +57,8 @@ variable {F R A B : Type*} [CommSemiring R] [AddCommMonoid A] [AddCommMonoid B]
   [Module R A] [Module R B] [CoalgebraStruct R A] [CoalgebraStruct R B]
 
 /-- Reinterpret an element of a type of coalgebra equivalences as a coalgebra equivalence. -/
-def _root_.CoalgEquiv.ofClass [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) : A ≃ₗc[R] B :=
+protected def _root_.CoalgEquiv.ofClass [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) :
+    A ≃ₗc[R] B :=
   { (.ofClass f : A →ₗc[R] B), (.ofClass f : A ≃ₗ[R] B) with }
 
 @[deprecated (since := "2026-09-08")] alias toCoalgEquiv := CoalgEquiv.ofClass
@@ -125,7 +129,7 @@ variable (e e' : A ≃ₗc[R] B)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(CoalgEquiv.ofClass f) = f := rfl
 
 @[deprecated CoalgHom.coe_ofClass +typeChanged (since := "2026-11-22")]
 theorem coe_coalgHomOfClass : ⇑(CoalgHom.ofClass e) = e := rfl
@@ -175,13 +179,13 @@ def symm (e : A ≃ₗc[R] B) : B ≃ₗc[R] A :=
         LinearEquiv.toLinearMap_ofLinearMap, ← LinearMap.comp_assoc, CoalgHomClass.map_comp_comul]
       rw [← toLinearEquiv_toLinearMap, LinearEquiv.comp_symm_cancel_right] }
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R : Type*} [CommSemiring R] {α β : Type*}
     [AddCommMonoid α] [AddCommMonoid β] [Module R α]
     [Module R β] [CoalgebraStruct R α] [CoalgebraStruct R β]
     (f : α ≃ₗc[R] β) : α → β := f
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply {R : Type*} [CommSemiring R]
     {A : Type*} {B : Type*} [AddCommMonoid A] [AddCommMonoid B] [Module R A] [Module R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B]

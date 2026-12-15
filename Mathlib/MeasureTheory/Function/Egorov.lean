@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Egorov theorem
 
@@ -23,7 +26,6 @@ convergence in measure.
 
 @[expose] public section
 
-
 noncomputable section
 
 open ENNReal Filter Set
@@ -36,11 +38,13 @@ variable {α β ι : Type*} {m : MeasurableSpace α} [PseudoEMetricSpace β] {μ
 
 namespace Egorov
 
-/-- Given a sequence of functions `f` and a function `g`, `notConvergentSeq f g n j` is the
+/--
+Given a sequence of functions `f` and a function `g`, `notConvergentSeq f g n j` is the
 set of elements such that `f k x` and `g x` are separated by at least `1 / (n + 1)` for some
 `k ≥ j`.
 
-This definition is useful for Egorov's theorem. -/
+This definition is useful for Egorov's theorem.
+-/
 def notConvergentSeq [Preorder ι] (f : ι → α → β) (g : α → β) (n : ℕ) (j : ι) : Set α :=
   ⋃ (k) (_ : j ≤ k), { x | (n : ℝ≥0∞)⁻¹ < edist (f k x) (g x) }
 
@@ -103,11 +107,13 @@ theorem exists_notConvergentSeq_lt (hε : 0 < ε)
   rw [zero_add] at hN
   exact ⟨N, (hN N le_rfl).2⟩
 
-/-- Given some `ε > 0`, `notConvergentSeqLTIndex` provides the index such that
+/--
+Given some `ε > 0`, `notConvergentSeqLTIndex` provides the index such that
 `notConvergentSeq` (intersected with a set of finite measure) has measure less than
 `ε * 2⁻¹ ^ n`.
 
-This definition is useful for Egorov's theorem. -/
+This definition is useful for Egorov's theorem.
+-/
 def notConvergentSeqLTIndex (hε : 0 < ε)
     (hf : ∀ n, AEMeasurable (fun a ↦ edist (f n a) (g a)) μ)
     (hsm : NullMeasurableSet s μ) (hs : μ s ≠ ∞)
@@ -121,10 +127,12 @@ theorem notConvergentSeqLTIndex_spec (hε : 0 < ε)
     μ (s ∩ notConvergentSeq f g n (notConvergentSeqLTIndex hε hf hsm hs hfg n)) ≤ ε * 2⁻¹ ^ n :=
   Classical.choose_spec <| exists_notConvergentSeq_lt hε hf hsm hs hfg n
 
-/-- Given some `ε > 0`, `iUnionNotConvergentSeq` is the union of `notConvergentSeq` with
+/--
+Given some `ε > 0`, `iUnionNotConvergentSeq` is the union of `notConvergentSeq` with
 specific indices such that `iUnionNotConvergentSeq` has measure less equal than `ε`.
 
-This definition is useful for Egorov's theorem. -/
+This definition is useful for Egorov's theorem.
+-/
 def iUnionNotConvergentSeq (hε : 0 < ε)
     (hf : ∀ n, AEMeasurable (fun a ↦ edist (f n a) (g a)) μ)
     (hsm : NullMeasurableSet s μ) (hs : μ s ≠ ∞)

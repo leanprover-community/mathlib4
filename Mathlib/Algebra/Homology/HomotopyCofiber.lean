@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The homotopy cofiber of a morphism of homological complexes
 
 In this file, we construct the homotopy cofiber of a morphism `φ : F ⟶ G`
@@ -36,7 +39,6 @@ two homotopic maps are equal.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Category Limits Preadditive
 
@@ -694,7 +696,6 @@ lemma map_ι₀_eq_map_ι₁ {D : Type*} [Category* D] (H : HomologicalComplex C
   simp only [← cancel_mono (H.map (cylinder.π K)), ← H.map_comp, ι₀_π, H.map_id, ι₁_π]
 
 end
-
 
 section
 

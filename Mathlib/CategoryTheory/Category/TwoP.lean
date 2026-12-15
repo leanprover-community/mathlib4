@@ -15,17 +15,15 @@ This defines `TwoP`, the category of two-pointed types.
 
 ## References
 
-* [nLab, *coalgebra of the real interval*]
+* [nLab, _coalgebra of the real interval_]
   (https://ncatlab.org/nlab/show/coalgebra+of+the+real+interval)
 -/
 
 @[expose] public section
 
-
 open CategoryTheory Option
 
 universe u
-
 
 /-- The category of two-pointed types. -/
 structure TwoP : Type (u + 1) where
