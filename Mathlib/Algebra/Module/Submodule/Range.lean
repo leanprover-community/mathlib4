@@ -9,6 +9,9 @@ module
 public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Range of linear maps
 
@@ -54,7 +57,7 @@ variable [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
 section
 
 /-- The range of a linear map `f : M → M₂` is a submodule of `M₂`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂ :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 
@@ -146,13 +149,12 @@ end
 -/
 @[simps]
 def iterateRange (f : M →ₗ[R] M) : ℕ →o (Submodule R M)ᵒᵈ where
-  toFun n := LinearMap.range (f ^ n)
+  toFun n := OrderDual.toDual (LinearMap.range (f ^ n))
   monotone' := monotone_nat_of_le_succ fun | n, _, ⟨x, rfl⟩ => ⟨f x, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
-    iterateRange f (n + 1) = (iterateRange f n).map f := by
-  simp only [iterateRange_coe, range_eq_map, ← map_comp, Module.End.iterate_succ']
+    (iterateRange f (n + 1)).ofDual = (iterateRange f n).ofDual.map f := by
+  simp [Module.End.iterate_succ', range_eq_map, ← map_comp]
 
 /--
 Restrict the codomain of a linear map `f` to `f.range`.

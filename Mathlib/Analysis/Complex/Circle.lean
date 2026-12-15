@@ -142,16 +142,29 @@ theorem exp_add (x y : ℝ) : exp (x + y) = exp x * exp y :=
 
 /-- The map `fun t => exp (t * I)` from `ℝ` to the unit circle in `ℂ`,
 considered as a homomorphism of groups. -/
-@[simps]
+@[deprecated "Use `Circle.exp` directly, or `Real.probChar` for the additive character"
+  (since := "2026-12-10"), simps]
 def expHom : ℝ →+ Additive Circle where
   toFun := Additive.ofMul ∘ exp
   map_zero' := exp_zero
   map_add' := exp_add
 
-@[simp] lemma exp_sub (x y : ℝ) : exp (x - y) = exp x / exp y := expHom.map_sub x y
-@[simp] lemma exp_neg (x : ℝ) : exp (-x) = (exp x)⁻¹ := expHom.map_neg x
-lemma exp_nsmul (x : ℝ) (n : ℕ) : exp (n • x) = exp x ^ n := expHom.map_nsmul n x
-lemma exp_zsmul (x : ℝ) (z : ℤ) : exp (z • x) = exp x ^ z := expHom.map_zsmul z x
+@[simp] lemma exp_neg (x : ℝ) : exp (-x) = (exp x)⁻¹ := by
+  rw [eq_inv_iff_mul_eq_one, ← exp_add, neg_add_cancel, exp_zero]
+
+@[simp] lemma exp_sub (x y : ℝ) : exp (x - y) = exp x / exp y := by
+  rw [sub_eq_add_neg, exp_add, exp_neg, div_eq_mul_inv]
+
+lemma exp_nsmul (x : ℝ) (n : ℕ) : exp (n • x) = exp x ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [succ_nsmul, exp_add, ih, pow_succ]
+
+lemma exp_zsmul (x : ℝ) (z : ℤ) : exp (z • x) = exp x ^ z := by
+  cases z with
+  | ofNat n => rw [Int.ofNat_eq_natCast, natCast_zsmul, exp_nsmul, zpow_natCast]
+  | negSucc n => rw [negSucc_zsmul, exp_neg, exp_nsmul, zpow_negSucc]
+
 @[simp] lemma exp_natCast_mul (x : ℝ) (n : ℕ) : exp (n * x) = exp x ^ n := by
   rw [← nsmul_eq_mul, exp_nsmul]
 @[simp] lemma exp_intCast_mul (x : ℝ) (z : ℤ) : exp (z * x) = exp x ^ z := by

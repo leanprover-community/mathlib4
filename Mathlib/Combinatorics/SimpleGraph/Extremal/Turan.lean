@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 public import Mathlib.Order.Partition.Equipartition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Turán's theorem
 
@@ -39,7 +42,7 @@ the property through `turanGraph n r` using the isomorphism provided by the forw
 
 ## References
 
-* https://en.wikipedia.org/wiki/Turán%27s_theorem
+* {url}`https://en.wikipedia.org/wiki/Turán%27s_theorem`
 -/
 
 @[expose] public section

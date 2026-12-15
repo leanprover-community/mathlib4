@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Localization.Submodule
 
 import Mathlib.RingTheory.Localization.Integer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fractional ideals
 
@@ -51,7 +54,7 @@ making the localization a field.
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Fractional_ideal
+  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 

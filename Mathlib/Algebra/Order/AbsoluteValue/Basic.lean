@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute values
 
@@ -77,7 +80,7 @@ theorem coe_mk (f : R →ₙ* S) {h₁ h₂ h₃} : (AbsoluteValue.mk f h₁ h�
 theorem ext ⦃f g : AbsoluteValue R S⦄ : (∀ x, f x = g x) → f = g :=
   DFunLike.ext _ _
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.apply (f : AbsoluteValue R S) : R → S :=
   f
 
@@ -264,6 +267,26 @@ lemma eq_on_nat_iff_eq_on_int {f g : AbsoluteValue R S} :
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg z <;> simp [h n]
 
 end OrderedCommRing
+
+section PosMulReflectLE
+
+variable [Semiring S] [PartialOrder S] [PosMulReflectLE S]
+
+instance [Ring R] [AddLeftMono S] : RingNormClass (AbsoluteValue R S) R S where
+  map_zero v := v.map_zero
+  map_neg_eq_map v a := by
+    by_cases ha : a = 0
+    · simp [ha]
+    rw [← mul_left_cancel_iff_of_pos (add_pos_of_pos_of_nonneg (v.pos ha) (v.nonneg (-a)))]
+    simp_rw [add_mul, ← map_mul, mul_neg, neg_mul, neg_neg, add_comm]
+  map_mul_le_mul v a b := (v.map_mul a b).le
+  eq_zero_of_map_eq_zero v := v.eq_zero.mp
+
+instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+  map_one v :=
+    v.map_one_of_isLeftRegular (fun _ _ ↦ (mul_left_cancel_iff_of_pos (v.pos one_ne_zero)).mp)
+
+end PosMulReflectLE
 
 section LinearOrderedRing
 
