@@ -28,8 +28,7 @@ on:
         type: string
         required: true
       publish_cache:
-        # On a successful build, publish this run's `.ltar` set as `cache-snapshot` and
-        # its import graph as `import-graph-dot`.
+        # On a successful build, publish this run's `.ltar` set as `cache-snapshot`.
         # Set by callers ONLY for the master-`push` build — the single producer.
         type: boolean
         required: false
@@ -46,44 +45,6 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
-  # Measure in parallel. Build still uses the pr pool for both predictions.
-  predict:
-    name: Predict PR runner
-    if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event_name == 'push' && github.ref_type == 'branch' &&
-       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
-    continue-on-error: true
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      runner: ${{ steps.predict.outputs.runner }}
-      modules: ${{ steps.predict.outputs.modules }}
-    steps:
-      - &checkout_local_actions
-        name: Checkout local actions
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.workflow_sha }}
-          fetch-depth: 1
-          sparse-checkout: .github/actions
-          path: workflow-actions
-          persist-credentials: false # no later step needs git credentials
-
-      - name: Get mathlib-ci
-        uses: ./workflow-actions/.github/actions/get-mathlib-ci
-
-      - name: Predict the build size
-        id: predict
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          HEAD_SHA: ${{ inputs.pr_branch_ref }}
-        run: timeout 20s python3 "${CI_SCRIPTS_DIR}/route/route_build.py"
-
   build:
     name: Build
     runs-on: ${{ inputs.runs_on }}
@@ -121,7 +82,14 @@ jobs:
         run: |
           # We just populate the env vars for this step to make them viewable in the logs
 
-      - *checkout_local_actions
+      - name: Checkout local actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false # no later step needs git credentials
 
       # Validate lake-manifest.json before setup downloads dependencies.
       # Check that dependencies use allowed repositories and references, with full commit hashes.
@@ -185,10 +153,32 @@ jobs:
 
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
+        id: cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
+
+      # Measure on the existing pr runner. Both Bors branches skip prediction.
+      - name: Predict PR runner
+        if: >-
+          steps.cache.outputs.changed_files != '' &&
+          (github.event_name == 'pull_request_target' ||
+           (github.event_name == 'push' && github.ref_type == 'branch' &&
+            github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying'))
+        continue-on-error: true
+        shell: bash
+        env:
+          CHANGED_FILES: ${{ steps.cache.outputs.changed_files }}
+        run: |
+          cd pr-branch
+          # Use the workflow's script and the trusted toolchain. Only parse PR headers.
+          prediction=$(timeout 10s landrun --rox /usr --rw /dev --rox /home/lean/.elan \
+            --rox /home/lean/actions-runner/_work --env PATH -- \
+            python3 -I ../workflow-actions/.github/actions/get-cache/predict.py \
+            "$TRUSTED_LEAN_PREFIX/bin/lean" <<< "$CHANGED_FILES")
+          echo "::notice::$prediction"
+          echo "$prediction" >> "$GITHUB_STEP_SUMMARY"
 
       - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
         id: mk_all
@@ -492,7 +482,14 @@ jobs:
       run: # setup-build-env creates the paths below that the runner image can lack.
         shell: landrun --rox /usr --ro /etc/timezone --rw /dev --rox /home/lean/.elan --rox /home/lean/actions-runner/_work --rox /home/lean/.cache/mathlib/ --rw pr-branch/.lake/ --env PATH --env HOME --env GITHUB_OUTPUT --env CI -- bash -euxo pipefail {0}
     steps:
-      - *checkout_local_actions
+      - name: Checkout local actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false # no later step needs git credentials
 
       # Shared self-hosted setup (see the action).
       - name: Set up build environment
@@ -1150,25 +1147,6 @@ jobs:
           python3 scripts/yaml_check.py docs/100.yaml docs/1000.yaml docs/overview.yaml docs/undergrad.yaml
           lake exe check-yaml
 
-      # Keep graph generation on the hosted runner, off the build and cache upload path.
-      # Only master supplies graphs. The predictor downloads just the graph.
-      - name: generate the import graph
-        id: graph
-        if: inputs.publish_cache
-        continue-on-error: true
-        run: |
-          lake exe graph "$RUNNER_TEMP/import_graph.dot"
-          [[ -f "$RUNNER_TEMP/import_graph.dot" && ! -L "$RUNNER_TEMP/import_graph.dot" ]]
-
-      - name: upload the import graph
-        if: steps.graph.outcome == 'success'
-        continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: import-graph-dot
-          path: ${{ runner.temp }}/import_graph.dot
-          retention-days: 90
-
       - name: wait for the declaration dump
         wait: dump
 
@@ -1195,7 +1173,6 @@ jobs:
           done
           ls -la -- "$DIR"
 
-      # Both decls-diff.yml and crossref-diff.yml use this artifact name.
       - name: upload the declaration dumps
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -1255,7 +1232,14 @@ jobs:
     needs: [style_lint, build, test_lint, post_steps]
     runs-on: ubuntu-latest
     steps:
-      - *checkout_local_actions
+      - name: Checkout local actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false # no later step needs git credentials
 
       - id: PR
         name: Find the PR
