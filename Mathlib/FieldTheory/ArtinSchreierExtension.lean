@@ -67,6 +67,21 @@ lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
   simpa using splits_X_pow_char_sub_X F p
 
+include p in
+lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra F K]
+    {a : F} {x : K} (hx : aeval x (artinSchreier a) = 0) :
+    ((artinSchreier a).map (algebraMap F K)).Splits := by
+  cases subsingleton_or_nontrivial K
+  · exact splits_of_subsingleton _
+  · rcases ‹ExpChar F p› with _ | hp
+    · simp [artinSchreier_def 1]
+    · have := Fact.mk hp
+      have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).mpr <| by
+        rw [← map_natCast (algebraMap F K), CharP.cast_eq_zero, map_zero]
+      rw [← eval_map_algebraMap] at hx
+      rw [map_artinSchreier p] at hx ⊢
+      exact splits_artinSchreier p hx
+
 variable [hp : Fact p.Prime]
 
 lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree p := by
@@ -82,12 +97,12 @@ lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
   (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
 include p in
-lemma Monic.artinSchreier (a : F) : (artinSchreier a).Monic :=
+lemma monic_artinSchreier (a : F) : (artinSchreier a).Monic :=
   (isMonicOfDegree_artinSchreier p ..).monic
 
 include p in
 lemma artinSchreier_ne_zero [Nontrivial F] (a : F) : artinSchreier a ≠ 0 :=
-  (Monic.artinSchreier p a).ne_zero
+  (monic_artinSchreier p a).ne_zero
 
 end ExpChar
 
@@ -103,20 +118,17 @@ lemma irreducible_artinSchreier [hp : Fact p.Prime]
     {a : F} (hr : (artinSchreier a).roots = 0) : Irreducible (artinSchreier a) := by
   have hdeg := natDegree_artinSchreier p a
   have h_nezero := artinSchreier_ne_zero p a
-  have ⟨b, hb_irr, hb_div⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.elim.pos)
-  refine (associated_of_dvd_of_natDegree_le hb_div h_nezero ?_).irreducible hb_irr
-  have hdeg1 : b.natDegree ≠ 1 := by
-    by_contra h
-    have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
-    grind [(mem_roots h_nezero).mpr (IsRoot.dvd hx hb_div)]
-  suffices b.natDegree ∣ (artinSchreier a).natDegree by simp_all [hp.out.dvd_iff_eq]
-  refine dvd_natDegree_of_monic_of_irreducible _ _ fun c hc_mon hc_irr hc_div ↦ ?_
-  have := Fact.mk hc_irr
-  have : ExpChar (AdjoinRoot c) p := (Algebra.expChar_iff F _ p).mp ‹ExpChar F p›
-  apply (AdjoinRoot.isAdjoinRootMonic _ hc_mon).finrank ▸ hb_irr.natDegree_dvd_finrank
-  rw [← Polynomial.map_dvd_map' (of c), map_artinSchreier p] at hb_div hc_div
-  exact (splits_artinSchreier p ((isRoot_root c).dvd hc_div)).of_dvd
-    (artinSchreier_ne_zero p _) hb_div
+  have ⟨b, hb_irr, hb_div⟩ := exists_irreducible_of_natDegree_pos (hdeg ▸ hp.out.pos)
+  have : b.natDegree ∣ p := by
+    refine hdeg ▸ dvd_natDegree_of_monic_of_irreducible _ _ fun c hcm hc hcf ↦ ?_
+    have := Fact.mk hc
+    have hx : aeval (root c) (artinSchreier a) = 0 := by rwa [aeval_eq, mk_eq_zero]
+    exact (AdjoinRoot.isAdjoinRootMonic c hcm).finrank ▸ hb_irr.natDegree_dvd_finrank
+      ((splits_map_artinSchreier p hx).of_dvd (map_ne_zero h_nezero) (map_dvd _ hb_div))
+  obtain h | h := (Nat.dvd_prime hp.out).mp this
+  · have ⟨x, hx⟩ := exists_root_of_natDegree_eq_one h
+    exact ((roots_eq_zero_iff_not_isRoot h_nezero).mp hr x (hx.dvd hb_div)).elim
+  · exact (associated_of_dvd_of_natDegree_le hb_div h_nezero (by lia)).irreducible hb_irr
 
 lemma irreducible_or_splits_artinSchreier (a : F) :
     Irreducible (artinSchreier a) ∨ Splits (artinSchreier a) := by
