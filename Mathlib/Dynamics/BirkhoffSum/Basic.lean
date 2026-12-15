@@ -124,6 +124,10 @@ theorem birkhoffSum_const (f : α → α) (a : M) {n : ℕ} :
     birkhoffSum f (fun _ ↦ a) n = n • fun _ ↦ a :=
   birkhoffSum_of_comp_eq rfl n
 
+theorem birkhoffSum_const_apply (f : α → α) (a : M) (n : ℕ) (x : α) :
+    birkhoffSum f (fun _ ↦ a) n x = n • a :=
+  (congrFun (birkhoffSum_const _ _)) _
+
 end AddCommMonoid
 
 section AddCommGroup

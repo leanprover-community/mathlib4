@@ -131,6 +131,18 @@ theorem birkhoffAverage_const (f : α → α) (a : M) {n : ℕ} (hn : (n : R) �
     birkhoffAverage R f (fun _ ↦ a) n = fun _ ↦ a :=
   birkhoffAverage_of_comp_eq _ rfl (mod_cast hn)
 
+theorem birkhoffAverage_const_apply (f : α → α) (a : M) {n : ℕ} (x : α)
+    (hn : (n : R) ≠ 0 := by positivity) : birkhoffAverage R f (fun _ ↦ a) n x = a :=
+  congrFun (birkhoffAverage_const R f a hn) x
+
+open Classical in
+theorem birkhoffAverage_const' (f : α → α) (a : M) (n : ℕ) :
+    birkhoffAverage R f (fun _ ↦ a) n = fun _ ↦ if (n : R) = 0 then 0 else a := by
+  by_cases h : (n : R) = 0
+  · ext
+    simp [h, birkhoffAverage]
+  simp [h, birkhoffAverage_const R f a h]
+
 end birkhoffAverage
 
 section AddCommGroup
