@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Elementwise
 public import Mathlib.CategoryTheory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category `Type`.
 
@@ -211,7 +214,8 @@ namespace Functor
 
 variable {J : Type u} [Category.{v} J]
 
-/-- The sections of a functor `F : J ⥤ Type` are
+/--
+The sections of a functor `F : J ⥤ Type` are
 the choices of a point `u j : F.obj j` for each `j`,
 such that `F.map f (u j) = u j'` for every morphism `f : j ⟶ j'`.
 

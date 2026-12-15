@@ -12,6 +12,9 @@ import Mathlib.CategoryTheory.Sites.PreservesSheafification
 import Mathlib.Topology.Sheaves.LocallySurjective
 import Mathlib.Topology.Sheaves.Skyscraper
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheafification of presheaves on topological spaces
 

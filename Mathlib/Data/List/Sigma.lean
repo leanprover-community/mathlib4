@@ -12,6 +12,9 @@ public import Mathlib.Data.Sigma.Basic
 import Mathlib.Data.List.Lookmap
 import Mathlib.Data.List.Pairwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Utilities for lists of sigmas
 
@@ -22,14 +25,14 @@ If `α : Type*` and `β : α → Type*`, then we regard `s : Sigma β` as having
 
 ## Main Definitions
 
-- `List.keys` extracts the list of keys.
-- `List.NodupKeys` determines if the store has duplicate keys.
-- `List.lookup`/`lookup_all` accesses the value(s) of a particular key.
-- `List.kreplace` replaces the first value with a given key by a given value.
-- `List.kerase` removes a value.
-- `List.kinsert` inserts a value.
-- `List.kunion` computes the union of two stores.
-- `List.kextract` returns a value with a given key and the rest of the values.
+* `List.keys` extracts the list of keys.
+* `List.NodupKeys` determines if the store has duplicate keys.
+* `List.lookup`/`lookup_all` accesses the value(s) of a particular key.
+* `List.kreplace` replaces the first value with a given key by a given value.
+* `List.kerase` removes a value.
+* `List.kinsert` inserts a value.
+* `List.kunion` computes the union of two stores.
+* `List.kextract` returns a value with a given key and the rest of the values.
 -/
 
 @[expose] public section
@@ -100,7 +103,7 @@ theorem nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} :
 
 theorem nodupKeys_middle {s : Sigma β} :
     (l₁ ++ s :: l₂).NodupKeys ↔ (s :: (l₁ ++ l₂)).NodupKeys := by
-  simp_all [NodupKeys, keys, nodup_middle]
+  simp [NodupKeys, keys, nodup_middle]
 
 theorem notMem_keys_of_nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} (h : NodupKeys (s :: l)) :
     s.1 ∉ l.keys := by grind

@@ -34,7 +34,7 @@ equipped with the order topology.
 
 ## References
 
-* [N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
+* [N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I][bourbaki1974] (this appendix does
   not seem to exist in the English translation)
 -/
 
@@ -49,10 +49,10 @@ variable {X E : Type*} [TopologicalSpace X] [HereditarilyLindelofSpace X] [Linea
 
 /-- If a function `s : X → E` can be written as the infimum of a family `𝓕` of upper semicontinuous
 functions then, assuming that `X` is hereditarily Lindelöf (for example, second countable),
-`s` can in fact be written as the infimum of some *countable* subfamily `𝓕'`.
+`s` can in fact be written as the infimum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X → E)}
@@ -86,10 +86,10 @@ theorem exists_countable_upperSemicontinuous_isGLB {s : X → E} {𝓕 : Set (X 
 
 /-- If a function `s : X → E` can be written as the supremum of a family `𝓕` of lower semicontinuous
 functions then, assuming that `X` is hereditarily Lindelöf (for example, second countable),
-`s` can in fact be written as the supremum of some *countable* subfamily `𝓕'`.
+`s` can in fact be written as the supremum of some _countable_ subfamily `𝓕'`.
 
 This is implication a) ⇒ b) in
-[N. Bourbaki, *Topologie Générale*, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
+[N. Bourbaki, _Topologie Générale_, Chapitre IX, Appendice I, Proposition 3][bourbaki1974]
 
 See the module docstring for a discussion of the assumptions on `E`. -/
 theorem exists_countable_lowerSemicontinuous_isLUB {s : X → E} {𝓕 : Set (X → E)}
