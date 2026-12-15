@@ -329,6 +329,11 @@ theorem smulLeftCLM_compL_smulLeftCLM {g₁ g₂ : E → ℝ} (hg₁ : ContDiff 
   ext1 T
   exact smulLeftCLM_smulLeftCLM_apply hg₁ hg₂ T
 
+theorem smulLeftCLM_smul {g : E → ℝ} (hg : ContDiff ℝ n g) (c : ℝ) :
+    smulLeftCLM Ω F n (c • g) = c • smulLeftCLM Ω F n g := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_smul hg]
+
 theorem smulLeftCLM_add {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
     smulLeftCLM Ω F n (g₁ + g₂) = smulLeftCLM Ω F n g₁ + smulLeftCLM Ω F n g₂ := by
   ext T f
