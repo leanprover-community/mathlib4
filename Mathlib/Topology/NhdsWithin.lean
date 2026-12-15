@@ -72,6 +72,11 @@ theorem eventually_mem_nhdsWithin_iff {x : α} {s t : Set α} :
     (∀ᶠ x' in 𝓝[s] x, t ∈ 𝓝[s] x') ↔ t ∈ 𝓝[s] x :=
   eventually_eventually_nhdsWithin
 
+@[simp]
+theorem nhdsWithin_bind_nhdsWithin {a : α} {s : Set α} :
+    ((𝓝[s] a).bind fun x => 𝓝[s] x) = 𝓝[s] a :=
+  Filter.ext fun _ ↦ eventually_mem_nhdsWithin_iff
+
 theorem nhdsWithin_eq (a : α) (s : Set α) :
     𝓝[s] a = ⨅ t ∈ { t : Set α | a ∈ t ∧ IsOpen t }, 𝓟 (t ∩ s) :=
   ((nhds_basis_opens a).inf_principal s).eq_biInf
