@@ -12,6 +12,9 @@ public import Mathlib.Topology.Category.TopCat.Opens
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gluing Topological spaces
 
@@ -64,21 +67,21 @@ open CategoryTheory.Limits
 namespace TopCat
 
 /-- A family of gluing data consists of
-1. An index type `J`
-2. An object `U i` for each `i : J`.
-3. An object `V i j` for each `i j : J`.
+* An index type `J`
+* An object `U i` for each `i : J`.
+* An object `V i j` for each `i j : J`.
   (Note that this is `J × J → TopCat` rather than `J → J → TopCat` to connect to the
   limits library easier.)
-4. An open embedding `f i j : V i j ⟶ U i` for each `i j : ι`.
-5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
+* An open embedding `f i j : V i j ⟶ U i` for each `i j : ι`.
+* A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
 such that
-6. `f i i` is an isomorphism.
-7. `t i i` is the identity.
-8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
-   (This merely means that `V i j ∩ V i k ⊆ t i j ⁻¹' (V j i ∩ V j k)`.)
-9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
+* `f i i` is an isomorphism.
+* `t i i` is the identity.
+* `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
+  `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+  (This merely means that `V i j ∩ V i k ⊆ t i j ⁻¹' (V j i ∩ V j k)`.)
+* `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the topological spaces `U i` together by identifying `V i j` with `V j i`, such
 that the `U i`'s are open subspaces of the glued space.
@@ -261,16 +264,16 @@ theorem ι_isOpenEmbedding (i : D.J) : IsOpenEmbedding (𝖣.ι i) :=
     D.open_image_open i ⟨U, h⟩
 
 /-- A family of gluing data consists of
-1. An index type `J`
-2. A bundled topological space `U i` for each `i : J`.
-3. An open set `V i j ⊆ U i` for each `i j : J`.
-4. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
+* An index type `J`
+* A bundled topological space `U i` for each `i : J`.
+* An open set `V i j ⊆ U i` for each `i j : J`.
+* A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
 such that
-6. `V i i = U i`.
-7. `t i i` is the identity.
-8. For each `x ∈ V i j ∩ V i k`, `t i j x ∈ V j k`.
-9. `t j k (t i j x) = t i k x`.
+* `V i i = U i`.
+* `t i i` is the identity.
+* For each `x ∈ V i j ∩ V i k`, `t i j x ∈ V j k`.
+* `t j k (t i j x) = t i k x`.
 
 We can then glue the topological spaces `U i` together by identifying `V i j` with `V j i`.
 -/

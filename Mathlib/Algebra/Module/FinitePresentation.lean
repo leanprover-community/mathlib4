@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.LeftExact
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Finiteness.Projective
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely Presented Modules
 
@@ -41,13 +44,13 @@ Also the instances finite + free => f.p. => finite are also provided
 ## TODO
 
 Suppose `S` is an `R`-algebra, `M` is an `S`-module. Then
-1. If `S` is f.p., then `M` is `R`-f.p. implies `M` is `S`-f.p.
-2. If `S` is both f.p. (as an algebra) and finite (as a module),
-   then `M` is `S`-fp implies that `M` is `R`-f.p.
-3. If `S` is f.p. as a module, then `S` is f.p. as an algebra.
+* If `S` is f.p., then `M` is `R`-f.p. implies `M` is `S`-f.p.
+* If `S` is both f.p. (as an algebra) and finite (as a module),
+  then `M` is `S`-fp implies that `M` is `R`-f.p.
+* If `S` is f.p. as a module, then `S` is f.p. as an algebra.
 
 In particular,
-4. `S` is f.p. as an `R`-module iff it is f.p. as an algebra and is finite as a module.
+* `S` is f.p. as an `R`-module iff it is f.p. as an algebra and is finite as a module.
 
 For finitely presented algebras, see `Algebra.FinitePresentation`
 in file `Mathlib/RingTheory/FinitePresentation.lean`.
