@@ -46,7 +46,7 @@ theorem hasProd_empty [IsEmpty β] : HasProd f 1 L := by
   convert hasProd_one
 
 @[to_additive (attr := nontriviality)]
-theorem HasProd.of_subsingleton_cod [Subsingleton α] (a := 1) : HasProd f a L := by
+theorem HasProd.of_subsingleton_cod [Subsingleton α] : HasProd f a L := by
   convert hasProd_one
 
 @[to_additive (attr := simp)]
@@ -59,7 +59,7 @@ theorem multipliable_empty [IsEmpty β] : Multipliable f L :=
 
 @[to_additive (attr := nontriviality)]
 theorem Multipliable.of_subsingleton_cod [Subsingleton α] : Multipliable f L :=
-  HasProd.of_subsingleton_cod.multipliable
+  HasProd.of_subsingleton_cod (a := 1) |>.multipliable
 
 /-- See `multipliable_congr_cofinite` for a version allowing the functions to
 disagree on a finite set. -/
