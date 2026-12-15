@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Cartan.AddLeaf
 public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Classification of finite Cartan matrices
 
@@ -27,7 +30,8 @@ Complete the classification.
 
 ## References
 
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972] §11.4
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
+  §11.4
 -/
 
 public section

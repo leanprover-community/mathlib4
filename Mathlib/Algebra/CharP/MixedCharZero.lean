@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.LocalRing.Defs
 
 import Mathlib.Algebra.CharP.LocalRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equal and mixed characteristic
 
@@ -58,7 +61,7 @@ equivalent conditions.
 
 ## TODO
 
-* Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section
