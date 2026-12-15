@@ -777,7 +777,7 @@ theorem mapMatrix_comp (f : β →ₐ[R] γ) (g : α →ₐ[R] β) :
   rfl
 
 @[simp] lemma toRingHom_mapMatrix (f : α →ₐ[R] β) :
-    (f.mapMatrix (m := m) : _ →+* Matrix m m β) = f.toRingHom.mapMatrix := rfl
+    (f.mapMatrix (m := m)).toRingHom = f.toRingHom.mapMatrix := rfl
 
 @[simp] lemma toNonUnitalAlgHom_mapMatrix (f : α →ₐ[R] β) :
     (f.mapMatrix (m := m) : _ →ₙₐ[R] Matrix m m β) = f.toNonUnitalAlgHom.mapMatrix := rfl
