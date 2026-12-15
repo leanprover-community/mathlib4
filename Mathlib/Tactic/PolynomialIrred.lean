@@ -9,6 +9,9 @@ public meta import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.PolynomialIrred.Rabin
 
+import Mathlib.Algebra.Polynomial.RingDivision
+import Mathlib.RingTheory.Coprime.Lemmas
+
 /-!
 # `polynomial_irred`
 
@@ -32,6 +35,14 @@ inductive Cert where
 /-- The search tries the primes below this bound. -/
 def rabinSearchBound : ℕ := 200
 
+theorem irreducible_ofCoeffList_of_length_eq_two {f : List ℤ} (hprim : coeffGcd f = 1)
+    (hlc : f.getD 1 0 ≠ 0) (hn : f.length = 2) : Irreducible (ofCoeffList f) := by
+  obtain ⟨b, a, rfl⟩ := List.length_eq_two.mp hn
+  have hab : IsCoprime a b := by
+    simpa [Int.isCoprime_iff_gcd_eq_one, coeffGcd, Int.gcd_eq_natAbs, Nat.gcd_comm] using hprim
+  simpa [ofCoeffList_cons, mul_comm, add_comm] using
+    irreducible_C_mul_X_add_C (by simpa using hlc) hab.isRelPrime
+
 /-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (or from the first Rabin
 cert found when `cert` is `none`, up to `rabinSearchBound`). -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
@@ -41,6 +52,11 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
   let hprim : Q(coeffGcd $l = 1) ←
     if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
     else throwError "the polynomial is not primitive"
+  if l.length == 2 then
+    -- A primitive polynomial of degree `1` is irreducible, so it needs no certificate.
+    have hn : Q(List.length $l = 2) := (q(Eq.refl 2) : Expr)
+    let hlc ← mkDecideProofQ q(List.getD $l 1 0 ≠ 0)
+    return q(irreducible_ofCoeffList_of_length_eq_two $hprim $hlc $hn)
   match cert with
   | some (.rabin p) => ofExcept (← proveRabin p l hprim)
   | none =>

@@ -79,10 +79,9 @@ theorem RabinInvariant.add_one (h : RabinInvariant p f n m g)
   · exact h.isCoprime j hj hjn
   · exact hc hjn
 
-theorem RabinInvariant.irreducible {f : List ℤ} {fp : List ℕ} (h : RabinInvariant p fp n n g)
+theorem RabinInvariant.irreducible {f : List ℤ} {fp : List ℕ} (h : RabinInvariant p fp n n [0, 1])
     (hp : p.Prime) (hprim : coeffGcd f = 1) (hf : f.map (·.natMod p) = fp)
-    (hlc : (f.getD n 0).natAbs % p ≠ 0) (hn : f.length = n + 1) (hn0 : n ≠ 0)
-    (hg : polyMod p fp g = polyMod p fp [0, 1]) :
+    (hlc : (f.getD n 0).natAbs % p ≠ 0) (hn : f.length = n + 1) (hn0 : n ≠ 0) :
     Irreducible (ofCoeffList f) := by
   have := Fact.mk hp
   have hnat : (ofCoeffList f).natDegree = n := by
@@ -99,7 +98,7 @@ theorem RabinInvariant.irreducible {f : List ℤ} {fp : List ℕ} (h : RabinInva
   rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, Nat.card_zmod,
     natDegree_map_of_leadingCoeff_ne_zero _ hlead, hnat, hmap]
   refine ⟨Nat.pos_of_ne_zero hn0, ?_, fun m hm hmn ↦ h.isCoprime m ?_ hm⟩
-  · rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, ← polyMod_X, h.pow_eq, hg, sub_self]
+  · rw [← Ideal.Quotient.eq_zero_iff_dvd, map_sub, map_pow, ← polyMod_X, h.pow_eq, sub_self]
   · exact (Nat.le_of_dvd (Nat.pos_of_ne_zero hn0) hm).lt_of_ne hmn
 
 end Mathlib.Tactic.PolynomialIrred
@@ -154,9 +153,9 @@ def RabinState.next? {p : ℕ} {fQ : Q(List ℕ)} {n : ℕ} (s : RabinState p fQ
   let ⟨g', hg⟩ := evalPow fp fQ g p
   return ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
-/-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least two
-coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives no
-certificate, and throws when `p` is not prime. -/
+/-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least
+three coefficients with a proof `hprim` that it is primitive. It returns the reason when `p` gives
+no certificate, and throws when `p` is not prime. -/
 def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     MetaM (Except MessageData Q(Irreducible (ofCoeffList $f))) := do
   let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
@@ -174,15 +173,15 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     let some s' := s.next? fp | return .error notIrreducible
     s := s'
   let ⟨_, g, h⟩ := s
-  have h : Q(RabinInvariant $p $fpQ $n $n $(g.lit)) := h
-  let x : CoeffListLit := ⟨[0, 1], q([0, 1])⟩
-  let some hg := proveEq? fp fpQ g x | return .error notIrreducible
+  -- The last power `g` is reduced modulo `f`, and so is `X` because `f` has degree at least `2`.
+  unless g.coeffs == [0, 1] do return .error notIrreducible
+  have h : Q(RabinInvariant $p $fpQ $n $n [0, 1]) := h
   have hf : Q(($fQ).map (·.natMod $p) = $fpQ) := (q(Eq.refl $fpQ) : Expr)
   let hlc ← mkDecideProofQ q((List.getD $fQ $n 0).natAbs % $p ≠ 0)
   have hn : Q(List.length $fQ = $n + 1) := (q(Eq.refl ($n + 1)) : Expr)
   let hn0 ← mkDecideProofQ q($n ≠ 0)
   have pf : Q(Irreducible (ofCoeffList $f)) :=
-    (q(($h).irreducible $hp $hprim $hf $hlc $hn $hn0 $hg) : Expr)
+    (q(($h).irreducible $hp $hprim $hf $hlc $hn $hn0) : Expr)
   return .ok pf
 
 end Mathlib.Tactic.PolynomialIrred

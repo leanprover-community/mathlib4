@@ -22,7 +22,7 @@ polynomial `f` stated as lists of coefficients. This is done by evaluating both 
 equation over `ℕ` at one large number for efficient kernel check (compared to checking
 the polynomial multiplication in the kernel which is `O(n²)`).
 
-`evalMul`, `evalPow` and `proveEq?` use it to prove products, powers and equations in `𝔽ₚ[X]/(f)`.
+`evalMul` and `evalPow` use it to prove products and powers in `𝔽ₚ[X]/(f)`.
 -/
 
 open Polynomial
@@ -49,9 +49,6 @@ noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℕ) : (ZMod p)[X] :=
   Ideal.Quotient.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
 variable {b p : ℕ} {f g h q r c : List ℕ}
-
-theorem polyMod_one : polyMod p f [1] = 1 := by
-  simp [polyMod, ofCoeffList_cons]
 
 theorem polyMod_X : polyMod p f [0, 1] = Ideal.Quotient.mk _ X := by
   simp [polyMod, ofCoeffList_cons]
@@ -150,15 +147,5 @@ partial def evalPow (g : CoeffListLit) (e : ℕ) :
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
       let ⟨w, hw⟩ := evalMul fp fQ z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
-
-/-- Proves that `g` is `r` in `𝔽ₚ[X]/(f)` (`none` when it is not), from the product `g * 1 = r`,
-where the coefficients of `r` are below `p`. -/
-def proveEq? (g r : CoeffListLit) :
-    Option Q(polyMod $p $fQ $(g.lit) = polyMod $p $fQ $(r.lit)) :=
-  let (quot, rem) := divMod (coeffAddSmul (-1) r.toZMod g.toZMod) fp
-  if rem.isEmpty then
-    let hmul := certifyMul fp fQ g ⟨[1], q([1])⟩ quot r
-    some q((mul_one _).symm.trans (polyMod_one ▸ $hmul))
-  else none
 
 end Mathlib.Tactic.PolynomialIrred

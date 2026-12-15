@@ -20,10 +20,9 @@ example : Irreducible (X ^ 5 - X - C 1 : ℤ[X]) := by
 example : Irreducible (X ^ 3 - 3 * X + -1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
 
--- Degree `1`, where the last power is a constant equal to `X` modulo `f` and there is no proper
--- divisor.
+-- Degree `1`, which needs no certificate.
 example : Irreducible (X + 3 : ℤ[X]) := by
-  polynomial_irred (cert := .rabin 2)
+  polynomial_irred
 
 /--
 error: unsupported term
