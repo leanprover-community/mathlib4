@@ -173,15 +173,16 @@ theorem wittStructureInt_rename {σ : Type*} (Φ : MvPolynomial idx ℤ) (f : id
 @[simp]
 theorem constantCoeff_wittStructureInt_zero (Φ : MvPolynomial idx ℤ) :
     constantCoeff (wittStructureInt p Φ 0) = constantCoeff Φ := by
-  rw [wittStructureInt, Fintype.sum_empty, constantCoeff_eq, AddMonoidAlgebra.coeff_ofCoeff,
-    Finsupp.mapRange_apply, ← constantCoeff_eq]
+  rw [wittStructureInt, Fintype.sum_empty, sub_zero, constantCoeff_eq,
+    AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange_apply, ← constantCoeff_eq,
+    ← RingHom.toIntAlgHom_apply, comp_aeval_apply]
   simp
 
 theorem constantCoeff_wittStructureInt (Φ : MvPolynomial idx ℤ) (h : constantCoeff Φ = 0) (n : ℕ) :
     constantCoeff (wittStructureInt p Φ n) = 0 := by
   induction n using Nat.strong_induction_on with | ind n ih
   rw [wittStructureInt, constantCoeff_eq, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange_apply,
-    ← constantCoeff_eq]
+    ← constantCoeff_eq, ← RingHom.toIntAlgHom_apply, map_sub, comp_aeval_apply]
   simp +contextual [h, ih, hp.out.ne_zero]
 
 theorem vars_wittStructureInt (Φ : MvPolynomial idx ℤ) (n : ℕ) :
