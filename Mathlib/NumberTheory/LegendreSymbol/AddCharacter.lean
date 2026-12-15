@@ -215,11 +215,11 @@ additive character on `ZMod p`, where `p` is the characteristic of `F`. -/
 noncomputable def FiniteField.primitiveChar (F F' : Type*) [Field F] [Finite F] [Field F']
     (h : ringChar F' ≠ ringChar F) : PrimitiveAddChar F F' := by
   let p := ringChar F
-  have := ringChar.charP F
+  haveI := ringChar.charP F
+  haveI := ringChar.charP F'
   haveI hp : Fact p.Prime := ⟨CharP.char_is_prime F _⟩
   let pp := p.toPNat hp.out.pos
   have hp₂ : ¬ringChar F' ∣ p := by
-    have := ringChar.charP F'
     rcases CharP.char_is_prime_or_zero F' (ringChar F') with hq | hq
     · exact mt (Nat.Prime.dvd_iff_eq hp.out (Nat.Prime.ne_one hq)).mp h.symm
     · rw [hq]
@@ -233,6 +233,7 @@ noncomputable def FiniteField.primitiveChar (F F' : Type*) [Field F] [Finite F] 
     exact ne_one_iff.2
       ⟨a, fun hf => ha <| (ψ.prim.zmod_char_eq_one_iff pp <| Algebra.trace (ZMod p) F a).mp hf⟩
   exact ⟨ψ.n, ψ', IsPrimitive.of_ne_one hψ'⟩
+
 /-!
 ### The sum of all character values
 -/
