@@ -167,8 +167,8 @@ lemma toKPresheafObj_ι_desc {K : Compacts X}
 neighbourhood of `K`, and `F`a presheaf over `X`.
 
 Then `ιToKPresheafObjRc U` corresponds to the canonical map from `F.obj (op U.val)` to
-`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that `U` is relatively compact.
--/
+`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that `U` is relatively
+compact. -/
 abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
