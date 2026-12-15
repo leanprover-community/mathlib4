@@ -85,7 +85,7 @@ theorem Polynomial.lift_of_splits {F K L : Type*} [Field F] [Field K] [Field L] 
     let := (f : Ks →+* L).toAlgebra
     have H5 : IsIntegral Ks a := H1.tower_top
     have H6 : ((minpoly Ks a).map (algebraMap Ks L)).Splits := by
-      refine Splits.of_dvd H2 (map_ne_zero (minpoly.ne_zero H1)) ?_
+      refine H2.dvd (map_ne_zero (minpoly.ne_zero H1)) ?_
       rw [IsScalarTower.algebraMap_eq F Ks L, ← map_map, map_dvd_map']
       exact minpoly.dvd_map_of_isScalarTower F Ks a
     obtain ⟨y, hy⟩ := H6.exists_eval_eq_zero (by simp [(minpoly.degree_pos H5).ne'])
@@ -146,9 +146,9 @@ variable [Algebra K M] [IsScalarTower R K M] {x : M}
 /-- The `RingHom` version of `IsIntegral.minpoly_splits_tower_top`. -/
 theorem IsIntegral.minpoly_splits_tower_top' (int : IsIntegral R x) {f : K →+* L}
     (h : Splits ((minpoly R x).map (f.comp <| algebraMap R K))) :
-    Splits ((minpoly K x).map f) :=
-  Splits.of_dvd h (map_monic_ne_zero (minpoly.monic int))
-    (by rw [← map_map, map_dvd_map']; exact minpoly.dvd_map_of_isScalarTower R K x)
+    Splits ((minpoly K x).map f) := h.dvd (map_monic_ne_zero (minpoly.monic int)) <| by
+  rw [← map_map, map_dvd_map']
+  exact minpoly.dvd_map_of_isScalarTower R K x
 
 theorem IsIntegral.minpoly_splits_tower_top [Algebra K L] [Algebra R L] [IsScalarTower R K L]
     (int : IsIntegral R x) (h : Splits ((minpoly R x).map (algebraMap R L))) :

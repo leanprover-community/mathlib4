@@ -134,8 +134,7 @@ instance of_completeSpace [Algebra.IsAlgebraic K L] : IsKrasner K L where
     suffices this : iL x ∈ K⟮iL y⟯ by
       simpa [← Set.image_singleton, ← IntermediateField.adjoin_map] using! this
     refine IsKrasner.krasner ((xsep.map _ iL.injective).of_dvd dvd_rfl) ?_ (yint.map iL) ?_
-    · exact Polynomial.Splits.of_dvd (sp.of_isScalarTower C)
-        (Polynomial.map_ne_zero (minpoly.ne_zero xsep.isIntegral))
+    · exact (sp.of_isScalarTower C).dvd (Polynomial.map_ne_zero (minpoly.ne_zero xsep.isIntegral))
         (Polynomial.map_dvd _ (by simpa using! minpoly.dvd_map_of_isScalarTower' K K C x))
     · intros xC' hx' hne
       have : xC' ∈ (minpoly K x).rootSet C := by
