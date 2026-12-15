@@ -106,6 +106,12 @@ protected theorem piMap {ι} [Fintype ι] {α β : ι → Type*} [∀ i, PseudoE
     Isometry (Pi.map f) := fun x y => by
   simp only [edist_pi_def, (hf _).edist_eq, Pi.map_apply]
 
+theorem _root_.isometry_swap {ι κ : Type*} [Fintype ι] [Fintype κ] {α : ι → κ → Type*}
+    [∀ i j, PseudoEMetricSpace (α i j)] :
+    Isometry (Function.swap : (∀ i j, α i j) → ∀ j i, α i j) := fun f g ↦ by
+  simp only [edist_pi_def, Function.swap]
+  exact Finset.sup_comm _ _ _
+
 protected lemma single [Fintype ι] [DecidableEq ι] {E : ι → Type*} [∀ i, PseudoEMetricSpace (E i)]
     [∀ i, Zero (E i)] (i : ι) :
     Isometry (Pi.single (M := E) i) := by
