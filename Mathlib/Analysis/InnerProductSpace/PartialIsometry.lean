@@ -261,6 +261,13 @@ theorem isPartialIsometry_iff_self_comp_adjoint_comp_self :
     T.IsPartialIsometry ↔ T ∘L T† ∘L T = T :=
   ⟨IsPartialIsometry.self_comp_adjoint_comp_self, IsPartialIsometry.of_self_comp_adjoint_comp_self⟩
 
+/-- Between Hilbert spaces, a symmetric operator `T` is a partial isometry if and only if
+`T ∘L T ∘L T = T`. -/
+theorem _root_.LinearMap.IsSymmetric.isPartialIsometry_iff_self_comp_self_comp_self
+    {T : E →L[𝕜] E} (hS : (T : E →ₗ[𝕜] E).IsSymmetric) :
+    T.IsPartialIsometry ↔ T ∘L T ∘L T = T := by
+  rw [isPartialIsometry_iff_self_comp_adjoint_comp_self, hS.isSelfAdjoint.adjoint_eq]
+
 @[simp]
 theorem isPartialIsometry_adjoint_iff : T†.IsPartialIsometry ↔ T.IsPartialIsometry :=
   ⟨fun hT ↦ by simpa using hT.adjoint, .adjoint⟩
