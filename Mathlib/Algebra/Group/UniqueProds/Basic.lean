@@ -33,7 +33,7 @@ However, the order is just a convenience and is not part of the `UniqueProds/Sum
 
 Here you can see several examples of Types that have `UniqueSums/Prods`
 (`inferInstance` uses `Covariant.to_uniqueProds_left` and `Covariant.to_uniqueSums_left`).
-```
+```code lean
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.PNat.Basic

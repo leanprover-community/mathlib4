@@ -19,7 +19,7 @@ for defining inductive and coinductive types, their quotients and nesting.
 The idea is based on building ever larger functors. For instance, we can define
 a list using a shape functor:
 
-```
+```code lean
 inductive ListShape (a b : Type)
   | nil : ListShape
   | cons : a -> b -> ListShape
@@ -29,20 +29,20 @@ This shape can itself be decomposed as a sum of products which are themselves
 QPFs. It follows that the shape is a QPF and we can take its fixed point
 and create the list itself:
 
-```
+```code lean
 def List (a : Type) := fix ListShape a -- not the actual notation
 ```
 
 We can continue and define the quotient on permutation of lists and create
 the multiset type:
 
-```
+```code lean
 def Multiset (a : Type) := QPF.quot List.perm List a -- not the actual notion
 ```
 
 And `Multiset` is also a QPF. We can then create a novel data type (for Lean):
 
-```
+```code lean
 inductive Tree (a : Type)
   | node : a -> Multiset Tree -> Tree
 ```
@@ -51,7 +51,7 @@ An unordered tree. This is currently not supported by Lean because it nests
 an inductive type inside of a quotient. We can go further and define
 unordered, possibly infinite trees:
 
-```
+```code lean
 coinductive Tree' (a : Type)
 | node : a -> Multiset Tree' -> Tree'
 ```

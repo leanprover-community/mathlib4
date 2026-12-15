@@ -92,7 +92,7 @@ The latter have precedence levels `70` and `65` respectively,
 and we therefore choose the level `67`.
 
 In practice, this means that parentheses should be placed as follows:
-```
+```code lean
 ∑ k ∈ K, (a k + b k) = ∑ k ∈ K, a k + ∑ k ∈ K, b k →
   ∏ k ∈ K, a k * b k = (∏ k ∈ K, a k) * (∏ k ∈ K, b k)
 ```

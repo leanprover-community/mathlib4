@@ -71,7 +71,7 @@ process gives the "correct" list of binders.
 
 Structures tagged with the `variable_alias` attribute can serve as aliases for a collection
 of typeclasses. For example, given
-```
+```code lean
 @[variable_alias]
 structure VectorSpace (k V : Type*) [Field k] [AddCommGroup V] [Module k V]
 ```

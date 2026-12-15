@@ -56,13 +56,13 @@ To do so, we will need to introduce a pair of quantifiers
 
 So how do we write this in terms of filters? Well, the initial definition of the derivative is
 
-```
+```code lean
 tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
 There are two ways we might introduce `n`. We could do:
 
-```
+```code lean
 ∀ᶠ (n : ℕ) in atTop, Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
@@ -70,7 +70,7 @@ but this is equivalent to the quantifier order `∃ N, ∀ n ≥ N, ∀ ε > 0, 
 which _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is _not_ equivalent to it. On the other hand, we might
 try
 
-```
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop ×ˢ 𝓝 x) (𝓝 0)
 ```
 
@@ -80,7 +80,7 @@ again _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is not equivalent to it.
 So to get the quantifier order we want, we need to introduce a new filter construction, which we
 call a "curried filter"
 
-```
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop.curry (𝓝 x)) (𝓝 0)
 ```
 

@@ -80,7 +80,7 @@ def Mcongr {α : TypeVec n} (x y : q.P.M α) : Prop :=
 /-- Greatest fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, fix F is a binary functor such that
 
-```
+```code lean
 Cofix F a b = F a b (Cofix F a b)
 ```
 -/

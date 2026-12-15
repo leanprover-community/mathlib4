@@ -74,14 +74,14 @@ This no longer seems to be an issue, so that such instances can be defined direc
 
 Any lemma doing "ring equation rewriting" with polynomial functions should be tagged
 `@[ghost_simps]`, e.g.
-```
+```code lean
 @[ghost_simps]
 lemma bind₁_frobeniusPoly_wittPolynomial (n : ℕ) :
     bind₁ (frobeniusPoly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
 ```
 
 Proofs of identities between polynomial functions will often follow the pattern
-```
+```code lean
   ghost_calc _
   <minor preprocessing>
   ghost_simp
@@ -408,7 +408,7 @@ macro_rules
 
 /-- `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like
-```
+```code lean
 ∀ (x y : 𝕎 R), verschiebung (x * frobenius y) = verschiebung x * y
 ```
 you can

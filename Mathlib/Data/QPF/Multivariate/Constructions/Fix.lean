@@ -163,7 +163,7 @@ attribute [local instance] wSetoid
 /-- Least fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, `Fix F` is a binary functor such that
 
-```
+```code lean
 Fix F a b = F a b (Fix F a b)
 ```
 -/

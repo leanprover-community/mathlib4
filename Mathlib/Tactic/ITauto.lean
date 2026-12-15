@@ -722,7 +722,7 @@ propositional logic: it will solve any goal that is provable in this logic.
   it should be used sparingly.
 
 Example:
-```
+```code lean
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 -/
