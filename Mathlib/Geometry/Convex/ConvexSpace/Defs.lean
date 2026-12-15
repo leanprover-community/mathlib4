@@ -271,6 +271,14 @@ lemma mem_range_map_iff
       simp only [hm, ← Finsupp.notMem_support_iff] at hy
       exact hy z.prop
 
+/-- Injective maps of index types correspond to injective maps of standard simplices. -/
+@[simp]
+lemma map_injective_iff {f : X → Y} : (StdSimplex.map (R := R) f).Injective ↔ f.Injective where
+  mp hf x y hxy := by
+    have h : single x = single y := hf <| ext <| by simp [map, Finsupp.mapDomain_single, hxy]
+    exact Finsupp.single_left_injective one_ne_zero congr(weights $h)
+  mpr hf _ _ h := ext <| Finsupp.mapDomain_injective hf congr(weights $h)
+
 section
 
 variable {R' : Type*} [Ring R'] [PartialOrder R'] [IsStrictOrderedRing R']
