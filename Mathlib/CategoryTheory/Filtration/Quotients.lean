@@ -125,28 +125,37 @@ namespace Filtration
 variable [HasZeroMorphisms C] [HasCokernels C] {X : C}
   (F : Filtration X I)
 
+/-- If `F : Filtration X I`, this is the functor `I ⥤ C` which sends `i : I`
+to the cokernel of `F.ι.app i : F.obj i ⟶ X`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def cokernelιAppFunctor : I ⥤ C where
   obj i := cokernel (F.ι.app i)
   map f := cokernel.map _ _ (F.diagram.map f) (𝟙 X) (by simp)
 
+/-- If `F : Filtration X I`, this is the functor `Arrow I ⥤ C` which sends
+a map `f : i ⟶ j` to the cokernel of `F.diagram.map f`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def cokernelDiagramMapArrowFunctor : Arrow I ⥤ C where
-  obj j := cokernel (F.diagram.map j.hom)
-  map f := cokernel.map _ _ (F.diagram.map f.left) (F.diagram.map f.right)
-    (by simp only [← Functor.map_comp, f.w])
+  obj f := cokernel (F.diagram.map f.hom)
+  map g := cokernel.map _ _ (F.diagram.map g.left) (F.diagram.map g.right)
+    (by simp only [← Functor.map_comp, g.w])
 
--- special case of `cokernelDiagramMapArrowFunctor`
+/-- If `F : Filtration X I` and `i : I`, this is the functor `Over I ⥤ C` which
+sends a map `f : j ⟶ i` to the cokernel of `F.diagram.map f`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def cokernelDiagramMapFunctor (i : I) : Over i ⥤ C where
   obj j := cokernel (F.diagram.map j.hom)
   map f := cokernel.map _ _ (F.diagram.map f.left) (𝟙 _) (by simp [← f.w, -Over.w])
 
+/-- If `F : Filtration X I`, this is the cone for `F.cokernelιAppFunctor`
+with point `X`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def coneCokernelιAppFunctor : Cone F.cokernelιAppFunctor where
   pt := X
   π.app _ := cokernel.π _
 
+/-- If `F : Filtration X I` and `i : I`, this is the cone for
+`F.cokernelDiagramMapFunctor i` with point `F.obj i`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def coneCokernelDiagramMapFunctor (i : I) :
     Cone (F.cokernelDiagramMapFunctor i) where
