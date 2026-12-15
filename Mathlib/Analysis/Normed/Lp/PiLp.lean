@@ -10,6 +10,9 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `L^p` distance on finite products of metric spaces
 
@@ -17,10 +20,8 @@ Given finitely many metric spaces, one can put the max distance on their product
 a whole family of natural distances, indexed by a parameter `p : ℝ≥0∞`, that also induce
 the product topology. We define them in this file. For `0 < p < ∞`, the distance on `Π i, α i`
 is given by
-$$
-d(x, y) = \left(\sum d(x_i, y_i)^p\right)^{1/p}.
-$$,
-whereas for `p = 0` it is the cardinality of the set ${i | d (x_i, y_i) ≠ 0}$. For `p = ∞` the
+$$`  d(x, y) = \left(\sum d(x_i, y_i)^p\right)^{1/p}.  `,
+whereas for `p = 0` it is the cardinality of the set $`{i | d (x_i, y_i) ≠ 0}`. For `p = ∞` the
 distance is the supremum of the distances.
 
 We give instances of this construction for emetric spaces, metric spaces, normed groups and normed
@@ -41,18 +42,14 @@ If you wish to endow a type synonym of `Π i, α i` with the `L^p` distance, you
 We only deal with the `L^p` distance on a product of finitely many metric spaces, which may be
 distinct. A closely related construction is `lp`, the `L^p` norm on a product of (possibly
 infinitely many) normed spaces, where the norm is
-$$
-\left(\sum ‖f (x)‖^p \right)^{1/p}.
-$$
+$$`  \left(\sum ‖f (x)‖^p \right)^{1/p}.  `
 However, the topology induced by this construction is not the product topology, and some functions
 have infinite `L^p` norm. These subtleties are not present in the case of finitely many metric
 spaces, hence it is worth devoting a file to this specific case which is particularly well behaved.
 
 Another related construction is `MeasureTheory.Lp`, the `L^p` norm on the space of functions from
 a measure space to a normed space, where the norm is
-$$
-\left(\int ‖f (x)‖^p dμ\right)^{1/p}.
-$$
+$$`  \left(\int ‖f (x)‖^p dμ\right)^{1/p}.  `
 This has all the same subtleties as `lp`, and the further subtlety that this only
 defines a seminorm (as almost everywhere zero functions have zero `L^p` norm).
 The construction `PiLp` corresponds to the special case of `MeasureTheory.Lp` in which the basis
@@ -374,7 +371,7 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note [forgetful inheritance]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
@@ -437,7 +434,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev pseudoMetricAux : PseudoMetricSpace (PiLp p α) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
     (fun f g => by
