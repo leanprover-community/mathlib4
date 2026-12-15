@@ -168,6 +168,7 @@ theorem range_eq_top_of_isPurelyInseparable
     infer_instance
   rw [← top_le_iff]
   intro x _
+  have := ringExpChar.expChar K
   obtain ⟨n, hn⟩ := IsPurelyInseparable.pow_mem K (ringExpChar K) x
   have : ExpChar (L ⊗[K] L) (ringExpChar K) := by
     refine expChar_of_injective_ringHom (algebraMap K _).injective (ringExpChar K)

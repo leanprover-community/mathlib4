@@ -60,7 +60,9 @@ exists a natural number `n` such that `x ^ (ringExpChar F) ^ n` is contained in 
 subextension of `E / F` (`le_perfectClosure_iff`). -/
 @[stacks 09HH]
 def perfectClosure : IntermediateField F E where
-  __ := have := expChar_of_injective_algebraMap (algebraMap F E).injective (ringExpChar F)
+  __ :=
+    have := ringExpChar.expChar F
+    have := expChar_of_injective_algebraMap (algebraMap F E).injective (ringExpChar F)
     Subalgebra.perfectClosure F E (ringExpChar F)
   inv_mem' := by
     rintro x ⟨n, hx⟩
@@ -80,12 +82,14 @@ theorem mem_perfectClosure_iff_pow_mem (q : ℕ) [ExpChar F q] {x : E} :
 has separable degree one. -/
 theorem mem_perfectClosure_iff_natSepDegree_eq_one {x : E} :
     x ∈ perfectClosure F E ↔ (minpoly F x).natSepDegree = 1 := by
+  have := ringExpChar.expChar F
   rw [mem_perfectClosure_iff, minpoly.natSepDegree_eq_one_iff_pow_mem (ringExpChar F)]
 
 /-- A field extension `E / F` is purely inseparable if and only if the relative perfect closure of
 `F` in `E` is equal to `E`. -/
 theorem isPurelyInseparable_iff_perfectClosure_eq_top :
     IsPurelyInseparable F E ↔ perfectClosure F E = ⊤ := by
+  have := ringExpChar.expChar F
   rw [isPurelyInseparable_iff_pow_mem F (ringExpChar F)]
   exact ⟨fun H ↦ top_unique fun x _ ↦ H x, fun H _ ↦ H.ge trivial⟩
 
@@ -93,6 +97,7 @@ variable (F E)
 
 /-- The relative perfect closure of `F` in `E` is purely inseparable over `F`. -/
 instance perfectClosure.isPurelyInseparable : IsPurelyInseparable F (perfectClosure F E) := by
+  have := ringExpChar.expChar F
   rw [isPurelyInseparable_iff_pow_mem F (ringExpChar F)]
   exact fun ⟨_, n, y, h⟩ ↦ ⟨n, y, (algebraMap _ E).injective h⟩
 
@@ -111,6 +116,7 @@ theorem perfectClosure.eq_bot_of_isSeparable [Algebra.IsSeparable F E] : perfect
 if it is purely inseparable over `F`. -/
 theorem le_perfectClosure (L : IntermediateField F E) [h : IsPurelyInseparable F L] :
     L ≤ perfectClosure F E := by
+  have := ringExpChar.expChar F
   rw [isPurelyInseparable_iff_pow_mem F (ringExpChar F)] at h
   intro x hx
   obtain ⟨n, y, hy⟩ := h ⟨x, hx⟩
@@ -120,6 +126,7 @@ theorem le_perfectClosure (L : IntermediateField F E) [h : IsPurelyInseparable F
 if and only if it is purely inseparable over `F`. -/
 theorem le_perfectClosure_iff (L : IntermediateField F E) :
     L ≤ perfectClosure F E ↔ IsPurelyInseparable F L := by
+  have := ringExpChar.expChar F
   refine ⟨fun h ↦ (isPurelyInseparable_iff_pow_mem F (ringExpChar F)).2 fun x ↦ ?_,
     fun _ ↦ le_perfectClosure F E L⟩
   obtain ⟨n, y, hy⟩ := h x.property
@@ -190,7 +197,8 @@ instance perfectClosure.perfectRing (p : ℕ) [ExpChar E p]
 /-- If `E` is a perfect field, then the (relative) perfect closure
 `perfectClosure F E` is perfect. -/
 instance perfectClosure.perfectField [PerfectField E] : PerfectField (perfectClosure F E) :=
-  PerfectRing.toPerfectField _ (ringExpChar E)
+  have := ringExpChar.expChar E
+  PerfectRing.toPerfectField _ _
 
 end perfectClosure
 
@@ -410,15 +418,15 @@ end
 
 theorem perfectField_of_perfectClosure_eq_bot [h : PerfectField E] (eq : perfectClosure F E = ⊥) :
     PerfectField F := by
-  let p := ringExpChar F
-  have := expChar_of_injective_algebraMap (algebraMap F E).injective p
-  have := PerfectRing.ofSurjective F p fun x ↦ by
-    obtain ⟨y, h⟩ := surjective_frobenius E p (algebraMap F E x)
-    have : y ∈ perfectClosure F E := ⟨1, x, by rw [← h, pow_one, frobenius_def, ringExpChar.eq F p]⟩
+  have := ringExpChar.expChar F
+  have := expChar_of_injective_algebraMap (algebraMap F E).injective _
+  have := PerfectRing.ofSurjective F _ fun x ↦ by
+    obtain ⟨y, h⟩ := surjective_frobenius E _ (algebraMap F E x)
+    have : y ∈ perfectClosure F E := ⟨1, x, by rw [← h, pow_one, frobenius_def, ringExpChar.eq F _]⟩
     obtain ⟨z, rfl⟩ := eq ▸ this
     simp only [Algebra.ofId] at h
     exact ⟨z, (algebraMap F E).injective (by rw [RingHom.map_frobenius]; rw [h])⟩
-  exact PerfectRing.toPerfectField F p
+  exact PerfectRing.toPerfectField F _
 
 /-- If `E / F` is a separable extension, `E` is perfect, then `F` is also perfect. -/
 theorem perfectField_of_isSeparable_of_perfectField_top [Algebra.IsSeparable F E] [PerfectField E] :

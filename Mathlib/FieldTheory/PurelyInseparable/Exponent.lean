@@ -98,6 +98,7 @@ variable [Field K] [Ring L] [IsDomain L] [Algebra K L]
 
 instance [HasExponent K L] : IsPurelyInseparable K L :=
   let ⟨n, h⟩ := ‹HasExponent K L›.has_exponent
+  have := ringExpChar.expChar K
   (isPurelyInseparable_iff_pow_mem K (ringExpChar K)).mpr fun x ↦ ⟨n, h x⟩
 
 end IsDomain
@@ -113,6 +114,7 @@ open scoped Classical in
 /-- The exponent of an element `a ∈ L` of a purely inseparable field extension `L / K`
 is the smallest natural number `e` such that `a ^ ringExpChar K ^ e ∈ K`. -/
 noncomputable def elemExponent (a : L) : ℕ :=
+  have := ringExpChar.expChar K
   Nat.find <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 variable {K} in
@@ -133,11 +135,13 @@ open scoped Classical in
 `a ^ ringExpChar K ^ elemExponent K a = algebraMap K L y`.
 See `IsPurelyInseparable.algebraMap_elemReduct_eq`. -/
 noncomputable def elemReduct (a : L) : K :=
+  have := ringExpChar.expChar K
   Classical.choose <| Nat.find_spec <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 theorem minpoly_eq (a : L) :
     minpoly K a = X ^ ringExpChar K ^ elemExponent K a - C (elemReduct K a) := by
   classical
+  have := ringExpChar.expChar K
   exact Classical.choose_spec <| Nat.find_spec <| minpoly_eq_X_pow_sub_C K (ringExpChar K) a
 
 /-- Version of `minpoly_eq` using `ExpChar`. -/
@@ -178,6 +182,7 @@ theorem elemExponent_def' (p : ℕ) [ExpChar K p] (a : L) :
 variable {K} in
 theorem elemExponent_le_of_pow_mem {a : L} {n : ℕ}
     (h : a ^ ringExpChar K ^ n ∈ (algebraMap K L).range) : elemExponent K a ≤ n := by
+  have := ringExpChar.expChar K
   let ⟨p, _⟩ := ExpChar.exists K
   rcases ‹ExpChar K p› with _ | ⟨hp⟩
   · exact elemExponent_eq_zero_of_charZero K a ▸ Nat.zero_le _

@@ -39,7 +39,9 @@ def AdjoinPthRoots := k
 noncomputable instance : Field (AdjoinPthRoots k) := inferInstanceAs (Field k)
 
 @[no_expose]
-noncomputable instance : Algebra k (AdjoinPthRoots k) := (frobenius k (ringExpChar k)).toAlgebra
+noncomputable instance : Algebra k (AdjoinPthRoots k) :=
+  have := ringExpChar.expChar k
+  (frobenius k (ringExpChar k)).toAlgebra
 
 instance (p : ℕ) [ExpChar k p] : ExpChar (AdjoinPthRoots k) p := inferInstanceAs (ExpChar k p)
 
