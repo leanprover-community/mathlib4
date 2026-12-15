@@ -58,10 +58,14 @@ example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
 example : Irreducible (2 * X + 2 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
-/-- error: `polynomial_irred` does not currently support constant polynomials -/
+-- A constant, which is irreducible when its absolute value is prime.
+example : Irreducible (-7 : ℤ[X]) := by
+  polynomial_irred
+
+/-- error: 1 is not prime -/
 #guard_msgs in
 example : Irreducible (1 : ℤ[X]) := by
-  polynomial_irred (cert := .rabin 2)
+  polynomial_irred
 
 -- Without a certificate, the search rejects `2` and succeeds at `3`.
 example : Irreducible (X ^ 2 + 1 : ℤ[X]) := by

@@ -11,6 +11,8 @@ public import Mathlib.Tactic.PolynomialIrred.Rabin
 
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.Coprime.Lemmas
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.RingTheory.Polynomial.Basic
 
 /-!
 # `polynomial_irred`
@@ -35,6 +37,13 @@ inductive Cert where
 /-- The search tries the primes below this bound. -/
 def rabinSearchBound : ℕ := 200
 
+theorem irreducible_ofCoeffList_of_length_le_one {f : List ℤ} (hp : (f.getD 0 0).natAbs.Prime)
+    (hn : f.length ≤ 1) : Irreducible (ofCoeffList f) := by
+  match f with
+  | [] => simp [Nat.not_prime_zero] at hp
+  | [a] =>
+    simpa [ofCoeffList_cons] using (prime_C_iff.mpr (Int.prime_iff_natAbs_prime.mpr hp)).irreducible
+
 theorem irreducible_ofCoeffList_of_length_eq_two {f : List ℤ} (hprim : coeffGcd f = 1)
     (hlc : f.getD 1 0 ≠ 0) (hn : f.length = 2) : Irreducible (ofCoeffList f) := by
   obtain ⟨b, a, rfl⟩ := List.length_eq_two.mp hn
@@ -47,8 +56,11 @@ theorem irreducible_ofCoeffList_of_length_eq_two {f : List ℤ} (hprim : coeffGc
 cert found when `cert` is `none`, up to `rabinSearchBound`). -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
-  unless 2 ≤ l.length do
-    throwError "`polynomial_irred` does not currently support constant polynomials"
+  if l.length ≤ 1 then
+    -- A constant is irreducible when its absolute value is prime.
+    let hp ← (Primality.provePrime (l.getD 0 0).natAbs).run' {}
+    let hn ← mkDecideProofQ q(List.length $l ≤ 1)
+    return q(irreducible_ofCoeffList_of_length_le_one $hp $hn)
   let hprim : Q(coeffGcd $l = 1) ←
     if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
     else throwError "the polynomial is not primitive"
