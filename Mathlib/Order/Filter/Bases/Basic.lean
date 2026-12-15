@@ -614,9 +614,17 @@ protected theorem HasBasis.biInf_mem [CompleteLattice β] {f : Set α → β} (h
       let ⟨i, hpi, hi⟩ := h.mem_iff.1 ht
       iInf₂_le_of_le i hpi (hf hi)
 
+protected theorem HasBasis.biSup_mem [CompleteLattice β] {f : Set α → β} (h : HasBasis l p s)
+    (hf : Antitone f) : ⨆ t ∈ l, f t = ⨆ (i) (_ : p i), f (s i) :=
+  h.biInf_mem hf.dual_right
+
 protected theorem HasBasis.biInter_mem {f : Set α → Set β} (h : HasBasis l p s) (hf : Monotone f) :
     ⋂ t ∈ l, f t = ⋂ (i) (_ : p i), f (s i) :=
   h.biInf_mem hf
+
+protected theorem HasBasis.biUnion_mem {f : Set α → Set β} (h : HasBasis l p s) (hf : Antitone f) :
+    ⋃ t ∈ l, f t = ⋃ (i) (_ : p i), f (s i) :=
+  h.biSup_mem hf
 
 protected theorem HasBasis.ker (h : HasBasis l p s) : l.ker = ⋂ (i) (_ : p i), s i :=
   sInter_eq_biInter.trans <| h.biInter_mem monotone_id
