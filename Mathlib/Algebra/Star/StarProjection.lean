@@ -44,6 +44,12 @@ lemma _root_.isStarProjection_iff' [Mul R] [Star R] :
     IsStarProjection p ↔ p * p = p ∧ star p = p :=
   isStarProjection_iff _
 
+@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [StarMul R] {x : R} :
+    IsStarProjection (star x) ↔ IsStarProjection x := by
+  simp [isStarProjection_iff, isIdempotentElem_iff, ← star_mul]
+
+protected alias ⟨_, star⟩ := isStarProjection_star_iff
+
 lemma _root_.isStarProjection_iff_star_mul_self_eq_self [Mul R] [StarMul R] :
     IsStarProjection p ↔ star p * p = p := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -164,11 +170,5 @@ theorem add_sub_mul_of_commute [NonUnitalRing R] [StarRing R]
   isIdempotentElem := hp.isIdempotentElem.add_sub_mul_of_commute hpq hq.isIdempotentElem
   isSelfAdjoint := .sub (hp.isSelfAdjoint.add hq.isSelfAdjoint)
     ((IsSelfAdjoint.commute_iff hp.isSelfAdjoint hq.isSelfAdjoint).mp hpq)
-
-@[simp] lemma _root_.isStarProjection_star_iff [Mul R] [StarMul R] {x : R} :
-    IsStarProjection (star x) ↔ IsStarProjection x := by
-  simp [isStarProjection_iff, isIdempotentElem_iff, ← star_mul]
-
-protected alias ⟨_, star⟩ := isStarProjection_star_iff
 
 end IsStarProjection
