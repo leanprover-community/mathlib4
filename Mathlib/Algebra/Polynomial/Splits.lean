@@ -134,6 +134,10 @@ theorem Splits.of_degree_le_one_of_monic {f : R[X]} (hf : f.degree ≤ 1) (h : M
 @[deprecated (since := "2026-06-06")]
 alias splits_of_degree_le_one_of_monic := Splits.of_degree_le_one_of_monic
 
+lemma splits_of_subsingleton [Subsingleton R] (q : Polynomial R) : q.Splits := by
+  rw [Subsingleton.elim q (C 0)]
+  exact Splits.C _
+
 end Semiring
 
 section CommSemiring
