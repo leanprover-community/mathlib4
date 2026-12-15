@@ -13,6 +13,9 @@ public import Batteries.Tactic.Exact
 public import Mathlib.Tactic.Core
 public import Mathlib.Tactic.GCongr.ForwardAttr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `gcongr` ("generalized congruence") tactic
 
@@ -221,7 +224,7 @@ def addGCongrLemmaEntry (m : GCongrLemmas) (l : GCongrLemma) : GCongrLemmas :=
     | none    => [l]
     | some es => insert l es
 where
-  /--- Insert a `GCongrLemma` in the correct place in a list of lemmas. -/
+  /-- Insert a `GCongrLemma` in the correct place in a list of lemmas. -/
   insert (l : GCongrLemma) : List GCongrLemma → List GCongrLemma
     | []     => [l]
     | l'::ls => if l'.prioLE l then l::l'::ls else l' :: insert l ls
