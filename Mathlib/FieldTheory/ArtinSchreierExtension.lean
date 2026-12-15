@@ -86,8 +86,7 @@ variable [hp : Fact p.Prime]
 
 lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
-  have : CharP F p := (expChar_prime_iff F Fact.out).mp inferInstance
-  have : Nontrivial F := CharP.nontrivial_of_char_ne_one h1.ne'
+  have := ExpChar.nontrivial F p
   rw [artinSchreier_def p]
   constructor
   · compute_degree <;> grind [one_ne_zero]
