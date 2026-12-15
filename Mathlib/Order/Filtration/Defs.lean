@@ -24,8 +24,6 @@ of a complete lattice `α` indexed by a preorder `ι`.
 
 An increasing (resp. decreasing) filtration comes with a field `lt` (resp. `gt`)
 to control definitional equalities of graded pieces.
-For example, `(F.shift n).gr i = F.gr (i + n)` holds by `rfl`
-(see `LinearAlgebra.Filtration.TensorProduct`).
 
 Most `DecFiltration` API is auto-generated from `IncFiltration` via
 `@[to_dual (dont_translate := α)]`.
@@ -35,7 +33,7 @@ Most `DecFiltration` API is auto-generated from `IncFiltration` via
 
 insert_to_dual_translation IncFiltration DecFiltration
 
-to_dual_name_hint Inc Dec, Lt Gt
+to_dual_name_hint Inc Dec
 
 /-- An increasing filtration with values in `α`, indexed by `ι`.
 
@@ -79,12 +77,14 @@ variable {ι α : Type*} [Preorder ι] [CompleteLattice α]
 instance : FunLike (IncFiltration ι α) ι α where
   coe F := F.toFun
   coe_injective F G h := by
+    have : F.lt = G.lt := by
+      ext i
+      rw [F.lt_eq', G.lt_eq']
+      simp only [h]
     cases F; cases G
     simp only at h
     subst h
-    congr 1
-    funext i
-    simp [*]
+    congr
 
 @[to_dual (dont_translate := α) (attr := simp)]
 theorem coe_mk (f : ι → α) (hf : ∀ ⦃i j : ι⦄, i ≤ j → f i ≤ f j) (lt : ι → α)
@@ -118,12 +118,9 @@ theorem le_lt (F : IncFiltration ι α) {i j : ι} (h : j < i) : F j ≤ F.lt i 
 theorem monotone (F : IncFiltration ι α) : Monotone (F : ι → α) :=
   fun _ _ h => F.le_of_le h
 
--- Note: `Monotone` does not translate to `Antitone` via `@[to_dual]`
--- due to implicit argument conventions; `DecFiltration.antitone` is stated separately.
-theorem _root_.DecFiltration.antitone (F : DecFiltration ι α) : Antitone (F : ι → α) :=
-  fun _ _ h => F.le_of_le h
-
-@[to_dual (dont_translate := α)]
+/-- Copy of an increasing filtration providing definitional control over the data. -/
+@[to_dual (dont_translate := α)
+/-- Copy of a decreasing filtration providing definitional control over the data. -/]
 def copy (F : IncFiltration ι α) (f : ι → α) (hf : ⇑F = f) (lt' : ι → α)
     (hlt : F.lt = lt') : IncFiltration ι α where
   toFun := f
@@ -169,9 +166,13 @@ def toOrderHom (F : IncFiltration ι α) : ι →o α :=
 
 end IncFiltration
 
+-- The following are not translated correctly by `@[to_dual]`.
 namespace DecFiltration
 
 variable {ι α : Type*} [Preorder ι] [CompleteLattice α]
+
+theorem antitone (F : DecFiltration ι α) : Antitone (F : ι → α) :=
+  fun _ _ h => F.le_of_le h
 
 instance : OrderHomClass (DecFiltration ι α) ιᵒᵈ α where
   map_rel F _ _ h := F.le_of_le h
