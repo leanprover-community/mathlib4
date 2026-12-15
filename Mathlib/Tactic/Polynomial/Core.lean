@@ -10,6 +10,9 @@ public import Mathlib.Init
 
 meta import Lean.Compiler.IR.CompilerM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Setup for the `polynomial` tactic
 
@@ -34,7 +37,7 @@ initialize polynomialPreExt : SimpExtension ←
     to turn specialized functions into `algebraMap`s"
 
 /-- `polynomial_post` marks a theorem to be used by the `polynomial_nf` tactic as a postprocessing
-lemma. Used only by polynomial_nf. These serve the purpose of rewriting expressions in `algebra`
+lemma. Used only by `polynomial_nf`. These serve the purpose of rewriting expressions in `algebra`
 normal form into a more readable form. e.g. `a • X` -> `algebraMap _ _ a * X` -> `C a * X`. -/
 initialize polynomialPostExt : SimpExtension ←
   registerSimpAttr `polynomial_post "\

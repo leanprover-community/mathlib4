@@ -10,6 +10,9 @@ public meta import Mathlib.Tactic.Core
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `fin_cases` tactic.
 
@@ -97,8 +100,6 @@ With neither actually used in mathlib, they haven't been re-implemented here.
 
 In case someone finds a need for them, and wants to re-implement, the relevant sections of
 the doc-string are preserved here:
-
----
 
 `fin_cases h with l` takes a list of descriptions for the cases of `h`.
 These should be definitionally equal to and in the same order as the

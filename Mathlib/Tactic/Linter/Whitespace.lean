@@ -9,6 +9,9 @@ module
 -- this file has a valid copyright header and module docstring.
 public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `whitespace` linter
 
@@ -31,11 +34,11 @@ The `whitespace` linter emits a warning if
 * or the "hypotheses segment" of a declaration does not coincide with its pretty-printed version.
 
 In practice, this makes sure that the spacing in a typical declaration looks like
-```lean
+```
 example (a : Nat) {R : Type} [Add R] : <not linted part>
 ```
 as opposed to
-```lean
+```
 example (a: Nat) {R:Type}  [Add  R] : <not linted part>
 ```
 -/
