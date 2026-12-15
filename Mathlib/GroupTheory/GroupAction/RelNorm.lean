@@ -118,7 +118,7 @@ variable {G : Type*} [Group G] (H : Subgroup G) [Fintype (G ⧸ H)]
 
 section CommMonoid
 
-variable {M : Type*} [CommMonoid M] [MulDistribMulAction G M]
+variable (M : Type*) [CommMonoid M] [MulDistribMulAction G M]
 
 /-- The relative norm `x ↦ ∏_{gH ∈ G ⧸ H} g • x` from `H`-fixed points to `G`-fixed points. -/
 def relNorm : submonoid H M →* submonoid G M where
@@ -142,35 +142,35 @@ def relNorm : submonoid H M →* submonoid G M where
     simp [smul_mul']
 
 theorem coe_relNorm_apply (x : submonoid H M) :
-    (relNorm H x : M) = ∏ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
+    relNorm H M x = ∏ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
   rfl
 
 theorem coe_relNorm_eq_pow_of_mem_fixedPoints (x : submonoid H M)
-    (hx : (x : M) ∈ fixedPoints G M) : (relNorm H x : M) = (x : M) ^ Fintype.card (G ⧸ H) := by
+    (hx : (x : M) ∈ fixedPoints G M) : relNorm H M x = (x : M) ^ Fintype.card (G ⧸ H) := by
   simp [coe_relNorm_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H x hx]
 
 end CommMonoid
 
 section CommGroup
 
-variable {M : Type*} [CommGroup M] [MulDistribMulAction G M]
+variable (M : Type*) [CommGroup M] [MulDistribMulAction G M]
 
 /-- `relNorm` as a homomorphism between the subgroups of `H`-fixed and `G`-fixed points. -/
 def relNormSubgroup : subgroup H M →* subgroup G M where
-  __ := relNorm H
+  __ := relNorm H M
   map_one' := by ext; exact congrArg Subtype.val (map_one (relNorm (M := M) H))
   map_mul' x y := by
-    ext; exact congrArg Subtype.val (map_mul (relNorm (M := M) H) ⟨(x : M), _⟩ ⟨(y : M), _⟩)
+    ext; exact congrArg Subtype.val (map_mul (relNorm (M := M) H) ⟨x, _⟩ ⟨y, _⟩)
 
 theorem coe_relNormSubgroup_apply (x : subgroup H M) :
-    relNormSubgroup H x = relNorm H x :=
+    relNormSubgroup H M x = relNorm H M x :=
   rfl
 
 end CommGroup
 
 section AddCommMonoid
 
-variable {M : Type*} [AddCommMonoid M] [DistribMulAction G M]
+variable (M : Type*) [AddCommMonoid M] [DistribMulAction G M]
 
 /-- The relative trace `x ↦ ∑_{gH ∈ G ⧸ H} g • x` from `H`-fixed points to `G`-fixed points. -/
 def relTrace : addSubmonoid H M →+ addSubmonoid G M where
@@ -194,29 +194,29 @@ def relTrace : addSubmonoid H M →+ addSubmonoid G M where
     simp
 
 theorem coe_relTrace_apply (x : addSubmonoid H M) :
-    (relTrace H x : M) = ∑ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
+    relTrace H M x = ∑ q : G ⧸ H, fixedPointsSubgroupEquiv H x q :=
   rfl
 
 theorem coe_relTrace_eq_nsmul_of_mem_fixedPoints (x : addSubmonoid H M)
-    (hx : (x : M) ∈ fixedPoints G M) : (relTrace H x : M) = Fintype.card (G ⧸ H) • (x : M) := by
+    (hx : (x : M) ∈ fixedPoints G M) : relTrace H M x = Fintype.card (G ⧸ H) • (x : M) := by
   simp [coe_relTrace_apply, fixedPointsSubgroupEquiv_apply_of_mem_fixedPoints H x hx]
 
 end AddCommMonoid
 
 section AddCommGroup
 
-variable {M : Type*} [AddCommGroup M] [DistribMulAction G M]
+variable (M : Type*) [AddCommGroup M] [DistribMulAction G M]
 
 /-- `relTrace` as a homomorphism between the additive subgroups of `H`-fixed and `G`-fixed
 points. -/
 def relTraceAddSubgroup : addSubgroup H M →+ addSubgroup G M where
-  __ := relTrace H
+  __ := relTrace H M
   map_zero' := by ext; exact congrArg Subtype.val (map_zero (relTrace (M := M) H))
   map_add' x y := by
     ext; exact congrArg Subtype.val (map_add (relTrace (M := M) H) ⟨(x : M), _⟩ ⟨(y : M), _⟩)
 
 theorem coe_relTraceAddSubgroup_apply (x : addSubgroup H M) :
-    (relTraceAddSubgroup H x : M) = relTrace H x :=
+    relTraceAddSubgroup H M x  = relTrace H M x :=
   rfl
 
 end AddCommGroup
