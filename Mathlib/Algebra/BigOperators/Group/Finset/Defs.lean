@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.Data.Multiset.Bind
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators
 
@@ -82,18 +85,18 @@ There is no established mathematical convention
 for the operator precedence of big operators like `∏` and `∑`.
 We will have to make a choice.
 
-Online discussions, such as https://math.stackexchange.com/q/185538/30839
+Online discussions, such as {url}`https://math.stackexchange.com/q/185538/30839`
 seem to suggest that `∏` and `∑` should have the same precedence,
 and that this should be somewhere between `*` and `+`.
 The latter have precedence levels `70` and `65` respectively,
 and we therefore choose the level `67`.
 
 In practice, this means that parentheses should be placed as follows:
-```lean
+```
 ∑ k ∈ K, (a k + b k) = ∑ k ∈ K, a k + ∑ k ∈ K, b k →
   ∏ k ∈ K, a k * b k = (∏ k ∈ K, a k) * (∏ k ∈ K, b k)
 ```
-(Example taken from page 490 of Knuth's *Concrete Mathematics*.)
+(Example taken from page 490 of Knuth's _Concrete Mathematics_.)
 -/
 
 namespace BigOperators

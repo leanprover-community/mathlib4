@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.PFunctor.Multivariate.W
 public import Mathlib.Data.QPF.Multivariate.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The initial algebra of a multivariate qpf is again a qpf.
 
@@ -31,12 +34,12 @@ and take a fixed point again.
 For `F` a `QPF`, we define `Fix F α` in terms of the W-type of the polynomial functor `P` of `F`.
 We define the relation `WEquiv` and take its quotient as the definition of `Fix F α`.
 
-See [avigad-carneiro-hudon2019] for more details.
+See {cite "avigad-carneiro-hudon2019"}[avigad-carneiro-hudon2019] for more details.
 
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [_Data Types as Quotients of Polynomial Functors_][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
@@ -160,7 +163,7 @@ attribute [local instance] wSetoid
 /-- Least fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, `Fix F` is a binary functor such that
 
-```lean
+```
 Fix F a b = F a b (Fix F a b)
 ```
 -/

@@ -7,9 +7,12 @@ module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Symmetric star rings
 
-A non-unital star ring `R` is said to be *symmetric* if `star x * x` is quasiregular
+A non-unital star ring `R` is said to be _symmetric_ if `star x * x` is quasiregular
 for every `x : R`, or equivalently, `1 + star x * x` is invertible in the unitization.
 In a unital symmetric star ring, `1 + star x * x` is invertible in `R` itself.
 
@@ -36,7 +39,7 @@ Prove that the following are equivalent for a non-unital star ring `R`:
 + `R` is symmetric.
 + if `R` is an `ℝ`-algebra, the `ℝ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
 + If `R` is a `ℂ`-algebra, the `ℂ`-quasispectrum of `star x * x` is nonnegative for every `x : R`.
-+ If `R` is a Banach `ℂ`-algebra, `R` is *Hermitian*; that is, every selfadjoint element
++ If `R` is a Banach `ℂ`-algebra, `R` is _Hermitian_; that is, every selfadjoint element
   has real `ℂ`-quasispectrum.
 + If `R` is a real Banach star `ℝ`-algebra with a C⋆-norm,
   then `‖star x * x‖ ≤ ‖star x * x + star y * y‖` for any `x y : R`.

@@ -15,6 +15,9 @@ public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Normalize
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Normalize
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # String Diagram Widget
 
@@ -22,14 +25,14 @@ This file provides meta infrastructure for displaying string diagrams for morphi
 categories in the infoview. To enable the string diagram widget, you need to import this file and
 inserting `with_panel_widgets [Mathlib.Tactic.Widget.StringDiagram]` at the beginning of the
 proof. Alternatively, you can also write
-```lean
+```
 open Mathlib.Tactic.Widget
 show_panel_widgets [local StringDiagram]
 ```
 to enable the string diagram widget in the current section.
 
 We also have the `#string_diagram` command. For example,
-```lean
+```
 #string_diagram MonoidalCategory.whisker_exchange
 ```
 displays the string diagram for the exchange law of the left and right whiskerings.

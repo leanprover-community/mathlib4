@@ -12,12 +12,15 @@ public import Batteries.Tactic.Init
 public import Mathlib.Basic.Logic.Basic  -- shake: keep (Qq output dependency)
 public import Mathlib.Util.AtomM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intuitionistic tautology (`itauto`) decision procedure
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_][dyckhoff_1992].
+{cite "dyckhoff_1992"}[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
@@ -711,11 +714,11 @@ propositional logic: it will solve any goal that is provable in this logic.
 * `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
 * `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
   situation.
-* `itauto! *` will case on all propositional atoms. *Warning:* This can blow up the proof search, so
+* `itauto! *` will case on all propositional atoms. _Warning:_ This can blow up the proof search, so
   it should be used sparingly.
 
 Example:
-```lean
+```
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 -/

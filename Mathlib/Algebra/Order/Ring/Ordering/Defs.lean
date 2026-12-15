@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Support
 public import Mathlib.RingTheory.Ideal.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring orderings
 
@@ -24,7 +27,7 @@ All orderings are preorderings.
 
 ## References
 
-- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
+- {cite "lam_1984"}[_An introduction to real algebra_, T.Y. Lam]
 -/
 
 @[expose] public section

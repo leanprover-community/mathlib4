@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # British flag theorem
 
@@ -30,7 +33,7 @@ proved along the way.
 
 ## References
 
-* https://en.wikipedia.org/wiki/British_flag_theorem
+* {url}`https://en.wikipedia.org/wiki/British_flag_theorem`
 -/
 
 public section

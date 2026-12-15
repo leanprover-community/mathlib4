@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Symmetric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Symmetric star ordered rings -/
 
 public section

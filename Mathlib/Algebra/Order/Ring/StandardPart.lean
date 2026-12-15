@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Standard part function
 
@@ -31,7 +34,7 @@ part function on `Hyperreal`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Standard_part_function
+* {url}`https://en.wikipedia.org/wiki/Standard_part_function`
 -/
 
 @[expose] public noncomputable section

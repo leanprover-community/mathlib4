@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Euclidean.SignedDist
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Mathlib.Tactic.Positivity.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Incenters and excenters of simplices.
 
@@ -46,8 +49,8 @@ duplicated.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Incircle_and_excircles
-* https://en.wikipedia.org/wiki/Incenter
+* {url}`https://en.wikipedia.org/wiki/Incircle_and_excircles`
+* {url}`https://en.wikipedia.org/wiki/Incenter`
 -/
 
 @[expose] public section

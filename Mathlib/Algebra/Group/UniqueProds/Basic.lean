@@ -13,24 +13,27 @@ public import Mathlib.Data.DFinsupp.Defs
 import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Group.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unique products and related notions
 
-A group `G` has *unique products* if for any two non-empty finite subsets `A, B ⊆ G`, there is an
+A group `G` has _unique products_ if for any two non-empty finite subsets `A, B ⊆ G`, there is an
 element `g ∈ A * B` that can be written uniquely as a product of an element of `A` and an element
 of `B`.  We call the formalization this property `UniqueProds`.  Since the condition requires no
 property of the group operation, we define it for a Type simply satisfying `Mul`.  We also
 introduce the analogous "additive" companion, `UniqueSums`, and link the two so that `to_additive`
 converts `UniqueProds` into `UniqueSums`.
 
-A common way of *proving* that a group satisfies the `UniqueProds/Sums` property is by assuming
+A common way of _proving_ that a group satisfies the `UniqueProds/Sums` property is by assuming
 the existence of some kind of ordering on the group that is well-behaved with respect to the
 group operation and showing that minima/maxima are the "unique products/sums".
 However, the order is just a convenience and is not part of the `UniqueProds/Sums` setup.
 
 Here you can see several examples of Types that have `UniqueSums/Prods`
 (`inferInstance` uses `Covariant.to_uniqueProds_left` and `Covariant.to_uniqueSums_left`).
-```lean
+```
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.PNat.Basic
@@ -353,7 +356,7 @@ open MulOpposite in
   mul_right_cancel _ _ _ h :=
     op_injective <| toIsLeftCancelMul.mul_left_cancel _ <| unop_injective h
 
-/-! Two theorems in [Andrzej Strojnowski, *A note on u.p. groups*][Strojnowski1980] -/
+/-! Two theorems in {cite "Strojnowski1980"}[Andrzej Strojnowski, _A note on u.p. groups_] -/
 
 /-- `UniqueProds G` says that for any two nonempty `Finset`s `A` and `B` in `G`, `A × B`
   contains a unique pair with the `UniqueMul` property. Strojnowski showed that if `G` is
@@ -376,7 +379,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  [J. Okniński, _Semigroup Algebras_][Okninski1991]. -/
+  {cite "Okninski1991"}[J. Okniński, _Semigroup Algebras_]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by

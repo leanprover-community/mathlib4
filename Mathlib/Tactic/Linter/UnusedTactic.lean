@@ -12,6 +12,9 @@ public meta import Lean.Parser.Syntax
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 public import Batteries.Tactic.Unreachable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The unused tactic linter
 
@@ -130,7 +133,7 @@ even if these tactics do not modify goals, there will be no warning emitted.
 Note: for this to work, these identifiers should be the `SyntaxNodeKind` of each tactic.
 
 For instance, you can allow the `done` and `skip` tactics using
-```lean
+```
 allow_unused_tactic Lean.Parser.Tactic.done Lean.Parser.Tactic.skip
 ```
 
@@ -168,9 +171,9 @@ deprecated_syntax hashStx "use `allow_usused_tactic` instead of `#allow_unused_t
 `#show_kind tac` takes as input the syntax of a tactic and returns the `SyntaxNodeKind`
 at the head of the tactic syntax tree.
 
-The input syntax needs to parse, though it can be *extremely* elided.
+The input syntax needs to parse, though it can be _extremely_ elided.
 For instance, to see the `SyntaxNodeKind` of the `refine` tactic, you could use
-```lean
+```
 #show_kind refine _
 ```
 The trailing underscore `_` makes the syntax valid, since `refine` expects something else.
