@@ -29,15 +29,14 @@ def MyCont (f : X → Y) : Prop := True
 
 /-! Basic usage: `hs` becomes an instance, `hf` is simplified. -/
 
-@[to_univ _root_.myCompact_range]
-theorem MyCompact.image_of_contOn {f : X → Y} {s : Set X} (hs : MyCompact s)
-    (hf : MyContOn f s) : MyCompact (f '' s) := trivial
-
 /--
 info: myCompact_range.{u_1, u_2} {X : Type u_1} [MySpace X] {Y : Type u_2} {f : X → Y} (hf : MyCont f) :
   MyCompact (range f)
 -/
-#guard_msgs (whitespace := lax) in #check myCompact_range
+#guard_msgs (whitespace := lax) in
+@[to_univ? _root_.myCompact_range]
+theorem MyCompact.image_of_contOn {f : X → Y} {s : Set X} (hs : MyCompact s)
+    (hf : MyContOn f s) : MyCompact (f '' s) := trivial
 
 /-! The new name is relative to the namespace of the original declaration. -/
 
@@ -182,3 +181,17 @@ run_meta do
   for n in [``mul_idem_of_mem, ``mul_idem] do
     let n ← realizeGlobalConstNoOverload (mkIdent n)
     unless simpThms.lemmaNames.contains (.decl n) do throwError "{n} is not a simp lemma"
+
+/-! `to_univ?` also prints the statement together with other messages; `to_univ ?` works too. -/
+
+/--
+warning: `to_univ` dropped the hypotheses [hx], but `(drop := ...)` lists []
+
+Hint: Update the list of dropped hypotheses:
+  verbose_univ ̲(̲d̲r̲o̲p̲ ̲:̲=̲ ̲h̲x̲)̲
+---
+info: verbose_univ.{u_1} {X : Type u_1} (x : X) : MySpace X
+-/
+#guard_msgs in
+@[to_univ ? verbose_univ]
+theorem verbose {s : Set X} (x : X) (hx : x ∈ s) : MyCompact s := trivial

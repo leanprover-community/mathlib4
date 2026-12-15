@@ -54,6 +54,9 @@ syntax setsArg := atomic(" (" &"sets") " := " ident+ ")"
 /-- `(drop := h₁ h₂)`: the hypotheses that are expected to become `True` and get dropped. -/
 syntax dropArg := atomic(" (" &"drop") " := " ident* ")"
 
+/-- Arguments of the `to_univ` attribute. -/
+syntax toUnivArgs := ppSpace ident (setsArg)? (dropArg)? optAttrArg
+
 /--
 `@[to_univ newName]` generates a version `newName` of a lemma
 with a `Set`-valued argument specialized to `Set.univ`.
@@ -73,8 +76,14 @@ with a `Set`-valued argument specialized to `Set.univ`.
 
 The name `newName` is resolved relative to the namespace of the original declaration
 (e.g., `@[to_univ bar]` on `Foo.foo` generates `Foo.bar`); use `_root_.newName` to override this.
+
+`@[to_univ? newName ...]` also prints the statement of the new lemma; this is useful in tests:
+`/-- info: ... -/ #guard_msgs in @[to_univ? newName] theorem ...`.
 -/
-syntax (name := to_univ) "to_univ " ident (setsArg)? (dropArg)? optAttrArg : attr
+syntax (name := to_univ) "to_univ" "?"? toUnivArgs : attr
+
+@[inherit_doc to_univ]
+macro "to_univ?" rest:toUnivArgs : attr => `(attr| to_univ ? $rest)
 
 /-- Check whether `e` is syntactically of the form `Set α`; return `α`. -/
 def setArg? (e : Expr) : Option Expr :=
@@ -214,7 +223,8 @@ def dropArgString (names : Array Name) : String :=
 
 /-- Implementation of the `to_univ` attribute. -/
 def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name := do
-  let `(attr| to_univ $tgtId $[$sets?:setsArg]? $[$drop?:dropArg]? $optAttr) := ref
+  let `(attr| to_univ $[?%$verbose]? $args:toUnivArgs) := ref | throwUnsupportedSyntax
+  let `(toUnivArgs| $tgtId $[$sets?:setsArg]? $[$drop?:dropArg]? $optAttr) := args
     | throwUnsupportedSyntax
   unless kind == .global do throwAttrMustBeGlobal `to_univ kind
   let sets : Array Ident ← sets?.mapM (fun
@@ -268,6 +278,8 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
       Term.applyAttributes src attrs
       Term.applyAttributes tgt attrs
       Term.addTermInfo' tgtId (← mkConstWithLevelParams tgt) (isBinder := true)
+    if verbose.isSome then
+      logInfoAt ref (.signature tgt)
   return tgt
 
 initialize registerBuiltinAttribute {
