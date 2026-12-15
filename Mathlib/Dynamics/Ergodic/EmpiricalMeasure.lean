@@ -16,6 +16,9 @@ import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Empirical measures and the Krylov–Bogolyubov theorem
 
@@ -82,6 +85,10 @@ lemma tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBounded
     birkhoffAverage_apply_congr_ring (R := NNReal) (S := ℝ)] using
     tendsto_birkhoffAverage_apply_sub_birkhoffAverage ℝ f x
       (hfg.subset (Set.range_comp_subset_range _ _)) ((tendsto_add_atTop_nat 1).comp hu)
+
+@[deprecated (since := "2026-12-13")]
+alias tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBoundedUnder :=
+  tendsto_integral_comp_sub_integral_empiricalMeasure_of_isBounded
 
 end NormedAddCommGroup
 

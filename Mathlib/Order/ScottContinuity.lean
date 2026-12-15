@@ -12,6 +12,9 @@ public import Mathlib.Tactic.FunProp.Attr
 import Mathlib.Order.Bounds.Image
 import Mathlib.Tactic.ToFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scott continuity
 
@@ -34,8 +37,8 @@ sets in this file, and ω-Scott continuity on chains later in
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
 -/
 
 @[expose] public section

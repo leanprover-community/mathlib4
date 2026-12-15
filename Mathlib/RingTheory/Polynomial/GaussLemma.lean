@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.SplittingField.Construction
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gauss's Lemma
 

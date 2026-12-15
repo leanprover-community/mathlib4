@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 import Mathlib.Analysis.Complex.Convex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Spectral properties in C⋆-algebras
 
 In this file, we establish various properties related to the spectrum of elements in C⋆-algebras.
@@ -25,12 +28,12 @@ whole algebra. For Banach algebras more generally, and even for Banach ⋆-algeb
 A consequence of spectral permanence is that one may always enlarge the C⋆-algebra (via a unital
 embedding) while preserving the spectrum of any element. In addition, it allows us to make sense of
 the spectrum of elements in non-unital C⋆-algebras by considering them as elements in the
-`Unitization` of the C⋆-algebra, or indeed *any* unital C⋆-algebra. Of course, one may do this
+`Unitization` of the C⋆-algebra, or indeed _any_ unital C⋆-algebra. Of course, one may do this
 (that is, consider the spectrum of an element in a non-unital by embedding it in a unital algebra)
 for any Banach algebra, but the downside in that setting is that embedding in different unital
 algebras results in varying spectra.
 
-In Mathlib, we don't *define* the spectrum of an element in a non-unital C⋆-algebra, and instead
+In Mathlib, we don't _define_ the spectrum of an element in a non-unital C⋆-algebra, and instead
 simply consider the `quasispectrum` so as to avoid depending on a choice of unital algebra. However,
 we can still establish a form of spectral permanence.
 
@@ -268,19 +271,12 @@ open Unitization
 
 /-- A non-unital star algebra homomorphism of complex C⋆-algebras is norm contractive. -/
 lemma nnNorm_apply_le (φ : F) (a : A) : ‖φ a‖₊ ≤ ‖a‖₊ := by
-  have h (ψ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B) (x : Unitization ℂ A) :
-      ‖ψ x‖₊ ≤ ‖x‖₊ := by
-    suffices ∀ {s}, IsSelfAdjoint s → ‖ψ s‖₊ ≤ ‖s‖₊ by
-      refine nonneg_le_nonneg_of_sq_le_sq zero_le ?_
-      simp_rw [← nnNorm_star_mul_self, ← map_star, ← map_mul]
-      exact this <| .star_mul_self x
-    intro s hs
-    suffices this : spectralRadius ℂ (ψ s) ≤ spectralRadius ℂ s by
-      rwa [(hs.map ψ).spectralRadius_eq_nnNorm, hs.spectralRadius_eq_nnNorm, coe_le_coe]
-        at this
-    exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
-  simpa [nnNorm_inr] using
-    h (starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))) a
+  let ψ := starLift (inrNonUnitalStarAlgHom ℂ B |>.comp (.ofClass φ))
+  suffices ∀ x, ‖ψ x‖₊ ≤ ‖x‖₊ by simpa [ψ, nnNorm_inr] using this a
+  refine nnNorm_apply_le_of_isSelfAdjoint ψ fun s hs ↦ ?_
+  suffices this : spectralRadius ℂ (ψ s) ≤ spectralRadius ℂ s by
+    rwa [(hs.map ψ).spectralRadius_eq_nnNorm, hs.spectralRadius_eq_nnNorm, coe_le_coe] at this
+  exact iSup_le_iSup_of_subset (NonUnitalAlgHom.quasispectrum_apply_subset ψ s)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_apply_le := nnNorm_apply_le
 
@@ -289,7 +285,7 @@ lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
   exact mod_cast nnNorm_apply_le φ a
 
 /-- Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 lemma instContinuousLinearMapClassComplex : ContinuousLinearMapClass F ℂ A B :=
   { NonUnitalAlgHomClass.instLinearMapClass with
     map_continuous := fun φ =>
@@ -330,7 +326,7 @@ open scoped ComplexStarModule
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 
 /-- This instance is provided instead of `StarHomClass` to avoid type class inference loops.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass F A ℂ where
   map_star φ a := by
     suffices hsa : ∀ s : selfAdjoint A, (φ s)⋆ = φ s by

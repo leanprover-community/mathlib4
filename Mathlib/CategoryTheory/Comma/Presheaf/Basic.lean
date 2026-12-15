@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.HomCongr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computation of `Over A` for a presheaf `A`
 
@@ -60,7 +63,7 @@ possible.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Lemma 1.4.12
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 1.4.12
 
 ## Tags
 
@@ -605,7 +608,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then we have an equivalence between p
 triangle involving this equivalence, see
 `CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow`.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def overEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     Over A ≌ ((CostructuredArrow yoneda A)ᵒᵖ ⥤ Type v) :=
   .mk (restrictedYoneda A) (costructuredArrowPresheafToOver A) (unit A) (counit A)
@@ -615,7 +618,7 @@ If `A : Cᵒᵖ ⥤ Type v` is a presheaf, then the Yoneda embedding for
 `CostructuredArrow yoneda A` factors through `Over A` via a forgetful functor and an
 equivalence.
 
-This is Lemma 1.4.12 in [Kashiwara2006]. -/
+This is Lemma 1.4.12 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]. -/
 def CostructuredArrow.toOverCompOverEquivPresheafCostructuredArrow (A : Cᵒᵖ ⥤ Type v) :
     CostructuredArrow.toOver yoneda A ⋙ (overEquivPresheafCostructuredArrow A).functor ≅ yoneda :=
   toOverYonedaCompRestrictedYoneda A

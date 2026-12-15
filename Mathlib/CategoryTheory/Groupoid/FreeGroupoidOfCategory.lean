@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
 public import Mathlib.CategoryTheory.Groupoid.Grpd.Basic
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free groupoid on a category
 
@@ -35,7 +38,7 @@ Given a type `C` and a category instance on `C`:
 ## Implementation notes
 
 The free groupoid on a category `C` is first defined by taking the free groupoid `G`
-on the underlying *quiver* of `C`. Then the free groupoid on the *category* `C` is defined as
+on the underlying _quiver_ of `C`. Then the free groupoid on the _category_ `C` is defined as
 the quotient of `G` by the relation that makes the inclusion prefunctor `C ⥤q G` a functor.
 -/
 
@@ -50,7 +53,7 @@ universe v u v₁ u₁ v₂ u₂
 variable (C : Type u) [Category.{v} C]
 
 open Quiver in
-/-- The relation on the free groupoid on the underlying *quiver* of C that
+/-- The relation on the free groupoid on the underlying _quiver_ of C that
 promotes the prefunctor `C ⥤q FreeGroupoid C` into a functor
 `C ⥤ Quotient (FreeGroupoid.homRel C)`. -/
 inductive FreeGroupoid.homRel : HomRel (Quiver.FreeGroupoid C) where

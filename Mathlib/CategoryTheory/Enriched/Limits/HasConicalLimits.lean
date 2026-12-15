@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of conical limits
 
@@ -21,7 +24,7 @@ The main constructions are the following.
 
 ## References
 
-* [Kelly G.M., *Basic concepts of enriched category theory*][kelly2005]:
+* {cite "kelly2005"}[Kelly G.M., _Basic concepts of enriched category theory_]:
   See section 3.8 for a similar treatment, although the content of this file is not directly
   adapted from there.
 

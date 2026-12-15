@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Von Neumann Mean Ergodic Theorem in a Hilbert Space
 

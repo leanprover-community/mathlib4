@@ -13,6 +13,9 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Algebra.Ring.GrindInstances  -- shake: keep (used in `example` only)
 import Mathlib.Algebra.Ring.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of `ZMod n` + basic results.
 

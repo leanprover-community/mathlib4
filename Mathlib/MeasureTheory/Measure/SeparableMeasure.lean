@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 public import Mathlib.MeasureTheory.SetAlgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separable measure
 
@@ -58,7 +61,7 @@ written `≠ ∞` rather than `< ∞`. See `Ne.lt_top` and `ne_of_lt` to switch 
 
 ## References
 
-* [D. L. Cohn, *Measure Theory*][cohn2013measure]
+* {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_]
 
 ## Tags
 

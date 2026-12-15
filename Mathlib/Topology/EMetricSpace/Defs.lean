@@ -10,6 +10,9 @@ public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Topology.UniformSpace.Basic
 public import Mathlib.Topology.UniformSpace.OfFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extended metric spaces
 
@@ -118,7 +121,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 ensures that we do not get a diamond when doing
 `[PseudoEMetricSpace α] [PseudoEMetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 class PseudoEMetricSpace (α : Type u) : Type u extends EDist α where
   edist_self : ∀ x : α, edist x x = 0
   edist_comm : ∀ x y : α, edist x y = edist y x
@@ -196,8 +199,8 @@ theorem EMetric.isOpen_iff : IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, eball x ε �
 end
 
 /-- A `WeakPseudoEMetricSpace` is a topological space endowed with a `ℝ≥0∞`-value distance `edist`
-which is *almost* an extended pseudometric space: the `edist` is reflexive, commutative and
-satisfies the triangle inequality, but the topology on `α` need not *equal* the topology induced
+which is _almost_ an extended pseudometric space: the `edist` is reflexive, commutative and
+satisfies the triangle inequality, but the topology on `α` need not _equal_ the topology induced
 by the `edist`. (It must be at least as fine, and agree with it on eballs of finite radius.)
 
 This generalises both pseudo extended metric spaces and `ℝ≥0∞` (which have an extended distance,
@@ -405,9 +408,9 @@ open EMetric
 /-- Auxiliary function to replace the uniformity on a pseudoemetric space with
 a uniformity which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct a pseudoemetric space with a
-specified uniformity. See Note [forgetful inheritance] explaining why having definitionally
+specified uniformity. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right uniformity is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev PseudoEMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : PseudoEMetricSpace α)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoEMetricSpace α where
@@ -419,7 +422,7 @@ abbrev PseudoEMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : Pseu
   uniformity_edist := H.trans (@PseudoEMetricSpace.uniformity_edist α _)
 
 /-- The extended pseudometric induced by a function taking values in a pseudoemetric space.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev PseudoEMetricSpace.induced {α β} (f : α → β) (m : PseudoEMetricSpace β) :
     PseudoEMetricSpace α where
   edist x y := edist (f x) (f y)
@@ -799,7 +802,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 This e.g. ensures that we do not get a diamond when doing
 `[EMetricSpace α] [EMetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 class EMetricSpace (α : Type u) : Type u extends PseudoEMetricSpace α where
   eq_of_edist_eq_zero : ∀ {x y : α}, edist x y = 0 → x = y
 
@@ -861,9 +864,9 @@ theorem eq_of_forall_edist_le {x y : γ} (h : ∀ ε > 0, edist x y ≤ ε) : x 
 /-- Auxiliary function to replace the uniformity on an emetric space with
 a uniformity which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct an emetric space with a
-specified uniformity. See Note [forgetful inheritance] explaining why having definitionally
+specified uniformity. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right uniformity is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev EMetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : EMetricSpace γ)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : EMetricSpace γ where
@@ -878,9 +881,9 @@ abbrev EMetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : EMetricSpa
 /-- Auxiliary function to replace the topology on an emetric space with
 a topology which is equal to the original one, but maybe not defeq.
 This is useful if one wants to construct an emetric space with a
-specified topology. See Note [forgetful inheritance] explaining why having definitionally
+specified topology. See {library_note}`forgetful inheritance` explaining why having definitionally
 the right topology is often important.
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev EMetricSpace.replaceTopology {γ} [T : TopologicalSpace γ] (m : EMetricSpace γ)
     (H : T = m.toUniformSpace.toTopologicalSpace) : EMetricSpace γ where
@@ -893,7 +896,7 @@ abbrev EMetricSpace.replaceTopology {γ} [T : TopologicalSpace γ] (m : EMetricS
   uniformity_edist := PseudoEMetricSpace.uniformity_edist
 
 /-- The extended metric induced by an injective function taking values in an emetric space.
-See Note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev EMetricSpace.induced {γ β} (f : γ → β) (hf : Function.Injective f) (m : EMetricSpace β) :
     EMetricSpace γ :=
   { PseudoEMetricSpace.induced f m.toPseudoEMetricSpace with
@@ -917,7 +920,7 @@ theorem uniformity_edist {γ} [EMetricSpace γ] :
   PseudoEMetricSpace.uniformity_edist
 
 /-!
-### `Additive`, `Multiplicative`
+## `Additive`, `Multiplicative`
 
 The distance on those type synonyms is inherited without change.
 -/
@@ -955,7 +958,7 @@ instance [EMetricSpace X] : EMetricSpace (Additive X) := ‹EMetricSpace X›
 instance [EMetricSpace X] : EMetricSpace (Multiplicative X) := ‹EMetricSpace X›
 
 /-!
-### Order dual
+## Order dual
 
 The distance on this type synonym is inherited without change.
 -/

@@ -77,7 +77,9 @@ noncomputable def pushforwardCompCoyonedaFreeYonedaCorepresentableBy (X : C) :
   homEquiv_comp {M N} g f := freeYonedaEquiv.injective (by
     dsimp
     erw [Equiv.apply_symm_apply, freeYonedaEquiv_comp]
-    conv_rhs => erw [freeYonedaEquiv_comp]
+    conv_rhs => erw [Equiv.trans_apply, freeYonedaEquiv_comp
+      ((freeYonedaEquiv (M := (pushforward φ).obj M)).symm (freeYonedaEquiv (M := M) f))
+      ((pushforward φ).map g)]
     erw [Equiv.apply_symm_apply]
     rfl)
 

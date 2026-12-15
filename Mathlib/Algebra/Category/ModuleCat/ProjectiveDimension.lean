@@ -11,6 +11,9 @@ import Mathlib.Algebra.Category.ModuleCat.Ext.DimensionShifting
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projective Dimension in ModuleCat
 

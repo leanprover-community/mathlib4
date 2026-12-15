@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Smooth.Field
 
 import Mathlib.AlgebraicGeometry.FunctionField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth morphisms
 

@@ -22,6 +22,9 @@ import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional topological vector spaces over complete fields
 
@@ -103,7 +106,7 @@ variable {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v} [Ad
   [ContinuousSMul 𝕜 F']
 
 /-- If `𝕜` is a nontrivially normed field, any T2 topology on `𝕜` which makes it a topological
-vector space over itself (with the norm topology) is *equal* to the norm topology. -/
+vector space over itself (with the norm topology) is _equal_ to the norm topology. -/
 theorem unique_topology_of_t2 {t : TopologicalSpace 𝕜} (h₁ : @IsTopologicalAddGroup 𝕜 t _)
     (h₂ : @ContinuousSMul 𝕜 𝕜 _ hnorm.toUniformSpace.toTopologicalSpace t) (h₃ : @T2Space 𝕜 t) :
     t = hnorm.toUniformSpace.toTopologicalSpace := by

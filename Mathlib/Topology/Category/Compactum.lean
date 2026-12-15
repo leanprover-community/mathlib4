@@ -8,10 +8,13 @@ module
 public import Mathlib.CategoryTheory.Monad.Types
 public import Mathlib.Topology.Category.Profinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compacta and Compact Hausdorff Spaces
 
-Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+Recall that, given a monad `M` on `Type*`, an _algebra_ for `M` consists of the following data:
 
 * A type `X : Type*`
 * A "structure" map `M X → X`.
@@ -21,10 +24,10 @@ in an evident way.
 
 See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, as well as the
 following link.
-https://ncatlab.org/nlab/show/monad
+{url}`https://ncatlab.org/nlab/show/monad`
 
-This file proves the equivalence between the category of *compact Hausdorff topological spaces*
-and the category of algebras for the *ultrafilter monad*.
+This file proves the equivalence between the category of _compact Hausdorff topological spaces_
+and the category of algebras for the _ultrafilter monad_.
 
 ## Notation
 
@@ -66,8 +69,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- [E. Manes, *Algebraic theories*][manes1976]
-- https://ncatlab.org/nlab/show/ultrafilter
+* {cite "manes1976"}[E. Manes, _Algebraic theories_]
+* {url}`https://ncatlab.org/nlab/show/ultrafilter`
 -/
 
 @[expose] public section

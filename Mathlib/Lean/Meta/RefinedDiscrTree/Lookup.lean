@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Encode
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matching with a RefinedDiscrTree
 

@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.ContinuousAffineEquiv
 
 import Mathlib.Algebra.CharP.Invertible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ample subsets of real vector spaces
 

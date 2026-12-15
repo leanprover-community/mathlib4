@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The continuous functional calculus for non-unital algebras
 
-This file defines a generic API for the *continuous functional calculus* in *non-unital* algebras
+This file defines a generic API for the _continuous functional calculus_ in _non-unital_ algebras
 which is suitable in a wide range of settings. The design is intended to match as closely as
 possible that for unital algebras in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean`.  Changes to either file
@@ -48,7 +51,7 @@ local notation "σₙ" => quasispectrum
 
 open Topology ContinuousMapZero
 
-/-- A non-unital star `R`-algebra `A` has a *continuous functional calculus* for elements
+/-- A non-unital star `R`-algebra `A` has a _continuous functional calculus_ for elements
 satisfying the property `p : A → Prop` if
 
 * for every such element `a : A` there is a non-unital star algebra homomorphism
@@ -203,7 +206,7 @@ end cfcₙL
 section CFCn
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` in a non-unital algebra
+/-- This is the _continuous functional calculus_ of an element `a : A` in a non-unital algebra
 applied to bare functions.  When either `a` does not satisfy the predicate `p` (i.e., `a` is not
 `IsStarNormal`, `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when
 `f : R → R` is not continuous on the quasispectrum of `a` or `f 0 ≠ 0`, then `cfcₙ f a` returns the

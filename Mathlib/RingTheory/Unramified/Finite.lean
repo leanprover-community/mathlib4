@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Various results about unramified algebras
 
@@ -40,7 +43,7 @@ Let `S/R` be formally unramified and essentially of finite type.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section
@@ -56,7 +59,7 @@ variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R
 namespace Algebra.FormallyUnramified
 
 /--
-Proposition I.2.3 + I.2.6 of [iversen]
+Proposition I.2.3 + I.2.6 of {cite "iversen"}[Iversen 2006]
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
@@ -252,7 +255,7 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   use j, hj, i, hi
 
 /--
-Proposition I.2.3 of [iversen]
+Proposition I.2.3 of {cite "iversen"}[Iversen 2006]
 If `S` is an unramified `R`-algebra, and `M` is an `S`-module, then the map
 `S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section. -/
 noncomputable

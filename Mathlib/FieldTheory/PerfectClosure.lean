@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Perfect
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The perfect closure of a characteristic `p` ring
 

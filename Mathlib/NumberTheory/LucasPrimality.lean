@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.IntegralDomain
 
 import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Lucas test for primes
 
