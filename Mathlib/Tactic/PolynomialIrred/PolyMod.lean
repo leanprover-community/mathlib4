@@ -31,13 +31,22 @@ public section
 
 namespace Mathlib.Tactic.PolynomialIrred
 
+/-- `Nat.ofDigits b l` for kernel reduction. It is written with the recursor and with `Nat.add` and
+`Nat.mul`, which the kernel reduces in 3 steps per entry of `l` where `Nat.ofDigits` takes 13. -/
+@[expose] noncomputable def ofDigits_k (b : ℕ) (l : List ℕ) : ℕ :=
+  List.rec 0 (fun a _ v ↦ Nat.add a (Nat.mul b v)) l
+
+theorem ofDigits_k_eq (b : ℕ) (l : List ℕ) : ofDigits_k b l = Nat.ofDigits b l := by
+  induction l <;> simp_all [ofDigits_k, Nat.ofDigits_cons]
+
 /-- `mulModCheck b p f g h q r c` checks that `g * h + q * f = r + p * c` as polynomials over `ℕ`,
 by testing that the two sides agree at a large number `b`, and that their values at `1` are below
 `b` (so `b` bounds all coefficients). -/
-@[expose] def mulModCheck (b p : ℕ) (f g h q r c : List ℕ) : Bool :=
-  Nat.ofDigits b g * Nat.ofDigits b h + Nat.ofDigits b q * Nat.ofDigits b f ==
-      Nat.ofDigits b r + p * Nat.ofDigits b c &&
-    decide (g.sum * h.sum + q.sum * f.sum < b) && decide (r.sum + p * c.sum < b)
+@[expose] noncomputable def mulModCheck (b p : ℕ) (f g h q r c : List ℕ) : Bool :=
+  ofDigits_k b g * ofDigits_k b h + ofDigits_k b q * ofDigits_k b f ==
+      ofDigits_k b r + p * ofDigits_k b c &&
+    decide (ofDigits_k 1 g * ofDigits_k 1 h + ofDigits_k 1 q * ofDigits_k 1 f < b) &&
+    decide (ofDigits_k 1 r + p * ofDigits_k 1 c < b)
 
 /-- The polynomial in `𝔽ₚ[X]` with coefficients `f`. -/
 noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℕ) : (ZMod p)[X] :=
@@ -57,7 +66,7 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hc : mulModCheck b p f g h q r c = t
     polyMod p f g * polyMod p f h = polyMod p f r := by
   have key : ofCoeffList g * ofCoeffList h + ofCoeffList q * ofCoeffList f =
       ofCoeffList r + C p * ofCoeffList c := by
-    simp only [mulModCheck, Bool.and_eq_true] at hc
+    simp only [mulModCheck, ofDigits_k_eq, Bool.and_eq_true] at hc
     refine eq_of_eval_eq_of_eval_one_lt (b := b) ?_ ?_ ?_
     · simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1
     · simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2
