@@ -197,34 +197,24 @@ theorem map_surjective {f : α →* β} (hf : Function.Surjective f) :
   exact ⟨ConjClasses.mk a, rfl⟩
 
 library_note «slow-failing instance priority» /--
-                                              Certain instances trigger further searches when they
-are considered as candidate instances; these instances
-should be assigned a priority lower than the default
-of 1000 (for example, 900).
+Certain instances trigger further searches when they are considered as candidate instances;
+these instances should be assigned a priority lower than the default of 1000 (for example, 900).
 
-                                              The conditions for this rule are as follows:
+The conditions for this rule are as follows:
 
-                                              * a class `C` has instances `instT : C T` and
-  `instT' : C T'`;
-* types `T` and `T'` are both reducible
-  specializations of another type `S`;
-* the parameters supplied to `S` to produce `T` are
-  not (fully) determined by `instT`, instead they have
-  to be found by instance search.
+* a class `C` has instances `instT : C T` and `instT' : C T'`;
+* types `T` and `T'` are both reducible specializations of another type `S`;
+* the parameters supplied to `S` to produce `T` are not (fully) determined by `instT`,
+  instead they have to be found by instance search.
 
-                                              If those conditions hold, the instance `instT` should
-be assigned lower priority.
+If those conditions hold, the instance `instT` should be assigned lower priority.
 
-                                              Note that there is no issue unless `T` and `T'` are
-reducibly equal to `S`, Otherwise the instance
-discrimination tree can distinguish them, and the note
-does not apply.
+Note that there is no issue unless `T` and `T'` are reducibly equal to `S`, Otherwise the instance
+discrimination tree can distinguish them, and the note does not apply.
 
-                                              If the type involved is a free variable (rather than
-an instantiation of some type `S`), the instance
-priority should be even lower, see Note \[lower
-instance priority\].
-                                              -/
+If the type involved is a free variable (rather than an instantiation of some type `S`),
+the instance priority should be even lower, see {library_note}`lower instance priority`.
+-/
 
 @[to_additive]
 instance [DecidableRel (IsConj : α → α → Prop)] : DecidableEq (ConjClasses α) :=

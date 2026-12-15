@@ -151,7 +151,7 @@ end equiv
 section DistNorm
 
 /-!
-# Definition of `edist`, `dist` and `norm` on `WithLp p (α × β)`
+### Definition of `edist`, `dist` and `norm` on `WithLp p (α × β)`
 
 In this section we define the `edist`, `dist` and `norm` functions on `WithLp p (α × β)` without
 assuming `[Fact (1 ≤ p)]` or metric properties of the spaces `α` and `β`. This allows us to provide
@@ -162,15 +162,13 @@ section EDist
 
 variable [EDist α] [EDist β]
 
-/--
-Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
+/-- Endowing the space `WithLp p (α × β)` with the `L^p` edistance. We register this instance
 separate from `WithLp.instProdPseudoEMetric` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future emetric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
--/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdEDist : EDist (WithLp p (α × β)) where
   edist f g :=
     if _hp : p = 0 then
@@ -235,15 +233,13 @@ section Dist
 
 variable [Dist α] [Dist β]
 
-/--
-Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
+/-- Endowing the space `WithLp p (α × β)` with the `L^p` distance. We register this instance
 separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the type class hypothesis
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future metric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a _quasi-metric_ or _semi-metric_.
--/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdDist : Dist (WithLp p (α × β)) where
   dist f g :=
     if _hp : p = 0 then
@@ -273,14 +269,12 @@ section Norm
 
 variable [Norm α] [Norm β]
 
-/--
-Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
+/-- Endowing the space `WithLp p (α × β)` with the `L^p` norm. We register this instance
 separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires the type class
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `WithLp p (α × β)` for
-`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_.
--/
+`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instProdNorm : Norm (WithLp p (α × β)) where
   norm f :=
     if _hp : p = 0 then
@@ -311,7 +305,7 @@ end DistNorm
 section Aux
 
 /-!
-# The uniformity on finite `L^p` products is the product uniformity
+### The uniformity on finite `L^p` products is the product uniformity
 
 In this section, we put the `L^p` edistance on `WithLp p (α × β)`, and we check that the uniformity
 coming from this edistance coincides with the product uniformity, by showing that the canonical
@@ -320,7 +314,7 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note \[forgetful inheritance\]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
@@ -384,8 +378,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note \[reducible non-instances\]
--/
+See {library_note}`reducible non-instances` -/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
@@ -475,7 +468,7 @@ private lemma prod_cobounded_aux [PseudoMetricSpace α] [PseudoMetricSpace β] :
 
 end Aux
 
-/-! # Instances on `L^p` products -/
+/-! ### Instances on `L^p` products -/
 
 section TopologicalSpace
 
@@ -1051,7 +1044,7 @@ end NormedSpace
 section toProd
 
 /-!
-# `L^p` distance on a product space
+### `L^p` distance on a product space
 
 In this section we define a pseudometric space structure on `α × β`, as well as a seminormed
 group structure. These are meant to be used to put the desired instances on type synonyms

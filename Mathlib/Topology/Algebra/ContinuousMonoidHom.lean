@@ -311,7 +311,7 @@ end
 section
 
 /-!
-# Continuous MulEquiv
+### Continuous MulEquiv
 
 This section defines the space of continuous isomorphisms between two topological groups.
 -/
@@ -486,8 +486,8 @@ def symm (cme : M ≃ₜ* N) : N ≃ₜ* M :=
   continuous_toFun := cme.continuous_invFun
   continuous_invFun := cme.continuous_toFun }
 
-/-- See Note \[custom simps projection\] -/
-@[to_additive /--               See Note \[custom simps projection\] -/]
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection` -/]
 def Simps.symm_apply [Mul G] [Mul H] (e : G ≃ₜ* H) : H → G :=
   e.symm
 

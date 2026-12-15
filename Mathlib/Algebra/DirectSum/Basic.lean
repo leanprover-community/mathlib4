@@ -23,7 +23,7 @@ This notation is in the `DirectSum` locale, accessible after `open DirectSum`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Direct\_sum
+* {url}`https://en.wikipedia.org/wiki/Direct_sum`
 -/
 
 @[expose] public section
@@ -202,12 +202,10 @@ theorem addHom_ext {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ
     (H : ∀ (i : ι) (y : β i), f (of _ i y) = g (of _ i y)) : f = g :=
   DFinsupp.addHom_ext H
 
-/--
-If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
+/-- If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
 then they are equal.
 
-See note \[partially-applied ext lemmas\].
--/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem addHom_ext' {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ⦄
     (H : ∀ i : ι, f.comp (of _ i) = g.comp (of _ i)) : f = g :=
@@ -446,8 +444,7 @@ The `DirectSum` formed by a collection of additive submonoids (or subgroups, or 
 `M` is said to be internal if the canonical map `(⨁ i, A i) →+ M` is bijective.
 
 For the alternate statement in terms of independence and spanning, see
-`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top`.
--/
+`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top`. -/
 def IsInternal {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S M]
     [AddSubmonoidClass S M] (A : ι → S) : Prop :=
   Function.Bijective (DirectSum.coeAddMonoidHom A)

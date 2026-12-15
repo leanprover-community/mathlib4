@@ -82,8 +82,7 @@ protected def HeytingHom.ofClass [HeytingAlgebra α] [HeytingAlgebra β] [FunLik
     [HeytingHomClass F α β] (f : F) : HeytingHom α β :=
   { LatticeHom.ofClass f, BotHom.ofClass f with map_himp' := map_himp f }
 
-/--
-`CoheytingHomClass F α β` states that `F` is a type of co-Heyting homomorphisms.
+/-- `CoheytingHomClass F α β` states that `F` is a type of co-Heyting homomorphisms.
 
 You should extend this class when you extend `CoheytingHom`.
 -/
@@ -100,8 +99,7 @@ protected def CoheytingHom.ofClass [CoheytingAlgebra α] [CoheytingAlgebra β] [
     [CoheytingHomClass F α β] (f : F) : CoheytingHom α β :=
   { LatticeHom.ofClass f, TopHom.ofClass f with map_sdiff' := map_sdiff f }
 
-/--
-`BiheytingHomClass F α β` states that `F` is a type of bi-Heyting homomorphisms.
+/-- `BiheytingHomClass F α β` states that `F` is a type of bi-Heyting homomorphisms.
 
 You should extend this class when you extend `BiheytingHom`.
 -/
@@ -126,7 +124,8 @@ section Hom
 
 variable [FunLike F α β]
 
-/-! This section passes in some instances implicitly. See note \[implicit instance arguments\] -/
+/-! This section passes in some instances implicitly.
+See {library_note}`implicit instance arguments` -/
 
 -- See note [lower instance priority]
 instance (priority := 100) HeytingHomClass.toBoundedLatticeHomClass [HeytingAlgebra α]

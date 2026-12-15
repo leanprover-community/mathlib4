@@ -313,14 +313,12 @@ theorem toHomeomorph_symm (e : M₁ ≃SL[σ₁₂] M₂) : e.symm.toHomeomorph 
 theorem coe_symm_toHomeomorph (e : M₁ ≃SL[σ₁₂] M₂) : ⇑e.toHomeomorph.symm = e.symm :=
   rfl
 
-/--
-See Note \[custom simps projection\]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections.
--/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : M₁ ≃SL[σ₁₂] M₂) : M₁ → M₂ :=
   h
 
-/-- See Note \[custom simps projection\] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : M₁ ≃SL[σ₁₂] M₂) : M₂ → M₁ :=
   h.symm
 
@@ -620,7 +618,7 @@ end AddCommMonoid
 section Aut
 
 /-!
-# Automorphisms as continuous linear equivalences and as units of the ring of endomorphisms
+### Automorphisms as continuous linear equivalences and as units of the ring of endomorphisms
 
 The next theorems cover the identification between `M ≃L[R] M` and the group of units of the ring
 `M →L[R] M`.
@@ -675,7 +673,9 @@ end Aut
 
 section AutRing
 
-/-! # Units of a ring as linear automorphisms -/
+/-!
+### Units of a ring as linear automorphisms
+-/
 
 variable (R : Type*) [Semiring R] [TopologicalSpace R] [ContinuousMul R]
 

@@ -101,10 +101,8 @@ protected theorem coe_ofClass [FunLike F α β] [BoundedContinuousMapClass F α 
 @[simp]
 theorem coe_toContinuousMap (f : α →ᵇ β) : (f.toContinuousMap : α → β) = f := rfl
 
-/--
-See Note \[custom simps projection\]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections.
--/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : α →ᵇ β) : α → β := h
 
 initialize_simps_projections BoundedContinuousFunction (toFun → apply)
@@ -698,14 +696,13 @@ instance instSemiring {R : Type*} [TopologicalSpace α] [PseudoMetricSpace R]
 section IsBoundedSMul
 
 /-!
-# `IsBoundedSMul` (in particular, topological module) structure
+## `IsBoundedSMul` (in particular, topological module) structure
 
 In this section, if `β` is a metric space and a `𝕜`-module whose addition and scalar multiplication
 are compatible with the metric structure, then we show that the space of bounded continuous
 functions from `α` to `β` inherits a so-called `IsBoundedSMul` structure (in particular, a
 `ContinuousMul` structure, which is the mathlib formulation of being a topological module), by
-using pointwise operations and checking that they are compatible with the uniform distance.
--/
+using pointwise operations and checking that they are compatible with the uniform distance. -/
 
 variable {𝕜 : Type*} [PseudoMetricSpace 𝕜] [TopologicalSpace α] [PseudoMetricSpace β]
 

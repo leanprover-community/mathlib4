@@ -390,8 +390,8 @@ section simps
 -- we don't hyperlink the note in the additive version, since that breaks syntax highlighting
 -- in the whole file.
 
-/-- See Note \[custom simps projection\] -/
-@[to_additive /--               See Note \[custom simps projection\] -/]
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection` -/]
 def Simps.symm_apply (e : M ≃* N) : N → M :=
   e.symm
 
@@ -447,25 +447,22 @@ def symmEquiv (P Q : Type*) [Mul P] [Mul Q] : (P ≃* Q) ≃ (Q ≃* P) where
 
 end Mul
 
-/--
-`Equiv.cast (congrArg _ h)` as a `MulEquiv`.
+/-- `Equiv.cast (congrArg _ h)` as a `MulEquiv`.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself.
--/
-@[to_additive (attr := simps!) /--
-                               `Equiv.cast (congrArg _ h)` as an `AddEquiv`.
+to avoid having to deal with an equality of the algebraic structure itself. -/
+@[to_additive (attr := simps!) /-- `Equiv.cast (congrArg _ h)` as an `AddEquiv`.
 
-                               Note that unlike `Equiv.cast`, this takes an equality of indices
-rather than an equality of types, to avoid having to deal with an
-equality of the algebraic structure itself.
-                               -/]
+Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
+to avoid having to deal with an equality of the algebraic structure itself. -/]
 protected def cast {ι : Type*} {M : ι → Type*} [∀ i, Mul (M i)] {i j : ι} (h : i = j) :
     M i ≃* M j where
   toEquiv := Equiv.cast (congrArg _ h)
   map_mul' _ _ := by cases h; rfl
 
-/-! # Monoids -/
+/-!
+### Monoids
+-/
 
 section MulOneClass
 variable [MulOneClass M] [MulOneClass N] [MulOneClass P]
@@ -553,7 +550,9 @@ theorem toMonoidHom_injective : Injective (toMonoidHom : M ≃* N → M →* N) 
 
 end MulOneClass
 
-/-! # Groups -/
+/-!
+### Groups
+-/
 
 /-- A multiplicative equivalence of groups preserves inversion. -/
 @[to_additive /-- An additive equivalence of additive groups preserves negation. -/]

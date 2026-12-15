@@ -188,13 +188,11 @@ protected theorem uniformContinuous {E₁ E₂ : Type*} [UniformSpace E₁] [Uni
     [IsUniformAddGroup E₂] (f : E₁ →A[R] E₂) : UniformContinuous f :=
   uniformContinuous_addMonoidHom_of_continuous f.continuous
 
-/--
-See Note \[custom simps projection\]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections.
--/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : A →A[R] B) : A → B := h
 
-/-- See Note \[custom simps projection\]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (h : A →A[R] B) : A →ₐ[R] B := h
 
 initialize_simps_projections ContinuousAlgHom (toFun → apply, toAlgHom → coe)
@@ -626,11 +624,9 @@ instance Subalgebra.isMulCommutative_topologicalClosure [T2Space A] (s : Subalge
   s.toSubsemiring.isMulCommutative_topologicalClosure
 
 open scoped IsMulCommutative in
-/--
-If a subalgebra of a topological algebra is commutative, then so is its topological closure.
+/-- If a subalgebra of a topological algebra is commutative, then so is its topological closure.
 
-See note \[reducible non-instances\].
--/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subalgebra.commSemiringTopologicalClosure [T2Space A] (s : Subalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : CommSemiring s.topologicalClosure :=
@@ -709,10 +705,8 @@ variable [Ring A]
 variable [Algebra R A] [IsSemitopologicalRing A]
 
 open scoped IsMulCommutative in
-/--
-If a subalgebra of a topological algebra is commutative, then so is its topological closure.
-See note \[reducible non-instances\].
--/
+/-- If a subalgebra of a topological algebra is commutative, then so is its topological closure.
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subalgebra.commRingTopologicalClosure [T2Space A] (s : Subalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : CommRing s.topologicalClosure :=

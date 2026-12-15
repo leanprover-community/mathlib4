@@ -669,13 +669,13 @@ theorem toOrderIso_eq_ofClass (f : α ≃*o β) : f.toOrderIso = .ofClass f :=
 def symm (f : α ≃*o β) : β ≃*o α :=
   ⟨f.toMulEquiv.symm, f.toOrderIso.symm.map_rel_iff⟩
 
-/-- See Note \[custom simps projection\]. -/
-@[to_additive /--               See Note \[custom simps projection\]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.apply (h : α ≃*o β) : α → β :=
   h
 
-/-- See Note \[custom simps projection\] -/
-@[to_additive /--               See Note \[custom simps projection\]. -/]
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.symm_apply (h : α ≃*o β) : β → α :=
   h.symm
 
