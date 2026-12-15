@@ -90,6 +90,32 @@ lemma eq_zero_of_abs_lt_dvd {m x : ℤ} (h1 : m ∣ x) (h2 : |x| < m) : x = 0 :=
   rw [Int.abs_eq_natAbs] at h2
   lia
 
+/-- A common affine step preserves an integer midpoint when twice the width of
+its correction interval is smaller than the common denominator. The three
+corrections then also form a midpoint. -/
+theorem midpoint_preserved_of_bounded_corrections
+    {P Q lo hi a b c a' b' c' da db dc : ℤ}
+    (hwidth : 2 * (hi - lo) < Q)
+    (hmid : a + c = 2 * b)
+    (ha : Q * a' = P * a + da)
+    (hb : Q * b' = P * b + db)
+    (hc : Q * c' = P * c + dc)
+    (hda : lo ≤ da ∧ da ≤ hi)
+    (hdb : lo ≤ db ∧ db ≤ hi)
+    (hdc : lo ≤ dc ∧ dc ≤ hi) :
+    a' + c' = 2 * b' ∧ da + dc = 2 * db := by
+  have hstep : Q * (a' + c' - 2 * b') = da + dc - 2 * db := by
+    rw [Int.mul_sub, Int.mul_add, Int.mul_left_comm Q 2, ha, hb, hc]
+    have hsum : P * a + P * c = 2 * (P * b) := by
+      rw [← Int.mul_add, hmid, Int.mul_left_comm P 2]
+    lia
+  have hcorrection : da + dc - 2 * db = 0 :=
+    Int.eq_zero_of_abs_lt_dvd ⟨_, hstep.symm⟩ (abs_lt.mpr ⟨by lia, by lia⟩)
+  have hQ : Q ≠ 0 := by lia
+  have hnext : a' + c' - 2 * b' = 0 :=
+    (Int.mul_eq_zero.mp (hstep.trans hcorrection)).resolve_left hQ
+  exact ⟨by lia, by lia⟩
+
 lemma abs_sub_lt_of_lt_lt {m a b : ℕ} (ha : a < m) (hb : b < m) : |(b : ℤ) - a| < m := by
   grind
 
