@@ -54,10 +54,10 @@ namespace Mathlib.Tactic.AddGroup
 
 open Lean Meta Parser Tactic
 
--- The next eight lemmas are not general purpose lemmas; they are intended for use only by
+-- The next six lemmas are not general purpose lemmas; they are intended for use only by
 -- the `add_group` tactic, and so are prefixed with `_` to keep them out of autocomplete.
 -- They handle the case where a negated element `-b` appears adjacent to a `zsmul` of the same
--- element, or adjacent to another negated copy, and the case of two adjacent copies of `b`.
+-- element, or adjacent to another negated copy.
 -- This means we also want to convert `(-1) • b` to `-b` in order to apply these lemmas.
 theorem _zsmul_neg_trick {G : Type*} [AddGroup G] (b : G) (n : ℤ) :
     n • b + (-b) = (n + (-1)) • b := by
@@ -83,14 +83,6 @@ theorem _add_neg_zsmul_trick {G : Type*} [AddGroup G] (a b : G) (n : ℤ) :
 theorem _add_neg_neg_trick {G : Type*} [AddGroup G] (a b : G) :
     a + (-b) + (-b) = a + (-2 : ℤ) • b := by
   rw [add_assoc, _neg_neg_trick]
-
-theorem _self_trick {G : Type*} [AddGroup G] (b : G) :
-    b + b = (2 : ℤ) • b :=
-  (two_zsmul b).symm
-
-theorem _add_self_trick {G : Type*} [AddGroup G] (a b : G) :
-    a + b + b = a + (2 : ℤ) • b := by
-  rw [add_assoc, _self_trick]
 
 /--
 `add_group` normalizes expressions in additive groups without assuming commutativity. Unlike
@@ -131,9 +123,10 @@ macro_rules
               Mathlib.Tactic.Group._zsmul_trick,
               Mathlib.Tactic.Group._zsmul_trick_one,
               Mathlib.Tactic.Group._zsmul_trick_one',
+              Mathlib.Tactic.Group._add_self_trick,
+              Mathlib.Tactic.Group._add_add_self_trick,
               _zsmul_neg_trick, _neg_zsmul_trick, _neg_neg_trick,
               _add_zsmul_neg_trick, _add_neg_zsmul_trick, _add_neg_neg_trick,
-              _self_trick, _add_self_trick,
               add_neg_cancel_right, neg_add_cancel_right,
               tsub_self, sub_self, add_neg_cancel, neg_add_cancel]
             $[$loc]?

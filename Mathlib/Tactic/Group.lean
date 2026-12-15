@@ -49,13 +49,15 @@ theorem _zpow_trick_one {G : Type*} [Group G] (a b : G) (m : ℤ) :
 theorem _zpow_trick_one' {G : Type*} [Group G] (a b : G) (n : ℤ) :
     a * b ^ n * b = a * b ^ (n + 1) := by rw [mul_assoc, mul_zpow_self]
 
-theorem _self_trick {G : Type*} [Group G] (b : G) :
+@[to_additive]
+theorem _mul_self_trick {G : Type*} [Group G] (b : G) :
     b * b = b ^ (2 : ℤ) :=
   (zpow_two b).symm
 
-theorem _mul_self_trick {G : Type*} [Group G] (a b : G) :
+@[to_additive]
+theorem _mul_mul_self_trick {G : Type*} [Group G] (a b : G) :
     a * b * b = a * b ^ (2 : ℤ) := by
-  rw [mul_assoc, _self_trick]
+  rw [mul_assoc, _mul_self_trick]
 
 /-- `group` normalizes expressions in multiplicative groups that occur in the goal. `group` does not
 assume commutativity, instead using only the group axioms without any information about which group
@@ -89,7 +91,7 @@ macro_rules
             ← mul_assoc,
             ← zpow_add, ← zpow_add_one, ← zpow_one_add,
             _zpow_trick, _zpow_trick_one, _zpow_trick_one',
-            _self_trick, _mul_self_trick,
+            _mul_self_trick, _mul_mul_self_trick,
             tsub_self, sub_self, add_neg_cancel, neg_add_cancel]
           $[$loc]?
         <;> ring_nf (ifUnchanged := .silent) $[$loc]?)
