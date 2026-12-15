@@ -158,7 +158,9 @@ three coefficients with a proof `hprim` that it is primitive. It returns the rea
 no certificate, and throws when `p` is not prime. -/
 def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     MetaM (Except MessageData Q(Irreducible (ofCoeffList $f))) := do
-  let hp : Q(Nat.Prime $p) ← (Primality.provePrime p).run' {}
+  let hp : Q(Nat.Prime $p) ←
+    try (Primality.provePrime p).run' {}
+    catch e => throwError "{e.toMessageData} (Rabin's test is done modulo a prime)"
   if (f.getLastD 0).natAbs % p == 0 then
     return .error m!"{p} divides the leading coefficient of the polynomial"
   let notIrreducible := m!"the polynomial is not irreducible modulo {p}"

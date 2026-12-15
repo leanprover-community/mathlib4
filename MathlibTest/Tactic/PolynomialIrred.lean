@@ -6,23 +6,36 @@ import Mathlib.Tactic.PolynomialIrred
 
 open Polynomial
 
-/-! ## Rabin certificates -/
+/-! ## Rabin certificates
 
--- `m = 1` and `m = 2` divide the degree `4`, and `m = 3` does not.
+Proves `Irreducible f` by Rabin's test modulo a prime `p` that does not divide the leading
+coefficient of `f`.
+-/
+
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
 
--- Subtraction and `C` in the input.
 example : Irreducible (X ^ 5 - X - C 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
--- Multiplication and negation in the input.
 example : Irreducible (X ^ 3 - 3 * X + -1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)
 
--- Degree `1`, which needs no certificate.
+example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 5)
+
+example : Irreducible (X ^ 2 + 1 : ℤ[X]) := by
+  polynomial_irred
+
+/-! ## Degree at most `1` -/
+
 example : Irreducible (X + 3 : ℤ[X]) := by
   polynomial_irred
+
+example : Irreducible (-7 : ℤ[X]) := by
+  polynomial_irred
+
+/-! ## Errors -/
 
 /--
 error: unsupported term
@@ -38,16 +51,11 @@ example (a : ℤ) : Irreducible (X + C a : ℤ[X]) := by
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
-/-- error: 4 is not prime -/
+/-- error: 4 is not prime (Rabin's test is done modulo a prime) -/
 #guard_msgs in
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 4)
 
--- A leading coefficient other than `1`.
-example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
-  polynomial_irred (cert := .rabin 5)
-
--- The prime divides the leading coefficient.
 /-- error: 2 divides the leading coefficient of the polynomial -/
 #guard_msgs in
 example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
@@ -58,17 +66,9 @@ example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
 example : Irreducible (2 * X + 2 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 3)
 
--- A constant, which is irreducible when its absolute value is prime.
-example : Irreducible (-7 : ℤ[X]) := by
-  polynomial_irred
-
-/-- error: 1 is not prime -/
+/-- error: 1 is not prime (a constant is irreducible exactly when its absolute value is prime) -/
 #guard_msgs in
 example : Irreducible (1 : ℤ[X]) := by
-  polynomial_irred
-
--- Without a certificate, the search rejects `2` and succeeds at `3`.
-example : Irreducible (X ^ 2 + 1 : ℤ[X]) := by
   polynomial_irred
 
 /--

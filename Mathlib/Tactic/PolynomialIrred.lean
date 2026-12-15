@@ -58,7 +58,10 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
   if l.length ≤ 1 then
     -- A constant is irreducible when its absolute value is prime.
-    let hp ← (Primality.provePrime (l.getD 0 0).natAbs).run' {}
+    let hp ←
+      try (Primality.provePrime (l.getD 0 0).natAbs).run' {}
+      catch e => throwError "{e.toMessageData} (a constant is irreducible exactly when its \
+        absolute value is prime)"
     let hn ← mkDecideProofQ q(List.length $l ≤ 1)
     return q(irreducible_ofCoeffList_of_length_le_one $hp $hn)
   let hprim : Q(coeffGcd $l = 1) ←
