@@ -964,7 +964,7 @@ instance disjointUnion : IsManifold I n (M ⊕ M') where
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
     obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he
     · obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f', f.lift_openEmbedding_trans f' IsOpenEmbedding.inl]
+      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inl]
         exact hM.compatible hf hf'
       · rw [hef, he'f']
         apply ContDiffGroupoid.mem_of_source_eq_empty
@@ -976,7 +976,7 @@ instance disjointUnion : IsManifold I n (M ⊕ M') where
         apply ContDiffGroupoid.mem_of_source_eq_empty
         ext x
         exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-      · rw [hef, he'f', f.lift_openEmbedding_trans f' IsOpenEmbedding.inr]
+      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inr]
         exact hM'.compatible hf hf'
 
 end DisjointUnion
