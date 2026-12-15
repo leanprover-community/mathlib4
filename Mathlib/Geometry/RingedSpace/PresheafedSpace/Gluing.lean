@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.HasColimits
 public import Mathlib.Topology.Gluing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gluing structured spaces
 
@@ -74,20 +77,20 @@ variable (C : Type u) [Category.{v} C]
 namespace PresheafedSpace
 
 /-- A family of gluing data consists of
-1. An index type `J`
-2. A presheafed space `U i` for each `i : J`.
-3. A presheafed space `V i j` for each `i j : J`.
-   (Note that this is `J × J → PresheafedSpace C` rather than `J → J → PresheafedSpace C` to
-   connect to the limits library more easily.)
-4. An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
-5. A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
+* An index type `J`
+* A presheafed space `U i` for each `i : J`.
+* A presheafed space `V i j` for each `i j : J`.
+  (Note that this is `J × J → PresheafedSpace C` rather than `J → J → PresheafedSpace C` to
+  connect to the limits library more easily.)
+* An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
+* A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
 
 such that
-6. `f i i` is an isomorphism.
-7. `t i i` is the identity.
-8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
-9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
+* `f i i` is an isomorphism.
+* `t i i` is the identity.
+* `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
+  `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+* `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the spaces `U i` together by identifying `V i j` with `V j i`, such
 that the `U i`'s are open subspaces of the glued space.
@@ -534,20 +537,20 @@ end PresheafedSpace
 namespace SheafedSpace
 
 /-- A family of gluing data consists of
-1. An index type `J`
-2. A sheafed space `U i` for each `i : J`.
-3. A sheafed space `V i j` for each `i j : J`.
-   (Note that this is `J × J → SheafedSpace C` rather than `J → J → SheafedSpace C` to
-   connect to the limits library more easily.)
-4. An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
-5. A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
+* An index type `J`
+* A sheafed space `U i` for each `i : J`.
+* A sheafed space `V i j` for each `i j : J`.
+  (Note that this is `J × J → SheafedSpace C` rather than `J → J → SheafedSpace C` to
+  connect to the limits library more easily.)
+* An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
+* A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
 
 such that
-6. `f i i` is an isomorphism.
-7. `t i i` is the identity.
-8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
-9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
+* `f i i` is an isomorphism.
+* `t i i` is the identity.
+* `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
+  `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+* `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the spaces `U i` together by identifying `V i j` with `V j i`, such
 that the `U i`'s are open subspaces of the glued space.
@@ -611,20 +614,20 @@ end SheafedSpace
 namespace LocallyRingedSpace
 
 /-- A family of gluing data consists of
-1. An index type `J`
-2. A locally ringed space `U i` for each `i : J`.
-3. A locally ringed space `V i j` for each `i j : J`.
-   (Note that this is `J × J → LocallyRingedSpace` rather than `J → J → LocallyRingedSpace` to
-   connect to the limits library more easily.)
-4. An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
-5. A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
+* An index type `J`
+* A locally ringed space `U i` for each `i : J`.
+* A locally ringed space `V i j` for each `i j : J`.
+  (Note that this is `J × J → LocallyRingedSpace` rather than `J → J → LocallyRingedSpace` to
+  connect to the limits library more easily.)
+* An open immersion `f i j : V i j ⟶ U i` for each `i j : J`.
+* A transition map `t i j : V i j ⟶ V j i` for each `i j : J`.
 
 such that
-6. `f i i` is an isomorphism.
-7. `t i i` is the identity.
-8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
-9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
+* `f i i` is an isomorphism.
+* `t i i` is the identity.
+* `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
+  `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+* `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the spaces `U i` together by identifying `V i j` with `V j i`, such
 that the `U i`'s are open subspaces of the glued space.
