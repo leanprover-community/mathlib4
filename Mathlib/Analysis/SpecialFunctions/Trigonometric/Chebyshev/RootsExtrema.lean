@@ -67,7 +67,7 @@ theorem one_lt_eval_T_real {n : ℤ} (hn : n ≠ 0) {x : ℝ} (hx : 1 < x) :
   exact ⟨by norm_cast, by assumption⟩
 
 /-- The Chebyshev polynomial `T n` is monotone on `[1, ∞)`. -/
-theorem monotoneOn_eval_T_real (n : ℤ) : MonotoneOn (fun x ↦ (T ℝ n).eval x) (Set.Ici 1) := by
+theorem monotoneOn_eval_T_real (n : ℤ) : MonotoneOn (T ℝ n).eval (Set.Ici 1) := by
   intro x hx y hy hxy
   dsimp only
   rw [← cosh_arcosh hx, ← cosh_arcosh hy, T_real_cosh, T_real_cosh, cosh_le_cosh, abs_mul,
@@ -77,7 +77,7 @@ theorem monotoneOn_eval_T_real (n : ℤ) : MonotoneOn (fun x ↦ (T ℝ n).eval 
 
 /-- For `n ≠ 0`, the Chebyshev polynomial `T n` is strictly monotone on `[1, ∞)`. -/
 theorem strictMonoOn_eval_T_real {n : ℤ} (hn : n ≠ 0) :
-    StrictMonoOn (fun x ↦ (T ℝ n).eval x) (Set.Ici 1) := by
+    StrictMonoOn (T ℝ n).eval (Set.Ici 1) := by
   intro x hx y hy hxy
   dsimp only
   rw [← cosh_arcosh hx, ← cosh_arcosh hy, T_real_cosh, T_real_cosh, cosh_lt_cosh, abs_mul,

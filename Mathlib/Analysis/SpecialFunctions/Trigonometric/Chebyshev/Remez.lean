@@ -49,9 +49,9 @@ theorem eval_T_real_eq_sum_node (n : ℕ) (x : ℝ) :
   conv_lhs => rw [Lagrange.eq_interpolate (strictAntiOn_node n).injOn hdeg,
     Lagrange.interpolate_eq_sum]
   simp only [eval_finsetSum, eval_mul, eval_C, eval_prod, eval_sub, eval_X]
-  refine sum_congr rfl fun i hi => ?_
+  refine sum_congr rfl fun i hi ↦ ?_
   have hpos := zero_lt_prod_node_sub_node (mem_range_succ_iff.mp hi)
-  have hne : ∏ j ∈ (range (n + 1)).erase i, (node n i - node n j) ≠ 0 := fun h => by
+  have hne : ∏ j ∈ (range (n + 1)).erase i, (node n i - node n j) ≠ 0 := fun h ↦ by
     simp [h] at hpos
   have habs : |∏ j ∈ (range (n + 1)).erase i, (node n i - node n j)| =
       (-1) ^ i * ∏ j ∈ (range (n + 1)).erase i, (node n i - node n j) := by
@@ -74,7 +74,7 @@ theorem abs_eval_le_eval_T_real_of_separated {n : ℕ} {P : ℝ[X]} (hPdeg : P.d
     |P.eval y| ≤ (T ℝ n).eval Y := by
   have hnode {i j : ℕ} (hi : i ∈ range (n + 1)) (hj : j ∈ range (n + 1)) (hij : i ≠ j) :
       0 < |node n i - node n j| :=
-    abs_pos.mpr (sub_ne_zero.mpr fun h => hij ((strictAntiOn_node n).injOn hi hj h))
+    abs_pos.mpr (sub_ne_zero.mpr fun h ↦ hij ((strictAntiOn_node n).injOn hi hj h))
   have hinj : Set.InjOn x (range (n + 1)) := by
     intro i hi j hj h
     by_contra hij
@@ -87,7 +87,7 @@ theorem abs_eval_le_eval_T_real_of_separated {n : ℕ} {P : ℝ[X]} (hPdeg : P.d
     exact_mod_cast n.lt_succ_self
   rw [Lagrange.eq_interpolate hinj hdeg, Lagrange.interpolate_eq_sum, eval_T_real_eq_sum_node]
   simp only [eval_finsetSum, eval_mul, eval_C, eval_prod, eval_sub, eval_X]
-  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i hi => ?_)
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i hi ↦ ?_)
   have hi' := mem_range_succ_iff.mp hi
   calc |(P.eval (x i) / ∏ j ∈ (range (n + 1)).erase i, (x i - x j)) *
         ∏ j ∈ (range (n + 1)).erase i, (y - x j)|
@@ -95,7 +95,7 @@ theorem abs_eval_le_eval_T_real_of_separated {n : ℕ} {P : ℝ[X]} (hPdeg : P.d
         rw [abs_mul, abs_div, abs_prod, abs_prod, prod_div_distrib]
         ring
     _ ≤ 1 * ∏ j ∈ (range (n + 1)).erase i, ((Y - node n j) / |node n i - node n j|) := by
-      refine mul_le_mul (hPbnd i hi') (prod_le_prod₀ (fun j _ => by positivity) fun j hj => ?_)
+      refine mul_le_mul (hPbnd i hi') (prod_le_prod₀ (fun j _ ↦ by positivity) fun j hj ↦ ?_)
         (by positivity) zero_le_one
       obtain ⟨hji, hj⟩ := mem_erase.mp hj
       have hj' := mem_range_succ_iff.mp hj
