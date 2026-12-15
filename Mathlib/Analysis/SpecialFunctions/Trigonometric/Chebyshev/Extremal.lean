@@ -39,10 +39,8 @@ similar approach.
 By monotonicity of `2 ^ (n - 1)`, we can assume that `P` has degree exactly `n`.
 Using Lagrange interpolation, we can give a formula for the leading coefficient of `P`
 as a linear combination of the values of `P` on the Chebyshev nodes (`sumNodes_eq_coeff`).
-
 The Chebyshev polynomial `T_n` has value `±1` on the nodes, with the same signs as the
 coefficients of the linear combination (`negOnePow_mul_leadingCoeffC_pos`).
-
 Since `|P (x)| ≤ 1` on the nodes, this implies that the leading coefficient of `P` is bounded
 by that of `T_n`, which is known to equal `2 ^ (n - 1)`.
 Moreover, equality holds iff `P` and `T_n` agree on the nodes, which implies that they coincide.

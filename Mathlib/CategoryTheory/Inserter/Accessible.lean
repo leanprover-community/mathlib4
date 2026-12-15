@@ -835,8 +835,7 @@ def functor : Λ ⥤ CostructuredArrow (isCardinalPresentable K κ).ι E.obj whe
 
 /-- Given, `S : Seg κ Λ E` and `u < v`,
 this is the map `F (S.ξ u) ⟶ G (S.ξ v)` corresponding to `Sᵥ.ψᵤᵥ`
-(recall that `S.ξ u` is `Sᵥ.ξ u`
- for all `u ≤ v`). -/
+(recall that `S.ξ u` is `Sᵥ.ξ u` for all `u ≤ v`). -/
 def ψ (u v : Λ) (huv : u < v := by valid) :
     F.obj (S.functor.obj u).left.obj ⟶ G.obj (S.functor.obj v).left.obj :=
   F.map (S.ξObjIso u v huv.le).hom.left.hom ≫

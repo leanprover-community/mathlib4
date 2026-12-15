@@ -56,8 +56,7 @@ variable (F : C ⥤ D) {L : D ⥤ C}
 L(FA ⨯ B) ⟶ LFA ⨯ LB ⟶ A ⨯ LB
 ```
 
-natural
- in `B`, where the first morphism is the product comparison and the latter uses the counit
+natural in `B`, where the first morphism is the product comparison and the latter uses the counit
 of the adjunction.
 
 We will show that if `C` and `D` are Cartesian closed, then this morphism is an isomorphism for all

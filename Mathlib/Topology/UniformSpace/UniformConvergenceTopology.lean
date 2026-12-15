@@ -132,7 +132,6 @@ connection API to do most of the work.
 
 * {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter X
 
-
 ## Tags
 
 uniform convergence

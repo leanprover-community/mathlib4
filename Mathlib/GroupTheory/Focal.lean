@@ -37,7 +37,6 @@ This file defines the focal subgroup and proves the Focal Subgroup Theorem.
 ## References
 
 * {cite "Gorenstein1968"}[D. Gorenstein, _Finite Groups_]
-
 -/
 
 @[expose] public section

@@ -50,7 +50,6 @@ and `MonomialOrder.lex_lt_iff` rewrite the ordering as comparisons in the type `
 * {cite "coxlittleoshea1997"}[D. Cox, J. Little, D. O'Shea, _Ideals, varieties, and algorithms_]
 * {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner bases_]
 
-
 ## Note
 
 In algebraic geometry, when the finitely many variables are indexed by integers,

@@ -47,8 +47,7 @@ A sequence `u` has the property that its ratio of successive differences is boun
 when there is a positive real number `C` such that, for all n ∈ ℕ,
 `(u (n + 2) - u (n + 1)) ≤ C * (u (n + 1) - u n)`
 -/
-def SuccDiffBounded
- (C : ℕ) (u : ℕ → ℕ) : Prop :=
+def SuccDiffBounded (C : ℕ) (u : ℕ → ℕ) : Prop :=
   ∀ n : ℕ, u (n + 2) - u (n + 1) ≤ C • (u (n + 1) - u n)
 
 namespace Finset

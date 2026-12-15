@@ -55,8 +55,7 @@ variable (T' : Type*) [CommSemiring T'] [Algebra R T'] [IsLocalization S T']
 
 /-- The equivalence relation on `M × S` where `(m1, s1) ≈ (m2, s2)` if and only if
 for some `(u : S)`, `u * (s2 • m1 - s1 • m2) = 0` -/
-def r (a b
- : M × S) : Prop :=
+def r (a b : M × S) : Prop :=
   ∃ u : S, u • b.2 • a.1 = u • a.2 • b.1
 
 lemma oreEqv_eq_r : (OreLocalization.oreEqv S M).r = r S M := by
