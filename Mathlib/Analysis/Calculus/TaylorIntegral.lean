@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Taylor's formula with an integral remainder in higher dimensions
 
@@ -58,7 +61,7 @@ variable {f : E → F} {x y : E} {n : ℕ}
 
 variable [CompleteSpace F]
 
-/-- *Taylor's theorem with remainder in integral form*. If `f` is `n + 1` times continuously
+/-- _Taylor's theorem with remainder in integral form_. If `f` is `n + 1` times continuously
 differentiable, then `f (x + y)` is given by
 `∑ k in 0..n, D^k f(x; y,..,y) / k! + 1/n! ∫ t in 0..1, (1 - t) ^ n • D^{n+1}f (x + t • y; y,..,y)`,
 where `D^k f` denotes the iterated derivative of `f`.

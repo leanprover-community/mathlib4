@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Least upper bound and greatest lower bound properties for integers
 
 In this file we prove that a bounded above nonempty set of integers has the greatest element, and a

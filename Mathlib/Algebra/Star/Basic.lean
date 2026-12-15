@@ -75,6 +75,16 @@ class InvolutiveStar (R : Type u) extends Star R where
 export InvolutiveStar (star_involutive)
 
 @[simp]
+theorem star_dite [Star R] (P : Prop) [Decidable P] (a : P → R) (b : ¬P → R) :
+    star (if h : P then a h else b h) = if h : P then star (a h) else star (b h) :=
+  apply_dite star P a b
+
+@[simp]
+theorem star_ite [Star R] (P : Prop) [Decidable P] (a b : R) :
+    star (if P then a else b) = if P then star a else star b :=
+  apply_ite star P a b
+
+@[simp]
 theorem star_star [InvolutiveStar R] (r : R) : star (star r) = r :=
   star_involutive _
 
@@ -459,7 +469,7 @@ export StarHomClass (map_star)
 
 end
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 namespace Units
 
@@ -664,7 +674,7 @@ instance [NonUnitalNonAssocSemiring R] [StarAddMonoid R] [IsProperStar R] : IsPr
 
 section IsStarOrtho
 
-/-- Two elements `p` and `q` in a ⋆-ring are *star-orthogonal* if `p * star q = 0`
+/-- Two elements `p` and `q` in a ⋆-ring are _star-orthogonal_ if `p * star q = 0`
 and `star q * p = 0`. If `p` and `q` are both self-adjoint, this reduces to `p * q = 0`
 (see `IsSelfAdjoint.isStarOrtho_iff_mul_eq_zero`).
 

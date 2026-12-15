@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Topology.Algebra.IsUniformGroup.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The dominated convergence theorem
 

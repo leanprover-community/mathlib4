@@ -12,6 +12,9 @@ public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Order.Interval.Finset.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sorting tuples by their values
 
@@ -101,7 +104,7 @@ theorem monotone_sort (f : Fin n → α) : Monotone (f ∘ sort f) := by
 outputs of `f`, so that `f ∘ sortDesc f` is decreasing.
 
 Unlike `sort f ∘ Fin.revPerm`, which also arranges `f` in decreasing order, `sortDesc f` is a
-*stable* sort: among indices with equal `f`-value it keeps their original order
+_stable_ sort: among indices with equal `f`-value it keeps their original order
 (`isStable_sortDesc`), whereas `sort f ∘ Fin.revPerm` reverses it and so is stable only when `f`
 is injective (`isStable_sort_comp_rev_iff`), in which case the two coincide
 (`sort_comp_rev_eq_sortDesc_of_injective`). -/
@@ -284,7 +287,7 @@ theorem isStable_iff {α γ : Type*} [LinearOrder α] (f : α → γ) (σ : Equi
     exact (h hfij).mpr
 
 /-- `sort f ∘ Fin.rev` is a stable sort exactly when `f` is injective: on tied values it orders
-them by *decreasing* index, the opposite of the stable `sortDesc f`. -/
+them by _decreasing_ index, the opposite of the stable `sortDesc f`. -/
 theorem isStable_sort_comp_rev_iff :
     IsStable f (sort f ∘ Fin.rev) ↔ Function.Injective f := by
   refine ⟨fun hσ => ?_, fun inj => ?_⟩

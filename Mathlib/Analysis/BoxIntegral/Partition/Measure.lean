@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.BoxIntegral.Partition.Additive
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Box-additive functions defined by measures
 

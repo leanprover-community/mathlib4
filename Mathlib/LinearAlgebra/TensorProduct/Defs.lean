@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Congruence.Hom
 
 import Mathlib.Tactic.NormNum.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tensor product of modules over commutative semirings
 

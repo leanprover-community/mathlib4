@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unramified morphisms
 

@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.Unramified.Finite
 public import Mathlib.RingTheory.Unramified.Locus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unramified algebras over fields
 
@@ -26,7 +29,7 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section

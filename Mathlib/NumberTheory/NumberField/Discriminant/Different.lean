@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import Mathlib.RingTheory.DedekindDomain.LinearDisjoint
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Absolute) Discriminant and Different Ideal
 

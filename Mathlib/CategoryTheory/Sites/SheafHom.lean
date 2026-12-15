@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Internal hom of sheaves
 
 In this file, given two sheaves `F` and `G` on a site `(C, J)` with values

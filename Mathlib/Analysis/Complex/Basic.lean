@@ -232,7 +232,7 @@ theorem dist_conj_comm (z w : ℂ) : dist (conj z) w = dist z (conj w) := by
   rw [← dist_conj_conj, conj_conj]
 
 theorem nnDist_conj_comm (z w : ℂ) : nnDist (conj z) w = nnDist z (conj w) :=
-  Subtype.ext <| dist_conj_comm _ _
+  Nonneg.ext <| dist_conj_comm _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_conj_comm := nnDist_conj_comm
 
@@ -626,7 +626,7 @@ section slitPlane
 
 open scoped ComplexOrder
 
-/-- The *slit plane* is the complex plane with the closed negative real axis removed. -/
+/-- The _slit plane_ is the complex plane with the closed negative real axis removed. -/
 def slitPlane : Set ℂ := {z | 0 < z.re ∨ z.im ≠ 0}
 
 lemma mem_slitPlane_iff {z : ℂ} : z ∈ slitPlane ↔ 0 < z.re ∨ z.im ≠ 0 := Set.mem_ofPred
@@ -637,7 +637,7 @@ lemma mem_slitPlane_or_neg_mem_slitPlane {z : ℂ} (hz : z ≠ 0) :
   rw [mem_slitPlane_iff, mem_slitPlane_iff]
   rw [ne_eq, Complex.ext_iff] at hz
   push Not at hz
-  simp_all only [ne_eq, zero_re, zero_im, neg_re, Left.neg_pos_iff, neg_im, neg_eq_zero]
+  simp only [ne_eq, neg_re, Left.neg_pos_iff, neg_im, neg_eq_zero]
   by_contra! contra
   exact hz (le_antisymm contra.1.1 contra.2.1) contra.1.2
 

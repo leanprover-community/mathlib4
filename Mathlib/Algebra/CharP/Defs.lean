@@ -12,6 +12,9 @@ import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic of semirings
 
@@ -36,7 +39,7 @@ variable [AddMonoidWithOne R] (p : ℕ)
 
 /-- The generator of the kernel of the unique homomorphism ℕ → R for a semiring R.
 
-*Warning*: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
+_Warning_: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
 * `CharP R 0` asks that only `0 : ℕ` maps to `0 : R` under the map `ℕ → R`;
 * `CharZero R` requires an injection `ℕ ↪ R`.
 

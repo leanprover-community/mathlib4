@@ -17,6 +17,9 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The interaction of linear span and tensor product for mixed scalars.
 -/

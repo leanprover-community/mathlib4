@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.Subrepresentation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intertwining maps
 
@@ -206,6 +209,8 @@ def id : IntertwiningMap ρ ρ where
 
 @[simp]
 lemma toLinearMap_id : (id ρ).toLinearMap = LinearMap.id := rfl
+
+@[simp] lemma mk_id (h) : (⟨LinearMap.id, h⟩ : IntertwiningMap ρ ρ) = id ρ := rfl
 
 @[simp] lemma coe_id : ⇑(id ρ) = _root_.id := rfl
 @[simp high] lemma id_apply (v : V) : id ρ v = v := rfl

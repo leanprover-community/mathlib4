@@ -33,7 +33,7 @@ theorem extracted_1 (i j k : Nat) (h₀ : i ≤ j) (h₁ : j ≤ k) : i ≤ k :=
 * TODO: Add tactic code actions?
 * Output may produce lines with more than 100 characters
 
-### Caveat
+## Caveat
 
 Tl;dr: sometimes, using `set_option [your pp option] in extract_goal` may work where `extract_goal`
 does not.

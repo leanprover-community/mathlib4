@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Criteria under which a Dedekind domain is a PID
 
