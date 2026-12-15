@@ -1116,9 +1116,6 @@ lemma withBotDegree_le_withBotDegree_of_support_subset
   rw [m.withBotDegree_le_withBotDegree_iff_of_ne_zero _ hg]
   exact m.degree_le_degree_of_support_subset h
 
-lemma toWithBotSyn_monotone : Monotone m.toWithBotSyn := by
-  simp [toWithBotSyn, toSyn_monotone]
-
 lemma withBotDegree_le_coe_degree (f : MvPolynomial σ R) : m.withBotDegree f ≤ m.degree f := by
   by_cases hf : f = 0
   · simp [hf]
