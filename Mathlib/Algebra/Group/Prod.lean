@@ -326,7 +326,7 @@ namespace MonoidHom
 variable (M N) [MulOneClass M] [MulOneClass N]
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `M`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `A` -/]
 def fst : M × N →* M :=
@@ -335,7 +335,7 @@ def fst : M × N →* M :=
     map_mul' := fun _ _ => rfl }
 
 /-- Given monoids `M`, `N`, the natural projection homomorphism from `M × N` to `N`. -/
-@[to_additive
+@[to_additive (attr := simps)
       /-- Given additive monoids `A`, `B`, the natural projection homomorphism
       from `A × B` to `B` -/]
 def snd : M × N →* N :=
