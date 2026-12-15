@@ -41,6 +41,12 @@ instance _root_.DivisionSemiring.toNNRatAlgebra : Algebra ℚ≥0 R where
   algebraMap := castHom _
   commutes' := cast_commute
 
+theorem cast_mul_eq_nnqsmul (n m : ℚ≥0) : ((n * m : ℚ≥0) : R) = n • (m : R) := by
+  rw [← smul_one_eq_cast, ← smul_one_eq_cast, mul_smul]
+
+theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : ((n * m : ℚ≥0) : R) = m • (n : R) :=
+  mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
+
 instance _root_.RingHomClass.toLinearMapClassNNRat [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ≥0 R S where
   map_smulₛₗ f q a := by simp [smul_def, cast_id]
