@@ -196,6 +196,7 @@ open Complex Set
 
 variable {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) (n : ℕ)
 
+@[simp]
 theorem digamma_zero : digamma 0 = 0 := by simpa using (digamma_ofReal (x := 0)).symm
 
 theorem digamma_one : digamma 1 = - Real.eulerMascheroniConstant := by
@@ -246,7 +247,8 @@ theorem monotoneOn_digamma : MonotoneOn digamma (Ioi 0) :=
   monotoneOn_deriv_log_Gamma.congr fun _ _ ↦ by grind [digamma_eq_deriv_log_Gamma]
 
 /-- `ψ(x) ≤ log x ≤ ψ(x + 1)`. -/
-theorem digamma_le_log_le (hx : 0 < x) : digamma x ≤ x.log ∧ x.log ≤ digamma (x + 1) := by
+private theorem digamma_le_log_le (hx : 0 < x) :
+    digamma x ≤ x.log ∧ x.log ≤ digamma (x + 1) := by
   have : ContinuousOn (·.Gamma.log) (Icc x (x + 1)) := fun _ _ ↦
     (differentiableAt_log_Gamma (by grind [ne_neg_natCast_of_pos])).continuousAt.continuousWithinAt
   obtain ⟨c, _, hcs⟩ := exists_deriv_eq_slope (·.Gamma.log) (by linarith) this
@@ -256,6 +258,11 @@ theorem digamma_le_log_le (hx : 0 < x) : digamma x ≤ x.log ∧ x.log ≤ digam
   rw [digamma_eq_deriv_log_Gamma (ne_neg_natCast_of_pos hx),
     digamma_eq_deriv_log_Gamma (ne_neg_natCast_of_pos (by linarith)), this]
   constructor <;> apply monotoneOn_deriv_log_Gamma <;> grind
+
+theorem digamma_le_log (hx : 0 < x) : digamma x ≤ x.log := (digamma_le_log_le hx).left
+
+theorem log_le_digamma_add_one (hx : 0 < x) : x.log ≤ digamma (x + 1) :=
+  (digamma_le_log_le hx).right
 
 /-- **`|ψ(x) − log x| ≤ 1 / x` for real `x > 0`**. -/
 theorem abs_digamma_sub_log_le (hx : 0 < x) : |digamma x - x.log| ≤ 1 / x := by
@@ -361,44 +368,6 @@ theorem summable_gaussTerm : Summable (gaussTerm s) := by
       (by nlinarith : (n + 1) * ‖s + n‖ ≥ n ^ 2 / 2)]
     ring_nf; rfl
 
-include hs in
-theorem summable_recipDiff : Summable fun k : ℕ ↦ 1 / (s + k) - 1 / (s + k + 1) :=
-  ((summable_gaussTerm (mem_gammaAnalyticSet_add_one hs)).sub (summable_gaussTerm hs)).congr
-    (by grind [gaussTerm])
-
-include hs in
-theorem tsum_recipTelescope : ∑' k : ℕ, (1 / (s + k) - 1 / (s + k + 1)) = 1 / s := by
-  refine (hasSum_iff_tendsto_nat_of_summable_norm ?_ |>.mpr ?_).tsum_eq
-  · exact summable_norm_iff.mpr (summable_recipDiff hs)
-  have (n : ℕ) : ∑ k ∈ .range n, (1 / (s + k) - 1 / (s + k + 1)) = 1 / s - 1 / (s + n) := by
-    grind [Finset.sum_congr, Nat.cast_zero, Finset.sum_range_sub' (fun k ↦ 1 / (s + k)) n]
-  simp_rw [this]
-  suffices Tendsto (fun n : ℕ ↦ (1 : ℂ) / (s + n)) atTop (𝓝 0) by
-    simpa using tendsto_const_nhds.sub this
-  rw [tendsto_zero_iff_norm_tendsto_zero]
-  simp only [one_div, norm_inv]
-  refine tendsto_inv_atTop_zero.comp (tendsto_atTop_mono (fun n ↦ ?_)
-    (tendsto_atTop_add_const_right atTop (-‖s‖) tendsto_natCast_atTop_atTop))
-  grind [norm_natCast, norm_neg, norm_sub_norm_le (n : ℂ) (-s)]
-
-include hs in
-/-- The error is 1-periodic. -/
-theorem gaussErr_add_one : gaussErr (s + 1) = gaussErr s := by
-  have : gaussSeries (s + 1) - gaussSeries s = 1 / s := by
-    simp only [gaussSeries, add_sub_add_left_eq_sub, ← Summable.tsum_sub,
-      mem_gammaAnalyticSet_add_one hs, summable_gaussTerm, hs]
-    convert! tsum_recipTelescope hs using 3 with k
-    grind [gaussTerm]
-  grind [gaussErr, digamma_apply_add_one s hs]
-
-/-- **Base case**: the error vanishes at the positive integers. -/
-theorem gaussErr_natCast_add_one (n : ℕ) : gaussErr (n + 1) = 0 := by
-  induction n with
-  | zero => grind [gaussErr, gaussSeries, tsum_zero, gaussTerm, digamma_one]
-  | succ n =>
-    have : ((n : ℂ) + 1) ∈ gammaAnalyticSet := by simp [gammaAnalyticSet]; norm_cast; grind
-    grind [Nat.cast_add, Nat.cast_one, gaussErr_add_one]
-
 include hx in
 theorem partialSum_gaussTerm_ofReal (N : ℕ) : ∑ k ∈ .range N, gaussTerm x k
       = digamma (N + 1) + Real.eulerMascheroniConstant - digamma (x + N) + digamma x := by
@@ -480,7 +449,6 @@ theorem differentiableOn_gaussSeries : DifferentiableOn ℂ gaussSeries gammaAna
   exact (differentiableOn_const _).sub
     ((differentiableOn_const _).div (by fun_prop) fun s hs ↦ by grind [hs n])
 
-
 theorem analyticOnNhd_gaussErr : AnalyticOnNhd ℂ gaussErr gammaAnalyticSet :=
   (differentiableOn_digamma.sub differentiableOn_gaussSeries).analyticOnNhd
     isOpen_gammaAnalyticSet
@@ -513,6 +481,10 @@ theorem digamma_eq_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
     digamma s = -Real.eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (s + n)) := by
   simpa [gaussErr, gaussSeries, gaussTerm, sub_eq_zero] using gaussErr_eq_zero (s := s) hs
 
+theorem hasSum_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
+    HasSum (fun n : ℕ ↦ 1 / (n + 1) - 1 / (s + n)) (digamma s + Real.eulerMascheroniConstant) := by
+  simpa [digamma_eq_gaussSeries hs] using (summable_gaussSeries hs).hasSum
+
 end
 
 end Complex
@@ -532,6 +504,10 @@ theorem digamma_eq_gaussSeries {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
   rw [← Complex.ofReal_inj]; push_cast
   convert Complex.digamma_eq_gaussSeries (s := x) (mod_cast hx)
   simp [← Complex.digamma_ofReal]
+
+theorem hasSum_gaussSeries {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
+    HasSum (fun n : ℕ ↦ 1 / (n + 1) - 1 / (x + n)) (digamma x + eulerMascheroniConstant) := by
+  simpa [digamma_eq_gaussSeries hx] using (summable_gaussSeries hx).hasSum
 
 end
 
