@@ -53,7 +53,8 @@ For PRs, branch pushes other than `master`, and Bors `trying` runs, [the routing
 uses the import graph from a master build to predict how many Mathlib modules need to rebuild.
 It marks builds of at least 2,000 modules as large. Bors `staging` batches always count as large.
 Set `MATHLIB_CI_LARGE_BUILDS` to `true` to send large builds to the `large` runner pool.
-Until then, CI only logs the prediction. Tests and lint always use the usual pool.
+Until then, CI logs predictions in parallel with the build. Tests and lint always use the usual pool.
+The master post-build job publishes the graph separately so predictions skip the declaration dumps.
 
 ## Pull requests
 

@@ -36,6 +36,4 @@ jobs:
       tools_branch_ref: ${{ github.sha }}
       # We don't want 'bors try' runs to compete with merge-candidates, so we pool trying with PR runs
       runs_on: ${{ github.ref_name == 'trying' && 'pr' || 'bors' }}
-      # Staging batches can combine several PRs.
-      route: ${{ github.ref_name == 'trying' && 'predict' || 'large' }}
     secrets: inherit

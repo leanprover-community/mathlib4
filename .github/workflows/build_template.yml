@@ -21,9 +21,6 @@ on:
       runs_on:
         type: string
         required: true
-      route:
-        # `predict` estimates the build size. `large` skips prediction. Empty disables routing.
-        type: string
       cache_environment:
         # GitHub environment for the `upload_cache` and `upload_test_cache` jobs. Its only
         # role is to fix the OIDC `sub` claim to `...:environment:<name>`, which the cache
@@ -49,11 +46,16 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
+  # A fork PR can target master, so check the event before the branch.
   route:
     name: Route
-    if: ${{ inputs.route == 'predict' }}
+    if: >-
+      vars.MATHLIB_CI_LARGE_BUILDS == 'true' &&
+      (github.event_name == 'pull_request_target' ||
+       (github.event_name == 'push' && github.ref_type == 'branch' &&
+        github.ref_name != 'master' && github.ref_name != 'staging'))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 1
     continue-on-error: true
     permissions:
       contents: read
@@ -61,7 +63,7 @@ jobs:
     outputs:
       large: ${{ steps.route.outputs.large }}
       modules: ${{ steps.route.outputs.modules }}
-    steps:
+    steps: &predict_build_size
       - &checkout_local_actions
         name: Checkout local actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -81,15 +83,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           HEAD_SHA: ${{ inputs.pr_branch_ref }}
-        run: python3 "${CI_SCRIPTS_DIR}/route/route_build.py"
+        run: timeout 20s python3 "${CI_SCRIPTS_DIR}/route/route_build.py"
+
+  # While we only log predictions, the build can start without waiting for one.
+  observe:
+    name: Record build size
+    if: >-
+      vars.MATHLIB_CI_LARGE_BUILDS != 'true' &&
+      (github.event_name == 'pull_request_target' ||
+       (github.event_name == 'push' && github.ref_type == 'branch' &&
+        github.ref_name != 'master' && github.ref_name != 'staging'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    steps: *predict_build_size
 
   build:
     name: Build
     needs: route
     if: ${{ !cancelled() }} # Build even if prediction failed or was skipped.
+    # Only staging batches use the bors pool. Treat the whole batch as large.
     runs-on: >-
       ${{ vars.MATHLIB_CI_LARGE_BUILDS == 'true' &&
-          (inputs.route == 'large' || needs.route.outputs.large == 'true') &&
+          (inputs.runs_on == 'bors' || needs.route.outputs.large == 'true') &&
           'large' || inputs.runs_on }}
     # This job builds (potentially fork) PR code, so it must not inherit any
     # write-capable token. `actions: read` lets get-tools and get-cache download
@@ -121,7 +140,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
           CONCURRENCY_GROUP: ${{ inputs.concurrency_group }}
-          ROUTE_LARGE: ${{ inputs.route == 'large' || needs.route.outputs.large }}
+          ROUTE_LARGE: ${{ inputs.runs_on == 'bors' || needs.route.outputs.large }}
           ROUTE_MODULES: ${{ needs.route.outputs.modules }}
         shell: bash # there is no script body, so this is safe to "run" outside landrun.
         run: |
@@ -236,25 +255,6 @@ jobs:
         run: |
           cd pr-branch
           du .lake/build/lib/lean/Mathlib || echo "This code should be unreachable"
-
-      # Publish early for PRs based on this commit. Routing must not block the cache upload.
-      - name: generate the import graph
-        id: graph
-        if: inputs.publish_cache
-        continue-on-error: true
-        run: |
-          cd pr-branch
-          lake exe graph .lake/import_graph.dot
-          [[ -f .lake/import_graph.dot && ! -L .lake/import_graph.dot ]]
-
-      - name: upload the import graph
-        if: steps.graph.outcome == 'success'
-        continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: import-graph-dot
-          path: pr-branch/.lake/import_graph.dot
-          retention-days: 90
 
       # Note: we should not be including `Archive` and `Counterexamples` in the cache.
       # We do this for now for the sake of not rebuilding them in every CI run
@@ -1174,6 +1174,25 @@ jobs:
         run: |
           python3 scripts/yaml_check.py docs/100.yaml docs/1000.yaml docs/overview.yaml docs/undergrad.yaml
           lake exe check-yaml
+
+      # Keep graph generation on the hosted runner, off the build and cache upload path.
+      # Only master supplies graphs. Route downloads just the graph, without declaration dumps.
+      - name: generate the import graph
+        id: graph
+        if: inputs.publish_cache
+        continue-on-error: true
+        run: |
+          lake exe graph "$RUNNER_TEMP/import_graph.dot"
+          [[ -f "$RUNNER_TEMP/import_graph.dot" && ! -L "$RUNNER_TEMP/import_graph.dot" ]]
+
+      - name: upload the import graph
+        if: steps.graph.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: import-graph-dot
+          path: ${{ runner.temp }}/import_graph.dot
+          retention-days: 90
 
       - name: wait for the declaration dump
         wait: dump
