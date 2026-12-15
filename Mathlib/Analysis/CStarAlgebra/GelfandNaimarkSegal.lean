@@ -180,8 +180,8 @@ lemma leftMulMapPreGNS_mul_eq_comp (a b : A) :
   ext c; simp [mul_assoc]
 
 /--
-This proves {name (full := MulActionHom.map_smul')}`map_smul'` of `gnsNonUnitalStarAlgHom` so that
-{name (full := ZeroHom.map_zero')}`map_zero'` can be proven as a direct consequence.
+This proves {name}`MulActionHom.map_smul'` of `gnsNonUnitalStarAlgHom` so that
+{name}`ZeroHom.map_zero'` can be proven as a direct consequence.
 -/
 @[simp]
 private lemma completion_leftMulMapPreGNS_map_smul (m : ℂ) (x : A) :
