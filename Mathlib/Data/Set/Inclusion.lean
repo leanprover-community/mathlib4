@@ -21,7 +21,7 @@ namespace Set
 variable {α : Type*} {s t u : Set α}
 
 /-- `inclusion` is the "identity" function between two subsets `s` and `t`, where `s ⊆ t` -/
-@[expose, implicit_reducible]
+@[expose, instance_reducible]
 def inclusion (h : s ⊆ t) : s → t := fun x ↦ ⟨x, h x.prop⟩
 
 theorem inclusion_self (x : s) : inclusion Subset.rfl x = x :=
