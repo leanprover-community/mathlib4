@@ -111,6 +111,7 @@ section PiPartialOrder
 variable [DecidableEq ι] [∀ i, PartialOrder (α i)]
 
 -- Porting note: Dot notation on `Function.update` broke
+@[to_dual self]
 theorem image_update_Icc (f : ∀ i, α i) (i : ι) (a b : α i) :
     update f i '' Icc a b = Icc (update f i a) (update f i b) := by
   ext x
@@ -124,106 +125,70 @@ theorem image_update_Icc (f : ∀ i, α i) (i : ι) (a b : α i) :
     · exact Function.update_self ..
     · simpa only [Function.update_of_ne hij.symm, le_antisymm_iff] using! h j (mem_univ j)
 
+@[to_dual]
 theorem image_update_Ico (f : ∀ i, α i) (i : ι) (a b : α i) :
     update f i '' Ico a b = Ico (update f i a) (update f i b) := by
   rw [← Icc_sdiff_right, ← Icc_sdiff_right, image_sdiff (update_injective _ _), image_singleton,
     image_update_Icc]
 
-theorem image_update_Ioc (f : ∀ i, α i) (i : ι) (a b : α i) :
-    update f i '' Ioc a b = Ioc (update f i a) (update f i b) := by
-  rw [← Icc_sdiff_left, ← Icc_sdiff_left, image_sdiff (update_injective _ _), image_singleton,
-    image_update_Icc]
-
+@[to_dual self]
 theorem image_update_Ioo (f : ∀ i, α i) (i : ι) (a b : α i) :
     update f i '' Ioo a b = Ioo (update f i a) (update f i b) := by
   rw [← Ico_sdiff_left, ← Ico_sdiff_left, image_sdiff (update_injective _ _), image_singleton,
     image_update_Ico]
 
+@[to_dual image_update_Icc_right]
 theorem image_update_Icc_left (f : ∀ i, α i) (i : ι) (a : α i) :
     update f i '' Icc a (f i) = Icc (update f i a) f := by simpa using image_update_Icc f i a (f i)
 
+@[to_dual image_update_Ioc_right]
 theorem image_update_Ico_left (f : ∀ i, α i) (i : ι) (a : α i) :
     update f i '' Ico a (f i) = Ico (update f i a) f := by simpa using image_update_Ico f i a (f i)
 
+@[to_dual image_update_Ico_right]
 theorem image_update_Ioc_left (f : ∀ i, α i) (i : ι) (a : α i) :
     update f i '' Ioc a (f i) = Ioc (update f i a) f := by simpa using image_update_Ioc f i a (f i)
 
+@[to_dual image_update_Ioo_right]
 theorem image_update_Ioo_left (f : ∀ i, α i) (i : ι) (a : α i) :
     update f i '' Ioo a (f i) = Ioo (update f i a) f := by simpa using image_update_Ioo f i a (f i)
 
-theorem image_update_Icc_right (f : ∀ i, α i) (i : ι) (b : α i) :
-    update f i '' Icc (f i) b = Icc f (update f i b) := by simpa using image_update_Icc f i (f i) b
-
-theorem image_update_Ico_right (f : ∀ i, α i) (i : ι) (b : α i) :
-    update f i '' Ico (f i) b = Ico f (update f i b) := by simpa using image_update_Ico f i (f i) b
-
-theorem image_update_Ioc_right (f : ∀ i, α i) (i : ι) (b : α i) :
-    update f i '' Ioc (f i) b = Ioc f (update f i b) := by simpa using image_update_Ioc f i (f i) b
-
-theorem image_update_Ioo_right (f : ∀ i, α i) (i : ι) (b : α i) :
-    update f i '' Ioo (f i) b = Ioo f (update f i b) := by simpa using image_update_Ioo f i (f i) b
-
 variable [∀ i, One (α i)]
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem image_mulSingle_Icc (i : ι) (a b : α i) :
     Pi.mulSingle i '' Icc a b = Icc (Pi.mulSingle i a) (Pi.mulSingle i b) :=
   image_update_Icc _ _ _ _
 
-@[to_additive]
+@[to_dual (attr := to_additive)]
 theorem image_mulSingle_Ico (i : ι) (a b : α i) :
     Pi.mulSingle i '' Ico a b = Ico (Pi.mulSingle i a) (Pi.mulSingle i b) :=
   image_update_Ico _ _ _ _
 
-@[to_additive]
-theorem image_mulSingle_Ioc (i : ι) (a b : α i) :
-    Pi.mulSingle i '' Ioc a b = Ioc (Pi.mulSingle i a) (Pi.mulSingle i b) :=
-  image_update_Ioc _ _ _ _
-
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem image_mulSingle_Ioo (i : ι) (a b : α i) :
     Pi.mulSingle i '' Ioo a b = Ioo (Pi.mulSingle i a) (Pi.mulSingle i b) :=
   image_update_Ioo _ _ _ _
 
-@[to_additive]
+@[to_dual (attr := to_additive) image_mulSingle_Icc_right]
 theorem image_mulSingle_Icc_left (i : ι) (a : α i) :
     Pi.mulSingle i '' Icc a 1 = Icc (Pi.mulSingle i a) 1 :=
   image_update_Icc_left _ _ _
 
-@[to_additive]
+@[to_dual (attr := to_additive) image_mulSingle_Ioc_right]
 theorem image_mulSingle_Ico_left (i : ι) (a : α i) :
     Pi.mulSingle i '' Ico a 1 = Ico (Pi.mulSingle i a) 1 :=
   image_update_Ico_left _ _ _
 
-@[to_additive]
+@[to_dual (attr := to_additive) image_mulSingle_Ico_right]
 theorem image_mulSingle_Ioc_left (i : ι) (a : α i) :
     Pi.mulSingle i '' Ioc a 1 = Ioc (Pi.mulSingle i a) 1 :=
   image_update_Ioc_left _ _ _
 
-@[to_additive]
+@[to_dual (attr := to_additive) image_mulSingle_Ioo_right]
 theorem image_mulSingle_Ioo_left (i : ι) (a : α i) :
     Pi.mulSingle i '' Ioo a 1 = Ioo (Pi.mulSingle i a) 1 :=
   image_update_Ioo_left _ _ _
-
-@[to_additive]
-theorem image_mulSingle_Icc_right (i : ι) (b : α i) :
-    Pi.mulSingle i '' Icc 1 b = Icc 1 (Pi.mulSingle i b) :=
-  image_update_Icc_right _ _ _
-
-@[to_additive]
-theorem image_mulSingle_Ico_right (i : ι) (b : α i) :
-    Pi.mulSingle i '' Ico 1 b = Ico 1 (Pi.mulSingle i b) :=
-  image_update_Ico_right _ _ _
-
-@[to_additive]
-theorem image_mulSingle_Ioc_right (i : ι) (b : α i) :
-    Pi.mulSingle i '' Ioc 1 b = Ioc 1 (Pi.mulSingle i b) :=
-  image_update_Ioc_right _ _ _
-
-@[to_additive]
-theorem image_mulSingle_Ioo_right (i : ι) (b : α i) :
-    Pi.mulSingle i '' Ioo 1 b = Ioo 1 (Pi.mulSingle i b) :=
-  image_update_Ioo_right _ _ _
 
 end PiPartialOrder
 
