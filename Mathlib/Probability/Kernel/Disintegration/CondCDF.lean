@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.Probability.Kernel.Disintegration.CDFToKernel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditional cumulative distribution function
 
@@ -35,7 +38,6 @@ easily. Here we apply that construction to the case `β = Unit` and then drop `�
 
 * `ProbabilityTheory.setLIntegral_condCDF`: for all `a : α` and `x : ℝ`, all measurable set `s`,
   `∫⁻ a in s, ENNReal.ofReal (condCDF ρ a x) ∂ρ.fst = ρ (s ×ˢ Iic x)`.
-
 -/
 
 @[expose] public section

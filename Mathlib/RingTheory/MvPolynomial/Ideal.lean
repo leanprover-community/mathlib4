@@ -12,6 +12,9 @@ import Mathlib.Algebra.MonoidAlgebra.Ideal
 import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about ideals of `MvPolynomial`
 
@@ -27,7 +30,6 @@ Notably this contains results about monomial ideals.
 -/
 
 public section
-
 
 variable {σ R : Type*}
 
@@ -62,11 +64,12 @@ theorem mem_ideal_span_X_image {x : MvPolynomial σ R} {s : Set σ} :
 
 theorem span_X_image_eq_ker_aeval_ite_mem (s : Set σ) [DecidablePred (· ∈ s)] :
     Ideal.span (X '' s : Set (MvPolynomial σ R)) =
-      RingHom.ker (aeval (fun x ↦ if x ∈ sᶜ then X (R := R) x else 0)) := by
+      RingHom.ker
+        (RingHomClass.toRingHom <| aeval (fun x ↦ if x ∈ sᶜ then X (R := R) x else 0)) := by
   classical
   refine Submodule.span_eq_of_le _ (fun _ ⟨_, hx⟩ ↦ by simp [← hx.2, hx.1]) (fun _ hx ↦ ?_)
   refine mem_ideal_span_X_image.mpr fun y _ ↦ ?_
-  rw [RingHom.mem_ker, aeval_ite_mem_eq, eq_zero_iff] at hx
+  rw [RingHom.mem_ker, RingHom.coe_coe, aeval_ite_mem_eq, eq_zero_iff] at hx
   specialize hx y
   rw [coeff_sum, Finset.sum_eq_single y] at hx
   all_goals grind [AddMonoidAlgebra.coeff_eq_zero, coeff_monomial]
@@ -102,9 +105,9 @@ lemma idealOfVars_eq_restrictSupportIdeal :
     idealOfVars σ R = restrictSupportIdeal _ _ ((IsUpperSet.Ici 1).preimage degree_mono) := by
   apply le_antisymm
   · simp [idealOfVars, Ideal.span_le, Set.range_subset_iff, restrictSupportIdeal, X]
-  · simp only [IsConcreteLE.le_iff, restrictSupportIdeal, Submodule.mem_mk,
+  · simp only [le_iff_mem_imp_mem, restrictSupportIdeal, Submodule.mem_mk,
       Submodule.mem_toAddSubmonoid, ← Submodule.restrictScalars_mem R (idealOfVars σ R)]
-    rw [← IsConcreteLE.le_iff, restrictSupport_eq_span, Submodule.span_le, Set.image_subset_iff]
+    rw [← le_iff_mem_imp_mem, restrictSupport_eq_span, Submodule.span_le, Set.image_subset_iff]
     intro x hx
     obtain ⟨i, hi⟩ : x.support.Nonempty := by aesop
     obtain ⟨c, rfl⟩ := le_iff_exists_add'.mp (show single i 1 ≤ x by simp_all; lia)

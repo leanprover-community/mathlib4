@@ -10,20 +10,22 @@ public import Mathlib.Probability.Martingale.BorelCantelli
 
 import Mathlib.Probability.ConditionalExpectation
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # The second Borel-Cantelli lemma
 
-This file contains the *second Borel-Cantelli lemma* which states that, given a sequence of
+This file contains the _second Borel-Cantelli lemma_ which states that, given a sequence of
 independent sets `(sₙ)` in a probability space, if `∑ n, μ sₙ = ∞`, then the limsup of `sₙ` has
 measure 1. We employ a proof using Lévy's generalized Borel-Cantelli by choosing an appropriate
 filtration.
 
 ## Main result
 
-- `ProbabilityTheory.measure_limsup_eq_one`: the second Borel-Cantelli lemma.
+* `ProbabilityTheory.measure_limsup_eq_one`: the second Borel-Cantelli lemma.
 
-**Note**: for the *first Borel-Cantelli lemma*, which holds in general measure spaces (not only
+**Note**: for the _first Borel-Cantelli lemma_, which holds in general measure spaces (not only
 in probability spaces), see `MeasureTheory.measure_limsup_atTop_eq_zero`.
 -/
 
@@ -80,8 +82,7 @@ theorem measure_limsup_eq_one {s : ℕ → Set Ω} (hsm : ∀ n, MeasurableSet (
   have : ∀ᵐ ω ∂μ, ∀ n, (μ[(s (n + 1)).indicator (1 : Ω → ℝ) | filtrationOfSet hsm n]) ω = _ :=
     ae_all_iff.2 fun n => hs.condExp_indicator_filtrationOfSet_ae_eq hsm n.lt_succ_self
   filter_upwards [this] with ω hω
-  refine eq_true (?_ : Tendsto _ _ _)
-  simp_rw [hω]
+  simp only [hω, Set.mem_univ, iff_true]
   have htends : Tendsto (fun n => ∑ k ∈ Finset.range n, μ (s (k + 1))) atTop (𝓝 ∞) := by
     rw [← ENNReal.tsum_add_one_eq_top hs' (measure_ne_top _ _)]
     exact ENNReal.tendsto_nat_tsum _

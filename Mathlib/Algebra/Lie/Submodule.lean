@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Subalgebra
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie submodules of a Lie algebra
 
@@ -27,7 +30,6 @@ lie algebra, lie submodule, lie ideal, lattice structure
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -151,7 +153,6 @@ instance : LieRingModule L N where
   lie_add := by intro x m n; apply SetCoe.ext; apply lie_add
   leibniz_lie := by intro x y m; apply SetCoe.ext; apply leibniz_lie
 
-@[simp, norm_cast]
 theorem coe_zero : ((0 : N) : M) = (0 : M) :=
   rfl
 
@@ -159,15 +160,12 @@ theorem coe_zero : ((0 : N) : M) = (0 : M) :=
 theorem coe_add (m m' : N) : (↑(m + m') : M) = (m : M) + (m' : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_neg (m : N) : (↑(-m) : M) = -(m : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_sub (m m' : N) : (↑(m - m') : M) = (m : M) - (m' : M) :=
   rfl
 
-@[simp, norm_cast]
 theorem coe_smul (t : R) (m : N) : (↑(t • m) : M) = t • (m : M) :=
   rfl
 
@@ -582,7 +580,7 @@ def inclusion : N →ₗ⁅R,L⁆ N' where
 theorem coe_inclusion (m : N) : (inclusion h m : M) = m :=
   rfl
 
-theorem inclusion_apply (m : N) : inclusion h m = ⟨m.1, h m.2⟩ :=
+theorem inclusion_apply (m : N) : inclusion h m = ⟨m.val, h m.property⟩ :=
   rfl
 
 theorem inclusion_injective : Function.Injective (inclusion h) := fun x y ↦ by
@@ -853,7 +851,6 @@ Submodules. -/
 
 end LieSubmodule
 
-
 end LieSubmoduleMapAndComap
 
 namespace LieModuleHom
@@ -895,7 +892,7 @@ theorem le_ker_iff_map (M' : LieSubmodule R L M) : M' ≤ f.ker ↔ LieSubmodule
 variable (f)
 
 /-- The range of a morphism of Lie modules `f : M → N` is a Lie submodule of `N`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range : LieSubmodule R L N :=
   (LieSubmodule.map f ⊤).copy (Set.range f) Set.image_univ.symm
 
@@ -907,8 +904,11 @@ theorem coe_range : f.range = Set.range f :=
 theorem toSubmodule_range : f.range = LinearMap.range (f : M →ₗ[R] N) :=
   rfl
 
-@[simp]
 theorem mem_range (n : N) : n ∈ f.range ↔ ∃ m, f m = n :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
@@ -1008,9 +1008,11 @@ lemma LieModuleEquiv.ofTop_apply (x : (⊤ : LieSubmodule R L M)) :
 
 variable [LieAlgebra R L] [LieModule R L M]
 
-/-- The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
+/--
+The natural equivalence between the 'top' Lie subalgebra and the enclosing Lie algebra.
 
-This is the Lie subalgebra version of `Submodule.topEquiv`. -/
+This is the Lie subalgebra version of `Submodule.topEquiv`.
+-/
 def LieSubalgebra.topEquiv : (⊤ : LieSubalgebra R L) ≃ₗ⁅R⁆ L :=
   { (⊤ : LieSubalgebra R L).incl with
     invFun := fun x ↦ ⟨x, Set.mem_univ x⟩ }

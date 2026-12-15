@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interaction between quotients and tensor products for algebras
 
@@ -48,7 +51,7 @@ private lemma quotIdealMapEquivTensorQuotAux_mk (b : B) :
 /-- `B ⊗[A] (A ⧸ I)` is isomorphic as a `B`-algebra to `B ⧸ I B`. -/
 noncomputable def quotIdealMapEquivTensorQuot :
     (B ⧸ (I.map <| algebraMap A B)) ≃ₐ[B] B ⊗[A] (A ⧸ I) :=
-  AlgEquiv.ofLinearEquiv (quotIdealMapEquivTensorQuotAux B I) rfl
+  AlgEquiv.ofLinearEquiv (quotIdealMapEquivTensorQuotAux B I)
     (fun x y ↦ by
       obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective x
       obtain ⟨v, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -69,14 +72,14 @@ lemma quotIdealMapEquivTensorQuot_symm_tmul (b : B) (a : A) :
 noncomputable def quotIdealMapEquivQuotTensor :
     (B ⧸ (I.map (algebraMap A B))) ≃ₐ[A ⧸ I] (A ⧸ I) ⊗[A] B :=
   AlgEquiv.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
-  { __ := (quotIdealMapEquivTensorQuot B I).toRingEquiv.trans
-      (Algebra.TensorProduct.comm A B (A ⧸ I)).toRingEquiv
-    commutes' x := by
+    (.ofCommutes ((quotIdealMapEquivTensorQuot B I).toRingEquiv.trans
+      (Algebra.TensorProduct.comm A B (A ⧸ I)).toRingEquiv)
+    fun x ↦ by
       suffices Algebra.TensorProduct.comm A B (A ⧸ I) (quotIdealMapEquivTensorQuot B I
         (Ideal.Quotient.mk (I.map (algebraMap A B)) (algebraMap A B x))) =
           (algebraMap A (TensorProduct A (A ⧸ I) B)) x by simpa
       rw [quotIdealMapEquivTensorQuot_mk, tmul_one_eq_one_tmul]
-      simp }
+      simp)
 
 @[simp]
 lemma quotIdealMapEquivQuotTensor_mk (b : B) :
@@ -94,17 +97,17 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The tensor product of an `S`-algebra `A` over `R` with the quotient of `T` by an ideal `I`
 is isomorphic (as an `S`-algebra) to the quotient of `A ⊗[R] T` by the extended ideal. -/
 noncomputable def tensorQuotientEquiv (I : Ideal T) :
-    A ⊗[R] (T ⧸ I) ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (includeRight (A := A) (R := R)) :=
+    A ⊗[R] (T ⧸ I) ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (includeRightRingHom (A := A) (R := R)) :=
   letI g : (A ⊗[R] T ⧸ LinearMap.range (AlgebraTensorModule.lTensor S A
       (I.subtype.restrictScalars R))) ≃ₗ[S]
-      A ⊗[R] T ⧸ (I.map (includeRight (A := A) (R := R))).restrictScalars S :=
+      A ⊗[R] T ⧸ (I.map (includeRightRingHom (A := A) (R := R))).restrictScalars S :=
     Submodule.quotEquivOfEq _ _ (AlgebraTensorModule.range_lTensor_idealMap _ _ _)
-  .ofLinearEquiv (AlgebraTensorModule.tensorQuotientEquiv (R := R) S T A I ≪≫ₗ g) rfl <| by
+  .ofLinearEquiv (AlgebraTensorModule.tensorQuotientEquiv (R := R) S T A I ≪≫ₗ g) <| by
     refine LinearMap.map_mul_of_map_mul_tmul fun a₁ a₂ b₁ b₂ ↦ ?_
     obtain ⟨b₁, rfl⟩ := Ideal.Quotient.mk_surjective b₁
     obtain ⟨b₂, rfl⟩ := Ideal.Quotient.mk_surjective b₂
     rw [← map_mul]
-    simp only [LinearEquiv.coe_coe, LinearEquiv.trans_apply, g,
+    simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply, g,
       AlgebraTensorModule.tensorQuotientEquiv_apply_tmul, ← Ideal.Quotient.mk_eq_mk,
       ← Algebra.TensorProduct.tmul_mul_tmul]
     rfl
@@ -122,11 +125,15 @@ lemma tensorQuotientEquiv_symm_apply_tmul (I : Ideal T) (a : A) (t : T) :
 /-- The tensor product over `R` of the quotient of an `S`-algebra `A` by an ideal `I` with `T`
 is isomorphic (as an `S`-algebra) to the quotient of `A ⊗[R] T` by the extended ideal. -/
 noncomputable def quotientTensorEquiv (I : Ideal A) :
-    (A ⧸ I) ⊗[R] T ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (algebraMap A (A ⊗[R] T)) where
-  __ := (TensorProduct.comm R (A ⧸ I) T).toRingEquiv.trans <|
-    (tensorQuotientEquiv (R := R) R A T I).toRingEquiv.trans <|
-    Ideal.quotientEquiv _ _ (TensorProduct.comm R T A).toRingEquiv (I.map_map _ _).symm
-  commutes' _ := rfl
+    (A ⧸ I) ⊗[R] T ≃ₐ[S] (A ⊗[R] T) ⧸ I.map (algebraMap A (A ⊗[R] T)) :=
+  letI f : _ ≃+* _ := ((TensorProduct.comm R (A ⧸ I) T).toRingEquiv.trans <|
+      (tensorQuotientEquiv (R := R) R A T I).toRingEquiv.trans <|
+      Ideal.quotientEquiv _ _ (TensorProduct.comm R T A).toRingEquiv
+      (I.map_map _ _).symm)
+  { __ := f
+    map_smul' r x := show f (r • x) = r • f x by
+      rw [Algebra.smul_def, Algebra.smul_def, map_mul]
+      rfl }
 
 @[simp]
 lemma quotientTensorEquiv_apply_tmul (I : Ideal A) (a : A) (t : T) :
@@ -172,9 +179,11 @@ def Algebra.tensorQuotientTensorEquiv (e : R' ⊗[R] S) :
   haveI hψφ : (ψ.restrictScalars R').comp φ =
       (Algebra.TensorProduct.includeRight.restrictScalars R').comp (Ideal.Quotient.mkₐ _ _) := by
     ext; simp [ψ, φ]
-  haveI heψ : Ideal.span {φ e} ≤ RingHom.ker ψ := by simpa [Ideal.span_le] using congr($hψφ e)
+  haveI heψ : Ideal.span {φ e} ≤ RingHom.ker (RingHomClass.toRingHom ψ) := by
+    simpa [Ideal.span_le] using congr($hψφ e)
   AlgEquiv.ofAlgHom (Algebra.TensorProduct.lift (Algebra.ofId _ _) (Ideal.quotientMapₐ _ φ
-    (Ideal.map_le_iff_le_comap.mp (by simp [Ideal.map_span, φ]))) fun _ _ ↦ .all _ _)
+    (Ideal.map_le_iff_le_comap.mp (by
+      simp only [Ideal.map_span, Set.image_singleton, φ]; simp))) fun _ _ ↦ .all _ _)
     (Ideal.Quotient.liftₐ _ ψ heψ) (by ext; simp [ψ, φ]) (by ext; simp [φ, ψ])
 
 @[simp]

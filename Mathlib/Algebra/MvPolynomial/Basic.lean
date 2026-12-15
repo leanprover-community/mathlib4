@@ -33,13 +33,13 @@ corresponding to the terms in `σ`, and coefficients in `R`.
 
 In the definitions below, we use the following notation:
 
-+ `σ : Type*` (indexing the variables)
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `σ : Type*` (indexing the variables)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`
-+ `a : R`
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
-+ `p : MvPolynomial σ R`
+* `a : R`
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `p : MvPolynomial σ R`
 
 ### Definitions
 
@@ -61,7 +61,6 @@ the polynomial being represented.
 ## Tags
 
 polynomial, multivariate polynomial, multivariable polynomial
-
 -/
 
 @[expose] public section
@@ -537,10 +536,10 @@ theorem ext (p q : MvPolynomial σ R) : (∀ m, p.coeff m = q.coeff m) → p = q
 protected theorem coeff_add (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
     coeff (p + q) m = coeff p m + coeff q m := by simp
 
-@[simp]
+@[deprecated coeff_smul +typeChanged (since := "2026-10-06")]
+protected
 theorem coeff_smul {S₁ : Type*} [SMulZeroClass S₁ R] (m : σ →₀ ℕ) (C : S₁) (p : MvPolynomial σ R) :
-    coeff (C • p) m = C • coeff p m :=
-  AddMonoidAlgebra.coeff_smul_apply ..
+    coeff (C • p) m = C • coeff p m := by simp
 
 @[deprecated coeff_zero +typeChanged (since := "2026-07-06")]
 protected lemma coeff_zero : (0 : MvPolynomial σ R).coeff = 0 := rfl
@@ -549,8 +548,8 @@ protected lemma coeff_zero : (0 : MvPolynomial σ R).coeff = 0 := rfl
 theorem coeff_zero_X (i : σ) : (X i : MvPolynomial σ R).coeff 0 = 0 :=
   single_eq_of_ne' fun h => by cases Finsupp.single_eq_zero.1 h
 
--- TODO: Remove once its use in the Witt vector API has been removed.
-@[simp]
+@[deprecated "AddMonoidAlgebra.coeff_map and Finsupp.mapRange_apply" +typeChanged
+  (since := "2026-11-26")]
 lemma coeff_addMonoidAlgebraMap (g : S₁ →+ R) (φ : MvPolynomial σ S₁) (m) :
     (φ.map g).coeff m = g (φ.coeff m) := rfl
 
@@ -567,7 +566,7 @@ variable (R) in
 def lcoeff (m : σ →₀ ℕ) : MvPolynomial σ R →ₗ[R] R where
   toFun := (coeff · m)
   map_add' := fun _ _ ↦ by simp
-  map_smul' := coeff_smul m
+  map_smul' := by simp
 
 theorem coeff_sum {X : Type*} (s : Finset X) (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) :
     (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m :=
@@ -578,7 +577,7 @@ theorem monic_monomial_eq (m) :
 
 @[simp]
 theorem coeff_monomial [DecidableEq σ] (m n) (a) :
-    coeff (monomial n a : MvPolynomial σ R) m = if n = m then a else 0 :=
+    coeff (monomial n a : MvPolynomial σ R) m = if m = n then a else 0 :=
   Finsupp.single_apply
 
 /-- A polynomial all of whose support degrees equal a fixed `d₀` is the single monomial
@@ -590,15 +589,15 @@ theorem eq_monomial_of_support_subset_singleton {φ : MvPolynomial σ R} {d₀ :
   rcases eq_or_ne d d₀ with rfl | hd
   · rw [coeff_monomial, ite_eq_left rfl]
   · rw [notMem_support_iff.mp fun hmem ↦ hd (h d hmem), coeff_monomial,
-      ite_eq_right fun e ↦ hd e.symm]
+      ite_eq_right hd]
 
 @[simp]
 theorem coeff_C [DecidableEq σ] (m) (a) :
-    coeff (C a : MvPolynomial σ R) m = if 0 = m then a else 0 :=
+    coeff (C a : MvPolynomial σ R) m = if m = 0 then a else 0 :=
   Finsupp.single_apply
 
 theorem coeff_C_of_ne_zero {m : σ →₀ ℕ} (h : m ≠ 0) (a : R) : coeff (C a) m = 0 := by
-  classical rw [coeff_C, ite_eq_right h.symm]
+  classical rw [coeff_C, ite_eq_right h]
 
 -- The intended use case of this theorem is for `n = 1` (often useful for `pderiv`).
 @[simp]
@@ -611,7 +610,7 @@ lemma eq_C_of_isEmpty [IsEmpty σ] (p : MvPolynomial σ R) :
   obtain ⟨x, rfl⟩ := C_surjective σ p
   simp
 
-theorem coeff_one [DecidableEq σ] (m) : coeff (1 : MvPolynomial σ R) m = if 0 = m then 1 else 0 :=
+theorem coeff_one [DecidableEq σ] (m) : coeff (1 : MvPolynomial σ R) m = if m = 0 then 1 else 0 :=
   coeff_C m 1
 
 @[simp]
@@ -622,18 +621,15 @@ theorem coeff_zero_C (a) : coeff (C a : MvPolynomial σ R) 0 = a :=
 theorem coeff_zero_one : coeff (1 : MvPolynomial σ R) 0 = 1 := by simp
 
 theorem coeff_X_pow [DecidableEq σ] (i : σ) (m) (k : ℕ) :
-    (X i ^ k : MvPolynomial σ R).coeff m = if Finsupp.single i k = m then 1 else 0 := by
+    (X i ^ k : MvPolynomial σ R).coeff m = if m = Finsupp.single i k then 1 else 0 := by
   have := coeff_monomial m (Finsupp.single i k) (1 : R)
   rwa [@monomial_eq _ _ (1 : R) (Finsupp.single i k) _, C_1, one_mul, Finsupp.prod_single_index]
     at this
   exact pow_zero _
 
 theorem coeff_X [DecidableEq σ] (i : σ) (m) :
-    (X i : MvPolynomial σ R).coeff m = if Finsupp.single i 1 = m then 1 else 0 := by
+    (X i : MvPolynomial σ R).coeff m = if m = Finsupp.single i 1 then 1 else 0 := by
   rw [← coeff_X_pow, pow_one]
-
-@[deprecated (since := "2026-05-25")]
-alias coeff_X' := coeff_X
 
 @[simp]
 theorem coeff_X_same (i : σ) :
@@ -671,18 +667,18 @@ theorem coeff_X_mul (m) (s : σ) (p : MvPolynomial σ R) :
 
 lemma coeff_single_X_pow [DecidableEq σ] (s s' : σ) (n n' : ℕ) :
     (X (R := R) s ^ n).coeff (Finsupp.single s' n')
-    = if s = s' ∧ n = n' ∨ n = 0 ∧ n' = 0 then 1 else 0 := by
+    = if s' = s ∧ n' = n ∨ n' = 0 ∧ n = 0 then 1 else 0 := by
   simp only [coeff_X_pow, single_eq_single_iff]
 
 @[simp]
 lemma coeff_single_X [DecidableEq σ] (s s' : σ) (n : ℕ) :
-    (X s).coeff (R := R) (Finsupp.single s' n) = if n = 1 ∧ s = s' then 1 else 0 := by
-  simpa [eq_comm, and_comm] using coeff_single_X_pow s s' 1 n
+    (X s).coeff (R := R) (Finsupp.single s' n) = if n = 1 ∧ s' = s then 1 else 0 := by
+  simpa [and_comm] using coeff_single_X_pow s s' 1 n
 
 theorem coeff_prod_X_pow [DecidableEq σ] (d : σ →₀ ℕ) (x : σ → ℕ) (s : Finset σ) :
     (∏ y ∈ s, (X y : MvPolynomial σ R) ^ x y).coeff d =
       if d = Finsupp.indicator s (fun i _ ↦ x i) then 1 else 0 := by
-  simp_rw [prod_X_pow x s, coeff_monomial, eq_comm]
+  simp_rw [prod_X_pow x s, coeff_monomial]
 
 @[simp]
 theorem support_mul_X (s : σ) (p : MvPolynomial σ R) :
@@ -766,7 +762,7 @@ theorem support_eq_empty {p : MvPolynomial σ R} : p.support = ∅ ↔ p = 0 := 
 
 @[simp]
 lemma support_nonempty {p : MvPolynomial σ R} : p.support.Nonempty ↔ p ≠ 0 := by
-  rw [Finset.nonempty_iff_ne_empty, ne_eq, support_eq_empty]
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem exists_coeff_ne_zero {p : MvPolynomial σ R} (h : p ≠ 0) : ∃ d, p.coeff d ≠ 0 :=
   ne_zero_iff.mp h
@@ -814,7 +810,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : MvPolynomial σ R) : C r ∣ φ ↔ �
       use ψ
       apply MvPolynomial.ext
       intro i
-      simp only [ψ, c', coeff_C_mul, coeff_sum, coeff_monomial, Finset.sum_ite_eq']
+      simp only [ψ, c', coeff_C_mul, coeff_sum, coeff_monomial, Finset.sum_ite_eq]
       split_ifs with hi
       · rw [hc]
       · rw [notMem_support_iff] at hi
@@ -845,7 +841,7 @@ lemma coeffs_zero : coeffs (0 : MvPolynomial σ R) = ∅ :=
 lemma coeffs_one : coeffs (1 : MvPolynomial σ R) ⊆ {1} := by
   classical
     rw [coeffs, Finset.image_subset_iff]
-    simp_all [coeff_one]
+    simp [coeff_one]
 
 @[nontriviality]
 lemma coeffs_eq_empty_of_subsingleton [Subsingleton R] (p : MvPolynomial σ R) : p.coeffs = ∅ := by
@@ -939,8 +935,7 @@ theorem constantCoeff_smul {R : Type*} [SMulZeroClass R S₁] (a : R) (f : MvPol
 
 theorem constantCoeff_monomial [DecidableEq σ] (d : σ →₀ ℕ) (r : R) :
     constantCoeff (monomial d r) = if d = 0 then r else 0 := by
-  rw [constantCoeff_eq]
-  exact coeff_monomial 0 d r
+  simp [constantCoeff_eq, eq_comm]
 
 variable (σ R)
 
@@ -1030,8 +1025,7 @@ lemma coeffsIn_eq_span_monomial : coeffsIn σ M = .span R {monomial i m | (m ∈
 
 lemma coeffsIn_le {N : Submodule R (MvPolynomial σ S)} :
     coeffsIn σ M ≤ N ↔ ∀ m ∈ M, ∀ i, monomial i m ∈ N := by
-  simp [coeffsIn_eq_span_monomial, Submodule.span_le, Set.subset_def,
-    forall_comm (α := MvPolynomial σ S)]
+  simp [coeffsIn_eq_span_monomial, Submodule.span_le, Set.subset_def, forall_comm (α := σ →₀ ℕ)]
 
 lemma mem_coeffsIn_iff_coeffs_subset : p ∈ coeffsIn σ M ↔ (p.coeffs : Set S) ⊆ M := by
   simp only [mem_coeffsIn, coeffs, Finset.coe_image, image_subset_iff]
