@@ -14,6 +14,9 @@ public import Mathlib.Control.Traversable.Lemmas
 import Mathlib.Control.Traversable.Instances
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # List folds generalized to `Traversable`
 
@@ -64,7 +67,7 @@ namespace Monoid
 variable {m : Type u → Type u} [Monad m]
 variable {α β : Type u}
 
-/-- For a list, foldl f x [y₀,y₁] reduces as follows:
+/-- For a list, `foldl f x [y₀,y₁]` reduces as follows:
 
 ```
 calc  foldl f x [y₀,y₁]

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Tactic.Algebra.AlgebraNF
 public import Mathlib.Tactic.Polynomial.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial
 
@@ -26,9 +29,9 @@ To add support for a new polynomial-like type, one needs to do three things:
     | Polynomial R _ => pure R
     | _ => failure
   ```
-* Tag any preprocessing lemmas with @[polynomial_pre]. This would include a lemma saying that
+* Tag any preprocessing lemmas with `@[polynomial_pre]`. This would include a lemma saying that
   `C = algebraMap _ _` so that `algebra` knows how to normalize it.
-* Tag any postprocessing lemmas with @[polynomial_post], so that `polynomial_nf` produces a pretty
+* Tag any postprocessing lemmas with `@[polynomial_post]`, so that `polynomial_nf` produces a pretty
   expression.
 -/
 

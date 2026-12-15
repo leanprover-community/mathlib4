@@ -17,6 +17,9 @@ import Mathlib.RingTheory.Ideal.Basis
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideal norms
 
@@ -44,6 +47,10 @@ the quotient `R ⧸ I`, with the junk value `0` at `I = ⊥`.
   norm of its generator
 * `Ring.HasFiniteQuotients.finite_cardQuot_le`: a ring with finite quotients has only finitely
   many ideals whose quotient has bounded cardinality
+
+## References
+
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -105,7 +112,7 @@ theorem cardQuot_mul_of_coprime
 
 /-- If the `d` from `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`,
 then so are the `c`s, up to `P ^ (i + 1)`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_inj (P : Ideal S) {i : ℕ} (a d d' e e' : S) (a_mem : a ∈ P ^ i)
     (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1)) (h : d - d' ∈ P) :
     a * d + e - (a * d' + e') ∈ P ^ (i + 1) := by
@@ -121,7 +128,7 @@ variable {P : Ideal S} [P_prime : P.IsPrime]
 
 /-- If `a ∈ P^i \ P^(i+1)` and `c ∈ P^i`, then `a * d + e = c` for `e ∈ P^(i+1)`.
 `Ideal.mul_add_mem_pow_succ_unique` shows the choice of `d` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.exists_mul_add_mem_pow_succ [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a c : S) (a_mem : a ∈ P ^ i)
     (a_notMem : a ∉ P ^ (i + 1)) (c_mem : c ∈ P ^ i) :
@@ -145,7 +152,7 @@ theorem Ideal.mem_prime_of_mul_mem_pow [IsDedekindDomain S] {P : Ideal S} [P_pri
   exact (prime_pow_succ_dvd_mul (Ideal.prime_of_isPrime hP P_prime) ab_mem).resolve_left a_notMem
 
 /-- The choice of `d` in `Ideal.exists_mul_add_mem_pow_succ` is unique, up to `P`.
-Inspired by [Neukirch], proposition 6.1 -/
+Inspired by {cite "Neukirch1992"}[Neukirch 1992], proposition 6.1 -/
 theorem Ideal.mul_add_mem_pow_succ_unique [IsDedekindDomain S] (hP : P ≠ ⊥)
     {i : ℕ} (a d d' e e' : S)
     (a_notMem : a ∉ P ^ (i + 1)) (e_mem : e ∈ P ^ (i + 1)) (e'_mem : e' ∈ P ^ (i + 1))

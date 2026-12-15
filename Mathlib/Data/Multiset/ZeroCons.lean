@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Multiset.Defs
 public import Mathlib.Order.BoundedOrder.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of `0` and `::ₘ`
 
@@ -129,7 +132,7 @@ section Rec
 variable {C : Multiset α → Sort*}
 
 /-- Dependent recursor on multisets.
-TODO: should be @[recursor 6], but then the definition of `Multiset.pi` fails with a stack
+TODO: should be `@[recursor 6]`, but then the definition of `Multiset.pi` fails with a stack
 overflow in `whnf`.
 -/
 protected
