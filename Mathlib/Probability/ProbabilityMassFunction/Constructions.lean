@@ -146,8 +146,8 @@ instance : LawfulMonad PMF := LawfulMonad.mk'
 
 /--
 This instance allows `do` notation for `PMF` to be used across universes, for instance as
-```code lean
-example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
+```lean
+noncomputable example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
   let ⟨n⟩ ← ULiftable.up x
   pure n
 ```
