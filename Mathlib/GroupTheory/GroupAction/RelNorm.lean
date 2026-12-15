@@ -211,16 +211,13 @@ variable {M : Type*} [AddCommGroup M] [DistribMulAction G M]
 /-- `relTrace` as a homomorphism between the additive subgroups of `H`-fixed and `G`-fixed
 points. -/
 def relTraceAddSubgroup : addSubgroup H M →+ addSubgroup G M where
-  toFun x := ⟨relTrace H
-      ⟨(x : M), (mem_addSubmonoid H M x).mpr ((mem_addSubgroup H M x).mp x.property)⟩,
-    (mem_addSubgroup G M _).mpr ((mem_addSubmonoid G M _).mp (relTrace H _).property)⟩
+  __ := relTrace H
   map_zero' := by ext; exact congrArg Subtype.val (map_zero (relTrace (M := M) H))
   map_add' x y := by
     ext; exact congrArg Subtype.val (map_add (relTrace (M := M) H) ⟨(x : M), _⟩ ⟨(y : M), _⟩)
 
 theorem coe_relTraceAddSubgroup_apply (x : addSubgroup H M) :
-    (relTraceAddSubgroup H x : M) =
-      relTrace H ⟨(x : M), (mem_addSubmonoid H M x).mpr ((mem_addSubgroup H M x).mp x.property)⟩ :=
+    (relTraceAddSubgroup H x : M) = relTrace H x :=
   rfl
 
 end AddCommGroup
