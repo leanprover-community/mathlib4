@@ -76,8 +76,8 @@ Any lemma doing "ring equation rewriting" with polynomial functions should be ta
 `@[ghost_simps]`, e.g.
 ```
 @[ghost_simps]
-lemma bind₁_frobenius_poly_wittPolynomial (n : ℕ) :
-    bind₁ (frobenius_poly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
+lemma bind₁_frobeniusPoly_wittPolynomial (n : ℕ) :
+    bind₁ (frobeniusPoly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
 ```
 
 Proofs of identities between polynomial functions will often follow the pattern

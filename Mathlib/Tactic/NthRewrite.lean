@@ -95,9 +95,10 @@ Notice that the second and third occurrences of `a` from the left have been rewr
 `nth_rw`.
 
 To understand the importance of order of precedence, consider the example below
-```
+```lean
 example (a b c : Nat) : (a + b) + c = (b + a) + c := by
   nth_rewrite 2 [Nat.add_comm] -- ⊢ (b + a) + c = (b + a) + c
+  rfl
 ```
 Here, although the occurrence parameter is `2`, `(a + b)` is rewritten to `(b + a)`. This happens
 because in order of precedence, the first occurrence of `_ + _` is the one that adds `a + b` to `c`.
