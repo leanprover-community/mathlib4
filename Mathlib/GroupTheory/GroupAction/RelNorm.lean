@@ -158,15 +158,13 @@ variable {M : Type*} [CommGroup M] [MulDistribMulAction G M]
 
 /-- `relNorm` as a homomorphism between the subgroups of `H`-fixed and `G`-fixed points. -/
 def relNormSubgroup : subgroup H M →* subgroup G M where
-  toFun x := ⟨relNorm H ⟨(x : M), (mem_submonoid H M x).mpr ((mem_subgroup H M x).mp x.property)⟩,
-    (mem_subgroup G M _).mpr ((mem_submonoid G M _).mp (relNorm H _).property)⟩
+  __ := relNorm H
   map_one' := by ext; exact congrArg Subtype.val (map_one (relNorm (M := M) H))
   map_mul' x y := by
     ext; exact congrArg Subtype.val (map_mul (relNorm (M := M) H) ⟨(x : M), _⟩ ⟨(y : M), _⟩)
 
 theorem coe_relNormSubgroup_apply (x : subgroup H M) :
-    (relNormSubgroup H x : M) =
-      relNorm H ⟨(x : M), (mem_submonoid H M x).mpr ((mem_subgroup H M x).mp x.property)⟩ :=
+    relNormSubgroup H x = relNorm H x :=
   rfl
 
 end CommGroup
