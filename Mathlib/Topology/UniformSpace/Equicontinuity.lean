@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equicontinuity of a family of functions
 
@@ -19,7 +22,7 @@ For maps between metric spaces, this corresponds to
 
 `F` is said to be _equicontinuous_ if it is equicontinuous at each point.
 
-A closely related concept is that of ***uniform*** _equicontinuity_ of a family of functions
+A closely related concept is that of _uniform_ _equicontinuity_ of a family of functions
 `F : ι → β → α` between uniform spaces, which means that, for any entourage `U` in `α`, there is an
 entourage `V` in `β` such that, if `x` and `y` are `V`-close, then _for all `i`_, `F i x` and
 `F i y` are `U`-close. In other words, one has
@@ -74,7 +77,7 @@ types, and in that case one should go back to the family definition rather than 
 
 ## References
 
-* [N. Bourbaki, _General Topology, Chapter X_][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology, Chapter X_]
 
 ## Tags
 

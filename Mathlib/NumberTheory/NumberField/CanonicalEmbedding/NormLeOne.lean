@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCon
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental Cone: set of elements of norm ≤ 1
 
@@ -19,7 +22,8 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
+The proof is loosely based on the strategy given in
+{cite "marcus1977number"}[D. Marcus, _Number Fields_].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,

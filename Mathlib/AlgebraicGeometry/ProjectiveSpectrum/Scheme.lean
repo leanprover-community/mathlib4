@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
 
 import Mathlib.RingTheory.GradedAlgebra.Radical
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proj as a scheme
 
@@ -94,7 +97,7 @@ Finally,
 
 ## References
 
-* [Robin Hartshorne, _Algebraic Geometry_][har77]: Chapter II.2 Proposition 2.5
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]: Chapter II.2 Proposition 2.5
 -/
 
 @[expose] public section
