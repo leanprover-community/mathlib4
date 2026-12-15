@@ -101,7 +101,8 @@ lemma monic_artinSchreier (a : F) : (artinSchreier a).Monic :=
   (isMonicOfDegree_artinSchreier p ..).monic
 
 include p in
-lemma artinSchreier_ne_zero [Nontrivial F] (a : F) : artinSchreier a ≠ 0 :=
+lemma artinSchreier_ne_zero (a : F) : artinSchreier a ≠ 0 :=
+  have := ExpChar.nontrivial F p
   (monic_artinSchreier p a).ne_zero
 
 end ExpChar
