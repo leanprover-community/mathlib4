@@ -1142,17 +1142,16 @@ lemma withBotDegree_le_coe_degree (f : MvPolynomial σ R) : m.withBotDegree f �
   · simp [hf]
   simp [m.withBotDegree_eq_coe_degree_iff f |>.mpr hf]
 
-lemma degree_le_of_withBotDegree_le_coe {e : m.syn} {f : MvPolynomial σ R}
-    (h : m.toWithBotSyn (m.withBotDegree f) ≤ e) :
-    m.toSyn (m.degree f) ≤ e := by
+lemma toWithBotSyn_withBotDegree_le_coe_iff {e : m.syn} {f : MvPolynomial σ R} :
+    m.toWithBotSyn (m.withBotDegree f) ≤ e ↔ m.toSyn (m.degree f) ≤ e := by
   by_cases hf : f = 0
   · simp [hf]
-  simpa [m.withBotDegree_eq_coe_degree_iff _ |>.mpr hf] using h
+  simp [m.withBotDegree_eq_coe_degree_iff _ |>.mpr hf]
 
 lemma degree_le_degree_of_withBotDegree_le_withBotDegree {f g : MvPolynomial σ R}
     (h : m.toWithBotSyn (m.withBotDegree f) ≤ m.toWithBotSyn (m.withBotDegree g)) :
     m.toSyn (m.degree f) ≤ m.toSyn (m.degree g) :=
-  degree_le_of_withBotDegree_le_coe <| le_trans h <|
+  toWithBotSyn_withBotDegree_le_coe_iff.mp <| le_trans h <|
     m.toWithBotSyn_monotone <| m.withBotDegree_le_coe_degree g
 
 lemma coeff_mul_of_degree_add_degree_le {d : σ →₀ ℕ} {f g : MvPolynomial σ R}
