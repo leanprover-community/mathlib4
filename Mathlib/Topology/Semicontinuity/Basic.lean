@@ -108,6 +108,15 @@ theorem LowerSemicontinuousOn.exists_isMinOn {s : Set α} (ne_s : s.Nonempty)
   filter_upwards [(hf a ha (f x) hxa).filter_mono (inf_le_inf_left _ hℱs),
     (hℱ x hx).filter_mono (inf_le_right : 𝓝 a ⊓ ℱ ≤ ℱ)] using fun y h₁ h₂ ↦ not_le_of_gt h₁ h₂
 
+/-- A lower semicontinuous function attains its minimum on a nonempty compact set,
+so `Function.argminOn f s` is a minimum point of `f` on `s`. -/
+@[to_dual
+/-- An upper semicontinuous function attains its maximum on a nonempty compact set,
+so `Function.argmaxOn f s` is a maximum point of `f` on `s`. -/]
+theorem LowerSemicontinuousOn.hasArgminOn {s : Set α} (ne_s : s.Nonempty)
+    (hs : IsCompact s) (hf : LowerSemicontinuousOn f s) : HasArgminOn f s :=
+  hasArgminOn_iff_exists_isMinOn.2 <| hf.exists_isMinOn ne_s hs
+
 /-- A lower semicontinuous function is bounded below on a compact set. -/
 @[to_dual /-- An upper semicontinuous function is bounded above on a compact set. -/]
 theorem LowerSemicontinuousOn.bddBelow_of_isCompact [Nonempty β] {s : Set α} (hs : IsCompact s)

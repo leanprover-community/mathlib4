@@ -153,21 +153,26 @@ variable {x : E}
 
 /-- Given a point `x` in the convex hull of a set `s`, this is a finite subset of `s` of minimum
 cardinality, whose convex hull contains `x`. -/
-@[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
-noncomputable def minCardFinsetOfMemConvexHull (hx : x ∈ convexHull 𝕜 s) : Finset E :=
-  Function.argminOn Finset.card { t | ↑t ⊆ s ∧ x ∈ convexHull 𝕜 (t : Set E) } <| by
-    simpa only [convexHull_eq_union_convexHull_finite_subsets s, exists_prop, mem_iUnion] using! hx
+@[deprecated "use convexHull_eq_union instead" (since := "2026-10-14"), nolint unusedArguments]
+noncomputable def minCardFinsetOfMemConvexHull (_hx : x ∈ convexHull 𝕜 s) : Finset E :=
+  Function.argminOn Finset.card { t | ↑t ⊆ s ∧ x ∈ convexHull 𝕜 (t : Set E) }
 
 variable (hx : x ∈ convexHull 𝕜 s)
 
+include hx in
+private theorem hasArgminOn_card :
+    Function.HasArgminOn Finset.card { t : Finset E | ↑t ⊆ s ∧ x ∈ convexHull 𝕜 (t : Set E) } :=
+  Set.Nonempty.hasArgminOn <| by
+    simpa only [convexHull_eq_union_convexHull_finite_subsets s, exists_prop, mem_iUnion] using! hx
+
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_subseteq : ↑(minCardFinsetOfMemConvexHull hx) ⊆ s :=
-  (Function.argminOn_mem _ { t : Finset E | ↑t ⊆ s ∧ x ∈ convexHull 𝕜 (t : Set E) } _).1
+  (Function.argminOn_mem (hasArgminOn_card hx)).1
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem mem_minCardFinsetOfMemConvexHull :
     x ∈ convexHull 𝕜 (minCardFinsetOfMemConvexHull hx : Set E) :=
-  (Function.argminOn_mem _ { t : Finset E | ↑t ⊆ s ∧ x ∈ convexHull 𝕜 (t : Set E) } _).2
+  (Function.argminOn_mem (hasArgminOn_card hx)).2
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_nonempty : (minCardFinsetOfMemConvexHull hx).Nonempty := by
@@ -177,7 +182,7 @@ theorem minCardFinsetOfMemConvexHull_nonempty : (minCardFinsetOfMemConvexHull hx
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem minCardFinsetOfMemConvexHull_card_le_card {t : Finset E} (ht₁ : ↑t ⊆ s)
     (ht₂ : x ∈ convexHull 𝕜 (t : Set E)) : #(minCardFinsetOfMemConvexHull hx) ≤ #t :=
-  Function.argminOn_le _ _ (by exact ⟨ht₁, ht₂⟩)
+  Function.argminOn_le (hasArgminOn_card hx) (by exact ⟨ht₁, ht₂⟩)
 
 @[deprecated "use convexHull_eq_union instead" (since := "2026-10-14")]
 theorem affineIndependent_minCardFinsetOfMemConvexHull :

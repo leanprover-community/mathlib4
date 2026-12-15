@@ -145,6 +145,10 @@ theorem IsMinOn.isGLB (ha : a ∈ s) (hfsa : IsMinOn f s a) :
   exact ⟨fun hba x hx ↦ le_trans hba (hfsa hx), fun hb ↦ hb a ha⟩
 
 @[to_dual]
+theorem IsMinOn.hasArgminOn (ha : a ∈ s) (h : IsMinOn f s a) : Function.HasArgminOn f s :=
+  .of_forall_le ha h
+
+@[to_dual]
 theorem IsMinFilter.tendsto_principal_Ici (h : IsMinFilter f l a) : Tendsto f l (𝓟 <| Ici (f a)) :=
   tendsto_principal.2 h
 
@@ -471,6 +475,16 @@ theorem IsMinOn.min (hf : IsMinOn f s a) (hg : IsMinOn g s a) :
 theorem IsMaxOn.min (hf : IsMaxOn f s a) (hg : IsMaxOn g s a) :
     IsMaxOn (fun x => min (f x) (g x)) s a :=
   IsMaxFilter.min hf hg
+
+@[to_dual]
+theorem Function.hasArgminOn_iff_exists_isMinOn :
+    Function.HasArgminOn f s ↔ ∃ a ∈ s, IsMinOn f s a :=
+  Function.hasArgminOn_iff_exists_forall_le
+
+@[to_dual]
+theorem Function.isMinOn_argminOn [Nonempty α] (h : Function.HasArgminOn f s) :
+    IsMinOn f s (Function.argminOn f s) :=
+  fun _ hb ↦ Function.argminOn_le h hb
 
 /-! ### Extrema from monotonicity and antitonicity -/
 
