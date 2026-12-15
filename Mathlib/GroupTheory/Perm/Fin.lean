@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.Perm.Option
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Permutations of `Fin n`
 -/
@@ -70,9 +73,19 @@ theorem Finset.univ_perm_fin_succ {n : ℕ} :
         Equiv.Perm.decomposeFin.symm.toEmbedding :=
   (Finset.univ_map_equiv_to_embedding _).symm
 
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_castSucc {n : ℕ} (σ : Perm (Fin n)) (i : Fin n) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb i.castSucc = (σ i).castSucc :=
+  σ.viaFintypeEmbedding_apply_image Fin.castSuccEmb i
+
+@[simp]
+theorem Equiv.Perm.viaFintypeEmbedding_castSuccEmb_last {n : ℕ} (σ : Perm (Fin n)) :
+    σ.viaFintypeEmbedding Fin.castSuccEmb (Fin.last n) = Fin.last n :=
+  σ.viaFintypeEmbedding_apply_notMem_range _ (by simp)
+
 section CycleRange
 
-/-! ### `cycleRange` section
+/-! ## `cycleRange` section
 
 Define the permutations `Fin.cycleRange i`, the cycle `(0 1 2 ... i)`.
 -/
@@ -104,13 +117,18 @@ theorem sign_finRotate (n : ℕ) : Perm.sign (finRotate n) = (-1) ^ (n - 1) := b
       simp [ih, pow_succ]
 
 @[simp]
-theorem support_finRotate {n : ℕ} : support (finRotate (n + 2)) = Finset.univ := by
+theorem supportFinset_finRotate {n : ℕ} : supportFinset (finRotate (n + 2)) = Finset.univ := by
   ext
   simp
 
-theorem support_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : support (finRotate n) = Finset.univ := by
+@[deprecated (since := "2026-11-16")] alias support_finRotate := supportFinset_finRotate
+
+theorem supportFinset_finRotate_of_le {n : ℕ} (h : 2 ≤ n) :
+    supportFinset (finRotate n) = Finset.univ := by
   obtain ⟨m, rfl⟩ := exists_add_of_le h
-  rw [add_comm, support_finRotate]
+  rw [add_comm, supportFinset_finRotate]
+
+@[deprecated (since := "2026-11-16")] alias support_finRotate_of_le := supportFinset_finRotate_of_le
 
 theorem isCycle_finRotate {n : ℕ} : IsCycle (finRotate (n + 2)) := by
   refine ⟨0, by simp, fun x hx' => ⟨x, ?_⟩⟩
@@ -131,7 +149,7 @@ theorem isCycle_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : IsCycle (finRotate n) 
 
 @[simp]
 theorem cycleType_finRotate {n : ℕ} : cycleType (finRotate (n + 2)) = {n + 2} := by
-  rw [isCycle_finRotate.cycleType, support_finRotate, ← Fintype.card, Fintype.card_fin]
+  rw [isCycle_finRotate.cycleType, supportFinset_finRotate, ← Fintype.card, Fintype.card_fin]
 
 theorem cycleType_finRotate_of_le {n : ℕ} (h : 2 ≤ n) : cycleType (finRotate n) = {n} := by
   obtain ⟨m, rfl⟩ := exists_add_of_le h
@@ -315,7 +333,7 @@ end CycleRange
 
 section cycleIcc
 
-/-! ### The permutation `cycleIcc`
+/-! ## The permutation `cycleIcc`
 
 In this section, we define the permutation `cycleIcc i j`, which is the cycle `(i i+1 .... j)`
 leaving `(0 ... i-1)` and `(j+1 ... n-1)` unchanged when `i ≤ j` and returning the dummy value `id`

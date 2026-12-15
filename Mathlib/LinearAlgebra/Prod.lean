@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Span.Basic
 
 import Mathlib.Algebra.Group.Graph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Products of modules
 
 This file defines constructors for linear maps whose domains or codomains are products.
@@ -19,22 +22,22 @@ It contains theorems relating these to each other, as well as to `Submodule.prod
 
 ## Main definitions
 
-- products in the domain:
-  - `LinearMap.fst`
-  - `LinearMap.snd`
-  - `LinearMap.coprod`
-  - `LinearMap.prod_ext`
-- products in the codomain:
-  - `LinearMap.inl`
-  - `LinearMap.inr`
-  - `LinearMap.prod`
-- products in both domain and codomain:
-  - `LinearMap.prodMap`
-  - `LinearEquiv.prodMap`
-  - `LinearEquiv.skewProd`
-- product with the trivial module:
-  - `LinearEquiv.prodUnique`
-  - `LinearEquiv.uniqueProd`
+* products in the domain:
+  * `LinearMap.fst`
+  * `LinearMap.snd`
+  * `LinearMap.coprod`
+  * `LinearMap.prod_ext`
+* products in the codomain:
+  * `LinearMap.inl`
+  * `LinearMap.inr`
+  * `LinearMap.prod`
+* products in both domain and codomain:
+  * `LinearMap.prodMap`
+  * `LinearEquiv.prodMap`
+  * `LinearEquiv.skewProd`
+* product with the trivial module:
+  * `LinearEquiv.prodUnique`
+  * `LinearEquiv.uniqueProd`
 -/
 
 @[expose] public section
@@ -61,26 +64,20 @@ section
 variable (R M M₂)
 
 /-- The first projection of a product is a linear map. -/
+@[simps]
 def fst : M × M₂ →ₗ[R] M where
   toFun := Prod.fst
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 /-- The second projection of a product is a linear map. -/
+@[simps]
 def snd : M × M₂ →ₗ[R] M₂ where
   toFun := Prod.snd
   map_add' _x _y := rfl
   map_smul' _x _y := rfl
 
 end
-
-@[simp]
-theorem fst_apply (x : M × M₂) : fst R M M₂ x = x.1 :=
-  rfl
-
-@[simp]
-theorem snd_apply (x : M × M₂) : snd R M M₂ x = x.2 :=
-  rfl
 
 @[simp, norm_cast] lemma coe_fst : ⇑(fst R M M₂) = Prod.fst := rfl
 
@@ -127,7 +124,8 @@ theorem prod_comp (f : M₂ →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄)
 /-- Taking the product of two maps with the same domain is equivalent to taking the product of
 their codomains.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used. -/
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used. -/
 @[simps]
 def prodEquiv [Module S M₂] [Module S M₃] [SMulCommClass R S M₂] [SMulCommClass R S M₃] :
     ((M →ₗ[R] M₂) × (M →ₗ[R] M₃)) ≃ₗ[S] M →ₗ[R] M₂ × M₃ where
@@ -242,6 +240,10 @@ theorem fst_eq_coprod : fst R M M₂ = coprod LinearMap.id 0 := by ext; simp
 
 theorem snd_eq_coprod : snd R M M₂ = coprod 0 LinearMap.id := by ext; simp
 
+theorem coprod_prod_prod (f : M →ₗ[R] M₃) (f' : M →ₗ[R] M₄) (g : M₂ →ₗ[R] M₃) (g' : M₂ →ₗ[R] M₄) :
+    coprod (prod f f') (prod g g') = prod (coprod f g) (coprod f' g') :=
+  rfl
+
 @[simp]
 theorem coprod_comp_prod (f : M₂ →ₗ[R] M₄) (g : M₃ →ₗ[R] M₄) (f' : M →ₗ[R] M₂) (g' : M →ₗ[R] M₃) :
     (f.coprod g).comp (f'.prod g') = f.comp f' + g.comp g' :=
@@ -263,7 +265,8 @@ theorem coprod_comp_inl_inr (f : M × M₂ →ₗ[R] M₃) :
 /-- Taking the product of two maps with the same codomain is equivalent to taking the product of
 their domains.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used. -/
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used. -/
 @[simps]
 def coprodEquiv [Module S M₃] [SMulCommClass R S M₃] :
     ((M →ₗ[R] M₃) × (M₂ →ₗ[R] M₃)) ≃ₗ[S] M × M₂ →ₗ[R] M₃ where
@@ -287,7 +290,7 @@ theorem prod_ext_iff {f g : M × M₂ →ₗ[R] M₃} :
 Split equality of linear maps from a product into linear maps over each component, to allow `ext`
 to apply lemmas specific to `M →ₗ M₃` and `M₂ →ₗ M₃`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100]
 theorem prod_ext {f g : M × M₂ →ₗ[R] M₃} (hl : f.comp (inl _ _ _) = g.comp (inl _ _ _))
     (hr : f.comp (inr _ _ _) = g.comp (inr _ _ _)) : f = g :=

@@ -160,7 +160,7 @@ instance : PartialOrder (NonUnitalSubsemiring R) := .ofSetLike (NonUnitalSubsemi
 
 /-- The actual `NonUnitalSubsemiring` obtained from an element of a `NonUnitalSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [SetLike S R]
     [NonUnitalSubsemiringClass S R] (s : S) : NonUnitalSubsemiring R where
   carrier := s
   add_mem' := add_mem

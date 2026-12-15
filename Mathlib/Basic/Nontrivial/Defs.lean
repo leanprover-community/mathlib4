@@ -5,9 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.Algebra.HierarchyDesign
 public import Mathlib.Tactic.Push.Attr
 
-import Mathlib.Algebra.HierarchyDesign
+import Mathlib.Tactic.CrossRefAttribute
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -30,6 +31,7 @@ variable {α : Type*} {β : Type*}
 
 /-- Predicate typeclass for expressing that a type is not reduced to a single element. In rings,
 this is equivalent to `0 ≠ 1`. In vector spaces, this is equivalent to positive dimension. -/
+@[pibase topology P000125]
 class Nontrivial (α : Type*) : Prop where
   /-- In a nontrivial type, there exists a pair of distinct terms. -/
   exists_pair_ne : ∃ x y : α, x ≠ y
@@ -101,7 +103,7 @@ theorem subsingleton_iff : Subsingleton α ↔ ∀ x y : α, x = y :=
 
 @[push]
 theorem not_nontrivial_iff_subsingleton : ¬Nontrivial α ↔ Subsingleton α := by
-  simp only [nontrivial_iff, subsingleton_iff, not_exists, Classical.not_not]
+  simp [nontrivial_iff, subsingleton_iff]
 
 theorem not_nontrivial (α) [Subsingleton α] : ¬Nontrivial α :=
   fun ⟨⟨x, y, h⟩⟩ ↦ h <| Subsingleton.elim x y

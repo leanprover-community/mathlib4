@@ -12,13 +12,16 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Bornology
 public import Mathlib.Topology.Order.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Boundedness in (pseudo)-metric spaces
 
 This file contains one definition, and various results on boundedness in pseudo-metric spaces.
+
 * `Metric.diam s` : The `iSup` of the distances of members of `s`.
   Defined in terms of `ediam`, for better handling of the case when it should be infinite.
-
 * `isBounded_iff_subset_closedBall`: a non-empty set is bounded if and only if
   it is included in some closed ball
 * describing the cobounded filter, relating to the cocompact filter
@@ -83,7 +86,7 @@ theorem isBounded_ball : IsBounded (ball x r) :=
 theorem eq_countable_union_of_isBounded_of_isOpen {U : Set α} (hU : IsOpen U) :
     ∃ f : ℕ → Set α, Monotone f ∧ ⋃ i, f i = U ∧ ∀ i, IsBounded (f i) ∧ IsOpen (f i) := by
   obtain rfl | ⟨x, -⟩ := U.eq_empty_or_nonempty
-  · exact ⟨fun i ↦ ∅, monotone_const, by simp_all⟩
+  · exact ⟨fun i ↦ ∅, monotone_const, by simp⟩
   refine ⟨fun i ↦ U ∩ ball x i, fun i j hij ↦ ?_, ?_, fun i ↦ ⟨?_, hU.inter isOpen_ball⟩⟩
   · exact inter_subset_inter_right _ (ball_subset_ball (Nat.cast_le.2 hij))
   · simp [← inter_iUnion]

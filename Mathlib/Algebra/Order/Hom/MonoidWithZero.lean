@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Hom.Monoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordered monoid and group homomorphisms
 
@@ -40,14 +43,16 @@ section MonoidWithZero
 
 variable [Preorder α] [Preorder β] [MulZeroOneClass α] [MulZeroOneClass β]
 
-/-- `OrderMonoidWithZeroHom α β` is the type of functions `α → β` that preserve
+/--
+`OrderMonoidWithZeroHom α β` is the type of functions `α → β` that preserve
 the `MonoidWithZero` structure.
 
 `OrderMonoidWithZeroHom` is also used for group homomorphisms.
 
 When possible, instead of parametrizing results over `(f : α →+ β)`,
 you should parameterize over
-`(F : Type*) [FunLike F M N] [MonoidWithZeroHomClass F M N] [OrderHomClass F M N] (f : F)`. -/
+`(F : Type*) [FunLike F M N] [MonoidWithZeroHomClass F M N] [OrderHomClass F M N] (f : F)`.
+-/
 structure OrderMonoidWithZeroHom (α β : Type*) [Preorder α] [Preorder β] [MulZeroOneClass α]
   [MulZeroOneClass β] extends α →*₀ β where
   /-- An `OrderMonoidWithZeroHom` is a monotone function. -/
@@ -63,7 +68,7 @@ variable [FunLike F α β]
 /-- Turn an element of a type `F`
 satisfying `OrderHomClass F α β` and `MonoidWithZeroHomClass F α β`
 into an actual `OrderMonoidWithZeroHom`. -/
-def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]
+protected def OrderMonoidWithZeroHom.ofClass [OrderHomClass F α β]
     [MonoidWithZeroHomClass F α β] (f : F) : α →*₀o β :=
 { (.ofClass f : α →*₀ β) with monotone' := OrderHomClass.monotone f }
 
@@ -93,7 +98,7 @@ initialize_simps_projections OrderMonoidWithZeroHom (toFun → apply, -toMonoidW
 
 @[simp]
 protected lemma coe_ofClass [FunLike F α β] [OrderHomClass F α β]
-    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+    [MonoidWithZeroHomClass F α β] (f : F) : ⇑(OrderMonoidWithZeroHom.ofClass f) = f := rfl
 
 @[deprecated OrderMonoidWithZeroHom.coe_ofClass +typeChanged (since := "2026-11-27")]
 lemma coe_toOrderMonoidWithZeroHom [FunLike F α β] [OrderHomClass F α β]

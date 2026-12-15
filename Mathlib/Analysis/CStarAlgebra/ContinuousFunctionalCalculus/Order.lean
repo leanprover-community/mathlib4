@@ -15,6 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Is
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Facts about star-ordered rings that depend on the continuous functional calculus
 
 This file contains various basic facts about star-ordered rings (i.e. mainly C⋆-algebras)
@@ -61,7 +64,7 @@ theorem cfc_tsub {A : Type*} [TopologicalSpace A] [Ring A] [PartialOrder A] [Sta
   rw [cfc_nnreal_eq_real .., cfc_nnreal_eq_real .., cfc_nnreal_eq_real .., cfc_congr this]
   refine cfc_sub _ _ a ?_ ?_
   all_goals
-    exact continuous_subtypeVal.comp_continuousOn <|
+    exact NNReal.continuous_coe.comp_continuousOn <|
       ContinuousOn.comp ‹_› continuous_real_toNNReal.continuousOn <| ha'.image ▸ Set.mapsTo_image ..
 
 theorem cfcₙ_tsub {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialOrder A] [StarRing A]
@@ -78,7 +81,7 @@ theorem cfcₙ_tsub {A : Type*} [TopologicalSpace A] [NonUnitalRing A] [PartialO
   rw [cfcₙ_nnreal_eq_real .., cfcₙ_nnreal_eq_real .., cfcₙ_nnreal_eq_real .., cfcₙ_congr this]
   refine cfcₙ_sub _ _ a ?_ (by simpa) ?_
   all_goals
-    exact continuous_subtypeVal.comp_continuousOn <|
+    exact NNReal.continuous_coe.comp_continuousOn <|
       ContinuousOn.comp ‹_› continuous_real_toNNReal.continuousOn <| ha'.image ▸ Set.mapsTo_image ..
 
 namespace Unitization
@@ -216,7 +219,7 @@ lemma norm_le_iff_le_algebraMap (a : A) {r : ℝ} (hr : 0 ≤ r) (ha : 0 ≤ a :
 lemma nnNorm_le_iff_of_nonneg (a : A) (r : ℝ≥0) (ha : 0 ≤ a := by cfc_tac) :
     ‖a‖₊ ≤ r ↔ a ≤ algebraMap ℝ≥0 A r := by
   rw [← NNReal.coe_le_coe]
-  exact norm_le_iff_le_algebraMap a r.property
+  exact norm_le_iff_le_algebraMap a r.val_nonneg
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_le_iff_of_nonneg := nnNorm_le_iff_of_nonneg
 
@@ -243,6 +246,33 @@ lemma nnNorm_le_natCast_iff_of_nonneg (a : A) (n : ℕ) (ha : 0 ≤ a := by cfc_
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_le_natCast_iff_of_nonneg := nnNorm_le_natCast_iff_of_nonneg
 
+lemma nnNorm_algebraMap_add_of_nonneg [Nontrivial A] (r : ℝ≥0) (a : A)
+    (ha : 0 ≤ a := by cfc_tac) : ‖algebraMap ℝ≥0 A r + a‖₊ = r + ‖a‖₊ := by
+  refine le_antisymm (by grw [nnNorm_add_le]; simp) ?_
+  conv_rhs => rw [← cfc_id' ℝ≥0 a, ← cfc_const r a, ← cfc_add ..]
+  exact apply_le_nnNorm_cfc_nnreal _ _ <| nnNorm_mem_spectrum_of_nonneg _
+
+lemma nnNorm_add_algebraMap_of_nonneg [Nontrivial A] (a : A) (r : ℝ≥0)
+    (ha : 0 ≤ a := by cfc_tac) : ‖a + algebraMap ℝ≥0 A r‖₊ = ‖a‖₊ + r := by
+  simpa [add_comm] using nnNorm_algebraMap_add_of_nonneg r a
+
+lemma norm_algebraMap_add_of_nonneg [Nontrivial A] {r : ℝ} (hr : 0 ≤ r) (a : A)
+    (ha : 0 ≤ a := by cfc_tac) : ‖algebraMap ℝ A r + a‖ = r + ‖a‖ := by
+  lift r to ℝ≥0 using hr
+  congrm(($(nnNorm_algebraMap_add_of_nonneg r a) : ℝ))
+
+lemma norm_add_algebraMap_of_nonneg [Nontrivial A] (a : A) {r : ℝ} (hr : 0 ≤ r)
+    (ha : 0 ≤ a := by cfc_tac) : ‖a + algebraMap ℝ A r‖ = ‖a‖ + r := by
+  simpa [add_comm] using norm_algebraMap_add_of_nonneg hr a
+
+lemma norm_one_add_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    ‖1 + a‖ = 1 + ‖a‖ := by
+  simpa using norm_algebraMap_add_of_nonneg zero_le_one a
+
+lemma norm_add_one_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    ‖a + 1‖ = ‖a‖ + 1 := by
+  simpa using norm_add_algebraMap_of_nonneg a zero_le_one
+
 section Icc
 
 open Set
@@ -254,7 +284,7 @@ lemma mem_Icc_algebraMap_iff_norm_le {x : A} {r : ℝ} (hr : 0 ≤ r) :
 
 lemma mem_Icc_algebraMap_iff_nnNorm_le {x : A} {r : ℝ≥0} :
     x ∈ Icc 0 (algebraMap ℝ≥0 A r) ↔ 0 ≤ x ∧ ‖x‖₊ ≤ r :=
-  mem_Icc_algebraMap_iff_norm_le (hr := r.property)
+  mem_Icc_algebraMap_iff_norm_le (hr := r.val_nonneg)
 
 @[deprecated (since := "2026-10-31")]
 alias mem_Icc_algebraMap_iff_nnnorm_le := mem_Icc_algebraMap_iff_nnNorm_le
