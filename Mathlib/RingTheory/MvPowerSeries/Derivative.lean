@@ -174,7 +174,6 @@ theorem pderiv_map {S} [CommSemiring S] {φ : R →+* S} {f : MvPowerSeries σ R
   ext n
   simp [coeff_pderiv]
 
-/-- Renaming the variables along an injective map commutes with partial differentiation. -/
 lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoCofinite f]
     (x : σ) (p : MvPowerSeries σ R) :
     pderiv (f x) (rename f p) = rename f (pderiv x p) := by
@@ -246,7 +245,6 @@ section Substitution
 
 open Filter WithPiTopology Finset
 
-/-- The formal partial derivative is continuous for the product topology. -/
 @[fun_prop]
 theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R] (i : σ) :
     Continuous (pderiv i : MvPowerSeries σ R → MvPowerSeries σ R) := by
@@ -256,8 +254,6 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [ContinuousMul R
 
 variable {τ S : Type*} [CommRing R] [CommRing S] [Algebra R S] {a : σ → MvPowerSeries τ S}
 
-/-- Only finitely many members of a substitutable family `a` contribute to a given coefficient
-of a product `u * pderiv S i (a j)`. -/
 theorem eventually_coeff_mul_pderiv_eq_zero (ha : HasSubst a) (i : τ) (e : τ →₀ ℕ) :
     ∀ᶠ j in cofinite, ∀ u, coeff e (u * pderiv i (a j)) = 0 := by
   classical
@@ -267,8 +263,6 @@ theorem eventually_coeff_mul_pderiv_eq_zero (ha : HasSubst a) (i : τ) (e : τ �
   filter_upwards [h] with j hj u
   simp +contextual [coeff_mul, Finset.sum_eq_zero, coeff_pderiv, hj]
 
-/-- For a fixed family `u`, only finitely many `j` contribute to the coefficient `e` of
-`u j * pderiv S i (a j)`. -/
 theorem coeff_mul_pderiv_finite (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ)
     (e : τ →₀ ℕ) : (fun j ↦ coeff e (u j * pderiv i (a j))).HasFiniteSupport :=
   (eventually_cofinite.mp (eventually_coeff_mul_pderiv_eq_zero ha i e)).subset
@@ -290,14 +284,11 @@ theorem summable_aeval_pderiv (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPo
 
 variable [DiscreteUniformity S]
 
-/-- A coefficient of `∑' j, u j * pderiv S i (a j)` is computed by any finite set of indices
-outside of which that coefficient already vanishes. -/
 theorem coeff_tsum_mul_pderiv (ha : HasSubst a) (u : σ → MvPowerSeries τ S) (i : τ) (e : τ →₀ ℕ)
     {s : Finset σ} (hs : ∀ j ∉ s, coeff e (u j * pderiv i (a j)) = 0) :
     coeff e (∑' j, u j * pderiv i (a j)) = ∑ j ∈ s, coeff e (u j * pderiv i (a j)) := by
   rw [← (hasSum_iff_hasSum_coeff.mp (summable_mul_pderiv ha u i).hasSum e).tsum_eq, tsum_eq_sum hs]
 
-/-- The chain rule for the evaluation of a polynomial at a family of power series. -/
 theorem pderiv_aeval_tsum (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
     pderiv i (p.aeval a) = ∑' j : σ, (p.pderiv j).aeval a * pderiv i (a j) := by
   classical
@@ -353,8 +344,6 @@ theorem pderiv_subst [Fintype σ] (ha : HasSubst a) (f : MvPowerSeries σ R) (i 
   let : UniformSpace S := ⊥
   rw [pderiv_subst_tsum ha, tsum_fintype]
 
-/-- The chain rule for the evaluation of a polynomial at a family of power series indexed by a
-finite type. -/
 theorem pderiv_aeval [Fintype σ] (a : σ → MvPowerSeries τ S) (i : τ) (p : MvPolynomial σ R) :
     pderiv i (MvPolynomial.aeval a p) =
       ∑ j : σ, MvPolynomial.aeval a (MvPolynomial.pderiv j p) * pderiv i (a j) := by
