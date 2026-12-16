@@ -28,7 +28,7 @@ of a non empty finite subset of `M`).
 
 We define a "subdivision" of `f : ConvexSpace.AffineMap K (StdSimplex K (Fin n)) Y`:
 for each `σ : Equiv.Perm (Fin n)`, we define `f.sd σ` (in the same type) as the
-affine map with sends the `i`th vertex of `StdSimplex K (Fin n)` to `f.sdVertex σ i`
+affine map which sends the `i`th vertex of `StdSimplex K (Fin n)` to `f.sdVertex σ i`
 which is the image by `f` of the barycenter of the vertices in `{ x : Fin n | i ≤ σ⁻¹ x}`.
 (See `Mathlib/Geometry/Convex/ConvexSpace/Subdivision.lean` for the definition of
 the subdivision operator on affine singular chains of `Y`.)
