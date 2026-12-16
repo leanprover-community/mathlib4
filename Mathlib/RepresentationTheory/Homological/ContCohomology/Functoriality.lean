@@ -180,8 +180,8 @@ lemma _root_.TopRep.resolutionXRes_naturality (φ : H →ₜ* G) (f : X ⟶ X') 
 /-- The cochain map from the restriction along `φ : H →ₜ* G` of the shifted standard resolution
 of `X` to that of `res φ X`, with degree-`n` component `resolutionXRes X φ (n + 1)`. -/
 abbrev resolution'Res (φ : H →ₜ* G) :
-    ((resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)).obj (resolution' X)
-    ⟶ resolution' (res (φ : H →* G) X) where
+    ((resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)).obj (resolution' X) ⟶
+      resolution' (res (φ : H →* G) X) where
   f n := resolutionXRes X φ (n + 1)
   comm' := by
     intro _ _ rfl
