@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Basic
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pivots of a matrix
 
@@ -16,14 +19,14 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 ## Main definitions
 
-- `Matrix.IsPivotedBy`: `l i : WithTop n` is the pivot column of each row `i` of `A`.
+* `Matrix.IsPivotedBy`: `l i : WithTop n` is the pivot column of each row `i` of `A`.
 
 ## Main results
 
-- `Matrix.IsPivotedBy.rank_eq`: the rank of a matrix is its number of pivots.
-- `Matrix.IsPivotedBy.unique`: the pivot of a matrix is unique if the column indices have a
+* `Matrix.IsPivotedBy.rank_eq`: the rank of a matrix is its number of pivots.
+* `Matrix.IsPivotedBy.unique`: the pivot of a matrix is unique if the column indices have a
   linear order.
-- `Matrix.isPivotedBy_iff`: the map-structural characterisation of pivots.
+* `Matrix.isPivotedBy_iff`: the map-structural characterisation of pivots.
 
 ## Tags
 
@@ -157,7 +160,7 @@ theorem rank_eq (hA : A.IsPivotedBy l) : A.rank = #{i | l i ≠ ⊤} := by
   calc #{i | l i ≠ ⊤}
       = (A.submatrix Subtype.val g).rank := by
         rw [rank_of_det_ne_zero hdet, Fintype.card_subtype]
-    _ ≤ A.rank := rank_submatrix_le A Subtype.val g
+    _ ≤ A.rank := rank_submatrix_le_of_finite_width A Subtype.val g
 
 end IsPivotedBy
 

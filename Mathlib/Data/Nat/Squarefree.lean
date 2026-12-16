@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about squarefreeness of natural numbers
 
@@ -18,7 +21,7 @@ A number is squarefree when it is not divisible by any squares except the square
 
 ## Main Results
 
-- `Nat.squarefree_iff_nodup_primeFactorsList`: A positive natural number `x` is squarefree iff
+* `Nat.squarefree_iff_nodup_primeFactorsList`: A positive natural number `x` is squarefree iff
   the list `factors x` has no duplicate factors.
 
 ## Tags

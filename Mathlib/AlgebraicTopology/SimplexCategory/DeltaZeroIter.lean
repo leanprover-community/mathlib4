@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Iterations of `δ 0` and `σ 0`
 
@@ -173,7 +176,7 @@ lemma σ₀Iter_succ (i : ℕ) {n m : ℕ} (h : n + (i + 1) = m) :
     `∀ h, (σ₀Iter i _) k ≤ Fin.castSucc 0 → predAbove 0 … = ….castPred _`, and
     `σ₀Iter_coe_eq_of_lt` giving `↑((σ₀Iter i _) k) = 0` — but will not derive the
     `Fin`-level antecedent `(σ₀Iter i _) k ≤ Fin.castSucc 0` from those `val` facts. Note
-    `= Fin.lt_def` does *not* help here, and neither does `(splitImp := true)`. -/
+    `= Fin.lt_def` does _not_ help here, and neither does `(splitImp := true)`. -/
     obtain hk | rfl := hk.lt_or_eq
     · grind [Fin.predAbove_of_le_castSucc, Fin.coe_castPred, σ₀Iter_coe_eq_of_lt, = Fin.le_def]
     · grind [Fin.predAbove_of_le_castSucc, Fin.coe_castPred, σ₀Iter_coe_eq_of_ge, tsub_self,

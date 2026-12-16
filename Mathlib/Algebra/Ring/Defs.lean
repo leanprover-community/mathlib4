@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Notation.Defs
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semirings and rings
 
@@ -94,10 +97,11 @@ as this is a path which is followed all the time in linear algebra where the def
 `σ : R →+* S` depends on the `NonAssocSemiring` structure of `R` and `S` while the module
 definition depends on the `Semiring` structure.
 
-It is not currently possible to adjust priorities by hand (see https://github.com/leanprover/lean4/issues/2115). Instead, the last
+It is not currently possible to adjust priorities by hand (see
+{url}`https://github.com/leanprover/lean4/issues/2115`). Instead, the last
 declared instance is used, so we make sure that `Semiring` is declared after `NonAssocRing`, so
 that `Semiring -> NonAssocSemiring` is tried before `NonAssocRing -> NonAssocSemiring`.
-TODO: clean this once https://github.com/leanprover/lean4/issues/2115 is fixed
+TODO: clean this once {url}`https://github.com/leanprover/lean4/issues/2115` is fixed
 -/
 
 /-- A not-necessarily-unital, not-necessarily-associative semiring. See `CommutatorRing` and the
@@ -254,10 +258,12 @@ end CommSemiring
 
 section HasDistribNeg
 
-/-- Typeclass for a negation operator that distributes across multiplication.
+/--
+Typeclass for a negation operator that distributes across multiplication.
 
 This is useful for dealing with submonoids of a ring that contain `-1` without having to duplicate
-lemmas. -/
+lemmas.
+-/
 class HasDistribNeg (α : Type*) [Mul α] extends InvolutiveNeg α where
   /-- Negation is left distributive over multiplication -/
   neg_mul : ∀ x y : α, -x * y = -(x * y)
@@ -432,7 +438,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonUnitalNonAssocSemiring R] [IsMulCommutative R] :
     NonUnitalNonAssocCommSemiring R where
 
@@ -443,7 +449,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonUnitalSemiring R] [IsMulCommutative R] :
     NonUnitalCommSemiring R where
 
@@ -454,7 +460,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonUnitalNonAssocRing R] [IsMulCommutative R] :
     NonUnitalNonAssocCommRing R where
 
@@ -465,7 +471,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonUnitalRing R] [IsMulCommutative R] :
     NonUnitalCommRing R where
 
@@ -476,7 +482,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonAssocSemiring R] [IsMulCommutative R] :
     NonAssocCommSemiring R where
 
@@ -487,7 +493,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [Semiring R] [IsMulCommutative R] :
     CommSemiring R where
 
@@ -498,7 +504,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [NonAssocRing R] [IsMulCommutative R] :
     NonAssocCommRing R where
 
@@ -509,7 +515,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) [Ring R] [IsMulCommutative R] :
     CommRing R where
 
@@ -521,54 +527,70 @@ variable {A : Type*}
 
 attribute [local instance] IsUnital.toMulOneClass
 
-/-- A unital non-associative semiring is a non-associative semiring.
+/--
+A unital non-associative semiring is a non-associative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocSemiring [NonUnitalNonAssocSemiring A] [IsUnital A] : NonAssocSemiring A where
 
-/-- A unital non-unital non-associative commutative semiring is a non-associative
+/--
+A unital non-unital non-associative commutative semiring is a non-associative
 commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommSemiring [NonUnitalNonAssocCommSemiring A] [IsUnital A] :
     NonAssocCommSemiring A where
 
-/-- A unital non-unital semiring is a semiring.
+/--
+A unital non-unital semiring is a semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toSemiring [NonUnitalSemiring A] [IsUnital A] : Semiring A where
 
-/-- A unital non-unital commutative semiring is a commutative semiring.
+/--
+A unital non-unital commutative semiring is a commutative semiring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommSemiring [NonUnitalCommSemiring A] [IsUnital A] : CommSemiring A where
 
-/-- A unital non-unital non-associative ring is a non-associative ring.
+/--
+A unital non-unital non-associative ring is a non-associative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocRing [NonUnitalNonAssocRing A] [IsUnital A] : NonAssocRing A where
 
-/-- A unital non-unital non-associative commutative ring is a non-associative commutative ring.
+/--
+A unital non-unital non-associative commutative ring is a non-associative commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toNonAssocCommRing [NonUnitalNonAssocCommRing A] [IsUnital A] : NonAssocCommRing A where
 
-/-- A unital non-unital ring is a ring.
+/--
+A unital non-unital ring is a ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toRing [NonUnitalRing A] [IsUnital A] : Ring A where
 
-/-- A unital non-unital commutative ring is a commutative ring.
+/--
+A unital non-unital commutative ring is a commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 abbrev toCommRing [NonUnitalCommRing A] [IsUnital A] : CommRing A where
 
 end IsUnital

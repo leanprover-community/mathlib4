@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of bounded convergence on the space of continuous linear map
 
@@ -44,7 +47,7 @@ Here is a list of type aliases for `E →L[𝕜] F` endowed with various topolog
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -148,11 +151,13 @@ theorem eventually_nhds_zero_mapsTo [TopologicalSpace F] [IsTopologicalAddGroup 
     ∀ᶠ f : E →SL[σ] F in 𝓝 0, MapsTo f s U :=
   UniformConvergenceCLM.eventually_nhds_zero_mapsTo _ hs hu
 
-/-- If `S` is a von Neumann bounded set of continuous linear maps `f : E →SL[σ] F`
+/--
+If `S` is a von Neumann bounded set of continuous linear maps `f : E →SL[σ] F`
 and `s` is a von Neumann bounded set in the domain,
 then the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded.
 
-See also `isVonNBounded_iff` for an `Iff` version with stronger typeclass assumptions. -/
+See also `isVonNBounded_iff` for an `Iff` version with stronger typeclass assumptions.
+-/
 theorem isVonNBounded_image2_apply {R : Type*} [SeminormedRing R]
     [TopologicalSpace F] [IsTopologicalAddGroup F]
     [DistribMulAction R F] [ContinuousConstSMul R F] [SMulCommClass 𝕜₂ R F]
@@ -160,11 +165,13 @@ theorem isVonNBounded_image2_apply {R : Type*} [SeminormedRing R]
     IsVonNBounded R (Set.image2 (fun f x ↦ f x) S s) :=
   UniformConvergenceCLM.isVonNBounded_image2_apply hS hs
 
-/-- A set `S` of continuous linear maps is von Neumann bounded
+/--
+A set `S` of continuous linear maps is von Neumann bounded
 iff for any von Neumann bounded set `s`,
 the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded.
 
-For the forward implication with weaker typeclass assumptions, see `isVonNBounded_image2_apply`. -/
+For the forward implication with weaker typeclass assumptions, see `isVonNBounded_image2_apply`.
+-/
 theorem isVonNBounded_iff {R : Type*} [NormedDivisionRing R]
     [TopologicalSpace F] [IsTopologicalAddGroup F]
     [Module R F] [ContinuousConstSMul R F] [SMulCommClass 𝕜₂ R F]
@@ -210,7 +217,7 @@ theorem isEmbedding_postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
   .mk (isInducing_postcomp f hf.isInducing) fun _ _ ↦ f.cancel_left hf.injective
 
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/
@@ -222,7 +229,7 @@ def precomp [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G] [RingHomSu
     (fun _ hS ↦ hS.image L)
 
 variable (E) in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/
@@ -536,12 +543,14 @@ variable
   [ContinuousConstSMul 𝕜₂ F] [SMulCommClass S 𝕜₂ F]
 
 variable (𝕜 𝕜₂ S E F) in
-/-- `ContinuousLinearMap.smulRight` as a continuous trilinear map:
+/--
+`ContinuousLinearMap.smulRight` as a continuous trilinear map:
 `smulRightL c f x = c x • f`. This is the continuous analogue of `ContinuousLinearMap.smulRightₗ`.
 
 The hypothesis that `𝕜` is nontrivially normed is essential to guarantee continuity in `f`.
 This holds because `(f, x) ↦ c x • f` is jointly continuous. The map is also continuous in the
-variable `c` since a bounded set of `F` is absorbed by every neighborhood of zero. -/
+variable `c` since a bounded set of `F` is absorbed by every neighborhood of zero.
+-/
 @[simps! apply_apply]
 def smulRightL : (E →L[𝕜] S) →L[𝕜] F →L[𝕜₂] E →L[𝕜] F :=
   letI L : (E →L[𝕜] S) →ₗ[𝕜] F →L[𝕜₂] E →L[𝕜] F :=

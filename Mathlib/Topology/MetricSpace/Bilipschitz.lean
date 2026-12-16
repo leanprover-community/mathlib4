@@ -9,6 +9,9 @@ public import Mathlib.Topology.MetricSpace.Antilipschitz
 
 import Mathlib.Topology.MetricSpace.Lipschitz
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Bilipschitz equivalence
 
 A common pattern in Mathlib is to replace the topology, uniformity and bornology on a type
@@ -41,7 +44,8 @@ open scoped Uniformity
 variable {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 variable {K₁ K₂ : ℝ≥0} {f : α → β}
 
-/-- If `f : α → β` is bilipschitz, then the pullback of the uniformity on `β` through `f` agrees
+/--
+If `f : α → β` is bilipschitz, then the pullback of the uniformity on `β` through `f` agrees
 with the uniformity on `α`.
 
 This can be used to provide the replacement equality when applying

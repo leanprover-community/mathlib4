@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Circuit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid loops and coloops
 
@@ -28,6 +31,7 @@ as well as predicates `Matroid.IsLoop M : α → Prop` and `Matroid.IsNonloop M 
 and provides API for interacting with them.
 
 ## Coloops
+
 The dual notion of a loop is a 'coloop'. Geometrically, these can be thought of elements that are
 skew to the remainder of the matroid. Coloops in graphic matroids are 'bridge' edges of the graph,
 and coloops in linearly representable matroids are vectors not spanned by the other vectors

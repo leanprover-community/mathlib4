@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordering star projections in star-ordered rings
 
 ## Main results
 
-+ `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
+* `IsStarProjection.sub_tfae`: equivalent conditions for `IsStarProjection (q - p)` in a star ring
   when `p` and `q` are star projections.
-+ `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
+* `IsStarProjection.le_tfae`: equivalent conditions for `p ≤ q` when `p` and `q` are star
   projections in a star-ordered ring with a proper star (e.g., a C⋆-algebra).
   This list subsumes the one appearing in `IsStarProjection.sub_tfae`.
 -/
@@ -73,7 +76,8 @@ C⋆-algebra), the following are equivalent:
 5. `q * p = p`
 6. `p * q = p`
 7. `q * p * q = p`
-8. `p * q * p = p` -/
+8. `p * q * p = p`
+-/
 lemma le_tfae (hp : IsStarProjection p) (hq : IsStarProjection q) :
     List.TFAE
       [p ≤ q,
