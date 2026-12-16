@@ -33,75 +33,75 @@ namespace Polynomial
 
 section CommRing
 
-variable {F : Type*} [CommRing F]
+variable {R : Type*} [CommRing R]
 
 /--
 The Artin-Schreier polynomial defined by an element `a` of a ring `F` of exponential characteristic
 `p` is `X ^ p - X - C a`.
 -/
-noncomputable def artinSchreier (a : F) : Polynomial F := X ^ ringExpChar F - X - C a
+noncomputable def artinSchreier (a : R) : Polynomial R := X ^ ringExpChar R - X - C a
 
 section ExpChar
 
-variable (p : ℕ) [ExpChar F p]
+variable (p : ℕ) [ExpChar R p]
 
-lemma artinSchreier_def (a : F) :
-    artinSchreier a = X ^ p - X - C a := by simp [artinSchreier, ringExpChar.eq F p]
+lemma artinSchreier_def (a : R) :
+    artinSchreier a = X ^ p - X - C a := by simp [artinSchreier, ringExpChar.eq R p]
 
-lemma map_artinSchreier (a : F) {K : Type*} [CommRing K] [ExpChar K p] (f : F →+* K) :
+lemma map_artinSchreier (a : R) {K : Type*} [CommRing K] [ExpChar K p] (f : R →+* K) :
     (artinSchreier a).map f = artinSchreier (f a) := by
   simp [artinSchreier_def p]
 
 include p in
-lemma taylor_artinSchreier (a c : F) :
+lemma taylor_artinSchreier (a c : R) :
     (artinSchreier a).taylor c = artinSchreier (-(artinSchreier a).eval c) := by
   simp_rw [artinSchreier_def p]
-  rcases expChar_is_prime_or_one F p with hp | rfl
+  rcases expChar_is_prime_or_one R p with hp | rfl
   · simp [add_pow_expChar]
     ring
   · simp
 
 include p in
-lemma splits_artinSchreier {a c : F} (hr : (artinSchreier a).IsRoot c) :
+lemma splits_artinSchreier {a c : R} (hr : (artinSchreier a).IsRoot c) :
     Splits (artinSchreier a) := by
   rw [← splits_taylor_iff c, taylor_artinSchreier p, hr, artinSchreier_def p]
-  simpa using splits_X_pow_char_sub_X F p
+  simpa using splits_X_pow_char_sub_X R p
 
 include p in
-lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra F K]
-    {a : F} {x : K} (hx : aeval x (artinSchreier a) = 0) :
-    ((artinSchreier a).map (algebraMap F K)).Splits := by
+lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra R K]
+    {a : R} {x : K} (hx : aeval x (artinSchreier a) = 0) :
+    ((artinSchreier a).map (algebraMap R K)).Splits := by
   cases subsingleton_or_nontrivial K
   · exact splits_of_subsingleton _
-  · rcases ‹ExpChar F p› with _ | hp
+  · rcases ‹ExpChar R p› with _ | hp
     · simp [artinSchreier_def 1]
     · have := Fact.mk hp
       have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).mpr <| by
-        rw [← map_natCast (algebraMap F K), CharP.cast_eq_zero, map_zero]
+        rw [← map_natCast (algebraMap R K), CharP.cast_eq_zero, map_zero]
       rw [← eval_map_algebraMap] at hx
       rw [map_artinSchreier p] at hx ⊢
       exact splits_artinSchreier p hx
 
 variable [hp : Fact p.Prime]
 
-lemma isMonicOfDegree_artinSchreier (a : F) : (artinSchreier a).IsMonicOfDegree p := by
+lemma isMonicOfDegree_artinSchreier (a : R) : (artinSchreier a).IsMonicOfDegree p := by
   have h1 := hp.elim.one_lt
-  have := ExpChar.nontrivial F p
+  have := ExpChar.nontrivial R p
   rw [artinSchreier_def p]
   constructor
   · compute_degree <;> grind [one_ne_zero]
   · monicity <;> grind
 
-lemma natDegree_artinSchreier (a : F) : (artinSchreier a).natDegree = p :=
+lemma natDegree_artinSchreier (a : R) : (artinSchreier a).natDegree = p :=
   (isMonicOfDegree_artinSchreier p ..).natDegree_eq
 
 include p in
-lemma monic_artinSchreier (a : F) : (artinSchreier a).Monic :=
+lemma monic_artinSchreier (a : R) : (artinSchreier a).Monic :=
   (isMonicOfDegree_artinSchreier p ..).monic
 
 include p in
-lemma artinSchreier_ne_zero (a : F) : artinSchreier a ≠ 0 :=
-  have := ExpChar.nontrivial F p
+lemma artinSchreier_ne_zero (a : R) : artinSchreier a ≠ 0 :=
+  have := ExpChar.nontrivial R p
   (monic_artinSchreier p a).ne_zero
 
 end ExpChar
