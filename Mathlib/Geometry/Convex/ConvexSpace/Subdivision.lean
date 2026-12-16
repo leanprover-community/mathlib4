@@ -89,34 +89,23 @@ lemma hSd_naturality (n : ℕ) :
       ι_hSd_succ, AffineMap.toSSetMap_app, ← (SSet.chainComplexMap φ.toSSetMap R).comm_assoc]
     dsimp
 
-@[inherit_doc hSd]
-noncomputable def hSd' (n m : ℕ) :
-    ((toSSet K Y).chainComplex R).X n ⟶ ((toSSet K Y).chainComplex R).X m :=
-  if h : n + 1 = m then hSd K Y R n ≫ eqToHom (by simp [h]) else 0
-
-@[simp]
-lemma hSd'_eq (n : ℕ) : hSd' K Y R n (n + 1) = hSd K Y R n := by simp [hSd']
-
-lemma hSd'_zero (n m : ℕ) (h : n + 1 ≠ m) : hSd' K Y R n m = 0 := by grind [hSd']
-
 /-- The subdivision operator on the complex of affine chains with coefficients
 in `R` of a convex space `Y`. By definition, it is homotopic to the identity
 (see `homotopyIdSd`). -/
 noncomputable def sd :
     (toSSet K Y).chainComplex R ⟶ (toSSet K Y).chainComplex R :=
-  𝟙 _ - Homotopy.nullHomotopicMap (hSd' K Y R)
+  𝟙 _ - Homotopy.nullHomotopicMap' (fun n m h ↦ hSd K Y R n ≫ eqToHom (by cat_disch))
 
 /-- The homotopy from the identity to the subdivision endomorphism `sd K Y R`
 of the complex of affine chains with coefficients in `R` in the `K`-convex space `Y`. -/
 noncomputable def homotopyIdSd : Homotopy (𝟙 _) (sd K Y R) :=
   Homotopy.equivSubZero.symm
-    (.trans (.ofEq (by simp [sd])) (.nullHomotopy (hSd' K Y R) (hSd'_zero K Y R)))
+    (.trans (.ofEq (by simp [sd]))
+      (.nullHomotopy' (fun n m h ↦ hSd K Y R n ≫ eqToHom (by cat_disch))))
 
-lemma homotopyIdSd_hom_eq_hSd' (n m : ℕ) :
-    (homotopyIdSd K Y R).hom n m = hSd' K Y R n m := by
-  simp only [homotopyIdSd, Homotopy.equivSubZero, Equiv.symm_mk, Equiv.coe_fn_mk,
-    Homotopy.trans_hom, Homotopy.ofEq_hom, Pi.zero_apply, zero_add]
-  apply Homotopy.nullHomotopy_hom
+lemma homotopyIdSd_hom_succ (n : ℕ) :
+    (homotopyIdSd K Y R).hom n (n + 1) = hSd K Y R n := by
+  simp [homotopyIdSd, Homotopy.equivSubZero]
 
 variable {K Y} in
 @[reassoc]
@@ -125,7 +114,7 @@ lemma homotopyIdSd_hom_naturality (n m : ℕ) :
     (homotopyIdSd K Y R).hom n m ≫ (SSet.chainComplexMap φ.toSSetMap R).f m := by
   by_cases hm : n + 1 = m
   · subst hm
-    simp only [homotopyIdSd_hom_eq_hSd', hSd'_eq, hSd_naturality]
+    simp [homotopyIdSd_hom_succ, hSd_naturality]
   · rw [Homotopy.zero _ _ _ (by simpa), Homotopy.zero _ _ _ (by simpa),
       comp_zero, zero_comp]
 
@@ -139,13 +128,13 @@ lemma ι_toSSetMap_app_homotopyIdSd_hom {n : ℕ} (x : toSSet K Y _⦋n⦌) (m :
 
 @[simp]
 lemma sd_f_0 : (sd K Y R).f 0 = 𝟙 _ := by
-  simp [sd, Homotopy.nullHomotopicMap_f_of_not_rel_left (ComplexShape.down_mk 1 0 rfl) (by simp)]
+  simp [sd, Homotopy.nullHomotopicMap'_f_of_not_rel_left (ComplexShape.down_mk 1 0 rfl) (by simp)]
 
 lemma sd_f_succ (n : ℕ) :
     (sd K Y R).f (n + 1) = 𝟙 _
       - ((toSSet K Y).chainComplex R).d (n + 1) n ≫ hSd K Y R n
       - hSd K Y R (n + 1) ≫ ((toSSet K Y).chainComplex R).d (n + 2) (n + 1) := by
-  simp [sd, Homotopy.nullHomotopicMap_f (ComplexShape.down_mk (n + 2) (n + 1) rfl)
+  simp [sd, Homotopy.nullHomotopicMap'_f (ComplexShape.down_mk (n + 2) (n + 1) rfl)
     (ComplexShape.down_mk (n + 1) n rfl), sub_sub]
 
 variable {Y} in
@@ -160,7 +149,22 @@ lemma ι_sd_f_succ {n : ℕ} (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (n 
 
 variable {n : ℕ}
 
-open Equiv.Perm in
+lemma sd_affineMapMk_decomposeFin'Symm
+    (s : Fin (n + 2) → Y) (i : Fin (n + 2)) (σ : Equiv.Perm (Fin (n + 1))) :
+    (StdSimplex.affineMapMk (R := K) s).sd (Equiv.Perm.decomposeFin'Symm i σ) =
+      ((StdSimplex.affineMapMk (s ∘ i.succAbove)).sd σ).cone
+        (StdSimplex.affineMapMk (R := K) s).barycenter := by
+  ext j
+  obtain rfl | ⟨j, rfl⟩ := j.eq_zero_or_eq_succ
+  · simp
+  · simp only [AffineMap.cone_single_succ, StdSimplex.affineMapMk_single,
+      AffineMap.sdVertex_def, Equiv.Perm.coe_inv,
+      AffineMap.subBarycenter_mk_comp_of_injective _ _ _ _ Fin.succAbove_right_injective]
+    congr 1
+    ext k
+    obtain ⟨k, rfl⟩ := (Equiv.Perm.decomposeFin'Symm i σ).surjective k
+    obtain rfl | ⟨k, rfl⟩ := k.eq_zero_or_eq_succ <;> simp
+
 variable {Y} in
 @[reassoc]
 lemma ι_sd_f_eq_sum {n : ℕ} (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (n + 1))) Y) :
@@ -171,26 +175,10 @@ lemma ι_sd_f_eq_sum {n : ℕ} (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (
   | succ n hn =>
     rw [ι_sd_f_succ]
     obtain ⟨s, rfl⟩ := StdSimplex.affineMapMk_surjective s
-    simp only [SSet.ιChainComplex_d_assoc, δ_affineMapMk.{w}, Preadditive.sum_comp,
-      Linear.smul_comp, reassoc_of% hn, ι_cone, ← decomposeFin'.symm.sum_comp,
+    simp [δ_affineMapMk.{w}, Preadditive.sum_comp,
+      reassoc_of% hn, ← Equiv.Perm.decomposeFin'.symm.sum_comp,
       Finset.sum_finset_product .univ .univ (fun _ ↦ .univ) (by simp),
-      Equiv.Perm.decomposeFin'_symm, Finset.smul_sum, Units.smul_def,
-      smul_smul, sign_decomposeFin'Symm]
-    congr 1
-    ext i
-    congr 1
-    ext σ
-    congr 2
-    ext j
-    obtain rfl | ⟨j, rfl⟩ := j.eq_zero_or_eq_succ
-    · simp
-    · simp only [AffineMap.cone_single_succ, StdSimplex.affineMapMk_single,
-        AffineMap.sdVertex_def, Equiv.Perm.coe_inv,
-        AffineMap.subBarycenter_mk_comp_of_injective _ _ _ _ Fin.succAbove_right_injective]
-      congr 1
-      ext k
-      obtain ⟨k, rfl⟩ := (decomposeFin'Symm i σ).surjective k
-      obtain rfl | ⟨k, rfl⟩ := k.eq_zero_or_eq_succ <;> simp
+      Finset.smul_sum, Units.smul_def, smul_smul, sd_affineMapMk_decomposeFin'Symm]
 
 end ConvexSpace.toSSet
 
