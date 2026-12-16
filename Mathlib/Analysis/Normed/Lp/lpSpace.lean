@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 import Mathlib.Analysis.MeanInequalitiesPow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # ℓp space
 
@@ -373,7 +376,7 @@ instance instDFunLike : DFunLike (lp E p) α E where
   coe := toFun
   coe_injective | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe {α : Type*} (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0∞)
     (f : lp E p) : Π i, E i :=
   f
@@ -1279,7 +1282,7 @@ protected theorem hasSum_single [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : lp E p) :
 
 /-- Two continuous additive maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousAddMonoidHom
     {F : Type*} [AddCommMonoid F] [TopologicalSpace F] [T2Space F]
@@ -1295,7 +1298,7 @@ theorem ext_continuousAddMonoidHom
 
 /-- Two continuous linear maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousLinearMap
     {F : Type*} [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] [T2Space F]

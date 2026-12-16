@@ -41,6 +41,12 @@ instance _root_.DivisionSemiring.toNNRatAlgebra : Algebra ℚ≥0 R where
   algebraMap := castHom _
   commutes' := cast_commute
 
+theorem cast_mul_eq_nnqsmul (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = n • (m : R) := by
+  rw [← smul_one_eq_cast, ← smul_one_eq_cast, mul_smul]
+
+theorem cast_mul_eq_nnqsmul' (n m : ℚ≥0) : (↑(n * m : ℚ≥0) : R) = m • (n : R) :=
+  mul_comm m n ▸ NNRat.cast_mul_eq_nnqsmul m n
+
 -- `LinearMapClass`' `σ` argument is an `outParam`, so this instance and
 -- `RingHomClass.toLinearMapClassRat` are in competition: only the one with the higher priority is
 -- ever found. `ℚ≥0`-linearity is what `map_expect`/`map_balance` need, so it wins.
@@ -66,6 +72,12 @@ instance _root_.DivisionRing.toRatAlgebra : Algebra ℚ R where
   smul_def' := smul_def
   algebraMap := castHom _
   commutes' := cast_commute
+
+theorem cast_mul_eq_qsmul (n m : ℚ) : (↑(n * m : ℚ) : R) = n • (m : R) := by
+  rw [← smul_one_eq_cast, ← smul_one_eq_cast, mul_smul]
+
+theorem cast_mul_eq_qsmul' (n m : ℚ) : (↑(n * m : ℚ) : R) = m • (n : R) :=
+  mul_comm m n ▸ Rat.cast_mul_eq_qsmul m n
 
 instance _root_.RingHomClass.toLinearMapClassRat [FunLike F R S] [RingHomClass F R S] :
     LinearMapClass F ℚ R S where

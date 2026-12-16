@@ -824,8 +824,13 @@ lemma frequently_iff_neBot {l : Filter α} {p : α → Prop} :
     (∃ᶠ x in l, p x) ↔ NeBot (l ⊓ 𝓟 {x | p x}) := by
   rw [neBot_iff, Ne, inf_principal_eq_bot]; rfl
 
+alias ⟨Frequently.neBot', _⟩ := frequently_iff_neBot
+
 lemma frequently_mem_iff_neBot {l : Filter α} {s : Set α} : (∃ᶠ x in l, x ∈ s) ↔ NeBot (l ⊓ 𝓟 s) :=
   frequently_iff_neBot
+
+lemma Frequently.neBot {l : Filter α} {p : α → Prop} (h : ∃ᶠ x in l, p x) : l.NeBot :=
+  h.neBot'.mono inf_le_left
 
 theorem frequently_iff_forall_eventually_exists_and {p : α → Prop} {f : Filter α} :
     (∃ᶠ x in f, p x) ↔ ∀ {q : α → Prop}, (∀ᶠ x in f, q x) → ∃ x, p x ∧ q x :=
