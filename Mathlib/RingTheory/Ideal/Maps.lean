@@ -827,13 +827,7 @@ lemma ker_comp_of_injective [Semiring T] (g : T →+* R) {f : R →+* S} (hf : F
     ker (f.comp g) = RingHom.ker g := by
   rw [← RingHom.comap_ker, (injective_iff_ker_eq_bot f).mp hf, RingHom.ker]
 
-/-- Synonym for `RingHom.ker_toRingHom_equiv`, but given an algebra equivalence. -/
-@[simp] theorem _root_.AlgHom.ker_toRingHom_equiv {R A B : Type*} [CommSemiring R] [Semiring A]
-    [Semiring B] [Algebra R A] [Algebra R B] (e : A ≃ₐ[R] B) :
-    e.toRingHom.ker = ⊥ :=
-  RingHom.ker_toRingHom_equiv (e.toRingEquiv)
-
-@[deprecated AlgHom.ker_toRingHom_equiv +typeChanged (since := "2026-12-09")]
+@[deprecated RingHom.ker_toRingHom_equiv +typeChanged (since := "2026-12-09")]
 theorem _root_.AlgHom.ker_coe_equiv {R A B : Type*} [CommSemiring R] [Semiring A]
     [Semiring B] [Algebra R A] [Algebra R B] (e : A ≃ₐ[R] B) :
     RingHom.ker (.ofClass e) = ⊥ :=
