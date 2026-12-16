@@ -5,10 +5,10 @@ Authors: Riccardo Brasca, Pietro Monticone
 -/
 module
 
-public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
-public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-public import Mathlib.RingTheory.Fintype
+
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+import Mathlib.RingTheory.Fintype
 
 /-!
 # Third Cyclotomic Field
@@ -19,13 +19,13 @@ root of unity in `K`, `η` is the element in the units of the ring of integers c
 and `λ = η - 1`.
 
 ## Main results
+
 * `IsCyclotomicExtension.Rat.Three.Units.mem`: Given a unit `u : (𝓞 K)ˣ`, we have that
   `u ∈ {1, -1, η, -η, η^2, -η^2}`.
-
 * `IsCyclotomicExtension.Rat.Three.eq_one_or_neg_one_of_unit_of_congruent`: Given a unit
   `u : (𝓞 K)ˣ`, if `u` is congruent to an integer modulo `3`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma* (see for example [washington_cyclotomic],
+This is a special case of the so-called _Kummer's lemma_ (see for example [washington_cyclotomic],
 Theorem 5.36).
 -/
 
@@ -57,16 +57,16 @@ theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     rfl
   obtain ⟨⟨x, e⟩, hxu, -⟩ := exist_unique_eq_mul_prod _ u
   replace hxu : u = x := by
-    rw [← mul_one x.1, hxu]
+    rw [← mul_one x.val, hxu]
     apply congr_arg
     rw [← Finset.prod_empty]
     congr
     rw [Finset.univ_eq_empty_iff, hrank]
     infer_instance
-  obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.2
+  obtain ⟨n, hnpos, hn⟩ := isOfFinOrder_iff_pow_eq_one.1 <| (CommGroup.mem_torsion _).1 x.property
   replace hn : (↑u : K) ^ ((⟨n, hnpos⟩ : ℕ+) : ℕ) = 1 := by
     rw [← map_pow]
-    convert! map_one (algebraMap (𝓞 K) K)
+    convert map_one (algebraMap (𝓞 K) K)
     rw_mod_cast [hxu, hn]
     simp
   obtain ⟨r, hr3, hru⟩ := hζ.exists_pow_or_neg_mul_pow_of_isOfFinOrder (by decide)
@@ -96,7 +96,7 @@ lemma eta_sq : (η ^ 2 : 𝓞 K) = -η - 1 := by
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If a unit `u` is congruent to an integer modulo `λ ^ 2`, then `u = 1` or `u = -1`.
 
-This is a special case of the so-called *Kummer's lemma*. -/
+This is a special case of the so-called _Kummer's lemma_. -/
 theorem eq_one_or_neg_one_of_unit_of_congruent
     [NumberField K] [IsCyclotomicExtension {3} ℚ K] (hcong : ∃ n : ℤ, λ ^ 2 ∣ (u - n : 𝓞 K)) :
     u = 1 ∨ u = -1 := by
@@ -191,9 +191,9 @@ lemma lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one {x : 𝓞 K} (h : λ ∣ x
 lemma lambda_pow_four_dvd_cube_add_one_of_dvd_add_one {x : 𝓞 K} (h : λ ∣ x + 1) :
     λ ^ 4 ∣ x ^ 3 + 1 := by
   replace h : λ ∣ -x - 1 := by
-    convert! h.neg_right using 1
+    convert h.neg_right using 1
     exact (neg_add' x 1).symm
-  convert! (lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one hζ h).neg_right using 1
+  convert (lambda_pow_four_dvd_cube_sub_one_of_dvd_sub_one hζ h).neg_right using 1
   ring
 
 /-- If `λ` does not divide `x`, then `λ ^ 4` divides `x ^ 3 - 1` or `x ^ 3 + 1`. -/

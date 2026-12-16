@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Interval.Set.SuccPred
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finset intervals in a successor-predecessor order
 
@@ -16,6 +19,7 @@ This file proves relations between the various finset intervals in a successor/p
 ## Notes
 
 Please keep in sync with:
+
 * `Mathlib/Algebra/Order/Interval/Finset/SuccPred.lean`
 * `Mathlib/Algebra/Order/Interval/Set/SuccPred.lean`
 * `Mathlib/Order/Interval/Set/SuccPred.lean`
@@ -127,8 +131,11 @@ lemma Icc_pred_right_eq_Ico_of_not_isMin (hb : ¬ IsMin b) (a : α) : Icc a (pre
 lemma Ioc_pred_left_eq_Icc_of_not_isMin (ha : ¬ IsMin a) (b : α) : Ioc (pred a) b = Icc a b :=
   coe_injective <| by simpa using Set.Ioc_pred_left_eq_Icc_of_not_isMin ha _
 
-lemma Ioo_pred_left_eq_Ioc_of_not_isMin (ha : ¬ IsMin a) (b : α) : Ioo (pred a) b = Ico a b :=
-  coe_injective <| by simpa using Set.Ioo_pred_left_eq_Ioc_of_not_isMin ha _
+lemma Ioo_pred_left_eq_Ico_of_not_isMin (ha : ¬ IsMin a) (b : α) : Ioo (pred a) b = Ico a b :=
+  coe_injective <| by simpa using Set.Ioo_pred_left_eq_Ico_of_not_isMin ha _
+
+@[deprecated (since := "2026-09-03")]
+alias Ioo_pred_left_eq_Ioc_of_not_isMin := Ioo_pred_left_eq_Ico_of_not_isMin
 
 lemma Ioc_pred_pred_eq_Ico_of_not_isMin (ha : ¬ IsMin a) (b : α) :
     Ioc (pred a) (pred b) = Ico a b :=
@@ -166,8 +173,10 @@ variable [NoMinOrder α]
 
 lemma Icc_pred_right_eq_Ico (a b : α) : Icc a (pred b) = Ico a b := coe_injective <| by simp
 lemma Ioc_pred_left_eq_Icc (a b : α) : Ioc (pred a) b = Icc a b := coe_injective <| by simp
-lemma Ioo_pred_left_eq_Ioc (a b : α) : Ioo (pred a) b = Ico a b := coe_injective <| by simp
+lemma Ioo_pred_left_eq_Ico (a b : α) : Ioo (pred a) b = Ico a b := coe_injective <| by simp
 lemma Ioc_pred_pred_eq_Ico (a b : α) : Ioc (pred a) (pred b) = Ico a b := coe_injective <| by simp
+
+@[deprecated (since := "2026-09-03")] alias Ioo_pred_left_eq_Ioc := Ioo_pred_left_eq_Ico
 
 /-! ##### Inserting into intervals -/
 
@@ -236,7 +245,7 @@ lemma Ici_succ_eq_Ioi (a : α) : Ici (succ a) = Ioi a := coe_injective <| by sim
 end SuccOrder
 
 section PredOrder
-variable [PredOrder α] {a a : α}
+variable [PredOrder α] {a : α}
 
 lemma Ioi_pred_eq_Ici_of_not_isMin (ha : ¬ IsMin a) : Ioi (pred a) = Ici a :=
   coe_injective <| by simpa using Set.Ioi_pred_eq_Ici_of_not_isMin ha

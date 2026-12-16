@@ -5,8 +5,8 @@ Authors: Lenny Taelman
 -/
 module
 
-public import Mathlib.Data.Set.SymmDiff  -- shake: keep (Qq dependency)
 public meta import Mathlib.Tactic.ToDual
+public import Mathlib.Data.Set.SymmDiff  -- shake: keep (Qq dependency)
 
 /-!
 # The `tauto_set` tactic
@@ -23,10 +23,10 @@ open Lean Elab.Tactic
 /--
 `specialize_all x` runs `specialize h x` for all hypotheses `h` where this tactic succeeds.
 -/
-elab (name := specialize_all) "specialize_all" x:term : tactic => withMainContext do
+local elab (name := specialize_all) "specialize_all" x:term : tactic => withMainContext do
   for h in ← getLCtx do
-    evalTactic (← `(tactic|specialize $(mkIdent h.userName) $x)) <|> pure ()
-
+    unless h.isImplementationDetail do
+      evalTactic (← `(tactic|specialize $(mkIdent h.userName) $x)) <|> pure ()
 
 /--
 `tauto_set` proves tautologies involving hypotheses and goals of the form `X ⊆ Y`
@@ -55,6 +55,5 @@ macro "tauto_set" : tactic => `(tactic|
     try specialize_all x
     <;> tauto
 )
-
 
 end Mathlib.Tactic.TautoSet

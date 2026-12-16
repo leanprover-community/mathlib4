@@ -6,8 +6,9 @@ Authors: Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Whiskering
-public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import Mathlib.CategoryTheory.NatIso
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Disjoint union of categories
@@ -16,7 +17,6 @@ We define the category structure on a sigma-type (disjoint union) of categories.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -56,13 +56,13 @@ lemma comp_def (i : I) (X Y Z : C i) (f : X ⟶ Y) (g : Y ⟶ Z) : comp (mk f) (
   rfl
 
 lemma assoc : ∀ {X Y Z W : Σ i, C i} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W), (f ≫ g) ≫ h = f ≫ g ≫ h
-  | _, _, _, _, mk _, mk _, mk _ => congr_arg mk (Category.assoc _ _ _)
+  | _, _, _, _, mk _, mk _, mk _ => congr(mk $(Category.assoc ..))
 
 lemma id_comp : ∀ {X Y : Σ i, C i} (f : X ⟶ Y), 𝟙 X ≫ f = f
-  | _, _, mk _ => congr_arg mk (Category.id_comp _)
+  | _, _, mk _ => congr(mk $(Category.id_comp _))
 
 lemma comp_id : ∀ {X Y : Σ i, C i} (f : X ⟶ Y), f ≫ 𝟙 Y = f
-  | _, _, mk _ => congr_arg mk (Category.comp_id _)
+  | _, _, mk _ => congr(mk $(Category.comp_id _))
 
 end SigmaHom
 
@@ -110,7 +110,8 @@ lemma natTrans_app {F G : (Σ i, C i) ⥤ D} (h : ∀ i : I, incl i ⋙ F ⟶ in
 def descMap : ∀ X Y : Σ i, C i, (X ⟶ Y) → ((F X.1).obj X.2 ⟶ (F Y.1).obj Y.2)
   | _, _, SigmaHom.mk g => (F _).map g
 
-/-- Given a collection of functors `F i : C i ⥤ D`, we can produce a functor `(Σ i, C i) ⥤ D`.
+/--
+Given a collection of functors `F i : C i ⥤ D`, we can produce a functor `(Σ i, C i) ⥤ D`.
 
 The produced functor `desc F` satisfies: `incl i ⋙ desc F ≅ F i`, i.e. restricted to just the
 subcategory `C i`, `desc F` agrees with `F i`, and it is unique (up to natural isomorphism) with

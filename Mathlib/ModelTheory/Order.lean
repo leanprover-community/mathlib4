@@ -5,12 +5,16 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Algebra.CharZero.Infinite
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.Data.Finset.Sort
 public import Mathlib.ModelTheory.Complexity
 public import Mathlib.ModelTheory.Fraisse
-public import Mathlib.Order.CountableDenseLinearOrder
+
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Rat.Encodable
+import Mathlib.Order.CountableDenseLinearOrder
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Ordered First-Ordered Structures
@@ -19,41 +23,39 @@ This file defines ordered first-order languages and structures, as well as their
 
 ## Main Definitions
 
-- `FirstOrder.Language.order` is the language consisting of a single relation representing `≤`.
-- `FirstOrder.Language.IsOrdered` points out a specific symbol in a language as representing `≤`.
-- `FirstOrder.Language.OrderedStructure` indicates that the `≤` symbol in an ordered language
+* `FirstOrder.Language.order` is the language consisting of a single relation representing `≤`.
+* `FirstOrder.Language.IsOrdered` points out a specific symbol in a language as representing `≤`.
+* `FirstOrder.Language.OrderedStructure` indicates that the `≤` symbol in an ordered language
   is interpreted as the actual relation `≤` in a particular structure.
-- `FirstOrder.Language.linearOrderTheory` and similar define the theories of preorders,
+* `FirstOrder.Language.linearOrderTheory` and similar define the theories of preorders,
   partial orders, and linear orders.
-- `FirstOrder.Language.dlo` defines the theory of dense linear orders without endpoints, a
+* `FirstOrder.Language.dlo` defines the theory of dense linear orders without endpoints, a
   particularly useful example in model theory.
-- `FirstOrder.Language.orderStructure` is the structure on an ordered type, assigning the symbol
+* `FirstOrder.Language.orderStructure` is the structure on an ordered type, assigning the symbol
   representing `≤` to the actual relation `≤`.
-- Conversely, `FirstOrder.Language.LEOfStructure`, `FirstOrder.Language.preorderOfModels`,
+* Conversely, `FirstOrder.Language.LEOfStructure`, `FirstOrder.Language.preorderOfModels`,
   `FirstOrder.Language.partialOrderOfModels`, and `FirstOrder.Language.linearOrderOfModels`
   are the orders induced by first-order structures modelling the relevant theory.
 
 ## Main Results
 
-- `PartialOrder`s model the theory of partial orders, `LinearOrder`s model the theory of
+* `PartialOrder`s model the theory of partial orders, `LinearOrder`s model the theory of
   linear orders, and dense linear orders without endpoints model `Language.dlo`.
-- Under `L.orderedStructure` assumptions, elements of any `L.HomClass M N` are monotone, and
+* Under `L.orderedStructure` assumptions, elements of any `L.HomClass M N` are monotone, and
   strictly monotone if injective.
-- Under `Language.order.orderedStructure` assumptions, any `OrderHomClass` has an instance of
+* Under `Language.order.orderedStructure` assumptions, any `OrderHomClass` has an instance of
   `L.HomClass M N`, while `M ↪o N` and any `OrderIsoClass` have an instance of
   `L.StrongHomClass M N`.
-- `FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo` shows that any countable nonempty
+* `FirstOrder.Language.isFraisseLimit_of_countable_nonempty_dlo` shows that any countable nonempty
   model of the theory of linear orders is a Fraïssé limit of the class of finite models of the
   theory of linear orders.
-- `FirstOrder.Language.isFraisse_finite_linear_order` shows that the class of finite models of the
+* `FirstOrder.Language.isFraisse_finite_linear_order` shows that the class of finite models of the
   theory of linear orders is Fraïssé.
-- `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
+* `FirstOrder.Language.aleph0_categorical_dlo` shows that the theory of dense linear orders is
   `ℵ₀`-categorical, and thus complete.
-
 -/
 
 @[expose] public section
-
 
 universe u v w w'
 
@@ -94,7 +96,6 @@ instance : Unique (Σ n, Language.order.Relations n) :=
       | 2, .le => rfl⟩
 
 instance : Unique Language.order.Symbols := ⟨⟨Sum.inr default⟩, by
-  have : IsEmpty (Σ n, Language.order.Functions n) := isEmpty_sigma.2 inferInstance
   simp only [Symbols, Sum.forall, reduceCtorEq, Sum.inr.injEq, IsEmpty.forall_iff, true_and]
   exact Unique.eq_default⟩
 
@@ -170,17 +171,17 @@ example [L.Structure M] [M ⊨ L.linearOrderTheory] (S : L.Substructure M) :
     S ⊨ L.linearOrderTheory := inferInstance
 
 /-- A sentence indicating that an order has no top element:
-$\forall x, \exists y, \neg y \le x$. -/
+$`\forall x, \exists y, \neg y \le x`. -/
 def noTopOrderSentence : L.Sentence :=
   ∀' ∃' ∼((&1).le &0)
 
 /-- A sentence indicating that an order has no bottom element:
-$\forall x, \exists y, \neg x \le y$. -/
+$`\forall x, \exists y, \neg x \le y`. -/
 def noBotOrderSentence : L.Sentence :=
   ∀' ∃' ∼((&0).le &1)
 
 /-- A sentence indicating that an order is dense:
-$\forall x, \forall y, x < y \to \exists z, x < z \wedge z < y$. -/
+$`\forall x, \forall y, x < y \to \exists z, x < z \wedge z < y`. -/
 def denselyOrderedSentence : L.Sentence :=
   ∀' ∀' ((&0).lt &1 ⟹ ∃' ((&0).lt &2 ⊓ (&2).lt &1))
 
@@ -484,12 +485,12 @@ lemma dlo_isExtensionPair
   have := NoTopOrder.to_noMaxOrder N
   have hS : Set.Finite (S : Set M) := (S.fg_iff_structure_fg.1 S_fg).finite
   obtain ⟨g, hg⟩ := Order.exists_orderEmbedding_insert hS.toFinset
-    ((OrderIso.Set.congr hS.toFinset (S : Set M) hS.coe_toFinset).toOrderEmbedding.trans
+    ((Set.orderIsoOfEq hS.toFinset (S : Set M) hS.coe_toFinset).toOrderEmbedding.trans
       (OrderEmbedding.ofStrictMono f (HomClass.strictMono f))) m
   let g' :
     ((Substructure.closure Language.order).toFun {m} ⊔ S : Language.order.Substructure M) ↪o N :=
-    ((OrderIso.Set.congr _ _ (by
-      convert!
+    ((Set.orderIsoOfEq _ _ (by
+      convert
         LowerAdjoint.closure_eq_self_of_mem_closed _
           (Substructure.mem_closed_of_isRelational Language.order
             ((insert m hS.toFinset : Finset M) : Set M))
@@ -497,7 +498,7 @@ lemma dlo_isExtensionPair
         Substructure.closure_eq])).toOrderEmbedding.trans g)
   use StrongHomClass.toEmbedding g'
   ext ⟨x, xS⟩
-  refine congr_fun hg.symm ⟨x, (?_ : x ∈ hS.toFinset)⟩
+  refine congr($hg.symm ⟨x, (?_ : x ∈ hS.toFinset)⟩)
   simp only [Set.Finite.mem_toFinset, SetLike.mem_coe, xS]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -573,7 +574,7 @@ example (α β : Type w') [LinearOrder α] [LinearOrder β]
   let := orderStructure α
   let := orderStructure β
   let := StrongHomClass.toOrderIsoClass Language.order α β (α ≃[Language.order] β)
-  exact ⟨(IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
+  exact ⟨.ofClass (IsFraisseLimit.nonempty_equiv (isFraisseLimit_of_countable_nonempty_dlo α)
     (isFraisseLimit_of_countable_nonempty_dlo β)).some⟩
 
 end Order

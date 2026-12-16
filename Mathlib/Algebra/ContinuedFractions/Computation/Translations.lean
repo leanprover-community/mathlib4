@@ -6,8 +6,12 @@ Authors: Kevin Kappelmann
 module
 
 public import Mathlib.Algebra.ContinuedFractions.Computation.Basic
-public import Mathlib.Algebra.ContinuedFractions.Translations
 public import Mathlib.Algebra.Order.Floor.Ring
+
+import Mathlib.Algebra.ContinuedFractions.Translations
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions
@@ -17,6 +21,7 @@ public import Mathlib.Algebra.Order.Floor.Ring
 This is a collection of simple lemmas between the different structures used for the computation
 of continued fractions defined in `Mathlib/Algebra/ContinuedFractions/Computation/Basic.lean`.
 The file consists of three sections:
+
 1. Recurrences and inversion lemmas for `IntFractPair.stream`: these lemmas give us inversion
    rules and recurrences for the computation of the stream of integer and fractional parts of
    a value.
@@ -30,11 +35,11 @@ The file consists of three sections:
 
 ## Main Theorems
 
-- `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of non-termination.
-- `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of termination.
-- `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
+* `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
   `get?_of_eq_some_of_get?_intFractPair_stream_fr_ne_zero` show how the entries of the sequence
   of the computed continued fraction can be obtained from the stream of integer and fractional
   parts.
@@ -59,7 +64,6 @@ namespace IntFractPair
 Here we state some lemmas that give us inversion rules and recurrences for the computation of the
 stream of integer and fractional parts of a value.
 -/
-
 
 theorem stream_zero (v : K) : IntFractPair.stream v 0 = some (IntFractPair.of v) :=
   rfl
@@ -98,7 +102,7 @@ theorem stream_succ_of_some {p : IntFractPair K} (h : IntFractPair.stream v n = 
 
 /-- The stream of `IntFractPair`s of an integer stops after the first term.
 -/
-theorem stream_succ_of_int [IsStrictOrderedRing K] (a : ℤ) (n : ℕ) :
+theorem stream_succ_of_int (a : ℤ) (n : ℕ) :
     IntFractPair.stream (a : K) (n + 1) = none := by
   induction n with
   | zero =>
@@ -150,7 +154,6 @@ value `v` is `⌊v⌋` and how this head term is moved along the structures used
 process.
 -/
 
-
 /-- The head term of the sequence with head of `v` is just the integer part of `v`. -/
 @[simp]
 theorem IntFractPair.seq1_fst_eq_of : (IntFractPair.seq1 v).fst = IntFractPair.of v :=
@@ -177,7 +180,6 @@ values are moved along the structures and how the termination of one sequence im
 termination of another sequence.
 -/
 
-
 variable {n : ℕ}
 
 theorem IntFractPair.get?_seq1_eq_succ_get?_stream :
@@ -191,7 +193,6 @@ section Termination
 
 Let's first show how the termination of one sequence implies the termination of another sequence.
 -/
-
 
 theorem of_terminatedAt_iff_intFractPair_seq1_terminatedAt :
     (of v).TerminatedAt n ↔ (IntFractPair.seq1 v).snd.TerminatedAt n :=
@@ -211,7 +212,6 @@ section Values
 
 Now let's show how the values of the sequences correspond to one another.
 -/
-
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem IntFractPair.exists_succ_get?_stream_of_gcf_of_get?_eq_some {gp_n : Pair K}
@@ -260,7 +260,6 @@ theorem of_s_head (h : fract v ≠ 0) : (of v).s.head = some ⟨1, ⌊(fract v)�
   rfl
 
 variable (K)
-variable [IsStrictOrderedRing K]
 
 /-- If `a` is an integer, then the coefficient sequence of its continued fraction is empty.
 -/
@@ -322,7 +321,8 @@ theorem convs'_succ :
     rw [convs'_of_int, fract_intCast, inv_zero, ← cast_zero, convs'_of_int, cast_zero,
       div_zero, add_zero, floor_intCast]
   · rw [convs', of_h_eq_floor, add_right_inj, convs'Aux_succ_some (of_s_head h)]
-    exact congr_arg (1 / ·) (by rw [convs', of_h_eq_floor, add_right_inj, of_s_tail])
+    congr 1
+    rw [convs', of_h_eq_floor, add_right_inj, of_s_tail]
 
 end Values
 

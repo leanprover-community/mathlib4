@@ -5,14 +5,16 @@ Authors: Heather Macbeth, Arend Mellendijk, Michael Rothgang
 -/
 module
 
+public meta import Mathlib.Util.Qq
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Field.Defs  -- shake: keep (Qq dependency)
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
 public import Mathlib.Algebra.Ring.Int.Parity -- shake: keep (Qq dependency)
-public meta import Mathlib.Util.Qq
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Lemmas for the `field_simp` tactic
-
 -/
 
 public section
@@ -91,7 +93,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
   · simp [ha]
   by_cases hn : n = 0
   · rw [hn]
-    simp [zpow', ha, zpow_ne_zero ]
+    simp [zpow', ha, zpow_ne_zero]
   by_cases hm : m = 0
   · rw [hm]
     simp [zpow', ha]
@@ -100,7 +102,7 @@ lemma zpow'_mul (a : α) (m n : ℤ) : zpow' a (m * n) = zpow' (zpow' a m) n := 
 lemma zpow'_ofNat (a : α) {n : ℕ} (hn : n ≠ 0) : zpow' a n = a ^ n := by
   rw [zpow'_of_ne_zero_right]
   · simp
-  exact_mod_cast hn
+  exact mod_cast hn
 
 end
 
@@ -173,7 +175,7 @@ theorem lt_eq_cancel_lt {M : Type*} [MonoidWithZero M] [PartialOrder M] [PosMulS
   apply Iff.eq
   exact mul_lt_mul_iff_of_pos_left HL
 
-/-! ### Theory of lists of pairs (exponent, atom)
+/-! ## Theory of lists of pairs (exponent, atom)
 
 This section contains the lemmas which are orchestrated by the `field_simp` tactic
 to prove goals in fields.  The basic object which these lemmas concern is `NF M`, a type synonym
@@ -376,7 +378,7 @@ theorem eval_cons_eq_eval_of_eq_of_eq [CommGroupWithZero M] (r : ℤ) (x : M) {t
 end NF
 end
 
-/-! ### Negations of algebraic operations -/
+/-! ## Negations of algebraic operations -/
 
 @[expose] public meta section Sign
 open Lean Qq
@@ -500,7 +502,7 @@ def Sign.congr {y y' : Q($M)} (g : Sign M) (pf : Q($y = $y')) : Q($(g.expr y)= $
   | .plus => pf
   | .minus _ => q(congr_arg Neg.neg $pf)
 
-/-- If `a` = ± `b`, `b = C * d`, and `d = e`, construct a proof that `a` = `C` * ± `e`. -/
+/-- If `a = ± b`, `b = C * d`, and `d = e`, construct a proof that `a = C * ± e`. -/
 def Sign.mkEqMul (iM : Q(CommGroupWithZero $M)) {a b C d e : Q($M)} {g : Sign M}
       (pf₁ : Q($a = $(g.expr b))) (pf₂ : Q($b = $C * $d))
       (pf₃ : Q($d = $e)) : MetaM Q($a = $C * $(g.expr e)) := do
