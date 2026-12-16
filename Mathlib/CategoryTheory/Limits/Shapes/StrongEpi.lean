@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Balanced
 public import Mathlib.CategoryTheory.LiftingProperties.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strong epimorphisms
 
@@ -33,7 +36,7 @@ Show that the dual of a strong epimorphism is a strong monomorphism, and vice ve
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
 -/
 
 public section

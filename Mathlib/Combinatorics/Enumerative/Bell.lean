@@ -9,6 +9,9 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Bell numbers for multisets
 
 For `n : ℕ`, the `n`th Bell number is the number of partitions of a set of cardinality `n`.
@@ -19,20 +22,14 @@ given by `m`.
 The definition presents it as a natural number.
 
 * `Multiset.bell`: number of partitions of a set whose parts have cardinalities a given multiset
-
 * `Nat.uniformBell m n` : short name for `Multiset.bell (replicate m n)`
-
 * `Multiset.bell_mul_eq` shows that
   `m.bell * (m.map (fun j ↦ j !)).prod * Π j ∈ (m.toFinset.erase 0), (m.count j)! = m.sum !`
-
 * `Nat.uniformBell_mul_eq`  shows that
   `uniformBell m n * n ! ^ m * m ! = (m * n) !`
-
 * `Nat.uniformBell_succ_left` computes `Nat.uniformBell (m + 1) n` from `Nat.uniformBell m n`
-
 * `Nat.bell n`: the `n`th standard Bell number,
   which counts the number of partitions of a set of cardinality `n`
-
 * `Nat.bell_succ n` shows that
   `Nat.bell (n + 1) = ∑ k ∈ Finset.range (n + 1), Nat.choose n k * Nat.bell (n - k)`
 
@@ -254,9 +251,7 @@ private def sigmaPartitionWithPartEquiv (n : ℕ) :
 /-- `Nat.bell n` is equal to the sum of `Multiset.bell m` over all multisets `m : Multiset ℕ` such
 that `m.sum = n`. -/
 theorem bell_eq_sum_partition (n : ℕ) : n.bell = ∑ p : n.Partition, p.parts.bell := by
-  refine Nat.strong_induction_on n ?_
-  rintro (_ | n) ih
-  · simp
+  induction n using Nat.case_strong_induction_on with | zero => simp | succ n ih
   rw [Nat.bell_succ]
   calc
   _ = ∑ i ≤ n, ∑ q : (n - i).Partition, n.choose i * q.parts.bell := by
