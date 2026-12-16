@@ -31,7 +31,6 @@ and construct the restriction functors
 
 @[expose] public section
 
-
 universe u v
 
 open CategoryTheory Limits
@@ -115,7 +114,7 @@ def comp {M N K : Action V G} (p : Action.Hom M N) (q : Action.Hom N K) : Action
   hom := p.hom ≫ q.hom
   comm := by
     intro g
-    simp_all only [comm_assoc, comm, Category.assoc]
+    simp only [comm_assoc, comm, Category.assoc]
 
 end Hom
 

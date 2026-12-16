@@ -13,6 +13,9 @@ import Mathlib.Algebra.Order.Monovary
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.GroupTheory.Perm.Cycle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chebyshev's sum inequality and Abel's inequality
 
@@ -47,13 +50,11 @@ file because it is easily deducible from the `Monovary` API.
 
 public section
 
-
 open Equiv Equiv.Perm Finset Function OrderDual
 
 variable {ι α β : Type*}
 
 /-! ### Scalar multiplication versions -/
-
 
 section SMul
 variable [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
@@ -100,7 +101,6 @@ end SMul
 
 Special cases of the above when scalar multiplication is actually multiplication.
 -/
-
 
 section Mul
 variable [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]

@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 public import Mathlib.MeasureTheory.Function.SimpleFunc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Density of simple functions
 
@@ -49,7 +52,6 @@ local infixr:25 " →ₛ " => SimpleFunc
 namespace SimpleFunc
 
 /-! ### Pointwise approximation by simple functions -/
-
 
 variable [MeasurableSpace α] [PseudoEMetricSpace α] [OpensMeasurableSpace α]
 

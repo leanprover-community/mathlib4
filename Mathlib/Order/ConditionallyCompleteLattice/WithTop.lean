@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditionally complete lattice structure on `WithTop` and `WithBot`
 
@@ -26,10 +29,25 @@ variable {α β γ : Type*} {ι : Sort*}
 
 namespace WithTop
 
--- TODO: find a better home for this lemma.
+-- TODO: find a better home for these lemmas.
+
 @[to_dual]
 theorem isCompl_range_coe : IsCompl (range ((↑) : α → WithTop α)) {⊤} :=
   eq_compl_iff_isCompl.1 <| Set.ext fun _ ↦ ne_top_iff_exists.symm
+
+@[to_dual]
+theorem nonempty_preimage_some_iff {s : Set (WithTop α)} :
+    (((↑) ⁻¹' s : Set α)).Nonempty ↔ ¬ s ⊆ {⊤} := by
+  rw [nonempty_preimage_iff, isCompl_range_coe.eq_compl, inter_compl_nonempty_iff]
+
+@[to_dual]
+theorem preimage_some_eq_empty_iff {s : Set (WithTop α)} :
+    ((↑) ⁻¹' s : Set α) = ∅ ↔ s ⊆ {⊤} := by
+  simpa [not_nonempty_iff_eq_empty] using (nonempty_preimage_some_iff (s := s)).not
+
+@[to_dual]
+theorem subset_range_some_iff {s : Set (WithTop α)} : s ⊆ .range some ↔ ⊤ ∉ s := by
+  rw [isCompl_range_coe.eq_compl, subset_compl_singleton_iff]
 
 section LE
 
@@ -159,6 +177,27 @@ theorem isLUB_top_iff {s : Set (WithTop α)} :
     ← or_iff_not_imp_left, forall_or_left]
 
 @[to_dual]
+theorem isGLB_sInf_of_preimage [InfSet α] {s : Set (WithTop α)}
+    (hs : ¬ s ⊆ {⊤} → IsGLB ((↑) ⁻¹' s : Set α) (sInf ((↑) ⁻¹' s))) (hs' : BddBelow s) :
+    IsGLB s (sInf s) := by
+  by_cases h : s ⊆ {⊤}
+  · rw [sInf_eq_top_iff.2 (.inl h)]
+    exact isGLB_top_iff.2 h
+  rw [sInf_eq h hs', isGLB_coe_iff]
+  exact ⟨h, hs h⟩
+
+@[to_dual]
+theorem isLUB_sSup_of_preimage [SupSet α] {s : Set (WithTop α)}
+    (hs : ⊤ ∉ s → BddAbove ((↑) ⁻¹' s : Set α) → IsLUB ((↑) ⁻¹' s : Set α) (sSup ((↑) ⁻¹' s))) :
+    IsLUB s (sSup s) := by
+  by_cases h : ⊤ ∈ s ∨ ¬BddAbove ((↑) ⁻¹' s : Set α)
+  · rw [sSup_eq_top_iff.2 h]
+    exact isLUB_top_iff.2 h
+  push Not at h
+  rw [sSup_eq h.1 h.2, isLUB_coe_iff]
+  exact ⟨h.1, hs h.1 h.2⟩
+
+@[to_dual]
 instance instOrderSupSet [OrderSupSet α] : OrderSupSet (WithTop α) where
   isLUB_sSup_of_isLUB
   | s, ⊤, h => by rwa [sSup_eq_top_iff.2 (isLUB_top_iff.1 h)]
@@ -213,12 +252,8 @@ complete lattice with a top. -/
 @[to_dual]
 theorem isLUB_sSup' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (WithTop β)}
     (hs : s.Nonempty) : IsLUB s (sSup s) := by
-  by_cases h : ⊤ ∈ s ∨ ¬BddAbove ((↑) ⁻¹' s : Set β)
-  · rw [sSup_eq_top_iff.2 h]
-    exact isLUB_top_iff.2 h
-  push Not at h
-  rw [sSup_eq h.1 h.2, isLUB_coe_iff]
-  exact ⟨h.1, isLUB_csSup (hs.preimage' <| by simp [isCompl_range_coe.eq_compl, h.1]) h.2⟩
+  refine isLUB_sSup_of_preimage fun hs₁ hs₂ ↦ isLUB_csSup (hs.preimage' ?_) hs₂
+  rwa [subset_range_some_iff]
 
 theorem isLUB_sSup (s : Set (WithTop α)) : IsLUB s (sSup s) := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -230,13 +265,8 @@ complete lattice with a top. -/
 @[to_dual]
 theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (WithTop β)}
     (hs : BddBelow s) : IsGLB s (sInf s) := by
-  by_cases h : s ⊆ {⊤}
-  · rw [sInf_eq_top_iff.2 (.inl h)]
-    exact isGLB_top_iff.2 h
-  rw [sInf_eq h hs, isGLB_coe_iff]
-  rw [← inter_compl_nonempty_iff, ← isCompl_range_coe.eq_compl, ← nonempty_preimage_iff] at h ⊢
-  have := h.nonempty
-  exact ⟨h, isGLB_csInf h (bddBelow_preimage_coe.mpr hs)⟩
+  refine isGLB_sInf_of_preimage (fun hs' ↦ isGLB_csInf ?_ (bddBelow_preimage_coe.mpr hs)) hs
+  rwa [nonempty_preimage_some_iff]
 
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
   isGLB_sInf' (OrderBot.bddBelow _)
@@ -263,7 +293,7 @@ end WithTop
 section WithTopBot
 
 /-!
-### Complete lattice structure on `WithTop (WithBot α)`
+## Complete lattice structure on `WithTop (WithBot α)`
 
 If `α` is a `ConditionallyCompleteLattice`, then we show that `WithTop α` and `WithBot α`
 also inherit the structure of conditionally complete lattices. Furthermore, we show
@@ -276,7 +306,6 @@ the empty set.
 This result can be used to show that the extended reals `[-∞, ∞]` are a complete linear order.
 -/
 
-
 /-- Adding a top element to a conditionally complete lattice
 gives a conditionally complete lattice -/
 @[to_dual
@@ -284,8 +313,8 @@ gives a conditionally complete lattice -/
 gives a conditionally complete lattice -/]
 instance WithTop.conditionallyCompleteLattice {α : Type*}
     [ConditionallyCompleteLattice α] : ConditionallyCompleteLattice (WithTop α) where
-  isLUB_csSup _ hS _ := WithTop.isLUB_sSup' hS
-  isGLB_csInf _ _ hS := WithTop.isGLB_sInf' hS
+  exists_isLUB_of_nonempty_bddAbove _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
+  exists_isGLB_of_nonempty_bddBelow _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
 
 @[to_dual]
 instance [CompleteLattice α] : CompleteLattice (WithTop α) where
@@ -316,7 +345,6 @@ instance [ConditionallyCompleteLinearOrder α] :
   toDecidableLT := inferInstance
   csSup_of_not_bddAbove s h := by simp [h]
   csInf_of_not_bddBelow s := absurd <| OrderBot.bddBelow s
-  csSup_empty := WithBot.sSup_empty
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]
@@ -350,8 +378,6 @@ instance WithBot.WithTop.completeLinearOrder {α : Type*}
   __ := linearOrder.toBiheytingAlgebra
 
 end WithTopBot
-
-@[deprecated (since := "2026-05-04")] alias WithBot.ciSup_empty := WithBot.iSup_empty
 
 @[to_dual]
 theorem WithBot.coe_biSup {ι : Type*} {s : Set ι} (hs : s.Nonempty)

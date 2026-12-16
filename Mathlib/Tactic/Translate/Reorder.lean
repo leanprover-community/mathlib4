@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reordering arguments in a translation
 
@@ -32,14 +35,14 @@ The universe reordering is always inferred automatically, using `guessUnivReorde
 
 ## Examples
 
-- `to_dual` needs to swap the arguments of some definitions to translate them,
+* `to_dual` needs to swap the arguments of some definitions to translate them,
   such as `a ≤ b` ↦ `b ≤ a` and `a ⇨ b` ↦ `b \ a`.
   In these cases, we reorder the 3rd and 4th arguments, which can be specified using
   `@[to_dual (reorder := 3 4)]`.
 
-- `to_additive` needs to swap the arguments when translating `a ^ n` ↦ `n • a`.
+* `to_additive` needs to swap the arguments when translating `a ^ n` ↦ `n • a`.
 
-- Some theorems are dual to themselves only after reordering some arguments.
+* Some theorems are dual to themselves only after reordering some arguments.
   For example, `le_total : ∀ a b : α, a ≤ b ∨ b ≤ a` is dual to itself after swapping `a` and `b`.
   Thanks to the heuristic in `guessReorder`, it suffices to write `@[to_dual self]`.
 
@@ -341,10 +344,11 @@ It uses disjoint cycle notation for the permutation. For reordering arguments of
 it uses the notation `a (...)` where `...` can be any reorder.
 
 For example:
-- `(reorder := α β, 5 6)` swaps the arguments `α` and `β` with each other and the fifth and
+
+* `(reorder := α β, 5 6)` swaps the arguments `α` and `β` with each other and the fifth and
   the sixth argument.
-- `(reorder := 3 4 5)` will move the fifth argument before the third argument.
-- `(reorder := H (x y))` will swap the arguments `x` and `y` that appear in the hypothesis `H`.
+* `(reorder := 3 4 5)` will move the fifth argument before the third argument.
+* `(reorder := H (x y))` will swap the arguments `x` and `y` that appear in the hypothesis `H`.
 
 If the translated declaration already exists (i.e. when using `existing` or `self`), the reorder
 argument is automatically inferred using the function `guessReorder`. -/
@@ -352,8 +356,9 @@ syntax (name := reorder) reorderPart,* : translateReorder
 
 /-- Elaborate syntax that refers to an argument of a declaration or hypothesis.
 This is either a 1-indexed number, or a name from `argNames`.
-- `fvars` is only used to add hover information to `stx`
-- `head` is only used for the error message. -/
+
+* `fvars` is only used to add hover information to `stx`
+* `head` is only used for the error message. -/
 def elabArgStx (stx : TSyntax [`ident, `num]) (argNames : Array Name) (fvars : Array Expr)
     (head : MessageData) : MetaM Nat := do
   let n ← match stx with
