@@ -878,6 +878,7 @@ instance : NoncompactSpace ℤ :=
 theorem finite_of_compact_of_discrete [CompactSpace X] [DiscreteTopology X] : Finite X :=
   Finite.of_finite_univ isCompact_univ.finite_of_discrete
 
+@[to_univ exists_accPt_cofinite_inf_principal (sets := K) (drop := hsub)]
 lemma Set.Infinite.exists_accPt_cofinite_inf_principal_of_subset_isCompact
     {K : Set X} (hs : s.Infinite) (hK : IsCompact K) (hsub : s ⊆ K) :
     ∃ x ∈ K, AccPt x (cofinite ⊓ 𝓟 s) :=
@@ -885,22 +886,18 @@ lemma Set.Infinite.exists_accPt_cofinite_inf_principal_of_subset_isCompact
     fun x hx ↦ by rwa [accPt_iff_clusterPt, inf_comm, inf_right_comm,
       (finite_singleton _).cofinite_inf_principal_compl]
 
+@[to_univ exists_accPt_principal (sets := K) (drop := hsub)]
 lemma Set.Infinite.exists_accPt_of_subset_isCompact {K : Set X} (hs : s.Infinite)
     (hK : IsCompact K) (hsub : s ⊆ K) : ∃ x ∈ K, AccPt x (𝓟 s) :=
   let ⟨x, hxK, hx⟩ := hs.exists_accPt_cofinite_inf_principal_of_subset_isCompact hK hsub
   ⟨x, hxK, hx.mono inf_le_right⟩
 
-lemma Set.Infinite.exists_accPt_cofinite_inf_principal [CompactSpace X] (hs : s.Infinite) :
-    ∃ x, AccPt x (cofinite ⊓ 𝓟 s) := by
-  simpa only [mem_univ, true_and]
-    using hs.exists_accPt_cofinite_inf_principal_of_subset_isCompact isCompact_univ s.subset_univ
-
-lemma Set.Infinite.exists_accPt_principal [CompactSpace X] (hs : s.Infinite) : ∃ x, AccPt x (𝓟 s) :=
-  hs.exists_accPt_cofinite_inf_principal.imp fun _x hx ↦ hx.mono inf_le_right
-
-theorem exists_nhds_ne_neBot (X : Type*) [TopologicalSpace X] [CompactSpace X] [Infinite X] :
+theorem exists_nhdsNE_neBot (X : Type*) [TopologicalSpace X] [CompactSpace X] [Infinite X] :
     ∃ z : X, (𝓝[≠] z).NeBot := by
   simpa [AccPt] using (@infinite_univ X _).exists_accPt_principal
+
+@[deprecated (since := "2026-12-16")]
+alias exists_nhds_ne_neBot := exists_nhdsNE_neBot
 
 theorem finite_cover_nhds_interior [CompactSpace X] {U : X → Set X} (hU : ∀ x, U x ∈ 𝓝 x) :
     ∃ t : Finset X, ⋃ x ∈ t, interior (U x) = univ :=
