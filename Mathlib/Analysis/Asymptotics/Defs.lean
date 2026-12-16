@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotics
 
@@ -44,7 +47,7 @@ it suffices to assume that `f` is zero wherever `g` is. (This generalization is 
 the Fréchet derivative.)
 
 Sometimes Landau notation may be embedded in more complex expressions, such as
-$f(n) = n ^ {1 + O(g(n))}$. This can be expressed using the existential pattern, for example:
+$`f(n) = n ^ {1 + O(g(n))}`. This can be expressed using the existential pattern, for example:
 
   `∃ (e : ℕ → ℝ) (he : e =O[l] g), f =ᶠ[l] fun n ↦ n ^ (1 + e n)`.
 -/
