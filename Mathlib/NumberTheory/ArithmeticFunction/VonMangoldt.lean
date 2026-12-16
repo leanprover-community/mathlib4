@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 
 import Mathlib.Data.Nat.Cast.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The von Mangoldt Function
 
@@ -20,7 +23,7 @@ In this file we define the von Mangoldt function: the function on natural number
 
 The main definition for this file is
 
-- `ArithmeticFunction.vonMangoldt`: The von Mangoldt function `Λ`.
+* `ArithmeticFunction.vonMangoldt`: The von Mangoldt function `Λ`.
 
 We then prove the classical summation property of the von Mangoldt function in
 `ArithmeticFunction.vonMangoldt_sum`, that `∑ i ∈ n.divisors, Λ i = Real.log n`, and use this
@@ -32,7 +35,6 @@ to deduce alternative expressions for the von Mangoldt function via Möbius inve
 We use the standard notation `Λ` to represent the von Mangoldt function.
 It is accessible in the locales `ArithmeticFunction` (like the notations for other arithmetic
 functions) and also in the scope `ArithmeticFunction.vonMangoldt`.
-
 -/
 
 @[expose] public section
@@ -132,8 +134,8 @@ theorem moebius_mul_log_eq_vonMangoldt : (μ : ArithmeticFunction ℝ) * log = �
   rw [mul_comm]; simp
 
 theorem sum_moebius_mul_log_eq {n : ℕ} : (∑ d ∈ n.divisors, (μ d : ℝ) * log d) = -Λ n := by
-  simp only [← log_mul_moebius_eq_vonMangoldt, mul_comm log, mul_apply, log_apply, intCoe_apply, ←
-    Finset.sum_neg_distrib, neg_mul_eq_mul_neg]
+  simp only [← log_mul_moebius_eq_vonMangoldt, mul_comm log, ArithmeticFunction.mul_apply,
+    log_apply, intCoe_apply, ← Finset.sum_neg_distrib, neg_mul_eq_mul_neg]
   rw [sum_divisorsAntidiagonal fun i j => (μ i : ℝ) * -Real.log j]
   have : (∑ i ∈ n.divisors, (μ i : ℝ) * -Real.log (n / i : ℕ)) =
       ∑ i ∈ n.divisors, ((μ i : ℝ) * Real.log i - μ i * Real.log n) := by

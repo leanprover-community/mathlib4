@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff properties of uniform spaces. Separation quotient.
 
@@ -24,7 +27,7 @@ A uniform space is a regular topological space,
 hence separation axioms `T0Space`, `T1Space`, `T2Space`, and `T3Space`
 are equivalent for uniform spaces,
 and Lean typeclass search can automatically convert from one assumption to another.
-We say that a uniform space is *separated*, if it satisfies these axioms.
+We say that a uniform space is _separated_, if it satisfies these axioms.
 If you need an `Iff` statement (e.g., to rewrite),
 then see `R1Space.t0Space_iff_t2Space` and `RegularSpace.t0Space_iff_t3Space`.
 
@@ -50,12 +53,10 @@ by defining `SeparationQuotient.lift'` and `SeparationQuotient.map` operations.
 
 * `SeparationQuotient.instUniformSpace`: uniform space structure on `SeparationQuotient α`,
   where `α` is a uniform space;
-
 * `SeparationQuotient.lift'`: given a map `f : α → β`
   from a uniform space to a separated uniform space,
   lift it to a map `SeparationQuotient α → β`;
   if the original map is not uniformly continuous, then returns a constant map.
-
 * `SeparationQuotient.map`: given a map `f : α → β` between uniform spaces,
   returns a map `SeparationQuotient α → SeparationQuotient β`.
   If the original map is not uniformly continuous, then returns a constant map.
@@ -91,14 +92,14 @@ This generalization will drop `UniformContinuous` assumptions in some lemmas,
 and add these assumptions in other lemmas,
 so it was not done in https://github.com/leanprover-community/mathlib4/pull/10644 to keep it reasonably sized.
 
-## Keywords
+## Tags
 
 uniform space, separated space, Hausdorff space, separation quotient
 -/
 
 @[expose] public section
 
-open Filter Set Function UniformSpace
+open Filter Set Function SetRel
 
 open scoped Topology Uniformity
 
@@ -115,7 +116,7 @@ variable [UniformSpace α] [UniformSpace β] [UniformSpace γ]
 
 instance (priority := 100) UniformSpace.to_regularSpace : RegularSpace α :=
   .of_hasBasis
-    (fun _ ↦ nhds_basis_uniformity' uniformity_hasBasis_closed)
+    (fun _ ↦ nhds_basis_uniformity uniformity_hasBasis_closed)
     fun a _V hV ↦ isClosed_ball a hV.2
 
 /--
@@ -125,27 +126,29 @@ theorem UniformSpace.completelyNormalSpace_of_hasAntitoneBasis {ι : Type*} [Lin
     {B : ι → SetRel α α} (hB : (uniformity α).HasAntitoneBasis B) : CompletelyNormalSpace α where
   completely_normal s t hSt hsT := by
     let S (b : Bool) : Set α := b.casesOn (false := s) (true := t)
-    have hx (b : Bool) (x : S b) : ∃ i, Disjoint (ball x.1 ((B i).comp (B i).inv)) (S (!b)) := by
+    have hx (b : Bool) (x : S b) : ∃ i, Disjoint (((B i).inv.comp (B i)).ball x.val) (S (!b)) := by
       have hST : Disjoint (S b) (closure (S !b)) := b.casesOn (false := hsT) (true := hSt.symm)
       rw [← disjoint_nhdsSet_principal, disjoint_principal_right] at hST
-      obtain ⟨U, hUu, hU⟩ := UniformSpace.mem_nhds_iff.1 (nhds_le_nhdsSet x.2 hST)
+      obtain ⟨U, hUu, hU⟩ := UniformSpace.mem_nhds_iff.1 (nhds_le_nhdsSet x.property hST)
       obtain ⟨(V : SetRel α α), hV, hVs, hVU⟩ := comp_symm_mem_uniformity_sets hUu
       obtain ⟨i, hi⟩ := hB.mem_iff.1 hV
-      refine ⟨i, subset_compl_iff_disjoint_right.1 (subset_trans (ball_mono ?_ x.1) hU)⟩
-      exact subset_trans (SetRel.comp_subset_comp hi (V.inv_eq_self ▸ (SetRel.inv_mono hi))) hVU
+      refine ⟨i, subset_compl_iff_disjoint_right.1 (subset_trans (SetRel.ball_mono ?_ _) hU)⟩
+      grw [hi, hi, V.inv_eq_self, hVU]
     choose U hU using hx
-    have hUS (b : Bool) : ⋃ x, ball x.1 (B (U b x)) ∈ nhdsSet (S b) := by
+    have hUS (b : Bool) : ⋃ x, (B (U b x)).ball x.val ∈ nhdsSet (S b) := by
       rw [mem_nhdsSet_iff_forall]
       intro x hx
-      apply mem_of_superset (ball_mem_nhds x (hB.mem (U b ⟨x, hx⟩)))
-      exact subset_iUnion (fun x => ball x.1 (B (U b x))) ⟨x, hx⟩
+      apply mem_of_superset (SetRel.ball_mem_nhds x (hB.mem (U b ⟨x, hx⟩)))
+      exact subset_iUnion (fun x => (B (U b x)).ball x.val) ⟨x, hx⟩
     rw [Filter.disjoint_iff]
     refine ⟨_, hUS false, _, hUS true, ?_⟩
     have hdj (b : Bool) (x : S b) (y : S (!b)) (hxy : U b x ≤ U (!b) y) :
-        Disjoint (ball x.1 (B (U b x))) (ball y.1 (B (U (!b) y))) := by
+        Disjoint ((B (U b x)).ball x.val) ((B (U (!b) y)).ball y.val) := by
       rw [Set.disjoint_iff]
       intro z hz
-      exact (hU b x).notMem_of_mem_left (mem_ball_comp hz.1 (hB.antitone hxy hz.2)) y.2
+      have h₁ : (z, x.val) ∈ B (U b x) := hz.1
+      have h₂ : (z, y.val) ∈ B (U b x) := hB.antitone hxy hz.2
+      exact (hU b x).notMem_of_mem_left (SetRel.prodMk_mem_comp h₂ h₁) y.property
     simp_rw [disjoint_iUnion_left, disjoint_iUnion_right]
     intro x y
     exact (le_total (U false x) (U true y)).elim
@@ -178,6 +181,24 @@ theorem inseparable_iff_clusterPt_uniformity {x y : α} :
   simp_rw [uniformity_hasBasis_closed.inseparable_iff_uniformity, isClosed_iff_clusterPt]
   exact fun U ⟨hU, hUc⟩ ↦ hUc _ <| h.mono <| le_principal_iff.2 hU
 
+theorem disjoint_nhds_uniformity_iff_not_inseparable {x : α × α} :
+    Disjoint (𝓝 x) (𝓤 α) ↔ ¬Inseparable x.1 x.2 := by
+  rw [inseparable_iff_clusterPt_uniformity, ClusterPt, not_neBot, disjoint_iff]
+
+@[simp]
+theorem disjoint_nhds_uniformity_iff_ne [T0Space α] {x : α × α} :
+    Disjoint (𝓝 x) (𝓤 α) ↔ x.1 ≠ x.2 := by
+  simp [disjoint_nhds_uniformity_iff_not_inseparable]
+
+theorem disjoint_uniformity_nhds_iff_not_inseparable {x : α × α} :
+    Disjoint (𝓤 α) (𝓝 x) ↔ ¬Inseparable x.1 x.2 :=
+  disjoint_comm.trans disjoint_nhds_uniformity_iff_not_inseparable
+
+@[simp]
+theorem disjoint_uniformity_nhds_iff_ne [T0Space α] {x : α × α} :
+    Disjoint (𝓤 α) (𝓝 x) ↔ x.1 ≠ x.2 :=
+  disjoint_comm.trans disjoint_nhds_uniformity_iff_ne
+
 theorem t0Space_iff_uniformity :
     T0Space α ↔ ∀ x y, (∀ r ∈ 𝓤 α, (x, y) ∈ r) → x = y := by
   simp only [t0Space_iff_inseparable, inseparable_iff_ker_uniformity, mem_ker]
@@ -202,7 +223,7 @@ theorem eq_of_uniformity_basis {α : Type*} [UniformSpace α] [T0Space α] {ι :
 
 theorem eq_of_forall_symmetric {α : Type*} [UniformSpace α] [T0Space α] {x y : α}
     (h : ∀ {V}, V ∈ 𝓤 α → SetRel.IsSymm V → (x, y) ∈ V) : x = y :=
-  eq_of_uniformity_basis hasBasis_symmetric (by simpa)
+  eq_of_uniformity_basis UniformSpace.hasBasis_symmetric (by simpa)
 
 theorem eq_of_clusterPt_uniformity [T0Space α] {x y : α} (h : ClusterPt (x, y) (𝓤 α)) : x = y :=
   (inseparable_iff_clusterPt_uniformity.2 h).eq
@@ -219,22 +240,130 @@ theorem isClosed_of_spaced_out [T0Space α] {V₀ : Set (α × α)} (V₀_in : V
   rcases comp_symm_mem_uniformity_sets V₀_in with ⟨V₁, V₁_in, V₁_symm, h_comp⟩
   apply isClosed_of_closure_subset
   intro x hx
-  rw [mem_closure_iff_ball] at hx
+  rw [UniformSpace.mem_closure_iff_ball] at hx
   rcases hx V₁_in with ⟨y, hy, hy'⟩
   suffices x = y by rwa [this]
   apply eq_of_forall_symmetric
   intro V V_in _
   rcases hx (inter_mem V₁_in V_in) with ⟨z, hz, hz'⟩
+  obtain ⟨hz₁, hz₂⟩ : (z, x) ∈ V₁ ∧ (z, x) ∈ V := hz
   obtain rfl : z = y := by
     by_contra hzy
-    exact hs hz' hy' hzy (h_comp <| mem_comp_of_mem_ball (ball_inter_left x _ _ hz) hy)
-  exact ball_inter_right x _ _ hz
+    exact hs hz' hy' hzy (h_comp <| SetRel.prodMk_mem_comp hz₁ (SetRel.symm V₁ hy))
+  exact SetRel.symm V hz₂
 
 theorem isClosed_range_of_spaced_out {ι} [T0Space α] {V₀ : Set (α × α)} (V₀_in : V₀ ∈ 𝓤 α)
     {f : ι → α} (hf : Pairwise fun x y => (f x, f y) ∉ V₀) : IsClosed (range f) :=
   isClosed_of_spaced_out V₀_in <| by
     rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
     exact hf (ne_of_apply_ne f h)
+
+/-- Consider two functions `f g : X → α` from a topological space to a uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x` isn't inseparable from `g x` for all `x ∈ s`,
+then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+ -/
+theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α} {s : Set X}
+    (hU : (𝓤 α).HasBasis p U) (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, ¬Inseparable (f x) (g x)) :
+    ∃ i, p i ∧ ∀ x ∈ s, (f x, g x) ∉ U i := by
+  set K := (fun x ↦ (f x, g x)) '' s
+  have hKc : IsCompact K := hs.image_of_continuousOn (hf.prodMk hg)
+  have : Disjoint (𝓤 α) (𝓝ˢ K) := by
+    simpa [hKc.disjoint_nhdsSet_right, K, disjoint_uniformity_nhds_iff_not_inseparable]
+  rcases hU.disjoint_iff_left.mp this with ⟨i, hpi, hi⟩
+  refine ⟨i, hpi, ?_⟩
+  simpa [K, subset_def] using subset_of_mem_nhdsSet hi
+
+/-- Consider two functions `f g : X → α` from a topological space to a uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x` isn't inseparable from `g x` for all `x ∈ s`,
+then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem ContinuousOn.exists_mem_uniformity_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] {f g : X → α} {s : Set X} (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, ¬Inseparable (f x) (g x)) :
+    ∃ U ∈ 𝓤 α, ∀ x ∈ s, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable (𝓤 α).basis_sets hs hg hne
+
+/-- Consider two functions `f g : X → α` from a topological space to a separated uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x ≠ g x` for all `x ∈ s`, then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α} {s : Set X}
+    (hU : (𝓤 α).HasBasis p U) (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∃ i, p i ∧ ∀ x ∈ s, (f x, g x) ∉ U i :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable hU hs hg <| by simpa
+
+/-- Consider two functions `f g : X → α` from a topological space to a separated uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x ≠ g x` for all `x ∈ s`, then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem ContinuousOn.exists_mem_uniformity_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] {f g : X → α} {s : Set X} (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∃ U ∈ 𝓤 α, ∀ x ∈ s, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_ne (𝓤 α).basis_sets hs hg hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a uniform space.
+If `f x` isn't inseparable from `g x` for all `x`,
+then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem Continuous.exists_mem_uniformity_basis_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α}
+    (hU : (𝓤 α).HasBasis p U) (hf : Continuous f) (hg : Continuous g)
+    (hne : ∀ x, ¬Inseparable (f x) (g x)) :
+    ∃ i, p i ∧ ∀ x, (f x, g x) ∉ U i := by
+  simpa using hf.continuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable hU
+    isCompact_univ hg.continuousOn <| by simpa using hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a uniform space.
+If `f x` isn't inseparable from `g x` for all `x`,
+then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem Continuous.exists_mem_uniformity_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] [CompactSpace X] {f g : X → α}
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, ¬Inseparable (f x) (g x)) :
+    ∃ U ∈ 𝓤 α, ∀ x, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable (𝓤 α).basis_sets hg hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a separated uniform space.
+If `f x ≠ g x` for all `x`, then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem Continuous.exists_mem_uniformity_basis_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α}
+    (hU : (𝓤 α).HasBasis p U)
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∃ i, p i ∧ ∀ x, (f x, g x) ∉ U i :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable hU hg <| by simpa
+
+/-- Consider two continuous functions `f g : X → α`
+from a topological space to a separated uniform space.
+If `f x ≠ g x` for all `x`, then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem Continuous.exists_mem_uniformity_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] [CompactSpace X] {f g : X → α}
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∃ U ∈ 𝓤 α, ∀ x, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_ne (𝓤 α).basis_sets hg hne
 
 /-!
 ### Separation quotient
@@ -255,10 +384,10 @@ instance instUniformSpace : UniformSpace (SeparationQuotient α) where
   comp := fun t ht ↦ by
     rcases comp_open_symm_mem_uniformity_sets ht with ⟨U, hU, hUo, -, hUt⟩
     refine mem_of_superset (mem_lift' <| image_mem_map hU) ?_
-    simp only [subset_def, Prod.forall, SetRel.mem_comp, mem_image, Prod.ext_iff]
+    simp only [subset_def, Prod.forall, SetRel.mem_comp, Set.mem_image, Prod.ext_iff]
     rintro _ _ ⟨_, ⟨⟨x, y⟩, hxyU, rfl, rfl⟩, ⟨⟨y', z⟩, hyzU, hy, rfl⟩⟩
     have : y' ⤳ y := (mk_eq_mk.1 hy).specializes
-    exact @hUt (x, z) ⟨y', this.mem_open (UniformSpace.isOpen_ball _ hUo) hxyU, hyzU⟩
+    exact @hUt (x, z) ⟨y', this.mem_open (hUo.preimage (Continuous.prodMk_right x)) hxyU, hyzU⟩
   nhds_eq_comap_uniformity := surjective_mk.forall.2 fun x ↦ comap_injective surjective_mk <| by
     conv_lhs => rw [comap_mk_nhds_mk, nhds_eq_comap_uniformity, ← comap_map_mk_uniformity]
     simp only [Filter.comap_comap, Function.comp_def, Prod.map_apply]
@@ -292,9 +421,11 @@ theorem comap_mk_uniformity : (𝓤 (SeparationQuotient α)).comap (Prod.map mk 
   comap_map_mk_uniformity
 
 open scoped Classical in
-/-- Factoring functions to a separated space through the separation quotient.
+/--
+Factoring functions to a separated space through the separation quotient.
 
-TODO: unify with `SeparationQuotient.lift`. -/
+TODO: unify with `SeparationQuotient.lift`.
+-/
 def lift' [T0Space β] (f : α → β) : SeparationQuotient α → β :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)

@@ -5,12 +5,15 @@ Authors: Mario Carneiro, Kenny Lau, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Data.List.Forall2
 public import Mathlib.Data.List.Induction
 public import Mathlib.Data.List.Lex
 public import Mathlib.Logic.Function.Iterate
 
+import Mathlib.Data.List.Forall2
 import Mathlib.Data.List.Pairwise
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Relation chain
@@ -285,7 +288,7 @@ theorem IsChain.append_overlap {l₁ l₂ l₃ : List α} (h₁ : IsChain R (l�
 
 lemma isChain_flatten : ∀ {L : List (List α)}, [] ∉ L →
     (IsChain R L.flatten ↔ (∀ l ∈ L, IsChain R l) ∧
-    L.IsChain (fun l₁ l₂ => ∀ᵉ (x ∈ l₁.getLast?) (y ∈ l₂.head?), R x y))
+    L.IsChain (fun l₁ l₂ => ∀ x ∈ l₁.getLast?, ∀ y ∈ l₂.head?, R x y))
 | [], _ => by simp
 | [l], _ => by simp [flatten]
 | (l₁ :: l₂ :: L), hL => by
@@ -512,7 +515,7 @@ theorem Acc.list_chain' {l : List.chains r} (acc : ∀ a ∈ l.val.head?, Acc r 
       · apply ih b (List.isChain_cons_cons.1 hl).1
     /- make l' a free variable and induct on l' -/
     revert hl
-    rw [(by rfl : l = l'.1)]
+    rw [(by rfl : l = l'.val)]
     clear_value l'
     induction this with
     | intro l _ ihl =>

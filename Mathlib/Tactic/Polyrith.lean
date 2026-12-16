@@ -10,7 +10,6 @@ public meta import Lean.Elab.Tactic.Basic
 import Mathlib.Init
 
 /-!
-
 # polyrith Tactic
 
 The `polyrith` tactic relied on an external Sage server which has been shut down.
@@ -45,6 +44,7 @@ is suggested to the user.
   `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 Notes:
+
 * This tactic only works with a working internet connection, since it calls Sage
   using the SageCell web API at <https://sagecell.sagemath.org/>.
   Many thanks to the Sage team and organization for allowing this use.

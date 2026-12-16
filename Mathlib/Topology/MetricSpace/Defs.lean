@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Metric spaces
 
@@ -27,10 +30,11 @@ and uniform continuity.
 
 ## Main results
 
-* `dist_eq_zero`, `dist_pos`, `eq_of_forall_dist_le`, `eq_of_nndist_eq_zero`: core
+* `dist_eq_zero`, `dist_pos`, `eq_of_forall_dist_le`, `eq_of_nnDist_eq_zero`: core
   characterizations of equality via distance.
 
 ## Implementation notes
+
 A lot of elementary properties don't require `eq_of_dist_eq_zero`, hence are stated and proven
 for `PseudoMetricSpace`s in `Mathlib/Topology/MetricSpace/Pseudo/Defs.lean`.
 
@@ -51,7 +55,8 @@ universe u v w
 variable {α : Type u} {β : Type v} {X : Type*}
 variable [PseudoMetricSpace α]
 
-/-- A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
+/--
+A metric space is a type endowed with a `ℝ`-valued distance `dist` satisfying
 `dist x y = 0 ↔ x = y`, commutativity `dist x y = dist y x`, and the triangle inequality
 `dist x z ≤ dist x y + dist y z`.
 
@@ -65,7 +70,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 This e.g. ensures that we do not get a diamond when doing
 `[MetricSpace α] [MetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 @[wikidata Q180953]
 class MetricSpace (α : Type u) : Type u extends PseudoMetricSpace α where
   eq_of_dist_eq_zero : ∀ {x y : α}, dist x y = 0 → x = y
@@ -115,17 +120,23 @@ theorem eq_of_forall_dist_le {x y : γ} (h : ∀ ε > 0, dist x y ≤ ε) : x = 
   eq_of_dist_eq_zero (eq_of_le_of_forall_lt_imp_le_of_dense dist_nonneg h)
 
 /-- Deduce the equality of points from the vanishing of the nonnegative distance -/
-theorem eq_of_nndist_eq_zero {x y : γ} : nndist x y = 0 → x = y := by
-  simp only [NNReal.eq_iff, ← dist_nndist, imp_self, NNReal.coe_zero, dist_eq_zero]
+theorem eq_of_nnDist_eq_zero {x y : γ} : nnDist x y = 0 → x = y := by
+  simp only [NNReal.eq_iff, ← dist_nnDist, imp_self, NNReal.coe_zero, dist_eq_zero]
+
+@[deprecated (since := "2026-11-07")] alias eq_of_nndist_eq_zero := eq_of_nnDist_eq_zero
 
 /-- Characterize the equality of points as the vanishing of the nonnegative distance -/
 @[simp]
-theorem nndist_eq_zero {x y : γ} : nndist x y = 0 ↔ x = y := by
-  simp only [NNReal.eq_iff, ← dist_nndist, NNReal.coe_zero, dist_eq_zero]
+theorem nnDist_eq_zero {x y : γ} : nnDist x y = 0 ↔ x = y := by
+  simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, dist_eq_zero]
+
+@[deprecated (since := "2026-11-07")] alias nndist_eq_zero := nnDist_eq_zero
 
 @[simp]
-theorem zero_eq_nndist {x y : γ} : 0 = nndist x y ↔ x = y := by
-  simp only [NNReal.eq_iff, ← dist_nndist, NNReal.coe_zero, zero_eq_dist]
+theorem zero_eq_nnDist {x y : γ} : 0 = nnDist x y ↔ x = y := by
+  simp only [NNReal.eq_iff, ← dist_nnDist, NNReal.coe_zero, zero_eq_dist]
+
+@[deprecated (since := "2026-11-07")] alias zero_eq_nndist := zero_eq_nnDist
 
 namespace Metric
 
@@ -149,8 +160,8 @@ end Metric
 
 /-- Build a new metric space from an old one where the bundled uniform structure is provably
 (but typically non-definitionally) equal to some given uniform structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev MetricSpace.replaceUniformity {γ} [U : UniformSpace γ] (m : MetricSpace γ)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : MetricSpace γ where
@@ -163,8 +174,8 @@ theorem MetricSpace.replaceUniformity_eq {γ} [U : UniformSpace γ] (m : MetricS
 
 /-- Build a new metric space from an old one where the bundled topological structure is provably
 (but typically non-definitionally) equal to some given topological structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev MetricSpace.replaceTopology {γ} [U : TopologicalSpace γ] (m : MetricSpace γ)
     (H : U = m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) : MetricSpace γ :=
@@ -177,8 +188,8 @@ theorem MetricSpace.replaceTopology_eq {γ} [U : TopologicalSpace γ] (m : Metri
 
 /-- Build a new metric space from an old one where the bundled bornology structure is provably
 (but typically non-definitionally) equal to some given bornology structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev MetricSpace.replaceBornology {α} [B : Bornology α] (m : MetricSpace α)
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) : MetricSpace α :=
@@ -216,7 +227,6 @@ instance : MetricSpace PUnit.{u + 1} where
 
 The distance on those type synonyms is inherited without change.
 -/
-
 
 open Additive Multiplicative
 

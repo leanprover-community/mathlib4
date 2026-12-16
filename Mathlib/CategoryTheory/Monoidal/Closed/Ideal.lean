@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 public import Mathlib.CategoryTheory.Subterminal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential ideals
 
@@ -19,12 +22,12 @@ preserve the principle of equivalence.
 
 We additionally show that if `C` is Cartesian closed and `i : D ⥤ C` is a reflective functor, the
 following are equivalent.
+
 * The left adjoint to `i` preserves binary (equivalently, finite) products.
 * `i` is an exponential ideal.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -41,7 +44,7 @@ section Ideal
 variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₁} D] {i : D ⥤ C}
 variable (i) [CartesianMonoidalCategory C] [MonoidalClosed C]
 
-/-- The subcategory `D` of `C` expressed as an inclusion functor is an *exponential ideal* if
+/-- The subcategory `D` of `C` expressed as an inclusion functor is an _exponential ideal_ if
 `B ∈ D` implies `A ⟹ B ∈ D` for all `A`.
 -/
 class ExponentialIdeal : Prop where
@@ -67,10 +70,9 @@ open MonoidalClosed
 instance : ExponentialIdeal (subterminalInclusion C) := by
   apply ExponentialIdeal.mk'
   intro B A
-  refine ⟨⟨A ⟹ B.1, fun Z g h => ?_⟩, ⟨Iso.refl _⟩⟩
-  exact uncurry_injective (B.2 (MonoidalClosed.uncurry g) (MonoidalClosed.uncurry h))
+  refine ⟨⟨A ⟹ B.obj, fun Z g h => ?_⟩, ⟨Iso.refl _⟩⟩
+  exact uncurry_injective (B.property (MonoidalClosed.uncurry g) (MonoidalClosed.uncurry h))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `D` is a reflective subcategory, the property of being an exponential ideal is equivalent to
 the presence of a natural isomorphism `i ⋙ exp A ⋙ leftAdjoint i ⋙ i ≅ i ⋙ exp A`, that is:
 `(A ⟹ iB) ≅ i L (A ⟹ iB)`, naturally in `B`.
@@ -155,7 +157,6 @@ abbrev CartesianMonoidalCategory.ofReflective [CartesianMonoidalCategory C] [Ref
 variable [CartesianMonoidalCategory C] [Reflective i] [MonoidalClosed C]
   [CartesianMonoidalCategory D]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If the reflector preserves binary products, the subcategory is an exponential ideal.
 This is the converse of `preservesBinaryProductsOfExponentialIdeal`.
 -/
@@ -184,15 +185,16 @@ instance (priority := 10) exponentialIdeal_of_preservesBinaryProducts
 
 variable [ExponentialIdeal i]
 
-set_option backward.defeqAttrib.useBackward true in
-/-- If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
+/--
+If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
 itself Cartesian closed.
 
 To allow for better control of definitional equality, this construction
 takes in an explicit choice of lift of the essential image of `i` to `D`, in the form of a functor
 `l : i.EssImageSubcategory ⥤ D` and natural isomorphism `φ : l ⋙ i ≅ i.essImage.ι`. When
 `l ⋙ i` is defeq to `i.essImage.ι`, images of exponential objects in `D` under `i` will be defeq
-to the respective exponential objects in `C`. -/
+to the respective exponential objects in `C`.
+-/
 @[instance_reducible]
 def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D) (φ : l ⋙ i ≅ i.essImage.ι) :
     MonoidalClosed D where
@@ -212,31 +214,33 @@ def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D) (φ : l ⋙ i
         · exact (i.essImage.liftCompιIso _ _).symm.trans <|
             (Functor.isoWhiskerLeft _ φ.symm).trans (Functor.associator _ _ _).symm }
 
-set_option backward.defeqAttrib.useBackward true in
-/-- If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
+/--
+If `i` witnesses that `D` is a reflective subcategory and an exponential ideal, then `D` is
 itself Cartesian closed.
 
 Unlike `cartesianClosedOfReflective'` this construction lifts exponential objects in `C` to
 exponential objects in `D` by applying the reflector to them, even though they already lie in the
 essential image of `i`; if you need better control over definitional equality, use
-`cartesianClosedOfReflective'` instead. -/
+`cartesianClosedOfReflective'` instead.
+-/
 @[instance_reducible]
 def cartesianClosedOfReflective : MonoidalClosed D :=
   cartesianClosedOfReflective' i (i.essImage.ι ⋙ reflector i)
     (NatIso.ofComponents (fun X ↦
-      have := Functor.essImage.unit_isIso X.2
+      have := Functor.essImage.unit_isIso X.property
       (asIso ((reflectorAdjunction i).unit.app X.obj)).symm))
 
 variable [BraidedCategory C]
 
 /-- We construct a bijection between morphisms `L(A ⊗ B) ⟶ X` and morphisms `LA ⊗ LB ⟶ X`.
 This bijection has two key properties:
+
 * It is natural in `X`: See `bijection_natural`.
 * When `X = LA ⨯ LB`, then the backwards direction sends the identity morphism to the product
   comparison morphism: See `bijection_symm_apply_id`.
 
 Together these help show that `L` preserves binary products. This should be considered
-*internal implementation* towards `preservesBinaryProductsOfExponentialIdeal`.
+_internal implementation_ towards `preservesBinaryProductsOfExponentialIdeal`.
 -/
 noncomputable def bijection (A B : C) (X : D) :
     ((reflector i).obj (A ⊗ B) ⟶ X) ≃ ((reflector i).obj A ⊗ (reflector i).obj B ⟶ X) :=
@@ -261,7 +265,6 @@ noncomputable def bijection (A B : C) (X : D) :
     _ ≃ ((reflector i).obj A ⊗ (reflector i).obj B ⟶ X) :=
       i.fullyFaithfulOfReflective.homEquiv.symm
 
-set_option backward.defeqAttrib.useBackward true in
 theorem bijection_symm_apply_id (A B : C) :
     (bijection i A B _).symm (𝟙 _) = prodComparison _ _ _ := by
   simp only [bijection, Equiv.trans_def, curriedTensor_obj_obj, Equiv.symm_trans_apply,

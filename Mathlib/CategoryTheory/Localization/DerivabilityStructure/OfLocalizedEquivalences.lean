@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 
 import Mathlib.CategoryTheory.GuitartExact.HorizontalComposition
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivability structures deduced from localized equivalences
 
@@ -23,6 +26,7 @@ L|        |R
  W₁' ---> W₂'
       B
 ```
+
 In this file, we obtain the lemma
 `LocalizerMorphism.isRightDerivabilityStructure_of_isLocalizedEquivalence` which shows
 that if both `L` and `R` are localized equivalences (with `R.functor` essentially surjective),
@@ -37,7 +41,6 @@ The dual results for left derivability structures are also obtained.
 This will be particularly useful when `L.functor` and `R.functor` are functors
 from a category to a quotient category (e.g. functors from categories of homological
 complexes to homotopy categories).
-
 -/
 
 public section
@@ -73,7 +76,7 @@ lemma isLeftDerivabilityStructure_of_isLocalizedEquivalence
   let e' := CatCommSq.iso B.functor W₁'.Q W₂'.Q F
   let iso' : CatCommSq T.functor L.functor R.functor B.functor := ⟨iso⟩
   let : CatCommSq T.functor (L.functor ⋙ W₁'.Q) (R.functor ⋙ W₂'.Q) F :=
-    CatCommSq.vComp (H₂ := B.functor) _ _ _ _ _ _
+    CatCommSq.vComp (H₂ := B.functor) ..
   have : (TwoSquare.hComp iso.inv e'.inv).GuitartExact := by
     convert
       T.guitartExact_of_isLeftDerivabilityStructure' (L.functor ⋙ W₁'.Q) (R.functor ⋙ W₂'.Q) F
@@ -83,7 +86,6 @@ lemma isLeftDerivabilityStructure_of_isLocalizedEquivalence
   rw [B.isLeftDerivabilityStructure_iff W₁'.Q W₂'.Q F e']
   apply TwoSquare.GuitartExact.of_hComp iso.inv
 
-set_option backward.defeqAttrib.useBackward true in
 lemma isLeftDerivabilityStructure_iff_of_isLocalizedEquivalence
     [L.functor.EssSurj] [R.functor.Full] [R.IsInduced]
     (iso : T.functor ⋙ R.functor ≅ L.functor ⋙ B.functor)

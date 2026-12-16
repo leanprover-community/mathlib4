@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Data.Fintype.Card
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Results about pointwise operations on sets and big operators.
 -/
@@ -170,6 +173,5 @@ theorem image_fintype_prod_pi [Fintype ι] (S : ι → Set α) :
 end CommMonoid
 
 /-! TODO: define `decidable_mem_finsetProd` and `decidable_mem_finsetSum`. -/
-
 
 end Set

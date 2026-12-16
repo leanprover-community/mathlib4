@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Isometry
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isometric equivalences with respect to quadratic forms
 
@@ -139,7 +142,7 @@ def isometryEquivOfCompLinearEquiv (Q : QuadraticMap R M N) (f : M₁ ≃ₗ[R] 
   { f.symm with
     map_app' := by
       intro
-      simp only [comp_apply, LinearEquiv.coe_coe, LinearEquiv.toFun_eq_coe,
+      simp only [comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.toFun_eq_coe,
         f.apply_symm_apply] }
 
 variable [Finite ι]
@@ -152,20 +155,19 @@ noncomputable def isometryEquivBasisRepr (Q : QuadraticMap R M N) (v : Basis ι 
 end QuadraticMap
 
 namespace QuadraticForm
-variable [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V]
+variable [CommRing R] [Invertible (2 : R)] [AddCommGroup M] [Module R M] [Fintype ι]
 
 /-- Given an orthogonal basis, a quadratic form is isometrically equivalent with a weighted sum of
 squares. -/
-noncomputable def isometryEquivWeightedSumSquares (Q : QuadraticForm K V)
-    (v : Basis (Fin (Module.finrank K V)) K V)
-    (hv₁ : (associated (R := K) Q).IsOrthoᵢ v) :
-    Q.IsometryEquiv (weightedSumSquares K fun i => Q (v i)) := by
-  let iso := Q.isometryEquivBasisRepr v
-  refine ⟨iso, fun m => ?_⟩
-  convert iso.map_app m
-  rw [basisRepr_eq_of_iIsOrtho _ _ hv₁]
+noncomputable def isometryEquivWeightedSumSquares (Q : QuadraticForm R M)
+    (v : Basis ι R M) (hv₁ : Q.associated.IsOrthoᵢ v) :
+    Q.IsometryEquiv (weightedSumSquares R fun i ↦ Q (v i)) :=
+  { Q.isometryEquivBasisRepr v with
+    map_app' m := by
+      rw [← Q.basisRepr_eq_of_iIsOrtho v hv₁, ← (Q.isometryEquivBasisRepr v).map_app]
+      rfl }
 
-variable [FiniteDimensional K V]
+variable [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 open LinearMap.BilinForm
 

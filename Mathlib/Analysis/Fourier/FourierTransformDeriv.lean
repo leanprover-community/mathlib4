@@ -13,6 +13,9 @@ import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of the Fourier transform
 
@@ -100,11 +103,12 @@ attribute [local instance 101] secondCountableTopologyEither_of_left
 namespace Real
 
 lemma hasDerivAt_fourierChar (x : ℝ) : HasDerivAt (𝐞 · : ℝ → ℂ) (2 * π * I * 𝐞 x) x := by
-  have h1 (y : ℝ) : 𝐞 y = fourier 1 (y : UnitAddCircle) := by
-    rw [fourierChar_apply, fourier_coe_apply]
+  have h1 (y : ℝ) : 𝐞 y = AddCircle.fourier 1 (y : UnitAddCircle) := by
+    rw [fourierChar_apply, AddCircle.fourier_coe_apply]
     push_cast
     ring_nf
-  simpa only [h1, Int.cast_one, ofReal_one, div_one, mul_one] using hasDerivAt_fourier 1 1 x
+  simpa only [h1, Int.cast_one, ofReal_one, div_one, mul_one] using
+    AddCircle.hasDerivAt_fourier 1 1 x
 
 lemma differentiable_fourierChar : Differentiable ℝ (𝐞 · : ℝ → ℂ) :=
   fun x ↦ (Real.hasDerivAt_fourierChar x).differentiableAt
@@ -202,7 +206,7 @@ lemma _root_.MeasureTheory.AEStronglyMeasurable.fourierSMulRight
     AEStronglyMeasurable (fun v ↦ fourierSMulRight L f v) μ := by
   apply AEStronglyMeasurable.fun_const_smul
   have aux0 : Continuous fun p : (W →L[ℝ] ℝ) × E ↦ p.1.smulRight p.2 :=
-    (ContinuousLinearMap.smulRightL ℝ W E).continuous₂
+    (StrongDual.smulRightL ℝ W E).continuous₂
   have aux1 : AEStronglyMeasurable (fun v ↦ (L v, f v)) μ :=
     L.continuous.aestronglyMeasurable.prodMk hf
   -- Elaboration without the expected type is faster here:
@@ -283,7 +287,8 @@ theorem fourierIntegral_fderiv [MeasurableSpace V] [BorelSpace V] [FiniteDimensi
   · exact fun _ _ ↦ (differentiable_fourierChar_neg_bilinear_left _ _).differentiableAt
   · exact fun _ _ ↦ h'f.differentiableAt
 
-/-- The formal multilinear series whose `n`-th term is
+/--
+The formal multilinear series whose `n`-th term is
 `(w₁, ..., wₙ) ↦ (-2πI)^n * L v w₁ * ... * L v wₙ • f v`, as a continuous multilinear map in
 the space `W [×n]→L[ℝ] E`.
 
@@ -513,7 +518,7 @@ theorem contDiff_fourierIntegral {N : ℕ∞}
   by_cases h'f : Integrable f μ
   · exact (hasFTaylorSeriesUpTo_fourierIntegral' L hf h'f.1).contDiff
   · have : fourierIntegral 𝐞 μ L.toLinearMap₁₂ f = 0 := by
-      ext w; simp [fourierIntegral, integral, h'f]
+      ext w; simp [fourierIntegral, integral_undef, h'f]
     simpa [this] using! contDiff_const
 
 /-- If `‖v‖^n * ‖f v‖` is integrable for all `n ≤ N`, then the `n`-th derivative of the Fourier
@@ -615,7 +620,7 @@ theorem norm_fourierPowSMulRight_iteratedFDeriv_fourierIntegral_le [FiniteDimens
     (2 * π) ^ k * (2 * k + 2) ^ n * ‖L‖ ^ k * ∑ p ∈ Finset.range (k + 1) ×ˢ Finset.range (n + 1),
       ∫ v, ‖v‖ ^ p.1 * ‖iteratedFDeriv ℝ p.2 f v‖ ∂μ := by
   rw [fourierPowSMulRight_iteratedFDeriv_fourierIntegral L hf h'f hk hn]
-  apply (norm_fourierIntegral_le_integral_norm _ _ _ _ _).trans
+  apply (norm_fourierIntegral_le_integral_norm ..).trans
   have I p (hp : p ∈ Finset.range (k + 1) ×ˢ Finset.range (n + 1)) :
       Integrable (fun v ↦ ‖v‖ ^ p.1 * ‖iteratedFDeriv ℝ p.2 f v‖) μ := by
     simp only [Finset.mem_product, Finset.mem_range_succ_iff] at hp
@@ -795,7 +800,7 @@ theorem fourier_deriv
   ext x
   have I : Integrable (fun x ↦ fderiv ℝ f x) := by
     simpa only [← toSpanSingleton_deriv] using!
-      (ContinuousLinearMap.smulRightL ℝ ℝ E 1).integrable_comp hf'
+      (StrongDual.smulRightL ℝ ℝ E 1).integrable_comp hf'
   have : 𝓕 (deriv f) x = 𝓕 (fderiv ℝ f) x 1 := by
     simp only [fourier_continuousLinearMap_apply I, fderiv_apply_one_eq_deriv]
   rw [this, fourier_fderiv hf h'f I]
@@ -831,7 +836,8 @@ theorem fourier_iteratedDeriv {f : ℝ → E} {N : ℕ∞} {n : ℕ} (hf : ContD
     fourier_iteratedFDeriv hf A hn]
   simp [← coe_smul, smul_smul, ← mul_pow, innerSL_apply_apply ℝ]
 
-/-- If `f` and its first `n` derivatives are integrable, then the Fourier transform of `f` decays
+/--
+If `f` and its first `n` derivatives are integrable, then the Fourier transform of `f` decays
 like `|u| ^ (-n)`, with an explicit bound that is also nontrivial at `u = 0`.
 
 TODO: a higher-dimensional analogue.  This requires a reverse bound for `fourierPowSMulRight`, for

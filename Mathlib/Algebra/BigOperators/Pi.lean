@@ -9,10 +9,13 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 public import Mathlib.Algebra.Group.Action.Pi
-public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Ring.Pi
 
+import Mathlib.Algebra.Group.IsApply
 import Mathlib.Data.Fintype.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Big operators for Pi Types
@@ -42,7 +45,7 @@ theorem multiset_prod_apply {α : Type*} {M : α → Type*} [∀ a, CommMonoid (
 end Pi
 
 @[to_additive (attr := simp)]
-theorem Finset.prod_apply {α : Type*} {M : α → Type*} [∀ a, CommMonoid (M a)] (a : α)
+protected theorem Finset.prod_apply {α : Type*} {M : α → Type*} [∀ a, CommMonoid (M a)] (a : α)
     (s : Finset ι) (g : ι → ∀ a, M a) : (∏ c ∈ s, g c) a = ∏ c ∈ s, g c a :=
   map_prod (Pi.evalMonoidHom M a) _ _
 
@@ -53,8 +56,8 @@ theorem Finset.prod_fn {α : Type*} {M : α → Type*} {ι} [∀ a, CommMonoid (
   funext fun _ ↦ Finset.prod_apply _ _ _
 
 @[to_additive]
-theorem Fintype.prod_apply {α : Type*} {M : α → Type*} [Fintype ι] [∀ a, CommMonoid (M a)] (a : α)
-    (g : ι → ∀ a, M a) : (∏ c, g c) a = ∏ c, g c a :=
+protected theorem Fintype.prod_apply {α : Type*} {M : α → Type*} [Fintype ι] [∀ a, CommMonoid (M a)]
+    (a : α) (g : ι → ∀ a, M a) : (∏ c, g c) a = ∏ c, g c a :=
   Finset.prod_apply a Finset.univ g
 
 @[to_additive prod_mk_sum]
@@ -122,10 +125,10 @@ theorem MonoidHom.functions_ext [Finite I] (N : Type*) [CommMonoid N] (g h : (�
   simp only [H]
 
 /-- This is used as the ext lemma instead of `MonoidHom.functions_ext` for reasons explained in
-note [partially-applied ext lemmas]. -/
+{library_note}`partially-applied ext lemmas`. -/
 @[to_additive (attr := ext)
       /-- This is used as the ext lemma instead of `AddMonoidHom.functions_ext` for reasons
-      explained in note [partially-applied ext lemmas]. -/]
+      explained in {library_note}`partially-applied ext lemmas`. -/]
 theorem MonoidHom.functions_ext' [Finite I] (N : Type*) [CommMonoid N] (g h : (∀ i, M i) →* N)
     (H : ∀ i, g.comp (MonoidHom.mulSingle M i) = h.comp (MonoidHom.mulSingle M i)) : g = h :=
   g.functions_ext N h fun i => DFunLike.congr_fun (H i)
@@ -192,8 +195,7 @@ def Pi.monoidHomMulEquiv {ι : Type*} [Fintype ι] [DecidableEq ι] (M : ι → 
     exact Fintype.prod_pi_mulSingle' ..
   map_mul' φ ψ := by
     ext
-    simp only [MonoidHom.coe_comp, Function.comp_apply, MonoidHom.mulSingle_apply,
-      MonoidHom.mul_apply, mul_apply]
+    simp
 
 end MulEquiv
 
@@ -225,7 +227,7 @@ end EqOn
 
 section FunLike
 
-variable {F α β ι : Type*} [FunLike F α β] [CommMonoid β] [CommMonoid F]
+variable {F α ι : Type*} {β : α → Type*} [DFunLike F α β] [∀ a, CommMonoid (β a)] [CommMonoid F]
   [IsOneApply F] [IsMulApply F]
 
 @[to_additive (attr := simp, grind =)]
@@ -236,7 +238,7 @@ theorem prod_apply (s : Finset ι) (f : ι → F) (x : α) : (∏ i ∈ s, f i) 
   | insert i s his h => simp [his, h]
 
 @[to_additive (attr := norm_cast)]
-theorem FunLike.coe_prod (s : Finset ι) (f : ι → F) : ↑(∏ i ∈ s, f i) = ∏ i ∈ s, (f i : α → β) := by
+theorem FunLike.coe_prod (s : Finset ι) (f : ι → F) : ⇑(∏ i ∈ s, f i) = ∏ i ∈ s, ⇑(f i) := by
   ext; simp
 
 end FunLike
