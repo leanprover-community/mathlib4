@@ -9,6 +9,8 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -34,6 +36,19 @@ variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
 /-- A subset `s ⊆ X` is called **σ-compact** if it is the union of countably many compact sets. -/
 def IsSigmaCompact (s : Set X) : Prop :=
   ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ ⋃ n, K n = s
+
+/-- A σ-compact space is a space that is the union of a countable collection of compact subspaces.
+  Note that a locally compact separable T₂ space need not be σ-compact.
+  The sequence can be extracted using `compactCovering`. -/
+@[pibase topology P000017]
+class SigmaCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
+  /-- In a σ-compact space, `Set.univ` is a σ-compact set. -/
+  isSigmaCompact_univ : IsSigmaCompact (univ : Set X)
+
+/-- A topological space is σ-compact iff `univ` is σ-compact. -/
+@[univ_simps, to_univ_ns]
+lemma isSigmaCompact_univ_iff : IsSigmaCompact (univ : Set X) ↔ SigmaCompactSpace X :=
+  ⟨fun h => ⟨h⟩, fun h => h.isSigmaCompact_univ⟩
 
 /-- Compact sets are σ-compact. -/
 lemma IsCompact.isSigmaCompact {s : Set X} (hs : IsCompact s) : IsSigmaCompact s :=
@@ -104,6 +119,7 @@ lemma IsSigmaCompact.image_of_continuousOn {f : X → Y} {s : Set X} (hs : IsSig
   exact fun n ↦ (hcompact n).image_of_continuousOn (hf.mono (hcov.symm ▸ subset_iUnion K n))
 
 /-- If `s` is σ-compact and `f` continuous, `f(s)` is σ-compact. -/
+@[to_univ _root_.isSigmaCompact_range /-- If `X` is σ-compact, `im f` is σ-compact. -/]
 lemma IsSigmaCompact.image {f : X → Y} (hf : Continuous f) {s : Set X} (hs : IsSigmaCompact s) :
     IsSigmaCompact (f '' s) := hs.image_of_continuousOn hf.continuousOn
 
@@ -139,18 +155,6 @@ lemma Subtype.isSigmaCompact_iff {p : X → Prop} {s : Set { a // p a }} :
     IsSigmaCompact s ↔ IsSigmaCompact ((↑) '' s : Set X) :=
   IsEmbedding.subtypeVal.isSigmaCompact_iff
 
-/-- A σ-compact space is a space that is the union of a countable collection of compact subspaces.
-  Note that a locally compact separable T₂ space need not be σ-compact.
-  The sequence can be extracted using `compactCovering`. -/
-@[pibase topology P000017]
-class SigmaCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
-  /-- In a σ-compact space, `Set.univ` is a σ-compact set. -/
-  isSigmaCompact_univ : IsSigmaCompact (univ : Set X)
-
-/-- A topological space is σ-compact iff `univ` is σ-compact. -/
-lemma isSigmaCompact_univ_iff : IsSigmaCompact (univ : Set X) ↔ SigmaCompactSpace X :=
-  ⟨fun h => ⟨h⟩, fun h => h.isSigmaCompact_univ⟩
-
 /-- In a σ-compact space, `univ` is σ-compact. -/
 lemma isSigmaCompact_univ [h : SigmaCompactSpace X] : IsSigmaCompact (univ : Set X) :=
   isSigmaCompact_univ_iff.mpr h
@@ -164,11 +168,6 @@ lemma SigmaCompactSpace_iff_exists_compact_covering :
 lemma SigmaCompactSpace.exists_compact_covering [h : SigmaCompactSpace X] :
     ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ ⋃ n, K n = univ :=
   SigmaCompactSpace_iff_exists_compact_covering.mp h
-
-/-- If `X` is σ-compact, `im f` is σ-compact. -/
-lemma isSigmaCompact_range {f : X → Y} (hf : Continuous f) [SigmaCompactSpace X] :
-    IsSigmaCompact (range f) :=
-  image_univ ▸ isSigmaCompact_univ.image hf
 
 /-- A subset `s` is σ-compact iff `s` (with the subspace topology) is a σ-compact space. -/
 lemma isSigmaCompact_iff_isSigmaCompact_univ {s : Set X} :
