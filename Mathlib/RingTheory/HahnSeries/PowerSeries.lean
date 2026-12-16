@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Comparison between Hahn series and power series
 
@@ -24,7 +27,8 @@ we get the more familiar semiring of formal power series with coefficients in `R
 * `toPowerSeries` the isomorphism from `R⟦ℕ⟧` to `PowerSeries R`.
 * `ofPowerSeries` the inverse, casting a `PowerSeries R` to a `R⟦ℕ⟧`.
 
-## Instances
+## Main statements
+
 * For `Finite σ`, the instance `NoZeroDivisors R⟦σ →₀ ℕ⟧`,
   deduced from the case of `MvPowerSeries`
   The case of `R⟦ℕ⟧` is taken care of by `instNoZeroDivisors`.
@@ -36,11 +40,10 @@ we get the more familiar semiring of formal power series with coefficients in `R
 
 ## References
 
-- [J. van der Hoeven, *Operators on Generalized Power Series*][van_der_hoeven]
+- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section
-
 
 open Finset Function Polynomial
 

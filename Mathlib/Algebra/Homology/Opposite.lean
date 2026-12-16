@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.ImageToKernel
 public import Mathlib.Algebra.Homology.QuasiIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Opposite categories of complexes
 
@@ -30,7 +33,6 @@ opposite, chain complex, cochain complex, homology, cohomology, homological comp
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

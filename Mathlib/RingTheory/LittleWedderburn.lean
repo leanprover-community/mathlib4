@@ -21,13 +21,14 @@ This file proves Wedderburn's Little Theorem.
 
 * `littleWedderburn`: a finite division ring is a field.
 
-## Future work
+## TODO
 
 A couple simple generalisations are possible:
+
 * A finite ring is commutative iff all its nilpotents lie in the center.
-  [Chintala, Vineeth, *Sorry, the Nilpotents Are in the Center*][chintala2020]
+  [Chintala, Vineeth, _Sorry, the Nilpotents Are in the Center_][chintala2020]
 * A ring is commutative if all its elements have finite order.
-  [Dolan, S. W., *A Proof of Jacobson's Theorem*][dolan1976]
+  [Dolan, S. W., _A Proof of Jacobson's Theorem_][dolan1976]
 
 When alternativity is added to Mathlib, one could formalise the Artin-Zorn theorem, which states
 that any finite alternative division ring is in fact a field.
@@ -144,7 +145,7 @@ end InductionHyp
 theorem center_eq_top [Finite D] : Subring.center D = ⊤ := by
   classical
   cases nonempty_fintype D
-  induction hn : Fintype.card D using Nat.strong_induction_on generalizing D with | _ n IH
+  induction hn : Fintype.card D using Nat.strong_induction_on generalizing D with | ind n IH
   apply InductionHyp.center_eq_top
   intro R hR x y hx hy
   suffices (⟨y, hy⟩ : R) ∈ Subring.center R by

@@ -18,7 +18,6 @@ set_option doc.verso.suggestions false
 
 public section
 
-
 universe u v w x
 
 variable {α : Type u} {β : Type v} {R : Type x}
@@ -41,7 +40,6 @@ mapping this element to its additive inverse. -/
 protected theorem val_neg (u : αˣ) : (↑(-u) : α) = -u :=
   rfl
 
-@[simp, norm_cast]
 protected theorem coe_neg_one : ((-1 : αˣ) : α) = -1 :=
   rfl
 

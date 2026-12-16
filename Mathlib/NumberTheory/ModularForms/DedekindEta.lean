@@ -22,13 +22,12 @@ import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 
 ## References
 
-* [F. Diamond and J. Shurman, *A First Course in Modular Forms*][diamondshurman2005], section 1.2
+* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005], section 1.2
 -/
 
 @[expose] public section
 
-open Set Function Complex
-open UpperHalfPlane hiding I
+open Set Function Complex UpperHalfPlane
 open scoped Real
 
 local notation "𝕢" => Periodic.qParam
@@ -75,7 +74,7 @@ lemma multipliableLocallyUniformlyOn_one_sub_pow :
   apply hasProdLocallyUniformlyOn_of_forall_compact Metric.isOpen_ball
   intro K hK hcK
   rcases K.eq_empty_or_nonempty with hN | hN
-  · simpa [hasProdUniformlyOn_iff_tendstoUniformlyOn, hN] using tendstoUniformlyOn_empty
+  · simp [hasProdUniformlyOn_iff_tendstoUniformlyOn, hN]
   · obtain ⟨q₀, hq₀, _, HB⟩ := hcK.exists_sSup_image_eq_and_ge hN
       (show ContinuousOn (fun q : ℂ ↦ ‖q‖) K by fun_prop)
     refine ((summable_nat_add_iff 1).mpr (summable_geometric_of_lt_one (norm_nonneg _)

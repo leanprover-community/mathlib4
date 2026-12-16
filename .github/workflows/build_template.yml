@@ -45,6 +45,110 @@ env:
   MATHLIB_CACHE_PARALLEL_MAX: ${{ vars.MATHLIB_CACHE_PARALLEL_MAX }}
 
 jobs:
+  # Experiment -- predict if this is a large or a small change
+  predict:
+    name: Predict PR runner
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'push' && github.ref_type == 'branch' &&
+       github.ref_name != 'master' && github.ref_name != 'staging' && github.ref_name != 'trying')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Get changed files
+        id: changes
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          HEAD_SHA: ${{ inputs.pr_branch_ref }}
+        with:
+          script: |
+            const { data: { files } } = await github.request('GET /repos/{owner}/{repo}/compare/{basehead}', {
+              ...context.repo, basehead: 'master...' + process.env.HEAD_SHA, per_page: 1,
+            });
+            const paths = files.flatMap(f => [f.filename, f.previous_filename]).filter(Boolean);
+            const config = paths.find(p => ['lean-toolchain', 'lakefile.lean', 'lake-manifest.json'].includes(p));
+            const modules = paths.filter(p => p.startsWith('Mathlib/') && p.endsWith('.lean'));
+
+            // Skip checkout when the paths suffice.
+            if (files.length >= 300) { // GitHub caps the list at 300 files.
+              core.setOutput('prediction', 'pr-large (300 or more changed files)');
+            } else if (config) {
+              core.setOutput('prediction', `pr-large (${config} changed)`);
+            } else if (!modules.length) {
+              core.setOutput('prediction', 'pr (0 Mathlib modules)');
+            } else {
+              core.setOutput('modules', modules);
+            }
+
+      - name: Check out PR sources
+        id: checkout
+        if: steps.changes.outcome == 'success' && steps.changes.outputs.modules != ''
+        continue-on-error: true
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.pr_branch_ref }}
+          path: pr-branch
+          persist-credentials: false
+          allow-unsafe-pr-checkout: true # Read the sources as text only.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Mathlib.lean
+            /Mathlib/
+
+      - name: Count affected modules
+        if: >-
+          steps.changes.outcome == 'success' &&
+          (steps.changes.outputs.prediction != '' || steps.checkout.outcome == 'success')
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          MODULES: ${{ steps.changes.outputs.modules }}
+          PREDICTION: ${{ steps.changes.outputs.prediction }}
+        with:
+          script: |
+            let prediction = process.env.PREDICTION;
+            if (!prediction) {
+              const fs = require('node:fs');
+              const importers = new Map();
+              const imports = /^[ \t]*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(Mathlib\.\S+)/gm;
+              function scan(path) {
+                const file = 'pr-branch/' + path;
+                const stat = fs.lstatSync(file); // Don't follow symlinks in PRs.
+                if (stat.isDirectory()) {
+                  for (const name of fs.readdirSync(file)) scan(path + '/' + name);
+                } else if (stat.isFile() && path.endsWith('.lean')) {
+                  // Stop at the first doc comment to skip example imports.
+                  const header = fs.readFileSync(file, 'utf8').split(/\/-[!-]/, 1)[0];
+                  for (const [, dep] of header.matchAll(imports)) {
+                    const source = dep.replaceAll('.', '/') + '.lean';
+                    if (!importers.has(source)) importers.set(source, []);
+                    importers.get(source).push(path);
+                  }
+                }
+              }
+              try {
+                scan('Mathlib.lean');
+                scan('Mathlib');
+              } catch {
+                // File errors can contain PR-controlled paths.
+                core.info('Could not read Mathlib sources. Skipping prediction.');
+                return;
+              }
+
+              // Set iteration also visits modules added during the loop.
+              const seen = new Set(JSON.parse(process.env.MODULES));
+              for (const path of seen) {
+                for (const importer of importers.get(path) ?? []) seen.add(importer);
+              }
+              const runner = seen.size >= 2000 ? 'pr-large' : 'pr';
+              prediction = `${runner} (${seen.size} Mathlib modules)`;
+            }
+            core.info(`Predicted runner: ${prediction}`);
+
   build:
     name: Build
     runs-on: ${{ inputs.runs_on }}
@@ -101,7 +205,7 @@ jobs:
       # and deletes the variable after the revert merges.
       - name: Validate lake-manifest.json
         if: github.repository == 'leanprover-community/mathlib4'
-        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@b712eb80b9da9eebe2397203f842edfdecf72260
+        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@148e84f892c32013c02434978daefa3c84c769d8
         with:
           ref: ${{ inputs.pr_branch_ref }}
           strict: ${{ github.ref_name == 'staging' || github.ref_name == 'trying' }}
@@ -708,7 +812,7 @@ jobs:
       - name: Generate Batteries status token
         if: steps.adaptation.outputs.batteries-pr != ''
         id: token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ secrets.BATTERIES_STATUS_APP_ID }}
           private-key: ${{ secrets.BATTERIES_STATUS_PRIVATE_KEY }}
@@ -795,7 +899,7 @@ jobs:
 
       - &configure_lean_for_cache
         name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false # Don't run `lake build`, `lake test`, or `lake lint` automatically.
           use-github-cache: false
@@ -985,7 +1089,7 @@ jobs:
           head-sha: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false # Don't run `lake build`, `lake test`, or `lake lint` automatically.
           use-github-cache: false
@@ -1109,16 +1213,12 @@ jobs:
         # the cached oleans in a dependency context. The path dependency shares mathlib's
         # `.lake/build`, so Mathlib's oleans are already in place from the steps above;
         # the dependencies' oleans are fetched into `DownstreamTest/.lake/packages/`.
+        # The script comes from `workflow-actions/`, so it matches this workflow also on a fork
+        # PR branch.
         if: steps.verify_cache.outputs.key_space_changed != 'true'
         env:
           REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-        run: |
-          cd DownstreamTest
-          cp ../lean-toolchain .
-          # Skip mathlib's `post_update` hook, so that the `cache get` below is the one tested.
-          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-          lake exe cache --repo="${REPO}" get
-          lake build --no-build Mathlib
+        run: bash workflow-actions/Cache/test/downstream.sh full --repo="${REPO}"
 
       - name: check declarations in db files
         run: |
@@ -1327,7 +1427,7 @@ jobs:
           contains(steps.PR.outputs.pr_labels, 'auto-merge-after-CI') &&
           steps.get-label-actor.outputs.actor_type == 'User'
         name: check team membership
-        uses: tspascoal/get-user-teams-membership@b2546c5affc730fd8e3d8483ae9ad3621938c2f9 # v4.0.2
+        uses: tspascoal/get-user-teams-membership@239f45b779d25e70c2e669134c6ed90826f008a1 # v4.0.3
         id: actorTeams
         with:
           organization: leanprover-community # optional. Default value ${{ github.repository_owner }}

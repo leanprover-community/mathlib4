@@ -9,6 +9,9 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Data.ENat.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Combinations
 
 Combinations in a type are finite subsets of given cardinality.
@@ -25,9 +28,11 @@ Combinations in a type are finite subsets of given cardinality.
 
 variable (α : Type*)
 
-/-- The type of combinations of `n` elements of a type `α`.
+/--
+The type of combinations of `n` elements of a type `α`.
 
-See also `Finset.powersetCard`. -/
+See also `Finset.powersetCard`.
+-/
 def Set.powersetCard (n : ℕ) := {s : Finset α | s.card = n}
 
 variable {α} {n : ℕ}
