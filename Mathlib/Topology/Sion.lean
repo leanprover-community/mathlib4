@@ -481,7 +481,8 @@ public theorem exists_saddlePointOn :
   refine le_trans ?_ (iSup₂_le_iff.mpr hb')
   rw [minimax' ne_X cX kX hfy hfy' cY hfx hfx']
 
-@[deprecated (since := "2026-11-23")] alias exists_saddlePointOn' := Sion.exists_saddlePointOn
+@[deprecated (since := "2026-11-23")]
+public alias exists_saddlePointOn' := Sion.exists_saddlePointOn
 
 end CompleteLinearOrder
 

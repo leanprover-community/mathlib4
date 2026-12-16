@@ -278,8 +278,18 @@ lemma IsCadlag.div [Div Y] [ContinuousDiv Y] (hf : IsCadlag f) (hg : IsCadlag g)
     IsCadlag (f / g) :=
   hf.continuous_comp₂ hg continuous_div'
 
-@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCadlag.sub]
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.sub]
+alias IsCaglad.div' := IsCaglad.div
+
+@[to_dual existing, deprecated (since := "2026-11-23"), to_additive existing _root_.IsCadlag.sub]
 alias IsCadlag.div' := IsCadlag.div
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.fun_sub]
+alias IsCaglad.fun_div' := IsCaglad.fun_div
+
+@[to_dual existing, deprecated (since := "2026-11-23"),
+  to_additive existing _root_.IsCadlag.fun_sub]
+alias IsCadlag.fun_div' := IsCadlag.fun_div
 
 @[to_fun (attr := to_dual (attr := to_additive))]
 lemma IsCadlag.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul R Y] (c : R)
