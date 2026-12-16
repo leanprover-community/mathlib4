@@ -84,8 +84,7 @@ instance OneHom.instCommMonoid [One M] [CommMonoid N] : CommMonoid (OneHom M N) 
 /-- `(M →* N)` is a `CommMonoid` if `N` is commutative. -/
 @[to_additive /-- `(M →+ N)` is an `AddCommMonoid` if `N` is commutative. -/]
 instance MonoidHom.instCommMonoid [MulOneClass M] [CommMonoid N] : CommMonoid (M →* N) :=
-  fast_instance%
-    FunLike.commMonoid
+  fast_instance% FunLike.commMonoid
 
 @[to_additive]
 instance OneHom.instZPow [One M] [Group N] : Pow (OneHom M N) ℤ where
@@ -135,8 +134,7 @@ instance OneHom.instCommGroup [One M] [CommGroup N] : CommGroup (OneHom M N) :=
 @[to_additive /-- If `G` is an additive commutative group, then `M →+ G` is an additive commutative
       group too. -/]
 instance MonoidHom.instCommGroup [MulOneClass M] [CommGroup N] : CommGroup (M →* N) :=
-  fast_instance%
-    FunLike.commGroup
+  fast_instance% FunLike.commGroup
 
 @[to_additive]
 instance [One M] [MulOneClass N] [IsLeftCancelMul N] : IsLeftCancelMul (OneHom M N) :=
