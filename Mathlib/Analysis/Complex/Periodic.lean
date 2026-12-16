@@ -10,6 +10,9 @@ public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
 
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Periodic holomorphic functions
 

@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves on the Alexandrov topology of a preorder
 

@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Jacobson radical
 

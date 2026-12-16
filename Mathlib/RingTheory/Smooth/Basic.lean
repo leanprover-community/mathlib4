@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth morphisms
 
@@ -28,21 +31,21 @@ localization at an element.
 
 ## Main results
 
-- `Algebra.FormallySmooth`: The class of formally smooth algebras.
-- `Algebra.formallySmooth_iff` :
+* `Algebra.FormallySmooth`: The class of formally smooth algebras.
+* `Algebra.formallySmooth_iff` :
   Formally smooth iff `Ω[A⁄R]` is `A`-projective and `H¹(L_{A/R}) = 0`.
-- `Algebra.FormallySmooth.lift`: If `A` is formally smooth and `I` is nilpotent,
+* `Algebra.FormallySmooth.lift`: If `A` is formally smooth and `I` is nilpotent,
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B`.
-- `Algebra.FormallySmooth.iff_comp_surjective`: `A` is formally smooth iff
+* `Algebra.FormallySmooth.iff_comp_surjective`: `A` is formally smooth iff
   any map `A →ₐ[R] B ⧸ I` lifts to `A →ₐ[R] B` for any square zero `I`.
 
 Suppose `P` is a formally smooth `R` algebra that surjects onto `A` with kernel `I`, then
 
-- `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
+* `Algebra.FormallySmooth.iff_split_surjection`: `A` is formally smooth iff
   the algebra map `P ⧸ I² →ₐ[R] A` has an `R`-algebra section.
-- `Algebra.Extension.equivH1CotangentOfFormallySmooth`:
+* `Algebra.Extension.equivH1CotangentOfFormallySmooth`:
   `H¹(L_{A/R})` is isomorphic to `ker(I/I² → A ⊗[P] Ω[P⁄R])`.
-- `Algebra.FormallySmooth.iff_split_injection`: `A` is formally smooth iff
+* `Algebra.FormallySmooth.iff_split_injection`: `A` is formally smooth iff
   the `P`-linear map `I/I² → A ⊗[P] Ω[P⁄R]` is split injective.
 -/
 
@@ -98,7 +101,7 @@ lemma FormallySmooth.comp_surjective [FormallySmooth R A] (I : Ideal B) (hI : I 
   let l : P.Ring ⧸ (RingHom.ker (algebraMap P.Ring A)) ^ 2 →ₐ[R] B :=
     Ideal.Quotient.liftₐ _ (aeval (σ ∘ f)) <|
       have : RingHom.ker (algebraMap P.Ring A) ≤ I.comap (aeval (σ ∘ f)).toRingHom := fun x hx ↦ by
-        simp_all [← Ideal.Quotient.eq_zero_iff_mem (I := I), -map_aeval]
+        simp_all [← Ideal.Quotient.eq_zero_iff_mem (I := I)]
       show RingHom.ker _ ^ 2 ≤ RingHom.ker _ from
         (Ideal.pow_right_mono this 2).trans ((Ideal.le_comap_pow _ _).trans_eq (hI ▸ rfl))
   have : f.comp (IsScalarTower.toAlgHom R P.Ring A).kerSquareLift =

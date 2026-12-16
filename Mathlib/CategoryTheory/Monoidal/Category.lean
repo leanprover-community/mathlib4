@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 public import Mathlib.CategoryTheory.Products.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoidal categories
 
@@ -70,8 +73,8 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 ## References
 
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
-  http://www-math.mit.edu/~etingof/egnobookfinal.pdf
-* <https://stacks.math.columbia.edu/tag/0FFK>.
+  {url}`http://www-math.mit.edu/~etingof/egnobookfinal.pdf`
+* {url}`https://stacks.math.columbia.edu/tag/0FFK`.
 -/
 
 @[expose] public section

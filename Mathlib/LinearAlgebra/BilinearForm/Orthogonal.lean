@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bilinear form
 
@@ -20,13 +23,13 @@ the notation `B x y` to refer to the function field, i.e. `B x y = B.bilin x y`.
 
 In this file we use the following type variables:
 
-- `M`, `M'`, ... are modules over the commutative semiring `R`,
-- `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
-- `V`, ... is a vector space over the field `K`.
+* `M`, `M'`, ... are modules over the commutative semiring `R`,
+* `M₁`, `M₁'`, ... are modules over the commutative ring `R₁`,
+* `V`, ... is a vector space over the field `K`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Bilinear_form>
+* {url}`https://en.wikipedia.org/wiki/Bilinear_form`
 
 ## Tags
 

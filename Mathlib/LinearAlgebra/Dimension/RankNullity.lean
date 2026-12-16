@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The rank nullity theorem
 

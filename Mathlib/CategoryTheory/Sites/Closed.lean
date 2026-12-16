@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.Order.Closure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed sieves
 
@@ -42,7 +45,7 @@ closed sieve, closure, Grothendieck topology
 
 ## References
 
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
@@ -166,7 +169,8 @@ def Functor.closedSieves : Subfunctor (Functor.sieves C) where
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The presheaf of `J`-closed sieves is a `J`-sheaf.
-The proof of this is adapted from [MM92], Chapter III, Section 7, Lemma 1.
+The proof of this is adapted from {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III,
+Section 7, Lemma 1.
 -/
 theorem classifier_isSheaf : Presieve.IsSheaf J₁ (Functor.closedSieves J₁).toFunctor := by
   intro X S hS

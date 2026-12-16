@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lp space
 

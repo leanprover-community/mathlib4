@@ -868,7 +868,7 @@ theorem _root_.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul G β] (c
     AEStronglyMeasurable (fun x => c • f x) μ ↔ AEStronglyMeasurable f μ :=
   ⟨fun h => by simpa only [inv_smul_smul] using h.fun_const_smul c⁻¹, fun h => h.const_smul c⟩
 
-/-- Multiplying by an a.e. strongly measurable scalar *function* with values in a group preserves
+/-- Multiplying by an a.e. strongly measurable scalar _function_ with values in a group preserves
 a.e. strong measurability. This is the varying-scalar analogue of
 `aestronglyMeasurable_const_smul_iff`. -/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff]
@@ -890,7 +890,7 @@ theorem _root_.aestronglyMeasurable_const_smul_iff₀ [ContinuousConstSMul G₀ 
     AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   (IsUnit.mk0 _ hc).aestronglyMeasurable_const_smul_iff
 
-/-- Multiplying by an almost-everywhere nonzero scalar *function* preserves a.e. strong
+/-- Multiplying by an almost-everywhere nonzero scalar _function_ preserves a.e. strong
 measurability. This is the varying-scalar analogue of `aestronglyMeasurable_const_smul_iff₀`. -/
 @[to_fun _root_.aestronglyMeasurable_fun_smul_iff₀]
 theorem _root_.aestronglyMeasurable_smul_iff₀ [TopologicalSpace G₀] [ContinuousInv₀ G₀]

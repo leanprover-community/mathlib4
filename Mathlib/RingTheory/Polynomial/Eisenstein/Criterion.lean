@@ -8,9 +8,12 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The Eisenstein criterion
 
-- `Polynomial.generalizedEisenstein` :
+* `Polynomial.generalizedEisenstein` :
   Let `R` be an integral domain
   and let `K` an `R`-algebra which is a field
   Let `q : R[X]` be a monic polynomial which is prime in `K[X]`.

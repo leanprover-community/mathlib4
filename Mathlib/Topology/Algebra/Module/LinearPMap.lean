@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partially defined linear operators over topological vector spaces
 
@@ -35,7 +38,7 @@ underlying spaces are normed.
 
 ## References
 
-* [J. Weidmann, *Linear Operators in Hilbert Spaces*][weidmann_linear]
+* {cite "weidmann_linear"}[J. Weidmann, _Linear Operators in Hilbert Spaces_]
 
 ## Tags
 

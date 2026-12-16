@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.PropInstances
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of sets
 
@@ -30,11 +33,11 @@ Lean.
 
 Notation used here:
 
--  `f : α → β` is a function,
+*  `f : α → β` is a function,
 
--  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
+*  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
 
--  `t : Set β` is a subset of `β`.
+*  `t : Set β` is a subset of `β`.
 
 Definitions in the file:
 

@@ -24,7 +24,7 @@ All orderings are preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, T.Y. Lam][lam_1984]
+- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
 -/
 
 @[expose] public section
@@ -207,7 +207,7 @@ theorem copy_eq (P : RingPreordering R) (S : Set R) (hS : S = P) : P.copy S hS =
 end copy
 
 /-!
-#### Support
+## Support
 -/
 
 section supportAddSubgroup

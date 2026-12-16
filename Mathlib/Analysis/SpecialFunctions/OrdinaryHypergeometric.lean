@@ -25,9 +25,9 @@ as well as showing that terms of the series are zero if any of the `(a b c : �
 large non-positive integers, rendering the series finite. In this file "sufficiently large" means
 that `-n < a` for the `n`-th term, and similarly for `b` and `c`.
 
-- `ordinaryHypergeometricSeries` is the `FormalMultilinearSeries` given above for some `(a b c : 𝕂)`
-- `ordinaryHypergeometric` is the sum of the series for some `(x : 𝔸)`
-- `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int` shows that the `n`-th term of the series is
+* `ordinaryHypergeometricSeries` is the `FormalMultilinearSeries` given above for some `(a b c : 𝕂)`
+* `ordinaryHypergeometric` is the sum of the series for some `(x : 𝔸)`
+* `ordinaryHypergeometricSeries_eq_zero_of_nonpos_int` shows that the `n`-th term of the series is
   zero if any of the parameters are sufficiently large non-positive integers
 
 ## `[RCLike 𝕂]`

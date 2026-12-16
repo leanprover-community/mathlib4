@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 /-! # Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.
-A *divided power* structure on `I` is the datum of operations `a n ↦ dpow a n`
+A _divided power_ structure on `I` is the datum of operations `a n ↦ dpow a n`
 satisfying relations that model the intuitive formula `dpow n a = a ^ n / n !` and
 collected by the structure `DividedPowers`. The list of axioms is embedded in the structure:
 To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, extended by 0.
@@ -45,12 +45,12 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 * [P. Berthelot (1974), *Cohomologie cristalline des schémas de
   caractéristique $p$ > 0*][Berthelot-1974]
-* [P. Berthelot and A. Ogus (1978), *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
+* [P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_][BerthelotOgus-1978]
 
-* [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
-* [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
+* [N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_][Roby-1963]
+* [N. Roby (1965), _Les algèbres à puissances dividées_][Roby-1965]
 
 ## Discussion
 

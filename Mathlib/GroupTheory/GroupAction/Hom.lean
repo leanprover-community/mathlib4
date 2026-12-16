@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Notation.Prod
 public import Mathlib.Algebra.Regular.SMul
 public import Mathlib.Algebra.Ring.Action.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivariant homomorphisms
 
@@ -40,7 +43,7 @@ The above types have corresponding classes:
 ## Notation
 
 We introduce the following notation to code equivariant maps
-(the subscript index `ₑ` is for *equivariant*) :
+(the subscript index `ₑ` is for _equivariant_) :
 * `X →ₑ[φ] Y` is `MulActionHom φ X Y` and `AddActionHom φ X Y`
 * `A →ₑ+[φ] B` is `DistribMulActionHom φ A B`.
 * `R →ₑ+*[φ] S` is `MulSemiringActionHom φ R S`.

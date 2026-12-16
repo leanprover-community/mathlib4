@@ -34,26 +34,26 @@ the last section, various properties of matrices are explored.
 
 ## Main definitions
 
-- `EuclideanSpace 𝕜 n`: defined to be `PiLp 2 (n → 𝕜)` for any `Fintype n`, i.e., the space
+* `EuclideanSpace 𝕜 n`: defined to be `PiLp 2 (n → 𝕜)` for any `Fintype n`, i.e., the space
   from functions to `n` to `𝕜` with the `L²` norm. We register several instances on it (notably
   that it is a finite-dimensional inner product space), and provide a `!ₚ[]` notation (for numeric
   subscripts like `₂`) for the case when the indexing type is `Fin n`.
 
-- `OrthonormalBasis 𝕜 ι`: defined to be an isometry to Euclidean space from a given
+* `OrthonormalBasis 𝕜 ι`: defined to be an isometry to Euclidean space from a given
   finite-dimensional inner product space, `E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι`.
 
-- `Basis.toOrthonormalBasis`: constructs an `OrthonormalBasis` for a finite-dimensional
+* `Basis.toOrthonormalBasis`: constructs an `OrthonormalBasis` for a finite-dimensional
   Euclidean space from a `Basis` which is `Orthonormal`.
 
-- `Orthonormal.exists_orthonormalBasis_extension`: provides an existential result of an
+* `Orthonormal.exists_orthonormalBasis_extension`: provides an existential result of an
   `OrthonormalBasis` extending a given orthonormal set
 
-- `exists_orthonormalBasis`: provides an orthonormal basis on a finite-dimensional vector space
+* `exists_orthonormalBasis`: provides an orthonormal basis on a finite-dimensional vector space
 
-- `stdOrthonormalBasis`: provides an arbitrarily-chosen `OrthonormalBasis` of a given
+* `stdOrthonormalBasis`: provides an arbitrarily-chosen `OrthonormalBasis` of a given
   finite-dimensional inner product space
 
-- `orthonormalBasisSingleton`: an orthonormal basis formed by a single unit vector in a
+* `orthonormalBasisSingleton`: an orthonormal basis formed by a single unit vector in a
   one-dimensional inner product space.
 
 For consequences in infinite dimension (Hilbert bases, etc.), see the file

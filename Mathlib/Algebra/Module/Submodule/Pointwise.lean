@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.Algebra.Order.Group.Action
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Pointwise instances on `Submodule`s
 
 This file provides:
@@ -248,6 +251,10 @@ instance pointwiseCentralScalar [DistribMulAction αᵐᵒᵖ M] [SMulCommClass 
     [IsCentralScalar α M] : IsCentralScalar α (Submodule R M) :=
   ⟨fun _a S => (congr_arg fun f : Module.End R M => S.map f) <| LinearMap.ext <| op_smul_eq_smul _⟩
 
+instance {β : Type*} [Monoid β] [DistribMulAction β M] [SMulCommClass β R M] [SMul α β]
+    [IsScalarTower α β M] : IsScalarTower α β (Submodule R M) where
+  smul_assoc _ _ _ := SetLike.coe_injective <| by simp
+
 @[simp]
 theorem smul_le_self_of_tower {α : Type*} [Monoid α] [SMul α R] [DistribMulAction α M]
     [SMulCommClass α R M] [IsScalarTower α R M] (a : α) (S : Submodule R M) : a • S ≤ S := by
@@ -301,19 +308,19 @@ For arbitrary monoids `S` acting distributively on `M`, there is an induction pr
 To prove `P` holds for all `s • N`, it is enough
 to prove:
 
-- for all `r ∈ s` and `n ∈ N`, `P (r • n)`;
-- for all `r` and `m ∈ s • N`, `P (r • n)`;
-- for all `m₁, m₂`, `P m₁` and `P m₂` implies `P (m₁ + m₂)`;
-- `P 0`.
+* for all `r ∈ s` and `n ∈ N`, `P (r • n)`;
+* for all `r` and `m ∈ s • N`, `P (r • n)`;
+* for all `m₁, m₂`, `P m₁` and `P m₂` implies `P (m₁ + m₂)`;
+* `P 0`.
 
 To invoke this induction principle, use `induction x, hx using Submodule.set_smul_inductionOn` where
 `x : M` and `hx : x ∈ s • N`
 
 #### Notes
 
-- If we assume the addition on subsets of `R` is the `⊔` and subtraction `⊓` i.e. use `SetSemiring`,
+* If we assume the addition on subsets of `R` is the `⊔` and subtraction `⊓` i.e. use `SetSemiring`,
   then this action actually gives a module structure on submodules of `M` over subsets of `R`.
-- If we generalize so that `r • N` makes sense for all `r : S`, then `Submodule.singleton_set_smul`
+* If we generalize so that `r • N` makes sense for all `r : S`, then `Submodule.singleton_set_smul`
   and `Submodule.singleton_set_smul` can be generalized as well.
 -/
 
@@ -388,10 +395,10 @@ variable {s N} in
 Induction principle for set acting on submodules. To prove `P` holds for all `s • N`, it is enough
 to prove:
 
-- for all `r ∈ s` and `n ∈ N`, `P (r • n)`;
-- for all `r` and `m ∈ s • N`, `P (r • n)`;
-- for all `m₁, m₂`, `P m₁` and `P m₂` implies `P (m₁ + m₂)`;
-- `P 0`.
+* for all `r ∈ s` and `n ∈ N`, `P (r • n)`;
+* for all `r` and `m ∈ s • N`, `P (r • n)`;
+* for all `m₁, m₂`, `P m₁` and `P m₂` implies `P (m₁ + m₂)`;
+* `P 0`.
 
 To invoke this induction principle, use `induction x, hx using Submodule.set_smul_inductionOn` where
 `x : M` and `hx : x ∈ s • N`

@@ -11,20 +11,23 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sum and product in a topological monoid
 
 This file defines infinite products and sums for (possibly infinite) indexed families of elements
 in a commutative topological monoid (resp. add monoid).
 
-To handle convergence questions we use the formalism of *summation filters* (defined in the
+To handle convergence questions we use the formalism of _summation filters_ (defined in the
 file `Mathlib/Topology/Algebra/InfiniteSum/SummationFilter.lean`). These are filters on the finite
-subsets of a given type, and we define a function to be *summable* for a summation filter `L` if
+subsets of a given type, and we define a function to be _summable_ for a summation filter `L` if
 its partial sums over finite subsets tend to a limit along `L` (and similarly for products).
 
 This simultaneously generalizes several different kinds of summation: for instance,
-*unconditional summation* (which makes sense for any index type) where we take the limit with
-respect to the `atTop` filter; but also *conditional summation* for functions on `ℕ`, where the
+_unconditional summation_ (which makes sense for any index type) where we take the limit with
+respect to the `atTop` filter; but also _conditional summation_ for functions on `ℕ`, where the
 limit is over the partial sums `∑ i ∈ range n, f i` as `n → ∞` (so there exist
 conditionally-summable sequences which are not unconditionally summable).
 
@@ -47,7 +50,7 @@ rather than in `ℝ`.
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966], Chapter 3 §5 (Infinite sums in commutative
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter 3 §5 (Infinite sums in commutative
   groups)
 -/
 
@@ -99,7 +102,7 @@ This is based on Mario Carneiro's
 
 In particular, the function `ℕ → ℝ` sending `n` to `(-1) ^ n / (n + 1)` does not have a
 sum for this definition, although it is summable for the `conditional` summation filter that
-takes limits of sums over `n ∈ {0, ..., X}` as `X → ∞`. However, a series which is *absolutely*
+takes limits of sums over `n ∈ {0, ..., X}` as `X → ∞`. However, a series which is _absolutely_
 convergent with respect to the conditional summation filter is in fact unconditionally summable.
 
 For the definition and many statements, `α` does not need to be a topological additive monoid,
@@ -182,12 +185,12 @@ lemma multipliable_bot (hL : ¬L.NeBot) (f : β → α) :
 /-- If the summation filter is the trivial filter `⊥`, then the topological product is equal to the
 finite product (which is taken to be 1 if the multiplicative support of `f` is infinite).
 
-Note that in this case `HasProd f a` is satisfied for *every* element `a` of the target, so the
+Note that in this case `HasProd f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tprod` is a question of conventions. -/
 @[to_additive /-- If the summation filter is the trivial filter `⊥`, then the topological sum is
 equal to the finite sum (which is taken to be 1 if the support of `f` is infinite).
 
-Note that in this case `HasSum f a` is satisfied for *every* element `a` of the target, so the
+Note that in this case `HasSum f a` is satisfied for _every_ element `a` of the target, so the
 value assigned to the `tsum` is a question of conventions. -/]
 lemma tprod_bot (hL : ¬L.NeBot) (f : β → α) : ∏'[L] b, f b = ∏ᶠ b, f b := by
   simp only [tprod_def, dite_eq_left (multipliable_bot hL f)]

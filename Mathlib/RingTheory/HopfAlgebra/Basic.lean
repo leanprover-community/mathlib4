@@ -41,7 +41,7 @@ so we could deduce the facts here from an equivalence `HopfAlgCat R ≌ Hopf (Mo
 ## References
 
 * <https://en.wikipedia.org/wiki/Hopf_algebra>
-* [C. Kassel, *Quantum Groups* (§III.3)][Kassel1995]
+* [C. Kassel, _Quantum Groups_ (§III.3)][Kassel1995]
 -/
 
 public section

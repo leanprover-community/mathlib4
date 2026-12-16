@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Pi
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Trace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weight spaces of Lie modules of nilpotent Lie algebras
 
@@ -38,7 +41,7 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7--9*][bourbaki1975b]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
 
 ## Tags
 

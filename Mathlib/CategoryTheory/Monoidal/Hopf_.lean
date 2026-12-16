@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monoidal.Bimon_
 
 import Mathlib.CategoryTheory.Monoidal.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of Hopf monoids in a braided monoidal category.
 

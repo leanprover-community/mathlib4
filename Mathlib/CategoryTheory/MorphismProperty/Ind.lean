@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.Ind
 import Mathlib.CategoryTheory.Comma.LocallySmall
 import Mathlib.CategoryTheory.Limits.Preserves.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ind and pro-properties
 
@@ -51,10 +54,10 @@ Let `P` be a property of morphisms. `P.ind` is satisfied for `f : X ⟶ Y`
 if there exists a family of natural maps `tᵢ : X ⟶ Yᵢ` and `sᵢ : Yᵢ ⟶ Y` indexed by `J`
 such that
 
-- `J` is filtered
-- `Y ≅ colim Yᵢ` via `{sᵢ}ᵢ`
-- `tᵢ` satisfies `P` for all `i`
-- `f = tᵢ ≫ sᵢ` for all `i`.
+* `J` is filtered
+* `Y ≅ colim Yᵢ` via `{sᵢ}ᵢ`
+* `tᵢ` satisfies `P` for all `i`
+* `f = tᵢ ≫ sᵢ` for all `i`.
 
 See `CategoryTheory.MorphismProperty.ind_iff_ind_under_mk` for an equivalent characterization
 in terms of `Y` as an object of `Under X`.
@@ -159,7 +162,7 @@ A property of morphisms `P` is said to pre-ind-spread if `P`-morphisms out of fi
 descend to a finite level. More precisely, let `Dᵢ` be a filtered family of objects.
 Then:
 
-- If `f : colim Dᵢ ⟶ T` satisfies `P`, there exists an index `j` and a pushout square
+* If `f : colim Dᵢ ⟶ T` satisfies `P`, there exists an index `j` and a pushout square
   ```
     Dⱼ ----f'---> T'
     |             |

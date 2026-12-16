@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousMap.Algebra
 
 import Mathlib.CategoryTheory.Category.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous representations
 

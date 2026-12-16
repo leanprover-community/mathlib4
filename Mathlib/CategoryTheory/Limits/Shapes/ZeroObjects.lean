@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Zero objects
 
@@ -16,7 +19,7 @@ see `CategoryTheory.Limits.Shapes.ZeroMorphisms`.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
@@ -38,7 +41,7 @@ namespace Limits
 
 to_dual_name_hint To From
 
-/-- An object `X` in a category is a *zero object* if for every object `Y`
+/-- An object `X` in a category is a _zero object_ if for every object `Y`
 there is a unique morphism `to : X → Y` and a unique morphism `from : Y → X`.
 
 This is a characteristic predicate for `HasZeroObject`. -/

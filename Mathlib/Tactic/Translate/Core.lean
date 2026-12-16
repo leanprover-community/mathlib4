@@ -94,15 +94,15 @@ syntax bracketedOption := "(" attrOption <|> reorderOption <|>
 
 /-- A hint about the translated declaration
 
-- `existing` indicates that the translated form of the declaration is a pre-existing declaration.
+* `existing` indicates that the translated form of the declaration is a pre-existing declaration.
   This is useful when the value cannot be translated, either because of a limitation in the
   translation heuristics, or because the value/proof is genuinely different.
 
-- `self` indicates that the declaration translates to itself, up to some reordering of arguments.
+* `self` indicates that the declaration translates to itself, up to some reordering of arguments.
   If no arguments are reordered then the attribute is redundant, which the `translate.redundant`
   linter will warn about.
 
-- `none` indicates that the translated declaration should not get a user-facing name,
+* `none` indicates that the translated declaration should not get a user-facing name,
   instead being named like an auxiliary declaration. This is particularly useful for `to_dual` when
   using the `reassoc` attribute, because the dual of a right associated term is left associated,
   but we only want user-facing lemmas with right associated terms.
@@ -468,9 +468,9 @@ where
 /-- Translate the declaration `src` and recursively all declarations `rootSrc._proof_i`
 occurring in `src` using the `translations` dictionary.
 
-- `rootSrc` is the declaration that got the translation attribute and `rootTgt` is its target.
-- `src` is assumed to have a value available in the environment.
-- `reorder` and `rename` are only used for the translation of `src`.
+* `rootSrc` is the declaration that got the translation attribute and `rootTgt` is its target.
+* `src` is assumed to have a value available in the environment.
+* `reorder` and `rename` are only used for the translation of `src`.
 -/
 partial def transformDeclRec (t : TranslateData) (cfg : Config) (rootSrc rootTgt src : Name)
     (reorder : ArgReorder := {}) (rename : NameMap Name := {}) : CoreM Unit := do
@@ -881,9 +881,9 @@ def translateAttribute (t : TranslateData) (attr : Attribute) : CoreM Attribute 
   | _ => return attr
 
 /-- Elaboration of the configuration options for a translation attribute. It is assumed that
-- `stx[0]` is the attribute (e.g. `to_additive`)
-- `stx[1]` is the optional tracing `?`
-- `stx[2]` is the remaining `attrArgs`
+* `stx[0]` is the attribute (e.g. `to_additive`)
+* `stx[1]` is the optional tracing `?`
+* `stx[2]` is the remaining `attrArgs`
 
 TODO: Currently, we don't deduce any `dont_translate` arguments based on the type of `declName`.
 In the future we would like that the presence of `MonoidAlgebra k G` will automatically

@@ -14,10 +14,13 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Laurent Series
 
-In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an *arbitrary*
+In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an _arbitrary_
 type with a zero. They are denoted `R⸨X⸩`.
 
 ## Main Definitions

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Topology.Algebra.Group.ContinuousInv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on topological groups
 

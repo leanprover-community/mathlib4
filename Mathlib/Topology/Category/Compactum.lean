@@ -8,32 +8,35 @@ module
 public import Mathlib.CategoryTheory.Monad.Types
 public import Mathlib.Topology.Category.Profinite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compacta and Compact Hausdorff Spaces
 
-Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+Recall that, given a monad `M` on `Type*`, an _algebra_ for `M` consists of the following data:
 
-- A type `X : Type*`
-- A "structure" map `M X → X`.
+* A type `X : Type*`
+* A "structure" map `M X → X`.
 
 This data must also satisfy a distributivity and unit axiom, and algebras for `M` form a category
 in an evident way.
 
 See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, as well as the
 following link.
-https://ncatlab.org/nlab/show/monad
+{url}`https://ncatlab.org/nlab/show/monad`
 
-This file proves the equivalence between the category of *compact Hausdorff topological spaces*
-and the category of algebras for the *ultrafilter monad*.
+This file proves the equivalence between the category of _compact Hausdorff topological spaces_
+and the category of algebras for the _ultrafilter monad_.
 
 ## Notation
 
 Here are the main objects introduced in this file.
 
-- `Compactum` is the type of compacta, which we define as algebras for the ultrafilter monad.
-- `compactumToCompHaus` is the functor `Compactum ⥤ CompHaus`. Here `CompHaus` is the usual
+* `Compactum` is the type of compacta, which we define as algebras for the ultrafilter monad.
+* `compactumToCompHaus` is the functor `Compactum ⥤ CompHaus`. Here `CompHaus` is the usual
   category of compact Hausdorff spaces.
-- `compactumToCompHaus.isEquivalence` is a term of type `IsEquivalence compactumToCompHaus`.
+* `compactumToCompHaus.isEquivalence` is a term of type `IsEquivalence compactumToCompHaus`.
 
 The proof of this equivalence is a bit technical. But the idea is quite simply that the structure
 map `Ultrafilter X → X` for an algebra `X` of the ultrafilter monad should be considered as the map
@@ -42,9 +45,9 @@ characterization of open sets in terms of ultrafilters.
 
 Any `X : Compactum` is endowed with a coercion to `Type*`, as well as the following instances:
 
-- `TopologicalSpace X`.
-- `CompactSpace X`.
-- `T2Space X`.
+* `TopologicalSpace X`.
+* `CompactSpace X`.
+* `T2Space X`.
 
 Any morphism `f : X ⟶ Y` of is endowed with a coercion to a function `X → Y`, which is shown to
 be continuous in `continuous_of_hom`.
@@ -66,8 +69,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- [E. Manes, *Algebraic theories*][manes1976]
-- https://ncatlab.org/nlab/show/ultrafilter
+* {cite "manes1976"}[E. Manes, _Algebraic theories_]
+* {url}`https://ncatlab.org/nlab/show/ultrafilter`
 -/
 
 @[expose] public section

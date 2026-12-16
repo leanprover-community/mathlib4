@@ -9,6 +9,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The zero and limit cases in the induction for Nöbeling's theorem
 
@@ -19,7 +22,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section

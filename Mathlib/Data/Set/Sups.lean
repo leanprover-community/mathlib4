@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.SupClosed
 public import Mathlib.Order.UpperLower.Closure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set family operations
 
@@ -27,7 +30,7 @@ We define the following notation in scope `SetFamily`:
 
 ## References
 
-[B. Bollobás, *Combinatorics*][bollobas1986]
+{cite "bollobas1986"}[B. Bollobás, _Combinatorics_]
 -/
 
 @[expose] public section

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Extension of continuous linear maps
 
 In this file we provide a way to extend a continuous linear map defined on a dense

@@ -9,13 +9,16 @@ public import Mathlib.Data.Set.Prod
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relations as sets of pairs
 
 This file provides API to regard relations between `α` and `β` as sets of pairs `Set (α × β)`.
 
 This is in particular useful in the study of uniform spaces, which are topological spaces equipped
-with a *uniformity*, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
+with a _uniformity_, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
 relations.
 
 ## Main declarations
@@ -99,7 +102,7 @@ be considered an implementation detail. -/
 scoped notation:50 a:50 " ~[" R "] " b:50 => (a, b) ∈ R
 
 variable (R) in
-/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is *not* a groupoid inverse. -/
+/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is _not_ a groupoid inverse. -/
 def inv (R : SetRel α β) : SetRel β α := Prod.swap ⁻¹' R
 
 @[simp, grind =] lemma mem_inv : b ~[R.inv] a ↔ a ~[R] b := .rfl
@@ -327,7 +330,7 @@ lemma image_eq_biUnion : R.image s = ⋃ x ∈ s, {y | x ~[R] y} := by grind [Se
 lemma preimage_eq_biUnion : R.preimage t = ⋃ y ∈ t, {x | x ~[R] y} := by grind [Set.mem_iUnion]
 
 variable (R t) in
-/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related *only*
+/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related _only_
 to elements of `S`. Other generalization of `Function.preimage`. -/
 def core : Set α := {a | ∀ ⦃b⦄, a ~[R] b → b ∈ t}
 

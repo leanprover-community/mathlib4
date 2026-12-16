@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star rings
 
@@ -36,7 +39,7 @@ open EquivLike
 
 /-! ### Non-unital star ring homomorphisms -/
 
-/-- A *non-unital ⋆-ring homomorphism* is a non-unital ring homomorphism between non-unital
+/-- A _non-unital ⋆-ring homomorphism_ is a non-unital ring homomorphism between non-unital
 non-associative semirings `A` and `B` equipped with a `star` operation, and this homomorphism is
 also `star`-preserving. -/
 structure NonUnitalStarRingHom (A B : Type*) [NonUnitalNonAssocSemiring A]
@@ -103,7 +106,7 @@ instance : NonUnitalRingHomClass (A →⋆ₙ+* B) A B where
 instance : StarHomClass (A →⋆ₙ+* B) A B where
   map_star f := f.map_star'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →⋆ₙ+* B) : A → B := f
 
 initialize_simps_projections NonUnitalStarRingHom (toFun → apply)
@@ -234,7 +237,7 @@ end NonUnitalStarRingHom
 
 /-! ### Star ring equivalences -/
 
-/-- A *⋆-ring* equivalence is an equivalence preserving addition, multiplication, and the star
+/-- A _⋆-ring_ equivalence is an equivalence preserving addition, multiplication, and the star
 operation, which allows for considering both unital and non-unital equivalences with a single
 structure. -/
 structure StarRingEquiv (A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [Star A] [Star B]
@@ -360,10 +363,10 @@ nonrec def symm (e : A ≃⋆+* B) : B ≃⋆+* A :=
 theorem toRingEquiv_symm (e : A ≃⋆+* B) :
     e.symm.toRingEquiv = e.toRingEquiv.symm := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (e : A ≃⋆+* B) : A → B := e
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A ≃⋆+* B) : B → A :=
   e.symm
 

@@ -8,6 +8,9 @@ module
 public meta import Mathlib.Lean.MessageData.Trace
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `#defeq_abuse` tactic and command combinators
 
@@ -80,9 +83,9 @@ tree.
 
 Automatically recurses through structural wrappers, invoking `onTrace` only for
 `.trace` nodes. The `onTrace` callback receives the arguments of `.trace`:
-- the `TraceData` (class name, timing, etc.)
-- the trace node's header message
-- the trace node's child messages
+* the `TraceData` (class name, timing, etc.)
+* the trace node's header message
+* the trace node's child messages
 
 Each call to `onTrace` is expected to produce either a `descend`, in which case the children of the
 trace nodes will be visited, or an `ascend`, in which case they will not. Both may take an argument

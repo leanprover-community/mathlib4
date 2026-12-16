@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Lax
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Modifications between transformations of lax functors
 
