@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sesquilinear maps
 
@@ -28,7 +31,7 @@ basic lemmas about construction and elementary calculations are found there.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings>
+* {url}`https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings`
 
 ## Tags
 

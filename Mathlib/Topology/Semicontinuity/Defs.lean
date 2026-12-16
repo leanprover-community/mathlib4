@@ -9,6 +9,9 @@ public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semicontinuous maps
 
@@ -56,8 +59,8 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Semi-continuity>
-* <https://en.wikipedia.org/wiki/Hemicontinuity>
+* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
+* {url}`https://en.wikipedia.org/wiki/Hemicontinuity`
 -/
 
 @[expose] public section

@@ -846,6 +846,30 @@ lemma ofMatrix_eq_ofMatrixL :
     (ofMatrix : Matrix m n A → CStarMatrix m n A)
       = (ofMatrixL : Matrix m n A → CStarMatrix m n A) := rfl
 
+instance instProperSpace [Fintype m] [Fintype n] [PartialOrder A] [StarOrderedRing A]
+    [ProperSpace A] : ProperSpace (CStarMatrix m n A) :=
+  open scoped Matrix.Norms.Elementwise in
+  let e : CStarMatrix m n A ≃L[ℂ] Matrix m n A := ofMatrixL.symm
+  e.toContinuousLinearMap.lipschitzWith.properSpace e.toHomeomorph.isProperMap
+
 end
 
 end CStarMatrix
+
+namespace Matrix
+
+variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
+
+/-- The unitary group of `n × n` matrices over a proper C⋆-algebra is compact.
+See `Matrix.isCompact_unitary` for the version for `RCLike` (which also covers `ℝ`). -/
+protected lemma isCompact_unitary_of_cstarAlgebra :
+    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
+  let := CStarAlgebra.spectralOrder A
+  let := CStarAlgebra.spectralOrderedRing A
+  CStarMatrix.ofMatrixL.toHomeomorph.isCompact_preimage.mpr <|
+    isCompact_unitary (E := CStarMatrix n n A)
+
+instance instCompactSpaceUnitaryOfCStarAlgebra : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary_of_cstarAlgebra
+
+end Matrix

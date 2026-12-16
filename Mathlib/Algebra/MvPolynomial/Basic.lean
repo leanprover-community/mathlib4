@@ -15,6 +15,9 @@ public import Mathlib.Tactic.Polynomial.Core
 import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 import Mathlib.Algebra.MonoidAlgebra.Support
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate polynomials
 
@@ -25,7 +28,7 @@ with variables from a general type `σ` (which could be infinite).
 
 Let `R` be a commutative ring (or a semiring) and let `σ` be an arbitrary
 type. This file creates the type `MvPolynomial σ R`, which mathematicians
-might denote $R[X_i : i \in σ]$. It is the type of multivariate
+might denote $`R[X_i : i \in σ]`. It is the type of multivariate
 (a.k.a. multivariable) polynomials, with variables
 corresponding to the terms in `σ`, and coefficients in `R`.
 
@@ -119,7 +122,7 @@ theorem algebraMap_apply [Algebra R S₁] (r : R) :
     algebraMap R (MvPolynomial σ S₁) r = C (algebraMap R S₁ r) :=
   rfl
 
-/-- `X n` is the degree `1` monomial $X_n$. -/
+/-- `X n` is the degree `1` monomial $`X_n`. -/
 def X (n : σ) : MvPolynomial σ R :=
   monomial (Finsupp.single n 1) 1
 
@@ -400,7 +403,7 @@ theorem ringHom_ext {A : Type*} [Semiring A] {f g : MvPolynomial σ R →+* A}
     apply MonoidHom.ext_mnat
     exact hX _
 
-/-- See note [partially-applied ext lemmas].
+/-- See {library_note}`partially-applied ext lemmas`.
 
 We set the priority higher than that of `AddMonoidAlgebra.ringHom_ext'`. -/
 @[ext high + 1]
@@ -416,7 +419,7 @@ theorem is_id (f : MvPolynomial σ R →+* MvPolynomial σ R) (hC : f.comp C = C
     (hX : ∀ n : σ, f (X n) = X n) (p : MvPolynomial σ R) : f p = p :=
   hom_eq_hom f (RingHom.id _) hC hX p
 
-/-- See note [partially-applied ext lemmas].
+/-- See {library_note}`partially-applied ext lemmas`.
 
 We set the priority higher than that of `AddMonoidAlgebra.algHom_ext`. -/
 @[ext high + 1]
@@ -428,7 +431,7 @@ theorem algHom_ext' {A B : Type*} [CommSemiring A] [CommSemiring B] [Algebra R A
     (h₂ : ∀ i, f (X i) = g (X i)) : f = g :=
   AlgHom.toRingHom_injective (MvPolynomial.ringHom_ext' congr($(h₁).toRingHom) h₂)
 
-/-- See note [partially-applied ext lemmas].
+/-- See {library_note}`partially-applied ext lemmas`.
 
 We set the priority higher than that of `MvPolynomial.algHom_ext'`. -/
 @[ext high + 2]
@@ -841,7 +844,7 @@ lemma coeffs_zero : coeffs (0 : MvPolynomial σ R) = ∅ :=
 lemma coeffs_one : coeffs (1 : MvPolynomial σ R) ⊆ {1} := by
   classical
     rw [coeffs, Finset.image_subset_iff]
-    simp_all [coeff_one]
+    simp [coeff_one]
 
 @[nontriviality]
 lemma coeffs_eq_empty_of_subsingleton [Subsingleton R] (p : MvPolynomial σ R) : p.coeffs = ∅ := by

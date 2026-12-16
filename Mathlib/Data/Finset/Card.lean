@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Image
 
 import Mathlib.Data.Finset.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of a finite set
 
@@ -149,7 +152,7 @@ distinct. -/
 theorem card_triple_eq_three_iff : #{a, b, c} = 3 ↔ a ≠ b ∧ a ≠ c ∧ b ≠ c := by
   aesop (add simp card_insert_eq_ite)
 
-/-- $\#(s \setminus \{a\}) = \#s - 1$ if $a \in s$. -/
+/-- $`\#(s \setminus \{a\}) = \#s - 1` if $`a \in s`. -/
 @[simp, grind =]
 theorem card_erase_of_mem : a ∈ s → #(s.erase a) = #s - 1 :=
   Multiset.card_erase_of_mem
