@@ -11,6 +11,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The good products span
 
@@ -28,7 +31,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -98,7 +101,6 @@ theorem list_prod_apply {I} (C : Set (I → Bool)) (x : C) (l : List (LocallyCon
   rw [← map_list_prod (FunLike.evalMonoidHom (LocallyConstant _ _) x) l,
     FunLike.evalMonoidHom_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem factors_prod_eq_basis_of_eq {x y : (π C fun x ↦ x ∈ s)} (h : y = x) :
     (factors C s x).prod y = 1 := by
   rw [list_prod_apply (π C (· ∈ s)) y _]

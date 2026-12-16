@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Polynomial.Nilpotent
 
 import Mathlib.Algebra.Polynomial.Eval.Irreducible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials over an irreducible ring
 
@@ -17,7 +20,7 @@ one minimal prime ideal, equivalently, whose spectrum is an irreducible topologi
 
 ## Main results
 
-- `Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical`: a monic polynomial over
+* `Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical`: a monic polynomial over
   an irreducible ring is irreducible if it is irreducible after mapping into an integral domain.
   A generalization to `Polynomial.Monic.irreducible_of_irreducible_map`.
 
@@ -31,7 +34,7 @@ public section
 open AddMonoidAlgebra Polynomial
 
 /-- A polynomial over an irreducible ring `R` is irreducible if it is monic and irreducible after
-mapping into an integral domain `S` (https://math.stackexchange.com/a/4843432/235999).
+mapping into an integral domain `S` ({url}`https://math.stackexchange.com/a/4843432/235999`).
 A generalization to `Polynomial.Monic.irreducible_of_irreducible_map`. -/
 theorem Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical
     {R S : Type*} [CommRing R] [(nilradical R).IsPrime] [CommRing S] [IsDomain S]

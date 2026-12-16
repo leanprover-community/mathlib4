@@ -10,18 +10,21 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of filters on sets
 
-A *filter* on a type `α` is a collection of sets of `α` which contains the whole `α`,
+A _filter_ on a type `α` is a collection of sets of `α` which contains the whole `α`,
 is upwards-closed, and is stable under intersection. They are mostly used to
 abstract two related kinds of ideas:
 
-* *limits*, including finite or infinite limits of sequences, finite or infinite limits of functions
+* _limits_, including finite or infinite limits of sequences, finite or infinite limits of functions
   at a point or at infinity, etc...
-* *things happening eventually*, including things happening for large enough `n : ℕ`, or near enough
+* _things happening eventually_, including things happening for large enough `n : ℕ`, or near enough
   a point `x`, or for close enough pairs of points, or things happening almost everywhere in the
-  sense of measure theory. Dually, filters can also express the idea of *things happening often*:
+  sense of measure theory. Dually, filters can also express the idea of _things happening often_:
   for arbitrarily large `n`, or at a point in any neighborhood of given a point etc...
 
 ## Main definitions
@@ -57,10 +60,10 @@ rather late in this file in order to immediately relate them to the lattice stru
 
 ## References
 
-*  [N. Bourbaki, *General Topology*][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`, which
-we do *not* require. This gives `Filter X` better formal properties, in particular a bottom element
+we do _not_ require. This gives `Filter X` better formal properties, in particular a bottom element
 `⊥` for its lattice structure, at the cost of including the assumption
 `[NeBot f]` in a number of lemmas and definitions.
 -/
@@ -821,8 +824,13 @@ lemma frequently_iff_neBot {l : Filter α} {p : α → Prop} :
     (∃ᶠ x in l, p x) ↔ NeBot (l ⊓ 𝓟 {x | p x}) := by
   rw [neBot_iff, Ne, inf_principal_eq_bot]; rfl
 
+alias ⟨Frequently.neBot', _⟩ := frequently_iff_neBot
+
 lemma frequently_mem_iff_neBot {l : Filter α} {s : Set α} : (∃ᶠ x in l, x ∈ s) ↔ NeBot (l ⊓ 𝓟 s) :=
   frequently_iff_neBot
+
+lemma Frequently.neBot {l : Filter α} {p : α → Prop} (h : ∃ᶠ x in l, p x) : l.NeBot :=
+  h.neBot'.mono inf_le_left
 
 theorem frequently_iff_forall_eventually_exists_and {p : α → Prop} {f : Filter α} :
     (∃ᶠ x in f, p x) ↔ ∀ {q : α → Prop}, (∀ᶠ x in f, q x) → ∃ x, p x ∧ q x :=

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative and additive equivs
 
@@ -387,8 +390,8 @@ section simps
 -- we don't hyperlink the note in the additive version, since that breaks syntax highlighting
 -- in the whole file.
 
-/-- See Note [custom simps projection] -/
-@[to_additive /-- See Note [custom simps projection] -/]
+/-- See {library_note}`custom simps projection` -/
+@[to_additive /-- See {library_note}`custom simps projection` -/]
 def Simps.symm_apply (e : M ≃* N) : N → M :=
   e.symm
 
@@ -416,6 +419,10 @@ theorem trans_apply (e₁ : M ≃* N) (e₂ : N ≃* P) (m : M) : e₁.trans e�
 @[to_additive (attr := simp)]
 theorem symm_trans_apply (e₁ : M ≃* N) (e₂ : N ≃* P) (p : P) :
     (e₁.trans e₂).symm p = e₁.symm (e₂.symm p) := rfl
+
+@[to_additive]
+theorem symm_trans (e₁ : M ≃* N) (e₂ : N ≃* P) :
+    (e₁.trans e₂).symm = e₂.symm.trans e₁.symm := rfl
 
 @[to_additive (attr := simp)]
 theorem symm_trans_self (e : M ≃* N) : e.symm.trans e = refl N :=

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of `Set.range`
 

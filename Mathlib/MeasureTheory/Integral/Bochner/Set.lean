@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 
 import Mathlib.Combinatorics.Enumerative.InclusionExclusion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set integral
 
