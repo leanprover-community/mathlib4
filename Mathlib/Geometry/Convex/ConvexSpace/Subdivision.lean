@@ -115,8 +115,7 @@ lemma homotopyIdSd_hom_naturality (n m : ℕ) :
   by_cases hm : n + 1 = m
   · subst hm
     simp [homotopyIdSd_hom_succ, hSd_naturality]
-  · rw [Homotopy.zero _ _ _ (by simpa), Homotopy.zero _ _ _ (by simpa),
-      comp_zero, zero_comp]
+  · rw [Homotopy.zero _ _ _ hm, Homotopy.zero _ _ _ hm, comp_zero, zero_comp]
 
 variable {K Y} in
 @[reassoc]
