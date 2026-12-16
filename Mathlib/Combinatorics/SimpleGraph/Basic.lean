@@ -98,6 +98,7 @@ structure SimpleGraph (V : Type u) where
 initialize_simps_projections SimpleGraph (Adj → adj)
 
 attribute [grind ext] SimpleGraph.ext
+attribute [instance] SimpleGraph.symm SimpleGraph.loopless
 
 /-- Constructor for simple graphs using a symmetric irreflexive Boolean function. -/
 @[simps]
@@ -111,12 +112,6 @@ def SimpleGraph.mk' {V : Type u} :
     intro h
     funext v w
     simpa [Bool.coe_iff_coe] using congr($h v w)
-
-instance {V : Type*} (G : SimpleGraph V) : Std.Symm G.Adj :=
-  G.symm
-
-instance {V : Type*} (G : SimpleGraph V) : Std.Irrefl G.Adj :=
-  G.loopless
 
 /-- We can enumerate simple graphs by enumerating all functions `V → V → Bool`
 and filtering on whether they are symmetric and irreflexive. -/
