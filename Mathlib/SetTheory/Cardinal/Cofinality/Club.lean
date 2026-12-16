@@ -258,10 +258,6 @@ theorem _root_.Order.IsNormal.isClub_fixedPoints {f : α → α} (hα : cof α �
         ((aleph0_le_cof.lt_of_ne' hα).trans_le' ?_)
       simpa using mk_range_le_lift (f := fun n : ℕ ↦ f^[n] a)
 
-lemma _root_.Order.isClub_almost_fixed_points [IsRegularCardinalOrder α] [NoMaxOrder α] {f : α → α}
-    (hα : cof α ≠ ℵ₀) : IsClub {x : α | ∀ y < x, f y < x} :=
-  IsClub.diag hα fun x => isClub_Ioi (f x)
-
 /-- Club sets in regular cardinals correspond one to one with normal enumerator functions. -/
 theorem _root_.Order.isNormal_enum_iff_isClub [IsRegularCardinalOrder α]
     {s : Set α} {hs : IsCofinal s} : IsNormal (Subtype.val ∘ enum s hs) ↔ IsClub s := by
@@ -386,7 +382,7 @@ variable [WellFoundedLT α]
 theorem IsClub.isStationary [Nonempty α] (hα : cof α ≠ ℵ₀) (hs : IsClub s) : IsStationary s :=
   fun _ ht ↦ (hs.inter hα ht).nonempty
 
-theorem isStationary_inter_of_isClub (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (ht : IsClub t) :
+theorem IsStationary.inter_isClub (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (ht : IsClub t) :
     IsStationary (s ∩ t) := by
   intro t' ht'
   rw [inter_assoc]
@@ -443,39 +439,30 @@ theorem exists_isStationary_preimage_singleton [IsRegularCardinalOrder α] {f : 
   apply (hg (f a)).2 a
   grind
 
-lemma exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof {f : s → Set α}
-    (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (hf : #(range f) < cof α) :
-    ∃ a, IsStationary (Subtype.val '' (f ⁻¹' {a})) := by
+lemma exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof {f : α → Set α}
+    (hα : cof α ≠ ℵ₀) (hs : IsStationary s) (hf : #(f '' s) < cof α) :
+    ∃ a, IsStationary (s ∩ f ⁻¹' {a}) := by
   unfold IsStationary
   by_contra!
   choose g hg using this
   apply (hs (.biInter hα (by simpa) fun i _ => (hg i).1)).ne_empty
-  rw [eq_empty_iff_forall_notMem]
+  simp_rw [eq_empty_iff_forall_notMem, mem_inter_iff, mem_iInter]
   intro x hx
-  rw [mem_inter_iff, mem_iInter₂] at hx
-  apply not_nonempty_iff_eq_empty.2 (hg (f ⟨x, hx.1⟩)).2
+  apply not_nonempty_iff_eq_empty.2 (hg (f x)).2
   exists x
   grind
 
 open Ordinal in
-/-- For regular cardinal `μ < cof α`, the set `{x | cof (Iio x) = μ}` is stationary in `α`. -/
+/-- For a regular cardinal `μ < cof α`, the set `{x | cof (Iio x) = μ}` is stationary in `α`. -/
 theorem isStationary_setOfPred_cof_Iio_eq {μ : Cardinal.{v}} (hμ : μ.IsRegular) (h : μ < cof α) :
     IsStationary {x : α | cof (Iio x) = μ} := by
   intro C hC
   have hμC : μ.ord < typeLT C :=
     (ord_lt_ord.2 (h.trans_le (cof_le hC.isCofinal))).trans_le (ord_le_type _)
   obtain ⟨x, hx⟩ := typein_surj (· < ·) hμC
-  have hx' : IsSuccLimit x := by
-    simpa [← hx] using isSuccLimit_ord hμ.aleph0_le
+  have hx' : IsSuccLimit x := by simpa [← hx] using isSuccLimit_ord hμ.aleph0_le
   refine ⟨x.val, ?_, x.property⟩
-  let f (y : Iio x) : Iio x.val := ⟨y.val.val, y.property⟩
-  have hf : StrictMono f := fun _ _ hij ↦ hij
-  have hf' : IsCofinal (range f) := by
-    intro ⟨y, hy⟩
-    rw [mem_Iio, hC.isNormal_subtypeVal.lt_iff_exists_lt hx'] at hy
-    rcases hy with ⟨z, hzx, hyz⟩
-    exact ⟨_, mem_range_self ⟨z, hzx⟩, hyz.le⟩
-  rw [mem_ofPred, ← cof_congr_of_strictMono hf hf', Order.cof_Iio, hx, hμ.cof_ord]
+  rw [mem_ofPred_eq, hC.isNormal_subtypeVal.cof_Iio hx', Order.cof_Iio, hx, hμ.cof_ord]
 
 /-- For regular cardinals `μ < κ`, the set `{o < κ | cof o = μ}` is stationary in `κ`. -/
 lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {μ κ : Cardinal.{v}} (hκ : κ.IsRegular)
@@ -484,18 +471,5 @@ lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {μ κ : Cardinal.{v}} (h
     (by simpa [hκ.lift.cof_ord] using h)
   convert! this with x
   rw [Ordinal.cof_Iio_subtype, lift_inj]
-
-lemma Cardinal.IsRegular.card_eq_of_isStationary {c : Cardinal.{u}} (hc : c.IsRegular)
-    {s : Set (Iio c.ord)} (hs : IsStationary s) : #s = Cardinal.lift.{u + 1} c := by
-  apply le_antisymm
-  · grw [mk_set_le]
-    simp
-  conv_lhs => rw [← hc.cof_ord, Ordinal.lift_cof, ← Ordinal.cof_Iio]
-  by_contra! h
-  have := noMaxOrder_Iio_ord hc.aleph0_le
-  apply hs.isCofinal.not_bddAbove
-  contrapose! h
-  rw [not_bddAbove_iff_isCofinal] at h
-  exact cof_le h
 
 end WellFoundedLT

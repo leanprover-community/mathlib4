@@ -93,6 +93,9 @@ theorem type_eq_of_isCofinal {s : Set α} (hs : IsCofinal s) : typeLT s = typeLT
   rw [← ord_cardinalMk, ord_le, card_type, ← cof_eq_cardinalMk]
   exact cof_le hs
 
+theorem cardinalMk_eq_of_isCofinal {s : Set α} (hs : IsCofinal s) : #s = #α := by
+  rw [← card_type (· < ·), type_eq_of_isCofinal hs, card_type]
+
 /-- Enumerate the elements of a cofinal subset of `α` by `α` itself. This is a generalization of
 `Nat.nth`. -/
 noncomputable def enum (s : Set α) (hs : IsCofinal s) : α ≃o s :=

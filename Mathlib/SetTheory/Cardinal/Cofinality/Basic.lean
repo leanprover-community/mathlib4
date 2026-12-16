@@ -6,6 +6,7 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 module
 
 public import Mathlib.Order.Cofinal
+public import Mathlib.Order.IsNormal
 public import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
@@ -158,6 +159,11 @@ theorem cof_eq_aleph0 [NoMaxOrder α] [Nonempty α] [Countable α] : cof α = �
 
 theorem cof_nat : cof ℕ = ℵ₀ := by simp
 
+theorem IsNormal.cof_Iio {f : α → γ} {x : α} (hf : IsNormal f) (hx : IsSuccLimit x) :
+    Order.cof (Iio (f x)) = Order.cof (Iio x) := by
+  refine (cof_congr_of_strictMono (hf.to_Iio x).strictMono ?_).symm
+  grind [IsCofinal, hf.lt_iff_exists_lt]
+
 end LinearOrder
 end Order
 
@@ -181,6 +187,15 @@ theorem OrderIso.cof_congr (f : α ≃o γ) : Order.cof α = Order.cof γ := by
   simpa using f.lift_cof_congr
 
 end Congr
+
+theorem OrderEmbedding.cof_Iio [Preorder α] [Preorder γ] (f : α ↪o γ) (hf : IsLowerSet (range f))
+    (x : α) : Order.cof (Iio (f x)) = Order.cof (Iio x) := by
+  rw [← f.image_Iio hf]
+  exact (OrderIso.cof_congr ⟨Equiv.Set.image f _ f.injective, f.le_iff_le⟩).symm
+
+theorem IsLowerSet.cof_Iio [Preorder α] {s : Set α} (hs : IsLowerSet s) (x : s) :
+    Order.cof (Iio x) = Order.cof (Iio x.val) :=
+  ((OrderEmbedding.subtype (· ∈ s)).cof_Iio (by simpa) x).symm
 
 /-- If the union of `s` is cofinal and `s` is smaller than the cofinality, then `s` has a cofinal
 member. -/
