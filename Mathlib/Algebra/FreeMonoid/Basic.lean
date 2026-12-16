@@ -14,6 +14,9 @@ public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Data.List.Basic
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free monoid over a given alphabet
 
@@ -171,7 +174,8 @@ def toListEquiv : FreeMonoid α ≃ List α where
 section Length
 variable {a : FreeMonoid α}
 
-/-- The length of a free monoid element: 1.length = 0 and (a * b).length = a.length + b.length -/
+/-- The length of a free monoid element: `1.length = 0` and
+`(a * b).length = a.length + b.length` -/
 @[to_additive (attr := deprecated "use `a.toList.length` instead" (since := "2026-10-23"))
 /-- The length of a free additive monoid element: 0.length = 0 and
 (a + b).length = a.length + b.length -/]

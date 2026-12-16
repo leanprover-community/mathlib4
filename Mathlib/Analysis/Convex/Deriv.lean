@@ -697,21 +697,13 @@ theorem monotoneOn_deriv (hfc : ConvexOn ℝ S f) (hfd : ∀ x ∈ S, Differenti
 
 lemma isMinOn_of_leftDeriv_nonpos_of_rightDeriv_nonneg (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_ld : derivWithin f (Iio x) x ≤ 0) (hf_rd : 0 ≤ derivWithin f (Ioi x) x) :
-    IsMinOn f S x := by
-  intro y hy
-  rcases lt_trichotomy x y with hxy | h_eq | hyx
-  · suffices 0 ≤ slope f x y by
-      simp only [slope_def_field, div_nonneg_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hxy, and_false, or_false] at this
-      exact this.1
-    exact hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
-  · simp [h_eq]
-  · suffices slope f x y ≤ 0 by
-      simp only [slope_def_field, div_nonpos_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hyx, and_false, or_false] at this
-      exact this.1
-    rw [slope_comm]
-    exact (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
+    IsMinOn f S x := isMinOn_iff.2 fun y hy ↦ by
+  obtain hxy | rfl | hyx := lt_trichotomy x y
+  · grw [← slope_nonneg_iff_of_le hxy.le, hf_rd]
+    exact rightDeriv_le_slope_of_mem_interior hf hx hy hxy
+  · rfl
+  · grw [← slope_nonpos_iff_of_le hyx.le, (slope_le_leftDeriv_of_mem_interior hf hy hx hyx) ]
+    exact hf_ld
 
 lemma isMinOn_of_rightDeriv_eq_zero (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_rd : derivWithin f (Ioi x) x = 0) :

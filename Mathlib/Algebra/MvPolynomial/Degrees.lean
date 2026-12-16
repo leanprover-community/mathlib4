@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Degree
 public import Mathlib.Algebra.MvPolynomial.Rename
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Degrees of polynomials
 
 This file establishes many results about the degree of a multivariate polynomial.
 
-The _degree set_ of a polynomial $P \in R[X]$ is a `Multiset` containing, for each $x$ in the
-variable set, $n$ copies of $x$, where $n$ is the maximum number of copies of $x$ appearing in a
-monomial of $P$.
+The _degree set_ of a polynomial $`P \in R[X]` is a `Multiset` containing, for each `x` in the
+variable set, `n` copies of `x`, where `n` is the maximum number of copies of `x` appearing in a
+monomial of `P`.
 
 ## Main declarations
 
@@ -188,7 +191,7 @@ theorem degrees_rename (f : σ → τ) (φ : MvPolynomial σ R) :
   intro j hj
   simp only [mem_degrees] at hi
   specialize hi j ⟨x, hx, hj⟩
-  rw [Finsupp.single_apply, ite_eq_right hi]
+  rw [Finsupp.single_apply, ite_eq_right hi.symm]
 
 theorem degrees_map_of_injective [CommSemiring S] (p : MvPolynomial σ R) {f : R →+* S}
     (hf : Injective f) : (map f p).degrees = p.degrees := by
@@ -208,7 +211,7 @@ section DegreeOf
 
 /-! ### `degreeOf` -/
 
-/-- `degreeOf n p` gives the highest power of $X_n$ that appears in `p` -/
+/-- `degreeOf n p` gives the highest power of $`X_n` that appears in `p` -/
 def degreeOf (n : σ) (p : MvPolynomial σ R) : ℕ :=
   letI := Classical.decEq σ
   p.degrees.count n
@@ -580,7 +583,7 @@ theorem totalDegree_eq_zero_iff_eq_C {p : MvPolynomial σ R} :
   · ext m; classical rw [coeff_C]; split_ifs with hm; · rw [← hm]
     apply coeff_eq_zero_of_totalDegree_lt; rw [h]
     exact Finset.sum_pos (fun i hi ↦ Nat.pos_of_ne_zero <| Finsupp.mem_support_iff.mp hi)
-      (Finsupp.support_nonempty_iff.mpr <| Ne.symm hm)
+      (Finsupp.support_nonempty_iff.mpr hm)
   · rw [h, totalDegree_C]
 
 theorem totalDegree_rename_le (f : σ → τ) (p : MvPolynomial σ R) :

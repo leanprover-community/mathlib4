@@ -39,7 +39,7 @@ variable [NontrivialTopology E] [RingHomIsometric σ₁₂]
   f.toContinuousLinearMap.homothety_norm <| by simp
 
 @[simp] lemma nnNorm_toContinuousLinearMap (f : E →ₛₗᵢ[σ₁₂] F) : ‖f.toContinuousLinearMap‖₊ = 1 :=
-  Subtype.ext f.norm_toContinuousLinearMap
+  Nonneg.ext f.norm_toContinuousLinearMap
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_toContinuousLinearMap := nnNorm_toContinuousLinearMap
@@ -211,7 +211,7 @@ theorem norm_smulRightL (c : StrongDual 𝕜 E) [Nontrivial Fₗ] :
 lemma norm_smulRightL_le : ‖StrongDual.smulRightL 𝕜 E Fₗ‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound₂ _ zero_le_one fun c x ↦ by simp
 
-/-! ### Composition with isometries -/
+/-! ## Composition with isometries -/
 
 /-- Precomposition with a linear isometry preserves the operator norm. -/
 @[simp]

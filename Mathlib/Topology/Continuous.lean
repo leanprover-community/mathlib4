@@ -255,7 +255,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
   (hf.tendsto x).lift'_closure hf
 
 /-!
-### Function with dense range
+## Function with dense range
 -/
 
 section DenseRange
@@ -344,7 +344,7 @@ ways to formulate the continuity of operations. Some are more convenient than ot
 Note: for the most part this note also applies to other properties
 (`Measurable`, `Differentiable`, `ContinuousOn`, ...).
 
-### The traditional way
+# The traditional way
 As an example, let's look at addition `(+) : M → M → M`. We can state that this is continuous
 in different definitionally equal ways (omitting some typing information)
 
@@ -369,7 +369,7 @@ However, lemmas with this conclusion are not nice to use in practice because
 2. If the operation has more than 2 arguments, they are impractical to use, because in your
    application the arguments in the domain might be in a different order or associated differently.
 
-### The convenient way
+# The convenient way
 
 A much more convenient way to write continuity lemmas is like `Continuous.add`:
 ```
@@ -408,7 +408,7 @@ Note that *all* arguments of `strans` are indexed over `X`, even the basepoint `
 argument `s` that arises since `Path x x` has a coercion to `I → F`. The paths `γ` and `γ'` (which
 are unary functions from `I`) become binary functions in the continuity lemma.
 
-### Summary
+# Summary
 * Make sure that your continuity lemmas are stated in the most general way, and in a convenient
   form. That means that:
   - The conclusion has a variable `X` as domain (not something like `Y × Z`);
@@ -422,7 +422,7 @@ are unary functions from `I`) become binary functions in the continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.
 
-### Functions with discontinuities
+# Functions with discontinuities
 
 In some cases, you want to work with discontinuous functions, and in certain expressions they are
 still continuous. For example, consider the fractional part of a number, `Int.fract : ℝ → ℝ`.
