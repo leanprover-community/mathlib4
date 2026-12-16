@@ -51,42 +51,43 @@ namespace ConvexSpace.toSSet
 the subdivision endomorphism `sd K Y R` of the complex of affine
 chains with coefficients in `R` in the `K`-convex space `Y`.
 (We mostly follow the proof in Proposition 2.21 in Hatcher's book.
-We use the same induction formula, but we can set `hSd` to be zero
+We use the same induction formula, but we can set `sdHomotopy` to be zero
 when `n = 0`, which does not coincide with the definition in the book.) -/
-noncomputable def hSd :
+noncomputable def sdHomotopy :
     (n : ℕ) → ((toSSet K Y).chainComplex R).X n ⟶ ((toSSet K Y).chainComplex R).X (n + 1)
   | 0 => 0
   | n + 1 =>
       Sigma.desc (fun s ↦
         (SSet.ιChainComplex _ s - SSet.ιChainComplex _ s ≫
-          ((toSSet K Y).chainComplex R).d (n + 1) n ≫ hSd n) ≫
+          ((toSSet K Y).chainComplex R).d (n + 1) n ≫ sdHomotopy n) ≫
             toSSet.cone s.barycenter _ (n + 1))
 
 @[simp]
-lemma hSd_zero : hSd K Y R 0 = 0 := rfl
+lemma sdHomotopy_zero : sdHomotopy K Y R 0 = 0 := rfl
 
 variable {Y} in
 @[reassoc (attr := simp)]
-lemma ι_hSd_succ {n : ℕ}
+lemma ι_sdHomotopy_succ {n : ℕ}
     (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (n + 2))) Y) :
-    SSet.ιChainComplex _ s ≫ hSd K Y R (n + 1) =
+    SSet.ιChainComplex _ s ≫ sdHomotopy K Y R (n + 1) =
       (SSet.ιChainComplex (toSSet K Y) s - SSet.ιChainComplex _ s ≫
-        ((toSSet K Y).chainComplex R).d (n + 1) n ≫ hSd K Y R n) ≫
+        ((toSSet K Y).chainComplex R).d (n + 1) n ≫ sdHomotopy K Y R n) ≫
           toSSet.cone s.barycenter _ (n + 1) :=
   Sigma.ι_comp_desc ..
 
 variable {Y} in
 @[reassoc]
-lemma hSd_naturality (n : ℕ) :
-    (SSet.chainComplexMap φ.toSSetMap R).f n ≫ hSd K Z R n =
-    hSd K Y R n ≫ (SSet.chainComplexMap φ.toSSetMap R).f (n + 1) := by
+lemma sdHomotopy_naturality (n : ℕ) :
+    (SSet.chainComplexMap φ.toSSetMap R).f n ≫ sdHomotopy K Z R n =
+    sdHomotopy K Y R n ≫ (SSet.chainComplexMap φ.toSSetMap R).f (n + 1) := by
   induction n with
   | zero => simp
   | succ n hn =>
     ext x
-    simp only [ι_hSd_succ_assoc, ← AffineMap.cone_naturality, Preadditive.sub_comp,
+    simp only [ι_sdHomotopy_succ_assoc, ← AffineMap.cone_naturality, Preadditive.sub_comp,
       Category.assoc, ← reassoc_of% hn, SSet.ι_chainComplexMap_f_assoc,
-      ι_hSd_succ, AffineMap.toSSetMap_app, ← (SSet.chainComplexMap φ.toSSetMap R).comm_assoc]
+      ι_sdHomotopy_succ, AffineMap.toSSetMap_app,
+      ← (SSet.chainComplexMap φ.toSSetMap R).comm_assoc]
     dsimp
 
 /-- The subdivision operator on the complex of affine chains with coefficients
@@ -94,17 +95,17 @@ in `R` of a convex space `Y`. By definition, it is homotopic to the identity
 (see `homotopyIdSd`). -/
 noncomputable def sd :
     (toSSet K Y).chainComplex R ⟶ (toSSet K Y).chainComplex R :=
-  𝟙 _ - Homotopy.nullHomotopicMap' (fun n m h ↦ hSd K Y R n ≫ eqToHom (by cat_disch))
+  𝟙 _ - Homotopy.nullHomotopicMap' (fun n m h ↦ sdHomotopy K Y R n ≫ eqToHom (by cat_disch))
 
 /-- The homotopy from the identity to the subdivision endomorphism `sd K Y R`
 of the complex of affine chains with coefficients in `R` in the `K`-convex space `Y`. -/
 noncomputable def homotopyIdSd : Homotopy (𝟙 _) (sd K Y R) :=
   Homotopy.equivSubZero.symm
     (.trans (.ofEq (by simp [sd]))
-      (.nullHomotopy' (fun n m h ↦ hSd K Y R n ≫ eqToHom (by cat_disch))))
+      (.nullHomotopy' (fun n m h ↦ sdHomotopy K Y R n ≫ eqToHom (by cat_disch))))
 
 lemma homotopyIdSd_hom_succ (n : ℕ) :
-    (homotopyIdSd K Y R).hom n (n + 1) = hSd K Y R n := by
+    (homotopyIdSd K Y R).hom n (n + 1) = sdHomotopy K Y R n := by
   simp [homotopyIdSd, Homotopy.equivSubZero]
 
 variable {K Y} in
@@ -114,7 +115,7 @@ lemma homotopyIdSd_hom_naturality (n m : ℕ) :
     (homotopyIdSd K Y R).hom n m ≫ (SSet.chainComplexMap φ.toSSetMap R).f m := by
   by_cases hm : n + 1 = m
   · subst hm
-    simp [homotopyIdSd_hom_succ, hSd_naturality]
+    simp [homotopyIdSd_hom_succ, sdHomotopy_naturality]
   · rw [Homotopy.zero _ _ _ hm, Homotopy.zero _ _ _ hm, comp_zero, zero_comp]
 
 variable {K Y} in
@@ -131,8 +132,8 @@ lemma sd_f_0 : (sd K Y R).f 0 = 𝟙 _ := by
 
 lemma sd_f_succ (n : ℕ) :
     (sd K Y R).f (n + 1) = 𝟙 _
-      - ((toSSet K Y).chainComplex R).d (n + 1) n ≫ hSd K Y R n
-      - hSd K Y R (n + 1) ≫ ((toSSet K Y).chainComplex R).d (n + 2) (n + 1) := by
+      - ((toSSet K Y).chainComplex R).d (n + 1) n ≫ sdHomotopy K Y R n
+      - sdHomotopy K Y R (n + 1) ≫ ((toSSet K Y).chainComplex R).d (n + 2) (n + 1) := by
   simp [sd, Homotopy.nullHomotopicMap'_f (ComplexShape.down_mk (n + 2) (n + 1) rfl)
     (ComplexShape.down_mk (n + 1) n rfl), sub_sub]
 
@@ -144,7 +145,7 @@ lemma ι_sd_f_succ {n : ℕ} (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (n 
         (sd K Y R).f n ≫ toSSet.cone s.barycenter R n := by
   obtain _ | n := n
   · simp [sd_f_succ, cone_comp_d_eq_sub]
-  · simp [sd_f_succ, ι_hSd_succ_assoc, cone_comp_d_eq_sub]
+  · simp [sd_f_succ, ι_sdHomotopy_succ_assoc, cone_comp_d_eq_sub]
 
 variable {n : ℕ}
 
