@@ -560,10 +560,10 @@ lemma le_slope_of_hasDerivWithinAt_Ioi (hfc : ConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' (Ioi x) x) :
     f' ≤ slope f x y := by
   apply le_of_tendsto <| (hasDerivWithinAt_iff_tendsto_slope' self_notMem_Ioi).mp hf'
-  rw [eventually_nhdsWithin_iff]
+  simp_rw [eventually_nhdsWithin_iff, slope_def_field]
   filter_upwards [eventually_lt_nhds hxy] with t ht (ht' : x < t)
-  exact hfc.slope_mono hx ⟨hfc.1.ordConnected.out hx hy ⟨ht'.le, ht.le⟩, ht'.ne'⟩
-    ⟨hy, hxy.ne'⟩ ht.le
+  refine hfc.secant_mono hx (?_ : t ∈ S) hy ht'.ne' hxy.ne' ht.le
+  exact hfc.1.ordConnected.out hx hy ⟨ht'.le, ht.le⟩
 
 /-- Reformulation of `ConvexOn.le_slope_of_hasDerivWithinAt_Ioi` using `derivWithin`. -/
 lemma rightDeriv_le_slope (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
@@ -622,10 +622,10 @@ lemma slope_le_of_hasDerivWithinAt_Iio (hfc : ConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' (Iio y) y) :
     slope f x y ≤ f' := by
   apply ge_of_tendsto <| (hasDerivWithinAt_iff_tendsto_slope' self_notMem_Iio).mp hf'
-  simp_rw [eventually_nhdsWithin_iff, slope_comm f x y]
+  simp_rw [eventually_nhdsWithin_iff, slope_comm f x y, slope_def_field]
   filter_upwards [eventually_gt_nhds hxy] with t ht (ht' : t < y)
-  exact hfc.slope_mono hy ⟨hx, hxy.ne⟩ ⟨hfc.1.ordConnected.out hx hy ⟨ht.le, ht'.le⟩, ht'.ne⟩
-    ht.le
+  refine hfc.secant_mono hy hx (?_ : t ∈ S) hxy.ne ht'.ne ht.le
+  exact hfc.1.ordConnected.out hx hy ⟨ht.le, ht'.le⟩
 
 /-- Reformulation of `ConvexOn.slope_le_of_hasDerivWithinAt_Iio` using `derivWithin`. -/
 lemma slope_le_leftDeriv (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
