@@ -29,7 +29,7 @@ Most `DecFiltration` API is auto-generated from `IncFiltration` via
 `@[to_dual (dont_translate := α)]`.
 -/
 
-@[expose] public section
+public section
 
 insert_to_dual_translation IncFiltration DecFiltration
 
@@ -119,7 +119,7 @@ theorem monotone (F : IncFiltration ι α) : Monotone (F : ι → α) :=
   fun _ _ h => F.le_of_le h
 
 /-- Copy of an increasing filtration providing definitional control over the data. -/
-@[to_dual (dont_translate := α)
+@[expose, to_dual (dont_translate := α)
 /-- Copy of a decreasing filtration providing definitional control over the data. -/]
 def copy (F : IncFiltration ι α) (f : ι → α) (hf : ⇑F = f) (lt' : ι → α)
     (hlt : F.lt = lt') : IncFiltration ι α where
@@ -159,7 +159,7 @@ instance : OrderHomClass (IncFiltration ι α) ι α where
   map_rel F _ _ h := F.le_of_le h
 
 /-- View an increasing filtration as an order homomorphism `ι →o α`. -/
-def toOrderHom (F : IncFiltration ι α) : ι →o α :=
+@[expose] def toOrderHom (F : IncFiltration ι α) : ι →o α :=
   ⟨fun i => F i, fun _ _ h => F.le_of_le h⟩
 
 @[simp] theorem toOrderHom_apply (F : IncFiltration ι α) (i : ι) : F.toOrderHom i = F i := rfl
@@ -178,7 +178,7 @@ instance : OrderHomClass (DecFiltration ι α) ιᵒᵈ α where
   map_rel F _ _ h := F.le_of_le h
 
 /-- View a decreasing filtration as an order homomorphism `ιᵒᵈ →o α`. -/
-def toOrderHom (F : DecFiltration ι α) : ιᵒᵈ →o α :=
+@[expose] def toOrderHom (F : DecFiltration ι α) : ιᵒᵈ →o α :=
   ⟨fun i => F (OrderDual.ofDual i), fun _ _ h => F.le_of_le h⟩
 
 @[simp] theorem toOrderHom_apply (F : DecFiltration ι α) (i : ιᵒᵈ) :
