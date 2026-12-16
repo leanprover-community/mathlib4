@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal primes and localization
 

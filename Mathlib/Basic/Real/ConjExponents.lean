@@ -9,6 +9,9 @@ public import Mathlib.Basic.ENNReal.Holder
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real conjugate exponents
 

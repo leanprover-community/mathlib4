@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.CategoryTheory.Monoidal.Closed.Cartesian
 public import Mathlib.CategoryTheory.Subterminal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential ideals
 

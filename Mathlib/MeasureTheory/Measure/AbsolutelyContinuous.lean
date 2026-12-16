@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Sum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute Continuity of Measures
 

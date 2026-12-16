@@ -11,6 +11,9 @@ public import Mathlib.SetTheory.Cardinal.Finsupp
 
 import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rank of free modules
 
@@ -38,7 +41,7 @@ variable [Module F K] [Module K A] [Module F A] [IsScalarTower F K A]
 variable [StrongRankCondition F] [StrongRankCondition K] [Module.Free F K] [Module.Free K A]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 The universe polymorphic version of `rank_mul_rank` below.
 
@@ -54,7 +57,7 @@ theorem lift_rank_mul_lift_rank :
     lift_lift, lift_lift, lift_umax.{v, w}]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 This is a simpler version of `lift_rank_mul_lift_rank` with `K` and `A` in the same universe.
 
@@ -67,7 +70,7 @@ theorem rank_mul_rank (A : Type v) [AddCommMonoid A]
   convert lift_rank_mul_lift_rank F K A <;> rw [lift_id]
 
 /-- Tower law: if `A` is a `K`-module and `K` is an extension of `F` then
-$\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)$.
+$`\operatorname{rank}_F(A) = \operatorname{rank}_F(K) * \operatorname{rank}_K(A)`.
 
 For non-free modules over domains, there are the following variants:
 
@@ -375,7 +378,7 @@ theorem basisUnique_repr_eq_zero_iff {ι : Type*} [Unique ι]
     (basisUnique ι h).repr v i = 0 ↔ v = 0 :=
   ⟨fun hv =>
     (basisUnique ι h).repr.map_eq_zero_iff.mp (Finsupp.ext fun j => Subsingleton.elim i j ▸ hv),
-    fun hv => by rw [hv, map_zero, Finsupp.zero_apply]⟩
+    fun hv => by rw [hv, map_zero, zero_apply]⟩
 
 omit [StrongRankCondition R] in
 theorem _root_.OrzechProperty.bijective_of_surjective_of_finrank_le

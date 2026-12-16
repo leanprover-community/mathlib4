@@ -14,6 +14,9 @@ public import Mathlib.Topology.MetricSpace.Equicontinuity
 
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology induced by a family of seminorms
 

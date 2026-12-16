@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Data.List.SignVariations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Descartes' Rule of Signs
 
@@ -265,7 +268,7 @@ theorem succ_signVariations_le_X_sub_C_mul (hη : 0 < η) (hP : P ≠ 0) :
     signVariations P + 1 ≤ signVariations ((X - C η) * P) := by
   -- do induction on the degree
   generalize hd : P.natDegree = d
-  induction d using Nat.strong_induction_on generalizing P with | _ d ih =>
+  induction d using Nat.strong_induction_on generalizing P with | ind d ih
   -- can assume it starts positive, otherwise negate P
   wlog h_lC : 0 < leadingCoeff P generalizing P with H
   · simpa using @H (-P) (by simpa) (by simpa) (by grind [leadingCoeff_eq_zero, leadingCoeff_neg])

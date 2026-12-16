@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.RamificationInertia.Ramification
 
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Primes in an extension of localization at prime
 

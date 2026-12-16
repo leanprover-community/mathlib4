@@ -15,6 +15,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Basic
 import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Artinian rings and modules
 
@@ -39,8 +42,8 @@ itself, or simply Artinian if it is both left and right Artinian.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -193,11 +196,10 @@ variable [IsArtinian R M]
 
 lemma eventually_iInf_range_pow_eq (f : Module.End R M) :
     ∀ᶠ n in atTop, ⨅ m, LinearMap.range (f ^ m) = LinearMap.range (f ^ n) := by
-  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ :=
-    IsArtinian.monotone_stabilizes f.iterateRange
+  obtain ⟨n, hn⟩ := IsArtinian.monotone_stabilizes f.iterateRange
   refine eventually_atTop.mpr ⟨n, fun l hl ↦ le_antisymm (iInf_le _ _) (le_iInf fun m ↦ ?_)⟩
   rcases le_or_gt l m with h | h
-  · rw [← hn _ (hl.trans h), hn _ hl]
+  · simpa using ((hn _ (hl.trans h)).symm.trans (hn _ hl)).le
   · exact f.iterateRange.monotone h.le
 
 end LinearMap
@@ -288,8 +290,8 @@ variable [IsArtinian R M]
 and range. -/
 theorem eventually_codisjoint_ker_pow_range_pow (f : Module.End R M) :
     ∀ᶠ n in atTop, Codisjoint (LinearMap.ker (f ^ n)) (LinearMap.range (f ^ n)) := by
-  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ :=
-    IsArtinian.monotone_stabilizes f.iterateRange
+  obtain ⟨n, hn : ∀ m, n ≤ m → LinearMap.range (f ^ n) = LinearMap.range (f ^ m)⟩ := by
+    simpa using IsArtinian.monotone_stabilizes f.iterateRange
   refine eventually_atTop.mpr ⟨n, fun m hm ↦ codisjoint_iff.mpr ?_⟩
   simp_rw [← hn _ hm, Submodule.eq_top_iff', Submodule.mem_sup]
   intro x

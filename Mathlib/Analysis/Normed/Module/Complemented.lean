@@ -14,6 +14,9 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complemented subspaces of Banach spaces
 

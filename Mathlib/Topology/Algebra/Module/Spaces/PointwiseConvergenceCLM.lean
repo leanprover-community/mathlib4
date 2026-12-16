@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of pointwise convergence on continuous linear maps
 

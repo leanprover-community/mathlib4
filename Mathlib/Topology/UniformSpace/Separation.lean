@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff properties of uniform spaces. Separation quotient.
 
@@ -178,6 +181,24 @@ theorem inseparable_iff_clusterPt_uniformity {x y : α} :
   simp_rw [uniformity_hasBasis_closed.inseparable_iff_uniformity, isClosed_iff_clusterPt]
   exact fun U ⟨hU, hUc⟩ ↦ hUc _ <| h.mono <| le_principal_iff.2 hU
 
+theorem disjoint_nhds_uniformity_iff_not_inseparable {x : α × α} :
+    Disjoint (𝓝 x) (𝓤 α) ↔ ¬Inseparable x.1 x.2 := by
+  rw [inseparable_iff_clusterPt_uniformity, ClusterPt, not_neBot, disjoint_iff]
+
+@[simp]
+theorem disjoint_nhds_uniformity_iff_ne [T0Space α] {x : α × α} :
+    Disjoint (𝓝 x) (𝓤 α) ↔ x.1 ≠ x.2 := by
+  simp [disjoint_nhds_uniformity_iff_not_inseparable]
+
+theorem disjoint_uniformity_nhds_iff_not_inseparable {x : α × α} :
+    Disjoint (𝓤 α) (𝓝 x) ↔ ¬Inseparable x.1 x.2 :=
+  disjoint_comm.trans disjoint_nhds_uniformity_iff_not_inseparable
+
+@[simp]
+theorem disjoint_uniformity_nhds_iff_ne [T0Space α] {x : α × α} :
+    Disjoint (𝓤 α) (𝓝 x) ↔ x.1 ≠ x.2 :=
+  disjoint_comm.trans disjoint_nhds_uniformity_iff_ne
+
 theorem t0Space_iff_uniformity :
     T0Space α ↔ ∀ x y, (∀ r ∈ 𝓤 α, (x, y) ∈ r) → x = y := by
   simp only [t0Space_iff_inseparable, inseparable_iff_ker_uniformity, mem_ker]
@@ -236,6 +257,113 @@ theorem isClosed_range_of_spaced_out {ι} [T0Space α] {V₀ : Set (α × α)} (
   isClosed_of_spaced_out V₀_in <| by
     rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
     exact hf (ne_of_apply_ne f h)
+
+/-- Consider two functions `f g : X → α` from a topological space to a uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x` isn't inseparable from `g x` for all `x ∈ s`,
+then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+ -/
+theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α} {s : Set X}
+    (hU : (𝓤 α).HasBasis p U) (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, ¬Inseparable (f x) (g x)) :
+    ∃ i, p i ∧ ∀ x ∈ s, (f x, g x) ∉ U i := by
+  set K := (fun x ↦ (f x, g x)) '' s
+  have hKc : IsCompact K := hs.image_of_continuousOn (hf.prodMk hg)
+  have : Disjoint (𝓤 α) (𝓝ˢ K) := by
+    simpa [hKc.disjoint_nhdsSet_right, K, disjoint_uniformity_nhds_iff_not_inseparable]
+  rcases hU.disjoint_iff_left.mp this with ⟨i, hpi, hi⟩
+  refine ⟨i, hpi, ?_⟩
+  simpa [K, subset_def] using subset_of_mem_nhdsSet hi
+
+/-- Consider two functions `f g : X → α` from a topological space to a uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x` isn't inseparable from `g x` for all `x ∈ s`,
+then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem ContinuousOn.exists_mem_uniformity_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] {f g : X → α} {s : Set X} (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, ¬Inseparable (f x) (g x)) :
+    ∃ U ∈ 𝓤 α, ∀ x ∈ s, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable (𝓤 α).basis_sets hs hg hne
+
+/-- Consider two functions `f g : X → α` from a topological space to a separated uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x ≠ g x` for all `x ∈ s`, then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem ContinuousOn.exists_mem_uniformity_basis_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α} {s : Set X}
+    (hU : (𝓤 α).HasBasis p U) (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∃ i, p i ∧ ∀ x ∈ s, (f x, g x) ∉ U i :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable hU hs hg <| by simpa
+
+/-- Consider two functions `f g : X → α` from a topological space to a separated uniform space.
+Suppose that `f` and `g` are continuous on a compact set `s`.
+If `f x ≠ g x` for all `x ∈ s`, then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem ContinuousOn.exists_mem_uniformity_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] {f g : X → α} {s : Set X} (hs : IsCompact s)
+    (hf : ContinuousOn f s) (hg : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∃ U ∈ 𝓤 α, ∀ x ∈ s, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_ne (𝓤 α).basis_sets hs hg hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a uniform space.
+If `f x` isn't inseparable from `g x` for all `x`,
+then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem Continuous.exists_mem_uniformity_basis_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α}
+    (hU : (𝓤 α).HasBasis p U) (hf : Continuous f) (hg : Continuous g)
+    (hne : ∀ x, ¬Inseparable (f x) (g x)) :
+    ∃ i, p i ∧ ∀ x, (f x, g x) ∉ U i := by
+  simpa using hf.continuousOn.exists_mem_uniformity_basis_of_forall_not_inseparable hU
+    isCompact_univ hg.continuousOn <| by simpa using hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a uniform space.
+If `f x` isn't inseparable from `g x` for all `x`,
+then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem Continuous.exists_mem_uniformity_of_forall_not_inseparable
+    {X : Type*} [TopologicalSpace X] [CompactSpace X] {f g : X → α}
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, ¬Inseparable (f x) (g x)) :
+    ∃ U ∈ 𝓤 α, ∀ x, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable (𝓤 α).basis_sets hg hne
+
+/-- Consider two continuous functions `f g : X → α`
+from a compact topological space to a separated uniform space.
+If `f x ≠ g x` for all `x`, then there is an entourage in `α` that separates them for all `x`.
+
+This is a version with a basis of entourages in the codomain.
+-/
+theorem Continuous.exists_mem_uniformity_basis_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    {ι : Sort*} {p : ι → Prop} {U : ι → Set (α × α)} {f g : X → α}
+    (hU : (𝓤 α).HasBasis p U)
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∃ i, p i ∧ ∀ x, (f x, g x) ∉ U i :=
+  hf.exists_mem_uniformity_basis_of_forall_not_inseparable hU hg <| by simpa
+
+/-- Consider two continuous functions `f g : X → α`
+from a topological space to a separated uniform space.
+If `f x ≠ g x` for all `x`, then there is an entourage in `α` that separates them for all `x`.
+-/
+theorem Continuous.exists_mem_uniformity_of_forall_ne [T0Space α]
+    {X : Type*} [TopologicalSpace X] [CompactSpace X] {f g : X → α}
+    (hf : Continuous f) (hg : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∃ U ∈ 𝓤 α, ∀ x, (f x, g x) ∉ U :=
+  hf.exists_mem_uniformity_basis_of_forall_ne (𝓤 α).basis_sets hg hne
 
 /-!
 ### Separation quotient

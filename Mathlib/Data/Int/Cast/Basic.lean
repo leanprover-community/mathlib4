@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of integers (additional theorems)
 
@@ -124,5 +127,13 @@ section zsmul
 variable {R : Type*}
 
 @[simp] lemma zsmul_one [AddGroupWithOne R] (n : ℤ) : n • (1 : R) = n := by cases n <;> simp
+
+lemma Int.cast_mul_eq_zsmul [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = n • (m : R) := by
+  rw [← zsmul_one, ← zsmul_one, mul_zsmul]
+
+lemma Int.cast_mul_eq_zsmul' [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = m • (n : R) :=
+  Int.mul_comm m n ▸ Int.cast_mul_eq_zsmul m n
 
 end zsmul

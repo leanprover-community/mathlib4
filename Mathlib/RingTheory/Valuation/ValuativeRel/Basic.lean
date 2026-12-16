@@ -9,6 +9,9 @@ public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.Tactic.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valuative Relations
 
@@ -1087,7 +1090,7 @@ def embed [v.Compatible] : ValueGroupWithZero R →*₀ v.ValueGroup₀ where
       Submonoid.coe_mul, Subtype.forall, posSubmonoid_def]
     intro x y z hz w hw
     split_ifs
-    all_goals simp_all
+    all_goals simp
     simp [field, ← WithZero.coe_mul, ← Units.val_inj]
 
 /-- The element `.mk x s` in `ValueGroupWithZero R` is sent to `v x / v s` in the

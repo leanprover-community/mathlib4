@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.Polynomial.IsIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Universal factorization ring
 

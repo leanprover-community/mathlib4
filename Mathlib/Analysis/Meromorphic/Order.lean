@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.WithTop.Untop0
 public import Mathlib.Analysis.Meromorphic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orders of Meromorphic Functions
 
@@ -500,9 +503,8 @@ theorem meromorphicOrderAt_mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
 @[deprecated (since := "2026-11-27")]
 alias fun_meromorphicOrderAt_mul := meromorphicOrderAt_fun_mul
 
-/--
-The order is additive in products of meromorphic functions.
--/
+/-- The order is additive in products of meromorphic functions. -/
+@[to_fun meromorphicOrderAt_fun_prod]
 theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
     (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
     meromorphicOrderAt (∏ i ∈ s, f i) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
@@ -519,15 +521,6 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
       (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))]
     congr
     rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
-
-/--
-The order is additive in products of meromorphic functions.
--/
-theorem meromorphicOrderAt_fun_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
-    (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
-    meromorphicOrderAt (fun a ↦ ∏ i ∈ s, f i a) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
-  convert! meromorphicOrderAt_prod hf
-  exact (Finset.prod_apply _ s f).symm
 
 /--
 A finprod of functions that do not vanish locally does not vanish locally.

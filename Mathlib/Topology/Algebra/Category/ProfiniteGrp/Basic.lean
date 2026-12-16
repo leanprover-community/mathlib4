@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 public import Mathlib.Topology.Category.Profinite.Basic
 public import Mathlib.Topology.Separation.Connected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of Profinite Groups
 

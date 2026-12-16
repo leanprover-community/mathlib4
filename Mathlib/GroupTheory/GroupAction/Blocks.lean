@@ -13,6 +13,9 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
@@ -46,7 +49,7 @@ The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## References
 
-We follow [Wielandt-1964].
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 @[expose] public section
@@ -125,18 +128,17 @@ variable [Monoid M] [MulAction M α] [Monoid N] [MulAction N β]
 theorem IsTrivialBlock.image {φ : M → N} {f : α →ₑ[φ] β}
     (hf : Function.Surjective f) {B : Set α} (hB : IsTrivialBlock B) :
     IsTrivialBlock (f '' B) := by
-  obtain hB | hB := hB
-  · apply Or.intro_left; apply Set.Subsingleton.image hB
-  · apply Or.intro_right; rw [hB]
-    simp only [Set.image_univ, Set.range_eq_univ, hf]
+  apply hB.imp (.image f)
+  rintro rfl
+  simpa [Set.range_eq_univ]
 
 @[to_additive]
 theorem IsTrivialBlock.preimage {φ : M → N} {f : α →ₑ[φ] β}
     (hf : Function.Injective f) {B : Set β} (hB : IsTrivialBlock B) :
     IsTrivialBlock (f ⁻¹' B) := by
-  obtain hB | hB := hB
-  · apply Or.intro_left; exact Set.Subsingleton.preimage hB hf
-  · apply Or.intro_right; simp only [hB]; apply Set.preimage_univ
+  apply hB.imp (.preimage hf)
+  rintro rfl
+  simp
 
 end monoid
 
@@ -145,13 +147,9 @@ variable [Group M] [MulAction M α] [Monoid N] [MulAction N β]
 @[to_additive]
 theorem IsTrivialBlock.smul {B : Set α} (hB : IsTrivialBlock B) (g : M) :
     IsTrivialBlock (g • B) := by
-  cases hB with
-  | inl h =>
-    left
-    exact (Function.Injective.subsingleton_image_iff (MulAction.injective g)).mpr h
-  | inr h =>
-    right
-    rw [h, ← Set.image_smul, Set.image_univ_of_surjective (MulAction.surjective g)]
+  apply hB.imp (MulAction.injective g).injOn.subsingleton_image_iff.2
+  rintro rfl
+  simp
 
 @[to_additive]
 theorem IsTrivialBlock.smul_iff {B : Set α} (g : M) :
