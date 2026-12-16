@@ -29,7 +29,7 @@ namespace Mathlib.Tactic.Polynomial
 def ratOf (e : Expr) : MetaM ℚ := do
   let ⟨u, α, e⟩ ← inferTypeQ' e
   let some q := (← observing? (Mathlib.Meta.NormNum.derive (u := u) (α := α) e)).bind (·.toRat)
-    | throwError "unsupported term{indentExpr e}\nin an explicit polynomial"
+    | throwError "cannot read{indentExpr e}\nas a rational number"
   return q
 
 /-- The coefficients of a polynomial expression, constant term first and without trailing zeros. -/

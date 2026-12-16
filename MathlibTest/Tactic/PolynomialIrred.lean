@@ -38,9 +38,9 @@ example : Irreducible (-7 : ℤ[X]) := by
 /-! ## Errors -/
 
 /--
-error: unsupported term
+error: cannot read
   a
-in an explicit polynomial
+as a rational number (the polynomial must be explicit, with integer coefficients)
 -/
 #guard_msgs in
 example (a : ℤ) : Irreducible (X + C a : ℤ[X]) := by

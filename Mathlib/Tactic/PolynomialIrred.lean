@@ -104,8 +104,12 @@ elab_rules : tactic
       unless ← isDefEq M q(ℤ[X]) do
         throwError "`polynomial_irred` does not currently support polynomials outside `ℤ[X]`"
       have f : Q(ℤ[X]) := f
+      let coeffs ←
+        try coeffsOf f
+        catch e => throwError "{e.toMessageData} (the polynomial must be explicit, with integer \
+          coefficients)"
       -- `norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers.
-      have l : List ℤ := (← coeffsOf f).map (·.num)
+      have l : List ℤ := coeffs.map (·.num)
       let h ← proveIrreducible l cert
       let heq ← mkFreshExprMVarQ q($f = ofCoeffList $l)
       AtomM.run .reducible (Polynomial.proveEq heq.mvarId!)
