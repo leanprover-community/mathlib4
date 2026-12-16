@@ -468,6 +468,19 @@ theorem isRotated_reverse_comm_iff : l.reverse ~r l' ↔ l ~r l'.reverse := by
 theorem isRotated_reverse_iff : l.reverse ~r l'.reverse ↔ l ~r l' := by
   simp [isRotated_reverse_comm_iff]
 
+@[simp]
+theorem isRotated_rotate_left {n : ℕ} : l.rotate n ~r l' ↔ l ~r l' :=
+  ⟨(List.IsRotated.forall l n).symm.trans, (List.IsRotated.forall l n).trans⟩
+
+@[simp]
+theorem isRotated_rotate_right {n : ℕ} : l ~r l'.rotate n ↔ l ~r l' := by
+  rw [isRotated_comm, isRotated_rotate_left, isRotated_comm]
+
+theorem isRotated_iff_mod_of_pos {l' : List α} (hl : 0 < l.length) :
+    l ~r l' ↔ ∃ n < l.length, l.rotate n = l' := by
+  refine ⟨fun ⟨n, hn⟩ => ?_, fun ⟨n, _, h⟩ => ⟨n, h⟩⟩
+  use n % l.length, n.mod_lt hl, rotate_mod _ _ |>.trans hn
+
 theorem isRotated_iff_mod : l ~r l' ↔ ∃ n ≤ l.length, l.rotate n = l' := by
   refine ⟨fun h => ?_, fun ⟨n, _, h⟩ => ⟨n, h⟩⟩
   obtain ⟨n, rfl⟩ := h
