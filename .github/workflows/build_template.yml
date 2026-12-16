@@ -101,7 +101,7 @@ jobs:
       # and deletes the variable after the revert merges.
       - name: Validate lake-manifest.json
         if: github.repository == 'leanprover-community/mathlib4'
-        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@148e84f892c32013c02434978daefa3c84c769d8
+        uses: leanprover-community/mathlib-ci/.github/actions/validate-lake-manifest@1b2277874bd45b950868384c67540277561c5f5b
         with:
           ref: ${{ inputs.pr_branch_ref }}
           strict: ${{ github.ref_name == 'staging' || github.ref_name == 'trying' }}
