@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Saturation of a submonoid
 
 We define a submonoid `s` to be saturated if `x * y ∈ s → x ∈ s ∧ y ∈ s`. The type of all
@@ -108,6 +111,11 @@ attribute [simp] mulSaturated SaturatedAddSubmonoid.addSaturated
 @[to_additive]
 theorem toSubmonoid_injective : (toSubmonoid (M := M)).Injective :=
   fun ⟨s₁, h₁⟩ ⟨s₂, h₂⟩ eq ↦ by congr
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_inj {s₁ s₂ : SaturatedSubmonoid M} :
+    s₁.toSubmonoid = s₂.toSubmonoid ↔ s₁ = s₂ :=
+  toSubmonoid_injective.eq_iff
 
 @[to_additive (attr := ext)]
 lemma ext {s₁ s₂ : SaturatedSubmonoid M} (h : s₁.toSubmonoid = s₂.toSubmonoid) : s₁ = s₂ :=

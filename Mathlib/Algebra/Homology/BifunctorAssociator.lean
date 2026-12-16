@@ -274,7 +274,6 @@ lemma d₃_eq (i₁ : ι₁) (i₂ : ι₂) {i₃ i₃' : ι₃} (h₃ : c₃.Re
   obtain rfl := c₃.next_eq' h₃
   rfl
 
-
 section
 
 variable [HasGoodTrifunctor₁₂Obj F₁₂ G K₁ K₂ K₃ c₁₂ c₄]
@@ -296,7 +295,7 @@ noncomputable def D₂ :
 noncomputable def D₃ :
     (mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄).X j ⟶
       (mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄).X j' :=
-  mapBifunctor.D₂ _ _ _ _ _ _
+  mapBifunctor.D₂ ..
 
 end
 
@@ -568,7 +567,7 @@ variable (j j' : ι₄)
 noncomputable def D₁ :
     (mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄).X j ⟶
       (mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄).X j' :=
-  mapBifunctor.D₁ _ _ _ _ _ _
+  mapBifunctor.D₁ ..
 
 variable [HasGoodTrifunctor₂₃Obj F G₂₃ K₁ K₂ K₃ c₁₂ c₂₃ c₄]
 

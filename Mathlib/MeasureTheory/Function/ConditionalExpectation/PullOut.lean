@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 import Mathlib.MeasureTheory.Function.Holder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pull-out property of the conditional expectation
 
@@ -36,7 +39,6 @@ conditional expectation, pull-out, bilinear map
 -/
 
 public section
-
 
 open MeasureTheory.Lp Filter ContinuousLinearMap
 

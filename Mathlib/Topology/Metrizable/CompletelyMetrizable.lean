@@ -9,6 +9,9 @@ public import Mathlib.Topology.MetricSpace.Gluing
 
 import Mathlib.Topology.Metrizable.Uniformity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completely (pseudo)metrizable spaces
 
@@ -26,7 +29,6 @@ hypothesis is not needed and the right assumption is then `IsCompletelyMetrizabl
   there exists a pseudometric space structure compatible with the topology which makes the space
   complete. To endow such a space with a compatible distance, use
   `letI := upgradeIsCompletelyPseudoMetrizable X`.
-
 * `IsCompletelyMetrizableSpace X`: A topological space is completely metrizable if
   there exists a metric space structure compatible with the topology which makes the space
   complete. To endow such a space with a compatible distance, use
@@ -156,6 +158,7 @@ end IsCompletelyPseudoMetrizableSpace
 compatible with the topology which makes the space complete.
 To endow such a space with a compatible distance, use
 `letI := upgradeIsCompletelyMetrizable X`. -/
+@[pibase topology P000055]
 class IsCompletelyMetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop where
   complete : ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
     @CompleteSpace X m.toUniformSpace

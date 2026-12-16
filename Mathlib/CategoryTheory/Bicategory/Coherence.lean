@@ -37,7 +37,6 @@ theorem follows immediately from this fact.
 
 @[expose] public section
 
-
 open Quiver (Path)
 
 open Quiver.Path
@@ -71,7 +70,6 @@ bicategory.
 def inclusionPath (a b : B) : Discrete (Path.{v} a b) ⥤ Hom a b :=
   Discrete.functor inclusionPathAux
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The inclusion from the locally discrete bicategory on the path category into the free bicategory
 as a prelax functor. This will be promoted to a pseudofunctor after proving the coherence theorem.
 See `inclusion`.
