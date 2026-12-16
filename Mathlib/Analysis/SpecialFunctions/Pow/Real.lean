@@ -9,6 +9,9 @@ module
 public meta import Mathlib.Data.Nat.NthRoot.Defs
 public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Power function on `ℝ`
 
 We construct the power functions `x ^ y`, where `x` and `y` are real numbers.

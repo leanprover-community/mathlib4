@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dedekind rings and domains
 
@@ -37,9 +40,9 @@ to add a `(h : ¬ IsField A)` assumption whenever this is explicitly needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -136,7 +139,7 @@ theorem isDedekindRing_iff (K : Type*) [CommRing K] [Algebra A K] [IsFractionRin
 /-- A Dedekind domain is an integral domain that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
-This is definition 3.2 of [Neukirch1992].
+This is definition 3.2 of {cite "Neukirch1992"}[Neukirch 1992].
 
 This is exactly `IsDedekindRing` plus the `IsDomain` hypothesis.
 

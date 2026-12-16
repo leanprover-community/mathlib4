@@ -11,11 +11,14 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A "module topology" for modules over a topological ring
 
 If `R` is a topological ring acting on an additive abelian group `A`, we define the
-*module topology* to be the finest topology on `A` making both the maps
+_module topology_ to be the finest topology on `A` making both the maps
 `• : R × A → A` and `+ : A × A → A` continuous (with all the products having the
 product topology). Note that `- : A → A` is also automatically continuous as it is `a ↦ (-1) • a`.
 

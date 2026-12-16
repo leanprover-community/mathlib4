@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.NumberField.Norm
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Topology.Instances.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite places of a number field
 

@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Grothendieck
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Limits.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Final and initial functors
 
@@ -49,7 +52,7 @@ Grothendieck construction (`Grothendieck.pre` and `Grothendieck.map`).
 ## Naming
 
 There is some discrepancy in the literature about naming; some say 'cofinal' instead of 'final'.
-The explanation for this is that the 'co' prefix here is *not* the usual category-theoretic one
+The explanation for this is that the 'co' prefix here is _not_ the usual category-theoretic one
 indicating duality, but rather indicating the sense of "along with".
 
 ## See also
@@ -65,7 +68,7 @@ Dualise condition 3 above and the implications 2 ⇒ 3 and 3 ⇒ 1 to initial fu
 
 * https://stacks.math.columbia.edu/tag/09WN
 * https://ncatlab.org/nlab/show/final+functor
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Section 2.11.
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.11.
   (Note he reverses the roles of definition and main result relative to here!)
 -/
 
@@ -197,7 +200,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : d ⟶ F.obj X₀` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : d ⟶ F.obj X), Sort*)
     (h₁ :
@@ -537,7 +540,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : F.obj X₀ ⟶ d` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : F.obj X ⟶ d), Sort*)
     (h₁ :

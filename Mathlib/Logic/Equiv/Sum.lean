@@ -10,6 +10,9 @@ public import Mathlib.Data.Sigma.Basic
 public import Mathlib.Logic.Equiv.Prod
 public import Mathlib.Tactic.Coe
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence between sum types
 

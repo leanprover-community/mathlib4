@@ -61,6 +61,7 @@ section LocallyPathConnectedSpace
 
 /-- A topological space is locally path connected if, at every point, path connected
 neighborhoods form a neighborhood basis. -/
+@[pibase topology P000042]
 class LocallyPathConnectedSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Each neighborhood filter has a basis of path-connected neighborhoods. -/
   path_connected_basis : ∀ x : X, (𝓝 x).HasBasis (fun s : Set X => s ∈ 𝓝 x ∧ IsPathConnected s) id

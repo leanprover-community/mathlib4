@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.RingTheory.Polynomial.GaussNorm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sup Norm of Polynomials
 

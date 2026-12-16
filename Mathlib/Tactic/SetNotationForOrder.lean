@@ -13,6 +13,9 @@ public import Mathlib.Order.Notation -- shake: keep
 public import Mathlib.Tactic.Translate.GuessName
 public import Mathlib.Util.AddRelatedDecl
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set notation for order operations
 

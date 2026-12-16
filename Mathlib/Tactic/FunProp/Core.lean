@@ -13,6 +13,9 @@ public meta import Qq
 public import Batteries.Tactic.Exact
 public import Mathlib.Tactic.FunProp.Theorems
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tactic `fun_prop` for proving function properties like `Continuous f`, `Differentiable ℝ f`, ...
 -/
@@ -224,7 +227,7 @@ def applyApplyRule (funPropDecl : FunPropDecl) (e : Expr)
   return none
 
 /--
-Try to prove `e` using *composition lambda theorem*.
+Try to prove `e` using _composition lambda theorem_.
 
 For example, `e = q(Continuous fun x ↦ f (g x))` and `funPropDecl` is `FunPropDecl` for
 `Continuous`
@@ -317,7 +320,7 @@ def letCase (funPropDecl : FunPropDecl) (e : Expr) (f : Expr)
 
   | _ => throwError "expected expression of the form `fun x ↦ lam y := ..; ..`"
 
-/-- Prove function property of using *morphism theorems*. -/
+/-- Prove function property of using _morphism theorems_. -/
 def applyMorRules (funPropDecl : FunPropDecl) (e : Expr) (fData : FunctionData)
     (funProp : Expr → FunPropM (Option Result)) : FunPropM (Option Result) := do
   trace[Debug.Meta.Tactic.fun_prop] "applying morphism theorems to {← ppExpr e}"
@@ -470,7 +473,7 @@ def getLocalTheorems (funPropDecl : FunPropDecl) (funOrigin : Origin)
 
   return thms
 
-/-- Try to apply *function theorems* `thms` to `e`. -/
+/-- Try to apply _function theorems_ `thms` to `e`. -/
 def tryTheorems (funPropDecl : FunPropDecl) (e : Expr) (fData : FunctionData)
     (thms : Array FunctionTheorem) (funProp : Expr → FunPropM (Option Result)) :
     FunPropM (Option Result) := do

@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.DerivationBundle
 public import Mathlib.RingTheory.Derivation.Lie
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Left invariant derivations
 

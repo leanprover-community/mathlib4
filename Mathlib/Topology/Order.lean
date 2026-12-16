@@ -8,12 +8,15 @@ module
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Defs.Induced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordering on topologies and (co)induced topologies
 
 Topologies on a fixed type `α` are ordered, by reverse inclusion.  That is, for topologies `t₁` and
 `t₂` on `α`, we write `t₁ ≤ t₂` if every set open in `t₂` is also open in `t₁`.  (One also calls
-`t₁` *finer* than `t₂`, and `t₂` *coarser* than `t₁`.)
+`t₁` _finer_ than `t₂`, and `t₂` _coarser_ than `t₁`.)
 
 Any function `f : α → β` induces
 
@@ -245,7 +248,7 @@ that is that its topology equals the indiscrete topology `⊤`.
 
 This can also go by the name "trivial topology" or "codiscrete topology".
 -/
-@[mk_iff]
+@[mk_iff, pibase topology P000129]
 class IndiscreteTopology (α) [TopologicalSpace α] where
   eq_top (α) : ‹TopologicalSpace α› = ⊤
 
@@ -307,6 +310,7 @@ theorem continuous_of_indiscreteTopology {β} [TopologicalSpace β] [IndiscreteT
 
 /-- A topological space is discrete if every set is open, that is,
   its topology equals the discrete topology `⊥`. -/
+@[pibase topology P000052]
 class DiscreteTopology (α : Type*) [t : TopologicalSpace α] : Prop where
   /-- The `TopologicalSpace` structure on a type with discrete topology is equal to `⊥`. -/
   eq_bot : t = ⊥

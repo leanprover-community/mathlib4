@@ -10,6 +10,9 @@ public import Mathlib.ModelTheory.Algebra.Ring.Basic
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The First-Order Theory of Fields
 

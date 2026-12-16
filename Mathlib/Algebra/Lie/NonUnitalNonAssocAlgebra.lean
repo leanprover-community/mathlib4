@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Lie.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie algebras as non-unital, non-associative algebras
 

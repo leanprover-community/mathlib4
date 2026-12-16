@@ -9,6 +9,9 @@ public meta import Batteries.Lean.Position
 public meta import Lean.Elab.Command
 public meta import Mathlib.Lean.Elab.InfoTree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A linter for declarations with local instances that overlap
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Fréchet derivative: definition
 
@@ -123,7 +126,7 @@ def HasFDerivWithinAt (f : E → F) (f' : E →L[𝕜] F) (s : Set E) (x : E) :=
 def HasFDerivAt (f : E → F) (f' : E →L[𝕜] F) (x : E) :=
   HasFDerivAtFilter f f' (𝓝 x ×ˢ pure x)
 
-/-- A function `f` has derivative `f'` at `a` in the sense of *strict differentiability*
+/-- A function `f` has derivative `f'` at `a` in the sense of _strict differentiability_
 if `f x - f y - f' (x - y) = o(x - y)` as `x, y → a`. This form of differentiability is required,
 e.g., by the inverse function theorem. Any `C^1` function on a vector space over `ℝ` is strictly
 differentiable but this definition works, e.g., for vector spaces over `p`-adic numbers. -/

@@ -14,6 +14,7 @@ public import Mathlib.Order.Setoid.Basic
 
 import Mathlib.Algebra.Group.Action.Pi
 import Mathlib.Algebra.Ring.Pi
+import Mathlib.Tactic.Positivity.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

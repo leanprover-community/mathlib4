@@ -14,6 +14,9 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 import Mathlib.Data.Finset.Sort
 import Mathlib.Order.Interval.Set.ProjIcc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions of bounded variation
 
@@ -239,7 +242,7 @@ theorem lowerSemicontinuous_aux {ι : Type*} {F : ι → α → M} {p : Filter �
     exact fun i _ => Tendsto.edist (Ffs (u i.succ) (us i.succ)) (Ffs (u i) (us i))
   exact (this.eventually_const_lt hlt).mono fun i h => h.trans_le (sum_le um us)
 
-/-- The map `(eVariationOn · s)` is lower semicontinuous for pointwise convergence *on `s`*.
+/-- The map `(eVariationOn · s)` is lower semicontinuous for pointwise convergence _on `s`_.
 Pointwise convergence on `s` is encoded here as uniform convergence on the family consisting of the
 singletons of elements of `s`.
 -/

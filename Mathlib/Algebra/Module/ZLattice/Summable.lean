@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convergence of `p`-series on lattices
 

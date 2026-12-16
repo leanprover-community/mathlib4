@@ -15,6 +15,9 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.TietzeExtension
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite measures
 
@@ -80,7 +83,7 @@ considerations:
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
 
 ## Tags
 

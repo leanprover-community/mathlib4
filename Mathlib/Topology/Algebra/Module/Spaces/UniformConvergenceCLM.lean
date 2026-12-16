@@ -12,6 +12,9 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topologies of uniform convergence on the space of continuous linear maps
 
@@ -55,7 +58,7 @@ The most important examples for such topologies are:
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -485,7 +488,7 @@ variable (𝔖 : Set (Set E)) (𝔗 : Set (Set F))
 
 set_option backward.isDefEq.respectTransparency false in
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G]
@@ -502,7 +505,7 @@ def precompUniformConvergenceCLM [IsTopologicalAddGroup G] [ContinuousConstSMul 
         (UniformConvergenceCLM.isEmbedding_coeFn _ _ _).continuous
 
 set_option backward.isDefEq.respectTransparency false in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map for the uniform
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map for the uniform
 convergence topology. -/
 @[simps]
 def postcompUniformConvergenceCLM [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]

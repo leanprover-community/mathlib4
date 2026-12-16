@@ -9,6 +9,9 @@ public import Mathlib.Algebra.GCDMonoid.Multiset
 public import Mathlib.Algebra.GCDMonoid.Nat
 public import Mathlib.Data.Finset.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # GCD and LCM operations on finsets
 

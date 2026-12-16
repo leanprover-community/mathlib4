@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation isomorphisms form a group
 

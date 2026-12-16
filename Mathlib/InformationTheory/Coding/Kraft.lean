@@ -12,6 +12,9 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kraft's Inequality
 
@@ -30,7 +33,7 @@ codewords follows by bounding every finite partial sum.
 
 ## References
 
-* [T. M. Cover, J. A. Thomas, *Elements of information theory*][coverthomas2006], Chapter 5.
+* {cite "coverthomas2006"}[T. M. Cover, J. A. Thomas, _Elements of information theory_], Chapter 5.
 -/
 
 public section

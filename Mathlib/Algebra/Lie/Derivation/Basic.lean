@@ -9,10 +9,13 @@ public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.Nilpotent.Exp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie derivations
 
-This file defines *Lie derivations* and establishes some basic properties.
+This file defines _Lie derivations_ and establishes some basic properties.
 
 ## Main definitions
 
@@ -68,7 +71,7 @@ instance instLinearMapClass : LinearMapClass (LieDerivation R L M) R L M where
 
 theorem toFun_eq_coe : D.toFun = ⇑D := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (D : LieDerivation R L M) : L → M := D
 
 initialize_simps_projections LieDerivation (toFun → apply)

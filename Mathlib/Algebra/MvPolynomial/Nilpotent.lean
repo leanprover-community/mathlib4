@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.Polynomial.Nilpotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nilpotents and units in multivariate polynomial rings
 
@@ -71,7 +74,7 @@ theorem isUnit_iff : IsUnit P ↔ IsUnit (P.coeff 0) ∧ ∀ i ≠ 0, IsNilpoten
     simp [Finsupp.equivMapDomain_eq_mapDomain, -Equiv.optionSubtypeNe_symm_apply,
       coeff_rename_mapDomain _ (Equiv.optionSubtypeNe i).symm.injective]
   · have : IsNilpotent (P - C (P.coeff 0)) := by
-      simp +contextual [isNilpotent_iff, apply_ite, eq_comm, h₂]
+      simp +contextual [isNilpotent_iff, apply_ite, h₂]
     simpa using this.isUnit_add_right_of_commute (h₁.map C) (.all _ _)
 
 instance : IsLocalHom (C : _ →+* MvPolynomial σ R) where

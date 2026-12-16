@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Disjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The order on `Prop`
 
