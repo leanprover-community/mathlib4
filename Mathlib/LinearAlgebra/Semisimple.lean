@@ -99,8 +99,7 @@ See also `Module.End.isFinitelySemisimple_iff`.
 -/
 lemma isFinitelySemisimple_iff' :
     f.IsFinitelySemisimple ↔ ∀ p (hp : p ∈ invtSubmodule f),
-      Module.Finite R p →
-        IsSemisimple (LinearMap.restrict f (.of_mem_invtSubmodule hp)) :=
+      Module.Finite R p → IsSemisimple (f.restrict (.of_mem_invtSubmodule hp)) :=
   Iff.rfl
 
 /-- A characterisation of `Module.End.IsFinitelySemisimple` using only the lattice of submodules of
