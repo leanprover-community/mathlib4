@@ -742,10 +742,8 @@ theorem conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict
       (f.restrict (.of_mem_invtSubmodule hp)).prodMap
         (f.restrict (.of_mem_invtSubmodule hq)) := by
   refine LinearMap.prod_ext (LinearMap.ext fun x ↦ ?_) (LinearMap.ext fun y ↦ ?_)
-  · simp [LinearEquiv.conj_apply, -LinearMap.coe_restrict_apply,
-      ← LinearMap.coe_restrict_apply (.of_mem_invtSubmodule hp)]
-  · simp [LinearEquiv.conj_apply, -LinearMap.coe_restrict_apply,
-      ← LinearMap.coe_restrict_apply (.of_mem_invtSubmodule hq)]
+  · simpa [Subtype.ext_iff] using hp x.prop
+  · simpa [Subtype.ext_iff] using hq y.prop
 
 end Submodule
 
