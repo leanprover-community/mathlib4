@@ -453,22 +453,22 @@ lemma exists_isStationary_preimage_singleton_of_cardinalMk_range_lt_cof {f : α 
   grind
 
 open Ordinal in
-/-- For a regular cardinal `μ < cof α`, the set `{x | cof (Iio x) = μ}` is stationary in `α`. -/
-theorem isStationary_setOfPred_cof_Iio_eq {μ : Cardinal.{v}} (hμ : μ.IsRegular) (h : μ < cof α) :
-    IsStationary {x : α | cof (Iio x) = μ} := by
+/-- For a regular cardinal `c < cof α`, the set `{x | cof (Iio x) = c}` is stationary in `α`. -/
+theorem isStationary_setOfPred_cof_Iio_eq {c : Cardinal.{v}} (hc : c.IsRegular) (h : c < cof α) :
+    IsStationary {x : α | cof (Iio x) = c} := by
   intro C hC
-  have hμC : μ.ord < typeLT C :=
+  have h' : c.ord < typeLT C :=
     (ord_lt_ord.2 (h.trans_le (cof_le hC.isCofinal))).trans_le (ord_le_type _)
-  obtain ⟨x, hx⟩ := typein_surj (· < ·) hμC
-  have hx' : IsSuccLimit x := by simpa [← hx] using isSuccLimit_ord hμ.aleph0_le
+  obtain ⟨x, hx⟩ := typein_surj (· < ·) h'
+  have hx' : IsSuccLimit x := by simpa [← hx] using isSuccLimit_ord hc.aleph0_le
   refine ⟨x.val, ?_, x.property⟩
-  rw [mem_ofPred_eq, hC.isNormal_subtypeVal.cof_Iio hx', Order.cof_Iio, hx, hμ.cof_ord]
+  rw [mem_ofPred_eq, hC.isNormal_subtypeVal.cof_Iio hx', Order.cof_Iio, hx, hc.cof_ord]
 
-/-- For regular cardinals `μ < κ`, the set `{o < κ | cof o = μ}` is stationary in `κ`. -/
-lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {μ κ : Cardinal.{v}} (hκ : κ.IsRegular)
-    (hμ : μ.IsRegular) (h : μ < κ) : IsStationary {o : Iio κ.ord | Ordinal.cof o = μ} := by
-  have := isStationary_setOfPred_cof_Iio_eq (α := Iio κ.ord) hμ.lift.{v + 1}
-    (by simpa [hκ.lift.cof_ord] using h)
+/-- For regular cardinals `a < b`, the set `{o < b | cof o = a}` is stationary in `b`. -/
+lemma Cardinal.IsRegular.isStationary_setOfPred_cof_eq {a b : Cardinal.{v}} (ha : a.IsRegular)
+    (hb : b.IsRegular) (h : a < b) : IsStationary {o : Iio b.ord | Ordinal.cof o = a} := by
+  have := isStationary_setOfPred_cof_Iio_eq (α := Iio b.ord) ha.lift.{v + 1}
+    (by simpa [hb.lift.cof_ord] using h)
   convert! this with x
   rw [Ordinal.cof_Iio_subtype, lift_inj]
 
