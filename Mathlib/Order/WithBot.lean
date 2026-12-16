@@ -259,7 +259,7 @@ theorem unbot_inj {a b : WithBot α} (ha : a ≠ ⊥) (hb : b ≠ ⊥) :
     a.unbot ha = b.unbot hb ↔ a = b := by
   rw [unbot_eq_iff, coe_unbot]
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem map_eq_coe_unbot (f : α → β) {a : WithBot α} (ha : a ≠ ⊥) :
     WithBot.map f a = f (a.unbot ha) := by
   lift a to α using ha
