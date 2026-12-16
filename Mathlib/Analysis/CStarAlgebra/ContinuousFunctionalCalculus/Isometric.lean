@@ -512,6 +512,34 @@ instance Nonneg.instNonUnitalIsometricContinuousFunctionalCalculus :
 
 end NonUnital
 
+section CStarRing
+
+variable {𝕜 A : Type*} [RCLike 𝕜] {p : A → Prop}
+
+theorem IsometricContinuousFunctionalCalculus.of_cStarRing [NormedRing A] [StarRing A]
+    [CStarRing A] [CompleteSpace A] [NormedAlgebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p] :
+    IsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcHom ha : C(σ 𝕜 a, 𝕜) →⋆ₐ[𝕜] A) (cfcHom_continuous ha) f) ?_
+    rw [f.norm_le (by positivity)]
+    exact fun r ↦ spectrum.norm_le_norm_of_mem <| cfcHom_map_spectrum ha f ▸ ⟨r, rfl⟩
+
+open ContinuousMapZero in
+theorem NonUnitalIsometricContinuousFunctionalCalculus.of_cStarRing [NonUnitalNormedRing A]
+    [StarRing A] [CStarRing A] [CompleteSpace A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
+    [SMulCommClass 𝕜 A A] [NonUnitalContinuousFunctionalCalculus 𝕜 A p] :
+    NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcₙHom ha : C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] A) (cfcₙHom_continuous ha) f) ?_
+    rw [ContinuousMapZero.norm_def, f.toContinuousMap.norm_le (by positivity)]
+    exact fun r ↦ quasispectrum.norm_le_norm_of_mem <| cfcₙHom_map_quasispectrum ha f ▸ ⟨r, rfl⟩
+
+end CStarRing
+
 section Unitization
 
 open ContinuousMapZero Unitization
@@ -526,15 +554,9 @@ namespace Unitization
 variable [CompleteSpace A]
 
 theorem isometricContinuousFunctionalCalculus (hp₁ : ∀ y : Unitization 𝕜 A, p₁ y ↔ p y.snd) :
-    IsometricContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ where
-  toContinuousFunctionalCalculus := continuousFunctionalCalculus hp₁
-  isometric y hy := by
-    have := continuousFunctionalCalculus hp₁
-    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
-      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
-        (cfcHom hy : C(spectrum 𝕜 y, 𝕜) →⋆ₐ[𝕜] Unitization 𝕜 A) (cfcHom_continuous hy) f) ?_
-    rw [f.norm_le (by positivity)]
-    exact fun r ↦ spectrum.norm_le_norm_of_mem <| cfcHom_map_spectrum hy f ▸ ⟨r, rfl⟩
+    IsometricContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) p₁ :=
+  have := continuousFunctionalCalculus hp₁
+  .of_cStarRing
 
 end Unitization
 
