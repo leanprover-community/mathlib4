@@ -272,7 +272,7 @@ theorem logPoint_mem (x : Dyadic) (prec : ℕ) : Real.log (toReal x) ∈ logPoin
 def logPos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic where
   lb :=
     match I.lb with
-    | WithBot.some lb => if 0 < I.lb then (logPoint lb prec).lb else ⊥
+    | WithBot.some lb => if 0 < lb then (logPoint lb prec).lb else ⊥
     | ⊥ => ⊥
   ub :=
     match I.ub with
@@ -286,9 +286,9 @@ theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
   have hub {ub} (hub : x ≤ toReal ub) : ↑(log x) ≤ WithTop.map toReal (logPoint ub prec).ub :=
     (WithTop.coe_le_coe.mpr <| log_le_log hx₀ hub).trans <| logPoint_mem ub prec |>.right
   have hlb {lb} (hlb : toReal lb ≤ x) : WithBot.map toReal
-      (if 0 < WithBot.some lb then (logPoint lb prec).lb else ⊥) ≤ ↑(log x) := by
+      (if 0 < lb then (logPoint lb prec).lb else ⊥) ≤ ↑(log x) := by
     split_ifs with hlb₀
-    · rw [← WithBot.coe_zero, WithBot.coe_lt_coe, ← toReal_lt_toReal, toReal_zero] at hlb₀
+    · rw [← toReal_lt_toReal, toReal_zero] at hlb₀
       exact (WithBot.coe_le_coe.mpr <| log_le_log hlb₀ hlb).trans' <| logPoint_mem lb prec |>.left
     · simp
   unfold logPos
@@ -298,36 +298,19 @@ theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
   exacts [hub <| mem_Iic_coe x ub |>.mp hx, hlb <| mem_Ici_coe x lb |>.mp hx,
     ⟨hlb <| mem_mk_coe x lb ub |>.mp hx |>.left, hub <| mem_mk_coe x lb ub |>.mp hx |>.right⟩]
 
-/-- Logarithm of an `Interval Dyadic`, computed from the enclosures `logPoint` at the endpoints of
-its absolute value. When `0` lies in the interval, the result must also contain `log 0 = 0`. -/
+/-- Logarithm of an `Interval Dyadic`, computed by `logPos` on its absolute value. When `0` lies in
+the interval, the result must also contain `log 0 = 0`. -/
 @[expose]
 def log (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
-  let zero := if I.lb ≤ 0 ∧ 0 ≤ I.ub then some (.singleton 0) else none
-  let nonzero := if I.lb < 0 ∨ 0 < I.ub then some (logPos I.abs prec) else none
-  (zero.merge .hull nonzero).getD (.univ Dyadic)
+  I.splitZero (.singleton 0) (logPos I.abs prec)
 
 @[inclusion_op interval_dyadic_real]
 theorem log_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) :
     Real.log x ∈ log I prec := by
-  set f : Dyadic ↪o ℝ := Dyadic.toRealOrderEmbedding
-  have fzero : f 0 = 0 := toReal_zero
-  unfold log
-  extract_lets zero nonzero
-  by_cases hx₀ : x = 0
-  · subst x
-    have hIlb : I.lb ≤ 0 := Interval.lb_le_of_mem_map f hx (by simp [fzero])
-    have hIub : 0 ≤ I.ub := Interval.le_ub_of_mem_map f hx (by simp [fzero])
-    apply Interval.mem_map_getD_merge_left f (by simp [zero, hIlb, hIub])
-    simp only [hIlb, hIub, and_self, ↓reduceIte, Option.getD_some, log_zero, zero]
-    rw [← fzero]
-    exact Interval.mem_map_singleton 0 f
-  · have hJ : I.lb < 0 ∨ 0 < I.ub := by
-      rcases lt_or_gt_of_ne hx₀ with hx₀ | hx₀
-      · exact Or.inl <| Interval.lb_lt_of_mem_map f hx (by simpa [fzero])
-      · exact Or.inr <| Interval.lt_ub_of_mem_map f hx (by simpa [fzero])
-    apply Interval.mem_map_getD_merge_right f (by simp [nonzero, hJ])
-    simp only [hJ, ↓reduceIte, Option.getD_some, nonzero]
-    rw [← log_abs]
-    exact log_mem_logPos (abs_mem hx) (abs_pos.mpr hx₀) prec
+  rcases eq_or_ne x 0 with rfl | hx₀
+  · exact Interval.mem_map_splitZero_left toRealOrderEmbedding toReal_zero hx <|
+      mem_iff_mem_map.mp <| by simpa using natCast_mem 0
+  · exact Interval.mem_map_splitZero_right toRealOrderEmbedding toReal_zero hx hx₀ <|
+      log_abs x ▸ log_mem_logPos (abs_mem hx) (abs_pos.mpr hx₀) prec
 
 end Inclusion.IntervalDyadicReal

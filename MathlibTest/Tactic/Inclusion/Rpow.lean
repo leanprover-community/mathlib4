@@ -25,9 +25,9 @@ example {x : ℝ} (hx : 0 ≤ x) : 0 ≤ x ^ (2 : ℝ) := by dyadic_interval
 
 example {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 ≤ x ^ y := by dyadic_interval
 
-example {x : ℝ} (hx : 1 ≤ x) : x ^ (0 : ℝ) = 1 := by dyadic_interval
+example {x : ℝ} (hx : 0 ≤ x) : x ^ (0 : ℝ) = 1 := by dyadic_interval
 
-example {x : ℝ} (hx : x ∈ Set.Icc 1 2) : x ^ (2 : ℝ) ∈ Set.Icc 0.99 4.01 := by
+example {x : ℝ} (hx : x ∈ Set.Icc 1 2) : x ^ (2 : ℝ) ∈ Set.Icc 1 4.01 := by
   dyadic_interval [prec := 10]
 
 example {x : ℝ} (hx : x ∈ Set.Icc 1 2) : (2 : ℝ) ^ x ∈ Set.Icc 1.9 4.1 := by
