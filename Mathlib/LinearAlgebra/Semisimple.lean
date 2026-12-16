@@ -57,8 +57,8 @@ def IsSemisimple := IsSemisimpleModule R[X] (AEval' f)
 /-- A weaker version of semisimplicity that only prescribes behaviour on finitely-generated
 submodules. -/
 def IsFinitelySemisimple : Prop :=
-  ∀ p (hp : p ∈ invtSubmodule f), Module.Finite R p → IsSemisimple (LinearMap.restrict f
-    (.of_mem_invtSubmodule hp))
+  ∀ p (hp : p ∈ invtSubmodule f), Module.Finite R p →
+    IsSemisimple (f.restrict (.of_mem_invtSubmodule hp))
 
 variable {f}
 
