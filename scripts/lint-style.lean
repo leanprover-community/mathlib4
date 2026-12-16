@@ -20,6 +20,7 @@ This file defines the `lint-style` executable which runs all text-based style li
 The linters themselves are defined in `Mathlib/Tactic/Linter/TextBased.lean`.
 
 In addition, this checks that
+
 - `Mathlib.Init` is (transitively) imported in all of mathlib, and
 - every file in `scripts` is documented in its top-level README.
 -/

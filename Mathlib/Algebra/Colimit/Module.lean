@@ -390,7 +390,7 @@ def map (g : (i : ι) → G i →+ G' i)
     (hg : ∀ i j h, (g j).comp (f i j h) = (f' i j h).comp (g i))
     {i : ι} (x : G i) :
     map g hg (of G f _ x) = of G' f' i (g i x) :=
-  lift_of _ _ _ _ _
+  lift_of ..
 
 @[simp] lemma map_id :
     map (fun _ ↦ AddMonoidHom.id _) (fun _ _ _ ↦ rfl) = AddMonoidHom.id (DirectLimit G f) := by

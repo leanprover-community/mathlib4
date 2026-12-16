@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subcategories of comma categories defined by morphism properties
 
@@ -17,8 +20,8 @@ Given functors `L : A ⥤ T` and `R : B ⥤ T` and morphism properties `P`, `Q` 
 on `T`, `A` and `B` respectively, we define the subcategory `P.Comma L R Q W` of
 `Comma L R` where
 
-- objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
-- morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
+* objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
+* morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
   right morphism satisfies `W`.
 
 For an object `X : T`, this specializes to `P.Over Q X` which is the subcategory of `Over X`
@@ -28,10 +31,10 @@ over a base `X`. Here `Q = ⊤`.
 
 ## Implementation notes
 
-- We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
+* We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
   special cases of the more general setup.
 
-- Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
+* Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
   is setup in the general case to allow for a later generalization if needed.
 -/
 
@@ -215,7 +218,7 @@ lemma Hom.hom_left {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.left = f.
 
 lemma Hom.hom_right {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.right = f.right := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Hom.Simps.hom {X Y : P.Comma L R Q W} (f : X.Hom Y) :
     X.toComma ⟶ Y.toComma :=
   f.hom
@@ -414,7 +417,7 @@ variable (R) in
 @[simps!, implicit_reducible]
 def mapLeft (l : L₁ ⟶ L₂) (hl : ∀ X : P.Comma L₂ R Q W, P (l.app X.left ≫ X.hom)) :
     P.Comma L₂ R Q W ⥤ P.Comma L₁ R Q W :=
-  lift (forget _ _ _ _ _ ⋙ CategoryTheory.Comma.mapLeft R l) hl
+  lift (forget .. ⋙ CategoryTheory.Comma.mapLeft R l) hl
     (fun f ↦ f.prop_hom_left) (fun f ↦ f.prop_hom_right)
 
 variable (L R) in
@@ -476,7 +479,7 @@ variable (L) in
 @[simps!, implicit_reducible]
 def mapRight (r : R₁ ⟶ R₂) (hr : ∀ X : P.Comma L R₁ Q W, P (X.hom ≫ r.app X.right)) :
     P.Comma L R₁ Q W ⥤ P.Comma L R₂ Q W :=
-  lift (forget _ _ _ _ _ ⋙ CategoryTheory.Comma.mapRight L r) hr
+  lift (forget .. ⋙ CategoryTheory.Comma.mapRight L r) hr
     (fun f ↦ f.prop_hom_left) (fun f ↦ f.prop_hom_right)
 
 variable (L R) in
@@ -552,8 +555,8 @@ protected abbrev Arrow : Type _ := P.Comma (𝟭 T) (𝟭 T) Q W
 /-- The forgetful functor from the full subcategory of `Arrow T` defined by `P` to `Arrow T`. -/
 protected abbrev Arrow.forget : P.Arrow Q W ⥤ Arrow T := Comma.forget (𝟭 T) (𝟭 T) P Q W
 
-instance : (Arrow.forget P Q W).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Arrow.forget P ⊤ ⊤).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Arrow.forget P Q W).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Arrow.forget P ⊤ ⊤).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Arrow.forget_comp_leftFunc_map {A B : P.Arrow Q W} (f : A ⟶ B) :
@@ -650,8 +653,8 @@ protected abbrev Over : Type _ :=
 protected abbrev Over.forget : P.Over Q X ⥤ Over X :=
   Comma.forget (Functor.id T) (Functor.fromPUnit.{0} X) P Q ⊤
 
-instance : (Over.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Over.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Over.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Over.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Over.forget_comp_forget_map {A B : P.Over Q X} (f : A ⟶ B) :
@@ -736,8 +739,8 @@ protected abbrev Under : Type _ :=
 protected abbrev Under.forget : P.Under Q X ⥤ Under X :=
   Comma.forget (Functor.fromPUnit.{0} X) (Functor.id T) P ⊤ Q
 
-instance : (Under.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Under.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Under.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Under.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Under.forget_comp_forget_map {A B : P.Under Q X} (f : A ⟶ B) :
@@ -842,7 +845,7 @@ def CostructuredArrow.isoMk {A B : P.CostructuredArrow Q F X} (f : A.left ≅ B.
 /-- The forgetful functor from the subcategory `P.CostructuredArrow Q F X`. -/
 protected abbrev CostructuredArrow.forget :
     P.CostructuredArrow Q F X ⥤ CostructuredArrow F X :=
-  Comma.forget _ _ _ _ _
+  Comma.forget ..
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj A ⟶ X` as an arrow over `X`. -/
 @[simps, implicit_reducible]

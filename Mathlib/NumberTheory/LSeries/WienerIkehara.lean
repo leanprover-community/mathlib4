@@ -20,6 +20,9 @@ import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.NumberTheory.LSeries.SumCoeff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Wiener-Ikehara Tauberian theorem
 
@@ -517,7 +520,7 @@ lemma exists_fourier_eq : ∃ g : 𝓢(ℝ, ℂ), ∀ y > 0, 𝓕 g ((2 * π)⁻
   simp [exp_log hy]
 
 include h hsmooth hsupp hplus in
-/-- A smoothed *Wiener-Ikehara Tauberian Theorem*: If `f` is a nonnegative arithmetic
+/-- A smoothed _Wiener-Ikehara Tauberian Theorem_: If `f` is a nonnegative arithmetic
 function with `∑ i < n, f i ≤ C * n` whose L-series has a simple pole at `s = 1` with residue `A`
 and otherwise extends continuously to the closed half-plane `re s ≥ 1`, then `f` behaves like `A`
 asymptotically with respect to smooth weights with compact support in `(0, ∞)`. -/
@@ -631,13 +634,13 @@ lemma eventually_sum_range_div_lt {c : ℝ} (hc : A < c) :
     hcs.summable_mul_natCast_div f hN₀.ne']
 
 include h in
-/-- The *Wiener-Ikehara Tauberian Theorem*, summing over naturals `n < N`; see
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n < N`; see
 `WienerIkehara.tendsto_sum_div` for the version summing over reals `n ≤ x`. -/
 public theorem tendsto_sum_range_div : Tendsto (fun N ↦ (∑ i ∈ .range N, f i) / N) atTop (𝓝 A) :=
   tendsto_order.mpr ⟨fun _ ↦ eventually_lt_sum_range_div h, fun _ ↦ eventually_sum_range_div_lt h⟩
 
 include h in
-/-- The *Wiener-Ikehara Tauberian Theorem*, summing over naturals `n ≤ x` for real `x`; see
+/-- The _Wiener-Ikehara Tauberian Theorem_, summing over naturals `n ≤ x` for real `x`; see
 `WienerIkehara.tendsto_sum_range_div` for the version summing over naturals `n < N`. -/
 public theorem tendsto_sum_div : Tendsto (fun x ↦ (∑ n ∈ .Icc 0 ⌊x⌋₊, f n) / x) atTop (𝓝 A) := by
   have : Tendsto (fun x ↦ (∑ i ∈ .range (⌊x⌋₊ + 1), f i) / (⌊x⌋₊ + 1) * ((⌊x⌋₊ + 1) / x)) atTop
