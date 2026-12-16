@@ -105,9 +105,6 @@ def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
 def homogeneousCochainsFunctor : TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ :=
     resolution'Functor k G ⋙ (invariantsFunctor k G).mapHomologicalComplex (.up ℕ)
 
--- lemma homogeneousCochainsFunctor_obj :
-    -- (homogeneousCochainsFunctor k G).obj = homogeneousCochains := rfl
-
 /-- Continuous cohomology `Hⁿ(G, -)` as a functor `TopRep k G ⥤ TopModuleCat k`. -/
 noncomputable abbrev _root_.continuousCohomologyFunctor (n : ℕ) : TopRep k G ⥤ TopModuleCat k :=
     homogeneousCochainsFunctor k G ⋙ homologyFunctor _ _ n
@@ -324,6 +321,10 @@ map `(HₜFunct k H n).map f`. -/
 lemma resMap_eq_comp (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     resMap φ f n = (resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f := by
   simp [resMap_eq, ← homologyMap_comp, cochainsResMap]
+
+lemma resNatTrans_app_eq_resMap (φ : H →ₜ* G) (n : ℕ) :
+    (resNatTrans k φ n).app X = resMap φ (𝟙 _) n := by
+  simp [resMap_eq_comp]
 
 @[simp]
 lemma resMap_id (X : TopRep k G) (n : ℕ) : resMap (.id G) (𝟙 X) n = 𝟙 _ := by
