@@ -317,6 +317,8 @@ alias CNF.coeff_one_left := cantorCoeff_one_left
 
 theorem cantorCoeff_opow_mul_add {b e x y : Ordinal} (hxb : x < b) (hy : y < b ^ e) :
     cantorCoeff b (b ^ e * x + y) = single e x + cantorCoeff b y := by
+  obtain rfl | hx := eq_or_ne x 0
+  · simp
   ext e'
   rw [add_apply]
   obtain rfl | he := eq_or_ne e e'
@@ -367,7 +369,7 @@ private theorem cantorEval_single_add' (b : Ordinal) {e x : Ordinal} {f : Ordina
     rw [← notMem_support_iff]
     exact fun he ↦ (h e he).false
   rw [cantorEval, support_single_add (by simpa) hx, Finset.sort_cons]
-  · simp only [Finsupp.add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
+  · simp only [add_apply, foldr_cons, single_eq_same, hf, add_zero, add_right_inj]
     apply foldr_ext
     intro e' he' _
     congr
@@ -468,7 +470,7 @@ theorem cantorCoeff_cantorEval {b : Ordinal} {f : Ordinal →₀ Ordinal} (hf : 
         exact (hf' _ he').ne
       · rw [notMem_support_iff.1 he']
         exact (hf 0).pos
-    rw [cantorEval_single_add' _ hf', cantorCoeff_opow_mul_add hx, IH IH']
+    rw [cantorEval_single_add' _ hf', cantorCoeff_opow_mul_add, IH IH']
     · apply (hf e).trans_eq'
       rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf' _ h).false
