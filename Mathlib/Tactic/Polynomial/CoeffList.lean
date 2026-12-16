@@ -58,9 +58,9 @@ trailing zeros). -/
 @[specialize] def divModWith [Semiring R] [DecidableEq R] (inv neg norm : R → R) (p q : List R) :
     List R × List R := Id.run do
   let q := q.rdropWhile (· == 0)
-  if q.isEmpty then return ([], (p.map norm).rdropWhile (· == 0))
-  let u := inv (coeffLead q)
   let mut rem := (p.map norm).rdropWhile (· == 0)
+  if q.isEmpty then return ([], rem)
+  let u := inv (coeffLead q)
   let mut quot : List R := []
   for _ in [0:rem.length + 1 - q.length] do
     if rem.length < q.length then break
@@ -86,5 +86,8 @@ shorter than `f`. -/
 def divModFp (p : ℕ) (g f : List ℕ) : List ℕ × List ℕ :=
   -- `a ^ (p - 2)` is the inverse of `a` modulo `p`.
   divModWith (Nat.powMod · (p - 2) p) (p - ·) (· % p) g f
+
+/-- The gcd of the coefficients of `p`. -/
+@[expose] def coeffGcd (p : List ℤ) : ℕ := p.foldr (fun a d ↦ Int.gcd a d) 0
 
 end Mathlib.Tactic.Polynomial

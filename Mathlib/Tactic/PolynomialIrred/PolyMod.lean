@@ -19,8 +19,8 @@ import Mathlib.Data.ZMod.Basic
 
 The core definition is `mulModCheck` which checks a product of polynomials in `𝔽ₚ[X]` modulo a
 polynomial `f` stated as lists of coefficients. This is done by evaluating both sides of an
-equation over `ℕ` at one large number for efficient kernel check (compared to checking
-the polynomial multiplication in the kernel which is `O(n²)`).
+equation over `ℕ` at one large number for more efficient kernel checking (compared to checking
+the polynomial multiplication which is `O(n²)`).
 
 `evalMul` and `evalPow` use it to prove products and powers in `𝔽ₚ[X]/(f)`.
 -/
@@ -31,7 +31,7 @@ public section
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- `Nat.ofDigits b l` written with the eliminator directly for smaller kernel steps (around 1/4
+/-- `Nat.ofDigits b l` written with the eliminator directly for fewer kernel steps (around 1/4
 of the kernel steps only). -/
 @[expose] noncomputable def ofDigits_k (b : ℕ) (l : List ℕ) : ℕ :=
   List.rec 0 (fun a _ v ↦ Nat.add a (Nat.mul b v)) l
@@ -57,20 +57,19 @@ noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℕ) : (ZMod p)[X] :=
     (ZMod p)[X] ⧸ Ideal.span {ofCoeffListZMod p f} :=
   Ideal.Quotient.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
 
-variable {b p : ℕ} {f g h q r c : List ℕ}
-
-theorem polyMod_X : polyMod p f [0, 1] = Ideal.Quotient.mk _ X := by
+theorem polyMod_X {p : ℕ} {f : List ℕ} : polyMod p f [0, 1] = Ideal.Quotient.mk _ X := by
   simp [polyMod, ofCoeffList_cons]
 
-theorem polyMod_mul_polyMod_of_mulModCheck (hc : mulModCheck b p f g h q r c = true) :
+theorem polyMod_mul_polyMod_of_mulModCheck {b p : ℕ} {f g h q r c : List ℕ}
+    (hc : mulModCheck b p f g h q r c = true) :
     polyMod p f g * polyMod p f h = polyMod p f r := by
   have key : ofCoeffList g * ofCoeffList h + ofCoeffList q * ofCoeffList f =
       ofCoeffList r + C p * ofCoeffList c := by
     simp only [mulModCheck, ofDigits_k_eq, Bool.and_eq_true] at hc
     refine eq_of_eval_eq_of_eval_one_lt (b := b) ?_ ?_ ?_
     · simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1
-    · simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.1.2
-    · simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2
+    · simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.2
+    · simpa [eval_ofCoeffList_eq_ofDigits] using hc.2
   simpa [polyMod] using
     congr(Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f}) (($key).map (Nat.castRingHom _)))
 
@@ -113,51 +112,49 @@ structure CoeffListLit where
 /-- The list `l` with its literal. -/
 def CoeffListLit.ofList (l : List ℕ) : CoeffListLit := ⟨l, toExpr l⟩
 
-/- The functions below take the modulus twice. Their statements share the term `fQ` for its
-coefficients, and their computations use the values `fp` of those coefficients modulo `p`. -/
-variable (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
+/- The functions below take the modulus twice. Their computations use the list `fp` of its
+coefficients modulo `p`, and their statements share the term `fpQ` for that list. -/
+variable (p : ℕ) (fp : List ℕ) (fpQ : Q(List ℕ))
 
-/-- Proves `polyMod p f g * polyMod p f h = polyMod p f r`, where `gh` is the product of `g` and
-`h`, `quot` is the quotient of `g * h - r` by `f` modulo `p`, the coefficients of `g`, `h` and `r`
-are below `p`, and `g`, `h` and `quot` have at most as many coefficients as `f`. -/
+/-- Proves `polyMod p fp g * polyMod p fp h = polyMod p fp r`, where `gh` is the product of `g` and
+`h`, `quot` is the quotient of `g * h - r` by `fp` modulo `p`, the coefficients of `g`, `h` and `r`
+are below `p`, and `g`, `h` and `quot` have at most as many coefficients as `fp`. -/
 def certifyMul (g h : Q(List ℕ)) (gh quot : List ℕ) (r : Q(List ℕ)) :
-    Q((polyMod $p $fQ $g) * (polyMod $p $fQ $h) = polyMod $p $fQ $r) :=
+    Q((polyMod $p $fpQ $g) * (polyMod $p $fpQ $h) = polyMod $p $fpQ $r) :=
   have negQuot := CoeffListLit.ofList (quot.map fun a ↦ (p - a) % p)
   have c : Q(List ℕ) := toExpr <| (coeffAddSmul 1 gh (coeffMul negQuot.coeffs fp)).map (· / p)
-  -- The two sides of the equation that `mulModCheck` tests below have a value at `1` below `b`
+  -- The two sides of the equation that `mulModCheck` tests have a value at `1` below `b`
   -- (the left side is a sum of two products of polynomials with at most `fp.length` coefficients,
   -- all below `p`, and the right side equals it).
   have b : ℕ := 2 * (fp.length * p) ^ 2
-  have hc : Q(mulModCheck $b $p $fQ $g $h $(negQuot.lit) $r $c = true) :=
-    reflBoolTrue
+  have hc : Q(mulModCheck $b $p $fpQ $g $h $(negQuot.lit) $r $c = true) := reflBoolTrue
   q(polyMod_mul_polyMod_of_mulModCheck $hc)
 
-/-- The remainder `r` of `g * h` modulo `f`, with a proof of
-`polyMod p f g * polyMod p f h = polyMod p f r`. -/
+/-- The remainder `r` of `g * h` modulo `fp`, with a proof of
+`polyMod p fp g * polyMod p fp h = polyMod p fp r`. -/
 def evalMul (g h : CoeffListLit) : (r : CoeffListLit) ×
-    Q((polyMod $p $fQ $(g.lit)) * (polyMod $p $fQ $(h.lit)) =
-      polyMod $p $fQ $(r.lit)) :=
+    Q((polyMod $p $fpQ $(g.lit)) * (polyMod $p $fpQ $(h.lit)) = polyMod $p $fpQ $(r.lit)) :=
   let gh := coeffMul g.coeffs h.coeffs
   let (quot, rem) := divModFp p gh fp
   have r := CoeffListLit.ofList rem
-  ⟨r, certifyMul p fp fQ g.lit h.lit gh quot r.lit⟩
+  ⟨r, certifyMul p fp fpQ g.lit h.lit gh quot r.lit⟩
 
-/-- The remainder `r` of `g ^ e` modulo `f` for `e ≠ 0`, with a proof of
-`polyMod p f g ^ e = polyMod p f r` by repeated squaring. -/
+/-- The remainder `r` of `g ^ e` modulo `fp` for `e ≠ 0`, with a proof of
+`polyMod p fp g ^ e = polyMod p fp r` by repeated squaring. -/
 partial def evalPow (g : CoeffListLit) (e : ℕ) :
-    (r : CoeffListLit) × Q((polyMod $p $fQ $(g.lit)) ^ $e = polyMod $p $fQ $(r.lit)) :=
+    (r : CoeffListLit) × Q((polyMod $p $fpQ $(g.lit)) ^ $e = polyMod $p $fpQ $(r.lit)) :=
   match e with
   | 1 => ⟨g, q(pow_one _)⟩
   | e =>
     have e₂ : ℕ := e / 2
     let ⟨y, hy⟩ := evalPow g e₂
-    let ⟨z, hz⟩ := evalMul p fp fQ y y
+    let ⟨z, hz⟩ := evalMul p fp fpQ y y
     if e % 2 = 0 then
       have he : Q($e = 2 * $e₂) := (q(Eq.refl $e) : Expr)
       ⟨z, q(pow_eq_of_eq_two_mul $he $hy $hz)⟩
     else
       have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
-      let ⟨w, hw⟩ := evalMul p fp fQ z g
+      let ⟨w, hw⟩ := evalMul p fp fpQ z g
       ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
 
 end Mathlib.Tactic.PolynomialIrred

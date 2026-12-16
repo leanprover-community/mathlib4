@@ -8,6 +8,7 @@ module
 public meta import Mathlib.Tactic.PolynomialIrred.PolyMod
 public meta import Mathlib.Util.Qq
 public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Tactic.Polynomial.CoeffList
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.Primality
 
@@ -21,20 +22,17 @@ import Mathlib.RingTheory.Polynomial.Content
 A primitive `f : ℤ[X]` of degree `n` is irreducible if Rabin's test shows it irreducible modulo a
 prime `p` that does not divide its leading coefficient.
 
-The two conditions of the rabin tests are checked by evaluating `X ^ p ^ n - X` in `𝔽ₚ[X]/(f)` and
-checking coprime to `X ^ p ^ m - X` modulo `p` for every proper divisor `m` of `n`.
+The test requires that, modulo `p`, `f` divides `X ^ p ^ n - X` and is coprime to `X ^ p ^ m - X`
+for every proper divisor `m` of `n`.
 `proveRabin` proves these facts for one `m` after another, each power `X ^ p ^ (m + 1)` from the
 one before it, and `RabinInvariant.irreducible` concludes.
 -/
 
-open Polynomial
+open Polynomial Mathlib.Tactic.Polynomial
 
 public section
 
 namespace Mathlib.Tactic.PolynomialIrred
-
-/-- The gcd of the coefficients `f`. -/
-@[expose] def coeffGcd (f : List ℤ) : ℕ := f.foldr (fun a d ↦ Int.gcd a d) 0
 
 private theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
     (ofCoeffList f).IsPrimitive := by
@@ -46,12 +44,12 @@ private theorem isPrimitive_ofCoeffList {f : List ℤ} (h : coeffGcd f = 1) :
     induction l <;> simp_all [coeffGcd, Int.dvd_coe_gcd_iff]
   exact isUnit_of_dvd_one (by simpa [h] using key f hmem)
 
-theorem isCoprime_X_pow_sub_X_of_mul_eq {p n : ℕ} {fp g u : List ℕ}
-    (hg : polyMod p fp [0, 1] ^ n = polyMod p fp g)
+theorem isCoprime_X_pow_sub_X_of_mul_eq {p e : ℕ} {fp g u : List ℕ}
+    (hg : polyMod p fp [0, 1] ^ e = polyMod p fp g)
     (hmul : polyMod p fp u * polyMod p fp g = polyMod p fp (1 :: u)) :
-    IsCoprime (ofCoeffListZMod p fp) (X ^ n - X) := by
+    IsCoprime (ofCoeffListZMod p fp) (X ^ e - X) := by
   let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
-  obtain ⟨c, hc⟩ : ofCoeffListZMod p fp ∣ v * (X ^ n - X) - 1 := by
+  obtain ⟨c, hc⟩ : ofCoeffListZMod p fp ∣ v * (X ^ e - X) - 1 := by
     rw [← Ideal.Quotient.eq_zero_iff_dvd]
     simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
   refine ⟨-c, v, ?_⟩
@@ -89,8 +87,8 @@ theorem RabinInvariant.irreducible {p n : ℕ} {f : List ℤ} {fp : List ℕ}
     refine Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero hlc) ?_
     simp only [← hf, List.getD_eq_getElem?_getD, List.getElem?_map]
     cases f[n]? <;> simp [Int.natMod_lt hp.ne_zero, hp.pos]
-  have hlen : f.length = n + 1 := by rw [← hn, ← hf, List.length_map]
   have hnat : (ofCoeffList f).natDegree = n := by
+    have hlen : f.length = n + 1 := by rw [← hn, ← hf, List.length_map]
     refine natDegree_eq_of_le_of_coeff_ne_zero ?_ fun h0 ↦ hcoeff (by rw [h0, map_zero])
     refine natDegree_le_iff_coeff_eq_zero.mpr fun i hi ↦ ?_
     rw [coeff_ofCoeffList, List.getD_eq_default _ _ (by lia)]
@@ -110,50 +108,51 @@ end
 
 public meta section
 
-open Lean Meta Qq Mathlib.Tactic.Polynomial
+open Lean Meta Qq
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- Proves that `f` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
-proves that `X ^ e` is `g` in `𝔽ₚ[X]/(f)`. The witness is the inverse `u` of `g - X`, with the
+/-- Proves that `fp` and `X ^ e - X` are coprime in `𝔽ₚ[X]` (`none` when they are not), where `hg`
+proves that `X ^ e` is `g` in `𝔽ₚ[X]/(fp)`. The witness is the inverse `u` of `g - X`, with the
 product `u * g = 1 + X * u`. -/
-def proveIsCoprime? (p : ℕ) (fp : List ℕ) (fQ : Q(List ℕ))
-    (g : CoeffListLit) {e : Q(ℕ)} (hg : Q(polyMod $p $fQ [0, 1] ^ $e = polyMod $p $fQ $(g.lit))) :
-    Option Q(IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $e - X)) :=
+def proveIsCoprime? (p : ℕ) (fp : List ℕ) (fpQ : Q(List ℕ))
+    (g : CoeffListLit) {e : Q(ℕ)} (hg : Q(polyMod $p $fpQ [0, 1] ^ $e = polyMod $p $fpQ $(g.lit))) :
+    Option Q(IsCoprime (ofCoeffListZMod $p $fpQ) (X ^ $e - X)) :=
   let d : List ℕ := (coeffAddSmul (p - 1) [0, 1] g.coeffs).map (· % p)
   have u := CoeffListLit.ofList (invMod p fp d)
   let (quot, rem) := divModFp p (coeffMul u.coeffs d) fp
   if rem == [1] then
-    let hmul := certifyMul p fp fQ u.lit g.lit (coeffMul u.coeffs g.coeffs) quot q(1 :: $(u.lit))
+    let hmul := certifyMul p fp fpQ u.lit g.lit (coeffMul u.coeffs g.coeffs) quot q(1 :: $(u.lit))
     some q(isCoprime_X_pow_sub_X_of_mul_eq $hg $hmul)
   else none
 
-/-- The state of Rabin's test modulo `p` on the polynomial with coefficients `fQ` and degree `n`. -/
-structure RabinState (p : ℕ) (fQ : Q(List ℕ)) (n : ℕ) where
+/-- The state of Rabin's test modulo `p` on the polynomial with coefficients `fpQ` and degree
+`n`. -/
+structure RabinState (p : ℕ) (fpQ : Q(List ℕ)) (n : ℕ) where
   /-- The number of rounds done. -/
   m : ℕ
-  /-- The coefficients of `X ^ p ^ m` in `𝔽ₚ[X]/(fQ)`. -/
+  /-- The coefficients of `X ^ p ^ m` in `𝔽ₚ[X]/(fpQ)`. -/
   g : CoeffListLit
   /-- The proof of the invariant. -/
-  proof : Q(RabinInvariant $p $fQ $n $m $(g.lit))
+  proof : Q(RabinInvariant $p $fpQ $n $m $(g.lit))
 
 /-- The state before the first round. -/
-def RabinState.init (p : ℕ) (fQ : Q(List ℕ)) (n : ℕ) : RabinState p fQ n :=
+def RabinState.init (p : ℕ) (fpQ : Q(List ℕ)) (n : ℕ) : RabinState p fpQ n :=
   ⟨0, ⟨[0, 1], q([0, 1])⟩, q(.zero)⟩
 
 /-- The state after one more round (`none` when `m` divides `n` and `X ^ p ^ m - X` is not coprime
 to the polynomial, which is then not irreducible modulo `p`). -/
-def RabinState.next? {p : ℕ} {fQ : Q(List ℕ)} {n : ℕ} (s : RabinState p fQ n)
-    (fp : List ℕ) : Option (RabinState p fQ n) := do
+def RabinState.next? {p : ℕ} {fpQ : Q(List ℕ)} {n : ℕ} (s : RabinState p fpQ n) (fp : List ℕ) :
+    Option (RabinState p fpQ n) := do
   let ⟨m, g, hm⟩ := s
-  let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fQ) (X ^ $p ^ $m - X)) ←
+  let hc : Q($m ∣ $n → IsCoprime (ofCoeffListZMod $p $fpQ) (X ^ $p ^ $m - X)) ←
     if m ∣ n then
-      let h ← proveIsCoprime? p fp fQ g q(($hm).pow_eq)
+      let h ← proveIsCoprime? p fp fpQ g q(($hm).pow_eq)
       pure q(fun _ ↦ $h)
     else
       have hd : Q(decide ($m ∣ $n) = false) := (q(Eq.refl false) : Expr)
       pure q(fun hmn ↦ absurd hmn (of_decide_eq_false $hd))
-  let ⟨g', hg⟩ := evalPow p fp fQ g p
+  let ⟨g', hg⟩ := evalPow p fp fpQ g p
   return ⟨m + 1, g', q(($hm).add_one $hg $hc)⟩
 
 /-- Proves `Irreducible (ofCoeffList f)` by Rabin's test modulo `p`, for a list `f` of at least
@@ -165,7 +164,7 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     try (Primality.provePrime p).run' {}
     catch e => throwError "{e.toMessageData} (Rabin's test is done modulo a prime)"
   let fp : List ℕ := f.map (·.natMod p)
-  if fp.getLastD 0 == 0 then
+  if coeffLead fp == 0 then
     return .error m!"{p} cannot be a divisor of the leading coefficient of the polynomial"
   let notIrreducible := m!"the polynomial is not irreducible modulo {p}"
   have fpQ : Q(List ℕ) := toExpr fp

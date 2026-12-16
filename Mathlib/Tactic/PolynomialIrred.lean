@@ -39,15 +39,15 @@ inductive Cert where
 def rabinSearchBound : ℕ := 200
 
 theorem irreducible_of_length_le_one {f : List ℤ} (hp : (f.getD 0 0).natAbs.Prime)
-    (hn : f.length ≤ 1) : Irreducible (ofCoeffList f) := by
+    (hlen : f.length ≤ 1) : Irreducible (ofCoeffList f) := by
   match f with
   | [] => simp [Nat.not_prime_zero] at hp
   | [a] =>
     simpa [ofCoeffList_cons] using (prime_C_iff.mpr (Int.prime_iff_natAbs_prime.mpr hp)).irreducible
 
 theorem irreducible_of_length_eq_two {f : List ℤ} (hprim : coeffGcd f = 1)
-    (hlc : f.getD 1 0 ≠ 0) (hn : f.length = 2) : Irreducible (ofCoeffList f) := by
-  obtain ⟨b, a, rfl⟩ := List.length_eq_two.mp hn
+    (hlc : f.getD 1 0 ≠ 0) (hlen : f.length = 2) : Irreducible (ofCoeffList f) := by
+  obtain ⟨b, a, rfl⟩ := List.length_eq_two.mp hlen
   have hab : IsCoprime a b := by
     simpa [Int.isCoprime_iff_gcd_eq_one, coeffGcd, Int.gcd_eq_natAbs, Nat.gcd_comm] using hprim
   simpa [ofCoeffList_cons, mul_comm, add_comm] using
@@ -59,21 +59,20 @@ handled separately. -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
   if l.length ≤ 1 then
-    -- A constant is irreducible when its absolute value is prime.
     let hp ←
       try (Primality.provePrime (l.getD 0 0).natAbs).run' {}
       catch e => throwError "{e.toMessageData} (a constant is irreducible exactly when its \
         absolute value is prime)"
-    let hn ← mkDecideProofQ q(List.length $l ≤ 1)
-    return q(irreducible_of_length_le_one $hp $hn)
+    let hlen ← mkDecideProofQ q(List.length $l ≤ 1)
+    return q(irreducible_of_length_le_one $hp $hlen)
   let hprim : Q(coeffGcd $l = 1) ←
     if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
     else throwError "the polynomial is not primitive"
   if l.length == 2 then
     -- A primitive polynomial of degree `1` is irreducible, so it needs no certificate.
-    have hn : Q(List.length $l = 2) := (q(Eq.refl 2) : Expr)
+    have hlen : Q(List.length $l = 2) := (q(Eq.refl 2) : Expr)
     let hlc ← mkDecideProofQ q(List.getD $l 1 0 ≠ 0)
-    return q(irreducible_of_length_eq_two $hprim $hlc $hn)
+    return q(irreducible_of_length_eq_two $hprim $hlc $hlen)
   match cert with
   | some (.rabin p) => ofExcept (← proveRabin p l hprim)
   | none =>
