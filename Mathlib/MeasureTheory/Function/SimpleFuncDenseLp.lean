@@ -245,7 +245,7 @@ theorem tendsto_approxOn_range_Lp [BorelSpace E] {f : β → E} [hp : Fact (1 �
   simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
     tendsto_approxOn_range_Lp_eLpNorm hp_ne_top fmeas hf.eLpNorm_lt_top
 
-theorem tendsto_approxOn_range_Lp_top [ProperSpace E] [BorelSpace E] {f : β → E}
+theorem tendsto_approxOn_range_Lp_top [BorelSpace E] [ProperSpace E] {f : β → E}
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : MemLp f ∞ μ) :
     Tendsto
