@@ -37,7 +37,7 @@ open TensorProduct Coalgebra Bialgebra Function
 /-- An equivalence of bialgebras is an invertible bialgebra homomorphism.
 
 To obtain a `RingHom` out of an `BialgEquiv` `e`, the `simp` normal form is
-`e.toAlgEquiv.toRingEquiv.toRingHom`. -/ -/
+`e.toAlgEquiv.toRingEquiv.toRingHom`. -/
 structure BialgEquiv (R : Type u) [CommSemiring R] (A : Type v) (B : Type w)
     [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B] extends A ≃ₗc[R] B, A ≃* B where
