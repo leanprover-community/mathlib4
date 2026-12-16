@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally uniform convergence
 
-We define a sequence of functions `Fₙ` to *converge locally uniformly* to a limiting function `f`
+We define a sequence of functions `Fₙ` to _converge locally uniformly_ to a limiting function `f`
 with respect to a filter `p`, spelled `TendstoLocallyUniformly F f p`, if for any `x ∈ s` and any
 entourage of the diagonal `u`, there is a neighbourhood `v` of `x` such that `p`-eventually we have
 `(f y, Fₙ y) ∈ u` for all `y ∈ v`.
@@ -18,7 +21,7 @@ entourage of the diagonal `u`, there is a neighbourhood `v` of `x` such that `p`
 It is important to note that this definition is somewhat non-standard; it is **not** in general
 equivalent to "every point has a neighborhood on which the convergence is uniform", which is the
 definition more commonly encountered in the literature. The reason is that in our definition the
-neighborhood `v` of `x` can depend on the entourage `u`; so our condition is *a priori* weaker than
+neighborhood `v` of `x` can depend on the entourage `u`; so our condition is _a priori_ weaker than
 the usual one, although the two conditions are equivalent if the domain is locally compact. See
 `tendstoLocallyUniformlyOn_of_forall_exists_nhds` for the one-way implication; the equivalence
 assuming local compactness is part of `tendstoLocallyUniformlyOn_tfae`.
@@ -83,7 +86,7 @@ theorem tendstoLocallyUniformlyOn_iff_tendstoLocallyUniformly_comp_coe :
     TendstoLocallyUniformlyOn F f p s ↔
       TendstoLocallyUniformly (fun i (x : s) => F i x) (f ∘ (↑)) p := by
   simp only [tendstoLocallyUniformly_iff_forall_tendsto, Subtype.forall', tendsto_map'_iff,
-    tendstoLocallyUniformlyOn_iff_forall_tendsto, ← map_nhds_subtype_val, prod_map_right]; rfl
+    tendstoLocallyUniformlyOn_iff_forall_tendsto, ← map_nhds_subtypeVal, prod_map_right]; rfl
 
 protected theorem TendstoUniformlyOn.tendstoLocallyUniformlyOn (h : TendstoUniformlyOn F f p s) :
     TendstoLocallyUniformlyOn F f p s := fun u hu _ _ =>

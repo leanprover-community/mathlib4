@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves on the Alexandrov topology of a preorder
 
@@ -19,7 +22,6 @@ functor `X ⥤ (Opens X)ᵒᵖ` sending `x : X` to the principal open `{y | x �
 Alexandrov topology.
 
 This file proves that this presheaf is a sheaf.
-
 -/
 
 @[expose] public section
@@ -80,7 +82,8 @@ abbrev generator (U : Opens X) :
     StructuredArrow (.op U) (principals X) ⥤ X :=
   StructuredArrow.proj (.op U) (principals X)
 
-/-- Given a structured arrow `f` with domain `iSup Us` over `principals X`,
+/--
+Given a structured arrow `f` with domain `iSup Us` over `principals X`,
 where `Us` is a family of `Opens X`, this functor sends `f` to the principal open
 associated with it, considered as an object in the full subcategory of all `V : Opens X`
 such that `V ≤ Us i` for some `i`.
@@ -94,7 +97,6 @@ def projSup {ι : Type v} (Us : ι → Opens X) :
   obj f := .op <| .mk (principalOpen f.right) <| exists_le_of_le_sup Us f.hom.unop.le
   map e := (ObjectProperty.homMk (homOfLE (principalOpen_le e.right.le))).op
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 variable {F} in
 /-- This is an auxiliary definition which is only meant to be used in `isLimit` below. -/
@@ -111,9 +113,7 @@ def lowerCone
         ⟨.mk .unit, f.right, 𝟙 _⟩
     naturality := by
       rintro x y e
-      simp only [Functor.const_obj_obj, Functor.comp_obj, Functor.const_obj_map,
-        Functor.op_obj, Functor.pointwiseRightKanExtension_obj,
-        Category.id_comp, Functor.comp_map, Category.assoc]
+      simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, Category.assoc]
       rw [← S.w ((projSup Us).map e), Category.assoc]
       congr 1
       let xx : StructuredArrow (Opposite.op (principalOpen x.right)) (principals X) :=

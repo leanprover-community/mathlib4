@@ -5,10 +5,14 @@ Authors: Jeremy Avigad
 -/
 module
 
-public import Mathlib.Algebra.Group.Basic
 public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Tactic.Tauto
+
+import Mathlib.Algebra.Group.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Units in the integers
@@ -16,12 +20,11 @@ public import Mathlib.Tactic.Tauto
 
 public section
 
-
 open Nat
 
 namespace Int
 
-/-! #### Units -/
+/-! ## Units -/
 
 variable {u v : ℤ}
 

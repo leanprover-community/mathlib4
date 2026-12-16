@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.ModularForms.Derivative
 
 import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramanujan's formulas for derivatives of Eisenstein series
 
@@ -16,12 +19,12 @@ We prove Ramanujan's formulas for derivatives of the normalised Eisenstein serie
 `E₆`, in terms of the Serre derivative `∂ₖ = D - (k / 12) E₂` and the normalized derivative
 `D = (2πi)⁻¹ d/dz`:
 
-- `Derivative.serreDerivative_E₂` : `∂₁ E₂ = -E₄ / 12`
-- `Derivative.serreDerivative_E₄` : `∂₄ E₄ = -E₆ / 3`
-- `Derivative.serreDerivative_E₆` : `∂₆ E₆ = -E₄² / 2`
-- `Derivative.normalizedDerivOfComplex_E₂` : `D E₂ = (E₂² - E₄) / 12`
-- `Derivative.normalizedDerivOfComplex_E₄` : `D E₄ = (E₂ E₄ - E₆) / 3`
-- `Derivative.normalizedDerivOfComplex_E₆` : `D E₆ = (E₂ E₆ - E₄²) / 2`
+* `Derivative.serreDerivative_E₂` : `∂₁ E₂ = -E₄ / 12`
+* `Derivative.serreDerivative_E₄` : `∂₄ E₄ = -E₆ / 3`
+* `Derivative.serreDerivative_E₆` : `∂₆ E₆ = -E₄² / 2`
+* `Derivative.normalizedDerivOfComplex_E₂` : `D E₂ = (E₂² - E₄) / 12`
+* `Derivative.normalizedDerivOfComplex_E₄` : `D E₄ = (E₂ E₄ - E₆) / 3`
+* `Derivative.normalizedDerivOfComplex_E₆` : `D E₆ = (E₂ E₆ - E₄²) / 2`
 
 ## Proof Strategy
 
@@ -29,8 +32,7 @@ Proof uses dimension formula of modular forms of level 1, and the (Serre derivat
 are obtained by showing that the limit of both sides at `i∞` agree.
 -/
 
-open UpperHalfPlane hiding I
-open Real Complex Filter EisensteinSeries ModularForm
+open UpperHalfPlane Real Complex Filter EisensteinSeries ModularForm
 open scoped Manifold MatrixGroups Topology
 
 namespace Derivative

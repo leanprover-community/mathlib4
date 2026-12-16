@@ -7,11 +7,14 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally integrable functions
 
-A function is called *locally integrable* (`MeasureTheory.LocallyIntegrable`) if it is integrable
-on a neighborhood of every point. More generally, it is *locally integrable on `s`* if it is
+A function is called _locally integrable_ (`MeasureTheory.LocallyIntegrable`) if it is integrable
+on a neighborhood of every point. More generally, it is _locally integrable on `s`_ if it is
 locally integrable on a neighbourhood within `s` of any point of `s`.
 
 This file contains properties of locally integrable functions, and integrability results
@@ -40,12 +43,12 @@ namespace MeasureTheory
 
 section LocallyIntegrableOn
 
-/-- A function `f : X → E` is *locally integrable on s*, for `s ⊆ X`, if for every `x ∈ s` there is
+/-- A function `f : X → E` is _locally integrable on s_, for `s ⊆ X`, if for every `x ∈ s` there is
 a neighbourhood of `x` within `s` on which `f` is integrable.
 
 Note that this is, in general, strictly weaker than local integrability with respect to
 `μ.restrict s`. For example, `fun (x : ℝ) ↦ 1/x` is locally integrable on `Set.Ioo 0 1` with
-respect to the Lebesgue measure, but it is *not* locally integrable with respect to the
+respect to the Lebesgue measure, but it is _not_ locally integrable with respect to the
 Lebesgue measure restricted to `Set.Ioo 0 1`. -/
 def LocallyIntegrableOn (f : X → ε) (s : Set X) (μ : Measure X := by volume_tac) : Prop :=
   ∀ x : X, x ∈ s → IntegrableAtFilter f (𝓝[s] x) μ
@@ -55,22 +58,27 @@ theorem LocallyIntegrableOn.mono_set (hf : LocallyIntegrableOn f s μ) {t : Set 
     (hst : t ⊆ s) : LocallyIntegrableOn f t μ := fun x hx =>
   (hf x <| hst hx).filter_mono (nhdsWithin_mono x hst)
 
-theorem LocallyIntegrableOn.enorm (hf : LocallyIntegrableOn f s μ) :
+theorem LocallyIntegrableOn.eNorm (hf : LocallyIntegrableOn f s μ) :
     LocallyIntegrableOn (‖f ·‖ₑ) s μ := fun t ht ↦
   let ⟨U, hU_nhd, hU_int⟩ := hf t ht
-  ⟨U, hU_nhd, hU_int.enorm⟩
+  ⟨U, hU_nhd, hU_int.eNorm⟩
+
+@[deprecated (since := "2026-11-06")] alias LocallyIntegrableOn.enorm := LocallyIntegrableOn.eNorm
 
 theorem LocallyIntegrableOn.norm {f : X → E} (hf : LocallyIntegrableOn f s μ) :
     LocallyIntegrableOn (fun x => ‖f x‖) s μ := fun t ht =>
   let ⟨U, hU_nhd, hU_int⟩ := hf t ht
   ⟨U, hU_nhd, hU_int.norm⟩
 
-theorem LocallyIntegrableOn.mono_enorm (hf : LocallyIntegrableOn f s μ) {g : X → ε'}
+theorem LocallyIntegrableOn.mono_eNorm (hf : LocallyIntegrableOn f s μ) {g : X → ε'}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ ‖f x‖ₑ) :
     LocallyIntegrableOn g s μ := by
   intro x hx
   rcases hf x hx with ⟨t, t_mem, ht⟩
-  exact ⟨t, t_mem, ht.mono_enorm hg.restrict (ae_restrict_of_ae h)⟩
+  exact ⟨t, t_mem, ht.mono_eNorm hg.restrict (ae_restrict_of_ae h)⟩
+
+@[deprecated (since := "2026-11-06")]
+alias LocallyIntegrableOn.mono_enorm := LocallyIntegrableOn.mono_eNorm
 
 theorem LocallyIntegrableOn.mono {f : X → E} (hf : LocallyIntegrableOn f s μ) {g : X → F}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ ≤ ‖f x‖) :
@@ -130,7 +138,7 @@ set `u ∩ s`. -/
 theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopology X]
     (hf : LocallyIntegrableOn f s μ) : ∃ T : Set (Set X), T.Countable ∧
     (∀ u ∈ T, IsOpen u) ∧ (s ⊆ ⋃ u ∈ T, u) ∧ (∀ u ∈ T, IntegrableOn f (u ∩ s) μ) := by
-  have : ∀ x : s, ∃ u, IsOpen u ∧ x.1 ∈ u ∧ IntegrableOn f (u ∩ s) μ := by
+  have : ∀ x : s, ∃ u, IsOpen u ∧ x.val ∈ u ∧ IntegrableOn f (u ∩ s) μ := by
     rintro ⟨x, hx⟩
     rcases hf x hx with ⟨t, ht, h't⟩
     rcases mem_nhdsWithin.1 ht with ⟨u, u_open, x_mem, u_sub⟩
@@ -233,7 +241,7 @@ protected theorem LocallyIntegrableOn.smul {𝕜 : Type*} [NormedField 𝕜] [No
 
 end LocallyIntegrableOn
 
-/-- A function `f : X → ε` is *locally integrable* if it is integrable on a neighborhood of every
+/-- A function `f : X → ε` is _locally integrable_ if it is integrable on a neighborhood of every
 point. In particular, it is integrable on all compact sets,
 see `LocallyIntegrable.integrableOn_isCompact`. -/
 def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
@@ -241,8 +249,8 @@ def LocallyIntegrable (f : X → ε) (μ : Measure X := by volume_tac) : Prop :=
 
 theorem locallyIntegrable_comap (hs : MeasurableSet s) :
     LocallyIntegrable (fun x : s ↦ f x) (μ.comap Subtype.val) ↔ LocallyIntegrableOn f s μ := by
-  simp_rw [LocallyIntegrableOn, Subtype.forall', ← map_nhds_subtype_val]
-  exact forall_congr' fun _ ↦ (MeasurableEmbedding.subtype_coe hs).integrableAtFilter_iff_comap.symm
+  simp_rw [LocallyIntegrableOn, Subtype.forall', ← map_nhds_subtypeVal]
+  exact forall_congr' fun _ ↦ (MeasurableEmbedding.subtypeVal hs).integrableAtFilter_iff_comap.symm
 
 theorem locallyIntegrableOn_univ : LocallyIntegrableOn f univ μ ↔ LocallyIntegrable f μ := by
   simp only [LocallyIntegrableOn, nhdsWithin_univ, mem_univ, true_imp_iff]; rfl
@@ -253,11 +261,14 @@ theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s :
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
 
-theorem LocallyIntegrable.mono_enorm (hf : LocallyIntegrable f μ) {g : X → ε'}
+theorem LocallyIntegrable.mono_eNorm (hf : LocallyIntegrable f μ) {g : X → ε'}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ ‖f x‖ₑ) :
     LocallyIntegrable g μ := by
   rw [← locallyIntegrableOn_univ] at hf ⊢
-  exact hf.mono_enorm hg h
+  exact hf.mono_eNorm hg h
+
+@[deprecated (since := "2026-11-06")]
+alias LocallyIntegrable.mono_enorm := LocallyIntegrable.mono_eNorm
 
 theorem LocallyIntegrable.mono {f : X → E} (hf : LocallyIntegrable f μ) {g : X → F}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ ≤ ‖f x‖) :
@@ -357,21 +368,27 @@ theorem MemLp.locallyIntegrable [IsLocallyFiniteMeasure μ] {p : ℝ≥0∞}
   rw [IntegrableOn, ← memLp_one_iff_integrable]
   apply (hf.restrict U).mono_exponent hp
 
-theorem locallyIntegrable_const_enorm [IsLocallyFiniteMeasure μ] {c : ε} (hc : ‖c‖ₑ ≠ ∞) :
+theorem locallyIntegrable_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc : ‖c‖ₑ ≠ ∞) :
     LocallyIntegrable (fun _ => c) μ :=
-  (memLp_top_const_enorm hc).locallyIntegrable le_top
+  (memLp_top_const_eNorm hc).locallyIntegrable le_top
+
+@[deprecated (since := "2026-11-06")]
+alias locallyIntegrable_const_enorm := locallyIntegrable_const_eNorm
 
 theorem locallyIntegrable_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrable (fun _ => c) μ :=
-  locallyIntegrable_const_enorm enorm_ne_top
+  locallyIntegrable_const_eNorm eNorm_ne_top
 
-theorem locallyIntegrableOn_const_enorm [IsLocallyFiniteMeasure μ] {c : ε} (hc : ‖c‖ₑ ≠ ∞) :
+theorem locallyIntegrableOn_const_eNorm [IsLocallyFiniteMeasure μ] {c : ε} (hc : ‖c‖ₑ ≠ ∞) :
     LocallyIntegrableOn (fun _ => c) s μ :=
-  (locallyIntegrable_const_enorm hc).locallyIntegrableOn s
+  (locallyIntegrable_const_eNorm hc).locallyIntegrableOn s
+
+@[deprecated (since := "2026-11-06")]
+alias locallyIntegrableOn_const_enorm := locallyIntegrableOn_const_eNorm
 
 theorem locallyIntegrableOn_const [IsLocallyFiniteMeasure μ] (c : E) :
     LocallyIntegrableOn (fun _ => c) s μ :=
-  locallyIntegrableOn_const_enorm enorm_ne_top
+  locallyIntegrableOn_const_eNorm eNorm_ne_top
 
 theorem locallyIntegrable_zero : LocallyIntegrable (fun _ ↦ (0 : ε'')) μ :=
   (integrable_zero X ε'' μ).locallyIntegrable

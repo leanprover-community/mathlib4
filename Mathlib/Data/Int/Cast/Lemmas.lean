@@ -8,10 +8,13 @@ module
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Algebra.Ring.Parity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of integers (additional theorems)
 
-This file proves additional properties about the *canonical* homomorphism from
+This file proves additional properties about the _canonical_ homomorphism from
 the integers into an additive group with a one (`Int.cast`),
 particularly results involving algebraic homomorphisms or the order structure on `ℤ`
 which were not available in the import dependencies of `Data.Int.Cast.Basic`.
@@ -47,7 +50,7 @@ def castAddHom (α : Type*) [AddGroupWithOne α] : ℤ →+ α where
 section AddGroupWithOne
 variable [AddGroupWithOne α]
 
-@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = fun x : ℤ => (x : α) := rfl
+@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = Int.cast := rfl
 
 lemma _root_.Even.intCast {n : ℤ} (h : Even n) : Even (n : α) := h.map (castAddHom α)
 
@@ -88,7 +91,7 @@ def castRingHom : ℤ →+* α where
   map_one' := cast_one
   map_mul' := cast_mul
 
-@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = fun x : ℤ ↦ (x : α) := rfl
+@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = Int.cast := rfl
 
 lemma cast_commute : ∀ (n : ℤ) (a : α), Commute ↑n a
   | (n : ℕ), x => by simpa using n.cast_commute x

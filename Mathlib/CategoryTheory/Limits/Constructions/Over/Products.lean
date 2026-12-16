@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Products in the over category
 
@@ -25,7 +28,6 @@ category.
 -/
 
 @[expose] public section
-
 
 universe w v u -- morphism levels before object levels. See note [category_theory universes].
 
@@ -56,7 +58,6 @@ namespace CategoryTheory.Limits
 section Over
 variable {f : Y ⟶ X} {g : Z ⟶ X}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pullback cones to `X` are the same thing as binary fans in `Over X`. -/
 @[implicit_reducible, simps]
 def pullbackConeEquivBinaryFan : PullbackCone f g ≌ BinaryFan (Over.mk f) (.mk g) where
@@ -114,7 +115,6 @@ end Over
 section Under
 variable {f : X ⟶ Y} {g : X ⟶ Z}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pushout cocones from `X` are the same thing as binary cofans in `Under X`. -/
 @[simps]
 def pushoutCoconeEquivBinaryCofan : PushoutCocone f g ≌ BinaryCofan (Under.mk f) (.mk g) where
@@ -333,7 +333,7 @@ theorem over_binaryProduct_of_pullback [HasPullbacks C] {B : C} : HasBinaryProdu
 /-- Given all wide pullbacks in `C`, construct products in `C/B`. -/
 theorem over_products_of_widePullbacks [HasWidePullbacks.{w} C] {B : C} :
     HasProducts.{w} (Over B) :=
-  fun _ => over_product_of_widePullback
+  .mk fun _ => over_product_of_widePullback
 
 /-- Given all finite wide pullbacks in `C`, construct finite products in `C/B`. -/
 theorem over_finiteProducts_of_finiteWidePullbacks [HasFiniteWidePullbacks C] {B : C} :

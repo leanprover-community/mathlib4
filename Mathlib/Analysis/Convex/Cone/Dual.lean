@@ -30,6 +30,7 @@ As a corollary, we prove that the double dual of a proper cone is itself.
 ## Main statements
 
 We prove the following theorems:
+
 * `ProperCone.hyperplane_separation`, `ProperCone.hyperplane_separation_point`: Farkas lemma.
 * `ProperCone.dual_dual_flip`, `ProperCone.dual_flip_dual`: The double dual of a proper cone.
 
@@ -125,7 +126,7 @@ theorem hyperplane_separation (C : ProperCone ℝ E) (hKconv : Convex ℝ K) (hK
   refine ⟨f, fun x hx ↦ ?_, fun x hx ↦ (hu x hx).trans_le <| huv.le.trans hv₀.le⟩
   by_contra! hx₀
   simpa [hx₀.ne] using hv ((v * (f x)⁻¹) • x)
-    (C.smul_mem hx <| le_of_lt <| mul_pos_of_neg_of_neg hv₀ <| inv_neg''.2 hx₀)
+    (C.smul_mem hx <| le_of_lt <| mul_pos_of_neg_of_neg hv₀ <| by simpa)
 
 /-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
 **Hahn-Banach separation theorem** for proper cones. -/

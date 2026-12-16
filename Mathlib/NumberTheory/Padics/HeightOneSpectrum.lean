@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.Padics.WithVal
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import Mathlib.Topology.Algebra.Algebra.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms between `adicCompletion ℚ` and `ℚ_[p]`
 
@@ -20,6 +23,7 @@ to the `p`-adic norm using the completion of Cauchy sequences. This file constru
 respective rings of integers.
 
 Isomorphisms are provided in both directions, allowing traversal of the following diagram:
+
 ```
 HeightOneSpectrum R <----------->  Nat.Primes
           |                               |
@@ -33,15 +37,16 @@ v.adicCompletion ℚ  <--------------->   ℚ_[p]
 ```
 
 ## Main definitions
-- `Rat.HeightOneSpectrum.primesEquiv` : the equivalence between height-one prime ideals of
+
+* `Rat.HeightOneSpectrum.primesEquiv` : the equivalence between height-one prime ideals of
   `R` and prime numbers in `ℕ`.
-- `Rat.HeightOneSpectrum.padicEquiv v` : the continuous `ℚ`-algebra isomorphism
+* `Rat.HeightOneSpectrum.padicEquiv v` : the continuous `ℚ`-algebra isomorphism
   `v.adicCompletion ℚ ≃A[ℚ] ℚ_[primesEquiv v]`.
-- `Padic.adicCompletionEquiv p` : the continuous `ℚ`-algebra isomorphism
+* `Padic.adicCompletionEquiv p` : the continuous `ℚ`-algebra isomorphism
   `ℚ_[p] ≃A[ℚ] (primesEquiv.symm p).adicCompletion ℚ`.
-- `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v` : the continuous `ℤ`-algebra
+* `Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv v` : the continuous `ℤ`-algebra
   isomorphism `v.adicCompletionIntegers ℚ ≃A[ℤ] ℤ_[natGenerator v]`.
-- `PadicInt.adicCompletionIntegersEquiv p` : the continuous `ℤ`-algebra isomorphism
+* `PadicInt.adicCompletionIntegersEquiv p` : the continuous `ℤ`-algebra isomorphism
   `ℤ_[p] ≃A[ℤ] (primesEquiv.symm p).adicCompletionIntegers ℚ`.
 
 TODO : Abstract the isomorphisms in this file using a universal predicate on adic completions,
@@ -54,7 +59,7 @@ equivalent. It is best to do this after `Valued` has been refactored, or at leas
 
 open IsDedekindDomain UniformSpace.Completion NumberField PadicInt HeightOneSpectrum
 
-local instance (p : Nat.Primes) : Fact p.1.Prime := ⟨p.2⟩
+local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
 
 variable (R : Type*) [CommRing R] [Algebra R ℚ]
 
@@ -88,14 +93,14 @@ variable {R : Type*} [CommRing R] [Algebra R ℚ] [IsIntegralClosure R ℤ ℚ]
 /-- If `v : HeightOneSpectrum R` then `natGenerator v` is the generator in `ℕ` of the corresponding
 ideal in `ℤ`. -/
 noncomputable def natGenerator (v : HeightOneSpectrum R) : ℕ :=
-  Submodule.IsPrincipal.generator (v.asIdeal.map <| IsIntegralClosure.intEquiv R) |>.natAbs
+  Submodule.IsPrincipal.generator (v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ)) |>.natAbs
 
 theorem span_natGenerator (v : HeightOneSpectrum R) :
-    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R) := by
+    Ideal.span {(natGenerator v : ℤ)} = v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
   simp [natGenerator]
 
 theorem natGenerator_dvd_iff (v : HeightOneSpectrum R) {n : ℕ} :
-    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R) := by
+    natGenerator v ∣ n ↔ ↑n ∈ v.asIdeal.map (IsIntegralClosure.intEquiv R : R →+* ℤ) := by
   rw [← span_natGenerator, Ideal.mem_span_singleton]
   exact Int.ofNat_dvd.symm
 
@@ -109,19 +114,22 @@ variable [IsDedekindDomain R] [IsFractionRing R ℚ]
 noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes where
   toFun v := ⟨natGenerator v, prime_natGenerator v⟩
   invFun p :=
-    have h : Prime ((Ideal.span {(p.1 : ℤ)}).map (IsIntegralClosure.intEquiv R).symm) :=
-      Ideal.map_prime_of_equiv _ (by simp [← Nat.prime_iff_prime_int, p.2]) (by simp [p.2.ne_zero])
+    have h : Prime ((Ideal.span {(p.val : ℤ)}).map
+        (IsIntegralClosure.intEquiv R |>.symm : ℤ →+* R)) :=
+      Ideal.map_prime_of_equiv (IsIntegralClosure.intEquiv R |>.symm)
+        (by simp [← Nat.prime_iff_prime_int, p.property])
+        (by simp [p.property.ne_zero])
     .ofPrime h
   left_inv v := by
     simp only [Ideal.map_symm]
     congr
-    rw [← v.asIdeal.comap_map_of_bijective _ (IsIntegralClosure.intEquiv R).bijective,
-      ← span_natGenerator]
+    rw [← v.asIdeal.comap_map_of_bijective (RingHomClass.toRingHom <| IsIntegralClosure.intEquiv R)
+      (IsIntegralClosure.intEquiv R).bijective, ← span_natGenerator]
   right_inv p := by
     simp only [Ideal.map_symm, natGenerator, HeightOneSpectrum.ofPrime_asIdeal]
     congr
-    simp [Ideal.map_comap_of_surjective _ (IsIntegralClosure.intEquiv R).surjective,
-      Int.associated_iff_natAbs.1 (Submodule.IsPrincipal.associated_generator_span_self _)]
+    rw! [Ideal.map_comap_of_surjective _ (IsIntegralClosure.intEquiv R).surjective]
+    simp [Int.associated_iff_natAbs.1 (Submodule.IsPrincipal.associated_generator_span_self _)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem valuation_equiv_padicValuation (v : HeightOneSpectrum R) :
@@ -143,12 +151,13 @@ noncomputable def withValEquiv (v : HeightOneSpectrum R) :
 /-- The continuous `ℚ`-algebra isomorphism between `v.adicCompletion ℚ` and `ℚ_[primesEquiv v]`. -/
 noncomputable def adicCompletion.padicEquiv (v : HeightOneSpectrum R) :
     v.adicCompletion ℚ ≃A[ℚ] ℚ_[primesEquiv v] where
-  __ := (adicCompletion.equiv ℚ v).trans <|
-    (mapRingEquiv _ (withValEquiv v).continuous
-      (withValEquiv v).symm.continuous).trans Padic.withValRingEquiv
+  toAlgEquiv := .ofCommutes
+    ((adicCompletion.equiv ℚ v).trans <|
+      (mapRingEquiv _ (withValEquiv v).continuous
+        (withValEquiv v).symm.continuous).trans Padic.withValRingEquiv)
+    (by simp)
   __ := ((adicCompletion.uniformEquiv ℚ v).trans <|
     (mapEquiv (withValEquiv v)).trans Padic.withValUniformEquiv).toHomeomorph
-  commutes' := by simp
 
 /-- The continuous `ℤ`-algebra isomorphism between `v.adicCompletionIntegers ℚ` and
 `ℤ_[primesEquiv v]`. -/
@@ -169,7 +178,7 @@ noncomputable def adicCompletionIntegers.padicIntEquiv (v : HeightOneSpectrum R)
         let e := (mapEquiv (withValEquiv v)).subtype fun _ ↦ by
           simpa using! (valuation_equiv_padicValuation v).valuedCompletion_le_one_iff
         ((e0.trans e).trans withValIntegersUniformEquiv).toHomeomorph
-  commutes' := by simp
+  map_smul' := by simp
 
 /-- The diagram
 ```
@@ -202,7 +211,7 @@ theorem adicCompletion.padicEquiv_bijOn (v : HeightOneSpectrum R) :
   · rw [← adicCompletionIntegers.coe_padicIntEquiv_apply v ⟨x, hx⟩]
     exact norm_le_one ((adicCompletionIntegers.padicIntEquiv v) ⟨x, hx⟩)
   · obtain ⟨x, hx⟩ := (adicCompletionIntegers.padicIntEquiv v).surjective ⟨y, hy⟩
-    refine ⟨x, x.2, by rw [← adicCompletionIntegers.coe_padicIntEquiv_apply, hx]⟩
+    refine ⟨x, x.property, by rw [← adicCompletionIntegers.coe_padicIntEquiv_apply, hx]⟩
 
 end Rat.HeightOneSpectrum
 

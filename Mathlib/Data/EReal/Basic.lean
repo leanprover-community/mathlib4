@@ -6,6 +6,10 @@ Authors: Kevin Buzzard
 module
 
 public import Mathlib.Basic.ENNReal.Operations
+public import Mathlib.Order.Hom.WithTopBot
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The extended real numbers
@@ -40,6 +44,12 @@ deriving Nontrivial,
 
 /-- The canonical inclusion from reals to ereals. Registered as a coercion. -/
 @[coe] def Real.toEReal : ℝ → EReal := WithBot.some ∘ WithTop.some
+
+/-- The coercion `ℝ → EReal` bundled as a monotone map. -/
+def Real.coeOrderEmbedding : ℝ ↪o EReal := WithTop.coeOrderHom.trans WithBot.coeOrderHom
+
+@[simp]
+theorem Real.coeOrderEmbedding_apply (x : ℝ) : Real.coeOrderEmbedding x = x.toEReal := rfl
 
 namespace EReal
 
@@ -84,7 +94,7 @@ theorem coe_orderEmbedding : ⇑orderEmbedding = Real.toEReal := rfl
 /-- The canonical map from nonnegative extended reals to extended reals. -/
 @[coe] def _root_.ENNReal.toEReal : ℝ≥0∞ → EReal
   | ⊤ => ⊤
-  | .some x => x.1
+  | .some x => x.val
 
 instance : Coe ℝ≥0∞ EReal :=
   ⟨ENNReal.toEReal⟩
@@ -105,10 +115,12 @@ theorem coe_zero : ((0 : ℝ) : EReal) = 0 := rfl
 @[simp, norm_cast]
 theorem coe_one : ((1 : ℝ) : EReal) = 1 := rfl
 
-/-- A recursor for `EReal` in terms of the coercion.
+/--
+A recursor for `EReal` in terms of the coercion.
 
 When working in term mode, note that pattern matching can be used directly,
-although this is prone to leaking the implementation details in terms of `Option`. -/
+although this is prone to leaking the implementation details in terms of `Option`.
+-/
 @[elab_as_elim, induction_eliminator, cases_eliminator]
 protected def rec {motive : EReal → Sort*}
     (bot : motive ⊥) (coe : ∀ a : ℝ, motive a) (top : motive ⊤) : ∀ a : EReal, motive a
@@ -866,6 +878,18 @@ theorem lt_iff_exists_real_btwn {a b : EReal} : a < b ↔ ∃ x : ℝ, a < x ∧
     ⟨(x : ℝ), ax, xb⟩,
     fun ⟨_x, ax, xb⟩ => ax.trans xb⟩
 
+theorem le_of_forall_lt_ratCast_imp_le {a b : EReal} (h : ∀ q : ℚ, b < (q : ℝ) → a ≤ (q : ℝ)) :
+    a ≤ b :=
+  le_of_not_gt fun hba =>
+    let ⟨_, hb, ha⟩ := exists_rat_btwn_of_lt hba
+    ha.not_ge <| h _ hb
+
+theorem le_of_forall_ratCast_lt_imp_le {a b : EReal} (h : ∀ q : ℚ, (q : ℝ) < a → (q : ℝ) ≤ b) :
+    a ≤ b :=
+  le_of_not_gt fun hba =>
+    let ⟨_, hb, ha⟩ := exists_rat_btwn_of_lt hba
+    hb.not_ge <| h _ ha
+
 /-- The set of numbers in `EReal` that are not equal to `±∞` is equivalent to `ℝ`. -/
 def neTopBotEquivReal : ({⊥, ⊤}ᶜ : Set EReal) ≃ ℝ where
   toFun x := EReal.toReal x
@@ -911,11 +935,13 @@ meta def evalENNRealToEReal : PositivityExt where eval {u α} _zα pα? e :=
     | _ => pure (.nonnegative q(EReal.coe_ennreal_nonneg $a))
   | _, _, _ => throwError "not ENNReal.toEReal"
 
-/-- Extension for the `positivity` tactic: projection from `EReal` to `ℝ`.
+/--
+Extension for the `positivity` tactic: projection from `EReal` to `ℝ`.
 
 We prove that `EReal.toReal x` is nonnegative whenever `x` is nonnegative.
 Since `EReal.toReal ⊤ = 0`, we cannot prove a stronger statement,
-at least without relying on a tactic like `finiteness`. -/
+at least without relying on a tactic like `finiteness`.
+-/
 @[positivity EReal.toReal _]
 meta def evalERealToReal : PositivityExt where eval {u α} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
@@ -927,7 +953,8 @@ meta def evalERealToReal : PositivityExt where eval {u α} _zα pα? e :=
     | _ => pure .none
   | _, _, _ => throwError "not EReal.toReal"
 
-/-- Extension for the `positivity` tactic: projection from `EReal` to `ℝ≥0∞`.
+/--
+Extension for the `positivity` tactic: projection from `EReal` to `ℝ≥0∞`.
 
 We show that `EReal.toENNReal x` is positive whenever `x` is positive,
 and it is nonnegative otherwise.

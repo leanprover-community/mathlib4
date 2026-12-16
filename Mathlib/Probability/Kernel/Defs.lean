@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Markov Kernels
 
@@ -18,6 +21,7 @@ measurable sets `s` of `β`, `a ↦ κ a s` is measurable.
 ## Main definitions
 
 Classes of kernels:
+
 * `ProbabilityTheory.Kernel α β`: kernels from `α` to `β`.
 * `ProbabilityTheory.IsMarkovKernel κ`: a kernel from `α` to `β` is said to be a Markov kernel
   if for all `a : α`, `k a` is a probability measure.
@@ -35,7 +39,6 @@ Classes of kernels:
 
 * `ProbabilityTheory.Kernel.ext_fun`: if `∫⁻ b, f b ∂(κ a) = ∫⁻ b, f b ∂(η a)` for all measurable
   functions `f` and all `a`, then the two kernels `κ` and `η` are equal.
-
 -/
 
 @[expose] public section
@@ -88,9 +91,10 @@ lemma aemeasurable (κ : Kernel α β) {μ : Measure α} : AEMeasurable κ μ :=
 initialize_simps_projections Kernel (toFun → apply)
 
 instance instZero : Zero (Kernel α β) where zero := ⟨0, measurable_zero⟩
-noncomputable instance instAdd : Add (Kernel α β) where add κ η := ⟨κ + η, κ.2.add η.2⟩
+noncomputable instance instAdd : Add (Kernel α β) where
+  add κ η := ⟨κ + η, κ.measurable'.add η.measurable'⟩
 noncomputable instance instSMulNat : SMul ℕ (Kernel α β) where
-  smul n κ := ⟨n • κ, (measurable_const (a := n)).smul κ.2⟩
+  smul n κ := ⟨n • κ, (measurable_const (a := n)).smul κ.measurable'⟩
 
 instance : IsZeroApply (Kernel α β) where
 

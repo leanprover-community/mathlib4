@@ -11,6 +11,9 @@ public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The one-point compactification
 
@@ -39,7 +42,6 @@ one point compactification, Alexandroff compactification, compactness
 
 @[expose] public section
 
-
 open Set Filter Topology
 
 /-!
@@ -48,7 +50,6 @@ open Set Filter Topology
 In this section we define `OnePoint X` to be the disjoint union of `X` and `∞`, implemented as
 `Option X`. Then we restate some lemmas about `Option X` for `OnePoint X`.
 -/
-
 
 variable {X Y : Type*}
 
@@ -194,7 +195,6 @@ Then we reformulate this definition in a few different ways, and prove that
 `(↑) : X → OnePoint X` is an open embedding. If `X` is not a compact space, then we also prove
 that `(↑)` has dense range, so it is a dense embedding.
 -/
-
 
 variable [TopologicalSpace X]
 
@@ -407,9 +407,10 @@ noncomputable def continuousMapDiscreteEquiv (Y : Type*) [DiscreteTopology X] [T
   toFun f := ⟨(f ·), ⟨f ∞, continuous_iff_from_discrete _ |>.mp (map_continuous f)⟩⟩
   invFun f :=
     { toFun := fun x => match x with
-        | ∞ => Classical.choose f.2
-        | some x => f.1 x
-      continuous_toFun := continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.2 }
+        | ∞ => Classical.choose f.property
+        | some x => f.val x
+      continuous_toFun :=
+        continuous_iff_from_discrete _ |>.mpr <| Classical.choose_spec f.property }
   left_inv f := by
     ext x
     refine OnePoint.rec ?_ ?_ x
@@ -492,7 +493,7 @@ In this section we prove that `OnePoint X` is a compact space; it is a T₀ (res
 the original space satisfies the same separation axiom. If the original space is a locally compact
 Hausdorff space, then `OnePoint X` is a normal (hence, T₃ and Hausdorff) space.
 
-Finally, if the original space `X` is *not* compact and is a preconnected space, then
+Finally, if the original space `X` is _not_ compact and is a preconnected space, then
 `OnePoint X` is a connected space.
 -/
 
@@ -636,7 +637,8 @@ def onePointCongr (h : X ≃ₜ Y) : OnePoint X ≃ₜ OnePoint Y where
 
 end Homeomorph
 
-/-- A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
+/--
+A concrete counterexample shows that `Continuous.homeoOfEquivCompactToT2`
 cannot be generalized from `T2Space` to `T1Space`.
 
 Let `α = OnePoint ℕ` be the one-point compactification of `ℕ`, and let `β` be the same space

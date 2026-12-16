@@ -146,6 +146,23 @@ def cite (key : StrLit) (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inli
     rendered
 
 /--
+Exports a {name}`Mathlib.VersoRoles.Citation` to Markdown as the reference-style link
+{lit}`[text][key]`.
+
+Doc-gen renders Verso docstrings through their Markdown export, and turns a reference-style link
+whose key is in {lit}`docs/references.bib` into a link to that bibliography entry. Without this
+renderer, the export would keep only the text and drop the key, so the link would be lost.
+-/
+@[doc_inline_md]
+def Mathlib.VersoRoles.citationMarkdown : InlineMdRendererOf Mathlib.VersoRoles.Citation :=
+  fun go citation content ↦ do
+    return joinInlines (#[#["["]] ++ (← content.mapM go) ++ #[#["][" ++ citation.key ++ "]"]])
+
+-- `@[doc_inline_md]` generates this wrapper without a docstring.
+attribute [inherit_doc Mathlib.VersoRoles.citationMarkdown]
+  Mathlib.VersoRoles.citationMarkdown.mdRenderer
+
+/--
 A verbatim code listing in the language named by the positional argument, as
 in {lit}```` ```code python ````.
 

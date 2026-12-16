@@ -8,14 +8,16 @@ module
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Finsupp.Lex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Variables of polynomials
 
 This file establishes many results about the variable sets of a multivariate polynomial.
 
-The *variable set* of a polynomial $P \in R[X]$ is a `Finset` containing each $x \in X$
-that appears in a monomial in $P$.
-
+The _variable set_ of a polynomial $`P \in R[X]` is a `Finset` containing each $`x \in X`
+that appears in a monomial in `P`.
 
 ## Main declarations
 
@@ -26,23 +28,21 @@ that appears in a monomial in $P$.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ : Type*` (indexing the variables)
+* `σ τ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `r : R`
+* `r : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
-
+* `p : MvPolynomial σ R`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -63,7 +63,6 @@ variable [CommSemiring R] {p q : MvPolynomial σ R}
 section Vars
 
 /-! ### `vars` -/
-
 
 /-- `vars p` is the set of variables appearing in the polynomial `p` -/
 def vars (p : MvPolynomial σ R) : Finset σ :=
@@ -116,7 +115,7 @@ theorem vars_rename [DecidableEq τ] (f : σ → τ) (φ : MvPolynomial σ R) :
     (rename f φ).vars ⊆ φ.vars.image f := by
   obtain ⟨p, hp⟩ := exists_rename_coe_vars_eq φ
   rw [← Finset.coe_subset, coe_vars_subset_iff, AlgHom.mem_range]
-  refine ⟨p.rename (fun x => ⟨f x, Finset.mem_image.2 ⟨x, x.2, rfl⟩⟩), ?_⟩
+  refine ⟨p.rename (fun x => ⟨f x, Finset.mem_image.2 ⟨x, x.property, rfl⟩⟩), ?_⟩
   rw [rename_rename, Function.comp_def, ← Function.comp_def f, ← rename_rename, hp]
 
 theorem mem_vars_rename (f : σ → τ) (φ : MvPolynomial σ R) {j : τ} (h : j ∈ (rename f φ).vars) :
@@ -132,18 +131,22 @@ theorem vars_0 : (0 : MvPolynomial σ R).vars = ∅ := by
 theorem vars_monomial (h : r ≠ 0) : (monomial s r).vars = s.support := by
   classical rw [vars_def, degrees_monomial_eq _ _ h, Finsupp.toFinset_toMultiset]
 
+theorem vars_monomial_subset : (monomial s r).vars ⊆ s.support := by
+  obtain h | h := eq_or_ne r 0 <;> simp [h]
+
 @[simp]
 theorem vars_C : (C r : MvPolynomial σ R).vars = ∅ := by
   classical rw [vars_def, degrees_C, Multiset.toFinset_zero]
 
 @[simp]
 theorem vars_X [Nontrivial R] : (X n : MvPolynomial σ R).vars = {n} := by
-  rw [X, vars_monomial (one_ne_zero' R), Finsupp.support_single _ (one_ne_zero' ℕ)]
+  rw [X, vars_monomial one_ne_zero, Finsupp.support_single _ Nat.one_ne_zero]
+
+theorem vars_X_subset : (X n : MvPolynomial σ R).vars ⊆ {n} := by
+  grw [X, vars_monomial_subset, Finsupp.support_single _ Nat.one_ne_zero]
 
 theorem mem_vars_iff_mem_support (i : σ) : i ∈ p.vars ↔ ∃ d ∈ p.support, i ∈ d.support := by
   classical simp only [vars_def, Multiset.mem_toFinset, mem_degrees, mem_support_iff]
-
-@[deprecated (since := "2026-04-24")] alias mem_vars := mem_vars_iff_mem_support
 
 theorem mem_vars_iff_degreeOf_ne_zero {i : σ} : i ∈ p.vars ↔ p.degreeOf i ≠ 0 := by
   classical simp [degreeOf, vars_def]
@@ -281,7 +284,6 @@ section EvalVars
 
 /-! ### `vars` and `eval` -/
 
-
 variable [CommSemiring S]
 
 theorem eval₂Hom_congr' {f₁ f₂ : R →+* S} {g₁ g₂ : σ → S} {p₁ p₂ : MvPolynomial σ R} :
@@ -291,7 +293,7 @@ theorem eval₂Hom_congr' {f₁ f₂ : R →+* S} {g₁ g₂ : σ → S} {p₁ p
   rintro rfl h rfl
   obtain ⟨p, hp⟩ := exists_rename_coe_vars_eq p₁
   rw [← hp, eval₂Hom_rename, eval₂Hom_rename]
-  congrm eval₂Hom f₁ (fun x : p₁.vars => $(h x.1 x.2 x.2)) p
+  congrm eval₂Hom f₁ (fun x : p₁.vars => $(h x.val x.property x.property)) p
 
 theorem eval₂Hom_eq_constantCoeff_of_vars (f : R →+* S) {g : σ → S} {p : MvPolynomial σ R}
     (hp : ∀ i ∈ p.vars, g i = 0) : eval₂Hom f g p = f (constantCoeff p) := by

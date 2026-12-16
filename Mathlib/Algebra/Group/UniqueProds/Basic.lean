@@ -8,10 +8,10 @@ module
 public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.Group.TypeTags.Basic
-public import Mathlib.Algebra.Group.ULift
 public import Mathlib.Data.DFinsupp.Defs
 
 import Mathlib.Algebra.Group.Equiv.Opposite
+import Mathlib.Algebra.Group.ULift
 
 /-!
 # Unique products and related notions
@@ -178,7 +178,7 @@ See `UniqueMul.mulHom_image_iff` for a version with swapped bundling. -/
 See `UniqueAdd.addHom_image_iff` for a version with swapped bundling. -/]
 theorem mulHom_map_iff (f : G ↪ H) (mul : ∀ x y, f (x * y) = f x * f y) :
     UniqueMul (A.map f) (B.map f) (f a0) (f b0) ↔ UniqueMul A B a0 b0 := by
-  classical simp_rw [← mulHom_image_iff ⟨f, mul⟩ f.2, Finset.map_eq_image]; rfl
+  classical simp_rw [← mulHom_image_iff ⟨f, mul⟩ f.inj', Finset.map_eq_image]; rfl
 
 section Opposites
 open Finset MulOpposite
@@ -376,7 +376,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  [J. Okniński, *Semigroup Algebras*][Okninski1991]. -/
+  [J. Okniński, _Semigroup Algebras_][Okninski1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by
@@ -469,7 +469,7 @@ instance {ι} (G : ι → Type*) [∀ i, AddZeroClass (G i)] [∀ i, UniqueSums 
 
 instance {ι G} [AddZeroClass G] [UniqueSums G] : UniqueSums (ι →₀ G) :=
   UniqueSums.of_injective_addHom
-    Finsupp.coeFnAddHom.toAddHom DFunLike.coe_injective inferInstance
+    (FunLike.coeAddHom (ι →₀ G) ι (fun _ ↦ G)) DFunLike.coe_injective inferInstance
 
 namespace TwoUniqueProds
 
@@ -625,4 +625,4 @@ instance {ι} (G : ι → Type*) [∀ i, AddZeroClass (G i)] [∀ i, TwoUniqueSu
 
 instance {ι G} [AddZeroClass G] [TwoUniqueSums G] : TwoUniqueSums (ι →₀ G) :=
   TwoUniqueSums.of_injective_addHom
-    Finsupp.coeFnAddHom.toAddHom DFunLike.coe_injective inferInstance
+    (FunLike.coeAddHom (ι →₀ G) ι (fun _ ↦ G)) DFunLike.coe_injective inferInstance

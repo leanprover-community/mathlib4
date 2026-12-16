@@ -14,8 +14,9 @@ public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Combinatorics.Enumerative.Stirling
-public import Mathlib.Data.Nat.Choose.Bounds
-public import Mathlib.Order.Filter.AtTopBot.ModEq
+
+import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.Order.Filter.AtTopBot.ModEq
 
 /-!
 # A collection of specific limit computations
@@ -59,7 +60,7 @@ theorem tendsto_intCast_atTop_cobounded
     Tendsto Int.cast atTop (Bornology.cobounded α) :=
   tendsto_intCast_atBot_sup_atTop_cobounded.mono_left le_sup_right
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 theorem isLittleO_pow_pow_of_lt_left {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₂ : r₁ < r₂) :
     (fun n : ℕ ↦ r₁ ^ n) =o[atTop] fun n ↦ r₂ ^ n :=
@@ -242,7 +243,9 @@ lemma tendsto_pow_atTop_nhds_zero_iff_norm_lt_one {R : Type*} [SeminormedRing R]
   | base => simp
   | succ n hn IH => simp [pow_succ, IH]
 
-variable {R S : Type*} [Field R] [Field S] [LinearOrder S] {v w : AbsoluteValue R S}
+section AbsoluteValue
+
+variable {R S : Type*} [Field R] [Field S] [LinearOrder S]
   [TopologicalSpace S] [IsStrictOrderedRing S] [Archimedean S] [_i : OrderTopology S]
 
 /-- `v (1 / (1 + a ^n))` tends to `1` for all `v : AbsoluteValue R S` for fields `R` and `S`,
@@ -266,7 +269,9 @@ theorem AbsoluteValue.tendsto_div_one_add_pow_nhds_zero {v : AbsoluteValue R S} 
   simpa using (tendsto_atTop_add_right_of_le _ _ (tendsto_pow_atTop_atTop_of_one_lt ha)
     (fun _ ↦ le_rfl)).congr fun n ↦ (sub_eq_add_neg (v a ^ n) 1).symm
 
-/-! ### Geometric series -/
+end AbsoluteValue
+
+/-! ## Geometric series -/
 
 /-- A non-unital normed ring has summable geometric series if, for all `ξ` of norm `< 1`, the
 geometric series `∑' n, ξ ^ (n + 1)` converges. This holds both in non-unital complete normed rings
@@ -302,6 +307,23 @@ lemma summable_iterate_mul_of_norm_lt_one [HasSummableGeomSeries R] {x : R} (h :
     Summable ((· * x)^[·] x) :=
   HasSummableGeomSeries.summable_geometric_of_norm_lt_one x h
 
+/-- A closed subring has summable geometric series when the ambient ring does. -/
+instance {S : Type*} [SetLike S R] [NonUnitalSubringClass S R] [HasSummableGeomSeries R]
+    (s : S) [hs : IsClosed (s : Set R)] : HasSummableGeomSeries s where
+  summable_geometric_of_norm_lt_one x hx := by
+    obtain ⟨L, hL⟩ := summable_iterate_mul_of_norm_lt_one (x := (x : R)) hx
+    replace hL : HasSum (fun x_1 ↦ (↑((fun x_2 ↦ x_2 * x)^[x_1] x) : R)) L := by
+      convert hL with n
+      induction n with
+      | zero => simp
+      | succ n ih => simp [ih, iterate_succ_apply']
+    lift L to s using hs.mem_of_tendsto hL.tendsto_sum_nat <| .of_forall fun _ ↦ by
+      simp only [← AddSubmonoidClass.coe_finsetSum, Subtype.coe_prop]
+    apply HasSum.summable (a := L)
+    rw [← Topology.IsEmbedding.subtypeVal.isInducing.hasSum_iff (g := AddSubmonoidClass.subtype s)]
+    simpa [Function.comp_def] using hL
+
+/-- A complete normed ring has summable geometric series. -/
 instance [CompleteSpace R] : HasSummableGeomSeries R where
   summable_geometric_of_norm_lt_one x hx := by
     have h1 : Summable fun n : ℕ ↦ ‖x‖ ^ (n + 1) :=
@@ -592,10 +614,12 @@ lemma tsum_choose_mul_geometric_of_norm_lt_one (k : ℕ) {r : 𝕜} (hr : ‖r�
     ∑' n, (n + k).choose k * r ^ n = 1 / (1 - r) ^ (k + 1) :=
   (hasSum_choose_mul_geometric_of_norm_lt_one k hr).tsum_eq
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n.descFactorial j * r ^ n = j ! * r ^ j / (1 - r) ^ (j + 1)`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n.descFactorial j * r ^ n = j ! * r ^ j / (1 - r) ^ (j + 1)`.
 
 `HasSum` version in a general ring with summable geometric series. For a version in a field, using
-division instead of `Ring.inverse`, see `hasSum_descFactorial_mul_geometric_of_norm_lt_one`. -/
+division instead of `Ring.inverse`, see `hasSum_descFactorial_mul_geometric_of_norm_lt_one`.
+-/
 theorem hasSum_descFactorial_mul_geometric_of_norm_lt_one' (j : ℕ) {r : R} (h : ‖r‖ < 1) :
     HasSum (fun n : ℕ ↦ n.descFactorial j * r ^ n)
       (j.factorial * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1)) := by
@@ -609,10 +633,12 @@ theorem hasSum_descFactorial_mul_geometric_of_norm_lt_one' (j : ℕ) {r : R} (h 
   · exact sub_eq_self.2 <| Finset.sum_eq_zero fun i hi ↦ by
       simp [descFactorial_eq_zero_iff_lt.2 (Finset.mem_range.1 hi)]
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n.descFactorial j * r ^ n = j ! * r ^ j / (1 - r) ^ (j + 1)`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n.descFactorial j * r ^ n = j ! * r ^ j / (1 - r) ^ (j + 1)`.
 
 This is the version in a general ring with summable geometric series. For a version in a field,
-using division instead of `Ring.inverse`, see `tsum_descFactorial_mul_geometric_of_norm_lt_one`. -/
+using division instead of `Ring.inverse`, see `tsum_descFactorial_mul_geometric_of_norm_lt_one`.
+-/
 theorem tsum_descFactorial_mul_geometric_of_norm_lt_one' (j : ℕ) {r : R} (h : ‖r‖ < 1) :
     ∑' n : ℕ, n.descFactorial j * r ^ n = j.factorial * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1) :=
   (hasSum_descFactorial_mul_geometric_of_norm_lt_one' j h).tsum_eq
@@ -631,12 +657,14 @@ theorem tsum_descFactorial_mul_geometric_of_norm_lt_one (j : ℕ) {r : 𝕜} (hr
     ∑' n : ℕ, n.descFactorial j * r ^ n = j.factorial * r ^ j / (1 - r) ^ (j + 1) :=
   (hasSum_descFactorial_mul_geometric_of_norm_lt_one j hr).tsum_eq
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n ^ k * r ^ n` is given by the finite sum
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n ^ k * r ^ n` is given by the finite sum
 `∑ j ∈ range (k + 1), S(k, j) * j ! * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1)`, where `S(k, j)` denotes the
 Stirling numbers of the second kind.
 
 `HasSum` version in a general ring with summable geometric series. For a version in a field, using
-division instead of `Ring.inverse`, see `hasSum_pow_mul_geometric_of_norm_lt_one`. -/
+division instead of `Ring.inverse`, see `hasSum_pow_mul_geometric_of_norm_lt_one`.
+-/
 theorem hasSum_pow_mul_geometric_of_norm_lt_one' (k : ℕ) {r : R} (h : ‖r‖ < 1) :
     HasSum (fun n : ℕ ↦ n ^ k * r ^ n)
       (∑ j ∈ Finset.range (k + 1),
@@ -645,13 +673,15 @@ theorem hasSum_pow_mul_geometric_of_norm_lt_one' (k : ℕ) {r : R} (h : ‖r‖ 
     Nat.cast_mul, Finset.sum_mul, mul_assoc] using
     hasSum_sum fun j _ ↦ (hasSum_descFactorial_mul_geometric_of_norm_lt_one' j h).mul_left _
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n ^ k * r ^ n` is given by the finite sum
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n ^ k * r ^ n` is given by the finite sum
 `∑ j ∈ range (k + 1), S(k, j) * j ! * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1)`, where `S(k, j)` denotes the
 Stirling numbers of the second kind.
 
 Version in a general ring with summable geometric series. For a version in a field, using division
 instead of `Ring.inverse`, see
-`tsum_pow_mul_geometric_of_norm_lt_one`. -/
+`tsum_pow_mul_geometric_of_norm_lt_one`.
+-/
 theorem tsum_pow_mul_geometric_of_norm_lt_one' (k : ℕ) {r : R} (h : ‖r‖ < 1) :
     ∑' n : ℕ, n ^ k * r ^ n = ∑ j ∈ Finset.range (k + 1),
       stirlingSecond k j * j.factorial * r ^ j * (1 - r)⁻¹ʳ ^ (j + 1) :=
@@ -678,18 +708,22 @@ theorem tsum_pow_mul_geometric_of_norm_lt_one (k : ℕ) {r : 𝕜} (hr : ‖r‖
       stirlingSecond k j * j.factorial * r ^ j / (1 - r) ^ (j + 1) :=
   (hasSum_pow_mul_geometric_of_norm_lt_one k hr).tsum_eq
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n * r ^ n = r / (1 - r) ^ 2`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n * r ^ n = r / (1 - r) ^ 2`.
 
 `HasSum` version in a general ring with summable geometric series. For a version in a field, using
-division instead of `Ring.inverse`, see `hasSum_coe_mul_geometric_of_norm_lt_one`. -/
+division instead of `Ring.inverse`, see `hasSum_coe_mul_geometric_of_norm_lt_one`.
+-/
 theorem hasSum_coe_mul_geometric_of_norm_lt_one' {x : R} (h : ‖x‖ < 1) :
     HasSum (fun n ↦ n * x ^ n : ℕ → R) (x * (1 - x)⁻¹ʳ ^ 2) := by
   simpa [sum_range_succ, stirlingSecond_self] using hasSum_pow_mul_geometric_of_norm_lt_one' 1 h
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n * r ^ n = r / (1 - r) ^ 2`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n * r ^ n = r / (1 - r) ^ 2`.
 
 This is the version in a general ring with summable geometric series. For a version in a field,
-using division instead of `Ring.inverse`, see `tsum_coe_mul_geometric_of_norm_lt_one`. -/
+using division instead of `Ring.inverse`, see `tsum_coe_mul_geometric_of_norm_lt_one`.
+-/
 theorem tsum_coe_mul_geometric_of_norm_lt_one' {r : 𝕜} (hr : ‖r‖ < 1) :
     ∑' n : ℕ, n * r ^ n = r * (1 - r)⁻¹ʳ ^ 2 :=
   (hasSum_coe_mul_geometric_of_norm_lt_one' hr).tsum_eq
@@ -704,10 +738,12 @@ theorem tsum_coe_mul_geometric_of_norm_lt_one {r : 𝕜} (hr : ‖r‖ < 1) :
     ∑' n : ℕ, n * r ^ n = r / (1 - r) ^ 2 :=
   (hasSum_coe_mul_geometric_of_norm_lt_one hr).tsum_eq
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n ^ 2 * r ^ n = r * (1 + r) / (1 - r) ^ 3`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n ^ 2 * r ^ n = r * (1 + r) / (1 - r) ^ 3`.
 
 `HasSum` version in a general ring with summable geometric series. For a version in a field, using
-division instead of `Ring.inverse`, see `hasSum_sq_mul_geometric_of_norm_lt_one`. -/
+division instead of `Ring.inverse`, see `hasSum_sq_mul_geometric_of_norm_lt_one`.
+-/
 theorem hasSum_sq_mul_geometric_of_norm_lt_one' {r : R} (h : ‖r‖ < 1) :
     HasSum (fun n : ℕ ↦ n ^ 2 * r ^ n) (r * (1 + r) * (1 - r)⁻¹ʳ ^ 3) := by
   have h1 : (1 - r)⁻¹ʳ ^ 2 = (1 - r) * (1 - r)⁻¹ʳ ^ 3 := by
@@ -719,10 +755,12 @@ theorem hasSum_sq_mul_geometric_of_norm_lt_one' {r : R} (h : ‖r‖ < 1) :
   simpa [h2, Finset.sum_range_succ, stirlingSecond_one_right, stirlingSecond_self] using
     hasSum_pow_mul_geometric_of_norm_lt_one' 2 h
 
-/-- If `‖r‖ < 1`, then `∑' n : ℕ, n ^ 2 * r ^ n = r * (1 + r) / (1 - r) ^ 3`.
+/--
+If `‖r‖ < 1`, then `∑' n : ℕ, n ^ 2 * r ^ n = r * (1 + r) / (1 - r) ^ 3`.
 
 This is the version in a general ring with summable geometric series. For a version in a field,
-using division instead of `Ring.inverse`, see `tsum_sq_mul_geometric_of_norm_lt_one`. -/
+using division instead of `Ring.inverse`, see `tsum_sq_mul_geometric_of_norm_lt_one`.
+-/
 theorem tsum_sq_mul_geometric_of_norm_lt_one' {r : R} (h : ‖r‖ < 1) :
     ∑' n : ℕ, n ^ 2 * r ^ n = r * (1 + r) * (1 - r)⁻¹ʳ ^ 3 :=
   (hasSum_sq_mul_geometric_of_norm_lt_one' h).tsum_eq
@@ -815,7 +853,7 @@ lemma exists_norm_le_of_cauchySeq (h : CauchySeq fun n ↦ ∑ k ∈ range n, f 
 
 end SummableLeGeometric
 
-/-! ### Summability tests based on comparison with geometric series -/
+/-! ## Summability tests based on comparison with geometric series -/
 
 theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGroup α]
     [CompleteSpace α] {f : ℕ → α} {r : ℝ} (hr₁ : r < 1)
@@ -901,8 +939,7 @@ end NormedDivisionRing
 
 section
 
-/-! ### Dirichlet and alternating series tests -/
-
+/-! ## Dirichlet and alternating series tests -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {b : ℝ} {f : ℕ → ℝ} {z : ℕ → E}
@@ -923,8 +960,8 @@ theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone
     apply Real.uniformContinuous_const_mul.comp_cauchySeq
     simp_rw [sum_range_sub, sub_eq_add_neg]
     exact (Tendsto.cauchySeq hf0).add_const
-  · rw [norm_smul, mul_comm]
-    exact mul_le_mul_of_nonneg_right (hgb _) (abs_nonneg _)
+  · rw [norm_smul, Real.norm_eq_abs, ← sub_eq_add_neg, mul_comm]
+    grw [hgb]
 
 /-- **Dirichlet's test** for antitone sequences. -/
 theorem Antitone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Antitone f)
@@ -968,7 +1005,7 @@ theorem Antitone.tendsto_alternating_series_of_tendsto_zero (hfa : Antitone f)
 
 end
 
-/-! ### Partial sum bounds on alternating convergent series -/
+/-! ## Partial sum bounds on alternating convergent series -/
 
 section
 
@@ -1075,7 +1112,7 @@ theorem alternating_series_error_bound
 end
 
 /-!
-### Factorial
+## Factorial
 -/
 
 /-- The series `∑' n, x ^ n / n!` is summable of any `x : ℝ`. See also `expSeries_div_summable`
@@ -1102,30 +1139,28 @@ section
 
 open Bornology
 
-variable {R K : Type*}
+variable {K E : Type*}
 
 section NormedAddCommGroup
-variable [NormedRing K] [IsDomain K] [NormedAddCommGroup R]
-variable [Module K R] [IsTorsionFree K R] [NormSMulClass K R]
+variable [SeminormedRing K] [SeminormedAddCommGroup E]
+variable [Module K E] [NormSMulClass K E]
 
-lemma tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded {f : α → K} {g : α → R}
+/-- If `‖f x‖` tends to infinity while `‖f x • g x‖ stays bounded, then `g x` tends to zero. -/
+lemma tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded {f : α → K} {g : α → E}
     {l : Filter α} (hmul : IsBoundedUnder (· ≤ ·) l fun x ↦ ‖f x • g x‖)
     (hf : Tendsto f l (cobounded K)) :
     Tendsto g l (𝓝 0) := by
   obtain ⟨c, hc⟩ := hmul.eventually_le
   refine Metric.nhds_basis_closedBall.tendsto_right_iff.mpr fun ε hε0 ↦ ?_
-  filter_upwards [hc, hasBasis_cobounded_norm.tendsto_right_iff.mp hf (c / ε) trivial,
-    hf.eventually_ne_cobounded 0] with x hfgc hεf hf0
-  rcases eq_or_lt_of_le ((norm_nonneg _).trans hfgc) with rfl | hc0
-  · simpa [(smul_eq_zero_iff_right hf0).mp (norm_le_zero_iff.mp hfgc)] using hε0.le
-  calc
-    _ = ‖g x‖ := by simp
-    _ ≤ c / ‖f x‖ := by rwa [norm_smul, ← le_div_iff₀' (by positivity)] at hfgc
-    _ ≤ c / (c / ε) := by gcongr
-    _ = ε := div_div_cancel₀ hc0.ne'
+  rcases exists_pos_lt_mul hε0 c with ⟨δ, hδ₀, hδ⟩
+  filter_upwards [hc, hasBasis_cobounded_norm.tendsto_right_iff.mp hf δ trivial,
+    hf.eventually_ne_cobounded 0] with x hfgc hδf hf0
+  rw [mem_closedBall_zero_iff]
+  refine lt_of_mul_lt_mul_left ?_ (norm_nonneg (f x)) |>.le
+  grw [← norm_smul, hfgc, hδ, hδf]
 
 lemma tendsto_smul_congr_of_tendsto_left_cobounded_of_isBoundedUnder
-    {f₁ f₂ : α → K} {g : α → R} {t : R} {l : Filter α}
+    {f₁ f₂ : α → K} {g : α → E} {t : E} {l : Filter α}
     (hmul : Tendsto (fun x ↦ f₁ x • g x) l (𝓝 t))
     (hf₁ : Tendsto f₁ l (cobounded K))
     (hbdd : IsBoundedUnder (· ≤ ·) l fun x ↦ ‖f₁ x - f₂ x‖) :
@@ -1138,11 +1173,16 @@ lemma tendsto_smul_congr_of_tendsto_left_cobounded_of_isBoundedUnder
   · rw [← tendsto_zero_iff_norm_tendsto_zero]
     exact tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded hmul.norm.isBoundedUnder_le hf₁
 
-set_option linter.overlappingInstances false in
--- The use case in mind for this is when `K = ℝ`, and `R = ℝ` or `ℂ`
-lemma tendsto_smul_comp_nat_floor_of_tendsto_nsmul [NormSMulClass ℤ K] [LinearOrder K]
-    [IsStrictOrderedRing K] [FloorSemiring K] [HasSolidNorm K] {g : ℕ → R} {t : R}
-    (hg : Tendsto (fun n : ℕ ↦ n • g n) atTop (𝓝 t)) :
+end NormedAddCommGroup
+
+section Floor
+
+variable [NormedRing K] [NormSMulClass ℤ K] [LinearOrder K] [IsStrictOrderedRing K]
+  [FloorSemiring K] [HasSolidNorm K]
+
+-- The use case in mind for this is when `K = ℝ`, and `E = ℝ` or `ℂ`
+lemma tendsto_smul_comp_nat_floor_of_tendsto_nsmul [NormedAddCommGroup E] [Module K E]
+    [NormSMulClass K E] {g : ℕ → E} {t : E} (hg : Tendsto (fun n : ℕ ↦ n • g n) atTop (𝓝 t)) :
     Tendsto (fun x : K ↦ x • g ⌊x⌋₊) atTop (𝓝 t) := by
   replace hg : Tendsto (fun n : ℕ ↦ (n : K) • g n) atTop (𝓝 t) := mod_cast hg
   apply tendsto_smul_congr_of_tendsto_left_cobounded_of_isBoundedUnder
@@ -1152,13 +1192,11 @@ lemma tendsto_smul_comp_nat_floor_of_tendsto_nsmul [NormSMulClass ℤ K] [Linear
     apply Eventually.mono _ (fun x h ↦ norm_le_norm_of_abs_le_abs h)
     simpa using ⟨0, fun _ h ↦ mod_cast Nat.abs_floor_sub_le h⟩
 
-end NormedAddCommGroup
-
-lemma tendsto_smul_comp_nat_floor_of_tendsto_mul [NormedRing K] [NormedRing R]
-    [Module K R] [IsTorsionFree K R] [NormSMulClass K R] [NormSMulClass ℤ K] [LinearOrder K]
-    [IsStrictOrderedRing K] [FloorSemiring K] [HasSolidNorm K] {g : ℕ → R} {t : R}
-    (hg : Tendsto (fun n : ℕ ↦ n * g n) atTop (𝓝 t)) :
+lemma tendsto_smul_comp_nat_floor_of_tendsto_mul [NormedRing E] [Module K E] [NormSMulClass K E]
+    {g : ℕ → E} {t : E} (hg : Tendsto (fun n : ℕ ↦ n * g n) atTop (𝓝 t)) :
     Tendsto (fun x : K ↦ x • g ⌊x⌋₊) atTop (𝓝 t) :=
   tendsto_smul_comp_nat_floor_of_tendsto_nsmul (by simpa only [nsmul_eq_mul] using hg)
+
+end Floor
 
 end
