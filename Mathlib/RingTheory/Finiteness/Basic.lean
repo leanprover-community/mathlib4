@@ -195,10 +195,10 @@ theorem fg_iff_compact (s : Submodule R M) : s.FG ↔ IsCompactElement s := by
   -- Introduce shorthand for span of an element
   let sp : M → Submodule R M := fun a => span R {a}
   -- Trivial rewrite lemma; a small hack since simp (only) & rw can't accomplish this smoothly.
-  have supr_rw : ∀ t : Finset M, ⨆ x ∈ t, sp x = ⨆ x ∈ (↑t : Set M), sp x := fun t => by rfl
+  have iSup_rw : ∀ t : Finset M, ⨆ x ∈ t, sp x = ⨆ x ∈ (↑t : Set M), sp x := fun t => by rfl
   constructor
   · rintro ⟨t, rfl⟩
-    rw [span_eq_iSup_of_singleton_spans, ← supr_rw, ← t.sup_eq_iSup sp]
+    rw [span_eq_iSup_of_singleton_spans, ← iSup_rw, ← t.sup_eq_iSup sp]
     apply isCompactElement_finsetSup
     exact fun n _ => singleton_span_isCompactElement n
   · intro h
@@ -213,7 +213,7 @@ theorem fg_iff_compact (s : Submodule R M) : s.FG ↔ IsCompactElement s := by
       rw [sSup', Finset.sup_id_eq_sSup]
       exact sSup_le_sSup huspan
     obtain ⟨t, -, rfl⟩ := Finset.subset_set_image_iff.mp huspan
-    rw [Finset.sup_image, Function.id_comp, Finset.sup_eq_iSup, supr_rw,
+    rw [Finset.sup_image, Function.id_comp, Finset.sup_eq_iSup, iSup_rw,
       ← span_eq_iSup_of_singleton_spans, eq_comm] at ssup
     exact ⟨t, ssup⟩
 
@@ -381,10 +381,8 @@ lemma of_equiv_equiv {A₁ B₁ A₂ B₂ : Type*} [CommSemiring A₁] [CommSemi
   let := ((algebraMap A₁ B₁).comp e₁.symm.toRingHom).toAlgebra
   have : IsScalarTower A₁ A₂ B₁ := IsScalarTower.of_algebraMap_eq
     (fun x ↦ by simp [RingHom.algebraMap_toAlgebra])
-  let e : B₁ ≃ₐ[A₂] B₂ :=
-    { e₂ with
-      commutes' := fun r ↦ by
-        simpa [RingHom.algebraMap_toAlgebra] using congr($he.symm (e₁.symm r)) }
+  let e : B₁ ≃ₐ[A₂] B₂ := .ofCommutes e₂ fun r ↦ by
+    simpa [RingHom.algebraMap_toAlgebra] using congr($he.symm (e₁.symm r))
   have := of_restrictScalars_finite A₁ A₂ B₁
   exact equiv e.toLinearEquiv
 

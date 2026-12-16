@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
+public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `Real.log` extension for tactic `dyadic_interval`
 
 This file implements `Real.log` extension for the tactic `dyadic_interval`.
 
-## Implementation details
+## Implementation notes
 
 We first define `Inclusion.IntervalDyadicReal.smallArtanh`, which computes `artanh` of a small
 rational number `num / den` using the binary splitting method. Then we use the identity
@@ -30,8 +34,7 @@ obtained by adding a `step prec`.
 
 ## References
 
-* <http://numbers.computation.free.fr/Constants/Algorithms/splitting.html>
-
+* {url}`http://numbers.computation.free.fr/Constants/Algorithms/splitting.html`
 -/
 
 public section
@@ -45,76 +48,26 @@ returned as `(P, Q)` with `P / Q` equal to this sum.
 Note that the series converges slowly when the input is close to `1`. -/
 @[expose]
 def smallArtanh (num den : ℕ) (n : ℕ) : ℕ × ℕ :=
-  let r := go 0 n
-  (num * r.2.2, den * r.2.1)
-where
-  /-- Binary splitting auxiliary function: `go a b` returns `(P, Q, R)` on segment `[a, b)`.
-
-  `R` is the numerator of `∑ k ∈ Finset.Ico a b, ∏ j ∈ Finset.Ico a k, t (j + 1) / t j` put over
-  the common denominator of the term ratios `((2 * k + 1) * num ^ 2) / ((2 * k + 3) * den ^ 2)`. -/
-  go : ℕ → ℕ → ℕ × ℕ × ℕ := fun a b =>
-    match h : b - a with
-    | 0 => (1, 1, 0)
-    | 1 => ((2 * a + 1) * num ^ 2, (2 * a + 3) * den ^ 2, (2 * a + 3) * den ^ 2)
-    | _ + 2 =>
-      let m : ℕ := (a + b) / 2
-      let (Pl, Ql, Rl) : ℕ × ℕ × ℕ := go a m
-      let (Pr, Qr, Rr) : ℕ × ℕ × ℕ := go m b
-      (Pl * Pr, Ql * Qr, Qr * Rl + Pl * Rr)
-  termination_by a b => b - a
-  decreasing_by all_goals lia
+  let r := hypergeomPartialSum (fun j ↦ (2 * j + 1) * num ^ 2) (fun j ↦ (2 * j + 3) * den ^ 2) 0 n
+  (num * r.sumNum, den * r.den)
 
 namespace smallArtanh
 
-theorem go_spec (num den a b : ℕ) :
-    letI X := go num den a b
-    X.1 = ∏ i ∈ Ico a b, (2 * i + 1) * num ^ 2 ∧
-    X.2.1 = ∏ i ∈ Ico a b, (2 * i + 3) * den ^ 2 ∧
-    X.2.2 = ∑ i ∈ Ico a b,
-      (∏ j ∈ Ico a i, (2 * j + 1) * num ^ 2) * ∏ j ∈ Ico i b, (2 * j + 3) * den ^ 2 := by
-  fun_induction go num den a b with
-  | case1 a b h => simp [Ico_eq_empty_of_le (by lia : b ≤ a)]
-  | case2 a b h => simp [show b = a + 1 by lia]
-  | case3 a b n h m Pl Ql Rl hl Pr Qr Rr hr ihl ihr =>
-    rw [hl] at ihl
-    rw [hr] at ihr
-    obtain ⟨rfl, rfl, rfl⟩ := ihl
-    obtain ⟨rfl, rfl, rfl⟩ := ihr
-    dsimp only
-    split_ands
-    · apply prod_Ico_consecutive <;> lia
-    · apply prod_Ico_consecutive <;> lia
-    · have ham : a ≤ m := by lia
-      have hmb : m ≤ b := by lia
-      rw [mul_sum, mul_sum, ← sum_Ico_consecutive _ ham hmb]
-      congr 1 <;> refine sum_congr rfl fun i hi ↦ ?_
-      · rw [← prod_Ico_consecutive _ (Finset.mem_Ico.mp hi).2.le hmb]
-        ring
-      · rw [← prod_Ico_consecutive _ ham (Finset.mem_Ico.mp hi).1]
-        ring
-
 theorem den_ne_zero (num den n : ℕ) (hden : den ≠ 0) :
-    (smallArtanh num den n).2 ≠ 0 := by
-  rw [smallArtanh, (go_spec num den 0 n).2.1]
-  simpa [hden] using prod_ne_zero_iff.mpr fun j _ => by positivity
+    (smallArtanh num den n).2 ≠ 0 :=
+  mul_ne_zero hden (hypergeomPartialSum_den_ne_zero _ (fun j ↦ by positivity) 0 n)
 
 theorem spec (num den n : ℕ) :
     letI X := smallArtanh num den n
     (X.1 : ℝ) / X.2 = ∑ k ∈ range n, (num / den : ℝ) ^ (2 * k + 1) / (2 * k + 1) := by
   rw [smallArtanh]
   rcases eq_or_ne den 0 with rfl | hden; · simp
-  rw [(go_spec num den 0 n).2.1, (go_spec num den 0 n).2.2]
+  rw [← (hypergeomPartialSum_spec (Nat.castRingHom ℝ) (fun j ↦ (2 * j + 1) * num ^ 2)
+    (fun j ↦ (2 * j + 3) * den ^ 2) (fun j ↦ by positivity) 0
+    (fun k ↦ (num / den : ℝ) ^ (2 * k + 1) / (2 * k + 1))
+    (fun j ↦ by push_cast [div_pow]; field) n).2]
   push_cast
-  rw [mul_div_mul_comm, div_eq_mul_inv (∑ _ ∈ _, _), sum_mul, mul_sum, Nat.Ico_zero_eq_range]
-  refine sum_congr rfl fun i hi => ?_
-  rw [← div_eq_mul_inv, Nat.Ico_zero_eq_range, ← prod_range_mul_prod_Ico _ (mem_range.mp hi).le,
-    mul_div_mul_right _ _ (prod_ne_zero_iff.mpr fun j _ => by positivity), ← prod_div_distrib]
-  induction i with
-  | zero => simp
-  | succ i ih =>
-    specialize ih (by grind)
-    simp_rw [prod_range_succ, ← _root_.mul_assoc, ih, div_pow, Nat.cast_add, Nat.cast_one, fieldEq]
-    ring
+  ring
 
 /-- The partial sums computed by `smallArtanh` are lower bounds for `artanh (num / den)`. -/
 theorem div_le_artanh {num den : ℕ} (h : num < den) (n : ℕ) :
@@ -317,57 +270,50 @@ theorem logPoint_mem (x : Dyadic) (prec : ℕ) : Real.log (toReal x) ∈ logPoin
   · obtain ⟨hl, hu⟩ := lowerLog_spec x prec
     exact Interval.mem_map_Icc _ hl (by simpa [Dyadic.toReal] using hu)
 
-/-- Logarithm of an `Interval Dyadic`, computed from the enclosures `logPoint` at the endpoints of
-its absolute value. When `0` lies in the interval, the result must also contain `log 0 = 0`. -/
+/-- Computes an enclosure of `log x` at precision `prec` for `x ∈ I` with `0 < x`. -/
+@[expose]
+def logPos (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic where
+  lb :=
+    match I.lb with
+    | WithBot.some lb => if 0 < lb then (logPoint lb prec).lb else ⊥
+    | ⊥ => ⊥
+  ub :=
+    match I.ub with
+    | WithTop.some ub => (logPoint ub prec).ub
+    | ⊤ => ⊤
+
+theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
+    (hx : x ∈ I) (hx₀ : 0 < x) (prec : ℕ) :
+    x.log ∈ logPos I prec := by
+  obtain ⟨hxl, hxu⟩ := (Interval.mem_map_iff Dyadic.toReal).mp (mem_iff_mem_map.mp hx)
+  have hub {ub} (hub : x ≤ toReal ub) : ↑(log x) ≤ WithTop.map toReal (logPoint ub prec).ub :=
+    (WithTop.coe_le_coe.mpr <| log_le_log hx₀ hub).trans <| logPoint_mem ub prec |>.right
+  have hlb {lb} (hlb : toReal lb ≤ x) : WithBot.map toReal
+      (if 0 < lb then (logPoint lb prec).lb else ⊥) ≤ ↑(log x) := by
+    split_ifs with hlb₀
+    · rw [← toReal_lt_toReal, toReal_zero] at hlb₀
+      exact (WithBot.coe_le_coe.mpr <| log_le_log hlb₀ hlb).trans' <| logPoint_mem lb prec |>.left
+    · simp
+  unfold logPos
+  rw [mem_iff_mem_map] at hx ⊢
+  rcases I with ⟨_ | ⟨lb⟩, _ | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
+    Interval.mem_def, bot_le, true_and, le_top, and_true]
+  exacts [hub <| mem_Iic_coe x ub |>.mp hx, hlb <| mem_Ici_coe x lb |>.mp hx,
+    ⟨hlb <| mem_mk_coe x lb ub |>.mp hx |>.left, hub <| mem_mk_coe x lb ub |>.mp hx |>.right⟩]
+
+/-- Logarithm of an `Interval Dyadic`, computed by `logPos` on its absolute value. When `0` lies in
+the interval, the result must also contain `log 0 = 0`. -/
 @[expose]
 def log (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
-  match I.abs with
-  | ⟨some l, some u⟩ =>
-    if l = 0 then
-      if u = 0 then .singleton 0 else (Interval.singleton 0).hull (.Iic (logPoint u prec).ub)
-    else
-      .Icc (logPoint l prec).lb (logPoint u prec).ub
-  | ⟨some l, ⊤⟩ => if l = 0 then .univ Dyadic else .Ici (logPoint l prec).lb
-  | ⟨⊥, _⟩ => .univ Dyadic -- impossible since `0 ≤ I.abs.lb`
+  I.splitZero (.singleton 0) (logPos I.abs prec)
 
 @[inclusion_op interval_dyadic_real]
 theorem log_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) :
     Real.log x ∈ log I prec := by
-  replace hx := mem_iff_mem_map.mp (abs_mem hx)
-  rw [← Real.log_abs, mem_iff_mem_map]
-  have hx₀ : 0 ≤ |x| := abs_nonneg x
-  generalize |x| = x at hx hx₀
-  have h0 : Real.log 0 = toRealOrderEmbedding 0 := Real.log_zero.trans toReal_zero.symm
-  -- if the lower endpoint `l` of `I.abs` is nonzero, then it is positive
-  have hpos {l : Dyadic} {u : WithTop Dyadic} (hI : I.abs = ⟨l, u⟩) (hl : l ≠ 0) :
-      0 < toReal l := by
-    have := I.abs_lb_nonneg
-    simp only [hI, WithBot.coe_nonneg] at this
-    simpa [toReal] using lt_of_le_of_ne this (Ne.symm hl)
-  fun_cases log with
-  | case1 hI =>
-    rw [hI] at hx
-    obtain rfl : x = 0 := le_antisymm ((Interval.le_map_ub _ hx).trans_eq toReal_zero) hx₀
-    rw [h0]
-    exact Interval.mem_map_singleton _ _
-  | case2 u _ hI =>
-    rw [hI] at hx
-    change _ ∈ Interval.map _ toRealOrderEmbedding
-    rcases hx₀.eq_or_lt with rfl | hx₀
-    · rw [h0]
-      exact Interval.hull_mem_left _ (Interval.mem_map_singleton _ _)
-    · exact Interval.hull_mem_right _ <| Interval.mem_Iic_of_le
-        (Real.log_le_log hx₀ (Interval.le_map_ub _ hx)) (logPoint_mem u prec)
-  | case3 l u hI hl =>
-    rw [hI] at hx
-    have hlx := Interval.map_lb_le _ hx
-    exact Interval.mem_Icc_of_le (logPoint_mem l prec) (Real.log_le_log (hpos hI hl) hlx)
-      (Real.log_le_log ((hpos hI hl).trans_le hlx) (Interval.le_map_ub _ hx))
-      (logPoint_mem u prec)
-  | case4 | case6 => exact Interval.mem_map_univ _ _
-  | case5 l hI hl =>
-    rw [hI] at hx
-    exact Interval.mem_Ici_of_le (Real.log_le_log (hpos hI hl) (Interval.map_lb_le _ hx))
-      (logPoint_mem l prec)
+  rcases eq_or_ne x 0 with rfl | hx₀
+  · exact Interval.mem_map_splitZero_left toRealOrderEmbedding toReal_zero hx <|
+      mem_iff_mem_map.mp <| by simpa using natCast_mem 0
+  · exact Interval.mem_map_splitZero_right toRealOrderEmbedding toReal_zero hx hx₀ <|
+      log_abs x ▸ log_mem_logPos (abs_mem hx) (abs_pos.mpr hx₀) prec
 
 end Inclusion.IntervalDyadicReal

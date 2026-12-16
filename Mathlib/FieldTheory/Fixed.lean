@@ -14,6 +14,9 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 import Mathlib.FieldTheory.Finiteness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fixed field under a group action.
 
@@ -26,12 +29,11 @@ then `finrank (FixedPoints.subfield G F) F = Fintype.card G`.
 
 ## Main Definitions
 
-- `FixedPoints.subfield G F`, the subfield consisting of elements of `F` fixed by every
+* `FixedPoints.subfield G F`, the subfield consisting of elements of `F` fixed by every
   element of `G`, where `G` is a group that acts on `F`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -336,8 +338,8 @@ namespace FixedPoints
 
 variable (G F : Type*) [Group G] [Field F] [MulSemiringAction G F]
 
-/-- Let $F$ be a field. Let $G$ be a finite group acting faithfully on $F$.
-Then $[F : F^G] = |G|$. -/
+/-- Let `F` be a field. Let `G` be a finite group acting faithfully on `F`.
+Then $`[F : F^G] = |G|`. -/
 @[stacks 09I3 "second part"]
 theorem finrank_eq_card [Fintype G] [FaithfulSMul G F] :
     finrank (FixedPoints.subfield G F) F = Fintype.card G :=
@@ -388,7 +390,7 @@ theorem toAlgAut_surjective [Finite G] :
     rwa [QuotientGroup.eq, MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one, AlgEquiv.ext_iff]⟩
   intro f
   obtain ⟨q, hq⟩ := (toAlgAut_bijective Q F).surjective
-    (AlgEquiv.ofRingEquiv (f := f) (fun ⟨x, hx⟩ ↦ f.commutes' ⟨x, fun g ↦ hx g⟩))
+    (AlgEquiv.ofCommutes (e := f) (fun ⟨x, hx⟩ ↦ f.commutes ⟨x, fun g ↦ hx g⟩))
   revert hq
   refine QuotientGroup.induction_on q (fun g hg ↦ ⟨g, ?_⟩)
   rw [AlgEquiv.ext_iff] at hg ⊢

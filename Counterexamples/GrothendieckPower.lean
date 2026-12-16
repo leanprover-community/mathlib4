@@ -15,6 +15,9 @@ public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum.BigOperators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A finite free group scheme of rank four that is not killed by four
 
@@ -100,10 +103,10 @@ AI assistants Codex (OpenAI) and Claude (Anthropic).
 
 ## References
 
-* [F. Oort, J. Tate, *Group schemes of prime order*][oorttate1970]: Deligne's proof that a
+* {cite "oorttate1970"}[F. Oort, J. Tate, _Group schemes of prime order_]: Deligne's proof that a
   commutative finite locally free group scheme is killed by its order is reproduced in §1,
   and the question for possibly non-commutative group schemes is raised on p. 5.
-* [J. Tate, *Finite flat group schemes*][tate1997]: records the question as open in §3.8.
+* {cite "tate1997"}[J. Tate, _Finite flat group schemes_]: records the question as open in §3.8.
 
 ## Tags
 
@@ -417,7 +420,7 @@ private theorem law_lambda_generic {S : Type*} [CommRing S]
     {a b u₁ v₁ u₂ v₂ : S}
     (ha : a ^ 3 = 0) (hb : b ^ 3 = 0) (hab : a ^ 2 * b + 2 = 0)
     (hv₁ : v₁ ^ 2 = a ^ 2 * v₁)
-    (hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
+    (_hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
     letI l₁ := (1 + a * u₁) * (1 + b * v₁)
     letI l₂ := (1 + a * u₂) * (1 + b * v₂)
     letI dv := v₁ * l₂ + v₂
@@ -917,7 +920,7 @@ Grothendieck's question for commutative group schemes. -/
 theorem not_isCocomm : ¬Coalgebra.IsCocomm R A := by
   intro h
   have hU := congr($h.comm_comp_comul U)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     ← Bialgebra.comulAlgHom_apply (R := R), bialgebra_comulAlgHom] at hU
   rw [comul_U_formula] at hU
   simp only [map_add, Algebra.TensorProduct.includeLeft_apply,

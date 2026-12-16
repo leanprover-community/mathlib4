@@ -7,7 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Group.Prod
 public import Mathlib.MeasureTheory.Measure.Content
-public import Mathlib.Topology.Algebra.Group.Compact
+
+import Mathlib.Topology.Algebra.Group.Compact
 
 /-!
 # Haar measure
@@ -15,7 +16,7 @@ public import Mathlib.Topology.Algebra.Group.Compact
 In this file we prove the existence of Haar measure for a locally compact Hausdorff topological
 group.
 
-We follow the write-up by Jonathan Gleason, *Existence and Uniqueness of Haar Measure*.
+We follow the write-up by Jonathan Gleason, _Existence and Uniqueness of Haar Measure_.
 This is essentially the same argument as in
 https://en.wikipedia.org/wiki/Haar_measure#A_construction_using_compact_subsets.
 
@@ -54,16 +55,16 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
   Hausdorff group is a scalar multiple of the Haar measure.
 
 ## References
-* [P. R. Halmos, *Measure Theory*][halmos1950measure], §53
-* Jonathan Gleason, Existence and Uniqueness of Haar Measure
-  - Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
+
+* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
+* [J. Gleason, *Existence and uniqueness of Haar measure*][gleason2010]
+  * Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
     sets, see Halmos (1950) p. 233, bottom of the page. This makes some other steps (like step 11)
     invalid.
 * https://en.wikipedia.org/wiki/Haar_measure
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -83,7 +84,6 @@ variable {G : Type*} [Group G]
   so that the chosen names don't clash with other declarations.
   We first define a couple of the functions before proving the properties (that require that `G`
   is a topological group). -/
-
 
 namespace haar
 
@@ -141,7 +141,6 @@ variable [IsTopologicalGroup G]
 /-!
 ### Lemmas about `index`
 -/
-
 
 /-- If `K` is compact and `V` has nonempty interior, then the index `(K : V)` is well-defined,
   there is a finite set `t` satisfying the desired properties. -/
@@ -260,7 +259,6 @@ theorem is_left_invariant_index {K : Set G} (hK : IsCompact K) (g : G) {V : Set 
 /-!
 ### Lemmas about `prehaar`
 -/
-
 
 @[to_additive add_prehaar_le_addIndex]
 theorem prehaar_le_index (K₀ : PositiveCompacts G) {U : Set G} (K : Compacts G)
@@ -469,7 +467,6 @@ noncomputable def haarContent (K₀ : PositiveCompacts G) : Content G where
     simp only [NNReal.toReal, chaar_sup_le]
 
 /-! We only prove the properties for `haarContent` that we use at least twice below. -/
-
 
 @[to_additive]
 theorem haarContent_apply (K₀ : PositiveCompacts G) (K : Compacts G) :

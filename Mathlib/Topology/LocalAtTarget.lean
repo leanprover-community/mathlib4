@@ -8,21 +8,26 @@ module
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Sets.OpenCover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of maps that are local at the target or at the source.
 
 We show that the following properties of continuous maps are local at the target :
-- `Topology.IsInducing`
-- `IsOpenMap`
-- `IsClosedMap`
-- `Topology.IsEmbedding`
-- `Topology.IsOpenEmbedding`
-- `Topology.IsClosedEmbedding`
-- `GeneralizingMap`
+
+* `Topology.IsInducing`
+* `IsOpenMap`
+* `IsClosedMap`
+* `Topology.IsEmbedding`
+* `Topology.IsOpenEmbedding`
+* `Topology.IsClosedEmbedding`
+* `GeneralizingMap`
 
 We show that the following properties of continuous maps are local at the source:
-- `IsOpenMap`
-- `GeneralizingMap`
+
+* `IsOpenMap`
+* `GeneralizingMap`
 -/
 
 public section
@@ -234,7 +239,6 @@ end LocalAtSource
 
 end TopologicalSpace.IsOpenCover
 
-
 /--
 Given a continuous map `f : X → Y` between topological spaces.
 Suppose we have an open cover `U i` of the range of `f`, and a family of continuous maps `V i → X`
@@ -255,7 +259,7 @@ theorem isEmbedding_of_iSup_eq_top_of_preimage_subset_range
     have hU'' : (⨆ i, (U i).comap ⟨Subtype.val, continuous_subtypeVal⟩ :
         Opens (Set.range f)) = ⊤ := by
       rw [← top_le_iff]
-      simpa [Set.range_subset_iff, IsConcreteLE.le_iff] using hU
+      simpa [Set.range_subset_iff, le_iff_mem_imp_mem] using hU
     refine this _ ?_ _ ?_ V iV hiV ?_ ?_ hU''
     · fun_prop
     · rw [hU'']; simp

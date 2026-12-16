@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Topology.Algebra.Ring.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The group of units of a complete normed ring
 
@@ -120,7 +123,6 @@ theorem inverse_one_sub_nth_order (n : ℕ) :
     ∀ᶠ t in 𝓝 0, inverse ((1 : R) - t) = (∑ i ∈ range n, t ^ i) + t ^ n * inverse (1 - t) :=
   Metric.eventually_nhds_iff.2 ⟨1, one_pos, fun t ht ↦ inverse_one_sub_nth_order' n <| by
     rwa [← dist_zero_right]⟩
-
 
 /-- The formula
 `Ring.inverse (x + t) =

@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 public import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 public import Mathlib.CategoryTheory.Idempotents.KaroubiKaroubi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # N₁ and N₂ reflect isomorphisms
 
@@ -22,7 +25,6 @@ reflect isomorphisms for any preadditive category `C`.
 -/
 
 public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents Opposite
 

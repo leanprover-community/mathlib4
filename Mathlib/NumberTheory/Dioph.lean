@@ -10,6 +10,9 @@ public import Mathlib.Data.PFun
 public import Mathlib.Data.Vector3
 public import Mathlib.NumberTheory.PellMatiyasevic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Diophantine functions and Matiyasevic's theorem
 
@@ -38,8 +41,8 @@ there exists `t : ℕ^β` with `p (v, t) = 0`.
 
 ## References
 
-* [M. Carneiro, _A Lean formalization of Matiyasevic's theorem_][carneiro2018matiyasevic]
-* [M. Davis, _Hilbert's tenth problem is unsolvable_][MR317916]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevic's theorem_]
+* {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
 
@@ -52,7 +55,6 @@ Matiyasevic's theorem, Hilbert's tenth problem
 -/
 
 @[expose] public section
-
 
 open Fin2 Function Nat Sum
 
@@ -67,7 +69,6 @@ universe u
 
 Note that this duplicates `MvPolynomial`.
 -/
-
 
 section Polynomials
 
@@ -257,7 +258,6 @@ end Poly
 end Polynomials
 
 /-! ### Diophantine sets -/
-
 
 /-- A set `S ⊆ ℕ^α` is Diophantine if there exists a polynomial on
   `α ⊕ β` such that `v ∈ S` iff there exists `t : ℕ^β` with `p (v, t) = 0`. -/

@@ -161,11 +161,13 @@ end Props
 
 section Rounding
 
-/-- Round the lower endpoint of `I` down and the upper endpoint up, each to a multiple of
+/--
+Round the lower endpoint of `I` down and the upper endpoint up, each to a multiple of
 `2 ^ (-prec)`. Infinite endpoints are left unchanged, so the result always contains `I`.
 
 This drops surplus bits so that later computations don't have to carry them. For example, a large
-power of an interval (as in `expPoint`) has endpoints with very long binary expansions. -/
+power of an interval (as in `expPoint`) has endpoints with very long binary expansions.
+-/
 def roundOut (I : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=
   ⟨I.lb.map (fun l ↦ Dyadic.roundDown l prec), I.ub.map (fun u ↦ Dyadic.roundUp u prec)⟩
 

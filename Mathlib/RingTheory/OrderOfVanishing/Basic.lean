@@ -12,6 +12,9 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order of vanishing
 
@@ -38,8 +41,7 @@ def ord (x : R) : ℕ∞ := Module.length R (R ⧸ Ideal.span {x})
 
 @[simp]
 lemma ord_one : ord R 1 = 0 := by
-  simp_all [ord,
-    Ideal.span_singleton_one, Submodule.Quotient.subsingleton_iff]
+  simp [ord, Ideal.span_singleton_one, Submodule.Quotient.subsingleton_iff]
 
 end Ring
 

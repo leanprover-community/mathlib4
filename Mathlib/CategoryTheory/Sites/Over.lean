@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Sites.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Localization
 
 In this file, given a Grothendieck topology `J` on a category `C` and `X : C`, we construct
@@ -548,8 +551,6 @@ lemma over_toGrothendieck_eq_toGrothendieck_comap_forget (X : C) :
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance {X : C} (f : Over X) :
     f.iteratedSliceEquiv.inverse.IsDenseSubsite (J.over _) ((J.over _).over _) where
   functorPushforward_mem_iff := by

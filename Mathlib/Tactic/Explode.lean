@@ -27,13 +27,13 @@ namespace Mathlib.Explode
 variable (select : Expr → MetaM Bool) (includeAllDeps : Bool) in
 /-- Core `explode` algorithm.
 
-- `select` is a condition for which expressions to process
-- `includeAllDeps` is whether to include dependencies even if they were filtered out.
+* `select` is a condition for which expressions to process
+* `includeAllDeps` is whether to include dependencies even if they were filtered out.
   If `True`, then `none` is inserted for omitted dependencies
-- `e` is the expression to process
-- `depth` is the current abstraction depth
-- `entries` is the table so far
-- `start` is whether we are at the top-level of the expression, which
+* `e` is the expression to process
+* `depth` is the current abstraction depth
+* `entries` is the table so far
+* `start` is whether we are at the top-level of the expression, which
   causes lambdas to use `Status.sintro` to prevent a layer of nesting.
 -/
 partial def explodeCore (e : Expr) (depth : Nat) (entries : Entries) (start : Bool := false) :
@@ -176,7 +176,7 @@ iff_of_true : ∀ {a b : Prop}, a → b → (a ↔ b)
 9│0,1,2,3,8│ ∀I        │ ∀ {a b : Prop}, a → b → (a ↔ b)
 ```
 
-## Overview
+# Overview
 
 The `#explode` command takes the body of the theorem and decomposes it into its parts,
 displaying each expression constructor one at a time. The constructor is indicated
@@ -220,7 +220,7 @@ These are the main constructor types:
     0│  │ x │ X
     ```
 
-## In more detail
+# In more detail
 
 The output of `#explode` is a Fitch-style proof in a four-column diagram modeled after Metamath
 proof displays like [this](http://us.metamath.org/mpeuni/ru.html). The headers of the columns are

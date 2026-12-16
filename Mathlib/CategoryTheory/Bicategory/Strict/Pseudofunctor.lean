@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudofunctors from strict bicategory
 
@@ -273,7 +276,6 @@ lemma mapComp'_comp_whiskerLeft_mapComp' (hf : f₀₁ ≫ f₁₃ = f) :
   have := F.map₂_associator f₀₁ f₁₂ f₂₃
   simp only [Strict.associator_eqToIso, eqToIso.hom] at this
   simp [OplaxFunctor.mapComp', ← this, PrelaxFunctor.map₂_eqToHom]
-
 
 @[reassoc]
 lemma mapComp'_comp_mapComp'_whiskerRight (hf : f₀₂ ≫ f₂₃ = f) :

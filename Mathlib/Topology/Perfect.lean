@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Perfect Sets
 
@@ -32,7 +35,7 @@ including a version of the Cantor-Bendixson Theorem.
   A closed set in a second countable space can be written as the union of a countable set and a
   perfect set.
 
-## Implementation Notes
+## Implementation notes
 
 We do not require perfect sets to be nonempty.
 
@@ -43,7 +46,7 @@ namely Polish spaces.
 
 ## References
 
-* [kechris1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 

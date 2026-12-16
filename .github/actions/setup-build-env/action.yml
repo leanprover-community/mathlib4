@@ -157,17 +157,16 @@ runs:
         echo "LEAN_SRC_PATH=$LEAN_SRC_PATH" >> "$GITHUB_ENV"
 
     # Populate `tools-branch/` with the trusted CI tooling (the `cache` binary and
-    # the `lake-build-*` helper scripts invoked by path). Fast path: download the
-    # prebuilt `tools-bin` artifact published from master (canonical mathlib4 only,
-    # and only when the branch under test doesn't change the cache tool — get-tools
-    # makes that comparison against `source_dir`). Source build otherwise. See the
+    # the `lake-build-*` helper scripts invoked by path). A fork PR on canonical
+    # mathlib4 downloads the prebuilt `tools-bin` artifact that `master` publishes.
+    # Every other build compiles the tools from source at the commit that it builds
+    # (`tools_branch_ref` when given), so its tools match its checkout. See the
     # get-tools action for the full trust rationale.
     - name: Get CI tools
       uses: ./workflow-actions/.github/actions/get-tools
       with:
-        use_artifact: ${{ inputs.tools_branch_ref == '' && github.repository == 'leanprover-community/mathlib4' }}
+        use_artifact: ${{ inputs.tools_branch_ref == '' && github.repository == 'leanprover-community/mathlib4' && github.event.pull_request.head.repo.fork == true }}
         tools_source_ref: ${{ inputs.tools_branch_ref != '' && inputs.tools_branch_ref || (github.event.pull_request.head.repo.fork && 'master' || inputs.pr_branch_ref) }}
-        source_dir: ${{ github.event.pull_request.head.repo.fork != true && 'pr-branch' || '' }}
         github_token: ${{ github.token }}
 
     # Record the sysroot of the toolchain that the `cache` steps use. They put its

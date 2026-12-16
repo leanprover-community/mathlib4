@@ -18,6 +18,9 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The span of a set of vectors, as a submodule
 
@@ -414,7 +417,7 @@ theorem prod_inf_prod : prod p q₁ ⊓ prod p' q₁' = prod (p ⊓ p') (q₁ �
 theorem prod_sup_prod : prod p q₁ ⊔ prod p' q₁' = prod (p ⊔ p') (q₁ ⊔ q₁') := by
   refine le_antisymm
     (sup_le (prod_mono le_sup_left le_sup_left) (prod_mono le_sup_right le_sup_right)) ?_
-  simp only [IsConcreteLE.le_iff, mem_prod, and_imp, Prod.forall]; intro xx yy hxx hyy
+  simp only [le_iff_mem_imp_mem, mem_prod, and_imp, Prod.forall]; intro xx yy hxx hyy
   rcases mem_sup.1 hxx with ⟨x, hx, x', hx', rfl⟩
   rcases mem_sup.1 hyy with ⟨y, hy, y', hy', rfl⟩
   exact mem_sup.2 ⟨(x, y), ⟨hx, hy⟩, (x', y'), ⟨hx', hy'⟩, rfl⟩
@@ -682,7 +685,7 @@ variable [DivisionRing K] [AddCommGroup V] [Module K V] {s : Submodule K V} {x :
 /-- There is no vector subspace between `s` and `K ∙ x ⊔ s`, `WCovBy` version. -/
 theorem wcovBy_span_singleton_sup (x : V) (s : Submodule K V) : WCovBy s (K ∙ x ⊔ s) := by
   refine ⟨le_sup_right, fun q hpq hqp ↦ hqp.not_ge ?_⟩
-  rcases IsConcreteLE.exists_of_lt hpq with ⟨y, hyq, hyp⟩
+  rcases exists_mem_notMem_of_lt hpq with ⟨y, hyq, hyp⟩
   obtain ⟨c, z, hz, rfl⟩ : ∃ c : K, ∃ z ∈ s, c • x + z = y := by
     simpa [mem_sup, mem_span_singleton] using hqp.le hyq
   rcases eq_or_ne c 0 with rfl | hc
@@ -845,17 +848,21 @@ theorem eqOn_span_iff {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} :
     Set.EqOn f g (span R s) ↔ Set.EqOn f g s := by
   rw [← le_eqLocus, span_le]; rfl
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
 This version uses `Set.EqOn`, and the hidden argument will expand to `h : x ∈ (span R s : Set M)`.
-See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument. -/
+See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument.
+-/
 theorem eqOn_span' {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) :
     Set.EqOn f g (span R s : Set M) :=
   eqOn_span_iff.2 H
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
-See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`. -/
+See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`.
+-/
 theorem eqOn_span {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) ⦃x⦄ (h : x ∈ span R s) :
     f x = g x :=
   eqOn_span' H h
@@ -907,7 +914,7 @@ variable [Ring R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.IsTorsionFr
   (h : x ≠ 0)
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from `R` to the span of `x` given by $r \mapsto r \cdot x$. -/
+isomorphism from `R` to the span of `x` given by $`r \mapsto r \cdot x`. -/
 noncomputable
 def toSpanNonzeroSingleton : R ≃ₗ[R] R ∙ x :=
   LinearEquiv.trans
@@ -930,7 +937,7 @@ theorem toSpanNonzeroSingleton_one :
       (⟨x, Submodule.mem_span_singleton_self x⟩ : R ∙ x) := by simp
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from the span of `x` to `R` given by $r \cdot x \mapsto r$. -/
+isomorphism from the span of `x` to `R` given by $`r \cdot x \mapsto r`. -/
 noncomputable
 abbrev coord : R ∙ x ≃ₗ[R] R :=
   (toSpanNonzeroSingleton R M x h).symm

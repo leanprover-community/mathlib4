@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Idempotents in topological semigroups
 
@@ -18,7 +21,6 @@ We also state a corresponding lemma guaranteeing that a subset of `M` contains a
 -/
 
 public section
-
 
 /-- Any nonempty compact Hausdorff semigroup where right-multiplication is continuous contains
 an idempotent, i.e. an `m` such that `m * m = m`. -/

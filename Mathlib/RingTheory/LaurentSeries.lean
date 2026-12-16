@@ -14,11 +14,13 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Laurent Series
 
-In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an *arbitrary*
+In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an _arbitrary_
 type with a zero. They are denoted `R⸨X⸩`.
 
 ## Main Definitions
@@ -43,6 +45,7 @@ type with a zero. They are denoted `R⸨X⸩`.
 * Basic properties of Hasse derivatives
 
 ### About the `X`-Adic valuation:
+
 * The (integral) valuation of a power series is the order of the first non-zero coefficient, see
   `LaurentSeries.intValuation_le_iff_coeff_lt_eq_zero`.
 * The valuation of a Laurent series is the order of the first non-zero coefficient, see
@@ -65,7 +68,7 @@ type with a zero. They are denoted `R⸨X⸩`.
 * `LaurentSeries.powerSeriesAlgEquiv` is the `K`-algebra isomorphism between `K⟦X⟧`
   and the unit ball inside the `X`-adic completion of `K⟮X⟯`.
 
-## Implementation details
+## Implementation notes
 
 * Since `LaurentSeries` is just an abbreviation of `HahnSeries ℤ`, the definition of the
   coefficients is given in terms of `HahnSeries.coeff` and this forces sometimes to go
@@ -76,8 +79,8 @@ type with a zero. They are denoted `R⸨X⸩`.
   that it is complete and contains `K⟮X⟯` as a dense subspace. The isomorphism is the
   comparison equivalence, expressing the mathematical idea that the completion "is unique". It is
   `LaurentSeries.comparePkg`.
-* For applications to `K⟦X⟧` it is actually more handy to use the *inverse* of the above
-  equivalence: `LaurentSeries.LaurentSeriesAlgEquiv` is the *topological, algebra equivalence*
+* For applications to `K⟦X⟧` it is actually more handy to use the _inverse_ of the above
+  equivalence: `LaurentSeries.LaurentSeriesAlgEquiv` is the _topological, algebra equivalence_
   `K⸨X⸩ ≃ₐ[K] RatFuncAdicCompl K`.
 * In order to compare `K⟦X⟧` with the valuation subring in the `X`-adic completion of
   `K⟮X⟯` we consider its alias `LaurentSeries.powerSeries_as_subring` as a subring of `K⸨X⸩`,
@@ -496,7 +499,6 @@ theorem valuation_eq_LaurentSeries_valuation (P : K⟮X⟯) :
 end RatFunc
 
 namespace LaurentSeries
-
 
 open IsDedekindDomain.HeightOneSpectrum PowerSeries RatFunc WithZero
 
@@ -1070,9 +1072,11 @@ instance : Algebra K (RatFuncAdicCompl K) :=
   RingHom.toAlgebra ((LaurentSeriesRingEquiv K).toRingHom.comp HahnSeries.C)
 
 /-- The algebra equivalence between `K⸨X⸩` and the `X`-adic completion of `RatFunc X` -/
-def LaurentSeriesAlgEquiv : K⸨X⸩ ≃ₐ[K] RatFuncAdicCompl K :=
-  AlgEquiv.ofRingEquiv (f := LaurentSeriesRingEquiv K)
-    (fun a ↦ by simp [RingHom.algebraMap_toAlgebra])
+def LaurentSeriesAlgEquiv : K⸨X⸩ ≃ₐ[K] RatFuncAdicCompl K where
+  __ := LaurentSeriesRingEquiv K
+  map_smul' r x := show LaurentSeriesRingEquiv K (r • x) = r • LaurentSeriesRingEquiv K x by
+    rw [← HahnSeries.C_mul_eq_smul (r := r) (x := x), map_mul, Algebra.smul_def]
+    rfl
 
 open Filter WithZero
 
@@ -1224,7 +1228,7 @@ instance : Algebra K ((idealX K).adicCompletionIntegers K⟮X⟯) :=
 /-- The algebra isomorphism between `K⟦X⟧` and the unit ball inside the `X`-adic completion of
 `K⟮X⟯`. -/
 def powerSeriesAlgEquiv : K⟦X⟧ ≃ₐ[K] (idealX K).adicCompletionIntegers K⟮X⟯ := by
-  apply AlgEquiv.ofRingEquiv (f := powerSeriesRingEquiv K)
+  apply AlgEquiv.ofCommutes (e := powerSeriesRingEquiv K)
   intro a
   rw [PowerSeries.algebraMap_eq, RingHom.algebraMap_toAlgebra, ← Subtype.coe_inj,
     powerSeriesRingEquiv_coe_apply,

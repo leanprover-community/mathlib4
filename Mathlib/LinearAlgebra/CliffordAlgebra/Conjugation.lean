@@ -32,7 +32,6 @@ https://en.wikipedia.org/wiki/Clifford_algebra#Antiautomorphisms
 
 @[expose] public section
 
-
 variable {R : Type*} [CommRing R]
 variable {M : Type*} [AddCommGroup M] [Module R M]
 variable {Q : QuadraticForm R M}
@@ -92,7 +91,7 @@ theorem reverseOpEquiv_opComm :
     AlgEquiv.opComm (reverseOpEquiv (Q := Q)) = reverseOpEquiv.symm := rfl
 
 /-- Grade reversion, inverting the multiplication order of basis vectors.
-Also called *transpose* in some literature. -/
+Also called _transpose_ in some literature. -/
 def reverse : CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q :=
   (opLinearEquiv R).symm.toLinearMap.comp reverseOp.toLinearMap
 
@@ -119,7 +118,7 @@ protected theorem reverse.map_mul (a b : CliffordAlgebra Q) :
 
 @[simp]
 theorem reverse_involutive : Function.Involutive (reverse (Q := Q)) :=
-  AlgHom.congr_fun reverseOpEquiv.symm_comp
+  AlgHom.congr_fun (reverseOpEquiv (R := R)).symm_comp
 
 @[simp]
 theorem reverse_comp_reverse :
@@ -161,7 +160,6 @@ end Reverse
 ### Statements about conjugations of products of lists
 -/
 
-
 section List
 
 /-- Taking the reverse of the product a list of $n$ vectors lifted via `ι` is equivalent to
@@ -184,7 +182,6 @@ end List
 ### Statements about `Submodule.map` and `Submodule.comap`
 -/
 
-
 section Submodule
 
 variable (Q)
@@ -194,7 +191,7 @@ section Involute
 theorem submodule_map_involute_eq_comap (p : Submodule R (CliffordAlgebra Q)) :
     p.map (involute : CliffordAlgebra Q →ₐ[R] CliffordAlgebra Q).toLinearMap =
       p.comap (involute : CliffordAlgebra Q →ₐ[R] CliffordAlgebra Q).toLinearMap :=
-  Submodule.map_equiv_eq_comap_symm involuteEquiv.toLinearEquiv _
+  Submodule.map_equiv_eq_comap_symm (involuteEquiv (R := R)).toLinearEquiv _
 
 @[simp]
 theorem ι_range_map_involute :
@@ -297,7 +294,6 @@ end Submodule
 
 TODO: show that these are `iff`s when `Invertible (2 : R)`.
 -/
-
 
 theorem involute_eq_of_mem_even {x : CliffordAlgebra Q} (h : x ∈ evenOdd Q 0) : involute x = x := by
   induction x, h using even_induction with

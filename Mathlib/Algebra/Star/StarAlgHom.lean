@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Star.StarRingHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star algebras
 
@@ -46,8 +49,7 @@ open EquivLike
 
 /-! ### Non-unital star algebra homomorphisms -/
 
-
-/-- A *non-unital ⋆-algebra homomorphism* is a non-unital algebra homomorphism between
+/-- A _non-unital ⋆-algebra homomorphism_ is a non-unital algebra homomorphism between
 non-unital `R`-algebras `A` and `B` equipped with a `star` operation, and this homomorphism is
 also `star`-preserving. -/
 structure NonUnitalStarAlgHom (R A B : Type*) [Monoid R] [NonUnitalNonAssocSemiring A]
@@ -73,7 +75,7 @@ variable [FunLike F A B] [NonUnitalAlgHomClass F R A B]
 
 /-- Turn an element of a type `F` satisfying `NonUnitalAlgHomClass F R A B` and `StarHomClass F A B`
 into an actual `NonUnitalStarAlgHom`. -/
-def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
+protected def _root_.NonUnitalStarAlgHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙₐ[R] B :=
   { (f : A →ₙₐ[R] B) with
     map_star' := map_star f }
 
@@ -111,7 +113,7 @@ initialize_simps_projections NonUnitalStarAlgHom
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalAlgHomClass F R A B]
     [StarHomClass F A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(NonUnitalStarAlgHom.ofClass f) = f := rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := NonUnitalStarAlgHom.coe_ofClass
 
@@ -273,10 +275,9 @@ end NonUnitalStarAlgHom
 
 /-! ### Unital star algebra homomorphisms -/
 
-
 section Unital
 
-/-- A *⋆-algebra homomorphism* is an algebra homomorphism between `R`-algebras `A` and `B`
+/-- A _⋆-algebra homomorphism_ is an algebra homomorphism between `R`-algebras `A` and `B`
 equipped with a `star` operation, and this homomorphism is also `star`-preserving. -/
 structure StarAlgHom (R A B : Type*) [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
   [Semiring B] [Algebra R B] [Star B] extends AlgHom R A B where
@@ -301,7 +302,7 @@ variable [StarHomClass F A B]
 
 /-- Turn an element of a type `F` satisfying `AlgHomClass F R A B` and `StarHomClass F A B` into an
 actual `StarAlgHom`. -/
-def _root_.StarAlgHom.ofClass (f : F) : A →⋆ₐ[R] B :=
+protected def _root_.StarAlgHom.ofClass (f : F) : A →⋆ₐ[R] B :=
   { (AlgHom.ofClass f) with
     map_star' := map_star f }
 
@@ -331,7 +332,7 @@ instance : StarHomClass (A →⋆ₐ[R] B) A B where
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [AlgHomClass F R A B] [StarHomClass F A B]
-    (f : F) : ⇑(ofClass f) = f :=
+    (f : F) : ⇑(StarAlgHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-07")] alias coe_coe := StarAlgHom.coe_ofClass
@@ -369,9 +370,8 @@ theorem coe_copy (f : A →⋆ₐ[R] B) (f' : A → B) (h : f' = f) : ⇑(f.copy
 theorem copy_eq (f : A →⋆ₐ[R] B) (f' : A → B) (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
 
-@[simp]
-theorem coe_mk (f : A → B) (h₁ h₂ h₃ h₄ h₅ h₆) :
-    ((⟨⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅⟩, h₆⟩ : A →⋆ₐ[R] B) : A → B) = f :=
+theorem coe_mk (f : A → B) (h₁ h₂ h₃ h₄ h₅ h₆ h₇) :
+    ((⟨⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅, h₆⟩, h₇⟩ : A →⋆ₐ[R] B) : A → B) = f :=
   rfl
 
 -- this is probably the more useful lemma for Lean 4 and should likely replace `coe_mk` above
@@ -381,8 +381,8 @@ theorem coe_mk' (f : A →ₐ[R] B) (h) :
   rfl
 
 @[simp]
-theorem mk_coe (f : A →⋆ₐ[R] B) (h₁ h₂ h₃ h₄ h₅ h₆) :
-    (⟨⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅⟩, h₆⟩ : A →⋆ₐ[R] B) = f := by
+theorem mk_coe (f : A →⋆ₐ[R] B) (h₁ h₂ h₃ h₄ h₅ h₆ h₇) :
+    (⟨⟨⟨⟨⟨f, h₁⟩, h₂⟩, h₃, h₄⟩, h₅, h₆⟩, h₇⟩ : A →⋆ₐ[R] B) = f := by
   ext
   rfl
 
@@ -461,7 +461,6 @@ end Unital
 /-! ### Operations on the product type
 
 Note that this is copied from [`Algebra.Hom.NonUnitalAlg`](../Hom/NonUnitalAlg). -/
-
 
 namespace NonUnitalStarAlgHom
 
@@ -618,13 +617,11 @@ end StarAlgHom
 
 /-! ### Star algebra equivalences -/
 
-/-- A *⋆-algebra* equivalence is an equivalence preserving addition, multiplication, scalar
+/-- A _⋆-algebra_ equivalence is an equivalence preserving addition, multiplication, scalar
 multiplication and the star operation, which allows for considering both unital and non-unital
 equivalences with a single structure. -/
 structure StarAlgEquiv (R A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
-  [Star A] [Star B] extends A ≃⋆+* B where
-  /-- By definition, a ⋆-algebra equivalence commutes with the action of scalars. -/
-  map_smul' : ∀ (r : R) (a : A), toFun (r • a) = r • toFun a
+  [Star A] [Star B] extends A ≃⋆+* B, A ≃ₐ[R] B where
 
 @[inherit_doc StarAlgEquiv] infixr:25 " ≃⋆ₐ " => StarAlgEquiv _
 
@@ -634,34 +631,19 @@ structure StarAlgEquiv (R A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [SMul R A
 the scalar multiplication. -/
 add_decl_doc StarAlgEquiv.toStarRingEquiv
 
-/-- The class that directly extends `RingEquivClass` and `SMulHomClass`.
+/-- Reinterpret a star algebra equivalence as an `AlgEquiv` by forgetting the interaction with
+the star operation. -/
+add_decl_doc StarAlgEquiv.toAlgEquiv
 
-Mostly an implementation detail for the ⋆-algebra equivalence class
-which is currently: `[NonUnitalAlgEquivClass]` and `[StarHomClass]`.
--/
-class NonUnitalAlgEquivClass (F : Type*) (R A B : outParam Type*)
-  [Add A] [Mul A] [SMul R A] [Add B] [Mul B] [SMul R B] [EquivLike F A B] : Prop
-  extends RingEquivClass F A B, MulActionSemiHomClass F (@id R) A B where
-
--- See note [lower instance priority]
-instance (priority := 100) {F R A B : Type*} [Monoid R] [NonUnitalNonAssocSemiring A]
-    [DistribMulAction R A] [NonUnitalNonAssocSemiring B] [DistribMulAction R B] [EquivLike F A B]
-    [NonUnitalAlgEquivClass F R A B] :
-    NonUnitalAlgHomClass F R A B :=
-  { }
-
--- See note [lower instance priority]
-instance (priority := 100) (F R A B : Type*) [CommSemiring R] [Semiring A]
-    [Algebra R A] [Semiring B] [Algebra R B] [EquivLike F A B] [NonUnitalAlgEquivClass F R A B] :
-    AlgEquivClass F R A B :=
-  { commutes := fun f r => by simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one] }
+@[deprecated "These classes are now identitcal." (since := "2026-11-13")]
+alias NonUnitalAlgEquivClass := AlgEquivClass
 
 /-- Turn an element of a type `F` satisfying `AlgEquivClass F R A B` and `StarHomClass F A B` into
 an actual `StarAlgEquiv`. -/
-def StarAlgEquiv.ofClass {F R A B : Type*}
+protected def StarAlgEquiv.ofClass {F R A B : Type*}
     [Add A] [Mul A] [SMul R A] [Star A] [Add B] [Mul B] [SMul R B] [Star B]
-    [EquivLike F A B] [NonUnitalAlgEquivClass F R A B] [StarHomClass F A B] (f : F) : A ≃⋆ₐ[R] B :=
-  { (RingEquivClass.toRingEquiv f : A ≃+* B) with
+    [EquivLike F A B] [AlgEquivClass F R A B] [StarHomClass F A B] (f : F) : A ≃⋆ₐ[R] B :=
+  { RingEquiv.ofClass f with
     map_star' := map_star f
     map_smul' := map_smul f }
 
@@ -685,10 +667,10 @@ instance : EquivLike (A ≃⋆ₐ[R] B) A B where
     rcases g with ⟨⟨⟨⟨_, _, _⟩, _⟩, _⟩, _⟩
     congr
 
-instance : NonUnitalAlgEquivClass (A ≃⋆ₐ[R] B) R A B where
+instance : AlgEquivClass (A ≃⋆ₐ[R] B) R A B where
   map_mul f := f.map_mul'
   map_add f := f.map_add'
-  map_smulₛₗ := map_smul'
+  map_smulₛₗ f := f.map_smul'
 
 instance : StarRingEquivClass (A ≃⋆ₐ[R] B) A B where
   map_star f := f.map_star'
@@ -735,7 +717,7 @@ nonrec def symm (e : A ≃⋆ₐ[R] B) : B ≃⋆ₐ[R] A :=
       simpa only [apply_inv_apply, inv_apply_apply] using!
         congr(inv e $((map_smul e r (inv e b)).symm)) }
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A ≃⋆ₐ[R] B) : B → A :=
   e.symm
 
@@ -776,6 +758,8 @@ theorem symm_mk (e : A ≃⋆+* B) (h₁) : dsimp%
 @[simp]
 theorem refl_symm : (StarAlgEquiv.refl R A).symm = .refl R A :=
   rfl
+
+@[simp] lemma coe_toStarRingEquiv (e : A ≃⋆ₐ[R] B) : ⇑e.toStarRingEquiv = e := rfl
 
 @[simp]
 theorem toStarRingEquiv_symm (e : A ≃⋆ₐ[R] B) : e.symm.toStarRingEquiv = e.toStarRingEquiv.symm :=
@@ -821,26 +805,19 @@ theorem rightInverse_symm (e : A ≃⋆ₐ[R] B) : Function.RightInverse e.symm 
   e.right_inv
 
 section AlgEquiv
-variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
-  [Algebra R A] [Algebra R B] [Star A] [Star B]
+variable {R A B C : Type*} [Add A] [Mul A] [SMul R A]
+    [Add B] [Mul B] [SMul R B] [Star A] [Star B]
+    [Add C] [Mul C] [SMul R C] [Star C]
 
-/-- Interpret a ⋆-algebra equivalence as an algebra equivalence. -/
-def toAlgEquiv (f : A ≃⋆ₐ[R] B) : A ≃ₐ[R] B where
-  toRingEquiv := f.toRingEquiv
-  commutes' r := by simp_rw [Algebra.algebraMap_eq_smul_one', map_smul']; simp
-
-@[simp]
 theorem toAlgEquiv_symm (f : A ≃⋆ₐ[R] B) : f.symm.toAlgEquiv = f.toAlgEquiv.symm := rfl
 
-@[simp]
 theorem coe_toAlgEquiv (f : A ≃⋆ₐ[R] B) : ⇑f.toAlgEquiv = ⇑f := rfl
 
-@[simp]
 theorem coe_symm_toAlgEquiv (f : A ≃⋆ₐ[R] B) : ⇑f.toAlgEquiv.symm = ⇑f.symm := rfl
 
 @[simp]
-theorem toAlgEquiv_trans {C : Type*} [Semiring C] [Algebra R C] [Star C] (f : A ≃⋆ₐ[R] B)
-    (g : B ≃⋆ₐ[R] C) : (f.trans g).toAlgEquiv = f.toAlgEquiv.trans g.toAlgEquiv := rfl
+theorem toAlgEquiv_trans (f : A ≃⋆ₐ[R] B) (g : B ≃⋆ₐ[R] C) :
+    (f.trans g).toAlgEquiv = f.toAlgEquiv.trans g.toAlgEquiv := rfl
 
 theorem toAlgEquiv_injective : Function.Injective (toAlgEquiv (R := R) (A := A) (B := B)) :=
   fun _ _ h => ext <| AlgEquiv.congr_fun h
@@ -852,8 +829,7 @@ theorem toAlgEquiv_refl : (StarAlgEquiv.refl R A).toAlgEquiv = AlgEquiv.refl := 
 `star` operation. -/
 def ofAlgEquiv (f : A ≃ₐ[R] B) (map_star : ∀ x, f (star x) = star (f x)) :
     A ≃⋆ₐ[R] B where
-  toRingEquiv := f.toRingEquiv
-  map_smul' := f.toLinearEquiv.map_smul
+  toAlgEquiv := f
   map_star' := map_star
 
 @[simp]
@@ -904,10 +880,12 @@ lemma toNonUnitalStarAlgHom_comp (e₁ : A₁ ≃⋆ₐ[R] A₂) (e₂ : A₂ �
     e₂.toNonUnitalStarAlgHom.comp e₁.toNonUnitalStarAlgHom =
       (e₁.trans e₂).toNonUnitalStarAlgHom := rfl
 
-/-- If `A₁` is equivalent to `A₁'` and `A₂` is equivalent to `A₂'` as star algebras, then the type
+/--
+If `A₁` is equivalent to `A₁'` and `A₂` is equivalent to `A₂'` as star algebras, then the type
 of maps `A₁ →⋆ₙₐ[R] A₂` is equivalent to the type of maps `A₁' →⋆ₙₐ[R] A₂'`.
 
-For unital star algebra homomorphisms, see `StarAlgEquiv.arrowCongr`. -/
+For unital star algebra homomorphisms, see `StarAlgEquiv.arrowCongr`.
+-/
 @[simps apply]
 def arrowCongr' (e₁ : A₁ ≃⋆ₐ[R] A₁') (e₂ : A₂ ≃⋆ₐ[R] A₂') :
     (A₁ →⋆ₙₐ[R] A₂) ≃ (A₁' →⋆ₙₐ[R] A₂') where
@@ -997,10 +975,12 @@ lemma toStarAlgHom_refl : (StarAlgEquiv.refl R A₁).toStarAlgHom = .id R A₁ :
 lemma toStarAlgHom_comp (e₁ : A₁ ≃⋆ₐ[R] A₂) (e₂ : A₂ ≃⋆ₐ[R] A₃) :
     e₂.toStarAlgHom.comp e₁.toStarAlgHom = (e₁.trans e₂).toStarAlgHom := rfl
 
-/-- If `A₁` is equivalent to `A₁'` and `A₂` is equivalent to `A₂'` as star algebras, then the type
+/--
+If `A₁` is equivalent to `A₁'` and `A₂` is equivalent to `A₂'` as star algebras, then the type
 of maps `A₁ →⋆ₐ[R] A₂` is equivalent to the type of maps `A₁' →⋆ₐ[R] A₂'`.
 
-For non-unital star algebra homomorphisms, see `StarAlgEquiv.arrowCongr'`. -/
+For non-unital star algebra homomorphisms, see `StarAlgEquiv.arrowCongr'`.
+-/
 @[simps apply]
 def arrowCongr (e₁ : A₁ ≃⋆ₐ[R] A₁') (e₂ : A₂ ≃⋆ₐ[R] A₂') : (A₁ →⋆ₐ[R] A₂) ≃ (A₁' →⋆ₐ[R] A₂') where
   toFun f := (e₂.toStarAlgHom.comp f).comp e₁.symm.toStarAlgHom

@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Finiteness.Attr
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # ⊤ and ⊥, bounded lattices and variants
 
@@ -259,9 +262,7 @@ instance [LE α] [h : OrderBot α] : OrderTop αᵒᵈ where
 
 end OrderDual
 
-
 /-! ### Bounded order -/
-
 
 /-- A bounded order describes an order `(≤)` with a top and bottom element,
   denoted `⊤` and `⊥` respectively. -/
@@ -375,7 +376,6 @@ abbrev BoundedOrder.lift [LE α] [Top α] [Bot α] [LE β] [BoundedOrder β] (f 
 end lift
 
 /-! ### Subtype, order dual, product lattices -/
-
 
 namespace Subtype
 

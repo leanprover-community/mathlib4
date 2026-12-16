@@ -11,6 +11,9 @@ public import Mathlib.RepresentationTheory.Irreducible
 
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characters of representations
 
@@ -27,13 +30,13 @@ Irreducible representations are implemented categorically, using the `CategoryTh
 defined in `Mathlib/CategoryTheory/Simple.lean`
 
 ## TODO
+
 * Once we have the monoidal closed structure on `FDRep k G` and a better API for the rigid
   structure, `char_dual` and `char_linHom` should probably be stated
   in terms of `Vᘁ` and `ihom V W`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -47,8 +50,8 @@ namespace Representation
 
 section Monoid
 
-variable {G k V W : Type*} [Monoid G] [Field k] [AddCommGroup V] [Module k V]
-  [FiniteDimensional k V] [AddCommGroup W] [Module k W] [FiniteDimensional k W]
+variable {G k V W : Type*} [Monoid G] [CommRing k] [AddCommGroup V] [Module k V] [Free k V]
+  [Module.Finite k V] [AddCommGroup W] [Module k W] [Free k W] [Module.Finite k W]
   (ρ : Representation k G V) (σ : Representation k G W)
 
 /-- The character of a representation `ρ : Representation k G V` is the function associating to
@@ -56,7 +59,7 @@ variable {G k V W : Type*} [Monoid G] [Field k] [AddCommGroup V] [Module k V]
 def character (g : G) :=
   LinearMap.trace k V (ρ g)
 
-omit [FiniteDimensional k V] in
+omit [Free k V] [Module.Finite k V] in
 theorem char_mul_comm (g : G) (h : G) :
     ρ.character (h * g) = ρ.character (g * h) := by simp only [trace_mul_comm, character, map_mul]
 
@@ -69,7 +72,7 @@ theorem char_one (ρ : Representation k G V) : ρ.character 1 = Module.finrank k
 theorem char_tensor : (tprod ρ σ).character = ρ.character * σ.character := by
   ext g; convert! trace_tensorProduct' (ρ g) (σ g)
 
-omit [FiniteDimensional k V] [FiniteDimensional k W] in
+omit [Free k V] [Module.Finite k V] [Free k W] [Module.Finite k W] in
 variable {ρ σ} in
 /-- The character of isomorphic representations is the same. -/
 theorem char_iso (φ : Equiv ρ σ) : ρ.character = σ.character := by
@@ -80,11 +83,14 @@ end Monoid
 
 section Group
 
-variable {G k V W : Type*} [Group G] [Field k] [AddCommGroup V] [Module k V]
-  [FiniteDimensional k V] [AddCommGroup W] [Module k W] [FiniteDimensional k W]
-  (ρ : Representation k G V) (σ : Representation k G W)
+variable {G k V W : Type*} [Group G] [AddCommGroup V] [AddCommGroup W]
 
-omit [FiniteDimensional k V] in
+section CommRing
+
+variable [CommRing k] [Module k V] [Free k V] [Module.Finite k V] [Module k W] [Free k W]
+  [Module.Finite k W] (ρ : Representation k G V) (σ : Representation k G W)
+
+omit [Free k V] [Module.Finite k V] in
 /-- The character of a representation is constant on conjugacy classes. -/
 @[simp]
 theorem char_conj (g : G) (h : G) : ρ.character (h * g * h⁻¹) = ρ.character g := by
@@ -98,6 +104,11 @@ theorem char_dual (g : G) : ρ.dual.character g = ρ.character g⁻¹ :=
 theorem char_linHom (g : G) :
     (linHom ρ σ).character g = ρ.character g⁻¹ * σ.character g := by
   rw [← char_iso (Equiv.dualTensorHom ρ σ), char_tensor, Pi.mul_apply, char_dual]
+
+end CommRing
+
+variable [Field k] [Module k V] [FiniteDimensional k V] [Module k W] [FiniteDimensional k W]
+  (ρ : Representation k G V) (σ : Representation k G W)
 
 theorem isIntegral_character [Finite G] (g : G) : IsIntegral ℤ (ρ.character g) := by
   rw [← isIntegral_algebraMap_iff (B := AlgebraicClosure k), character, ← trace_baseChange,

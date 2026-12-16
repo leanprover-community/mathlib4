@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.Defs
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Outer Measures
 
@@ -22,7 +25,7 @@ Note that we do not need `α` to be measurable to define an outer measure.
 
 ## References
 
-<https://en.wikipedia.org/wiki/Outer_measure>
+{url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 
@@ -30,7 +33,6 @@ outer measure
 -/
 
 public section
-
 
 open Set Function Filter
 open scoped NNReal Topology ENNReal
@@ -204,7 +206,7 @@ theorem coe_fn_injective : Injective fun (μ : OuterMeasure α) (s : Set α) => 
 theorem ext {μ₁ μ₂ : OuterMeasure α} (h : ∀ s, μ₁ s = μ₂ s) : μ₁ = μ₂ :=
   DFunLike.ext _ _ h
 
-/-- A version of `MeasureTheory.OuterMeasure.ext` that assumes `μ₁ s = μ₂ s` on all *nonempty*
+/-- A version of `MeasureTheory.OuterMeasure.ext` that assumes `μ₁ s = μ₂ s` on all _nonempty_
 sets `s`, and gets `μ₁ ∅ = μ₂ ∅` from `MeasureTheory.OuterMeasure.empty'`. -/
 theorem ext_nonempty {μ₁ μ₂ : OuterMeasure α} (h : ∀ s : Set α, s.Nonempty → μ₁ s = μ₂ s) :
     μ₁ = μ₂ :=

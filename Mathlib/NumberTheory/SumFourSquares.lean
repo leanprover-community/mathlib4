@@ -16,13 +16,12 @@ set_option doc.verso.suggestions false
 The main result in this file is `sum_four_squares`,
 a proof that every natural number is the sum of four square numbers.
 
-## Implementation Notes
+## Implementation notes
 
 The proof used is close to Lagrange's original proof.
 -/
 
 public section
-
 
 open Finset Polynomial FiniteField Equiv
 
@@ -209,6 +208,6 @@ theorem sum_four_squares (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + 
   | mul m n hm hn =>
     rcases hm with ⟨a, b, c, d, rfl⟩
     rcases hn with ⟨w, x, y, z, rfl⟩
-    exact ⟨_, _, _, _, euler_four_squares _ _ _ _ _ _ _ _⟩
+    exact ⟨_, _, _, _, euler_four_squares ..⟩
 
 end Nat

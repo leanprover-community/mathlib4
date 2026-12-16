@@ -6,9 +6,13 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
-public import Mathlib.CategoryTheory.Limits.Preorder
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
+
+import Mathlib.CategoryTheory.Limits.Preorder
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Open immersions of schemes
@@ -17,7 +21,6 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 @[expose] public section
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
-
 
 noncomputable section
 
@@ -864,6 +867,7 @@ set_option backward.isDefEq.respectTransparency.types false in
   Y ---g---> Z
 
 ```
+
 is a pullback square and `g` is an open immersion, then the stalk map induced by `snd` at `p`
 is isomorphic to the stalk map of `f` at `fst p`.
 -/

@@ -5,21 +5,24 @@ Authors: Kevin Buzzard, Will Sawin
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+
+import Mathlib.Algebra.Algebra.Bilinear
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # A "module topology" for modules over a topological ring
 
 If `R` is a topological ring acting on an additive abelian group `A`, we define the
-*module topology* to be the finest topology on `A` making both the maps
+_module topology_ to be the finest topology on `A` making both the maps
 `• : R × A → A` and `+ : A × A → A` continuous (with all the products having the
 product topology). Note that `- : A → A` is also automatically continuous as it is `a ↦ (-1) • a`.
 
 This topology was suggested by Will Sawin [here](https://mathoverflow.net/a/477763/1384).
-
 
 ## Mathematical details
 
@@ -29,7 +32,7 @@ so I expand some of the details here.
 First note that the definition makes sense in far more generality (for example `R` just needs to
 be a topological space acting on an additive monoid).
 
-Next note that there *is* a finest topology with this property! Indeed, topologies on a fixed
+Next note that there _is_ a finest topology with this property! Indeed, topologies on a fixed
 type form a complete lattice (infinite infs and sups exist). So if `τ` is the Inf of all
 the topologies on `A` which make `+` and `•` continuous, then the claim is that `+` and `•`
 are still continuous for `τ` (note that topologies are ordered so that finer topologies
@@ -41,7 +44,7 @@ However pushforward and products are monotone, so `τ × τ ≤ σ × σ`, and t
 `σ × σ` is `≤ σ` because that's precisely the statement that `+` is continuous for `σ`.
 The proof for `•` follows mutatis mutandis.
 
-A *topological module* for a topological ring `R` is an `R`-module `A` with a topology
+A _topological module_ for a topological ring `R` is an `R`-module `A` with a topology
 making `+` and `•` continuous. The discussion so far has shown that the module topology makes
 an `R`-module `A` into a topological module, and moreover is the finest topology with this property.
 
@@ -621,7 +624,7 @@ theorem continuous_bilinear_of_pi_fintype (ι : Type*) [Finite ι]
       (fun fb ↦ ∑ i, ((fb.1 i) • (bil (Finsupp.single i 1) fb.2) : C)) := by
     ext ⟨f, b⟩
     nth_rw 1 [← Finset.univ_sum_single f]
-    simp_rw [← Finsupp.single_eq_pi_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
+    simp_rw [← Finsupp.coe_single, map_sum, LinearMap.coe_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl (fun x _ ↦ ?_)
     rw [← Finsupp.smul_single_one]
     push_cast
