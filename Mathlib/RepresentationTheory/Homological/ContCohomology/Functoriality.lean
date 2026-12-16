@@ -190,8 +190,8 @@ abbrev resolution'Res (φ : H →ₜ* G) :
 
 /-- The map of cochain complexes `resolution'Res φ` as a natural transformation. -/
 def resolution'ResNatTrans (φ : H →ₜ* G) :
-    resolution'Functor k G ⋙ (resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)
-    ⟶ (resFunctor (φ : H →* G)) ⋙ resolution'Functor k H where
+    resolution'Functor k G ⋙ (resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ) ⟶
+      (resFunctor (φ : H →* G)) ⋙ resolution'Functor k H where
   app X := resolution'Res φ
   naturality X Y f := hom_ext _ _ fun i ↦ by
     rw [Functor.comp_map, comp_f, mapHomologicalComplex_map_f, resolution'Functor_map_f,
