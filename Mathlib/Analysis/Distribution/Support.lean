@@ -280,7 +280,7 @@ theorem smulLeftCLM (hT : IsVanishingOn T s) (g : E → ℝ) :
     IsVanishingOn (Distribution.smulLeftCLM Ω F n g T) s := by
   intro u hu
   apply hT (TestFunction.smulLeftCLM Ω ℝ n g u)
-  exact (TestFunction.tsupport_smulLeftCLM_right g u).trans hu
+  exact (TestFunction.tsupport_smulLeftCLM_subset_right g u).trans hu
 
 open LineDeriv
 
@@ -313,18 +313,18 @@ section Support
 
 open Set
 
-theorem dsupport_smulLeftCLM_left (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
+theorem dsupport_smulLeftCLM_subset_left (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ tsupport g := by
   rw [← disjoint_compl_left_iff_subset]
   refine IsVanishingOn.disjoint_dsupport ?_ (isClosed_tsupport g).isOpen_compl
   intro u hu
   rw [Distribution.smulLeftCLM_apply_apply]
   suffices TestFunction.smulLeftCLM Ω ℝ n g u = 0 by simp [this]
-  refine DFunLike.ext' (tsupport_eq_empty_iff.mp (Set.subset_empty_iff.mp fun x hx ↦ ?_ ))
-  exact ((TestFunction.tsupport_smulLeftCLM_right g u).trans hu) hx
-        (TestFunction.tsupport_smulLeftCLM_left g u hx)
+  refine DFunLike.ext' (tsupport_eq_empty_iff.mp (Set.subset_empty_iff.mp fun x hx ↦ ?_))
+  exact ((TestFunction.tsupport_smulLeftCLM_subset_right g u).trans hu) hx
+        (TestFunction.tsupport_smulLeftCLM_subset_left g u hx)
 
-theorem dsupport_smulLeftCLM_right (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
+theorem dsupport_smulLeftCLM_subset_right (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ dsupport T := by
   gcongr; fun_prop
 
