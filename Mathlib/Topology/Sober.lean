@@ -106,7 +106,7 @@ end genericPoint
 section Sober
 
 /-- A space is quasi-sober if every irreducible closed subset has a generic point. -/
-@[mk_iff, stacks 004X "(3)"]
+@[mk_iff, stacks 004X "(3)", pibase topology P000192]
 class QuasiSober (α : Type*) [TopologicalSpace α] : Prop where
   sober : ∀ {S : Set α}, IsIrreducible S → IsClosed S → ∃ x, IsGenericPoint x S
 

@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 import Mathlib.Analysis.Complex.Convex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Spectral properties in C⋆-algebras
 
 In this file, we establish various properties related to the spectrum of elements in C⋆-algebras.
@@ -282,7 +285,7 @@ lemma norm_apply_le (φ : F) (a : A) : ‖φ a‖ ≤ ‖a‖ := by
   exact mod_cast nnNorm_apply_le φ a
 
 /-- Non-unital star algebra homomorphisms between C⋆-algebras are continuous linear maps.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 lemma instContinuousLinearMapClassComplex : ContinuousLinearMapClass F ℂ A B :=
   { NonUnitalAlgHomClass.instLinearMapClass with
     map_continuous := fun φ =>
@@ -323,7 +326,7 @@ open scoped ComplexStarModule
 variable {F A : Type*} [CStarAlgebra A] [FunLike F A ℂ] [hF : AlgHomClass F ℂ A ℂ]
 
 /-- This instance is provided instead of `StarHomClass` to avoid type class inference loops.
-See note [lower instance priority] -/
+See {library_note}`lower instance priority` -/
 noncomputable instance (priority := 100) Complex.instStarHomClass : StarHomClass F A ℂ where
   map_star φ a := by
     suffices hsa : ∀ s : selfAdjoint A, (φ s)⋆ = φ s by
