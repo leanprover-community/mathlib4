@@ -13,6 +13,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions for measurable spaces and functions
 
@@ -203,12 +206,22 @@ instance Subtype.instMeasurableSpace {α} {p : α → Prop} [m : MeasurableSpace
     MeasurableSpace (Subtype p) :=
   m.comap ((↑) : _ → α)
 
+instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
+    MeasurableSpace (Nonneg M) :=
+  .comap Nonneg.val ‹_›
+
+@[fun_prop]
+lemma Nonneg.measurable_val {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
+    Measurable (Nonneg.val : Nonneg M → M) := comap_measurable _
+
 section
 
 variable [MeasurableSpace α]
 
-theorem measurable_subtype_coe {p : α → Prop} : Measurable ((↑) : Subtype p → α) :=
+theorem measurable_subtypeVal {p : α → Prop} : Measurable ((↑) : Subtype p → α) :=
   MeasurableSpace.le_map_comap
+
+@[deprecated (since := "2026-11-10")] alias measurable_subtype_coe := measurable_subtypeVal
 
 instance Subtype.instMeasurableSingletonClass {p : α → Prop} [MeasurableSingletonClass α] :
     MeasurableSingletonClass (Subtype p) where
@@ -231,16 +244,24 @@ theorem MeasurableSet.subtype_image {s : Set α} {t : Set s} (hs : MeasurableSet
   exact hs.inter hu
 
 @[fun_prop]
-theorem Measurable.subtype_coe {p : β → Prop} {f : α → Subtype p} (hf : Measurable f) :
+theorem Measurable.subtypeVal {p : β → Prop} {f : α → Subtype p} (hf : Measurable f) :
     Measurable fun a : α => (f a : β) :=
-  measurable_subtype_coe.comp hf
+  measurable_subtypeVal.comp hf
 
-alias Measurable.subtype_val := Measurable.subtype_coe
+@[deprecated (since := "2026-11-10")] alias Measurable.subtype_coe := Measurable.subtypeVal
+
+@[deprecated (since := "2026-11-12")]
+alias Measurable.subtype_val := Measurable.subtypeVal
 
 @[fun_prop]
 theorem Measurable.subtype_mk {p : β → Prop} {f : α → β} (hf : Measurable f) {h : ∀ x, p (f x)} :
     Measurable fun x => (⟨f x, h x⟩ : Subtype p) := fun t ⟨s, hs⟩ =>
   hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+
+@[fun_prop]
+lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {f : α → M}
+    (hf : Measurable f) (h : ∀ x, 0 ≤ f x) : Measurable fun x => (⟨f x, h x⟩ : Nonneg M) :=
+  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]
 theorem Measurable.codRestrict {s : Set β} {f : α → β} (hf : Measurable f)
@@ -253,7 +274,7 @@ protected theorem Measurable.rangeFactorization {f : α → β} (hf : Measurable
 
 theorem Measurable.subtype_map {f : α → β} {p : α → Prop} {q : β → Prop} (hf : Measurable f)
     (hpq : ∀ x, p x → q (f x)) : Measurable (Subtype.map f hpq) :=
-  (hf.comp measurable_subtype_coe).subtype_mk
+  (hf.comp measurable_subtypeVal).subtype_mk
 
 theorem measurable_inclusion {s t : Set α} (h : s ⊆ t) : Measurable (inclusion h) :=
   measurable_id.subtype_map h
@@ -262,14 +283,14 @@ theorem MeasurableSet.image_inclusion' {s t : Set α} (h : s ⊆ t) {u : Set s}
     (hs : MeasurableSet (Subtype.val ⁻¹' s : Set t)) (hu : MeasurableSet u) :
     MeasurableSet (inclusion h '' u) := by
   rcases hu with ⟨u, hu, rfl⟩
-  convert (measurable_subtype_coe hu).inter hs
+  convert (measurable_subtypeVal hu).inter hs
   ext ⟨x, hx⟩
   simpa [@and_comm _ (_ = x)] using and_comm
 
 theorem MeasurableSet.image_inclusion {s t : Set α} (h : s ⊆ t) {u : Set s}
     (hs : MeasurableSet s) (hu : MeasurableSet u) :
     MeasurableSet (inclusion h '' u) :=
-  (measurable_subtype_coe hs).image_inclusion' h hu
+  (measurable_subtypeVal hs).image_inclusion' h hu
 
 theorem MeasurableSet.of_union_cover {s t u : Set α} (hs : MeasurableSet s) (ht : MeasurableSet t)
     (h : univ ⊆ s ∪ t) (hsu : MeasurableSet (((↑) : s → α) ⁻¹' u))
@@ -311,7 +332,7 @@ section Atoms
 
 variable [MeasurableSpace β]
 
-/-- The *measurable atom* of `x` is the intersection of all the measurable sets containing `x`.
+/-- The _measurable atom_ of `x` is the intersection of all the measurable sets containing `x`.
 It is measurable when the space is countable (or more generally when the measurable space is
 countably generated). -/
 def measurableAtom (x : β) : Set β :=
@@ -527,13 +548,13 @@ see `measurable_from_prod_countable_right`. -/
 theorem measurable_from_prod_countable_left [Countable β] [MeasurableSingletonClass β]
     {f : α × β → γ} (hf : ∀ y, Measurable fun x => f (x, y)) :
     Measurable f :=
-  measurable_from_prod_countable_left' hf (by simp +contextual)
+  measurable_from_prod_countable_left' hf (by simp)
 
 /-- For the version where the second space in the product is countable,
 see `measurable_from_prod_countable_left`. -/
 lemma measurable_from_prod_countable_right [Countable α] [MeasurableSingletonClass α]
     {f : α × β → γ} (hf : ∀ x, Measurable fun y => f (x, y)) : Measurable f :=
-  measurable_from_prod_countable_right' hf (by simp +contextual)
+  measurable_from_prod_countable_right' hf (by simp)
 
 /-- A piecewise function on countably many pieces is measurable if all the data is measurable. -/
 theorem Measurable.find {_ : MeasurableSpace α} {f : ℕ → α → β} {p : ℕ → α → Prop}
@@ -563,11 +584,13 @@ theorem measurable_liftCover [Countable ι] (t : ι → Set α) (htm : ∀ i, Me
   rw [preimage_liftCover]
   exact .iUnion fun i => .subtype_image (htm i) <| hfm i hs
 
-/-- Let `t i` be a nonempty countable family of measurable sets in `α`. Let `g i : α → β` be a
+/--
+Let `t i` be a nonempty countable family of measurable sets in `α`. Let `g i : α → β` be a
 family of measurable functions such that `g i` agrees with `g j` on `t i ∩ t j`. Then there exists
 a measurable function `f : α → β` that agrees with each `g i` on `t i`.
 
-We only need the assumption `[Nonempty ι]` to prove `[Nonempty (α → β)]`. -/
+We only need the assumption `[Nonempty ι]` to prove `[Nonempty (α → β)]`.
+-/
 theorem exists_measurable_piecewise {ι} [Countable ι] [Nonempty ι] (t : ι → Set α)
     (t_meas : ∀ n, MeasurableSet (t n)) (g : ι → α → β) (hg : ∀ n, Measurable (g n))
     (ht : Pairwise fun i j => EqOn (g i) (g j) (t i ∩ t j)) :
@@ -582,10 +605,10 @@ theorem exists_measurable_piecewise {ι} [Countable ι] [Nonempty ι] (t : ι �
     · exact ht hij ⟨hxi, hxj⟩
   set f : (⋃ i, t i) → β := iUnionLift t g' ht' _ Subset.rfl
   have hfm : Measurable f := measurable_iUnionLift _ _ t_meas
-    (fun i => (hg i).comp measurable_subtype_coe)
+    (fun i => (hg i).comp measurable_subtypeVal)
   classical
     refine ⟨fun x => if hx : x ∈ ⋃ i, t i then f ⟨x, hx⟩ else g default x,
-      hfm.dite ((hg default).comp measurable_subtype_coe) (.iUnion t_meas), fun i x hx => ?_⟩
+      hfm.dite ((hg default).comp measurable_subtypeVal) (.iUnion t_meas), fun i x hx => ?_⟩
     simp only [dite_eq_left (mem_iUnion.2 ⟨i, hx⟩)]
     exact iUnionLift_of_mem ⟨x, mem_iUnion.2 ⟨i, hx⟩⟩ hx
 
@@ -696,7 +719,7 @@ theorem Finset.measurable_restrict₂ {s t : Finset δ} (hst : s ⊆ t) :
 
 @[fun_prop]
 theorem Set.measurable_restrict_apply (s : Set α) {f : α → γ} (hf : Measurable f) :
-    Measurable (s.domRestrict f) := hf.comp measurable_subtype_coe
+    Measurable (s.domRestrict f) := hf.comp measurable_subtypeVal
 
 @[fun_prop]
 theorem Set.measurable_restrict₂_apply {s t : Set α} (hst : s ⊆ t)
@@ -705,7 +728,7 @@ theorem Set.measurable_restrict₂_apply {s t : Set α} (hst : s ⊆ t)
 
 @[fun_prop]
 theorem Finset.measurable_restrict_apply (s : Finset α) {f : α → γ} (hf : Measurable f) :
-    Measurable (s.restrict f) := hf.comp measurable_subtype_coe
+    Measurable (s.restrict f) := hf.comp measurable_subtypeVal
 
 @[fun_prop]
 theorem Finset.measurable_restrict₂_apply {s t : Finset α} (hst : s ⊆ t)
@@ -772,12 +795,12 @@ theorem measurable_piEquivPiSubtypeProd_symm (p : δ → Prop) [DecidablePred p]
   refine measurable_pi_iff.2 fun j => ?_
   by_cases hj : p j
   · simp only [hj, dite_eq_left, Equiv.piEquivPiSubtypeProd_symm_apply]
-    have : Measurable fun (f : ∀ i : { x // p x }, X i.1) => f ⟨j, hj⟩ :=
-      measurable_pi_apply (X := fun i : {x // p x} => X i.1) ⟨j, hj⟩
+    have : Measurable fun (f : ∀ i : { x // p x }, X i.val) => f ⟨j, hj⟩ :=
+      measurable_pi_apply (X := fun i : {x // p x} => X i.val) ⟨j, hj⟩
     exact Measurable.comp this measurable_fst
   · simp only [hj, Equiv.piEquivPiSubtypeProd_symm_apply, dite_eq_right, not_false_iff]
-    have : Measurable fun (f : ∀ i : { x // ¬p x }, X i.1) => f ⟨j, hj⟩ :=
-      measurable_pi_apply (X := fun i : {x // ¬p x} => X i.1) ⟨j, hj⟩
+    have : Measurable fun (f : ∀ i : { x // ¬p x }, X i.val) => f ⟨j, hj⟩ :=
+      measurable_pi_apply (X := fun i : {x // ¬p x} => X i.val) ⟨j, hj⟩
     exact Measurable.comp this measurable_snd
 
 @[fun_prop]
@@ -1061,10 +1084,12 @@ end Set
 section Finset
 variable [MeasurableSpace β] {f g : β → Finset α}
 
-/-- We give `Finset α` the measurable structure inherited from `Set α`.
+/--
+We give `Finset α` the measurable structure inherited from `Set α`.
 
 This is the smallest sigma-algebra generated by `(a ∈ ·)` for all `a : α`.
-See `measurable_finset_iff`. -/
+See `measurable_finset_iff`.
+-/
 instance Finset.instMeasurableSpace : MeasurableSpace (Finset α) :=
   .comap SetLike.coe inferInstance
 

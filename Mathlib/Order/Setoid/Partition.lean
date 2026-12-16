@@ -9,11 +9,15 @@ public import Mathlib.Order.Partition.Finpartition
 
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence relations: partitions
 
 This file comprises properties of equivalence relations viewed as partitions.
 There are two implementations of partitions here:
+
 * A collection `c : Set (Set α)` of sets is a partition of `α` if `∅ ∉ c` and each element `a : α`
   belongs to a unique set `b ∈ c`. This is expressed as `IsPartition c`
 * An indexed partition is a map `s : ι → Set α` whose image is a partition. This is
@@ -36,7 +40,6 @@ setoid, equivalence, iseqv, relation, equivalence relation, partition, equivalen
 -/
 
 @[expose] public section
-
 
 namespace Setoid
 
@@ -249,7 +252,7 @@ def Partitions.toSet (p : Partitions α) : Set (Set α) :=
 lemma Partitions.ext_iff (p q : Partitions α) : p = q ↔ p.toSet = q.toSet :=
   Subtype.ext_iff
 
-lemma Partitions.isPartition (p : Partitions α) : IsPartition p.toSet := p.2
+lemma Partitions.isPartition (p : Partitions α) : IsPartition p.toSet := p.property
 
 /-- Defining `≤` on partitions as the `≤` defined on their induced equivalence relations. -/
 instance Partition.le : LE (Partitions α) :=
@@ -273,7 +276,7 @@ variable (α) in
 partitions of `α` into subsets. -/
 protected def Partition.orderIso : Setoid α ≃o Partitions α where
   toFun r := ⟨r.classes, empty_notMem_classes, classes_eqv_classes⟩
-  invFun C := mkClasses C.1 C.2.2
+  invFun C := mkClasses C.val C.property.2
   left_inv := mkClasses_classes
   right_inv C := by
     rw [Partitions.ext_iff, ← classes_mkClasses C.toSet C.isPartition]
@@ -309,14 +312,16 @@ theorem Finpartition.isPartition_parts {α} (f : Finpartition (Set.univ : Set α
     Setoid.eqv_classes_of_disjoint_union (f.parts.sup_id_set_eq_sUnion.symm.trans f.sup_parts)
       f.supIndep.pairwiseDisjoint⟩
 
-/-- Constructive information associated with a partition of a type `α` indexed by another type `ι`,
+/--
+Constructive information associated with a partition of a type `α` indexed by another type `ι`,
 `s : ι → Set α`.
 
 `IndexedPartition.index` sends an element to its index, while `IndexedPartition.some` sends
 an index to an element of the corresponding set.
 
 This type is primarily useful for definitional control of `s` - if this is not needed, then
-`Setoid.ker index` by itself may be sufficient. -/
+`Setoid.ker index` by itself may be sufficient.
+-/
 structure IndexedPartition {ι α : Type*} (s : ι → Set α) where
   /-- two indexes are equal if they are equal in membership -/
   eq_of_mem : ∀ {x i j}, x ∈ s i → x ∈ s j → i = j
@@ -436,18 +441,18 @@ theorem out_proj (x : α) : hs.out (hs.proj x) = hs.some (hs.index x) :=
 
 /-- The indices of `Quotient.out` and `IndexedPartition.out` are equal. -/
 theorem index_out (x : hs.Quotient) : hs.index x.out = hs.index (hs.out x) :=
-  Quotient.inductionOn' x fun x => (Setoid.ker_apply_mk_out x).trans (hs.index_some _).symm
+  Quotient.inductionOn x fun x => (Setoid.ker_apply_mk_out x).trans (hs.index_some _).symm
 
 /-- This lemma is analogous to `Quotient.out_eq'`. -/
 @[simp]
 theorem proj_out (x : hs.Quotient) : hs.proj (hs.out x) = x :=
-  Quotient.inductionOn' x fun x => Quotient.sound' <| hs.some_index x
+  Quotient.inductionOn x fun x => Quotient.sound' <| hs.some_index x
 
 theorem class_of {x : α} : Set.ofPred (hs.setoid x) = s (hs.index x) :=
   Set.ext fun _y => eq_comm.trans hs.mem_iff_index_eq.symm
 
 theorem proj_fiber (x : hs.Quotient) : hs.proj ⁻¹' {x} = s (hs.equivQuotient.symm x) :=
-  Quotient.inductionOn' x fun x => by
+  Quotient.inductionOn x fun x => by
     ext y
     simp only [Set.mem_preimage, hs.mem_iff_index_eq]
     exact Quotient.eq''

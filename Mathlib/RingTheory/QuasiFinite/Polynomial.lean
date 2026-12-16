@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Polynomial
 public import Mathlib.RingTheory.QuasiFinite.Weakly
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Quasi-finite primes in polynomial algebras -/
 
 public section
@@ -24,7 +27,7 @@ lemma not_weaklyQuasiFiniteAt (P : Ideal R[X]) [P.IsPrime] : ¬ Algebra.WeaklyQu
     obtain ⟨Q, hQ⟩ := (PrimeSpectrum.preimageEquivFiber R R[X]
         ⟨p, inferInstance⟩).symm.surjective ⟨⟨P, ‹_›⟩, rfl⟩
     have inst : Algebra.WeaklyQuasiFiniteAt p.ResidueField Q.asIdeal :=
-      .baseChange P Q.asIdeal congr($(hQ.symm).1.asIdeal)
+      .baseChange P Q.asIdeal congr($(hQ.symm).val.asIdeal)
     exact this (Q.asIdeal.comap (polyEquivTensor' R p.ResidueField).toRingHom)
       inferInstance (Field.toIsField _)
   let := hR.toField
@@ -65,11 +68,11 @@ lemma map_under_lt_comap_of_quasiFiniteAt
 lemma not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt
     (f : R[X] →ₐ[R] S) (hf : Function.Surjective f)
     (P : Ideal S) [P.IsPrime] [Algebra.WeaklyQuasiFiniteAt R P] :
-    ¬ RingHom.ker f ≤ (P.under R).map C := by
+    ¬ RingHom.ker (f : R[X] →+* S) ≤ (P.under R).map C := by
   intro H
   algebraize [f.toRingHom]
   let p := P.under R
-  have H' : (RingHom.ker f).map (mapRingHom (algebraMap R p.ResidueField)) = ⊥ := by
+  have H' : (RingHom.ker (f : R[X] →+* S)).map (mapRingHom (algebraMap R p.ResidueField)) = ⊥ := by
     rw [← le_bot_iff, Ideal.map_le_iff_le_comap]
     intro x hx
     simpa [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, Ideal.mem_map_C_iff, p] using H hx
@@ -79,18 +82,19 @@ lemma not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt
   obtain ⟨Q, hQ⟩ := (PrimeSpectrum.preimageEquivFiber _ _
       ⟨p, inferInstance⟩).symm.surjective ⟨⟨P, ‹_›⟩, PrimeSpectrum.ext (P.over_def p).symm⟩
   have inst : Algebra.WeaklyQuasiFiniteAt p.ResidueField Q.asIdeal :=
-    .baseChange P Q.asIdeal congr($(hQ.symm).1.asIdeal)
+    .baseChange P Q.asIdeal congr($(hQ.symm).val.asIdeal)
   exact Polynomial.not_weaklyQuasiFiniteAt (Q.asIdeal.comap g'.toRingHom) inferInstance
 
 /--
 If `P` is a prime of `R[X]/I` that is quasi finite over `R`,
 then `I` is not contained in `(P ∩ R)[X]`.
 
-For usability, we replace `I` by the kernel of a surjective map `R[X] →ₐ[R] S`. -/
+For usability, we replace `I` by the kernel of a surjective map `R[X] →ₐ[R] S`.
+-/
 lemma not_ker_le_map_C_of_surjective_of_quasiFiniteAt
     (f : R[X] →ₐ[R] S) (hf : Function.Surjective f)
     (P : Ideal S) [P.IsPrime] [Algebra.QuasiFiniteAt R P] :
-    ¬ RingHom.ker f ≤ (P.under R).map C :=
+    ¬ RingHom.ker (f : R[X] →+* S) ≤ (P.under R).map C :=
   not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt f hf P
 
 end Polynomial

@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.Span.Basic
 
-
 /-!
 # Towers of algebras
 
@@ -23,7 +22,6 @@ An important definition is `toAlgHom R S A`, the canonical `R`-algebra homomorph
 
 @[expose] public section
 
-
 open scoped Pointwise
 
 universe u v w u₁ v₁
@@ -36,7 +34,6 @@ variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 variable [AddCommMonoid M] [Module R M] [Module A M] [Module B M]
 variable [IsScalarTower R A M] [IsScalarTower R B M] [SMulCommClass A B M]
 variable {A}
-
 
 /-- The `R`-algebra morphism `A → End (M)` corresponding to the representation of the algebra `A`
 on the `B`-module `M`.
@@ -208,7 +205,7 @@ variable {R}
 @[simps! apply symm_apply]
 def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
     (A →ₐ[R] B) ≃ (A →ₐ[S] B) where
-  toFun f := { f with commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply] }
+  toFun f := { f.toRingHom with commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply] }
   invFun := restrictScalars R
 
 @[simp]
@@ -232,10 +229,10 @@ namespace AlgEquiv
 
 /-- R ⟶ S induces S-Alg ⥤ R-Alg -/
 def restrictScalars (f : A ≃ₐ[S] B) : A ≃ₐ[R] B :=
-  { (f : A ≃+* B) with
-    commutes' := fun r => by
+  .ofCommutes (f : A ≃+* B)
+    fun r => by
       rw [algebraMap_apply R S A, algebraMap_apply R S B]
-      exact f.commutes (algebraMap R S r) }
+      exact f.commutes (algebraMap R S r)
 
 theorem restrictScalars_apply (f : A ≃ₐ[S] B) (x : A) : f.restrictScalars R x = f x := rfl
 
@@ -298,7 +295,7 @@ variable {R}
 @[simps! apply symm_apply]
 def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
     (A ≃ₐ[R] B) ≃ A ≃ₐ[S] B where
-  toFun f := { f with commutes' := (f.toAlgHom.extendScalarsOfSurjective h).commutes' }
+  toFun f := .ofCommutes f (f.toAlgHom.extendScalarsOfSurjective h).commutes'
   invFun := AlgEquiv.restrictScalars R
 
 @[simp] lemma coe_extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))

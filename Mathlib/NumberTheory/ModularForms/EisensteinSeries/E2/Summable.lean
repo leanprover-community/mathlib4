@@ -9,6 +9,9 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Summability of E2
 
@@ -33,12 +36,11 @@ The difference `-2πi/z` between these two orderings is precisely the correction
 
 1. For fixed `m ≠ 0`, the inner sum over `n` telescopes to zero (each term cancels with its
    neighbor), establishing the first identity.
-
 2. For fixed `n`, the inner sum over `m` can be computed using the cotangent series expansion.
    As `n → ±∞` in symmetric intervals, these sums contribute `-2πi/z`.
 -/
 
-open UpperHalfPlane hiding I σ
+open UpperHalfPlane hiding σ
 
 open Filter Complex Finset SummationFilter
 

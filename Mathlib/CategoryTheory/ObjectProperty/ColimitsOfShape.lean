@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.Retract
 
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Objects that are colimits of objects satisfying a certain property
 
@@ -55,7 +58,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `colimit F` for some
+/-- The property of objects that are _equal_ to `colimit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictColimitsOfShape : ObjectProperty C
   | colimit (F : J ⥤ C) [HasColimit F] (hF : ∀ j, P (F.obj j)) :
@@ -181,7 +184,7 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
     ObjectProperty.Small.{w} (P.strictColimitsOfShape J) := by
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasColimit (F ⋙ P.ι) }) ↦
-      (⟨_, letI := F.2; ⟨F.1 ⋙ P.ι, fun j ↦ (F.1.obj j).property⟩⟩)) ?_
+      (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
   rintro ⟨_, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 

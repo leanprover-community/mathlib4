@@ -10,6 +10,9 @@ public import Mathlib.Topology.Sheaves.Stalks
 
 import Mathlib.Topology.Sheaves.PUnit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Skyscraper (pre)sheaves
 
@@ -141,11 +144,11 @@ def skyscraperPresheafCoconeOfSpecializes {y : X} (h : p₀ ⤳ y) :
     Cocone ((OpenNhds.inclusion y).op ⋙ skyscraperPresheaf p₀ A) where
   pt := A
   ι :=
-    { app := fun U => eqToHom <| ite_eq_left <| h.mem_open U.unop.1.is_open' U.unop.2
+    { app := fun U => eqToHom <| ite_eq_left <| h.mem_open U.unop.val.is_open' U.unop.property
       naturality := fun U V inc => by
         change dite _ _ _ ≫ _ = _; rw [dite_eq_left]
         swap
-        · exact h.mem_open V.unop.1.is_open' V.unop.2
+        · exact h.mem_open V.unop.val.is_open' V.unop.property
         · simp }
 
 set_option backward.defeqAttrib.useBackward true in
@@ -164,7 +167,7 @@ noncomputable def skyscraperPresheafCoconeIsColimitOfSpecializes {y : X} (h : p�
     rw [dite_eq_left]
     · simp only [eqToHom_trans_assoc,
         eqToHom_refl, Category.id_comp, op_unop]
-    · exact h.mem_open U.unop.1.is_open' U.unop.2
+    · exact h.mem_open U.unop.val.is_open' U.unop.property
   uniq c f h := by
     dsimp
     rw [← h, skyscraperPresheafCoconeOfSpecializes_ι_app, eqToHom_trans_assoc, eqToHom_refl,
@@ -201,7 +204,7 @@ colimit
 -/
 noncomputable def skyscraperPresheafCoconeIsColimitOfNotSpecializes {y : X} (h : ¬p₀ ⤳ y) :
     IsColimit (skyscraperPresheafCocone p₀ A y) :=
-  let h1 : ∃ U : OpenNhds y, p₀ ∉ U.1 :=
+  let h1 : ∃ U : OpenNhds y, p₀ ∉ U.val :=
     let ⟨U, ho, h₀, hy⟩ := not_specializes_iff_exists_open.mp h
     ⟨⟨⟨U, ho⟩, h₀⟩, hy⟩
   { desc := fun c => eqToHom (ite_eq_right h1.choose_spec).symm ≫ c.ι.app (op h1.choose)
@@ -292,13 +295,14 @@ set_option backward.isDefEq.respectTransparency false in
 def fromStalk {𝓕 : Presheaf C X} {c : C} (f : 𝓕 ⟶ skyscraperPresheaf p₀ c) : 𝓕.stalk p₀ ⟶ c :=
   let χ : Cocone ((OpenNhds.inclusion p₀).op ⋙ 𝓕) :=
     Cocone.mk c
-      { app := fun U => f.app ((OpenNhds.inclusion p₀).op.obj U) ≫ eqToHom (ite_eq_left U.unop.2)
+      { app := fun U =>
+          f.app ((OpenNhds.inclusion p₀).op.obj U) ≫ eqToHom (ite_eq_left U.unop.property)
         naturality := fun U V inc => by
           dsimp only [Functor.const_obj_map, Functor.const_obj_obj, Functor.comp_map,
             Functor.comp_obj, Functor.op_obj, skyscraperPresheaf_obj]
           rw [Category.comp_id, ← Category.assoc, comp_eqToHom_iff, Category.assoc,
             eqToHom_trans, f.naturality, skyscraperPresheaf_map]
-          have hV : p₀ ∈ (OpenNhds.inclusion p₀).obj V.unop := V.unop.2
+          have hV : p₀ ∈ (OpenNhds.inclusion p₀).obj V.unop := V.unop.property
           simp only [dite_eq_left hV] }
   colimit.desc _ χ
 
@@ -326,7 +330,6 @@ theorem fromStalk_to_skyscraper {𝓕 : Presheaf C X} {c : C} (f : 𝓕.stalk p�
     eqToHom_trans, eqToHom_refl, Category.comp_id, Presheaf.germ]
 
 set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The unit in `Presheaf.stalkFunctor ⊣ skyscraperPresheafFunctor`
 -/
 @[simps]
@@ -364,30 +367,6 @@ def skyscraperPresheafStalkAdjunction [HasColimits C] :
     (Presheaf.stalkFunctor C p₀ : Presheaf C X ⥤ C) ⊣ skyscraperPresheafFunctor p₀ where
   unit := StalkSkyscraperPresheafAdjunctionAuxs.unit _
   counit := StalkSkyscraperPresheafAdjunctionAuxs.counit _
-  left_triangle_components X := by
-    dsimp [Presheaf.stalkFunctor, toSkyscraperPresheaf]
-    ext
-    simp only [Functor.comp_obj, Functor.op_obj, ι_colimMap_assoc, skyscraperPresheaf_obj,
-      Functor.whiskerLeft_app, Category.comp_id]
-    split_ifs with h
-    · simp [skyscraperPresheafStalkOfSpecializes]
-      rfl
-    · simp only [skyscraperPresheafStalkOfSpecializes, colimit.isoColimitCocone_ι_hom,
-        skyscraperPresheafCoconeOfSpecializes_pt, skyscraperPresheafCoconeOfSpecializes_ι_app,
-        Functor.comp_obj, Functor.op_obj, skyscraperPresheaf_obj, Functor.const_obj_obj]
-      rw [comp_eqToHom_iff]
-      apply ((ite_eq_right h).symm.ndrec terminalIsTerminal).hom_ext
-  right_triangle_components Y := by
-    ext
-    simp only [skyscraperPresheafFunctor_obj, Functor.id_obj, skyscraperPresheaf_obj,
-      Presheaf.stalkFunctor_obj, unit_app, counit_app,
-      skyscraperPresheafStalkOfSpecializes, skyscraperPresheafFunctor_map, Presheaf.comp_app,
-      toSkyscraperPresheaf_app, Category.id_comp, SkyscraperPresheafFunctor.map'_app]
-    split_ifs with h
-    · simp [Presheaf.germ]
-      rfl
-    · simp
-      rfl
 
 instance [HasColimits C] : (skyscraperPresheafFunctor p₀ : C ⥤ Presheaf C X).IsRightAdjoint :=
   (skyscraperPresheafStalkAdjunction _).isRightAdjoint

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SupIndep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partitions
 
@@ -54,7 +57,6 @@ proved separately.
 
 ## TODO
 
-* Link this to `Finpartition`.
 * Show that when `α` is a frame `Partition α` also has finite joins, i.e. that it is a lattice.
 -/
 
@@ -85,7 +87,7 @@ instance {s : α} : SetLike (Partition s) α where
   coe := Partition.parts
   coe_injective p p' h := by cases p; cases p'; simpa using h
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe {s : α} (P : Partition s) : Set α := P
 
 initialize_simps_projections Partition (parts → coe, as_prefix coe)
@@ -233,12 +235,14 @@ lemma top_def : (⊤ : Partition s) = removeBot {s} (sSupIndep_singleton s) sSup
 
 lemma parts_top_subset : ((⊤ : Partition s) : Set α) ⊆ {s} := by simp
 
-/-- When `α` is a frame, the meet `P ⊓ Q` of two partitions is the partition consisting of all
+/--
+When `α` is a frame, the meet `P ⊓ Q` of two partitions is the partition consisting of all
 non-bottom meets `p ⊓ q` for `p ∈ P` and `q ∈ Q`.
 
 Note that while finite meets of partitions can be constructed in this way, arbitrary meets generally
 do not exist: for example when `α` is the frame of open subsets of the Cantor space, `Partition α`
-has no bottom element. -/
+has no bottom element.
+-/
 instance instSemilatticeInf {α : Type*} [Order.Frame α] (s : α) : SemilatticeInf (Partition s) where
   inf P Q := removeBot {a | ∃ p ∈ P, ∃ q ∈ Q, a = p ⊓ q} (by
       rw [sSupIndep_iff_pairwiseDisjoint]
@@ -515,7 +519,7 @@ theorem apply_apply (hf : IsRepFun P f) (hg : IsRepFun P g) (x : α) : f (g x) =
 
 /-- Any partially defined representative function extends to a complete one. -/
 lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
-    (h_notMem : ∀ x : t, x.1 ∉ u → f₀ x = x) (h_mem : ∀ x : t, x.1 ∈ u → P.Rel x (f₀ x))
+    (h_notMem : ∀ x : t, x.val ∉ u → f₀ x = x) (h_mem : ∀ x : t, x.val ∈ u → P.Rel x (f₀ x))
     (h_eq : ∀ x y : t, P.Rel x y → f₀ x = f₀ y) : ∃ f, IsRepFun P f ∧ ∀ x : t, f x = f₀ x := by
   classical
   set f : α → α := fun a ↦ if ha : a ∈ u then
@@ -533,7 +537,7 @@ lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
     · exact h₁ ⟨_, hab.trans h₂.choose_spec⟩ |>.elim
     congr 1
     rwa [← rel_iff_partOf_eq_partOf_of_mem _ hab.left_mem hab.right_mem]
-  obtain (ha | ha) := em (a.1 ∈ u) |>.symm
+  obtain (ha | ha) := em (a.val ∈ u) |>.symm
   · simp [hfdef, ha, h_notMem _ ha]
   simp only [hfdef, ha, ↓reduceDIte]
   split_ifs with h
@@ -544,7 +548,8 @@ lemma exists_extend_partial (P : Partition u) (f₀ : t → α)
 equal to the identity on `t`. -/
 lemma exists_extend_partial' (P : Partition u)
     (h : ∀ ⦃x y⦄, x ∈ t → y ∈ t → P.Rel x y → x = y) : ∃ f, IsRepFun P f ∧ EqOn f id t := by
-  simpa using! exists_extend_partial P (fun x : t ↦ x) (by simp) (by simp) (fun x y ↦ h x.2 y.2)
+  simpa using! exists_extend_partial P (fun x : t ↦ x) (by simp) (by simp)
+    (fun x y ↦ h x.property y.property)
 
 /-- Every partition has a representative function. -/
 lemma nonempty (P : Partition u) : ∃ f, IsRepFun P f := by

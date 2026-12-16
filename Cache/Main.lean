@@ -9,6 +9,7 @@ public import Cache.Cli
 import Cache.Requests
 import Cache.Upload
 import Cache.Query
+import Cache.Lake
 import Cache.Warning
 
 public section
@@ -68,6 +69,15 @@ Options:
                      exclusive with --scope; always prints a security notice.
   --unsafe-window=N  Number of cached fork commits --unsafe will try (default
                      1). Implies --unsafe.
+  --lake-cache       (get, get!, put) Transfer mathlib and its dependencies in
+                     the format of Lake's cache, for the mathlib commit of
+                     --scope (default: the revision of mathlib that
+                     lake-manifest.json pins, else HEAD). With ARGS, get
+                     writes only the mappings, and `lake build` downloads the
+                     artifacts that it needs. put needs --staging-dir= and is
+                     internal to mathlib CI. Accepts only --scope= and
+                     --staging-dir=. --lake-cache=false turns it off, also
+                     when MATHLIB_USE_LAKE_CACHE is set.
 
 * Linked files refer to local cache files with corresponding Lean sources
 * Commands that end with '!' do not skip files: use them manually when a
@@ -78,6 +88,10 @@ Options:
 'get', 'get!', 'get-' and 'lookup' can process a list of module names or file names.
 
 'get [ARGS]' will only get the cache for the specified Lean files and all files imported by one.
+For a module outside the Mathlib cache, such as a downstream module, 'get' gets
+the cache for the modules that it imports and that 'Mathlib' also imports.
+Without arguments, 'get' gets the cache for 'Mathlib'. In a downstream project,
+'MATHLIB_NO_CACHE_ON_UPDATE=1 lake update' skips the 'get' of Mathlib's update hook.
 
 Valid arguments are:
 
@@ -96,6 +110,9 @@ Valid arguments are:
 * MATHLIB_CACHE_GET_URL   Download from this single URL as a flat namespace.
                           Allows third parties to use their own cache endpoint.
                           An empty value means unset.
+* MATHLIB_USE_LAKE_CACHE  `1` or `true` selects --lake-cache for get and get!.
+                          get- fails unless --lake-cache=false is given.
+                          Uploads and other commands are unaffected.
 * MATHLIB_CACHE_PARALLEL_MAX
                           Number of simultaneous curl transfers (default: 50).
                           Keep it well below the open-file limit (`ulimit -n`).
@@ -122,6 +139,9 @@ def main (args : List String) : IO Unit := do
       IO.eprintln s!"Unknown option '{opt}'"
       IO.eprintln help
       Process.exit 1
+
+  -- Lake's cache needs neither the options below nor the hash memo, so it dispatches here.
+  if ← LakeCache.runIfSelected args options then return
 
   if ← getEnvFlag "MATHLIB_CACHE_DEBUG_USE_LEGACY" (ifUnset := false) then
     IO.eprintln "Warning: MATHLIB_CACHE_DEBUG_USE_LEGACY is retired; \
@@ -237,11 +257,10 @@ def main (args : List String) : IO Unit := do
 
   let mut roots : Std.HashMap Lean.Name FilePath ← parseArgs args
   if roots.isEmpty then do
-    -- No arguments means to start from `Mathlib.lean`
-    -- TODO: could change this to the default-target of a downstream project
+    -- No arguments means to start from `Mathlib.lean`, also in a downstream project.
     let mod := `Mathlib
     let sp := (← read).srcSearchPath
-    let sourceFile ← Lean.findLean sp mod
+    let sourceFile ← sp.findLeanSource mod
     roots := roots.insert mod sourceFile
 
   let hashMemo ← getHashMemo roots
@@ -249,7 +268,7 @@ def main (args : List String) : IO Unit := do
   let curlMode ← if curlArgs.contains (args.headD "") then validateCurl
     else pure { parallel := true }
   let get (args : List String) (force := false) (decompress := true) := do
-    let hashMap ← if args.isEmpty then pure hashMap else hashMemo.filterByRootModules roots.keys
+    let hashMap := if args.isEmpty then hashMap else hashMemo.filterByRootModules roots.keys
     -- Resolve the repo once (single git-remote probe) and thread it through the
     -- read path, the non-default-scope warning, and the missing-files hint below.
     let cliOverride? ← cacheFromOverride.get

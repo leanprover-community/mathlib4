@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SuccPred.Limit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transfinite iteration of a function `I → I`
 
@@ -23,7 +26,8 @@ that `transfiniteIteration φ i₀ j = ⊤` if we assume that `j ↦ transfinite
 not injective (which shall hold when we know `Cardinal.mk I < Cardinal.mk J`).
 
 ## TODO (@joelriou)
-* deduce that in a Grothendieck abelian category, there is a *set* `I` of monomorphisms
+
+* deduce that in a Grothendieck abelian category, there is a _set_ `I` of monomorphisms
   such that any monomorphism is a transfinite composition of pushouts of morphisms in `I`,
   and then an object `X` is injective iff `X ⟶ 0` has the right lifting
   property with respect to `I`.
@@ -39,14 +43,15 @@ section SupSet
 variable [SupSet I]
 
 /-- The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
-defined by taking *suprema* at limit points. -/
+defined by taking _suprema_ at limit points. -/
 @[to_dual (dont_translate := J)
 /-- The `j`th-iteration of a function `φ : I → I` when `j : J` belongs to a well-ordered type,
-defined by taking *infima* at limit points. -/]
+defined by taking _infima_ at limit points. -/]
 noncomputable def supTransfiniteIterate (j : J) : I → I :=
   let := SuccOrder.ofLinearWellFoundedLT J
   SuccOrder.limitRecOn j
-    (fun _ _ ↦ id) (fun _ _ g ↦ φ ∘ g) (fun y _ h ↦ ⨆ x : Set.Iio y, h x.1 (Set.mem_Iio.1 x.2))
+    (fun _ _ ↦ id) (fun _ _ g ↦ φ ∘ g)
+    (fun y _ h ↦ ⨆ x : Set.Iio y, h x.val (Set.mem_Iio.1 x.property))
 
 @[deprecated (since := "2026-09-15")]
 alias transfiniteIterate := supTransfiniteIterate
@@ -83,7 +88,7 @@ theorem supTransfiniteIterate_succ [SuccOrder J] [NoMaxOrder J] (j : J) :
 
 @[to_dual (dont_translate := J) infTransfiniteIterate_limit]
 theorem supTransfiniteIterate_limit {j : J} (hj : Order.IsSuccLimit j) :
-    supTransfiniteIterate φ j i₀ = ⨆ x : Set.Iio j, supTransfiniteIterate φ x.1 i₀ := by
+    supTransfiniteIterate φ j i₀ = ⨆ x : Set.Iio j, supTransfiniteIterate φ x.val i₀ := by
   let := SuccOrder.ofLinearWellFoundedLT J
   unfold supTransfiniteIterate
   simp [SuccOrder.limitRecOn_of_isSuccLimit _ _ _ hj]
@@ -118,7 +123,7 @@ theorem supTransfiniteIterate_mono (hφ : ∀ i, i ≤ φ i) {j k : J} (h : j �
   | isSuccLimit k' hk' _ =>
     obtain h | rfl := h.lt_or_eq
     · rw [supTransfiniteIterate_limit _ _ hk']
-      exact le_iSup (fun l : Set.Iio k' ↦ supTransfiniteIterate φ l.1 i₀) ⟨j, Set.mem_Iio.1 h⟩
+      exact le_iSup (fun l : Set.Iio k' ↦ supTransfiniteIterate φ l.val i₀) ⟨j, Set.mem_Iio.1 h⟩
     · rfl
 
 theorem supTransfiniteIterate_monotone (hφ : ∀ i, i ≤ φ i) :

@@ -37,7 +37,7 @@ inequalities using Chernoff's method.
 TODO: implement definitions for (i)-(iv) when it makes sense. For example the maximal constant `K₄`
 such that (iv) is true is an Orlicz norm. Prove relations between those properties.
 
-### Conditionally sub-Gaussian random variables and kernels
+## Conditionally sub-Gaussian random variables and kernels
 
 A related notion to sub-Gaussian random variables is that of conditionally sub-Gaussian random
 variables. A random variable `X` is conditionally sub-Gaussian in the sense of (v) with respect to
@@ -83,12 +83,14 @@ as special cases of a notion of sub-Gaussianity with respect to a kernel and a m
 ### Definition of `Kernel.HasSubgaussianMGF`
 
 The definition of sub-Gaussian with respect to a kernel and a measure is the following:
+
 ```
 structure Kernel.HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)
     (κ : Kernel Ω' Ω) (ν : Measure Ω' := by volume_tac) : Prop where
   integrable_exp_mul : ∀ t, Integrable (fun ω ↦ exp (t * X ω)) (κ ∘ₘ ν)
   mgf_le : ∀ᵐ ω' ∂ν, ∀ t, mgf X (κ ω') t ≤ exp (c * t ^ 2 / 2)
 ```
+
 An interesting point is that the integrability condition is not integrability of `exp (t * X)`
 with respect to `κ ω'` for `ν`-almost all `ω'`, but integrability with respect to `κ ∘ₘ ν`.
 This is a stronger condition, as the weaker one did not allow to prove interesting results about
@@ -104,6 +106,7 @@ conditional expectation kernel for `m`, `condExpKernel μ m`, and the restrictio
 `μ.trim hm` (where `hm` states that `m` is a sub-sigma-algebra).
 Note that `condExpKernel μ m ∘ₘ μ.trim hm = μ`. The definition is equivalent to the two
 conditions
+
 * for all `t`, `exp (t * X)` is `μ`-integrable,
 * for `μ.trim hm`-almost all `ω`, for all `t`, the mgf with respect to the conditional
   distribution `condExpKernel μ m ω` is bounded by `exp (c * t ^ 2 / 2)`.
@@ -114,8 +117,8 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* [R. Vershynin, *High-dimensional probability: An introduction with applications in data
-  science*][vershynin2018high]
+* [R. Vershynin, _High-dimensional probability: An introduction with applications in data
+  science_][vershynin2018high]
 -/
 
 @[expose] public section
@@ -131,7 +134,7 @@ section Kernel
 variable {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'}
   {ν : Measure Ω'} {κ : Kernel Ω' Ω} {X : Ω → ℝ} {c : ℝ≥0}
 
-/-! ### Sub-Gaussian with respect to a kernel and a measure -/
+/-! ## Sub-Gaussian with respect to a kernel and a measure -/
 
 /-- A random variable `X` has a sub-Gaussian moment-generating function with parameter `c`
 with respect to a kernel `κ` and a measure `ν` if for `ν`-almost all `ω'`, for all `t : ℝ`,
@@ -169,14 +172,22 @@ lemma ae_forall_integrable_exp_mul (h : HasSubgaussianMGF X c κ ν) :
   filter_upwards [h_int] with ω' h_int t
   exact integrable_exp_mul_of_le_of_le (h_int _) (h_int _) (Int.floor_le t) (Int.le_ceil t)
 
+lemma ae_isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
+    ∀ᵐ ω' ∂ν, IsFiniteMeasure (κ ω') := by
+  filter_upwards [h.ae_integrable_exp_mul 0, h.mgf_le] with ω' h h_mgf
+  simpa [integrable_const_iff] using h
+
+lemma isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
+    IsFiniteMeasure (κ ∘ₘ ν) := by
+  simpa [integrable_const_iff] using h.integrable_exp_mul 0
+
 lemma ae_forall_memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (p : ℝ≥0) :
     ∀ᵐ ω' ∂ν, ∀ t, MemLp (fun ω ↦ exp (t * X ω)) p (κ ω') := by
-  filter_upwards [h.ae_forall_integrable_exp_mul] with ω' hi t
-  rw [memLp_iff]
-  by_cases hp : p = 0
-  · simp [hp, eLpNorm_exponent_zero (hi t).1]
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) (hi t).1,
-    ENNReal.coe_toReal]
+  filter_upwards [h.ae_forall_integrable_exp_mul, h.ae_isFiniteMeasure] with ω' hi hfin t
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp [(hi t).aestronglyMeasurable]
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp) (by simp) (hi t).aestronglyMeasurable,
+   ENNReal.coe_toReal]
   have hf := (hi (p * t)).lintegral_lt_top
   convert! hf using 3 with ω
   rw [eNorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity),
@@ -185,10 +196,10 @@ lemma ae_forall_memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (p : ℝ≥0) :
 
 lemma memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) (p : ℝ≥0) :
     MemLp (fun ω ↦ exp (t * X ω)) p (κ ∘ₘ ν) := by
-  by_cases hp0 : p = 0
-  · simpa [hp0] using (h.integrable_exp_mul t).1
-  rw [memLp_iff, eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp)
-    (h.integrable_exp_mul t).1]
+  rcases eq_or_ne p 0 with rfl | hp0
+  · simpa [h.isFiniteMeasure] using (h.integrable_exp_mul t).1
+  rw [memLp_iff_lintegral_rpow_eNorm_lt_top (mod_cast hp0) (by simp)
+    (h.integrable_exp_mul t).aestronglyMeasurable]
   simp only [ENNReal.coe_toReal]
   have h' := (h.integrable_exp_mul (p * t)).2
   rw [hasFiniteIntegral_def] at h'
@@ -210,14 +221,9 @@ lemma cgf_le (h : HasSubgaussianMGF X c κ ν) :
     · exact h t
   _ ≤ c * t ^ 2 / 2 := by rw [log_exp]
 
-lemma isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :
-    ∀ᵐ ω' ∂ν, IsFiniteMeasure (κ ω') := by
-  filter_upwards [h.ae_integrable_exp_mul 0, h.mgf_le] with ω' h h_mgf
-  simpa [integrable_const_iff] using h
-
 lemma measure_univ_le_one (h : HasSubgaussianMGF X c κ ν) :
     ∀ᵐ ω' ∂ν, κ ω' Set.univ ≤ 1 := by
-  filter_upwards [h.isFiniteMeasure, h.mgf_le] with ω' h h_mgf
+  filter_upwards [h.ae_isFiniteMeasure, h.mgf_le] with ω' h h_mgf
   suffices (κ ω').real Set.univ ≤ 1 by
     rwa [← ENNReal.ofReal_one, ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) zero_le_one]
   simpa [mgf] using h_mgf 0
@@ -318,7 +324,8 @@ section ChernoffBound
 
 lemma measure_ge_le_exp_add (h : HasSubgaussianMGF X c κ ν) (ε : ℝ) :
     ∀ᵐ ω' ∂ν, ∀ t, 0 ≤ t → (κ ω').real {ω | ε ≤ X ω} ≤ exp (-t * ε + c * t ^ 2 / 2) := by
-  filter_upwards [h.mgf_le, h.ae_forall_integrable_exp_mul, h.isFiniteMeasure] with ω' h1 h2 _ t ht
+  filter_upwards [h.mgf_le, h.ae_forall_integrable_exp_mul, h.ae_isFiniteMeasure]
+    with ω' h1 h2 _ t ht
   calc (κ ω').real {ω | ε ≤ X ω}
   _ ≤ exp (-t * ε) * mgf X (κ ω') t := measure_ge_le_exp_mul_mgf ε ht (h2 t)
   _ ≤ exp (-t * ε + c * t ^ 2 / 2) := by
@@ -357,7 +364,7 @@ lemma measure_pos_eq_zero_of_hasSubGaussianMGF_zero (h : HasSubgaussianMGF X 0 �
     · intro ⟨q, h1, h2⟩
       exact lt_of_lt_of_le (q.cast_pos.2 h1) h2
   have hb (ε : ℚ) : ∀ᵐ ω' ∂ν, 0 < ε → (κ ω') {ω | ε ≤ X ω} = 0 := by
-    filter_upwards [h.measure_ge_le_exp_add ε, h.isFiniteMeasure] with ω' hm _ hε
+    filter_upwards [h.measure_ge_le_exp_add ε, h.ae_isFiniteMeasure] with ω' hm _ hε
     simp only [neg_mul, NNReal.coe_zero, zero_mul, zero_div, add_zero] at hm
     suffices (κ ω').real {ω | ε ≤ X ω} = 0 by simpa [Measure.real, ENNReal.toReal_eq_zero_iff]
     have hl : Filter.Tendsto (fun t ↦ rexp (-(t * ε))) Filter.atTop (𝓝 0) := by
@@ -522,7 +529,7 @@ end Kernel
 
 section Conditional
 
-/-! ### Conditionally sub-Gaussian moment-generating function -/
+/-! ## Conditionally sub-Gaussian moment-generating function -/
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {hm : m ≤ mΩ} [StandardBorelSpace Ω]
   {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ} {c : ℝ≥0}
@@ -536,7 +543,8 @@ This implies in particular that `X` has expectation 0.
 
 The actual definition uses `Kernel.HasSubgaussianMGF`: `HasCondSubgaussianMGF` is defined as
 sub-Gaussian with respect to the conditional expectation kernel for `m` and the restriction of `μ`
-to the sigma-algebra `m`. -/
+to the sigma-algebra `m`.
+-/
 def HasCondSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)
     (μ : Measure Ω := by volume_tac) [IsFiniteMeasure μ] : Prop :=
   Kernel.HasSubgaussianMGF X c (condExpKernel μ m) (μ.trim hm)
@@ -581,7 +589,7 @@ end HasCondSubgaussianMGF
 
 end Conditional
 
-/-! ### Sub-Gaussian moment-generating function -/
+/-! ## Sub-Gaussian moment-generating function -/
 
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X : Ω → ℝ} {c : ℝ≥0}
 
@@ -593,7 +601,8 @@ This implies in particular that `X` has expectation 0.
 This is equivalent to `Kernel.HasSubgaussianMGF X c (Kernel.const Unit μ) (Measure.dirac ())`,
 as proved in `HasSubgaussianMGF_iff_kernel`.
 Properties about sub-Gaussian moment-generating functions should be proved first for
-`Kernel.HasSubgaussianMGF` when possible. -/
+`Kernel.HasSubgaussianMGF` when possible.
+-/
 structure HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0) (μ : Measure Ω := by volume_tac) : Prop where
   integrable_exp_mul : ∀ t : ℝ, Integrable (fun ω ↦ exp (t * X ω)) μ
   mgf_le : ∀ t : ℝ, mgf X μ t ≤ exp (c * t ^ 2 / 2)
@@ -762,8 +771,8 @@ lemma sum_of_iIndepFun {ι : Type*} {X : ι → Ω → ℝ} (h_indep : iIndepFun
   have : HasSubgaussianMGF (fun ω ↦ ∑ (i : s), X i ω) (∑ (i : s), c i) μ := by
     apply sum_of_iIndepFun_of_forall_aemeasurable
     · exact h_indep.precomp Subtype.val_injective
-    · exact fun i ↦ (h_subG i i.2).aemeasurable
-    · exact fun i _ ↦ h_subG i i.2
+    · exact fun i ↦ (h_subG i i.property).aemeasurable
+    · exact fun i _ ↦ h_subG i i.property
   rw [Finset.sum_coe_sort] at this
   exact this.congr (ae_of_all _ fun ω ↦ Finset.sum_attach s (fun i ↦ X i ω))
 
@@ -861,12 +870,14 @@ section Martingale
 
 variable [StandardBorelSpace Ω]
 
-/-- If `X` is sub-Gaussian with parameter `cX` with respect to the restriction of `μ` to
+/--
+If `X` is sub-Gaussian with parameter `cX` with respect to the restriction of `μ` to
 a sub-sigma-algebra `m` and `Y` is conditionally sub-Gaussian with parameter `cY` with respect to
 `m` and `μ` then `X + Y` is sub-Gaussian with parameter `cX + cY` with respect to `μ`.
 
 `HasSubgaussianMGF X cX (μ.trim hm)` can be obtained from `HasSubgaussianMGF X cX μ` if `X` is
-`m`-measurable. See `HasSubgaussianMGF.trim`. -/
+`m`-measurable. See `HasSubgaussianMGF.trim`.
+-/
 lemma HasSubgaussianMGF.add_of_hasCondSubgaussianMGF [IsFiniteMeasure μ]
     {Y : Ω → ℝ} {cX cY : ℝ≥0} (hm : m ≤ mΩ)
     (hX : HasSubgaussianMGF X cX (μ.trim hm)) (hY : HasCondSubgaussianMGF m hm Y cY μ) :

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.Harmonic.Analytic
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Mean Value Property of Vector-Valued Harmonic Functions
 
@@ -111,7 +114,7 @@ theorem HarmonicContOnCl.circleAverage_eq (hf : HarmonicContOnCl f (ball c |R|))
   intro r hr
   apply HarmonicOnNhd.circleAverage_eq
   grw [abs_of_pos hr.1, hr.2]
-  exact (hf.comp_CLM g).1
+  exact (hf.comp_CLM g).harmonicOnNhd
 
 end InnerProductSpace
 

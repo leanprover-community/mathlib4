@@ -12,8 +12,8 @@ public import Mathlib.CategoryTheory.Sites.CoverPreserving
 # Cocontinuous functors between sites.
 
 We define cocontinuous functors between sites as functors that pull covering sieves back to
-covering sieves. This concept is also known as *cover-lifting* or
-*cover-reflecting functors*. We use the original terminology and definition of SGA 4 III 2.1.
+covering sieves. This concept is also known as _cover-lifting_ or
+_cover-reflecting functors_. We use the original terminology and definition of SGA 4 III 2.1.
 However, the notion of cocontinuous functor should not be confused with
 the general definition of cocontinuous functors between categories as functors preserving
 small colimits.
@@ -26,6 +26,7 @@ small colimits.
   `G : (C, J) ⥤ (D, K)` induces a functor `Sheaf J A ⥤ Sheaf K A`.
 
 ## Main results
+
 * `CategoryTheory.ran_isSheaf_of_isCocontinuous`: If `G : C ⥤ D` is cocontinuous, then
   `G.op.ran` (`ₚu`) as a functor `(Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)` of presheaves maps sheaves to sheaves.
 * `CategoryTheory.Functor.sheafAdjunctionCocontinuous`: If `G : (C, J) ⥤ (D, K)` is cocontinuous
@@ -34,13 +35,12 @@ small colimits.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
+* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
 * https://stacks.math.columbia.edu/tag/00XI
 -/
 
 @[expose] public section
-
 
 universe w' w v v₁ v₂ v₃ u u₁ u₂ u₃
 
@@ -166,7 +166,8 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `lift`. -/
 def liftAux {Y : C} (f : G.obj Y ⟶ X) : s.pt ⟶ F.obj (op Y) :=
-  Multifork.IsLimit.lift (hF.isLimitMultifork ⟨_, G.cover_lift J K (K.pullback_stable f S.2)⟩)
+  Multifork.IsLimit.lift
+    (hF.isLimitMultifork ⟨_, G.cover_lift J K (K.pullback_stable f S.property)⟩)
     (fun k ↦ s.ι (⟨_, G.map k.f ≫ f, k.hf⟩) ≫ α.app (op k.Y)) (by
       intro { fst := ⟨Y₁, p₁, hp₁⟩, snd := ⟨Y₂, p₂, hp₂⟩, r := ⟨W, g₁, g₂, w⟩ }
       dsimp at g₁ g₂ w ⊢
@@ -186,15 +187,15 @@ lemma liftAux_map {Y : C} (f : G.obj Y ⟶ X) {W : C} (g : W ⟶ Y) (i : S.Arrow
     (h : G.obj W ⟶ i.Y) (w : h ≫ i.f = G.map g ≫ f) :
     liftAux hF α s f ≫ F.map g.op = s.ι i ≫ R.map h.op ≫ α.app _ :=
   (Multifork.IsLimit.fac
-    (hF.isLimitMultifork ⟨_, G.cover_lift J K (K.pullback_stable f S.2)⟩) _ _
+    (hF.isLimitMultifork ⟨_, G.cover_lift J K (K.pullback_stable f S.property)⟩) _ _
       ⟨W, g, by simpa only [Sieve.functorPullback_apply, functorPullback_mem,
-        Sieve.pullback_apply, ← w] using S.1.downward_closed i.hf h⟩).trans (by
+        Sieve.pullback_apply, ← w] using S.val.downward_closed i.hf h⟩).trans (by
         dsimp
         simp only [← Category.assoc]
         congr 1
         let r : S.Relation :=
           { fst.f := G.map g ≫ f
-            fst.hf := by simpa only [← w] using S.1.downward_closed i.hf h
+            fst.hf := by simpa only [← w] using S.val.downward_closed i.hf h
             snd := i
             r.g₁ := 𝟙 _
             r.g₂ := h
@@ -205,7 +206,7 @@ lemma liftAux_map {Y : C} (f : G.obj Y ⟶ X) {W : C} (g : W ⟶ Y) (i : S.Arrow
 lemma liftAux_map' {Y Y' : C} (f : G.obj Y ⟶ X) (f' : G.obj Y' ⟶ X) {W : C}
     (a : W ⟶ Y) (b : W ⟶ Y') (w : G.map a ≫ f = G.map b ≫ f') :
     liftAux hF α s f ≫ F.map a.op = liftAux hF α s f' ≫ F.map b.op := by
-  apply hF.hom_ext ⟨_, G.cover_lift J K (K.pullback_stable (G.map a ≫ f) S.2)⟩
+  apply hF.hom_ext ⟨_, G.cover_lift J K (K.pullback_stable (G.map a ≫ f) S.property)⟩
   rintro ⟨T, g, hg⟩
   dsimp
   have eq₁ := liftAux_map hF α s f (g ≫ a) ⟨_, _, hg⟩ (𝟙 _) (by simp)
@@ -246,7 +247,7 @@ lemma hom_ext {W : A} {f g : W ⟶ R.obj (op X)}
     (h : ∀ (i : S.Arrow), f ≫ R.map i.f.op = g ≫ R.map i.f.op) : f = g := by
   apply (hR (op X)).hom_ext
   intro j
-  apply hF.hom_ext ⟨_, G.cover_lift J K (K.pullback_stable j.hom.unop S.2)⟩
+  apply hF.hom_ext ⟨_, G.cover_lift J K (K.pullback_stable j.hom.unop S.property)⟩
   intro ⟨W, i, hi⟩
   have eq := h (GrothendieckTopology.Cover.Arrow.mk _ (G.map i ≫ j.hom.unop) hi)
   dsimp at eq ⊢
@@ -266,9 +267,11 @@ end RanIsSheafOfIsCocontinuous
 variable (K)
 variable [∀ (F : Cᵒᵖ ⥤ A), G.op.HasPointwiseRightKanExtension F]
 
-/-- If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
+/--
+If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
 
-This is SGA 4 III 2.2. -/
+This is SGA 4 III 2.2.
+-/
 @[stacks 00XK "Alternative reference. There, results are obtained under the additional assumption
 that `C` and `D` have pullbacks."]
 theorem ran_isSheaf_of_isCocontinuous (ℱ : Sheaf J A) :

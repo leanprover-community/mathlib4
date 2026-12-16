@@ -7,8 +7,12 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Sym.Card
+
+import Mathlib.Data.Set.Card
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Definitions for finite and locally finite graphs
@@ -42,7 +46,6 @@ or `card_verts`.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 

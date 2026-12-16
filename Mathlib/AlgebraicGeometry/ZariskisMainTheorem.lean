@@ -12,6 +12,9 @@ public import Mathlib.AlgebraicGeometry.Normalization
 
 import Mathlib.RingTheory.Etale.QuasiFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Zariski's Main Theorem
 
@@ -20,11 +23,12 @@ In this file we prove Grothendieck's reformulation of Zariski's main theorem, na
 `f` to the relative normalization `X'` of `Y` in `X` is an open immersion.
 
 We then have the following corollaries
-- `Scheme.Hom.isOpen_quasiFiniteAt` : If `f` is separated and of finite type, then the quasi-finite
+
+* `Scheme.Hom.isOpen_quasiFiniteAt` : If `f` is separated and of finite type, then the quasi-finite
   locus of `f` is open.
-- If `f` is itself quasi-finite, then the map `f.toNormalization : X ⟶ X'` is an open immersion.
+* If `f` is itself quasi-finite, then the map `f.toNormalization : X ⟶ X'` is an open immersion.
   This can be accessed via `inferInstance`.
-- `IsFinite.of_isProper_of_locallyQuasiFinite`:
+* `IsFinite.of_isProper_of_locallyQuasiFinite`:
   If `f` is proper and quasi-finite, then the map `f.toNormalization : X ⟶ X'` is an isomorphism,
   which implies that `f` itself is finite.
 -/
@@ -47,7 +51,7 @@ theorem exists_etale_isCompl_of_quasiFiniteAt [IsSeparated f]
     {x : X} {s : S} (h : f x = s) (hx : f.QuasiFiniteAt x) :
     ∃ (U : Scheme) (g : U ⟶ S), Etale g ∧ s ∈ Set.range g ∧
     ∃ (V W : (pullback f g).Opens) (v : V), IsCompl V W ∧ IsFinite (V.ι ≫ pullback.snd f g) ∧
-      pullback.fst f g v.1 = x := by
+      pullback.fst f g v.val = x := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hUV : V ≤ f ⁻¹ᵁ U⟩ :=
@@ -119,7 +123,7 @@ lemma Scheme.Hom.exists_mem_and_isIso_morphismRestrict_toNormalization
     (x : X) (hx : f.QuasiFiniteAt x) :
     ∃ V, f.toNormalization x ∈ V ∧ IsIso (f.toNormalization ∣_ V) := by
   obtain ⟨T, fT, _, ⟨u, hu⟩, V, W, v, hVW, _, hv₂⟩ := exists_etale_isCompl_of_quasiFiniteAt _ rfl hx
-  obtain ⟨U, hU, _⟩ : ∃ U, (pullback.snd f fT).toNormalization v.1 ∈ U ∧
+  obtain ⟨U, hU, _⟩ : ∃ U, (pullback.snd f fT).toNormalization v.val ∈ U ∧
       IsIso ((pullback.snd f fT).toNormalization ∣_ U) := by
     have hVW' : (W : Set ↑(pullback f fT)) = (↑V)ᶜ :=
       eq_compl_iff_isCompl.mpr (hVW.map TopologicalSpace.Opens.frameHom).symm
@@ -198,6 +202,7 @@ Recall that any qcqs morphism `f : X ⟶ Y` factors through the relative normali
 Let `f : X ⟶ Y` be separated and of finite type.
 
 then there exists `U : f.normalization.Opens`, such that
+
 1. `f.toNormalization ∣_ U` is an isomorphism
 2. `f.toNormalization ⁻¹ᵁ U` is the quasi-finite locus of `f`
 -/
@@ -207,7 +212,7 @@ lemma Scheme.Hom.exists_isIso_morphismRestrict_toNormalization
     ∃ U : f.normalization.Opens, IsIso (f.toNormalization ∣_ U) ∧
       (f.toNormalization ⁻¹ᵁ U).carrier = { x | f.QuasiFiniteAt x } := by
   choose V hxV hV using fun x : { x // f.QuasiFiniteAt x } ↦
-    f.exists_mem_and_isIso_morphismRestrict_toNormalization x x.2
+    f.exists_mem_and_isIso_morphismRestrict_toNormalization x x.property
   let 𝒰 := Opens.iSupOpenCover V
   have : IsIso (f.toNormalization ∣_ ⨆ x, V x) := by
     refine (IsZariskiLocalAtTarget.iff_of_openCover (P := .isomorphisms _) 𝒰).mpr fun x ↦ ?_
@@ -255,7 +260,7 @@ lemma Scheme.Hom.exists_isIso_morphismRestrict_toNormalization
   have H' : f.fromNormalization.appLE _ _ ((normalization f).basicOpen_le _) ≫
     f.toNormalization.app _ = f.appLE U W H := by
     simp only [app_eq_appLE]
-    exact (appLE_comp_appLE _ _ _ _ _ _ _).trans (by simp [W])
+    exact (appLE_comp_appLE ..).trans (by simp [W])
   have : IsIso ((toNormalization f).app ((normalization f).basicOpen r)) := by
     have H : (f.toNormalization ∣_ V y) ⁻¹ᵁ (V y).ι ⁻¹ᵁ (normalization f).basicOpen r =
         (Scheme.homOfLE _ (f.toNormalization.preimage_mono hrV)).opensRange := by
@@ -415,7 +420,7 @@ lemma exists_isFinite_morphismRestrict_of_finite_preimage_singleton
   · suffices LocallyQuasiFinite (f ∣_ V) from .of_isProper_of_locallyQuasiFinite _
     rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
     ext x
-    have : f.QuasiFiniteAt ((f ⁻¹ᵁ V).ι x) := by by_contra H; exact x.2 ⟨_, H, by simp⟩
+    have : f.QuasiFiniteAt ((f ⁻¹ᵁ V).ι x) := by by_contra H; exact x.property ⟨_, H, by simp⟩
     rw [← Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion, ← morphismRestrict_ι,
       Scheme.Hom.quasiFiniteAt_comp_iff] at this
     simpa

@@ -7,15 +7,18 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Stalks of a Scheme
 
 ## Main definitions and results
 
-- `AlgebraicGeometry.Scheme.fromSpecStalk`: The canonical morphism `Spec 𝒪_{X, x} ⟶ X`.
-- `AlgebraicGeometry.Scheme.range_fromSpecStalk`: The range of the map `Spec 𝒪_{X, x} ⟶ X` is
+* `AlgebraicGeometry.Scheme.fromSpecStalk`: The canonical morphism `Spec 𝒪_{X, x} ⟶ X`.
+* `AlgebraicGeometry.Scheme.range_fromSpecStalk`: The range of the map `Spec 𝒪_{X, x} ⟶ X` is
   exactly the `y`s that specialize to `x`.
-- `AlgebraicGeometry.SpecToEquivOfLocalRing`:
+* `AlgebraicGeometry.SpecToEquivOfLocalRing`:
   Given a local ring `R` and scheme `X`, morphisms `Spec R ⟶ X` corresponds to pairs
   `(x, f)` where `x : X` and `f : 𝒪_{X, x} ⟶ R` is a local ring homomorphism.
 -/
@@ -237,7 +240,7 @@ def stalkClosedPointIso :
 lemma stalkClosedPointIso_inv :
     (stalkClosedPointIso R).inv = StructureSheaf.toStalk R _ := by
   ext x
-  exact (StructureSheaf.stalkIso _ _).commutes _
+  exact (StructureSheaf.stalkIso R _).commutes _
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma ΓSpecIso_hom_stalkClosedPointIso_inv :
@@ -281,7 +284,8 @@ instance isLocalHom_stalkClosedPointTo :
     IsLocalHom (stalkClosedPointTo f).hom :=
   inferInstanceAs <| IsLocalHom (f.stalkMap (closedPoint R) ≫ (stalkClosedPointIso R).hom).hom
 
-/-- Copy of `isLocalHom_stalkClosedPointTo` which unbundles the comm ring.
+/--
+Copy of `isLocalHom_stalkClosedPointTo` which unbundles the comm ring.
 
 Useful for use in combination with `CommRingCat.of K` for a field `K`.
 -/
@@ -369,8 +373,8 @@ omit [IsLocalRing R] in
 /-- useful lemma for applications of `SpecToEquivOfLocalRing` -/
 lemma SpecToEquivOfLocalRing_eq_iff
     {f₁ f₂ : Σ x, { f : X.presheaf.stalk x ⟶ R // IsLocalHom f.hom }} :
-    f₁ = f₂ ↔ ∃ h₁ : f₁.1 = f₂.1, f₁.2.1 =
-      (X.presheaf.stalkCongr (by rw [h₁]; rfl)).hom ≫ f₂.2.1 := by
+    f₁ = f₂ ↔ ∃ h₁ : f₁.1 = f₂.1, f₁.2.val =
+      (X.presheaf.stalkCongr (by rw [h₁]; rfl)).hom ≫ f₂.2.val := by
   constructor
   · rintro rfl; simp
   · obtain ⟨x₁, ⟨f₁, h₁⟩⟩ := f₁
@@ -390,7 +394,7 @@ noncomputable
 def SpecToEquivOfLocalRing :
     (Spec R ⟶ X) ≃ Σ x, { f : X.presheaf.stalk x ⟶ R // IsLocalHom f.hom } where
   toFun f := ⟨f (closedPoint R), Scheme.stalkClosedPointTo f, inferInstance⟩
-  invFun xf := Spec.map xf.2.1 ≫ X.fromSpecStalk xf.1
+  invFun xf := Spec.map xf.2.val ≫ X.fromSpecStalk xf.1
   left_inv := Scheme.Spec_stalkClosedPointTo_fromSpecStalk
   right_inv xf := by
     obtain ⟨x, ⟨f, hf⟩⟩ := xf

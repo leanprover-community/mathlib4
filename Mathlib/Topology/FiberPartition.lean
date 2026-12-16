@@ -8,6 +8,9 @@ module
 public import Mathlib.Logic.Function.FiberPartition
 public import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fibers of a map from a topological space
 
@@ -18,11 +21,10 @@ function.
 Note: this API is designed to be useful when defining the counit of the adjunction between
 the functor which takes a set to the condensed set corresponding to locally constant maps to that
 set, and the forgetful functor from the category of condensed sets to the category of sets
-(see PR https://github.com/leanprover-community/mathlib4/pull/14027).
+(see [PR #14027](https://github.com/leanprover-community/mathlib4/pull/14027)).
 -/
 
 @[expose] public section
-
 
 open Function
 

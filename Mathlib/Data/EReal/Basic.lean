@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Order.Hom.WithTopBot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The extended real numbers
 
@@ -91,7 +94,7 @@ theorem coe_orderEmbedding : ⇑orderEmbedding = Real.toEReal := rfl
 /-- The canonical map from nonnegative extended reals to extended reals. -/
 @[coe] def _root_.ENNReal.toEReal : ℝ≥0∞ → EReal
   | ⊤ => ⊤
-  | .some x => x.1
+  | .some x => x.val
 
 instance : Coe ℝ≥0∞ EReal :=
   ⟨ENNReal.toEReal⟩
@@ -112,10 +115,12 @@ theorem coe_zero : ((0 : ℝ) : EReal) = 0 := rfl
 @[simp, norm_cast]
 theorem coe_one : ((1 : ℝ) : EReal) = 1 := rfl
 
-/-- A recursor for `EReal` in terms of the coercion.
+/--
+A recursor for `EReal` in terms of the coercion.
 
 When working in term mode, note that pattern matching can be used directly,
-although this is prone to leaking the implementation details in terms of `Option`. -/
+although this is prone to leaking the implementation details in terms of `Option`.
+-/
 @[elab_as_elim, induction_eliminator, cases_eliminator]
 protected def rec {motive : EReal → Sort*}
     (bot : motive ⊥) (coe : ∀ a : ℝ, motive a) (top : motive ⊤) : ∀ a : EReal, motive a
@@ -930,11 +935,13 @@ meta def evalENNRealToEReal : PositivityExt where eval {u α} _zα pα? e :=
     | _ => pure (.nonnegative q(EReal.coe_ennreal_nonneg $a))
   | _, _, _ => throwError "not ENNReal.toEReal"
 
-/-- Extension for the `positivity` tactic: projection from `EReal` to `ℝ`.
+/--
+Extension for the `positivity` tactic: projection from `EReal` to `ℝ`.
 
 We prove that `EReal.toReal x` is nonnegative whenever `x` is nonnegative.
 Since `EReal.toReal ⊤ = 0`, we cannot prove a stronger statement,
-at least without relying on a tactic like `finiteness`. -/
+at least without relying on a tactic like `finiteness`.
+-/
 @[positivity EReal.toReal _]
 meta def evalERealToReal : PositivityExt where eval {u α} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do
@@ -946,7 +953,8 @@ meta def evalERealToReal : PositivityExt where eval {u α} _zα pα? e :=
     | _ => pure .none
   | _, _, _ => throwError "not EReal.toReal"
 
-/-- Extension for the `positivity` tactic: projection from `EReal` to `ℝ≥0∞`.
+/--
+Extension for the `positivity` tactic: projection from `EReal` to `ℝ≥0∞`.
 
 We show that `EReal.toENNReal x` is positive whenever `x` is positive,
 and it is nonnegative otherwise.

@@ -11,6 +11,9 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Idempotents in rings
 
@@ -21,21 +24,21 @@ In this file we provide various results regarding idempotent elements in rings.
 
 ## Main definitions
 
-- `OrthogonalIdempotents`:
+* `OrthogonalIdempotents`:
   A family `{ eᵢ }` of idempotent elements is orthogonal if `eᵢ * eⱼ = 0` for all `i ≠ j`.
-- `CompleteOrthogonalIdempotents`:
+* `CompleteOrthogonalIdempotents`:
   A family `{ eᵢ }` of orthogonal idempotent elements is complete if `∑ eᵢ = 1`.
 
 ## Main results
 
-- `CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker`:
+* `CompleteOrthogonalIdempotents.lift_of_isNilpotent_ker`:
   If the kernel of `f : R →+* S` consists of nilpotent elements, and `{ eᵢ }` is a family of
   complete orthogonal idempotents in the range of `f`, then `{ eᵢ }` is the image of some
   complete orthogonal idempotents in `R`.
-- `existsUnique_isIdempotentElem_eq_of_ker_isNilpotent`:
+* `existsUnique_isIdempotentElem_eq_of_ker_isNilpotent`:
   If `R` is commutative and the kernel of `f : R →+* S` consists of nilpotent elements,
   then every idempotent in the range of `f` lifts to a unique idempotent in `R`.
-- `CompleteOrthogonalIdempotents.bijective_pi`:
+* `CompleteOrthogonalIdempotents.bijective_pi`:
   If `R` is commutative, then a family `{ eᵢ }` of complete orthogonal idempotent elements induces
   a ring isomorphism `R ≃ ∏ R ⧸ ⟨1 - eᵢ⟩`.
 -/
@@ -122,6 +125,7 @@ variable [Fintype I]
 
 /--
 A family `{ eᵢ }` of idempotent elements is complete orthogonal if
+
 1. (orthogonal) `eᵢ * eⱼ = 0` for all `i ≠ j`.
 2. (complete) `∑ eᵢ = 1`
 -/
@@ -480,10 +484,12 @@ noncomputable def AlgEquiv.prodQuotientOfIsIdempotentElem
   AlgEquiv.ofBijective ((Ideal.Quotient.mkₐ _ _).prod (Ideal.Quotient.mkₐ _ _)) <|
     RingHom.prod_bijective_of_isIdempotentElem he hf hef₁ hef₂
 
-/-- One can lift a family of complete orthogonal idempotents of `R/e₀` to get one on `R`.
+/--
+One can lift a family of complete orthogonal idempotents of `R/e₀` to get one on `R`.
 
 Note that the lemma itself is stated in terms of surjections (where `T = S / I`)
-instead for syntactic generality. -/
+instead for syntactic generality.
+-/
 lemma CompleteOrthogonalIdempotents.exists_eq_comp_of_ker_eq_span
     (f : R →+* S) (e₀ : R) (he₀ : IsIdempotentElem e₀) (hfe₀ : RingHom.ker f = .span {e₀})
     (e : I → S) (he : CompleteOrthogonalIdempotents e) (hef : ∀ i, e i ∈ f.range) :
@@ -573,8 +579,8 @@ instance [NonUnitalSemiring R] (idem : IsIdempotentElem e) : Semiring idem.Corne
   __ : NonUnitalSemiring idem.Corner :=
     inferInstanceAs <| NonUnitalSemiring (NonUnitalSubsemiring.corner e)
   one := ⟨e, e, by simp_rw [idem.eq]⟩
-  one_mul r := Subtype.ext ((Subsemigroup.mem_corner_iff idem).mp r.2).1
-  mul_one r := Subtype.ext ((Subsemigroup.mem_corner_iff idem).mp r.2).2
+  one_mul r := Subtype.ext ((Subsemigroup.mem_corner_iff idem).mp r.property).1
+  mul_one r := Subtype.ext ((Subsemigroup.mem_corner_iff idem).mp r.property).2
 
 instance [NonUnitalCommSemiring R] (idem : IsIdempotentElem e) : CommSemiring idem.Corner where
   __ : Semiring idem.Corner := inferInstance
@@ -598,15 +604,15 @@ def CompleteOrthogonalIdempotents.ringEquivOfIsMulCentral [Semiring R]
     (he : CompleteOrthogonalIdempotents e) (hc : ∀ i, IsMulCentral (e i)) :
     R ≃+* Π i, (he.idem i).Corner where
   toFun r i := ⟨_, r, rfl⟩
-  invFun r := ∑ i, (r i).1
+  invFun r := ∑ i, (r i).val
   left_inv r := by
     simp_rw [((hc _).comm _).eq, mul_assoc, (he.idem _).eq, ← Finset.mul_sum, he.complete, mul_one]
   right_inv r := funext fun i ↦ Subtype.ext <| by
     simp_rw [Finset.mul_sum, Finset.sum_mul]
     rw [Finset.sum_eq_single i _ (by simp at ·)]
-    · have ⟨r', eq⟩ := (r i).2
+    · have ⟨r', eq⟩ := (r i).property
       rw [← eq]; simp_rw [← mul_assoc, (he.idem i).eq, mul_assoc, (he.idem i).eq]
-    · intro j _ ne; have ⟨r', eq⟩ := (r j).2
+    · intro j _ ne; have ⟨r', eq⟩ := (r j).property
       rw [← eq]; simp_rw [← mul_assoc, he.ortho ne.symm, zero_mul]
   map_mul' r₁ r₂ := funext fun i ↦ Subtype.ext <|
     calc e i * (r₁ * r₂) * e i

@@ -12,6 +12,9 @@ public import Mathlib.Order.Interval.Set.Final
 public import Mathlib.Order.LatticeIntervals
 public import Mathlib.Order.SuccPred.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A structure to describe transfinite compositions
 
@@ -52,7 +55,6 @@ structure TransfiniteCompositionOfShape [SuccOrder J] [WellFoundedLT J] where
   /-- the colimit of `F` identifies to `Y` -/
   isColimit : IsColimit (Cocone.mk Y incl)
   fac : isoBot.inv ≫ incl.app ⊥ = f := by cat_disch
-
 
 initialize_simps_projections TransfiniteCompositionOfShape (-isColimit)
 
@@ -118,7 +120,7 @@ noncomputable def iic (j : J) :
   F := (Set.initialSegIic j).monotone.functor ⋙ c.F
   isoBot := Iso.refl _
   incl :=
-    { app i := c.F.map (homOfLE i.2)
+    { app i := c.F.map (homOfLE i.property)
       naturality i i' φ := by
         dsimp
         rw [← Functor.map_comp, Category.comp_id]
@@ -130,12 +132,12 @@ of shape `Set.Ici j` for any `j : J`. -/
 @[simps]
 noncomputable def ici (j : J) :
     TransfiniteCompositionOfShape (Set.Ici j) (c.incl.app j) where
-  F := (Subtype.mono_coe (· ∈ Set.Ici j)).functor ⋙ c.F
+  F := (Subtype.val_monotone (· ∈ Set.Ici j)).functor ⋙ c.F
   isWellOrderContinuous := Functor.IsWellOrderContinuous.restriction_setIci _
   isoBot := Iso.refl _
   incl := Functor.whiskerLeft _ c.incl
   isColimit := (Functor.Final.isColimitWhiskerEquiv
-    (Subtype.mono_coe (· ∈ Set.Ici j)).functor _).invFun c.isColimit
+    (Subtype.val_monotone (· ∈ Set.Ici j)).functor _).invFun c.isColimit
 
 end TransfiniteCompositionOfShape
 

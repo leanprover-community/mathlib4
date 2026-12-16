@@ -12,10 +12,14 @@ public import Mathlib.Tactic.Field
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convex sets
 
 In a 𝕜-vector space, we define the following property:
+
 * `Convex 𝕜 s`: A set `s` is convex if for any two points `x y ∈ s` it includes `segment 𝕜 x y`.
 
 We provide various equivalent versions, and prove that some specific sets are convex.
@@ -27,7 +31,6 @@ Generalize all this file to affine spaces.
 
 @[expose] public section
 
-
 variable {𝕜 E F β : Type*}
 
 open LinearMap Set
@@ -35,7 +38,6 @@ open LinearMap Set
 open scoped Convex Pointwise
 
 /-! ### Convexity of sets -/
-
 
 section OrderedSemiring
 
@@ -121,7 +123,7 @@ theorem Directed.convex_iUnion {ι : Sort*} {s : ι → Set E} (hdir : Directed 
 theorem DirectedOn.convex_sUnion {c : Set (Set E)} (hdir : DirectedOn (· ⊆ ·) c)
     (hc : ∀ ⦃A : Set E⦄, A ∈ c → Convex 𝕜 A) : Convex 𝕜 (⋃₀ c) := by
   rw [sUnion_eq_iUnion]
-  exact (directedOn_iff_directed.1 hdir).convex_iUnion fun A => hc A.2
+  exact (directedOn_iff_directed.1 hdir).convex_iUnion fun A => hc A.property
 
 theorem Convex.setOfPred_const_imp {P : Prop} (hs : Convex 𝕜 s) : Convex 𝕜 {x | P → x ∈ s} := by
   by_cases hP : P <;> simp [hP, hs, convex_univ]
@@ -245,22 +247,20 @@ section OrderedAddCommMonoid
 
 variable [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β]
 
+@[to_dual (dont_translate := 𝕜)]
 theorem convex_Iic (r : β) : Convex 𝕜 (Iic r) := fun x hx y hy a b ha hb hab =>
   calc
     a • x + b • y ≤ a • r + b • r :=
       add_le_add (smul_le_smul_of_nonneg_left hx ha) (smul_le_smul_of_nonneg_left hy hb)
     _ = r := Convex.combo_self hab _
 
-theorem convex_Ici (r : β) : Convex 𝕜 (Ici r) :=
-  convex_Iic (β := βᵒᵈ) r
-
 theorem convex_Icc (r s : β) : Convex 𝕜 (Icc r s) :=
   Ici_inter_Iic.subst ((convex_Ici r).inter <| convex_Iic s)
 
+@[to_dual (dont_translate := 𝕜) convex_halfSpace_ge]
 theorem convex_halfSpace_le {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 { w | f w ≤ r } :=
   (convex_Iic r).is_linear_preimage h
-theorem convex_halfSpace_ge {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 { w | r ≤ f w } :=
-  (convex_Ici r).is_linear_preimage h
+
 theorem convex_hyperplane {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 { w | f w = r } := by
   simp_rw [le_antisymm_iff]
   exact (convex_halfSpace_le h r).inter (convex_halfSpace_ge h r)
@@ -272,6 +272,7 @@ section OrderedCancelAddCommMonoid
 variable [AddCommMonoid β] [PartialOrder β] [IsOrderedCancelAddMonoid β]
   [Module 𝕜 β] [PosSMulStrictMono 𝕜 β]
 
+@[to_dual (dont_translate := 𝕜)]
 theorem convex_Iio (r : β) : Convex 𝕜 (Iio r) := by
   intro x hx y hy a b ha hb hab
   obtain rfl | ha' := ha.eq_or_lt
@@ -283,22 +284,17 @@ theorem convex_Iio (r : β) : Convex 𝕜 (Iio r) := by
         (smul_lt_smul_of_pos_left hx ha') (smul_le_smul_of_nonneg_left hy.le hb)
     _ = r := Convex.combo_self hab _
 
-theorem convex_Ioi (r : β) : Convex 𝕜 (Ioi r) :=
-  convex_Iio (β := βᵒᵈ) r
-
 theorem convex_Ioo (r s : β) : Convex 𝕜 (Ioo r s) :=
   Ioi_inter_Iio.subst ((convex_Ioi r).inter <| convex_Iio s)
 
+@[to_dual (dont_translate := 𝕜) (reorder := r s)]
 theorem convex_Ico (r s : β) : Convex 𝕜 (Ico r s) :=
   Ici_inter_Iio.subst ((convex_Ici r).inter <| convex_Iio s)
 
-theorem convex_Ioc (r s : β) : Convex 𝕜 (Ioc r s) :=
-  Ioi_inter_Iic.subst ((convex_Ioi r).inter <| convex_Iic s)
-
+@[to_dual (dont_translate := 𝕜) convex_halfSpace_gt]
 theorem convex_halfSpace_lt {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 { w | f w < r } :=
   (convex_Iio r).is_linear_preimage h
-theorem convex_halfSpace_gt {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 { w | r < f w } :=
-  (convex_Ioi r).is_linear_preimage h
+
 end OrderedCancelAddCommMonoid
 
 section LinearOrderedAddCommMonoid
@@ -335,6 +331,7 @@ variable [AddCommMonoid E] [LinearOrder E] [IsOrderedAddMonoid E]
   [PartialOrder β] [Module 𝕜 E] [PosSMulMono 𝕜 E]
   {s : Set E} {f : E → β}
 
+@[to_dual (dont_translate := 𝕜) convex_ge]
 theorem MonotoneOn.convex_le (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β) :
     Convex 𝕜 ({ x ∈ s | f x ≤ r }) := fun x hx y hy _ _ ha hb hab =>
   ⟨hs hx.1 hy.1 ha hb hab,
@@ -342,6 +339,7 @@ theorem MonotoneOn.convex_le (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β)
       (Convex.combo_le_max x y ha hb hab)).trans
       (max_rec' (f · ≤ r) hx.2 hy.2)⟩
 
+@[to_dual (dont_translate := 𝕜) convex_gt]
 theorem MonotoneOn.convex_lt (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β) :
     Convex 𝕜 ({ x ∈ s | f x < r }) := fun x hx y hy _ _ ha hb hab =>
   ⟨hs hx.1 hy.1 ha hb hab,
@@ -349,53 +347,31 @@ theorem MonotoneOn.convex_lt (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β)
           (Convex.combo_le_max x y ha hb hab)).trans_lt
       (max_rec' (f · < r) hx.2 hy.2)⟩
 
-theorem MonotoneOn.convex_ge (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β) :
-    Convex 𝕜 ({ x ∈ s | r ≤ f x }) :=
-  MonotoneOn.convex_le (E := Eᵒᵈ) (β := βᵒᵈ) hf.dual (by exact hs) r
-
-theorem MonotoneOn.convex_gt (hf : MonotoneOn f s) (hs : Convex 𝕜 s) (r : β) :
-    Convex 𝕜 ({ x ∈ s | r < f x }) :=
-  MonotoneOn.convex_lt (E := Eᵒᵈ) (β := βᵒᵈ) hf.dual (by exact hs) r
-
+@[to_dual (dont_translate := 𝕜) convex_ge]
 theorem AntitoneOn.convex_le (hf : AntitoneOn f s) (hs : Convex 𝕜 s) (r : β) :
     Convex 𝕜 ({ x ∈ s | f x ≤ r }) :=
   MonotoneOn.convex_ge (β := βᵒᵈ) hf hs r
 
+@[to_dual (dont_translate := 𝕜) convex_gt]
 theorem AntitoneOn.convex_lt (hf : AntitoneOn f s) (hs : Convex 𝕜 s) (r : β) :
     Convex 𝕜 ({ x ∈ s | f x < r }) :=
   MonotoneOn.convex_gt (β := βᵒᵈ) hf hs r
 
-theorem AntitoneOn.convex_ge (hf : AntitoneOn f s) (hs : Convex 𝕜 s) (r : β) :
-    Convex 𝕜 ({ x ∈ s | r ≤ f x }) :=
-  MonotoneOn.convex_le (β := βᵒᵈ) hf hs r
-
-theorem AntitoneOn.convex_gt (hf : AntitoneOn f s) (hs : Convex 𝕜 s) (r : β) :
-    Convex 𝕜 ({ x ∈ s | r < f x }) :=
-  MonotoneOn.convex_lt (β := βᵒᵈ) hf hs r
-
+@[to_dual (dont_translate := 𝕜) convex_ge]
 theorem Monotone.convex_le (hf : Monotone f) (r : β) : Convex 𝕜 { x | f x ≤ r } :=
   Set.sep_univ.subst ((hf.monotoneOn univ).convex_le convex_univ r)
 
+@[to_dual (dont_translate := 𝕜) convex_gt]
 theorem Monotone.convex_lt (hf : Monotone f) (r : β) : Convex 𝕜 { x | f x < r } :=
   Set.sep_univ.subst ((hf.monotoneOn univ).convex_lt convex_univ r)
 
-theorem Monotone.convex_ge (hf : Monotone f) (r : β) : Convex 𝕜 { x | r ≤ f x } :=
-  Set.sep_univ.subst ((hf.monotoneOn univ).convex_ge convex_univ r)
-
-theorem Monotone.convex_gt (hf : Monotone f) (r : β) : Convex 𝕜 { x | r < f x } :=
-  Set.sep_univ.subst ((hf.monotoneOn univ).convex_gt convex_univ r)
-
+@[to_dual (dont_translate := 𝕜) convex_ge]
 theorem Antitone.convex_le (hf : Antitone f) (r : β) : Convex 𝕜 { x | f x ≤ r } :=
   Set.sep_univ.subst ((hf.antitoneOn univ).convex_le convex_univ r)
 
+@[to_dual (dont_translate := 𝕜) convex_gt]
 theorem Antitone.convex_lt (hf : Antitone f) (r : β) : Convex 𝕜 { x | f x < r } :=
   Set.sep_univ.subst ((hf.antitoneOn univ).convex_lt convex_univ r)
-
-theorem Antitone.convex_ge (hf : Antitone f) (r : β) : Convex 𝕜 { x | r ≤ f x } :=
-  Set.sep_univ.subst ((hf.antitoneOn univ).convex_ge convex_univ r)
-
-theorem Antitone.convex_gt (hf : Antitone f) (r : β) : Convex 𝕜 { x | r < f x } :=
-  Set.sep_univ.subst ((hf.antitoneOn univ).convex_gt convex_univ r)
 
 end LinearOrderedAddCommMonoid
 
@@ -588,7 +564,6 @@ end LinearOrderedField
 Relates `Convex` and `OrdConnected`.
 -/
 
-
 section
 
 theorem Set.OrdConnected.convex_of_chain [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
@@ -614,7 +589,6 @@ alias ⟨Convex.ordConnected, _⟩ := convex_iff_ordConnected
 end
 
 /-! #### Convexity of submodules/subspaces -/
-
 
 namespace Submodule
 

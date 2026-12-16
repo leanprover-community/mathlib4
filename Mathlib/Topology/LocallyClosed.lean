@@ -9,6 +9,9 @@ public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Tactic.TFAE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Locally closed sets
 
@@ -177,7 +180,7 @@ lemma isLocallyClosedAt_tfae (s : Set X) (x : X) :
     rw [nhds_basis_opens' x |>.exists_iff this] at H
     obtain ⟨U, ⟨U_mem, U_open⟩, H⟩ := H
     rw [← closure_subset_iff_isClosed,
-      ← U_open.isOpenMap_subtype_val.preimage_closure_eq_closure_preimage (by fun_prop),
+      ← U_open.isOpenMap_subtypeVal.preimage_closure_eq_closure_preimage (by fun_prop),
       Subtype.preimage_val_subset_preimage_val_iff] at H
     exact ⟨U, U_mem, by simpa using H⟩
   tfae_have 3 ↔ 4 := by grind [subset_closure]
@@ -339,6 +342,7 @@ lemma IsLocallyClosed.image {s : Set X} (hs : IsLocallyClosed s)
 
 /--
 A set `s` is locally closed if one of the equivalent conditions below hold
+
 1. It is the intersection of some open set and some closed set (this is the definition).
 2. It is locally closed at each of its points.
 3. It is locally closed at each point of its coborder.

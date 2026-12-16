@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra isomorphisms between tensor products and matrices
 
@@ -98,7 +101,6 @@ variable {l m n p R}
 
 end Module
 
-
 variable [CommSemiring R]
 variable [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 variable (n R A)
@@ -145,7 +147,8 @@ def toFunAlgHom : A ⊗[R] Matrix n n R →ₐ[R] Matrix n n A :=
 theorem toFunAlgHom_apply (a : A) (m : Matrix n n R) :
     toFunAlgHom n R A (a ⊗ₜ m) = a • m.map (algebraMap R A) := rfl
 
-/-- (Implementation detail.)
+/--
+(Implementation detail.)
 
 The bare function `Matrix n n A → A ⊗[R] Matrix n n R`.
 (We don't need to show that it's an algebra map, thankfully --- just that it's an inverse.)
@@ -187,7 +190,8 @@ theorem left_inv (M : A ⊗[R] Matrix n n R) : invFun n R A (toFunAlgHom n R A M
     rw [map_add]
     conv_rhs => rw [← hx, ← hy, ← invFun_add]
 
-/-- (Implementation detail)
+/--
+(Implementation detail)
 
 The equivalence, ignoring the algebra structure, `(A ⊗[R] Matrix n n R) ≃ Matrix n n A`.
 -/
@@ -234,7 +238,6 @@ variable [Fintype m] [DecidableEq m]
 def kroneckerTMulAlgEquiv :
     Matrix m m A ⊗[R] Matrix n n B ≃ₐ[S] Matrix (m × n) (m × n) (A ⊗[R] B) :=
   .ofLinearEquiv (kroneckerTMulLinearEquiv m m n n R S A B)
-    (kroneckerTMulLinearEquiv_one _ _ _ _ _)
     (kroneckerTMulLinearEquiv_mul _ _ _ _ _)
 
 variable {m n A B}

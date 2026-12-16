@@ -19,15 +19,15 @@ of a group isomorphism `W ≃* M.group`, where `M.group` refers to the quotient 
 `B` by the Coxeter relations given by the matrix `M`. See `Mathlib/GroupTheory/Coxeter/Basic.lean`
 for more details.
 
-We define a *reflection* (`CoxeterSystem.IsReflection`) to be an element of the form
+We define a _reflection_ (`CoxeterSystem.IsReflection`) to be an element of the form
 $t = u s_i u^{-1}$, where $u \in W$ and $s_i$ is a simple reflection. We say that a reflection $t$
-is a *left inversion* (`CoxeterSystem.IsLeftInversion`) of an element $w \in W$ if
-$\ell(t w) < \ell(w)$, and we say it is a *right inversion* (`CoxeterSystem.IsRightInversion`) of
+is a _left inversion_ (`CoxeterSystem.IsLeftInversion`) of an element $w \in W$ if
+$\ell(t w) < \ell(w)$, and we say it is a _right inversion_ (`CoxeterSystem.IsRightInversion`) of
 $w$ if $\ell(w t) > \ell(w)$. Here $\ell$ is the length function
 (see `Mathlib/GroupTheory/Coxeter/Length.lean`).
 
-Given a word, we define its *left inversion sequence* (`CoxeterSystem.leftInvSeq`) and its
-*right inversion sequence* (`CoxeterSystem.rightInvSeq`). We prove that if a word is reduced, then
+Given a word, we define its _left inversion sequence_ (`CoxeterSystem.leftInvSeq`) and its
+_right inversion sequence_ (`CoxeterSystem.rightInvSeq`). We prove that if a word is reduced, then
 both of its inversion sequences contain no duplicates. In fact, the right (respectively, left)
 inversion sequence of a reduced word for $w$ consists of all of the right (respectively, left)
 inversions of $w$ in some order, but we do not prove that in this file.
@@ -42,7 +42,7 @@ inversions of $w$ in some order, but we do not prove that in this file.
 
 ## References
 
-* [A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*][bjorner2005]
+* [A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_][bjorner2005]
 -/
 
 @[expose] public section
@@ -61,7 +61,7 @@ local prefix:100 "s " => cs.simple
 local prefix:100 "π " => cs.wordProd
 local prefix:100 "ℓ " => cs.length
 
-/-- `t : W` is a *reflection* of the Coxeter system `cs` if it is of the form
+/-- `t : W` is a _reflection_ of the Coxeter system `cs` if it is of the form
 $w s_i w^{-1}$, where $w \in W$ and $s_i$ is a simple reflection. -/
 def IsReflection (t : W) : Prop := ∃ w i, t = w * s i * w⁻¹
 

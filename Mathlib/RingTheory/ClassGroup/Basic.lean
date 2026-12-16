@@ -5,7 +5,11 @@ Authors: Anne Baanen
 -/
 module
 
+public import Mathlib.GroupTheory.Torsion
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The ideal class group
@@ -20,19 +24,19 @@ inside its field of fractions.
 - `ClassGroup.mk0` sends a nonzero integral ideal in a Dedekind domain to its class
 
 ## Main results
+
 - `ClassGroup.mk0_eq_mk0_iff` shows the equivalence with the "classical" definition,
   where `I ~ J` iff `x I = y J` for `x y ≠ (0 : R)`
 - `ClassGroup.mk0_eq_quotientMk` identifies `ClassGroup.mk0` with the canonical quotient
   projection on `(FractionalIdeal R⁰ (FractionRing R))ˣ`
 
-## Implementation details
+## Implementation notes
 
 The definition of `ClassGroup R` involves `FractionRing R`. However, the API should be completely
 identical no matter the choice of field of fractions for `R`.
 -/
 
 @[expose] public noncomputable section
-
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 
@@ -124,7 +128,7 @@ theorem ClassGroup.mk_eq_mk {I J : (FractionalIdeal R⁰ <| FractionRing R)ˣ} :
     ClassGroup.mk (FractionRing R) I = ClassGroup.mk (FractionRing R) J ↔
       ∃ x : (FractionRing R)ˣ, I * toPrincipalIdeal R (FractionRing R) x = J := by
   rw [mk_def, mk_def, QuotientGroup.mk'_eq_mk']
-  simp [RingEquiv.toMonoidHom_refl, MonoidHom.mem_range, -toPrincipalIdeal_eq_iff]
+  simp [RingEquiv.toMonoidHom_refl, -toPrincipalIdeal_eq_iff]
 
 theorem ClassGroup.mk_eq_mk_of_coe_ideal {I J : (FractionalIdeal R⁰ <| FractionRing R)ˣ}
     {I' J' : Ideal R} (hI : (I : FractionalIdeal R⁰ <| FractionRing R) = I')
@@ -214,7 +218,7 @@ theorem ClassGroup.equiv_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRi
   simp only [ClassGroup, QuotientGroup.congr_mk']
   congr
   rw [← Units.val_inj, Units.coe_mapEquiv, Units.coe_mapEquiv, Units.coe_map]
-  exact FractionalIdeal.canonicalEquiv_canonicalEquiv _ _ _ _ _
+  exact FractionalIdeal.canonicalEquiv_canonicalEquiv ..
 
 @[simp]
 theorem ClassGroup.mk_canonicalEquiv (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K']
@@ -230,7 +234,7 @@ set_option linter.overlappingInstances false
 /-- Send a nonzero integral ideal to an invertible fractional ideal. -/
 def FractionalIdeal.mk0 [IsDedekindDomain R] :
     (Ideal R)⁰ →* (FractionalIdeal R⁰ K)ˣ where
-  toFun I := Units.mk0 I (coeIdeal_ne_zero.mpr <| mem_nonZeroDivisors_iff_ne_zero.mp I.2)
+  toFun I := Units.mk0 I (coeIdeal_ne_zero.mpr <| mem_nonZeroDivisors_iff_ne_zero.mp I.property)
   map_one' := by simp
   map_mul' x y := by simp
 
@@ -401,6 +405,13 @@ theorem ClassGroup.mk0_eq_one_iff [IsDedekindDomain R] {I : Ideal R} (hI : I ∈
     ClassGroup.mk0 ⟨I, hI⟩ = 1 ↔ I.IsPrincipal :=
   ClassGroup.mk_eq_one_iff.trans (coeSubmodule_isPrincipal R _)
 
+/-- A power of the class of an ideal is trivial if and only if that power of the ideal is
+principal. -/
+theorem ClassGroup.mk0_pow_eq_one_iff [IsDedekindDomain R] {I : Ideal R}
+    (hI : I ∈ (Ideal R)⁰) (n : ℕ) :
+    ClassGroup.mk0 ⟨I, hI⟩ ^ n = 1 ↔ (I ^ n).IsPrincipal := by
+  rw [← ClassGroup.mk0_eq_one_iff (pow_mem hI n), ← SubmonoidClass.mk_pow, map_pow]
+
 /-- An ideal is principal if a power coprime to the class number is principal. -/
 theorem Ideal.IsPrincipal.of_isPrincipal_pow_of_coprime [IsDedekindDomain R]
     [Fintype (ClassGroup R)] {n : ℕ} (hn : n.Coprime (Fintype.card (ClassGroup R)))
@@ -453,6 +464,27 @@ theorem card_classGroup_eq_one_iff [IsDedekindDomain R] [Fintype (ClassGroup R)]
   by_cases hI : I = ⊥
   · rw [hI]; exact bot_isPrincipal
   · exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_iff_ne_zero.mpr hI)).mp (eq_one _)
+
+/-- If the class group is a torsion group, then every ideal has a nonzero power that is
+principal. -/
+theorem ClassGroup.exists_pow_isPrincipal [IsDedekindDomain R] (hR : IsMulTorsion (ClassGroup R))
+    (I : Ideal R) : ∃ n ≠ 0, (I ^ n).IsPrincipal := by
+  rcases eq_or_ne I 0 with rfl | hI
+  · exact ⟨1, one_ne_zero, 0, by simp⟩
+  have hI' : I ∈ (Ideal R)⁰ := mem_nonZeroDivisors_iff_ne_zero.mpr hI
+  obtain ⟨n, hn, hpow⟩ := isOfFinOrder_iff_pow_eq_one.1 (hR (ClassGroup.mk0 ⟨I, hI'⟩))
+  exact ⟨n, hn.ne', (ClassGroup.mk0_pow_eq_one_iff hI' n).mp hpow⟩
+
+/-- Every ideal raised to the power of the class number is principal.
+If the class group is infinite, its `Nat.card` is zero, so the result is trivial. -/
+theorem ClassGroup.isPrincipal_pow_card [IsDedekindDomain R] (I : Ideal R) :
+    (I ^ Nat.card (ClassGroup R)).IsPrincipal := by
+  by_cases h : Finite (ClassGroup R)
+  · by_cases hI : I = ⊥
+    · simp [hI, Ideal.bot_pow Nat.card_pos.ne', bot_isPrincipal]
+    have hI' : I ∈ (Ideal R)⁰ := mem_nonZeroDivisors_iff_ne_zero.2 hI
+    exact (ClassGroup.mk0_pow_eq_one_iff hI' _).mp pow_card_eq_one'
+  · simp [not_finite_iff_infinite.mp h, top_isPrincipal]
 
 section MulEquiv
 

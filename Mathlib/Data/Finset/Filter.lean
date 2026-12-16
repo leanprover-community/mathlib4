@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Empty
 public import Mathlib.Data.Multiset.Filter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtering a finite set
 
@@ -82,6 +85,7 @@ meta def knownToBeFinsetNotSet (expectedType? : Option Expr) : TermElabM Bool :=
 `Finset ?α` or the expected type is not `Set ?α` and `s` has expected type `Finset ?α`.
 
 See also
+
 * `Data.Set.Defs` for the `Set` builder notation elaborator that this elaborator partly overrides.
 * `Data.Fintype.Basic` for the `Finset` builder notation elaborator handling syntax of the form
   `{x | p x}`, `{x : α | p x}`, `{x ∉ s | p x}`, `{x ≠ a | p x}`.
@@ -170,9 +174,13 @@ theorem filter_false_of_mem (h : ∀ x ∈ s, ¬p x) : s.filter p = ∅ := filte
 theorem filter_const (p : Prop) [Decidable p] (s : Finset α) :
     (s.filter fun _a => p) = if p then s else ∅ := by split_ifs <;> simp [*]
 
-@[congr]
 theorem filter_congr {s : Finset α} (H : ∀ x ∈ s, p x ↔ q x) : filter p s = filter q s :=
-  eq_of_veq <| Multiset.filter_congr H
+  (eq_of_veq <| Multiset.filter_congr H)
+
+@[congr]
+theorem filter_congr' {s t : Finset α} (h : s = t) (H : ∀ x ∈ s, p x ↔ q x) :
+    filter p s = filter q t :=
+  h ▸ filter_congr H
 
 variable (p q)
 

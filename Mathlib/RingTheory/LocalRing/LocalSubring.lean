@@ -9,12 +9,16 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.FieldSimp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local subrings of fields
 
 ## Main results
-- `LocalSubring` : The class of local subrings of a commutative ring.
-- `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
+
+* `LocalSubring` : The class of local subrings of a commutative ring.
+* `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
 -/
 
 @[expose] public section
@@ -45,6 +49,10 @@ attribute [instance] isLocalRing
 
 lemma toSubring_injective : Function.Injective (toSubring (R := R)) := by
   rintro ⟨a, b⟩ ⟨c, d⟩ rfl; rfl
+
+@[simp]
+lemma toSubring_inj {S T : LocalSubring R} : S.toSubring = T.toSubring ↔ S = T :=
+  toSubring_injective.eq_iff
 
 /-- Copy of a local subring with a new `carrier` equal to the old one.
 Useful to fix definitional equalities. -/
@@ -110,10 +118,10 @@ def ofPrimeEquiv : Localization.AtPrime P ≃ₐ[A] (ofPrime A P).toSubring := b
   intro x y e
   obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl x
   obtain ⟨y, t, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl y
-  have H : ∀ x : P.primeCompl, x.1 ≠ 0 := by rintro ⟨x, hx⟩ rfl; aesop
-  have : x.1 = y.1 * t.1.1⁻¹ * s.1.1 := by
+  have H : ∀ x : P.primeCompl, x.val ≠ 0 := by rintro ⟨x, hx⟩ rfl; aesop
+  have : x.val = y.val * t.val.val⁻¹ * s.val.val := by
     simpa [IsLocalization.lift_mk', Algebra.ofId_apply, H,
-      Algebra.algebraMap_ofSubsemiring_apply, IsUnit.coe_liftRight] using congr($e * s.1.1)
+      Algebra.algebraMap_ofSubsemiring_apply, IsUnit.coe_liftRight] using congr($e * s.val.val)
   rw [IsLocalization.mk'_eq_iff_eq]
   congr 1
   ext

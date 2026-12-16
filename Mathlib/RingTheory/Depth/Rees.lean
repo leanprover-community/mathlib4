@@ -13,6 +13,9 @@ import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.RingTheory.Regular.Category
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Rees theorem
 
@@ -33,7 +36,7 @@ certain `Ext` groups and the length of a maximal regular sequence in a certain i
 
 ## References
 
-* [Commutative Algebra, Theorem 28][matsumuraCommAlg]
+* {cite "matsumuraCommAlg"}[Commutative Algebra, Theorem 28]
 -/
 
 public section

@@ -8,13 +8,17 @@ module
 public import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.FieldTheory.Separable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Perfect fields and rings
 
 In this file we define perfect fields, together with a generalisation to (commutative) rings in
 prime characteristic.
 
-## Main definitions / statements:
+## Main definitions / results
+
 * `PerfectRing`: a ring of characteristic `p` (prime) is said to be perfect in the sense of Serre,
   if its absolute Frobenius map `x ↦ xᵖ` is bijective.
 * `PerfectField`: a field `K` is said to be perfect if every irreducible polynomial over `K` is
@@ -35,10 +39,12 @@ prime characteristic.
 
 open Function Polynomial
 
-/-- A perfect ring of characteristic `p` (prime) in the sense of Serre.
+/--
+A perfect ring of characteristic `p` (prime) in the sense of Serre.
 
 NB: This is not related to the concept with the same name introduced by Bass (related to projective
-covers of modules). -/
+covers of modules).
+-/
 class PerfectRing (R : Type*) (p : ℕ) [Pow R ℕ] : Prop where
   /-- A ring is perfect if the Frobenius map is bijective. -/
   bijective_frobenius : Bijective fun x : R ↦ x ^ p
@@ -281,9 +287,11 @@ end CommSemiring
 
 end PerfectRing
 
-/-- A perfect field.
+/--
+A perfect field.
 
-See also `PerfectRing` for a generalisation in positive characteristic. -/
+See also `PerfectRing` for a generalisation in positive characteristic.
+-/
 class PerfectField (K : Type*) [Field K] : Prop where
   /-- A field is perfect if every irreducible polynomial is separable. -/
   separable_of_irreducible : ∀ {f : K[X]}, Irreducible f → f.Separable
@@ -446,7 +454,7 @@ variable [DecidableEq R]
 a map from the set of roots of `Polynomial.expand R p f` to the set of roots of `f`.
 It's given by `x ↦ x ^ p`, see `rootsExpandToRoots_apply`. -/
 noncomputable def rootsExpandToRoots : (expand R p f).roots.toFinset ↪ f.roots.toFinset where
-  toFun x := ⟨x ^ p, roots_expand_image_frobenius_subset p f (Finset.mem_image_of_mem _ x.2)⟩
+  toFun x := ⟨x ^ p, roots_expand_image_frobenius_subset p f (Finset.mem_image_of_mem _ x.property)⟩
   inj' _ _ h := Subtype.ext (frobenius_inj R p <| Subtype.ext_iff.1 h)
 
 @[simp]
@@ -458,7 +466,7 @@ It's given by `x ↦ x ^ (p ^ n)`, see `rootsExpandPowToRoots_apply`. -/
 noncomputable def rootsExpandPowToRoots :
     (expand R (p ^ n) f).roots.toFinset ↪ f.roots.toFinset where
   toFun x := ⟨x ^ p ^ n,
-    roots_expand_pow_image_iterateFrobenius_subset p n f (Finset.mem_image_of_mem _ x.2)⟩
+    roots_expand_pow_image_iterateFrobenius_subset p n f (Finset.mem_image_of_mem _ x.property)⟩
   inj' _ _ h := Subtype.ext (iterateFrobenius_inj R p n <| Subtype.ext_iff.1 h)
 
 @[simp]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Order.RelClasses
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation homomorphisms, embeddings, isomorphisms
 
@@ -55,7 +58,8 @@ infixl:25 " →r " => RelHom
 
 section
 
-/-- `RelHomClass F r s` asserts that `F` is a type of functions such that all `f : F`
+/--
+`RelHomClass F r s` asserts that `F` is a type of functions such that all `f : F`
 satisfy `r a b → s (f a) (f b)`.
 
 The relations `r` and `s` are `outParam`s since figuring them out from a goal is a higher-order
@@ -206,7 +210,7 @@ theorem Function.Surjective.wellFounded_iff {f : α → β} (hf : Surjective f)
 /-- A relation embedding with respect to a given pair of relations `r` and `s`
 is an embedding `f : α ↪ β` such that `r a b ↔ s (f a) (f b)`. -/
 structure RelEmbedding {α β : Type*} (r : α → α → Prop) (s : β → β → Prop) extends α ↪ β where
-  /-- Elements are related iff they are related after apply a `RelEmbedding` -/
+  /-- Elements are related iff they are related after applying a `RelEmbedding`. -/
   map_rel_iff' : ∀ {a b}, s (toEmbedding a) (toEmbedding b) ↔ r a b
 
 /-- A relation embedding with respect to a given pair of relations `r` and `s`
@@ -559,9 +563,10 @@ def prodLexMap (f : r ↪r s) (g : t ↪r u) : Prod.Lex r t ↪r Prod.Lex s u wh
 
 end RelEmbedding
 
-/-- A relation isomorphism is an equivalence that is also a relation embedding. -/
+/-- A relation isomorphism with respect to a given pair of relations `r` and `s`
+is an equivalence `f : α ≃ β` such that `r a b ↔ s (f a) (f b)`. -/
 structure RelIso {α β : Type*} (r : α → α → Prop) (s : β → β → Prop) extends α ≃ β where
-  /-- Elements are related iff they are related after apply a `RelIso` -/
+  /-- Elements are related iff they are related after applying a `RelIso`. -/
   map_rel_iff' : ∀ {a b}, s (toEquiv a) (toEquiv b) ↔ r a b
 
 /-- A relation isomorphism is an equivalence that is also a relation embedding. -/
@@ -629,12 +634,13 @@ protected def symm (f : r ≃r s) : s ≃r r :=
   ⟨f.toEquiv.symm, @fun a b => by
     erw [← f.map_rel_iff, f.toEquiv.apply_symm_apply, f.toEquiv.apply_symm_apply]⟩
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because `RelIso` defines custom coercions other than the ones given by `DFunLike`. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because `RelIso` defines custom coercions other than the ones given by
+  `DFunLike`. -/
 def Simps.apply (h : r ≃r s) : α → β :=
   h
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.symm_apply (h : r ≃r s) : β → α :=
   h.symm
 
@@ -829,9 +835,11 @@ noncomputable def embeddingSurjectiveEquivIso :
   left_inv _ := rfl
   right_inv _ := by ext; rfl
 
-/-- Transport a `RelHom` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelHom` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.arrowCongr` for `RelHom`. -/
+This is `Equiv.arrowCongr` for `RelHom`.
+-/
 @[simps apply symm_apply]
 def relHomCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}
@@ -844,9 +852,11 @@ def relHomCongr {α₁ β₁ α₂ β₂}
 
 attribute [simps! -isSimp apply_apply symm_apply_apply] relHomCongr
 
-/-- Transport a `RelEmbedding` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelEmbedding` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.embeddingCongr` for `RelEmbedding`. -/
+This is `Equiv.embeddingCongr` for `RelEmbedding`.
+-/
 @[simps apply symm_apply]
 def relEmbeddingCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}
@@ -869,9 +879,11 @@ lemma relEmbeddingCongr_trans_relEmbeddingCongr {α₁ β₁ α₂ β₂ α₃ �
     (relEmbeddingCongr e₁ e₂).trans (relEmbeddingCongr e₁' e₂') =
       relEmbeddingCongr (e₁.trans e₁') (e₂.trans e₂') := rfl
 
-/-- Transport a `RelIso` across a pair of `RelIso`s, by pre- and post-composition.
+/--
+Transport a `RelIso` across a pair of `RelIso`s, by pre- and post-composition.
 
-This is `Equiv.equivCongr` for `RelIso`. -/
+This is `Equiv.equivCongr` for `RelIso`.
+-/
 @[simps apply symm_apply]
 def relIsoCongr {α₁ β₁ α₂ β₂}
     {r₁ : α₁ → α₁ → Prop} {s₁ : β₁ → β₁ → Prop} {r₂ : α₂ → α₂ → Prop} {s₂ : β₂ → β₂ → Prop}

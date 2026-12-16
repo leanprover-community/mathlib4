@@ -5,11 +5,14 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.Unramified.Basic
 
+import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Various results about unramified algebras
@@ -21,26 +24,26 @@ of formally unramified algebras which are essentially of finite type.
 
 Let `S/R` be formally unramified and essentially of finite type.
 
-- `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
-- `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
+* `Algebra.FormallyUnramified.elem R S`: the idempotent of the diagonal.
+* `Algebra.FormallyUnramified.sec R S M`: For an `S`-module `M`, this is an `S`-linear section of
   the map `S ⊗[R] M →ₗ[S] M` defined by `s ⊗ m ↦ s • m`
-- `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
+* `Algebra.FormallyUnramified.equalizerIdempotent f g`: For algebra homomorphisms `f g : S →ₐ[R] A`,
   this is the idempotent defining the subset of `Spec A` where `f` and `g` agree.
 
 ## Main results
 
-- `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
+* `Algebra.FormallyUnramified.iff_exists_tensorProduct`:
   A finite-type `R`-algebra `S` is (formally) unramified iff
   there exists a `t : S ⊗[R] S` satisfying
   1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
   2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
-- `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
-- `Algebra.FormallyUnramified.flat_of_restrictScalars`:
+* `Algebra.FormallyUnramified.finite_of_free`: An unramified free algebra is finitely generated.
+* `Algebra.FormallyUnramified.flat_of_restrictScalars`:
   If `S` is an unramified `R`-algebra, then `R`-flat implies `S`-flat.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section
@@ -56,7 +59,7 @@ variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R
 namespace Algebra.FormallyUnramified
 
 /--
-Proposition I.2.3 + I.2.6 of [iversen]
+Proposition I.2.3 + I.2.6 of {cite "iversen"}[Iversen 2006]
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
@@ -69,7 +72,7 @@ theorem iff_exists_tensorProduct [EssFiniteType R S] :
       (KaehlerDifferential.ideal_fg R S)]
   have : ∀ t : S ⊗[R] S, TensorProduct.lmul' R t = 1 ↔ 1 - t ∈ KaehlerDifferential.ideal R S := by
     intro t
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one,
+    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, RingHom.coe_coe,
       sub_eq_zero, @eq_comm S 1]
   simp_rw [this, ← KaehlerDifferential.span_range_eq_ideal]
   constructor
@@ -142,6 +145,7 @@ variable [FormallyUnramified R S] [EssFiniteType R S]
 variable (R S) in
 /--
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
+
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
 
@@ -251,7 +255,7 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   use j, hj, i, hi
 
 /--
-Proposition I.2.3 of [iversen]
+Proposition I.2.3 of {cite "iversen"}[Iversen 2006]
 If `S` is an unramified `R`-algebra, and `M` is an `S`-module, then the map
 `S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section. -/
 noncomputable

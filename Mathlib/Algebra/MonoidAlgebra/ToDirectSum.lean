@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.DirectSum.Algebra
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conversion between `AddMonoidAlgebra` and homogeneous `DirectSum`
 
@@ -54,13 +57,11 @@ proofs. Recall that `AddMonoidAlgebra M ι` is defeq to `ι →₀ M` and `⨁ i
 
 @[expose] public section
 
-
 variable {ι : Type*} {R : Type*} {M : Type*} {A : Type*}
 
 open DirectSum
 
 /-! ### Basic definitions and lemmas -/
-
 
 section Defs
 
@@ -100,7 +101,6 @@ end
 end Defs
 
 /-! ### Lemmas about arithmetic operations -/
-
 
 section Lemmas
 
@@ -219,7 +219,6 @@ end Lemmas
 
 /-! ### Bundled `Equiv`s -/
 
-
 section Equivs
 
 /-- `AddMonoidAlgebra.toDirectSum` and `DirectSum.toAddMonoidAlgebra` together form an
@@ -248,12 +247,14 @@ def addMonoidAlgebraRingEquivDirectSum [DecidableEq ι] [AddMonoid ι] [Semiring
 
 /-- The algebra version of `AddMonoidAlgebra.addMonoidAlgebraEquivDirectSum`. -/
 @[simps -fullyApplied]
-def addMonoidAlgebraAlgEquivDirectSum [DecidableEq ι] [AddMonoid ι] [CommSemiring R] [Semiring A]
-    [Algebra R A] [∀ m : A, Decidable (m ≠ 0)] : AddMonoidAlgebra A ι ≃ₐ[R] ⨁ _ : ι, A :=
-  { (addMonoidAlgebraRingEquivDirectSum : AddMonoidAlgebra A ι ≃+* ⨁ _ : ι, A) with
-    toFun := AddMonoidAlgebra.toDirectSum
-    invFun := DirectSum.toAddMonoidAlgebra
-    commutes' := fun _r => AddMonoidAlgebra.toDirectSum_single _ _ }
+noncomputable def addMonoidAlgebraAlgEquivDirectSum [DecidableEq ι] [AddMonoid ι] [CommSemiring R]
+    [Semiring A] [Algebra R A] [∀ m : A, Decidable (m ≠ 0)] :
+    AddMonoidAlgebra A ι ≃ₐ[R] ⨁ _ : ι, A where
+  __ := AlgEquiv.ofCommutes
+    (addMonoidAlgebraRingEquivDirectSum : AddMonoidAlgebra A ι ≃+* ⨁ _ : ι, A)
+    fun _r => AddMonoidAlgebra.toDirectSum_single _ _
+  toFun := AddMonoidAlgebra.toDirectSum
+  invFun := DirectSum.toAddMonoidAlgebra
 
 @[simp]
 theorem AddMonoidAlgebra.toDirectSum_pow [DecidableEq ι] [AddMonoid ι] [Semiring M]

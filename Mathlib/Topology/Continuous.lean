@@ -75,9 +75,11 @@ theorem ContinuousAt.preimage_mem_nhds {t : Set Y} (h : ContinuousAt f x)
     (ht : t ∈ 𝓝 (f x)) : f ⁻¹' t ∈ 𝓝 x :=
   h ht
 
-/-- If `f x ∈ s ∈ 𝓝 (f x)` for continuous `f`, then `f y ∈ s` near `x`.
+/--
+If `f x ∈ s ∈ 𝓝 (f x)` for continuous `f`, then `f y ∈ s` near `x`.
 
-This is essentially `Filter.Tendsto.eventually_mem`, but infers in more cases when applied. -/
+This is essentially `Filter.Tendsto.eventually_mem`, but infers in more cases when applied.
+-/
 theorem ContinuousAt.eventually_mem {f : X → Y} {x : X} (hf : ContinuousAt f x) {s : Set Y}
     (hs : s ∈ 𝓝 (f x)) : ∀ᶠ y in 𝓝 x, f y ∈ s :=
   hf hs
@@ -253,7 +255,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
   (hf.tendsto x).lift'_closure hf
 
 /-!
-### Function with dense range
+## Function with dense range
 -/
 
 section DenseRange
@@ -275,11 +277,15 @@ theorem DenseRange.closure_range (h : DenseRange f) : closure (range f) = univ :
   h.closure_eq
 
 @[simp]
-lemma denseRange_subtype_val {p : X → Prop} : DenseRange (@Subtype.val _ p) ↔ Dense {x | p x} := by
+lemma denseRange_subtypeVal {p : X → Prop} : DenseRange (@Subtype.val _ p) ↔ Dense {x | p x} := by
   simp [DenseRange]
 
-theorem Dense.denseRange_val (h : Dense s) : DenseRange ((↑) : s → X) :=
-  denseRange_subtype_val.2 h
+theorem Dense.denseRange_subtypeVal (h : Dense s) : DenseRange ((↑) : s → X) :=
+  _root_.denseRange_subtypeVal.2 h
+
+@[deprecated (since := "2026-11-10")] alias denseRange_subtype_val := denseRange_subtypeVal
+@[deprecated (since := "2026-11-10")]
+alias Dense.denseRange_val := Dense.denseRange_subtypeVal
 
 theorem Continuous.range_subset_closure_image_dense {f : X → Y} (hf : Continuous f)
     (hs : Dense s) : range f ⊆ closure (f '' s) := by
@@ -338,31 +344,32 @@ ways to formulate the continuity of operations. Some are more convenient than ot
 Note: for the most part this note also applies to other properties
 (`Measurable`, `Differentiable`, `ContinuousOn`, ...).
 
-### The traditional way
+# The traditional way
 As an example, let's look at addition `(+) : M → M → M`. We can state that this is continuous
 in different definitionally equal ways (omitting some typing information)
+
 * `Continuous (fun p ↦ p.1 + p.2)`;
 * `Continuous (Function.uncurry (+))`;
 * `Continuous ↿(+)`. (`↿` is notation for recursively uncurrying a function)
 
 However, lemmas with this conclusion are not nice to use in practice because
 1. They confuse the elaborator. The following example fails, because of limitations in the
-  elaboration process.
-  ```
-  variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp _
+   elaboration process.
+   ```
+   variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp _
 
-  -- This example used to fail, but would be accepted if you wrote is as
-  -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp (continuous_id.prodMk continuous_id)
-  ```
+   -- This example used to fail, but would be accepted if you wrote is as
+   -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp (continuous_id.prodMk continuous_id)
+   ```
 
 2. If the operation has more than 2 arguments, they are impractical to use, because in your
-  application the arguments in the domain might be in a different order or associated differently.
+   application the arguments in the domain might be in a different order or associated differently.
 
-### The convenient way
+# The convenient way
 
 A much more convenient way to write continuity lemmas is like `Continuous.add`:
 ```
@@ -371,6 +378,7 @@ Continuous.add {f g : X → M} (hf : Continuous f) (hg : Continuous g) :
 ```
 The conclusion can be `Continuous (fun x ↦ f x + g x)`, which is definitionally equal.
 This has the following advantages
+
 * It supports projection notation, so is shorter to write.
 * `Continuous.add _ _` is recognized correctly by the elaborator and gives useful new goals.
 * It works generally, since the domain is a variable.
@@ -400,7 +408,7 @@ Note that *all* arguments of `strans` are indexed over `X`, even the basepoint `
 argument `s` that arises since `Path x x` has a coercion to `I → F`. The paths `γ` and `γ'` (which
 are unary functions from `I`) become binary functions in the continuity lemma.
 
-### Summary
+# Summary
 * Make sure that your continuity lemmas are stated in the most general way, and in a convenient
   form. That means that:
   - The conclusion has a variable `X` as domain (not something like `Y × Z`);
@@ -414,7 +422,7 @@ are unary functions from `I`) become binary functions in the continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.
 
-### Functions with discontinuities
+# Functions with discontinuities
 
 In some cases, you want to work with discontinuous functions, and in certain expressions they are
 still continuous. For example, consider the fractional part of a number, `Int.fract : ℝ → ℝ`.

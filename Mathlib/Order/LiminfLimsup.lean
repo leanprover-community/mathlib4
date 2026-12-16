@@ -5,10 +5,11 @@ Authors: Sébastien Gouëzel, Johannes Hölzl, Rémy Degenne
 -/
 module
 
-public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Order.Filter.IsBounded
 public import Mathlib.Order.Hom.CompleteLattice
+
+import Mathlib.Data.Set.Lattice.Order
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -593,9 +594,9 @@ theorem exists_forall_mem_of_hasBasis_mem_blimsup {l : Filter β} {b : ι → Se
   rw [blimsup_eq_iInf_biSup] at hx
   simp only [iSup_eq_iUnion, iInf_eq_iInter, mem_iInter, mem_iUnion, exists_prop] at hx
   choose g hg hg' using hx
-  refine ⟨fun i : { i | q i } => g (b i) (hl.mem_of_mem i.2), fun i => ⟨?_, ?_⟩⟩
-  · exact hg' (b i) (hl.mem_of_mem i.2)
-  · exact hg (b i) (hl.mem_of_mem i.2)
+  refine ⟨fun i : { i | q i } => g (b i) (hl.mem_of_mem i.property), fun i => ⟨?_, ?_⟩⟩
+  · exact hg' (b i) (hl.mem_of_mem i.property)
+  · exact hg (b i) (hl.mem_of_mem i.property)
 
 theorem exists_forall_mem_of_hasBasis_mem_blimsup' {l : Filter β} {b : ι → Set β}
     (hl : l.HasBasis (fun _ => True) b) {u : β → Set α} {p : β → Prop} {x : α}
@@ -842,7 +843,7 @@ theorem HasBasis.liminf_eq_ite {v : Filter ι} {p : ι' → Prop} {s : ι' → S
   by_cases H : ∃ (j : Subtype p), s j = ∅
   · rw [ite_eq_left H]
     rcases H with ⟨j, hj⟩
-    simp [hv.liminf_eq_sSup_univ_of_empty j j.2 hj]
+    simp [hv.liminf_eq_sSup_univ_of_empty j j.property hj]
   rw [ite_eq_right H]
   by_cases H' : ∀ (j : Subtype p), ¬BddBelow (range (fun (i : s j) ↦ f i))
   · have A : ∀ (j : Subtype p), ⋂ (i : s j), Iic (f i) = ∅ := by
@@ -950,7 +951,7 @@ theorem limsup_finset_sup [ConditionallyCompleteLinearOrder β] [OrderBot β] {f
     (h₂ : ∀ i ∈ s, f.IsBoundedUnder (· ≤ ·) (F i) := by exact fun _ _ ↦ by isBoundedDefault) :
     limsup (fun a ↦ sup s (fun i ↦ F i a)) f = sup s (fun i ↦ limsup (F i) f) := by
   rcases eq_or_neBot f with (rfl | _)
-  · simp [limsup_eq, csInf_univ]
+  · simp [limsup_eq, sInf_univ]
   rcases Finset.eq_empty_or_nonempty s with (rfl | s_nemp)
   · simp only [sup_empty, limsup_const]
   rw [← Finset.sup'_eq_sup s_nemp fun i ↦ limsup (F i) f, ← limsup_finset_sup' s_nemp h₁ h₂]

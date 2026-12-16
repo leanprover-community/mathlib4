@@ -6,9 +6,13 @@ Authors: Sébastien Gouëzel, Sophie Morel, Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
-public import Mathlib.Data.Fintype.CardEmbedding
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
+
+import Mathlib.Data.Fintype.CardEmbedding
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Operator norm on the space of continuous multilinear maps
@@ -21,12 +25,14 @@ We show that it is indeed a norm, and prove its basic properties.
 ## Main results
 
 Let `f` be a multilinear map in finitely many variables.
+
 * `exists_bound_of_continuous` asserts that, if `f` is continuous, then there exists `C > 0`
   with `‖f m‖ ≤ C * ∏ i, ‖m i‖` for all `m`.
 * `continuous_of_bound`, conversely, asserts that this bound implies continuity.
 * `mkContinuous` constructs the associated continuous multilinear map.
 
 Let `f` be a continuous multilinear map in finitely many variables.
+
 * `‖f‖` is its norm, i.e., the smallest number such that `‖f m‖ ≤ ‖f‖ * ∏ i, ‖m i‖` for
   all `m`.
 * `le_opNorm f m` asserts the fundamental inequality `‖f m‖ ≤ ‖f‖ * ∏ i, ‖m i‖`.
@@ -1058,7 +1064,6 @@ theorem norm_compContinuous_linearIsometryEquiv (g : ContinuousMultilinearMap �
     (f i : E i →L[𝕜] E₁ i)).norm_compContinuous_linearIsometry_le
       fun i => (f i).symm.toLinearIsometry
 
-
 variable (G) in
 theorem norm_compContinuousLinearMapL_le (f : ∀ i, E i →L[𝕜] E₁ i) :
     ‖compContinuousLinearMapL (F := G) f‖ ≤ ∏ i, ‖f i‖ :=
@@ -1177,10 +1182,10 @@ noncomputable def iteratedFDerivComponent {α : Type*} [Fintype α]
       have : ∀ x, x ∈ s.toFinsetᶜ ↔ (fun x ↦ x ∉ s) x := by simp
       rw [prod_subtype _ this]
       congr with i
-      simp [i.2]
+      simp [i.property]
     · rw [prod_subtype _ (fun _ ↦ s.mem_toFinset), ← Equiv.prod_comp e.symm]
       gcongr with i
-      simpa only [i.2, ↓reduceDIte, Subtype.coe_eta] using norm_le_pi_norm (m (e.symm i)) ↑i
+      simpa only [i.property, ↓reduceDIte, Subtype.coe_eta] using norm_le_pi_norm (m (e.symm i)) ↑i
 
 @[simp] lemma iteratedFDerivComponent_apply {α : Type*} [Fintype α]
     (f : ContinuousMultilinearMap 𝕜 E₁ G) {s : Set ι} (e : α ≃ s) [DecidablePred (· ∈ s)]

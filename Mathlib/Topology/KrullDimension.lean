@@ -9,6 +9,9 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sober
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Krull dimension of a topological space
 
@@ -18,7 +21,7 @@ the length of longest series of closed irreducible subsets ordered by inclusion.
 
 ## Main results
 
-- `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
+* `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
 
 ## Implementation notes
 
@@ -74,9 +77,9 @@ lemma Topology.IsOpenEmbedding.coheight_map {f : X → Y} (hf : IsOpenEmbedding 
     (Z : TopologicalSpace.IrreducibleCloseds X) :
     Order.coheight (map f hf.continuous Z) = Order.coheight Z := by
   rw [← coheight_orderIso (orderIsoOfIsOpenEmbedding f hf) Z]
-  refine .symm (coheight_eq_of_strictMono Subtype.val (Subtype.strictMono_coe _) ?_ _)
+  refine .symm (coheight_eq_of_strictMono Subtype.val (Subtype.val_strictMono _) ?_ _)
   intro a b hlt
-  exact ⟨⟨b, a.2.mono (Set.preimage_mono hlt.le)⟩, hlt, rfl⟩
+  exact ⟨⟨b, a.property.mono (Set.preimage_mono hlt.le)⟩, hlt, rfl⟩
 
 attribute [local instance] specializationOrder in
 lemma Topology.IsOpenEmbedding.coheight_eq [QuasiSober Y] [T0Space Y] [QuasiSober X] [T0Space X]
@@ -117,7 +120,7 @@ lemma QuasiSober.coheight_eq_zero_subset_of_coheight_eq_one [QuasiSober X] [Irre
     {x ∈ p | coheight x = 1} ⊆ Subtype.val '' {x : p | coheight x = 0} := by
   have hsm : StrictMono (WithTop.recTopCoe (genericPoint X) (Subtype.val : p → X)) :=
     WithTop.strictMono_iff.mpr
-      ⟨Subtype.strictMono_coe (· ∈ p), QuasiSober.val_lt_genericPoint_of_closure_ne_univ hp⟩
+      ⟨Subtype.val_strictMono (· ∈ p), QuasiSober.val_lt_genericPoint_of_closure_ne_univ hp⟩
   rintro x ⟨hx, kx⟩
   exact ⟨⟨x, hx⟩, coheight_zero_of_coheight_one_of_strictMono _ hsm ⟨x, hx⟩
     (by simpa using kx), rfl⟩

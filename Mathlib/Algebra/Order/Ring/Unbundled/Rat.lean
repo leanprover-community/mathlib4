@@ -10,6 +10,9 @@ public import Mathlib.Data.Rat.Defs
 
 import Mathlib.Algebra.Ring.Int.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The rational numbers possess a linear order
 
@@ -107,8 +110,6 @@ instance instDistribLattice : DistribLattice ℚ := inferInstance
 instance instLattice : Lattice ℚ := inferInstance
 instance instSemilatticeInf : SemilatticeInf ℚ := inferInstance
 instance instSemilatticeSup : SemilatticeSup ℚ := inferInstance
-instance instInf : Min ℚ := inferInstance
-instance instSup : Max ℚ := inferInstance
 instance instPartialOrder : PartialOrder ℚ := inferInstance
 instance instPreorder : Preorder ℚ := inferInstance
 

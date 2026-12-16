@@ -138,16 +138,12 @@ namespace Finset
 
 variable [LinearOrder R] [IsOrderedAddMonoid α] [PosSMulMono R α]
 
+@[to_dual (dont_translate := R) inf_le_centerMass]
 theorem centerMass_le_sup {s : Finset ι} {f : ι → α} {w : ι → R} (hw₀ : ∀ i ∈ s, 0 ≤ w i)
     (hw₁ : 0 < ∑ i ∈ s, w i) :
     s.centerMass w f ≤ s.sup' (nonempty_of_ne_empty <| by rintro rfl; simp at hw₁) f := by
   rw [centerMass, inv_smul_le_iff_of_pos hw₁, sum_smul]
   exact sum_le_sum fun i hi => smul_le_smul_of_nonneg_left (le_sup' _ hi) <| hw₀ i hi
-
-theorem inf_le_centerMass {s : Finset ι} {f : ι → α} {w : ι → R} (hw₀ : ∀ i ∈ s, 0 ≤ w i)
-    (hw₁ : 0 < ∑ i ∈ s, w i) :
-    s.inf' (nonempty_of_ne_empty <| by rintro rfl; simp at hw₁) f ≤ s.centerMass w f :=
-  centerMass_le_sup (α := αᵒᵈ) hw₀ hw₁
 
 end Finset
 
@@ -546,7 +542,7 @@ lemma AffineIndependent.convexHull_inter (hs : AffineIndependent R ((↑) : s �
   · simp only [and_imp, Finset.mem_inter]
     exact fun y hy₁ _ ↦ h₁w₁ y hy₁
   all_goals
-  · rwa [sum_subset inter_subset_left]
+    rwa [sum_subset inter_subset_left]
     rintro x
     simp_intro hx₁ hx₂
     simp [ht x hx₁ hx₂]
@@ -588,17 +584,17 @@ lemma mem_convexHull_pi (h : ∀ i ∈ s, x i ∈ convexHull 𝕜 (t i)) : x ∈
     _ = ∑ g : ∀ i, κ i, (∏ i, w i (g i)) • f i (g i) := by
       simp only [Finset.sum_apply, Pi.smul_apply]
     _ = ∑ j : κ i, ∑ g : {g : ∀ k, κ k // g i = j},
-          (∏ k, w k (g.1 k)) • f i ((g : ∀ i, κ i) i) := by
+          (∏ k, w k (g.val k)) • f i ((g : ∀ i, κ i) i) := by
       rw [← Fintype.sum_fiberwise fun g : ∀ k, κ k ↦ g i]
-    _ = ∑ j : κ i, (∑ g : {g : ∀ k, κ k // g i = j}, ∏ k, w k (g.1 k)) • f i j := by
+    _ = ∑ j : κ i, (∑ g : {g : ∀ k, κ k // g i = j}, ∏ k, w k (g.val k)) • f i j := by
       simp_rw [sum_smul]
       congr! with j _ g _
-      exact g.2
+      exact g.property
     _ = ∑ j : κ i, w i j • f i j := ?_
     _ = x i := hf _
   congr! with j _
   calc
-    ∑ g : {g : ∀ k, κ k // g i = j}, ∏ k, w k (g.1 k)
+    ∑ g : {g : ∀ k, κ k // g i = j}, ∏ k, w k (g.val k)
       = ∑ g ∈ piFinset fun k ↦ if hk : k = i then hk ▸ {j} else univ, ∏ k, w k (g k) :=
       Finset.sum_bij' (fun g _ ↦ g) (fun g hg ↦ ⟨g, by simpa using mem_piFinset.1 hg i⟩)
         (by aesop) (by simp) (by simp) (by simp) (by simp)

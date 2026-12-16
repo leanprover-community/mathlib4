@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.CauSeq.Completion
 public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Data.Rat.Cast.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real numbers from Cauchy sequences
 
@@ -26,7 +29,6 @@ The fact that the real numbers are a (trivial) \*-ring has similarly been deferr
 -/
 
 @[expose] public section
-
 
 assert_not_exists Finset Module Submonoid FloorRing
 
@@ -165,16 +167,16 @@ instance commRing : CommRing ℝ where
   zsmul := @zsmulRec ℝ ⟨0⟩ ⟨(· + ·)⟩ ⟨@Neg.neg ℝ _⟩ (@nsmulRec ℝ ⟨0⟩ ⟨(· + ·)⟩)
   add_zero a := by apply ext_cauchy; simp [cauchy_add, cauchy_zero]
   zero_add a := by apply ext_cauchy; simp [cauchy_add, cauchy_zero]
-  add_comm a b := by apply ext_cauchy; simp only [cauchy_add, add_comm]
-  add_assoc a b c := by apply ext_cauchy; simp only [cauchy_add, add_assoc]
+  add_comm a b := by apply ext_cauchy; simp [cauchy_add, add_comm]
+  add_assoc a b c := by apply ext_cauchy; simp [cauchy_add, add_assoc]
   mul_zero a := by apply ext_cauchy; simp [cauchy_mul, cauchy_zero]
   zero_mul a := by apply ext_cauchy; simp [cauchy_mul, cauchy_zero]
   mul_one a := by apply ext_cauchy; simp [cauchy_mul, cauchy_one]
   one_mul a := by apply ext_cauchy; simp [cauchy_mul, cauchy_one]
-  mul_comm a b := by apply ext_cauchy; simp only [cauchy_mul, mul_comm]
-  mul_assoc a b c := by apply ext_cauchy; simp only [cauchy_mul, mul_assoc]
-  left_distrib a b c := by apply ext_cauchy; simp only [cauchy_add, cauchy_mul, mul_add]
-  right_distrib a b c := by apply ext_cauchy; simp only [cauchy_add, cauchy_mul, add_mul]
+  mul_comm a b := by apply ext_cauchy; simp [cauchy_mul, mul_comm]
+  mul_assoc a b c := by apply ext_cauchy; simp [cauchy_mul, mul_assoc]
+  left_distrib a b c := by apply ext_cauchy; simp [cauchy_add, cauchy_mul, mul_add]
+  right_distrib a b c := by apply ext_cauchy; simp [cauchy_add, cauchy_mul, add_mul]
   neg_add_cancel a := by apply ext_cauchy; simp [cauchy_add, cauchy_neg, cauchy_zero]
   natCast_zero := by apply ext_cauchy; simp [cauchy_zero]
   natCast_succ n := by apply ext_cauchy; simp [cauchy_one, cauchy_add]
@@ -189,11 +191,13 @@ def ringEquivCauchy : ℝ ≃+* CauSeq.Completion.Cauchy (abs : ℚ → ℚ) :=
     map_add' := cauchy_add
     map_mul' := cauchy_mul }
 
-/-! Extra instances to short-circuit type class resolution.
+/-!
+Extra instances to short-circuit type class resolution.
 
 These short-circuits have an additional property of ensuring that a computable path is found; if
 `Field ℝ` is found first, then decaying it to these typeclasses would result in a `noncomputable`
-version of them. -/
+version of them.
+-/
 
 instance instRing : Ring ℝ := by infer_instance
 
@@ -328,7 +332,7 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid ℝ where
   add_le_add_left := by
     simp only [le_iff_eq_or_lt]
     rintro a b ⟨rfl, h⟩
-    · simp only [lt_self_iff_false, or_false, forall_const]
+    · simp
     · refine fun c => Or.inr ?_
       induction a using Real.ind_mk with | _ a =>
       induction b using Real.ind_mk with | _ b =>
@@ -479,7 +483,8 @@ noncomputable instance decidableLE (a b : ℝ) : Decidable (a ≤ b) := by infer
 
 noncomputable instance decidableEq (a b : ℝ) : Decidable (a = b) := by infer_instance
 
-/-- Show an underlying Cauchy sequence for real numbers.
+/--
+Show an underlying Cauchy sequence for real numbers.
 
 The representative chosen is the one passed in the VM to `Quot.mk`, so two Cauchy sequences
 converging to the same number may be printed differently.
@@ -538,11 +543,38 @@ end Real
 def IsPowMul {R S : Type*} [Pow R ℕ] [Pow S ℕ] (f : R → S) :=
   ∀ (a : R) {n : ℕ}, 1 ≤ n → f (a ^ n) = f a ^ n
 
-lemma IsPowMul.map_one_le_one {R : Type*} [Monoid R] {f : R → ℝ} (hf : IsPowMul f) :
+protected theorem IsPowMul.comp {R S T : Type*} [Pow R ℕ] [Pow S ℕ] [Pow T ℕ]
+    {f : S → T} {g : R → S} (hf : IsPowMul f) (hg : IsPowMul g) :
+    IsPowMul (f ∘ g) :=
+  fun x ↦ by simp +contextual [hf (g x), hg x]
+
+theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
+    (f : F) : IsPowMul f :=
+  fun a n _ ↦ map_pow f a n
+
+lemma IsPowMul.map_one_eq_zero_or_one {R S : Type*} [Monoid R] [MonoidWithZero S]
+    [IsRightCancelMulZero S] {f : R → S} (hf : IsPowMul f) : f 1 = 0 ∨ f 1 = 1 :=
+  eq_zero_or_one_of_sq_eq_self (by simpa using (hf 1 one_le_two).symm)
+
+lemma IsPowMul.map_one_le_one {R S : Type*} [Monoid R] [MonoidWithZero S] [Preorder S]
+    [IsRightCancelMulZero S] [ZeroLEOneClass S] {f : R → S} (hf : IsPowMul f) :
     f 1 ≤ 1 := by
-  have hf1 : (f 1) ^ 2 = f 1 := by conv_rhs => rw [← one_pow 2, hf _ one_le_two]
-  rcases eq_zero_or_one_of_sq_eq_self hf1 with h | h <;> rw [h]
-  exact zero_le_one
+  grind [hf.map_one_eq_zero_or_one, zero_le_one]
+
+/-- A power-multiplicative additive group norm on a nontrivial ring satisfies `f 1 = 1`. -/
+protected lemma IsPowMul.map_one {R S F : Type*} [Ring R] [Nontrivial R] [Semiring S]
+    [IsRightCancelMulZero S] [PartialOrder S] [FunLike F R S] [AddGroupNormClass F R S] {f : F}
+    (hf : IsPowMul f) : f 1 = 1 := by
+  simpa [map_eq_zero_iff_eq_zero] using hf.map_one_eq_zero_or_one
+
+/-- A power-multiplicative additive group norm on a nontrivial ring satisfies
+`f (a ^ n) = (f a) ^ n` for all natural numbers `n`. -/
+protected lemma IsPowMul.map_pow {R S F : Type*} [Ring R] [Nontrivial R] [Semiring S]
+    [IsRightCancelMulZero S] [PartialOrder S] [FunLike F R S] [AddGroupNormClass F R S] {f : F}
+    (hf : IsPowMul f) (a : R) (n : ℕ) : f (a ^ n) = f a ^ n := by
+  by_cases! hn : n = 0
+  · simpa [hn] using hf.map_one
+  · exact hf a hn.pos
 
 /-- A ring homomorphism `f : α →+* β` is bounded with respect to the functions `nα : α → ℝ` and
   `nβ : β → ℝ` if there exists a positive constant `C` such that for all `x` in `α`,

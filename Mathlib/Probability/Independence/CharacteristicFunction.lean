@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.Independence.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Links between independence and characteristic function
 
@@ -46,6 +49,7 @@ lemma IndepFun.charFun_map_add_eq_mul {Y : Ω → E}
   ext t
   rw [hXY.map_add_eq_map_conv_map₀ mX mY, charFun_conv, Pi.mul_apply]
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma IndepFun.charFun_map_fun_add_eq_mul {Y : Ω → E}
     (mX : AEMeasurable X P) (mY : AEMeasurable Y P) (hXY : X ⟂ᵢ[P] Y) :
     charFun (P.map (fun ω ↦ X ω + Y ω)) = charFun (P.map X) * charFun (P.map Y) :=
@@ -74,6 +78,7 @@ section NormedSpace
 
 variable [NormedSpace ℝ E] [NormedSpace ℝ F]
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma IndepFun.charFunDual_map_add_eq_mul {Y : Ω → E}
     (mX : AEMeasurable X P) (mY : AEMeasurable Y P) (hXY : X ⟂ᵢ[P] Y) :
     charFunDual (P.map (X + Y)) = charFunDual (P.map X) * charFunDual (P.map Y) := by
@@ -141,14 +146,14 @@ lemma iIndepFun.charFunDual_map_finsetSum_eq_prod [NormedSpace ℝ E]
   | insert i s hi hs =>
     rw [Finset.sum_insert hi, IndepFun.charFunDual_map_add_eq_mul, Finset.prod_insert hi, hs]
     · exact fun i hi ↦ (mX i (mem_insert_of_mem hi))
-    · exact hX.precomp (g := fun x : s ↦ ⟨x.1, mem_insert_of_mem x.2⟩) (fun _ ↦ by simp)
+    · exact hX.precomp (g := fun x : s ↦ ⟨x.val, mem_insert_of_mem x.property⟩) (fun _ ↦ by simp)
     · exact mX i (mem_insert_self i s)
     · exact Finset.aemeasurable_sum s (fun i hi ↦ (mX i (mem_insert_of_mem hi)))
     symm
     convert
       iIndepFun.indepFun_finsetSum_of_notMem₀ (i := ⟨i, mem_insert_self i s⟩) (f :=
-        fun (x : (insert i s : Finset ι)) ↦ X x.1) (s := {x | x.1 ∈ s}) hX (fun i ↦ (mX i.1 i.2))
-        (by simpa)
+        fun (x : (insert i s : Finset ι)) ↦ X x.val) (s := {x | x.val ∈ s}) hX
+        (fun i ↦ (mX i.val i.property)) (by simpa)
     let e : ((insert i s) : Finset ι) → ι := Subtype.val
     convert (Finset.sum_of_injOn Subtype.val ?_ ?_ ?_ ?_).symm
     · simp
@@ -161,12 +166,14 @@ lemma iIndepFun.charFunDual_map_sum_eq_prod [Fintype ι] [NormedSpace ℝ E]
     charFunDual (P.map (∑ i, X i)) = ∏ i, charFunDual (P.map (X i)) :=
   (hX.restrict _).charFunDual_map_finsetSum_eq_prod (by simpa)
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma iIndepFun.charFunDual_map_fun_finsetSum_eq_prod [NormedSpace ℝ E]
     (mX : ∀ i ∈ s, AEMeasurable (X i) P) (hX : iIndepFun (s.restrict X) P) :
     charFunDual (P.map (fun ω ↦ ∑ i ∈ s, X i ω)) = ∏ i ∈ s, charFunDual (P.map (X i)) := by
   convert! hX.charFunDual_map_finsetSum_eq_prod mX
   simp
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma iIndepFun.charFunDual_map_fun_sum_eq_prod [Fintype ι] [NormedSpace ℝ E]
     (mX : ∀ i, AEMeasurable (X i) P) (hX : iIndepFun X P) :
     charFunDual (P.map (fun ω ↦ ∑ i, X i ω)) = ∏ i, charFunDual (P.map (X i)) :=
@@ -192,12 +199,14 @@ lemma iIndepFun.charFun_map_sum_eq_prod [Fintype ι] [InnerProductSpace ℝ E]
     charFun (P.map (∑ i, X i)) = ∏ i, charFun (P.map (X i)) :=
   (hX.restrict _).charFun_map_finsetSum_eq_prod (by simpa)
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma iIndepFun.charFun_map_fun_finsetSum_eq_prod [InnerProductSpace ℝ E]
     (mX : ∀ i ∈ s, AEMeasurable (X i) P) (hX : iIndepFun (s.restrict X) P) :
     charFun (P.map (fun ω ↦ ∑ i ∈ s, X i ω)) = ∏ i ∈ s, charFun (P.map (X i)) := by
   convert! hX.charFun_map_finsetSum_eq_prod mX
   simp
 
+-- NB. `to_fun` would also eta-expand the right hand side
 lemma iIndepFun.charFun_map_fun_sum_eq_prod [Fintype ι] [InnerProductSpace ℝ E]
     (mX : ∀ i, AEMeasurable (X i) P) (hX : iIndepFun X P) :
     charFun (P.map (fun ω ↦ ∑ i, X i ω)) = ∏ i, charFun (P.map (X i)) :=

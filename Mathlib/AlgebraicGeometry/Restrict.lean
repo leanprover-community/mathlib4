@@ -8,21 +8,24 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Open
 public import Mathlib.AlgebraicGeometry.Over
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restriction of Schemes and Morphisms
 
-## Main definition
-- `AlgebraicGeometry.Scheme.restrict`: The restriction of a scheme along an open embedding.
+## Main definitions
+
+* `AlgebraicGeometry.Scheme.restrict`: The restriction of a scheme along an open embedding.
   The map `X.restrict f ⟶ X` is `AlgebraicGeometry.Scheme.ofRestrict`.
   `U : X.Opens` has a coercion to `Scheme` and `U.ι` is a shorthand
   for `X.restrict U.open_embedding : U ⟶ X`.
-- `AlgebraicGeometry.morphismRestrict`: The restriction of `X ⟶ Y` to `X ∣_ᵤ f ⁻¹ᵁ U ⟶ Y ∣_ᵤ U`.
+* `AlgebraicGeometry.morphismRestrict`: The restriction of `X ⟶ Y` to `X ∣_ᵤ f ⁻¹ᵁ U ⟶ Y ∣_ᵤ U`.
 -/
 
 @[expose] public section
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
-
 
 noncomputable section
 
@@ -81,7 +84,6 @@ lemma ι_app (V) : U.ι.app V = X.presheaf.map
     (homOfLE (x := U.ι ''ᵁ U.ι ⁻¹ᵁ V) (Set.image_preimage_subset _ _)).op :=
   rfl
 
-@[simp]
 lemma ι_appTop :
     U.ι.appTop = X.presheaf.map (homOfLE (x := U.ι ''ᵁ ⊤) le_top).op :=
   rfl
@@ -150,14 +152,14 @@ def topIso : Γ(U, ⊤) ≅ Γ(X, U) :=
 
 /-- The stalks of an open subscheme are isomorphic to the stalks of the original scheme. -/
 def stalkIso {X : Scheme.{u}} (U : X.Opens) (x : U) :
-    U.toScheme.presheaf.stalk x ≅ X.presheaf.stalk x.1 :=
+    U.toScheme.presheaf.stalk x ≅ X.presheaf.stalk x.val :=
   X.restrictStalkIso (Opens.isOpenEmbedding _) _
 
 @[reassoc (attr := simp)]
 lemma germ_stalkIso_hom {X : Scheme.{u}} (U : X.Opens)
     {V : U.toScheme.Opens} (x : U) (hx : x ∈ V) :
       U.toScheme.presheaf.germ V x hx ≫ (U.stalkIso x).hom =
-        X.presheaf.germ (U.ι ''ᵁ V) x.1 ⟨x, hx, rfl⟩ :=
+        X.presheaf.germ (U.ι ''ᵁ V) x.val ⟨x, hx, rfl⟩ :=
     PresheafedSpace.restrictStalkIso_hom_eq_germ _ U.isOpenEmbedding _ _ _
 
 @[reassoc]
@@ -199,10 +201,17 @@ def Scheme.openCoverOfIsOpenCover {s : Type*} (X : Scheme.{u}) (U : s → X.Open
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The open sets of an open subscheme corresponds to the open sets containing in the subset. -/
-@[simps!]
 def opensRestrict :
     Scheme.Opens U ≃ { V : X.Opens // V ≤ U } :=
   (IsOpenImmersion.opensEquiv (U.ι)).trans (Equiv.subtypeEquivProp (by simp))
+
+@[simp]
+lemma opensRestrict_apply_coe (V : Scheme.Opens U) :
+    (opensRestrict U V : X.Opens) = U.ι ''ᵁ V := rfl
+
+@[simp]
+lemma opensRestrict_symm_apply (V : { V : X.Opens // V ≤ U }) :
+    (opensRestrict U).symm V = U.ι ⁻¹ᵁ V := rfl
 
 instance ΓRestrictAlgebra {X : Scheme.{u}} (U : X.Opens) :
     Algebra Γ(X, ⊤) Γ(U, ⊤) :=
@@ -271,7 +280,7 @@ theorem Scheme.homOfLE_apply' {U V : X.Opens} (e : U ≤ V) (x : X) (hx : x ∈ 
 
 @[simp]
 theorem Scheme.homOfLE_apply {U V : X.Opens} (e : U ≤ V) (x : U) :
-    (X.homOfLE e x).1 = x := by
+    (X.homOfLE e x).val = x := by
   rw [Scheme.homOfLE_apply']
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -282,7 +291,7 @@ theorem Scheme.ι_image_homOfLE_eq_ι_image_inf {U V : X.Opens} (e : U ≤ V) (W
   · rintro ⟨⟨y, hyU⟩, hyW, rfl⟩
     exact ⟨⟨⟨y, e hyU⟩, by simpa [homOfLE_apply'] using hyW, rfl⟩, hyU⟩
   · rintro ⟨⟨y, hyW, rfl⟩, hyU⟩
-    exact ⟨⟨y.1, hyU⟩, by simpa [homOfLE_apply'] using hyW, rfl⟩
+    exact ⟨⟨y.val, hyU⟩, by simpa [homOfLE_apply'] using hyW, rfl⟩
 
 theorem Scheme.ι_image_homOfLE_le_ι_image {U V : X.Opens} (e : U ≤ V) (W : Opens V) :
     U.ι ''ᵁ X.homOfLE e ⁻¹ᵁ W ≤ V.ι ''ᵁ W := by
@@ -325,8 +334,8 @@ lemma Scheme.Hom.appIso_homOfLE_inv {X : Scheme.{u}} {U V : X.Opens} (h : U ≤ 
         simp [← Scheme.Hom.comp_image]) := by
   rw [eq_comm, ← Iso.hom_comp_eq_id]
   dsimp
-  simp only [appIso_hom, homOfLE_app, homOfLE_leOfHom, eqToHom_op, Opens.toScheme_presheaf_map,
-    eqToHom_unop, ← X.presheaf.map_comp, Category.assoc, ← X.presheaf.map_id]
+  simp only [appIso_hom, homOfLE_app, eqToHom_op, Opens.toScheme_presheaf_map, eqToHom_unop,
+    ← X.presheaf.map_comp, Category.assoc, ← X.presheaf.map_id]
   rfl
 
 @[simp]
@@ -343,8 +352,8 @@ def Scheme.Opens.iSupOpenCover {J : Type*} {X : Scheme} (U : J → X.Opens) :
   mem₀ := by
     rw [presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
-    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp x.2
-    use i, ⟨x.1, hi⟩
+    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp x.property
+    use i, ⟨x.val, hi⟩
     apply Subtype.ext
     simp
 
@@ -631,6 +640,11 @@ theorem morphismRestrict_homOfLE {X Y : Scheme.{u}} (f : X ⟶ Y) (U V : Y.Opens
     (f ∣_ U) ≫ Y.homOfLE e = X.homOfLE (f.preimage_mono e) ≫ (f ∣_ V) := by
   simp [← cancel_mono V.ι]
 
+@[simp]
+lemma Scheme.Opens.morphismRestrict_ι {X : Scheme.{u}} (U : X.Opens) :
+    U.ι ∣_ U = Scheme.homOfLE _ U.ι_preimage_self.le ≫ (⊤ : Opens U).ι := by
+  simp [← cancel_mono U.ι]
+
 @[reassoc (attr := simp)]
 lemma Scheme.Hom.isoImage_preimage_hom_homOfLE {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
     (U : Y.Opens) :
@@ -642,7 +656,7 @@ instance {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (U : Y.Opens) : IsIso (f ∣
 
 @[simp]
 theorem morphismRestrict_base_coe {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (x) :
-    ((f ∣_ U) x).1 = f x.1 :=
+    ((f ∣_ U) x).val = f x.val :=
   congr((Scheme.Hom.toLRSHom $(morphismRestrict_ι f U)).base x)
 
 theorem morphismRestrict_base {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) :
@@ -755,7 +769,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The stalk map of a restriction of a morphism is isomorphic to the stalk map of the original map.
 -/
 def morphismRestrictStalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (x) :
-    Arrow.mk ((f ∣_ U).stalkMap x) ≅ Arrow.mk (f.stalkMap x.1) := Arrow.isoMk' _ _
+    Arrow.mk ((f ∣_ U).stalkMap x) ≅ Arrow.mk (f.stalkMap x.val) := Arrow.isoMk' _ _
   (U.stalkIso ((f ∣_ U) x) ≪≫
     (TopCat.Presheaf.stalkCongr _ <| Inseparable.of_eq <| morphismRestrict_base_coe f U x))
   ((f ⁻¹ᵁ U).stalkIso x) <| TopCat.Presheaf.stalk_hom_ext _ fun V hxV ↦ by
@@ -831,13 +845,13 @@ lemma resLE_appLE {U : Y.Opens} {V : X.Opens} (e : V ≤ f ⁻¹ᵁ U)
     (f.resLE U V e).appLE O W e' =
       f.appLE (U.ι ''ᵁ O) (V.ι ''ᵁ W) ((le_resLE_preimage_iff f e O W).mp e') := by
   dsimp [appLE, resLE]
-  simp only [morphismRestrict_app', appLE, homOfLE_leOfHom, homOfLE_app, Category.assoc]
+  simp only [morphismRestrict_app', appLE, homOfLE_app, Category.assoc]
   rw [← X.presheaf.map_comp, ← X.presheaf.map_comp]
   rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
-lemma coe_resLE_apply (x : V) : (f.resLE U V e x).1 = f x := by
+lemma coe_resLE_apply (x : V) : (f.resLE U V e x).val = f x := by
   simp [resLE, morphismRestrict_base]
 
 set_option backward.isDefEq.respectTransparency false in

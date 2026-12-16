@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.HopkinsLevitzki
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Artinian and Locally Artinian Schemes
 
@@ -18,7 +21,6 @@ We define and prove basic properties about Artinian and locally Artinian Schemes
 
 * `AlgebraicGeometry.IsLocallyArtinian`: A scheme is locally Artinian if for all open affines,
   the section ring is an Artinian ring.
-
 * `AlgebraicGeometry.IsArtinianScheme`: A scheme is Artinian if it is locally Artinian and
   quasi-compact.
 
@@ -26,12 +28,9 @@ We define and prove basic properties about Artinian and locally Artinian Schemes
 
 * `AlgebraicGeometry.IsLocallyArtinian.iff_isLocallyNoetherian_and_discreteTopology`: A scheme is
   locally Artinian if and only if it is LocallyNoetherian and it has the discrete topology.
-
 * `AlgebraicGeometry.IsArtinianScheme.iff_isNoetherian_and_discreteTopology`: A scheme is Artinian
   if and only if it is Noetherian and has the discrete topology.
-
 * `AlgebraicGeometry.IsArtinianScheme.finite`: An Artinian scheme is finite.
-
 * `AlgebraicGeometry.Scheme.isArtinianScheme_Spec`: A commutative ring R is Artinian if and only if
   Spec R is Artinian.
 -/
@@ -69,7 +68,7 @@ lemma IsLocallyArtinian.of_topologicalKrullDim_le_zero
     rw [isArtinianRing_iff_krullDimLE_zero, Ring.KrullDimLE, Order.krullDimLE_iff, ← ringKrullDim,
       Nat.cast_zero, ← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim Γ(X, U)]
     change topologicalKrullDim (Spec Γ(X, U)) ≤ 0
-    rw [← IsHomeomorph.topologicalKrullDim_eq _ U.2.isoSpec.hom.homeomorph.isHomeomorph]
+    rw [← IsHomeomorph.topologicalKrullDim_eq _ U.property.isoSpec.hom.homeomorph.isHomeomorph]
     exact (topologicalKrullDim_subspace_le X U).trans h
 
 theorem IsLocallyArtinian.of_isLocallyNoetherian_of_discreteTopology
@@ -82,7 +81,7 @@ private lemma IsLocallyArtinian.of_isOpenImmersion [IsOpenImmersion f] [IsLocall
     IsLocallyArtinian X where
   isArtinianRing_presheaf_obj U :=
     have : IsArtinianRing ↑Γ(Y, f ''ᵁ ↑U) :=
-      IsLocallyArtinian.isArtinianRing_presheaf_obj ⟨_, U.2.image_of_isOpenImmersion f⟩
+      IsLocallyArtinian.isArtinianRing_presheaf_obj ⟨_, U.property.image_of_isOpenImmersion f⟩
     (f.appIso U).commRingCatIsoToRingEquiv.surjective.isArtinianRing
 
 instance [IsLocallyArtinian X] {U : X.Opens} : IsLocallyArtinian U := .of_isOpenImmersion U.ι

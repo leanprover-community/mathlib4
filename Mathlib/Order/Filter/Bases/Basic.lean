@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.Closure
 public import Mathlib.Order.Filter.Map
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on filter bases
 
@@ -37,17 +40,13 @@ destruction of `h.mem_iff.mpr ht` using `cases` or `let`.
 
 * `Filter.HasBasis.mem_iff`, `HasBasis.mem_of_superset`, `HasBasis.mem_of_mem` : restate `t ∈ f` in
   terms of a basis;
-
 * `Filter.HasBasis.le_iff`, `Filter.HasBasis.ge_iff`, `Filter.HasBasis.le_basis_iff` : restate
   `l ≤ l'` in terms of bases.
-
 * `Filter.basis_sets` : all sets of a filter form a basis;
-
 * `Filter.HasBasis.inf`, `Filter.HasBasis.inf_principal`, `Filter.HasBasis.prod`,
   `Filter.HasBasis.prod_self`, `Filter.HasBasis.map`, `Filter.HasBasis.comap` : combinators to
   construct filters of `l ⊓ l'`, `l ⊓ 𝓟 t`, `l ×ˢ l'`, `l ×ˢ l`, `l.map f`, `l.comap f`
   respectively;
-
 * `Filter.HasBasis.tendsto_right_iff`, `Filter.HasBasis.tendsto_left_iff`,
   `Filter.HasBasis.tendsto_iff` : restate `Tendsto f l l'` in terms of bases.
 
@@ -65,8 +64,6 @@ of this form. The other two can be emulated using `s = id` or `p = fun _ ↦ Tru
 With this approach sometimes one needs to `simp` the statement provided by the `Filter.HasBasis`
 machinery, e.g., `simp only [true_and_iff]` or `simp only [forall_const]` can help with the case
 `p = fun _ ↦ True`.
-
-## Main statements
 -/
 
 @[expose] public section
@@ -246,7 +243,7 @@ noncomputable def HasBasis.index (h : l.HasBasis p s) (t : Set α) (ht : t ∈ l
   ⟨(h.mem_iff.1 ht).choose, (h.mem_iff.1 ht).choose_spec.1⟩
 
 theorem HasBasis.property_index (h : l.HasBasis p s) (ht : t ∈ l) : p (h.index t ht) :=
-  (h.index t ht).2
+  (h.index t ht).property
 
 theorem HasBasis.set_index_mem (h : l.HasBasis p s) (ht : t ∈ l) : s (h.index t ht) ∈ l :=
   h.mem_of_mem <| h.property_index _

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Fin
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalences between polynomial rings
 
@@ -19,18 +22,18 @@ based on equivalences between the underlying types.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 
-+ `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
+* `s : σ →₀ ℕ`, a function from `σ` to `ℕ` which is zero away from a finite set.
   This will give rise to a monomial in `MvPolynomial σ R` which mathematicians might call `X^s`.
 
-+ `a : R`
+* `a : R`
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `p : MvPolynomial σ R`
+* `p : MvPolynomial σ R`
 
 ## Tags
 
@@ -38,7 +41,6 @@ equivalence, isomorphism, morphism, ring hom, hom
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -59,29 +61,30 @@ variable (R) [CommSemiring R]
 /-- The algebra isomorphism between multivariable polynomials indexed by a type with a unique
 element and polynomials over the ground ring. -/
 @[simps]
-def uniqueAlgEquiv (σ : Type*) [Unique σ] : MvPolynomial σ R ≃ₐ[R] R[X] where
-  toFun := eval₂ Polynomial.C fun _ => Polynomial.X
-  invFun := Polynomial.eval₂ MvPolynomial.C (X default)
-  left_inv := by
-    let f : R[X] →+* MvPolynomial σ R := Polynomial.eval₂RingHom MvPolynomial.C (X default)
-    let g : MvPolynomial σ R →+* R[X] := eval₂Hom Polynomial.C fun _ => Polynomial.X
-    change ∀ p, f.comp g p = p
-    apply is_id
-    · ext a
-      dsimp [f, g]
-      rw [eval₂_C, Polynomial.eval₂_C]
-    · intro i
-      dsimp [f, g]
-      rw [eval₂_X, Polynomial.eval₂_X]
-      rw [← Unique.eq_default i]
-  right_inv p :=
-    Polynomial.induction_on p (fun a => by rw [Polynomial.eval₂_C, MvPolynomial.eval₂_C])
-    (fun p q hp hq => by rw [Polynomial.eval₂_add, MvPolynomial.eval₂_add, hp, hq]) fun p n _ => by
-      rw [Polynomial.eval₂_mul, Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C,
-        eval₂_mul, eval₂_C, eval₂_pow, eval₂_X]
-  map_mul' _ _ := eval₂_mul _ _
-  map_add' _ _ := eval₂_add _ _
-  commutes' _ := eval₂_C _ _ _
+def uniqueAlgEquiv (σ : Type*) [Unique σ] : MvPolynomial σ R ≃ₐ[R] R[X] :=
+  .ofCommutes
+  { toFun := eval₂ Polynomial.C fun _ ↦ Polynomial.X
+    invFun := Polynomial.eval₂ MvPolynomial.C (X default)
+    left_inv := by
+      let f : R[X] →+* MvPolynomial σ R := Polynomial.eval₂RingHom MvPolynomial.C (X default)
+      let g : MvPolynomial σ R →+* R[X] := eval₂Hom Polynomial.C fun _ ↦ Polynomial.X
+      change ∀ p, f.comp g p = p
+      apply is_id
+      · ext a
+        dsimp [f, g]
+        rw [eval₂_C, Polynomial.eval₂_C]
+      · intro i
+        dsimp [f, g]
+        rw [eval₂_X, Polynomial.eval₂_X]
+        rw [← Unique.eq_default i]
+    right_inv p :=
+      Polynomial.induction_on p (fun a ↦ by rw [Polynomial.eval₂_C, MvPolynomial.eval₂_C])
+      (fun p q hp hq ↦ by rw [Polynomial.eval₂_add, MvPolynomial.eval₂_add, hp, hq]) fun p n _ ↦ by
+        rw [Polynomial.eval₂_mul, Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C,
+          eval₂_mul, eval₂_C, eval₂_pow, eval₂_X]
+    map_mul' _ _ := eval₂_mul _ _
+    map_add' _ _ := eval₂_add _ _ }
+  fun _ ↦ eval₂_C _ _ _
 
 theorem uniqueAlgEquiv_monomial [Unique σ] {d : σ →₀ ℕ} {r : R} :
     (MvPolynomial.uniqueAlgEquiv R σ) (MvPolynomial.monomial d r)
@@ -298,7 +301,8 @@ lemma sumRingEquiv_symm_X (s : S₁) : (sumRingEquiv R S₁ S₂).symm (X s) = X
 lemma sumRingEquiv_symm_C_X (s : S₂) : (sumRingEquiv R S₁ S₂).symm (C <| X s) = X (.inr s) := by
   simp [← sumRingEquiv_X_inr]
 
-/-- The function from multivariable polynomials in a sum of two types,
+/--
+The function from multivariable polynomials in a sum of two types,
 to multivariable polynomials in one of the types,
 with coefficients in multivariable polynomials in the other type.
 
@@ -320,7 +324,8 @@ theorem sumToIter_Xl (b : S₁) : sumToIter R S₁ S₂ (X (Sum.inl b)) = X b :=
 theorem sumToIter_Xr (c : S₂) : sumToIter R S₁ S₂ (X (Sum.inr c)) = C (X c) :=
   eval₂_X _ _ (Sum.inr c)
 
-/-- The function from multivariable polynomials in one type,
+/--
+The function from multivariable polynomials in one type,
 with coefficients in multivariable polynomials in another type,
 to multivariable polynomials in the sum of the two types.
 
@@ -470,8 +475,8 @@ theorem optionEquivLeft_coeff_some_coeff_none
     rw [optionEquivLeft_monomial]
     classical
     simp only [Polynomial.coeff_monomial, Finsupp.single_apply, MvPolynomial.coeff_monomial,
-      apply_ite, ite_apply, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
-    by_cases hj : j = n
+      apply_ite, ite_apply, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
+    by_cases hj : n = j
     · simp [hj]
     · rw [ite_eq_right hj]
       simp only [ite_eq_right_iff]
@@ -480,7 +485,7 @@ theorem optionEquivLeft_coeff_some_coeff_none
       simp only [Finsupp.ext_iff, Option.forall, hj_none, true_and]
       simpa only [Finsupp.ext_iff] using! hj_some
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+    simp [hp, hq]
 
 theorem optionEquivLeft_elim_eval (s : S₁ → R) (y : R) (f : MvPolynomial (Option S₁) R) :
     eval (fun x ↦ Option.elim x y s) f =
@@ -510,7 +515,7 @@ lemma support_optionEquivLeft (p : MvPolynomial (Option σ) R) :
     (optionEquivLeft R σ p).support = Finset.image (fun m => m none) p.support := by
   ext i
   simp only [Polynomial.mem_support_iff, ne_eq, MvPolynomial.ext_iff, AddMonoidAlgebra.coeff_zero,
-    Finsupp.zero_apply, not_forall, Finset.mem_image, mem_support_iff,
+    zero_apply, not_forall, Finset.mem_image, mem_support_iff,
     ← optionEquivLeft_coeff_some_coeff_none]
   constructor
   · rintro ⟨m, hm⟩
@@ -644,26 +649,25 @@ theorem finSuccEquiv_X_succ {j : Fin n} : finSuccEquiv R n (X j.succ) = Polynomi
 theorem finSuccEquiv_coeff_coeff (m : Fin n →₀ ℕ) (f : MvPolynomial (Fin (n + 1)) R) (i : ℕ) :
     ((finSuccEquiv R n f).coeff i).coeff m = f.coeff (m.cons i) := by
   induction f using MvPolynomial.induction_on' generalizing i m with
-  | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+  | add p q hp hq => simp [hp, hq]
   | monomial j r =>
     simp only [finSuccEquiv_apply, coe_eval₂Hom, eval₂_monomial, RingHom.coe_comp, Finsupp.prod_pow,
       Polynomial.coeff_C_mul, coeff_C_mul, coeff_monomial, Fin.prod_univ_succ, Fin.cases_zero,
       Fin.cases_succ, ← _root_.map_prod, ← map_pow, Function.comp_apply]
     rw [← mul_boole, mul_comm (Polynomial.X ^ j 0), Polynomial.coeff_C_mul_X_pow]; congr 1
-    obtain rfl | hjmi := eq_or_ne j (m.cons i)
+    obtain rfl | hjmi := eq_or_ne (m.cons i) j
     · simpa only [cons_zero, cons_succ, ite_eq_left rfl, monomial_eq, C_1, one_mul,
         Finsupp.prod_pow] using! coeff_monomial m m (1 : R)
     · simp only [hjmi, ite_false]
       obtain hij | rfl := ne_or_eq i (j 0)
-      · simp only [hij, ite_false, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      · simp [hij]
       simp only [ite_true]
       have hmj : m ≠ j.tail := by
         rintro rfl
         rw [cons_tail] at hjmi
         contradiction
       simpa only [monomial_eq, C_1, one_mul, Finsupp.prod_pow, tail_apply,
-        ite_eq_right hmj.symm] using! coeff_monomial m j.tail (1 : R)
+        ite_eq_right hmj] using! coeff_monomial m j.tail (1 : R)
 
 theorem eval_eq_eval_mv_eval' (s : Fin n → R) (y : R) (f : MvPolynomial (Fin (n + 1)) R) :
     eval (Fin.cons y s : Fin (n + 1) → R) f =
@@ -720,8 +724,8 @@ lemma totalDegree_coeff_finSuccEquiv_add_le (f : MvPolynomial (Fin (n + 1)) R) (
 theorem support_finSuccEquiv (f : MvPolynomial (Fin (n + 1)) R) :
     (finSuccEquiv R n f).support = Finset.image (fun m : Fin (n + 1) →₀ ℕ => m 0) f.support := by
   ext i
-  simp only [Polynomial.mem_support_iff, ne_eq, MvPolynomial.ext_iff, AddMonoidAlgebra.coeff_zero,
-    Finsupp.zero_apply, not_forall, Finset.mem_image, mem_support_iff, finSuccEquiv_coeff_coeff]
+  simp only [Polynomial.mem_support_iff, ne_eq, MvPolynomial.ext_iff, finSuccEquiv_coeff_coeff,
+    AddMonoidAlgebra.coeff_zero, zero_apply, not_forall, Finset.mem_image, mem_support_iff]
   constructor
   · rintro ⟨m, hm⟩
     exact ⟨cons i m, hm, cons_zero _ _⟩

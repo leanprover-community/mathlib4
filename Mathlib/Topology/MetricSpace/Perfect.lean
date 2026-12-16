@@ -5,11 +5,14 @@ Authors: Felix Weilacher
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.CantorScheme
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Perfect
 
+import Mathlib.Topology.MetricSpace.CantorScheme
 import Mathlib.Topology.Metrizable.Real
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Perfect Sets
@@ -24,7 +27,7 @@ including a version of the Cantor-Bendixson Theorem.
 
 ## References
 
-* [kechris1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 

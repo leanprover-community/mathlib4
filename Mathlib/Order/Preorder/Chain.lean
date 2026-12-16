@@ -12,6 +12,9 @@ public import Mathlib.Data.Set.Pairwise.Basic
 public import Mathlib.Order.Directed
 public import Mathlib.Order.Hom.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chains and flags
 
@@ -38,7 +41,6 @@ open Set Set.Notation
 variable {α β F : Type*}
 
 /-! ### Chains -/
-
 
 section Chain
 
@@ -222,7 +224,7 @@ def IsChain.linearOrder [Preorder α] [DecidableLE α] {s : Set α} (hs : IsChai
       Subtype.ext <| not_not.mp (hs ha hb · |>.elim hba.not_gt hab.not_gt)
   le_total :=
     fun ⟨a, ha⟩ ⟨b, hb⟩ ↦ eq_or_ne a b |>.elim (by simp [·]) (hs ha hb · |>.imp (·.le) (·.le))
-  toDecidableLE x y := inferInstanceAs (Decidable (x.1 ≤ y.1))
+  toDecidableLE x y := inferInstanceAs (Decidable (x.val ≤ y.val))
 
 lemma IsChain.le_of_not_gt [Preorder α] (hs : IsChain (· ≤ ·) s)
     {x y : α} (hx : x ∈ s) (hy : y ∈ s) (h : ¬ x < y) : y ≤ x := by
@@ -317,7 +319,6 @@ theorem List.IsChain.isChain_setOfPred_mem [IsTrans α r] {l : List α} (h : l.I
 end Chain
 
 /-! ### Flags -/
-
 
 /-- The type of flags, aka maximal chains, of an order. -/
 structure Flag (α : Type*) [LE α] where
@@ -421,7 +422,7 @@ theorem chain_lt (s : Flag α) : IsChain (· < ·) (s : Set α) := s.chain_le.lt
 
 instance [DecidableLE α] [DecidableLT α] [DecidableEq α] (s : Flag α) : LinearOrder s :=
   { Subtype.partialOrder _ with
-    le_total := fun a b => s.le_or_le a.2 b.2
+    le_total := fun a b => s.le_or_le a.property b.property
     toDecidableLE := Subtype.decidableLE
     toDecidableLT := Subtype.decidableLT
     toDecidableEq := Subtype.instDecidableEq }

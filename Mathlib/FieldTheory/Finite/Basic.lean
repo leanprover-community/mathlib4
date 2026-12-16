@@ -30,7 +30,7 @@ cyclic group, as well as the fact that every finite integral domain is a field
 
 1. `Fintype.card_units`: The unit group of a finite field has cardinality `q - 1`.
 2. `sum_pow_units`: The sum of `x^i`, where `x` ranges over the units of `K`, is
-  - `q-1` if `q-1 ∣ i`
+  - `-1` if `q-1 ∣ i`
   - `0`   otherwise
 3. `FiniteField.card`: The cardinality `q` is a power of the characteristic of `K`.
   See `FiniteField.card'` for a variant.
@@ -48,7 +48,6 @@ diamonds, as `Fintype` carries data.
 -/
 
 @[expose] public section
-
 
 variable {K : Type*} {R : Type*}
 
@@ -271,6 +270,7 @@ lemma isPrimePow_card : IsPrimePow (Fintype.card K) := by
   obtain ⟨p, _, n, hp, hn⟩ := card' K
   exact ⟨p, n, Nat.prime_iff.mp hp, n.prop, hn.symm⟩
 
+@[deprecated Nat.cast_card_eq_zero +typeChanged (since := "2026-12-02")]
 theorem cast_card_eq_zero : (q : K) = 0 := by
   simp
 
@@ -286,7 +286,7 @@ theorem forall_pow_eq_one_iff (i : ℕ) : (∀ x : Kˣ, x ^ i = 1) ↔ q - 1 ∣
     rw [← pow_mul, mul_comm, pow_mul, h, one_pow]
 
 /-- The sum of `x ^ i` as `x` ranges over the units of a finite field of cardinality `q`
-is equal to `0` unless `(q - 1) ∣ i`, in which case the sum is `q - 1`. -/
+is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
 theorem sum_pow_units [DecidableEq K] (i : ℕ) :
     (∑ x : Kˣ, (x ^ i : K)) = if q - 1 ∣ i then -1 else 0 := by
   let φ : Kˣ →* K :=
@@ -301,28 +301,34 @@ theorem sum_pow_units [DecidableEq K] (i : ℕ) :
           split_ifs; swap
           · exact Nat.cast_zero
           · rw [Fintype.card_units, Nat.cast_sub,
-              cast_card_eq_zero, Nat.cast_one, zero_sub]
+              Nat.cast_card_eq_zero K, Nat.cast_one, zero_sub]
             show 1 ≤ q; exact Fintype.card_pos_iff.mpr ⟨0⟩
         rw [← forall_pow_eq_one_iff, DFunLike.ext_iff]
         apply forall_congr'; intro x; simp [φ, Units.ext_iff]
 
-/-- The sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
-is equal to `0` if `i < q - 1`. -/
-theorem sum_pow_lt_card_sub_one (i : ℕ) (h : i < q - 1) : ∑ x : K, x ^ i = 0 := by
-  by_cases hi : i = 0
-  · simp only [hi, nsmul_one, sum_const, pow_zero, card_univ, cast_card_eq_zero]
+/-- For `i ≠ 0`, the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
+is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
+theorem sum_pow_of_ne_zero (i : ℕ) (hi : i ≠ 0) :
+    ∑ x : K, x ^ i = if q - 1 ∣ i then -1 else 0 := by
   classical
-    have hiq : ¬q - 1 ∣ i := by contrapose! h; exact Nat.le_of_dvd (Nat.pos_of_ne_zero hi) h
-    let φ : Kˣ ↪ K := ⟨fun x ↦ x, Units.val_injective⟩
-    have : univ.map φ = univ \ {0} := by
-      ext x
-      simpa only [mem_map, mem_univ, Function.Embedding.coeFn_mk, true_and, mem_sdiff,
-        mem_singleton, φ] using! isUnit_iff_ne_zero
-    calc
-      ∑ x : K, x ^ i = ∑ x ∈ univ \ {(0 : K)}, x ^ i := by
-        rw [← sum_sdiff ({0} : Finset K).subset_univ, sum_singleton, zero_pow hi, add_zero]
-      _ = ∑ x : Kˣ, (x ^ i : K) := by simp [φ, ← this, univ.sum_map φ]
-      _ = 0 := by rw [sum_pow_units K i, ite_eq_right]; exact hiq
+  rw [Fintype.sum_eq_sum_compl_add 0, zero_pow hi, add_zero, Fintype.sum_compl_zero, sum_pow_units]
+
+/-- If `i < q - 1`, then the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
+is equal to `0`. -/
+theorem sum_pow_lt_card_sub_one (i : ℕ) (h : i < q - 1) : ∑ x : K, x ^ i = 0 := by
+  obtain rfl | hi := eq_or_ne i 0
+  · simp
+  simp [sum_pow_of_ne_zero K _ hi, Nat.not_dvd_of_pos_of_lt (by lia) h]
+
+/-- The sum of `x` as `x` ranges over a finite field of cardinality `q`
+is equal to `1` if `q = 2`, and to `0` otherwise. -/
+theorem sum_univ_id_eq_ite :
+    ∑ x : K, x = if q = 2 then 1 else 0 := by
+  rw [show ∑ x : K, x = ∑ x : K, x ^ 1 by simp, sum_pow_of_ne_zero K 1 one_ne_zero]
+  simp only [Nat.dvd_one, Nat.pred_eq_succ_iff, zero_add]
+  split_ifs with hq
+  · rw [neg_eq_iff_add_eq_zero, one_add_one_eq_two, ← Nat.cast_ofNat, ← hq, Nat.cast_card_eq_zero K]
+  · rfl
 
 section frobenius
 
@@ -394,14 +400,15 @@ theorem orderOf_frobeniusAlgEquivOfAlgebraic :
   simpa [orderOf_eq_iff Module.finrank_pos, DFunLike.ext_iff] using! orderOf_frobeniusAlgHom K L
 
 theorem bijective_frobeniusAlgHom_pow :
-    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgHom K L ^ n.1 :=
+    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgHom K L ^ n.val :=
   let e := (finCongr <| orderOf_frobeniusAlgHom K L).symm.trans <|
     finEquivPowers (orderOf_pos_iff.mp <| orderOf_frobeniusAlgHom K L ▸ Module.finrank_pos)
   (Subtype.val_injective.comp e.injective).bijective_of_nat_card_le
     ((card_algHom_le_finrank K L L).trans_eq <| by simp)
 
 theorem bijective_frobeniusAlgEquivOfAlgebraic_pow :
-    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgEquivOfAlgebraic K L ^ n.1 :=
+    Function.Bijective fun n : Fin (Module.finrank K L) ↦
+      frobeniusAlgEquivOfAlgebraic K L ^ n.val :=
   ((Algebra.IsAlgebraic.algEquivEquivAlgHom K L).bijective.of_comp_iff' _).mp <| by
     simpa only [Function.comp_def, map_pow] using! bijective_frobeniusAlgHom_pow K L
 
@@ -462,9 +469,6 @@ theorem Polynomial.expand_card (f : K[X]) : expand K q f = f ^ q := by
   dsimp at hn
   rw [hn, ← map_iterateFrobenius_expand, iterateFrobenius_eq_pow,
     frobenius_pow hn, RingHom.one_def, map_id]
-
-@[deprecated (since := "2026-05-11")]
-alias expand_card := Polynomial.expand_card
 
 end FiniteField
 
@@ -756,7 +760,7 @@ theorem Polynomial.roots_X_pow_char_sub_X :
   have := Subfield.fintypeBot F p
   have : (univ : Finset (⊥ : Subfield F)).image Subtype.val = primeSubfieldFinset F p := by
     ext; simp
-  simpa [Subfield.roots_X_pow_char_sub_X_bot, ← image_val_of_injOn Set.injOn_subtype_val, this]
+  simpa [Subfield.roots_X_pow_char_sub_X_bot, ← image_val_of_injOn Set.injOn_subtypeVal, this]
     using (splits_X_pow_char_sub_X (⊥ : Subfield F) p).roots_map (⊥ : Subfield F).subtype
 
 @[deprecated Polynomial.splits_X_pow_char_sub_X +typeChanged (since := "2026-11-15")]

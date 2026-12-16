@@ -11,20 +11,23 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separated morphisms
 
 A morphism of schemes is separated if its diagonal morphism is a closed immersion.
 
 ## Main definitions
-- `AlgebraicGeometry.IsSeparated`: The class of separated morphisms.
-- `AlgebraicGeometry.Scheme.IsSeparated`: The class of separated schemes.
-- `AlgebraicGeometry.IsSeparated.hasAffineProperty`:
+
+* `AlgebraicGeometry.IsSeparated`: The class of separated morphisms.
+* `AlgebraicGeometry.Scheme.IsSeparated`: The class of separated schemes.
+* `AlgebraicGeometry.IsSeparated.hasAffineProperty`:
   A morphism is separated iff the preimage of affine opens are separated schemes.
 -/
 
 public section
-
 
 noncomputable section
 
@@ -118,7 +121,7 @@ lemma of_isAffineHom [h : IsAffineHom f] : IsSeparated f := by
       (iSup_affineOpens_eq_top Y)]
     intro U
     have H : IsAffineHom (f ∣_ U) := IsZariskiLocalAtTarget.restrict h U
-    exact this _ U.2
+    exact this _ U.property
   have : IsAffine X := HasAffineProperty.iff_of_isAffine.mp h
   rw [MorphismProperty.arrow_mk_iso_iff @IsSeparated (arrowIsoSpecΓOfIsAffine f)]
   infer_instance

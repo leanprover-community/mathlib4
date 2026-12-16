@@ -11,6 +11,9 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of nilpotent elements
 

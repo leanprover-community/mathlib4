@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Spectrum.Prime.Polynomial
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Data.DFinsupp.WellFounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chevalley's theorem with complexity bound
 
@@ -24,9 +27,9 @@ Constructible sets in the prime spectrum of `R[X]` are made of closed sets in th
 (using unions, intersections, and complements), which are themselves made from a family of
 polynomials.
 
-We say a closed set *has complexity at most `M`* if it can be written as the zero locus of a family
-of at most `M` polynomials each of degree at most `M`. We say a constructible set *has complexity
-at most `M`* if it can be written as `(C₁ ∪ ... ∪ Cₖ) \ D` where `k ≤ M`, `C₁, ..., Cₖ` are closed
+We say a closed set _has complexity at most `M`_ if it can be written as the zero locus of a family
+of at most `M` polynomials each of degree at most `M`. We say a constructible set _has complexity
+at most `M`_ if it can be written as `(C₁ ∪ ... ∪ Cₖ) \ D` where `k ≤ M`, `C₁, ..., Cₖ` are closed
 sets of complexity at most `M` and `D` is a closed set.
 
 This file proves a complexity-aware version of Chevalley's theorem, namely that a constructible set
@@ -46,7 +49,7 @@ Secondly, we prove the result in the case of `C : R → R[X₁, ..., Xₘ]` by c
 with itself `m` times. See the (private) lemma `chevalley_mvPolynomialC`.
 
 Note that, if composing the first result for `C : R → R[X₁]` and `C : R[X₁] → R[X₁, X₂]` naïvely,
-the second map `C : R[X₁] → R[X₁, X₂]` won't *see* the `X₁`-degree of the polynomials used to
+the second map `C : R[X₁] → R[X₁, X₂]` won't _see_ the `X₁`-degree of the polynomials used to
 describe the constructible set in `Spec R[X₁]`. One therefore needs to track a subgroup of the ring
 which all coefficients of all used polynomials lie in.
 
@@ -94,11 +97,13 @@ namespace InductionObj
 private instance : CoeFun (InductionObj R n) (fun _ ↦ Fin n → R[X]) := ⟨InductionObj.val⟩
 
 variable (R₀) in
-/-- A subgroup containing all coefficients of all polynomials of a given induction object for
+/--
+A subgroup containing all coefficients of all polynomials of a given induction object for
 Chevalley's theorem with complexity.
 
 Note that we force `1` to lie in that subgroup so that `fun n ↦ e.coeffSubmodule ^ n` is
-increasing. -/
+increasing.
+-/
 private def coeffSubmodule (e : InductionObj R n) : Submodule R₀ R :=
   .span R₀ ({1} ∪ ⋃ i, coeff(e i))
 
@@ -502,9 +507,9 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
                   (Set.subset_union_right.trans Submodule.subset_span)
           rw [Nat.one_le_iff_ne_zero, ← Nat.pos_iff_ne_zero, InductionObj.degBound]
           refine Fintype.sum_pos (Pi.lt_def.mpr ⟨by positivity, i, by simp [hi']⟩)
-        refine (pow_le_pow_left' hij _).trans ?_
-        rw [← pow_mul]
-        apply pow_le_pow_right' c.one_le_coeffSubmodule
+        grw [hij, ← pow_mul]
+        gcongr
+        · exact c.one_le_coeffSubmodule
         have deg_bound₂ : c'.degBound < c.degBound := by
           dsimp [InductionObj.degBound, c']
           apply Finset.sum_lt_sum ?_ ⟨j, Finset.mem_univ _, ?_⟩
@@ -526,7 +531,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
       simp only [Submodule.span_le, Set.union_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe,
         Set.iUnion_subset_iff, Set.range_subset_iff, c']
       constructor
-      · apply one_le_pow_of_one_le' c.one_le_coeffSubmodule
+      · grw [← c.one_le_coeffSubmodule, one_pow]
         rw [Submodule.one_eq_span]
         exact Submodule.subset_span rfl
       · intro l m
@@ -571,7 +576,7 @@ lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM :
     gcongr
     · simpa [Submodule.one_eq_span]
     · refine Submodule.span_le.mpr ?_
-      simp [Set.subset_def, hM, forall_comm (α := R), hS y hy]
+      simp [Set.subset_def, hM, hS y hy]
     · delta powBound
       by_cases h : S.degBound = 0
       · have : degBound ⟨y.g⟩ = 0 := by nlinarith
@@ -736,10 +741,10 @@ lemma chevalley_mvPolynomialC
         (degreesLE R (Fin n) (N • B)).restrictScalars ℤ := by
     refine mem_of_le_of_mem ?_ ((hT₂ C hCT).2 a)
     refine pow_inf_le.trans (inf_le_inf ?_ ?_)
-    · refine (pow_le_pow_right' ?_ (Nat.pow_self_mono hS')).trans le_coeffsIn_pow
+    · refine (pow_le_pow_right ?_ (Nat.pow_self_mono hS')).trans le_coeffsIn_pow
       simpa [MvPolynomial.coeff_one, apply_ite] using hM
     · rw [degreesLE_nsmul, Submodule.restrictScalars_pow Nat.pow_self_pos.ne']
-      refine pow_le_pow_right' ?_ (Nat.pow_self_mono hS')
+      refine pow_le_pow_right ?_ (Nat.pow_self_mono hS')
       simp
   have h1M : 1 ≤ M := Submodule.one_le.mpr hM
   obtain ⟨U, hU₁, hU₂⟩ := IH (M := M ^ N)
@@ -759,7 +764,7 @@ lemma chevalley_mvPolynomialC
       rw [Multiset.count_map_eq_count' _ _ Fin.val_injective]
       simp [B]
   refine ⟨U, ?_, fun C hCU ↦ ⟨(hU₂ C hCU).1.trans ?_,
-    fun i ↦ pow_le_pow_right' h1M ?_ <| (hU₂ C hCU).2 i⟩⟩
+    fun i ↦ pow_le_pow_right h1M ?_ <| (hU₂ C hCU).2 i⟩⟩
   · unfold S' at hT₁
     rw [← hU₁, ← hT₁, ← Set.image_comp, ← comap_comp,
       ConstructibleSetData.toSet_map]
@@ -880,7 +885,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
       · intro i
         obtain j | j := j
         · simp [σ, MvPolynomial.coeff_map, degrees_C]
-        · simp only [MvPolynomial.algebraMap_eq, Sum.elim_inr, MvPolynomial.coeff_sub,
+        · simp only [MvPolynomial.algebraMap_eq, Sum.elim_inr, AddMonoidAlgebra.coeff_sub_apply,
             MvPolynomial.coeff_C, MvPolynomial.coeff_map, σ]
           refine degrees_sub_le.trans ?_
           simp only [degrees_C, apply_ite, degrees_zero,

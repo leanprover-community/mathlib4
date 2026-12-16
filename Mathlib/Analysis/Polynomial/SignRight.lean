@@ -5,9 +5,13 @@ Authors: Tomaz Mascarenhas, Pedro Saccomani, Sarah Pereira
 -/
 module
 
-public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Instances.Sign
+
+import Mathlib.Basic.Sign.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The sign of a polynomial immediately to the right of a point
@@ -37,7 +41,6 @@ sign of a Sturm sequence changes across a root.
   `p.eval x`.
 * `Polynomial.signRight_of_eval_eq_zero`: at a root of `p`, `signRight x p` is `signRight x` of the
   derivative of `p`.
-
 -/
 
 open Polynomial Set Filter SignType Topology

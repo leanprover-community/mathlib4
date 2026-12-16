@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sheaves.Presheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves
 
@@ -26,7 +29,6 @@ presheaves, and the fully faithful functor `Sheaf.forget : TopCat.Sheaf C X ⥤ 
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -155,7 +157,7 @@ lemma Presheaf.IsSheaf.section_ext {X : TopCat.{u}}
     s = t := by
   have := (isSheaf_iff_isSheaf_of_type _ _).mp
     ((Presheaf.isSheaf_iff_isSheaf_forget (C := Opens X) (A' := A) _ F (forget _)).mp hF)
-  choose V hV hxV H using fun x : U.unop ↦ hst x.1 x.2
+  choose V hV hxV H using fun x : U.unop ↦ hst x.val x.property
   refine (this.isSheafFor (.ofArrows V fun x ↦ homOfLE (hV x)) ?_).isSeparatedFor.ext ?_
   · exact fun x hx ↦ ⟨V ⟨x, hx⟩, homOfLE (hV _), Sieve.ofArrows_mk _ _ _, hxV _⟩
   · rintro _ _ ⟨x⟩; exact H x

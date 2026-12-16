@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The quadratic form on a tensor product
 
@@ -41,10 +44,12 @@ variable [Invertible (2 : R)]
 namespace QuadraticMap
 
 variable (R A) in
-/-- The tensor product of two quadratic maps injects into quadratic maps on tensor products.
+/--
+The tensor product of two quadratic maps injects into quadratic maps on tensor products.
 
 Note this is heterobasic; the quadratic map on the left can take values in a module over a larger
-ring than the one on the right. -/
+ring than the one on the right.
+-/
 def tensorDistrib :
     QuadraticMap A M₁ N₁ ⊗[R] QuadraticMap R M₂ N₂ →ₗ[A] QuadraticMap A (M₁ ⊗[R] M₂) (N₁ ⊗[R] N₂) :=
   letI : Invertible (2 : A) := (Invertible.map (algebraMap R A) 2).copy 2 (map_ofNat _ _).symm
@@ -61,7 +66,7 @@ def tensorDistrib :
 theorem tensorDistrib_tmul (Q₁ : QuadraticMap A M₁ N₁) (Q₂ : QuadraticMap R M₂ N₂) (m₁ : M₁)
     (m₂ : M₂) : tensorDistrib R A (Q₁ ⊗ₜ Q₂) (m₁ ⊗ₜ m₂) = Q₁ m₁ ⊗ₜ Q₂ m₂ :=
   letI : Invertible (2 : A) := (Invertible.map (algebraMap R A) 2).copy 2 (map_ofNat _ _).symm
-  (BilinMap.tensorDistrib_tmul _ _ _ _ _ _).trans <| congr_arg₂ _
+  (BilinMap.tensorDistrib_tmul ..).trans <| congr_arg₂ _
     (associated_eq_self_apply _ _ _) (associated_eq_self_apply _ _ _)
 
 /-- The tensor product of two quadratic maps, a shorthand for dot notation. -/
@@ -85,10 +90,12 @@ end QuadraticMap
 namespace QuadraticForm
 
 variable (R A) in
-/-- The tensor product of two quadratic forms injects into quadratic forms on tensor products.
+/--
+The tensor product of two quadratic forms injects into quadratic forms on tensor products.
 
 Note this is heterobasic; the quadratic form on the left can take values in a larger ring than
-the one on the right. -/
+the one on the right.
+-/
 def tensorDistrib :
     QuadraticForm A M₁ ⊗[R] QuadraticForm R M₂ →ₗ[A] QuadraticForm A (M₁ ⊗[R] M₂) :=
   (AlgebraTensorModule.rid R A A).congrQuadraticMap.toLinearMap ∘ₗ QuadraticMap.tensorDistrib R A
@@ -99,7 +106,7 @@ def tensorDistrib :
 theorem tensorDistrib_tmul (Q₁ : QuadraticForm A M₁) (Q₂ : QuadraticForm R M₂) (m₁ : M₁) (m₂ : M₂) :
     tensorDistrib R A (Q₁ ⊗ₜ Q₂) (m₁ ⊗ₜ m₂) = Q₂ m₂ • Q₁ m₁ :=
   letI : Invertible (2 : A) := (Invertible.map (algebraMap R A) 2).copy 2 (map_ofNat _ _).symm
-  (LinearMap.BilinForm.tensorDistrib_tmul _ _ _ _ _ _ _ _).trans <| congr_arg₂ _
+  (LinearMap.BilinForm.tensorDistrib_tmul ..).trans <| congr_arg₂ _
     (associated_eq_self_apply _ _ _) (associated_eq_self_apply _ _ _)
 
 /-- The tensor product of two quadratic forms, a shorthand for dot notation. -/
@@ -110,7 +117,8 @@ protected abbrev tmul (Q₁ : QuadraticForm A M₁) (Q₂ : QuadraticForm R M₂
 theorem associated_tmul [Invertible (2 : A)] (Q₁ : QuadraticForm A M₁) (Q₂ : QuadraticForm R M₂) :
     (Q₁.tmul Q₂).associated = BilinForm.tmul Q₁.associated Q₂.associated := by
   rw [BilinForm.tmul, BilinForm.tensorDistrib, LinearMap.comp_apply, ← BilinMap.tmul,
-    ← QuadraticMap.associated_tmul Q₁ Q₂, LinearEquiv.coe_coe, LinearEquiv.congrRight₂_apply]
+    ← QuadraticMap.associated_tmul Q₁ Q₂, LinearEquiv.coe_toLinearMap,
+    LinearEquiv.congrRight₂_apply]
   ext : 6
   simp [associated_apply]
   rfl
@@ -149,11 +157,13 @@ end QuadraticForm
 end InvertibleTwo
 
 set_option backward.defeqAttrib.useBackward true in
-/-- If two quadratic maps from `A ⊗[R] M₂` agree on elements of the form `1 ⊗ m`, they are equal.
+/--
+If two quadratic maps from `A ⊗[R] M₂` agree on elements of the form `1 ⊗ m`, they are equal.
 
 In other words, if a base change exists for a quadratic map, it is unique.
 
-Note that unlike `QuadraticForm.baseChange`, this does not need `Invertible (2 : R)`. -/
+Note that unlike `QuadraticForm.baseChange`, this does not need `Invertible (2 : R)`.
+-/
 @[ext]
 theorem baseChange_ext ⦃Q₁ Q₂ : QuadraticMap A (A ⊗[R] M₂) N₁⦄
     (h : ∀ m, Q₁ (1 ⊗ₜ m) = Q₂ (1 ⊗ₜ m)) :

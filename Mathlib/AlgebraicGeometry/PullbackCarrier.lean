@@ -5,8 +5,12 @@ Authors: Qi Ge, Christian Merten, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Category.Ring.LinearAlgebra
 public import Mathlib.AlgebraicGeometry.ResidueField
+
+import Mathlib.Algebra.Category.Ring.LinearAlgebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Underlying topological space of fibre product of schemes
@@ -16,10 +20,10 @@ topological space of `pullback f g`, i.e. the fiber product `X ×[S] Y`.
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
+* `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
   of `X ×[S] Y` and pairs `(z, p)` of triples `z = (x, y, s)` with `f x = s = g y` and
   prime ideals `q` of `κ(x) ⊗[κ(s)] κ(y)`.
-- `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
+* `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
   `f x = s = g y`, there exists `z : X ×[S] Y` lying above `x` and `y`.
 
 We also give the ranges of `pullback.fst`, `pullback.snd` and `pullback.map`.
@@ -386,7 +390,8 @@ lemma pullbackComparison_forget_surjective {X Y S : Scheme.{u}} (f : X ⟶ S) (g
     Function.Surjective (pullbackComparison forget f g) := by
   refine .of_comp_left (fun x ↦ ?_) <|
     injective_of_mono (Types.pullbackIsoPullback (forget.map f) (forget.map g)).hom
-  obtain ⟨z, h1, h2⟩ := Pullback.exists_preimage_pullback (f := f) (g := g) x.1.1 x.1.2 x.2
+  obtain ⟨z, h1, h2⟩ :=
+    Pullback.exists_preimage_pullback (f := f) (g := g) x.val.1 x.val.2 x.property
   use z
   ext
   · simp only [Function.comp_apply, Types.pullbackIsoPullback_hom_fst]

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SuccPred.Archimedean
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Successor and predecessor limits
 
@@ -27,7 +30,7 @@ namespace Order
 
 open Function Set OrderDual
 
-/-! ### Successor and predecessor limits -/
+/-! ## Successor and predecessor limits -/
 
 section LT
 
@@ -70,12 +73,14 @@ section Preorder
 
 variable [Preorder α]
 
-/-- A successor limit is a value that isn't minimal and doesn't cover any other.
+/--
+A successor limit is a value that isn't minimal and doesn't cover any other.
 
 It's so named because in a successor order, a successor limit can't be the successor of anything
 smaller.
 
-Use `IsSuccPrelimit` if you want to include the case of a minimal element. -/
+Use `IsSuccPrelimit` if you want to include the case of a minimal element.
+-/
 @[mk_iff]
 structure IsSuccLimit (a : α) : Prop where
   /-- Successor limits aren't minimal. -/
@@ -83,12 +88,14 @@ structure IsSuccLimit (a : α) : Prop where
   /-- Successor limits don't cover any other elements. -/
   protected isSuccPrelimit : IsSuccPrelimit a
 
-/-- A predecessor limit is a value that isn't maximal and isn't covered by any other.
+/--
+A predecessor limit is a value that isn't maximal and isn't covered by any other.
 
 It's so named because in a predecessor order, a predecessor limit can't be the predecessor of
 anything larger.
 
-Use `IsPredPrelimit` if you want to include the case of a maximal element. -/
+Use `IsPredPrelimit` if you want to include the case of a maximal element.
+-/
 @[mk_iff, to_dual existing]
 structure IsPredLimit (a : α) : Prop where
   /-- Predecessor limits aren't maximal. -/
@@ -189,9 +196,9 @@ theorem IsSuccLimit.ne_zero [Zero α] [IsBotZeroClass α] (h : IsSuccLimit a) : 
 
 @[to_dual]
 theorem IsSuccPrelimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
-    (ha : IsSuccPrelimit a) : IsSuccPrelimit a.1 := by
+    (ha : IsSuccPrelimit a) : IsSuccPrelimit a.val := by
   intro b hb
-  have := ha ⟨b, hs hb.le a.2⟩
+  have := ha ⟨b, hs hb.le a.property⟩
   rw [not_covBy_iff] at this
   · obtain ⟨c, hc, hc'⟩ := this
     exact hb.2 hc hc'
@@ -199,7 +206,7 @@ theorem IsSuccPrelimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
 
 @[to_dual]
 theorem IsSuccLimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
-    (ha : IsSuccLimit a) : IsSuccLimit a.1 := by
+    (ha : IsSuccLimit a) : IsSuccLimit a.val := by
   refine ⟨?_, ha.isSuccPrelimit.subtypeVal hs⟩
   have := ha.not_isMin
   rw [not_isMin_iff] at ⊢ this
@@ -541,7 +548,7 @@ end LinearOrder
 
 end Order
 
-/-! ### Induction principles -/
+/-! ## Induction principles -/
 
 variable {motive : α → Sort*}
 

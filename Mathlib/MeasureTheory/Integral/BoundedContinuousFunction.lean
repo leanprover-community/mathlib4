@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integration of bounded continuous functions
 
@@ -29,20 +32,22 @@ section NNRealValued
 
 variable {X : Type*} [TopologicalSpace X]
 
-lemma apply_le_nndist_zero (f : X →ᵇ ℝ≥0) (x : X) :
-    f x ≤ nndist 0 f := by
-  convert nndist_coe_le_nndist x
-  simp only [FunLike.coe_zero, Pi.zero_apply, NNReal.nndist_zero_eq_val]
+lemma apply_le_nnDist_zero (f : X →ᵇ ℝ≥0) (x : X) :
+    f x ≤ nnDist 0 f := by
+  convert nnDist_coe_le_nnDist x
+  simp only [FunLike.coe_zero, Pi.zero_apply, NNReal.nnDist_zero_eq_val]
+
+@[deprecated (since := "2026-11-07")] alias apply_le_nndist_zero := apply_le_nnDist_zero
 
 lemma apply_le_edist_zero (f : X →ᵇ ℝ≥0) (x : X) :
     f x ≤ edist 0 f := by
-  simpa [← ENNReal.coe_le_coe] using f.apply_le_nndist_zero x
+  simpa [← ENNReal.coe_le_coe] using f.apply_le_nnDist_zero x
 
 variable [MeasurableSpace X]
 
 lemma lintegral_le_edist_mul (f : X →ᵇ ℝ≥0) (μ : Measure X) :
     (∫⁻ x, f x ∂μ) ≤ edist 0 f * (μ Set.univ) :=
-  le_trans (lintegral_mono (fun x ↦ ENNReal.coe_le_coe.mpr (f.apply_le_nndist_zero x))) (by simp)
+  le_trans (lintegral_mono (fun x ↦ ENNReal.coe_le_coe.mpr (f.apply_le_nnDist_zero x))) (by simp)
 
 theorem measurable_coe_ennreal_comp [OpensMeasurableSpace X] (f : X →ᵇ ℝ≥0) :
     Measurable fun x ↦ (f x : ℝ≥0∞) :=
@@ -52,7 +57,7 @@ variable (μ : Measure X) [IsFiniteMeasure μ]
 
 theorem lintegral_lt_top_of_nnreal (f : X →ᵇ ℝ≥0) : ∫⁻ x, f x ∂μ < ∞ := by
   apply IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal
-  refine ⟨nndist f 0, fun x ↦ ?_⟩
+  refine ⟨nnDist f 0, fun x ↦ ?_⟩
   have key := BoundedContinuousFunction.NNReal.upper_bound f x
   rwa [ENNReal.coe_le_coe]
 
@@ -95,12 +100,12 @@ lemma lintegral_nnNorm_le (f : X →ᵇ E) :
 
 @[deprecated (since := "2026-10-31")] alias lintegral_nnnorm_le := lintegral_nnNorm_le
 
-variable [OpensMeasurableSpace X] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
+variable [OpensMeasurableSpace X] [SecondCountableTopologyEither X E]
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 lemma integrable [IsFiniteMeasure μ] (f : X →ᵇ E) :
     Integrable f μ := by
-  refine ⟨f.continuous.measurable.aestronglyMeasurable, (hasFiniteIntegral_def _ _).mp ?_⟩
+  refine ⟨f.continuous.aestronglyMeasurable, (hasFiniteIntegral_def _ _).mp ?_⟩
   calc  ∫⁻ x, ‖f x‖₊ ∂μ
     _ ≤ ‖f‖₊ * (μ Set.univ) := f.lintegral_nnNorm_le μ
     _ < ∞                   := by finiteness
@@ -115,7 +120,7 @@ lemma norm_integral_le_mul_norm [IsFiniteMeasure μ] (f : X →ᵇ E) :
     _ ≤ ∫ _, ‖f‖ ∂μ := ?_
     _ = μ.real Set.univ • ‖f‖ := by rw [integral_const]
   apply integral_mono _ (integrable_const ‖f‖) (fun x ↦ f.norm_coe_le_norm x) -- NOTE: `gcongr`?
-  exact (integrable_norm_iff f.continuous.measurable.aestronglyMeasurable).mpr (f.integrable μ)
+  exact (integrable_norm_iff f.continuous.aestronglyMeasurable).mpr (f.integrable μ)
 
 lemma norm_integral_le_norm [IsProbabilityMeasure μ] (f : X →ᵇ E) :
     ‖∫ x, f x ∂μ‖ ≤ ‖f‖ := by

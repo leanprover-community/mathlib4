@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.Transfer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Schur-Zassenhaus Theorem
 
@@ -14,16 +17,15 @@ In this file we prove the Schur-Zassenhaus theorem.
 
 ## Main results
 
-- `Subgroup.exists_right_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_right_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (right) complement of `H`.
-- `Subgroup.exists_left_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
+* `Subgroup.exists_left_complement'_of_coprime`: The **Schur-Zassenhaus** theorem:
   If `H : Subgroup G` is normal and has order coprime to its index,
   then there exists a subgroup `K` which is a (left) complement of `H`.
 -/
 
 @[expose] public section
-
 
 namespace Subgroup
 
@@ -74,10 +76,10 @@ noncomputable instance : MulAction G H.QuotientDiff where
           rwa [smul_diff_smul', coe_mk, coe_one, mul_eq_one_iff_eq_inv, mul_eq_left, ←
             coe_one, ← Subtype.ext_iff])
   mul_smul g₁ g₂ q :=
-    Quotient.inductionOn' q fun T =>
+    Quotient.inductionOn q fun T =>
       congr(Quotient.mk'' $(by rw [mul_inv_rev]; exact mul_smul (op g₁⁻¹) (op g₂⁻¹) T))
   one_smul q :=
-    Quotient.inductionOn' q fun T =>
+    Quotient.inductionOn q fun T =>
       congr(Quotient.mk'' $(by rw [inv_one]; apply one_smul Gᵐᵒᵖ T))
 
 theorem smul_diff' (h : H) :
@@ -89,11 +91,11 @@ theorem smul_diff' (h : H) :
   simp_rw [Subtype.ext_iff, MonoidHom.id_apply, coe_mul, mul_assoc, mul_right_inj]
   rw [smul_apply_eq_smul_apply_inv_smul, smul_eq_mul_unop, MulOpposite.unop_op, mul_left_inj,
     ← Subtype.ext_iff, Equiv.apply_eq_iff_eq, inv_smul_eq_iff]
-  exact left_eq_mul.mpr ((QuotientGroup.eq_one_iff _).mpr h.2)
+  exact left_eq_mul.mpr ((QuotientGroup.eq_one_iff _).mpr h.property)
 
 theorem eq_one_of_smul_eq_one (hH : Nat.Coprime (Nat.card H) H.index) (α : H.QuotientDiff)
     (h : H) : h • α = α → h = 1 :=
-  Quotient.inductionOn' α fun α hα =>
+  Quotient.inductionOn α fun α hα =>
     (powCoprime hH).injective <|
       calc
         h ^ H.index = diff (MonoidHom.id H) (op ((h⁻¹ : H) : G) • α) α := by
@@ -102,8 +104,8 @@ theorem eq_one_of_smul_eq_one (hH : Nat.Coprime (Nat.card H) H.index) (α : H.Qu
 
 theorem exists_smul_eq (hH : Nat.Coprime (Nat.card H) H.index) (α β : H.QuotientDiff) :
     ∃ h : H, h • α = β :=
-  Quotient.inductionOn' α
-    (Quotient.inductionOn' β fun β α =>
+  Quotient.inductionOn α
+    (Quotient.inductionOn β fun β α =>
       Exists.imp (fun _ => Quotient.sound')
         ⟨(powCoprime hH).symm (diff (MonoidHom.id H) β α),
           (diff_inv _ _ _).symm.trans
@@ -133,7 +135,6 @@ In this section, we prove the Schur-Zassenhaus theorem.
 The proof is by contradiction. We assume that `G` is a minimal counterexample to the theorem.
 -/
 
-
 variable {G : Type u} [Group G] {N : Subgroup G} [Normal N]
   (h1 : Nat.Coprime (Nat.card N) N.index)
   (h2 : ∀ (G' : Type u) [Group G'] [Finite G'],
@@ -152,7 +153,6 @@ include h1 h3
 * step 6: `N` is a `p`-group (applies step 1 to the normalizer of `P` in `G`).
 * step 7: `N` is abelian (applies step 3 to the center of `N`).
 -/
-
 
 /-- Do not use this lemma: It is made obsolete by `exists_right_complement'_of_coprime` -/
 private theorem step0 : N ≠ ⊥ := by

@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Defs.Ultrafilter
 public import Mathlib.Topology.Ultrafilter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compact sets and compact spaces
 
@@ -18,7 +21,6 @@ public import Mathlib.Topology.Ultrafilter
 
 * `isCompact_univ_pi`: **Tychonov's theorem** - an arbitrary product of compact sets
   is compact.
-
 * `isCompact_generateFrom`: **Alexander's subbasis theorem** - suppose `X` is a topological space
   with a subbasis `S` and `s` is a subset of `X`, then `s` is compact if for any open cover of `s`
   with all elements taken from `S`, there is a finite subcover.
@@ -212,8 +214,8 @@ theorem IsCompact.elim_finite_subcover {ι : Type v} (hs : IsCompact s) (U : ι 
     (directed_of_isDirected_le fun _ _ h => biUnion_subset_biUnion_left h)
 
 lemma IsCompact.elim_nhds_subcover_nhdsSet' (hs : IsCompact s) (U : ∀ x ∈ s, Set X)
-    (hU : ∀ x hx, U x hx ∈ 𝓝 x) : ∃ t : Finset s, (⋃ x ∈ t, U x.1 x.2) ∈ 𝓝ˢ s := by
-  rcases hs.elim_finite_subcover (fun x : s ↦ interior (U x x.2)) (fun _ ↦ isOpen_interior)
+    (hU : ∀ x hx, U x hx ∈ 𝓝 x) : ∃ t : Finset s, (⋃ x ∈ t, U x.val x.property) ∈ 𝓝ˢ s := by
+  rcases hs.elim_finite_subcover (fun x : s ↦ interior (U x x.property)) (fun _ ↦ isOpen_interior)
     fun x hx ↦ mem_iUnion.2 ⟨⟨x, hx⟩, mem_interior_iff_mem_nhds.2 <| hU _ _⟩ with ⟨t, hst⟩
   refine ⟨t, mem_nhdsSet_iff_forall.2 fun x hx ↦ ?_⟩
   rcases mem_iUnion₂.1 (hst hx) with ⟨y, hyt, hy⟩
@@ -226,11 +228,12 @@ lemma IsCompact.elim_nhds_subcover_nhdsSet (hs : IsCompact s) {U : X → Set X}
   classical
   exact ⟨t.image (↑), fun x hx =>
     let ⟨y, _, hyx⟩ := Finset.mem_image.1 hx
-    hyx ▸ y.2,
+    hyx ▸ y.property,
     by rwa [Finset.set_biUnion_finset_image]⟩
 
 theorem IsCompact.elim_nhds_subcover' (hs : IsCompact s) (U : ∀ x ∈ s, Set X)
-    (hU : ∀ x (hx : x ∈ s), U x ‹x ∈ s› ∈ 𝓝 x) : ∃ t : Finset s, s ⊆ ⋃ x ∈ t, U (x : s) x.2 :=
+    (hU : ∀ x (hx : x ∈ s), U x ‹x ∈ s› ∈ 𝓝 x) :
+    ∃ t : Finset s, s ⊆ ⋃ x ∈ t, U (x : s) x.property :=
   (hs.elim_nhds_subcover_nhdsSet' U hU).imp fun _ ↦ subset_of_mem_nhdsSet
 
 theorem IsCompact.elim_nhds_subcover (hs : IsCompact s) (U : X → Set X) (hU : ∀ x ∈ s, U x ∈ 𝓝 x) :
@@ -238,10 +241,10 @@ theorem IsCompact.elim_nhds_subcover (hs : IsCompact s) (U : X → Set X) (hU : 
   (hs.elim_nhds_subcover_nhdsSet hU).imp fun _ h ↦ h.imp_right subset_of_mem_nhdsSet
 
 theorem IsCompact.elim_nhdsWithin_subcover' (hs : IsCompact s) (U : ∀ x ∈ s, Set X)
-    (hU : ∀ x (hx : x ∈ s), U x hx ∈ 𝓝[s] x) : ∃ t : Finset s, s ⊆ ⋃ x ∈ t, U x x.2 := by
+    (hU : ∀ x (hx : x ∈ s), U x hx ∈ 𝓝[s] x) : ∃ t : Finset s, s ⊆ ⋃ x ∈ t, U x x.property := by
   choose V V_nhds hV using fun x hx => mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (hU x hx)
   refine (hs.elim_nhds_subcover' V V_nhds).imp fun t ht =>
-    subset_trans ?_ (iUnion₂_mono fun x _ => hV x x.2)
+    subset_trans ?_ (iUnion₂_mono fun x _ => hV x x.property)
   simpa [← iUnion_inter, ← iUnion_coe_set]
 
 theorem IsCompact.elim_nhdsWithin_subcover (hs : IsCompact s) (U : X → Set X)
@@ -301,7 +304,7 @@ lemma IsCompact.nonempty_inter_sInter (hs : IsCompact s) {t : Set (Set X)}
     (ht : ∀ a ∈ t, IsClosed a) (h : ∀ a ⊆ t, a.Finite → (s ∩ ⋂₀ a).Nonempty) :
     (s ∩ ⋂₀ t).Nonempty := by
   rw [Set.sInter_eq_iInter]
-  refine hs.inter_iInter_nonempty _ (fun i ↦ ht _ i.2) fun a ↦ ?_
+  refine hs.inter_iInter_nonempty _ (fun i ↦ ht _ i.property) fun a ↦ ?_
   simpa using h (Subtype.val '' (a : Set t)) (by simp) (a.finite_toSet.image _)
 
 lemma CompactSpace.nonempty_sInter [CompactSpace X] {s : Set (Set X)} (hsc : ∀ t ∈ s, IsClosed t)
@@ -330,7 +333,8 @@ theorem IsCompact.nonempty_sInter_of_directed_nonempty_isCompact_isClosed
     (hSc : ∀ U ∈ S, IsCompact U) (hScl : ∀ U ∈ S, IsClosed U) : (⋂₀ S).Nonempty := by
   rw [sInter_eq_iInter]
   exact IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed _
-    (DirectedOn.directed_val hSd) (fun i ↦ hSn i i.2) (fun i ↦ hSc i i.2) (fun i ↦ hScl i i.2)
+    (DirectedOn.directed_val hSd) (fun i ↦ hSn i i.property) (fun i ↦ hSc i i.property)
+    (fun i ↦ hScl i i.property)
 
 /-- Cantor's intersection theorem for sequences indexed by `ℕ`:
 the intersection of a decreasing sequence of nonempty compact closed sets is nonempty. -/
@@ -449,7 +453,8 @@ theorem IsCompact.mem_inf_nhdsSet_of_forall {K : Set X} {l : Filter X} {s : Set 
     (hK : IsCompact K) (hs : ∀ y ∈ K, s ∈ l ⊓ 𝓝 y) : s ∈ l ⊓ 𝓝ˢ K :=
   (hK.inf_nhdsSet_eq_biSup l).symm ▸ by simpa using hs
 
-/-- To show that `∀ y ∈ K, P x y` holds for `x` close enough to `x₀` when `K` is compact,
+/--
+To show that `∀ y ∈ K, P x y` holds for `x` close enough to `x₀` when `K` is compact,
 it is sufficient to show that for all `y₀ ∈ K` there `P x y` holds for `(x, y)` close enough
 to `(x₀, y₀)`.
 
@@ -525,7 +530,7 @@ protected theorem IsCompact.insert (hs : IsCompact s) (a) : IsCompact (insert a 
   isCompact_singleton.union hs
 
 /-- If `V : ι → Set X` is a decreasing family of closed compact sets then any neighborhood of
-`⋂ i, V i` contains some `V i`. We assume each `V i` is compact *and* closed because `X` is
+`⋂ i, V i` contains some `V i`. We assume each `V i` is compact _and_ closed because `X` is
 not assumed to be Hausdorff. See `exists_subset_nhds_of_isCompact` for a version assuming this. -/
 theorem exists_subset_nhds_of_isCompact' [Nonempty ι] {V : ι → Set X}
     (hV : Directed (· ⊇ ·) V) (hV_cpct : ∀ i, IsCompact (V i)) (hV_closed : ∀ i, IsClosed (V i))
@@ -574,8 +579,8 @@ theorem isCompact_generateFrom' [T : TopologicalSpace X]
     (h : ∀ (ι : Type u) (U : ι → S), s ⊆ ⋃ i, U i → ∃ J : Set ι, J.Finite ∧ s ⊆ ⋃ i ∈ J, U i) :
     IsCompact s :=
   isCompact_generateFrom hTS fun P hP hs ↦
-    have ⟨J, hJ, cover⟩ := h P (fun a ↦ ⟨a.1, hP a.2⟩) (sUnion_eq_iUnion ▸ hs)
-    ⟨(·.1) '' J, ⟨by simp, hJ.image _, by aesop⟩⟩
+    have ⟨J, hJ, cover⟩ := h P (fun a ↦ ⟨a.val, hP a.property⟩) (sUnion_eq_iUnion ▸ hs)
+    ⟨(·.val) '' J, ⟨by simp, hJ.image _, by aesop⟩⟩
 
 namespace Filter
 
@@ -698,10 +703,12 @@ lemma isBounded_image_of_isLocallyBounded_of_isCompact {Y : Type*}
 
 end Bornology
 
-/-- If `s` and `t` are compact sets, then the set neighborhoods filter of `s ×ˢ t`
+/--
+If `s` and `t` are compact sets, then the set neighborhoods filter of `s ×ˢ t`
 is the product of set neighborhoods filters for `s` and `t`.
 
-For general sets, only the `≤` inequality holds, see `nhdsSet_prod_le`. -/
+For general sets, only the `≤` inequality holds, see `nhdsSet_prod_le`.
+-/
 theorem IsCompact.nhdsSet_prod_eq {t : Set Y} (hs : IsCompact s) (ht : IsCompact t) :
     𝓝ˢ (s ×ˢ t) = 𝓝ˢ s ×ˢ 𝓝ˢ t := by
   simp_rw [hs.nhdsSet_prod_eq_biSup, ht.prod_nhdsSet_eq_biSup, nhdsSet, sSup_image, biSup_prod,
@@ -739,10 +746,12 @@ theorem prod_nhds_le_of_disjoint_cocompact {f : Filter X} (y : Y)
     f ×ˢ 𝓝 y ≤ 𝓝ˢ (Set.univ ×ˢ {y}) := by
   simpa using prod_nhdsSet_le_of_disjoint_cocompact isCompact_singleton hf
 
-/-- If `s` and `t` are compact sets and `n` is an open neighborhood of `s × t`, then there exist
+/--
+If `s` and `t` are compact sets and `n` is an open neighborhood of `s × t`, then there exist
 open neighborhoods `u ⊇ s` and `v ⊇ t` such that `u × v ⊆ n`.
 
-See also `IsCompact.nhdsSet_prod_eq`. -/
+See also `IsCompact.nhdsSet_prod_eq`.
+-/
 theorem generalized_tube_lemma (hs : IsCompact s) {t : Set Y} (ht : IsCompact t)
     {n : Set (X × Y)} (hn : IsOpen n) (hp : s ×ˢ t ⊆ n) :
     ∃ (u : Set X) (v : Set Y), IsOpen u ∧ IsOpen v ∧ s ⊆ u ∧ t ⊆ v ∧ u ×ˢ v ⊆ n := by
@@ -751,11 +760,13 @@ theorem generalized_tube_lemma (hs : IsCompact s) {t : Set Y} (ht : IsCompact t)
   rcases hp with ⟨⟨u, v⟩, ⟨⟨huo, hsu⟩, hvo, htv⟩, hn⟩
   exact ⟨u, v, huo, hvo, hsu, htv, hn⟩
 
-/-- A relative version of `IsCompact.nhdsSet_prod_eq`: if `s` and `t` are compact sets,
+/--
+A relative version of `IsCompact.nhdsSet_prod_eq`: if `s` and `t` are compact sets,
 then the neighborhoods filter of `s ×ˢ t` within `s' ×ˢ t'` is the product of the neighborhoods
 filters of `s` and `t` within `s'` and `t'`.
 
-For general sets, only the `≤` inequality holds, see `nhdsSetWithin_prod_le`. -/
+For general sets, only the `≤` inequality holds, see `nhdsSetWithin_prod_le`.
+-/
 lemma IsCompact.nhdsSetWithin_prod_eq {s s' : Set X} {t t' : Set Y} (hs : IsCompact s)
     (ht : IsCompact t) : 𝓝ˢ[s' ×ˢ t'] (s ×ˢ t) = 𝓝ˢ[s'] s ×ˢ 𝓝ˢ[t'] t := by
   simp [nhdsSetWithin, ← prod_inf_prod, hs.nhdsSet_prod_eq ht]
@@ -1228,7 +1239,7 @@ theorem IsClosed.exists_minimal_nonempty_closed_subset [CompactSpace X] {S : Set
         refine ⟨⟨?_, ?_, ?_⟩, fun U hU _ hx => ⟨U, hU, hx⟩⟩
         · exact fun _ hx => ⟨U₀, hU₀, U₀compl hx⟩
         · exact isOpen_sUnion fun _ h => (hc h).2.1
-        · convert_to (⋂ U : { U // U ∈ c }, U.1ᶜ).Nonempty
+        · convert_to (⋂ U : { U // U ∈ c }, U.valᶜ).Nonempty
           · ext
             simp only [not_exists, not_and, Set.mem_iInter, Subtype.forall,
               mem_compl_iff, mem_sUnion]
@@ -1236,9 +1247,9 @@ theorem IsClosed.exists_minimal_nonempty_closed_subset [CompactSpace X] {S : Set
           · rintro ⟨U, hU⟩ ⟨U', hU'⟩
             obtain ⟨V, hVc, hVU, hVU'⟩ := hz.directedOn U hU U' hU'
             exact ⟨⟨V, hVc⟩, Set.compl_subset_compl.mpr hVU, Set.compl_subset_compl.mpr hVU'⟩
-          · exact fun U => (hc U.2).2.2
-          · exact fun U => (hc U.2).2.1.isClosed_compl.isCompact
-          · exact fun U => (hc U.2).2.1.isClosed_compl
+          · exact fun U => (hc U.property).2.2
+          · exact fun U => (hc U.property).2.1.isClosed_compl.isCompact
+          · exact fun U => (hc U.property).2.1.isClosed_compl
       · use Sᶜ
         refine ⟨⟨Set.Subset.refl _, isOpen_compl_iff.mpr hS, ?_⟩, fun U Uc => (hcne ⟨U, Uc⟩).elim⟩
         rw [compl_compl]

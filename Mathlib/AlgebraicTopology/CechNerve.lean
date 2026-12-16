@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Čech Nerve
 
@@ -30,7 +33,6 @@ object, when `C` has finite products. We call this `cechNerveTerminalFrom`. When
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits
 

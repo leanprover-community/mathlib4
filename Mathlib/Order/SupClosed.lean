@@ -10,6 +10,9 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
 import Mathlib.Data.Finset.Lattice.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sets closed under join/meet
 
@@ -42,8 +45,8 @@ section Set
 variable {ι : Sort*} {S : Set (Set α)} {f : ι → Set α} {s t : Set α} {a : α}
 open Set
 
-/-- A set `s` is *sup-closed* if `a ⊔ b ∈ s` for all `a ∈ s`, `b ∈ s`. -/
-@[to_dual /-- A set `s` is *inf-closed* if `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`. -/]
+/-- A set `s` is _sup-closed_ if `a ⊔ b ∈ s` for all `a ∈ s`, `b ∈ s`. -/
+@[to_dual /-- A set `s` is _inf-closed_ if `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`. -/]
 def SupClosed (s : Set α) : Prop := ∀ ⦃a⦄, a ∈ s → ∀ ⦃b⦄, b ∈ s → a ⊔ b ∈ s
 
 @[to_dual (attr := simp)] lemma supClosed_empty : SupClosed (∅ : Set α) := by simp [SupClosed]
@@ -144,7 +147,7 @@ variable {ι : Sort*} [Lattice α] [Lattice β] {S : Set (Set α)} {f : ι → S
 
 open Set
 
-/-- A set `s` is a *sublattice* if `a ⊔ b ∈ s` and `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`.
+/-- A set `s` is a _sublattice_ if `a ⊔ b ∈ s` and `a ⊓ b ∈ s` for all `a ∈ s`, `b ∈ s`.
 Note: This is not the preferred way to declare a sublattice. One should instead use `Sublattice`.
 TODO: Define `Sublattice`. -/
 structure IsSublattice (s : Set α) : Prop where
@@ -290,7 +293,7 @@ protected lemma Set.Finite.supClosure (hs : s.Finite) : (supClosure s).Finite :=
   lift s to Finset α using hs
   classical
   refine ({t ∈ s.powerset | t.Nonempty}.attach.image
-    fun t ↦ t.1.sup' (mem_filter.1 t.2).2 id).finite_toSet.subset ?_
+    fun t ↦ t.val.sup' (mem_filter.1 t.property).2 id).finite_toSet.subset ?_
   rintro _ ⟨t, ht, hts, rfl⟩
   simp only [id_eq, coe_image, mem_image, mem_coe, mem_attach, true_and, Subtype.exists,
     Finset.mem_powerset, mem_filter]

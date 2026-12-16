@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import Mathlib.Topology.GDelta.MetrizableSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Borel (measurable) space
 
@@ -33,7 +36,6 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -121,9 +123,9 @@ open Lean Elab Term Tactic Meta
 
 /-- The behaviour of `borelize α` depends on the existing assumptions on `α`.
 
-- if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
+* if `α` is a topological space with instances `[MeasurableSpace α] [BorelSpace α]`, then
   `borelize α` replaces the former instance by `borel α`;
-- otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
+* otherwise, `borelize α` adds instances `borel α : MeasurableSpace α` and `⟨rfl⟩ : BorelSpace α`.
 
 Finally, `borelize α β γ` runs `borelize α; borelize β; borelize γ`.
 -/
@@ -187,6 +189,10 @@ instance (priority := 100) BorelSpace.opensMeasurable {α : Type*} [TopologicalS
 
 instance Subtype.borelSpace {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
     [hα : BorelSpace α] (p : α → Prop) : BorelSpace (Subtype p) :=
+  ⟨by borelize α; symm; apply borel_comap⟩
+
+instance Nonneg.borelSpace {α : Type*} [Zero α] [LE α] [TopologicalSpace α] [MeasurableSpace α]
+    [hα : BorelSpace α] : BorelSpace (Nonneg α) :=
   ⟨by borelize α; symm; apply borel_comap⟩
 
 instance Countable.instBorelSpace [Countable α] [MeasurableSpace α] [MeasurableSingletonClass α]
@@ -280,12 +286,14 @@ theorem IsCompact.closure_subset_measurableSet [R1Space γ] {K s : Set γ} (hK :
   rw [hK.closure_eq_biUnion_inseparable, iUnion₂_subset_iff]
   exact fun x hx y hy ↦ (hy.mem_measurableSet_iff hs).1 (hKs hx)
 
-/-- In an R₁ topological space with Borel measure `μ`,
+/--
+In an R₁ topological space with Borel measure `μ`,
 the measure of the closure of a compact set `K` is equal to the measure of `K`.
 
 See also `MeasureTheory.Measure.OuterRegular.measure_closure_eq_of_isCompact`
 for a version that assumes `μ` to be outer regular
-but does not assume the `σ`-algebra to be Borel. -/
+but does not assume the `σ`-algebra to be Borel.
+-/
 theorem IsCompact.measure_closure [R1Space γ] {K : Set γ} (hK : IsCompact K) (μ : Measure γ) :
     μ (closure K) = μ K := by
   refine le_antisymm ?_ (measure_mono subset_closure)
@@ -324,7 +332,7 @@ theorem measurable_of_isClosed' {f : δ → γ}
 instance nhds_isMeasurablyGenerated (a : α) : (𝓝 a).IsMeasurablyGenerated := by
   rw [nhds_def, iInf_subtype']
   refine @Filter.iInf_isMeasurablyGenerated α _ _ _ fun i => ?_
-  exact i.2.2.measurableSet.principal_isMeasurablyGenerated
+  exact i.property.2.measurableSet.principal_isMeasurablyGenerated
 
 /-- If `s` is a measurable set, then `𝓝[s] a` is a measurably generated filter for
 each `a`. This cannot be an `instance` because it depends on a non-instance `hs : MeasurableSet s`.
@@ -689,7 +697,7 @@ protected theorem Topology.IsEmbedding.measurableEmbedding {f : α → β} (h₁
     (h₂ : MeasurableSet (range f)) : MeasurableEmbedding f :=
   show MeasurableEmbedding
       (((↑) : range f → β) ∘ h₁.toHomeomorph.toMeasurableEquiv) from
-    (MeasurableEmbedding.subtype_coe h₂).comp (MeasurableEquiv.measurableEmbedding _)
+    (MeasurableEmbedding.subtypeVal h₂).comp (MeasurableEquiv.measurableEmbedding _)
 
 protected theorem Topology.IsClosedEmbedding.measurableEmbedding {f : α → β}
     (h : IsClosedEmbedding f) : MeasurableEmbedding f :=
@@ -726,10 +734,10 @@ instance Real.borelSpace : BorelSpace ℝ :=
   ⟨rfl⟩
 
 instance NNReal.measurableSpace : MeasurableSpace ℝ≥0 :=
-  inferInstanceAs <| MeasurableSpace (Subtype _)
+  inferInstanceAs <| MeasurableSpace (Nonneg ℝ)
 
 instance NNReal.borelSpace : BorelSpace ℝ≥0 :=
-  inferInstanceAs <| BorelSpace (Subtype _)
+  inferInstanceAs <| BorelSpace (Nonneg ℝ)
 
 instance ENNReal.measurableSpace : MeasurableSpace ℝ≥0∞ :=
   borel ℝ≥0∞

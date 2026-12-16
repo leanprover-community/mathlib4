@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
 public import Mathlib.CategoryTheory.Sites.Plus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheafification
 
@@ -19,7 +22,6 @@ We generally follow the approach of https://stacks.math.columbia.edu/tag/00W1
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -49,7 +51,7 @@ variable [ConcreteCategory.{t} D FD]
 
 instance {X} (P : Cᵒᵖ ⥤ D) (S : J.Cover X) :
     CoeFun (Meq P S) fun _ => ∀ I : S.Arrow, ToType (P.obj (op I.Y)) :=
-  ⟨fun x => x.1⟩
+  ⟨fun x => x.val⟩
 
 lemma congr_apply {X} {P : Cᵒᵖ ⥤ D} {S : J.Cover X} (x : Meq P S) {Y}
     {f g : Y ⟶ X} (h : f = g) (hf : S f) :
@@ -64,7 +66,7 @@ theorem ext {X} {P : Cᵒᵖ ⥤ D} {S : J.Cover X} (x y : Meq P S) (h : ∀ I :
 
 theorem condition {X} {P : Cᵒᵖ ⥤ D} {S : J.Cover X} (x : Meq P S) (I : S.Relation) :
     P.map I.r.g₁.op (x (S.shape.fst I)) = P.map I.r.g₂.op (x (S.shape.snd I)) :=
-  x.2 _
+  x.property _
 
 /-- Refine a term of `Meq P T` with respect to a refinement `S ⟶ T` of covers. -/
 def refine {X : C} {P : Cᵒᵖ ⥤ D} {S T : J.Cover X} (x : Meq P T) (e : S ⟶ T) : Meq P S :=
@@ -375,7 +377,7 @@ theorem exists_of_sep (P : Cᵒᵖ ⥤ D)
     ⟨I.Y, _, _, I.hf, Sieve.downward_closed _ II.hf _, rfl⟩⟩
   let IB : S.Arrow := IA.fromMiddle
   let IC : (T IB).Arrow := IA.toMiddle
-  let ID : (T I).Arrow := ⟨IV.Y, IV.f ≫ II.f, Sieve.downward_closed (T I).1 II.hf IV.f⟩
+  let ID : (T I).Arrow := ⟨IV.Y, IV.f ≫ II.f, Sieve.downward_closed (T I).val II.hf IV.f⟩
   change t IB IC = t I ID
   apply inj IV.Y
   rw [toPlus_apply (T I) (t I) ID]
@@ -435,7 +437,7 @@ variable [∀ (P : Cᵒᵖ ⥤ D) (X : C) (S : J.Cover X), HasMultiequalizer (S.
   [∀ X : C, HasColimitsOfShape (J.Cover X)ᵒᵖ D]
 
 /-- The sheafification of a presheaf `P`.
-*NOTE:* Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
+_NOTE:_ Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
 noncomputable def sheafify (P : Cᵒᵖ ⥤ D) : Cᵒᵖ ⥤ D :=
   J.plusObj (J.plusObj P)
 
@@ -467,7 +469,7 @@ theorem toSheafify_naturality {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) :
 variable (D)
 
 /-- The sheafification of a presheaf `P`, as a functor.
-*NOTE:* Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
+_NOTE:_ Additional hypotheses are needed to obtain a proof that this is a sheaf! -/
 noncomputable def sheafification : (Cᵒᵖ ⥤ D) ⥤ Cᵒᵖ ⥤ D :=
   J.plusFunctor D ⋙ J.plusFunctor D
 
@@ -481,7 +483,7 @@ theorem sheafification_map {P Q : Cᵒᵖ ⥤ D} (η : P ⟶ Q) :
   rfl
 
 /-- The canonical map from `P` to its sheafification, as a natural transformation.
-*Note:* We only show this is a sheaf under additional hypotheses on `D`. -/
+_Note:_ We only show this is a sheaf under additional hypotheses on `D`. -/
 noncomputable def toSheafification : 𝟭 _ ⟶ sheafification J D :=
   J.toPlusNatTrans D ≫ Functor.whiskerRight (J.toPlusNatTrans D) (J.plusFunctor D)
 

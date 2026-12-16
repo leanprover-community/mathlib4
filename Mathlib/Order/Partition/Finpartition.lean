@@ -10,8 +10,11 @@ public import Mathlib.Data.Finset.Pairwise
 public import Mathlib.Data.Finset.Preimage
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Atoms
+public import Mathlib.Order.Partition.Basic
 public import Mathlib.Order.Setoid.Basic
-public import Mathlib.Order.SupIndep
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finite partitions
@@ -25,6 +28,7 @@ purely order theoretically in Sperner theory.
 ## Constructions
 
 We provide many ways to build finpartitions:
+
 * `Finpartition.ofErase`: Builds a finpartition by erasing `⊥` for you.
 * `Finpartition.ofSubset`: Builds a finpartition from a subset of the parts of a previous
   finpartition.
@@ -73,7 +77,6 @@ The specialisation to `Finset α` could be generalised to atomistic orders.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
@@ -257,11 +260,10 @@ abbrev _root_.IsAtom.uniqueFinpartition (ha : IsAtom a) : Unique (Finpartition a
 
 instance [Fintype α] [DecidableEq α] (a : α) : Fintype (Finpartition a) :=
   @Fintype.ofSurjective { p : Finset α // p.SupIndep id ∧ p.sup id = a ∧ ⊥ ∉ p } (Finpartition a) _
-    (Subtype.fintype _) (fun i ↦ ⟨i.1, i.2.1, i.2.2.1, i.2.2.2⟩) fun ⟨_, y, z, w⟩ ↦
-    ⟨⟨_, y, z, w⟩, rfl⟩
+    (Subtype.fintype _) (fun i ↦ ⟨i.val, i.property.1, i.property.2.1, i.property.2.2⟩)
+    fun ⟨_, y, z, w⟩ ↦ ⟨⟨_, y, z, w⟩, rfl⟩
 
 /-! ### Refinement order -/
-
 
 section Order
 
@@ -295,6 +297,12 @@ instance [Decidable (a = ⊥)] : OrderTop (Finpartition a) where
     · intro x hx
       simpa [h, P.ne_bot hx] using P.le hx
     · exact fun b hb ↦ ⟨a, mem_singleton_self _, P.le hb⟩
+
+@[simp]
+theorem mem_parts_top {b : α} [Decidable (a = ⊥)] :
+    b ∈ (⊤ : Finpartition a).parts ↔ b = a ∧ b ≠ ⊥ := by
+  simp only [Top.top]
+  split_ifs <;> simp +contextual [*]
 
 theorem parts_top_subset (a : α) [Decidable (a = ⊥)] : (⊤ : Finpartition a).parts ⊆ {a} := by
   intro b hb
@@ -330,11 +338,13 @@ theorem card_mono {a : α} {P Q : Finpartition a} (h : P ≤ Q) : #Q.parts ≤ #
   have : ∀ b ∈ Q.parts, ∃ c ∈ P.parts, c ≤ b := fun b ↦ exists_le_of_le h
   choose f hP hf using this
   rw [← card_attach]
-  refine card_le_card_of_injOn (fun b ↦ f _ b.2) (fun b _ ↦ hP _ b.2) fun b _ c _ h ↦ ?_
+  refine card_le_card_of_injOn (fun b ↦ f _ b.property) (fun b _ ↦ hP _ b.property)
+    fun b _ c _ h ↦ ?_
   exact
     Subtype.coe_injective
-      (Q.disjoint.elim b.2 c.2 fun H ↦
-        P.ne_bot (hP _ b.2) <| disjoint_self.1 <| H.mono (hf _ b.2) <| h.le.trans <| hf _ c.2)
+      (Q.disjoint.elim b.property c.property fun H ↦
+        P.ne_bot (hP _ b.property) <| disjoint_self.1 <|
+          H.mono (hf _ b.property) <| h.le.trans <| hf _ c.property)
 
 end Order
 
@@ -552,7 +562,7 @@ variable {P : Finpartition a} {Q : ∀ i ∈ P.parts, Finpartition i}
 finpartition of `a` obtained by juxtaposing all the subpartitions. -/
 @[simps! parts]
 def bind (P : Finpartition a) (Q : ∀ i ∈ P.parts, Finpartition i) : Finpartition a :=
-  (combine (fun i : P.parts => Q i.1 i.2) P.supIndep.attach).copy <| by
+  (combine (fun i : P.parts => Q i.val i.property) P.supIndep.attach).copy <| by
     rw [Finset.sup_attach (f := fun x => x), ← Function.id_def, P.sup_parts]
 
 theorem mem_bind : b ∈ (P.bind Q).parts ↔ ∃ A hA, b ∈ (Q A hA).parts := by
@@ -564,7 +574,7 @@ theorem mem_bind : b ∈ (P.bind Q).parts ↔ ∃ A hA, b ∈ (Q A hA).parts := 
     exact ⟨⟨A, hA⟩, mem_attach _ ⟨A, hA⟩, h⟩
 
 theorem card_bind (Q : ∀ i ∈ P.parts, Finpartition i) :
-    #(P.bind Q).parts = ∑ A ∈ P.parts.attach, #(Q _ A.2).parts := by
+    #(P.bind Q).parts = ∑ A ∈ P.parts.attach, #(Q _ A.property).parts := by
   apply card_biUnion
   rintro ⟨b, hb⟩ - ⟨c, hc⟩ - hbc
   rw [Function.onFun, Finset.disjoint_left]
@@ -641,10 +651,60 @@ lemma mem_parts_or_eq_sdiff_of_mem_extendOfLE (hab : a ≤ b) {p : α}
 
 end GeneralizedBooleanAlgebra
 
+section CompleteLattice
+
+variable [CompleteLattice α] {a : α}
+
+/-- Converts a `Finpartition` into a `Partition`. -/
+def toPartition (P : Finpartition a) : Partition a where
+  parts := P.parts
+  sSupIndep' := P.supIndep.sSupIndep
+  bot_notMem' := P.bot_notMem
+  sSup_eq' := by rw [← Finset.sup_id_eq_sSup, P.sup_parts]
+
+@[simp]
+theorem coe_toPartition (P : Finpartition a) : (P.toPartition : Set α) = P.parts :=
+  rfl
+
+@[simp]
+theorem mem_toPartition (P : Finpartition a) {y : α} : y ∈ P.toPartition ↔ y ∈ P.parts :=
+  .rfl
+
+@[simp]
+theorem toPartition_le_toPartition {P Q : Finpartition a} : P.toPartition ≤ Q.toPartition ↔ P ≤ Q :=
+  .rfl
+
+theorem toPartition_injective : Function.Injective (toPartition (a := a)) :=
+  .of_eq_imp_le fun h ↦ toPartition_le_toPartition.mpr h.le
+
+@[gcongr]
+theorem strictMono_toPartition : StrictMono (toPartition (a := a)) :=
+  strictMono_of_le_iff_le fun _ _ ↦ toPartition_le_toPartition.symm
+
+instance : CanLift (Partition a) (Finpartition a) toPartition (fun P ↦ (P : Set α).Finite) where
+  prf := by
+    rintro ⟨s, hs₁, hs₂, rfl⟩ h
+    lift s to Finset α using h
+    exact ⟨⟨s, hs₁.supIndep, s.sup_id_eq_sSup, hs₂⟩, rfl⟩
+
+@[simp]
+theorem toPartition_top [Decidable (a = ⊥)] : (⊤ : Finpartition a).toPartition = ⊤ := by
+  ext
+  rw [mem_toPartition, mem_parts_top, Partition.mem_top_iff]
+
+end CompleteLattice
+
+@[simp]
+theorem toPartition_inf [Order.Frame α] [DecidableEq α] {x : α} (P Q : Finpartition x) :
+    (P ⊓ Q).toPartition = P.toPartition ⊓ Q.toPartition := by
+  ext b
+  simp_rw [Partition.mem_inf_iff, mem_toPartition, parts_inf, Finset.mem_erase, Finset.mem_image,
+    Finset.mem_product, Prod.exists]
+  grind only
+
 end Finpartition
 
 /-! ### Finite partitions of finsets -/
-
 
 namespace Finpartition
 
@@ -765,9 +825,9 @@ theorem mem_part_iff_exists {b} : a ∈ P.part b ↔ ∃ p ∈ P.parts, a ∈ p 
     exact hap
 
 /-- Equivalence between a finpartition's parts as a dependent sum and the partitioned set. -/
-def equivSigmaParts : s ≃ Σ t : P.parts, t.1 where
-  toFun x := ⟨⟨P.part x.1, P.part_mem.2 x.2⟩, ⟨x, P.mem_part x.2⟩⟩
-  invFun x := ⟨x.2, mem_of_subset (P.le x.1.2) x.2.2⟩
+def equivSigmaParts : s ≃ Σ t : P.parts, t.val where
+  toFun x := ⟨⟨P.part x.val, P.part_mem.2 x.property⟩, ⟨x, P.mem_part x.property⟩⟩
+  invFun x := ⟨x.2, mem_of_subset (P.le x.1.property) x.2.property⟩
   left_inv x := by simp
   right_inv x := by
     ext e
@@ -776,9 +836,9 @@ def equivSigmaParts : s ≃ Σ t : P.parts, t.1 where
       rw [P.part_eq_of_mem mp mf]
     · simp
 
-lemma exists_enumeration : ∃ f : s ≃ Σ t : P.parts, Fin #t.1,
+lemma exists_enumeration : ∃ f : s ≃ Σ t : P.parts, Fin #t.val,
     ∀ a b : s, P.part a = P.part b ↔ (f a).1 = (f b).1 := by
-  use P.equivSigmaParts.trans ((Equiv.refl _).sigmaCongr (fun t ↦ t.1.equivFin))
+  use P.equivSigmaParts.trans ((Equiv.refl _).sigmaCongr (fun t ↦ t.val.equivFin))
   simp [equivSigmaParts, Equiv.sigmaCongr, Equiv.sigmaCongrLeft]
 
 theorem sum_card_parts : ∑ i ∈ P.parts, #i = #s := by

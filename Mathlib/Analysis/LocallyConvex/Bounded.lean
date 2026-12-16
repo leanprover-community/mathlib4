@@ -9,6 +9,9 @@ public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 public import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Von Neumann Boundedness
 
@@ -33,17 +36,15 @@ This file defines natural or von Neumann bounded sets and proves elementary prop
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section
-
 
 variable {𝕜 𝕜' E F ι : Type*}
 
 open Set Filter Function
 open scoped Topology Pointwise
-
 
 namespace Bornology
 
@@ -230,7 +231,7 @@ theorem isVonNBounded_of_smul_tendsto_zero {ε : ι → 𝕜} {l : Filter ι} [l
   rcases this.choice with ⟨x, hx⟩
   refine Filter.frequently_false l (Filter.Eventually.frequently ?_)
   filter_upwards [hx,
-    (H (_ ∘ x) fun n => (x n).2).eventually (eventually_mem_set.mpr hV)] using fun n => id
+    (H (_ ∘ x) fun n => (x n).property).eventually (eventually_mem_set.mpr hV)] using fun n => id
 
 /-- Given any sequence `ε` of scalars which tends to `𝓝[≠] 0`, we have that a set `S` is bounded
   if and only if for any sequence `x : ℕ → S`, `ε • x` tends to 0. This actually works for any
@@ -359,10 +360,12 @@ theorem sUnion_isVonNBounded_eq_univ : ⋃₀ Set.ofPred (IsVonNBounded 𝕜) = 
 variable (𝕜 E)
 
 -- See note [reducible non-instances]
-/-- The von Neumann bornology defined by the von Neumann bounded sets.
+/--
+The von Neumann bornology defined by the von Neumann bounded sets.
 
 Note that this is not registered as an instance, in order to avoid diamonds with the
-metric bornology. -/
+metric bornology.
+-/
 abbrev vonNBornology : Bornology E :=
   Bornology.ofBounded (Set.ofPred (IsVonNBounded 𝕜)) (isVonNBounded_empty 𝕜 E)
     (fun _ hs _ ht => hs.subset ht) (fun _ hs _ => hs.union) isVonNBounded_singleton
@@ -466,7 +469,7 @@ protected theorem Bornology.IsVonNBounded.restrict_scalars_of_nontrivial
     (h : IsVonNBounded 𝕜' s) : IsVonNBounded 𝕜 s := by
   intro V hV
   refine (h hV).restrict_scalars <| AntilipschitzWith.tendsto_cobounded (K := ‖(1 : 𝕜')‖₊⁻¹) ?_
-  refine AntilipschitzWith.of_le_mul_nndist fun x y ↦ ?_
+  refine AntilipschitzWith.of_le_mul_nnDist fun x y ↦ ?_
   rw [nnDist_eq_nnNorm, nnDist_eq_nnNorm, ← sub_smul, nnNorm_smul, ← div_eq_inv_mul,
     mul_div_cancel_right₀ _ (nnNorm_ne_zero_iff.2 one_ne_zero)]
 
@@ -578,7 +581,7 @@ variable {𝕜 : Type*} {E : Type*} [Zero E] [UniformSpace E] [SeminormedRing �
 instance [CompleteSpace E] : QuasiCompleteSpace 𝕜 E where
   quasiComplete _ _ := IsClosed.isComplete
 
-/-- [Bourbaki, *Topological Vector Spaces*, III §1.6][bourbaki1987] -/
+/-- {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_, III §1.6] -/
 theorem isCompact_closure_of_totallyBounded_quasiComplete {E : Type*} {𝕜 : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [UniformSpace E] [IsUniformAddGroup E] [ContinuousSMul 𝕜 E]
     [QuasiCompleteSpace 𝕜 E] {s : Set E} (hs : TotallyBounded s) : IsCompact (closure s) :=

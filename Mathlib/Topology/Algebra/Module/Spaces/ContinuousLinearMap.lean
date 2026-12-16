@@ -9,6 +9,9 @@ public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology of bounded convergence on the space of continuous linear map
 
@@ -22,6 +25,7 @@ Note that, more generally, we defined the "topology of `𝔖`-convergence" for a
 `𝔖 : Set (Set E)` in `Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM`.
 
 Here is a list of type aliases for `E →L[𝕜] F` endowed with various topologies :
+
 * `ContinuousLinearMap`: topology of bounded convergence
 * `UniformConvergenceCLM`: topology of `𝔖`-convergence, for a general `𝔖 : Set (Set E)`
 * `CompactConvergenceCLM`: topology of compact convergence
@@ -43,7 +47,7 @@ Here is a list of type aliases for `E →L[𝕜] F` endowed with various topolog
 
 ## References
 
-* [N. Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -147,11 +151,13 @@ theorem eventually_nhds_zero_mapsTo [TopologicalSpace F] [IsTopologicalAddGroup 
     ∀ᶠ f : E →SL[σ] F in 𝓝 0, MapsTo f s U :=
   UniformConvergenceCLM.eventually_nhds_zero_mapsTo _ hs hu
 
-/-- If `S` is a von Neumann bounded set of continuous linear maps `f : E →SL[σ] F`
+/--
+If `S` is a von Neumann bounded set of continuous linear maps `f : E →SL[σ] F`
 and `s` is a von Neumann bounded set in the domain,
 then the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded.
 
-See also `isVonNBounded_iff` for an `Iff` version with stronger typeclass assumptions. -/
+See also `isVonNBounded_iff` for an `Iff` version with stronger typeclass assumptions.
+-/
 theorem isVonNBounded_image2_apply {R : Type*} [SeminormedRing R]
     [TopologicalSpace F] [IsTopologicalAddGroup F]
     [DistribMulAction R F] [ContinuousConstSMul R F] [SMulCommClass 𝕜₂ R F]
@@ -159,11 +165,13 @@ theorem isVonNBounded_image2_apply {R : Type*} [SeminormedRing R]
     IsVonNBounded R (Set.image2 (fun f x ↦ f x) S s) :=
   UniformConvergenceCLM.isVonNBounded_image2_apply hS hs
 
-/-- A set `S` of continuous linear maps is von Neumann bounded
+/--
+A set `S` of continuous linear maps is von Neumann bounded
 iff for any von Neumann bounded set `s`,
 the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded.
 
-For the forward implication with weaker typeclass assumptions, see `isVonNBounded_image2_apply`. -/
+For the forward implication with weaker typeclass assumptions, see `isVonNBounded_image2_apply`.
+-/
 theorem isVonNBounded_iff {R : Type*} [NormedDivisionRing R]
     [TopologicalSpace F] [IsTopologicalAddGroup F]
     [Module R F] [ContinuousConstSMul R F] [SMulCommClass 𝕜₂ R F]
@@ -209,7 +217,7 @@ theorem isEmbedding_postcomp [IsTopologicalAddGroup F] [IsTopologicalAddGroup G]
   .mk (isInducing_postcomp f hf.isInducing) fun _ _ ↦ f.cancel_left hf.injective
 
 variable (G) in
-/-- Pre-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Pre-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/
@@ -221,7 +229,7 @@ def precomp [IsTopologicalAddGroup G] [ContinuousConstSMul 𝕜₃ G] [RingHomSu
     (fun _ hS ↦ hS.image L)
 
 variable (E) in
-/-- Post-composition by a *fixed* continuous linear map as a continuous linear map.
+/-- Post-composition by a _fixed_ continuous linear map as a continuous linear map.
 
 Note that in non-normed space it is not always true that composition is continuous
 in both variables, so we have to fix one of them. -/
@@ -434,6 +442,46 @@ theorem coe_restrict_scalarsL' : ⇑(restrictScalarsL 𝕜 E F 𝕜' 𝕜'') = r
 
 end RestrictScalars
 
+section BilinearRestrictScalars
+
+variable {𝕜 𝕜' 𝕝 𝕝' : Type*}
+  [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NontriviallyNormedField 𝕝] [NontriviallyNormedField 𝕝']
+
+variable {E F F' : Type*}
+  [AddCommGroup E] [TopologicalSpace E]
+  [AddCommGroup F] [TopologicalSpace F]
+  [AddCommGroup F'] [TopologicalSpace F'] [IsTopologicalAddGroup F']
+  [NormedAlgebra 𝕜 𝕜'] [NormedAlgebra 𝕝 𝕝'] [NormedAlgebra 𝕝' 𝕜'] [NormedAlgebra 𝕝 𝕜]
+  [NormedAlgebra 𝕝 𝕜']
+  [Module 𝕜 E] [Module 𝕝 E]
+  [Module 𝕜' F] [ContinuousSMul 𝕜' F] [Module 𝕝' F]
+  [Module 𝕜 F'] [ContinuousConstSMul 𝕜 F'] [Module 𝕜' F'] [Module 𝕝 F'] [ContinuousConstSMul 𝕝 F']
+  [Module 𝕝' F']
+  [IsScalarTower 𝕝 𝕜 E] [IsScalarTower 𝕝' 𝕜' F]
+  [IsScalarTower 𝕜 𝕜' F'] [IsScalarTower 𝕝 𝕜 F'] [IsScalarTower 𝕝' 𝕜' F'] [IsScalarTower 𝕝 𝕝' F']
+  [IsScalarTower 𝕝 𝕜' F']
+
+variable (𝕝 𝕝') in
+/-- A `𝕜,𝕜'`-bilinear map induces a `𝕝,𝕝`-bilinear map. -/
+def bilinearRestrictScalars (f : E →L[𝕜] F →L[𝕜'] F') : E →L[𝕝] F →L[𝕝'] F' :=
+  (restrictScalarsL 𝕜' F F' 𝕝' 𝕝) ∘L (f.restrictScalars 𝕝)
+
+variable (f : E →L[𝕜] F →L[𝕜'] F')
+
+theorem bilinearRestrictScalars_eq_restrictScalarsL_comp_restrictScalars :
+    f.bilinearRestrictScalars 𝕝 𝕝' = (restrictScalarsL 𝕜' F F' 𝕝' 𝕝) ∘L (f.restrictScalars 𝕝) := rfl
+
+theorem bilinearRestrictScalars_eq_restrictScalars_restrictScalarsL_comp [SMulCommClass 𝕝' 𝕜 F'] :
+    f.bilinearRestrictScalars 𝕝 𝕝' = restrictScalars 𝕝 ((restrictScalarsL 𝕜' F F' 𝕝' 𝕜).comp f) :=
+  rfl
+
+@[simp]
+theorem bilinearRestrictScalars_apply (f : E →L[𝕜] F →L[𝕜'] F') (x : E) :
+    f.bilinearRestrictScalars 𝕝 𝕝' x = (f x).restrictScalars 𝕝' := rfl
+
+end BilinearRestrictScalars
+
 section Prod
 
 variable {𝕜 E F G : Type*} (S : Type*) [NormedField 𝕜] [Semiring S]
@@ -495,12 +543,14 @@ variable
   [ContinuousConstSMul 𝕜₂ F] [SMulCommClass S 𝕜₂ F]
 
 variable (𝕜 𝕜₂ S E F) in
-/-- `ContinuousLinearMap.smulRight` as a continuous trilinear map:
+/--
+`ContinuousLinearMap.smulRight` as a continuous trilinear map:
 `smulRightL c f x = c x • f`. This is the continuous analogue of `ContinuousLinearMap.smulRightₗ`.
 
 The hypothesis that `𝕜` is nontrivially normed is essential to guarantee continuity in `f`.
 This holds because `(f, x) ↦ c x • f` is jointly continuous. The map is also continuous in the
-variable `c` since a bounded set of `F` is absorbed by every neighborhood of zero. -/
+variable `c` since a bounded set of `F` is absorbed by every neighborhood of zero.
+-/
 @[simps! apply_apply]
 def smulRightL : (E →L[𝕜] S) →L[𝕜] F →L[𝕜₂] E →L[𝕜] F :=
   letI L : (E →L[𝕜] S) →ₗ[𝕜] F →L[𝕜₂] E →L[𝕜] F :=
@@ -609,7 +659,7 @@ their endomorphisms. -/
 def conjContinuousAlgEquiv (e : G ≃L[𝕜] H) : (G →L[𝕜] G) ≃A[𝕜] (H →L[𝕜] H) :=
   { e.arrowCongr e with
     map_mul' _ _ := by ext; simp
-    commutes' _ := by ext; simp }
+    map_smul' _ _ := by ext; simp }
 
 @[simp] theorem conjContinuousAlgEquiv_apply_apply (e : G ≃L[𝕜] H) (f : G →L[𝕜] G) (x : H) :
     e.conjContinuousAlgEquiv f x = e (f (e.symm x)) := rfl

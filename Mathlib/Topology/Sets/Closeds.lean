@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed sets
 
@@ -16,22 +19,20 @@ We define a few types of closed sets in a topological space.
 ## Main Definitions
 
 For a topological space `α`,
+
 * `TopologicalSpace.Closeds α`: The type of closed sets.
 * `TopologicalSpace.Clopens α`: The type of clopen sets.
 -/
 
 @[expose] public section
 
-
 open Order OrderDual Set Topology
-
 
 variable {ι α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
 namespace TopologicalSpace
 
 /-! ### Closed sets -/
-
 
 /-- The type of closed subsets of a topological space. -/
 structure Closeds (α : Type*) [TopologicalSpace α] where
@@ -53,7 +54,7 @@ instance : CanLift (Set α) (Closeds α) (↑) IsClosed where
 theorem isClosed (s : Closeds α) : IsClosed (s : Set α) :=
   s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Closeds α) : Set α := s
 
 initialize_simps_projections Closeds (carrier → coe, as_prefix coe)
@@ -303,7 +304,6 @@ theorem Opens.isCoatom_iff [T1Space α] {s : Opens α} :
 
 /-! ### Clopen sets -/
 
-
 /-- The type of clopen sets of a topological space. -/
 structure Clopens (α : Type*) [TopologicalSpace α] where
   /-- the carrier set, i.e. the points in this set -/
@@ -325,7 +325,7 @@ lemma isOpen (s : Clopens α) : IsOpen (s : Set α) := s.isClopen.isOpen
 
 lemma isClosed (s : Clopens α) : IsClosed (s : Set α) := s.isClopen.isClosed
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Clopens α) : Set α := s
 
 initialize_simps_projections Clopens (carrier → coe, as_prefix coe)
@@ -413,7 +413,7 @@ theorem isIrreducible (s : IrreducibleCloseds α) : IsIrreducible (s : Set α) :
 
 theorem isClosed (s : IrreducibleCloseds α) : IsClosed (s : Set α) := s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : IrreducibleCloseds α) : Set α := s
 
 initialize_simps_projections IrreducibleCloseds (carrier → coe, as_prefix coe)
@@ -452,7 +452,7 @@ The equivalence between `IrreducibleCloseds α` and `{x : Set α // IsIrreducibl
 @[simps apply symm_apply]
 def equivSubtype : IrreducibleCloseds α ≃ { x : Set α // IsIrreducible x ∧ IsClosed x } where
   toFun a  := ⟨a.carrier, a.isIrreducible', a.isClosed'⟩
-  invFun a := ⟨a.1, a.2.1, a.2.2⟩
+  invFun a := ⟨a.val, a.property.1, a.property.2⟩
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /--
@@ -461,7 +461,7 @@ The equivalence between `IrreducibleCloseds α` and `{x : Set α // IsClosed x �
 @[simps apply symm_apply]
 def equivSubtype' : IrreducibleCloseds α ≃ { x : Set α // IsClosed x ∧ IsIrreducible x } where
   toFun a  := ⟨a.carrier, a.isClosed', a.isIrreducible'⟩
-  invFun a := ⟨a.1, a.2.2, a.2.1⟩
+  invFun a := ⟨a.val, a.property.2, a.property.1⟩
 
 variable (α) in
 /-- The equivalence `IrreducibleCloseds α ≃ { x : Set α // IsIrreducible x ∧ IsClosed x }` is an
@@ -520,15 +520,15 @@ def orderIsoOfIsOpenEmbedding (f : β → α) (h : IsOpenEmbedding f) :
     nonempty_preimage_closure_image h.continuous T T.isIrreducible'.nonempty⟩
   invFun V :=
     { carrier := f ⁻¹' V
-      isIrreducible' := ⟨V.2, V.1.isIrreducible'.isPreirreducible.preimage h⟩
-      isClosed' := V.1.isClosed'.preimage h.continuous }
+      isIrreducible' := ⟨V.property, V.val.isIrreducible'.isPreirreducible.preimage h⟩
+      isClosed' := V.val.isClosed'.preimage h.continuous }
   left_inv V := by
     ext
     simp [h.isOpenMap.preimage_closure_image h.injective h.continuous _ V.isClosed]
   right_inv V := by
     ext
-    simp [closure_image_preimage_of_isPreirreducible f h.isOpenMap V V.2 V.1.isIrreducible'.2
-      V.1.isClosed']
+    simp [closure_image_preimage_of_isPreirreducible f h.isOpenMap V V.property
+      V.val.isIrreducible'.2 V.val.isClosed']
   map_rel_iff' {a b} := by
     refine ⟨fun hle ↦ ?_, fun hle ↦ map_mono h.continuous hle⟩
     simpa [← h.isEmbedding.closure_eq_preimage_closure_image, a.isClosed.closure_eq,

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Elementwise
 public import Mathlib.CategoryTheory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category `Type`.
 
@@ -34,6 +37,7 @@ We define `uliftFunctor`, from `Type u` to `Type (max u v)`, and show that it is
 (but not, of course, essentially surjective).
 
 We prove some basic facts about the category `Type`:
+
 *  epimorphisms are surjections and monomorphisms are injections,
 * `Iso` is both `Iso` and `Equiv` to `Equiv` (at least within a fixed universe),
 * every type level `IsLawfulFunctor` gives a categorical functor `Type ⥤ Type`
@@ -159,10 +163,8 @@ lemma ofHom_eq {X Y : Type u} (f : X ⟶ Y) : ofHom f = f :=
 @[simp high]
 lemma hom_ofHom {X Y : Type u} (f : X → Y) : Hom.hom (ofHom f) = Fun.mk f := rfl
 
-@[simp]
 lemma ofHom_hom {X Y : Type u} (f : X ⟶ Y) : ofHom (Hom.hom f) = f := rfl
 
-@[simp]
 lemma ofHom_apply {X Y : Type u} (f : X → Y) (x : X) :
     (↾f) x = f x :=
   rfl
@@ -212,7 +214,8 @@ namespace Functor
 
 variable {J : Type u} [Category.{v} J]
 
-/-- The sections of a functor `F : J ⥤ Type` are
+/--
+The sections of a functor `F : J ⥤ Type` are
 the choices of a point `u j : F.obj j` for each `j`,
 such that `F.map f (u j) = u j'` for every morphism `f : j ⟶ j'`.
 
@@ -235,8 +238,8 @@ variable (J)
 @[simps]
 def sectionsFunctor : (J ⥤ Type w) ⥤ Type max u w where
   obj F := F.sections
-  map {F G} φ := ↾fun x ↦ ⟨fun j => φ.app j (x.1 j), fun {j j'} f =>
-    by simp [← NatTrans.naturality_apply, x.2 f]⟩
+  map {F G} φ := ↾fun x ↦ ⟨fun j => φ.app j (x.val j), fun {j j'} f =>
+    by simp [← NatTrans.naturality_apply, x.property f]⟩
 
 end Functor
 
@@ -251,8 +254,11 @@ attribute [elementwise (attr := simp)] eqToHom_map_comp
 
 variable {D : Type u'} [𝒟 : Category.{u'} D] (I J : D ⥤ C) (ρ : I ⟶ J) {W : D}
 
-attribute [elementwise nosimp] Functor.map_hom_inv Functor.map_inv_hom
+attribute [elementwise nosimp] IsIso.hom_inv_id_map IsIso.inv_hom_id_map
   Functor.map_hom_inv' Functor.map_inv_hom'
+
+set_option linter.deprecated false in
+attribute [elementwise nosimp] Functor.map_hom_inv Functor.map_inv_hom
 
 attribute [elementwise (attr := simp)] Iso.hom_inv_id_app Iso.inv_hom_id_app
 
@@ -442,6 +448,12 @@ theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
     IsSplitEpi f ↔ Function.Surjective f :=
   Iff.intro (fun _ => surjective_of_epi _)
     fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
+
+theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
+    IsSplitMono f ↔ Function.Injective f := by
+  refine ⟨fun _ ↦ injective_of_mono f, fun hf ↦ ?_⟩
+  obtain ⟨g, hg⟩ := hf.hasLeftInverse
+  exact IsSplitMono.mk' { retraction := ↾g }
 
 end CategoryTheory
 

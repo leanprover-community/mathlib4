@@ -5,13 +5,16 @@ Authors: Aaron Anderson, Jalex Stark, Kyle Miller, Alena Gusakov, Hunter Monroe
 -/
 module
 
-public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Basic.Rel
 public import Mathlib.Combinatorics.SimpleGraph.Init
 public import Mathlib.Data.Sym.Sym2.Card
-public import Mathlib.Order.CompleteBooleanAlgebra
 
+import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Order.CompleteBooleanAlgebra
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Simple graphs
@@ -21,13 +24,9 @@ This module defines simple graphs on a vertex type `V` as an irreflexive symmetr
 ## Main definitions
 
 * `SimpleGraph` is a structure for symmetric, irreflexive relations.
-
 * `SimpleGraph.neighborSet` is the `Set` of vertices adjacent to a given vertex.
-
 * `SimpleGraph.commonNeighbors` is the intersection of the neighbor sets of two given vertices.
-
 * `SimpleGraph.incidenceSet` is the `Set` of edges containing a given vertex.
-
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `SimpleGraph` forms a
   `CompleteAtomicBooleanAlgebra`. In other words, this is the complete lattice of spanning subgraphs
   of the complete graph.
@@ -50,9 +49,9 @@ attribute [aesop norm (rule_sets := [SimpleGraph])] irrefl_def
 A variant of the `aesop` tactic for use in the graph library. Changes relative
 to standard `aesop`:
 
-- We use the `SimpleGraph` rule set in addition to the default rule sets.
-- We instruct Aesop's `intro` rule to unfold with `default` transparency.
-- We instruct Aesop to fail if it can't fully solve the goal. This allows us to
+* We use the `SimpleGraph` rule set in addition to the default rule sets.
+* We instruct Aesop's `intro` rule to unfold with `default` transparency.
+* We instruct Aesop to fail if it can't fully solve the goal. This allows us to
   use `aesop_graph` for auto-params.
 -/
 macro (name := aesop_graph) "aesop_graph" c:Aesop.tactic_clause* : tactic =>
@@ -104,7 +103,8 @@ attribute [grind ext] SimpleGraph.ext
 @[simps]
 def SimpleGraph.mk' {V : Type u} :
     {adj : V → V → Bool // (∀ x y, adj x y = adj y x) ∧ (∀ x, ¬ adj x x)} ↪ SimpleGraph V where
-  toFun x := ⟨fun v w ↦ x.1 v w, ⟨fun v w ↦ by simp [x.2.1]⟩, ⟨fun v ↦ by simp [x.2.2]⟩⟩
+  toFun x := ⟨fun v w ↦ x.val v w, ⟨fun v w ↦ by simp [x.property.1]⟩,
+    ⟨fun v ↦ by simp [x.property.2]⟩⟩
   inj' := by
     rintro ⟨adj, _⟩ ⟨adj', _⟩
     simp only [mk.injEq, Subtype.mk.injEq]
@@ -458,7 +458,8 @@ section EdgeSet
 
 variable {G₁ G₂ : SimpleGraph V}
 
-/-- The edges of G consist of the unordered pairs of vertices related by
+/--
+The edges of G consist of the unordered pairs of vertices related by
 `G.Adj`. This is the order embedding; for the edge set of a particular graph, see
 `SimpleGraph.edgeSet`.
 
@@ -768,7 +769,6 @@ theorem disjoint_left {G H : SimpleGraph V} : Disjoint G H ↔ ∀ x y, G.Adj x 
 
 /-! ### Incidence set -/
 
-
 /-- Set of edges incident to a given vertex, aka incidence set. -/
 def incidenceSet (v : V) : Set (Sym2 V) :=
   { e ∈ G.edgeSet | v ∈ e }
@@ -785,7 +785,7 @@ theorem mk'_mem_incidenceSet_right_iff : s(a, b) ∈ G.incidenceSet b ↔ G.Adj 
   and_iff_left <| Sym2.mem_mk_right _ _
 
 theorem edge_mem_incidenceSet_iff {e : G.edgeSet} : ↑e ∈ G.incidenceSet a ↔ a ∈ (e : Sym2 V) :=
-  and_iff_right e.2
+  and_iff_right e.property
 
 theorem iUnion_incidenceSet : ⋃ v, G.incidenceSet v = G.edgeSet := by
   ext ⟨_, _⟩
@@ -1006,8 +1006,8 @@ theorem incidence_other_neighbor_edge {v w : V} (h : w ∈ G.neighborSet v) :
 vertex and the set of vertices adjacent to the vertex. -/
 @[simps]
 def incidenceSetEquivNeighborSet (v : V) : G.incidenceSet v ≃ G.neighborSet v where
-  toFun e := ⟨G.otherVertexOfIncident e.2, G.incidence_other_prop e.2⟩
-  invFun w := ⟨s(v, w.1), G.mem_incidence_iff_neighbor.mpr w.2⟩
+  toFun e := ⟨G.otherVertexOfIncident e.property, G.incidence_other_prop e.property⟩
+  invFun w := ⟨s(v, w.val), G.mem_incidence_iff_neighbor.mpr w.property⟩
   left_inv x := by simp [otherVertexOfIncident]
   right_inv := fun ⟨w, hw⟩ => by
     simp only [Subtype.mk.injEq]

@@ -6,9 +6,13 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.NumberTheory.NumberField.FractionalIdeal
 public import Mathlib.NumberTheory.NumberField.Units.Basic
+
+import Mathlib.MeasureTheory.Measure.Haar.Unique
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Canonical embedding of a number field
@@ -22,11 +26,9 @@ into the type `(K →+* ℂ) → ℂ` of `ℂ`-vectors indexed by the complex em
 
 * `NumberField.canonicalEmbedding`: the ring homomorphism `K →+* ((K →+* ℂ) → ℂ)` defined by
   sending `x : K` to the vector `(φ x)` indexed by `φ : K →+* ℂ`.
-
 * `NumberField.canonicalEmbedding.integerLattice.inter_ball_finite`: the intersection of the
   image of the ring of integers by the canonical embedding and any ball centered at `0` of finite
   radius is finite.
-
 * `NumberField.mixedEmbedding`: the ring homomorphism from `K` to the mixed space
   `K →+* ({ w // IsReal w } → ℝ) × ({ w // IsComplex w } → ℂ)` that sends `x ∈ K` to `(φ_w x)_w`
   where `φ_w` is the embedding associated to the infinite place `w`. In particular, if `w` is real
@@ -176,7 +178,8 @@ theorem integralBasis_repr_apply [NumberField K] (x : K) (i : Free.ChooseBasisIn
     rw [LinearMap.codRestrict_apply, AlgHom.toLinearMap_apply, Basis.restrictScalars_apply,
       latticeBasis_apply]
     rfl
-  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this, Basis.repr_self]
+  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
+    Basis.repr_self]
 
 end NumberField.canonicalEmbedding
 
@@ -369,8 +372,8 @@ theorem forall_normAtPlace_eq_zero_iff {x : mixedSpace K} :
     (∀ w, normAtPlace w x = 0) ↔ x = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · ext w
-    · exact norm_eq_zero.mp (normAtPlace_apply_of_isReal w.prop _ ▸ h w.1)
-    · exact norm_eq_zero.mp (normAtPlace_apply_of_isComplex w.prop _ ▸ h w.1)
+    · exact norm_eq_zero.mp (normAtPlace_apply_of_isReal w.prop _ ▸ h w.val)
+    · exact norm_eq_zero.mp (normAtPlace_apply_of_isComplex w.prop _ ▸ h w.val)
   · simp_rw [h, map_zero, implies_true]
 
 @[simp]
@@ -391,8 +394,8 @@ theorem nnNorm_eq_sup_normAtPlace (x : mixedSpace K) :
     ‖x‖₊ = univ.sup fun w ↦ .mk (normAtPlace w x) (normAtPlace_nonneg w x) := by
   have :
       (univ : Finset (InfinitePlace K)) =
-      (univ.image (fun w : {w : InfinitePlace K // IsReal w} ↦ w.1)) ∪
-      (univ.image (fun w : {w : InfinitePlace K // IsComplex w} ↦ w.1)) := by
+      (univ.image (fun w : {w : InfinitePlace K // IsReal w} ↦ w.val)) ∪
+      (univ.image (fun w : {w : InfinitePlace K // IsComplex w} ↦ w.val)) := by
     ext; simp [isReal_or_isComplex]
   rw [this, sup_union, univ.sup_image, univ.sup_image,
     Prod.nnNorm_def, Pi.nnNorm_def, Pi.nnNorm_def]
@@ -409,7 +412,7 @@ open scoped Classical in
 theorem norm_eq_sup'_normAtPlace (x : mixedSpace K) :
     ‖x‖ = univ.sup' univ_nonempty fun w ↦ normAtPlace w x := by
   rw [← coe_nnNorm, nnNorm_eq_sup_normAtPlace, ← sup'_eq_sup univ_nonempty, ← NNReal.val_eq_coe,
-    ← OrderHom.Subtype.val_coe, map_finset_sup', OrderHom.Subtype.val_coe]
+    ← Nonneg.valOrderEmbedding_apply, map_finset_sup']
   simp
 
 /-- The norm of `x` is `∏ w, (normAtPlace x) ^ mult w`. It is defined such that the norm of
@@ -716,7 +719,8 @@ theorem latticeBasis_repr_apply (x : K) (i : ChooseBasisIndex ℤ (𝓞 K)) :
     rw [LinearMap.codRestrict_apply, AlgHom.toLinearMap_apply, Basis.restrictScalars_apply,
       latticeBasis_apply]
     rfl
-  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this, Basis.repr_self]
+  simp_rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
+    Basis.repr_self]
 
 variable (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
 
@@ -975,7 +979,6 @@ theorem negAt_signSet_apply_isReal (x : mixedSpace K) (w : {w // IsReal w}) :
   · rw [negAt_apply_isReal_and_mem _ hw, Real.norm_of_nonpos hw]
   · rw [negAt_apply_isReal_and_notMem _ hw, Real.norm_of_nonneg (lt_of_not_ge hw).le]
 
-@[simp]
 theorem negAt_signSet_apply_isComplex (x : mixedSpace K) (w : {w // IsComplex w}) :
     (negAt (signSet x) x).2 w = x.2 w := rfl
 
@@ -1123,10 +1126,10 @@ The continuous linear map from `realSpace K` to `mixedSpace K` which is the iden
 places and the natural map `ℝ → ℂ` at complex places.
 -/
 def mixedSpaceOfRealSpace : realSpace K →L[ℝ] mixedSpace K :=
-  .prod (.pi fun w ↦ .proj w.1) (.pi fun w ↦ Complex.ofRealCLM.comp (.proj w.1))
+  .prod (.pi fun w ↦ .proj w.val) (.pi fun w ↦ Complex.ofRealCLM.comp (.proj w.val))
 
 theorem mixedSpaceOfRealSpace_apply (x : realSpace K) :
-    mixedSpaceOfRealSpace x = ⟨fun w ↦ x w.1, fun w ↦ x w.1⟩ := rfl
+    mixedSpaceOfRealSpace x = ⟨fun w ↦ x w.val, fun w ↦ x w.val⟩ := rfl
 
 variable (K) in
 theorem injective_mixedSpaceOfRealSpace :

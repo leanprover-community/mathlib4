@@ -5,10 +5,14 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios, Nir Paz
 -/
 module
 
+public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Ordinal.FundamentalSequence
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Regular cardinals
@@ -49,6 +53,15 @@ theorem IsRegular.cof_ord (H : c.IsRegular) : c.ord.cof = c :=
 theorem IsRegular.cof_omega_eq {o : Ordinal} (H : (ℵ_ o).IsRegular) : (ω_ o).cof = ℵ_ o := by
   rw [← ord_aleph, H.cof_ord]
 
+theorem IsRegular.isRegularCardinalOrder_toType {c : Cardinal} (hc : c.IsRegular) :
+    IsRegularCardinalOrder c.ord.ToType :=
+  ⟨by simp [hc.cof_ord]⟩
+
+theorem IsRegular.isRegularCardinalOrder_Iio {c : Cardinal} (hc : c.IsRegular) :
+    IsRegularCardinalOrder (Iio c.ord) := by
+  constructor
+  rw [cof_Iio, type_lt_Iio, ← lift_cof, ← lift_ord, hc.cof_ord]
+
 theorem IsRegular.pos (H : c.IsRegular) : 0 < c :=
   aleph0_pos.trans_le H.aleph0_le
 
@@ -70,6 +83,7 @@ lemma IsRegular.ne_zero (H : c.IsRegular) : c ≠ 0 :=
 theorem isRegular_aleph0 : IsRegular ℵ₀ :=
   ⟨le_rfl, by simp⟩
 
+@[instance]
 lemma fact_isRegular_aleph0 : Fact (IsRegular ℵ₀) where
   out := isRegular_aleph0
 
@@ -83,7 +97,7 @@ theorem isRegular_succ {c : Cardinal} (hc : ℵ₀ ≤ c) : IsRegular (succ c) :
   refine card_iSup_Iio_le ?_ fun i ↦ ?_
   · simpa using hc'
   · rw [card_le_iff]
-    exact (isSuccLimit_ord hc₀).add_one_lt (f i).2
+    exact (isSuccLimit_ord hc₀).add_one_lt (f i).property
 
 theorem isRegular_aleph_one : IsRegular ℵ₁ := by
   rw [← succ_aleph0]
@@ -204,7 +218,7 @@ theorem derivFamily_lt_ord_lift {ι : Type u} {f : ι → Ordinal → Ordinal} {
     rw [derivFamily_limit f hb]
     apply Ordinal.lift_iSup_lt_of_lt_cof
     · rwa [← lift_cof, hc.cof_ord, cardinalMk_Iio, lift_lift, lift_lt, ← lt_ord]
-    · exact fun i ↦ H i.1 i.2 <| i.2.trans hb'
+    · exact fun i ↦ H i.val i.property <| i.property.trans hb'
 
 theorem derivFamily_lt_ord {ι} {f : ι → Ordinal → Ordinal} {c} (hc : IsRegular c) (hι : #ι < c)
     (hc' : c ≠ ℵ₀) (hf : ∀ (i), ∀ b < c.ord, f i b < c.ord) {a} :

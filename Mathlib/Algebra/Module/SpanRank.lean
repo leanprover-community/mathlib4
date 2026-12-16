@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import Mathlib.RingTheory.Finiteness.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimum Cardinality of generating set of a submodule
 
@@ -28,7 +31,6 @@ implemented as `spanFinrank` and `spanRank`.
 
 * `FG.exists_span_set_card_eq_spanFinrank` : Any submodule has a generating set of cardinality equal
   to `spanRank`.
-
 * `rank_eq_spanRank_of_free` : For a ring `R` (not necessarily commutative) satisfying
   `StrongRankCondition R`, if `M` is a free `R`-module, then the `spanRank` of `M` equals to the
   rank of M.
@@ -38,9 +40,11 @@ implemented as `spanFinrank` and `spanRank`.
   to the rank of M.
 
 ## Tags
+
 submodule, generating subset, span rank
 
 ## Remark
+
 Note that the corresponding API - `Module.rank` is only defined for a module rather than a
 submodule, so there is some asymmetry here. Further refactoring might be needed if this difference
 creates a friction later on.
@@ -77,21 +81,21 @@ lemma spanRank_toENat_eq_iInf_encard (p : Submodule R M) : p.spanRank.toENat =
   · have := congrFun toENat_comp_ofENat.{u}.symm (⨅ (s : Set M) (_ : span R s = p), s.encard)
     rw [id_eq] at this; rw [this]
     refine toENat.monotone' (le_ciInf fun s ↦ ?_)
-    have : ofENat.{u} (⨅ (s' : Set M), ⨅ (_ : span R s' = p), s'.encard) ≤ ofENat s.1.encard :=
-      ofENatHom.monotone' (le_trans (ciInf_le' _ s.1) (ciInf_le' _ s.2))
+    have : ofENat.{u} (⨅ (s' : Set M), ⨅ (_ : span R s' = p), s'.encard) ≤ ofENat s.val.encard :=
+      ofENatHom.monotone' (le_trans (ciInf_le' _ s.val) (ciInf_le' _ s.property))
     apply le_trans this
     rw [Set.encard, ENat.card]
     exact Cardinal.ofENat_toENat_le _
 
 lemma spanRank_toENat_eq_iInf_finset_card (p : Submodule R M) :
-    p.spanRank.toENat = ⨅ (s : {s : Finset M // span R s = p}), (s.1.card : ℕ∞) := by
+    p.spanRank.toENat = ⨅ (s : {s : Finset M // span R s = p}), (s.val.card : ℕ∞) := by
   rw [spanRank_toENat_eq_iInf_encard]
   rcases eq_or_ne (⨅ (s : Set M) (_ : span R s = p), s.encard) ⊤ with (h1 | h2)
   · rw [h1, eq_comm]; simp_rw [iInf_eq_top] at h1 ⊢
-    exact fun s ↦ False.elim (Set.encard_ne_top_iff.mpr s.1.finite_toSet (h1 s.1 s.2))
+    exact fun s ↦ False.elim (Set.encard_ne_top_iff.mpr s.val.finite_toSet (h1 s.val s.property))
   · simp_rw [← Set.encard_coe_eq_coe_finsetCard]
     apply le_antisymm
-    · exact le_iInf fun s ↦ iInf₂_le (s.1 : Set M) s.2
+    · exact le_iInf fun s ↦ iInf₂_le (s.val : Set M) s.property
     · refine le_iInf fun s ↦ le_iInf fun h ↦ ?_
       by_cases hs : s.Finite
       · exact iInf_le_of_le ⟨hs.toFinset, by simpa⟩ (by simp)
@@ -99,7 +103,7 @@ lemma spanRank_toENat_eq_iInf_finset_card (p : Submodule R M) :
         exact OrderTop.le_top _
 
 lemma spanFinrank_eq_iInf (p : Submodule R M) :
-    p.spanFinrank = ⨅ (s : {s : Finset M // span R s = p}), s.1.card := by
+    p.spanFinrank = ⨅ (s : {s : Finset M // span R s = p}), s.val.card := by
   simp [spanFinrank, Cardinal.toNat, spanRank_toENat_eq_iInf_finset_card, ENat.iInf_toNat]
 
 /-- A submodule's `spanRank` is finite if and only if it is finitely generated. -/
@@ -110,7 +114,7 @@ lemma spanRank_finite_iff_fg {p : Submodule R M} : p.spanRank < aleph0 ↔ p.FG 
   · rintro h
     obtain ⟨s, hs⟩ : ⨅ (s : {s : Set M // span R s = p}), #s ∈
       Set.range (fun (s : {s : Set M // span R s = p}) ↦ #s) := csInf_mem ⟨#p, ⟨⟨p, by simp⟩, rfl⟩⟩
-    refine ⟨s.1, ?_, s.2⟩
+    refine ⟨s.val, ?_, s.property⟩
     simpa [← hs] using h
   · rintro ⟨s, hs₁, hs₂⟩
     exact (ciInf_le' _ ⟨s, hs₂⟩).trans_lt (by simpa)
@@ -147,14 +151,15 @@ lemma spanRank_span_range_of_linearIndependent [RankCondition R] {ι : Type u} {
     (hv : v.Injective) (hs : LinearIndependent R v) :
     (span R (.range v)).spanRank = #ι := by
   refine le_antisymm (le_trans (spanRank_span_le_card _) mk_range_le) (le_ciInf fun x ↦ ?_)
-  have : #x.1 = #((Subtype.val : span R (.range v) → _) ⁻¹' x.1) :=
-    (mk_preimage_of_injective_of_subset_range _ _ Subtype.val_injective (by simp [← x.2])).symm
+  have : #x.val = #((Subtype.val : span R (.range v) → _) ⁻¹' x.val) :=
+    (mk_preimage_of_injective_of_subset_range _ _ Subtype.val_injective
+      (by simp [← x.property])).symm
   rw [this]
-  refine le_trans ?_ ((Module.Basis.span hs).le_span (R := R) (J := Subtype.val ⁻¹' x.1) ?_)
+  refine le_trans ?_ ((Module.Basis.span hs).le_span (R := R) (J := Subtype.val ⁻¹' x.val) ?_)
   · rw [mk_range_eq]
     exact .of_comp (f := Subtype.val) (by convert hv; ext; simp [Module.Basis.span_apply])
   · apply map_injective_of_injective (f := (span R _).subtype) (injective_subtype _)
-    simp [map_span, Set.image_preimage_eq_inter_range, ← x.2]
+    simp [map_span, Set.image_preimage_eq_inter_range, ← x.property]
 
 lemma spanRank_span_of_linearIndepOn [RankCondition R] (s : Set M) (hs : LinearIndepOn R id s) :
     (span R s).spanRank = #s := by
@@ -175,7 +180,7 @@ theorem exists_span_set_card_eq_spanRank (p : Submodule R M) :
   rw [spanRank]
   obtain ⟨s, hs⟩ : ⨅ (s : {s : Set M // span R s = p}), #s ∈
     Set.range (fun (s : {s : Set M // span R s = p}) ↦ #s) := csInf_mem ⟨#p, ⟨⟨p, by simp⟩, rfl⟩⟩
-  exact ⟨s.1, ⟨hs, s.2⟩⟩
+  exact ⟨s.val, ⟨hs, s.property⟩⟩
 
 /-- Constructs a generating set with cardinality equal to the `spanFinrank` of the submodule when
   the submodule is finitely generated. -/
@@ -249,9 +254,8 @@ lemma FG.generators_ncard {p : Submodule R M} (h : p.FG) :
      ENat.card, generators_card, toNat_toENat, ← spanFinrank]
   exact (fg_iff_spanRank_eq_spanFinrank.mpr h).symm
 
-lemma FG.finite_generators {p : Submodule R M} (hp : p.FG) :
-    p.generators.Finite := by
-  rw [← Cardinal.lt_aleph0_iff_set_finite, Submodule.generators_card]
+lemma FG.finite_generators {p : Submodule R M} (hp : p.FG) : p.generators.Finite := by
+  rw [← Cardinal.mk_set_lt_aleph0_iff, Submodule.generators_card]
   exact spanRank_finite_iff_fg.mpr hp
 
 /-- The span of the generators equals the submodule. -/
@@ -389,14 +393,14 @@ lemma Ideal.lift_spanRank_map_le (f : R →+* T) (I : Ideal R) :
     Cardinal.lift.{u} (I.map f).spanRank ≤ Cardinal.lift.{v} I.spanRank := by
   rw [← generators_card I, lift_spanRank_le_iff_exists_span_set_card_le]
   refine ⟨f '' I.generators, Cardinal.mk_image_le_lift, le_antisymm (span_le.2 (fun s ⟨r, hr, hfr⟩ ↦
-    hfr ▸ mem_map_of_mem _ <| span_generators I ▸ subset_span hr)) ?_⟩
+    by rw [← hfr]; exact mem_map_of_mem _ <| span_generators I ▸ subset_span hr)) ?_⟩
   refine map_le_of_le_comap (fun r hr ↦ ?_)
   simp only [submodule_span_eq, mem_comap]
   rw [← map_span, ← submodule_span_eq, span_generators]
   exact mem_map_of_mem f hr
 
 lemma Ideal.lift_spanRank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    Cardinal.lift.{u} (I.map f).spanRank = Cardinal.lift.{v} I.spanRank := by
+    Cardinal.lift.{u} (I.map (f : R →+* T)).spanRank = Cardinal.lift.{v} I.spanRank := by
   apply (I.lift_spanRank_map_le (f : R →+* T)).antisymm
   nth_rw 1 [← Ideal.map_of_equiv f (I := I)]
   exact Ideal.lift_spanRank_map_le (f.symm : T →+* R) _
@@ -406,7 +410,7 @@ lemma Ideal.spanRank_map_le (f : R →+* S) (I : Ideal R) : (I.map f).spanRank �
 
 @[simp]
 lemma Ideal.spanRank_map_eq_of_ringEquiv (f : R ≃+* S) (I : Ideal R) :
-    (I.map f).spanRank = I.spanRank := by
+    (I.map (f : R →+* S)).spanRank = I.spanRank := by
   simpa using I.lift_spanRank_map_eq_of_ringEquiv f
 
 lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
@@ -417,7 +421,7 @@ lemma Ideal.spanFinrank_map_le_of_fg (f : R →+* T) {I : Ideal R} (hI : I.FG) :
 
 @[simp]
 lemma Ideal.spanFinrank_map_eq_of_ringEquiv (f : R ≃+* T) (I : Ideal R) :
-    (I.map f).spanFinrank = I.spanFinrank := by
+    (I.map (f : R →+* T)).spanFinrank = I.spanFinrank := by
   rw [Submodule.spanFinrank, Submodule.spanFinrank, ← Cardinal.toNat_lift.{u, v},
     ← Cardinal.toNat_lift.{v, u}, I.lift_spanRank_map_eq_of_ringEquiv f]
 
@@ -450,7 +454,7 @@ theorem Submodule.rank_le_spanRank [StrongRankCondition R] :
     Module.rank R M ≤ (⊤ : Submodule R M).spanRank := by
   rw [Module.rank_def, Submodule.spanRank]
   refine ciSup_le' (fun ι ↦ (le_ciInf fun s ↦ ?_))
-  have := linearIndependent_le_span'' ι.2 s.1 s.2
+  have := linearIndependent_le_span'' ι.property s.val s.property
   simpa
 
 end rank
