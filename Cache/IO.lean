@@ -305,9 +305,11 @@ def asLTar (hash : ModuleHash) : String :=
 def ofUInt64 (n : UInt64) : ModuleHash :=
   ⟨Nat.toHexDigits n.toNat 8⟩
 
-/-- The hash that the file stem `stem` names, if `stem` is lowercase hexadecimal digits. -/
+/-- The hash that the file stem `stem` names, if `stem` is 16 or 64 lowercase hexadecimal
+digits. -/
 def ofFileStem? (stem : String) : Option ModuleHash :=
-  if !stem.isEmpty && stem.all (fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')) then
+  if (stem.length == 16 || stem.length == 64) &&
+      stem.all (fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')) then
     some ⟨stem⟩
   else
     none

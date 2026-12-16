@@ -401,6 +401,8 @@ def test_hashFromFileName : IO Unit := do
     (hashFromFileName "nothexa.ltar.31415.part" == none)
   assertTrue "uppercase digits are not a hash: file names have lowercase digits"
     (hashFromFileName "DEADBEEF00112233.ltar" == none)
+  assertTrue "a stem with another number of digits is not a hash"
+    ([15, 17, 63, 65].all fun size => hashFromFileName s!"{"".pushn 'a' size}.ltar" == none)
   -- Directory components are ignored; only the basename's stem is parsed.
   assertTrue "leading path is ignored"
     (hashFromFileName "/path/to/deadbeef00112233.ltar" == some hash)
@@ -568,8 +570,21 @@ def test_moduleHashes : IO Unit := do
       (← hashes)
     IO.FS.writeFile (dir / Cache.IO.CONFIGFILE) "{\"rootHashGeneration\": 7}\n"
     let changed ← hashes
-    assertTrue "generation 7 changes every hash"
-      (["2e5202c89f1ea963", "3e5615acae17fd87"].all fun hash => (changed.splitOn hash).length == 1)
+    assertTrue "generation 7 gives another hash to the same modules"
+      ((changed.splitOn "Mathlib ").length == 2 && (changed.splitOn "Mathlib.B ").length == 2 &&
+        ["2e5202c89f1ea963", "3e5615acae17fd87"].all fun hash =>
+          (changed.splitOn hash).length == 1)
+    -- Two modules with the same content, whose names differ after a dot inside a component.
+    let dotted := [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]
+    for mod in dotted do
+      IO.FS.writeFile (Lean.modToFilePath dir mod "lean") "def a := 1\n"
+    let memo ← withSuppressedOutput <| ReaderT.run
+      (getHashMemo (.ofList (dotted.map fun mod => (mod, Lean.modToFilePath dir mod "lean"))))
+      { mathlibDepPath := dir, srcSearchPath := [dir] }
+    assertTrue "two module names that differ after a dot in a component have different hashes"
+      (match dotted.map (memo.hashMap[·]?) with
+        | [some h1, some h2] => h1 != h2
+        | _ => false)
   finally
     IO.FS.removeDirAll dir
 

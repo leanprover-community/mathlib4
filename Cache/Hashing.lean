@@ -99,19 +99,26 @@ def rootHash (scheme : HashScheme) (config : Config) (rootFiles : List ByteArray
         Sha256.sha256 config.listsText.toUTF8
 
 /--
-The hash value of a module, from the root hash value, the path of the module inside its package
-directory, and the hash values of its content and of its imports.
+The hash value of the module `mod`, from the root hash value, the path of the module inside
+its package directory, and the hash values of its content and of its imports.
 
 In `sha256`, the path follows its size and every other part has 32 bytes, so two different
-lists of parts never give the same bytes to hash.
+lists of parts never give the same bytes to hash. The path is the path of the source file
+(`Lean.modToFilePath`), with `/` between the components.
+
+In `legacy`, the path comes from the printed components of the name. Two modules whose names
+have a dot in a component, such as `Mathlib.«A.B»` and `Mathlib.«A.C»`, have the same path there.
 -/
-def moduleHash (scheme : HashScheme) (root : ByteArray) (path : FilePath)
+def moduleHash (scheme : HashScheme) (root : ByteArray) (mod : Name)
     (content : ByteArray) (imports : List ByteArray) : ByteArray :=
   match scheme with
-  | .legacy => bytesOfUInt64 <| hash <|
+  | .legacy =>
+    let path := mkFilePath (mod.components.map toString) |>.withExtension "lean"
+    bytesOfUInt64 <| hash <|
       root.toUInt64LE! :: hash path.components :: (content :: imports).map (·.toUInt64LE!)
   | .sha256 =>
-    let path := ("/".intercalate path.components).toUTF8
+    let components := mod.components.map (·.toString (escape := false))
+    let path := ("/".intercalate components ++ ".lean").toUTF8
     Sha256.sha256 <| (content :: imports).foldl (· ++ ·) <|
       root ++ bytesOfUInt64 path.size.toUInt64 ++ path
 
@@ -189,12 +196,10 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
   modify fun stt => { stt with depsMap := stt.depsMap.insert mod imports }
   unless inCache do return none
   let some importHashes := importHashes.mapM id | return none
-  -- The path is reconstructed from the module name (e.g. `Mathlib/Init.lean`).
-  let filePath := mkFilePath (mod.components.map toString) |>.withExtension "lean"
   let { scheme, rootHash, .. } ← get
   let contentHash := Task.spawn fun _ => scheme.ofContents content
   let fileHash := contentHash.bind fun content =>
-    Task.mapList (tasks := importHashes.toList) (scheme.moduleHash rootHash filePath content)
+    Task.mapList (tasks := importHashes.toList) (scheme.moduleHash rootHash mod content)
   modify fun stt => { stt with hashes := stt.hashes.insert mod fileHash }
   return some fileHash
 
