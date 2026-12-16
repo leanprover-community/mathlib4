@@ -181,6 +181,10 @@ theorem IsLocalization.isAlgebraic [Nontrivial R] (M : Submonoid R) [IsLocalizat
     refine ⟨C m.val * X - C r, fun eq ↦ hx ?_, by simpa [sub_eq_zero, mul_comm x] using h⟩
     rwa [← eq_mk'_iff_mul_eq, show r = 0 by simpa using congr(($eq).coeff 0), mk'_zero] at h
 
+/-- A fraction ring of a nontrivial commutative ring is algebraic over it. -/
+instance [Nontrivial R] [IsFractionRing R S] : Algebra.IsAlgebraic R S :=
+  IsLocalization.isAlgebraic S (nonZeroDivisors R)
+
 open IsScalarTower
 
 protected theorem IsAlgebraic.algebraMap {a : S} :

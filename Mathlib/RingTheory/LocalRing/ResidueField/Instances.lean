@@ -65,8 +65,9 @@ section prime
 variable [p.IsPrime] [q.IsPrime] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
   [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
 
-instance : Algebra.IsAlgebraic (A ⧸ p) p.ResidueField :=
-  IsLocalization.isAlgebraic _ (nonZeroDivisors (A ⧸ p))
+-- REDUNDANT: follows from the fraction ring instance in `RingTheory/Algebraic/Basic.lean`
+-- instance : Algebra.IsAlgebraic (A ⧸ p) p.ResidueField :=
+--   IsLocalization.isAlgebraic _ (nonZeroDivisors (A ⧸ p))
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.IsIntegral A B] :

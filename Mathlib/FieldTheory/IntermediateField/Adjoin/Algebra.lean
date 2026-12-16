@@ -63,8 +63,9 @@ scoped instance : IsFractionRing (Algebra.adjoin F S) (adjoin F S) :=
   .of_field _ _ fun ⟨_, h⟩ ↦ have ⟨x, hx, y, hy, eq⟩ := mem_adjoin_iff_div.mp h
     ⟨⟨x, hx⟩, ⟨y, hy⟩, Subtype.ext eq⟩
 
-scoped instance : Algebra.IsAlgebraic (Algebra.adjoin F S) (adjoin F S) :=
-  IsLocalization.isAlgebraic _ (nonZeroDivisors (Algebra.adjoin F S))
+-- REDUNDANT: follows from the fraction ring instance in `RingTheory/Algebraic/Basic.lean`
+-- scoped instance : Algebra.IsAlgebraic (Algebra.adjoin F S) (adjoin F S) :=
+--   IsLocalization.isAlgebraic _ (nonZeroDivisors (Algebra.adjoin F S))
 
 end algebraAdjoinAdjoin
 
