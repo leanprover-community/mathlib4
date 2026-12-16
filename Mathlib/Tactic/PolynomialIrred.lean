@@ -84,35 +84,6 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound} \
       that does not divide its leading coefficient"
 
-section CoeffList
-
-/-- The integer coefficients of the explicit polynomial `f`, constant term first and without
-trailing zeros (`norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers). -/
-def intCoeffsOf (f : Expr) : MetaM (List ℤ) :=
-  return ((← coeffsOf f).rdropWhile (· == 0)).map (·.num)
-
-theorem eq_ofCoeffList_cons {p : ℤ[X]} {l : List ℤ} (a : ℤ) (h : p = ofCoeffList l) :
-    C a + X * p = ofCoeffList (a :: l) := by
-  rw [ofCoeffList_cons, h]
-
-/-- The Horner form `p` of `ofCoeffList l`, with a proof of `p = ofCoeffList l`. -/
-def certifyHorner (l : List ℤ) : (p : Q(ℤ[X])) × Q($p = ofCoeffList $l) :=
-  match l with
-  | [] => ⟨q(0), q(ofCoeffList_nil.symm)⟩
-  | a :: t =>
-    let ⟨p, h⟩ := certifyHorner t
-    ⟨q(C $a + X * $p), q(eq_ofCoeffList_cons $a $h)⟩
-
-/-- Proves `f = ofCoeffList l` with the `polynomial` tactic, for the coefficients `l` of `f`. -/
-def proveEqOfCoeffList (f : Q(ℤ[X])) (l : List ℤ) : MetaM Q($f = ofCoeffList $l) := do
-  let ⟨p, h⟩ := certifyHorner l
-  let g ← mkFreshExprMVarQ q($f = $p)
-  AtomM.run .reducible (Polynomial.proveEq g.mvarId!)
-  let hf : Q($f = $p) ← instantiateMVars g
-  return q(($hf).trans $h)
-
-end CoeffList
-
 /-- Configuration for `polynomial_irred`. -/
 structure Config where
   /-- The certificate (searched for by default). -/
@@ -133,9 +104,11 @@ elab_rules : tactic
       unless ← isDefEq M q(ℤ[X]) do
         throwError "`polynomial_irred` does not currently support polynomials outside `ℤ[X]`"
       have f : Q(ℤ[X]) := f
-      let l : List ℤ ← intCoeffsOf f
+      -- `norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers.
+      have l : List ℤ := (← coeffsOf f).map (·.num)
       let h ← proveIrreducible l cert
-      let heq ← proveEqOfCoeffList f l
+      let heq ← mkFreshExprMVarQ q($f = ofCoeffList $l)
+      AtomM.run .reducible (Polynomial.proveEq heq.mvarId!)
       g.assign q(Eq.mpr (congrArg Irreducible $heq) $h)
 
 end Mathlib.Tactic.PolynomialIrred
