@@ -52,6 +52,7 @@ variable (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]
 namespace TopologicalSpace
 
 /-- Type class for Noetherian spaces. It is defined to be spaces whose open sets satisfies ACC. -/
+@[pibase topology P000208]
 abbrev NoetherianSpace : Prop := WellFoundedGT (Opens X)
 
 theorem noetherianSpace_iff_opens : NoetherianSpace X ↔ ∀ s : Opens X, IsCompact (s : Set X) := by

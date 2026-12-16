@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 
+import Mathlib.Topology.UniformSpace.Separation
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -127,6 +129,79 @@ protected theorem TendstoLocallyUniformly.continuous (h : TendstoLocallyUniforml
 protected theorem TendstoUniformly.continuous (h : TendstoUniformly F f p)
     (hc : ∃ᶠ n in p, Continuous (F n)) : Continuous f :=
   h.tendstoLocallyUniformly.continuous hc
+
+/-- Let `F i` and `G i` be two families of functions
+from a topological space to a separated uniform space.
+Suppose that they converge uniformly on a compact set `s`
+to functions `f` and `g`, respectively.
+
+If `F i` and `G i` are continuous on `s` frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x ∈ s`,
+then eventually along `p`, `F i x ≠ G i x` for all `x ∈ s`.
+
+See also `TendstoUniformlyOn.eventually_forall_ne` for the case of `G i x = g x`. -/
+theorem TendstoUniformlyOn.eventually_forall_ne₂ [T0Space β] {F G : ι → α → β} {f g : α → β}
+    (hs : IsCompact s)
+    (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s)
+    (hFc : ∃ᶠ n in p, ContinuousOn (F n) s) (hGc : ∃ᶠ n in p, ContinuousOn (G n) s)
+    (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x ∈ s, F n x ≠ G n x := by
+  rcases (hF.continuousOn hFc).exists_mem_uniformity_basis_of_forall_ne
+    (basis_sets _).comp_uniformity hs (hG.continuousOn hGc) hne
+    with ⟨U, hU, hfgU⟩
+  filter_upwards [hF U hU, hG _ (symmetrize_mem_uniformity hU)] with i hFi hGi x hx hFG
+  exact hfgU x hx ⟨F i x, hFi x hx, hFG ▸ (hGi x hx).2⟩
+
+/-- Let `F i` be a family of functions from a topological space to a separated uniform space.
+Suppose that this family converges uniformly on a compact set `s` to function `f`.
+
+If `F i` is continuous on `s` frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x ∈ s`,
+then eventually along `p`, `F i x ≠ g x` for all `x ∈ s`.
+
+See also `TendstoUniformlyOn.eventually_forall_ne₂`
+for a version with another family of function that converges to `g`. -/
+theorem TendstoUniformlyOn.eventually_forall_ne [T0Space β] {g : α → β}
+    (hs : IsCompact s)
+    (hF : TendstoUniformlyOn F f p s) (hFc : ∃ᶠ n in p, ContinuousOn (F n) s)
+    (hgc : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x ∈ s, F n x ≠ g x :=
+  have := hFc.neBot
+  hF.eventually_forall_ne₂ hs .const_left hFc (.of_forall fun _ ↦ hgc) hne
+
+/-- Let `F i` and `G i` be two families of functions
+from a compact topological space to a separated uniform space.
+Suppose that they converge uniformly to functions `f` and `g`, respectively.
+
+If `F i` and `G i` are continuous frequently along a filter `p` on the index type
+and `f x ≠ g x` for all `x`,
+then eventually along `p`, `F i x ≠ G i x` for all `x`.
+
+See also `TendstoUniformly.eventually_forall_ne` for the case of `G i x = g x`. -/
+theorem TendstoUniformly.eventually_forall_ne₂ [CompactSpace α] [T0Space β]
+    {F G : ι → α → β} {f g : α → β}
+    (hF : TendstoUniformly F f p) (hG : TendstoUniformly G g p)
+    (hFc : ∃ᶠ n in p, Continuous (F n)) (hGc : ∃ᶠ n in p, Continuous (G n))
+    (hne : ∀ x, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x, F n x ≠ G n x := by
+  simp only [← tendstoUniformlyOn_univ, ← continuousOn_univ] at *
+  simpa using hF.eventually_forall_ne₂ isCompact_univ hG hFc hGc fun x _ ↦ hne x
+
+/-- Let `F i` be a family of functions
+from a compact topological space to a separated uniform space.
+Suppose that this family converges uniformly to function `f`.
+
+If `F i` is continuous frequently along a filter `p` on the index type and `f x ≠ g x` for all `x`,
+then eventually along `p`, `F i x ≠ g x` for all `x`.
+
+See also `TendstoUniformly.eventually_forall_ne₂`
+for a version with another family of function that converges to `g`. -/
+theorem TendstoUniformly.eventually_forall_ne [CompactSpace α] [T0Space β] {g : α → β}
+    (hF : TendstoUniformly F f p) (hFc : ∃ᶠ n in p, Continuous (F n))
+    (hgc : Continuous g) (hne : ∀ x, f x ≠ g x) :
+    ∀ᶠ n in p, ∀ x, F n x ≠ g x :=
+  have := hFc.neBot
+  hF.eventually_forall_ne₂ .const_left hFc (.of_forall fun _ ↦ hgc) hne
 
 /-!
 ### Composing limits under uniform convergence

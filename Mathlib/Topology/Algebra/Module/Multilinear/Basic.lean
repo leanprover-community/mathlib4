@@ -95,6 +95,18 @@ def Simps.apply (L₁ : ContinuousMultilinearMap R M₁ M₂) (v : ∀ i, M₁ i
 initialize_simps_projections ContinuousMultilinearMap (-toMultilinearMap,
   toMultilinearMap_toFun → apply)
 
+instance [Subsingleton M₂] : Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  DFunLike.subsingleton_cod
+
+theorem subsingleton_of_dom (i : ι) (hi : Subsingleton (M₁ i)) :
+    Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  have := MultilinearMap.subsingleton_of_dom (M := M₁) (σ := .id R) (N := M₂) i hi
+  toMultilinearMap_injective.subsingleton
+
+instance [∀ i, Subsingleton (M₁ i)] [Nonempty ι] :
+    Subsingleton (ContinuousMultilinearMap R M₁ M₂) :=
+  toMultilinearMap_injective.subsingleton
+
 @[continuity]
 theorem coe_continuous : Continuous (f : (∀ i, M₁ i) → M₂) :=
   f.cont

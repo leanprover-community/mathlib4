@@ -64,6 +64,7 @@ with a metric for which it is complete.
 To endow a Polish space with a complete metric space structure, do
 `letI := upgradeIsCompletelyMetrizable X`.
 -/
+@[pibase topology P000116]
 class PolishSpace (X : Type*) [h : TopologicalSpace X] : Prop
     extends SecondCountableTopology X, IsCompletelyMetrizableSpace X
 

@@ -378,34 +378,22 @@ section AddSub
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E]
 
+@[to_fun hasGaussianLaw_fun_sum]
 lemma iIndepFun.hasGaussianLaw_sum [CompleteSpace E] {ι : Type*} [Fintype ι] {X : ι → Ω → E}
     (hX1 : ∀ i, HasGaussianLaw (X i) P) (hX2 : iIndepFun X P) :
     HasGaussianLaw (∑ i, X i) P :=
   (hX2.hasGaussianLaw hX1).sum
 
-lemma iIndepFun.hasGaussianLaw_fun_sum [CompleteSpace E] {ι : Type*} [Fintype ι] {X : ι → Ω → E}
-    (hX1 : ∀ i, HasGaussianLaw (X i) P) (hX2 : iIndepFun X P) :
-    HasGaussianLaw (fun ω ↦ ∑ i, X i ω) P :=
-    (hX2.hasGaussianLaw hX1).fun_sum
-
+@[to_fun hasGaussianLaw_fun_add]
 lemma iIndepFun.hasGaussianLaw_add [CompleteSpace E] {X Y : Ω → E}
     (hX : HasGaussianLaw X P) (hY : HasGaussianLaw Y P) (h : X ⟂ᵢ[P] Y) :
     HasGaussianLaw (X + Y) P :=
   (h.hasGaussianLaw hX hY).add
 
-lemma iIndepFun.hasGaussianLaw_fun_add [CompleteSpace E] {X Y : Ω → E}
-    (hX : HasGaussianLaw X P) (hY : HasGaussianLaw Y P) (h : X ⟂ᵢ[P] Y) :
-    HasGaussianLaw (fun ω ↦ X ω + Y ω) P :=
-  (h.hasGaussianLaw hX hY).add
-
+@[to_fun hasGaussianLaw_fun_sub]
 lemma iIndepFun.hasGaussianLaw_sub [CompleteSpace E] {X Y : Ω → E}
     (hX : HasGaussianLaw X P) (hY : HasGaussianLaw Y P) (h : X ⟂ᵢ[P] Y) :
     HasGaussianLaw (X - Y) P :=
-  (h.hasGaussianLaw hX hY).sub
-
-lemma iIndepFun.hasGaussianLaw_fun_sub [CompleteSpace E] {X Y : Ω → E}
-    (hX : HasGaussianLaw X P) (hY : HasGaussianLaw Y P) (h : X ⟂ᵢ[P] Y) :
-    HasGaussianLaw (fun ω ↦ X ω - Y ω) P :=
   (h.hasGaussianLaw hX hY).sub
 
 /-- If `X` and `Y` are two Gaussian random variables such that `X` and `Y - X` are independent,
