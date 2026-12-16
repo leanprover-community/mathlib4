@@ -12,32 +12,32 @@ public import Mathlib.CategoryTheory.Sites.Sieves.Shrink
 /-!
 # The sheaf condition for a presieve
 
-We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf *for* a particular
+We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf _for_ a particular
 presieve `R` on `X`:
 
-* A *family of elements* `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in
+* A _family of elements_ `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in
   `R`. See `FamilyOfElements`.
-* The family `x` is *compatible* if, for any `f₁ : Y₁ ⟶ X` and `f₂ : Y₂ ⟶ X` both in `R`,
+* The family `x` is _compatible_ if, for any `f₁ : Y₁ ⟶ X` and `f₂ : Y₂ ⟶ X` both in `R`,
   and any `g₁ : Z ⟶ Y₁` and `g₂ : Z ⟶ Y₂` such that `g₁ ≫ f₁ = g₂ ≫ f₂`, the restriction of
   `x_f₁` along `g₁` agrees with the restriction of `x_f₂` along `g₂`.
   See `FamilyOfElements.Compatible`.
-* An *amalgamation* `t` for the family is an element of `P X` such that for every `f : Y ⟶ X` in
+* An _amalgamation_ `t` for the family is an element of `P X` such that for every `f : Y ⟶ X` in
   `R`, the restriction of `t` on `f` is `x_f`.
   See `FamilyOfElements.IsAmalgamation`.
 
-We then say `P` is *separated* for `R` if every compatible family has at most one amalgamation,
-and it is a *sheaf* for `R` if every compatible family has a unique amalgamation.
+We then say `P` is _separated_ for `R` if every compatible family has at most one amalgamation,
+and it is a _sheaf_ for `R` if every compatible family has a unique amalgamation.
 See `IsSeparatedFor` and `IsSheafFor`.
 
 In the special case where `R` is a sieve, the compatibility condition can be simplified:
 
-* The family `x` is *compatible* if, for any `f : Y ⟶ X` in `R` and `g : Z ⟶ Y`, the restriction of
+* The family `x` is _compatible_ if, for any `f : Y ⟶ X` in `R` and `g : Z ⟶ Y`, the restriction of
   `x_f` along `g` agrees with `x_(g ≫ f)` (which is well defined since `g ≫ f` is in `R`).
   See `FamilyOfElements.SieveCompatible` and `compatible_iff_sieveCompatible`.
 
 In the special case where `C` has pullbacks, the compatibility condition can be simplified:
 
-* The family `x` is *compatible* if, for any `f : Y ⟶ X` and `g : Z ⟶ X` both in `R`,
+* The family `x` is _compatible_ if, for any `f : Y ⟶ X` and `g : Z ⟶ X` both in `R`,
   the restriction of `x_f` along `π₁ : pullback f g ⟶ Y` agrees with the restriction of `x_g`
   along `π₂ : pullback f g ⟶ Z`.
   See `FamilyOfElements.PullbackCompatible` and `pullbackCompatible_iff`.
@@ -63,9 +63,9 @@ which can be convenient.
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* [MM92]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1.
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
 -/
@@ -86,7 +86,7 @@ variable {X Y : C} {S : Sieve X} {R : Presieve X}
 
 /-- A family of elements for a presheaf `P` given a collection of arrows `R` with fixed codomain `X`
 consists of an element of `P Y` for every `f : Y ⟶ X` in `R`.
-A presheaf is a sheaf (resp, separated) if every *compatible* family of elements has exactly one
+A presheaf is a sheaf (resp, separated) if every _compatible_ family of elements has exactly one
 (resp, at most one) amalgamation.
 
 This data is referred to as a `family` in [MM92], Chapter III, Section 4. It is also a concrete
@@ -142,7 +142,7 @@ lemma FamilyOfElements.singletonEquiv_symm_apply_self {X Y : C} (f : X ⟶ Y) (x
     (singletonEquiv P f).symm x f ⟨⟩ = x := by
   simp [singletonEquiv_symm_apply]
 
-/-- A family of elements for the arrow set `R` is *compatible* if for any `f₁ : Y₁ ⟶ X` and
+/-- A family of elements for the arrow set `R` is _compatible_ if for any `f₁ : Y₁ ⟶ X` and
 `f₂ : Y₂ ⟶ X` in `R`, and any `g₁ : Z ⟶ Y₁` and `g₂ : Z ⟶ Y₂`, if the square `g₁ ≫ f₁ = g₂ ≫ f₂`
 commutes then the elements of `P Z` obtained by restricting the element of `P Y₁` along `g₁` and
 restricting the element of `P Y₂` along `g₂` are the same.
@@ -375,7 +375,7 @@ theorem FamilyOfElements.Compatible.map (f : P ⟶ Q) {x : FamilyOfElements P R}
   rwa [← NatTrans.naturality_apply, ← NatTrans.naturality_apply, h]
 
 /--
-The given element `t` of `P.obj (op X)` is an *amalgamation* for the family of elements `x` if every
+The given element `t` of `P.obj (op X)` is an _amalgamation_ for the family of elements `x` if every
 restriction `P.map f.op t = x_f` for every arrow `f` in the presieve `R`.
 
 This is the definition given in https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents,

@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.RingTheory.Finiteness.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional vector spaces
 
@@ -138,13 +141,12 @@ noncomputable def basisSingleton (ι : Type*) [Unique ι] (h : finrank K V = 1) 
       left_inv := fun w => by
         apply_fun b.repr using b.repr.toEquiv.injective
         apply_fun Finsupp.uniqueEquiv default
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          smul_eq_mul, Pi.smul_apply, Finsupp.uniqueEquiv_apply]
+        simp only [Finsupp.single_eq_same, map_smul, Finsupp.uniqueEquiv_apply, smul_apply,
+          smul_eq_mul]
         exact div_mul_cancel₀ _ h
       right_inv := fun f => by
         ext
-        simp only [map_smulₛₗ, Finsupp.coe_smul, Finsupp.single_eq_same,
-          RingHom.id_apply, smul_eq_mul, Pi.smul_apply]
+        simp only [map_smul, smul_apply, smul_eq_mul, Finsupp.single_eq_same]
         exact mul_div_cancel_right₀ _ h }
 
 @[simp]
@@ -437,8 +439,8 @@ omit [FiniteDimensional K V]
 /-- An injective linear map between finite-dimensional modules of equal rank
 is a linear equivalence.
 
-Unlike `LinearEquiv.ofFinrankEq` (which creates an *abstract* linear equivalence from `V` to `V'`),
-this lemma improves a *given* injective linear map to a linear equivalence.
+Unlike `LinearEquiv.ofFinrankEq` (which creates an _abstract_ linear equivalence from `V` to `V'`),
+this lemma improves a _given_ injective linear map to a linear equivalence.
 -/
 noncomputable def ofInjectiveOfFinrankEq (f : V →ₗ[K] V') (hinj : Function.Injective f)
     (hrank : Module.finrank K V = Module.finrank K V') : V ≃ₗ[K] V' :=

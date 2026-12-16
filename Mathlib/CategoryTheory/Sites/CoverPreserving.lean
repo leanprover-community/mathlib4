@@ -31,7 +31,7 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
+* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
 * https://stacks.math.columbia.edu/tag/00WU
 -/
 
@@ -49,7 +49,7 @@ variable {A : Type u₃} [Category.{v₃} A]
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable {L : GrothendieckTopology A}
 
-/-- A functor `G : (C, J) ⥤ (D, K)` between sites is *cover-preserving*
+/-- A functor `G : (C, J) ⥤ (D, K)` between sites is _cover-preserving_
 if for all covering sieves `R` in `C`, `R.functorPushforward G` is a covering sieve in `D`.
 -/
 structure CoverPreserving (G : C ⥤ D) : Prop where

@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 import Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Filtered colimits of local rings via local homomorphisms are local rings
 

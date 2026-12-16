@@ -12,6 +12,9 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
 
 import Mathlib.Analysis.Complex.RemovableSingularity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Even Hurwitz zeta functions
 

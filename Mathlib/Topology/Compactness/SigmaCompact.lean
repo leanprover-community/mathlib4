@@ -9,6 +9,9 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sigma-compactness in topological spaces
 
@@ -139,6 +142,7 @@ lemma Subtype.isSigmaCompact_iff {p : X → Prop} {s : Set { a // p a }} :
 /-- A σ-compact space is a space that is the union of a countable collection of compact subspaces.
   Note that a locally compact separable T₂ space need not be σ-compact.
   The sequence can be extracted using `compactCovering`. -/
+@[pibase topology P000017]
 class SigmaCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a σ-compact space, `Set.univ` is a σ-compact set. -/
   isSigmaCompact_univ : IsSigmaCompact (univ : Set X)

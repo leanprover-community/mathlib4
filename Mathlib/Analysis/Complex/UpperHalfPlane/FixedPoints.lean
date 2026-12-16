@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 
 import Mathlib.Algebra.QuadraticDiscriminant
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fixed points of isometries of the upper half-plane
 

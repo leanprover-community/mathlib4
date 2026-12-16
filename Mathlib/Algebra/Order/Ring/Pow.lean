@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Bernoulli's inequality
 
 In this file we prove several versions of Bernoulli's inequality.

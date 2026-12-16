@@ -8,12 +8,15 @@ module
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Topology.MetricSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Metrizable uniform spaces
 
 In this file we prove that a uniform space with countably generated uniformity filter is
 pseudometrizable: there exists a `PseudoMetricSpace` structure that generates the same uniformity.
-The proof follows [Sergey Melikhov, Metrizable uniform spaces][melikhov2011].
+The proof follows {cite "melikhov2011"}[Sergey Melikhov, Metrizable uniform spaces].
 
 ## Main definitions
 

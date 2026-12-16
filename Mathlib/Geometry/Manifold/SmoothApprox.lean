@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximation of continuous functions by smooth functions
 

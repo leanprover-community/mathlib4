@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Division algorithm with respect to monomial orders
 
 We provide a division algorithm with respect to monomial orders in polynomial rings.
@@ -37,7 +40,7 @@ The proof is done by induction, using two standard constructions
 
 ## References
 
-[Becker-Weispfenning1993]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -98,7 +101,7 @@ theorem degree_reduce_lt {f b : MvPolynomial σ R} (hb : IsUnit (m.leadingCoeff 
       apply hf
       simp [hf0]
   have H' : (m.reduce hb f).coeff (m.degree f) = 0 := by
-    simp only [reduce, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero]
+    simp only [reduce, AddMonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero]
     nth_rewrite 3 [H]
     rw [coeff_mul_of_degree_add (m := m), leadingCoeff_monomial, mul_comm, ← mul_assoc,
       IsUnit.mul_val_inv, one_mul, ← leadingCoeff]
@@ -147,8 +150,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
   by_cases hf0 : f = 0
   · refine ⟨0, 0, by simp [hf0], ?_, by simp⟩
     intro b
-    simp only [Finsupp.coe_zero, Pi.zero_apply, mul_zero, degree_zero, map_zero]
-    exact bot_le
+    simp
   by_cases! hf : ∃ i, m.degree (b i) ≤ m.degree f
   · obtain ⟨i, hf⟩ := hf
     have deg_reduce : m.degree (m.reduce (hb i) f) ≺[m] m.degree f := by
@@ -165,7 +167,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
       simp [reduce]
     constructor
     · rintro j
-      simp only [Finsupp.coe_add, Pi.add_apply]
+      simp only [add_apply]
       rw [mul_add]
       apply le_trans degree_add_le
       simp only [sup_le_iff]
@@ -200,8 +202,7 @@ theorem div {ι : Type*} {b : ι → MvPolynomial σ R}
     by_cases hf'0 : m.subLTerm f = 0
     · refine ⟨0, 0, by simp [hf'0], ?_, by simp⟩
       intro b
-      simp only [Finsupp.coe_zero, Pi.zero_apply, mul_zero, degree_zero, map_zero]
-      exact bot_le
+      simp
     · exact (div hb) (m.subLTerm f)
 termination_by WellFounded.wrap m.wellFoundedLT_syn (m.toSyn (m.degree f))
 decreasing_by
@@ -217,10 +218,10 @@ decreasing_by
 Module doc as workaround for a parser error that prevents using `set_option`
 after a `decreasing_by` block with focus dots.
 
-See https://github.com/leanprover/lean4/issues/12573
+See {url}`https://github.com/leanprover/lean4/issues/12573`
 -/
 
-/-- Division by a *set* of multivariate polynomials
+/-- Division by a _set_ of multivariate polynomials
 whose leading coefficients are invertible with respect to a monomial order -/
 theorem div_set {B : Set (MvPolynomial σ R)}
     (hB : ∀ b ∈ B, IsUnit (m.leadingCoeff b)) (f : MvPolynomial σ R) :

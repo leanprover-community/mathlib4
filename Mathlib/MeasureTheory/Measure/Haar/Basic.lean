@@ -16,7 +16,7 @@ import Mathlib.Topology.Algebra.Group.Compact
 In this file we prove the existence of Haar measure for a locally compact Hausdorff topological
 group.
 
-We follow the write-up by Jonathan Gleason, *Existence and Uniqueness of Haar Measure*.
+We follow the write-up by Jonathan Gleason, _Existence and Uniqueness of Haar Measure_.
 This is essentially the same argument as in
 https://en.wikipedia.org/wiki/Haar_measure#A_construction_using_compact_subsets.
 
@@ -56,7 +56,7 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 ## References
 
-* [P. R. Halmos, *Measure Theory*][halmos1950measure], §53
+* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
 * [J. Gleason, *Existence and uniqueness of Haar measure*][gleason2010]
   * Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
     sets, see Halmos (1950) p. 233, bottom of the page. This makes some other steps (like step 11)

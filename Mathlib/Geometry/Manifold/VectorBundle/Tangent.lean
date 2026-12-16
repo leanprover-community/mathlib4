@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tangent bundles
 
 This file defines the tangent bundle as a `C^n` vector bundle.

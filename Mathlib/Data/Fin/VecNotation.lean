@@ -9,6 +9,9 @@ public import Mathlib.Data.Fin.Tuple.Basic
 
 import Mathlib.Data.Set.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix and vector notation
 

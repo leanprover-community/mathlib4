@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Method of exhaustion
 
@@ -41,7 +44,7 @@ If `μ, ν` are two measures with `ν` s-finite, then there exists a set `s` suc
 
 ## References
 
-* [P. R. Halmos, *Measure theory*, 17.3 and 30.11][halmos1950measure]
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure theory_, 17.3 and 30.11]
 -/
 
 @[expose] public section

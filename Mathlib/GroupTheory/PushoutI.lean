@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.CoprodI
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pushouts of Monoids and Groups
 
@@ -364,7 +367,7 @@ theorem eq_one_of_smul_normalized (w : CoprodI.Word G) {i : ι} (h : H)
       split_ifs with hep
       · rcases hep with ⟨hnil, rfl⟩
         rw [head?_eq_some_head hnil]
-        simp_all
+        simp
       · push Not at hep
         by_cases hw : w.toList = []
         · simp [hw, Word.fstIdx]

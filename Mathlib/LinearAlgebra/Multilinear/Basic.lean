@@ -17,6 +17,9 @@ public import Mathlib.Tactic.Abel
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multilinear maps
 
@@ -220,6 +223,18 @@ theorem map_update_zero [DecidableEq ι] (m : ∀ i, M i) (i : ι) : f (update m
 theorem map_zero [Nonempty ι] : f 0 = 0 := by
   obtain ⟨i⟩ := ‹Nonempty ι›
   exact map_coord_zero f i rfl
+
+instance [Subsingleton N] : Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) :=
+  DFunLike.subsingleton_cod
+
+theorem subsingleton_of_dom (i : ι) (hi : Subsingleton (M i)) :
+    Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) where
+  allEq f g := by
+    ext m
+    simp [map_coord_zero _ i (Subsingleton.elim _ _)]
+
+instance [∀ i, Subsingleton (M i)] [Nonempty ι] : Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) :=
+  ‹Nonempty ι›.elim fun i ↦ subsingleton_of_dom i inferInstance
 
 instance : Add ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨fun f f' =>

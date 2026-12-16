@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Normed.Ring.TransferInstance
 
 import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `WithAbs` type synonym
 

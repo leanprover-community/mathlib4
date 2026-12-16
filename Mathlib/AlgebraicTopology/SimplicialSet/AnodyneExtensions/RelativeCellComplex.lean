@@ -13,6 +13,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexEvaluation
 import Mathlib.CategoryTheory.MorphismProperty.FunctorCategory
 import Mathlib.CategoryTheory.Types.Monomorphisms
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The relative cell complex attached to a rank function for a pairing
 
@@ -23,7 +26,7 @@ cell complex with basic cells given by horn inclusions.
 
 ## References
 
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section

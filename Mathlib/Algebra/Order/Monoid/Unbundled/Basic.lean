@@ -565,9 +565,6 @@ theorem lt_mul_of_lt_of_one_lt [MulLeftStrictMono α] (hbc : b < c) (ha : 1 < a)
 theorem lt_mul_of_lt_of_one_lt' [MulLeftMono α] (hbc : b < c) (ha : 1 < a) : b < c * a :=
   lt_mul_of_lt_of_one_le hbc ha.le
 
--- TODO: turning `Left.one_le_mul` into an alias breaks the bound tactic.
--- See https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/.60bound.60.20breaks.20suddenly/with/595553060
-
 /-- Assumes left covariance.
 The lemma assuming right covariance is `Right.one_le_mul`. -/
 @[to_additive Left.add_nonneg /-- Assumes left covariance.
@@ -693,7 +690,8 @@ theorem lt_mul_of_one_lt_of_lt' [MulRightMono α] (ha : 1 < a) (hbc : b < c) : b
 The lemma assuming left covariance is `Left.one_le_mul`. -/
 @[to_additive Right.add_nonneg /-- Assumes right covariance.
 The lemma assuming left covariance is `Left.add_nonneg`. -/]
-alias Right.one_le_mul := le_mul_of_one_le_of_le
+theorem Right.one_le_mul [MulRightMono α] (ha : 1 ≤ a) (hb : 1 ≤ b) : 1 ≤ a * b :=
+  le_mul_of_one_le_of_le ha hb
 
 /-- Assumes right covariance.
 The lemma assuming left covariance is `Left.one_lt_mul_of_lt_of_le`. -/

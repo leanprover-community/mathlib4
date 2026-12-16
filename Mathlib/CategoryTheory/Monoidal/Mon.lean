@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of monoids in a monoidal category.
 
@@ -29,8 +32,7 @@ Please read the documentation in `Mathlib/Tactic/Attr/Register.lean` for full de
 ## TODO
 
 * Check that `Mon MonCat ≌ CommMonCat`, via the Eckmann-Hilton argument.
-  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first,
-  available in https://github.com/leanprover-community/mathlib3/pull/3463)
+  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first.)
 * More generally, check that `Mon (Mon C) ≌ CommMon C` when `C` is braided.
 * Check that `Mon TopCat ≌ [bundled topological monoids]`.
 * Check that `Mon AddCommGrpCat ≌ RingCat`.

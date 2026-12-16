@@ -57,8 +57,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][basu2006]
-* [W. Li, *The Sturm–Tarski Theorem*, Archive of Formal Proofs][li2014]
+* [S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_][basu2006]
+* [W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs][li2014]
 -/
 
 open Polynomial Set SignType

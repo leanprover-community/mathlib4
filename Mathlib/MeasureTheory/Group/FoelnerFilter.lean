@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Group.Action
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Følner sequences and filters - definitions and properties
 
