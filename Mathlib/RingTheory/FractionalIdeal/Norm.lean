@@ -55,17 +55,15 @@ noncomputable def absNorm : FractionalIdeal R⁰ K →*₀ ℚ :=
     (by rintro ⟨-, ⟨x, rfl⟩⟩; simp)
 
 @[simp]
-theorem coeIdeal_absNorm (I₀ : Ideal R) :
-    absNorm (I₀ : FractionalIdeal R⁰ K) = Ideal.absNorm I₀ :=
+theorem coeIdeal_absNorm (I₀ : Ideal R) : absNorm (I₀ : FractionalIdeal R⁰ K) = I₀.absNorm :=
   Submonoid.LocalizationMap.lift₀_eq ..
 
 theorem absNorm_eq_div_of_mul_eq {I : FractionalIdeal R⁰ K} {I₀ J₀ : Ideal R} (hJ₀ : J₀ ≠ ⊥)
-    (h : (J₀ : FractionalIdeal R⁰ K) * I = I₀) :
-    absNorm I = Ideal.absNorm I₀ / Ideal.absNorm J₀ := by
+    (h : (J₀ : FractionalIdeal R⁰ K) * I = I₀) : absNorm I = I₀.absNorm / J₀.absNorm := by
   rw [eq_div_iff (by simpa), ← coeIdeal_absNorm (K := K), ← map_mul, mul_comm, h, coeIdeal_absNorm]
 
 theorem absNorm_eq_num_div_den (I : FractionalIdeal R⁰ K) :
-    absNorm I = Ideal.absNorm I.num / Ideal.absNorm (Ideal.span {(I.den : R)}) :=
+    absNorm I = I.num.absNorm / (Ideal.span {(I.den : R)}).absNorm :=
   absNorm_eq_div_of_mul_eq (by simp) (by simp [den_mul_self_eq_num' R⁰ K I])
 
 theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
@@ -75,6 +73,7 @@ theorem absNorm_nonneg (I : FractionalIdeal R⁰ K) : 0 ≤ absNorm I := by
 theorem absNorm_bot : absNorm (⊥ : FractionalIdeal R⁰ K) = 0 := by
   simp
 
+@[deprecated map_one +typeChanged (since := "2026-12-16")]
 theorem absNorm_one : absNorm (1 : FractionalIdeal R⁰ K) = 1 := by
   simp
 
@@ -93,13 +92,13 @@ local instance : Ring.HasFiniteQuotients R := .of_module_finite ℤ R
 
 theorem absNorm_eq' {I : FractionalIdeal R⁰ K} (a : R⁰) (I₀ : Ideal R)
     (h : a • (I : Submodule R K) = Submodule.map (Algebra.linearMap R K) I₀) :
-    absNorm I = (Ideal.absNorm I₀ : ℚ) / |Algebra.norm ℤ (a : R)| := by
+    absNorm I = I₀.absNorm / |Algebra.norm ℤ (a : R)| := by
   rw [Int.abs_eq_natAbs, Int.cast_natCast, ← Ideal.absNorm_span_singleton]
   refine absNorm_eq_div_of_mul_eq (by simp) ?_
   simpa [← coeToSubmodule_inj, Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
 
 theorem absNorm_eq (I : FractionalIdeal R⁰ K) :
-    absNorm I = (Ideal.absNorm I.num : ℚ) / |Algebra.norm ℤ (I.den : R)| :=
+    absNorm I = I.num.absNorm / |Algebra.norm ℤ (I.den : R)| :=
   absNorm_eq' I.den I.num I.den_mul_self_eq_num
 
 @[deprecated "This lemma is of no use anymore: it was only used in the proof of \
@@ -146,8 +145,7 @@ theorem absNorm_span_singleton (x : K) :
   have h z : Algebra.norm ℤ z = Algebra.norm ℚ (algebraMap R K z) := by
     simp [Algebra.norm_localization ℤ ℤ⁰]
   rw [absNorm_eq_div_of_mul_eq (I₀ := .span {r}) (J₀ := .span {↑d}) (by simp)
-    (by simpa [Algebra.smul_def] using congr(spanSingleton R⁰ $hr.symm)), div_eq_iff (by simp),
-    mul_comm]
+    (by simp [Algebra.smul_def, hr]), div_eq_iff (by simp), mul_comm]
   simp [Algebra.smul_def, h, hr]
 
 end IsLocalization
