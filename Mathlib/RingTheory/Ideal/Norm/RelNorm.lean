@@ -325,9 +325,7 @@ theorem relNorm_map_algEquiv {T : Type*} [CommRing T] [IsDedekindDomain T] [IsIn
     relNorm R (I.map σ.toRingHom) = relNorm R I := by
   refine le_antisymm (relNorm_map_algEquiv_aux σ I) ?_
   convert relNorm_map_algEquiv_aux σ.symm (I.map σ.toRingHom)
-  simp [map_map]
-  norm_cast
-  simp
+  simp [map_map, -RingEquiv.symm_mk]
 
 @[simp]
 theorem relNorm_comap_algEquiv {T : Type*} [CommRing T] [IsDedekindDomain T] [IsIntegrallyClosed T]

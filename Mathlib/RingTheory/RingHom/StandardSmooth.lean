@@ -231,7 +231,7 @@ theorem _root_.Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolyno
         _ = Ideal.map e.symm.toRingHom P.ker := by
           rw [← Ideal.map_span, P.span_range_relation_eq_ker]
         _ = _ := by
-          rw [← AlgEquiv.toRingHom_symm_toRingEquiv, Ideal.map_symm]
+          rw [AlgEquiv.symm_toRingEquiv, Ideal.map_symm]
           exact congr(RingHom.ker $H).symm
     map := _
     map_inj := Function.injective_id }

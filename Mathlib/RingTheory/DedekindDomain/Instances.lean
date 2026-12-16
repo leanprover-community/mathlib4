@@ -80,9 +80,8 @@ theorem FractionRing.isSeparable_of_isLocalization (hM : M ≤ R⁰) :
   apply ringHom_ext R⁰
   ext
   simp only [RingHom.coe_comp, Function.comp_apply, ← algebraMap_apply]
-  rw [algebraMap_apply R Rₘ (FractionRing R), AlgEquiv.toRingHom_toRingEquiv,
-    AlgEquiv.coe_toRingHom, AlgEquiv.commutes, algebraMap_apply R S L, algebraMap_apply S Sₘ L,
-    AlgEquiv.toRingHom_toRingEquiv, AlgEquiv.coe_toRingHom, AlgEquiv.commutes]
+  rw [algebraMap_apply R Rₘ (FractionRing R), AlgEquiv.coe_toRingHom, AlgEquiv.commutes,
+    algebraMap_apply R S L, algebraMap_apply S Sₘ L, AlgEquiv.coe_toRingHom, AlgEquiv.commutes]
   simp only [← algebraMap_apply]
   rw [algebraMap_apply R Rₘ (FractionRing Rₘ), ← algebraMap_apply Rₘ, ← algebraMap_apply]
 

@@ -476,8 +476,7 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
     (show Function.Injective (algebraMap S R) from hSR.injective))
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
-  simp only [AlgEquiv.toRingHom_toRingEquiv, RingHom.coe_comp, AlgEquiv.coe_toRingHom,
-    Function.comp_apply, RingEquiv.coe_toRingHom]
+  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
   conv_lhs => rw [← hSR.symm_apply_apply x]
   change equivOfAlgebraic' R S L M (algebraMap R L (hSR x)) = _
   rw [AlgEquiv.commutes]

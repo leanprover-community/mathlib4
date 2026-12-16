@@ -242,10 +242,10 @@ instance isCommMonObj_spec_asOver_spec [Bialgebra R A] [IsCocomm R A] :
       $(Bialgebra.comm_comp_comulBialgHom (R := R) (A := A))).hom.left)
     dsimp [commBialgCatEquivComonCommAlgCat] at this ⊢
     have h₁ : Algebra.TensorProduct.includeRight.toRingHom =
-      (Bialgebra.TensorProduct.comm R A A).toRingHom.comp
+      (Bialgebra.TensorProduct.comm R A A).toAlgEquiv.toRingEquiv.toRingHom.comp
         Algebra.TensorProduct.includeLeftRingHom := rfl
     have h₂ : Algebra.TensorProduct.includeLeftRingHom =
-      (Bialgebra.TensorProduct.comm R A A).toRingHom.comp
+      (Bialgebra.TensorProduct.comm R A A).toAlgEquiv.toRingEquiv.toRingHom.comp
        Algebra.TensorProduct.includeRight.toRingHom := rfl
     convert! this using 1
     simp only [mul_spec_asOver_spec_left, ← Category.assoc, algSpec, Equivalence.op_functor,
@@ -255,8 +255,8 @@ instance isCommMonObj_spec_asOver_spec [Bialgebra R A] [IsCocomm R A] :
     congr 1
     rw [← Iso.eq_comp_inv, Category.assoc, ← Iso.inv_comp_eq]
     ext
-    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₁]; rfl
-    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₂]; rfl
+    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₁]
+    · simp [AlgHom.toUnder, specOverSpec, over, OverClass.hom, h₂]
 
 instance instGrpObjSpecAsOverSpec [HopfAlgebra R A] : GrpObj ((Spec A).asOver (Spec R)) where
   __ := instMonObjSpecAsOverSpec
