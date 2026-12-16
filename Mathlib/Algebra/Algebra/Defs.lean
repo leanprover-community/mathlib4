@@ -45,11 +45,11 @@ requiring that this scalar action `r • x` must agree with left multiplication 
 structure morphism `algebraMap R A r * x`.
 
 As a result, there are two ways to talk about an `R`-algebra `A` when `A` is a semiring:
-1. ```
+1. ```code lean
    variable [CommSemiring R] [Semiring A]
    variable [Algebra R A]
    ```
-2. ```
+2. ```code lean
    variable [CommSemiring R] [Semiring A]
    variable [Module R A] [SMulCommClass R A A] [IsScalarTower R A A]
    ```

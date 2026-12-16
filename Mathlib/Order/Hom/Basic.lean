@@ -72,6 +72,8 @@ We also define two functions to convert other bundled maps to `α →o β`:
 monotone map, bundled morphism
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 -- Developments relating order homs and sets belong in `Order.Hom.Set` or later.
@@ -593,7 +595,8 @@ abbrev id : α ↪o α :=
   RelEmbedding.refl (· ≤ ·)
 
 @[simp]
-theorem coe_id : ⇑(id α) = _root_.id := rfl
+theorem coe_id : ⇑(id α) = _root_.id :=
+  rfl
 
 @[simp]
 theorem id_toEmbedding : (id α).toEmbedding = Function.Embedding.refl α :=
@@ -669,7 +672,8 @@ protected theorem wellFoundedLT [i : WellFoundedLT β] (f : α ↪o β) : WellFo
   f.wellFounded i
 
 /-- To define an order embedding from a partial order to a preorder it suffices to give a function
-together with a proof that it satisfies `f a ≤ f b ↔ a ≤ b`. -/
+together with a proof that it satisfies `f a ≤ f b ↔ a ≤ b`.
+-/
 @[to_dual self]
 def ofMapLEIff {α β} [PartialOrder α] [Preorder β] (f : α → β) (hf : ∀ a b, f a ≤ f b ↔ a ≤ b) :
     α ↪o β :=

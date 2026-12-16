@@ -157,7 +157,7 @@ The reason that this works better is because the type of `hg` doesn't mention `f
 Only after elaborating the two `ContinuousAt` arguments, Lean will try to unify `f x` with `y`,
 which is often easy after having chosen the correct functions for `f` and `g`.
 Here is an example that shows the difference:
-```
+```code lean
 example [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} (f : X → X → Y)
     (hf : ContinuousAt (Function.uncurry f) (x₀, x₀)) :
     ContinuousAt (fun x ↦ f x x) x₀ :=
@@ -386,7 +386,7 @@ in different definitionally equal ways (omitting some typing information)
 However, lemmas with this conclusion are not nice to use in practice because
 1. They confuse the elaborator. The following example fails, because of limitations in the
    elaboration process.
-   ```
+   ```code lean
    variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
    example : Continuous (fun x : M ↦ x + x) :=
      continuous_add.comp _
@@ -403,7 +403,7 @@ However, lemmas with this conclusion are not nice to use in practice because
 # The convenient way
 
 A much more convenient way to write continuity lemmas is like `Continuous.add`:
-```
+```code lean
 Continuous.add {f g : X → M} (hf : Continuous f) (hg : Continuous g) :
   Continuous (f + g)
 ```
@@ -416,7 +416,7 @@ This has the following advantages
   (Having a domain `Y × Z` would be less convenient in general.)
 
 As an example for a unary operation, we have `Continuous.neg`.
-```
+```code lean
 Continuous.neg {f : X → G} (hf : Continuous f) : Continuous (-f)
 ```
 For unary functions, the elaborator is not confused when applying the traditional lemma
@@ -424,12 +424,12 @@ For unary functions, the elaborator is not confused when applying the traditiona
 `hf.neg.neg.neg` with `continuous_neg.comp <| continuous_neg.comp <| continuous_neg.comp hf`).
 
 As a harder example, consider an operation of the following type:
-```
+```code lean
 def strans {x : F} (γ γ' : Path x x) (t₀ : I) : Path x x
 ```
 The precise definition is not important, only its type.
 The correct continuity principle for this operation is something like this:
-```
+```code lean
 {f : X → F} {γ γ' : ∀ x, Path (f x) (f x)} {t₀ s : X → I}
   (hγ : Continuous ↿γ) (hγ' : Continuous ↿γ')
   (ht : Continuous t₀) (hs : Continuous s) :
@@ -460,7 +460,7 @@ still continuous. For example, consider the fractional part of a number, `Int.fr
 In this case, you want to add conditions to when a function involving `fract` is continuous, so you
 get something like this: (assumption `hf` could be weakened, but the important thing is the shape
 of the conclusion)
-```
+```code lean
 lemma ContinuousOn.comp_fract {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → ℝ → Y} {g : X → ℝ} (hf : Continuous ↿f) (hg : Continuous g) (h : ∀ s, f s 0 = f s 1) :
     Continuous (fun x ↦ f x (fract (g x)))

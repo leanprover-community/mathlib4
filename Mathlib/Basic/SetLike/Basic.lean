@@ -38,7 +38,7 @@ an instance is automatically available when defining a `PartialOrder` as
 
 A typical subobject should be declared as:
 
-```
+```code lean
 structure MySubobject (X : Type*) [ObjectTypeclass X] where
   (carrier : Set X)
   (op_mem' : ∀ {x : X}, x ∈ carrier → sorry ∈ carrier)
@@ -73,7 +73,7 @@ end MySubobject
 
 An alternative to `SetLike` could have been an extensional `Membership` typeclass:
 
-```
+```code lean
 class ExtMembership (α : out_param <| Type u) (β : Type v) extends Membership α β where
   (ext_iff : ∀ {s t : β}, s = t ↔ ∀ (x : α), x ∈ s ↔ x ∈ t)
 ```
@@ -103,14 +103,14 @@ the definitionally convenient range (the parameter `hs` in the example below).
 A good example is the case of a morphism of monoids. A convenient definition for
 `MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
 definitional convenience, we first define `Submonoid.copy` as follows:
-```
+```code lean
 protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
   { carrier  := s,
     one_mem' := hs.symm ▸ S.one_mem',
     mul_mem' := hs.symm ▸ S.mul_mem' }
 ```
 and then finally define:
-```
+```code lean
 def mrange (f : M →* N) : Submonoid N :=
   ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
 ```
@@ -126,13 +126,13 @@ This has the effect of giving terms of `A` elements of type `B` (through a `Memb
 instance) and a compatible coercion to `Type*` as a subtype.
 
 Note: if `SetLike.coe` is a projection, implementers should create a simp lemma such as
-```
+```code lean
 @[simp] lemma mem_carrier {p : MySubobject X} : x ∈ p.carrier ↔ x ∈ (p : Set X) := Iff.rfl
 ```
 to normalize terms.
 
 If you declare an unbundled subclass of `SetLike`, for example:
-```
+```code lean
 class MulMemClass (S : Type*) (M : Type*) [Mul M] [SetLike S M] where
   ...
 ```

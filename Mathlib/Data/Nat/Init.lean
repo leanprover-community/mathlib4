@@ -115,7 +115,7 @@ there is a map from `motive n` to each `motive m`, `n ≤ m`.
 
 This is a version of `Nat.le.rec` that works for `Sort u`.
 Similarly to `Nat.le.rec`, it can be used as
-```
+```code lean
 induction hle using Nat.leRec with
 | refl => sorry
 | le_succ_of_le hle ih => sorry
@@ -232,7 +232,7 @@ def twoStepInduction {motive : ℕ → Sort*} (zero : motive 0) (one : motive 1)
   | _ + 2 => more _ (twoStepInduction zero one more _) (twoStepInduction zero one more _)
 
 /-- Induction principle deriving the next case from the `k` previous ones. Use as
-```
+```code lean
 induction n using stepInduction 3 with
 | base n hn => ...
 | step n ih => ...

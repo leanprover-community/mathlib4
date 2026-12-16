@@ -332,7 +332,7 @@ lemma sign_add_eq_of_sign_eq : ∀ {m n : ℤ}, m.sign = n.sign → (m + n).sign
 
 /-
 The following lemma is non-confluent with
-```
+```code lean
 simp only [*, @Int.lt_toNat, CharP.cast_eq_zero, @Nat.cast_pred, Int.ofNat_toNat]
 ```
 from the default simp set, which simplifies the LHS to `max i 0 - 1`.

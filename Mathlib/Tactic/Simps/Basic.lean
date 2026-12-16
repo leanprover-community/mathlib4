@@ -180,7 +180,7 @@ derives two `simp` lemmas:
   ⟨e₂ ∘ e₁, e₁.symm ∘ e₂.symm⟩
   ```
   generates
-  ```
+  ```code lean
   @[simp] lemma Equiv.trans_toFun : ∀ {α β γ} (e₁ e₂) (a : α), ⇑(e₁.trans e₂) a = (⇑e₂ ∘ ⇑e₁) a
   @[simp] lemma Equiv.trans_invFun : ∀ {α β γ} (e₁ e₂) (a : γ),
     ⇑((e₁.trans e₂).symm) a = (⇑(e₁.symm) ∘ ⇑(e₂.symm)) a
@@ -338,7 +338,7 @@ Some common uses:
   `initialize_simps_projections` after defining the `DFunLike` instance (or instance that implies
   a `DFunLike` instance).
 
-  ```
+  ```code lean
     @[macro_inline]
     instance {mM : Mul M} {mN : Mul N} : FunLike (MulHom M N) M N := ...
     initialize_simps_projections MulHom (toFun → apply)
@@ -351,7 +351,7 @@ Some common uses:
 * You can also initialize to use both, in which case you have to choose which one to use by default,
   by using either of the following
 
-  ```
+  ```code lean
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -coe)
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -apply)
   ```
@@ -362,13 +362,13 @@ Some common uses:
   then `initialize_simps_projections` will automatically find any `DFunLike` coercions
   that will be used as the default projection for the `toFun` field.
 
-  ```
+  ```code lean
     initialize_simps_projections relEmbedding (toFun → apply)
   ```
 * If you have an isomorphism-like structure (like `Equiv`) you often want to define a custom
   projection for the inverse:
 
-  ```
+  ```code lean
     def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
     initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
   ```
@@ -572,7 +572,7 @@ list of natural numbers, that are the projection numbers of the applied projecti
 Note that this function is similar to elaborating dot notation, but it can do a little more.
 
 Example: if we do
-```
+```code lean
 structure gradedFun (A : ℕ → Type*) where
   toFun := ∀ i j, A i →+ A j →+ A (i + j)
 initialize_simps_projections (toFun_toFun_toFun → myMul)
@@ -802,7 +802,7 @@ are three cases
 * Otherwise, the projection of the structure is chosen.
   For example: ``getRawProjections env `Prod`` gives the default projections.
 
-  ```
+  ```code lean
   ([u, v], [(`fst, `(Prod.fst.{u v}), [0], true, false),
      (`snd, `(@Prod.snd.{u v}), [1], true, false)])
   ```
@@ -857,7 +857,7 @@ To do this for the projection `MyStructure.originalProjection` by adding a decla
 `MyStructure.Simps.myProjection` that is definitionally equal to
 `MyStructure.originalProjection` but has the projection in the desired (simp-normal) form.
 Then you can call
-```
+```code lean
 initialize_simps_projections (originalProjection → myProjection, ...)
 ```
 to register this projection. See `elabInitializeSimpsProjections` for more information.
@@ -951,14 +951,14 @@ one for each projection. The given projection name is the name for the projectio
 used to generate (and parse) projection names. For example, in the structure
 
   Example 1: ``getProjectionExprs env `(α × β) `(⟨x, y⟩)`` will give the output
-  ```
+  ```code lean
     [(`(x), `fst, `(@Prod.fst.{u v} α β), [], true, false),
      (`(y), `snd, `(@Prod.snd.{u v} α β), [], true, false)]
   ```
 
   Example 2: ``getProjectionExprs env `(α ≃ α) `(⟨id, id, fun _ ↦ rfl, fun _ ↦ rfl⟩)``
   will give the output
-  ```
+  ```code lean
     [(`(id), `apply, (Equiv.toFun), [], true, false),
      (`(id), `symm_apply, (fun e ↦ e.symm.toFun), [], true, false),
      ...,
