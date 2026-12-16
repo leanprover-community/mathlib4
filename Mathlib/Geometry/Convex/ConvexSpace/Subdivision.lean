@@ -147,10 +147,8 @@ lemma ι_sd_f_succ {n : ℕ} (s : ConvexSpace.AffineMap K (StdSimplex K (Fin (n 
   · simp [sd_f_succ, cone_comp_d_eq_sub]
   · simp [sd_f_succ, ι_sdHomotopy_succ_assoc, cone_comp_d_eq_sub]
 
-variable {n : ℕ}
-
 lemma sd_affineMapMk_decomposeFin'Symm
-    (s : Fin (n + 2) → Y) (i : Fin (n + 2)) (σ : Equiv.Perm (Fin (n + 1))) :
+    {n : ℕ} (s : Fin (n + 2) → Y) (i : Fin (n + 2)) (σ : Equiv.Perm (Fin (n + 1))) :
     (StdSimplex.affineMapMk (R := K) s).sd (Equiv.Perm.decomposeFin'Symm i σ) =
       ((StdSimplex.affineMapMk (s ∘ i.succAbove)).sd σ).cone
         (StdSimplex.affineMapMk (R := K) s).barycenter := by
