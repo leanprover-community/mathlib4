@@ -11,12 +11,15 @@ public import Mathlib.Algebra.Ring.Basic
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Rat.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The rational numbers are a commutative ring
 
 This file contains the commutative ring instance on the rational numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section

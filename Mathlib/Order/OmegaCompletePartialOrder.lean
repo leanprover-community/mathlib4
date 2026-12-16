@@ -32,8 +32,7 @@ supremum helps define the meaning of recursive procedures.
 ## Instances of `OmegaCompletePartialOrder`
 
 * `Part`
-* every `CompleteLattice` (proved in `BourbakiWitt` as a special case of chain-complete
-  partial orders)
+* every `ChainCompletePartialOrder`
 * pi-types
 * product types
 * `OrderHom`

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bases
 
@@ -128,7 +131,7 @@ theorem repr_self : b.repr (b i) = Finsupp.single i 1 :=
   LinearEquiv.apply_symm_apply _ _
 
 theorem repr_self_apply (j) [Decidable (i = j)] : b.repr (b i) j = if i = j then 1 else 0 := by
-  rw [repr_self, Finsupp.single_apply]
+  classical simp [repr_self, Finsupp.single_apply, eq_comm]
 
 @[simp]
 theorem repr_symm_apply (v) : b.repr.symm v = Finsupp.linearCombination R b v :=
@@ -499,7 +502,7 @@ This definition is parameterized over an extra `Semiring S`,
 such that `SMulCommClass R S M'` holds.
 If `R` is commutative, you can set `S := R`; if `R` is not commutative,
 you can recover an `AddEquiv` by setting `S := ℕ`.
-See library note [bundled maps over different rings].
+See {library_note}`bundled maps over different rings`.
 -/
 def constr : (ι → M') ≃ₗ[S] M →ₗ[R] M' where
   toFun f := (Finsupp.linearCombination R id).comp <| Finsupp.lmapDomain R R f ∘ₗ ↑b.repr

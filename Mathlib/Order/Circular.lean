@@ -9,6 +9,9 @@ public import Mathlib.Tactic.Order
 
 import Mathlib.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Circular order hierarchy
 
@@ -84,8 +87,8 @@ and the circular order of months. Is `α →c β` a good notation?
 
 ## References
 
-* https://en.wikipedia.org/wiki/Cyclic_order
-* https://en.wikipedia.org/wiki/Partial_cyclic_order
+* {url}`https://en.wikipedia.org/wiki/Cyclic_order`
+* {url}`https://en.wikipedia.org/wiki/Partial_cyclic_order`
 
 ## Tags
 
@@ -338,12 +341,12 @@ end Set
 /-! ### Circularizing instances -/
 
 /-- The betweenness relation obtained from "looping around" `≤`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LE.toBtw (α : Type*) [LE α] : Btw α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
 
 /-- The strict betweenness relation obtained from "looping around" `<`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LT.toSBtw (α : Type*) [LT α] : SBtw α where
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
 
@@ -363,7 +366,7 @@ lemma sbtw_iff [LT α] : sbtw a b c ↔ a < b ∧ b < c ∨ b < c ∧ c < a ∨ 
 end
 
 /-- The circular preorder obtained from "looping around" a preorder.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
@@ -380,7 +383,7 @@ abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder
     grind
 
 /-- The circular partial order obtained from "looping around" a partial order.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : CircularPartialOrder α :=
   { Preorder.toCircularPreorder α with
     btw_antisymm := fun {a b c} => by
@@ -396,7 +399,7 @@ abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : Circ
       · exact Or.inr (Or.inr <| hca.antisymm hac) }
 
 /-- The circular order obtained from "looping around" a linear order.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder α :=
   { PartialOrder.toCircularPartialOrder α with
     btw_total := fun a b c => by

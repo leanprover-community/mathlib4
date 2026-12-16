@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isometries
 
@@ -105,6 +108,12 @@ protected theorem piMap {ι} [Fintype ι] {α β : ι → Type*} [∀ i, PseudoE
     [∀ i, PseudoEMetricSpace (β i)] (f : ∀ i, α i → β i) (hf : ∀ i, Isometry (f i)) :
     Isometry (Pi.map f) := fun x y => by
   simp only [edist_pi_def, (hf _).edist_eq, Pi.map_apply]
+
+theorem _root_.isometry_swap {ι κ : Type*} [Fintype ι] [Fintype κ] {α : ι → κ → Type*}
+    [∀ i j, PseudoEMetricSpace (α i j)] :
+    Isometry (Function.swap : (∀ i j, α i j) → ∀ j i, α i j) := fun f g ↦ by
+  simp only [edist_pi_def, Function.swap]
+  exact Finset.sup_comm _ _ _
 
 protected lemma single [Fintype ι] [DecidableEq ι] {E : ι → Type*} [∀ i, PseudoEMetricSpace (E i)]
     [∀ i, Zero (E i)] (i : ι) :
@@ -467,11 +476,11 @@ protected def symm (h : α ≃ᵢ β) : β ≃ᵢ α where
   isometry_toFun := h.isometry.right_inv h.right_inv
   toEquiv := h.toEquiv.symm
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : α ≃ᵢ β) : α → β := h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : α ≃ᵢ β) : β → α :=
   h.symm
 

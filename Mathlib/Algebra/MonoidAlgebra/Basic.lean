@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.MonoidAlgebra.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebra structure on monoid algebras
 -/
@@ -41,7 +44,7 @@ theorem nonUnitalAlgHom_ext [DistribMulAction R A] {φ₁ φ₂ : R[M] →ₙₐ
   NonUnitalAlgHom.to_distribMulActionHom_injective <|
     MonoidAlgebra.distribMulActionHom_ext' fun a => DistribMulActionHom.ext_ring (h a)
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem nonUnitalAlgHom_ext' [DistribMulAction R A] {φ₁ φ₂ : R[M] →ₙₐ[R] A}
     (h : φ₁.toMulHom.comp (ofMagma R M) = φ₂.toMulHom.comp (ofMagma R M)) : φ₁ = φ₂ :=
@@ -210,13 +213,13 @@ def liftNCAlgHom (f : A →ₐ[R] B) (g : M →* B) (h_comm : ∀ x y, Commute (
 /-- A `R`-algebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `MonoidHom`s because `of` doesn't additivise. -/
 @[to_additive (dont_translate := R A B) (attr := ext high) /--
 A `R`-algebra homomorphism from `A[M]` is uniquely defined by its
 values on the functions `single m 1` and `single 1 a`.
 
-See note [partially-applied ext lemmas]. Note that the first assumption isn't written as an
+See {library_note}`partially-applied ext lemmas`. Note that the first assumption isn't written as an
 equality of `AddMonoidHom`s because `of` doesn't multiplicativise. -/]
 lemma algHom_ext ⦃φ₁ φ₂ : A[M] →ₐ[R] B⦄ (single_one_right : ∀ m, φ₁ (single m 1) = φ₂ (single m 1))
     (single_one_left : φ₁.comp singleOneAlgHom = φ₂.comp singleOneAlgHom) :
@@ -546,7 +549,7 @@ section NonUnitalNonAssocAlgebra
 
 variable (R) [Semiring R] [Add M] [NonUnitalNonAssocSemiring A]
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem nonUnitalAlgHom_ext' [DistribMulAction R A] {φ₁ φ₂ : R[M] →ₙₐ[R] A}
     (h : φ₁.toMulHom.comp (ofMagma R M) = φ₂.toMulHom.comp (ofMagma R M)) : φ₁ = φ₂ :=

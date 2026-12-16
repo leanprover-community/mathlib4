@@ -65,7 +65,7 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- A space is completely regular if points can be separated from closed sets via
   continuous functions to the unit interval. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000012]
 class CompletelyRegularSpace (X : Type u) [TopologicalSpace X] : Prop where
   completely_regular : ∀ (x : X), ∀ K : Set X, IsClosed K → x ∉ K →
     ∃ f : X → I, Continuous f ∧ f x = 0 ∧ EqOn f 1 K
@@ -245,7 +245,7 @@ protected lemma _root_.Set.Countable.zeroDimensionalSpace [CompletelyRegularSpac
   inferInstance
 
 /-- A T₃.₅ space is a completely regular space that is also T₀. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000006]
 class T35Space (X : Type u) [TopologicalSpace X] : Prop extends T0Space X, CompletelyRegularSpace X
 
 instance T35Space.instT3space [T35Space X] : T3Space X where
