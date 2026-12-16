@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff distance
 
@@ -36,14 +39,12 @@ This file introduces:
   which attains this edistance
 * `IsOpen.exists_iUnion_isClosed`: every open set `U` can be written as the increasing union
   of countably many closed subsets of `U`
-
 * `hausdorffEDist_closure`: replacing a set by its closure does not change the Hausdorff edistance
 * `hausdorffEDist_zero_iff_closure_eq_closure`: two sets have Hausdorff edistance zero
   iff their closures coincide
 * the Hausdorff edistance is symmetric and satisfies the triangle inequality
 * in particular, closed sets in an emetric space are an emetric space
   (this is shown in `EMetricSpace.Closeds.emetricSpace`)
-
 * versions of these notions on metric spaces
 * `hausdorffEDist_ne_top_of_nonempty_of_bounded`: if two sets in a metric space
   are nonempty and bounded in a metric space, they are at finite Hausdorff edistance.

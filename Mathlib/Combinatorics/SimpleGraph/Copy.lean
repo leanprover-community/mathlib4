@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Containment of graphs
 
 This file introduces the concept of one simple graph containing a copy of another.
 
-For two simple graphs `G` and `H`, a *copy* of `G` in `H` is a (not necessarily induced) subgraph of
+For two simple graphs `G` and `H`, a _copy_ of `G` in `H` is a (not necessarily induced) subgraph of
 `H` isomorphic to `G`.
 
-If there exists a copy of `G` in `H`, we say that `H` *contains* `G`. This is equivalent to saying
+If there exists a copy of `G` in `H`, we say that `H` _contains_ `G`. This is equivalent to saying
 that there is an injective graph homomorphism `G → H` between them (this is **not** the same as a
 graph embedding, as we do not require the subgraph to be induced).
 
-If there exists an induced copy of `G` in `H`, we say that `H` *inducingly contains* `G`. This is
+If there exists an induced copy of `G` in `H`, we say that `H` _inducingly contains_ `G`. This is
 equivalent to saying that there is a graph embedding `G ↪ H`.
 
 ## Main declarations
@@ -27,7 +30,7 @@ equivalent to saying that there is a graph embedding `G ↪ H`.
 Containment:
 
 * `SimpleGraph.Copy G H` is the type of copies of `G` in `H`, implemented as the subtype of
-  *injective* homomorphisms.
+  _injective_ homomorphisms.
 * `SimpleGraph.IsContained G H`, `G ⊑ H` is the relation that `H` contains a copy of `G`, that
   is, the type of copies of `G` in `H` is nonempty. This is equivalent to the existence of an
   isomorphism from `G` to a subgraph of `H`.
@@ -83,7 +86,7 @@ We capture this concept by injective graph homomorphisms.
 
 section Copy
 
-/-- The type of copies as a subtype of *injective* homomorphisms. -/
+/-- The type of copies as a subtype of _injective_ homomorphisms. -/
 structure Copy (H : SimpleGraph W) (G : SimpleGraph V) where
   /-- A copy gives rise to a homomorphism. -/
   toHom : H →g G
@@ -228,7 +231,7 @@ This is already captured by the notion of graph embeddings, defined as `G ↪g H
 
 #### Not necessarily induced containment
 
-A graph `H` *contains* a graph `G` if there is some copy `f : Copy G H` of `G` inside `H`. This
+A graph `H` _contains_ a graph `G` if there is some copy `f : Copy G H` of `G` inside `H`. This
 amounts to `H` having a subgraph isomorphic to `G`.
 
 We denote "`G` is contained in `H`" by `G ⊑ H` (`\squb`).
@@ -236,9 +239,11 @@ We denote "`G` is contained in `H`" by `G ⊑ H` (`\squb`).
 
 section IsContained
 
-/-- The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
+/--
+The relation `IsContained H G`, `H ⊑ G` says that `G` contains a copy of `H`.
 
-This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`. -/
+This is equivalent to the existence of an isomorphism from `H` to a subgraph of `G`.
+-/
 abbrev IsContained (H : SimpleGraph W) (G : SimpleGraph V) := Nonempty (Copy H G)
 
 @[inherit_doc] scoped infixl:50 " ⊑ " => SimpleGraph.IsContained
@@ -401,7 +406,7 @@ end Free
 /-!
 #### Induced containment
 
-A graph `H` *inducingly contains* a graph `G` if there is some graph embedding `G ↪ H`. This amounts
+A graph `H` _inducingly contains_ a graph `G` if there is some graph embedding `G ↪ H`. This amounts
 to `H` having an induced subgraph isomorphic to `G`.
 
 We denote "`G` is inducingly contained in `H`" by `G ⊴ H` (`\trianglelefteq`).
@@ -607,7 +612,7 @@ private lemma aux (hH : H ≠ ⊥) {G' : G.Subgraph} :
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- `G.killCopies H` is a subgraph of `G` where an *arbitrary* edge was removed from each copy of
+/-- `G.killCopies H` is a subgraph of `G` where an _arbitrary_ edge was removed from each copy of
 `H` in `G`. By construction, it doesn't contain `H` (unless `H` had no edges) and has at most the
 number of copies of `H` edges less than `G`. See `free_killCopies` and
 `le_card_edgeFinset_killCopies` for these two properties. -/

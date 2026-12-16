@@ -21,7 +21,7 @@ assert_not_exists MonoidWithZero DenselyOrdered
 
 namespace Nat
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance instMulOneClass : MulOneClass ℕ where
   one_mul := Nat.one_mul
@@ -61,7 +61,7 @@ instance : HasUniqueDiv ℕ where
   nsmul_right_injective _n hn _x _y hxy := Nat.mul_left_cancel (Nat.pos_of_ne_zero hn) hxy
 
 /-!
-### Extra instances to short-circuit type class resolution
+## Extra instances to short-circuit type class resolution
 
 These also prevent non-computable instances being used to construct these instances non-computably.
 -/
@@ -79,7 +79,7 @@ instance instOne              : One ℕ              := inferInstance
 
 set_option linter.style.whitespace true
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 -- See note [specialised high priority simp lemma]
 @[simp high] protected lemma nsmul_eq_mul (m n : ℕ) : m • n = m * n := rfl
