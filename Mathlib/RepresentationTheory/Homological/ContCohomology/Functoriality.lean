@@ -121,7 +121,6 @@ variable {k G}
 variable (X) in
 /-- Restriction along `φ : H →ₜ* G` on the standard resolution of `X`, given in degree `i`
 by precomposing with `φ` in each of the `i` group variables (the identity in degree zero). -/
-@[implicit_reducible]
 def _root_.TopRep.resolutionXRes (φ : H →ₜ* G) :
     (i : ℕ) → (res (φ : H →* G) (resolutionX X i)) ⟶ (resolutionX (res (φ : H →* G) X) i)
   | 0 => 𝟙 _
