@@ -178,6 +178,12 @@ theorem polar_univ (h : SeparatingRight B) : B.polar Set.univ = {(0 : F)} := by
     _ ≤ ε * 1 := by gcongr; exact hy _ trivial
     _ = ε := mul_one _
 
+/-- When `B` is left-separating, the closure of `∅` for `B.polar_gc` is `{0}`, whereas its closed
+absolutely convex hull is `∅`. -/
+lemma closureOperator_polar_gc_empty_of_separatingLeft (h : B.SeparatingLeft) :
+    B.polar_gc.closureOperator (∅ : Set E) = {0} := by
+  simp [B.flip.polar_univ (flip_separatingRight.mpr h)]
+
 theorem polar_subMulAction {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
     B.polar m = { y | ∀ x ∈ m, B x y = 0 } := by
   ext y

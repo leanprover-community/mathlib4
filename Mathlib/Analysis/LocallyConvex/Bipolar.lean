@@ -39,19 +39,6 @@ variable {𝕜 E F : Type*}
 
 namespace LinearMap
 
-section NontriviallyNormedField
-
-variable [NontriviallyNormedField 𝕜] [AddCommMonoid E] [AddCommMonoid F]
-variable [Module 𝕜 E] [Module 𝕜 F]
-
-/-- When `B` is left-separating, the closure of `∅` for `B.polar_gc` is `{0}`, whereas its closed
-absolutely convex hull is `∅`. -/
-lemma closureOperator_polar_gc_empty_of_separatingLeft (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-    (h : B.SeparatingLeft) : B.polar_gc.closureOperator (∅ : Set E) = {0} := by
-  simp [B.flip.polar_univ (flip_separatingRight.mpr h)]
-
-end NontriviallyNormedField
-
 section RCLike
 
 open scoped ComplexOrder
