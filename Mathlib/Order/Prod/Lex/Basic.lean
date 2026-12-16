@@ -190,8 +190,7 @@ instance instLinearOrder (α β : Type*) [LinearOrder α] [LinearOrder β] : Lin
     have : Std.LawfulBEqOrd (α ×ₗ β) := ⟨by
       simp [compare_def, compareLex, compareOn, Ordering.then_eq_eq]⟩
     have : Std.LawfulLTOrd (α ×ₗ β) := ⟨by
-      simp [compare_def, compareLex, compareOn, Ordering.then_eq_lt, toLex_lt_toLex,
-        compare_lt_iff_lt]⟩
+      simp [compare_def, compareLex, compareOn, Ordering.then_eq_lt, toLex_lt_toLex]⟩
     convert Std.LawfulLTCmp.eq_compareOfLessAndEq (cmp := compare) a b
 
 @[to_dual]

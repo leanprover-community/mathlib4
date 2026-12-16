@@ -80,6 +80,12 @@ instance [LT α] [Ord α] [inst : Std.LawfulLTOrd α] : Std.LawfulLTOrd (ULift.{
 instance [LE α] [Ord α] [inst : Std.LawfulLEOrd α] : Std.LawfulLEOrd (ULift.{v} α) where
   isLE_iff_le := inst.isLE_iff_le
 
+instance [LE α] [Ord α] [inst : Std.LawfulOrderOrd α] : Std.LawfulOrderOrd (ULift.{v} α) where
+  isLE_compare a b := inst.isLE_compare a.down b.down
+  isGE_compare a b := inst.isGE_compare a.down b.down
+
+@[deprecated "use `LawfulOrderOrd`, `IsLinearPreorder`, `LawfulOrderLT` and `LawfulOrderBEq`"
+  (since := "2026-12-16")]
 instance [LE α] [LT α] [BEq α] [Ord α] [inst : Std.LawfulBOrd α] :
     Std.LawfulBOrd (ULift.{v} α) where
   eq_lt_iff_lt := inst.eq_lt_iff_lt
