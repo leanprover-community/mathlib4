@@ -159,6 +159,20 @@ theorem lift_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] A) : (lift g).comp (m
 theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (map f) = map (g ∘ₗ f) :=
   lift_comp_map f (ι R N' ∘ₗ g)
 
+/-- A linear map that admits a linear retraction induces an injective morphism of symmetric
+algebras. -/
+theorem map_injective {f : M →ₗ[R] N} (hf : ∃ g : N →ₗ[R] M, g ∘ₗ f = .id) :
+    Function.Injective (map f) := by
+  obtain ⟨g, hg⟩ := hf
+  have h : (map g).comp (map f) = .id R _ := by rw [map_comp_map, hg, map_id]
+  exact Function.LeftInverse.injective (g := map g) (DFunLike.congr_fun h)
+
+/-- A surjective linear map induces a surjective morphism of symmetric algebras. -/
+theorem map_surjective {f : M →ₗ[R] N} (hf : Function.Surjective f) :
+    Function.Surjective (map f) :=
+  SymmetricAlgebra.induction R N (motive := (· ∈ (map f).range)) (algebraMap_mem _)
+    (hf.forall.2 fun x ↦ ⟨ι R M x, map_ι f x⟩) (fun _ _ ↦ mul_mem) (fun _ _ ↦ add_mem)
+
 @[simp]
 theorem ι_range_map_map (f : M →ₗ[R] N) :
     (LinearMap.range (ι R M)).map (map f).toLinearMap = (LinearMap.range f).map (ι R N) := by
@@ -169,6 +183,9 @@ def algebraMapInv : SymmetricAlgebra R M →ₐ[R] R :=
   lift (0 : M →ₗ[R] R)
 
 theorem algebraMapInv_ι (x : M) : algebraMapInv (ι R M x) = 0 := lift_ι_apply 0 x
+
+theorem algebraMapInv_comp_map (f : M →ₗ[R] N) : algebraMapInv.comp (map f) = algebraMapInv := by
+  simp [algebraMapInv]
 
 variable (M)
 
