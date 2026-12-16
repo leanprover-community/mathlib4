@@ -477,7 +477,7 @@ The instances for `ℝ` and `ℂ` can be found in
 `CStarAlgebra` instance on `A`, whereas the one for `ℝ≥0` is simply inherited from an existing
 instance for `ℝ`.
 
-When `A` has a non-unital isometric continuous functional calculus, the `Unitization 𝕜 A` (for
+When `A` has a non-unital continuous functional calculus, the `Unitization 𝕜 A` (for
 `𝕜 := ℝ` or `𝕜 := ℂ`) has an isometric continuous functional calculus. This is useful for arguments
 involving the continuous functional calculus where we need to pass to the unitization, but we wish
 to remain agnostic about real or complex C⋆-algebras.
