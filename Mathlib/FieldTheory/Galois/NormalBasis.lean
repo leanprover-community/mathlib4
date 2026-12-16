@@ -22,7 +22,11 @@ set_option doc.verso.suggestions false
 We prove the normal basis theorem `IsGalois.normalBasis`:
 every finite Galois extension has a basis that is an orbit under the Galois group action.
 
-The proof follows {cite "ConradLinearChar"}[K. Conrad, _Linear Independence of Characters_].
+The proof follows {cite "ConradLinearChar"}[Conrad 2013].
+
+## References
+
+* {cite "ConradLinearChar"}[K. Conrad, _Linear Independence of Characters_]
 -/
 
 variable (K L : Type*) [Field K] [Field L] [Algebra K L]
