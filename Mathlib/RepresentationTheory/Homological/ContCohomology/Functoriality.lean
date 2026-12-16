@@ -167,7 +167,7 @@ lemma _root_.TopRep.resolutionXRes_comp_d (φ : H →ₜ* G) (i : ℕ) :
       ContIntertwiningMap.restrict_sub, ContIntertwiningMap.sub_comp,
       ContIntertwiningMap.comp_sub, coind₁Map_comp_coind₁ResMap,
       coind₁ResMap_comp_coind₁Map_restrict] at ih ⊢
-    rw [ih, ←coind₁ResMap_comp_coind₁ι_restrict]
+    rw [ih, ← coind₁ResMap_comp_coind₁ι_restrict]
 
 /-- The maps `resolutionXRes X φ` are natural in `X`. -/
 lemma _root_.TopRep.resolutionXRes_naturality (φ : H →ₜ* G) (f : X ⟶ X') (i : ℕ) :
