@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 public import Mathlib.Analysis.Distribution.DerivNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuously differentiable functions with compact support
 
@@ -142,7 +145,7 @@ protected theorem continuous (f : 𝓓^{n}(Ω, F)) : Continuous f :=
 theorem toFun_eq_coe {f : 𝓓^{n}(Ω, F)} : f.toFun = (f : E → F) :=
   rfl
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (f : 𝓓^{n}(Ω, F)) : E → F := f
 
 initialize_simps_projections TestFunction (toFun → coe, as_prefix coe)
@@ -770,7 +773,7 @@ section bilin
 
 open ContinuousLinearMap Finset
 
-/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on 𝓓^{n}_(E, F₁),
+/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function. -/
 noncomputable def bilinLeftCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {g : E → F₂} (hg : ContDiff ℝ n g) :
     𝓓^{n}(Ω, F₁) →L[𝕜] 𝓓^{n}(Ω, F₃) :=
