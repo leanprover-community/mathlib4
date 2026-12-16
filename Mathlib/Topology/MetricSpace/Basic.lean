@@ -137,7 +137,7 @@ namespace Positive
 variable {M : Type*} [Zero M] [LT M] [MetricSpace M]
 
 instance : MetricSpace (Positive M) where
-  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.1 h
+  eq_of_dist_eq_zero h := val_injective <| dist_eq_zero.mp h
 
 end Positive
 

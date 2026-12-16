@@ -274,7 +274,7 @@ lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {
 @[fun_prop]
 lemma Measurable.positiveMk {M : Type*} [Zero M] [LT M] {mM : MeasurableSpace M} {f : α → M}
     (hf : Measurable f) (h : ∀ x, 0 < f x) : Measurable fun x ↦ (⟨f x, h x⟩ : Positive M) :=
-  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+  fun t ⟨s, hs⟩ ↦ hs.right ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.left]
 
 @[fun_prop]
 theorem Measurable.codRestrict {s : Set β} {f : α → β} (hf : Measurable f)
