@@ -47,9 +47,8 @@ theorem le_height_span_X_image (s : Set σ) :
     grw [π.height_le_height_comap_of_surjective this, Ideal.comap_map_of_surjective _ this]
     simp [π, ← RingHom.ker_eq_comap_bot, ker_map, Ideal.map_comap_le]
   have h₂ : Ideal.span (X '' s) ≤ Ideal.map π I := by
-    grw [← Ideal.map_mono hI.1.2, Ideal.map_span, Ideal.span_mono]
-    rintro x ⟨y, hy₁, hy₂⟩
-    simpa using ⟨y, hy₁, hy₂ ▸ map_X _ y⟩
+    grw [← Ideal.map_mono hI.1.2, Ideal.map_span, Set.image_image]
+    simp [π]
   have := hI.1.1
   grw [← h₁, ← Ideal.height_mono h₂, ← le_height_span_X_image_of_isDomain]
 
@@ -58,5 +57,12 @@ theorem height_span_X_image_eq [Nontrivial R] [IsNoetherianRing R] [Finite σ] (
   refine le_antisymm ?_ (le_height_span_X_image ..)
   grw [Ideal.height_span_le_encard_of_span_ne_top, Set.encard_image_le]
   simp [Ideal.ne_top_iff_one, mem_ideal_span_X_image]
+
+lemma height_idealOfVars [Nontrivial R] [IsNoetherianRing R] :
+    (idealOfVars σ R).height = ENat.card σ := by
+  rw [idealOfVars]
+  by_cases! Finite σ
+  · rw [← Set.image_univ, height_span_X_image_eq, Set.encard_univ]
+  · simpa using le_height_span_X_image (@Set.univ σ)
 
 end MvPolynomial
