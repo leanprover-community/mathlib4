@@ -424,7 +424,7 @@ theorem smulLeftCLM_ofFun [LocallyCompactSpace E] {g : E → ℝ} (hg : ContDiff
   ext φ
   rw [smulLeftCLM_apply_apply, ofFun_apply hf, ofFun_apply hgf]
   congr with x
-  simp only [TestFunction.smulLeftCLM_apply_apply hg, smul_comm (φ x), smul_assoc]
+  simp (disch := fun_prop) [smul_smul, mul_comm]
 
 @[simp] theorem ofFun_dirac_eq_delta (x : E) :
     ofFun Ω (1 : E → ℝ) (Measure.dirac x) n = delta x := by
