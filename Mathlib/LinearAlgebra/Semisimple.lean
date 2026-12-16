@@ -107,15 +107,14 @@ lemma isFinitelySemisimple_iff' :
 lemma isFinitelySemisimple_iff :
     f.IsFinitelySemisimple ↔ ∀ p ∈ invtSubmodule f, Module.Finite R p → ∀ q ∈ invtSubmodule f,
       q ≤ p → ∃ r, r ≤ p ∧ r ∈ invtSubmodule f ∧ Disjoint q r ∧ q ⊔ r = p := by
-  rw [isFinitelySemisimple_iff']
-  exact forall₂_congr fun p hp ↦ by rw [isSemisimple_restrict_iff p hp]
+ simp +contextual only [isFinitelySemisimple_iff', isSemisimple_restrict_iff]
 
 @[simp]
 lemma isSemisimple_zero [IsSemisimpleModule R M] : IsSemisimple (0 : Module.End R M) := by
   simpa [isSemisimple_iff] using exists_isCompl
 
 @[simp]
-lemma isSemisimple_id [IsSemisimpleModule R M] : IsSemisimple (LinearMap.id : Module.End R M) := by
+lemma isSemisimple_id [IsSemisimpleModule R M] : IsSemisimple (.id : Module.End R M) := by
   simpa [isSemisimple_iff] using exists_isCompl
 
 @[simp] lemma isSemisimple_neg : (-f).IsSemisimple ↔ f.IsSemisimple := by
