@@ -272,13 +272,14 @@ def quotientEquivQuotientMvPolynomial (I : Ideal R) :
     left_inv := quotientEquivQuotientMvPolynomial_rightInverse I
     right_inv := quotientEquivQuotientMvPolynomial_leftInverse I }
 
+@[simp]
 theorem isPrime_map_C_iff_isPrime (I : Ideal R) :
-    (P.map (C : R →+* MvPolynomial σ R)).IsPrime ↔ P.IsPrime := by
+    (I.map (C : R →+* MvPolynomial σ R)).IsPrime ↔ I.IsPrime := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
-  · convert Ideal.comap_isPrime (C : R →+* MvPolynomial σ R) (P.map C)
+  · convert Ideal.comap_isPrime (C : R →+* MvPolynomial σ R) (I.map C)
     ext x
     exact ⟨fun hx ↦ Ideal.mem_map_of_mem _ hx, fun hx ↦ by simpa using mem_map_C_iff.1 hx 0⟩
-  · rw [← P.mk_ker, ← ker_map]
+  · rw [← I.mk_ker, ← ker_map]
     exact RingHom.ker_isPrime _
 
 instance {P : Ideal R} [P.IsPrime] : (P.map (C : R →+* MvPolynomial σ R)).IsPrime :=
