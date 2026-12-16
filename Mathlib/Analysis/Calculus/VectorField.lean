@@ -167,23 +167,6 @@ lemma lieBracket_smul_left {f : E → 𝕜} (hf : DifferentiableAt 𝕜 f x)
   rw [lieBracket_swap, lieBracket_smul_right hf hV, lieBracket_swap, add_comm]
   simp
 
-/--
-The Lie bracket acts as a derivation on functions: for a function `f` with derivative `f'`
-and vector fields `V`, `W`, we have `[V, W] f = V (W f) - W (V f)`, i.e.
-`D(f' W) V - D(f' V) W = f' [V, W]`.
-
-The two second-derivative terms cancel by symmetry of the second derivative, and what
-survives is exactly the bracket.
--/
-lemma lieBracket_apply_fun [IsRCLikeNormedField 𝕜]
-    {f : E → F} {f' : E → E →L[𝕜] F} {f'' : E →L[𝕜] E →L[𝕜] F} {V' W' : E →L[𝕜] E}
-    (hf : ∀ y, HasFDerivAt f (f' y) y) (hf' : HasFDerivAt f' f'' x)
-    (hV : HasFDerivAt V V' x) (hW : HasFDerivAt W W' x) :
-    (fderiv 𝕜 (fun y ↦ f' y (W y)) x) (V x) - (fderiv 𝕜 (fun y ↦ f' y (V y)) x) (W x) =
-      f' x (lieBracket 𝕜 V W x) := by
-  rw [(hf'.clm_apply hW).fderiv, (hf'.clm_apply hV).fderiv]
-  simp [lieBracket_eq, hV.fderiv, hW.fderiv, second_derivative_symmetric hf hf']
-
 lemma lieBracketWithin_add_left (hV : DifferentiableWithinAt 𝕜 V s x)
     (hV₁ : DifferentiableWithinAt 𝕜 V₁ s x) (hs : UniqueDiffWithinAt 𝕜 s x) :
     lieBracketWithin 𝕜 (V + V₁) W s x =
@@ -252,14 +235,13 @@ lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderiv_apply_lieBracket_of_isSymmSndFDerivAt {f : E → F}
-    (hf : ContDiffAt 𝕜 2 f x) (hsymm : IsSymmSndFDerivAt 𝕜 f x)
+    (hf : DifferentiableAt 𝕜 (fderiv 𝕜 f) x) (hsymm : IsSymmSndFDerivAt 𝕜 f x)
     (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← contDiffWithinAt_univ,
-    ← isSymmSndFDerivWithinAt_univ, ← differentiableWithinAt_univ] at *
-  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) (by simp) hV hW
+  rw [fderiv_clm_apply hf hW, fderiv_clm_apply hf hV]
+  simp [lieBracket, hsymm (V _) (W _)]
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
@@ -281,8 +263,21 @@ lemma fderiv_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  apply fderiv_apply_lieBracket_of_isSymmSndFDerivAt <;> try assumption
-  exacts [hf.of_le <| le_minSmoothness.trans hn, hf.isSymmSndFDerivAt hn]
+  have hf₂ : ContDiffAt 𝕜 2 f x := hf.of_le <| le_minSmoothness.trans hn
+  exact fderiv_apply_lieBracket_of_isSymmSndFDerivAt
+    ((hf₂.fderiv_right (by decide)).differentiableAt one_ne_zero) (hf.isSymmSndFDerivAt hn) hV hW
+
+/-- The Lie bracket acts as a derivation on functions: `[V, W] f = V (W f) - W (V f)`.
+Over `ℝ` or `ℂ`, the symmetry of the second derivative is automatic as soon as the derivative `f'`
+of `f` is differentiable at the point. -/
+lemma lieBracket_apply_fun [IsRCLikeNormedField 𝕜] {f : E → F} {f' : E → E →L[𝕜] F}
+    (hf : ∀ y, HasFDerivAt f (f' y) y) (hf' : DifferentiableAt 𝕜 f' x)
+    (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
+    fderiv 𝕜 (fun y ↦ f' y (W y)) x (V x) - fderiv 𝕜 (fun y ↦ f' y (V y)) x (W x) =
+      f' x (lieBracket 𝕜 V W x) := by
+  obtain rfl : f' = fderiv 𝕜 f := funext fun y ↦ (hf y).fderiv.symm
+  exact (fderiv_apply_lieBracket_of_isSymmSndFDerivAt hf'
+    (second_derivative_symmetric hf hf'.hasFDerivAt) hV hW).symm
 
 lemma _root_.ContDiffWithinAt.lieBracketWithin_vectorField
     {m n : ℕ∞ω} (hV : ContDiffWithinAt 𝕜 n V s x)
