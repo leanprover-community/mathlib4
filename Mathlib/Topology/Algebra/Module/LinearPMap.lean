@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partially defined linear operators over topological vector spaces
 
@@ -35,7 +38,7 @@ underlying spaces are normed.
 
 ## References
 
-* [J. Weidmann, *Linear Operators in Hilbert Spaces*][weidmann_linear]
+* {cite "weidmann_linear"}[J. Weidmann, _Linear Operators in Hilbert Spaces_]
 
 ## Tags
 
@@ -136,7 +139,6 @@ theorem isClosable_iff_exists_closed_extension {f : E →ₗ.[R] F} :
 
 /-! ### The core of a linear operator -/
 
-
 /-- A submodule `S` is a core of `f` if the closure of the restriction of `f` to `S` is `f`. -/
 structure HasCore (f : E →ₗ.[R] F) (S : Submodule R E) : Prop where
   le_domain : S ≤ f.domain
@@ -146,9 +148,11 @@ theorem hasCore_def {f : E →ₗ.[R] F} {S : Submodule R E} (h : f.HasCore S) :
     (f.domRestrict S).closure = f :=
   h.closure_eq
 
-/-- For every unbounded operator `f` the submodule `f.domain` is a core of its closure.
+/--
+For every unbounded operator `f` the submodule `f.domain` is a core of its closure.
 
-Note that we don't require that `f` is closable, due to the definition of the closure. -/
+Note that we don't require that `f` is closable, due to the definition of the closure.
+-/
 theorem closureHasCore (f : E →ₗ.[R] F) : f.closure.HasCore f.domain := by
   refine ⟨f.le_closure.1, ?_⟩
   congr

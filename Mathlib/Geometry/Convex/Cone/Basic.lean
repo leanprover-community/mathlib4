@@ -34,8 +34,8 @@ While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex co
 ## References
 
 * https://en.wikipedia.org/wiki/Convex_cone
-* [Stephen P. Boyd and Lieven Vandenberghe, *Convex Optimization*][boydVandenberghe2004]
-* [Emo Welzl and Bernd Gärtner, *Cone Programming*][welzl_garter]
+* [Stephen P. Boyd and Lieven Vandenberghe, _Convex Optimization_][boydVandenberghe2004]
+* [Emo Welzl and Bernd Gärtner, _Cone Programming_][welzl_garter]
 -/
 
 @[expose] public section
@@ -263,7 +263,6 @@ end MulAction
 end LinearOrderedField
 
 /-! ### Convex cones with extra properties -/
-
 
 section OrderedSemiring
 
@@ -507,7 +506,6 @@ namespace Submodule
 
 /-! ### Submodules are cones -/
 
-
 section OrderedSemiring
 
 variable [Semiring R] [PartialOrder R]
@@ -585,10 +583,12 @@ variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrde
   [Module R M] [PosSMulStrictMono R M] {x : M}
 
 variable (R M) in
-/-- The cone of strictly positive elements.
+/--
+The cone of strictly positive elements.
 
 Note that this naming diverges from the mathlib convention of `pos` and `nonneg` due to "positive
-cone" (`ConvexCone.positive`) being established terminology for the non-negative elements. -/
+cone" (`ConvexCone.positive`) being established terminology for the non-negative elements.
+-/
 def strictlyPositive : ConvexCone R M where
   carrier := Set.Ioi 0
   smul_mem' _ hc _ (hx : _ < _) := smul_pos hc hx

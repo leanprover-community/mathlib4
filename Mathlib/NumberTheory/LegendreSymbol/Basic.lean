@@ -7,12 +7,15 @@ module
 
 public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Legendre symbol
 
 This file contains results about Legendre symbols.
 
-We define the Legendre symbol $\Bigl(\frac{a}{p}\Bigr)$ as `legendreSym p a`.
+We define the Legendre symbol $`\Bigl(\frac{a}{p}\Bigr)` as `legendreSym p a`.
 Note the order of arguments! The advantage of this form is that then `legendreSym p`
 is a multiplicative map.
 
@@ -36,7 +39,6 @@ quadratic residue, quadratic nonresidue, Legendre symbol
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -90,7 +92,6 @@ section Legendre
 /-!
 ### Definition of the Legendre symbol and basic properties
 -/
-
 
 open ZMod
 
@@ -208,7 +209,6 @@ section QuadraticForm
 ### Applications to binary quadratic forms
 -/
 
-
 namespace legendreSym
 
 /-- The Legendre symbol `legendreSym p a = 1` if there is a solution in `ℤ/pℤ`
@@ -264,7 +264,6 @@ section Values
 
 See `jacobiSym.at_neg_one` for the corresponding statement for the Jacobi symbol.
 -/
-
 
 variable {p : ℕ} [Fact p.Prime]
 

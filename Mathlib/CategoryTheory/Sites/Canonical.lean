@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The canonical topology on a category
 
@@ -35,7 +38,6 @@ equivalently it is subcanonical iff every representable presheaf is a sheaf.
 -/
 
 @[expose] public section
-
 
 universe w v u
 

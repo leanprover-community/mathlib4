@@ -10,8 +10,11 @@ public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# The General Linear group $GL(n, R)$
+# The General Linear group `GL(n, R)`
 
 This file defines the elements of the General Linear group `Matrix.GeneralLinearGroup n R`,
 consisting of all invertible `n` by `n` `R`-matrices.
@@ -28,7 +31,6 @@ matrix group, group, matrix inverse
 -/
 
 @[expose] public section
-
 
 namespace Matrix
 
@@ -64,6 +66,31 @@ instance instCoeFun [Semiring R] : CoeFun (GL n R) fun _ => n → n → R where
 lemma coe_scalar [Semiring R] (u : Rˣ) : ↑(scalar n u) = Matrix.scalar n u.val := rfl
 
 end CoeFnInstance
+
+/-- Coordinatewise units embed in the general linear group as diagonal matrices. -/
+protected def diagonal [Semiring R] : (n → Rˣ) →* GL n R :=
+  (Units.map (Matrix.diagonalRingHom n R).toMonoidHom).comp
+    MulEquiv.piUnits.symm.toMonoidHom
+
+@[simp]
+lemma coe_diagonal_apply [Semiring R] (u : n → Rˣ) :
+    (GeneralLinearGroup.diagonal u : Matrix n n R) = Matrix.diagonal fun i ↦ (u i : R) :=
+  rfl
+
+@[simp]
+lemma coe_diagonal_apply_apply [Semiring R] (u : n → Rˣ) (i j : n) :
+    (GeneralLinearGroup.diagonal u i j : R) = if i = j then (u i : R) else 0 := rfl
+
+lemma diagonal_injective [Semiring R] :
+    Function.Injective (GeneralLinearGroup.diagonal : (n → Rˣ) → GL n R) := by
+  intro u v h
+  ext i
+  simpa using congr($h i i)
+
+@[simp]
+lemma diagonal_inj [Semiring R] {u v : n → Rˣ} :
+    GeneralLinearGroup.diagonal u = GeneralLinearGroup.diagonal v ↔ u = v :=
+  diagonal_injective.eq_iff
 
 variable [CommRing R]
 

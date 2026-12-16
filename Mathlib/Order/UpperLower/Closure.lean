@@ -10,6 +10,9 @@ public import Mathlib.Order.UpperLower.Principal
 
 import Mathlib.Order.Minimal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Upper and lower closures
 

@@ -85,10 +85,9 @@ theorem norm_fderiv_norm_rpow_le {f : F → E} (hf : Differentiable ℝ f) {x : 
   rw [hf.fderiv_norm_rpow hp, norm_smul, norm_mul]
   simp_rw [norm_rpow_of_nonneg (norm_nonneg _), norm_norm, norm_eq_abs,
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc]
-  gcongr _ * ?_
-  refine mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le ..) (by positivity)
-    |>.trans_eq ?_
-  rw [innerSL_apply_norm, ← mul_assoc, ← Real.rpow_add_one' (by positivity) (by linarith)]
+  grw [ContinuousLinearMap.opNorm_comp_le]
+  apply le_of_eq
+  rw [innerSL_apply_norm, ← mul_assoc (_ ^ _), ← Real.rpow_add_one' (by positivity) (by linarith)]
   ring_nf
 
 theorem norm_fderiv_norm_id_rpow (x : E) {p : ℝ} (hp : 1 < p) :

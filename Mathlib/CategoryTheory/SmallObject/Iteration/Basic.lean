@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape
 public import Mathlib.CategoryTheory.Limits.Shapes.Preorder.PrincipalSeg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Transfinite iterations of a successor structure
 
 In this file, we introduce the structure `SuccStruct` on a category `C`.
@@ -79,7 +82,6 @@ variable [PartialOrder J] {j : J} (F : Set.Iic j ⥤ C) {i : J} (hi : i ≤ j)
 when `i ≤ j`. -/
 def restrictionLT : Set.Iio i ⥤ C :=
   (Set.principalSegIioIicOfLE hi).monotone.functor ⋙ F
-
 
 @[simp]
 lemma restrictionLT_obj (k : J) (hk : k < i) :

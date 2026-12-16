@@ -20,9 +20,9 @@ an abbreviation for `Concept α α (· ≤ ·)`. This means we don't need to rep
 complete lattice; instead, the file simply proves that any order embedding into another complete
 lattice factors through it.
 
-## Todo
+## TODO
 
-- Make the `to_dual` tactic work so that some lemmas are created automatically, eg
+* Make the `to_dual` tactic work so that some lemmas are created automatically, eg
   `DedekindCut.le_principal_iff` from `DedekindCut.principal_le_iff`.
   See [https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3328958630]
 
@@ -46,7 +46,8 @@ For `A : DedekindCut α`, the sets `A.left` and `A.right` are related by
 `upperBounds A.left = A.right` and `lowerBounds A.right = A.left`.
 
 The theorem `DedekindCut.principalEmbedding_trans_factorEmbedding` proves that if `α` is a partial
-order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`. -/
+order and `β` is a complete lattice, any embedding `α ↪o β` factors through `DedekindCut α`.
+-/
 abbrev DedekindCut [Preorder α] := Concept α α (· ≤ ·)
 
 to_dual_name_hint Left Right

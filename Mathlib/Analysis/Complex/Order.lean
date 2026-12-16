@@ -148,6 +148,7 @@ input is. -/
 meta def evalComplexOfReal : PositivityExt where eval {u α} _ pα? e :=
   match pα? with
   | none => do
+    -- `ℂ` is not ordered unless `ComplexOrder` is open, but we can still prove nonzeroness.
     match u, α, e with
     | 0, ~q(ℂ), ~q(Complex.ofReal $a) =>
       assumeInstancesCommute

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous bundled maps
 
@@ -18,7 +21,6 @@ be satisfied by itself and all stricter types.
 -/
 
 @[expose] public section
-
 
 open Function Topology
 
@@ -35,8 +37,7 @@ theorem map_continuousWithinAt (f : F) (s : Set α) (a : α) : ContinuousWithinA
 
 end ContinuousMapClass
 
-/-! ### Continuous maps -/
-
+/-! ## Continuous maps -/
 
 namespace ContinuousMap
 
@@ -487,6 +488,7 @@ noncomputable def lift : C(Y, Z) where
 
 /--
 The obvious triangle induced by `IsQuotientMap.lift` commutes:
+
 ```
      g
   X --→ Z

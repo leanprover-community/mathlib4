@@ -13,6 +13,9 @@ import Mathlib.Geometry.Euclidean.Projection
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Volume measure for Euclidean geometry
 
@@ -83,11 +86,10 @@ theorem MeasureTheory.Measure.euclideanHausdorffMeasure_zero :
     (μHE[0] : Measure X) = (μH[0] : Measure X) := by
   let basis : OrthonormalBasis (Fin 0) ℝ (EuclideanSpace ℝ (Fin 0)) :=
     EuclideanSpace.basisFun (Fin 0) ℝ
-  have heq : ({0} : Set (EuclideanSpace ℝ (Fin 0))) = parallelepiped basis := by
-    simp [parallelepiped]
   obtain h := isAddLeftInvariant_eq_smul (volume : Measure (EuclideanSpace ℝ (Fin 0))) μH[(0 : ℕ)]
   obtain h := congr($h.symm {0})
-  conv_rhs at h => rw [heq, OrthonormalBasis.volume_parallelepiped]
+  conv_rhs at h => rw [← parallelepiped_of_isEmpty (K := ℝ) basis,
+    OrthonormalBasis.volume_parallelepiped]
   simp_rw [CharP.cast_eq_zero, smul_apply, hausdorffMeasure_zero_singleton, ENNReal.smul_def,
     smul_eq_mul, mul_one, ENNReal.coe_eq_one] at h
   simp [euclideanHausdorffMeasure_def, h]
@@ -97,7 +99,7 @@ theorem MeasureTheory.Measure.addHaarScalarFactor_volume_hausdorffMeasure_ne_zer
     addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] ≠ 0 := by
   intro h0
   obtain h := isAddLeftInvariant_eq_smul (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d]
-  obtain h := congr($h (parallelepiped (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin d)))))
+  obtain h := congr($h (parallelepiped ℝ (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin d)))))
   simp [OrthonormalBasis.volume_parallelepiped, h0] at h
 
 set_option backward.isDefEq.respectTransparency false in -- needed by `ENNReal.smul_def`
@@ -290,8 +292,8 @@ theorem Submodule.measurePreserving_measurableEquivProd (s : Submodule ℝ V) (p
   refine s.orthogonalDecomposition.measurePreserving.trans ?_
   exact WithLp.volume_preserving_ofLp _ _
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
-of the volume of $(n-d)$-dimensional cross-section along an orthogonal $d$-dimensional subspace.
+/-- The `n`-dimensional volume of an object in an `n`-dimensional space is equal to the integral
+of the volume of `(n-d)`-dimensional cross-section along an orthogonal `d`-dimensional subspace.
 This is an analogue to `MeasureTheory.Measure.prod_apply`. -/
 theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspace ℝ P)
     [hs : Nonempty s] {t : Set P} (ht : MeasurableSet t) :
@@ -325,8 +327,8 @@ theorem AffineSubspace.euclideanHausdorffMeasure_eq_lintegral (s : AffineSubspac
   ext y
   simp [u, vadd_vadd, add_comm]
 
-/-- The $n$-dimensional volume of an object in an $n$-dimensional space is equal to the integral
-of the volume of $(n-1)$-dimensional orthogonal cross-section along a line defined by a direction
+/-- The `n`-dimensional volume of an object in an `n`-dimensional space is equal to the integral
+of the volume of `(n-1)`-dimensional orthogonal cross-section along a line defined by a direction
 vector. This is a special case of `AffineSubspace.euclideanHausdorffMeasure_eq_lintegral` with a
 one-dimensional subspace. -/
 theorem EuclideanGeometry.euclideanHausdorffMeasure_eq_lintegral (p : P) {v : V} (hv : v ≠ 0)
