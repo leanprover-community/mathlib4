@@ -83,8 +83,8 @@ theorem trichotomous_lex [∀ i, Std.Trichotomous (α := β i) s] [wf : WellFoun
       exact hba ⟨i, (hri · · |>.symm), Not.imp_symm this <| wf.min_mem {i | a i ≠ b i} h⟩ }
 
 /-
-These instances are leaky, because they define the relation on `∀ i, β i` instead of
-`Lex (∀ i, β i)`/`Colex (∀ i, β i)`. So, we mark them `@[semireducible]`.
+These instances are leaky because `Lex (∀ i, β i)`/`Colex (∀ i, β i)` leaks through to  `∀ i, β i`.
+So, we mark them `@[semireducible]`.
 -/
 set_option allowUnsafeReducibility true in
 set_option warn.classDefReducibility false in
