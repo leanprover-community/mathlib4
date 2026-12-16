@@ -31,14 +31,14 @@ context built from a `PPContext`, which records the local context but not the lo
 In this case, we recover the local instances from the local context, so that instance arguments
 coming from instance-implicit hypotheses are recognized as canonical. -/
 def Lean.Meta.isCanonicalInstance (inst : Expr) : MetaM Bool := do
-  let go : MetaM Bool := do
-    let type ← inferType inst
-    let .some synthInst ← trySynthInstance type | return false
-    isDefEqI inst synthInst
   if (← getLocalInstances).isEmpty then
     withLocalInstances ((← getLCtx).decls.toList.filterMap id) go
   else
     go
+  where go := do
+    let type ← inferType inst
+    let .some synthInst ← trySynthInstance type | return false
+    isDefEqI inst synthInst
 
 /-- When the delab reader is pointed at an expression for an instance, returns `(true, t)`
 iff instance synthesis succeeds and produces a defeq instance; otherwise returns `(false, t)`.
