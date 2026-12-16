@@ -14,8 +14,25 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
 public import Mathlib.Order.SuccPred.Archimedean
 
 /-!
-# ...
+# Convergence of filtrations
 
+When we study the convergence of spectral sequences, we may express that
+on a certain "stripe" of positions `p + q = n` a spectral sequence converges
+to a certain filtered object, i.e. an object `X` equipped with
+a filtration `F : Filtration C I`. In order to express the strength of
+such a convergence, we introduce a series of typeclasses for `F`:
+- `Filtration.IsWeaklyConvergent`: `X` identifies to the colimit of `F.diagram : I ⥤ C`;
+- `Filtration.IsConvergent`: `F.IsWeaklyConvergent` holds and the limit of
+the objects `F.obj i` for all `i : I` is zero;
+- `Filtration.IsStronglyConvergent`: `F.IsWeaklyConvergent` holds and `X` is
+the limit over all `i : I` of the cokernel of `F.obj i ⟶ X`.
+- `Filtration.IsBounded`: there exists `i : I` such that `F.obj i` is zero
+and `j : I` such that `F.ι.app j : F.obj j ⟶ X` is an isomorphism.
+
+In addition to these, we also introduces typeclasses `Filtration.CollapsesAt`
+and `Filtration.CollapsesAsSESAt` (`SES` reads as "short exact sequence" here) for the
+particular situations of bounded filtrations such that the graded pieces live in one
+or two indices only.
 
 -/
 
@@ -446,6 +463,16 @@ lemma isIso_πGr_of_collapsesAsSESAt
   cokernel.π_of_zero
     ((F.isZero_obj_of_collapsesAsSESAt _ i j
       (Order.pred_lt_iff_not_isMin.mpr (F.not_isMin_of_collapsesAsSESAt i j))).eq_of_src ..)
+
+lemma IsBounded.of_collapsesAsSESAt
+    [HasZeroMorphisms C] [PredOrder J] (F : Filtration X J) (i j : J)
+    [F.CollapsesAsSESAt i j] :
+    F.IsBounded where
+  exists_isZero_obj :=
+    ⟨_, F.isZero_obj_of_collapsesAsSESAt (Order.pred i) i j
+      (Order.pred_lt_iff_not_isMin.mpr (F.not_isMin_of_collapsesAsSESAt i j))⟩
+  exists_isIso_ι_app :=
+    ⟨_, F.isIso_ι_app_of_collapsesAsSESAt i j j⟩
 
 section
 
