@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.HopkinsLevitzki
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Artinian and Locally Artinian Schemes
 

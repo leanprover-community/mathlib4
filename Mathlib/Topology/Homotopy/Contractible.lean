@@ -49,6 +49,7 @@ end ContinuousMap
 open ContinuousMap
 
 /-- A contractible space is one that is homotopy equivalent to `Unit`. -/
+@[pibase topology P000199]
 class ContractibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   hequiv_unit' : Nonempty (X ≃ₕ Unit)
 

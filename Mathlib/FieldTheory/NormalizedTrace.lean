@@ -7,10 +7,13 @@ module
 
 public import Mathlib.RingTheory.Trace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normalized trace
 
-This file defines the *normalized trace* map; that is, an `F`-linear map from the algebraic closure
+This file defines the _normalized trace_ map; that is, an `F`-linear map from the algebraic closure
 of `F` to `F` defined as the trace of an element from its adjoin extension divided by its degree.
 
 To avoid heavy imports, we define it here as a map from an arbitrary algebraic (equivalently

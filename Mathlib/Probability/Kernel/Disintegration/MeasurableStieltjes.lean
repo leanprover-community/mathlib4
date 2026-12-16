@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 
 import Mathlib.Analysis.Normed.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurable parametric Stieltjes functions
 

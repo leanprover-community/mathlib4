@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Basic
 
 import Mathlib.Data.Set.Disjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Constructions of embeddings of `Fin n` into a type
 
 * `Fin.Embedding.cons` : from an embedding `x : Fin n ↪ α` and `a : α` such that

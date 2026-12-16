@@ -10,6 +10,9 @@ public import Mathlib.Order.Defs.Unbundled
 
 import Batteries.Logic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic order on a sigma type
 

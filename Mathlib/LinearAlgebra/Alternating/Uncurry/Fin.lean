@@ -34,10 +34,10 @@ not only a field of characteristic zero.
 
 ## Main results
 
-- `AlternatingMap.alternatizeUncurryFin_curryLeft`:
+* `AlternatingMap.alternatizeUncurryFin_curryLeft`:
   the round-trip formula for currying/uncurrying, see above.
 
-- `AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
+* `AlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
   If `f` is a symmetric bilinear map taking values in the space of alternating maps,
   then the twice uncurried `f` is zero.
 

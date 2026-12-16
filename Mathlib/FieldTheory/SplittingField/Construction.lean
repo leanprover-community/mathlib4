@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Splitting fields
 
@@ -57,7 +60,7 @@ theorem irreducible_factor (f : K[X]) : Irreducible (factor f) := by
   · exact (Classical.choose_spec H).1
   · exact irreducible_X
 
-/-- See note [fact non-instances]. -/
+/-- See {library_note}`fact non-instances`. -/
 theorem fact_irreducible_factor (f : K[X]) : Fact (Irreducible (factor f)) :=
   ⟨irreducible_factor f⟩
 

@@ -9,23 +9,26 @@ public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat`
 public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ring` tactic
 
 A tactic for solving equations in commutative (semi)rings,
 where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+Based on {url}`http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf` .
 
 More precisely, expressions of the following form are supported:
 
-- constants (non-negative integers)
-- variables
-- coefficients (any rational number, embedded into the (semi)ring)
-- addition of expressions
-- multiplication of expressions (`a * b`)
-- scalar multiplication of expressions (`n • a`; the multiplier must have type `ℕ` or `ℤ`)
-- exponentiation of expressions (the exponent must have type `ℕ`)
-- subtraction and negation of expressions (if the base is a full ring)
+* constants (non-negative integers)
+* variables
+* coefficients (any rational number, embedded into the (semi)ring)
+* addition of expressions
+* multiplication of expressions (`a * b`)
+* scalar multiplication of expressions (`n • a`; the multiplier must have type `ℕ` or `ℤ`)
+* exponentiation of expressions (the exponent must have type `ℕ`)
+* subtraction and negation of expressions (if the base is a full ring)
 
 The extension to exponents means that something like `2 * 2^n * b = b * 2^(n+1)` can be proved,
 even though it is not strictly speaking an equation in the language of commutative rings.

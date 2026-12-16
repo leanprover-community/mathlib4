@@ -12,6 +12,9 @@ import Mathlib.Algebra.MonoidAlgebra.Cardinal
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinality of Multivariate Polynomial Ring
 

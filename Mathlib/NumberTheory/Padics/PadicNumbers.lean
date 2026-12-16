@@ -53,8 +53,8 @@ Coercions from `ℚ` to `ℚ_[p]` are set up to work with the `norm_cast` tactic
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
+* [F. Q. Gouvêa, _p-adic numbers_][gouvea1997]
+* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
 * <https://en.wikipedia.org/wiki/P-adic_number>
 
 ## Tags
@@ -118,7 +118,7 @@ lemma Int.padicValuation_le_one (p : ℕ) [Fact p.Prime] (x : ℤ) :
   split_ifs
   · simp
   · rw [← le_log_iff_exp_le] <;>
-    simp_all
+    simp
 
 lemma Int.padicValuation_eq_one_iff {p : ℕ} [Fact p.Prime] {x : ℤ} :
     Int.padicValuation p x = 1 ↔ ¬ (p : ℤ) ∣ x := by

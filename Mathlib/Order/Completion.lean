@@ -22,7 +22,7 @@ lattice factors through it.
 
 ## TODO
 
-- Make the `to_dual` tactic work so that some lemmas are created automatically, eg
+* Make the `to_dual` tactic work so that some lemmas are created automatically, eg
   `DedekindCut.le_principal_iff` from `DedekindCut.principal_le_iff`.
   See [https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3328958630]
 

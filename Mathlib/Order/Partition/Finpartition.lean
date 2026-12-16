@@ -13,6 +13,9 @@ public import Mathlib.Order.Atoms
 public import Mathlib.Order.Partition.Basic
 public import Mathlib.Order.Setoid.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite partitions
 

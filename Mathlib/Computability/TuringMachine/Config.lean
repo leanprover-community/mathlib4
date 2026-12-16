@@ -388,7 +388,7 @@ Our initial sequential model is designed to be as similar as possible to the com
 semantics in terms of its primitives, but it is a sequential semantics, meaning that rather than
 defining an `eval c : List ℕ →. List ℕ` function for each program, defined by recursion on
 programs, we have a type `Cfg` with a step function `step : Cfg → Option cfg` that provides a
-deterministic evaluation order. In order to do this, we introduce the notion of a *continuation*,
+deterministic evaluation order. In order to do this, we introduce the notion of a _continuation_,
 which can be viewed as a `Code` with a hole in it where evaluation is currently taking place.
 Continuations can be assigned a `List ℕ →. List ℕ` semantics as well, with the interpretation
 being that given a `List ℕ` result returned from the code in the hole, the remainder of the

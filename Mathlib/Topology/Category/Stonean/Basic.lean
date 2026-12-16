@@ -9,6 +9,9 @@ public import Mathlib.Topology.Category.CompHaus.Projective
 public import Mathlib.Topology.Category.Profinite.Basic
 public import Mathlib.Topology.ExtremallyDisconnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extremally disconnected sets
 

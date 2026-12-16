@@ -13,6 +13,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 import Mathlib.CategoryTheory.Limits.ConeCategory
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The localized category has finite products
 
 In this file, it is shown that if `L : C ⥤ D` is

@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.HahnSeries.Lex
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hahn embedding theorem on ordered modules
 
@@ -41,7 +44,7 @@ to a proof of the classic Hahn embedding theorem. (See `hahnEmbedding_isOrderedA
 
 ## References
 
-* [M. Hausner, J.G. Wendel, *Ordered vector spaces*][hausnerwendel1952]
+* {cite "hausnerwendel1952"}[M. Hausner, J.G. Wendel, _Ordered vector spaces_]
 -/
 
 @[expose] public section

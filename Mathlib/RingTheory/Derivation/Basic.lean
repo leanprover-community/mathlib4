@@ -20,22 +20,22 @@ This file defines derivation. A derivation `D` from the `R`-algebra `A` to the `
 
 ## Main results
 
-- `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
-- `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
+* `Derivation`: The type of `R`-derivations from `A` to `M`. This has an `A`-module structure.
+* `Derivation.llcomp`: We may compose linear maps and derivations to obtain a derivation,
   and the composition is bilinear.
 
 See `Mathlib/RingTheory/Derivation/Lie.lean` for
 
-- `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
+* `Derivation.instLieAlgebra`: The `R`-derivations from `A` to `A` form a Lie algebra over `R`.
 
 and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
 
-- `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
+* `derivationToSquareZeroEquivLift`: The `R`-derivations from `A` into a square-zero ideal `I`
   of `B` corresponds to the lifts `A →ₐ[R] B` of the map `A →ₐ[R] B ⧸ I`.
 
 ## Future project
 
-- Generalize derivations into bimodules.
+* Generalize derivations into bimodules.
 -/
 
 @[expose] public section

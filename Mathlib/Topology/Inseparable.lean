@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Order.UpperLower.Fibration
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inseparable points in a topological space
 
@@ -26,9 +29,9 @@ We also prove various basic properties of the relation `Inseparable`.
 
 ## Notation
 
-- `x ⤳ y`: notation for `Specializes x y`;
-- `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
-- `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
+* `x ⤳ y`: notation for `Specializes x y`;
+* `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
+* `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
 
 ## Tags
 

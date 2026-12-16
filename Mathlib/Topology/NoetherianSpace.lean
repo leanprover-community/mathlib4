@@ -8,15 +8,18 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Sets.Closeds
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Noetherian space
 
 A Noetherian space is a topological space that satisfies any of the following equivalent conditions:
 
-- `WellFoundedGT (TopologicalSpace.Opens α)`
-- `WellFoundedLT (TopologicalSpace.Closeds α)`
-- `∀ s : Set α, IsCompact s`
-- `∀ s : TopologicalSpace.Opens α, IsCompact s`
+* `WellFoundedGT (TopologicalSpace.Opens α)`
+* `WellFoundedLT (TopologicalSpace.Closeds α)`
+* `∀ s : Set α, IsCompact s`
+* `∀ s : TopologicalSpace.Opens α, IsCompact s`
 
 The first is chosen as the definition, and the equivalence is shown in
 `TopologicalSpace.noetherianSpace_tfae`.
@@ -49,6 +52,7 @@ variable (α β : Type*) [TopologicalSpace α] [TopologicalSpace β]
 namespace TopologicalSpace
 
 /-- Type class for Noetherian spaces. It is defined to be spaces whose open sets satisfies ACC. -/
+@[pibase topology P000208]
 abbrev NoetherianSpace : Prop := WellFoundedGT (Opens α)
 
 theorem noetherianSpace_iff_opens : NoetherianSpace α ↔ ∀ s : Opens α, IsCompact (s : Set α) := by

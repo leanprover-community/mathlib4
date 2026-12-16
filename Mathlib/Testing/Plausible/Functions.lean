@@ -19,6 +19,9 @@ public import Mathlib.Data.PNat.Notation
 import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Tactic.Bound.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Plausible`: generators for functions
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-linear maps close to affine maps
 
@@ -31,9 +34,9 @@ exists.
 We define this auxiliary notion to split the proof of the inverse function theorem into small
 lemmas. This approach makes it possible
 
-- to prove a lower estimate on the size of the domain of the inverse function;
+* to prove a lower estimate on the size of the domain of the inverse function;
 
-- to reuse parts of the proofs in the case if a function is not strictly differentiable. E.g., for a
+* to reuse parts of the proofs in the case if a function is not strictly differentiable. E.g., for a
   function `f : E × F → G` with estimates on `f x y₁ - f x y₂` but not on `f x₁ y - f x₂ y`.
 
 ## Notation

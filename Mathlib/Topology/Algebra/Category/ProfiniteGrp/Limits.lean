@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.ClopenNhdofOne
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A profinite group is the projective limit of finite groups
 

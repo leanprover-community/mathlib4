@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.Finiteness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Group generators as data
 
@@ -30,7 +33,7 @@ public import Mathlib.GroupTheory.Finiteness
 
 ## References
 
-* [D. F. Holt, S. Rees, C. E. Röver, *Groups, Languages and Automata*][HoltReesRover2017], §1
+* {cite "HoltReesRover2017"}[D. F. Holt, S. Rees, C. E. Röver, _Groups, Languages and Automata_], §1
 
 ## Tags
 

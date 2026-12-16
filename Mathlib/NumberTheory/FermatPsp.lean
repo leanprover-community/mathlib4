@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fermat Pseudoprimes
 
@@ -39,7 +42,7 @@ that 0 and 1 are probable primes to any base.
 
 The main theorems are
 
-- `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
+* `Nat.exists_infinite_pseudoprimes`: there are infinitely many pseudoprimes to any base `b ≥ 1`
 -/
 
 @[expose] public section
@@ -196,7 +199,7 @@ private def psp_from_prime (b : ℕ) (p : ℕ) : ℕ :=
 This is a proof that the number produced using `psp_from_prime` is actually pseudoprime to base `b`.
 The primary purpose of this lemma is to help prove `exists_infinite_pseudoprimes`.
 
-We use <https://primes.utm.edu/notes/proofs/a_pseudoprimes.html> as a rough outline of the proof.
+We use {url}`https://primes.utm.edu/notes/proofs/a_pseudoprimes.html` as a rough outline of the proof.
 -/
 private theorem psp_from_prime_psp {b : ℕ} (b_ge_two : 2 ≤ b) {p : ℕ} (p_prime : p.Prime)
     (p_gt_two : 2 < p) (not_dvd : ¬p ∣ b * (b ^ 2 - 1)) : FermatPsp (psp_from_prime b p) b := by

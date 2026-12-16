@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion
 public import Mathlib.Probability.ConditionalProbability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # s-finite measures can be written as `withDensity` of a finite measure
 

@@ -9,6 +9,9 @@ public import Mathlib.Basic.Unique
 public import Mathlib.Logic.Relation
 public import Mathlib.Util.Notation3
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotient types
 
