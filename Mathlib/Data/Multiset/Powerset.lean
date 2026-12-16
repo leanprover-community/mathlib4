@@ -10,6 +10,9 @@ public import Mathlib.Data.List.Zip
 public import Mathlib.Data.Multiset.Bind
 public import Mathlib.Data.Multiset.Range
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The powerset of a multiset
 -/
@@ -22,7 +25,7 @@ open List
 
 variable {α : Type*}
 
-/-! ### powerset -/
+/-! ## powerset -/
 
 -- TODO: Write a more efficient version (this is slightly slower due to the `map (↑)`).
 /-- A helper function for the powerset of a multiset. Given a list `l`, returns a list
@@ -79,7 +82,7 @@ def powerset (s : Multiset α) : Multiset (Multiset α) :=
     (fun _ _ h => Quot.sound (powersetAux_perm h))
 
 theorem powerset_coe (l : List α) : @powerset α l = ((sublists l).map (↑) : List (Multiset α)) :=
-  congr_arg ((↑) : List (Multiset α) → Multiset (Multiset α)) powersetAux_eq_map_coe
+  congr(((↑) : List (Multiset α) → Multiset (Multiset α)) $powersetAux_eq_map_coe)
 
 @[simp]
 theorem powerset_coe' (l : List α) : @powerset α l = ((sublists' l).map (↑) : List (Multiset α)) :=
@@ -183,8 +186,7 @@ lemma powerset_strictMono : StrictMono (@Multiset.powerset α) :=
 lemma powerset_mono : Monotone (@Multiset.powerset α) :=
   powerset_strictMono.monotone
 
-/-! ### powersetCard -/
-
+/-! ## powersetCard -/
 
 /-- Helper function for `powersetCard`. Given a list `l`, `powersetCardAux n l` is the list
 of sublists of length `n`, as multisets. -/
@@ -247,7 +249,7 @@ theorem powersetCard_coe' (n) (l : List α) : @powersetCard α n l = powersetCar
 
 theorem powersetCard_coe (n) (l : List α) :
     @powersetCard α n l = ((sublistsLen n l).map (↑) : List (Multiset α)) :=
-  congr_arg ((↑) : List (Multiset α) → Multiset (Multiset α)) powersetCardAux_eq_map_coe
+  congr(((↑) : List (Multiset α) → Multiset (Multiset α)) $powersetCardAux_eq_map_coe)
 
 @[simp]
 theorem powersetCard_zero_left (s : Multiset α) : powersetCard 0 s = {0} :=

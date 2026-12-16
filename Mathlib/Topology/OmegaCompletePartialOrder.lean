@@ -8,16 +8,18 @@ module
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Topology.Order.ScottTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scott Topological Spaces
 
 A type of topological spaces whose notion
 of continuity is equivalent to continuity in ωCPOs.
 
-## Reference
+## References
 
 * https://ncatlab.org/nlab/show/Scott+topology
-
 -/
 
 @[expose] public section
@@ -31,7 +33,7 @@ open Topology.IsScott in
     [OmegaCompletePartialOrder α] [TopologicalSpace α]
     [Topology.IsScott α (Set.range fun c : Chain α => Set.range c)] {f : α → Prop} :
     ωScottContinuous f ↔ Continuous f := by
-  rw [ωScottContinuous, scottContinuousOn_iff_continuous (fun a b hab => by
+  rw [ωScottContinuous, upperScottContinuousOn_iff_continuous (fun a b hab => by
     use Chain.pair a b hab; exact OmegaCompletePartialOrder.Chain.range_pair a b hab)]
 
 namespace Scott
@@ -57,10 +59,10 @@ theorem IsOpen.inter (s t : Set α) : IsOpen α s → IsOpen α t → IsOpen α 
   let := Prop.completeLinearOrder
   CompleteLattice.ωScottContinuous.inf
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isOpen_sUnion (s : Set (Set α)) (hs : ∀ t ∈ s, IsOpen α t) : IsOpen α (⋃₀ s) := by
   simp only [IsOpen] at hs ⊢
-  convert! CompleteLattice.ωScottContinuous.sSup hs
+  convert CompleteLattice.ωScottContinuous.sSup (s := (fun t x => x ∈ t) '' s)
+    (fun f hf => by obtain ⟨t, ht, rfl⟩ := hf; exact hs t ht)
   aesop
 
 theorem IsOpen.isUpperSet {s : Set α} (hs : IsOpen α s) : IsUpperSet s := hs.monotone

@@ -5,12 +5,13 @@ Authors: Julian Kuelshammer
 -/
 module
 
-public import Mathlib.Algebra.GCDMonoid.Finset
-public import Mathlib.Algebra.GCDMonoid.Nat
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Data.Nat.Factorization.LCM
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.Peel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Exponent of a group
@@ -41,11 +42,11 @@ it is equal to the lowest common multiple of the order of all elements of the gr
   exponent of `M₁`.
 
 ## TODO
+
 * Refactor the characteristic of a ring to be the exponent of its underlying additive group.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -247,7 +248,7 @@ theorem _root_.Nat.Prime.exists_orderOf_eq_pow_factorization_exponent {p : ℕ} 
     Ne.bot_lt fun ht => by
       rw [ht] at h
       apply h
-      rw [bot_eq_zero, Nat.factorization_zero, Finsupp.zero_apply]
+      rw [bot_eq_zero, Nat.factorization_zero, zero_apply]
   rw [← Finsupp.mem_support_iff] at h
   obtain ⟨g, hg⟩ : ∃ g : G, g ^ (exponent G / p) ≠ 1 := by
     suffices key : ¬exponent G ∣ exponent G / p by
@@ -281,9 +282,10 @@ lemma _root_.Commute.orderOf_mul_pow_eq_lcm {x y : G} (h : Commute x y) (hx : or
       y ^ (orderOf y / factorizationLCMRight (orderOf x) (orderOf y))) =
       Nat.lcm (orderOf x) (orderOf y) := by
   rw [(h.pow_pow _ _).orderOf_mul_eq_mul_orderOf_of_coprime]
-  all_goals iterate 2 rw [orderOf_pow_orderOf_div]; try rw [Coprime]
-  all_goals simp [factorizationLCMLeft_mul_factorizationLCMRight, factorizationLCMLeft_dvd_left,
-    factorizationLCMRight_dvd_right, coprime_factorizationLCMLeft_factorizationLCMRight, hx, hy]
+  all_goals iterate 2 rw [orderOf_pow_orderOf_div]
+  all_goals simp [Coprime, factorizationLCMLeft_mul_factorizationLCMRight,
+    factorizationLCMLeft_dvd_left, factorizationLCMRight_dvd_right,
+    coprime_factorizationLCMLeft_factorizationLCMRight, hx, hy]
 
 open Submonoid in
 /-- If two commuting elements `x` and `y` of a monoid have order `n` and `m`, then there is an
@@ -571,7 +573,7 @@ theorem Monoid.exponent_pi_eq_zero {ι : Type*} {M : ι → Type*} [∀ i, Monoi
   push Not at hj ⊢
   gconvert hj with n hn ⟨m, hm⟩
   refine ⟨Pi.mulSingle j m, fun h ↦ hm ?_⟩
-  simpa using congr_fun h j
+  simpa using congr($h j)
 
 /-- If `f : M₁ →⋆ M₂` is surjective, then the exponent of `M₂` divides the exponent of `M₁`. -/
 @[to_additive /-- If `f : M₁ →+ M₂` is surjective, then the exponent of `M₂` divides the exponent of

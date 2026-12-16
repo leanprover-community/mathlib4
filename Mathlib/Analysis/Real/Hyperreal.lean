@@ -7,10 +7,14 @@ module
 
 public import Mathlib.Algebra.Order.Ring.StandardPart
 public import Mathlib.Order.Filter.FilterProduct
-public import Mathlib.Algebra.Order.Module.Field
-public import Mathlib.Data.EReal.Inv
-public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
+
+import Mathlib.Algebra.Order.Module.Field
+import Mathlib.Data.EReal.Inv
+import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Construction of the hyperreal numbers as an ultraproduct of real sequences
@@ -22,9 +26,9 @@ Note that most of the machinery that is usually defined for the specific purpose
 analysis (infinitesimal and infinite elements, standard parts) has been generalized to other
 non-archimedean fields. In particular:
 
-- `ArchimedeanClass` can be used to measure whether an element is infinitesimal (`0 < mk x`) or
+* `ArchimedeanClass` can be used to measure whether an element is infinitesimal (`0 < mk x`) or
   infinite (`mk x < 0`).
-- `ArchimedeanClass.stdPart` generalizes the standard part function to a general ordered field.
+* `ArchimedeanClass.stdPart` generalizes the standard part function to a general ordered field.
 
 ## TODO
 
@@ -145,11 +149,11 @@ theorem coe_abs (x : ℝ) : ((|x| : ℝ) : ℝ*) = |↑x| :=
 
 @[simp, norm_cast]
 theorem coe_max (x y : ℝ) : ((max x y : ℝ) : ℝ*) = max ↑x ↑y :=
-  Germ.const_max _ _
+  Germ.const_sup _ _
 
 @[simp, norm_cast]
 theorem coe_min (x y : ℝ) : ((min x y : ℝ) : ℝ*) = min ↑x ↑y :=
-  Germ.const_min _ _
+  Germ.const_inf _ _
 
 /-- The canonical map `ℝ → ℝ*` as an `OrderRingHom`. -/
 @[simps]
@@ -166,8 +170,10 @@ theorem archimedeanClassMk_coe_nonneg (x : ℝ) : 0 ≤ mk (x : ℝ*) :=
   mk_map_nonneg_of_archimedean coeRingHom x
 
 @[simp]
-theorem archimdeanClassMk_coe {x : ℝ} (hx : x ≠ 0) : mk (x : ℝ*) = 0 :=
+theorem archimedeanClassMk_coe {x : ℝ} (hx : x ≠ 0) : mk (x : ℝ*) = 0 :=
   mk_map_of_archimedean' coeRingHom hx
+
+@[deprecated (since := "2026-09-17")] alias archimdeanClassMk_coe := archimedeanClassMk_coe
 
 @[simp]
 theorem stdPart_coe (x : ℝ) : stdPart (x : ℝ*) = x :=

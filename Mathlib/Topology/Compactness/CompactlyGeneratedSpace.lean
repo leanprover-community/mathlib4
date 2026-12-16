@@ -6,7 +6,11 @@ Authors: Dagur Asgeirsson, Etienne Marion
 module
 
 public import Mathlib.Topology.Category.CompHaus.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+import Mathlib.Topology.Compactification.OnePoint.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Compactly generated topological spaces
@@ -35,8 +39,8 @@ as well as a Hausdorff `WeaklyLocallyCompactSpace`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Compactly_generated_space>
-* <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>
+* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
+* {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`
 
 ## Tags
 
@@ -97,7 +101,7 @@ lemma eq_compactlyGenerated [t : TopologicalSpace X] [UCompactlyGeneratedSpace.{
   · exact UCompactlyGeneratedSpace.le_compactlyGenerated
   · simp only [compactlyGenerated, ← continuous_iff_coinduced_le, continuous_sigma_iff,
       Sigma.forall]
-    exact fun S f ↦ f.2
+    exact fun S f ↦ map_continuous f
 
 instance (X : Type v) [t : TopologicalSpace X] [DiscreteTopology X] :
     UCompactlyGeneratedSpace.{u} X where
@@ -205,7 +209,7 @@ instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
 open OnePoint in
 /-- A sequential space is compactly generated.
 
-The proof is taken from <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>,
+The proof is taken from {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`,
 Proposition 1.6. -/
 instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X := by
   refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦
@@ -335,9 +339,9 @@ theorem compactlyGeneratedSpace_of_isClosed_of_t2
     CompactlyGeneratedSpace X := by
   refine compactlyGeneratedSpace_of_isClosed fun s hs ↦ h s fun K hK ↦ ?_
   rw [Set.inter_comm, ← Subtype.image_preimage_coe]
-  apply hK.isClosed.isClosedMap_subtype_val
+  apply hK.isClosed.isClosedMap_subtypeVal
   have : CompactSpace ↑K := isCompact_iff_compactSpace.1 hK
-  exact hs _ Subtype.val continuous_subtype_val
+  exact hs _ Subtype.val continuous_subtypeVal
 
 open scoped Set.Notation in
 /-- Let `s ⊆ X`. Suppose that `X` is Hausdorff, and that to prove that `s` is open,
@@ -348,7 +352,7 @@ theorem compactlyGeneratedSpace_of_isOpen_of_t2
     CompactlyGeneratedSpace X := by
   refine compactlyGeneratedSpace_of_isOpen fun s hs ↦ h s fun K hK ↦ ?_
   have : CompactSpace ↑K := isCompact_iff_compactSpace.1 hK
-  exact hs _ Subtype.val continuous_subtype_val
+  exact hs _ Subtype.val continuous_subtypeVal
 
 /-- A Hausdorff and weakly locally compact space is compactly generated. -/
 instance (priority := 100) [WeaklyLocallyCompactSpace X] :

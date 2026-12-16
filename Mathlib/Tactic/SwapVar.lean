@@ -13,6 +13,8 @@ public import Mathlib.Init
 Swap the names of two hypotheses.
 -/
 
+deprecated_module "`swap_var` is deprecated: consider using `wlog` instead" (since := "2026-12-03")
+
 public meta section
 
 open Lean Meta Elab.Tactic

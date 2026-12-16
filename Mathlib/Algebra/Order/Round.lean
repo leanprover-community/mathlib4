@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Order.Floor.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rounding
 
@@ -38,7 +41,7 @@ section round
 
 section LinearOrderedRing
 
-variable [Ring α] [LinearOrder α] [IsStrictOrderedRing α] [FloorRing α]
+variable [Ring α] [LinearOrder α] [FloorRing α]
 
 /--
 `round x` rounds `x` to the nearest integer, breaking ties towards positive infinity.
@@ -47,26 +50,6 @@ variable [Ring α] [LinearOrder α] [IsStrictOrderedRing α] [FloorRing α]
 -/
 def round (x : α) : ℤ :=
   if 2 * fract x < 1 then ⌊x⌋ else ⌈x⌉
-
-/-- Formula for `round` in terms of `Int.floor`, a version that works over any ring.
-
-TODO: decide if we want to use this as a definition. It may be slightly faster over `ℚ`. -/
-theorem round_eq_div (x : α) : round x = (⌊2 * x⌋ + 1) / 2 := by
-  rw [← floor_add_fract x, round, fract_intCast_add, fract_fract, floor_intCast_add, mul_add,
-    ← Int.cast_ofNat, ← Int.cast_mul, floor_intCast_add, ceil_intCast_add, add_assoc,
-    Int.mul_add_ediv_left _ _ two_ne_zero, Int.cast_ofNat]
-  split_ifs with h <;> congr 1
-  · rw [Int.floor_eq_zero_iff.mpr, Int.floor_eq_zero_iff.mpr]
-    · simp
-    · simp [h]
-    · suffices fract x < 1 by simpa
-      refine lt_of_le_of_lt ?_ h
-      apply le_mul_of_one_le_left <;> simp
-  · have H : ⌊2 * fract x⌋ = 1 := by simpa [floor_eq_iff, ← two_mul, fract_lt_one] using h
-    suffices 0 < fract x by simp [this, H, ceil_eq_iff, (fract_lt_one _).le]
-    contrapose! h
-    grw [h]
-    simp
 
 @[simp]
 theorem round_zero : round (0 : α) = 0 := by simp [round]
@@ -83,6 +66,30 @@ theorem round_ofNat (n : ℕ) [n.AtLeastTwo] : round (ofNat(n) : α) = ofNat(n) 
 
 @[simp]
 theorem round_intCast (n : ℤ) : round (n : α) = n := by simp [round]
+
+variable [IsStrictOrderedRing α]
+
+/--
+Formula for `round` in terms of `Int.floor`, a version that works over any ring.
+
+TODO: decide if we want to use this as a definition. It may be slightly faster over `ℚ`.
+-/
+theorem round_eq_div (x : α) : round x = (⌊2 * x⌋ + 1) / 2 := by
+  rw [← floor_add_fract x, round, fract_intCast_add, fract_fract, floor_intCast_add, mul_add,
+    ← Int.cast_ofNat, ← Int.cast_mul, floor_intCast_add, ceil_intCast_add, add_assoc,
+    Int.mul_add_ediv_left _ _ two_ne_zero, Int.cast_ofNat]
+  split_ifs with h <;> congr 1
+  · rw [Int.floor_eq_zero_iff.mpr, Int.floor_eq_zero_iff.mpr]
+    · simp
+    · simp [h]
+    · suffices fract x < 1 by simpa
+      refine lt_of_le_of_lt ?_ h
+      apply le_mul_of_one_le_left <;> simp
+  · have H : ⌊2 * fract x⌋ = 1 := by simpa [floor_eq_iff, ← two_mul, fract_lt_one] using h
+    suffices 0 < fract x by simp [this, H, ceil_eq_iff, (fract_lt_one _).le]
+    contrapose! h
+    grw [h]
+    simp
 
 /-- Away from the points with fractional part `1 / 2`, `round x = ⌈2 * x⌉ / 2`. -/
 theorem round_eq_half_ceil_two_mul {x : α} (hx : 2 * fract x ≠ 1) : round x = ⌈2 * x⌉ / 2 := by

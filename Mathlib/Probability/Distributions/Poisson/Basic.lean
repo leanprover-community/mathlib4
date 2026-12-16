@@ -7,10 +7,12 @@ module
 
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.Probability.HasLaw
-public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Poisson distributions over ℕ
 
@@ -61,7 +63,7 @@ lemma poissonMeasure_real_singleton_pos {r : ℝ≥0} (n : ℕ) (hr : 0 < r) :
   positivity
 
 lemma hasSum_one_poissonMeasure (r : ℝ≥0) : HasSum (fun n ↦ exp (-r) * r ^ n / (n)!) 1 := by
-  convert! (NormedSpace.expSeries_div_hasSum_exp (r : ℝ)).mul_left (exp (-r)) using 1
+  convert (NormedSpace.expSeries_div_hasSum_exp (r : ℝ)).mul_left (exp (-r)) using 1
   · simp_rw [mul_div_assoc]
   · simp [← exp_eq_exp_ℝ, ← exp_add]
 
@@ -96,11 +98,13 @@ lemma hasSum_integral_poissonMeasure [CompleteSpace E] {r : ℝ≥0} {f : ℕ �
   convert! integrable_poissonMeasure_iff.1 hf
   rw [ENNReal.toReal_ofReal (by positivity)]
 
-/-- If a function is integrable with respect to `poissonMeasure r`, then its integral
+/--
+If a function is integrable with respect to `poissonMeasure r`, then its integral
 against this measure is given by its sum weighted by `exp (-r) * r ^ n / n!`.
 
 See `integral_poissonMeasure` for a version where the codomain is finite-dimensional
-and does not require the integrability hypothesis. -/
+and does not require the integrability hypothesis.
+-/
 lemma integral_poissonMeasure' [CompleteSpace E] {r : ℝ≥0} {f : ℕ → E}
     (hf : Integrable f Po(r)) :
     ∫ n, f n ∂Po(r) = ∑' n, (exp (-r) * r ^ n / (n)!) • f n :=
@@ -113,12 +117,14 @@ lemma integral_map_cast_poissonMeasure' [CompleteSpace E] [Countable R] [Measura
   rw [integrable_map_cast_poissonMeasure_iff] at hf
   exact integral_poissonMeasure' hf
 
-/-- The integral of a function taking values in a finite-dimensional space
+/--
+The integral of a function taking values in a finite-dimensional space
 against `poissonMeasure r` is given by its sum weighted by `exp (-r) * r ^ n / n!`. This version
 does not require integrability, as the integral exists if and only if the sum exists, and otherwise
 they are both defined to be zero.
 
-See `integral_poissonMeasure'` with a general codomain which assumes integrability. -/
+See `integral_poissonMeasure'` with a general codomain which assumes integrability.
+-/
 lemma integral_poissonMeasure [FiniteDimensional ℝ E] (r : ℝ≥0) (f : ℕ → E) :
     ∫ n, f n ∂Po(r) = ∑' n, (exp (-r) * r ^ n / (n)!) • f n := by
   rw [poissonMeasure, integral_sum_dirac (by simp)]
@@ -146,7 +152,7 @@ lemma charFun_map_cast_poissonMeasure (r : ℝ≥0) (t : ℝ) :
   _ = ∑' a, (rexp (-r)) * ((r * cexp (t * I)) ^ a / a !) := by
       congr with a
       push_cast
-      rw [mul_pow, ← Complex.exp_nat_mul]
+      rw [mul_pow, ← Complex.exp_natCast_mul]
       ring_nf
   _ = (rexp (-r)) * ∑' a, ((r * cexp (t * I)) ^ a / a !) := tsum_mul_left
   _ = (rexp (-r)) * cexp (r * cexp (t * I)) := by
@@ -201,48 +207,5 @@ theorem IndepFun.hasLaw_add_map_cast_poissonMeasure {Ω : Type*} {mΩ : Measurab
   exact hXY.hasLaw_add hX hY
 
 end Convolution
-
-section PoissonPMF
-
-/-- The pmf of the Poisson distribution depending on its rate, as a function to ℝ -/
-@[deprecated poissonMeasure +typeChanged (since := "2026-03-08")]
-noncomputable
-def poissonPMFReal (r : ℝ≥0) (n : ℕ) : ℝ := exp (-r) * r ^ n / (n)!
-
-@[deprecated (since := "2026-03-08")]
-alias poissonPMFRealSum := hasSum_one_poissonMeasure
-
-@[deprecated poissonMeasure_real_singleton_pos +typeChanged (since := "2026-03-08")]
-lemma poissonPMFReal_pos {r : ℝ≥0} {n : ℕ} (hr : 0 < r) : 0 < poissonPMFReal r n := by
-  rw [poissonPMFReal]
-  positivity
-
-@[deprecated measureReal_nonneg +typeChanged (since := "2026-03-08")]
-lemma poissonPMFReal_nonneg {r : ℝ≥0} {n : ℕ} : 0 ≤ poissonPMFReal r n := by
-  unfold poissonPMFReal
-  positivity
-
-/-- The pmf of the Poisson distribution depending on its rate, as a PMF. -/
-@[deprecated poissonMeasure +typeChanged (since := "2026-03-08")]
-noncomputable
-def poissonPMF (r : ℝ≥0) : PMF ℕ := by
-  refine ⟨fun n ↦ ENNReal.ofReal (poissonPMFReal r n), ?_⟩
-  apply ENNReal.hasSum_coe.mpr
-  rw [← toNNReal_one]
-  exact (poissonPMFRealSum r).toNNReal (fun n ↦ poissonPMFReal_nonneg)
-
-@[deprecated poissonMeasure +typeChanged (since := "2026-03-08")]
-lemma poissonPMFReal_ofReal_eq_poissonPMF (r : ℝ≥0) (n : ℕ) :
-    ENNReal.ofReal (poissonPMFReal r n) = poissonPMF r n := by
-  simpa only [poissonPMF] using by rfl
-
-@[deprecated Measurable.of_discrete +typeChanged (since := "2026-03-08")]
-lemma measurable_poissonPMFReal (r : ℝ≥0) : Measurable (poissonPMFReal r) := by fun_prop
-
-@[deprecated StronglyMeasurable.of_discrete +typeChanged (since := "2026-03-08")]
-lemma stronglyMeasurable_poissonPMFReal (r : ℝ≥0) : StronglyMeasurable (poissonPMFReal r) :=
-  stronglyMeasurable_iff_measurable.mpr (measurable_poissonPMFReal r)
-
-end PoissonPMF
 
 end ProbabilityTheory

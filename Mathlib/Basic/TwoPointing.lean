@@ -5,10 +5,10 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Batteries.Logic
 public import Mathlib.Basic.Nonempty
 public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Tactic.Simps
-public import Batteries.Logic
 
 /-!
 # Two-pointings
@@ -22,7 +22,7 @@ bipointed types. Two-pointed types form a full subcategory of those.
 
 ## References
 
-* [nLab, *Coalgebra of the real interval*]
+* [nLab, _Coalgebra of the real interval_]
   (https://ncatlab.org/nlab/show/coalgebra+of+the+real+interval)
 -/
 

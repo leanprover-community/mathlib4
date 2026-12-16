@@ -5,14 +5,18 @@ Authors: Joël Riou, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-public import Mathlib.Algebra.Homology.HomologicalComplexKernels
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.SSetPair
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
-public import Mathlib.CategoryTheory.Limits.MonoCoprod
-public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+
+import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+import Mathlib.Algebra.Homology.HomologicalComplexKernels
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
+import Mathlib.CategoryTheory.Limits.MonoCoprod
+import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Relative simplicial homology
@@ -25,7 +29,6 @@ this is the relative homology of the pair, which is related to the homology
 of simplicial sets `P.left` and `P.right` via a long homology sequence
 (see the lemmas `SSetPair.homology_exact₁`, `SSetPair.homology_exact₂` and
 `SSetPair.homology_exact₃`),
-
 -/
 
 @[expose] public section
@@ -108,7 +111,7 @@ instance : HasCokernel (chainComplexFunctorLeftToRight.{w} C) :=
   hasCokernel_of_hasCokernel_app _
 
 /--
-The relative chain complex associated to a *pair* of simplicial sets, with
+The relative chain complex associated to a _pair_ of simplicial sets, with
 coefficients in `R : C`, as a bifunctor `C ⥤ SSetPair.{w} ⥤ ChainComplex C ℕ`.
 It computes the simplicial homology of a pair of simplicial sets with coefficients
 in `R`. One can recover the ordinary relative simplicial chain complex when `C := Ab`
@@ -215,7 +218,7 @@ noncomputable def chainComplexπ : P.right.chainComplex R ⟶ P.chainComplex R :
 @[reassoc (attr := simp)]
 lemma chainComplex_condition :
     SSet.chainComplexMap P.hom R ≫ P.chainComplexπ R = 0 :=
-  NatTrans.congr_app (NatTrans.congr_app (chainComplexFunctor_condition C) R) P
+  congr(($(chainComplexFunctor_condition C).app R).app P)
 
 @[reassoc (attr := simp)]
 lemma chainComplex_condition_f (n : ℕ) :
@@ -243,7 +246,7 @@ noncomputable def isColimitCokernelCoforkChainComplex :
     IsColimit (P.cokernelCoforkChainComplex R) :=
   (CokernelCofork.isColimitMapCoconeEquiv
       (cokernelCoforkChainComplexFunctorLeftToRight C)
-      ((evaluation ..).obj R ⋙ (evaluation ..).obj P)).1
+      ((evaluation ..).obj R ⋙ (evaluation ..).obj P)).toFun
       (isColimitOfPreserves ((evaluation ..).obj R ⋙ (evaluation ..).obj P)
     (isColimitCokernelCoforkChainComplexFunctorLeftToRight.{w} C))
 

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.RingTheory.Extension.Presentation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Submersive presentations
 
@@ -24,29 +27,28 @@ Algebras that admit such a presentation are called standard smooth. See
 
 All of these are in the `Algebra` namespace. Let `S` be an `R`-algebra.
 
-- `PreSubmersivePresentation`: A `Presentation` of `S` as `R`-algebra, equipped with an injective
+* `PreSubmersivePresentation`: A `Presentation` of `S` as `R`-algebra, equipped with an injective
   map `P.map` from `σ` to `ι`. This map is used to define the differential of a
   presubmersive presentation.
-- `PreSubmersivePresentation.mvPolynomial`: The canonical presentation of `MvPolynomial ι R`,
+* `PreSubmersivePresentation.mvPolynomial`: The canonical presentation of `MvPolynomial ι R`,
   viewed as a presubmersive presentation via the (empty) map from its relations to its generators.
 
 For a presubmersive presentation `P` of `S` over `R` we make the following definitions:
 
-- `PreSubmersivePresentation.differential`: A linear endomorphism of `σ → P.Ring` sending
+* `PreSubmersivePresentation.differential`: A linear endomorphism of `σ → P.Ring` sending
   the `j`-th standard basis vector, corresponding to the `j`-th relation, to the vector
   of partial derivatives of `P.relation j` with respect to the coordinates `P.map i` for
   `i : σ`.
-- `PreSubmersivePresentation.jacobian`: The determinant of `P.differential`.
-- `PreSubmersivePresentation.jacobiMatrix`: If `σ` has a `Fintype` instance, we may form
+* `PreSubmersivePresentation.jacobian`: The determinant of `P.differential`.
+* `PreSubmersivePresentation.jacobiMatrix`: If `σ` has a `Fintype` instance, we may form
   the matrix corresponding to `P.differential`. Its determinant is `P.jacobian`.
-- `SubmersivePresentation`: A submersive presentation is a finite, presubmersive presentation `P`
+* `SubmersivePresentation`: A submersive presentation is a finite, presubmersive presentation `P`
   with in `S` invertible Jacobian.
 
 ## Notes
 
 This contribution was created as part of the AIM workshop "Formalizing algebraic geometry"
 in June 2024.
-
 -/
 
 @[expose] public section
@@ -304,7 +306,6 @@ In this section we compute the Jacobian of the composition of `Q` and `P` to be
 the product of the Jacobians. For this we use a block decomposition of the Jacobi matrix and show
 that the upper-right block vanishes, the upper-left block has determinant Jacobian of `Q` and
 the lower-right block has determinant Jacobian of `P`.
-
 -/
 
 variable [Fintype σ] [Fintype σ']
@@ -392,7 +393,7 @@ lemma comp_jacobian_eq_jacobian_smul_jacobian [Finite σ] [Finite σ'] :
     (aeval (Q.comp P).val) (Q.comp P).jacobiMatrix.toBlocks₂₂.det = P.jacobian • Q.jacobian
   · simp only [Generators.algebraMap_apply, ← map_mul]
     congr
-    convert!
+    convert
       Matrix.det_fromBlocks_zero₁₂ (Q.comp P).jacobiMatrix.toBlocks₁₁
         (Q.comp P).jacobiMatrix.toBlocks₂₁ (Q.comp P).jacobiMatrix.toBlocks₂₂
   · rw [jacobiMatrix_comp_₁₁_det, jacobiMatrix_comp_₂₂_det, mul_comm, Algebra.smul_def]
@@ -624,7 +625,7 @@ noncomputable def aevalDifferentialEquiv (P : SubmersivePresentation R S ι σ) 
   haveI : Fintype σ := Fintype.ofFinite σ
   have :
       IsUnit (LinearMap.toMatrix (Pi.basisFun S σ) (Pi.basisFun S σ) P.aevalDifferential).det := by
-    convert! P.jacobian_isUnit
+    convert P.jacobian_isUnit
     rw [LinearMap.toMatrix_eq_toMatrix', jacobian_eq_jacobiMatrix_det,
       aevalDifferential_toMatrix'_eq_mapMatrix_jacobiMatrix, P.algebraMap_eq]
     simp [RingHom.map_det]

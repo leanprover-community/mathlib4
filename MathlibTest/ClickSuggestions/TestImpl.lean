@@ -22,8 +22,8 @@ namespace Mathlib.Tactic.ClickSuggestions
 
 open Lean Meta SubExpr ProofWidgets RefreshComponent Server
 
-partial def getHtmlComponentProps {Props} [RpcEncodable Props] (html : Html) (c : Component Props)
-    (arr : Array Props) : CoreM (Array Props) := do
+partial def getHtmlComponentProps {Props} [RpcEncodable Props] (html : ProofWidgets.Html)
+    (c : Component Props) (arr : Array Props) : CoreM (Array Props) := do
   match html with
   | .element _ _ htmls => htmls.foldlM (fun arr html ↦ getHtmlComponentProps html c arr) arr
   | .text _ => return arr
@@ -47,7 +47,7 @@ where
     | .error e => throwError "An error occurred when looking at the HTML: {e}"
 /- Wait until the state has finished refreshing, and the return the final HTML.
 This is useful for inspecting `Html` from within Lean. -/
-  getFinalHtml (info : RefreshRef) : BaseIO Html := do
+  getFinalHtml (info : RefreshRef) : BaseIO ProofWidgets.Html := do
   let { curr, next, .. } ← info.ref.atomically get
   if next.get.isNone then
     return curr.get
@@ -58,8 +58,8 @@ def trimWhitespace (string : String) : String :=
 
 elab "click_test" onGoal?:(num)? hyp?:(ident)? pos?:(str)? "=>" expecteds:str+ : tactic => do
   let goals ← Elab.Tactic.getGoals
-  let onGoal := onGoal?.map (·.getNat - 1)
-  let some goal := goals[onGoal.getD 0]? | throwError "there is no goal number {onGoal}"
+  let onGoal := onGoal?.elim 0 (·.getNat - 1)
+  let some goal := goals[onGoal]? | throwError "there is no goal number {onGoal}"
   goal.withContext do
   let hyp? ← hyp?.mapM fun hyp ↦ return (← getLocalDeclFromUserName hyp.getId).fvarId
   let pos? ← pos?.mapM fun pos ↦ do
@@ -72,17 +72,19 @@ elab "click_test" onGoal?:(num)? hyp?:(ident)? pos?:(str)? "=>" expecteds:str+ :
     | none  , some pos => pure <| .target pos
     | some h, none     => pure <| .hyp h
     | none  , none     => pure <| .target .root
-  let text ← getFileMap
+  let fileMap ← getFileMap
   let some cursorPos := (← getRef).getPos? | throwError "found no valid cursor position"
-  let cursorPos := text.utf8PosToLspPos cursorPos
+  let cursorPos := fileMap.utf8PosToLspPos cursorPos
   let (_, statusToken) ← mkRefreshComponent
   let (_, solvedToken) ← mkRefreshComponent
   let (html, masterToken) ← mkRefreshComponent
   let ctx := {
-    cursorPos, masterToken, statusToken, solvedToken
-    «meta» := { (default : DocumentMeta) with text }
-    onGoal
-    stx := default
+    fileMap, onGoal, cursorPos, masterToken, statusToken, solvedToken
+    fileVersion := { uri := default }
+    numGoals := goals.length
+    goalsAt := {
+      ctxInfo := { ← getThe Core.State, ← readThe Core.Context with }
+      tacticInfo := default, useAfter := default, indented := default, priority := default }
     goal
     hyp?
     pos := pos?.getD .root

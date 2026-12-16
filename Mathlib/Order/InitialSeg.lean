@@ -5,11 +5,11 @@ Authors: Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Data.Sum.Order
 public import Mathlib.Order.Hom.Lex
-public import Mathlib.Order.RelIso.Set
 public import Mathlib.Order.UpperLower.Basic
-public import Mathlib.Order.WellFounded
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Initial and principal segments
@@ -77,7 +77,7 @@ instance : FunLike (r ≼i s) α β where
   coe_injective := by
     rintro ⟨f, hf⟩ ⟨g, hg⟩ h
     congr with x
-    exact congr_fun h x
+    congrm $h x
 
 instance : EmbeddingLike (r ≼i s) α β where
   injective' f := f.inj'
@@ -141,10 +141,10 @@ instance (r : α → α → Prop) : Inhabited (r ≼i r) :=
 /-- Composition of functions shows that `≼i` is transitive -/
 @[trans]
 protected def trans (f : r ≼i s) (g : s ≼i t) : r ≼i t :=
-  ⟨f.1.trans g.1, fun a c h => by
+  ⟨f.toRelEmbedding.trans g.toRelEmbedding, fun a c h => by
     simp only [RelEmbedding.coe_trans, coe_coe_fn, comp_apply] at h ⊢
-    rcases g.2 _ _ h with ⟨b, rfl⟩; have h := g.map_rel_iff.1 h
-    rcases f.2 _ _ h with ⟨a', rfl⟩; exact ⟨a', rfl⟩⟩
+    rcases g.mem_range_of_rel' _ _ h with ⟨b, rfl⟩; have h := g.map_rel_iff.1 h
+    rcases f.mem_range_of_rel' _ _ h with ⟨a', rfl⟩; exact ⟨a', rfl⟩⟩
 
 @[simp]
 theorem refl_apply (x : α) : InitialSeg.refl r x = x :=
@@ -188,9 +188,11 @@ theorem antisymm_symm [IsWellOrder α r] [IsWellOrder β s] (f : r ≼i s) (g : 
     (antisymm f g).symm = antisymm g f :=
   RelIso.coe_fn_injective rfl
 
-/-- An initial segment embedding is either an isomorphism, or a principal segment embedding.
+/--
+An initial segment embedding is either an isomorphism, or a principal segment embedding.
 
-See also `InitialSeg.ltOrEq`. -/
+See also `InitialSeg.ltOrEq`.
+-/
 theorem eq_or_principal [IsWellOrder β s] (f : r ≼i s) :
     Surjective f ∨ ∃ b, ∀ x, x ∈ Set.range f ↔ s x b := by
   apply or_iff_not_imp_right.2
@@ -282,7 +284,7 @@ theorem ext [Std.Irrefl s] [Std.Trichotomous s] {f g : r ≺i s} (h : ∀ x, f x
   ext
   exact h _
 
-@[simp]
+@[deprecated "holds by reducible rfl" (since := "2026-11-26")]
 theorem coe_fn_mk (f : r ↪r s) (t o) : (@PrincipalSeg.mk _ _ r s f t o : α → β) = f :=
   rfl
 
@@ -413,7 +415,7 @@ def ofElement {α : Type*} (r : α → α → Prop) (a : α) : Subrel r (r · a)
   ⟨Subrel.relEmbedding _ _, a, fun _ => ⟨fun ⟨⟨_, h⟩, rfl⟩ => h, fun h => ⟨⟨_, h⟩, rfl⟩⟩⟩
 
 @[simp]
-theorem ofElement_apply {α : Type*} (r : α → α → Prop) (a : α) (b) : ofElement r a b = b.1 :=
+theorem ofElement_apply {α : Type*} (r : α → α → Prop) (a : α) (b) : ofElement r a b = b.val :=
   rfl
 
 /-- For any principal segment `r ≺i s`, there is a `Subrel` of `s` order isomorphic to `r`. -/
@@ -511,8 +513,8 @@ end InitialSeg
 /-- The function in `collapse`. -/
 private noncomputable def collapseF [IsWellOrder β s] (f : r ↪r s) : Π a, { b // ¬s (f a) b } :=
   (RelEmbedding.wellFounded' f).fix' _ fun a IH =>
-    have H : f a ∈ { b | ∀ a h, s (IH a h).1 b } :=
-      fun b h => trans_trichotomous_left (IH b h).2 (f.map_rel_iff.2 h)
+    have H : f a ∈ { b | ∀ a h, s (IH a h).val b } :=
+      fun b h => trans_trichotomous_left (IH b h).property (f.map_rel_iff.2 h)
     ⟨_, WellFounded.not_lt_min inferInstance _ H⟩
 
 private theorem collapseF_lt [IsWellOrder β s] (f : r ↪r s) {a : α} :
@@ -528,10 +530,12 @@ private theorem collapseF_not_lt [IsWellOrder β s] (f : r ↪r s) (a : α) {b}
   dsimp only
   exact WellFounded.not_lt_min _ {b | ∀ a', r a' a → s (collapseF f a') b} h
 
-/-- Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
+/--
+Construct an initial segment embedding `r ≼i s` by "filling in the gaps". That is, each
 subsequent element in `α` is mapped to the least element in `β` that hasn't been used yet.
 
-This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`. -/
+This construction is guaranteed to work as long as there exists some relation embedding `r ↪r s`.
+-/
 @[no_expose]
 noncomputable def RelEmbedding.collapse [IsWellOrder β s] (f : r ↪r s) : r ≼i s :=
   have H := RelEmbedding.isWellOrder f

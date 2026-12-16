@@ -6,12 +6,11 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.Analysis.BoundedVariation
-public import Mathlib.MeasureTheory.Group.Integral
-public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import Mathlib.MeasureTheory.Measure.Haar.Disintegration
+
+import Mathlib.Analysis.BoundedVariation
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # Rademacher's theorem: a Lipschitz function is differentiable almost everywhere
@@ -25,6 +24,7 @@ given (see `LipschitzOnWith.ae_differentiableWithinAt`).
 
 There are many proofs of Rademacher's theorem. We follow the one by Morrey, which is not the most
 elementary but maybe the most elegant once necessary prerequisites are set up.
+
 * Step 0: without loss of generality, one may assume that `f` is real-valued.
 * Step 1: Since a one-dimensional Lipschitz function has bounded variation, it is differentiable
   almost everywhere. With a Fubini argument, it follows that given any vector `v` then `f` is ae
@@ -63,7 +63,6 @@ namespace LipschitzWith
 This follows from the one-dimensional result that a Lipschitz function on `ℝ` has bounded
 variation, and is therefore ae differentiable, together with a Fubini argument.
 -/
-
 
 theorem memLp_lineDeriv (hf : LipschitzWith C f) (v : E) :
     MemLp (fun x ↦ lineDeriv ℝ f x v) ∞ μ :=
@@ -257,7 +256,7 @@ theorem ae_exists_fderiv_of_countable
   let L : StrongDual ℝ E :=
     LinearMap.toContinuousLinearMap (B.constr ℝ (fun i ↦ lineDeriv ℝ f x (B i)))
   refine ⟨L, fun v hv ↦ ?_⟩
-  have J : L v = lineDeriv ℝ f x v := by convert! (hx v hv).symm <;> simp [L, B.sum_repr v]
+  have J : L v = lineDeriv ℝ f x v := by convert (hx v hv).symm <;> simp [L, B.sum_repr v]
   simpa [J] using (h'x v hv).hasLineDerivAt
 
 omit [MeasurableSpace E] in
@@ -358,7 +357,7 @@ theorem ae_differentiableWithinAt_of_mem_pi
   filter_upwards [ae_all_iff.2 this] with x hx xs
   exact differentiableWithinAt_pi.2 (fun i ↦ hx i xs)
 
-/-- *Rademacher's theorem*: a function between finite-dimensional real vector spaces which is
+/-- _Rademacher's theorem_: a function between finite-dimensional real vector spaces which is
 Lipschitz on a set is differentiable almost everywhere in this set. -/
 theorem ae_differentiableWithinAt_of_mem {f : E → F} (hf : LipschitzOnWith C f s) :
     ∀ᵐ x ∂μ, x ∈ s → DifferentiableWithinAt ℝ f s x := by
@@ -372,7 +371,7 @@ theorem ae_differentiableWithinAt_of_mem {f : E → F} (hf : LipschitzOnWith C f
   apply ae_differentiableWithinAt_of_mem_pi
   exact A.lipschitzWith.comp_lipschitzOnWith hf
 
-/-- *Rademacher's theorem*: a function between finite-dimensional real vector spaces which is
+/-- _Rademacher's theorem_: a function between finite-dimensional real vector spaces which is
 Lipschitz on a set is differentiable almost everywhere in this set. -/
 theorem ae_differentiableWithinAt {f : E → F} (hf : LipschitzOnWith C f s)
     (hs : MeasurableSet s) :
@@ -382,7 +381,7 @@ theorem ae_differentiableWithinAt {f : E → F} (hf : LipschitzOnWith C f s)
 
 end LipschitzOnWith
 
-/-- *Rademacher's theorem*: a Lipschitz function between finite-dimensional real vector spaces is
+/-- _Rademacher's theorem_: a Lipschitz function between finite-dimensional real vector spaces is
 differentiable almost everywhere. -/
 theorem LipschitzWith.ae_differentiableAt {f : E → F} (h : LipschitzWith C f) :
     ∀ᵐ x ∂μ, DifferentiableAt ℝ f x := by

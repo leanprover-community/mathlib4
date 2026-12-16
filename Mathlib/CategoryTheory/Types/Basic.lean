@@ -7,8 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Elementwise
 public import Mathlib.CategoryTheory.EpiMono
-public import Mathlib.Tactic.PPWithUniv
-public import Mathlib.Tactic.ToAdditive
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The category `Type`.
@@ -36,6 +37,7 @@ We define `uliftFunctor`, from `Type u` to `Type (max u v)`, and show that it is
 (but not, of course, essentially surjective).
 
 We prove some basic facts about the category `Type`:
+
 *  epimorphisms are surjections and monomorphisms are injections,
 * `Iso` is both `Iso` and `Equiv` to `Equiv` (at least within a fixed universe),
 * every type level `IsLawfulFunctor` gives a categorical functor `Type ⥤ Type`
@@ -95,7 +97,6 @@ end TypeCat
 
 open TypeCat CategoryTheory
 
-@[to_additive_do_translate] -- Expressions involving this instance can still be additivized.
 instance CategoryTheory.types : Category.{u} (Type u) where
   Hom := Hom
   id X := ⟨.id X⟩
@@ -162,10 +163,8 @@ lemma ofHom_eq {X Y : Type u} (f : X ⟶ Y) : ofHom f = f :=
 @[simp high]
 lemma hom_ofHom {X Y : Type u} (f : X → Y) : Hom.hom (ofHom f) = Fun.mk f := rfl
 
-@[simp]
 lemma ofHom_hom {X Y : Type u} (f : X ⟶ Y) : ofHom (Hom.hom f) = f := rfl
 
-@[simp]
 lemma ofHom_apply {X Y : Type u} (f : X → Y) (x : X) :
     (↾f) x = f x :=
   rfl
@@ -209,13 +208,14 @@ lemma types_comp_apply {X Y Z : Type u} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
 
 @[congr]
 lemma types_congr_hom {X Y : Type u} {f g : X ⟶ Y} (h : f = g) (x : X) : f x = g x :=
-  ConcreteCategory.congr_hom h x
+  congr($h x)
 
 namespace Functor
 
 variable {J : Type u} [Category.{v} J]
 
-/-- The sections of a functor `F : J ⥤ Type` are
+/--
+The sections of a functor `F : J ⥤ Type` are
 the choices of a point `u j : F.obj j` for each `j`,
 such that `F.map f (u j) = u j'` for every morphism `f : j ⟶ j'`.
 
@@ -238,8 +238,8 @@ variable (J)
 @[simps]
 def sectionsFunctor : (J ⥤ Type w) ⥤ Type max u w where
   obj F := F.sections
-  map {F G} φ := ↾fun x ↦ ⟨fun j => φ.app j (x.1 j), fun {j j'} f =>
-    by simp [← NatTrans.naturality_apply, x.2 f]⟩
+  map {F G} φ := ↾fun x ↦ ⟨fun j => φ.app j (x.val j), fun {j j'} f =>
+    by simp [← NatTrans.naturality_apply, x.property f]⟩
 
 end Functor
 
@@ -250,25 +250,15 @@ variable (σ : F ⟶ G) (τ : G ⟶ H)
 
 attribute [elementwise nosimp] Functor.map_comp Functor.map_id NatTrans.comp_app
 
-@[deprecated Functor.map_comp_apply +typeChanged (since := "2026-03-09")]
-theorem map_comp_apply (f : X ⟶ Y) (g : Y ⟶ Z) (a : F.obj X) :
-    (F.map (f ≫ g)) a = (F.map g) ((F.map f) a) :=
-  F.map_comp_apply f g a
-
-@[deprecated Functor.map_id_apply +typeChanged (since := "2026-03-09")]
-theorem map_id_apply (a : F.obj X) : (F.map (𝟙 X)) a = a :=
-  F.map_id_apply X a
-
-@[deprecated NatTrans.comp_app_apply +typeChanged (since := "2026-03-09")]
-theorem comp (x : F.obj X) : (σ ≫ τ).app X x = τ.app X (σ.app X x) :=
-  σ.comp_app_apply τ X x
-
 attribute [elementwise (attr := simp)] eqToHom_map_comp
 
 variable {D : Type u'} [𝒟 : Category.{u'} D] (I J : D ⥤ C) (ρ : I ⟶ J) {W : D}
 
-attribute [elementwise nosimp] Functor.map_hom_inv Functor.map_inv_hom
+attribute [elementwise nosimp] IsIso.hom_inv_id_map IsIso.inv_hom_id_map
   Functor.map_hom_inv' Functor.map_inv_hom'
+
+set_option linter.deprecated false in
+attribute [elementwise nosimp] Functor.map_hom_inv Functor.map_inv_hom
 
 attribute [elementwise (attr := simp)] Iso.hom_inv_id_app Iso.inv_hom_id_app
 
@@ -281,7 +271,7 @@ lemma naturality_symm {F G : C ⥤ Type*} (e : ∀ j, F.obj j ≃ G.obj j)
   apply (e j').injective
   dsimp
   simp only [Equiv.apply_symm_apply, Equiv.symm_apply_apply]
-  exact (congr_fun (naturality f) y).symm
+  exact congr($(naturality f) y).symm
 
 end FunctorToTypes
 
@@ -289,13 +279,13 @@ end FunctorToTypes
 and the original type.
 -/
 def uliftTrivial (V : Type u) : ULift.{u} V ≅ V where
-  hom := ofHom fun a ↦ a.1
+  hom := ofHom fun a ↦ a.down
   inv := ofHom fun a ↦ .up a
 
 /-- The functor embedding `Type u` into `Type (max u v)`.
 Write this as `uliftFunctor.{5, 2}` to get `Type 2 ⥤ Type 5`.
 -/
-@[pp_with_univ, simps obj map]
+@[implicit_reducible, pp_with_univ, simps obj map]
 def uliftFunctor : Type u ⥤ Type max u v where
   obj X := ULift.{v} X
   map {X} {_} f := ofHom fun x : ULift.{v} X => ULift.up (f x.down)
@@ -321,7 +311,7 @@ def uliftFunctorTrivial : uliftFunctor.{u, u} ≅ 𝟭 _ :=
 def homOfElement {X : Type u} (x : X) : PUnit ⟶ X := ofHom fun _ => x
 
 theorem homOfElement_eq_iff {X : Type u} (x y : X) : homOfElement x = homOfElement y ↔ x = y :=
-  ⟨fun H => ConcreteCategory.congr_hom H PUnit.unit, by simp_all⟩
+  ⟨fun H => congr($H .unit), by simp_all⟩
 
 /-- A morphism in `Type` is a monomorphism if and only if it is injective. -/
 @[stacks 003C]
@@ -401,9 +391,6 @@ def toIso (e : X ≃ Y) : X ≅ Y where
   hom := ofHom fun x ↦ e x
   inv := ofHom fun x ↦ e.symm x
 
-@[deprecated (since := "2026-03-20")] alias toIso_hom := toIso_hom_hom_apply
-@[deprecated (since := "2026-03-20")] alias toIso_inv := toIso_inv_hom_apply
-
 end Equiv
 
 namespace CategoryTheory.Iso
@@ -461,6 +448,12 @@ theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
     IsSplitEpi f ↔ Function.Surjective f :=
   Iff.intro (fun _ => surjective_of_epi _)
     fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
+
+theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
+    IsSplitMono f ↔ Function.Injective f := by
+  refine ⟨fun _ ↦ injective_of_mono f, fun hf ↦ ?_⟩
+  obtain ⟨g, hg⟩ := hf.hasLeftInverse
+  exact IsSplitMono.mk' { retraction := ↾g }
 
 end CategoryTheory
 

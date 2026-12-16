@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Group.Rat
 public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Topology.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed lattice ordered groups
 
@@ -23,7 +26,7 @@ topology.
 
 ## References
 
-* [Meyer-Nieberg, Banach lattices][MeyerNieberg1991]
+* {cite "MeyerNieberg1991"}[Meyer-Nieberg, Banach lattices]
 
 ## Tags
 
@@ -31,7 +34,6 @@ normed, lattice, ordered, group
 -/
 
 public section
-
 
 /-!
 ### Normed lattice ordered groups
@@ -41,7 +43,7 @@ Motivated by the theory of Banach Lattices, this section introduces normed latti
 
 section SolidNorm
 
-/-- Let `α` be an `AddCommGroup` with a `Lattice` structure. A norm on `α` is *solid* if, for `a`
+/-- Let `α` be an `AddCommGroup` with a `Lattice` structure. A norm on `α` is _solid_ if, for `a`
 and `b` in `α`, with absolute values `|a|` and `|b|` respectively, `|a| ≤ |b|` implies `‖a‖ ≤ ‖b‖`.
 -/
 class HasSolidNorm (α : Type*) [NormedAddCommGroup α] [Lattice α] : Prop where
@@ -63,6 +65,10 @@ instance : HasSolidNorm ℚ := ⟨fun _ _ _ => by simpa only [norm, ← Rat.cast
 
 instance Int.hasSolidNorm : HasSolidNorm ℤ where
   solid x y h := by simpa [← Int.norm_cast_real, ← Int.cast_abs] using h
+
+instance {ι : Type*} [Fintype ι] : HasSolidNorm (ι → ℝ) where
+  solid {_ y} h := (pi_norm_le_iff_of_nonneg (norm_nonneg y)).2 fun i ↦
+    (HasSolidNorm.solid (h i)).trans (norm_le_pi_norm y i)
 
 end SolidNorm
 
@@ -132,7 +138,7 @@ instance (priority := 100) HasSolidNorm.continuousInf : ContinuousInf α := by
   have : ∀ p : α × α, ‖p.1 ⊓ p.2 - q.1 ⊓ q.2‖ ≤ ‖p.1 - q.1‖ + ‖p.2 - q.2‖ := fun _ =>
     norm_inf_sub_inf_le_add_norm _ _ _ _
   refine squeeze_zero (fun e => norm_nonneg _) this ?_
-  convert!
+  convert
     ((continuous_fst.tendsto q).sub tendsto_const_nhds).norm.add
       ((continuous_snd.tendsto q).sub tendsto_const_nhds).norm
   simp

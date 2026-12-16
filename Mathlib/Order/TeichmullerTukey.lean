@@ -5,9 +5,9 @@ Authors: Ansar Azhdarov
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Order.Zorn
+
+import Mathlib.Order.Zorn
 
 /-!
 # Teichmuller-Tukey
@@ -17,12 +17,12 @@ Teichmuller-Tukey lemma.
 
 ## Main definitions
 
-- `IsOfFiniteCharacter` : A family of sets $F$ is of finite character iff for every set $X$,
+* `IsOfFiniteCharacter` : A family of sets $F$ is of finite character iff for every set $X$,
   $X ∈ F$ iff every finite subset of $X$ is in $F$.
 
 ## Main results
 
-- `IsOfFiniteCharacter.exists_maximal` : Teichmuller-Tukey lemma, saying that every nonempty
+* `IsOfFiniteCharacter.exists_maximal` : Teichmuller-Tukey lemma, saying that every nonempty
   family of finite character has a maximal element.
 
 ## References
