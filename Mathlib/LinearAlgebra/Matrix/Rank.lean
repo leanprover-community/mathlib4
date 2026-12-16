@@ -446,21 +446,21 @@ theorem eRank_add_le (A B : Matrix m n R) : (A + B).eRank ≤ A.eRank + B.eRank 
   unfold eRank
   grw [cRank_add_le, map_add]
 
-theorem rank_add_le_of_finite_width [StrongRankCondition R] [Finite n] (A B : Matrix m n R) :
+theorem rank_add_le (A B : Matrix m n R) (hA : A.eRank ≠ ⊤) (hB : B.eRank ≠ ⊤) :
     (A + B).rank ≤ A.rank + B.rank := by
   grw [← eRank_toNat_eq_rank, eRank_add_le, ENat.toNat_add, eRank_toNat_eq_rank,
     eRank_toNat_eq_rank]
-  all_goals
-    repeat grw [eRank_le_card_width]
-    simpa
+  all_goals simp [hA, hB]
+
+theorem rank_add_le_of_finite_width [StrongRankCondition R] [Finite n] (A B : Matrix m n R) :
+    (A + B).rank ≤ A.rank + B.rank := by
+  apply rank_add_le
+  all_goals grw [eRank_le_card_width]; simpa
 
 theorem rank_add_le_of_finite_height [StrongRankCondition R] [Finite m] (A B : Matrix m n R) :
     (A + B).rank ≤ A.rank + B.rank := by
-  grw [← eRank_toNat_eq_rank, eRank_add_le, ENat.toNat_add, eRank_toNat_eq_rank,
-    eRank_toNat_eq_rank]
-  all_goals
-    repeat grw [eRank_le_card_height]
-    simpa
+  apply rank_add_le
+  all_goals grw [eRank_le_card_height]; simpa
 
 theorem cRank_sum_le {ι : Type*} (s : Finset ι) (M : ι → Matrix m n R) :
     (∑ i ∈ s, M i).cRank ≤ ∑ i ∈ s, (M i).cRank := by
@@ -471,27 +471,24 @@ theorem eRank_sum_le {ι : Type*} (s : Finset ι) (M : ι → Matrix m n R) :
   unfold eRank
   grw [cRank_sum_le, map_sum]
 
-theorem rank_sum_le_of_finite_width [StrongRankCondition R] [Finite n] {ι : Type*} (s : Finset ι)
-    (M : ι → Matrix m n R) : (∑ i ∈ s, M i).rank ≤ ∑ i ∈ s, (M i).rank := by
+theorem rank_sum_le {ι : Type*} (s : Finset ι) (M : ι → Matrix m n R)
+    (h : ∀ i ∈ s, (M i).eRank ≠ ⊤) : (∑ i ∈ s, M i).rank ≤ ∑ i ∈ s, (M i).rank := by
   grw [← eRank_toNat_eq_rank, eRank_sum_le, ENat.toNat_sum]
   · simp
-  · grw [eRank_le_card_width]
-    intros
-    simpa
-  · grw [eRank_le_card_width, ENat.sum_ne_top]
-    intros
-    simpa
+  · exact h
+  · simpa using h
+
+theorem rank_sum_le_of_finite_width [StrongRankCondition R] [Finite n] {ι : Type*} (s : Finset ι)
+    (M : ι → Matrix m n R) : (∑ i ∈ s, M i).rank ≤ ∑ i ∈ s, (M i).rank := by
+  refine rank_sum_le s M fun i hi ↦ ?_
+  grw [eRank_le_card_width]
+  simpa
 
 theorem rank_sum_le_of_finite_height [StrongRankCondition R] [Finite m] {ι : Type*} (s : Finset ι)
     (M : ι → Matrix m n R) : (∑ i ∈ s, M i).rank ≤ ∑ i ∈ s, (M i).rank := by
-  grw [← eRank_toNat_eq_rank, eRank_sum_le, ENat.toNat_sum]
-  · simp
-  · grw [eRank_le_card_height]
-    intros
-    simpa
-  · grw [eRank_le_card_height, ENat.sum_ne_top]
-    intros
-    simpa
+  refine rank_sum_le s M fun i hi ↦ ?_
+  grw [eRank_le_card_height]
+  simpa
 
 end HasRankNullity
 
