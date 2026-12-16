@@ -16,10 +16,10 @@ set_option doc.verso.suggestions false
 # Hall's Marriage Theorem
 
 Given a list of finite subsets $`X_1, X_2, \dots, X_n` of some given set
-$S$, P. Hall in {cite "Hall1935"}[Hall 1935] gave a necessary and sufficient
+`S`, P. Hall in {cite "Hall1935"}[Hall 1935] gave a necessary and sufficient
 condition for there to be a list of distinct elements $`x_1, x_2, \dots, x_n` with
-$`x_i\in X_i` for each $i$: it is when for each $k$, the union of every
-$k$ of these subsets has at least $k$ elements.
+$`x_i\in X_i` for each `i`: it is when for each `k`, the union of every
+`k` of these subsets has at least `k` elements.
 
 Rather than a list of finite subsets, one may consider indexed families
 `t : ι → Finset α` of finite subsets with `ι` a `Fintype`, and then the list

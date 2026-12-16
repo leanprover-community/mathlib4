@@ -21,10 +21,10 @@ found in `Identities.lean`.
 
 The [proof sketch](https://math.stackexchange.com/questions/4117247/ring-of-witt-vectors-over-an-integral-domain/4118723#4118723)
 goes as follows:
-any nonzero $x$ is an iterated application of $V$
+any nonzero `x` is an iterated application of `V`
 to some vector $`w_x` whose 0th component is nonzero (`WittVector.verschiebung_nonzero`).
 Known identities (`WittVector.iterate_verschiebung_mul`) allow us to transform
-the product of two such $x$ and $y$
+the product of two such `x` and `y`
 to the form $`V^{m+n}\left(F^n(w_x) \cdot F^m(w_y)\right)`,
 the 0th component of which must be nonzero.
 

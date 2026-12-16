@@ -875,7 +875,7 @@ open Module
 open scoped TensorProduct
 
 /-- The natural linear map $`A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)`,
-where $`M_A` and $`N_A` are the respective modules over $A$ obtained by extension of scalars.
+where $`M_A` and $`N_A` are the respective modules over `A` obtained by extension of scalars.
 
 See `LinearMap.tensorProductEnd` for this map specialized to endomorphisms,
 and bundled as `A`-algebra homomorphism. -/

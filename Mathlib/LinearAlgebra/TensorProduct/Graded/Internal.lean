@@ -20,7 +20,7 @@ homogeneous tensors by:
 
 $$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 ## Main results

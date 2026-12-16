@@ -18,9 +18,9 @@ set_option doc.verso.suggestions false
 /-!
 # Norm determinant of a linear map
 
-Given a rectangular matrix $T$, it is common to talk about $`\sqrt{det(T^{H}T)}`, where $`T^{H}` is
-the conjugate transpose of $T$, as a generalization to the determinant of a square matrix. It is the
-$m$-dimensional volume factor for linear maps $`\mathbb{R}^m \to \mathbb{R}^n`. It is given various
+Given a rectangular matrix `T`, it is common to talk about $`\sqrt{det(T^{H}T)}`, where $`T^{H}` is
+the conjugate transpose of `T`, as a generalization to the determinant of a square matrix. It is the
+`m`-dimensional volume factor for linear maps $`\mathbb{R}^m \to \mathbb{R}^n`. It is given various
 names in the literature:
 
 * "Jacobian" (definition 3.4 of {cite "lawrenceronald2025"}[Evans–Gariepy 2025]), in the context

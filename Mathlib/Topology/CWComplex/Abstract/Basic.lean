@@ -20,11 +20,11 @@ This file defines (relative) CW-complexes using a categorical approach.
 ## Main definitions
 
 * `RelativeCWComplex`: A relative CW-complex is the colimit of an expanding sequence of subspaces
-  `sk i` (called the $`(i-1)`-skeleton) for `i ≥ 0`, where `sk 0` (i.e., the $`(-1)`-skeleton) is an
-  arbitrary topological space, and each `sk (n + 1)` (i.e., the $n$-skeleton) is obtained from
-  `sk n` (i.e., the $`(n-1)`-skeleton) by attaching `n`-disks.
+  `sk i` (called the `(i-1)`-skeleton) for `i ≥ 0`, where `sk 0` (i.e., the `(-1)`-skeleton) is an
+  arbitrary topological space, and each `sk (n + 1)` (i.e., the `n`-skeleton) is obtained from
+  `sk n` (i.e., the `(n-1)`-skeleton) by attaching `n`-disks.
 
-* `CWComplex`: A CW-complex is a relative CW-complex whose `sk 0` (i.e., $`(-1)`-skeleton) is empty.
+* `CWComplex`: A CW-complex is a relative CW-complex whose `sk 0` (i.e., `(-1)`-skeleton) is empty.
 
 ## Implementation notes
 

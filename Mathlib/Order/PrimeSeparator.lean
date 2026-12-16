@@ -16,8 +16,8 @@ set_option doc.verso.suggestions false
 /-!
 # Separating prime filters and ideals
 
-In a distributive lattice, if $F$ is a filter, $I$ is an ideal, and $F$ and $I$ are
-disjoint, then there exists a prime ideal $J$ containing $I$ with $J$ still disjoint from $F$.
+In a distributive lattice, if `F` is a filter, `I` is an ideal, and `F` and `I` are
+disjoint, then there exists a prime ideal `J` containing `I` with `J` still disjoint from `F`.
 This theorem is a crucial ingredient to {cite "Stone1938"}[Stone's] duality for bounded distributive
 lattices. The construction of the separator relies on Zorn's lemma.
 

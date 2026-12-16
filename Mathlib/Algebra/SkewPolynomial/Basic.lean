@@ -71,7 +71,7 @@ uses an acting `AddMonoid M` and so we need to use `Multiplicative ℕ` for the 
 For associativity to hold, there should be an instance of
 `MulSemiringAction (Multiplicative ℕ) R` present in the context.
 For example, in the context of $`\mathbb{F}_q`-linear polynomials, this can be the
-$q$-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
+`q`-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
 
 ## References
 

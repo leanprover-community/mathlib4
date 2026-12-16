@@ -86,7 +86,7 @@ variable {Q}
 set_option backward.defeqAttrib.useBackward true in
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the left.
 
-Note that $`v ⌋ x` is spelt `contractLeft (Q.associated v) x`.
+Note that `v ⌋ x` is spelt `contractLeft (Q.associated v) x`.
 
 This includes {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 10.75 -/
 def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] CliffordAlgebra Q where
@@ -115,7 +115,7 @@ def contractLeft : Module.Dual R M →ₗ[R] CliffordAlgebra Q →ₗ[R] Cliffor
 /-- Contract an element of the Clifford algebra with an element `d : Module.Dual R M` from the
 right.
 
-Note that $`x ⌊ v` is spelt `contractRight x (Q.associated v)`.
+Note that `x ⌊ v` is spelt `contractRight x (Q.associated v)`.
 
 This includes {cite "grinberg_clifford_2016"}[Grinberg 2016], Theorem 16.75 -/
 def contractRight : CliffordAlgebra Q →ₗ[R] Module.Dual R M →ₗ[R] CliffordAlgebra Q :=

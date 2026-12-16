@@ -39,7 +39,7 @@ In this file we show that, for certain choices of a commutative (semi)ring `A` a
 ## References
 
 * {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0_]
+  caractéristique `p` > 0_]
 * {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
   cohomology_]
 

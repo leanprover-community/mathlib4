@@ -141,8 +141,8 @@ section
 variable {A D E : Type u} [TopologicalSpace A] [TopologicalSpace D] [TopologicalSpace E]
 
 /-- Lemma 2.4 in {cite "gleason1958"}[Gleason, _Projective topological spaces_]:
-a continuous surjection $`\pi` from a compact space $D$ to a Fréchet space $A$ restricts to
-a compact subset $E$ of $D$, such that $`\pi` maps $E$ onto $A$ and satisfies the
+a continuous surjection $`\pi` from a compact space `D` to a Fréchet space `A` restricts to
+a compact subset `E` of `D`, such that $`\pi` maps `E` onto `A` and satisfies the
 "Zorn subset condition", where
 $`\pi(E_0) \ne A` for any proper closed subset $`E_0 \subsetneq E`. -/
 lemma exists_compact_surjective_zorn_subset [T1Space A] [CompactSpace D] {X : D → A}
@@ -181,9 +181,9 @@ lemma exists_compact_surjective_zorn_subset [T1Space A] [CompactSpace D] {X : D 
   · rw [@iInter_of_empty _ _ <| not_nonempty_iff.mp hC, image_univ_of_surjective X_surj]
 
 /-- Lemma 2.1 in {cite "gleason1958"}[Gleason, _Projective topological spaces_]:
-if $`\rho` is a continuous surjection from a topological space $E$ to a topological space $A$
+if $`\rho` is a continuous surjection from a topological space `E` to a topological space `A`
 satisfying the "Zorn subset condition", then $`\rho(G)` is contained in
-the closure of $`A \setminus \rho(E \setminus G)` for any open set $G$ of $E$. -/
+the closure of $`A \setminus \rho(E \setminus G)` for any open set `G` of `E`. -/
 lemma image_subset_closure_compl_image_compl_of_isOpen {ρ : E → A} (ρ_cont : Continuous ρ)
     (ρ_surj : ρ.Surjective) (zorn_subset : ∀ E₀ : Set E, E₀ ≠ univ → IsClosed E₀ → ρ '' E₀ ≠ univ)
     {G : Set E} (hG : IsOpen G) : ρ '' G ⊆ closure ((ρ '' Gᶜ)ᶜ) := by

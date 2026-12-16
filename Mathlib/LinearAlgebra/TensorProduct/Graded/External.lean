@@ -21,7 +21,7 @@ homogeneous tensors by:
 
 $$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ZMod 2` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 The results for internally-graded algebras (via `GradedAlgebra`) are elsewhere, as is the type
@@ -102,7 +102,7 @@ theorem gradedCommAux_comp_gradedCommAux :
 
 /-- The braiding operation for tensor products of externally `ι`-graded algebras.
 
-This sends $`a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
+This sends `a ⊗ b` to $`(-1)^{\deg a' \deg b} (b ⊗ a)`. -/
 def gradedComm :
     (⨁ i, 𝒜 i) ⊗[R] (⨁ i, ℬ i) ≃ₗ[R] (⨁ i, ℬ i) ⊗[R] (⨁ i, 𝒜 i) := by
   refine TensorProduct.directSum R R 𝒜 ℬ ≪≫ₗ ?_ ≪≫ₗ (TensorProduct.directSum R R ℬ 𝒜).symm

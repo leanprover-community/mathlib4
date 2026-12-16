@@ -868,7 +868,7 @@ section Quotient
 In fact, we define `x ∈ I / J` to be `∀ y ∈ J, x * y ∈ I` (see `mem_div_iff_forall_mul_mem`),
 which is equivalent to `x • J ⊆ I` (see `mem_div_iff_smul_subset`), but nicer to use in proofs.
 
-This is the general form of the ideal quotient, traditionally written $I : J$.
+This is the general form of the ideal quotient, traditionally written `I : J`.
 -/
 instance : Div (Submodule R A) :=
   ⟨fun I J =>

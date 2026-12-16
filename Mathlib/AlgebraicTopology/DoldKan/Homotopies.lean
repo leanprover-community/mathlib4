@@ -122,7 +122,7 @@ theorem hσ'_eq' {q n a : ℕ} (ha : n = a + q) :
       (-1 : ℤ) ^ a • X.σ ⟨a, Nat.lt_succ_iff.mpr (Nat.le.intro (Eq.symm ha))⟩ := by
   rw [hσ'_eq ha rfl, eqToHom_refl, comp_id]
 
-/-- The null homotopic map $`(hσ q) ∘ d + d ∘ (hσ q)` -/
+/-- The null homotopic map `(hσ q) ∘ d + d ∘ (hσ q)` -/
 def Hσ (q : ℕ) : K[X] ⟶ K[X] :=
   nullHomotopicMap' (hσ' q)
 

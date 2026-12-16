@@ -54,15 +54,15 @@ variable (R) in
 /-- A structure for a 1-dimensional formal group law over `R`. -/
 @[ext]
 structure FormalGroup where
-  /-- The underlying power series $`F(X, Y)` in two variables. -/
+  /-- The underlying power series `F(X, Y)` in two variables. -/
   toPowerSeries : MvPowerSeries (Fin 2) R
   /-- The constant coefficient of the formal group law is zero. -/
   zero_constantCoeff : toPowerSeries.constantCoeff = 0
-  /-- The coefficient of $X$ in $`F(X, Y)` is 1. -/
+  /-- The coefficient of `X` in `F(X, Y)` is 1. -/
   lin_coeff_X : toPowerSeries.coeff (single 0 1) = 1
-  /-- The coefficient of $Y$ in $`F(X, Y)` is 1. -/
+  /-- The coefficient of `Y` in `F(X, Y)` is 1. -/
   lin_coeff_Y : toPowerSeries.coeff (single 1 1) = 1
-  /-- Associativity condition: $`F(F(X, Y), Z) = F(X, F(Y, Z))`. -/
+  /-- Associativity condition: `F(F(X, Y), Z) = F(X, F(Y, Z))`. -/
   assoc : toPowerSeries.subst ![toPowerSeries.subst ![Y₀, Y₁], Y₂]
     = toPowerSeries.subst ![Y₀, toPowerSeries.subst ![Y₁, Y₂]] (S := R)
 
@@ -70,7 +70,7 @@ structure FormalGroup where
 instance FormalGroup.coeToPowerSeries : Coe (FormalGroup R) (MvPowerSeries (Fin 2) R) :=
   ⟨toPowerSeries⟩
 
-/-- Given a formal group `F`, `F.IsComm` is a proposition that $`F(X,Y) = F(Y,X)`. -/
+/-- Given a formal group `F`, `F.IsComm` is a proposition that `F(X,Y) = F(Y,X)`. -/
 class FormalGroup.IsComm (F : FormalGroup R) : Prop where
   comm : F = (F : MvPowerSeries (Fin 2) R).subst ![X₁, X₀]
 
@@ -115,12 +115,12 @@ namespace FormalGroup
 variable {σ : Type*} (F : FormalGroup R)
 
 set_option linter.unusedVariables false in
-/-- `F.Point σ` represents the mathematical space of points of a formal group $F$
+/-- `F.Point σ` represents the mathematical space of points of a formal group `F`
 taking values in the formal power series ring `MvPowerSeries σ R` with the property
 that constant coefficient is nilpotent.
 
-TODO: Mathematically, a 1-dimensional formal group law $F$ over a ring $R$ defines a group
-structure on the elements of a complete local $R$-algebra (specifically, its maximal ideal)
+TODO: Mathematically, a 1-dimensional formal group law `F` over a ring `R` defines a group
+structure on the elements of a complete local `R`-algebra (specifically, its maximal ideal)
 via the substitution operation $`x +_F y = F(x, y)`. -/
 @[nolint unusedArguments]
 def Point (F : FormalGroup R) (σ : Type*) := {f : MvPowerSeries σ R // PowerSeries.HasSubst f}
@@ -201,7 +201,7 @@ namespace FormalGroup
 
 variable (F : FormalGroup R)
 
-/-- An abbreviation of $`F(X,0)` for a formal group $F$. -/
+/-- An abbreviation of `F(X,0)` for a formal group `F`. -/
 abbrev Xzero : PowerSeries R := subst ![PowerSeries.X, 0] F.toPowerSeries
 
 lemma constantCoeff_Xzero : F.Xzero.constantCoeff = 0 := by
@@ -253,7 +253,7 @@ lemma Xzero_eq_X : F.Xzero = PowerSeries.X := by
     _ = _ := by
       rw [Xzero_subst_Xzero, F.Xzero.subst_substInv_left F.constantCoeff_Xzero]
 
-/-- An abbreviation of $`F(0,X)` for a formal group $F$. -/
+/-- An abbreviation of `F(0,X)` for a formal group `F`. -/
 abbrev zeroX : PowerSeries R := subst ![0, PowerSeries.X] F.toPowerSeries
 
 lemma constantCoeff_zeroX : F.zeroX.constantCoeff = 0 := by

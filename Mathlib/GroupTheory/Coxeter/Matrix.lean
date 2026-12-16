@@ -29,7 +29,7 @@ that in this file.
 ## Implementation notes
 
 In some texts on Coxeter groups, each entry $`M_{i,i'}` of a Coxeter matrix can be either a
-positive integer or $`\infty`. In our treatment of Coxeter matrices, we use the value $0$ instead of
+positive integer or $`\infty`. In our treatment of Coxeter matrices, we use the value `0` instead of
 $`\infty`. This will turn out to have some fortunate consequences when defining the Coxeter group of
 a Coxeter matrix and the standard geometric representation of a Coxeter group.
 

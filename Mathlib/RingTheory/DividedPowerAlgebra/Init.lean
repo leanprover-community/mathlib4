@@ -47,7 +47,7 @@ divided powers (`DividedPowerAlgebra.lift`).
 ## References
 
 * {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0_]
+  caractéristique `p` > 0_]
 * {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
   cohomology_]
 
