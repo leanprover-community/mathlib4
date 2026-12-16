@@ -147,6 +147,12 @@ theorem tendsto_approxOn_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hf 
   apply tendsto_approxOn_Lp_eLpNorm' hf h₀ hp hμ
   rwa [← eLpNorm_eq_eLpNorm' hp_zero hp_ne_top hsub]
 
+theorem tendsto_approxOn_Lp_eLpNorm_top [OpensMeasurableSpace E] [ProperSpace E] {f : β → E}
+    (hf : Measurable f) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] {μ : Measure β}
+    (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNorm (fun x => f x - y₀) ∞ μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) ∞ μ) atTop (𝓝 0) := by
+  sorry
+
 theorem memLp_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     (hf : MemLp f p μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
     (hi₀ : MemLp (fun _ => y₀) p μ) (n : ℕ) : MemLp (approxOn f fmeas s y₀ h₀ n) p μ := by
@@ -200,7 +206,9 @@ theorem tendsto_approxOn_range_Lp_eLpNorm_top [BorelSpace E] [ProperSpace E] {f 
     (hf : eLpNorm f ∞ μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) ∞ μ)
       atTop (𝓝 0) := by
-  sorry
+  refine tendsto_approxOn_Lp_eLpNorm_top fmeas _ ?_ ?_
+  · filter_upwards with x using subset_closure (by simp)
+  · simpa using hf
 
 theorem memLp_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
