@@ -95,6 +95,11 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
       refine (B.inv_smul_mem_polar_iff hu').mpr fun a ha ↦ ?_
       simpa [abs_of_pos hu] using (hyu' _ (subset_closedAbsConvexHull ha)).le
 
+theorem flip_polar_polar_eq_closedAbsConvexHull_insert_zero [B.IsCompatibleDual] {s : Set E} :
+    B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 (insert 0 s) := by
+  rw [← B.flip_polar_polar (Set.insert_nonempty 0 s), Set.insert_eq, polar_union, polar_zero,
+    Set.univ_inter]
+
 /-- This fails for `s = ∅`, see `LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
 lemma closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
