@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The bicategory of based categories
 
@@ -128,7 +131,6 @@ lemma isHomLift_iff : IsHomLift 𝒴.p f (F.map φ) ↔ IsHomLift 𝒳.p f φ :=
 end
 
 end BasedFunctor
-
 
 /-- A `BasedNatTrans` between two `BasedFunctor`s is a natural transformation `α` between the
 underlying functors, such that for all `a : 𝒳`, `α.app a` lifts `𝟙 S` whenever `𝒳.p.obj a = S`. -/

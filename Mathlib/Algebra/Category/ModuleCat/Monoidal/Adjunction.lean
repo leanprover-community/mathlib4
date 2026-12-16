@@ -8,13 +8,15 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monoidal adjunction between the extension and the restriction of scalars
 
 Let `f : R →+* S` be a morphism of commutative rings. We show that the functor
 `extendsScalars f : ModuleCat R ⥤ ModuleCat S` is monoidal, and deduce that
 `restrictScalars f : ModuleCat S ⥤ ModuleCat R` is lax monoidal.
-
 -/
 
 public section

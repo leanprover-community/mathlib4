@@ -7,6 +7,9 @@ module
 
 public import Mathlib.SetTheory.Ordinal.Arithmetic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Arithmetic on families of ordinals
 
@@ -27,7 +30,7 @@ namespace Ordinal
 
 variable {α β : Type*}
 
-/-! ### Supremum of a family of ordinals -/
+/-! ## Supremum of a family of ordinals -/
 
 theorem bddAbove_of_small {s : Set Ordinal.{u}} [Small.{u} s] : BddAbove s := by
   obtain ⟨a, ha⟩ := Cardinal.bddAbove_of_small (s := (succ ∘ card) '' s)
@@ -199,8 +202,7 @@ theorem iSup_Iio_add_one {a : Ordinal.{u}} {f : Iio a → Ordinal.{u}}
 
 end Ordinal
 
-/-! ### Results about injectivity and surjectivity -/
-
+/-! ## Results about injectivity and surjectivity -/
 
 theorem not_surjective_of_ordinal {α : Type*} [Small.{u} α] (f : α → Ordinal.{u}) :
     ¬ Surjective f := by
@@ -231,7 +233,7 @@ theorem Ordinal.not_bddAbove_compl_of_small (s : Set Ordinal.{u}) [hs : Small.{u
 
 namespace Ordinal
 
-/-! ### Casting naturals into ordinals, compatibility with operations -/
+/-! ## Casting naturals into ordinals, compatibility with operations -/
 
 @[simp]
 theorem iSup_natCast : iSup Nat.cast = ω :=
@@ -259,7 +261,7 @@ lemma mul_sSup (o : Ordinal) (s : Set Ordinal) : o * sSup s = sSup ((o * ·) '' 
   · simp [hs.image_const]
   by_cases bdd : BddAbove s
   · exact (isNormal_mul_right ho).leftOrdContinuous.map_csSup hs bdd
-  · rw [csSup_of_not_bddAbove bdd, csSup_empty, csSup_of_not_bddAbove]
+  · rw [csSup_of_not_bddAbove bdd, sSup_empty, csSup_of_not_bddAbove]
     · simp
     exact fun ⟨u, hu⟩ ↦ bdd ⟨u, fun x hx ↦ (x.le_mul_right ho).trans (hu ⟨x, hx, rfl⟩)⟩
 

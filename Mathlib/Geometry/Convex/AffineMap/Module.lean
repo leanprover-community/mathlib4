@@ -5,9 +5,13 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Geometry.Convex.AffineMap.Defs
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The module of affine maps from a convex space to a module

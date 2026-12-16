@@ -11,6 +11,9 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of nilpotent elements
 
@@ -23,7 +26,6 @@ and `Mathlib/RingTheory/Nilpotent/Lemmas.lean`.
   * `Commute.isNilpotent_mul_left`
   * `Commute.isNilpotent_mul_right`
   * `nilpotencyClass`
-
 -/
 
 @[expose] public section

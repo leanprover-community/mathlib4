@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SuccPred.Archimedean
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Successor and predecessor limits
 
@@ -27,7 +30,7 @@ namespace Order
 
 open Function Set OrderDual
 
-/-! ### Successor and predecessor limits -/
+/-! ## Successor and predecessor limits -/
 
 section LT
 
@@ -53,16 +56,6 @@ def IsSuccPrelimit (a : α) : Prop :=
 theorem not_isSuccPrelimit_iff {a : α} : ¬IsSuccPrelimit a ↔ ∃ b, b ⋖ a := by
   simp [IsSuccPrelimit]
 
-/-- The lemma formerly named `not_isSuccPrelimit_iff` is now
-`not_isSuccPrelimit_iff_succ_eq` -/
-@[deprecated (since := "2026-04-19")]
-alias not_isSuccPrelimit_iff_exists_covBy := not_isSuccPrelimit_iff
-
-/-- The lemma formerly named `not_isPredPrelimit_iff` is now
-`not_isPredPrelimit_iff_pred_eq` -/
-@[to_dual existing, deprecated (since := "2026-04-19")]
-alias not_isPredPrelimit_iff_exists_covBy := not_isPredPrelimit_iff
-
 @[to_dual (attr := simp)]
 theorem IsSuccPrelimit.of_dense [DenselyOrdered α] (a : α) : IsSuccPrelimit a :=
   fun _ ↦ not_covBy_of_denselyOrdered
@@ -80,12 +73,14 @@ section Preorder
 
 variable [Preorder α]
 
-/-- A successor limit is a value that isn't minimal and doesn't cover any other.
+/--
+A successor limit is a value that isn't minimal and doesn't cover any other.
 
 It's so named because in a successor order, a successor limit can't be the successor of anything
 smaller.
 
-Use `IsSuccPrelimit` if you want to include the case of a minimal element. -/
+Use `IsSuccPrelimit` if you want to include the case of a minimal element.
+-/
 @[mk_iff]
 structure IsSuccLimit (a : α) : Prop where
   /-- Successor limits aren't minimal. -/
@@ -93,12 +88,14 @@ structure IsSuccLimit (a : α) : Prop where
   /-- Successor limits don't cover any other elements. -/
   protected isSuccPrelimit : IsSuccPrelimit a
 
-/-- A predecessor limit is a value that isn't maximal and isn't covered by any other.
+/--
+A predecessor limit is a value that isn't maximal and isn't covered by any other.
 
 It's so named because in a predecessor order, a predecessor limit can't be the predecessor of
 anything larger.
 
-Use `IsPredPrelimit` if you want to include the case of a maximal element. -/
+Use `IsPredPrelimit` if you want to include the case of a maximal element.
+-/
 @[mk_iff, to_dual existing]
 structure IsPredLimit (a : α) : Prop where
   /-- Predecessor limits aren't maximal. -/
@@ -118,15 +115,6 @@ theorem isSuccLimit_toDual_iff : IsSuccLimit (toDual a) ↔ IsPredLimit a := by
 @[to_dual]
 theorem not_isSuccLimit_iff : ¬ IsSuccLimit a ↔ IsMin a ∨ ¬ IsSuccPrelimit a := by
   rw [isSuccLimit_iff, not_and_or, not_not]
-
-set_option linter.existingAttributeWarning false in
-@[to_dual, deprecated IsSuccLimit.mk +typeChanged (since := "2026-04-19")]
-theorem IsSuccPrelimit.isSuccLimit_of_not_isMin (h : IsSuccPrelimit a) (ha : ¬ IsMin a) :
-    IsSuccLimit a :=
-  ⟨ha, h⟩
-
-attribute [deprecated IsPredLimit.mk +typeChanged (since := "2026-04-19")]
-IsPredPrelimit.isPredLimit_of_not_isMax
 
 @[to_dual]
 theorem isSuccPrelimit_iff_isSuccLimit_of_not_isMin (h : ¬ IsMin a) :
@@ -175,7 +163,7 @@ alias IsSuccLimit.lt_iff_exists_lt := IsSuccLimit.lt_iff_nonempty_Ioo
 
 @[to_dual]
 theorem IsSuccLimit.nonempty_Iio (h : IsSuccLimit a) : (Set.Iio a).Nonempty :=
-  not_isMin_iff.1 h.1
+  not_isMin_iff.1 h.not_isMin
 
 @[to_dual]
 theorem IsSuccPrelimit.noMaxOrder_Iio (h : IsSuccPrelimit a) : NoMaxOrder (Set.Iio a) := by
@@ -208,9 +196,9 @@ theorem IsSuccLimit.ne_zero [Zero α] [IsBotZeroClass α] (h : IsSuccLimit a) : 
 
 @[to_dual]
 theorem IsSuccPrelimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
-    (ha : IsSuccPrelimit a) : IsSuccPrelimit a.1 := by
+    (ha : IsSuccPrelimit a) : IsSuccPrelimit a.val := by
   intro b hb
-  have := ha ⟨b, hs hb.le a.2⟩
+  have := ha ⟨b, hs hb.le a.property⟩
   rw [not_covBy_iff] at this
   · obtain ⟨c, hc, hc'⟩ := this
     exact hb.2 hc hc'
@@ -218,9 +206,9 @@ theorem IsSuccPrelimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
 
 @[to_dual]
 theorem IsSuccLimit.subtypeVal {s : Set α} (hs : IsLowerSet s) {a : s}
-    (ha : IsSuccLimit a) : IsSuccLimit a.1 := by
+    (ha : IsSuccLimit a) : IsSuccLimit a.val := by
   refine ⟨?_, ha.isSuccPrelimit.subtypeVal hs⟩
-  have := ha.1
+  have := ha.not_isMin
   rw [not_isMin_iff] at ⊢ this
   obtain ⟨b, hb⟩ := this
   exact ⟨b, hb⟩
@@ -436,9 +424,6 @@ theorem isSuccPrelimit_iff_succ_ne : IsSuccPrelimit a ↔ ∀ b, succ b ≠ a :=
 theorem not_isSuccPrelimit_iff_mem_range_succ : ¬ IsSuccPrelimit a ↔ a ∈ range (succ : α → α) := by
   simp_rw [isSuccPrelimit_iff_succ_ne, not_forall, not_ne_iff, mem_range]
 
-@[deprecated (since := "2026-04-19")]
-alias not_isSuccPrelimit_iff' := not_isSuccPrelimit_iff_mem_range_succ
-
 end NoMaxOrder
 
 section IsSuccArchimedean
@@ -457,27 +442,12 @@ protected theorem IsSuccPrelimit.isMin (h : IsSuccPrelimit a) : IsMin a := fun b
 theorem isSuccPrelimit_iff_isMin : IsSuccPrelimit a ↔ IsMin a :=
   ⟨IsSuccPrelimit.isMin, IsMin.isSuccPrelimit⟩
 
-@[deprecated (since := "2026-04-19")]
-alias isSuccPrelimit_iff := isSuccPrelimit_iff_isMin
-@[deprecated (since := "2026-04-19")]
-alias isPredPrelimit_iff := isPredPrelimit_iff_isMax
-
 @[to_dual (attr := simp)]
 theorem not_isSuccLimit_of_isSuccArchimedean : ¬ IsSuccLimit a :=
   fun h ↦ h.not_isMin h.isSuccPrelimit.isMin
 
-@[deprecated (since := "2026-04-19")]
-alias not_isSuccLimit := not_isSuccLimit_of_isSuccArchimedean
-@[deprecated (since := "2026-04-19")]
-alias not_isPredLimit := not_isPredLimit_of_isPredArchimedean
-
 @[to_dual]
 theorem not_isSuccPrelimit_of_isSuccArchimedean [NoMinOrder α] : ¬ IsSuccPrelimit a := by simp
-
-@[deprecated (since := "2026-04-19")]
-alias not_isSuccPrelimit := not_isSuccPrelimit_of_isSuccArchimedean
-@[deprecated (since := "2026-04-19")]
-alias not_isPredPrelimit := not_isPredPrelimit_of_isPredArchimedean
 
 @[to_dual]
 theorem isSuccPrelimit_iff_of_orderBot [OrderBot α] {a : α} : IsSuccPrelimit a ↔ a = ⊥ := by
@@ -578,7 +548,7 @@ end LinearOrder
 
 end Order
 
-/-! ### Induction principles -/
+/-! ## Induction principles -/
 
 variable {motive : α → Sort*}
 

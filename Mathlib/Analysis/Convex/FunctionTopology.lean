@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Monoid.Defs
 
 import Mathlib.Topology.Algebra.Monoid
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological properties of the set of convex/concave functions
 
@@ -30,6 +33,7 @@ variable {𝕜 α β : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [PartialOrder 
     [ContinuousConstSMul 𝕜 β] [ContinuousAdd β]
 
 /-- The set of convex functions on a set `s` is closed. -/
+@[to_dual (dont_translate := 𝕜) /-- The set of concave functions on a set `s` is closed. -/]
 public theorem isClosed_setOfPred_convexOn {s : Set α} :
     IsClosed {f : α → β | ConvexOn 𝕜 s f} := by
   simp only [ConvexOn, ofPred_and, ofPred_forall]
@@ -41,11 +45,6 @@ public theorem isClosed_setOfPred_convexOn {s : Set α} :
 
 @[deprecated (since := "2026-07-09")]
 public alias isClosed_setOf_convexOn := isClosed_setOfPred_convexOn
-
-/-- The set of concave functions on a set `s` is closed. -/
-public theorem isClosed_setOfPred_concaveOn {s : Set α} :
-    IsClosed {f : α → β | ConcaveOn 𝕜 s f} :=
-  isClosed_setOfPred_convexOn (α := α) (β := βᵒᵈ)
 
 @[deprecated (since := "2026-07-09")]
 public alias isClosed_setOf_concaveOn := isClosed_setOfPred_concaveOn

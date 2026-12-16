@@ -9,6 +9,9 @@ public import Mathlib.Data.Num.Lemmas
 public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Encodings
 
@@ -18,12 +21,12 @@ It also contains several examples:
 
 ## Examples
 
-- `encodingNatBool`  : a binary encoding of `ℕ` in a simple alphabet.
-- `encodingNatΓ'`    : a binary encoding of `ℕ` in the alphabet used for TM's.
-- `unaryEncodingNat` : a unary encoding of `ℕ`
-- `encodingBoolBool` : an encoding of `Bool`.
-- `encodingList`     : an encoding of `List α` in the alphabet `α`.
-- `encodingProd`     : an encoding of `α × β` from encodings of `α` and `β`.
+* `encodingNatBool`  : a binary encoding of `ℕ` in a simple alphabet.
+* `encodingNatΓ'`    : a binary encoding of `ℕ` in the alphabet used for TM's.
+* `unaryEncodingNat` : a unary encoding of `ℕ`
+* `encodingBoolBool` : an encoding of `Bool`.
+* `encodingList`     : an encoding of `List α` in the alphabet `α`.
+* `encodingProd`     : an encoding of `α × β` from encodings of `α` and `β`.
 -/
 
 @[expose] public section
@@ -204,62 +207,5 @@ def encodingProd {α β Γ₁ Γ₂ : Type*} (ea : Encoding α Γ₁) (eb : Enco
   decode x := Option.map₂ Prod.mk (ea.decode (x.filterMap Sum.getLeft?))
       (eb.decode (x.filterMap Sum.getRight?))
   decode_encode x := by simp
-
-/-! ### Deprecated aliases for `FinEncoding` and unbundled `Γ` -/
-
-/-- Deprecated: Use `Encoding α Γ` along with `[Fintype Γ]` instead. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use `Encoding α Γ` along with `[Fintype Γ]` instead" (since := "2026-05-07")]
-def FinEncoding (α : Type u) {Γ : Type v} [Fintype Γ] := Encoding α Γ
-
-/-- Deprecated: `Γ` is now an explicit parameter of `Encoding`. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Γ is now an explicit parameter of `Encoding`" (since := "2026-05-07")]
-def Encoding.Γ {α : Type u} {Γ : Type v} (_ : Encoding α Γ) : Type v := Γ
-
-/-- Deprecated: Use `inferInstanceAs (Fintype Γ)` instead. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use `inferInstanceAs (Fintype Γ)` instead" (since := "2026-05-07")]
-def FinEncoding.ΓFin {α : Type u} {Γ : Type v} [h : Fintype Γ]
-    (_ : Encoding α Γ) : Fintype Γ := h
-
-/-- Deprecated: Use the encoding directly. -/
-@[reducible, nolint unusedArguments,
-  deprecated "Use the encoding directly" (since := "2026-05-07")]
-def FinEncoding.toEncoding {α : Type u} {Γ : Type v} [Fintype Γ]
-    (e : Encoding α Γ) : Encoding α Γ := e
-
-/-- Deprecated alias for `encodingNatBool`. -/
-@[deprecated encodingNatBool (since := "2026-05-07")]
-abbrev finEncodingNatBool := encodingNatBool
-
-/-- Deprecated alias for `encodingNatΓ'`. -/
-@[deprecated encodingNatΓ' (since := "2026-05-07")]
-abbrev finEncodingNatΓ' := encodingNatΓ'
-
-/-- Deprecated alias for `unaryEncodingNat`. -/
-@[deprecated unaryEncodingNat (since := "2026-05-07")]
-abbrev unaryFinEncodingNat := unaryEncodingNat
-
-/-- Deprecated alias for `encodingBoolBool`. -/
-@[deprecated encodingBoolBool (since := "2026-05-07")]
-abbrev finEncodingBoolBool := encodingBoolBool
-
-/-- Deprecated alias for `encodingList`. -/
-@[reducible, nolint unusedArguments,
-  deprecated encodingList +typeChanged (since := "2026-05-07")]
-def finEncodingList (α : Type) [Fintype α] := encodingList α
-
-/-- Deprecated alias for `encodingProd`. -/
-@[reducible, nolint unusedArguments,
-  deprecated encodingProd +typeChanged (since := "2026-05-07")]
-def finEncodingPair {α β Γ₁ Γ₂ : Type*} [Fintype Γ₁] [Fintype Γ₂]
-    (ea : Encoding α Γ₁) (eb : Encoding β Γ₂) :=
-  encodingProd ea eb
-
-/-- Deprecated alias for `Encoding.card_le_aleph0`. -/
-@[deprecated Encoding.card_le_aleph0 +typeChanged (since := "2026-05-07")]
-theorem FinEncoding.card_le_aleph0 {α Γ} [Countable Γ] (e : Encoding α Γ) : #α ≤ ℵ₀ :=
-  e.card_le_aleph0
 
 end Computability

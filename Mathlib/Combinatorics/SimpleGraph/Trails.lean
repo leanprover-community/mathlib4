@@ -1,11 +1,15 @@
 /-
 Copyright (c) 2022 Kyle Miller. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kyle Miller
+Authors: Kyle Miller, Snir Broshi
 -/
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Trails and Eulerian trails
@@ -35,7 +39,6 @@ Eulerian trails
 
 @[expose] public section
 
-
 namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {u v w : V} {p : G.Walk u v}
@@ -54,8 +57,8 @@ theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
   | nil => simp
   | cons huv p ih => grind [isTrail_cons, edges_cons, G.irrefl]
 
-/-- An *Eulerian trail* (also known as an "Eulerian path") is a walk
-`p` that visits every edge exactly once.  The lemma `SimpleGraph.Walk.IsEulerian.IsTrail` shows
+/-- An _Eulerian trail_ (also known as an "Eulerian path") is a walk
+`p` that visits every edge exactly once.  The lemma `IsEulerian.isTrail` shows
 that these are trails.
 
 Combine with `p.IsCircuit` to get an Eulerian circuit (also known as an "Eulerian cycle"). -/
@@ -83,12 +86,31 @@ theorem isEulerian_iff (p : G.Walk u v) :
   mp h := ⟨h.isTrail, fun _ ↦ h.mem_edges_iff.mpr⟩
   mpr := fun ⟨h, hl⟩ ↦ h.isEulerian_of_forall_mem hl
 
-theorem IsTrail.isEulerian_iff (hp : p.IsTrail) : p.IsEulerian ↔ p.edgeSet = G.edgeSet where
-  mp h := p.edgeSet_subset_edgeSet.antisymm (p.isEulerian_iff.mp h).2
-  mpr h := p.isEulerian_iff.mpr ⟨hp, by simp [← h]⟩
+theorem isEulerian_iff_isTrail_and_edgeSet_eq :
+    p.IsEulerian ↔ p.IsTrail ∧ p.edgeSet = G.edgeSet := by
+  rw [isEulerian_iff, and_congr_right_iff]
+  exact fun _ ↦ ⟨(Set.Subset.antisymm p.edges_subset_edgeSet ·), fun h ↦ by simp [← h]⟩
+
+theorem isEulerian_iff_isTrail_and_length_eq_encard_edgeSet :
+    p.IsEulerian ↔ p.IsTrail ∧ p.length = G.edgeSet.encard := by
+  rw [isEulerian_iff_isTrail_and_edgeSet_eq, and_congr_right_iff, ← length_edges]
+  intro hp
+  rw [← hp.edges_nodup.dedup, ← List.card_toFinset, ← Set.ncard_coe_finset, List.coe_toFinset,
+    p.edges.finite_toSet.cast_ncard_eq, ← edgeSet]
+  refine ⟨congrArg _, fun h ↦ ?_⟩
+  exact p.edges.finite_toSet.eq_of_subset_of_encard_le p.edges_subset_edgeSet h.symm.le
+
+theorem IsTrail.isEulerian_iff (hp : p.IsTrail) : p.IsEulerian ↔ p.edgeSet = G.edgeSet := by
+  simp [isEulerian_iff_isTrail_and_edgeSet_eq, hp]
 
 theorem IsEulerian.edgeSet_eq (h : p.IsEulerian) : p.edgeSet = G.edgeSet := by
   rwa [← h.isTrail.isEulerian_iff]
+
+theorem IsEulerian.finite_edgeSet (h : p.IsEulerian) : G.edgeSet.Finite :=
+  h.edgeSet_eq ▸ p.edges.finite_toSet
+
+theorem IsEulerian.length_eq_ncard_edgeSet (h : p.IsEulerian) : p.length = G.edgeSet.ncard := by
+  rw [← h.isTrail.ncard_edgeSet, h.edgeSet_eq]
 
 theorem IsEulerian.edgesFinset_eq [Fintype G.edgeSet] (h : p.IsEulerian) :
     h.isTrail.edgesFinset = G.edgeFinset := by
@@ -100,12 +122,29 @@ theorem IsEulerian.mem_support_of_not_isIsolated (hp : p.IsEulerian) (hw : ¬G.I
   have ⟨_, hadj⟩ := exists_adj_iff_not_isIsolated.mpr hw
   p.fst_mem_support_of_mem_edges <| hp.mem_edges_iff.mpr hadj
 
+theorem IsEulerian.mem_support_of_preconnected (hp : p.IsEulerian) (h : G.Preconnected) :
+    w ∈ p.support := by
+  nontriviality V using Subsingleton.elim w u
+  exact hp.mem_support_of_not_isIsolated <| h.not_isIsolated w
+
 theorem IsEulerian.nil_iff (hp : p.IsEulerian) : p.Nil ↔ G = ⊥ := by
   simp [← edgeSet_eq_empty, hp.edgeSet_eq]
 
-theorem isEulerian_of_bot (p : Walk ⊥ u v) : p.IsEulerian := by
+theorem IsEulerian.of_bot (p : Walk ⊥ u v) : p.IsEulerian := by
   intro e h
   simp at h
+
+@[deprecated (since := "2026-10-25")] alias isEulerian_of_bot := IsEulerian.of_bot
+
+theorem IsEulerian.isCircuit_iff {p : G.Walk v v} (h : p.IsEulerian) : p.IsCircuit ↔ G ≠ ⊥ := by
+  simp [isCircuit_def, h.isTrail, h.nil_iff]
+
+@[simp]
+theorem isEulerian_rotate {p : G.Walk u u} (hv : v ∈ p.support) :
+    (p.rotate v hv).IsEulerian ↔ p.IsEulerian := by
+  simp_rw [IsEulerian, p.rotate_edges v hv |>.perm.count_eq]
+
+protected alias ⟨_, IsEulerian.rotate⟩ := isEulerian_rotate
 
 /-- The support of a non-nil Eulerian trail equals the support of the graph. -/
 theorem IsEulerian.mem_support_iff (hp : p.IsEulerian) (hnil : ¬p.Nil) :
@@ -114,14 +153,20 @@ theorem IsEulerian.mem_support_iff (hp : p.IsEulerian) (hnil : ¬p.Nil) :
 
 theorem IsEulerian.connected_of_forall_not_isIsolated (hp : p.IsEulerian)
     (hG : ∀ v, ¬G.IsIsolated v) : G.Connected where
-  preconnected a b :=
-    have ha : a ∈ p.support := hp.mem_support_of_not_isIsolated <| hG a
-    have hb : b ∈ p.support := hp.mem_support_of_not_isIsolated <| hG b
-    ⟨p.takeUntil a ha |>.reverse.append <| p.takeUntil b hb⟩
+  preconnected a b := by
+    apply reachable_of_mem_support <;> apply hp.mem_support_of_not_isIsolated <;> apply hG
   nonempty := ⟨u⟩
 
-theorem IsEulerian.even_degree_iff (ht : p.IsEulerian) [Fintype V] [DecidableRel G.Adj] :
+theorem IsEulerian.connected_iff_forall_not_isIsolated [Nontrivial V] (h : p.IsEulerian) :
+    G.Connected ↔ ∀ v, ¬G.IsIsolated v :=
+  ⟨(·.preconnected.not_isIsolated), connected_of_forall_not_isIsolated h⟩
+
+theorem IsEulerian.isChordless {u v : V} {p : G.Walk u v} (hp : p.IsEulerian) : p.IsChordless :=
+  fun _ ⟨hadj, hnmem, _⟩ ↦ hnmem <| hp.mem_edges_iff.mpr hadj
+
+theorem IsEulerian.even_degree_iff (ht : p.IsEulerian) [Fintype (G.neighborSet w)] :
     Even (G.degree w) ↔ u ≠ v → w ≠ u ∧ w ≠ v := by
+  have := ht.fintypeEdgeSet
   rw [← ht.isTrail.even_countP_edges_iff, ← Multiset.coe_countP, Multiset.countP_eq_card_filter,
     ← card_incidenceFinset_eq_degree, incidenceFinset_eq_filter, ← ht.edgesFinset_eq]
   simp [Finset.card_def]
@@ -141,5 +186,71 @@ theorem IsEulerian.card_odd_degree [Fintype V] [DecidableRel G.Adj] (ht : p.IsEu
   simp
 
 end Walk
+
+variable (G) in
+/-- A graph is Eulerian if it contains a closed Eulerian trail. -/
+structure IsEulerian : Prop where
+  exists_isEulerian' : ∃ (v : V) (p : G.Walk v v), open scoped Classical in p.IsEulerian
+
+theorem isEulerian_iff {V : Type*} {G : SimpleGraph V} [DecidableEq V] :
+    G.IsEulerian ↔ ∃ (v : V) (p : G.Walk v v), p.IsEulerian := by
+  cases Subsingleton.elim ‹DecidableEq V› (Classical.decEq V)
+  exact ⟨fun ⟨h⟩ ↦ h, fun h ↦ ⟨h⟩⟩
+
+protected alias ⟨IsEulerian.exists_isEulerian, IsEulerian.mk'⟩ := isEulerian_iff
+
+protected theorem IsEulerian.elim [DecidableEq V] (hG : G.IsEulerian) {P : Prop}
+    (h : ∀ {v} {p : G.Walk v v}, p.IsEulerian → P) : P :=
+  have ⟨_, _, hp⟩ := hG.exists_isEulerian
+  h hp
+
+protected theorem IsEulerian.nonempty (h : G.IsEulerian) : Nonempty V :=
+  h.exists_isEulerian'.nonempty
+
+/-- A graph is Eulerian and nontrivial iff it contains an Eulerian circuit. -/
+theorem isEulerian_and_ne_bot_iff [DecidableEq V] :
+    G.IsEulerian ∧ G ≠ ⊥ ↔ ∃ (v : V) (p : G.Walk v v), p.IsEulerian ∧ p.IsCircuit := by
+  grind [isEulerian_iff, Walk.IsEulerian.isCircuit_iff]
+
+variable (V) in
+@[simp]
+protected theorem IsEulerian.bot [Nonempty V] : (⊥ : SimpleGraph V).IsEulerian :=
+  ⟨Classical.arbitrary V, .nil, open scoped Classical in .of_bot .nil⟩
+
+/-- In an Eulerian graph there exists an Eulerian circuit from any non-isolated vertex. -/
+theorem IsEulerian.exists_isEulerian_of_not_isIsolated [DecidableEq V] (hG : G.IsEulerian)
+    (hv : ¬G.IsIsolated v) : ∃ p : G.Walk v v, p.IsEulerian :=
+  hG.elim fun hp ↦ ⟨_, hp.rotate <| hp.mem_support_of_not_isIsolated hv⟩
+
+theorem isEulerian_iff_exists_isEulerian_of_not_isIsolated [DecidableEq V] (h : ¬G.IsIsolated v) :
+    G.IsEulerian ↔ ∃ p : G.Walk v v, p.IsEulerian :=
+  ⟨(·.exists_isEulerian_of_not_isIsolated h), (.mk' ⟨v, ·⟩)⟩
+
+variable (v) in
+/-- In a connected Eulerian graph there exists a closed Eulerian trail from any vertex.
+Since Eulerian graphs are nonempty, it suffices to require preconnected. -/
+theorem IsEulerian.exists_isEulerian_of_preconnected [DecidableEq V] (h : G.IsEulerian)
+    (h' : G.Preconnected) : ∃ p : G.Walk v v, p.IsEulerian := by
+  cases subsingleton_or_nontrivial V
+  · exact ⟨.nil, Subsingleton.elim G ⊥ ▸ .of_bot .nil⟩
+  exact h.exists_isEulerian_of_not_isIsolated <| h'.not_isIsolated v
+
+theorem Preconnected.isEulerian_iff_exists_isEulerian [DecidableEq V] (h : G.Preconnected) :
+    G.IsEulerian ↔ ∃ p : G.Walk v v, p.IsEulerian :=
+  ⟨(·.exists_isEulerian_of_preconnected v h), (.mk' ⟨v, ·⟩)⟩
+
+theorem IsEulerian.connected_of_forall_not_isIsolated (h : G.IsEulerian)
+    (h' : ∀ v, ¬G.IsIsolated v) : G.Connected :=
+  open scoped Classical in h.elim (·.connected_of_forall_not_isIsolated h')
+
+theorem IsEulerian.connected_iff_forall_not_isIsolated [Nontrivial V] (h : G.IsEulerian) :
+    G.Connected ↔ ∀ v, ¬G.IsIsolated v :=
+  ⟨(·.preconnected.not_isIsolated), connected_of_forall_not_isIsolated h⟩
+
+variable (v) in
+theorem IsEulerian.even_degree (h : G.IsEulerian) [Fintype (G.neighborSet v)] :
+    Even (G.degree v) :=
+  let := Classical.decEq V
+  h.elim (by simp [·.even_degree_iff])
 
 end SimpleGraph

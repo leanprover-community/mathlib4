@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Module.PUnit
 public import Mathlib.CategoryTheory.Conj
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of `R`-modules
 
@@ -20,7 +23,7 @@ If `R` is a semiring, `SemimoduleCat.{v} R` is the category of bundled `R`-semim
 in the universe `v`. We show that it is preadditive and show that being an isomorphism and
 monomorphism are equivalent to being a linear equivalence and an injective linear map respectively.
 
-## Implementation details
+## Implementation notes
 
 To construct an object in the category of `R`-semimodules from a type `M` with an instance of the
 `Module` typeclass, write `of R M`. There is a coercion in the other direction.
@@ -38,19 +41,20 @@ Similarly, given an isomorphism `f : M ≅ N` use `f.toLinearEquiv` and given a 
 
 @[expose] public section
 
-
 open CategoryTheory Limits WalkingParallelPair
 
 universe v u
 
 variable (R : Type u) [Semiring R]
 
-/-- The category of R-semimodules and their morphisms.
+/--
+The category of R-semimodules and their morphisms.
 
 Note that in the case of `R = ℕ`, we can not
 impose here that the `ℕ`-multiplication field from the module structure is defeq to the one coming
 from the `isAddCommMonoid` structure (contrary to what we do for all module structures in
-mathlib), which creates some difficulties down the road. -/
+mathlib), which creates some difficulties down the road.
+-/
 structure SemimoduleCat where
   _mkInternal ::
   /-- the underlying type of an object in `SemimoduleCat R` -/
@@ -295,7 +299,7 @@ instance : Zero (M ⟶ N) where
 instance : SMul ℕ (M ⟶ N) where
   smul n f := ⟨n • f.hom⟩
 
-@[simp] lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
+lemma hom_nsmul (n : ℕ) (f : M ⟶ N) : (n • f).hom = n • f.hom := rfl
 
 instance : AddCommMonoid (M ⟶ N) :=
   Function.Injective.addCommMonoid Hom.hom hom_injective rfl (fun _ _ => rfl) (fun _ _ => rfl)
@@ -462,10 +466,12 @@ end Bilinear
 `@[simp]` lemmas for `LinearMap.comp` and categorical identities.
 -/
 
-@[simp] theorem LinearMap.comp_id_semiModuleCat {R} [Semiring R]
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
+theorem LinearMap.comp_id_semiModuleCat {R} [Semiring R]
     {G : SemimoduleCat.{u} R} {H : Type u} [AddCommMonoid H] [Module R H] (f : G →ₗ[R] H) :
     f.comp (𝟙 G : G ⟶ G).hom = f := by simp
 
-@[simp] theorem LinearMap.id_semiModuleCat_comp {R} [Semiring R]
+@[deprecated "This is proved by `simp`" (since := "2026-10-06")]
+theorem LinearMap.id_semiModuleCat_comp {R} [Semiring R]
     {G : Type u} [AddCommMonoid G] [Module R G] {H : SemimoduleCat.{u} R} (f : G →ₗ[R] H) :
     LinearMap.comp (𝟙 H : H ⟶ H).hom f = f := by simp

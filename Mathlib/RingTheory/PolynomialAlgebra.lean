@@ -86,10 +86,10 @@ theorem toFunLinear_mul_tmul_mul (a₁ a₂ : A) (p₁ p₂ : R[X]) :
   classical
     simp only [toFunLinear_tmul_apply, toFunBilinear_apply_eq_sum]
     ext k
-    simp_rw [coeff_sum, coeff_monomial, Finsupp.single_apply, sum_def, Finset.sum_ite_eq',
+    simp_rw [coeff_sum, coeff_monomial, Finsupp.single_apply, sum_def, Finset.sum_ite_eq,
       mem_support_iff, Ne]
     conv_rhs => rw [coeff_mul]
-    simp_rw [finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp_rw [finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       mem_support_iff, Ne, mul_ite, mul_zero,
       ite_mul, zero_mul]
     simp_rw [← ite_zero_mul (¬p₁.coeff _ = 0) (a₁ * (algebraMap R A) (p₁.coeff _))]
@@ -192,9 +192,8 @@ section
 variable (A : Type*) [CommSemiring A] [Algebra R A]
 
 /-- The `A`-algebra isomorphism `A[X] ≃ₐ[A] A ⊗[R] R[X]` (when `A` is commutative). -/
-def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] where
-  __ := polyEquivTensor R A
-  commutes' a := by simp
+def polyEquivTensor' : A[X] ≃ₐ[A] A ⊗[R] R[X] :=
+  .ofCommutes (polyEquivTensor R A) (by simp)
 
 /-- `polyEquivTensor' R A` is the same as `polyEquivTensor R A` as a function. -/
 @[simp] theorem coe_polyEquivTensor' : ⇑(polyEquivTensor' R A) = polyEquivTensor R A := rfl
