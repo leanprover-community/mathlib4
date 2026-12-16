@@ -175,7 +175,7 @@ theorem Interval.mem_Icc_of_mem_Ioo [Preorder α] {a b x : α} {I J : Interval �
 
 theorem Interval.lb_le_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
     {I : Interval α} (hI : x ∈ I.map f) (hx : x ≤ f a) : I.lb ≤ a :=
-  (WithBot.map_le_iff f f.le_iff_le).mp <| hI.1.trans <| WithBot.coe_le_coe.mpr hx
+  (WithBot.map_le_map_iff f f.le_iff_le).mp <| hI.1.trans <| WithBot.coe_le_coe.mpr hx
 
 theorem Interval.lb_lt_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
     {I : Interval α} (hI : x ∈ I.map f) (hx : x < f a) : I.lb < a := by
@@ -187,7 +187,7 @@ theorem Interval.lb_lt_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {
 
 theorem Interval.le_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
     {I : Interval α} (hI : x ∈ I.map f) (hx : f a ≤ x) : a ≤ I.ub :=
-  (WithTop.map_le_iff f f.le_iff_le).mp <| (WithTop.coe_le_coe.mpr hx).trans hI.2
+  (WithTop.map_le_map_iff f f.le_iff_le).mp <| (WithTop.coe_le_coe.mpr hx).trans hI.2
 
 theorem Interval.lt_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
     {I : Interval α} (hI : x ∈ I.map f) (hx : f a < x) : a < I.ub := by
