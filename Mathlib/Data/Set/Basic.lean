@@ -572,7 +572,7 @@ theorem empty_ne_univ [Nonempty α] : (∅ : Set α) ≠ univ := fun e =>
 @[simp, grind ←, univ_simps]
 theorem subset_univ (s : Set α) : s ⊆ univ := fun _ _ => trivial
 
-@[simp, grind =]
+@[simp, grind =, univ_simps]
 theorem univ_subset_iff {s : Set α} : univ ⊆ s ↔ s = univ :=
   @top_le_iff _ _ _ s
 

@@ -73,8 +73,8 @@ lemma disjoint_union_right : Disjoint s (t ∪ u) ↔ Disjoint s t ∧ Disjoint 
 @[simp] lemma disjoint_empty (s : Set α) : Disjoint s ∅ := disjoint_bot_right
 @[simp] lemma empty_disjoint (s : Set α) : Disjoint ∅ s := disjoint_bot_left
 
-@[simp] lemma univ_disjoint : Disjoint univ s ↔ s = ∅ := top_disjoint
-@[simp] lemma disjoint_univ : Disjoint s univ ↔ s = ∅ := disjoint_top
+@[simp, univ_simps] lemma univ_disjoint : Disjoint univ s ↔ s = ∅ := top_disjoint
+@[simp, univ_simps] lemma disjoint_univ : Disjoint s univ ↔ s = ∅ := disjoint_top
 
 theorem disjoint_range_iff {β γ : Sort*} {x : β → α} {y : γ → α} :
     Disjoint (range x) (range y) ↔ ∀ i j, x i ≠ y j := by

@@ -11,6 +11,8 @@ public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Defs.Ultrafilter
 public import Mathlib.Topology.Ultrafilter
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -35,9 +37,14 @@ universe u v
 variable {X : Type u} {Y : Type v} {ι : Type*}
 variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X} {f : X → Y}
 
+@[univ_simps, to_univ_ns]
+theorem isCompact_univ_iff : IsCompact (univ : Set X) ↔ CompactSpace X :=
+  ⟨fun h => ⟨h⟩, fun h => h.isCompact_univ⟩
+
 -- compact sets
 section Compact
 
+@[to_univ _root_.exists_clusterPt_of_compactSpace (drop := hf) (explicit := f)]
 lemma IsCompact.exists_clusterPt (hs : IsCompact s) {f : Filter X} [NeBot f] (hf : f ≤ 𝓟 s) :
     ∃ x ∈ s, ClusterPt x f := hs hf
 
@@ -104,11 +111,12 @@ theorem IsCompact.diff (hs : IsCompact s) (ht : IsOpen t) : IsCompact (s \ t) :=
   hs.inter_right (isClosed_compl_iff.mpr ht)
 
 /-- A closed subset of a compact set is a compact set. -/
+@[to_univ _root_.IsClosed.isCompact (sets := s) (drop := h)]
 theorem IsCompact.of_isClosed_subset (hs : IsCompact s) (ht : IsClosed t) (h : t ⊆ s) :
     IsCompact t :=
   inter_eq_self_of_subset_right h ▸ hs.inter_right ht
 
-@[compactness .]
+@[to_univ _root_.isCompact_range (attr := compactness .)]
 theorem IsCompact.image_of_continuousOn {f : X → Y} (hs : IsCompact s) (hf : ContinuousOn f s) :
     IsCompact (f '' s) := by
   intro l lne ls
@@ -163,6 +171,9 @@ lemma IsCompact.le_nhdsSet_of_clusterPt (hs : IsCompact s) {l : Filter X} {s' : 
 
 /-- If a compact set belongs to a filter and this filter has a unique cluster point `y` in this set,
 then the filter is less than or equal to `𝓝 y`. -/
+@[to_univ (ns := _root_) (drop := hmem)
+/-- If a filter has a unique cluster point `y` in a compact topological space,
+then the filter is less than or equal to `𝓝 y`. -/]
 lemma IsCompact.le_nhds_of_unique_clusterPt (hs : IsCompact s) {l : Filter X} {y : X}
     (hmem : s ∈ l) (h : ∀ x ∈ s, ClusterPt x l → x = y) : l ≤ 𝓝 y := by
   rw [← nhdsSet_singleton]
@@ -179,6 +190,10 @@ lemma IsCompact.tendsto_nhdsSet_of_mapClusterPt {Y} {l : Filter Y} {s' : Set X} 
 /-- If values of `f : Y → X` belong to a compact set `s` eventually along a filter `l`
 and `y` is a unique `MapClusterPt` for `f` along `l` in `s`,
 then `f` tends to `𝓝 y` along `l`. -/
+@[to_univ (ns := _root_) (drop := hmem)
+/-- If `y` is a unique `MapClusterPt` for `f` along `l`
+and the codomain of `f` is a compact space,
+then `f` tends to `𝓝 y` along `l`. -/]
 lemma IsCompact.tendsto_nhds_of_unique_mapClusterPt {Y} {l : Filter Y} {y : X} {f : Y → X}
     (hs : IsCompact s) (hmem : ∀ᶠ x in l, f x ∈ s) (h : ∀ x ∈ s, MapClusterPt x l f → x = y) :
     Tendsto f l (𝓝 y) := by
@@ -236,6 +251,7 @@ theorem IsCompact.elim_nhds_subcover' (hs : IsCompact s) (U : ∀ x ∈ s, Set X
     ∃ t : Finset s, s ⊆ ⋃ x ∈ t, U (x : s) x.property :=
   (hs.elim_nhds_subcover_nhdsSet' U hU).imp fun _ ↦ subset_of_mem_nhdsSet
 
+@[to_univ]
 theorem IsCompact.elim_nhds_subcover (hs : IsCompact s) (U : X → Set X) (hU : ∀ x ∈ s, U x ∈ 𝓝 x) :
     ∃ t : Finset X, (∀ x ∈ t, x ∈ s) ∧ s ⊆ ⋃ x ∈ t, U x :=
   (hs.elim_nhds_subcover_nhdsSet hU).imp fun _ h ↦ h.imp_right subset_of_mem_nhdsSet
@@ -293,6 +309,9 @@ theorem IsCompact.elim_finite_subfamily_closed {ι : Type v} (hs : IsCompact s)
 
 /-- To show that a compact set intersects the intersection of a family of closed sets,
   it is sufficient to show that it intersects every finite subfamily. -/
+@[to_univ iInter_nonempty /--
+Given a family of closed sets `t i` in a compact space, if they satisfy the Finite Intersection
+Property, then the intersection of all `t i` is nonempty. -/]
 theorem IsCompact.inter_iInter_nonempty {ι : Type v} (hs : IsCompact s) (t : ι → Set X)
     (htc : ∀ i, IsClosed (t i)) (hst : ∀ u : Finset ι, (s ∩ ⋂ i ∈ u, t i).Nonempty) :
     (s ∩ ⋂ i, t i).Nonempty := by
@@ -300,16 +319,13 @@ theorem IsCompact.inter_iInter_nonempty {ι : Type v} (hs : IsCompact s) (t : ι
   simp only [← disjoint_iff_inter_eq_empty] at hst ⊢
   exact hs.elim_finite_subfamily_closed t htc hst
 
+@[to_univ nonempty_sInter (sets := s)]
 lemma IsCompact.nonempty_inter_sInter (hs : IsCompact s) {t : Set (Set X)}
     (ht : ∀ a ∈ t, IsClosed a) (h : ∀ a ⊆ t, a.Finite → (s ∩ ⋂₀ a).Nonempty) :
     (s ∩ ⋂₀ t).Nonempty := by
   rw [Set.sInter_eq_iInter]
   refine hs.inter_iInter_nonempty _ (fun i ↦ ht _ i.property) fun a ↦ ?_
   simpa using h (Subtype.val '' (a : Set t)) (by simp) (a.finite_toSet.image _)
-
-lemma CompactSpace.nonempty_sInter [CompactSpace X] {s : Set (Set X)} (hsc : ∀ t ∈ s, IsClosed t)
-    (hs : ∀ t ⊆ s, t.Finite → (⋂₀ t).Nonempty) : (⋂₀ s).Nonempty := by
-  simpa using isCompact_univ.nonempty_inter_sInter hsc (by simpa using hs)
 
 /-- Cantor's intersection theorem for `iInter`:
 the intersection of a directed family of nonempty compact closed sets is nonempty. -/
@@ -374,6 +390,7 @@ theorem isCompact_of_finite_subcover
 
 /-- A set `s` is compact if for every family of closed sets whose intersection is disjoint from `s`,
 there exists a finite subfamily whose intersection is disjoint from `s`. -/
+@[to_univ _root_.compactSpace_of_finite_subfamily_closed]
 theorem isCompact_of_finite_subfamily_closed
     (h : ∀ {ι : Type u} (t : ι → Set X), (∀ i, IsClosed (t i)) → Disjoint s (⋂ i, t i) →
       ∃ u : Finset ι, Disjoint s (⋂ i ∈ u, t i)) :
@@ -556,6 +573,10 @@ omit [TopologicalSpace X] in
 a subset of `X`. Then `s` is compact if for any open cover of `s` with all elements taken from `S`,
 there is a finite subcover.
 -/
+@[to_univ compactSpace_generateFrom (sets := s) /--
+The `CompactSpace` version of **Alexander's subbasis theorem**. If `X` is a topological space with a
+subbasis `S`, then `X` is compact if for any open cover of `X` all of whose elements belong to `S`,
+there is a finite subcover. -/]
 theorem isCompact_generateFrom [T : TopologicalSpace X]
     {S : Set (Set X)} (hTS : T = generateFrom S) {s : Set X}
     (h : ∀ P ⊆ S, s ⊆ ⋃₀ P → ∃ Q ⊆ P, Q.Finite ∧ s ⊆ ⋃₀ Q) :
@@ -574,6 +595,7 @@ theorem isCompact_generateFrom [T : TopologicalSpace X]
   exact this (F.mem_of_superset hsF hsQ)
 
 omit [TopologicalSpace X] in
+@[to_univ compactSpace_generateFrom' (sets := s)]
 theorem isCompact_generateFrom' [T : TopologicalSpace X]
     {S : Set (Set X)} (hTS : T = generateFrom S) {s : Set X}
     (h : ∀ (ι : Type u) (U : ι → S), s ⊆ ⋃ i, U i → ∃ J : Set ι, J.Finite ∧ s ⊆ ⋃ i ∈ J, U i) :
@@ -797,61 +819,13 @@ lemma generalized_tube_lemma_right {s : Set X} (hs : IsCompact s) {t t' : Set Y}
 instance (priority := 10) Subsingleton.compactSpace [Subsingleton X] : CompactSpace X :=
   ⟨subsingleton_univ.isCompact⟩
 
-@[univ_simps]
-theorem isCompact_univ_iff : IsCompact (univ : Set X) ↔ CompactSpace X :=
-  ⟨fun h => ⟨h⟩, fun h => h.isCompact_univ⟩
-
 @[compactness ., grind .]
 theorem isCompact_univ [h : CompactSpace X] : IsCompact (univ : Set X) :=
   h.isCompact_univ
 
-theorem exists_clusterPt_of_compactSpace [CompactSpace X] (f : Filter X) [NeBot f] :
-    ∃ x, ClusterPt x f := by
-  simpa using isCompact_univ (show f ≤ 𝓟 univ by simp)
-
 nonrec theorem Ultrafilter.le_nhds_lim [CompactSpace X] (F : Ultrafilter X) : ↑F ≤ 𝓝 F.lim :=
   have ⟨x, _, h⟩ := isCompact_univ.ultrafilter_le_nhds F (by simp)
   le_nhds_lim ⟨x, h⟩
-
-theorem CompactSpace.elim_nhds_subcover [CompactSpace X] (U : X → Set X) (hU : ∀ x, U x ∈ 𝓝 x) :
-    ∃ t : Finset X, ⋃ x ∈ t, U x = ⊤ :=
-  have ⟨t, _, s⟩ := IsCompact.elim_nhds_subcover isCompact_univ U fun x _ => hU x
-  ⟨t, top_unique s⟩
-
-theorem compactSpace_of_finite_subfamily_closed
-    (h : ∀ {ι : Type u} (t : ι → Set X), (∀ i, IsClosed (t i)) → ⋂ i, t i = ∅ →
-      ∃ u : Finset ι, ⋂ i ∈ u, t i = ∅) :
-    CompactSpace X where
-  isCompact_univ := isCompact_of_finite_subfamily_closed fun t => by simpa using h t
-
-/--
-Given a family of closed sets `t i` in a compact space, if they satisfy the Finite Intersection
-Property, then the intersection of all `t i` is nonempty.
--/
-lemma CompactSpace.iInter_nonempty {ι : Type v} [CompactSpace X] {t : ι → Set X}
-    (htc : ∀ i, IsClosed (t i))
-    (hst : ∀ s : Finset ι, (⋂ i ∈ s, t i).Nonempty) :
-    (⋂ i, t i).Nonempty := by
-  simpa using isCompact_univ.inter_iInter_nonempty t htc (by simpa using hst)
-
-omit [TopologicalSpace X] in
-/--
-The `CompactSpace` version of **Alexander's subbasis theorem**. If `X` is a topological space with a
-subbasis `S`, then `X` is compact if for any open cover of `X` all of whose elements belong to `S`,
-there is a finite subcover.
--/
-theorem compactSpace_generateFrom [T : TopologicalSpace X] {S : Set (Set X)}
-    (hTS : T = generateFrom S) (h : ∀ P ⊆ S, ⋃₀ P = univ → ∃ Q ⊆ P, Q.Finite ∧ ⋃₀ Q = univ) :
-    CompactSpace X :=
-  isCompact_univ_iff.mp <| isCompact_generateFrom hTS <| by simpa
-
-omit [TopologicalSpace X] in
-theorem compactSpace_generateFrom' [T : TopologicalSpace X] {S : Set (Set X)}
-    (hTS : T = generateFrom S)
-    (h : ∀ (ι : Type u) (U : ι → S),
-      ⋃ i, U i = (univ (α := X)) → ∃ J : Set ι, J.Finite ∧ ⋃ i ∈ J, U i = (univ (α := X))) :
-    CompactSpace X :=
-  isCompact_univ_iff.mp <| isCompact_generateFrom' hTS <| by simpa
 
 omit [TopologicalSpace X] in
 lemma compactSpace_generateFrom_of_compl_mem [T : TopologicalSpace X]
@@ -867,23 +841,6 @@ lemma compactSpace_generateFrom_of_compl_mem [T : TopologicalSpace X]
   · replace hP : Q ⊆ compl '' P → (compl '' Q).Finite → (⋂₀ Q).Nonempty := by
       simpa [← compl_involutive.image_eq_preimage_symm] using hP (compl '' Q)
     exact hP hQP (hQ.image _)
-
-theorem IsClosed.isCompact [CompactSpace X] (h : IsClosed s) : IsCompact s :=
-  isCompact_univ.of_isClosed_subset h (subset_univ _)
-
-/-- If a filter has a unique cluster point `y` in a compact topological space,
-then the filter is less than or equal to `𝓝 y`. -/
-lemma le_nhds_of_unique_clusterPt [CompactSpace X] {l : Filter X} {y : X}
-    (h : ∀ x, ClusterPt x l → x = y) : l ≤ 𝓝 y :=
-  isCompact_univ.le_nhds_of_unique_clusterPt univ_mem fun x _ ↦ h x
-
-/-- If `y` is a unique `MapClusterPt` for `f` along `l`
-and the codomain of `f` is a compact space,
-then `f` tends to `𝓝 y` along `l`. -/
-lemma tendsto_nhds_of_unique_mapClusterPt [CompactSpace X] {Y} {l : Filter Y} {y : X} {f : Y → X}
-    (h : ∀ x, MapClusterPt x l f → x = y) :
-    Tendsto f l (𝓝 y) :=
-  le_nhds_of_unique_clusterPt h
 
 lemma noncompact_univ (X : Type*) [TopologicalSpace X] [NoncompactSpace X] :
     ¬IsCompact (univ : Set X) :=
@@ -975,10 +932,6 @@ theorem disjoint_map_cocompact {g : X → Y} {f : Filter X} (hg : Continuous g)
     f ⊓ (comap g (cocompact Y))
     _ ≤ f ⊓ Filter.cocompact X := inf_le_inf_left f (Filter.comap_cocompact_le hg)
     _ = ⊥ := disjoint_iff.mp hf
-
-@[compactness .]
-theorem isCompact_range [CompactSpace X] {f : X → Y} (hf : Continuous f) : IsCompact (range f) := by
-  rw [← image_univ]; exact isCompact_univ.image hf
 
 lemma Function.Surjective.compactSpace {f : X → Y} (hf : Continuous f) [CompactSpace X]
     (hf' : f.Surjective) : CompactSpace Y where

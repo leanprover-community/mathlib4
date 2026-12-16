@@ -36,6 +36,12 @@ info: continuousAt_tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Topological
 /-! Default namespaces registered by `@[to_univ_ns]` in Mathlib. -/
 
 @[to_univ]
+theorem IsCompact.toUnivNsTest {s : Set X} (hs : IsCompact s) : IsCompact s := hs
+
+/-- info: CompactSpace.toUnivNsTest.{u_1} {X : Type u_1} [TopologicalSpace X] [CompactSpace X] : CompactSpace X -/
+#guard_msgs (whitespace := lax) in #check CompactSpace.toUnivNsTest
+
+@[to_univ]
 theorem ContinuousOn.toUnivNsTest {f : X → Y} {s : Set X} (hf : ContinuousOn f s) :
     ContinuousOn f s := hf
 
