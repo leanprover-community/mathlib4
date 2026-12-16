@@ -36,12 +36,27 @@ variable [HasZeroMorphisms C] {X Y Z : C}
     (a : cf.pt ⟶ cfg.pt) (b : cfg.pt ⟶ cg.pt)
 
 variable (cg cfg) in
+/-- If `f : X ⟶ Y`, `g : Y ⟶ Z` and `fg : X ⟶ Z` are morphisms in a
+category `C` with zero morphisms, that `cf`, `cg` and `cfg` are cokernel
+coforks for `f`, `g` and `fg` respectively, that `cf` is a colimit,
+and that `a : cf.pt ⟶ cfg.pt` and `b : cfg.pt ⟶ cg.pt` are morphisms
+satisfying suitable compatibilities, this is the short complex
+`cf.pt ⟶ cfg.pt ⟶ cg.pt`. It makes `cg.pt` the cokernel of `cf.pt ⟶ cfg.pt`
+when both `cg` and `cfg` are also colimits. Moreover, if the category `C`
+is abelian, `f ≫ g = fg` and `g` is a monomorphism, then it is
+a short exact short complex. -/
 @[expose, simps, implicit_reducible]
 def shortComplexOfComp (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
     (hb : cfg.π ≫ b = cg.π := by cat_disch) :
     ShortComplex C :=
   ShortComplex.mk a b (Cofork.IsColimit.hom_ext hcf (by simp [reassoc_of% ha, hb]))
 
+/-- If `f : X ⟶ Y`, `g : Y ⟶ Z` and `fg : X ⟶ Z` are morphisms in a
+category `C` with zero morphisms, that `cf`, `cg` and `cfg` are colimit
+cokernel coforks for `f`, `g` and `fg` respectively,
+and that `a : cf.pt ⟶ cfg.pt` and `b : cfg.pt ⟶ cg.pt` are morphisms
+satisfying suitable compatibilities, then `b` allows to identify `cg.pt`
+with the cokernel of `a : cf.pt ⟶ cfg.pt`. -/
 def shortComplexOfComp.isColimitCokernelCofork
     (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
     (hb : cfg.π ≫ b = cg.π := by cat_disch) :
@@ -103,8 +118,7 @@ lemma mono_shortComplexOfComp_f [Mono g]
 
 include hcg hcfg in
 lemma shortExact_shortComplexOfComp
-    [Mono g]
-    (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
+    [Mono g] (ha : cf.π ≫ a = g ≫ cfg.π := by cat_disch)
     (hb : cfg.π ≫ b = cg.π := by cat_disch)
     (fac : f ≫ g = fg := by cat_disch) :
     (shortComplexOfComp hcf cg cfg a b ha hb).ShortExact where
