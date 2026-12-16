@@ -414,4 +414,3 @@ and the subtype of bracelets of length `n`. -/
 end DihedralGroup
 
 end
-#lint
