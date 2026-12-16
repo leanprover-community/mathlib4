@@ -70,7 +70,7 @@ instance baseChange [FinitePresentation R A] : FinitePresentation B (B ⊗[R] A)
   refine ⟨n, g', ?_, Ideal.fg_ker_comp _ _ ?_ hfgg ?_⟩
   · simp_all [g, g']
   · change Ideal.FG (RingHom.ker (AlgEquiv.symm (MvPolynomial.algebraTensorAlgEquiv R B)).toRingHom)
-    simp only [AlgHom.ker_toRingHom_equiv]
+    simp only [RingHom.ker_toRingHom_equiv]
     exact Submodule.fg_bot
   · simpa using EquivLike.surjective _
 

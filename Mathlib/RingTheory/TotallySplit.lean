@@ -123,7 +123,7 @@ def algHomEquivPrimeSpectrum [IsFiniteSplit k R] : (R →ₐ[k] k) ≃ PrimeSpec
   right_inv p := by
     ext : 1
     dsimp
-    rw [← AlgHom.comap_ker, AlgEquiv.toRingHom_toAlgHom, AlgHom.ker_toRingHom_equiv,
+    rw [← AlgHom.comap_ker, AlgEquiv.toRingHom_toAlgHom, RingHom.ker_toRingHom_equiv,
       ← RingHom.ker_eq_comap_bot, Ideal.Quotient.mkₐ_ker]
 
 @[simp]

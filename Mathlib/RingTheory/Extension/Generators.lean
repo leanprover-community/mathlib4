@@ -643,7 +643,7 @@ lemma ker_ofAlgEquiv (P : Generators R S ι) {T : Type*} [CommRing T] [Algebra R
     (P.ofAlgEquiv e).ker = P.ker := by
   rw [ker_eq_ker_aeval_val, ofAlgEquiv_val, Function.comp_def, ← AlgEquiv.coe_toAlgHom,
     ← MvPolynomial.comp_aeval, ← AlgHom.comap_ker, AlgEquiv.toRingHom_toAlgHom,
-    AlgHom.ker_toRingHom_equiv, ← RingHom.ker_eq_comap_bot, ← ker_eq_ker_aeval_val]
+    RingHom.ker_toRingHom_equiv, ← RingHom.ker_eq_comap_bot, ← ker_eq_ker_aeval_val]
 
 lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     P.ker.map (Q.toComp P).toAlgHom.toRingHom =
