@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Projectivization.Basic
 
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dot Product and Cross Product on Projective Spaces
 

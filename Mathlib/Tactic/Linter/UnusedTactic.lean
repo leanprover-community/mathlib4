@@ -15,7 +15,7 @@ public import Batteries.Tactic.Unreachable
 /-!
 # The unused tactic linter
 
-The unused linter makes sure that every tactic call actually changes *something*.
+The unused linter makes sure that every tactic call actually changes _something_.
 
 The inner workings of the linter are as follows.
 
@@ -58,7 +58,7 @@ open Lean Elab Std Linter
 namespace Mathlib.Linter
 
 /--
-The unused tactic linter makes sure that every tactic call actually changes *something*.
+The unused tactic linter makes sure that every tactic call actually changes _something_.
 It has special support for tactics `<;>`, `try`, `all_goals` and `any_goals`.
 -/
 public register_option linter.unusedTactic : Bool := {

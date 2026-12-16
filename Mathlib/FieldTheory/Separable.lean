@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerBasis
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separable polynomials
 
@@ -355,7 +358,7 @@ theorem separable_or {f : F[X]} (hf : Irreducible f) :
 theorem exists_separable_of_irreducible {f : F[X]} (hf : Irreducible f) (hp : p ≠ 0) :
     ∃ (n : ℕ) (g : F[X]), g.Separable ∧ expand F (p ^ n) g = f := by
   replace hp : p.Prime := (CharP.char_is_prime_or_zero F p).resolve_right hp
-  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | _ N ih
+  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | ind N ih
   rcases separable_or p hf with (h | ⟨h1, g, hg, hgf⟩)
   · refine ⟨0, f, h, ?_⟩
     rw [pow_zero, expand_one]
@@ -541,7 +544,7 @@ variable (F L K : Type*) [CommRing F] [Ring K] [Algebra F K]
 
 variable {K} in
 /--
-An element `x` of an algebra `K` over a commutative ring `F` is said to be *separable*, if its
+An element `x` of an algebra `K` over a commutative ring `F` is said to be _separable_, if its
 minimal polynomial over `K` is separable. Note that the minimal polynomial of any element not
 integral over `F` is defined to be `0`, which is not a separable polynomial.
 -/

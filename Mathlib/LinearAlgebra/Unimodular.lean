@@ -9,12 +9,15 @@ public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unimodular elements and completion to a basis
 
-An element `v` of a module is *unimodular* if some linear functional takes the value `1` at `v`.
+An element `v` of a module is _unimodular_ if some linear functional takes the value `1` at `v`.
 For a free module this is equivalent to the coordinates of `v` in any basis generating the unit
-ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a *primitive* vector).
+ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primitive_ vector).
 
 ## Main definitions
 
@@ -33,7 +36,7 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a *primi
 
 ## References
 
-* [T. Y. Lam, *Serre's Problem on Projective Modules*][lam_2006].
+* {cite "lam_2006"}[T. Y. Lam, _Serre's Problem on Projective Modules_].
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace Module
 
 variable (R : Type*) [Semiring R] {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- An element `v` of an `R`-module is *unimodular* if some linear functional takes the value
+/-- An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
 `1` at `v`. -/
 def IsUnimodular (v : M) : Prop := ∃ f : M →ₗ[R] R, f v = 1
 

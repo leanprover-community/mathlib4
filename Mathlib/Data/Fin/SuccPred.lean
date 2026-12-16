@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Set.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Successors and predecessor operations of `Fin n`
 

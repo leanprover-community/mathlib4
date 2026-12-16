@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurable embeddings and equivalences
 
@@ -16,9 +19,9 @@ the equivalence are measurable functions.
 
 ## Main definitions
 
-* `MeasurableEmbedding`: a map `f : α → β` is called a *measurable embedding* if it is injective,
+* `MeasurableEmbedding`: a map `f : α → β` is called a _measurable embedding_ if it is injective,
   measurable, and sends measurable sets to measurable sets.
-* `MeasurableEquiv`: an equivalence `α ≃ β` is a *measurable equivalence* if its forward and inverse
+* `MeasurableEquiv`: an equivalence `α ≃ β` is a _measurable equivalence_ if its forward and inverse
   functions are measurable.
 
 We prove a multitude of elementary lemmas about these, and one more substantial theorem:
@@ -44,7 +47,7 @@ universe uι
 
 variable {α β γ δ δ' : Type*} {ι : Sort uι} {s t u : Set α}
 
-/-- A map `f : α → β` is called a *measurable embedding* if it is injective, measurable, and sends
+/-- A map `f : α → β` is called a _measurable embedding_ if it is injective, measurable, and sends
 measurable sets to measurable sets. The latter assumption can be replaced with “`f` has measurable
 inverse `g : Set.range f → α`”, see `MeasurableEmbedding.measurable_rangeSplitting`,
 `MeasurableEmbedding.of_measurable_inverse_range`, and
@@ -238,11 +241,11 @@ def symm (ab : α ≃ᵐ β) : β ≃ᵐ α where
 theorem coe_toEquiv_symm (e : α ≃ᵐ β) : (e.toEquiv.symm : β → α) = e.symm :=
   rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : α ≃ᵐ β) : α → β := h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : α ≃ᵐ β) : β → α := h.symm
 
 initialize_simps_projections MeasurableEquiv (toFun → apply, invFun → symm_apply)

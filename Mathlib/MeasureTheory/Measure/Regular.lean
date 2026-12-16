@@ -178,8 +178,8 @@ again the same statement).
 
 For non-Hausdorff spaces, one may argue whether the right condition for inner regularity is with
 respect to compact sets, or to compact closed sets. For instance,
-[Fremlin, *Measure Theory* (volume 4, 411J)][fremlin_vol4] considers measures which are inner
-regular with respect to compact closed sets (and calls them *tight*). However, since most of the
+[Fremlin, _Measure Theory_ (volume 4, 411J)][fremlin_vol4] considers measures which are inner
+regular with respect to compact closed sets (and calls them _tight_). However, since most of the
 literature uses mere compact sets, we have chosen to follow this convention. It doesn't make a
 difference in Hausdorff spaces, of course. In locally compact topological groups, the two
 conditions coincide, since if a compact set `k` is contained in a measurable set `u`, then the
@@ -206,7 +206,7 @@ namespace MeasureTheory
 
 namespace Measure
 
-/-- We say that a measure `μ` is *inner regular* with respect to predicates `p q : Set α → Prop`,
+/-- We say that a measure `μ` is _inner regular_ with respect to predicates `p q : Set α → Prop`,
 if for every `U` such that `q U` and `r < μ U`, there exists a subset `K ⊆ U` satisfying `p K`
 of measure greater than `r`.
 

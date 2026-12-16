@@ -9,6 +9,9 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sober
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Krull dimension of a topological space
 

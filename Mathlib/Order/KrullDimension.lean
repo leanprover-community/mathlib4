@@ -13,6 +13,9 @@ public import Mathlib.Order.RelSeries
 import Mathlib.Data.Nat.Cast.Order.Basic
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Krull dimension of a preordered set and height of an element
 
@@ -1191,7 +1194,7 @@ lemma krullDim_le_of_krullDim_preimage_le' (f : α → β) (h_mono : Monotone f)
 
 lemma krullDim_le_of_orderEmbedding (e : α ↪o β) : Order.krullDim α ≤ Order.krullDim β := by
   have (b : β) : Subsingleton (e ⁻¹' {b}) := Set.Subsingleton.coe_sort <|
-    Set.Subsingleton.preimage Set.subsingleton_singleton e.injective
+    Set.subsingleton_singleton.preimage e.injective
   simpa using Order.krullDim_le_of_krullDim_preimage_le' e e.monotone fun _ ↦
     Order.krullDim_nonpos_of_subsingleton
 

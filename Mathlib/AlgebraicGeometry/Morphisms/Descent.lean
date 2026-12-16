@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.AffineAnd
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalIso
 public import Mathlib.CategoryTheory.MorphismProperty.Descent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Descent of morphism properties
 

@@ -9,6 +9,9 @@ public import Mathlib.Topology.UniformSpace.Basic
 
 import Mathlib.Topology.Compactness.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compact sets in uniform spaces
 

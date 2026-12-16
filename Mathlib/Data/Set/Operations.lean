@@ -13,6 +13,9 @@ public import Mathlib.Tactic.CrossRefAttribute
 
 import Mathlib.Order.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic definitions about sets
 
@@ -329,6 +332,11 @@ abbrev RightInvOn (g : β → α) (f : α → β) (t : Set β) : Prop := LeftInv
 /-- `g` is an inverse to `f` viewed as a map from `s` to `t` -/
 def InvOn (g : β → α) (f : α → β) (s : Set α) (t : Set β) : Prop :=
   LeftInvOn g f s ∧ RightInvOn g f t
+
+theorem injOn_of_injective {f : α → β} (h : f.Injective) {s : Set α} : InjOn f s :=
+  fun _ _ _ _ hxy => h hxy
+
+alias _root_.Function.Injective.injOn := injOn_of_injective
 
 section image2
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Lie.Solvable
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nilpotent Lie algebras
 

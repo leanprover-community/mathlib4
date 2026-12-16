@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Sober
 public import Mathlib.Topology.Spectral.Prespectral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spectral spaces
 
@@ -21,7 +24,7 @@ subsets form an open basis. Prime spectra of commutative semirings are spectral 
 
 ## References
 
-See [stacks-project], tag 08YF for details.
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_], tag 08YF
 -/
 
 public section
@@ -34,7 +37,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 A topological space is spectral if it is T0, compact, sober, quasi-separated, and its compact open
 subsets form an open basis.
 -/
-@[stacks 08YG]
+@[stacks 08YG, pibase topology P000075]
 class SpectralSpace (X : Type*) [TopologicalSpace X] : Prop extends
   T0Space X, CompactSpace X, QuasiSober X, QuasiSeparatedSpace X, PrespectralSpace X
 

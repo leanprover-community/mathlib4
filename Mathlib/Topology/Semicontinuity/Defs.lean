@@ -9,16 +9,19 @@ public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semicontinuous maps
 
-A function `f` from a topological space `α` to an ordered space `β` is *lower semicontinuous* at a
+A function `f` from a topological space `α` to an ordered space `β` is _lower semicontinuous_ at a
 point `x` if, for any `y < f x`, for any `x'` close enough to `x`, one has `f x' > y`. In other
 words, `f` can jump up, but it cannot jump down.
 
-*Upper semicontinuous* functions are defined similarly. Upper and lower hemicontinuity (of
+_Upper semicontinuous_ functions are defined similarly. Upper and lower hemicontinuity (of
 functions `f : α → Set β`) are often defined in terms of sequential characterizations, but
-here we take an equivalent approach. `f : α → Set β` is *upper hemicontinuous* at `x` if for any
+here we take an equivalent approach. `f : α → Set β` is _upper hemicontinuous_ at `x` if for any
 neighborhood of `f x`, `f x'` is included in this neighborhood for all `x'` close enough to `x`.
 
 Of course, one can see a superficial similarity between upper semicontinuity and upper
@@ -56,8 +59,8 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Semi-continuity>
-* <https://en.wikipedia.org/wiki/Hemicontinuity>
+* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
+* {url}`https://en.wikipedia.org/wiki/Hemicontinuity`
 -/
 
 @[expose] public section
@@ -214,7 +217,7 @@ theorem Semicontinuous.inf {r' : α → β → Prop} (h : Semicontinuous r) (h' 
 theorem Semicontinuous.sup {r' : α → β → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
     Semicontinuous (r ⊔ r') := fun a ↦ (h a).sup (h' a)
 
-/-! #### Constants -/
+/-! ### Constants -/
 
 theorem SemicontinuousWithinAt.const {f : β → Prop} : SemicontinuousWithinAt (fun _x => f) s x :=
   fun _y hy => Filter.Eventually.of_forall fun _x => hy

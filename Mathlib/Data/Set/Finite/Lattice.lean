@@ -11,6 +11,9 @@ public import Mathlib.Data.Set.Lattice.Image
 
 import Mathlib.Data.Fintype.Option
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of unions and intersections
 

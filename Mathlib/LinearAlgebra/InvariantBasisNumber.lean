@@ -17,17 +17,17 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 Let `R` be a (not necessary commutative) ring.
 
 * `InvariantBasisNumber R` is a type class stating that `(Fin n → R) ≃ₗ[R] (Fin m → R)`
-  implies `n = m`, a property known as the *invariant basis number property.*
+  implies `n = m`, a property known as the _invariant basis number property._
 
   This assumption implies that there is a well-defined notion of the rank
   of a finitely generated free (left) `R`-module.
 
 It is also useful to consider the following stronger conditions:
 
-- The *rank condition*, witnessed by the type class `RankCondition R`, states that
+- The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
 
-- The *strong rank condition*, witnessed by the type class `StrongRankCondition R`, states
+- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
 
@@ -86,11 +86,11 @@ variants) should be formalized.
 
 * https://en.wikipedia.org/wiki/Invariant_basis_number
 * https://mathoverflow.net/a/2574/
-* [Lam, T. Y. *Lectures on Modules and Rings*][lam_1999]
-* [Orzech, Morris. *Onto endomorphisms are isomorphisms*][orzech1971]
-* [Djoković, D. Ž. *Epimorphisms of modules which must be isomorphisms*][djokovic1973]
+* [Lam, T. Y. _Lectures on Modules and Rings_][lam_1999]
+* [Orzech, Morris. _Onto endomorphisms are isomorphisms_][orzech1971]
+* [Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_][djokovic1973]
 * [Ribenboim, Paulo.
-  *Épimorphismes de modules qui sont nécessairement des isomorphismes*][ribenboim1971]
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_][ribenboim1971]
 
 ## Tags
 

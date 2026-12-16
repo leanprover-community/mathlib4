@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
 import Mathlib.RingTheory.LocalRing.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximate roots and polynomials in a normed field
 
@@ -29,7 +32,7 @@ In this file, we prove several approximation lemmas on a normed field.
 ## TODO
 
 Use the fact that `f.discr` is polynomial of the coefficients of `f` to show that
-every polynomial `f` can be approximated by a *separable* polynomial. This result can be used
+every polynomial `f` can be approximated by a _separable_ polynomial. This result can be used
 to show that the completion a separably closed field is algebraically closed, upgrading the
 current theorem `IsAlgClosed.of_denseRange`.
 

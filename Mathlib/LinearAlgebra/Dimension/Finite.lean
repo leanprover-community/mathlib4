@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conditions for rank to be finite
 
@@ -165,7 +168,7 @@ variable [StrongRankCondition R]
 theorem cardinalMk_le_finrank [Module.Finite R M]
     {ι : Type w} {b : ι → M} (h : LinearIndependent R b) : #ι ≤ finrank R M := by
   rw [← lift_le.{max v w}]
-  simpa only [← finrank_eq_rank, lift_natCast, lift_le_nat_iff] using h.cardinal_lift_le_rank
+  simpa [← finrank_eq_rank] using h.cardinal_lift_le_rank
 
 theorem fintype_card_le_finrank [Module.Finite R M]
     {ι : Type*} [Fintype ι] {b : ι → M} (h : LinearIndependent R b) :
@@ -555,7 +558,7 @@ variable {ι : Type*}
     simp only [or_iff_not_imp_left, not_subsingleton_iff_nontrivial, not_isEmpty_iff]
     rintro h ⟨i⟩ _
     obtain ⟨s, hs⟩ := id h
-    exact ⟨.of_surjective (Finsupp.lapply (R := R) (M := M) i) (Finsupp.apply_surjective i),
+    exact ⟨.of_surjective (FunLike.evalLinearMap R (ι →₀ M) i) (Finsupp.apply_surjective i),
        finite_of_span_finite_eq_top_finsupp s.finite_toSet hs⟩
   mpr
   | .inl _ => inferInstance

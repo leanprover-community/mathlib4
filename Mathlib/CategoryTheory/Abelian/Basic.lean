@@ -77,8 +77,8 @@ convention:
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
-* [P. Aluffi, *Algebra: Chapter 0*][aluffi2016]
+* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
+* [P. Aluffi, _Algebra: Chapter 0_][aluffi2016]
 -/
 
 @[expose] public section

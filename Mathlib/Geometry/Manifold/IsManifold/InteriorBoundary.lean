@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.LocallyConvex.Separation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interior and boundary of a manifold
 

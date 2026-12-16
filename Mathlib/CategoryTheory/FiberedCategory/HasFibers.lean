@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fibers of functors
 
@@ -69,7 +72,7 @@ class HasFibers (p : 𝒳 ⥤ 𝒮) where
   category (S : 𝒮) : Category.{v₃} (Fib S) := by infer_instance
   /-- The functor `ι : Fib S ⥤ 𝒳`. -/
   ι (S : 𝒮) : Fib S ⥤ 𝒳
-  /-- The composition with the functor `p` is *equal* to the constant functor mapping to `S`. -/
+  /-- The composition with the functor `p` is _equal_ to the constant functor mapping to `S`. -/
   comp_const (S : 𝒮) : ι S ⋙ p = (const (Fib S)).obj S
   /-- The induced functor from `Fib S` to the fiber of `𝒳 ⥤ 𝒮` over `S` is an equivalence. -/
   equiv (S : 𝒮) : Functor.IsEquivalence (inducedFunctor (comp_const S)) := by infer_instance

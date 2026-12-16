@@ -28,7 +28,7 @@ an epimorphism after sheafification.
 
 ## References
 
-The terminology is from [M. Kashiwara, P. Schapira, *Categories and Sheaves*, 16.1][Kashiwara2006].
+The terminology is from [M. Kashiwara, P. Schapira, _Categories and Sheaves_, 16.1][Kashiwara2006].
 -/
 
 @[expose] public section

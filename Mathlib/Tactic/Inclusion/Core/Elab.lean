@@ -319,7 +319,7 @@ def collectInclusionArgs (argStxs : Array Syntax) : TacticM InclusionConfig := d
   return { paramSettings, families }
 
 /-- `inclusion [fam₁, fam₂, ...]` is a low-level tactic for proving the main goal by reasoning
-about the set inclusion operator `∈` using the *inclusion families* `fam₁`, `fam₂`, ...
+about the set inclusion operator `∈` using the _inclusion families_ `fam₁`, `fam₂`, ...
 The goal `⊢ P` is first transformed into `⊢ P ∈ {True}` and then each family defines forward-
 and backward reasoning rules to replace the goal with a form suitable for checking by computation
 in the kernel, in other words, something that can be solved `by decide`.

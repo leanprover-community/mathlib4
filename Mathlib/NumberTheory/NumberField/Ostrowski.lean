@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski's Theorem for number fields
 
@@ -35,7 +38,7 @@ Archimedean case.
 
 ## References
 
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
 
 ## Tags
 
@@ -51,15 +54,6 @@ section Nonarchimedean
 
 Every nontrivial non-archimedean absolute value on `K` is equivalent to a `v`-adic absolute value
 for some `v : HeightOneSpectrum (𝓞 K)`. -/
-
-open Finset Polynomial in
-/-- An element that is integral over a ring whose image lies in the closed unit ball of a
-non-archimedean absolute value lies in the closed unit ball as well. -/
-@[deprecated IsPowMul.map_le_one_of_isIntegral +typeChanged (since := "2026-12-10")]
-lemma IsNonarchimedean.apply_le_one_of_isIntegral {R K : Type*} [CommRing R] [CommRing K]
-    [Nontrivial K] [Algebra R K] {f : AbsoluteValue K ℝ} (_ : IsNonarchimedean f)
-    (hR : ∀ r, f (algebraMap R K r) ≤ 1) {x : K} (hx : IsIntegral R x) : f x ≤ 1 :=
-  (IsPowMul.ofHom f).map_le_one_of_isIntegral hR hx
 
 variable {K : Type*} [Field K]
 variable {f : AbsoluteValue K ℝ} (hfna : IsNonarchimedean f) (hf_nontriv : f.IsNontrivial)

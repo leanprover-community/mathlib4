@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.NhdsKer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Alexandrov-discrete topological spaces
 
@@ -32,7 +35,7 @@ open Filter Set TopologicalSpace Topology
 
 /-- A topological space is **Alexandrov-discrete** or **finitely generated** if the intersection of
 a family of open sets is open. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000090]
 class AlexandrovDiscrete (α : Type*) [TopologicalSpace α] : Prop where
   /-- The intersection of a family of open sets is an open set. Use `isOpen_sInter` in the root
   namespace instead. -/

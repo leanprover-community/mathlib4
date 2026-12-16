@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Covering.DensityTheorem
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Liminf, limsup, and uniformly locally doubling measures.
 
@@ -19,7 +22,7 @@ carrying a uniformly locally doubling measure.
   of a metric space is unchanged almost everywhere for a uniformly locally doubling measure if the
   sequence of distances is multiplied by a positive scale factor. This is a generalisation of a
   result of Cassels, appearing as Lemma 9 on page 217 of
-  [J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*][cassels1950].
+  {cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 * `blimsup_thickening_mul_ae_eq`: a variant of `blimsup_cthickening_mul_ae_eq` for thickenings
   rather than closed thickenings.
 -/
@@ -183,7 +186,7 @@ such that `rᵢ → 0`, the set of points which belong to infinitely many of the
 the `rᵢ` are all scaled by a positive constant.
 
 This lemma is a generalisation of Lemma 9 appearing on page 217 of
-[J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*][cassels1950].
+{cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 
 See also `blimsup_thickening_mul_ae_eq`.
 
@@ -255,7 +258,7 @@ such that `rᵢ → 0`, the set of points which belong to infinitely many of the
 the `rᵢ` are all scaled by a positive constant.
 
 This lemma is a generalisation of Lemma 9 appearing on page 217 of
-[J.W.S. Cassels, *Some metrical theorems in Diophantine approximation. I*][cassels1950].
+{cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 
 See also `blimsup_cthickening_mul_ae_eq`.
 
