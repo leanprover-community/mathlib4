@@ -12,7 +12,6 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Normed.Module.Dual
 
 /-!
-
 # Bipolar Theorem
 
 ## Main statements
