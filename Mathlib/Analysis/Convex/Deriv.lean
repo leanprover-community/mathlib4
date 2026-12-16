@@ -699,11 +699,11 @@ lemma isMinOn_of_leftDeriv_nonpos_of_rightDeriv_nonneg (hf : ConvexOn ℝ S f) (
     (hf_ld : derivWithin f (Iio x) x ≤ 0) (hf_rd : 0 ≤ derivWithin f (Ioi x) x) :
     IsMinOn f S x := isMinOn_iff.2 fun y hy ↦ by
   obtain hxy | rfl | hyx := lt_trichotomy x y
-  · exact (slope_nonneg_iff_of_le hxy.le).1 <|
-      hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
+  · grw [← slope_nonneg_iff_of_le hxy.le, hf_rd]
+    exact rightDeriv_le_slope_of_mem_interior hf hx hy hxy
   · rfl
-  · exact (slope_nonpos_iff_of_le hyx.le).1 <|
-      (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
+  · grw [← slope_nonpos_iff_of_le hyx.le, (slope_le_leftDeriv_of_mem_interior hf hy hx hyx) ]
+    exact hf_ld
 
 lemma isMinOn_of_rightDeriv_eq_zero (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_rd : derivWithin f (Ioi x) x = 0) :
