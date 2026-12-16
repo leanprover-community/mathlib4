@@ -40,7 +40,10 @@ for an `Algebra` structure on the types, thereby allowing this to pertain to non
 as well.
 In certain contexts where the `Algebra` structure is avaiable it is easier to define an `AlgEquiv`
 by providing the `AlgHom.commutes'` field. For this reason a convenience constructor
-`AlgEquiv.ofCommutes` is provided to the user. -/
+`AlgEquiv.ofCommutes` is provided to the user.
+
+To obtain a `RingHom` out of an `AlgEquiv` `e`, the `simp` normal form is
+`e.toRingEquiv.toRingHom`. -/
 structure AlgEquiv (R : Type u) (A : Type v) (B : Type w) [Add A] [Add B]
     [Mul A] [Mul B] [SMul R A] [SMul R B]
     extends A ≃ B, A ≃+ B, A ≃* B, A ≃+* B where
