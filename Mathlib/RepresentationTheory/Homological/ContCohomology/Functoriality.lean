@@ -71,7 +71,7 @@ lemma resolutionMap_comp_d (f : X ⟶ X') (i : ℕ) :
   | succ i ih =>
     rw [d_succ, d_succ, resolutionMap_succ f (i + 1), Preadditive.comp_sub, Preadditive.sub_comp]
     congr 1
-    rw [resolutionMap_succ f i, ←map_comp, ←map_comp, ih]
+    rw [resolutionMap_succ f i, ← map_comp, ← map_comp, ih]
 
 lemma resolutionMap_id (i : ℕ) : resolutionMap (𝟙 X) i = 𝟙 (resolutionX X i) := by
   induction i with
