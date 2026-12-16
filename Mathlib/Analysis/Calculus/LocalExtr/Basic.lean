@@ -27,10 +27,8 @@ and `fderiv`/`deriv` instead of `HasFDerivAt`/`HasDerivAt`.
 * `IsLocalMaxOn.hasFDerivWithinAt_nonpos` : `f' y ≤ 0` whenever `a` is a local maximum
   of `f` on `s`, `f` has derivative `f'` at `a` within `s`, and `y` belongs to the positive tangent
   cone of `s` at `a`.
-
 * `IsLocalMaxOn.hasFDerivWithinAt_eq_zero` : In the settings of the previous theorem, if both
   `y` and `-y` belong to the positive tangent cone, then `f' y = 0`.
-
 * `IsLocalMax.hasFDerivAt_eq_zero` :
   [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points)),
   the derivative of a differentiable function at a local extremum point equals zero.
@@ -56,7 +54,6 @@ local extremum, tangent cone, Fermat's Theorem
 -/
 
 public section
-
 
 universe u v
 
@@ -173,7 +170,7 @@ theorem IsLocalMinOn.fderivWithin_eq_zero (h : IsLocalMinOn f s a)
 /-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.hasFDerivAt_eq_zero (h : IsLocalMin f a) (hf : HasFDerivAt f f' a) : f' = 0 := by
   ext y
-  apply (h.on univ).hasFDerivWithinAt_eq_zero hf.hasFDerivWithinAt <;>
+  apply (h.isLocalMinOn univ).hasFDerivWithinAt_eq_zero hf.hasFDerivWithinAt <;>
       rw [posTangentConeAt_univ] <;>
     apply mem_univ
 
@@ -235,7 +232,7 @@ lemma one_mem_posTangentConeAt_iff_frequently :
 
 /-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.hasDerivAt_eq_zero (h : IsLocalMin f a) (hf : HasDerivAt f f' a) : f' = 0 := by
-  simpa using DFunLike.congr_fun (h.hasFDerivAt_eq_zero (hasDerivAt_iff_hasFDerivAt.1 hf)) 1
+  simpa using congr($(h.hasFDerivAt_eq_zero (hasDerivAt_iff_hasFDerivAt.1 hf)) 1)
 
 /-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.deriv_eq_zero (h : IsLocalMin f a) : deriv f a = 0 := by

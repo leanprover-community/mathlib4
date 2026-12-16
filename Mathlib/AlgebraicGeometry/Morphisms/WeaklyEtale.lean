@@ -7,8 +7,12 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
-/-!
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Weakly étale morphisms
 
 A morphism of schemes is weakly étale if it is flat and its diagonal is flat. As
@@ -17,14 +21,13 @@ morphism of finite presentation is étale.
 
 ## Main definitions
 
-- `AlgebraicGeometry.WeaklyEtale`: The class of weakly étale morphisms.
+* `AlgebraicGeometry.WeaklyEtale`: The class of weakly étale morphisms.
 
-## TODOs
+## TODO
 
-- When weakly étale ring homomorphisms are in mathlib, show
+* When weakly étale ring homomorphisms are in mathlib, show
   `HasRingHomProperty WeaklyEtale RingHom.WeaklyEtale` (@chrisflav).
-- Deduce from this that weakly étale morphisms of finite presentation are étale (@chrisflav).
-
+* Deduce from this that weakly étale morphisms of finite presentation are étale (@chrisflav).
 -/
 
 public section
@@ -37,7 +40,7 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable {W X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
 
 /-- A morphism is weakly étale if it is flat and the diagonal map is flat. -/
 @[mk_iff, stacks 094P]

@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.Conductor
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.IsAdjoinRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kummer-Dedekind theorem
 
 This file proves the Kummer-Dedekind theorem on the splitting of prime ideals in an extension of
 the ring of integers. This states the following: assume we are given
-  - A prime ideal `I` of Dedekind domain `R`
-  - An `R`-algebra `S` that is a Dedekind Domain
-  - An `α : S` that is integral over `R` with minimal polynomial `f`
+  * A prime ideal `I` of Dedekind domain `R`
+  * An `R`-algebra `S` that is a Dedekind Domain
+  * An `α : S` that is integral over `R` with minimal polynomial `f`
 
 If the conductor `𝓒` of `x` is such that `𝓒 ∩ R` is coprime to `I` then the prime
 factorisations of `I * S` and `f mod I` have the same shape, i.e. they have the same number of
@@ -49,7 +52,7 @@ with a formula).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -58,10 +61,9 @@ kummer, dedekind, kummer dedekind, dedekind-kummer, dedekind kummer
 
 @[expose] public section
 
-
 variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {x : S} {I : Ideal R}
 
-open Ideal Polynomial DoubleQuot UniqueFactorizationMonoid Algebra RingHom
+open Ideal Polynomial UniqueFactorizationMonoid Algebra RingHom
 
 namespace KummerDedekind
 
@@ -129,7 +131,6 @@ theorem emultiplicity_factors_map_eq_emultiplicity
     Ideal.emultiplicity_normalizedFactorsEquivSpanNormalizedFactors_symm_eq_emultiplicity,
     IsDedekindDomain.normalizedFactorsEquivOfQuotEquiv_emultiplicity_eq_emultiplicity]
 
-set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
 /-- The **Kummer-Dedekind Theorem**. -/
 theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : IsMaximal I)
@@ -166,7 +167,7 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
         ((normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx').symm f :
           Ideal S),
       Multiset.count_attach]
-    · exact Subtype.coe_injective.comp (Equiv.injective _)
+    exact Subtype.coe_injective.comp (Equiv.injective _)
   · exact (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).prop
   · exact irreducible_of_normalized_factor _
         (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).prop
@@ -175,7 +176,6 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
   · rwa [← bot_eq_zero, Ne,
       map_eq_bot_iff_of_injective (FaithfulSMul.algebraMap_injective R S)]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem Ideal.irreducible_map_of_irreducible_minpoly (hI : IsMaximal I) (hI' : I ≠ ⊥)
     (hx : (conductor R x).comap (algebraMap R S) ⊔ I = ⊤) (hx' : IsIntegral R x)
     (hf : Irreducible (Polynomial.map (Ideal.Quotient.mk I) (minpoly R x))) :

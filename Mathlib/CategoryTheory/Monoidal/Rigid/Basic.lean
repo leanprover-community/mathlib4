@@ -5,9 +5,13 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
-public import Mathlib.Tactic.ApplyFun
+public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+
+import Mathlib.Tactic.ApplyFun
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Rigid (autonomous) monoidal categories
@@ -33,7 +37,7 @@ exact pairings and duals.
 * `Xᘁ` and `ᘁX` denote the right and left dual of an object, as well as the adjoint
   mate of a morphism.
 
-## Future work
+## TODO
 
 * Show that `X ⊗ Y` and `Yᘁ ⊗ Xᘁ` form an exact pairing.
 * Show that the left adjoint mate of the right adjoint mate of a morphism is the morphism itself.
@@ -51,16 +55,14 @@ and `ExactPairing X Y` is in bijection with adjunctions compatible with this rig
 
 ## References
 
-* <https://ncatlab.org/nlab/show/rigid+monoidal+category>
+* {url}`https://ncatlab.org/nlab/show/rigid+monoidal+category`
 
 ## Tags
 
 rigid category, monoidal category
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory MonoidalCategory
 
@@ -75,13 +77,17 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 /-- An exact pairing is a pair of objects `X Y : C` which admit
   a coevaluation and evaluation morphism which fulfill two triangle equalities. -/
 class ExactPairing (X Y : C) where
-  /-- Coevaluation of an exact pairing.
+  /--
+  Coevaluation of an exact pairing.
 
-  Do not use directly. Use `ExactPairing.coevaluation` instead. -/
+  Do not use directly. Use `ExactPairing.coevaluation` instead.
+  -/
   coevaluation' : 𝟙_ C ⟶ X ⊗ Y
-  /-- Evaluation of an exact pairing.
+  /--
+  Evaluation of an exact pairing.
 
-  Do not use directly. Use `ExactPairing.evaluation` instead. -/
+  Do not use directly. Use `ExactPairing.evaluation` instead.
+  -/
   evaluation' : Y ⊗ X ⟶ 𝟙_ C
   coevaluation_evaluation' :
     Y ◁ coevaluation' ≫ (α_ _ _ _).inv ≫ evaluation' ▷ Y = (ρ_ Y).hom ≫ (λ_ Y).inv := by
@@ -118,11 +124,11 @@ lemma evaluation_coevaluation :
 
 lemma coevaluation_evaluation'' :
     Y ◁ η_ X Y ⊗≫ ε_ X Y ▷ Y = ⊗𝟙.hom := by
-  convert! coevaluation_evaluation X Y <;> simp [monoidalComp]
+  convert coevaluation_evaluation X Y <;> simp [monoidalComp]
 
 lemma evaluation_coevaluation'' :
     η_ X Y ▷ X ⊗≫ X ◁ ε_ X Y = ⊗𝟙.hom := by
-  convert! evaluation_coevaluation X Y <;> simp [monoidalComp]
+  convert evaluation_coevaluation X Y <;> simp [monoidalComp]
 
 end ExactPairing
 
@@ -249,9 +255,9 @@ attribute [instance_reducible, instance] HasLeftDual.exact
 
 open ExactPairing HasRightDual HasLeftDual MonoidalCategory
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/4596
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/4596`
 The overlapping notation for `leftDual` and `leftAdjointMate` become more problematic in
-after https://github.com/leanprover/lean4/pull/4596, and we sometimes have to disambiguate with
+after {url}`https://github.com/leanprover/lean4/pull/4596`, and we sometimes have to disambiguate with
 e.g. `(ᘁX : C)` where previously just `ᘁX` was enough. -/
 
 @[inherit_doc] prefix:1024 "ᘁ" => leftDual
@@ -374,7 +380,8 @@ theorem comp_leftAdjointMate {X Y Z : C} [HasLeftDual X] [HasLeftDual Y] [HasLef
     _ = η_ (ᘁX) X ≫ (ᘁX) ◁ f ≫ (ᘁX) ◁ g := by
       rw [coevaluation_evaluation'']; monoidal
 
-/-- Given an exact pairing on `Y Y'`,
+/--
+Given an exact pairing on `Y Y'`,
 we get a bijection on hom-sets `(Y' ⊗ X ⟶ Z) ≃ (X ⟶ Y ⊗ Z)`
 by "pulling the string on the left" up or down.
 
@@ -427,26 +434,22 @@ def tensorRightHomEquiv (X Y Y' Z : C) [ExactPairing Y Y'] : (X ⊗ Y ⟶ Z) ≃
       _ = f := by
         rw [coevaluation_evaluation'']; monoidal
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem tensorLeftHomEquiv_naturality {X Y Y' Z Z' : C} [ExactPairing Y Y'] (f : Y' ⊗ X ⟶ Z)
     (g : Z ⟶ Z') :
     (tensorLeftHomEquiv X Y Y' Z') (f ≫ g) = (tensorLeftHomEquiv X Y Y' Z) f ≫ Y ◁ g := by
   simp [tensorLeftHomEquiv]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem tensorLeftHomEquiv_symm_naturality {X X' Y Y' Z : C} [ExactPairing Y Y'] (f : X ⟶ X')
     (g : X' ⟶ Y ⊗ Z) :
     (tensorLeftHomEquiv X Y Y' Z).symm (f ≫ g) =
       _ ◁ f ≫ (tensorLeftHomEquiv X' Y Y' Z).symm g := by
   simp [tensorLeftHomEquiv]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem tensorRightHomEquiv_naturality {X Y Y' Z Z' : C} [ExactPairing Y Y'] (f : X ⊗ Y ⟶ Z)
     (g : Z ⟶ Z') :
     (tensorRightHomEquiv X Y Y' Z') (f ≫ g) = (tensorRightHomEquiv X Y Y' Z) f ≫ g ▷ Y' := by
   simp [tensorRightHomEquiv]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem tensorRightHomEquiv_symm_naturality {X X' Y Y' Z : C} [ExactPairing Y Y'] (f : X ⟶ X')
     (g : X' ⟶ Z ⊗ Y') :
     (tensorRightHomEquiv X Y Y' Z).symm (f ≫ g) =
@@ -487,7 +490,6 @@ def closedOfHasLeftDual (Y : C) [HasLeftDual Y] : Closed Y where
   rightAdj := tensorLeft (ᘁY)
   adj := tensorLeftAdjunction (ᘁY) Y
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `tensorLeftHomEquiv` commutes with tensoring on the right -/
 theorem tensorLeftHomEquiv_tensor {X X' Y Y' Z Z' : C} [ExactPairing Y Y'] (f : X ⟶ Y ⊗ Z)
     (g : X' ⟶ Z') :
@@ -495,7 +497,6 @@ theorem tensorLeftHomEquiv_tensor {X X' Y Y' Z Z' : C} [ExactPairing Y Y'] (f : 
       (α_ _ _ _).inv ≫ ((tensorLeftHomEquiv X Y Y' Z).symm f ⊗ₘ g) := by
   simp [tensorLeftHomEquiv, tensorHom_def']
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `tensorRightHomEquiv` commutes with tensoring on the left -/
 theorem tensorRightHomEquiv_tensor {X X' Y Y' Z Z' : C} [ExactPairing Y Y'] (f : X ⟶ Z ⊗ Y')
     (g : X' ⟶ Z') :
@@ -503,7 +504,6 @@ theorem tensorRightHomEquiv_tensor {X X' Y Y' Z Z' : C} [ExactPairing Y Y'] (f :
       (α_ _ _ _).hom ≫ (g ⊗ₘ (tensorRightHomEquiv X Y Y' Z).symm f) := by
   simp [tensorRightHomEquiv, tensorHom_def]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft {Y Y' Z : C} [ExactPairing Y Y']
     (f : Y' ⟶ Z) : (tensorLeftHomEquiv _ _ _ _).symm (η_ _ _ ≫ Y ◁ f) = (ρ_ _).hom ≫ f := by
@@ -514,7 +514,6 @@ theorem tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft {Y Y' Z : C} [Exac
       rw [whisker_exchange]; monoidal
     _ = _ := by rw [coevaluation_evaluation'']; monoidal
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorLeftHomEquiv_symm_coevaluation_comp_whiskerRight {X Y : C} [HasRightDual X]
     [HasRightDual Y] (f : X ⟶ Y) :
@@ -522,7 +521,6 @@ theorem tensorLeftHomEquiv_symm_coevaluation_comp_whiskerRight {X Y : C} [HasRig
   dsimp [tensorLeftHomEquiv, rightAdjointMate]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorRightHomEquiv_symm_coevaluation_comp_whiskerLeft {X Y : C} [HasLeftDual X]
     [HasLeftDual Y] (f : X ⟶ Y) :
@@ -530,7 +528,6 @@ theorem tensorRightHomEquiv_symm_coevaluation_comp_whiskerLeft {X Y : C} [HasLef
   dsimp [tensorRightHomEquiv, leftAdjointMate]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorRightHomEquiv_symm_coevaluation_comp_whiskerRight {Y Y' Z : C} [ExactPairing Y Y']
     (f : Y ⟶ Z) : (tensorRightHomEquiv _ Y _ _).symm (η_ Y Y' ≫ f ▷ Y') = (λ_ _).hom ≫ f :=
@@ -542,7 +539,6 @@ theorem tensorRightHomEquiv_symm_coevaluation_comp_whiskerRight {Y Y' Z : C} [Ex
     _ = _ := by
       rw [evaluation_coevaluation'']; monoidal
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorLeftHomEquiv_whiskerLeft_comp_evaluation {Y Z : C} [HasLeftDual Z] (f : Y ⟶ ᘁZ) :
     (tensorLeftHomEquiv _ _ _ _) (Z ◁ f ≫ ε_ _ _) = f ≫ (ρ_ _).inv :=
@@ -566,7 +562,6 @@ theorem tensorRightHomEquiv_whiskerLeft_comp_evaluation {X Y : C} [HasRightDual 
   dsimp [tensorRightHomEquiv, rightAdjointMate]
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 theorem tensorRightHomEquiv_whiskerRight_comp_evaluation {X Y : C} [HasRightDual X] (f : Y ⟶ Xᘁ) :
     (tensorRightHomEquiv _ _ _ _) (f ▷ X ≫ ε_ X (Xᘁ)) = f ≫ (λ_ _).inv :=

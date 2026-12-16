@@ -5,16 +5,17 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.Archimedean.Defs
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Order.Directed
+public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.Order.Group.Basic
 import Mathlib.Algebra.Order.Monoid.Units
 import Mathlib.Algebra.Order.Ring.Pow
-import Mathlib.Data.Int.LeastGreatest
+import Mathlib.Order.Int.LeastGreatest
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Archimedean groups and fields
@@ -54,7 +55,7 @@ instance OrderDual.instMulArchimedean [CommGroup G] [PartialOrder G] [IsOrderedM
     MulArchimedean Gᵒᵈ :=
   ⟨fun x y hy =>
     have hy : (ofDual y) < 1 := hy
-    let ⟨n, hn⟩ := MulArchimedean.arch (ofDual x)⁻¹ (one_lt_inv'.2 hy)
+    let ⟨n, hn⟩ := MulArchimedean.arch (ofDual x)⁻¹ (one_lt_inv.2 hy)
     ⟨n, by rwa [inv_pow, inv_le_inv_iff] at hn⟩⟩
 
 instance Additive.instArchimedean [CommGroup G] [PartialOrder G] [MulArchimedean G] :
@@ -77,7 +78,7 @@ theorem existsUnique_zpow_near_of_one_lt {a : G} (ha : 1 < a) (g : G) :
     ∃! k : ℤ, a ^ k ≤ g ∧ g < a ^ (k + 1) := by
   let s : Set ℤ := { n : ℤ | a ^ n ≤ g }
   obtain ⟨k, hk : g⁻¹ ≤ a ^ k⟩ := MulArchimedean.arch g⁻¹ ha
-  have h_ne : s.Nonempty := ⟨-k, by simpa [s] using inv_le_inv' hk⟩
+  have h_ne : s.Nonempty := ⟨-k, by simpa [s] using inv_le_inv hk⟩
   obtain ⟨k, hk⟩ := MulArchimedean.arch g ha
   have h_bdd : ∀ n ∈ s, n ≤ (k : ℤ) := by
     intro n hn
@@ -460,14 +461,14 @@ instance : Archimedean ℤ :=
 
 instance Nonneg.instArchimedean [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
     [Archimedean M] :
-    Archimedean { x : M // 0 ≤ x } :=
+    Archimedean (Nonneg M) :=
   ⟨fun x y hy =>
     let ⟨n, hr⟩ := Archimedean.arch (x : M) (hy : (0 : M) < y)
     ⟨n, mod_cast hr⟩⟩
 
 instance Nonneg.instMulArchimedean [CommSemiring R] [PartialOrder R] [IsStrictOrderedRing R]
     [Archimedean R] [ExistsAddOfLE R] :
-    MulArchimedean { x : R // 0 ≤ x } :=
+    MulArchimedean (Nonneg R) :=
   ⟨fun x _ hy ↦ (pow_unbounded_of_one_lt x hy).imp fun _ h ↦ h.le⟩
 
 instance : Archimedean NNRat := Nonneg.instArchimedean

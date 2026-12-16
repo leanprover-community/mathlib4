@@ -6,16 +6,18 @@ Authors: Apurva Nakade, Yaël Dillies
 module
 
 public import Mathlib.Analysis.Convex.Cone.Closure
-public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper cones
 
-We define a *proper cone* as a closed, pointed cone. Proper cones are used in defining conic
+We define a _proper cone_ as a closed, pointed cone. Proper cones are used in defining conic
 programs which generalize linear programs. A linear program is a conic program for the positive
 cone. We then prove Farkas' lemma for conic programs following the proof in the reference below.
 Farkas' lemma is equivalent to strong duality. So, once we have the definitions of conic and
@@ -31,28 +33,28 @@ assuming `𝕜` is a dense topological field.
 ## TODO
 
 The next steps are:
-- Add `ConvexConeClass` that extends `SetLike` and replace the below instance
-- Define primal and dual cone programs and prove weak duality.
-- Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
-- Define linear programs and prove LP duality as a special case of cone duality.
-- Find a better reference (textbook instead of lecture notes).
+
+* Add `ConvexConeClass` that extends `SetLike` and replace the below instance
+* Define primal and dual cone programs and prove weak duality.
+* Prove regular and strong duality for cone programs using Farkas' lemma (see reference).
+* Define linear programs and prove LP duality as a special case of cone duality.
+* Find a better reference (textbook instead of lecture notes).
 
 ## References
 
-- [B. Gartner and J. Matousek, Cone Programming][gartnerMatousek]
-
+- {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
 -/
 
 @[expose] public section
 
-open ContinuousLinearMap Filter Function Set
+open ContinuousLinearMap Function Set
 
 variable {𝕜 R E F G : Type*} [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [TopologicalSpace E] [Module R E]
 variable [AddCommMonoid F] [TopologicalSpace F] [Module R F]
 variable [AddCommMonoid G] [TopologicalSpace G] [Module R G]
 
-local notation "R≥0" => {r : R // 0 ≤ r}
+local notation "R≥0" => Nonneg R
 
 variable (R E) in
 /-- A proper cone is a pointed cone `C` that is closed. Proper cones have the nice property that
@@ -64,9 +66,11 @@ namespace ProperCone
 section Module
 variable {C C₁ C₂ : ProperCone R E} {r : R} {x : E}
 
-/-- Any proper cone can be seen as a pointed cone.
+/--
+Any proper cone can be seen as a pointed cone.
 
-This is an alias of `ClosedSubmodule.toSubmodule` for convenience and discoverability. -/
+This is an alias of `ClosedSubmodule.toSubmodule` for convenience and discoverability.
+-/
 @[coe] abbrev toPointedCone (C : ProperCone R E) : PointedCone R E := C.toSubmodule
 
 instance : Coe (ProperCone R E) (PointedCone R E) := ⟨toPointedCone⟩
@@ -74,12 +78,17 @@ instance : Coe (ProperCone R E) (PointedCone R E) := ⟨toPointedCone⟩
 lemma toPointedCone_injective : Injective ((↑) : ProperCone R E → PointedCone R E) :=
   ClosedSubmodule.toSubmodule_injective
 
+-- Not `@[simp]` since `simp` can prove it via `ClosedSubmodule.toSubmodule_inj`.
+@[norm_cast]
+lemma toPointedCone_inj : C₁.toPointedCone = C₂.toPointedCone ↔ C₁ = C₂ :=
+  toPointedCone_injective.eq_iff
+
 -- TODO: add `ConvexConeClass` that extends `SetLike` and replace the below instance
 instance : SetLike (ProperCone R E) E where
   coe C := C.carrier
   coe_injective _ _ h := ProperCone.toPointedCone_injective <| SetLike.coe_injective h
 
-instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E) E
+instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 
 @[ext] lemma ext (h : ∀ x, x ∈ C₁ ↔ x ∈ C₂) : C₁ = C₂ := SetLike.ext h
 
@@ -100,8 +109,12 @@ variable [T1Space E]
 
 lemma mem_bot : x ∈ (⊥ : ProperCone R E) ↔ x = 0 := .rfl
 
-@[simp, norm_cast] lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
-@[simp, norm_cast] lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
+lemma coe_bot : (⊥ : ProperCone R E) = ({0} : Set E) := rfl
+lemma toPointedCone_bot : (⊥ : ProperCone R E).toPointedCone = ⊥ := rfl
+
+-- Not `@[simp]` since `simp` can prove it via `ClosedSubmodule.toSubmodule_eq_bot`.
+lemma toPointedCone_eq_bot : C.toPointedCone = ⊥ ↔ C = ⊥ :=
+  toPointedCone_injective.eq_iff' toPointedCone_bot
 
 end T1Space
 
@@ -121,9 +134,11 @@ lemma mem_comap {C : ProperCone R F} {f : E →L[R] F} : x ∈ C.comap f ↔ f x
 
 variable [ContinuousAdd F] [ContinuousConstSMul R F]
 
-/-- The closure of image of a proper cone under a linear map is a proper cone.
+/--
+The closure of image of a proper cone under a linear map is a proper cone.
 
-We use continuous maps here to match `ProperCone.comap`. -/
+We use continuous maps here to match `ProperCone.comap`.
+-/
 abbrev map (f : E →L[R] F) (C : ProperCone R E) : ProperCone R F :=
   ClosedSubmodule.map (f.restrictScalars R≥0) C
 
@@ -160,21 +175,10 @@ end ProperCone
 ### Topological properties of convex cones
 
 This section proves topological results about convex cones.
-
-#### TODO
-
-This result generalises to G-submodules.
 -/
 
 namespace ConvexCone
-variable [Semifield 𝕜] [LinearOrder 𝕜] [Module 𝕜 E] {s : Set E}
-
--- FIXME: This is necessary for the proof below but triggers the `unusedSectionVars` linter.
--- variable [IsStrictOrderedRing 𝕜] [IsTopologicalAddGroup M] in
-/-- This is true essentially by `Submodule.span_eq_iUnion_nat`, except that `Submodule` currently
-doesn't support that use case. See
-https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/G-submodules/with/514426583 -/
-proof_wanted isOpen_hull (hs : IsOpen s) : IsOpen (hull 𝕜 s : Set E)
+variable [Semifield 𝕜] [LinearOrder 𝕜] [Module 𝕜 E]
 
 variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [DenselyOrdered 𝕜] [NoMaxOrder 𝕜]
   [ContinuousSMul 𝕜 E] {C : ConvexCone 𝕜 E}

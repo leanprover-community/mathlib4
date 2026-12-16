@@ -5,8 +5,11 @@ Authors: Jeremy Avigad, Leonardo de Moura, Simon Hudon, Mario Carneiro
 -/
 module
 
-public import Mathlib.Tactic.Simps.NotationClass
+public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.ToAdditive
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Typeclasses for algebraic operations
@@ -26,9 +29,8 @@ Note `Zero` has already been defined in core Lean.
 
 ## Notation
 
-- `a • b` is used as notation for `HSMul.hSMul a b`.
-- `a +ᵥ b` is used as notation for `HVAdd.hVAdd a b`.
-
+* `a • b` is used as notation for `HSMul.hSMul a b`.
+* `a +ᵥ b` is used as notation for `HVAdd.hVAdd a b`.
 -/
 
 public section
@@ -36,7 +38,6 @@ public section
 assert_not_exists Function.Bijective
 
 universe u v w
-
 
 /--
 The notation typeclass for heterogeneous additive actions.
@@ -47,9 +48,6 @@ class HVAdd (α : Type u) (β : Type v) (γ : outParam (Type w)) where
   The meaning of this notation is type-dependent. -/
   hVAdd : α → β → γ
 
-attribute [notation_class smul Simps.copySecond] HSMul
-attribute [notation_class nsmul Simps.nsmulArgs] HSMul
-attribute [notation_class zsmul Simps.zsmulArgs] HSMul
 attribute [notation_class vadd Simps.copySecond] HVAdd
 
 /-- Type class for the `+ᵥ` notation. -/
@@ -74,6 +72,8 @@ class SDiv (G : outParam Type*) (P : Type*) where
 attribute [to_additive existing] SMul HSMul
 attribute [to_additive (attr := default_instance)] instHSMul
 
+initialize_simps_projections VAdd
+
 attribute [ext] SMul VAdd
 
 @[inherit_doc] infixr:65 " +ᵥ " => HVAdd.hVAdd
@@ -83,8 +83,6 @@ attribute [ext] SMul VAdd
 recommended_spelling "vadd" for "+ᵥ" in [HVAdd.hVAdd, «term_+ᵥ_»]
 recommended_spelling "vsub" for "-ᵥ" in [VSub.vsub, «term_-ᵥ_»]
 recommended_spelling "sdiv" for "/ₛ" in [SDiv.sdiv, «term_/ₛ_»]
-
-variable {G : Type*}
 
 section Star
 

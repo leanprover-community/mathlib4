@@ -5,18 +5,18 @@ Authors: Jiedong Jiang, Christian Merten
 -/
 module
 
-public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 public import Mathlib.AlgebraicGeometry.Sites.Etale
-public import Mathlib.AlgebraicGeometry.Sites.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Comma.Over.StrictInitial
-public import Mathlib.CategoryTheory.MorphismProperty.CommaSites
-public import Mathlib.CategoryTheory.Sites.Subcanonical
-public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+
+import Mathlib.CategoryTheory.Sites.Subcanonical
+import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
-
 # The pro-étale site
 
 In this file we define the big and small pro-étale site. The big pro-étale site is
@@ -31,8 +31,7 @@ over `S` and equip it with the induced topology.
 
 ## References
 
-- [Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes][proetale2015]
-
+- {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
 -/
 
 @[expose] public section
@@ -47,7 +46,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /--
 Big pro-étale site: the pro-étale precoverage on the category of schemes given
 by fpqc covers of weakly étale morphisms.
-[Definition 4.1.1][proetale2015]
+{cite "proetale2015"}[Definition 4.1.1]
 -/
 def proetalePrecoverage : Precoverage Scheme.{u} :=
   propQCPrecoverage @WeaklyEtale
@@ -94,7 +93,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 The (small) pro-étale site of a scheme `S`: Its objects are the schemes weakly étale over `S`.
 We prefer to work with weakly étale morphisms instead of pro-étale morphisms, since the property
 of being pro-étale is not well-behaved: it is not local on the target.
-[Definition 4.1.1][proetale2015]
+{cite "proetale2015"}[Definition 4.1.1]
 -/
 @[stacks 098K]
 protected def ProEt (S : Scheme.{u}) : Type _ :=
@@ -114,13 +113,11 @@ variable {S} in
 protected def mk {X : Scheme.{u}} (f : X ⟶ S) [WeaklyEtale f] : S.ProEt :=
   MorphismProperty.Over.mk _ f ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The forgetful functor the pro-étale site of `S` to schemes over `S`. -/
 @[simps!]
 protected def forget : S.ProEt ⥤ Over S :=
   MorphismProperty.Over.forget @WeaklyEtale ⊤ S
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The forgetful functor from the pro-étale site of `S` to schemes over `S` is fully faithful. -/
 def forgetFullyFaithful : (ProEt.forget S).FullyFaithful :=
   MorphismProperty.Comma.forgetFullyFaithful _ _ _
@@ -137,7 +134,6 @@ set_option backward.isDefEq.respectTransparency.types false in
 instance : PreservesFiniteLimits (ProEt.forget S) :=
   inferInstanceAs <| PreservesFiniteLimits (MorphismProperty.Over.forget _ _ _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : RepresentablyFlat (ProEt.forget S) :=
   flat_of_preservesFiniteLimits _
 
@@ -146,12 +142,10 @@ instance : (ProEt.forget S).LocallyCoverDense (proetaleTopology.over S) := by
   apply MorphismProperty.locallyCoverDense_forget_of_le
   exact proetalePrecoverage_le_precoverage_weaklyEtale
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The pro-étale precoverage on the small pro-étale site. -/
 def precoverage : Precoverage S.ProEt :=
   proetalePrecoverage.comap (ProEt.forget S ⋙ Over.forget S)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The pro-étale topology on the small pro-étale site. -/
 abbrev topology : GrothendieckTopology S.ProEt :=
   (precoverage S).toGrothendieck
@@ -167,11 +161,9 @@ lemma topology_eq_inducedTopology :
   MorphismProperty.toGrothendieck_comap_forget_eq_inducedTopology
     _ proetalePrecoverage_le_precoverage_weaklyEtale
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : (ProEt.forget S ⋙ Over.forget S).IsContinuous (ProEt.topology S) proetaleTopology :=
   Functor.isContinuous_comp _ _ _ (proetaleTopology.over S) _
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : (topology S).Subcanonical :=
   GrothendieckTopology.subcanonical_of_full_of_faithful (ProEt.forget S) _ (proetaleTopology.over S)
 
@@ -188,11 +180,10 @@ lemma bot_mem_topology (X : S.ProEt) [IsEmpty X.left] : ⊥ ∈ topology S X := 
   refine Precoverage.generate_mem_toGrothendieck ?_
   simp [precoverage, proetalePrecoverage, bot_mem_propQCPrecoverage]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma topology_eq_top_of_isEmpty [IsEmpty S] : topology S = ⊤ := by
   rw [GrothendieckTopology.eq_top_iff]
   intro X
-  have : IsEmpty X.left := X.hom.base.1.1.isEmpty (β := S)
+  have : IsEmpty X.left := X.hom.base.hom'.toFun.isEmpty (β := S)
   exact bot_mem_topology _
 
 end ProEt

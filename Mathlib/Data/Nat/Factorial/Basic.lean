@@ -6,9 +6,13 @@ Authors: Mario Carneiro, Chris Hughes, Floris van Doorn, Yaël Dillies
 module
 
 public import Mathlib.Data.Nat.Basic
+public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Monotonicity.Attr
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Factorial and variants
@@ -28,11 +32,10 @@ see `Fintype.card_perm`.
 
 @[expose] public section
 
-
 namespace Nat
 
 /-- `Nat.factorial n` is the factorial of `n`. -/
-@[wikidata Q120976]
+@[wikidata Q120976, oeis A000142]
 def factorial : ℕ → ℕ
   | 0 => 1
   | succ n => succ n * factorial n
@@ -54,7 +57,6 @@ variable {m n : ℕ}
 
 theorem factorial_succ (n : ℕ) : (n + 1)! = (n + 1) * n ! :=
   rfl
-
 
 @[simp] theorem factorial_one : 1! = 1 :=
   rfl
@@ -190,7 +192,6 @@ lemma factorial_le_pow : ∀ n, n ! ≤ n ^ n
 end Factorial
 
 /-! ### Ascending and descending factorials -/
-
 
 section AscFactorial
 
@@ -375,6 +376,12 @@ lemma descFactorial_pos {n k : ℕ} : 0 < n.descFactorial k ↔ k ≤ n := by si
 
 alias ⟨_, descFactorial_of_lt⟩ := descFactorial_eq_zero_iff_lt
 
+theorem descFactorial_mul_self (n j : ℕ) :
+    n.descFactorial j * n = n.descFactorial (j + 1) + j * n.descFactorial j := by
+  rcases le_or_gt j n with h | h
+  · rw [descFactorial_succ, ← Nat.add_mul, Nat.sub_add_cancel h, Nat.mul_comm]
+  · simp [descFactorial_of_lt h]
+
 theorem add_descFactorial_eq_ascFactorial (n : ℕ) : ∀ k : ℕ,
     (n + k).descFactorial k = (n + 1).ascFactorial k
   | 0 => by rw [ascFactorial_zero, descFactorial_zero]
@@ -484,7 +491,6 @@ lemma two_pow_mul_factorial_le_factorial_two_mul (n : ℕ) : 2 ^ n * n ! ≤ (2 
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (le_add_left _ _) _)
     _ ≤ _ := Nat.factorial_mul_pow_le_factorial
 
-
 /-!
 ### Factorial via binary splitting.
 
@@ -495,6 +501,7 @@ We could proceed further, with either Legendre or Luschny methods.
 
 /-!
 This is the highest factorial I can `#eval` using the naive implementation without a stack overflow:
+
 ```
 /-- info: 114716 -/
 #guard_msgs in
@@ -508,10 +515,12 @@ We could implement a tail-recursive version (or just use `Nat.fold`),
 but instead let's jump straight to binary splitting.
 -/
 
-/-- `ascFactorial` implemented using binary splitting.
+/--
+`ascFactorial` implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def ascFactorialBinary (n k : ℕ) : ℕ :=
   match k with
   | 0 => 1
@@ -526,10 +535,12 @@ lemma ascFactorial_eq_ascFactorialBinary : ascFactorial = ascFactorialBinary := 
   | case2 => simp [ascFactorial]
   | case3 n k ih₁ ih₂ => grind [ascFactorial_mul_ascFactorial]
 
-/-- Factorial implemented using binary splitting.
+/--
+Factorial implemented using binary splitting.
 
 While this still performs the same number of multiplications,
-the big-integer operands to each are much smaller. -/
+the big-integer operands to each are much smaller.
+-/
 def factorialBinarySplitting (n : ℕ) : ℕ :=
   ascFactorialBinary 1 n
 
@@ -561,6 +572,5 @@ and this is much faster than even the tail-recursive version.
 #eval (10^6) ! |>.log2
 ```
 -/
-
 
 end Nat

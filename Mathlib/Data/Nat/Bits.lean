@@ -5,8 +5,11 @@ Authors: Praneeth Kolichala
 -/
 module
 
-public import Mathlib.Data.Nat.BinaryRec
 public import Mathlib.Data.List.Defs
+public import Mathlib.Data.Nat.BinaryRec
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Additional properties of binary recursion on `Nat`
@@ -31,16 +34,6 @@ local notation "bxor" => xor
 namespace Nat
 universe u
 variable {m n : ℕ}
-
-/-- `boddDiv2 n` returns a 2-tuple of type `(Bool, Nat)` where the `Bool` value indicates whether
-`n` is odd or not and the `Nat` value returns `⌊n/2⌋` -/
-@[deprecated "use `Nat.bodd` and `Nat.div2` instead" (since := "2026-03-22")]
-def boddDiv2 : ℕ → Bool × ℕ
-  | 0 => (false, 0)
-  | succ n =>
-    match boddDiv2 n with
-    | (false, m) => (true, m)
-    | (true, m) => (false, succ m)
 
 /-- `div2 n = ⌊n/2⌋` the greatest integer smaller than `n/2` -/
 @[inline, grind =] def div2 (n : ℕ) : ℕ := n / 2
@@ -127,7 +120,7 @@ lemma shiftLeft'_false : ∀ n, shiftLeft' false m n = m <<< n
       rw [Nat.mul_comm, Nat.mul_assoc, ← Nat.pow_succ]; simp
     simp [shiftLeft_eq, shiftLeft', bit_val, shiftLeft'_false, this]
 
-@[simp] lemma shiftRight_eq (m n : Nat) : shiftRight m n = m >>> n := rfl
+lemma shiftRight_eq (m n : Nat) : shiftRight m n = m >>> n := rfl
 
 lemma binaryRec_decreasing (h : n ≠ 0) : div2 n < n := by grind
 
@@ -176,15 +169,7 @@ lemma testBit_bit_succ (m b n) : testBit (bit b n) (succ m) = testBit n m := by
   simp only [bodd_eq_one_and_ne_zero] at this
   exact this
 
-/-! ### `boddDiv2_eq` and `bodd` -/
-
-@[deprecated "`Nat.boddDiv2` has been deprecated" (since := "2026-03-22")]
-theorem boddDiv2_eq (n : ℕ) : boddDiv2 n = (bodd n, div2 n) := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [boddDiv2, ih]
-    cases hn : n.bodd <;> simp [hn]
+/-! ## `boddDiv2_eq` and `bodd` -/
 
 @[simp]
 theorem div2_bit0 (n) : div2 (2 * n) = n :=
@@ -194,7 +179,7 @@ theorem div2_bit0 (n) : div2 (2 * n) = n :=
 theorem div2_bit1 (n) : div2 (2 * n + 1) = n :=
   div2_bit true n
 
-/-! ### `bit0` and `bit1` -/
+/-! ## `bit0` and `bit1` -/
 
 theorem bit_add : ∀ (b : Bool) (n m : ℕ), bit b (n + m) = bit false n + bit b m
   | true, _, _ => by dsimp [bit]; lia

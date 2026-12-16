@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Combinatorics.SetFamily.FourFunctions
 public import Mathlib.Data.Nat.Squarefree
+
+import Mathlib.Combinatorics.SetFamily.FourFunctions
 
 /-!
 # The Marica-Schönheim special case of Graham's conjecture
@@ -17,7 +18,7 @@ squarefree as a corollary of the Marica-Schönheim inequality.
 
 ## References
 
-[*Applications of the FKG Inequality and Its Relatives*, Graham][Graham1983]
+[_Applications of the FKG Inequality and Its Relatives_, Graham][Graham1983]
 -/
 
 @[expose] public section

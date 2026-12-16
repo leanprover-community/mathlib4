@@ -6,8 +6,12 @@ Authors: Johan Commelin, Kim Morrison, Adam Topaz, Jacob Reinhold
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
 
 import Mathlib.CategoryTheory.Limits.Types.Pushouts
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The boundary of the standard simplex
@@ -15,20 +19,24 @@ import Mathlib.CategoryTheory.Limits.Types.Pushouts
 We introduce the boundary `∂Δ[n]` of the standard simplex `Δ[n]`.
 (These notations become available by doing `open Simplicial`.)
 
-## Future work
+The lemma `SSet.boundary.exists_isPushout_of_ne_top` shows that any proper subcomplex
+of a simplicial set can be enlarged by attaching a single simplex along its boundary.
+
+## TODO
 
 There isn't yet a complete API for simplices, boundaries, and horns.
 As an example, we should have a function that constructs
 from a non-surjective order-preserving function `Fin n → Fin n`
 a morphism `Δ[n] ⟶ ∂Δ[n]`.
-
 -/
 
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits Simplicial Opposite
+open CategoryTheory Limits Opposite
+
+open scoped Simplicial
 
 namespace SSet
 
@@ -98,7 +106,7 @@ lemma boundary_obj_eq_univ (m n : ℕ) (h : m < n := by lia) :
 @[simp]
 lemma boundary_zero : boundary.{u} 0 = ⊥ := by
   ext m x
-  simp only [boundary, Nat.reduceAdd, Set.mem_ofPred_eq, Subfunctor.bot_obj, Set.bot_eq_empty,
+  simp only [boundary, Nat.reduceAdd, Set.mem_ofPred_eq, Subfunctor.bot_obj,
     Set.mem_empty_iff_false, iff_false, Decidable.not_not]
   intro x
   exact ⟨0, by subsingleton⟩
@@ -111,14 +119,13 @@ lemma op_boundary (n : ℕ) :
     stdSimplex.opObjEquiv_opObjEquiv_symm_apply, not_exists]
   constructor
   all_goals
-  · rintro ⟨k, hk⟩
+    rintro ⟨k, hk⟩
     exact ⟨k.rev, fun l _ ↦ hk l.rev (by aesop)⟩
 
 namespace stdSimplex
 
 variable {n : ℕ} (A : (Δ[n] : SSet.{u}).Subcomplex)
 
-set_option backward.isDefEq.respectTransparency false in
 lemma subcomplex_hasDimensionLT_of_neq_top (h : A ≠ ⊤) :
     HasDimensionLT A n where
   degenerate_eq_top i hi := by
@@ -131,7 +138,6 @@ lemma subcomplex_hasDimensionLT_of_neq_top (h : A ≠ ⊤) :
       rintro rfl
       exact h (le_antisymm (by simp) (by simpa [← ofSimplex_objEquiv_symm_id]))
 
-set_option backward.isDefEq.respectTransparency false in
 lemma le_boundary_iff :
     A ≤ boundary.{u} n ↔ A ≠ ⊤ := by
   refine ⟨fun h ↦ ?_, fun hA ↦ ?_⟩
@@ -199,6 +205,7 @@ instance {n : ℕ} (i : Fin (n + 2)) : Mono (stdSimplex.{u}.δ i) := by
   rw [← ι_ι]
   infer_instance
 
+@[ext]
 lemma hom_ext {n : ℕ} {X : SSet.{u}} {f g : (∂Δ[n + 1] : SSet) ⟶ X}
     (h : ∀ (i : Fin (n + 2)), ι i ≫ f = ι i ≫ g) :
     f = g := by
@@ -206,7 +213,7 @@ lemma hom_ext {n : ℕ} {X : SSet.{u}} {f g : (∂Δ[n + 1] : SSet) ⟶ X}
   simp only [boundary_eq_iSup, stdSimplex.face_singleton_compl, Subfunctor.iSup_obj,
     Set.mem_iUnion, Subcomplex.mem_ofSimplex_obj_iff, op_unop] at hx
   obtain ⟨i, ⟨y, rfl⟩⟩ := hx
-  exact ConcreteCategory.congr_hom (congr_app (h i) _) _
+  congrm $(h i).app _ _
 
 @[ext]
 lemma hom_ext₀ {X : SSet.{u}} {f g : (∂Δ[0] : SSet) ⟶ X} : f = g := by
@@ -230,13 +237,13 @@ lemma preimage_eq_boundary_of_minimal_notMem
     {X : SSet.{u}} {n : ℕ} (A : X.Subcomplex) {x : X _⦋n⦌} (hxA : x ∉ A.obj _)
     (hn : ∀ m < n, ∀ y : X _⦋m⦌, y ∈ A.obj _) :
     A.preimage (yonedaEquiv.symm x) = ∂Δ[n] := by
-  rw [stdSimplex.eq_boundary_iff]
-  refine ⟨?_, fun heq ↦ hxA ?_⟩
-  · rw [Subcomplex.le_iff_contains_nonDegenerate]
-    intro d ⟨y, hy⟩ hy'
-    exact hn d (dim_lt_of_nonDegenerate (X := ∂Δ[n]) ⟨⟨y, hy'⟩,
-      (Subcomplex.mem_nonDegenerate_iff _ _).2 hy⟩ _) _
-  · simpa using heq.symm.le _ (show yonedaEquiv (𝟙 _) ∈ _ by simp)
+  rw [stdSimplex.eq_boundary_iff, ne_eq, Subcomplex.preimage_eq_top_iff,
+    Subcomplex.range_eq_ofSimplex, Equiv.apply_symm_apply, Subcomplex.ofSimplex_le_iff]
+  refine ⟨?_, hxA⟩
+  rw [Subcomplex.le_iff_contains_nonDegenerate]
+  intro d ⟨y, hy⟩ hy'
+  exact hn d (dim_lt_of_nonDegenerate (X := ∂Δ[n]) ⟨⟨y, hy'⟩,
+    (Subcomplex.mem_nonDegenerate_iff _ _).2 hy⟩ _) _
 
 /-- If `A.preimage (yonedaEquiv.symm x) = ∂Δ[n]`, then `x` is non-degenerate. -/
 lemma nonDegenerate_of_preimage_eq_boundary
@@ -253,12 +260,10 @@ lemma nonDegenerate_of_preimage_eq_boundary
     obtain ⟨i, y, rfl⟩ := hx
     simp only [Subcomplex.preimage_obj, Set.mem_preimage, yonedaEquiv_symm_app_id]
     apply A.map
-    have := yonedaEquiv_δ_mem.{u} i.castSucc
-    simp only [← h, Subcomplex.preimage_obj, Set.mem_preimage] at this
-    -- TODO: after #38664, express this as Yoneda naturality:
-    -- `convert this; rw [← yonedaEquiv_comp, stdSimplex.yonedaEquiv_δ_comp]; simp`.
-    change X.δ i.castSucc (X.σ i y) ∈ A.obj _ at this
-    simpa using this
+    have hi := yonedaEquiv_δ_mem.{u} i.castSucc
+    rw [← h, Subcomplex.preimage_obj, Set.mem_preimage, ← yonedaEquiv_comp,
+      stdSimplex.yonedaEquiv_δ_comp] at hi
+    simpa using hi
 
 /-- If the preimage of `A` along the simplex classified by `x : X _⦋n⦌` is `∂Δ[n]`,
 then adjoining `x` to `A` is a pushout of `∂Δ[n] ↪ Δ[n]`. -/
@@ -296,20 +301,15 @@ lemma exists_isPushout_of_ne_top {X : SSet.{u}} (A : X.Subcomplex) (hA : A ≠ �
     ∃ (B : X.Subcomplex) (lt : A < B) (n : ℕ)
       (t : (∂Δ[n] : SSet.{u}) ⟶ (A : SSet.{u})) (b : (Δ[n] : SSet.{u}) ⟶ (B : SSet.{u})),
       IsPushout t ∂Δ[n].ι (Subcomplex.homOfLE lt.le) b := by
-  by_contra h
-  apply hA
-  ext ⟨⟨n⟩⟩ : 2
-  simp only [Subfunctor.top_obj, Set.top_eq_univ, Set.eq_univ_iff_forall]
-  induction n using Nat.strong_induction_on with | _ n hn
-  by_contra! H
-  obtain ⟨x, hxA⟩ := H
-  apply h
-  let A' : X.Subcomplex := A ⊔ .ofSimplex x
-  have lt : A < A' := lt_of_le_not_ge le_sup_left
-    (fun hAle ↦ hxA (hAle _ (Or.inr (Subcomplex.mem_ofSimplex_obj x))))
-  have hpre : A.preimage (yonedaEquiv.symm x) = (∂Δ[n] : (Δ[n] : SSet.{u}).Subcomplex) :=
-    preimage_eq_boundary_of_minimal_notMem A hxA hn
-  exact ⟨A', lt, n, _, _, isPushout A x hpre⟩
+  classical
+  have h : ∃ n, ∃ x : X _⦋n⦌, x ∉ A.obj _ := by
+    by_contra! h
+    exact hA (A.eq_top_iff_contains_nonDegenerate.mpr fun n x _ ↦ h n x)
+  obtain ⟨n, ⟨x, hx⟩, hn⟩ := Nat.findX h
+  push Not at hn
+  have hlt : A < A ⊔ .ofSimplex x := by
+    rwa [left_lt_sup, Subcomplex.ofSimplex_le_iff]
+  exact ⟨_, hlt, n, _, _, isPushout A x (preimage_eq_boundary_of_minimal_notMem A hx hn)⟩
 
 end boundary
 

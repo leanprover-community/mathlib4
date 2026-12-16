@@ -5,8 +5,11 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Data.Set.Lattice
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Preorder.Chain
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Hausdorff's maximality principle
@@ -28,7 +31,7 @@ Fleuriot, Tobias Nipkow, Christian Sternagel.
 
 open Set
 
-variable {α : Type*} {r : α → α → Prop} {c c₁ c₂ s t : Set α} {a b x y : α}
+variable {α : Type*} {r : α → α → Prop} {c c₁ c₂ s t : Set α} {a b x : α}
 
 /-- Predicate for whether a set is reachable from `∅` using `SuccChain` and `⋃₀`. -/
 inductive ChainClosure (r : α → α → Prop) : Set α → Prop

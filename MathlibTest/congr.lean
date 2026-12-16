@@ -72,7 +72,6 @@ theorem ex15 (p q : Nat → Prop) :
   guard_target = p ε ↔ q ε
   exact test_sorry
 
-set_option backward.isDefEq.respectTransparency false in
 /- Generating type equalities is OK if it's possible they're the same type. -/
 example {α : Type*} (p q : α → Prop) : (ℕ × Subtype p) = (ℕ × Subtype q) := by
   congr! 1
@@ -81,7 +80,6 @@ example {α : Type*} (p q : α → Prop) : (ℕ × Subtype p) = (ℕ × Subtype 
   guard_target = p = q
   exact test_sorry
 
-set_option backward.isDefEq.respectTransparency false in
 /- `Subtype p = Subtype q` is plausible -/
 example (p q : α → Prop) (f : Subtype p → α) (g : Subtype q → α) :
     Set.image f Set.univ = Set.image g Set.univ := by
@@ -212,7 +210,6 @@ example (s t : MySet α) (f g : α → β) (h1 : s = t) (h2 : f = g) :
     MySet.image f s = MySet.image g t := by
   congr!
 
-
 example (c : Prop → Prop → Prop → Prop) (x x' y z z' : Prop)
     (h₀ : x ↔ x') (h₁ : z ↔ z') : c x y z ↔ c x' y z' := by
   congr!
@@ -326,12 +323,10 @@ example {α} [AddCommMonoid α] [PartialOrder α] {a b c d e f g : α} :
 Lawful BEq instances are "subsingletons".
 -/
 
-set_option linter.overlappingInstances false in
 example (inst1 : BEq α) [LawfulBEq α] (inst2 : BEq α) [LawfulBEq α] (xs : List α) (x : α) :
     @List.erase _ inst1 xs x = @List.erase _ inst2 xs x := by
   congr!
 
-set_option linter.overlappingInstances false in
 /--
 error: unsolved goals
 α : Type
@@ -348,7 +343,6 @@ example
     {α : Type} (inst1 : BEq α) [LawfulBEq α] (inst2 : BEq α) [LawfulBEq α] (xs : List α) (x : α) :
     @List.erase _ inst1 xs x = @List.erase _ inst2 xs x := by
   congr! -beqEq
-
 
 /-!
 Check that congruence theorem generator operates at default transparency.

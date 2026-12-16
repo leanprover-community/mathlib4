@@ -5,17 +5,21 @@ Authors: Yaël Dillies, Patrick Luo, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Algebra.Pointwise.Stabilizer
 public import Mathlib.Combinatorics.Additive.Convolution
 public import Mathlib.NumberTheory.Real.GoldenRatio
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Qify
+
+import Mathlib.Algebra.Pointwise.Stabilizer
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Qify
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sets with very small doubling
 
-For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file characterises sets with
+For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file characterises sets with
+
 * no doubling as the sets which are either empty or translates of a subgroup.
   For the converse, use the existing facts from the pointwise API: `∅ ^ 2 = ∅` (`Finset.empty_pow`),
   `(a • H) ^ 2 = a ^ 2 • H ^ 2 = a ^ 2 • H` (`smul_pow`, `coe_set_pow`).
@@ -28,12 +32,12 @@ For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file charac
 
 * Do we need versions stated using the doubling constant (`Finset.mulConst`)?
 * Add characterisation of sets with doubling ≤ 2 - ε. See
-  https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups.
+  {url}`https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups`.
 
 ## References
 
-* [*An elementary non-commutative Freiman theorem*, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
-* [*Introduction to approximate groups*, Matthew Tointon][tointon2020]
+* [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
+* {cite "tointon2020"}[M. C. H. Tointon, _Introduction to approximate groups_]
 -/
 
 @[expose] public section
@@ -149,9 +153,11 @@ private lemma nonempty_of_doubling (h : #(A * A) < (3 / 2 : ℚ) * #A) : A.Nonem
   by_contra! rfl
   simp at h
 
-/-- If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
+/--
+If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
 
-Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup. -/
+Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup.
+-/
 def invMulSubgroup (A : Finset G) (h : #(A * A) < (3 / 2 : ℚ) * #A) : Subgroup G where
   carrier := A⁻¹ * A
   one_mem' := by
@@ -166,7 +172,7 @@ def invMulSubgroup (A : Finset G) (h : #(A * A) < (3 / 2 : ℚ) * #A) : Subgroup
   mul_mem' := by
     norm_cast
     have h₁ x (hx : x ∈ A) y (hy : y ∈ A) : (1 / 2 : ℚ) * #A < #(x • A ∩ y • A) := by
-      convert! lt_card_smul_inter_smul (by simpa using Rat.cast_strictMono (K := ℝ) h) hx hy
+      convert lt_card_smul_inter_smul (by simpa using Rat.cast_strictMono (K := ℝ) h) hx hy
       norm_num
       simp [← Rat.cast_lt (K := ℝ)]
     intro a c ha hc
@@ -210,7 +216,7 @@ private lemma weak_invMulSubgroup_bound (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     #(A⁻¹ * A) < 2 * #A := by
   have h₀ : A.Nonempty := nonempty_of_doubling h
   have h₁ a (ha : a ∈ A⁻¹ * A) : (1 / 2 : ℚ) * #A < #{xy ∈ A ×ˢ A | xy.1 * xy.2⁻¹ = a} := by
-    convert! lt_card_mul_inv_eq (by simpa using Rat.cast_strictMono (K := ℝ) h) ha
+    convert lt_card_mul_inv_eq (by simpa using Rat.cast_strictMono (K := ℝ) h) ha
     norm_num
     simp [← Rat.cast_lt (K := ℝ)]
   have h₂ : ∀ x ∈ A ×ˢ A, (fun ⟨x, y⟩ => x * y⁻¹) x ∈ A⁻¹ * A := by
@@ -320,7 +326,7 @@ normaliser of `A` of size strictly less than `3 / 2 * #A` such that `A` is a sub
 Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and can't be covered by a subgroup
 of size at most `2`.
 
-This is Theorem 2.2.1 in [tointon2020]. -/
+This is Theorem 2.2.1 in {cite "tointon2020"}[Tointon 2020]. -/
 theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     ∃ (H : Subgroup G) (_ : Fintype H), Fintype.card H < (3 / 2 : ℚ) * #A ∧ ∀ a ∈ A,
       (A : Set G) ⊆ a • H ∧ a •> (H : Set G) = H <• a := by
@@ -330,7 +336,7 @@ theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
       mem_coe, ← Nat.card_eq_fintype_card, H]
     rwa [Nat.card_eq_finsetCard, card_inv_mul_of_doubling_lt_three_halves h]
   · rw [invMulSubgroup_eq_inv_mul]
-    exact_mod_cast A_subset_aH a ha
+    exact mod_cast A_subset_aH a ha
   · simpa [H, invMulSubgroup_eq_inv_mul, ← coe_inv, ← coe_mul, ← coe_smul_finset]
       using smul_inv_mul_eq_inv_mul_opSMul h ha
 
@@ -372,7 +378,6 @@ private lemma card_mul_eq_mul_card_of_injOn_opSMul {H : Subgroup G} [Fintype H]
     simpa [eq_inv_mul_iff_mul_eq.2 h, mul_assoc] using mul_mem (inv_mem hh₂) hh₁
   simp_all
 
-set_option linter.flexible false in -- simp followed by positivity
 open goldenRatio in
 /-- If `A` has doubling `K` strictly less than `φ`, then `A * A⁻¹` is covered by
 at most a constant number of cosets of a finite subgroup of `G`. -/
@@ -389,7 +394,7 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
   have const_pos : 0 < K * (2 - K) / ((φ - K) * (K - ψ)) := by positivity
   -- We dispatch the trivial case `A = ∅` separately.
   obtain rfl | A_nonempty := A.eq_empty_or_nonempty
-  · exact ⟨⊥, inferInstance, ∅, by simp; positivity⟩
+  · exact ⟨⊥, inferInstance, ∅, by rw [card_empty, Nat.cast_zero]; positivity, by simp⟩
   -- In the case where `A` is non-empty, we consider the set `S := A * A⁻¹` and its stabilizer `H`.
   let S := A * A⁻¹
   let H := stabilizer G S

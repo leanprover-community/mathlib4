@@ -5,9 +5,12 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Elab.Exception
 public meta import Batteries.Lean.NameMapAttribute
+public meta import Lean.Elab.Exception
+public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `@[notation_class]` attribute for `@[simps]`
@@ -15,8 +18,7 @@ public meta import Batteries.Lean.NameMapAttribute
 This declares the `@[notation_class]` attribute, which is used to give smarter default projections
 for `@[simps]`.
 
-We put this in a separate file so that we can already tag some declarations with this attribute
-in the file where we declare `@[simps]`. For further documentation, see `Tactic.Simps.Basic`.
+For further documentation, see `Tactic.Simps.Basic`.
 -/
 
 public meta section
@@ -101,7 +103,7 @@ structure AutomaticProjectionData where
   findArgs : Name := `Simps.defaultfindArgs
 deriving Inhabited
 
-/-- `@[notation_class]` attribute. Note: this is *not* a `NameMapAttribute` because we key on the
+/-- `@[notation_class]` attribute. Note: this is _not_ a `NameMapAttribute` because we key on the
 argument of the attribute, not the declaration name. -/
 initialize notationClassAttr : NameMapExtension AutomaticProjectionData ← do
   let ext ← registerNameMapExtension AutomaticProjectionData

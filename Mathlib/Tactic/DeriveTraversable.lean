@@ -5,11 +5,11 @@ Authors: Simon Hudon
 -/
 module
 
-public meta import Lean.Elab.Match
 public meta import Lean.Elab.Deriving.Basic
+public meta import Lean.Elab.Match
 public meta import Lean.Elab.PreDefinition.Main
-public import Mathlib.Control.Traversable.Lemmas
 public meta import Mathlib.Tactic.ToAdditive
+public import Mathlib.Control.Traversable.Lemmas
 
 /-!
 # Deriving handler for `Traversable` instances
@@ -25,11 +25,13 @@ namespace Mathlib.Deriving.Traversable
 
 open Lean Meta Elab Term Command Tactic Match List Monad Functor
 
-/-- `nestedMap f α (List (Array (List α)))` synthesizes the expression
+/--
+`nestedMap f α (List (Array (List α)))` synthesizes the expression
 `Functor.map (Functor.map (Functor.map f))`. `nestedMap` assumes that `α` appears in
 `(List (Array (List α)))`.
 
-(Similar to `nestedTraverse` but for `Functor`.) -/
+(Similar to `nestedTraverse` but for `Functor`.)
+-/
 partial def nestedMap (f v t : Expr) : TermElabM Expr := do
   let t ← instantiateMVars t
   if ← withNewMCtxDepth <| isDefEq t v then

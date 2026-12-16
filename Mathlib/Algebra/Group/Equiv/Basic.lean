@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Tactic.Spread
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multiplicative and additive equivs
 
@@ -26,7 +29,7 @@ assert_not_exists Fintype
 
 open Function
 
-variable {F α β M M₁ M₂ M₃ N N₁ N₂ N₃ P Q G H : Type*}
+variable {F α β M M₁ M₂ M₃ N N₁ N₂ N₃ P Q G : Type*}
 
 variable [EquivLike F α β]
 

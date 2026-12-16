@@ -8,6 +8,9 @@ module
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Convert
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions functorial with respect to equivalences
 
@@ -18,7 +21,6 @@ In categorical language, it is an endofunctor of the "core" of the category `Typ
 -/
 
 @[expose] public section
-
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
 
@@ -72,7 +74,6 @@ theorem mapEquiv_refl (α) : mapEquiv f (Equiv.refl α) = Equiv.refl (f α) := b
 theorem mapEquiv_symm : (mapEquiv f e).symm = mapEquiv f e.symm :=
   Equiv.ext <| mapEquiv_symm_apply f e
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The composition of `mapEquiv`s is carried over the `EquivFunctor`.
 For plain `Functor`s, this lemma is named `map_map` when applied
 or `map_comp_map` when not applied.

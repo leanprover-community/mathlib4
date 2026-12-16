@@ -5,8 +5,12 @@ Authors: Jan-David Salchow, Patrick Massot, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.MetricSpace.Bounded
+
+import Mathlib.Topology.Sequences
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sequential compacts in metric spaces
@@ -16,7 +20,7 @@ In this file we prove 2 versions of Bolzano-Weierstrass theorem for proper metri
 
 public section
 
-open Filter Bornology Metric
+open Filter Bornology
 open scoped Topology
 
 variable {X : Type*} [PseudoMetricSpace X]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Analysis.Normed.Group.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgroups of normed (semi)groups
 
@@ -19,10 +22,6 @@ normed group
 -/
 
 public section
-
-
-open Filter Function Metric Bornology
-open ENNReal Filter NNReal Uniformity Pointwise Topology
 
 /-! ### Subgroups of normed groups -/
 
@@ -76,7 +75,6 @@ instance normedCommGroup [NormedCommGroup E] {s : Subgroup E} : NormedCommGroup 
 end Subgroup
 
 /-! ### Subgroup classes of normed groups -/
-
 
 namespace SubgroupClass
 

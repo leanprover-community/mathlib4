@@ -5,10 +5,11 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Algebra.Polynomial.CancelLeads
-public import Mathlib.Algebra.Polynomial.EraseLead
 public import Mathlib.Algebra.Polynomial.FieldDivision
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # GCD structures on polynomials
@@ -17,22 +18,23 @@ Definitions and basic results about polynomials over GCD domains, particularly t
 and primitive polynomials.
 
 ## Main Definitions
+
 Let `p : R[X]`.
-- `p.content` is the `gcd` of the coefficients of `p`.
-- `p.IsPrimitive` indicates that `p.content = 1`.
+
+* `p.content` is the `gcd` of the coefficients of `p`.
+* `p.IsPrimitive` indicates that `p.content = 1`.
 
 ## Main Results
-- `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
-- `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
+
+* `Polynomial.content_mul`: if `p q : R[X]`, then `(p * q).content = p.content * q.content`.
+* `Polynomial.NormalizedGcdMonoid`: the polynomial ring of a GCD domain is itself a GCD domain.
 
 ## Note
 
 This has nothing to do with minimal polynomials of primitive elements in finite fields.
-
 -/
 
 @[expose] public section
-
 
 namespace Polynomial
 
@@ -67,11 +69,28 @@ theorem isPrimitive_of_dvd {p q : R[X]} (hp : IsPrimitive p) (hq : q ∣ p) : Is
 theorem _root_.Irreducible.isPrimitive [NoZeroDivisors R]
     {p : Polynomial R} (hp : Irreducible p) (hp' : p.natDegree ≠ 0) : p.IsPrimitive := by
   rintro r ⟨q, hq⟩
-  suffices ¬IsUnit q by simpa using ((hp.2 hq).resolve_right this).map Polynomial.constantCoeff
+  suffices ¬IsUnit q by
+    simpa using ((hp.isUnit_or_isUnit hq).resolve_right this).map Polynomial.constantCoeff
   intro H
   have hr : r ≠ 0 := by rintro rfl; simp_all
   obtain ⟨s, hs, rfl⟩ := Polynomial.isUnit_iff.mp H
   simp [hq, Polynomial.natDegree_C_mul hr] at hp'
+
+/-- A primitive polynomial is irreducible if it is irreducible after mapping by a ring
+homomorphism that preserves its degree. This generalizes `Monic.irreducible_of_irreducible_map`. -/
+theorem IsPrimitive.irreducible_of_irreducible_map_of_leadingCoeff_ne_zero [NoZeroDivisors R]
+    {S : Type*} [Semiring S] [NoZeroDivisors S] {φ : R →+* S} {p : R[X]} (hp : p.IsPrimitive)
+    (hφ : φ p.leadingCoeff ≠ 0) (h_irr : Irreducible (p.map φ)) : Irreducible p := by
+  have key (a b : R[X]) (h : p = a * b) (hu : IsUnit (a.map φ)) : IsUnit a := by
+    have hdeg : a.natDegree = 0 := by
+      have ha : φ a.leadingCoeff ≠ 0 := fun h0 ↦
+        hφ (by rw [h, leadingCoeff_mul, map_mul, h0, zero_mul])
+      rw [← natDegree_map_of_leadingCoeff_ne_zero φ ha, natDegree_eq_zero_of_isUnit hu]
+    rw [eq_C_of_natDegree_eq_zero hdeg] at h ⊢
+    exact isUnit_C.mpr (hp _ (Dvd.intro _ h.symm))
+  refine ⟨fun h ↦ h_irr.not_isUnit (h.map (mapRingHom φ)), fun a b h ↦ ?_⟩
+  refine (h_irr.isUnit_or_isUnit (by rw [h, Polynomial.map_mul])).imp (key a b h) (key b a ?_)
+  rw [h, mul_comm]
 
 /-- In a field, the notion of primitive polynomials is degenerate. -/
 @[simp]
@@ -197,7 +216,7 @@ theorem content_eq_gcd_leadingCoeff_content_eraseLead (p : R[X]) :
     eraseLead_support]
   refine congr rfl (Finset.gcd_congr rfl fun i hi => ?_)
   rw [Finset.mem_erase] at hi
-  rw [eraseLead_coeff, if_neg hi.1]
+  rw [eraseLead_coeff, ite_eq_right hi.1]
 
 theorem dvd_content_iff_C_dvd {p : R[X]} {r : R} : r ∣ p.content ↔ C r ∣ p := by
   rw [C_dvd_iff_dvd_coeff]
@@ -230,11 +249,11 @@ noncomputable def primPart (p : R[X]) : R[X] :=
 
 theorem eq_C_content_mul_primPart (p : R[X]) : p = C p.content * p.primPart := by
   by_cases h : p = 0; · simp [h]
-  rw [primPart, if_neg h, ← Classical.choose_spec (C_content_dvd p)]
+  rw [primPart, ite_eq_right h, ← Classical.choose_spec (C_content_dvd p)]
 
 @[simp]
 theorem primPart_zero : primPart (0 : R[X]) = 1 :=
-  if_pos rfl
+  ite_eq_left rfl
 
 theorem isPrimitive_primPart (p : R[X]) : p.primPart.IsPrimitive := by
   by_cases h : p = 0; · simp [h]

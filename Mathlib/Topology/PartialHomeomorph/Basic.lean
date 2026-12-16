@@ -8,9 +8,11 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.PartialHomeomorph.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial homeomorphisms: basic theory
-
 
 ## Main definitions
 
@@ -21,11 +23,9 @@ public import Mathlib.Topology.PartialHomeomorph.Defs
 
 @[expose] public section
 
-open Function Set Filter Topology
+open Function Set Topology
 
-variable {X X' : Type*} {Y Y' : Type*} {Z Z' : Type*}
-  [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
-  [TopologicalSpace Z] [TopologicalSpace Z']
+variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace PartialHomeomorph
 
@@ -134,8 +134,8 @@ def homeomorphOfImageSubsetSource {s : Set X} {t : Set Y} (hs : s ⊆ e.source) 
       (e.left_inv (hs hx)).symm ▸ hx
   { toFun := MapsTo.restrict e s t h₁
     invFun := MapsTo.restrict e.symm t s h₃
-    left_inv := fun a => Subtype.ext (e.left_inv (hs a.2))
-    right_inv := fun b => Subtype.ext <| e.right_inv (h₂ b.2)
+    left_inv := fun a => Subtype.ext (e.left_inv (hs a.property))
+    right_inv := fun b => Subtype.ext <| e.right_inv (h₂ b.property)
     continuous_toFun := (e.continuousOn.mono hs).mapsToRestrict h₁
     continuous_invFun := (e.continuousOn_symm.mono h₂).mapsToRestrict h₃ }
 

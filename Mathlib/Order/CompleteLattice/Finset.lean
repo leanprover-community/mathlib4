@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Set.Lattice.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice operations on finsets
 
@@ -21,9 +24,9 @@ public section
 
 assert_not_exists IsOrderedMonoid MonoidWithZero
 
-open Function Multiset OrderDual
+open Function
 
-variable {F α β γ ι κ : Type*}
+variable {α β γ ι : Type*}
 
 section Lattice
 
@@ -38,7 +41,7 @@ that works for `ι : Sort*`. -/
 that works for `ι : Sort*`. -/]
 theorem iSup_eq_iSup_finset (s : ι → α) : ⨆ i, s i = ⨆ t : Finset ι, ⨆ i ∈ t, s i := by
   refine le_antisymm ?_ ?_
-  · exact iSup_le fun b => le_iSup_of_le {b} <| le_iSup_of_le b <| le_iSup_of_le (by simp) <| le_rfl
+  · exact iSup_le fun b => le_iSup_of_le {b} <| le_iSup_of_le b <| le_iSup_of_le (by simp) le_rfl
   · exact iSup_le fun t => iSup_le fun b => iSup_le fun _ => le_iSup _ _
 
 /-- Supremum of `s i`, `i : ι`, is equal to the supremum over `t : Finset ι` of suprema
@@ -117,7 +120,7 @@ alias minimal_iff_forall_diff_singleton := minimal_iff_forall_erase
 
 end minimal
 
-/-! ### Interaction with big lattice/set operations -/
+/-! ## Interaction with big lattice/set operations -/
 
 section Lattice
 

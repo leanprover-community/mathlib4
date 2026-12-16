@@ -3,6 +3,7 @@ Copyright (c) 2018 Patrick Massot. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Patrick Massot, Kyle Miller
 -/
+module
 
 /-! # Introduction to the conversion mode tactic
 
@@ -38,6 +39,7 @@ example (a b c : ℕ) : a * (b * c) = a * (c * b) := by
 ```
 
 The above snippet show three navigation commands:
+
 * `lhs` navigates to the left-hand side of a relation (here
   equality), there is also a `rhs` navigating to the right-hand side.
 * `congr` creates as many targets as there are arguments to the current
@@ -78,6 +80,7 @@ All of this is also available for converting a hypothesis `H` in the local conte
 using the syntax `conv at H => ...`.
 
 Here are a more ways to navigate expressions:
+
 * `arg i` navigates to the `i`th explicit argument. It is like doing `congr` and the
   appropriate number of `rfl`s for all but the `i`th argument.
 * `arg @i` navigates to the `i`th argument, counting both explicit and implicit arguments.
@@ -160,5 +163,4 @@ Besides rewriting using `rw`, one can use `simp`, `dsimp`, `change`, `equals`, `
 
 See the [`conv` guide](https://leanprover-community.github.io/mathlib4_docs/docs/Conv/Guide.html)
 for a more in-depth overview.
-
 -/

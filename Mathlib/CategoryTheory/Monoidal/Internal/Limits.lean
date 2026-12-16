@@ -6,9 +6,10 @@ Authors: Kim Morrison, Bhavik Mehta
 module
 
 public import Mathlib.CategoryTheory.Limits.Creates
-public import Mathlib.CategoryTheory.Monoidal.CommMon_
-public import Mathlib.CategoryTheory.Monoidal.Comon_
-public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
+public import Mathlib.CategoryTheory.Monoidal.Mon
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Limits of monoid objects.
@@ -21,7 +22,6 @@ in particular `MonCat`, `SemiRingCat`, `RingCat`, and `AlgCat R`.)
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits MonoidalCategory
 

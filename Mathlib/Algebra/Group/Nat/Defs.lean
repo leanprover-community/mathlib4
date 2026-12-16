@@ -5,7 +5,7 @@ Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.Monoid
 
 /-!
 # The natural numbers form a monoid
@@ -21,7 +21,7 @@ assert_not_exists MonoidWithZero DenselyOrdered
 
 namespace Nat
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 instance instMulOneClass : MulOneClass ℕ where
   one_mul := Nat.one_mul
@@ -54,14 +54,14 @@ instance instCommMonoid : CommMonoid ℕ where
 -- typeclass search, but it is better practice to not rely on algebraic order theory to prove
 -- purely algebraic results on concrete types. Eg the results can be made available earlier.
 
-instance instIsMulTorsionFree : IsMulTorsionFree ℕ where
+instance : HasUniqueRoots ℕ where
   pow_left_injective _ h _ _ := (Nat.pow_left_inj h).mp
 
-instance instIsAddTorsionFree : IsAddTorsionFree ℕ where
+instance : HasUniqueDiv ℕ where
   nsmul_right_injective _n hn _x _y hxy := Nat.mul_left_cancel (Nat.pos_of_ne_zero hn) hxy
 
 /-!
-### Extra instances to short-circuit type class resolution
+## Extra instances to short-circuit type class resolution
 
 These also prevent non-computable instances being used to construct these instances non-computably.
 -/
@@ -79,9 +79,9 @@ instance instOne              : One ℕ              := inferInstance
 
 set_option linter.style.whitespace true
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
--- We set the simp priority slightly lower than default; later more general lemmas will replace it.
-@[simp 900] protected lemma nsmul_eq_mul (m n : ℕ) : m • n = m * n := rfl
+-- See note [specialised high priority simp lemma]
+@[simp high] protected lemma nsmul_eq_mul (m n : ℕ) : m • n = m * n := rfl
 
 end Nat

@@ -5,8 +5,11 @@ Authors: Christopher Hoskin
 -/
 module
 
-public import Mathlib.Algebra.Star.NonUnitalSubsemiring
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
+public import Mathlib.Algebra.Star.NonUnitalSubsemiring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Star subrings
@@ -38,7 +41,7 @@ instance setLike {R : Type v} [NonAssocSemiring R] [Star R] :
   coe_injective p q h := by obtain ⟨⟨⟨⟨_, _⟩, _⟩, _⟩, _⟩ := p; cases q; congr
 
 instance {R : Type v} [NonAssocSemiring R] [Star R] : PartialOrder (StarSubsemiring R) :=
-  .ofSetLike (StarSubsemiring R) R
+  .ofSetLike (StarSubsemiring R)
 
 initialize_simps_projections StarSubsemiring (carrier → coe, as_prefix coe)
 
@@ -46,7 +49,7 @@ variable {R : Type v} [NonAssocSemiring R] [StarRing R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [StarRing R] [SubsemiringClass S R]
+protected def ofClass {S : Type*} [SetLike S R] [SubsemiringClass S R]
     [StarMemClass S R] (s : S) : StarSubsemiring R where
   carrier := s
   add_mem' := add_mem

@@ -6,14 +6,18 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bases in normed affine spaces.
 
 This file contains results about bases in normed affine spaces.
 
-## Main definitions:
+## Main definitions
 
 * `continuous_barycentric_coord`
 * `isOpenMap_barycentric_coord`
@@ -48,12 +52,14 @@ end Barycentric
 
 open Set
 
-/-- Given a finite-dimensional normed real vector space, the interior of the convex hull of an
+/--
+Given a finite-dimensional normed real vector space, the interior of the convex hull of an
 affine basis is the set of points whose barycentric coordinates are strictly positive with respect
 to this basis.
 
 TODO Restate this result for affine spaces (instead of vector spaces) once the definition of
-convexity is generalised to this setting. -/
+convexity is generalised to this setting.
+-/
 theorem AffineBasis.interior_convexHull {ι E : Type*} [Finite ι] [NormedAddCommGroup E]
     [NormedSpace ℝ E] (b : AffineBasis ι ℝ E) :
     interior (convexHull ℝ (range b)) = {x | ∀ i, 0 < b.coord i x} := by
@@ -77,7 +83,6 @@ variable {V P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P
 
 open AffineMap
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a set `s` of affine-independent points belonging to an open set `u`, we may extend `s` to
 an affine basis, all of whose elements belong to `u`. -/
 theorem IsOpen.exists_between_affineIndependent_span_eq_top {s u : Set P} (hu : IsOpen u)
@@ -101,7 +106,7 @@ theorem IsOpen.exists_between_affineIndependent_span_eq_top {s u : Set P} (hu : 
   · intro p hp; use ⟨p, ht₁ hp⟩; simp [w, hp]
   · rintro y ⟨⟨p, hp⟩, rfl⟩
     by_cases hps : p ∈ s <;>
-    simp only [w, hps, lineMap_apply_one, Units.val_mk0, dif_neg, dif_pos, not_false_iff,
+    simp only [w, hps, lineMap_apply_one, Units.val_mk0, dite_eq_right, dite_eq_left, not_false_iff,
       Units.val_one] <;>
     [exact hsu hps; exact hf p]
   · exact (ht₂.units_lineMap ⟨q, ht₁ hq⟩ w).range
@@ -138,7 +143,7 @@ theorem interior_convexHull_nonempty_iff_affineSpan_eq_top [FiniteDimensional �
   suffices (interior (convexHull ℝ (range b))).Nonempty by
     rw [hb, Subtype.range_coe_subtype, ofPred_mem_eq] at this
     refine this.mono (by gcongr)
-  lift t to Finset V using b.finite_set
+  lift t to Finset V using b.setFinite
   exact ⟨_, b.centroid_mem_interior_convexHull⟩
 
 theorem Convex.interior_nonempty_iff_affineSpan_eq_top [FiniteDimensional ℝ V] {s : Set V}

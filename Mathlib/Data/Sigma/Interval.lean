@@ -5,8 +5,11 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Data.Sigma.Order
 public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Order.Sigma
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finite intervals in a sigma type
@@ -21,7 +24,6 @@ Do the same for the lexicographical order
 
 public section
 
-
 open Finset Function
 
 namespace Sigma
@@ -29,7 +31,6 @@ namespace Sigma
 variable {ι : Type*} {α : ι → Type*}
 
 /-! ### Disjoint sum of orders -/
-
 
 section Disjoint
 
@@ -78,19 +79,19 @@ variable (i : ι) (a b : α i)
 
 @[simp]
 theorem Icc_mk_mk : Icc (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Icc a b).map (Embedding.sigmaMk i) :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 @[simp]
 theorem Ico_mk_mk : Ico (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ico a b).map (Embedding.sigmaMk i) :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 @[simp]
 theorem Ioc_mk_mk : Ioc (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ioc a b).map (Embedding.sigmaMk i) :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 @[simp]
 theorem Ioo_mk_mk : Ioo (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ioo a b).map (Embedding.sigmaMk i) :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 end LocallyFiniteOrder
 
