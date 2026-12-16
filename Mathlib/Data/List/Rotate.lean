@@ -476,7 +476,7 @@ theorem isRotated_rotate_left {n : ℕ} : l.rotate n ~r l' ↔ l ~r l' :=
 theorem isRotated_rotate_right {n : ℕ} : l ~r l'.rotate n ↔ l ~r l' := by
   rw [isRotated_comm, isRotated_rotate_left, isRotated_comm]
 
-theorem isRotated_iff_mod_of_pos {l' : List α} (hl : 0 < l.length) :
+theorem isRotated_iff_mod_of_pos (hl : 0 < l.length) :
     l ~r l' ↔ ∃ n < l.length, l.rotate n = l' := by
   refine ⟨fun ⟨n, hn⟩ => ?_, fun ⟨n, _, h⟩ => ⟨n, h⟩⟩
   use n % l.length, n.mod_lt hl, rotate_mod _ _ |>.trans hn

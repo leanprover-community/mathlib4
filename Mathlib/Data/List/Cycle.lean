@@ -909,7 +909,7 @@ theorem forall_eq_of_chain [IsTrans α r] [Std.Antisymm r] (hs : Chain r s) {a b
   rw [chain_iff_pairwise] at hs
   exact antisymm (hs a ha b hb) (hs b hb a ha)
 
-theorem chain_reverse_iff [Std.Symm r] (s : Cycle α) :
+theorem chain_reverse_iff [Std.Symm r] :
     Cycle.Chain r s.reverse ↔ Cycle.Chain r s := by
   induction s using Quotient.inductionOn with | h l =>
   simp only [mk''_eq_coe, reverse_coe]
