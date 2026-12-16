@@ -268,7 +268,8 @@ theorem _root_.finrank_vectorSpan_pair_eq_one_iff {x y : A} :
 @[simp]
 theorem dim_affineSpan_eq_one_iff {x y : A} : line[R, x, y].dim = 1 ↔ x ≠ y := by
   refine ⟨fun h hcontra ↦ by simp [hcontra] at h, fun h ↦ ?_⟩
-  rw [dim_eq_rank (nonempty_iff_ne_bot _ |>.mp ⟨x, left_mem_affineSpan_pair ..⟩)]
+  rw [dim_eq_rank (nonempty_iff_ne_bot _ |>.mp ⟨x, left_mem_affineSpan_pair ..⟩),
+    direction_affineSpan]
   simp [Module.rank_eq_one_iff_finrank_eq_one, h]
 
 @[simp]
@@ -279,8 +280,7 @@ theorem finDim_affineSpan_eq_one_iff {x y : A} : line[R, x, y].finDim = 1 ↔ x 
 @[simp] alias ⟨_, dim_affineSpan_pair⟩ := dim_affineSpan_eq_one_iff
 @[simp] alias ⟨_, finDim_affineSpan_pair⟩ := finDim_affineSpan_eq_one_iff
 
-theorem dim_eq_one_iff :
-    dim s = 1 ↔ ∃ x y, x ≠ y ∧ s = line[R, x, y] := by
+theorem dim_eq_one_iff : dim s = 1 ↔ ∃ x y, x ≠ y ∧ s = line[R, x, y] := by
   rcases eq_or_ne s ⊥ with rfl | hs
   · simp [Ne.symm]
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -295,8 +295,7 @@ theorem dim_eq_one_iff :
       direction_affineSpan]
     simp [h₁]
 
-theorem finDim_eq_one_iff :
-    finDim s = 1 ↔ ∃ x y, x ≠ y ∧ s = line[R, x, y] := by
+theorem finDim_eq_one_iff : finDim s = 1 ↔ ∃ x y, x ≠ y ∧ s = line[R, x, y] := by
   rcases eq_or_ne s ⊥ with rfl | hs
   · simp [Ne.symm]
   rw [finDim_eq_finrank hs, Nat.cast_eq_one, ← Module.rank_eq_one_iff_finrank_eq_one]
