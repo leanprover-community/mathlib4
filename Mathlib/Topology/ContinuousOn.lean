@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.NhdsWithin
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -42,12 +44,12 @@ theorem ContinuousWithinAt.tendsto (h : ContinuousWithinAt f s x) :
     Tendsto f (𝓝[s] x) (𝓝 (f x)) :=
   h
 
-@[univ_simps]
+@[univ_simps, to_univ_ns]
 theorem continuousWithinAt_univ (f : α → β) (x : α) :
     ContinuousWithinAt f Set.univ x ↔ ContinuousAt f x := by
   rw [ContinuousAt, ContinuousWithinAt, nhdsWithin_univ]
 
-@[simp, univ_simps]
+@[simp, univ_simps, to_univ_ns]
 theorem continuousOn_univ {f : α → β} : ContinuousOn f univ ↔ Continuous f := by
   simp [continuous_iff_continuousAt, ContinuousOn, ContinuousAt, ContinuousWithinAt,
     nhdsWithin_univ]

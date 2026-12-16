@@ -54,8 +54,16 @@ syntax setsArg := atomic(" (" &"sets") " := " ident+ ")"
 /-- `(drop := h₁ h₂)`: the hypotheses that are expected to become `True` and get dropped. -/
 syntax dropArg := atomic(" (" &"drop") " := " ident* ")"
 
+/-- `(explicit := x y)`: the arguments of the new lemma that should be explicit. -/
+syntax explicitArg := atomic(" (" &"explicit") " := " ident+ ")"
+
+/-- `(ns := Foo)`: the namespace of the new lemma; `(ns := _root_)` means the root namespace. -/
+syntax nsArg := atomic(" (" &"ns") " := " ident ")"
+
 /-- Arguments of the `to_univ` attribute. -/
-syntax toUnivArgs := ppSpace ident (setsArg)? (dropArg)? optAttrArg
+syntax toUnivArgs :=
+  (nsArg)? (ppSpace ident)? (setsArg)? (dropArg)? (explicitArg)? optAttrArg
+  (ppSpace docComment)?
 
 /--
 `@[to_univ newName]` generates a version `newName` of a lemma
@@ -70,12 +78,32 @@ with a `Set`-valued argument specialized to `Set.univ`.
   becomes an explicit argument.
 * If the lemma has more than one `Set`-valued argument,
   the arguments to specialize must be given in `(sets := s t ...)`.
+* `(explicit := x y ...)` makes the given arguments of the new lemma explicit.
 * `(attr := simp, to_additive, ...)` applies the given attributes to both the original lemma
   and the new one (in this order), as in `@[reassoc]`. To tag only the new lemma,
   use `attribute [...] newName` after the declaration.
 
-The name `newName` is resolved relative to the namespace of the original declaration
+The name `newName` is resolved relative to the namespace `NS` of the original declaration
 (e.g., `@[to_univ bar]` on `Foo.foo` generates `Foo.bar`); use `_root_.newName` to override this.
+If a default replacement `NS'` for `NS` is registered (see below), then `NS'` is used instead
+(e.g., `@[to_univ bar]` on `IsCompact.foo` generates `CompactSpace.bar`).
+
+If `newName` is omitted, then the name of the original declaration `NS.thm`
+is used with the namespace replaced by `NS'`
+(e.g., `@[to_univ]` on `IsCompact.foo` generates `CompactSpace.foo`).
+If there is no default replacement for `NS`, then an error is reported.
+Default replacements are registered with `@[to_univ_ns]` on the `univ_simps` lemma
+relating the two predicates (e.g., `isCompact_univ_iff : IsCompact univ ↔ CompactSpace X`
+registers `IsCompact ↦ CompactSpace`), or with the command `to_univ_ns IsCompact => CompactSpace`.
+
+`@[to_univ (ns := Foo) ...]` uses `Foo` instead of the namespace chosen above, both for an explicit
+`newName` and for the default one; `(ns := _root_)` means the root namespace
+(e.g., `@[to_univ (ns := _root_) bar]` on `IsCompact.foo` generates `bar`, and
+`@[to_univ (ns := Foo)]` on `Bar.foo` generates `Foo.foo` even if `Bar` has no replacement).
+
+A docstring for the new lemma can be given as the last argument, as in `@[to_additive]`:
+`@[to_univ newName (drop := h) /-- The docstring. -/]`. Otherwise, the new lemma gets a docstring
+saying that it is a specialization of the original one.
 
 `@[to_univ? newName ...]` also prints the statement of the new lemma; this is useful in tests:
 `/-- info: ... -/ #guard_msgs in @[to_univ? newName] theorem ...`.
@@ -84,6 +112,105 @@ syntax (name := to_univ) "to_univ" "?"? toUnivArgs : attr
 
 @[inherit_doc to_univ]
 macro "to_univ?" rest:toUnivArgs : attr => `(attr| to_univ ? $rest)
+
+/-- The environment extension storing the default namespaces of the new declarations:
+`@[to_univ]` on `NS.thm` generates `NS'.thm` if `NS ↦ NS'` is in the map.
+The entries are added by `@[to_univ_ns]` and `to_univ_ns NS => NS'`. -/
+initialize namespaceExt : SimplePersistentEnvExtension (Name × Name) (NameMap Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn m p := m.insert p.1 p.2
+    addImportedFn as := as.foldl (init := {}) fun m a => a.foldl (init := m) fun m p =>
+      m.insert p.1 p.2
+  }
+
+/-- The default replacement for the namespace `ns`, if any. -/
+def namespaceMap? (env : Environment) (ns : Name) : Option Name :=
+  (namespaceExt.getState env).find? ns
+
+/-- Register `ns ↦ ns'` as the default namespace replacement.
+Registering the same entry twice is allowed; a conflicting entry is an error. -/
+def addNamespaceEntry (ns ns' : Name) : CoreM Unit := do
+  if let some old := namespaceMap? (← getEnv) ns then
+    if old == ns' then return
+    throwError "`to_univ_ns`: the namespace `{ns}` is already mapped to `{old}`"
+  modifyEnv (namespaceExt.addEntry · (ns, ns'))
+
+/--
+`to_univ_ns NS => NS'` makes `@[to_univ]` on `NS.thm` generate `NS'.thm` by default.
+Use `to_univ_ns NS => _root_` to map `NS` to the root namespace.
+Prefer `@[to_univ_ns]` on the `univ_simps` lemma relating the two predicates when there is one.
+-/
+syntax (name := toUnivNsCmd) "to_univ_ns " ident " => " ident : command
+
+elab_rules : command
+  | `(to_univ_ns $ns => $ns') => Command.liftCoreM do
+    addNamespaceEntry ns.getId (if ns'.getId == `_root_ then .anonymous else ns'.getId)
+
+/--
+`@[to_univ_ns]` on a lemma `P ... univ ... ↔ Q ...` (or `P ... univ ... = Q ...`)
+makes `@[to_univ]` on `P.thm` generate `Q.thm` by default.
+E.g., `@[univ_simps, to_univ_ns] theorem isCompact_univ_iff : IsCompact univ ↔ CompactSpace X`
+maps `IsCompact` to `CompactSpace`.
+
+Don't use it on lemmas like `Set.image_univ : f '' univ = range f`,
+where the head symbols don't correspond to namespaces of lemmas.
+-/
+syntax (name := «to_univ_ns») "to_univ_ns" : attr
+
+/-- The head constants of the two sides of the conclusion of `decl` (an `↔` or an `=`). -/
+def namespaceEntryOf (decl : Name) : MetaM (Name × Name) := do
+  let info ← getConstInfo decl
+  forallTelescopeReducing info.type fun _ concl => do
+    let concl ← whnfR concl
+    let some (lhs, rhs) := concl.iff? <|> (concl.eq?.map fun (_, a, b) => (a, b))
+      | throwError "`to_univ_ns`: the conclusion of `{.ofConstName decl}` is not an `↔` \
+          or an `=`:{indentExpr concl}"
+    unless lhs.containsConst (· == `Set.univ) do
+      throwError "`to_univ_ns`: the left-hand side does not mention `Set.univ`:{indentExpr lhs}"
+    let some l := lhs.getAppFn.constName?
+      | throwError "`to_univ_ns`: the left-hand side is not an application of a constant:\
+          {indentExpr lhs}"
+    let some r := rhs.getAppFn.constName?
+      | throwError "`to_univ_ns`: the right-hand side is not an application of a constant:\
+          {indentExpr rhs}"
+    return (privateToUserName l, privateToUserName r)
+
+initialize registerBuiltinAttribute {
+    name := `to_univ_ns
+    descr := "Register the default namespace for `@[to_univ]` using an `↔` or `=` lemma"
+    add := fun decl _ kind => do
+      unless kind == .global do throwAttrMustBeGlobal `to_univ_ns kind
+      let (ns, ns') ← (namespaceEntryOf decl).run'
+      addNamespaceEntry ns ns'
+  }
+
+/-- The name of the generated declaration for `src = NS.thm`.
+The namespace `NS` is replaced with `ns?` (where `_root_` means the root namespace) if it is given,
+otherwise with the default replacement registered by `@[to_univ_ns]`, if any.
+Then `tgt?` is resolved relative to the resulting namespace (unless it starts with `_root_`),
+and `tgt? = none` means `thm` (this is an error if no replacement for `NS` is available).
+The result is not mangled for privacy. -/
+def targetName (src : Name) (ns? tgt? : Option Name) : CoreM Name := do
+  let src := privateToUserName src
+  let ns := src.getPrefix
+  let env ← getEnv
+  let ns' := match ns? with
+    | some ns' => some (if ns' == `_root_ then .anonymous else ns')
+    | none => namespaceMap? env ns
+  match tgt? with
+  | some tgt =>
+    return if tgt.getRoot == `_root_ then tgt.replacePrefix `_root_ .anonymous
+      else ns'.getD ns ++ tgt
+  | none =>
+    let .str _ last := src
+      | throwError "`to_univ`: cannot generate a default name for {src}; provide a name"
+    let some ns' := ns'
+      | let what := if ns.isAnonymous then m!"the root namespace"
+          else m!"the namespace `{ns}`"
+        throwError "`to_univ`: {what} has no default replacement in \
+          `@[to_univ_ns]`; provide a name: `@[to_univ newName]` \
+          or a namespace: `@[to_univ (ns := Foo)]`"
+    return .str ns' last
 
 /-- Check whether `e` is syntactically of the form `Set α`; return `α`. -/
 def setArg? (e : Expr) : Option Expr :=
@@ -221,10 +348,30 @@ def findSetArgs (type : Expr) (sets : Array Ident) : MetaM (Array Nat) :=
 def dropArgString (names : Array Name) : String :=
   " (drop := " ++ " ".intercalate (names.toList.map toString) ++ ")"
 
+/-- The original text of an optional argument, preceded by a space (empty if it is absent). -/
+def reprintArg (stx : Syntax) : String :=
+  match stx.reprint.map (·.trimAscii.toString) with
+  | some s => if s.isEmpty then "" else " " ++ s
+  | none => ""
+
+/-- Make the binders named `names` explicit, both in the type `type` and in the proof `value`
+(which abstracts over the same binders). Also return the names that were found.
+Only the leading binders shared by `type` and `value` are considered. -/
+def makeExplicit (names : Array Name) : Expr → Expr → Expr × Expr × Array Name
+  | .forallE n d b bi, .lam n' d' b' bi' =>
+    let (b, b', found) := makeExplicit names b b'
+    if names.contains (userName n) then
+      (.forallE n d b .default, .lam n' d' b' .default, found.push (userName n))
+    else
+      (.forallE n d b bi, .lam n' d' b' bi', found)
+  | type, value => (type, value, #[])
+
 /-- Implementation of the `to_univ` attribute. -/
 def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name := do
   let `(attr| to_univ $[?%$verbose]? $args:toUnivArgs) := ref | throwUnsupportedSyntax
-  let `(toUnivArgs| $tgtId $[$sets?:setsArg]? $[$drop?:dropArg]? $optAttr) := args
+  let `(toUnivArgs| $[$ns?:nsArg]? $[$tgtId?]? $[$sets?:setsArg]? $[$drop?:dropArg]?
+      $[$explicit?:explicitArg]?
+      $optAttr $[$doc?]?) := args
     | throwUnsupportedSyntax
   unless kind == .global do throwAttrMustBeGlobal `to_univ kind
   let sets : Array Ident ← sets?.mapM (fun
@@ -233,11 +380,15 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
   let expected : Array Name ← drop?.mapM (fun
     | `(dropArg| (drop := $ids*)) => pure (ids.map (·.getId))
     | _ => throwUnsupportedSyntax) <&> (·.getD #[])
+  let explicitIds : Array Ident ← explicit?.mapM (fun
+    | `(explicitArg| (explicit := $ids*)) => pure ids
+    | _ => throwUnsupportedSyntax) <&> (·.getD #[])
   -- The new declaration is private if and only if the original one is.
   let isPrivate := isPrivateName src
-  let tgt := tgtId.getId
-  let tgt := if tgt.getRoot == `_root_ then tgt.replacePrefix `_root_ .anonymous
-    else (privateToUserName src).getPrefix ++ tgt
+  let nsName? : Option Name ← ns?.mapM fun
+    | `(nsArg| (ns := $id)) => pure id.getId
+    | _ => throwUnsupportedSyntax
+  let tgt ← targetName src nsName? (tgtId?.map (·.getId))
   let env ← getEnv
   let tgt := if isPrivate then mkPrivateName env tgt else tgt
   withExporting (isExporting := !isPrivate) <| MetaM.run' do
@@ -250,15 +401,21 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
     let (newType, newValue, dropped) ← transform setIdxs info.type value 0 {}
     let newType ← instantiateMVars newType
     let newValue ← instantiateMVars newValue
-    addDeclarationRangesFromSyntax tgt (← getRef) tgtId
+    let (newType, newValue, found) := makeExplicit (explicitIds.map (·.getId)) newType newValue
+    for id in explicitIds do
+      unless found.contains id.getId do
+        throwErrorAt id "`to_univ`: {id} is not an argument of the generated lemma\
+          {indentExpr newType}"
+    addDeclarationRangesFromSyntax tgt (← getRef) ((tgtId?.map (·.raw)).getD ref)
     warnIfImplicitIllTyped ref tgt newType
     -- Theorem bodies are never exposed.
     withoutExporting <| addDecl <| ← mkThmOrUnsafeDef
       { levelParams := info.levelParams, type := newType, name := tgt, value := newValue }
     if isProtected (← getEnv) src then
       setEnv <| addProtected (← getEnv) tgt
-    addDocStringCore tgt s!"Specialization of `{src}` to `Set.univ`, \
-      generated by the `@[to_univ]` attribute."
+    if doc?.isNone then
+      addDocStringCore tgt s!"Specialization of `{privateToUserName src}` to `Set.univ`, \
+        generated by the `@[to_univ]` attribute."
     -- Check that the dropped hypotheses are exactly the ones listed by the user.
     unless dropped.all expected.contains && expected.all dropped.contains do
       let msg := m!"`to_univ` dropped the hypotheses {dropped}, \
@@ -269,7 +426,14 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
         | none, some stx => (stx.raw, "(sets := " ++
             " ".intercalate (sets.toList.map fun (s : Ident) => toString s.getId) ++ ")" ++
             dropArgString dropped)
-        | none, none => (tgtId.raw, toString tgtId.getId ++ dropArgString dropped)
+        | none, none => match tgtId? with
+          | some tgtId => (tgtId.raw, toString tgtId.getId ++ dropArgString dropped)
+          -- No name: rewrite the whole attribute (`to_univ?` is a macro, so we can't insert
+          -- the argument right after the keyword).
+          | none => (ref, "to_univ" ++ (if verbose.isSome then "?" else "") ++
+              ((ns?.map reprintArg).getD "") ++
+              dropArgString dropped ++ ((explicit?.map reprintArg).getD "") ++
+              reprintArg optAttr ++ ((doc?.map reprintArg).getD ""))
       logWarningAt ((drop?.map fun (s : TSyntax ``dropArg) => s.raw).getD ref) <| msg ++
         (← MessageData.hint m!"Update the list of dropped hypotheses:"
           #[{ suggestion := .string text, span? := span }] (ref? := span))
@@ -277,7 +441,12 @@ def toUnivImpl (src : Name) (ref : Syntax) (kind : AttributeKind) : AttrM Name :
       let attrs ← elabOptAttrArg optAttr
       Term.applyAttributes src attrs
       Term.applyAttributes tgt attrs
-      Term.addTermInfo' tgtId (← mkConstWithLevelParams tgt) (isBinder := true)
+      if let some tgtId := tgtId? then
+        Term.addTermInfo' tgtId (← mkConstWithLevelParams tgt) (isBinder := true)
+      -- TODO: `Syntax.missing` means we do not add binders to the context,
+      -- so the docstring is going to have incomplete syntax highlighting.
+      if let some doc := doc? then
+        addDocString tgt Syntax.missing doc
     if verbose.isSome then
       logInfoAt ref (.signature tgt)
   return tgt

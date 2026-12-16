@@ -32,3 +32,21 @@ info: continuousAt_tendsto.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Topological
   {x : X} (hf : ContinuousAt f x) : Tendsto f (𝓝 x) (𝓝 (f x))
 -/
 #guard_msgs (whitespace := lax) in #check continuousAt_tendsto
+
+/-! Default namespaces registered by `@[to_univ_ns]` in Mathlib. -/
+
+@[to_univ]
+theorem ContinuousOn.toUnivNsTest {f : X → Y} {s : Set X} (hf : ContinuousOn f s) :
+    ContinuousOn f s := hf
+
+/-- info: Continuous.toUnivNsTest.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Continuous f) : Continuous f -/
+#guard_msgs (whitespace := lax) in #check Continuous.toUnivNsTest
+
+@[to_univ]
+theorem ContinuousWithinAt.toUnivNsTest {f : X → Y} {s : Set X} {x : X}
+    (hf : ContinuousWithinAt f s x) : ContinuousWithinAt f s x := hf
+
+/-- info: ContinuousAt.toUnivNsTest.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} {x : X} (hf : ContinuousAt f x) : ContinuousAt f x -/
+#guard_msgs (whitespace := lax) in #check ContinuousAt.toUnivNsTest
