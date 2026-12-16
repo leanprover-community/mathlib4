@@ -12,6 +12,9 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composable arrows
 
@@ -32,6 +35,7 @@ In the namespace `CategoryTheory.ComposableArrows`, we provide constructors
 like `mk₁ f`, `mk₂ f g`, `mk₃ f g h` for `ComposableArrows C n` for small `n`.
 
 TODO (@joelriou):
+
 * construct some elements in `ComposableArrows m (Fin (n + 1))` for small `n`
   the precomposition with which shall induce functors
   `ComposableArrows C n ⥤ ComposableArrows C m` which correspond to simplicial operations
@@ -48,7 +52,7 @@ New `simprocs` that run even in `dsimp` have caused breakages in this file.
 
 For now, we just turn off the offending simprocs in this file.
 
-*However*, hopefully it is possible to refactor the material here so that no disabling of
+_However_, hopefully it is possible to refactor the material here so that no disabling of
 simprocs is needed.
 
 See issue https://github.com/leanprover-community/mathlib4/issues/27382.
@@ -116,7 +120,7 @@ lemma naturality' (φ : F ⟶ G) (i j : ℕ) (hij : i ≤ j := by valid)
   φ.naturality _
 
 /-- Constructor for `ComposableArrows C 0`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def mk₀ (X : C) : ComposableArrows C 0 := (Functor.const (Fin 1)).obj X
 
 namespace Mk₁
@@ -516,20 +520,20 @@ def whiskerLeftFunctor (Φ : Fin (n + 1) ⥤ Fin (m + 1)) :
   map f := Functor.whiskerLeft Φ f
 
 /-- The functor `Fin n ⥤ Fin (n + 1)` which sends `i` to `i.succ`. -/
-@[simps]
+@[simps, implicit_reducible]
 def _root_.Fin.succFunctor (n : ℕ) : Fin n ⥤ Fin (n + 1) where
   obj i := i.succ
   map {_ _} hij := homOfLE (Fin.succ_le_succ_iff.2 (leOfHom hij))
 
 /-- The functor `Fin (l + 1) ⥤ Fin (n + 1)` which sends `i` to `k + i` -/
-@[simps!]
+@[simps!, implicit_reducible]
 def _root_.Fin.natAddLEFunctor {n k l : ℕ} (h : k + l ≤ n) : Fin (l + 1) ⥤ Fin (n + 1) where
   obj := fun ⟨i, _⟩ => ⟨k + i , by lia⟩
   map {_ _} hij := homOfLE (by rw [Fin.le_iff_val_le_val]; simpa using (leOfHom hij))
 
 /-- The functor `ComposableArrows C n ⥤ ComposableArrows C l` obtained by precomposition with
 the functor `Fin.natAddLEFunctor`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def natAddLEFunctor {n k l : ℕ} (h : k + l ≤ n) :
     ComposableArrows C n ⥤ ComposableArrows C l :=
   whiskerLeftFunctor (Fin.natAddLEFunctor h)
@@ -610,7 +614,6 @@ lemma hom_ext_succ {F G : ComposableArrows C (n + 1)} {f g : F ⟶ G}
   · exact congr_app h₁ ⟨i, by valid⟩
 
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Inductive construction of isomorphisms in `ComposableArrows C (n + 1)`: in order to
 construct an isomorphism `F ≅ G`, it suffices to provide `α : F.obj' 0 ≅ G.obj' 0` and
 `β : F.δ₀ ≅ G.δ₀` such that `F.map' 0 1 ≫ app' β.hom 0 = α.hom ≫ G.map' 0 1`. -/
@@ -998,6 +1001,7 @@ lemma mk₅_surjective (X : ComposableArrows C 5) :
     ext₅ rfl rfl rfl rfl rfl rfl (by simp) (by simp) (by simp) (by simp) (by simp)⟩
 
 /-- The `i`th arrow of `F : ComposableArrows C n`. -/
+@[implicit_reducible]
 def arrow (i : ℕ) (hi : i < n := by valid) :
     ComposableArrows C 1 := mk₁ (F.map' i (i + 1))
 

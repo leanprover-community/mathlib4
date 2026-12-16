@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqu
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Filtered
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing colimits from finite colimits and filtered colimits
 
@@ -23,7 +26,6 @@ We also deduce the dual statement by invoking the original statement in `Cᵒᵖ
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -190,7 +192,6 @@ def liftToFinsetObj (F : Discrete α ⥤ C) : (Finset (Discrete α))ᵒᵖ ⥤ C
   obj s := ∏ᶜ (fun x : s.unop => F.obj x)
   map {Y _} h := Pi.lift fun y =>
     Pi.π (fun (x : { x // x ∈ Y.unop }) => F.obj x) ⟨y, h.unop.down.down y.property⟩
-
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
+import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormDet
 import Mathlib.Tactic.Simproc.IsIndecomposable
@@ -21,16 +22,20 @@ This file defines Cartan matrices for simple Lie algebras, both the exceptional 
 (E₆, E₇, E₈, F₄, G₂) and the classical infinite families (A, B, C, D), as well as the
 generalized Eₙ family obtained by continuing the E-type Dynkin diagram.
 
-It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`.
+It also defines the predicate that a matrix is a finite-type Cartan matrix `Matrix.IsFiniteCartan`,
+and shows that two distinct indices of such a matrix are joined by at most a triple bond
+(`Matrix.IsFiniteCartan.pair_apply_apply_mem_set`).
 
 ## Main definitions
 
 ### Exceptional types and the E family
+
 * `CartanMatrix.E` : The Cartan matrix of type Eₙ
 * `CartanMatrix.F₄` : The Cartan matrix of type F₄
 * `CartanMatrix.G₂` : The Cartan matrix of type G₂
 
 ### Classical types
+
 * `CartanMatrix.A` : The Cartan matrix of type Aₙ₋₁ (corresponding to sl(n))
 * `CartanMatrix.B` : The Cartan matrix of type Bₙ (corresponding to so(2n+1))
 * `CartanMatrix.C` : The Cartan matrix of type Cₙ (corresponding to sp(2n))
@@ -38,8 +43,8 @@ It also defines the predicate that a matrix is a finite-type Cartan matrix `Matr
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968] plates I -- IX
-* [J. Humphreys, *Introduction to Lie Algebras and Representation Theory*][humphreys1972]
+* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_][bourbaki1968] plates I -- IX
+* [J. Humphreys, _Introduction to Lie Algebras and Representation Theory_][humphreys1972]
   Chapter 11
 
 ## Tags
@@ -47,9 +52,9 @@ It also defines the predicate that a matrix is a finite-type Cartan matrix `Matr
 cartan matrix, lie algebra, dynkin diagram
 -/
 
-@[expose] public section
-
 open Function Matrix Set
+
+@[expose] public section
 
 namespace CartanMatrix
 
@@ -107,6 +112,17 @@ lemma E_eight_eq :
 @[deprecated "Use `E 8` instead" (since := "2026-07-29")]
 abbrev E₈ : Matrix (Fin 8) (Fin 8) ℤ := E 8
 
+lemma E_nine_eq :
+    E 9 = !![ 2,  0, -1,  0,  0,  0,  0,  0,  0;
+              0,  2,  0, -1,  0,  0,  0,  0,  0;
+             -1,  0,  2, -1,  0,  0,  0,  0,  0;
+              0, -1, -1,  2, -1,  0,  0,  0,  0;
+              0,  0,  0, -1,  2, -1,  0,  0,  0;
+              0,  0,  0,  0, -1,  2, -1,  0,  0;
+              0,  0,  0,  0,  0, -1,  2, -1,  0;
+              0,  0,  0,  0,  0,  0, -1,  2, -1;
+              0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
+
 /-- The Cartan matrix of type F₄. See [bourbaki1968] plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
   !![ 2, -1,  0,  0;
@@ -147,15 +163,19 @@ def C (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       if i.val = n - 1 then -2 else -1
     else 0
 
-/-- The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)). -/
+/-- The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
+
+Note that rows are columns have the opposite ordering to Bourbaki. Thus the first three nodes in the
+corresponding Dynkin diagram are the non-linear part of the diagram. See `CartanMatrix.D_three` and
+`CartanMatrix.D_four`. -/
 def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j =>
     if i = j then 2
     else if n ≤ 2 then 0
-    else if i.val + 1 = j.val ∧ j.val + 2 < n then -1
-    else if j.val + 1 = i.val ∧ i.val + 2 < n then -1
-    else if i.val + 3 = n ∧ (j.val + 2 = n ∨ j.val + 1 = n) then -1
-    else if j.val + 3 = n ∧ (i.val + 2 = n ∨ i.val + 1 = n) then -1
+    else if i.val = 2 ∧ j.val < 2 then -1
+    else if j.val = 2 ∧ i.val < 2 then -1
+    else if i.val + 1 = j.val ∧ i.val ≥ 2 then -1
+    else if j.val + 1 = i.val ∧ j.val ≥ 2 then -1
     else 0
 
 /-! ### Properties -/
@@ -199,6 +219,35 @@ theorem A_isSymm : (A n).IsSymm := A_transpose n
 
 theorem D_isSymm : (D n).IsSymm := D_transpose n
 
+/-! ### Symmetries -/
+
+/-- Reversing the order of the indices is a symmetry of the path `Aₙ`. -/
+theorem A_submatrix_revPerm :
+    (A n).submatrix Fin.revPerm Fin.revPerm = A n := by
+  ext i j
+  simp [A, Fin.ext_iff]
+  lia
+
+theorem D_submatrix_swap [n.AtLeastTwo] (e : Equiv.Perm (Fin n)) (he₀ : e 0 = 1) (he₁ : e 1 = 0)
+    (he : ∀ i, 2 ≤ i.val → e i = i) :
+    (D n).submatrix e e = D n := by
+  have h1 : 1 % n = 1 := Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt
+  ext i j
+  simp only [D, submatrix_apply, of_apply, Fin.ext_iff]
+  grind
+
+theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
+    (D n).submatrix (Equiv.swap 0 1) (Equiv.swap 0 1) = D n :=
+  D_submatrix_swap n _ (by simp) (by simp) fun i hi ↦ by
+    apply Equiv.swap_apply_of_ne_of_ne
+    · lia
+    · rintro rfl
+      simp [Nat.mod_eq_of_lt Nat.AtLeastTwo.one_lt] at hi
+
+@[simp] lemma E_submatrix_castLE {m n : ℕ} (h : m ≤ n) :
+    (E n).submatrix (Fin.castLE h) (Fin.castLE h) = E m := by
+  ext; simp [E]
+
 /-! ### Small cases -/
 
 theorem A_one : A 1 = !![2] := by decide
@@ -225,18 +274,16 @@ theorem B_two : B 2 = !![ 2, -2;
 theorem C_two : C 2 = !![ 2, -1;
                          -2,  2] := by decide
 
-theorem D_three : D 3 = !![ 2, -1, -1;
-                           -1,  2,  0;
-                           -1,  0,  2] := by decide
+theorem D_three : D 3 = !![ 2,  0, -1;
+                            0,  2, -1;
+                           -1, -1,  2] := by decide
 
-theorem D_three' : (D 3).reindex c[0, 1] c[0, 1] = A 3 := by decide
+theorem D_three' : (D 3).reindex c[1, 2] c[1, 2] = A 3 := by decide
 
-theorem D_four : D 4 = !![ 2, -1,  0,  0;
-                          -1,  2, -1, -1;
-                           0, -1,  2,  0;
-                           0, -1,  0,  2] := by decide
-
-
+theorem D_four : D 4 = !![ 2,  0, -1,  0;
+                           0,  2, -1,  0;
+                          -1, -1,  2, -1;
+                           0,  0, -1,  2] := by decide
 
 /-! ### Exceptional matrix diagonal entries -/
 
@@ -255,7 +302,6 @@ theorem E₈_diag (i : Fin 8) : E 8 i i = 2 := E_diag 8 i
 @[simp] theorem F₄_diag (i : Fin 4) : F₄ i i = 2 := by fin_cases i <;> decide
 
 @[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> decide
-
 
 /-! ### Exceptional matrix off-diagonal entries -/
 
@@ -471,6 +517,46 @@ theorem isIndecomposable_F₄ : F₄.IsIndecomposable := by
 theorem isIndecomposable_G₂ : G₂.IsIndecomposable := by
   simp only [G₂, reduceIsIndecomposable]
 
+section PosDef
+
+lemma posSemidef_E_nine : (E 9).PosSemidef := by
+  refine posSemidef_iff_dotProduct_mulVec.2 ⟨by simp [E_isSymm], fun x ↦ ?_⟩
+  simp [E_nine_eq, dotProduct, mulVec, Fin.sum_univ_succ]
+  linarith [sq_nonneg (2 * x 0 - x 2), sq_nonneg (2 * x 1 - x 3), sq_nonneg (3 * x 2 - 2 * x 3),
+    sq_nonneg (5 * x 3 - 6 * x 4), sq_nonneg (4 * x 4 - 5 * x 5), sq_nonneg (3 * x 5 - 4 * x 6),
+    sq_nonneg (2 * x 6 - 3 * x 7), sq_nonneg (x 7 - 2 * x 8)]
+
+/-- `E n` is positive semidefinite if and only if `n ≤ 9`. -/
+@[simp] lemma posSemidef_E_iff {n : ℕ} : (E n).PosSemidef ↔ n ≤ 9 := by
+  refine ⟨fun h ↦ ?_, fun hn ↦ by simpa using posSemidef_E_nine.submatrix (Fin.castLE hn)⟩
+  by_contra! hn
+  apply h.submatrix (Fin.castLE hn) |>.dotProduct_mulVec_nonneg
+    ![5, 6, 9, 13, 11, 9, 7, 5, 3, 2] |>.not_gt
+  rw [E_submatrix_castLE]
+  decide
+
+alias ⟨_, posSemidef_E_of_le⟩ := posSemidef_E_iff
+
+lemma posDef_E_eight : (E 8).PosDef := by
+  have h := posSemidef_E_iff.mpr (by simp : 8 ≤ 9)
+  rw [posDef_iff_dotProduct_mulVec]
+  refine ⟨h.isHermitian, fun x hx ↦ (h.dotProduct_mulVec_nonneg x).lt_of_ne' fun h0 ↦ hx ?_⟩
+  have := h.dotProduct_mulVec_zero_iff.mp h0
+  simp [E_eight_eq, funext_iff, Fin.forall_fin_succ, dotProduct, Fin.sum_univ_succ] at this ⊢
+  grind
+
+/-- `E n` is positive definite if and only if `n ≤ 8`. -/
+@[simp] lemma posDef_E_iff {n : ℕ} : (E n).PosDef ↔ n ≤ 8 := by
+  refine ⟨fun h ↦ by grind [h.det_pos, E_det], fun hn ↦ ?_⟩
+  rw [← E_submatrix_castLE hn]
+  exact posDef_E_eight.submatrix (Fin.castLE_injective hn)
+
+alias ⟨_, posDef_E_of_le⟩ := posDef_E_iff
+
+lemma posDef_E_six : (E 6).PosDef := by simp
+lemma posDef_E_seven : (E 7).PosDef := by simp
+
+end PosDef
 end Properties
 
 end CartanMatrix
@@ -487,7 +573,67 @@ structure Matrix.IsFiniteCartan {ι : Type*} [Fintype ι] [DecidableEq ι] (M : 
     extends IsGeneralizedCartan M where
   exists_posDef' : ∃ d : ι → ℤ, (∀ i, 0 < d i) ∧ ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d * M) *ᵥ x)
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℤ}
+variable {ι : Type*} {M : Matrix ι ι ℤ}
+
+namespace Matrix.IsGeneralizedCartan
+
+variable (hM : M.IsGeneralizedCartan)
+include hM
+
+protected lemma transpose : Mᵀ.IsGeneralizedCartan where
+  diag i := hM.diag i
+  offDiag_nonpos i j hij := hM.offDiag_nonpos j i hij.symm
+  zero_comm i j := hM.zero_comm j i
+
+omit hM in
+@[simp] protected lemma transpose_iff :
+    Mᵀ.IsGeneralizedCartan ↔ M.IsGeneralizedCartan :=
+  ⟨fun h ↦ by simpa using h.transpose, IsGeneralizedCartan.transpose⟩
+
+lemma lt_zero_comm {i j : ι} : M i j < 0 ↔ M j i < 0 := by
+  rcases eq_or_ne i j with rfl | hij; · rfl
+  grind [hM.zero_comm i j, hM.offDiag_nonpos i j hij, hM.offDiag_nonpos j i hij.symm]
+
+lemma mul_nonneg_of_ne (i j : ι) : 0 ≤ M i j * M j i := by
+  rcases eq_or_ne i j with rfl | h
+  · simp [hM.diag]
+  · exact mul_nonneg_of_nonpos_of_nonpos (hM.offDiag_nonpos i j h) (hM.offDiag_nonpos j i h.symm)
+
+lemma mul_eq_one_iff {i j : ι} :
+    M i j * M j i = 1 ↔ M i j = -1 ∧ M j i = -1 := by
+  refine ⟨fun h ↦ ?_, fun ⟨h₁, h₂⟩ ↦ by simp [h₁, h₂]⟩
+  have hij : i ≠ j := by rintro rfl; simp [hM.diag] at h
+  have := hM.offDiag_nonpos i j hij
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' h with h' | h' <;> lia
+
+lemma eq_neg_one_and_eq_neg_one_or_two_le_mul {i j : ι} (h : M i j ≠ 0) :
+    M i j = -1 ∧ M j i = -1 ∨ 2 ≤ M i j * M j i := by
+  rw [← hM.mul_eq_one_iff]
+  have := mul_ne_zero h <| (hM.zero_comm i j).not.mp h
+  have := hM.mul_nonneg_of_ne i j
+  lia
+
+section Submatrix
+
+variable {κ : Type*}
+
+protected lemma submatrix {f : κ → ι} (hf : Injective f) :
+    (M.submatrix f f).IsGeneralizedCartan where
+  diag i := hM.diag (f i)
+  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
+  zero_comm i j := hM.zero_comm (f i) (f j)
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsGeneralizedCartan ↔ M.IsGeneralizedCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
+
+end Matrix.IsGeneralizedCartan
+
+variable [Fintype ι] [DecidableEq ι]
 
 namespace Matrix.IsFiniteCartan
 
@@ -524,16 +670,21 @@ lemma exists_mul_mulVec_pos {x : ι → ℤ} (hx : x ≠ 0) :
   by_contra! hc
   exact hx <| hM.eq_zero_iff_forall.mpr hc
 
+lemma mulVec_eq_zero_iff {x : ι → ℤ} : M *ᵥ x = 0 ↔ x = 0 :=
+  ⟨fun h ↦ hM.eq_zero_iff_forall'.mpr (by simp [h]), by rintro rfl; simp⟩
+
 lemma det_ne_zero : M.det ≠ 0 := by
   by_contra h
   obtain ⟨v, hv, hMv⟩ := exists_mulVec_eq_zero_iff.mpr h
   simpa [hMv] using hM.exists_mul_mulVec_pos hv
 
-protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ → ι} (hf : Injective f) :
+section Submatrix
+
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+protected theorem submatrix {f : κ → ι} (hf : Injective f) :
     (M.submatrix f f).IsFiniteCartan where
-  diag i := hM.diag (f i)
-  offDiag_nonpos i j h := hM.offDiag_nonpos (f i) (f j) (hf.ne h)
-  zero_comm i j := hM.zero_comm (f i) (f j)
+  toIsGeneralizedCartan := hM.toIsGeneralizedCartan.submatrix hf
   exists_posDef' := by
     obtain ⟨d, hd, h⟩ := hM.exists_posDef'
     refine ⟨d ∘ f, fun i ↦ hd (f i), fun x hx ↦ ?_⟩
@@ -545,6 +696,18 @@ protected theorem submatrix {κ : Type*} [Fintype κ] [DecidableEq κ] {f : κ �
     convert h y (fun h0 ↦ hx <| by simp [← hy, h0]) using 1
     simp only [dotProduct_diagonal_mul_mulVec, hmul]
     exact Fintype.sum_of_injective f hf _ _ (by aesop) (by aesop)
+
+/-- A relabelling of a finite Cartan matrix is a finite Cartan matrix. -/
+protected lemma reindex (e : ι ≃ κ) : (M.reindex e e).IsFiniteCartan :=
+  hM.submatrix e.symm.injective
+
+omit hM in
+@[simp] lemma submatrix_equiv_iff {σ : κ ≃ ι} :
+    (M.submatrix σ σ).IsFiniteCartan ↔ M.IsFiniteCartan := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.submatrix σ.injective⟩
+  simpa using h.submatrix σ.symm.injective
+
+end Submatrix
 
 lemma exists_apply_ne_zero_and [Nonempty ι] :
     ∃ i j, M i j ≠ 0 ∧ ∀ k ≠ i, M i k ≠ 0 → k = j := by
@@ -585,21 +748,23 @@ protected theorem isPosSymmetrizable : M.IsPosSymmetrizable := by
   exact .mk_of_forall_ne (k := v) e' he' aux' ⟨|M v w|, abs_pos.mpr hvw, |M w v| * e' w,
     mul_pos (abs_pos.mpr <| (hM.zero_comm v w).not.mp hvw) (he' w), aux⟩
 
+lemma nonneg_of_mulVec_nonneg {u : ι → ℤ} (hMu : 0 ≤ M *ᵥ u) : 0 ≤ u := by
+  suffices u ⊓ 0 = 0 from inf_eq_right.mp this
+  have h₁ : u ⊓ 0 ≤ u := inf_le_left
+  have h₂ : u ⊓ 0 ≤ 0 := inf_le_right
+  refine hM.eq_zero_iff_forall.mpr fun i ↦
+    (mul_nonpos_of_nonpos_of_nonneg (h₂ i) (hMu i)).trans' ?_
+  simp_rw [mulVec, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_sum fun j _ ↦ ?_
+  rcases eq_or_ne i j with rfl | hij
+  · rcases le_total (u i) 0 with h | h <;> simp [h]
+  · exact mul_le_mul_of_nonpos_left
+      (mul_le_mul_of_nonpos_left (h₁ j) (hM.offDiag_nonpos i j hij)) (h₂ i)
+
 lemma exists_pos_and_mulVec_pos : ∃ u : ι → ℤ, (∀ i, 0 < u i) ∧ (∀ i, 0 < (M *ᵥ u) i) := by
   obtain ⟨u, hMu⟩ : ∃ u, ∀ i, 0 < (M *ᵥ u) i :=
     ⟨M.adjugate *ᵥ M.det, by simp [mul_adjugate, mul_self_pos.mpr hM.det_ne_zero]⟩
-  have hu : 0 ≤ u := by
-    suffices u ⊓ 0 = 0 from inf_eq_right.mp this
-    have h₁ : u ⊓ 0 ≤ u := inf_le_left
-    have h₂ : u ⊓ 0 ≤ 0 := inf_le_right
-    refine hM.eq_zero_iff_forall.mpr fun i ↦
-      (mul_nonpos_of_nonpos_of_nonneg (h₂ i) (hMu i).le).trans' ?_
-    simp_rw [mulVec, dotProduct, Finset.mul_sum]
-    refine Finset.sum_le_sum fun j _ ↦ ?_
-    rcases eq_or_ne i j with rfl | hij
-    · rcases le_total (u i) 0 with h | h <;> simp [h]
-    · exact mul_le_mul_of_nonpos_left
-        (mul_le_mul_of_nonpos_left (h₁ j) (hM.offDiag_nonpos i j hij)) (h₂ i)
+  have hu : 0 ≤ u := hM.nonneg_of_mulVec_nonneg fun i ↦ (hMu i).le
   refine ⟨u, fun i ↦ ?_, hMu⟩
   suffices 0 < ∑ j ∈ {i}, M i j * u j by simpa [hM.diag] using this
   exact (hMu i).trans_le <| Finset.sum_le_sum_of_subset_of_nonpos (Finset.subset_univ _)
@@ -663,10 +828,7 @@ protected lemma transpose :
   set d' : ι → ℤ := fun i ↦ ∏ j ∈ Finset.univ.erase i, d j with hd'
   have hd'_pos (i : ι) : 0 < d' i := Finset.prod_pos fun j _ ↦ hd_pos j
   suffices ∀ x ≠ 0, 0 < x ⬝ᵥ ((diagonal d' * Mᵀ) *ᵥ x) from
-    { diag i := by simpa using hM.diag i
-      offDiag_nonpos i j hij := by simpa using hM.offDiag_nonpos j i hij.symm
-      zero_comm i j := by simpa using hM.zero_comm j i
-      exists_posDef' := ⟨d', hd'_pos, this⟩ }
+    ⟨hM.toIsGeneralizedCartan.transpose, d', hd'_pos, this⟩
   set C : ℤ := ∏ j, d j with hC
   have hCd (i : ι) : d i * d' i = C := Finset.mul_prod_erase _ _ (Finset.mem_univ i)
   have hsymm (i j : ι) : d' i * M j i = d' j * M i j := by
@@ -688,6 +850,26 @@ omit hM in
 @[simp] protected lemma transpose_iff :
     Mᵀ.IsFiniteCartan ↔ M.IsFiniteCartan :=
   ⟨fun h ↦ by simpa using h.transpose, IsFiniteCartan.transpose⟩
+
+/-- Two distinct indices are joined by at most three bonds: the `2 × 2` principal minor
+`4 - Mᵢⱼ Mⱼᵢ` is positive. -/
+lemma mul_lt_four {i j : ι} (hij : i ≠ j) : M i j * M j i < 4 := by
+  have h := (hM.submatrix (injective_pair_iff_ne.mpr hij)).det_pos
+  rw [det_fin_two] at h
+  simp [hM.diag] at h
+  linarith
+
+lemma pair_apply_apply_mem_set {i j : ι} (hij : i ≠ j) :
+    (M i j, M j i) ∈ ({(0, 0), (-1, -1), (-1, -2), (-2, -1), (-1, -3), (-3, -1)} : Set _) := by
+  have h₁ := hM.offDiag_nonpos i j hij
+  have h₂ := hM.offDiag_nonpos j i hij.symm
+  have h₃ := hM.mul_lt_four hij
+  obtain h | h := eq_or_ne (M i j) 0
+  · simp [h, (hM.zero_comm i j).mp h]
+  have h' : M j i ≠ 0 := by simpa [hM.zero_comm] using h
+  have : -3 ≤ M i j := by nlinarith [show M j i ≤ -1 by lia]
+  have : -3 ≤ M j i := by nlinarith [show M i j ≤ -1 by lia]
+  interval_cases M i j <;> interval_cases M j i <;> first | decide | lia
 
 end Matrix.IsFiniteCartan
 

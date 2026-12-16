@@ -18,19 +18,21 @@ Define the Frobenius morphism, and show it is an isomorphism iff the exponential
 isomorphism.
 
 ## TODO
+
 Some of the results here are true more generally for closed objects and for closed monoidal
 categories, and these could be generalised.
 
 ## References
+
 https://ncatlab.org/nlab/show/cartesian+closed+functor
 https://ncatlab.org/nlab/show/Frobenius+reciprocity
 
 ## Tags
+
 Frobenius reciprocity, Cartesian closed functor
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -173,7 +175,8 @@ theorem expComparison_iso_of_frobeniusMorphism_iso (h : L ⊣ F) (A : C)
   rw [← frobeniusMorphism_mate F h]; infer_instance
 
 open Limits in
-/-- If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
+/--
+If `F` is full and faithful, and has a left adjoint which preserves binary products, then it is
 Cartesian closed.
 
 TODO: Show the converse, that if `F` is Cartesian closed and its left adjoint preserves binary

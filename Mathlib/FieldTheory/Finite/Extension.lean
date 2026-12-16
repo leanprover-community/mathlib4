@@ -7,6 +7,9 @@ module
 
 public import Mathlib.FieldTheory.Finite.GaloisField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extensions of finite fields
 
@@ -17,7 +20,6 @@ non-unique isomorphism) extension `l` of `k` of any given degree `n > 0`.
 
 This extension is Galois with cyclic Galois group of degree `n`, and the (arithmetic) Frobenius map
 `x ↦ x ^ q` is a generator.
-
 
 ## Main definition
 
@@ -200,19 +202,35 @@ namespace Polynomial
 
 variable {k}
 
-theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime {f : k[X]} (hd : 0 < f.natDegree) :
-    Irreducible f ↔ f ∣ X ^ Nat.card k ^ f.natDegree - X ∧
+theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime {f : k[X]} :
+    Irreducible f ↔ 0 < f.natDegree ∧ f ∣ X ^ Nat.card k ^ f.natDegree - X ∧
       ∀ m, m ∣ f.natDegree → m ≠ f.natDegree → IsCoprime f (X ^ Nat.card k ^ m - X) := by
   constructor
   · intro hi
     simp_rw [hi.coprime_iff_not_dvd, ← hi.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X]
-    exact ⟨dvd_rfl, fun m hm hmne h ↦ hmne (dvd_antisymm hm h)⟩
-  · rintro ⟨hfdvd, h⟩
+    exact ⟨hi.natDegree_pos, dvd_rfl, fun m hm hmne h ↦ hmne (dvd_antisymm hm h)⟩
+  · rintro ⟨hd, hfdvd, h⟩
     obtain ⟨a, hai, advd⟩ := exists_irreducible_of_natDegree_pos hd
     refine (associated_of_dvd_of_natDegree_le advd (ne_zero_of_natDegree_gt hd) ?_).irreducible hai
     by_contra! hlt
     refine hai.not_isUnit ((h _ ?_ hlt.ne).isUnit_of_dvd' advd ?_)
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mpr (advd.trans hfdvd)
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mp dvd_rfl
+
+/-- **Rabin's irreducibility test**: a polynomial `f` of degree `n` over a finite field of
+cardinality `q` is irreducible if and only if `n > 0`, `f` divides `X ^ q ^ n - X`, and
+`f` is coprime to `X ^ q ^ (n / p) - X` for every prime `p` dividing `n`. -/
+theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime' {f : k[X]} :
+    Irreducible f ↔ 0 < f.natDegree ∧ f ∣ X ^ Nat.card k ^ f.natDegree - X ∧
+      ∀ p, p.Prime → p ∣ f.natDegree → IsCoprime f (X ^ Nat.card k ^ (f.natDegree / p) - X) := by
+  rw [irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime, and_congr_right_iff]
+  intro hd
+  refine and_congr_right' ?_
+  constructor
+  · intro hm p hp hpdvd
+    exact hm (f.natDegree / p) (Nat.div_dvd_of_dvd hpdvd) (Nat.div_lt_self hd hp.one_lt).ne
+  · intro h m hmdvd hmne
+    obtain ⟨p, hp, hpdvd, hmdvd⟩ := Nat.exists_prime_and_dvd_and_dvd_div hmdvd hmne
+    exact (h p hp hpdvd).of_isCoprime_of_dvd_right (dvd_pow_pow_sub_self_of_dvd hmdvd)
 
 end Polynomial

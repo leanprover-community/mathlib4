@@ -14,12 +14,16 @@ public import Mathlib.Data.Matrix.Diagonal
 
 import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrix multiplication
 
 This file defines vector and matrix multiplication
 
 ## Main definitions
+
 * `dotProduct`: the dot product between two vectors
 * `Matrix.mul`: multiplication of two matrices
 * `Matrix.mulVec`: multiplication of a matrix with a vector
@@ -70,6 +74,7 @@ variable [Fintype m] [Fintype n]
 /-- `dotProduct v w` is the sum of the entrywise products `v i * w i`.
 
 This is available in bundled forms as:
+
 * `dotProductBilin`
 * `dotProductEquiv`
 -/
@@ -181,7 +186,6 @@ theorem diagonal_dotProduct (i : m) : diagonal v i ⬝ᵥ w = v i * w i := by
   have : ∀ j ≠ i, diagonal v i j * w j = 0 := fun j hij => by
     simp [diagonal_apply_ne' _ hij]
   convert! Finset.sum_eq_single i (fun j _ => this j) _ using 1 <;> simp
-
 
 @[simp]
 theorem dotProduct_diagonal (i : m) : v ⬝ᵥ diagonal w i = v i * w i := by
@@ -306,6 +310,7 @@ namespace Matrix
 This is currently only defined when `m` is finite.
 
 This is available in bundled forms as:
+
 * `Matrix.addMonoidHomMulLeft`
 * `Matrix.addMonoidHomMulRight`
 -/
@@ -334,8 +339,9 @@ theorem two_mul_expl {R : Type*} [NonUnitalNonAssocSemiring R] (A B : Matrix (Fi
     (A * B) 0 1 = A 0 0 * B 0 1 + A 0 1 * B 1 1 ∧
     (A * B) 1 0 = A 1 0 * B 0 0 + A 1 1 * B 1 0 ∧
     (A * B) 1 1 = A 1 0 * B 0 1 + A 1 1 * B 1 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · rw [Matrix.mul_apply, Finset.sum_fin_eq_sum_range, Finset.sum_range_succ, Finset.sum_range_succ]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals
+    rw [Matrix.mul_apply, Finset.sum_fin_eq_sum_range, Finset.sum_range_succ, Finset.sum_range_succ]
     simp
 
 section AddCommMonoid
@@ -623,7 +629,7 @@ theorem IsStablyFiniteRing.of_injective [FunLike F R S] [RingHomClass F R S] (f 
 
 theorem RingEquiv.isStablyFiniteRing_iff [EquivLike F R S] [RingEquivClass F R S] (f : F) :
     IsStablyFiniteRing R ↔ IsStablyFiniteRing S where
-  mp _ := .of_injective _ (RingEquivClass.toRingEquiv f).symm.injective
+  mp _ := .of_injective _ (RingEquiv.ofClass f).symm.injective
   mpr _ := .of_injective f (EquivLike.injective f)
 
 instance (priority := low) [SetLike F R] [SubsemiringClass F R] (S : F) [IsStablyFiniteRing R] :
@@ -636,11 +642,13 @@ open Matrix
 
 namespace Matrix
 
-/-- For two vectors `w` and `v`, `vecMulVec w v i j` is defined to be `w i * v j`.
+/--
+For two vectors `w` and `v`, `vecMulVec w v i j` is defined to be `w i * v j`.
 Put another way, `vecMulVec w v` is exactly `replicateCol ι w * replicateRow ι v` for
 `Unique ι`; see `vecMulVec_eq`.
 
-This is available in a bundled form as `vecMulVecBilin`. -/
+This is available in a bundled form as `vecMulVecBilin`.
+-/
 def vecMulVec [Mul α] (w : m → α) (v : n → α) : Matrix m n α :=
   of fun x y => w x * v y
 
@@ -724,6 +732,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `A *ᵥ v ⬝ᵥ B *ᵥ w` is parsed as `(A *ᵥ v) ⬝ᵥ (B *ᵥ w)`.
 
 This is available in bundled forms as:
+
 * `Matrix.mulVec.addMonoidHomLeft`
 * `Matrix.mulVecLin`
 * `Matrix.mulVecBilin`
@@ -748,6 +757,7 @@ The notation has precedence 73, which comes immediately before ` ⬝ᵥ ` for `d
 so that `v ᵥ* A ⬝ᵥ w ᵥ* B` is parsed as `(v ᵥ* A) ⬝ᵥ (w ᵥ* B)`.
 
 This is available in bundled forms as:
+
 * `Matrix.vecMulLinear`
 * `Matrix.vecMulBilin`
 -/
@@ -1074,7 +1084,6 @@ theorem natCast_mulVec (x : ℕ) (v : m → α) : x *ᵥ v = (x : α) • v :=
 @[simp]
 theorem vecMul_natCast (x : ℕ) (v : m → α) : v ᵥ* x = MulOpposite.op (x : α) • v :=
   vecMul_diagonal_const _ _
-
 
 @[simp]
 theorem ofNat_mulVec (x : ℕ) [x.AtLeastTwo] (v : m → α) :

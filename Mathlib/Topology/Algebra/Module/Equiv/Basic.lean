@@ -9,14 +9,19 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous linear equivalences
 
 ## Notation
+
 Continuous semilinear / linear / star-linear equivalences between topological modules are denoted
 by `M ≃SL[σ] M₂`, `M ≃L[R] M₂` and `M ≃L⋆[R] M₂`.
 
 ## Main Definitions
+
 * `toHomeomorph` is the homeomorphism induced by a continuous (semi)linear equivalence.
 * `symm` is the inverse of a continuous linear equivalence as a continuous linear equivalence.
 * `equivOfInverse` creates a `ContinuousLinearEquiv` from two `ContinuousLinearMap`s that are
@@ -27,6 +32,7 @@ by `M ≃SL[σ] M₂`, `M ≃L[R] M₂` and `M ≃L⋆[R] M₂`.
 * `ofIsHomeomorph`: a linear equivalence that is a homeomorphism is a continuous linear equivalence.
 
 ## Main Results
+
 * `LinearEquiv.isHomeomorph_iff`: A linear equivalence between topological modules is a
   homeomorphism if and only if it is continuous in both directions.
 -/
@@ -307,12 +313,12 @@ theorem toHomeomorph_symm (e : M₁ ≃SL[σ₁₂] M₂) : e.symm.toHomeomorph 
 theorem coe_symm_toHomeomorph (e : M₁ ≃SL[σ₁₂] M₂) : ⇑e.toHomeomorph.symm = e.symm :=
   rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : M₁ ≃SL[σ₁₂] M₂) : M₁ → M₂ :=
   h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : M₁ ≃SL[σ₁₂] M₂) : M₂ → M₁ :=
   h.symm
 
@@ -560,9 +566,11 @@ variable {M₁} {R₄ : Type*} [Semiring R₄] [Module R₄ M₄] {σ₃₄ : R�
   [RingHomCompTriple σ₂₁ σ₁₄ σ₂₄] [RingHomCompTriple σ₂₄ σ₄₃ σ₂₃] [RingHomCompTriple σ₁₃ σ₃₄ σ₁₄]
 
 set_option backward.defeqAttrib.useBackward true in
-/-- The continuous linear equivalence between `ULift M₁` and `M₁`.
+/--
+The continuous linear equivalence between `ULift M₁` and `M₁`.
 
-This is a continuous version of `ULift.moduleEquiv`. -/
+This is a continuous version of `ULift.moduleEquiv`.
+-/
 def ulift : ULift M₁ ≃L[R₁] M₁ where
   __ := ULift.moduleEquiv
 

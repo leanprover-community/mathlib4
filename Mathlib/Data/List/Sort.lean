@@ -10,6 +10,9 @@ public import Mathlib.Data.List.OfFn
 
 import Batteries.Data.List.Perm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sorting algorithms on lists
 
@@ -34,7 +37,7 @@ variable [DecidableRel r] [DecidableRel s]
 local infixl:50 " ≼ " => r
 local infixl:50 " ≼ " => s
 
-/-! ### Insertion sort -/
+/-! ## Insertion sort -/
 
 section InsertionSort
 
@@ -140,7 +143,7 @@ theorem map_insertionSort (f : α → β) (l : List α) (hl : ∀ a ∈ l, ∀ b
     simp_rw [List.forall_mem_cons, forall_and] at hl
     simp_rw [List.map, insertionSort_cons]
     rw [List.map_orderedInsert _ s, ih hl.2.2]
-    · simpa only [mem_insertionSort] using hl.1.2
+    simpa only [mem_insertionSort] using hl.1.2
 
 variable {r}
 
@@ -279,7 +282,7 @@ end Correctness
 
 end InsertionSort
 
-/-! ### Merge sort
+/-! ## Merge sort
 
 We provide some wrapper functions around the theorems for `mergeSort` provided in Lean,
 which rather than using explicit hypotheses for transitivity and totality,
@@ -362,7 +365,7 @@ section Sorted
 variable {α : Type*} {l : List α}
 
 /-!
-### The predicates `List.SortedLE`, `List.SortedGE`, `List.SortedLT` and `List.SortedGT`
+## The predicates `List.SortedLE`, `List.SortedGE`, `List.SortedLT` and `List.SortedGT`
 -/
 
 section Preorder

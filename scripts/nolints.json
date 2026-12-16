@@ -99,8 +99,6 @@
   "ContinuousLinearMap.antilipschitzConstant_of_injective_of_isClosed_range"],
  ["defsWithUnderscore",
   "ContinuousLinearMap.leftInverse_of_injective_of_isClosed_range"],
- ["defsWithUnderscore", "ContinuousLinearMap.ring_lmap_equiv_self"],
- ["defsWithUnderscore", "ContinuousLinearMap.ring_lmap_equiv_selfₗ"],
  ["defsWithUnderscore", "ContinuousMapZero.nonUnitalStarAlgHom_postcomp"],
  ["defsWithUnderscore", "ContinuousMapZero.nonUnitalStarAlgHom_precomp"],
  ["defsWithUnderscore", "CovariantDerivative.affine_combination"],

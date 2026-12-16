@@ -16,6 +16,9 @@ import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.Algebra.Order.Hom.TypeTags
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Further properties of cyclic groups
 
@@ -85,7 +88,7 @@ open Nat
 @[to_additive]
 private theorem card_orderOf_eq_totient_aux₁ {d : ℕ} (hd : d ∣ Fintype.card α)
     (hpos : 0 < #{a : α | orderOf a = d}) : #{a : α | orderOf a = d} = φ d := by
-  induction d using Nat.strong_induction_on with | _ d IH
+  induction d using Nat.strong_induction_on with | ind d IH
   rcases Decidable.eq_or_ne d 0 with (rfl | hd0)
   · cases Fintype.card_ne_zero (eq_zero_of_zero_dvd hd)
   rcases Finset.card_pos.1 hpos with ⟨a, ha'⟩
@@ -197,12 +200,6 @@ theorem MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center [IsCyclic G'] (f
     _ = y ^ m * y ^ n * y ^ (-m) * (a * (y ^ (-n) * b)) := by simp [mul_assoc]
     _ = y ^ m * y ^ n * y ^ (-m) * (y ^ (-n) * b * a) := by rw [mem_center_iff.1 hb]
     _ = b * a := by group
-
-@[to_additive (attr := deprecated MonoidHom.isMulCommutative_of_isCyclic_of_ker_le_center
-  +typeChanged (since := "2026-05-26"))]
-theorem commutative_of_cyclic_center_quotient [IsCyclic G'] (f : G →* G') (hf : f.ker ≤ center G)
-    (a b : G) : a * b = b * a :=
-  f.isMulCommutative_of_isCyclic_of_ker_le_center hf |>.is_comm.comm a b
 
 /-- A group is commutative if the quotient by the center is cyclic. -/
 @[to_additive (attr := instance_reducible)

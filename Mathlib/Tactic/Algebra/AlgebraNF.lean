@@ -38,7 +38,8 @@ def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := d
   pure <| ←
     r.mkEqTrans (← Simp.main r.expr ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
 
-/-- Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
+/--
+Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
 
 e.g. `(4 : ℚ) • x` becomes `4 * x` but `↑n • x` stays `↑n • x`.
 -/

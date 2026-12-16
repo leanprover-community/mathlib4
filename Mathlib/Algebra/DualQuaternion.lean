@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Quaternion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual quaternions
 
@@ -21,20 +24,21 @@ rigid motions in 3D space can be represented by dual quaternions of unit length.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Dual_quaternion>
+* {url}`https://en.wikipedia.org/wiki/Dual_quaternion`
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommRing R]
 
 namespace Quaternion
 
-/-- The dual quaternions can be equivalently represented as a quaternion with dual coefficients,
+/--
+The dual quaternions can be equivalently represented as a quaternion with dual coefficients,
 or as a dual number with quaternion coefficients.
 
-See also `Matrix.dualNumberEquiv` for a similar result. -/
+See also `Matrix.dualNumberEquiv` for a similar result.
+-/
 def dualNumberEquiv : Quaternion (DualNumber R) ≃ₐ[R] DualNumber (Quaternion R) where
   toFun q :=
     (⟨q.re.fst, q.imI.fst, q.imJ.fst, q.imK.fst⟩, ⟨q.re.snd, q.imI.snd, q.imJ.snd, q.imK.snd⟩)
@@ -43,12 +47,11 @@ def dualNumberEquiv : Quaternion (DualNumber R) ≃ₐ[R] DualNumber (Quaternion
   map_mul' _ _ := by
     ext1; · rfl
     refine .trans ?_ (DualNumber.snd_mul _ _).symm
-    dsimp [-TrivSqZeroExt.snd_mul]; ext <;> ring
+    dsimp; ext <;> ring
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 /-! Lemmas characterizing `Quaternion.dualNumberEquiv`. -/
-
 
 -- `simps` can't work on `DualNumber` because it's not a structure
 @[simp]

@@ -28,7 +28,6 @@ This file expands on the development in the core library.
 
 @[expose] public section
 
-
 assert_not_exists Monoid Finset Preorder
 
 open Fin Nat Function
@@ -149,7 +148,6 @@ protected theorem heq_ext_iff {k l : ℕ} (h : k = l) {i : Fin k} {j : Fin l} :
   simp [val_eq_val]
 
 end coe
-
 
 section Order
 
@@ -463,13 +461,15 @@ section Rec
 ### recursion and induction principles
 -/
 
+-- false positive on `ih`, which is used by the `casesExpand` tactic code action
+set_option linter.unusedVariables false in
 @[elab_as_elim]
 lemma strong_induction_on {n : ℕ} {motive : Fin n → Prop}
-    (h : ∀ (j : Fin n) (_ : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
+    (ind : ∀ (j : Fin n) (ih : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
     motive i := by
   obtain ⟨i, hi⟩ := i
   induction i using Nat.strong_induction_on with
-  | ind j hj => exact h _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
+  | ind j hj => exact ind _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
 
 end Rec
 
@@ -531,7 +531,7 @@ lemma sub_succ_le_sub_of_le {n : ℕ} {u v : Fin (n + 2)} (h : u < v) : v - (u +
 end AddGroup
 
 open Fin.NatCast in
-@[simp]
+@[deprecated val_natCast +typeChanged (since := "2026-11-23")]
 theorem coe_natCast_eq_mod (m n : ℕ) [NeZero m] :
     ((n : Fin m) : ℕ) = n % m :=
   rfl
