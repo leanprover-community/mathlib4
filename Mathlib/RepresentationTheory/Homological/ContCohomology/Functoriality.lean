@@ -319,7 +319,7 @@ lemma resMap_eq_comp (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : �
     resMap φ f n = (resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f := by
   simp [resMap_eq, ← homologyMap_comp, cochainsResMap]
 
-lemma resNatTrans_app_eq_resMap (φ : H →ₜ* G) (n : ℕ) :
+lemma resNatTrans_app_eq_resMap (X) (φ : H →ₜ* G) (n : ℕ) :
     (resNatTrans k φ n).app X = resMap φ (𝟙 _) n := by
   simp [resMap_eq_comp]
 
