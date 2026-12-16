@@ -207,26 +207,53 @@ inductive Λ'
   | pred (q₁ q₂ : Λ')
   | ret (k : Cont')
 
-compile_inductive% Code
-compile_inductive% Cont'
-compile_inductive% K'
-compile_inductive% Λ'
 
 instance Λ'.instInhabited : Inhabited Λ' :=
   ⟨Λ'.ret Cont'.halt⟩
 
-instance Λ'.instDecidableEq : DecidableEq Λ' := fun a b => by
-  induction a generalizing b <;> cases b
-  case move.move p k₁ k₂ q _ p' k₁' k₂' q' =>
-    exact decidable_of_iff' (p = p' ∧ k₁ = k₁' ∧ k₂ = k₂' ∧ q = q') (by simp)
-  case clear.clear p k q _ p' k' q' => exact decidable_of_iff' (p = p' ∧ k = k' ∧ q = q') (by simp)
-  case copy.copy q _ q' => exact decidable_of_iff' (q = q') (by simp)
-  case push.push k s q _ k' s' q' => exact decidable_of_iff' (k = k' ∧ s = s' ∧ q = q') (by simp)
-  case read.read f _ f' => exact decidable_of_iff' (∀ a, f a = f' a) (by simp [funext_iff])
-  case succ.succ q _ q' => exact decidable_of_iff' (q = q') (by simp)
-  case pred.pred q₁ q₂ _ _ q₁' q₂' => exact decidable_of_iff' (q₁ = q₁' ∧ q₂ = q₂') (by simp)
-  case ret.ret k k' => exact decidable_of_iff' (k = k') (by simp)
-  all_goals exact .isFalse (by rintro ⟨⟨⟩⟩)
+/-- Decidable equality on `Λ'`. -/
+def Λ'.decEq : (a b : Λ') → Decidable (a = b)
+  | .move p k₁ k₂ q, .move p' k₁' k₂' q' =>
+    have := Λ'.decEq q q'
+    decidable_of_iff' (p = p' ∧ k₁ = k₁' ∧ k₂ = k₂' ∧ q = q') (by simp)
+  | .clear p k q, .clear p' k' q' =>
+    have := Λ'.decEq q q'
+    decidable_of_iff' (p = p' ∧ k = k' ∧ q = q') (by simp)
+  | .copy q, .copy q' =>
+    have := Λ'.decEq q q'
+    decidable_of_iff' (q = q') (by simp)
+  | .push k s q, .push k' s' q' =>
+    have := Λ'.decEq q q'
+    decidable_of_iff' (k = k' ∧ s = s' ∧ q = q') (by simp)
+  | .read f, .read f' =>
+    have := fun a => Λ'.decEq (f a) (f' a)
+    decidable_of_iff' (∀ a, f a = f' a) (by simp [funext_iff])
+  | .succ q, .succ q' =>
+    have := Λ'.decEq q q'
+    decidable_of_iff' (q = q') (by simp)
+  | .pred q₁ q₂, .pred q₁' q₂' =>
+    have := Λ'.decEq q₁ q₁'
+    have := Λ'.decEq q₂ q₂'
+    decidable_of_iff' (q₁ = q₁' ∧ q₂ = q₂') (by simp)
+  | .ret k, .ret k' => decidable_of_iff' (k = k') (by simp)
+  | .move .., .clear .. | .move .., .copy .. | .move .., .push .. | .move .., .read ..
+  | .move .., .succ .. | .move .., .pred .. | .move .., .ret ..
+  | .clear .., .move .. | .clear .., .copy .. | .clear .., .push .. | .clear .., .read ..
+  | .clear .., .succ .. | .clear .., .pred .. | .clear .., .ret ..
+  | .copy .., .move .. | .copy .., .clear .. | .copy .., .push .. | .copy .., .read ..
+  | .copy .., .succ .. | .copy .., .pred .. | .copy .., .ret ..
+  | .push .., .move .. | .push .., .clear .. | .push .., .copy .. | .push .., .read ..
+  | .push .., .succ .. | .push .., .pred .. | .push .., .ret ..
+  | .read .., .move .. | .read .., .clear .. | .read .., .copy .. | .read .., .push ..
+  | .read .., .succ .. | .read .., .pred .. | .read .., .ret ..
+  | .succ .., .move .. | .succ .., .clear .. | .succ .., .copy .. | .succ .., .push ..
+  | .succ .., .read .. | .succ .., .pred .. | .succ .., .ret ..
+  | .pred .., .move .. | .pred .., .clear .. | .pred .., .copy .. | .pred .., .push ..
+  | .pred .., .read .. | .pred .., .succ .. | .pred .., .ret ..
+  | .ret .., .move .. | .ret .., .clear .. | .ret .., .copy .. | .ret .., .push ..
+  | .ret .., .read .. | .ret .., .succ .. | .ret .., .pred .. => .isFalse (by rintro ⟨⟩)
+
+instance Λ'.instDecidableEq : DecidableEq Λ' := Λ'.decEq
 
 /-- The type of TM2 statements used by this machine. -/
 def Stmt' :=
