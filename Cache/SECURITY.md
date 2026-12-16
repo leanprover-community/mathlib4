@@ -115,7 +115,7 @@ in disjoint key spaces, so even within one container their artifacts cannot
 collide unless an attacker aligns all of those inputs — which Layer 3 prevents.
 
 A key is a SHA-256 digest of those inputs when the generation counter of the
-checkout (`rootHashGeneration` in `Cache/IO.lean`) is 6 or more, so two
+checkout (`rootHashGeneration` in `Cache/config.json`) is 6 or more, so two
 different sets of inputs do not have the same key. With a smaller counter a key
 has 64 bits. A second set of inputs with the same 64-bit key is easy to
 construct, so for those keys only the trust in the writers of a container ties

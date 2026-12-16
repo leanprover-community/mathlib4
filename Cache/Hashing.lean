@@ -136,32 +136,28 @@ structure HashState where
 /-- We cache the hash of each file and their dependencies for later lookup -/
 abbrev HashM := StateT HashState CacheM
 
-/-- The form of the line that defines `rootHashGeneration`, before the number. -/
-private def generationLineStart : String := "def rootHashGeneration : UInt64 := "
-
-private def generationFault {α : Type} (file : FilePath) (problem : String) : IO α :=
-  throw <| IO.userError s!"{file} {problem}.\n\
-    Note: `cache` reads the generation number of the checkout from a line of the form\n  \
-    {generationLineStart}5\n\
-    Hint: merge `master` into the branch."
-
-/--
-Reads the generation number of the Mathlib checkout: the number in the definition of
-`rootHashGeneration` in the source of the checkout. The checkout is not always the one that this
-`cache` was built from (see `rootHashGeneration`).
--/
+/-- Reads the generation number of the root hash from the cache configuration of the Mathlib
+checkout (see `CONFIGFILE`). -/
 public def readRootHashGeneration : CacheM UInt64 := do
-  let file := (← read).mathlibDepPath / "Cache" / "IO.lean"
-  let contents ← try IO.FS.readFile file catch _ => generationFault file "does not exist"
-  match (contents.crlfToLf.splitOn "\n").filter (·.startsWith generationLineStart) with
-  | [line] =>
-    match (line.drop generationLineStart.length).trimAscii.toNat? with
-    | some generation =>
-      if generation < UInt64.size then return generation.toUInt64
-      generationFault file "has a generation number that is too large"
-    | none => generationFault file "has a generation number that is not a natural number"
-  | [] => generationFault file "has no definition of `rootHashGeneration`"
-  | _ => generationFault file "has more than one definition of `rootHashGeneration`"
+  let file := (← read).mathlibDepPath / CONFIGFILE
+  unless ← file.pathExists do return defaultRootHashGeneration
+  let contents ← IO.FS.readFile file
+  let generation? : Except String (Option Nat) := do
+    let json ← Json.parse contents
+    if let some key := (← json.getObj?).keys.find? (· != "rootHashGeneration") then
+      throw s!"unknown field `{key}`"
+    match json.getObjVal? "rootHashGeneration" with
+    | .ok value => some <$> value.getNat?
+    | .error _ => pure none
+  match generation? with
+  | .ok none => return defaultRootHashGeneration
+  | .ok (some generation) =>
+    unless generation < UInt64.size do
+      throw <| IO.userError s!"The generation number in {file} is too large."
+    return generation.toUInt64
+  | .error e =>
+    throw <| IO.userError s!"{file} is not a cache configuration: {e}.\n\
+      Note: the file is a JSON object of the form \{\"rootHashGeneration\": 5}."
 
 /--
 Computes the hash scheme of the Mathlib checkout and the root hash value. The generation number

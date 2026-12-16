@@ -545,11 +545,11 @@ section ModuleHashes
 
 open Cache.Hashing in
 /-- The hashes that `getHashMemo` gives to a small checkout, in both hash schemes. `cache` reads
-the generation number, which selects the scheme, from `Cache/IO.lean` of the checkout.
+the generation number, which selects the scheme, from `Cache/config.json` of the checkout.
 
-With the number 5 the hashes are the 64-bit hashes that `cache` gave to this checkout before it
-had SHA-256 hashes, so the files in the cache keep their names. With the number 6, the expected
-hashes come from another implementation of the scheme (`hashlib`).
+Without the file, or with the number 5, the hashes are the 64-bit hashes that `cache` gave to
+this checkout before it had SHA-256 hashes, so the files in the cache keep their names. With the
+number 6, the expected hashes come from another implementation of the scheme (`hashlib`).
 `Mathlib.lean` has Windows line endings, which do not change a hash. -/
 def test_moduleHashes : IO Unit := do
   IO.println "module hashes (getHashMemo):"
@@ -563,22 +563,25 @@ def test_moduleHashes : IO Unit := do
       IO.FS.writeFile file content
     IO.FS.createDirAll (dir / "Cache")
     let ctx : Cache.IO.CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
-    -- The hashes of the checkout whose `Cache/IO.lean` is `source`.
-    let hashes (source : String) : IO String := do
-      IO.FS.writeFile (dir / "Cache" / "IO.lean") source
+    let configFile := dir / Cache.IO.CONFIGFILE
+    -- The hashes of the checkout with the content `config?` of the file, or without the file.
+    let hashes (config? : Option String) : IO String := do
+      match config? with
+      | some config => IO.FS.writeFile configFile config
+      | none => if ← configFile.pathExists then IO.FS.removeFile configFile
       let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅) ctx
       return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
-    let source (generation : String) := s!"/-- A comment. -/\n\
-      def rootHashGeneration : UInt64 := {generation}\r\ndef other : Nat := 0\n"
-    assertEq "generation 5 has the 64-bit hashes"
-      (toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"])
-      (← hashes (source "5"))
+    let generation5 := toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"]
+    assertEq "a checkout without the file has the 64-bit hashes" generation5 (← hashes none)
+    assertEq "a file without the field gives the same hashes" generation5 (← hashes "{}")
+    assertEq "generation 5 gives the same hashes" generation5
+      (← hashes "{\"rootHashGeneration\": 5}\n")
     assertEq "generation 6 has SHA-256 hashes"
       (toString [
         "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
         "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
-      (← hashes (source "6"))
-    let changed ← hashes (source "7")
+      (← hashes "{\"rootHashGeneration\": 6}\n")
+    let changed ← hashes "{\"rootHashGeneration\": 7}\n"
     assertTrue "generation 7 gives another hash to the same modules"
       ((changed.splitOn "Mathlib ").length == 2 && (changed.splitOn "Mathlib.B ").length == 2 &&
         ["ee2e7d10114fcb6d", "cafc30416f7c3fbd"].all fun hash =>
@@ -587,38 +590,20 @@ def test_moduleHashes : IO Unit := do
     let dotted := [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]
     for mod in dotted do
       IO.FS.writeFile (Lean.modToFilePath dir mod "lean") "def a := 1\n"
-    IO.FS.writeFile (dir / "Cache" / "IO.lean") (source "6")
+    IO.FS.writeFile configFile "{\"rootHashGeneration\": 6}\n"
     let memo ← withSuppressedOutput <| ReaderT.run
       (getHashMemo (.ofList (dotted.map fun mod => (mod, Lean.modToFilePath dir mod "lean")))) ctx
     assertTrue "two module names that differ after a dot in a component have different hashes"
       (match dotted.map (memo.hashMap[·]?) with
         | [some h1, some h2] => h1 != h2
         | _ => false)
-    for (problem, content) in [
-        ("has no definition", "def other : Nat := 0\n"),
-        ("has two definitions", source "5" ++ source "6"),
-        ("has a definition that is not a number", source "five"),
-        ("has an indented definition", "  def rootHashGeneration : UInt64 := 5\n")] do
+    for content in ["6\n", "[]", "{\"rootHashGeneration\": \"6\"}",
+        "{\"rootHashGeneration\": -1}", "{\"rootHashGeneration\": 6, \"other\": 1}",
+        "<<<<<<< HEAD\n"] do
       let failed ← try discard (hashes content); pure false catch _ => pure true
-      assertTrue s!"cache rejects a checkout whose Cache/IO.lean {problem}" failed
-    IO.FS.removeFile (dir / "Cache" / "IO.lean")
-    let failed ← try
-        discard <| withSuppressedOutput <| ReaderT.run (getHashMemo ∅) ctx; pure false
-      catch _ => pure true
-    assertTrue "cache rejects a checkout without Cache/IO.lean" failed
+      assertTrue s!"cache rejects the file content {content.quote}" failed
   finally
     IO.FS.removeDirAll dir
-
-open Cache.Hashing in
-/-- `cache` reads the generation number from the source of the checkout. In this checkout, that
-number is the number that `cache` was built with. The test fails when the definition of
-`rootHashGeneration` leaves the form that `readRootHashGeneration` reads. -/
-def test_rootHashGenerationSource : IO Unit := do
-  IO.println "generation number in the source (readRootHashGeneration):"
-  let generation ← ReaderT.run readRootHashGeneration
-    { mathlibDepPath := ".", srcSearchPath := ["."] }
-  assertEq "the number in Cache/IO.lean is the number of this cache"
-    (toString Cache.IO.rootHashGeneration) (toString generation)
 
 end ModuleHashes
 
@@ -637,7 +622,6 @@ def test_filterByRootModules_downstream : IO Unit := do
   try
     for (path, content) in [("lakefile.lean", ""), ("lean-toolchain", ""),
         ("lake-manifest.json", ""), ("Mathlib.lean", "import Mathlib.B\nimport Batteries.Z\n"),
-        ("Cache/IO.lean", "def rootHashGeneration : UInt64 := 5\n"),
         ("Mathlib/B.lean", ""), ("Batteries/X.lean", "import Batteries.Z\n"),
         ("Batteries/Z.lean", ""), ("Archive/Foo.lean", ""),
         ("Down/Top.lean", "import Down.Mid\nimport Mathlib.B\n"),
@@ -2229,7 +2213,6 @@ def runAll : IO Unit := do
   test_hash_roundtrip
   test_sha256
   test_moduleHashes
-  test_rootHashGenerationSource
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
