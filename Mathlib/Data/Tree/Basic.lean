@@ -34,7 +34,6 @@ inductive BinaryTree.{u} (α : Type u) : Type u
   | nil : BinaryTree α
   | node (value : α) (left : BinaryTree α) (right : BinaryTree α) : BinaryTree α
   deriving DecidableEq, Repr
-compile_inductive% BinaryTree
 
 @[deprecated (since := "2026-06-07"), reducible]
 alias Tree := BinaryTree
@@ -175,7 +174,9 @@ scoped infixr:65 " △ " => BinaryTree.node ()
 @[elab_as_elim]
 def unitRecOn {motive : BinaryTree Unit → Sort*} (t : BinaryTree Unit) (base : motive nil)
     (ind : ∀ x y, motive x → motive y → motive (x △ y)) : motive t :=
-  t.recOn base fun _u ↦ ind
+  match t with
+  | nil => base
+  | node () x y => ind x y (unitRecOn x base ind) (unitRecOn y base ind)
 
 /-- **Alias** of `BinaryTree.unitRecOn`. -/
 @[deprecated BinaryTree.unitRecOn (since := "2026-06-07")]
