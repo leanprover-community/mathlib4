@@ -54,11 +54,11 @@ public def HashMemo.filterByRootModules (hashMemo : HashMemo) (modules : List Na
     cacheClosure.contains mod || (otherClosure.contains mod && mathlibClosure.contains mod)
 
 /--
-The hash scheme of a Mathlib checkout (see `sha256RootHashGeneration`). A hash value is a
+The hash scheme of a Mathlib checkout (the field `hash` of `CONFIGFILE`). A hash value is a
 byte array: 8 bytes in `legacy`, 32 bytes in `sha256`.
 -/
 inductive HashScheme where
-  /-- 64-bit hashes (`Hashable`), for a generation number below 6. A different
+  /-- 64-bit hashes (`Hashable`), for a checkout without the field `hash`. A different
   input with the same hash is easy to construct, so only the trust in the writers of a cache
   location ties a file there to the sources of its hash. -/
   | legacy
@@ -136,49 +136,52 @@ structure HashState where
 /-- We cache the hash of each file and their dependencies for later lookup -/
 abbrev HashM := StateT HashState CacheM
 
-/-- Reads the generation number of the root hash from the cache configuration of the Mathlib
-checkout (see `CONFIGFILE`). -/
-public def readRootHashGeneration : CacheM UInt64 := do
+/-- Reads the cache configuration of the Mathlib checkout (see `CONFIGFILE`): the hash scheme
+and the generation number of the root hash. -/
+def readConfig : CacheM (HashScheme × UInt64) := do
   let file := (← read).mathlibDepPath / CONFIGFILE
-  unless ← file.pathExists do return defaultRootHashGeneration
+  unless ← file.pathExists do return (.legacy, defaultRootHashGeneration)
   let contents ← IO.FS.readFile file
-  let generation? : Except String (Option Nat) := do
-    let json ← Json.parse contents
-    if let some key := (← json.getObj?).keys.find? (· != "rootHashGeneration") then
+  let config? : Except String (HashScheme × Nat) := do
+    let obj ← (← Json.parse contents).getObj?
+    if let some key := obj.keys.find? (!["rootHashGeneration", "hash"].contains ·) then
       throw s!"unknown field `{key}`"
-    match json.getObjVal? "rootHashGeneration" with
-    | .ok value => some <$> value.getNat?
-    | .error _ => pure none
-  match generation? with
-  | .ok none => return defaultRootHashGeneration
-  | .ok (some generation) =>
+    let generation ← match obj.get? "rootHashGeneration" with
+      | some value => value.getNat?
+      | none => pure defaultRootHashGeneration.toNat
+    let scheme ← match obj.get? "hash" with
+      | none => pure HashScheme.legacy
+      | some value => match ← value.getStr? with
+        | "sha256" => pure .sha256
+        | hash => throw s!"unknown hash function `{hash}`"
+    return (scheme, generation)
+  match config? with
+  | .ok (scheme, generation) =>
     unless generation < UInt64.size do
       throw <| IO.userError s!"The generation number in {file} is too large."
-    return generation.toUInt64
+    return (scheme, generation.toUInt64)
   | .error e =>
     throw <| IO.userError s!"{file} is not a cache configuration: {e}.\n\
-      Note: the file is a JSON object of the form \{\"rootHashGeneration\": 5}."
+      Note: the file is a JSON object of the form \
+      \{\"rootHashGeneration\": 5, \"hash\": \"sha256\"}, and each field is optional."
 
 /--
-Computes the hash scheme of the Mathlib checkout and the root hash value. The generation number
-of the checkout (`readRootHashGeneration`) selects the scheme. The root hash value mixes that
-number and the hash values of the content of:
+Computes the root hash value in the hash scheme `scheme`, which mixes the generation number and
+the hash values of the content of:
 
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
 -/
-def getRootHash : CacheM (HashScheme × ByteArray) := do
+def getRootHash (scheme : HashScheme) (generation : UInt64) : CacheM ByteArray := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let generation ← readRootHashGeneration
-  let scheme := if generation < sha256RootHashGeneration then .legacy else .sha256
   let rootFiles : List FilePath := [
     mathlibDepPath / "lakefile.lean",
     mathlibDepPath / "lean-toolchain",
     mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
     scheme.ofContents <$> IO.FS.readFile path
-  return (scheme, scheme.rootHash generation hashes)
+  return scheme.rootHash generation hashes
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash value of `mod`.
@@ -227,7 +230,8 @@ def roots : CacheM <| Array <| Name × FilePath := do
 
 /-- Main API to retrieve the hashes of the Lean files -/
 public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
-  let (scheme, rootHash) ← getRootHash
+  let (scheme, generation) ← readConfig
+  let rootHash ← getRootHash scheme generation
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
   let (_, stt) ← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
     ⟨key, val⟩ => getHash key (some val)) { scheme, rootHash }

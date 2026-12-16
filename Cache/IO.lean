@@ -151,34 +151,33 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   child.wait
 
 /--
-The path of the cache configuration in the Mathlib checkout: a JSON object. Its one field is
-`rootHashGeneration`, a natural number that the root hash mixes. The field is optional.
+The path of the cache configuration in the Mathlib checkout: a JSON object with two optional
+fields.
 
-Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
-The number also selects the hash scheme (see `sha256RootHashGeneration`), so do not decrease it.
+* `rootHashGeneration`: a natural number that the root hash mixes. Bump this number to invalidate
+  the cache, in case the existing hashing inputs are insufficient. A checkout without the field
+  has `defaultRootHashGeneration`.
+* `hash`: the hash function of the cache. The value `"sha256"` selects SHA-256 hashes. A checkout
+  without the field has 64-bit hashes.
 
 NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
 the file hash! This means any such change needs to be accompanied by a change
 to the root hash affecting *all* files
-(e.g. any modification to this number, lakefile, lean-toolchain or manifest).
+(e.g. any modification to `rootHashGeneration`, lakefile, lean-toolchain or manifest).
 
-The number is in the checkout, and not in `cache`, because `cache` can run on a checkout that is
-not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of a
+These values are in the checkout, and not in `cache`, because `cache` can run on a checkout that
+is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of a
 pull request. The hashes of a checkout thus do not depend on which `cache` computes them, and a
-new number changes the hashes of a branch only when the branch merges it.
+new value changes the hashes of a branch only when the branch merges it.
 
-`cache` rejects a file with a field that it does not know, because it cannot compute the hashes
-that a newer `cache` gives to that checkout. A new field therefore needs two changes: the first
-teaches `cache` the field, and the second adds the field to the file.
+`cache` rejects a file with a field or a hash function that it does not know, because it cannot
+compute the hashes that a newer `cache` gives to that checkout. A new field therefore needs two
+changes: the first teaches `cache` the field, and the second adds the field to the file.
 -/
 def CONFIGFILE : FilePath := "Cache" / "config.json"
 
 /-- The generation number of a checkout without `CONFIGFILE`, or without the field. -/
 def defaultRootHashGeneration : UInt64 := 5
-
-/-- The first generation number with SHA-256 hashes. A checkout with a smaller number has
-64-bit hashes. -/
-def sha256RootHashGeneration : UInt64 := 6
 
 /--
 `CacheM` stores the following information:
@@ -342,7 +341,7 @@ partial def getFilesWithExtension
 /--
 The hash of a module in the Mathlib cache. `hex` is the name of the module's `.ltar` file
 without the extension: lowercase hexadecimal digits. It has 64 digits for a SHA-256 hash and
-16 digits for a 64-bit hash (see `sha256RootHashGeneration`).
+16 digits for a 64-bit hash (see `CONFIGFILE`).
 -/
 structure ModuleHash where
   hex : String

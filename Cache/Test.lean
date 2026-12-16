@@ -544,13 +544,13 @@ end Sha256
 section ModuleHashes
 
 open Cache.Hashing in
-/-- The hashes that `getHashMemo` gives to a small checkout, in both hash schemes. `cache` reads
-the generation number, which selects the scheme, from `Cache/config.json` of the checkout.
+/-- The hashes that `getHashMemo` gives to a small checkout. `cache` reads the hash function
+and the generation number from `Cache/config.json` of the checkout.
 
-Without the file, or with the number 5, the hashes are the 64-bit hashes that `cache` gave to
-this checkout before it had SHA-256 hashes, so the files in the cache keep their names. With the
-number 6, the expected hashes come from another implementation of the scheme (`hashlib`).
-`Mathlib.lean` has Windows line endings, which do not change a hash. -/
+Without the file the hashes are the 64-bit hashes that `cache` gave to this checkout before it
+had the file, so the files in the cache keep their names. The expected SHA-256 hashes come from
+another implementation (`hashlib`). `Mathlib.lean` has Windows line endings, which do not change
+a hash. -/
 def test_moduleHashes : IO Unit := do
   IO.println "module hashes (getHashMemo):"
   let dir ← IO.FS.createTempDir
@@ -571,26 +571,33 @@ def test_moduleHashes : IO Unit := do
       | none => if ← configFile.pathExists then IO.FS.removeFile configFile
       let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅) ctx
       return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
-    let generation5 := toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"]
-    assertEq "a checkout without the file has the 64-bit hashes" generation5 (← hashes none)
-    assertEq "a file without the field gives the same hashes" generation5 (← hashes "{}")
-    assertEq "generation 5 gives the same hashes" generation5
+    -- Whether `hashes` has the two modules and none of the hashes in `old`.
+    let changed (hashes : String) (old : List String) : Bool :=
+      (hashes.splitOn "Mathlib ").length == 2 && (hashes.splitOn "Mathlib.B ").length == 2 &&
+        old.all fun hash => (hashes.splitOn hash).length == 1
+    let legacy := toString ["Mathlib 88c011206e6196cb", "Mathlib.B e1a95ba026934b10"]
+    assertEq "a checkout without the file has the 64-bit hashes" legacy (← hashes none)
+    assertEq "a file without fields gives the same hashes" legacy (← hashes "{}")
+    assertEq "generation 5 gives the same hashes" legacy
       (← hashes "{\"rootHashGeneration\": 5}\n")
-    assertEq "generation 6 has SHA-256 hashes"
+    assertTrue "another generation changes every 64-bit hash"
+      (changed (← hashes "{\"rootHashGeneration\": 6}\n")
+        ["88c011206e6196cb", "e1a95ba026934b10"])
+    assertEq "the hash function sha256 gives SHA-256 hashes"
+      (toString [
+        "Mathlib c90131925a5fe05fb0859bf383945957f60f1af21ca957720dc82179d7bee3c3",
+        "Mathlib.B 022cb5cdd714294e97ebf747eb1ab7bb5570929cbe322e454b48103f7140fa5e"])
+      (← hashes "{\"hash\": \"sha256\"}\n")
+    assertEq "SHA-256 hashes with generation 6"
       (toString [
         "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
         "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
-      (← hashes "{\"rootHashGeneration\": 6}\n")
-    let changed ← hashes "{\"rootHashGeneration\": 7}\n"
-    assertTrue "generation 7 gives another hash to the same modules"
-      ((changed.splitOn "Mathlib ").length == 2 && (changed.splitOn "Mathlib.B ").length == 2 &&
-        ["ee2e7d10114fcb6d", "cafc30416f7c3fbd"].all fun hash =>
-          (changed.splitOn hash).length == 1)
+      (← hashes "{\"rootHashGeneration\": 6, \"hash\": \"sha256\"}\n")
     -- Two modules with the same content, whose names differ after a dot inside a component.
     let dotted := [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]
     for mod in dotted do
       IO.FS.writeFile (Lean.modToFilePath dir mod "lean") "def a := 1\n"
-    IO.FS.writeFile configFile "{\"rootHashGeneration\": 6}\n"
+    IO.FS.writeFile configFile "{\"hash\": \"sha256\"}\n"
     let memo ← withSuppressedOutput <| ReaderT.run
       (getHashMemo (.ofList (dotted.map fun mod => (mod, Lean.modToFilePath dir mod "lean")))) ctx
     assertTrue "two module names that differ after a dot in a component have different hashes"
@@ -598,8 +605,8 @@ def test_moduleHashes : IO Unit := do
         | [some h1, some h2] => h1 != h2
         | _ => false)
     for content in ["6\n", "[]", "{\"rootHashGeneration\": \"6\"}",
-        "{\"rootHashGeneration\": -1}", "{\"rootHashGeneration\": 6, \"other\": 1}",
-        "<<<<<<< HEAD\n"] do
+        "{\"rootHashGeneration\": -1}", "{\"hash\": \"md5\"}", "{\"hash\": 256}",
+        "{\"hash\": \"sha256\", \"other\": 1}", "<<<<<<< HEAD\n"] do
       let failed ← try discard (hashes content); pure false catch _ => pure true
       assertTrue s!"cache rejects the file content {content.quote}" failed
   finally
