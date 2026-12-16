@@ -21,8 +21,6 @@ From a module outside the cache, such as a downstream module given as an argumen
 all imports outside Lean core.
 -/
 public structure HashMemo where
-  /-- The cache configuration of the Mathlib checkout. -/
-  config : Config
   /-- Maps each visited module to the modules it imports and that `cache` visits. -/
   depsMap  : Std.HashMap Name (Array Name) := ∅
   /-- The hash of each visited module that has a hash (see `getHash`). -/
@@ -47,7 +45,7 @@ CI uploads the cache only for the closure of `Mathlib`.
 -/
 public def HashMemo.filterByRootModules (hashMemo : HashMemo) (modules : List Name) :
     ModuleHashMap :=
-  let (cacheRoots, otherRoots) := modules.toArray.partition hashMemo.config.inCache
+  let (cacheRoots, otherRoots) := modules.toArray.partition isPartOfMathlibCache
   -- A root without a hash, such as a downstream module, contributes only its imports.
   let cacheClosure := hashMemo.closure cacheRoots
   let otherClosure := hashMemo.closure otherRoots
@@ -83,20 +81,13 @@ def ofContents (scheme : HashScheme) (contents : String) : ByteArray :=
   | .legacy => bytesOfUInt64 (hash contents)
   | .sha256 => Sha256.sha256 contents.toUTF8
 
-/--
-The root hash value, from the generation number of `config`, its lists `rootHashFiles` and
-`buildFiles`, and the hash values of the content of the root hash files.
-
-In `sha256`, every part after the first text has a fixed size, so two different lists of parts
-never give the same bytes to hash.
--/
-def rootHash (scheme : HashScheme) (config : Config) (rootFiles : List ByteArray) : ByteArray :=
+/-- The root hash value, from the generation number and the hash values of the root files. -/
+def rootHash (scheme : HashScheme) (generation : UInt64) (rootFiles : List ByteArray) :
+    ByteArray :=
   match scheme with
-  | .legacy => bytesOfUInt64 <| hash <|
-      config.rootHashGeneration :: rootFiles.map (·.toUInt64LE!) ++ config.listsHash?.toList
+  | .legacy => bytesOfUInt64 <| hash (generation :: rootFiles.map (·.toUInt64LE!))
   | .sha256 => Sha256.sha256 <| rootFiles.foldl (· ++ ·) <|
-      "mathlib cache root\n".toUTF8 ++ bytesOfUInt64 config.rootHashGeneration ++
-        Sha256.sha256 config.listsText.toUTF8
+      "mathlib cache root\n".toUTF8 ++ bytesOfUInt64 generation
 
 /--
 The hash value of the module `mod`, from the root hash value, the path of the module inside
@@ -132,8 +123,6 @@ end HashScheme
 
 /-- The state of `getHash`. -/
 structure HashState where
-  /-- The cache configuration of the Mathlib checkout. -/
-  config : Config
   /-- The hash scheme of the Mathlib checkout. -/
   scheme : HashScheme
   /-- The hash value of mathlib's lake project settings. -/
@@ -147,21 +136,53 @@ structure HashState where
 /-- We cache the hash of each file and their dependencies for later lookup -/
 abbrev HashM := StateT HashState CacheM
 
-/-- The hash scheme of a checkout with the configuration `config`
-(see `sha256RootHashGeneration`). -/
-def HashScheme.ofConfig (config : Config) : HashScheme :=
-  if config.rootHashGeneration < sha256RootHashGeneration then .legacy else .sha256
+/-- The form of the line that defines `rootHashGeneration`, before the number. -/
+private def generationLineStart : String := "def rootHashGeneration : UInt64 := "
+
+private def generationFault {α : Type} (file : FilePath) (problem : String) : IO α :=
+  throw <| IO.userError s!"{file} {problem}.\n\
+    Note: `cache` reads the generation number of the checkout from a line of the form\n  \
+    {generationLineStart}5\n\
+    Hint: merge `master` into the branch."
 
 /--
-Computes the root hash value in the hash scheme `scheme`, which mixes the generation number of
-`config`, the hash values of the content of its root hash files (`Config.rootHashFiles`), and
-the lists `rootHashFiles` and `buildFiles`.
+Reads the generation number of the Mathlib checkout: the number in the definition of
+`rootHashGeneration` in the source of the checkout. The checkout is not always the one that this
+`cache` was built from (see `rootHashGeneration`).
 -/
-def getRootHash (scheme : HashScheme) (config : Config) : CacheM ByteArray := do
+public def readRootHashGeneration : CacheM UInt64 := do
+  let file := (← read).mathlibDepPath / "Cache" / "IO.lean"
+  let contents ← try IO.FS.readFile file catch _ => generationFault file "does not exist"
+  match (contents.crlfToLf.splitOn "\n").filter (·.startsWith generationLineStart) with
+  | [line] =>
+    match (line.drop generationLineStart.length).trimAscii.toNat? with
+    | some generation =>
+      if generation < UInt64.size then return generation.toUInt64
+      generationFault file "has a generation number that is too large"
+    | none => generationFault file "has a generation number that is not a natural number"
+  | [] => generationFault file "has no definition of `rootHashGeneration`"
+  | _ => generationFault file "has more than one definition of `rootHashGeneration`"
+
+/--
+Computes the hash scheme of the Mathlib checkout and the root hash value. The generation number
+of the checkout (`readRootHashGeneration`) selects the scheme. The root hash value mixes that
+number and the hash values of the content of:
+
+* `lakefile.lean`
+* `lean-toolchain`
+* `lake-manifest.json`
+-/
+def getRootHash : CacheM (HashScheme × ByteArray) := do
   let mathlibDepPath := (← read).mathlibDepPath
-  let hashes ← config.rootHashFiles.toList.mapM fun (path : String) =>
-    scheme.ofContents <$> IO.FS.readFile (mathlibDepPath / path)
-  return scheme.rootHash config hashes
+  let generation ← readRootHashGeneration
+  let scheme := if generation < sha256RootHashGeneration then .legacy else .sha256
+  let rootFiles : List FilePath := [
+    mathlibDepPath / "lakefile.lean",
+    mathlibDepPath / "lean-toolchain",
+    mathlibDepPath / "lake-manifest.json"]
+  let hashes ← rootFiles.mapM fun path =>
+    scheme.ofContents <$> IO.FS.readFile path
+  return (scheme, scheme.rootHash generation hashes)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash value of `mod`.
@@ -180,7 +201,7 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
     throw <| IO.userError s!"dependency loop found involving {mod}!"
   let stt ← get
   if stt.depsMap.contains mod then return stt.hashes[mod]?
-  let inCache := stt.config.inCache mod
+  let inCache := isPartOfMathlibCache mod
   let some sourceFile ← sourceFile?.filterM (·.pathExists) | do
     let sourceFile :=
       sourceFile?.getD (mkFilePath (mod.components.map toString) |>.addExtension "lean")
@@ -189,7 +210,7 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
     return none
   let content ← IO.FS.readFile sourceFile
   let imports := (← Lean.parseImports' content mod.toString).imports.map (·.module)
-    |>.filter fun imp => if inCache then stt.config.inCache imp else !isInLeanCore imp
+    |>.filter fun imp => if inCache then isPartOfMathlibCache imp else !isInLeanCore imp
   let sp := (← read).srcSearchPath
   let importHashes ← imports.mapM fun imp => do
     getHash imp (← sp.findLeanSource? imp) (visiting.insert mod)
@@ -208,16 +229,13 @@ def roots : CacheM <| Array <| Name × FilePath := do
   let mathlibDepPath := (← read).mathlibDepPath
   return #[(`Mathlib, (mathlibDepPath / "Mathlib.lean"))]
 
-/-- Main API to retrieve the hashes of the Lean files. Reads the cache configuration of the
-Mathlib checkout (`Config.load`). -/
+/-- Main API to retrieve the hashes of the Lean files -/
 public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
-  let config ← Config.load (← read).mathlibDepPath
-  let scheme := HashScheme.ofConfig config
+  let (scheme, rootHash) ← getRootHash
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
   let (_, stt) ← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
-    ⟨key, val⟩ => getHash key (some val)) { config, scheme, rootHash := ← getRootHash scheme config }
+    ⟨key, val⟩ => getHash key (some val)) { scheme, rootHash }
   return {
-    config
     depsMap := stt.depsMap
     hashMap := stt.hashes.fold (init := ∅) fun hashMap mod hash =>
       hashMap.insert mod (scheme.toModuleHash hash.get) }

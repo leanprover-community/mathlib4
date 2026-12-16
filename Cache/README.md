@@ -224,9 +224,10 @@ The pre-built outputs of mathlib reach a project only through `lake exe cache ge
 Each Lean file's cache is identified by a hash computed from:
 
 1. **Root hash**: A combination of:
-   - The content of the root hash files: `lakefile.lean`, `lean-toolchain` and `lake-manifest.json` by default
-   - The generation number (bumped to invalidate all caches)
-   - The lists `rootHashFiles` and `buildFiles` of the [cache configuration](#cache-configuration). With 64-bit hashes, the root hash mixes them only when they differ from the defaults
+   - `lakefile.lean` content
+   - `lean-toolchain` content
+   - `lake-manifest.json` content
+   - A generation counter (bumped to invalidate all caches)
 
 2. **File hash**: Mixing:
    - The root hash
@@ -236,27 +237,9 @@ Each Lean file's cache is identified by a hash computed from:
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 
-The hashes are SHA-256 digests when `rootHashGeneration` in the [cache configuration](#cache-configuration) is 6 or more. The name of a cache file then has 64 hexadecimal digits.
+The hashes are SHA-256 digests when the generation counter is 6 or more. The name of a cache file then has 64 hexadecimal digits. With a smaller counter the hashes have 64 bits, and the names have 16 digits.
 
-A checkout with a number below 6 has 64-bit hashes, and its cache files have names of 16 digits. The checkout selects the scheme, and not the `cache` executable, because CI runs the `cache` of the `master` branch on the checkout of each pull request. Thus a branch keeps its cache files until it merges the commit that sets the number 6.
-
-### Cache Configuration
-
-`Cache/config.json` in the Mathlib checkout holds the values that give each `.ltar` file its name and its content. `cache` reads them from the checkout that it runs on, so the hashes of a checkout do not depend on the `cache` that computes them. Every field is optional. A checkout without the file, or without a field, has a default value, which is a constant of `cache`.
-
-| Field | Description |
-|-------|-------------|
-| `compatibilityVersion` | The compatibility version of the checkout. See below. |
-| `rootHashGeneration` | A number in the root hash. A new number gives a new name to every `.ltar` file. A number of 6 or more selects SHA-256 hashes. |
-| `moduleRoots` | The first name components of the modules in the cache, such as `Mathlib` and `Batteries`. The hash of a module mixes only the imports with these roots. A package that Mathlib requires should have its library roots here. |
-| `rootHashFiles` | The files whose content the root hash mixes, as paths in the checkout. |
-| `buildFiles` | The build files of a module that an `.ltar` file holds: the directory (`lib` for `.lake/build/lib/lean`, `ir` for `.lake/build/ir`), the extension, and whether `cache` needs the file to pack the module. The `trace` file is first. |
-
-The name of an `.ltar` file covers every field except `compatibilityVersion`, which does not change the content of the file. A change to `rootHashGeneration`, `rootHashFiles` or `buildFiles` gives a new name to every `.ltar` file. A change to `moduleRoots` changes the hashes of the modules that import a module of an added or removed root.
-
-`cache` fails on a checkout with a `compatibilityVersion` lower than its `minCompatibilityVersion` (in `Cache/Config.lean`), and tells the user to merge `master`. When `cache` needs a change in every checkout that it runs on, the PR with the change should add 1 to `minCompatibilityVersion` and set `compatibilityVersion` to the new number.
-
-`cache` rejects a file with a field that it does not know. A new field therefore needs two PRs: the first teaches `cache` the field, and the second adds the field to the file.
+`cache` takes the generation counter from the checkout that it runs on: it reads the definition of `rootHashGeneration` in `Cache/IO.lean` of that checkout. CI runs the `cache` of the `master` branch on the checkout of each pull request, so this gives a branch the same hashes in CI and on the machine of its author. A new counter, and with it the SHA-256 hashes, reaches a branch when the branch merges it.
 
 ### Cache File Format
 
@@ -270,8 +253,20 @@ Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://gith
 
 ### Cached Packages
 
-The cache covers the modules whose root is in `moduleRoots` of `Cache/config.json`
-(see [Cache Configuration](#cache-configuration)).
+The cache covers these packages:
+
+- `Mathlib`
+- `Batteries`
+- `Aesop`
+- `Cli`
+- `ImportGraph`
+- `LeanSearchClient`
+- `Plausible`
+- `Qq`
+- `ProofWidgets`
+- `Archive`
+- `Counterexamples`
+- `MathlibTest`
 
 CI uploads `MathlibTest` only for commits that write the `master` container.
 `lake exe cache get` without arguments does not fetch it. To fetch it, run

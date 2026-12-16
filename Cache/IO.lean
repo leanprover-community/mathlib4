@@ -5,7 +5,7 @@ Authors: Arthur Paulino, Jon Eugster
 -/
 module
 
-public import Cache.Config
+public import Cache.Lean
 public import Lake.Load.Toml
 
 import Batteries.Tactic.OpenPrivate
@@ -31,10 +31,35 @@ def IRDIR : FilePath :=
 def isInLeanCore (mod : Name) : Bool :=
   #[`Init, `Lean, `Std, `Lake].contains mod.getRoot
 
-/-- The path of a build directory in the package directory. -/
-def BuildDir.path : BuildDir → FilePath
-  | .lib => LIBDIR
-  | .ir => IRDIR
+/-- Determine if the package `mod` is part of the mathlib cache.
+
+TODO: write a better predicate. -/
+def isPartOfMathlibCache (mod : Name) : Bool := #[
+  `Mathlib,
+  `Batteries,
+  `BatteriesRecycling,
+  `Aesop,
+  `Cli,
+  `ImportGraph,
+  `LeanSearchClient,
+  `Plausible,
+  `Qq,
+  `ProofWidgets,
+  `Archive,
+  `Counterexamples,
+  `Wanted,
+  `MathlibTest,
+  -- Allow PRs to upload oleans for Reap for testing.
+  `Requests,
+  `OpenAIClient,
+  `Reap,
+  -- Allow PRs to upload oleans for Canonical for testing.
+  `Canonical,
+  -- Allow PRs to upload oleans for LeanHammer for testing.
+  `Duper,
+  `Auto,
+  `PremiseSelection,
+  `Hammer].contains mod.getRoot
 
 /-- Target directory for caching -/
 initialize CACHEDIR : FilePath ← do
@@ -124,6 +149,27 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   let (stdin, child) ← child.takeStdin
   stdin.putStr <| Lean.Json.compress <| .arr config
   child.wait
+
+/-- Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
+
+The number also selects the hash scheme (see `sha256RootHashGeneration`), so do not decrease it.
+
+NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
+the file hash! This means any such change needs to be accompanied by a change
+to the root hash affecting *all* files
+(e.g. any modification to lakefile, lean-toolchain or manifest).
+
+`cache` can run on a checkout that is not the one it was built from: CI runs the `cache` of the
+trusted branch on the checkout of a pull request. For the hashes of a checkout, `cache` uses the
+number of that checkout, which it reads from this definition in the source of the checkout
+(`Cache.Hashing.readRootHashGeneration`). The hashes of a checkout thus do not depend on which
+`cache` computes them, and a new number changes the hashes of a branch only when the branch
+merges it. Keep the definition in this file, on one line, in this form. -/
+def rootHashGeneration : UInt64 := 5
+
+/-- The first generation number (`rootHashGeneration`) with SHA-256 hashes. A checkout with a
+smaller number has 64-bit hashes. -/
+def sha256RootHashGeneration : UInt64 := 6
 
 /--
 `CacheM` stores the following information:
@@ -340,11 +386,10 @@ def hashes (hashMap : ModuleHashMap) : Std.TreeSet ModuleHash compare :=
 end ModuleHashMap
 
 /--
-The paths of the build files `buildFiles` of the module `mod` (see `Config.buildFiles`). The
-`Bool` of a path is `true` when `cache` needs the file to pack the module.
+Given a module name, concatenates the paths to its build files.
+Each build file also has a `Bool` indicating whether that file is required for caching to proceed.
 -/
-def mkBuildPaths (buildFiles : Array BuildFile) (mod : Name) :
-    CacheM <| List (FilePath × Bool) := do
+def mkBuildPaths (mod : Name) : CacheM <| List (FilePath × Bool) := do
   /-
   TODO: if `srcDir` or other custom lake layout options are set in the `lean_lib`,
   `packageSrcDir / LIBDIR` might be the wrong path!
@@ -361,8 +406,27 @@ def mkBuildPaths (buildFiles : Array BuildFile) (mod : Name) :
   if !(← (packageDir / ".lake").isDir) then
     IO.eprintln <| s!"Warning: {packageDir / ".lake"} seems not to exist, most likely `cache` \
       will not work as expected!"
-  return buildFiles.toList.map fun file =>
-    (packageDir / file.dir.path / path.withExtension file.ext, file.required)
+
+  return [
+    -- Note that `packCache` below requires that the `.trace` file is first in this list.
+    (packageDir / LIBDIR / path.withExtension "trace", true),
+    -- Note: the `.olean`, `.olean.server`, `.olean.private` files must be consecutive,
+    -- and in this order. The corresponding `.hash` files can come afterwards, in any order.
+    (packageDir / LIBDIR / path.withExtension "olean", true),
+    (packageDir / LIBDIR / path.withExtension "olean.server", false),
+    (packageDir / LIBDIR / path.withExtension "olean.private", false),
+    (packageDir / LIBDIR / path.withExtension "olean.hash", true),
+    (packageDir / LIBDIR / path.withExtension "olean.server.hash", false),
+    (packageDir / LIBDIR / path.withExtension "olean.private.hash", false),
+    (packageDir / LIBDIR / path.withExtension "ilean", true),
+    (packageDir / LIBDIR / path.withExtension "ilean.hash", true),
+    (packageDir / LIBDIR / path.withExtension "ir.sig", false),
+    (packageDir / LIBDIR / path.withExtension "ir.sig.hash", false),
+    (packageDir / LIBDIR / path.withExtension "ir", false),
+    (packageDir / LIBDIR / path.withExtension "ir.hash", false),
+    (packageDir / IRDIR  / path.withExtension "c", true),
+    (packageDir / IRDIR  / path.withExtension "c.hash", true),
+    (packageDir / LIBDIR / path.withExtension "extra", false)]
 
 /-- Check that all required build files exist. -/
 def allExist (paths : List (FilePath × Bool)) : BaseIO Bool := do
@@ -375,10 +439,9 @@ private structure PackTask where
   zip : String
   task? : Option (Task (Except IO.Error Unit))
 
-/-- Compresses the build files `buildFiles` of each module into the local cache, and returns the
-names of the compressed files. -/
-def packCache (buildFiles : Array BuildFile) (hashMap : ModuleHashMap)
-    (overwrite verbose unpackedOnly : Bool) (comment : Option String := none) :
+/-- Compresses build files into the local cache and returns an array with the compressed files -/
+def packCache (hashMap : ModuleHashMap) (overwrite verbose unpackedOnly : Bool)
+    (comment : Option String := none) :
     CacheM <| Array String := do
   IO.FS.createDirAll CACHEDIR
   IO.println "Compressing cache"
@@ -388,11 +451,12 @@ def packCache (buildFiles : Array BuildFile) (hashMap : ModuleHashMap)
     let sourceFile ← sp.findLeanSource mod
     let zip := hash.asLTar
     let zipPath := CACHEDIR / zip
-    let buildPaths ← mkBuildPaths buildFiles mod
+    let buildPaths ← mkBuildPaths mod
     if ← allExist buildPaths then
       if overwrite || !(← zipPath.pathExists) then
         let task ← IO.asTask do
-          -- The `.trace` file is first in `buildFiles` (`Config.ofJson`) and is required.
+          -- Note here we require that the `.trace` file is first
+          -- in the list generated by `mkBuildPaths`.
           let trace :: args := (← buildPaths.filterM (·.1.pathExists)) |>.map (·.1.toString)
             | unreachable!
           discard <| runCmd (← getLeanTar) <| #[zipPath.toString, trace] ++
