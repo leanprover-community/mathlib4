@@ -12,12 +12,15 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Asymptotics of `ζ s` as `s → 1` or `s → 0`
 
 The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s → 1`.
 
-### Main results
+## Main results
 
 * `tendsto_riemannZeta_sub_one_div`: the limit of `ζ s - 1 / (s - 1)`, at the filter of punctured
   neighbourhoods of 1 in `ℂ`, exists and is equal to the Euler-Mascheroni constant `γ`.
@@ -31,7 +34,7 @@ The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s →
 * `riemannZeta_conj`: the conjugation symmetry `ζ (conj s) = conj (ζ s)` (valid for all `s`,
   since the junk value `ζ 1` is real).
 
-### Outline of arguments
+## Outline of arguments
 
 We consider the sum `F s = ∑' n : ℕ, f (n + 1) s`, where `s` is a real variable and
 `f n s = ∫ x in n..(n + 1), (x - n) / x ^ (s + 1)`. We show that `F s` is continuous on `[1, ∞)`,

@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.Prime.Nth
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Prime Counting Function
 
@@ -43,7 +46,7 @@ namespace Nat
 open Finset
 
 /-- A variant of the traditional prime counting function which gives the number of primes
-*strictly* less than the input. More convenient for avoiding off-by-one errors.
+_strictly_ less than the input. More convenient for avoiding off-by-one errors.
 
 With `open scoped Nat.Prime`, this has notation `π'`. -/
 def primeCounting' : ℕ → ℕ :=

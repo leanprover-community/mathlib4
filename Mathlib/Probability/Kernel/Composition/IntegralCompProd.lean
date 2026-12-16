@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Kernel.MeasurableIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bochner integral of a function against the composition and the composition-products of two kernels
 

@@ -10,6 +10,9 @@ public import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Finset.Sigma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Induction principles for `∀ i, Finset (α i)`
 

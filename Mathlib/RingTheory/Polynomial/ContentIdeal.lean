@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Polynomial.Content
 
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The content ideal of a polynomial
 

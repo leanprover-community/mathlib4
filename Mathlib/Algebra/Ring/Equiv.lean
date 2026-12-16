@@ -15,6 +15,9 @@ public import Mathlib.Util.Delaborators
 import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Tactic.DSimpPercent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Semi)ring equivs
 
@@ -318,7 +321,7 @@ end symm
 
 section simps
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : R ≃+* S) : S → R :=
   e.symm
 

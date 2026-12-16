@@ -10,18 +10,21 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions about filters
 
-A *filter* on a type `α` is a collection of sets of `α` which contains the whole `α`,
+A _filter_ on a type `α` is a collection of sets of `α` which contains the whole `α`,
 is upwards-closed, and is stable under intersection. Filters are mostly used to
 abstract two related kinds of ideas:
 
-* *limits*, including finite or infinite limits of sequences, finite or infinite limits of functions
+* _limits_, including finite or infinite limits of sequences, finite or infinite limits of functions
   at a point or at infinity, etc...
-* *things happening eventually*, including things happening for large enough `n : ℕ`, or near enough
+* _things happening eventually_, including things happening for large enough `n : ℕ`, or near enough
   a point `x`, or for close enough pairs of points, or things happening almost everywhere in the
-  sense of measure theory. Dually, filters can also express the idea of *things happening often*:
+  sense of measure theory. Dually, filters can also express the idea of _things happening often_:
   for arbitrarily large `n`, or at a point in any neighborhood of given a point etc...
 
 ## Main definitions
@@ -53,14 +56,14 @@ abstract two related kinds of ideas:
 ## Implementation notes
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`,
-which we do *not* require.
+which we do _not_ require.
 This gives `Filter X` better formal properties,
 in particular a bottom element `⊥` for its lattice structure,
 at the cost of including the assumption `[NeBot f]` in a number of lemmas and definitions.
 
 ## References
 
-*  [N. Bourbaki, *General Topology*][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section
@@ -292,7 +295,7 @@ protected def Frequently (p : α → Prop) (f : Filter α) : Prop :=
 @[inherit_doc Filter.Frequently]
 notation3 "∃ᶠ "(...)" in "f", "r:(scoped p => Filter.Frequently p f) => r
 
-/-- Two functions `f` and `g` are *eventually equal* along a filter `l` if the set of `x` such that
+/-- Two functions `f` and `g` are _eventually equal_ along a filter `l` if the set of `x` such that
 `f x = g x` belongs to `l`. -/
 def EventuallyEq (l : Filter α) (f g : α → β) : Prop :=
   ∀ᶠ x in l, f x = g x
@@ -302,23 +305,23 @@ def EventuallyEq (l : Filter α) (f g : α → β) : Prop :=
 def EventuallyLE [LE β] (l : Filter α) (f g : α → β) : Prop :=
   ∀ᶠ x in l, f x ≤ g x
 
-/-- Two sets `s` and `t` are *eventually equal* along a filter `l` if the set of `x` such that
+/-- Two sets `s` and `t` are _eventually equal_ along a filter `l` if the set of `x` such that
 `x ∈ s ↔ x ∈ t` belongs to `l`. -/
 def EventuallyEqSet (l : Filter α) (s t : Set α) : Prop :=
   ∀ᶠ x in l, x ∈ s ↔ x ∈ t
 
-/-- A set `s` is *eventually contained* in a set `t` along a filter `l` if the set of `x` such that
+/-- A set `s` is _eventually contained_ in a set `t` along a filter `l` if the set of `x` such that
 `x ∈ s → x ∈ t` belongs to `l`. -/
 def EventuallySubset (l : Filter α) (s t : Set α) : Prop :=
   ∀ᶠ x in l, x ∈ s → x ∈ t
 
-/-- `x =ᶠ[l] y` means that `x` and `y` are *eventually equal* along the filter `l`.
+/-- `x =ᶠ[l] y` means that `x` and `y` are _eventually equal_ along the filter `l`.
 
 This is `Filter.EventuallyEq l x y` if `x` is a function or `Filter.EventuallyEqSet l x y` if `x`
 is a set. -/
 syntax:50 (name := eventuallyEqStx) term:51 " =ᶠ[" term "] " term:50 : term
 
-/-- `x ≤ᶠ[l] y` means that `x` is *eventually less than or equal to* `y` along the filter `l`.
+/-- `x ≤ᶠ[l] y` means that `x` is _eventually less than or equal to_ `y` along the filter `l`.
 
 This is `Filter.EventuallyLE l x y` if `x` is a function and `Filter.EventuallySubset l x y` if `x`
 is a set. -/

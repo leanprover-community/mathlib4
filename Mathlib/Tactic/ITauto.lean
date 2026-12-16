@@ -17,7 +17,7 @@ public import Mathlib.Util.AtomM
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-[Dyckhoff, *Contraction-free sequent calculi for intuitionistic logic*][dyckhoff_1992].
+[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_][dyckhoff_1992].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions

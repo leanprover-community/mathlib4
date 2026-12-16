@@ -9,11 +9,14 @@ public import Mathlib.GroupTheory.GroupAction.MultiplePrimitivity
 
 import Mathlib.Algebra.Group.Pointwise.Set.Card
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Theorems of Jordan
 
 A proof of theorems of Jordan regarding primitive permutation groups.
 
-This mostly follows the book [Wielandt, *Finite permutation groups*][Wielandt-1964].
+This mostly follows the book {cite "Wielandt-1964"}[Wielandt, _Finite permutation groups_].
 
 * `MulAction.IsPreprimitive.is_two_pretransitive` and
   `MulAction.IsPreprimitive.is_two_preprimitive` are technical lemmas
@@ -38,7 +41,7 @@ This mostly follows the book [Wielandt, *Finite permutation groups*][Wielandt-19
 
 * Prove `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`:
   a primitive subgroup of a permutation group that contains
-  a cycle of *prime* order contains the alternating group (Wielandt, 13.9).
+  a cycle of _prime_ order contains the alternating group (Wielandt, 13.9).
 
 * Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
 -/

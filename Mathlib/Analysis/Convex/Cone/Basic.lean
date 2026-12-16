@@ -11,10 +11,13 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import Mathlib.Topology.Algebra.Order.Module
 public import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Proper cones
 
-We define a *proper cone* as a closed, pointed cone. Proper cones are used in defining conic
+We define a _proper cone_ as a closed, pointed cone. Proper cones are used in defining conic
 programs which generalize linear programs. A linear program is a conic program for the positive
 cone. We then prove Farkas' lemma for conic programs following the proof in the reference below.
 Farkas' lemma is equivalent to strong duality. So, once we have the definitions of conic and
@@ -39,7 +42,7 @@ The next steps are:
 
 ## References
 
-- [B. Gartner and J. Matousek, Cone Programming][gartnerMatousek]
+- {cite "gartnerMatousek"}[B. Gartner and J. Matousek, Cone Programming]
 -/
 
 @[expose] public section

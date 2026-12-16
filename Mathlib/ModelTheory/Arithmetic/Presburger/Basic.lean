@@ -9,6 +9,9 @@ public import Mathlib.ModelTheory.Semantics
 
 import Mathlib.Algebra.Module.NatInt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Presburger arithmetic
 

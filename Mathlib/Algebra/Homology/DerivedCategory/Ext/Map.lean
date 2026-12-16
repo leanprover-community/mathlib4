@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Map between Ext groups induced by an exact functor
 

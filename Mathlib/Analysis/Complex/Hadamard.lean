@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Complex.PhragmenLindelof
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hadamard three-lines Theorem
 

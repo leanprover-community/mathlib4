@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.Quiver.Arborescence
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Nielsen-Schreier theorem
 

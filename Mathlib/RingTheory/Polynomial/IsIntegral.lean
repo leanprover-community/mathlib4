@@ -12,6 +12,9 @@ import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Data.Multiset.Fintype
 import Mathlib.RingTheory.AdjoinRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Results about coefficients of polynomials being integral
 

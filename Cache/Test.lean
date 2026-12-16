@@ -243,8 +243,8 @@ def fileURLOf (container? : Option Container) (repo url fileName : String)
 
 /-- URL construction for a cache file. The path shape follows the container
 (`Container.flatPath`), not the repo, so the same repo lands flat in `master`
-and prefixed in `forks`. A `none` container is the user-supplied-URL case
-(`MATHLIB_CACHE_GET_URL` / `_PUT_URL`), where the shape follows the repo alone.
+and prefixed in `forks`. A `none` container is the user-supplied read URL
+(`MATHLIB_CACHE_GET_URL`), which is flat for every repo.
 
 A per-SHA scope (`MATHLIB_CACHE_REPO_SCOPE`) inserts `{sha}` between repo and
 hash on prefixed paths only — `/f/{repo}/{sha}/{hash}` — keeping each commit's
@@ -267,13 +267,12 @@ def test_fileURL : IO Unit := do
   assertEq "forks prefixes by repo for a fork repo"
     "https://cache.example.org/mathlib4-forks/f/alice/mathlib4/abc.ltar"
     (fileURLOf (some .forks) "alice/mathlib4" base "abc.ltar")
-  -- No container (user-supplied URL): the shape follows the repo — flat for the
-  -- canonical repo, prefixed otherwise.
+  -- No container (user-supplied read URL): flat for every repo.
   assertEq "user URL is flat for the canonical repo"
     "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none MATHLIBREPO "https://custom.example/cache" "abc.ltar")
-  assertEq "user URL prefixes by repo for a fork repo"
-    "https://custom.example/cache/f/alice/mathlib4/abc.ltar"
+  assertEq "user URL is flat for a fork repo too"
+    "https://custom.example/cache/f/abc.ltar"
     (fileURLOf none "alice/mathlib4" "https://custom.example/cache" "abc.ltar")
   -- A scope adds a `{sha}` path segment on prefixed paths.
   assertEq "scope adds a SHA segment on a fork path"
@@ -732,8 +731,7 @@ reader off the repo's default trust boundary:
 
 1. a scope is set (`--scope=` or `MATHLIB_CACHE_REPO_SCOPE`) and differs from
    the checked-out HEAD;
-2. `--cache-from=LIST` differs from the repo's default chain (passing the
-   default explicitly is not widening);
+2. `--cache-from=LIST` is not a prefix of the repo's default chain;
 3. `--repo=` is given and differs from the detected git remote, or names a
    non-canonical repo with no detectable remote to compare against.
 
@@ -772,6 +770,17 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
     assertTrue "--cache-from widening the chain warns"
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master, .forks]) MATHLIBREPO))
+
+    -- A fork can drop the fallback, but skipping master changes which cache serves a hit.
+    assertTrue "--cache-from=master on a fork does not warn"
+      (!(← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.master]) "alice/mathlib4")))
+    assertTrue "--cache-from=forks on a fork warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks]) "alice/mathlib4"))
+    assertTrue "--cache-from reordering the chain warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks, .master]) "alice/mathlib4"))
 
     -- A fork checkout (remote ≠ resolved repo) stays silent without an explicit --repo.
     assertTrue "a fork checkout without --repo does not warn"
@@ -842,6 +851,11 @@ def test_getNonDefaultScopeReason : IO Unit := do
         (getNonDefaultScopeReason none none (some [.forks, .master]) MATHLIBREPO)
     assertTrue "cache-from reason names the container list"
       (reason == "--cache-from=forks, master (explicit container override)")
+
+    let reason ← withSuppressedCacheOutput
+      (getNonDefaultScopeReason none none (some [.forks]) "alice/mathlib4")
+    assertTrue "skipping master on a fork reports the cache-from override"
+      (reason == "--cache-from=forks (explicit container override)")
 
     let reason ← withSuppressedCacheOutput
       (getNonDefaultScopeReason (some "bob/mathlib4") (some "alice/mathlib4") none "bob/mathlib4")
@@ -1900,19 +1914,19 @@ def test_readLocationsFrom : IO Unit := do
   assertTrue "unsafe scopes have no effect without forks"
     (paths (readLocationsFrom "Alice/Mathlib4" [(some .master, "U_m")] none ["abc3", "abc4"]) ==
       [("U_m/mathlib4-master/f/x.ltar", none)])
-  assertTrue "a fork endpoint retains its explicit scope"
+  assertTrue "a fork endpoint is flat and takes no explicit scope"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
       (some "abc1") [] (some "abc2")) ==
-      [("U_e/f/alice/mathlib4/abc1/x.ltar", some "abc1")])
+      [("U_e/f/x.ltar", none)])
   assertTrue "an endpoint does not inherit the forks HEAD fallback"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      none [] (some "abc2")) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      none [] (some "abc2")) == [("U_e/f/x.ltar", none)])
   assertTrue "a canonical endpoint stays flat and has no commit scope"
     (paths (readLocationsFrom MATHLIBREPO [(none, "U_e")] (some "abc1") []) ==
       [("U_e/f/x.ltar", none)])
   assertTrue "unsafe scopes do not expand an endpoint"
     (paths (readLocationsFrom "Alice/Mathlib4" [(none, "U_e")]
-      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/alice/mathlib4/x.ltar", none)])
+      (some "abc1") ["abc3", "abc4"]) == [("U_e/f/x.ltar", none)])
   assertTrue "an empty chain gives no locations"
     ((readLocationsFrom "Alice/Mathlib4" [] (some "abc1") ["abc3"]).isEmpty)
 

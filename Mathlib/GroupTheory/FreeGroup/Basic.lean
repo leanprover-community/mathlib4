@@ -13,6 +13,9 @@ public import Mathlib.Data.List.Chain
 
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free groups
 
@@ -617,9 +620,9 @@ protected lemma induction_on {motive : FreeGroup α → Prop} (z : FreeGroup α)
 
 /-- Two homomorphisms out of a free group are equal if they are equal on generators.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[to_additive (attr := ext) /-- Two homomorphisms out of a free additive group are equal if they are
-  equal on generators. See note [partially-applied ext lemmas]. -/]
+  equal on generators. See {library_note}`partially-applied ext lemmas`. -/]
 lemma ext_hom {M : Type*} [Monoid M] (f g : FreeGroup α →* M) (h : ∀ a, f (of a) = g (of a)) :
     f = g := by
   ext x
@@ -979,8 +982,8 @@ def _root_.FreeAddGroup.addEquivIntOfUnique [Unique α] : FreeAddGroup α ≃+ �
   map_add' x y := by simp
 
 /-- A free additive group on `≤ 1` generators is an instance of a cyclic group.
-Note: this instance is named explicitly to match what @[to_additive existing] on the multiplicative
-instance below expects. -/
+Note: this instance is named explicitly to match what `@[to_additive existing]` on the
+multiplicative instance below expects. -/
 instance _root_.FreeAddGroup.instIsAddCyclicOfSubsingleton [Subsingleton α] :
     IsAddCyclic (FreeAddGroup α) := by
   rcases (subsingleton_iff_isEmpty_or_unique _).mp ‹_› with _ | ⟨⟨_⟩⟩

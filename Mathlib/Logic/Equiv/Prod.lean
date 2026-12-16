@@ -9,6 +9,9 @@ public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Tactic.Contrapose
 public import Mathlib.Util.CompileInductive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence between product types
 

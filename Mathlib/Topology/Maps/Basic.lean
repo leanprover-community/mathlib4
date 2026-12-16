@@ -9,6 +9,9 @@ public import Mathlib.Topology.Order
 
 import Mathlib.Topology.NhdsSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Specific classes of maps between topological spaces
 
@@ -35,9 +38,9 @@ This file introduces the following properties of a map `f : X → Y` between top
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Open_and_closed_maps>
-* <https://en.wikipedia.org/wiki/Embedding#General_topology>
-* <https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map>
+* {url}`https://en.wikipedia.org/wiki/Open_and_closed_maps`
+* {url}`https://en.wikipedia.org/wiki/Embedding#General_topology`
+* {url}`https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map`
 
 ## Tags
 
@@ -489,7 +492,7 @@ theorem clusterPt_comap_iff (hf : IsOpenMap f) (hfc : Continuous f) {x : X} {l :
 
 end IsOpenMap
 
-/-- A map is open if and only if the `Set.kernImage` of every *closed* set is closed.
+/-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed.
 
 One way to understand this result is that `f : X → Y` is open if and only if its fibers vary in a
 **lower hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
@@ -578,7 +581,7 @@ theorem isQuotientMap (hcl : IsClosedMap f) (hcont : Continuous f)
 
 end IsClosedMap
 
-/-- A map is closed if and only if the `Set.kernImage` of every *open* set is open.
+/-- A map is closed if and only if the `Set.kernImage` of every _open_ set is open.
 
 One way to understand this result is that `f : X → Y` is closed if and only if its fibers vary in an
 **upper hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that

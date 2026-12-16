@@ -20,7 +20,7 @@ star operation, i.e. an element `r` is nonnegative iff it is in the `AddSubmonoi
 elements of the form `star s * s`. In many cases, including all C⋆-algebras, this can be reduced to
 `0 ≤ r ↔ ∃ s, r = star s * s`. However, this generality is slightly more convenient (e.g., it
 allows us to register a `StarOrderedRing` instance for `ℚ`), and more closely resembles the
-literature (see the seminal paper [*The positive cone in Banach algebras*][kelleyVaught1953])
+literature (see the seminal paper [_The positive cone in Banach algebras_][kelleyVaught1953])
 
 In order to accommodate `NonUnitalSemiring R`, we actually don't characterize nonnegativity, but
 rather the entire `≤` relation with `StarOrderedRing.le_iff`. However, notice that when `R` is a
@@ -28,14 +28,14 @@ rather the entire `≤` relation with `StarOrderedRing.le_iff`. However, notice 
 `StarOrderedRing.of_nonneg_iff`).
 
 It is important to note that while a `StarOrderedRing` often satisfies `IsOrderedAddMonoid`,
-it usually does *not* satisfy `IsOrderedRing`.
+it usually does _not_ satisfy `IsOrderedRing`.
 
 ## TODO
 
 * In a Banach star algebra without a well-defined square root, the natural ordering is given by the
   positive cone which is the _closure_ of the sums of elements `star r * r`. A weaker version of
   `StarOrderedRing` could be defined for this case (again, see
-  [*The positive cone in Banach algebras*][kelleyVaught1953]). Note that the current definition has
+  [_The positive cone in Banach algebras_][kelleyVaught1953]). Note that the current definition has
   the advantage of not requiring a topology.
 -/
 

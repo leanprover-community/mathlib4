@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Pi
 
 import Mathlib.GroupTheory.DedekindFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices
 
@@ -613,6 +616,27 @@ lemma entryLinearMap_comp_mapMatrix (f : α ≃ₛₗ[σᵣₛ] β) (i : m) (j :
 
 end LinearEquiv
 
+namespace NonUnitalRingHom
+variable [Fintype m]
+  [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
+
+/-- The `NonUnitalRingHom` between spaces of square matrices induced by a `NonUnitalRingHom`
+between their coefficients. This is `Matrix.map` as a `NonUnitalRingHom`. -/
+@[simps] def mapMatrix (f : α →ₙ+* β) : Matrix m m α →ₙ+* Matrix m m β where
+  __ := f.toAddMonoidHom.mapMatrix
+  toFun M := M.map f
+  map_mul' _ _ := Matrix.map_mul
+
+@[simp] theorem mapMatrix_id : (NonUnitalRingHom.id α).mapMatrix = .id (Matrix m m α) := rfl
+
+@[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₙ+* γ) (g : α →ₙ+* β) :
+    f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₙ+* _) := rfl
+
+@[simp] theorem toAddMonoidHom_mapMatrix (f : α →ₙ+* β) :
+    f.mapMatrix (m := m).toAddMonoidHom = f.toAddMonoidHom.mapMatrix := rfl
+
+end NonUnitalRingHom
+
 namespace RingHom
 
 variable [Fintype m] [DecidableEq m]
@@ -622,10 +646,9 @@ variable [NonAssocSemiring α] [NonAssocSemiring β] [NonAssocSemiring γ]
 coefficients. This is `Matrix.map` as a `RingHom`. -/
 @[simps]
 def mapMatrix (f : α →+* β) : Matrix m m α →+* Matrix m m β :=
-  { f.toAddMonoidHom.mapMatrix with
+  { f.toNonUnitalRingHom.mapMatrix with
     toFun := fun M => M.map f
-    map_one' := by simp
-    map_mul' := fun _ _ => Matrix.map_mul }
+    map_one' := by simp }
 
 @[simp]
 theorem mapMatrix_id : (RingHom.id α).mapMatrix = RingHom.id (Matrix m m α) :=
@@ -640,18 +663,21 @@ protected lemma _root_.Matrix.map_pow {α β : Type*} [Semiring α] [Semiring β
     (M : Matrix m m α) (f : α →+* β) (a : ℕ) : (M ^ a).map f = (M.map f) ^ a :=
   f.mapMatrix.map_pow M a
 
+@[simp] lemma toNonUnitalRingHom_mapMatrix (f : α →+* β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
+
 end RingHom
 
 namespace RingEquiv
 
-variable [Fintype m] [DecidableEq m]
-variable [NonAssocSemiring α] [NonAssocSemiring β] [NonAssocSemiring γ]
+variable [Fintype m]
+variable [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
 
 /-- The `RingEquiv` between spaces of square matrices induced by a `RingEquiv` between their
 coefficients. This is `Matrix.map` as a `RingEquiv`. -/
 @[simps apply]
 def mapMatrix (f : α ≃+* β) : Matrix m m α ≃+* Matrix m m β :=
-  { f.toRingHom.mapMatrix,
+  { f.toNonUnitalRingHom.mapMatrix,
     f.toAddEquiv.mapMatrix with
     toFun := fun M => M.map f
     invFun := fun M => M.map f.symm }
@@ -668,6 +694,12 @@ theorem mapMatrix_symm (f : α ≃+* β) : f.mapMatrix.symm = (f.symm.mapMatrix 
 theorem mapMatrix_trans (f : α ≃+* β) (g : β ≃+* γ) :
     f.mapMatrix.trans g.mapMatrix = ((f.trans g).mapMatrix : Matrix m m α ≃+* _) :=
   rfl
+
+@[simp] theorem toAddEquiv_mapMatrix (f : α ≃+* β) :
+    (f.mapMatrix (m := m) : Matrix m m α ≃+ _) = f.toAddEquiv.mapMatrix := rfl
+
+@[simp] theorem toNonUnitalRingHom_mapMatrix (f : α ≃+* β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
 
 open MulOpposite in
 /--
@@ -698,6 +730,29 @@ theorem MulOpposite.isStablyFiniteRing_iff (α) [MulOne α] [AddCommMonoid α] :
   .of_injective f (map_injective (op_injective.comp op_injective))⟩
   mpr _ := inferInstance
 
+namespace NonUnitalAlgHom
+variable [Fintype m] [Monoid R] [Monoid S] {φ : R →* S} {T : Type*} [Monoid T] {ψ : S →* T}
+  [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
+  [DistribMulAction R α] [DistribMulAction S β] [DistribMulAction T γ]
+  {χ : R →* T} [φ.CompTriple ψ χ]
+
+/-- The `NonUnitalAlgHom` between spaces of square matrices induced by a `NonUnitalAlgHom`
+between their coefficients. This is `Matrix.map` as a `NonUnitalAlgHom`. -/
+@[simps apply] def mapMatrix (f : α →ₛₙₐ[φ] β) : Matrix m m α →ₛₙₐ[φ] Matrix m m β :=
+  { f.toNonUnitalRingHom.mapMatrix with
+    toFun M := M.map f
+    map_smul' r := Matrix.map_smulₛₗ f _ r (map_smulₛₗ f _) }
+
+@[simp] theorem mapMatrix_id : (NonUnitalAlgHom.id R α).mapMatrix = .id R (Matrix m m α) := rfl
+
+@[simp] theorem mapMatrix_comp_mapMatrix (f : β →ₛₙₐ[ψ] γ) (g : α →ₛₙₐ[φ] β) :
+    f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₛₙₐ[χ] _) := rfl
+
+@[simp] theorem toNonUnitalRingHom_mapMatrix (f : α →ₛₙₐ[φ] β) :
+    f.mapMatrix (m := m).toNonUnitalRingHom = f.toNonUnitalRingHom.mapMatrix := rfl
+
+end NonUnitalAlgHom
+
 namespace AlgHom
 
 variable [Fintype m] [DecidableEq m]
@@ -721,22 +776,28 @@ theorem mapMatrix_comp (f : β →ₐ[R] γ) (g : α →ₐ[R] β) :
     f.mapMatrix.comp g.mapMatrix = ((f.comp g).mapMatrix : Matrix m m α →ₐ[R] _) :=
   rfl
 
+@[simp] lemma toRingHom_mapMatrix (f : α →ₐ[R] β) :
+    (f.mapMatrix (m := m) : _ →+* Matrix m m β) = f.toRingHom.mapMatrix := rfl
+
+@[simp] lemma toNonUnitalAlgHom_mapMatrix (f : α →ₐ[R] β) :
+    (f.mapMatrix (m := m) : _ →ₙₐ[R] Matrix m m β) = f.toNonUnitalAlgHom.mapMatrix := rfl
+
 end AlgHom
 
 namespace AlgEquiv
 
-variable [Fintype m] [DecidableEq m]
-variable [CommSemiring R] [Semiring α] [Semiring β] [Semiring γ]
-variable [Algebra R α] [Algebra R β] [Algebra R γ]
+variable [Fintype m]
+variable [NonUnitalNonAssocSemiring α] [NonUnitalNonAssocSemiring β] [NonUnitalNonAssocSemiring γ]
+variable [SMul R α] [SMul R β] [SMul R γ]
 
 /-- The `AlgEquiv` between spaces of square matrices induced by an `AlgEquiv` between their
 coefficients. This is `Matrix.map` as an `AlgEquiv`. -/
 @[simps apply]
 def mapMatrix (f : α ≃ₐ[R] β) : Matrix m m α ≃ₐ[R] Matrix m m β :=
-  { f.toAlgHom.mapMatrix,
-    f.toRingEquiv.mapMatrix with
-    toFun := fun M => M.map f
-    invFun := fun M => M.map f.symm }
+  { f.toRingEquiv.mapMatrix with
+    toFun M := M.map f
+    invFun M := M.map f.symm
+    map_smul' _ _ := by ext; simp }
 
 @[simp]
 theorem mapMatrix_refl : AlgEquiv.refl.mapMatrix = (AlgEquiv.refl : Matrix m m α ≃ₐ[R] _) :=
@@ -752,6 +813,9 @@ theorem mapMatrix_trans (f : α ≃ₐ[R] β) (g : β ≃ₐ[R] γ) :
     f.mapMatrix.trans g.mapMatrix = ((f.trans g).mapMatrix : Matrix m m α ≃ₐ[R] _) :=
   rfl
 
+@[simp] lemma toRingEquiv_mapMatrix (f : α ≃ₐ[R] β) :
+    f.mapMatrix (m := m).toRingEquiv = f.toRingEquiv.mapMatrix := rfl
+
 /--
 For any algebra `α` over a ring `R`, we have an `R`-algebra isomorphism
 `Matₙₓₙ(αᵒᵖ) ≅ (Matₙₓₙ(R))ᵒᵖ` given by transpose.
@@ -759,7 +823,8 @@ For any algebra `α` over a ring `R`, we have an `R`-algebra isomorphism
 See also `Matrix.transposeAlgEquiv` for a version that doesn't take the opposite of `α`,
 given that its multiplication is commutative.
 -/
-@[simps!] def mopMatrix : Matrix m m αᵐᵒᵖ ≃ₐ[R] (Matrix m m α)ᵐᵒᵖ where
+@[simps!] def mopMatrix {α : Type*} [AddCommMonoid α] [Mul α] [SMul R α] :
+    Matrix m m αᵐᵒᵖ ≃ₐ[R] (Matrix m m α)ᵐᵒᵖ where
   __ := RingEquiv.mopMatrix
   map_smul' _ _ := MulOpposite.unop_injective <| by ext; simp
 
@@ -892,19 +957,19 @@ variable [Fintype n]
 @[simp] theorem toAddEquiv_prodRingEquiv [AddCommMonoid α] [AddCommMonoid β] [Mul α] [Mul β] :
     prodRingEquiv n α β = prodAddEquiv n n α β := rfl
 
-variable [CommSemiring R] [DecidableEq n]
-
 /-- `prodEquiv` as an `AlgEquiv`. -/
-@[simps!] def prodAlgEquiv [Semiring α] [Algebra R α] [Semiring β] [Algebra R β] :
+@[simps!] def prodAlgEquiv [AddCommMonoid α] [AddCommMonoid β] [Mul α] [Mul β]
+    [SMul R α] [SMul R β] :
     Matrix n n (α × β) ≃ₐ[R] Matrix n n α × Matrix n n β where
   __ := prodRingEquiv n α β
-  __ := AlgHom.mk' (prodRingEquiv n α β).toRingHom fun _ _ ↦ rfl
+  map_smul' _ _ := by ext <;> simp
 
-@[simp] theorem toRingEquiv_prodAlgEquiv [Semiring α] [Algebra R α] [Semiring β] [Algebra R β] :
+@[simp] theorem toRingEquiv_prodAlgEquiv [AddCommMonoid α] [AddCommMonoid β] [Mul α] [Mul β]
+    [SMul R α] [SMul R β] :
     prodAlgEquiv n R α β = prodRingEquiv n α β := rfl
 
-@[simp] theorem toLinearEquiv_prodAlgEquiv [Semiring α] [Algebra R α]
-    [Semiring β] [Algebra R β] :
+@[simp] theorem toLinearEquiv_prodAlgEquiv [Semiring R] [NonUnitalNonAssocSemiring α]
+    [NonUnitalNonAssocSemiring β] [Module R α] [Module R β] :
     prodAlgEquiv n R α β = prodLinearEquiv n n R α β := rfl
 
 end Prod
@@ -956,19 +1021,21 @@ This is available in bundled forms as:
     (piRingEquiv (n := n) (ι := ι) (β := β) :
       Matrix n n (Π i, β i) ≃+ Π i, Matrix n n (β i)) = piAddEquiv := rfl
 
-variable (R) [CommSemiring R] [Π i, Semiring (β i)] [Π i, Algebra R (β i)]
-  [Fintype n] [DecidableEq n]
+variable (R) [Fintype n]
 
 /-- `piEquiv` as an `AlgEquiv`. -/
-@[simps!] def piAlgEquiv : Matrix n n (Π i, β i) ≃ₐ[R] Π i, Matrix n n (β i) where
+@[simps!] def piAlgEquiv [Π i, AddCommMonoid (β i)] [Π i, Mul (β i)] [Π i, SMul R (β i)] :
+    Matrix n n (Π i, β i) ≃ₐ[R] Π i, Matrix n n (β i) where
   __ := piRingEquiv
-  map_smul' := map_smul (AlgHom.mk' (piRingEquiv (β := β) (n := n)).toRingHom fun _ _ ↦ rfl)
+  map_smul' _ _ := by ext; simp
 
-@[simp] theorem toRingEquiv_piAlgEquiv :
+@[simp] theorem toRingEquiv_piAlgEquiv [Π i, AddCommMonoid (β i)] [Π i, Mul (β i)]
+    [Π i, SMul R (β i)] :
     (piAlgEquiv (n := n) R (ι := ι) (β := β) :
        Matrix n n (Π i, β i) ≃+* Π i, Matrix n n (β i)) = piRingEquiv := rfl
 
-@[simp] theorem toLinearEquiv_piAlgEquiv :
+@[simp] theorem toLinearEquiv_piAlgEquiv [Semiring R] [Π i, NonUnitalNonAssocSemiring (β i)]
+    [Π i, Module R (β i)] :
     (piAlgEquiv (n := n) R (ι := ι) (β := β) :
       Matrix n n (Π i, β i) ≃ₗ[R] Π i, Matrix n n (β i)) = piLinearEquiv R := rfl
 
@@ -1061,13 +1128,13 @@ See also `AlgEquiv.mopMatrix` for a version that doesn't require `α` to have co
 multiplication, by taking its opposite.
 -/
 @[simps!]
-def transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m] [Algebra R α] :
+def transposeAlgEquiv [CommMagma α] [AddCommMonoid α] [Fintype m] [SMul R α] :
     Matrix m m α ≃ₐ[R] (Matrix m m α)ᵐᵒᵖ where
   __ := transposeRingEquiv m α
   map_smul' := by simp
 
 @[simp]
-theorem toRingEquiv_transposeAlgEquiv [CommSemiring R] [CommSemiring α] [Fintype m] [Algebra R α] :
+theorem toRingEquiv_transposeAlgEquiv [CommMagma α] [AddCommMonoid α] [Fintype m] [SMul R α] :
     transposeAlgEquiv m R α = transposeRingEquiv m α := rfl
 
 end Transpose

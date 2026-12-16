@@ -36,8 +36,8 @@ The Bernoulli numbers can be formally defined using the power series
 
 $$\sum B_n\frac{t^n}{n!}=\frac{t}{1-e^{-t}}$$
 
-although that happens to not be the definition in mathlib (this is an *implementation
-detail* and need not concern the mathematician).
+although that happens to not be the definition in mathlib (this is an _implementation
+detail_ and need not concern the mathematician).
 
 Note that $B_1=-1/2$, meaning that we are using the $B_n^-$ of
 [from Wikipedia](https://en.wikipedia.org/wiki/Bernoulli_number).
@@ -63,7 +63,7 @@ The proof of von Staudt-Clausen's theorem follows Rado's JLMS 1934 paper
 ## References
 
 * https://en.wikipedia.org/wiki/Bernoulli_number
-* [R. Rado, *A New Proof of a Theorem of v. Staudt*][Rado1934]
+* [R. Rado, _A New Proof of a Theorem of v. Staudt_][Rado1934]
 -/
 
 @[expose] public section
@@ -673,7 +673,7 @@ private lemma bernoulli_add_indicator_eq_sub {k p : ℕ} (hk : k > 0) [Fact p.Pr
 private lemma not_dvd_den_bernoulli_add_indicator {k p : ℕ} (hk : k > 0) [Fact p.Prime] :
     ¬ p ∣ (bernoulli (2 * k) + vonStaudtIndicator (2 * k) p / p).den := by
   induction k using Nat.strong_induction_on with
-  | _ k ih =>
+  | ind k ih =>
     obtain ⟨T, hT⟩ := bernoulli_add_indicator_eq_sub (p := p) hk
     rw [hT]
     have hT_int : (T : ℚ) ∈ pIntegrals p := intCast_mem _ T

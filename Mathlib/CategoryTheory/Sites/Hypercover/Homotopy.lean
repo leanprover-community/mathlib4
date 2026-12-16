@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.CategoryTheory.Sites.Hypercover.One
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of `1`-hypercovers up to homotopy
 

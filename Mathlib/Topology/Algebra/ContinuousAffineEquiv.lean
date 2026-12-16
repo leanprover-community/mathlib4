@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous affine equivalences
 
@@ -167,13 +170,13 @@ def symm (e : P₁ ≃ᴬ[k] P₂) : P₂ ≃ᴬ[k] P₁ where
   continuous_toFun := e.continuous_invFun
   continuous_invFun := e.continuous_toFun
 
-/-- See Note [custom simps projection].
+/-- See {library_note}`custom simps projection`.
   We need to specify this projection explicitly in this case,
   because it is a composition of multiple projections. -/
 def Simps.apply (e : P₁ ≃ᴬ[k] P₂) : P₁ → P₂ :=
   e
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.symm_apply (e : P₁ ≃ᴬ[k] P₂) : P₂ → P₁ :=
   e.symm
 

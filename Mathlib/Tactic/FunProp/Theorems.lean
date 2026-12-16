@@ -15,6 +15,9 @@ public import Mathlib.Tactic.FunProp.Types
 
 import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `fun_prop` environment extensions storing theorems for `fun_prop`
 -/

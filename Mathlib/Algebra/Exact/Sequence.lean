@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Exactness of sequences
 
 In this file we provide some API for handling exact sequences.

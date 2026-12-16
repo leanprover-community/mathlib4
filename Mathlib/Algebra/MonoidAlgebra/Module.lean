@@ -13,6 +13,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 
 import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Module structure on monoid algebras
 

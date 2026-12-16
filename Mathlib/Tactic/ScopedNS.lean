@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Util.WithWeakNamespace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `scoped[NS]` syntax
 
 This is a replacement for the `localized` command in mathlib. It is similar to `scoped`,

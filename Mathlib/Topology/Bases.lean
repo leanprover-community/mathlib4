@@ -11,6 +11,9 @@ public import Mathlib.Topology.NhdsWithin
 
 import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bases of topologies. Countability axioms.
 
@@ -345,7 +348,7 @@ latter should be used as a typeclass argument in theorems because Lean can autom
 `TopologicalSpace.SecondCountableTopology.to_separableSpace`, but deducing
 `SecondCountableTopology` from `TopologicalSpace.SeparableSpace` requires more assumptions.
 -/
-@[mk_iff] class SeparableSpace : Prop where
+@[mk_iff, pibase topology P000026] class SeparableSpace : Prop where
   /-- There exists a countable dense set. -/
   exists_countable_dense : ∃ s : Set α, s.Countable ∧ Dense s
 
@@ -717,6 +720,7 @@ variable (α : Type u) [t : TopologicalSpace α]
 
 /-- A first-countable space is one in which every point has a
   countable neighborhood basis. -/
+@[pibase topology P000028]
 class _root_.FirstCountableTopology : Prop where
   /-- The filter `𝓝 a` is countably generated for all points `a`. -/
   nhds_generated_countable : ∀ a : α, (𝓝 a).IsCountablyGenerated
@@ -791,6 +795,7 @@ instance isCountablyGenerated_nhdsWithin (x : α) [IsCountablyGenerated (𝓝 x)
 
 variable (α) in
 /-- A second-countable space is one with a countable basis. -/
+@[pibase topology P000027]
 class _root_.SecondCountableTopology : Prop where
   /-- There exists a countable set of sets that generates the topology. -/
   is_open_generated_countable : ∃ b : Set (Set α), b.Countable ∧ t = TopologicalSpace.generateFrom b

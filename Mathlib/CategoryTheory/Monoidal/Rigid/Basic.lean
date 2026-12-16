@@ -10,6 +10,9 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rigid (autonomous) monoidal categories
 
@@ -52,7 +55,7 @@ and `ExactPairing X Y` is in bijection with adjunctions compatible with this rig
 
 ## References
 
-* <https://ncatlab.org/nlab/show/rigid+monoidal+category>
+* {url}`https://ncatlab.org/nlab/show/rigid+monoidal+category`
 
 ## Tags
 
@@ -252,9 +255,9 @@ attribute [instance_reducible, instance] HasLeftDual.exact
 
 open ExactPairing HasRightDual HasLeftDual MonoidalCategory
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/4596
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/4596`
 The overlapping notation for `leftDual` and `leftAdjointMate` become more problematic in
-after https://github.com/leanprover/lean4/pull/4596, and we sometimes have to disambiguate with
+after {url}`https://github.com/leanprover/lean4/pull/4596`, and we sometimes have to disambiguate with
 e.g. `(ᘁX : C)` where previously just `ᘁX` was enough. -/
 
 @[inherit_doc] prefix:1024 "ᘁ" => leftDual

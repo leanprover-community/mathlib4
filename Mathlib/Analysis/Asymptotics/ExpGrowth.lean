@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.LinearGrowth
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential growth
 

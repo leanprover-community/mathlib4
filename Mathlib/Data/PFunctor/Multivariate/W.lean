@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.PFunctor.Multivariate.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The W construction as a multivariate polynomial functor.
 
@@ -42,7 +45,7 @@ its valid paths to values of `α`
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section

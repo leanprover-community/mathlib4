@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Implicit function theorem
 

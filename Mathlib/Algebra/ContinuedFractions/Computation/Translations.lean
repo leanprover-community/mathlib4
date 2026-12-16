@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Floor.Ring
 
 import Mathlib.Algebra.ContinuedFractions.Translations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions
 

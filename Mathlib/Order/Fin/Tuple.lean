@@ -9,6 +9,9 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.PiLex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order properties on tuples
 -/
