@@ -953,15 +953,8 @@ instance fiberBundle : FiberBundle F Z.Fiber :=
 
 protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
 
-instance vectorBundle : VectorBundle R F Z.Fiber where
-  trivialization_linear' := by
-    rintro _ ⟨i, rfl⟩
-    apply localTriv.isLinear
-  continuousOn_coordChange' := by
-    rintro _ _ ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.continuousOn_coordChange i i').congr fun b hb => ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
+instance vectorBundle : VectorBundle R F Z.Fiber :=
+  Z.toVectorPrebundle.toVectorBundle
 
 theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
     e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e :=

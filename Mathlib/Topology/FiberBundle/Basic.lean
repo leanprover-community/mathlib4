@@ -853,29 +853,11 @@ theorem open_source' (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source :=
   Z.toFiberPrebundle.isOpen_source (Z.localPretriv i)
 
 /-- Extended version of the local trivialization of a fiber bundle constructed from core,
-registering additionally in its type that it is a local bundle trivialization.
-
-The data is given explicitly (rather than as
-`Z.toFiberPrebundle.trivializationOfMemPretrivializationAtlas _`) to keep unfolding cheap;
-the continuity proofs come from the prebundle construction. -/
-def localTriv (i : ι) : Trivialization F Z.proj where
-  toPartialEquiv := Z.localTrivAsPartialEquiv i
-  baseSet := Z.baseSet i
-  open_baseSet := Z.isOpen_baseSet i
-  source_eq := rfl
-  target_eq := rfl
-  proj_toFun _ _ := rfl
-  open_source := Z.open_source' i
-  open_target := (Z.isOpen_baseSet i).prod isOpen_univ
-  continuousOn_toFun := (Z.toFiberPrebundle.trivializationOfMemPretrivializationAtlas
-    (Z.localPretriv_mem_pretrivializationAtlas i)).continuousOn_toFun
-  continuousOn_invFun := (Z.toFiberPrebundle.trivializationOfMemPretrivializationAtlas
-    (Z.localPretriv_mem_pretrivializationAtlas i)).continuousOn_invFun
-
-theorem localTriv_eq_trivializationOfMemPretrivializationAtlas (i : ι) :
-    Z.localTriv i = Z.toFiberPrebundle.trivializationOfMemPretrivializationAtlas
-      (Z.localPretriv_mem_pretrivializationAtlas i) :=
-  rfl
+registering additionally in its type that it is a local bundle trivialization. It is obtained
+from `Z.toFiberPrebundle`. -/
+def localTriv (i : ι) : Trivialization F Z.proj :=
+  Z.toFiberPrebundle.trivializationOfMemPretrivializationAtlas
+    (Z.localPretriv_mem_pretrivializationAtlas i)
 
 /-- Preferred local trivialization of a fiber bundle constructed from core, at a given point, as
 a bundle trivialization -/
@@ -980,39 +962,24 @@ theorem mem_localTrivAt_baseSet (b : B) : b ∈ (Z.localTrivAt b).baseSet := by
 theorem mk_mem_localTrivAt_source : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
   simp only [mfld_simps]
 
-/-- A fiber bundle constructed from core is indeed a fiber bundle.
+/-- A fiber bundle constructed from core is indeed a fiber bundle. -/
+instance fiberBundle : FiberBundle F Z.Fiber :=
+  Z.toFiberPrebundle.toFiberBundle
 
-The fiberwise inducing property comes from `Z.toFiberPrebundle`; the atlas is `range Z.localTriv`
-(it is equal to the atlas of `Z.toFiberPrebundle.toFiberBundle`, but has a simpler form). -/
-instance fiberBundle : FiberBundle F Z.Fiber where
-  totalSpaceMk_isInducing' := Z.toFiberPrebundle.toFiberBundle.totalSpaceMk_isInducing'
-  trivializationAtlas' := range Z.localTriv
-  trivializationAt' := Z.localTrivAt
-  mem_baseSet_trivializationAt' := Z.mem_baseSet_at
-  trivialization_mem_atlas' b := ⟨Z.indexAt b, rfl⟩
-
-/-- The fiber bundle structure on a `FiberBundleCore` agrees with the one coming from
-`Z.toFiberPrebundle`, up to the presentation of the atlas. -/
-theorem trivializationAtlas_toFiberBundle :
-    @trivializationAtlas B F _ _ _ Z.toTopologicalSpace _ Z.toFiberPrebundle.toFiberBundle =
-      trivializationAtlas F Z.Fiber := by
-  ext e
+theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
+    e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e := by
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
     exact ⟨i, rfl⟩
   · rintro ⟨i, rfl⟩
     exact ⟨_, mem_range_self i, rfl⟩
 
-theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
-    e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e :=
-  Iff.rfl
-
 theorem trivializationAtlas_eq : trivializationAtlas F Z.Fiber = range Z.localTriv :=
-  rfl
+  Set.ext Z.mem_trivializationAtlas_iff
 
 theorem localTriv_mem_trivializationAtlas (i : ι) :
     Z.localTriv i ∈ trivializationAtlas F Z.Fiber :=
-  mem_range_self i
+  ⟨_, mem_range_self i, rfl⟩
 
 instance memTrivializationAtlas_localTriv (i : ι) : MemTrivializationAtlas (Z.localTriv i) :=
   ⟨Z.localTriv_mem_trivializationAtlas i⟩

@@ -735,11 +735,7 @@ instance isContMDiff_toVectorPrebundle : Z.toVectorPrebundle.IsContMDiff IB n wh
 
 /-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
 is a `C^n` vector bundle. -/
-instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB where
-  contMDiffOn_coordChangeL := by
-    rintro - - ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.contMDiffOn_coordChange IB i i').congr fun b hb ↦ ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
+instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB :=
+  Z.toVectorPrebundle.contMDiffVectorBundle IB
 
 end VectorBundleCore
