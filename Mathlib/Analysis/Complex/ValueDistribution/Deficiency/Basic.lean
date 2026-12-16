@@ -88,6 +88,22 @@ deficiency.
 noncomputable def truncatedDeficiency (f : ℂ → E) (a : WithTop E) : ℝ :=
   1 - limsup (fun r ↦ truncatedLogCounting f a r / characteristic f ⊤ r) atTop
 
+variable {f : ℂ → E} {a : WithTop E}
+
+/-- The deficiency is non-negative. -/
+theorem deficiency_nonneg : 0 ≤ deficiency f a := by
+  rw [deficiency, liminf_eq]
+  refine Real.sSup_nonneg' ⟨0, ?_, le_rfl⟩
+  filter_upwards [eventually_ge_atTop 1] with r hr
+  exact div_nonneg (proximity_nonneg r) (characteristic_nonneg hr)
+
+/-- The truncated deficiency is at most one. -/
+theorem truncatedDeficiency_le_one : truncatedDeficiency f a ≤ 1 := by
+  rw [truncatedDeficiency, limsup_eq, sub_le_self_iff]
+  refine Real.sInf_nonneg fun b hb ↦ ?_
+  obtain ⟨r, hb, hr⟩ := (hb.and (eventually_ge_atTop 1)).exists
+  exact (div_nonneg (truncatedLogCounting_nonneg hr) (characteristic_nonneg hr)).trans hb
+
 end Definitions
 
 /-!
