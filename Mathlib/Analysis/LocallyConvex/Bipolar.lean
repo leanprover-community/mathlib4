@@ -11,6 +11,9 @@ public import Mathlib.Analysis.RCLike.Basic
 
 import Mathlib.Analysis.Normed.Module.Dual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bipolar Theorem
 
@@ -23,7 +26,7 @@ import Mathlib.Analysis.Normed.Module.Dual
 
 ## References
 
-* [Conway, *A course in functional analysis*][conway1990]
+* {cite "conway1990"}[Conway, _A course in functional analysis_]
 
 ## Tags
 
@@ -67,7 +70,7 @@ open IsCompatibleDual in
 exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` coincides
 with closed absolutely convex hull.
 
-[Conway, *A course in functional analysis*, Chapter V. 1.8][conway1990] -/
+{cite "conway1990"}[Conway, _A course in functional analysis_, Chapter V. 1.8] -/
 theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
   have := hs.to_subtype
