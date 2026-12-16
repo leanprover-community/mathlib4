@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gradient
 
@@ -69,18 +72,22 @@ def HasGradientWithinAt (f : F → 𝕜) (f' : F) (s : Set F) (x : F) :=
 def HasGradientAt (f : F → 𝕜) (f' x : F) :=
   HasGradientAtFilter f f' x (𝓝 x)
 
-/-- Gradient of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
+/--
+Gradient of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasGradientWithinAt f f' s x`), then
-`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x` inside `s`. -/
+`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x` inside `s`.
+-/
 def gradientWithin (f : F → 𝕜) (s : Set F) (x : F) : F :=
   (toDual 𝕜 F).symm (fderivWithin 𝕜 f s x)
 
-/-- Gradient of `f` at the point `x`, if it exists.  Zero otherwise.
+/--
+Gradient of `f` at the point `x`, if it exists.  Zero otherwise.
 Denoted as `∇` within the Gradient namespace.
 
 If the derivative exists (i.e., `∃ f', HasGradientAt f f' x`), then
-`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x`. -/
+`f x' = f x + ⟨f', x' - x⟩ + o (x' - x)` where `x'` converges to `x`.
+-/
 def gradient (f : F → 𝕜) (x : F) : F :=
   (toDual 𝕜 F).symm (fderiv 𝕜 f x)
 
@@ -367,16 +374,11 @@ theorem hasGradientWithinAt_const : HasGradientWithinAt (fun _ => c) 0 s x :=
 theorem hasGradientAt_const : HasGradientAt (fun _ => c) 0 x :=
   hasGradientAtFilter_const _ _ _
 
-theorem gradient_fun_const : ∇ (fun _ => c) x = 0 := by simp [gradient]
+@[to_fun gradient_fun_const]
+theorem gradient_const : ∇ (const F c) x = 0 := by simp [gradient]
 
-theorem gradient_const : ∇ (const F c) x = 0 := gradient_fun_const x c
-
-@[simp]
-theorem gradient_fun_const' : (∇ fun _ : F => c) = fun _ => 0 :=
-  funext fun x => gradient_const x c
-
-@[simp]
-theorem gradient_const' : ∇ (const F c) = 0 := gradient_fun_const' c
+@[to_fun (attr := simp) gradient_fun_const']
+theorem gradient_const' : ∇ (const F c) = 0 := funext fun x ↦ gradient_const x c
 
 end Const
 

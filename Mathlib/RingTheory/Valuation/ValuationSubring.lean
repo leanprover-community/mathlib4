@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Subring.Pointwise
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valuation subrings of a field
 
@@ -26,7 +29,8 @@ noncomputable section
 
 variable (K : Type u) [Field K]
 
-/-- A valuation subring of a field `K` is a subring `A` such that for every `x : K`,
+/--
+A valuation subring of a field `K` is a subring `A` such that for every `x : K`,
 either `x ∈ A` or `x⁻¹ ∈ A`.
 
 This is equivalent to being maximal in the domination order
@@ -377,15 +381,15 @@ theorem idealOfLE_le_of_le (R S : ValuationSubring K) (hR : A ≤ R) (hS : A ≤
 
 /-- The equivalence between coarsenings of a valuation ring and its prime ideals. -/
 @[simps apply]
-def primeSpectrumEquiv : PrimeSpectrum A ≃ {S // A ≤ S} where
+def primeSpectrumEquiv : PrimeSpectrum A ≃ Set.Ici A where
   toFun P := ⟨ofPrime A P.asIdeal, le_ofPrime _ _⟩
-  invFun S := ⟨idealOfLE _ S S.property, inferInstance⟩
+  invFun S := ⟨idealOfLE _ S (Set.mem_Ici.1 S.property), inferInstance⟩
   left_inv P := by ext1; simp
   right_inv S := by ext1; simp
 
 /-- An ordered variant of `primeSpectrumEquiv`. -/
 @[simps!]
-def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
+def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o Set.Ici A :=
   { OrderDual.ofDual.trans (primeSpectrumEquiv A) with
     map_rel_iff' {a b} :=
       ⟨a.rec <| fun a => b.rec <| fun b => fun h => by
@@ -393,13 +397,13 @@ def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
           (le_ofPrime A (PrimeSpectrum.asIdeal _)) h,
       fun h => by apply ofPrime_le_of_le; exact h⟩ }
 
-instance le_total_ideal : @Std.Total {S // A ≤ S} (· ≤ ·) := by
+instance le_total_ideal : @Std.Total (Set.Ici A) (· ≤ ·) := by
   classical
   let _ : @Std.Total (PrimeSpectrum A) (· ≤ ·) := ⟨fun ⟨x, _⟩ ⟨y, _⟩ => le_total x y⟩
   exact (primeSpectrumOrderEquiv A).symm.toRelEmbedding.total
 
 open scoped Classical in
-instance linearOrderOverring : LinearOrder {S // A ≤ S} where
+instance linearOrderOverring : LinearOrder (Set.Ici A) where
   le_total := (le_total_ideal A).total
   max_def a b := congr($sup_eq_maxDefault a b)
   toDecidableLE := _
@@ -413,7 +417,7 @@ theorem eq_self_or_eq_top_of_le (hle : A ≤ B) : A = B ∨ B = ⊤ := by
   obtain h | h := IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (A.primeSpectrumEquiv.symm ⟨B, hle⟩)
   all_goals
     replace h := congr(primeSpectrumEquiv A $h)
-    simp_all
+    simp_all [Subtype.ext_iff]
 
 theorem eq_of_le_of_ne_top (hle : A ≤ B) (hTop : B ≠ ⊤) : A = B := by
   obtain h | h := eq_self_or_eq_top_of_le hle <;> simp_all
@@ -598,7 +602,8 @@ def nonunitsOrderEmbedding : ValuationSubring K ↪o (NonUnitalSubring K)ᵒᵈ 
 
 variable {A}
 
-/-- The elements of `A.nonunits` are those of the maximal ideal of `A` after coercion to `K`.
+/--
+The elements of `A.nonunits` are those of the maximal ideal of `A` after coercion to `K`.
 
 See also `mem_nonunits_iff_exists_mem_maximalIdeal`, which gets rid of the coercion to `K`,
 at the expense of a more complicated right-hand side.
@@ -612,7 +617,8 @@ theorem nonunits_le : A.nonunits ≤ A.toNonUnitalSubring := fun _a ha =>
 theorem nonunits_subset : (A.nonunits : Set K) ⊆ A :=
   nonunits_le
 
-/-- The elements of `A.nonunits` are those of the maximal ideal of `A`.
+/--
+The elements of `A.nonunits` are those of the maximal ideal of `A`.
 
 See also `coe_mem_nonunits_iff`, which has a simpler right-hand side but requires the element
 to be in `A` already.
@@ -780,9 +786,11 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G] [MulSemiringAction G K]
 
-/-- The action on a valuation subring corresponding to applying the action to every element.
+/--
+The action on a valuation subring corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 def pointwiseHasSMul : SMul G (ValuationSubring K) where
   smul g S := -- TODO: if we add `ValuationSubring.map` at a later date, we should use it here
@@ -802,11 +810,13 @@ theorem coe_pointwise_smul (g : G) (S : ValuationSubring K) : ↑(g • S) = g �
 theorem pointwise_smul_toSubring (g : G) (S : ValuationSubring K) :
     (g • S).toSubring = g • S.toSubring := rfl
 
-/-- The action on a valuation subring corresponding to applying the action to every element.
+/--
+The action on a valuation subring corresponding to applying the action to every element.
 
 This is available as an instance in the `Pointwise` locale.
 
-This is a stronger version of `ValuationSubring.pointwiseSMul`. -/
+This is a stronger version of `ValuationSubring.pointwiseSMul`.
+-/
 @[instance_reducible]
 def pointwiseMulAction : MulAction G (ValuationSubring K) :=
   toSubring_injective.mulAction toSubring pointwise_smul_toSubring

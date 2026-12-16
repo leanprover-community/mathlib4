@@ -36,11 +36,11 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, *Behrend’s Construction*]
+* [Bryan Gillespie, _Behrend’s Construction_]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
 * [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
   progression*][behrend1946]
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 
@@ -365,7 +365,7 @@ theorem dValue_pos (hN₃ : 8 ≤ N) : 0 < dValue N := by
       apply le_sqrt_of_sq_le
       rw [one_pow, le_log_iff_exp_le hN₀]
       exact (exp_one_lt_d9.le.trans <| by norm_num).trans (cast_le.2 hN₃)
-    apply (mul_le_mul_of_nonneg_left this <| log_nonneg one_le_two).trans _
+    grw [this]
     rw [← mul_assoc, ← le_div_iff₀ (Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 _), div_sqrt]
     · apply log_two_mul_two_le_sqrt_log_eight.trans
       apply Real.sqrt_le_sqrt

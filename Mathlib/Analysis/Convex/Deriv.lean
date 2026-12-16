@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.Analysis.Convex.Slope
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convexity of functions and derivatives
 
@@ -574,11 +577,13 @@ lemma rightDeriv_le_slope_of_mem_interior (hfc : ConvexOn ℝ S f)
   rightDeriv_le_slope hfc (interior_subset hxs) hys hxy
     (differentiableWithinAt_Ioi_of_mem_interior hfc hxs)
 
-/-- If `f : ℝ → ℝ` is convex on `S` and differentiable within `S` at `x`, then the slope of any
+/--
+If `f : ℝ → ℝ` is convex on `S` and differentiable within `S` at `x`, then the slope of any
 secant line with left endpoint at `x` is bounded below by the derivative of `f` within `S` at `x`.
 
 This is fractionally weaker than `ConvexOn.le_slope_of_hasDerivWithinAt_Ioi` but simpler to apply
-under a `DifferentiableOn S` hypothesis. -/
+under a `DifferentiableOn S` hypothesis.
+-/
 lemma le_slope_of_hasDerivWithinAt (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
     (hf' : HasDerivWithinAt f f' S x) :
     f' ≤ slope f x y :=
@@ -634,11 +639,13 @@ lemma slope_le_leftDeriv_of_mem_interior (hfc : ConvexOn ℝ S f)
   slope_le_leftDeriv hfc hys (interior_subset hxs) hxy
     (differentiableWithinAt_Iio_of_mem_interior hfc hxs)
 
-/-- If `f : ℝ → ℝ` is convex on `S` and differentiable within `S` at `y`, then the slope of any
+/--
+If `f : ℝ → ℝ` is convex on `S` and differentiable within `S` at `y`, then the slope of any
 secant line with right endpoint at `y` is bounded above by the derivative of `f` within `S` at `y`.
 
 This is fractionally weaker than `ConvexOn.slope_le_of_hasDerivWithinAt_Iio` but simpler to apply
-under a `DifferentiableOn S` hypothesis. -/
+under a `DifferentiableOn S` hypothesis.
+-/
 lemma slope_le_of_hasDerivWithinAt (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
     (hf' : HasDerivWithinAt f f' S y) :
     slope f x y ≤ f' :=
@@ -690,21 +697,13 @@ theorem monotoneOn_deriv (hfc : ConvexOn ℝ S f) (hfd : ∀ x ∈ S, Differenti
 
 lemma isMinOn_of_leftDeriv_nonpos_of_rightDeriv_nonneg (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_ld : derivWithin f (Iio x) x ≤ 0) (hf_rd : 0 ≤ derivWithin f (Ioi x) x) :
-    IsMinOn f S x := by
-  intro y hy
-  rcases lt_trichotomy x y with hxy | h_eq | hyx
-  · suffices 0 ≤ slope f x y by
-      simp only [slope_def_field, div_nonneg_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hxy, and_false, or_false] at this
-      exact this.1
-    exact hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
-  · simp [h_eq]
-  · suffices slope f x y ≤ 0 by
-      simp only [slope_def_field, div_nonpos_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hyx, and_false, or_false] at this
-      exact this.1
-    rw [slope_comm]
-    exact (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
+    IsMinOn f S x := isMinOn_iff.2 fun y hy ↦ by
+  obtain hxy | rfl | hyx := lt_trichotomy x y
+  · grw [← slope_nonneg_iff_of_le hxy.le, hf_rd]
+    exact rightDeriv_le_slope_of_mem_interior hf hx hy hxy
+  · rfl
+  · grw [← slope_nonpos_iff_of_le hyx.le, (slope_le_leftDeriv_of_mem_interior hf hy hx hyx) ]
+    exact hf_ld
 
 lemma isMinOn_of_rightDeriv_eq_zero (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_rd : derivWithin f (Ioi x) x = 0) :
@@ -746,12 +745,14 @@ lemma rightDeriv_lt_slope (hfc : StrictConvexOn ℝ S f) (hx : x ∈ S) (hy : y 
     derivWithin f (Ioi x) x < slope f x y :=
   hfc.lt_slope_of_hasDerivWithinAt_Ioi hx hy hxy hfd.hasDerivWithinAt
 
-/-- If `f : ℝ → ℝ` is strictly convex on `S` and differentiable within `S` at `x ∈ S`, then the
+/--
+If `f : ℝ → ℝ` is strictly convex on `S` and differentiable within `S` at `x ∈ S`, then the
 slope of any secant line with left endpoint at `x` is strictly greater than the derivative of `f`
 within `S` at `x`.
 
 This is fractionally weaker than `StrictConvexOn.lt_slope_of_hasDerivWithinAt_Ioi` but simpler to
-apply under a `DifferentiableOn S` hypothesis. -/
+apply under a `DifferentiableOn S` hypothesis.
+-/
 lemma lt_slope_of_hasDerivWithinAt (hfc : StrictConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' S x) :
     f' < slope f x y :=
@@ -798,12 +799,14 @@ lemma slope_lt_leftDeriv (hfc : StrictConvexOn ℝ S f) (hx : x ∈ S) (hy : y �
     slope f x y < derivWithin f (Iio y) y :=
   hfc.slope_lt_of_hasDerivWithinAt_Iio hx hy hxy hfd.hasDerivWithinAt
 
-/-- If `f : ℝ → ℝ` is strictly convex on `S` and differentiable within `S` at `y ∈ S`, then the
+/--
+If `f : ℝ → ℝ` is strictly convex on `S` and differentiable within `S` at `y ∈ S`, then the
 slope of any secant line with right endpoint at `y` is strictly less than the derivative of `f`
 within `S` at `y`.
 
 This is fractionally weaker than `StrictConvexOn.slope_lt_of_hasDerivWithinAt_Iio` but simpler to
-apply under a `DifferentiableOn S` hypothesis. -/
+apply under a `DifferentiableOn S` hypothesis.
+-/
 lemma slope_lt_of_hasDerivWithinAt (hfc : StrictConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' S y) :
     slope f x y < f' :=
