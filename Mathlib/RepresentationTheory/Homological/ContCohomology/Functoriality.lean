@@ -220,14 +220,12 @@ lemma homogeneousCochainsXRes_succ (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ)
 variable (k) in
 /-- The natural transformation on homogeneous cochain complexes induced by restriction along a
 continuous group homomorphism `φ : H →ₜ* G`, with levels `homogeneousCochainsXRes φ`. -/
-def homogeneousCochainsResNatTrans (φ : H →ₜ* G) : homogeneousCochainsFunctor k G
-    ⟶ (resFunctor (φ : H →* G)) ⋙ homogeneousCochainsFunctor k H :=
-  (𝟙 (resolution'Functor k G)
-    ◫ ((invariantsResNatTrans (φ : H →* G) (k := k)).mapHomologicalComplex _
-    ≫ (mapHomologicalComplexCompIso (.refl _) _).inv))
-  ≫ (associator _ _ _).inv
-  ≫ (resolution'ResNatTrans φ ◫ (𝟙 _))
-  ≫ (associator _ _ _).hom
+def homogeneousCochainsResNatTrans (φ : H →ₜ* G) :
+    homogeneousCochainsFunctor k G ⟶ resFunctor (φ : H →* G) ⋙ homogeneousCochainsFunctor k H :=
+  whiskerLeft (resolution'Functor k G)
+      ((invariantsResNatTrans (φ : H →* G) (k := k)).mapHomologicalComplex _ ≫
+        (mapHomologicalComplexCompIso (.refl _) _).inv) ≫
+    (associator _ _ _).inv ≫ whiskerRight (resolution'ResNatTrans φ) _ ≫ (associator _ _ _).hom
 
 lemma homogeneousCochainsResNatTrans_app_f (φ : H →ₜ* G) (X : TopRep k G) (n : ℕ) :
     ((homogeneousCochainsResNatTrans k φ).app X).f n = homogeneousCochainsXRes φ X n := by
@@ -253,17 +251,17 @@ lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ*
 variable (k) in
 /-- The restriction natural transformation `Hⁿ(G, -) ⟶ resFunctor φ ⋙ Hⁿ(H, -)` on continuous
 cohomology induced by a continuous group homomorphism `φ : H →ₜ* G`. -/
-noncomputable abbrev resNatTrans (φ : H →ₜ* G) (n : ℕ) :
+@[reducible] noncomputable def resNatTrans (φ : H →ₜ* G) (n : ℕ) :
     HₜFunct k G n ⟶ resFunctor (φ : H →* G) ⋙ HₜFunct k H n :=
-  homogeneousCochainsResNatTrans k φ ◫ 𝟙 _
+  whiskerRight (homogeneousCochainsResNatTrans k φ) (homologyFunctor _ _ n)
 
 lemma resNatTrans_app (φ : H →ₜ* G) (n : ℕ) (X : TopRep k G) :
-    (resNatTrans k φ n).app X = homologyMap ((homogeneousCochainsResNatTrans k φ).app X) n := by
-  rw [resNatTrans, hcomp_id, whiskerRight_app, homologyFunctor_map]
+    (resNatTrans k φ n).app X = homologyMap ((homogeneousCochainsResNatTrans k φ).app X) n :=
+  rfl
 
 lemma resNatTrans_id_app (X : TopRep k G) (n : ℕ) :
     (resNatTrans k (.id G) n).app X = 𝟙 ((HₜFunct k G n).obj X) := by
-  simp [-hcomp_id]
+  simp
 
 attribute [local implicit_reducible] ContinuousMonoidHom.comp in
 @[reassoc]
