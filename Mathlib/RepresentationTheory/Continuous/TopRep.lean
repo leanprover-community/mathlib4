@@ -235,7 +235,7 @@ instance : (fromActionTopModFunc (k := k) (G := G)).IsEquivalence :=
 
 end equivAction
 
-variable {G : Type v} [Group G]
+variable {G : Type v} [Monoid G]
 
 /-- The `G`-invariant topologicalsubmodule of a topological representation. -/
 abbrev invariants (X : TopRep k G) : TopModuleCat k := .of k X.ρ.invariants
@@ -266,14 +266,14 @@ instance : (invariantsFunctor k G).Additive where
 
 instance {k : Type u} [CommRing k] [TopologicalSpace k] : (invariantsFunctor k G).Linear k where
 
-variable [TopologicalSpace G] [IsTopologicalGroup G]
+variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 /-- The top rep induced by the coinduced representation. -/
 abbrev coind₁ (A : TopRep k G) : TopRep k G := of A.ρ.coind₁
 
 variable (k G) in
 /-- The functor taking a representation `rep` to the representation `C(G, rep)`.
-The `G` action is defined by `g • f := x ↦ g • f (g⁻¹ * x)`. -/
+The `G` action is defined by `g • f := x ↦ g • f (x * g)`. -/
 abbrev coind₁Functor : TopRep k G ⥤ TopRep k G where
   obj := coind₁
   map φ := ofHom <| ContRepresentation.coind₁Map φ.hom
@@ -309,7 +309,7 @@ instance {H : Type*} [Monoid H] (φ : H →* G) : (resFunctor (k := k) φ).Addit
 
 section invariantsResMap
 
-variable {G H : Type*} [Group G]
+variable {G H : Type*} [Monoid G]
 
 @[simp]
 lemma resMap_hom [Monoid H] (φ : H →* G) {A B : TopRep k G} (f : A ⟶ B) :
@@ -325,10 +325,10 @@ lemma resMap_comp [Monoid H] (φ : H →* G) {A B C : TopRep k G} (f : A ⟶ B) 
 lemma resFunctor_map_hom [Monoid H] (φ : H →* G) {A B : TopRep k G} (f : A ⟶ B) :
     ((resFunctor φ).map f).hom = f.hom.restrict φ := rfl
 
-variable [Group H]
+variable [Monoid H]
 
 /-- The morphism between invariant submodules induced by a morphism `res φ X ⟶ Y` of
-topological `H`-representations, where `φ : H →* G` is a group homomorphism. -/
+topological `H`-representations, where `φ : H →* G` is a monoid homomorphism. -/
 def invariantsResMap (φ : H →* G) {X : TopRep k G} {Y : TopRep k H} (f : res φ X ⟶ Y) :
     X.invariants ⟶ Y.invariants :=
   TopModuleCat.ofHom (f.hom.mapInvariantsOfRes φ)
@@ -343,7 +343,7 @@ lemma invariantsResMap_map_comp {X X' : TopRep k G} {Y : TopRep k H} (φ : H →
       (invariantsFunctor k G).map f ≫ invariantsResMap φ g := rfl
 
 /-- The restriction map `X.invariants ⟶ (X.res φ).invariants` between invariant submodules
-along a group homomorphism `φ : H →* G`. -/
+along a monoid homomorphism `φ : H →* G`. -/
 def invariantsRes (φ : H →* G) (X : TopRep k G) :
     X.invariants ⟶ (X.res φ).invariants :=
   TopModuleCat.ofHom (ContIntertwiningMap.mapInvariantsOfRes φ ContIntertwiningMap.id)
@@ -373,7 +373,7 @@ lemma invariantsResMap_id_id (X : TopRep k G) :
 
 /-- Restricting invariants along `φ.comp ψ` through `resMap ψ f ≫ g` is restricting
 along `φ` through `f`, then along `ψ` through `g`. -/
-lemma invariantsResMap_comp_map_comp {K : Type*} [Group K] (φ : H →* G) (ψ : K →* H)
+lemma invariantsResMap_comp_map_comp {K : Type*} [Monoid K] (φ : H →* G) (ψ : K →* H)
     {X : TopRep k G} {Y : TopRep k H} {Z : TopRep k K} (f : res φ X ⟶ Y) (g : res ψ Y ⟶ Z) :
     invariantsResMap (φ.comp ψ) (resMap ψ f ≫ g) =
       invariantsResMap φ f ≫ invariantsResMap ψ g := rfl

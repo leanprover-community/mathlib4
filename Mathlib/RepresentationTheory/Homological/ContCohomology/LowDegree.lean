@@ -38,7 +38,7 @@ lemma cocycles₀IsoAux (σ : (homogeneousCochains X).X 0)
   simp only [mem_invariants]
   intro g
   rw [d_succ, hom_sub, hom_ofHom, sub_apply, d_zero, ZeroMemClass.coe_zero, sub_eq_zero] at hσ
-  replace hσ := DFunLike.ext_iff.1 (DFunLike.ext_iff.1 hσ 1) g⁻¹
+  replace hσ := DFunLike.ext_iff.1 (DFunLike.ext_iff.1 hσ 1) g
   simp only [Nat.reduceAdd, coind₁ι_toFun, ContinuousMap.const_apply, ConcreteCategory.hom_ofHom,
     coind₁Map_toFun, ContinuousMap.comp_apply] at hσ
   simpa [hσ] using DFunLike.ext_iff.1 (σ.property g) 1

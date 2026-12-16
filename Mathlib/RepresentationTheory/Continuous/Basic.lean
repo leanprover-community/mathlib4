@@ -28,20 +28,22 @@ related basic results.
 
 * `ContIntertwiningMap π₁ π₂` is the type of continuous intertwining maps between two continuous
   representations `π₁` and `π₂`.
-* `ContRepresentation.coind φ π`. If `H` is a topological group, `G` is a group with a topology,
-  `φ : G →ₜ* H` is a continuous homomorphism and `π` is a continuous representation of `G` on
-  `V`, then `π.coind φ` is the coinduced continuous representation of `H` on the submodule of
-  `C(H, V)` of functions `f` satisfying `f (φ g * h) = π g (f h)` for all `g : G` and `h : H`.
+* `ContRepresentation.coind φ π`. If `H` is a topological monoid with separately continuous
+  multiplication, `G` is a monoid with a topology, `φ : G →ₜ* H` is a continuous homomorphism and
+  `π` is a continuous representation of `G` on `V`, then `π.coind φ` is the coinduced continuous
+  representation of `H` on the submodule of `C(H, V)` of functions `f` satisfying
+  `f (φ g * h) = π g (f h)` for all `g : G` and `h : H`.
 
-* `ContRepresentation.coind₁ π`. If `π` is a continuous representation of a topological group `G` on
-  `V` then `π.coind₁` is the continuous representation of `G` on `C(G, V)` in which `g : G` acts by
-  `f ↦ (x ↦ π g (f (g⁻¹ * x)))`. The functor `coind₁` is used to construct a resolution of `π` of
-  the form `0 → π → π.coind₁ → π.coind₁.coind₁ → π.coind₁.coind₁.coind₁ → ...`, which is used in
+* `ContRepresentation.coind₁ π`. If `π` is a continuous representation of a topological monoid `G`
+  with separately continuous multiplication on `V`, then `π.coind₁` is the continuous
+  representation of `G` on `C(G, V)` in which `g : G` acts by `f ↦ (x ↦ π g (f (x * g)))`.
+  The functor `coind₁` is used to construct a resolution of `π` of the form
+  `0 → π → π.coind₁ → π.coind₁.coind₁ → π.coind₁.coind₁.coind₁ → ...`, which is used in
   the definition of `continuousCohomology`.
 
-* `ContRepresentation.coindEquivCoind₁`. In the case that the action `G × V → V` is continuous,
-  `π.coind₁` is isomorphic to the coinduction along `1 : Unit →ₜ* G` of the trivial representation
-  of the trivial group on `V`.
+* `ContRepresentation.coindEquivCoind₁`. In the case that `G` is a topological group and the
+  action `G × V → V` is continuous, `π.coind₁` is isomorphic to the coinduction along
+  `1 : Unit →ₜ* G` of the trivial representation of the trivial group on `V`.
 
 * `ContIntertwiningMap.mapInvariantsOfRes φ f` is the continuous linear map
   `π.invariants →L[R] π'.invariants` induced by a monoid homomorphism `φ : H →* G` and a
@@ -86,6 +88,11 @@ lemma ContRepresentation.toMonoidHom_apply (π : ContRepresentation R G V) (g : 
 lemma ContRepresentation.apply_inv_apply {G : Type*} [Group G] (π : ContRepresentation R G V)
     (g : G) (v : V) : π g (π g⁻¹ v) = v := by
   rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel, map_one, one_apply_eq_self]
+
+@[simp]
+lemma ContRepresentation.inv_apply_apply {G : Type*} [Group G] (π : ContRepresentation R G V)
+    (g : G) (v : V) : π g⁻¹ (π g v) = v := by
+  rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self]
 
 /-- Every continuous representation "is" a representation. -/
 abbrev ContRepresentation.toRepresentation (π : ContRepresentation R G V) :
@@ -566,11 +573,9 @@ lemma _root_.ContIntertwiningMap.mk_mapInvariantsOfRes_apply (φ : H →* G)
     (f : π.restrict φ →ⁱL π') (v : V) (hv : v ∈ π.invariants) :
     f.mapInvariantsOfRes φ ⟨v, hv⟩ = f v := rfl
 
--- TODO : define `IsTopologicalMonoid` and then replace `Homeomorph.mulLeft g⁻¹` with the
--- `ContinuousMap.mulRight g` to make `coind₁` work for monoids.
-variable {G H : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace R]
-  [ContinuousSMul R V] [ContinuousSMul R W] [Group H] [TopologicalSpace H]
-  (φ : G →ₜ* H) (π : ContRepresentation R G V)
+variable [TopologicalSpace G] [TopologicalSpace H] [TopologicalSpace R]
+  [ContinuousSMul R V] [ContinuousSMul R W]
+  (φ : G →ₜ* H) (π)
 
 /-- The underlying module of the coinduced continuous representation. -/
 @[simps]
@@ -586,7 +591,7 @@ lemma mem_coindV (f : C(H, V)) : f ∈ π.coindV φ ↔ ∀ g h, f (φ g * h) = 
 instance : ContinuousSMul R (π.coindV φ) where
   continuous_smul := by continuity
 
-variable [IsTopologicalGroup H]
+variable [SeparatelyContinuousMul H]
 
 /-- The coinduced continuous representation where the action of `H` is defined by
   `h ↦ f ↦ f ∘ (· * h)`. -/
@@ -607,11 +612,11 @@ lemma coind_apply_coe (h : H) (f : π.coindV φ) :
     ↑(coind φ π h f) = f.val.comp (ContinuousMap.mulRight h) := by ext; dsimp
 
 open ContinuousMap
-variable [IsTopologicalGroup G]
+variable [SeparatelyContinuousMul G]
 
 /-- Given a continuous representation `π` of `G` on `V`,
 this defines a continuous representation `π.coind₁` of `G` on the function space `C(G, V)`.
-The action of an element `g : G` is defined by `f ↦ (x ↦ π g (f (g⁻¹ * x)))`.
+The action of an element `g : G` is defined by `f ↦ (x ↦ π g (f (x * g)))`.
 This new representation of `G` is isomorphic (assuming that the map `G × V → V` is continuous,
 see `coindEquivCoind₁`) to the coinduction along `1 : Unit →ₜ* G` of the trivial representation
 of the trivial group on `V`, but the action has been twisted so that the map `const : V → C(G, V)`
@@ -619,7 +624,7 @@ is an intertwining map. -/
 def coind₁ (π : ContRepresentation R G V) :
     ContRepresentation R G C(G, V) where
   toMonoidHom.toFun g := {
-    toFun f := .comp (π g).toContinuousMap (f.comp (ContinuousMap.mulLeft g⁻¹))
+    toFun f := .comp (π g).toContinuousMap (f.comp (ContinuousMap.mulRight g))
     map_add' _ _ := by ext; simp
     map_smul' _ _ := by ext; simp
     cont := (continuous_postcomp _).comp (continuous_precomp _)
@@ -629,7 +634,7 @@ def coind₁ (π : ContRepresentation R G V) :
 
 @[simp]
 lemma coind₁_apply_apply (π : ContRepresentation R G V) (g : G) (f : C(G, V)) (x : G) :
-    π.coind₁ g f x = π g (f (g⁻¹ * x)) := rfl
+    π.coind₁ g f x = π g (f (x * g)) := rfl
 
 /-- The functoriality of `coind₁`. -/
 @[simps]
@@ -651,39 +656,45 @@ def coind₁ι (π : ContRepresentation R G V) : π →ⁱL coind₁ π where
   isIntertwining' := by aesop
   cont := continuous_const'
 
-omit [TopologicalSpace R] in
-/-- Continuity of the twist `f ↦ fun g ↦ π g (f g⁻¹)` underlying `coindEquivCoind₁`. -/
-private lemma continuous_coindEquivCoind₁_aux (π : ContRepresentation R G V)
-    (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2) :
-    Continuous fun F : C(G, V) ↦ ContinuousMap.mk (fun g ↦ π g (F g⁻¹))
-      (hπ.comp <| continuous_id.prodMk <| F.continuous.comp continuous_inv) :=
-  (((continuous_postcomp ⟨_, hπ⟩).comp <| (ContinuousMap.continuous_prodMk.comp <|
-    (continuous_const (y := ContinuousMap.id G)).prodMk continuous_id).comp <|
-      continuous_precomp (⟨Inv.inv, continuous_inv⟩ : C(G, G))).congr fun _ ↦ rfl)
+section Group
 
-/-- If the action map `(g, v) ↦ π g v` is jointly continuous, the underlying module of the
-coinduction along `1 : Unit →ₜ* G` of the trivial representation of `Unit` on `V` is continuously
-linearly equivalent to `C(G, V)`, via the twist `f ↦ fun g ↦ π g (f g⁻¹)` in both directions. -/
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  (π : ContRepresentation R G V)
+
+omit [TopologicalSpace R] in
+/-- Continuity of the twist `F ↦ fun x ↦ π (a x) (F x)` of `C(G, V)`, for `a : C(G, G)`. It
+underlies `coindLEquivCoind₁`. -/
+private lemma continuous_coindEquivCoind₁_aux (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2)
+    (a : C(G, G)) :
+    Continuous fun F : C(G, V) ↦
+      (⟨fun x ↦ π (a x) (F x), hπ.comp <| a.continuous.prodMk F.continuous⟩ : C(G, V)) :=
+  (continuous_postcomp ⟨_, hπ⟩).comp <| ContinuousMap.continuous_prodMk.comp <|
+    (continuous_const (y := a)).prodMk continuous_id
+
+/-- If `G` is a topological group and the action map `(g, v) ↦ π g v` is jointly continuous, then
+the underlying module of the coinduction along `1 : Unit →ₜ* G` of the trivial representation of
+`Unit` on `V` is continuously linearly equivalent to `C(G, V)`, via the twist
+`f ↦ fun x ↦ π x⁻¹ (f x)`, whose inverse is `f ↦ fun x ↦ π x (f x)`. -/
 @[simps]
 def coindLEquivCoind₁ (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2) :
     (trivial R Unit V).coindV (1 : Unit →ₜ* G) ≃L[R] C(G, V) where
-  toFun f := ⟨fun g ↦ π g (f.val g⁻¹),
-      hπ.comp <| continuous_id.prodMk <| f.val.continuous.comp continuous_inv⟩
-  invFun f' := ⟨⟨fun g ↦ π g (f' g⁻¹),
-      hπ.comp <| continuous_id.prodMk <| f'.continuous.comp continuous_inv⟩, by simp⟩
+  toFun f := ⟨fun x ↦ π x⁻¹ (f.val x), hπ.comp <| continuous_inv.prodMk f.val.continuous⟩
+  invFun f := ⟨⟨fun x ↦ π x (f x), hπ.comp <| continuous_id.prodMk f.continuous⟩, by simp⟩
   left_inv _ := by ext; simp
   right_inv _ := by ext; simp
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
-  continuous_toFun := by exact (continuous_coindEquivCoind₁_aux π hπ).comp continuous_subtypeVal
-  continuous_invFun := by exact (continuous_coindEquivCoind₁_aux π hπ).subtype_mk (by simp)
+  continuous_toFun := by
+    exact (continuous_coindEquivCoind₁_aux π hπ ⟨Inv.inv, continuous_inv⟩).comp
+      continuous_subtypeVal
+  continuous_invFun := by
+    exact continuous_induced_rng.2 (continuous_coindEquivCoind₁_aux π hπ (.id G))
 
-/-- If the action map `G × V → V`, `(g, v) ↦ π g v` is (jointly) continuous, then the coinduction
-along `1 : Unit →ₜ* G` of the trivial representation of the trivial group on `V` is equivalent to
-`π.coind₁`. The underlying equivalence of `C(G, V)` is given in both directions by the twist
-`f ↦ fun g ↦ π g (f g⁻¹)`. -/
-def coindEquivCoind₁ (π : ContRepresentation R G V)
-    (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2) :
+/-- If `G` is a topological group and the action map `G × V → V`, `(g, v) ↦ π g v` is (jointly)
+continuous, then the coinduction along `1 : Unit →ₜ* G` of the trivial representation of the
+trivial group on `V` is equivalent to `π.coind₁`. The underlying equivalence of `C(G, V)` is the
+twist `f ↦ fun x ↦ π x⁻¹ (f x)` (see `coindLEquivCoind₁`). -/
+def coindEquivCoind₁ (hπ : Continuous fun gv : G × V ↦ π gv.1 gv.2) :
     ((trivial R Unit V).coind (1 : PUnit →ₜ* G)).Equiv π.coind₁ :=
   .mk (coindLEquivCoind₁ π hπ) fun g ↦ by ext; simp
 
@@ -694,6 +705,8 @@ def coind₁Equivcoind : (coind₁ (.trivial R (⊥ : Subgroup G) V)).Equiv
     (coind 1 (.trivial R G V)) :=
   (coindEquivCoind₁ _ (by simpa using continuous_snd)).symm.trans <|
     .mk (ContinuousLinearEquiv.ofEq _ _ (by ext; simp)) fun _ ↦ rfl
+
+end Group
 
 section coind₁ResMap
 
