@@ -64,6 +64,8 @@ structure Subgraph {V : Type u} (G : SimpleGraph V) where
 
 initialize_simps_projections SimpleGraph.Subgraph (Adj → adj)
 
+attribute [instance] Subgraph.symm
+
 variable {ι : Sort*} {V : Type u} {W : Type v}
 
 /-- The one-vertex subgraph. -/
@@ -90,9 +92,6 @@ def subgraphOfAdj (G : SimpleGraph V) {v w : V} (hvw : G.Adj v w) : G.Subgraph w
 namespace Subgraph
 
 variable {G : SimpleGraph V} {G' G₁ G₂ : G.Subgraph} {a b : V}
-
-instance (G' : Subgraph G) : Std.Symm G'.Adj :=
-  G'.symm
 
 protected instance loopless (G' : Subgraph G) : Std.Irrefl G'.Adj where
   irrefl _ hadj := G.irrefl <| G'.adj_sub hadj
