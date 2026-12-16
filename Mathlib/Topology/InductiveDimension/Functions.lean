@@ -28,7 +28,14 @@ open Set Topology TopologicalSpace
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 variable (X) in
-/-- The small inductive dimension of a topological space. -/
+/--
+The small inductive dimension of a topological space, defined in terms of the
+`HasSmallInductiveDimensionLT` predicate.
+
+If `X` is empty, its small inductive dimension is `⊥`. Otherwise, if `n : ℕ` is the smallest natural
+with `HasSmallInductiveDimensionLE X n`, then `smallInductiveDimension X = n`. If no natural number
+has this property, then `HasSmallInductiveDimensionLT X = ⊤`.
+-/
 noncomputable def smallInductiveDimension : WithBot ℕ∞ :=
   sInf {n | ∀ i : ℕ, n < i → HasSmallInductiveDimensionLT X i}
 
@@ -63,6 +70,11 @@ theorem smallInductiveDimension_lt_iff {n : ℕ} :
       apply (smallInductiveDimension_le_iff.2 h).trans_lt
       exact mod_cast n.lt_add_one
 
+theorem smallInductiveDimension_eq_iff {n : ℕ} :
+    smallInductiveDimension X = n ↔
+      HasSmallInductiveDimensionLE X n ∧ ¬ HasSmallInductiveDimensionLT X n := by
+  simp [← smallInductiveDimension_le_iff, ← smallInductiveDimension_lt_iff, le_antisymm_iff]
+
 variable (X) in
 theorem smallInductiveDimension_le (n : ℕ) [H : HasSmallInductiveDimensionLE X n] :
     smallInductiveDimension X ≤ n :=
@@ -88,6 +100,17 @@ variable (X) in
 @[simp]
 theorem smallInductiveDimension_of_isEmpty [IsEmpty X] : smallInductiveDimension X = ⊥ :=
   smallInductiveDimension_eq_bot.2 ‹_›
+
+theorem smallInductiveDimension_eq_zero :
+    smallInductiveDimension X = 0 ↔ Nonempty X ∧ ZeroDimensionalSpace X := by
+  rw [← Nat.cast_zero, smallInductiveDimension_eq_iff, and_comm]
+  simp
+
+variable (X) in
+@[simp]
+theorem smallInductiveDimension_of_zeroDimensionalSpace [Nonempty X] [ZeroDimensionalSpace X] :
+    smallInductiveDimension X = 0 :=
+  smallInductiveDimension_eq_zero.2 ⟨‹_›, ‹_›⟩
 
 theorem Topology.IsInducing.hasSmallInductiveDimensionLT {f : X → Y} (hf : IsInducing f)
     {n : ℕ} (h : HasSmallInductiveDimensionLT Y n) : HasSmallInductiveDimensionLT X n := by

@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Data.Set.Basic
 public import Mathlib.Tactic.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoids of endomorphisms, groups of automorphisms
 
@@ -202,10 +205,12 @@ theorem sumCongr_inv {α β : Type*} (e : Perm α) (f : Perm β) :
 theorem sumCongr_one {α β : Type*} : sumCongr (1 : Perm α) (1 : Perm β) = 1 :=
   sumCongr_refl
 
-/-- `Equiv.Perm.sumCongr` as a `MonoidHom`, with its two arguments bundled into a single `Prod`.
+/--
+`Equiv.Perm.sumCongr` as a `MonoidHom`, with its two arguments bundled into a single `Prod`.
 
 This is particularly useful for its `MonoidHom.range` projection, which is the subgroup of
-permutations which do not exchange elements between `α` and `β`. -/
+permutations which do not exchange elements between `α` and `β`.
+-/
 @[simps]
 def sumCongrHom (α β : Type*) : Perm α × Perm β →* Perm (α ⊕ β) where
   toFun a := sumCongr a.1 a.2
@@ -246,10 +251,12 @@ theorem sigmaCongrRight_one {α : Type*} {β : α → Type*} :
     sigmaCongrRight (1 : ∀ a, Equiv.Perm <| β a) = 1 :=
   rfl
 
-/-- `Equiv.Perm.sigmaCongrRight` as a `MonoidHom`.
+/--
+`Equiv.Perm.sigmaCongrRight` as a `MonoidHom`.
 
 This is particularly useful for its `MonoidHom.range` projection, which is the subgroup of
-permutations which do not exchange elements between fibers. -/
+permutations which do not exchange elements between fibers.
+-/
 @[simps]
 def sigmaCongrRightHom {α : Type*} (β : α → Type*) : (∀ a, Perm (β a)) →* Perm (Σ a, β a) where
   toFun := sigmaCongrRight

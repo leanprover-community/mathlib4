@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.ThickenedIndicator
 
 import Mathlib.MeasureTheory.Integral.IntegrableOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Spaces where indicators of closed sets have decreasing approximations by continuous functions
 
@@ -90,7 +93,8 @@ theorem measure_of_cont_bdd_of_tendsto_filter_indicator {ι : Type*} {L : Filter
   simp_rw [← aux, lintegral_indicator E_mble]
   simp only [lintegral_one, Measure.restrict_apply, MeasurableSet.univ, univ_inter]
 
-/-- If a sequence of bounded continuous functions tends to the indicator of a measurable set and
+/--
+If a sequence of bounded continuous functions tends to the indicator of a measurable set and
 the functions are uniformly bounded, then their integrals against a finite measure tend to the
 measure of the set.
 

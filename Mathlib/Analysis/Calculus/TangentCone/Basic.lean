@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Group.Basic
 
 import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of tangent cones and sets with unique differentiability property
 
@@ -213,7 +216,7 @@ end TVS
 section UniqueDiff
 
 /-!
-### Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
+## Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
 
 This section is devoted to properties of the predicates `UniqueDiffWithinAt` and `UniqueDiffOn`. -/
 
