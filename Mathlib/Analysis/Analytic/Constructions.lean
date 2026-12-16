@@ -1112,14 +1112,14 @@ theorem analyticAt_smul_iff_right (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0)
   exact analyticWithinAt_smul_iff_right hf hf₀
 
 /-- A function is analytic at a point iff it is analytic after scalar
-  multiplication with a non-vanishing analytic function. -/
+multiplication with a non-vanishing analytic function. -/
 @[deprecated analyticAt_fun_smul_iff_right +typeChanged (since := "2026-12-14")]
 theorem analyticAt_iff_analytic_fun_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
     AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (fun z ↦ f z • g z) z :=
   analyticAt_fun_smul_iff_right h₁f h₂f |>.symm
 
 /-- A function is analytic at a point iff it is analytic after scalar
-  multiplication with a non-vanishing analytic function. -/
+multiplication with a non-vanishing analytic function. -/
 @[deprecated analyticAt_smul_iff_right +typeChanged (since := "2026-12-14")]
 theorem analyticAt_iff_analytic_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
     AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f • g) z :=
