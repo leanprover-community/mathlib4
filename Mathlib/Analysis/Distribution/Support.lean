@@ -321,11 +321,11 @@ theorem dsupport_smulLeftCLM_subset_left (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) 
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ tsupport g := by
   refine IsVanishingOn.dsupport_subset ?_ (isClosed_tsupport g)
   intro u hu
-  rw [Distribution.smulLeftCLM_apply_apply]
-  suffices TestFunction.smulLeftCLM Ω ℝ n g u = 0 by simp [this]
-  refine DFunLike.ext' (tsupport_eq_empty_iff.mp (Set.subset_empty_iff.mp fun x hx ↦ ?_))
-  exact ((TestFunction.tsupport_smulLeftCLM_subset_right g u).trans hu) hx
-        (TestFunction.tsupport_smulLeftCLM_subset_left g u hx)
+  suffices u.smulLeftCLM Ω ℝ n g = 0 by simp [this]
+  rw [← FunLike.coe_zero_iff]
+  rw [← tsupport_eq_empty_iff, ← subset_empty_iff, ← inter_compl_self (tsupport g)]
+  exact subset_inter (u.tsupport_smulLeftCLM_subset_left g)
+    ((u.tsupport_smulLeftCLM_subset_right g).trans hu)
 
 theorem dsupport_smulLeftCLM_subset_right (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ dsupport T := by
