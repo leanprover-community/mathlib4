@@ -5,9 +5,13 @@ Authors: Jireh Loreaux
 -/
 module
 
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Algebra.Order.Positive.Defs
 public import Mathlib.Logic.Function.Defs
 public import Mathlib.Tactic.Ext
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basic lemmas about the type of positive elements
@@ -18,6 +22,11 @@ public section
 variable {α : Type*}
 
 namespace Positive
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prevents `mk x hx` being printed as `{ val := x, val_pos := hx }`
+by `delabStructureInstance`. -/
+@[app_delab mk] meta def delabMk : Delab := delabApp
 
 attribute [ext (iff := false)] Positive.ext
 

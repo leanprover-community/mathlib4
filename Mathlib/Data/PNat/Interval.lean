@@ -58,6 +58,11 @@ theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_val_Ioc
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
+@[deprecated (since := "2026-12-16")] alias Icc_eq_finset_subtype := map_val_Icc
+@[deprecated (since := "2026-12-16")] alias Ico_eq_finset_subtype := map_val_Ico
+@[deprecated (since := "2026-12-16")] alias Ioc_eq_finset_subtype := map_val_Ioc
+@[deprecated (since := "2026-12-16")] alias Ioo_eq_finset_subtype := map_val_Ioo
+@[deprecated (since := "2026-12-16")] alias uIcc_eq_finset_subtype := map_val_uIcc
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]

@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Positive.Order
 
 import Mathlib.Tactic.TermCongr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive structures on the type of positive elements
 -/
@@ -29,6 +32,8 @@ instance add : Add (Positive α) where
 
 @[simp, norm_cast]
 protected theorem val_add (a b : Positive α) : ((a + b : Positive α) : α) = a + b := rfl
+
+@[deprecated (since := "2026-12-16")] protected alias coe_add := Positive.val_add
 
 @[simp]
 theorem mk_add_mk {x y : α} (hx : 0 < x) (hy : 0 < y) :

@@ -214,6 +214,14 @@ instance Nonneg.instMeasurableSpace {M : Type*} [Zero M] [LE M] [MeasurableSpace
 lemma Nonneg.measurable_val {M : Type*} [Zero M] [LE M] [MeasurableSpace M] :
     Measurable (Nonneg.val : Nonneg M → M) := comap_measurable _
 
+instance Positive.instMeasurableSpace {M : Type*} [Zero M] [LT M] [MeasurableSpace M] :
+    MeasurableSpace (Positive M) :=
+  .comap Positive.val ‹_›
+
+@[fun_prop]
+lemma Positive.measurable_val {M : Type*} [Zero M] [LT M] [MeasurableSpace M] :
+    Measurable (Positive.val : Positive M → M) := comap_measurable _
+
 section
 
 variable [MeasurableSpace α]
@@ -261,6 +269,11 @@ theorem Measurable.subtype_mk {p : β → Prop} {f : α → β} (hf : Measurable
 @[fun_prop]
 lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {f : α → M}
     (hf : Measurable f) (h : ∀ x, 0 ≤ f x) : Measurable fun x => (⟨f x, h x⟩ : Nonneg M) :=
+  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+
+@[fun_prop]
+lemma Measurable.positiveMk {M : Type*} [Zero M] [LT M] {mM : MeasurableSpace M} {f : α → M}
+    (hf : Measurable f) (h : ∀ x, 0 < f x) : Measurable fun x ↦ (⟨f x, h x⟩ : Positive M) :=
   fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Positive.Order
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structures on the type of positive elements
 -/
@@ -35,8 +38,11 @@ lemma monotone_val : Monotone (val : Positive M → M) := fun _ _ ↦ id
 
 lemma strictMono_val : StrictMono (val : Positive M → M) := fun _ _ ↦ id
 
-/-- The coercion `Positive M → M` as an order homomorphism. -/
-@[simps] def valOrderHom : Positive M →o M := ⟨val, monotone_val⟩
+/-- The coercion `Positive M → M` as an order embedding. -/
+@[simps] def valOrderEmbedding : Positive M ↪o M where
+  toFun := val
+  inj' := val_injective
+  map_rel_iff' := val_le_val
 
 /-- `Positive M` is order-isomorphic to `Set.Ioi 0`. -/
 @[simps] def orderIsoIoi : Positive M ≃o Ioi (0 : M) where

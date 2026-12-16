@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Positive.Basic
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order structure on the type of positive elements
 -/

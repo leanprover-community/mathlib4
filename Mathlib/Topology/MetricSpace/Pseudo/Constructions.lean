@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Bornology.Constructions
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Order.Nonneg
+public import Mathlib.Topology.Order.Positive
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -113,6 +114,30 @@ end Nonneg
 lemma UniformContinuous.nonnegMk {M X : Type*} [Zero M] [LE M] [PseudoMetricSpace M]
     [UniformSpace X] {f : X → M} (hf : UniformContinuous f) (hf₀ : ∀ x, 0 ≤ f x) :
     UniformContinuous fun x ↦ (⟨f x, hf₀ x⟩ : Nonneg M) :=
+  uniformContinuous_comap' hf
+
+namespace Positive
+variable {M : Type*} [Zero M] [LT M] [PseudoMetricSpace M]
+
+instance : PseudoMetricSpace (Positive M) := isInducing_val.comapPseudoMetricSpace
+
+lemma dist_def (x y : Positive M) : dist x y = dist (x : M) y := rfl
+lemma nnDist_def (x y : Positive M) : nnDist x y = nnDist (x : M) y := rfl
+
+lemma isUniformInducing_val : IsUniformInducing (val : Positive M → M) := ⟨rfl⟩
+
+lemma isUniformEmbedding_val : IsUniformEmbedding (val : Positive M → M) :=
+  ⟨isUniformInducing_val, val_injective⟩
+
+@[fun_prop]
+lemma uniformContinuous_val : UniformContinuous (val : Positive M → M) := uniformContinuous_comap
+
+end Positive
+
+@[fun_prop]
+lemma UniformContinuous.positiveMk {M X : Type*} [Zero M] [LT M] [PseudoMetricSpace M]
+    [UniformSpace X] {f : X → M} (hf : UniformContinuous f) (hf₀ : ∀ x, 0 < f x) :
+    UniformContinuous fun x ↦ (⟨f x, hf₀ x⟩ : Positive M) :=
   uniformContinuous_comap' hf
 
 namespace MulOpposite

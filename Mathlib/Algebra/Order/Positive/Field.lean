@@ -31,6 +31,8 @@ instance inv : Inv (Positive α) where
 @[simp, norm_cast]
 protected theorem val_inv (a : Positive α) : ((a⁻¹ : Positive α) : α) = (a : α)⁻¹ := rfl
 
+@[deprecated (since := "2026-12-16")] protected alias coe_inv := Positive.val_inv
+
 @[simp]
 theorem inv_mk (hx : 0 < x) : (⟨x, hx⟩ : Positive α)⁻¹ = ⟨x⁻¹, inv_pos.mpr hx⟩ := rfl
 
@@ -53,6 +55,8 @@ instance zpow : Pow (Positive α) ℤ where
 @[simp, norm_cast]
 protected theorem val_zpow (a : Positive α) (n : ℤ) :
     ((a ^ n : Positive α) : α) = (a : α) ^ n := rfl
+
+@[deprecated (since := "2026-12-16")] protected alias coe_zpow := Positive.val_zpow
 
 @[simp]
 theorem mk_zpow (hx : 0 < x) (n : ℤ) : (⟨x, hx⟩ : Positive α) ^ n = ⟨x ^ n, zpow_pos hx n⟩ := rfl
