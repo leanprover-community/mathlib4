@@ -91,13 +91,13 @@ The shifting removes the initial term `X` from the resolution of `X`, so that th
 is `C(G,X)`. -/
 @[simps obj map_f, implicit_reducible]
 def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
-  obj           := resolution'
-  map {X Y} f   := {
-    f n   := resolutionMap f (n + 1)
+  obj := resolution'
+  map {X Y} f := {
+    f n := resolutionMap f (n + 1)
     comm' := by simp +contextual [resolution'd_eq, resolutionMap_comp_d]
   }
-  map_id _      := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_id _
-  map_comp _ _  := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_comp _ _ _
+  map_id _ := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_id _
+  map_comp _ _ := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_comp _ _ _
 
 /-- The complex of homogeneous cochains `homogeneousCochains X` as a functor
 `TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ`. -/
