@@ -292,7 +292,6 @@ lemma cochainsResMap_f_hom (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) 
 lemma cochainsResMap_id (X : TopRep k G) : cochainsResMap (.id G) (𝟙 X) = 𝟙 _ := by
   simp [cochainsResMap, homogeneousCochainsFunctor_obj, map_id _ X]
 
-attribute [local implicit_reducible] ContinuousMonoidHom.comp in
 @[reassoc]
 lemma cochainsResMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) :
