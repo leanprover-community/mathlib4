@@ -95,9 +95,9 @@ variable (m) in
 
 It is defined as 0 if any one of the following conditions is true:
 
-- `m` is not a sub-σ-algebra of `m₀`,
-- `μ` is not σ-finite with respect to `m`,
-- `f` is not integrable. -/
+* `m` is not a sub-σ-algebra of `m₀`,
+* `μ` is not σ-finite with respect to `m`,
+* `f` is not integrable. -/
 @[wikidata Q772232]
 noncomputable def condExp (μ : Measure[m₀] α) (f : α → E) : α → E :=
   if hm : m ≤ m₀ then

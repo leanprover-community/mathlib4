@@ -23,11 +23,8 @@ of the formal group law `F(X,Y)`.
 ## Main definitions/lemmas
 
 * `FormalGroup R`: definition of one dimensional formal group law over commutative ring `R`.
-
 * Properties: `F(X,0) = X` and `F(0,X) = X`.
-
 * Additive formal group laws `𝔾ₐ` and multiplicative formal group laws `𝔾ₘ`.
-
 * `F.Point σ` taking values in the formal power series ring `MvPowerSeries σ R` with the property
   that constant coefficient is nilpotent. We have the following typeclasses:
   - `AddMonoid (F.Point σ)`

@@ -122,7 +122,8 @@ namespace WeakDual
 
 section Bornology
 
-/-- The bornology on `WeakDual 𝕜 F` is the norm bornology inherited from `StrongDual 𝕜 F`.
+/--
+The bornology on `WeakDual 𝕜 F` is the norm bornology inherited from `StrongDual 𝕜 F`.
 
 Note: This is a pragmatic choice. To be precise, the bornology of a weak topology should be
 the von Neumann bornology (pointwise boundedness). However, in the normed setting,
@@ -131,7 +132,8 @@ Banach-Alaoglu concisely).
 
 Pointwise boundedness is instead captured by `Bornology.IsVonNBounded`.
 For Banach spaces, these notions coincide via `isBounded_iff_isVonNBounded`.
-See the module docstring for more details. -/
+See the module docstring for more details.
+-/
 instance instBornology : Bornology (WeakDual 𝕜 E) := inferInstanceAs (Bornology (StrongDual 𝕜 E))
 
 /-- A set in `WeakDual 𝕜 E` is bounded iff its image in `StrongDual 𝕜 E` is bounded. -/
@@ -200,15 +202,15 @@ $E$ is a Banach space.
 
 variable (𝕜 E) in
 /-- The family of seminorms on `WeakDual 𝕜 E` given by `fun x f ↦ ‖f x‖`, indexed by `E`.
-This is the seminorm family associated to the weak-\* topology via `topDualPairing`. -/
-def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (topDualPairing 𝕜 E).toSeminormFamily
+This is the seminorm family associated to the weak-\* topology via `WeakDual.pairing`. -/
+def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (pairing 𝕜 E).toSeminormFamily
 
 @[simp]
 lemma seminormFamily_apply (x : E) (f : WeakDual 𝕜 E) : seminormFamily 𝕜 E x f = ‖f x‖ := rfl
 
 variable (𝕜 E) in
 lemma withSeminorms : WithSeminorms (seminormFamily 𝕜 E) :=
-  (topDualPairing 𝕜 E).weakBilin_withSeminorms
+  LinearMap.IsWeak.withSeminorms (pairing 𝕜 E)
 
 /-- By the Uniform Boundedness Principle, norm-boundedness (the default bornology)
 and pointwise-boundedness (`IsVonNBounded`) coincide on the weak dual of a Banach space. -/
@@ -228,7 +230,7 @@ theorem isBounded_iff_isVonNBounded [CompleteSpace E] {s : Set (WeakDual 𝕜 E)
 /-!
 ### Compactness of bounded closed sets
 
-While the coercion `↑ : WeakDual 𝕜 E → (E → 𝕜)` is not a closed map, it sends *bounded*
+While the coercion `↑ : WeakDual 𝕜 E → (E → 𝕜)` is not a closed map, it sends _bounded_
 closed sets to closed sets.
 -/
 

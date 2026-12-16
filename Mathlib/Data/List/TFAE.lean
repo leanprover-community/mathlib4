@@ -20,7 +20,8 @@ namespace List
 
 variable {a b : Prop} {l l₁ l₂ : List Prop}
 
-/-- TFAE: The Following (propositions) Are Equivalent.
+/--
+TFAE: The Following (propositions) Are Equivalent.
 
 The `tfae_have` and `tfae_finish` tactics can be useful in proofs with `TFAE` goals.
 -/

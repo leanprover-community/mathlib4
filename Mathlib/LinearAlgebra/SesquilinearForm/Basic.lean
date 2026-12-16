@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sesquilinear maps
 
@@ -28,7 +31,7 @@ basic lemmas about construction and elementary calculations are found there.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings>
+* {url}`https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings`
 
 ## Tags
 
@@ -761,7 +764,7 @@ theorem IsOrthoᵢ.separatingLeft_of_not_isOrtho_basis_self {B : M →ₗ[R] M �
   obtain ⟨vi, rfl⟩ := v.repr.symm.surjective m
   rw [LinearEquiv.map_eq_zero_iff]
   ext i
-  rw [Finsupp.zero_apply]
+  rw [zero_apply]
   specialize hB (v i)
   simp_rw [Basis.repr_symm_apply, Finsupp.linearCombination_apply, Finsupp.sum, map_sum₂,
            map_smulₛₗ₂] at hB

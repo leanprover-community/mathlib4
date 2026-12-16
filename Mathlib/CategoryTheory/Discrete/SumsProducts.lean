@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.Sums.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Sums and products of discrete categories.
 
 This file shows that binary products and binary sums of discrete categories

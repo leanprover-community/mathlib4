@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.End
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interaction between actions and endomorphisms/automorphisms
 
@@ -116,9 +119,11 @@ instance applyMulAction : MulAction (MulAut M) M where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-/-- The tautological action by `MulAut M` on `M`.
+/--
+The tautological action by `MulAut M` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 @[to_additive /-- The tautological action by `AddAut M` on `M`. -/]
 instance applyMulDistribMulAction : MulDistribMulAction (MulAut M) M where
   smul_one := map_one
@@ -147,7 +152,7 @@ def MulAction.toEndHom [MulAction M α] : M →* Function.End α where
 
 /-- The monoid action induced by a monoid hom to `Function.End α`
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev MulAction.ofEndHom (f : M →* Function.End α) : MulAction M α := .compHom α f
 
 end Monoid
@@ -163,7 +168,7 @@ def AddAction.toEndHom [AddAction M α] : M →+ Additive (Function.End α) :=
 
 /-- The additive action induced by a hom to `Additive (Function.End α)`
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev AddAction.ofEndHom (f : M →+ Additive (Function.End α)) : AddAction M α := .compHom α f
 
 end AddMonoid
@@ -206,17 +211,21 @@ end AddGroup
 section MulDistribMulAction
 variable (M) [Group G] [Monoid M] [MulDistribMulAction G M]
 
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPerm`. -/
+This is a stronger version of `MulAction.toPerm`.
+-/
 @[simps +simpRhs]
 def MulDistribMulAction.toMulEquiv (x : G) : M ≃* M :=
   { MulDistribMulAction.toMonoidHom M x, MulAction.toPermHom G M x with }
 
 variable (G) in
-/-- Each element of the group defines a multiplicative monoid isomorphism.
+/--
+Each element of the group defines a multiplicative monoid isomorphism.
 
-This is a stronger version of `MulAction.toPermHom`. -/
+This is a stronger version of `MulAction.toPermHom`.
+-/
 @[simps]
 def MulDistribMulAction.toMulAut : G →* MulAut M where
   toFun := MulDistribMulAction.toMulEquiv M

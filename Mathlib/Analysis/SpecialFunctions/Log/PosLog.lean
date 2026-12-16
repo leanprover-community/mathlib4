@@ -14,9 +14,9 @@ This file defines the function `Real.posLog = r ↦ max 0 (log r)` and introduce
 `log⁺`. For a finite length-`n` sequence `f i` of reals, it establishes the following standard
 estimates.
 
-- `theorem posLog_prod : log⁺ (∏ i, f i) ≤ ∑ i, log⁺ (f i)`
+* `theorem posLog_prod : log⁺ (∏ i, f i) ≤ ∑ i, log⁺ (f i)`
 
-- `theorem posLog_sum : log⁺ (∑ i, f i) ≤ log n + ∑ i, log⁺ (f i)`
+* `theorem posLog_sum : log⁺ (∑ i, f i) ≤ log n + ∑ i, log⁺ (f i)`
 
 See `Mathlib/Analysis/SpecialFunctions/Integrals/PosLogEqCircleAverage.lean` for the presentation of
 `log⁺` as a Circle Average.
@@ -124,7 +124,7 @@ lemma posLog_le_posLog (hx : -1 ≤ x) (hxy : x ≤ y) : log⁺ x ≤ log⁺ y :
   by_cases hx : |x| ≤ 1
   · simp_all [pow_le_one₀, (posLog_eq_zero_iff _).2]
   rw [not_le] at hx
-  have : 1 ≤ |x ^ n| := by simp_all [one_le_pow₀, hx.le]
+  have : 1 ≤ |x ^ n| := by simp [one_le_pow₀, hx.le]
   simp [posLog_eq_log this, posLog_eq_log hx.le]
 
 /-- The function `log⁺` commutes with real powers with nonnegative base and exponent. -/

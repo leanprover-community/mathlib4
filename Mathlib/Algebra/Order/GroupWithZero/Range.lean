@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Hom.MonoidWithZero
 
 import Mathlib.Algebra.Order.Monoid.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The range of a MonoidWithZeroHom
 
 Given a `MonoidWithZeroHom` `f : A → B` whose codomain `B` is a `LinearOrderedCommGroupWithZero`,

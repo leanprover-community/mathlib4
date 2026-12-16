@@ -9,6 +9,9 @@ public import Mathlib.Data.DFinsupp.Module
 public import Mathlib.Order.KrullDimension
 public import Mathlib.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps on modules and ideals
 
@@ -33,8 +36,7 @@ variable {R : Type u} {S : Type v}
 
 section Semiring
 
-variable {F : Type*} [Semiring R] [Semiring S]
-variable [FunLike F R S]
+variable [Semiring R] [Semiring S]
 variable (f : R →+* S)
 variable {I J : Ideal R} {K L : Ideal S}
 
@@ -127,8 +129,6 @@ theorem eq_bot_of_comap_eq_bot' {f : R →+* S} (hf : Function.Surjective f)
   ext x
   obtain ⟨y, hy⟩ := hf x
   aesop (add norm [Submodule.eq_bot_iff])
-
-variable [RingHomClass F R S]
 
 instance (priority := low) [K.IsTwoSided] : (comap f K).IsTwoSided :=
   ⟨fun b ha ↦ by rw [mem_comap, map_mul]; exact mul_mem_right _ _ ha⟩
@@ -432,13 +432,15 @@ theorem map_evalRingHom_pi {I : Π i, Ideal (R i)} (i : ι) :
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
 set_option backward.isDefEq.respectTransparency.types false in
-/-- Ideals in a finite direct product semiring `Πᵢ Rᵢ` are identified with tuples of ideals
+/--
+Ideals in a finite direct product semiring `Πᵢ Rᵢ` are identified with tuples of ideals
 in the individual semirings, in an order-preserving way.
 
 (Note that this is not in general true for infinite direct products:
 If infinitely many of the `Rᵢ` are nontrivial, then there exists an ideal of `Πᵢ Rᵢ` that
 is not of the form `Πᵢ Iᵢ`, namely the ideal of finitely supported elements of `Πᵢ Rᵢ`
-(it is also not a principal ideal).) -/
+(it is also not a principal ideal).)
+-/
 @[simps!] def piOrderIso [Finite ι] : Ideal (Π i, R i) ≃o Π i, Ideal (R i) := .symm
   { toFun := pi
     invFun I i := I.map (Pi.evalRingHom R i)
@@ -649,7 +651,7 @@ end Ring
 
 section CommRing
 
-variable {F : Type*} [CommSemiring R] [CommSemiring S]
+variable [CommSemiring R] [CommSemiring S]
 variable (f : R →+* S)
 variable (I J : Ideal R) (K L : Ideal S)
 
@@ -744,7 +746,7 @@ variable {R : Type u} {S : Type v} {T : Type w}
 
 section Semiring
 
-variable {F : Type*} {G : Type*} [Semiring R] [Semiring S] [Semiring T]
+variable [Semiring R] [Semiring S] [Semiring T]
 variable (f : R →+* S) (g : T →+* S)
 
 /-- Kernel of a ring homomorphism as an ideal of the domain. -/
@@ -1049,7 +1051,7 @@ end annihilator
 
 namespace Ideal
 
-variable {R : Type*} {S : Type*} {F : Type*}
+variable {R S : Type*}
 
 section Semiring
 
@@ -1082,7 +1084,7 @@ lemma map_pointwise_smul {R S : Type*} [CommSemiring R] [CommSemiring S]
 
 section Ring
 
-variable [Ring R] [Ring S] [FunLike F R S] [rc : RingHomClass F R S]
+variable [Ring R] [Ring S]
 
 lemma comap_map_of_surjective' (f : R →+* S) (hf : Function.Surjective f) (I : Ideal R) :
     (I.map f).comap f = I ⊔ RingHom.ker f :=
@@ -1194,7 +1196,8 @@ theorem liftOfRightInverseAux_comp_apply (hf : Function.RightInverse f_inv f) (g
     (f.liftOfRightInverseAux f_inv hf g hg) (f a) = g a :=
   f.toAddMonoidHom.liftOfRightInverse_comp_apply f_inv hf ⟨g.toAddMonoidHom, hg⟩ a
 
-/-- `liftOfRightInverse f hf g hg` is the unique ring homomorphism `φ`
+/--
+`liftOfRightInverse f hf g hg` is the unique ring homomorphism `φ`
 
 * such that `φ.comp f = g` (`RingHom.liftOfRightInverse_comp`),
 * where `f : A →+* B` has a right inverse `f_inv` (`hf`),
