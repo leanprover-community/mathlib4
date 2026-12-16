@@ -68,17 +68,16 @@ trace: [Tactic.positivity.cache] new: x => positive
 set_option trace.Tactic.positivity.cache true in
 example {x y : ℤ} (hx : 0 < x) : 0 < |x * y| + x := by positivity
 
-/-! ### Results found without a `PartialOrder` are kept apart from those found with one
+/-! ### Casts into a type without a `PartialOrder` share results with casts into one
 
-`ℂ` has no `PartialOrder` instance here, so for `(t : ℂ)` the `Nat.cast` extension asks whether
-`t ≠ 0` *without* an order, and the answer is `nonzero`. For `(t : ℤ)` it asks about the same `t`
-*with* the order on `ℕ`, and needs the answer `positive`. So the first answer must not be reused
-for the second question: there are two `new: t` lines below, and no `hit: t` line. -/
+`ℂ` has no `PartialOrder` instance here, but the `Nat.cast` extension still analyses `t` with the
+order on `ℕ`, for `(t : ℂ)` as well as for `(t : ℤ)`. So the answer `positive` found for the first
+is reused for the second: there is one `new: t` line below, and one `hit: t` line. -/
 
 /--
-trace: [Tactic.positivity.cache] new: t => nonzero
+trace: [Tactic.positivity.cache] new: t => positive
 [Tactic.positivity.cache] new: ↑t => nonzero
-[Tactic.positivity.cache] new: t => positive
+[Tactic.positivity.cache] hit: t => positive
 [Tactic.positivity.cache] new: ↑t => positive
 [Tactic.positivity.cache] new: c => nonzero
 [Tactic.positivity.cache] new: ↑t * c => nonzero

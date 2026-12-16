@@ -11,6 +11,9 @@ public import Mathlib.Tactic.Positivity
 meta import Batteries.Data.Float.Rat  -- shake: keep (for `#eval` sanity check)
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chudnovsky's formula for π
 
@@ -34,8 +37,8 @@ but at present we are a long way off.
 
 ## References
 
-* [Milla, *A detailed proof of the Chudnovsky formula*][Milla_2018]
-* [Chen and Glebov, *On Chudnovsky--Ramanujan type formulae*][Chen_Glebov_2018]
+* {cite "Milla_2018"}[Milla, _A detailed proof of the Chudnovsky formula_]
+* {cite "Chen_Glebov_2018"}[Chen and Glebov, _On Chudnovsky--Ramanujan type formulae_]
 -/
 
 @[expose] public section
