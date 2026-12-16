@@ -30,7 +30,7 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   * `move_add [← a]` changes the goal to `a + b + c` (effectively, `a` moved to the left).
   * `move_add [a]` changes the goal to `b + c + a` (effectively, `a` moved to the right);
 
-  The tactic reorders *all* sub-expressions of the target at the same time.
+  The tactic reorders _all_ sub-expressions of the target at the same time.
   For instance, if `⊢ 0 < if b + a < b + a + c then a + b else b + a` is the goal, then
   * `move_add [a]` changes the goal to `0 < if b + a < b + c + a then b + a else b + a`
     (`a` moved to the right in three sums);
@@ -41,16 +41,16 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
 
   If the list contains more than one term, the tactic effectively tries to move each term preceded
   by `←` to the left, each term not preceded by `←` to the right
-  *maintaining the relative order in the call*.
+  _maintaining the relative order in the call_.
   Thus, applying `move_add [a, b, c, ← d, ← e]` returns summands of the form
   `d + e + [...] + a + b + c`, i.e. `d` and `e` have the same relative position in the input list
   and in the final rearrangement (and similarly for `a, b, c`).
   In particular, `move_add [a, b]` likely has the same effect as
   `move_add [a]; move_add [b]`: first, we move `a` to the right, then we move `b` also to the
-  right, *after* `a`.
+  right, _after_ `a`.
   However, if the terms matched by `a` and `b` do not overlap, then `move_add [← a, ← b]`
   has the same effect as `move_add [b]; move_add [a]`:
-  first, we move `b` to the left, then we move `a` also to the left, *before* `b`.
+  first, we move `b` to the left, then we move `a` also to the left, _before_ `b`.
   The behaviour in the situation where `a` and `b` overlap is unspecified: `move_add`
   will descend into subexpressions, but the order in which they are visited depends
   on which rearrangements have already happened.
@@ -182,9 +182,9 @@ following the requirements imposed by `instructions : List (α × Bool)`.
 These are the requirements:
 
 * elements of `toReorder` that appear with `true` in `instructions` appear at the
-  *beginning* of the reordered list, in the order in which they appear in `instructions`;
+  _beginning_ of the reordered list, in the order in which they appear in `instructions`;
 * similarly, elements of `toReorder` that appear with `false` in `instructions` appear at the
-  *end* of the reordered list, in the order in which they appear in `instructions`;
+  _end_ of the reordered list, in the order in which they appear in `instructions`;
 * finally, elements of `toReorder` that do not appear in `instructions` appear "in the middle"
   with the order that they had in `toReorder`.
 

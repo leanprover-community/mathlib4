@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pigeonhole principles
 
@@ -302,7 +305,7 @@ there exists an element `x ∈ s.biUnion f` which is covered by more than `k` of
 This is a double-counting variant of the pigeonhole principle.
 Unlike the classical pigeonhole principle (see
 `Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to`),
-this formulation handles a *set-valued* assignment where elements may belong to
+this formulation handles a _set-valued_ assignment where elements may belong to
 multiple sets simultaneously. -/
 lemma exists_mem_exists_mem_inf'_card_lt [DecidableEq α] [Fintype α] {f : α → Finset β}
     (h₁ : s.Nonempty) (h₂ : ∀ j ∈ s, 0 < #(f j)) (h₃ : #(s.biUnion f) < #s) :

@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Polynomial.Eval.Algebra
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.Algebra.Polynomial.Monomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 
@@ -319,6 +322,23 @@ theorem aeval_comp {A : Type*} [Semiring A] [Algebra R A] (x : A) :
 
 @[gcongr]
 theorem aeval_dvd (h : p ∣ q) : p.aeval x ∣ q.aeval x := _root_.map_dvd (aeval x) h
+
+theorem sub_dvd_aeval_sub {A : Type*} [CommRing A] [Algebra R A] (a b : A) (p : R[X]) :
+    a - b ∣ p.aeval a - p.aeval b := by
+  induction p using Polynomial.induction_on with
+  | C => simp
+  | add p q ihp ihq =>
+    rw [map_add, map_add, add_sub_add_comm]
+    exact dvd_add ihp ihq
+  | monomial n r =>
+    rw [map_mul, map_mul, aeval_C, aeval_C, aeval_X_pow, aeval_X_pow, ← mul_sub]
+    apply dvd_mul_of_dvd_right
+    rw [← add_sub_cancel b a, add_pow, add_sub_cancel, sum_range_succ,
+      Nat.sub_self, Nat.choose_self, pow_zero, Nat.cast_one, mul_one, mul_one, add_sub_cancel_right]
+    refine dvd_sum fun i hi => ?_
+    apply dvd_mul_of_dvd_left
+    apply dvd_mul_of_dvd_right
+    exact dvd_pow_self (a - b) (Nat.sub_ne_zero_of_lt (mem_range.1 hi))
 
 section IsScalarTower
 
@@ -753,7 +773,7 @@ termination_by Q.natDegree
 
 open nonZeroDivisors
 
-/-- *McCoy theorem*: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
+/-- _McCoy theorem_: a polynomial `P : R[X]` is a zerodivisor if and only if there is `a : R`
 such that `a ≠ 0` and `a • P = 0`. -/
 theorem notMem_nonZeroDivisors_iff {P : R[X]} : P ∉ R[X]⁰ ↔ ∃ a : R, a ≠ 0 ∧ a • P = 0 := by
   refine ⟨fun hP ↦ ?_, fun ⟨a, ha, h⟩ h1 ↦ ha <| C_eq_zero.1 <| (h1.2 _) <| smul_eq_C_mul a ▸ h⟩

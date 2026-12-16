@@ -9,6 +9,9 @@ public meta import Lean.Meta.Tactic.ElimInfo
 public meta import Lean.Meta.Tactic.Simp.RegisterCommand
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Attributes for the `basify` tactic
 
@@ -28,7 +31,7 @@ register_simp_attr basify_simp
 
 namespace Mathlib.Tactic.Basify
 
-/-! ### The registries -/
+/-! ## The registries -/
 
 /-- Information about an eliminator registered with `@[basify_elim]`. -/
 structure ElimEntry where

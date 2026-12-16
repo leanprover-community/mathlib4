@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.Filtration
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exactness of adic completion
 

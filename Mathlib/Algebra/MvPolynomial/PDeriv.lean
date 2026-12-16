@@ -8,10 +8,13 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.Algebra.MvPolynomial.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial derivatives of polynomials
 
-This file defines the notion of the formal *partial derivative* of a polynomial,
+This file defines the notion of the formal _partial derivative_ of a polynomial,
 the derivative with respect to a single variable.
 This derivative is not connected to the notion of derivative from analysis.
 It is based purely on the polynomial exponents and coefficients.
@@ -123,13 +126,13 @@ theorem coeff_pderiv {i : σ} (p : MvPolynomial σ R) (m : σ →₀ ℕ) :
   | add p q hp hq => simp [hp, hq, add_mul]
   | monomial n a =>
     rw [pderiv_monomial, coeff_monomial, coeff_monomial]
-    by_cases h : n = m + single i 1
-    · simp [h]
+    by_cases h : m + single i 1 = n
+    · simp [← h]
     simp only [h, ↓reduceIte, zero_mul]
     by_cases hn : n i = 0
     · simp [hn]
     apply ite_eq_right
-    rwa [tsub_eq_iff_eq_add_of_le (fun _ ↦ by grind)]
+    rwa [eq_tsub_iff_add_eq_of_le (fun _ ↦ by grind)]
 
 theorem pderiv_comm (i j : σ) (p : MvPolynomial σ R) :
     pderiv i (pderiv j p) = pderiv j (pderiv i p) := by

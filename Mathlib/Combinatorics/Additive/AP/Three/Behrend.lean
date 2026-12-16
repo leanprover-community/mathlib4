@@ -36,11 +36,11 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, *Behrend’s Construction*]
+* [Bryan Gillespie, _Behrend’s Construction_]
   (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
 * [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
   progression*][behrend1946]
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 

@@ -58,7 +58,7 @@ The corresponding lemma in this file is `succ_nth_conv_eq_squashGCF_nth_conv`.
 ## References
 
 - https://en.wikipedia.org/wiki/Generalized_continued_fraction
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
+- [_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph_][hardy2008introduction]
 
 ## Tags
 

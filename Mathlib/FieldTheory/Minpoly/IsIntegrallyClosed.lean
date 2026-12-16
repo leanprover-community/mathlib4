@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Polynomial.GaussLemma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal polynomials over a GCD monoid
 

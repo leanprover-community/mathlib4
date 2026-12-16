@@ -7,6 +7,9 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Ordinal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Veblen hierarchy
 
@@ -34,7 +37,7 @@ The following notation is scoped to the `Ordinal` namespace.
 
 ## References
 
-* [Larry W. Miller, Normal functions and constructive ordinal notations][Miller_1976]
+* {cite "Miller_1976"}[Larry W. Miller, Normal functions and constructive ordinal notations]
 -/
 
 @[expose] public section

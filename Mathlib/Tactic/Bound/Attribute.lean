@@ -9,6 +9,9 @@ public meta import Aesop
 public meta import Qq
 public import Mathlib.Tactic.Bound.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `bound` attribute
 

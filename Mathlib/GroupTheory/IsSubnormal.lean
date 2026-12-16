@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.GroupTheory.Subgroup.Simple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subnormal subgroups
 

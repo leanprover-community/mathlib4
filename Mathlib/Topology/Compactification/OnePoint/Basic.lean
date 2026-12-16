@@ -11,6 +11,9 @@ public import Mathlib.Topology.Sets.Opens
 
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The one-point compactification
 
@@ -490,7 +493,7 @@ In this section we prove that `OnePoint X` is a compact space; it is a T₀ (res
 the original space satisfies the same separation axiom. If the original space is a locally compact
 Hausdorff space, then `OnePoint X` is a normal (hence, T₃ and Hausdorff) space.
 
-Finally, if the original space `X` is *not* compact and is a preconnected space, then
+Finally, if the original space `X` is _not_ compact and is a preconnected space, then
 `OnePoint X` is a connected space.
 -/
 

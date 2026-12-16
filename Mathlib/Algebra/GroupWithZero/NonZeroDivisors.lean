@@ -14,6 +14,9 @@ public import Mathlib.Algebra.Regular.SMul
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.GroupWithZero.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-zero divisors and smul-divisors
 

@@ -14,6 +14,9 @@ public import Mathlib.Tactic.Abel
 
 import Mathlib.Algebra.Group.Ext
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic facts about biproducts in preadditive categories.
 

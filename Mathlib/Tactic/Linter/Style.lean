@@ -15,6 +15,9 @@ public import Mathlib.Tactic.DeclarationNames
 
 meta import Lean.Parser.Command
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Style linters
 
@@ -122,7 +125,7 @@ initialize addLinter setOptionLinter
 end Style.setOption
 
 /-!
-### The "missing end" linter
+## The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -169,7 +172,7 @@ initialize addModuleLinter missingEndLinter
 end Style.missingEnd
 
 /-!
-### The "longFile" linter
+## The "longFile" linter
 
 The "longFile" linter emits a warning on files which are longer than a certain number of lines
 (1500 by default).
@@ -254,7 +257,7 @@ initialize addLinter longFileLinter
 
 end Style.longFile
 
-/-! ### The "longLine linter" -/
+/-! ## The "longLine linter" -/
 
 /-- The "longLine" linter emits a warning on lines longer than
 `linter.style.longLine.maxLineLength` (which defaults to 100) characters.
@@ -407,7 +410,7 @@ such names violate the naming convention. -/
 
 end Style.nameCheck
 
-/-! ### The "openClassical" linter -/
+/-! ## The "openClassical" linter -/
 
 /-- The "openClassical" linter emits a warning on `open Classical` statements which are not
 scoped to a single declaration. A non-scoped `open Classical` can hide that some theorem statements
@@ -458,7 +461,7 @@ initialize addLinter openClassicalLinter
 
 end Style.openClassical
 
-/-! ### The "show" linter -/
+/-! ## The "show" linter -/
 
 /--
 The "show" linter emits a warning if the `show` tactic changed the goal. `show` should only be used

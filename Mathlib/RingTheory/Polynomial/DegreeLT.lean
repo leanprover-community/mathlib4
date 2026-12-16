@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Determinant
 
 import Mathlib.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials with degree strictly less than `n`
 

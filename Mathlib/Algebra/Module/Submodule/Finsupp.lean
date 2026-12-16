@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Module.Submodule.Pointwise
 public import Mathlib.LinearAlgebra.Finsupp.Supported
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Results for pointwise instances on `Submodule`s using Finsupp
 
 This file provides the following results in the `Pointwise` locale:

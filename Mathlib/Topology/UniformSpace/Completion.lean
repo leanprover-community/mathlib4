@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.UniformSpace.AbstractCompletion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff completions of uniform spaces
 

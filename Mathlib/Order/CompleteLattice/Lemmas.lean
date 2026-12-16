@@ -9,6 +9,9 @@ public import Mathlib.Data.Bool.Set
 public import Mathlib.Data.Nat.Set
 public import Mathlib.Order.CompleteLattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of complete lattices
 

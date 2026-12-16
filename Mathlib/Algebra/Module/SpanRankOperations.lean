@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.LocalRing.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Span rank under operations
 

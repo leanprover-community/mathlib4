@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Star.Prod
 public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Algebra.Star.StarAlgHom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Non-unital Star Subalgebras
 

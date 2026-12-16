@@ -8,6 +8,9 @@ module
 public import Mathlib.NumberTheory.NumberField.FiniteAdeleRing
 public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The adele ring of a number field
 
@@ -25,7 +28,7 @@ direct product of the infinite adele ring and the finite adele ring.
 
 ## References
 
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
 
 ## Tags
 

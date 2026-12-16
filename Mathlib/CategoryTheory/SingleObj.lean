@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.FinCategory.Basic
 public import Mathlib.Combinatorics.Quiver.SingleObj
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Single-object category
 

@@ -10,6 +10,9 @@ public import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 import Mathlib.Algebra.Order.Ring.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Expand multivariate polynomials
 

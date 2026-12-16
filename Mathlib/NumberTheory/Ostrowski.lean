@@ -13,6 +13,9 @@ public import Mathlib.NumberTheory.Padics.PadicNorm
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ostrowski’s Theorem
 
@@ -31,9 +34,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, *Ostrowski's Theorem for Q*][conradQ]
-* [K. Conrad, *Ostrowski for number fields*][conradnumbfield]
-* [J. W. S. Cassels, *Local fields*][cassels1986local]
+* {cite "conradQ"}[K. Conrad, _Ostrowski's Theorem for Q_]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
+* {cite "cassels1986local"}[J. W. S. Cassels, _Local fields_]
 
 ## Tags
 
