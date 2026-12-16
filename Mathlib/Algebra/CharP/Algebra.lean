@@ -233,7 +233,7 @@ end IsFractionRing
 section
 
 /-- A nontrivial algebra over a ring of prime characteristic `p` also has characteristic `p`. -/
-theorem charP_of_nontrivial_algebraMap {R : Type*} {K : Type*} [CommSemiring R] [Semiring K]
+theorem charP_nontrivial_of_algebraMap (R : Type*) {K : Type*} [CommSemiring R] [Semiring K]
     [Algebra R K] (p : ℕ) [CharP R p] [hp : Fact p.Prime] [Nontrivial K] : CharP K p :=
   (CharP.charP_iff_prime_eq_zero hp.out).mpr <| by
     rw [← map_natCast (algebraMap R K), CharP.cast_eq_zero, map_zero]

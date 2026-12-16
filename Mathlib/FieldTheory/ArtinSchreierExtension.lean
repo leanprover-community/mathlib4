@@ -75,8 +75,7 @@ lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra R K]
   rcases ‹ExpChar R p› with _ | hp
   · simp [artinSchreier_def 1]
   · have := Fact.mk hp
-    have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).mpr <| by
-      rw [← map_natCast (algebraMap R K), CharP.cast_eq_zero, map_zero]
+    have : CharP K p := charP_nontrivial_of_algebraMap R p
     rw [← eval_map_algebraMap] at hx
     rw [map_artinSchreier p] at hx ⊢
     exact splits_artinSchreier p hx
