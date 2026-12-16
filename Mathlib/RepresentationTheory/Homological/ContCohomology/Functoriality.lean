@@ -103,7 +103,7 @@ def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
 `TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ`. -/
 @[implicit_reducible, simps! -isSimp obj map obj_X obj_d map_f]
 def homogeneousCochainsFunctor : TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ :=
-    resolution'Functor k G ⋙ (invariantsFunctor k G).mapHomologicalComplex (.up ℕ)
+  resolution'Functor k G ⋙ (invariantsFunctor k G).mapHomologicalComplex (.up ℕ)
 
 -- lemma homogeneousCochainsFunctor_obj :
     -- (homogeneousCochainsFunctor k G).obj = homogeneousCochains := rfl
