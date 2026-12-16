@@ -238,7 +238,14 @@ jobs:
           }
           read -ra commits <<< "$BACKFILL_COMMITS"
           built=()
+          # The job timeout discards every staged commit. Stop one hour before it,
+          # which leaves time for the build in progress and the artifact upload.
+          budget=$((300 * 60))
           for sha in "${commits[@]}"; do
+            if (( SECONDS > budget )); then
+              echo "::warning::Time budget reached before $sha. Use manual backfill for the remaining commits."
+              break
+            fi
             outputs="$staging/revisions/$sha"
             echo "::group::Backfill $sha"
             if build_and_stage; then
