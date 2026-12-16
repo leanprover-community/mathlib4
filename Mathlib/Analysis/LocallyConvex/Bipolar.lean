@@ -72,7 +72,7 @@ with closed absolutely convex hull.
 theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
   have := hs.to_subtype
-  /- The inclsuion `closedAbsConvexHull 𝕜 s ⊆ B.flip.polar (B.polar s)` follows from minimality
+  /- The inclusion `closedAbsConvexHull 𝕜 s ⊆ B.flip.polar (B.polar s)` follows from minimality
   of the closed absolutely convex hull. Indeed, being a polar, the latter is absolutely convex;
   and since `(B, E, F)` forms a compatible dual system, `B.flip.polar _` is closed; finally,
   `s ⊆ B.flip.polar (B.polar s)`. -/
@@ -90,7 +90,7 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
   have hu : 0 < u := by
     simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)
   obtain ⟨y, rfl⟩ := toStrongDual_surjective B f
-  /- To establish a contradition, it suffices to show `‖B x y‖ ≤ u`. In turn, it suffices to show
+  /- To establish a contradiction, it suffices to show `‖B x y‖ ≤ u`. In turn, it suffices to show
   that `‖B x (u⁻¹ • y)‖ ≤ 1`. Since `x ∈ B.flip.polar (B.polar s)`, we must show
   `u⁻¹ • y ∈ B.polar s`, i.e., `‖B a y‖ ≤ u` for all `a ∈ s`, which follows from separation. -/
   have hu' : (u : 𝕜) ≠ 0 := by simpa using hu.ne'
