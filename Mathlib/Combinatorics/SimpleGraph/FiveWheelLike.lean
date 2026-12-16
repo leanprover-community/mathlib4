@@ -9,6 +9,9 @@ public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Five-wheel like graphs
 
@@ -77,12 +80,12 @@ We will need to refer to this consistently and choose the following formulation:
 
 ## References
 
-* [B. Andrásfai, P Erdős, V. T. Sós
+* {cite "andrasfaiErdosSos1974"}[B. Andrásfai, P Erdős, V. T. Sós
   **On the connection between chromatic number, maximal clique, and minimal degree of a graph**
-  https://doi.org/10.1016/0012-365X(74)90133-2][andrasfaiErdosSos1974]
+  https://doi.org/10.1016/0012-365X(74)90133-2]
 
-* [S. Brandt **On the structure of graphs with bounded clique number**
-  https://doi.org/10.1007/s00493-003-0042-z][brandt2003]
+* {cite "brandt2003"}[S. Brandt **On the structure of graphs with bounded clique number**
+  https://doi.org/10.1007/s00493-003-0042-z]
 -/
 
 @[expose] public section

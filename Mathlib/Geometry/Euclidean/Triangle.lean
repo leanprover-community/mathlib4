@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.Affine
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Triangles
 
@@ -31,10 +34,10 @@ unnecessarily.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Law_of_cosines
-* https://en.wikipedia.org/wiki/Pons_asinorum
-* https://en.wikipedia.org/wiki/Sum_of_angles_of_a_triangle
-* https://en.wikipedia.org/wiki/Law_of_sines
+* {url}`https://en.wikipedia.org/wiki/Law_of_cosines`
+* {url}`https://en.wikipedia.org/wiki/Pons_asinorum`
+* {url}`https://en.wikipedia.org/wiki/Sum_of_angles_of_a_triangle`
+* {url}`https://en.wikipedia.org/wiki/Law_of_sines`
 -/
 
 public section

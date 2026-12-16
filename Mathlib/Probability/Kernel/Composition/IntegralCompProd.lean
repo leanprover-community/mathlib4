@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureComp
 public import Mathlib.Probability.Kernel.MeasurableIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bochner integral of a function against the composition and the composition-products of two kernels
 
@@ -28,7 +31,6 @@ prove the same equality for the Bochner integral.
 
 * `ProbabilityTheory.integral_compProd`: the integral against the composition-product is
   `∫ z, f z ∂((κ ⊗ₖ η) a) = ∫ x, ∫ y, f (x, y) ∂(η (a, x)) ∂(κ a)`.
-
 * `ProbabilityTheory.integral_comp`: the integral against the composition is
   `∫⁻ z, f z ∂((η ∘ₖ κ) a) = ∫⁻ x, ∫⁻ y, f y ∂(η x) ∂(κ a)`.
 
