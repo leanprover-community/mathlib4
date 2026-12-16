@@ -855,6 +855,17 @@ theorem isLocalizationMap_coeIdealHom (h : S ≤ nonZeroDivisors R) :
       by simpa [mul_comm] using den_mul_self_eq_num' S P I⟩
   exists_of_eq h_eq := ⟨1, by simpa using coeIdeal_injective' h h_eq⟩
 
+variable (S P) in
+/-- If `S ≤ R⁰`, the monoid of fractional ideals of `R` with respect to `S` is the localization
+of the monoid of ideals of `R` at the principal ideals spanned by elements of `S`. -/
+def localizationMap (h : S ≤ nonZeroDivisors R) :
+    (Ideal.spanSubmonoid S).LocalizationMap (FractionalIdeal S P) :=
+  ⟨coeIdealHom S P, isLocalizationMap_coeIdealHom S P h⟩
+
+@[simp]
+theorem localizationMap_apply (h : S ≤ nonZeroDivisors R) (I : Ideal R) :
+    localizationMap S P h I = (I : FractionalIdeal S P) := rfl
+
 -- To get `HasUniqueRoots (Ideal R)` for a Dedekind domain `R`, one needs to import
 -- `Mathlib.Algebra.GroupWithZero.Torsion`.
 instance [IsLocalization (nonZeroDivisors R) P]

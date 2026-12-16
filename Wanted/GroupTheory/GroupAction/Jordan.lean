@@ -20,7 +20,7 @@ variable {G α : Type*} [Group G] [MulAction G α]
 -- `normalClosure_of_stabilizer_eq_top` in `Mathlib/GroupTheory/GroupAction/Jordan.lean`.
 proof_wanted IsPreprimitive.is_two_pretransitive'
     (hG : IsPreprimitive G α)
-    {s : Set α} {n : ℕ} (hsn : Nat.card s = n + 1) (hsn' : n + 1 < Nat.card α)
+    {s : Set α} {n : ℕ} (hsn : Nat.card s = n + 1) (hsn' : n + 2 < Nat.card α)
     (hs_trans : IsPretransitive (fixingSubgroup G s) (SubMulAction.ofFixingSubgroup G s)) :
     IsMultiplyPretransitive (Subgroup.normalClosure (fixingSubgroup G s : Set G)) α 2
 
