@@ -71,16 +71,15 @@ include p in
 lemma splits_map_artinSchreier {K : Type*} [CommRing K] [Algebra R K]
     {a : R} {x : K} (hx : aeval x (artinSchreier a) = 0) :
     ((artinSchreier a).map (algebraMap R K)).Splits := by
-  cases subsingleton_or_nontrivial K
-  · exact splits_of_subsingleton _
-  · rcases ‹ExpChar R p› with _ | hp
-    · simp [artinSchreier_def 1]
-    · have := Fact.mk hp
-      have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).mpr <| by
-        rw [← map_natCast (algebraMap R K), CharP.cast_eq_zero, map_zero]
-      rw [← eval_map_algebraMap] at hx
-      rw [map_artinSchreier p] at hx ⊢
-      exact splits_artinSchreier p hx
+  nontriviality K
+  rcases ‹ExpChar R p› with _ | hp
+  · simp [artinSchreier_def 1]
+  · have := Fact.mk hp
+    have : CharP K p := (CharP.charP_iff_prime_eq_zero hp).mpr <| by
+      rw [← map_natCast (algebraMap R K), CharP.cast_eq_zero, map_zero]
+    rw [← eval_map_algebraMap] at hx
+    rw [map_artinSchreier p] at hx ⊢
+    exact splits_artinSchreier p hx
 
 variable [hp : Fact p.Prime]
 
