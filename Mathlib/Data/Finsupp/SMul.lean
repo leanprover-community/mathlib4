@@ -10,6 +10,9 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.GroupTheory.GroupAction.Hom
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Declarations about scalar multiplication on `Finsupp`
 
@@ -19,7 +22,6 @@ This file is a `noncomputable theory` and uses classical logic throughout.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -43,10 +45,12 @@ section
 
 variable [Monoid G] [MulAction G α] [AddCommMonoid M]
 
-/-- Scalar multiplication acting on the domain.
+/--
+Scalar multiplication acting on the domain.
 
 This is not an instance as it would conflict with the action on the range.
-See the `instance_diamonds` test for examples of such conflicts. -/
+See the `instance_diamonds` test for examples of such conflicts.
+-/
 @[instance_reducible]
 def comapSMul : SMul G (α →₀ M) where smul g := mapDomain (g • ·)
 
@@ -101,7 +105,7 @@ section
 
 /-!
 Throughout this section, some `Monoid` and `Semiring` arguments are specified with `{}` instead of
-`[]`. See note [implicit instance arguments].
+`[]`. See {library_note}`implicit instance arguments`.
 -/
 
 theorem _root_.IsSMulRegular.finsupp [Zero M] [SMulZeroClass R M] {k : R}
@@ -132,7 +136,7 @@ variable {α M}
 @[simp]
 theorem support_smul_eq [Semiring R] [IsDomain R] [AddCommMonoid M] [Module R M]
     [Module.IsTorsionFree R M] {b : R} (hb : b ≠ 0) {g : α →₀ M} : (b • g).support = g.support :=
-  Finset.ext fun a => by simp [Finsupp.smul_apply, hb]
+  Finset.ext fun a => by simp [hb]
 
 section
 
@@ -142,7 +146,7 @@ variable {p : α → Prop} [DecidablePred p]
 theorem filter_smul [Zero M] [SMulZeroClass R M] {b : R} {v : α →₀ M} :
     (b • v).filter p = b • v.filter p :=
   DFunLike.coe_injective <| by
-    simp only [filter_eq_indicator, coe_smul]
+    simp only [filter_eq_indicator, FunLike.coe_smul]
     exact Set.indicator_const_smul { x | p x } b v
 
 end
@@ -195,9 +199,11 @@ instance moduleIsTorsionFree [Semiring R] [AddCommMonoid M] [Module R M] {ι : T
 section DistribMulActionSemiHom
 variable [Monoid R] [AddMonoid M] [AddMonoid N] [DistribMulAction R M] [DistribMulAction R N]
 
-/-- `Finsupp.single` as a `DistribMulActionSemiHom`.
+/--
+`Finsupp.single` as a `DistribMulActionSemiHom`.
 
-See also `Finsupp.lsingle` for the version as a linear map. -/
+See also `Finsupp.lsingle` for the version as a linear map.
+-/
 def DistribMulActionHom.single (a : α) : M →+[R] α →₀ M :=
   { singleAddHom a with
     map_smul' := fun k m => by simp }
@@ -206,7 +212,7 @@ theorem distribMulActionHom_ext {f g : (α →₀ M) →+[R] N}
     (h : ∀ (a : α) (m : M), f (single a m) = g (single a m)) : f = g :=
   DistribMulActionHom.toAddMonoidHom_injective <| addHom_ext h
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem distribMulActionHom_ext' {f g : (α →₀ M) →+[R] N}
     (h : ∀ a : α, f.comp (DistribMulActionHom.single a) = g.comp (DistribMulActionHom.single a)) :

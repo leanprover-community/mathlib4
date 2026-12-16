@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.CategoryTheory.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The forgetful functor is corepresentable
 
@@ -27,7 +30,7 @@ universe u
 open CategoryTheory Opposite
 
 /-!
-### `(ULift ℕ →+ G) ≃ G`
+## `(ULift ℕ →+ G) ≃ G`
 
 These universe-monomorphic variants of `multiplesHom`/`powersHom` are put here since they
 shouldn't be useful outside of category theory.
@@ -49,7 +52,6 @@ def MonCat.coyonedaObjIsoForget :
     coyoneda.obj (op (of (ULift.{u} (Multiplicative ℕ)))) ≅ forget MonCat.{u} :=
   NatIso.ofComponents fun M ↦
     (ConcreteCategory.homEquiv.trans (uliftPowersHom M.carrier).symm).toIso
-
 
 /-- The forgetful functor `CommMonCat.{u} ⥤ Type u` is corepresentable. -/
 def CommMonCat.coyonedaObjIsoForget :

@@ -398,7 +398,7 @@ theorem emultiplicity_le_emultiplicity_iff {c d : β} :
       next h_2 =>
         simp_all only [ENat.natCast_le_natCast, le_find_iff, lt_find_iff, Decidable.not_not, le_rfl,
           not_true_eq_false, not_false_eq_true, implies_true]
-      next h_2 => simp_all only [not_exists, Decidable.not_not, le_top]
+      next h_2 => simp only [le_top]
     next h_1 =>
       simp_all only [not_exists, Decidable.not_not, not_true_eq_false, top_le_iff,
         dite_eq_right_iff, ENat.natCast_ne_top, imp_false, not_false_eq_true, implies_true]
@@ -827,6 +827,15 @@ theorem emultiplicity_pow_self_of_prime {p : α} (hp : Prime p) (n : ℕ) :
 theorem multiplicity_pow_self_of_prime {p : α} (hp : Prime p) (n : ℕ) :
     multiplicity p (p ^ n) = n :=
   multiplicity_pow_self hp.ne_zero hp.not_isUnit n
+
+lemma multiplicity_map_eq_mul [Monoid β] {a : α} {b c : β}
+    (ha : Prime a) (hbc : FiniteMultiplicity b c)
+    (f : β →* α) (hf : ∀ x, a ∣ f x → b ∣ x) :
+    multiplicity a (f c) = multiplicity a (f b) * multiplicity b c := by
+  obtain ⟨x, hbc, hx⟩ := hbc.exists_eq_pow_mul_and_not_dvd
+  conv_lhs => rw [hbc]
+  simp [multiplicity, emultiplicity_mul ha, emultiplicity_pow ha,
+    emultiplicity_eq_zero.mpr (mt (hf x) hx), mul_comm]
 
 end CancelCommMonoidWithZero
 

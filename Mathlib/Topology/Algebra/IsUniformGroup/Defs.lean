@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Group.Neighborhood
 public import Mathlib.Topology.UniformSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform structure on topological groups
 
@@ -645,7 +648,6 @@ theorem uniformity_eq_comap_nhds_one' : 𝓤 G = comap (fun p : G × G => p.2 * 
   rfl
 
 end IsTopologicalGroup
-
 
 section IsTopologicalGroup
 

@@ -10,8 +10,12 @@ public import Mathlib.GroupTheory.Perm.Sign
 
 import Mathlib.Algebra.Module.End
 import Mathlib.GroupTheory.Perm.Option
+import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.RowCol
 import Mathlib.Tactic.Abel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Nonsingular inverses over semirings
@@ -140,10 +144,12 @@ lemma IsDetpBalanced.smul (h : A.IsDetpBalanced a b) (c : R) :
     ← mul_add, h.mul_add_mul_eq]
 
 variable (A) in
-/-- A square matrix `A` over a commutative semiring `R` is called nonsingular if it is
+/--
+A square matrix `A` over a commutative semiring `R` is called nonsingular if it is
 only determinant balanced with respect to equal elements.
 
-See also See also `Matrix.Nondegenerate`. -/
+See also See also `Matrix.Nondegenerate`.
+-/
 def Nonsingular : Prop := ∀ a b : R, A.IsDetpBalanced a b → a = b
 
 lemma Nonsingular.eq_of_IsDetpBalanced (hA : A.Nonsingular) (hAd : A.IsDetpBalanced a b) :
@@ -358,8 +364,8 @@ theorem isAddUnit_detp_smul_mul_adjp {d : n → R} (hAB : A * B = diagonal d) :
   rw [← hσ.1, ← hτ, ← sign_inv] at h
   replace h := ne_of_apply_ne sign h
   rw [ne_eq, eq_comm, eq_inv_iff_mul_eq_one] at h
-  obtain ⟨l, hl1, hl2⟩ := exists_mem_ne (one_lt_card_support_of_ne_one h) (τ⁻¹ j)
-  rw [mem_support, ne_comm] at hl1
+  obtain ⟨l, hl1, hl2⟩ := exists_mem_ne (one_lt_card_supportFinset_of_ne_one h) (τ⁻¹ j)
+  rw [mem_supportFinset_iff, ne_comm] at hl1
   rw [ne_eq, ← mem_singleton, ← mem_compl] at hl2
   rw [← prod_mul_prod_compl {τ⁻¹ j}, mul_mul_mul_comm, mul_comm, ← smul_eq_mul]
   apply IsAddUnit.smul_right

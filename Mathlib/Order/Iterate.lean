@@ -29,7 +29,7 @@ namespace Monotone
 variable {α : Type*} [Preorder α] {f : α → α} {x y : ℕ → α}
 
 /-!
-### Comparison of two sequences
+## Comparison of two sequences
 
 If $f$ is a monotone function, then $∀ k, x_{k+1} ≤ f(x_k)$ implies that $x_k$ grows slower than
 $f^k(x_0)$, and similarly for the reversed inequalities. If $x_k$ and $y_k$ are two sequences such
@@ -39,7 +39,6 @@ $x_n ≤ y_n$, see `Monotone.seq_le_seq`.
 If some of the inequalities in this lemma are strict, then we have $x_n < y_n$. The rest of the
 lemmas in this section formalize this fact for different inequalities made strict.
 -/
-
 
 @[to_dual self (reorder := x y, hx hy)]
 theorem seq_le_seq (hf : Monotone f) (n : ℕ) (h₀ : x 0 ≤ y 0) (hx : ∀ k < n, x (k + 1) ≤ f (x k))
@@ -77,7 +76,7 @@ theorem seq_lt_seq_of_le_of_lt (hf : Monotone f) (n : ℕ) (h₀ : x 0 < y 0)
   hf.dual.seq_lt_seq_of_lt_of_le n h₀ hy hx
 
 /-!
-### Iterates of two functions
+## Iterates of two functions
 
 In this section we compare the iterates of a monotone function `f : α → α` to iterates of any
 function `g : β → β`. If `h : β → α` satisfies `h ∘ g ≤ f ∘ h`, then `h (g^[n] x)` grows slower
@@ -85,7 +84,6 @@ than `f^[n] (h x)`, and similarly for the reversed inequality.
 
 Then we specialize these two lemmas to the case `β = α`, `h = id`.
 -/
-
 
 variable {β : Type*} {g : β → β} {h : β → α}
 
@@ -105,12 +103,11 @@ theorem iterate_le_of_le {g : α → α} (hf : Monotone f) (h : f ≤ g) (n : �
 end Monotone
 
 /-!
-### Comparison of iterations and the identity function
+## Comparison of iterations and the identity function
 
 If $f(x) ≤ x$ for all $x$ (we express this as `f ≤ id` in the code), then the same is true for
 any iterate of $f$, and similarly for the reversed inequality.
 -/
-
 
 namespace Function
 
@@ -135,13 +132,12 @@ theorem antitone_iterate_of_le_id (h : f ≤ id) : Antitone fun m => f^[m] := fu
 end Preorder
 
 /-!
-### Iterates of commuting functions
+## Iterates of commuting functions
 
 If `f` and `g` are monotone and commute, then `f x ≤ g x` implies `f^[n] x ≤ g^[n] x`, see
 `Function.Commute.iterate_le_of_map_le`. We also prove two strict inequality versions of this lemma,
 as well as `iff` versions.
 -/
-
 
 namespace Commute
 
