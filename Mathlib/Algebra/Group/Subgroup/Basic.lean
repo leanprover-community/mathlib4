@@ -1073,7 +1073,7 @@ theorem comap_normalClosure (s : Set N) (f : G ≃* N) :
 
 lemma Normal.of_map_injective {G H : Type*} [Group G] [Group H] {φ : G →* H}
     (hφ : Function.Injective φ) {L : Subgroup G} [(L.map φ).Normal] : L.Normal :=
-  L.comap_map_eq_self_of_injective hφ ▸ .comap φ
+  L.comap_map_eq_self_of_injective hφ ▸ comap φ
 
 theorem Normal.of_map_subtype {K : Subgroup G} {L : Subgroup K}
     [(Subgroup.map K.subtype L).Normal] : L.Normal :=
