@@ -916,16 +916,16 @@ theorem chain_reverse_iff [Std.Symm r] :
   match l with
   | [] => trivial
   | a :: as =>
-  match hb : as.reverse with
-  | [] => simp_all
-  | b :: bs =>
-  rw [reverse_cons, hb]
-  rw [← reverse_inj, List.reverse_reverse, reverse_cons] at hb
-  rw [hb]
-  simp only [Cycle.chain_coe_cons, append_assoc, cons_append, nil_append,
-    isChain_cons_append_cons_cons, List.IsChain.singleton, and_true]
-  nth_rw 1 [← Std.Symm.swap_eq (r := r), ← isChain_reverse]
-  simp [comm]
+    match hb : as.reverse with
+    | [] => simp_all
+    | b :: bs =>
+      rw [reverse_cons, hb]
+      rw [← reverse_inj, List.reverse_reverse, reverse_cons] at hb
+      rw [hb]
+      simp only [Cycle.chain_coe_cons, append_assoc, cons_append, nil_append,
+        isChain_cons_append_cons_cons, List.IsChain.singleton, and_true]
+      nth_rw 1 [← Std.Symm.swap_eq (r := r), ← isChain_reverse]
+      simp [comm]
 
 end Cycle
 
