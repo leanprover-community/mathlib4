@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed sets
 
@@ -51,7 +54,7 @@ instance : CanLift (Set α) (Closeds α) (↑) IsClosed where
 theorem isClosed (s : Closeds α) : IsClosed (s : Set α) :=
   s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Closeds α) : Set α := s
 
 initialize_simps_projections Closeds (carrier → coe, as_prefix coe)
@@ -322,7 +325,7 @@ lemma isOpen (s : Clopens α) : IsOpen (s : Set α) := s.isClopen.isOpen
 
 lemma isClosed (s : Clopens α) : IsClosed (s : Set α) := s.isClopen.isClosed
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Clopens α) : Set α := s
 
 initialize_simps_projections Clopens (carrier → coe, as_prefix coe)
@@ -410,7 +413,7 @@ theorem isIrreducible (s : IrreducibleCloseds α) : IsIrreducible (s : Set α) :
 
 theorem isClosed (s : IrreducibleCloseds α) : IsClosed (s : Set α) := s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : IrreducibleCloseds α) : Set α := s
 
 initialize_simps_projections IrreducibleCloseds (carrier → coe, as_prefix coe)
