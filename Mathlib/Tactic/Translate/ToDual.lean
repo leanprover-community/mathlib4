@@ -11,7 +11,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# The `@[to_dual]` attribute.
+# The `@[to_dual]` attribute
 
 The `@[to_dual]` attribute is used to translate declarations to their dual equivalent.
 See the docstrings of `to_dual` and `to_additive` for more information.

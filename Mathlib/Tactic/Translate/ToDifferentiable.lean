@@ -11,7 +11,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# The `@[to_differentiable]` attribute.
+# The `@[to_differentiable]` attribute
 
 The `@[to_differentiable]` attribute is used to translate declarations about continuous
 differentiability to counterparts about mere differentiability.
@@ -26,7 +26,7 @@ public meta section
 namespace Mathlib.Tactic.ToDifferentiable
 open Lean Elab Translate
 
-/-- The attribute `to_differentiable` can be used to automatically transport thoerems
+/-- The attribute `to_differentiable` can be used to automatically transport theorems
 about continuous differentiability to counterparts about mere differentiability.
 
 TODO: this is just copy-pasted and needs updating!
@@ -170,7 +170,7 @@ initialize
       that the operations on this type should be translated."
     add name _ _ := translations.add name { translation := name, relevantArg := .noArg} }
   registerBuiltinAttribute {
-    name := `to_diddferentiable_dont_translate
+    name := `to_differentiable_dont_translate
     descr := "Auxiliary attribute for `to_differentiable` stating \
       that the operations on this type should not be translated."
     add name _ _ := dontTranslateAttr.add name () }

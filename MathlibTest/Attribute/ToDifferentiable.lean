@@ -64,7 +64,7 @@ attribute [to_differentiable existing (omit := 3 4) Bar] Foo
 -- Specifying an attribute multiple times again is just fine, nothing happens.
 attribute [to_differentiable existing (omit := 3 4 4 3 3 4) Bar] Foo
 
--- The to_additive machinery checks that the new declaration really has the same type:
+-- The `to_differentiable` machinery checks that the new declaration really has the same type:
 -- if there is a mismatch, there is a warning.
 /--
 error: `to_differentiable` validation failed: expected

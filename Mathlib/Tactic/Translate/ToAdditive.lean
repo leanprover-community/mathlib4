@@ -12,7 +12,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# The `@[to_additive]` attribute.
+# The `@[to_additive]` attribute
 
 The `@[to_additive]` attribute is used to translate multiplicative declarations to their
 additive equivalent. See the docstrings of `to_additive` for more information.

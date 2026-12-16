@@ -20,7 +20,7 @@ public import Mathlib.Tactic.Translate.Attributes
 public import Mathlib.Tactic.Translate.Expr
 
 /-!
-# The translation attribute.
+# The translation attribute
 
 Implementation of the translation attribute. This is used for `@[to_additive]` and `@[to_dual]`.
 See the docstring of `to_additive` for more information.
