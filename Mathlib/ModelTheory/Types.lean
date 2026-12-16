@@ -7,6 +7,9 @@ module
 
 public import Mathlib.ModelTheory.Satisfiability
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Type Spaces
 
@@ -15,32 +18,30 @@ This file defines the space of complete types over a first-order theory.
 
 ## Main Definitions
 
-- `FirstOrder.Language.Theory.CompleteType`:
+* `FirstOrder.Language.Theory.CompleteType`:
   `T.CompleteType α` consists of complete types over the theory `T` with variables `α`.
-- `FirstOrder.Language.Theory.typeOf` is the type of a given tuple.
-- `FirstOrder.Language.Theory.realizedTypes`: `T.realizedTypes M α` is the set of
+* `FirstOrder.Language.Theory.typeOf` is the type of a given tuple.
+* `FirstOrder.Language.Theory.realizedTypes`: `T.realizedTypes M α` is the set of
   types in `T.CompleteType α` that are realized in `M` - that is, the type of some tuple in `M`.
 
 ## Main Results
 
-- `FirstOrder.Language.Theory.CompleteType.nonempty_iff`:
+* `FirstOrder.Language.Theory.CompleteType.nonempty_iff`:
   The space `T.CompleteType α` is nonempty exactly when `T` is satisfiable.
-- `FirstOrder.Language.Theory.CompleteType.exists_modelType_is_realized_in`: Every type is realized
+* `FirstOrder.Language.Theory.CompleteType.exists_modelType_is_realized_in`: Every type is realized
   in some model.
 
-## Implementation Notes
+## Implementation notes
 
-- Complete types are implemented as maximal consistent theories in an expanded language.
+* Complete types are implemented as maximal consistent theories in an expanded language.
   More frequently they are described as maximal consistent sets of formulas, but this is equivalent.
 
 ## TODO
 
-- Connect `T.CompleteType α` to sets of formulas `L.Formula α`.
+* Connect `T.CompleteType α` to sets of formulas `L.Formula α`.
 -/
 
 @[expose] public section
-
-
 
 universe u v w w'
 
@@ -158,7 +159,7 @@ theorem setOfPred_subset_eq_univ_iff (S : L[[α]].Theory) :
 
 theorem nonempty_iff : Nonempty (T.CompleteType α) ↔ T.IsSatisfiable := by
   rw [← isSatisfiable_onTheory_iff (lhomWithConstants_injective L α)]
-  rw [nonempty_iff_univ_nonempty, nonempty_iff_ne_empty, Ne, not_iff_comm,
+  rw [nonempty_iff_univ_nonempty, ← ne_empty_iff_nonempty, Ne, not_iff_comm,
     ← union_empty ((L.lhomWithConstants α).onTheory T), ← setOfPred_subset_eq_empty_iff]
   simp
 
@@ -222,8 +223,8 @@ lemma typesWith_eq_univ_of_mem_onTheory_lhomWithConstants {φ}
 lemma typesWith_top : T.typesWith (α := α) ⊤ = Set.univ :=
   univ_subset_iff.mp fun p _ ↦ p.isMaximal.mem_of_models (φ := ⊤) (fun _ _ _ a ↦ a)
 
-lemma typesWith_not (φ : L[[α]].Sentence) : T.typesWith ∼φ = (T.typesWith φ)ᶜ := by
-  exact Eq.symm compl_setOfPred_mem
+lemma typesWith_not (φ : L[[α]].Sentence) : T.typesWith ∼φ = (T.typesWith φ)ᶜ :=
+  Eq.symm compl_setOfPred_mem
 
 end CompleteType
 

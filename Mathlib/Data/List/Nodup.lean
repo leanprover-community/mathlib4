@@ -54,7 +54,6 @@ theorem Nodup.notMem (h : (a :: l).Nodup) : a ∉ l :=
 theorem not_nodup_cons_of_mem : a ∈ l → ¬Nodup (a :: l) :=
   imp_not_comm.1 Nodup.notMem
 
-
 theorem not_nodup_pair (a : α) : ¬Nodup [a, a] :=
   not_nodup_cons_of_mem <| mem_singleton_self _
 
@@ -73,7 +72,7 @@ theorem nodup_mergeSort {l : List α} {le : α → α → Bool} : (l.mergeSort l
 protected alias ⟨_, Nodup.mergeSort⟩ := nodup_mergeSort
 
 theorem nodup_iff_injective_getElem {l : List α} :
-    Nodup l ↔ Function.Injective (fun i : Fin l.length => l[i.1]) :=
+    Nodup l ↔ Function.Injective (fun i : Fin l.length => l[i.val]) :=
   pairwise_iff_getElem.trans
     ⟨fun h i j hg => by
       obtain ⟨i, hi⟩ := i; obtain ⟨j, hj⟩ := j
@@ -255,7 +254,7 @@ lemma nodup_tail_reverse (l : List α) (h : l[0]? = l.getLast?) :
   | cons a l ih =>
     by_cases hl : l = []
     · simp_all
-    · simp_all only [List.tail_reverse, List.nodup_reverse,
+    · simp only [List.tail_reverse, List.nodup_reverse,
         List.dropLast_cons_of_ne_nil hl, List.tail_cons]
       simp only [length_cons, Nat.zero_lt_succ, getElem?_eq_getElem,
         Nat.add_one_sub_one, Nat.lt_add_one, Option.some.injEq, List.getElem_cons,

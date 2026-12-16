@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Monotone.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Galois connections, insertions and coinsertions
 
@@ -111,7 +114,7 @@ theorem u_unique {l' : α → β} {u' : β → α} (gc' : GaloisConnection l' u'
     {b : β} : u b = u' b :=
   le_antisymm (gc'.le_u <| hl (u b) ▸ gc.l_u_le _) (gc.le_u <| (hl (u' b)).symm ▸ gc'.l_u_le _)
 
-/-- If there exists a `b` such that `a = u a`, then `b = l a` is one such element. -/
+/-- If there exists a `b` such that `a = u b`, then `b = l a` is one such element. -/
 @[to_dual /-- If there exists an `b` such that `a = l b`, then `b = u a` is one such element. -/]
 theorem exists_eq_u (a : α) : (∃ b : β, a = u b) ↔ a = u (l a) :=
   ⟨fun ⟨_, hS⟩ => hS.symm ▸ (gc.u_l_u_eq_u _).symm, fun HI => ⟨_, HI⟩⟩
@@ -296,7 +299,7 @@ end GaloisInsertion
 `α` and `β`. -/]
 def GaloisCoinsertion.dual [Preorder α] [Preorder β] {l : α → β} {u : β → α} :
     GaloisCoinsertion l u → GaloisInsertion (toDual ∘ u ∘ ofDual) (toDual ∘ l ∘ ofDual) :=
-  fun x => ⟨x.1, x.2.dual, x.3, x.4⟩
+  fun x => ⟨x.choice, x.gc.dual, x.u_l_le, x.choice_eq⟩
 
 /-- Make a `GaloisInsertion` between `α` and `β` from a `GaloisCoinsertion` between `αᵒᵈ` and
 `βᵒᵈ`. -/
@@ -304,4 +307,4 @@ def GaloisCoinsertion.dual [Preorder α] [Preorder β] {l : α → β} {u : β �
 and `βᵒᵈ`. -/]
 def GaloisCoinsertion.ofDual [Preorder α] [Preorder β] {l : αᵒᵈ → βᵒᵈ} {u : βᵒᵈ → αᵒᵈ} :
     GaloisCoinsertion l u → GaloisInsertion (ofDual ∘ u ∘ toDual) (ofDual ∘ l ∘ toDual) :=
-  fun x => ⟨x.1, x.2.dual, x.3, x.4⟩
+  fun x => ⟨x.choice, x.gc.dual, x.u_l_le, x.choice_eq⟩

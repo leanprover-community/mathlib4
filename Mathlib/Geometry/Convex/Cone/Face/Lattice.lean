@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Face.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The face lattice of a pointed cone
 
@@ -35,7 +38,7 @@ variable {R M N : Type*}
 
 section Semiring
 
-variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommGroup M] [Module R M]
+variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommMonoid M] [Module R M]
 
 /-- The face lattice of a pointed cone `C`. -/
 structure Face (C : PointedCone R M) extends PointedCone R M where
@@ -85,7 +88,7 @@ instance : Min (Face C) where
 
 instance : InfSet (Face C) where
   sInf S :=
-    { toSubmodule := C ⊓ sInf {s.1 | s ∈ S}
+    { toSubmodule := C ⊓ sInf {(s.toSubmodule) | s ∈ S}
       isFaceOf := IsFaceOf.sInf _ (fun F Fs ↦ by obtain ⟨F, Fss, rfl⟩ := Fs; exact F.isFaceOf) }
 
 instance : SemilatticeInf (Face C) where

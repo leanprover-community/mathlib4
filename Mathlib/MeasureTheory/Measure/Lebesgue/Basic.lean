@@ -5,12 +5,15 @@ Authors: Johannes Hölzl, Sébastien Gouëzel, Yury Kudryashov
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Diagonal
 public import Mathlib.MeasureTheory.Integral.Marginal
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 public import Mathlib.MeasureTheory.Measure.Stieltjes
 
+import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.MeasureTheory.Group.LIntegral
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lebesgue measure on the real line and on `ℝⁿ`
@@ -30,7 +33,6 @@ additive Haar measure on a finite-dimensional real vector space.
 
 @[expose] public section
 
-
 assert_not_exists MeasureTheory.integral
 
 noncomputable section
@@ -42,9 +44,8 @@ open ENNReal (ofReal)
 open scoped ENNReal NNReal Topology
 
 /-!
-### Definition of the Lebesgue measure and lengths of intervals
+## Definition of the Lebesgue measure and lengths of intervals
 -/
-
 
 namespace Real
 
@@ -61,7 +62,7 @@ theorem volume_eq_stieltjes_id : (volume : Measure ℝ) = StieltjesFunction.id.m
             sub_sub_sub_cancel_right, StieltjesFunction.measure_Ioo, StieltjesFunction.id_leftLim,
             StieltjesFunction.id_apply, id, preimage_const_add_Ioo]⟩
   have A : StieltjesFunction.id.measure (stdOrthonormalBasis ℝ ℝ).toBasis.parallelepiped = 1 := by
-    change StieltjesFunction.id.measure (parallelepiped (stdOrthonormalBasis ℝ ℝ)) = 1
+    change StieltjesFunction.id.measure (parallelepiped ℝ (stdOrthonormalBasis ℝ ℝ)) = 1
     rcases parallelepiped_orthonormalBasis_one_dim (stdOrthonormalBasis ℝ ℝ) with (H | H) <;>
       simp only [H, StieltjesFunction.measure_Icc, StieltjesFunction.id_apply, id, tsub_zero,
         StieltjesFunction.id_leftLim, sub_neg_eq_add, zero_add, ENNReal.ofReal_one]
@@ -229,9 +230,8 @@ theorem _root_.Filter.Eventually.volume_pos_of_nhds_real {p : ℝ → Prop} {a :
   simpa [-mem_Ioo] using hx.1.trans hx.2
 
 /-!
-### Volume of a box in `ℝⁿ`
+## Volume of a box in `ℝⁿ`
 -/
-
 
 theorem volume_Icc_pi {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
   rw [← pi_univ_Icc, volume_pi_pi]
@@ -300,9 +300,8 @@ theorem volume_pi_le_diam_pow (s : Set (ι → ℝ)) : volume s ≤ ediam s ^ Fi
       simp only [ENNReal.coe_one, one_mul, Finset.prod_const, Fintype.card]
 
 /-!
-### Images of the Lebesgue measure under multiplication in ℝ
+## Images of the Lebesgue measure under multiplication in ℝ
 -/
-
 
 theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
     ENNReal.ofReal |a| • Measure.map (a * ·) volume = volume := by
@@ -347,9 +346,8 @@ theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
     _ = ENNReal.ofReal (abs a⁻¹) * volume s := by rw [map_volume_mul_right h]; rfl
 
 /-!
-### Images of the Lebesgue measure under translation/linear maps in ℝⁿ
+## Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 -/
-
 
 open Matrix
 
@@ -357,18 +355,17 @@ open Matrix
 `Real.map_matrix_volume_pi_eq_smul_volume_pi`, that one should use instead (and whose proof
 uses this particular case). -/
 theorem smul_map_diagonal_volume_pi [DecidableEq ι] {D : ι → ℝ} (h : det (diagonal D) ≠ 0) :
-    ENNReal.ofReal (abs (det (diagonal D))) • Measure.map (toLin' (diagonal D)) volume =
+    ENNReal.ofReal (abs (det (diagonal D))) • Measure.map (diagonal D).mulVecLin volume =
       volume := by
   refine (Measure.pi_eq fun s hs => ?_).symm
   simp only [det_diagonal, _root_.smul_apply, smul_eq_mul]
   rw [Measure.map_apply _ (MeasurableSet.univ_pi hs)]
   swap; · exact Continuous.measurable (LinearMap.continuous_on_pi _)
-  have :
-    (Matrix.toLin' (diagonal D) ⁻¹' Set.pi Set.univ fun i : ι => s i) =
+  have : ((diagonal D).mulVecLin ⁻¹' Set.pi Set.univ fun i : ι => s i) =
       Set.pi Set.univ fun i : ι => (D i * ·) ⁻¹' s i := by
     ext f
     simp only [LinearMap.coe_proj, smul_eq_mul, LinearMap.smul_apply, mem_univ_pi,
-      mem_preimage, LinearMap.pi_apply, diagonal_toLin']
+      mem_preimage, LinearMap.pi_apply, mulVecLin_diagonal]
   have B : ∀ i, ofReal (abs (D i)) * volume ((D i * ·) ⁻¹' s i) = volume (s i) := by
     intro i
     have A : D i ≠ 0 := by
@@ -382,12 +379,11 @@ theorem smul_map_diagonal_volume_pi [DecidableEq ι] {D : ι → ℝ} (h : det (
 
 /-- A transvection preserves Lebesgue measure. -/
 theorem volume_preserving_transvectionStruct [DecidableEq ι] (t : TransvectionStruct ι ℝ) :
-    MeasurePreserving (toLin' t.toMatrix) := by
+    MeasurePreserving t.toMatrix.mulVecLin := by
   /- We use `lmarginal` to conveniently use Fubini's theorem.
     Along the coordinate where there is a shearing, it acts like a
     translation, and therefore preserves Lebesgue. -/
-  have ht : Measurable (toLin' t.toMatrix) :=
-    (toLin' t.toMatrix).continuous_of_finiteDimensional.measurable
+  have ht : Measurable t.toMatrix.mulVecLin := by fun_prop
   refine ⟨ht, ?_⟩
   refine (pi_eq fun s hs ↦ ?_).symm
   have h2s : MeasurableSet (univ.pi s) := .pi countable_univ fun i _ ↦ hs i
@@ -404,7 +400,7 @@ theorem volume_preserving_transvectionStruct [DecidableEq ι] (t : TransvectionS
 /-- Any invertible matrix rescales Lebesgue measure through the absolute value of its
 determinant. -/
 theorem map_matrix_volume_pi_eq_smul_volume_pi [DecidableEq ι] {M : Matrix ι ι ℝ} (hM : det M ≠ 0) :
-    Measure.map (toLin' M) volume = ENNReal.ofReal (abs (det M)⁻¹) • volume := by
+    Measure.map M.mulVecLin volume = ENNReal.ofReal (abs (det M)⁻¹) • volume := by
   -- This follows from the cases we have already proved, of diagonal matrices and transvections,
   -- as these matrices generate all invertible matrices.
   apply diagonal_transvection_induction_of_det_ne_zero _ M hM
@@ -416,7 +412,7 @@ theorem map_matrix_volume_pi_eq_smul_volume_pi [DecidableEq ι] {M : Matrix ι �
     simp_rw [Matrix.TransvectionStruct.det, _root_.inv_one, abs_one, ENNReal.ofReal_one, one_smul,
       (volume_preserving_transvectionStruct _).map_eq]
   · intro A B _ _ IHA IHB
-    rw [toLin'_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map, IHB, Measure.map_smul, IHA,
+    rw [mulVecLin_mul, det_mul, LinearMap.coe_comp, ← Measure.map_map, IHB, Measure.map_smul, IHA,
       smul_smul, ← ENNReal.ofReal_mul (abs_nonneg _), ← abs_mul, mul_comm, mul_inv]
     · apply Continuous.aemeasurable
       apply LinearMap.continuous_on_pi
@@ -434,7 +430,7 @@ theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℝ) →ₗ[ℝ] 
     -- this is deduced from the matrix case
     let M := LinearMap.toMatrix' f
     have A : LinearMap.det f = det M := by simp only [M, LinearMap.det_toMatrix']
-    have B : f = toLin' M := by simp only [M, toLin'_toMatrix']
+    have B : f = M.mulVecLin := by simp only [M, f.mulVecLin_toMatrix']
     rw [A, B]
     apply map_matrix_volume_pi_eq_smul_volume_pi
     rwa [A] at hf

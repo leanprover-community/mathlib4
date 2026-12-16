@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.Conductor
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.IsAdjoinRoot
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Kummer-Dedekind theorem
 
 This file proves the Kummer-Dedekind theorem on the splitting of prime ideals in an extension of
 the ring of integers. This states the following: assume we are given
-  - A prime ideal `I` of Dedekind domain `R`
-  - An `R`-algebra `S` that is a Dedekind Domain
-  - An `α : S` that is integral over `R` with minimal polynomial `f`
+  * A prime ideal `I` of Dedekind domain `R`
+  * An `R`-algebra `S` that is a Dedekind Domain
+  * An `α : S` that is integral over `R` with minimal polynomial `f`
 
 If the conductor `𝓒` of `x` is such that `𝓒 ∩ R` is coprime to `I` then the prime
 factorisations of `I * S` and `f mod I` have the same shape, i.e. they have the same number of
@@ -49,7 +52,7 @@ with a formula).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
@@ -57,7 +60,6 @@ kummer, dedekind, kummer dedekind, dedekind-kummer, dedekind kummer
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} {S : Type*} [CommRing R] [CommRing S] [Algebra R S] {x : S} {I : Ideal R}
 

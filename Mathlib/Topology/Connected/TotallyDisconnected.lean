@@ -5,14 +5,19 @@ Authors: Kenny Lau, Patrick Massot, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Logic.Function.Const
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.InductiveDimension.Classes
+
+import Mathlib.Logic.Function.Const
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Totally disconnected and totally separated topological spaces
 
 ## Main definitions
+
 We define the following properties for sets in a topological space:
 
 * `IsTotallyDisconnected`: all of its connected components are singletons.
@@ -45,7 +50,7 @@ theorem isTotallyDisconnected_singleton {x} : IsTotallyDisconnected ({x} : Set �
   subsingleton_singleton.anti ht
 
 /-- A space is totally disconnected if all of its connected components are singletons. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000047]
 class TotallyDisconnectedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally disconnected space is totally disconnected. -/
   isTotallyDisconnected_univ : IsTotallyDisconnected (univ : Set α)
@@ -96,7 +101,7 @@ theorem totallyDisconnectedSpace_iff_connectedComponent_subsingleton :
     TotallyDisconnectedSpace α ↔ ∀ x : α, (connectedComponent x).Subsingleton := by
   constructor
   · intro h x
-    apply h.1
+    apply h.isTotallyDisconnected_univ
     · exact subset_univ _
     exact isPreconnected_connectedComponent
   intro h; constructor
@@ -212,7 +217,8 @@ alias IsTotallySeparated.isTotallyDisconnected := isTotallyDisconnected_of_isTot
 
 /-- A space is totally separated if any two points can be separated by two disjoint open sets
 covering the whole space. -/
-@[mk_iff] class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
+@[mk_iff, pibase topology P000048]
+class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally separated space is totally separated. -/
   isTotallySeparated_univ : IsTotallySeparated (univ : Set α)
 
@@ -241,7 +247,6 @@ theorem exists_isClopen_of_totally_separated {α : Type*} [TopologicalSpace α]
   totallySeparatedSpace_iff_exists_isClopen.mp ‹_›
 
 end TotallySeparated
-
 
 variable [TopologicalSpace β] [TotallyDisconnectedSpace β] {f : α → β}
 

@@ -40,6 +40,7 @@ where `Prod.mk x : X → X × X := (fun y ↦ (x, y))` is the partial evaluation
 constructor.
 
 The dictionary with metric spaces includes:
+
 * an upper bound for `dist x y` translates into `(x, y) ∈ V` for some `V ∈ 𝓤 X`
 * a ball `ball x r` roughly corresponds to `SetRel.ball V x := {y | (y, x) ∈ V}`
   for some `V ∈ 𝓤 X`, but the later is more general (it includes in
@@ -60,6 +61,7 @@ Note that this discussion does not depend on any axiom imposed on the uniformity
 it is simply captured by the definition of composition.
 
 The uniform space axioms ask the filter `𝓤 X` to satisfy the following:
+
 * every `V ∈ 𝓤 X` contains the diagonal `idRel = { p | p.1 = p.2 }`. This abstracts the fact
   that `dist x x ≤ r` for every non-negative radius `r` in the metric space case and also that
   `x - x` belongs to every neighborhood of zero in the topological group case.
@@ -100,8 +102,8 @@ below.
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* [N. Bourbaki, _General Topology_][bourbaki1966]
+* [I. M. James, _Topologies and Uniformities_][james1999]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -310,11 +312,16 @@ theorem lift'_comp_uniformity : ((𝓤 α).lift' fun s : SetRel α α => s ○ s
   comp_le_uniformity.antisymm <| le_lift'.2 fun _s hs ↦ mem_of_superset hs <|
     have := isRefl_of_mem_uniformity hs; SetRel.left_subset_comp
 
+protected theorem Filter.HasBasis.comp_uniformity {ι : Sort*} {p : ι → Prop}
+    {s : ι → SetRel α α} (hs : (𝓤 α).HasBasis p s) : (𝓤 α).HasBasis p (fun i ↦ s i ○ s i) := by
+  rw [← lift'_comp_uniformity]
+  exact hs.lift' <| monotone_id.relComp monotone_id
+
 theorem tendsto_swap_uniformity : Tendsto (@Prod.swap α α) (𝓤 α) (𝓤 α) :=
   symm_le_uniformity
 
 theorem comp_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) : ∃ t ∈ 𝓤 α, t ○ t ⊆ s :=
-  (mem_lift'_sets <| monotone_id.relComp monotone_id).mp <| comp_le_uniformity hs
+  (𝓤 α).basis_sets.comp_uniformity.mem_iff.mp hs
 
 /-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is transitive. -/
 theorem Filter.Tendsto.uniformity_trans {l : Filter β} {f₁ f₂ f₃ : β → α}
@@ -431,8 +438,6 @@ used for `V ∈ 𝓤 β`, but this is not needed for the definition. Recovers th
 notions of metric space ball when `V = {p | dist p.1 p.2 < r }`. -/
 @[deprecated SetRel.ball +typeChanged (since := "2026-09-01")]
 def ball (x : β) (V : Set (β × β)) : Set β := SetRel.ball (SetRel.inv V) x
-
-open UniformSpace (ball)
 
 @[deprecated SetRel.refl +typeChanged (since := "2026-09-01")]
 lemma mem_ball_self (x : α) {V : SetRel α α} : V ∈ 𝓤 α → x ∈ ball x V := refl_mem_uniformity
@@ -658,7 +663,7 @@ theorem Filter.HasBasis.biInter_biUnion_ball {p : ι → Prop} {U : ι → SetRe
 
 variable [UniformSpace β]
 
-/-- A function `f : α → β` is *uniformly continuous* if `(f x, f y)` tends to the diagonal
+/-- A function `f : α → β` is _uniformly continuous_ if `(f x, f y)` tends to the diagonal
 as `(x, y)` tends to the diagonal. In other words, if `x` is sufficiently close to `y`, then
 `f x` is close to `f y` no matter where `x` and `y` are located in `α`. -/
 @[fun_prop]
@@ -668,7 +673,7 @@ def UniformContinuous (f : α → β) :=
 /-- Notation for uniform continuity with respect to non-standard `UniformSpace` instances. -/
 scoped[Uniformity] notation "UniformContinuous[" u₁ ", " u₂ "]" => @UniformContinuous _ _ u₁ u₂
 
-/-- A function `f : α → β` is *uniformly continuous* on `s : Set α` if `(f x, f y)` tends to
+/-- A function `f : α → β` is _uniformly continuous_ on `s : Set α` if `(f x, f y)` tends to
 the diagonal as `(x, y)` tends to the diagonal while remaining in `s ×ˢ s`.
 In other words, if `x` is sufficiently close to `y`, then `f x` is close to
 `f y` no matter where `x` and `y` are located in `s`. -/
@@ -729,7 +734,7 @@ theorem Filter.HasBasis.uniformContinuousOn_iff {ι'} {p : ι → Prop}
   ((ha.inf_principal (S ×ˢ S)).tendsto_iff hb).trans <| by
     simp_rw [Prod.forall, Set.inter_comm (s _), forall_mem_comm, mem_inter_iff, mem_prod, and_imp]
 
-/-- A map `f : α → β` between uniform spaces is called *uniform inducing* if the uniformity filter
+/-- A map `f : α → β` between uniform spaces is called _uniform inducing_ if the uniformity filter
 on `α` is the pullback of the uniformity filter on `β` under `Prod.map f f`. If `α` is a separated
 space, then this implies that `f` is injective, hence it is a `IsUniformEmbedding`. -/
 @[mk_iff, fun_prop]
@@ -738,7 +743,7 @@ structure IsUniformInducing (f : α → β) : Prop where
   under `Prod.map f f`. -/
   comap_uniformity : comap (fun x : α × α ↦ (f x.1, f x.2)) (𝓤 β) = 𝓤 α
 
-/-- A map `f : α → β` between uniform spaces is a *uniform embedding* if it is uniform inducing and
+/-- A map `f : α → β` between uniform spaces is a _uniform embedding_ if it is uniform inducing and
 injective. If `α` is a separated space, then the latter assumption follows from the former. -/
 @[mk_iff, fun_prop]
 structure IsUniformEmbedding (f : α → β) : Prop extends IsUniformInducing f where

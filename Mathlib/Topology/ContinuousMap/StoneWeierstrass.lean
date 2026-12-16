@@ -15,6 +15,9 @@ public import Mathlib.Topology.ContinuousMap.Weierstrass
 import Mathlib.Algebra.Order.Module.Basic
 import Mathlib.Topology.Algebra.Star.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Stone-Weierstrass theorem
 
@@ -42,7 +45,7 @@ We then prove the complex version for star subalgebras `A`, by separately approx
 the real and imaginary parts using the real subalgebra of real-valued functions in `A`
 (which still separates points, by taking the norm-square of a separating function).
 
-## Future work
+## TODO
 
 Extend to cover the case of subalgebras of the continuous functions vanishing at infinity,
 on non-compact spaces.
@@ -78,7 +81,8 @@ theorem polynomial_comp_attachBound (A : Subalgebra ℝ C(X, ℝ)) (f : A) (g : 
   simp only [Polynomial.aeval_subalgebra_coe, Polynomial.aeval_continuousMap_apply]
   simp
 
-/-- Given a continuous function `f` in a subalgebra of `C(X, ℝ)`, postcomposing by a polynomial
+/--
+Given a continuous function `f` in a subalgebra of `C(X, ℝ)`, postcomposing by a polynomial
 gives another function in `A`.
 
 This lemma proves something slightly more subtle than this:
@@ -239,8 +243,8 @@ theorem sublattice_closure_eq_top (L : Set C(X, ℝ)) (nA : L.Nonempty)
   -- This function is then globally less than `f z + ε`.
   let k : (L : Type _) :=
     ⟨xs.inf' xs_nonempty fun x => (h x : C(X, ℝ)),
-      Finset.inf'_mem _ inf_mem _ _ _ fun x _ => (h x).2⟩
-  refine ⟨k.1, ?_, k.2⟩
+      Finset.inf'_mem _ inf_mem _ _ _ fun x _ => (h x).property⟩
+  refine ⟨k.val, ?_, k.property⟩
   -- We just need to verify the bound, which we do pointwise.
   rw [dist_lt_iff pos]
   intro z
@@ -276,7 +280,8 @@ theorem subalgebra_topologicalClosure_eq_top_of_separatesPoints (A : Subalgebra 
         (Subalgebra.separatesPoints_monotone A.le_topologicalClosure w))
   simp [L]
 
-/-- An alternative statement of the Stone-Weierstrass theorem.
+/--
+An alternative statement of the Stone-Weierstrass theorem.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
 every real-valued continuous function on `X` is a uniform limit of elements of `A`.
@@ -286,7 +291,8 @@ theorem continuousMap_mem_subalgebra_closure_of_separatesPoints (A : Subalgebra 
   rw [subalgebra_topologicalClosure_eq_top_of_separatesPoints A w]
   simp
 
-/-- An alternative statement of the Stone-Weierstrass theorem,
+/--
+An alternative statement of the Stone-Weierstrass theorem,
 for those who like their epsilons.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
@@ -302,7 +308,8 @@ theorem exists_mem_subalgebra_near_continuousMap_of_separatesPoints (A : Subalge
   rw [Metric.mem_ball, dist_eq_norm] at H
   exact ⟨⟨g, m⟩, H⟩
 
-/-- An alternative statement of the Stone-Weierstrass theorem,
+/--
+An alternative statement of the Stone-Weierstrass theorem,
 for those who like their epsilons and don't like bundled continuous functions.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
@@ -323,7 +330,7 @@ theorem exists_mem_subalgebra_near_continuous_of_isCompact_of_separatesPoints
     (f : C(X, ℝ)) {K : Set X} (hK : IsCompact K) {ε : ℝ} (pos : 0 < ε) :
     ∃ g ∈ A, ∀ x ∈ K, ‖(g : X → ℝ) x - f x‖ < ε := by
   let restrict_on_K : C(X, ℝ) →⋆ₐ[ℝ] C(K, ℝ) :=
-    ContinuousMap.compStarAlgHom' ℝ ℝ ⟨(Subtype.val), continuous_subtype_val⟩
+    ContinuousMap.compStarAlgHom' ℝ ℝ ⟨(Subtype.val), continuous_subtypeVal⟩
   --consider the subalgebra AK of functions with domain K
   let AK : Subalgebra ℝ C(K, ℝ) := Subalgebra.map restrict_on_K A
   have hsep : AK.SeparatesPoints := by
@@ -362,7 +369,6 @@ open ContinuousMap
 state and prove the Stone-Weierstrass theorem, in favor of using `StarSubalgebra`s,
 which didn't exist at the time Stone-Weierstrass was written. -/
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- If a star subalgebra of `C(X, 𝕜)` separates points, then the real subalgebra
 of its purely real-valued elements also separates points. -/
@@ -378,7 +384,7 @@ theorem Subalgebra.SeparatesPoints.rclike_to_real {A : StarSubalgebra 𝕜 C(X, 
   have hFA : F ∈ A := by
     refine A.sub_mem hfA (@Eq.subst _ (· ∈ A) _ _ ?_ <| A.smul_mem A.one_mem <| f x₂)
     ext1
-    simp only [ContinuousMap.smul_apply, ContinuousMap.one_apply, smul_eq_mul, mul_one, const_apply]
+    simp
   -- Consider now the function `fun x ↦ |f x - f x₂| ^ 2`
   refine ⟨_, ⟨⟨(‖F ·‖ ^ 2), by fun_prop⟩, ?_, rfl⟩, ?_⟩
   · -- This is also an element of the subalgebra, and takes only real values
@@ -440,11 +446,13 @@ section PolynomialFunctions
 open StarSubalgebra Polynomial
 open scoped Polynomial
 
-/-- Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.
+/--
+Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.
 
 See `polynomialFunctions_closure_eq_top` for the special case `s = Set.Icc a b` which does not use
 the full Stone-Weierstrass theorem. Of course, that version could be used to prove this one as
-well. -/
+well.
+-/
 theorem polynomialFunctions.topologicalClosure (s : Set ℝ)
     [CompactSpace s] : (polynomialFunctions s).topologicalClosure = ⊤ :=
   ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints _
@@ -555,7 +563,7 @@ lemma adjoin_id_eq_span_one_add (s : Set 𝕜) :
 
 lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0 : 0 ∈ s) :
     (adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ⊆
-      RingHom.ker (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)) := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker := by
   intro f hf
   induction hf using adjoin_induction with
   | mem f hf =>
@@ -564,16 +572,12 @@ lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0
   | add f g _ _ hf hg => exact add_mem hf hg
   | zero => exact zero_mem _
   | mul f g _ _ _ hg => exact Ideal.mul_mem_left _ f hg
-  | smul r f _ hf =>
-    rw [SetLike.mem_coe, RingHom.mem_ker] at hf ⊢
-    rw [map_smul, hf, smul_zero]
-  | star f _ hf =>
-    rw [SetLike.mem_coe, RingHom.mem_ker] at hf ⊢
-    rw [map_star, hf, star_zero]
+  | smul r f _ hf => simpa using Or.inr hf
+  | star f _ hf => simpa using hf
 
 lemma ker_evalStarAlgHom_inter_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) :
     (StarAlgebra.adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ∩
-      RingHom.ker (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)) = adjoin 𝕜 {restrict s (.id 𝕜)} := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker  = adjoin 𝕜 {restrict s (.id 𝕜)} := by
   ext f
   constructor
   · rintro ⟨hf₁, hf₂⟩
@@ -581,23 +585,21 @@ lemma ker_evalStarAlgHom_inter_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) :
     simp_rw [adjoin_id_eq_span_one_add, Set.mem_add, SetLike.mem_coe, mem_span_singleton] at hf₁
     obtain ⟨-, ⟨r, rfl⟩, f, hf, rfl⟩ := hf₁
     have := nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom h0 hf
-    simp only [SetLike.mem_coe, RingHom.mem_ker, evalStarAlgHom_apply] at hf₂ this
-    rw [add_apply, this, add_zero, smul_apply, one_apply, smul_eq_mul, mul_one] at hf₂
-    rwa [hf₂, zero_smul, zero_add]
+    simp_all
   · simp only [Set.mem_inter_iff, SetLike.mem_coe]
     refine fun hf ↦ ⟨?_, nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom h0 hf⟩
     exact adjoin_le_starAlgebra_adjoin _ _ hf
 
 -- the statement should be in terms of nonunital subalgebras, but we lack API
 open RingHom Filter Topology in
-theorem AlgHom.closure_ker_inter {F S K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra K A]
     [TopologicalSpace K] [T1Space K] [TopologicalSpace A] [ContinuousSub A] [ContinuousSMul K A]
-    [FunLike F A K] [AlgHomClass F K A K] [SetLike S A] [OneMemClass S A] [AddSubgroupClass S A]
-    [SMulMemClass S K A] (φ : F) (hφ : Continuous φ) (s : S) :
-    closure (s ∩ RingHom.ker φ) = closure s ∩ (ker φ : Set A) := by
+    [SetLike S A] [OneMemClass S A] [AddSubgroupClass S A]
+    [SMulMemClass S K A] (φ : A →ₐ[K] K) (hφ : Continuous φ) (s : S) :
+    closure (s ∩ φ.toRingHom.ker) = closure s ∩ (φ.toRingHom.ker : Set A) := by
   refine subset_antisymm ?_ ?_
-  · simpa only [ker_eq, (isClosed_singleton.preimage hφ).closure_eq]
-      using closure_inter_subset_inter_closure s (ker φ : Set A)
+  · simpa [ker_eq, (isClosed_singleton.preimage hφ).closure_eq]
+      using closure_inter_subset_inter_closure s (ker φ.toRingHom : Set A)
   · intro x ⟨hxs, (hxφ : φ x = 0)⟩
     rw [mem_closure_iff_clusterPt, ClusterPt] at hxs
     have : Tendsto (fun y ↦ y - φ y • 1) (𝓝 x ⊓ 𝓟 s) (𝓝 x) := by
@@ -608,10 +610,11 @@ theorem AlgHom.closure_ker_inter {F S K A : Type*} [CommRing K] [Ring A] [Algebr
       ⟨sub_mem hg (SMulMemClass.smul_mem _ <| one_mem _), by simp [RingHom.mem_ker]⟩
 
 lemma ker_evalStarAlgHom_eq_closure_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) [CompactSpace s] :
-    (RingHom.ker (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)) : Set C(s, 𝕜)) =
+    ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker : Set C(s, 𝕜)) =
       closure (adjoin 𝕜 {(restrict s (.id 𝕜))}) := by
   rw [← ker_evalStarAlgHom_inter_adjoin_id s h0,
-    AlgHom.closure_ker_inter (φ := evalStarAlgHom 𝕜 𝕜 (X := s) ⟨0, h0⟩) (continuous_eval_const _) _]
+    AlgHom.closure_ker_inter (φ := (evalStarAlgHom 𝕜 𝕜 (X := s) ⟨0, h0⟩).toAlgHom)
+    (continuous_eval_const _) _]
   convert (Set.univ_inter _).symm
   rw [← Polynomial.toContinuousMapOn_X_eq_restrict_id, ← Polynomial.toContinuousMapOnAlgHom_apply,
     ← polynomialFunctions.starClosure_eq_adjoin_X s]
@@ -634,8 +637,7 @@ lemma ContinuousMapZero.adjoin_id_dense (s : Set 𝕜) [Fact (0 ∈ s)]
     coe_toContinuousMapHom, toContinuousMap_id,
     ← ContinuousMap.ker_evalStarAlgHom_eq_closure_adjoin_id s h0']
   apply Set.eq_univ_of_forall fun f ↦ ?_
-  simp only [Set.mem_preimage, SetLike.mem_coe, RingHom.mem_ker,
-    ContinuousMap.evalStarAlgHom_apply, ContinuousMap.coe_ofClass]
+  suffices f ⟨0, h0'⟩ = 0 by simpa
   exact map_zero f
 
 open NonUnitalStarAlgebra in

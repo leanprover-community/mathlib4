@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Engel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Engel subalgebras
 
@@ -39,11 +42,13 @@ namespace LieSubalgebra
 
 variable (R)
 
-/-- The Engel subalgebra `Engel R x` consists of
+/--
+The Engel subalgebra `Engel R x` consists of
 all `y : L` such that `(ad R L x)^n` kills `y` for some `n`.
 
 Engel subalgebras are self-normalizing (`LieSubalgebra.normalizer_engel`),
-and minimal ones are nilpotent, hence Cartan subalgebras. -/
+and minimal ones are nilpotent, hence Cartan subalgebras.
+-/
 @[simps!]
 def engel (x : L) : LieSubalgebra R L :=
   { (ad R L x).maxGenEigenspace 0 with
@@ -157,7 +162,7 @@ lemma isNilpotent_of_forall_le_engel [IsNoetherian R L]
   use n
   ext y
   rw [coe_ad_pow]
-  specialize h x x.2 y.2
+  specialize h x x.property y.property
   rw [mem_engel_iff] at h
   obtain ⟨m, hm⟩ := h
   obtain (hmn | hmn) : m ≤ n ∨ n ≤ m := le_total m n

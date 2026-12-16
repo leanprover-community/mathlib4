@@ -10,6 +10,9 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Radius of convergence of a power series
 
@@ -32,7 +35,7 @@ for `n : ℕ`.
 * `p.partialSum n x`: the sum `∑_{i = 0}^{n-1} pᵢ xⁱ`.
 * `p.sum x`: the sum `∑'_{i = 0}^{∞} pᵢ xⁱ`.
 
-## Implementation details
+## Implementation notes
 
 We only introduce the radius of convergence of a power series, as `p.radius`.
 For a power series in finitely many dimensions, there is a finer (directional, coordinate-dependent)
@@ -105,7 +108,7 @@ variable (p : FormalMultilinearSeries 𝕜 E F) {r : ℝ≥0}
 
 /-- The radius of a formal multilinear series is the largest `r` such that the sum `Σ ‖pₙ‖ ‖y‖ⁿ`
 converges for all `‖y‖ < r`. This implies that `Σ pₙ yⁿ` converges for all `‖y‖ < r`, but these
-definitions are *not* equivalent in general. -/
+definitions are _not_ equivalent in general. -/
 def radius (p : FormalMultilinearSeries 𝕜 E F) : ℝ≥0∞ :=
   ⨆ (r : ℝ≥0) (C : ℝ) (_ : ∀ n, ‖p n‖ * (r : ℝ) ^ n ≤ C), (r : ℝ≥0∞)
 
@@ -152,6 +155,15 @@ theorem radius_eq_top_of_forall_image_add_eq_zero (n : ℕ) (hn : ∀ m, p (m + 
     p.radius = ∞ :=
   p.radius_eq_top_of_eventually_eq_zero <|
     mem_atTop_sets.2 ⟨n, fun _ hk => tsub_add_cancel_of_le hk ▸ hn _⟩
+
+@[nontriviality]
+theorem radius_of_subsingleton_cod [Subsingleton F] : p.radius = ∞ :=
+  have : ∀ n, Subsingleton (E [×n]→L[𝕜] F) := fun _ ↦ DFunLike.subsingleton_cod
+  p.radius_eq_top_of_eventually_eq_zero <| .of_forall fun _ ↦ Subsingleton.elim _ _
+
+@[nontriviality]
+theorem radius_of_subsingleton_dom [Subsingleton E] : p.radius = ∞ :=
+  p.radius_eq_top_of_forall_image_add_eq_zero 1 fun _ ↦ Subsingleton.elim _ _
 
 @[simp]
 theorem constFormalMultilinearSeries_radius {v : F} :
@@ -405,11 +417,13 @@ theorem radius_compContinuousLinearMap_le [Nontrivial F]
   rwa [ENNReal.div_le_iff' (by simpa [DFunLike.ext_iff] using exists_ne 0) (by simp)] at this
 
 @[simp]
-theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq [Nontrivial E]
+theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq
     (p : FormalMultilinearSeries 𝕜 F G) (u : E ≃ₗᵢ[𝕜] F) :
     (p.compContinuousLinearMap u.toLinearIsometry.toContinuousLinearMap).radius = p.radius := by
+  cases subsingleton_or_nontrivial F
+  · have := u.subsingleton
+    simp [nontriviality]
   refine le_antisymm ?_ <| le_radius_compContinuousLinearMap _ _
-  have _ : Nontrivial F := u.symm.toEquiv.nontrivial
   convert! radius_compContinuousLinearMap_le p u.toContinuousLinearEquiv
   have : u.toContinuousLinearEquiv.symm.toContinuousLinearMap =
     u.symm.toLinearIsometry.toContinuousLinearMap := rfl
@@ -417,7 +431,7 @@ theorem radius_compContinuousLinearMap_linearIsometryEquiv_eq [Nontrivial E]
 
 /-- This is a version of `radius_compContinuousLinearMap_linearIsometryEquiv_eq` with better
 opportunity for unification, at the cost of manually supplying some hypotheses. -/
-theorem radius_compContinuousLinearMap_eq [Nontrivial E]
+theorem radius_compContinuousLinearMap_eq
     (p : FormalMultilinearSeries 𝕜 F G) (u : E →L[𝕜] F) (hu_iso : Isometry u)
     (hu_surj : Function.Surjective u) :
     (p.compContinuousLinearMap u).radius = p.radius :=
@@ -427,7 +441,7 @@ theorem radius_compContinuousLinearMap_eq [Nontrivial E]
   radius_compContinuousLinearMap_linearIsometryEquiv_eq p v
 
 @[simp]
-theorem radius_compNeg [Nontrivial E] (p : FormalMultilinearSeries 𝕜 E F) :
+theorem radius_compNeg (p : FormalMultilinearSeries 𝕜 E F) :
     (p.compContinuousLinearMap (-(.id _ _))).radius = p.radius :=
   radius_compContinuousLinearMap_linearIsometryEquiv_eq _ (.neg 𝕜)
 

@@ -7,7 +7,11 @@ module
 
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+import Mathlib.RingTheory.RootsOfUnity.Complex
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Units of a number field
@@ -23,11 +27,11 @@ field `K` and its torsion subgroup.
 
 * `NumberField.isUnit_iff_norm`: an algebraic integer `x : 𝓞 K` is a unit if and only if
   `|norm ℚ x| = 1`.
-
 * `NumberField.Units.mem_torsion`: a unit `x : (𝓞 K)ˣ` is torsion iff `w x = 1` for all infinite
   places `w` of `K`.
 
 ## Tags
+
 number field, units
 -/
 
@@ -44,7 +48,7 @@ section Rat
 set_option backward.isDefEq.respectTransparency false in
 theorem Rat.RingOfIntegers.isUnit_iff {x : 𝓞 ℚ} : IsUnit x ↔ (x : ℚ) = 1 ∨ (x : ℚ) = -1 := by
   simp_rw [(isUnit_map_iff (Rat.ringOfIntegersEquiv : 𝓞 ℚ →+* ℤ) x).symm, Int.isUnit_iff,
-    RingEquiv.coe_toRingHom, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
+    RingHom.coe_coe, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
     Subtype.coe_injective.eq_iff]; rfl
 
 end Rat
@@ -232,34 +236,44 @@ theorem even_torsionOrder :
     apply orderOf_dvd_natCard
   simp [← Subgroup.orderOf_coe, ringChar.eq_zero]
 
-section odd
+section nrRealPlaces_pos
 
 variable {K}
 
-set_option backward.isDefEq.respectTransparency false in
-theorem torsion_eq_one_or_neg_one_of_odd_finrank
-    (h : Odd (Module.finrank ℚ K)) (x : torsion K) : (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 := by
+/-- If `K` has a real place, its only roots of unity are `1` and `-1`. -/
+theorem torsion_eq_one_or_neg_one_of_nrRealPlaces_pos (h : 0 < nrRealPlaces K) (x : torsion K) :
+    (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 := by
   by_cases! hc : 2 < orderOf (x : (𝓞 K)ˣ)
-  · rw [← orderOf_units, ← orderOf_submonoid] at hc
-    linarith [IsPrimitiveRoot.nrRealPlaces_eq_zero_of_two_lt hc (IsPrimitiveRoot.orderOf (x.1 : K)),
-        NumberField.InfinitePlace.nrRealPlaces_pos_of_odd_finrank h]
+  · rw [← orderOf_units, ← orderOf_injective _ RingOfIntegers.coe_injective] at hc
+    linarith [(IsPrimitiveRoot.orderOf (x.val : K)).nrRealPlaces_eq_zero_of_two_lt hc]
   · interval_cases hi : orderOf (x : (𝓞 K)ˣ)
-    · linarith [orderOf_pos_iff.2 ((CommGroup.mem_torsion x.1).1 x.2)]
-    · exact Or.intro_left _ (orderOf_eq_one_iff.1 hi)
+    · exact (orderOf_eq_zero_iff.mp hi <| CommGroup.isOfFinOrder_coe_torsion x).elim
+    · simp_all
     · rw [← orderOf_units, CharP.orderOf_eq_two_iff 0 (by decide)] at hi
-      simp [← Units.val_inj, ← Units.val_inj, Units.val_neg, Units.val_one, hi]
+      simp_all
+
+/-- If `K` has a real place, its roots of unity are the powers of `-1`. -/
+theorem torsion_eq_zpowers_neg_one_of_nrRealPlaces_pos (h : 0 < nrRealPlaces K) :
+    torsion K = Subgroup.zpowers (-1) := by
+  refine le_antisymm (fun x hx ↦ ?_) (Subgroup.zpowers_le.mpr neg_one_mem_torsion)
+  obtain rfl | rfl := torsion_eq_one_or_neg_one_of_nrRealPlaces_pos h ⟨x, hx⟩
+  · exact Subgroup.one_mem (Subgroup.zpowers (-1))
+  · exact Subgroup.mem_zpowers (-1)
+
+/-- If `K` has a real place, it has exactly two roots of unity. -/
+theorem torsionOrder_eq_two_of_nrRealPlaces_pos (h : 0 < nrRealPlaces K) :
+    torsionOrder K = 2 := by
+  simp [torsionOrder, torsion_eq_zpowers_neg_one_of_nrRealPlaces_pos h]
+
+theorem torsion_eq_one_or_neg_one_of_odd_finrank
+    (h : Odd (Module.finrank ℚ K)) (x : torsion K) : (x : (𝓞 K)ˣ) = 1 ∨ (x : (𝓞 K)ˣ) = -1 :=
+  torsion_eq_one_or_neg_one_of_nrRealPlaces_pos (nrRealPlaces_pos_of_odd_finrank h) x
 
 theorem torsionOrder_eq_two_of_odd_finrank (h : Odd (Module.finrank ℚ K)) :
-    torsionOrder K = 2 := by
-  classical
-  let := Fintype.ofFinite (torsion K)
-  rw [torsionOrder, Nat.card_eq_fintype_card]
-  refine (Finset.card_eq_two.2 ⟨1, ⟨-1, neg_one_mem_torsion⟩,
-    by simp [← Subtype.coe_ne_coe], Finset.ext fun x ↦ ⟨fun _ ↦ ?_, fun _ ↦ Finset.mem_univ _⟩⟩)
-  rw [Finset.mem_insert, Finset.mem_singleton, ← Subtype.val_inj, ← Subtype.val_inj]
-  exact torsion_eq_one_or_neg_one_of_odd_finrank h x
+    torsionOrder K = 2 :=
+  torsionOrder_eq_two_of_nrRealPlaces_pos (nrRealPlaces_pos_of_odd_finrank h)
 
-end odd
+end nrRealPlaces_pos
 
 end torsion
 

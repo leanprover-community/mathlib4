@@ -11,6 +11,9 @@ public import Mathlib.SetTheory.Ordinal.Exponential
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cantor normal form
 
@@ -24,14 +27,14 @@ We implement `Ordinal.cantorNF` as an association list, where keys are exponents
 coefficients. This is because this structure intrinsically reflects two key properties of the Cantor
 normal form:
 
-- It is ordered.
-- It has finitely many entries.
+* It is ordered.
+* It has finitely many entries.
 
 For the Cantor normal form as a finitely supported function, use `Ordinal.cantorCoeff`.
 
 ## Todo
 
-- Prove the basic results relating the CNF to the arithmetic operations on ordinals.
+* Prove the basic results relating the CNF to the arithmetic operations on ordinals.
 -/
 
 public noncomputable section
@@ -312,10 +315,10 @@ theorem cantorCoeff_one_left : cantorCoeff 1 = single 0 :=
 @[deprecated (since := "2026-11-12")]
 alias CNF.coeff_one_left := cantorCoeff_one_left
 
-theorem cantorCoeff_opow_mul_add {b e x y : Ordinal} (hx : x ≠ 0) (hxb : x < b) (hy : y < b ^ e) :
+theorem cantorCoeff_opow_mul_add {b e x y : Ordinal} (hxb : x < b) (hy : y < b ^ e) :
     cantorCoeff b (b ^ e * x + y) = single e x + cantorCoeff b y := by
   ext e'
-  rw [Finsupp.add_apply]
+  rw [add_apply]
   obtain rfl | he := eq_or_ne e e'
   · rw [single_eq_same, cantorCoeff_eq_zero_of_lt hy, add_zero]
     apply cantorCoeff_of_mem
@@ -428,12 +431,12 @@ theorem cantorEval_lt {b e : Ordinal} {f : Ordinal →₀ Ordinal}
     · apply he e' _
       simp [hx]
     · apply (hb e').trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf _ h).false
     · intro a
       by_cases ha : a ∈ f.support
       · apply (hb a).trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         rintro rfl
         contradiction
       · rw [notMem_support_iff.1 ha]
@@ -457,17 +460,17 @@ theorem cantorCoeff_cantorEval {b : Ordinal} {f : Ordinal →₀ Ordinal} (hf : 
     cantorCoeff b (cantorEval b f) = f := by
   induction f using Finsupp.induction_on_max with
   | zero => simp
-  | single_add e x f hf' hx IH =>
+  | single_add e x f hf' _ IH =>
     have IH' (e') : f e' < b := by
       by_cases he' : e' ∈ f.support
       · apply (hf e').trans_eq'
-        rw [Finsupp.add_apply, single_eq_of_ne, zero_add]
+        rw [add_apply, single_eq_of_ne, zero_add]
         exact (hf' _ he').ne
       · rw [notMem_support_iff.1 he']
         exact (hf 0).pos
     rw [cantorEval_single_add' _ hf', cantorCoeff_opow_mul_add hx, IH IH']
     · apply (hf e).trans_eq'
-      rw [Finsupp.add_apply, single_eq_same, notMem_support_iff.1, add_zero]
+      rw [add_apply, single_eq_same, notMem_support_iff.1, add_zero]
       exact fun h ↦ (hf' _ h).false
     · exact cantorEval_lt IH' hf'
 

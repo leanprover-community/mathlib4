@@ -27,14 +27,15 @@ In this file, we use the language of pseudofunctors to formalize prestacks.
 Similar notions could also be phrased in terms of fibered categories.
 In the mathematical literature, various uses of the words "prestacks" and
 "stacks" exists. Our definitions are consistent with Giraud's definition II 1.2.1
-in *Cohomologie non abélienne*: a prestack is defined by the descent of morphisms
+in _Cohomologie non abélienne_: a prestack is defined by the descent of morphisms
 condition with respect to a Grothendieck topology, and a stack by the effectiveness
-of the descent. However, contrary to Laumon and Moret-Bailly in *Champs algébriques* 3.1,
+of the descent. However, contrary to Laumon and Moret-Bailly in _Champs algébriques_ 3.1,
 we do not require that target categories are groupoids.
 
 ## References
-* [Jean Giraud, *Cohomologie non abélienne*][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, *Champs algébriques*][laumon-morel-bailly-2000]
+
+* [Jean Giraud, _Cohomologie non abélienne_][giraud1971]
+* [Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_][laumon-morel-bailly-2000]
 -/
 
 @[expose] public section

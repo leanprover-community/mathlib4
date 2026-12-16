@@ -9,6 +9,9 @@ public import Mathlib.Algebra.GroupWithZero.Subgroup
 public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Pointwise instances on `Subring`s
 
 This file provides the action `Subring.pointwiseMulAction` which matches the action of
@@ -23,7 +26,6 @@ possible, try to keep them in sync.
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -45,9 +47,11 @@ section Monoid
 
 variable [Monoid M] [Ring R] [MulSemiringAction M R]
 
-/-- The action on a subring corresponding to applying the action to every element.
+/--
+The action on a subring corresponding to applying the action to every element.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def pointwiseMulAction : MulAction M (Subring R) where
   smul a S := S.map (MulSemiringAction.toRingHom _ _ a)
@@ -131,7 +135,6 @@ theorem subset_pointwise_smul_iff {a : M} {S T : Subring R} : S ≤ a • T ↔ 
   subset_smul_set_iff
 
 /-! TODO: add `equivSMul` like we have for subgroup. -/
-
 
 end Group
 

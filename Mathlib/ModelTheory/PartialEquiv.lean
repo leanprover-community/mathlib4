@@ -8,31 +8,36 @@ module
 public import Mathlib.ModelTheory.DirectLimit
 public import Mathlib.Order.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial Isomorphisms
 
 This file defines partial isomorphisms between first-order structures.
 
 ## Main Definitions
-- `FirstOrder.Language.PartialEquiv` is defined so that `L.PartialEquiv M N`, annotated
+
+* `FirstOrder.Language.PartialEquiv` is defined so that `L.PartialEquiv M N`, annotated
   `M ≃ₚ[L] N`, is the type of equivalences between substructures of `M` and `N`. These can be
   ordered, with an order that is defined here in terms of a commutative square, but could also be
   defined as the order on the graphs of the partial equivalences under inclusion as subsets of
   `M × N`.
-- `FirstOrder.Language.FGEquiv` is the type of partial equivalences `M ≃ₚ[L] N` with
+* `FirstOrder.Language.FGEquiv` is the type of partial equivalences `M ≃ₚ[L] N` with
   finitely-generated domain (or equivalently, codomain).
-- `FirstOrder.Language.IsExtensionPair` is defined so that `L.IsExtensionPair M N` indicates that
+* `FirstOrder.Language.IsExtensionPair` is defined so that `L.IsExtensionPair M N` indicates that
   any finitely-generated partial equivalence from `M` to `N` can be extended to include an arbitrary
   element `m : M` in its domain.
 
 ## Main Results
-- `FirstOrder.Language.embedding_from_cg` shows that if structures `M` and `N` form an equivalence
+
+* `FirstOrder.Language.embedding_from_cg` shows that if structures `M` and `N` form an equivalence
   pair with `M` countably-generated, then any finite-generated partial equivalence between them
   can be extended to an embedding `M ↪[L] N`.
-- `FirstOrder.Language.equiv_between_cg` shows that if countably-generated structures `M` and `N`
+* `FirstOrder.Language.equiv_between_cg` shows that if countably-generated structures `M` and `N`
   form an equivalence pair in both directions, then any finite-generated partial equivalence between
   them can be extended to an isomorphism `M ≃[L] N`.
-- The proofs of these results are adapted in part from David Wärn's approach to countable dense
+* The proofs of these results are adapted in part from David Wärn's approach to countable dense
   linear orders, a special case of this phenomenon in the case where `L = Language.order`.
 -/
 
@@ -376,7 +381,7 @@ abbrev FGEquiv := {f : M ≃ₚ[L] N // f.dom.FG}
 
 /-- Two structures `M` and `N` form an extension pair if the domain of any finitely-generated map
 from `M` to `N` can be extended to include any element of `M`. -/
-def IsExtensionPair : Prop := ∀ (f : L.FGEquiv M N) (m : M), ∃ g, m ∈ g.1.dom ∧ f ≤ g
+def IsExtensionPair : Prop := ∀ (f : L.FGEquiv M N) (m : M), ∃ g, m ∈ g.val.dom ∧ f ≤ g
 
 variable {M N L}
 
@@ -417,12 +422,14 @@ instance inhabited_FGEquiv_of_IsEmpty_Constants_and_Relations
 
 /-- Maps to the symmetric finitely-generated partial equivalence. -/
 @[simps]
-def FGEquiv.symm (f : L.FGEquiv M N) : L.FGEquiv N M := ⟨f.1.symm, f.1.dom_fg_iff_cod_fg.1 f.2⟩
+def FGEquiv.symm (f : L.FGEquiv M N) : L.FGEquiv N M :=
+  ⟨f.val.symm, f.val.dom_fg_iff_cod_fg.1 f.property⟩
 
 lemma isExtensionPair_iff_cod : L.IsExtensionPair M N ↔
-    ∀ (f : L.FGEquiv N M) (m : M), ∃ g, m ∈ g.1.cod ∧ f ≤ g := by
-  refine Iff.intro ?_ ?_ <;>
-  · intro h f m
+    ∀ (f : L.FGEquiv N M) (m : M), ∃ g, m ∈ g.val.cod ∧ f ≤ g := by
+  refine Iff.intro ?_ ?_
+  all_goals
+    intro h f m
     obtain ⟨g, h1, h2⟩ := h f.symm m
     exact ⟨g.symm, h1, monotone_symm h2⟩
 
@@ -481,7 +488,7 @@ theorem embedding_from_cg (M_cg : Structure.CG L M) (g : L.FGEquiv M N)
   let D : X → Order.Cofinal (FGEquiv L M N) := fun x ↦ H.definedAtLeft x
   let S : ℕ →o M ≃ₚ[L] N :=
     ⟨Subtype.val ∘ (Order.sequenceOfCofinals g D),
-      (Subtype.mono_coe _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
+      (Subtype.val_monotone _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
   let F := DirectLimit.partialEquivLimit S
   have _ : X ⊆ F.dom := by
     intro x hx
@@ -510,7 +517,7 @@ theorem equiv_between_cg (M_cg : Structure.CG L M) (N_cg : Structure.CG L N)
     Sum.recOn p (fun x ↦ ext_dom.definedAtLeft x) (fun y ↦ ext_cod.definedAtRight y)
   let S : ℕ →o M ≃ₚ[L] N :=
     ⟨Subtype.val ∘ (Order.sequenceOfCofinals g D),
-      (Subtype.mono_coe _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
+      (Subtype.val_monotone _).comp (Order.sequenceOfCofinals.monotone _ _)⟩
   let F := @DirectLimit.partialEquivLimit L M N _ _ ℕ _ _ _ S
   have _ : X ⊆ F.dom := by
     intro x hx
