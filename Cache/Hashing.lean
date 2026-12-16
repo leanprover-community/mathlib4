@@ -90,15 +90,16 @@ def rootHash (scheme : HashScheme) (generation : UInt64) (rootFiles : List ByteA
       "mathlib cache root\n".toUTF8 ++ bytesOfUInt64 generation
 
 /--
-The hash value of the module `mod`, from the root hash value, the path of the module inside
-its package directory, and the hash values of its content and of its imports.
+The hash value of the module `mod`, from the root hash value, the name of the module, and the
+hash values of its content and of its imports.
 
-In `sha256`, the path follows its size and every other part has 32 bytes, so two different
-lists of parts never give the same bytes to hash. The path is the path of the source file
-(`Lean.modToFilePath`), with `/` between the components.
+In `sha256`, the name is the number of its components and then each component after its size,
+and every other part has 32 bytes, so two different lists of parts never give the same bytes
+to hash.
 
-In `legacy`, the path comes from the printed components of the name. Two modules whose names
-have a dot in a component, such as `Mathlib.«A.B»` and `Mathlib.«A.C»`, have the same path there.
+In `legacy`, the name is the path of the module inside its package directory, from the printed
+components of the name. Two modules whose names have a dot in a component, such as
+`Mathlib.«A.B»` and `Mathlib.«A.C»`, have the same path there.
 -/
 def moduleHash (scheme : HashScheme) (root : ByteArray) (mod : Name)
     (content : ByteArray) (imports : List ByteArray) : ByteArray :=
@@ -108,10 +109,10 @@ def moduleHash (scheme : HashScheme) (root : ByteArray) (mod : Name)
     bytesOfUInt64 <| hash <|
       root.toUInt64LE! :: hash path.components :: (content :: imports).map (·.toUInt64LE!)
   | .sha256 =>
-    let components := mod.components.map (·.toString (escape := false))
-    let path := ("/".intercalate components ++ ".lean").toUTF8
-    Sha256.sha256 <| (content :: imports).foldl (· ++ ·) <|
-      root ++ bytesOfUInt64 path.size.toUInt64 ++ path
+    let components := mod.components.map (·.toString (escape := false) |>.toUTF8)
+    let name := components.foldl (init := bytesOfUInt64 components.length.toUInt64)
+      fun name component => name ++ bytesOfUInt64 component.size.toUInt64 ++ component
+    Sha256.sha256 <| (content :: imports).foldl (· ++ ·) (root ++ name)
 
 /-- The file name form of a hash value. -/
 def toModuleHash (scheme : HashScheme) (value : ByteArray) : ModuleHash :=
@@ -137,11 +138,16 @@ structure HashState where
 abbrev HashM := StateT HashState CacheM
 
 /-- Reads the cache configuration of the Mathlib checkout (see `CONFIGFILE`): the hash scheme
-and the generation number of the root hash. -/
+and the generation number of the root hash.
+
+Only a checkout without the file has the default values. A file that `cache` cannot read is an
+error, so that two readers of one checkout never get different hashes. -/
 def readConfig : CacheM (HashScheme × UInt64) := do
   let file := (← read).mathlibDepPath / CONFIGFILE
-  unless ← file.pathExists do return (.legacy, defaultRootHashGeneration)
-  let contents ← IO.FS.readFile file
+  let contents? ← try some <$> IO.FS.readFile file catch
+    | .noFileOrDirectory .. => pure none
+    | e => throw e
+  let some contents := contents? | return (.legacy, defaultRootHashGeneration)
   let config? : Except String (HashScheme × Nat) := do
     let obj ← (← Json.parse contents).getObj?
     if let some key := obj.keys.find? (!["rootHashGeneration", "hash"].contains ·) then
@@ -188,7 +194,7 @@ Visits `mod` and its imports (see `HashMemo`), and returns the hash value of `mo
 The hash of a module in the Mathlib cache mixes:
 
 * The root hash
-* The hash of its relative path (inside its package directory)
+* Its name (see `HashScheme.moduleHash`)
 * The hash of its content
 * The hashes of the imported files that are part of the Mathlib cache
 

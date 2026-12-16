@@ -231,7 +231,7 @@ Each Lean file's cache is identified by a hash computed from:
 
 2. **File hash**: Mixing:
    - The root hash
-   - The file's path relative to its package
+   - The module's name
    - The file's content hash
    - Hashes of all imported files
 

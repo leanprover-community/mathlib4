@@ -585,25 +585,29 @@ def test_moduleHashes : IO Unit := do
         ["88c011206e6196cb", "e1a95ba026934b10"])
     assertEq "the hash function sha256 gives SHA-256 hashes"
       (toString [
-        "Mathlib c90131925a5fe05fb0859bf383945957f60f1af21ca957720dc82179d7bee3c3",
-        "Mathlib.B 022cb5cdd714294e97ebf747eb1ab7bb5570929cbe322e454b48103f7140fa5e"])
+        "Mathlib 2c0c6dadac8d159e2bbb2d35ab389ecde1eae8368c28ef8bd4243af46b96ccb7",
+        "Mathlib.B 29a7cd7d51022e062b1d74dc2edd93094bff8c2a7dea6860339e5372c343beb5"])
       (← hashes "{\"hash\": \"sha256\"}\n")
     assertEq "SHA-256 hashes with generation 6"
       (toString [
-        "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
-        "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
+        "Mathlib c9378f0d6433679c45404596e68a5d5ae3d44fefc63e71389fea812b1cbde423",
+        "Mathlib.B 834d412b266735c9c87a0f635f079e181722d1dc70b3935c62dffc13fcd031b9"])
       (← hashes "{\"rootHashGeneration\": 6, \"hash\": \"sha256\"}\n")
-    -- Two modules with the same content, whose names differ after a dot inside a component.
-    let dotted := [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]
-    for mod in dotted do
-      IO.FS.writeFile (Lean.modToFilePath dir mod "lean") "def a := 1\n"
+    -- Two modules with the same content and different names have different SHA-256 hashes.
     IO.FS.writeFile configFile "{\"hash\": \"sha256\"}\n"
-    let memo ← withSuppressedOutput <| ReaderT.run
-      (getHashMemo (.ofList (dotted.map fun mod => (mod, Lean.modToFilePath dir mod "lean")))) ctx
-    assertTrue "two module names that differ after a dot in a component have different hashes"
-      (match dotted.map (memo.hashMap[·]?) with
-        | [some h1, some h2] => h1 != h2
-        | _ => false)
+    for (description, mods) in [
+        ("that differ after a dot in a component",
+          [Lean.Name.str `Mathlib "A.B", Lean.Name.str `Mathlib "A.C"]),
+        ("with the same source file", [`Mathlib.A.B, Lean.Name.str `Mathlib "A/B"])] do
+      let files := mods.map fun mod => (mod, Lean.modToFilePath dir mod "lean")
+      for (_, file) in files do
+        if let some parent := file.parent then IO.FS.createDirAll parent
+        IO.FS.writeFile file "def a := 1\n"
+      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo (.ofList files)) ctx
+      assertTrue s!"two module names {description} have different hashes"
+        (match mods.map (memo.hashMap[·]?) with
+          | [some h1, some h2] => h1 != h2
+          | _ => false)
     for content in ["6\n", "[]", "{\"rootHashGeneration\": \"6\"}",
         "{\"rootHashGeneration\": -1}", "{\"hash\": \"md5\"}", "{\"hash\": 256}",
         "{\"hash\": \"sha256\", \"other\": 1}", "<<<<<<< HEAD\n"] do
@@ -613,6 +617,31 @@ def test_moduleHashes : IO Unit := do
     IO.FS.removeDirAll dir
 
 end ModuleHashes
+
+section CopyFiles
+
+/-- `copyFiles` with more files than one batch: every file arrives. `cache stage` copies the
+cache files of all of Mathlib, and one process cannot take that many paths. -/
+def test_copyFiles : IO Unit := do
+  IO.println "copyFiles:"
+  if System.Platform.isWindows then
+    IO.println "  (skipped on Windows)"
+    return
+  let dir ← IO.FS.createTempDir
+  try
+    let names := (List.range 5).map (s!"{·}.ltar")
+    IO.FS.createDirAll (dir / "from")
+    IO.FS.createDirAll (dir / "to")
+    for name in names do
+      IO.FS.writeFile (dir / "from" / name) name
+    copyFiles (names.toArray.map fun (name : String) => s!"{dir / "from" / name}") (dir / "to")
+      (batchSize := 2)
+    let copied ← names.filterM fun (name : String) => (dir / "to" / name).pathExists
+    assertEq "five files in batches of two" (toString names) (toString copied)
+  finally
+    IO.FS.removeDirAll dir
+
+end CopyFiles
 
 section ModuleSelection
 
@@ -2220,6 +2249,7 @@ def runAll : IO Unit := do
   test_hash_roundtrip
   test_sha256
   test_moduleHashes
+  test_copyFiles
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
