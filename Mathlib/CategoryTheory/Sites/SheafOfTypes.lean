@@ -28,10 +28,10 @@ every presieve in the pretopology. See `isSheaf_pretopology`.
 We also provide equivalent conditions to satisfy alternate definitions given in the literature.
 
 * Stacks: In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
-  equivalent to that of https://stacks.math.columbia.edu/tag/00VM (and combined with
+  equivalent to that of {url}`https://stacks.math.columbia.edu/tag/00VM` (and combined with
   `isSheaf_pretopology`, this shows the notions of `IsSheaf` are exactly equivalent.)
 
-  The condition of https://stacks.math.columbia.edu/tag/00Z8 is virtually identical to the
+  The condition of {url}`https://stacks.math.columbia.edu/tag/00Z8` is virtually identical to the
   statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
   the same information as the unique existence.)
 
@@ -47,8 +47,8 @@ We also provide equivalent conditions to satisfy alternate definitions given in 
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
-* https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
-* https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
+* {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
+* {url}`https://stacks.math.columbia.edu/tag/00ZB` (sheaves on a topology)
 -/
 
 @[expose] public section

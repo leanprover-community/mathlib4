@@ -44,8 +44,8 @@ that factors through images of the functor for each object in `D`.
 ## References
 
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
-* https://ncatlab.org/nlab/show/dense+sub-site
-* https://ncatlab.org/nlab/show/comparison+lemma
+* {url}`https://ncatlab.org/nlab/show/dense+sub-site`
+* {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
 
 @[expose] public section
@@ -89,7 +89,7 @@ theorem Presieve.in_coverByImage (G : C ⥤ D) {X : D} {Y : C} (f : G.obj Y ⟶ 
 /-- A functor `G : (C, J) ⥤ (D, K)` is cover dense if for each object in `D`,
   there exists a covering sieve in `D` that factors through images of `G`.
 
-This definition can be found in https://ncatlab.org/nlab/show/dense+sub-site Definition 2.2.
+This definition can be found in {url}`https://ncatlab.org/nlab/show/dense+sub-site` Definition 2.2.
 -/
 class Functor.IsCoverDense (G : C ⥤ D) (K : GrothendieckTopology D) : Prop where
   is_cover : ∀ U : D, Sieve.coverByImage G U ∈ K U

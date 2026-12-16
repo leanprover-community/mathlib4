@@ -41,7 +41,7 @@ at least as large as the other definition (See `lipschitzGroup.conjAct_smul_rang
 The reverse statement presumably is true only in finite dimensions.
 
 Here are some discussions about the latent ambiguity of definition :
-https://mathoverflow.net/q/427881/172242 and https://mathoverflow.net/q/251288/172242
+{url}`https://mathoverflow.net/q/427881/172242` and {url}`https://mathoverflow.net/q/251288/172242`
 
 ## TODO
 

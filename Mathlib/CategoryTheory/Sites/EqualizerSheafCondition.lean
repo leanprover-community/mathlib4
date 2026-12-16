@@ -21,7 +21,7 @@ sheaf _for_ a particular presieve. In this file we provide equivalent conditions
 equalizer diagrams.
 
 * In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
-  equivalent to that of https://stacks.math.columbia.edu/tag/00VM (and combined with
+  equivalent to that of {url}`https://stacks.math.columbia.edu/tag/00VM` (and combined with
   `isSheaf_pretopology`, this shows the notions of `IsSheaf` are exactly equivalent.)
 
 * In `Equalizer.Sieve.equalizer_sheaf_condition`, the sheaf condition at a sieve is shown to be
@@ -31,7 +31,7 @@ equalizer diagrams.
 
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
-* https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
+* {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
 -/
 
 @[expose] public section
@@ -175,7 +175,7 @@ end Sieve
 
 /-!
 This section establishes the equivalence between the sheaf condition of
-https://stacks.math.columbia.edu/tag/00VM and the definition of `isSheafFor`.
+{url}`https://stacks.math.columbia.edu/tag/00VM` and the definition of `isSheafFor`.
 -/
 
 namespace Presieve

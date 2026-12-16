@@ -57,7 +57,7 @@ colimit, representable, presheaf, free cocompletion
 ## References
 
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
-* https://ncatlab.org/nlab/show/Yoneda+extension
+* {url}`https://ncatlab.org/nlab/show/Yoneda+extension`
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 

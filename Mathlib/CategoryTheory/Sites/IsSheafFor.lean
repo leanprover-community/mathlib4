@@ -47,7 +47,7 @@ In the special case where `C` has pullbacks, the compatibility condition can be 
 
 We also provide equivalent conditions to satisfy alternate definitions given in the literature.
 
-* Stacks: The condition of https://stacks.math.columbia.edu/tag/00Z8 is virtually identical to the
+* Stacks: The condition of {url}`https://stacks.math.columbia.edu/tag/00Z8` is virtually identical to the
   statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
   the same information as the unique existence.)
 
@@ -70,8 +70,8 @@ which can be convenient.
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
-* https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
-* https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
+* {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
+* {url}`https://stacks.math.columbia.edu/tag/00ZB` (sheaves on a topology)
 -/
 
 @[expose] public section
@@ -175,7 +175,7 @@ This is equivalent to being compatible (provided `C` has pullbacks), shown in
 
 This is the definition for a "matching" family given in {cite "MM92"}[Mac Lane–Moerdijk 1992],
 Chapter III, Section 4, Equation (5). Viewing the type `FamilyOfElements` as the middle object
-of the fork in https://stacks.math.columbia.edu/tag/00VM, this condition expresses that
+of the fork in {url}`https://stacks.math.columbia.edu/tag/00VM`, this condition expresses that
 `pr₀* (x) = pr₁* (x)`, using the notation defined there.
 
 For a more explicit version in the case where `R` is of the form `Presieve.ofArrows`, see
@@ -251,7 +251,7 @@ This is an equivalent condition, see `compatible_iff_sieveCompatible`.
 
 This is the notion of "matching" given for families on sieves given in
 {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 4,
-Equation 1, and nlab: https://ncatlab.org/nlab/show/matching+family.
+Equation 1, and nlab: {url}`https://ncatlab.org/nlab/show/matching+family`.
 See also the discussion before Lemma C2.1.4 of {cite "Elephant"}[Johnstone 2002].
 -/
 def FamilyOfElements.SieveCompatible (x : FamilyOfElements P (S : Presieve X)) : Prop :=
@@ -388,7 +388,7 @@ restriction `P.map f.op t = x_f` for every arrow `f` in the presieve `R`.
 
 This is the definition given in
 {url}`https://ncatlab.org/nlab/show/sheaf#GeneralDefinitionInComponents`, and
-https://ncatlab.org/nlab/show/matching+family, as well as {cite "MM92"}[Mac Lane–Moerdijk 1992],
+{url}`https://ncatlab.org/nlab/show/matching+family`, as well as {cite "MM92"}[Mac Lane–Moerdijk 1992],
 Chapter III, Section 4, equation (2).
 -/
 def FamilyOfElements.IsAmalgamation (x : FamilyOfElements P R) (t : P.obj (op X)) : Prop :=
@@ -1050,7 +1050,7 @@ sieve in `B`.
 
 This is mostly an auxiliary lemma to show `Presieve.isSheafFor_trans`.
 Adapted from {cite "Elephant"}[Johnstone 2002], Lemma C2.1.7(i) with
-suggestions as mentioned in https://math.stackexchange.com/a/358709/
+suggestions as mentioned in {url}`https://math.stackexchange.com/a/358709/`
 -/
 theorem isSheafFor_bind (P : Cᵒᵖ ⥤ Type*) (U : Sieve X)
     (B : ∀ ⦃Y⦄ ⦃f : Y ⟶ X⦄, U f → Sieve Y)
@@ -1105,7 +1105,7 @@ theorem isSheafFor_bind (P : Cᵒᵖ ⥤ Type*) (U : Sieve X)
 
 This is mostly an auxiliary lemma to construct `Sheaf.finestTopology`.
 Adapted from {cite "Elephant"}[Johnstone 2002], Lemma C2.1.7(ii) with
-suggestions as mentioned in https://math.stackexchange.com/a/358709
+suggestions as mentioned in {url}`https://math.stackexchange.com/a/358709`
 -/
 theorem isSheafFor_trans (P : Cᵒᵖ ⥤ Type*) (R S : Sieve X)
     (hR : Presieve.IsSheafFor P (R : Presieve X))

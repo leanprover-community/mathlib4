@@ -37,16 +37,14 @@ Visually, `grade ℕ a` is the height of `a` in the Hasse diagram of `α`.
 
 Here are the translations between common references and our `GradeOrder`:
 
-* {cite "stanley2012"}[R. P. Stanley,
-  _Enumerative combinatorics_] defines a graded order of rank `n` as an order where all maximal
-  chains have "length" `n` (so the number of elements of a chain is `n + 1`). This corresponds to
-  `GradeBoundedOrder (Fin (n + 1)) α`.
-* {cite "engel1997"}[K. Engel,
-  _Sperner theory_]'s ranked orders are somewhere between `GradeOrder ℕ α` and `GradeMinOrder ℕ α`,
-  in that he requires `∃ a, IsMin a ∧ grade ℕ a = 0` rather than `∀ a, IsMin a → grade ℕ a = 0`. He
-  defines a graded order as an order where all minimal elements have grade `0` and all maximal
-  elements have the same grade. This is roughly a less bundled version
-  of `GradeBoundedOrder (Fin n) α`, assuming we discard orders with infinite chains.
+* {cite "stanley2012"}[Stanley 2012] defines a graded order of rank `n` as an order where all
+  maximal chains have "length" `n` (so the number of elements of a chain is `n + 1`). This
+  corresponds to `GradeBoundedOrder (Fin (n + 1)) α`.
+* The ranked orders of {cite "engel1997"}[Engel 1997] are somewhere between `GradeOrder ℕ α` and
+  `GradeMinOrder ℕ α`, in that he requires `∃ a, IsMin a ∧ grade ℕ a = 0` rather than
+  `∀ a, IsMin a → grade ℕ a = 0`. He defines a graded order as an order where all minimal elements
+  have grade `0` and all maximal elements have the same grade. This is roughly a less bundled
+  version of `GradeBoundedOrder (Fin n) α`, assuming we discard orders with infinite chains.
 
 ## Implementation notes
 

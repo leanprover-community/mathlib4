@@ -36,7 +36,7 @@ definability is needed for the proof of the First Incompleteness Theorem.
 ## Implementation notes
 
 This code is a step towards eventually including a proof of Gödel's First Incompleteness Theorem
-and other key results from the repository https://github.com/iehality/lean4-logic.
+and other key results from the repository {url}`https://github.com/iehality/lean4-logic`.
 
 ## References
 

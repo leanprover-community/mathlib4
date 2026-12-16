@@ -19,7 +19,7 @@ present, it collects material that will be used in the proof.
 
 See Section VI.4 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
 detailed discussion. A full formalized proof of the lemma on logarithmic derivatives is available at
-https://github.com/kebekus/ProjectVD
+{url}`https://github.com/kebekus/ProjectVD`
 -/
 
 public section

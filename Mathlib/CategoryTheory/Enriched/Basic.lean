@@ -397,7 +397,7 @@ is a collection of morphisms
 ```
 
 satisfying an appropriate analogue of the naturality square.
-(c.f. https://ncatlab.org/nlab/show/enriched+natural+transformation)
+(c.f. {url}`https://ncatlab.org/nlab/show/enriched+natural+transformation`)
 
 This is the same thing as a natural transformation `F.forget ⟶ G.forget`.
 

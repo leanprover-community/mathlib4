@@ -162,7 +162,7 @@ end QuadraticForm
 /-- Vectors which subtend obtuse angles with each other and all lie in the same half-space are
 linearly independent.
 
-This is [serre1965](Ch. V, §9, Lemma 4). -/
+This is {cite "serre1965"}[Serre 1987], Ch. V, §9, Lemma 4. -/
 lemma LinearMap.BilinForm.linearIndependent_of_pairwise_le_zero {ι R M : Type*}
     [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M]
     (B : LinearMap.BilinForm R M) (hB : B.toQuadraticMap.PosDef)

@@ -35,7 +35,7 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 ## References
 
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
-* https://stacks.math.columbia.edu/tag/00WU
+* {url}`https://stacks.math.columbia.edu/tag/00WU`
 -/
 
 public section

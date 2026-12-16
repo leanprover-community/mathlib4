@@ -22,8 +22,6 @@ category `F(S)`.
 
 ## References
 
-{cite "vistoli2004"}[Vistoli 2004]
-
 * {cite "vistoli2004"}[A. Vistoli,
   _Notes on Grothendieck topologies, fibered categories and descent theory_]
 -/

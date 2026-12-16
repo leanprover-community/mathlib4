@@ -479,7 +479,7 @@ def monodromyPerm (x : X) : FundamentalGroup X x →* Equiv.Perm (p ⁻¹' {x}) 
 open CategoryTheory
 
 /-- Monodromy of a covering map as a functor. Definition 2.1 in
-https://ncatlab.org/nlab/show/monodromy. -/
+{url}`https://ncatlab.org/nlab/show/monodromy`. -/
 @[simps] def monodromyFunctor : FundamentalGroupoid X ⥤ Type _ where
   obj x := p ⁻¹' {x.as}
   map f := ↾(cov.monodromy f)

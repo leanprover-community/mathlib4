@@ -40,7 +40,7 @@ small colimits.
 
 * {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
 * {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
-* https://stacks.math.columbia.edu/tag/00XI
+* {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
 
 @[expose] public section

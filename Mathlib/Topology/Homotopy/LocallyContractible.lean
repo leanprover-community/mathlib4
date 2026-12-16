@@ -54,11 +54,11 @@ contractible** (SLC).
 * "Null-homotopic inclusions" (classical LC, weakest)
 
 This naming is not used uniformly: according to
-https://ncatlab.org/nlab/show/locally+contractible+space
+{url}`https://ncatlab.org/nlab/show/locally+contractible+space`
 the second and third notion here could also be called
 "locally contractible" and "semilocally contractible" respectively.
 We've enquired at
-https://math.stackexchange.com/questions/5109428/terminology-for-local-contractibility-locally-contractible-vs-strongly-local
+{url}`https://math.stackexchange.com/questions/5109428/terminology-for-local-contractibility-locally-contractible-vs-strongly-local`
 in the hope of getting definitive naming advice.
 
 The Borsuk-Mazurkiewicz counterexample ({cite "borsuk_mazurkiewicz1934"}[Borsuk–Mazurkiewicz 1934])

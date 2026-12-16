@@ -375,7 +375,7 @@ lemma bot_lt_top_iff_nonempty : (⊥ : GrothendieckTopology C) < ⊤ ↔ Nonempt
 
 /-- The dense Grothendieck topology.
 
-See https://ncatlab.org/nlab/show/dense+topology, or {cite "MM92"}[Mac Lane–Moerdijk 1992],
+See {url}`https://ncatlab.org/nlab/show/dense+topology`, or {cite "MM92"}[Mac Lane–Moerdijk 1992],
 Chapter III, Section 2, example (e).
 -/
 def dense : GrothendieckTopology C where
@@ -408,7 +408,7 @@ theorem right_ore_of_pullbacks [Limits.HasPullbacks C] : RightOreCondition C := 
 /-- The atomic Grothendieck topology: a sieve is covering iff it is nonempty.
 For the pullback stability condition, we need the right Ore condition to hold.
 
-See https://ncatlab.org/nlab/show/atomic+site, or {cite "MM92"}[Mac Lane–Moerdijk 1992],
+See {url}`https://ncatlab.org/nlab/show/atomic+site`, or {cite "MM92"}[Mac Lane–Moerdijk 1992],
 Chapter III, Section 2, example (f).
 -/
 def atomic (hro : RightOreCondition C) : GrothendieckTopology C where

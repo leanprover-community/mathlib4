@@ -48,7 +48,7 @@ Move upstream to `Analysis.InnerProductSpace.Basic`.
 ## References
 
 * {cite "Jordan1935"}[P. Jordan, J. von Neumann, _On inner products in linear, metric spaces_]
-* https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law
+* {url}`https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law`
 * {url}`https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf`
 
 ## Tags

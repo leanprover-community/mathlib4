@@ -43,8 +43,8 @@ a parameterized adjunction `F.leibnizAdjunction G adj₂ : F.leibnizPushout ⊣�
 ## References
 
 * {cite "RiehlVerity2022"}[E. Riehl, D. Verity, _Elements of ∞-Category Theory_], Definition C.2.8
-* https://ncatlab.org/nlab/show/pushout-product
-* https://ncatlab.org/nlab/show/pullback-power
+* {url}`https://ncatlab.org/nlab/show/pushout-product`
+* {url}`https://ncatlab.org/nlab/show/pullback-power`
 
 ## Tags
 

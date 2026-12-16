@@ -22,9 +22,6 @@ extends to an embedding of E/F into K/F.
 
 ## References
 
-{cite "Isaacs1980"}[Isaacs 1980],
-The American Mathematical Monthly
-
 * {cite "Isaacs1980"}[I. M. Isaacs, _Roots of Polynomials in Algebraic Extensions of Fields_]
 -/
 

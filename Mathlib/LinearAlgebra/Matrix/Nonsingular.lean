@@ -140,7 +140,7 @@ theorem isLeftRegular_iff_isRightRegular : IsLeftRegular A ↔ IsRightRegular A 
   classical rw [isLeftRegular_iff_nonsingular, isRightRegular_iff_nonsingular]
 
 omit [DecidableEq n] [Fintype n] in
-/-- https://mathoverflow.net/questions/511862/transpose-symmetry-of-injectivity-of-linear-maps-over-semirings
+/-- {url}`https://mathoverflow.net/questions/511862/transpose-symmetry-of-injectivity-of-linear-maps-over-semirings`
 asks whether this is still true without `IsCancelAdd R`. -/
 theorem linearIndependent_col_iff_row [Finite n] :
     LinearIndependent R A.col ↔ LinearIndependent R A.row := by
