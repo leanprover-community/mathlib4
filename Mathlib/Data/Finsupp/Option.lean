@@ -99,21 +99,6 @@ theorem embDomain_some_some (f : α →₀ M) (x) : f.embDomain .some (.some x) 
   simp [← Function.Embedding.some_apply]
 
 @[simp]
-lemma embDomain_some_of_none_eq_zero {f : Option α →₀ M} (hf : f none = 0) :
-    f.some.embDomain .some = f := by
-  ext a
-  cases a with
-  | none => rw [embDomain_some_none, hf]
-  | some a => rw [embDomain_some_some, some_apply]
-
-@[to_additive]
-lemma prod_some [CommMonoid N] {f : Option α →₀ M} (hf : f none = 0) (g : Option α → M → N) :
-    (f.some.prod fun a ↦ g (Option.some a)) = f.prod g := by
-  conv_rhs => rw [← embDomain_some_of_none_eq_zero hf]
-  rw [prod_embDomain]
-  rfl
-
-@[simp]
 theorem some_update_none (f : Option α →₀ M) (a : M) :
     (f.update none a).some = f.some := by
   ext
@@ -250,20 +235,21 @@ def withTopSome (f : WithTop α →₀ M) : α →₀ M := f.comapDomain (↑) W
 @[to_dual (attr := simp)]
 lemma withTopSome_apply (f : WithTop α →₀ M) (a : α) : f.withTopSome a = f a := rfl
 
+@[to_dual (attr := simp)]
+lemma withTopSome_update_top (f : WithTop α →₀ M) (m : M) :
+    (f.update ⊤ m).withTopSome = f.withTopSome := by
+  ext; simp [Finsupp.update]
+
 @[to_additive (attr := to_dual)]
 lemma prod_withTopSome_mul [CommMonoid N] {g : WithTop α → M → N} (hg : g ⊤ 0 = 1)
     (f : WithTop α →₀ M) : f.withTopSome.prod (fun a ↦ g a) * g ⊤ (f ⊤) = f.prod g := by
   classical
-  have hsupp : f.support.preimage ((↑) : α → WithTop α) WithTop.coe_injective.injOn
-      = (f.support.erase ⊤).preimage ((↑) : α → WithTop α) WithTop.coe_injective.injOn := by
-    ext a; simp
-  rw [Finsupp.prod, Finsupp.prod, withTopSome, comapDomain_support, hsupp,
-    ← Finset.prod_insert_of_eq_one_if_notMem (a := ⊤) (s := f.support)
-      fun h ↦ by rw [notMem_support_iff.1 h, hg],
-    ← Finset.prod_erase_mul _ _ (Finset.mem_insert_self ⊤ f.support), Finset.erase_insert_eq_erase]
-  congr 1
-  exact Finset.prod_preimage _ _ _ (fun b ↦ g b (f b)) fun b hb hb' ↦
-    absurd (WithTop.ne_top_iff_exists.1 (Finset.ne_of_mem_erase hb)) (by simpa using hb')
+  rw [← withTopSome_update_top f 0, ← erase_eq_update_zero, withTopSome,
+    ← Function.comp_def (g := WithTop.some), prod_comapDomain, mul_comm, mul_prod_erase' f ⊤ g hg]
+  refine ⟨fun _ h ↦ h, WithTop.coe_injective.injOn, fun x hx ↦ ?_⟩
+  cases x with
+  | top => simp at hx
+  | coe a => exact ⟨a, hx, rfl⟩
 
 end WithTop
 

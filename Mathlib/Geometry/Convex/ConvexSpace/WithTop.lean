@@ -124,8 +124,8 @@ lemma sConvexComb_withTop_eq_top : sConvexComb w = ⊤ ↔ w.weights ⊤ ≠ 0 :
 
 @[to_dual (attr := simp)]
 lemma sConvexComb_map_withTopSome (v : StdSimplex R X) :
-    sConvexComb (v.map WithTop.some) = ↑v.sConvexComb := by
-  rw [sConvexComb_withTop_eq_some (mem_range_map_withTopSome.1 ⟨v, rfl⟩), untop_map_some]
+    sConvexComb (v.map WithTop.some) = ↑v.sConvexComb :=
+  sConvexCombWithTop_map_some v
 
 @[to_dual (attr := fun_prop)]
 lemma isAffineMap_withTopSome : IsAffineMap R (.some : X → WithTop X) :=
