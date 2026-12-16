@@ -324,14 +324,13 @@ theorem Char.card_pow_card {F : Type*} [Field F] [Fintype F] {F' : Type*} [Field
   obtain ⟨n', hp', hc'⟩ := FiniteField.card F' _
   let ψ := FiniteField.primitiveChar F F' hch₁
   let FF' := CyclotomicField ψ.n F'
-  have hchar := Algebra.ringChar_eq F' FF'
+  have := ringChar.of_eq (Algebra.ringChar_eq F' FF').symm
   apply (algebraMap F' FF').injective
-  rw [map_pow, map_mul, map_natCast, hc', hchar, Nat.cast_pow]
+  rw [map_pow, map_mul, map_natCast, hc', Nat.cast_pow]
   simp only [← MulChar.ringHomComp_apply]
   have := Fact.mk hp'
-  have := Fact.mk (hchar.subst hp')
-  rw [Ne, ← Nat.prime_dvd_prime_iff_eq hp' hp, ← isUnit_iff_not_dvd_char, hchar] at hch₁
-  exact Char.card_pow_char_pow (hχ₂.comp _) ψ.char (ringChar FF') n' hch₁ (hchar ▸ hch₂)
+  rw [Ne, ← Nat.prime_dvd_prime_iff_eq hp' hp, ← isUnit_iff_not_dvd_char] at hch₁
+  exact Char.card_pow_char_pow (hχ₂.comp _) ψ.char _ n' hch₁ hch₂
        (gaussSum_sq ((ringHomComp_ne_one_iff (RingHom.injective _)).mpr hχ₁) (hχ₂.comp _) ψ.prim)
 
 end GaussSumValues
@@ -362,15 +361,13 @@ theorem FiniteField.two_pow_card {F : Type*} [Fintype F] [Field F] (hF : ringCha
   obtain ⟨n, hp, hc⟩ := FiniteField.card F _
   -- we work in `FF`, the eighth cyclotomic field extension of `F`
   let FF := CyclotomicField 8 F
-  have hchar := Algebra.ringChar_eq F FF
-  have FFp := hchar.subst hp
-  have := Fact.mk FFp
-  have hFF := hchar ▸ hF -- `ringChar FF ≠ 2`
-  have hu : IsUnit (ringChar FF : ZMod 8) := by
+  have := ringChar.of_eq (Algebra.ringChar_eq F FF).symm
+  have := Fact.mk hp
+  have hu : IsUnit (ringChar F : ZMod 8) := by
     rw [isUnit_iff_not_dvd_char, ringChar_zmod_n]
-    rw [Ne, ← Nat.prime_dvd_prime_iff_eq FFp Nat.prime_two] at hFF
+    rw [Ne, ← Nat.prime_dvd_prime_iff_eq hp Nat.prime_two] at hF
     change ¬_ ∣ 2 ^ 3
-    exact mt FFp.dvd_of_dvd_pow hFF
+    exact mt hp.dvd_of_dvd_pow hF
   -- there is a primitive additive character `ℤ/8ℤ → FF`, sending `a + 8ℤ ↦ τ^a`
   -- with a primitive eighth root of unity `τ`
   let ψ₈ := primitiveZModChar 8 F (by convert hp2 3 using 1; norm_cast)
@@ -408,8 +405,8 @@ theorem FiniteField.two_pow_card {F : Type*} [Fintype F] [Field F] (hF : ringCha
     rw [hχ, one_mul, ZMod.card, Nat.cast_ofNat, hg₁]
     linear_combination (4 * τ ^ 2 - 8) * τ_spec
   -- this allows us to apply `card_pow_char_pow` to our situation
-  have h := Char.card_pow_char_pow (R := ZMod 8) hq ψ₈char (ringChar FF) n hu hFF hg
-  rw [ZMod.card, ← hchar, hχ, one_mul, ← hc, ← Nat.cast_pow (ringChar F), ← hc] at h
+  have h := Char.card_pow_char_pow (R := ZMod 8) hq ψ₈char _ n hu hF hg
+  rw [ZMod.card, hχ, one_mul, ← hc, ← Nat.cast_pow (ringChar F), ← hc] at h
   -- finally, we change `2` to `8` on the left-hand side
   convert_to (8 : F) ^ (Fintype.card F / 2) = _
   · rw [(by norm_num : (8 : F) = 2 ^ 2 * 2), mul_pow,
