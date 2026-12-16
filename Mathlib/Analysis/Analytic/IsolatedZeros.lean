@@ -199,7 +199,7 @@ theorem exists_eventuallyEq_pow_smul_ne_zero_iff (hf : AnalyticAt 𝕜 f z₀) :
   · intro hf_ne
     rcases hf with ⟨p, hp⟩
     exact ⟨p.order, _, ⟨_, hp.iterate_dslope_fslope p.order⟩,
-      hp.iterate_dslope_fslope_ne_zero (hf_ne.imp hp.locally_zero_iff.mpr),
+      hp.iterate_dslope_order_ne_zero (hf_ne.imp hp.locally_zero_iff.mpr),
       .of_forall hp.eq_pow_order_mul_iterate_dslope⟩
 
 @[deprecated (since := "2026-10-13")]

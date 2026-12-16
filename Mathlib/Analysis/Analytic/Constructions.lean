@@ -926,7 +926,7 @@ lemma alternatingGeometricSeries_apply_norm [NormOneClass A] (n : ℕ) :
     ‖alternatingGeometricSeries 𝕜 A n‖ = 1 := by
   simp [alternatingGeometricSeries]
 
-lemma one_le_alternatingGeometricSeries_radius [Nontrivial A] :
+lemma one_le_alternatingGeometricSeries_radius :
     1 ≤ (alternatingGeometricSeries 𝕜 A).radius := by
   simpa only [FormalMultilinearSeries.radius_compNeg,
     alternatingGeometricSeries_eq_formalMultilinearSeries_geometric_comp_neg]
@@ -936,20 +936,18 @@ lemma alternatingGeometricSeries_radius [NormOneClass A] :
     (alternatingGeometricSeries 𝕜 A).radius = 1 :=
   FormalMultilinearSeries.ofScalars_radius_eq_of_tendsto A _ one_ne_zero (by simp)
 
-lemma hasFPowerSeriesOnBall_inverse_one_add [HasSummableGeomSeries A] [Nontrivial A] :
+lemma hasFPowerSeriesOnBall_inverse_one_add [HasSummableGeomSeries A] :
     HasFPowerSeriesOnBall (fun x : A ↦ Ring.inverse (1 + x))
       (alternatingGeometricSeries 𝕜 A) 0 1 := by
   rw [alternatingGeometricSeries_eq_formalMultilinearSeries_geometric_comp_neg]
-  convert_to HasFPowerSeriesOnBall ((fun x ↦ Ring.inverse (1 - x)) ∘ (-ContinuousLinearMap.id 𝕜 A))
-    ((formalMultilinearSeries_geometric 𝕜 A).compContinuousLinearMap (-ContinuousLinearMap.id 𝕜 A))
-    0 1
-  · ext; simp
-  convert HasFPowerSeriesOnBall.compContinuousLinearMap _ (r := 1)
-  · simp [← ofReal_norm]
-  · simpa using (hasFPowerSeriesOnBall_inverse_one_sub 𝕜 A)
+  have : HasFPowerSeriesOnBall (fun x ↦ (1 - x)⁻¹ʳ) (formalMultilinearSeries_geometric 𝕜 A)
+      ((-ContinuousLinearMap.id 𝕜 A) 0) 1 := by
+    simpa using (hasFPowerSeriesOnBall_inverse_one_sub 𝕜 A)
+  convert this.compContinuousLinearMap.mono one_pos ?_ <;>
+    simp [ContinuousLinearMap.eNorm_id_le]
 
 @[fun_prop]
-lemma analyticAt_inverse_one_add [HasSummableGeomSeries A] [Nontrivial A] :
+lemma analyticAt_inverse_one_add [HasSummableGeomSeries A] :
     AnalyticAt 𝕜 (fun x : A ↦ Ring.inverse (1 + x)) 0 :=
   ⟨_, ⟨_, hasFPowerSeriesOnBall_inverse_one_add 𝕜 A⟩⟩
 
@@ -1112,14 +1110,14 @@ theorem analyticAt_smul_iff_right (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0)
   exact analyticWithinAt_smul_iff_right hf hf₀
 
 /-- A function is analytic at a point iff it is analytic after scalar
-  multiplication with a non-vanishing analytic function. -/
+multiplication with a non-vanishing analytic function. -/
 @[deprecated analyticAt_fun_smul_iff_right +typeChanged (since := "2026-12-14")]
 theorem analyticAt_iff_analytic_fun_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
     AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (fun z ↦ f z • g z) z :=
   analyticAt_fun_smul_iff_right h₁f h₂f |>.symm
 
 /-- A function is analytic at a point iff it is analytic after scalar
-  multiplication with a non-vanishing analytic function. -/
+multiplication with a non-vanishing analytic function. -/
 @[deprecated analyticAt_smul_iff_right +typeChanged (since := "2026-12-14")]
 theorem analyticAt_iff_analytic_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
     AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f • g) z :=
@@ -1217,7 +1215,7 @@ theorem Finset.analyticOnNhd_sum {f : α → E → F} {s : Set E}
   fun z zs ↦ N.analyticAt_sum (fun n m ↦ h n m z zs)
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun Finset.analyticWithinAt_fun_prod]
+@[to_fun analyticWithinAt_fun_prod]
 theorem Finset.analyticWithinAt_prod {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} {s : Set E} (N : Finset α) (h : ∀ n ∈ N, AnalyticWithinAt 𝕜 (f n) s c) :
     AnalyticWithinAt 𝕜 (∏ n ∈ N, f n) s c :=
@@ -1225,11 +1223,11 @@ theorem Finset.analyticWithinAt_prod {A : Type*} [NormedCommRing A] [NormedAlgeb
     analyticWithinAt_const h
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun (attr := fun_prop) analyticAt_fun_prod]
+@[to_fun (attr := fun_prop) Finset.analyticAt_fun_prod]
 theorem Finset.analyticAt_prod {α : Type*} {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} (N : Finset α) (h : ∀ n ∈ N, AnalyticAt 𝕜 (f n) c) :
     AnalyticAt 𝕜 (∏ n ∈ N, f n) c := by
-  simp only [← analyticWithinAt_univ] at h ⊢
+  simp_rw [← analyticWithinAt_univ] at h ⊢
   exact N.analyticWithinAt_prod h
 
 /-- Finite products of analytic functions are analytic -/
@@ -1240,13 +1238,13 @@ theorem Finset.analyticOn_prod {A : Type*} [NormedCommRing A] [NormedAlgebra �
   fun z zs ↦ N.analyticWithinAt_prod (fun n m ↦ h n m z zs)
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun (attr := fun_prop) analyticOnNhd_fun_prod]
+@[to_fun (attr := fun_prop) Finset.analyticOnNhd_fun_prod]
 theorem Finset.analyticOnNhd_prod {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {s : Set E} (N : Finset α) (h : ∀ n ∈ N, AnalyticOnNhd 𝕜 (f n) s) :
     AnalyticOnNhd 𝕜 (∏ n ∈ N, f n) s :=
   fun z zs ↦ N.analyticAt_prod (fun n m ↦ h n m z zs)
 
-/-- Finproducts of analytic functions are analytic. -/
+/-- Finproducts of analytic functions are analytic -/
 @[fun_prop]
 theorem analyticAt_finprod {α : Type*} {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} (h : ∀ a, AnalyticAt 𝕜 (f a) c) :
