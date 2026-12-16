@@ -20,13 +20,13 @@ In this file, we prove that power-multiplicative ring norms are bounded on integ
 
 ## Main Results
 
-* `IsPowMul.map_le_one_of_isIntegral`: if a power-multiplicative ring norm on an extension `B`
+* `IsPowMul.map_le_one_of_isIntegral`: if a power-multiplicative ring norm `f` on an extension `B`
   of `A` is bounded on the image of `A`, then `f` is bounded by `1` on integral elements of `B`.
-* `IsPowMul.map_eq_one_of_isIntegral`: if a power-multiplicative ring norm on an
+* `IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul`: if a power-multiplicative
+  nonarchimedean ring norm on an extension `B` of `A` is bounded by `1` on the image of `A`, then
+  `f` is bounded by `1` on integral elements of `B`.
+* `IsPowMul.map_eq_one_of_isIntegral`: if a power-multiplicative ring norm `f` on an
   integral extension `L` of `K` is bounded on the image of `K`, then `f` is trivial.
-
-When `f` is a seminorm, the assumption that `f` is bounded on the image of `A` (resp. `K`) is
-equivalent to `A` (resp. `L`) having bounded (resp. trivial) norm.
 -/
 
 public section
