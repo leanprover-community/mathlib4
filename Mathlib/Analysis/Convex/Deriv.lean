@@ -560,10 +560,10 @@ lemma le_slope_of_hasDerivWithinAt_Ioi (hfc : ConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' (Ioi x) x) :
     f' ≤ slope f x y := by
   apply le_of_tendsto <| (hasDerivWithinAt_iff_tendsto_slope' self_notMem_Ioi).mp hf'
-  simp_rw [eventually_nhdsWithin_iff, slope_def_field]
+  rw [eventually_nhdsWithin_iff]
   filter_upwards [eventually_lt_nhds hxy] with t ht (ht' : x < t)
-  refine hfc.secant_mono hx (?_ : t ∈ S) hy ht'.ne' hxy.ne' ht.le
-  exact hfc.1.ordConnected.out hx hy ⟨ht'.le, ht.le⟩
+  exact hfc.slope_mono hx ⟨hfc.1.ordConnected.out hx hy ⟨ht'.le, ht.le⟩, ht'.ne'⟩
+    ⟨hy, hxy.ne'⟩ ht.le
 
 /-- Reformulation of `ConvexOn.le_slope_of_hasDerivWithinAt_Ioi` using `derivWithin`. -/
 lemma rightDeriv_le_slope (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
@@ -622,10 +622,10 @@ lemma slope_le_of_hasDerivWithinAt_Iio (hfc : ConvexOn ℝ S f)
     (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y) (hf' : HasDerivWithinAt f f' (Iio y) y) :
     slope f x y ≤ f' := by
   apply ge_of_tendsto <| (hasDerivWithinAt_iff_tendsto_slope' self_notMem_Iio).mp hf'
-  simp_rw [eventually_nhdsWithin_iff, slope_comm f x y, slope_def_field]
+  simp_rw [eventually_nhdsWithin_iff, slope_comm f x y]
   filter_upwards [eventually_gt_nhds hxy] with t ht (ht' : t < y)
-  refine hfc.secant_mono hy hx (?_ : t ∈ S) hxy.ne ht'.ne ht.le
-  exact hfc.1.ordConnected.out hx hy ⟨ht.le, ht'.le⟩
+  exact hfc.slope_mono hy ⟨hx, hxy.ne⟩ ⟨hfc.1.ordConnected.out hx hy ⟨ht.le, ht'.le⟩, ht'.ne⟩
+    ht.le
 
 /-- Reformulation of `ConvexOn.slope_le_of_hasDerivWithinAt_Iio` using `derivWithin`. -/
 lemma slope_le_leftDeriv (hfc : ConvexOn ℝ S f) (hx : x ∈ S) (hy : y ∈ S) (hxy : x < y)
@@ -697,21 +697,13 @@ theorem monotoneOn_deriv (hfc : ConvexOn ℝ S f) (hfd : ∀ x ∈ S, Differenti
 
 lemma isMinOn_of_leftDeriv_nonpos_of_rightDeriv_nonneg (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_ld : derivWithin f (Iio x) x ≤ 0) (hf_rd : 0 ≤ derivWithin f (Ioi x) x) :
-    IsMinOn f S x := by
-  intro y hy
-  rcases lt_trichotomy x y with hxy | h_eq | hyx
-  · suffices 0 ≤ slope f x y by
-      simp only [slope_def_field, div_nonneg_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hxy, and_false, or_false] at this
-      exact this.1
-    exact hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
-  · simp [h_eq]
-  · suffices slope f x y ≤ 0 by
-      simp only [slope_def_field, div_nonpos_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hyx, and_false, or_false] at this
-      exact this.1
-    rw [slope_comm]
-    exact (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
+    IsMinOn f S x := isMinOn_iff.2 fun y hy ↦ by
+  obtain hxy | rfl | hyx := lt_trichotomy x y
+  · exact (slope_nonneg_iff_of_le hxy.le).1 <|
+      hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
+  · rfl
+  · exact (slope_nonpos_iff_of_le hyx.le).1 <|
+      (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
 
 lemma isMinOn_of_rightDeriv_eq_zero (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_rd : derivWithin f (Ioi x) x = 0) :
