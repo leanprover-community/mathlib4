@@ -14,6 +14,9 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.Data.List.Indexes
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Digits of a natural number
 
@@ -53,14 +56,14 @@ theorem eq_mapIdx_digits_sum (b n : ℕ) :
   rw [← ofDigits_eq_sum_mapIdx b (digits b n), ofDigits_digits]
 
 /-!
-### Properties
+## Properties
 
 This section contains various lemmas of properties relating to `digits` and `ofDigits`.
 -/
 
 theorem length_digits (b n : ℕ) (hb : 1 < b) (hn : n ≠ 0) :
     (b.digits n).length = b.log n + 1 := by
-  induction n using Nat.strong_induction_on with | _ n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rw [digits_eq_cons_digits_div hb hn, List.length]
   by_cases h : n / b = 0
   · simp [h]
@@ -211,7 +214,7 @@ theorem sub_one_mul_sum_log_div_pow_eq_sub_sum_digits {p : ℕ} (n : ℕ) :
     cases n
     all_goals simp
 
-/-! ### Binary -/
+/-! ## Binary -/
 
 theorem digits_two_eq_bits (n : ℕ) : digits 2 n = n.bits.map fun b => cond b 1 0 := by
   simp only [Bool.cond_eq_ite]
@@ -226,7 +229,7 @@ theorem digits_two_eq_bits (n : ℕ) : digits 2 n = n.bits.map fun b => cond b 1
       · simpa [Nat.bit, pos_iff_ne_zero]
     · simpa [Nat.bit, add_comm, digits_add 2 one_lt_two 1 n, Nat.add_mul_div_left]
 
-/-! ### Modular Arithmetic -/
+/-! ## Modular Arithmetic -/
 
 -- This is really a theorem about polynomials.
 theorem dvd_ofDigits_sub_ofDigits {α : Type*} [CommRing α] {a b k : α} (h : k ∣ a - b)
@@ -264,7 +267,7 @@ theorem head!_digits {b n : ℕ} (h : b ≠ 1) : (Nat.digits b n).head! = n % b 
       rw [Nat.ofDigits_mod_eq_head! _ _]
       exact (Nat.mod_eq_of_lt (Nat.digits_lt_base hb <| List.head!_mem_self <|
           Nat.digits_ne_nil_iff_ne_zero.mpr <| Nat.succ_ne_zero n)).symm
-  · rcases n with _ | _ <;> simp_all [show b = 0 by lia]
+  · rcases n with _ | _ <;> simp [show b = 0 by lia]
 
 theorem ofDigits_zmodeq' (b b' : ℤ) (k : ℕ) (h : b ≡ b' [ZMOD k]) (L : List ℕ) :
     ofDigits b L ≡ ofDigits b' L [ZMOD k] := by
@@ -320,7 +323,7 @@ theorem getD_digits (n i : ℕ) {b : ℕ} (h : 2 ≤ b) : (digits b n).getD i 0 
       simp
     · simp [IH _ (le_of_lt_succ (div_lt_self' n b)), pow_succ', Nat.div_div_eq_div_mul]
 
-/-! ### Bijection -/
+/-! ## Bijection -/
 
 open List
 
