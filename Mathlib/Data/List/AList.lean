@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.List.Sigma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Association Lists
 
@@ -30,7 +33,7 @@ provides ways to access, modify, and combine `AList`s.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Association_list>
+* {url}`https://en.wikipedia.org/wiki/Association_list`
 -/
 
 @[expose] public section

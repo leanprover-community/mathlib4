@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Matrix.Invertible
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonsingular inverses
 
@@ -45,7 +48,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix
+  * {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 

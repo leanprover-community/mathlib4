@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuous bilinear maps on `MeasureTheory.Lp` spaces
 
 Given a continuous bilinear map `B : E →L[𝕜] F →L[𝕜] G`, we define an associated map
@@ -31,7 +34,7 @@ open scoped NNReal
 
 noncomputable section
 
-/-! ### Induced bilinear maps -/
+/-! ## Induced bilinear maps -/
 
 section Bilinear
 
@@ -163,6 +166,16 @@ lemma lpPairing_eq_integral (f : Lp E p μ) (g : Lp F q μ) :
   simpa [lpPairing, ← L1.integral_eq', L1.integral_eq_integral] using
     integral_congr_ae <| B.coeFn_holder _ _
 
+lemma norm_lpPairing_apply_apply_le (f : Lp E p μ) (g : Lp F q μ) :
+    ‖B.lpPairing μ p q f g‖ ≤ ‖B‖ * ‖f‖ * ‖g‖ := calc
+  ‖B.lpPairing μ p q f g‖ = ‖L1.integral (B.holder 1 f g)‖ := by
+    rw [lpPairing_eq_integral, L1.integral_eq_integral, integral_congr_ae (B.coeFn_holder f g)]
+  _ ≤ ‖B.holder 1 f g‖ := L1.norm_integral_le _
+  _ ≤ ‖B‖ * ‖f‖ * ‖g‖ := B.norm_holder_apply_apply_le f g
+
+lemma norm_lpPairing_le : ‖B.lpPairing μ p q‖ ≤ ‖B‖ :=
+  opNorm_le_bound₂ _ (norm_nonneg B) B.norm_lpPairing_apply_apply_le
+
 end ContinuousLinearMap
 
 end Bilinear
@@ -170,7 +183,7 @@ end Bilinear
 namespace MeasureTheory
 namespace Lp
 
-/-! ### Heterogeneous scalar multiplication
+/-! ## Heterogeneous scalar multiplication
 
 While the previous section is _nominally_ more general than this one, and indeed, we could
 use the constructions of the previous section to define the scalar multiplication herein,

@@ -10,6 +10,9 @@ public import Mathlib.Topology.EMetricSpace.Defs
 
 import Mathlib.Tactic.Basify.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pseudo-metric spaces
 
@@ -136,7 +139,7 @@ We make the uniformity/topology part of the data instead of deriving it from the
 ensures that we do not get a diamond when doing
 `[PseudoMetricSpace α] [PseudoMetricSpace β] : TopologicalSpace (α × β)`:
 The product metric and product topology agree, but not definitionally so.
-See Note [forgetful inheritance]. -/
+See {library_note}`forgetful inheritance`. -/
 @[wikidata Q1397059]
 class PseudoMetricSpace (α : Type u) : Type u extends Dist α where
   dist_self : ∀ x : α, dist x x = 0
@@ -1064,8 +1067,8 @@ theorem Metric.eball_top (x : α) : eball x ⊤ = univ :=
 
 /-- Build a new pseudometric space from an old one where the bundled uniform structure is provably
 (but typically non-definitionally) equal to some given uniform structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev PseudoMetricSpace.replaceUniformity {α} [U : UniformSpace α] (m : PseudoMetricSpace α)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace]) : PseudoMetricSpace α :=
@@ -1086,8 +1089,8 @@ example {α} [U : UniformSpace α] (m : PseudoMetricSpace α)
 
 /-- Build a new pseudometric space from an old one where the bundled topological structure is
 provably (but typically non-definitionally) equal to some given topological structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev PseudoMetricSpace.replaceTopology {γ} [U : TopologicalSpace γ] (m : PseudoMetricSpace γ)
     (H : U = m.toUniformSpace.toTopologicalSpace) : PseudoMetricSpace γ :=
@@ -1102,7 +1105,7 @@ theorem PseudoMetricSpace.replaceTopology_eq {γ} [U : TopologicalSpace γ] (m :
 is everywhere finite, by pushing the edistance to reals. We set it up so that the edist and the
 uniformity are defeq in the pseudometric space and the pseudoemetric space. In this definition, the
 distance is given separately, to be able to prescribe some expression which is not defeq to the
-push-forward of the edistance to reals. See note [reducible non-instances]. -/
+push-forward of the edistance to reals. See {library_note}`reducible non-instances`. -/
 abbrev PseudoEMetricSpace.toPseudoMetricSpaceOfDist {X : Type*} [e : PseudoEMetricSpace X]
     (dist : X → X → ℝ) (dist_nonneg : ∀ x y, 0 ≤ dist x y)
     (h : ∀ x y, edist x y = .ofReal (dist x y)) : PseudoMetricSpace X where
@@ -1138,8 +1141,8 @@ abbrev boundedComponent.pseudoMetricSpace {X : Type*} [PseudoEMetricSpace X] (a 
 
 /-- Build a new pseudometric space from an old one where the bundled bornology structure is provably
 (but typically non-definitionally) equal to some given bornology structure.
-See Note [forgetful inheritance].
-See Note [reducible non-instances].
+See {library_note}`forgetful inheritance`.
+See {library_note}`reducible non-instances`.
 -/
 abbrev PseudoMetricSpace.replaceBornology {α} [B : Bornology α] (m : PseudoMetricSpace α)
     (H : ∀ s, @IsBounded _ B s ↔ @IsBounded _ PseudoMetricSpace.toBornology s) :
