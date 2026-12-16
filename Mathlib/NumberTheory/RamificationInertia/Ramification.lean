@@ -189,9 +189,9 @@ lemma ramificationIdx'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
   congr 1
   ext n
   simp only [Set.mem_ofPred_eq, Ideal.map_le_iff_le_comap]
-  rw [← e.toRingHom_toRingEquiv, ← RingEquiv.symm_symm (e : S ≃+* S₁), ← map_comap_of_equiv,
-    ← Ideal.map_pow, map_comap_of_equiv, comap_comap, RingEquiv.symm_symm, e.toRingHom_toRingEquiv,
-    ← e.toRingHom_toAlgHom, AlgHom.comp_algebraMap]
+  rw [← RingEquiv.symm_symm (e : S ≃+* S₁), ← map_comap_of_equiv, ← Ideal.map_pow,
+    map_comap_of_equiv, comap_comap, RingEquiv.symm_symm, ← e.toRingHom_toAlgHom,
+    AlgHom.comp_algebraMap]
 
 @[deprecated (since := "2026-07-01")] alias ramificationIdx_comap_eq := ramificationIdx'_comap_eq
 

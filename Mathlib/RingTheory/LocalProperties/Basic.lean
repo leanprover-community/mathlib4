@@ -442,8 +442,8 @@ lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization
   intro r
   obtain ⟨T, _, _, _, hT⟩ := hT r
   convert hP'.1 _ (Localization.algEquiv (R := S) (Submonoid.powers (r : S)) T).symm.toRingEquiv hT
-  rw [← RingHom.comp_assoc, AlgEquiv.toRingHom_toRingEquiv, Localization.toRingHom_symm_algEquiv,
-    IsLocalization.map_comp, RingHom.comp_id]
+  rw [← RingHom.comp_assoc, Localization.toRingHom_symm_algEquiv, IsLocalization.map_comp,
+    RingHom.comp_id]
 
 section
 

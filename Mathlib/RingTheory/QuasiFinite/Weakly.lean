@@ -204,8 +204,7 @@ lemma baseChange (p : Ideal S) [p.IsPrime] [WeaklyQuasiFiniteAt R p]
     (Ideal.quotientKerAlgEquivOfSurjective hφ₁)
   refine .of_surjectiveOnStalks (q.map φ.toRingHom) e.symm.toAlgHom
     e.symm.toRingEquiv.surjectiveOnStalks _ ?_
-  rw [AlgEquiv.toRingHom_toAlgHom_eq_toRingHom_toRingEquiv, AlgEquiv.symm_toRingEquiv,
-    Ideal.comap_symm, Ideal.map_map]
+  rw [AlgEquiv.toRingHom_toAlgHom, AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map]
   rfl
 
 open _root_.TensorProduct in

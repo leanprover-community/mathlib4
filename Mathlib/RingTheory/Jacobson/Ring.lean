@@ -625,8 +625,8 @@ private lemma aux_IH {R : Type u} {S : Type v} {T : Type w}
   have h_eq : algebraMap R (T ⧸ P) =
     w.toRingEquiv.toRingHom.comp (w'.toRingHom.comp (algebraMap R (S ⧸ Q'))) := by
     ext r
-    simp only [AlgEquiv.toRingHom_toRingEquiv, AlgHom.comp_algebraMap_of_tower, coe_comp,
-      AlgEquiv.coe_toRingHom, Function.comp_apply, AlgEquiv.commutes]
+    simp only [AlgHom.comp_algebraMap_of_tower, coe_comp, AlgEquiv.coe_toRingHom,
+      Function.comp_apply, AlgEquiv.commutes]
   rw [h_eq]
   apply RingHom.IsIntegral.trans
   · apply RingHom.IsIntegral.trans

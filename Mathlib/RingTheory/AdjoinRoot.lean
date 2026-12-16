@@ -461,8 +461,9 @@ def mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h : Associated (p.map
   .ofAlgHom
     (mapAlgHom f p q h.symm.dvd)
     (mapAlgHom f.symm q p <| by
-      have : f.symm.toRingHom.comp f.toRingHom = .id S := by ext; exact f.symm_apply_apply _
-      simpa [Polynomial.map_map, this] using! map_dvd f.symm.toRingHom h.dvd)
+      have : f.symm.toRingHom.comp f.toRingHom = .id S := by
+        ext; exact f.symm_apply_apply _
+      simpa [Polynomial.map_map, -RingEquiv.symm_mk, this] using! map_dvd f.symm.toRingHom h.dvd)
     (by ext <;> simp) (by ext <;> simp)
 
 @[simp] lemma coe_mapAlgEquiv (f : S ≃ₐ[R] T) (p : S[X]) (q : T[X]) (h) :
@@ -1137,8 +1138,7 @@ noncomputable def quotientEquivQuotientMinpolyMap (pb : PowerBasis R S) (I : Ide
                   (AdjoinRoot.equiv' (minpoly R pb.gen) pb
                         (by rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self])
                         (minpoly.aeval _ _)).symm.toRingEquiv
-                  (by rw [Ideal.map_map, AlgEquiv.toRingHom_toRingEquiv,
-                      ← AlgEquiv.toRingHom_toAlgHom, ← AdjoinRoot.algebraMap_eq,
+                  (by rw [Ideal.map_map, ← AlgEquiv.toRingHom_toAlgHom, ← AdjoinRoot.algebraMap_eq,
                       AlgHom.comp_algebraMap]))
                 (algebraMap R (S ⧸ I.map (algebraMap R S)) x) = algebraMap R _ x from fun x => by
                   rw [← Ideal.Quotient.mk_algebraMap, Ideal.quotientEquiv_apply,
