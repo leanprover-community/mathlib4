@@ -115,7 +115,7 @@ scoped notation "Hₜ" => continuousCohomology
 `n`-th continuous cohomology `Hⁿ(G, X)`. -/
 scoped notation "HₜFunct" => continuousCohomologyFunctor
 
-lemma continuousCohomologyFunctor_obj (n : ℕ) : (HₜFunct k G n).obj = Hₜ n := rfl
+lemma _root_.continuousCohomologyFunctor_obj (n : ℕ) : (HₜFunct k G n).obj = Hₜ n := rfl
 
 variable {k G}
 variable (X) in
