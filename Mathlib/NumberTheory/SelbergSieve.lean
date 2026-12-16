@@ -21,7 +21,8 @@ term of the Λ² sieve.
 We mostly follow the treatment outlined by Heath-Brown in the notes to an old graduate course. One
 minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(n)}{n}$.
 
-## Results
+## Main statements
+
 * `siftedSum_le_mainSum_errSum_of_UpperBoundSieve` - Every upper bound sieve gives an upper bound
   on the size of the sifted set in terms of `mainSum` and `errSum`
 * `upperMoebius_of_lambda_sq` - Lambda squared weights produce upper bound sieves
@@ -29,8 +30,8 @@ minor notational difference is that we write $\nu(n)$ in place of $\frac{\omega(
 
 ## References
 
-* [Heath-Brown, *Lectures on sieves*][heathbrown2002lecturessieves]
-* [Koukoulopoulos, *The Distribution of Prime Numbers*][MR3971232]
+* [Heath-Brown, _Lectures on sieves_][heathbrown2002lecturessieves]
+* [Koukoulopoulos, _The Distribution of Prime Numbers_][MR3971232]
 -/
 
 @[expose] public section
@@ -41,7 +42,8 @@ open scoped ArithmeticFunction.Moebius
 
 open Finset Real Nat ArithmeticFunction
 
-/-- We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
+/--
+We set up a sieve problem as follows. Take a finite set of natural numbers `A`, whose elements
 are weighted by a sequence `a n`. Also take a finite set of primes `P`, represented by a squarefree
 natural number. These are the primes that we will sift from our set `A`. Suppose we can approximate
 `∑ n ∈ A with d ∣ n, a n = ν d * X + R d`, where `X` is an approximation to the total size of `A`
@@ -49,7 +51,8 @@ and `ν` is a multiplicative arithmetic function such that `0 < ν p < 1` for al
 
 Then a sieve-type theorem will give us an upper (or lower) bound on the size of the sifted sum
 `∑ n ∈ support with n.Coprime P, a n`, obtained by removing any elements of `A` that are a
-multiple of a prime in `P`. -/
+multiple of a prime in `P`.
+-/
 structure BoundingSieve where
   /-- The set of natural numbers that is to be sifted. The fundamental lemma yields an upper bound
   on the size of this set after the multiples of small primes have been removed. -/
@@ -160,7 +163,6 @@ theorem nu_lt_one_of_dvd_prodPrimes {d : ℕ} (hdP : d ∣ s.prodPrimes) (hd_ne_
 /-- The weight of all the elements that are a multiple of `d`. -/
 @[simp]
 def multSum (d : ℕ) : ℝ := ∑ n ∈ s.support, if d ∣ n then s.weights n else 0
-
 
 /-- The remainder term in the approximation A_d = ν (d) X + R_d. This is the degree to which `nu`
   fails to approximate the proportion of the weight that is a multiple of `d`. -/

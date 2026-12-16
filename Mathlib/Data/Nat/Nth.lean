@@ -13,6 +13,9 @@ public import Mathlib.Order.SuccPred.Nat
 import Mathlib.Data.List.GetD
 import Mathlib.Order.Interval.Set.Monotone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `n`th Number Satisfying a Predicate
 
@@ -32,7 +35,7 @@ and provides lemmas that deal with this function and its connection to `Nat.coun
 * `Nat.nth_eq_orderIsoOfNat`: For an infinitely-often true predicate, `nth` agrees with the
   order-isomorphism of the subtype to the natural numbers.
 
-## Implementation details
+## Implementation notes
 
 Much of the below was written before `Set.encard` existed and partly for this reason uses the
 pattern `∀ hf : Set.Finite (Set.ofPred p), n < hf.toFinset.card` rather than `n < {x | p x}.encard`.
@@ -45,7 +48,6 @@ Future work should address how lemmas that use these should be written.
 -/
 
 @[expose] public section
-
 
 open Finset
 
@@ -66,7 +68,6 @@ variable {p}
 /-!
 ### Lemmas about `Nat.nth` on a finite set
 -/
-
 
 theorem nth_of_card_le (hf : (Set.ofPred p).Finite) {n : ℕ} (hn : #hf.toFinset ≤ n) :
     nth p n = 0 := by rw [nth, dite_eq_left hf, List.getD_eq_default]; rwa [Finset.length_sort]
@@ -143,7 +144,7 @@ theorem nth_eq_orderIsoOfNat (hf : (Set.ofPred p).Infinite) :
 
 theorem nth_strictMono (hf : (Set.ofPred p).Infinite) : StrictMono (nth p) := by
   rw [nth_eq_orderIsoOfNat hf]
-  exact (Subtype.strictMono_coe _).comp (OrderIso.strictMono _)
+  exact (Subtype.val_strictMono _).comp (OrderIso.strictMono _)
 
 theorem nth_injective (hf : (Set.ofPred p).Infinite) : Function.Injective (nth p) :=
   (nth_strictMono hf).injective

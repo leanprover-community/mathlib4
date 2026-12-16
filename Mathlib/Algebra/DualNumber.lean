@@ -38,7 +38,6 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 @[expose] public section
 
-
 variable {R A B : Type*}
 
 /-- The type of dual numbers, numbers of the form $a + bε$ where $ε^2 = 0$.
@@ -71,7 +70,6 @@ theorem snd_eps [Zero R] [One R] : snd ε = (1 : R) :=
   rfl
 
 /-- A version of `TrivSqZeroExt.snd_mul` with `*` instead of `•`. -/
-@[simp]
 theorem snd_mul [Semiring R] (x y : R[ε]) : snd (x * y) = fst x * snd y + snd x * fst y :=
   rfl
 
@@ -138,13 +136,15 @@ lemma ringHom_ext {R' : Type*} [CommSemiring R'] {f g : R[ε] →+* R'}
       commutes' r := congr($h₀ r).symm }
   congrm $(show f' = g' from algHom_ext hε).toRingHom
 
-/-- A universal property of the dual numbers, providing a unique `A[ε] →ₐ[R] B` for every map
+/--
+A universal property of the dual numbers, providing a unique `A[ε] →ₐ[R] B` for every map
 `f : A →ₐ[R] B` and a choice of element `e : B` which squares to `0` and commutes with the range of
 `f`.
 
 This isomorphism is named to match the similar `Complex.lift`.
 Note that when `f : R →ₐ[R] B := Algebra.ofId R B`, the commutativity assumption is automatic, and
-we are free to choose any element `e : B`. -/
+we are free to choose any element `e : B`.
+-/
 def lift :
     {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)} ≃ (A[ε] →ₐ[R] B) := by
   refine Equiv.trans ?_ TrivSqZeroExt.liftEquiv
@@ -219,7 +219,7 @@ theorem range_inlAlgHom_sup_adjoin_eps :
 @[simp]
 theorem range_lift
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
-    (lift fe).range = fe.1.1.range ⊔ R[fe.1.2] := by
+    (lift fe).range = fe.val.1.range ⊔ R[fe.val.2] := by
   simp_rw [← Algebra.map_top, ← range_inlAlgHom_sup_adjoin_eps, Algebra.map_sup,
     AlgHom.map_adjoin, ← AlgHom.range_comp, Set.image_singleton, lift_apply_eps, lift_comp_inlHom,
     Algebra.map_top]

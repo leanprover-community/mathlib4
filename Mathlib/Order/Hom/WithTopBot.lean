@@ -24,7 +24,6 @@ so they change the type of the homomorphism.
 
 @[expose] public section
 
-
 variable {α β γ : Type*}
 
 namespace WithTop
@@ -141,7 +140,7 @@ variable [LE α] [LE β]
 protected def withBotMap (f : α ↪o β) : WithBot α ↪o WithBot β where
   toFun := WithBot.map f
   inj' := WithBot.map_injective f.injective
-  map_rel_iff' := WithBot.map_le_iff f f.map_rel_iff
+  map_rel_iff' := WithBot.map_le_map_iff f f.map_rel_iff
 
 -- `simps` could generate this theorem, but `to_dual` is not happy with that version.
 @[to_dual (attr := simp)]
@@ -271,7 +270,7 @@ protected def withTop (f : LatticeHom α β) : LatticeHom (WithTop α) (WithTop 
 /-- Adjoins a `⊥` to the domain and codomain of a `LatticeHom`. -/
 @[to_dual existing]
 protected def withBot (f : LatticeHom α β) : LatticeHom (WithBot α) (WithBot β) :=
-  { f.toInfHom.withBot with toSupHom := f.toSupHom.withBot }
+  { f.toSupHom.withBot, f.toInfHom.withBot with }
 
 -- Porting note: `simps` doesn't generate those
 @[to_dual (attr := simp, norm_cast)]

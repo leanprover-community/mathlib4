@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Submodule
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Some results on tensor product of subalgebras
 
@@ -18,13 +21,13 @@ Let `A` and `B` be `R`-subalgebras in `S` (`Subalgebra R S`). We define some lin
 induced by the multiplication in `S`, which are
 mainly used in the definition of linearly disjointness.
 
-- `Subalgebra.mulMap`: the natural `R`-algebra homomorphism `A ⊗[R] B →ₐ[R] S`
+* `Subalgebra.mulMap`: the natural `R`-algebra homomorphism `A ⊗[R] B →ₐ[R] S`
   induced by the multiplication in `S`, whose image is `A ⊔ B` (`Subalgebra.mulMap_range`).
 
-- `Subalgebra.mulMap'`: the natural `R`-algebra homomorphism `A ⊗[R] B →ₗ[R] A ⊔ B`
+* `Subalgebra.mulMap'`: the natural `R`-algebra homomorphism `A ⊗[R] B →ₗ[R] A ⊔ B`
   induced by multiplication in `S`, which is surjective (`Subalgebra.mulMap'_surjective`).
 
-- `Subalgebra.lTensorBot`, `Subalgebra.rTensorBot`: the natural isomorphism of `R`-algebras between
+* `Subalgebra.lTensorBot`, `Subalgebra.rTensorBot`: the natural isomorphism of `R`-algebras between
   `i(R) ⊗[R] A` and `A`, resp. `A ⊗[R] i(R)` and `A`, induced by multiplication in `S`,
   here `i : R → S` is the structure map. They generalize `Algebra.TensorProduct.lid`
   and `Algebra.TensorProduct.rid`, as `i(R)` is not necessarily isomorphic to `R`.
@@ -50,17 +53,19 @@ namespace Subalgebra
 
 variable (A : Subalgebra R S)
 
-/-- If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
+/--
+If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
 `i(R) ⊗[R] A` and `A` induced by multiplication in `S`, here `i : R → S` is the structure map.
 This generalizes `Algebra.TensorProduct.lid` as `i(R)` is not necessarily isomorphic to `R`.
 
-This is the `Subalgebra` version of `Submodule.lTensorOne` -/
+This is the `Subalgebra` version of `Submodule.lTensorOne`
+-/
 def lTensorBot : (⊥ : Subalgebra R S) ⊗[R] A ≃ₐ[R] A := by
   refine Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct (toSubmodule A).lTensorOne ?_ ?_
   · rintro x y a b
-    obtain ⟨x', hx⟩ := Algebra.mem_bot.1 x.2
+    obtain ⟨x', hx⟩ := Algebra.mem_bot.1 x.property
     replace hx : algebraMap R _ x' = x := Subtype.val_injective hx
-    obtain ⟨y', hy⟩ := Algebra.mem_bot.1 y.2
+    obtain ⟨y', hy⟩ := Algebra.mem_bot.1 y.property
     replace hy : algebraMap R _ y' = y := Subtype.val_injective hy
     rw [← hx, ← hy, ← map_mul, (toSubmodule A).lTensorOne_tmul x' a,
       (toSubmodule A).lTensorOne_tmul y' b, (toSubmodule A).lTensorOne_tmul (x' * y') (a * b),
@@ -81,17 +86,19 @@ theorem lTensorBot_one_tmul (a : A) : A.lTensorBot (1 ⊗ₜ[R] a) = a :=
 theorem lTensorBot_symm_apply (a : A) : A.lTensorBot.symm a = 1 ⊗ₜ[R] a := rfl
 
 variable (A) in
-/-- If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
+/--
+If `A` is a subalgebra of `S/R`, there is the natural `R`-algebra isomorphism between
 `A ⊗[R] i(R)` and `A` induced by multiplication in `S`, here `i : R → S` is the structure map.
 This generalizes `Algebra.TensorProduct.rid` as `i(R)` is not necessarily isomorphic to `R`.
 
-This is the `Subalgebra` version of `Submodule.rTensorOne` -/
+This is the `Subalgebra` version of `Submodule.rTensorOne`
+-/
 def rTensorBot : A ⊗[R] (⊥ : Subalgebra R S) ≃ₐ[R] A := by
   refine Algebra.TensorProduct.algEquivOfLinearEquivTensorProduct (toSubmodule A).rTensorOne ?_ ?_
   · rintro a b x y
-    obtain ⟨x', hx⟩ := Algebra.mem_bot.1 x.2
+    obtain ⟨x', hx⟩ := Algebra.mem_bot.1 x.property
     replace hx : algebraMap R _ x' = x := Subtype.val_injective hx
-    obtain ⟨y', hy⟩ := Algebra.mem_bot.1 y.2
+    obtain ⟨y', hy⟩ := Algebra.mem_bot.1 y.property
     replace hy : algebraMap R _ y' = y := Subtype.val_injective hy
     rw [← hx, ← hy, ← map_mul, (toSubmodule A).rTensorOne_tmul x' a,
       (toSubmodule A).rTensorOne_tmul y' b, (toSubmodule A).rTensorOne_tmul (x' * y') (a * b),
@@ -166,7 +173,7 @@ theorem linearEquivIncludeRange_tmul (x y) :
 
 @[simp]
 theorem linearEquivIncludeRange_symm_tmul (x y) :
-    (linearEquivIncludeRange R S T).symm (x ⊗ₜ[R] y) = x.1 * y.1 := rfl
+    (linearEquivIncludeRange R S T).symm (x ⊗ₜ[R] y) = x.val * y.val := rfl
 
 /-- Given `R`-algebras `S,T`, there is a natural `R`-algebra isomorphism from `S ⊗[R] T` to
 `S' ⊗[R] T'` where `S',T'` are the images of `S,T` in `S ⊗[R] T` respectively. -/
@@ -187,7 +194,7 @@ theorem algEquivIncludeRange_tmul (x y) :
 
 @[simp]
 theorem algEquivIncludeRange_symm_tmul (x y) :
-    (algEquivIncludeRange R S T).symm (x ⊗ₜ[R] y) = x.1 * y.1 := rfl
+    (algEquivIncludeRange R S T).symm (x ⊗ₜ[R] y) = x.val * y.val := rfl
 
 end Algebra.TensorProduct
 
@@ -212,7 +219,7 @@ theorem Algebra.TensorProduct.algEquivIncludeRange_symm_toAlgHom :
 namespace Subalgebra
 
 @[simp]
-theorem mulMap_tmul (a : A) (b : B) : mulMap A B (a ⊗ₜ[R] b) = a.1 * b.1 := rfl
+theorem mulMap_tmul (a : A) (b : B) : mulMap A B (a ⊗ₜ[R] b) = a.val * b.val := rfl
 
 theorem mulMap_map_comp_eq (f : S →ₐ[R] T) :
     (mulMap (A.map f) (B.map f)).comp
@@ -244,7 +251,7 @@ def mulMap' : A ⊗[R] B →ₐ[R] ↥(A ⊔ B) :=
 
 variable {A B} in
 @[simp]
-theorem val_mulMap'_tmul (a : A) (b : B) : (mulMap' A B (a ⊗ₜ[R] b) : S) = a.1 * b.1 := rfl
+theorem val_mulMap'_tmul (a : A) (b : B) : (mulMap' A B (a ⊗ₜ[R] b) : S) = a.val * b.val := rfl
 
 theorem mulMap'_surjective : Function.Surjective (mulMap' A B) := by
   simp_rw [mulMap', AlgHom.coe_comp, AlgEquiv.coe_toAlgHom,

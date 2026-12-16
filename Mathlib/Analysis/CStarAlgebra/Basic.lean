@@ -5,7 +5,7 @@ Authors: Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Algebra.Star.PartialIsometry
 public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Analysis.Normed.Group.Hom
@@ -13,6 +13,12 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Basic.Real.Star
 public import Mathlib.Topology.Algebra.Module.Star
+
+import Mathlib.Algebra.Star.Pi
+import Mathlib.Topology.Algebra.Star.Unitary
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Normed star rings and algebras
@@ -28,7 +34,7 @@ Note that the type classes corresponding to C⋆-algebras are defined in
 
 ## TODO
 
-- Show that `‖x⋆ * x‖ = ‖x‖^2` is equivalent to `‖x⋆ * x‖ = ‖x⋆‖ * ‖x‖`, which is used as the
+* Show that `‖x⋆ * x‖ = ‖x‖^2` is equivalent to `‖x⋆ * x‖ = ‖x⋆‖ * ‖x‖`, which is used as the
   definition of C⋆-algebras in some sources (e.g. Wikipedia).
 -/
 
@@ -54,7 +60,7 @@ lemma norm_star (x : E) : ‖x⋆‖ = ‖x‖ :=
 
 @[simp]
 theorem nnNorm_star (x : E) : ‖star x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| norm_star _
+  Nonneg.ext <| norm_star _
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_star := nnNorm_star
 
@@ -94,8 +100,10 @@ open scoped Pointwise
 @[simp] lemma edist_star_star (x y : E) : edist (star x) (star y) = edist x y :=
   star_isometry.edist_eq x y
 
-@[simp] lemma nndist_star_star (x y : E) : nndist (star x) (star y) = nndist x y :=
-  star_isometry.nndist_eq x y
+@[simp] lemma nnDist_star_star (x y : E) : nnDist (star x) (star y) = nnDist x y :=
+  star_isometry.nnDist_eq x y
+
+@[deprecated (since := "2026-11-07")] alias nndist_star_star := nnDist_star_star
 
 end NormedStarGroup
 
@@ -141,21 +149,29 @@ instance (priority := 100) to_normedStarGroup : NormedStarGroup E where
 theorem norm_star_mul_self {x : E} : ‖x⋆ * x‖ = ‖x‖ * ‖x‖ :=
   le_antisymm ((norm_mul_le _ _).trans (by rw [norm_star])) (CStarRing.norm_mul_self_le x)
 
+theorem norm_sq {x : E} : ‖x‖ ^ 2 = ‖x⋆ * x‖ := sq ‖x‖ ▸ norm_star_mul_self.symm
+
 theorem norm_self_mul_star {x : E} : ‖x * x⋆‖ = ‖x‖ * ‖x‖ := by
   nth_rw 1 [← star_star x]
   simp only [norm_star_mul_self, norm_star]
 
+theorem norm_sq' {x : E} : ‖x‖ ^ 2 = ‖x * x⋆‖ := sq ‖x‖ ▸ norm_self_mul_star.symm
+
 theorem norm_star_mul_self' {x : E} : ‖x⋆ * x‖ = ‖x⋆‖ * ‖x‖ := by rw [norm_star_mul_self, norm_star]
 
 theorem nnNorm_self_mul_star {x : E} : ‖x * x⋆‖₊ = ‖x‖₊ * ‖x‖₊ :=
-  Subtype.ext norm_self_mul_star
+  Nonneg.ext norm_self_mul_star
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_self_mul_star := nnNorm_self_mul_star
 
+theorem nnNorm_sq' {x : E} : ‖x‖₊ ^ 2 = ‖x * x⋆‖₊ := sq ‖x‖₊ ▸ nnNorm_self_mul_star.symm
+
 theorem nnNorm_star_mul_self {x : E} : ‖x⋆ * x‖₊ = ‖x‖₊ * ‖x‖₊ :=
-  Subtype.ext norm_star_mul_self
+  Nonneg.ext norm_star_mul_self
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_star_mul_self := nnNorm_star_mul_self
+
+theorem nnNorm_sq {x : E} : ‖x‖₊ ^ 2 = ‖x⋆ * x‖₊ := sq ‖x‖₊ ▸ nnNorm_star_mul_self.symm
 
 lemma _root_.IsSelfAdjoint.norm_mul_self {x : E} (hx : IsSelfAdjoint x) :
     ‖x * x‖ = ‖x‖ ^ 2 := by
@@ -163,7 +179,7 @@ lemma _root_.IsSelfAdjoint.norm_mul_self {x : E} (hx : IsSelfAdjoint x) :
 
 lemma _root_.IsSelfAdjoint.nnNorm_mul_self {x : E} (hx : IsSelfAdjoint x) :
     ‖x * x‖₊ = ‖x‖₊ ^ 2 :=
-  Subtype.ext hx.norm_mul_self
+  Nonneg.ext hx.norm_mul_self
 
 @[deprecated (since := "2026-10-31")]
 alias _root_.IsSelfAdjoint.nnnorm_mul_self := _root_.IsSelfAdjoint.nnNorm_mul_self
@@ -229,7 +245,6 @@ end MulOpposite
 
 section Unital
 
-
 variable [NormedRing E] [StarRing E] [CStarRing E]
 
 theorem norm_one [Nontrivial E] : ‖(1 : E)‖ = 1 := by
@@ -247,6 +262,13 @@ theorem norm_coe_unitary [Nontrivial E] (U : unitary E) : ‖(U : E)‖ = 1 := b
 
 theorem norm_of_mem_unitary [Nontrivial E] {U : E} (hU : U ∈ unitary E) : ‖U‖ = 1 :=
   norm_coe_unitary ⟨U, hU⟩
+
+theorem norm_coe_unitary_le_one (U : unitary E) : ‖(U : E)‖ ≤ 1 := by
+  nontriviality E
+  exact (norm_coe_unitary U).le
+
+theorem norm_le_one_of_mem_unitary {U : E} (hU : U ∈ unitary E) : ‖U‖ ≤ 1 :=
+  norm_coe_unitary_le_one ⟨U, hU⟩
 
 @[simp]
 theorem norm_coe_unitary_mul (U : unitary E) (A : E) : ‖(U : E) * A‖ = ‖A‖ := by
@@ -271,7 +293,24 @@ end Unital
 
 end CStarRing
 
+section Unitary
+
+variable [NormedRing E] [StarRing E] [CStarRing E]
+
+lemma isBounded_unitary : Bornology.IsBounded (unitary E : Set E) :=
+  isBounded_iff_forall_norm_le.mpr ⟨1, fun _ hu ↦ CStarRing.norm_le_one_of_mem_unitary hu⟩
+
+lemma isCompact_unitary [ProperSpace E] : IsCompact (unitary E : Set E) :=
+  Metric.isCompact_of_isClosed_isBounded isClosed_unitary isBounded_unitary
+
+instance [ProperSpace E] : CompactSpace (unitary E) :=
+  isCompact_iff_compactSpace.mp isCompact_unitary
+
+end Unitary
+
 section SelfAdjoint
+
+section Unital
 
 variable [NormedRing E] [StarRing E] [CStarRing E]
 
@@ -289,12 +328,79 @@ theorem IsSelfAdjoint.norm_pow_two_pow {x : E} (hx : IsSelfAdjoint x) (n : ℕ) 
     ‖x ^ 2 ^ n‖ = ‖x‖ ^ 2 ^ n :=
   congr($(hx.nnNorm_pow_two_pow n))
 
+end Unital
+
+section NonUnital
+
+/-- This should be deprecated in favor of a version using `PNat` powers when we have those
+in semigroups. -/
+lemma IsSelfAdjoint.iterate_mul_self {R : Type*} [Mul R] [StarMul R] {x : R}
+    (hx : IsSelfAdjoint x) (n : ℕ) :
+    IsSelfAdjoint ((fun y ↦ y * y)^[n] x) := by
+  induction n with
+  | zero => simpa
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    simpa only [ih.star_eq] using IsSelfAdjoint.star_mul_self ((fun y ↦ y * y)^[n] x)
+
+variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
+
+/-- A non-unital version of `IsSelfAdjoint.nnNorm_pow_two_pow`.
+
+This should be deprecated in favor of a version using `PNat` powers when we have those
+in semigroups. -/
+lemma IsSelfAdjoint.nnNorm_iterate_mul_self {x : E} (hx : IsSelfAdjoint x) (n : ℕ) :
+    ‖(fun y ↦ y * y)^[n] x‖₊ = ‖x‖₊ ^ 2 ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', pow_succ, pow_mul, ← ih,
+      (hx.iterate_mul_self n).nnNorm_mul_self]
+
+/-- A non-unital version of `IsSelfAdjoint.norm_pow_two_pow`.
+
+This should be deprecated in favor of a version using `PNat` powers when we have those
+in semigroups. -/
+lemma IsSelfAdjoint.norm_iterate_mul_self {x : E} (hx : IsSelfAdjoint x) (n : ℕ) :
+    ‖(fun y ↦ y * y)^[n] x‖ = ‖x‖ ^ 2 ^ n :=
+  congr(($(hx.nnNorm_iterate_mul_self n) : ℝ))
+
+lemma NonUnitalStarAlgHom.nnNorm_apply_le_of_isSelfAdjoint {F E' : Type*} [NonUnitalNormedRing E']
+    [StarRing E'] [CStarRing E'] [FunLike F E E'] [MulHomClass F E E'] [StarHomClass F E E'] (φ : F)
+    (h : ∀ x : E, IsSelfAdjoint x → ‖φ x‖₊ ≤ ‖x‖₊) (a : E) : ‖φ a‖₊ ≤ ‖a‖₊ := by
+  rw [← sq_le_sq₀ (by positivity) (by positivity)]
+  simpa [CStarRing.nnNorm_sq, map_star] using h _ <| .star_mul_self a
+
+end NonUnital
+
 end SelfAdjoint
 
-theorem IsStarProjection.norm_le [NonUnitalNormedRing E] [StarRing E] [CStarRing E]
-    (e : E) (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
-  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero]
+section StarProjectionIsometry
+variable [NonUnitalNormedRing E] [StarRing E] [CStarRing E] {e : E}
+
+lemma IsStarProjection.eq_zero_or_norm_eq_one (he : IsStarProjection e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  suffices ‖e‖ * (‖e‖ - 1) = 0 by grind [sub_eq_zero, norm_eq_zero]
   simp [mul_sub, ← CStarRing.norm_star_mul_self, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq]
+
+lemma IsStarProjection.norm_le (he : IsStarProjection e) : ‖e‖ ≤ 1 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarProjection.norm_eq_one_iff (he : IsStarProjection e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.eq_zero_or_norm_eq_one (he : IsStarPartialIsometry e) :
+    e = 0 ∨ ‖e‖ = 1 := by
+  grind [star_mul_self_eq_zero, CStarRing.norm_star_mul_self, sq_eq_one_iff, norm_nonneg,
+    he.isStarProjection_star_mul_self.eq_zero_or_norm_eq_one]
+
+lemma IsStarPartialIsometry.norm_le (hx : IsStarPartialIsometry e) : ‖e‖ ≤ 1 := by
+  grind [IsStarPartialIsometry.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+lemma IsStarPartialIsometry.norm_eq_one_iff (he : IsStarPartialIsometry e) : ‖e‖ = 1 ↔ e ≠ 0 := by
+  grind [he.eq_zero_or_norm_eq_one, norm_eq_zero]
+
+end StarProjectionIsometry
 
 section starₗᵢ
 

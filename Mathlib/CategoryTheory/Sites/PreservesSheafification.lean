@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 public import Mathlib.CategoryTheory.Sites.Localization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Functors which preserve sheafification
 
 In this file, given a Grothendieck topology `J` on `C` and `F : A ⥤ B`,
@@ -35,6 +38,7 @@ functors between such concrete categories which commute both with
 suitable limits and colimits.
 
 ## TODO
+
 * construct an isomorphism `Sheaf.composeAndSheafify J F ≅ sheafCompose J F`
 -/
 
@@ -168,7 +172,6 @@ def sheafComposeNatTrans :
     dsimp at this ⊢
     grind
 
-set_option backward.isDefEq.respectTransparency false in
 lemma sheafComposeNatTrans_fac (P : Cᵒᵖ ⥤ A) :
     adj₂.unit.app (P ⋙ F) ≫
       (sheafToPresheaf J B).map ((sheafComposeNatTrans J F adj₁ adj₂).app P) =

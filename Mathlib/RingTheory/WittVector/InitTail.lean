@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.WittVector.IsPoly
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `init` and `tail`
 
@@ -27,19 +30,16 @@ and shows how that polynomial interacts with `MvPolynomial.bind₁`.
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
 
-
-variable {p : ℕ} (n : ℕ) {R : Type*} [CommRing R]
+variable {p : ℕ} [hp : Fact p.Prime] (n : ℕ) {R : Type*} [CommRing R]
 
 -- type as `\bbW`
 local notation "𝕎" => WittVector p
-
 
 namespace WittVector
 
@@ -77,8 +77,6 @@ instance select_isPoly {P : ℕ → Prop} : IsPoly p fun _ _ x => select P x := 
   funext i
   apply coeff_select
 
-variable [hp : Fact p.Prime]
-
 theorem select_add_select_not : ∀ x : 𝕎 R, select P x + select (fun i => ¬P i) x = x := by
   -- Porting note: TC search was insufficient to find this instance, even though all required
   -- instances exist. See zulip: [https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/WittVector.20saga/near/370073526]
@@ -88,13 +86,13 @@ theorem select_add_select_not : ∀ x : 𝕎 R, select P x + select (fun i => ¬
   intro n
   simp only [map_add]
   suffices
-    (bind₁ (selectPoly P)) (wittPolynomial p ℤ n) +
-        (bind₁ (selectPoly fun i => ¬P i)) (wittPolynomial p ℤ n) =
+    (aeval (selectPoly P)) (wittPolynomial p ℤ n) +
+        (aeval (selectPoly fun i => ¬P i)) (wittPolynomial p ℤ n) =
       wittPolynomial p ℤ n by
     apply_fun aeval x.coeff at this
-    simpa only [map_add, aeval_bind₁, ← coeff_select]
+    simpa only [map_add, comp_aeval_apply, ← coeff_select]
   simp only [wittPolynomial_eq_sum_C_mul_X_pow, selectPoly, map_sum, map_pow, map_mul,
-    bind₁_X_right, bind₁_C_right, ← Finset.sum_add_distrib, ← mul_add]
+    aeval_X, aeval_C, algebraMap_eq, ← Finset.sum_add_distrib, ← mul_add]
   apply Finset.sum_congr rfl
   refine fun m _ => mul_eq_mul_left_iff.mpr (Or.inl ?_)
   rw [ite_pow, zero_pow (pow_ne_zero _ hp.out.ne_zero)]
@@ -126,8 +124,6 @@ theorem coeff_add_of_disjoint (x y : 𝕎 R) (h : ∀ n, x.coeff n = 0 ∨ y.coe
       · rw [h n |>.resolve_right y0, zero_add]
 
 end Select
-
-variable [Fact p.Prime]
 
 /-- `WittVector.init n x` is the Witt vector of which the first `n` coefficients are those from `x`
 and all other coefficients are `0`.
@@ -184,7 +180,6 @@ theorem init_init (x : 𝕎 R) (n : ℕ) : init n (init n x) = init n x := by
   init_ring
 
 section
-variable [Fact p.Prime]
 
 theorem init_add (x y : 𝕎 R) (n : ℕ) : init n (x + y) = init n (init n x + init n y) := by
   init_ring using wittAdd_vars

@@ -8,6 +8,9 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Normal.Closure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relative Algebraic Closure
 
@@ -15,7 +18,7 @@ In this file we construct the relative algebraic closure of a field extension.
 
 ## Main Definitions
 
-- `algebraicClosure F E` is the relative algebraic closure (i.e. the maximal algebraic subextension)
+* `algebraicClosure F E` is the relative algebraic closure (i.e. the maximal algebraic subextension)
   of the field extension `E / F`, which is defined to be the integral closure of `F` in `E`.
 -/
 
@@ -28,8 +31,8 @@ variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 variable {K : Type*} [Field K] [Algebra F K]
 
 /--
-The *relative algebraic closure* of a field `F` in a field extension `E`,
-also called the *maximal algebraic subextension* of `E / F`,
+The _relative algebraic closure_ of a field `F` in a field extension `E`,
+also called the _maximal algebraic subextension_ of `E / F`,
 is defined to be the subalgebra `integralClosure F E`
 upgraded to an intermediate field (since `F` and `E` are both fields).
 This is exactly the intermediate field of `E / F` consisting of all integral/algebraic elements.
@@ -105,7 +108,7 @@ variable (F E K)
 
 /-- The algebraic closure of `F` in `E` is algebraic over `F`. -/
 instance isAlgebraic : Algebra.IsAlgebraic F (algebraicClosure F E) :=
-  ⟨fun x ↦ isAlgebraic_iff.mpr x.2.isAlgebraic⟩
+  ⟨fun x ↦ isAlgebraic_iff.mpr x.property.isAlgebraic⟩
 
 /-- The algebraic closure of `F` in `E` is the integral closure of `F` in `E`. -/
 instance isIntegralClosure : IsIntegralClosure (algebraicClosure F E) F E :=
@@ -136,8 +139,8 @@ if and only if it is algebraic over `F`. -/
 theorem le_algebraicClosure_iff (L : IntermediateField F E) :
     L ≤ algebraicClosure F E ↔ Algebra.IsAlgebraic F L :=
   ⟨fun h ↦ ⟨fun x ↦ by simpa only [IsAlgebraic, ne_eq, ← aeval_algebraMap_eq_zero_iff E,
-    IntermediateField.algebraMap_apply,
-    Algebra.algebraMap_self, RingHomCompTriple.comp_apply, mem_algebraicClosure_iff] using h x.2⟩,
+    IntermediateField.algebraMap_apply, Algebra.algebraMap_self, RingHomCompTriple.comp_apply,
+    mem_algebraicClosure_iff] using h x.property⟩,
     fun _ ↦ le_algebraicClosure _ _ _⟩
 
 namespace algebraicClosure

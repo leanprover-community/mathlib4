@@ -10,6 +10,9 @@ public import Mathlib.Order.Filter.AtTopBot.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological sums and functorial constructions
 
@@ -24,7 +27,6 @@ open Filter Finset Function
 open scoped Topology
 
 variable {α β γ : Type*} {L : SummationFilter β}
-
 
 /-! ## Product, Sigma and Pi types -/
 
@@ -289,7 +291,6 @@ theorem Pi.tprod_apply [L.NeBot] [∀ x, T2Space (X x)] {f : ι → ∀ x, X x} 
   (Pi.hasProd.mp hf.hasProd x).tprod_eq.symm
 
 end Pi
-
 
 /-! ## Multiplicative opposite -/
 

@@ -13,6 +13,8 @@ public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
 /-!
@@ -30,19 +32,19 @@ differentiability at all but countably many points of the set mentioned below.
 ### Rectangle integrals
 
 * `Complex.integral_boundary_rect_of_hasFDerivAt_real_off_countable`: If a function
-  `f : ℂ → E` is continuous on a closed rectangle and *real* differentiable on its interior, then
+  `f : ℂ → E` is continuous on a closed rectangle and _real_ differentiable on its interior, then
   its integral over the boundary of this rectangle is equal to the integral of
   `I • f' (x + y * I) 1 - f' (x + y * I) I` over the rectangle, where `f' z w : E` is the derivative
   of `f` at `z` in the direction `w` and `I = Complex.I` is the imaginary unit.
 
 * `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`: If a function
-  `f : ℂ → E` is continuous on a closed rectangle and is *complex* differentiable on its interior,
+  `f : ℂ → E` is continuous on a closed rectangle and is _complex_ differentiable on its interior,
   then its integral over the boundary of this rectangle is equal to zero.
 
 ### Unbounded rectangle integrals
 
 * `Complex.integral_boundary_unbounded_rect_eq_zero_of_differentiable_on_off_countable`: If a
-  function `f : ℂ → E` is continuous on an unbounded rectangle `[[x₁, x₂]] ×ℂ Ici y`, is *complex*
+  function `f : ℂ → E` is continuous on an unbounded rectangle `[[x₁, x₂]] ×ℂ Ici y`, is _complex_
   differentiable on its interior, tends to zero as the imaginary part of its argument tends to
   infinity inside the strip `[[x₁, x₂]] ×ℂ Ici y`, and its integrals along the two vertical sides
   converge, then its integral over the boundary of this rectangle is equal to zero.
@@ -57,7 +59,6 @@ differentiability at all but countably many points of the set mentioned below.
   function `f : ℂ → E` is continuous on a closed annulus `{z | r ≤ |z - c| ≤ R}` and is complex
   differentiable on its interior `{z | r < |z - c| < R}`, then the integrals of `(z - c)⁻¹ • f z`
   over the outer boundary and over the inner boundary are equal.
-
 * `Complex.circleIntegral_sub_center_inv_smul_of_differentiable_on_off_countable_of_tendsto`,
   `Complex.circleIntegral_sub_center_inv_smul_of_differentiable_on_off_countable`:
   If a function `f : ℂ → E` is continuous on a punctured closed disc `{z | |z - c| ≤ R ∧ z ≠ c}`, is
@@ -79,15 +80,12 @@ differentiability at all but countably many points of the set mentioned below.
   on a closed disc of positive radius and is complex differentiable on the corresponding open disc,
   then it is analytic on the corresponding open disc, and the coefficients of the power series are
   given by Cauchy integral formulas.
-
 * `DifferentiableOn.hasFPowerSeriesOnBall`: If `f : ℂ → E` is complex differentiable on a
   closed disc of positive radius, then it is analytic on the corresponding open disc, and the
   coefficients of the power series are given by Cauchy integral formulas.
-
 * `DifferentiableOn.analyticAt`, `Differentiable.analyticAt`: If `f : ℂ → E` is differentiable
   on a neighborhood of a point, then it is analytic at this point. In particular, if `f : ℂ → E`
   is differentiable on the whole `ℂ`, then it is analytic at every point `z : ℂ`.
-
 * `Differentiable.hasFPowerSeriesOnBall`: If `f : ℂ → E` is differentiable everywhere then the
   `cauchyPowerSeries f z R` is a formal power series representing `f` at `z` with infinite
   radius of convergence (this holds for any choice of `0 < R`).
@@ -100,7 +98,7 @@ differentiability at all but countably many points of the set mentioned below.
   in a disc in terms of circle integrals of `f z / (z - w) ^ (n + 1)` around the boundary circle,
   together with the specialization to the centre of the disc.
 
-## Implementation details
+## Implementation notes
 
 The proof of the Cauchy integral formula in this file is based on a very general version of the
 divergence theorem, see `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`
@@ -116,9 +114,9 @@ above deal with a function that is
 * differentiable at all but countably many points of its interior;
 * have divergence integrable over the closed box/rectangle.
 
-First, we reformulate the theorem for a *real*-differentiable map `ℂ → E`, and relate the integral
+First, we reformulate the theorem for a _real_-differentiable map `ℂ → E`, and relate the integral
 of `f` over the boundary of a rectangle in `ℂ` to the integral of the derivative
-$\frac{\partial f}{\partial \bar z}$ over the interior of this box. In particular, for a *complex*
+$\frac{\partial f}{\partial \bar z}$ over the interior of this box. In particular, for a _complex_
 differentiable function, the latter derivative is zero, hence the integral over the boundary of a
 rectangle is zero. Thus we get the Cauchy-Goursat theorem for a rectangle in `ℂ`.
 
@@ -196,7 +194,7 @@ section rectangle
 -/
 
 /-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
-`z w : ℂ`, is *real* differentiable at all but countably many points of the corresponding open
+`z w : ℂ`, is _real_ differentiable at all but countably many points of the corresponding open
 rectangle, and $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then the
 integral of `f` over the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$
@@ -240,7 +238,7 @@ theorem integral_boundary_rect_of_hasFDerivAt_real_off_countable (f : ℂ → E)
   simpa only [hF'] using! Hi.neg
 
 /-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
-`z w : ℂ`, is *real* differentiable on the corresponding open rectangle, and
+`z w : ℂ`, is _real_ differentiable on the corresponding open rectangle, and
 $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then the integral of `f` over
 the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$
@@ -257,7 +255,7 @@ theorem integral_boundary_rect_of_continuousOn_of_hasFDerivAt_real (f : ℂ → 
   integral_boundary_rect_of_hasFDerivAt_real_off_countable f f' z w ∅ countable_empty Hc
     (fun x hx => Hd x hx.1) Hi
 
-/-- Suppose that a function `f : ℂ → E` is *real* differentiable on a closed rectangle with opposite
+/-- Suppose that a function `f : ℂ → E` is _real_ differentiable on a closed rectangle with opposite
 corners at `z w : ℂ` and $\frac{\partial f}{\partial \bar z}$ is integrable on this rectangle. Then
 the integral of `f` over the boundary of the rectangle is equal to the integral of
 $2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}$
@@ -647,8 +645,7 @@ theorem hasDerivAt_circleIntegral_sub_zpow_smul {f : ℂ → E} {R : ℝ} {c w :
         Complex.norm_I, mul_one, norm_circleMap_zero]
       ring
     rw [norm_eq]
-    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left key (by positivity))
-      (norm_nonneg _)
+    gcongr
   · -- Integrability of the bound
     exact (IntervalIntegrable.norm hf).const_mul _
   · -- Differentiability of the integrand in `x`, for `x` near `w`
@@ -697,7 +694,7 @@ theorem hasFPowerSeriesOnBall_of_differentiable_off_countable {R : ℝ≥0} {c :
     rw [← two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable
       hs hw' hc hd]
     exact (hasFPowerSeriesOn_cauchy_integral
-      ((hc.mono sphere_subset_closedBall).circleIntegrable R.2) hR).hasSum hw
+      ((hc.mono sphere_subset_closedBall).circleIntegrable R.val_nonneg) hR).hasSum hw
 
 /-- If `f : ℂ → E` is complex differentiable on an open disc of positive radius and is continuous
 on its closure, then it is analytic on the open disc with coefficients of the power series given by

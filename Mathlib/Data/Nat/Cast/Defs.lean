@@ -10,10 +10,13 @@ public import Mathlib.Data.Nat.Init
 public import Mathlib.Tactic.OfNat
 public import Mathlib.Tactic.SplitIfs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of natural numbers
 
-This file defines the *canonical* homomorphism from the natural numbers into an
+This file defines the _canonical_ homomorphism from the natural numbers into an
 `AddMonoid` with a one.  In additive monoids with one, there exists a unique
 such homomorphism and we store it in the `natCast : ℕ → R` field.
 

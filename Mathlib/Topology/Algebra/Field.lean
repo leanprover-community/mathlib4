@@ -11,6 +11,10 @@ public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.Order.Nonneg
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological fields
@@ -90,14 +94,21 @@ def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
   __ := Nonneg.unitsEquivPos R
   continuous_toFun := by
     rw [Topology.IsEmbedding.subtypeVal.continuous_iff]
-    exact Continuous.subtype_val (p := (0 ≤ ·)) Units.continuous_val
+    exact Nonneg.continuous_val.comp Units.continuous_val
   continuous_invFun := by
     rw [Units.continuous_iff]
     refine ⟨by fun_prop, ?_⟩
     suffices Continuous fun (x : { r : R // 0 < r }) ↦ (x⁻¹ : R) by
-      simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def]
+      simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def,
+        Nonneg.unitsEquivPos] using this.nonnegMk fun x ↦ inv_nonneg.2 x.property.le
     rw [continuous_iff_continuousAt]
-    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.2.ne'
+    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
+
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_unitsHomeomorphPos_symm_apply_coe := Nonneg.val_unitsHomeomorphPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_inv_unitsHomeomorphPos_symm_apply_coe :=
+  Nonneg.val_inv_unitsHomeomorphPos_symm_apply_val
 
 end Units
 
@@ -108,7 +119,6 @@ This section is about affine homeomorphisms from a topological field `𝕜` to i
 Technically it does not require `𝕜` to be a topological field, a topological ring that
 happens to be a field is enough.
 -/
-
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
 

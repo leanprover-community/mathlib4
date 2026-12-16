@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free bicategories
 
@@ -23,7 +26,6 @@ axioms of a bicategory.
 -/
 
 @[expose] public section
-
 
 universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 

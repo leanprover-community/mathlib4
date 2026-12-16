@@ -6,10 +6,11 @@ Authors: Kevin Buzzard, Ines Wright, Joachim Breitner
 module
 
 public import Mathlib.Algebra.Group.Subgroup.Order
-public import Mathlib.GroupTheory.IndexNormal
 public import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
-public import Mathlib.GroupTheory.QuotientGroup.Simple
 public import Mathlib.GroupTheory.Sylow
+
+import Mathlib.GroupTheory.IndexNormal
+import Mathlib.GroupTheory.QuotientGroup.Simple
 
 /-!
 # Nilpotent groups
@@ -30,16 +31,16 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     equivalently if its lower central series reaches `⊥`.
 * `Group.nilpotencyClass` : the length of the upper central series of a nilpotent group.
 * `IsAscendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-    a "central series" for a group is usually defined to be a *finite* sequence of normal subgroups
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
     on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
-    *ascending central series* if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
+    _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
     requirement that the series reaches `⊤` or that the `H i` are normal.
 
 ## Main theorems
 
-`G` is *defined* to be nilpotent if the upper central series reaches `⊤`.
+`G` is _defined_ to be nilpotent if the upper central series reaches `⊤`.
 * `nilpotent_iff_finite_ascending_central_series` : `G` is nilpotent iff some ascending central
     series reaches `⊤`.
 * `nilpotent_iff_finite_descending_central_series` : `G` is nilpotent iff some descending central
@@ -56,9 +57,8 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
 * The `Group.nilpotencyClass` of `G ⧸ center G` is given explicitly, and an induction principle
   is derived from that.
 * `IsNilpotent.to_isSolvable`: If `G` is nilpotent, it is solvable.
-*  `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
+* `IsNilpotent.commute_of_orderOf_coprime` : In a nilpotent group, two elements commute when their
   orders are coprime.
-
 
 ## Warning
 
@@ -72,7 +72,6 @@ are not central series if `G` is not nilpotent is a standard abuse of notation.
 -/
 
 @[expose] public section
-
 
 open commutatorElement Subgroup
 
@@ -146,7 +145,8 @@ def _root_.AddSubgroup.upperCentralSeriesAux (G : Type*) [AddGroup G] :
 
 attribute [to_additive existing] upperCentralSeriesAux
 
-/-- `upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
+/--
+`upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
 
 This is the increasing chain of subgroups of `G` that starts with the trivial subgroup `⊥` of `G`
 and then continues defining `upperCentralSeries G (n + 1)` to be all the elements of `G`
@@ -154,6 +154,7 @@ that, modulo `upperCentralSeries G n`, belong to the center of the quotient
 `G ⧸ upperCentralSeries G n`.
 
 In particular, the identities
+
 * `upperCentralSeries G 0 = ⊥` (`upperCentralSeries_zero`);
 * `upperCentralSeries G 1 = center G` (`upperCentralSeries_one`);
 
@@ -168,6 +169,7 @@ elements of `G` that, modulo `upperCentralSeries G n`, belong to the center of t
 `G ⧸ upperCentralSeries G n`.
 
 In particular, the identities
+
 * `upperCentralSeries G 0 = ⊥` (`upperCentralSeries_zero`);
 * `upperCentralSeries G 1 = center G` (`upperCentralSeries_one`);
 
@@ -1095,7 +1097,7 @@ theorem Group.isNilpotent_of_product_of_sylow_group
   let ps := (Nat.card G).primeFactors
   have : ∀ (p : ps) (P : Sylow p G), IsNilpotent (↑P : Subgroup G) := by
     intro p P
-    have : Fact (Nat.Prime ↑p) := Fact.mk <| Nat.prime_of_mem_primeFactors p.2
+    have : Fact (Nat.Prime ↑p) := Fact.mk <| Nat.prime_of_mem_primeFactors p.property
     exact P.isPGroup.isNilpotent
   exact nilpotent_of_mulEquiv e
 

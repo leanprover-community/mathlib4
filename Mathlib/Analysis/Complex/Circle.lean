@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Field.UnitBall
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The circle
 
@@ -22,6 +25,7 @@ We furthermore define `Circle.exp` to be the natural map `fun t ↦ exp (t * I)`
 `Circle`, and show that this map is a group homomorphism.
 
 We define two additive characters onto the circle:
+
 * `Real.fourierChar`: The character `fun x ↦ exp ((2 * π * x) * I)` (for which we introduce the
   notation `𝐞` in the scope `FourierTransform`). This uses the analyst convention that there is a
   `2 * π` in the exponent.
@@ -39,7 +43,6 @@ is the kernel of the homomorphism `Complex.normSq` from `ℂ` to `ℝ`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -69,7 +72,7 @@ lemma coe_injective : Injective ((↑) : Circle → ℂ) := fun _ _ ↦ ext
 -- Not simp because `SetLike.coe_eq_coe` already proves it
 lemma coe_inj : (x : ℂ) = y ↔ x = y := coe_injective.eq_iff
 
-@[simp] lemma norm_coe (z : Circle) : ‖(z : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.1 z.2
+@[simp] lemma norm_coe (z : Circle) : ‖(z : ℂ)‖ = 1 := mem_sphere_zero_iff_norm.1 z.property
 @[simp] lemma nnNorm_coe (z : Circle) : ‖(z : ℂ)‖₊ = 1 := NNReal.coe_injective z.norm_coe
 @[simp] lemma eNorm_coe (z : Circle) : ‖(z : ℂ)‖ₑ = 1 := by simp [eNorm_eq_nnNorm]
 

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.LiftingProperty
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 public import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The left lifting property is stable under transfinite composition
 
@@ -43,7 +46,9 @@ F.obj j     | p
    v    g   v
   c.pt ---> Y
 ```
+
 This is constructed by transfinite induction on `j`:
+
 * When `j = ⊥`, this is `f`;
 * In order to pass from `j` to `Order.succ j`, we use the assumption that
   `F.obj j ⟶ F.obj (Order.succ j)` has the left lifting property with respect to `p`;
@@ -69,7 +74,8 @@ namespace transfiniteComposition
 variable {F : J ⥤ C} (c : Cocone F) (hc : IsColimit c)
   {X Y : C} (p : X ⟶ Y) (f : F.obj ⊥ ⟶ X) (g : c.pt ⟶ Y)
 
-/-- Given a cocone `c` for a functor `F : J ⥤ C` from a well-ordered type,
+/--
+Given a cocone `c` for a functor `F : J ⥤ C` from a well-ordered type,
 and maps `p : X ⟶ Y`, `f : F.obj ⊥ ⟶ X`, `g : c.pt ⟶ Y`, this structure
 contains the data of a map `F.obj j ⟶ X` such that `F.map (homOfLE bot_le) ≫ f' = f`
 and `f' ≫ p = c.ι.app j ≫ g`. (This implies that the outer square below
@@ -108,6 +114,7 @@ lemma w : f ≫ p = c.ι.app ⊥ ≫ g := by
 
 /--
 Given `sq' : SqStruct c p f g j`, this is the commutative square
+
 ```
                sq'.f'
 F.obj j --------------------> X
@@ -119,7 +126,8 @@ F.obj (succ j) ---> c.pt ---> Y
 
 (Using the lifting property for this square is the key ingredient
 in the proof that the left lifting property with respect to `p`
-is stable under transfinite composition.) -/
+is stable under transfinite composition.)
+-/
 lemma sq [SuccOrder J] :
     CommSq sq'.f' (F.map (homOfLE (Order.le_succ j))) p (c.ι.app _ ≫ g) where
   w := by simp
@@ -153,19 +161,17 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def liftHom : F.obj j ⟶ X :=
   (F.isColimitOfIsWellOrderContinuous j hj).desc
     (Cocone.mk _
-      { app := fun i ↦ (s.1 ⟨i⟩).f'
+      { app := fun i ↦ (s.val ⟨i⟩).f'
         naturality i i' g := by
-          have := congr(SqStruct.f' $(s.2 g.op))
+          have := congr(SqStruct.f' $(s.property g.op))
           dsimp at this ⊢
           rw [this, comp_id] })
 
 @[reassoc]
 lemma liftHom_fac (i : J) (hi : i < j) :
-    F.map (homOfLE hi.le) ≫ liftHom hj s = (s.1 ⟨⟨i, hi⟩⟩).f' :=
+    F.map (homOfLE hi.le) ≫ liftHom hj s = (s.val ⟨⟨i, hi⟩⟩).f' :=
   (F.isColimitOfIsWellOrderContinuous j hj).fac _ ⟨i, hi⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Auxiliary definition for `transfiniteComposition.wellOrderInductionData`. -/
 @[simps]
 noncomputable def lift : (sqFunctor c p f g).obj (Opposite.op j) where
@@ -175,14 +181,14 @@ noncomputable def lift : (sqFunctor c p f g).obj (Opposite.op j) where
       rintro rfl
       exact Order.not_isSuccLimit_bot hj)
     rw [liftHom_fac hj s ⊥ h]
-    simpa using (s.1 ⟨⊥, h⟩).w₁
+    simpa using (s.val ⟨⊥, h⟩).w₁
   w₂ := (F.isColimitOfIsWellOrderContinuous j hj).hom_ext (fun ⟨i, hij⟩ ↦ by
-    have := (s.1 ⟨i, hij⟩).w₂
+    have := (s.val ⟨i, hij⟩).w₂
     dsimp at this ⊢
     rw [liftHom_fac_assoc _ _ _ hij, this, Cocone.w_assoc])
 
 lemma map_lift {i : J} (hij : i < j) :
-    (lift hj s).map (homOfLE hij.le) = s.1 ⟨⟨i, hij⟩⟩ := by
+    (lift hj s).map (homOfLE hij.le) = s.val ⟨⟨i, hij⟩⟩ := by
   ext
   apply liftHom_fac
 
@@ -224,10 +230,10 @@ lemma hasLift : sq.HasLift := by
   replace hs := congr(SqStruct.f' $hs)
   dsimp at hs
   let t : Cocone F := Cocone.mk X
-    { app j := (s.1 ⟨j⟩).f'
-      naturality j j' g := by simpa using congr(SqStruct.f' $(s.2 g.op)) }
+    { app j := (s.val ⟨j⟩).f'
+      naturality j j' g := by simpa using congr(SqStruct.f' $(s.property g.op)) }
   let l := hc.desc t
-  have hl (j : J) : c.ι.app j ≫ l = (s.1 ⟨j⟩).f' := hc.fac t j
+  have hl (j : J) : c.ι.app j ≫ l = (s.val ⟨j⟩).f' := hc.fac t j
   exact ⟨⟨{
     l := l
     fac_left := by rw [hl, hs]

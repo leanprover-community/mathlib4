@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.Ring.Subring.MulOpposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subalgebras of opposite rings
 
@@ -51,7 +54,7 @@ theorem unop_op (S : Subalgebra R A) : S.op.unop = S := rfl
 @[simp]
 theorem op_unop (S : Subalgebra R Aᵐᵒᵖ) : S.unop.op = S := rfl
 
-/-! ### Lattice results -/
+/-! ## Lattice results -/
 
 theorem op_le_iff {S₁ : Subalgebra R A} {S₂ : Subalgebra R Aᵐᵒᵖ} : S₁.op ≤ S₂ ↔ S₁ ≤ S₂.unop :=
   MulOpposite.op_surjective.forall
@@ -147,13 +150,13 @@ def linearEquivOp (S : Subalgebra R A) : S ≃ₗ[R] S.op where
 @[simps!]
 def algEquivOpMop (S : Subalgebra R A) : S ≃ₐ[R] (S.op)ᵐᵒᵖ where
   __ := S.toSubsemiring.ringEquivOpMop
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 /-- Bijection between `MulOpposite` of a subalgebra `S` and its opposite. -/
 @[simps!]
 def mopAlgEquivOp (S : Subalgebra R A) : Sᵐᵒᵖ ≃ₐ[R] S.op where
   __ := S.toSubsemiring.mopRingEquivOp
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 end Semiring
 

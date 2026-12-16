@@ -30,7 +30,7 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
   * `move_add [← a]` changes the goal to `a + b + c` (effectively, `a` moved to the left).
   * `move_add [a]` changes the goal to `b + c + a` (effectively, `a` moved to the right);
 
-  The tactic reorders *all* sub-expressions of the target at the same time.
+  The tactic reorders _all_ sub-expressions of the target at the same time.
   For instance, if `⊢ 0 < if b + a < b + a + c then a + b else b + a` is the goal, then
   * `move_add [a]` changes the goal to `0 < if b + a < b + c + a then b + a else b + a`
     (`a` moved to the right in three sums);
@@ -41,16 +41,16 @@ A term preceded by `←` gets moved to the left, while a term without `←` gets
 
   If the list contains more than one term, the tactic effectively tries to move each term preceded
   by `←` to the left, each term not preceded by `←` to the right
-  *maintaining the relative order in the call*.
+  _maintaining the relative order in the call_.
   Thus, applying `move_add [a, b, c, ← d, ← e]` returns summands of the form
   `d + e + [...] + a + b + c`, i.e. `d` and `e` have the same relative position in the input list
   and in the final rearrangement (and similarly for `a, b, c`).
   In particular, `move_add [a, b]` likely has the same effect as
   `move_add [a]; move_add [b]`: first, we move `a` to the right, then we move `b` also to the
-  right, *after* `a`.
+  right, _after_ `a`.
   However, if the terms matched by `a` and `b` do not overlap, then `move_add [← a, ← b]`
   has the same effect as `move_add [b]; move_add [a]`:
-  first, we move `b` to the left, then we move `a` also to the left, *before* `b`.
+  first, we move `b` to the left, then we move `a` also to the left, _before_ `b`.
   The behaviour in the situation where `a` and `b` overlap is unspecified: `move_add`
   will descend into subexpressions, but the order in which they are visited depends
   on which rearrangements have already happened.
@@ -133,6 +133,7 @@ This section produces the permutations of the variables for `move_add`.
 The user controls the final order by passing a list of terms to the tactic.
 Each term can be preceded by `←` or not.
 In the final ordering,
+
 * terms preceded by `←` appear first,
 * terms not preceded by `←` appear last,
 * all remaining terms remain in their current relative order.
@@ -158,6 +159,7 @@ from `L` by only keeping the first component (i.e. `L.map Prod.fst`) has no dupl
 The properties that we mention here assume that this is the case.
 
 Thus, `weight L` is a function `α → ℤ` with the following properties:
+
 * if `(a, true)  ∈ L`, then `weight L a` is strictly negative;
 * if `(a, false) ∈ L`, then `weight L a` is strictly positive;
 * if neither `(a, true)` nor `(a, false)` is in `L`, then `weight L a = 0`.
@@ -178,14 +180,16 @@ def weight (L : List (α × Bool)) (a : α) : ℤ :=
 following the requirements imposed by `instructions : List (α × Bool)`.
 
 These are the requirements:
+
 * elements of `toReorder` that appear with `true` in `instructions` appear at the
-  *beginning* of the reordered list, in the order in which they appear in `instructions`;
+  _beginning_ of the reordered list, in the order in which they appear in `instructions`;
 * similarly, elements of `toReorder` that appear with `false` in `instructions` appear at the
-  *end* of the reordered list, in the order in which they appear in `instructions`;
+  _end_ of the reordered list, in the order in which they appear in `instructions`;
 * finally, elements of `toReorder` that do not appear in `instructions` appear "in the middle"
   with the order that they had in `toReorder`.
 
 For example,
+
 * `reorderUsing [0, 1, 2] [(0, false)] = [1, 2, 0]`,
 * `reorderUsing [0, 1, 2] [(1, true)] = [1, 0, 2]`,
 * `reorderUsing [0, 1, 2] [(1, true), (0, false)] = [1, 2, 0]`.
@@ -204,7 +208,8 @@ def reorderUsing (toReorder : List α) (instructions : List (α × Bool)) : List
 
 end reorder
 
-/-- `prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
+/--
+`prepareOp sum` takes an `Expr`ession as input.  It assumes that `sum` is a well-formed
 term representing a repeated application of a binary operation and that the summands are the
 last two arguments passed to the operation.
 It returns the expression consisting of the operation with all its arguments already applied,
@@ -225,6 +230,7 @@ Such an expression is the result of `prepareOp`.
 
 If `exs` is the list `[e₁, e₂, ..., eₙ]` of `Expr`essions, then `sumList prepOp left_assoc? exs`
 returns
+
 * `prepOp (prepOp( ... prepOp (prepOp e₁ e₂) e₃) ... eₙ)`, if `left_assoc?` is `false`, and
 * `prepOp e₁ (prepOp e₂ (... prepOp (prepOp eₙ₋₁  eₙ))`, if `left_assoc?` is `true`.
 -/
@@ -248,13 +254,15 @@ variable (R : Expr) in
 /-- If `sum` is an expression consisting of repeated applications of `op`, then `getAddends`
 returns the Array of those recursively determined arguments whose type is DefEq to `R`. -/
 partial def getAddends (sum : Expr) : MetaM (Array Expr) := do
+  let sum := sum.consumeMData
   if sum.isAppOf op then
     let inR ← sum.getAppArgs.filterM fun r => do isDefEq R (← inferType r <|> pure R)
     let new ← inR.mapM (getAddends ·)
     return new.foldl Array.append  #[]
   else return #[sum]
 
-/-- Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
+/--
+Recursively compute the Array of `getAddends` Arrays by recursing into the expression `sum`
 looking for instances of the operation `op`.
 
 Possibly returns duplicates!
@@ -277,7 +285,7 @@ it rearranges the operands of such subexpressions following the order implied by
 (as in `reorderUsing`),
 it returns the list of pairs of expressions `(old_sum, new_sum)`, for which `old_sum ≠ new_sum`
 sorted by decreasing value of `Lean.Expr.size`.
-In particular, a subexpression of an `old_sum` can only appear *after* its over-expression.
+In particular, a subexpression of an `old_sum` can only appear _after_ its over-expression.
 -/
 def rankSums (tgt : Expr) (instructions : List (Expr × Bool)) : MetaM (List (Expr × Expr)) := do
   let sums ← getOps op (← instantiateMVars tgt)
@@ -350,7 +358,8 @@ def moveOperSimpCtx : MetaM Simp.Context := do
   let simpThms ← simpNames.foldlM (·.addConst ·) ({} : SimpTheorems)
   Simp.mkContext {} (simpTheorems := #[simpThms])
 
-/-- `reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
+/--
+`reorderAndSimp mv op instr` takes as input an `MVarId`  `mv`, the name `op` of a binary
 operation and a list of "instructions" `instr` that it passes to `permuteExpr`.
 
 * It creates a version `permuted_mv` of `mv` with subexpressions representing `op`-sums reordered
@@ -381,6 +390,7 @@ def reorderAndSimp (mv : MVarId) (instr : List (Expr × Bool)) :
 
 It unifies each `Expr`ession appearing as a first factor of the array with the atoms
 for the operation `op` in the expression `tgt`, returning
+
 * the lists of pairs of a matched subexpression with the corresponding `Bool`ean;
 * a pair of a list of error messages and the corresponding list of Syntax terms where the error
   should be thrown;
@@ -406,6 +416,7 @@ open Elab Parser Tactic
 /-- `parseArrows` parses an input of the form `[a, ← b, _ * (1 : ℤ)]`, consisting of a list of
 terms, each optionally preceded by the arrow `←`.
 It returns an array of triples consisting of
+
 * the `Expr`ession corresponding to the parsed term,
 * the `Bool`ean `true` if the arrow is present in front of the term,
 * the underlying `Syntax` of the given term.
@@ -422,7 +433,8 @@ def parseArrows : TSyntax `Lean.Parser.Tactic.rwRuleSeq → TermElabM (Array (Ex
 
 initialize registerTraceClass `Tactic.move_oper
 
-/-- `move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
+/--
+`move_oper op [a]` repeatedly moves `a` to the far right hand side in applications of `op`.
 Here the constant `op` refers to a binary associative commutative operation, and `a` is any term
 (potentially with underscores).
 

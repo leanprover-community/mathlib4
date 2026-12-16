@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Basic
 public import Mathlib.Topology.VectorBundle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The vector bundle of continuous alternating multilinear maps
 
@@ -26,14 +29,13 @@ norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `Vecto
 
 @[expose] public section
 
-
 noncomputable section
 
 open Bundle Set Topology
 open scoped Bundle
 
 /-!
-### Continuous alternating map between fibers written in coordinates
+## Continuous alternating map between fibers written in coordinates
 -/
 
 namespace ContinuousAlternatingMap
@@ -50,7 +52,8 @@ variable {B₂ : Type*} (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace �
   [TopologicalSpace B₂] [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-/-- When `ϕ` is a continuous alternating map
+/--
+When `ϕ` is a continuous alternating map
 between the fibers `E₁ x` and `E₂ y` of two vector bundles `E` and `E'`,
 `ContinuousAlternatingMap.inCoordinates F E F' E' x₀ x y₀ y ϕ`
 is a coordinate change of this continuous linear map
@@ -106,7 +109,7 @@ end ContinuousAlternatingMap
 open ContinuousAlternatingMap (inCoordinates)
 
 /-!
-### Pretrivialization of the bundle of continuous alternating maps
+## Pretrivialization of the bundle of continuous alternating maps
 -/
 
 namespace Bundle.Pretrivialization
@@ -165,8 +168,8 @@ trivialization, after the bundle of continuous semilinear maps is equipped with 
 topological vector bundle structure. -/
 def continuousAlternatingMap :
     Pretrivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) where
-  toFun p := ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1).compContinuousAlternatingMap <|
-    p.2.compContinuousLinearMap <| e₁.symmL 𝕜 p.1⟩
+  toFun p := ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj).compContinuousAlternatingMap <|
+    p.snd.compContinuousLinearMap <| e₁.symmL 𝕜 p.proj⟩
   invFun p := ⟨p.1, (e₂.symmL 𝕜 p.1).compContinuousAlternatingMap <|
     p.2.compContinuousLinearMap <| e₁.continuousLinearMapAt 𝕜 p.1⟩
   source := Bundle.TotalSpace.proj ⁻¹' (e₁.baseSet ∩ e₂.baseSet)
@@ -200,8 +203,8 @@ instance continuousAlternatingMap.isLinear
 theorem continuousAlternatingMap_apply
     (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :
     continuousAlternatingMap 𝕜 ι e₁ e₂ p =
-      ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1).compContinuousAlternatingMap <|
-        p.2.compContinuousLinearMap <| e₁.symmL 𝕜 p.1⟩ :=
+      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj).compContinuousAlternatingMap <|
+        p.snd.compContinuousLinearMap <| e₁.symmL 𝕜 p.proj⟩ :=
   rfl
 
 theorem continuousAlternatingMap_symm_apply (p : B × (F₁ [⋀^ι]→L[𝕜] F₂)) :
@@ -233,7 +236,7 @@ theorem continuousAlternatingMapCoordChange_apply (b : B)
 end Bundle.Pretrivialization
 
 /-!
-### Vector (pre)bundle structure
+## Vector (pre)bundle structure
 -/
 
 namespace Bundle.ContinuousAlternatingMap
@@ -310,7 +313,7 @@ instance instVectorBundle : VectorBundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fu
 end Bundle.ContinuousAlternatingMap
 
 /-!
-### Trivialization of the bundle of continuous alternating maps
+## Trivialization of the bundle of continuous alternating maps
 -/
 
 namespace Bundle.Trivialization
@@ -354,14 +357,14 @@ theorem baseSet_continuousAlternatingMap :
 theorem continuousAlternatingMap_apply
     (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     e₁.continuousAlternatingMap 𝕜 ι e₂ p =
-      ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1 : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.2
-        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.1 : F₁ →L[𝕜] E₁ p.1)⟩ :=
+      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.snd
+        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.proj : F₁ →L[𝕜] E₁ p.proj)⟩ :=
   rfl
 
 end Bundle.Trivialization
 
 /-!
-### Lemmas about `trivializationAt` for the bundle of continuous alternating maps
+## Lemmas about `trivializationAt` for the bundle of continuous alternating maps
 -/
 
 namespace FiberBundle
@@ -387,7 +390,7 @@ theorem trivializationAt_continuousAlternatingMap (x₀ : B) :
 theorem trivializationAt_continuousAlternatingMap_apply (x₀ : B)
     (x : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀ x =
-      ⟨x.1, inCoordinates F₁ F₂ x₀ x.1 x₀ x.1 x.2⟩ :=
+      ⟨x.proj, inCoordinates F₁ F₂ x₀ x.proj x₀ x.proj x.snd⟩ :=
   rfl
 
 @[simp, mfld_simps]
@@ -412,7 +415,7 @@ theorem trivializationAt_continuousAlternatingMap_baseSet (x₀ : B) :
 end FiberBundle
 
 /-!
-### Continuity of maps to the total space of the bundle of continuous alternating maps
+## Continuity of maps to the total space of the bundle of continuous alternating maps
 -/
 
 section Continuity
@@ -433,21 +436,22 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E�
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {x₀ : X}
 
-
 theorem continuousWithinAt_continuousAlternatingMap_bundle
     (f : X → TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     ContinuousWithinAt f s x₀ ↔
-      ContinuousWithinAt (fun x ↦ (f x).1) s x₀ ∧
+      ContinuousWithinAt (fun x ↦ (f x).proj) s x₀ ∧
         ContinuousWithinAt
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) s x₀ :=
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) s x₀ :=
   FiberBundle.continuousWithinAt_totalSpace ..
 
 theorem continuousAt_continuousAlternatingMap_bundle
     (f : X → TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
     ContinuousAt f x₀ ↔
-      ContinuousAt (fun x ↦ (f x).1) x₀ ∧
+      ContinuousAt (fun x ↦ (f x).proj) x₀ ∧
         ContinuousAt
-          (fun x ↦ inCoordinates F₁ F₂ (f x₀).1 (f x).1 (f x₀).1 (f x).1 (f x).2) x₀ :=
+          (fun x ↦
+            inCoordinates F₁ F₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd) x₀ :=
   FiberBundle.continuousAt_totalSpace ..
 
 end Continuity

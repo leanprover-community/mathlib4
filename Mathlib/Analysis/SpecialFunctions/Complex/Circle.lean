@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.Covering.AddCircle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps on the unit circle
 
@@ -19,7 +22,6 @@ to the unit circle. These two maps define a partial equivalence between `Circle`
 -/
 
 @[expose] public section
-
 
 open Complex Function Set
 
@@ -64,7 +66,7 @@ noncomputable def argEquiv : Circle ≃ Ioc (-π) π where
   toFun z := ⟨arg z, neg_pi_lt_arg _, arg_le_pi _⟩
   invFun := exp ∘ (↑)
   left_inv _ := argPartialEquiv.left_inv trivial
-  right_inv x := Subtype.ext <| argPartialEquiv.right_inv x.2
+  right_inv x := Subtype.ext <| argPartialEquiv.right_inv x.property
 
 lemma leftInverse_exp_arg : LeftInverse exp (arg ∘ (↑)) := exp_arg
 lemma invOn_arg_exp : InvOn (arg ∘ (↑)) exp (Ioc (-π) π) univ := argPartialEquiv.symm.invOn
@@ -367,7 +369,7 @@ namespace AddCircle
 
 variable {T : ℝ}
 
-/-! ### Map from `AddCircle` to `Circle` -/
+/-! ## Map from `AddCircle` to `Circle` -/
 
 theorem scaled_exp_map_periodic : Function.Periodic (fun x => Circle.exp (2 * π / T * x)) T := by
   -- The case T = 0 is not interesting, but it is true, so we prove it to save hypotheses
@@ -427,7 +429,7 @@ theorem injective_toCircle (hT : T ≠ 0) : Function.Injective (@toCircle T) := 
   continuous_invFun := by
     rw [continuous_iff_continuousAt]
     intro x
-    exact (continuousAt_arg_coe_angle x.coe_ne_zero).comp continuousAt_subtype_val
+    exact (continuousAt_arg_coe_angle x.coe_ne_zero).comp continuousAt_subtypeVal
 
 theorem homeomorphCircle'_apply_mk (x : ℝ) : homeomorphCircle' x = Circle.exp x := rfl
 

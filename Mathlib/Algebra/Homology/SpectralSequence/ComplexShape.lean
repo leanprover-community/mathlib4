@@ -14,16 +14,17 @@ public import Mathlib.Data.Nat.Notation
 
 In this file, we define complex shapes which correspond
 to pages of spectral sequences:
+
 * `ComplexShape.spectralSequenceNat`: for any `u : ℤ × ℤ`, this
-is the complex shape on `ℕ × ℕ` corresponding to differentials
-of `ComplexShape.up' u : ComplexShape (ℤ × ℤ)` with source
-and target in `ℕ × ℕ`. (With `u := (r, 1 - r)`, this will
-apply to the `r`th-page of first quadrant `E₂` cohomological
-spectral sequence).
+  is the complex shape on `ℕ × ℕ` corresponding to differentials
+  of `ComplexShape.up' u : ComplexShape (ℤ × ℤ)` with source
+  and target in `ℕ × ℕ`. (With `u := (r, 1 - r)`, this will
+  apply to the `r`th-page of first quadrant `E₂` cohomological
+  spectral sequence).
 * `ComplexShape.spectralSequenceFin`: for any `u : ℤ × ℤ` and `l : ℕ`,
-this is a similar definition as `ComplexShape.spectralSequenceNat`
-but for `ℤ × Fin l` (identified as a subset of `ℤ × ℤ`). (This could
-be used for spectral sequences associated to a *finite* filtration.)
+  this is a similar definition as `ComplexShape.spectralSequenceNat`
+  but for `ℤ × Fin l` (identified as a subset of `ℤ × ℤ`). (This could
+  be used for spectral sequences associated to a *finite* filtration.)
 -/
 
 @[expose] public section
@@ -44,7 +45,7 @@ lemma spectralSequenceNat_rel_iff (u : ℤ × ℤ) (a b : ℕ × ℕ) :
 /-- For `l : ℕ` and `u : ℤ × ℤ`, this is the complex shape on `ℤ × Fin l`, which
 connects `a` to `b` when the equality `a + u = b` holds in `ℤ × ℤ`. -/
 def spectralSequenceFin (l : ℕ) (u : ℤ × ℤ) : ComplexShape (ℤ × Fin l) where
-  Rel a b := a.1 + u.1 = b.1 ∧ a.2.1 + u.2 = b.2.1
+  Rel a b := a.1 + u.1 = b.1 ∧ a.2.val + u.2 = b.2.val
   next_eq _ _ := by ext <;> lia
   prev_eq _ _ := by ext <;> lia
 

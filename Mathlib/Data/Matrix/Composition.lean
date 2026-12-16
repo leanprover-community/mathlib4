@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Matrix.Basis
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of matrices
 
@@ -34,6 +37,7 @@ variable (I J K L R R' : Type*)
 an `I × K` by `J × L` matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.compAddEquiv`
 * `Matrix.compLinearEquiv`
 * `Matrix.compRingEquiv`
@@ -82,7 +86,7 @@ theorem comp_symm_single
     [DecidableEq I] [DecidableEq J] [DecidableEq K] [DecidableEq L] [Zero R] (ii jj r) :
     (comp I J K L R).symm (single ii jj r) =
       (single ii.1 jj.1 (single ii.2 jj.2 r)) :=
-  (comp I J K L R).symm_apply_eq.2 <| comp_single_single _ _ _ _ _ |>.symm
+  (comp I J K L R).symm_apply_eq.2 <| comp_single_single .. |>.symm
 
 set_option backward.defeqAttrib.useBackward true in
 @[simp]
@@ -176,14 +180,12 @@ end LinearMap
 
 section Algebra
 
-variable (K : Type*) [CommSemiring K] [Semiring R] [Fintype I] [Fintype J] [Algebra K R]
-
-variable [DecidableEq I] [DecidableEq J]
+variable (K : Type*) [AddCommMonoid R] [Mul R] [Fintype I] [Fintype J] [SMul K R]
 
 /-- `Matrix.comp` as `AlgEquiv` -/
 def compAlgEquiv : Matrix I I (Matrix J J R) ≃ₐ[K] Matrix (I × J) (I × J) R where
   __ := compRingEquiv I J R
-  commutes' _ := comp_diagonal_diagonal _
+  map_smul' _ _ := by ext; simp
 
 @[simp]
 theorem compAlgEquiv_apply (M : Matrix I I (Matrix J J R)) :
@@ -194,12 +196,14 @@ theorem compAlgEquiv_symm_apply (M : Matrix (I × J) (I × J) R) :
     (compAlgEquiv I J R K).symm M = (comp I I J J R).symm M := rfl
 
 @[simp]
-theorem isUnit_comp_iff {M : Matrix I I (Matrix J J R)} : IsUnit (comp _ _ _ _ _ M) ↔ IsUnit M :=
+theorem isUnit_comp_iff {R : Type*} [Semiring R] [DecidableEq I] [DecidableEq J]
+    {M : Matrix I I (Matrix J J R)} : IsUnit (comp _ _ _ _ _ M) ↔ IsUnit M :=
   isUnit_map_iff (compAlgEquiv _ _ _ ℕ) M
 
 @[simp]
-theorem isUnit_comp_symm_iff {M : Matrix (I × J) (I × J) R} :
-    IsUnit (comp _ _ _ _ _ |>.symm M) ↔ IsUnit M :=
+theorem isUnit_comp_symm_iff {R : Type*} [Semiring R]
+    [DecidableEq I] [DecidableEq J] {M : Matrix (I × J) (I × J) R} :
+    IsUnit (comp .. |>.symm M) ↔ IsUnit M :=
   isUnit_map_iff (compAlgEquiv _ _ _ ℕ).symm M
 
 end Algebra
