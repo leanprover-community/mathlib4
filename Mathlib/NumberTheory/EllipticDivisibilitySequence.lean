@@ -790,9 +790,9 @@ lemma complEDS'_even (m : ℕ) : complEDS' b c d k (2 * (m + 1)) =
 
 lemma complEDS'_odd (m : ℕ) : complEDS' b c d k (2 * (m + 1) + 1) =
     complEDS' b c d k (m + 1) ^ 2 *
-        normEDS b c d ((m + 2) * k + 1) * normEDS b c d ((m + 2) * k - 1) -
+        normEDS b c d ((m + 2) * k - 1) * normEDS b c d ((m + 2) * k + 1) -
       complEDS' b c d k (m + 2) ^ 2 *
-          normEDS b c d ((m + 1) * k + 1) * normEDS b c d ((m + 1) * k - 1) := by
+        normEDS b c d ((m + 1) * k - 1) * normEDS b c d ((m + 1) * k + 1) := by
   grind (gen := 2) [complEDS']
 
 /--
@@ -943,7 +943,7 @@ lemma normEDS_two_three_two (n : ℤ) : normEDS 2 3 2 n = n :=
     simp [IsEllipticSequence.normEDS, IsEllipticSequence.id]) n
 
 @[simp]
-lemma complEDS₂_two_three_two (n : ℤ) : complEDS₂ (2 : ℤ) 3 2 n = 2 := by
+lemma complEDS₂_two_three_two (k : ℤ) : complEDS₂ (2 : ℤ) 3 2 k = 2 := by
   grind only [complEDS₂_mul_b, normEDS_two_three_two]
 
 @[simp]
@@ -966,11 +966,11 @@ lemma normEDS_mul_complEDS (k n : ℤ) :
   induction n using Int.negInduction with
   | nat n => induction n using complEDSRec with
     | zero | one => simp [N]
-    | even k => grind only [complEDS_even _ _ _ m <| k + 1, normEDS_mul_complEDS₂]
-    | odd k ih₁ ih₂ =>
-      apply mul_left_cancel₀ (a := N m) fun h ↦ hm <| by simpa [N] using congr(eval ![2, 3, 2] $h)
-      grind only [complEDS_odd _ _ _ m <| k + 1, normEDS_one, IsEllipticNet.rel,
-        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((k + 2) * m) ((k + 1) * m) 1]
+    | even m => grind only [complEDS_even _ _ _ k <| m + 1, normEDS_mul_complEDS₂]
+    | odd m ih₁ ih₂ =>
+      apply mul_left_cancel₀ (a := N k) fun h ↦ hk <| by simpa [N] using congr(eval ![2, 3, 2] $h)
+      grind only [complEDS_odd _ _ _ k <| m + 1, normEDS_one, IsEllipticNet.rel,
+        IsEllipticSequence.normEDS (@X ℤ _ _ (0 : Fin 3)) (X 1) (X 2) ((m + 2) * k) ((m + 1) * k) 1]
   | neg h n => simpa [N] using h n
 
 /-- The canonical normalised EDS is a divisibility sequence. -/
