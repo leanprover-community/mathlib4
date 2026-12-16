@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Category.Grp.ZModuleEquivalence
 public import Mathlib.Algebra.Category.ModuleCat.Injective
 public import Mathlib.GroupTheory.Divisible
-public import Mathlib.RingTheory.PrincipalIdealDomain
 
 import Mathlib.Algebra.EuclideanDomain.Int
 
@@ -24,7 +23,7 @@ in `Mathlib/Algebra/Category/Grp/EnoughInjectives.lean`.
 
 ## Main results
 
-* `AddCommGrpCat.injective_of_isDivisibleBy` : a divisible group is also an injective object.
+* `AddCommGrpCat.injective_of_isDivisibleBy`: a divisible group is also an injective object.
 -/
 
 public section
@@ -36,7 +35,7 @@ universe u
 variable (A : Type u) [AddCommGroup A]
 
 theorem Module.Baer.of_isDivisibleBy_nat [IsDivisibleBy A ℕ] : Module.Baer ℤ A :=
-  Module.Baer.of_isDivisibleBy ℤ A
+  Module.Baer.of_isDivisibleBy
 
 @[deprecated Module.Baer.of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 theorem Module.Baer.of_divisible [DivisibleBy A ℤ] : Module.Baer ℤ A := fun I g ↦ by
@@ -62,7 +61,7 @@ instance injective_of_isDivisibleBy [IsDivisibleBy A ℕ] :
     Injective (C := AddCommGrpCat) ↧A :=
   (injective_as_module_iff A).mp <|
     Module.injective_object_of_injective_module
-      (inj := (Module.Baer.of_isDivisibleBy ℤ A).injective)
+      (inj := (Module.Baer.of_isDivisibleBy).injective)
 
 @[deprecated injective_of_isDivisibleBy +typeChanged (since := "2026-12-11")]
 instance injective_of_divisible [DivisibleBy A ℤ] :
