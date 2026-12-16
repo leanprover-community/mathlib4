@@ -162,7 +162,7 @@ The shared scope of a repo, `f/{repo}/shared/`, holds artifacts that every
 commit of the repo can read, so a build reuses the artifacts of earlier commits
 whose keys match. The property holds here only if the artifact under a key
 depends on nothing except the inputs of that key. The upload job, which runs
-trusted code only, selects the shared scope for a fork PR build when these four
+trusted code only, selects the shared scope for a fork PR build when these three
 files are the same in the built commit and in the trusted branch:
 
 - `lakefile.lean`. The Lake configuration of Mathlib then runs no code of the
@@ -175,14 +175,16 @@ files are the same in the built commit and in the trusted branch:
 - `Cache/unkeyed-inputs.json`. The per-`lean` sandbox then lets `lean` read the
   toolchain, the build outputs, the library sources and the trusted list of
   other files, and nothing else in the checkout.
-- `Cache/config.json`, with a generation number of 6 or more. The keys of the
-  built commit are then SHA-256 digests. With a 64-bit key, a commit can hold a
-  source that has the key of another source, and a later commit can swap the
-  two without a change to the key.
 
 With these conditions, Lake runs no code of the built commit outside the
 per-`lean` sandbox, and that sandbox lets the code of a module change the build
-outputs of that module only. Every other build keeps its per-commit namespace.
+outputs of that module only.
+
+The job also needs every key of the build to be a SHA-256 digest: a file name of
+64 digits. With a 64-bit key, a commit can hold a source that has the key of
+another source, and a later commit can swap the two without a change to the key.
+
+Every other build keeps its per-commit namespace.
 The toolchain is not compared: it is an input of every key, and for a fork PR CI
 builds only with an official Lean release or nightly.
 

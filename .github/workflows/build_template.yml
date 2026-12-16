@@ -987,21 +987,15 @@ jobs:
 
       # A `forks` upload goes to the per-commit scope that the dispatch set, or to
       # the shared scope of the repo, which every later commit of the repo reads.
-      # This step selects the shared scope when the four files below are the
-      # same in the built commit and in this trusted checkout, and the cache
-      # configuration selects SHA-256 hashes:
-      # * `lakefile.lean`: the Lake configuration of Mathlib ran no code of the
-      #   built commit.
-      # * `lake-manifest.json`: Lake loaded each dependency, and ran its Lake
-      #   configuration, from the commit that the trusted branch uses. Lake uses
-      #   the manifest entry of a dependency over the `require` in the lakefile.
-      # * `Cache/unkeyed-inputs.json`: the module sandbox let `lean` read the
-      #   Lean sources and the files in the trusted list only.
-      # * `Cache/config.json`: the hashes of the built commit are SHA-256
-      #   hashes, when the generation number in the file is 6 or more. A second
-      #   source with the same 64-bit hash is easy to construct.
-      # In every other case, also when a file cannot be fetched, the upload keeps
-      # the per-commit scope.
+      # This step selects the shared scope when both of these hold. In every other
+      # case, also when a file cannot be fetched, the upload keeps the per-commit
+      # scope.
+      # * Three files are the same in the built commit and in this trusted
+      #   checkout. `lakefile.lean` and `lake-manifest.json`: Lake ran no code of
+      #   the built commit outside the module sandbox. `Cache/unkeyed-inputs.json`:
+      #   that sandbox let `lean` read only the Lean sources and the trusted list.
+      # * The name of every staged file has 64 digits, so it is a SHA-256 hash.
+      #   A second source with the same 64-bit hash is easy to construct.
       - name: select the upload scope
         if: ${{ inputs.shared_cache_scope && env.MATHLIB_CACHE_PRIMARY == 'forks' }}
         shell: bash
@@ -1009,15 +1003,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           BUILT_REF: ${{ inputs.pr_branch_ref }}
+          CACHE_STAGING_DIR: ${{ runner.temp }}/cache-staging
         run: |
           same_as_trusted() {
             gh api -X GET "repos/$REPO/contents/$1" -f ref="$BUILT_REF" \
               -H "Accept: application/vnd.github.raw" | cmp -s - "$1"
           }
+          sha256_names() {
+            for file in "$CACHE_STAGING_DIR"/*.ltar; do
+              [[ "${file##*/}" =~ ^[0-9a-f]{64}\.ltar$ ]] || return 1
+            done
+          }
           if same_as_trusted lakefile.lean && same_as_trusted lake-manifest.json &&
-              same_as_trusted Cache/unkeyed-inputs.json &&
-              same_as_trusted Cache/config.json &&
-              jq -e '.rootHashGeneration >= 6' Cache/config.json > /dev/null; then
+              same_as_trusted Cache/unkeyed-inputs.json && sha256_names; then
             echo "MATHLIB_CACHE_REPO_SCOPE=shared" >> "$GITHUB_ENV"
             echo "upload scope: shared"
           else
