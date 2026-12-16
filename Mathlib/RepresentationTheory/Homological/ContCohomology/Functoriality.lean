@@ -51,7 +51,6 @@ variable {k : Type u} {G H K : Type v} [Ring k] [TopologicalSpace k]
 
 /-- The morphisms between the levels of the standard resolutions of `X` and `X'` induced by a
 morphism `f : X ⟶ X'`, given by applying `coind₁Functor` repeatedly. -/
-@[implicit_reducible]
 def resolutionMap (f : X ⟶ X') :
     (i : ℕ) → (resolutionX X i) ⟶ (resolutionX X' i)
   | 0 => f
@@ -71,7 +70,7 @@ lemma resolutionMap_comp_d (f : X ⟶ X') (i : ℕ) :
   | succ i ih =>
     rw [d_succ, d_succ, resolutionMap_succ f (i + 1), Preadditive.comp_sub, Preadditive.sub_comp]
     congr 1
-    rw [resolutionMap_succ f i, ← map_comp, ← map_comp, ih]
+    rw [resolutionMap_succ f i, ← map_comp, ← map_comp, ih, resolutionMap_succ]
 
 lemma resolutionMap_id (i : ℕ) : resolutionMap (𝟙 X) i = 𝟙 (resolutionX X i) := by
   induction i with
