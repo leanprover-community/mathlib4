@@ -148,35 +148,37 @@ variable {α β : Type*}
 instance : Coe (List α) (Bracelet α) :=
   ⟨ofList⟩
 
-@[simp] theorem coe_eq_coe {l₁ l₂ : List α} : (l₁ : Bracelet α) = (l₂ : Bracelet α) ↔ l₁ ~d l₂ :=
+@[simp] theorem ofList_eq_ofList {l₁ l₂ : List α} :
+    (l₁ : Bracelet α) = (l₂ : Bracelet α) ↔ l₁ ~d l₂ :=
   Quotient.eq
 
-@[simp] theorem mk_eq_coe (l : List α) : ⟦l⟧ = (l : Bracelet α) := by rfl
+@[simp] theorem mk_eq_ofList (l : List α) : ⟦l⟧ = (l : Bracelet α) := by rfl
 
 /-- Coercion from a `Cycle α` to the `Bracelet α` obtained by additionally identifying a cycle
 with its reversal. -/
 @[coe, expose] def ofCycle : Cycle α → Bracelet α :=
-  fun c => c.liftOn' (fun l => l) (fun _ _ h => coe_eq_coe.mpr <| Or.inl h)
+  fun c => c.liftOn' (fun l => l) (fun _ _ h => ofList_eq_ofList.mpr <| Or.inl h)
 
 instance : Coe (Cycle α) (Bracelet α) :=
   ⟨ofCycle⟩
 
-@[simp] theorem ofCycle_coe (l : List α) : ((l : Cycle α) : Bracelet α) = (l : Bracelet α) := by rfl
+@[simp]
+theorem ofCycle_ofList (l : List α) : ((l : Cycle α) : Bracelet α) = (l : Bracelet α) := by rfl
 
 instance : EmptyCollection (Bracelet α) := ⟨([] : List α)⟩
 
-@[simp] theorem coe_nil : ([] : List α) = (∅ : Bracelet α) := rfl
+@[simp] theorem ofList_nil : ([] : List α) = (∅ : Bracelet α) := rfl
 
 @[simp] theorem ofCycle_nil : ↑(@Cycle.nil α) = (∅ : Bracelet α) := rfl
 
-@[simp] theorem coe_eq_empty (l : List α) : (l : Bracelet α) = ∅ ↔ l = [] :=
-  coe_eq_coe.trans isDihedralEquiv_nil_iff
+@[simp] theorem ofList_eq_empty (l : List α) : (l : Bracelet α) = ∅ ↔ l = [] :=
+  ofList_eq_ofList.trans isDihedralEquiv_nil_iff
 
-@[simp] theorem coe_reverse (l : List α) : (l.reverse : Bracelet α) = l :=
-  coe_eq_coe.mpr isDihedralEquiv_reverse.symm
+@[simp] theorem ofList_reverse (l : List α) : (l.reverse : Bracelet α) = l :=
+  ofList_eq_ofList.mpr isDihedralEquiv_reverse.symm
 
-@[simp] theorem coe_rotate (l : List α) (n : ℕ) : (l.rotate n : Bracelet α) = l :=
-  coe_eq_coe.mpr isDihedralEquiv_rotate.symm
+@[simp] theorem ofList_rotate (l : List α) (n : ℕ) : (l.rotate n : Bracelet α) = l :=
+  ofList_eq_ofList.mpr isDihedralEquiv_rotate.symm
 
 instance : Inhabited (Bracelet α) :=
   ⟨∅⟩
@@ -196,7 +198,7 @@ instance [DecidableEq α] : DecidableEq (Bracelet α) := fun s₁ s₂ =>
 
 instance : Membership α (Bracelet α) := ⟨Mem⟩
 
-@[simp] theorem mem_coe_iff {a : α} {l : List α} : a ∈ (l : Bracelet α) ↔ a ∈ l := Iff.rfl
+@[simp] theorem mem_ofList_iff {a : α} {l : List α} : a ∈ (l : Bracelet α) ↔ a ∈ l := Iff.rfl
 
 @[simp] theorem notMem_empty (a : α) : a ∉ (∅ : Bracelet α) := List.not_mem_nil
 
@@ -209,7 +211,7 @@ instance [DecidableEq α] (x : α) (s : Bracelet α) : Decidable (x ∈ s) :=
 
 @[simp] theorem length_empty : length (∅ : Bracelet α) = 0 := by rfl
 
-@[simp] theorem length_coe (l : List α) : length (l : Bracelet α) = l.length := by rfl
+@[simp] theorem length_ofList (l : List α) : length (l : Bracelet α) = l.length := by rfl
 
 @[simp] theorem length_eq_zero {s : Bracelet α} : length s = 0 ↔ s = ∅ := by
   induction s <;> simp
@@ -219,7 +221,7 @@ instance [DecidableEq α] (x : α) (s : Bracelet α) : Decidable (x ∈ s) :=
 
 @[simp] theorem nodup_empty : Nodup (∅ : Bracelet α) := nodup_nil
 
-@[simp] theorem nodup_coe_iff {l : List α} : Nodup (l : Bracelet α) ↔ l.Nodup := Iff.rfl
+@[simp] theorem nodup_ofList_iff {l : List α} : Nodup (l : Bracelet α) ↔ l.Nodup := Iff.rfl
 
 /-- The lift of `List.map`. -/
 @[expose] def map (f : α → β) : Bracelet α → Bracelet β :=
@@ -227,7 +229,7 @@ instance [DecidableEq α] (x : α) (s : Bracelet α) : Decidable (x ∈ s) :=
 
 @[simp] theorem map_empty (f : α → β) : map f ∅ = ∅ := by rfl
 
-@[simp] theorem map_coe (f : α → β) (l : List α) : map f l = List.map f l := by rfl
+@[simp] theorem map_ofList (f : α → β) (l : List α) : map f l = List.map f l := by rfl
 
 @[simp] theorem map_eq_empty (f : α → β) (s : Bracelet α) : map f s = ∅ ↔ s = ∅ :=
   s.inductionOn (by simp)
@@ -243,9 +245,9 @@ instance [DecidableEq α] (x : α) (s : Bracelet α) : Decidable (x ∈ s) :=
 @[expose] def toMultiset (s : Bracelet α) : Multiset α :=
   s.liftOn' (↑) fun _ _ h => Multiset.coe_eq_coe.mpr h.perm
 
-@[simp] theorem toMultiset_empty : (∅ : Bracelet α).toMultiset = (0 : Multiset α) := by rfl
+@[simp] theorem toMultiset_empty : toMultiset (∅ : Bracelet α) = 0 := by rfl
 
-@[simp] theorem toMultiset_coe (l : List α) : (l : Bracelet α).toMultiset = l := by rfl
+@[simp] theorem toMultiset_ofList (l : List α) : toMultiset (l : Bracelet α) = l := by rfl
 
 @[simp] theorem card_toMultiset (s : Bracelet α) : s.toMultiset.card = s.length :=
   s.inductionOn (by simp)
@@ -257,7 +259,7 @@ instance [DecidableEq α] (x : α) (s : Bracelet α) : Decidable (x ∈ s) :=
 @[expose] def toFinset [DecidableEq α] (s : Bracelet α) : Finset α :=
   s.toMultiset.toFinset
 
-@[simp] theorem toFinset_coe [DecidableEq α] (l : List α) : toFinset l = l.toFinset := by rfl
+@[simp] theorem toFinset_ofList [DecidableEq α] (l : List α) : toFinset l = l.toFinset := by rfl
 
 @[simp] theorem toFinset_empty [DecidableEq α] : (∅ : Bracelet α).toFinset = ∅ := by rfl
 
@@ -289,20 +291,20 @@ variable {r : α → α → Prop}
 @[simp] theorem Chain.empty (r : α → α → Prop) : Chain r (∅ : Bracelet α) :=
   Or.inl trivial
 
-theorem chain_coe_iff (l : List α) :
+theorem chain_ofList_iff (l : List α) :
     Bracelet.Chain r l ↔ Cycle.Chain r l ∨ Cycle.Chain r l.reverse := by rfl
 
 theorem chain_singleton (a : α) : Chain r [a] ↔ r a a := by
-  rw [chain_coe_iff, reverse_singleton, Cycle.chain_singleton, or_self]
+  rw [chain_ofList_iff, reverse_singleton, Cycle.chain_singleton, or_self]
 
 theorem chain_map (f : β → α) {s : Bracelet β} :
     Chain r (s.map f) ↔ Chain (fun a b => r (f a) (f b)) s :=
   s.inductionOn fun l => by
-    simp [chain_coe_iff, ← Cycle.map_coe, ← List.map_reverse, Cycle.chain_map]
+    simp [chain_ofList_iff, ← Cycle.map_coe, ← List.map_reverse, Cycle.chain_map]
 
-theorem chain_coe_iff_cycle_chain [Std.Symm r] (l : List α) :
+theorem chain_ofList_iff_cycle_chain [Std.Symm r] (l : List α) :
     Bracelet.Chain r l ↔ Cycle.Chain r l := by
-  simpa [chain_coe_iff] using (↑l : Cycle α).chain_reverse_iff.mp
+  simpa [chain_ofList_iff] using (↑l : Cycle α).chain_reverse_iff.mp
 
 end Chain
 
@@ -328,13 +330,13 @@ private theorem act_r {l : List α} {hl : l.length = n} :
 private theorem act_sr {l : List α} {hl : l.length = n} :
     act (.sr i) ⟨l, hl⟩ = ⟨l.rotate i.val |>.reverse, by simpa⟩ := by rfl
 
-theorem act_one (l : List.Vector α n) : act 1 l = l := by
+private theorem act_one (l : List.Vector α n) : act 1 l = l := by
   cases l
   rw [one_def, act_r]
   simp
   congr
 
-theorem act_mul :
+private theorem act_mul :
     ∀ a b : DihedralGroup n, ∀ l : List.Vector α n, act (a * b) l = act a (act b l) := by
   by_cases hn : n = 0
   · intro a b v
@@ -355,8 +357,8 @@ theorem act_mul :
 /-- The action of `DihedralGroup n` on `List.Vector α n`. -/
 scoped instance {n : ℕ} : MulAction (DihedralGroup n) (List.Vector α n) where
   smul := act
-  one_smul := act_one
-  mul_smul := act_mul
+  one_smul := by exact act_one
+  mul_smul := by exact act_mul
 
 theorem r_smul (i : ZMod n) (v : List.Vector α n) : r i • v = ⟨v.val.rotate i.val, by simp⟩ := by
   rfl
@@ -397,7 +399,7 @@ and the subtype of bracelets of length `n`. -/
 @[expose] def _root_.Bracelet.quotientEquiv (n : ℕ) :
     orbitRel.Quotient (DihedralGroup n) (List.Vector α n) ≃ { s : Bracelet α // s.length = n } where
   toFun q := q.liftOn' (fun v => ⟨v.val, v.property⟩) fun v₁ v₂ h =>
-    Subtype.ext <| Bracelet.coe_eq_coe.mpr <| isDihedralEquiv_iff_orbitRel v₁ v₂ |>.mpr h
+    Subtype.ext <| Bracelet.ofList_eq_ofList.mpr <| isDihedralEquiv_iff_orbitRel v₁ v₂ |>.mpr h
   invFun s := s.val.hrecOn' (φ := fun b => Bracelet.length b = n → _) (fun l hl => ⟦⟨l, hl⟩⟧)
     (fun l₁ l₂ h => Function.hfunext congr(Bracelet.length $(Quotient.sound h) = n)
       fun hl₁ hl₂ _ => heq_of_eq <| Quotient.sound <|
