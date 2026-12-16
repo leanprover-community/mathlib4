@@ -266,7 +266,7 @@ theorem normal_iff_isGalois (L : IntermediateField k K) [IsGalois k K] :
     let f (x : L) : IntermediateField k K := IntermediateField.lift <|
       IntermediateField.fixedField <| g x.val
     have (x : K) : (g x).Normal :=
-      Subgroup.Normal.map h (restrictNormalHom (adjoin k {x})) (restrictNormalHom_surjective K)
+      Subgroup.Normal.map (restrictNormalHom (adjoin k {x})) (restrictNormalHom_surjective K)
     have (l : L) : Normal k (f l) :=
       Normal.of_algEquiv <| IntermediateField.liftAlgEquiv <| IntermediateField.fixedField (g l.val)
     have n : Normal k ↥(⨆ l : L, f l) := IntermediateField.normal_iSup k K f
