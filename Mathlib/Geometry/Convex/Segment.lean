@@ -12,6 +12,7 @@ public import Mathlib.Geometry.Convex.Set
 # Segments in convex spaces
 
 In an R-convex space, we define the following objects:
+
 * `Icc R x y`: Closed segment joining `x` and `y`.
 * `Ioo R x y`: Open segment joining `x` and `y`.
 * `Ico R x y`: Half-open segment joining `x` and `y`.

@@ -32,7 +32,8 @@ section Creates
 variable {D : Type u₂} [Category.{v₂} D]
 variable {J : Type w} [Category.{w'} J] {K : J ⥤ C}
 
-/-- Define the lift of a cone: For a cone `c` for `K ⋙ F`, give a cone for `K`
+/--
+Define the lift of a cone: For a cone `c` for `K ⋙ F`, give a cone for `K`
 which is a lift of `c`, i.e. the image of it under `F` is (iso) to `c`.
 
 We will then use this as part of the definition of creation of limits:
@@ -46,7 +47,8 @@ structure LiftableCone (K : J ⥤ C) (F : C ⥤ D) (c : Cone (K ⋙ F)) where
   /-- the isomorphism expressing that `liftedCone` lifts the given cone -/
   validLift : F.mapCone liftedCone ≅ c
 
-/-- Define the lift of a cocone: For a cocone `c` for `K ⋙ F`, give a cocone for
+/--
+Define the lift of a cocone: For a cocone `c` for `K ⋙ F`, give a cocone for
 `K` which is a lift of `c`, i.e. the image of it under `F` is (iso) to `c`.
 
 We will then use this as part of the definition of creation of colimits:

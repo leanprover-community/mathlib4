@@ -42,8 +42,8 @@ protected def Ideal.closure (I : Ideal R) : Ideal R :=
 theorem Ideal.coe_closure (I : Ideal R) : (I.closure : Set R) = closure I :=
   rfl
 
-theorem Ideal.dense_iff_closure_eq_top {s : Ideal R} :
-    Dense (s : Set R) ↔ s.closure = ⊤ := by
+theorem Ideal.dense_iff_closure_eq_top {I : Ideal R} :
+    Dense (I : Set R) ↔ I.closure = ⊤ := by
   rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
   simp
 

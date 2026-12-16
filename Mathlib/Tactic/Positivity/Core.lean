@@ -127,7 +127,8 @@ structure State where
   The key is the expression together with whether `core` was given a `PartialOrder` instance.
   Without one, `core` can only prove `e ≠ 0`, and it does not use hypotheses such as `0 < e`. So a
   result found without an order must not be reused when there is one, nor the other way around,
-  even for the same expression: `evalNatCast` runs `core` without an order on terms of type `ℕ`. -/
+  even for the same expression, e.g. when an extension runs `core` without an order on a type that
+  has one. -/
   cache : Std.HashMap (Expr × Bool) CachedResult := {}
 
 /-- The monad in which `positivity` and its extensions run: `MetaM` together with a cache of the
@@ -725,6 +726,7 @@ positive/nonnegative/nonzero and combining this into a final proof. This tactic 
 goal or fails.
 
 For each subexpression `e`, `positivity` will try to:
+
 * try `@[positivity]`-tagged extensions to recursively prove `e` is positive/nonnegative/nonzero
   based on its subexpressions (see the `positivity` attribute for more details), or
 * try the `norm_num` tactic to prove `e` is positive/nonnegative/nonzero, or
@@ -738,6 +740,7 @@ This tactic is extensible. See the `positivity` attribute documentation for more
   for division/reciprocal, or `0 ≤ x` for real powers.
 
 Examples:
+
 ```
 example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 3 + a := by positivity
 

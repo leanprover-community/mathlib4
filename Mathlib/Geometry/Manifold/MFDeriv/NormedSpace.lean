@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Equivalence of manifold differentiability with the basic definition for functions between
 vector spaces
 
@@ -17,6 +20,7 @@ differentiability.
 ## Main definitions
 
 In addition to the above, this file provides two important definitions.
+
 * `mvfderiv I f x` is the manifold Fréchet derivative at `x : M` of a vector-valued function
   `f : M → V`, but taking values in the target normed space `V` instead of `TangentSpace% (f x) V`.
   Mathematically, this uses the global trivialization `T V ≅ V × V`, yielding an identification
@@ -31,6 +35,7 @@ In addition to the above, this file provides two important definitions.
 ## Main results
 
 This file contains
+
 * results about the differentiability of scalar multiplication (`mfderiv_smul` and friends),
 * basic lemmas about `mvfderiv` (such as addition, subtraction, multiplication and constants),
 * analogous lemmas about `mvfderivWithin`,
@@ -418,7 +423,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
 variable {f : M → 𝕜} {g : M → V}
 
 -- TODO: investigate inlining this proof entirely!
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, if
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, if
 at some point `x`, `f` has differential `f' : TangentSpace I x →L[𝕜] 𝕜` and `g` has differential
 `g' : TangentSpace I x →L[𝕜] V` (both phrased using the predicate `HasMFDerivAt`), it follows that
 their scalar multiplication `f • g` has differential `f x • g' + toSpanSingleton 𝕜 (g x) ∘L f'`.
@@ -429,7 +435,8 @@ tangent space can be canonically identified with `V`.
 
 This lemma phrases the formula using the equiv `NormedSpace.fromTangentSpace`, which provides this
 canonical identification. (It would also be possible to phrase the formula without this equiv,
-instead using casting and definitional abuse.) -/
+instead using casting and definitional abuse.)
+-/
 private lemma HasMFDerivAt.smul
     {f' : TangentSpace% x →L[𝕜] 𝕜}
     (hs : HasMFDerivAt% f x ((fromTangentSpace (f x)).symm.toContinuousLinearMap ∘L f'))
@@ -468,7 +475,8 @@ theorem MDifferentiable.smul (hf : MDiff f) (hg : MDiff g) : MDiff (f • g) :=
   fun x ↦ (hf x).smul (hg x)
 
 -- TODO: deprecate in favour of `mvfderiv_smul`, then delete this lemma
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
 formula for the `mfderiv` (differential) of their scalar multiplication `f • g`.
 
 Mathematically speaking the formula is `d(f • g) = f • dg + df ⊗ g`, i.e.
@@ -484,7 +492,8 @@ instead using casting and definitional abuse.)
 It is good practice to use the equiv `NormedSpace.fromTangentSpace` throughout a computation. If
 this is done, typically `mfderiv% (f • g) x` will only turn up paired with this equiv (i.e., in an
 expression `(fromTangentSpace _) ∘L mfderiv% (f • g) x`), and the more convenient lemma
-`fromTangentSpace_mfderiv_smul` (see below) can be used instead. -/
+`fromTangentSpace_mfderiv_smul` (see below) can be used instead.
+-/
 private lemma mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x) :
     mfderiv% (f • g) x
     = f x • (fromTangentSpace _).symm.toContinuousLinearMap ∘L
@@ -494,7 +503,8 @@ private lemma mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x) :
   (hf.hasMFDerivAt.smul hg.hasMFDerivAt).mfderiv
 
 -- TODO: investigate inlining the proof: this lemma statement abuses defeq
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
 formula for the `mfderiv` (differential) of their scalar multiplication `f • g`.
 
 Mathematically speaking the formula is `d(f • g) = f • dg + df ⊗ g`, i.e.
@@ -505,7 +515,8 @@ these tangent spaces can be canonically identified with `V`.
 
 This lemma phrases the formula using the equiv `NormedSpace.fromTangentSpace`, which provides this
 canonical identification. (It would also be possible to phrase the formula without this equiv,
-instead using casting and definitional abuse.) -/
+instead using casting and definitional abuse.)
+-/
 private lemma fromTangentSpace_mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x) :
     (fromTangentSpace ((f • g) x)).toContinuousLinearMap ∘L mfderiv% (f • g) x
     = f x • (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% g x
@@ -514,7 +525,8 @@ private lemma fromTangentSpace_mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x
   rfl
 
 -- TODO: investigate inlining the proof: this lemma statement abuses defeq
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
 formula for the `mfderiv` (differential) of their scalar multiplication `f • g`.
 
 Mathematically speaking the formula is `d(f • g) = f • dg + df ⊗ g`, but to get it to typecheck
@@ -523,7 +535,8 @@ the vector space `V` and the tangent space to this vector space at any point. Th
 different tangent spaces (at `(f • g) x` and `g x`) appear in the equation.
 
 This is a defeq variant of the main lemma `fromTangentSpace_mfderiv_smul`, in which we work in the
-tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`. -/
+tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`.
+-/
 private lemma fromTangentSpace_mfderiv_smul' (hf : MDiffAt f x) (hg : MDiffAt g x) :
     (fromTangentSpace (f x • g x)).toContinuousLinearMap ∘L mfderiv% (f • g) x
     = f x • (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% g x
@@ -531,14 +544,16 @@ private lemma fromTangentSpace_mfderiv_smul' (hf : MDiffAt f x) (hg : MDiffAt g 
   fromTangentSpace_mfderiv_smul hf hg
 
 -- TODO: investigate inlining the proof: this lemma statement abuses defeq
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
 formula for the `mfderiv` (differential) of their scalar multiplication `f • g` in the direction of
 the tangent vector `v`.
 
 Mathematically speaking the formula is `d(f • g)(v) = f • dg(v) + df(v) • g`, but to get it to
 typecheck we need a phrasing involving the canonical identification `NormedSpace.fromTangentSpace`
 between the vector space `V` and the tangent space to this vector space at any point. This is
-because two different tangent spaces (at `(f • g) x` and `g x`) appear in the equation. -/
+because two different tangent spaces (at `(f • g) x` and `g x`) appear in the equation.
+-/
 private lemma fromTangentSpace_mfderiv_smul_apply (hf : MDiffAt f x) (hg : MDiffAt g x)
     (v : TangentSpace% x) :
     fromTangentSpace _ (mfderiv% (f • g) x v)
@@ -546,7 +561,8 @@ private lemma fromTangentSpace_mfderiv_smul_apply (hf : MDiffAt f x) (hg : MDiff
   simpa using congr($(fromTangentSpace_mfderiv_smul hf hg) v)
 
 -- TODO: investigate inlining the proof: this lemma statement abuses defeq
-/-- Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
+/--
+Given maps `f`, `g` from a manifold into a field `𝕜` and `𝕜`-vector space `V`, respectively, the
 formula for the `mfderiv` (differential) of their scalar multiplication `f • g` in the direction of
 the tangent vector `v`.
 
@@ -556,7 +572,8 @@ between the vector space `V` and the tangent space to this vector space at any p
 because two different tangent spaces (at `(f • g) x` and `g x`) appear in the equation.
 
 This is a defeq variant of the main lemma `fromTangentSpace_mfderiv_smul_apply`, in which we work in
-the tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`. -/
+the tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`.
+-/
 private lemma fromTangentSpace_mfderiv_smul_apply' (hf : MDiffAt f x) (hg : MDiffAt g x)
     (v : TangentSpace% x) :
     fromTangentSpace (f x • g x) (mfderiv% (f • g) x v)
@@ -581,7 +598,8 @@ noncomputable def mvfderivWithin (g : M → F) (s : Set M) :
   fun x ↦ (NormedSpace.fromTangentSpace <| g x).toContinuousLinearMap ∘L (mfderiv[s] g x)
 
 variable (I) in
-/-- `mvfderiv I J f x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`,
+/--
+`mvfderiv I J f x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`,
 but taking values in the target normed space directly.
 The difference to `mfderiv` is explained in the module-docstring for
 `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`.
@@ -641,6 +659,14 @@ end Manifold
 @[simp, mfld_simps] lemma mvfderivWithin_univ {f : M → F} : d[(univ : Set M)] f = d% f := by
   ext X
   simp [mvfderiv, mvfderivWithin]
+
+lemma mvfderivWithin_zero_of_not_mdifferentiableWithinAt {f : M → F} (hf : ¬MDiffAt[s] f x) :
+    d[s] f x = 0 := by
+  convert! mfderivWithin_zero_of_not_mdifferentiableWithinAt hf
+
+lemma mvfderiv_zero_of_not_mdifferentiableAt {f : M → F} (hf : ¬MDiffAt f x) :
+    d% f x = 0 := by
+  rw [← mvfderivWithin_univ, mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
 
 lemma mvfderivWithin_const (c : F) {x : M} : d[s] (fun _ : M ↦ c) x = 0 := by
   simp [mvfderivWithin, mfderivWithin_const]
@@ -723,6 +749,25 @@ lemma mvfderiv_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g
   ext v
   simp only [mvfderiv, ← smul_eq_mul, mfderiv_smul hf hg]
   simp [mul_comm _ (g x)]
+
+@[simp, to_fun mvfderivWithin_fun_const_smul]
+lemma mvfderivWithin_const_smul (c : 𝕜) {f : M → F} (hs : UniqueMDiffAt[s] x) :
+    d[s](c • f) x = c • d[s] f x := by
+  by_cases hf : MDiffAt[s] f x
+  · -- Need to translate from scalar multiplication with a constant to with a constant function.
+    simp [← Function.smul_def c f, mvfderivWithin_smul mdifferentiableWithinAt_const hf hs,
+      mvfderivWithin_const]
+  · rcases eq_or_ne c 0 with rfl | hc; · simp
+    have hs' : ¬ MDiffAt[s] (c • f) x :=
+      fun h ↦ hf (by simpa [hc] using! h.const_smul c⁻¹)
+    simp [mvfderivWithin_zero_of_not_mdifferentiableWithinAt hs',
+      mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
+
+@[simp, to_fun mvfderiv_fun_const_smul]
+lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
+    d% (c • f) x = c • d% f x := by
+  rw [← mvfderivWithin_univ, ← mvfderivWithin_univ,
+    mvfderivWithin_const_smul _ (uniqueMDiffWithinAt_univ _)]
 
 -- TODO: the next two lemmas are more type correct than their `mvfderiv` cousins, but not entirely:
 -- the right hand side should be of the form `fderiv ∘SL TangentSpaceCastModel`.

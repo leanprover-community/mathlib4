@@ -9,6 +9,9 @@ public import Mathlib.Tactic.TautoSet
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete subsets of topological spaces
 
@@ -403,10 +406,12 @@ theorem compl_finite_mem_codiscreteWithin {X : Type*} [TopologicalSpace X] [T1Sp
     have : (insert τ t)ᶜ = {τ}ᶜ ∩ tᶜ := by aesop
     simp_all
 
-/-- In any topological space, the open sets with discrete complement form a filter,
+/--
+In any topological space, the open sets with discrete complement form a filter,
 defined as the supremum of all punctured neighborhoods.
 
-See `Filter.mem_codiscrete'` for the equivalence. -/
+See `Filter.mem_codiscrete'` for the equivalence.
+-/
 def Filter.codiscrete (X : Type*) [TopologicalSpace X] : Filter X := codiscreteWithin Set.univ
 
 lemma mem_codiscrete {S : Set X} :
@@ -493,6 +498,18 @@ lemma mem_codiscrete_subtype_iff_mem_codiscreteWithin {S : Set X} {U : Set S} :
 @[simp]
 theorem codiscreteWithin_eq_bot_iff {S : Set X} : codiscreteWithin S = ⊥ ↔ IsDiscrete S := by
   simp [isDiscrete_iff_nhdsNE, codiscreteWithin, ← nhdsWithin_inter', Set.sdiff_eq, inter_comm]
+
+/-- The filter `codiscreteWithin S` is nontrivial iff `S` is not discrete. -/
+theorem codiscreteWithin_neBot_iff {S : Set X} : (codiscreteWithin S).NeBot ↔ ¬ IsDiscrete S := by
+  rw [neBot_iff, not_iff_not, codiscreteWithin_eq_bot_iff]
+
+/--
+The filter `codiscreteWithin S` is nontrivial if some point of `S` is an accumulation point of `S`.
+-/
+theorem AccPt.codiscreteWithin_neBot {S : Set X} {x : X} (hx : x ∈ S) (h : AccPt x (𝓟 S)) :
+    (codiscreteWithin S).NeBot := by
+  have := accPt_principal_iff_nhdsWithin.1 h
+  exact neBot_of_le (nhdsWithin_le_codiscreteWithin hx)
 
 section T1Space
 

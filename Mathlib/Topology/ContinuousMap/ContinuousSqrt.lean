@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.ContinuousMap.StarOrdered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Instances of `ContinuousSqrt`
 
 This provides the instances of `ContinuousSqrt` for `ℝ`, `ℝ≥0`, and `ℂ`, thereby yielding instances

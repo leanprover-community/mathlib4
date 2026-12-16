@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Empty
 public import Mathlib.Data.Multiset.FinsetOps
 public import Mathlib.Util.Delaborators
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing finite sets by adding one element
 

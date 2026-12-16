@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.Algebra.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological star (sub)algebras
 
@@ -139,7 +142,7 @@ instance isMulCommutative_topologicalClosure [T2Space A] (s : StarSubalgebra R A
 
 open scoped IsMulCommutative in
 /-- If a star subalgebra of a topological star algebra is commutative, then so is its topological
-closure. See note [reducible non-instances]. -/
+closure. See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev commSemiringTopologicalClosure [T2Space A] (s : StarSubalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : CommSemiring s.topologicalClosure :=
@@ -149,7 +152,7 @@ abbrev commSemiringTopologicalClosure [T2Space A] (s : StarSubalgebra R A)
 
 open scoped IsMulCommutative in
 /-- If a star subalgebra of a topological star algebra is commutative, then so is its topological
-closure. See note [reducible non-instances]. -/
+closure. See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev commRingTopologicalClosure {R A} [CommRing R] [StarRing R] [TopologicalSpace A] [Ring A]
     [Algebra R A] [StarRing A] [StarModule R A] [IsSemitopologicalRing A] [ContinuousStar A]

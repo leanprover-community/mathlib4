@@ -10,6 +10,9 @@ public import Mathlib.Analysis.BoxIntegral.UnitPartition
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covolume of ℤ-lattices
 
@@ -21,22 +24,17 @@ Let `L` be a `ℤ`-lattice `L` defined as a discrete `ℤ`-submodule of `E` that
 
 * `ZLattice.covolume`: the covolume of `L` defined as the volume of an arbitrary fundamental
   domain of `L`.
-
 * `ZLattice.covolume_eq_measure_fundamentalDomain`: the covolume of `L` does not depend on the
   choice of the fundamental domain of `L`.
-
 * `ZLattice.covolume_eq_det`: if `L` is a lattice in `ℝ^n`, then its covolume is the absolute
   value of the determinant of any `ℤ`-basis of `L`.
-
 * `ZLattice.covolume_div_covolume_eq_relIndex`: Let `L₁` be a sub-`ℤ`-lattice of `L₂`. Then the
   index of `L₁` inside `L₂` is equal to `covolume L₁ / covolume L₂`.
-
 * `ZLattice.covolume.tendsto_card_div_pow`: Let `s` be a bounded measurable set of `ι → ℝ`, then
   the number of points in `s ∩ n⁻¹ • L` divided by `n ^ card ι` tends to `volume s / covolume L`
   when `n : ℕ` tends to infinity.
   See also `ZLattice.covolume.tendsto_card_div_pow'` for a version for `InnerProductSpace ℝ E` and
   `ZLattice.covolume.tendsto_card_div_pow''` for the general version.
-
 * `ZLattice.covolume.tendsto_card_le_div`: Let `X` be a cone in `ι → ℝ` and let `F : (ι → ℝ) → ℝ`
   be a function such that `F (c • x) = c ^ card ι * F x`. Then the number of points `x ∈ X` such
   that `F x ≤ c` divided by `c` tends to `volume {x ∈ X | F x ≤ 1} / covolume L`
@@ -240,7 +238,7 @@ theorem tendsto_card_div_pow'' [FiniteDimensional ℝ E] [MeasurableSpace E] [Bo
     simp_rw [Set.mem_inter_iff, ← b.ofZLatticeBasis_span ℝ, LinearEquiv.coe_toEquiv,
       Basis.equivFun_apply, Set.mem_image, DFunLike.coe_fn_eq, EmbeddingLike.apply_eq_iff_eq,
       exists_eq_right, and_congr_right_iff, Set.mem_inv_smul_set_iff₀
-      (mod_cast hn.ne' : (n : ℝ) ≠ 0), ← Finsupp.coe_smul, ← map_smul, SetLike.mem_coe,
+      (mod_cast hn.ne' : (n : ℝ) ≠ 0), ← FunLike.coe_smul, ← map_smul, SetLike.mem_coe,
       Basis.mem_span_iff_repr_mem, Pi.basisFun_repr, implies_true]
   · rw [← NormedSpace.isVonNBounded_iff ℝ] at hs₁ ⊢
     exact Bornology.IsVonNBounded.image hs₁ ((b.ofZLatticeBasis ℝ).equivFunL : E →L[ℝ] ι → ℝ)

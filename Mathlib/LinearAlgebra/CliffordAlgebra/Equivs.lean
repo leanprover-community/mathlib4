@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Other constructions isomorphic to Clifford Algebras
 
@@ -184,9 +187,11 @@ theorem ofComplex_toComplex (c : CliffordAlgebra Q) : ofComplex (toComplex c) = 
 protected def equiv : CliffordAlgebra Q ≃ₐ[ℝ] ℂ :=
   AlgEquiv.ofAlgHom toComplex ofComplex toComplex_comp_ofComplex ofComplex_comp_toComplex
 
-/-- The clifford algebra is commutative since it is isomorphic to the complex numbers.
+/--
+The clifford algebra is commutative since it is isomorphic to the complex numbers.
 
-TODO: prove this is true for all `CliffordAlgebra`s over a 1-dimensional vector space. -/
+TODO: prove this is true for all `CliffordAlgebra`s over a 1-dimensional vector space.
+-/
 instance : CommRing (CliffordAlgebra Q) where
   mul_comm := fun x y =>
     CliffordAlgebraComplex.equiv.injective <| by
