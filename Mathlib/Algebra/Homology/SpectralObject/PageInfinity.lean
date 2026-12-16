@@ -12,7 +12,21 @@ import all Mathlib.Algebra.Homology.SpectralObject.SpectralSequence
 
 
 /-!
-# The infinity page
+# The infinity page of a spectral object
+
+If `X` is a spectral object indexed by a preordered type `ι` with
+bot and top elements, the "infinity page" of `X` (`SpectralObject.pageInfinity`)
+consists of the objects `E^n(⊥ ≤ i₁ ≤ i₂ ≤ ⊤)` for all indices such and `i₁ ≤ i₂`.
+
+If we have indices `i₀ ≤ i₁ ≤ i₂ ≤ i₃` such that both
+`H^{n + 1}(⊥ ⟶ i₀)` and `H^{n - 1}(i₃ ⟶ ⊤)` vanish, we construct an
+isomorphism between `E^n(⊥ ≤ i₁ ≤ i₂ ≤ ⊤)` and `E^n(i₀ ≤ i₁ ≤ i₂ ≤ i₃)`.
+(see `SpectralObject.pageInfinityIsoE`).
+
+In the file `Mathlib/Algebra/Homology/SpectralObject/StationaryAt.lean`,
+we show that if `X` is a stationary spectral object, then the objects on the
+infinity page of the spectral sequence attached to `X` identify to
+objects in the infinity page of the spectral object defined above.
 
 -/
 
