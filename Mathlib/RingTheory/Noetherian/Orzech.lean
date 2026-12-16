@@ -26,6 +26,7 @@ set_option doc.verso.suggestions false
 ## References
 
 * {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
 -/
 
 @[expose] public section

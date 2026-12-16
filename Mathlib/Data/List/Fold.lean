@@ -40,6 +40,7 @@ The third duality theorem is in the standard library under the names
 
 ## References
 
+* {cite "birdwadler"}[R. Bird, P. Wadler, _Introduction to Functional Programming_]
 * {cite "danvy"}[O. Danvy,
   _Folding Left and Right Matters: Direct Style, Accumulators, and Continuations_]
 -/

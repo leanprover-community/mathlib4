@@ -260,7 +260,8 @@ variable [uliftYoneda.{max w v₂}.HasPointwiseLeftKanExtension A]
 functor which extends `A` to the presheaf category.
 
 The second part of {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter I,
-Section 5, Corollary 4. See Property 3 of https://ncatlab.org/nlab/show/Yoneda+extension#properties.
+Section 5, Corollary 4. See Property 3 of
+{url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`.
 -/
 @[deprecated "No replacement" (since := "2026-08-17")]
 noncomputable def uniqueExtensionAlongULiftYoneda (L : (Cᵒᵖ ⥤ Type max w v₁ v₂) ⥤ ℰ)
