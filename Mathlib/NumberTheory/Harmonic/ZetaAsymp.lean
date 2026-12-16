@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 David Loeffler. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David Loeffler, Terence Tao
+Authors: David Loeffler, Terence Tao, Haruto Chan
 -/
 module
 
@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.MeasureTheory.Function.Floor
+import Mathlib.NumberTheory.LSeries.SumCoeff
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -33,6 +35,8 @@ The goal of this file is to evaluate the limit of `ζ s - 1 / (s - 1)` as `s →
   `(deriv riemannZeta s) / (riemannZeta s)` and `(riemannZeta s)⁻¹` as `s → 1`.
 * `riemannZeta_conj`: the conjugation symmetry `ζ (conj s) = conj (ζ s)` (valid for all `s`,
   since the junk value `ζ 1` is real).
+* `riemannZeta₀_eq_one_sub_mul_integral`: first-order Euler–Maclaurin integral representation of
+  `riemannZeta₀` on the open right half-plane `0 < re s`.
 
 ## Outline of arguments
 
@@ -479,6 +483,15 @@ theorem riemannZeta_conj (s : ℂ) : riemannZeta (conj s) = conj (riemannZeta s)
           ((isOpen_lt continuous_const continuous_re).mem_nhds (by simp)) hgz)
     simpa using congrArg (starRingEnd ℂ) (heq hs)
 
+/-- The Riemann zeta function is real-valued on the real axis (including at `x = 1`). -/
+@[simp]
+theorem riemannZeta_ofReal_im (x : ℝ) : (riemannZeta x).im = 0 :=
+  conj_eq_iff_im.mp <| by simpa using (riemannZeta_conj x).symm
+
+/-- The Riemann zeta function equals the coercion of its real part on the real axis. -/
+theorem ofReal_riemannZeta_ofReal_re (x : ℝ) : ((riemannZeta x).re : ℂ) = riemannZeta x :=
+  conj_eq_iff_re.mp <| by simpa using (riemannZeta_conj x).symm
+
 /-- **Conjugation symmetry of the completed zeta function** for `0 < re s`, where the
 relation `Λ s = ζ s * Γ_ℝ s` is available. -/
 private theorem completedRiemannZeta_conj_of_re_pos {s : ℂ} (hs : 0 < s.re) :
@@ -586,6 +599,83 @@ lemma differentiable_riemannZeta₀ : Differentiable ℂ riemannZeta₀ := by
 @[fun_prop]
 lemma differentiable_riemannZeta₁ : Differentiable ℂ riemannZeta₁ := by
   unfold riemannZeta₁; fun_prop
+
+/-- For `1 < re s`, `riemannZeta s = s * ∫ t in Ioi 1, ⌊t⌋₊ * t ^ (-(s + 1))`. -/
+theorem riemannZeta_eq_mul_integral_of_one_lt_re {s : ℂ} (hs : 1 < s.re) :
+    riemannZeta s = s * ∫ t : ℝ in Ioi 1, (⌊t⌋₊ : ℂ) * (t : ℂ) ^ (-(s + 1)) := by
+  have hO : (fun n : ℕ ↦ ∑ _ ∈ Finset.Icc 1 n, (1 : ℝ)) =O[atTop] fun n ↦ (n : ℝ) ^ (1 : ℝ) :=
+    (isBigO_refl (fun n : ℕ ↦ (n : ℝ)) _).congr'
+      (Eventually.of_forall fun _ ↦ by simp) (Eventually.of_forall fun _ ↦ by simp)
+  rw [← LSeries_one_eq_riemannZeta hs, show (1 : ℕ → ℂ) = fun _ ↦ ((1 : ℝ) : ℂ) from rfl]
+  simpa using LSeries_eq_mul_integral_of_nonneg (fun _ ↦ 1) zero_le_one hs hO fun _ ↦ zero_le_one
+
+/-- For `0 < re s`, the Euler–Maclaurin remainder `t ↦ Int.fract t * t ^ (-(s + 1))` is
+integrable on `(1, ∞)`. -/
+theorem integrableOn_Ioi_fract_mul_cpow {s : ℂ} (hs : 0 < s.re) :
+    IntegrableOn (fun t : ℝ ↦ ↑(Int.fract t) * (t : ℂ) ^ (-(s + 1))) (Ioi 1) := by
+  have hloc : LocallyIntegrableOn (ofReal ∘ Int.fract) (Ici 1) :=
+    ((locallyIntegrable_const (1 : ℝ)).mono
+      (Complex.continuous_ofReal.measurable.comp measurable_fract).aestronglyMeasurable
+      (Eventually.of_forall fun t ↦ by
+        simp [abs_of_nonneg (Int.fract_nonneg t), (Int.fract_lt_one t).le])).locallyIntegrableOn _
+  have hO : (ofReal ∘ Int.fract) =O[atTop] (· ^ (0 : ℝ)) :=
+    IsBigO.of_bound 1 (Eventually.of_forall fun t ↦ by
+      simp [abs_of_nonneg (Int.fract_nonneg t), (Int.fract_lt_one t).le])
+  simpa [smul_eq_mul, mul_comm] using integrableOn_Ioi_cpow_smul hloc hO hs
+
+/-- For `0 < re s`, the Euler–Maclaurin remainder integral
+`z ↦ ∫ t in Ioi 1, Int.fract t * t ^ (-(z + 1))` is complex-differentiable at `s`. -/
+theorem differentiableAt_integral_Ioi_fract_mul_cpow {s : ℂ} (hs : 0 < s.re) :
+    DifferentiableAt ℂ
+      (fun z : ℂ ↦ ∫ t : ℝ in Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-(z + 1))) s := by
+  have hloc : LocallyIntegrableOn (ofReal ∘ Int.fract) (Ici 1) :=
+    ((locallyIntegrable_const (1 : ℝ)).mono
+      (Complex.continuous_ofReal.measurable.comp measurable_fract).aestronglyMeasurable
+      (Eventually.of_forall fun t ↦ by
+        simp [abs_of_nonneg (Int.fract_nonneg t), (Int.fract_lt_one t).le])).locallyIntegrableOn _
+  have hO : (ofReal ∘ Int.fract) =O[atTop] (· ^ (0 : ℝ)) :=
+    IsBigO.of_bound 1 (Eventually.of_forall fun t ↦ by
+      simp [abs_of_nonneg (Int.fract_nonneg t), (Int.fract_lt_one t).le])
+  simpa [smul_eq_mul, mul_comm] using differentiableAt_integral_Ioi_cpow_smul hloc hO hs
+
+/-- **First-order Euler–Maclaurin representation of `riemannZeta₀`** on `0 < re s`:
+`riemannZeta₀ s = 1 - s * ∫ t in Ioi 1, Int.fract t * t ^ (-(s + 1))`. -/
+theorem riemannZeta₀_eq_one_sub_mul_integral {s : ℂ} (hs : 0 < s.re) :
+    riemannZeta₀ s = 1 - s * ∫ t : ℝ in Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-(s + 1)) := by
+  have hU : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const Complex.continuous_re
+  have hdiff : DifferentiableOn ℂ (fun z : ℂ ↦
+      1 - z * ∫ t : ℝ in Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-(z + 1))) {z | 0 < z.re} :=
+    fun _ hz ↦ DifferentiableAt.differentiableWithinAt <| (differentiableAt_const _).sub <|
+      differentiableAt_id.mul <| differentiableAt_integral_Ioi_fract_mul_cpow hz
+  refine (differentiable_riemannZeta₀.differentiableOn.analyticOnNhd
+    hU).eqOn_of_preconnected_of_eventuallyEq (hdiff.analyticOnNhd hU)
+    (convex_halfSpace_re_gt 0).isPreconnected (by simp : (2 : ℂ) ∈ {z : ℂ | 0 < z.re}) ?_ hs
+  refine eventuallyEq_of_mem ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+    (by simp : (1 : ℝ) < (2 : ℂ).re)) fun z (hz : 1 < z.re) ↦ ?_
+  have hz1' : z - 1 ≠ 0 := sub_ne_zero.mpr fun h ↦ by simp [h] at hz
+  have hpow : ∫ t : ℝ in Ioi 1, (t : ℂ) ^ (-z) = (z - 1)⁻¹ := by
+    rw [integral_Ioi_cpow_of_lt (by simpa) zero_lt_one, ofReal_one, one_cpow,
+      show (-z + 1 : ℂ) = -(z - 1) by ring]; field
+  have hsub : (∫ t : ℝ in Ioi 1, (⌊t⌋₊ : ℂ) * (t : ℂ) ^ (-(z + 1))) =
+      (z - 1)⁻¹ - ∫ t : ℝ in Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-(z + 1)) := by
+    rw [← hpow, ← integral_sub (integrableOn_Ioi_cpow_of_lt (by simpa : (-z).re < -1)
+      zero_lt_one) (integrableOn_Ioi_fract_mul_cpow (zero_lt_one.trans hz))]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t (ht : 1 < t) ↦ ?_
+    have hfl : (⌊t⌋₊ : ℝ) = t - Int.fract t := by
+      rw [natCast_floor_eq_intCast_floor (by linarith), Int.fract, sub_sub_cancel]
+    rw [show (⌊t⌋₊ : ℂ) = (t : ℂ) - ↑(Int.fract t) by exact_mod_cast hfl, sub_mul]
+    nth_rw 1 [← cpow_one (t : ℂ)]
+    rw [← cpow_add _ _ (ofReal_ne_zero.mpr (by linarith)), show (1 : ℂ) + -(z + 1) = -z by ring]
+  have hζ := riemannZeta_eq_mul_integral_of_one_lt_re hz
+  rw [hsub, mul_sub, riemannZeta_eq_inv_sub_add (sub_ne_zero.mp hz1')] at hζ
+  linear_combination hζ + (by field : z * (z - 1)⁻¹ = 1 + (z - 1)⁻¹)
+
+/-- **First-order Euler–Maclaurin representation of `riemannZeta`** on `0 < re s` away from `1`:
+`riemannZeta s = (s - 1)⁻¹ + 1 - s * ∫ t in Ioi 1, Int.fract t * t ^ (-(s + 1))`. -/
+theorem riemannZeta_eq_inv_sub_add_one_sub_mul_integral {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
+    riemannZeta s =
+      (s - 1)⁻¹ + 1 - s * ∫ t : ℝ in Ioi 1, ↑(Int.fract t) * (t : ℂ) ^ (-(s + 1)) := by
+  rw [riemannZeta_eq_inv_sub_add hs₁, riemannZeta₀_eq_one_sub_mul_integral hs, add_sub_assoc]
 
 lemma riemannZeta₁_ne_zero_of_near_one : ∀ᶠ s in 𝓝 1, riemannZeta₁ s ≠ 0 := by
   refine Tendsto.eventually_ne ?_ one_ne_zero

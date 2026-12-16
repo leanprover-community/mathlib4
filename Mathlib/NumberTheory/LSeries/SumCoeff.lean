@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2025 Xavier Roblot. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Xavier Roblot
+Authors: Xavier Roblot, Haruto Chan
 -/
 module
 
@@ -10,6 +10,7 @@ public import Mathlib.NumberTheory.LSeries.Basic
 
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 set_option doc.verso true
@@ -29,6 +30,9 @@ L-series.
 * `LSeries_eq_mul_integral` : for `f : ℕ → ℂ`, if the partial sums `∑ k ∈ Icc 1 n, f k` are
   `O(n ^ r)` for some real `0 ≤ r` and the L-series `LSeries f` converges at `s : ℂ` with
   `r < s.re`, then `LSeries f s = s * ∫ t in Set.Ioi 1, (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * t ^ (-(s + 1))`.
+* `integrableOn_Ioi_cpow_smul` and `differentiableAt_integral_Ioi_cpow_smul`: integrability and
+  holomorphy of `z ↦ ∫ t in Set.Ioi 1, (t : ℂ) ^ (-(z + 1)) • g t` on `r < re z` when `g` is
+  locally integrable on `[1, ∞)` and `g = O(t ^ r)` as `t → ∞`.
 * `LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div` : assume that `f : ℕ → ℂ` satisfies that
   `(∑ k ∈ Icc 1 n, f k) / n` tends to some complex number `l` when `n → ∞` and that the L-series
   `LSeries f` converges for all `s : ℝ` such that `1 < s`. Then `(s - 1) * LSeries f s` tends
@@ -177,6 +181,55 @@ theorem LSeries_eq_mul_integral_of_nonneg (f : ℕ → ℝ) {r : ℝ} (hr : 0 �
     LSeries (fun n ↦ f n) s =
       s * ∫ t in Set.Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, (f k : ℂ)) * t ^ (-(s + 1)) :=
   LSeries_eq_mul_integral' _ hr hs <| hO.congr_left fun _ ↦ by simp [abs_of_nonneg (hf _)]
+
+/-- If `g : ℝ → E` is locally integrable on `[1, ∞)` and `g(t) = O(t ^ r)` as `t → ∞`, then
+`t ↦ (t : ℂ) ^ (-(s + 1)) • g t` is integrable on `(1, ∞)` for every `s` with `r < s.re`. -/
+theorem integrableOn_Ioi_cpow_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {g : ℝ → E} {r : ℝ} {s : ℂ} (hg : LocallyIntegrableOn g (Set.Ici 1))
+    (hO : g =O[atTop] (· ^ r)) (hs : r < s.re) :
+    IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (-(s + 1)) • g t) (Set.Ioi 1) := by
+  have hloc : LocallyIntegrableOn ((Set.Ici 1).indicator g) (Set.Ioi 0) :=
+    (locallyIntegrableOn_iff isOpen_Ioi.isLocallyClosed).mpr fun _ _ hK ↦
+      (integrableOn_indicator_iff measurableSet_Ici.nullMeasurableSet).mpr <|
+        hg.integrableOn_compact_subset Set.inter_subset_left (hK.inter_left isClosed_Ici)
+  have htop : (Set.Ici (1 : ℝ)).indicator g =O[atTop] (· ^ (-(-r))) := by
+    rw [neg_neg]
+    exact hO.congr' (by filter_upwards [eventually_ge_atTop (1 : ℝ)] with t ht; simp [ht]) .rfl
+  have hbot : (Set.Ici (1 : ℝ)).indicator g =O[𝓝[>] 0] (· ^ (-(-s.re - 1))) :=
+    (isBigO_zero _ _).congr'
+      (by filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht; simp [ht.2.not_ge]) .rfl
+  have hM := mellinConvergent_of_isBigO_rpow (a := -r) (b := -s.re - 1) (s := -s)
+    hloc htop (by simpa) hbot (by simp)
+  rw [MellinConvergent, ← Set.indicator_smul,
+    integrableOn_indicator_iff measurableSet_Ici.nullMeasurableSet,
+    Set.inter_eq_left.mpr (Set.Ici_subset_Ioi.mpr zero_lt_one)] at hM
+  simpa [← neg_add'] using hM.mono_set Set.Ioi_subset_Ici_self
+
+/-- If `g : ℝ → E` is locally integrable on `[1, ∞)` and `g(t) = O(t ^ r)` as `t → ∞`, then
+`z ↦ ∫ t in Set.Ioi 1, (t : ℂ) ^ (-(z + 1)) • g t` is complex-differentiable at every `s` with
+`r < s.re`. -/
+theorem differentiableAt_integral_Ioi_cpow_smul {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] {g : ℝ → E} {r : ℝ} {s : ℂ} (hg : LocallyIntegrableOn g (Set.Ici 1))
+    (hO : g =O[atTop] (· ^ r)) (hs : r < s.re) :
+    DifferentiableAt ℂ (fun z : ℂ ↦ ∫ t in Set.Ioi (1 : ℝ), (t : ℂ) ^ (-(z + 1)) • g t) s := by
+  have hloc : LocallyIntegrableOn ((Set.Ici 1).indicator g) (Set.Ioi 0) :=
+    (locallyIntegrableOn_iff isOpen_Ioi.isLocallyClosed).mpr fun _ _ hK ↦
+      (integrableOn_indicator_iff measurableSet_Ici.nullMeasurableSet).mpr <|
+        hg.integrableOn_compact_subset Set.inter_subset_left (hK.inter_left isClosed_Ici)
+  have htop : (Set.Ici (1 : ℝ)).indicator g =O[atTop] (· ^ (-(-r))) := by
+    rw [neg_neg]
+    exact hO.congr' (by filter_upwards [eventually_ge_atTop (1 : ℝ)] with t ht; simp [ht]) .rfl
+  have hbot : (Set.Ici (1 : ℝ)).indicator g =O[𝓝[>] 0] (· ^ (-(-s.re - 1))) :=
+    (isBigO_zero _ _).congr'
+      (by filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with t ht; simp [ht.2.not_ge]) .rfl
+  have heq : (fun z : ℂ ↦ ∫ t in Set.Ioi (1 : ℝ), (t : ℂ) ^ (-(z + 1)) • g t) =
+      fun z : ℂ ↦ mellin ((Set.Ici 1).indicator g) (-z) := by
+    ext z
+    rw [mellin, ← integral_Ici_eq_integral_Ioi]
+    simp [← Set.indicator_smul, setIntegral_indicator measurableSet_Ici, ← neg_add']
+  rw [heq]
+  exact (mellin_differentiableAt_of_isBigO_rpow (a := -r) (b := -s.re - 1) (s := -s)
+    hloc htop (by simpa) hbot (by simp)).comp s differentiableAt_id.neg
 
 end integralrepresentation
 
