@@ -195,6 +195,13 @@ theorem tendsto_approxOn_range_Lp_eLpNorm [BorelSpace E] {f : β → E} (hp_ne_t
   · filter_upwards with x using subset_closure (by simp)
   · simpa using hf
 
+theorem tendsto_approxOn_range_Lp_eLpNorm_top [BorelSpace E] [ProperSpace E] {f : β → E}
+    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
+    (hf : eLpNorm f ∞ μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) ∞ μ)
+      atTop (𝓝 0) := by
+  sorry
+
 theorem memLp_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
     MemLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) p μ :=
@@ -209,6 +216,16 @@ theorem tendsto_approxOn_range_Lp [BorelSpace E] {f : β → E} [hp : Fact (1 �
       atTop (𝓝 (hf.toLp f)) := by
   simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
     tendsto_approxOn_range_Lp_eLpNorm hp_ne_top fmeas hf.eLpNorm_lt_top
+
+theorem tendsto_approxOn_range_Lp_top [ProperSpace E] [BorelSpace E] {f : β → E}
+    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
+    (hf : MemLp f ∞ μ) :
+    Tendsto
+      (fun n =>
+        (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
+      atTop (𝓝 (hf.toLp f)) := by
+  simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
+    tendsto_approxOn_range_Lp_eLpNorm_top fmeas hf.eLpNorm_lt_top
 
 /-- Any function in `ℒp` can be approximated by a simple function if `p < ∞`. -/
 theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt {E : Type*}
@@ -718,6 +735,36 @@ protected theorem denseRange (hp_ne_top : p ≠ ∞) :
 
 protected theorem dense (hp_ne_top : p ≠ ∞) : Dense (Lp.simpleFunc E p μ : Set (Lp E p μ)) := by
   simpa only [denseRange_subtypeVal] using! simpleFunc.denseRange (E := E) (μ := μ) hp_ne_top
+
+lemma isDenseEmbedding_top [ProperSpace E] :
+    IsDenseEmbedding ((↑) : Lp.simpleFunc E ∞ μ → Lp E ∞ μ) := by
+  borelize E
+  apply simpleFunc.isUniformEmbedding.isDenseEmbedding
+  intro f
+  rw [mem_closure_iff_seq_limit]
+  have hfi' : MemLp f ∞ μ := Lp.memLp f
+  have : SeparableSpace (range f ∪ {0} : Set E) :=
+    (Lp.stronglyMeasurable f).separableSpace_range_union_singleton
+  refine
+    ⟨fun n =>
+      toLp
+        (SimpleFunc.approxOn f (Lp.stronglyMeasurable f).measurable (range f ∪ {0}) 0 _ n)
+        (SimpleFunc.memLp_approxOn_range (Lp.stronglyMeasurable f).measurable hfi' n),
+      fun n => mem_range_self _, ?_⟩
+  convert SimpleFunc.tendsto_approxOn_range_Lp_top (Lp.stronglyMeasurable f).measurable hfi'
+  rw [toLp_coeFn f (Lp.memLp f)]
+
+protected theorem isDenseInducing_top [ProperSpace E] :
+    IsDenseInducing ((↑) : Lp.simpleFunc E ∞ μ → Lp E ∞ μ) :=
+  simpleFunc.isDenseEmbedding_top.isDenseInducing
+
+protected theorem denseRange_top [ProperSpace E] :
+    DenseRange ((↑) : Lp.simpleFunc E ∞ μ → Lp E ∞ μ) :=
+  simpleFunc.isDenseInducing_top.dense
+
+protected theorem dense_top [ProperSpace E] :
+    Dense (Lp.simpleFunc E ∞ μ : Set (Lp E ∞ μ)) := by
+  simpa only [denseRange_subtypeVal] using! simpleFunc.denseRange_top (E := E) (μ := μ)
 
 variable [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 variable (α E 𝕜)
