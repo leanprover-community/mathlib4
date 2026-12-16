@@ -334,7 +334,6 @@ public import Mathlib.Tactic.Polynomial.Parser
 public import Mathlib.Tactic.PolynomialIrred
 public import Mathlib.Tactic.PolynomialIrred.PolyMod
 public import Mathlib.Tactic.PolynomialIrred.Rabin
-public import Mathlib.Tactic.PolynomialIrred.ToMove
 public import Mathlib.Tactic.Polyrith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Positivity.Basic

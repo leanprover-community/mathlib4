@@ -11,7 +11,6 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Data.Nat.Digits.Defs
 public import Mathlib.Data.ZMod.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
-public import Mathlib.Tactic.PolynomialIrred.ToMove
 
 import Mathlib.Data.ZMod.Basic
 
@@ -74,6 +73,14 @@ theorem polyMod_mul_polyMod_of_mulModCheck (hc : mulModCheck b p f g h q r c = t
     · simpa [eval_ofCoeffList_eq_ofDigits, Nat.ofDigits_one] using hc.2
   simpa [polyMod] using
     congr(Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f}) (($key).map (Nat.castRingHom _)))
+
+theorem pow_eq_of_eq_two_mul {M : Type*} [Monoid M] {x y z : M} {m n : ℕ} (hn : n = 2 * m)
+    (hy : x ^ m = y) (hz : y * y = z) : x ^ n = z := by
+  rw [hn, two_mul, pow_add, hy, hz]
+
+theorem pow_eq_of_eq_two_mul_add_one {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
+    (hn : n = 2 * m + 1) (hy : x ^ m = y) (hz : y * y = z) (hw : z * x = w) : x ^ n = w := by
+  rw [hn, pow_succ, two_mul, pow_add, hy, hz, hw]
 
 end Mathlib.Tactic.PolynomialIrred
 
