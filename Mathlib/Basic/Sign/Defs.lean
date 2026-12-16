@@ -112,6 +112,9 @@ instance : BoundedOrder SignType where
     Added `by exact`, but don't understand why it was needed. -/
     by exact LE.of_neg
 
+@[simp] theorem bot_eq_neg_one : (⊥ : SignType) = -1 := rfl
+@[simp] theorem top_eq_one : (⊤ : SignType) = 1 := rfl
+
 instance : HasDistribNeg SignType where
   neg_neg := by rintro ⟨_⟩ <;> rfl
   neg_mul := by rintro ⟨_⟩ ⟨_⟩ <;> rfl
