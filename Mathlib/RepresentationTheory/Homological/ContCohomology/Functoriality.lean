@@ -71,7 +71,7 @@ lemma resolutionMap_comp_d (f : X ⟶ X') (i : ℕ) :
   | succ i ih =>
     rw [d_succ, d_succ, resolutionMap_succ f (i + 1), Preadditive.comp_sub, Preadditive.sub_comp]
     congr 1
-    rw [resolutionMap_succ f i, ←map_comp, ←map_comp, ih]
+    rw [resolutionMap_succ f i, ← map_comp, ← map_comp, ih]
 
 lemma resolutionMap_id (i : ℕ) : resolutionMap (𝟙 X) i = 𝟙 (resolutionX X i) := by
   induction i with
@@ -103,11 +103,11 @@ def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
 `TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ`. -/
 @[implicit_reducible, simps! -isSimp obj map obj_X obj_d map_f]
 def homogeneousCochainsFunctor : TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ :=
-    resolution'Functor k G ⋙ (invariantsFunctor k G).mapHomologicalComplex (.up ℕ)
+  resolution'Functor k G ⋙ (invariantsFunctor k G).mapHomologicalComplex (.up ℕ)
 
 /-- Continuous cohomology `Hⁿ(G, -)` as a functor `TopRep k G ⥤ TopModuleCat k`. -/
 noncomputable abbrev _root_.continuousCohomologyFunctor (n : ℕ) : TopRep k G ⥤ TopModuleCat k :=
-    homogeneousCochainsFunctor k G ⋙ homologyFunctor _ _ n
+  homogeneousCochainsFunctor k G ⋙ homologyFunctor _ _ n
 
 /-- `Hₜ n X` is the `n`-th continuous cohomology of a topological representation `X`. -/
 scoped notation "Hₜ" => continuousCohomology
@@ -164,7 +164,7 @@ lemma _root_.TopRep.resolutionXRes_comp_d (φ : H →ₜ* G) (i : ℕ) :
       ContIntertwiningMap.restrict_sub, ContIntertwiningMap.sub_comp,
       ContIntertwiningMap.comp_sub, coind₁Map_comp_coind₁ResMap,
       coind₁ResMap_comp_coind₁Map_restrict] at ih ⊢
-    rw [ih, ←coind₁ResMap_comp_coind₁ι_restrict]
+    rw [ih, ← coind₁ResMap_comp_coind₁ι_restrict]
 
 /-- The maps `resolutionXRes X φ` are natural in `X`. -/
 lemma _root_.TopRep.resolutionXRes_naturality (φ : H →ₜ* G) (f : X ⟶ X') (i : ℕ) :
