@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.FreeRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Free commutative rings
 
@@ -30,7 +33,6 @@ In this file we have:
 * `of : α → FreeCommRing α`
 * `lift (f : α → R) : FreeCommRing α →+* R`
 * `map (f : α → β) : FreeCommRing α →+* FreeCommRing β`
-
 * `freeCommRingEquivMvPolynomialInt : FreeCommRing α ≃+* MvPolynomial α ℤ` :
     `FreeCommRing α` is isomorphic to a polynomial ring.
 

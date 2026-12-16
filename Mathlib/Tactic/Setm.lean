@@ -44,10 +44,12 @@ structure SetMReplaceState where
 
 abbrev SetMReplaceM := StateT SetMReplaceState TermElabM
 
-/-- Traverse all synthetic holes, creating local declarations for them.
+/--
+Traverse all synthetic holes, creating local declarations for them.
 
 A synthetic hole of the form `?n` leads to a local declaration of the form `n := ?m.1`, with the
-new metavariable natural and recorded in the state. -/
+new metavariable natural and recorded in the state.
+-/
 def replaceWithLDecls (stx : Syntax) : SetMReplaceM Syntax :=
   stx.replaceM fun stx ↦ do
     let fvar ←

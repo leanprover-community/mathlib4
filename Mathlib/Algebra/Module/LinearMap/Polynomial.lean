@@ -43,7 +43,7 @@ that evaluates on elements `x` of `L` to the characteristic polynomial of `φ x`
   are homogeneous polynomials in the parameters.
 * `LinearMap.nilRank`: the smallest index at which `polyCharpoly` has a non-zero coefficient,
   which is independent of the choice of basis for `L`.
-* `LinearMap.IsNilRegular`: an element `x` of `L` is *nil-regular* with respect to `φ`
+* `LinearMap.IsNilRegular`: an element `x` of `L` is _nil-regular_ with respect to `φ`
   if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero,
   where `n` denotes the nil-rank of `φ`.
 
@@ -126,13 +126,10 @@ lemma toMvPolynomial_add (M N : Matrix m n R) :
   ext i : 1
   simp only [toMvPolynomial, Matrix.add_apply, map_add, Finset.sum_add_distrib, Pi.add_apply]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma toMvPolynomial_mul (M : Matrix m n R) (N : Matrix n o R) (i : m) :
     (M * N).toMvPolynomial i = aeval N.toMvPolynomial (M.toMvPolynomial i) := by
-  simp only [toMvPolynomial, Matrix.mul_apply, map_sum, Finset.sum_comm (γ := o), aeval,
-    AlgHom.coe_mk, coe_eval₂Hom, eval₂_monomial, algebraMap_apply, Algebra.algebraMap_self,
-    RingHom.id_apply, C_apply, pow_zero, Finsupp.prod_single_index, pow_one, Finset.mul_sum,
-    monomial_mul_monomial, zero_add]
+  simp [toMvPolynomial, Matrix.mul_apply, Finset.sum_comm (γ := o), aeval_monomial,
+    Finset.mul_sum, C_mul_monomial]
 
 end Matrix
 
@@ -225,7 +222,8 @@ variable [DecidableEq ιM] (b : Basis ι R L) (bₘ : Basis ιM R M)
 
 open Matrix
 
-/-- (Implementation detail, see `LinearMap.polyCharpoly`.)
+/--
+(Implementation detail, see `LinearMap.polyCharpoly`.)
 
 Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear map.
@@ -234,7 +232,8 @@ Then `LinearMap.polyCharpolyAux φ b bₘ` is the polynomial that evaluates on e
 to the characteristic polynomial of `φ x` acting on `M`.
 
 This definition does not depend on the choice of `bₘ`
-(see `LinearMap.polyCharpolyAux_basisIndep`). -/
+(see `LinearMap.polyCharpolyAux_basisIndep`).
+-/
 noncomputable
 def polyCharpolyAux : Polynomial (MvPolynomial ι R) :=
   (charpoly.univ R ιM).map <|
@@ -425,14 +424,16 @@ lemma polyCharpoly_coeff_eq_zero_iff_of_basis (b : Basis ι R L) (b' : Basis ι'
 
 section aux
 
-/-- (Implementation detail, see `LinearMap.nilRank`.)
+/--
+(Implementation detail, see `LinearMap.nilRank`.)
 
 Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms.
 Then `LinearMap.nilRankAux φ b` is the smallest index
 at which `LinearMap.polyCharpoly φ b` has a non-zero coefficient.
 
-This number does not depend on the choice of `b`, see `nilRankAux_basis_indep`. -/
+This number does not depend on the choice of `b`, see `nilRankAux_basis_indep`.
+-/
 noncomputable
 def nilRankAux (φ : L →ₗ[R] Module.End R M) (b : Basis ι R L) : ℕ :=
   (polyCharpoly φ b).natTrailingDegree
@@ -456,13 +457,15 @@ end aux
 
 variable [Module.Finite R L] [Module.Free R L]
 
-/-- Let `L` and `M` be finite free modules over `R`,
+/--
+Let `L` and `M` be finite free modules over `R`,
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms.
 Then `LinearMap.nilRank φ b` is the smallest index
 at which `LinearMap.polyCharpoly φ b` has a non-zero coefficient.
 
 This number does not depend on the choice of `b`,
-see `LinearMap.nilRank_eq_polyCharpoly_natTrailingDegree`. -/
+see `LinearMap.nilRank_eq_polyCharpoly_natTrailingDegree`.
+-/
 noncomputable
 def nilRank (φ : L →ₗ[R] Module.End R M) : ℕ :=
   nilRankAux φ (Module.Free.chooseBasis R L)
@@ -505,7 +508,7 @@ end
 and let `φ : L →ₗ[R] Module.End R M` be a linear family of endomorphisms,
 and denote `n := nilRank φ`.
 
-An element `x : L` is *nil-regular* with respect to `φ`
+An element `x : L` is _nil-regular_ with respect to `φ`
 if the `n`-th coefficient of the characteristic polynomial of `φ x` is non-zero. -/
 def IsNilRegular (x : L) : Prop :=
   (φ x).charpoly.coeff (nilRank φ) ≠ 0

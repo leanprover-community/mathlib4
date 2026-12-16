@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform integrability
 
@@ -57,13 +60,15 @@ open ENNReal Filter Set
 variable {α β ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup β]
   {f g : ι → α → β} {p : ℝ≥0∞}
 
-/-- Uniform integrability in the measure theory sense.
+/--
+Uniform integrability in the measure theory sense.
 
 A sequence of functions `f` is said to be uniformly integrable if for all `ε > 0`, there exists
 some `δ > 0` such that for all sets `s` with measure less than `δ`, the Lp-norm of `f i`
 restricted to `s` is less than `ε`.
 
-Uniform integrability is also known as uniformly absolutely continuous integrals. -/
+Uniform integrability is also known as uniformly absolutely continuous integrals.
+-/
 def UnifIntegrable (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
   Tendsto (fun ε ↦ ⨆ (i : ι) (s : Set α) (_ : μ s ≤ ε), eLpNorm (f i) p (μ.restrict s)) (𝓝 0) (𝓝 0)
 
@@ -285,7 +290,7 @@ theorem MemLp.eLpNormEssSup_indicator_norm_ge_eq_zero (hf : MemLp f ∞ μ) :
       exact nonpos_iff_eq_zero.2 hle
     rw [this, eLpNormEssSup_measure_zero]
   apply nullMeasurableSet_le aemeasurable_const
-  exact measurable_subtypeVal.comp_aemeasurable hf.aestronglyMeasurable.nnNorm.aemeasurable
+  exact hf.aestronglyMeasurable.nnNorm.aemeasurable.coe_nnreal_real
 
 /-- This lemma is slightly weaker than `MeasureTheory.MemLp.eLpNorm_indicator_norm_ge_pos_le` as the
 latter provides `0 < M`. -/
@@ -618,7 +623,7 @@ theorem unifIntegrable_of (hp : 1 ≤ p) (hp' : p ≠ ∞) {f : ι → α → β
       gcongr
       rwa [one_div, rpow_inv_le_iff (toReal_pos hpzero hp')]
     _ ≤ (ε / 2) + (ε / 2) := by
-      apply add_le_add_right
+      gcongr
       rw [← ENNReal.mul_comm_div, ENNReal.le_div_iff_mul_le (.inr hε.ne') (.inl ofNat_ne_top),
         mul_comm _ 2, ← mul_assoc, ← mul_div_assoc]
       exact (mul_le_mul_left ENNReal.div_self_le_one ε).trans_eq (one_mul ε)
@@ -673,7 +678,8 @@ end UnifIntegrable
 
 section UniformIntegrable
 
-/-! `UniformIntegrable`
+/-!
+`UniformIntegrable`
 
 In probability theory, uniform integrability normally refers to the condition that a sequence
 of function `(fₙ)` satisfies for all `ε > 0`, there exists some `C ≥ 0` such that

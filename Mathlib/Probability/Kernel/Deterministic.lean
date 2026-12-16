@@ -44,7 +44,7 @@ composition is deterministic, the equation fails.
 
 * [A synthetic approach to
   Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]
-* [Moss and Perrone, *A category-theoretic proof of the ergodic decomposition theorem*][moss2023]
+* [Moss and Perrone, _A category-theoretic proof of the ergodic decomposition theorem_][moss2023]
 -/
 
 public section
@@ -137,7 +137,7 @@ lemma comp_parallelComp_comp_copy {γ : Type*} [MeasurableSpace γ] {κ : Kernel
   have (b : β) : (η b) s * t.indicator 1 b = t.indicator (fun b ↦ η b s) b := by
     simp only [indicator]
     split_ifs
-    all_goals simp_all
+    all_goals simp
   simp_rw [this]
   rw [lintegral_indicator ht]
   rcases ((η ∘ₖ κ) a).zero_one s with (h₀ | h₁)
