@@ -883,7 +883,7 @@ namespace Subgroup
 variable {N : Type*} [Group N] (H : Subgroup G)
 
 @[to_additive]
-theorem Normal.map {H : Subgroup G} (h : H.Normal) (f : G →* N) (hf : Function.Surjective f) :
+theorem Normal.map {H : Subgroup G} [H.Normal] (f : G →* N) (hf : Function.Surjective f) :
     (H.map f).Normal := by
   rw [← normalizer_eq_top_iff, ← top_le_iff, ← f.range_eq_top_of_surjective hf, f.range_eq_map,
     ← H.normalizer_eq_top]
@@ -1037,26 +1037,14 @@ variable {N : Type*} [Group N]
 
 namespace Subgroup
 
--- Here `H.Normal` is an explicit argument so we can use dot notation with `comap`.
 @[to_additive]
-theorem Normal.comap {H : Subgroup N} (hH : H.Normal) (f : G →* N) : (H.comap f).Normal :=
-  ⟨fun _ => by simp +contextual [Subgroup.mem_comap, hH.conj_mem]⟩
+instance Normal.comap {H : Subgroup N} [H.Normal] (f : G →* N) : (H.comap f).Normal :=
+  ⟨fun _ => by simp +contextual [mem_comap, conj_mem]⟩
 
 @[to_additive]
-instance (priority := 100) normal_comap {H : Subgroup N} [nH : H.Normal] (f : G →* N) :
-    (H.comap f).Normal :=
-  nH.comap _
-
--- Here `H.Normal` is an explicit argument so we can use dot notation with `subgroupOf`.
-@[to_additive]
-theorem Normal.subgroupOf {H : Subgroup G} (hH : H.Normal) (K : Subgroup G) :
+instance Normal.subgroupOf {H : Subgroup G} [H.Normal] (K : Subgroup G) :
     (H.subgroupOf K).Normal :=
-  hH.comap _
-
-@[to_additive]
-instance (priority := 100) normal_subgroupOf {H N : Subgroup G} [N.Normal] :
-    (N.subgroupOf H).Normal :=
-  Subgroup.normal_comap _
+  inferInstanceAs (H.comap K.subtype).Normal
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
@@ -1072,7 +1060,7 @@ theorem map_normalClosure_le (s : Set G) (f : G →* N) :
 @[to_additive]
 theorem map_normalClosure (s : Set G) (f : G →* N) (hf : Surjective f) :
     (normalClosure s).map f = normalClosure (f '' s) := by
-  have : Normal (map f (normalClosure s)) := Normal.map inferInstance f hf
+  have : Normal (map f (normalClosure s)) := Normal.map f hf
   apply le_antisymm
   · exact map_normalClosure_le s f
   · exact normalClosure_le_normal (Set.image_mono subset_normalClosure)
@@ -1084,12 +1072,12 @@ theorem comap_normalClosure (s : Set N) (f : G ≃* N) :
   simp_all [comap_equiv_eq_map_symm, map_normalClosure s (f.symm : N →* G) f.symm.surjective]
 
 lemma Normal.of_map_injective {G H : Type*} [Group G] [Group H] {φ : G →* H}
-    (hφ : Function.Injective φ) {L : Subgroup G} (n : (L.map φ).Normal) : L.Normal :=
-  L.comap_map_eq_self_of_injective hφ ▸ n.comap φ
+    (hφ : Function.Injective φ) {L : Subgroup G} [(L.map φ).Normal] : L.Normal :=
+  L.comap_map_eq_self_of_injective hφ ▸ .comap φ
 
 theorem Normal.of_map_subtype {K : Subgroup G} {L : Subgroup K}
-    (n : (Subgroup.map K.subtype L).Normal) : L.Normal :=
-  n.of_map_injective K.subtype_injective
+    [(Subgroup.map K.subtype L).Normal] : L.Normal :=
+  .of_map_injective K.subtype_injective
 
 theorem normal_comap_iff_of_surjective {f : G →* N} (hf : Function.Surjective f) {H : Subgroup N} :
     (H.comap f).Normal ↔ H.Normal := by
@@ -1145,12 +1133,12 @@ instance normal_inf_normal (H K : Subgroup G) [hH : H.Normal] [hK : K.Normal] : 
 
 @[to_additive]
 theorem normal_iInf_normal {ι : Sort*} {a : ι → Subgroup G}
-    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by
+   [∀ i : ι, (a i).Normal] : (iInf a).Normal := by
   constructor
   intro g g_in_iInf h
   rw [Subgroup.mem_iInf] at g_in_iInf ⊢
   intro i
-  exact (norm i).conj_mem g (g_in_iInf i) h
+  exact Normal.conj_mem g (g_in_iInf i) h
 
 @[to_additive]
 theorem SubgroupNormal.mem_comm {H K : Subgroup G} (hK : H ≤ K) [hN : (H.subgroupOf K).Normal]
@@ -1160,7 +1148,7 @@ theorem SubgroupNormal.mem_comm {H K : Subgroup G} (hK : H ≤ K) [hN : (H.subgr
 
 /-- Elements of disjoint, normal subgroups commute. -/
 @[to_additive /-- Elements of disjoint, normal subgroups commute. -/]
-theorem commute_of_normal_of_disjoint (H₁ H₂ : Subgroup G) (hH₁ : H₁.Normal) (hH₂ : H₂.Normal)
+theorem commute_of_normal_of_disjoint (H₁ H₂ : Subgroup G) [H₁.Normal] [H₂.Normal]
     (hdis : Disjoint H₁ H₂) (x y : G) (hx : x ∈ H₁) (hy : y ∈ H₂) : Commute x y := by
   suffices x * y * x⁻¹ * y⁻¹ = 1 by
     change x * y = y * x
@@ -1169,10 +1157,10 @@ theorem commute_of_normal_of_disjoint (H₁ H₂ : Subgroup G) (hH₁ : H₁.Nor
   apply hdis.le_bot
   constructor
   · suffices x * (y * x⁻¹ * y⁻¹) ∈ H₁ by simpa [mul_assoc]
-    exact H₁.mul_mem hx (hH₁.conj_mem _ (H₁.inv_mem hx) _)
+    exact H₁.mul_mem hx (Normal.conj_mem _ (H₁.inv_mem hx) _)
   · change x * y * x⁻¹ * y⁻¹ ∈ H₂
     apply H₂.mul_mem _ (H₂.inv_mem hy)
-    apply hH₂.conj_mem _ hy
+    apply Normal.conj_mem _ hy
 
 @[to_additive]
 theorem normal_subgroupOf_of_le_normalizer {H N : Subgroup G}

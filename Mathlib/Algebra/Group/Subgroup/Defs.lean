@@ -630,19 +630,19 @@ instance (priority := 100) normal_of_isMulCommutative [IsMulCommutative G] (H : 
 namespace Normal
 
 @[to_additive]
-theorem conj_mem' (nH : H.Normal) (n : G) (hn : n ∈ H) (g : G) :
+theorem conj_mem' [H.Normal] (n : G) (hn : n ∈ H) (g : G) :
     g⁻¹ * n * g ∈ H := by
-  convert nH.conj_mem n hn g⁻¹
+  convert conj_mem n hn g⁻¹
   rw [inv_inv]
 
 @[to_additive]
-theorem mem_comm (nH : H.Normal) {a b : G} (h : a * b ∈ H) : b * a ∈ H := by
-  have : a⁻¹ * (a * b) * a⁻¹⁻¹ ∈ H := nH.conj_mem (a * b) h a⁻¹
+theorem mem_comm [H.Normal] {a b : G} (h : a * b ∈ H) : b * a ∈ H := by
+  have : a⁻¹ * (a * b) * a⁻¹⁻¹ ∈ H := conj_mem (a * b) h a⁻¹
   simpa
 
 @[to_additive]
-theorem mem_comm_iff (nH : H.Normal) {a b : G} : a * b ∈ H ↔ b * a ∈ H :=
-  ⟨nH.mem_comm, nH.mem_comm⟩
+theorem mem_comm_iff [H.Normal] {a b : G} : a * b ∈ H ↔ b * a ∈ H :=
+  ⟨mem_comm, mem_comm⟩
 
 end Normal
 

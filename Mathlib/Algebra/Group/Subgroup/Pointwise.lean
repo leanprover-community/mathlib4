@@ -547,14 +547,14 @@ theorem subgroup_mul_singleton {H : Subgroup G} {h : G} (hh : h ∈ H) : (H : Se
 theorem singleton_mul_subgroup {H : Subgroup G} {h : G} (hh : h ∈ H) : {h} * (H : Set G) = H := by
   simp [preimage, mul_mem_cancel_left (inv_mem hh)]
 
-theorem Normal.conjAct {H : Subgroup G} (hH : H.Normal) (g : ConjAct G) : g • H = H :=
+theorem Normal.conjAct {H : Subgroup G} [H.Normal] (g : ConjAct G) : g • H = H :=
   have : ∀ g : ConjAct G, g • H ≤ H :=
-    fun _ => map_le_iff_le_comap.2 fun _ h => hH.conj_mem _ h _
+    fun _ => map_le_iff_le_comap.2 fun _ h => conj_mem _ h _
   (this g).antisymm <| (smul_inv_smul g H).symm.trans_le (map_mono <| this _)
 
 @[simp]
-theorem Normal.conj_smul_eq_self (g : G) (H : Subgroup G) [h : Normal H] : MulAut.conj g • H = H :=
-  h.conjAct g
+theorem Normal.conj_smul_eq_self (g : G) (H : Subgroup G) [Normal H] : MulAut.conj g • H = H :=
+  Normal.conjAct g
 
 theorem Normal.of_conjugate_fixed {H : Subgroup G} (h : ∀ g : G, (MulAut.conj g) • H = H) :
     H.Normal := by
