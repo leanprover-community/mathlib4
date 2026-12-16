@@ -73,7 +73,8 @@ trailing zeros). -/
 /-- Compute the division of the polynomials that `p` and `q` represent, over a field.
 
 Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
-Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
+Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. Both results are
+without trailing zeros. -/
 def divMod {K : Type*} [Field K] [DecidableEq K] (p q : List K) : List K × List K :=
   divModWith (·⁻¹) (-·) id p q
 

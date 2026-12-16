@@ -54,7 +54,8 @@ theorem irreducible_ofCoeffList_of_length_eq_two {f : List ℤ} (hprim : coeffGc
     irreducible_C_mul_X_add_C (by simpa using hlc) hab.isRelPrime
 
 /-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (or from the first Rabin
-cert found when `cert` is `none`, up to `rabinSearchBound`). -/
+cert found when `cert` is `none`, up to `rabinSearchBound`). Degree 0 and 1 polynomials are
+handled separately. -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
   if l.length ≤ 1 then
@@ -106,7 +107,7 @@ elab_rules : tactic
       have f : Q(ℤ[X]) := f
       let coeffs ←
         try coeffsOf f
-        catch e => throwError "{e.toMessageData} (the polynomial must be explicit, with integer \
+        catch e => throwError "{e.toMessageData} (the polynomial must carry explicit integer \
           coefficients)"
       -- `norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers.
       have l : List ℤ := coeffs.map (·.num)

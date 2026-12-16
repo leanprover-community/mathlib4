@@ -40,7 +40,7 @@ example : Irreducible (-7 : ℤ[X]) := by
 /--
 error: cannot read
   a
-as a rational number (the polynomial must be explicit, with integer coefficients)
+as a rational number (the polynomial must carry explicit integer coefficients)
 -/
 #guard_msgs in
 example (a : ℤ) : Irreducible (X + C a : ℤ[X]) := by
@@ -56,7 +56,7 @@ example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
 example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 4)
 
-/-- error: 2 divides the leading coefficient of the polynomial -/
+/-- error: 2 cannot be a divisor of the leading coefficient of the polynomial -/
 #guard_msgs in
 example : Irreducible (2 * X ^ 2 + 1 : ℤ[X]) := by
   polynomial_irred (cert := .rabin 2)

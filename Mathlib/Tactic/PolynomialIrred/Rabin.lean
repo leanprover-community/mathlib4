@@ -166,7 +166,7 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     catch e => throwError "{e.toMessageData} (Rabin's test is done modulo a prime)"
   let fp : List ℕ := f.map (·.natMod p)
   if fp.getLastD 0 == 0 then
-    return .error m!"{p} divides the leading coefficient of the polynomial"
+    return .error m!"{p} cannot be a divisor of the leading coefficient of the polynomial"
   let notIrreducible := m!"the polynomial is not irreducible modulo {p}"
   have fpQ : Q(List ℕ) := toExpr fp
   have n : ℕ := f.length - 1
