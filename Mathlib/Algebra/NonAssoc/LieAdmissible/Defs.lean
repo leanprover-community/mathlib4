@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.Algebra.NonAssoc.PreLie.Basic
 
-import Mathlib.Algebra.HierarchyDesign
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

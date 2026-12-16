@@ -12,8 +12,6 @@ public import Mathlib.GroupTheory.Congruence.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.SetTheory.Cardinal.Basic
 
-import Mathlib.Tactic.Ext
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

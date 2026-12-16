@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
-import Mathlib.Tactic.Ext
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

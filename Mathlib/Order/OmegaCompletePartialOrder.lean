@@ -12,8 +12,6 @@ public import Mathlib.Order.Part
 public import Mathlib.Order.Preorder.Chain
 public import Mathlib.Order.ScottContinuity
 
-import Mathlib.Tactic.Ext
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

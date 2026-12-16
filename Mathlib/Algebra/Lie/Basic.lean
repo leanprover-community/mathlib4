@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Algebra.Module.Submodule.Equiv
 public import Mathlib.Tactic.Abel
 
-import Mathlib.Algebra.HierarchyDesign
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

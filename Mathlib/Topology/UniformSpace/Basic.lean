@@ -9,8 +9,6 @@ public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.UniformSpace.Defs
 
-import Mathlib.Algebra.HierarchyDesign
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
