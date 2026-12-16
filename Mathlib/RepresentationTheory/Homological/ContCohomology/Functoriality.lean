@@ -85,6 +85,7 @@ lemma resolutionMap_comp (f : X ⟶ X') (f' : X' ⟶ X'') (i : ℕ) :
   | succ i ih => rw [resolutionMap_succ, resolutionMap_succ, resolutionMap_succ, ih, map_comp]
 
 variable (k G)
+
 /-- The shifted standard resolution `resolution'` as a functor
 `TopRep k G ⥤ CochainComplex (TopRep k G) ℕ`, acting on morphisms by `resolutionMap`.
 The shifting removes the initial term `X` from the resolution of `X`, so that the zeroth term
