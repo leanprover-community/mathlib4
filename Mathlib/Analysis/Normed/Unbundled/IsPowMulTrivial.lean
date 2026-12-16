@@ -31,12 +31,16 @@ equivalent to `A` (resp. `L`) having bounded (resp. trivial) norm.
 
 public section
 
-variable {S F : Type*} [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
-  [Archimedean S] [ExistsAddOfLE S]
+variable {A B S F : Type*} [CommRing A] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+  [FunLike F B S]
 
 section Ring
 
-variable {A B : Type*} [CommRing A] [Ring B] [Algebra A B] [FunLike F B S] [RingSeminormClass F B S]
+variable [Ring B] [Algebra A B] [RingSeminormClass F B S]
+
+section Archimedean
+
+variable [Archimedean S] [ExistsAddOfLE S]
 
 /-- If a power-multiplicative ring norm on an extension `B` of `A` is bounded
 on the image of `A`, then `f` is bounded by `1` on integral elements of `B`. -/
@@ -71,16 +75,15 @@ set_option linter.deprecated.deprecatedTarget false in
 @[deprecated (since := "2026-11-18")]
 alias AlgebraNorm.le_one_of_norm_le_one := AlgebraNorm.le_one_of_norm_le
 
-end Ring
+end Archimedean
 
 section IsNonarchimedean
 
 open Finset Polynomial in
 /-- A nonarchimedean, power-multiplicative ring seminorm bounded by `1` on the base ring is
 bounded by `1` on integral elements. -/
-lemma IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul {A B S F : Type*}
-    [CommRing A] [Ring B] [Algebra A B] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
-    [FunLike F B S] [RingSeminormClass F B S] {f : F} (hf : IsNonarchimedean f)
+lemma IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul
+    {f : F} (hf : IsNonarchimedean f)
     (hpow : IsPowMul f) (hR : ∀ r : A, f (algebraMap A B r) ≤ 1)
     {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
   obtain ⟨p, hp, hpx⟩ := hx
@@ -99,8 +102,7 @@ lemma IsNonarchimedean.apply_le_one_of_isIntegral_of_isPowMul {A B S F : Type*}
 
 /-- An element that is integral over a ring whose image lies in the closed unit ball of a
 non-archimedean absolute value lies in the closed unit ball as well. -/
-lemma IsNonarchimedean.apply_le_one_of_isIntegral {A B S : Type*} [CommRing A] [Ring B]
-    [Algebra A B] [Semiring S] [LinearOrder S] [IsStrictOrderedRing S]
+lemma IsNonarchimedean.apply_le_one_of_isIntegral
     {f : AbsoluteValue B S} (hf : IsNonarchimedean f) (hR : ∀ r, f (algebraMap A B r) ≤ 1)
     {x : B} (hx : IsIntegral A x) : f x ≤ 1 := by
   rcases subsingleton_or_nontrivial B with hB | hB
@@ -109,15 +111,18 @@ lemma IsNonarchimedean.apply_le_one_of_isIntegral {A B S : Type*} [CommRing A] [
 
 end IsNonarchimedean
 
+end Ring
+
 section DivisionRing
 
-variable {K L : Type*} [CommRing K] [DivisionRing L] [Algebra K L] [Algebra.IsIntegral K L]
-  [FunLike F L S] [RingNormClass F L S]
+variable [Archimedean S] [ExistsAddOfLE S]
+
+variable [DivisionRing B] [Algebra A B] [Algebra.IsIntegral A B] [RingNormClass F B S]
 
 /-- If a power-multiplicative ring norm on an integral extension
 `L` of `K` is bounded on the image of `K`, then `f` is trivial. -/
 theorem IsPowMul.map_eq_one_of_isIntegral {f : F} (hf : IsPowMul f)
-    {M : S} (hK : ∀ x, f (algebraMap K L x) ≤ M) {x : L} (hx : x ≠ 0) : f x = 1 := by
+    {M : S} (hK : ∀ x, f (algebraMap A B x) ≤ M) {x : B} (hx : x ≠ 0) : f x = 1 := by
   refine le_antisymm (hf.map_le_one_of_isIntegral hK (Algebra.IsIntegral.isIntegral x)) ?_
   grw [← hf.map_one, ← inv_mul_cancel₀ hx, map_mul_le_mul, hf.map_le_one_of_isIntegral hK, one_mul]
   exact Algebra.IsIntegral.isIntegral x⁻¹
