@@ -28,8 +28,7 @@ of the characteristic function `characteristic f ⊤` under modifications of `f`
   {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
 
 See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
-1.1 of {cite "MR3156076"}[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and
-Diophantine Approximation_] for a detailed discussion.
+1.1 of {cite "MR3156076"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 -/
 
 public section

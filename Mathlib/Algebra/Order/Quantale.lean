@@ -55,10 +55,9 @@ integral, and involutive quantales easier to add on later.
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Quantale`
-{url}`https://encyclopediaofmath.org/wiki/Quantale`
-{url}`https://ncatlab.org/nlab/show/quantale`
-
+* {url}`https://en.wikipedia.org/wiki/Quantale`
+* {url}`https://encyclopediaofmath.org/wiki/Quantale`
+* {url}`https://ncatlab.org/nlab/show/quantale`
 * {cite "Vickers1989"}[S. Vickers, _Topology via Logic_]
 * {cite "Mulvey1986"}[C. J. Mulvey, _&_]
 -/

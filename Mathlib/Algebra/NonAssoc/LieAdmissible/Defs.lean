@@ -40,8 +40,8 @@ documentation of `Algebra`.
 
 ## References
 
-{cite "munthe-kaas_lundervold_2013"}[Munthe-Kaas, H.Z., Lundervold, A. **On Post-Lie Algebras,
-Lie–Butcher Series and Moving Frames.**]
+* {cite "munthe-kaas_lundervold_2013"}[H. Z. Munthe-Kaas, A. Lundervold,
+  _On Post-Lie Algebras, Lie–Butcher Series and Moving Frames_]
 -/
 
 public section

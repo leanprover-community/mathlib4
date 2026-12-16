@@ -20,8 +20,8 @@ This file contains a recurrence formula for the characteristic polynomial of an 
 matrix, in a noncomputable and a computable form, and a proof that the recurrence computes
 `Matrix.charpoly`.
 
-The recurrence comes from equation 5.1 of {cite "rehmanipsen2011"}[Rehman-Ipsen]. For an `n × n`
-upper Hessenberg matrix `H` it successively computes the characteristic polynomials
+The recurrence comes from equation 5.1 of {cite "rehmanipsen2011"}[Rehman–Ipsen 2011]. For an
+`n × n` upper Hessenberg matrix `H` it successively computes the characteristic polynomials
 `pᵢ(X) = det (X * I - Hᵢ)` of the leading principal submatrices `Hᵢ` of order `i`:
 
 ```

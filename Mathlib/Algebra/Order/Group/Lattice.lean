@@ -13,8 +13,8 @@ set_option doc.verso.suggestions false
 /-!
 # Lattice ordered groups
 
-Lattice ordered groups were introduced by {cite "birkhoff1942"}[Birkhoff]. They form the algebraic
-underpinnings of vector lattices, Banach lattices, AL-space, AM-space etc.
+Lattice ordered groups were introduced by {cite "birkhoff1942"}[Birkhoff 1942]. They form the
+algebraic underpinnings of vector lattices, Banach lattices, AL-space, AM-space etc.
 
 A lattice ordered group is a type `α` satisfying:
 
@@ -25,8 +25,8 @@ A lattice ordered group is a type `α` satisfying:
 
 This file establishes basic properties of lattice ordered groups. It is shown that when the group is
 commutative, the lattice is distributive. This also holds in the non-commutative case
-({cite "birkhoff1942"}[Birkhoff],{cite "fuchs1963"}[Fuchs]) but we do not yet have the machinery to
-establish this in mathlib.
+({cite "birkhoff1942"}[Birkhoff 1942], {cite "fuchs1963"}[Fuchs 1963]) but we do not yet have the
+machinery to establish this in mathlib.
 
 ## References
 

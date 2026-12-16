@@ -85,8 +85,8 @@ Use `open quandles` to use these.
 * If `G` is a group, `H` a subgroup, and `z` in `H`, then there is a quandle `(G/H;z)` defined by
   `yH ◃ xH = yzy⁻¹xH`.  Every homogeneous quandle (i.e., a quandle `Q` whose automorphism group acts
   transitively on `Q` as a set) is isomorphic to such a quandle.
-  There is a generalization to this arbitrary quandles in {cite "Joyce1982"}[Joyce's paper (Theorem
-  7.2)].
+  There is a generalization to this arbitrary quandles in {cite "Joyce1982"}[Joyce 1982],
+  Theorem 7.2.
 
 ## References
 
