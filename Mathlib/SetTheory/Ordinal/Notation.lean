@@ -46,7 +46,6 @@ inductive ONote : Type
   | oadd : ONote → ℕ+ → ONote → ONote
   deriving DecidableEq
 
-compile_inductive% ONote
 
 namespace ONote
 
@@ -1222,10 +1221,13 @@ def oadd (e : NONote) (n : ℕ+) (a : NONote) (h : below a e) : NONote :=
 actually be defined this way due to conflicting dependencies. -/
 @[elab_as_elim]
 def recOn {C : NONote → Sort*} (o : NONote) (H0 : C 0)
-    (H1 : ∀ e n a h, C e → C a → C (oadd e n a h)) : C o := by
-  obtain ⟨o, h⟩ := o; induction o with
-  | zero => exact H0
-  | oadd e n a IHe IHa => exact H1 ⟨e, h.fst⟩ n ⟨a, h.snd⟩ h.snd' (IHe _) (IHa _)
+    (H1 : ∀ e n a h, C e → C a → C (oadd e n a h)) : C o :=
+  go o.val o.property
+where
+  /-- Auxiliary definition for `NONote.recOn`. -/
+  go : ∀ (o : ONote) (h : ONote.NF o), C ⟨o, h⟩
+    | ONote.zero, _ => H0
+    | ONote.oadd e n a, h => H1 ⟨e, h.fst⟩ n ⟨a, h.snd⟩ h.snd' (go e h.fst) (go a h.snd)
 
 /-- Addition of ordinal notations -/
 instance : Add NONote :=
