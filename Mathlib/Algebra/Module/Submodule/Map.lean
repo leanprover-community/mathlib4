@@ -694,7 +694,7 @@ TODO: Consider making this an `abbrev`, dropping its API, and renaming to someth
 -/
 def submoduleMap [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) :
     p →ₛₗ[σ₁₂] p.map f :=
-  f.restrict (Submodule.map_coe f p ▸ Set.mapsTo_image ..)
+  f.restrict (Set.mapsTo_image f p)
 
 @[simp]
 theorem submoduleMap_coe_apply [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) {p : Submodule R M}
