@@ -304,7 +304,7 @@ theorem _root_.Module.End.pow_apply_mem_of_forall_mem {p : Submodule R M} (n : �
 
 theorem _root_.Module.End.mapsTo_pow {p : Submodule R M} (h : MapsTo f' p p) (n : ℕ) :
     MapsTo (f' ^ n) p p :=
-  fun _ ↦ Module.End.pow_apply_mem_of_forall_mem n h _
+  Module.End.pow_apply_mem_of_forall_mem n h
 
 theorem _root_.Module.End.pow_restrict {p : Submodule R M} (n : ℕ) (h : MapsTo f' p p) :
     (f'.restrict h) ^ n = (f' ^ n).restrict (Module.End.mapsTo_pow h n) := by
