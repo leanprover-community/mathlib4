@@ -96,6 +96,18 @@ theorem WfDvdMonoid.max_power_factor_of_finsupp' {b : α} (hbI : Irreducible b) 
   let F : ι →₀ α := ⟨f.support, f', by aesop⟩
   refine ⟨n, F, rfl, ?_, j, ?_⟩ <;> aesop (add norm [Finsupp.ext_iff, pow_succ, dvd_def, mul_assoc])
 
+open WithZero in
+/-- The multiplicity of a prime `p` as a homomorphism to `ℕᵐ⁰`. -/
+@[expose, simps]
+noncomputable def Prime.multiplicityHom [DecidableEq α] {p : α} (hp : Prime p) : α →*₀ ℕᵐ⁰ where
+  toFun a := if a = 0 then 0 else exp (multiplicity p a)
+  map_zero' := by simp
+  map_one' := by
+    have : Nontrivial α := ⟨p, 0, hp.ne_zero⟩
+    simp [multiplicity_one_right]
+  map_mul' a b := by
+    split_ifs <;> simp_all [multiplicity_mul hp (.of_prime_left hp _)]
+
 end
 
 namespace UniqueFactorizationMonoid
