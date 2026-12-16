@@ -74,6 +74,7 @@ variable {f g : E → F} {p pf : FormalMultilinearSeries 𝕜 E F} {s t : Set E}
 /-- Given a function `f : E → F` and a formal multilinear series `p`, we say that `f` has `p` as
 a power series on the ball of radius `r > 0` around `x` if `f (x + y) = ∑' pₙ yⁿ` for all `‖y‖ < r`.
 -/
+@[mk_iff]
 structure HasFPowerSeriesOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 E F) (x : E) (r : ℝ≥0∞) :
     Prop where
   r_le : r ≤ p.radius
@@ -83,6 +84,7 @@ structure HasFPowerSeriesOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 
 
 /-- Analogue of `HasFPowerSeriesOnBall` where convergence is required only on a set `s`. We also
 require convergence at `x` as the behavior of this notion is very bad otherwise. -/
+@[mk_iff]
 structure HasFPowerSeriesWithinOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 E F) (s : Set E)
     (x : E) (r : ℝ≥0∞) : Prop where
   /-- `p` converges on `ball 0 r` -/
@@ -439,6 +441,97 @@ theorem HasFPowerSeriesAt.coeff_zero (hf : HasFPowerSeriesAt f pf x) (v : Fin 0 
     pf 0 v = f x :=
   let ⟨_, hrf⟩ := hf
   hrf.coeff_zero v
+
+section SubsingletonCod
+
+variable [Subsingleton F]
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinOnBall_iff_of_subsingleton_cod :
+    HasFPowerSeriesWithinOnBall f p s x r ↔ 0 < r := by
+  simp [hasFPowerSeriesWithinOnBall_iff, nontriviality]
+
+@[nontriviality]
+theorem hasFPowerSeriesOnBall_iff_of_subsingleton_cod :
+    HasFPowerSeriesOnBall f p x r ↔ 0 < r := by
+  simp [hasFPowerSeriesOnBall_iff, nontriviality]
+
+@[nontriviality]
+theorem HasFPowerSeriesWithinAt.of_subsingleton_cod : HasFPowerSeriesWithinAt f p s x :=
+  ⟨1, by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem HasFPowerSeriesAt.of_subsingleton_cod : HasFPowerSeriesAt f p x :=
+  hasFPowerSeriesWithinAt_univ.mp .of_subsingleton_cod
+
+@[nontriviality]
+theorem AnalyticWithinAt.of_subsingleton_cod : AnalyticWithinAt 𝕜 f s x :=
+  ⟨0, .of_subsingleton_cod⟩
+
+@[nontriviality]
+theorem AnalyticAt.of_subsingleton_cod : AnalyticAt 𝕜 f x :=
+  ⟨0, .of_subsingleton_cod⟩
+
+@[nontriviality]
+theorem AnalyticOn.of_subsingleton_cod : AnalyticOn 𝕜 f s := fun _ _ ↦ .of_subsingleton_cod
+
+@[nontriviality]
+theorem AnalyticOnNhd.of_subsingleton_cod : AnalyticOnNhd 𝕜 f s := fun _ _ ↦ .of_subsingleton_cod
+
+end SubsingletonCod
+
+section SubsingletonDom
+
+variable [Subsingleton E]
+
+theorem HasFPowerSeriesWithinOnBall.of_subsingleton_dom (r_pos : 0 < r) (hp0 : p 0 ![] = f x) :
+    HasFPowerSeriesWithinOnBall f p s x r where
+  r_pos
+  r_le := by simp [nontriviality]
+  hasSum := by
+    rintro y - -
+    obtain rfl : y = 0 := by subsingleton
+    convert hasSum_single 0 _
+    · simp [hp0, ← Pi.zero_def]
+    · intro n hn
+      have := NeZero.mk hn
+      exact (p n).map_zero
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinOnBall_iff_of_subsingleton_dom :
+    HasFPowerSeriesWithinOnBall f p s x r ↔ 0 < r ∧ p 0 ![] = f x := by
+  refine ⟨fun h ↦ ⟨h.r_pos, h.coeff_zero _⟩, fun h ↦ .of_subsingleton_dom h.1 h.2⟩
+
+@[nontriviality]
+theorem hasFPowerSeriesOnBall_iff_of_subsingleton_dom :
+    HasFPowerSeriesOnBall f p x r ↔ 0 < r ∧ p 0 ![] = f x := by
+  simp [← hasFPowerSeriesWithinOnBall_univ, hasFPowerSeriesWithinOnBall_iff_of_subsingleton_dom]
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinAt_iff_of_subsingleton_dom :
+    HasFPowerSeriesWithinAt f p s x ↔ p 0 ![] = f x :=
+  ⟨fun h ↦ h.coeff_zero _, fun h ↦ ⟨1, by simpa [nontriviality]⟩⟩
+
+@[nontriviality]
+theorem hasFPowerSeriesAt_iff_of_subsingleton_dom :
+    HasFPowerSeriesAt f p x ↔ p 0 ![] = f x := by
+  simp [← hasFPowerSeriesWithinAt_univ, nontriviality]
+
+@[nontriviality]
+theorem AnalyticWithinAt.of_subsingleton_dom : AnalyticWithinAt 𝕜 f s x :=
+  ⟨constFormalMultilinearSeries 𝕜 E (f x), by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem AnalyticAt.of_subsingleton_dom : AnalyticAt 𝕜 f x :=
+  ⟨constFormalMultilinearSeries 𝕜 E (f x), by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem AnalyticOn.of_subsingleton_dom : AnalyticOn 𝕜 f s := fun _ _ ↦ .of_subsingleton_dom
+
+@[nontriviality]
+theorem AnalyticOnNhd.of_subsingleton_dom : AnalyticOnNhd 𝕜 f s := fun _ _ ↦ .of_subsingleton_dom
+
+end SubsingletonDom
 
 /-!
 ### Analytic functions
