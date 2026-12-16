@@ -110,7 +110,7 @@ def homogeneousCochainsFunctor : TopRep k G ⥤ CochainComplex (TopModuleCat k) 
 
 /-- Continuous cohomology `Hⁿ(G, -)` as a functor `TopRep k G ⥤ TopModuleCat k`. -/
 noncomputable abbrev _root_.continuousCohomologyFunctor (n : ℕ) : TopRep k G ⥤ TopModuleCat k :=
-    homogeneousCochainsFunctor k G ⋙ homologyFunctor _ _ n
+  homogeneousCochainsFunctor k G ⋙ homologyFunctor _ _ n
 
 /-- `Hₜ n X` is the `n`-th continuous cohomology of a topological representation `X`. -/
 scoped notation "Hₜ" => continuousCohomology
