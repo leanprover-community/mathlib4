@@ -81,7 +81,6 @@ inductive Code : Type
   | prec : Code → Code → Code
   | rfind' : Code → Code
 
-compile_inductive% Code
 
 end Nat.Partrec
 
@@ -791,7 +790,7 @@ private theorem hlup : Primrec fun p : _ × (_ × _) × _ => lup p.1 p.2.1 p.2.2
     (Primrec.option_bind (Primrec.list_getElem?.comp Primrec.snd <| Primrec.snd.comp <|
       Primrec.snd.comp Primrec.fst) Primrec.snd)
 
-private def G (L : List (List (Option ℕ))) : Option (List (Option ℕ)) :=
+private noncomputable def G (L : List (List (Option ℕ))) : Option (List (Option ℕ)) :=
   Option.some <|
     let a := ofNat (ℕ × Code) L.length
     let k := a.1
