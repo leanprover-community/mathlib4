@@ -75,11 +75,13 @@ theorem cantorRec_of_ne_zero {b : Ordinal} {motive : Ordinal → Sort*} (zero : 
 @[deprecated (since := "2026-11-12")]
 alias CNF.rec_pos := cantorRec_of_ne_zero
 
-/-- The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
+/--
+The Cantor normal form of an ordinal `o` is the list of coefficients and exponents in the
 base-`b` expansion of `o`. As an example,
 `cantorNF b (b ^ u₁ * v₁ + b ^ u₂ * v₂) = [(u₁, v₁), (u₂, v₂)]`.
 
-We have the junk values `cantorNF 0 o = cantorNF 1 o = [(0, o)]` for `o ≠ 0`. -/
+We have the junk values `cantorNF 0 o = cantorNF 1 o = [(0, o)]` for `o ≠ 0`.
+-/
 @[pp_nodot]
 def cantorNF (b o : Ordinal) : List (Ordinal × Ordinal) :=
   cantorRec b [] (fun o _ ↦ ((log b o, o / b ^ log b o) :: ·)) o
@@ -346,8 +348,10 @@ alias CNF.coeff_opow_mul_add := cantorCoeff_opow_mul_add
 
 /-! ### Evaluate a Cantor normal form -/
 
-/-- `cantorEval f` evaluates a Finsupp `f : Ordinal →₀ Ordinal`, interpreted as a
-base `b` expansion on ordinals. -/
+/--
+`cantorEval f` evaluates a Finsupp `f : Ordinal →₀ Ordinal`, interpreted as a
+base `b` expansion on ordinals.
+-/
 def cantorEval (b : Ordinal) (f : Ordinal →₀ Ordinal) : Ordinal :=
   (f.support.sort (· ≥ ·)).foldr (fun p r ↦ b ^ p * f p + r) 0
 
