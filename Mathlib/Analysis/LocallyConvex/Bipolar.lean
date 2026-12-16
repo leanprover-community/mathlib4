@@ -109,7 +109,7 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
       simpa [abs_of_pos hu] using (hyu' _ (subset_closedAbsConvexHull ha)).le
 
 /-- This fails for `s = ∅`, see `LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
-lemma IsWeak.closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
+lemma closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
   B.flip_polar_polar hs
 
