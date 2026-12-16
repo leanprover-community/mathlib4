@@ -416,6 +416,16 @@ theorem ofFun_smul {f : E → F} {μ : Measure E} (c : ℝ) :
     simp [smul_comm c]
   · grind [zero_smul, locallyIntegrableOn_smul_iff, smul_zero]
 
+theorem smulLeftCLM_ofFun [LocallyCompactSpace E] {g : E → ℝ} (hg : ContDiff ℝ n g)
+    {f : E → F} {μ : Measure E} (hf : LocallyIntegrableOn f Ω μ) :
+    smulLeftCLM Ω F n g (ofFun Ω f μ n) = ofFun Ω (fun x ↦ g x • f x) μ n := by
+  have hgf : LocallyIntegrableOn (fun x ↦ g x • f x) Ω μ :=
+    hf.continuousOn_smul Ω.isOpen.isLocallyClosed hg.continuous.continuousOn
+  ext φ
+  rw [smulLeftCLM_apply_apply, ofFun_apply hf, ofFun_apply hgf]
+  congr with x
+  simp (disch := fun_prop) [smul_smul, mul_comm]
+
 @[simp] theorem ofFun_dirac_eq_delta (x : E) :
     ofFun Ω (1 : E → ℝ) (Measure.dirac x) n = delta x := by
   ext; simp [ofFun_apply_eq_ite, Pi.one_def, locallyIntegrableOn_const]
