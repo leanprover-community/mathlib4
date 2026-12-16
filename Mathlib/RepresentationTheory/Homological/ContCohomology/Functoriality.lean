@@ -324,9 +324,13 @@ lemma resNatTrans_app_eq_resMap (φ : H →ₜ* G) (n : ℕ) :
     (resNatTrans k φ n).app X = resMap φ (𝟙 _) n := by
   simp [resMap_eq_comp]
 
+lemma _root_.continuousCohomologyFunctor_map {Y : TopRep k G} (f : X ⟶ Y) (n : ℕ) :
+    (continuousCohomologyFunctor k G n).map f = resMap (.id G) f n := by
+  simp [resMap, cochainsResMap, homogeneousCochainsFunctor_obj]
+
 @[simp]
 lemma resMap_id (X : TopRep k G) (n : ℕ) : resMap (.id G) (𝟙 X) n = 𝟙 _ := by
-  simp [resMap]
+  simp [← continuousCohomologyFunctor_map, homogeneousCochainsFunctor_obj]
 
 @[reassoc]
 lemma resMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
