@@ -9,6 +9,9 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine independence
 
@@ -28,11 +31,10 @@ This file defines affinely independent families of points.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -295,11 +297,13 @@ theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearInde
 
 variable {k}
 
-/-- If we single out one member of an affine-independent family of points and affinely transport
+/--
+If we single out one member of an affine-independent family of points and affinely transport
 all others along the line joining them to this member, the resulting new family of points is affine-
 independent.
 
-This is the affine version of `LinearIndependent.units_smul`. -/
+This is the affine version of `LinearIndependent.units_smul`.
+-/
 theorem AffineIndependent.units_lineMap {p : ι → P} (hp : AffineIndependent k p) (j : ι)
     (w : ι → Units k) : AffineIndependent k fun i => AffineMap.lineMap (p j) (p i) (w i : k) := by
   rw [affineIndependent_iff_linearIndependent_vsub k _ j] at hp ⊢
@@ -366,7 +370,6 @@ protected theorem AffineIndependent.subtype {p : ι → P} (ha : AffineIndepende
     AffineIndependent k fun i : s => p i :=
   ha.comp_embedding (Embedding.subtype _)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If an indexed family of points is affinely independent, so is the
 corresponding set of points. -/
 protected theorem AffineIndependent.range {p : ι → P} (ha : AffineIndependent k p) :
@@ -374,9 +377,8 @@ protected theorem AffineIndependent.range {p : ι → P} (ha : AffineIndependent
   let f : Set.range p → ι := fun x => x.property.choose
   have hf : ∀ x, p (f x) = x := fun x => x.property.choose_spec
   let fe : Set.range p ↪ ι := ⟨f, fun x₁ x₂ he => Subtype.ext (hf x₁ ▸ hf x₂ ▸ he ▸ rfl)⟩
-  convert! ha.comp_embedding fe
-  ext
-  simp [fe, hf]
+  convert ha.comp_embedding fe
+  exact (hf _).symm
 
 theorem affineIndependent_equiv {ι' : Type*} (e : ι ≃ ι') {p : ι' → P} :
     AffineIndependent k (p ∘ e) ↔ AffineIndependent k p := by
@@ -488,7 +490,7 @@ theorem affineIndepOn_congr {p q : ι → P} {s : Set ι} (h : Set.EqOn p q s) :
   rw [AffineIndepOn, AffineIndepOn]
   convert Iff.rfl using 2
   ext x
-  exact h.symm x.2
+  exact h.symm x.property
 
 protected theorem AffineIndepOn.congr {p q : ι → P} {s : Set ι} (hp : AffineIndepOn k p s)
     (h : Set.EqOn p q s) : AffineIndepOn k q s :=
@@ -765,11 +767,11 @@ lemma AffineIndependent.vectorSpan_image_eq_iff [Nontrivial k] {p : ι → P}
     by_cases h₁ : s₁.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₁.image _), eq_comm, vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨h₁, Set.subsingleton_of_image ha.injective s₂ h⟩
+      exact ⟨h₁, Set.subsingleton_of_image ha.injective.injOn h⟩
     by_cases h₂ : s₂.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₂.image _), vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨Set.subsingleton_of_image ha.injective s₁ h, h₂⟩
+      exact ⟨Set.subsingleton_of_image ha.injective.injOn h, h₂⟩
     simp only [h₁, h₂, false_and]
     have hi : (∃ i ∈ s₁, i ∉ s₂) ∨ ∃ i ∈ s₂, i ∉ s₁ := by grind
     rcases hi with ⟨i, his₁, his₂⟩ | ⟨i, his₂, his₁⟩
@@ -894,7 +896,6 @@ section DivisionRing
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An affinely independent set of points can be extended to such a
 set that spans the whole space. -/
 theorem exists_subset_affineIndependent_affineSpan_eq_top {s : Set P}
@@ -913,18 +914,16 @@ theorem exists_subset_affineIndependent_affineSpan_eq_top {s : Set P}
     exact
       ⟨{p₁} ∪ (fun v => v +ᵥ p₁) '' _, Set.empty_subset _, hsvi,
         affineSpan_singleton_union_vadd_eq_top_of_span_eq_top p₁ hsvt⟩
-  · rw [affineIndependent_set_iff_linearIndependent_vsub k hp₁] at h
+  · rw [affineIndependent_set_iff_linearIndependent_vsub k hp₁, linearIndependent_subtype_iff] at h
     let bsv := Basis.extend h
     have hsvi := bsv.linearIndependent
     have hsvt := bsv.span_eq
     rw [Basis.coe_extend] at hsvi hsvt
-    rw [linearIndependent_subtype_iff] at hsvi h
     have hsv := h.subset_extend (Set.subset_univ _)
     have h0 : ∀ v : V, v ∈ h.extend (Set.subset_univ _) → v ≠ 0 := by
       intro v hv
       simpa [bsv] using bsv.ne_zero ⟨v, hv⟩
-    rw [← linearIndependent_subtype_iff,
-      linearIndependent_set_iff_affineIndependent_vadd_union_singleton k h0 p₁] at hsvi
+    rw [linearIndependent_set_iff_affineIndependent_vadd_union_singleton k h0 p₁] at hsvi
     refine ⟨{p₁} ∪ (fun v => v +ᵥ p₁) '' h.extend (Set.subset_univ _), ?_, ?_⟩
     · refine Set.Subset.trans ?_ (Set.union_subset_union_right _ (Set.image_mono hsv))
       simp [Set.image_image]

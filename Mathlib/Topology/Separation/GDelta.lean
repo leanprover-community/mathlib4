@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separation properties of topological spaces.
 
@@ -57,11 +60,11 @@ theorem Set.Finite.isGδ [FirstCountableTopology X] {s : Set X} [T1Space X] (hs 
     IsGδ s :=
   Finite.induction_on _ hs .empty fun _ _ ↦ .union (.singleton _)
 
-
 section PerfectlyNormal
 
-/-- A topological space `X` is a *perfectly normal space* provided it is normal and
+/-- A topological space `X` is a _perfectly normal space_ provided it is normal and
 closed sets are Gδ. -/
+@[pibase topology P000015]
 class PerfectlyNormalSpace (X : Type u) [TopologicalSpace X] : Prop extends NormalSpace X where
     closed_gdelta : ∀ ⦃h : Set X⦄, IsClosed h → IsGδ h
 
@@ -75,9 +78,9 @@ theorem Disjoint.hasSeparatingCover_closed_gdelta_right {s t : Set X} [NormalSpa
     exact t.hasSeparatingCover_empty_left
   obtain ⟨g, g_surj⟩ := T_count.exists_surjective T_nonempty
   choose g' g'_open clt_sub_g' clg'_sub_g using fun n ↦ by
-    apply normal_exists_closure_subset t_cl (T_open (g n).1 (g n).2)
+    apply normal_exists_closure_subset t_cl (T_open (g n).val (g n).property)
     rw [T_int]
-    exact sInter_subset_of_mem (g n).2
+    exact sInter_subset_of_mem (g n).property
   have clg'_int : t = ⋂ i, closure (g' i) := by
     apply (subset_iInter fun n ↦ (clt_sub_g' n).trans subset_closure).antisymm
     rw [T_int]
@@ -127,6 +130,7 @@ instance {s : Set X} [PerfectlyNormalSpace X] : PerfectlyNormalSpace s :=
   IsEmbedding.subtypeVal.perfectlyNormalSpace
 
 /-- A T₆ space is a perfectly normal T₀ space. -/
+@[pibase topology P000067]
 class T6Space (X : Type u) [TopologicalSpace X] : Prop extends T0Space X, PerfectlyNormalSpace X
 
 -- see Note [lower instance priority]

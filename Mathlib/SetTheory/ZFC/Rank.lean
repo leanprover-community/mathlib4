@@ -8,6 +8,9 @@ module
 public import Mathlib.SetTheory.Ordinal.Rank
 public import Mathlib.SetTheory.ZFC.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinal ranks of PSet and ZFSet
 
@@ -97,9 +100,11 @@ theorem rank_powerset (x : PSet) : rank (powerset x) = succ (rank x) := by
     apply rank_lt_of_mem
     simp
 
-/-- For the rank of `⋃₀ x`, we only have `rank (⋃₀ x) ≤ rank x ≤ rank (⋃₀ x) + 1`.
+/--
+For the rank of `⋃₀ x`, we only have `rank (⋃₀ x) ≤ rank x ≤ rank (⋃₀ x) + 1`.
 
-This inequality is split into `rank_sUnion_le` and `le_succ_rank_sUnion`. -/
+This inequality is split into `rank_sUnion_le` and `le_succ_rank_sUnion`.
+-/
 theorem rank_sUnion_le (x : PSet) : rank (⋃₀ x) ≤ rank x := by
   simp_rw [rank_le_iff, mem_sUnion]
   intro _ ⟨_, _, _⟩
@@ -119,12 +124,12 @@ theorem le_succ_rank_sUnion (x : PSet) : rank x ≤ succ (rank (⋃₀ x)) := by
 theorem rank_eq_wfRank : lift.{u + 1, u} (rank x) = WellFounded.rank (α := PSet) (· ∈ ·) x := by
   induction x using mem_wf.induction with | _ x ih
   rw [WellFounded.rank_eq]
-  simp_rw [← fun y : { y // y ∈ x } => ih y y.2]
+  simp_rw [← fun y : { y // y ∈ x } => ih y y.property]
   apply (le_of_forall_lt _).antisymm (Ordinal.iSup_le _) <;> intro h
   · rw [lt_lift_iff]
     rintro ⟨o, h, rfl⟩
     simpa [Ordinal.lt_iSup_iff] using lt_rank_iff.1 h
-  · simpa using rank_lt_of_mem h.2
+  · simpa using rank_lt_of_mem h.property
 
 end PSet
 
@@ -182,9 +187,11 @@ theorem rank_union (x y : ZFSet) : rank (x ∪ y) = max (rank x) (rank y) := by
 theorem rank_powerset (x : ZFSet) : rank (powerset x) = succ (rank x) :=
   Quotient.inductionOn x PSet.rank_powerset
 
-/-- For the rank of `⋃₀ x`, we only have `rank (⋃₀ x) ≤ rank x ≤ rank (⋃₀ x) + 1`.
+/--
+For the rank of `⋃₀ x`, we only have `rank (⋃₀ x) ≤ rank x ≤ rank (⋃₀ x) + 1`.
 
-This inequality is split into `rank_sUnion_le` and `le_succ_rank_sUnion`. -/
+This inequality is split into `rank_sUnion_le` and `le_succ_rank_sUnion`.
+-/
 theorem rank_sUnion_le (x : ZFSet) : rank (⋃₀ x) ≤ rank x := by
   simp_rw [rank_le_iff, mem_sUnion]
   intro _ ⟨_, _, _⟩
@@ -219,11 +226,11 @@ theorem rank_iUnion {α : Type*} [Small.{u} α] (f : α → ZFSet.{u}) :
 theorem rank_eq_wfRank : lift.{u + 1, u} (rank x) = WellFounded.rank (α := ZFSet) (· ∈ ·) x := by
   induction x using inductionOn with | _ x ih
   rw [WellFounded.rank_eq]
-  simp_rw [← fun y : { y // y ∈ x } => ih y y.2]
+  simp_rw [← fun y : { y // y ∈ x } => ih y y.property]
   apply (le_of_forall_lt _).antisymm (Ordinal.iSup_le _) <;> intro h
   · rw [lt_lift_iff]
     rintro ⟨o, h, rfl⟩
     simpa [Ordinal.lt_iSup_iff] using lt_rank_iff.1 h
-  · simpa using rank_lt_of_mem h.2
+  · simpa using rank_lt_of_mem h.property
 
 end ZFSet

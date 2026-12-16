@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equalizers and coequalizers in `C` and `Cᵒᵖ`
 
@@ -29,17 +32,14 @@ namespace CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
 
+@[to_dual]
 instance hasEqualizers_opposite [HasCoequalizers C] : HasEqualizers Cᵒᵖ :=
   haveI : HasColimitsOfShape WalkingParallelPairᵒᵖ C :=
     hasColimitsOfShape_of_equivalence walkingParallelPairOpEquiv
   hasLimitsOfShape_op_of_hasColimitsOfShape
 
-instance hasCoequalizers_opposite [HasEqualizers C] : HasCoequalizers Cᵒᵖ :=
-  haveI : HasLimitsOfShape WalkingParallelPairᵒᵖ C :=
-    hasLimitsOfShape_of_equivalence walkingParallelPairOpEquiv
-  hasColimitsOfShape_op_of_hasLimitsOfShape
-
 /-- The canonical isomorphism relating `parallelPair f.op g.op` and `(parallelPair f g).op` -/
+@[to_dual self]
 def parallelPairOpIso {X Y : C} (f g : X ⟶ Y) :
     parallelPair f.op g.op ≅ walkingParallelPairOpEquiv.functor ⋙ (parallelPair f g).op :=
   NatIso.ofComponents (fun
@@ -47,23 +47,18 @@ def parallelPairOpIso {X Y : C} (f g : X ⟶ Y) :
     | .one => .refl _)
     (by rintro (_ | _ | _) (_ | _ | _) f <;> cases f <;> cat_disch)
 
-@[simp]
+to_dual_name_hint Hom Inv, Zero One, π ι
+
+@[to_dual (attr := simp)]
 lemma parallelPairOpIso_hom_app_zero {X Y : C} (f g : X ⟶ Y) :
     (parallelPairOpIso f g).hom.app WalkingParallelPair.zero = 𝟙 _ := rfl
 
-@[simp]
+@[to_dual (attr := simp)]
 lemma parallelPairOpIso_hom_app_one {X Y : C} (f g : X ⟶ Y) :
     (parallelPairOpIso f g).hom.app WalkingParallelPair.one = 𝟙 _ := rfl
 
-@[simp]
-lemma parallelPairOpIso_inv_app_zero {X Y : C} (f g : X ⟶ Y) :
-    (parallelPairOpIso f g).inv.app WalkingParallelPair.zero = 𝟙 _ := rfl
-
-@[simp]
-lemma parallelPairOpIso_inv_app_one {X Y : C} (f g : X ⟶ Y) :
-    (parallelPairOpIso f g).inv.app WalkingParallelPair.one = 𝟙 _ := rfl
-
 /-- The canonical isomorphism relating `(parallelPair f g).op` and `parallelPair f.op g.op` -/
+@[to_dual self]
 def opParallelPairIso {X Y : C} (f g : X ⟶ Y) :
     (parallelPair f g).op ≅ walkingParallelPairOpEquiv.inverse ⋙ parallelPair f.op g.op :=
   calc
@@ -75,160 +70,96 @@ def opParallelPairIso {X Y : C} (f g : X ⟶ Y) :
     _ ≅ walkingParallelPairOpEquiv.inverse ⋙ parallelPair f.op g.op :=
       isoWhiskerLeft _ (parallelPairOpIso f g).symm
 
-@[simp]
+@[to_dual (attr := simp)]
 lemma opParallelPairIso_hom_app_zero {X Y : C} (f g : X ⟶ Y) :
     (opParallelPairIso f g).hom.app (op WalkingParallelPair.zero) = 𝟙 _ := by
   simp [opParallelPairIso]
 
-@[simp]
+@[to_dual (attr := simp)]
 lemma opParallelPairIso_hom_app_one {X Y : C} (f g : X ⟶ Y) :
     (opParallelPairIso f g).hom.app (op WalkingParallelPair.one) = 𝟙 _ := by
-  simp [opParallelPairIso]
-
-@[simp]
-lemma opParallelPairIso_inv_app_zero {X Y : C} (f g : X ⟶ Y) :
-    (opParallelPairIso f g).inv.app (op WalkingParallelPair.zero) = 𝟙 _ := by
-  simp [opParallelPairIso]
-
-@[simp]
-lemma opParallelPairIso_inv_app_one {X Y : C} (f g : X ⟶ Y) :
-    (opParallelPairIso f g).inv.app (op WalkingParallelPair.one) = 𝟙 _ := by
   simp [opParallelPairIso]
 
 namespace Cofork
 
 /-- The obvious map `Cofork f g → Fork f.unop g.unop` -/
+@[to_dual (attr := implicit_reducible) /-- The obvious map `Fork f g → Cofork f.unop g.unop` -/]
 def unop {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) : Fork f.unop g.unop :=
   Cocone.unop ((Cocone.precompose (opParallelPairIso f.unop g.unop).hom).obj
     (Cocone.whisker walkingParallelPairOpEquiv.inverse c))
 
+@[to_dual]
 lemma unop_π_app_one {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) :
     c.unop.π.app .one = Quiver.Hom.unop (c.ι.app .zero) := by
   simp [unop]
 
+@[to_dual]
 lemma unop_π_app_zero {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) :
     c.unop.π.app .zero = Quiver.Hom.unop (c.ι.app .one) := by
   simp [unop]
 
+@[to_dual]
 theorem unop_ι {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) :
     c.unop.ι = c.π.unop := by simp [Cofork.unop, Fork.ι]
 
 /-- The obvious map `Cofork f g → Fork f.op g.op` -/
+@[to_dual (attr := implicit_reducible)
+/-- The obvious map `Fork f g → Cofork f.op g.op` -/]
 def op {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) : Fork f.op g.op :=
-  (Cone.postcompose (parallelPairOpIso f g).symm.hom).obj
+  (Cone.postcompose (parallelPairOpIso f g).inv).obj
     (Cone.whisker walkingParallelPairOpEquiv.functor (Cocone.op c))
 
+@[to_dual]
 lemma op_π_app_one {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) :
     c.op.π.app .one = Quiver.Hom.op (c.ι.app .zero) := by
   simp [op]
 
+@[to_dual]
 lemma op_π_app_zero {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) :
     c.op.π.app .zero = Quiver.Hom.op (c.ι.app .one) := by
   simp [op]
 
+@[to_dual]
 theorem op_ι {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) :
     c.op.ι = c.π.op := by simp [Cofork.op, Fork.ι]
 
-end Cofork
-
-namespace Fork
-
-/-- The obvious map `Fork f g → Cofork f.unop g.unop` -/
-def unop {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) : Cofork f.unop g.unop :=
-  Cone.unop ((Cone.postcompose (opParallelPairIso f.unop g.unop).symm.hom).obj
-    (Cone.whisker walkingParallelPairOpEquiv.inverse c))
-
-lemma unop_ι_app_one {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) :
-    c.unop.ι.app .one = Quiver.Hom.unop (c.π.app .zero) := by
-  simp [unop]
-
-lemma unop_ι_app_zero {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) :
-    c.unop.ι.app .zero = Quiver.Hom.unop (c.π.app .one) := by
-  simp [unop]
-
-theorem unop_π {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) :
-    c.unop.π = c.ι.unop := by simp [Fork.unop, Cofork.π]
-
-/-- The obvious map `Fork f g → Cofork f.op g.op` -/
-@[simps!]
-def op {X Y : C} {f g : X ⟶ Y} (c : Fork f g) : Cofork f.op g.op :=
-  (Cocone.precompose (parallelPairOpIso f g).hom).obj
-    (Cocone.whisker walkingParallelPairOpEquiv.functor (Cone.op c))
-
-lemma op_ι_app_one {X Y : C} {f g : X ⟶ Y} (c : Fork f g) :
-    c.op.ι.app .one = Quiver.Hom.op (c.π.app .zero) := by
-  simp [op]
-
-lemma op_ι_app_zero {X Y : C} {f g : X ⟶ Y} (c : Fork f g) :
-    c.op.ι.app .zero = Quiver.Hom.op (c.π.app .one) := by
-  simp [op]
-
-theorem op_π {X Y : C} {f g : X ⟶ Y} (c : Fork f g) :
-    c.op.π = c.ι.op := by simp [Fork.op, Cofork.π]
-
-end Fork
-
-namespace Cofork
-
-set_option backward.isDefEq.respectTransparency false in
+@[to_dual]
 theorem op_unop_π {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) : c.op.unop.π = c.π := by
   simp [Fork.unop_π, Cofork.op_ι]
 
-set_option backward.isDefEq.respectTransparency false in
+@[to_dual]
 theorem unop_op_π {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) : c.unop.op.π = c.π := by
   simp [Fork.op_π, Cofork.unop_ι]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `c` is a cofork, then `c.op.unop` is isomorphic to `c`. -/
+@[to_dual /-- If `c` is a fork, then `c.op.unop` is isomorphic to `c`. -/]
 def opUnopIso {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) : c.op.unop ≅ c :=
   Cofork.ext (Iso.refl _) (by simp [op_unop_π])
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `c` is a cofork in `Cᵒᵖ`, then `c.unop.op` is isomorphic to `c`. -/
+@[to_dual /-- If `c` is a fork in `Cᵒᵖ`, then `c.unop.op` is isomorphic to `c`. -/]
 def unopOpIso {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) : c.unop.op ≅ c :=
   Cofork.ext (Iso.refl _) (by simp [unop_op_π])
 
-end Cofork
-
-namespace Fork
-
-set_option backward.isDefEq.respectTransparency false in
-theorem op_unop_ι {X Y : C} {f g : X ⟶ Y} (c : Fork f g) : c.op.unop.ι = c.ι := by
-  simp [Cofork.unop_ι, Fork.op_π]
-
-set_option backward.isDefEq.respectTransparency false in
-theorem unop_op_ι {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) : c.unop.op.ι = c.ι := by
-  simp [Fork.unop_π, Cofork.op_ι]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If `c` is a fork, then `c.op.unop` is isomorphic to `c`. -/
-def opUnopIso {X Y : C} {f g : X ⟶ Y} (c : Fork f g) : c.op.unop ≅ c :=
-  Fork.ext (Iso.refl _) (by simp [op_unop_ι])
-
-set_option backward.isDefEq.respectTransparency false in
-/-- If `c` is a fork in `Cᵒᵖ`, then `c.unop.op` is isomorphic to `c`. -/
-def unopOpIso {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) : c.unop.op ≅ c :=
-  Fork.ext (Iso.refl _) (by simp [unop_op_ι])
-
-end Fork
-
-namespace Cofork
-
 /-- A cofork is a colimit cocone if and only if the corresponding fork in the opposite category is
 a limit cone. -/
-noncomputable -- just for performance; compilation takes several seconds
+@[to_dual
+/-- A fork is a limit cone if and only if the corresponding cofork in the opposite category is
+a colimit cocone. -/]
 def isColimitEquivIsLimitOp {X Y : C} {f g : X ⟶ Y} (c : Cofork f g) :
     IsColimit c ≃ IsLimit c.op := by
   apply equivOfSubsingletonOfSubsingleton
   · intro h
-    exact (IsLimit.postcomposeHomEquiv _ _).invFun ((IsLimit.whiskerEquivalenceEquiv _).toFun h.op)
+    exact (IsLimit.postcomposeInvEquiv _ _).invFun ((IsLimit.whiskerEquivalenceEquiv _).toFun h.op)
   · intro h
-    exact (IsColimit.equivIsoColimit c.opUnopIso).toFun (((IsLimit.postcomposeHomEquiv _ _).invFun
+    exact (IsColimit.equivIsoColimit c.opUnopIso).toFun (((IsLimit.postcomposeInvEquiv _ _).invFun
       ((IsLimit.whiskerEquivalenceEquiv walkingParallelPairOpEquiv.symm).toFun h)).unop)
 
 /-- A cofork is a colimit cocone in `Cᵒᵖ` if and only if the corresponding fork in `C` is
 a limit cone. -/
-noncomputable -- just for performance; compilation takes several seconds
+@[to_dual
+/-- A fork is a limit cone in `Cᵒᵖ` if and only if the corresponding cofork in `C` is
+a colimit cocone. -/]
 def isColimitEquivIsLimitUnop {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) :
     IsColimit c ≃ IsLimit c.unop := by
   apply equivOfSubsingletonOfSubsingleton
@@ -239,15 +170,16 @@ def isColimitEquivIsLimitUnop {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Cofork f g) :
     exact (IsColimit.equivIsoColimit c.unopOpIso).toFun
       ((IsColimit.precomposeHomEquiv _ _).invFun ((IsColimit.whiskerEquivalenceEquiv _).toFun h.op))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The canonical isomorphism between `(Cofork.ofπ π w).op` and `Fork.ofι π.op w'`. -/
+@[to_dual /-- The canonical isomorphism between `(Fork.ofι ι w).op` and `Cofork.ofπ ι.op w'`. -/]
 def ofπOpIsoOfι {X Y P : C} {f g : X ⟶ Y} (π π' : Y ⟶ P) (w : f ≫ π = g ≫ π)
     (w' : π'.op ≫ f.op = π'.op ≫ g.op) (h : π = π') :
     (Cofork.ofπ π w).op ≅ Fork.ofι π'.op w' :=
   Fork.ext (Iso.refl _) (by simp [Cofork.op_ι, h])
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The canonical isomorphism between `(Cofork.ofπ π w).unop` and `Fork.ofι π.unop w'`. -/
+@[to_dual
+/-- The canonical isomorphism between `(Fork.ofι ι w).unop` and `Cofork.ofπ ι.unop w.unop`. -/]
 def ofπUnopIsoOfι {X Y P : Cᵒᵖ} {f g : X ⟶ Y} (π π' : Y ⟶ P) (w : f ≫ π = g ≫ π)
     (w' : π'.unop ≫ f.unop = π'.unop ≫ g.unop) (h : π = π') :
     (Cofork.ofπ π w).unop ≅ Fork.ofι π'.unop w' :=
@@ -255,6 +187,9 @@ def ofπUnopIsoOfι {X Y P : Cᵒᵖ} {f g : X ⟶ Y} (π π' : Y ⟶ P) (w : f 
 
 /-- `Cofork.ofπ π w` is a colimit cocone if and only if `Fork.ofι π.op w'` in the opposite
 category is a limit cone. -/
+@[to_dual
+/-- `Fork.ofι ι w` is a limit cone if and only if `Cofork.ofπ ι'.op w'` in the opposite
+category is a colimit cocone. -/]
 def isColimitOfπEquivIsLimitOp {X Y P : C} {f g : X ⟶ Y} (π π' : Y ⟶ P) (w : f ≫ π = g ≫ π)
     (w' : π'.op ≫ f.op = π'.op ≫ g.op) (h : π = π') :
     IsColimit (Cofork.ofπ π w) ≃ IsLimit (Fork.ofι π'.op w') :=
@@ -262,60 +197,14 @@ def isColimitOfπEquivIsLimitOp {X Y P : C} {f g : X ⟶ Y} (π π' : Y ⟶ P) (
 
 /-- `Cofork.ofπ π w` is a colimit cocone in `Cᵒᵖ` if and only if `Fork.ofι π'.unop w'` in `C` is
 a limit cone. -/
+@[to_dual
+/-- `Fork.ofι ι w` is a limit cone in `Cᵒᵖ` if and only if `Cofork.ofπ ι.unop w.unop` in `C` is
+a colimit cocone. -/]
 def isColimitOfπEquivIsLimitUnop {X Y P : Cᵒᵖ} {f g : X ⟶ Y} (π π' : Y ⟶ P) (w : f ≫ π = g ≫ π)
     (w' : π'.unop ≫ f.unop = π'.unop ≫ g.unop) (h : π = π') :
     IsColimit (Cofork.ofπ π w) ≃ IsLimit (Fork.ofι π'.unop w') :=
   (Cofork.ofπ π w).isColimitEquivIsLimitUnop.trans
     (IsLimit.equivIsoLimit (ofπUnopIsoOfι π π' w w' h))
-
-end Cofork
-
-namespace Fork
-
-/-- A fork is a limit cone if and only if the corresponding cofork in the opposite category is
-a colimit cocone. -/
-def isLimitEquivIsColimitOp {X Y : C} {f g : X ⟶ Y} (c : Fork f g) :
-    IsLimit c ≃ IsColimit c.op :=
-  (IsLimit.equivIsoLimit c.opUnopIso).symm.trans c.op.isColimitEquivIsLimitUnop.symm
-
-/-- A fork is a limit cone in `Cᵒᵖ` if and only if the corresponding cofork in `C` is
-a colimit cocone. -/
-def isLimitEquivIsColimitUnop {X Y : Cᵒᵖ} {f g : X ⟶ Y} (c : Fork f g) :
-    IsLimit c ≃ IsColimit c.unop :=
-  (IsLimit.equivIsoLimit c.unopOpIso).symm.trans c.unop.isColimitEquivIsLimitOp.symm
-
-set_option backward.defeqAttrib.useBackward true in
-/-- The canonical isomorphism between `(Fork.ofι ι w).op` and `Cofork.ofπ ι.op w'`. -/
-def ofιOpIsoOfπ {X Y P : C} {f g : X ⟶ Y} (ι ι' : P ⟶ X) (w : ι ≫ f = ι ≫ g)
-    (w' : f.op ≫ ι'.op = g.op ≫ ι'.op) (h : ι = ι') :
-    (Fork.ofι ι w).op ≅ Cofork.ofπ ι'.op w' :=
-  Cofork.ext (Iso.refl _) (by simp [Fork.op_π, h])
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The canonical isomorphism between `(Fork.ofι ι w).unop` and `Cofork.ofπ ι.unop w.unop`. -/
-def ofιUnopIsoOfπ {X Y P : Cᵒᵖ} {f g : X ⟶ Y} (ι ι' : P ⟶ X) (w : ι ≫ f = ι ≫ g)
-    (w' : f.unop ≫ ι'.unop = g.unop ≫ ι'.unop) (h : ι = ι') :
-    (Fork.ofι ι w).unop ≅ Cofork.ofπ ι'.unop w' :=
-  Cofork.ext (Iso.refl _) (by simp [Fork.unop_π, h])
-
-/-- `Fork.ofι ι w` is a limit cone if and only if `Cofork.ofπ ι'.op w'` in the opposite
-category is a colimit cocone. -/
-def isLimitOfιEquivIsColimitOp {X Y P : C} {f g : X ⟶ Y} (ι ι' : P ⟶ X) (w : ι ≫ f = ι ≫ g)
-    (w' : f.op ≫ ι'.op = g.op ≫ ι'.op) (h : ι = ι') :
-    IsLimit (Fork.ofι ι w) ≃ IsColimit (Cofork.ofπ ι'.op w') :=
-  (Fork.ofι ι w).isLimitEquivIsColimitOp.trans (IsColimit.equivIsoColimit (ofιOpIsoOfπ ι ι' w w' h))
-
-/-- `Fork.ofι ι w` is a limit cone in `Cᵒᵖ` if and only if `Cofork.ofπ ι.unop w.unop` in `C` is
-a colimit cocone. -/
-def isLimitOfιEquivIsColimitUnop {X Y P : Cᵒᵖ} {f g : X ⟶ Y} (ι ι' : P ⟶ X) (w : ι ≫ f = ι ≫ g)
-    (w' : f.unop ≫ ι'.unop = g.unop ≫ ι'.unop) (h : ι = ι') :
-    IsLimit (Fork.ofι ι w) ≃ IsColimit (Cofork.ofπ ι'.unop w') :=
-  (Fork.ofι ι w).isLimitEquivIsColimitUnop.trans
-    (IsColimit.equivIsoColimit (ofιUnopIsoOfπ ι ι' w w' h))
-
-end Fork
-
-namespace Cofork
 
 /-- `Cofork.ofπ f pullback.condition` is a colimit cocone if and only if
 `Fork.ofι f.op pushout.condition` in the opposite category is a limit cone. -/

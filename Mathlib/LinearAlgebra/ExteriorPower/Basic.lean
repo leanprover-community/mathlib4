@@ -8,25 +8,26 @@ module
 public import Mathlib.Algebra.Module.Presentation.Basic
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.OfAlternating
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exterior powers
 
 We study the exterior powers of a module `M` over a commutative ring `R`.
 
-## Definitions
+## Main definitions
 
 * `exteriorPower.ιMulti` is the canonical alternating map on `M` with values in `⋀[R]^n M`.
-
 * `exteriorPower.presentation R n M` is the standard presentation of the `R`-module `⋀[R]^n M`.
-
 * `exteriorPower.map n f : ⋀[R]^n M →ₗ[R] ⋀[R]^n N` is the linear map on `nth` exterior powers
   induced by a linear map `f : M →ₗ[R] N`. (See the file
   `Mathlib/Algebra/Category/ModuleCat/ExteriorPower.lean` for the corresponding functor
   `ModuleCat R ⥤ ModuleCat R`.)
 
-## Theorems
-* `exteriorPower.ιMulti_span`: The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`.
+## Main statements
 
+* `exteriorPower.ιMulti_span`: The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`.
 * We construct `exteriorPower.alternatingMapLinearEquiv` which
   expresses the universal property of the exterior power as a
   linear equivalence `(M [⋀^Fin n]→ₗ[R] N) ≃ₗ[R] ⋀[R]^n M →ₗ[R] N` between
@@ -100,7 +101,7 @@ lemma ιMulti_span_fixedDegree_of_span_eq_top {s : Set M} (hs : span R s = ⊤) 
     · rw [ExteriorAlgebra.ιMulti_apply]
       apply congrArg (List.prod ∘ List.ofFn)
       ext i
-      obtain ⟨m, -, hm⟩ := (Set.mem_image _ _ _).mp (f i).2
+      obtain ⟨m, -, hm⟩ := (Set.mem_image _ _ _).mp (f i).property
       rw [Function.comp_apply, Function.comp_apply, ← hm, ExteriorAlgebra.ι_leftInverse]
 
 /-- The image of `exteriorPower.ιMulti` spans `⋀[R]^n M`. -/
@@ -304,7 +305,7 @@ theorem subtype_comp_map_eq (f : M →ₗ[R] N) :
   linearMap_ext <| AlternatingMap.ext fun m ↦ (by simp)
 
 @[simp]
-theorem coe_map (f : M →ₗ[R] N) (x : ⋀[R]^n M) : map n f x = ExteriorAlgebra.map f x.1 :=
+theorem coe_map (f : M →ₗ[R] N) (x : ⋀[R]^n M) : map n f x = ExteriorAlgebra.map f x.val :=
   congr($(subtype_comp_map_eq f) x)
 
 /-! Exactness properties of the exterior power functor. -/
@@ -419,8 +420,7 @@ lemma subsingleton_of_span_eq_top_of_card_lt {ι : Type*} [Finite ι] (g : ι �
     Subsingleton (⋀[R]^i M) := by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
   let : LinearOrder ι := LinearOrder.lift' e e.injective
-  replace hi : range (ιMulti_family R i g) = ∅ := by
-    rw [range_eq_empty_iff, powersetCard.eq_empty_iff.mpr hi, isEmpty_coe_sort]
+  replace hi : range (ιMulti_family R i g) = ∅ := by simp [ENat.card_eq_coe_natCard, hi]
   suffices (⊥ : Submodule R (⋀[R]^i M)) = ⊤ by
     rwa [subsingleton_iff_bot_eq_top, Submodule.subsingleton_iff] at this
   rw [← ιMulti_family_span_of_span R hg, hi, Submodule.span_empty]

@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Sites.Coherent.ReflectsPrecoherent
 public import Mathlib.CategoryTheory.Sites.Coherent.ReflectsPreregular
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Categories of coherent sheaves
 
@@ -29,7 +32,6 @@ We give the corresponding result for the regular topology as well (see
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

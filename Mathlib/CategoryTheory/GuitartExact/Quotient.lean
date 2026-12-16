@@ -8,11 +8,15 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Guitart exact squares and quotient categories
 
 Consider a commutative square of categories given by a natural isomorphism
 `e : T ⋙ R ≅ L ⋙ B`:
+
 ```
       T
  C₀ ----> H₀
@@ -45,8 +49,6 @@ variable {C₀ C H₀ H : Type*} [Category* C₀] [Category* C] [Category* H₀]
   {T : C₀ ⥤ H₀} {L : C₀ ⥤ C} {R : H₀ ⥤ H} {B : C ⥤ H}
   [T.EssSurj] [T.Full] [B.Full]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma quotient_of_nonempty_leftHomotopy (e : T ⋙ R ≅ L ⋙ B)
     (he : ∀ ⦃X₀ : C₀⦄ ⦃Y : C⦄ (f₀ f₁ : L.obj X₀ ⟶ Y) (_ : B.map f₀ = B.map f₁),
       ∃ (P : Precylinder X₀), T.map P.i₀ = T.map P.i₁ ∧

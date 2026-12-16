@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.PNat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1977 Q6
 
@@ -16,7 +19,6 @@ Prove that `f(n) = n` for all `n`.
 We first prove the problem statement for `f : ℕ → ℕ`
 then we use it to prove the statement for positive naturals.
 -/
-
 
 namespace Imo1977Q6
 

@@ -7,15 +7,16 @@
 # a hosted runner. The Windows job guards the tool's cross-platform behavior,
 # such as the null device the marker probe and tests discard output to.
 #
-# `cache-get` runs one `lake exe cache get` against the public cache on Ubuntu
+# `cache-get` runs `lake exe cache get` against the public cache on Ubuntu
 # 26.04, whose curl 8.18 the tool runs without retries, and on Windows. The
-# main CI runs the tool on neither.
+# main CI runs the tool on neither. It also runs `Cache/test/downstream.sh partial`.
 name: cache tests
 
 on:
   pull_request:
     paths:
       - 'Cache/**'
+      - 'DownstreamTest/**'
       # The `cache-test` target and the toolchain it compiles under live here;
       # a bump can break the tool's compilation even with `Cache/` untouched.
       - 'lakefile.lean'
@@ -54,7 +55,7 @@ jobs:
       # toolchain-only setup; the `lake` steps below then build and run just the
       # `cache-test` target. (The GitHub cache cannot be written from fork PRs
       # and buys little for this small build, so it stays off.)
-      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: "false"
           build: "false"
@@ -89,7 +90,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: "false"
           build: "false"
@@ -100,6 +101,10 @@ jobs:
 
       - name: build cache
         run: lake build cache
+
+      # First, because the build check needs a checkout without Mathlib oleans.
+      - name: cache get in a downstream project
+        run: bash Cache/test/downstream.sh partial
 
       - name: cache get
         run: |

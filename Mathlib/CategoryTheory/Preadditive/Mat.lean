@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Preadditive.SingleObj
 public import Mathlib.Data.Matrix.DMatrix
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices over a category.
 
@@ -34,7 +37,7 @@ the initial object in the 2-category of categories under `C` which have biproduc
 
 As a consequence, when `C` already has finite biproducts we have `Mat_ C ≌ C`.
 
-## Future work
+## TODO
 
 We should provide a more convenient `Mat R`, when `R` is a ring,
 as a category with objects `n : FinType`,
@@ -44,7 +47,6 @@ Ideally this would conveniently interact with both `Mat_` and `Matrix`.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Preadditive
 
@@ -158,7 +160,8 @@ open CategoryTheory.Limits
 
 set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
-/-- We now prove that `Mat_ C` has finite biproducts.
+/--
+We now prove that `Mat_ C` has finite biproducts.
 
 Be warned, however, that `Mat_ C` is not necessarily Krull-Schmidt,
 and so the internal indexing of a biproduct may have nothing to do with the external indexing,
