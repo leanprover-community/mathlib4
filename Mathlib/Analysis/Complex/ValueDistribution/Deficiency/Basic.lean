@@ -6,7 +6,6 @@ Authors: Stefan Kebekus
 module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem
-public import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Truncated
 
 /-!
 # Deficiencies of Meromorphic Functions
@@ -30,12 +29,6 @@ This file defines the deficiency and its truncated variant.
   as `r → ∞` of the quotient `truncatedLogCounting f a r / characteristic f ⊤ r`. The truncated
   logarithmic counting function counts the solutions of `f = a` without multiplicity.
 
-## Main results
-
-- `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`: if `f` is meromorphic and its
-  characteristic function `characteristic f ⊤` tends to infinity, then the truncated logarithmic
-  counting function is big-O of `characteristic f ⊤`.
-
 ## Implementation notes
 
 The deficiencies are defined for every function `f : ℂ → E`, but they carry meaning only if the
@@ -57,7 +50,7 @@ discussion.
 @[expose] public section
 
 
-open Asymptotics Filter Real
+open Filter
 
 namespace ValueDistribution
 
@@ -105,25 +98,5 @@ theorem truncatedDeficiency_le_one : truncatedDeficiency f a ≤ 1 := by
   exact (div_nonneg (truncatedLogCounting_nonneg hr) (characteristic_nonneg hr)).trans hb
 
 end Definitions
-
-/-!
-## Comparison with the Characteristic Function
-
-If the characteristic function `characteristic f ⊤` of a meromorphic function `f` tends to infinity,
-then the functions that enter the definitions of the deficiencies are big-O of it. For the proximity
-function, this is `ValueDistribution.isBigO_proximity_characteristic_top`.
--/
-
-variable {f : ℂ → ℂ} {a : WithTop ℂ}
-
-/--
-If `f` is meromorphic on the complex plane and its characteristic function tends to infinity, then
-the truncated logarithmic counting function `truncatedLogCounting f a` is big-O of
-`characteristic f ⊤`.
--/
-theorem isBigO_truncatedLogCounting_characteristic_top (hf : Meromorphic f)
-    (hT : Tendsto (characteristic f ⊤) atTop atTop) :
-    truncatedLogCounting f a =O[atTop] characteristic f ⊤ :=
-  isBigO_truncatedLogCounting_logCounting.trans (isBigO_logCounting_characteristic_top hf hT)
 
 end ValueDistribution

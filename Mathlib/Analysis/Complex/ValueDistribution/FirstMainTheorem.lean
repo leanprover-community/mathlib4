@@ -6,6 +6,7 @@ Authors: Stefan Kebekus
 module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction
+public import Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Truncated
 
 import Mathlib.Analysis.Meromorphic.RCLike
 
@@ -239,6 +240,16 @@ theorem isBigO_logCounting_characteristic_top (hf : Meromorphic f)
     logCounting f a =O[atTop] characteristic f ⊤ :=
   isBigO_logCounting_characteristic.trans
     (isEquivalent_characteristic_characteristic_top hf hT).isBigO
+
+/--
+If `f` is meromorphic on the complex plane and its characteristic function tends to infinity, then
+the truncated logarithmic counting function `truncatedLogCounting f a` is big-O of
+`characteristic f ⊤`.
+-/
+theorem isBigO_truncatedLogCounting_characteristic_top (hf : Meromorphic f)
+    (hT : Tendsto (characteristic f ⊤) atTop atTop) :
+    truncatedLogCounting f a =O[atTop] characteristic f ⊤ :=
+  isBigO_truncatedLogCounting_logCounting.trans (isBigO_logCounting_characteristic_top hf hT)
 
 end CombinedForm
 
