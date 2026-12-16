@@ -162,10 +162,9 @@ theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (ma
 /-- A linear map that admits a linear retraction induces an injective morphism of symmetric
 algebras. -/
 theorem map_injective {f : M →ₗ[R] N} (hf : ∃ g : N →ₗ[R] M, g ∘ₗ f = .id) :
-    Function.Injective (map f) := by
-  obtain ⟨g, hg⟩ := hf
-  have h : (map g).comp (map f) = .id R _ := by rw [map_comp_map, hg, map_id]
-  exact Function.LeftInverse.injective (g := map g) (DFunLike.congr_fun h)
+    Function.Injective (map f) :=
+  let ⟨g, hg⟩ := hf
+  Function.LeftInverse.injective (g := map g) fun x ↦ by simp [← AlgHom.comp_apply, hg]
 
 /-- A surjective linear map induces a surjective morphism of symmetric algebras. -/
 theorem map_surjective {f : M →ₗ[R] N} (hf : Function.Surjective f) :
