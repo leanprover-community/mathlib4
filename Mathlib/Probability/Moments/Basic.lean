@@ -189,7 +189,7 @@ theorem mgf_pos' (hμ : μ ≠ 0) (h_int_X : Integrable (fun ω => exp (t * X ω
   have : ∫ x : Ω, exp (t * X x) ∂μ = ∫ x : Ω in Set.univ, exp (t * X x) ∂μ := by
     simp only [Measure.restrict_univ]
   rw [this, setIntegral_pos_iff_support_of_nonneg_ae _ _]
-  · suffices Function.support (fun x : Ω => exp (t * X x)) = .univ by simp [this, hμ]
+  · suffices Function.support (fun x : Ω ↦ exp (t * X x)) = .univ by simp [this, hμ]
     ext
     simp
   · filter_upwards with x
