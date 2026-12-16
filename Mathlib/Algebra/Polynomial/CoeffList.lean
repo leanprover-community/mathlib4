@@ -311,26 +311,19 @@ theorem eval_ofCoeffList_eq_ofDigits (l : List ℕ) (b : ℕ) :
     (ofCoeffList l).eval b = Nat.ofDigits b l := by
   induction l <;> simp_all [ofCoeffList_cons, Nat.ofDigits_cons]
 
-/-- The digits in base `b` of the value at `b` of a polynomial over `ℕ` with coefficients below
-`b` are its coefficients. -/
 theorem digits_eval {b : ℕ} {P : ℕ[X]} (hP : ∀ i, P.coeff i < b) :
     Nat.digits b (P.eval b) = P.coeffList.reverse := by
-  rcases eq_or_ne P 0 with rfl | h0
-  · simp
+  rcases eq_or_ne P 0 with rfl | h0; · simp
   have hb : 1 < b := (Nat.one_le_iff_ne_zero.mpr (leadingCoeff_ne_zero.mpr h0)).trans_lt (hP _)
   conv_lhs => rw [← ofCoeffList_reverse_coeffList P, eval_ofCoeffList_eq_ofDigits]
-  refine Nat.digits_ofDigits b hb _ (fun c hc ↦ ?_) fun _ ↦ by simpa using h0
-  obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hc
-  rw [List.getElem_eq_getD 0, ← coeff_ofCoeffList, ofCoeffList_reverse_coeffList]
-  exact hP i
+  exact Nat.digits_ofDigits b hb _ (by simp [coeffList, hP]) (by simp)
 
-theorem coeff_le_eval_one [Semiring R] [PartialOrder R] [CanonicallyOrderedAdd R]
-    (P : R[X]) (i : ℕ) : P.coeff i ≤ P.eval 1 := by
+theorem coeff_le_eval_one [Semiring R] [Preorder R] [CanonicallyOrderedAdd R] (P : R[X]) (i : ℕ) :
+    P.coeff i ≤ P.eval 1 := by
   by_cases hi : i ∈ P.support
   · simpa [eval_eq_sum, Polynomial.sum] using Finset.single_le_sum_of_canonicallyOrdered hi
   · simp [notMem_support_iff.mp hi]
 
-/-- Polynomials over `ℕ` that agree at `b` are equal when their values at `1` are below `b`. -/
 theorem eq_of_eval_eq_of_eval_one_lt {b : ℕ} {P Q : ℕ[X]} (h : P.eval b = Q.eval b)
     (hP : P.eval 1 < b) (hQ : Q.eval 1 < b) : P = Q := by
   rw [← ofCoeffList_reverse_coeffList P, ← ofCoeffList_reverse_coeffList Q,
