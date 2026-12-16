@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.Translate.Util
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Omitting arguments in a translation
 
@@ -75,7 +78,7 @@ private def _root_.test {α} [Inhabited α] (c : List Nat) : Array α → Array 
 -/
 
 /-- Remove a collection of arguments from a given an array of arguments. -/
-def omit! {α} [Inhabited α] (r : ArgOmit) : Array α → Array α :=
+def omit! {α} (r : ArgOmit) : Array α → Array α :=
   -- We assume `r.args` has indices in ascending order: remove from the end
   -- as otherwise we invalidate indices.
   r.args.mergeSort.reverse.foldl (α := Array α) (fun a i ↦ a.eraseIdxIfInBounds i)

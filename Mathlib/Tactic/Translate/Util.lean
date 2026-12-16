@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Shared utilities for the translate tactic
+# Shared utilities for the `translate` tactic
 
 TODO: is there a better location for them?
 -/
@@ -20,9 +23,10 @@ namespace Mathlib.Tactic.Translate
 open Lean Lean.Meta Lean.Elab
 
 /-- Elaborate syntax that refers to an argument of a declaration or hypothesis.
-This is either a 1-indexed number, or a name from `argNames`.
-* `fvars` is only used to add hover information to `stx`
-* `head` is only used for the error message. -/
+This is either a 1-indexed number, or a name from {name}`argNames`.
+
+* {name}`fvars` is only used to add hover information to {name}`stx`
+* {name}`head` is only used for the error message. -/
 def elabArgStx (stx : TSyntax [`ident, `num]) (argNames : Array Name) (fvars : Array Expr)
     (head : MessageData) : MetaM Nat := do
   let n ← match stx with
