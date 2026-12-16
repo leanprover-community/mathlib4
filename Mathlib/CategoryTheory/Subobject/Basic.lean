@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subobjects
 
@@ -26,6 +29,7 @@ There is a coercion from `Subobject X` back to the ambient category `C`
 `P.arrow : (P : C) ⟶ X` is the inclusion morphism.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : Subobject Y ⥤ Subobject X`
 * `def map (f : X ⟶ Y) [Mono f] : Subobject X ⥤ Subobject Y`
 * `def «exists_» [HasImages C] (f : X ⟶ Y) : Subobject X ⥤ Subobject Y`
@@ -171,7 +175,8 @@ lemma thinSkeleton_mk_representative_eq_self {X : C} (A : Subobject X) :
     ThinSkeleton.mk (representative.obj A) = A :=
   Subobject.skeletal _ ⟨((equivMonoOver X).unitIso.app _).symm⟩
 
-/-- Use choice to pick a representative underlying object in `C` for any `Subobject X`.
+/--
+Use choice to pick a representative underlying object in `C` for any `Subobject X`.
 
 Prefer to use the coercion `P : C` rather than explicitly writing `underlying.obj P`.
 -/
@@ -723,7 +728,7 @@ section Exists
 variable [HasImages C]
 
 /-- The functor from subobjects of `X` to subobjects of `Y` given by
-sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
+sending the subobject `S` to its "image" under `f`, usually denoted $`\exists_f`.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.
 
