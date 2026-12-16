@@ -782,9 +782,7 @@ variable {g : E → F} {c : ℝ≥0}
 theorem LipschitzWith.comp_memLp {α E F} {K} [MeasurableSpace α] {μ : Measure α}
     [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : E → F} (hg : LipschitzWith K g)
     (g0 : g 0 = 0) (hL : MemLp f p μ) : MemLp (g ∘ f) p μ :=
-  have : ∀ x, ‖g (f x)‖ ≤ K * ‖f x‖ := fun x ↦ by
-    -- TODO: add `LipschitzWith.nnNorm_sub_le` and `LipschitzWith.nnNorm_le`
-    simpa [g0] using hg.norm_sub_le (f x) 0
+  have : ∀ x, ‖g (f x)‖ ≤ K * ‖f x‖ := fun x ↦ hg.norm_le_mul g0 (f x)
   hL.of_le_mul (hg.continuous.comp_aestronglyMeasurable hL.aestronglyMeasurable)
     (Eventually.of_forall this)
 
@@ -792,11 +790,7 @@ theorem MeasureTheory.MemLp.of_comp_antilipschitzWith {α E F} {K'} [MeasurableS
     {μ : Measure α} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : E → F}
     (hL : MemLp (g ∘ f) p μ) (hg : UniformContinuous g) (hg' : AntilipschitzWith K' g)
     (g0 : g 0 = 0) : MemLp f p μ := by
-  have A : ∀ x, ‖f x‖ ≤ K' * ‖g (f x)‖ := by
-    intro x
-    -- TODO: add `AntilipschitzWith.le_mul_nnNorm_sub` and `AntilipschitzWith.le_mul_norm`
-    rw [← dist_zero_right, ← dist_zero_right, ← g0]
-    apply hg'.le_mul_dist
+  have A : ∀ x, ‖f x‖ ≤ K' * ‖g (f x)‖ := fun x ↦ hg'.le_mul_norm g0 (f x)
   have B : AEStronglyMeasurable f μ :=
     (hg'.isUniformEmbedding hg).isEmbedding.aestronglyMeasurable_comp_iff.1
       hL.aestronglyMeasurable
