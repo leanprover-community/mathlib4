@@ -159,7 +159,7 @@ theorem IsEdgeTransitive.isBipartite_of_not_isVertexTransitive
 open Finset in
 /-- A finite vertex- and edge-transitive graph with an odd-degree vertex is symmetric.
 See {cite "thomassenwatkins1989"}[Thomassen & Watkins, p. 260] for an _infinite_ counterexample. -/
-theorem IsEdgeTransitive.isSymmetric_of_exists_odd_degree [Finite V] (vt : G.IsVertexTransitive)
+theorem IsVertexTransitive.isSymmetric_of_exists_odd_degree [Finite V] (vt : G.IsVertexTransitive)
     (et : G.IsEdgeTransitive) (dv : ∃ (v : V) (_ : Fintype (G.neighborSet v)), Odd (G.degree v)) :
     G.IsSymmetric := by
   obtain ⟨v, _, dv⟩ := dv
