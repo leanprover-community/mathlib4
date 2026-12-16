@@ -115,11 +115,16 @@ in disjoint key spaces, so even within one container their artifacts cannot
 collide unless an attacker aligns all of those inputs — which Layer 3 prevents.
 
 A key is a SHA-256 digest of those inputs, so two different sets of inputs do
-not have the same key. A checkout whose generation number in
-`Cache/root-hash.json` is below 6 has 64-bit keys. A second set of inputs with
-the same 64-bit key is easy to
-construct, so for those keys only the trust in the writers of a container ties
-a file to its sources.
+not have the same key. A checkout whose `rootHashGeneration` in
+`Cache/config.json` is below 6 has 64-bit keys. A second set of inputs with the
+same 64-bit key is easy to construct, so for those keys only the trust in the
+writers of a container ties a file to its sources.
+
+The checkout selects some of these inputs in `Cache/config.json`: the files
+that the root hash reads, and the build files that an artifact holds. The keys
+cover these selections as well as the content of the files, so a checkout
+cannot list copies of another branch's files, or pack other build files, and
+keep that branch's keys.
 
 This layer is not sufficient alone: it relies on Layer 2 for an honest binary
 computing the keys, Layer 3 to keep the inputs honest, and Layer 1 to bound the

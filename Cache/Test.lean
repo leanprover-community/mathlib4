@@ -553,7 +553,7 @@ def test_moduleHashes : IO Unit := do
     for (path, content) in [("lakefile.lean", "-- lakefile\n"),
         ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
         ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n"),
-        ("Cache/root-hash.json", "{\"generation\": 6}\n")] do
+        ("Cache/config.json", "{\"rootHashGeneration\": 6}\n")] do
       let file := dir / path
       if let some parent := file.parent then IO.FS.createDirAll parent
       IO.FS.writeFile file content
@@ -563,61 +563,94 @@ def test_moduleHashes : IO Unit := do
       return toString <| memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash}") |>.mergeSort
     assertEq "generation 6 has SHA-256 hashes"
       (toString [
-        "Mathlib ee2e7d10114fcb6d16d634ab243cde0c0ac67b8d4bda033ea419375948cfe85a",
-        "Mathlib.B cafc30416f7c3fbd0ca7170a32fe188dea2151dec50b71c6879cd4d72e1a2385"])
+        "Mathlib 2e5202c89f1ea963188d6a14f2ac3a47d351758885fc258640941ded38969652",
+        "Mathlib.B 3e5615acae17fd877007b3e810e368c29b28946a249bbc0b1d3c6cd21567468d"])
       (← hashes)
-    IO.FS.writeFile (dir / Cache.IO.ROOTHASHFILE) "{\"generation\": 7}\n"
+    IO.FS.writeFile (dir / Cache.IO.CONFIGFILE) "{\"rootHashGeneration\": 7}\n"
     let changed ← hashes
     assertTrue "generation 7 changes every hash"
-      (["ee2e7d10114fcb6d", "cafc30416f7c3fbd"].all fun hash => (changed.splitOn hash).length == 1)
+      (["2e5202c89f1ea963", "3e5615acae17fd87"].all fun hash => (changed.splitOn hash).length == 1)
   finally
     IO.FS.removeDirAll dir
 
 end ModuleHashes
 
-section RootHashGeneration
+section Config
 
-open Cache.Hashing in
-/-- The generation number of the root hash comes from `Cache/root-hash.json` in the checkout.
+open Cache.Hashing Cache.IO in
+/-- `cache` reads `Cache/config.json` from the checkout.
 
-The expected hashes are the hashes that `cache` gave to this checkout when the number was the
-constant 5 in `cache`. A checkout without the file, or with the number 5, has these hashes, so
-the files in the cache keep their names. -/
-def test_rootHashGeneration : IO Unit := do
-  IO.println "root hash generation (getHashMemo):"
+The pinned hashes and build files are the values that `cache` gives to a checkout without the
+file. A checkout without a field has the same values. A change to the generation number, to the
+list of root hash files or to the list of build files changes every hash. A new module root
+changes only the hashes of its importers. -/
+def test_config : IO Unit := do
+  IO.println "cache configuration of the checkout (Cache/config.json):"
   let dir ← IO.FS.createTempDir
   try
     for (path, content) in [("lakefile.lean", "-- lakefile\n"),
         ("lean-toolchain", "leanprover/lean4:v0\n"), ("lake-manifest.json", "{}\n"),
-        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n")] do
+        ("Mathlib.lean", "import Mathlib.B\r\n"), ("Mathlib/B.lean", "def b := 1\n"),
+        ("Mathlib/C.lean", "import Extra.X\n"), ("Extra/X.lean", ""), (".lake/keep", ""),
+        ("copy/lean-toolchain", "leanprover/lean4:v0\n")] do
       let file := dir / path
       if let some parent := file.parent then IO.FS.createDirAll parent
       IO.FS.writeFile file content
-    let hashes : IO String := do
-      let memo ← withSuppressedOutput <| ReaderT.run (getHashMemo ∅)
-        { mathlibDepPath := dir, srcSearchPath := [dir] }
-      return toString <|
-        memo.hashMap.toList.map (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
-    let generation5 := toString ["Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar"]
-    assertEq "a checkout without the file has generation 5" generation5 (← hashes)
     IO.FS.createDirAll (dir / "Cache")
-    let file := dir / Cache.IO.ROOTHASHFILE
-    IO.FS.writeFile file "{\"generation\": 5}\n"
-    assertEq "the number 5 in the file gives the same hashes" generation5 (← hashes)
-    IO.FS.writeFile file "{\"generation\": 6}\n"
-    let generation6 ← hashes
-    assertTrue "another number changes every hash"
-      (["88c011206e6196cb", "e1a95ba026934b10"].all fun hash =>
-        (generation6.splitOn hash).length == 1)
-    for content in ["6\n", "{}", "{\"generation\": \"6\"}", "{\"generation\": -1}",
-        "{\"generation\": 6, \"scheme\": \"x\"}", "<<<<<<< HEAD\n"] do
-      IO.FS.writeFile file content
-      let failed ← try discard hashes; pure false catch _ => pure true
-      assertTrue s!"cache rejects the file content {content.quote}" failed
+    let ctx : CacheM.Context := { mathlibDepPath := dir, srcSearchPath := [dir] }
+    -- The hash memo of the checkout with the content `config?` of the file, or without the file.
+    let memoOf (config? : Option String) : IO HashMemo := do
+      match config? with
+      | some config => IO.FS.writeFile (dir / CONFIGFILE) config
+      | none => if ← (dir / CONFIGFILE).pathExists then IO.FS.removeFile (dir / CONFIGFILE)
+      withSuppressedOutput <| ReaderT.run
+        (getHashMemo (.ofList [(`Mathlib.C, dir / "Mathlib" / "C.lean")])) ctx
+    let hashesOf (config? : Option String) : IO String := do
+      return toString <| (← memoOf config?).hashMap.toList.map
+        (fun (mod, hash) => s!"{mod} {hash.asLTar}") |>.mergeSort
+    let (top, b, c) := ("Mathlib 88c011206e6196cb.ltar", "Mathlib.B e1a95ba026934b10.ltar",
+      "Mathlib.C 6eb0234ca88bfc3d.ltar")
+    let default := toString [top, b, c]
+    assertEq "a checkout without the file has the pinned hashes" default (← hashesOf none)
+    assertEq "a file without fields gives the same hashes" default (← hashesOf "{}")
+    let changed (hashes : String) (entries : List String) : Bool :=
+      entries.all fun entry => (hashes.splitOn entry).length == 1
+    assertTrue "another generation changes every hash"
+      (changed (← hashesOf "{\"rootHashGeneration\": 6}") [top, b, c])
+    assertTrue "a copy of a root hash file at another path changes every hash"
+      (changed (← hashesOf "{\"rootHashFiles\":
+        [\"lakefile.lean\", \"copy/lean-toolchain\", \"lake-manifest.json\"]}") [top, b, c])
+    assertTrue "another list of build files changes every hash"
+      (changed (← hashesOf "{\"buildFiles\":
+        [{\"dir\": \"lib\", \"ext\": \"trace\", \"required\": true}]}") [top, b, c])
+    let withExtra ← hashesOf "{\"moduleRoots\": [\"Mathlib\", \"Extra\"]}"
+    assertTrue "a new module root gets hashes, and changes only the hashes of its importers"
+      (withExtra.contains "Extra.X " && changed withExtra [c] &&
+        !changed withExtra [top] && !changed withExtra [b])
+    -- The build files of `Mathlib.B`, relative to the build directory; `?` marks an optional file.
+    let paths ← ReaderT.run (mkBuildPaths (← memoOf none).config.buildFiles `Mathlib.B) ctx
+    assertEq "a checkout without the file has the pinned build files"
+      ("lib/lean/Mathlib/B.trace lib/lean/Mathlib/B.olean lib/lean/Mathlib/B.olean.server? \
+        lib/lean/Mathlib/B.olean.private? lib/lean/Mathlib/B.olean.hash \
+        lib/lean/Mathlib/B.olean.server.hash? lib/lean/Mathlib/B.olean.private.hash? \
+        lib/lean/Mathlib/B.ilean lib/lean/Mathlib/B.ilean.hash lib/lean/Mathlib/B.ir.sig? \
+        lib/lean/Mathlib/B.ir.sig.hash? lib/lean/Mathlib/B.ir? lib/lean/Mathlib/B.ir.hash? \
+        ir/Mathlib/B.c ir/Mathlib/B.c.hash lib/lean/Mathlib/B.extra?")
+      (" ".intercalate <| paths.map fun (path, required) =>
+        "/".intercalate (path.withoutParent (dir / ".lake" / "build")).components ++
+          if required then "" else "?")
+    -- `Config.load` with the minimum compatibility version 1.
+    let loads (config? : Option String) : IO Bool := do
+      discard <| memoOf config?
+      try discard <| Config.load dir (minCompat := 1); pure true catch _ => pure false
+    assertTrue "cache accepts a checkout with the minimum compatibility version"
+      (← loads "{\"compatibilityVersion\": 1}")
+    assertTrue "cache fails on a checkout with a lower compatibility version"
+      !(← loads none)
   finally
     IO.FS.removeDirAll dir
 
-end RootHashGeneration
+end Config
 
 section ModuleSelection
 
@@ -2210,7 +2243,7 @@ def runAll : IO Unit := do
   test_hash_roundtrip
   test_sha256
   test_moduleHashes
-  test_rootHashGeneration
+  test_config
   test_filterByRootModules_downstream
   test_leanModulesFromSpec_shadowedRoot
   test_markerURL
