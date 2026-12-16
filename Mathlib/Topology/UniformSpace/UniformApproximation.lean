@@ -140,7 +140,7 @@ and `f x ≠ g x` for all `x ∈ s`,
 then eventually along `p`, `F i x ≠ G i x` for all `x ∈ s`.
 
 See also `TendstoUniformlyOn.eventually_forall_ne` for the case of `G i x = g x`. -/
-theorem TendstoUniformlyOn.eventually_forall_ne₂ [T0Space β] {F G : ι → α → β} {f g : α → β}
+theorem TendstoUniformlyOn.eventually_forall_ne₂ [T0Space Y] {F G : ι → X → Y} {f g : X → Y}
     (hs : IsCompact s)
     (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s)
     (hFc : ∃ᶠ n in p, ContinuousOn (F n) s) (hGc : ∃ᶠ n in p, ContinuousOn (G n) s)
@@ -161,7 +161,7 @@ then eventually along `p`, `F i x ≠ g x` for all `x ∈ s`.
 
 See also `TendstoUniformlyOn.eventually_forall_ne₂`
 for a version with another family of function that converges to `g`. -/
-theorem TendstoUniformlyOn.eventually_forall_ne [T0Space β] {g : α → β}
+theorem TendstoUniformlyOn.eventually_forall_ne [T0Space Y] {g : X → Y}
     (hs : IsCompact s)
     (hF : TendstoUniformlyOn F f p s) (hFc : ∃ᶠ n in p, ContinuousOn (F n) s)
     (hgc : ContinuousOn g s) (hne : ∀ x ∈ s, f x ≠ g x) :
@@ -178,8 +178,8 @@ and `f x ≠ g x` for all `x`,
 then eventually along `p`, `F i x ≠ G i x` for all `x`.
 
 See also `TendstoUniformly.eventually_forall_ne` for the case of `G i x = g x`. -/
-theorem TendstoUniformly.eventually_forall_ne₂ [CompactSpace α] [T0Space β]
-    {F G : ι → α → β} {f g : α → β}
+theorem TendstoUniformly.eventually_forall_ne₂ [CompactSpace X] [T0Space Y]
+    {F G : ι → X → Y} {f g : X → Y}
     (hF : TendstoUniformly F f p) (hG : TendstoUniformly G g p)
     (hFc : ∃ᶠ n in p, Continuous (F n)) (hGc : ∃ᶠ n in p, Continuous (G n))
     (hne : ∀ x, f x ≠ g x) :
@@ -196,7 +196,7 @@ then eventually along `p`, `F i x ≠ g x` for all `x`.
 
 See also `TendstoUniformly.eventually_forall_ne₂`
 for a version with another family of function that converges to `g`. -/
-theorem TendstoUniformly.eventually_forall_ne [CompactSpace α] [T0Space β] {g : α → β}
+theorem TendstoUniformly.eventually_forall_ne [CompactSpace X] [T0Space Y] {g : X → Y}
     (hF : TendstoUniformly F f p) (hFc : ∃ᶠ n in p, Continuous (F n))
     (hgc : Continuous g) (hne : ∀ x, f x ≠ g x) :
     ∀ᶠ n in p, ∀ x, F n x ≠ g x :=
