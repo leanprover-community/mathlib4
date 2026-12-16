@@ -287,13 +287,15 @@ lemma symm_apply_apply (e : A ≃ₐc[R] B) : ∀ x, e.symm (e x) = x := e.toEqu
 @[simp] lemma symm_comp (e : A ≃ₐc[R] B) : e.symm.toBialgHom.comp e.toBialgHom = .id R A :=
   BialgHom.coe_toAlgHom_injective e.toAlgEquiv.symm_comp
 
-lemma toRingHom_toRingEquiv (e : A ≃ₐc[R] B) : RingHom.ofClass (e : A ≃+* B) = .ofClass e := rfl
+lemma ringHomOfClass_toRingEquiv (e : A ≃ₐc[R] B) :
+    RingHom.ofClass (e : A ≃+* B) = .ofClass e := rfl
 
-lemma toRingHom_toAlgEquiv (e : A ≃ₐc[R] B) : RingHom.ofClass (e : A ≃ₐ[R] B) = .ofClass e := rfl
+lemma ringHomOfClass_toAlgEquiv (e : A ≃ₐc[R] B) :
+    RingHom.ofClass (e : A ≃ₐ[R] B) = .ofClass e := rfl
 
-@[deprecated (since := "2026-12-14")] alias toRingEquiv_toRingHom := toRingHom_toRingEquiv
+@[deprecated (since := "2026-12-14")] alias toRingEquiv_toRingHom := ringHomOfClass_toRingEquiv
 
-@[deprecated (since := "2026-12-14")] alias toAlgEquiv_toRingHom := toRingHom_toAlgEquiv
+@[deprecated (since := "2026-12-14")] alias toAlgEquiv_toRingHom := ringHomOfClass_toAlgEquiv
 
 @[simp, norm_cast]
 lemma toRingHom_toAlgHom_toBialgHom (e : A ≃ₐc[R] B) :
