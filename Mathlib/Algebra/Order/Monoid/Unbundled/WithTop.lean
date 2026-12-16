@@ -454,6 +454,42 @@ lemma natCast_lt_top [LT α] (n : ℕ) : (n : WithTop α) < ⊤ := coe_lt_top _
 @[to_dual (attr := simp)] lemma top_ne_ofNat (n : ℕ) [n.AtLeastTwo] : (⊤ : WithTop α) ≠ ofNat(n) :=
   top_ne_natCast n
 
+@[to_dual (attr := simp)]
+theorem natCast_eq_coe_iff {n : ℕ} {x : α} : n = (x : WithTop α) ↔ n = x := by
+  norm_cast
+@[to_dual (attr := simp)]
+theorem coe_eq_natCast_iff {n : ℕ} {x : α} : (x : WithTop α) = n ↔ x = n := by
+  norm_cast
+
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias natCast_eq_some_iff :=
+  natCast_eq_coe_iff
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias some_eq_natCast_iff :=
+  coe_eq_natCast_iff
+
+@[to_dual (attr := simp)]
+theorem natCast_le_coe_iff {n : ℕ} {x : α} [LE α] : n ≤ (x : WithTop α) ↔ n ≤ x := by
+  norm_cast
+@[to_dual (attr := simp)]
+theorem coe_le_natCast_iff {n : ℕ} {x : α} [LE α] : (x : WithTop α) ≤ n ↔ x ≤ n := by
+  norm_cast
+
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias natCast_le_some_iff :=
+  natCast_le_coe_iff
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias some_le_natCast_iff :=
+  coe_le_natCast_iff
+
+@[to_dual (attr := simp)]
+theorem natCast_lt_coe_iff {n : ℕ} {x : α} [LT α] : n < (x : WithTop α) ↔ n < x := by
+  norm_cast
+@[to_dual (attr := simp)]
+theorem coe_lt_natCast_iff {n : ℕ} {x : α} [LT α] : (x : WithTop α) < n ↔ x < n := by
+  norm_cast
+
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias natCast_lt_some_iff :=
+  natCast_lt_coe_iff
+@[to_dual (attr := deprecated (since := "2026-12-16"))] alias some_lt_natCast_iff :=
+  coe_lt_natCast_iff
+
 @[to_dual (attr := simp)] lemma map_ofNat {f : α → β} (n : ℕ) [n.AtLeastTwo] :
     WithTop.map f (ofNat(n) : WithTop α) = f (ofNat(n)) := map_coe f n
 
