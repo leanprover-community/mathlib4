@@ -155,6 +155,10 @@ theorem IsVanishingOn.disjoint_dsupport (h : IsVanishingOn f s) (s_open : IsOpen
   rw [← Set.subset_compl_iff_disjoint_right, dsupport_compl_eq]
   exact Set.subset_sUnion_of_mem ⟨h, s_open⟩
 
+theorem IsVanishingOn.dsupport_subset (h : IsVanishingOn f sᶜ) (hs : IsClosed s) :
+    dsupport f ⊆ s :=
+  Set.sInter_subset_of_mem ⟨h, hs⟩
+
 end Zero
 
 end dsupport
@@ -315,8 +319,7 @@ open Set
 
 theorem dsupport_smulLeftCLM_subset_left (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
     dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ tsupport g := by
-  rw [← disjoint_compl_left_iff_subset]
-  refine IsVanishingOn.disjoint_dsupport ?_ (isClosed_tsupport g).isOpen_compl
+  refine IsVanishingOn.dsupport_subset ?_ (isClosed_tsupport g)
   intro u hu
   rw [Distribution.smulLeftCLM_apply_apply]
   suffices TestFunction.smulLeftCLM Ω ℝ n g u = 0 by simp [this]
