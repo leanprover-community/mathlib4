@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Nat.Cast.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Exponential Power Series
 
@@ -119,7 +122,7 @@ open Finset Nat
 
 variable {A : Type*} [CommRing A]
 
-/-- Shows that $e^{aX} * e^{bX} = e^{(a + b)X}$ -/
+/-- Shows that $`e^{aX} * e^{bX} = e^{(a + b)X}` -/
 theorem exp_mul_exp_eq_exp_add [Algebra ℚ A] (a b : A) :
     rescale a (exp A) * rescale b (exp A) = rescale (a + b) (exp A) := by
   ext n
@@ -146,11 +149,11 @@ theorem exp_mul_exp_eq_exp_add [Algebra ℚ A] (a b : A) :
     apply factorial_ne_zero n
     rw [cast_eq_zero.1 h]
 
-/-- Shows that $e^{x} * e^{-x} = 1$ -/
+/-- Shows that $`e^{x} * e^{-x} = 1` -/
 theorem exp_mul_exp_neg_eq_one [Algebra ℚ A] : exp A * evalNegHom (exp A) = 1 := by
   convert! exp_mul_exp_eq_exp_add (1 : A) (-1) <;> simp
 
-/-- Shows that $(e^{X})^k = e^{kX}$. -/
+/-- Shows that $`(e^{X})^k = e^{kX}`. -/
 theorem exp_pow_eq_rescale_exp [Algebra ℚ A] (k : ℕ) : exp A ^ k = rescale (k : A) (exp A) := by
   induction k with
   | zero =>
@@ -161,7 +164,7 @@ theorem exp_pow_eq_rescale_exp [Algebra ℚ A] (k : ℕ) : exp A ^ k = rescale (
       id_apply, rescale_one] using pow_succ (exp A) k
 
 /-- Shows that
-$\sum_{k = 0}^{n - 1} (e^{X})^k = \sum_{p = 0}^{\infty} \sum_{k = 0}^{n - 1} \frac{k^p}{p!}X^p$. -/
+$`\sum_{k = 0}^{n - 1} (e^{X})^k = \sum_{p = 0}^{\infty} \sum_{k = 0}^{n - 1} \frac{k^p}{p!}X^p`. -/
 theorem exp_pow_sum [Algebra ℚ A] (n : ℕ) :
     ((Finset.range n).sum fun k => exp A ^ k) =
       PowerSeries.mk fun p => (Finset.range n).sum

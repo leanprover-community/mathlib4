@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Logic.Equiv.Defs
 
+import Mathlib.Tactic.CrossRefAttribute
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -101,6 +103,7 @@ require `Fintype`.
 Definitions should prefer `Finite` as well, unless it is important that the definitions
 are meant to be computable in the reduction or `#eval` sense.
 -/
+@[pibase topology P000078]
 class inductive Finite (α : Sort*) : Prop
   | intro {n : ℕ} : α ≃ Fin n → Finite _
 

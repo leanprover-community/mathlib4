@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.Defs
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Outer Measures
 
@@ -22,7 +25,7 @@ Note that we do not need `α` to be measurable to define an outer measure.
 
 ## References
 
-<https://en.wikipedia.org/wiki/Outer_measure>
+{url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 

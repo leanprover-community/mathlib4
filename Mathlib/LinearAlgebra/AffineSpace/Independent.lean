@@ -9,6 +9,9 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.Combination
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Affine independence
 
@@ -28,7 +31,7 @@ This file defines affinely independent families of points.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Affine_space
+* {url}`https://en.wikipedia.org/wiki/Affine_space`
 -/
 
 @[expose] public section
@@ -764,11 +767,11 @@ lemma AffineIndependent.vectorSpan_image_eq_iff [Nontrivial k] {p : ι → P}
     by_cases h₁ : s₁.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₁.image _), eq_comm, vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨h₁, Set.subsingleton_of_image ha.injective s₂ h⟩
+      exact ⟨h₁, Set.subsingleton_of_image ha.injective.injOn h⟩
     by_cases h₂ : s₂.Subsingleton
     · rw [vectorSpan_of_subsingleton _ (h₂.image _), vectorSpan_eq_bot_iff_subsingleton]
         at h
-      exact ⟨Set.subsingleton_of_image ha.injective s₁ h, h₂⟩
+      exact ⟨Set.subsingleton_of_image ha.injective.injOn h, h₂⟩
     simp only [h₁, h₂, false_and]
     have hi : (∃ i ∈ s₁, i ∉ s₂) ∨ ∃ i ∈ s₂, i ∉ s₁ := by grind
     rcases hi with ⟨i, his₁, his₂⟩ | ⟨i, his₂, his₁⟩

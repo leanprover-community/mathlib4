@@ -164,6 +164,19 @@ theorem TendstoUniformly.tendsto_at (h : TendstoUniformly F f p) (x : α) :
     Tendsto (fun n => F n x) p <| 𝓝 (f x) :=
   h.tendstoUniformlyOnFilter.tendsto_at le_top
 
+/-- The family `F i x = f x` converges to `f` uniformly along any filters. -/
+theorem TendstoUniformlyOnFilter.const_left :
+    TendstoUniformlyOnFilter (Function.const ι f) f p p' :=
+  fun _U hU ↦ .of_forall fun _ ↦ refl_mem_uniformity hU
+
+/-- The family `F i x = f x` converges to `f` uniformly on the whole space. -/
+theorem TendstoUniformly.const_left : TendstoUniformly (Function.const ι f) f p :=
+  tendstoUniformly_iff_tendstoUniformlyOnFilter.mpr .const_left
+
+/-- The family `F i x = f x` converges to `f` uniformly on any set. -/
+theorem TendstoUniformlyOn.const_left : TendstoUniformlyOn (Function.const ι f) f p s :=
+  tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr .const_left
+
 theorem TendstoUniformlyOnFilter.mono_left {p'' : Filter ι} (h : TendstoUniformlyOnFilter F f p p')
     (hp : p'' ≤ p) : TendstoUniformlyOnFilter F f p'' p' := fun u hu =>
   (h u hu).filter_mono (p'.prod_mono_left hp)
@@ -324,7 +337,7 @@ theorem tendsto_prod_top_iff {c : β} :
   exact tendsto_prod_filter_iff
 
 /-- Uniform convergence on the empty set is vacuously true -/
-theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ => by simp
+@[simp] theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ => by simp
 
 /-- Uniform convergence on a singleton is equivalent to regular convergence -/
 theorem tendstoUniformlyOn_singleton_iff_tendsto :
