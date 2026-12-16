@@ -134,12 +134,10 @@ theorem snd_eq_iff : ∀ {p : α × β} {x : β}, p.2 = x ↔ p = (p.1, x)
 
 variable {r : α → α → Prop} {s : β → β → Prop} {x y : α × β}
 
-lemma lex_iff : Prod.Lex r s x y ↔ r x.1 y.1 ∨ x.1 = y.1 ∧ s x.2 y.2 := lex_def
-
 instance Lex.decidable [DecidableEq α]
     (r : α → α → Prop) (s : β → β → Prop) [DecidableRel r] [DecidableRel s] :
     DecidableRel (Prod.Lex r s) :=
-  fun _ _ ↦ decidable_of_decidable_of_iff lex_def.symm
+  fun _ _ ↦ decidable_of_decidable_of_iff lex_iff.symm
 
 @[refl]
 theorem Lex.refl_left (r : α → α → Prop) (s : β → β → Prop) [Std.Refl r] : ∀ x, Prod.Lex r s x x
@@ -156,16 +154,16 @@ instance {r : α → α → Prop} {s : β → β → Prop} [Std.Refl s] : Std.Re
   ⟨Lex.refl_right _ _⟩
 
 instance [Std.Irrefl r] [Std.Irrefl s] : Std.Irrefl (Prod.Lex r s) :=
-  ⟨by rintro ⟨i, a⟩ (⟨_, _, h⟩ | ⟨_, h⟩) <;> exact irrefl _ h⟩
+  ⟨by rintro ⟨i, a⟩ (h | ⟨_, h⟩) <;> exact irrefl _ h⟩
 
-set_option linter.style.whitespace false in -- manual alignment is not recognised
 @[trans]
 theorem Lex.trans {r : α → α → Prop} {s : β → β → Prop} [IsTrans α r] [IsTrans β s] :
-    ∀ {x y z : α × β}, Prod.Lex r s x y → Prod.Lex r s y z → Prod.Lex r s x z
-  | (_, _), (_, _), (_, _), left  _ _ hxy₁, left  _ _ hyz₁ => left  _ _ (_root_.trans hxy₁ hyz₁)
-  | (_, _), (_, _), (_, _), left  _ _ hxy₁, right _ _      => left  _ _ hxy₁
-  | (_, _), (_, _), (_, _), right _ _,      left  _ _ hyz₁ => left  _ _ hyz₁
-  | (_, _), (_, _), (_, _), right _ hxy₂,   right _ hyz₂   => right _ (_root_.trans hxy₂ hyz₂)
+    ∀ {x y z : α × β}, Prod.Lex r s x y → Prod.Lex r s y z → Prod.Lex r s x z := by
+  rintro ⟨_, _⟩ ⟨_, _⟩ ⟨_, _⟩ (hxy₁ | ⟨hxy₁, hxy₂⟩) (hyz₁ | ⟨hyz₁, hyz₂⟩)
+  · exact Or.inl (_root_.trans hxy₁ hyz₁)
+  · exact Or.inl (hyz₁ ▸ hxy₁)
+  · exact Or.inl (hxy₁ ▸ hyz₁)
+  · exact Or.inr ⟨hxy₁.trans hyz₁, _root_.trans hxy₂ hyz₂⟩
 
 instance {r : α → α → Prop} {s : β → β → Prop} [IsTrans α r] [IsTrans β s] :
     IsTrans (α × β) (Prod.Lex r s) :=
@@ -173,12 +171,12 @@ instance {r : α → α → Prop} {s : β → β → Prop} [IsTrans α r] [IsTra
 
 instance {r : α → α → Prop} {s : β → β → Prop} [IsStrictOrder α r] [Std.Antisymm s] :
     Std.Antisymm (Prod.Lex r s) :=
-  ⟨fun x₁ x₂ h₁₂ h₂₁ ↦
-    match x₁, x₂, h₁₂, h₂₁ with
-    | (a, _), (_, _), .left  _ _ hr₁, .left  _ _ hr₂ => (irrefl a (_root_.trans hr₁ hr₂)).elim
-    | (_, _), (_, _), .left  _ _ hr₁, .right _ _     => (irrefl _ hr₁).elim
-    | (_, _), (_, _), .right _ _,     .left  _ _ hr₂ => (irrefl _ hr₂).elim
-    | (_, _), (_, _), .right _ hs₁,   .right _ hs₂   => antisymm hs₁ hs₂ ▸ rfl⟩
+  ⟨by
+    rintro ⟨a, _⟩ ⟨_, _⟩ (hr₁ | ⟨he₁, hs₁⟩) (hr₂ | ⟨he₂, hs₂⟩)
+    · exact (irrefl a (_root_.trans hr₁ hr₂)).elim
+    · exact (irrefl _ (he₂ ▸ hr₁)).elim
+    · exact (irrefl _ (he₁ ▸ hr₂)).elim
+    · exact Prod.ext he₁ (antisymm hs₁ hs₂)⟩
 
 instance total_left {r : α → α → Prop} {s : β → β → Prop} [Std.Total r] :
     Std.Total (Prod.Lex r s) :=
@@ -203,11 +201,12 @@ instance trichotomous [Std.Trichotomous r] [Std.Trichotomous s] :
 
 instance [Std.Asymm r] [Std.Asymm s] :
     Std.Asymm (Prod.Lex r s) where
-  asymm
-  | (_a₁, _a₂), (_b₁, _b₂), .left _ _ h₁, .left _ _ h₂ => Std.Asymm.asymm _ _ h₂ h₁
-  | (_a₁, _a₂), (_, _b₂), .left _ _ h₁, .right _ _ => Std.Asymm.asymm _ _ h₁ h₁
-  | (_a₁, _a₂), (_, _b₂), .right _ _, .left _ _ h₂ => Std.Asymm.asymm _ _ h₂ h₂
-  | (_a₁, _a₂), (_, _b₂), .right _ h₁, .right _ h₂ => Std.Asymm.asymm _ _ h₁ h₂
+  asymm := by
+    rintro ⟨_, _⟩ ⟨_, _⟩ (h₁ | ⟨he₁, h₁⟩) (h₂ | ⟨he₂, h₂⟩)
+    · exact Std.Asymm.asymm _ _ h₂ h₁
+    · exact Std.Asymm.asymm _ _ (he₂ ▸ h₁) (he₂ ▸ h₁)
+    · exact Std.Asymm.asymm _ _ (he₁ ▸ h₂) (he₁ ▸ h₂)
+    · exact Std.Asymm.asymm _ _ h₁ h₂
 
 end Prod
 

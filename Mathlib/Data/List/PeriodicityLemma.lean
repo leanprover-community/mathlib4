@@ -177,7 +177,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
     (per_q : HasPeriod w q) (per_plus : HasPeriod w (k + q)) :
     HasPeriod (drop q w) k := by
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
-  grind
+  grind only [= getElem?_drop, = length_drop]
 
 /-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
@@ -226,7 +226,5 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
       · exact (gcd_stable ▸ IH).take_append (p.gcd q) q (drop q w)
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
-  decreasing_by
-    all_goals grind
 
 end List

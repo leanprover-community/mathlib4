@@ -55,13 +55,13 @@ instance instLT (α β : Type*) [LT α] [LT β] : LT (α ×ₗ β) where lt := P
 
 theorem toLex_le_toLex [LT α] [LE β] {x y : α × β} :
     toLex x ≤ toLex y ↔ x.1 < y.1 ∨ x.1 = y.1 ∧ x.2 ≤ y.2 :=
-  Prod.lex_def
+  Prod.lex_iff
 
 to_dual_for toLex_le_toLex := by rw [eq_comm, toLex_le_toLex]
 
 theorem toLex_lt_toLex [LT α] [LT β] {x y : α × β} :
     toLex x < toLex y ↔ x.1 < y.1 ∨ x.1 = y.1 ∧ x.2 < y.2 :=
-  Prod.lex_def
+  Prod.lex_iff
 
 to_dual_for toLex_lt_toLex := by rw [eq_comm, toLex_lt_toLex]
 
@@ -205,11 +205,12 @@ instance boundedOrder [PartialOrder α] [Preorder β] [BoundedOrder α] [Bounded
 instance [Preorder α] [Preorder β] [DenselyOrdered α] [DenselyOrdered β] :
     DenselyOrdered (α ×ₗ β) where
   dense := by
-    rintro _ _ (@⟨a₁, b₁, a₂, b₂, h⟩ | @⟨a, b₁, b₂, h⟩)
+    rintro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩ (h | ⟨he, h⟩)
     · obtain ⟨c, h₁, h₂⟩ := exists_between h
       exact ⟨(c, b₁), left _ _ h₁, left _ _ h₂⟩
-    · obtain ⟨c, h₁, h₂⟩ := exists_between h
-      exact ⟨(a, c), right _ h₁, right _ h₂⟩
+    · subst he
+      obtain ⟨c, h₁, h₂⟩ := exists_between h
+      exact ⟨(_, c), right _ h₁, right _ h₂⟩
 
 instance [Preorder α] [Preorder β] [NoMinOrder β] [DenselyOrdered β] :
     DenselyOrdered (α ×ₗ β) where
