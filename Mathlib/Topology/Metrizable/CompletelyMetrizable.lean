@@ -158,6 +158,7 @@ end IsCompletelyPseudoMetrizableSpace
 compatible with the topology which makes the space complete.
 To endow such a space with a compatible distance, use
 `letI := upgradeIsCompletelyMetrizable X`. -/
+@[pibase topology P000055]
 class IsCompletelyMetrizableSpace (X : Type*) [t : TopologicalSpace X] : Prop where
   complete : ∃ m : MetricSpace X, m.toUniformSpace.toTopologicalSpace = t ∧
     @CompleteSpace X m.toUniformSpace
