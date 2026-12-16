@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.IsLimit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of limits and colimits
 
@@ -229,14 +232,16 @@ theorem limit.lift_π {F : J ⥤ C} [HasLimit F] (c : Cone F) (j : J) :
     limit.lift F c ≫ limit.π F j = c.π.app j :=
   IsLimit.fac _ c j
 
-/-- Functoriality of limits.
+/--
+Functoriality of limits.
 
 Usually this morphism should be accessed through `lim.map`,
 but may be needed separately when you have specified limits for the source and target functors,
 but not necessarily for all functors of shape `J`.
 -/
 @[to_dual
-/-- Functoriality of colimits.
+/--
+Functoriality of colimits.
 
 Usually this morphism should be accessed through `colim.map`,
 but may be needed separately when you have specified colimits for the source and target functors,

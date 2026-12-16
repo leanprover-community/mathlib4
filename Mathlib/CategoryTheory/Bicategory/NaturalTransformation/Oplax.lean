@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Oplax
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transformations between oplax functors
 
@@ -49,7 +52,7 @@ We also provide API for going between oplax transformations and strong transform
 
 ## References
 
-* [Niles Johnson, Donald Yau, *2-Dimensional Categories*](https://arxiv.org/abs/2002.06055)
+* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055)
 -/
 
 @[expose] public section
@@ -341,9 +344,11 @@ attribute [nolint docBlame] CategoryTheory.Oplax.StrongTrans.app
 attribute [reassoc (attr := simp)] StrongTrans.naturality_naturality
   StrongTrans.naturality_id StrongTrans.naturality_comp
 
-/-- A structure on an oplax transformation that promotes it to a strong transformation.
+/--
+A structure on an oplax transformation that promotes it to a strong transformation.
 
-See `StrongTrans.mkOfOplax`. -/
+See `StrongTrans.mkOfOplax`.
+-/
 structure OplaxTrans.StrongCore {F G : B ⥤ᵒᵖᴸ C} (η : F ⟶ G) where
   /-- The underlying 2-isomorphisms of the naturality constraint. -/
   naturality {a b : B} (f : a ⟶ b) : F.map f ≫ η.app b ≅ η.app a ≫ G.map f

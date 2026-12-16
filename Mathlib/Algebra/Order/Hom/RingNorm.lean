@@ -9,6 +9,9 @@ public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
 public import Mathlib.Algebra.Order.Ring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic order homomorphism classes
 
@@ -70,10 +73,12 @@ class MulRingSeminormClass (F : Type*) (α β : outParam Type*)
 attribute [instance 50]
   MulRingSeminormClass.toMonoidHomClass MulRingSeminormClass.toMonoidWithZeroHomClass
 
-/-- `MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
+/--
+`MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
 ring `α`.
 
-You should extend this class when you extend `MulRingNorm`. -/
+You should extend this class when you extend `MulRingNorm`.
+-/
 class MulRingNormClass (F : Type*) (α β : outParam Type*)
     [NonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends MulRingSeminormClass F α β, AddGroupNormClass F α β

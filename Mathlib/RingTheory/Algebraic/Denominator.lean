@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Algebraic.Integral
 
 import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Denominators of elements of an algebra
 

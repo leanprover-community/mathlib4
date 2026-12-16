@@ -11,6 +11,9 @@ public import Mathlib.Topology.LocallyConstant.Basic
 
 import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discrete quotients of a topological space.
 

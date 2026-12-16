@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.LowerUpperTopology
 
 import Mathlib.Basic.Logic.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Upper and lower sets topologies
 
@@ -23,12 +26,12 @@ topology does not coincide with the lower topology.
 
 ## Main statements
 
-- `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
-- `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
-- `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
-- `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
+* `Topology.IsUpperSet.toAlexandrovDiscrete`: The upper set topology is Alexandrov-discrete.
+* `Topology.IsUpperSet.isClosed_iff_isLower` - a set is closed if and only if it is a Lower set
+* `Topology.IsUpperSet.closure_eq_lowerClosure` - topological closure coincides with lower closure
+* `Topology.IsUpperSet.monotone_iff_continuous` - the continuous functions are the monotone
   functions
-- `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
+* `IsUpperSet.monotone_to_upperTopology_continuous`: A monotone map from a preorder with the upper
   set topology to a preorder with the upper topology is continuous.
 
 We provide the upper set topology in three ways (and similarly for the lower set topology):
@@ -58,9 +61,11 @@ variable {α β γ : Type*}
 
 namespace Topology
 
-/-- Topology whose open sets are upper sets.
+/--
+Topology whose open sets are upper sets.
 
-Note: In general the upper set topology does not coincide with the upper topology. -/
+Note: In general the upper set topology does not coincide with the upper topology.
+-/
 @[instance_reducible]
 def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsUpperSet
@@ -68,9 +73,11 @@ def upperSet (α : Type*) [Preorder α] : TopologicalSpace α where
   isOpen_inter _ _ := IsUpperSet.inter
   isOpen_sUnion _ := isUpperSet_sUnion
 
-/-- Topology whose open sets are lower sets.
+/--
+Topology whose open sets are lower sets.
 
-Note: In general the lower set topology does not coincide with the lower topology. -/
+Note: In general the lower set topology does not coincide with the lower topology.
+-/
 @[instance_reducible]
 def lowerSet (α : Type*) [Preorder α] : TopologicalSpace α where
   IsOpen := IsLowerSet
@@ -258,7 +265,7 @@ lemma closure_eq_lowerClosure {s : Set α} : closure s = lowerClosure s := by
 
 /--
 The closure of a singleton `{a}` in the upper set topology is the right-closed left-infinite
-interval $(-∞,a]$.
+interval `(-∞,a]`.
 -/
 @[simp] lemma closure_singleton {a : α} : closure {a} = Iic a := by
   rw [closure_eq_lowerClosure, lowerClosure_singleton]
@@ -354,7 +361,7 @@ lemma closure_eq_upperClosure {s : Set α} : closure s = upperClosure s :=
 
 /--
 The closure of a singleton `{a}` in the lower set topology is the right-closed left-infinite
-interval $(-∞,a]$.
+interval `(-∞,a]`.
 -/
 @[simp] lemma closure_singleton {a : α} : closure {a} = Ici a := by
   rw [closure_eq_upperClosure, upperClosure_singleton]

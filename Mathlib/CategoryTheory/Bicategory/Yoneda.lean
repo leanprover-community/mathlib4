@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.Opposites
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # 2-Yoneda embedding
 
@@ -101,10 +104,12 @@ def postcomp₂ {a b : B} (f : a ⟶ b) : yoneda₀ a ⟶ yoneda₀ b where
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- Postcomposing of `1`-morphisms seen as a functor from `a ⟶ b` to the hom-category of the
+/--
+Postcomposing of `1`-morphisms seen as a functor from `a ⟶ b` to the hom-category of the
 corresponding pseudofunctors.
 
-This is an implementation detail, and `Bicategory.yoneda.map` should be preferred. -/
+This is an implementation detail, and `Bicategory.yoneda.map` should be preferred.
+-/
 @[simps!]
 def postcomposing₂ (a b : B) : (a ⟶ b) ⥤ (yoneda₀ a ⟶ yoneda₀ b) where
   obj := postcomp₂
