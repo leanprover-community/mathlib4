@@ -263,7 +263,7 @@ theorem _root_.finrank_vectorSpan_pair_eq_one_iff {x y : A} :
   · rw [vectorSpan_pair, finrank_span_singleton]
     simpa
 
-@[simp] alias ⟨_, finrank_vectorSpan_pair⟩ := finrank_vectorSpan_pair_eq_one_iff
+@[simp] alias ⟨_, _root_.finrank_vectorSpan_pair⟩ := finrank_vectorSpan_pair_eq_one_iff
 
 @[simp]
 theorem dim_affineSpan_eq_one_iff {x y : A} : line[R, x, y].dim = 1 ↔ x ≠ y := by
