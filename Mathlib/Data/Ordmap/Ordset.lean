@@ -469,10 +469,10 @@ theorem Valid'.merge_aux {l r o₁ o₂} (hl : Valid' o₁ l o₂) (hr : Valid' 
     (sep : l.All fun x => r.All fun y => x < y) :
     Valid' o₁ (@merge α l r) o₂ ∧ size (merge l r) = size l + size r := by
   induction l generalizing o₁ o₂ r with
-  | nil => exact ⟨hr, (zero_add _).symm⟩
+  | nil => exact ⟨by simpa using hr, by simp⟩
   | node ls ll lx lr _ IHlr => ?_
   induction r generalizing o₁ o₂ with
-  | nil => exact ⟨hl, rfl⟩
+  | nil => exact ⟨by simpa using hl, by simp⟩
   | node rs rl rx rr IHrl _ => ?_
   rw [merge_node]; split_ifs with h h_1
   · obtain ⟨v, e⟩ := IHrl (hl.of_lt hr.ord.1.to_nil <| sep.imp fun x h => h.2.1) hr.left

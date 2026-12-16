@@ -512,19 +512,19 @@ theorem findMax'_all {P : α → Prop} : ∀ (x : α) (t), P x → All P t → P
 /-! ### `merge` -/
 
 @[simp]
-theorem merge_nil_left (t : Ordnode α) : merge t nil = t := by cases t <;> rfl
+theorem merge_nil_left (t : Ordnode α) : merge t nil = t := by cases t <;> simp [merge]
 
 @[simp]
-theorem merge_nil_right (t : Ordnode α) : merge nil t = t :=
-  rfl
+theorem merge_nil_right (t : Ordnode α) : merge nil t = t := by
+  simp [merge]
 
 @[simp]
 theorem merge_node {ls ll lx lr rs rl rx rr} :
     merge (@node α ls ll lx lr) (node rs rl rx rr) =
       if delta * ls < rs then balanceL (merge (node ls ll lx lr) rl) rx rr
       else if delta * rs < ls then balanceR ll lx (merge lr (node rs rl rx rr))
-      else glue (node ls ll lx lr) (node rs rl rx rr) :=
-  rfl
+      else glue (node ls ll lx lr) (node rs rl rx rr) := by
+  rw [merge]
 
 /-! ### `insert` -/
 
