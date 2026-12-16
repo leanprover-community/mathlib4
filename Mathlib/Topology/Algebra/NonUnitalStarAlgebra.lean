@@ -53,6 +53,11 @@ def topologicalClosure (s : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgeb
     star_mem' := fun h ↦ map_mem_closure continuous_star h fun _ ↦ star_mem
     carrier := _root_.closure (s : Set A) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalStarSubalgebra R A) :
+    (s.topologicalClosure : Set A) = _root_.closure (s : Set A) :=
+  rfl
+
 theorem le_topologicalClosure (s : NonUnitalStarSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
@@ -109,6 +114,17 @@ lemma topologicalClosure_adjoin_le_centralizer_centralizer (R : Type*) {A : Type
     [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] [T2Space A] (s : Set A) :
     (adjoin R s).topologicalClosure ≤ centralizer R (centralizer R s) :=
   topologicalClosure_minimal _ (adjoin_le_centralizer_centralizer R s) (Set.isClosed_centralizer _)
+
+/-- A non-unital star subalgebra of a non-unital topological star algebra is dense if and only if
+its topological closure is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top {R A : Type*} [CommSemiring R] [StarRing R]
+    [TopologicalSpace A] [NonUnitalSemiring A] [StarRing A] [Module R A]
+    [IsSemitopologicalSemiring A] [ContinuousStar A] [ContinuousConstSMul R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
+    {s : NonUnitalStarSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 end Semiring
 

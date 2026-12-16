@@ -172,6 +172,30 @@ theorem Interval.mem_Icc_of_mem_Ioo [Preorder α] {a b x : α} {I J : Interval �
     x ∈ Interval.Icc I.lb J.ub :=
   Interval.mem_Icc_of_le ha hx.1.le hx.2.le hb
 
+theorem Interval.lb_le_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : x ≤ f a) : I.lb ≤ a :=
+  (WithBot.map_le_map_iff f f.le_iff_le).mp <| hI.1.trans <| WithBot.coe_le_coe.mpr hx
+
+theorem Interval.lb_lt_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : x < f a) : I.lb < a := by
+  have : I.lb.map f < f a := hI.left.trans_lt <| WithBot.coe_lt_coe.mpr hx
+  rcases h : I.lb with _ | ⟨lb⟩
+  · exact WithBot.bot_lt_coe a
+  · rw [h] at this
+    exact WithBot.coe_lt_coe.mpr <| OrderEmbedding.lt_iff_lt f |>.mp <| WithBot.coe_lt_coe.mp this
+
+theorem Interval.le_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : f a ≤ x) : a ≤ I.ub :=
+  (WithTop.map_le_map_iff f f.le_iff_le).mp <| (WithTop.coe_le_coe.mpr hx).trans hI.2
+
+theorem Interval.lt_ub_of_mem_map [Preorder α] [Preorder β] (f : α ↪o β) {x : β} {a : α}
+    {I : Interval α} (hI : x ∈ I.map f) (hx : f a < x) : a < I.ub := by
+  have : f a < I.ub.map f := hI.right.trans_lt' <| WithTop.coe_lt_coe.mpr hx
+  rcases h : I.ub with _ | ⟨ub⟩
+  · exact WithTop.coe_lt_top a
+  · rw [h] at this
+    exact WithTop.coe_lt_coe.mpr <| OrderEmbedding.lt_iff_lt f |>.mp <| WithTop.coe_lt_coe.mp this
+
 /-- The intersection of two intervals. -/
 def Interval.inter [LinearOrder α] (I J : Interval α) : Interval α :=
   ⟨max I.lb J.lb, min I.ub J.ub⟩
@@ -221,6 +245,51 @@ theorem Interval.hull_mem_left [LinearOrder α] [LinearOrder β] (f : α ↪o β
 theorem Interval.hull_mem_right [LinearOrder α] [LinearOrder β] (f : α ↪o β)
     {x : β} {I J : Interval α} (hx : x ∈ J.map f) : x ∈ (I.hull J).map f := by
   simpa using Interval.mem_hull_right hx
+
+section Merge
+
+theorem Interval.mem_map_getD_merge_left [LinearOrder α] [LinearOrder β] (f : α ↪o β)
+    {x : β} {I J : Option (Interval α)}
+    (hI : I.isSome) (hx : x ∈ (I.getD (.univ α)).map f) :
+    x ∈ ((I.merge Interval.hull J).getD (.univ α)).map f := by
+  rcases I with _ | ⟨I⟩ <;> rcases J with _ | ⟨J⟩ <;> grind [Interval.hull_mem_left f]
+
+theorem Interval.mem_map_getD_merge_right [LinearOrder α] [LinearOrder β] (f : α ↪o β)
+    {x : β} {I J : Option (Interval α)}
+    (hJ : J.isSome) (hx : x ∈ (J.getD (.univ α)).map f) :
+    x ∈ ((I.merge Interval.hull J).getD (.univ α)).map f := by
+  rcases I with _ | ⟨I⟩ <;> rcases J with _ | ⟨J⟩ <;> grind [Interval.hull_mem_right f]
+
+/-- Combines an enclosure `A` of a function's value at `0` with an enclosure `B` of its values at
+the nonzero points of `I`, using each only when `I` contains such points. -/
+def Interval.splitZero [LinearOrder α] [Zero α] (I A B : Interval α) : Interval α :=
+  letI zero := if I.lb ≤ 0 ∧ 0 ≤ I.ub then some A else none
+  letI nonzero := if I.lb < 0 ∨ 0 < I.ub then some B else none
+  (zero.merge Interval.hull nonzero).getD (.univ α)
+
+/-- If `0 ∈ I`, then `I.splitZero A B` contains `A`. -/
+theorem Interval.mem_map_splitZero_left [LinearOrder α] [Zero α] [LinearOrder β] [Zero β]
+    (f : α ↪o β) (map_zero : f 0 = 0) {z : β} {I A B : Interval α} (h₀ : 0 ∈ I.map f)
+    (hz : z ∈ A.map f) : z ∈ (I.splitZero A B).map f := by
+  have hIlb : I.lb ≤ 0 := Interval.lb_le_of_mem_map f h₀ map_zero.ge
+  have hIub : 0 ≤ I.ub := Interval.le_ub_of_mem_map f h₀ map_zero.le
+  apply Interval.mem_map_getD_merge_left f (by simp [hIlb, hIub])
+  simp only [hIlb, hIub, and_self, ↓reduceIte, Option.getD_some]
+  exact hz
+
+/-- If `I` contains a nonzero point, then `I.splitZero A B` contains `B`. -/
+theorem Interval.mem_map_splitZero_right [LinearOrder α] [Zero α] [LinearOrder β] [Zero β]
+    (f : α ↪o β) (map_zero : f 0 = 0) {x z : β} {I A B : Interval α} (hx : x ∈ I.map f)
+    (hx₀ : x ≠ 0) (hz : z ∈ B.map f) : z ∈ (I.splitZero A B).map f := by
+  have hI : I.lb < 0 ∨ 0 < I.ub := by
+    rcases lt_or_gt_of_ne hx₀ with hx₀ | hx₀
+    · exact Or.inl <| Interval.lb_lt_of_mem_map f hx (map_zero ▸ hx₀)
+    · exact Or.inr <| Interval.lt_ub_of_mem_map f hx (map_zero ▸ hx₀)
+  apply Interval.mem_map_getD_merge_right f (by simp [hI])
+  simp only [hI, ↓reduceIte, Option.getD_some]
+  exact hz
+
+end Merge
 
 /-- Add two intervals. -/
 def Interval.add [Add α] (I J : Interval α) : Interval α where
