@@ -156,8 +156,8 @@ instance hasForgetToLat : HasForget₂ DistLat Lat where
 -/
 @[simps]
 def Iso.mk {α β : DistLat.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toLatticeHom
+  inv := ofHom e.symm.toLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.SuccPred.Relation
 public import Mathlib.Topology.Order.OrderClosed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connected subsets of topological spaces
 
@@ -30,9 +33,9 @@ In informal mathematics, connected spaces are assumed to be nonempty.
 We formalise the predicate without that assumption as `IsPreconnected`.
 In other words, the only difference is whether the empty space counts as connected.
 There are good reasons to consider the empty space to be “too simple to be simple”
-See also https://ncatlab.org/nlab/show/too+simple+to+be+simple,
+See also {url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple`,
 and in particular
-https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions.
+{url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions`.
 -/
 
 @[expose] public section
@@ -691,6 +694,7 @@ theorem Continuous.preimage_connectedComponent [TopologicalSpace β] {f : α →
     hf.continuousOn.preimage_connectedComponentIn (F := univ) y
 
 /-- A preconnected space is one where there is no non-trivial open partition. -/
+@[pibase topology P000036]
 class PreconnectedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a preconnected space is a preconnected set. -/
   isPreconnected_univ : IsPreconnected (univ : Set α)

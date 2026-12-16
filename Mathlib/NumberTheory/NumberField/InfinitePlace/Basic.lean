@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.NumberField.Norm
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.Topology.Instances.Complex
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite places of a number field
 
@@ -321,10 +324,6 @@ open scoped Classical in
 protected noncomputable instance fintype [NumberField K] :
     Fintype (InfinitePlace K) := Set.fintypeRange _
 
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias NumberField.InfinitePlace.fintype := InfinitePlace.fintype
-
 open scoped Classical in
 @[to_additive]
 theorem prod_eq_prod_mul_prod {α : Type*} [CommMonoid α] [NumberField K] (f : InfinitePlace K → α) :
@@ -613,7 +612,7 @@ theorem isNontrivial : v.val.IsNontrivial := by
 variable {v} (K)
 
 /--
-*Weak approximation for infinite places*
+_Weak approximation for infinite places_
 The number field `K` is dense when embedded diagonally in the product
 `(v : InfinitePlace K) → WithAbs v.1`, in which `WithAbs v.1` represents `K` equipped with the
 topology coming from the infinite place `v`.

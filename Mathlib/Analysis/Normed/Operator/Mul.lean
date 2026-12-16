@@ -123,7 +123,7 @@ lemma opNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖ = ‖x‖ :=
 
 @[simp]
 lemma opNNNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| opNorm_mul_apply 𝕜 R x
+  Nonneg.ext <| opNorm_mul_apply 𝕜 R x
 
 /-- Multiplication in a normed algebra as a linear isometry to the space of
 continuous linear maps. -/
@@ -166,12 +166,6 @@ lemma toSpanSingletonLIE_apply (x : E) : toSpanSingletonLIE 𝕜 E x = toSpanSin
 
 @[simp] lemma toContinuousLinearEquiv_toSpanSingletonLIE :
     (toSpanSingletonLIE 𝕜 E).toContinuousLinearEquiv = toSpanSingletonCLE := rfl
-
-@[deprecated "Use the reverse of `toSpanSingletonLE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_selfₗ := toSpanSingletonLE
-
-@[deprecated "Use the reverse of `toSpanSingletonLIE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_self := toSpanSingletonLIE
 
 end RingEquiv
 
@@ -246,7 +240,7 @@ theorem opNorm_mul : ‖mul 𝕜 R‖ = 1 :=
 
 @[simp]
 theorem opNNNorm_mul : ‖mul 𝕜 R‖₊ = 1 :=
-  Subtype.ext <| opNorm_mul 𝕜 R
+  Nonneg.ext <| opNorm_mul 𝕜 R
 
 @[simp]
 theorem opENorm_mul : ‖mul 𝕜 R‖ₑ = 1 := by

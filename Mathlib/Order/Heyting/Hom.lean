@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Hom.BoundedLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Heyting algebra morphisms
 
@@ -62,9 +65,11 @@ structure BiheytingHom (α β : Type*) [BiheytingAlgebra α] [BiheytingAlgebra �
   /-- The proposition that a bi-Heyting homomorphism preserves the difference operation. -/
   protected map_sdiff' : ∀ a b, toFun (a \ b) = toFun a \ toFun b
 
-/-- `HeytingHomClass F α β` states that `F` is a type of Heyting homomorphisms.
+/--
+`HeytingHomClass F α β` states that `F` is a type of Heyting homomorphisms.
 
-You should extend this class when you extend `HeytingHom`. -/
+You should extend this class when you extend `HeytingHom`.
+-/
 class HeytingHomClass (F α β : Type*) [HeytingAlgebra α] [HeytingAlgebra β] [FunLike F α β] : Prop
     extends LatticeHomClass F α β, BotHomClass F α β where
   /-- The proposition that a Heyting homomorphism preserves the Heyting implication. -/
@@ -73,13 +78,14 @@ class HeytingHomClass (F α β : Type*) [HeytingAlgebra α] [HeytingAlgebra β] 
 export HeytingHomClass (map_himp)
 
 /-- Turn a bundled morphism with a `HeytingHomClass` instance into a `HeytingHom`. -/
-def HeytingHom.ofClass [HeytingAlgebra α] [HeytingAlgebra β] [FunLike F α β] [HeytingHomClass F α β]
-    (f : F) : HeytingHom α β :=
-  { (f : LatticeHom α β), (f : BotHom α β) with map_himp' := map_himp f }
+protected def HeytingHom.ofClass [HeytingAlgebra α] [HeytingAlgebra β] [FunLike F α β]
+    [HeytingHomClass F α β] (f : F) : HeytingHom α β :=
+  { LatticeHom.ofClass f, BotHom.ofClass f with map_himp' := map_himp f }
 
 /-- `CoheytingHomClass F α β` states that `F` is a type of co-Heyting homomorphisms.
 
-You should extend this class when you extend `CoheytingHom`. -/
+You should extend this class when you extend `CoheytingHom`.
+-/
 class CoheytingHomClass (F α β : Type*) [CoheytingAlgebra α] [CoheytingAlgebra β] [FunLike F α β] :
     Prop
   extends LatticeHomClass F α β, TopHomClass F α β where
@@ -89,13 +95,14 @@ class CoheytingHomClass (F α β : Type*) [CoheytingAlgebra α] [CoheytingAlgebr
 export CoheytingHomClass (map_sdiff)
 
 /-- Turn a bundled morphism with a `CoheytingHomClass` instance into a `CoheytingHom`. -/
-def CoheytingHom.ofClass [CoheytingAlgebra α] [CoheytingAlgebra β] [FunLike F α β]
+protected def CoheytingHom.ofClass [CoheytingAlgebra α] [CoheytingAlgebra β] [FunLike F α β]
     [CoheytingHomClass F α β] (f : F) : CoheytingHom α β :=
-  { (f : LatticeHom α β), (f : TopHom α β) with map_sdiff' := map_sdiff f }
+  { LatticeHom.ofClass f, TopHom.ofClass f with map_sdiff' := map_sdiff f }
 
 /-- `BiheytingHomClass F α β` states that `F` is a type of bi-Heyting homomorphisms.
 
-You should extend this class when you extend `BiheytingHom`. -/
+You should extend this class when you extend `BiheytingHom`.
+-/
 class BiheytingHomClass (F α β : Type*) [BiheytingAlgebra α] [BiheytingAlgebra β] [FunLike F α β] :
     Prop
   extends LatticeHomClass F α β where
@@ -105,9 +112,9 @@ class BiheytingHomClass (F α β : Type*) [BiheytingAlgebra α] [BiheytingAlgebr
   map_sdiff (f : F) : ∀ a b, f (a \ b) = f a \ f b
 
 /-- Turn a bundled morphism with a `BiheytingHomClass` instance into a `BiheytingHom`. -/
-def BiheytingHom.ofClass [BiheytingAlgebra α] [BiheytingAlgebra β] [FunLike F α β]
+protected def BiheytingHom.ofClass [BiheytingAlgebra α] [BiheytingAlgebra β] [FunLike F α β]
     [BiheytingHomClass F α β] (f : F) : BiheytingHom α β :=
-  { (f : LatticeHom α β) with
+  { LatticeHom.ofClass f with
     map_himp' := BiheytingHomClass.map_himp f
     map_sdiff' := BiheytingHomClass.map_sdiff f }
 
@@ -117,7 +124,8 @@ section Hom
 
 variable [FunLike F α β]
 
-/-! This section passes in some instances implicitly. See note [implicit instance arguments] -/
+/-! This section passes in some instances implicitly.
+See {library_note}`implicit instance arguments` -/
 
 -- See note [lower instance priority]
 instance (priority := 100) HeytingHomClass.toBoundedLatticeHomClass [HeytingAlgebra α]
@@ -238,7 +246,7 @@ instance instHeytingHomClass : HeytingHomClass (HeytingHom α β) α β where
   map_himp := HeytingHom.map_himp'
 
 @[simp]
-protected theorem coe_ofClass [HeytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [HeytingHomClass F α β] (f : F) : ⇑(HeytingHom.ofClass f) = f := rfl
 
 theorem toFun_eq_coe {f : HeytingHom α β} : f.toFun = ⇑f :=
   rfl
@@ -329,6 +337,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => HeytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Heyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : HeytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : HeytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end HeytingHom
 
 namespace CoheytingHom
@@ -347,7 +361,8 @@ instance : CoheytingHomClass (CoheytingHom α β) α β where
   map_sdiff := CoheytingHom.map_sdiff'
 
 @[simp]
-protected theorem coe_ofClass [CoheytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [CoheytingHomClass F α β] (f : F) : ⇑(CoheytingHom.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe {f : CoheytingHom α β} : f.toFun = (f : α → β) :=
   rfl
@@ -438,6 +453,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => CoheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Coheyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : CoheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : CoheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end CoheytingHom
 
 namespace BiheytingHom
@@ -456,7 +477,8 @@ instance : BiheytingHomClass (BiheytingHom α β) α β where
   map_sdiff f := f.map_sdiff'
 
 @[simp]
-protected theorem coe_ofClass [BiheytingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected theorem coe_ofClass [BiheytingHomClass F α β] (f : F) : ⇑(BiheytingHom.ofClass f) = f :=
+  rfl
 
 theorem toFun_eq_coe {f : BiheytingHom α β} : f.toFun = (f : α → β) :=
   rfl
@@ -545,6 +567,12 @@ theorem cancel_right (hf : Surjective f) : g₁.comp f = g₂.comp f ↔ g₁ = 
 theorem cancel_left (hg : Injective g) : g.comp f₁ = g.comp f₂ ↔ f₁ = f₂ :=
   ⟨fun h => BiheytingHom.ext fun a => hg <| by rw [← comp_apply, h, comp_apply], congr_arg _⟩
 
+/-- Reinterpret a Biheyting algebra homomorphism as a bounded lattice homomorphism. -/
+def toBoundedLatticeHom (f : BiheytingHom α β) : BoundedLatticeHom α β := .ofClass f
+
+@[simp]
+lemma coe_toBoundedLatticeHom (f : BiheytingHom α β) : ⇑f.toBoundedLatticeHom = f := rfl
+
 end BiheytingHom
 
 namespace OrderIso
@@ -556,7 +584,7 @@ def toHeytingHom [HeytingAlgebra α] [HeytingAlgebra β] (f : α ≃o β) : Heyt
 lemma coe_toHeytingHom [HeytingAlgebra α] [HeytingAlgebra β] (f : α ≃o β) :
     ⇑f.toHeytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret an order isomorphism as a Coheyting homomorphism. -/
 def toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) : CoheytingHom α β :=
   .ofClass f
 
@@ -564,7 +592,7 @@ def toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) 
 lemma coe_toCoheytingHom [CoheytingAlgebra α] [CoheytingAlgebra β] (f : α ≃o β) :
     ⇑f.toCoheytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret an order isomorphism as a Biheyting homomorphism. -/
 def toBiheytingHom [BiheytingAlgebra α] [BiheytingAlgebra β] (f : α ≃o β) : BiheytingHom α β :=
   .ofClass f
 
@@ -576,7 +604,7 @@ end OrderIso
 
 namespace BoundedLatticeHom
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Heyting homomorphism. -/
 def toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     HeytingHom α β := .ofClass f
 
@@ -584,7 +612,7 @@ def toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom 
 lemma coe_toHeytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     ⇑f.toHeytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Coheyting homomorphism. -/
 def toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     CoheytingHom α β := .ofClass f
 
@@ -592,7 +620,7 @@ def toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHo
 lemma coe_toCoheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     ⇑f.toCoheytingHom = f := rfl
 
-/-- Reinterpret an order isomorphism as a Heyting homomorphism. -/
+/-- Reinterpret a bounded lattice homomorphism as a Biheyting homomorphism. -/
 def toBiheytingHom [BooleanAlgebra α] [BooleanAlgebra β] (f : BoundedLatticeHom α β) :
     BiheytingHom α β := .ofClass f
 

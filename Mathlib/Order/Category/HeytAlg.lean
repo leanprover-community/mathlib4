@@ -151,7 +151,7 @@ instance : Inhabited HeytAlg :=
 @[simps]
 instance hasForgetToLat : HasForget₂ HeytAlg BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom
+  forget₂.map f := BddDistLat.ofHom f.hom.toBoundedLatticeHom
 
 /-- Constructs an isomorphism of Heyting algebras from an order isomorphism between them. -/
 @[simps]

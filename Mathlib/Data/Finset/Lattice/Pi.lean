@@ -58,6 +58,6 @@ theorem inf_sup {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (
 theorem sup_inf {κ : ι → Type*} (s : Finset ι) (t : ∀ i, Finset (κ i)) (f : ∀ i, κ i → α) :
     (s.sup fun i => (t i).inf (f i)) =
       (s.pi t).inf fun g => s.attach.sup fun i => f _ <| g _ i.property :=
-  @inf_sup αᵒᵈ _ _ _ _ _ _ _ _
+  @inf_sup αᵒᵈ ..
 
 end Finset

@@ -50,7 +50,7 @@ theorem isTotallyDisconnected_singleton {x} : IsTotallyDisconnected ({x} : Set �
   subsingleton_singleton.anti ht
 
 /-- A space is totally disconnected if all of its connected components are singletons. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000047]
 class TotallyDisconnectedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally disconnected space is totally disconnected. -/
   isTotallyDisconnected_univ : IsTotallyDisconnected (univ : Set α)
@@ -217,7 +217,8 @@ alias IsTotallySeparated.isTotallyDisconnected := isTotallyDisconnected_of_isTot
 
 /-- A space is totally separated if any two points can be separated by two disjoint open sets
 covering the whole space. -/
-@[mk_iff] class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
+@[mk_iff, pibase topology P000048]
+class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally separated space is totally separated. -/
   isTotallySeparated_univ : IsTotallySeparated (univ : Set α)
 
