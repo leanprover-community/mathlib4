@@ -9,6 +9,9 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orthogonal projections in finite-dimensional spaces
 
@@ -306,7 +309,7 @@ projection provides a means to decompose the space into its submodules.
 
 The projection function is `decompose V x i = (V i).orthogonalProjection x`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev OrthogonalFamily.decomposition
     [DecidableEq ι] [Fintype ι] {V : ι → Submodule 𝕜 E}
     [∀ i, CompleteSpace (V i)] (hV : OrthogonalFamily 𝕜 (fun i => V i) fun i => (V i).subtypeₗᵢ)

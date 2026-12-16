@@ -13,6 +13,9 @@ public import Mathlib.Topology.ContinuousOn
 
 import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Flows and invariant sets
 
@@ -40,7 +43,7 @@ open Set Function
 variable {τ α : Type*}
 
 /-!
-### Invariant sets
+## Invariant sets
 -/
 section Invariant
 
@@ -75,7 +78,7 @@ theorem isForwardInvariant_iff_isInvariant [Preorder τ] [Zero τ] [IsBotZeroCla
 end Invariant
 
 /-!
-### Flows
+## Flows
 -/
 
 variable (τ α) in
