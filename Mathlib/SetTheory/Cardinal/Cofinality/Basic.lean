@@ -188,14 +188,10 @@ theorem OrderIso.cof_congr (f : α ≃o γ) : Order.cof α = Order.cof γ := by
 
 end Congr
 
-theorem OrderEmbedding.cof_Iio [Preorder α] [Preorder γ] (f : α ↪o γ) (hf : IsLowerSet (range f))
-    (x : α) : Order.cof (Iio (f x)) = Order.cof (Iio x) := by
-  rw [← f.image_Iio hf]
+theorem InitialSeg.cof_Iio [PartialOrder α] [PartialOrder γ] (f : α ≤i γ) (x : α) :
+    Order.cof (Iio (f x)) = Order.cof (Iio x) := by
+  rw [← f.image_Iio]
   exact (OrderIso.cof_congr ⟨Equiv.Set.image f _ f.injective, f.le_iff_le⟩).symm
-
-theorem IsLowerSet.cof_Iio [Preorder α] {s : Set α} (hs : IsLowerSet s) (x : s) :
-    Order.cof (Iio x) = Order.cof (Iio x.val) :=
-  ((OrderEmbedding.subtype (· ∈ s)).cof_Iio (by simpa) x).symm
 
 /-- If the union of `s` is cofinal and `s` is smaller than the cofinality, then `s` has a cofinal
 member. -/

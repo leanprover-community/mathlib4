@@ -8,6 +8,8 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 
+import Mathlib.Order.Interval.Set.InitialSeg
+
 /-!
 # Cofinality of an ordinal
 
@@ -75,7 +77,7 @@ theorem cof_Iio (o : Ordinal.{u}) : Order.cof (Iio o) = cof (lift.{u + 1} o) := 
 @[simp]
 theorem cof_Iio_subtype {o : Ordinal.{u}} (x : Iio o) :
     Order.cof (Iio x) = Cardinal.lift.{u + 1} x.val.cof := by
-  rw [(IsLowerSet.Iio o).cof_Iio, cof_Iio, lift_cof]
+  simp [← (principalSegIio o : _ ≤i Ordinal).cof_Iio x, PrincipalSeg.coe_coe_fn', cof_Iio, lift_cof]
 
 theorem cof_le_card (o : Ordinal) : cof o ≤ card o := by
   simpa using cof_le_cardinalMk o.ToType
