@@ -62,7 +62,7 @@ include hfna in
 open NumberField in
 /-- Algebraic integers are contained in the closed unit ball of a non-archimedean absolute value. -/
 lemma RingOfIntegers.absoluteValue_le_one (x : 𝓞 K) : f x ≤ 1 :=
-  (IsPowMul.ofHom f).map_le_one_of_isIntegral
+  hfna.apply_le_one_of_isIntegral
     (fun _ ↦ by simpa using hfna.apply_intCast_le_one (map_zero_le f 1) (map_one f) f.map_neg)
     x.isIntegral_coe
 
