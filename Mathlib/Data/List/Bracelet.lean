@@ -352,6 +352,7 @@ theorem act_mul :
     simp [← ZMod.natCast_eq_natCast_iff', add_comm, sub_eq_add_neg,
       Nat.cast_sub (i.val.mod_lt (NeZero.pos n)).le, ZMod.natCast_mod]
 
+/-- The action of `DihedralGroup n` on `List.Vector α n`. -/
 scoped instance {n : ℕ} : MulAction (DihedralGroup n) (List.Vector α n) where
   smul := act
   one_smul := act_one
@@ -413,3 +414,4 @@ and the subtype of bracelets of length `n`. -/
 end DihedralGroup
 
 end
+#lint
