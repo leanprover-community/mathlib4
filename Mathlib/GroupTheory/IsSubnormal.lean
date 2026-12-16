@@ -98,8 +98,8 @@ attribute [simp] Subgroup.IsSubnormal.top
 
 /-- A normal subgroup is subnormal. -/
 @[to_additive /-- A normal additive subgroup is subnormal. -/]
-lemma Normal.isSubnormal (hn : H.Normal) : IsSubnormal H :=
-  IsSubnormal.step _ ⊤ le_top IsSubnormal.top normal_subgroupOf
+lemma Normal.isSubnormal [H.Normal] : IsSubnormal H :=
+  IsSubnormal.step _ ⊤ le_top IsSubnormal.top inferInstance
 
 namespace IsSubnormal
 

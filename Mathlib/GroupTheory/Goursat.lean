@@ -66,10 +66,10 @@ lemma mem_goursatFst {g : G} : g ∈ I.goursatFst ↔ (g, 1) ∈ I := by simp [g
 lemma mem_goursatSnd {h : H} : h ∈ I.goursatSnd ↔ (1, h) ∈ I := by simp [goursatSnd]
 
 include hI₁ in
-@[to_additive] lemma normal_goursatFst : I.goursatFst.Normal := .map inferInstance _ hI₁
+@[to_additive] lemma normal_goursatFst : I.goursatFst.Normal := .map _ hI₁
 
 include hI₂ in
-@[to_additive] lemma normal_goursatSnd : I.goursatSnd.Normal := .map inferInstance _ hI₂
+@[to_additive] lemma normal_goursatSnd : I.goursatSnd.Normal := .map _ hI₂
 
 include hI₁ hI₂ in
 @[to_additive]

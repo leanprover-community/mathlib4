@@ -102,7 +102,7 @@ private theorem denseRange_toLimit (P : ProfiniteGrp.{u}) : DenseRange (toLimit 
   simp_rw [← hsv, Set.mem_preimage] at uDefaultSpec
   rcases (isOpen_pi_iff.mp hsO) _ uDefaultSpec with ⟨J, fJ, hJ1, hJ2⟩
   let M := iInf (fun (j : J) => j.val.toOpenSubgroup.toSubgroup)
-  have hM : M.Normal := Subgroup.normal_iInf_normal fun j => j.val.isNormal'
+  have hM : M.Normal := Subgroup.normal_iInf_normal
   have hMOpen : IsOpen (M : Set P) := by
     rw [Subgroup.coe_iInf]
     exact isOpen_iInter_of_finite fun i => i.val.toOpenSubgroup.isOpen'

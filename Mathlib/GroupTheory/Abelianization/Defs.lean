@@ -300,9 +300,9 @@ by the image of `N`. -/
 /-- An additive abelianization of `G` induces an additive abelianization of `G ⧸ N`, given by the
 quotient of `A` by the image of `N`. -/]
 theorem quotient (hf : IsAbelianization f) (N : Subgroup G) [N.Normal] :
-    letI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf.surjective
+    letI : (N.map f).Normal := Subgroup.Normal.map f hf.surjective
     IsAbelianization (QuotientGroup.map N (N.map f) f (Subgroup.le_comap_map f N)) := by
-  have : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf.surjective
+  have : (N.map f).Normal := Subgroup.Normal.map f hf.surjective
   refine ⟨QuotientGroup.map_surjective_of_surjective _ _ _
     (QuotientGroup.mk_surjective.comp hf.surjective) _, ?_⟩
   rw [QuotientGroup.ker_map, Subgroup.comap_map_eq, Subgroup.map_sup, QuotientGroup.map_mk'_self,
