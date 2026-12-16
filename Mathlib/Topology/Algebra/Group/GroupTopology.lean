@@ -175,10 +175,7 @@ instance : CompleteSemilatticeInf (GroupTopology α) :=
 
 @[to_additive]
 instance : CompleteLattice (GroupTopology α) :=
-  { (inferInstance : BoundedOrder (GroupTopology α)),
-    (inferInstance : SemilatticeInf (GroupTopology α)),
-    completeLatticeOfCompleteSemilatticeInf _ with
-    inf := (· ⊓ ·) }
+  completeLatticeOfCompleteSemilatticeInf _
 
 /-- Given `f : α → β` and a topology on `α`, the coinduced group topology on `β` is the finest
 topology such that `f` is continuous and `β` is a topological group. -/

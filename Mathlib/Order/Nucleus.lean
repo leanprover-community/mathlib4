@@ -180,11 +180,8 @@ instance : CompleteSemilatticeInf (Nucleus X) where
     ⟨by simp +contextual [mem_lowerBounds, ← coe_le_coe, Pi.le_def, iInf_le_iff],
       by simp +contextual [mem_lowerBounds, mem_upperBounds, ← coe_le_coe, Pi.le_def]⟩
 
-instance : CompleteLattice (Nucleus X) where
-  __ : SemilatticeInf (Nucleus X) := inferInstance
-  __ : OrderBot (Nucleus X) := inferInstance
-  __ : OrderTop (Nucleus X) := inferInstance
-  __ := completeLatticeOfCompleteSemilatticeInf (Nucleus X)
+instance : CompleteLattice (Nucleus X) :=
+  completeLatticeOfCompleteSemilatticeInf (Nucleus X)
 
 end CompleteLattice
 
