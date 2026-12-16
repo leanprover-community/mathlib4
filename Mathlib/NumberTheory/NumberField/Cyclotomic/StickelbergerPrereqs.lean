@@ -702,6 +702,11 @@ theorem IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq {n : ℕ} [Ne
     σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k :=
   apply_eq_pow_iff_autEquivPow_eq _ hζ
 
+open NumberField in
+@[simp]
+theorem IsPrimitiveRoot.algebraMap_toInteger {K : Type*} [Field K] {ζ : K} {k : ℕ} [NeZero k]
+    (hζ : IsPrimitiveRoot ζ k) : algebraMap (𝓞 K) K hζ.toInteger = ζ := rfl
+
 end Cyclotomic
 
 section Stickelberger
@@ -856,19 +861,15 @@ variable {n} {m d : ℕ} [NeZero n] [NeZero (m * p)]
 open IsCyclotomicExtension
 
 omit [NumberField L] in
-variable (p F) in
-theorem modEq_one_of_apply_eq_pow (hmd : n = m * d) (E : Type*) [Field E] [CharZero E]
-    [Algebra E L] [IsCyclotomicExtension {m * p} ℚ E] (η : L) (hη : IsPrimitiveRoot η n)
-    (τ : Gal(L/E)) (a : ℕ) (hτ : τ η = η ^ a) :
+theorem modEq_one_of_apply_eq_pow {R : Type*} [CommRing R] [Algebra R L] (hmn : m ∣ n)
+    {η ν : L} (hη : IsPrimitiveRoot η n) (hν : IsPrimitiveRoot ν m) (τ : L ≃ₐ[R] L)
+    (hτν : τ ν = ν) {a : ℕ} (hτη : τ η = η ^ a) :
     a ≡ 1 [MOD m] := by
-  let ν := algebraMap E L (zeta (m * p) ℚ E ^ p)
-  have hν : IsPrimitiveRoot ν m := by
-    refine IsPrimitiveRoot.map_of_injective ?_ (FaithfulSMul.algebraMap_injective E L)
-    exact (zeta_spec (m * p) ℚ E).pow (NeZero.pos _) (by rw [mul_comm])
-  obtain ⟨k, _, hk⟩ := hη.eq_pow_of_pow_eq_one (by rw [hmd, pow_mul, hν.pow_eq_one, one_pow])
+  obtain ⟨k, _, hk⟩ := hη.eq_pow_of_pow_eq_one ((hν.pow_eq_one_iff_dvd n).mpr hmn)
   have := congr_arg τ hk
-  rw [map_pow, hτ, AlgEquiv.commutes, pow_right_comm, hk] at this
-  rwa [hν.eq_orderOf, ← (hν.isOfFinOrder (by lia)).pow_eq_pow_iff_modEq, pow_one]
+  rw [map_pow, hτη, hτν, pow_right_comm, hk] at this
+  rwa [hν.eq_orderOf,
+    ← (hν.isOfFinOrder (ne_zero_of_dvd_ne_zero (NeZero.ne n) hmn)).pow_eq_pow_iff_modEq, pow_one]
 
 end
 

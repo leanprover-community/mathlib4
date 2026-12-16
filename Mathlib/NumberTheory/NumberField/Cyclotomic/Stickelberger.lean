@@ -342,6 +342,44 @@ theorem smul_gaussSum_eq_mul_gaussSum [NeZero P] [CharP (𝓞 K ⧸ P) p] {τ : 
   rw [smul_mul', smul_teichmuller_zpow_apply_eq_self, smul_traceChar_apply_eq_mulShift hζ hτ]
   simp
 
+omit [NumberField K] [Algebra K L] in
+theorem smul_traceChar_apply_eq_self [CharP (𝓞 K ⧸ P) p] (τ : Gal(L/ℚ))
+    (hτ : τ (algebraMap F L ζ) = algebraMap F L ζ) (x : 𝓞 K ⧸ P) :
+    τ • (algebraMap (𝓞 F) (𝓞 L)).compAddChar (AddChar.traceChar (𝓞 K ⧸ P) hζ) x =
+      (algebraMap (𝓞 F) (𝓞 L)).compAddChar (AddChar.traceChar (𝓞 K ⧸ P) hζ) x := by
+  have hτ' : τ • algebraMap (𝓞 F) (𝓞 L) ζ = algebraMap (𝓞 F) (𝓞 L) ζ := by
+    apply RingOfIntegers.coe_injective
+    simpa [RingOfIntegers.coe_eq_algebraMap, ← IsScalarTower.algebraMap_apply] using hτ
+  rw [AddChar.compAddChar_traceChar_algebraMap]
+  exact (AddChar.map_traceChar_apply_eq_mulShift _ (f := MulSemiringAction.toRingHom _ _ τ)
+    (m := 1) (by simp [hτ']) x).trans <| by simp
+
+variable [NeZero n] [IsCyclotomicExtension {n} ℚ K]
+
+theorem smul_teichmuller_zpow_apply_eq (τ : Gal(L/ℚ)) {μ : L} (hμ : IsPrimitiveRoot μ n)
+    {e : ℕ} (he : τ μ = μ ^ e) (a : ℤ) (x : 𝓞 K ⧸ P) :
+    τ • (MulChar.teichmuller P n ^ (-a)).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x =
+      (MulChar.teichmuller P n ^ (-(a * e))).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x := by
+  let η := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger
+  have hη := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger_isPrimitiveRoot
+  refine neg_mul a e ▸ MulChar.map_ringHomComp_teichmuller_zpow_apply
+      (MulSemiringAction.toRingHom _ _ τ) _ e hη ?_ (-a) x
+  obtain ⟨i, -, hi⟩ := hμ.toInteger_isPrimitiveRoot.eq_pow_of_pow_eq_one
+    (ξ := algebraMap (𝓞 K) (𝓞 L) η) (by rw [← map_pow, hη.pow_eq_one, map_one])
+  apply RingOfIntegers.coe_injective
+  rw [MulSemiringAction.toRingHom_apply, map_pow, algebraMap.smul', ← hi,
+    map_pow, hμ.algebraMap_toInteger, AlgEquiv.smul_def, map_pow, he, pow_right_comm]
+
+theorem smul_gaussSum_eq_gaussSum_mul [NeZero P] [CharP (𝓞 K ⧸ P) p] (τ : Gal(L/ℚ))
+    (hτ : τ (algebraMap F L ζ) = algebraMap F L ζ) {μ : L} (hμ : IsPrimitiveRoot μ n) {e : ℕ}
+    (he : τ μ = μ ^ e) (a : ℤ) :
+    τ • 𝓖 n L P hζ a = 𝓖 n L P hζ (a * e) := by
+  rw [gaussSum_def, gaussSum_def, gaussSum, gaussSum, ← MulSemiringAction.toRingHom_apply,
+    map_sum]
+  refine Finset.sum_congr rfl fun _ _ ↦ ?_
+  rw [map_mul, MulSemiringAction.toRingHom_apply, MulSemiringAction.toRingHom_apply,
+    smul_traceChar_apply_eq_self τ hτ, smul_teichmuller_zpow_apply_eq τ hμ he]
+
 end GaloisAction
 
 variable [NumberField F] [NumberField L]
@@ -349,15 +387,6 @@ variable [NumberField F] [NumberField L]
 section restrictGaloisAction
 
 variable (p) [NeZero p] [NeZero n] [hn : Fact (n.Coprime p)] [IsCyclotomicExtension {p * n} ℚ L]
-
-omit [NumberField K] [Algebra K L] in
-variable {p P} in
-theorem smul_traceChar_apply_eq_self [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F)) (x : 𝓞 K ⧸ P) :
-    σ • (algebraMap (𝓞 F) (𝓞 L)).compAddChar (AddChar.traceChar (𝓞 K ⧸ P) hζ) x =
-      (algebraMap (𝓞 F) (𝓞 L)).compAddChar (AddChar.traceChar (𝓞 K ⧸ P) hζ) x := by
-  rw [AddChar.compAddChar_traceChar_algebraMap, smul_eq_galRestrict_apply (𝓞 F),
-    AddChar.map_traceChar_apply_eq_mulShift _ (m := 1), Nat.cast_one, AddChar.mulShift_one]
-  rw [AlgEquiv.commutes, pow_one]
 
 variable [IsCyclotomicExtension {p} ℚ F] [IsCyclotomicExtension {n} ℚ K] (F K)
 
@@ -400,30 +429,14 @@ theorem galToZModUnits_apply_algebraMap_of_pow_eq (σ : Gal(L/F)) {η : K} (hη 
   galToZModUnits_apply_of_pow_eq p σ <|
     (map_pow _ η n).symm.trans <| (congr_arg _ hη).trans (map_one _)
 
-theorem smul_teichmuller_zpow_apply_eq_mul_galToZModUnits (σ : Gal(L/F)) (a : ℤ)
-    (x : 𝓞 K ⧸ P) :
-    σ • (MulChar.teichmuller P n ^ (-a)).ringHomComp (algebraMap (𝓞 K) (𝓞 L)) x =
-      (MulChar.teichmuller P n ^ (-(a * (galToZModUnits p n F L σ).val.val))).ringHomComp
-        (algebraMap (𝓞 K) (𝓞 L)) x := by
-  let η : 𝓞 K := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger
-  have hη := (IsCyclotomicExtension.zeta_spec n ℚ K).toInteger_isPrimitiveRoot
-  rw [smul_eq_galRestrict_apply (𝓞 F), MulChar.map_ringHomComp_teichmuller_zpow_apply _ _
-    (galToZModUnits p n F L σ).val.val hη, neg_mul]
-  rw [← smul_eq_galRestrict_apply]
-  apply RingOfIntegers.coe_injective
-  rw [algebraMap.smul', map_pow, ← IsScalarTower.algebraMap_apply, AlgEquiv.smul_def,
-    IsScalarTower.algebraMap_apply (𝓞 K) K L]
-  exact galToZModUnits_apply_algebraMap_of_pow_eq p σ
-    (hη.map_of_injective RingOfIntegers.coe_injective).pow_eq_one
-
 variable {p} in
 theorem smul_gaussSum_eq_mul_galToZModUnits [NeZero P] [CharP (𝓞 K ⧸ P) p] (σ : Gal(L/F))
     (a : ℤ) :
-    σ • 𝓖 n L P hζ a = 𝓖 n L P hζ (a * (galToZModUnits p n F L σ).val.val) := by
-  rw [gaussSum_def, gaussSum_def, gaussSum, gaussSum, Finset.smul_sum]
-  exact Finset.sum_congr rfl fun _ _ ↦ by
-    rw [smul_mul', smul_traceChar_apply_eq_self,
-      smul_teichmuller_zpow_apply_eq_mul_galToZModUnits p]
+    σ • 𝓖 n L P hζ a = 𝓖 n L P hζ (a * (galToZModUnits p n F L σ).val.val) :=
+  smul_gaussSum_eq_gaussSum_mul (σ.restrictScalars ℚ) (σ.commutes _)
+    ((IsCyclotomicExtension.zeta_spec n ℚ K).map_of_injective (algebraMap K L).injective)
+    (galToZModUnits_apply_algebraMap_of_pow_eq p σ
+      (IsCyclotomicExtension.zeta_spec n ℚ K).pow_eq_one) a
 
 end restrictGaloisAction
 
@@ -757,29 +770,37 @@ section GaussSumPow
 
 open IsCyclotomicExtension
 
-variable [NeZero n] [NeZero (m * p)] [IsCyclotomicExtension {p} ℚ F] [IsCyclotomicExtension {n} ℚ K]
-  [IsCyclotomicExtension {p * n} ℚ L] [NeZero P] [CharP (𝓞 K ⧸ P) p]
+variable [NeZero n] [IsCyclotomicExtension {n} ℚ K] [NeZero P] [CharP (𝓞 K ⧸ P) p]
 
-theorem smul_gaussSum_eq_self [NeZero p] [Fact (n.Coprime p)] (hmd : n = m * d)
-    {E : Type*} [Field E] [CharZero E] [Algebra E L] [IsCyclotomicExtension {m * p} ℚ E]
-    [Algebra F E] [IsScalarTower F E L] (τ : Gal(L/E)) :
+omit [NumberField F] in
+theorem smul_gaussSum_eq_self [NeZero p] (hmn : m ∣ n) (hnd : n ∣ m * d) {ν : L}
+    (hν : IsPrimitiveRoot ν m) (τ : Gal(L/ℚ)) (hτ : τ (algebraMap F L ζ) = algebraMap F L ζ)
+    (hτν : τ ν = ν) :
     τ • 𝓖 n L P hζ d = 𝓖 n L P hζ d := by
-  suffices d * (galToZModUnits p n F L (AlgEquiv.restrictScalars F τ)).val.val ≡
-      d * 1 [ZMOD n] by
-    change τ.restrictScalars F • 𝓖 n L P hζ d = 𝓖 n L P hζ d
-    rw [smul_gaussSum_eq_mul_galToZModUnits]
-    exact gaussSum_congr (by rwa [mul_one] at this)
-  convert_to Int.ModEq (d * m) _ _
-  · rw [← Nat.cast_mul, mul_comm, hmd]
-  refine Int.ModEq.mul_left' ?_
-  rw [← Nat.cast_one, Int.natCast_modEq_iff]
-  refine modEq_one_of_apply_eq_pow p hmd E (algebraMap K L (zeta n ℚ K)) ?_ τ _ ?_
-  · exact (zeta_spec n ℚ K).map_of_injective <| FaithfulSMul.algebraMap_injective K L
-  · rw [← galToZModUnits_apply_algebraMap_of_pow_eq p _ (zeta_spec n ℚ K).pow_eq_one,
-      AlgEquiv.coe_restrictScalars]
+  have hμ := (zeta_spec n ℚ K).map_of_injective (FaithfulSMul.algebraMap_injective K L)
+  obtain ⟨e, -, he⟩ := hμ.eq_pow_of_pow_eq_one (ξ := τ (algebraMap K L (zeta n ℚ K)))
+    (by rw [← map_pow, hμ.pow_eq_one, map_one])
+  rw [smul_gaussSum_eq_gaussSum_mul τ hτ hμ he.symm]
+  refine gaussSum_congr ?_
+  rw [← Nat.cast_mul, Int.natCast_modEq_iff, mul_comm]
+  exact Nat.ModEq.of_dvd hnd <| by
+    simpa using (modEq_one_of_apply_eq_pow hmn hμ hν τ hτν he.symm).mul_right' d
 
-variable [Fact p.Prime] [hnp : Fact (n.Coprime p)] [P.IsMaximal]
+omit [NumberField F] in
+theorem smul_gaussSum_eq_self_of_apply_eq [NeZero p] (hmn : m ∣ n) (hnd : n ∣ m * d) {η : L}
+    (hη : IsPrimitiveRoot η (m * p)) (τ : Gal(L/ℚ)) (hτ : τ η = η) :
+    τ • 𝓖 n L P hζ d = 𝓖 n L P hζ d := by
+  have hpos : 0 < m * p := Nat.mul_pos (Nat.pos_of_dvd_of_pos hmn (NeZero.pos n)) (NeZero.pos p)
+  have hζL : IsPrimitiveRoot (algebraMap F L ζ) p :=
+    (IsPrimitiveRoot.coe_submonoidClass_iff.mpr hζ).map_of_injective (algebraMap F L).injective
+  obtain ⟨k, -, hk⟩ := (hη.pow hpos rfl).eq_pow_of_pow_eq_one hζL.pow_eq_one
+  exact smul_gaussSum_eq_self P hζ hmn hnd (hη.pow hpos (mul_comm m p)) τ
+    (by rw [← hk, map_pow, map_pow, hτ]) (by rw [map_pow, hτ])
 
+variable [IsCyclotomicExtension {p * n} ℚ L] [NeZero (m * p)] [Fact p.Prime]
+  [hnp : Fact (n.Coprime p)] [P.IsMaximal]
+
+omit [NumberField F] in
 variable (L k) in
 /-- For `n = m * d`, the character `ω⁻ᵈ` has order `m`, and the `m`-th power of its Gauss sum
 lies in the subfield `k = ℚ(μ_m)` of `L`. Indeed, an element of `Gal(L/k)` fixes the values of
@@ -795,11 +816,6 @@ theorem exists_gaussSum_pow_eq_algebraMap [IsCyclotomicExtension {m} ℚ k] (hmd
   have hη : IsPrimitiveRoot η (m * p) := hξ.pow (NeZero.pos _) (by grind)
   let E := ℚ⟮η⟯
   have : IsCyclotomicExtension {m * p} ℚ E := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
-  let F' := (IsScalarTower.toAlgHom ℚ F L).fieldRange
-  have : IsCyclotomicExtension {p} ℚ F' := .equiv _ ℚ F (AlgHom.equivFieldRange _)
-  have hFE : F' ≤ E := isCyclotomicExtension_le_of_dvd _ _ _ _ _ _ (p.dvd_mul_left m)
-  let : Algebra F E := ((algebraMap F L).codRestrict E fun x ↦ hFE ⟨x, rfl⟩).toAlgebra
-  have : IsScalarTower F E L := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let K' := (IsScalarTower.toAlgHom ℚ K L).fieldRange
   have : IsCyclotomicExtension {n} ℚ K' := .equiv _ ℚ K (AlgHom.equivFieldRange _)
   let k' := (IsScalarTower.toAlgHom ℚ k L).fieldRange
@@ -809,8 +825,10 @@ theorem exists_gaussSum_pow_eq_algebraMap [IsCyclotomicExtension {m} ℚ k] (hmd
       mod_cast smul_gaussSum_pow_eq_self P hζ hmd τ
   obtain ⟨Γ₁, h₁⟩ : ∃ Γ₁ : E, Γ₁ = (𝓖 n L P hζ d ^ m : L) :=
     IsGaloisGroup.isInvariant.isInvariant _ fun τ : Gal(L/E) ↦ by
-      rw [smul_pow', RingOfIntegers.coe_eq_algebraMap, ← algebraMap.smul',
-        smul_gaussSum_eq_self P hζ hmd]
+      rw [smul_pow', RingOfIntegers.coe_eq_algebraMap, ← algebraMap.smul']
+      exact congr_arg (algebraMap (𝓞 L) L · ^ m) <| smul_gaussSum_eq_self_of_apply_eq P hζ
+        ⟨d, hmd⟩ (hmd ▸ dvd_rfl) hη (τ.restrictScalars ℚ)
+        (τ.commutes ⟨η, mem_adjoin_simple_self ℚ η⟩)
   have hk : k' = K' ⊓ E := by
     have := IsCyclotomicExtension.Rat.gcd_inf n (m * p) K' E
     rw [hmd, Nat.gcd_mul_left, hnp.out.coprime_dvd_left (Dvd.intro_left m hmd.symm), mul_one]
