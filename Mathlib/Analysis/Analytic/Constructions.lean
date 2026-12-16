@@ -1215,7 +1215,7 @@ theorem Finset.analyticOnNhd_sum {f : α → E → F} {s : Set E}
   fun z zs ↦ N.analyticAt_sum (fun n m ↦ h n m z zs)
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun Finset.analyticWithinAt_fun_prod]
+@[to_fun analyticWithinAt_fun_prod]
 theorem Finset.analyticWithinAt_prod {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} {s : Set E} (N : Finset α) (h : ∀ n ∈ N, AnalyticWithinAt 𝕜 (f n) s c) :
     AnalyticWithinAt 𝕜 (∏ n ∈ N, f n) s c :=
@@ -1223,11 +1223,11 @@ theorem Finset.analyticWithinAt_prod {A : Type*} [NormedCommRing A] [NormedAlgeb
     analyticWithinAt_const h
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun (attr := fun_prop) analyticAt_fun_prod]
+@[to_fun (attr := fun_prop) Finset.analyticAt_fun_prod]
 theorem Finset.analyticAt_prod {α : Type*} {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} (N : Finset α) (h : ∀ n ∈ N, AnalyticAt 𝕜 (f n) c) :
     AnalyticAt 𝕜 (∏ n ∈ N, f n) c := by
-  simp only [← analyticWithinAt_univ] at h ⊢
+  simp_rw [← analyticWithinAt_univ] at h ⊢
   exact N.analyticWithinAt_prod h
 
 /-- Finite products of analytic functions are analytic -/
@@ -1238,13 +1238,13 @@ theorem Finset.analyticOn_prod {A : Type*} [NormedCommRing A] [NormedAlgebra �
   fun z zs ↦ N.analyticWithinAt_prod (fun n m ↦ h n m z zs)
 
 /-- Finite products of analytic functions are analytic -/
-@[to_fun (attr := fun_prop) analyticOnNhd_fun_prod]
+@[to_fun (attr := fun_prop) Finset.analyticOnNhd_fun_prod]
 theorem Finset.analyticOnNhd_prod {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {s : Set E} (N : Finset α) (h : ∀ n ∈ N, AnalyticOnNhd 𝕜 (f n) s) :
     AnalyticOnNhd 𝕜 (∏ n ∈ N, f n) s :=
   fun z zs ↦ N.analyticAt_prod (fun n m ↦ h n m z zs)
 
-/-- Finproducts of analytic functions are analytic. -/
+/-- Finproducts of analytic functions are analytic -/
 @[fun_prop]
 theorem analyticAt_finprod {α : Type*} {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} (h : ∀ a, AnalyticAt 𝕜 (f a) c) :
