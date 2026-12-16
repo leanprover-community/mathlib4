@@ -39,7 +39,7 @@ namespace Outer
 def of : MulAut G →* Outer G := QuotientGroup.mk' (MulAut.inner G)
 
 @[to_additive]
-theorem of_surjective : Function.Surjective ⇑(of (G := G)) :=
+theorem of_surjective : Function.Surjective (of (G := G)) :=
   QuotientGroup.mk'_surjective _
 
 @[to_additive (attr := simp)]

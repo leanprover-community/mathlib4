@@ -71,9 +71,8 @@ variable {H : Type*} [Group H]
 
 @[to_additive]
 theorem map_inner_congr (e : G ≃* H) :
-    (MulAut.inner G).map (MulAut.congr e) = MulAut.inner H := by
-  rw [← range_conj, MonoidHom.map_range, congr_comp_conj, MonoidHom.range_comp,
-    e.range_eq_top, Subgroup.map_top, range_conj]
+    (MulAut.inner G).map (MulAut.congr e) = MulAut.inner H :=
+  (MonoidHom.map_range _ _).trans <| by simp [congr_comp_conj]
 
 /-- An isomorphism `G ≃* H` induces an isomorphism of their inner automorphism groups. -/
 @[to_additive (attr := simps!)

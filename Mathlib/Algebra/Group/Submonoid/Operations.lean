@@ -751,6 +751,11 @@ theorem mrange_eq_top_of_surjective (f : F) (hf : Function.Surjective f) :
   mrange_eq_top.2 hf
 
 @[to_additive]
+theorem mrange_comp_of_surjective (f : N →* P) {g : M →* N} (hg : Function.Surjective g) :
+    mrange (f.comp g) = mrange f :=
+  SetLike.coe_injective <| hg.range_comp f
+
+@[to_additive]
 theorem mclosure_preimage_le (f : F) (s : Set N) : closure (f ⁻¹' s) ≤ (closure s).comap f :=
   closure_le.2 fun _ hx => SetLike.mem_coe.2 <| mem_comap.2 <| subset_closure hx
 
@@ -1155,6 +1160,11 @@ def MonoidHom.restrict {M' : Submonoid M} {N' : Submonoid N} {f : M →* N}
   fun _ _ h => Subtype.ext <| hf' <| Subtype.ext_iff.mp h
 
 namespace MulEquiv
+
+@[to_additive (attr := simp)]
+theorem mrange_comp (e : M ≃* N) (f : N →* P) :
+    MonoidHom.mrange (f.comp (e : M →* N)) = MonoidHom.mrange f :=
+  SetLike.coe_injective <| EquivLike.range_comp f e
 
 variable {S} {T : Submonoid M}
 

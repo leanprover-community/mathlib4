@@ -793,8 +793,10 @@ theorem conj_eq_one [IsMulCommutative G] : conj (G := G) = 1 :=
   conj_eq_one_iff.mpr ‹_›
 
 @[to_additive]
-theorem conj_apply_eq_one_iff (g : G) : conj g = 1 ↔ ∀ h, h * g = g * h := by
-  simp [DFunLike.ext_iff, mul_inv_eq_iff_eq_mul, eq_comm (a := _ * g)]
+theorem conj_apply_eq_one_iff (g : G) : conj g = 1 ↔ ∀ (h : G), h * g = g * h := by
+  simp only [DFunLike.ext_iff, conj_apply, one_apply, mul_inv_eq_iff_eq_mul, eq_comm (a := _ * g)]
+
+@[to_additive] alias ⟨_, conj_apply_eq_one⟩ := conj_apply_eq_one_iff
 
 /-- Isomorphic groups have isomorphic automorphism groups. -/
 @[to_additive (attr := simps) /-- Isomorphic groups have isomorphic automorphism groups. -/]
@@ -810,11 +812,11 @@ def congr {H : Type*} [Group H] (ϕ : G ≃* H) :
 theorem congr_eq_conj (e : MulAut G) : congr e = conj e := rfl
 
 @[to_additive]
-theorem congr_conj {H} [Group H] (e : G ≃* H) (g : G) :
+theorem congr_conj {H : Type*} [Group H] (e : G ≃* H) (g : G) :
     congr e (conj g) = conj (e g) := by ext; simp
 
 @[to_additive]
-theorem congr_comp_conj {H} [Group H] (e : G ≃* H) :
+theorem congr_comp_conj {H : Type*} [Group H] (e : G ≃* H) :
     (congr e : MulAut G →* MulAut H).comp conj = conj.comp e :=
   MonoidHom.ext (congr_conj e)
 

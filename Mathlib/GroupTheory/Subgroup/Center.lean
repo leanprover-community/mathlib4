@@ -87,7 +87,7 @@ theorem _root_.MulAut.conj_apply_eq_one_iff_mem_center (g : G) :
 /-- The kernel of the conjugation homomorphism `MulAut.conj` is the center. -/
 @[to_additive (attr := simp)
 /-- The kernel of the conjugation homomorphism `AddAut.addConj` is the center. -/]
-theorem ker_conj : (MulAut.conj (G := G)).ker = center G := Subgroup.ext (by simp [mem_center_iff])
+theorem ker_conj : (MulAut.conj (G := G)).ker = center G := by simp [Subgroup.ext_iff]
 
 @[to_additive]
 instance centerCharacteristic : (center G).Characteristic := by
