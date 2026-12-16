@@ -249,7 +249,9 @@ lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ*
 
 variable (k) in
 /-- The restriction natural transformation `Hⁿ(G, -) ⟶ resFunctor φ ⋙ Hⁿ(H, -)` on continuous
-cohomology induced by a continuous group homomorphism `φ : H →ₜ* G`. -/
+cohomology induced by a continuous group homomorphism `φ : H →ₜ* G`.
+This is defined as a reducible def because lots of layers of `abbrev`s slow the kernel check down.
+-/
 @[reducible] noncomputable def resNatTrans (φ : H →ₜ* G) (n : ℕ) :
     HₜFunct k G n ⟶ resFunctor (φ : H →* G) ⋙ HₜFunct k H n :=
   whiskerRight (homogeneousCochainsResNatTrans k φ) (homologyFunctor _ _ n)
