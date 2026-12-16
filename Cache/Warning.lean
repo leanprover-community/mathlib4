@@ -13,7 +13,7 @@ public import Cache.Query
 Two stderr-only notices around a `cache get` read:
 
 * before reading: a security warning when the read is taken off the repo's
-  default trust boundary (a scope, a widened `--cache-from`, or a `--repo`
+  default trust boundary (a scope, a change to the trust order, or a `--repo`
   that diverges from the git remote), and
 * after reading: guidance for files no location served, keyed on the actual
   misses — a naive fork read is pointed at `cache query` and the SHA-scoped
@@ -48,7 +48,7 @@ Returns `true` if any of these hold:
    fork commits and trusts whoever built each of them
 1. `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
    and differs from the checked-out HEAD (see `scopeIsHead`)
-2. `--cache-from` was passed and widens the lookup chain beyond `defaultContainersForRepo` for the resolved repo
+2. `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
 3. `--repo` was passed and does not match the git remote (`detectedRepo?`)
 
 `detectedRepo?` is the repo reported by the git remote (from `resolveRepo`,
@@ -68,12 +68,11 @@ def shouldWarnNonDefaultScope (repoExplicit? detectedRepo? : Option String)
   if (← getRepoScope).isSome then
     unless (← scopeIsHead) do return true
 
-  -- Condition 2: --cache-from CLI override widens the lookup chain.
-  -- A list that only removes containers from the default chain does not widen it.
+  -- Condition 2: A prefix can drop fallbacks without skipping a higher-priority container.
   match cliCacheFromOverride? with
   | some cliOverride =>
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    unless cliOverride.isSublist defaultContainers do
+    unless cliOverride.isPrefixOf defaultContainers do
       return true
   | none => pure ()
 
@@ -142,7 +141,7 @@ def getNonDefaultScopeReason (repoExplicit? detectedRepo? : Option String)
   -- Condition 2: --cache-from override
   if let some cliOverride := cliCacheFromOverride? then
     let defaultContainers := defaultContainersForRepo resolvedRepo
-    if !cliOverride.isSublist defaultContainers then
+    if !cliOverride.isPrefixOf defaultContainers then
       let overrideStr := ", ".intercalate (cliOverride.map Container.name)
       return s!"--cache-from={overrideStr} (explicit container override)"
 

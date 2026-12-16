@@ -731,8 +731,7 @@ reader off the repo's default trust boundary:
 
 1. a scope is set (`--scope=` or `MATHLIB_CACHE_REPO_SCOPE`) and differs from
    the checked-out HEAD;
-2. `--cache-from=LIST` adds a container to the repo's default chain or changes
-   its order (passing the default, or a part of it in order, is not widening);
+2. `--cache-from=LIST` is not a prefix of the repo's default chain;
 3. `--repo=` is given and differs from the detected git remote, or names a
    non-canonical repo with no detectable remote to compare against.
 
@@ -772,10 +771,13 @@ def test_shouldWarnNonDefaultScope : IO Unit := do
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master, .forks]) MATHLIBREPO))
 
-    -- A list that only removes containers keeps the default trust order.
-    assertTrue "--cache-from narrowing the chain does not warn"
+    -- A fork can drop the fallback, but skipping master changes which cache serves a hit.
+    assertTrue "--cache-from=master on a fork does not warn"
       (!(← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.master]) "alice/mathlib4")))
+    assertTrue "--cache-from=forks on a fork warns"
+      (← withSuppressedCacheOutput
+          (shouldWarnNonDefaultScope none none (some [.forks]) "alice/mathlib4"))
     assertTrue "--cache-from reordering the chain warns"
       (← withSuppressedCacheOutput
           (shouldWarnNonDefaultScope none none (some [.forks, .master]) "alice/mathlib4"))
@@ -849,6 +851,11 @@ def test_getNonDefaultScopeReason : IO Unit := do
         (getNonDefaultScopeReason none none (some [.forks, .master]) MATHLIBREPO)
     assertTrue "cache-from reason names the container list"
       (reason == "--cache-from=forks, master (explicit container override)")
+
+    let reason ← withSuppressedCacheOutput
+      (getNonDefaultScopeReason none none (some [.forks]) "alice/mathlib4")
+    assertTrue "skipping master on a fork reports the cache-from override"
+      (reason == "--cache-from=forks (explicit container override)")
 
     let reason ← withSuppressedCacheOutput
       (getNonDefaultScopeReason (some "bob/mathlib4") (some "alice/mathlib4") none "bob/mathlib4")

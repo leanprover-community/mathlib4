@@ -360,8 +360,9 @@ security warning to stderr. This happens when:
    artifacts of whichever recent fork commit(s) it finds cached.
 2. **`--scope=` is passed** — you are reading from a specific commit's
    namespace instead of the repo's default trust chain.
-3. **`--cache-from` widens the read chain** — you are explicitly telling the tool
-   to trust containers beyond the repo default.
+3. **`--cache-from` selects a list that is not a prefix of the default read chain.**
+   On a fork, `--cache-from=master` drops the fallback and stays silent.
+   `--cache-from=forks` skips `master` and triggers a warning.
 4. **`--repo` overrides the detected git remote** — you are reading cache for a
    different repository than the Mathlib checkout's git remote.
 
