@@ -436,7 +436,7 @@ protected def algEquiv [CommSemiring R] [Semiring X] [Algebra R X] :
   invFun := toTopology t
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 lemma coe_algEquiv [CommSemiring R] [Semiring X] [Algebra R X] :
     ⇑(WithTopology.algEquiv R X t) = ofTopology :=
