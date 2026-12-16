@@ -254,9 +254,6 @@ theorem _root_.Filter.Tendsto.congr_germ {f g : β → γ} {l : Filter α} {l' :
     (h : f =ᶠ[l'] g) {φ : α → β} (hφ : Tendsto φ l l') : (f ∘ φ : Germ l γ) = g ∘ φ :=
   EventuallyEq.germ_eq (h.comp_tendsto hφ)
 
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")] alias Filter.Tendsto.congr_germ := Filter.Tendsto.congr_germ
-
 lemma isConstant_comp_tendsto {lc : Filter γ} {g : γ → α}
     (hf : (f : Germ l β).IsConstant) (hg : Tendsto g lc l) : IsConstant (f ∘ g : Germ lc β) := by
   rcases hf with ⟨b, hb⟩
@@ -391,16 +388,14 @@ theorem coe_smul [SMul M G] (n : M) (f : α → G) : ↑(n • f) = n • (f : G
   rfl
 
 @[to_additive (attr := simp, norm_cast)]
-theorem const_smul [SMul M G] (n : M) (a : G) : (↑(n • a) : Germ l G) = n • (↑a : Germ l G) :=
-  rfl
-
-@[to_additive (attr := simp, norm_cast)]
 theorem coe_pow [Pow G M] (f : α → G) (n : M) : ↑(f ^ n) = (f : Germ l G) ^ n :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
+@[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem const_pow [Pow G M] (a : G) (n : M) : (↑(a ^ n) : Germ l G) = (↑a : Germ l G) ^ n :=
   rfl
+
+@[deprecated (since := "2026-11-16")] alias const_nsmul := const_smul
 
 -- TODO: https://github.com/leanprover-community/mathlib4/pull/7432
 @[to_additive]
@@ -486,7 +481,7 @@ instance instHasDistribNeg [Mul G] [HasDistribNeg G] : HasDistribNeg (Germ l G) 
 instance instInvOneClass [InvOneClass G] : InvOneClass (Germ l G) :=
   ⟨congr(ofFun $inv_one)⟩
 
-@[to_additive subNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid G] : DivInvMonoid (Germ l G) where
   zpow z f := f ^ z
   zpow_zero' := Quotient.ind fun _ => congrArg ofFun <|

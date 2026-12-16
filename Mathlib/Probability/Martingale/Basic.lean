@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Probability.Process.Stopping
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Martingales
 
@@ -20,7 +23,7 @@ with respect to the filtration `ℱ` if `f i` is integrable, `f` is strongly ada
 submartingale with respect to the filtration `ℱ` if `f i` is integrable, `f` is strongly adapted
 with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 
-### Definitions
+## Definitions
 
 * `MeasureTheory.Martingale f ℱ μ`: `f` is a martingale with respect to filtration `ℱ` and
   measure `μ`.
@@ -29,14 +32,13 @@ with respect to `ℱ` and for all `i ≤ j`, `f i ≤ᵐ[μ] μ[f j | ℱ i]`.
 * `MeasureTheory.Submartingale f ℱ μ`: `f` is a submartingale with respect to filtration `ℱ` and
   measure `μ`.
 
-### Results
+## Results
 
 * `MeasureTheory.martingale_condExp f ℱ μ`: the sequence `fun i => μ[f | ℱ i]` is a
   martingale with respect to `ℱ` and `μ`.
 -/
 
 @[expose] public section
-
 
 open Filter
 
@@ -49,47 +51,49 @@ variable {Ω E ι : Type*} [Preorder ι] {m0 : MeasurableSpace Ω} {μ : Measure
 
 /-- A family of functions `f : ι → Ω → E` is a martingale with respect to a filtration `ℱ` if `f`
 is strongly adapted with respect to `ℱ` and for all `i ≤ j`, `μ[f j | ℱ i] =ᵐ[μ] f i`. -/
-def Martingale (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop :=
-  StronglyAdapted ℱ f ∧ ∀ i j, i ≤ j → μ[f j | ℱ i] =ᵐ[μ] f i
+structure Martingale (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop where
+  protected stronglyAdapted : StronglyAdapted ℱ f
+  condExp_ae_eq {i j : ι} (hij : i ≤ j) : μ[f j | ℱ i] =ᵐ[μ] f i
 
 /-- A family of integrable functions `f : ι → Ω → E` is a supermartingale with respect to a
 filtration `ℱ` if `f` is strongly adapted with respect to `ℱ` and for all `i ≤ j`,
 `μ[f j | ℱ.le i] ≤ᵐ[μ] f i`. -/
-def Supermartingale [LE E] (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop :=
-  StronglyAdapted ℱ f ∧ (∀ i j, i ≤ j → μ[f j | ℱ i] ≤ᵐ[μ] f i) ∧ ∀ i, Integrable (f i) μ
+structure Supermartingale [LE E] (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop where
+  protected stronglyAdapted : StronglyAdapted ℱ f
+  condExp_ae_le {i j : ι} (hij : i ≤ j) : μ[f j | ℱ i] ≤ᵐ[μ] f i
+  protected integrable (i : ι) : Integrable (f i) μ
 
 /-- A family of integrable functions `f : ι → Ω → E` is a submartingale with respect to a
 filtration `ℱ` if `f` is strongly adapted with respect to `ℱ` and for all `i ≤ j`,
 `f i ≤ᵐ[μ] μ[f j | ℱ.le i]`. -/
-def Submartingale [LE E] (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop :=
-  StronglyAdapted ℱ f ∧ (∀ i j, i ≤ j → f i ≤ᵐ[μ] μ[f j | ℱ i]) ∧ ∀ i, Integrable (f i) μ
+structure Submartingale [LE E] (f : ι → Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω) : Prop where
+  protected stronglyAdapted : StronglyAdapted ℱ f
+  condExp_ae_ge {i j : ι} (hij : i ≤ j) : f i ≤ᵐ[μ] μ[f j | ℱ i]
+  protected integrable (i : ι) : Integrable (f i) μ
 
 theorem martingale_const (ℱ : Filtration ι m0) (μ : Measure Ω) [IsFiniteMeasure μ] (x : E) :
-    Martingale (fun _ _ => x) ℱ μ :=
-  ⟨stronglyAdapted_const ℱ _, fun i j _ => by rw [condExp_const (ℱ.le _)]⟩
+    Martingale (fun _ _ => x) ℱ μ where
+  stronglyAdapted := stronglyAdapted_const ℱ _
+  condExp_ae_eq _ := by rw [condExp_const (ℱ.le _)]
 
 theorem martingale_const_fun [OrderBot ι] (ℱ : Filtration ι m0) (μ : Measure Ω)
     [SigmaFiniteFiltration μ ℱ]
     {f : Ω → E} (hf : StronglyMeasurable[ℱ ⊥] f) (hfint : Integrable f μ) :
-    Martingale (fun _ => f) ℱ μ := by
-  refine ⟨fun i => hf.mono <| ℱ.mono bot_le, fun i j _ => ?_⟩
-  rw [condExp_of_stronglyMeasurable (ℱ.le _) (hf.mono <| ℱ.mono bot_le) hfint]
+    Martingale (fun _ => f) ℱ μ where
+  stronglyAdapted _ := hf.mono <| ℱ.mono bot_le
+  condExp_ae_eq _ := by
+    rw [condExp_of_stronglyMeasurable (ℱ.le _) (hf.mono <| ℱ.mono bot_le) hfint]
 
 variable (E) in
-theorem martingale_zero (ℱ : Filtration ι m0) (μ : Measure Ω) : Martingale (0 : ι → Ω → E) ℱ μ :=
-  ⟨stronglyAdapted_zero E ℱ, fun i j _ => by simp⟩
+theorem martingale_zero (ℱ : Filtration ι m0) (μ : Measure Ω) : Martingale (0 : ι → Ω → E) ℱ μ where
+  stronglyAdapted := stronglyAdapted_zero E ℱ
+  condExp_ae_eq _ := by simp
 
 namespace Martingale
-
-protected theorem stronglyAdapted (hf : Martingale f ℱ μ) : StronglyAdapted ℱ f :=
-  hf.1
 
 protected theorem stronglyMeasurable (hf : Martingale f ℱ μ) (i : ι) :
     StronglyMeasurable[ℱ i] (f i) :=
   hf.stronglyAdapted i
-
-theorem condExp_ae_eq (hf : Martingale f ℱ μ) {i j : ι} (hij : i ≤ j) : μ[f j | ℱ i] =ᵐ[μ] f i :=
-  hf.2 i j hij
 
 variable [CompleteSpace E]
 
@@ -100,62 +104,62 @@ theorem setIntegral_eq [SigmaFiniteFiltration μ ℱ] (hf : Martingale f ℱ μ)
     {s : Set Ω} (hs : MeasurableSet[ℱ i] s) : ∫ ω in s, f i ω ∂μ = ∫ ω in s, f j ω ∂μ := by
   rw [← setIntegral_condExp (ℱ.le i) (hf.integrable j) hs]
   refine setIntegral_congr_ae (ℱ.le i s hs) ?_
-  filter_upwards [hf.2 i j hij] with _ heq _ using heq.symm
+  filter_upwards [hf.condExp_ae_eq hij] with _ heq _ using heq.symm
 
 lemma congr (hf : Martingale f ℱ μ) (hg : StronglyAdapted ℱ g) (h_eq : ∀ t, f t =ᵐ[μ] g t) :
-    Martingale g ℱ μ := by
-  refine ⟨hg, fun i j hij ↦ ?_⟩
-  calc μ[g j | ℱ i] =ᵐ[μ] μ[f j | ℱ i] := (condExp_congr_ae (h_eq j)).symm
-    _ =ᵐ[μ] g i := (hf.2 i j hij).trans (h_eq i)
+    Martingale g ℱ μ where
+  stronglyAdapted := hg
+  condExp_ae_eq {i j} hij := by
+    calc μ[g j | ℱ i] =ᵐ[μ] μ[f j | ℱ i] := (condExp_congr_ae (h_eq j)).symm
+      _ =ᵐ[μ] g i := (hf.condExp_ae_eq hij).trans (h_eq i)
 
-theorem add (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f + g) ℱ μ := by
-  refine ⟨hf.stronglyAdapted.add hg.stronglyAdapted, fun i j hij => ?_⟩
-  exact (condExp_add (hf.integrable j) (hg.integrable j) _).trans
-    ((hf.2 i j hij).add (hg.2 i j hij))
+theorem add (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f + g) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.add hg.stronglyAdapted
+  condExp_ae_eq {i j} hij := by
+    exact (condExp_add (hf.integrable j) (hg.integrable j) _).trans
+      ((hf.condExp_ae_eq hij).add (hg.condExp_ae_eq hij))
 
-theorem neg (hf : Martingale f ℱ μ) : Martingale (-f) ℱ μ :=
-  ⟨hf.stronglyAdapted.neg, fun i j hij => (condExp_neg ..).trans (hf.2 i j hij).neg⟩
+theorem neg (hf : Martingale f ℱ μ) : Martingale (-f) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.neg
+  condExp_ae_eq hij := (condExp_neg ..).trans (hf.condExp_ae_eq hij).neg
 
 theorem sub (hf : Martingale f ℱ μ) (hg : Martingale g ℱ μ) : Martingale (f - g) ℱ μ := by
   rw [sub_eq_add_neg]; exact hf.add hg.neg
 
-theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ := by
-  refine ⟨hf.stronglyAdapted.smul c, fun i j hij => ?_⟩
-  refine (condExp_smul ..).trans ((hf.2 i j hij).mono fun x hx => ?_)
-  simp only [Pi.smul_apply, hx]
+theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.smul c
+  condExp_ae_eq hij := by
+    refine (condExp_smul ..).trans ((hf.condExp_ae_eq hij).mono fun x hx => ?_)
+    simp only [Pi.smul_apply, hx]
 
-theorem supermartingale [Preorder E] (hf : Martingale f ℱ μ) : Supermartingale f ℱ μ :=
-  ⟨hf.1, fun i j hij => (hf.2 i j hij).le, fun i => hf.integrable i⟩
+theorem supermartingale [Preorder E] (hf : Martingale f ℱ μ) : Supermartingale f ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted
+  condExp_ae_le hij := (hf.condExp_ae_eq hij).le
+  integrable := hf.integrable
 
-theorem submartingale [Preorder E] (hf : Martingale f ℱ μ) : Submartingale f ℱ μ :=
-  ⟨hf.1, fun i j hij => (hf.2 i j hij).symm.le, fun i => hf.integrable i⟩
+theorem submartingale [Preorder E] (hf : Martingale f ℱ μ) : Submartingale f ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted
+  condExp_ae_ge hij := (hf.condExp_ae_eq hij).symm.le
+  integrable := hf.integrable
 
 end Martingale
 
 theorem martingale_iff [CompleteSpace E] [PartialOrder E] :
     Martingale f ℱ μ ↔ Supermartingale f ℱ μ ∧ Submartingale f ℱ μ :=
   ⟨fun hf => ⟨hf.supermartingale, hf.submartingale⟩, fun ⟨hf₁, hf₂⟩ =>
-    ⟨hf₁.1, fun i j hij => (hf₁.2.1 i j hij).antisymm (hf₂.2.1 i j hij)⟩⟩
+    { stronglyAdapted := hf₁.stronglyAdapted
+      condExp_ae_eq hij := (hf₁.condExp_ae_le hij).antisymm (hf₂.condExp_ae_ge hij) }⟩
 
 theorem martingale_condExp [CompleteSpace E] (f : Ω → E) (ℱ : Filtration ι m0) (μ : Measure Ω)
-    [SigmaFiniteFiltration μ ℱ] : Martingale (fun i => μ[f | ℱ i]) ℱ μ :=
-  ⟨fun _ => stronglyMeasurable_condExp, fun _ j hij => condExp_condExp_of_le (ℱ.mono hij) (ℱ.le j)⟩
+    [SigmaFiniteFiltration μ ℱ] : Martingale (fun i => μ[f | ℱ i]) ℱ μ where
+  stronglyAdapted _ := stronglyMeasurable_condExp
+  condExp_ae_eq {_ j} hij := condExp_condExp_of_le (ℱ.mono hij) (ℱ.le j)
 
 namespace Supermartingale
-
-protected theorem stronglyAdapted [LE E] (hf : Supermartingale f ℱ μ) : StronglyAdapted ℱ f :=
-  hf.1
 
 protected theorem stronglyMeasurable [LE E] (hf : Supermartingale f ℱ μ) (i : ι) :
     StronglyMeasurable[ℱ i] (f i) :=
   hf.stronglyAdapted i
-
-protected theorem integrable [LE E] (hf : Supermartingale f ℱ μ) (i : ι) : Integrable (f i) μ :=
-  hf.2.2 i
-
-theorem condExp_ae_le [LE E] (hf : Supermartingale f ℱ μ) {i j : ι} (hij : i ≤ j) :
-    μ[f j | ℱ i] ≤ᵐ[μ] f i :=
-  hf.2.1 i j hij
 
 variable [CompleteSpace E]
 
@@ -165,77 +169,80 @@ theorem setIntegral_le [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule 
     ∫ ω in s, f j ω ∂μ ≤ ∫ ω in s, f i ω ∂μ := by
   rw [← setIntegral_condExp (ℱ.le i) (hf.integrable j) hs]
   refine setIntegral_mono_ae integrable_condExp.integrableOn (hf.integrable i).integrableOn ?_
-  filter_upwards [hf.2.1 i j hij] with _ heq using heq
+  filter_upwards [hf.condExp_ae_le hij] with _ heq using heq
 
 lemma congr [LE E] (hf : Supermartingale f ℱ μ) (hg : StronglyAdapted ℱ g)
     (h_eq : ∀ t, f t =ᵐ[μ] g t) :
-    Supermartingale g ℱ μ := by
-  refine ⟨hg, fun i j hij ↦ ?_, fun i ↦ (integrable_congr (h_eq i)).mp (hf.integrable i)⟩
-  filter_upwards [condExp_ae_le hf hij, condExp_congr_ae (h_eq j), h_eq i] with ω h_le hcond h_eq
-  rwa [← hcond, ← h_eq]
+    Supermartingale g ℱ μ where
+  stronglyAdapted := hg
+  condExp_ae_le {i j} hij := by
+    filter_upwards [hf.condExp_ae_le hij, condExp_congr_ae (h_eq j), h_eq i] with ω h_le hcond h_eq
+    rwa [← hcond, ← h_eq]
+  integrable i := (hf.integrable i).congr (h_eq i)
 
 theorem add [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ)
-    (hg : Supermartingale g ℱ μ) : Supermartingale (f + g) ℱ μ := by
-  refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
-  refine (condExp_add (hf.integrable j) (hg.integrable j) _).le.trans ?_
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+    (hg : Supermartingale g ℱ μ) : Supermartingale (f + g) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.add hg.stronglyAdapted
+  integrable i := (hf.integrable i).add (hg.integrable i)
+  condExp_ae_le {i j} hij := by
+    refine (condExp_add (hf.integrable j) (hg.integrable j) _).le.trans ?_
+    exact (hf.condExp_ae_le hij).add_le_add (hg.condExp_ae_le hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E]
     (hf : Supermartingale f ℱ μ) (hg : Martingale g ℱ μ) : Supermartingale (f + g) ℱ μ :=
   hf.add hg.supermartingale
 
 theorem neg [Preorder E] [AddLeftMono E] (hf : Supermartingale f ℱ μ) :
-    Submartingale (-f) ℱ μ := by
-  refine ⟨hf.1.neg, fun i j hij => ?_, fun i => (hf.2.2 i).neg⟩
-  refine EventuallyLE.trans ?_ (condExp_neg ..).symm.le
-  filter_upwards [hf.2.1 i j hij] with _ _
-  simpa
+    Submartingale (-f) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.neg
+  integrable i := (hf.integrable i).neg
+  condExp_ae_ge hij := by
+    refine EventuallyLE.trans ?_ (condExp_neg ..).symm.le
+    filter_upwards [hf.condExp_ae_le hij] with _ _
+    simpa
 
 end Supermartingale
 
 namespace Submartingale
 
-protected theorem stronglyAdapted [LE E] (hf : Submartingale f ℱ μ) : StronglyAdapted ℱ f :=
-  hf.1
-
 protected theorem stronglyMeasurable [LE E] (hf : Submartingale f ℱ μ) (i : ι) :
     StronglyMeasurable[ℱ i] (f i) :=
   hf.stronglyAdapted i
 
-protected theorem integrable [LE E] (hf : Submartingale f ℱ μ) (i : ι) : Integrable (f i) μ :=
-  hf.2.2 i
-
 theorem ae_le_condExp [LE E] (hf : Submartingale f ℱ μ) {i j : ι} (hij : i ≤ j) :
     f i ≤ᵐ[μ] μ[f j | ℱ i] :=
-  hf.2.1 i j hij
+  hf.condExp_ae_ge hij
 
 variable [CompleteSpace E]
 
 lemma congr [LE E] (hf : Submartingale f ℱ μ) (hg : StronglyAdapted ℱ g)
     (h_eq : ∀ t, f t =ᵐ[μ] g t) :
-    Submartingale g ℱ μ := by
-  refine ⟨hg, fun i j hij ↦ ?_, fun i ↦ (integrable_congr (h_eq i)).mp (hf.integrable i)⟩
-  exact (Filter.eventuallyLE_congr (h_eq i) (condExp_congr_ae (h_eq j))).mp (ae_le_condExp hf hij)
+    Submartingale g ℱ μ where
+  stronglyAdapted := hg
+  integrable i := (hf.integrable i).congr (h_eq i)
+  condExp_ae_ge {i j} hij :=
+    (Filter.eventuallyLE_congr (h_eq i) (condExp_congr_ae (h_eq j))).mp (hf.condExp_ae_ge hij)
 
 theorem add [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
-    (hg : Submartingale g ℱ μ) : Submartingale (f + g) ℱ μ := by
-  refine ⟨hf.1.add hg.1, fun i j hij => ?_, fun i => (hf.2.2 i).add (hg.2.2 i)⟩
-  refine EventuallyLE.trans ?_ (condExp_add (hf.integrable j) (hg.integrable j) _).symm.le
-  filter_upwards [hf.2.1 i j hij, hg.2.1 i j hij]
-  intros
-  refine add_le_add ?_ ?_ <;> assumption
+    (hg : Submartingale g ℱ μ) : Submartingale (f + g) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.add hg.stronglyAdapted
+  integrable i := (hf.integrable i).add (hg.integrable i)
+  condExp_ae_ge {i j} hij := by
+    refine EventuallyLE.trans ?_ (condExp_add (hf.integrable j) (hg.integrable j) _).symm.le
+    exact (hf.condExp_ae_ge hij).add_le_add (hg.condExp_ae_ge hij)
 
 theorem add_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ)
     (hg : Martingale g ℱ μ) : Submartingale (f + g) ℱ μ :=
   hf.add hg.submartingale
 
 theorem neg [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ) :
-    Supermartingale (-f) ℱ μ := by
-  refine ⟨hf.1.neg, fun i j hij => (condExp_neg ..).le.trans ?_, fun i => (hf.2.2 i).neg⟩
-  filter_upwards [hf.2.1 i j hij] with _ _
-  simpa
+    Supermartingale (-f) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.neg
+  integrable i := (hf.integrable i).neg
+  condExp_ae_le hij := by
+    refine (condExp_neg ..).le.trans ?_
+    filter_upwards [hf.condExp_ae_ge hij] with _ _
+    simpa
 
 /-- The converse of this lemma is `MeasureTheory.submartingale_of_setIntegral_le`. -/
 theorem setIntegral_le [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
@@ -256,17 +263,18 @@ theorem sub_martingale [Preorder E] [AddLeftMono E] (hf : Submartingale f ℱ μ
 protected theorem sup [Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E]
     [IsOrderedModule ℝ E] {f g : ι → Ω → E} (hf : Submartingale f ℱ μ)
     (hg : Submartingale g ℱ μ) :
-    Submartingale (f ⊔ g) ℱ μ := by
-  refine ⟨fun i =>
-    @StronglyMeasurable.sup _ _ _ _ (ℱ i) _ _ _ (hf.stronglyAdapted i) (hg.stronglyAdapted i),
-    fun i j hij => ?_, fun i => Integrable.sup (hf.integrable _) (hg.integrable _)⟩
-  refine EventuallyLE.sup_le ?_ ?_
-  · exact EventuallyLE.trans (hf.2.1 i j hij)
-      (condExp_mono (hf.integrable _) (Integrable.sup (hf.integrable j) (hg.integrable j))
-        (Eventually.of_forall fun x => le_sup_left))
-  · exact EventuallyLE.trans (hg.2.1 i j hij)
-      (condExp_mono (hg.integrable _) (Integrable.sup (hf.integrable j) (hg.integrable j))
-        (Eventually.of_forall fun x => le_sup_right))
+    Submartingale (f ⊔ g) ℱ μ where
+  stronglyAdapted i :=
+    @StronglyMeasurable.sup _ _ _ _ (ℱ i) _ _ _ (hf.stronglyAdapted i) (hg.stronglyAdapted i)
+  integrable i := Integrable.sup (hf.integrable i) (hg.integrable i)
+  condExp_ae_ge {i j} hij := by
+    refine EventuallyLE.sup_le ?_ ?_
+    · exact EventuallyLE.trans (hf.condExp_ae_ge hij)
+        (condExp_mono (hf.integrable _) (Integrable.sup (hf.integrable j) (hg.integrable j))
+          (Eventually.of_forall fun x => le_sup_left))
+    · exact EventuallyLE.trans (hg.condExp_ae_ge hij)
+        (condExp_mono (hg.integrable _) (Integrable.sup (hf.integrable j) (hg.integrable j))
+          (Eventually.of_forall fun x => le_sup_right))
 
 protected theorem pos [Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E]
     [IsOrderedModule ℝ E] {f : ι → Ω → E} (hf : Submartingale f ℱ μ) :
@@ -281,29 +289,33 @@ theorem submartingale_of_setIntegral_le [SigmaFiniteFiltration μ ℱ]
     {f : ι → Ω → ℝ} (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i j : ι,
       i ≤ j → ∀ s : Set Ω, MeasurableSet[ℱ i] s → ∫ ω in s, f i ω ∂μ ≤ ∫ ω in s, f j ω ∂μ) :
-    Submartingale f ℱ μ := by
-  refine ⟨hadp, fun i j hij => ?_, hint⟩
-  suffices f i ≤ᵐ[μ.trim (ℱ.le i)] μ[f j | ℱ i] by exact ae_le_of_ae_le_trim this
-  suffices 0 ≤ᵐ[μ.trim (ℱ.le i)] μ[f j | ℱ i] - f i by
-    filter_upwards [this] with x hx
-    rwa [← sub_nonneg]
-  refine ae_nonneg_of_forall_setIntegral_nonneg
-    ((integrable_condExp.sub (hint i)).trim _ (stronglyMeasurable_condExp.sub <| hadp i))
-      fun s hs _ => ?_
-  specialize hf i j hij s hs
-  rwa [← setIntegral_trim _ (stronglyMeasurable_condExp.sub <| hadp i) hs,
-    integral_sub' integrable_condExp.integrableOn (hint i).integrableOn, sub_nonneg,
-    setIntegral_condExp (ℱ.le i) (hint j) hs]
+    Submartingale f ℱ μ where
+  stronglyAdapted := hadp
+  integrable := hint
+  condExp_ae_ge {i j} hij := by
+    suffices f i ≤ᵐ[μ.trim (ℱ.le i)] μ[f j | ℱ i] by exact ae_le_of_ae_le_trim this
+    suffices 0 ≤ᵐ[μ.trim (ℱ.le i)] μ[f j | ℱ i] - f i by
+      filter_upwards [this] with x hx
+      rwa [← sub_nonneg]
+    refine ae_nonneg_of_forall_setIntegral_nonneg
+      ((integrable_condExp.sub (hint i)).trim _ (stronglyMeasurable_condExp.sub <| hadp i))
+        fun s hs _ => ?_
+    specialize hf i j hij s hs
+    rwa [← setIntegral_trim _ (stronglyMeasurable_condExp.sub <| hadp i) hs,
+      integral_sub' integrable_condExp.integrableOn (hint i).integrableOn, sub_nonneg,
+      setIntegral_condExp (ℱ.le i) (hint j) hs]
 
 variable [CompleteSpace E]
 
 theorem submartingale_of_condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
     [SigmaFiniteFiltration μ ℱ] {f : ι → Ω → E} (hadp : StronglyAdapted ℱ f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i j, i ≤ j → 0 ≤ᵐ[μ] μ[f j - f i | ℱ i]) :
-    Submartingale f ℱ μ := by
-  refine ⟨hadp, fun i j hij => ?_, hint⟩
-  rw [← condExp_of_stronglyMeasurable (ℱ.le _) (hadp _) (hint _), ← eventually_sub_nonneg]
-  exact EventuallyLE.trans (hf i j hij) (condExp_sub (hint _) (hint _) _).le
+    Submartingale f ℱ μ where
+  stronglyAdapted := hadp
+  condExp_ae_ge {i j} hij := by
+    rw [← condExp_of_stronglyMeasurable (ℱ.le _) (hadp _) (hint _), ← eventually_sub_nonneg]
+    exact EventuallyLE.trans (hf i j hij) (condExp_sub (hint _) (hint _) _).le
+  integrable := hint
 
 theorem Submartingale.condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
     {f : ι → Ω → E} (hf : Submartingale f ℱ μ) {i j : ι}
@@ -313,7 +325,7 @@ theorem Submartingale.condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
   refine EventuallyLE.trans ?_ (condExp_sub (hf.integrable _) (hf.integrable _) _).symm.le
   rw [eventually_sub_nonneg,
     condExp_of_stronglyMeasurable (ℱ.le _) (hf.stronglyAdapted _) (hf.integrable _)]
-  exact hf.2.1 i j hij
+  exact hf.condExp_ae_ge hij
 
 theorem submartingale_iff_condExp_sub_nonneg [PartialOrder E] [IsOrderedAddMonoid E]
     [SigmaFiniteFiltration μ ℱ] {f : ι → Ω → E} :
@@ -340,10 +352,12 @@ variable {F : Type*} [NormedAddCommGroup F] [PartialOrder F] [NormedSpace ℝ F]
   [IsOrderedModule ℝ F]
 
 theorem smul_nonneg {f : ι → Ω → F} {c : ℝ} (hc : 0 ≤ c) (hf : Supermartingale f ℱ μ) :
-    Supermartingale (c • f) ℱ μ := by
-  refine ⟨hf.1.smul c, fun i j hij => ?_, fun i => (hf.2.2 i).smul c⟩
-  filter_upwards [condExp_smul c (f j) (ℱ i), hf.2.1 i j hij] with ω hω hle
-  simpa only [hω, Pi.smul_apply] using smul_le_smul_of_nonneg_left hle hc
+    Supermartingale (c • f) ℱ μ where
+  stronglyAdapted := hf.stronglyAdapted.smul c
+  integrable i := (hf.integrable i).smul c
+  condExp_ae_le {i j} hij := by
+    filter_upwards [condExp_smul c (f j) (ℱ i), hf.condExp_ae_le hij] with ω hω hle
+    simpa only [hω, Pi.smul_apply] using smul_le_smul_of_nonneg_left hle hc
 
 theorem smul_nonpos [IsOrderedAddMonoid F] {f : ι → Ω → F} {c : ℝ}
     (hc : c ≤ 0) (hf : Supermartingale f ℱ μ) :
@@ -410,16 +424,18 @@ variable [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E] [ClosedIciTop
 
 theorem submartingale_nat [IsFiniteMeasure μ] {f : ℕ → Ω → E} (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, f i ≤ᵐ[μ] μ[f (i + 1) | 𝒢 i]) :
-    Submartingale f 𝒢 μ := by
-  refine ⟨hadp, fun i j hij ↦ ?_, hint⟩
-  induction j, hij using Nat.le_induction with
-  | base =>
-    refine ae_of_all _ fun _ ↦ ?_
-    rw [condExp_of_stronglyMeasurable (𝒢.le i) (hadp i) (hint i)]
-  | succ k hik hk =>
-    filter_upwards [hk, condExp_mono (hint k) integrable_condExp (hf k),
-      𝒢.condExp_condExp (f (k + 1)) hik] with ω hω1 hω2 hω3
-    grw [hω1, hω2, hω3]
+    Submartingale f 𝒢 μ where
+  stronglyAdapted := hadp
+  integrable := hint
+  condExp_ae_ge {i j} hij := by
+    induction j, hij using Nat.le_induction with
+    | base =>
+      refine ae_of_all _ fun _ ↦ ?_
+      rw [condExp_of_stronglyMeasurable (𝒢.le i) (hadp i) (hint i)]
+    | succ k hik hk =>
+      filter_upwards [hk, condExp_mono (hint k) integrable_condExp (hf k),
+        𝒢.condExp_condExp (f (k + 1)) hik] with ω hω1 hω2 hω3
+      grw [hω1, hω2, hω3]
 
 theorem supermartingale_nat [IsFiniteMeasure μ] {f : ℕ → Ω → E} (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, μ[f (i + 1) | 𝒢 i] ≤ᵐ[μ] f i) :
@@ -458,7 +474,7 @@ theorem Submartingale.zero_le_of_predictable [SigmaFiniteFiltration μ 𝒢] {f 
   induction n with
   | zero => rfl
   | succ k ih =>
-    exact ih.trans ((hfmgle.2.1 k (k + 1) k.le_succ).trans_eq <| Germ.coe_eq.mp <|
+    exact ih.trans ((hfmgle.condExp_ae_ge k.le_succ).trans_eq <| Germ.coe_eq.mp <|
     congr($(condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _) <| hfmgle.integrable _)))
 
 /-- A predictable supermartingale is a.e. less than or equal to its initial state. -/
@@ -469,7 +485,7 @@ theorem Supermartingale.le_zero_of_predictable [SigmaFiniteFiltration μ 𝒢] {
   | zero => rfl
   | succ k ih =>
     exact ((Germ.coe_eq.mp <| congr(Germ.ofFun $(condExp_of_stronglyMeasurable (𝒢.le _)
-      (hfadp _) <| hfmgle.integrable _))).symm.trans_le (hfmgle.2.1 k (k + 1) k.le_succ)).trans ih
+      (hfadp _) <| hfmgle.integrable _))).symm.trans_le (hfmgle.condExp_ae_le k.le_succ)).trans ih
 
 end Preorder
 
@@ -478,16 +494,17 @@ end SubSuper
 theorem martingale_nat [CompleteSpace E] [IsFiniteMeasure μ]
     {f : ℕ → Ω → E} (hadp : StronglyAdapted 𝒢 f)
     (hint : ∀ i, Integrable (f i) μ) (hf : ∀ i, f i =ᵐ[μ] μ[f (i + 1) | 𝒢 i]) :
-    Martingale f 𝒢 μ := by
-  refine ⟨hadp, fun i j hij ↦ ?_⟩
-  induction j, hij using Nat.le_induction with
-  | base =>
-    refine ae_of_all _ fun _ ↦ ?_
-    rw [condExp_of_stronglyMeasurable (𝒢.le i) (hadp i) (hint i)]
-  | succ k hik hk =>
-    filter_upwards [hk, condExp_congr_ae (hf k), 𝒢.condExp_condExp (f (k + 1)) hik]
-      with ω hω1 hω2 hω3
-    rw [← hω1, hω2, hω3]
+    Martingale f 𝒢 μ where
+  stronglyAdapted := hadp
+  condExp_ae_eq {i j} hij := by
+    induction j, hij using Nat.le_induction with
+    | base =>
+      refine ae_of_all _ fun _ ↦ ?_
+      rw [condExp_of_stronglyMeasurable (𝒢.le i) (hadp i) (hint i)]
+    | succ k hik hk =>
+      filter_upwards [hk, condExp_congr_ae (hf k), 𝒢.condExp_condExp (f (k + 1)) hik]
+        with ω hω1 hω2 hω3
+      rw [← hω1, hω2, hω3]
 
 theorem martingale_of_setIntegral_eq_succ [CompleteSpace E] [IsFiniteMeasure μ] {f : ℕ → Ω → E}
     (hadp : StronglyAdapted 𝒢 f) (hint : ∀ i, Integrable (f i) μ)
@@ -517,7 +534,7 @@ theorem Martingale.eq_zero_of_predictable [CompleteSpace E] [SigmaFiniteFiltrati
   | zero => rfl
   | succ k ih =>
     exact ((Germ.coe_eq.mp congr(Germ.ofFun $(condExp_of_stronglyMeasurable (𝒢.le _) (hfadp _)
-      (hfmgle.integrable _)))).symm.trans (hfmgle.2 k (k + 1) k.le_succ)).trans ih
+      (hfmgle.integrable _)))).symm.trans (hfmgle.condExp_ae_eq k.le_succ)).trans ih
 
 section IsStronglyPredictable
 

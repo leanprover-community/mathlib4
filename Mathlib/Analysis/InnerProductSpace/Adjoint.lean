@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adjoint of operators on Hilbert spaces
@@ -38,7 +40,7 @@ finite-dimensional spaces.
 
 ## References
 
-* [Sheldon Axler, *Linear Algebra Done Right*][axler2024]
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
 
 ## Tags
 
@@ -58,7 +60,6 @@ variable [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] [InnerProductSpac
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 /-! ### Adjoint operator -/
-
 
 open InnerProductSpace
 
@@ -183,9 +184,6 @@ theorem _root_.Submodule.adjoint_orthogonalProjectionOnto (U : Submodule 𝕜 E)
     (U.orthogonalProjectionOnto : E →L[𝕜] U)† = U.subtypeL := by
   rw [← U.adjoint_subtypeL, adjoint_adjoint]
 
-@[deprecated (since := "2026-05-05")] alias _root_.Submodule.adjoint_orthogonalProjection :=
-  Submodule.adjoint_orthogonalProjectionOnto
-
 theorem orthogonal_ker (T : E →L[𝕜] F) :
     T.kerᗮ = T†.range.topologicalClosure := by
   rw [← Submodule.orthogonal_orthogonal_eq_closure]
@@ -225,7 +223,7 @@ theorem ker_le_ker_iff_range_le_range [FiniteDimensional 𝕜 E] {T U : E →L[�
   have := FiniteDimensional.completeSpace 𝕜 E
   simpa [orthogonal_ker, hT.clm_adjoint_eq, hU.clm_adjoint_eq] using Submodule.orthogonal_le h
 
-/-- Infinite-dimensional version of 7.64(b) in [axler2024]. -/
+/-- Infinite-dimensional version of 7.64(b) in {cite "axler2024"}[Axler 2024]. -/
 theorem ker_adjoint_comp_self (T : E →L[𝕜] F) : (T† ∘L T).ker = T.ker := by
   refine le_antisymm (fun _ _ ↦ ?_) fun _ _ ↦ by simp_all
   rw [LinearMap.mem_ker, ← inner_self_eq_zero (𝕜 := 𝕜), coe_coe, ← adjoint_inner_left]
@@ -352,7 +350,6 @@ end ContinuousLinearMap
 
 /-! ### Self-adjoint operators -/
 
-
 namespace IsSelfAdjoint
 
 open ContinuousLinearMap
@@ -433,38 +430,25 @@ theorem IsStarNormal.ker_adjoint_eq_ker (hT : IsStarNormal T) :
     (adjoint T).ker = T.ker :=
   Submodule.ext hT.adjoint_apply_eq_zero_iff
 
-/-- The range of a normal operator is pairwise orthogonal to its kernel.
+/--
+The range of a normal operator is pairwise orthogonal to its kernel.
 
 This is a weaker version of `LinearMap.IsSymmetric.orthogonal_range`
-but with stronger type class assumptions (i.e., `CompleteSpace`). -/
+but with stronger type class assumptions (i.e., `CompleteSpace`).
+-/
 theorem IsStarNormal.orthogonal_range (hT : IsStarNormal T) : T.rangeᗮ = T.ker :=
   T.orthogonal_range ▸ hT.ker_adjoint_eq_ker
 
-/- TODO: As we have a more general result of this for elements in non-unital C⋆-algebras
-(see `Mathlib/Analysis/CStarAlgebra/Projection.lean`), we will want to simplify the proof
-by using the complexification of an inner product space over `𝕜`. -/
-/-- An idempotent operator is self-adjoint iff it is normal. -/
-theorem IsIdempotentElem.isSelfAdjoint_iff_isStarNormal (hT : IsIdempotentElem T) :
-    IsSelfAdjoint T ↔ IsStarNormal T := by
-  refine ⟨fun h => by rw [isStarNormal_iff, h], fun h => ?_⟩
-  suffices T = star T * T from this ▸ IsSelfAdjoint.star_mul_self _
-  rw [← sub_eq_zero, ContinuousLinearMap.ext_iff]
-  simp_rw [zero_apply, ← norm_eq_zero (E := E)]
-  have :=
-    calc (∀ x : E, ‖(T - star T * T) x‖ = 0) ↔ ∀ x, ‖(adjoint (1 - T)) (T x)‖ = 0 := by
-          simp [star_eq_adjoint, one_def]
-      _ ↔ ∀ x, ‖(1 - T) (T x)‖ = 0 := by
-          simp only [isStarNormal_iff_norm_eq_adjoint.mp h.one_sub]
-      _ ↔ ∀ x, ‖(T - T * T) x‖ = 0 := by simp
-      _ ↔ T - T * T = 0 := by simp only [norm_eq_zero, ContinuousLinearMap.ext_iff, zero_apply]
-      _ ↔ IsIdempotentElem T := by simp only [sub_eq_zero, IsIdempotentElem, eq_comm]
-  exact this.mpr hT
+@[deprecated _root_.IsIdempotentElem.isSelfAdjoint_iff_isStarNormal +typeChanged
+  (since := "2026-12-04")]
+protected theorem IsIdempotentElem.isSelfAdjoint_iff_isStarNormal (hT : IsIdempotentElem T) :
+    IsSelfAdjoint T ↔ IsStarNormal T := hT.isSelfAdjoint_iff_isStarNormal
 
-/-- A continuous linear map is a star projection iff it is idempotent and normal. -/
-theorem isStarProjection_iff_isIdempotentElem_and_isStarNormal :
-    IsStarProjection T ↔ IsIdempotentElem T ∧ IsStarNormal T := by
-  rw [isStarProjection_iff, and_congr_right_iff]
-  exact fun h => IsIdempotentElem.isSelfAdjoint_iff_isStarNormal h
+@[deprecated isStarProjection_iff_isIdempotentElem_and_isStarNormal +typeChanged
+  (since := "2026-12-04")]
+protected theorem isStarProjection_iff_isIdempotentElem_and_isStarNormal :
+    IsStarProjection T ↔ IsIdempotentElem T ∧ IsStarNormal T :=
+  isStarProjection_iff_isIdempotentElem_and_isStarNormal
 
 theorem isStarProjection_iff_isSymmetricProjection :
     IsStarProjection T ↔ T.IsSymmetricProjection := by
@@ -626,21 +610,21 @@ theorem IsSymmetric.adjoint_eq {A : E →ₗ[𝕜] E} (hA : A.IsSymmetric) :
 lemma adjoint_id : (.id : E →ₗ[𝕜] E).adjoint = .id := by simp
 lemma adjoint_one : (1 : E →ₗ[𝕜] E).adjoint = 1 := by simp
 
-/-- 7.6(b) from [axler2024].
+/-- 7.6(b) from {cite "axler2024"}[Axler 2024].
 See `ContinuousLinearMap.orthogonal_ker` for the infinite-dimensional version. -/
 lemma orthogonal_ker (A : E →ₗ[𝕜] F) : A.kerᗮ = A.adjoint.range := by
   have := FiniteDimensional.completeSpace 𝕜 E
   have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.orthogonal_ker
 
-/-- 7.6(a) from [axler2024].
+/-- 7.6(a) from {cite "axler2024"}[Axler 2024].
 See `ContinuousLinearMap.orthogonal_range` for the infinite-dimensional version. -/
 lemma orthogonal_range (A : E →ₗ[𝕜] F) : A.rangeᗮ = A.adjoint.ker := by
   have := FiniteDimensional.completeSpace 𝕜 E
   have := FiniteDimensional.completeSpace 𝕜 F
   simpa using! A.toContinuousLinearMap.orthogonal_range
 
-/-- 7.64(b) in [axler2024] -/
+/-- 7.64(b) in {cite "axler2024"}[Axler 2024] -/
 lemma ker_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).ker = A.ker := by
   have := FiniteDimensional.completeSpace 𝕜 E
   have := FiniteDimensional.completeSpace 𝕜 F
@@ -667,7 +651,7 @@ lemma self_comp_adjoint_injective_iff (A : E →ₗ[𝕜] F) :
     Function.Injective (A ∘ A.adjoint) ↔ Function.Injective A.adjoint := by
   simpa using A.adjoint.adjoint_comp_self_injective_iff
 
-/-- 7.64(c) in [axler2024]. -/
+/-- 7.64(c) in {cite "axler2024"}[Axler 2024]. -/
 lemma range_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).range = A.adjoint.range :=
   calc
     (A.adjoint ∘ₗ A).range = (A.adjoint ∘ₗ A).kerᗮ := by simp [orthogonal_ker]
@@ -676,7 +660,7 @@ lemma range_adjoint_comp_self (A : E →ₗ[𝕜] F) : (A.adjoint ∘ₗ A).rang
 lemma range_self_comp_adjoint (A : E →ₗ[𝕜] F) : (A ∘ₗ A.adjoint).range = A.range := by
   simpa using A.adjoint.range_adjoint_comp_self
 
-/-- Part of 7.64(d) in [axler2024]. -/
+/-- Part of 7.64(d) in {cite "axler2024"}[Axler 2024]. -/
 theorem finrank_range_adjoint (A : E →ₗ[𝕜] F) :
     Module.finrank 𝕜 A.adjoint.range = Module.finrank 𝕜 A.range := calc
   _ = Module.finrank 𝕜 F - Module.finrank 𝕜 A.adjoint.ker := by
@@ -896,12 +880,14 @@ end ContinuousLinearMap
 namespace LinearIsometryEquiv
 
 open ContinuousLinearMap ContinuousLinearEquiv in
-/-- An isometric linear equivalence of two Hilbert spaces induces an equivalence of
+/--
+An isometric linear equivalence of two Hilbert spaces induces an equivalence of
 ⋆-algebras of their endomorphisms.
 
 When `H = K`, this is exactly `Unitary.conjStarAlgAut`
 (see `Unitary.conjStarAlgEquiv_unitaryLinearIsometryEquiv` and
-`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`). -/
+`Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv`).
+-/
 def conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : (H →L[𝕜] H) ≃⋆ₐ[𝕜] (K →L[𝕜] K) :=
   .ofAlgEquiv e.toContinuousLinearEquiv.conjContinuousAlgEquiv fun x ↦ by
     simp [star_eq_adjoint, conjContinuousAlgEquiv_apply, ← toContinuousLinearEquiv_symm, comp_assoc]
