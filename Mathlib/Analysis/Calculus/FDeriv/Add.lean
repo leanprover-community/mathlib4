@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.FDeriv.Linear
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive operations on derivatives
 
@@ -45,7 +48,7 @@ variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 variable {R : Type*} [Monoid R] [DistribMulAction R F] [SMulCommClass 𝕜 R F]
   [ContinuousConstSMul R F]
 
-/-! ### Derivative of a function multiplied by a constant -/
+/-! ## Derivative of a function multiplied by a constant -/
 
 @[to_fun]
 theorem HasFDerivAtFilter.const_smul (h : HasFDerivAtFilter f f' L) (c : R) :
@@ -180,7 +183,7 @@ lemma fderivWithin_neg' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} :
 
 section Add
 
-/-! ### Derivative of the sum of two functions -/
+/-! ## Derivative of the sum of two functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -386,7 +389,7 @@ end AddConst
 
 section Sum
 
-/-! ### Derivative of a finite sum of functions -/
+/-! ## Derivative of a finite sum of functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -458,7 +461,7 @@ end Sum
 
 section Neg
 
-/-! ### Derivative of the negative of a function -/
+/-! ## Derivative of the negative of a function -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -537,7 +540,7 @@ end Neg
 
 section Sub
 
-/-! ### Derivative of the difference of two functions -/
+/-! ## Derivative of the difference of two functions -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -785,7 +788,7 @@ end SubConst
 
 section CompAdd
 
-/-! ### Derivative of the composition with a translation -/
+/-! ## Derivative of the composition with a translation -/
 
 open scoped Pointwise Topology
 

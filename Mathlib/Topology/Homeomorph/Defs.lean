@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Maps.OpenQuotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homeomorphisms
 
@@ -84,7 +87,7 @@ protected def symm (h : X ≃ₜ Y) : Y ≃ₜ X where
 theorem symm_bijective : Function.Bijective (Homeomorph.symm : (X ≃ₜ Y) → Y ≃ₜ X) :=
   Function.bijective_iff_has_inverse.mpr ⟨_, symm_symm, symm_symm⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : X ≃ₜ Y) : Y → X :=
   h.symm
 

@@ -13,6 +13,9 @@ public import Mathlib.Tactic.IntervalCases
 
 import Mathlib.GroupTheory.GroupAction.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Blocks
 
 Given `SMul G X`, an action of a type `G` on a type `X`, we define
@@ -46,7 +49,7 @@ The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## References
 
-We follow [Wielandt-1964].
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 @[expose] public section

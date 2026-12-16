@@ -12,6 +12,9 @@ public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
 public import Mathlib.Tactic.DeclarationNames
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linters for Mathlib
 
@@ -60,7 +63,7 @@ end Batteries.Linter
 namespace Mathlib.Linter
 
 /-!
-### `dupNamespace` linter
+## `dupNamespace` linter
 
 The `dupNamespace` linter produces a warning when a component of a declaration name is repeated
 several times. The repetition does not have to be consecutive. Examples: `Nat.Nat.foo`,

@@ -63,7 +63,7 @@ variable [Norm E] [Norm F]
 
 section Defs
 
-/-! ### Definitions -/
+/-! ## Definitions -/
 
 /-- This version of the Landau notation `IsBigOWith C l f g` where `f` and `g` are two functions on
 a type `α` and `l` is a filter on `α`, means that eventually for `l`, `‖f‖` is bounded by `C * ‖g‖`.

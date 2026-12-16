@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Walks
 
@@ -19,7 +22,7 @@ homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph
-counterparts in [Chou1994].
+counterparts in {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -31,6 +34,10 @@ counterparts in [Chou1994].
 * `SimpleGraph.Walk.darts`: The list of darts a walk visits in order
 * `SimpleGraph.Walk.edges`: The list of edges a walk visits in order
 * `SimpleGraph.Walk.edgeSet`: The set of edges of a walk visits
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 
 ## Tags
 

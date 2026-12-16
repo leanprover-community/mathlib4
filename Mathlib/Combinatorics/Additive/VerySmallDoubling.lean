@@ -12,6 +12,9 @@ import Mathlib.Algebra.Pointwise.Stabilizer
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Qify
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sets with very small doubling
 
@@ -29,12 +32,12 @@ For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file charac
 
 * Do we need versions stated using the doubling constant (`Finset.mulConst`)?
 * Add characterisation of sets with doubling ≤ 2 - ε. See
-  https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups.
+  {url}`https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups`.
 
 ## References
 
 * [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
-* [_Introduction to approximate groups_, Matthew Tointon][tointon2020]
+* {cite "tointon2020"}[M. C. H. Tointon, _Introduction to approximate groups_]
 -/
 
 @[expose] public section
@@ -323,7 +326,7 @@ normaliser of `A` of size strictly less than `3 / 2 * #A` such that `A` is a sub
 Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and can't be covered by a subgroup
 of size at most `2`.
 
-This is Theorem 2.2.1 in [tointon2020]. -/
+This is Theorem 2.2.1 in {cite "tointon2020"}[Tointon 2020]. -/
 theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     ∃ (H : Subgroup G) (_ : Fintype H), Fintype.card H < (3 / 2 : ℚ) * #A ∧ ∀ a ∈ A,
       (A : Set G) ⊆ a • H ∧ a •> (H : Set G) = H <• a := by

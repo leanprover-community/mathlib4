@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Bicategories
 
@@ -140,7 +143,7 @@ namespace Bicategory
 @[inherit_doc] scoped notation "ρ_" => Bicategory.rightUnitor
 
 /-!
-### Simp-normal form for 2-morphisms
+## Simp-normal form for 2-morphisms
 
 Rewriting involving associators and unitors could be very complicated. We try to ease this
 complexity by putting carefully chosen simp lemmas that rewrite any 2-morphisms into simp-normal

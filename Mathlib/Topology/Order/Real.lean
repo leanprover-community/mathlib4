@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.Order.T5
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The reals are equipped with their order topology
 
@@ -28,7 +31,7 @@ open Set
 namespace EReal
 
 /-!
-### Topological structure on `EReal`
+## Topological structure on `EReal`
 
 We endow `EReal` with the order topology.
 Most proofs are adapted from the corresponding proofs on `ℝ≥0∞`.

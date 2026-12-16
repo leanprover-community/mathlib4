@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of the manifold Fréchet derivative
 
@@ -32,7 +35,7 @@ assert_not_exists tangentBundleCore
 open scoped Topology Manifold
 open Function Set Bundle ChartedSpace
 
-/-! ### Unique differentiability sets in manifolds -/
+/-! ## Unique differentiability sets in manifolds -/
 
 variable
   {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -157,7 +160,7 @@ theorem MDifferentiable.mdifferentiableAt (hf : MDiff f) : MDiffAt f x :=
   hf x
 
 /-!
-### Relating differentiability in a manifold and differentiability in the model space
+## Relating differentiability in a manifold and differentiability in the model space
 through extended charts
 -/
 
@@ -442,7 +445,7 @@ theorem mdifferentiable_iff_target :
 
 end IsManifold
 
-/-! ### Deducing differentiability from smoothness -/
+/-! ## Deducing differentiability from smoothness -/
 
 variable {n : WithTop ℕ∞}
 
@@ -471,7 +474,7 @@ theorem ContMDiffOn.mdifferentiableOn (hf : CMDiff[s] n f) (hn : n ≠ 0) : MDif
 theorem ContMDiff.mdifferentiable (hf : CMDiff n f) (hn : n ≠ 0) : MDiff f :=
   fun x => (hf x).mdifferentiableAt hn
 
-/-! ### Deriving continuity from differentiability on manifolds -/
+/-! ## Deriving continuity from differentiability on manifolds -/
 
 @[fun_prop]
 theorem MDifferentiableOn.continuousOn (h : MDiff[s] f) : ContinuousOn f s :=
@@ -504,7 +507,7 @@ protected theorem UniqueMDiffOn.eq (U : UniqueMDiff[s]) (hx : x ∈ s)
   UniqueMDiffWithinAt.eq (U _ hx) h h₁
 
 /-!
-### General lemmas on derivatives of functions between manifolds
+## General lemmas on derivatives of functions between manifolds
 
 We mimic the API for functions between vector spaces
 -/
@@ -759,7 +762,7 @@ mdifferentiableWithinAt_insert
 protected theorem MDifferentiableWithinAt.insert (h : MDiffAt[s] f x) : MDiffAt[insert x s] f x :=
   h.insert'
 
-/-! ### Being differentiable on a union of open sets can be tested on each set -/
+/-! ## Being differentiable on a union of open sets can be tested on each set -/
 
 section mdifferentiableOn_union
 
@@ -816,7 +819,7 @@ lemma isInvertible_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
   rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf.injective)] at hf
   exact hf
 
-/-! ### Deriving continuity from differentiability on manifolds -/
+/-! ## Deriving continuity from differentiability on manifolds -/
 
 theorem HasMFDerivWithinAt.continuousWithinAt (h : HasMFDerivAt[s] f x f') :
     ContinuousWithinAt f s x :=
@@ -883,7 +886,7 @@ theorem preimage_extChartAt_eventuallyEqSet_compl_singleton (y : M) (h : s =ᶠ[
 alias preimage_extChartAt_eventuallyEq_compl_singleton :=
   preimage_extChartAt_eventuallyEqSet_compl_singleton
 
-/-! ### Congruence lemmas for derivatives on manifolds -/
+/-! ## Congruence lemmas for derivatives on manifolds -/
 
 /-- If two sets coincide locally, except maybe at a point, then it is equivalent to have a manifold
 derivative within one or the other. -/
@@ -1124,7 +1127,7 @@ definitionally equal to `E'`. -/
 theorem mfderiv_congr {f' : M → M'} (h : f = f') :
     @Eq (E →L[𝕜] E') (mfderiv% f x) (mfderiv% f' x) := by subst h; rfl
 
-/-! ### Composition lemmas -/
+/-! ## Composition lemmas -/
 
 variable (x)
 
