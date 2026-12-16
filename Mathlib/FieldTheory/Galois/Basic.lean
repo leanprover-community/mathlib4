@@ -444,12 +444,12 @@ variable (E : IntermediateField K L)
 
 /-- If `H` is a normal Subgroup of `Gal(L / K)`, then `fixedField H` is Galois over `K`. -/
 instance of_fixedField_normal_subgroup [IsGalois K L]
-    (H : Subgroup Gal(L/K)) [hn : Subgroup.Normal H] : IsGalois K (fixedField H) where
+    (H : Subgroup Gal(L/K)) [Subgroup.Normal H] : IsGalois K (fixedField H) where
   to_isSeparable := Algebra.isSeparable_tower_bot_of_isSeparable K (fixedField H) L
   to_normal := by
     apply normal_iff_forall_map_le'.mpr
     rintro σ x ⟨a, ha, rfl⟩ τ
-    exact (symm_apply_eq σ).mp (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_mem' hn τ.val τ.property σ⟩)
+    exact (symm_apply_eq σ).mp (ha ⟨σ⁻¹ * τ * σ, Subgroup.Normal.conj_mem' τ.val τ.property σ⟩)
 
 /-- If `H` is a normal Subgroup of `Gal(L / K)`, then `Gal(fixedField H / K)` is isomorphic to
 `Gal(L / K) ⧸ H`. -/

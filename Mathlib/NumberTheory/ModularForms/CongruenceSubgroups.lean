@@ -54,7 +54,7 @@ theorem Gamma_mem {N} {γ : SL(2, ℤ)} : γ ∈ Gamma N ↔ (γ 0 0 : ZMod N) =
     (γ 0 1 : ZMod N) = 0 ∧ (γ 1 0 : ZMod N) = 0 ∧ (γ 1 1 : ZMod N) = 1 := by
   simp [Gamma_mem', SpecialLinearGroup.ext_iff, and_assoc]
 
-theorem Gamma_normal : Subgroup.Normal (Gamma N) :=
+instance Gamma_normal : Subgroup.Normal (Gamma N) :=
   SLMOD(N).normal_ker
 
 theorem Gamma_one_top : Gamma 1 = ⊤ := by
@@ -223,7 +223,7 @@ lemma conjGL_coe (Γ : Subgroup SL(2, ℤ)) (g : SL(2, ℤ)) :
     exists_eq_right, toConjAct_inv, Subgroup.mem_inv_pointwise_smul_iff, toConjAct_smul]
 
 theorem Gamma_cong_eq_self (N : ℕ) (g : ConjAct SL(2, ℤ)) : g • Gamma N = Gamma N := by
-  apply Subgroup.Normal.conjAct (Gamma_normal N)
+  apply Subgroup.Normal.conjAct
 
 theorem conj_cong_is_cong (g : ConjAct SL(2, ℤ)) (Γ : Subgroup SL(2, ℤ))
     (h : IsCongruenceSubgroup Γ) : IsCongruenceSubgroup (g • Γ) := by
