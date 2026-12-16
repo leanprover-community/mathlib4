@@ -108,6 +108,11 @@ jobs:
           SHA=$(gh api repos/leanprover-community/mathlib-ci/commits/HEAD --jq '.sha')
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
+      # This is the only mathlib-ci ref the workflow bumps. Anything that should follow mathlib-ci
+      # must be used from the get-mathlib-ci checkout (`uses: ./ci-tools/.github/actions/<name>`).
+      # A `leanprover-community/mathlib-ci/...@<sha>` pin in a workflow file can't be bumped from
+      # here: the app has no `workflows` permission, so GitHub would refuse the push.
+      # validate_mathlib_ci_paths.yml allows such pins only for the actions it lists.
       - name: Update mathlib-ci ref in get-mathlib-ci action
         if: ${{ !contains(steps.PR.outputs.pr_labels, 'ready-to-merge') }}
         id: update-mathlib-ci-ref
