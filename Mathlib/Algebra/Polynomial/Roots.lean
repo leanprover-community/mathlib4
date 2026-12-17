@@ -12,6 +12,9 @@ public import Mathlib.Order.Filter.TendstoCofinite
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of univariate polynomials
 
@@ -183,8 +186,8 @@ theorem eq_of_infinite_eval_eq (p q : R[X]) (h : Set.Infinite { x | eval x p = e
   simpa only [IsRoot, eval_sub, sub_eq_zero]
 
 /-- Non-constant polynomials have finite fibres, provided the coefficients are a domain. -/
-lemma tendstoCofinite_of_natDegree_ne_zero {R : Type} [CommRing R] [IsDomain R] (p : R[X])
-    (hp : p.natDegree ≠ 0) : Filter.TendstoCofinite p.eval := by
+lemma tendstoCofinite_of_natDegree_ne_zero (p : R[X]) (hp : p.natDegree ≠ 0) :
+    Filter.TendstoCofinite p.eval := by
   rw [Filter.tendstoCofinite_iff_finite_preimage_singleton]
   intro x
   by_contra! hx
@@ -296,7 +299,7 @@ theorem roots_list_prod (L : List R[X]) :
 
 theorem roots_multiset_prod (m : Multiset R[X]) : (0 : R[X]) ∉ m → m.prod.roots = m.bind roots := by
   rcases m with ⟨L⟩
-  simpa only [Multiset.prod_coe, quot_mk_to_coe''] using! roots_list_prod L
+  simpa only [Multiset.prod_coe, quot_mk_to_coe'] using! roots_list_prod L
 
 theorem roots_prod {ι : Type*} (f : ι → R[X]) (s : Finset ι) :
     s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => roots (f i) := by
@@ -588,10 +591,12 @@ theorem aroots_map (p : T[X]) [CommRing S] [Algebra T S] [Algebra S R] [Algebra 
     (p.map (algebraMap T S)).aroots R = p.aroots R := by
   rw [aroots_def, aroots_def, map_map, IsScalarTower.algebraMap_eq T S R]
 
-/-- The set of distinct roots of `p` in `S`.
+/--
+The set of distinct roots of `p` in `S`.
 
 If you have a non-separable polynomial, use `Polynomial.aroots` for the multiset
-where multiple roots have the appropriate multiplicity. -/
+where multiple roots have the appropriate multiplicity.
+-/
 def rootSet (p : T[X]) (S) [CommRing S] [IsDomain S] [Algebra T S] : Set S :=
   haveI := Classical.decEq S
   (p.aroots S).toFinset
@@ -730,9 +735,9 @@ theorem smul_mem_rootSet_iff [CommRing S] [Algebra S R] {G : Type*}
 instance [CommRing S] [Algebra S R] (G : Type*)
     [Monoid G] [MulSemiringAction G R] [SMulCommClass G S R] (f : S[X]) :
     MulAction G (f.rootSet R) where
-  smul g x := ⟨g • x.1, smul_mem_rootSet g x.2⟩
-  one_smul x := Subtype.ext (one_smul G x.1)
-  mul_smul g h x := Subtype.ext (mul_smul g h x.1)
+  smul g x := ⟨g • x.val, smul_mem_rootSet g x.property⟩
+  one_smul x := Subtype.ext (one_smul G x.val)
+  mul_smul g h x := Subtype.ext (mul_smul g h x.val)
 
 @[simp]
 theorem rootSet.coe_smul [CommRing S] [Algebra S R] {G : Type*}
@@ -903,7 +908,8 @@ theorem roots_eq_zero_of_irreducible_of_natDegree_ne_one (hirr : Irreducible p)
   have ⟨x, hx⟩ := exists_isRoot_of_roots_ne_zero h
   exact natDegree_eq_of_degree_eq_some <| degree_eq_one_of_irreducible_of_root hirr hx
 
-/-- To check a monic polynomial is irreducible, it suffices to check only for
+/--
+To check a monic polynomial is irreducible, it suffices to check only for
 divisors that have smaller degree.
 
 See also: `Polynomial.Monic.irreducible_iff_natDegree`.

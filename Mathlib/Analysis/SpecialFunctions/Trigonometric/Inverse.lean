@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 import Mathlib.Topology.Order.ProjIcc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inverse trigonometric functions.
 
@@ -19,7 +22,6 @@ Basic inequalities on trigonometric functions.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -70,7 +72,7 @@ theorem arcsin_sin {x : ℝ} (hx₁ : -(π / 2) ≤ x) (hx₂ : x ≤ π / 2) : 
   arcsin_sin' ⟨hx₁, hx₂⟩
 
 theorem strictMonoOn_arcsin : StrictMonoOn arcsin (Icc (-1) 1) :=
-  (Subtype.strictMono_coe _).comp_strictMonoOn <|
+  (Subtype.val_strictMono _).comp_strictMonoOn <|
     sinOrderIso.symm.strictMono.strictMonoOn_IccExtend _
 
 @[gcongr]
@@ -79,7 +81,7 @@ theorem arcsin_lt_arcsin {x y : ℝ} (hx : -1 ≤ x) (hlt : x < y) (hy : y ≤ 1
   strictMonoOn_arcsin ⟨hx, hlt.le.trans hy⟩ ⟨hx.trans hlt.le, hy⟩ hlt
 
 theorem monotone_arcsin : Monotone arcsin :=
-  (Subtype.mono_coe _).comp <| sinOrderIso.symm.monotone.IccExtend _
+  (Subtype.val_monotone _).comp <| sinOrderIso.symm.monotone.IccExtend _
 
 @[gcongr]
 theorem arcsin_le_arcsin {x y : ℝ} (h : x ≤ y) : arcsin x ≤ arcsin y := monotone_arcsin h
@@ -93,7 +95,7 @@ theorem arcsin_inj {x y : ℝ} (hx₁ : -1 ≤ x) (hx₂ : x ≤ 1) (hy₁ : -1 
 
 @[continuity, fun_prop]
 theorem continuous_arcsin : Continuous arcsin :=
-  continuous_subtype_val.comp sinOrderIso.symm.continuous.Icc_extend'
+  continuous_subtypeVal.comp sinOrderIso.symm.continuous.Icc_extend'
 
 @[fun_prop]
 theorem continuousAt_arcsin {x : ℝ} : ContinuousAt arcsin x :=
@@ -378,9 +380,10 @@ theorem pi_div_two_lt_arccos {x : ℝ} : π / 2 < arccos x ↔ x < 0 :=
 @[simp]
 theorem arccos_le_pi_div_four {x} : arccos x ≤ π / 4 ↔ √2 / 2 ≤ x := by
   rw [arccos, ← pi_div_four_le_arcsin]
-  constructor <;>
-    · intro
-      linarith
+  constructor
+  all_goals
+    intro
+    linarith
 
 @[continuity, fun_prop]
 theorem continuous_arccos : Continuous arccos :=
@@ -478,7 +481,7 @@ end Real
 open Real
 
 /-!
-### Convenience dot notation lemmas
+## Convenience dot notation lemmas
 -/
 
 namespace Filter.Tendsto

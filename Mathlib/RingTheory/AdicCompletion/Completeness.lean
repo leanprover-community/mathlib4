@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 
 import Mathlib.RingTheory.AdicCompletion.Topology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Completeness of the Adic Completion for Finitely Generated Ideals
 
@@ -20,7 +23,6 @@ when the ideal `I` is finitely generated.
 
 * `AdicCompletion.ofPowSMul`: The canonical inclusion between adic completions
   induced by the inclusion from `I ^ n • M` to `M`.
-
 * `AdicCompletion.ofValEqZero`: Given `x` in `AdicCompletion I M` projecting to zero
   in `M / I ^ n • M`, `ofValEqZero` constructs the corresponding element in
   the adic completion of `I ^ n • M`.
@@ -29,10 +31,8 @@ when the ideal `I` is finitely generated.
 
 * `AdicCompletion.pow_smul_top_eq_ker_eval`: `I ^ n • AdicCompletion I M` is exactly the kernel
   of the evaluation map `eval I M n` when `I` is finitely generated.
-
 * `AdicCompletion.isAdicComplete`: `AdicCompletion I M` is `I`-adically complete if `I` is
   finitely generated.
-
 * `MvPowerSeries.isAdicComplete`: Multivariate power series is adic complete with respect to
   the ideal spanned by all variables when the index is finite.
 -/
@@ -78,7 +78,7 @@ theorem ofPowSMul_injective (n : ℕ) : Function.Injective (ofPowSMul I M n) := 
 
 private lemma ofValEqZeroAux_exists {x : AdicCompletion I M} (h : c = b + a)
     (ha : x.val a = 0) : ∃ t, powSMulQuotInclusion I M h ⊤ t = x.val c := by
-  simpa [← LinearMap.mem_range, range_powSMulQuotInclusion] using
+  simpa [← LinearMap.mem_range, -LinearMap.mem_range', range_powSMulQuotInclusion] using
     (val_apply_mem_smul_top_iff I (show a ≤ c by lia)).mpr ha
 
 /-- An auxiliary lift function used in the definition of `ofValEqZero`.
@@ -138,8 +138,9 @@ private lemma lsum_smul_comp_finsuppLEquivDirectSum_symm {ι : Type*} [Decidable
   ext
   -- simp [-algebraMap_smul, algebraMap_apply, -smul_eq_mul]
   simp only [algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, LinearMap.coe_comp,
-    coe_lsum, LinearMap.coe_smul, LinearMap.id_coe, LinearEquiv.coe_coe, Function.comp_apply,
-    finsuppLEquivDirectSum_symm_lof, Pi.smul_apply, id_eq, smul_zero, sum_single_index, smul_eval,
+    coe_lsum, LinearMap.coe_smul, LinearMap.id_coe, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply, finsuppLEquivDirectSum_symm_lof, Pi.smul_apply, id_eq, smul_zero,
+    sum_single_index, smul_eval,
     mapQ_eq_factor, factor_eq_factor, of_apply, mkQ_apply, Ideal.Quotient.mk_eq_mk, mk_apply_coe,
     sumEquivOfFintype_apply, sum_lof, map_mk, AdicCauchySequence.map_apply_coe, map_smul]
   rw [← Ideal.Quotient.algebraMap_eq, algebraMap_smul]
@@ -208,13 +209,13 @@ namespace MvPowerSeries
 
 instance {σ : Type*} [Finite σ] :
     IsAdicComplete (.span (.range X) : Ideal (MvPowerSeries σ R)) (MvPowerSeries σ R) := by
-  have : Ideal.map (toAdicCompletionAlgEquiv σ R).toRingEquiv (Ideal.span (Set.range X)) =
+  have : Ideal.map (toAdicCompletionAlgEquiv σ R).toRingEquiv.toRingHom (Ideal.span (Set.range X)) =
     (MvPolynomial.idealOfVars σ R).map (algebraMap ..) := by
     simp_rw [Ideal.map_span, ← Set.range_comp]
     congr 2; ext1
     simp [AdicCompletion.algebraMap_apply, ← MvPolynomial.coe_X, toAdicCompletion_coe]
-  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv, this,
-    IsAdicComplete.map_algebraMap_iff]
+  rw [← IsAdicComplete.congr_ringEquiv _ (toAdicCompletionAlgEquiv σ R).toRingEquiv,
+    ← RingEquiv.toRingHom_eq_coe, this, IsAdicComplete.map_algebraMap_iff]
   exact AdicCompletion.isAdicComplete (MvPolynomial.fg_idealOfVars σ R)
 
 end MvPowerSeries

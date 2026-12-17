@@ -15,6 +15,9 @@ public import Mathlib.Tactic.ByCases
 public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.Contrapose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity
 
@@ -68,7 +71,6 @@ an import cycle.
 Often, you should not need the rewriting lemmas. Instead, you probably want to add `.dual`,
 `.dual_left` or `.dual_right` to your `Monotone`/`Antitone` hypothesis.
 -/
-
 
 section OrderDual
 
@@ -254,6 +256,20 @@ theorem AntitoneOn.strictAntiOn_of_injOn (hanti : AntitoneOn f s) (hinj : s.InjO
     StrictAntiOn f s :=
   fun _ hx _ hy h ↦ hanti hx hy h.le |>.lt_of_ne' <| mt (hinj hx hy) h.ne
 
+/-- If a monotone function is equal at two points, it is equal between all of them. -/
+theorem Monotone.eq_of_ge_of_le {a₁ a₂ : α} (h_mon : Monotone f) (h_fa : f a₁ = f a₂) {i : α}
+    (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
+  apply le_antisymm
+  · rw [h_fa]; exact h_mon h₂
+  · exact h_mon h₁
+
+/-- If an antitone function is equal at two points, it is equal between all of them. -/
+theorem Antitone.eq_of_ge_of_le {a₁ a₂ : α} (h_anti : Antitone f) (h_fa : f a₁ = f a₂) {i : α}
+    (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
+  apply le_antisymm
+  · exact h_anti h₁
+  · rw [h_fa]; exact h_anti h₂
+
 end PreorderPartialOrder
 
 section Preorder
@@ -333,7 +349,6 @@ end Fold
 end List
 
 /-! ### Monotonicity in linear orders  -/
-
 
 section LinearOrder
 
@@ -450,20 +465,6 @@ theorem MonotoneOn.strictMonoOn_iff_injOn (hf : MonotoneOn f s) : StrictMonoOn f
 theorem AntitoneOn.strictAnti_iff_injOn (hf : AntitoneOn f s) : StrictAntiOn f s ↔ s.InjOn f :=
   ⟨StrictAntiOn.injOn, hf.strictAntiOn_of_injOn⟩
 
-/-- If a monotone function is equal at two points, it is equal between all of them -/
-theorem Monotone.eq_of_ge_of_le {a₁ a₂ : α} (h_mon : Monotone f) (h_fa : f a₁ = f a₂) {i : α}
-    (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
-  apply le_antisymm
-  · rw [h_fa]; exact h_mon h₂
-  · exact h_mon h₁
-
-/-- If an antitone function is equal at two points, it is equal between all of them -/
-theorem Antitone.eq_of_ge_of_le {a₁ a₂ : α} (h_anti : Antitone f) (h_fa : f a₁ = f a₂) {i : α}
-    (h₁ : a₁ ≤ i) (h₂ : i ≤ a₂) : f i = f a₁ := by
-  apply le_antisymm
-  · exact h_anti h₁
-  · rw [h_fa]; exact h_anti h₂
-
 end PartialOrder
 
 variable [LinearOrder β] {f : α → β} {s : Set α} {x y : α}
@@ -490,7 +491,6 @@ lemma not_monotone_not_antitone_iff_exists_lt_lt :
 ### Strictly monotone functions and `cmp`
 -/
 
-
 theorem StrictMonoOn.cmp_map_eq (hf : StrictMonoOn f s) (hx : x ∈ s) (hy : y ∈ s) :
     cmp (f x) (f y) = cmp x y :=
   ((hf.compares hx hy).2 (cmp_compares x y)).cmp_eq
@@ -508,7 +508,6 @@ theorem StrictAnti.cmp_map_eq (hf : StrictAnti f) (x y : α) : cmp (f x) (f y) =
 end LinearOrder
 
 /-! ### Monotonicity in `ℕ` and `ℤ` -/
-
 
 section Preorder
 
@@ -537,6 +536,10 @@ theorem Nat.rel_of_forall_rel_succ_of_le (r : β → β → Prop) [Std.Refl r] [
 theorem monotone_nat_of_le_succ {f : ℕ → α} (hf : ∀ n, f n ≤ f (n + 1)) : Monotone f :=
   Nat.rel_of_forall_rel_succ_of_le (· ≤ ·) hf
 
+theorem monotone_nat_iff {f : ℕ → α} :
+    Monotone f ↔ ∀ n, f n ≤ f (n + 1) :=
+  ⟨fun h n ↦ h (Nat.le_succ n), monotone_nat_of_le_succ⟩
+
 theorem monotone_add_nat_of_le_succ {f : ℕ → α} {k : ℕ} (hf : ∀ n ≥ k, f n ≤ f (n + 1)) :
     Monotone (fun n ↦ f (n + k)) :=
   fun _ _ hle ↦ Nat.rel_of_forall_rel_succ_of_le_of_le (· ≤ ·) hf
@@ -560,6 +563,10 @@ theorem monotone_add_nat_iff_monotoneOn_nat_Ici {f : ℕ → α} {k : ℕ} :
 theorem antitone_nat_of_succ_le {f : ℕ → α} (hf : ∀ n, f (n + 1) ≤ f n) : Antitone f :=
   @monotone_nat_of_le_succ αᵒᵈ _ _ hf
 
+theorem antitone_nat_iff {f : ℕ → α} :
+    Antitone f ↔ ∀ n, f (n + 1) ≤ f n :=
+  ⟨fun h n ↦ h (Nat.le_succ n), antitone_nat_of_succ_le⟩
+
 theorem antitone_add_nat_of_succ_le {f : ℕ → α} {k : ℕ} (hf : ∀ n ≥ k, f (n + 1) ≤ f n) :
     Antitone (fun n ↦ f (n + k)) :=
   @monotone_add_nat_of_le_succ αᵒᵈ _ f k hf
@@ -580,6 +587,14 @@ theorem strictMono_nat_of_lt_succ {f : ℕ → α} (hf : ∀ n, f n < f (n + 1))
 theorem strictAnti_nat_of_succ_lt {f : ℕ → α} (hf : ∀ n, f (n + 1) < f n) : StrictAnti f :=
   @strictMono_nat_of_lt_succ αᵒᵈ _ f hf
 
+theorem strictMono_nat_iff {f : ℕ → α} :
+    StrictMono f ↔ ∀ n, f n < f (n + 1) :=
+  ⟨fun h n ↦ h (Nat.lt_succ_self n), strictMono_nat_of_lt_succ⟩
+
+theorem strictAnti_nat_iff {f : ℕ → α} :
+    StrictAnti f ↔ ∀ n, f (n + 1) < f n :=
+  ⟨fun h n ↦ h (Nat.lt_succ_self n), strictAnti_nat_of_succ_lt⟩
+
 namespace Nat
 
 /-- If `α` is a preorder with no maximal elements, then there exists a strictly monotone function
@@ -596,9 +611,9 @@ theorem exists_strictAnti' [NoMinOrder α] (a : α) : ∃ f : ℕ → α, Strict
 theorem exists_strictMono_subsequence {P : ℕ → Prop} (h : ∀ N, ∃ n > N, P n) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, P (φ n) := by
   have : NoMaxOrder {n // P n} :=
-    ⟨fun n ↦ Exists.intro ⟨(h n.1).choose, (h n.1).choose_spec.2⟩ (h n.1).choose_spec.1⟩
+    ⟨fun n ↦ Exists.intro ⟨(h n.val).choose, (h n.val).choose_spec.2⟩ (h n.val).choose_spec.1⟩
   obtain ⟨f, hf, _⟩ := Nat.exists_strictMono' (⟨(h 0).choose, (h 0).choose_spec.2⟩ : {n // P n})
-  exact Exists.intro (fun n ↦ (f n).1) ⟨hf, fun n ↦ (f n).2⟩
+  exact Exists.intro (fun n ↦ (f n).val) ⟨hf, fun n ↦ (f n).property⟩
 
 variable (α)
 
@@ -726,12 +741,14 @@ lemma Nat.stabilises_of_monotone {f : ℕ → ℕ} {b n : ℕ} (hfmono : Monoton
     (congr_arg f (Nat.add_sub_of_le hk)).symm.trans (key (k - m)).2
   exact (key n (hmb.trans hbn)).trans (key b hmb).symm
 
-/-- An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
+/--
+An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
 stabilises in at most `f 0` steps.
 
 Compared to `WellFoundedLT.antitone_chain_condition`, this lemma requires the extra hypothesis
 `hfstab` and only applies to `ℕ`-valued functions, but in return it gives an explicit bound on the
-stabilisation index. -/
+stabilisation index.
+-/
 lemma Nat.stabilises_of_antitone {f : ℕ → ℕ} (hfmono : Antitone f)
     (hfstab : ∀ m, f m = f (m + 1) → f (m + 1) = f (m + 2)) :
     ∃ n ≤ f 0, ∀ m, n ≤ m → f m = f n := by

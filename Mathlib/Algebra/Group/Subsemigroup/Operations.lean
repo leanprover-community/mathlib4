@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on `Subsemigroup`s
 
@@ -73,7 +76,6 @@ variable {M N P σ : Type*}
 /-!
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
-
 
 section
 
@@ -159,7 +161,6 @@ open Set
 /-!
 ### `comap` and `map`
 -/
-
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
@@ -538,7 +539,8 @@ open Subsemigroup
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
-/-- The range of a semigroup homomorphism is a subsemigroup. See Note [range copy pattern]. -/
+/-- The range of a semigroup homomorphism is a subsemigroup.
+See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddHom` is an `AddSubsemigroup`. -/]
 def srange (f : M →ₙ* N) : Subsemigroup N :=
   ((⊤ : Subsemigroup M).map f).copy (Set.range f) Set.image_univ.symm
@@ -547,8 +549,12 @@ def srange (f : M →ₙ* N) : Subsemigroup N :=
 theorem coe_srange (f : M →ₙ* N) : (f.srange : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_srange {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_srange' {f : M →ₙ* N} {y : N} : y ∈ f.srange ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
@@ -686,7 +692,7 @@ theorem prod_eq_top_iff [Nonempty M] [Nonempty N] {s : Subsemigroup M} {t : Subs
 /-- The semigroup hom associated to an inclusion of subsemigroups. -/
 @[to_additive /-- The `AddSemigroup` hom associated to an inclusion of subsemigroups. -/]
 def inclusion {S T : Subsemigroup M} (h : S ≤ T) : S →ₙ* T :=
-  (MulMemClass.subtype S).codRestrict _ fun x => h x.2
+  (MulMemClass.subtype S).codRestrict _ fun x => h x.property
 
 @[to_additive (attr := simp)]
 theorem range_subtype (s : Subsemigroup M) : (MulMemClass.subtype s).srange = s :=
@@ -711,10 +717,12 @@ def subsemigroupCongr (h : S = T) : S ≃* T :=
   { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
 -- this name is primed so that the version to `f.range` instead of `f.srange` can be unprimed.
-/-- A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
+/--
+A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
 equivalence between `M` and `f.srange`.
 
-This is a bidirectional version of `MulHom.srangeRestrict`. -/
+This is a bidirectional version of `MulHom.srangeRestrict`.
+-/
 @[to_additive (attr := simps +simpRhs)
       /-- An additive semigroup homomorphism `f : M →+ N` with a left-inverse
       `g : N → M` defines an additive equivalence between `M` and `f.srange`.

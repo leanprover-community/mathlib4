@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.GroupTheory.GroupAction.FixedPoints
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fixing submonoid, fixing subgroup of an action
 
@@ -19,25 +22,20 @@ and relates it to the set of fixed points via a Galois connection.
 
 * `fixingSubmonoid M s` : in the presence of `MulAction M α` (with `Monoid M`)
   it is the `Submonoid M` consisting of elements which fix `s : Set α` pointwise.
-
 * `fixingSubmonoid_fixedPoints_gc M α` is the `GaloisConnection`
   that relates `fixingSubmonoid` with `fixedPoints`.
-
 * `fixingSubgroup M s` : in the presence of `MulAction M α` (with `Group M`)
   it is the `Subgroup M` consisting of elements which fix `s : Set α` pointwise.
-
 * `fixingSubgroup_fixedPoints_gc M α` is the `GaloisConnection`
   that relates `fixingSubgroup` with `fixedPoints`.
 
 TODO :
 
 * Maybe other lemmas are useful
-
 * Treat semigroups ?
 -/
 
 @[expose] public section
-
 
 section Monoid
 
@@ -64,7 +62,7 @@ variable (α)
 theorem fixingSubmonoid_fixedPoints_gc :
     GaloisConnection (OrderDual.toDual ∘ fixingSubmonoid M)
       ((fun P : Submonoid M => fixedPoints P α) ∘ OrderDual.ofDual) :=
-  fun _s _P => ⟨fun h s hs p => h p.2 ⟨s, hs⟩, fun h p hp s => h s.2 ⟨p, hp⟩⟩
+  fun _s _P => ⟨fun h s hs p => h p.property ⟨s, hs⟩, fun h p hp s => h s.property ⟨p, hp⟩⟩
 
 @[to_additive]
 theorem fixingSubmonoid_antitone : Antitone fun s : Set α => fixingSubmonoid M s :=
@@ -132,7 +130,7 @@ variable (α)
 theorem fixingSubgroup_fixedPoints_gc :
     GaloisConnection (OrderDual.toDual ∘ fixingSubgroup M)
       ((fun P : Subgroup M => fixedPoints P α) ∘ OrderDual.ofDual) :=
-  fun _s _P => ⟨fun h s hs p => h p.2 ⟨s, hs⟩, fun h p hp s => h s.2 ⟨p, hp⟩⟩
+  fun _s _P => ⟨fun h s hs p => h p.property ⟨s, hs⟩, fun h p hp s => h s.property ⟨p, hp⟩⟩
 
 @[to_additive (attr := simp)]
 lemma fixingSubgroup_empty : fixingSubgroup M (∅ : Set α) = ⊤ :=

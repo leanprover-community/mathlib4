@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results about relative perfect closure
 
@@ -16,20 +19,20 @@ This file contains basic results about relative perfect closures.
 
 ## Main definitions
 
-- `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
+* `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
   `x` of `E` such that there exists a natural number `n` such that `x ^ (ringExpChar F) ^ n`
   is contained in `F`, where `ringExpChar F` is the exponential characteristic of `F`.
   It is also the maximal purely inseparable subextension of `E / F` (`le_perfectClosure_iff`).
 
 ## Main results
 
-- `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
+* `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
   closure of `F` in `E` if and only if it is purely inseparable over `F`.
 
-- `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
+* `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
   (relative) perfect closure `perfectClosure F E` is perfect.
 
-- `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
+* `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
   characteristic `q`, then `F(S) / F` is a purely inseparable extension if and only if for any
   `x ∈ S`, `x ^ (q ^ n)` is contained in `F` for some `n : ℕ`.
 
@@ -98,8 +101,8 @@ instance perfectClosure.isAlgebraic : Algebra.IsAlgebraic F (perfectClosure F E)
   IsPurelyInseparable.isAlgebraic F _
 
 /-- If `E / F` is separable, then the perfect closure of `F` in `E` is equal to `F`. Note that
-  the converse is not necessarily true (see https://math.stackexchange.com/a/3009197)
-  even when `E / F` is algebraic. -/
+the converse is not necessarily true (see {url}`https://math.stackexchange.com/a/3009197`)
+even when `E / F` is algebraic. -/
 theorem perfectClosure.eq_bot_of_isSeparable [Algebra.IsSeparable F E] : perfectClosure F E = ⊥ :=
   haveI := Algebra.isSeparable_tower_bot_of_isSeparable F (perfectClosure F E) E
   eq_bot_of_isPurelyInseparable_of_isSeparable _
@@ -119,7 +122,7 @@ theorem le_perfectClosure_iff (L : IntermediateField F E) :
     L ≤ perfectClosure F E ↔ IsPurelyInseparable F L := by
   refine ⟨fun h ↦ (isPurelyInseparable_iff_pow_mem F (ringExpChar F)).2 fun x ↦ ?_,
     fun _ ↦ le_perfectClosure F E L⟩
-  obtain ⟨n, y, hy⟩ := h x.2
+  obtain ⟨n, y, hy⟩ := h x.property
   exact ⟨n, y, (algebraMap L E).injective hy⟩
 
 theorem separableClosure_inf_perfectClosure : separableClosure F E ⊓ perfectClosure F E = ⊥ :=
@@ -177,8 +180,8 @@ end map
 instance perfectClosure.perfectRing (p : ℕ) [ExpChar E p]
     [PerfectRing E p] : PerfectRing (perfectClosure F E) p := .ofSurjective _ p fun x ↦ by
   have := RingHom.expChar _ (algebraMap F E).injective p
-  obtain ⟨x', hx⟩ := surjective_frobenius E p x.1
-  obtain ⟨n, y, hy⟩ := (mem_perfectClosure_iff_pow_mem p).1 x.2
+  obtain ⟨x', hx⟩ := surjective_frobenius E p x.val
+  obtain ⟨n, y, hy⟩ := (mem_perfectClosure_iff_pow_mem p).1 x.property
   rw [frobenius_def] at hx
   rw [← hx, ← pow_mul, ← pow_succ'] at hy
   exact ⟨⟨x', (mem_perfectClosure_iff_pow_mem p).2 ⟨n + 1, y, hy⟩⟩, by
@@ -243,7 +246,7 @@ theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable (S : Set E)
     have hx' := mem_adjoin_simple_self M x
     rw [M⟮x⟯.eq_bot_of_isPurelyInseparable_of_isSeparable, mem_bot] at hx'
     obtain ⟨y, rfl⟩ := hx'
-    exact y.2
+    exact y.property
   · rintro _ ⟨y, hy, rfl⟩
     exact pow_mem (subset_adjoin F S hy) _
 
@@ -345,13 +348,13 @@ family of elements of `E` which is `F`-linearly independent, then `{ u_i ^ (q ^ 
 theorem LinearIndependent.map_pow_expChar_pow_of_isSeparable [Algebra.IsSeparable F E]
     (h : LinearIndependent F v) : LinearIndependent F (v · ^ q ^ n) := by
   classical
-  rw [linearIndependent_iff_finset_linearIndependent] at h ⊢
+  rw [linearIndependent_iff_linearIndepOn_finset] at h ⊢
   intro s
   let E' := adjoin F (s.image v : Set E)
   have : FiniteDimensional F E' := finiteDimensional_adjoin
     fun x _ ↦ Algebra.IsIntegral.isIntegral x
-  let v' (i : s) : E' := ⟨v i.1, subset_adjoin F _ (Finset.mem_image.2 ⟨i.1, i.2, rfl⟩)⟩
-  have h' : LinearIndependent F v' := (h s).of_comp E'.val.toLinearMap
+  let v' (i : s) : E' := ⟨v i.val, subset_adjoin F _ (Finset.mem_image.2 ⟨i.val, i.property, rfl⟩)⟩
+  have h' : LinearIndependent F v' := .of_comp E'.val.toLinearMap (h s)
   exact (h'.map_pow_expChar_pow_of_fd_isSeparable q n).map'
     E'.val.toLinearMap (LinearMap.ker_eq_bot_of_injective E'.val.injective)
 

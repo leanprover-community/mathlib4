@@ -8,15 +8,20 @@ module
 public import Mathlib.Algebra.GroupWithZero.Action.Units
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.Order.Group.Basic
-public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Order.Hom.Basic
+
+import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Monotonicity of scalar multiplication by positive elements
 
 This file defines typeclasses to reason about monotonicity of the operations
+
 * `b ↦ a • b`, "left scalar multiplication"
 * `a ↦ a • b`, "right scalar multiplication"
 
@@ -29,27 +34,29 @@ purposes, and the system is set up so that they imply the correct granular typec
 If those are enough for you, you may stop reading here! Else, beware that what
 follows is a bit technical.
 
-
 In all that follows, `α` and `β` are orders which have a `0` and such that `α` acts on `β` by scalar
 multiplication. Note however that we do not use lawfulness of this action in most of the file. Hence
 `•` should be considered here as a mostly arbitrary function `α → β → β`.
 
 We use the following four typeclasses to reason about left scalar multiplication (`b ↦ a • b`):
+
 * `PosSMulMono`: If `a ≥ 0`, then `b₁ ≤ b₂` implies `a • b₁ ≤ a • b₂`.
 * `PosSMulStrictMono`: If `a > 0`, then `b₁ < b₂` implies `a • b₁ < a • b₂`.
 * `PosSMulReflectLT`: If `a ≥ 0`, then `a • b₁ < a • b₂` implies `b₁ < b₂`.
 * `PosSMulReflectLE`: If `a > 0`, then `a • b₁ ≤ a • b₂` implies `b₁ ≤ b₂`.
 
 We use the following four typeclasses to reason about right scalar multiplication (`a ↦ a • b`):
+
 * `SMulPosMono`: If `b ≥ 0`, then `a₁ ≤ a₂` implies `a₁ • b ≤ a₂ • b`.
 * `SMulPosStrictMono`: If `b > 0`, then `a₁ < a₂` implies `a₁ • b < a₂ • b`.
 * `SMulPosReflectLT`: If `b ≥ 0`, then `a₁ • b < a₂ • b` implies `a₁ < a₂`.
 * `SMulPosReflectLE`: If `b > 0`, then `a₁ • b ≤ a₂ • b` implies `a₁ ≤ a₂`.
 
-Furthermore, in a *module*, i.e. a group acted on by a ring, `PosSMulMono` and `SMulPosMono` are
+Furthermore, in a _module_, i.e. a group acted on by a ring, `PosSMulMono` and `SMulPosMono` are
 equivalent (they are both the same as `∀ r ≥ 0, ∀ m ≥ 0, 0 ≤ r • m`),
 and similarly for `PosSMulStrictMono` and `SMulPosStrictMono`.
 To avoid dangerous instances going both, we have the extra two typeclasses:
+
 * `IsOrderedModule`: Conjunction of `PosSMulMono` and `SMulPosMono`
 * `IsStrictOrderedModule`: Conjunction of `PosSMulStrictMono` and `SMulPosStrictMono`.
 
@@ -64,6 +71,7 @@ available: `PosSMulMono.of_pos`, `PosSMulReflectLT.of_pos`, `SMulPosMono.of_pos`
 
 As `α` and `β` get more and more structure, those typeclasses end up being equivalent. The commonly
 used implications are:
+
 * When `α`, `β` are partial orders:
   * `PosSMulStrictMono → PosSMulMono`
   * `SMulPosStrictMono → SMulPosMono`
@@ -89,6 +97,7 @@ used implications are:
   * `SMulPosMono → SMulPosStrictMono` (not registered as instance)
 
 Further, the bundled non-granular typeclasses imply the granular ones like so:
+
 * `IsOrderedModule → PosSMulMono`
 * `IsOrderedModule → SMulPosMono`
 * `IsStrictOrderedModule → PosSMulStrictMono`
@@ -103,6 +112,7 @@ not covered by the current implications, please bring it up on Zulip!
 
 This file uses custom typeclasses instead of abbreviations of `CovariantClass`/`ContravariantClass`
 because:
+
 * They get displayed as classes in the docs. In particular, one can see their list of instances,
   instead of their instances being invariably dumped to the `CovariantClass`/`ContravariantClass`
   list.
@@ -136,41 +146,49 @@ variable [SMul α β] [Preorder α] [Preorder β]
 section Left
 variable [Zero α]
 
-/-- Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
+/--
+Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
 namely `b₁ ≤ b₂ → a • b₁ ≤ a • b₂` if `0 ≤ a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulMono : Prop where
   /-- Do not use this. Use `smul_le_smul_of_nonneg_left` instead. -/
   protected smul_le_smul_of_nonneg_left ⦃a : α⦄ (ha : 0 ≤ a) ⦃b₁ b₂ : β⦄ (hb : b₁ ≤ b₂) :
     a • b₁ ≤ a • b₂
 
-/-- Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
 namely `b₁ < b₂ → a • b₁ < a • b₂` if `0 < a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulStrictMono : Prop where
   /-- Do not use this. Use `smul_lt_smul_of_pos_left` instead. -/
   protected smul_lt_smul_of_pos_left ⦃a : α⦄ (ha : 0 < a) ⦃b₁ b₂ : β⦄ (hb : b₁ < b₂) :
     a • b₁ < a • b₂
 
-/-- Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
+/--
+Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
 the left, namely `a • b₁ < a • b₂ → b₁ < b₂` if `0 ≤ a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulReflectLT : Prop where
   /-- Do not use this. Use `lt_of_smul_lt_smul_left` instead. -/
   protected lt_of_smul_lt_smul_left ⦃a : α⦄ (ha : 0 ≤ a) ⦃b₁ b₂ : β⦄ (hb : a • b₁ < a • b₂) :
     b₁ < b₂
 
-/-- Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
 namely `a • b₁ ≤ a • b₂ → b₁ ≤ b₂` if `0 < a`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class PosSMulReflectLE : Prop where
   /-- Do not use this. Use `le_of_smul_le_smul_left` instead. -/
   protected le_of_smul_le_smul_left ⦃a : α⦄ (ha : 0 < a) ⦃b₁ b₂ : β⦄ (hb : a • b₁ ≤ a • b₂) :
@@ -181,41 +199,49 @@ end Left
 section Right
 variable [Zero β]
 
-/-- Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
+/--
+Typeclass for monotonicity of scalar multiplication by nonnegative elements on the left,
 namely `a₁ ≤ a₂ → a₁ • b ≤ a₂ • b` if `0 ≤ b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosMono : Prop where
   /-- Do not use this. Use `smul_le_smul_of_nonneg_right` instead. -/
   protected smul_le_smul_of_nonneg_right ⦃b : β⦄ (hb : 0 ≤ b) ⦃a₁ a₂ : α⦄ (ha : a₁ ≤ a₂) :
     a₁ • b ≤ a₂ • b
 
-/-- Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for strict monotonicity of scalar multiplication by positive elements on the left,
 namely `a₁ < a₂ → a₁ • b < a₂ • b` if `0 < b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosStrictMono : Prop where
   /-- Do not use this. Use `smul_lt_smul_of_pos_right` instead. -/
   protected smul_lt_smul_of_pos_right ⦃b : β⦄ (hb : 0 < b) ⦃a₁ a₂ : α⦄ (ha : a₁ < a₂) :
     a₁ • b < a₂ • b
 
-/-- Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
+/--
+Typeclass for strict reverse monotonicity of scalar multiplication by nonnegative elements on
 the left, namely `a₁ • b < a₂ • b → a₁ < a₂` if `0 ≤ b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosReflectLT : Prop where
   /-- Do not use this. Use `lt_of_smul_lt_smul_right` instead. -/
   protected lt_of_smul_lt_smul_right ⦃b : β⦄ (hb : 0 ≤ b) ⦃a₁ a₂ : α⦄ (hb : a₁ • b < a₂ • b) :
     a₁ < a₂
 
-/-- Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
+/--
+Typeclass for reverse monotonicity of scalar multiplication by positive elements on the left,
 namely `a₁ • b ≤ a₂ • b → a₁ ≤ a₂` if `0 < b`.
 
 You should usually not use this very granular typeclass directly, but rather a typeclass like
-`IsOrderedModule`. -/
+`IsOrderedModule`.
+-/
 class SMulPosReflectLE : Prop where
   /-- Do not use this. Use `le_of_smul_le_smul_right` instead. -/
   protected le_of_smul_le_smul_right ⦃b : β⦄ (hb : 0 < b) ⦃a₁ a₂ : α⦄ (hb : a₁ • b ≤ a₂ • b) :
@@ -321,10 +347,12 @@ lemma monotone_smul_left_of_nonneg [PosSMulMono α β] (ha : 0 ≤ a) : Monotone
 lemma strictMono_smul_left_of_pos [PosSMulStrictMono α β] (ha : 0 < a) :
     StrictMono ((a • ·) : β → β) := PosSMulStrictMono.smul_lt_smul_of_pos_left ha
 
-@[gcongr] lemma smul_le_smul_of_nonneg_left [PosSMulMono α β] (hb : b₁ ≤ b₂) (ha : 0 ≤ a) :
+@[gcongr, to_dual self (dont_translate := α)]
+lemma smul_le_smul_of_nonneg_left [PosSMulMono α β] (hb : b₁ ≤ b₂) (ha : 0 ≤ a) :
     a • b₁ ≤ a • b₂ := monotone_smul_left_of_nonneg ha hb
 
-@[gcongr] lemma smul_lt_smul_of_pos_left [PosSMulStrictMono α β] (hb : b₁ < b₂) (ha : 0 < a) :
+@[gcongr, to_dual self (dont_translate := α)]
+lemma smul_lt_smul_of_pos_left [PosSMulStrictMono α β] (hb : b₁ < b₂) (ha : 0 < a) :
     a • b₁ < a • b₂ := strictMono_smul_left_of_pos ha hb
 
 /-- Scalar multiplication on the left by a nonnegative element preserves monotonicity. -/
@@ -347,21 +375,25 @@ lemma StrictAnti.const_smul [PosSMulStrictMono α β] {γ : Type*} [Preorder γ]
     (hf : StrictAnti f) (ha : 0 < a) : StrictAnti fun x ↦ a • f x :=
   (strictMono_smul_left_of_pos ha).comp_strictAnti hf
 
+@[to_dual self (dont_translate := α)]
 lemma lt_of_smul_lt_smul_left [PosSMulReflectLT α β] (h : a • b₁ < a • b₂) (ha : 0 ≤ a) : b₁ < b₂ :=
   PosSMulReflectLT.lt_of_smul_lt_smul_left ha h
 
+@[to_dual self (dont_translate := α)]
 lemma le_of_smul_le_smul_left [PosSMulReflectLE α β] (h : a • b₁ ≤ a • b₂) (ha : 0 < a) : b₁ ≤ b₂ :=
   PosSMulReflectLE.le_of_smul_le_smul_left ha h
 
+@[to_dual self (dont_translate := α)]
 alias lt_of_smul_lt_smul_of_nonneg_left := lt_of_smul_lt_smul_left
+@[to_dual self (dont_translate := α)]
 alias le_of_smul_le_smul_of_pos_left := le_of_smul_le_smul_left
 
-@[simp]
+@[simp, to_dual self (dont_translate := α)]
 lemma smul_le_smul_iff_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     a • b₁ ≤ a • b₂ ↔ b₁ ≤ b₂ :=
   ⟨fun h ↦ le_of_smul_le_smul_left h ha, fun h ↦ smul_le_smul_of_nonneg_left h ha.le⟩
 
-@[simp]
+@[simp, to_dual self (dont_translate := α)]
 lemma smul_lt_smul_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     a • b₁ < a • b₂ ↔ b₁ < b₂ :=
   ⟨fun h ↦ lt_of_smul_lt_smul_left h ha.le, fun hb ↦ smul_lt_smul_of_pos_left hb ha⟩
@@ -579,48 +611,32 @@ variable [Zero α] [Zero β] [SMulZeroClass α β]
 section Preorder
 variable [Preorder α] [Preorder β]
 
+@[to_dual (dont_translate := α) smul_neg_of_pos_of_neg]
 lemma smul_pos [PosSMulStrictMono α β] (ha : 0 < a) (hb : 0 < b) : 0 < a • b := by
   simpa only [smul_zero] using smul_lt_smul_of_pos_left hb ha
 
-lemma smul_neg_of_pos_of_neg [PosSMulStrictMono α β] (ha : 0 < a) (hb : b < 0) : a • b < 0 := by
-  simpa only [smul_zero] using smul_lt_smul_of_pos_left hb ha
-
-@[simp]
+@[to_dual (dont_translate := α) smul_neg_iff_of_pos_left, simp]
 lemma smul_pos_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     0 < a • b ↔ 0 < b := by
   simpa only [smul_zero] using smul_lt_smul_iff_of_pos_left ha (b₁ := 0) (b₂ := b)
 
-lemma smul_neg_iff_of_pos_left [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
-    a • b < 0 ↔ b < 0 := by
-  simpa only [smul_zero] using smul_lt_smul_iff_of_pos_left ha (b₂ := (0 : β))
-
-lemma smul_nonneg [PosSMulMono α β] (ha : 0 ≤ a) (hb : 0 ≤ b₁) : 0 ≤ a • b₁ := by
+@[to_dual (dont_translate := α) smul_nonpos_of_nonneg_of_nonpos]
+lemma smul_nonneg [PosSMulMono α β] (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a • b := by
   simpa only [smul_zero] using smul_le_smul_of_nonneg_left hb ha
 
-lemma smul_nonpos_of_nonneg_of_nonpos [PosSMulMono α β] (ha : 0 ≤ a) (hb : b ≤ 0) : a • b ≤ 0 := by
-  simpa only [smul_zero] using smul_le_smul_of_nonneg_left hb ha
-
+@[to_dual (dont_translate := α) neg_of_smul_neg_left]
 lemma pos_of_smul_pos_left [PosSMulReflectLT α β] (h : 0 < a • b) (ha : 0 ≤ a) : 0 < b :=
   lt_of_smul_lt_smul_left (by rwa [smul_zero]) ha
 
-lemma neg_of_smul_neg_left [PosSMulReflectLT α β] (h : a • b < 0) (ha : 0 ≤ a) : b < 0 :=
-  lt_of_smul_lt_smul_left (by rwa [smul_zero]) ha
-
+@[to_dual (dont_translate := α) nonpos_of_smul_nonpos_of_pos_left]
 lemma nonneg_of_smul_nonneg_of_pos_left [PosSMulReflectLE α β] (h : 0 ≤ a • b) (ha : 0 < a) :
     0 ≤ b :=
   le_of_smul_le_smul_of_pos_left (by simpa) ha
 
-lemma nonpos_of_smul_nonpos_of_pos_left [PosSMulReflectLE α β] (h : a • b ≤ 0) (ha : 0 < a) :
-    b ≤ 0 :=
-  le_of_smul_le_smul_of_pos_left (by simpa) ha
-
+@[to_dual (dont_translate := α) smul_nonpos_iff_nonpos_of_pos_left]
 lemma smul_nonneg_iff_nonneg_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     0 ≤ a • b ↔ 0 ≤ b :=
   ⟨(nonneg_of_smul_nonneg_of_pos_left · ha), smul_nonneg ha.le⟩
-
-lemma smul_nonpos_iff_nonpos_of_pos_left [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
-    a • b ≤ 0 ↔ b ≤ 0 :=
-  ⟨(nonpos_of_smul_nonpos_of_pos_left · ha), smul_nonpos_of_nonneg_of_nonpos ha.le⟩
 
 end Preorder
 end SMulZeroClass
@@ -922,17 +938,13 @@ end Ring
 section GroupWithZero
 variable [GroupWithZero α] [Preorder α] [Preorder β] [MulAction α β]
 
+@[to_dual (dont_translate := α) le_inv_smul_iff_of_pos]
 lemma inv_smul_le_iff_of_pos [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
     a⁻¹ • b₁ ≤ b₂ ↔ b₁ ≤ a • b₂ := by rw [← smul_le_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
 
-lemma le_inv_smul_iff_of_pos [PosSMulMono α β] [PosSMulReflectLE α β] (ha : 0 < a) :
-    b₁ ≤ a⁻¹ • b₂ ↔ a • b₁ ≤ b₂ := by rw [← smul_le_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
-
+@[to_dual (dont_translate := α) lt_inv_smul_iff_of_pos]
 lemma inv_smul_lt_iff_of_pos [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
     a⁻¹ • b₁ < b₂ ↔ b₁ < a • b₂ := by rw [← smul_lt_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
-
-lemma lt_inv_smul_iff_of_pos [PosSMulStrictMono α β] [PosSMulReflectLT α β] (ha : 0 < a) :
-    b₁ < a⁻¹ • b₂ ↔ a • b₁ < b₂ := by rw [← smul_lt_smul_iff_of_pos_left ha, smul_inv_smul₀ ha.ne']
 
 /-- Right scalar multiplication as an order isomorphism. -/
 @[simps!]
@@ -1238,7 +1250,6 @@ instance instSMulPosReflectLE [∀ i, SMulPosReflectLE α (β i)] : SMulPosRefle
     obtain ⟨-, i, hi⟩ := lt_def.1 hb; exact le_of_smul_le_smul_right (h _) hi
 
 end SMul
-
 
 section SMulWithZero
 variable [∀ i, Zero (β i)] [PartialOrder α] [∀ i, PartialOrder (β i)] [∀ i, SMulWithZero α (β i)]

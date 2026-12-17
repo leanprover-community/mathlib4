@@ -8,6 +8,10 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-! # Weak topologies on modules
 
 Given a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, the weak topology on `E` is the coarsest topology
@@ -135,7 +139,9 @@ protected theorem congr [AddCommMonoid E'] [Module 𝕜 E']
     simp
 
 set_option fun_prop.projDefaultTransparency true in
-/-- Map `F` into the topological dual of `E` with the weak topology induced by `F` -/
+/-- Map `F` into the topological dual of `E` with the weak topology induced by `B`.
+If `𝕜` is a field, prefer `LinearMap.IsCompatibleDual.toStrongDual` instead. -/
+@[simps! apply_apply]
 def eval [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] : F →ₗ[𝕜] StrongDual 𝕜 E where
   toFun f := ⟨B.flip f, by fun_prop⟩
   map_add' _ _ := by ext; simp

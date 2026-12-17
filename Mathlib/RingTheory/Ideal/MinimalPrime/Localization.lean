@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Minimal primes and localization
 
@@ -16,23 +19,23 @@ We provide various results concerning the minimal primes above an ideal that req
 of localizations.
 
 ## Main results
-- `Ideal.exists_minimalPrimes_comap_eq` If `p` is a minimal prime over `f ⁻¹ I`, then it is the
+
+* `Ideal.exists_minimalPrimes_comap_eq` If `p` is a minimal prime over `f ⁻¹ I`, then it is the
   preimage of some minimal prime over `I`.
-- `Ideal.minimalPrimes_eq_comap`: The minimal primes over `I` are precisely the preimages of
+* `Ideal.minimalPrimes_eq_comap`: The minimal primes over `I` are precisely the preimages of
   minimal primes of `R ⧸ I`.
-- `IsLocalization.minimalPrimes_comap`: If `A` is a localization of `R` with respect to the
+* `IsLocalization.minimalPrimes_comap`: If `A` is a localization of `R` with respect to the
   submonoid `S`, `J` is an ideal of `A`, then the minimal primes over the preimage of `J`
   (under `R →+* A`) are exactly the preimages of the minimal primes over `J`.
-- `IsLocalization.minimalPrimes_map`: If `A` is a localization of `R` with respect to the
+* `IsLocalization.minimalPrimes_map`: If `A` is a localization of `R` with respect to the
   submonoid `S`, `J` is an ideal of `R`, then the minimal primes over the span of the image of `J`
   (under `R →+* A`) are exactly the ideals of `A` such that the preimage of which is a minimal prime
   over `J`.
-- `Localization.AtPrime.prime_unique_of_minimal`: When localizing at a minimal prime ideal `I`,
+* `Localization.AtPrime.prime_unique_of_minimal`: When localizing at a minimal prime ideal `I`,
   the resulting ring only has a single prime ideal.
 -/
 
 public section
-
 
 section
 
@@ -47,7 +50,7 @@ theorem Ideal.iUnion_minimalPrimes :
     have : p.map (algebraMap R (Localization.AtPrime p)) ≤ (I.map (algebraMap _ _)).radical := by
       rw [Ideal.radical_eq_sInf, le_sInf_iff]
       rintro q ⟨hq', hq⟩
-      obtain ⟨h₁, h₂⟩ := ((IsLocalization.AtPrime.orderIsoOfPrime _ p) ⟨q, hq⟩).2
+      obtain ⟨h₁, h₂⟩ := ((IsLocalization.AtPrime.orderIsoOfPrime _ p) ⟨q, hq⟩).property
       rw [Ideal.map_le_iff_le_comap] at hq' ⊢
       exact hp₃ ⟨h₁, hq'⟩ h₂
     obtain ⟨n, hn⟩ := this (Ideal.mem_map_of_mem _ hxp)
@@ -55,12 +58,12 @@ theorem Ideal.iUnion_minimalPrimes :
     obtain ⟨⟨a, b⟩, hn⟩ := hn
     rw [← map_pow, ← map_mul, IsLocalization.eq_iff_exists p.primeCompl] at hn
     obtain ⟨t, ht⟩ := hn
-    refine ⟨t * b, fun h ↦ (t * b).2 (hp₁.radical_le_iff.mpr hp₂ h), n + 1, ?_⟩
+    refine ⟨t * b, fun h ↦ (t * b).property (hp₁.radical_le_iff.mpr hp₂ h), n + 1, ?_⟩
     simp only at ht
-    have : (x * (t.1 * b.1)) ^ (n + 1) = (t.1 ^ n * b.1 ^ n * x * t.1) * a := by
+    have : (x * (t.val * b.val)) ^ (n + 1) = (t.val ^ n * b.val ^ n * x * t.val) * a := by
       rw [mul_assoc, ← ht]; ring
     rw [this]
-    exact I.mul_mem_left _ a.2
+    exact I.mul_mem_left _ a.property
   · rintro ⟨y, hy, hx⟩
     obtain ⟨p, hp, hyp⟩ : ∃ p ∈ I.minimalPrimes, y ∉ p := by
       simpa [← Ideal.sInf_minimalPrimes] using hy

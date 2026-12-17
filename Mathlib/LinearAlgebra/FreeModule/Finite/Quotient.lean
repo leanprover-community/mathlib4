@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.LinearAlgebra.Quotient.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Quotient of submodules of full rank in free finite modules over PIDs
 
 ## Main results
@@ -62,7 +65,7 @@ noncomputable def quotientEquivPiSpan (N : Submodule R M) (b : Basis ι R M)
   have : Submodule.map (b'.equivFun : M →ₗ[R] ι → R) N = N' := by
     ext x
     simp only [N', Submodule.mem_map, Submodule.mem_pi, mem_span_singleton, Set.mem_univ,
-      mem_I_iff, smul_eq_mul, forall_true_left, LinearEquiv.coe_coe,
+      mem_I_iff, smul_eq_mul, forall_true_left, LinearEquiv.coe_toLinearMap,
       Basis.equivFun_apply, mul_comm _ (a _), eq_comm (b := (x _))]
     constructor
     · rintro ⟨y, hy, rfl⟩ i

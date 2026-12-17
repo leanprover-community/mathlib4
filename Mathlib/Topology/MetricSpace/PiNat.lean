@@ -12,6 +12,9 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Order.ProjIcc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological study of spaces `Π (n : ℕ), E n`
 
@@ -586,12 +589,12 @@ theorem exists_lipschitz_retraction_of_isClosed {s : Set (∀ n, E n)} (hs : IsC
     that their images also belong to a common cylinder of length `n`. This is a case analysis:
     * if both `x, y ∈ s`, then this is clear.
     * if `x ∈ s` but `y ∉ s`, then the longest prefix `w` of `y` shared by an element of `s` is of
-    length at least `n` (because of `x`), and then `f y` starts with `w` and therefore stays in the
-    same length `n` cylinder.
+      length at least `n` (because of `x`), and then `f y` starts with `w` and therefore stays in
+      the same length `n` cylinder.
     * if `x ∉ s`, `y ∉ s`, let `w` be the longest prefix of `x` shared by an element of `s`. If its
-    length is `< n`, then it is also the longest prefix of `y`, and we get `f x = f y = z_w`.
-    Otherwise, `f x` remains in the same `n`-cylinder as `x`. Similarly for `y`. Finally, `f x` and
-    `f y` are again in the same `n`-cylinder, as desired. -/
+      length is `< n`, then it is also the longest prefix of `y`, and we get `f x = f y = z_w`.
+      Otherwise, `f x` remains in the same `n`-cylinder as `x`. Similarly for `y`. Finally, `f x`
+      and `f y` are again in the same `n`-cylinder, as desired. -/
   classical
   set f := fun x => if x ∈ s then x else (inter_cylinder_longestPrefix_nonempty hs hne x).some
   have fs : ∀ x ∈ s, f x = x := fun x xs => by simp [f, xs]
@@ -691,7 +694,7 @@ theorem exists_retraction_subtype_of_isClosed {s : Set (∀ n, E n)} (hs : IsClo
   obtain ⟨f, fs, rfl, f_cont⟩ :
     ∃ f : (∀ n, E n) → ∀ n, E n, (∀ x ∈ s, f x = x) ∧ range f = s ∧ Continuous f :=
     exists_retraction_of_isClosed hs hne
-  have A : ∀ x : range f, rangeFactorization f x = x := fun x ↦ Subtype.ext <| fs x x.2
+  have A : ∀ x : range f, rangeFactorization f x = x := fun x ↦ Subtype.ext <| fs x x.property
   exact ⟨rangeFactorization f, A, fun x => ⟨x, A x⟩, f_cont.subtype_mk _⟩
 
 end PiNat
@@ -715,31 +718,31 @@ theorem exists_nat_nat_continuous_surjective_of_completeSpace (α : Type*) [Metr
   have I1 : (1 / 2 : ℝ) < 1 := by norm_num
   rcases exists_dense_seq α with ⟨u, hu⟩
   let s : Set (ℕ → ℕ) := { x | (⋂ n : ℕ, closedBall (u (x n)) ((1 / 2) ^ n)).Nonempty }
-  let g : s → α := fun x => x.2.some
+  let g : s → α := fun x => x.property.some
   have A : ∀ (x : s) (n : ℕ), dist (g x) (u ((x : ℕ → ℕ) n)) ≤ (1 / 2) ^ n := fun x n =>
-    (mem_iInter.1 x.2.some_mem n :)
+    (mem_iInter.1 x.property.some_mem n :)
   have g_cont : Continuous g := by
     refine continuous_iff_continuousAt.2 fun y => ?_
     refine continuousAt_of_locally_lipschitz zero_lt_one 4 fun x hxy => ?_
     rcases eq_or_ne x y with (rfl | hne)
     · simp
-    have hne' : x.1 ≠ y.1 := Subtype.coe_injective.ne hne
-    have dist' : dist x y = dist x.1 y.1 := rfl
-    let n := firstDiff x.1 y.1 - 1
-    have diff_pos : 0 < firstDiff x.1 y.1 := by
+    have hne' : x.val ≠ y.val := Subtype.coe_injective.ne hne
+    have dist' : dist x y = dist x.val y.val := rfl
+    let n := firstDiff x.val y.val - 1
+    have diff_pos : 0 < firstDiff x.val y.val := by
       by_contra! h
       apply apply_firstDiff_ne hne'
       rw [Nat.le_zero.1 h]
       apply apply_eq_of_dist_lt _ le_rfl
       rw [pow_zero]
       exact hxy
-    have hn : firstDiff x.1 y.1 = n + 1 := (Nat.succ_pred_eq_of_pos diff_pos).symm
+    have hn : firstDiff x.val y.val = n + 1 := (Nat.succ_pred_eq_of_pos diff_pos).symm
     rw [dist', dist_eq_of_ne hne', hn]
-    have B : x.1 n = y.1 n := mem_cylinder_firstDiff x.1 y.1 n (Nat.pred_lt diff_pos.ne')
+    have B : x.val n = y.val n := mem_cylinder_firstDiff x.val y.val n (Nat.pred_lt diff_pos.ne')
     calc
-      dist (g x) (g y) ≤ dist (g x) (u (x.1 n)) + dist (g y) (u (x.1 n)) :=
+      dist (g x) (g y) ≤ dist (g x) (u (x.val n)) + dist (g y) (u (x.val n)) :=
         dist_triangle_right _ _ _
-      _ = dist (g x) (u (x.1 n)) + dist (g y) (u (y.1 n)) := by rw [← B]
+      _ = dist (g x) (u (x.val n)) + dist (g y) (u (y.val n)) := by rw [← B]
       _ ≤ (1 / 2) ^ n + (1 / 2) ^ n := add_le_add (A x n) (A y n)
       _ = 4 * (1 / 2) ^ (n + 1) := by ring
   have g_surj : Surjective g := fun y ↦ by
@@ -834,11 +837,13 @@ attribute [scoped instance] PiCountable.edist
 section PseudoEMetricSpace
 variable [∀ i, PseudoEMetricSpace (F i)]
 
-/-- Given a countable family of extended pseudometric spaces,
+/--
+Given a countable family of extended pseudometric spaces,
 one may put an extended distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def pseudoEMetricSpace : PseudoEMetricSpace (∀ i, F i) where
   edist_self x := by simp [edist_eq_tsum]
@@ -898,11 +903,13 @@ attribute [scoped instance] PiCountable.pseudoEMetricSpace
 section EMetricSpace
 variable [∀ i, EMetricSpace (F i)]
 
-/-- Given a countable family of extended metric spaces,
+/--
+Given a countable family of extended metric spaces,
 one may put an extended distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def emetricSpace : EMetricSpace (∀ i, F i) where
   eq_of_edist_eq_zero := by simp [edist_eq_tsum, funext_iff]
@@ -914,11 +921,11 @@ attribute [scoped instance] PiCountable.emetricSpace
 section PseudoMetricSpace
 variable [∀ i, PseudoMetricSpace (F i)] {x y : ∀ i, F i} {i : ι}
 
-
 /-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`. -/
+The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def dist : Dist (∀ i, F i) where
   dist x y := ∑' i, min (2⁻¹ ^ encode i) (dist (x i) (y i))
@@ -941,10 +948,12 @@ lemma min_dist_le_dist_pi (x y : ∀ i, F i) (i : ι) :
 lemma dist_le_dist_pi_of_dist_lt (h : dist x y < 2⁻¹ ^ encode i) : dist (x i) (y i) ≤ dist x y := by
   simpa only [not_le.2 h, false_or] using min_le_iff.1 (min_dist_le_dist_pi x y i)
 
-/-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
+/--
+Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`. -/
+The distance we use here is `dist x y = ∑' i, min (1/2)^(encode i) (dist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def pseudoMetricSpace : PseudoMetricSpace (∀ i, F i) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist (fun x y ↦ by rw [dist_eq_tsum]; positivity)
@@ -960,10 +969,12 @@ attribute [scoped instance] PiCountable.pseudoMetricSpace
 
 section MetricSpace
 variable [∀ i, MetricSpace (F i)]
-/-- Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
+/--
+Given a countable family of metric spaces, one may put a distance on their product `Π i, E i`.
 
 It is highly non-canonical, though, and therefore not registered as a global instance.
-The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`. -/
+The distance we use here is `edist x y = ∑' i, min (1/2)^(encode i) (edist (x i) (y i))`.
+-/
 @[instance_reducible]
 protected def metricSpace : MetricSpace (∀ i, F i) :=
   EMetricSpace.toMetricSpaceOfDist dist (by simp) (by simp [edist_dist])
@@ -1067,7 +1078,6 @@ lemma isUniformEmbedding_embed (separating_f : Pairwise fun x y ↦ ∃ i, f i x
 
 end EMetricSpace
 
-
 section MetricSpace
 variable [∀ i, MetricSpace (Y i)]
 
@@ -1112,7 +1122,8 @@ open TopologicalSpace Filter unitInterval
 variable [MetricSpace X] [SeparableSpace X]
 
 variable (X) in
-/-- Given a separable metric space `X`, `denseSeq X : ℕ → X` gives a countable
+/--
+Given a separable metric space `X`, `denseSeq X : ℕ → X` gives a countable
 dense sequence. This measures the distance between `denseSeq X n` and `x`, truncated to the unit
 interval `I` so that the distances remain bounded.
 

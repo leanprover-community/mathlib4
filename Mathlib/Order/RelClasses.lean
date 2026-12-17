@@ -10,6 +10,9 @@ public import Mathlib.Order.OrderDual
 
 import Mathlib.Tactic.CrossRefAttribute
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unbundled relation classes
 
@@ -32,7 +35,7 @@ theorem eq_empty_relation (r : α → α → Prop) [Std.Irrefl r] [Subsingleton 
 
 /-- Construct a partial order from an `isStrictOrder` relation.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev partialOrderOfSO (r) [IsStrictOrder α r] : PartialOrder α where
   le x y := x = y ∨ r x y
   lt := r
@@ -53,7 +56,7 @@ abbrev partialOrderOfSO (r) [IsStrictOrder α r] : PartialOrder α where
 
 /-- Construct a linear order from an `IsStrictTotalOrder` relation.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev linearOrderOfSTO (r) [IsStrictTotalOrder α r] [DecidableRel r] : LinearOrder α :=
   let hD : DecidableRel (fun x y => x = y ∨ r x y) := fun x y => decidable_of_iff (¬r y x)
     ⟨fun h => ((trichotomous_of r y x).resolve_left h).imp Eq.symm id, fun h =>
@@ -68,7 +71,7 @@ abbrev linearOrderOfSTO (r) [IsStrictTotalOrder α r] [DecidableRel r] : LinearO
     toMax := maxOfLe,
     toDecidableLE := hD }
 
-/-! ### Order connection -/
+/-! ## Order connection -/
 
 /-- A connected order is one satisfying the condition `a < c → a < b ∨ b < c`.
   This is recognizable as an intuitionistic substitute for `a ≤ b ∨ b ≤ a` on
@@ -95,7 +98,7 @@ instance (priority := 100) isStrictOrderConnected_of_isStrictTotalOrder [IsStric
   ⟨fun _ _ _ h ↦ (trichotomous _ _).imp_right
     fun o ↦ o.elim (fun e ↦ e ▸ h) fun h' ↦ _root_.trans h' h⟩
 
-/-! ### Inverse Image -/
+/-! ## Inverse Image -/
 
 namespace InvImage
 
@@ -148,7 +151,7 @@ theorem isStrictTotalOrder [IsStrictTotalOrder α r] (hf : Function.Injective f)
 
 end InvImage
 
-/-! ### Well-order -/
+/-! ## Well-order -/
 
 -- TODO: upstream this attribute to core?
 attribute [class] WellFounded
@@ -457,8 +460,7 @@ theorem isStrictTotalOrder [IsStrictTotalOrder α r] {f : β → α} (hf : f.Inj
 
 end Order.Preimage
 
-/-! ### Strict-non strict relations -/
-
+/-! ## Strict-non strict relations -/
 
 /-- An unbundled relation class stating that `r` is the nonstrict relation corresponding to the
 strict relation `s`. Compare `lt_iff_le_not_ge`. This is mostly meant to provide dot
@@ -480,24 +482,13 @@ theorem right_iff_left_not_left_of (r s : α → α → Prop) [IsNonstrictStrict
 instance {s : α → α → Prop} [IsNonstrictStrictOrder α r s] : Std.Irrefl s :=
   ⟨fun _ h => ((right_iff_left_not_left_of r s).1 h).2 ((right_iff_left_not_left_of r s).1 h).1⟩
 
-/-! #### `⊆` and `⊂` -/
+/-! ### `⊆` and `⊂` -/
 
 section Subset
 
 attribute [to_set_notation]
   le_of_eq_of_le le_of_le_of_eq le_refl le_rfl le_of_eq ge_of_eq ne_of_not_le ne_of_not_ge
   le_trans le_antisymm ge_antisymm Eq.trans_le Eq.le Eq.ge le_antisymm_iff ge_antisymm_iff
-
-@[deprecated (since := "2026-05-24")] alias HasSubset.subset.trans_eq := LE.le.trans_eq
-
-@[deprecated LE.le.trans +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.trans := subset_trans
-
-@[deprecated LE.le.antisymm +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.antisymm := subset_antisymm
-
-@[deprecated LE.le.antisymm' +typeChanged (since := "2026-05-24")]
-alias HasSubset.Subset.antisymm' := superset_antisymm
 
 end Subset
 
@@ -507,18 +498,6 @@ attribute [to_set_notation]
   lt_of_eq_of_lt lt_of_lt_of_eq lt_irrefl ne_of_lt ne_of_gt lt_trans lt_asymm Eq.trans_lt
 
 @[deprecated (since := "2026-06-11")] alias ssubset_irrfl := ssubset_irrefl
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.trans_eq := LT.lt.trans_eq
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.false := LT.lt.false
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.ne := LT.lt.ne
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.ne' := LT.lt.ne'
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.trans := LT.lt.trans
-
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.asymm := LT.lt.asymm
 
 end SSubset
 
@@ -543,37 +522,15 @@ alias LT.lt.not_subset := LT.lt.not_superset
 alias LE.le.not_ssubset := LE.le.not_ssuperset
 alias LE.le.ssubset_of_not_subset := LE.le.ssubset_of_not_superset
 
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.subset := LT.lt.subset
-@[deprecated (since := "2026-05-24")] alias HasSSubset.SSubset.not_subset := LT.lt.not_superset
-@[deprecated (since := "2026-05-24")] alias HasSubset.Subset.not_ssubset := LE.le.not_ssuperset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_of_not_subset := LE.le.ssubset_of_not_superset
-
 alias eq_of_superset_of_not_ssuperset := eq_of_subset_of_not_ssubset'
 alias LE.le.eq_of_not_ssuperset := LE.le.eq_of_not_ssubset'
-
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.trans_ssubset := LE.le.trans_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSSubset.SSubset.trans_subset := LT.lt.trans_subset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_of_ne := LE.le.ssubset_of_ne
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_or_ssubset := LE.le.eq_or_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.ssubset_or_eq := LE.le.ssubset_or_eq
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_of_not_ssubset := LE.le.eq_of_not_ssubset
-@[deprecated (since := "2026-05-24")]
-alias HasSubset.Subset.eq_of_not_ssuperset := LE.le.eq_of_not_ssuperset
 
 -- TODO: deprecate
 alias ssubset_iff_subset_ne := ssubset_iff_subset_and_ne
 
 end SubsetSSubset
 
-/-! ### Conversion of bundled order typeclasses to unbundled relation typeclasses -/
-
+/-! ## Conversion of bundled order typeclasses to unbundled relation typeclasses -/
 
 @[to_dual instReflGe]
 instance instReflLe [Preorder α] : @Std.Refl α (· ≤ ·) :=
@@ -582,10 +539,9 @@ instance instReflLe [Preorder α] : @Std.Refl α (· ≤ ·) :=
 /-- A version of `Std.le_refl` that works with `Std.Refl (· ≥ ·)`.
 This is needed for `to_dual` translations because `Std.le_refl` requires `Std.Refl (· ≤ ·)`,
 but after translation `instReflLe` becomes `instReflGe : Std.Refl (· ≥ ·)`. -/
+@[to_dual existing le_refl]
 theorem Std.ge_refl {α : Type*} [LE α] [inst : @Std.Refl α (· ≥ ·)] (a : α) : a ≤ a :=
   @Std.Refl.refl α (· ≥ ·) inst a
-
-attribute [to_dual existing Std.ge_refl] Std.le_refl
 
 @[to_dual none]
 instance [Preorder α] : IsPreorder α (· ≤ ·) where

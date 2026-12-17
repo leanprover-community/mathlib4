@@ -9,10 +9,14 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lagrange interpolation
 
 ## Main definitions
+
 * In everything that follows, `s : Finset ι` is a finite set of indices, with `v : ι → F` an
   indexing of the field over some type. We call the image of `v` on `s` the interpolation nodes,
   though strictly unique nodes are only defined when `v` is injective on `s`.
@@ -27,7 +31,6 @@ public import Mathlib.RingTheory.Polynomial.Basic
 -/
 
 @[expose] public section
-
 
 open Polynomial
 
@@ -381,7 +384,7 @@ theorem eq_interpolate_iff {f : F[X]} (hvs : Set.InjOn v s) :
 /-- Lagrange interpolation induces isomorphism between functions from `s`
 and polynomials of degree less than `Fintype.card ι`. -/
 def funEquivDegreeLT (hvs : Set.InjOn v s) : degreeLT F #s ≃ₗ[F] s → F where
-  toFun f i := f.1.eval (v i)
+  toFun f i := f.val.eval (v i)
   map_add' _ _ := funext fun _ => eval_add
   map_smul' c f := funext <| by simp
   invFun r :=
@@ -527,7 +530,8 @@ variable {s : Finset ι} {v : ι → R}
 
 open Finset Polynomial
 
-/-- `nodal s v` is the unique monic polynomial whose roots are the nodes defined by `v` and `s`.
+/--
+`nodal s v` is the unique monic polynomial whose roots are the nodes defined by `v` and `s`.
 
 That is, the roots of `nodal s v` are exactly the image of `v` on `s`,
 with appropriate multiplicity.

@@ -35,6 +35,7 @@ Further, we use `Finset.Ioc` rather than a set intersection since the set is fin
 which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## TODO
+
 * Give other calculations of the density, for example powers and their sumsets.
 * Define other densities like the lower and upper asymptotic density, and the natural density,
   and show how these relate to the Schnirelmann density.
@@ -42,7 +43,7 @@ which reduces the proof obligations later that would arise with `Nat.card`.
 
 ## References
 
-* [Ruzsa, Imre, *Sumsets and structure*][ruzsa2009]
+* [Ruzsa, Imre, _Sumsets and structure_][ruzsa2009]
 -/
 
 @[expose] public section

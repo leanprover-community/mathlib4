@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about the lattice structure of finite sets
 
@@ -36,7 +39,6 @@ attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Lattice structure -/
 
-
 section Lattice
 
 variable [DecidableEq α] {s s₁ s₂ t : Finset α} {a b : α}
@@ -50,11 +52,9 @@ theorem union_empty (s : Finset α) : s ∪ ∅ = s := by simp
 
 theorem empty_union (s : Finset α) : ∅ ∪ s = s := by simp
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inl {s t : Finset α} (h : s.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_left
 
-@[aesop unsafe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.inr {s t : Finset α} (h : t.Nonempty) : (s ∪ t).Nonempty :=
   h.mono subset_union_right
 

@@ -268,7 +268,7 @@ theorem integral_sub' {f g : α → G} (hf : Integrable f μ) (hg : Integrable g
 
 /-- The Bochner integral is linear. Note this requires `𝕜` to be a normed division ring, in order
 to ensure that for `c ≠ 0`, the function `c • f` is integrable iff `f` is. For an analogous
-statement for more general rings with an *a priori* integrability assumption on `f`, see
+statement for more general rings with an _a priori_ integrability assumption on `f`, see
 `MeasureTheory.Integrable.integral_smul`. -/
 @[integral_simps]
 theorem integral_smul [Module 𝕜 G] [NormSMulClass 𝕜 G] [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) :
@@ -395,7 +395,8 @@ lemma tendsto_integral_of_L1' {ι} (f : α → G)
     have ⟨i, hi, h'i⟩ := (((tendsto_order.1 hF).2 1 zero_lt_one).and hFi).exists
     have : MemLp f 1 μ := by
       rw [show f = F i - (F i - f) by abel]
-      apply (memLp_one_iff_integrable.mpr h'i).sub (hi.trans one_lt_top)
+      exact (memLp_one_iff_integrable.mpr h'i).sub
+        ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (hi.trans one_lt_top))
     exact this.aestronglyMeasurable
   refine tendsto_integral_of_L1 f hfi hFi ?_
   apply hF.congr'
@@ -436,7 +437,8 @@ lemma tendsto_setIntegral_of_L1' {ι} (f : α → G) {F : ι → α → G}
     have ⟨i, hi, h'i⟩ := (((tendsto_order.1 hF).2 1 zero_lt_one).and hFi).exists
     have : MemLp f 1 μ := by
       rw [show f = F i - (F i - f) by abel]
-      apply (memLp_one_iff_integrable.mpr h'i).sub (hi.trans one_lt_top)
+      exact (memLp_one_iff_integrable.mpr h'i).sub
+        ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (hi.trans one_lt_top))
     exact this.aestronglyMeasurable
   refine tendsto_setIntegral_of_L1 f hfi hFi ?_ s
   apply hF.congr'
@@ -767,7 +769,7 @@ theorem integral_coe_le_of_lintegral_coe_le {f : α → ℝ≥0} {b : ℝ≥0} (
     ∫ a, (f a : ℝ) ∂μ ≤ b := by
   by_cases hf : Integrable (fun a => (f a : ℝ)) μ
   · exact (lintegral_coe_le_coe_iff_integral_le hf).1 h
-  · rw [integral_undef hf]; exact b.2
+  · rw [integral_undef hf]; exact b.val_nonneg
 
 theorem integral_eq_zero_iff_of_nonneg_ae {f : α → ℝ} (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) :
     ∫ x, f x ∂μ = 0 ↔ f =ᵐ[μ] 0 := by
@@ -974,7 +976,7 @@ theorem MemLp.eLpNorm_eq_integral_rpow_norm {f : α → H} {p : ℝ≥0∞} (hp1
   · exact ae_of_all _ fun x => by positivity
   · exact (hf.aestronglyMeasurable.norm.aemeasurable.pow_const _).aestronglyMeasurable
   rw [A, ← ofReal_rpow_of_nonneg toReal_nonneg (inv_nonneg.2 toReal_nonneg), ofReal_toReal]
-  exact (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp1 hp2 hf).ne
+  exact (lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp1 hp2 hf.eLpNorm_lt_top).ne
 
 end NormedAddCommGroup
 
@@ -1048,11 +1050,14 @@ theorem integral_finsetSum_measure {ι} {m : MeasurableSpace α} {f : α → G} 
     rw [Finset.sum_cons, Finset.sum_cons, ← ih hf.2]
     exact integral_add_measure hf.1 (integrable_finsetSum_measure.2 hf.2)
 
-theorem nndist_integral_add_measure_le_lintegral
+theorem nnDist_integral_add_measure_le_lintegral
     {f : α → G} (h₁ : Integrable f μ) (h₂ : Integrable f ν) :
-    (nndist (∫ x, f x ∂μ) (∫ x, f x ∂(μ + ν)) : ℝ≥0∞) ≤ ∫⁻ x, ‖f x‖ₑ ∂ν := by
-  rw [integral_add_measure h₁ h₂, nndist_comm, nnDist_eq_nnNorm, add_sub_cancel_left]
+    (nnDist (∫ x, f x ∂μ) (∫ x, f x ∂(μ + ν)) : ℝ≥0∞) ≤ ∫⁻ x, ‖f x‖ₑ ∂ν := by
+  rw [integral_add_measure h₁ h₂, nnDist_comm, nnDist_eq_nnNorm, add_sub_cancel_left]
   exact eNorm_integral_le_lintegral_eNorm _
+
+@[deprecated (since := "2026-11-07")]
+alias nndist_integral_add_measure_le_lintegral := nnDist_integral_add_measure_le_lintegral
 
 @[simp]
 theorem integral_smul_measure (f : α → G) (c : ℝ≥0∞) :
@@ -1130,8 +1135,8 @@ theorem MeasurePreserving.integral_comp' {β} [MeasurableSpace β] {ν} {f : α 
 theorem integral_subtype_comap {α} [MeasurableSpace α] {μ : Measure α} {s : Set α}
     (hs : MeasurableSet s) (f : α → G) :
     ∫ x : s, f (x : α) ∂(Measure.comap Subtype.val μ) = ∫ x in s, f x ∂μ := by
-  rw [← map_comap_subtype_coe hs]
-  exact ((MeasurableEmbedding.subtype_coe hs).integral_map _).symm
+  rw [← map_comap_subtypeVal hs]
+  exact ((MeasurableEmbedding.subtypeVal hs).integral_map _).symm
 
 attribute [local instance] Measure.Subtype.measureSpace in
 theorem integral_subtype {α} [MeasureSpace α] {s : Set α} (hs : MeasurableSet s) (f : α → G) :
@@ -1413,10 +1418,12 @@ namespace Mathlib.Meta.Positivity
 open Qq Lean Meta MeasureTheory
 
 attribute [local instance] monadLiftOptionMetaM in
-/-- Positivity extension for integrals.
+/--
+Positivity extension for integrals.
 
 This extension only proves non-negativity, strict positivity is more delicate for integration and
-requires more assumptions. -/
+requires more assumptions.
+-/
 @[positivity MeasureTheory.integral _ _]
 meta def evalIntegral : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do

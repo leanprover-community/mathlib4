@@ -10,11 +10,14 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Proper spaces
 
 ## Main definitions and results
-* `ProperSpace α`: a `PseudoMetricSpace` where all closed balls are compact
 
+* `ProperSpace α`: a `PseudoMetricSpace` where all closed balls are compact
 * `isCompact_sphere`: any sphere in a proper space is compact.
 * `proper_of_compact`: compact spaces are proper.
 * `secondCountable_of_proper`: proper spaces are sigma-compact, hence second countable.
@@ -140,8 +143,8 @@ lemma ProperSpace.of_isClosed {X : Type*} [PseudoMetricSpace X] [ProperSpace X]
     {s : Set X} (hs : IsClosed s) :
     ProperSpace s :=
   ⟨fun x r ↦ Topology.IsEmbedding.subtypeVal.isCompact_iff.mpr
-    ((isCompact_closedBall x.1 r).of_isClosed_subset
-    (hs.isClosedMap_subtype_val _ isClosed_closedBall) (Set.image_subset_iff.mpr subset_rfl))⟩
+    ((isCompact_closedBall x.val r).of_isClosed_subset
+    (hs.isClosedMap_subtypeVal _ isClosed_closedBall) (Set.image_subset_iff.mpr subset_rfl))⟩
 
 end ProperSpace
 

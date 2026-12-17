@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.End
 public import Mathlib.CategoryTheory.Monoidal.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Actions as monoidal functors to endofunctor categories
 
 In this file, we show that given a right action of a monoidal category `C`
@@ -210,12 +213,13 @@ def curriedActionActionOfMonoidalFunctorToEndofunctorIso
 end MonoidalRightAction
 
 namespace endofunctorMonoidalCategory
-/-- Functor evaluation gives a right action of `C ⥤ C`.
+/--
+Functor evaluation gives a right action of `C ⥤ C`.
 
 Note that in the literature, this is defined as a left action, but mathlib's
 monoidal structure on `C ⥤ C` is the monoidal opposite of the one usually
 considered in the literature. -/
-@[simps! actionObj actionHomLeft actionHomRight actionAssocIso actionUnitIso]
+@[simps! actionAssocIso actionUnitIso]
 scoped instance evaluationRightAction : MonoidalRightAction (C ⥤ C) C :=
   MonoidalRightAction.actionOfMonoidalFunctorToEndofunctor (𝟭 (C ⥤ C))
 
