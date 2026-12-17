@@ -252,4 +252,119 @@ example (n : ℕ) (h : A n) : True := by
   wlog h'' : S n h generalizing n replacing h
   all_goals trivial
 
+-- Without `generalizing`, `this` is generalized over everything but the replaced hypotheses
+/--
+trace: case isFalse
+a b : ℕ
+_hne : a ≠ b
+hx : B a
+this : ∀ (a b : ℕ), B a → a < b → a + b = b + a
+h : ¬a < b
+⊢ a + b = b + a
+---
+trace: a b : ℕ
+hx : B a
+h : a < b
+⊢ a + b = b + a
+-/
+#guard_msgs in
+example (a b : ℕ) (_hne : a ≠ b) (hx : B a) : a + b = b + a := by
+  wlog h : a < b replacing _hne
+  · trace_state
+    exact Nat.add_comm a b
+  · trace_state
+    exact Nat.add_comm a b
+
+-- The new hypothesis may reuse the name of the one it replaces
+set_option linter.unusedVariables false in
+example (a b : ℕ) (hne : a ≠ b) : a + b = b + a := by
+  wlog hne : a < b replacing hne
+  · guard_hyp hne : ¬a < b
+    guard_hyp this :ₛ ∀ (a b : ℕ), a < b → a + b = b + a
+    exact Nat.add_comm a b
+  · guard_hyp hne : a < b
+    exact Nat.add_comm a b
+
+-- The order of the replaced hypotheses does not matter
+/--
+trace: n : ℕ
+h'' : C n
+⊢ True
+-/
+#guard_msgs in
+example (n : ℕ) (h : A n) (_h' : S n h) : True := by
+  wlog h'' : C n replacing _h' h
+  · guard_hyp this :ₛ ∀ (n : ℕ), C n → True
+    trivial
+  · trace_state
+    trivial
+
+-- The goal may not depend on a replaced hypothesis either
+/--
+@ +2:27...28
+error: Cannot replace `h`: the statement
+  C n → S n h
+depends on it.
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) : S n h := by
+  wlog h'' : C n replacing h
+  all_goals sorry
+
+/--
+@ +2:44...45
+error: Cannot replace `m`: it is not among the generalized hypotheses.
+---
+@ +2:48...49
+error: Cannot replace `k`: it is not among the generalized hypotheses.
+---
+@ +2:46...47
+error: Cannot replace `h`: the statement
+  S n h → True
+depends on it.
+-/
+#guard_msgs (positions := true) in
+example (n m k : ℕ) (h : A n) : True := by
+  wlog h'' : S n h generalizing n replacing m h k
+  all_goals trivial
+
+-- A dependency is reported at every replaced hypothesis it comes from
+/--
+@ +2:46...47
+error: Cannot replace `h`: the statement
+  h' = h' → True
+depends on it directly and transitively through the following forward dependencies:
+  [h']
+---
+@ +2:48...50
+error: Cannot replace `h'`: the statement
+  h' = h' → True
+depends on it.
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) (h' : S n h) : True := by
+  wlog h'' : h' = h' generalizing n replacing h h'
+  all_goals trivial
+
+-- A metavariable may depend on a replaced hypothesis through its local context
+/--
+@ +4:27...28
+error: Cannot replace `h`: the statement
+  C n → ?w = ?w
+depends on it (possibly through metavariables whose local contexts contain it)
+---
+@ +1:46...+5:17
+error: unsolved goals
+case w
+n : ℕ
+h : A n
+⊢ ℕ
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) : ∃ m : ℕ, m = m := by
+  refine ⟨?w, ?_⟩
+  rotate_left
+  wlog h'' : C n replacing h
+  all_goals sorry
+
 end Replacing
