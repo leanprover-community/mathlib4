@@ -197,37 +197,27 @@ theorem commProb_le_index_center :
   have := Fintype.ofFinite G
   set n := Nat.card G
   set p := n.minFac
-  have hn : 0 < n := Nat.card_pos
-  have hp : 0 < p := n.minFac_pos
+  have hn : (0 : ℚ) < n := mod_cast Nat.card_pos
+  have hp : (0 : ℚ) < p := mod_cast n.minFac_pos
   -- Central elements have centralizer `G`; the others have centralizer of index at least `p`.
   have hC (g : G) :
-      p * Nat.card (centralizer {g}) ≤ n + if g ∈ center G then p * n - n else 0 := by
+      (Nat.card (centralizer {g}) : ℚ) ≤ n / p + if g ∈ center G then (n - n / p : ℚ) else 0 := by
     split_ifs with hg
     · rw [centralizer_eq_top_iff_subset.mpr (Set.singleton_subset_iff.mpr hg), card_top]
-      lia
+      simp [n]
     · have hi := Nat.minFac_le_of_dvd (one_lt_index_of_ne_top fun h ↦
         hg (centralizer_eq_top_iff_subset.mp h (Set.mem_singleton g))) (index_dvd_card _)
-      refine (Nat.mul_le_mul_right _ hi).trans_eq ?_
-      rw [mul_comm, card_mul_index, add_zero]
-  have hsum : p * ∑ g : G, Nat.card (centralizer {g}) ≤
-      n * n + Nat.card (center G) * (p * n - n) := by
-    rw [Finset.mul_sum]
-    refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
-    simp [Finset.sum_add_distrib, Finset.sum_ite, n, Nat.card_eq_fintype_card,
-      Fintype.card_subtype]
-  qify [Nat.le_mul_of_pos_left n hp] at hsum
-  have hZ : (Nat.card (center G) : ℚ) * (center G).index = n := by
+      rw [add_zero, le_div_iff₀ hp]
+      exact_mod_cast (Nat.mul_le_mul_left _ hi).trans_eq (card_mul_index _)
+  have hZ : (Nat.card (center G) : ℚ) = n / (center G).index := by
+    rw [eq_div_iff (Nat.cast_ne_zero.mpr (center G).index_ne_zero)]
     exact_mod_cast (center G).card_mul_index
-  have hi : (0 : ℚ) < (center G).index := Nat.cast_pos.mpr (center G).index_pos
-  have hn : (0 : ℚ) < n := Nat.cast_pos.mpr hn
-  have : (1 + (p - 1) / (center G).index : ℚ) * n ^ 2 =
-      n * n + Nat.card (center G) * (p * n - n) := by
-    rw [← hZ]; field_simp
-  rw [show (1 / (center G).index + (1 - 1 / (center G).index) / p : ℚ) =
-    (1 + (p - 1) / (center G).index) / p by field_simp; ring]
-  rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, div_le_div_iff₀ (by positivity)
-    (Nat.cast_pos.mpr hp), this]
-  linarith
+  rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, div_le_iff₀ (by positivity)]
+  refine (Finset.sum_le_sum fun g _ ↦ hC g).trans_eq ?_
+  simp only [Finset.sum_add_distrib, Finset.sum_ite, Finset.sum_const, nsmul_eq_mul,
+    Finset.card_univ, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
+  rw [hZ]
+  field_simp; ring
 
 theorem commProb_le_index_center' :
     commProb G ≤ (1 + 1 / (center G).index) / 2 := by
