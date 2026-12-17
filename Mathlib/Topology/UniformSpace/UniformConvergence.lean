@@ -177,18 +177,36 @@ theorem TendstoUniformly.const_left : TendstoUniformly (Function.const ι f) f p
 theorem TendstoUniformlyOn.const_left : TendstoUniformlyOn (Function.const ι f) f p s :=
   tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr .const_left
 
+@[gcongr]
+theorem TendstoUniformlyOnFilter.mono {p'' p'''} (h : TendstoUniformlyOnFilter F f p p')
+    (hleft : p'' ≤ p) (hright : p''' ≤ p') : TendstoUniformlyOnFilter F f p'' p''' := fun u hu ↦ by
+  gconvert h u hu
+
 theorem TendstoUniformlyOnFilter.mono_left {p'' : Filter ι} (h : TendstoUniformlyOnFilter F f p p')
-    (hp : p'' ≤ p) : TendstoUniformlyOnFilter F f p'' p' := fun u hu =>
-  (h u hu).filter_mono (p'.prod_mono_left hp)
+    (hp : p'' ≤ p) : TendstoUniformlyOnFilter F f p'' p' := by
+  gconvert h
 
 theorem TendstoUniformlyOnFilter.mono_right {p'' : Filter α} (h : TendstoUniformlyOnFilter F f p p')
-    (hp : p'' ≤ p') : TendstoUniformlyOnFilter F f p p'' := fun u hu =>
-  (h u hu).filter_mono (p.prod_mono_right hp)
+    (hp : p'' ≤ p') : TendstoUniformlyOnFilter F f p p'' := by
+  gconvert h
+
+@[gcongr]
+theorem TendstoUniformlyOn.mono' {p''} (h : TendstoUniformlyOn F f p s) (hp : p'' ≤ p)
+    (hsub : s' ⊆ s) : TendstoUniformlyOn F f p'' s' :=
+  h.tendstoUniformlyOnFilter.mono hp (by gcongr) |>.tendstoUniformlyOn
+
+theorem TendstoUniformlyOn.filter_mono {p''} (h : TendstoUniformlyOn F f p s) (hp : p'' ≤ p) :
+    TendstoUniformlyOn F f p'' s := by
+  gconvert h
 
 theorem TendstoUniformlyOn.mono (h : TendstoUniformlyOn F f p s) (h' : s' ⊆ s) :
-    TendstoUniformlyOn F f p s' :=
-  tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr
-    (h.tendstoUniformlyOnFilter.mono_right (le_principal_iff.mpr <| mem_principal.mpr h'))
+    TendstoUniformlyOn F f p s' := by
+  gconvert h
+
+@[gcongr]
+theorem TendstoUnfiormly.mono {p'} (h : TendstoUniformly F f p) (hp' : p' ≤ p) :
+    TendstoUniformly F f p' := fun u hu ↦ by
+  gconvert h u hu
 
 theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → β}
     (hf : TendstoUniformlyOnFilter F f p p')

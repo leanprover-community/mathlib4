@@ -104,11 +104,18 @@ protected theorem TendstoUniformly.tendstoLocallyUniformly (h : TendstoUniformly
     TendstoLocallyUniformly F f p := fun u hu _ => ⟨univ, univ_mem, by simpa using h u hu⟩
 
 @[gcongr]
+theorem TendstoLocallyUniformlyOn.mono' {p'} (h : TendstoLocallyUniformlyOn F f p s)
+    (hp : p' ≤ p) (hs : s' ⊆ s) :
+    TendstoLocallyUniformlyOn F f p' s' := fun x ↦ by
+  gconvert h x
+
 theorem TendstoLocallyUniformlyOn.mono (h : TendstoLocallyUniformlyOn F f p s) (h' : s' ⊆ s) :
     TendstoLocallyUniformlyOn F f p s' := by
-  intro u hu x hx
-  rcases h u hu x (h' hx) with ⟨t, ht, H⟩
-  exact ⟨t, nhdsWithin_mono x h' ht, H.mono fun n => id⟩
+  gconvert h
+
+@[gcongr]
+theorem TendstoLocallyUniformly.mono {p'} (h : TendstoLocallyUniformly F f p) (hp : p' ≤ p) :
+    TendstoLocallyUniformly F f p' := fun x ↦ by gconvert h x
 
 theorem tendstoLocallyUniformlyOn_iUnion {ι' : Sort*} {S : ι' → Set α} (hS : ∀ i, IsOpen (S i))
     (h : ∀ i, TendstoLocallyUniformlyOn F f p (S i)) :
