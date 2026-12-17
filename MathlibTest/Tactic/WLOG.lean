@@ -245,7 +245,7 @@ example (n m k : ℕ) : True := by
 @ +2:44...45
 error: Cannot replace `h`: the statement
   S n h → True
-depends on it.
+depends on it directly.
 -/
 #guard_msgs (positions := true) in
 example (n : ℕ) (h : A n) : True := by
@@ -304,7 +304,7 @@ example (n : ℕ) (h : A n) (_h' : S n h) : True := by
 @ +2:27...28
 error: Cannot replace `h`: the statement
   C n → S n h
-depends on it.
+depends on it directly.
 -/
 #guard_msgs (positions := true) in
 example (n : ℕ) (h : A n) : S n h := by
@@ -321,7 +321,7 @@ error: Cannot replace `k`: it is not among the generalized hypotheses.
 @ +2:46...47
 error: Cannot replace `h`: the statement
   S n h → True
-depends on it.
+depends on it directly.
 -/
 #guard_msgs (positions := true) in
 example (n m k : ℕ) (h : A n) : True := by
@@ -339,7 +339,7 @@ depends on it directly and transitively through the following forward dependenci
 @ +2:48...50
 error: Cannot replace `h'`: the statement
   h' = h' → True
-depends on it.
+depends on it directly.
 -/
 #guard_msgs (positions := true) in
 example (n : ℕ) (h : A n) (h' : S n h) : True := by
@@ -351,7 +351,8 @@ example (n : ℕ) (h : A n) (h' : S n h) : True := by
 @ +4:27...28
 error: Cannot replace `h`: the statement
   C n → ?w = ?w
-depends on it (possibly through metavariables whose local contexts contain it)
+depends on it, possibly through metavariables whose local contexts contain the following:
+  [h]
 ---
 @ +1:46...+5:17
 error: unsolved goals
@@ -366,5 +367,77 @@ example (n : ℕ) (h : A n) : ∃ m : ℕ, m = m := by
   rotate_left
   wlog h'' : C n replacing h
   all_goals sorry
+
+-- A replaced hypothesis may reach the statement only through a forward dependency
+/--
+@ +3:44...45
+error: Cannot replace `h`: the statement
+  k = k → True
+depends on it transitively through the following forward dependencies:
+  [k]
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) : True := by
+  let k : ℕ := (fun _ => 0) h
+  wlog h'' : k = k generalizing n replacing h
+  all_goals trivial
+
+-- Both the replaced hypothesis and its forward dependency are only in a metavariable's context
+/--
+@ +5:27...28
+error: Cannot replace `h`: the statement
+  C n → ?w = ?w
+depends on it transitively through the following forward dependencies:
+  [k]
+and possibly through metavariables whose local contexts contain the following:
+  [h, k]
+---
+@ +1:46...+6:17
+error: unsolved goals
+case w
+n : ℕ
+h : A n
+k : ℕ := (fun x => 0) h
+⊢ ℕ
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) : ∃ m : ℕ, m = m := by
+  let k : ℕ := (fun _ => 0) h
+  refine ⟨?w, ?_⟩
+  rotate_left
+  wlog h'' : C n replacing h
+  all_goals sorry
+
+-- Only the hypotheses that are absent from the statement are blamed on metavariables
+/--
+@ +5:29...30
+error: Cannot replace `h`: the statement
+  k = k → ?w = ?w
+depends on it transitively through the following forward dependencies:
+  [k]
+and possibly through metavariables whose local contexts contain the following:
+  [h]
+---
+@ +1:46...+6:17
+error: unsolved goals
+case w
+n : ℕ
+h : A n
+⊢ ℕ
+-/
+#guard_msgs (positions := true) in
+example (n : ℕ) (h : A n) : ∃ m : ℕ, m = m := by
+  refine ⟨?w, ?_⟩
+  rotate_left
+  let k : ℕ := (fun _ => 0) h
+  wlog h'' : k = k replacing h
+  all_goals sorry
+
+-- Without error recovery (e.g. in `first`), `wlog` fails so that the next alternative can run
+set_option linter.unusedTactic false in
+example (_n _m : ℕ) : True := by
+  first
+  | wlog h : True generalizing _n replacing _m
+  | trivial
 
 end Replacing

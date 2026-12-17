@@ -146,16 +146,18 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
           let blamedStrictDeps := blamed.erase fvarId
           -- If we can't find the actual fvar in the expr despite `exprDependsOn` flagging it,
           -- that might be because it's inside an mvar's local context.
+          let hidden := blamed.filter (!HSuffix.containsFVar ·)
           let mvarNote :=
-            if blamed.all HSuffix.containsFVar then
+            if hidden.isEmpty then
               if blamedStrictDeps.isEmpty then m!"." else m!""
-            else m!"{if blamedStrictDeps.isEmpty then m!" " else m!"\n"}\
-              (possibly through metavariables whose local contexts contain \
-                {if blamedStrictDeps.isEmpty then "it" else "them"})"
-          let via := if blamedStrictDeps.isEmpty then m!"" else
-            m!" {if blamed.contains fvarId then "directly and " else ""}\
-              transitively through the following forward dependencies:\
-              {indentD (blamedStrictDeps.map Expr.fvar).toList}"
+            else m!"{if blamedStrictDeps.isEmpty then m!", " else m!"\nand "}\
+              possibly through metavariables whose local contexts contain the following:\
+                {indentD (hidden.map Expr.fvar).toList}"
+          let via := m!"{if HSuffix.containsFVar fvarId then m!" directly" else m!""}\
+            {if HSuffix.containsFVar fvarId && !blamedStrictDeps.isEmpty then " and" else ""}\
+            {if blamedStrictDeps.isEmpty then m!"" else
+              m!" transitively through the following forward dependencies:\
+              {indentD (blamedStrictDeps.map Expr.fvar).toList}"}"
           throwOrLogErrorAt r m!"Cannot replace `{r}`: the statement{indentD HSuffix}\n\
             depends on it{via}{mvarNote}"
       failed := true
