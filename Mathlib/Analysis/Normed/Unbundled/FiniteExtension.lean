@@ -17,9 +17,10 @@ set_option doc.verso.suggestions false
 /-!
 # Basis.norm
 
-In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Lemma 3.2.1./3] : if `K` is a normed
-field with a nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there
-exists at least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`.
+In this file, we prove {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3 :
+if `K` is a normed field with a nonarchimedean power-multiplicative norm and `L/K` is a finite
+extension, then there exists at least one power-multiplicative `K`-algebra norm on `L` extending
+the norm on `K`.
 
 ## Main Definitions
 
@@ -34,7 +35,7 @@ exists at least one power-multiplicative `K`-algebra norm on `L` extending the n
 * `exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional` : if `K` is a normed field with a
   nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists at
   least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`. This is
-  {cite "bosch-guntzer-remmert"}[BGR, Lemma 3.2.1./3].
+  {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3.
 
 ## References
 
