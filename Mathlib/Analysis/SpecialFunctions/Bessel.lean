@@ -36,12 +36,12 @@ This function is analytic for all `x` when `a` is an integer. (see `Complex.anal
 $`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 (See `Complex.besselJ_zero`)
 
-## `Complex.besselI a x`: modified Bessel function of the first kind $I_a(x)$
+## `Complex.besselI a x`: modified Bessel function of the first kind $`I_a(x)`
 
 Similarly, we define $I_a(x)$ using
-$$
+$$`
 I_a(x) = (x / 2)^a \frac{₀F₁(-; a + 1; (x/2)^2)} {Γ(a + 1)}
-$$
+`
 Lemmas `Complex.besselI_eq_mul_besselJ_of_arg_le` and `Complex.besselI_eq_mul_besselJ_of_lt_arg`
 provide conversion between `Complex.besselI` and `Complex.besselJ` on two overlapping domains. For
 integer `a`, they unify into `Complex.besselI_int_eq_mul_besselJ`.
@@ -67,7 +67,7 @@ local notation "F₀₁(" a ")" => regularizedHGFun 0 {(a : ℂ)}
 @[pp_nodot, dlmf 10.2.E2]
 noncomputable def besselJ (a x : ℂ) := (x / 2) ^ a * F₀₁(a + 1) (- (x / 2) ^ 2)
 
-/-- Modified Bessel function of the first kind $I_a(x)$. -/
+/-- Modified Bessel function of the first kind $`I_a(x)`. -/
 @[pp_nodot, dlmf 10.25.E2]
 noncomputable def besselI (a x : ℂ) := (x / 2) ^ a * F₀₁(a + 1) ((x / 2) ^ 2)
 
