@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unramified morphisms
 
@@ -50,7 +53,8 @@ An `R`-algebra `A` is formally unramified if `Ω[A⁄R]` is trivial.
 
 This is equivalent to "for every `R`-algebra, every square-zero ideal
 `I : Ideal B` and `f : A →ₐ[R] B ⧸ I`, there exists at most one lift `A →ₐ[R] B`".
-See `Algebra.FormallyUnramified.iff_comp_injective`. -/
+See `Algebra.FormallyUnramified.iff_comp_injective`.
+-/
 @[mk_iff, stacks 00UM]
 class FormallyUnramified : Prop where
   subsingleton_kaehlerDifferential : Subsingleton Ω[A⁄R]
@@ -90,8 +94,9 @@ theorem iff_comp_injective_of_small [Small.{w} A] :
         ∀ [Algebra R B] (I : Ideal B) (_ : I ^ 2 = ⊥),
           Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I) := by
       intro B _ _ _ I hI f g e
-      simpa [DFunLike.ext_iff] using H (B := Shrink B) (I.comap (Shrink.ringEquiv _))
-        (by rw [← Ideal.map_symm, ← Ideal.map_pow, hI]; simp)
+      simpa [DFunLike.ext_iff] using
+        H (B := Shrink B) (I.comap (RingHomClass.toRingHom <| Shrink.ringEquiv _))
+        (by rw [← Ideal.map_symm, ← Ideal.map_pow, hI, Ideal.map_bot])
         (a₁ := (Shrink.algEquiv _ _).symm.toAlgHom.comp f)
         (a₂ := (Shrink.algEquiv _ _).symm.toAlgHom.comp g)
         (by simpa [DFunLike.ext_iff, Ideal.Quotient.mk_eq_mk_iff_sub_mem, Shrink.ringEquiv] using e)
@@ -307,11 +312,13 @@ instance [FormallyUnramified R S] (M : Submonoid S) : FormallyUnramified R (Loca
   .comp _ S _
 
 set_option linter.unusedSectionVars false in
-/-- This actually does not need the localization instance, and is stated here again for
+/--
+This actually does not need the localization instance, and is stated here again for
 consistency. See `Algebra.FormallyUnramified.of_comp` instead.
 
 The intended use is for copying proofs between `Formally{Unramified, Smooth, Etale}`
-without the need to change anything (including removing redundant arguments). -/
+without the need to change anything (including removing redundant arguments).
+-/
 @[nolint unusedArguments]
 theorem localization_base [FormallyUnramified R Sₘ] : FormallyUnramified Rₘ Sₘ :=
   FormallyUnramified.of_restrictScalars R Rₘ Sₘ

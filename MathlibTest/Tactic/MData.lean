@@ -10,6 +10,7 @@ user but get in the way of tactics. One common issue is that `Expr.getAppFnArgs`
 metadata itself, for example.
 
 These annotations get into goals in three ways in this file:
+
 * `ofNat(n)`, which is `no_index (OfNat.ofNat n)`. Many Mathlib lemmas are stated with it, so
   rewriting with such a lemma leaves the annotation behind in the goal.
 * `no_index t`, written explicitly, for the cases where the offending subterm is not a numeral.

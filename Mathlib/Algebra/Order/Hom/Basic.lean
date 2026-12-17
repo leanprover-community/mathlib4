@@ -10,6 +10,9 @@ public import Mathlib.Order.Lattice
 
 import Mathlib.Algebra.Group.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Algebraic order homomorphism classes
 
@@ -18,6 +21,7 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Basic typeclasses
+
 * `NonnegHomClass`: Homs are nonnegative: `∀ f a, 0 ≤ f a`
 * `SubadditiveHomClass`: Homs are subadditive: `∀ f a b, f (a + b) ≤ f a + f b`
 * `SubmultiplicativeHomClass`: Homs are submultiplicative: `∀ f a b, f (a * b) ≤ f a * f b`
@@ -41,6 +45,7 @@ assert_not_exists Ring
 
 library_note «out-param inheritance» /--
 Diamond inheritance cannot depend on `outParam`s in the following circumstances:
+
 * there are three classes `Top`, `Middle`, `Bottom`
 * all of these classes have a parameter `(α : outParam _)`
 * all of these classes have an instance parameter `[Root α]` that depends on this `outParam`
@@ -53,6 +58,7 @@ In that case, given instances `Bottom α` and `Leaf α`, Lean cannot synthesize 
 even though the hypotheses of the instances `Bottom.toMiddle` and `Middle.toTop` are satisfied.
 
 There are two workarounds:
+
 * You could replace the bundled inheritance implemented by the instance `Middle.toTop` with
   unbundled inheritance implemented by adding a `[Top α]` parameter to the `Middle` class. This is
   the preferred option since it is also more compatible with Lean 4, at the cost of being more work

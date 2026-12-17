@@ -20,10 +20,10 @@ right-closed left-infinite intervals.
 
 ## Main statements
 
-- `IsLower.t0Space` - the lower topology on a partial order is T₀
-- `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
+* `IsLower.t0Space` - the lower topology on a partial order is T₀
+* `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
   subsets form a basis for the lower topology
-- `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
+* `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
 
 ## Implementation notes
 
@@ -44,7 +44,7 @@ of the lower topology to the spectrum of a complete lattice coincides with the h
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* [Gierz et al, _A Compendium of Continuous Lattices_][GierzEtAl1980]
 
 ## Tags
 
@@ -505,7 +505,7 @@ protected lemma _root_.sInfHom.continuous (f : sInfHom α β) : Continuous f := 
   refine IsLower.continuous_iff_Ici.2 fun b => ?_
   convert isClosed_Ici (a := sInf <| f ⁻¹' Ici b)
   refine Subset.antisymm (fun a => sInf_le) fun a ha => le_trans ?_ <|
-    OrderHomClass.mono (f : α →o β) ha
+    OrderHomClass.mono (OrderHom.ofClass f) ha
   refine LE.le.trans ?_ (map_sInf f _).ge
   simp
 

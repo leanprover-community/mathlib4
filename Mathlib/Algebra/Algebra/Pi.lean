@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Algebra.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The R-algebra structure on families of R-algebras
 
@@ -65,22 +68,6 @@ theorem _root_.AlgHom.pi_comp {B C : Type*} [Semiring B] [Algebra R B] [Semiring
     (AlgHom.pi g).comp h = AlgHom.pi (fun i ↦ (g i).comp h) := rfl
 
 variable (R)
-
-/-- Use `AlgHom.pi` instead. -/
-@[deprecated AlgHom.pi (since := "2026-05-30")]
-abbrev algHom {B : Type*} [Semiring B] [Algebra R B] (g : Π i, B →ₐ[R] A i) : B →ₐ[R] Π i, A i :=
-  .pi g
-
-/-- Use `AlgHom.pi_apply` instead. -/
-@[deprecated AlgHom.pi_apply (since := "2026-05-30")]
-theorem algHom_apply {B : Type*} [Semiring B] [Algebra R B]
-    (g : Π i, B →ₐ[R] A i) (x : B) (i : ι) : Pi.algHom R A g x i = g i x :=
-  AlgHom.pi_apply g x i
-
-@[deprecated AlgHom.pi_comp (since := "2026-05-30")]
-theorem algHom_comp {B C : Type*} [Semiring B] [Algebra R B] [Semiring C] [Algebra R C]
-    (g : ∀ i, C →ₐ[R] A i) (h : B →ₐ[R] C) :
-    (algHom R A g).comp h = algHom R A (fun i ↦ (g i).comp h) := rfl
 
 /-- `Function.eval` as an `AlgHom`. The name matches `Pi.evalRingHom`, `Pi.evalMonoidHom`,
 etc. -/

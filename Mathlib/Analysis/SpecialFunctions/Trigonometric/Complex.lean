@@ -291,6 +291,11 @@ theorem sum_cos (n : ℕ) {a : ℂ} (h : ∀ k : ℤ, a ≠ k * (2 * π)) (b : �
   rw [← sin_mul_sum_cos]
   grind [sin_ne_zero_iff]
 
+theorem norm_pi_div_two_sub_add_cos_le {x : ℂ} (hx : ‖π / 2 - x‖ ≤ 1) :
+    ‖π / 2 - (x + cos x)‖ ≤ ‖cos x‖ ^ 3 := by
+  simpa only [sin_pi_div_two_sub, norm_sub_rev (cos x), sub_sub] using
+    norm_sin_sub_le_norm_sin_pow_three hx
+
 end Complex
 
 namespace Real
@@ -390,5 +395,9 @@ theorem sum_cos (n : ℕ) {a : ℝ} (h : ∀ k : ℤ, a ≠ k * (2 * π)) (b : �
     ∑ i ∈ range n, cos (a * i + b) = sin (n * a / 2) * cos ((n - 1) * a / 2 + b) / sin (a / 2) := by
   have h := Complex.sum_cos n (a := a) (mod_cast h) b
   exact_mod_cast congr($(h).re)
+
+theorem abs_pi_div_two_sub_add_cos_le {x : ℝ} (hx : |π / 2 - x| ≤ 1) :
+    |π / 2 - (x + cos x)| ≤ |cos x| ^ 3 :=
+  mod_cast Complex.norm_pi_div_two_sub_add_cos_le (x := x) (mod_cast hx)
 
 end Real

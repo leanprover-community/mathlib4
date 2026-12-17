@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relationship between the Haar and Lebesgue measures
 
@@ -14,6 +17,7 @@ We prove that the Haar measure and Lebesgue measure are equal on `ℝ` and on `�
 `MeasureTheory.addHaarMeasure_eq_volume` and `MeasureTheory.addHaarMeasure_eq_volume_pi`.
 
 We deduce basic properties of any Haar measure on a finite-dimensional real vector space:
+
 * `map_linearMap_addHaar_eq_smul_addHaar`: a linear map rescales the Haar measure by the
   absolute value of its determinant.
 * `addHaar_preimage_linearMap` : when `f` is a linear map with nonzero determinant, the measure
@@ -73,7 +77,7 @@ theorem parallelepiped_basisFun (ι : Type*) [Fintype ι] :
     (Pi.basisFun ℝ ι).parallelepiped = TopologicalSpace.PositiveCompacts.piIcc01 ι :=
   SetLike.coe_injective <| by
     refine Eq.trans ?_ ((uIcc_of_le ?_).trans (Set.pi_univ_Icc _ _).symm)
-    · classical convert! parallelepiped_single (ι := ι) 1
+    · classical convert! parallelepiped_single (K := ℝ) (ι := ι) 1
     · exact zero_le_one
 
 /-- A parallelepiped can be expressed on the standard basis. -/
@@ -95,7 +99,7 @@ theorem map_addHaar {ι E F : Type*} [Fintype ι] [NormedAddCommGroup E] [Normed
     map f b.addHaar = (b.map f.toLinearEquiv).addHaar := by
   rw [eq_comm, Basis.addHaar_eq_iff, Measure.map_apply f.continuous.measurable
     (PositiveCompacts.isCompact _).measurableSet, Basis.coe_parallelepiped, Basis.coe_map,
-    ← addHaar_self b, ← f.toEquiv.preimage_image (_root_.parallelepiped ⇑b)]
+    ← addHaar_self b, ← f.toEquiv.preimage_image (_root_.parallelepiped ℝ ⇑b)]
   have := image_parallelepiped f.toLinearMap (⇑b : ι → E)
   simp_all
 
@@ -106,7 +110,7 @@ namespace MeasureTheory
 open Measure TopologicalSpace.PositiveCompacts Module
 
 /-!
-### The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`.
+## The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`.
 -/
 
 /-- The Haar measure equals the Lebesgue measure on `ℝ`. -/
@@ -127,7 +131,7 @@ theorem isAddHaarMeasure_volume_pi (ι : Type*) [Fintype ι] :
 namespace Measure
 
 /-!
-### Strict subspaces have zero measure
+## Strict subspaces have zero measure
 -/
 
 open scoped Function -- required for scoped `on` notation
@@ -207,7 +211,7 @@ theorem addHaar_affineSubspace {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     image_add_right, neg_neg, measure_preimage_add_right] using addHaar_submodule μ s.direction hs
 
 /-!
-### Applying a linear map rescales Haar measure by the determinant
+## Applying a linear map rescales Haar measure by the determinant
 
 We first prove this on `ι → ℝ`, using that this is already known for the product Lebesgue
 measure (thanks to matrices computations). Then, we extend this to any finite-dimensional real
@@ -329,7 +333,7 @@ theorem ContinuousLinearMap.quasiMeasurePreserving (f : E →L[ℝ] E) (hf : f.d
   LinearMap.quasiMeasurePreserving μ (f : E →ₗ[ℝ] E) hf
 
 /-!
-### Basic properties of Haar measures on real vector spaces
+## Basic properties of Haar measures on real vector spaces
 -/
 
 theorem map_addHaar_smul {r : ℝ} (hr : r ≠ 0) :
@@ -415,7 +419,7 @@ theorem addHaar_image_homothety (x : E) (r : ℝ) (s : Set E) :
 /-! We don't need to state `map_addHaar_neg` here, because it has already been proved for
 general Haar measures on general commutative groups. -/
 
-/-! ### Measure of balls -/
+/-! ## Measure of balls -/
 
 theorem addHaar_ball_center {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [IsAddHaarMeasure μ] (x : E) (r : ℝ) : μ (ball x r) = μ (ball (0 : E) r) := by
@@ -560,16 +564,16 @@ instance (priority := 100) isUnifLocDoublingMeasureOfIsAddHaarMeasure :
 section
 
 /-!
-### The Lebesgue measure associated to an alternating map
+## The Lebesgue measure associated to an alternating map
 -/
 
 variable {ι G : Type*} [Fintype ι] [DecidableEq ι] [NormedAddCommGroup G] [NormedSpace ℝ G]
   [MeasurableSpace G] [BorelSpace G]
 
 theorem addHaar_parallelepiped (b : Basis ι ℝ G) (v : ι → G) :
-    b.addHaar (parallelepiped v) = ENNReal.ofReal |b.det v| := by
+    b.addHaar (parallelepiped ℝ v) = ENNReal.ofReal |b.det v| := by
   have : FiniteDimensional ℝ G := b.finiteDimensional_of_finite
-  have A : parallelepiped v = b.constr ℕ v '' parallelepiped b := by
+  have A : parallelepiped ℝ v = b.constr ℕ v '' parallelepiped ℝ b := by
     rw [image_parallelepiped]
     exact congr_arg _ <| funext fun i ↦ (b.constr_basis ℕ v i).symm
   rw [A, addHaar_image_linearMap, b.addHaar_self, mul_one, ← LinearMap.det_toMatrix b,
@@ -585,7 +589,7 @@ as it can be zero, but it is always locally finite and translation invariant. -/
   ‖ω (finBasisOfFinrankEq ℝ G _i.out)‖₊ • (finBasisOfFinrankEq ℝ G _i.out).addHaar
 
 theorem _root_.AlternatingMap.measure_parallelepiped (ω : G [⋀^Fin n]→ₗ[ℝ] ℝ)
-    (v : Fin n → G) : ω.measure (parallelepiped v) = ENNReal.ofReal |ω v| := by
+    (v : Fin n → G) : ω.measure (parallelepiped ℝ v) = ENNReal.ofReal |ω v| := by
   conv_rhs => rw [ω.eq_smul_basis_det (finBasisOfFinrankEq ℝ G _i.out)]
   simp only [addHaar_parallelepiped, AlternatingMap.measure, ENNReal.smul_def,
     smul_apply, smul_eq_mul, abs_mul, ENNReal.ofReal_mul (abs_nonneg _),
@@ -600,7 +604,7 @@ instance (ω : G [⋀^Fin n]→ₗ[ℝ] ℝ) : IsLocallyFiniteMeasure ω.measure
 end
 
 /-!
-### Density points
+## Density points
 
 Besicovitch covering theorem ensures that, for any locally finite measure on a finite-dimensional
 real vector space, almost every point of a set `s` is a density point, i.e.,
