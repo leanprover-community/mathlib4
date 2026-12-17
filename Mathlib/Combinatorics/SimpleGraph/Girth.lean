@@ -8,12 +8,14 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Girth of a simple graph
 
 This file defines the girth and the extended girth of a simple graph as the length of its smallest
 cycle, they give `0` or `∞` respectively if the graph is acyclic.
-
 -/
 
 @[expose] public section
@@ -80,17 +82,11 @@ lemma three_le_egirth : 3 ≤ G.egirth := by
 @[simp] lemma egirth_bot : egirth (⊥ : SimpleGraph α) = ⊤ := by simp
 
 theorem egirth_top (h : 3 ≤ ENat.card α) : egirth (⊤ : SimpleGraph α) = 3 := by
-  classical
-  refine le_antisymm ?_ three_le_egirth
-  obtain ⟨s, hcard⟩ := Cardinal.exists_finset_eq_card <| Cardinal.ofNat_le_toENat.mp h
-  obtain ⟨x, y, z, hxy, hxz, hyz, -⟩ := s.card_eq_three.mp hcard.symm
-  set w : Walk ⊤ x x := .cons hxy <| .cons hyz <| .cons hxz.symm .nil with hw
-  have : w.IsCycle :=
-    { edges_nodup := by aesop
-      ne_nil := by aesop
-      support_nodup := by aesop }
-  grw [this.egirth_le_length]
-  simp [hw]
+  apply three_le_egirth.antisymm'
+  have : Nonempty (Fin 3 ↪ α) := by simpa [← Cardinal.lift_mk_le', ← Cardinal.ofNat_le_toENat]
+  have : cycleGraph 3 ⊑ ⊤ := isContained_top_iff.mpr this
+  have ⟨v, p, hcyc, hlen⟩ := (cycleGraph_isContained_iff <| by simp).mp this
+  grw [hcyc.egirth_le_length, hlen, Nat.cast_ofNat]
 
 open Walk in
 lemma egirth_le_two_mul_ediam_add_one (h : ¬ G.IsAcyclic) : G.egirth ≤ 2 * G.ediam + 1 := by
@@ -161,23 +157,22 @@ variable (G) in
 theorem girth_eq_toNat_egirth : G.girth = G.egirth.toNat :=
   rfl
 
-variable (G) in
 theorem natCast_girth_le_egirth : G.girth ≤ G.egirth :=
   G.egirth.natCast_toNat_le_self
 
 theorem natCast_girth_eq_egirth_iff : G.girth = G.egirth ↔ ¬G.IsAcyclic :=
   G.egirth.natCast_toNat_eq_self.trans G.egirth_eq_top.not
 
-theorem girth_eq_iff {n : ℕ} : G.girth = n ↔ G.egirth = n ∨ (n = 0 ∧ G.IsAcyclic) := by
+theorem girth_eq_iff_egirth_eq {n : ℕ} : G.girth = n ↔ G.egirth = n ∨ n = 0 ∧ G.IsAcyclic := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp [girth_eq_toNat_egirth, (three_pos.trans_le G.three_le_egirth).ne']
   · simp [girth_eq_toNat_egirth, ENat.toNat_eq_iff, hn]
 
-theorem girth_eq_iff_of_ne_zero {n : ℕ} (hn : n ≠ 0) : G.girth = n ↔ G.egirth = n :=
+theorem girth_eq_iff_egirth_eq_of_ne_zero {n : ℕ} (hn : n ≠ 0) : G.girth = n ↔ G.egirth = n :=
   ENat.toNat_eq_iff hn
 
 theorem girth_eq_iff_of_not_isAcyclic {n : ℕ} (h : ¬G.IsAcyclic) : G.girth = n ↔ G.egirth = n := by
-  simp [girth_eq_iff, h]
+  simp [girth_eq_iff_egirth_eq, h]
 
 @[simp]
 theorem le_girth_iff_natCast_le_egirth {n : ℕ} :
@@ -192,7 +187,7 @@ theorem le_girth {n : ℕ} :
   simp [and_comm]
 
 lemma Walk.IsCycle.girth_le_length {a} {w : G.Walk a a} (h : w.IsCycle) : G.girth ≤ w.length :=
-  ENat.natCast_le_natCast.mp <| G.natCast_girth_le_egirth.trans h.egirth_le_length
+  ENat.natCast_le_natCast.mp <| natCast_girth_le_egirth.trans h.egirth_le_length
 
 @[deprecated (since := "2026-07-05")] alias girth_le_length := Walk.IsCycle.girth_le_length
 
@@ -209,7 +204,7 @@ lemma girth_anti {G' : SimpleGraph α} (hab : G ≤ G') (h : ¬ G.IsAcyclic) : G
 
 lemma Walk.IsCircuit.girth_le_length {a} {w : G.Walk a a} (hwc : w.IsCircuit) :
     G.girth ≤ w.length :=
-  ENat.natCast_le_natCast.mp <| G.natCast_girth_le_egirth.trans hwc.egirth_le_length
+  ENat.natCast_le_natCast.mp <| natCast_girth_le_egirth.trans hwc.egirth_le_length
 
 lemma exists_girth_eq_length :
     (∃ (a : α) (w : G.Walk a a), w.IsCycle ∧ G.girth = w.length) ↔ ¬ G.IsAcyclic := by
