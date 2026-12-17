@@ -5,7 +5,7 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Geometry.Convex.Set
+public import Mathlib.Geometry.Convex.Set.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
