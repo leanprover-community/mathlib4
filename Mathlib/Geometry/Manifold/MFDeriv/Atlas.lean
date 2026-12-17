@@ -451,12 +451,14 @@ lemma fderivWithin_extChartAt_comp_extChartAt_symm_range :
   exact fderivWithin_id <| I.uniqueDiffOn.uniqueDiffWithinAt (mem_range_self _)
 
 /-- The manifold derivative of `extChartAt` at the basepoint is the identity. -/
+lemma mvfderiv_extChartAt_self :
+  mvfderiv I (extChartAt I x) x = ContinuousLinearMap.id 𝕜 _ := by
+  rw [(mdifferentiableAt_extChartAt (I := I) (mem_chart_source H x)).mvfderiv]
+  exact fderivWithin_extChartAt_comp_extChartAt_symm_range
+
 lemma mfderiv_extChartAt_self :
-    mfderiv% (extChartAt I x) x = ContinuousLinearMap.id 𝕜 _ := by
-  rw [← TangentBundle.continuousLinearMapAt_trivializationAt (by simp),
-    TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (by simp)]
-  ext v
-  simpa using! (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
+    mfderiv% (extChartAt I x) x = ContinuousLinearMap.id 𝕜 _ :=
+    mvfderiv_extChartAt_self
 
 set_option backward.isDefEq.respectTransparency false in
 -- TODO: should there be a version for `extChartAt`?
