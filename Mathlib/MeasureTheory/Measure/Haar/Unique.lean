@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.EverywherePos
 public import Mathlib.Topology.ContinuousMap.Ordered
 public import Mathlib.Topology.Metrizable.Urysohn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniqueness of Haar measure in locally compact groups
 
@@ -20,6 +23,7 @@ public import Mathlib.Topology.Metrizable.Urysohn
 In a locally compact group, we prove that two left-invariant measures `μ'` and `μ` which are finite
 on compact sets coincide, up to a normalizing scalar that we denote with `haarScalarFactor μ' μ`,
 in the following sense:
+
 * `integral_isMulLeftInvariant_eq_smul_of_hasCompactSupport`: they give the same value to the
   integral of continuous compactly supported functions, up to a scalar.
 * `measure_isMulInvariant_eq_smul_of_isCompact_closure`: they give the same value to sets with
@@ -61,8 +65,8 @@ the measures but discarding the assumption that they are finite on compact sets.
 
 ## References
 
-[Halmos, Measure Theory][halmos1950measure]
-[Fremlin, *Measure Theory* (volume 4)][fremlin_vol4]
+{cite "halmos1950measure"}[Halmos, Measure Theory]
+{cite "fremlin_vol4"}[Fremlin, _Measure Theory_ (volume 4)]
 -/
 
 @[expose] public section
@@ -800,13 +804,13 @@ theorem measure_isHaarMeasure_eq_smul_of_isEverywherePos [LocallyCompactSpace G]
         apply lt_of_le_of_lt (MeasureTheory.tsum_meas_le_meas_iUnion_of_disjoint _ M _) _
         · have I : PairwiseDisjoint m fun x ↦ s ∩ x • k :=
             hdj.mono (fun x ↦ inter_subset_right)
-          exact I.on_injective Subtype.val_injective (fun x ↦ x.2)
+          exact I.on_injective Subtype.val_injective (fun x ↦ x.property)
         · exact lt_of_le_of_lt (measure_mono (by simp)) h'm.lt_top
       have C : Set.Countable (support fun (i : m) ↦ ρ (s ∩ (i : G) • k)) :=
         Summable.countable_support_ennreal this.ne
       have : support (fun (i : m) ↦ ρ (s ∩ (i : G) • k)) = univ := by
         refine eq_univ_iff_forall.2 fun i ↦ ?_
-        refine ne_of_gt (hρ (i : G) (hms i.2) _ ?_)
+        refine ne_of_gt (hρ (i : G) (hms i.property) _ ?_)
         exact inter_mem_nhdsWithin s (by simpa)
       rw [this] at C
       have : Countable m := countable_univ_iff.mp C
@@ -928,7 +932,6 @@ lemma isMulLeftInvariant_eq_smul [LocallyCompactSpace G] [SecondCountableTopolog
   -- one could use as well `isMulLeftInvariant_eq_smul_of_innerRegular`, as in a
   -- second countable topological space all Haar measures are regular and inner regular
 
-
 /-- An invariant σ-finite measure is absolutely continuous with respect to a Haar measure in a
 second countable group. -/
 @[to_additive
@@ -1028,13 +1031,13 @@ instance (priority := 100) IsHaarMeasure.isInvInvariant_of_innerRegular
   rw [hc, this, one_smul]
 
 @[to_additive]
-theorem measurePreserving_zpow [CompactSpace G] [RootableBy G ℤ] {n : ℤ} (hn : n ≠ 0) :
+theorem measurePreserving_zpow [CompactSpace G] [IsRootableBy G ℕ] {n : ℤ} (hn : n ≠ 0) :
     MeasurePreserving (fun g : G => g ^ n) μ μ :=
   (zpowGroupHom n).measurePreserving (μ := μ) (continuous_zpow n)
-    (RootableBy.surjective_pow G ℤ hn) rfl
+    (IsRootableBy.surjective_pow G ℤ hn) rfl
 
 @[to_additive]
-theorem MeasurePreserving.zpow [CompactSpace G] [RootableBy G ℤ]
+theorem MeasurePreserving.zpow [CompactSpace G] [IsRootableBy G ℕ]
     {n : ℤ} (hn : n ≠ 0) {X : Type*}
     [MeasurableSpace X] {μ' : Measure X} {f : X → G} (hf : MeasurePreserving f μ' μ) :
     MeasurePreserving (fun x => f x ^ n) μ' μ :=

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Dual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid Restriction
 
@@ -29,14 +32,11 @@ are hard to prove without `Matroid.restrict` API.
 
 * `M.restrict R`, written `M ↾ R`, is the restriction of `M : Matroid α` to `R : Set α`: i.e.
   the matroid with ground set `R` whose independent sets are the `M`-independent subsets of `R`.
-
 * `Matroid.Restriction N M`, written `N ≤r M`, means that `N = M ↾ R` for some `R ⊆ M.E`.
-
 * `Matroid.IsStrictRestriction N M`, written `N <r M`, means that `N = M ↾ R` for some `R ⊂ M.E`.
-
 * `Matroidᵣ α` is a type synonym for `Matroid α`, equipped with the `PartialOrder` `≤r`.
 
-## Implementation Notes
+## Implementation notes
 
 Since `R` and `M.E` are both terms in `Set α`, to define the restriction `M ↾ R`,
 we need to either insist that `R ⊆ M.E`, or to say what happens when `R` contains the junk

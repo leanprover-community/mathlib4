@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.Group.Ext
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extensionality lemmas for rings and similar structures
 
@@ -17,7 +20,7 @@ In this file we prove extensionality lemmas for the ring-like structures defined
 extensionality lemmas take the form of asserting that two algebraic structures on a type are equal
 whenever the addition and multiplication defined by them are both the same.
 
-## Implementation details
+## Implementation notes
 
 We follow `Mathlib/Algebra/Group/Ext.lean` in using the term `(letI := i; HMul.hMul : R → R → R)` to
 refer to the multiplication specified by a typeclass instance `i` on a type `R` (and similarly for
@@ -27,6 +30,7 @@ Since `Mathlib/Algebra/Group/Ext.lean` proved several injectivity lemmas, we do 
 sometimes we don't need them to prove extensionality.
 
 ## Tags
+
 semiring, ring, extensionality
 -/
 

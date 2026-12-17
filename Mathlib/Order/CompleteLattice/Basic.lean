@@ -10,6 +10,9 @@ public import Mathlib.Order.Bounds.Image
 public import Mathlib.Order.CompleteLattice.Defs
 public import Mathlib.Order.Hom.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of complete lattices
 
@@ -18,6 +21,7 @@ This file contains basic results on complete lattices.
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -572,6 +576,11 @@ theorem sSup_image {s : Set β} {f : β → α} : sSup (f '' s) = ⨆ a ∈ s, f
   rw [← iSup_subtype'', sSup_image']
 
 @[to_dual]
+theorem biSup_preimage {s : Set α} {f : β → α} (hf : s ⊆ Set.range f) :
+    ⨆ a ∈ f ⁻¹' s, f a = sSup s := by
+  rw [← sSup_image, s.image_preimage_eq_of_subset hf]
+
+@[to_dual]
 theorem OrderIso.map_sSup_eq_sSup_symm_preimage [CompleteLattice β] (f : α ≃o β) (s : Set α) :
     f (sSup s) = sSup (f.symm ⁻¹' s) := by
   rw [map_sSup, ← sSup_image, f.image_eq_preimage_symm]
@@ -756,7 +765,6 @@ end CompleteLinearOrder
 ### Instances
 -/
 
-
 instance Prop.instCompleteLattice : CompleteLattice Prop where
   __ := Prop.instBoundedOrder
   __ := Prop.instDistribLattice
@@ -765,10 +773,12 @@ instance Prop.instCompleteLattice : CompleteLattice Prop where
   sInf s := ∀ a ∈ s, a
   isGLB_sInf _ := ⟨fun a h p ↦ p a h, fun _ h p _ hb ↦ h hb p⟩
 
-/-- The order on `Prop` is a `CompleteLinearOrder`.
+/--
+The order on `Prop` is a `CompleteLinearOrder`.
 
 This is not an instance since `CompleteLinearOrder` includes decidability instances, which we want
-to avoid for `Prop`. -/
+to avoid for `Prop`.
+-/
 @[expose, instance_reducible]
 noncomputable def Prop.completeLinearOrder : CompleteLinearOrder Prop where
   __ := Prop.instCompleteLattice
@@ -848,11 +858,11 @@ variable [Preorder α] [CompleteLattice β] {s : Set (α → β)} {f : ι → α
 
 @[to_dual]
 protected lemma Monotone.sSup (hs : ∀ f ∈ s, Monotone f) : Monotone (sSup s) :=
-  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.2 h
+  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.property h
 
 @[to_dual]
 protected lemma Antitone.sSup (hs : ∀ f ∈ s, Antitone f) : Antitone (sSup s) :=
-  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.2 h
+  fun _ _ h ↦ iSup_mono fun f ↦ hs f f.property h
 
 @[to_dual]
 protected lemma Monotone.iSup (hf : ∀ i, Monotone (f i)) : Monotone (⨆ i, f i) :=

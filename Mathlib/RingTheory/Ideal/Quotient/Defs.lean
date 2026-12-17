@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 public import Mathlib.RingTheory.Congruence.Defs
 public import Mathlib.RingTheory.Ideal.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideal quotients
 
@@ -19,15 +22,14 @@ See `RingCon.Quotient` for quotients of (possibly non-commutative) semirings.
 
 ## Main definitions
 
-- `Ideal.instHasQuotient`: the quotient of a commutative ring `R` by an ideal `I : Ideal R`
-- `Ideal.Quotient.commRing`: the ring structure of the ideal quotient
-- `Ideal.Quotient.mk`: map an element of `R` to the quotient `R ⧸ I`
-- `Ideal.Quotient.lift`: turn a map `R → S` into a map `R ⧸ I → S`
-- `Ideal.quotEquivOfEq`: quotienting by equal ideals gives isomorphic rings
+* `Ideal.instHasQuotient`: the quotient of a commutative ring `R` by an ideal `I : Ideal R`
+* `Ideal.Quotient.commRing`: the ring structure of the ideal quotient
+* `Ideal.Quotient.mk`: map an element of `R` to the quotient `R ⧸ I`
+* `Ideal.Quotient.lift`: turn a map `R → S` into a map `R ⧸ I → S`
+* `Ideal.quotEquivOfEq`: quotienting by equal ideals gives isomorphic rings
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -87,17 +89,20 @@ def mk : R →+* R ⧸ I where
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
+@[norm_cast]
+theorem coe_mk : ⇑(Quotient.mk I) = Submodule.Quotient.mk := rfl
+
 instance : Coe R (R ⧸ I) :=
   ⟨Ideal.Quotient.mk I⟩
 
 /-- Two `RingHom`s from the quotient by an ideal are equal if their
 compositions with `Ideal.Quotient.mk'` are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext 1100]
 theorem ringHom_ext [NonAssocSemiring S] ⦃f g : R ⧸ I →+* S⦄ (h : f.comp (mk I) = g.comp (mk I)) :
     f = g :=
-  RingHom.ext fun x => Quotient.inductionOn' x (RingHom.congr_fun h :)
+  RingHom.ext fun x => Quotient.inductionOn x (RingHom.congr_fun h :)
 
 instance : Nonempty (R ⧸ I) :=
   ⟨mk I 37⟩
@@ -122,7 +127,7 @@ theorem mk_out (x : R ⧸ I) : Ideal.Quotient.mk I (Quotient.out x) = x :=
   Quotient.out_eq x
 
 theorem mk_surjective : Function.Surjective (mk I) := fun y =>
-  Quotient.inductionOn' y fun x => Exists.intro x rfl
+  Quotient.inductionOn y fun x => Exists.intro x rfl
 
 instance : RingHomSurjective (mk I) :=
   ⟨mk_surjective⟩
@@ -130,7 +135,7 @@ instance : RingHomSurjective (mk I) :=
 /-- If `I` is an ideal of a commutative ring `R`, if `q : R → R/I` is the quotient map, and if
 `s ⊆ R` is a subset, then `q⁻¹(q(s)) = ⋃ᵢ(i + s)`, the union running over all `i ∈ I`. -/
 theorem quotient_ring_saturate (s : Set R) :
-    mk I ⁻¹' mk I '' s = ⋃ x : I, (fun y => x.1 + y) '' s := by
+    mk I ⁻¹' mk I '' s = ⋃ x : I, (fun y => x.val + y) '' s := by
   ext x
   simp only [mem_preimage, mem_image, mem_iUnion, Ideal.Quotient.eq]
   exact
@@ -144,7 +149,7 @@ lift it to the quotient by this ideal. -/
 def lift (f : R →+* S) (H : ∀ a : R, a ∈ I → f a = 0) : R ⧸ I →+* S :=
   { QuotientAddGroup.lift I.toAddSubgroup f.toAddMonoidHom H with
     map_one' := f.map_one
-    map_mul' := fun a₁ a₂ => Quotient.inductionOn₂' a₁ a₂ f.map_mul }
+    map_mul' := fun a₁ a₂ => Quotient.inductionOn₂ a₁ a₂ f.map_mul }
 
 @[simp]
 theorem lift_mk (f : R →+* S) (H : ∀ a : R, a ∈ I → f a = 0) :
@@ -163,12 +168,14 @@ theorem lift_surjective_of_surjective {f : R →+* S} (H : ∀ a : R, a ∈ I �
 
 variable {S T U : Ideal R} [S.IsTwoSided] [T.IsTwoSided] [U.IsTwoSided]
 
-/-- The ring homomorphism from the quotient by a smaller ideal to the quotient by a larger ideal.
+/--
+The ring homomorphism from the quotient by a smaller ideal to the quotient by a larger ideal.
 
 This is the `Ideal.Quotient` version of `Quot.Factor`
 
 When the two ideals are of the form `I^m` and `I^n` and `n ≤ m`,
-please refer to the dedicated version `Ideal.Quotient.factorPow`. -/
+please refer to the dedicated version `Ideal.Quotient.factorPow`.
+-/
 def factor (H : S ≤ T) : R ⧸ S →+* R ⧸ T :=
   Ideal.Quotient.lift S (mk T) fun _ hx => eq_zero_iff_mem.2 (H hx)
 
@@ -205,7 +212,8 @@ end Quotient
 
 variable {I J} [I.IsTwoSided] [J.IsTwoSided]
 
-/-- Quotienting by equal ideals gives equivalent rings.
+/--
+Quotienting by equal ideals gives equivalent rings.
 
 See also `Submodule.quotEquivOfEq` and `Ideal.quotientEquivAlgOfEq`.
 -/

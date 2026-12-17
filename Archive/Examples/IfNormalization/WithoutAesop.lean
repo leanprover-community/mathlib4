@@ -8,6 +8,9 @@ module
 public import Archive.Examples.IfNormalization.Statement
 public import Mathlib.Data.List.AList
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A variant of Chris Hughes' solution for the if normalization challenge.
 
@@ -121,7 +124,7 @@ def normalize' (l : AList (fun _ : ℕ => Bool)) :
   termination_by e' => e'.normSize'
 
 example : IfNormalization :=
-  ⟨fun e => (normalize' ∅ e).1,
-   fun e => ⟨(normalize' ∅ e).2.2.1, by simp [(normalize' ∅ e).2.1]⟩⟩
+  ⟨fun e => (normalize' ∅ e).val,
+   fun e => ⟨(normalize' ∅ e).property.2.1, by simp [(normalize' ∅ e).property.1]⟩⟩
 
 end IfExpr

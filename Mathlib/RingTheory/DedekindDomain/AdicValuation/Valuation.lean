@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
 public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adic valuations on Dedekind domains
 
@@ -21,37 +24,42 @@ Given a Dedekind domain `R` of Krull dimension 1 and a maximal ideal `v` of `R`,
 We prove several properties of this valuation, including the existence of uniformizers.
 
 ## Main definitions
-- `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
-- `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
+
+* `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
+* `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
+* `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
   `b` raised to negative `v`-adic valuation, for some `b` in `ℝ≥0`.
 
 ## Main results
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_le_one` : The `v`-adic valuation on `R` is
+
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_le_one` : The `v`-adic valuation on `R` is
   bounded above by 1.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_dvd` : The `v`-adic valuation of
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_lt_one_iff_dvd` : The `v`-adic valuation of
   `r : R` is less than 1 if and only if `v` divides the ideal `(r)`.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd` : The `v`-adic valuation of
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd` : The `v`-adic valuation of
   `r : R` is less than or equal to `WithZero.exp (-n)` if and only if `vⁿ` divides the
   ideal `(r)`.
-- `IsDedekindDomain.HeightOneSpectrum.intValuation_exists_uniformizer` : There exists `π : R`
+* `IsDedekindDomain.HeightOneSpectrum.intValuation_exists_uniformizer` : There exists `π : R`
   with `v`-adic valuation `WithZero.exp (-1)`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_of_mk'` : The `v`-adic valuation of `r / s : K`
+* `IsDedekindDomain.HeightOneSpectrum.valuation_of_mk'` : The `v`-adic valuation of `r / s : K`
   is the valuation of `r` divided by the valuation of `s`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap` : The `v`-adic valuation on `K`
+* `IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap` : The `v`-adic valuation on `K`
   extends the `v`-adic valuation on `R`.
-- `IsDedekindDomain.HeightOneSpectrum.valuation_exists_uniformizer` : There exists `π : K` with
+* `IsDedekindDomain.HeightOneSpectrum.valuation_exists_uniformizer` : There exists `π : K` with
   `v`-adic valuation `WithZero.exp (-1)`.
 
 ## Implementation notes
+
 We are only interested in Dedekind domains with Krull dimension 1.
 
 ## References
-* [G. J. Janusz, *Algebraic Number Fields*][janusz1996]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+
+* {cite "janusz1996"}[G. J. Janusz, _Algebraic Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
+
 dedekind domain, dedekind ring, adic valuation
 -/
 
@@ -214,7 +222,7 @@ theorem intValuation_lt_one_iff_dvd (r : R) :
   by_cases hr : r = 0
   · simp [hr]
   · rw [v.intValuation_if_neg hr, ← exp_zero, exp_lt_exp,
-      neg_lt_zero, ← Int.ofNat_zero, Int.ofNat_lt, zero_lt_iff]
+      neg_lt_zero, ← Int.ofNat_zero, Int.ofNat_lt, pos_iff_ne_zero]
     have h : (Ideal.span {r} : Ideal R) ≠ 0 := by
       rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]
       exact hr
@@ -266,7 +274,7 @@ theorem intValuation_exists_uniformizer :
   have hlt : v.asIdeal ^ 2 < v.asIdeal := by
     rw [← Ideal.dvdNotUnit_iff_lt]
     exact ⟨v.ne_bot, v.asIdeal, Ideal.isUnit_iff.not.mpr v.isPrime.ne_top, sq v.asIdeal⟩
-  obtain ⟨π, mem, notMem⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨π, mem, notMem⟩ := exists_mem_notMem_of_lt hlt
   have hπ : Associates.mk (Ideal.span {π}) ≠ 0 := by
     rw [Associates.mk_ne_zero']
     intro h
@@ -448,6 +456,18 @@ theorem valuationSubring_valuation_injective :
 
 variable {K}
 
+section IsTrivialOn
+
+variable (k : Type*) [Field k] [Algebra k R] [Algebra k K] [IsScalarTower k R K]
+
+/-- The `v`-adic valuation on `K` is trivial on any subfield of `R`. -/
+instance : (v.valuation K).IsTrivialOn k :=
+  .of_le_one _ fun a ↦ by
+    rw [IsScalarTower.algebraMap_apply k R K]
+    exact valuation_le_one v _
+
+end IsTrivialOn
+
 section Localization
 
 open Localization
@@ -537,7 +557,7 @@ theorem exists_intValuation_mul_sub_lt {a b : R} (hv : v.intValuation b ≤ v.in
   -- If `a = 0`, then `b = 0`, so we can take `y = 0`.
   by_cases ha: a = 0
   · subst ha
-    rw [map_zero, le_zero_iff] at hv
+    rw [map_zero, nonpos_iff_eq_zero] at hv
     exact ⟨0, by simp [hv]⟩
   · have hvaz := intValuation_ne_zero v a ha
     have hγz : WithZero.coe γ ≠ 0 := WithZero.coe_ne_zero
@@ -553,8 +573,7 @@ theorem exists_intValuation_mul_sub_lt {a b : R} (hv : v.intValuation b ≤ v.in
       grw [← exp_le_intValuation_iff_emultiplicity_le, hna]
     have hb : b ∈ v.asIdeal ^ multiplicity v.asIdeal (Ideal.span {a}) := by
       rwa [← intValuation_le_pow_iff_mem, ← v.intValuation_eq_exp_neg_multiplicity ha]
-    have hnz : Ideal.span {a} ≠ ⊥ := by rwa [ne_eq, Ideal.span_singleton_eq_bot]
-    simpa [← Ideal.irreducible_pow_sup_of_ge hnz v.irreducible n hvn, Submodule.mem_sup,
+    simpa [← Ideal.irreducible_pow_sup_of_ge v.irreducible n hvn, Submodule.mem_sup,
       ← eq_sub_iff_add_eq, ← intValuation_le_pow_iff_mem, Ideal.mem_span_singleton'] using hb
 
 /-- Given `x ∈ 𝒪[K]` we can find `a : A` such that `a` is close to `x` by the valuation `v`. -/
@@ -638,6 +657,11 @@ def adicAbv : AbsoluteValue K ℝ where
 theorem isNonarchimedean_adicAbv : IsNonarchimedean (α := K) (v.adicAbv hb) :=
   isNonarchimedean_adicAbvDef v hb
 
+theorem adicAbv_apply : v.adicAbv hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
+
+theorem adicAbv_lt_one_iff : v.adicAbv hb x < 1 ↔ v.valuation K x < 1 := by
+  simpa [adicAbv_apply] using toNNReal_lt_one_iff hb
+
 /-- The `v`-adic absolute value of `r / s : K` is the absolute value of `r` divided by the absolute
 value of `s`. -/
 theorem adicAbv_of_mk' {s : nonZeroDivisors R} :
@@ -659,6 +683,23 @@ theorem adicAbv_coe_lt_one_iff : v.adicAbv hb (algebraMap R K r) < 1 ↔ r ∈ v
 theorem adicAbv_coe_eq_one_iff : v.adicAbv hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
   rw [adicAbv_of_algebraMap]
   exact intAdicAbv_eq_one_iff v hb r
+
+/-- An absolute value that is `1` on the `v`-adic units and takes the value `b⁻¹` at a uniformizer
+of `v` is the `v`-adic absolute value with base `b`. -/
+theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
+    (h : ∀ x, v.adicAbv hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
+    (hfπ : f (algebraMap R K π) = (b : ℝ)⁻¹) :
+    f = v.adicAbv hb := by
+  ext x
+  rcases eq_or_ne x 0 with rfl | hx
+  · simp
+  have hxv : v.valuation K x ≠ 0 := (v.valuation K).ne_zero_iff.mpr hx
+  have hb₀ : (0 : ℝ) < b := zero_lt_one.trans (mod_cast hb)
+  have := h (x * algebraMap R K π ^ log (v.valuation K x)) <| by
+    simp [adicAbv_apply, valuation_of_algebraMap, hπ, toNNReal_neg_apply, hxv,
+      mul_inv_cancel₀ (zpow_pos hb₀ _).ne']
+  rw [map_mul, map_zpow₀, hfπ, inv_zpow', zpow_neg, mul_inv_eq_one₀ (zpow_pos hb₀ _).ne'] at this
+  simp [this, adicAbv_apply, toNNReal_neg_apply _ hxv]
 
 end AbsoluteValue
 

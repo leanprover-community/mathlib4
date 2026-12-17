@@ -18,15 +18,14 @@ and (Ramanujan-)Serre derivative $\partial_k := D - \frac{k}{12} E_2$ of modular
 
 ## Main Definitions and Theorems
 
-- `normalizedDerivOfComplex`: $D = \frac{1}{2\pi i} \frac{d}{dz}$
-- `serreDerivative`: $\partial_k F := D F - \frac{k}{12} E_2 F$
-- `serreDerivative_slash_equivariant`: Serre derivative is equivariant under the slash action.
-- `serreDerivativeMF`: the Serre derivative preserves modularity, i.e. for a subgroup `Γ` of
+* `normalizedDerivOfComplex`: $D = \frac{1}{2\pi i} \frac{d}{dz}$
+* `serreDerivative`: $\partial_k F := D F - \frac{k}{12} E_2 F$
+* `serreDerivative_slash_equivariant`: Serre derivative is equivariant under the slash action.
+* `serreDerivativeMF`: the Serre derivative preserves modularity, i.e. for a subgroup `Γ` of
   `SL(2, ℤ)` it maps a weight `k` level `Γ` modular form to a weight `k + 2` level `Γ` modular form.
 -/
 
-open UpperHalfPlane hiding I
-open Real Complex
+open UpperHalfPlane Real Complex
 open scoped Manifold MatrixGroups ModularForm Topology
 
 namespace Derivative

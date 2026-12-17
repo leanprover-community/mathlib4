@@ -10,6 +10,9 @@ public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Turing machines
 
@@ -73,7 +76,6 @@ open Function (update iterate_succ iterate_succ_apply iterate_succ' iterate_succ
 
 namespace Turing
 
-
 /-!
 ## The TM2 model
 
@@ -100,7 +102,6 @@ Given a designated stack `k` and a value `L : List (Γ k)`, the initial configur
 stacks empty except the designated "input" stack; in `eval` this designated stack also functions
 as the output stack.
 -/
-
 
 namespace TM2
 
@@ -326,7 +327,6 @@ Because of the shuttling, emulation overhead is `O(n)`, where `n` is the current
 length of all stacks. Therefore a program that takes `k` steps to run in TM2 takes `O((m+k)k)`
 steps to run when emulated in TM1, where `m` is the length of the input.
 -/
-
 
 namespace TM2to1
 
@@ -723,6 +723,7 @@ theorem trCfg_init (k) (L : List (Γ k)) : TrCfg (TM2.init k L)
       rw [ListBlank.nth_mk, List.getI_eq_getElem?_getD, List.map, List.reverse_nil]
       cases L.reverse[i]? <;> rfl
   · rw [trInit, TM1.init]
+    dsimp only
     congr <;> cases L.reverse <;> try rfl
     simp only [List.map_map, List.tail_cons, List.map]
     rfl

@@ -10,11 +10,15 @@ public import Mathlib.Algebra.Order.Group.PiLex
 public import Mathlib.Algebra.Order.Hom.Ring
 public import Mathlib.Algebra.Polynomial.Reverse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Floors and ceils aren't preserved under ordered ring homomorphisms
 
 Intuitively, if `f : α → β` is an ordered ring homomorphism, then floors and ceils should be
 preserved by `f` because:
+
 * `f` preserves the naturals/integers in `α` and `β` because it's a ring hom.
 * `f` preserves what's between `n` and `n + 1` because it's monotone.
 

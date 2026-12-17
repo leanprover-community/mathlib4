@@ -5,8 +5,12 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
+
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!  # Derivatives of parametric circle integrals
 

@@ -11,6 +11,9 @@ public import Mathlib.Algebra.GroupWithZero.WithZero
 import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homomorphisms for products of groups with zero
 
@@ -22,7 +25,6 @@ group with zero itself with natural inclusions.
 
 TODO: Give `GrpWithZero` instances of `HasBinaryProducts` and `HasBinaryCoproducts`,
 as well as a terminal object.
-
 -/
 
 @[expose] public section
@@ -111,7 +113,7 @@ theorem snd_comp_inl [DecidablePred fun x : G₀ ↦ x = 0] :
     (snd ..).comp (inl G₀ H₀) = 1 := by
   ext x
   obtain rfl | ⟨_, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
-  simp_all [WithZero.withZeroUnitsEquiv, snd, inl]
+  simp [WithZero.withZeroUnitsEquiv, snd, inl]
 
 theorem snd_inl_apply_of_ne_zero [DecidablePred fun x : G₀ ↦ x = 0] {x : G₀} (hx : x ≠ 0) :
     snd _ _ (inl _ H₀ x) = 1 := by
@@ -122,7 +124,7 @@ theorem fst_comp_inr [DecidablePred fun x : H₀ ↦ x = 0] :
     (fst ..).comp (inr G₀ H₀) = 1 := by
   ext x
   obtain rfl | ⟨_, rfl⟩ := GroupWithZero.eq_zero_or_unit x <;>
-  simp_all [WithZero.withZeroUnitsEquiv, fst, inr]
+  simp [WithZero.withZeroUnitsEquiv, fst, inr]
 
 theorem fst_inr_apply_of_ne_zero [DecidablePred fun x : H₀ ↦ x = 0] {x : H₀} (hx : x ≠ 0) :
     fst _ _ (inr G₀ _ x) = 1 := by
