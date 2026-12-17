@@ -152,7 +152,15 @@ theorem tendsto_approxOn_eLpNormEssSup [OpensMeasurableSpace E] [ProperSpace E]
     {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] {μ : Measure β}
     (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNormEssSup (fun x => f x - y₀) μ < ∞) :
     Tendsto (fun n => eLpNormEssSup (⇑(approxOn f hf s y₀ h₀ n) - f) μ) atTop (𝓝 0) := by
-  sorry
+  set C := eLpNormEssSup (fun x => f x - y₀) μ
+  set K := closure s ∩ Metric.closedEBall y₀ C with hK_def
+  have hK : IsCompact K := (isCompact_closedEBall y₀ hi.ne).inter_left isClosed_closure
+  apply TendstoUniformlyOnFilter.tendsto_eLpNormEssSup_sub
+  apply (tendstoUniformlyOn_approxOn
+    hf h₀ hK inter_subset_left).tendstoUniformlyOnFilter.mono_right
+  rw [le_principal_iff]
+  filter_upwards [hμ, ae_le_eLpNormEssSup (f := fun x => f x - y₀) (μ := μ)] with x hxs hxC
+  exact ⟨hxs, Metric.mem_closedEBall.mpr (by rwa [eDist_eq_eNorm_sub])⟩
 
 theorem tendsto_approxOn_Lp_eLpNorm_top [OpensMeasurableSpace E] [ProperSpace E] {f : β → E}
     (hf : Measurable f) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] {μ : Measure β}

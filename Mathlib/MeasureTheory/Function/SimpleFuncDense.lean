@@ -117,6 +117,23 @@ theorem tendsto_nearestPt {e : ℕ → α} {x : α} (hx : x ∈ closure (range e
   rw [edist_comm] at hN
   exact ⟨N, trivial, fun n hn => (edist_nearestPt_le e x hn).trans_lt hN⟩
 
+theorem tendstoUniformlyOn_nearestPt {e : ℕ → α} {K : Set α} (hK : IsCompact K)
+    (hKe : K ⊆ closure (range e)) :
+    TendstoUniformlyOn (fun N => nearestPt e N) id atTop K := by
+  refine EMetric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
+  have hcover : K ⊆ ⋃ k, Metric.eball (e k) ε := by
+    intro y hyK
+    obtain ⟨_, ⟨k, rfl⟩, hk⟩ := EMetric.mem_closure_iff.mp (hKe hyK) ε hε
+    exact mem_iUnion.mpr ⟨k, Metric.mem_eball.mpr hk⟩
+  obtain ⟨t, htcover⟩ := hK.elim_finite_subcover (fun k => Metric.eball (e k) ε)
+    (fun _ => Metric.isOpen_eball) hcover
+  obtain ⟨N, htleN⟩ := t.exists_le
+  filter_upwards [eventually_ge_atTop N] with n hNlen x hxK
+  obtain ⟨k, hkt, hkx⟩ := mem_iUnion₂.mp (htcover hxK)
+  rw [id, edist_comm]
+  have hklen : k ≤ n := (htleN k hkt).trans hNlen
+  exact (edist_nearestPt_le e x hklen).trans_lt (Metric.mem_eball'.mp hkx)
+
 variable [MeasurableSpace β] {f : β → α}
 
 /-- Approximate a measurable function by a sequence of simple functions `F n` such that
@@ -157,13 +174,21 @@ theorem tendsto_approxOn {f : β → α} (hf : Measurable f) {s : Set α} {y₀ 
     [SeparableSpace s] {x : β} (hx : f x ∈ closure s) :
     Tendsto (fun n => approxOn f hf s y₀ h₀ n x) atTop (𝓝 <| f x) := by
   have : Nonempty s := ⟨⟨y₀, h₀⟩⟩
-  rw [← @Subtype.range_coe _ s, ← image_univ, ← (denseRange_denseSeq s).closure_eq] at hx
   simp -iota only [approxOn, coe_comp]
   refine tendsto_nearestPt (closure_minimal ?_ isClosed_closure hx)
-  simp -iota only [Nat.range_casesOn, closure_union, range_comp]
-  exact
-    Subset.trans (image_closure_subset_closure_image continuous_subtypeVal)
-      subset_union_right
+  refine (Subtype.dense_iff.mp (denseRange_denseSeq s)).trans (closure_mono ?_)
+  rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
+  exact ⟨k + 1, rfl⟩
+
+theorem tendstoUniformlyOn_approxOn {f : β → α} (hf : Measurable f) {s : Set α} {y₀ : α}
+    (h₀ : y₀ ∈ s) [SeparableSpace s] {K : Set α} (hK : IsCompact K) (hKs : K ⊆ closure s) :
+    TendstoUniformlyOn (fun n => approxOn f hf s y₀ h₀ n) f atTop (f ⁻¹' K) := by
+  have : Nonempty s := ⟨⟨y₀, h₀⟩⟩
+  simp -iota only [approxOn, coe_comp]
+  refine (tendstoUniformlyOn_nearestPt hK (hKs.trans (closure_minimal ?_ isClosed_closure))).comp f
+  refine (Subtype.dense_iff.mp (denseRange_denseSeq s)).trans (closure_mono ?_)
+  rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
+  exact ⟨k + 1, rfl⟩
 
 theorem edist_approxOn_mono {f : β → α} (hf : Measurable f) {s : Set α} {y₀ : α} (h₀ : y₀ ∈ s)
     [SeparableSpace s] (x : β) {m n : ℕ} (h : m ≤ n) :
