@@ -124,6 +124,8 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
     unless generalizedFVars.contains fvarId do
       -- Note: we only throw the first error when error recovery is off (for performance), such as
       -- in `first | ...`
+      -- TODO: consider reporting what the generalized hypotheses are in the default case
+      -- after moving to an automatic heuristic
       throwOrLogErrorAt r m!"Cannot replace `{r}`: it is not among the generalized hypotheses."
       failed := true
       continue
