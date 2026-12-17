@@ -107,8 +107,8 @@ theorem volume_sq_eq_mul_sub_mul_sub_mul_sub :
   simp [t.volume_pos.ne'] at this
 
 include h₁₂ h₁₃ h₂₃ in
-/-- Triangle area is equal to $`abc / (4R)`, where $`a`, $`b`, and $`c` are side length and $`R` is the
-circumradius. -/
+/-- Triangle area is equal to $`abc / (4R)`, where $`a`, $`b`, and $`c` are side length and $`R` is
+the circumradius. -/
 theorem volume_eq_mul_div_circumradius :
     t.volume = dist (t.points i₁) (t.points i₂) * dist (t.points i₁) (t.points i₃) *
       dist (t.points i₂) (t.points i₃) / (4 * t.circumradius) := by
