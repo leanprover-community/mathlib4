@@ -630,7 +630,7 @@ alias MeasureTheory.Measure.finiteSpanningSetsInOpen' :=
 section MeasureIxx
 
 variable [Preorder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
-  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+  {μ : Measure α} [IsFiniteMeasureOnCompacts μ] {a b : α}
 
 @[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Icc_lt_top : μ (Icc a b) < ∞ :=
