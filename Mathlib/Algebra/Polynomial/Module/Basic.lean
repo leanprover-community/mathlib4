@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Polynomial.Module.AEval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomial module
 
@@ -26,11 +29,12 @@ This is isomorphic (as an `R`-module) to `M[X]` when `M` is a ring.
 We require all the module instances `Module S (PolynomialModule R M)` to factor through `R` except
 `Module R[X] (PolynomialModule R M)`.
 In this constraint, we have the following instances for example :
-- `R` acts on `PolynomialModule R R[X]`
-- `R[X]` acts on `PolynomialModule R R[X]` as `R[Y]` acting on `R[X][Y]`
-- `R` acts on `PolynomialModule R[X] R[X]`
-- `R[X]` acts on `PolynomialModule R[X] R[X]` as `R[X]` acting on `R[X][Y]`
-- `R[X][X]` acts on `PolynomialModule R[X] R[X]` as `R[X][Y]` acting on itself
+
+* `R` acts on `PolynomialModule R R[X]`
+* `R[X]` acts on `PolynomialModule R R[X]` as `R[Y]` acting on `R[X][Y]`
+* `R` acts on `PolynomialModule R[X] R[X]`
+* `R[X]` acts on `PolynomialModule R[X] R[X]` as `R[X]` acting on `R[X][Y]`
+* `R[X][X]` acts on `PolynomialModule R[X] R[X]` as `R[X][Y]` acting on itself
 
 This is also the reason why `R` is included in the alias, or else there will be two different
 instances of `Module R[X] (PolynomialModule R[X])`.
@@ -158,7 +162,7 @@ variable (R) in
 def lsingle (i : ℕ) : M →ₗ[R] PolynomialModule R M :=
   (coeffLinearEquiv R R).symm.comp <| Finsupp.lsingle i
 
-theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (i = n) m 0 :=
+theorem lsingle_apply (i : ℕ) (m : M) (n : ℕ) : (lsingle R i m).coeff n = ite (n = i) m 0 :=
   Finsupp.single_apply
 
 theorem single_smul (i : ℕ) (r : R) (m : M) : single R i (r • m) = r • single R i m :=

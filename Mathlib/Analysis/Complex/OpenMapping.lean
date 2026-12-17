@@ -12,6 +12,9 @@ import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The open mapping theorem for holomorphic functions
 
@@ -111,7 +114,7 @@ theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux (hf : AnalyticAt 
   exact (h6.ball_subset_image_closedBall hr (fun z hz => hfx hz) (not_eventually.mp h)).trans
     (by gcongr; exact inf_le_right)
 
-/-- The *open mapping theorem* for holomorphic functions, local version: is a function `g : E → ℂ`
+/-- The _open mapping theorem_ for holomorphic functions, local version: is a function `g : E → ℂ`
 is analytic at a point `z₀`, then either it is constant in a neighborhood of `z₀`, or it maps every
 neighborhood of `z₀` to a neighborhood of `z₀`. For the particular case of a holomorphic function on
 `ℂ`, see `AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux`. -/
@@ -159,7 +162,7 @@ theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds {z₀ : E} (hg : Anal
     have h10 : Continuous fun t : ℂ => z₀ + t • z := by fun_prop
     simpa using! h10.tendsto 0
 
-/-- The *open mapping theorem* for holomorphic functions, global version: if a function `g : E → ℂ`
+/-- The _open mapping theorem_ for holomorphic functions, global version: if a function `g : E → ℂ`
 is analytic on a connected set `U`, then either it is constant on `U`, or it is open on `U` (in the
 sense that it maps any open set contained in `U` to an open set in `ℂ`). -/
 theorem AnalyticOnNhd.is_constant_or_isOpen (hg : AnalyticOnNhd ℂ g U) (hU : IsPreconnected U) :

@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.Monotone
 
 import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intermediate Value Theorem
 
@@ -189,7 +192,6 @@ In this section we prove the following results:
 
 * `IsPreconnected.ordConnected`: any preconnected set `s` in a linear order is `OrdConnected`,
   i.e. `a ∈ s` and `b ∈ s` imply `Icc a b ⊆ s`;
-
 * `IsPreconnected.mem_intervals`: any preconnected set `s` in a conditionally complete linear order
   is one of the intervals `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`, `Set.Ici`, `Set.Iic`,
   `Set.Ioi`, `Set.Iio`; note that this is false for non-complete orders: e.g., in `ℝ \ {0}`, the set
@@ -601,11 +603,13 @@ theorem exists_mem_uIcc_isFixedPt {a b : α} {f : α → α} (hf : ContinuousOn 
     (ha : a ≤ f a) (hb : f b ≤ b) : ∃ c ∈ [[a, b]], IsFixedPt f c :=
   isPreconnected_uIcc.intermediate_value₂ right_mem_uIcc left_mem_uIcc hf continuousOn_id hb ha
 
-/-- If `f : α → α` is continuous on `[a, b]`, `a ≤ b`, `a ≤ f a`, and `f b ≤ b`,
+/--
+If `f : α → α` is continuous on `[a, b]`, `a ≤ b`, `a ≤ f a`, and `f b ≤ b`,
 then `f` has a fixed point on `[a, b]`.
 
 In particular, if `[a, b]` is forward-invariant under `f`,
-then `f` has a fixed point on `[a, b]`, see `exists_mem_Icc_isFixedPt_of_mapsTo`. -/
+then `f` has a fixed point on `[a, b]`, see `exists_mem_Icc_isFixedPt_of_mapsTo`.
+-/
 theorem exists_mem_Icc_isFixedPt {a b : α} {f : α → α} (hf : ContinuousOn f (Icc a b))
     (hle : a ≤ b) (ha : a ≤ f a) (hb : f b ≤ b) : ∃ c ∈ Icc a b, IsFixedPt f c :=
   isPreconnected_Icc.intermediate_value₂
@@ -964,7 +968,7 @@ theorem ContinuousOn.image_Iio_of_strictAntiOn (hf : ContinuousOn f (Iic a))
 /-!
 ### Order-agnostic images under continuous strictly monotone maps
 
-If `f` is *globally* continuous and strictly monotone, each interval maps to the interval of its
+If `f` is _globally_ continuous and strictly monotone, each interval maps to the interval of its
 endpoint images with no `a ≤ b` hypothesis: when `a > b`, both sides are empty (since `f a > f b`).
 -/
 

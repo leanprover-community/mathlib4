@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SetFamily.Shadow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # UV-compressions
 

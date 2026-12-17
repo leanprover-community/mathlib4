@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.PropInstances
 public import Mathlib.Tactic.Lift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of sets
 
@@ -30,24 +33,22 @@ Lean.
 
 Notation used here:
 
--  `f : α → β` is a function,
+*  `f : α → β` is a function,
 
--  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
+*  `s : Set α` and `s₁ s₂ : Set α` are subsets of `α`
 
--  `t : Set β` is a subset of `β`.
+*  `t : Set β` is a subset of `β`.
 
 Definitions in the file:
 
 * `Nonempty s : Prop` : the predicate `s ≠ ∅`. Note that this is the preferred way to express the
   fact that `s` has an element (see the Implementation Notes).
-
 * `inclusion s₁ s₂ : ↥s₁ → ↥s₂` : the map `↥s₁ → ↥s₂` induced by an inclusion `s₁ ⊆ s₂`.
 
 ## Implementation notes
 
 * `s.Nonempty` is to be preferred to `s ≠ ∅` or `∃ x, x ∈ s`. It has the advantage that
   the `s.Nonempty` dot notation can be used.
-
 * For `s : Set α`, do not use `Subtype s`. Instead use `↥s` or `(s : Type*)` or `s`.
 
 ## Tags

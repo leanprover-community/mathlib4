@@ -26,6 +26,7 @@ Basic API for `orthogonalProjectionOnto` and `starProjection` is developed.
 ## References
 
 The orthogonal projection construction is adapted from
+
 * [F. Clément, V. Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in
   Coq*][clementmartin2016]
 * [S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, *A Coq formal proof of the

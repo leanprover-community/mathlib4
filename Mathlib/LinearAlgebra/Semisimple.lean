@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.AnnihilatingPolynomial
 
 import Mathlib.RingTheory.Artinian.Instances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semisimple linear endomorphisms
 
@@ -19,7 +22,7 @@ conditions are equivalent:
 1. Every `f`-invariant submodule of `M` has an `f`-invariant complement.
 2. `M` is a semisimple `R[X]`-module, where the action of the polynomial ring is induced by `f`.
 
-A linear endomorphism `f` satisfying these equivalent conditions is known as a *semisimple*
+A linear endomorphism `f` satisfying these equivalent conditions is known as a _semisimple_
 endomorphism. We provide basic definitions and results about such endomorphisms in this file.
 
 ## Main definitions / results
@@ -49,7 +52,7 @@ section CommRing
 
 variable (f : End R M)
 
-/-- A linear endomorphism of an `R`-module `M` is called *semisimple* if the induced `R[X]`-module
+/-- A linear endomorphism of an `R`-module `M` is called _semisimple_ if the induced `R[X]`-module
 structure on `M` is semisimple. This is equivalent to saying that every `f`-invariant `R`-submodule
 of `M` has an `f`-invariant complement: see `Module.End.isSemisimple_iff`. -/
 def IsSemisimple := IsSemisimpleModule R[X] (AEval' f)
@@ -61,9 +64,11 @@ def IsFinitelySemisimple : Prop :=
 
 variable {f}
 
-/-- A linear endomorphism is semisimple if every invariant submodule has in invariant complement.
+/--
+A linear endomorphism is semisimple if every invariant submodule has in invariant complement.
 
-See also `Module.End.isSemisimple_iff`. -/
+See also `Module.End.isSemisimple_iff`.
+-/
 lemma isSemisimple_iff' :
     f.IsSemisimple ↔ ∀ p : invtSubmodule f, ∃ q : invtSubmodule f, IsCompl p q := by
   rw [IsSemisimple, isSemisimpleModule_iff, (AEval.mapSubmodule R M f).symm.complementedLattice_iff,
@@ -87,10 +92,12 @@ lemma isSemisimple_restrict_iff (p) (hp : p ∈ invtSubmodule f) :
     exists_and_left, exists_and_right, invtSubmodule.mk_eq_bot_iff, exists_prop, and_assoc]
   rfl
 
-/-- A linear endomorphism is finitely semisimple if it is semisimple on every finitely-generated
+/--
+A linear endomorphism is finitely semisimple if it is semisimple on every finitely-generated
 invariant submodule.
 
-See also `Module.End.isFinitelySemisimple_iff`. -/
+See also `Module.End.isFinitelySemisimple_iff`.
+-/
 lemma isFinitelySemisimple_iff' :
     f.IsFinitelySemisimple ↔ ∀ p (hp : p ∈ invtSubmodule f),
       Module.Finite R p → IsSemisimple (LinearMap.restrict f hp) :=
@@ -126,7 +133,9 @@ protected lemma _root_.LinearEquiv.isSemisimple_iff {M₂ : Type*} [AddCommGroup
 lemma eq_zero_of_isNilpotent_isSemisimple (hn : IsNilpotent f) (hs : f.IsSemisimple) : f = 0 := by
   have ⟨n, h0⟩ := hn
   rw [← aeval_X (R := R) f]; rw [← aeval_X_pow (R := R) f] at h0
-  rw [← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M)] at h0 ⊢
+  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
+  -- anymore
+  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
   exact hs.annihilator_isRadical _ _ ⟨n, h0⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -216,8 +225,11 @@ lemma IsSemisimple_smul (t : K) (h : f.IsSemisimple) :
 
 theorem isSemisimple_of_squarefree_aeval_eq_zero {p : K[X]}
     (hp : Squarefree p) (hpf : aeval f p = 0) : f.IsSemisimple := by
-  rw [← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M), mem_annihilator,
-      ← IsTorsionBy, ← isTorsionBySet_singleton_iff, isTorsionBySet_iff_is_torsion_by_span] at hpf
+  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
+  -- anymore
+  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M),
+    mem_annihilator, ← IsTorsionBy, ← isTorsionBySet_singleton_iff,
+    isTorsionBySet_iff_is_torsion_by_span] at hpf
   let R := K[X] ⧸ Ideal.span {p}
   have : IsReduced R := AdjoinRoot.isReduced_iff_isRadical.mpr hp.isRadical
   have : FiniteDimensional K R := (AdjoinRoot.powerBasis hp.ne_zero).finite
@@ -291,8 +303,8 @@ theorem IsSemisimple.of_mem_adjoin_pair {a : End K M} (ha : a ∈ K[f, g]) :
   · rintro ⟨p⟩; exact p.induction_on (fun k ↦ by simp [R, commute_algebraMap_left])
       (fun p q hp hq ↦ by simpa [R] using! hp.add_left hq)
       fun n k ↦ by simpa [R, pow_succ, ← mul_assoc _ _ X] using! (·.mul_left comm)
-  · simpa only [RingHom.mem_ker, eval₂AlgHom_apply, eval₂_map, AlgHom.comp_algebraMap_of_tower]
-      using! minpoly.aeval K g
+  · simpa only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, eval₂AlgHom_apply,
+      eval₂_map, AlgHom.comp_algebraMap_of_tower] using! minpoly.aeval K g
   have : K[f, g] ≤ φ.range := adjoin_le fun x ↦ by
     rintro (hx | hx) <;> rw [hx]
     · exact ⟨AdjoinRoot.of _ (AdjoinRoot.root _), (eval₂_C _ _).trans (aeval_X f)⟩

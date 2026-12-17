@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.BoundedOrder.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disjointness and complements
 
@@ -475,7 +478,7 @@ section Lattice
 
 variable [Lattice α] [BoundedOrder α]
 
-/-- An element is *complemented* if it has a complement. -/
+/-- An element is _complemented_ if it has a complement. -/
 def IsComplemented (a : α) : Prop :=
   ∃ b, IsCompl a b
 

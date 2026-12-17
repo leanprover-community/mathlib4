@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Distribution.Distribution
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Support of distributions
 
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for
@@ -87,11 +90,13 @@ variable [FunLike F α β] [TopologicalSpace α] [Zero β] [Zero V]
 
 variable {f g : F → V} {s : Set α}
 
-/-- The distributional support of `f` is the intersection of all closed sets `s` such that `f`
+/--
+The distributional support of `f` is the intersection of all closed sets `s` such that `f`
 vanishes on the complement of `s`.
 
 To make this definition work for all types of distributions, we define it for any function from
-a `FunLike` type to a type with zero. -/
+a `FunLike` type to a type with zero.
+-/
 def dsupport (f : F → V) : Set α := ⋂₀ { s | IsVanishingOn f sᶜ ∧ IsClosed s}
 
 theorem mem_dsupport_iff (x : α) :
@@ -160,7 +165,7 @@ variable [FunLike F α β] [PseudoMetricSpace α] [Zero β] [Zero V]
 
 variable {f : F → V}
 
-/-- The complement of the support is given by all *bounded* open sets on which `f` vanishes. -/
+/-- The complement of the support is given by all _bounded_ open sets on which `f` vanishes. -/
 theorem compl_dsupport_eq_sUnion_isBounded :
     (dsupport f)ᶜ = ⋃₀ { a | IsVanishingOn f a ∧ IsOpen a ∧ Bornology.IsBounded a } := by
   ext x
@@ -184,7 +189,7 @@ open scoped Topology
 
 @[fun_prop]
 theorem smulLeftCLM (hf : IsVanishingOn f s) {g : E → ℂ} (hg : g.HasTemperateGrowth) :
-    IsVanishingOn (smulLeftCLM F g f) s := by
+    IsVanishingOn (TemperedDistribution.smulLeftCLM F g f) s := by
   intro u hu
   apply hf ((SchwartzMap.smulLeftCLM ℂ g) u)
   rw [SchwartzMap.smulLeftCLM_apply hg]
@@ -223,7 +228,7 @@ end IsVanishingOn
 section Support
 
 theorem dsupport_smulLeftCLM_subset {g : E → ℂ} (hg : g.HasTemperateGrowth) :
-    dsupport (smulLeftCLM F g f) ⊆ dsupport f := by
+    dsupport (TemperedDistribution.smulLeftCLM F g f) ⊆ dsupport f := by
   gcongr; fun_prop
 
 @[deprecated (since := "2026-07-01")] alias _root_.Distribution.dsupport_smulLeftCLM_subset :=

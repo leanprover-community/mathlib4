@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Formalization of Sion's version of the von Neumann minimax theorem
 
 ## Statements
@@ -17,8 +20,9 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 `X` being moreover compact,
 and let `f : X × Y → ℝ` be a function such that
-- for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
-- for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+
+* for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
+* for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
 
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
@@ -28,7 +32,7 @@ The classical case of the theorem assumes that `f` is continuous,
 As a particular case, one get the von Neumann theorem where
 `f` is bilinear and `E`, `F` are finite dimensional.
 
-We follow the proof of [Komiya (1988)][Komiya-1988].
+We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## Remark on implementation
 
@@ -46,21 +50,21 @@ We follow the proof of [Komiya (1988)][Komiya-1988].
 
 ## TODO
 
-- Spell out the particular case of von Neumann theorem.
+* Spell out the particular case of von Neumann theorem.
 
-- Use the Dedekind MacNeille completion of a linear order to simplify
+* Use the Dedekind MacNeille completion of a linear order to simplify
   the statement of `DMCompletion.exists_isSaddlePointOn`.
 
 ## References
 
-- [Neumann, John von (1928).
-  ”Zur Theorie der Gesellschaftsspiele”. *Mathematische Annalen* 100 (1): 295‑320][vonNeumann-1928]
+- {cite "vonNeumann-1928"}[Neumann, John von (1928).
+  ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
 
-- [Sion, Maurice (1958).
-  ”On general minimax theorems”. *Pacific Journal of Mathematics* 8 (1): 171‑76.][Sion-1958]
+- {cite "Sion-1958"}[Sion, Maurice (1958).
+  ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
 
-- [Komiya, Hidetoshi (1988).
-  “Elementary Proof for Sion’s Minimax Theorem”. *Kodai Mathematical Journal* 11 (1).][Komiya-1988]
+- {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
+  “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
 open Set Filter
@@ -138,11 +142,13 @@ theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
     specialize hfx' ⟨y.prop, inf_le_left⟩ ⟨y'.prop, inf_le_right⟩ z.prop
     exact le_trans hfx'.2 hx
 
-/-- `sublevelLeft X f b z` is contained in either
+/--
+`sublevelLeft X f b z` is contained in either
 `sublevelLeft X f b y` or in `sublevelLeft X f b y'`.
 
 The hypotheses imply that `sublevelLeft X f b z` is connected,
-and that the two other are disjoint. -/
+and that the two other are disjoint.
+-/
 theorem sublevelLeft_subset_or [TopologicalSpace E] [AddCommGroup E]
     [IsTopologicalAddGroup E] [Module ℝ E] [ContinuousSMul ℝ E]
     [AddCommGroup F] [Module ℝ F]

@@ -10,6 +10,9 @@ public import Mathlib.Topology.Instances.Sign
 
 import Mathlib.Basic.Sign.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The sign of a polynomial immediately to the right of a point
 

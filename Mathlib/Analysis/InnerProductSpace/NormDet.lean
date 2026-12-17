@@ -19,6 +19,7 @@ Given a rectangular matrix $T$, it is common to talk about $\sqrt{det(T^{H}T)}$,
 the conjugate transpose of $T$, as a generalization to the determinant of a square matrix. It is the
 $m$-dimensional volume factor for linear maps $\mathbb{R}^m \to \mathbb{R}^n$. It is given various
 names in the literature:
+
 * "Jacobian" (definition 3.4 of [lawrenceronald2025]), in the context of volume factor
   for a non-linear map. However, we choose to reserve this name for the matrix consisting of
   derivatives.

@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `C^n` functions between manifolds
 
@@ -158,24 +161,28 @@ theorem contDiffWithinAtProp_id (x : H) : ContDiffWithinAtProp I I n id univ x :
   · simp only [mfld_simps]
 
 variable (I I') in
-/-- `ContMDiffWithinAt I I' n f x` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiffWithinAt I I' n f x` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable at `x : M` within the set `s`.
 
 `f` is `n` times continuously differentiable within `s` at `x` if it is continuous and it is `n`
 times continuously differentiable in this set around `x`, when read in the preferred chart at `x`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiffWithinAt (n : ℕ∞ω) (f : M → M') (s : Set M) (x : M) :=
   LiftPropWithinAt (ContDiffWithinAtProp I I' n) f s x
 
 variable (I I') in
-/-- `ContMDiffAt I I' n f x` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiffAt I I' n f x` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable at `x : M`.
 
 `f` is `n` times continuously differentiable at `x` if it is continuous and it is `n` times
 continuously differentiable around `x`, when read in the preferred chart at `x`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiffAt (n : ℕ∞ω) (f : M → M') (x : M) :=
   ContMDiffWithinAt I I' n f univ x
 
