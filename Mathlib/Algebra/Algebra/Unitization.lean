@@ -535,6 +535,12 @@ instance instSemiring [CommSemiring R] [NonUnitalSemiring A] [Module R A] [IsSca
   fast_instance%
   { Unitization.instMonoid, Unitization.instNonAssocSemiring with }
 
+theorem inr_mul_left_iterate [CommSemiring R] [NonUnitalSemiring A] [Module R A]
+    [IsScalarTower R A A] [SMulCommClass R A A] (a : A) (n : ℕ) :
+    (inr ((a * ·)^[n] a) : Unitization R A) = (a : Unitization R A) ^ (n + 1) := by
+  rw [← mul_left_iterate_apply_self]
+  exact Function.Semiconj.iterate_right (inr_mul R a) n a
+
 instance instCommSemiring [CommSemiring R] [NonUnitalCommSemiring A] [Module R A]
     [IsScalarTower R A A] [SMulCommClass R A A] : CommSemiring (Unitization R A) :=
   fast_instance%
