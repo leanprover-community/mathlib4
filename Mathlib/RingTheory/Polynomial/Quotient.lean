@@ -114,7 +114,7 @@ theorem _root_.Polynomial.eval₂_C_mk_eq_zero {I : Ideal R} :
 /-- If `I` is an ideal of `R`, then the ring polynomials over the quotient ring `I.quotient` is
 isomorphic to the quotient of `R[X]` by the ideal `map C I`,
 where `map C I` contains exactly the polynomials whose coefficients all lie in `I`. -/
-def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
+def _root_.Polynomial.quotientEquivQuotientPolynomial (I : Ideal R) :
     (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) where
   toFun :=
     eval₂RingHom
@@ -149,25 +149,41 @@ def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
         coe_eval₂RingHom, map_pow, eval₂_C, RingHom.coe_comp, map_mul, eval₂_X,
         Function.comp_apply]
 
+@[deprecated Polynomial.quotientEquivQuotientPolynomial (since := "2026-12-17")]
+abbrev polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
+    (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) :=
+  Polynomial.quotientEquivQuotientPolynomial I
+
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial.symm (Quotient.mk _ f) = f.map (Quotient.mk I) := by
-  simp only [polynomialQuotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
+theorem _root_.Polynomial.quotientEquivQuotientPolynomial_symm_mk (I : Ideal R) (f : R[X]) :
+    (quotientEquivQuotientPolynomial I).symm (Quotient.mk _ f) = f.map (Quotient.mk I) := by
+  simp only [quotientEquivQuotientPolynomial, coe_eval₂RingHom, RingEquiv.symm_mk,
     RingEquiv.coe_mk, Equiv.coe_fn_symm_mk, Quotient.lift_mk]
   rw [eval₂_eq_eval_map, ← Polynomial.map_map, ← eval₂_eq_eval_map, Polynomial.eval₂_C_X]
 
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_symm_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_symm_mk
+
 @[simp]
-theorem polynomialQuotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
-    I.polynomialQuotientEquivQuotientPolynomial (f.map <| Quotient.mk I) =
+theorem _root_.Polynomial.quotientEquivQuotientPolynomial_map_mk (I : Ideal R) (f : R[X]) :
+    quotientEquivQuotientPolynomial I (f.map <| Quotient.mk I) =
     Quotient.mk (map C I : Ideal R[X]) f := by
-  apply (polynomialQuotientEquivQuotientPolynomial I).symm.injective
-  rw [RingEquiv.symm_apply_apply, polynomialQuotientEquivQuotientPolynomial_symm_mk]
+  apply (quotientEquivQuotientPolynomial I).symm.injective
+  rw [RingEquiv.symm_apply_apply, quotientEquivQuotientPolynomial_symm_mk]
+
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial_map_mk :=
+  Polynomial.quotientEquivQuotientPolynomial_map_mk
 
 /-- If `P` is a prime ideal of `R`, then `R[x]/(P)` is an integral domain. -/
-theorem isDomain_map_C_quotient {P : Ideal R} (_ : IsPrime P) :
-    IsDomain (R[X] ⧸ (map (C : R →+* R[X]) P : Ideal R[X])) :=
-  MulEquiv.isDomain (Polynomial (R ⧸ P)) (polynomialQuotientEquivQuotientPolynomial P).symm
+theorem _root_.Polynomial.isDomain_map_C_quotient {P : Ideal R} (_ : P.IsPrime) :
+    IsDomain (R[X] ⧸ (P.map (C : R →+* R[X]) : Ideal R[X])) :=
+  MulEquiv.isDomain (Polynomial (R ⧸ P)) (quotientEquivQuotientPolynomial P).symm
+
+@[deprecated (since := "2026-12-17")]
+alias isDomain_map_C_quotient := Polynomial.isDomain_map_C_quotient
 
 /-- Given any ring `R` and an ideal `I` of `R[X]`, we get a map `R → R[x] → R[x]/I`.
   If we let `R` be the image of `R` in `R[x]/I` then we also have a map `R[x] → R'[x]`.
