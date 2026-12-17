@@ -101,60 +101,106 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
   /- Compute the type for H and keep track of the FVarId's reverted in doing so. (Do not modify the
   tactic state.) -/
   let HSuffix := Expr.forallE h P (← goal.getType) .default
-  -- The hypotheses listed by the user (all of them if there is no `generalizing` clause)
-  let generalizedHyps := (← getFVarIdsAt goal generalized).map Expr.fvar
-  let replacedHyps := (← getFVarIdsAt goal replaced).map Expr.fvar
   let lctx := (← goal.getDecl).lctx
-  let (revertedFVars, replacedFVars, HType) ← Lean.ofExcept <| ← liftMkBindingM <|
-      ReaderT.adapt (fun ctx => { preserveOrder := false, quotContext := ctx.quotContext }) <|
-      ExceptT.run (ε := HTypeError) (m := M) do
-    -- What would be reverted without `replacing`: the generalized hypotheses and their dependencies
-    let generalizedFVars := filterOutImplementationDetails lctx <|
-      (← collectForwardDeps lctx generalizedHyps).map Expr.fvarId!
-    -- What gets removed: the replaced hypotheses and their dependencies
-    let replacedFVars := filterOutImplementationDetails lctx <|
-      (← collectForwardDeps lctx replacedHyps).map Expr.fvarId!
-    -- Ensure the replaced fvars are among the generalized ones
-    unless replacedFVars.all generalizedFVars.contains do
-      let notGeneralized := replacedFVars.filter (!generalizedFVars.contains ·)
-      throw (.unreplaceable notGeneralized generalizedFVars)
-    -- What actually gets reverted, i.e., bound in `H`
-    let revertedFVars := generalizedFVars.filter (!replacedFVars.contains ·)
-    -- If `HSuffix` depends on a replaced fvar, the type of `H` would be ill-formed.
-    if ← dependsOnPred HSuffix replacedFVars.contains then
-      let offending ← replacedFVars.filterM <| exprDependsOn HSuffix
-      throw (.illFormed HSuffix offending)
-    let HType ← ExceptT.lift <| withFreshCache do
-      mkAuxMVarType lctx (revertedFVars.map Expr.fvar) .natural HSuffix (usedLetOnly := false)
-    return (revertedFVars, replacedFVars, HType)
-  /- Set up the goal which will suppose `h`; this begins as a goal with type H (hence HExpr), and h
-  is obtained through `introNP` -/
+  /- The forward dependencies of the `fvarIds` in the local context. Provided in the order they
+  appear in the local context and removes implementation details. -/
+  let forwardDeps (fvarIds : Array FVarId) : MetaM (Array FVarId) := do
+    return filterOutImplementationDetails lctx <|
+      (← collectForwardDeps (fvarIds.map .fvar) (preserveOrder := false)).map (·.fvarId!)
+  -- What to revert (not considering `replacing`). This is everything if `generalized` is `none`.
+  let generalizedFVars ← forwardDeps (← getFVarIdsAt goal generalized)
+  -- TODO: possibly check that we don't have an explicit `generalizing x replacing x`. Though
+  -- it's possible that accepting this would be useful for other metaprograms/macros.
+  let mut replacedHypRefs : Array (TSyntax `ident × FVarId) := #[]
+  let mut failed := false
+  for r in replaced do
+    let fvarId ← getFVarIdAt goal r
+    -- Ensure each replaced hypothesis is in fact generalized
+    unless generalizedFVars.contains fvarId do
+      -- Note: we only throw the first error when error recovery is off (for performance), such as
+      -- in `first | ...`
+      throwOrLogErrorAt r m!"Cannot replace `{r}`: it is not among the generalized hypotheses."
+      failed := true
+      continue
+    -- Keep the syntax `r : Ident` for error reporting later
+    replacedHypRefs := replacedHypRefs.push (r, fvarId)
+  let replacedFVarIds ← forwardDeps (replacedHypRefs.map (·.2))
+  /- `HSuffix` cannot depend on `replacedFVarIds`, otherwise we wouldn't be able to clear them. -/
+  unless replacedFVarIds.isEmpty do
+    if ← dependsOnPred HSuffix replacedFVarIds.contains then
+      -- Note: the following is the error path, which is allowed to be expensive for better error
+      -- reporting.
+      let HSuffix ← instantiateMVars HSuffix
+      let offending ← replacedFVarIds.filterM (exprDependsOn HSuffix)
+      -- Report at each replaced hypothesis whose forward dependencies include an offending fvar
+      for (r, fvarId) in replacedHypRefs do
+        let blamed := (← forwardDeps #[fvarId]).filter offending.contains
+        unless blamed.isEmpty do
+          let blamedStrictDeps := blamed.erase fvarId
+          -- If we can't find the actual fvar in the expr despite `exprDependsOn` flagging it,
+          -- that might be because it's inside an mvar's local context.
+          let mvarNote :=
+            if blamed.all HSuffix.containsFVar then
+              if blamedStrictDeps.isEmpty then m!"." else m!""
+            else m!"{if blamedStrictDeps.isEmpty then m!" " else m!"\n"}\
+              (possibly through metavariables whose local contexts contain \
+                {if blamedStrictDeps.isEmpty then "it" else "them"})"
+          let via := if blamedStrictDeps.isEmpty then m!"" else
+            m!" {if blamed.contains fvarId then "directly and " else ""}\
+              transitively through the following forward dependencies:\
+              {indentD (blamedStrictDeps.map Expr.fvar).toList}"
+          throwOrLogErrorAt r m!"Cannot replace `{r}`: the statement{indentD HSuffix}\n\
+            depends on it{via}{mvarNote}"
+      failed := true
+  if failed then
+    -- Errors have been logged at this point, so admit the goal to avoid an unnecessary
+    -- `unsolved goals` error
+    goal.admit
+    throwAbortTactic
+  -- Abstract the generalized non-replaced fvars in `HSuffix`
+  let revertedFVarIds := generalizedFVars.filter (!replacedFVarIds.contains ·)
+  let HType ← liftMkBindingM fun ctx =>
+    mkAuxMVarType lctx (revertedFVarIds.map .fvar) .natural HSuffix (usedLetOnly := false)
+      { preserveOrder := false, quotContext := ctx.quotContext }
+  /- Set up the goal which will suppose `h`; this begins as a goal with type `H` (hence `HExpr`),
+  and `h` is obtained through `introNP` -/
   let HExpr ← mkFreshExprSyntheticOpaqueMVar HType
   /- Begin the "reduction goal" which will contain hypotheses `H` and `¬h`. For now, it only
   contains `H`. Keep track of that hypothesis' FVarId. -/
   let (HFVarId, reductionGoal) ←
     goal.assertHypotheses #[{ userName := H, type := HType, value := HExpr }]
   let HFVarId := HFVarId[0]!
-  /- Clear the reverted and replaced fvars from the branch that will contain `h` as a
-  hypothesis. -/
-  let hGoal ← HExpr.mvarId!.tryClearMany (revertedFVars ++ replacedFVars)
+  /- Clear the `generalizedFVars = revertedFVarIds ∪ replacedFVarIds` fvars from the goal that will
+  contain `h` as a hypothesis. Note that we are implicitly relying on
+  `collectForwardDeps (preserveOrder := false)` to put these in the order of the local context,
+  which is required by `tryClearMany`.
+  TODO: also clear the implementation details that depend on these fvars, as `revert` does for
+  auxiliary declarations.
+  TODO: fail if a replaced fvar cannot be cleared. -/
+  let hGoal ← HExpr.mvarId!.tryClearMany generalizedFVars
   /- Introduce all of the reverted fvars to the context in order to restore the original target as
   well as finally introduce the hypothesis `h`. -/
-  let (_, hGoal) ← hGoal.introNP revertedFVars.size
+  let (_, hGoal) ← hGoal.introNP revertedFVarIds.size
   -- keep track of the hypothesis' FVarId
-  let (hFVar, hGoal) ← if inaccessible then hGoal.intro1 else hGoal.intro1P
+  let (hypothesisFVarId, hGoal) ← if inaccessible then hGoal.intro1 else hGoal.intro1P
   /- Split the reduction goal by cases on `h`. Keep the one with `¬h` as the reduction goal,
   and prove the easy goal by applying `H` to all its premises, which are fvars in the context. -/
   let h ← if inaccessible then reductionGoal.withContext (mkFreshBinderNameForTactic h) else pure h
   let (⟨easyGoal, hyp⟩, ⟨reductionGoal, negHyp⟩) ← reductionGoal.byCases P h
   easyGoal.withContext do
     -- Exclude ldecls from the `mkAppN` arguments
-    let HArgFVarIds ← revertedFVars.filterM (notM ·.isLetVar)
+    let HArgFVarIds ← revertedFVarIds.filterM (notM ·.isLetVar)
     let HApp ← instantiateMVars <|
       mkAppN (.fvar HFVarId) (HArgFVarIds.map .fvar) |>.app (.fvar hyp)
     ensureHasNoMVars HApp
     easyGoal.assign HApp
-  return ⟨reductionGoal, (HFVarId, negHyp), hGoal, hFVar, revertedFVars⟩
+  return {
+    reductionGoal
+    reductionFVarIds := (HFVarId, negHyp)
+    hypothesisGoal := hGoal
+    hypothesisFVarId
+    revertedFVarIds
+    replacedFVarIds }
 
 /-- The implementation of `wlog` and `wlog!` -/
 def wlogCore (h : TSyntax ``binderIdent) (P : Term) (generalized : Option (TSyntaxArray `ident))
