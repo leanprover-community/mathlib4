@@ -31,6 +31,13 @@ dependencies) from the generalized hypotheses, both in the reduction hypothesis 
 from the local context that includes `h : P`.
 
 The new goal will be placed at the top of the goal stack.
+
+## Future work
+
+- Improve the default heuristic for selecting which hypotheses to generalize, instead of
+  generalizing all of them, and require `generalizing *` for that case
+- require the syntax e.g. `wlog ... := by` instead of producing a sidegoal
+- add support for rcases patterns in place of `h` in `wlog h : P`
 -/
 
 public meta section
