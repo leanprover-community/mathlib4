@@ -6,7 +6,9 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.Symmetric
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Integer powers of square matrices
@@ -14,7 +16,7 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 In this file, we define integer power of matrices, relying on
 the nonsingular inverse definition for negative powers.
 
-## Implementation details
+## Implementation notes
 
 The main definition is a direct recursive call on the integer inductive type,
 as provided by the `DivInvMonoid.Pow` default implementation.
@@ -26,7 +28,6 @@ matrix inverse, matrix powers
 -/
 
 public section
-
 
 open Matrix
 
@@ -237,7 +238,6 @@ theorem zpow_mul (A : M) (h : IsUnit A.det) : ∀ m n : ℤ, A ^ (m * n) = (A ^ 
 
 theorem zpow_mul' (A : M) (h : IsUnit A.det) (m n : ℤ) : A ^ (m * n) = (A ^ n) ^ m := by
   rw [mul_comm, zpow_mul _ h]
-
 
 @[simp, norm_cast]
 theorem coe_units_zpow (u : Mˣ) : ∀ n : ℤ, ((u ^ n : Mˣ) : M) = (u : M) ^ n

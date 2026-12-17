@@ -5,9 +5,13 @@ Authors: Alena Gusakov, Jeremy Tan
 -/
 module
 
-public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Diam
+
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Strongly regular graphs
@@ -30,7 +34,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Diam
 -/
 
 public section
-
 
 open Finset
 
@@ -172,7 +175,7 @@ theorem IsSRGWith.param_eq
   let := Classical.decEq V
   rw [← h.card, Fintype.card_pos_iff] at hn
   obtain ⟨v⟩ := hn
-  convert! card_mul_eq_card_mul G.Adj (s := G.neighborFinset v) (t := Gᶜ.neighborFinset v) _ _
+  convert card_mul_eq_card_mul G.Adj (s := G.neighborFinset v) (t := Gᶜ.neighborFinset v) _ _
   · simp [h.regular v]
   · simp [h.compl.regular v]
   · intro w hw

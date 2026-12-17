@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Defs
-public import Mathlib.Tactic.TautoSet
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Compact separated uniform spaces
@@ -38,7 +40,6 @@ variable {γ : Type*}
 /-!
 ### Uniformity on compact spaces
 -/
-
 
 /-- The unique uniform structure inducing a given compact topological structure. -/
 @[instance_reducible]
@@ -110,5 +111,5 @@ def uniformSpaceOfCompactR1 [TopologicalSpace γ] [CompactSpace γ] [R1Space γ]
       · enter [1, i, 1, hi]
         rw [(not_specializes_iff_exists_open.1 (mt Specializes.inseparable hi)).elim
           fun S hS => comap_const_of_notMem (hS.1.mem_nhds hS.2.1) hS.2.2]
-    rw [iSup_subtype', @iSup_const _ _ _ _ ⟨⟨x, .rfl⟩⟩]
+    rw [iSup_subtype', @iSup_const _ _ _ _ _ ⟨⟨x, .rfl⟩⟩]
     simp

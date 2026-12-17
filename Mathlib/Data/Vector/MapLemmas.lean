@@ -5,8 +5,10 @@ Authors: Alex Keizer
 -/
 module
 
-public import Mathlib.Data.Vector.Basic
 public import Mathlib.Data.Vector.Snoc
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Normalization lemmas for `map` and `mapAccumr` on vectors

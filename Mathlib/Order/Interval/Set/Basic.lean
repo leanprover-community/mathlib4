@@ -10,15 +10,18 @@ public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.Interval.Set.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals
 
 In any preorder, we define intervals (which on each side can be either infinite, open or closed)
 using the following naming conventions:
 
-- `i`: infinite
-- `o`: open
-- `c`: closed
+* `i`: infinite
+* `o`: open
+* `c`: closed
 
 Each interval has the name `I` + letter for left side + letter for right side.
 For instance, `Ioc a b` denotes the interval `(a, b]`.
@@ -29,7 +32,7 @@ This file contains basic facts on inclusion of and set operations on intervals
 statements requiring `LinearOrder` are in `Mathlib/Order/Interval/Set/LinearOrder.lean`).
 
 A conscious decision was made not to list all possible inclusion relations.
-Monotonicity results and "self" results *are* included.
+Monotonicity results and "self" results _are_ included.
 Most use cases can suffice with a transitive combination of those, for example:
 ```
 theorem Ico_subset_Ici (h : a₂ ≤ a₁) : Ico a₁ b₁ ⊆ Ici a₂ :=
@@ -143,7 +146,6 @@ theorem nonempty_Icc : (Icc a b).Nonempty ↔ a ≤ b :=
 theorem nonempty_Ico : (Ico a b).Nonempty ↔ a < b :=
   ⟨fun ⟨_, hx⟩ => hx.1.trans_lt hx.2, fun h => ⟨a, left_mem_Ico.2 h⟩⟩
 
-
 @[simp, to_dual self]
 theorem nonempty_Ioo [DenselyOrdered α] : (Ioo a b).Nonempty ↔ a < b :=
   ⟨fun ⟨_, ha, hb⟩ => ha.trans hb, exists_between⟩
@@ -182,13 +184,13 @@ instance isEmpty_Iio_one [One α] [IsBotOneClass α] : IsEmpty (Set.Iio (1 : α)
 instance [NoMinOrder α] : NoMinOrder (Iio a) :=
   ⟨fun a =>
     let ⟨b, hb⟩ := exists_lt (a : α)
-    ⟨⟨b, lt_trans hb a.2⟩, hb⟩⟩
+    ⟨⟨b, lt_trans hb a.property⟩, hb⟩⟩
 
 @[to_dual]
 instance [NoMinOrder α] : NoMinOrder (Iic a) :=
   ⟨fun a =>
     let ⟨b, hb⟩ := exists_lt (a : α)
-    ⟨⟨b, hb.le.trans a.2⟩, hb⟩⟩
+    ⟨⟨b, hb.le.trans a.property⟩, hb⟩⟩
 
 @[simp, to_dual self]
 theorem Icc_eq_empty (h : ¬a ≤ b) : Icc a b = ∅ :=
@@ -395,7 +397,7 @@ theorem Iio_eq_empty_iff : Iio a = ∅ ↔ IsMin a := by
 @[to_dual (attr := simp)] alias ⟨_, _root_.IsMin.Iio_eq⟩ := Iio_eq_empty_iff
 
 @[to_dual (attr := simp)]
-lemma Iio_nonempty : (Iio a).Nonempty ↔ ¬ IsMin a := by simp [nonempty_iff_ne_empty]
+lemma Iio_nonempty : (Iio a).Nonempty ↔ ¬ IsMin a := by simp [← ne_empty_iff_nonempty]
 
 @[to_dual]
 theorem Iic_inter_Ioc_of_le (h : a ≤ c) : Iic a ∩ Ioc b c = Ioc b a :=
@@ -442,6 +444,18 @@ section matched_intervals
 
 end matched_intervals
 
+@[to_dual] protected theorem _root_.IsUpperSet.Ici (a : α) : IsUpperSet (Ici a) :=
+  fun _ _ => ge_trans
+
+@[to_dual] protected theorem _root_.IsUpperSet.Ioi (a : α) : IsUpperSet (Ioi a) :=
+  fun _ _ => flip lt_of_lt_of_le
+
+@[to_dual (attr := deprecated (since := "2026-10-16"))]
+alias _root_.isUpperSet_Ici := IsUpperSet.Ici
+
+@[to_dual (attr := deprecated (since := "2026-10-16"))]
+alias _root_.isUpperSet_Ioi := IsUpperSet.Ioi
+
 @[to_additive (attr := simp)]
 lemma Ici_one_eq_univ [One α] [IsBotOneClass α] : Ici (1 : α) = univ := by ext; simp
 
@@ -457,7 +471,7 @@ theorem Icc_self (a : α) : Icc a a = {a} :=
 
 instance instIccUnique : Unique (Icc a a) where
   default := ⟨a, by simp⟩
-  uniq y := Subtype.ext <| by simpa using y.2
+  uniq y := Subtype.ext <| by simpa using y.property
 
 @[simp, to_dual none]
 theorem Icc_eq_singleton_iff : Icc a b = {c} ↔ a = c ∧ b = c := by
@@ -552,16 +566,25 @@ theorem Ioc_union_left (hab : a ≤ b) : Ioc a b ∪ {a} = Icc a b := by
     union_eq_self_of_subset_right (singleton_subset_iff.2 <| left_mem_Icc.2 hab)]
 
 @[to_dual (attr := simp)]
-theorem Ico_insert_right (h : a ≤ b) : insert b (Ico a b) = Icc a b := by
+theorem insert_right_Ico (h : a ≤ b) : insert b (Ico a b) = Icc a b := by
   rw [insert_eq, union_comm, Ico_union_right h]
 
-@[to_dual (attr := simp)]
-theorem Ioo_insert_left (h : a < b) : insert a (Ioo a b) = Ico a b := by
-  rw [insert_eq, union_comm, Ioo_union_left h]
+@[to_dual (attr := deprecated (since := "2026-11-03"))]
+alias Ico_insert_right := insert_right_Ico
 
 @[to_dual (attr := simp)]
-theorem Iio_insert : insert a (Iio a) = Iic a :=
+theorem insert_left_Ioo (h : a < b) : insert a (Ioo a b) = Ico a b := by
+  rw [insert_eq, union_comm, Ioo_union_left h]
+
+@[to_dual (attr := deprecated (since := "2026-11-03"))]
+alias Ioo_insert_left := insert_left_Ioo
+
+@[to_dual (attr := simp)]
+theorem insert_Iio : insert a (Iio a) = Iic a :=
   ext fun _ => le_iff_eq_or_lt.symm
+
+@[to_dual (attr := deprecated (since := "2026-11-03"))]
+alias Iio_insert := insert_Iio
 
 @[to_dual]
 theorem mem_Iic_Iio_of_subset_of_subset {s : Set α} (ho : Iio a ⊆ s) (hc : s ⊆ Iic a) :
@@ -686,7 +709,7 @@ theorem Icc_inter_Icc : Icc a₁ b₁ ∩ Icc a₂ b₂ = Icc (a₁ ⊔ a₂) (b
 
 end Lattice
 
-/-! ### Closed intervals in `α × β` -/
+/-! ## Closed intervals in `α × β` -/
 
 section Prod
 
@@ -710,7 +733,7 @@ theorem Icc_prod_eq (a b : α × β) : Icc a b = Icc a.1 b.1 ×ˢ Icc a.2 b.2 :=
 
 end Prod
 
-/-! ### Lemmas about intervals in dense orders -/
+/-! ## Lemmas about intervals in dense orders -/
 
 section Dense
 
@@ -736,15 +759,24 @@ instance : NoMinOrder (Ioi x) :=
 
 end Dense
 
-/-! ### Intervals in `Prop` -/
+/-! ## Intervals in `Prop` -/
 
-@[simp] lemma Iic_False : Iic False = {False} := by aesop
-@[simp] lemma Iic_True : Iic True = univ := by aesop
-@[simp] lemma Ici_False : Ici False = univ := by aesop
-@[simp] lemma Ici_True : Ici True = {True} := by aesop
-lemma Iio_False : Iio False = ∅ := by aesop
-@[simp] lemma Iio_True : Iio True = {False} := by aesop (add simp [Ioi, lt_iff_le_not_ge])
-@[simp] lemma Ioi_False : Ioi False = {True} := by aesop (add simp [Ioi, lt_iff_le_not_ge])
-lemma Ioi_True : Ioi True = ∅ := by aesop
+@[simp] lemma Iic_false : Iic False = {False} := by aesop
+@[simp] lemma Iic_true : Iic True = univ := by aesop
+@[simp] lemma Ici_false : Ici False = univ := by aesop
+@[simp] lemma Ici_true : Ici True = {True} := by aesop
+lemma Iio_false : Iio False = ∅ := by simp
+@[simp] lemma Iio_true : Iio True = {False} := by aesop (add simp [Ioi, lt_iff_le_not_ge])
+@[simp] lemma Ioi_false : Ioi False = {True} := by aesop (add simp [Ioi, lt_iff_le_not_ge])
+lemma Ioi_true : Ioi True = ∅ := by simp
+
+@[deprecated (since := "2026-10-27")] alias Iic_False := Iic_false
+@[deprecated (since := "2026-10-27")] alias Iic_True := Iic_true
+@[deprecated (since := "2026-10-27")] alias Ici_False := Ici_false
+@[deprecated (since := "2026-10-27")] alias Ici_True := Ici_true
+@[deprecated (since := "2026-10-27")] alias Iio_False := Iio_false
+@[deprecated (since := "2026-10-27")] alias Iio_True := Iio_true
+@[deprecated (since := "2026-10-27")] alias Ioi_False := Ioi_false
+@[deprecated (since := "2026-10-27")] alias Ioi_True := Ioi_true
 
 end Set

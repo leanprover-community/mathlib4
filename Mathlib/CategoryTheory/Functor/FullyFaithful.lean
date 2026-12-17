@@ -6,7 +6,9 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.NatIso
-public import Mathlib.Logic.Equiv.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Full and faithful functors
@@ -17,6 +19,7 @@ contains the data of the inverse map `(F.obj X ⟶ F.obj Y) ⟶ (X ⟶ Y)` of th
 map induced on morphisms by a functor `F`.
 
 ## Main definitions and results
+
 * Use `F.map_injective` to retrieve the fact that `F.map` is injective when `[Faithful F]`.
 * Similarly, `F.map_surjective` states that `F.map` is surjective when `[Full F]`.
 * Use `F.preimage` to obtain preimages of morphisms when `[Full F]`.
@@ -25,11 +28,9 @@ map induced on morphisms by a functor `F`.
 
 See `CategoryTheory.Equivalence.of_fullyFaithful_ess_surj` for the fact that a functor is an
 equivalence if and only if it is fully faithful and essentially surjective.
-
 -/
 
 @[expose] public section
-
 
 -- declare the `v`'s first; see `CategoryTheory.Category` for an explanation
 universe v₁ v₂ v₃ u₁ u₂ u₃
@@ -60,7 +61,7 @@ variable {X Y : C}
 
 @[grind inj, to_dual self]
 theorem map_injective (F : C ⥤ D) [Faithful F] :
-    Function.Injective <| (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
+    Function.Injective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
   Faithful.map_injective
 
 lemma map_injective_iff (F : C ⥤ D) [Faithful F] {X Y : C} (f g : X ⟶ Y) :
@@ -68,9 +69,10 @@ lemma map_injective_iff (F : C ⥤ D) [Faithful F] {X Y : C} (f g : X ⟶ Y) :
   ⟨fun h => F.map_injective h, fun h => by rw [h]⟩
 
 theorem mapIso_injective (F : C ⥤ D) [Faithful F] :
-    Function.Injective <| (F.mapIso : (X ≅ Y) → (F.obj X ≅ F.obj Y)) := fun _ _ h =>
-  Iso.ext (map_injective F (congr_arg Iso.hom h :))
+    Function.Injective (F.mapIso : (X ≅ Y) → (F.obj X ≅ F.obj Y)) := fun _ _ h =>
+  Iso.ext (map_injective F congr($(h).hom))
 
+@[to_dual self]
 theorem map_surjective (F : C ⥤ D) [Full F] :
     Function.Surjective (F.map : (X ⟶ Y) → (F.obj X ⟶ F.obj Y)) :=
   Full.map_surjective
@@ -136,6 +138,7 @@ structure FullyFaithful where
 namespace FullyFaithful
 
 attribute [to_dual self] preimage map_preimage preimage_map
+attribute [to_dual self (reorder := preimage (X Y), map_preimage (X Y), preimage_map (X Y))] mk
 attribute [simp] map_preimage preimage_map
 
 variable (F) in
@@ -253,7 +256,6 @@ end FullyFaithful
 
 end Functor
 
-
 section
 
 variable (F : C ⥤ D) [F.Full] [F.Faithful] {X Y : C}
@@ -263,7 +265,6 @@ then the original morphisms is also an isomorphism.
 -/
 theorem isIso_of_fully_faithful (f : X ⟶ Y) [IsIso (F.map f)] : IsIso f :=
   ⟨⟨F.preimage (inv (F.map f)), ⟨F.map_injective (by simp), F.map_injective (by simp)⟩⟩⟩
-
 
 end
 
@@ -336,7 +337,7 @@ protected def Faithful.div (F : C ⥤ E) (G : D ⥤ E) [G.Faithful] (obj : C →
 -- but importing `CategoryTheory.EqToHom` causes an import loop:
 -- CategoryTheory.EqToHom → CategoryTheory.Opposites →
 -- CategoryTheory.Equivalence → CategoryTheory.FullyFaithful
-theorem Faithful.div_comp (F : C ⥤ E) [F.Faithful] (G : D ⥤ E) [G.Faithful] (obj : C → D)
+theorem Faithful.div_comp (F : C ⥤ E) (G : D ⥤ E) [G.Faithful] (obj : C → D)
     (h_obj : ∀ X, G.obj (obj X) = F.obj X) (map : ∀ {X Y}, (X ⟶ Y) → (obj X ⟶ obj Y))
     (h_map : ∀ {X Y} {f : X ⟶ Y}, G.map (map f) ≍ F.map f) :
     Faithful.div F G obj @h_obj @map @h_map ⋙ G = F := by

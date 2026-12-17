@@ -6,7 +6,9 @@ Authors: Christian Merten
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Sheaf of continuous maps associated to topological space
@@ -17,13 +19,13 @@ When `T` is discrete, this is the constant sheaf associated to `T` (TODO).
 
 ## Main declarations
 
-- `AlgebraicGeometry.continuousMapPresheaf`: The sheaf `U ↦ C(U, T)` for a topological space `T`.
-- `AlgebraicGeometry.continuousMapPresheafAb`: For a topological abelian group `A`, this is
+* `AlgebraicGeometry.continuousMapPresheaf`: The sheaf `U ↦ C(U, T)` for a topological space `T`.
+* `AlgebraicGeometry.continuousMapPresheafAb`: For a topological abelian group `A`, this is
   `continuousMapPresheaf A` viewed as a sheaf of abelian groups.
 
-## TODOs
+## TODO
 
-- Show that `continuousMapPresheaf` is a sheaf for the fpqc topology (@chrisflav).
+* Show that `continuousMapPresheaf` is a sheaf for the fpqc topology (@chrisflav).
 -/
 
 @[expose] public section
@@ -51,9 +53,9 @@ def continuousMapPresheafIsoUlift :
     continuousMapPresheaf T ≅
       Scheme.forgetToTop.op ⋙ TopCat.uliftFunctor.op ⋙ yoneda.obj ↧(ULift T) :=
   NatIso.ofComponents fun U ↦ equivEquivIso <|
-    (ContinuousMap.uliftEquiv U.1 T).symm.trans
+    (ContinuousMap.uliftEquiv U.unop T).symm.trans
     (TopCat.Hom.equivContinuousMap
-      (TopCat.uliftFunctor.obj <| Scheme.forgetToTop.obj U.1)
+      (TopCat.uliftFunctor.obj <| Scheme.forgetToTop.obj U.unop)
       (TopCat.uliftFunctor.obj ↧T)).symm
 
 lemma isSheaf_zariskiTopology_continuousMapPresheaf :
@@ -78,8 +80,8 @@ lemma isSheaf_fpqcTopology_continuousMapPresheaf :
     refine ⟨?_, ?_, ?_⟩
     · refine Topology.IsQuotientMap.lift this x fun a b hfab ↦ ?_
       obtain ⟨c, rfl, rfl⟩ := Scheme.Pullback.exists_preimage_pullback a b hfab
-      exact congr($(h (pullback.fst (Spec.map f) (Spec.map f))
-        (pullback.snd _ _) pullback.condition).1 c)
+      congrm $(h (pullback.fst (Spec.map f) (Spec.map f))
+       (pullback.snd _ _) pullback.condition).toFun c
     · apply Topology.IsQuotientMap.lift_comp
     · intro y hy
       rwa [← ContinuousMap.cancel_right (Spec.map f).surjective, Topology.IsQuotientMap.lift_comp]

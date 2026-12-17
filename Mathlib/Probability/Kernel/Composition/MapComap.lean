@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Map of a kernel by a measurable function
 
@@ -16,6 +19,7 @@ particular cases.
 ## Main definitions
 
 Kernels built from other kernels:
+
 * `map (κ : Kernel α β) (f : β → γ) : Kernel α γ`
   `∫⁻ c, g c ∂(map κ f a) = ∫⁻ b, g (f b) ∂(κ a)`
 * `comap (κ : Kernel α β) (f : γ → α) (hf : Measurable f) : Kernel γ β`
@@ -25,11 +29,9 @@ Kernels built from other kernels:
 
 * `lintegral_map`, `lintegral_comap`: Lebesgue integral of a function against the map or comap of
   a kernel.
-
 -/
 
 @[expose] public section
-
 
 open MeasureTheory
 
@@ -44,7 +46,6 @@ variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β
 section MapComap
 
 /-! ### map, comap -/
-
 
 variable {γ δ : Type*} {mγ : MeasurableSpace γ} {mδ : MeasurableSpace δ} {f : β → γ} {g : γ → α}
 
@@ -274,12 +275,12 @@ lemma prodMkRight_add (κ η : Kernel α β) :
 lemma sum_prodMkLeft {ι : Type*} [Countable ι] {κ : ι → Kernel α β} :
     Kernel.sum (fun i ↦ Kernel.prodMkLeft γ (κ i)) = Kernel.prodMkLeft γ (Kernel.sum κ) := by
   ext
-  simp_rw [sum_apply, prodMkLeft_apply, sum_apply]
+  simp_rw [Kernel.sum_apply, prodMkLeft_apply, Kernel.sum_apply]
 
 lemma sum_prodMkRight {ι : Type*} [Countable ι] {κ : ι → Kernel α β} :
     Kernel.sum (fun i ↦ Kernel.prodMkRight γ (κ i)) = Kernel.prodMkRight γ (Kernel.sum κ) := by
   ext
-  simp_rw [sum_apply, prodMkRight_apply, sum_apply]
+  simp_rw [Kernel.sum_apply, prodMkRight_apply, Kernel.sum_apply]
 
 theorem lintegral_prodMkLeft (κ : Kernel α β) (ca : γ × α) (g : β → ℝ≥0∞) :
     ∫⁻ b, g b ∂prodMkLeft γ κ ca = ∫⁻ b, g b ∂κ ca.snd := rfl
@@ -588,7 +589,6 @@ lemma comap_sectL (κ : Kernel (α × β) γ) (b : β) {f : δ → α} (hf : Mea
   ext d s
   rw [comap_apply, sectL_apply, comap_apply]
 
-@[simp]
 lemma sectL_prodMkLeft (α : Type*) [MeasurableSpace α] (κ : Kernel β γ) (a : α) {b : β} :
     sectL (prodMkLeft α κ) b a = κ b := rfl
 
@@ -636,7 +636,6 @@ lemma comap_sectR (κ : Kernel (α × β) γ) (a : α) {f : δ → β} (hf : Mea
 lemma sectR_prodMkLeft (α : Type*) [MeasurableSpace α] (κ : Kernel β γ) (a : α) :
     sectR (prodMkLeft α κ) a = κ := rfl
 
-@[simp]
 lemma sectR_prodMkRight (β : Type*) [MeasurableSpace β] (κ : Kernel α γ) (b : β) {a : α} :
     sectR (prodMkRight β κ) a b = κ a := rfl
 

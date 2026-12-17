@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on bases
 
@@ -279,7 +282,7 @@ protected def empty [Subsingleton M] [IsEmpty ι] : Basis ι R M :=
 
 instance emptyUnique [Subsingleton M] [IsEmpty ι] : Unique (Basis ι R M) where
   default := Basis.empty M
-  uniq := fun _ => congr_arg ofRepr <| Subsingleton.elim _ _
+  uniq := fun _ => congr(ofRepr $(Subsingleton.elim ..))
 
 end Empty
 
@@ -311,8 +314,8 @@ theorem basis_singleton_iff {R M : Type*} [Ring R] [IsDomain R] [AddCommGroup M]
         right_inv := fun y => ?_
         map_add' := fun y z => ?_
         map_smul' := fun c y => ?_ }⟩
-    · simp [Finsupp.add_apply, add_smul]
-    · simp only [Finsupp.coe_smul, Pi.smul_apply, RingHom.id_apply]
+    · simp [add_smul]
+    · simp only [smul_apply, RingHom.id_apply]
       rw [← smul_assoc]
     · refine smul_left_injective _ nz ?_
       simp only [Finsupp.single_eq_same]

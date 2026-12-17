@@ -5,8 +5,11 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Data.Rat.Init
+public import Mathlib.Logic.Encodable.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # The rationals are `Encodable`.
 
@@ -16,7 +19,6 @@ This is kept separate from `Data.Rat.Defs` in order to minimize imports.
 -/
 
 public section
-
 
 namespace Rat
 

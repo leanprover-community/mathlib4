@@ -6,14 +6,17 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Data.ZMod.Basic
-public import Mathlib.Tactic.NormNum
+
+import Mathlib.Tactic.NormNum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Some facts about finite rings
 -/
 
 public section
-
 
 open Finset ZMod
 
@@ -48,7 +51,7 @@ lemma Finset.univ_of_card_le_three (h : Fintype.card R ≤ 3) :
       simp only [map_ofNat, map_zero] at H
       replace H : ((2 : ℕ) : ZMod 3) = 0 := H
       rw [natCast_eq_zero_iff] at H
-      norm_num at H
+      simp at H
     · simp
 
 end Ring

@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cⁿ monoid actions
 
@@ -21,7 +24,7 @@ structure on `Γ`, so it applies for example to actions of discrete groups by C�
 properly discontinuous actions used to construct quotient manifolds.
 
 TODO: For actions of Lie groups the two classes are close: a continuous action of a Lie group `G` on
-a finite-dimensional manifold `M` is `C^n` provided it is `C^n` in the second variable.)
+a finite-dimensional manifold `M` is `C^n` provided it is `C^n` in the second variable.
 
 We also provide `ContMDiffSMul` instances for scalar multiplication in normed spaces and for
 the action of the monoid `E →L[𝕜] E` of continuous linear maps on any normed space `E`.
@@ -30,6 +33,7 @@ For a group `G` acting smoothly on `M`, we define `Diffeomorph.smul`, scalar mul
 fixed `g : G` as a diffeomorphism of `M` (in analogy to `Homeomorph.smul`).
 
 See also:
+
 * `ContMDiffMul I n G` for continuous differentiability of multiplication `G × G → G` in a single
   type `G`,
 * `ContinuousSMul G M` for continuity of an action `G × M → M`,
