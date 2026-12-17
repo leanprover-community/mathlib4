@@ -91,13 +91,13 @@ The shifting removes the initial term `X` from the resolution of `X`, so that th
 is `C(G,X)`. -/
 @[simps obj map_f, implicit_reducible]
 def resolution'Functor : TopRep k G ⥤ CochainComplex (TopRep k G) ℕ where
-  obj           := resolution'
-  map {X Y} f   := {
-    f n   := resolutionMap f (n + 1)
+  obj := resolution'
+  map {X Y} f := {
+    f n := resolutionMap f (n + 1)
     comm' := by simp +contextual [resolution'd_eq, resolutionMap_comp_d]
   }
-  map_id _      := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_id _
-  map_comp _ _  := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_comp _ _ _
+  map_id _ := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_id _
+  map_comp _ _ := HomologicalComplex.hom_ext _ _ <| fun _ ↦ resolutionMap_comp _ _ _
 
 /-- The complex of homogeneous cochains `homogeneousCochains X` as a functor
 `TopRep k G ⥤ CochainComplex (TopModuleCat k) ℕ`. -/
@@ -115,13 +115,12 @@ scoped notation "Hₜ" => continuousCohomology
 `n`-th continuous cohomology `Hⁿ(G, X)`. -/
 scoped notation "HₜFunct" => continuousCohomologyFunctor
 
-lemma continuousCohomologyFunctor_obj (n : ℕ) : (HₜFunct k G n).obj = Hₜ n := rfl
+lemma _root_.continuousCohomologyFunctor_obj (n : ℕ) : (HₜFunct k G n).obj = Hₜ n := rfl
 
 variable {k G}
 variable (X) in
 /-- Restriction along `φ : H →ₜ* G` on the standard resolution of `X`, given in degree `i`
 by precomposing with `φ` in each of the `i` group variables (the identity in degree zero). -/
-@[implicit_reducible]
 def _root_.TopRep.resolutionXRes (φ : H →ₜ* G) :
     (i : ℕ) → (res (φ : H →* G) (resolutionX X i)) ⟶ (resolutionX (res (φ : H →* G) X) i)
   | 0 => 𝟙 _
@@ -180,8 +179,8 @@ lemma _root_.TopRep.resolutionXRes_naturality (φ : H →ₜ* G) (f : X ⟶ X') 
 /-- The cochain map from the restriction along `φ : H →ₜ* G` of the shifted standard resolution
 of `X` to that of `res φ X`, with degree-`n` component `resolutionXRes X φ (n + 1)`. -/
 abbrev resolution'Res (φ : H →ₜ* G) :
-    ((resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)).obj (resolution' X)
-    ⟶ resolution' (res (φ : H →* G) X) where
+    ((resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)).obj (resolution' X) ⟶
+      resolution' (res (φ : H →* G) X) where
   f n := resolutionXRes X φ (n + 1)
   comm' := by
     intro _ _ rfl
@@ -190,8 +189,8 @@ abbrev resolution'Res (φ : H →ₜ* G) :
 
 /-- The map of cochain complexes `resolution'Res φ` as a natural transformation. -/
 def resolution'ResNatTrans (φ : H →ₜ* G) :
-    resolution'Functor k G ⋙ (resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ)
-    ⟶ (resFunctor (φ : H →* G)) ⋙ resolution'Functor k H where
+    resolution'Functor k G ⋙ (resFunctor (φ : H →* G)).mapHomologicalComplex (.up ℕ) ⟶
+      (resFunctor (φ : H →* G)) ⋙ resolution'Functor k H where
   app X := resolution'Res φ
   naturality X Y f := hom_ext _ _ fun i ↦ by
     rw [Functor.comp_map, comp_f, mapHomologicalComplex_map_f, resolution'Functor_map_f,
@@ -250,7 +249,9 @@ lemma homogeneousCochainsResNatTrans_comp_app (φ : H →ₜ* G) (ψ : K →ₜ*
 
 variable (k) in
 /-- The restriction natural transformation `Hⁿ(G, -) ⟶ resFunctor φ ⋙ Hⁿ(H, -)` on continuous
-cohomology induced by a continuous group homomorphism `φ : H →ₜ* G`. -/
+cohomology induced by a continuous group homomorphism `φ : H →ₜ* G`.
+This is defined as a reducible def because lots of layers of `abbrev`s slow the kernel check down.
+-/
 @[reducible] noncomputable def resNatTrans (φ : H →ₜ* G) (n : ℕ) :
     HₜFunct k G n ⟶ resFunctor (φ : H →* G) ⋙ HₜFunct k H n :=
   whiskerRight (homogeneousCochainsResNatTrans k φ) (homologyFunctor _ _ n)
@@ -293,7 +294,6 @@ lemma cochainsResMap_f_hom (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) 
 lemma cochainsResMap_id (X : TopRep k G) : cochainsResMap (.id G) (𝟙 X) = 𝟙 _ := by
   simp [cochainsResMap, homogeneousCochainsFunctor_obj, map_id _ X]
 
-attribute [local implicit_reducible] ContinuousMonoidHom.comp in
 @[reassoc]
 lemma cochainsResMap_comp (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (f : res (φ : H →* G) X ⟶ Y) (g : res (ψ : K →* H) Y ⟶ Z) :
@@ -320,7 +320,7 @@ lemma resMap_eq_comp (φ : H →ₜ* G) (f : res (φ : H →* G) X ⟶ Y) (n : �
     resMap φ f n = (resNatTrans k φ n).app X ≫ (HₜFunct k H n).map f := by
   simp [resMap_eq, ← homologyMap_comp, cochainsResMap]
 
-lemma resNatTrans_app_eq_resMap (φ : H →ₜ* G) (n : ℕ) :
+lemma resNatTrans_app_eq_resMap (X) (φ : H →ₜ* G) (n : ℕ) :
     (resNatTrans k φ n).app X = resMap φ (𝟙 _) n := by
   simp [resMap_eq_comp]
 
