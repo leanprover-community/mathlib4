@@ -31,12 +31,10 @@ composing with the map induced by the inclusion `π^N → π`.
 @[expose] public section
 
 universe u₁ u₂ u₃
-open CategoryTheory
-  TopRep
-  ContRepresentation
 
-variable {R : Type u₁} [Ring R]
-variable {G H : Type u₂} [Group G] [Group H]
+open CategoryTheory TopRep ContRepresentation
+
+variable {R : Type u₁} [Ring R] {G H : Type u₂} [Group G] [Group H]
 
 namespace ContRepresentation
 
@@ -51,44 +49,38 @@ For `ρ : ContRepresentation R G V` and a subgroup `N` of `G`,
 -/
 def relInvariants : Submodule R V where
   carrier := {v : V | ∀ n ∈ N, ρ n v = v}
-  add_mem' h₁ h₂ _ h  := by rw [map_add, h₁, h₂] <;> exact h
-  zero_mem' _ _       := map_zero _
-  smul_mem' _ _ h _ _ := by rwa [map_smul, h]
+  add_mem' := by simp +contextual
+  zero_mem' := by simp
+  smul_mem' := by simp +contextual
+
+@[simp] lemma mem_relInvariants {v : V} : v ∈ ρ.relInvariants N ↔ ∀ n ∈ N, ρ n v = v := Iff.rfl
 
 variable [hN : N.Normal]
+
 lemma rho_mem_relInvariants {v : V} (hv : v ∈ ρ.relInvariants N) (g : G) :
-    ρ g v ∈ ρ.relInvariants N := by
-  intro n hn
+    ρ g v ∈ ρ.relInvariants N := fun n hn ↦ by
   rw [← mul_apply_eq_comp, ← map_mul, show n * g = g * (g⁻¹ * n * g) by simp [mul_assoc],
     map_mul, mul_apply_eq_comp, hv _ (hN.conj_mem' n hn g)]
 
 /-- For a normal subgroup `N` of `G`, `ρ.relInvariantsRho N` is the representation of `G` on
 the `N`-invariants `ρ.relInvariants N` induced by `ρ`. -/
-@[simps] def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) := ⟨{
-  toFun g       := (ρ g).restrict (fun _ hv ↦ ρ.rho_mem_relInvariants N hv g)
-  map_one'      := by ext; simp
-  map_mul' _ _  := by ext; simp
-}⟩
+def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
+  toMonoidHom.toFun g := (ρ g).restrict (fun _ hv ↦ ρ.rho_mem_relInvariants N hv g)
+  toMonoidHom.map_one' := by ext; simp
+  toMonoidHom.map_mul' _ _ := by ext; simp
+
+@[simp] lemma relInvariantsRho_coe_apply (g : G) (v : ρ.relInvariants N) :
+  (ρ.relInvariantsRho N g : ρ.relInvariants N → ρ.relInvariants N) v = ρ g v := rfl
 
 /-- A continuous intertwining map `f : ρ →ⁱL ρ'` restricts to a continuous intertwining map
 `ρ.relInvariantsRho N →ⁱL ρ'.relInvariantsRho N` on `N`-invariants. -/
 def relInvariantsIntertwining (f : ρ →ⁱL ρ') :
     ρ.relInvariantsRho N →ⁱL ρ'.relInvariantsRho N where
-  toContinuousLinearMap := f.toContinuousLinearMap.restrict (by
-    intro v hv n hn
-    have := (f.isIntertwining n v).symm
-    rwa [hv n hn] at this)
-  isIntertwining' g := by
-    ext v
-    simp only [ContinuousLinearMap.coe_comp, Function.comp_apply,
-      ContinuousLinearMap.coe_restrict_apply]
-    exact f.isIntertwining g v
+  toContinuousLinearMap := f.toContinuousLinearMap.restrict (fun v ↦ by
+    simp +contextual [← f.isIntertwining _ v])
+  isIntertwining' _ := by ext; simp [f.isIntertwining]
 
-lemma le_relInvariantsRho_ker : N ≤ (ρ.relInvariantsRho N).toMonoidHom.ker := by
-  intro n hn
-  rw [MonoidHom.mem_ker]
-  ext ⟨_,hv⟩
-  apply hv _ hn
+lemma le_relInvariantsRho_ker : N ≤ (ρ.relInvariantsRho N).toMonoidHom.ker := fun n hn ↦ by aesop
 
 /-- The representation of `G ⧸ N` on the `N`-invariants `ρ.relInvariants N`, obtained by
 factoring `ρ.relInvariantsRho N` through the quotient map `G → G ⧸ N`. -/
@@ -100,9 +92,8 @@ def relInvariantsInfl : ContRepresentation R (G ⧸ N) (ρ.relInvariants N) :=
 def relInvariantsIntertwining' (f : ρ →ⁱL ρ') :
     ρ.relInvariantsInfl N →ⁱL ρ'.relInvariantsInfl N where
   toContinuousLinearMap := (relInvariantsIntertwining ρ ρ' N f).toContinuousLinearMap
-  isIntertwining' g := by
-    obtain ⟨g',rfl⟩ := g.exists_rep
-    apply (relInvariantsIntertwining ρ ρ' N f).isIntertwining'
+  isIntertwining' g := QuotientGroup.induction_on g
+    fun _ ↦ (relInvariantsIntertwining ρ ρ' N f).isIntertwining' ..
 
 end ContRepresentation
 
@@ -112,32 +103,28 @@ namespace TopRep
 
 /-- The functor `TopRep R G ⥤ TopRep R (G ⧸ N)` sending a topological representation of `G` to
 the induced representation of `G ⧸ N` on its `N`-invariants. -/
-abbrev relInvariantsFunctor : TopRep R G ⥤ TopRep R (G ⧸ N) where
-  obj rep       := TopRep.of (rep.ρ.relInvariantsInfl N)
-  map f         := TopRep.ofHom (relInvariantsIntertwining' _ _ N f.hom)
+@[implicit_reducible, simps]
+def relInvariantsFunctor : TopRep R G ⥤ TopRep R (G ⧸ N) where
+  obj A := TopRep.of (A.ρ.relInvariantsInfl N)
+  map f := TopRep.ofHom (relInvariantsIntertwining' _ _ N f.hom)
+
+variable {R} in
+abbrev relInvariants (A : TopRep R G) : TopRep R (G ⧸ N) := (relInvariantsFunctor R N).obj A
 
 variable {R} in
 /-- The inclusion into `π` of the `N`-invariants of `π`, regarded as a `G`-representation by
 restriction along the quotient map `G → G ⧸ N`. This is the component at `π` of `inflι`. -/
-def inflιapp (π : TopRep R G) :
-    (res (QuotientGroup.mk' N)) ((relInvariantsFunctor R N).obj π) ⟶ π :=
-  TopRep.ofHom {
-    toFun := Subtype.val
-    map_add' _ _ := rfl
-    map_smul' _ _ := rfl
-    isIntertwining' _ := rfl
-  }
+def inflιapp (π : TopRep R G) : res (QuotientGroup.mk' N) (π.relInvariants N) ⟶ π :=
+  TopRep.ofHom {__ := Submodule.subtypeL _, isIntertwining' _ := rfl}
 
 variable {R N} in
-@[simp] lemma inflιapp_apply {π : TopRep R G}
-    (v : (res (QuotientGroup.mk' N)) ((relInvariantsFunctor R N).obj π))
-    : (inflιapp N π).hom v = ↑v := rfl
+@[simp] lemma inflιapp_apply {π : TopRep R G} (v : π.relInvariants N) :
+    (inflιapp N π).hom v = v.val := rfl
 
 /-- The natural transformation whose component at a topological representation `π` of `G` is the
 inclusion of the `N`-invariants of `π`, regarded as a `G`-representation by restriction along the
 quotient map `G → G ⧸ N`. -/
-abbrev inflι :
-    (relInvariantsFunctor R N ⋙ resFunctor (QuotientGroup.mk' N)) ⟶ 𝟭 (TopRep R G) where
+def inflι : (relInvariantsFunctor R N ⋙ resFunctor (QuotientGroup.mk' N)) ⟶ 𝟭 (TopRep R G) where
   app := inflιapp N
   naturality _ _ _ := rfl
 
@@ -151,8 +138,8 @@ namespace ContinuousCohomology
 /-- The inflation map from the `n`-th continuous cohomology of the `G ⧸ N`-representation on the
 `N`-invariants of `π` to the `n`-th continuous cohomology of `π`. -/
 def inflApp (n : ℕ) (π : TopRep R G) : Hₜ n ((relInvariantsFunctor R N).obj π) ⟶ Hₜ n π :=
-  (resNatTrans R (QuotientTopGroup.mk N) n).app ((relInvariantsFunctor R N).obj π)
-  ≫ (HₜFunct R G n).map ((inflι R N).app π)
+  (resNatTrans R (QuotientTopGroup.mk N) n).app ((relInvariantsFunctor R N).obj π) ≫
+    (HₜFunct R G n).map ((inflι R N).app π)
 
 /-- Abstract form of `inflApp_naturality`: given `α : K ⟶ L ⋙ H` and `ι : Φ ⋙ L ⟶ 𝟭 A`, the
 maps `α.app (Φ.obj π) ≫ H.map (ι.app π)` are natural in `π`. Stating this for opaque functors
@@ -178,9 +165,9 @@ lemma inflApp_naturality (n : ℕ) {π₁ π₂ : TopRep R G} (f : π₁ ⟶ π�
 
 /-- The inflation maps `inflApp N n` as a natural transformation
 `relInvariantsFunctor N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n`. -/
-noncomputable abbrev inflNatTrans (n : ℕ) :
+noncomputable def inflNatTrans (n : ℕ) :
     relInvariantsFunctor R N ⋙ HₜFunct R (G ⧸ N) n ⟶ HₜFunct R G n where
-  app            := inflApp R N n
+  app := inflApp R N n
   naturality _ _ f := inflApp_naturality R N n f
 
 end ContinuousCohomology
