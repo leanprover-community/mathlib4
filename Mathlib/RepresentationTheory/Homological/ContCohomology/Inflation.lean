@@ -64,7 +64,7 @@ lemma rho_mem_relInvariants {v : V} (hv : v ∈ ρ.relInvariants N) (g : G) :
 
 /-- For a normal subgroup `N` of `G`, `ρ.relInvariantsRho N` is the representation of `G` on
 the `N`-invariants `ρ.relInvariants N` induced by `ρ`. -/
-def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
+@[simps] def relInvariantsRho : ContRepresentation R G (ρ.relInvariants N) where
   toMonoidHom.toFun g := (ρ g).restrict (fun _ hv ↦ ρ.rho_mem_relInvariants N hv g)
   toMonoidHom.map_one' := by ext; simp
   toMonoidHom.map_mul' _ _ := by ext; simp
@@ -84,8 +84,8 @@ lemma le_relInvariantsRho_ker : N ≤ (ρ.relInvariantsRho N).toMonoidHom.ker :=
 
 /-- The representation of `G ⧸ N` on the `N`-invariants `ρ.relInvariants N`, obtained by
 factoring `ρ.relInvariantsRho N` through the quotient map `G → G ⧸ N`. -/
-def relInvariantsInfl : ContRepresentation R (G ⧸ N) (ρ.relInvariants N) :=
-  ⟨QuotientGroup.lift N (ρ.relInvariantsRho N) (ρ.le_relInvariantsRho_ker N)⟩
+def relInvariantsInfl : ContRepresentation R (G ⧸ N) (ρ.relInvariants N) where
+  toMonoidHom := QuotientGroup.lift N (ρ.relInvariantsRho N : _ →* _) (ρ.le_relInvariantsRho_ker N)
 
 /-- The continuous intertwining map `ρ.relInvariantsInfl N →ⁱL ρ'.relInvariantsInfl N` of
 `G ⧸ N`-representations induced by a continuous intertwining map `f : ρ →ⁱL ρ'`. -/
@@ -133,6 +133,7 @@ end TopRep
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 noncomputable section
+
 namespace ContinuousCohomology
 
 /-- The inflation map from the `n`-th continuous cohomology of the `G ⧸ N`-representation on the
@@ -171,5 +172,5 @@ noncomputable def inflNatTrans (n : ℕ) :
   naturality _ _ f := inflApp_naturality R N n f
 
 end ContinuousCohomology
-end
+
 end
