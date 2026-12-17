@@ -10,6 +10,9 @@ public import Mathlib.Order.IsNormal
 public import Mathlib.Order.Shrink
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinals
 

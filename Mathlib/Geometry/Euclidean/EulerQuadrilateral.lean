@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Euler's quadrilateral theorem
 
@@ -30,7 +33,7 @@ parallelogram law in point form, together with its converse.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Euler%27s_quadrilateral_theorem
+* {url}`https://en.wikipedia.org/wiki/Euler%27s_quadrilateral_theorem`
 -/
 
 public section
