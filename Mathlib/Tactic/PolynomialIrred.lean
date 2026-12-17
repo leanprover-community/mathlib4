@@ -58,7 +58,7 @@ theorem irreducible_of_length_eq_two {f : List ℤ} (hprim : coeffGcd f = 1)
 
 /-- Proves `Irreducible (ofCoeffList l)` from the certificate `cert` (or from the first Rabin
 cert found when `cert` is `none`, up to `rabinSearchBound`). Degree 0 and 1 polynomials are
-handled separately. -/
+handled separately, without using `cert`. -/
 def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     MetaM Q(Irreducible (ofCoeffList $l)) := do
   if l.length ≤ 1 then
@@ -125,6 +125,8 @@ elab_rules : tactic
       -- `norm_num` evaluates the coefficients of a polynomial in `ℤ[X]` to integers.
       have l : List ℤ := coeffs.map (·.num)
       let h ← proveIrreducible l cert
+      if cert.isSome && l.length ≤ 2 then
+        logWarning "the certificate is unused, since polynomials of degree at most 1 need none"
       let heq ← mkFreshExprMVarQ q($f = ofCoeffList $l)
       AtomM.run .reducible (Polynomial.proveEq heq.mvarId!)
       g.assign q(Eq.mpr (congrArg Irreducible $heq) $h)

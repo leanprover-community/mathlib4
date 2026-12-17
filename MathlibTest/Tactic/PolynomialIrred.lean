@@ -53,6 +53,16 @@ example : Irreducible (X + 3 : ℤ[X]) := by
 example : Irreducible (-7 : ℤ[X]) := by
   polynomial_irred
 
+/-- warning: the certificate is unused, since polynomials of degree at most 1 need none -/
+#guard_msgs in
+example : Irreducible (X + 3 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 2)
+
+/-- warning: the certificate is unused, since polynomials of degree at most 1 need none -/
+#guard_msgs in
+example : Irreducible (5 : ℤ[X]) := by
+  polynomial_irred (cert := .rabin 4)
+
 /-! ## Errors -/
 
 /--
