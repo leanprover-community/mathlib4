@@ -11,6 +11,9 @@ public import Mathlib.Order.Directed
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Order.SetNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Upper / lower bounds
 
