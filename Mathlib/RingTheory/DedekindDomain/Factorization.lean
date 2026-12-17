@@ -369,7 +369,7 @@ theorem finprod_heightOneSpectrum_zpow_multiplicity_sub {I : FractionalIdeal R�
   · simp [h] at hI
   have hv {v : HeightOneSpectrum R} : (v.asIdeal : FractionalIdeal R⁰ K) ≠ 0 := by
     simpa using v.ne_bot
-  simp_rw +contextual [sub_eq_add_neg, zpow_add₀ hv, zpow_neg]
+  simp_rw [sub_eq_add_neg, zpow_add₀ hv, zpow_neg]
   rw [h, finprod_mul_distrib (by fun_prop) (by fun_prop), finprod_inv_distrib,
     finprod_heightOneSpectrum_zpow_multiplicity _ hI₀,
     finprod_heightOneSpectrum_zpow_multiplicity _ hJ₀, mul_comm]
@@ -379,7 +379,7 @@ open Ideal in
 `I = a⁻¹J`, then `I` is equal to the product `∏_v v^(val_v(J) - val_v(a))`. -/
 @[deprecated finprod_heightOneSpectrum_zpow_multiplicity_sub +typeChanged (since := "2026-11-12")]
 theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) {a : R}
-    {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * J) :
+    {J : Ideal R} (haJ : I = spanSingleton R⁰ ((algebraMap R K) a)⁻¹ * ↑J) :
     ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
       ((Associates.mk v.asIdeal).count (Associates.mk J).factors -
         (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {a})).factors : ℤ) = I := by
@@ -431,7 +431,6 @@ theorem finprod_heightOneSpectrum_factorization_principal {I : FractionalIdeal R
 
 variable (K)
 
-open Classical in
 /-- The exponent of `v` in the factorization of a fractional ideal, extending by multiplicativity
 the multiplicity of `v` in ideals. If `I = 0`, it is `0`. -/
 def count (I : FractionalIdeal R⁰ K) : ℤ :=
