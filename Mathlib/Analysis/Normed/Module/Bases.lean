@@ -26,7 +26,7 @@ sequential notion with modern generalized bases.
 
 ## Overview
 
-A **basis** in a normed space allows every vector to be expanded as a (potentially infinite) linear
+A *basis* in a normed space allows every vector to be expanded as a (potentially infinite) linear
 combination of basis vectors. Historically, this was defined strictly for sequences with convergence
 of partial sums (the "classical Schauder basis").
 
@@ -36,9 +36,9 @@ is defined via nets over finite subsets (unconditional convergence).
 
 This file provides a unified structure `GeneralSchauderBasis` that captures both:
 
-* **Classical Schauder Bases:** Indexed by `ℕ`, using `SummationFilter.conditional`
+* *Classical Schauder Bases:* Indexed by `ℕ`, using `SummationFilter.conditional`
   to enforce sequential convergence of partial sums.
-* **Unconditional/Extended Bases:** Indexed by an arbitrary type `β`, using
+* *Unconditional/Extended Bases:* Indexed by an arbitrary type `β`, using
   `SummationFilter.unconditional` to enforce convergence of the net of all finite subsets.
 
 ## Main Definitions
@@ -131,9 +131,9 @@ An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
 
-* An **Extended Basis** {cite "MartiJurg1969"}[Marti, Jürg T., Introduction to the theory of bases]:
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti, Jürg T., Introduction to the theory of bases]:
   Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** {cite "Singer_1970"}[Singer, Ivan., Bases in Banach spaces]: On an
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer, Ivan., Bases in Banach spaces]: On an
   arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential

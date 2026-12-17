@@ -191,7 +191,7 @@ private lemma Alon.of_mem_P_support {ι : Type*} (i : ι) (S : Finset R) (m : ι
 
 variable [Finite σ]
 
-/-- The **Combinatorial Nullstellensatz**.
+/-- The *Combinatorial Nullstellensatz*.
 
 If `f` vanishes at every point `x : σ → R` such that `x s ∈ S s` for all `s`,
 then it can be written as a linear combination
@@ -228,7 +228,7 @@ theorem combinatorial_nullstellensatz_exists_linearCombination
     apply Finset.prod_eq_zero (hx i)
     simp
 
-/-- The **Combinatorial Nullstellensatz**.
+/-- The *Combinatorial Nullstellensatz*.
 
 Given a multi-index `t : σ →₀ ℕ` such that `t s < #(S s)` for all `s`,
 `f.totalDegree = t.degree` and `f.coeff t ≠ 0`,

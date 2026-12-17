@@ -198,7 +198,7 @@ theorem centralBinom_le_of_no_bertrand_prime (n : ℕ) (n_large : 2 < n)
 
 namespace Nat
 
-/-- Proves that **Bertrand's postulate** holds for all sufficiently large `n`.
+/-- Proves that *Bertrand's postulate* holds for all sufficiently large `n`.
 -/
 theorem exists_prime_lt_and_le_two_mul_eventually (n : ℕ) (n_large : 512 ≤ n) :
     ∃ p : ℕ, p.Prime ∧ n < p ∧ p ≤ 2 * n := by
@@ -223,7 +223,7 @@ theorem exists_prime_lt_and_le_two_mul_succ {n} (q) {p : ℕ} (prime_p : Nat.Pri
   grind
 
 /--
-**Bertrand's Postulate**: For any positive natural number, there is a prime which is greater than
+*Bertrand's Postulate*: For any positive natural number, there is a prime which is greater than
 it, but no more than twice as large.
 -/
 theorem exists_prime_lt_and_le_two_mul (n : ℕ) (hn0 : n ≠ 0) :

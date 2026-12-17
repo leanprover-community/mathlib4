@@ -32,7 +32,7 @@ namespace Real
 /-!
 ## The Separation Lemma
 
-This section proves the pointwise **separation lemma**, over a general normed field.
+This section proves the pointwise *separation lemma*, over a general normed field.
 -/
 
 variable {𝕜 : Type*} [NormedField 𝕜]
@@ -53,7 +53,7 @@ private lemma sum_posLog_inv_norm_sub_le {s : Finset 𝕜} {w : 𝕜} {c : ℝ} 
     _ = #s * log⁺ c⁻¹ := by rw [sum_const, nsmul_eq_mul]
 
 /--
-**Separation lemma**: for a finite set `s` of points, closeness to one point of `s`, measured by
+*Separation lemma*: for a finite set `s` of points, closeness to one point of `s`, measured by
 `∑ a ∈ s, log⁺ ‖· - a‖⁻¹`, is detected by the single function `log⁺ ‖∑ a ∈ s, (· - a)⁻¹‖`, up to a
 constant depending only on `s`.
 -/

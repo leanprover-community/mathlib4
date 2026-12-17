@@ -101,7 +101,7 @@ theorem _root_.Equiv.vanishesTrivially_comp {κ} [Fintype κ] (e : κ ≃ ι) :
 
 variable (R)
 
-/-- **Equational criterion for vanishing**
+/-- *Equational criterion for vanishing*
 {cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
 backward direction.
 
@@ -114,7 +114,7 @@ theorem sum_tmul_eq_zero_of_vanishesTrivially (hmn : VanishesTrivially R m n) :
   rw [Finset.sum_comm]
   simp_rw [← tmul_smul, ← smul_tmul, ← sum_tmul, h₂, zero_tmul, Finset.sum_const_zero]
 
-/-- **Equational criterion for vanishing**
+/-- *Equational criterion for vanishing*
 {cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
 forward direction.
 
@@ -175,7 +175,7 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero (hm : Submodule.span R (Set.range 
     simpa only [hG, linearCombination_apply, zero_smul, implies_true, Finsupp.sum_fintype] using
       mem_ker.mp hk
 
-/-- **Equational criterion for vanishing**
+/-- *Equational criterion for vanishing*
 {cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16).
 
 Assume that the $`m_i` generate `M`. Then the expression $`\sum_i m_i \otimes n_i` vanishes
@@ -184,7 +184,7 @@ theorem vanishesTrivially_iff_sum_tmul_eq_zero (hm : Submodule.span R (Set.range
     VanishesTrivially R m n ↔ ∑ i, m i ⊗ₜ n i = (0 : M ⊗[R] N) :=
   ⟨sum_tmul_eq_zero_of_vanishesTrivially R, vanishesTrivially_of_sum_tmul_eq_zero R hm⟩
 
-/-- **Equational criterion for vanishing**
+/-- *Equational criterion for vanishing*
 {cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
 forward direction, generalization.
 
@@ -210,7 +210,7 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective
   convert (injective_iff_map_eq_zero' _).mp (injective_subtype (span R (Set.range m))) _
   simp [m'_eq]
 
-/-- **Equational criterion for vanishing**
+/-- *Equational criterion for vanishing*
 {cite "altman2021term"}[A. Altman and S. Kleiman, _A term of commutative algebra_] (Lemma 8.16),
 generalization.
 

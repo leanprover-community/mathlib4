@@ -18,7 +18,7 @@ set_option doc.verso.suggestions false
 
 A way to quantify the information obtained by an experiment is to look at the increase in risk that
 results from discarding the observation of that experiment.
-We call that quantity the **risk increase**. It was called **information** by DeGroot
+We call that quantity the *risk increase*. It was called *information* by DeGroot
 in {cite "degroot1962uncertainty"}[DeGroot 1962],
 but we opt for a more descriptive name to avoid confusion with other notions of information in
 statistics and information theory. See also {cite "duchi2018multiclass"}[Duchi–Khosravi–Ruan 2018]
@@ -107,14 +107,14 @@ lemma riskIncrease_lt_top (hℓ : Measurable (uncurry ℓ)) [IsMarkovKernel P] [
     riskIncrease ℓ P π < ∞ :=
   (riskIncrease_le_iInf hℓ).trans_lt (iInf_lt_top.mpr ⟨y, h_finite.lt_top⟩)
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_comp_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     (η : Kernel 𝓧 𝓧') [IsMarkovKernel η] :
     riskIncrease ℓ (η ∘ₖ P) π ≤ riskIncrease ℓ P π := by
   refine tsub_le_tsub ?_ (bayesRisk_le_bayesRisk_comp _ _ _ _)
   simp [← Kernel.comp_assoc]
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_map_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     {f : 𝓧 → 𝓧'} (hf : Measurable f) :
     riskIncrease ℓ (P.map f) π ≤ riskIncrease ℓ P π := by

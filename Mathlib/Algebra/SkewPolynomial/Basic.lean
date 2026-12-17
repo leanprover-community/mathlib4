@@ -28,7 +28,7 @@ Skew polynomials are represented as `SkewMonoidAlgebra R (Multiplicative ℕ)`,
 where `R` is usually at least a Semiring. In this file, we define `SkewPolynomial`
 and provide basic instances.
 
-**Note**: To register the endomorphism `φ` see notation below.
+*Note*: To register the endomorphism `φ` see notation below.
 
 ## Notation
 

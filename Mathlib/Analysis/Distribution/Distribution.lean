@@ -16,10 +16,10 @@ set_option doc.verso.suggestions false
 /-!
 # Distributions
 
-Let `E` be a real **finite-dimensional normed space**, `Ω` an open subset of `E`,
-and `F` a real **locally convex topological vector space**.
+Let `E` be a real *finite-dimensional normed space*, `Ω` an open subset of `E`,
+and `F` a real *locally convex topological vector space*.
 
-An **`F`-valued distribution on `Ω`** is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
+An *`F`-valued distribution on `Ω`* is a continuous `ℝ`-linear map `T : 𝓓(Ω, ℝ) →L[ℝ] F`,
 defined on the space `𝓓(Ω, ℝ)` of real-valued test functions, and taking values in `F`.
 In particular, if `𝕜` is an `RCLike` field, `𝓓'(Ω, 𝕜)` is the usual notion of real or complex
 distribution on `Ω`.
@@ -139,7 +139,7 @@ hence these two topologies have no reason to be the same. Schwartz uses compact 
 default (see {cite "schwartz1957"}[L. Schwartz, _Théorie des distributions à valeurs vectorielles_],
 §2, p. 50), which we follow here.
 
-Finally, note that a **sequence** of distributions converges in `𝓓'(Ω, F)` if and only if it
+Finally, note that a *sequence* of distributions converges in `𝓓'(Ω, F)` if and only if it
 converges pointwise
 (see {cite "schwartz1950"}[L. Schwartz, _Théorie des distributions_], Chapitre III, §3, Théorème
 XIII). Due to this fact, some texts endow `𝓓'(Ω, F)` with the pointwise convergence topology. While

@@ -42,13 +42,13 @@ This file defines `LocallyContractibleSpace` and `StronglyLocallyContractibleSpa
 
 ## Notes
 
-**Terminology:** The classical definition of _locally contractible_ (LC) requires that for every
+*Terminology:* The classical definition of _locally contractible_ (LC) requires that for every
 point `x` and neighborhood `U ∋ x`, there exists a neighborhood `V ∋ x` with `V ⊆ U` such that the
-inclusion `V ↪ U` is null-homotopic. The definition here is **strictly stronger**: we require
-contractible neighborhoods to form a neighborhood basis. This is often called **strongly locally
-contractible** (SLC).
+inclusion `V ↪ U` is null-homotopic. The definition here is *strictly stronger*: we require
+contractible neighborhoods to form a neighborhood basis. This is often called *strongly locally
+contractible* (SLC).
 
-**Hierarchy of notions:**
+*Hierarchy of notions:*
 * "Basis of open contractible neighborhoods" (strongest)
 * "Basis of contractible neighborhoods" (this file, SLC)
 * "Null-homotopic inclusions" (classical LC, weakest)
@@ -83,7 +83,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x y : X} {ι :
 
 section LocallyContractible
 
-/-- Classical **local contractibility**: for every point and every neighborhood U,
+/-- Classical *local contractibility*: for every point and every neighborhood U,
 there exists a neighborhood V ⊆ U such that the inclusion V ↪ U is null-homotopic.
 
 This is weaker than `StronglyLocallyContractibleSpace`. -/
@@ -96,7 +96,7 @@ end LocallyContractible
 
 section StronglyLocallyContractibleSpace
 
-/-- A topological space is **strongly locally contractible** if, at every point, contractible
+/-- A topological space is *strongly locally contractible* if, at every point, contractible
 neighborhoods form a neighborhood basis. Here "contractible" means contractible as a subspace.
 
 This is strictly stronger than the classical notion of locally contractible, which only requires

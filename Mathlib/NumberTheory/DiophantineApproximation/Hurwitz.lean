@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 /-!
 # Hurwitz's Theorem in Diophantine Approximation
 
-This file proves **Hurwitz's approximation theorem**: if $`\xi` is an irrational real number, then
+This file proves *Hurwitz's approximation theorem*: if $`\xi` is an irrational real number, then
 there are infinitely many irreducible rationals `x/y` such that
 $$`\left|\xi - \frac{x}{y}\right| < \frac{1}{\sqrt{5}\,y^2} \,.`
 
@@ -349,7 +349,7 @@ theorem exists_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_and_lt_of_irrational
 
 end Hurwitz
 
-/-- **Hurwitz's theorem.** For irrational `ξ`, the set `{q : ℚ | |ξ - q| < 1 / (√5 * q.den ^ 2)}`
+/-- *Hurwitz's theorem.* For irrational `ξ`, the set `{q : ℚ | |ξ - q| < 1 / (√5 * q.den ^ 2)}`
 is infinite. -/
 theorem infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational (hξ : Irrational ξ) :
     {t : ℚ | |ξ - t| < 1 / (√5 * (t.den : ℝ) ^ 2)}.Infinite := by

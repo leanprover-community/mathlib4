@@ -22,7 +22,7 @@ set_option doc.verso.suggestions false
 ## Main statements
 
 * `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-* `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
+* `rank_quotient_add_rank_of_isDomain`: The *rank-nullity theorem* for commutative domains.
 
 ## References
 
@@ -178,7 +178,7 @@ theorem exists_set_linearIndependent_of_isDomain [IsDomain R] :
     IsLocalization.rank_eq (FractionRing R) R⁰ le_rfl,
     IsLocalizedModule.lift_rank_eq R⁰ (LocalizedModule.mkLinearMap R⁰ M) le_rfl]
 
-/-- The **rank-nullity theorem** for commutative domains. Also see `rank_quotient_add_rank`. -/
+/-- The *rank-nullity theorem* for commutative domains. Also see `rank_quotient_add_rank`. -/
 theorem rank_quotient_add_rank_of_isDomain [IsDomain R] (M' : Submodule R M) :
     Module.rank R (M ⧸ M') + Module.rank R M' = Module.rank R M := by
   apply lift_injective.{max uR uM}

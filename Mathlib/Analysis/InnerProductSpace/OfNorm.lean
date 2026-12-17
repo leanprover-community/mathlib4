@@ -202,7 +202,7 @@ open InnerProductSpaceable
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. -/
 @[instance_reducible]
 noncomputable def InnerProductSpace.ofNorm
@@ -218,7 +218,7 @@ noncomputable def InnerProductSpace.ofNorm
 variable (E)
 variable [InnerProductSpaceable E]
 
-/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the
+/-- *Fréchet–von Neumann–Jordan Theorem*. A normed space `E` whose norm satisfies the
 parallelogram identity can be given a compatible inner product. Do
 `casesI nonempty_innerProductSpace 𝕜 E` to locally upgrade `InnerProductSpaceable E` to
 `InnerProductSpace 𝕜 E`. -/

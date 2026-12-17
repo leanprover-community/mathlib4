@@ -19,7 +19,7 @@ set_option doc.verso.suggestions false
 
 Fix `𝕜` a complete nontrivially normed field, and `E`, `F` two topological vector spaces
 over `𝕜`. This file contains various results expressing that the set of continuous
-linear maps `u : E →L[𝕜] F` which are **strict** and have **closed range** is
+linear maps `u : E →L[𝕜] F` which are *strict* and have *closed range* is
 "stable under finite-rank perturbations".
 
 More precisely, we prove the following statements:

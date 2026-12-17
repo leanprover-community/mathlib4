@@ -56,7 +56,7 @@ such ring has only one maximal ideal, and hence it is a complete local ring.
 
 ## Main results
 
-* `PowerSeries.exists_isWeierstrassDivision`: **Weierstrass division**
+* `PowerSeries.exists_isWeierstrassDivision`: *Weierstrass division*
   ({cite "washington_cyclotomic"}[Washington 1997],
   Proposition 7.2): let `f`, `g` be power series over a complete local ring, such that the image of
   `g` in the residue field is not zero. Let `n` be the order of the image of `g` in the residue
@@ -66,7 +66,7 @@ such ring has only one maximal ideal, and hence it is a complete local ring.
 * `PowerSeries.IsWeierstrassDivision.elim`,
   `PowerSeries.IsWeierstrassDivision.unique`: `q` and `r` in the Weierstrass division are unique.
 
-* `PowerSeries.exists_isWeierstrassFactorization`: **Weierstrass preparation theorem**
+* `PowerSeries.exists_isWeierstrassFactorization`: *Weierstrass preparation theorem*
   ({cite "washington_cyclotomic"}[Washington 1997], Theorem 7.3):
   let `g` be a power series over a complete local ring, such that its image in the residue field is
   not zero. Then there exists a distinguished polynomial `f` and a power series `h`
@@ -499,7 +499,7 @@ section IsLocalRing
 variable [IsLocalRing A] (a : A) (f f' g : A⟦X⟧)
 
 variable {g} in
-/-- **Weierstrass division** ({cite "washington_cyclotomic"}[Washington 1997], Proposition 7.2): let
+/-- *Weierstrass division* ({cite "washington_cyclotomic"}[Washington 1997], Proposition 7.2): let
 `f`, `g` be power series over a complete local ring, such that the image of `g` in the residue field
 is not zero. Let `n` be the order of the image of `g` in the residue field. Then there exists
 a power series `q` and a polynomial `r` of degree `< n`, such that `f = g * q + r`. -/
@@ -811,7 +811,7 @@ section IsAdicComplete
 
 variable [IsAdicComplete (IsLocalRing.maximalIdeal A) A] {a : A} {g g' : A⟦X⟧} {f : A[X]} {h : A⟦X⟧}
 
-/-- **Weierstrass preparation theorem** ({cite "washington_cyclotomic"}[Washington 1997],
+/-- *Weierstrass preparation theorem* ({cite "washington_cyclotomic"}[Washington 1997],
 Theorem 7.3): let `g` be a power series over a complete local ring, such that its image
 in the residue field is not zero. Then there exists a distinguished polynomial `f` and a power
 series `h` which is a unit, such that `g = f * h`. -/

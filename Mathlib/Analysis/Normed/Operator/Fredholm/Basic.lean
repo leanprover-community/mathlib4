@@ -18,12 +18,12 @@ set_option doc.verso.suggestions false
 Fix `𝕜` a complete `NontriviallyNormedField`, and let `E`, `F` be two Hausdorff topological vector
 spaces over `𝕜`.
 
-We say that a continuous linear map `T : E →L[𝕜] F` is a **Fredholm operator** if it satisfies
+We say that a continuous linear map `T : E →L[𝕜] F` is a *Fredholm operator* if it satisfies
 the following four equivalent conditions:
 
 1. `T` is strict, its range is closed and has finite codimension, and its kernel is (topologically)
   complemented and has finite dimension. This is chosen as the definition, see `IsFredholm`.
-2. `T` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
+2. `T` admits a continuous *quasi-inverse*, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `T`
   induces an isomorphism.
 4. `T` admits a `FredholmPackage`: there are topological decompositions `E = E₁ ⊕ E₀`,
@@ -34,12 +34,12 @@ the following four equivalent conditions:
 ## Main definitions
 
 * `ContinuousLinearMap.IsFredholm`: a continuous linear map `u : E →L[𝕜] F` is a
-  **Fredholm operator** if it is strict, its range is closed and has finite codimension, and its
+  *Fredholm operator* if it is strict, its range is closed and has finite codimension, and its
   kernel is (topologically) complemented and has finite dimension.
-* `FredholmDecomposition`: a **Fredholm decomposition** of a topological vector space `E` is the
+* `FredholmDecomposition`: a *Fredholm decomposition* of a topological vector space `E` is the
   data of two subspaces `X₀` and `X₁` which are topological complements, and where `X₀` is finite
   dimensional.
-* `ContinuousLinearMap.FredholmPackage`: a **Fredholm package** for `u : E →L[𝕜] F` is the data of
+* `ContinuousLinearMap.FredholmPackage`: a *Fredholm package* for `u : E →L[𝕜] F` is the data of
   Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
   a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
   (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
@@ -115,7 +115,7 @@ section DefTFAE
 
 section IsFredholm
 
-/-- A continuous linear map `u : E →L[𝕜] F` is a **Fredholm operator** if it is strict,
+/-- A continuous linear map `u : E →L[𝕜] F` is a *Fredholm operator* if it is strict,
 its range is closed and has finite codimension, and its kernel is (topologically) complemented and
 has finite dimension.
 
@@ -142,7 +142,7 @@ end IsFredholm
 section FredholmPackage
 
 variable (𝕜 E) in
-/-- A **Fredholm decomposition** of a topological vector space `E` is the data of two subspaces
+/-- A *Fredholm decomposition* of a topological vector space `E` is the data of two subspaces
 `X₀` and `X₁` which are topological complements, and where `X₀` is finite dimensional.
 
 Note that we purposefully use the index `₀` for the "inessential" (i.e. finite dimensional)
@@ -166,7 +166,7 @@ lemma _root_.FredholmDecomposition.cofg_X₁ (dec : FredholmDecomposition 𝕜 E
   have := dec.finite_X₀
   FG.cofg_of_isCompl dec.isTopCompl.isCompl.symm .of_finite
 
-/-- Let `u : E →L[𝕜] F` be a continuous linear map. A **Fredholm package** for `u` is the data of
+/-- Let `u : E →L[𝕜] F` be a continuous linear map. A *Fredholm package* for `u` is the data of
 Fredholm decompositions `decDom` and `decCodom` of `E` and `F` respectively, together with
 a continuous linear equivalence `equiv : decDom.X₁ ≃L[𝕜] decCodom.X₁` between the "essential"
 (i.e. finite codimension) parts of these decompositions, such that `u` equals the composition
@@ -341,8 +341,8 @@ variable [T2Space E] [T2Space F]
 Let `E`, `F` be two Hausdorff topological vector spaces over a complete `NontriviallyNormedField`
 denoted `𝕜`, and `u : E →L[𝕜] F` a continuous linear map. The following conditions are equivalent:
 
-1. `u` is a **Fredholm operator**, in the sense of `ContinuousLinearMap.IsFredholm`.
-2. `u` admits a continuous **quasi-inverse**, in the sense of `LinearMap.IsQuasiInverse`.
+1. `u` is a *Fredholm operator*, in the sense of `ContinuousLinearMap.IsFredholm`.
+2. `u` admits a continuous *quasi-inverse*, in the sense of `LinearMap.IsQuasiInverse`.
 3. There are closed finite-codimension subspaces `E₁` and `F₁` of `E` and `F` between which `u`
   induces an isomorphism.
 4. `u` admits a `FredholmPackage`.

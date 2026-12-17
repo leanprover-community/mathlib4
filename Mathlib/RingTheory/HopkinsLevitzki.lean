@@ -142,7 +142,7 @@ theorem isArtinianRing_iff_isFiniteLength : IsArtinianRing R ↔ IsFiniteLength 
     fun h ↦ (isFiniteLength_iff_isNoetherian_isArtinian.mp h).2⟩
 
 @[stacks 00JB "A ring is Artinian if and only if it has finite length as a module over itself.
-**Any such ring is both Artinian and Noetherian.**"]
+*Any such ring is both Artinian and Noetherian.*"]
 instance [IsArtinianRing R] : IsNoetherianRing R := ((IsArtinianRing.tfae R R).out 3 2).mp ‹_›
 
 /-- A finitely generated Artinian module over a commutative ring is Noetherian. This is not

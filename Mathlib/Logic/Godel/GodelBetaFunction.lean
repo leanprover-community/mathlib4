@@ -101,7 +101,7 @@ to prove that it is arithmetically definable. -/
     (by simpa using Set.pairwise_univ.mpr (pairwise_coprime_coprimes _)) : ℕ).pair
   (supOfSeq (m := l.length) (l[·]))!
 
-/-- **Gödel's Beta Function Lemma** -/
+/-- *Gödel's Beta Function Lemma* -/
 lemma beta_unbeta_coe (l : List ℕ) (i : Fin l.length) : beta (unbeta l) i = l[i] := by
   simpa [beta, unbeta, coprimes] using mod_eq_of_modEq
     ((chineseRemainderOfFinset (l[·]) (coprimes (l[·])) Finset.univ

@@ -30,7 +30,7 @@ properties.
 
 We then prove the following
 
-**Theorem.** Let `d` be a positive integer that is not a square. Then the equation
+*Theorem.* Let `d` be a positive integer that is not a square. Then the equation
 $`x^2 - d y^2 = 1` has a nontrivial (i.e., with $`y \ne 0`) solution in integers.
 
 See `Pell.exists_of_not_isSquare` and `Pell.Solution₁.exists_nontrivial_of_not_isSquare`.

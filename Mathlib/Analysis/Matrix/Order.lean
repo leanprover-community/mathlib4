@@ -234,13 +234,13 @@ section hadamard
 
 variable {ι : Type*}
 
-/-- {cite "schur1911"}[**Schur product theorem**] (positive semidefinite version): the Hadamard
+/-- {cite "schur1911"}[*Schur product theorem*] (positive semidefinite version): the Hadamard
 (entrywise) product of positive semidefinite matrices is positive semidefinite. -/
 theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜}
     (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef :=
   (hA.kronecker hB).submatrix fun i ↦ (i, i)
 
-/-- **Schur product theorem**: the Hadamard (entrywise) product of positive definite
+/-- *Schur product theorem*: the Hadamard (entrywise) product of positive definite
 matrices is positive definite. -/
 theorem PosDef.hadamard {A B : Matrix ι ι 𝕜}
     (hA : A.PosDef) (hB : B.PosDef) : (A ⊙ B).PosDef :=

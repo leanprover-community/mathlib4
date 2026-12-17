@@ -24,7 +24,7 @@ In a simple graph,
 * A _cycle_ is a nonempty trail whose first and last vertices are the
   same and whose vertices except for the first appear no more than once.
 
-**Warning:** graph theorists mean something different by "path" than do homotopy theorists.
+*Warning:* graph theorists mean something different by "path" than do homotopy theorists.
 A "walk" in graph theory is a "path" in homotopy theory.
 Another warning: some graph theorists use "path" and "simple path" for "walk" and "path."
 

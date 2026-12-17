@@ -610,13 +610,13 @@ private lemma steinhaus_mul_aux (μ : Measure G) [IsHaarMeasure μ] [μ.InnerReg
      not_disjoint_iff.1 fun hd ↦ by simp [hd.symm.sdiff_eq_right, measure_smul] at hg
   simpa using div_mem_div (hKE hgxK) (hKE hxK)
 
-/-- **Steinhaus Theorem** for finite mass sets.
+/-- *Steinhaus Theorem* for finite mass sets.
 
 In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
 sets, for any measurable set `E` of finite positive measure, the set `E / E` is a neighbourhood of
 `1`. -/
 @[to_additive
-/-- **Steinhaus Theorem** for finite mass sets.
+/-- *Steinhaus Theorem* for finite mass sets.
 
 In any locally compact group `G` with a Haar measure `μ` that's inner regular on finite measure
 sets, for any measurable set `E` of finite positive measure, the set `E - E` is a neighbourhood of
@@ -626,12 +626,12 @@ theorem div_mem_nhds_one_of_haar_pos_ne_top (μ : Measure G) [IsHaarMeasure μ]
     (hEpos : 0 < μ E) (hEfin : μ E ≠ ∞) : E / E ∈ 𝓝 (1 : G) :=
   steinhaus_mul_aux μ E hE <| hE.exists_lt_isCompact_of_ne_top hEfin hEpos
 
-/-- **Steinhaus Theorem**.
+/-- *Steinhaus Theorem*.
 
 In any locally compact group `G` with an inner regular Haar measure `μ`,
 for any measurable set `E` of positive measure, the set `E / E` is a neighbourhood of `1`. -/
 @[to_additive
-/-- **Steinhaus Theorem**.
+/-- *Steinhaus Theorem*.
 
 In any locally compact group `G` with an inner regular Haar measure `μ`,
 for any measurable set `E` of positive measure, the set `E - E` is a neighbourhood of `0`. -/]
@@ -652,14 +652,14 @@ see the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 variable [SecondCountableTopology G]
 
-/-- **Uniqueness of left-invariant measures**: In a second-countable locally compact group, any
+/-- *Uniqueness of left-invariant measures*: In a second-countable locally compact group, any
   σ-finite left-invariant measure is a scalar multiple of the Haar measure.
   This is slightly weaker than assuming that `μ` is a Haar measure (in particular we don't require
   `μ ≠ 0`).
   See also `isMulLeftInvariant_eq_smul_of_regular`
   for a statement not assuming second-countability. -/
 @[to_additive
-/-- **Uniqueness of left-invariant measures**: In a second-countable locally compact additive group,
+/-- *Uniqueness of left-invariant measures*: In a second-countable locally compact additive group,
   any σ-finite left-invariant measure is a scalar multiple of the additive Haar measure.
   This is slightly weaker than assuming that `μ` is an additive Haar measure (in particular we don't
   require `μ ≠ 0`).
