@@ -129,8 +129,6 @@ theorem refl (f : α → α) : Commute f f := fun _ ↦ Eq.refl _
 @[symm]
 theorem symm (h : Commute f g) : Commute g f := fun x ↦ (h x).symm
 
-theorem eq (h : Commute f g) : ∀ x, f (g x) = g (f x) := h.semiconj.eq
-
 /-- If `f` commutes with `g` and `g'`, then it commutes with `g ∘ g'`. -/
 theorem comp_right (h : Commute f g) (h' : Commute f g') : Commute f (g ∘ g') :=
   Semiconj.comp_right h h'
