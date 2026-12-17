@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Deficiencies of Meromorphic Functions
 
@@ -23,9 +26,9 @@ This file defines the deficiency and its truncated variant.
 
 ## Main definitions
 
-- `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
+* `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
   `proximity f a r / characteristic f ⊤ r`.
-- `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
+* `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
   as `r → ∞` of the quotient `truncatedLogCounting f a r / characteristic f ⊤ r`. The truncated
   logarithmic counting function counts the solutions of `f = a` without multiplicity.
 
@@ -41,10 +44,10 @@ deficiencies, these hypotheses follow from `ValueDistribution.isBigO_proximity_c
 and `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`, using
 `Asymptotics.div_isBoundedUnder_of_isBigO`.
 
-See Section VII.3 of [Lang, *Introduction to Complex Hyperbolic Spaces*][lang1987], Section 2.5 of
-[Hayman, *Meromorphic Functions*][hayman1964] or Section 2.3 of [Noguchi-Winkelmann, *Nevanlinna
-Theory in Several Complex Variables and Diophantine Approximation*][noguchiwinkelmann2014]
-for a detailed discussion.
+See Section VII.3 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[lang1987\], Section 2.5
+of \[Hayman, _Meromorphic Functions_\]\[hayman1964\] or Section 2.3 of \[Noguchi-Winkelmann,
+_Nevanlinna Theory in Several Complex Variables and Diophantine
+Approximation_\]\[noguchiwinkelmann2014\] for a detailed discussion.
 -/
 
 @[expose] public section
@@ -54,9 +57,7 @@ open Filter
 
 namespace ValueDistribution
 
-/-!
-## Definition of the Deficiencies
--/
+/-! # Definition of the Deficiencies -/
 
 section Definitions
 

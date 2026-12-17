@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Meromorphic.Order
 public import Mathlib.Order.Filter.Germ.Algebra
 public import Mathlib.Topology.Perfect
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Function Field of Meromorphic Functions on a Preconnected Set
 
@@ -37,9 +40,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {𝕜' : Type*} [Nontrivi
 
 namespace MeromorphicOn
 
-/-!
-## The Algebra of Meromorphic Functions
--/
+/-! # The Algebra of Meromorphic Functions -/
 
 variable (𝕜 𝕜' U) in
 /-- Functions meromorphic on `U`, as a subalgebra of the algebra of all functions `𝕜 → 𝕜'`. -/
@@ -54,9 +55,7 @@ def subalgebra : Subalgebra 𝕜 (𝕜 → 𝕜') where
 @[simp]
 theorem mem_subalgebra_iff : f ∈ subalgebra 𝕜 𝕜' U ↔ MeromorphicOn f U := Iff.rfl
 
-/-!
-## The Ring of Meromorphic Functions Modulo Equality Along `codiscreteWithin U`
--/
+/-! # The Ring of Meromorphic Functions Modulo Equality Along `codiscreteWithin U` -/
 
 variable (𝕜 𝕜' U) in
 /--
@@ -107,7 +106,7 @@ theorem toFunctionRingAlgHom_surjective :
 namespace FunctionRing
 
 /-!
-### Inverses, Quotients and Integer Powers
+# Inverses, Quotients and Integer Powers
 
 The ring of meromorphic functions modulo equality along `codiscreteWithin U` inherits the pointwise
 inverse of germs, using the junk-value convention `(0 : 𝕜')⁻¹ = 0`: the inverse of a function
@@ -157,9 +156,7 @@ theorem coe_zpow (a : functionRing 𝕜 𝕜' U) (n : ℤ) :
     ((a ^ n : functionRing 𝕜 𝕜' U) : Germ (codiscreteWithin U) 𝕜') =
       (a : Germ (codiscreteWithin U) 𝕜') ^ n := rfl
 
-/-!
-### Nontriviality
--/
+/-! # Nontriviality -/
 
 /--
 The ring of meromorphic functions modulo equality along `codiscreteWithin U` is nontrivial whenever
@@ -177,7 +174,7 @@ instance [h₁U : Fact (IsPreconnected U)] [h₂U : Fact U.Nontrivial] :
   nontrivial (h₁U.out.codiscreteWithin_neBot h₂U.out)
 
 /-!
-## The Function Field
+# The Function Field
 
 If `U` is preconnected with at least two points, then the ring of meromorphic functions modulo
 equality along `codiscreteWithin U` is a field, the function field of `U`.

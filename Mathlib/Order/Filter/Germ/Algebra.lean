@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Order.Filter.Germ.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Germs of Algebra-Valued Functions
 
