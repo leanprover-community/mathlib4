@@ -213,6 +213,16 @@ protected lemma IsSubwalk.copy {u v u' v' x y x' y'} {p : G.Walk x y} {q : G.Wal
     (p.copy hx hy).IsSubwalk (q.copy hu hv) := by
   simp [isSubwalk_iff_support_isInfix, isSubwalk_iff_support_isInfix.mp h]
 
+protected lemma IsSubwalk.reverse {p : G.Walk u v} {q : G.Walk u' v'} (h : p.IsSubwalk q) :
+    p.reverse.IsSubwalk q.reverse := by
+  obtain ⟨ru, rv, rfl⟩ := h
+  exact ⟨rv.reverse, ru.reverse, by simp [append_assoc]⟩
+
+@[simp]
+lemma isSubwalk_reverse_iff {p : G.Walk u v} {q : G.Walk u' v'} :
+    p.reverse.IsSubwalk q.reverse ↔ p.IsSubwalk q :=
+  ⟨(by simpa using ·.reverse), .reverse⟩
+
 protected lemma IsSubwalk.dropLast {u v u' v'} {p : G.Walk u v} {q : G.Walk u' v'}
     (hpq : p.IsSubwalk q) : p.dropLast.IsSubwalk q :=
   (isSubwalk_take _ _).trans hpq

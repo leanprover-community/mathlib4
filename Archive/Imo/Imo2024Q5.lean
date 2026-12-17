@@ -13,6 +13,9 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2024 Q5
 
@@ -47,7 +50,7 @@ zigzag path such that if it encounters a monster the third attempt can avoid all
 
 namespace Imo2024Q5
 
-/-! ### Definitions for setting up the problem -/
+/-! ## Definitions for setting up the problem -/
 
 -- There are N monsters, N+1 columns and N+2 rows.
 variable {N : ℕ}
@@ -101,12 +104,12 @@ def Strategy.WinsIn (s : Strategy N) (m : MonsterData N) (k : ℕ) : Prop :=
 def Strategy.ForcesWinIn (s : Strategy N) (k : ℕ) : Prop :=
   ∀ m, s.WinsIn m k
 
-/-! ### API definitions and lemmas about `Cell` -/
+/-! ## API definitions and lemmas about `Cell` -/
 
 /-- Reflecting a cell of the board (swapping left and right sides of the board). -/
 def Cell.reflect (c : Cell N) : Cell N := (c.1, c.2.rev)
 
-/-! ### API definitions and lemmas about `MonsterData` -/
+/-! ## API definitions and lemmas about `MonsterData` -/
 
 /-- The row 1, in the form required for MonsterData. -/
 def row1 (hN : 2 ≤ N) : InteriorRow N :=
@@ -171,14 +174,14 @@ lemma MonsterData.mk_mem_monsterCells_iff {m : MonsterData N} {r : Fin (N + 2)}
   rcases h with ⟨rfl, rfl⟩
   exact ⟨hr1, hrN, rfl⟩
 
-/-! ### API definitions and lemmas about `Adjacent` -/
+/-! ## API definitions and lemmas about `Adjacent` -/
 
 lemma Adjacent.le_of_lt {x y : Cell N} (ha : Adjacent x y) {r : Fin (N + 2)} (hr : r < y.1) :
     r ≤ x.1 := by
   rw [Adjacent, Nat.dist] at ha
   lia
 
-/-! ### API definitions and lemmas about `Path` -/
+/-! ## API definitions and lemmas about `Path` -/
 
 lemma Path.exists_mem_fst_eq (p : Path N) (r : Fin (N + 2)) : ∃ c ∈ p.cells, c.1 = r := by
   let i : ℕ := p.cells.findIdx fun c ↦ r ≤ c.1
@@ -467,7 +470,7 @@ lemma Path.firstMonster_reflect (p : Path N) (m : MonsterData N) :
     refine ⟨i, ?_⟩
     simpa [MonsterData.reflect, Cell.reflect, Prod.ext_iff] using hi
 
-/-! ### API definitions and lemmas about `Strategy` -/
+/-! ## API definitions and lemmas about `Strategy` -/
 
 lemma Strategy.play_comp_castLE (s : Strategy N) (m : MonsterData N) {k₁ k₂ : ℕ} (hk : k₁ ≤ k₂) :
     s.play m k₂ ∘ Fin.castLE hk = s.play m k₁ := by
@@ -527,7 +530,7 @@ lemma Strategy.ForcesWinIn.mono (s : Strategy N) {k₁ k₂ : ℕ} (h : s.Forces
     (hk : k₁ ≤ k₂) : s.ForcesWinIn k₂ :=
   fun _ ↦ ((h _).mono) hk
 
-/-! ### Proof of lower bound with constructions used therein -/
+/-! ## Proof of lower bound with constructions used therein -/
 
 /-- An arbitrary choice of monster positions, which is modified to put selected monsters in
 desired places. -/
@@ -599,7 +602,7 @@ lemma Strategy.ForcesWinIn.three_le {s : Strategy N} {k : ℕ} (hf : s.ForcesWin
   by_contra hk
   exact s.not_forcesWinIn_two hN (Strategy.ForcesWinIn.mono s hf (by lia))
 
-/-! ### Proof of upper bound and constructions used therein -/
+/-! ## Proof of upper bound and constructions used therein -/
 
 /-- The first attempt in a winning strategy, as a function: first pass along the second row to
 locate the monster there. -/

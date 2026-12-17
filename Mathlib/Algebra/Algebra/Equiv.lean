@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Ring.Action.Group
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of `R`-algebras
 
@@ -82,8 +85,8 @@ instance (priority := 100) {F R A B : Type*} [Monoid R] [NonUnitalNonAssocSemiri
   { }
 
 /-- Turn an element of a type `F` satisfying `AlgEquivClass F R A B` into an actual `AlgEquiv`. -/
-def _root_.AlgEquiv.ofClass {F R A B : Type*} [Add A] [Add B] [Mul A] [Mul B] [SMul R A] [SMul R B]
-    [EquivLike F A B] [AlgEquivClass F R A B] (f : F) : A ≃ₐ[R] B :=
+protected def _root_.AlgEquiv.ofClass {F R A B : Type*} [Add A] [Add B] [Mul A] [Mul B]
+    [SMul R A] [SMul R B] [EquivLike F A B] [AlgEquivClass F R A B] (f : F) : A ≃ₐ[R] B :=
   { (f : A ≃ B), RingEquiv.ofClass f with map_smul' := map_smul f }
 
 @[deprecated (since := "2026-09-08")] alias toAlgEquiv := AlgEquiv.ofClass
@@ -166,7 +169,7 @@ theorem toEquiv_eq_coe : e.toEquiv = e :=
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂] (f : F) :
-    ⇑(ofClass f) = f :=
+    ⇑(AlgEquiv.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] protected alias coe_coe := AlgEquiv.coe_ofClass
@@ -200,9 +203,6 @@ lemma toRingEquiv_toRingHom {A₁ A₂ : Type*} [Semiring R] [NonAssocSemiring A
 
 theorem coe_toRingEquiv : ((e : A₁ ≃+* A₂) : A₁ → A₂) = e := rfl
 
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv := coe_toRingEquiv
-@[deprecated (since := "2026-05-05")] alias coe_ringEquiv' := coe_toRingEquiv
-
 theorem toRingEquiv_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A₂) → A₁ ≃+* A₂) :=
   fun _ _ h => ext <| RingEquiv.congr_fun h
 
@@ -228,13 +228,11 @@ lemma toEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
 lemma toRingEquiv_ofCommutes (e' : A₁ ≃+* A₂) (h_comm) :
     (ofCommutes e' h_comm : A₁ ≃ₐ[R] A₂).toRingEquiv = e' := rfl
 
-@[deprecated toRingEquiv_injective (since := "2026-05-05")]
-  alias coe_ringEquiv_injective := toRingEquiv_injective
-
 /-- Interpret an algebra equivalence as an algebra homomorphism.
 
 This definition is included for symmetry with the other `to*Hom` projections.
-The `simp` normal form is to use the coercion of the `AlgHomClass.coeTC` instance. -/
+The `simp` normal form is to use the coercion of the `AlgHomClass.coeTC` instance.
+-/
 @[coe]
 def toAlgHom : A₁ →ₐ[R] A₂ :=
   { e with
@@ -253,9 +251,6 @@ theorem coe_toAlgHom :  DFunLike.coe e.toAlgHom = e := rfl
 theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A₁ ≃ₐ[R] A₂) → A₁ →ₐ[R] A₂) :=
   fun _ _ h => ext <| AlgHom.congr_fun h
 
-@[deprecated (since := "2026-05-05")] alias coe_algHom := coe_toAlgHom
-@[deprecated (since := "2026-05-05")] alias coe_algHom_injective := coe_toAlgHom_injective
-
 @[simp, norm_cast]
 lemma toAlgHom_toRingHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = e :=
   rfl
@@ -263,8 +258,6 @@ lemma toAlgHom_toRingHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = e :=
 /-- The two paths coercion can take to a `RingHom` are equivalent -/
 theorem toRingHom_toAlgHom : ((e : A₁ →ₐ[R] A₂) : A₁ →+* A₂) = ((e : A₁ ≃+* A₂) : A₁ →+* A₂) :=
   rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_ringHom_commutes := toRingHom_toAlgHom
 
 end Algebra
 
@@ -320,13 +313,13 @@ theorem invFun_eq_symm {e : A₁ ≃ₐ[R] A₂} : e.invFun = e.symm :=
 @[simp]
 theorem apply_ofClass_symm_apply {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂]
     (f : F) (x : A₂) :
-    f ((ofClass f).symm x) = x :=
+    f ((AlgEquiv.ofClass f).symm x) = x :=
   EquivLike.right_inv f x
 
 @[simp]
 theorem ofClass_symm_apply_apply {F : Type*} [EquivLike F A₁ A₂] [AlgEquivClass F R A₁ A₂]
     (f : F) (x : A₁) :
-    (ofClass f).symm (f x) = x :=
+    (AlgEquiv.ofClass f).symm (f x) = x :=
   EquivLike.left_inv f x
 
 @[deprecated (since := "2026-09-08")]
@@ -419,15 +412,15 @@ end symm
 
 section simps
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (e : A₁ ≃ₐ[R] A₂) : A₁ → A₂ :=
   e
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.toEquiv (e : A₁ ≃ₐ[R] A₂) : A₁ ≃ A₂ :=
   e
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A₁ ≃ₐ[R] A₂) : A₂ → A₁ :=
   e.symm
 
@@ -467,10 +460,12 @@ lemma toRingHom_trans {A₁ A₂ A₃ : Type*} [Semiring R] [NonAssocSemiring A�
 
 end trans
 
-/-- `Equiv.cast (congrArg _ h)` as an algebra equiv.
+/--
+`Equiv.cast (congrArg _ h)` as an algebra equiv.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 @[simps!]
 protected def cast {ι : Type*} {A : ι → Type*} [Π i, Mul (A i)] [Π i, Add (A i)]
     [Π i, SMul R (A i)] {i j : ι} (h : i = j) : A i ≃ₐ[R] A j where
@@ -519,10 +514,12 @@ theorem arrowCongr_symm (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A�
 
 end arrowCongr
 
-/-- If `A₁` is equivalent to `A₂` and `A₁'` is equivalent to `A₂'`, then the type of maps
+/--
+If `A₁` is equivalent to `A₂` and `A₁'` is equivalent to `A₂'`, then the type of maps
 `A₁ ≃ₐ[R] A₁'` is equivalent to the type of maps `A₂ ≃ₐ[R] A₂'`.
 
-This is the `AlgEquiv` version of `AlgEquiv.arrowCongr`. -/
+This is the `AlgEquiv` version of `AlgEquiv.arrowCongr`.
+-/
 @[simps apply]
 def equivCongr (e : A₁ ≃ₐ[R] A₂) (e' : A₁' ≃ₐ[R] A₂') : (A₁ ≃ₐ[R] A₁') ≃ A₂ ≃ₐ[R] A₂' where
   toFun ψ := e.symm.trans (ψ.trans e')
@@ -573,9 +570,6 @@ theorem toAlgHom_ofAlgHom (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h
 theorem ofAlgHom_toAlgHom (f : A₁ ≃ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     ofAlgHom (↑f) g h₁ h₂ = f :=
   ext fun _ => rfl
-
-@[deprecated (since := "2026-05-05")] alias coe_algHom_ofAlgHom := toAlgHom_ofAlgHom
-@[deprecated (since := "2026-05-05")] alias ofAlgHom_coe_algHom := ofAlgHom_toAlgHom
 
 theorem ofAlgHom_symm (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ h₂) :
     (ofAlgHom f g h₁ h₂).symm = ofAlgHom g f h₂ h₁ :=
@@ -757,9 +751,11 @@ lemma aut_inv (ϕ : A₁ ≃ₐ[R] A₁) : ϕ⁻¹ = ϕ.symm := rfl
 @[simp] theorem coe_pow (e : A₁ ≃ₐ[R] A₁) (n : ℕ) : ⇑(e ^ n) = e^[n] :=
   n.rec (by ext; simp) fun _ ih ↦ by ext; simp [pow_succ, ih]
 
-/-- An algebra isomorphism induces a group isomorphism between automorphism groups.
+/--
+An algebra isomorphism induces a group isomorphism between automorphism groups.
 
-This is a more bundled version of `AlgEquiv.equivCongr`. -/
+This is a more bundled version of `AlgEquiv.equivCongr`.
+-/
 @[simps apply]
 def autCongr (ϕ : A₁ ≃ₐ[R] A₂) : (A₁ ≃ₐ[R] A₁) ≃* A₂ ≃ₐ[R] A₂ where
   __ := equivCongr ϕ ϕ
@@ -784,9 +780,11 @@ theorem autCongr_trans (ϕ : A₁ ≃ₐ[R] A₂) (ψ : A₂ ≃ₐ[R] A₃) :
 section mulSemiringAction
 variable {A₁ A₂ : Type*} [Semiring R] [Semiring A₁] [Semiring A₂] [Module R A₁] [Module R A₂]
 
-/-- The tautological action by `A₁ ≃ₐ[R] A₁` on `A₁`.
+/--
+The tautological action by `A₁ ≃ₐ[R] A₁` on `A₁`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyMulSemiringAction : MulSemiringAction (A₁ ≃ₐ[R] A₁) A₁ where
   smul := (· ·)
   smul_zero := map_zero
@@ -960,10 +958,12 @@ section
 
 variable [Group G] [MulSemiringAction G A] [SMulCommClass G R A]
 
-/-- Each element of the group defines an algebra equivalence.
+/--
+Each element of the group defines an algebra equivalence.
 
 This is a stronger version of `MulSemiringAction.toRingEquiv` and
-`DistribMulAction.toLinearEquiv`. -/
+`DistribMulAction.toLinearEquiv`.
+-/
 @[simps! apply symm_apply toEquiv]
 def toAlgEquiv (g : G) : A ≃ₐ[R] A :=
   { MulSemiringAction.toRingEquiv _ _ g with
@@ -975,10 +975,12 @@ theorem toAlgEquiv_injective [FaithfulSMul G A] :
 
 variable (G)
 
-/-- Each element of the group defines an algebra equivalence.
+/--
+Each element of the group defines an algebra equivalence.
 
 This is a stronger version of `MulSemiringAction.toRingAut` and
-`DistribMulAction.toModuleEnd`. -/
+`DistribMulAction.toModuleEnd`.
+-/
 @[simps]
 def toAlgAut : G →* A ≃ₐ[R] A where
   toFun := toAlgEquiv R A
@@ -1008,13 +1010,13 @@ end
 
 /-- The algebra equivalence between `ULift A` and `A`. -/
 @[simps! apply, simps! -isSimp symm_apply, pp_with_univ]
-def ULift.algEquiv {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] :
+def ULift.algEquiv {R : Type u} {A : Type v} [NonUnitalNonAssocSemiring A] [SMul R A] :
     ULift.{w} A ≃ₐ[R] A where
   __ := ULift.ringEquiv
   map_smul' _ _ := rfl
 
 @[simp]
-lemma ULift.down_algEquiv_symm_apply {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
+lemma ULift.down_algEquiv_symm_apply {R A : Type*} [NonUnitalNonAssocSemiring A] [SMul R A]
     (a : A) :
     (ULift.algEquiv (R := R).symm a).down = a :=
   rfl
@@ -1044,11 +1046,13 @@ lemma AlgHom.ulift_apply (f : S →ₐ[R] T) (x : ULift S) :
 
 end
 
-/-- If an `R`-algebra `A` is isomorphic to `R` as `R`-module, then the canonical map `R → A` is an
+/--
+If an `R`-algebra `A` is isomorphic to `R` as `R`-module, then the canonical map `R → A` is an
 equivalence of `R`-algebras.
 
 Note that if `e : R ≃ₗ[R] A` is the linear equivalence, then this is not the same as the equivalence
-of algebras provided here unless `e 1 = 1`. -/
+of algebras provided here unless `e 1 = 1`.
+-/
 @[simps] def LinearEquiv.algEquivOfRing
     {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
     (e : R ≃ₗ[R] A) : R ≃ₐ[R] A where

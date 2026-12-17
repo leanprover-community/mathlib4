@@ -9,6 +9,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The zero and limit cases in the induction for Nöbeling's theorem
 
@@ -19,7 +22,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -96,7 +99,7 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     exact Submodule.mem_top
 
 instance (α : Type*) [TopologicalSpace α] : HasUniqueDiv (LocallyConstant α ℤ) :=
-  LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
+  FunLike.coeAddMonoidHom_injective.hasUniqueDiv (FunLike.coeAddMonoidHom (LocallyConstant α ℤ) _ _)
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :
     LinearIndependent ℤ (eval ({fun _ ↦ false} : Set (I → Bool))) :=
@@ -121,7 +124,6 @@ directed union is in bijection with the good products w.r.t. `π C (ord I · < o
 ### Main definitions
 
 * `GoodProducts.smaller` is the image of good products coming from a smaller ordinal.
-
 * `GoodProducts.range_equiv`: The image of the `GoodProducts` in `C` is equivalent to the union of
   `smaller C o'` over all ordinals `o' < o`.
 

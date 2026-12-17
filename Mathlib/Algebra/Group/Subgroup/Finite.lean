@@ -12,6 +12,9 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.Algebra.Group.Submonoid.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgroups
 
@@ -43,7 +46,6 @@ end Subgroup
 /-!
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
-
 
 namespace Subgroup
 

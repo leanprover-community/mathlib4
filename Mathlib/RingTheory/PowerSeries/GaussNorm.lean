@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.GaussNorm
 public import Mathlib.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gauss norm for power series
 
@@ -27,7 +30,6 @@ In case `f` is a polynomial, `v` is a non-negative function with `v 0 = 0` and `
 
 * `PowerSeries.gaussNorm_nonneg`: if `v` is a non-negative function, then the Gauss norm is
   non-negative.
-
 * `PowerSeries.gaussNorm_eq_zero_iff`: if `v` is a non-negative function and `v x = 0 ↔ x = 0` for
   all `x : R` and `c` is positive, then the Gauss norm is zero if and only if the power series is
   zero.
@@ -79,9 +81,6 @@ lemma HasGaussNorm.hasMvGaussNorm (h : HasGaussNorm v c f) :
     obtain ⟨y, hy⟩ := h
     use Finsupp.uniqueEquiv () y
     simpa [coeff, show (Finsupp.single () (y PUnit.unit)) = y by grind]
-
-@[deprecated (since := "2026-05-06")]
-alias HasGaussNorm.HasMvGaussNorm := HasGaussNorm.hasMvGaussNorm
 
 theorem gaussNorm_zero (vZero : v 0 = 0) : gaussNorm v c 0 = 0 :=
   MvPowerSeries.gaussNorm_zero v (fun _ ↦ c) vZero

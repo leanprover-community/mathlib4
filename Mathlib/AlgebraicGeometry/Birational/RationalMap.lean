@@ -82,7 +82,7 @@ lemma ext (f g : X.PartialMap Y) (e : f.domain = g.domain)
   exact ⟨e, H⟩
 
 /-- The restriction of a partial map to a smaller domain. -/
-@[simps hom domain]
+@[implicit_reducible, simps hom domain]
 noncomputable
 def restrict (f : X.PartialMap Y) (U : X.Opens)
     (hU : Dense (U : Set X)) (hU' : U ≤ f.domain) : X.PartialMap Y where
@@ -90,18 +90,14 @@ def restrict (f : X.PartialMap Y) (U : X.Opens)
   dense_domain := hU
   hom := X.homOfLE hU' ≫ f.hom
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma restrict_id (f : X.PartialMap Y) : f.restrict f.domain f.dense_domain le_rfl = f := by
   ext1 <;> simp [restrict_domain]
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma restrict_id_hom (f : X.PartialMap Y) :
     (f.restrict f.domain f.dense_domain le_rfl).hom = f.hom := by
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma restrict_restrict (f : X.PartialMap Y)
     (U : X.Opens) (hU : Dense (U : Set X)) (hU' : U ≤ f.domain)
@@ -109,42 +105,36 @@ lemma restrict_restrict (f : X.PartialMap Y)
     (f.restrict U hU hU').restrict V hV hV' = f.restrict V hV (hV'.trans hU') := by
   ext1 <;> simp [restrict_domain]
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma restrict_restrict_hom (f : X.PartialMap Y)
     (U : X.Opens) (hU : Dense (U : Set X)) (hU' : U ≤ f.domain)
     (V : X.Opens) (hV : Dense (V : Set X)) (hV' : V ≤ U) :
     ((f.restrict U hU hU').restrict V hV hV').hom = (f.restrict V hV (hV'.trans hU')).hom := by
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 instance (f : X.PartialMap Y) (sX : X ⟶ S) (sY : Y ⟶ S) [f.IsOver sX sY] (U : X.Opens)
     (hU : Dense (U : Set X)) (hU' : U ≤ f.domain) : (f.restrict U hU hU').IsOver sX sY where
   over := by simp [f.over sX sY]
 
 /-- The composition of a partial map and a morphism on the right. -/
-@[simps]
+@[implicit_reducible, simps]
 def compHom (f : X.PartialMap Y) (g : Y ⟶ Z) : X.PartialMap Z where
   domain := f.domain
   dense_domain := f.dense_domain
   hom := f.hom ≫ g
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma compHom_id (f : X.PartialMap Y) : f.compHom (𝟙 Y) = f := by
   ext <;> simp
 
-set_option backward.defeqAttrib.useBackward true in
 lemma IsOver.compHom {f : X.PartialMap Y} {sX : X ⟶ S} {sY : Y ⟶ S} (hf : f.IsOver sX sY)
     {g : Y ⟶ Z} {sZ : Z ⟶ S} (hg : g ≫ sZ = sY) : (f.compHom g).IsOver sX sZ where
   over := by simp [hg, hf.over]
 
 /-- A scheme morphism as a partial map. -/
-@[simps]
+@[implicit_reducible, simps]
 def _root_.AlgebraicGeometry.Scheme.Hom.toPartialMap (f : X ⟶ Y) :
     X.PartialMap Y := ⟨⊤, dense_univ, X.topIso.hom ≫ f⟩
 
-set_option backward.defeqAttrib.useBackward true in
 instance (f : X ⟶ Y) [IsDominant f] : IsDominant f.toPartialMap.hom := by
   dsimp
   have := Opens.isDominant_ι (X := X) (U := ⊤) dense_univ
@@ -157,13 +147,16 @@ variable (X) in
 /-- The identity partial map. -/
 protected abbrev id : X.PartialMap X := (𝟙 X : X ⟶ X).toPartialMap
 
-set_option backward.isDefEq.respectTransparency false in
+lemma id_domain : (PartialMap.id X).domain = ⊤ := rfl
+
+lemma id_hom : (PartialMap.id X).hom = X.topIso.hom := by
+  rw [Hom.toPartialMap_hom, Category.comp_id]
+
 @[simp]
 lemma id_compHom (f : X ⟶ Y) : (PartialMap.id X).compHom f = f.toPartialMap := by
   apply PartialMap.ext _ _ rfl
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 lemma _root_.AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap
     {f : X ⟶ Y} {sX : X ⟶ S} {sY : Y ⟶ S} (hf : f ≫ sY = sX) : f.toPartialMap.IsOver sX sY where
   over := by simp [hf]
@@ -176,8 +169,6 @@ lemma isOver_iff {f : X.PartialMap Y} {sX : X ⟶ S} {sY : Y ⟶ S} :
     f.IsOver sX sY ↔ (f.compHom sY).hom = f.domain.ι ≫ sX :=
   ⟨fun h ↦ h.over, fun h ↦ ⟨h⟩⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma isOver_iff_eq_restrict {f : X.PartialMap Y} {sX : X ⟶ S} {sY : Y ⟶ S} :
     f.IsOver sX sY ↔ f.compHom sY = sX.toPartialMap.restrict _ f.dense_domain (by simp) := by
   simp [isOver_iff, PartialMap.ext_iff]
@@ -250,14 +241,12 @@ lemma fromSpecStalkOfMem_ofFromSpecStalk (sX : X ⟶ S) (sY : Y ⟶ S) [Irreduci
     (ofFromSpecStalk sX sY φ h).fromSpecStalkOfMem (mem_domain_ofFromSpecStalk sX sY φ h) = φ :=
   (spread_out_of_isGermInjective' sX sY φ h).choose_spec.choose_spec.choose_spec.1.symm
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma fromSpecStalkOfMem_compHom (f : X.PartialMap Y) (g : Y ⟶ Z) (x) (hx) :
     (f.compHom g).fromSpecStalkOfMem (x := x) hx = f.fromSpecStalkOfMem hx ≫ g := by
   simp [fromSpecStalkOfMem]
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma fromSpecStalkOfMem_toPartialMap (f : X ⟶ Y) (x) :
     f.toPartialMap.fromSpecStalkOfMem (x := x) trivial = X.fromSpecStalk x ≫ f := by
@@ -277,7 +266,6 @@ lemma equiv_of_restrict_eq (f g : X.PartialMap Y) {W₁ W₂ : X.Opens} {hW₁ :
   subst e
   exact ⟨W₁, hW₁, hW₁', hW₂', congr($(H).hom)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[refl]
 lemma equiv.refl (f : X.PartialMap Y) : f.equiv f :=
   ⟨f.domain, f.dense_domain, by simp⟩
@@ -287,7 +275,6 @@ lemma equiv.symm {f g : X.PartialMap Y} : f.equiv g → g.equiv f := by
   intro ⟨W, hW, hWl, hWr, e⟩
   exact ⟨W, hW, hWr, hWl, e.symm⟩
 
-set_option backward.defeqAttrib.useBackward true in
 @[trans]
 lemma equiv.trans {f g h : X.PartialMap Y} : f.equiv g → g.equiv h → f.equiv h := by
   intro ⟨W₁, hW₁, hW₁l, hW₁r, e₁⟩ ⟨W₂, hW₂, hW₂l, hW₂r, e₂⟩
@@ -305,13 +292,19 @@ lemma equivalence_rel : Equivalence (@Scheme.PartialMap.equiv X Y) where
 
 instance : Setoid (X.PartialMap Y) := ⟨@PartialMap.equiv X Y, equivalence_rel⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma restrict_equiv (f : X.PartialMap Y) (U : X.Opens)
     (hU : Dense (U : Set X)) (hU' : U ≤ f.domain) : (f.restrict U hU hU').equiv f :=
   ⟨U, hU, le_rfl, hU', by simp⟩
 
-set_option backward.defeqAttrib.useBackward true in
+lemma equiv_id_iff (f : X.PartialMap X) :
+    f.equiv (PartialMap.id X) ↔ ∃ (U : Opens X) (hU₁ : Dense (U : Set X)) (hU₂ : U ≤ f.domain),
+      (f.restrict U hU₁ hU₂).hom = U.ι := by
+  constructor
+  · intro ⟨U, hU₁, hU₂, w, e⟩
+    exact ⟨U, hU₁, hU₂, by simpa using homOfLE_ι X w ▸ e⟩
+  · intro ⟨U, hU₁, hU₂, e⟩
+    refine ⟨U, hU₁, hU₂, le_top, by simpa using (homOfLE_ι X le_top).symm ▸ e⟩
+
 set_option backward.isDefEq.respectTransparency false in
 lemma equiv_of_fromSpecStalkOfMem_eq [IrreducibleSpace X]
     {x : X} [X.IsGermInjectiveAt x] (f g : X.PartialMap Y)
@@ -336,7 +329,6 @@ lemma equiv_of_fromSpecStalkOfMem_eq [IrreducibleSpace X]
     simpa only [fromSpecStalkOfMem, restrict_domain, Opens.fromSpecStalkOfMem, Spec.map_inv,
       restrict_hom, Category.assoc, IsIso.eq_inv_comp, IsIso.hom_inv_id_assoc] using H
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Two partial maps from reduced schemes to separated schemes are equivalent if and only if
 they are equal on **any** open dense subset. -/
 lemma equiv_iff_of_isSeparated_of_le (sX : X ⟶ S) (sY : Y ⟶ S) [IsReduced X]
@@ -362,7 +354,6 @@ lemma equiv_iff_of_isSeparated (sX : X ⟶ S) (sY : Y ⟶ S) [IsReduced X] [IsSe
         inf_le_right).hom :=
   equiv_iff_of_isSeparated_of_le sX sY _ _ _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Two partial maps from reduced schemes to separated schemes with the same domain are equivalent
 if and only if they are equal. -/
 lemma equiv_iff_of_domain_eq_of_isSeparated (sX : X ⟶ S) (sY : Y ⟶ S) [IsReduced X]
@@ -374,8 +365,6 @@ lemma equiv_iff_of_domain_eq_of_isSeparated (sX : X ⟶ S) (sY : Y ⟶ S) [IsRed
   obtain rfl : Uf = Ug := hfg
   simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A partial map from a reduced scheme to a separated scheme is equivalent to a morphism
 if and only if it is equal to the restriction of the morphism. -/
 lemma equiv_toPartialMap_iff_of_isSeparated (sX : X ⟶ S) (sY : Y ⟶ S) [IsReduced X]
@@ -450,8 +439,6 @@ lemma RationalMap.exists_partialMap_over (f : X ⤏ Y) (sX : X ⟶ S) (sY : Y �
     ∃ g : X.PartialMap Y, g.IsOver sX sY ∧ g.toRationalMap = f :=
   IsOver.exists_partialMap_over
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The composition of a rational map and a morphism on the right. -/
 def RationalMap.compHom (f : X ⤏ Y) (g : Y ⟶ Z) : X ⤏ Z := by
   refine Quotient.map (PartialMap.compHom · g) ?_ f
@@ -476,15 +463,12 @@ lemma RationalMap.IsOver.compHom {f : X ⤏ Y} {sX : X ⟶ S} {sY : Y ⟶ S} (hf
     obtain ⟨f', hf', rfl⟩ := hf.exists_partialMap_over
     exact ⟨f'.compHom g, hf'.compHom hg, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma PartialMap.exists_restrict_isOver (f : X.PartialMap Y) (sX : X ⟶ S) (sY : Y ⟶ S)
     [f.toRationalMap.IsOver sX sY] : ∃ U hU hU', (f.restrict U hU hU').IsOver sX sY := by
   obtain ⟨f', hf₁, hf₂⟩ := f.toRationalMap.exists_partialMap_over sX sY
   obtain ⟨U, hU, hUl, hUr, e⟩ := PartialMap.toRationalMap_eq_iff.mp hf₂
   exact ⟨U, hU, hUr, ⟨by rw [← e, (f'.restrict U hU hUl).over sX sY]; rfl⟩⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 lemma RationalMap.isOver_iff {f : X ⤏ Y} {sX : X ⟶ S} {sY : Y ⟶ S} :
     f.IsOver sX sY ↔ f.compHom sY = sX.toRationalMap := by
   constructor
@@ -497,8 +481,6 @@ lemma RationalMap.isOver_iff {f : X ⤏ Y} {sX : X ⟶ S} {sY : Y ⟶ S} :
     obtain ⟨U, hU, hUl, hUr, e⟩ := PartialMap.toRationalMap_eq_iff.mp e
     exact ⟨⟨f.restrict U hU hUl, ⟨by simpa using! e⟩, by simp⟩⟩
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma PartialMap.isOver_toRationalMap_iff_of_isSeparated {sX : X ⟶ S} {sY : Y ⟶ S} [IsReduced X]
     [S.IsSeparated] {f : X.PartialMap Y} :
     f.toRationalMap.IsOver sX sY ↔ f.IsOver sX sY := by
@@ -510,7 +492,6 @@ lemma PartialMap.isOver_toRationalMap_iff_of_isSeparated {sX : X ⟶ S} {sY : Y 
 
 section functionField
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A rational map restricts to a map from `Spec K(X)`. -/
 noncomputable
 def RationalMap.fromFunctionField [IrreducibleSpace X] (f : X ⤏ Y) :
@@ -549,8 +530,6 @@ lemma RationalMap.eq_of_fromFunctionField_eq [IsIntegral X] (f g : X.RationalMap
   refine PartialMap.toRationalMap_eq_iff.mpr ?_
   exact PartialMap.equiv_of_fromSpecStalkOfMem_eq _ _ _ _ H
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /--
 Given `S`-schemes `X` and `Y` such that `Y` is locally of finite type and `X` is integral,
 `S`-morphisms `Spec K(X) ⟶ Y` correspond bijectively to `S`-rational maps from `X` to `Y`.
@@ -640,7 +619,6 @@ def RationalMap.toPartialMap [IsReduced X] [Y.IsSeparated] (f : X ⤏ Y) : X.Par
   · dsimp; congr 1; simp [g, ← cancel_mono (Opens.ι _)]
   · rw [← PartialMap.toRationalMap_eq_iff, hg₁, hg₁]
 
-set_option backward.defeqAttrib.useBackward true in
 lemma PartialMap.toPartialMap_toRationalMap_restrict [IsReduced X] [Y.IsSeparated]
     (f : X.PartialMap Y) : (f.toRationalMap.toPartialMap.restrict _ f.dense_domain
       f.le_domain_toRationalMap).hom = f.hom := by
@@ -652,8 +630,7 @@ lemma PartialMap.toPartialMap_toRationalMap_restrict [IsReduced X] [Y.IsSeparate
       (toRationalMap_eq_iff.mp H.choose_spec.1)
   exact ((ext_iff _ _).mp this.symm).choose_spec.symm
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma RationalMap.toRationalMap_toPartialMap [IsReduced X] [Y.IsSeparated]
     (f : X ⤏ Y) : f.toPartialMap.toRationalMap = f := by

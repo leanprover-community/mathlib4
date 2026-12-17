@@ -14,7 +14,7 @@ In this file we show properties about measure theory in products of measurable g
 and properties of iterated integrals in measurable groups.
 
 These lemmas show the uniqueness of left invariant measures on measurable groups, up to
-scaling. In this file we follow the proof and refer to the book *Measure Theory* by Paul Halmos.
+scaling. In this file we follow the proof and refer to the book _Measure Theory_ by Paul Halmos.
 
 The idea of the proof is to use the translation invariance of measures to prove `μ(t) = c * μ(s)`
 for two sets `s` and `t`, where `c` is a constant that does not depend on `μ`. Let `e` and `f` be
@@ -40,7 +40,6 @@ setting, see the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -461,20 +460,20 @@ theorem quasiMeasurePreserving_div [IsMulLeftInvariant μ] :
   (quasiMeasurePreserving_div_of_right_invariant μ.inv ν).mono
     ((absolutelyContinuous_inv μ).prod AbsolutelyContinuous.rfl) (inv_absolutelyContinuous μ)
 
-/-- A *left*-invariant measure is quasi-preserved by *right*-multiplication.
+/-- A _left_-invariant measure is quasi-preserved by _right_-multiplication.
 This should not be confused with `(measurePreserving_mul_right μ g).quasiMeasurePreserving`. -/
 @[to_additive (attr := fun_prop)
-/-- A *left*-invariant measure is quasi-preserved by *right*-addition.
+/-- A _left_-invariant measure is quasi-preserved by _right_-addition.
 This should not be confused with `(measurePreserving_add_right μ g).quasiMeasurePreserving`. -/]
 theorem quasiMeasurePreserving_mul_right [IsMulLeftInvariant μ] (g : G) :
     QuasiMeasurePreserving (fun h : G => h * g) μ μ := by
   refine ⟨(measurable_mul_const g).aemeasurable, AbsolutelyContinuous.mk fun s hs => ?_⟩
   rw [map_apply (measurable_mul_const g) hs, measure_mul_right_null]; exact id
 
-/-- A *right*-invariant measure is quasi-preserved by *left*-multiplication.
+/-- A _right_-invariant measure is quasi-preserved by _left_-multiplication.
 This should not be confused with `(measurePreserving_mul_left μ g).quasiMeasurePreserving`. -/
 @[to_additive (attr := fun_prop)
-/-- A *right*-invariant measure is quasi-preserved by *left*-addition.
+/-- A _right_-invariant measure is quasi-preserved by _left_-addition.
 This should not be confused with `(measurePreserving_add_left μ g).quasiMeasurePreserving`. -/]
 theorem quasiMeasurePreserving_mul_left [IsMulRightInvariant μ] (g : G) :
     QuasiMeasurePreserving (fun h : G => g * h) μ μ := by

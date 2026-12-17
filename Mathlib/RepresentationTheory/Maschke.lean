@@ -55,7 +55,6 @@ $$ \frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -). $$
 
 namespace LinearMap
 
-
 -- At first we work with any `[CommRing k]`, and add the assumption that
 -- `IsUnit (Fintype.card G : k)` when it is required.
 variable {k : Type*} [CommRing k] {G : Type*} [Group G]
@@ -84,7 +83,8 @@ end
 
 variable (G) [Fintype G]
 
-/-- The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
+/--
+The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
 
 (We postpone dividing by the size of the group as long as possible.)
 -/

@@ -19,7 +19,6 @@ This file develops some additional material on ordered monoids.
 
 @[expose] public section
 
-
 open Function
 
 universe u
@@ -79,3 +78,7 @@ See also `OrderIso.mulRight` when working in an ordered group. -/
 def OrderEmbedding.mulRight {α : Type*} [Mul α] [LinearOrder α]
     [MulRightStrictMono α] (m : α) : α ↪o α :=
   OrderEmbedding.ofStrictMono (fun n => n * m) mul_left_strictMono
+
+instance (priority := low) IsDiscreteOrder.toIsOrderedAddMonoid {M : Type*} [PartialOrder M]
+    [IsDiscreteOrder M] [AddCommMonoid M] : IsOrderedAddMonoid M where
+  add_le_add_left _ _ hab _ := by rw [eq_of_le hab]

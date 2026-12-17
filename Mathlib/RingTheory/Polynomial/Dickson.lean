@@ -14,6 +14,9 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.EuclideanDomain.Field
 import Mathlib.Algebra.Polynomial.Roots
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dickson polynomials
 
@@ -39,7 +42,7 @@ When `a=0` they are just the family of monomials `X ^ n`.
 
 ## References
 
-* [R. Lidl, G. L. Mullen and G. Turnwald, _Dickson polynomials_][MR1237403]
+* {cite "MR1237403"}[R. Lidl, G. L. Mullen and G. Turnwald, _Dickson polynomials_]
 
 ## TODO
 
@@ -51,7 +54,6 @@ When `a=0` they are just the family of monomials `X ^ n`.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

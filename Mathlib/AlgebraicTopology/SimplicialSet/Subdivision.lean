@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 public import Mathlib.Order.NonemptyFiniteChains
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The subdivision functors
 
@@ -25,7 +28,7 @@ and its right adjoint `ex`.
 
 ## References
 
-* [J. F. Jardine, *Simplicial approximation*][jardine-2004]
+* {cite "jardine-2004"}[J. F. Jardine, _Simplicial approximation_]
 -/
 
 @[expose] public section
