@@ -83,17 +83,18 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
   that `‖B x (u⁻¹ • y)‖ ≤ 1`. Since `x ∈ B.flip.polar (B.polar s)`, we must show
   `u⁻¹ • y ∈ B.polar s`, i.e., `‖B a y‖ ≤ u` for all `a ∈ s`, which follows from separation. -/
   have hu' : (u : 𝕜) ≠ 0 := by simpa using hu.ne'
+  have hyu' : ∀ a ∈ closedAbsConvexHull 𝕜 s, ‖B a y‖ < u := by
+    simpa using (absConvex_convexClosedHull.1.image (toStrongDual B y : E →ₗ[𝕜] 𝕜))
+      |>.forall_ofReal_norm (P := (RCLike.re · < u)) (by simpa using hfu)
   apply (hux.trans_le (RCLike.re_le_norm _)).not_ge
   calc
     ‖toStrongDual B y x‖ = ‖B x ((u : 𝕜) • (u : 𝕜)⁻¹ • y)‖ := by simp [(smul_inv_smul₀ hu' y)]
     _ = u * ‖B x ((u : 𝕜)⁻¹ • y)‖ := by simp [abs_of_pos hu]
-    _ ≤ u := by
-      have hyu' : ∀ a ∈ closedAbsConvexHull 𝕜 s, ‖B a y‖ < u := by
-        simpa using (absConvex_convexClosedHull.1.image (toStrongDual B y : E →ₗ[𝕜] 𝕜))
-          |>.forall_ofReal_norm (P := (RCLike.re · < u)) (by simpa using hfu)
-      refine mul_le_of_le_one_right hu.le <| hx _ ?_
-      refine (B.inv_smul_mem_polar_iff hu').mpr fun a ha ↦ ?_
+    _ ≤ u * 1 := by
+      gcongr
+      refine hx _ <| (B.inv_smul_mem_polar_iff hu').mpr fun a ha ↦ ?_
       simpa [abs_of_pos hu] using (hyu' _ (subset_closedAbsConvexHull ha)).le
+    _ = u := by simp
 
 theorem flip_polar_polar_eq_closedAbsConvexHull_insert_zero [B.IsCompatibleDual] (s : Set E) :
     B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 (insert 0 s) := by
