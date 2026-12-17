@@ -633,7 +633,6 @@ theorem tendsto_atTop_addContent_iUnion_of_addContent_iUnion_eq_tsum
   have h n : m (f n) = ∑ i ∈ range (n + 1), m (disjointed f i) := by
     nth_rw 1 [← addContent_accumulate _ hC (disjoint_disjointed f) (hC.disjointed_mem hf),
     ← hf_mono.partialSups_eq, ← partialSups_disjointed, partialSups_eq_biSup, accumulate]
-    rfl
   simp_rw [h]
   refine (tendsto_add_atTop_iff_nat (f := (fun k ↦ ∑ i ∈ range k, m (disjointed f i))) 1).2 ?_
   exact ENNReal.tendsto_nat_tsum _
@@ -645,10 +644,10 @@ theorem isSigmaSubadditive_of_addContent_iUnion_eq_tsum {m : AddContent ℝ≥0�
     m.IsSigmaSubadditive := by
   intro f hf hf_Union
   have h_tendsto : Tendsto (fun n ↦ m (partialSups f n)) atTop (𝓝 (m (⋃ i, f i))) := by
-    rw [← iSup_eq_iUnion, ← iSup_partialSups_eq]
+    rw [← iSup_partialSups_eq]
     refine tendsto_atTop_addContent_iUnion_of_addContent_iUnion_eq_tsum hC m_iUnion
       (partialSups_monotone f) (hC.partialSups_mem hf) ?_
-    rwa [← iSup_eq_iUnion, iSup_partialSups_eq]
+    rwa [iSup_partialSups_eq]
   have h_tendsto' : Tendsto (fun n ↦ ∑ i ∈ range (n + 1), m (f i)) atTop (𝓝 (∑' i, m (f i))) := by
     rw [tendsto_add_atTop_iff_nat (f := (fun k ↦ ∑ i ∈ range k, m (f i))) 1]
     exact ENNReal.tendsto_nat_tsum _
