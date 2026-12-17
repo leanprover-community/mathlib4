@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SetFamily.Shadow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # UV-compressions
 
@@ -50,7 +53,6 @@ compression, UV-compression, shadow
 
 @[expose] public section
 
-
 open Finset
 
 variable {α : Type*}
@@ -69,7 +71,6 @@ theorem sup_sdiff_injOn [GeneralizedBooleanAlgebra α] (u v : α) :
 namespace UV
 
 /-! ### UV-compression in generalized Boolean algebras -/
-
 
 section GeneralizedBooleanAlgebra
 

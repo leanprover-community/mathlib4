@@ -8,16 +8,19 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.Topology.Homotopy.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homotopic maps induce naturally isomorphic functors
 
 ## Main definitions
 
-- `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
+* `FundamentalGroupoidFunctor.homotopicMapsNatIso H` The natural isomorphism
   between the induced functors `f : π(X) ⥤ π(Y)` and `g : π(X) ⥤ π(Y)`, given a homotopy
   `H : f ∼ g`
 
-- `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
+* `FundamentalGroupoidFunctor.equivOfHomotopyEquiv hequiv` The equivalence of the categories
   `π(X)` and `π(Y)` given a homotopy equivalence `hequiv : X ≃ₕ Y` between them.
 -/
 
@@ -30,12 +33,14 @@ universe u v
 open FundamentalGroupoid CategoryTheory FundamentalGroupoidFunctor
 open scoped FundamentalGroupoid unitInterval
 
-/-- Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
+/--
+Let `F` be a homotopy between two continuous maps `f g : C(X, Y)`.
 Given a path `p : Path x₁ x₂` in the domain, consider the following two paths in the codomain.
 One path goes along the image of `p` under `f`, then along the trajectory of `x₂` under `F`.
 The other path goes along the trajectory of `x₁` under `F`, then along the image of `p` under `g`.
 
-These two paths are homotopic. -/
+These two paths are homotopic.
+-/
 theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f g : C(X, Y)} (F : f.Homotopy g) {x₁ x₂ : X} (p : Path x₁ x₂) :
     ((p.map (map_continuous f)).trans (F.evalAt x₂)).Homotopic
@@ -43,7 +48,7 @@ theorem Path.Homotopic.map_trans_evalAt {X Y : Type*} [TopologicalSpace X] [Topo
   /- Let `G` be the continuous map on the unit square sending `(t, s)` to `F(t, p(s))`.
   Then our homotopy is the image under `G` of a homotopy
   between the two paths from `(0, 0)` to `(1, 1)` along the sides of the square. -/
-  set G : C(I × I, Y) := F.toContinuousMap.comp (.prodMap (.id _) p)
+  set G : C(I × I, Y) := F.toContinuousMap.comp (.prodMap (.id _) p.toContinuousMap)
   set p₁ : Path ((0, 0) : I × I) (1, 1) := .prod (.trans (.refl _) .id) (.trans .id (.refl _))
   set p₂ : Path ((0, 0) : I × I) (1, 1) := .prod (.trans .id (.refl _)) (.trans (.refl _) .id)
   set Fsq : p₁.Homotopy p₂ :=
@@ -98,8 +103,8 @@ in a slightly different manner.
 
 The proof was rewritten in 2025 for two reasons:
 
-- the new proof is much more straightforward;
-- the new proof is fully universe polymorphic.
+* the new proof is much more straightforward;
+* the new proof is fully universe polymorphic.
 
 TODO: review which of these definitions and theorems are useful for other reasons,
 then deprecate the rest of them.
@@ -194,7 +199,6 @@ Finally, `d`, the diagonal path, is H(0 ⟶ 1, p), the result of the induced `H`
 It is clear that the diagram commutes (`H₀ ≫ g(p) = d = f(p) ≫ H₁`), but unfortunately,
 many of the paths do not have defeq starting/ending points, so we end up needing some casting.
 -/
-
 
 /-- Interpret a homotopy `H : C(I × X, Y)` as a map `C(ULift I × X, Y)` -/
 def uliftMap : C(TopCat.of (ULift.{u} I × X), Y) :=

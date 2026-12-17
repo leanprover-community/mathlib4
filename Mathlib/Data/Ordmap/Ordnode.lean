@@ -123,11 +123,13 @@ local prefix:arg "ι" => Ordnode.singleton
 instance : Singleton α (Ordnode α) :=
   ⟨Ordnode.singleton⟩
 
-/-- O(1). Get the size of the set.
+/--
+O(1). Get the size of the set.
 
 ```
 size {2, 1, 1, 4} = 3
-``` -/
+```
+-/
 @[inline]
 def size : Ordnode α → ℕ
   | nil => 0
@@ -139,7 +141,8 @@ def size : Ordnode α → ℕ
     size (node sz l x r) = sz :=
   rfl
 
-/-- O(1). Is the set empty?
+/--
+O(1). Is the set empty?
 
 ```
 empty ∅ = tt
@@ -190,11 +193,13 @@ theorem toBinaryTree_toOrdNode (b : BinaryTree α) :
     toBinaryTree b.toOrdNode = b := by
   induction b with simp [BinaryTree.toOrdNode, toBinaryTree, * ]
 
-/-- Basic pretty printing for `Ordnode α` that shows the structure of the tree.
+/--
+Basic pretty printing for `Ordnode α` that shows the structure of the tree.
 
 ```
 repr {3, 1, 2, 4} = ((∅ 1 ∅) 2 ((∅ 3 ∅) 4 ∅))
-``` -/
+```
+-/
 def repr {α} [Repr α] (o : Ordnode α) (n : ℕ) : Std.Format :=
   match o with
   | nil => (Std.Format.text "∅")
@@ -332,12 +337,14 @@ def balance (l : Ordnode α) (x : α) (r : Ordnode α) : Ordnode α := by
             node (ls + rs + 1) (node (lls + size lrl + 1) ll lx lrl) lrx
               (node (size lrr + rs + 1) lrr x r)
 
-/-- O(n). Does every element of the map satisfy property `P`?
+/--
+O(n). Does every element of the map satisfy property `P`?
 
 ```
 All (fun x ↦ x < 5) {1, 2, 3} = True
 All (fun x ↦ x < 5) {1, 2, 3, 5} = False
-``` -/
+```
+-/
 def All (P : α → Prop) : Ordnode α → Prop
   | nil => True
   | node _ l x r => All P l ∧ P x ∧ All P r
@@ -349,7 +356,8 @@ instance All.decidable {P : α → Prop} : (t : Ordnode α) → [DecidablePred P
     have : Decidable (All P r) := All.decidable r
     inferInstanceAs <| Decidable (All P l ∧ P m ∧ All P r)
 
-/-- O(n). Does any element of the map satisfy property `P`?
+/--
+O(n). Does any element of the map satisfy property `P`?
 
 ```
 Any (fun x ↦ x < 2) {1, 2, 3} = True
@@ -367,21 +375,24 @@ instance Any.decidable {P : α → Prop} : (t : Ordnode α) → [DecidablePred P
     have : Decidable (Any P r) := Any.decidable r
     inferInstanceAs <| Decidable (Any P l ∨ P m ∨ Any P r)
 
-/-- O(n). Exact membership in the set. This is useful primarily for stating
+/--
+O(n). Exact membership in the set. This is useful primarily for stating
 correctness properties; use `∈` for a version that actually uses the BST property
 of the tree.
 
 ```
 Emem 2 {1, 2, 3} = true
 Emem 4 {1, 2, 3} = false
-``` -/
+```
+-/
 def Emem (x : α) : Ordnode α → Prop :=
   Any (Eq x)
 
 instance Emem.decidable (x : α) [DecidableEq α] (t : Ordnode α) : Decidable (Emem x t) :=
   inferInstanceAs <| Decidable (Any _ t)
 
-/-- O(n). Approximate membership in the set, that is, whether some element in the
+/--
+O(n). Approximate membership in the set, that is, whether some element in the
 set is equivalent to this one in the preorder. This is useful primarily for stating
 correctness properties; use `∈` for a version that actually uses the BST property
 of the tree.
@@ -522,12 +533,14 @@ def glue : Ordnode α → Ordnode α → Ordnode α
       let (m, r') := splitMin' rl rx rr
       balanceL l m r'
 
-/-- O(log(m + n)). Concatenate two trees that are ordered with respect to each other.
+/--
+O(log(m + n)). Concatenate two trees that are ordered with respect to each other.
 
 ```
 merge {1, 2} {3, 4} = {1, 2, 3, 4}
 merge {3, 4} {1, 2} = precondition violation
-``` -/
+```
+-/
 def merge (l : Ordnode α) : Ordnode α → Ordnode α :=
   (Ordnode.recOn (motive := fun _ => Ordnode α → Ordnode α) l fun r => r)
     fun ls ll lx lr _ IHlr r =>
@@ -538,35 +551,41 @@ def merge (l : Ordnode α) : Ordnode α → Ordnode α :=
             if delta * rs < ls then balanceR ll lx (IHlr <| node rs rl rx rr)
             else glue (node ls ll lx lr) (node rs rl rx rr)
 
-/-- O(log n). Insert an element above all the others, without any comparisons.
+/--
+O(log n). Insert an element above all the others, without any comparisons.
 (Assumes that the element is in fact above all the others).
 
 ```
 insertMax {1, 2} 4 = {1, 2, 4}
 insertMax {1, 2} 0 = precondition violation
-``` -/
+```
+-/
 def insertMax : Ordnode α → α → Ordnode α
   | nil, x => ι x
   | node _ l y r, x => balanceR l y (insertMax r x)
 
-/-- O(log n). Insert an element below all the others, without any comparisons.
+/--
+O(log n). Insert an element below all the others, without any comparisons.
 (Assumes that the element is in fact below all the others).
 
 ```
 insertMin {1, 2} 0 = {0, 1, 2}
 insertMin {1, 2} 4 = precondition violation
-``` -/
+```
+-/
 def insertMin (x : α) : Ordnode α → Ordnode α
   | nil => ι x
   | node _ l y r => balanceR (insertMin x l) y r
 
-/-- O(log(m+n)). Build a tree from an element between two trees, without any
+/--
+O(log(m+n)). Build a tree from an element between two trees, without any
 assumption on the relative sizes.
 
 ```
 link {1, 2} 4 {5, 6} = {1, 2, 4, 5, 6}
 link {1, 3} 2 {5} = precondition violation
-``` -/
+```
+-/
 def link (l : Ordnode α) (x : α) : Ordnode α → Ordnode α :=
   match l with
   | nil => insertMin x
@@ -578,23 +597,27 @@ def link (l : Ordnode α) (x : α) : Ordnode α → Ordnode α :=
       else if delta * rs < ls then balanceR ll lx (link lr x rr)
       else node' l x r
 
-/-- O(n). Filter the elements of a tree satisfying a predicate.
+/--
+O(n). Filter the elements of a tree satisfying a predicate.
 
 ```
 filter (fun x ↦ x < 3) {1, 2, 4} = {1, 2}
 filter (fun x ↦ x > 5) {1, 2, 4} = ∅
-``` -/
+```
+-/
 def filter (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α
   | nil => nil
   | node _ l x r => if p x then
                       link (filter p l) x (filter p r) else
                       merge (filter p l) (filter p r)
 
-/-- O(n). Split the elements of a tree into those satisfying, and not satisfying, a predicate.
+/--
+O(n). Split the elements of a tree into those satisfying, and not satisfying, a predicate.
 
 ```
 partition (fun x ↦ x < 3) {1, 2, 4} = ({1, 2}, {3})
-``` -/
+```
+-/
 def partition (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α × Ordnode α
   | nil => (nil, nil)
   | node _ l x r =>
@@ -602,62 +625,74 @@ def partition (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α ×
     let (r₁, r₂) := partition p r
     if p x then (link l₁ x r₁, merge l₂ r₂) else (merge l₁ r₁, link l₂ x r₂)
 
-/-- O(n). Map a function across a tree, without changing the structure. Only valid when
+/--
+O(n). Map a function across a tree, without changing the structure. Only valid when
 the function is strictly monotone, i.e. `x < y → f x < f y`.
 
 ```
 partition (fun x ↦ x + 2) {1, 2, 4} = {2, 3, 6}
 partition (fun x : ℕ ↦ x - 2) {1, 2, 4} = precondition violation
-``` -/
+```
+-/
 def map {β} (f : α → β) : Ordnode α → Ordnode β
   | nil => nil
   | node s l x r => node s (map f l) (f x) (map f r)
 
-/-- O(n). Fold a function across the structure of a tree.
+/--
+O(n). Fold a function across the structure of a tree.
 
 ```
 fold z f {1, 2, 4} = f (f z 1 z) 2 (f z 4 z)
 ```
 
 The exact structure of function applications depends on the tree and so
-is unspecified. -/
+is unspecified.
+-/
 def fold {β} (z : β) (f : β → α → β → β) : Ordnode α → β
   | nil => z
   | node _ l x r => f (fold z f l) x (fold z f r)
 
-/-- O(n). Fold a function from left to right (in increasing order) across the tree.
+/--
+O(n). Fold a function from left to right (in increasing order) across the tree.
 
 ```
 foldl f z {1, 2, 4} = f (f (f z 1) 2) 4
-``` -/
+```
+-/
 def foldl {β} (f : β → α → β) : β → Ordnode α → β
   | z, nil => z
   | z, node _ l x r => foldl f (f (foldl f z l) x) r
 
-/-- O(n). Fold a function from right to left (in decreasing order) across the tree.
+/--
+O(n). Fold a function from right to left (in decreasing order) across the tree.
 
 ```
 foldr f {1, 2, 4} z = f 1 (f 2 (f 4 z))
-``` -/
+```
+-/
 def foldr {β} (f : α → β → β) : Ordnode α → β → β
   | nil, z => z
   | node _ l x r, z => foldr f l (f x (foldr f r z))
 
-/-- O(n). Build a list of elements in ascending order from the tree.
+/--
+O(n). Build a list of elements in ascending order from the tree.
 
 ```
 toList {1, 2, 4} = [1, 2, 4]
 toList {2, 1, 1, 4} = [1, 2, 4]
-``` -/
+```
+-/
 def toList (t : Ordnode α) : List α :=
   foldr List.cons t []
 
-/-- O(n). Build a list of elements in descending order from the tree.
+/--
+O(n). Build a list of elements in descending order from the tree.
 
 ```
 toRevList {1, 2, 4} = [4, 2, 1]
 toRevList {2, 1, 1, 4} = [4, 2, 1]
-``` -/
+```
+-/
 def toRevList (t : Ordnode α) : List α :=
   foldl (flip List.cons) [] t
 
@@ -737,12 +772,14 @@ def nth : Ordnode α → ℕ → Option α
     | some 0 => some x
     | some (j + 1) => nth r j
 
-/-- O(log n). Remove the `i`th element of the set, by its index from left to right.
+/--
+O(log n). Remove the `i`th element of the set, by its index from left to right.
 
 ```
 remove_nth {a, b, c, d} 2 = {a, b, d}
 remove_nth {a, b, c, d} 5 = {a, b, c, d}
-``` -/
+```
+-/
 def removeNth : Ordnode α → ℕ → Ordnode α
   | nil, _ => nil
   | node _ l x r, i =>
@@ -751,13 +788,15 @@ def removeNth : Ordnode α → ℕ → Ordnode α
     | some 0 => glue l r
     | some (j + 1) => balanceL l x (removeNth r j)
 
-/-- Auxiliary definition for `take`. (Can also be used in lieu of `take` if you know the
+/--
+Auxiliary definition for `take`. (Can also be used in lieu of `take` if you know the
 index is within the range of the data structure.)
 
 ```
 takeAux {a, b, c, d} 2 = {a, b}
 takeAux {a, b, c, d} 5 = {a, b, c, d}
-``` -/
+```
+-/
 def takeAux : Ordnode α → ℕ → Ordnode α
   | nil, _ => nil
   | node _ l x r, i =>
@@ -768,22 +807,26 @@ def takeAux : Ordnode α → ℕ → Ordnode α
       | some 0 => l
       | some (j + 1) => link l x (takeAux r j)
 
-/-- O(log n). Get the first `i` elements of the set, counted from the left.
+/--
+O(log n). Get the first `i` elements of the set, counted from the left.
 
 ```
 take 2 {a, b, c, d} = {a, b}
 take 5 {a, b, c, d} = {a, b, c, d}
-``` -/
+```
+-/
 def take (i : ℕ) (t : Ordnode α) : Ordnode α :=
   if size t ≤ i then t else takeAux t i
 
-/-- Auxiliary definition for `drop`. (Can also be used in lieu of `drop` if you know the
+/--
+Auxiliary definition for `drop`. (Can also be used in lieu of `drop` if you know the
 index is within the range of the data structure.)
 
 ```
 drop_aux {a, b, c, d} 2 = {c, d}
 drop_aux {a, b, c, d} 5 = ∅
-``` -/
+```
+-/
 def dropAux : Ordnode α → ℕ → Ordnode α
   | nil, _ => nil
   | t@(node _ l x r), i =>
@@ -794,22 +837,26 @@ def dropAux : Ordnode α → ℕ → Ordnode α
       | some 0 => insertMin x r
       | some (j + 1) => dropAux r j
 
-/-- O(log n). Remove the first `i` elements of the set, counted from the left.
+/--
+O(log n). Remove the first `i` elements of the set, counted from the left.
 
 ```
 drop 2 {a, b, c, d} = {c, d}
 drop 5 {a, b, c, d} = ∅
-``` -/
+```
+-/
 def drop (i : ℕ) (t : Ordnode α) : Ordnode α :=
   if size t ≤ i then nil else dropAux t i
 
-/-- Auxiliary definition for `splitAt`. (Can also be used in lieu of `splitAt` if you know the
+/--
+Auxiliary definition for `splitAt`. (Can also be used in lieu of `splitAt` if you know the
 index is within the range of the data structure.)
 
 ```
 splitAtAux {a, b, c, d} 2 = ({a, b}, {c, d})
 splitAtAux {a, b, c, d} 5 = ({a, b, c, d}, ∅)
-``` -/
+```
+-/
 def splitAtAux : Ordnode α → ℕ → Ordnode α × Ordnode α
   | nil, _ => (nil, nil)
   | t@(node _ l x r), i =>
@@ -824,44 +871,52 @@ def splitAtAux : Ordnode α → ℕ → Ordnode α × Ordnode α
         let (r₁, r₂) := splitAtAux r j
         (link l x r₁, r₂)
 
-/-- O(log n). Split a set at the `i`th element, getting the first `i` and everything else.
+/--
+O(log n). Split a set at the `i`th element, getting the first `i` and everything else.
 
 ```
 splitAt 2 {a, b, c, d} = ({a, b}, {c, d})
 splitAt 5 {a, b, c, d} = ({a, b, c, d}, ∅)
-``` -/
+```
+-/
 def splitAt (i : ℕ) (t : Ordnode α) : Ordnode α × Ordnode α :=
   if size t ≤ i then (t, nil) else splitAtAux t i
 
-/-- O(log n). Get an initial segment of the set that satisfies the predicate `p`.
+/--
+O(log n). Get an initial segment of the set that satisfies the predicate `p`.
 `p` is required to be antitone, that is, `x < y → p y → p x`.
 
 ```
 takeWhile (fun x ↦ x < 4) {1, 2, 3, 4, 5} = {1, 2, 3}
 takeWhile (fun x ↦ x > 4) {1, 2, 3, 4, 5} = precondition violation
-``` -/
+```
+-/
 def takeWhile (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α
   | nil => nil
   | node _ l x r => if p x then link l x (takeWhile p r) else takeWhile p l
 
-/-- O(log n). Remove an initial segment of the set that satisfies the predicate `p`.
+/--
+O(log n). Remove an initial segment of the set that satisfies the predicate `p`.
 `p` is required to be antitone, that is, `x < y → p y → p x`.
 
 ```
 dropWhile (fun x ↦ x < 4) {1, 2, 3, 4, 5} = {4, 5}
 dropWhile (fun x ↦ x > 4) {1, 2, 3, 4, 5} = precondition violation
-``` -/
+```
+-/
 def dropWhile (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α
   | nil => nil
   | node _ l x r => if p x then dropWhile p r else link (dropWhile p l) x r
 
-/-- O(log n). Split the set into those satisfying and not satisfying the predicate `p`.
+/--
+O(log n). Split the set into those satisfying and not satisfying the predicate `p`.
 `p` is required to be antitone, that is, `x < y → p y → p x`.
 
 ```
 span (fun x ↦ x < 4) {1, 2, 3, 4, 5} = ({1, 2, 3}, {4, 5})
 span (fun x ↦ x > 4) {1, 2, 3, 4, 5} = precondition violation
-``` -/
+```
+-/
 def span (p : α → Prop) [DecidablePred p] : Ordnode α → Ordnode α × Ordnode α
   | nil => (nil, nil)
   | node _ l x r =>
@@ -901,12 +956,14 @@ def ofAscListAux₂ : List α → Ordnode α → ℕ → Ordnode α
       ofAscListAux₂ ys (link l x r) (s <<< 1)
       termination_by l => l.length
 
-/-- O(n). Build a set from a list which is already sorted. Performs no comparisons.
+/--
+O(n). Build a set from a list which is already sorted. Performs no comparisons.
 
 ```
 ofAscList [1, 2, 3] = {1, 2, 3}
 ofAscList [3, 2, 1] = precondition violation
-``` -/
+```
+-/
 def ofAscList : List α → Ordnode α
   | [] => nil
   | x :: xs => ofAscListAux₂ xs (ι x) 1
@@ -915,7 +972,8 @@ section
 
 variable [LE α] [DecidableLE α]
 
-/-- O(log n). Does the set (approximately) contain the element `x`? That is,
+/--
+O(log n). Does the set (approximately) contain the element `x`? That is,
 is there an element that is equivalent to `x` in the order?
 
 ```
@@ -928,7 +986,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 (1, 1) ∈ {(0, 1), (1, 2)} = true
 (3, 1) ∈ {(0, 1), (1, 2)} = false
-``` -/
+```
+-/
 def mem (x : α) : Ordnode α → Bool
   | nil => false
   | node _ l y r =>
@@ -937,7 +996,8 @@ def mem (x : α) : Ordnode α → Bool
     | Ordering.eq => true
     | Ordering.gt => mem x r
 
-/-- O(log n). Retrieve an element in the set that is equivalent to `x` in the order,
+/--
+O(log n). Retrieve an element in the set that is equivalent to `x` in the order,
 if it exists.
 
 ```
@@ -950,7 +1010,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 find (1, 1) {(0, 1), (1, 2)} = some (1, 2)
 find (3, 1) {(0, 1), (1, 2)} = none
-``` -/
+```
+-/
 def find (x : α) : Ordnode α → Option α
   | nil => none
   | node _ l y r =>
@@ -965,7 +1026,8 @@ instance : Membership α (Ordnode α) :=
 instance mem.decidable (x : α) (t : Ordnode α) : Decidable (x ∈ t) :=
   Bool.decEq _ _
 
-/-- O(log n). Insert an element into the set, preserving balance and the BST property.
+/--
+O(log n). Insert an element into the set, preserving balance and the BST property.
 If an equivalent element is already in the set, the function `f` is used to generate
 the element to insert (being passed the current value in the set).
 
@@ -979,7 +1041,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 insertWith f (1, 1) {(0, 1), (1, 2)} = {(0, 1), f (1, 2)}
 insertWith f (3, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2), (3, 1)}
-``` -/
+```
+-/
 def insertWith (f : α → α) (x : α) : Ordnode α → Ordnode α
   | nil => ι x
   | node sz l y r =>
@@ -988,7 +1051,8 @@ def insertWith (f : α → α) (x : α) : Ordnode α → Ordnode α
     | Ordering.eq => node sz l (f y) r
     | Ordering.gt => balanceR l y (insertWith f x r)
 
-/-- O(log n). Modify an element in the set with the given function,
+/--
+O(log n). Modify an element in the set with the given function,
 doing nothing if the key is not found.
 Note that the element returned by `f` must be equivalent to `x`.
 
@@ -1002,7 +1066,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 adjustWith f (1, 1) {(0, 1), (1, 2)} = {(0, 1), f (1, 2)}
 adjustWith f (3, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2)}
-``` -/
+```
+-/
 def adjustWith (f : α → α) (x : α) : Ordnode α → Ordnode α
   | nil => nil
   | _t@(node sz l y r) =>
@@ -1011,7 +1076,8 @@ def adjustWith (f : α → α) (x : α) : Ordnode α → Ordnode α
     | Ordering.eq => node sz l (f y) r
     | Ordering.gt => node sz l y (adjustWith f x r)
 
-/-- O(log n). Modify an element in the set with the given function,
+/--
+O(log n). Modify an element in the set with the given function,
 doing nothing if the key is not found.
 Note that the element returned by `f` must be equivalent to `x`.
 
@@ -1019,7 +1085,8 @@ Note that the element returned by `f` must be equivalent to `x`.
 updateWith f 0 {1, 2, 3} = {1, 2, 3}
 updateWith f 1 {1, 2, 3} = {2, 3}     if f 1 = none
                          = {a, 2, 3}  if f 1 = some a
-``` -/
+```
+-/
 def updateWith (f : α → Option α) (x : α) : Ordnode α → Ordnode α
   | nil => nil
   | _t@(node sz l y r) =>
@@ -1031,7 +1098,8 @@ def updateWith (f : α → Option α) (x : α) : Ordnode α → Ordnode α
       | some a => node sz l a r
     | Ordering.gt => balanceL l y (updateWith f x r)
 
-/-- O(log n). Modify an element in the set with the given function,
+/--
+O(log n). Modify an element in the set with the given function,
 doing nothing if the key is not found.
 Note that the element returned by `f` must be equivalent to `x`.
 
@@ -1040,7 +1108,8 @@ alter f 0 {1, 2, 3} = {1, 2, 3}     if f none = none
                     = {a, 1, 2, 3}  if f none = some a
 alter f 1 {1, 2, 3} = {2, 3}     if f 1 = none
                     = {a, 2, 3}  if f 1 = some a
-``` -/
+```
+-/
 def alter (f : Option α → Option α) (x : α) : Ordnode α → Ordnode α
   | nil => Option.recOn (f none) nil Ordnode.singleton
   | _t@(node sz l y r) =>
@@ -1052,7 +1121,8 @@ def alter (f : Option α → Option α) (x : α) : Ordnode α → Ordnode α
       | some a => node sz l a r
     | Ordering.gt => balance l y (alter f x r)
 
-/-- O(log n). Insert an element into the set, preserving balance and the BST property.
+/--
+O(log n). Insert an element into the set, preserving balance and the BST property.
 If an equivalent element is already in the set, this replaces it.
 
 ```
@@ -1065,7 +1135,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 insert (1, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 1)}
 insert (3, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2), (3, 1)}
-``` -/
+```
+-/
 protected def insert (x : α) : Ordnode α → Ordnode α
   | nil => ι x
   | node sz l y r =>
@@ -1077,7 +1148,8 @@ protected def insert (x : α) : Ordnode α → Ordnode α
 instance : Insert α (Ordnode α) :=
   ⟨Ordnode.insert⟩
 
-/-- O(log n). Insert an element into the set, preserving balance and the BST property.
+/--
+O(log n). Insert an element into the set, preserving balance and the BST property.
 If an equivalent element is already in the set, the set is returned as is.
 
 ```
@@ -1090,7 +1162,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 insert' (1, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2)}
 insert' (3, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2), (3, 1)}
-``` -/
+```
+-/
 def insert' (x : α) : Ordnode α → Ordnode α
   | nil => ι x
   | t@(node _ l y r) =>
@@ -1099,7 +1172,8 @@ def insert' (x : α) : Ordnode α → Ordnode α
     | Ordering.eq => t
     | Ordering.gt => balanceR l y (insert' x r)
 
-/-- O(log n). Split the tree into those smaller than `x` and those greater than it.
+/--
+O(log n). Split the tree into those smaller than `x` and those greater than it.
 If an element equivalent to `x` is in the set, it is discarded.
 
 ```
@@ -1113,7 +1187,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 split (1, 1) {(0, 1), (1, 2)} = ({(0, 1)}, ∅)
 split (3, 1) {(0, 1), (1, 2)} = ({(0, 1), (1, 2)}, ∅)
-``` -/
+```
+-/
 def split (x : α) : Ordnode α → Ordnode α × Ordnode α
   | nil => (nil, nil)
   | node _ l y r =>
@@ -1126,7 +1201,8 @@ def split (x : α) : Ordnode α → Ordnode α × Ordnode α
       let (lt, gt) := split x r
       (link l y lt, gt)
 
-/-- O(log n). Split the tree into those smaller than `x` and those greater than it,
+/--
+O(log n). Split the tree into those smaller than `x` and those greater than it,
 plus an element equivalent to `x`, if it exists.
 
 ```
@@ -1140,7 +1216,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 split3 (1, 1) {(0, 1), (1, 2)} = ({(0, 1)}, some (1, 2), ∅)
 split3 (3, 1) {(0, 1), (1, 2)} = ({(0, 1), (1, 2)}, none, ∅)
-``` -/
+```
+-/
 def split3 (x : α) : Ordnode α → Ordnode α × Option α × Ordnode α
   | nil => (nil, none, nil)
   | node _ l y r =>
@@ -1153,7 +1230,8 @@ def split3 (x : α) : Ordnode α → Ordnode α × Option α × Ordnode α
       let (lt, f, gt) := split3 x r
       (link l y lt, f, gt)
 
-/-- O(log n). Remove an element from the set equivalent to `x`. Does nothing if there
+/--
+O(log n). Remove an element from the set equivalent to `x`. Does nothing if there
 is no such element.
 
 ```
@@ -1166,7 +1244,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 ```
 erase (1, 1) {(0, 1), (1, 2)} = {(0, 1)}
 erase (3, 1) {(0, 1), (1, 2)} = {(0, 1), (1, 2)}
-``` -/
+```
+-/
 def erase (x : α) : Ordnode α → Ordnode α
   | nil => nil
   | _t@(node _ l y r) =>
@@ -1180,13 +1259,15 @@ def findLtAux (x : α) : Ordnode α → α → α
   | nil, best => best
   | node _ l y r, best => if x ≤ y then findLtAux x l best else findLtAux x r y
 
-/-- O(log n). Get the largest element in the tree that is `< x`.
+/--
+O(log n). Get the largest element in the tree that is `< x`.
 
 ```
 findLt 2 {1, 2, 4} = some 1
 findLt 3 {1, 2, 4} = some 2
 findLt 0 {1, 2, 4} = none
-``` -/
+```
+-/
 def findLt (x : α) : Ordnode α → Option α
   | nil => none
   | node _ l y r => if x ≤ y then findLt x l else some (findLtAux x r y)
@@ -1196,13 +1277,15 @@ def findGtAux (x : α) : Ordnode α → α → α
   | nil, best => best
   | node _ l y r, best => if y ≤ x then findGtAux x r best else findGtAux x l y
 
-/-- O(log n). Get the smallest element in the tree that is `> x`.
+/--
+O(log n). Get the smallest element in the tree that is `> x`.
 
 ```
 findGt 2 {1, 2, 4} = some 4
 findGt 3 {1, 2, 4} = some 4
 findGt 4 {1, 2, 4} = none
-``` -/
+```
+-/
 def findGt (x : α) : Ordnode α → Option α
   | nil => none
   | node _ l y r => if y ≤ x then findGt x r else some (findGtAux x l y)
@@ -1216,13 +1299,15 @@ def findLeAux (x : α) : Ordnode α → α → α
     | Ordering.eq => y
     | Ordering.gt => findLeAux x r y
 
-/-- O(log n). Get the largest element in the tree that is `≤ x`.
+/--
+O(log n). Get the largest element in the tree that is `≤ x`.
 
 ```
 findLe 2 {1, 2, 4} = some 2
 findLe 3 {1, 2, 4} = some 2
 findLe 0 {1, 2, 4} = none
-``` -/
+```
+-/
 def findLe (x : α) : Ordnode α → Option α
   | nil => none
   | node _ l y r =>
@@ -1240,13 +1325,15 @@ def findGeAux (x : α) : Ordnode α → α → α
     | Ordering.eq => y
     | Ordering.gt => findGeAux x r best
 
-/-- O(log n). Get the smallest element in the tree that is `≥ x`.
+/--
+O(log n). Get the smallest element in the tree that is `≥ x`.
 
 ```
 findGe 2 {1, 2, 4} = some 2
 findGe 3 {1, 2, 4} = some 4
 findGe 5 {1, 2, 4} = none
-``` -/
+```
+-/
 def findGe (x : α) : Ordnode α → Option α
   | nil => none
   | node _ l y r =>
@@ -1264,14 +1351,16 @@ def findIndexAux (x : α) : Ordnode α → ℕ → Option ℕ
     | Ordering.eq => some (i + size l)
     | Ordering.gt => findIndexAux x r (i + size l + 1)
 
-/-- O(log n). Get the index, counting from the left,
+/--
+O(log n). Get the index, counting from the left,
 of an element equivalent to `x` if it exists.
 
 ```
 findIndex 2 {1, 2, 4} = some 1
 findIndex 4 {1, 2, 4} = some 2
 findIndex 5 {1, 2, 4} = none
-``` -/
+```
+-/
 def findIndex (x : α) (t : Ordnode α) : Option ℕ :=
   findIndexAux x t 0
 
@@ -1283,21 +1372,25 @@ def isSubsetAux : Ordnode α → Ordnode α → Bool
     let (lt, found, gt) := split3 x t
     found.isSome && isSubsetAux l lt && isSubsetAux r gt
 
-/-- O(m + n). Is every element of `t₁` equivalent to some element of `t₂`?
+/--
+O(m + n). Is every element of `t₁` equivalent to some element of `t₂`?
 
 ```
 is_subset {1, 4} {1, 2, 4} = tt
 is_subset {1, 3} {1, 2, 4} = ff
-``` -/
+```
+-/
 def isSubset (t₁ t₂ : Ordnode α) : Bool :=
   decide (size t₁ ≤ size t₂) && isSubsetAux t₁ t₂
 
-/-- O(m + n). Is every element of `t₁` not equivalent to any element of `t₂`?
+/--
+O(m + n). Is every element of `t₁` not equivalent to any element of `t₂`?
 
 ```
 disjoint {1, 3} {2, 4} = tt
 disjoint {1, 2} {2, 4} = ff
-``` -/
+```
+-/
 def disjoint : Ordnode α → Ordnode α → Bool
   | nil, _ => true
   | _, nil => true
@@ -1317,7 +1410,8 @@ Using a preorder on `ℕ × ℕ` that only compares the first coordinate:
 
 ```
 union {(1, 1)} {(0, 1), (1, 2)} = {(0, 1), (1, 1)}
-``` -/
+```
+-/
 def union : Ordnode α → Ordnode α → Ordnode α
   | t₁, nil => t₁
   | nil, t₂ => t₂

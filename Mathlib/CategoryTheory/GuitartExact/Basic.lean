@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.TwoSquare
 public import Mathlib.CategoryTheory.Limits.Final
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Guitart exact squares
 
@@ -38,13 +41,14 @@ derived functors.
 ## TODO
 
 * Define the notion of derivability structure from
-  [the paper by Kahn and Maltsiniotis][KahnMaltsiniotis2008] using Guitart exact squares
+  {cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis] using Guitart exact squares
   and construct (pointwise) derived functors using this notion
 
 ## References
+
 * https://ncatlab.org/nlab/show/exact+square
-* [René Guitart, *Relations et carrés exacts*][Guitart1980]
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+* {cite "Guitart1980"}[René Guitart, _Relations et carrés exacts_]
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

@@ -14,6 +14,9 @@ import Mathlib.Data.Set.Lattice.Indexed
 import Mathlib.Order.Bounds.Defs
 import Mathlib.Order.GaloisConnection.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofinal sets
 
@@ -24,7 +27,7 @@ For the cofinality of a set as a cardinal, see `Mathlib/SetTheory/Cardinal/Cofin
 
 ## TODO
 
-- Deprecate `Order.Cofinal` in favor of this predicate.
+* Deprecate `Order.Cofinal` in favor of this predicate.
 -/
 
 public section
@@ -81,7 +84,7 @@ theorem IsCofinal.image {f : α → β} {s : Set α} (hs : IsCofinal s)
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 theorem IsCofinal.trans {s : Set α} {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image (Subtype.mono_coe _) (by simpa)
+  ht.image (Subtype.val_monotone _) (by simpa)
 
 theorem GaloisConnection.isCofinal_range {f : β → α} {g : α → β} (h : GaloisConnection f g) :
     IsCofinal (range g) :=

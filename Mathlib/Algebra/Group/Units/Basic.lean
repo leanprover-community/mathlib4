@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.Lift
 public import Mathlib.Tactic.Subsingleton
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Units (i.e., invertible elements) of a monoid
@@ -214,7 +216,6 @@ end CommMonoid
 /-!
 ### `IsUnit` predicate
 -/
-
 
 section IsUnit
 

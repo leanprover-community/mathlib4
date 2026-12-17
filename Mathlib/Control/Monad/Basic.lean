@@ -8,7 +8,6 @@ module
 public import Batteries.Data.Except
 public import Mathlib.Logic.Equiv.Defs
 
-
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -21,7 +20,7 @@ set_option doc.verso.suggestions false
 * `functor_norm`
 * `monad_norm`
 
-## Implementation Details
+## Implementation notes
 
 Set of rewrite rules and automation for monads in general and
 `ReaderT`, `StateT`, `ExceptT` and `OptionT` in particular.

@@ -15,7 +15,7 @@ import Mathlib.Tactic.Positivity
 # Chebyshev polynomials over the reals: some extremal properties
 
 * Chebyshev polynomials have largest leading coefficient,
-following proof in https://math.stackexchange.com/a/978145/1277
+  following proof in https://math.stackexchange.com/a/978145/1277
 * Chebyshev polynomials maximize iterated derivatives at 1 and beyond
 
 ## Main statements
@@ -155,9 +155,10 @@ theorem sumNodes_eq_sumNodes_T_iff {n : ℕ} {c : ℕ → ℝ}
   have h_le {i : ℕ} (hi : i ∈ Finset.Iic n) :
     (-1) ^ i * P.eval (node n i) * ((-1) ^ i * c i) ≤
     (-1) ^ i * (T ℝ n).eval (node n i) * ((-1) ^ i * c i) := by
-    refine mul_le_mul_of_nonneg_right ?_ (le_of_lt (hcpos i (Finset.mem_Iic.mp hi)))
-    rw [eval_T_real_node hi, ← neg_pow', neg_neg, one_pow]
-    exact negOnePow_mul_le (hPbnd _ node_mem_Icc)
+    gcongr ?_ * _
+    · exact (hcpos i <| Finset.mem_Iic.mp hi).le
+    · rw [eval_T_real_node hi, ← neg_pow', neg_neg, one_pow]
+      exact negOnePow_mul_le (hPbnd _ node_mem_Icc)
   refine Finset.sum_lt_sum (fun i hi => h_le hi) ⟨i, hi, lt_of_le_of_ne (h_le hi) ?_⟩
   have := ne_of_lt (hcpos i (Finset.mem_Iic.mp hi))
   grind => ring

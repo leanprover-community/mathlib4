@@ -11,6 +11,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.LinearAlgebra.Eigenspace.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Joint eigenspaces of commuting symmetric operators
 
 This file collects various decomposition results for joint eigenspaces of commuting
@@ -139,11 +142,6 @@ theorem directSum_isInternal_of_pairwise_commute [DecidableEq (n → 𝕜)]
   rw [OrthogonalFamily.isInternal_iff]
   · rw [iSup_iInf_eq_top_of_commute hT hC, top_orthogonal_eq_bot]
   · exact orthogonalFamily_iInf_eigenspaces hT
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute :=
-  directSum_isInternal_of_pairwise_commute
 
 end RCLike
 

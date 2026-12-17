@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Data.Finset.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Difference of finite sets
 
@@ -39,7 +42,6 @@ namespace Finset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### sdiff -/
-
 
 section Sdiff
 

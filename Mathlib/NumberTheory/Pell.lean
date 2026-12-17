@@ -14,7 +14,7 @@ import Mathlib.Tactic.Qify
 /-!
 # Pell's Equation
 
-*Pell's Equation* is the equation $x^2 - d y^2 = 1$, where $d$ is a positive integer
+_Pell's Equation_ is the equation $x^2 - d y^2 = 1$, where $d$ is a positive integer
 that is not a square, and one is interested in solutions in integers $x$ and $y$.
 
 In this file, we aim at providing all of the essential theory of Pell's Equation for general $d$
@@ -32,7 +32,7 @@ $x^2 - d y^2 = 1$ has a nontrivial (i.e., with $y \ne 0$) solution in integers.
 
 See `Pell.exists_of_not_isSquare` and `Pell.Solution₁.exists_nontrivial_of_not_isSquare`.
 
-We then define the *fundamental solution* to be the solution
+We then define the _fundamental solution_ to be the solution
 with smallest $x$ among all solutions satisfying $x > 1$ and $y > 0$.
 We show that every solution is a power (in the sense of the group structure mentioned above)
 of the fundamental solution up to a (common) sign,
@@ -41,7 +41,7 @@ if and only if it is fundamental, see `Pell.pos_generator_iff_fundamental`.
 
 ## References
 
-* [K. Ireland, M. Rosen, *A classical introduction to modern number theory*
+* [K. Ireland, M. Rosen, _A classical introduction to modern number theory_
   (Section 17.5)][IrelandRosen1990]
 
 ## Tags
@@ -55,7 +55,6 @@ Pell's equation
 -/
 
 @[expose] public section
-
 
 namespace Pell
 
@@ -76,13 +75,14 @@ the "commutative group with distributive negation" structure from `↥(unitary (
 We then set up an API for `Pell.Solution₁ d`.
 -/
 
-
 open CharZero Zsqrtd
 
-/-- An element of `ℤ√d` has norm one (i.e., `a.re^2 - d*a.im^2 = 1`) if and only if
+/--
+An element of `ℤ√d` has norm one (i.e., `a.re^2 - d*a.im^2 = 1`) if and only if
 it is contained in the submonoid of unitary elements.
 
-TODO: merge this result with `Pell.isPell_iff_mem_unitary`. -/
+TODO: merge this result with `Pell.isPell_iff_mem_unitary`.
+-/
 theorem is_pell_solution_iff_mem_unitary {d : ℤ} {a : ℤ√d} :
     a.re ^ 2 - d * a.im ^ 2 = 1 ↔ a ∈ unitary (ℤ√d) := by
   rw [← norm_eq_one_iff_mem_unitary, norm_def, sq, sq, ← mul_assoc]
@@ -314,7 +314,6 @@ section Existence
 ### Existence of nontrivial solutions
 -/
 
-
 variable {d : ℤ}
 
 open Set Real
@@ -418,15 +417,14 @@ end Existence
 
 /-! ### Fundamental solutions
 
-We define the notion of a *fundamental solution* of Pell's equation and
+We define the notion of a _fundamental solution_ of Pell's equation and
 show that it exists and is unique (when `d` is positive and non-square)
 and generates the group of solutions up to sign.
 -/
 
-
 variable {d : ℤ}
 
-/-- We define a solution to be *fundamental* if it has `x > 1` and `y > 0`
+/-- We define a solution to be _fundamental_ if it has `x > 1` and `y > 0`
 and its `x` is the smallest possible among solutions with `x > 1`. -/
 def IsFundamental (a : Solution₁ d) : Prop :=
   1 < a.x ∧ 0 < a.y ∧ ∀ {b : Solution₁ d}, 1 < b.x → a.x ≤ b.x
@@ -570,7 +568,7 @@ theorem mul_inv_x_pos {a₁ : Solution₁ d} (h : IsFundamental a₁) {a : Solut
 the `x`-coordinate decreases. -/
 theorem mul_inv_x_lt_x {a₁ : Solution₁ d} (h : IsFundamental a₁) {a : Solution₁ d} (hax : 1 < a.x)
     (hay : 0 < a.y) : (a * a₁⁻¹).x < a.x := by
-  simp only [x_mul, x_inv, y_inv, mul_neg, add_neg_lt_iff_le_add']
+  simp only [x_mul, x_inv, y_inv, mul_neg, add_neg_lt_iff_le_add]
   refine lt_of_mul_lt_mul_left ?_ h.2.1.le
   calc a₁.y * (a.x * a₁.x)
     _ = a.x * a₁.y * a₁.x := by ring

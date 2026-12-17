@@ -34,7 +34,6 @@ generators, relations, group presentations
 
 @[expose] public section
 
-
 variable {α β : Type*}
 
 /-- Given a set of relations, `rels`, over a type `α`, `PresentedGroup` constructs the group with
@@ -124,7 +123,7 @@ theorem closure_range_of (rels : Set (FreeGroup α)) :
 @[induction_eliminator, to_additive (attr := induction_eliminator)]
 theorem induction_on {rels : Set (FreeGroup α)} {C : PresentedGroup rels → Prop}
     (x : PresentedGroup rels) (H : ∀ z, C (mk rels z)) : C x :=
-  Quotient.inductionOn' x H
+  Quotient.inductionOn x H
 
 @[to_additive]
 theorem generated_by (rels : Set (FreeGroup α)) (H : Subgroup (PresentedGroup rels))

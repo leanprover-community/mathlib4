@@ -9,6 +9,9 @@ public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Logic.Equiv.List
 public import Mathlib.Order.Preorder.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countable sets
 
@@ -18,7 +21,7 @@ and prove basic properties of this definition.
 Note that this definition does not provide a computable encoding.
 For a noncomputable conversion to `Encodable s`, use `Set.Countable.nonempty_encodable`.
 
-## Keywords
+## Tags
 
 sets, countable set
 -/
@@ -37,7 +40,8 @@ variable {α : Type u} {β : Type v} {γ : Type w} {ι : Sort x}
 
 namespace Set
 
-/-- A set `s` is countable if the corresponding subtype is countable,
+/--
+A set `s` is countable if the corresponding subtype is countable,
 i.e., there exists an injective map `f : s → ℕ`.
 
 Note that this is an abbreviation, so `hs : Set.Countable s` in the proof context

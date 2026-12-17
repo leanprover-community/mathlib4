@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dense embeddings
 
@@ -23,7 +26,6 @@ has to be `IsDenseInducing` (not necessarily injective).
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

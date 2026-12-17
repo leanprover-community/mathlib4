@@ -241,20 +241,20 @@ example (h : ∃ n : ℕ, 0 ≤ n) : ∃ n : ℤ, 0 ≤ n := by
   gconvert h using 1
 
 /--
-error: `gcongr` did not make progress.
-
+error: unsolved goals
+case hle
 h : ∃ᶠ (n : ℕ) in atTop, 0 ≤ n
-⊢ (∃ᶠ (n : ℕ) in atTop, 0 ≤ n) → ∃ᶠ (n : ℕ) in atBot, 0 ≤ n
+⊢ atTop ≤ atBot
 -/
 #guard_msgs in
 example (h : ∃ᶠ n : ℕ in atTop, 0 ≤ n) : ∃ᶠ n : ℕ in atBot, 0 ≤ n := by
   gconvert h using 1
 
 /--
-error: `gcongr` did not make progress.
-
+error: unsolved goals
+case h
 h : ∀ᶠ (n : ℕ) in atTop, 0 ≤ n
-⊢ (∀ᶠ (n : ℕ) in atTop, 0 ≤ n) → ∀ᶠ (n : ℕ) in atBot, 0 ≤ n
+⊢ atBot ≤ atTop
 -/
 #guard_msgs in
 example (h : ∀ᶠ n : ℕ in atTop, 0 ≤ n) : ∀ᶠ n : ℕ in atBot, 0 ≤ n := by
