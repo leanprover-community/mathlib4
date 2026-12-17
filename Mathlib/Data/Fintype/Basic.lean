@@ -182,7 +182,7 @@ instance PSigma.fintypePropRight {α : Type*} {β : α → Prop} [∀ a, Decidab
 
 instance PSigma.decidablePropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
     Decidable (Σ' a, β a) :=
-  decidable_of_iff (∃ a, β a) ⟨fun ⟨h₁, h₂⟩ => ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ => ⟨h₁, h₂⟩⟩
+  decidable_of_iff (∃ a, β a) ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩⟩
 
 instance pfunFintype (p : Prop) [Decidable p] (α : p → Type*) [∀ hp, Fintype (α hp)] :
     Fintype (∀ hp : p, α hp) :=
