@@ -5,10 +5,15 @@ Authors: Devon Tuma
 -/
 module
 
+public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Jacobson.Polynomial
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.Ideal
 
 import Mathlib.RingTheory.Artinian.Module
+import Mathlib.RingTheory.Localization.Integral
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

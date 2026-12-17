@@ -13,6 +13,7 @@ import Mathlib.FieldTheory.Minpoly.ConjRootClass
 import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
+import Mathlib.RingTheory.Localization.Integral
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

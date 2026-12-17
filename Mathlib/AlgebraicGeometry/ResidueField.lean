@@ -6,6 +6,7 @@ Authors: Andrew Yang
 module
 
 public import Mathlib.AlgebraicGeometry.Stalk
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 

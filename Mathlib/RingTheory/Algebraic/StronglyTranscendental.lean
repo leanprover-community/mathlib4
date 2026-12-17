@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.KrullDimension.Zero
 
 import Mathlib.RingTheory.LocalProperties.Reduced
+import Mathlib.RingTheory.Localization.Integral
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
