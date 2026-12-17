@@ -120,12 +120,68 @@ theorem limsup_pow_nnNorm_pow_one_div_le_spectralRadius (a : A) :
 alias limsup_pow_nnnorm_pow_one_div_le_spectralRadius :=
   limsup_pow_nnNorm_pow_one_div_le_spectralRadius
 
+end Complex
+
+end spectrum
+
+section NonUnital
+
+open WithLp
+
+variable [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
+  [CompleteSpace A]
+
+theorem limsup_mul_left_iterate_eNorm_rpow_one_div_le_spectralRadius (a : A) :
+    limsup (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop ≤ spectralRadius ℂ a := by
+  let b := toLp 1 (a : Unitization ℂ A)
+  have hb : spectralRadius ℂ b = spectralRadius ℂ a := by
+    rw [spectralRadius_eq_of_unital, ← AlgEquiv.spectrum_eq (unitizationAlgEquiv ℂ) b,
+      ← spectralRadius_eq_of_unital]
+    exact Unitization.spectralRadius_inr a
+  have hpow (n : ℕ) : b ^ (n + 1) = toLp 1 (Unitization.inr ((a * ·)^[n] a)) := by
+    rw [Unitization.inr_mul_left_iterate]
+    rfl
+  calc
+    _ = limsup (fun n : ℕ ↦ (‖b ^ (n + 1)‖₊ : ℝ≥0∞) ^ (1 / (n + 1 : ℕ) : ℝ)) atTop := by
+      congr! 2 with n
+      simp [hpow, unitization_nnNorm_inr, eNorm_eq_nnNorm]
+    _ ≤ spectralRadius ℂ b := by
+      rw [limsup_nat_add (fun n : ℕ ↦ (‖b ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) 1]
+      exact spectrum.limsup_pow_nnNorm_pow_one_div_le_spectralRadius b
+    _ = _ := hb
+
+/-- **Gelfand's formula**: Given an element `a : A` of a non-unital complex Banach algebra, the
+`spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1))`. -/
+theorem mul_left_iterate_eNorm_rpow_one_div_tendsto_nhds_spectralRadius (a : A) :
+    Tendsto (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop
+      (𝓝 (spectralRadius ℂ a)) :=
+  tendsto_of_le_liminf_of_limsup_le
+    (spectralRadius_le_liminf_mul_left_iterate_eNorm_rpow_one_div ℂ a)
+    (limsup_mul_left_iterate_eNorm_rpow_one_div_le_spectralRadius a)
+
+/-- **Gelfand's formula**: Given an element `a : A` of a non-unital complex Banach algebra, the
+`spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ ^ (1 / (n + 1))`. -/
+theorem mul_left_iterate_norm_rpow_one_div_tendsto_nhds_spectralRadius (a : A) :
+    Tendsto (fun n : ℕ ↦ ENNReal.ofReal (‖(a * ·)^[n] a‖ ^ (1 / (n + 1) : ℝ))) atTop
+      (𝓝 (spectralRadius ℂ a)) := by
+  convert mul_left_iterate_eNorm_rpow_one_div_tendsto_nhds_spectralRadius a using 2
+  rw [← ofReal_rpow_of_nonneg (norm_nonneg _) (by positivity), ofReal_norm]
+
+end NonUnital
+
+namespace spectrum
+
+section Complex
+
+variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+
 /-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖₊ ^ (1 / n)`. -/
 theorem pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
-    Tendsto (fun n : ℕ => (‖a ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) :=
-  tendsto_of_le_liminf_of_limsup_le (spectralRadius_le_liminf_pow_eNorm_rPow_one_div ℂ a)
-    (limsup_pow_nnNorm_pow_one_div_le_spectralRadius a)
+    Tendsto (fun n : ℕ => (‖a ^ n‖₊ : ℝ≥0∞) ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) := by
+  rw [← tendsto_add_atTop_iff_nat 1]
+  simpa only [mul_left_iterate_apply_self, eNorm_eq_nnNorm, Nat.cast_add, Nat.cast_one] using
+    mul_left_iterate_eNorm_rpow_one_div_tendsto_nhds_spectralRadius a
 
 @[deprecated (since := "2026-10-31")]
 alias pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius :=
@@ -237,31 +293,3 @@ end Complex
 
 end spectrum
 
-section NonUnital
-
-open WithLp
-
-variable [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A]
-  [CompleteSpace A]
-
-theorem iterate_mul_eNorm_rpow_one_div_tendsto_nhds_spectralRadius (a : A) :
-    Tendsto (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop
-      (𝓝 (spectralRadius ℂ a)) := by
-  let b := toLp 1 (a : Unitization ℂ A)
-  have hb : spectralRadius ℂ b = spectralRadius ℂ a := by
-    rw [spectralRadius_eq_of_unital, ← AlgEquiv.spectrum_eq (unitizationAlgEquiv ℂ) b,
-      ← spectralRadius_eq_of_unital]
-    exact Unitization.spectralRadius_inr a
-  have hpow (n : ℕ) : b ^ (n + 1) = toLp 1 ((a * ·)^[n] a : Unitization ℂ A) := by
-    induction n with
-    | zero => simp [b]
-    | succ n ih =>
-      rw [pow_succ', ih, Function.iterate_succ_apply', Unitization.inr_mul]
-      rfl
-  have := (spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius b).comp
-    (tendsto_add_atTop_nat 1)
-  rw [hb] at this
-  convert this using 2 with n
-  simp [hpow, unitization_nnNorm_inr, eNorm_eq_nnNorm]
-
-end NonUnital
