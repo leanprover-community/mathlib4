@@ -10,38 +10,28 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometr
 public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The enveloping C⋆-algebra of a Banach ⋆-algebra
 
-A *C⋆-seminorm* on a ⋆-algebra `A` is a submultiplicative seminorm `p` such that
-`p (star a * a) = p a * p a`. The completion of `A` for `p` is a C⋆-algebra `p.Completion`. If `A`
-is a Banach ⋆-algebra, then every C⋆-seminorm on `A` is bounded by the norm, so there is a largest
-one. The C⋆-algebra associated with it is the *enveloping C⋆-algebra* `CStarEnvelope A`, through
-which every ⋆-homomorphism from `A` into a C⋆-algebra factors uniquely.
+A _C⋆-seminorm_ on a ⋆-algebra `A` is a submultiplicative seminorm `p` with
+`p (star a * a) = p a * p a`, and the completion of `A` for `p` is a C⋆-algebra. On a Banach
+⋆-algebra every C⋆-seminorm is bounded by the norm, so there is a largest one; the associated
+C⋆-algebra is the enveloping C⋆-algebra `CStarEnvelope A`.
 
 ## Main definitions and results
 
-* `NonUnitalStarAlgHom.norm_apply_le_of_completeSpace`: a ⋆-homomorphism from a Banach ⋆-algebra
-  into a C⋆-algebra is norm contractive.
-* `CStarSeminorm A`: the C⋆-seminorms on `A`.
-* `CStarSeminorm.Completion p`: the C⋆-algebra associated with a C⋆-seminorm `p`, with the
-  ⋆-homomorphism `CStarSeminorm.ι p : A →⋆ₙₐ[ℂ] p.Completion` satisfying `‖p.ι a‖ = p a`.
-* `CStarSeminorm.le_norm`: on a Banach ⋆-algebra, every C⋆-seminorm is bounded by the norm.
-* `CStarSeminorm.universal A`: the largest C⋆-seminorm on a Banach ⋆-algebra `A`.
-* `CStarEnvelope A`: the enveloping C⋆-algebra of `A`, with `CStarEnvelope.ι` and
-  `CStarEnvelope.lift`, which together give the universal property `CStarEnvelope.liftEquiv`.
+* `CStarSeminorm.Completion p`: the C⋆-algebra associated with a C⋆-seminorm `p`.
+* `CStarEnvelope A`: the enveloping C⋆-algebra of a Banach ⋆-algebra `A`.
+* `CStarEnvelope.liftEquiv`: ⋆-homomorphisms from `A` into a C⋆-algebra `B` correspond to
+  ⋆-homomorphisms from `CStarEnvelope A` into `B`.
 
 ## Implementation notes
 
-* The condition `p (star a) = p a`, which is part of the definition of a C⋆-seminorm in
-  [Bourbaki][bourbaki2007b], follows from the other two, see `CStarSeminorm.map_star`.
-* Instead of completing the quotient of `A` by the kernel of `p`, we complete `A` for the
-  pseudometric defined by `p`; this completion is automatically separated.
-* We take the supremum over C⋆-seminorms rather than over ⋆-representations. This avoids
-  quantifying over C⋆-algebras (or Hilbert spaces) in some universe, so the universal property
-  holds for C⋆-algebras in arbitrary universes.
-* `UniformSpace.Completion` only carries a multiplication for unital rings, so the non-unital ring
-  structure on the completion is constructed here as local instances.
+The largest C⋆-seminorm is a supremum over C⋆-seminorms rather than over ⋆-representations, so
+that the universal property holds for C⋆-algebras in any universe.
 
 ## TODO
 
@@ -50,11 +40,7 @@ which every ⋆-homomorphism from `A` into a C⋆-algebra factors uniquely.
 
 ## References
 
-* [N. Bourbaki, *Théories spectrales*, Chapitre I, §6][bourbaki2007b]: n° 3, n° 6.
-
-## Tags
-
-C⋆-algebra, C⋆-seminorm, enveloping C⋆-algebra, Banach ⋆-algebra
+* {cite "bourbaki2007b"}[N. Bourbaki, _Théories spectrales_], Chapitre I, §6.
 -/
 
 @[expose] public section
@@ -143,7 +129,6 @@ theorem continuous_mul' : Continuous fun p : Completion α × Completion α ↦ 
   have di : IsDenseInducing (toCompl : α → Completion α) := isDenseInducing_coe
   exact (di.extend_Z_bilin di this :)
 
-/-- The multiplication on the completion of a non-unital seminormed ring is continuous. -/
 theorem instContinuousMul : ContinuousMul (Completion α) := ⟨continuous_mul'⟩
 
 attribute [local instance] instContinuousMul
@@ -204,8 +189,8 @@ end UniformSpace.Completion
 
 /-! ### C⋆-seminorms -/
 
-/-- A *C⋆-seminorm* (*semi-norme stellaire*) on a ⋆-algebra `A` is a submultiplicative seminorm
-satisfying the C⋆-identity `p (star a * a) = p a * p a`. -/
+/-- A C⋆-seminorm on a ⋆-algebra `A`: a submultiplicative seminorm satisfying the C⋆-identity
+`p (star a * a) = p a * p a`. -/
 structure CStarSeminorm (A : Type*) [NonUnitalRing A] [StarRing A] [Module ℂ A]
     extends Seminorm ℂ A where
   map_mul_le' (a b : A) : toFun (a * b) ≤ toFun a * toFun b
@@ -325,7 +310,7 @@ theorem norm_star_mul_self (x : WithSeminorm p) : ‖star x * x‖ = ‖x‖ * �
 
 end WithSeminorm
 
-/-- The C⋆-algebra associated with a C⋆-seminorm `p`: the separated completion of `A` for `p`. -/
+/-- The C⋆-algebra associated with a C⋆-seminorm `p`, i.e. the completion of `A` for `p`. -/
 def Completion (p : CStarSeminorm A) : Type _ :=
   UniformSpace.Completion (WithSeminorm p)
 
@@ -448,8 +433,8 @@ end CStarSeminorm
 variable (A : Type*) [NonUnitalNormedRing A] [StarRing A] [NormedStarGroup A] [NormedSpace ℂ A]
   [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A] [CompleteSpace A]
 
-/-- The enveloping C⋆-algebra of a Banach ⋆-algebra `A`: the C⋆-algebra associated with the
-largest C⋆-seminorm on `A`. -/
+/-- The enveloping C⋆-algebra of a Banach ⋆-algebra `A`, i.e. the completion of `A` for its
+largest C⋆-seminorm. -/
 def CStarEnvelope : Type _ :=
   (CStarSeminorm.universal A).Completion
 
@@ -498,7 +483,7 @@ theorem uniformContinuous_lift (φ : A →⋆ₙₐ[ℂ] B) :
   rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← map_sub, NNReal.coe_one, one_mul]
   exact norm_apply_le φ _
 
-/-- The underlying function of `CStarEnvelope.lift φ`. -/
+/-- Auxiliary definition for `CStarEnvelope.lift`. -/
 noncomputable def liftFun (φ : A →⋆ₙₐ[ℂ] B) : CStarEnvelope A → B :=
   UniformSpace.Completion.extension fun x ↦ φ ((CStarSeminorm.WithSeminorm.toWith _).symm x)
 
@@ -542,13 +527,11 @@ theorem lift_comp_ι (φ : A →⋆ₙₐ[ℂ] B) : (lift φ).comp ι = φ :=
   NonUnitalStarAlgHom.ext (lift_ι φ)
 
 open scoped CStarAlgebra in
-/-- Two ⋆-homomorphisms out of the enveloping C⋆-algebra which agree on `A` are equal. -/
 theorem ext_ι {ψ₁ ψ₂ : CStarEnvelope A →⋆ₙₐ[ℂ] B} (h : ∀ a, ψ₁ (ι a) = ψ₂ (ι a)) : ψ₁ = ψ₂ :=
   NonUnitalStarAlgHom.ext fun x ↦
     denseRange_ι.induction_on x (isClosed_eq (map_continuous ψ₁) (map_continuous ψ₂)) h
 
-/-- The universal property of the enveloping C⋆-algebra: ⋆-homomorphisms from `A` into a
-C⋆-algebra `B` correspond to ⋆-homomorphisms from `CStarEnvelope A` into `B`. -/
+/-- The universal property of the enveloping C⋆-algebra. -/
 @[simps]
 noncomputable def liftEquiv : (A →⋆ₙₐ[ℂ] B) ≃ (CStarEnvelope A →⋆ₙₐ[ℂ] B) where
   toFun := lift
