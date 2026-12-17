@@ -86,7 +86,7 @@ section DimensionLEOne
 variable [IsDomain A] [IsNoetherianRing A] [Ring.DimensionLEOne A]
 
 /-- Specialization of `exists_primeSpectrum_prod_le_and_ne_bot_of_domain` to one-dimensional
-Noetherian domains: Let `I : Ideal A` be a nonzero ideal, where `A` is a Noetherian one-dimensional
+Noetherian domains: Let `I : Ideal A` be a nonzero ideal, where `A` is a one-dimensional Noetherian
 domain. Then `exists_primeSpectrum_prod_le_and_ne_bot_of_domain` states we can find a product of
 prime ideals that is contained within `I`. This lemma extends that result by making the product
 minimal: let `M` be a maximal ideal that contains `I`, then the product including `M` is contained
