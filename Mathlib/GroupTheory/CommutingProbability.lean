@@ -63,6 +63,11 @@ theorem commProb_def :
     commProb M = Nat.card { p : M × M // Commute p.1 p.2 } / (Nat.card M : ℚ) ^ 2 :=
   rfl
 
+theorem commProb_nonneg : 0 ≤ commProb M := by
+  apply div_nonneg
+  repeat
+  · apply Nat.cast_nonneg
+
 theorem commProb_prod (M' : Type*) [Mul M'] : commProb (M × M') = commProb M * commProb M' := by
   simp_rw [commProb_def, div_mul_div_comm, Nat.card_prod, Nat.cast_mul, mul_pow, ← Nat.cast_mul,
     ← Nat.card_prod, Commute, SemiconjBy, Prod.ext_iff]
@@ -131,6 +136,31 @@ theorem commProb_eq_sum_card_centralizer [Fintype G] :
   exact (subtypeProdEquivSigmaSubtype Commute).trans <| sigmaCongrRight fun _ ↦
     (subtypeEquivRight fun _ ↦ Commute.symm_iff.trans mem_centralizer_singleton_iff.symm)
 
+theorem MonoidHom.commProb_le_commProb_of_surjective {G' : Type*} [Group G']
+    (f : G →* G') (hf : Function.Surjective f) : commProb G ≤ commProb G' := by
+  by_cases h : Finite G
+  · have : Finite G' := Finite.of_surjective f hf
+    let s := Function.surjInv hf
+    let g (x : G) : f.ker := ⟨(s (f x))⁻¹ * x, by simp [s, Function.surjInv_eq hf]⟩
+    have hg (x : G) : x = s (f x) * g x := by simp [g]
+    have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
+        Nat.card {p : G' × G' // Commute p.1 p.2} * (Nat.card f.ker * Nat.card f.ker) := by
+      rw [← Nat.card_prod, ← Nat.card_prod]
+      refine Nat.card_le_card_of_injective (fun p ↦ (⟨(f p.val.1, f p.val.2),
+        p.property.map f⟩, g p.val.1, g p.val.2)) fun p q hpq ↦ ?_
+      simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
+      ext
+      · rw [hg p.val.1, hg q.val.1, hpq.1.1, hpq.2.1]
+      · rw [hg p.val.2, hg q.val.2, hpq.1.2, hpq.2.2]
+    have hq : (0 : ℚ) < Nat.card G' := Nat.cast_pos.mpr Nat.card_pos
+    have hN : (0 : ℚ) < Nat.card f.ker := Nat.cast_pos.mpr Nat.card_pos
+    rw [commProb_def, commProb_def, ← Subgroup.card_ker_mul_card_of_surjective hf, Nat.cast_mul,
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    exact_mod_cast (Nat.mul_le_mul_right (Nat.card G' ^ 2) key).trans_eq (by ring)
+  · rw [not_finite_iff_infinite] at h
+    rw [commProb_eq_zero_of_infinite G]
+    apply commProb_nonneg
+
 variable {G}
 variable [Finite G] (H : Subgroup G)
 
@@ -154,27 +184,6 @@ theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commPr
     exact ConjClasses.map_surjective Quotient.mk''_surjective
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'
   · exact Nat.cast_pos.mpr Finite.card_pos
-
-theorem MonoidHom.commProb_le_commProb_of_surjective {G' : Type*} [Group G']
-    (f : G →* G') (hf : Function.Surjective f) : commProb G ≤ commProb G' := by
-  have : Finite G' := Finite.of_surjective f hf
-  let s := Function.surjInv hf
-  let g (x : G) : f.ker := ⟨(s (f x))⁻¹ * x, by simp [s, Function.surjInv_eq hf]⟩
-  have hg (x : G) : x = s (f x) * g x := by simp [g]
-  have key : Nat.card {p : G × G // Commute p.1 p.2} ≤
-      Nat.card {p : G' × G' // Commute p.1 p.2} * (Nat.card f.ker * Nat.card f.ker) := by
-    rw [← Nat.card_prod, ← Nat.card_prod]
-    refine Nat.card_le_card_of_injective (fun p ↦ (⟨(f p.val.1, f p.val.2),
-      p.property.map f⟩, g p.val.1, g p.val.2)) fun p q hpq ↦ ?_
-    simp only [Prod.mk.injEq, Subtype.ext_iff] at hpq
-    ext
-    · rw [hg p.val.1, hg q.val.1, hpq.1.1, hpq.2.1]
-    · rw [hg p.val.2, hg q.val.2, hpq.1.2, hpq.2.2]
-  have hq : (0 : ℚ) < Nat.card G' := Nat.cast_pos.mpr Nat.card_pos
-  have hN : (0 : ℚ) < Nat.card f.ker := Nat.cast_pos.mpr Nat.card_pos
-  rw [commProb_def, commProb_def, ← Subgroup.card_ker_mul_card_of_surjective hf, Nat.cast_mul,
-    div_le_div_iff₀ (by positivity) (by positivity)]
-  exact_mod_cast (Nat.mul_le_mul_right (Nat.card G' ^ 2) key).trans_eq (by ring)
 
 theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
     commProb G ≤ commProb (G ⧸ H) :=
