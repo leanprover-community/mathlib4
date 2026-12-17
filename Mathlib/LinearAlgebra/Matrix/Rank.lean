@@ -253,6 +253,12 @@ theorem rank_of_nonsingular {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
     (nonsingular_iff_det_mem_nonZeroDivisors.mp hA)),
     Module.finrank_eq_card_basis (Pi.basisFun R m)]
 
+@[deprecated rank_of_nonsingular +typeChanged (since := "2026-12-17")]
+theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
+    [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.rank = Fintype.card m :=
+  rank_of_nonsingular (nonsingular_iff_det_mem_nonZeroDivisors.mpr hA)
+
 theorem cRank_of_nonsingular [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
     {A : Matrix m m R} (hA : A.Nonsingular) :
     A.cRank = Fintype.card m := by
