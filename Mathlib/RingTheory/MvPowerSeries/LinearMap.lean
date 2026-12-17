@@ -55,14 +55,14 @@ theorem constantCoeff_mapVecCoeff (hv0 : ∀ i, constantCoeff (v i) = 0) (j : τ
   have h : vecCoeff v hv 0 = 0 := by
     ext i
     simpa using hv0 i
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_mapVecCoeff, h, map_zero, Finsupp.zero_apply]
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_mapVecCoeff, h, map_zero, zero_apply]
 
 theorem mapVecCoeff_eq_zero (h : ∀ i, v i = 0) (j : τ) : mapVecCoeff L v hv j = 0 := by
   ext d
   have hd : vecCoeff v hv d = 0 := by
     ext i
     simp [h i]
-  rw [coeff_mapVecCoeff, hd, map_zero, Finsupp.zero_apply, coeff_zero]
+  rw [coeff_mapVecCoeff, hd, map_zero, zero_apply, coeff_zero]
 
 variable {L} in
 theorem eq_zero_of_mapVecCoeff_eq_zero (hL : Injective L) (h : mapVecCoeff L v hv = 0) :
