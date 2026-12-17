@@ -178,6 +178,9 @@ Q193878:
 
 Q193882:
   title: Menelaus's theorem
+  decl: Affine.Triangle.prod_dist_div_dist_eq_one_of_mem_line_of_collinear
+  authors: Changrui Yao
+  date: 2026-12-17
 
 Q193910:
   title: Euler's theorem
