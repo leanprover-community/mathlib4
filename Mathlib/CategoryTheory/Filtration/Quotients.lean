@@ -176,15 +176,21 @@ noncomputable def coneCokernelDiagramMapFunctor (i : I) :
   pt := F.obj i
   π.app _ := cokernel.π _
 
+/-- If `F : Filtration X I` and `i : I`, this is the natural transformation
+`cokernel (F.obj j ⟶ F.obj i) ⟶ cokernel (F.obj j ⟶ X)` for all `j ⟶ i`
+in the category `Over i`. -/
 @[expose, simps]
 noncomputable def cokernelDiagramMapFunctorToCokernelιAppFunctor (i : I) :
     F.cokernelDiagramMapFunctor i ⟶ Over.forget i ⋙ F.cokernelιAppFunctor where
   app j := cokernel.map _ _ (𝟙 _) (F.ι.app i) (by simp)
 
+/-- If `F : Filtration X I` and `i : I`, this is the natural transformation
+`cokernel (F.obj j ⟶ X) ⟶ cokernel (F.obj i ⟶ X)` for all `j ⟶ i`
+in the category `Over i`. -/
 @[expose, simps]
 noncomputable def cokernelιAppFunctorToConstObjCokernel (i : I) :
     Over.forget i ⋙ F.cokernelιAppFunctor ⟶ (Functor.const _).obj (cokernel (F.ι.app i)) where
-  app j := cokernel.map _ _ (F.diagram.map j.hom) (𝟙 _) (by simp)
+  app j := by dsimp; exact cokernel.map _ _ (F.diagram.map j.hom) (𝟙 _) (by simp)
 
 @[reassoc (attr := simp)]
 lemma cokernelDiagramMapFunctorToCokernelιAppFunctor_cokernelιAppFunctorToConstObjCokernel (i : I) :
@@ -192,11 +198,18 @@ lemma cokernelDiagramMapFunctorToCokernelιAppFunctor_cokernelιAppFunctorToCons
       F.cokernelιAppFunctorToConstObjCokernel i = 0 := by
   cat_disch
 
+/-- If `F : Filtration X I` and `i : I`, this is the limit kernel fork in the category
+of functors `Over i ⥤ C` which corresponds to the diagram
+`cokernel (F.obj j ⟶ F.obj i) ⟶ cokernel (F.obj j ⟶ X) ⟶ cokernel (F.obj i ⟶ X)`
+for all `j ⟶ i` in `Over i`. -/
 noncomputable abbrev kernelForkCokernelιAppFunctorToConstObjCokernel (i : I) :
     KernelFork (F.cokernelιAppFunctorToConstObjCokernel i) :=
   KernelFork.ofι _
     (F.cokernelDiagramMapFunctorToCokernelιAppFunctor_cokernelιAppFunctorToConstObjCokernel i)
 
+/-- If `F : Filtration X I`, `i : I`, and `j ⟶ i` is an object in `Over i`,
+the object `cokernel (F.obj j ⟶ F.obj i)` identifies to the kernel of the morphism
+`cokernel (F.obj j ⟶ X) ⟶ cokernel (F.obj i ⟶ X)`. -/
 noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEvaluationObj
     {X : A} (F : Filtration X I) {i : I} (j : Over i) :
     IsLimit ((F.kernelForkCokernelιAppFunctorToConstObjCokernel i).map
@@ -207,6 +220,9 @@ noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernelMapEval
     ((F.cokernelDiagramMapFunctorToCokernelιAppFunctor i).app j)
     ((F.cokernelιAppFunctorToConstObjCokernel i).app j)).fIsKernel
 
+/-- If `F : Filtration X I` and `i : I`, the functor which sends the
+object `j ⟶ i` of `Over i` to `cokernel (F.obj j ⟶ F.obj i)` is the kernel
+of the natural transformation `cokernel (F.obj j ⟶ X) ⟶ cokernel (F.obj i ⟶ X)`. -/
 noncomputable def isLimitKernelForkCokernelιAppFunctorToConstObjCokernel
     {X : A} (F : Filtration X I) (i : I) :
     IsLimit (F.kernelForkCokernelιAppFunctorToConstObjCokernel i) :=
@@ -218,10 +234,13 @@ section
 
 variable [LinearOrder J] [PredOrder J] (G : Filtration X J)
 
+/-- If `G : Filtration X J` and `j : J`, the `j`th-graded part of `G` is
+the cokernel of `G.obj (Order.pred j) ⟶ G.obj j`. -/
 @[expose, implicit_reducible]
 noncomputable def gr (j : J) : C :=
   cokernel (G.diagram.map (homOfLE (Order.pred_le j)))
 
+/-- The epimorphism `G.obj j ⟶ G.gr j` when `G : Filtration X J` and `j : J`. -/
 @[expose]
 noncomputable def πGr (j : J) : G.obj j ⟶ G.gr j :=
   cokernel.π _
