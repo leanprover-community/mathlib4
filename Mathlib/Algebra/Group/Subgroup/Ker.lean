@@ -317,6 +317,14 @@ theorem ker_one : (1 : G →* M).ker = ⊤ :=
 theorem ker_id : (MonoidHom.id G).ker = ⊥ :=
   rfl
 
+@[to_additive (attr := simp)]
+theorem ker_inl : ker (MonoidHom.inl G N) = ⊥ := by
+  ext; simp
+
+@[to_additive (attr := simp)]
+theorem ker_inr : ker (MonoidHom.inr G N) = ⊥ := by
+  ext; simp
+
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive] theorem ker_eq_top_iff {f : G →* M} : f.ker = ⊤ ↔ f = 1 := by
   simp [ker, ← top_le_iff, le_iff_mem_imp_mem, f.ext_iff]
