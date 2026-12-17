@@ -354,8 +354,19 @@ theorem tendsto_prod_top_iff {c : β} :
   rw [tendstoUniformly_iff_tendstoUniformlyOnFilter]
   exact tendsto_prod_filter_iff
 
+/-- Uniform convergence along the trivial filter is vacuously true -/
+@[simp]
+theorem TendstoUniformlyOnFilter.bot_left : TendstoUniformlyOnFilter F f ⊥ p' := fun _ ↦ by simp
+
+/-- Uniform convergence on the trivial filter is vacuously true -/
+@[simp]
+theorem TendstoUniformlyOnFilter.bot_right : TendstoUniformlyOnFilter F f p ⊥ := fun _ ↦ by simp
+
+@[simp]
+protected theorem TendstoUniformly.bot : TendstoUniformly F f ⊥ := fun _ ↦ by simp
+
 /-- Uniform convergence on the empty set is vacuously true -/
-@[simp] theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ => by simp
+@[simp] theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ ↦ by simp
 
 /-- Uniform convergence on a singleton is equivalent to regular convergence -/
 theorem tendstoUniformlyOn_singleton_iff_tendsto :
