@@ -167,7 +167,7 @@ private theorem tprod_one_sub_X_pow' [IsTopologicalRing R] [T2Space R] :
 
 end WithPiTopology
 
-/-- **Pentagonal number theorem** for power series, expressed as the statement that the coefficients
+/-- *Pentagonal number theorem* for power series, expressed as the statement that the coefficients
 of the product `∏ n, 1 - X ^ (n + 1)` are eventually constants as `(pentagonalSeries R).coeff`. -/
 theorem coeff_prod_one_sub_X_pow_eventually_eq (n : ℕ) :
     ∀ᶠ s in atTop, (∏ n ∈ s, (1 - X ^ (n + 1) : R⟦X⟧)).coeff n = (pentagonalSeries R).coeff n := by
@@ -180,7 +180,7 @@ theorem coeff_prod_one_sub_X_pow_eventually_eq (n : ℕ) :
 namespace WithPiTopology
 variable [TopologicalSpace R]
 
-/-- **Pentagonal number theorem** for power series, expressed as an infinite product. See also
+/-- *Pentagonal number theorem* for power series, expressed as an infinite product. See also
 `PowerSeries.WithPiTopology.hasSum_pentagonalSeries` that expresses `pentagonalSeries` as an
 infinite sum. -/
 theorem hasProd_one_sub_X_pow :

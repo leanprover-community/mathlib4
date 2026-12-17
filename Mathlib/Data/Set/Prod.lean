@@ -985,7 +985,7 @@ end graphOn
 
 /-! ### Vertical line test -/
 
-/-- **Vertical line test** for functions.
+/-- *Vertical line test* for functions.
 
 Let `f : α → β × γ` be a function to a product. Assume that `f` is surjective on the first factor
 and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` at most once.
@@ -1000,7 +1000,7 @@ lemma exists_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjective (Pr
   rintro ⟨g, rfl⟩
   exact hf _ _ (hf₁ (f g).1).choose_spec
 
-/-- **Line test** for equivalences.
+/-- *Line test* for equivalences.
 
 Let `f : α → β × γ` be a homomorphism to a product of monoids. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(b, c) | c : γ}` and every
@@ -1021,7 +1021,7 @@ lemma exists_equiv_range_eq_graphOn_univ {f : α → β × γ} (hf₁ : Surjecti
     left_inv := fun h ↦ by rw [← he₁₂]
     right_inv := fun i ↦ by rw [he₁₂] }, he₁⟩
 
-/-- **Vertical line test** for functions.
+/-- *Vertical line test* for functions.
 
 Let `s : Set (β × γ)` be a set in a product. Assume that `s` maps bijectively to the first factor.
 Then `s` is the graph of some function `f : β → γ`. -/

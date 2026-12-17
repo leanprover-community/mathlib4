@@ -73,7 +73,7 @@ private theorem ofReal_completedRiemannZeta_half_add_mul_I_re (t : ℝ) :
 private theorem Gammaℝ_half_add_mul_I_ne_zero (t : ℝ) : Gammaℝ (1 / 2 + t * I) ≠ 0 :=
   Gammaℝ_ne_zero_of_re_pos (by simp)
 
-/-- **Hardy's Z function**: the real-valued function on `ℝ` obtained by dividing `Λ` on the
+/-- *Hardy's Z function*: the real-valued function on `ℝ` obtained by dividing `Λ` on the
 critical line by the modulus of its archimedean factor. Its zeros are exactly the heights of
 the zeros of `ζ` on the critical line. -/
 noncomputable def hardyZ (t : ℝ) : ℝ :=

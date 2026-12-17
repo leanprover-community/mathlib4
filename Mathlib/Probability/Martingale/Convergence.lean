@@ -205,7 +205,7 @@ theorem Submartingale.exists_ae_trim_tendsto_of_bdd [IsFiniteMeasure μ] (hf : S
   · exact MeasurableSet.compl <| measurableSet_exists_tendsto
       fun n => (hf.stronglyMeasurable n).measurable.mono (le_iSup _ n) le_rfl
 
-/-- **Almost everywhere martingale convergence theorem**: An L¹-bounded submartingale converges
+/-- *Almost everywhere martingale convergence theorem*: An L¹-bounded submartingale converges
 almost everywhere to a `⨆ n, ℱ n`-measurable function. -/
 theorem Submartingale.ae_tendsto_limitProcess [IsFiniteMeasure μ] (hf : Submartingale f ℱ μ)
     (hbdd : ⨆ n, eLpNorm (f n) 1 μ < ∞) :
@@ -301,7 +301,7 @@ theorem, we do not need to introduce an L¹ version of `Filtration.limitProcess`
 and the a.e. limit of a submartingale coincide.
 -/
 
-/-- Part a of the **L¹ martingale convergence theorem**: a uniformly integrable submartingale
+/-- Part a of the *L¹ martingale convergence theorem*: a uniformly integrable submartingale
 strongly adapted to the filtration `ℱ` converges a.e. and in L¹ to an integrable function which is
 measurable with respect to the σ-algebra `⨆ n, ℱ n`. -/
 theorem Submartingale.tendsto_eLpNorm_one_limitProcess (hf : Submartingale f ℱ μ)
@@ -333,7 +333,7 @@ theorem Martingale.eq_condExp_of_tendsto_eLpNorm {μ : Measure Ω} (hf : Marting
     simp only [hx, Pi.sub_apply]
   exact tendsto_nhds_unique (tendsto_atTop_of_eventually_const hev) ht
 
-/-- Part b of the **L¹ martingale convergence theorem**: if `f` is a uniformly integrable martingale
+/-- Part b of the *L¹ martingale convergence theorem*: if `f` is a uniformly integrable martingale
 strongly adapted to the filtration `ℱ`, then for all `n`, `f n` is almost everywhere equal to the
 conditional expectation of its limiting process w.r.t. `ℱ n`. -/
 theorem Martingale.ae_eq_condExp_limitProcess (hf : Martingale f ℱ μ)
@@ -342,7 +342,7 @@ theorem Martingale.ae_eq_condExp_limitProcess (hf : Martingale f ℱ μ)
   apply MemLp.integrable le_rfl
   exact memLp_limitProcess_of_eLpNorm_bdd hbdd.aestronglyMeasurable hbdd.iSup_eLpNorm_lt one_ne_zero
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/-- Part c of the *L¹ martingale convergence theorem*: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges almost everywhere to `g`.
 
@@ -397,7 +397,7 @@ theorem Integrable.tendsto_ae_condExp (hg : Integrable g μ)
       integral_iUnion (fun n => hle _ (hfmeas n)) hf hlimint.integrableOn]
     exact tsum_congr fun n => heq _ (measure_lt_top _ _)
 
-/-- Part c of the **L¹ martingale convergence theorem**: Given an integrable function `g` which
+/-- Part c of the *L¹ martingale convergence theorem*: Given an integrable function `g` which
 is measurable with respect to `⨆ n, ℱ n` where `ℱ` is a filtration, the martingale defined by
 `𝔼[g | ℱ n]` converges in L¹ to `g`.
 
@@ -413,7 +413,7 @@ theorem Integrable.tendsto_eLpNorm_condExp (hg : Integrable g μ)
       (fun n => (stronglyMeasurable_condExp.mono (ℱ.le n)).aestronglyMeasurable)
       (hg.tendsto_ae_condExp hgmeas))
 
-/-- **Lévy's upward theorem**, almost everywhere version: given a function `g` and a filtration
+/-- *Lévy's upward theorem*, almost everywhere version: given a function `g` and a filtration
 `ℱ`, the sequence defined by `𝔼[g | ℱ n]` converges almost everywhere to `𝔼[g | ⨆ n, ℱ n]`. -/
 theorem tendsto_ae_condExp (g : Ω → ℝ) :
     ∀ᵐ x ∂μ, Tendsto (fun n => (μ[g | ℱ n]) x) atTop (𝓝 ((μ[g | ⨆ n, ℱ n]) x)) := by
@@ -426,7 +426,7 @@ theorem tendsto_ae_condExp (g : Ω → ℝ) :
   filter_upwards [heq, ht] with x hxeq hxt
   exact hxt.congr hxeq
 
-/-- **Lévy's upward theorem**, L¹ version: given a function `g` and a filtration `ℱ`, the
+/-- *Lévy's upward theorem*, L¹ version: given a function `g` and a filtration `ℱ`, the
 sequence defined by `𝔼[g | ℱ n]` converges in L¹ to `𝔼[g | ⨆ n, ℱ n]`. -/
 theorem tendsto_eLpNorm_condExp (g : Ω → ℝ) :
     Tendsto (fun n => eLpNorm (μ[g | ℱ n] - μ[g | ⨆ n, ℱ n]) 1 μ) atTop (𝓝 0) := by

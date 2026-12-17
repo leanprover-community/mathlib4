@@ -132,7 +132,7 @@ theorem eulerFunction_eq_tsum_pentagonal_pair {x : R} (hx : ‖x‖ < 1) :
     eulerFunction x = ∑' k : ℕ, (-1) ^ k * (x ^ pentagonal (-k) - x ^ pentagonal (k + 1)) :=
   (hasSum_eulerFunction_pentagonal_pair hx).tsum_eq.symm
 
-/-- **Pentagonal number theorem** for Euler function, expressed as an infinite product.
+/-- *Pentagonal number theorem* for Euler function, expressed as an infinite product.
 See `eulerFunction_eq_tsum_pentagonal` that expresses `eulerFunction` as an infinite sum. -/
 theorem eulerFunction_eq_tprod {x : R} (hx : ‖x‖ < 1) :
     eulerFunction x = ∏' n : ℕ, (1 - x ^ (n + 1)) := by
@@ -149,7 +149,7 @@ theorem eulerFunction_eq_tprod {x : R} (hx : ‖x‖ < 1) :
       exact fun k ↦ ⟨k, fun n hn ↦ hn.trans (by grind)⟩
     · exact isBoundedUnder_of ⟨_, fun k ↦ Pentagonal.tsum_pow_mul_prod_bound k hx⟩
 
-/-- **Pentagonal number theorem** for Euler function, expressed as an infinite product.
+/-- *Pentagonal number theorem* for Euler function, expressed as an infinite product.
 See `hasSum_eulerFunction_pentagonal` that expresses `eulerFunction` as an infinite sum. -/
 theorem hasProd_eulerFunction {x : R} (hx : ‖x‖ < 1) :
     HasProd (fun n ↦ 1 - x ^ (n + 1)) (eulerFunction x) := by

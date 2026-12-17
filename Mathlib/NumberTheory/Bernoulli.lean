@@ -321,7 +321,7 @@ theorem bernoulliPowerSeries_mul_exp_sub_one : bernoulliPowerSeries A * (exp A -
 
 section Faulhaber
 
-/-- **Faulhaber's theorem** relating the **sum of p-th powers** to the Bernoulli numbers:
+/-- *Faulhaber's theorem* relating the *sum of p-th powers* to the Bernoulli numbers:
 $$`\sum_{k=0}^{n-1} k^p = \sum_{i=0}^p B_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.`
 See {url}`https://proofwiki.org/wiki/Faulhaber%27s_Formula` and {cite "orosi2018faulhaber"}[Orosi 2018] for
 the proof provided here. -/
@@ -386,7 +386,7 @@ theorem sum_range_pow (n p : ℕ) :
   refine sum_congr rfl fun x _ => ?_
   simp [field, factorial]
 
-/-- Alternate form of **Faulhaber's theorem**, relating the sum of p-th powers to the Bernoulli
+/-- Alternate form of *Faulhaber's theorem*, relating the sum of p-th powers to the Bernoulli
 numbers:
 $$`\sum_{k=1}^{n} k^p = \sum_{i=0}^p (-1)^iB_i\binom{p+1}{i}\frac{n^{p+1-i}}{p+1}.`
 Deduced from `sum_range_pow`. -/
@@ -696,7 +696,7 @@ private lemma not_dvd_den_vonStaudt_sum {k p : ℕ} (hk : k > 0) [Fact p.Prime] 
   have hcop := (Nat.Coprime.of_dvd_left (Rat.add_den_dvd _ _) (hcop_ind.mul_left hcop_rest)).symm
   exact (Nat.Prime.coprime_iff_not_dvd Fact.out).1 hcop
 
-/-- **von Staudt-Clausen theorem:** For any natural number `k`, the sum
+/-- *von Staudt-Clausen theorem:* For any natural number `k`, the sum
 $$`B_{2k} + \sum_{p - 1 \mid 2k} \frac{1}{p}` is an integer.
 -/
 theorem vonStaudt_clausen (k : ℕ) :

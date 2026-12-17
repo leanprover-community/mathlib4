@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 /-!
 # Maschke's theorem
 
-We prove **Maschke's theorem** for finite groups,
+We prove *Maschke's theorem* for finite groups,
 in the formulation that every submodule of a `k[G]` module has a complement,
 when `k` is a field with `Fintype.card G` invertible in `k`.
 

@@ -192,7 +192,7 @@ local notation a "∣∣" b => a ∣ b ∧ (a * a)∤b
 local notation "𝕊" => AddCircle T
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- **Gallagher's ergodic theorem** on Diophantine approximation. -/
+/-- *Gallagher's ergodic theorem* on Diophantine approximation. -/
 theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto δ atTop (𝓝 0)) :
     (∀ᵐ x, x ∉ addWellApproximable 𝕊 δ) ∨ ∀ᵐ x, x ∈ addWellApproximable 𝕊 δ := by
   /- Sketch of proof:
@@ -320,7 +320,7 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) (hδ : Tendsto �
       simp only [μ, h, union_ae_eq_univ_of_ae_eq_univ_left,
         union_ae_eq_univ_of_ae_eq_univ_right]
 
-/-- A general version of **Dirichlet's approximation theorem**.
+/-- A general version of *Dirichlet's approximation theorem*.
 
 See also `AddCircle.exists_norm_nsmul_le`. -/
 lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
@@ -355,7 +355,7 @@ lemma _root_.NormedAddCommGroup.exists_norm_nsmul_le {A : Type*}
   have h'' : ∀ j, (B j).Nonempty := by intro j; rwa [nonempty_closedBall]
   simpa using subsingleton_of_disjoint_isClosed_iUnion_eq_univ h'' h hB h'
 
-/-- **Dirichlet's approximation theorem**
+/-- *Dirichlet's approximation theorem*
 
 See also `Real.exists_rat_abs_sub_le_and_den_le`. -/
 lemma exists_norm_nsmul_le (ξ : 𝕊) {n : ℕ} (hn : 0 < n) :

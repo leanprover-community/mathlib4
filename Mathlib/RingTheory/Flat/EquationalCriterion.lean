@@ -104,7 +104,7 @@ end Module
 namespace Module.Flat
 
 variable (R M) in
-/-- **Equational criterion for flatness**, combined form.
+/-- *Equational criterion for flatness*, combined form.
 
 Let `M` be a module over a commutative ring `R`. The following are equivalent:
 
@@ -167,14 +167,14 @@ theorem tfae_equational_criterion : List.TFAE [
       simpa using congr($ha' j)
   tfae_finish
 
-/-- **Equational criterion for flatness**:
+/-- *Equational criterion for flatness*:
 a module `M` is flat if and only if every relation $`\sum_i f_i x_i = 0` in `M` is trivial. -/
 @[stacks 00HK]
 theorem iff_forall_isTrivialRelation : Flat R M ↔ ∀ {l : ℕ} {f : Fin l → R} {x : Fin l → M},
     ∑ i, f i • x i = 0 → IsTrivialRelation f x :=
   (tfae_equational_criterion R M).out 1 4
 
-/-- **Equational criterion for flatness**, forward direction.
+/-- *Equational criterion for flatness*, forward direction.
 
 If `M` is flat, then every relation $`\sum_i f_i x_i = 0` in `M` is trivial. -/
 @[stacks 00HK]
@@ -183,7 +183,7 @@ theorem isTrivialRelation_of_sum_smul_eq_zero [Flat R M] {ι : Type*} [Fintype �
   (Fintype.equivFin ι).symm.isTrivialRelation_comp.mp <| iff_forall_isTrivialRelation.mp ‹_› <| by
     simpa only [← (Fintype.equivFin ι).symm.sum_comp] using! h
 
-/-- **Equational criterion for flatness**, backward direction.
+/-- *Equational criterion for flatness*, backward direction.
 
 If every relation $`\sum_i f_i x_i = 0` in `M` is trivial, then `M` is flat. -/
 @[stacks 00HK]
@@ -191,7 +191,7 @@ theorem of_forall_isTrivialRelation (hfx : ∀ {l : ℕ} {f : Fin l → R} {x : 
     ∑ i, f i • x i = 0 → IsTrivialRelation f x) : Flat R M :=
   iff_forall_isTrivialRelation.mpr hfx
 
-/-- **Equational criterion for flatness**, alternate form.
+/-- *Equational criterion for flatness*, alternate form.
 
 A module `M` is flat if and only if for all finite free modules $`R^l`,
 all $`f \in R^l`, and all linear maps $`x \colon R^l \to M` such that `x(f) = 0`, there
@@ -203,7 +203,7 @@ theorem iff_forall_exists_factorization : Flat R M ↔
       ∃ (k : ℕ) (a : (Fin l →₀ R) →ₗ[R] (Fin k →₀ R)) (y : (Fin k →₀ R) →ₗ[R] M),
         x = y ∘ₗ a ∧ a f = 0 := (tfae_equational_criterion R M).out 1 5
 
-/-- **Equational criterion for flatness**, backward direction, alternate form.
+/-- *Equational criterion for flatness*, backward direction, alternate form.
 
 Let `M` be a module over a commutative ring `R`. Suppose that for all finite free modules $`R^l`,
 all $`f \in R^l`, and all linear maps $`x \colon R^l \to M` such that `x(f) = 0`, there
@@ -215,7 +215,7 @@ theorem of_forall_exists_factorization
       ∃ (k : ℕ) (a : (Fin l →₀ R) →ₗ[R] (Fin k →₀ R)) (y : (Fin k →₀ R) →ₗ[R] M),
       x = y ∘ₗ a ∧ a f = 0) : Flat R M := iff_forall_exists_factorization.mpr h
 
-/-- **Equational criterion for flatness**, forward direction, second alternate form.
+/-- *Equational criterion for flatness*, forward direction, second alternate form.
 
 Let `M` be a flat module over a commutative ring `R`. Let `N` be a finite free module over `R`,
 let $`f \in N`, and let $`x \colon N \to M` be a linear map such that `x(f) = 0`. Then there exist a

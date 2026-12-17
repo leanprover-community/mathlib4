@@ -226,7 +226,7 @@ theorem nums_euler :
   simp only [← nums_euler_aux (h := h)]
   erw [Finset.sum_range_sub, zeroth_num_eq_h, euler_h, add_sub_cancel]
 
-/-- **Euler's continued fraction formula**: the convergents of an Euler continued fraction
+/-- *Euler's continued fraction formula*: the convergents of an Euler continued fraction
 are given by the formula
 $$`
   \dfrac{A_n}{B_n} = h + \sum_{i = 0}^{n - 1} \prod_{j = 0}^i \rho_j

@@ -16,13 +16,13 @@ set_option doc.verso.suggestions false
 # Diophantine Approximation
 
 The first part of this file gives proofs of various versions of
-**Dirichlet's approximation theorem** and its important consequence that when $`\xi` is an
+*Dirichlet's approximation theorem* and its important consequence that when $`\xi` is an
 irrational real number, then there are infinitely many rationals `x/y` (in lowest terms)
 such that
 $$`\left|\xi - \frac{x}{y}\right| < \frac{1}{y^2} \,.`
 The proof is based on the pigeonhole principle.
 
-The second part of the file gives a proof of **Legendre's Theorem** on rational approximation,
+The second part of the file gives a proof of *Legendre's Theorem* on rational approximation,
 which states that if $`\xi` is a real number and `x/y` is a rational number such that
 $$`\left|\xi - \frac{x}{y}\right| < \frac{1}{2y^2} \,,`
 then `x/y` must be a convergent of the continued fraction expansion of $`\xi`.
@@ -316,7 +316,7 @@ theorem Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational (ξ : ℝ) :
 /-!
 ### Legendre's Theorem on Rational Approximation
 
-We prove **Legendre's Theorem** on rational approximation: If $`\xi` is a real number and
+We prove *Legendre's Theorem* on rational approximation: If $`\xi` is a real number and
 `x/y` is a rational number such that $`|\xi - x/y| < 1/(2y^2)`,
 then `x/y` is a convergent of the continued fraction expansion of $`\xi`.
 

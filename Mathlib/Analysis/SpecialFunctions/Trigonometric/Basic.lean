@@ -1266,7 +1266,7 @@ theorem exp_add_pi_mul_I (z : ℂ) : exp (z + π * I) = -exp z :=
 theorem exp_sub_pi_mul_I (z : ℂ) : exp (z - π * I) = -exp z :=
   exp_antiperiodic.sub_eq z
 
-/-- A supporting lemma for the **Phragmen-Lindelöf principle** in a horizontal strip. If `z : ℂ`
+/-- A supporting lemma for the *Phragmen-Lindelöf principle* in a horizontal strip. If `z : ℂ`
 belongs to a horizontal strip `|Complex.im z| ≤ b`, `b ≤ π / 2`, and `a ≤ 0`, then
 $$`\left|exp^{a\left(e^{z}+e^{-z}\right)}\right| \le e^{a\cos b \exp^{|re z|}}.`
 -/

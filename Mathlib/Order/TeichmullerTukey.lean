@@ -45,7 +45,7 @@ namespace Order
 subset of `X` is in `F` -/
 def IsOfFiniteCharacter := ∀ x, x ∈ F ↔ ∀ y ⊆ x, y.Finite → y ∈ F
 
-/-- **Teichmuller-Tukey lemma**. Every nonempty family of finite character has a maximal element. -/
+/-- *Teichmuller-Tukey lemma*. Every nonempty family of finite character has a maximal element. -/
 theorem IsOfFiniteCharacter.exists_maximal {F} (hF : IsOfFiniteCharacter F) {x : Set α}
     (xF : x ∈ F) : ∃ m, x ⊆ m ∧ Maximal (· ∈ F) m := by
   /- Apply Zorn's lemma. Take the union of the elements of a chain as its upper bound. -/

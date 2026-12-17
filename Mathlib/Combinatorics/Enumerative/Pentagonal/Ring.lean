@@ -141,7 +141,7 @@ theorem tprod_one_sub_pow_eq_powMulProdOneSubPow (j : ℕ) {x : R} (hx : IsTopol
     simp_rw [h]
     ring_nf
 
-/-- **Pentagonal number theorem**, assuming appropriate multipliability and summability.
+/-- *Pentagonal number theorem*, assuming appropriate multipliability and summability.
 
 $$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) =
 \sum_{k=0}^{\infty} (-1)^k \left(x^{k(3k+1)/2} - x^{(k+1)(3k+2)/2}\right)` -/

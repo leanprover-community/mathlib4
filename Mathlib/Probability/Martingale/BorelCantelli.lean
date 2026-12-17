@@ -22,7 +22,7 @@ Borel-Cantelli lemmas. With this generalization, one can easily deduce the Borel
 by choosing appropriate filtrations. This file also contains the one-sided martingale bound which
 is required to prove the generalized Borel-Cantelli.
 
-**Note**: the usual Borel-Cantelli lemmas are not in this file.
+*Note*: the usual Borel-Cantelli lemmas are not in this file.
 See `MeasureTheory.measure_limsup_atTop_eq_zero` for the first (which does not depend on
 the results here), and `ProbabilityTheory.measure_limsup_eq_one` for the second (which does).
 
@@ -345,7 +345,7 @@ theorem tendsto_sum_indicator_atTop_iff' [IsFiniteMeasure μ] {s : ℕ → Set �
   simp_rw [process, predictablePart_process_ae_eq] at this
   simpa using this
 
-/-- **Lévy's generalization of the Borel-Cantelli lemma**: given a sequence of sets `s` and a
+/-- *Lévy's generalization of the Borel-Cantelli lemma*: given a sequence of sets `s` and a
 filtration `ℱ` such that for all `n`, `s n` is `ℱ n`-measurable, `limsup s atTop` is almost
 everywhere equal to the set for which `∑ k, ℙ(s (k + 1) | ℱ k) = ∞`. -/
 theorem ae_mem_limsup_atTop_iff (μ : Measure Ω) [IsFiniteMeasure μ] {s : ℕ → Set Ω}

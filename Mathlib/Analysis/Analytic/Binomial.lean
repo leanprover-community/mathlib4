@@ -46,7 +46,7 @@ lemma Complex.ofReal_choose (a : ℝ) (n : ℕ) :
     ↑(Ring.choose a n) = Ring.choose (a : ℂ) n :=
   Ring.map_choose (algebraMap ℝ ℂ) _ _
 
-/-- **Binomial series**: the (scalar) formal multilinear series with coefficients given
+/-- *Binomial series*: the (scalar) formal multilinear series with coefficients given
 by `Ring.choose a`. The sum of this series is `fun x ↦ (1 + x) ^ a` within the radius
 of convergence. -/
 noncomputable def binomialSeries {𝕂 : Type u} [Field 𝕂] [CharZero 𝕂] (𝔸 : Type v)

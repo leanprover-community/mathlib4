@@ -93,7 +93,7 @@ theorem sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow [∀ a b, Decidable (
 section OrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R] {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -106,7 +106,7 @@ theorem card_nsmul_le_card_nsmul [∀ a b, Decidable (r a b)]
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/
@@ -121,7 +121,7 @@ section StrictOrderedSemiring
 variable [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] (r : α → β → Prop)
   {s : Finset α} {t : Finset β} (a b) {m n : R}
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -135,7 +135,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le [∀ a b, Decidable (r a b)] (hs : 
       norm_cast; rw [sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow]
     _ ≤ _ := t.sum_le_card_nsmul _ _ hn
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -149,7 +149,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt [∀ a b, Decidable (r a b)] (ht : 
     _ < ∑ _b ∈ t, n := sum_lt_sum_of_nonempty ht hn
     _ = _ := sum_const _
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a strict lower bound on the number of edges while
 the RHS is an upper bound. -/
@@ -158,7 +158,7 @@ theorem card_nsmul_lt_card_nsmul_of_lt_of_le' [∀ a b, Decidable (r a b)] (ht :
     (hm : ∀ a ∈ s, #(t.bipartiteAbove r a) ≤ m) : #t • n < #s • m :=
   card_nsmul_lt_card_nsmul_of_lt_of_le (swap r) ht hn hm
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is a strict upper bound. -/
@@ -169,7 +169,7 @@ theorem card_nsmul_lt_card_nsmul_of_le_of_lt' [∀ a b, Decidable (r a b)] (hs :
 
 end StrictOrderedSemiring
 
-/-- **Double counting** argument.
+/-- *Double counting* argument.
 
 Considering `r` as a bipartite graph, the LHS is a lower bound on the number of edges while the RHS
 is an upper bound. -/

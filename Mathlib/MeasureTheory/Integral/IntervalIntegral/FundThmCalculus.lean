@@ -249,7 +249,7 @@ section
 variable {f : ℝ → E} {a b : ℝ} {c ca cb : E} {l l' la la' lb lb' : Filter ℝ} {lt : Filter ι}
   {μ : Measure ℝ} {u v ua va ub vb : ι → ℝ}
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 Let filters `l` and `l'` be related by `TendstoIxxClass Ioc`.
 If `f` has a finite limit `c` at `l' ⊓ ae μ`, where `μ` is a measure
 finite at `l'`, then `∫ x in u..v, f x ∂μ = ∫ x in u..v, c ∂μ + o(∫ x in u..v, 1 ∂μ)` as both
@@ -280,7 +280,7 @@ theorem measure_integral_sub_linear_isLittleO_of_tendsto_ae' [IsMeasurablyGenera
   · simp_rw [intervalIntegral]
     abel
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 Let filters `l` and `l'` be related by `TendstoIxxClass Ioc`.
 If `f` has a finite limit `c` at `l ⊓ ae μ`, where `μ` is a measure
 finite at `l`, then `∫ x in u..v, f x ∂μ = μ (Ioc u v) • c + o(μ(Ioc u v))` as both
@@ -302,7 +302,7 @@ theorem measure_integral_sub_linear_isLittleO_of_tendsto_ae_of_le'
     (huv.mono fun x hx => by simp [integral_const', hx])
     (huv.mono fun x hx => by simp [integral_const', hx])
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 Let filters `l` and `l'` be related by `TendstoIxxClass Ioc`.
 If `f` has a finite limit `c` at `l ⊓ ae μ`, where `μ` is a measure
 finite at `l`, then `∫ x in u..v, f x ∂μ = -μ (Ioc v u) • c + o(μ(Ioc v u))` as both
@@ -330,7 +330,7 @@ variable [IsLocallyFiniteMeasure μ]
 
 variable [FTCFilter a la la'] [FTCFilter b lb lb']
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 
 Let filters `l` and `l'` be related by `[intervalIntegral.FTCFilter a l l']`; let `μ` be a locally
 finite measure.  If `f` has a finite limit `c` at `l' ⊓ ae μ`, then
@@ -350,7 +350,7 @@ theorem measure_integral_sub_linear_isLittleO_of_tendsto_ae [FTCFilter a l l']
   haveI := FTCFilter.meas_gen l
   measure_integral_sub_linear_isLittleO_of_tendsto_ae' hfm hf (FTCFilter.finiteAt_inner l) hu hv
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 
 Let filters `l` and `l'` be related by `[intervalIntegral.FTCFilter a l l']`; let `μ` be a locally
 finite measure.  If `f` has a finite limit `c` at `l' ⊓ ae μ`, then
@@ -368,7 +368,7 @@ theorem measure_integral_sub_linear_isLittleO_of_tendsto_ae_of_le
   measure_integral_sub_linear_isLittleO_of_tendsto_ae_of_le' hfm hf (FTCFilter.finiteAt_inner l) hu
     hv huv
 
-/-- **Fundamental theorem of calculus-1**, local version for any measure.
+/-- *Fundamental theorem of calculus-1*, local version for any measure.
 
 Let filters `l` and `l'` be related by `[intervalIntegral.FTCFilter a l l']`; let `μ` be a locally
 finite measure.  If `f` has a finite limit `c` at `l' ⊓ ae μ`, then
@@ -386,7 +386,7 @@ theorem measure_integral_sub_linear_isLittleO_of_tendsto_ae_of_ge
   measure_integral_sub_linear_isLittleO_of_tendsto_ae_of_ge' hfm hf (FTCFilter.finiteAt_inner l) hu
     hv huv
 
-/-- **Fundamental theorem of calculus-1**, strict derivative in both limits for a locally finite
+/-- *Fundamental theorem of calculus-1*, strict derivative in both limits for a locally finite
 measure.
 
 Let `f` be a measurable function integrable on `a..b`. Let `(la, la')` be a pair of
@@ -427,7 +427,7 @@ theorem measure_integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae
   · abel
   exacts [ub_vb, ua_va, b_ub.symm.trans <| hab.symm.trans a_ua]
 
-/-- **Fundamental theorem of calculus-1**, strict derivative in right endpoint for a locally finite
+/-- *Fundamental theorem of calculus-1*, strict derivative in right endpoint for a locally finite
 measure.
 
 Let `f` be a measurable function integrable on `a..b`. Let `(lb, lb')` be a pair of
@@ -446,7 +446,7 @@ theorem measure_integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_right
       hmeas ((tendsto_bot : Tendsto _ ⊥ (𝓝 (0 : E))).mono_left inf_le_left) hf
       (tendsto_const_pure : Tendsto _ _ (pure a)) tendsto_const_pure hu hv
 
-/-- **Fundamental theorem of calculus-1**, strict derivative in left endpoint for a locally finite
+/-- *Fundamental theorem of calculus-1*, strict derivative in left endpoint for a locally finite
 measure.
 
 Let `f` be a measurable function integrable on `a..b`. Let `(la, la')` be a pair of
@@ -489,7 +489,7 @@ In this section we prove several lemmas that can be interpreted as strict differ
 `Asymptotics.isLittleO` because we have no definition of `HasStrict(F)DerivAtFilter` in the library.
 -/
 
-/-- **Fundamental theorem of calculus-1**, local version.
+/-- *Fundamental theorem of calculus-1*, local version.
 
 If `f` has a finite limit `c` almost surely at `l'`, where `(l, l')` is an
 `intervalIntegral.FTCFilter` pair around `a`, then `∫ x in u..v, f x ∂μ = (v - u) • c + o (v - u)`
@@ -500,7 +500,7 @@ theorem integral_sub_linear_isLittleO_of_tendsto_ae [FTCFilter a l l']
     (fun t => (∫ x in u t..v t, f x) - (v t - u t) • c) =o[lt] (v - u) := by
   simpa [integral_const] using! measure_integral_sub_linear_isLittleO_of_tendsto_ae hfm hf hu hv
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability at filter in both endpoints.
+/-- *Fundamental theorem of calculus-1*, strict differentiability at filter in both endpoints.
 
 If `f` is a measurable function integrable on `a..b`, `(la, la')` is an `intervalIntegral.FTCFilter`
 pair around `a`, and `(lb, lb')` is an `intervalIntegral.FTCFilter` pair around `b`, and `f` has
@@ -523,7 +523,7 @@ theorem integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae
     using measure_integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae hab hmeas_a hmeas_b
       ha_lim hb_lim hua hva hub hvb
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability at filter in both endpoints.
+/-- *Fundamental theorem of calculus-1*, strict differentiability at filter in both endpoints.
 
 If `f` is a measurable function integrable on `a..b`, `(lb, lb')` is an `intervalIntegral.FTCFilter`
 pair around `b`, and `f` has a finite limit `c` almost surely at `lb'`, then
@@ -537,7 +537,7 @@ theorem integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_right
   simpa only [integral_const, smul_eq_mul, mul_one] using!
     measure_integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_right hab hmeas hf hu hv
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability at filter in both endpoints.
+/-- *Fundamental theorem of calculus-1*, strict differentiability at filter in both endpoints.
 
 If `f` is a measurable function integrable on `a..b`, `(la, la')` is an `intervalIntegral.FTCFilter`
 pair around `a`, and `f` has a finite limit `c` almost surely at `la'`, then
@@ -581,7 +581,7 @@ In this section we prove that for a measurable function `f` integrable on `a..b`
   `a` in the sense of strict differentiability provided that `f` is continuous at `a`.
 -/
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in both endpoints.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in both endpoints.
 
 If `f : ℝ → E` is integrable on `a..b` and `f x` has finite limits `ca` and `cb` almost surely as
 `x` tends to `a` and `b`, respectively, then
@@ -602,7 +602,7 @@ theorem integral_hasStrictFDerivAt_of_tendsto_ae (hf : IntervalIntegrable f volu
   · simp [sub_smul]
   · exact isBigO_fst_prod.norm_left.add isBigO_snd_prod.norm_left
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in both endpoints.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in both endpoints.
 
 If `f : ℝ → E` is integrable on `a..b` and `f` is continuous at `a` and `b`, then
 `(u, v) ↦ ∫ x in u..v, f x` has derivative `(u, v) ↦ v • cb - u • ca` at `(a, b)` in the sense of
@@ -615,7 +615,7 @@ theorem integral_hasStrictFDerivAt (hf : IntervalIntegrable f volume a b)
   integral_hasStrictFDerivAt_of_tendsto_ae hf hmeas_a hmeas_b (ha.mono_left inf_le_left)
     (hb.mono_left inf_le_left)
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in the right endpoint.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in the right endpoint.
 
 If `f : ℝ → E` is integrable on `a..b` and `f x` has a finite limit `c` almost surely at `b`, then
 `u ↦ ∫ x in a..u, f x` has derivative `c` at `b` in the sense of strict differentiability. -/
@@ -626,7 +626,7 @@ theorem integral_hasStrictDerivAt_of_tendsto_ae_right (hf : IntervalIntegrable f
     integral_sub_integral_sub_linear_isLittleO_of_tendsto_ae_right hf hmeas hb continuousAt_snd
       continuousAt_fst
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in the right endpoint.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in the right endpoint.
 
 If `f : ℝ → E` is integrable on `a..b` and `f` is continuous at `b`, then `u ↦ ∫ x in a..u, f x` has
 derivative `f b` at `b` in the sense of strict differentiability. -/
@@ -635,7 +635,7 @@ theorem integral_hasStrictDerivAt_right (hf : IntervalIntegrable f volume a b)
     HasStrictDerivAt (fun u => ∫ x in a..u, f x) (f b) b :=
   integral_hasStrictDerivAt_of_tendsto_ae_right hf hmeas (hb.mono_left inf_le_left)
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in the left endpoint.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in the left endpoint.
 
 If `f : ℝ → E` is integrable on `a..b` and `f x` has a finite limit `c` almost surely at `a`, then
 `u ↦ ∫ x in u..b, f x` has derivative `-c` at `a` in the sense of strict differentiability. -/
@@ -645,7 +645,7 @@ theorem integral_hasStrictDerivAt_of_tendsto_ae_left (hf : IntervalIntegrable f 
   simpa only [← integral_symm] using
     (integral_hasStrictDerivAt_of_tendsto_ae_right hf.symm hmeas ha).fun_neg
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in the left endpoint.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in the left endpoint.
 
 If `f : ℝ → E` is integrable on `a..b` and `f` is continuous at `a`, then `u ↦ ∫ x in u..b, f x` has
 derivative `-f a` at `a` in the sense of strict differentiability. -/
@@ -654,7 +654,7 @@ theorem integral_hasStrictDerivAt_left (hf : IntervalIntegrable f volume a b)
     HasStrictDerivAt (fun u => ∫ x in u..b, f x) (-f a) a := by
   simpa only [← integral_symm] using (integral_hasStrictDerivAt_right hf.symm hmeas ha).fun_neg
 
-/-- **Fundamental theorem of calculus-1**, strict differentiability in the right endpoint.
+/-- *Fundamental theorem of calculus-1*, strict differentiability in the right endpoint.
 
 If `f : ℝ → E` is continuous, then `u ↦ ∫ x in a..u, f x` has derivative `f b` at `b` in the sense
 of strict differentiability. -/
@@ -663,7 +663,7 @@ theorem _root_.Continuous.integral_hasStrictDerivAt {f : ℝ → E} (hf : Contin
   integral_hasStrictDerivAt_right (hf.intervalIntegrable _ _) (hf.stronglyMeasurableAtFilter _ _)
     hf.continuousAt
 
-/-- **Fundamental theorem of calculus-1**, derivative in the right endpoint.
+/-- *Fundamental theorem of calculus-1*, derivative in the right endpoint.
 
 If `f : ℝ → E` is continuous, then the derivative of `u ↦ ∫ x in a..u, f x` at `b` is `f b`. -/
 theorem _root_.Continuous.deriv_integral (f : ℝ → E) (hf : Continuous f) (a b : ℝ) :
@@ -677,7 +677,7 @@ In this subsection we restate results from the previous subsection in terms of `
 `HasDerivAt`, `fderiv`, and `deriv`.
 -/
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f x` has
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f x` has
 finite limits `ca` and `cb` almost surely as `x` tends to `a` and `b`, respectively, then
 `(u, v) ↦ ∫ x in u..v, f x` has derivative `(u, v) ↦ v • cb - u • ca` at `(a, b)`. -/
 theorem integral_hasFDerivAt_of_tendsto_ae (hf : IntervalIntegrable f volume a b)
@@ -687,7 +687,7 @@ theorem integral_hasFDerivAt_of_tendsto_ae (hf : IntervalIntegrable f volume a b
       ((snd ℝ ℝ ℝ).smulRight cb - (fst ℝ ℝ ℝ).smulRight ca) (a, b) :=
   (integral_hasStrictFDerivAt_of_tendsto_ae hf hmeas_a hmeas_b ha hb).hasFDerivAt
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f` is
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f` is
 continuous at `a` and `b`, then `(u, v) ↦ ∫ x in u..v, f x` has derivative `(u, v) ↦ v • cb - u •
 ca` at `(a, b)`. -/
 theorem integral_hasFDerivAt (hf : IntervalIntegrable f volume a b)
@@ -697,7 +697,7 @@ theorem integral_hasFDerivAt (hf : IntervalIntegrable f volume a b)
       ((snd ℝ ℝ ℝ).smulRight (f b) - (fst ℝ ℝ ℝ).smulRight (f a)) (a, b) :=
   (integral_hasStrictFDerivAt hf hmeas_a hmeas_b ha hb).hasFDerivAt
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f x` has
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f x` has
 finite limits `ca` and `cb` almost surely as `x` tends to `a` and `b`, respectively, then `fderiv`
 derivative of `(u, v) ↦ ∫ x in u..v, f x` at `(a, b)` equals `(u, v) ↦ v • cb - u • ca`. -/
 theorem fderiv_integral_of_tendsto_ae (hf : IntervalIntegrable f volume a b)
@@ -707,7 +707,7 @@ theorem fderiv_integral_of_tendsto_ae (hf : IntervalIntegrable f volume a b)
       (snd ℝ ℝ ℝ).smulRight cb - (fst ℝ ℝ ℝ).smulRight ca :=
   (integral_hasFDerivAt_of_tendsto_ae hf hmeas_a hmeas_b ha hb).fderiv
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f` is
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f` is
 continuous at `a` and `b`, then `fderiv` derivative of `(u, v) ↦ ∫ x in u..v, f x` at `(a, b)`
 equals `(u, v) ↦ v • cb - u • ca`. -/
 theorem fderiv_integral (hf : IntervalIntegrable f volume a b)
@@ -717,14 +717,14 @@ theorem fderiv_integral (hf : IntervalIntegrable f volume a b)
       (snd ℝ ℝ ℝ).smulRight (f b) - (fst ℝ ℝ ℝ).smulRight (f a) :=
   (integral_hasFDerivAt hf hmeas_a hmeas_b ha hb).fderiv
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f x` has a
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f x` has a
 finite limit `c` almost surely at `b`, then `u ↦ ∫ x in a..u, f x` has derivative `c` at `b`. -/
 theorem integral_hasDerivAt_of_tendsto_ae_right (hf : IntervalIntegrable f volume a b)
     (hmeas : StronglyMeasurableAtFilter f (𝓝 b)) (hb : Tendsto f (𝓝 b ⊓ ae volume) (𝓝 c)) :
     HasDerivAt (fun u => ∫ x in a..u, f x) c b :=
   (integral_hasStrictDerivAt_of_tendsto_ae_right hf hmeas hb).hasDerivAt
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f` is
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f` is
 continuous at `b`, then `u ↦ ∫ x in a..u, f x` has derivative `f b` at `b`. -/
 theorem integral_hasDerivAt_right (hf : IntervalIntegrable f volume a b)
     (hmeas : StronglyMeasurableAtFilter f (𝓝 b)) (hb : ContinuousAt f b) :
@@ -745,14 +745,14 @@ theorem deriv_integral_right (hf : IntervalIntegrable f volume a b)
     deriv (fun u => ∫ x in a..u, f x) b = f b :=
   (integral_hasDerivAt_right hf hmeas hb).deriv
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f x` has a
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f x` has a
 finite limit `c` almost surely at `a`, then `u ↦ ∫ x in u..b, f x` has derivative `-c` at `a`. -/
 theorem integral_hasDerivAt_of_tendsto_ae_left (hf : IntervalIntegrable f volume a b)
     (hmeas : StronglyMeasurableAtFilter f (𝓝 a)) (ha : Tendsto f (𝓝 a ⊓ ae volume) (𝓝 c)) :
     HasDerivAt (fun u => ∫ x in u..b, f x) (-c) a :=
   (integral_hasStrictDerivAt_of_tendsto_ae_left hf hmeas ha).hasDerivAt
 
-/-- **Fundamental theorem of calculus-1**: if `f : ℝ → E` is integrable on `a..b` and `f` is
+/-- *Fundamental theorem of calculus-1*: if `f : ℝ → E` is integrable on `a..b` and `f` is
 continuous at `a`, then `u ↦ ∫ x in u..b, f x` has derivative `-f a` at `a`. -/
 theorem integral_hasDerivAt_left (hf : IntervalIntegrable f volume a b)
     (hmeas : StronglyMeasurableAtFilter f (𝓝 a)) (ha : ContinuousAt f a) :
@@ -1116,7 +1116,7 @@ theorem integral_eq_sub_of_hasDeriv_right_of_le_real (hab : a ≤ b)
 
 variable [CompleteSpace E] {f f' : ℝ → E}
 
-/-- **Fundamental theorem of calculus-2**: If `f : ℝ → E` is continuous on `[a, b]` (where `a ≤ b`)
+/-- *Fundamental theorem of calculus-2*: If `f : ℝ → E` is continuous on `[a, b]` (where `a ≤ b`)
   and has a right derivative at `f' x` for all `x` in `(a, b)`, and `f'` is integrable on `[a, b]`,
   then `∫ y in a..b, f' y` equals `f b - f a`. -/
 theorem integral_eq_sub_of_hasDeriv_right_of_le (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))

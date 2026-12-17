@@ -26,14 +26,14 @@ The proof follows: {url}`https://proofwiki.org/wiki/Stirling%27s_Formula`.
 
 We proceed in two parts.
 
-**Part 1**: We consider the sequence $`a_n` of fractions $`\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}`
+*Part 1*: We consider the sequence $`a_n` of fractions $`\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}`
 and prove that this sequence converges to a real, positive number `a`. For this the two main
 ingredients are
 
 * taking the logarithm of the sequence and
 * using the series expansion of $`\log(1 + x)`.
 
-**Part 2**: We use the fact that the series defined in part 1 converges against a real number `a`
+*Part 2*: We use the fact that the series defined in part 1 converges against a real number `a`
 and prove that $`a = \sqrt{\pi}`. Here the main ingredient is the convergence of Wallis' product
 formula for `π`.
 -/
@@ -100,7 +100,7 @@ theorem log_stirlingSeq'_antitone : Antitone (Real.log ∘ stirlingSeq ∘ succ)
   antitone_nat_of_succ_le fun n =>
     sub_nonneg.mp <| (log_stirlingSeq_sdiff_hasSum n).nonneg fun m => by positivity
 
-/-- **Robbins' sharp stepwise bound** for the Stirling sequence:
+/-- *Robbins' sharp stepwise bound* for the Stirling sequence:
 `log (stirlingSeq n) - log (stirlingSeq (n+1)) ≤ 1 / (12 n (n + 1))`. -/
 theorem log_stirlingSeq_sdiff_le (n : ℕ) :
     log (stirlingSeq n) - log (stirlingSeq (n + 1)) ≤ 1 / (12 * n * (n + 1)) := by
@@ -216,14 +216,14 @@ theorem second_wallis_limit (a : ℝ) (hane : a ≠ 0) (ha : Tendsto stirlingSeq
   exact ((ha.pow 4).div ((ha.comp (tendsto_id.const_mul_atTop' two_pos)).pow 2)
     (pow_ne_zero 2 hane)).mul tendsto_self_div_two_mul_self_add_one
 
-/-- **Stirling's Formula** -/
+/-- *Stirling's Formula* -/
 theorem tendsto_stirlingSeq_sqrt_pi : Tendsto stirlingSeq atTop (𝓝 (√π)) := by
   obtain ⟨a, hapos, halimit⟩ := stirlingSeq_has_pos_limit_a
   have hπ : π / 2 = a ^ 2 / 2 :=
     tendsto_nhds_unique Wallis.tendsto_W_nhds_pi_div_two (second_wallis_limit a hapos.ne' halimit)
   rwa [(div_left_inj₀ (two_ne_zero' ℝ)).mp hπ, sqrt_sq hapos.le]
 
-/-- **Stirling's Formula**, formulated in terms of `Asymptotics.IsEquivalent`. -/
+/-- *Stirling's Formula*, formulated in terms of `Asymptotics.IsEquivalent`. -/
 lemma factorial_isEquivalent_stirling :
     (fun n ↦ n ! : ℕ → ℝ) ~[atTop] fun n ↦ Real.sqrt (2 * n * π) * (n / exp 1) ^ n := by
   apply Asymptotics.isEquivalent_of_tendsto_one
