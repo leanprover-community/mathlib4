@@ -757,24 +757,16 @@ theorem _root_.TendstoUniformlyOn.integrableOn {ι : Type*} {l : Filter ι} [l.N
     {F : ι → α → E} {f : α → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
     (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :
     IntegrableOn f s μ := by
-  have (n : ℕ) : ∃ i, IntegrableOn (F i) s μ ∧ ∀ x ∈ s, dist (f x) (F i x) < 1 / (n + 1) := by
-    rw [Metric.tendstoUniformlyOn_iff] at h
-    exact (hF.and (h (1 / (n + 1)) (by positivity))).exists
-  choose i hi_int hi_dist using this
+  obtain ⟨u, hu_int, hu⟩ := h.exists_seq hF
   have hmem : ∀ᵐ x ∂μ.restrict s, x ∈ s := ae_restrict_mem₀ hsm
-  have hmeas : AEStronglyMeasurable f (μ.restrict s) := by
-    refine aestronglyMeasurable_of_tendsto_ae atTop (fun n ↦ (hi_int n).1) ?_
-    filter_upwards [hmem] with x hx
-    rw [tendsto_iff_dist_tendsto_zero]
-    refine squeeze_zero (fun _ ↦ dist_nonneg) (fun n ↦ ?_) tendsto_one_div_add_atTop_nhds_zero_nat
-    rw [dist_comm]
-    exact (hi_dist n x hx).le
+  have hmeas : AEStronglyMeasurable f (μ.restrict s) :=
+    aestronglyMeasurable_of_tendsto_ae atTop (fun n ↦ (hu_int n).1) <|
+      hmem.mono fun _ hx ↦ hu.tendsto_at hx
+  obtain ⟨n, hn⟩ := (Metric.tendstoUniformlyOn_iff.1 hu 1 one_pos).exists
   have : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.2 hs
-  refine ((hi_int 0).norm.add (integrable_const 1)).mono' hmeas ?_
+  refine ((hu_int n).norm.add (integrable_const 1)).mono' hmeas ?_
   filter_upwards [hmem] with x hx
-  grw [Pi.add_apply, norm_le_norm_add_norm_sub' (f x) (F (i 0) x), ← dist_eq_norm,
-    (hi_dist 0 x hx).le]
-  simp
+  grw [Pi.add_apply, norm_le_norm_add_norm_sub' (f x) (F (u n) x), ← dist_eq_norm, (hn x hx).le]
 
 /-- A uniform limit of integrable functions with respect to a finite measure is integrable.
 The filter does not need to be countably generated. -/

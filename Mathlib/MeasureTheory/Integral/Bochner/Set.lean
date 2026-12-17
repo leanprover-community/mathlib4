@@ -315,8 +315,8 @@ theorem tendsto_setIntegral_of_antitone
   · rw [← sdiff_iInter]
     exact hi₀.mono_set sdiff_subset
 
-/-- If `F i` converges to `f` uniformly on a set `s` of finite measure, then the integrals of `F i`
-over `s` converge to the integral of `f`. The filter does not need to be countably generated. -/
+/-- If `F i` converges to `f` uniformly on a (null)measurable set `s` of finite measure,
+then the integrals of `F i` over `s` converge to the integral of `f`. -/
 theorem _root_.TendstoUniformlyOn.tendsto_setIntegral {ι : Type*} {l : Filter ι}
     {F : ι → X → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
     (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :

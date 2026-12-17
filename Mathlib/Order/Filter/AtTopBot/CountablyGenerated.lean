@@ -9,6 +9,8 @@ public import Mathlib.Order.Filter.AtTopBot.Finite
 public import Mathlib.Order.Filter.AtTopBot.Prod
 public import Mathlib.Order.Filter.CountablyGenerated
 
+import Mathlib.Order.Filter.Prod
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -151,5 +153,38 @@ theorem subseq_tendsto_of_neBot {f : Filter α} [IsCountablyGenerated f] {u : �
   obtain ⟨ψ, hψ, hψφ⟩ : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ StrictMono (φ ∘ ψ) :=
     strictMono_subseq_of_tendsto_atTop hφ.1
   exact ⟨φ ∘ ψ, hψφ, hφ.2.comp hψ.tendsto_atTop⟩
+
+/-- Let `g : β × γ → α` tend to a countably generated filter `f` along `la ×ˢ lc`,
+and let `P` be a property that holds eventually along `la`.
+Then there exists a sequence `u n` such that `P (u n)` holds for all `n`
+and `g (u n, x)` tends to `f` along `atTop ×ˢ lc`.
+
+Note that `la` does not have to be countably generated. -/
+theorem Tendsto.exists_seq_tendsto_prod {β γ : Type*} {la : Filter β} [la.NeBot] {lc : Filter γ}
+    {f : Filter α} [f.IsCountablyGenerated] {g : β × γ → α} (hg : Tendsto g (la ×ˢ lc) f)
+    {P : β → Prop} (hP : ∀ᶠ b in la, P b) :
+    ∃ u : ℕ → β, (∀ n, P (u n)) ∧ Tendsto (fun x : ℕ × γ ↦ g (u x.1, x.2)) (atTop ×ˢ lc) f := by
+  obtain ⟨s, hs⟩ := f.exists_antitone_basis
+  have (n : ℕ) : ∃ A ∈ la, ∃ B ∈ lc, A ×ˢ B ⊆ g ⁻¹' s n := mem_prod_iff.1 <| hg <| hs.mem n
+  choose A hA B hB hAB using this
+  have (n : ℕ) : ∃ b, P b ∧ ∀ k ≤ n, b ∈ A k :=
+    (hP.and <| iInter_mem.2 fun k : Fin (n + 1) ↦ hA k).exists.imp fun _ ⟨hP, hb⟩ ↦
+      ⟨hP, fun k hk ↦ mem_iInter.1 hb ⟨k, Nat.lt_succ_of_le hk⟩⟩
+  choose u hPu huA using this
+  refine ⟨u, hPu, hs.tendsto_right_iff.2 fun N _ ↦ ?_⟩
+  filter_upwards [(eventually_ge_atTop N).prod_mk (hB N)] with ⟨n, x⟩ ⟨hn, hx⟩
+  exact hAB N <| mk_mem_prod (huA n N hn) hx
+
+/-- Let `g` tend to a countably generated filter `f` along `la`,
+and let `P` be a property that holds eventually along `la`.
+Then there exists a sequence `u n` such that `P (u n)` holds for all `n`
+and `g (u n)` tends to `f` along `atTop`.
+
+Note that `la` does not have to be countably generated. -/
+theorem Tendsto.exists_seq_tendsto {β : Type*} {la : Filter β} [la.NeBot] {f : Filter α}
+    [f.IsCountablyGenerated] {g : β → α} (hg : Tendsto g la f) {P : β → Prop}
+    (hP : ∀ᶠ b in la, P b) : ∃ u : ℕ → β, (∀ n, P (u n)) ∧ Tendsto (g ∘ u) atTop f := by
+  obtain ⟨u, hPu, hu⟩ := (hg.comp tendsto_fst).exists_seq_tendsto_prod (lc := pure ()) hP
+  exact ⟨u, hPu, hu.comp (tendsto_id.prodMk tendsto_const_pure)⟩
 
 end Filter
