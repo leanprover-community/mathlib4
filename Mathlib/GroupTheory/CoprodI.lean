@@ -79,7 +79,7 @@ could be obtained by showing that `Monoid.CoprodI.Rel` is confluent.
 
 ## References
 
-{cite "MR25465"}[van der Waerden, _Free products of groups_]
+{cite "vanderwaerden1948"}[van der Waerden, _Free products of groups_]
 -/
 
 @[expose] public section

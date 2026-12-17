@@ -23,7 +23,7 @@ function `f` approximates the constant function `a` on the circle of radius `R` 
 plane.  The definition ensures that large values correspond to good approximation.
 
 See Section VI.2 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
-1.1 of {cite "MR3156076"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+1.1 of {cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 -/
 
 open scoped Finset

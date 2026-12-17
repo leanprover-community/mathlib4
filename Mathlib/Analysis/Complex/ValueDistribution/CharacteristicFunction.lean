@@ -22,7 +22,7 @@ degree of an algebraic number.
 
 See Section VI.2 of [Lang, _Introduction to Complex Hyperbolic Spaces_][lang1987] or Section 1.1 of
 [Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_][MR3156076] for a detailed discussion.
+Approximation_][noguchiwinkelmann2014] for a detailed discussion.
 
 ## TODO
 

@@ -22,7 +22,7 @@ It then follows that `LocallyRingedSpace` has all colimits, and
 
 ## References
 
-* {cite "MR0302656"}[M. Demazure, P. Gabriel,
+* {cite "demazuregabriel1970"}[M. Demazure, P. Gabriel,
   _Groupes algébriques. Tome I: Géométrie algébrique, généralités, groupes commutatifs_]
 -/
 
@@ -154,9 +154,9 @@ theorem coequalizer_π_app_isLocalHom
   · apply isLocalHom_of_isIso
 
 /-!
-We roughly follow the construction given in {cite "MR0302656"}[Demazure–Gabriel 1970]. Given a pair
-`f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want to show that the stalk map
-of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
+We roughly follow the construction given in {cite "demazuregabriel1970"}[Demazure–Gabriel 1970].
+Given a pair `f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want to show that the stalk
+map of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
 `coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of locally
 ringed space.
 
