@@ -14,6 +14,8 @@ public meta import Lean.Util.CollectAxioms
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+meta import Mathlib.Util.VersoRoles
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -30,7 +32,7 @@ Unlike the related `#find_home`, this command takes into account notation and ta
 
 Parsing of `attribute`s is hard and the command makes minimal effort to support them.
 Here is an example where the command fails to notice a dependency:
-```
+```code lean
 import Mathlib.Data.Sym.Sym2.Init -- the actual minimal import
 import Aesop.Frontend.Attribute   -- the import that `#min_imports in` suggests
 
@@ -254,7 +256,7 @@ def getIrredundantImports (env : Environment) (importNames : NameSet) : NameSet 
 
 /-- `minImpsCore stx id` is the internal function to elaborate the `#min_imports in` command.
 It collects the irredundant imports to parse and elaborate `stx` and logs
-```
+```code lean
 import A
 import B
 ...
