@@ -186,3 +186,22 @@ theorem IsIdempotentElem.finite_quasispectrum (𝕜 : Type*) {A : Type*} [Field 
     (quasispectrum 𝕜 p).Finite :=
   have : ({0, 1} : Set 𝕜).encard = (2 : ℕ) := Set.encard_pair (by simp)
   Set.finite_of_encard_le_coe (this ▸ Set.encard_le_encard (hp.quasispectrum_subset 𝕜))
+
+namespace quasispectrum
+
+variable {𝕜 A : Type*} [Field 𝕜] [NonUnitalRing A] [Module 𝕜 A] [IsScalarTower 𝕜 A A]
+  [SMulCommClass 𝕜 A A]
+
+theorem pow_mem_mul_left_iterate (a : A) (n : ℕ) {k : 𝕜} (hk : k ∈ quasispectrum 𝕜 a) :
+    k ^ (n + 1) ∈ quasispectrum 𝕜 ((a * ·)^[n] a) := by
+  rw [Unitization.quasispectrum_eq_spectrum_inr 𝕜] at hk ⊢
+  rw [Unitization.inr_mul_left_iterate]
+  exact spectrum.pow_mem_pow _ _ hk
+
+theorem map_mul_left_iterate [IsAlgClosed 𝕜] (a : A) (n : ℕ) :
+    quasispectrum 𝕜 ((a * ·)^[n] a) = (· ^ (n + 1)) '' quasispectrum 𝕜 a := by
+  rw [Unitization.quasispectrum_eq_spectrum_inr 𝕜, Unitization.quasispectrum_eq_spectrum_inr 𝕜,
+    Unitization.inr_mul_left_iterate]
+  exact spectrum.map_pow_of_pos _ n.succ_pos
+
+end quasispectrum
