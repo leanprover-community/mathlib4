@@ -23,12 +23,6 @@ cycle, they give `0` or `∞` respectively if the graph is acyclic.
 namespace SimpleGraph
 variable {α β : Type*} {G : SimpleGraph α} {G' : SimpleGraph β}
 
--- #41373
-theorem Free.cliqueFree {n : ℕ} {H : SimpleGraph (Fin n)} (h : H.Free G) : G.CliqueFree n := by
-  rw [cliqueFree_iff_isEmpty_copy_top_fin]
-  contrapose! h
-  exact .trans (.of_le le_top) h
-
 section egirth
 
 
