@@ -149,10 +149,8 @@ def _root_.Polynomial.quotientEquivQuotientPolynomial (I : Ideal R) :
         coe_eval₂RingHom, map_pow, eval₂_C, RingHom.coe_comp, map_mul, eval₂_X,
         Function.comp_apply]
 
-@[deprecated Polynomial.quotientEquivQuotientPolynomial (since := "2026-12-17")]
-abbrev polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
-    (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) :=
-  Polynomial.quotientEquivQuotientPolynomial I
+@[deprecated (since := "2026-12-17")]
+alias polynomialQuotientEquivQuotientPolynomial := Polynomial.quotientEquivQuotientPolynomial
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
