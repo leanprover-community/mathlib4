@@ -350,7 +350,7 @@ theorem isAdjointPair_iff_comp_eq_compl₂
     {α : R₁ →+* R₂} {β : S₂ →+* S₁}
     [RingHomCompTriple α ρ₁ σ₁] [RingHomCompTriple β σ₂ ρ₂]
     {f : M →ₛₗ[α] M'} {g : N' →ₛₗ[β] N} :
-    IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g := by
+    IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
   ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
 theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : N → N) :=
