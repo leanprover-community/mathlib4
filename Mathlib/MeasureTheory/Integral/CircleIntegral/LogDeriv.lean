@@ -6,8 +6,8 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.Normed.Module.Connected
 
 /-!
 TODO
@@ -28,7 +28,7 @@ theorem circleIntegral_logDeriv_eq_finsum_analyticOrderNatAdd {f : ℂ → ℂ} 
     hf₀ (c + R) (by simp [hR]) <| h (by simp [abs_of_nonneg hR])
   rcases hf.exists_finset_mem_iff_eq_zero (isCompact_closedBall _ _) isPreconnected_closedBall
     hf₀' with ⟨s, hs⟩
-  rcases hf.exists_eq_prod_sub_pow_analyticOrderNatAt_smul_nonzero isPreconnected_closedBall
+  rcases hf.exists_eq_prod_sub_pow_analyticOrderNatAt_smul_ne_zero isPreconnected_closedBall
     hf₀' hs with ⟨g, hga, hg₀, hfg⟩
   have hne : ∀ z ∈ sphere c R, ∀ w ∈ s, z - w ≠ 0 := by
     simp only [sub_ne_zero]
@@ -132,7 +132,7 @@ theorem eventually_nhdsGT_finsum_analyticOrderNatAt_eq_of_tendstoLocallyUniforml
     refine ⟨interior K, interior_subset.trans <| hKU.trans sdiff_subset, isOpen_interior, hrK, ?_⟩
     grw [interior_subset]
     refine ⟨hf₀, ?_⟩
-    refine hf.tendstoUniformlyOn hKc (hKU.trans sdiff_subset)
+    refine hf.mono (hKU.trans sdiff_subset) |>.tendstoUniformlyOn hKc
       |>.eventually_forall_ne hKc ?_ continuousOn_const hf₀
     exact (hFd.frequently.mono fun i hi ↦ hi.continuousOn.mono (hKU.trans sdiff_subset))
   have hlogDeriv :
@@ -141,7 +141,7 @@ theorem eventually_nhdsGT_finsum_analyticOrderNatAt_eq_of_tendstoLocallyUniforml
     apply TendstoUniformlyOn.tendsto_circleIntegral_of_continuousOn hr₀.le
     · filter_upwards [hFd, hFV] with i hi hi₀
       exact hi |>.logDeriv hVo hi₀ |>.continuousOn.mono hVr
-    · exact hf.logDeriv hFd hVo hfV |>.tendstoUniformlyOn (isCompact_sphere _ _) hVr
+    · exact hf.logDeriv hFd hVo hfV |>.mono hVr |>.tendstoUniformlyOn (isCompact_sphere _ _)
   filter_upwards [
     hFd,
     hFV,
