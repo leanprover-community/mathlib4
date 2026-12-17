@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.Sets.Compacts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Contents
 
@@ -48,8 +51,8 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
-* <https://en.wikipedia.org/wiki/Content_(measure_theory)>
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
+* {url}`https://en.wikipedia.org/wiki/Content_(measure_theory)`
 -/
 
 open scoped Finset
