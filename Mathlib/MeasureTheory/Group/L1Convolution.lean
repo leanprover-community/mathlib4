@@ -45,7 +45,7 @@ convolution algebra. The product is defined as the `Lp 𝕜 1 μ`-valued integra
 * The multiplicative version, whose involution involves `MeasureTheory.Measure.modularCharacter`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped ENNReal Convolution
@@ -58,6 +58,8 @@ structure L1Conv (𝕜 : Type*) [NormedAddCommGroup 𝕜] {G : Type*} [Measurabl
   /-- Converts an element of `Lp 𝕜 1 μ` to `L1Conv 𝕜 μ`. -/ toConv ::
   /-- Converts an element of `L1Conv 𝕜 μ` back to `Lp 𝕜 1 μ`. -/ ofConv : Lp 𝕜 1 μ
 
+variable {R 𝕜 G : Type*} [MeasurableSpace G] {μ : Measure G}
+
 namespace L1Conv
 
 open Lean.PrettyPrinter.Delaborator in
@@ -65,18 +67,10 @@ open Lean.PrettyPrinter.Delaborator in
 @[app_delab toConv]
 meta def delabToConv : Delab := delabApp
 
-/-! ### The normed space structure -/
+variable [NormedAddCommGroup 𝕜]
 
-section Basic
-
-variable {R 𝕜 G : Type*} [NormedAddCommGroup 𝕜] [MeasurableSpace G] {μ : Measure G}
-
-theorem ofConv_toConv (f : Lp 𝕜 1 μ) : ofConv (toConv f) = f :=
-  rfl
-
-@[simp]
-theorem toConv_ofConv (f : L1Conv 𝕜 μ) : toConv (ofConv f) = f :=
-  rfl
+theorem ofConv_toConv (f : Lp 𝕜 1 μ) : ofConv (toConv f) = f := rfl
+@[simp] theorem toConv_ofConv (f : L1Conv 𝕜 μ) : toConv (ofConv f) = f := rfl
 
 theorem ofConv_injective : Function.Injective (ofConv : L1Conv 𝕜 μ → Lp 𝕜 1 μ) :=
   Function.LeftInverse.injective toConv_ofConv
@@ -93,6 +87,7 @@ noncomputable instance : CoeFun (L1Conv 𝕜 μ) fun _ ↦ G → 𝕜 where
 
 variable (𝕜 μ) in
 /-- `L1Conv.ofConv` and `L1Conv.toConv` as an equivalence. -/
+@[expose, simps apply symm_apply]
 protected def equiv : L1Conv 𝕜 μ ≃ Lp 𝕜 1 μ where
   toFun := ofConv
   invFun := toConv
@@ -113,35 +108,10 @@ instance : AddCommGroup (L1Conv 𝕜 μ) :=
 
 variable (𝕜 μ) in
 /-- `L1Conv.ofConv` and `L1Conv.toConv` as an additive equivalence. -/
+@[expose, simps! apply symm_apply]
 protected def addEquiv : L1Conv 𝕜 μ ≃+ Lp 𝕜 1 μ where
   __ := L1Conv.equiv 𝕜 μ
   map_add' _ _ := rfl
-
-section Module
-
-variable [Semiring R] [Module R (Lp 𝕜 1 μ)]
-
-instance : Module R (L1Conv 𝕜 μ) :=
-  fast_instance% (L1Conv.addEquiv 𝕜 μ).module R
-
-@[simp] theorem ofConv_smul (c : R) (f : L1Conv 𝕜 μ) : ofConv (c • f) = c • ofConv f := rfl
-@[simp] theorem toConv_smul (c : R) (f : Lp 𝕜 1 μ) : toConv (c • f) = c • toConv f := rfl
-
-end Module
-
-section DomAddAct
-
-variable {M : Type*} [AddMonoid M] [AddAction M G] [VAddInvariantMeasure M G μ]
-  [MeasurableConstVAdd M G]
-
-/-- The action of `Mᵈᵃᵃ` on `L1Conv 𝕜 μ`, by translating the domain. -/
-instance : AddAction Mᵈᵃᵃ (L1Conv 𝕜 μ) :=
-  fast_instance% (L1Conv.equiv 𝕜 μ).addAction Mᵈᵃᵃ
-
-@[simp] theorem ofConv_vadd (c : Mᵈᵃᵃ) (f : L1Conv 𝕜 μ) : ofConv (c +ᵥ f) = c +ᵥ ofConv f := rfl
-@[simp] theorem toConv_vadd (c : Mᵈᵃᵃ) (f : Lp 𝕜 1 μ) : toConv (c +ᵥ f) = c +ᵥ toConv f := rfl
-
-end DomAddAct
 
 noncomputable instance : NormedAddCommGroup (L1Conv 𝕜 μ) :=
   NormedAddCommGroup.induced _ _
@@ -168,46 +138,52 @@ theorem continuous_toConv : Continuous (toConv : Lp 𝕜 1 μ → L1Conv 𝕜 μ
 instance [CompleteSpace 𝕜] : CompleteSpace (L1Conv 𝕜 μ) :=
   (isometry_ofConv.isUniformInducing.completeSpace_congr ofConv_surjective).2 inferInstance
 
+instance [Semiring R] [Module R (Lp 𝕜 1 μ)] : Module R (L1Conv 𝕜 μ) :=
+  fast_instance% (L1Conv.addEquiv 𝕜 μ).module R
+
 instance [NormedField R] [NormedSpace R 𝕜] : NormedSpace R (L1Conv 𝕜 μ) where
   norm_smul_le c f := norm_smul_le c (ofConv f)
 
+variable [Semiring R] [Module R (Lp 𝕜 1 μ)]
+
+@[simp] theorem ofConv_smul (c : R) (f : L1Conv 𝕜 μ) : ofConv (c • f) = c • ofConv f := rfl
+@[simp] theorem toConv_smul (c : R) (f : Lp 𝕜 1 μ) : toConv (c • f) = c • toConv f := rfl
+
 variable (R 𝕜 μ) in
 /-- `L1Conv.ofConv` and `L1Conv.toConv` as a linear isometry equivalence. -/
-def linearIsometryEquiv [Semiring R] [Module R (Lp 𝕜 1 μ)] : L1Conv 𝕜 μ ≃ₗᵢ[R] Lp 𝕜 1 μ where
+@[expose, simps! apply symm_apply]
+protected def linearIsometryEquiv : L1Conv 𝕜 μ ≃ₗᵢ[R] Lp 𝕜 1 μ where
   __ := L1Conv.addEquiv 𝕜 μ
   map_smul' _ _ := rfl
   norm_map' _ := rfl
 
-@[simp]
-theorem linearIsometryEquiv_apply [Semiring R] [Module R (Lp 𝕜 1 μ)] (f : L1Conv 𝕜 μ) :
-    linearIsometryEquiv R 𝕜 μ f = ofConv f :=
-  rfl
+variable {M : Type*} [AddMonoid M] [AddAction M G] [VAddInvariantMeasure M G μ]
+  [MeasurableConstVAdd M G]
 
-@[simp]
-theorem linearIsometryEquiv_symm_apply [Semiring R] [Module R (Lp 𝕜 1 μ)] (f : Lp 𝕜 1 μ) :
-    (linearIsometryEquiv R 𝕜 μ).symm f = toConv f :=
-  rfl
+/-- The action of `Mᵈᵃᵃ` on `L1Conv 𝕜 μ`, by translating the domain. -/
+instance : AddAction Mᵈᵃᵃ (L1Conv 𝕜 μ) :=
+  fast_instance% (L1Conv.equiv 𝕜 μ).addAction Mᵈᵃᵃ
 
-end Basic
+@[simp] theorem ofConv_vadd (c : Mᵈᵃᵃ) (f : L1Conv 𝕜 μ) : ofConv (c +ᵥ f) = c +ᵥ ofConv f := rfl
+@[simp] theorem toConv_vadd (c : Mᵈᵃᵃ) (f : Lp 𝕜 1 μ) : toConv (c +ᵥ f) = c +ᵥ toConv f := rfl
 
 end L1Conv
 
-/-! ### Translates in `L¹(G)` -/
+variable [RCLike 𝕜] [TopologicalSpace G] [BorelSpace G]
 
 namespace L1
 
-variable {G 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace G] [AddGroup G] [TopologicalSpace G]
-  [IsTopologicalAddGroup G] [LocallyCompactSpace G] [BorelSpace G] {μ : Measure G}
-  [μ.IsAddHaarMeasure] [μ.Regular]
+variable [AddGroup G] [IsTopologicalAddGroup G] [μ.IsAddHaarMeasure]
+
+theorem translate_smul (c : G) (a : 𝕜) (f : Lp 𝕜 1 μ) :
+    DomAddAct.mk c +ᵥ a • f = a • (DomAddAct.mk c +ᵥ f) :=
+  (Lp.compMeasurePreservingₗ 𝕜 _ _).map_smul a f
+
+variable [LocallyCompactSpace G] [μ.Regular]
 
 theorem continuous_translate (g : Lp 𝕜 1 μ) : Continuous fun y : G ↦ DomAddAct.mk (-y) +ᵥ g :=
   have : Fact ((1 : ℝ≥0∞) ≠ ∞) := ⟨ENNReal.one_ne_top⟩
   (DomAddAct.continuous_mk.comp continuous_neg).vadd continuous_const
-
-omit [LocallyCompactSpace G] [μ.Regular] in
-theorem translate_smul (c : G) (a : 𝕜) (f : Lp 𝕜 1 μ) :
-    DomAddAct.mk c +ᵥ a • f = a • (DomAddAct.mk c +ᵥ f) :=
-  (Lp.compMeasurePreservingₗ 𝕜 _ _).map_smul a f
 
 theorem integrable_smul_translate (f g : Lp 𝕜 1 μ) :
     Integrable (fun y ↦ f y • (DomAddAct.mk (-y) +ᵥ g)) μ := by
@@ -230,16 +206,11 @@ theorem integrable_smul_translate (f g : Lp 𝕜 1 μ) :
 
 end L1
 
-/-! ### The convolution product -/
-
 namespace L1Conv
-
-variable {G 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace G]
 
 section AddGroup
 
-variable [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
-  [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure]
+variable [AddGroup G] [IsTopologicalAddGroup G] [μ.IsAddHaarMeasure]
 
 /-- The convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, as an integral of translates of `g`. -/
 noncomputable instance : Mul (L1Conv 𝕜 μ) where
@@ -259,7 +230,7 @@ theorem vadd_mul (c : G) (f g : L1Conv 𝕜 μ) :
   let L : Lp 𝕜 1 μ →ₗᵢ[𝕜] Lp 𝕜 1 μ :=
     Lp.compMeasurePreservingₗᵢ 𝕜 (c + ·) (measurePreserving_add_left μ c)
   ext1
-  calc ofConv (DomAddAct.mk c +ᵥ (f * g))
+  calc
     _ = ∫ y, DomAddAct.mk c +ᵥ f y • (DomAddAct.mk (-y) +ᵥ ofConv g) ∂μ :=
       (L.integral_comp_comm _).symm
     _ = ∫ y, f y • (DomAddAct.mk (-y + c) +ᵥ ofConv g) ∂μ := by
@@ -317,13 +288,12 @@ protected theorem mul_assoc (f g h : L1Conv 𝕜 μ) : f * g * h = f * (g * h) :
       map_smul' c k := by simp [L1Conv.smul_mul] } ‖h‖
     fun k ↦ (L1Conv.norm_mul_le (toConv k) h).trans_eq (mul_comm _ _)
   ext1
-  calc ofConv (f * g * h)
+  calc
     _ = ∫ y, ofConv (toConv (f y • (DomAddAct.mk (-y) +ᵥ ofConv g)) * h) ∂μ :=
       (R.integral_comp_comm (L1.integrable_smul_translate _ _)).symm
     _ = ofConv (f * (g * h)) := by
       simp only [toConv_smul, L1Conv.smul_mul, ofConv_smul, toConv_vadd, toConv_ofConv,
-        ← vadd_mul, ofConv_vadd]
-      rfl
+        ← vadd_mul, ofConv_vadd, ofConv_mul]
 
 noncomputable instance instNonUnitalNormedRing : NonUnitalNormedRing (L1Conv 𝕜 μ) where
   __ := (inferInstance : NormedAddCommGroup (L1Conv 𝕜 μ))
@@ -342,17 +312,14 @@ instance instSMulCommClass : SMulCommClass 𝕜 (L1Conv 𝕜 μ) (L1Conv 𝕜 μ
 
 end AddGroup
 
-section AddCommGroup
+variable [AddCommGroup G] [IsTopologicalAddGroup G] [LocallyCompactSpace G] [μ.IsAddHaarMeasure]
+  [μ.Regular]
 
-variable [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [LocallyCompactSpace G]
-  [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure] [μ.Regular]
-
-/-- On continuous functions with compact support, the product is `MeasureTheory.convolution`. -/
 theorem coeFn_mul_of_hasCompactSupport {f g : G → 𝕜} (hf : Continuous f)
     (hf' : HasCompactSupport f) (hg : Continuous g) (hg' : HasCompactSupport g) :
     (toConv ((hf.integrable_of_hasCompactSupport hf').toL1 f) *
-      toConv ((hg.integrable_of_hasCompactSupport hg').toL1 g) :
-    L1Conv 𝕜 μ) =ᵐ[μ] f ⋆[.mul 𝕜 𝕜, μ] g := by
+      toConv ((hg.integrable_of_hasCompactSupport hg').toL1 g) : L1Conv 𝕜 μ) =ᵐ[μ]
+        f ⋆[.mul 𝕜 𝕜, μ] g := by
   set F : Lp 𝕜 1 μ := (hf.integrable_of_hasCompactSupport hf').toL1 f
   set K : Lp 𝕜 1 μ := (hg.integrable_of_hasCompactSupport hg').toL1 g
   have hF : F =ᵐ[μ] f := Integrable.coeFn_toL1 _
@@ -379,7 +346,7 @@ theorem coeFn_mul_of_hasCompactSupport {f g : G → 𝕜} (hf : Continuous f)
   have hT (h : Lp 𝕜 1 μ) : T h = ∫ x in s, h x ∂μ := by
     rw [ContinuousLinearMap.comp_apply, ← L1.integral_eq', L1.integral_eq_integral,
       integral_congr_ae (LpToLpRestrictCLM_coeFn 𝕜 s h)]
-  calc ∫ x in s, (toConv F * toConv K : L1Conv 𝕜 μ) x ∂μ
+  calc
     _ = ∫ y, T (F y • (DomAddAct.mk (-y) +ᵥ K)) ∂μ := by
       rw [← hT, ofConv_mul, T.integral_comp_comm (L1.integrable_smul_translate F K)]
     _ = ∫ y, ∫ x in s, k x y ∂μ ∂μ := by
@@ -394,7 +361,6 @@ theorem coeFn_mul_of_hasCompactSupport {f g : G → 𝕜} (hf : Continuous f)
     _ = ∫ x in s, ∫ y, k x y ∂μ ∂μ := (integral_integral_swap_of_hasCompactSupport hk hk').symm
 
 omit [μ.Regular] in
-/-- If `G` is second countable, the product is `MeasureTheory.convolution` almost everywhere. -/
 theorem coeFn_mul [SecondCountableTopology G] (f g : L1Conv 𝕜 μ) :
     (f * g : L1Conv 𝕜 μ) =ᵐ[μ] f ⋆[.mul 𝕜 𝕜, μ] g := by
   have hf := L1.integrable_coeFn (ofConv f)
@@ -411,7 +377,7 @@ theorem coeFn_mul [SecondCountableTopology G] (f g : L1Conv 𝕜 μ) :
   have hT (h : Lp 𝕜 1 μ) : T h = ∫ x in s, h x ∂μ := by
     rw [ContinuousLinearMap.comp_apply, ← L1.integral_eq', L1.integral_eq_integral,
       integral_congr_ae (LpToLpRestrictCLM_coeFn 𝕜 s h)]
-  calc ∫ x in s, (f * g : L1Conv 𝕜 μ) x ∂μ
+  calc
     _ = ∫ y, T (f y • (DomAddAct.mk (-y) +ᵥ ofConv g)) ∂μ := by
       rw [← hT, ofConv_mul, T.integral_comp_comm (L1.integrable_smul_translate _ _)]
     _ = ∫ y, ∫ x in s, k x y ∂μ ∂μ := by
@@ -441,8 +407,6 @@ protected theorem mul_comm (f g : L1Conv 𝕜 μ) : f * g = g * f := by
 noncomputable instance instNonUnitalNormedCommRing : NonUnitalNormedCommRing (L1Conv 𝕜 μ) where
   __ := (inferInstance : NonUnitalNormedRing (L1Conv 𝕜 μ))
   mul_comm := L1Conv.mul_comm
-
-end AddCommGroup
 
 end L1Conv
 
