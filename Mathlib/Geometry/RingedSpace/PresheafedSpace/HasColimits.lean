@@ -10,6 +10,9 @@ public import Mathlib.Topology.Sheaves.Limits
 
 import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `PresheafedSpace C` has colimits.
 
@@ -35,7 +38,6 @@ The limit of this diagram then constitutes the colimit presheaf.
 
 @[expose] public section
 
-
 noncomputable section
 
 universe v' u' v u
@@ -56,7 +58,6 @@ attribute [local simp] eqToHom_map
 -- although it doesn't appear to help in this file, in any case.
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem map_id_c_app (F : J ⥤ PresheafedSpace.{_, _, v} C) (j) (U) :
     (F.map (𝟙 j)).c.app U =
@@ -65,7 +66,6 @@ theorem map_id_c_app (F : J ⥤ PresheafedSpace.{_, _, v} C) (j) (U) :
   simp [PresheafedSpace.congr_app (F.map_id j)]
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem map_comp_c_app (F : J ⥤ PresheafedSpace.{_, _, v} C) {j₁ j₂ j₃}
     (f : j₁ ⟶ j₂) (g : j₂ ⟶ j₃) (U) :
@@ -75,7 +75,6 @@ theorem map_comp_c_app (F : J ⥤ PresheafedSpace.{_, _, v} C) {j₁ j₂ j₃}
           (pushforwardEq congr($((F.map_comp f g).symm).base) _).hom.app U := by
   simp [PresheafedSpace.congr_app (F.map_comp f g)]
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Given a diagram of `PresheafedSpace C`s, its colimit is computed by pushing the sheaves onto
 the colimit of the underlying spaces, and taking componentwise limit.
@@ -114,7 +113,6 @@ def pushforwardDiagramToColimit (F : J ⥤ PresheafedSpace.{_, _, v} C) :
     induction U with
     | op U =>
       simp [opEquiv]
-      rfl
   map_comp {j₁ j₂ j₃} f g := by
     apply (opEquiv _ _).injective
     refine NatTrans.ext (funext fun U => ?_)
@@ -166,7 +164,8 @@ def colimitCocone (F : J ⥤ PresheafedSpace.{_, _, v} C) : Cocone F where
         · ext x
           exact colimit.w_apply (F ⋙ PresheafedSpace.forget C) f x
         · ext ⟨⟩
-          simp [← congr($(limit.w (pushforwardDiagramToColimit F).leftOp f.op).app)] }
+          simp [← congr($(limit.w (pushforwardDiagramToColimit F).leftOp f.op).app)]
+          aesop }
 
 variable [HasLimitsOfShape Jᵒᵖ C]
 
@@ -228,7 +227,6 @@ def desc (F : J ⥤ PresheafedSpace.{_, _, v} C) (s : Cocone F) : colimit F ⟶ 
     { app := fun U => descCApp F s U
       naturality := fun _ _ i => desc_c_naturality F s i }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 theorem desc_fac (F : J ⥤ PresheafedSpace.{_, _, v} C) (s : Cocone F) (j : J) :
     (colimitCocone F).ι.app j ≫ desc F s = s.ι.app j := by
@@ -237,7 +235,7 @@ theorem desc_fac (F : J ⥤ PresheafedSpace.{_, _, v} C) (s : Cocone F) (j : J) 
   -- but this has to be expanded a bit
   ext U
   · simp [desc]
-  · simp only [op_obj, desc, descCApp, Presheaf.comp_app, comp_c_app, colimitCocone_ι_app_c, assoc]
+  · simp only [op_obj, desc, descCApp, NatTrans.comp_app, comp_c_app, colimitCocone_ι_app_c, assoc]
     rw [limitObjIsoLimitCompEvaluation_inv_π_app_assoc]
     simp
 
@@ -316,7 +314,7 @@ def colimitPresheafObjIsoComponentwiseLimit (F : J ⥤ PresheafedSpace.{_, _, v}
     refine (F.obj (unop X)).presheaf.mapIso (eqToIso ?_)
     simp only [Functor.op_obj, op_inj_iff, Opens.map_coe, SetLike.ext'_iff,
       Set.preimage_preimage]
-    congrm Set.preimage $(funext fun x => ?_) U.1
+    congrm Set.preimage $(funext fun x => ?_) U.carrier
     simp only [colimitCocone, colimit, ← TopCat.comp_app]
     congr
     exact ι_preservesColimitIso_inv (forget C) F (unop X)

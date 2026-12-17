@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.HomCongr
 
 import Mathlib.CategoryTheory.Functor.EpiMono
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reflective functors
 
@@ -20,7 +23,6 @@ Note properties of reflective functors relating to limits and colimits are inclu
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -34,7 +36,7 @@ variable {C : Type u₁} {D : Type u₂} {E : Type u₃}
 variable [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E]
 
 /--
-A functor is *reflective*, or *a reflective inclusion*, if it is fully faithful and right adjoint.
+A functor is _reflective_, or _a reflective inclusion_, if it is fully faithful and right adjoint.
 -/
 class Reflective (R : D ⥤ C) extends R.Full, R.Faithful where
   /-- a choice of a left adjoint to `R` -/
@@ -79,7 +81,8 @@ example [Reflective i] {B : D} : IsIso ((reflectorAdjunction i).unit.app (i.obj 
 
 variable {i}
 
-/-- If `A` is essentially in the image of a reflective functor `i`, then `η_A` is an isomorphism.
+/--
+If `A` is essentially in the image of a reflective functor `i`, then `η_A` is an isomorphism.
 This gives that the "witness" for `A` being in the essential image can instead be given as the
 reflection of `A`, with the isomorphism as `η_A`.
 
@@ -120,7 +123,8 @@ theorem unitCompPartialBijectiveAux_symm_apply [Reflective i] {A : C} {B : D}
     (unitCompPartialBijectiveAux _ _).symm f = (reflectorAdjunction i).unit.app A ≫ f := by
   simp [unitCompPartialBijectiveAux, Adjunction.homEquiv_unit]
 
-/-- If `i` has a reflector `L`, then the function `(i.obj (L.obj A) ⟶ B) → (A ⟶ B)` given by
+/--
+If `i` has a reflector `L`, then the function `(i.obj (L.obj A) ⟶ B) → (A ⟶ B)` given by
 precomposing with `η.app A` is a bijection provided `B` is in the essential image of `i`.
 That is, the function `fun (f : i.obj (L.obj A) ⟶ B) ↦ η.app A ≫ f` is bijective,
 as long as `B` is in the essential image of `i`.
@@ -139,13 +143,11 @@ def unitCompPartialBijective [Reflective i] (A : C) {B : C} (hB : i.essImage B) 
     _ ≃ (i.obj ((reflector i).obj A) ⟶ B) :=
       Iso.homCongr (Iso.refl _) (Functor.essImage.getIso hB)
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 theorem unitCompPartialBijective_symm_apply [Reflective i] (A : C) {B : C} (hB : i.essImage B)
     (f) : (unitCompPartialBijective A hB).symm f = (reflectorAdjunction i).unit.app A ≫ f := by
   simp [unitCompPartialBijective, unitCompPartialBijectiveAux_symm_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem unitCompPartialBijective_symm_natural [Reflective i] (A : C) {B B' : C} (h : B ⟶ B')
     (hB : i.essImage B) (hB' : i.essImage B') (f : i.obj ((reflector i).obj A) ⟶ B) :
     (unitCompPartialBijective A hB').symm (f ≫ h) = (unitCompPartialBijective A hB).symm f ≫ h := by
@@ -160,7 +162,6 @@ instance [Reflective i] (X : Functor.EssImageSubcategory i) :
     IsIso (NatTrans.app (reflectorAdjunction i).unit X.obj) :=
   Functor.essImage.unit_isIso X.property
 
-set_option backward.defeqAttrib.useBackward true in
 -- These attributes are necessary to make automation work in `equivEssImageOfReflective`.
 -- Making them global doesn't break anything elsewhere, but this is enough for now.
 -- TODO: investigate further.
@@ -177,7 +178,7 @@ def equivEssImageOfReflective [Reflective i] : D ≌ i.EssImageSubcategory where
     NatIso.ofComponents (fun X ↦ (asIso ((reflectorAdjunction i).unit.app X.obj)).symm)
 
 /--
-A functor is *coreflective*, or *a coreflective inclusion*, if it is fully faithful and left
+A functor is _coreflective_, or _a coreflective inclusion_, if it is fully faithful and left
 adjoint.
 -/
 class Coreflective (L : C ⥤ D) extends L.Full, L.Faithful where

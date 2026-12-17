@@ -8,10 +8,13 @@ module
 public import Mathlib.Algebra.Polynomial.BigOperators
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Data.Nat.Choose.Cast
-public import Mathlib.Data.Nat.Choose.Vandermonde
 public import Mathlib.Tactic.Positivity
 
+import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.Field
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Hasse derivative of polynomials
@@ -36,14 +39,12 @@ In the following, we write `D k` for the `k`-th Hasse derivative `hasse_deriv k`
 For the identity principle, see `Polynomial.eq_zero_of_hasseDeriv_eq_zero`
 in `Mathlib/Algebra/Polynomial/Taylor.lean`.
 
-## Reference
+## References
 
 https://math.fontein.de/2009/08/12/the-hasse-derivative/
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -67,13 +68,14 @@ theorem hasseDeriv_apply :
 
 theorem hasseDeriv_coeff (n : ℕ) :
     (hasseDeriv k f).coeff n = (n + k).choose k * f.coeff (n + k) := by
-  rw [hasseDeriv_apply, coeff_sum, sum_def, Finset.sum_eq_single (n + k), coeff_monomial]
+  rw [hasseDeriv_apply, coeff_sum, sum_def, Finset.sum_eq_single (n + k), coeff_monomial,
+    Finsupp.single_apply]
   · simp
   · #adaptation_note
     /-- Prior to nightly-2025-08-14, this was working as
     `grind [coeff_monomial, Nat.choose_eq_zero_of_lt, Nat.cast_zero, zero_mul]` -/
     intro i _hi hink
-    rw [coeff_monomial]
+    rw [coeff_monomial, Finsupp.single_apply]
     by_cases hik : i < k
     · simp only [Nat.choose_eq_zero_of_lt hik, ite_self, Nat.cast_zero, zero_mul]
     · grind
@@ -105,13 +107,12 @@ theorem hasseDeriv_one : @hasseDeriv R _ 1 = derivative :=
 theorem hasseDeriv_monomial (n : ℕ) (r : R) :
     hasseDeriv k (monomial n r) = monomial (n - k) (↑(n.choose k) * r) := by
   ext i
-  simp only [hasseDeriv_coeff, coeff_monomial]
-  by_cases hnik : n = i + k
+  simp only [hasseDeriv_coeff, coeff_monomial, Finsupp.single_apply]
+  by_cases! hnik : n = i + k
   · grind
-  · rw [ite_eq_right hnik, mul_zero]
+  · rw [ite_eq_right hnik.symm, mul_zero]
     by_cases! hkn : k ≤ n
-    · rw [← tsub_eq_iff_eq_add_of_le hkn] at hnik
-      rw [ite_eq_right hnik]
+    · rw [ite_eq_right (by lia)]
     · rw [Nat.choose_eq_zero_of_lt hkn, Nat.cast_zero, zero_mul, ite_self]
 
 theorem hasseDeriv_C (r : R) (hk : 0 < k) : hasseDeriv k (C r) = 0 := by
@@ -135,10 +136,10 @@ theorem factorial_smul_hasseDeriv : ⇑(k ! • @hasseDeriv R _ k) = (@derivativ
   induction k with
   | zero => rw [hasseDeriv_zero, factorial_zero, iterate_zero, one_smul, LinearMap.id_coe]
   | succ k ih => ?_
-  ext f n : 2
+  ext f n : 3
   rw [iterate_succ_apply', ← ih]
-  simp only [LinearMap.smul_apply, coeff_smul, LinearMap.map_smul_of_tower, coeff_derivative,
-    hasseDeriv_coeff, ← @choose_symm_add _ k]
+  simp only [LinearMap.smul_apply, AddMonoidAlgebra.coeff_smul_apply, LinearMap.map_smul_of_tower,
+    coeff_derivative, hasseDeriv_coeff, ← @choose_symm_add _ k]
   simp only [nsmul_eq_mul, factorial_succ, mul_assoc, succ_eq_add_one, ← add_assoc,
     add_right_comm n 1 k, ← cast_succ]
   rw [← (cast_commute (n + 1) (f.coeff (n + k + 1))).eq]

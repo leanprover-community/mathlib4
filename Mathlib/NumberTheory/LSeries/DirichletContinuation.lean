@@ -8,6 +8,11 @@ module
 public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZMod
 
+import Mathlib.Analysis.Analytic.Uniqueness
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Analytic continuation of Dirichlet L-functions
 
@@ -20,7 +25,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 ## Main definitions
 
 * `LFunction χ s`: the L-function, defined as a linear combination of Hurwitz zeta functions.
-* `completedLFunction χ s`: the completed L-function, which for *almost* all `s` is equal to
+* `completedLFunction χ s`: the completed L-function, which for _almost_ all `s` is equal to
   `LFunction χ s * gammaFactor χ s` where `gammaFactor χ s` is the archimedean Gamma-factor.
 * `rootNumber`: the global root number of the L-series of `χ` (for `χ` primitive; junk otherwise).
 
@@ -36,7 +41,7 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
   differentiable everywhere.
 * `IsPrimitive.completedLFunction_one_sub`: the **functional equation** for Dirichlet L-functions,
   showing that if `χ` is primitive modulo `N`, then
-  `completedLFunction χ s = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
+  `completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
 -/
 
 @[expose] public section
@@ -109,7 +114,7 @@ lemma Even.LFunction_neg_two_mul_nat_add_one {χ : DirichletCharacter ℂ N} (h�
 lemma Even.LFunction_neg_two_mul_nat {χ : DirichletCharacter ℂ N} (hχ : Even χ) (n : ℕ) [NeZero n] :
     LFunction χ (-(2 * n)) = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-  exact_mod_cast hχ.LFunction_neg_two_mul_nat_add_one m
+  exact mod_cast hχ.LFunction_neg_two_mul_nat_add_one m
 
 /-- The L-function of an odd Dirichlet character vanishes at negative odd integers. -/
 @[simp] lemma Odd.LFunction_neg_two_mul_nat_sub_one
@@ -213,6 +218,14 @@ lemma Even.gammaFactor_def {χ : DirichletCharacter ℂ N} (hχ : χ.Even) (s : 
 lemma Odd.gammaFactor_def {χ : DirichletCharacter ℂ N} (hχ : χ.Odd) (s : ℂ) :
     gammaFactor χ s = Gammaℝ (s + 1) := by
   simp [gammaFactor, hχ.not_even]
+
+lemma gammaFactor_eq_zero_iff_of_even {χ : DirichletCharacter ℂ N} (hχ : χ.Even) {s : ℂ} :
+    gammaFactor χ s = 0 ↔ ∃ n : ℕ, s = -(2 * n) := by
+  rw [hχ.gammaFactor_def, Gammaℝ_eq_zero_iff]
+
+lemma gammaFactor_eq_zero_iff_of_odd {χ : DirichletCharacter ℂ N} (hχ : χ.Odd) {s : ℂ} :
+    gammaFactor χ s = 0 ↔ ∃ n : ℕ, s + 1 = -(2 * n) := by
+  rw [hχ.gammaFactor_def, Gammaℝ_eq_zero_iff]
 
 end gammaFactor
 

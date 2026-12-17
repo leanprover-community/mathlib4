@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 
 import Mathlib.Tactic.SuppressCompilation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Mon (ModuleCat R) ≌ AlgCat R`
 
@@ -23,7 +26,6 @@ Moreover, this equivalence is compatible with the forgetful functors to `ModuleC
 @[expose] public section
 
 suppress_compilation
-
 
 universe v u
 

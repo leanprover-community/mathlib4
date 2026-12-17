@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Thickenings in pseudo-metric spaces
 
 ## Main definitions
+
 * `Metric.thickening δ s`, the open thickening by radius `δ` of a set `s` in a pseudo emetric space.
 * `Metric.cthickening δ s`, the closed thickening by radius `δ` of a set `s` in a pseudo emetric
   space.
 
 ## Main results
+
 * `Disjoint.exists_thickenings`: two disjoint sets admit disjoint thickenings
 * `Disjoint.exists_cthickenings`: two disjoint sets admit disjoint closed thickenings
 * `IsCompact.exists_cthickening_subset_open`: if `s` is compact, `t` is open and `s ⊆ t`,
   some `cthickening` of `s` is contained in `t`.
-
 * `Metric.hasBasis_nhdsSet_cthickening`: the `cthickening`s of a compact set `K` form a basis
   of the neighbourhoods of `K`
 * `Metric.closure_eq_iInter_cthickening'`: the closure of a set equals the intersection
@@ -28,7 +32,6 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
   The same holds for open thickenings.
 * `IsCompact.cthickening_eq_biUnion_closedBall`: if `s` is compact, `cthickening δ s` is the union
   of `closedBall`s of radius `δ` around `x : E`.
-
 -/
 
 @[expose] public section
@@ -254,7 +257,7 @@ theorem cthickening_subset_of_subset (δ : ℝ) {E₁ E₂ : Set α} (h : E₁ �
 
 theorem cthickening_subset_thickening {δ₁ : ℝ≥0} {δ₂ : ℝ} (hlt : (δ₁ : ℝ) < δ₂) (E : Set α) :
     cthickening δ₁ E ⊆ thickening δ₂ E := fun _ hx =>
-  hx.out.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt δ₁.prop hlt)).mpr hlt)
+  hx.out.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (δ₁.val_nonneg.trans_lt hlt)).mpr hlt)
 
 /-- The closed thickening `Metric.cthickening δ₁ E` is contained in the open thickening
 `Metric.thickening δ₂ E` if the radius of the latter is positive and larger. -/
@@ -357,7 +360,7 @@ theorem ediam_thickening_le (ε : ℝ≥0) : ediam (thickening ε s) ≤ ediam s
 theorem diam_cthickening_le {α : Type*} [PseudoMetricSpace α] (s : Set α) (hε : 0 ≤ ε) :
     diam (cthickening ε s) ≤ diam s + 2 * ε := by
   lift ε to ℝ≥0 using hε
-  refine (toReal_le_add' (ediam_cthickening_le _) ?_ ?_).trans_eq ?_
+  refine (toReal_le_add_of_top_imp_top (ediam_cthickening_le _) ?_ ?_).trans_eq ?_
   · exact fun h ↦ top_unique <| h ▸ ediam_mono (self_subset_cthickening _)
   · simp [mul_eq_top]
   · simp [diam]
@@ -382,11 +385,11 @@ theorem cthickening_closure : cthickening δ (closure s) = cthickening δ s := b
 
 lemma thickening_eq_empty_iff_of_pos (hε : 0 < ε) :
     thickening ε s = ∅ ↔ s = ∅ :=
-  ⟨fun h ↦ subset_eq_empty (self_subset_thickening hε _) h, by simp +contextual⟩
+  ⟨by gcongr; apply self_subset_thickening hε, by simp +contextual⟩
 
 lemma thickening_nonempty_iff_of_pos (hε : 0 < ε) :
     (thickening ε s).Nonempty ↔ s.Nonempty := by
-  simp [nonempty_iff_ne_empty, thickening_eq_empty_iff_of_pos hε]
+  simp [← ne_empty_iff_nonempty, thickening_eq_empty_iff_of_pos hε]
 
 @[simp] lemma thickening_eq_empty_iff : thickening ε s = ∅ ↔ ε ≤ 0 ∨ s = ∅ := by
   obtain hε | hε := lt_or_ge 0 ε
@@ -394,7 +397,7 @@ lemma thickening_nonempty_iff_of_pos (hε : 0 < ε) :
   · simp [hε, thickening_of_nonpos hε]
 
 @[simp] lemma thickening_nonempty_iff : (thickening ε s).Nonempty ↔ 0 < ε ∧ s.Nonempty := by
-  simp [nonempty_iff_ne_empty]
+  simp [← ne_empty_iff_nonempty]
 
 open ENNReal
 
@@ -545,10 +548,12 @@ theorem cthickening_subset_iUnion_closedBall_of_lt {α : Type*} [PseudoMetricSpa
   obtain ⟨y, hy₁, hy₂⟩ := mem_thickening_iff.mp hx
   exact mem_iUnion₂.mpr ⟨y, hy₁, hy₂.le⟩
 
-/-- The closed thickening of a compact set `E` is the union of the balls `Metric.closedBall x δ`
+/--
+The closed thickening of a compact set `E` is the union of the balls `Metric.closedBall x δ`
 over `x ∈ E`.
 
-See also `Metric.cthickening_eq_biUnion_closedBall`. -/
+See also `Metric.cthickening_eq_biUnion_closedBall`.
+-/
 theorem _root_.IsCompact.cthickening_eq_biUnion_closedBall {α : Type*} [PseudoMetricSpace α]
     {δ : ℝ} {E : Set α} (hE : IsCompact E) (hδ : 0 ≤ δ) :
     cthickening δ E = ⋃ x ∈ E, closedBall x δ := by

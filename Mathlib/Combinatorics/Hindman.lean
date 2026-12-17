@@ -11,6 +11,9 @@ public import Mathlib.Topology.Compactification.StoneCech
 
 import Mathlib.Topology.Algebra.Semigroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hindman's theorem on finite sums
 
@@ -35,17 +38,15 @@ partition of a `U`-large set, one of the parts is `U`-large.
 
 ## Main results
 
-- `FS_partition_regular`: the strong form of Hindman's theorem
-- `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
+* `FS_partition_regular`: the strong form of Hindman's theorem
+* `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
 
 ## Tags
 
 Ramsey theory, ultrafilter
-
 -/
 
 @[expose] public section
-
 
 open Filter
 
@@ -253,11 +254,6 @@ theorem FP.finsetProd {M} [CommMonoid M] (a : Stream' M) (s : Finset ℕ) (hs : 
     have := ih _ (s.min'_mem hs) h
     rw [hd, ← Stream'.drop_drop, add_comm] at this
     exact FP_drop_subset_FP _ _ this
-
-@[deprecated (since := "2026-04-08")] alias FS.finset_sum := FS.finsetSum
-
-@[to_additive existing, deprecated (since := "2026-04-08")]
-alias FP.finset_prod := FP.finsetProd
 
 @[deprecated (since := "2026-08-14")] alias FS.head' := FS.head
 

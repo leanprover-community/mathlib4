@@ -6,6 +6,10 @@ Authors: Junyan Xu
 module
 
 public import Mathlib.Topology.Connected.Clopen
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Separated maps and locally injective maps out of a topological space.
 
@@ -19,8 +23,8 @@ A function from a topological space `X` is locally injective if every point of `
 has a neighborhood on which `f` is injective.
 A constant function is locally injective if and only if `X` is discrete.
 
-Given `f : X → Y` we can form the pullback $X \times_Y X$; the diagonal map
-$\Delta: X \to X \times_Y X$ is always an embedding. It is a closed embedding
+Given `f : X → Y` we can form the pullback $`X \times_Y X`; the diagonal map
+$`\Delta: X \to X \times_Y X` is always an embedding. It is a closed embedding
 iff `f` is a separated map, iff the equal locus of any two continuous maps
 coequalized by `f` is closed. It is an open embedding iff `f` is locally injective,
 iff any such equal locus is open. Therefore, if `f` is a locally injective separated map,
@@ -30,7 +34,7 @@ agree on a point, then they agree on the whole connected component.
 The analogue of separated maps and locally injective maps in algebraic geometry are
 separated morphisms and unramified morphisms, respectively.
 
-## Reference
+## References
 
 https://stacks.math.columbia.edu/tag/0CY0
 -/
@@ -54,7 +58,7 @@ lemma Continuous.mapPullback {X₁ X₂ Y₁ Y₂ Z₁ Z₂}
     {commX : f₂ ∘ mapX = mapY ∘ f₁} {commZ : g₂ ∘ mapZ = mapY ∘ g₁} :
     Continuous (Function.mapPullback mapX mapY mapZ commX commZ) := by
   refine continuous_induced_rng.mpr (.prodMk ?_ ?_) <;>
-    apply_rules [continuous_fst, continuous_snd, continuous_subtype_val, Continuous.comp]
+    apply_rules [continuous_fst, continuous_snd, continuous_subtypeVal, Continuous.comp]
 
 /-- A function from a topological space `X` to a type `Y` is a separated map if any two distinct
   points in `X` with the same image in `Y` can be separated by open neighborhoods. -/
@@ -106,7 +110,7 @@ theorem IsSeparatedMap.pullback {f : X → Y} (sep : IsSeparatedMap f) (g : A �
   rw [isSeparatedMap_iff_isClosed_diagonal] at sep ⊢
   rw [← preimage_map_fst_pullbackDiagonal]
   refine sep.preimage (Continuous.mapPullback ?_ ?_) <;>
-  apply_rules [continuous_fst, continuous_subtype_val, Continuous.comp]
+  apply_rules [continuous_fst, continuous_subtypeVal, Continuous.comp]
 
 theorem IsSeparatedMap.comp_left {A} {f : X → Y} (sep : IsSeparatedMap f) {g : Y → A}
     (inj : g.Injective) : IsSeparatedMap (g ∘ f) := fun x₁ x₂ he ↦ sep x₁ x₂ (inj he)
@@ -138,7 +142,7 @@ theorem isLocallyInjective_iff_isOpen_diagonal {f : X → Y} :
   refine ⟨?_, fun h x ↦ ?_⟩
   · rintro h x x' hx (rfl : x = x')
     obtain ⟨U, hn, hi⟩ := h x
-    exact ⟨_, Filter.prod_mem_prod hn hn, fun {p} hp ↦ hi hp.1 hp.2 p.2⟩
+    exact ⟨_, Filter.prod_mem_prod hn hn, fun {p} hp ↦ hi hp.1 hp.2 p.property⟩
   · obtain ⟨t, ht, t_sub⟩ := h x x rfl rfl
     obtain ⟨t₁, h₁, t₂, h₂, prod_sub⟩ := Filter.mem_prod_iff.mp ht
     exact ⟨t₁ ∩ t₂, Filter.inter_mem h₁ h₂,

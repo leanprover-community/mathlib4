@@ -12,6 +12,9 @@ import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Ordering.Lemmas
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ordinal notation
 
@@ -71,7 +74,7 @@ noncomputable def repr : ONote → Ordinal.{0}
   | 0 => 0
   | oadd e n a => ω ^ repr e * n + repr a
 @[simp] theorem repr_zero : repr 0 = 0 := rfl
-attribute [simp] repr.eq_1 repr.eq_2
+attribute [simp] repr.eq_2
 
 set_option backward.privateInPublic true in
 /-- Print `ω^s*n`, omitting `s` if `e = 0` or `e = 1`, and omitting `n` if `n = 1` -/
@@ -143,15 +146,17 @@ instance (priority := low) nat (n : ℕ) : OfNat ONote n where
 
 theorem omega0_le_oadd (e n a) : ω ^ repr e ≤ repr (oadd e n a) := by
   refine le_trans ?_ le_self_add
-  simpa using! (mul_le_mul_iff_right₀ <| opow_pos (repr e) omega0_pos).2 (Nat.cast_le.2 n.2)
+  simpa using! (mul_le_mul_iff_right₀ <| opow_pos (repr e) omega0_pos).2 (Nat.cast_le.2 n.property)
 
 theorem oadd_pos (e n a) : 0 < oadd e n a :=
   @lt_of_lt_of_le _ _ _ (ω ^ repr e) _ (opow_pos (repr e) omega0_pos) (omega0_le_oadd e n a)
 
-/-- Comparison of ordinal notations:
+/--
+Comparison of ordinal notations:
 
 `ω ^ e₁ * n₁ + a₁` is less than `ω ^ e₂ * n₂ + a₂` when either `e₁ < e₂`, or `e₁ = e₂` and
-`n₁ < n₂`, or `e₁ = e₂`, `n₁ = n₂`, and `a₁ < a₂`. -/
+`n₁ < n₂`, or `e₁ = e₂`, `n₁ = n₂`, and `a₁ < a₂`.
+-/
 def cmp : ONote → ONote → Ordering
   | 0, 0 => Ordering.eq
   | _, 0 => Ordering.gt
@@ -181,7 +186,8 @@ inductive NFBelow : ONote → Ordinal.{0} → Prop
   | zero {b} : NFBelow 0 b
   | oadd' {e n a eb b} : NFBelow e eb → NFBelow a (repr e) → repr e < b → NFBelow (oadd e n a) b
 
-/-- A normal form ordinal notation has the form
+/--
+A normal form ordinal notation has the form
 
 `ω ^ a₁ * n₁ + ω ^ a₂ * n₂ + ⋯ + ω ^ aₖ * nₖ`
 
@@ -189,7 +195,8 @@ where `a₁ > a₂ > ⋯ > aₖ` and all the `aᵢ` are also in normal form.
 
 We will essentially only be interested in normal form ordinal notations, but to avoid complicating
 the algorithms, we define everything over general ordinal notations and only prove correctness with
-normal form as an invariant. -/
+normal form as an invariant.
+-/
 class NF (o : ONote) : Prop where
   out : Exists (NFBelow o)
 
@@ -553,7 +560,7 @@ theorem repr_mul : ∀ (o₁ o₂) [NF o₁] [NF o₂], repr (o₁ * o₂) = rep
       simp [(· * ·)]
     have ao : repr a₁ + ω ^ repr e₁ * (n₁ : ℕ) = ω ^ repr e₁ * (n₁ : ℕ) := by
       apply add_of_omega0_opow_le h₁.snd'.repr_lt
-      simpa using! (mul_le_mul_iff_right₀ <| opow_pos _ omega0_pos).2 (Nat.cast_le.2 n₁.2)
+      simpa using! (mul_le_mul_iff_right₀ <| opow_pos _ omega0_pos).2 (Nat.cast_le.2 n₁.property)
     by_cases e0 : e₂ = 0
     · obtain ⟨x, xe⟩ := Nat.exists_eq_succ_of_ne_zero n₂.ne_zero
       simp only [Mul.mul, mul, e0, ↓reduceIte, repr, repr_zero, PNat.mul_coe, natCast_mul,
@@ -571,9 +578,11 @@ theorem repr_mul : ∀ (o₁ o₂) [NF o₁] [NF o₂], repr (o₁ * o₂) = rep
         mul_omega0_dvd (Nat.cast_pos'.2 n₁.pos) (natCast_lt_omega0 _)]
       simpa using! opow_dvd_opow ω (one_le_iff_ne_zero.2 this)
 
-/-- Calculate division and remainder of `o` mod `ω`:
+/--
+Calculate division and remainder of `o` mod `ω`:
 
-`split' o = (a, n)` means `o = ω * a + n`. -/
+`split' o = (a, n)` means `o = ω * a + n`.
+-/
 def split' : ONote → ONote × ℕ
   | 0 => (0, 0)
   | oadd e n a =>
@@ -582,9 +591,11 @@ def split' : ONote → ONote × ℕ
       let (a', m) := split' a
       (oadd (e - 1) n a', m)
 
-/-- Calculate division and remainder of `o` mod `ω`:
+/--
+Calculate division and remainder of `o` mod `ω`:
 
-`split o = (a, n)` means `o = a + n`, where `ω ∣ a`. -/
+`split o = (a, n)` means `o = a + n`, where `ω ∣ a`.
+-/
 def split : ONote → ONote × ℕ
   | 0 => (0, 0)
   | oadd e n a =>
@@ -917,11 +928,13 @@ theorem repr_opow (o₁ o₂) [NF o₁] [NF o₂] : repr (o₁ ^ o₂) = repr o�
       congr 1
       simpa [opow_natCast, pow_succ] using (repr_opow_aux₂ _ ad a00 al _ _).2
 
-/-- Given an ordinal, returns:
+/--
+Given an ordinal, returns:
 
 * `inl none` for `0`
 * `inl (some a)` for `a + 1`
-* `inr f` for a limit ordinal `a`, where `f i` is a sequence converging to `a` -/
+* `inr f` for a limit ordinal `a`, where `f i` is a sequence converging to `a`
+-/
 def fundamentalSequence : ONote → (Option ONote) ⊕ (ℕ → ONote)
   | zero => Sum.inl none
   | oadd a m b =>
@@ -1122,11 +1135,13 @@ theorem fastGrowingε₀_two : fastGrowingε₀ 2 = 2048 := by
 
 end ONote
 
-/-- The type of normal ordinal notations.
+/--
+The type of normal ordinal notations.
 
 It would have been nicer to define this right in the inductive type, but `NF o` requires `repr`
 which requires `ONote`, so all these things would have to be defined at once, which messes up the VM
-representation. -/
+representation.
+-/
 def NONote :=
   { o : ONote // o.NF }
 deriving DecidableEq
@@ -1135,26 +1150,28 @@ namespace NONote
 
 open ONote
 
-instance NF (o : NONote) : NF o.1 :=
-  o.2
+instance NF (o : NONote) : NF o.val :=
+  o.property
 
 /-- Construct a `NONote` from an ordinal notation (and infer normality) -/
 def mk (o : ONote) [h : ONote.NF o] : NONote :=
   ⟨o, h⟩
 
-/-- The ordinal represented by an ordinal notation.
+/--
+The ordinal represented by an ordinal notation.
 
 This function is noncomputable because ordinal arithmetic is noncomputable. In computational
 applications `NONote` can be used exclusively without reference to `Ordinal`, but this function
-allows for correctness results to be stated. -/
+allows for correctness results to be stated.
+-/
 noncomputable def repr (o : NONote) : Ordinal :=
-  o.1.repr
+  o.val.repr
 
 instance : ToString NONote :=
-  ⟨fun x => x.1.toString⟩
+  ⟨fun x => x.val.toString⟩
 
 instance : Repr NONote :=
-  ⟨fun x prec => x.1.repr' prec⟩
+  ⟨fun x prec => x.val.repr' prec⟩
 
 instance : Preorder NONote where
   le x y := repr x ≤ repr y
@@ -1181,7 +1198,7 @@ def ofNat (n : ℕ) : NONote :=
 
 /-- Compare ordinal notations -/
 def cmp (a b : NONote) : Ordering :=
-  ONote.cmp a.1 b.1
+  ONote.cmp a.val b.val
 
 theorem cmp_compares : ∀ a b : NONote, (cmp a b).Compares a b
   | ⟨a, ha⟩, ⟨b, hb⟩ => by
@@ -1195,11 +1212,11 @@ instance : LinearOrder NONote :=
 
 /-- Asserts that `repr a < ω ^ repr b`. Used in `NONote.recOn`. -/
 def below (a b : NONote) : Prop :=
-  NFBelow a.1 (repr b)
+  NFBelow a.val (repr b)
 
 /-- The `oadd` pseudo-constructor for `NONote` -/
 def oadd (e : NONote) (n : ℕ+) (a : NONote) (h : below a e) : NONote :=
-  ⟨_, NF.oadd e.2 n h⟩
+  ⟨_, NF.oadd e.property n h⟩
 
 /-- This is a recursor-like theorem for `NONote` suggesting an inductive definition, which can't
 actually be defined this way due to conflicting dependencies. -/
@@ -1212,30 +1229,30 @@ def recOn {C : NONote → Sort*} (o : NONote) (H0 : C 0)
 
 /-- Addition of ordinal notations -/
 instance : Add NONote :=
-  ⟨fun x y => mk (x.1 + y.1)⟩
+  ⟨fun x y => mk (x.val + y.val)⟩
 
 theorem repr_add (a b) : repr (a + b) = repr a + repr b :=
-  ONote.repr_add a.1 b.1
+  ONote.repr_add a.val b.val
 
 /-- Subtraction of ordinal notations -/
 instance : Sub NONote :=
-  ⟨fun x y => mk (x.1 - y.1)⟩
+  ⟨fun x y => mk (x.val - y.val)⟩
 
 theorem repr_sub (a b) : repr (a - b) = repr a - repr b :=
-  ONote.repr_sub a.1 b.1
+  ONote.repr_sub a.val b.val
 
 /-- Multiplication of ordinal notations -/
 instance : Mul NONote :=
-  ⟨fun x y => mk (x.1 * y.1)⟩
+  ⟨fun x y => mk (x.val * y.val)⟩
 
 theorem repr_mul (a b) : repr (a * b) = repr a * repr b :=
-  ONote.repr_mul a.1 b.1
+  ONote.repr_mul a.val b.val
 
 /-- Exponentiation of ordinal notations -/
 def opow (x y : NONote) :=
-  mk (x.1 ^ y.1)
+  mk (x.val ^ y.val)
 
 theorem repr_opow (a b) : repr (opow a b) = repr a ^ repr b :=
-  ONote.repr_opow a.1 b.1
+  ONote.repr_opow a.val b.val
 
 end NONote

@@ -12,6 +12,9 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.Mul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of continuously polynomial functions
 
 We expand the API around continuously polynomial functions. Notably, we show that this class is
@@ -36,23 +39,27 @@ variable {f g : E → F} {p pf pg : FormalMultilinearSeries 𝕜 E F} {x : E} {r
 theorem hasFiniteFPowerSeriesOnBall_const {c : F} {e : E} :
     HasFiniteFPowerSeriesOnBall (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e 1 ⊤ :=
   ⟨hasFPowerSeriesOnBall_const,
-    fun _ hn ↦ constFormalMultilinearSeries_apply_of_nonzero (Nat.ne_zero_of_lt hn)⟩
+    fun _ hn ↦ constFormalMultilinearSeries_apply_of_ne_zero (Nat.ne_zero_of_lt hn)⟩
 
 theorem hasFiniteFPowerSeriesAt_const {c : F} {e : E} :
     HasFiniteFPowerSeriesAt (fun _ => c) (constFormalMultilinearSeries 𝕜 E c) e 1 :=
   ⟨⊤, hasFiniteFPowerSeriesOnBall_const⟩
 
-theorem CPolynomialAt_const {v : F} : CPolynomialAt 𝕜 (fun _ => v) x :=
+protected theorem CPolynomialAt.const {v : F} : CPolynomialAt 𝕜 (fun _ ↦ v) x :=
   ⟨constFormalMultilinearSeries 𝕜 E v, 1, hasFiniteFPowerSeriesAt_const⟩
 
-theorem CPolynomialOn_const {v : F} : CPolynomialOn 𝕜 (fun _ => v) s :=
-  fun _ _ => CPolynomialAt_const
+@[deprecated (since := "2026-11-30")] alias CPolynomialAt_const := CPolynomialAt.const
+
+protected theorem CPolynomialOn.const {v : F} : CPolynomialOn 𝕜 (fun _ ↦ v) s :=
+  fun _ _ ↦ .const
+
+@[deprecated (since := "2026-11-30")] alias CPolynomialOn_const := CPolynomialOn.const
 
 set_option backward.isDefEq.respectTransparency false in
 theorem HasFiniteFPowerSeriesOnBall.add (hf : HasFiniteFPowerSeriesOnBall f pf x n r)
     (hg : HasFiniteFPowerSeriesOnBall g pg x m r) :
     HasFiniteFPowerSeriesOnBall (f + g) (pf + pg) x (max n m) r :=
-  ⟨hf.1.add hg.1, fun N hN ↦ by
+  ⟨hf.toHasFPowerSeriesOnBall.add hg.toHasFPowerSeriesOnBall, fun N hN ↦ by
     rw [Pi.add_apply, hf.finite _ ((le_max_left n m).trans hN),
         hg.finite _ ((le_max_right n m).trans hN), zero_add]⟩
 
@@ -72,7 +79,7 @@ theorem CPolynomialAt.add (hf : CPolynomialAt 𝕜 f x) (hg : CPolynomialAt 𝕜
 set_option backward.isDefEq.respectTransparency false in
 theorem HasFiniteFPowerSeriesOnBall.neg (hf : HasFiniteFPowerSeriesOnBall f pf x n r) :
     HasFiniteFPowerSeriesOnBall (-f) (-pf) x n r :=
-  ⟨hf.1.neg, fun m hm ↦ by rw [Pi.neg_apply, hf.finite m hm, neg_zero]⟩
+  ⟨hf.toHasFPowerSeriesOnBall.neg, fun m hm ↦ by rw [Pi.neg_apply, hf.finite m hm, neg_zero]⟩
 
 theorem HasFiniteFPowerSeriesAt.neg (hf : HasFiniteFPowerSeriesAt f pf x n) :
     HasFiniteFPowerSeriesAt (-f) (-pf) x n :=
@@ -120,8 +127,9 @@ theorem CPolynomialOn.smul (hf : CPolynomialOn 𝕜 f s) (c : 𝕜) : CPolynomia
 lemma HasFiniteFPowerSeriesOnBall.prodMk {g : E → G} {pg : FormalMultilinearSeries 𝕜 E G}
     (hf : HasFiniteFPowerSeriesOnBall f pf x n r) (hg : HasFiniteFPowerSeriesOnBall g pg x m r) :
     HasFiniteFPowerSeriesOnBall (fun x ↦ (f x, g x)) (pf.prod pg) x (max n m) r :=
-  ⟨by simpa using hf.1.prod hg.1, fun N hN ↦ by simp [FormalMultilinearSeries.prod,
-    hf.finite _ ((le_max_left n m).trans hN), hg.finite _ ((le_max_right n m).trans hN)]⟩
+  ⟨by simpa using hf.toHasFPowerSeriesOnBall.prod hg.toHasFPowerSeriesOnBall,
+    fun N hN ↦ by simp [FormalMultilinearSeries.prod,
+      hf.finite _ ((le_max_left n m).trans hN), hg.finite _ ((le_max_right n m).trans hN)]⟩
 
 theorem HasFiniteFPowerSeriesAt.prodMk {g : E → G} {pg : FormalMultilinearSeries 𝕜 E G}
     (hf : HasFiniteFPowerSeriesAt f pf x n) (hg : HasFiniteFPowerSeriesAt g pg x m) :
@@ -140,7 +148,7 @@ theorem CPolynomialOn.prodMk {g : E → G} (hf : CPolynomialOn 𝕜 f s) (hg : C
   fun x hx ↦ (hf x hx).prodMk (hg x hx)
 
 /-!
-### Continuous multilinear maps
+## Continuous multilinear maps
 
 We show that continuous multilinear maps are continuously polynomial, and therefore analytic.
 -/
@@ -291,7 +299,7 @@ lemma analyticWithinAt_compContinuousLinearMapCLM (s : Set (E →L[𝕜] F)) (f�
 end ContinuousAlternatingMap
 
 /-!
-### Continuous linear maps into continuous multilinear maps
+## Continuous linear maps into continuous multilinear maps
 
 We show that a continuous linear map into continuous multilinear maps is continuously polynomial
 (as a function of two variables, i.e., uncurried). Therefore, it is also analytic.

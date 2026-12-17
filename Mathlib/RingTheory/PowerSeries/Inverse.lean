@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Formal power series - Inverses
 
 If the constant coefficient of a formal (univariate) power series is invertible,
@@ -23,11 +26,9 @@ Formal (univariate) power series over a local ring form a local ring.
 Formal (univariate) power series over a field form a discrete valuation ring, and a normalization
 monoid. The definition `residueFieldOfPowerSeries` provides the isomorphism between the residue
 field of `k⟦X⟧` and `k`, when `k` is a field.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -40,7 +41,6 @@ namespace PowerSeries
 open Finsupp (single)
 
 variable {R : Type*}
-
 
 section Ring
 
@@ -58,25 +58,8 @@ theorem coeff_inv_aux (n : ℕ) (a : R) (φ : R⟦X⟧) :
           ∑ x ∈ antidiagonal n,
             if x.2 < n then coeff x.1 φ * coeff x.2 (inv.aux a φ) else 0 := by
   rw [coeff, inv.aux, MvPowerSeries.coeff_inv_aux]
-  simp only [Finsupp.single_eq_zero]
-  split_ifs; · rfl
-  congr 1
-  symm
-  apply Finset.sum_nbij' (fun (a, b) ↦ (single () a, single () b))
-    fun (f, g) ↦ (f (), g ())
-  · aesop
-  · aesop
-  · aesop
-  · aesop
-  · rintro ⟨i, j⟩ _hij
-    obtain H | H := le_or_gt n j
-    · aesop
-    rw [ite_eq_left H, ite_eq_left]
-    · rfl
-    refine ⟨?_, fun hh ↦ H.not_ge ?_⟩
-    · rintro ⟨⟩
-      simpa [Finsupp.single_eq_same] using le_of_lt H
-    · simpa [Finsupp.single_eq_same] using hh ()
+  simp_rw [lt_iff_le_not_ge]
+  simp
 
 /-- A formal power series is invertible if the constant coefficient is invertible. -/
 def invOfUnit (φ : R⟦X⟧) (u : Rˣ) : R⟦X⟧ :=
@@ -315,7 +298,7 @@ instance : StrongNormalizationMonoid k⟦X⟧ where
       Unit_of_divided_by_X_pow_order_nonzero hf, Unit_of_divided_by_X_pow_order_nonzero hg,
       Units.ext_iff, Units.val_mul, ← divXPowOrder_mul]
   normUnit_coe_units u := by
-    set u₀ := u.1 with hu
+    set u₀ := u.val with hu
     have h₀ : IsUnit u₀ := ⟨u, hu.symm⟩
     rw [inv_inj, Units.ext_iff, ← hu, Unit_of_divided_by_X_pow_order_nonzero h₀.ne_zero]
     exact ((eq_divided_by_X_pow_order_Iff_Unit h₀.ne_zero).mpr h₀).symm
@@ -329,9 +312,11 @@ theorem X_eq_normalizeX : (X : k⟦X⟧) = normalize X := by
 open UniqueFactorizationMonoid
 
 open scoped Classical in
-theorem normalized_count_X_eq_of_coe {P : k[X]} (hP : P ≠ 0) :
+theorem normalized_count_X_eq_of_coe (P : k[X]) :
     Multiset.count PowerSeries.X (normalizedFactors (P : k⟦X⟧)) =
       Multiset.count Polynomial.X (normalizedFactors P) := by
+  rcases eq_or_ne P 0 with rfl | hP
+  · simp
   apply eq_of_forall_le_iff
   simp only [← Nat.cast_le (α := ℕ∞)]
   rw [X_eq_normalize, PowerSeries.X_eq_normalizeX, ← emultiplicity_eq_count_normalizedFactors
@@ -353,7 +338,6 @@ def residueFieldOfPowerSeries : ResidueField k⟦X⟧ ≃+* k :=
     (RingHom.quotientKerEquivOfSurjective constantCoeff_surj)
 
 end IsDiscreteValuationRing
-
 
 end PowerSeries
 

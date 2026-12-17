@@ -6,8 +6,11 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.BaseChange
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.Algebra.Lie.Quotient
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Solvable Lie algebras
@@ -35,7 +38,6 @@ lie algebra, derived series, derived length, solvable, radical
 
 @[expose] public section
 
-
 universe u v w w₁ w₂
 
 variable (R : Type u) (L : Type v) (M : Type w) {L' : Type w₁}
@@ -44,14 +46,16 @@ variable (I J : LieIdeal R L) {f : L' →ₗ⁅R⁆ L}
 
 namespace LieAlgebra
 
-/-- A generalisation of the derived series of a Lie algebra, whose zeroth term is a specified ideal.
+/--
+A generalisation of the derived series of a Lie algebra, whose zeroth term is a specified ideal.
 
 It can be more convenient to work with this generalisation when considering the derived series of
 an ideal since it provides a type-theoretic expression of the fact that the terms of the ideal's
 derived series are also ideals of the enclosing algebra.
 
 See also `LieIdeal.derivedSeries_eq_derivedSeriesOfIdeal_comap` and
-`LieIdeal.derivedSeries_eq_derivedSeriesOfIdeal_map` below. -/
+`LieIdeal.derivedSeries_eq_derivedSeriesOfIdeal_map` below.
+-/
 def derivedSeriesOfIdeal (k : ℕ) : LieIdeal R L → LieIdeal R L :=
   (fun I => ⁅I, I⁆)^[k]
 
@@ -92,7 +96,7 @@ theorem derivedSeriesOfIdeal_add (k l : ℕ) : D (k + l) I = D k (D l I) := by
 theorem derivedSeriesOfIdeal_le {I J : LieIdeal R L} {k l : ℕ} (h₁ : I ≤ J) (h₂ : l ≤ k) :
     D k I ≤ D l J := by
   induction k generalizing l with
-  | zero => rw [le_zero_iff] at h₂; rw [h₂, derivedSeriesOfIdeal_zero]; exact h₁
+  | zero => rwa [h₂.eq_zero, derivedSeriesOfIdeal_zero]
   | succ k ih =>
     have h : l = k.succ ∨ l ≤ k := by rwa [le_iff_eq_or_lt, Nat.lt_succ_iff] at h₂
     rcases h with h | h
@@ -390,16 +394,20 @@ instance [IsSolvable L] : IsSolvable (⊤ : LieSubalgebra R L) := by
   have h : IsSolvable (⊤ : LieSubalgebra R L) := inferInstance
   exact le_sSup h
 
-/-- Given a solvable Lie ideal `I` with derived series `I = D₀ ≥ D₁ ≥ ⋯ ≥ Dₖ = ⊥`, this is the
+/--
+Given a solvable Lie ideal `I` with derived series `I = D₀ ≥ D₁ ≥ ⋯ ≥ Dₖ = ⊥`, this is the
 natural number `k` (the number of inclusions).
 
-For a non-solvable ideal, the value is 0. -/
+For a non-solvable ideal, the value is 0.
+-/
 noncomputable def derivedLengthOfIdeal (I : LieIdeal R L) : ℕ :=
   sInf { k | derivedSeriesOfIdeal R L k I = ⊥ }
 
-/-- The derived length of a Lie algebra is the derived length of its 'top' Lie ideal.
+/--
+The derived length of a Lie algebra is the derived length of its 'top' Lie ideal.
 
-See also `LieAlgebra.derivedLength_eq_derivedLengthOfIdeal`. -/
+See also `LieAlgebra.derivedLength_eq_derivedLengthOfIdeal`.
+-/
 noncomputable abbrev derivedLength : ℕ :=
   derivedLengthOfIdeal R L ⊤
 
@@ -425,10 +433,12 @@ theorem derivedLength_eq_derivedLengthOfIdeal (I : LieIdeal R L) :
 
 variable {R L}
 
-/-- Given a solvable Lie ideal `I` with derived series `I = D₀ ≥ D₁ ≥ ⋯ ≥ Dₖ = ⊥`, this is the
+/--
+Given a solvable Lie ideal `I` with derived series `I = D₀ ≥ D₁ ≥ ⋯ ≥ Dₖ = ⊥`, this is the
 `k-1`th term in the derived series (and is therefore an Abelian ideal contained in `I`).
 
-For a non-solvable ideal, this is the zero ideal, `⊥`. -/
+For a non-solvable ideal, this is the zero ideal, `⊥`.
+-/
 noncomputable def derivedAbelianOfIdeal (I : LieIdeal R L) : LieIdeal R L :=
   match derivedLengthOfIdeal R L I with
   | 0 => ⊥

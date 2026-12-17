@@ -7,21 +7,26 @@ module
 
 public import Mathlib.CategoryTheory.Adjunction.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoints of fully faithful functors
 
 A left adjoint is
+
 * faithful, if and only if the unit is a monomorphism
 * full, if and only if the unit is a split epimorphism
 * fully faithful, if and only if the unit is an isomorphism
 
 A right adjoint is
+
 * faithful, if and only if the counit is an epimorphism
 * full, if and only if the counit is a split monomorphism
 * fully faithful, if and only if the counit is an isomorphism
 
-This is Lemma 4.5.13 in Riehl's *Category Theory in Context* [riehl2017].
-See also https://stacks.math.columbia.edu/tag/07RB for the statements about fully faithful functors.
+This is Lemma 4.5.13 in {cite "riehl2017"}[Riehl's _Category Theory in Context_].
+See also {url}`https://stacks.math.columbia.edu/tag/07RB` for the statements about fully faithful functors.
 
 In the file `Mathlib/CategoryTheory/Monad/Adjunction.lean`, we prove that in fact, if there exists
 an isomorphism `L ⋙ R ≅ 𝟭 C`, then the unit is an isomorphism, and similarly for the counit.
@@ -30,7 +35,6 @@ See `CategoryTheory.Adjunction.isIso_unit_of_iso` and
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -50,13 +54,11 @@ variable {L : C ⥤ D} {R : D ⥤ C} (h : L ⊣ R)
 
 attribute [local simp] homEquiv_unit homEquiv_counit
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If the left adjoint is faithful, then each component of the unit is a monomorphism. -/
 instance unit_mono_of_L_faithful [L.Faithful] (X : C) : Mono (h.unit.app X) where
   right_cancellation {Y} f g hfg :=
     L.map_injective <| (h.homEquiv Y (L.obj X)).injective <| by simpa using hfg
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If the left adjoint is full, then each component of the unit is a split epimorphism. -/
 noncomputable def unitSplitEpiOfLFull [L.Full] (X : C) : SplitEpi (h.unit.app X) where
   section_ := L.preimage (h.counit.app (L.obj X))
@@ -78,7 +80,6 @@ instance counit_epi_of_R_faithful [R.Faithful] (X : D) : Epi (h.counit.app X) wh
   left_cancellation {Y} f g hfg :=
     R.map_injective <| (h.homEquiv (R.obj X) Y).symm.injective <| by simpa using! hfg
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If the right adjoint is full, then each component of the counit is a split monomorphism. -/
 noncomputable def counitSplitMonoOfRFull [R.Full] (X : D) : SplitMono (h.counit.app X) where
   retraction := R.preimage (h.unit.app (R.obj X))
@@ -120,7 +121,6 @@ theorem inv_counit_map {X : D} [IsIso (h.counit.app X)] :
 noncomputable def whiskerLeftRUnitIsoOfIsIsoCounit [IsIso h.counit] : R ⋙ L ⋙ R ≅ R :=
   (R.associator L R).symm ≪≫ isoWhiskerRight (asIso h.counit) R ≪≫ Functor.leftUnitor _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If each component of the unit is a monomorphism, then the left adjoint is faithful. -/
 lemma faithful_L_of_mono_unit_app [∀ X, Mono (h.unit.app X)] : L.Faithful where
   map_injective {X Y f g} hfg := by
@@ -141,7 +141,6 @@ lemma full_L_of_isSplitEpi_unit_app [∀ X, IsSplitEpi (h.unit.app X)] : L.Full 
 noncomputable def fullyFaithfulLOfIsIsoUnit [IsIso h.unit] : L.FullyFaithful where
   preimage {_ Y} f := h.homEquiv _ (L.obj Y) f ≫ inv (h.unit.app Y)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If each component of the counit is an epimorphism, then the right adjoint is faithful. -/
 lemma faithful_R_of_epi_counit_app [∀ X, Epi (h.counit.app X)] : R.Faithful where
   map_injective {X Y f g} hfg := by
@@ -260,7 +259,6 @@ instance [R.IsEquivalence] : IsIso h.counit := by
   have := h.isEquivalence_left_of_isEquivalence_right
   infer_instance
 
-set_option backward.defeqAttrib.useBackward true in
 theorem isIso_map_unit_of_isLeftAdjoint_comp {E : Type*} [Category* E]
     {T : C ⥤ E} {S : E ⥤ D} {X : C} (adj2 : T ⊣ S ⋙ R) [R.Faithful] [R.Full] :
     IsIso (T.map (h.unit.app X)) := by

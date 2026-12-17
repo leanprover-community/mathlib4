@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Finite.Basic
 
 import Mathlib.Order.Interval.Set.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinitude of intervals
 
@@ -18,7 +21,6 @@ preorder is an infinite type.
 -/
 
 public section
-
 
 variable {α : Type*} [Preorder α]
 

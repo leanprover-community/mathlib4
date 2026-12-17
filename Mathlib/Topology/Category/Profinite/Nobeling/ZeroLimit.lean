@@ -9,6 +9,9 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The zero and limit cases in the induction for Nöbeling's theorem
 
@@ -19,7 +22,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -96,7 +99,7 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     exact Submodule.mem_top
 
 instance (α : Type*) [TopologicalSpace α] : HasUniqueDiv (LocallyConstant α ℤ) :=
-  LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
+  FunLike.coeAddMonoidHom_injective.hasUniqueDiv (FunLike.coeAddMonoidHom (LocallyConstant α ℤ) _ _)
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :
     LinearIndependent ℤ (eval ({fun _ ↦ false} : Set (I → Bool))) :=
@@ -121,7 +124,6 @@ directed union is in bijection with the good products w.r.t. `π C (ord I · < o
 ### Main definitions
 
 * `GoodProducts.smaller` is the image of good products coming from a smaller ordinal.
-
 * `GoodProducts.range_equiv`: The image of the `GoodProducts` in `C` is equivalent to the union of
   `smaller C o'` over all ordinals `o' < o`.
 
@@ -175,12 +177,12 @@ def range_equiv_smaller (o : Ordinal) : range (π C (ord I · < o)) ≃ smaller 
   Equiv.ofBijective (range_equiv_smaller_toFun C o) (range_equiv_smaller_toFun_bijective C o)
 
 theorem smaller_factorization (o : Ordinal) :
-    (fun (p : smaller C o) ↦ p.1) ∘ (range_equiv_smaller C o).toFun =
-    (πs C o) ∘ (fun (p : range (π C (ord I · < o))) ↦ p.1) := by rfl
+    (fun (p : smaller C o) ↦ p.val) ∘ (range_equiv_smaller C o).toFun =
+    (πs C o) ∘ (fun (p : range (π C (ord I · < o))) ↦ p.val) := by rfl
 
 theorem linearIndependent_iff_smaller (o : Ordinal) :
     LinearIndependent ℤ (GoodProducts.eval (π C (ord I · < o))) ↔
-    LinearIndependent ℤ (fun (p : smaller C o) ↦ p.1) := by
+    LinearIndependent ℤ (fun (p : smaller C o) ↦ p.val) := by
   rw [GoodProducts.linearIndependent_iff_range,
     ← LinearMap.linearIndependent_iff (πs C o)
     (LinearMap.ker_eq_bot_of_injective (injective_πs _ _)), ← smaller_factorization C o]
@@ -246,12 +248,12 @@ noncomputable def GoodProducts.range_equiv : range C ≃ ⋃ (e : {o' // o' < o}
   Set.equivOfEq (union C ho hsC)
 
 theorem GoodProducts.range_equiv_factorization :
-    (fun (p : ⋃ (e : {o' // o' < o}), (smaller C e.val)) ↦ p.1) ∘ (range_equiv C ho hsC).toFun =
-    (fun (p : range C) ↦ (p.1 : LocallyConstant C ℤ)) := rfl
+    (fun (p : ⋃ (e : {o' // o' < o}), (smaller C e.val)) ↦ p.val) ∘ (range_equiv C ho hsC).toFun =
+    (fun (p : range C) ↦ (p.val : LocallyConstant C ℤ)) := rfl
 
 theorem GoodProducts.linearIndependent_iff_union_smaller :
     LinearIndependent ℤ (GoodProducts.eval C) ↔
-      LinearIndependent ℤ (fun (p : ⋃ (e : {o' // o' < o}), (smaller C e.val)) ↦ p.1) := by
+      LinearIndependent ℤ (fun (p : ⋃ (e : {o' // o' < o}), (smaller C e.val)) ↦ p.val) := by
   rw [GoodProducts.linearIndependent_iff_range, ← range_equiv_factorization C ho hsC]
   exact linearIndependent_equiv (range_equiv C ho hsC)
 
