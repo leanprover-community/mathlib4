@@ -152,6 +152,15 @@ theorem tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact (hs : IsComp
     tendstoLocallyUniformly_iff_tendstoUniformly_of_compactSpace, ←
     tendstoUniformlyOn_iff_tendstoUniformly_comp_coe] at h
 
+theorem TendstoLocallyUniformlyOn.tendstoUniformlyOn {K : Set α}
+    (h : TendstoLocallyUniformlyOn F f p K) (hK : IsCompact K) :
+    TendstoUniformlyOn F f p K :=
+  tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK |>.mp h
+
+theorem TendstoLocallyUniformly.tendstoUniformlyOn {K : Set α} (h : TendstoLocallyUniformly F f p)
+    (hK : IsCompact K) : TendstoUniformlyOn F f p K :=
+  h.tendstoLocallyUniformlyOn.tendstoUniformlyOn hK
+
 /-!
 ### Composition
 -/
@@ -258,7 +267,7 @@ theorem tendstoLocallyUniformlyOn_tfae [LocallyCompactSpace α] (G : ι → α �
       ∀ x ∈ s, ∃ v ∈ 𝓝[s] x, TendstoUniformlyOn G g p v] := by
   tfae_have 1 → 2
   | h, K, hK1, hK2 =>
-    (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hK2).mp (h.mono hK1)
+    h.mono hK1 |>.tendstoUniformlyOn hK2
   tfae_have 2 → 3
   | h, x, hx => by
     obtain ⟨K, ⟨hK1, hK2⟩, hK3⟩ := (compact_basis_nhds x).mem_iff.mp (hs.mem_nhds hx)
