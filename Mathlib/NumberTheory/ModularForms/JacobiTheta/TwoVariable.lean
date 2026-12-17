@@ -404,8 +404,6 @@ lemma jacobiTheta₂_term_add_one_right (n : ℤ) (z τ : ℂ) :
   have : (n * (n - 1) : ℂ) = m + m := mod_cast hm
   linear_combination π * I * this
 
-/-- Translating `τ` by 1 in the two-variable Jacobi theta function amounts to translating `z`
-by `1 / 2`. -/
 lemma jacobiTheta₂_add_one_right (z τ : ℂ) :
     jacobiTheta₂ z (τ + 1) = jacobiTheta₂ (z + 1 / 2) τ :=
   tsum_congr (jacobiTheta₂_term_add_one_right · z τ)
