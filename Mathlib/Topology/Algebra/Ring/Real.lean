@@ -14,6 +14,9 @@ public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Topology.UniformSpace.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological algebra properties of ℝ
 
@@ -84,7 +87,7 @@ instance : IsTopologicalSemiring ℝ≥0 where
   toContinuousMul := continuousMul_induced toRealHom
 
 instance : ContinuousSub ℝ≥0 :=
-  ⟨((continuous_coe.fst'.sub continuous_coe.snd').max continuous_const).subtype_mk _⟩
+  ⟨((continuous_coe.fst'.sub continuous_coe.snd').max continuous_const).nonnegMk _⟩
 
 instance : ContinuousInv₀ ℝ≥0 := inferInstance
 
@@ -121,7 +124,7 @@ instance : ContinuousAdd ℝ≥0∞ := by
   · exact tendsto_nhds_top_mono' continuousAt_fst fun p => le_add_right le_rfl
   rcases b with (_ | b)
   · exact tendsto_nhds_top_mono' continuousAt_snd fun p => le_add_left le_rfl
-  simp only [ContinuousAt, some_eq_coe, nhds_coe_coe, ← coe_add, tendsto_map'_iff,
+  simp only [ContinuousAt, optionSome_eq_ofNNReal, nhds_coe_coe, ← coe_add, tendsto_map'_iff,
     Function.comp_def, tendsto_coe, tendsto_add]
 
 instance : ContinuousInv ℝ≥0∞ := ⟨OrderIso.invENNReal.continuous⟩

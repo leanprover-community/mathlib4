@@ -9,6 +9,9 @@ public import Mathlib.Topology.FiberBundle.Trivialization
 
 import Mathlib.Topology.Order.LeftRightNhds
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fiber bundles
 
@@ -64,7 +67,6 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 * `Z.proj`        : projection from `Z.TotalSpace` to `B`. It is continuous.
 * `Z.localTriv i` : for `i : ι`, bundle trivialization above the set `Z.baseSet i`, which is an
                     open set in `B`.
-
 * `FiberPrebundle F E` : structure registering a cover of prebundle trivializations
   and requiring that the relative transition maps are open partial homeomorphisms.
 * `FiberPrebundle.totalSpaceTopology a` : natural topology of the total space, making
@@ -74,7 +76,7 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 
 ### Data vs mixins
 
-For both fiber and vector bundles, one faces a choice: should the definition state the *existence*
+For both fiber and vector bundles, one faces a choice: should the definition state the _existence_
 of local trivializations (a propositional typeclass), or specify a fixed atlas of trivializations (a
 typeclass containing data)?
 
@@ -129,6 +131,7 @@ For the practical implementation, it turns out to be more convenient to avoid co
 gluing and quotienting construction above, and to declare above each `x` that the fiber is `F`,
 but thinking that it corresponds to the `F` coming from the choice of one trivialization around `x`.
 This has several practical advantages:
+
 * without any work, one gets a topological space structure on the fiber. And if `F` has more
   structure it is inherited for free by the fiber.
 * In the case of the tangent bundle of manifolds, this implies that on vector spaces the derivative
@@ -163,11 +166,11 @@ Or for the pullback of a `FiberBundleCore`, the indexing type will be the same a
 for the initial bundle.
 
 ## Tags
+
 Fiber bundle, topological bundle, structure group
 -/
 
 @[expose] public section
-
 
 variable {ι B F X : Type*} [TopologicalSpace X]
 
@@ -502,7 +505,7 @@ def localTrivAsPartialEquiv (i : ι) : PartialEquiv Z.TotalSpace (B × F) where
   source := Z.proj ⁻¹' Z.baseSet i
   target := Z.baseSet i ×ˢ univ
   invFun p := ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩
-  toFun p := ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩
+  toFun p := ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩
   map_source' p hp := by
     simpa only [Set.mem_preimage, and_true, Set.mem_univ, Set.prodMk_mem_set_prod_eq] using hp
   map_target' p hp := by
@@ -522,7 +525,7 @@ def localTrivAsPartialEquiv (i : ι) : PartialEquiv Z.TotalSpace (B × F) where
 variable (i : ι)
 
 theorem mem_localTrivAsPartialEquiv_source (p : Z.TotalSpace) :
-    p ∈ (Z.localTrivAsPartialEquiv i).source ↔ p.1 ∈ Z.baseSet i :=
+    p ∈ (Z.localTrivAsPartialEquiv i).source ↔ p.proj ∈ Z.baseSet i :=
   Iff.rfl
 
 theorem mem_localTrivAsPartialEquiv_target (p : B × F) :
@@ -531,7 +534,7 @@ theorem mem_localTrivAsPartialEquiv_target (p : B × F) :
   simp only [and_true, mem_univ]
 
 theorem localTrivAsPartialEquiv_apply (p : Z.TotalSpace) :
-    (Z.localTrivAsPartialEquiv i) p = ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩ :=
+    (Z.localTrivAsPartialEquiv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
   rfl
 
 /-- The composition of two local trivializations is the trivialization change `Z.trivChange i j`. -/
@@ -612,7 +615,7 @@ theorem localTrivAt_def (b : B) : Z.localTriv (Z.indexAt b) = Z.localTrivAt b :=
   rfl
 
 theorem localTrivAt_snd (b : B) (p) :
-    (Z.localTrivAt b p).2 = Z.coordChange (Z.indexAt p.1) (Z.indexAt b) p.1 p.2 :=
+    (Z.localTrivAt b p).2 = Z.coordChange (Z.indexAt p.proj) (Z.indexAt b) p.proj p.snd :=
   rfl
 
 /-- If an element of `F` is invariant under all coordinate changes, then one can define a
@@ -658,14 +661,14 @@ theorem baseSet_at : Z.baseSet i = (Z.localTriv i).baseSet :=
 
 @[simp, mfld_simps]
 theorem localTriv_apply (p : Z.TotalSpace) :
-    (Z.localTriv i) p = ⟨p.1, Z.coordChange (Z.indexAt p.1) i p.1 p.2⟩ :=
+    (Z.localTriv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, mfld_simps]
-theorem localTrivAt_apply (p : Z.TotalSpace) : (Z.localTrivAt p.1) p = ⟨p.1, p.2⟩ := by
+theorem localTrivAt_apply (p : Z.TotalSpace) : (Z.localTrivAt p.proj) p = ⟨p.proj, p.snd⟩ := by
   rw [localTrivAt, localTriv_apply, coordChange_self]
-  exact Z.mem_baseSet_at p.1
+  exact Z.mem_baseSet_at p.proj
 
 @[simp, mfld_simps]
 theorem localTrivAt_apply_mk (b : B) (a : F) : (Z.localTrivAt b) ⟨b, a⟩ = ⟨b, a⟩ :=
@@ -673,12 +676,12 @@ theorem localTrivAt_apply_mk (b : B) (a : F) : (Z.localTrivAt b) ⟨b, a⟩ = �
 
 @[simp, mfld_simps]
 theorem mem_localTriv_source (p : Z.TotalSpace) :
-    p ∈ (Z.localTriv i).source ↔ p.1 ∈ (Z.localTriv i).baseSet :=
+    p ∈ (Z.localTriv i).source ↔ p.proj ∈ (Z.localTriv i).baseSet :=
   Iff.rfl
 
 @[simp, mfld_simps]
 theorem mem_localTrivAt_source (p : Z.TotalSpace) (b : B) :
-    p ∈ (Z.localTrivAt b).source ↔ p.1 ∈ (Z.localTrivAt b).baseSet :=
+    p ∈ (Z.localTrivAt b).source ↔ p.proj ∈ (Z.localTrivAt b).baseSet :=
   Iff.rfl
 
 @[simp, mfld_simps]

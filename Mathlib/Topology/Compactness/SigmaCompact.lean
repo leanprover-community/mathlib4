@@ -9,14 +9,17 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sigma-compactness in topological spaces
 
 ## Main definitions
+
 * `IsSigmaCompact`: a set that is the union of countably many compact sets.
 * `SigmaCompactSpace X`: `X` is a σ-compact topological space; i.e., is the union
   of a countable collection of compact subspaces.
-
 -/
 
 @[expose] public section
@@ -139,13 +142,14 @@ lemma Subtype.isSigmaCompact_iff {p : X → Prop} {s : Set { a // p a }} :
 /-- A σ-compact space is a space that is the union of a countable collection of compact subspaces.
   Note that a locally compact separable T₂ space need not be σ-compact.
   The sequence can be extracted using `compactCovering`. -/
+@[pibase topology P000017]
 class SigmaCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a σ-compact space, `Set.univ` is a σ-compact set. -/
   isSigmaCompact_univ : IsSigmaCompact (univ : Set X)
 
 /-- A topological space is σ-compact iff `univ` is σ-compact. -/
 lemma isSigmaCompact_univ_iff : IsSigmaCompact (univ : Set X) ↔ SigmaCompactSpace X :=
-  ⟨fun h => ⟨h⟩, fun h => h.1⟩
+  ⟨fun h => ⟨h⟩, fun h => h.isSigmaCompact_univ⟩
 
 /-- In a σ-compact space, `univ` is σ-compact. -/
 lemma isSigmaCompact_univ [h : SigmaCompactSpace X] : IsSigmaCompact (univ : Set X) :=
@@ -313,13 +317,15 @@ theorem countable_cover_nhds_of_sigmaCompact {f : X → Set X} (hf : ∀ x, f x 
   exact ⟨s, hsc, univ_subset_iff.1 hsU⟩
 end
 
-/-- An [exhaustion by compact sets](https://en.wikipedia.org/wiki/Exhaustion_by_compact_sets) of a
+/--
+An [exhaustion by compact sets](https://en.wikipedia.org/wiki/Exhaustion_by_compact_sets) of a
 topological space is a sequence of compact sets `K n` such that `K n ⊆ interior (K (n + 1))` and
 `⋃ n, K n = univ`.
 
 If `X` is a locally compact sigma compact space, then `CompactExhaustion.choice X` provides
 a choice of an exhaustion by compact sets. This choice is also available as
-`(default : CompactExhaustion X)`. -/
+`(default : CompactExhaustion X)`.
+-/
 structure CompactExhaustion (X : Type*) [TopologicalSpace X] where
   /-- The sequence of compact sets that form a compact exhaustion. -/
   toFun : ℕ → Set X
@@ -420,10 +426,10 @@ noncomputable def choice (X : Type*) [TopologicalSpace X] [WeaklyLocallyCompactS
   apply Classical.choice
   let K : ℕ → { s : Set X // IsCompact s } := fun n =>
     Nat.recOn n ⟨∅, isCompact_empty⟩ fun n s =>
-      ⟨(exists_compact_superset s.2).choose ∪ compactCovering X n,
-        (exists_compact_superset s.2).choose_spec.1.union (isCompact_compactCovering _ _)⟩
-  refine ⟨⟨fun n ↦ (K n).1, fun n => (K n).2, fun n ↦ ?_, ?_⟩⟩
-  · exact Subset.trans (exists_compact_superset (K n).2).choose_spec.2
+      ⟨(exists_compact_superset s.property).choose ∪ compactCovering X n,
+        (exists_compact_superset s.property).choose_spec.1.union (isCompact_compactCovering _ _)⟩
+  refine ⟨⟨fun n ↦ (K n).val, fun n => (K n).property, fun n ↦ ?_, ?_⟩⟩
+  · exact Subset.trans (exists_compact_superset (K n).property).choose_spec.2
       (interior_mono subset_union_left)
   · refine univ_subset_iff.1 (iUnion_compactCovering X ▸ ?_)
     exact iUnion_mono' fun n => ⟨n + 1, subset_union_right⟩

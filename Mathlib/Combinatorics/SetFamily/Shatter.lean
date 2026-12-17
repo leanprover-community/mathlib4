@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SetFamily.Compression.Down
 public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Shattering families
 
@@ -36,7 +39,7 @@ variable {α : Type*} [DecidableEq α] {𝒜 ℬ : Finset (Finset α)} {s t : Fi
 
 /-- A set family `𝒜` shatters a set `s` if all subsets of `s` can be obtained as the intersection
 of `s` and some element of the set family, and we denote this `𝒜.Shatters s`. We also say that `s`
-is *traced* by `𝒜`. -/
+is _traced_ by `𝒜`. -/
 def Shatters (𝒜 : Finset (Finset α)) (s : Finset α) : Prop := ∀ ⦃t⦄, t ⊆ s → ∃ u ∈ 𝒜, s ∩ u = t
 
 instance : DecidablePred 𝒜.Shatters := fun _s ↦ decidableForallOfDecidableSubsets
@@ -170,9 +173,9 @@ lemma Shatters.of_compression (hs : (𝓓 a 𝒜).Shatters s) : 𝒜.Shatters s 
       rw [insert_eq_self.2 (mem_inter.1 ha).2] at hu
       exact hu.1 hu.2
     rw [insert_eq_self.2 <| inter_subset_right (s₁ := s) ?_] at hv
-    cases hv.1 hv.2
-    rw [hsv]
-    exact mem_insert_self _ _
+    · cases hv.1 hv.2
+    · rw [hsv]
+      exact mem_insert_self _ _
   · refine ⟨insert a u, hu.2, ?_⟩
     rw [inter_insert_of_notMem ha]
 

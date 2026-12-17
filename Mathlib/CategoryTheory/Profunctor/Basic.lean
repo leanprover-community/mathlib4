@@ -7,8 +7,10 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Profunctors
 
 A profunctor from a category `C` to a category `D` is a functor from `C` to a category of
@@ -20,9 +22,9 @@ as the Yoneda bifunctor, the opposite of a profunctor, the `ulift` of a profunct
 of a profunctor with functors, and the profunctors in both directions corresponding to a functor
 `C ⥤ D` (see `Functor.toProfunctor` and `Functor.toProfunctorFlip`).
 
-## Future work
+## TODO
 
-- Use profunctor composition to define the bicategory of categories and profunctors.
+* Use profunctor composition to define the bicategory of categories and profunctors.
 -/
 
 @[expose] public section

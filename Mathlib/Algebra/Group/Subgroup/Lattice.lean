@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Defs
 public import Mathlib.Algebra.Group.Submonoid.Operations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lattice structure of subgroups
 
@@ -23,16 +26,14 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G` is a `Group`
+* `G` is a `Group`
 
-- `k` is a set of elements of type `G`
+* `k` is a set of elements of type `G`
 
 Definitions in the file:
 
 * `CompleteLattice (Subgroup G)` : the subgroups of `G` form a complete lattice
-
 * `Subgroup.closure k` : the minimal subgroup that includes the set `k`
-
 * `Subgroup.gi` : `closure` forms a Galois insertion with the coercion to set
 
 ## Implementation notes
@@ -41,6 +42,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -153,7 +155,7 @@ theorem coe_bot : ((⊥ : Subgroup G) : Set G) = {1} :=
 
 @[to_additive]
 instance : Unique (⊥ : Subgroup G) :=
-  ⟨⟨1⟩, fun g => Subtype.ext g.2⟩
+  ⟨⟨1⟩, fun g => Subtype.ext g.property⟩
 
 @[to_additive (attr := simp)]
 theorem top_toSubmonoid : (⊤ : Subgroup G).toSubmonoid = ⊤ :=
@@ -162,6 +164,14 @@ theorem top_toSubmonoid : (⊤ : Subgroup G).toSubmonoid = ⊤ :=
 @[to_additive (attr := simp)]
 theorem bot_toSubmonoid : (⊥ : Subgroup G).toSubmonoid = ⊥ :=
   rfl
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_top {H : Subgroup G} : H.toSubmonoid = ⊤ ↔ H = ⊤ := by
+  rw [← top_toSubmonoid, toSubmonoid_inj]
+
+@[to_additive (attr := simp)]
+theorem toSubmonoid_eq_bot {H : Subgroup G} : H.toSubmonoid = ⊥ ↔ H = ⊥ := by
+  rw [← bot_toSubmonoid, toSubmonoid_inj]
 
 @[to_additive]
 theorem eq_bot_iff_forall : H = ⊥ ↔ ∀ x ∈ H, x = (1 : G) :=
@@ -666,7 +676,7 @@ theorem mem_closure_pair {x y z : C} :
 
 @[to_additive]
 theorem disjoint_def {H₁ H₂ : Subgroup G} : Disjoint H₁ H₂ ↔ ∀ {x : G}, x ∈ H₁ → x ∈ H₂ → x = 1 :=
-  disjoint_iff_inf_le.trans <| by simp only [IsConcreteLE.le_iff, mem_inf, mem_bot, and_imp]
+  disjoint_iff_inf_le.trans <| by simp only [le_iff_mem_imp_mem, mem_inf, mem_bot, and_imp]
 
 @[to_additive]
 theorem disjoint_def' {H₁ H₂ : Subgroup G} :

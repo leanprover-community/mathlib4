@@ -6,9 +6,13 @@ Authors: Andrew Yang, Yury Kudryashov
 module
 
 public import Mathlib.Order.UpperLower.Closure
-public import Mathlib.Order.UpperLower.Fibration
 public import Mathlib.Tactic.TFAE
 public import Mathlib.Topology.ContinuousOn
+
+import Mathlib.Order.UpperLower.Fibration
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Inseparable points in a topological space
@@ -16,21 +20,18 @@ public import Mathlib.Topology.ContinuousOn
 In this file we prove basic properties of the following notions defined elsewhere.
 
 * `Specializes` (notation: `x ⤳ y`) : a relation saying that `𝓝 x ≤ 𝓝 y`;
-
 * `Inseparable`: a relation saying that two points in a topological space have the same
   neighbourhoods; equivalently, they can't be separated by an open set;
-
 * `InseparableSetoid X`: same relation, as a `Setoid`;
-
 * `SeparationQuotient X`: the quotient of `X` by its `InseparableSetoid`.
 
 We also prove various basic properties of the relation `Inseparable`.
 
 ## Notation
 
-- `x ⤳ y`: notation for `Specializes x y`;
-- `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
-- `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
+* `x ⤳ y`: notation for `Specializes x y`;
+* `x ~ᵢ y` is used as a local notation for `Inseparable x y`;
+* `𝓝 x` is the neighbourhoods filter `nhds x` of a point `x`, defined elsewhere.
 
 ## Tags
 
@@ -38,7 +39,6 @@ topological space, separation setoid
 -/
 
 @[expose] public section
-
 
 open Set Filter Function Topology
 

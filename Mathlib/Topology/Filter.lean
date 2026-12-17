@@ -9,6 +9,9 @@ public import Mathlib.Topology.Separation.Basic
 
 import Mathlib.Order.Interval.Set.Monotone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on the set of filters on a type
 
@@ -19,12 +22,9 @@ only if it is a union of a family of these basic open sets, see `Filter.isOpen_i
 This topology has the following important properties.
 
 * If `X` is a topological space, then the map `𝓝 : X → Filter X` is a topology inducing map.
-
 * In particular, it is a continuous map, so `𝓝 ∘ f` tends to `𝓝 (𝓝 a)` whenever `f` tends to `𝓝 a`.
-
 * If `X` is an ordered topological space with order topology and no max element, then `𝓝 ∘ f` tends
   to `𝓝 Filter.atTop` whenever `f` tends to `Filter.atTop`.
-
 * It turns `Filter X` into a T₀ space and the order on `Filter X` is the dual of the
   `specializationOrder (Filter X)`.
 
@@ -34,7 +34,6 @@ filter, topological space
 -/
 
 public section
-
 
 open Set Filter TopologicalSpace
 
@@ -169,19 +168,14 @@ instance : T0Space (Filter α) :=
   ⟨fun _ _ h => (specializes_iff_le.1 h.specializes).antisymm
     (specializes_iff_le.1 h.symm.specializes)⟩
 
+@[to_dual]
 theorem nhds_atTop [Preorder α] : 𝓝 atTop = ⨅ x : α, 𝓟 (Iic (𝓟 (Ici x))) := by
   simp only [atTop, Filter.nhds_iInf, nhds_principal]
 
+@[to_dual]
 protected theorem tendsto_nhds_atTop_iff [Preorder β] {l : Filter α} {f : α → Filter β} :
     Tendsto f l (𝓝 atTop) ↔ ∀ y, ∀ᶠ a in l, Ici y ∈ f a := by
   simp only [nhds_atTop, tendsto_iInf, tendsto_principal, mem_Iic, le_principal_iff]
-
-theorem nhds_atBot [Preorder α] : 𝓝 atBot = ⨅ x : α, 𝓟 (Iic (𝓟 (Iic x))) :=
-  @nhds_atTop αᵒᵈ _
-
-protected theorem tendsto_nhds_atBot_iff [Preorder β] {l : Filter α} {f : α → Filter β} :
-    Tendsto f l (𝓝 atBot) ↔ ∀ y, ∀ᶠ a in l, Iic y ∈ f a :=
-  @Filter.tendsto_nhds_atTop_iff α βᵒᵈ _ _ _
 
 variable [TopologicalSpace X]
 

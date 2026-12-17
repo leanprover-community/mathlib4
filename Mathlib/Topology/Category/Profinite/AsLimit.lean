@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Category.Profinite.Basic
 public import Mathlib.Topology.DiscreteQuotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Profinite sets as limits of finite sets.
 
@@ -27,11 +30,9 @@ There are a handful of definitions in this file, given `X : Profinite`:
   induced by `X.isoAsLimitConeLift`.
 6. `X.asLimit` is a term of type `IsLimit X.asLimitCone`.
 7. `X.lim : CategoryTheory.Limits.LimitCone X.asLimitCone` is a bundled combination of 3 and 6.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
