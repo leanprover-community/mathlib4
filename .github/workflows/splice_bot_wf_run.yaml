@@ -63,14 +63,11 @@ jobs:
           branch_token: ${{ steps.branch-token.outputs.token }}
           label_commands: ${{ vars.SPLICEBOT_LABEL_COMMANDS }}
           # When a split adds or deletes a module, update the aggregator files (Mathlib.lean,
-          # Mathlib/Tactic.lean, Archive.lean, ...) as `lake exe mk_all` would: neither the
-          # original PR's author nor its reviewers can push to a split PR to fix them. This runs
-          # in this privileged job, in a checkout that holds the split file, which can be any
-          # file of the PR. So it must not run anything from that checkout: elan runs the
-          # toolchain that lean-toolchain names, lake and mk_all load lakefile.lean, and mk_all
-          # builds Mathlib code. It edits the files as text instead. When it can't do that
-          # safely it fails, and then no split PR is opened. See "post_splice_run runs with the
-          # job's privileges" in SpliceBot's README.
+          # Mathlib/Tactic.lean, ...) as `lake exe mk_all` would. This runs in a privileged job,
+          # in a checkout holding a file from the PR, which could be lean-toolchain,
+          # lakefile.lean or a file that mk_all builds. So it must not run anything from the
+          # checkout, and it edits the files as text instead. See "post_splice_run runs with
+          # the job's privileges" in SpliceBot's README.
           post_splice_run: |
             export LC_ALL=C
             refuse() {
@@ -83,9 +80,8 @@ jobs:
               Mathlib/*.lean|Archive/*.lean|Counterexamples/*.lean|Wanted/*.lean|docs/*.lean) ;;
               *) exit 0 ;;
             esac
-            # The path is the PR author's, and its module name is written into the files below.
-            # Allow only letters, digits and underscores, as every module in the repository has;
-            # mk_all would write some other names as «…».
+            # The path comes from the PR, and its module name is written into the files below.
+            # This also refuses names that mk_all would write as «…».
             if ! [[ $SPLICE_FILE_PATH =~ ^[A-Za-z][A-Za-z0-9_]*(/[A-Za-z_][A-Za-z0-9_]*)+\.lean$ ]]; then
               refuse "the aggregator files are updated only for paths made of letters, digits and underscores, with no part starting with a digit."
             fi
@@ -93,13 +89,10 @@ jobs:
             mod=${mod//\//.}
             tmp=$(mktemp)
             trap 'rm -f -- "$tmp"' EXIT
-            # update FILE ROOT: remove the import of $mod from FILE, in either form, and add
-            # `public import $mod` for a new file. Then write the other lines first, in their
-            # order (the header and, in Mathlib.lean, the imports of Std and Batteries), and
-            # after them the imports of ROOT's modules, sorted by module name as mk_all does.
-            # FILE must be a regular file as mk_all writes it, not a symlink, which the base
-            # branch could make it. It must import some of ROOT's modules before and after:
-            # mk_all lays out a file that imports none of them differently.
+            # update FILE ROOT: add or remove the import of $mod in FILE. The imports of ROOT's
+            # modules go last, sorted by module name in byte order as mk_all does (some are
+            # `public meta import`). The other lines (the header, and Std and Batteries in
+            # Mathlib.lean) stay first, in their order.
             update() {
               if [ -L "$1" ] || [ ! -f "$1" ] ||
                 [ "$(head -n 1 -- "$1")" != "module -- shake: keep-all -- deprecated_module: ignore" ]; then
