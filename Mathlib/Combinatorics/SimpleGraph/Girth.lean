@@ -240,7 +240,7 @@ theorem IsClique.girth_le_encard {s : Set α} (hs : G.IsClique s) (hcard : 3 ≤
   grw [← Nat.cast_ofNat, hcard, this.cast_ncard_eq]
 
 theorem girth_ne_three_iff_cliqueFree : G.girth ≠ 3 ↔ G.CliqueFree 3 := by
-  simp [egirth_ne_three_iff_cliqueFree, girth_eq_iff_of_ne_zero]
+  simp [egirth_ne_three_iff_cliqueFree, girth_eq_iff_egirth_eq_of_ne_zero]
 
 end girth
 
