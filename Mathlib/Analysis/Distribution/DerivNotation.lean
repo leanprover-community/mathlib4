@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.CanonicalTensor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Type classes for derivatives and the Laplacian
 
 In this file we define notation type classes for line derivatives, also known as partial
@@ -287,18 +290,22 @@ variable [CommRing R] [AddCommGroup E] [Module R E]
 open TensorProduct
 
 variable (R) in
-/-- The second derivative in terms `lineDerivOp` as a bilinear map.
+/--
+The second derivative in terms `lineDerivOp` as a bilinear map.
 
-Mainly used to give an abstract definition of the Laplacian. -/
+Mainly used to give an abstract definition of the Laplacian.
+-/
 def bilinearLineDerivTwo (f : V₁) : E →ₗ[R] E →ₗ[R] V₃ :=
   LinearMap.mk₂ R (∂_{·} <| ∂_{·} f) (by simp [lineDerivOp_left_add])
     (by simp [lineDerivOp_left_smul]) (by simp [lineDerivOp_left_add, lineDerivOp_add])
     (by simp [lineDerivOp_left_smul, lineDerivOp_smul])
 
 variable (R) in
-/-- The second derivative in terms `lineDerivOp` as a linear map from the tensor product.
+/--
+The second derivative in terms `lineDerivOp` as a linear map from the tensor product.
 
-Mainly used to give an abstract definition of the Laplacian. -/
+Mainly used to give an abstract definition of the Laplacian.
+-/
 def tensorLineDerivTwo (f : V₁) : E ⊗[R] E →ₗ[R] V₃ :=
   lift (bilinearLineDerivTwo R f)
 

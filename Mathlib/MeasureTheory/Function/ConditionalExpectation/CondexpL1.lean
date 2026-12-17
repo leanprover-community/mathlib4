@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2
 
 import Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Conditional expectation in L1
 
 This file contains two more steps of the construction of the conditional expectation, which is
@@ -17,6 +20,7 @@ description of the full process.
 
 The conditional expectation of an `L²` function is defined in
 `MeasureTheory.Function.ConditionalExpectation.CondexpL2`. In this file, we perform two steps.
+
 * Show that the conditional expectation of the indicator of a measurable set with finite measure
   is integrable and define a map `Set α → (E →L[ℝ] (α →₁[μ] E))` which to a set associates a linear
   map. That linear map sends `x ∈ E` to the conditional expectation of the indicator of the set
@@ -460,7 +464,8 @@ theorem condExpL1_zero : condExpL1 hm μ (0 : α → F') = 0 :=
 theorem condExpL1_measure_zero (hm : m ≤ m0) : condExpL1 hm (0 : Measure α) f = 0 :=
   setToFun_measure_zero _ rfl
 
-theorem condExpL1_congr_ae (hm : m ≤ m0) (h : f =ᵐ[μ] g) :
+variable (hm) in
+theorem condExpL1_congr_ae (h : f =ᵐ[μ] g) :
     condExpL1 hm μ f = condExpL1 hm μ g :=
   setToFun_congr_ae _ h
 

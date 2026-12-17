@@ -57,7 +57,6 @@ instance : IsCofiltered (Etale.forget S ⋙ coyoneda.obj (op (Over.mk s))).Eleme
   Functor.isCofiltered_elements _
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A morphism `s : Spec (.of Ω) ⟶ S` where `Ω` is a separably closed field
 defines a point for the small étale site of `S`. -/
 @[simps]

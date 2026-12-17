@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of C⋆-algebra homomorphisms
 
 Here we collect properties of C⋆-algebra homomorphisms.
 
 ## Main declarations
 
-+ `NonUnitalStarAlgHom.norm_map`: A non-unital star algebra monomorphism of complex C⋆-algebras
+* `NonUnitalStarAlgHom.norm_map`: A non-unital star algebra monomorphism of complex C⋆-algebras
   is isometric.
 -/
 
@@ -87,11 +90,11 @@ def NonUnitalStarAlgHom.toOrderEmbedding (φ : A →⋆ₙₐ[ℂ] B) (hφ : Fun
 /-- A non-unital star monomorphism between C⋆-algebras is an order embedding. -/
 protected lemma NonUnitalStarAlgHom.map_le_map_iff (f : F) (hf : Function.Injective f) {x y : A} :
     f x ≤ f y ↔ x ≤ y :=
-  (toOrderEmbedding (ofClass f) hf).le_iff_le
+  (toOrderEmbedding (NonUnitalStarAlgHom.ofClass f) hf).le_iff_le
 
 protected lemma NonUnitalStarAlgHom.map_lt_map_iff (f : F) (hf : Function.Injective f) {x y : A} :
     f x < f y ↔ x < y :=
-  (toOrderEmbedding (ofClass f) hf).lt_iff_lt
+  (toOrderEmbedding (NonUnitalStarAlgHom.ofClass f) hf).lt_iff_lt
 
 end OrderEmbedding
 namespace NonUnitalStarAlgHom
@@ -106,7 +109,7 @@ lemma norm_map (φ : F) (hφ : Function.Injective φ) (a : A) : ‖φ a‖ = ‖
   that `φ` is a unital star algebra monomorphism and that `A` and `B` are unital C⋆-algebras. -/
   suffices ∀ {ψ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B} (_ : Function.Injective ψ)
       (a : Unitization ℂ A), ‖ψ a‖ = ‖a‖ by
-    simpa [norm_inr] using this (starMap_injective (φ := ofClass φ) hφ) a
+    simpa [norm_inr] using this (starMap_injective (φ := NonUnitalStarAlgHom.ofClass φ) hφ) a
   intro ψ hψ a
   -- to show `‖ψ a‖ = ‖a‖`, by the C⋆-property it suffices to show `‖ψ (star a * a)‖ = ‖star a * a‖`
   rw [← sq_eq_sq₀ (by positivity) (by positivity)]
@@ -122,7 +125,7 @@ lemma norm_map (φ : F) (hφ : Function.Injective φ) (a : A) : ‖φ a‖ = ‖
 
 /-- A non-unital star algebra monomorphism of complex C⋆-algebras is isometric. -/
 lemma nnNorm_map (φ : F) (hφ : Function.Injective φ) (a : A) : ‖φ a‖₊ = ‖a‖₊ :=
-  Subtype.ext <| norm_map φ hφ a
+  Nonneg.ext <| norm_map φ hφ a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
 

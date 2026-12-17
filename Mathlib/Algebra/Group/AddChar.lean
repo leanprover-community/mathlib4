@@ -13,10 +13,13 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Algebra.Group.Units.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characters from additive to multiplicative monoids
 
-Let `A` be an additive monoid, and `M` a multiplicative one. An *additive character* of `A` with
+Let `A` be an additive monoid, and `M` a multiplicative one. An _additive character_ of `A` with
 values in `M` is simply a map `A → M` which intertwines the addition operation on `A` with the
 multiplicative operation on `M`.
 

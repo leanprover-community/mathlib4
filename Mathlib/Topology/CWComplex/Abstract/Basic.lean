@@ -30,12 +30,13 @@ defining them via colimits and transfinite compositions.
 For a classical approach that defines CW complexes via explicit cells and attaching maps,
 see `Mathlib/Topology/CWComplex/Classical/Basic.lean`.
 The two approaches are equivalent but serve different purposes:
+
 * This approach is more suitable for categorical arguments and generalizations
 * The classical approach is more convenient for concrete geometric arguments
 
 ## References
 
-* [R. Fritsch and R. Piccinini, *Cellular Structures in Topology*][fritsch-piccinini1990]
+* [R. Fritsch and R. Piccinini, _Cellular Structures in Topology_][fritsch-piccinini1990]
 
 ## TODO
 

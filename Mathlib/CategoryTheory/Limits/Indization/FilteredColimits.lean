@@ -13,6 +13,9 @@ import Mathlib.CategoryTheory.Limits.Filtered
 import Mathlib.CategoryTheory.Limits.FunctorToTypes
 import Mathlib.Logic.Small.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ind-objects are closed under filtered colimits
 
@@ -23,7 +26,7 @@ Our proof is a slight variant of the proof given in Kashiwara-Schapira.
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Theorem 6.1.8
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Theorem 6.1.8
 -/
 
 @[expose] public section

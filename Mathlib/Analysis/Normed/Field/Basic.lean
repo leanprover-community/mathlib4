@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed division rings and fields
 
@@ -17,10 +20,12 @@ In this file we define normed fields, and (more generally) normed division rings
 some theorems about these definitions.
 
 Some useful results that relate the topology of the normed field to the discrete topology include:
+
 * `norm_eq_one_iff_ne_zero_of_discrete`
 
 Methods for constructing a normed field instance from a given real absolute value on a field are
 given in:
+
 * AbsoluteValue.toNormedField
 -/
 
@@ -191,7 +196,7 @@ class DenselyNormedField (α : Type*) extends NormedField α where
 section NormedField
 
 /-- A densely normed field is always a nontrivially normed field.
-See note [lower instance priority]. -/
+See {library_note}`lower instance priority`. -/
 instance (priority := 100) DenselyNormedField.toNontriviallyNormedField [DenselyNormedField α] :
     NontriviallyNormedField α where
   non_trivial :=
@@ -296,7 +301,7 @@ theorem exists_lt_norm_lt {r₁ r₂ : ℝ} (h₀ : 0 ≤ r₁) (h : r₁ < r₂
   DenselyNormedField.lt_norm_lt r₁ r₂ h₀ h
 
 theorem exists_lt_nnNorm_lt {r₁ r₂ : ℝ≥0} (h : r₁ < r₂) : ∃ x : α, r₁ < ‖x‖₊ ∧ ‖x‖₊ < r₂ :=
-  mod_cast exists_lt_norm_lt α r₁.prop h
+  mod_cast exists_lt_norm_lt α r₁.val_nonneg h
 
 @[deprecated (since := "2026-10-31")] alias exists_lt_nnnorm_lt := exists_lt_nnNorm_lt
 
@@ -355,7 +360,7 @@ theorem nnNorm_mul_toNNReal (x : ℝ) {y : ℝ} (hy : 0 ≤ y) : ‖x‖₊ * y.
 
 end Real
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 
@@ -364,7 +369,7 @@ variable {F : Type*} (R S : Type*) [FunLike F R S]
 /-- An injective non-unital ring homomorphism from a `DivisionRing` to a `NormedRing` induces a
 `NormedDivisionRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedDivisionRing.induced [DivisionRing R] [NormedDivisionRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) : NormedDivisionRing R :=
   fast_instance% { NormedAddCommGroup.induced R S f hf, ‹DivisionRing R› with
@@ -373,7 +378,7 @@ abbrev NormedDivisionRing.induced [DivisionRing R] [NormedDivisionRing S]
 /-- An injective non-unital ring homomorphism from a `Field` to a `NormedRing` induces a
 `NormedField` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedField.induced [Field R] [NormedField S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedField R :=
   fast_instance% { NormedDivisionRing.induced R S f hf with
