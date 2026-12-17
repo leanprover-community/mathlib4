@@ -26,9 +26,9 @@ This file defines the deficiency and its truncated variant.
 
 ## Main definitions
 
-- `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
+* `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
   `proximity f a r / characteristic f ⊤ r`.
-- `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
+* `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
   as `r → ∞` of the quotient `truncatedLogCounting f a r / characteristic f ⊤ r`. The truncated
   logarithmic counting function counts the solutions of `f = a` without multiplicity.
 

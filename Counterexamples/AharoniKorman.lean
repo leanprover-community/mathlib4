@@ -21,8 +21,8 @@ set_option doc.verso.suggestions false
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies at least one of the following:
 
-- It contains an infinite antichain
-- It contains a chain C, together with a partition into antichains such that every part meets C.
+* It contains an infinite antichain
+* It contains a chain C, together with a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture. In this file, we construct Hollom's
 counterexample `P_5` and show it satisfies neither of the above, and thus disprove the conjecture.
@@ -1235,8 +1235,8 @@ example {f : ℚ → Hollom} : ¬ StrictMono f := Hollom.scattered
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies one of the following:
 
-- It contains an infinite antichain
-- It contains a chain C, and has a partition into antichains such that every part meets C.
+* It contains an infinite antichain
+* It contains a chain C, and has a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture.
 

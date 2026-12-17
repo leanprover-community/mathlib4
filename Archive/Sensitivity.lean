@@ -53,9 +53,9 @@ open Bool Finset Fintype Function LinearMap Module Module.DualBases
 
 Notations:
 
-- `ℕ` denotes natural numbers (including zero).
-- `Fin n` = `{0, ⋯, n - 1}`.
-- `Bool` = `{true, false}`.
+* `ℕ` denotes natural numbers (including zero).
+* `Fin n` = `{0, ⋯, n - 1}`.
+* `Bool` = `{true, false}`.
 -/
 
 /-- The hypercube in dimension `n`. -/
