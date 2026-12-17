@@ -220,7 +220,7 @@ variable (G) in
 @[to_additive]
 theorem isMulCommutative_of_index_center_le_three [(center G).FiniteIndex]
     (h : (center G).index ≤ 3) : IsMulCommutative G :=
-  have : IsCyclic (G ⧸ center G) := isCyclic_of_card_le_three (index_eq_card (center G) ▸ h)
+  have : IsCyclic (G ⧸ center G) := isCyclic_of_card_le_three h
   isMulCommutative_of_isCyclic_quotient_center_self G
 
 end QuotientCenter
