@@ -65,8 +65,6 @@ Ported from Haskell's `Data.Set`.
 ordered map, ordered set, data structure
 -/
 
-set_option linter.style.longFile 1700
-
 @[expose] public section
 
 universe u
@@ -1500,3 +1498,5 @@ def image {α β} [LE β] [DecidableLE β] (f : α → β) (t : Ordnode α) : Or
 end
 
 end Ordnode
+
+set_option linter.style.longFile 1700
