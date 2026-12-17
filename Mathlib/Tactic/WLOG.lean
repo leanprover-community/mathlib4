@@ -152,12 +152,12 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
               if blamedStrictDeps.isEmpty then m!"." else m!""
             else m!"{if blamedStrictDeps.isEmpty then m!", " else m!"\nand "}\
               possibly through metavariables whose local contexts contain the following:\
-                {indentD (hidden.map Expr.fvar).toList}"
+              {indentD (hidden.map Expr.fvar).toList}"
           let via := m!"{if HSuffix.containsFVar fvarId then m!" directly" else m!""}\
             {if HSuffix.containsFVar fvarId && !blamedStrictDeps.isEmpty then " and" else ""}\
             {if blamedStrictDeps.isEmpty then m!"" else
               m!" transitively through the following forward dependencies:\
-              {indentD (blamedStrictDeps.map Expr.fvar).toList}"}"
+                {indentD (blamedStrictDeps.map Expr.fvar).toList}"}"
           throwOrLogErrorAt r m!"Cannot replace `{r}`: the statement{indentD HSuffix}\n\
             depends on it{via}{mvarNote}"
       failed := true
