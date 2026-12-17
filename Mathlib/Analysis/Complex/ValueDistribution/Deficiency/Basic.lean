@@ -44,10 +44,12 @@ deficiencies, these hypotheses follow from `ValueDistribution.isBigO_proximity_c
 and `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`, using
 `Asymptotics.div_isBoundedUnder_of_isBigO`.
 
-See Section VII.3 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_],
-Section 2.5 of {cite "hayman1964"}[Hayman, _Meromorphic Functions_] or Section 2.3 of
-{cite "noguchiwinkelmann2014"}[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables
-and Diophantine Approximation_] for a detailed discussion.
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_], Section VII.3
+* {cite "hayman1964"}[W. K. Hayman, _Meromorphic Functions_], Section 2.5
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_], Section 2.3
 -/
 
 @[expose] public section

@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 Prove that for any pair of positive integers k and n, there exist k positive integers
 m₁, m₂, ..., mₖ (not necessarily different) such that
 
-  `1 + (2ᵏ - 1)/ n = (1 + 1/m₁) * (1 + 1/m₂) * ... * (1 + 1/mₖ)`.
+  `1 + (2ᵏ - 1) / n = (1 + 1/m₁) * (1 + 1/m₂) * ... * (1 + 1/mₖ)`.
 
 ## Solution
 

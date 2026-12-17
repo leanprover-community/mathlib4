@@ -27,7 +27,7 @@ Euler proved the converse, that if `n` is even and perfect, then there exists `k
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Euclid%E2%80%93Euler_theorem`
+[Wikipedia: Euclid–Euler theorem](https://en.wikipedia.org/wiki/Euclid%E2%80%93Euler_theorem)
 -/
 
 public section
