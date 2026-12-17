@@ -34,23 +34,26 @@ point where `f` is not real-differentiable both return the junk value `0`.
   `Complex.differentiableOn_complex_iff_wirtingerDerivBar_eq_zero`.
 * `DifferentiableAt.wirtingerDeriv_eq_deriv`: where `f` is holomorphic the holomorphic Wirtinger
   derivative agrees with the ordinary complex derivative.
+* `Complex.wirtingerDeriv_add`, `Complex.wirtingerDeriv_sub`, `Complex.wirtingerDeriv_neg`,
+  `Complex.wirtingerDeriv_const_smul` and their `wirtingerDerivBar` versions: both Wirtinger
+  derivatives are linear on real-differentiable functions.
 * `Complex.wirtingerDeriv_scomp`, `Complex.wirtingerDerivBar_scomp`: the Wirtinger chain rules
   for `g ∘ f` with `f : ℂ → ℂ` and `g : ℂ → E`, e.g.
   `wirtingerDeriv (g ∘ f) z = wirtingerDeriv f z • wirtingerDeriv g (f z) +
   conj (wirtingerDerivBar f z) • wirtingerDerivBar g (f z)`.
-* `Complex.wirtingerDeriv_fun_smul`, `Complex.wirtingerDerivBar_fun_smul`: the Leibniz product
-  rules for a scalar function times a vector function.
+* `Complex.wirtingerDeriv_smul`, `Complex.wirtingerDerivBar_smul`: the Leibniz product rules for
+  a scalar function times a vector function.
 
 The results above hold for any complex normed space `E`. For complex-valued functions
 `f : ℂ → ℂ` we also have:
 
-* `Complex.wirtingerDeriv_fun_id`, `Complex.wirtingerDerivBar_fun_id`: the Wirtinger derivatives
-  of the identity are `1` and `0`.
+* `Complex.wirtingerDeriv_id`, `Complex.wirtingerDerivBar_id`: the Wirtinger derivatives of the
+  identity are `1` and `0`.
 * `Complex.wirtingerDeriv_conj`, `Complex.wirtingerDerivBar_conj`: conjugating `f` swaps the two
   derivatives and conjugates them, e.g.
   `wirtingerDeriv (fun w ↦ conj (f w)) z = conj (wirtingerDerivBar f z)`.
-* `Complex.wirtingerDeriv_fun_mul`, `Complex.wirtingerDerivBar_fun_mul`: the Leibniz product
-  rules for two complex-valued functions.
+* `Complex.wirtingerDeriv_mul`, `Complex.wirtingerDerivBar_mul`: the Leibniz product rules for
+  two complex-valued functions.
 * `Complex.wirtingerDeriv_comp`, `Complex.wirtingerDerivBar_comp`: the Wirtinger chain rules for
   `g ∘ f` with `f g : ℂ → ℂ`, e.g.
   `wirtingerDeriv (g ∘ f) z = wirtingerDeriv g (f z) * wirtingerDeriv f z +
@@ -124,16 +127,59 @@ theorem wirtingerDerivBar_const (z : ℂ) (c : E) : wirtingerDerivBar (fun _ ↦
   simp [wirtingerDerivBar]
 
 /-- `wirtingerDeriv` is additive on real-differentiable functions. -/
-theorem wirtingerDeriv_fun_add (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
-    wirtingerDeriv (fun w ↦ f w + g w) z = wirtingerDeriv f z + wirtingerDeriv g z := by
-  simp only [wirtingerDeriv, fderiv_fun_add hf hg, add_apply]
+@[to_fun wirtingerDeriv_fun_add]
+theorem wirtingerDeriv_add (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDeriv (f + g) z = wirtingerDeriv f z + wirtingerDeriv g z := by
+  simp only [wirtingerDeriv, fderiv_add hf hg, add_apply]
   module
 
 /-- `wirtingerDerivBar` is additive on real-differentiable functions. -/
-theorem wirtingerDerivBar_fun_add (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
-    wirtingerDerivBar (fun w ↦ f w + g w) z = wirtingerDerivBar f z + wirtingerDerivBar g z := by
-  simp only [wirtingerDerivBar, fderiv_fun_add hf hg, add_apply]
+@[to_fun wirtingerDerivBar_fun_add]
+theorem wirtingerDerivBar_add (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDerivBar (f + g) z = wirtingerDerivBar f z + wirtingerDerivBar g z := by
+  simp only [wirtingerDerivBar, fderiv_add hf hg, add_apply]
   module
+
+/-- `wirtingerDeriv` commutes with subtraction of real-differentiable functions. -/
+@[to_fun wirtingerDeriv_fun_sub]
+theorem wirtingerDeriv_sub (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDeriv (f - g) z = wirtingerDeriv f z - wirtingerDeriv g z := by
+  simp only [wirtingerDeriv, fderiv_sub hf hg, sub_apply]
+  module
+
+/-- `wirtingerDerivBar` commutes with subtraction of real-differentiable functions. -/
+@[to_fun wirtingerDerivBar_fun_sub]
+theorem wirtingerDerivBar_sub (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDerivBar (f - g) z = wirtingerDerivBar f z - wirtingerDerivBar g z := by
+  simp only [wirtingerDerivBar, fderiv_sub hf hg, sub_apply]
+  module
+
+/-- `wirtingerDeriv` commutes with negation. -/
+@[to_fun wirtingerDeriv_fun_neg]
+theorem wirtingerDeriv_neg (f : ℂ → E) (z : ℂ) : wirtingerDeriv (-f) z = -wirtingerDeriv f z := by
+  simp only [wirtingerDeriv, fderiv_neg, neg_apply]
+  module
+
+/-- `wirtingerDerivBar` commutes with negation. -/
+@[to_fun wirtingerDerivBar_fun_neg]
+theorem wirtingerDerivBar_neg (f : ℂ → E) (z : ℂ) :
+    wirtingerDerivBar (-f) z = -wirtingerDerivBar f z := by
+  simp only [wirtingerDerivBar, fderiv_neg, neg_apply]
+  module
+
+/-- `wirtingerDeriv` commutes with multiplication by a constant. -/
+@[to_fun wirtingerDeriv_fun_const_smul]
+theorem wirtingerDeriv_const_smul {R : Type*} [Monoid R] [DistribMulAction R E]
+    [SMulCommClass ℂ R E] [ContinuousConstSMul R E] (c : R) (hf : DifferentiableAt ℝ f z) :
+    wirtingerDeriv (c • f) z = c • wirtingerDeriv f z := by
+  simp only [wirtingerDeriv, fderiv_const_smul hf, smul_apply, smul_sub, smul_comm (_ : ℂ) c]
+
+/-- `wirtingerDerivBar` commutes with multiplication by a constant. -/
+@[to_fun wirtingerDerivBar_fun_const_smul]
+theorem wirtingerDerivBar_const_smul {R : Type*} [Monoid R] [DistribMulAction R E]
+    [SMulCommClass ℂ R E] [ContinuousConstSMul R E] (c : R) (hf : DifferentiableAt ℝ f z) :
+    wirtingerDerivBar (c • f) z = c • wirtingerDerivBar f z := by
+  simp only [wirtingerDerivBar, fderiv_const_smul hf, smul_apply, smul_add, smul_comm (_ : ℂ) c]
 
 /-- **Holomorphic characterization, pointwise.** A real-differentiable function is
 complex-differentiable at `z` iff its antiholomorphic Wirtinger derivative vanishes there. -/
@@ -165,19 +211,21 @@ theorem _root_.DifferentiableAt.wirtingerDeriv_eq_deriv (hf : DifferentiableAt �
   module
 
 /-- Leibniz product rule for `wirtingerDeriv`, for a scalar function times a vector function. -/
-theorem wirtingerDeriv_fun_smul {c : ℂ → ℂ} (hc : DifferentiableAt ℝ c z)
+@[to_fun wirtingerDeriv_fun_smul]
+theorem wirtingerDeriv_smul {c : ℂ → ℂ} (hc : DifferentiableAt ℝ c z)
     (hf : DifferentiableAt ℝ f z) :
-    wirtingerDeriv (fun w ↦ c w • f w) z = c z • wirtingerDeriv f z + wirtingerDeriv c z • f z := by
-  simp only [wirtingerDeriv, fderiv_fun_smul hc hf, add_apply, smul_apply,
+    wirtingerDeriv (c • f) z = c z • wirtingerDeriv f z + wirtingerDeriv c z • f z := by
+  simp only [wirtingerDeriv, fderiv_smul hc hf, add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, smul_eq_mul]
   module
 
 /-- Leibniz product rule for `wirtingerDerivBar`, for a scalar function times a vector function. -/
-theorem wirtingerDerivBar_fun_smul {c : ℂ → ℂ} (hc : DifferentiableAt ℝ c z)
+@[to_fun wirtingerDerivBar_fun_smul]
+theorem wirtingerDerivBar_smul {c : ℂ → ℂ} (hc : DifferentiableAt ℝ c z)
     (hf : DifferentiableAt ℝ f z) :
-    wirtingerDerivBar (fun w ↦ c w • f w) z =
+    wirtingerDerivBar (c • f) z =
       c z • wirtingerDerivBar f z + wirtingerDerivBar c z • f z := by
-  simp only [wirtingerDerivBar, fderiv_fun_smul hc hf, add_apply, smul_apply,
+  simp only [wirtingerDerivBar, fderiv_smul hc hf, add_apply, smul_apply,
     ContinuousLinearMap.smulRight_apply, smul_eq_mul]
   module
 
@@ -222,15 +270,15 @@ section ComplexValued
 variable {f g : ℂ → ℂ} {z : ℂ}
 
 /-- The holomorphic Wirtinger derivative of the identity is `1`. -/
-@[simp]
-theorem wirtingerDeriv_fun_id (z : ℂ) : wirtingerDeriv (fun w ↦ w) z = 1 := by
-  simp only [wirtingerDeriv, fderiv_fun_id, ContinuousLinearMap.coe_id', id, smul_eq_mul]
+@[to_fun (attr := simp) wirtingerDeriv_fun_id]
+theorem wirtingerDeriv_id (z : ℂ) : wirtingerDeriv id z = 1 := by
+  simp only [wirtingerDeriv, fderiv_id, ContinuousLinearMap.coe_id', id, smul_eq_mul]
   linear_combination (-1 / 2 : ℂ) * I_mul_I
 
 /-- The antiholomorphic Wirtinger derivative of the identity vanishes. -/
-@[simp]
-theorem wirtingerDerivBar_fun_id (z : ℂ) : wirtingerDerivBar (fun w ↦ w) z = 0 := by
-  simp only [wirtingerDerivBar, fderiv_fun_id, ContinuousLinearMap.coe_id', id, smul_eq_mul]
+@[to_fun (attr := simp) wirtingerDerivBar_fun_id]
+theorem wirtingerDerivBar_id (z : ℂ) : wirtingerDerivBar id z = 0 := by
+  simp only [wirtingerDerivBar, fderiv_id, ContinuousLinearMap.coe_id', id, smul_eq_mul]
   linear_combination (1 / 2 : ℂ) * I_mul_I
 
 private theorem fderiv_conj_apply (f : ℂ → ℂ) (z v : ℂ) :
@@ -258,17 +306,16 @@ theorem wirtingerDerivBar_conj (f : ℂ → ℂ) (z : ℂ) :
   ring
 
 /-- Leibniz product rule for `wirtingerDeriv`, for two complex-valued functions. -/
-theorem wirtingerDeriv_fun_mul (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
-    wirtingerDeriv (fun w ↦ f w * g w) z =
-      f z * wirtingerDeriv g z + g z * wirtingerDeriv f z := by
-  simpa only [smul_eq_mul, mul_comm (wirtingerDeriv f z)] using wirtingerDeriv_fun_smul hf hg
+@[to_fun wirtingerDeriv_fun_mul]
+theorem wirtingerDeriv_mul (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDeriv (f * g) z = f z * wirtingerDeriv g z + g z * wirtingerDeriv f z := by
+  simpa only [smul_eq_mul, mul_comm (wirtingerDeriv f z)] using wirtingerDeriv_smul hf hg
 
 /-- Leibniz product rule for `wirtingerDerivBar`, for two complex-valued functions. -/
-theorem wirtingerDerivBar_fun_mul (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
-    wirtingerDerivBar (fun w ↦ f w * g w) z =
-      f z * wirtingerDerivBar g z + g z * wirtingerDerivBar f z := by
-  simpa only [smul_eq_mul, mul_comm (wirtingerDerivBar f z)] using
-    wirtingerDerivBar_fun_smul hf hg
+@[to_fun wirtingerDerivBar_fun_mul]
+theorem wirtingerDerivBar_mul (hf : DifferentiableAt ℝ f z) (hg : DifferentiableAt ℝ g z) :
+    wirtingerDerivBar (f * g) z = f z * wirtingerDerivBar g z + g z * wirtingerDerivBar f z := by
+  simpa only [smul_eq_mul, mul_comm (wirtingerDerivBar f z)] using wirtingerDerivBar_smul hf hg
 
 /-- **Wirtinger chain rule** for the holomorphic derivative, for two complex-valued functions:
 `wirtingerDeriv (g ∘ f) z = wirtingerDeriv g (f z) * wirtingerDeriv f z +
