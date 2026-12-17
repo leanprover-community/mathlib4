@@ -137,6 +137,10 @@ theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by
   simp only [polar_singleton, map_zero, LinearMap.zero_apply, norm_zero, zero_le_one,
     Set.ofPred_true]
 
+@[simp]
+lemma polar_insert_zero (s : Set E) : B.polar (insert 0 s) = B.polar s := by
+  rw [Set.insert_eq, polar_union, polar_zero, Set.univ_inter]
+
 theorem subset_bipolar (s : Set E) : s ⊆ B.flip.polar (B.polar s) := fun x hx y hy => by
   rw [B.flip_apply]
   exact hy x hx
