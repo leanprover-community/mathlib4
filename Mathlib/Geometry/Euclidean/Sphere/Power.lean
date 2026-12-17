@@ -9,6 +9,12 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 public import Mathlib.Geometry.Euclidean.Circumcenter
 public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 
+import Mathlib.Geometry.Euclidean.Angle.Sphere
+import Mathlib.Geometry.Euclidean.Similarity
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Power of a point (intersecting chords and secants)
 
@@ -36,8 +42,7 @@ secants) in spheres in real inner product spaces and Euclidean affine spaces.
 
 @[expose] public section
 
-
-open Real EuclideanGeometry
+open Real EuclideanGeometry Real Module
 
 open scoped RealInnerProductSpace
 
@@ -51,7 +56,6 @@ namespace InnerProductGeometry
 This section develops some results on spheres in real inner product spaces,
 which are used to deduce corresponding results for Euclidean affine spaces.
 -/
-
 
 theorem mul_norm_eq_abs_sub_sq_norm {x y z : V} (h₁ : ∃ k : ℝ, x = k • y)
     (h₃ : ‖z - y‖ = ‖z + y‖) : ‖x - y‖ * ‖x + y‖ = |‖z + y‖ ^ 2 - ‖z - x‖ ^ 2| := by
@@ -79,7 +83,6 @@ namespace EuclideanGeometry
 
 This section develops some results on spheres in Euclidean affine spaces.
 -/
-
 
 open InnerProductGeometry
 

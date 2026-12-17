@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 public import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lebesgue and Bochner integrals of conditional kernels
 

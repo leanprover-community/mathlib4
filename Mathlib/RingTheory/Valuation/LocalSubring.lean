@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 import Mathlib.RingTheory.Polynomial.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Valuation subrings are exactly the maximal local subrings
 
@@ -39,6 +42,11 @@ def ValuationSubring.toLocalSubring (A : ValuationSubring K) : LocalSubring K wh
 lemma ValuationSubring.toLocalSubring_injective :
     Function.Injective (ValuationSubring.toLocalSubring (K := K)) :=
   fun _ _ h ↦ ValuationSubring.toSubring_injective congr(($h).toSubring)
+
+@[simp]
+lemma ValuationSubring.toLocalSubring_inj {A B : ValuationSubring K} :
+    A.toLocalSubring = B.toLocalSubring ↔ A = B :=
+  toLocalSubring_injective.eq_iff
 
 lemma LocalSubring.map_maximalIdeal_eq_top_of_isMax {R : LocalSubring K}
     (hR : IsMax R) {S : Subring K} (hS : R.toSubring < S) :

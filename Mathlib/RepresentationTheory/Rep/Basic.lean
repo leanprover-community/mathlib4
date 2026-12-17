@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.RepresentationTheory.Action
 public import Mathlib.RepresentationTheory.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `Rep k G` is the category of `k`-linear representations of `G`.
 
@@ -102,8 +105,7 @@ The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep 
 @[simp] lemma hom_id : (𝟙 A : A ⟶ A).hom = .id A.ρ := rfl
 
 /- Provided for rewriting. -/
-lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by
-  simp [Representation.IntertwiningMap.id]
+lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by simp
 
 @[simp] lemma hom_comp (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).hom = g.hom.comp f.hom := rfl
 
@@ -148,11 +150,9 @@ def mkIso (e : ρ.Equiv σ) : of ρ ≅ of σ where
   hom := ofHom e.toIntertwiningMap
   inv := ofHom e.symm.toIntertwiningMap
 
-@[simp]
 lemma mkIso_hom_hom_apply (e : ρ.Equiv σ) (x : X) :
     (mkIso e).hom.hom x = e.toLinearMap x := rfl
 
-@[simp]
 lemma mkIso_hom_hom_toLinearMap (e : ρ.Equiv σ) :
     (mkIso e).hom.hom.toLinearMap = e.toLinearMap := rfl
 
@@ -292,7 +292,6 @@ lemma trivial_V {V : Type w} [AddCommGroup V] [Module k V] : (trivial k G V).V =
 lemma trivial_ρ {V : Type w} [AddCommGroup V] [Module k V] (g : G) :
     (trivial k G V).ρ g = LinearMap.id := rfl
 
-@[simp]
 lemma trivial_ρ_apply {V : Type w} [AddCommGroup V] [Module k V] (g : G) (v : V) :
     (trivial k G V).ρ g v = v := rfl
 
@@ -969,7 +968,7 @@ end Finsupp
 
 /-- The monoidal functor sending a type `H` with a `G`-action to the induced `k`-linear
 `G`-representation on `k[H].` -/
-@[simps]
+@[simps map]
 abbrev linearization : Action (Type w) G ⥤ Rep.{max w u} k G where
   obj X := .of <| .linearize k G X
   map f := Rep.ofHom <| Representation.linearizeMap f

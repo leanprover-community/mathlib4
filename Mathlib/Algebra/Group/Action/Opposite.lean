@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Group.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Scalar actions on and by `Mᵐᵒᵖ`
 
@@ -42,6 +45,10 @@ Actions on the opposite type just act on the underlying type.
 namespace MulOpposite
 
 @[to_additive]
+instance instSemigroupAction [Semigroup M] [SemigroupAction M α] : SemigroupAction M αᵐᵒᵖ where
+  mul_smul _ _ _ := unop_injective <| mul_smul _ _ _
+
+@[to_additive]
 instance instMulAction [Monoid M] [MulAction M α] : MulAction M αᵐᵒᵖ where
   one_smul _ := unop_injective <| one_smul _ _
   mul_smul _ _ _ := unop_injective <| mul_smul _ _ _
@@ -56,10 +63,22 @@ instance instSMulCommClass [SMul M α] [SMul N α] [SMulCommClass M N α] :
     SMulCommClass M N αᵐᵒᵖ where
   smul_comm _ _ _ := unop_injective <| smul_comm _ _ _
 
+instance instSMulDistribClass [SMul M N] [SMul M α] [SMul N α] [SMulDistribClass M N α] :
+    SMulDistribClass M N αᵐᵒᵖ where
+  smul_distrib_smul _ _ _ := unop_injective <| smul_distrib_smul _ _ _
+
 @[to_additive]
 instance instIsCentralScalar [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α] :
     IsCentralScalar M αᵐᵒᵖ where
   op_smul_eq_smul _ _ := unop_injective <| op_smul_eq_smul _ _
+
+@[to_additive]
+instance instIsLeftCancelSMul [SMul M α] [IsLeftCancelSMul M α] : IsLeftCancelSMul M αᵐᵒᵖ where
+  left_cancel' _ _ _ h := unop_injective <| IsLeftCancelSMul.left_cancel' _ _ _ (congrArg unop h)
+
+@[to_additive]
+instance instIsCancelSMul [SMul M α] [IsCancelSMul M α] : IsCancelSMul M αᵐᵒᵖ where
+  right_cancel' _ _ _ h := IsCancelSMul.right_cancel' _ _ _ (congrArg unop h)
 
 @[to_additive]
 lemma op_smul_eq_op_smul_op [SMul M α] [SMul Mᵐᵒᵖ α] [IsCentralScalar M α] (r : M) (a : α) :
@@ -80,24 +99,32 @@ of `β` by `α`, and provide convenient notations.
 
 namespace RightActions
 
-/-- With `open scoped RightActions`, an alternative symbol for left actions, `r • m`.
+/--
+With `open scoped RightActions`, an alternative symbol for left actions, `r • m`.
 
-In lemma names this is still called `smul`. -/
+In lemma names this is still called `smul`.
+-/
 scoped notation3:74 r:75 " •> " m:74 => r • m
 
-/-- With `open scoped RightActions`, a shorthand for right actions, `op r • m`.
+/--
+With `open scoped RightActions`, a shorthand for right actions, `op r • m`.
 
-In lemma names this is still called `op_smul`. -/
+In lemma names this is still called `op_smul`.
+-/
 scoped notation3:73 m:73 " <• " r:74 => MulOpposite.op r • m
 
-/-- With `open scoped RightActions`, an alternative symbol for left actions, `r +ᵥ m`.
+/--
+With `open scoped RightActions`, an alternative symbol for left actions, `r +ᵥ m`.
 
-In lemma names this is still called `vadd`. -/
+In lemma names this is still called `vadd`.
+-/
 scoped notation3:74 r:75 " +ᵥ> " m:74 => r +ᵥ m
 
-/-- With `open scoped RightActions`, a shorthand for right actions, `op r +ᵥ m`.
+/--
+With `open scoped RightActions`, a shorthand for right actions, `op r +ᵥ m`.
 
-In lemma names this is still called `op_vadd`. -/
+In lemma names this is still called `op_vadd`.
+-/
 scoped notation3:73 m:73 " <+ᵥ " r:74 => AddOpposite.op r +ᵥ m
 
 section examples
@@ -153,8 +180,13 @@ instance Semigroup.opposite_smulCommClass' [Semigroup α] : SMulCommClass α α�
   SMulCommClass.symm _ _ _
 
 @[to_additive]
-instance CommSemigroup.isCentralScalar [CommSemigroup α] : IsCentralScalar α α where
+instance CommSemigroup.isCentralScalar [CommMagma α] : IsCentralScalar α α where
   op_smul_eq_smul _ _ := mul_comm _ _
+
+/-- Like `Semigroup.toSemigroupAction`, but multiplies on the right. -/
+@[to_additive /-- Like `AddSemigroup.toAddSemigroupAction`, but adds on the right. -/]
+instance Semigroup.toOppositeSemigroupAction [Semigroup α] : SemigroupAction αᵐᵒᵖ α where
+  mul_smul _ _ _ := (mul_assoc _ _ _).symm
 
 /-- Like `Monoid.toMulAction`, but multiplies on the right. -/
 @[to_additive /-- Like `AddMonoid.toAddAction`, but adds on the right. -/]

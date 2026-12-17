@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 import Mathlib.RingTheory.RootsOfUnity.Minpoly
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The cyclotomic character
 
@@ -36,13 +39,12 @@ of `1` in `L`.
 * `modularCyclotomicCharacter L n hn : (L ≃+* L) →* (ZMod n)ˣ` sends `g` to the unique `j` such
   that `g(ζ)=ζ^j` for all `ζ : rootsOfUnity n L`. Here `hn` is a proof that there
   are `n` `n`th roots of unity in `L`.
-
 * `cyclotomicCharacter L p : (L ≃+* L) →* ℤ_[p]ˣ` sends `g` to the unique `j` such
   that `g(ζ) = ζ ^ (j mod pⁱ)` for all `pⁱ`-th roots of unity `ζ`.
 
   Note: This is defined to be the trivial character if `L` does not have enough roots of unity.
 
-## Implementation note
+## Implementation notes
 
 In theory this could be set up as some theory about monoids, being a character
 on monoid isomorphisms, but under the hypotheses that the `n`-th roots of unity
@@ -71,7 +73,6 @@ universe u
 variable {L : Type u} [CommRing L] [IsDomain L]
 
 /-
-
 ## The mod n theory
 -/
 
@@ -348,7 +349,7 @@ lemma cyclotomicCharacter.continuous (p : ℕ) [Fact p.Prime]
     obtain ⟨k, hk⟩ := PadicInt.exists_pow_neg_lt p hε
     exact ⟨k + 1, by simp, lt_of_le_of_lt (by gcongr <;> simp [‹Fact p.Prime›.out.one_le]) hk⟩
   refine ⟨_, ⟨_, ⟨(K⟮ζ k⟯), adjoin.finiteDimensional ?_, rfl⟩, rfl⟩, ?_⟩
-  · exact ((hζ k).isIntegral (Nat.pos_of_neZero _)).tower_top
+  · exact (hζ k).isIntegral (Nat.pos_of_neZero _)
   · intro σ hσ
     refine lt_of_le_of_lt ?_ hk
     dsimp

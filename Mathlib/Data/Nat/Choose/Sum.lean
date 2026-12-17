@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sums of binomial coefficients
 
@@ -76,6 +79,12 @@ end Commute
 theorem add_pow [CommSemiring R] (x y : R) (n : ℕ) :
     (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m :=
   (Commute.all x y).add_pow n
+
+/-- A version of  the **binomial theorem** that avoids ℕ-subtraction by summing over the
+antidiagonal and also with the binomial coefficient applied via scalar action of ℕ. -/
+theorem add_pow' [CommSemiring R] (x y : R) (n : ℕ) :
+    (x + y) ^ n = ∑ m ∈ antidiagonal n, n.choose m.1 • (x ^ m.1 * y ^ m.2) :=
+  (Commute.all x y).add_pow' n
 
 /-- A special case of the **binomial theorem** -/
 theorem sub_pow [CommRing R] (x y : R) (n : ℕ) :

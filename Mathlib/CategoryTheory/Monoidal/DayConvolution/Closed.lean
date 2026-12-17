@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.End
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Monoidal.DayConvolution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Internal homs for day convolution
 
 Given a category `V` that is monoidal closed, a category `C` that
@@ -19,8 +22,9 @@ day convolutions and the data of the canonical morphisms to the aforementioned
 ends can be organised as data that exhibit `F` as monoidal closed in `C ⥤ V` for
 the Day convolution monoidal structure.
 
-## TODOs
-* When `LawfulDayConvolutionMonoidalStruct` (https://github.com/leanprover-community/mathlib4/issues/26820) lands, transport the
+## TODO
+
+* Now that `LawfulDayConvolutionMonoidalStruct` is merged, transport the
   constructions here to produce actual `CategoryTheory.MonoidalClosed` instances.
 -/
 

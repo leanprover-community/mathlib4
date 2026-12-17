@@ -9,6 +9,9 @@ public import Mathlib.Topology.DenseEmbedding
 
 import Mathlib.Topology.Connected.TotallyDisconnected
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Stone-Čech compactification
 
 Construction of the Stone-Čech compactification using ultrafilters.
@@ -36,7 +39,6 @@ not the Hausdorff condition. We then define `StoneCech α` as `T2Quotient (PreSt
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -258,7 +260,6 @@ theorem continuous_preStoneCechUnit : Continuous (preStoneCechUnit : α → PreS
 
 theorem denseRange_preStoneCechUnit : DenseRange (preStoneCechUnit : α → PreStoneCech α) :=
   Quot.mk_surjective.denseRange.comp denseRange_pure continuous_coinduced_rng
-
 
 section Extension
 variable {β : Type v} [TopologicalSpace β] [T2Space β]

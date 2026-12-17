@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Tactic.ToDual
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orders
 
@@ -14,8 +17,8 @@ Defines classes for preorders and partial orders
 and proves some basic lemmas about them.
 
 We also define covering relations on a preorder.
-We say that `b` *covers* `a` if `a < b` and there is no element in between.
-We say that `b` *weakly covers* `a` if `a ≤ b` and there is no element between `a` and `b`.
+We say that `b` _covers_ `a` if `a < b` and there is no element in between.
+We say that `b` _weakly covers_ `a` if `a ≤ b` and there is no element between `a` and `b`.
 In a partial order this is equivalent to `a ⋖ b ∨ a = b`,
 in a preorder this is equivalent to `a ⋖ b ∨ (a ≤ b ∧ b ≤ a)`
 
@@ -225,8 +228,32 @@ protected lemma Decidable.le_iff_lt_or_eq [DecidableLE α] : a ≤ b ↔ a < b �
   ⟨Decidable.lt_or_eq_of_le, le_of_lt_or_eq⟩
 
 @[to_dual lt_or_eq_of_le']
-lemma lt_or_eq_of_le : a ≤ b → a < b ∨ a = b := open scoped Classical in Decidable.lt_or_eq_of_le
+lemma lt_or_eq_of_le : a ≤ b → a < b ∨ a = b := by
+  classical
+  exact Decidable.lt_or_eq_of_le
+
 @[to_dual le_iff_lt_or_eq']
-lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := open scoped Classical in Decidable.le_iff_lt_or_eq
+lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := by
+  classical
+  exact Decidable.le_iff_lt_or_eq
+
+/-- This typeclass allows automatic deduction of order properties
+for types equipped with the discrete order. -/
+class IsDiscreteOrder (α : Type*) [PartialOrder α] where
+  eq_of_le ⦃a b : α⦄ : a ≤ b → a = b
+
+section IsDiscreteOrder
+
+export IsDiscreteOrder (eq_of_le)
+
+@[to_dual existing IsDiscreteOrder.eq_of_le]
+theorem eq_of_ge {α : Type*} [PartialOrder α] [IsDiscreteOrder α] {a b : α} (hab : b ≤ a) : a = b :=
+  (eq_of_le hab).symm
+
+@[to_dual ge_iff_eq]
+theorem le_iff_eq {α : Type*} [PartialOrder α] [IsDiscreteOrder α] {a b : α} : a ≤ b ↔ a = b :=
+  ⟨ eq_of_le (a := a) (b := b) , le_of_eq ⟩
+
+end IsDiscreteOrder
 
 end PartialOrder

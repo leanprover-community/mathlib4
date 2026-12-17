@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.PFilter
 public import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ideal Filters
 
@@ -39,7 +42,7 @@ An **ideal filter** is a filter in the lattice of ideals of a ring `A`.
 
 ## Implementation notes
 
-In the classical literature (e.g. Stenström), *right linear topologies* on a ring are often
+In the classical literature (e.g. Stenström), _right linear topologies_ on a ring are often
 described via filters of open **right** ideals, and the terminology is frequently abused by
 identifying the topology with its filter of ideals.
 
@@ -53,8 +56,8 @@ change the induced topology.
 
 ## References
 
-* [Bo Stenström, *Rings and Modules of Quotients*][stenstrom1971]
-* [Bo Stenström, *Rings of Quotients*][stenstrom1975]
+* {cite "stenstrom1971"}[B. Stenström, _Rings and Modules of Quotients_]
+* {cite "stenstrom1975"}[B. Stenström, _Rings of Quotients_]
 * [nLab: Uniform filter](https://ncatlab.org/nlab/show/uniform+filter)
 * [nLab: Gabriel filter](https://ncatlab.org/nlab/show/Gabriel+filter)
 * [nLab: Gabriel composition](https://ncatlab.org/nlab/show/Gabriel+composition+of+filters)
@@ -75,9 +78,9 @@ namespace IdealFilter
 
 variable {A : Type*} [Ring A]
 
-/-- A filter of ideals is *uniform* if it is closed under colon by singletons. -/
+/-- A filter of ideals is _uniform_ if it is closed under colon by singletons. -/
 class IsUniform (F : IdealFilter A) : Prop where
-  /-- **Axiom T3.**  See [stenstrom1975]. -/
+  /-- **Axiom T3.**  See {cite "stenstrom1975"}[Stenström 1975]. -/
   colon_mem {I : Ideal A} (hI : I ∈ F) (a : A) : I.colon {a} ∈ F
 
 /-- We say that an element `m : M` is `F`-torsion if it is annihilated by some ideal belonging to
@@ -102,13 +105,13 @@ In particular, `IsTorsionQuot F L K` need not require `L ≤ K` for it is equiva
 the quotient `K / (L ⊓ K)` is `F`-torsion. -/
 lemma isTorsionQuot_inter_left_iff {F : IdealFilter A} {L K : Ideal A} :
     IsTorsionQuot F (L ⊓ K) K ↔ IsTorsionQuot F L K := by
-  constructor <;>
-  · intro h k hk
+  constructor
+  all_goals
+    intro h k hk
     rcases h k hk with ⟨I, hI, hI_le⟩
     have hcol : (L ⊓ K).colon {k} = Submodule.colon L {k} :=
       Submodule.colon_inf_eq_left_of_subset (Set.singleton_subset_iff.mpr hk)
     exact ⟨I, hI, (by simpa [hcol] using hI_le)⟩
-
 
 @[simp] lemma isTorsion_def (F : IdealFilter A) (M : Type*) [AddCommMonoid M] [Module A M] :
     IsTorsion F M ↔ ∀ m : M, IsTorsionElem F m :=
@@ -167,7 +170,7 @@ scoped infixl:70 " • " => gabrielComposition
 /-- An ideal filter is Gabriel if it satisfies `IsUniform` and axiom T4.
 See [nLab: Gabriel filter](https://ncatlab.org/nlab/show/Gabriel+filter). -/
 class IsGabriel (F : IdealFilter A) extends F.IsUniform where
-  /-- **Axiom T4.** See [stenstrom1975]. -/
+  /-- **Axiom T4.** See {cite "stenstrom1975"}[Stenström 1975]. -/
   gabriel_closed (I : Ideal A) (h : ∃ J ∈ F, ∀ x ∈ J, I.colon {x} ∈ F) : I ∈ F
 
 /-- Characterization of Gabriel filters via `IsUniform` and idempotence of

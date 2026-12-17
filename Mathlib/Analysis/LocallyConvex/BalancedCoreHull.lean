@@ -9,6 +9,9 @@ public import Mathlib.Analysis.LocallyConvex.Basic
 
 import Mathlib.Tactic.Bound
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Balanced Core and Balanced Hull
 
@@ -22,7 +25,7 @@ import Mathlib.Tactic.Bound
 * `balancedCore_eq_iInter`: Characterization of the balanced core as an intersection over subsets.
 * `nhds_basis_closed_balanced`: The closed balanced sets form a basis of the neighborhood filter.
 
-## Implementation details
+## Implementation notes
 
 The `balancedHull` is defined as the `ClosureOperator` associated to the predicate `Balanced 𝕜`,
 i.e., as the intersection over all balanced sets containing `s`. The `ClosureOperator` API then
@@ -39,7 +42,7 @@ characterized as an intersection, this is `balancedCore_eq_iInter`.
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -47,7 +50,6 @@ balanced
 -/
 
 @[expose] public section
-
 
 open Set Pointwise Filter
 

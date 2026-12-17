@@ -7,10 +7,13 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Dart
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Walks
 
-In a simple graph, a *walk* is a finite sequence of adjacent vertices, and can be
+In a simple graph, a _walk_ is a finite sequence of adjacent vertices, and can be
 thought of equally well as a sequence of directed edges.
 
 **Warning:** graph theorists mean something different by "path" than
@@ -19,7 +22,7 @@ homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph
-counterparts in [Chou1994].
+counterparts in {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -32,7 +35,12 @@ counterparts in [Chou1994].
 * `SimpleGraph.Walk.edges`: The list of edges a walk visits in order
 * `SimpleGraph.Walk.edgeSet`: The set of edges of a walk visits
 
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
+
 ## Tags
+
 walks
 -/
 
@@ -46,7 +54,7 @@ variable {V : Type u} (G : SimpleGraph V) {u v w : V}
 /-- A walk is a sequence of adjacent vertices.  For vertices `u v : V`,
 the type `walk u v` consists of all walks starting at `u` and ending at `v`.
 
-We say that a walk *visits* the vertices it contains.  The set of vertices a
+We say that a walk _visits_ the vertices it contains.  The set of vertices a
 walk visits is `SimpleGraph.Walk.support`.
 
 See `SimpleGraph.Walk.nil'` and `SimpleGraph.Walk.cons'` for patterns that
@@ -377,10 +385,12 @@ theorem finite_edgeSet (p : G.Walk v w) : p.edgeSet.Finite :=
 def fintypeEdgeSet [DecidableEq V] (p : G.Walk v w) : Fintype p.edgeSet :=
   List.Subtype.fintype p.edges
 
-/-- Predicate for the empty walk.
+/--
+Predicate for the empty walk.
 
 Solves the dependent type problem where `p = G.Walk.nil` typechecks
-only if `p` has defeq endpoints. -/
+only if `p` has defeq endpoints.
+-/
 inductive Nil : {v w : V} → G.Walk v w → Prop
   | nil {u : V} : Nil (nil : G.Walk u u)
 
@@ -419,10 +429,6 @@ theorem length_eq_zero_iff {p : G.Walk u v} : p.length = 0 ↔ p.Nil := by
 
 alias ⟨_, Nil.length_eq_zero⟩ := length_eq_zero_iff
 
-@[deprecated length_eq_zero_iff +typeChanged (since := "2026-05-11")]
-lemma nil_iff_length_eq {p : G.Walk v w} : p.Nil ↔ p.length = 0 :=
-  length_eq_zero_iff.symm
-
 lemma not_nil_iff_lt_length {p : G.Walk v w} : ¬ p.Nil ↔ 0 < p.length := by
   cases p <;> simp
 
@@ -436,10 +442,6 @@ theorem eq_nil_iff_nil {p : G.Walk v v} : p = nil ↔ p.Nil := by
   cases p <;> simp
 
 alias ⟨_, Nil.eq_nil⟩ := eq_nil_iff_nil
-
-@[deprecated eq_nil_iff_nil +typeChanged (since := "2026-05-11")]
-lemma nil_iff_eq_nil : ∀ {p : G.Walk v v}, p.Nil ↔ p = nil :=
-  eq_nil_iff_nil.symm
 
 lemma nil_of_subsingleton [Subsingleton V] (p : G.Walk v w) : p.Nil :=
   match p with

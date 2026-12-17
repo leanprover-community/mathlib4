@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
 import Mathlib.CategoryTheory.Limits.Opposites
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Products and coproducts in `C` and `Cᵒᵖ`
 
@@ -35,49 +38,34 @@ variable (X : Type v₂)
 
 /-- If `C` has products indexed by `X`, then `Cᵒᵖ` has coproducts indexed by `X`.
 -/
+@[to_dual
+/-- If `C` has coproducts indexed by `X`, then `Cᵒᵖ` has products indexed by `X`.
+-/]
 instance hasCoproductsOfShape_opposite [HasProductsOfShape X C] : HasCoproductsOfShape X Cᵒᵖ := by
   have : HasLimitsOfShape (Discrete X)ᵒᵖ C :=
     hasLimitsOfShape_of_equivalence (Discrete.opposite X).symm
   infer_instance
 
+@[to_dual]
 theorem hasCoproductsOfShape_of_opposite [HasProductsOfShape X Cᵒᵖ] : HasCoproductsOfShape X C :=
   haveI : HasLimitsOfShape (Discrete X)ᵒᵖ Cᵒᵖ :=
     hasLimitsOfShape_of_equivalence (Discrete.opposite X).symm
   hasColimitsOfShape_of_hasLimitsOfShape_op
 
-/-- If `C` has coproducts indexed by `X`, then `Cᵒᵖ` has products indexed by `X`.
--/
-instance hasProductsOfShape_opposite [HasCoproductsOfShape X C] : HasProductsOfShape X Cᵒᵖ :=
-  haveI : HasColimitsOfShape (Discrete X)ᵒᵖ C :=
-    hasColimitsOfShape_of_equivalence (Discrete.opposite X).symm
-  hasLimitsOfShape_op_of_hasColimitsOfShape
-
-theorem hasProductsOfShape_of_opposite [HasCoproductsOfShape X Cᵒᵖ] : HasProductsOfShape X C :=
-  haveI : HasColimitsOfShape (Discrete X)ᵒᵖ Cᵒᵖ :=
-    hasColimitsOfShape_of_equivalence (Discrete.opposite X).symm
-  hasLimitsOfShape_of_hasColimitsOfShape_op
-
+@[to_dual]
 instance hasProducts_opposite [HasCoproducts.{v₂} C] : HasProducts.{v₂} Cᵒᵖ where
 
+@[to_dual]
 theorem hasProducts_of_opposite [HasCoproducts.{v₂} Cᵒᵖ] : HasProducts.{v₂} C := .mk fun X =>
   hasProductsOfShape_of_opposite X
 
-instance hasCoproducts_opposite [HasProducts.{v₂} C] : HasCoproducts.{v₂} Cᵒᵖ where
-
-theorem hasCoproducts_of_opposite [HasProducts.{v₂} Cᵒᵖ] : HasCoproducts.{v₂} C := .mk fun X =>
-  hasCoproductsOfShape_of_opposite X
-
+@[to_dual]
 instance hasFiniteCoproducts_opposite [HasFiniteProducts C] : HasFiniteCoproducts Cᵒᵖ where
   out _ := Limits.hasCoproductsOfShape_opposite _
 
+@[to_dual]
 theorem hasFiniteCoproducts_of_opposite [HasFiniteProducts Cᵒᵖ] : HasFiniteCoproducts C :=
   { out := fun _ => hasCoproductsOfShape_of_opposite _ }
-
-instance hasFiniteProducts_opposite [HasFiniteCoproducts C] : HasFiniteProducts Cᵒᵖ where
-  out _ := inferInstance
-
-theorem hasFiniteProducts_of_opposite [HasFiniteCoproducts Cᵒᵖ] : HasFiniteProducts C :=
-  { out := fun _ => hasProductsOfShape_of_opposite _ }
 
 section OppositeCoproducts
 
@@ -86,24 +74,29 @@ variable {α : Type*} {Z : α → C}
 section
 variable [HasCoproduct Z]
 
+@[to_dual]
 instance : HasLimit (Discrete.functor Z).op := hasLimit_op_of_hasColimit (Discrete.functor Z)
 
+@[to_dual]
 instance : HasLimit ((Discrete.opposite α).inverse ⋙ (Discrete.functor Z).op) :=
   hasLimit_equivalence_comp (Discrete.opposite α).symm
 
+@[to_dual]
 instance : HasProduct (op <| Z ·) := hasLimit_of_iso
   ((Discrete.natIsoFunctor ≪≫ Discrete.natIso (fun _ ↦ by rfl)) :
     (Discrete.opposite α).inverse ⋙ (Discrete.functor Z).op ≅
     Discrete.functor (op <| Z ·))
 
 /-- A `Cofan` gives a `Fan` in the opposite category. -/
-@[simp, implicit_reducible]
+@[to_dual (attr := simp, implicit_reducible)
+/-- A `Fan` gives a `Cofan` in the opposite category. -/]
 def Cofan.op (c : Cofan Z) : Fan (op <| Z ·) := Fan.mk _ (fun a ↦ (c.inj a).op)
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- If a `Cofan` is colimit, then its opposite is limit. -/
 -- noncomputability is just for performance (compilation takes a while)
+@[to_dual /-- If a `Fan` is limit, then its opposite is colimit. -/]
 noncomputable def Cofan.IsColimit.op {c : Cofan Z} (hc : IsColimit c) : IsLimit c.op := by
   let e : Discrete.functor (Opposite.op <| Z ·) ≅ (Discrete.opposite α).inverse ⋙
     (Discrete.functor Z).op := Discrete.natIso (fun _ ↦ Iso.refl _)
@@ -116,6 +109,11 @@ noncomputable def Cofan.IsColimit.op {c : Cofan Z} (hc : IsColimit c) : IsLimit 
 The canonical isomorphism from the opposite of an abstract coproduct to the corresponding product
 in the opposite category.
 -/
+@[to_dual
+/--
+The canonical isomorphism from the opposite of an abstract product to the corresponding coproduct
+in the opposite category.
+-/]
 def opCoproductIsoProduct' {c : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hf : IsLimit f) : op c.pt ≅ f.pt :=
   IsLimit.conePointUniqueUpToIso (Cofan.IsColimit.op hc) hf
@@ -125,28 +123,34 @@ variable (Z) in
 The canonical isomorphism from the opposite of the coproduct to the product in the opposite
 category.
 -/
-def opCoproductIsoProduct :
-    op (∐ Z) ≅ ∏ᶜ (op <| Z ·) :=
+@[to_dual
+/--
+The canonical isomorphism from the opposite of the product to the coproduct in the opposite
+category.
+-/]
+def opCoproductIsoProduct : op (∐ Z) ≅ ∏ᶜ (op <| Z ·) :=
   opCoproductIsoProduct' (coproductIsCoproduct Z) (productIsProduct (op <| Z ·))
 
 end
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) inj_comp_opProductIsoCoproduct'_inv]
 lemma opCoproductIsoProduct'_hom_comp_proj {c : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hf : IsLimit f) (i : α) :
     (opCoproductIsoProduct' hc hf).hom ≫ f.proj i = (c.inj i).op := by
   simp [opCoproductIsoProduct', Fan.proj]
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) ι_comp_opProductIsoCoproduct'_inv]
 lemma opCoproductIsoProduct_hom_comp_π [HasCoproduct Z] (i : α) :
     (opCoproductIsoProduct Z).hom ≫ Pi.π _ i = (Sigma.ι _ i).op :=
   Limits.opCoproductIsoProduct'_hom_comp_proj ..
 
+@[to_dual proj_comp_opProductIsoCoproduct'_hom]
 theorem opCoproductIsoProduct'_inv_comp_inj {c : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hf : IsLimit f) (b : α) :
     (opCoproductIsoProduct' hc hf).inv ≫ (c.inj b).op = f.proj b :=
   IsLimit.conePointUniqueUpToIso_inv_comp (Cofan.IsColimit.op hc) hf ⟨b⟩
 
+@[to_dual]
 theorem opCoproductIsoProduct'_comp_self {c c' : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hc' : IsColimit c') (hf : IsLimit f) :
     (opCoproductIsoProduct' hc hf).hom ≫ (opCoproductIsoProduct' hc' hf).inv =
@@ -165,10 +169,12 @@ theorem opCoproductIsoProduct'_comp_self {c c' : Cofan Z} {f : Fan (op <| Z ·)}
   rfl
 
 variable (Z) in
+@[to_dual π_comp_opProductIsoCoproduct_hom]
 theorem opCoproductIsoProduct_inv_comp_ι [HasCoproduct Z] (b : α) :
     (opCoproductIsoProduct Z).inv ≫ (Sigma.ι Z b).op = Pi.π (op <| Z ·) b :=
   opCoproductIsoProduct'_inv_comp_inj _ _ b
 
+@[to_dual opProductIsoCoproduct'_inv_comp_lift]
 theorem desc_op_comp_opCoproductIsoProduct'_hom {c : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hf : IsLimit f) (c' : Cofan Z) :
     (hc.desc c').op ≫ (opCoproductIsoProduct' hc hf).hom = hf.lift c'.op := by
@@ -178,6 +184,7 @@ theorem desc_op_comp_opCoproductIsoProduct'_hom {c : Cofan Z} {f : Fan (op <| Z 
   erw [opCoproductIsoProduct'_inv_comp_inj, IsLimit.fac]
   rfl
 
+@[to_dual opProductIsoCoproduct_inv_comp_lift]
 theorem desc_op_comp_opCoproductIsoProduct_hom [HasCoproduct Z] {X : C} (π : (a : α) → Z a ⟶ X) :
     (Sigma.desc π).op ≫ (opCoproductIsoProduct Z).hom = Pi.lift (fun a ↦ (π a).op) := by
   convert!
@@ -187,104 +194,6 @@ theorem desc_op_comp_opCoproductIsoProduct_hom [HasCoproduct Z] {X : C} (π : (a
   · simp [productIsProduct]
 
 end OppositeCoproducts
-
-section OppositeProducts
-
-variable {α : Type*} {Z : α → C}
-
-section
-variable [HasProduct Z]
-
-instance : HasColimit (Discrete.functor Z).op := hasColimit_op_of_hasLimit (Discrete.functor Z)
-
-instance : HasColimit ((Discrete.opposite α).inverse ⋙ (Discrete.functor Z).op) :=
-  hasColimit_equivalence_comp (Discrete.opposite α).symm
-
-instance : HasCoproduct (op <| Z ·) := hasColimit_of_iso
-  ((Discrete.natIsoFunctor ≪≫ Discrete.natIso (fun _ ↦ by rfl)) :
-    (Discrete.opposite α).inverse ⋙ (Discrete.functor Z).op ≅
-    Discrete.functor (op <| Z ·)).symm
-
-/-- A `Fan` gives a `Cofan` in the opposite category. -/
-@[simp]
-def Fan.op (f : Fan Z) : Cofan (op <| Z ·) := Cofan.mk _ (fun a ↦ (f.proj a).op)
-
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
-/-- If a `Fan` is limit, then its opposite is colimit. -/
--- noncomputability is just for performance (compilation takes a while)
-noncomputable def Fan.IsLimit.op {f : Fan Z} (hf : IsLimit f) : IsColimit f.op := by
-  let e : Discrete.functor (Opposite.op <| Z ·) ≅ (Discrete.opposite α).inverse ⋙
-    (Discrete.functor Z).op := Discrete.natIso (fun _ ↦ Iso.refl _)
-  refine IsColimit.ofIsoColimit ((IsColimit.precomposeHomEquiv e _).invFun
-    (IsColimit.whiskerEquivalence hf.op (Discrete.opposite α).symm))
-    (Cocone.ext (Iso.refl _) (fun ⟨a⟩ ↦ ?_))
-  simp [e, Fan.proj]
-
-/--
-The canonical isomorphism from the opposite of an abstract product to the corresponding coproduct
-in the opposite category.
--/
-def opProductIsoCoproduct' {f : Fan Z} {c : Cofan (op <| Z ·)}
-    (hf : IsLimit f) (hc : IsColimit c) : op f.pt ≅ c.pt :=
-  IsColimit.coconePointUniqueUpToIso (Fan.IsLimit.op hf) hc
-
-variable (Z) in
-/--
-The canonical isomorphism from the opposite of the product to the coproduct in the opposite
-category.
--/
-def opProductIsoCoproduct :
-    op (∏ᶜ Z) ≅ ∐ (op <| Z ·) :=
-  opProductIsoCoproduct' (productIsProduct Z) (coproductIsCoproduct (op <| Z ·))
-
-end
-
-theorem proj_comp_opProductIsoCoproduct'_hom {f : Fan Z} {c : Cofan (op <| Z ·)}
-    (hf : IsLimit f) (hc : IsColimit c) (b : α) :
-    (f.proj b).op ≫ (opProductIsoCoproduct' hf hc).hom = c.inj b :=
-  IsColimit.comp_coconePointUniqueUpToIso_hom (Fan.IsLimit.op hf) hc ⟨b⟩
-
-theorem opProductIsoCoproduct'_comp_self {f f' : Fan Z} {c : Cofan (op <| Z ·)}
-    (hf : IsLimit f) (hf' : IsLimit f') (hc : IsColimit c) :
-    (opProductIsoCoproduct' hf hc).hom ≫ (opProductIsoCoproduct' hf' hc).inv =
-    (hf.conePointUniqueUpToIso hf').op.inv := by
-  apply Quiver.Hom.unop_inj
-  apply hf.hom_ext
-  intro ⟨j⟩
-  change _ ≫ f.proj _ = _
-  simp only [unop_op, unop_comp, Category.assoc, Discrete.functor_obj, Iso.op_inv,
-    Quiver.Hom.unop_op, IsLimit.conePointUniqueUpToIso_inv_comp]
-  apply Quiver.Hom.op_inj
-  simp only [op_comp, op_unop, Quiver.Hom.op_unop, proj_comp_opProductIsoCoproduct'_hom]
-  rw [← proj_comp_opProductIsoCoproduct'_hom hf' hc]
-  simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  rfl
-
-variable (Z) in
-theorem π_comp_opProductIsoCoproduct_hom [HasProduct Z] (b : α) :
-    (Pi.π Z b).op ≫ (opProductIsoCoproduct Z).hom = Sigma.ι (op <| Z ·) b :=
-  proj_comp_opProductIsoCoproduct'_hom _ _ b
-
-theorem opProductIsoCoproduct'_inv_comp_lift {f : Fan Z} {c : Cofan (op <| Z ·)}
-    (hf : IsLimit f) (hc : IsColimit c) (f' : Fan Z) :
-    (opProductIsoCoproduct' hf hc).inv ≫ (hf.lift f').op = hc.desc f'.op := by
-  refine (Iso.inv_comp_eq _).mpr (Quiver.Hom.unop_inj (hf.hom_ext (fun ⟨j⟩ ↦ Quiver.Hom.op_inj ?_)))
-  simp only [Discrete.functor_obj, unop_op, Quiver.Hom.unop_op, IsLimit.fac, Fan.op, unop_comp,
-    Category.assoc, op_comp, op_unop, Quiver.Hom.op_unop]
-  erw [← Category.assoc, proj_comp_opProductIsoCoproduct'_hom, IsColimit.fac]
-  rfl
-
-set_option backward.isDefEq.respectTransparency.types false in
-theorem opProductIsoCoproduct_inv_comp_lift [HasProduct Z] {X : C} (π : (a : α) → X ⟶ Z a) :
-    (opProductIsoCoproduct Z).inv ≫ (Pi.lift π).op = Sigma.desc (fun a ↦ (π a).op) := by
-  convert!
-    opProductIsoCoproduct'_inv_comp_lift (productIsProduct Z) (coproductIsCoproduct (op <| Z ·))
-      (Fan.mk _ π)
-  · simp [Pi.lift, productIsProduct]
-  · simp [coproductIsCoproduct]
-
-end OppositeProducts
 
 section BinaryProducts
 
@@ -305,8 +214,9 @@ def opProdIsoCoprod : op (A ⨯ B) ≅ (op A ⨿ op B) where
   hom := (prod.lift coprod.inl.unop coprod.inr.unop).op
   inv := coprod.desc prod.fst.op prod.snd.op
   hom_inv_id := by
-    ext <;>
-    · apply Quiver.Hom.op_inj
+    ext
+    all_goals
+      apply Quiver.Hom.op_inj
       simp
 
 @[reassoc (attr := simp)]

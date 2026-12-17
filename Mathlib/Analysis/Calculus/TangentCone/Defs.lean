@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.LinearAlgebra.Span.Defs
 public import Mathlib.Order.Filter.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tangent cone
 
@@ -25,7 +28,7 @@ One should however think of this definition as an implementation detail: the onl
 introduce the predicates `UniqueDiffWithinAt` and `UniqueDiffOn` is to ensure the uniqueness
 of the derivative. This is why their names reflect their uses, and not how they are defined.
 
-## Implementation details
+## Implementation notes
 
 Note that this file is imported by `Mathlib/Analysis/Calculus/FDeriv/Basic.lean`. Hence, derivatives
 are not defined yet. The property of uniqueness of the derivative is therefore proved in
@@ -51,9 +54,9 @@ A point `y` belongs to the tangent cone of `s` at `x` iff
 there exist a family of scalars `c n`, a family of vectors `d n`,
 and a nontrivial filter in the index type such that
 
-- `d n → 0` along the filter;
-- `x + d n ∈ s` eventually along the filter;
-- `c n • d n → y` along the filter,
+* `d n → 0` along the filter;
+* `x + d n ∈ s` eventually along the filter;
+* `c n • d n → y` along the filter,
 
 The actual definition is given in terms of cluster points of a filter,
 see `mem_tangentConeAt_of_seq` and `exists_fun_of_mem_tangentConeAt`
@@ -72,15 +75,15 @@ variable {R}
 
 /-- Let `c n` be a family of scalars, `d n` be a family of vectors, and `l` be a filter such that
 
-- `d n → 0` along `l`;
-- `x + d n ∈ s` frequently along `l`;
-- `c n • d n → y` along `l`.
+* `d n → 0` along `l`;
+* `x + d n ∈ s` frequently along `l`;
+* `c n • d n → y` along `l`.
 
 Then `y` belongs to the tangent cone of `s` at `x`.
 See also
 
-- `mem_tangentConeAt_of_seq` for a version assuming that `x + d n ∈ s` eventually along `l`.
-- `exists_fun_of_mem_tangentConeAt` for the other implication.
+* `mem_tangentConeAt_of_seq` for a version assuming that `x + d n ∈ s` eventually along `l`.
+* `exists_fun_of_mem_tangentConeAt` for the other implication.
 -/
 theorem mem_tangentConeAt_of_frequently {α : Type*} (l : Filter α) (c : α → R) (d : α → E)
     (hd₀ : Tendsto d l (𝓝 0)) (hds : ∃ᶠ n in l, x + d n ∈ s)
@@ -101,11 +104,11 @@ theorem mem_tangentConeAt_of_seq {α : Type*} (l : Filter α) [l.NeBot] (c : α 
 
 /-- If `y` belongs to the tangent cone of `s` at `x`, then there exist
 
-- an index type `α` and a nontrivial filter `l` on `α`;
-- a family of scalars `c n`, `n : α`, and a family of vectors `d n`, `n : α` such that
-- `d n → 0` along `l`;
-- `x + d n ∈ s` eventually along `l`;
-- `c n • d n → y` along `l`.
+* an index type `α` and a nontrivial filter `l` on `α`;
+* a family of scalars `c n`, `n : α`, and a family of vectors `d n`, `n : α` such that
+* `d n → 0` along `l`;
+* `x + d n ∈ s` eventually along `l`;
+* `c n • d n → y` along `l`.
 
 In fact, one can take `α = R × E`, `c = Prod.fst`, and `d = Prod.snd`, but this is not important,
 so the lemma statement hides these details.
@@ -123,7 +126,7 @@ theorem exists_fun_of_mem_tangentConeAt (h : y ∈ tangentConeAt R s x) :
   · refine .filter_mono inf_le_right ?_
     rw [top_prod, eventually_comap]
     filter_upwards [eventually_mem_nhdsWithin]
-    simp +contextual
+    simp
   · exact tendsto_comap.mono_left inf_le_left
 
 end TangentConeAt

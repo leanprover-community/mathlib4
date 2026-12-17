@@ -28,6 +28,7 @@ jobs:
     with:
       concurrency_group: ${{ github.workflow }}-${{ github.ref }}-${{ github.run_id }}
       pr_branch_ref: ${{ github.sha }}
+      run_post_ci: false
       # The OIDC environment of the upload jobs. The cache writer credentials are scoped to it.
       cache_environment: >-
         ${{ github.ref_name == 'staging' && 'cache-upload-master' || 'cache-upload-forks' }}
