@@ -147,7 +147,7 @@ lemma equation_neg (x y : R) : W'.Equation x (W'.negY x y) ↔ W'.Equation x y :
   ring1
 
 lemma nonsingular_neg (x y : R) : W'.Nonsingular x (W'.negY x y) ↔ W'.Nonsingular x y := by
-  rw [nonsingular_iff', equation_neg, negY, nonsingular_iff']
+  rw [nonsingular_iff, equation_neg, negY, nonsingular_iff]
   exact and_congr_right' ⟨fun ⟨a, b, h⟩ ↦ ⟨a, -(a * W'.a₁ + b), by linear_combination h⟩,
     fun ⟨a, b, h⟩ ↦ ⟨a, -(a * W'.a₁ + b), by linear_combination h⟩⟩
 
@@ -319,7 +319,7 @@ lemma nonsingular_negAdd_of_isUnit_eval_derivative {x₁ x₂ y₁ ℓ : R}
     (hx' : W'.Equation (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ))
     (hx : IsUnit <| (W'.addPolynomial x₁ y₁ ℓ).derivative.eval (W'.addX x₁ x₂ ℓ)) :
     W'.Nonsingular (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ) := by
-  rw [nonsingular_iff', and_iff_right hx', ← IsCoprime.add_mul_right_left_iff (z := ℓ)]
+  rw [nonsingular_iff, and_iff_right hx', ← IsCoprime.add_mul_right_left_iff (z := ℓ)]
   convert isCoprime_mul_unit_left_left hx .. |>.mpr isCoprime_one_left
   rw [addPolynomial, linePolynomial, polynomial, negAddY]
   eval_simp
@@ -327,14 +327,6 @@ lemma nonsingular_negAdd_of_isUnit_eval_derivative {x₁ x₂ y₁ ℓ : R}
   simp only [zero_add, add_zero, sub_zero, zero_mul, mul_one]
   eval_simp
   ring1
-
-omit [DecidableEq F] in
-@[deprecated nonsingular_negAdd_of_isUnit_eval_derivative +typeChanged (since := "2026-12-09")]
-lemma nonsingular_negAdd_of_eval_derivative_ne_zero {x₁ x₂ y₁ ℓ : F}
-    (hx' : W.Equation (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ))
-    (hx : (W.addPolynomial x₁ y₁ ℓ).derivative.eval (W.addX x₁ x₂ ℓ) ≠ 0) :
-    W.Nonsingular (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ) :=
-  nonsingular_negAdd_of_isUnit_eval_derivative hx' hx.isUnit
 
 lemma equation_add_iff (x₁ x₂ y₁ ℓ : R) : W'.Equation (W'.addX x₁ x₂ ℓ) (W'.negAddY x₁ x₂ y₁ ℓ) ↔
     (W'.addPolynomial x₁ y₁ ℓ).eval (W'.addX x₁ x₂ ℓ) = 0 := by
@@ -442,7 +434,7 @@ expression, at least one of the numerator and denominator does not vanish. -/
 lemma den_duplication_ne_zero_or_num_duplication_ne_zero {x y : F} (h : W.Nonsingular x y) :
     4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆ ≠ 0 ∨
       x ^ 4 - W.b₄ * x ^ 2 - 2 * W.b₆ * x - W.b₈ ≠ 0 := by
-  have ⟨h₁, h₂⟩ := (W.nonsingular_iff x y).mp h
+  have ⟨h₁, h₂⟩ := W.nonsingular_iff_of_field x y |>.mp h
   rw [equation_iff x y] at h₁
   by_cases H : 2 * y + W.a₁ * x + W.a₃ = 0
   · right
@@ -475,6 +467,13 @@ lemma addX_self_of_Y_ne {x y : F} (h : W.Equation x y) (hn : y ≠ W.negY x y) :
   linear_combination -W.a₁ ^ 2 * (W.equation_iff x y).mp h
 
 end slope
+
+@[deprecated nonsingular_negAdd_of_isUnit_eval_derivative +typeChanged (since := "2026-12-09")]
+lemma nonsingular_negAdd_of_eval_derivative_ne_zero {x₁ x₂ y₁ ℓ : F}
+    (hx' : W.Equation (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ))
+    (hx : (W.addPolynomial x₁ y₁ ℓ).derivative.eval (W.addX x₁ x₂ ℓ) ≠ 0) :
+    W.Nonsingular (W.addX x₁ x₂ ℓ) (W.negAddY x₁ x₂ y₁ ℓ) :=
+  nonsingular_negAdd_of_isUnit_eval_derivative hx' hx.isUnit
 
 /-! ## Maps and base changes -/
 
