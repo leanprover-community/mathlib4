@@ -751,8 +751,7 @@ lemma IntegrableAtFilter.eq_zero_of_tendsto {f : α → E}
   have : μ v ≠ ∞ := ne_of_lt (by simpa only [Measure.restrict_apply_self])
   exact this (h' v vl)
 
-/-- A uniform limit of functions integrable on a set of finite measure is integrable on this set.
-The filter does not need to be countably generated. -/
+/-- A uniform limit of functions integrable on a set of finite measure is integrable on this set. -/
 theorem _root_.TendstoUniformlyOn.integrableOn {ι : Type*} {l : Filter ι} [l.NeBot]
     {F : ι → α → E} {f : α → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
     (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :
@@ -768,8 +767,7 @@ theorem _root_.TendstoUniformlyOn.integrableOn {ι : Type*} {l : Filter ι} [l.N
   filter_upwards [hmem] with x hx
   grw [Pi.add_apply, norm_le_norm_add_norm_sub' (f x) (F (u n) x), ← dist_eq_norm, (hn x hx).le]
 
-/-- A uniform limit of integrable functions with respect to a finite measure is integrable.
-The filter does not need to be countably generated. -/
+/-- A uniform limit of integrable functions with respect to a finite measure is integrable. -/
 theorem _root_.TendstoUniformly.integrable {ι : Type*} {l : Filter ι} [l.NeBot]
     [IsFiniteMeasure μ] {F : ι → α → E} {f : α → E} (hF : ∀ᶠ i in l, Integrable (F i) μ)
     (h : TendstoUniformly F f l) : Integrable f μ := by

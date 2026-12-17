@@ -167,12 +167,12 @@ theorem Tendsto.exists_seq_tendsto_prod {β γ : Type*} {la : Filter β} [la.NeB
   obtain ⟨s, hs⟩ := f.exists_antitone_basis
   have (n : ℕ) : ∃ A ∈ la, ∃ B ∈ lc, A ×ˢ B ⊆ g ⁻¹' s n := mem_prod_iff.1 <| hg <| hs.mem n
   choose A hA B hB hAB using this
-  have (n : ℕ) : ∃ b, P b ∧ ∀ k ≤ n, b ∈ A k :=
-    (hP.and <| iInter_mem.2 fun k : Fin (n + 1) ↦ hA k).exists.imp fun _ ⟨hP, hb⟩ ↦
-      ⟨hP, fun k hk ↦ mem_iInter.1 hb ⟨k, Nat.lt_succ_of_le hk⟩⟩
+  have (n : ℕ) : ∃ b, P b ∧ ∀ k ≤ n, b ∈ A k := by
+    refine (hP.and ?_).exists
+    exact (finite_le_nat n).eventually_all.mpr fun n _ ↦ hA n
   choose u hPu huA using this
   refine ⟨u, hPu, hs.tendsto_right_iff.2 fun N _ ↦ ?_⟩
-  filter_upwards [(eventually_ge_atTop N).prod_mk (hB N)] with ⟨n, x⟩ ⟨hn, hx⟩
+  filter_upwards [prod_mem_prod (Ici_mem_atTop N) (hB N)] with ⟨n, x⟩ ⟨hn, hx⟩
   exact hAB N <| mk_mem_prod (huA n N hn) hx
 
 /-- Let `g` tend to a countably generated filter `f` along `la`,

@@ -543,8 +543,7 @@ theorem Continuous.intervalIntegrable {u : ℝ → E} (hu : Continuous u) (a b :
     IntervalIntegrable u μ a b :=
   hu.continuousOn.intervalIntegrable
 
-/-- A uniform limit of interval integrable functions is interval integrable.
-The filter does not need to be countably generated. -/
+/-- A uniform limit of interval integrable functions is interval integrable. -/
 theorem TendstoUniformlyOn.intervalIntegrable {l : Filter ι} [l.NeBot] {F : ι → ℝ → E}
     {f : ℝ → E} {a b : ℝ} (hF : ∀ᶠ i in l, IntervalIntegrable (F i) μ a b)
     (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
@@ -882,7 +881,7 @@ nonrec theorem integral_smul_measure (c : ℝ≥0∞) :
   simp only [intervalIntegral, Measure.restrict_smul, integral_smul_measure, smul_sub]
 
 /-- If `F i` converges to `f` uniformly on `[a, b]`, then the integrals of `F i` over `[a, b]`
-converge to the integral of `f`. The filter does not need to be countably generated. -/
+converge to the integral of `f`. -/
 theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral [IsLocallyFiniteMeasure μ]
     {l : Filter ι} {F : ι → ℝ → E} (hF : ∀ᶠ i in l, IntervalIntegrable (F i) μ a b)
     (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
@@ -902,16 +901,13 @@ theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral_nhds_zero {l : Filter
     [IsLocallyFiniteMeasure μ]
     {F : ι → ℝ → E} (h : TendstoUniformlyOn F 0 l [[a, b]]) :
     Tendsto (fun i ↦ ∫ x in a..b, F i x ∂μ) l (𝓝 0) := by
-  set M := μ.real (Ι a b)
-  simp_rw [NormedAddGroup.tendsto_nhds_zero, norm_integral_eq_norm_integral_uIoc]
-  intro ε hε
-  filter_upwards [Metric.tendstoUniformlyOn_iff.mp h (ε / (M + 1)) (by positivity)] with i hi
-  calc ‖∫ x in Ι a b, F i x ∂μ‖
-      ≤ ε / (M + 1) * M := norm_setIntegral_le_of_norm_le_const measure_Ioc_lt_top
-        fun x hx ↦ by simpa using (hi x (uIoc_subset_uIcc hx)).le
-    _ < ε := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      exact mul_lt_mul_of_pos_left (lt_add_one M) hε
+  -- The family coverges both along `i`s such that `F i` is integrable and `i`s such that it isn't.
+  rw [← tendsto_inf_principal_and_compl_iff {i | IntervalIntegrable (F i) μ a b}]
+  constructor
+  · simpa using h.filter_mono inf_le_left |>.tendsto_intervalIntegral <| by
+      simp [eventually_inf_principal]
+  · refine tendsto_const_nhds.congr' ?_
+    simp +contextual [EventuallyEq, eventually_inf_principal, integral_undef]
 
 end Basic
 

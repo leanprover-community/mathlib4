@@ -185,10 +185,13 @@ theorem TendstoUniformlyOnFilter.mono_right {p'' : Filter α} (h : TendstoUnifor
     (hp : p'' ≤ p') : TendstoUniformlyOnFilter F f p p'' := fun u hu =>
   (h u hu).filter_mono (p.prod_mono_right hp)
 
+theorem TendstoUniformlyOn.filter_mono {p''} (h : TendstoUniformlyOn F f p s) (hp : p'' ≤ p) :
+    TendstoUniformlyOn F f p'' s :=
+  h.tendstoUniformlyOnFilter.mono_left hp |>.tendstoUniformlyOn
+
 theorem TendstoUniformlyOn.mono (h : TendstoUniformlyOn F f p s) (h' : s' ⊆ s) :
     TendstoUniformlyOn F f p s' :=
-  tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr
-    (h.tendstoUniformlyOnFilter.mono_right (le_principal_iff.mpr <| mem_principal.mpr h'))
+  h.tendstoUniformlyOnFilter.mono_right (principal_mono.mpr h') |>.tendstoUniformlyOn
 
 theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → β}
     (hf : TendstoUniformlyOnFilter F f p p')
@@ -620,7 +623,7 @@ theorem tendstoUniformly_iff_seq_tendstoUniformly {l : Filter ι} [l.IsCountably
   exact tendstoUniformlyOn_iff_seq_tendstoUniformlyOn
 
 /-- If `F i` tends to `f` uniformly on `p'` along a nontrivial filter `p`
-and the uniformity on `β` is countably generated,
+and the uniformity on the codomain is countably generated,
 then for any property `P` that holds eventually along `p`,
 there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly on `p'`.
@@ -632,7 +635,7 @@ theorem TendstoUniformlyOnFilter.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGene
   (tendstoUniformlyOnFilter_iff_tendsto.1 h).exists_seq_tendsto_prod hP
 
 /-- If `F i` tends to `f` uniformly on `s` along a nontrivial filter `p`
-and the uniformity on `β` is countably generated,
+and the uniformity on the codomain is countably generated,
 then for any property `P` that holds eventually along `p`,
 there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly on `s`.
@@ -645,7 +648,7 @@ theorem TendstoUniformlyOn.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
     h.tendstoUniformlyOnFilter.exists_seq hP
 
 /-- If `F i` tends to `f` uniformly along a nontrivial filter `p`
-and the uniformity on `β` is countably generated,
+and the uniformity on the codomain is countably generated,
 then for any property `P` that holds eventually along `p`,
 there exists a sequence `u n` such that `P (u n)` holds for all `n`
 and `F (u n)` tends to `f` uniformly.
