@@ -124,13 +124,12 @@ theorem commProb_def' : commProb G = Nat.card (ConjClasses G) / Nat.card G := by
   · rw [h, zero_mul, div_zero, div_zero]
   · exact mul_div_mul_right _ _ h
 
+open Equiv in
 theorem commProb_eq_sum_card_centralizer [Fintype G] :
     commProb G = (∑ g : G, Nat.card (centralizer {g})) / Nat.card G ^ 2 := by
-  rw [commProb, ← Nat.card_sigma,
-    Nat.card_congr (Equiv.subtypeProdEquivSigmaSubtype fun g h : G ↦ Commute g h)]
-  exact congr($(Nat.card_congr (Equiv.sigmaCongrRight fun _ ↦
-    Equiv.subtypeEquivRight fun _ ↦
-      mem_centralizer_singleton_iff.trans Commute.symm_iff).symm) / _)
+  rw [commProb, ← Nat.card_sigma, Nat.card_congr]
+  exact (subtypeProdEquivSigmaSubtype Commute).trans <| sigmaCongrRight fun _ ↦
+    (subtypeEquivRight fun _ ↦ Commute.symm_iff.trans mem_centralizer_singleton_iff.symm)
 
 variable {G}
 variable [Finite G] (H : Subgroup G)
