@@ -366,7 +366,7 @@ theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] 
 
 theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
+    (h : (A.submatrix r c).Nonsingular) : Fintype.card l ≤ A.rank :=
   (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_cRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
