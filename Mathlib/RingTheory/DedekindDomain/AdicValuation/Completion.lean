@@ -492,7 +492,7 @@ theorem adicCompletionIntegers.isIntegers :
   map_le_one := by simp [mem_adicCompletionIntegers]
   exists_of_le_one := by simp [mem_adicCompletionIntegers]
 
-@[deprecated (since := "2026-12-13")]
+@[deprecated (since := "2026-12-17")]
 alias adicCompletionIntegers.integers := adicCompletionIntegers.isIntegers
 
 variable {K v}

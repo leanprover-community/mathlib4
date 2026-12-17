@@ -676,7 +676,7 @@ lemma maximalIdeal_eq_setOfPred_le_v_algebraMap :
 
 omit hv in
 @[deprecated IsIntegers.maximalIdeal_eq_setOfPred_le_v_algebraMap +typeChanged
-  (since := "2026-11-18")]
+  (since := "2026-12-17")]
 lemma _root_.Valuation.Integers.maximalIdeal_eq_setOfPred_le_v_algebraMap (hv : v.Integers O) :
     letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain
     ∀ [IsDiscreteValuationRing O] {ϖ : O} (_h : Irreducible ϖ),
@@ -700,7 +700,7 @@ lemma maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow :
 
 omit hv in
 @[deprecated IsIntegers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow +typeChanged
-  (since := "2026-11-18")]
+  (since := "2026-12-17")]
 lemma _root_.Valuation.Integers.maximalIdeal_pow_eq_setOfPred_le_v_algebraMap_pow
     (hv : v.Integers O) :
     letI : IsDomain O := (IsIntegers.hom_inj hv).isDomain

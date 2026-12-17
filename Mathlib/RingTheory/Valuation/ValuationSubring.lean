@@ -475,7 +475,7 @@ theorem isNontrivial_valuation_valuationSubring_iff :
 lemma valuationSubring.isIntegers : v.IsIntegers v.valuationSubring :=
   Valuation.integer.isIntegers _
 
-@[deprecated (since := "2026-12-13")]
+@[deprecated (since := "2026-12-17")]
 alias valuationSubring.integers := valuationSubring.isIntegers
 
 @[simp]

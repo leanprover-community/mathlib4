@@ -265,5 +265,5 @@ notation "𝓞_ℂ_[" p "]" => PadicComplexInt p
 theorem PadicComplexInt.isIntegers : Valuation.IsIntegers (PadicComplex.valued p).v 𝓞_ℂ_[p] :=
   Valuation.integer.isIntegers _
 
-@[deprecated (since := "2026-12-13")]
+@[deprecated (since := "2026-12-17")]
 alias PadicComplexInt.integers := PadicComplexInt.isIntegers

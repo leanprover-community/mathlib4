@@ -58,7 +58,7 @@ lemma isIntegral_iff_v_le_one {x : R} :
     exact ⟨Polynomial.X - .C y, by monicity, by simp⟩
 
 omit hv in
-@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-11-18")]
+@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-12-17")]
 lemma _root_.Valuation.Integers.isIntegral_iff_v_le_one (hv : Integers v O) {x : R} :
     IsIntegral O x ↔ v x ≤ 1 :=
   IsIntegers.isIntegral_iff_v_le_one hv
@@ -67,7 +67,7 @@ theorem mem_of_integral {x : R} (hx : IsIntegral O x) : x ∈ v.integer :=
   hv.isIntegral_iff_v_le_one.mp hx
 
 omit hv in
-@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-11-18")]
+@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-12-17")]
 theorem _root_.Valuation.Integers.mem_of_integral (hv : Integers v O) {x : R}
     (hx : IsIntegral O x) : x ∈ v.integer :=
   IsIntegers.mem_of_integral hv hx
@@ -78,7 +78,7 @@ protected theorem integralClosure : integralClosure O R = ⊥ :=
     Algebra.mem_bot.2 ⟨x, hx⟩
 
 omit hv in
-@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-11-18")]
+@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-12-17")]
 protected theorem _root_.Valuation.Integers.integralClosure (hv : Integers v O) :
     integralClosure O R = ⊥ :=
   IsIntegers.integralClosure hv
@@ -98,7 +98,7 @@ theorem isIntegrallyClosed : IsIntegrallyClosed O := by
   exact
     (IsIntegrallyClosed.integralClosure_eq_bot_iff K).mp (Valuation.IsIntegers.integralClosure hv)
 
-@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-11-18")]
+@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-12-17")]
 theorem _root_.Valuation.Integers.isIntegrallyClosed (hv : Integers v O) :
     IsIntegrallyClosed O :=
   IsIntegers.isIntegrallyClosed hv

@@ -265,7 +265,7 @@ theorem isIntegers : (valuation A K).IsIntegers A where
   map_le_one a := (mem_integer_iff _ _ _).mpr ⟨a, rfl⟩
   exists_of_le_one _ h := (mem_integer_iff _ _ _).mp h
 
-@[deprecated (since := "2026-12-13")]
+@[deprecated (since := "2026-12-17")]
 alias integers := isIntegers
 
 end
@@ -469,7 +469,7 @@ lemma _root_.Valuation.IsIntegers.isFractionRing {v : Valuation K Γ} (hv : v.Is
   isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_injective
     hv.eq_algebraMap_or_inv_eq_algebraMap hv.hom_inj
 
-@[deprecated Valuation.IsIntegers.isFractionRing +typeChanged (since := "2026-11-18")]
+@[deprecated Valuation.IsIntegers.isFractionRing +typeChanged (since := "2026-12-17")]
 lemma _root_.Valuation.Integers.isFractionRing {v : Valuation K Γ} (hv : v.Integers 𝒪) :
     IsFractionRing 𝒪 K :=
   Valuation.IsIntegers.isFractionRing hv
