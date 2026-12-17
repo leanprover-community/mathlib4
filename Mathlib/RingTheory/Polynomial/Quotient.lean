@@ -286,9 +286,8 @@ def quotientEquivQuotientMvPolynomial (I : Ideal R) :
 theorem isPrime_map_C_iff_isPrime (I : Ideal R) :
     (I.map (C : R →+* MvPolynomial σ R)).IsPrime ↔ I.IsPrime := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
-  · convert Ideal.comap_isPrime (I.map C) (C : R →+* MvPolynomial σ R)
-    ext x
-    exact ⟨fun hx ↦ Ideal.mem_map_of_mem _ hx, fun hx ↦ by simpa using mem_map_C_iff.1 hx 0⟩
+  · convert I.map C |>.comap_isPrime (C : R →+* MvPolynomial σ R)
+    exact Ideal.ext fun x ↦ ⟨I.mem_map_of_mem _, (by simpa using mem_map_C_iff.1 · 0)⟩
   · rw [← I.mk_ker, ← ker_map]
     exact RingHom.ker_isPrime _
 
