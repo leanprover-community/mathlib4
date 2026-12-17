@@ -5,7 +5,10 @@ Authors: Anthony Bordg
 -/
 module
 
-public import Mathlib.Data.Rel
+public import Mathlib.Basic.Rel
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Galois Connection Induced by a Relation

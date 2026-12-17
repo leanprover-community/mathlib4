@@ -7,17 +7,21 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 public import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Horns as colimits
 
 In this file, we express horns as colimits:
+
 * horns in `Δ[2]` are pushouts of two copies of `Δ[1]`;
 * horns in `Δ[n]` are multicoequalizers of copies of the standard
   simplex of dimension `n-1` (a dedicated API is provided for inner
   horns in `Δ[3]`).
-
 -/
 
 @[expose] public section
@@ -26,7 +30,9 @@ universe u
 
 namespace SSet
 
-open CategoryTheory Simplicial Opposite Limits
+open CategoryTheory Opposite Limits
+
+open scoped Simplicial
 
 namespace horn₂₀
 
@@ -136,8 +142,8 @@ of all `1`-codimensional faces of the standard simplex but one
 along suitable `2`-codimensional faces. -/
 lemma multicoequalizerDiagram (i : Fin (n + 1)) :
     Subcomplex.MulticoequalizerDiagram Λ[n, i]
-      (ι := ({i}ᶜ : Set (Fin (n + 1)))) (fun j ↦ stdSimplex.face {j.1}ᶜ)
-      (fun j k ↦ stdSimplex.face {j.1, k.1}ᶜ) where
+      (ι := ({i}ᶜ : Set (Fin (n + 1)))) (fun j ↦ stdSimplex.face {j.val}ᶜ)
+      (fun j k ↦ stdSimplex.face {j.val, k.val}ᶜ) where
   iSup_eq := by rw [horn_eq_iSup]
   eq_inf j k := by
     rw [stdSimplex.face_inter_face]
@@ -153,6 +159,7 @@ noncomputable def isColimit (i : Fin (n + 1)) :
 
 variable {X : SSet.{u}}
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma hom_ext' {i : Fin (n + 2)} {f g : (Λ[n + 1, i] : SSet) ⟶ X}
     (h : ∀ (j : Fin (n + 2)) (hj : j ≠ i), horn.ι i j hj ≫ f = horn.ι i j hj ≫ g) :
     f = g := by
@@ -223,6 +230,7 @@ private def multicofork (hf : horn.IsCompatible f) :
         homOfLE_faceSingletonComplIso_inv_eq_facePairComplIso_inv_δ_castPred_assoc _ _ hab,
         hf.δ_pred_comp ..])
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma exists_desc (hf : horn.IsCompatible f) :
     ∃ (φ : (Λ[n + 1, i] : SSet) ⟶ X),
       ∀ (j : Fin (n + 2)) (hj : j ≠ i), horn.ι i j hj ≫ φ = f j hj :=
@@ -261,7 +269,6 @@ variable {X : SSet.{u}} (f₀ f₂ f₃ : Δ[2] ⟶ X)
   (h₁₃ : stdSimplex.δ 1 ≫ f₀ = stdSimplex.δ 0 ≫ f₂)
   (h₂₃ : stdSimplex.δ 2 ≫ f₂ = stdSimplex.δ 2 ≫ f₃)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `desc`. -/
 @[simps! pt]
@@ -277,15 +284,15 @@ def desc.multicofork :
       fin_cases x
       · simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 1 3 (by simp)).hom,
           ← Category.assoc]
-        convert! h₁₃ <;> decide
+        convert h₁₃ <;> decide
       · dsimp
         simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 1 2 (by simp)).hom,
           ← Category.assoc]
-        convert! h₁₂ <;> decide
+        convert h₁₂ <;> decide
       · dsimp
         simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 0 1 (by simp)).hom,
           ← Category.assoc]
-        convert! h₂₃ <;> decide)
+        convert h₂₃ <;> decide)
 
 @[simp, reassoc]
 lemma desc.multicofork_π_zero :
@@ -348,7 +355,6 @@ variable {X : SSet.{u}} (f₀ f₁ f₃ : Δ[2] ⟶ X)
   (h₁₂ : stdSimplex.δ 2 ≫ f₀ = stdSimplex.δ 0 ≫ f₃)
   (h₂₃ : stdSimplex.δ 0 ≫ f₀ = stdSimplex.δ 0 ≫ f₁)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Auxiliary definition for `desc`. -/
 @[simps! pt]
@@ -365,15 +371,15 @@ def desc.multicofork :
       · dsimp
         simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 2 3 (by simp)).hom,
           ← Category.assoc]
-        convert! h₂₃ <;> decide
+        convert h₂₃ <;> decide
       · dsimp
         simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 1 2 (by simp)).hom,
           ← Category.assoc]
-        convert! h₁₂ <;> decide
+        convert h₁₂ <;> decide
       · dsimp
         simp only [← cancel_epi (stdSimplex.facePairIso.{u} (n := 3) 0 2 (by simp)).hom,
           ← Category.assoc]
-        convert! h₀₂ <;> decide)
+        convert h₀₂ <;> decide)
 
 @[simp, reassoc]
 lemma desc.multicofork_π_zero :

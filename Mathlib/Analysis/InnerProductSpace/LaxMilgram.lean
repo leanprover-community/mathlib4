@@ -13,7 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 We consider a Hilbert space `V` over `ℝ`
 equipped with a bounded bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ`.
 
-Recall that a bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ` is *coercive*
+Recall that a bilinear form `B : V →L[ℝ] V →L[ℝ] ℝ` is _coercive_
 iff `∃ C, (0 < C) ∧ ∀ u, C * ‖u‖ * ‖u‖ ≤ B u u`.
 Under the hypothesis that `B` is coercive we prove the Lax-Milgram theorem:
 that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
@@ -22,7 +22,7 @@ that is, the map `InnerProductSpace.continuousLinearMapOfBilin` from
 
 ## References
 
-* We follow the notes of Peter Howard's Spring 2020 *M612: Partial Differential Equations* lecture,
+* We follow the notes of Peter Howard's Spring 2020 _M612: Partial Differential Equations_ lecture,
   see[howard]
 
 ## Tags
@@ -32,14 +32,13 @@ dual, Lax-Milgram
 
 @[expose] public section
 
-
 noncomputable section
 
 open RCLike LinearMap ContinuousLinearMap InnerProductSpace
 
 open LinearMap (ker range)
 
-open RealInnerProductSpace NNReal
+open NNReal
 
 universe u
 
@@ -81,7 +80,7 @@ theorem isClosed_range (coercive : IsCoercive B) : IsClosed (B♯.range : Set V)
   exact antilipschitz.isClosed_range B♯.uniformContinuous
 
 theorem range_eq_top (coercive : IsCoercive B) : B♯.range = ⊤ := by
-  haveI := coercive.isClosed_range.completeSpace_coe
+  have := coercive.isClosed_range.completeSpace_coe
   rw [← B♯.range.orthogonal_orthogonal]
   rw [Submodule.eq_top_iff']
   intro v w mem_w_orthogonal

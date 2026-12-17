@@ -5,9 +5,13 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.LinearAlgebra.Basis.Exact
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
+
+import Mathlib.LinearAlgebra.Basis.Exact
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Computation of Jacobian of presentations from basis of Cotangent
@@ -21,7 +25,7 @@ smooth algebras (TODO @chrisflav).
 
 ## Main results
 
-- `PreSubmersivePresentation.isUnit_jacobian_of_cotangentRestrict_bijective`:
+* `PreSubmersivePresentation.isUnit_jacobian_of_cotangentRestrict_bijective`:
   If the `fᵢ` form a basis of `I/I²` and the restricted cotangent complex
   `I/I² → S ⊗[R] (Ω[R[Xᵢ]⁄R]) = ⊕ᵢ S → ⊕ⱼ S` is bijective, `P` is submersive.
 -/
@@ -39,7 +43,7 @@ namespace Algebra
 namespace Generators
 
 variable (P : Generators R S ι) {u : σ → ι} (hu : Function.Injective u)
-  {v : κ → ι} (hv : Function.Injective v)
+  {v : κ → ι}
 
 /--
 If `H¹(L_{S/R}) = 0` and `R[xᵢ] → S` are generators indexed by `σ ⊕ κ` such that the images
@@ -110,6 +114,7 @@ open Generators
 
 variable (P : PreSubmersivePresentation R S ι σ) [Finite σ]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- To show a pre-submersive presentation with kernel `I = (fᵢ)` is submersive, it suffices to show
 that the images of the `fᵢ` form a basis of `I/I²` and that the restricted
 cotangent complex `I/I² → S ⊗[R] (Ω[R[Xᵢ]⁄R]) = ⊕ᵢ S → ⊕ⱼ S` is bijective. -/

@@ -145,7 +145,7 @@ jobs:
       - name: Check team membership
         if: github.event_name == 'issue_comment'
         id: actorTeams
-        uses: tspascoal/get-user-teams-membership@b2546c5affc730fd8e3d8483ae9ad3621938c2f9 # v4.0.2
+        uses: tspascoal/get-user-teams-membership@239f45b779d25e70c2e669134c6ed90826f008a1 # v4.0.3
         with:
           organization: leanprover-community
           username: ${{ github.event.comment.user.login }}
@@ -170,7 +170,7 @@ jobs:
       # via a sparse checkout so we can run it; we never need the
       # rest of the mathlib4 working tree on this runner.
       - name: Checkout local actions
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1

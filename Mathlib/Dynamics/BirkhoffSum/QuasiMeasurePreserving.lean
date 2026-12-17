@@ -8,22 +8,24 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birkhoff sum and average for quasi-measure-preserving maps
 
 Given a map `f` and measure `μ`, under the assumption of `QuasiMeasurePreserving f μ μ` we prove:
 
-- `birkhoffSum_ae_eq_of_ae_eq`: if observables  `φ` and `ψ` are `μ`-a.e. equal then the
+* `birkhoffSum_ae_eq_of_ae_eq`: if observables  `φ` and `ψ` are `μ`-a.e. equal then the
   corresponding `birkhoffSum f` are `μ`-a.e. equal.
 
-- `birkhoffAverage_ae_eq_of_ae_eq`: if observables `φ` and `ψ` are `μ`-a.e. equal then the
+* `birkhoffAverage_ae_eq_of_ae_eq`: if observables `φ` and `ψ` are `μ`-a.e. equal then the
   corresponding `birkhoffAverage R f` are `μ`-a.e. equal.
-
 -/
 
 public section
 
-namespace MeasureTheory.Measure.QuasiMeasurePreserving
+namespace MeasureTheory.QuasiMeasurePreserving
 
 open Filter
 
@@ -45,4 +47,11 @@ theorem birkhoffAverage_ae_eq_of_ae_eq (R : Type*) [DivisionSemiring R] [Module 
     birkhoffAverage R f φ n =ᵐ[μ] birkhoffAverage R f ψ n :=
   EventuallyEq.const_smul (birkhoffSum_ae_eq_of_ae_eq hf hφ n) (n : R)⁻¹
 
-end MeasureTheory.Measure.QuasiMeasurePreserving
+end MeasureTheory.QuasiMeasurePreserving
+
+@[deprecated (since := "2026-09-23")]
+protected alias MeasureTheory.Measure.QuasiMeasurePreserving.birkhoffSum_ae_eq_of_ae_eq :=
+  MeasureTheory.QuasiMeasurePreserving.birkhoffSum_ae_eq_of_ae_eq
+@[deprecated (since := "2026-09-23")]
+protected alias MeasureTheory.Measure.QuasiMeasurePreserving.birkhoffAverage_ae_eq_of_ae_eq :=
+  MeasureTheory.QuasiMeasurePreserving.birkhoffAverage_ae_eq_of_ae_eq

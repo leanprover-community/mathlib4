@@ -3,10 +3,12 @@ Copyright (c) 2020 Kevin Lacker. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kevin Lacker
 -/
-import Mathlib.Algebra.Ring.Identities
-import Mathlib.Data.Int.NatPrime
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Ring.Identities
+public import Mathlib.Data.Int.NatPrime
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Tactic.Linarith
 
 /-!
 # IMO 1969 Q1
@@ -15,6 +17,7 @@ Prove that there are infinitely many natural numbers $a$ with the following prop
 the number $z = n^4 + a$ is not prime for any natural number $n$.
 -/
 
+@[expose] public section
 
 open Int Nat
 
@@ -31,7 +34,6 @@ if $a = 4*m^4$. This is Sophie Germain's identity, called `pow_four_add_four_mul
 in mathlib.
 -/
 
-
 theorem factorization {m n : ℤ} :
     ((n - m) ^ 2 + m ^ 2) * ((n + m) ^ 2 + m ^ 2) = n ^ 4 + 4 * m ^ 4 :=
   pow_four_add_four_mul_pow_four.symm
@@ -41,7 +43,6 @@ To show that the product is not prime, we need to show each of the factors is at
 which `nlinarith` can solve since they are each expressed as a sum of squares.
 -/
 
-
 theorem left_factor_large {m : ℤ} (n : ℤ) (h : 1 < m) : 1 < (n - m) ^ 2 + m ^ 2 := by nlinarith
 
 theorem right_factor_large {m : ℤ} (n : ℤ) (h : 1 < m) : 1 < (n + m) ^ 2 + m ^ 2 := by nlinarith
@@ -49,7 +50,6 @@ theorem right_factor_large {m : ℤ} (n : ℤ) (h : 1 < m) : 1 < (n + m) ^ 2 + m
 /-!
 The factorization is over the integers, but we need the nonprimality over the natural numbers.
 -/
-
 
 theorem int_large {m : ℤ} (h : 1 < m) : 1 < m.natAbs := by
   exact_mod_cast lt_of_lt_of_le h le_natAbs

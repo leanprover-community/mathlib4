@@ -5,10 +5,11 @@ Authors: Yaël Dillies, Ella Yu
 -/
 module
 
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Data.Finset.Prod
-public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Additive energy
@@ -24,6 +25,7 @@ additive combinatorics.
 ## Notation
 
 The following notations are defined in the `Combinatorics.Additive` scope:
+
 * `E[s, t]` for `Finset.addEnergy s t`.
 * `Eₘ[s, t]` for `Finset.mulEnergy s t`.
 * `E[s]` for `E[s, s]`.
@@ -123,6 +125,7 @@ variable {s t}
     Eₘ[s, t] = #{x ∈ ((s ×ˢ t) ×ˢ s ×ˢ t) | x.1.1 * x.1.2 = x.2.1 * x.2.2} :=
   card_equiv (.prodProdProdComm _ _ _ _) (by simp [and_and_and_comm])
 
+set_option backward.isDefEq.respectTransparency false in
 @[to_additive] lemma mulEnergy_eq_sum_sq' (s t : Finset α) :
     Eₘ[s, t] = ∑ a ∈ s * t, #{xy ∈ s ×ˢ t | xy.1 * xy.2 = a} ^ 2 := by
   simp_rw [mulEnergy_eq_card_filter, sq, ← card_product]

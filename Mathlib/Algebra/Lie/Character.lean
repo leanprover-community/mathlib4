@@ -5,9 +5,10 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.Solvable
-public import Mathlib.LinearAlgebra.Dual.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Characters of Lie algebras
@@ -27,7 +28,6 @@ lie algebra, lie character
 -/
 
 @[expose] public section
-
 
 universe u v w w₁
 
@@ -55,7 +55,7 @@ theorem lieCharacter_apply_of_mem_derived (χ : LieCharacter R L) {x : L}
     LieSubmodule.mem_toSubmodule, LieSubmodule.lieIdeal_oper_eq_linear_span] at h
   induction h using Submodule.span_induction with
   | mem y h =>
-    simp only [Subtype.exists, LieSubmodule.mem_top, exists_const, Set.mem_setOf_eq] at h
+    simp only [Subtype.exists, LieSubmodule.mem_top, exists_const, Set.mem_ofPred_eq] at h
     obtain ⟨z, w, rfl⟩ := h
     exact lieCharacter_apply_lie ..
   | zero => exact map_zero _

@@ -7,7 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Comma
 public import Mathlib.CategoryTheory.Limits.ConeCategory
-public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Limits and colimits in the over and under categories
@@ -21,7 +23,6 @@ Note that the folder `CategoryTheory.Limits.Shapes.Constructions.Over` further s
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -61,7 +62,6 @@ example [HasColimits C] : PreservesColimits (forget X) :=
 example : ReflectsColimits (forget X) :=
   inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
 theorem epi_left_of_epi [HasPushouts C] {f g : Over X} (h : f ⟶ g) [Epi h] : Epi h.left :=
   CostructuredArrow.epi_left_of_epi _
 
@@ -86,10 +86,9 @@ def _root_.CategoryTheory.Limits.colimit.isColimitToOver (F : J ⥤ C) [HasColim
     IsColimit (colimit.toOver F) :=
   Over.isColimitToOver (colimit.isColimit F)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given an arrow `c.pt ⟶ X`, the diagram `J ⥤ C` can be lifted to `Over X ⥤ C`, and
 the cocone `c` also lifts to the diagram on `Over`. -/
-@[simps] def liftCocone {F : J ⥤ C} (c : Cocone F) {X : C} (f : c.pt ⟶ X) :
+@[simps, implicit_reducible] def liftCocone {F : J ⥤ C} (c : Cocone F) {X : C} (f : c.pt ⟶ X) :
     Cocone (Over.lift F (c.ι ≫ (Functor.const J).map f)) where
   pt := Over.mk f
   ι.app j := Over.homMk (c.ι.app j)
@@ -109,10 +108,12 @@ instance hasLimit_of_hasLimit_comp_forget (F : J ⥤ Under X) [i : HasLimit (F �
 
 instance [HasLimitsOfShape J C] : HasLimitsOfShape J (Under X) where
 
+instance [HasFiniteLimits C] : HasFiniteLimits (Under X) where
+  out _ _ _ := inferInstance
+
 instance [HasLimits C] : HasLimits (Under X) :=
   ⟨inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mono_right_of_mono [HasPullbacks C] {f g : Under X} (h : f ⟶ g) [Mono h] : Mono h.right :=
   StructuredArrow.mono_right_of_mono _
 
@@ -147,10 +148,9 @@ def _root_.CategoryTheory.Limits.limit.isLimitToOver (F : J ⥤ C) [HasLimit F] 
     IsLimit (limit.toUnder F) :=
   Under.isLimitToUnder (limit.isLimit F)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given an arrow `X ⟶ c.pt`, the diagram `J ⥤ C` can be lifted to `Under X ⥤ C`, and
 the cone `c` also lifts to the diagram on `Under`. -/
-@[simps] def liftCone {F : J ⥤ C} (c : Cone F) {X : C} (f : X ⟶ c.pt) :
+@[simps, implicit_reducible] def liftCone {F : J ⥤ C} (c : Cone F) {X : C} (f : X ⟶ c.pt) :
     Cone (Under.lift F ((Functor.const J).map f ≫ c.π)) where
   pt := Under.mk f
   π.app j := Under.homMk (c.π.app j)

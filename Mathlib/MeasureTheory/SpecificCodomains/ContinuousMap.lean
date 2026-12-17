@@ -5,9 +5,11 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Topology.ContinuousMap.Compact
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Specific results about `ContinuousMap`-valued integration
@@ -17,7 +19,7 @@ of a `C(Y, E)`-valued function, where `Y` is a compact topological space and `E`
 
 These are all elementary from a mathematical point of view, but they require a bit of care in order
 to be conveniently usable. In particular, to accommodate the need of families `f : X → Y → E` such
-that `f x` is only continuous for *almost every* `x`, we give a variety of results about the
+that `f x` is only continuous for _almost every_ `x`, we give a variety of results about the
 integrability of `fun x ↦ ContinuousMap.mkD (f x) g` whose assumptions only mention `f` (so that
 users don't have to convert between `f` and `fun x ↦ ContinuousMap.mkD (f x) g` by hand).
 
@@ -41,13 +43,12 @@ users don't have to convert between `f` and `fun x ↦ ContinuousMap.mkD (f x) g
 We claim that using "constructors with default values" such as `ContinuousMap.mkD` is the right way
 to approach integration valued in a functional space `ℱ`. More precisely:
 
-- if you happen to start from a bundled `f : X → ℱ` function, you should be able to use
+* if you happen to start from a bundled `f : X → ℱ` function, you should be able to use
   the general theory without any issues.
-- if instead you start with a family of bare functions `f : X → Y → E`, to integrate it in `ℱ`, you
-  should always consider the family `fun x ↦ ℱ.mkD (f x) 0`, *even if your `f` always lands in `ℱ`*.
-  This allows for a unified setting with the case where `f x` belongs to `ℱ` for *almost every `x`*,
+* if instead you start with a family of bare functions `f : X → Y → E`, to integrate it in `ℱ`, you
+  should always consider the family `fun x ↦ ℱ.mkD (f x) 0`, _even if your `f` always lands in `ℱ`_.
+  This allows for a unified setting with the case where `f x` belongs to `ℱ` for _almost every `x`_,
   and also avoids entering dependent-types hell.
-
 -/
 
 public section
@@ -95,9 +96,9 @@ lemma hasFiniteIntegral_mkD_restrict_of_bound {s : Set Y} [CompactSpace s]
     (bound : X → ℝ)
     (bound_int : HasFiniteIntegral bound μ)
     (bound_ge : ∀ᵐ x ∂μ, ∀ y ∈ s, ‖f x y‖ ≤ bound x) :
-    HasFiniteIntegral (fun x ↦ mkD (s.restrict (f x)) g) μ := by
+    HasFiniteIntegral (fun x ↦ mkD (s.domRestrict (f x)) g) μ := by
   refine hasFiniteIntegral_mkD_of_bound _ _ ?_ bound bound_int ?_
-  · simpa [← continuousOn_iff_continuous_restrict]
+  · simpa [← continuousOn_iff_continuous_domRestrict]
   · simpa
 
 lemma aeStronglyMeasurable_mkD_of_uncurry [CompactSpace Y] [TopologicalSpace X]
@@ -118,7 +119,7 @@ open Set in
 lemma aeStronglyMeasurable_mkD_restrict_of_uncurry {t : Set Y} [CompactSpace t] [TopologicalSpace X]
     [OpensMeasurableSpace X] [SecondCountableTopologyEither X (C(t, E))]
     (f : X → Y → E) (g : C(t, E)) (f_cont : ContinuousOn (Function.uncurry f) (univ ×ˢ t)) :
-    AEStronglyMeasurable (fun x ↦ mkD (t.restrict (f x)) g) μ :=
+    AEStronglyMeasurable (fun x ↦ mkD (t.domRestrict (f x)) g) μ :=
   continuous_mkD_restrict_of_uncurry _ _ f_cont |>.aestronglyMeasurable
 
 open Set in
@@ -127,7 +128,7 @@ lemma aeStronglyMeasurable_restrict_mkD_restrict_of_uncurry {s : Set X} {t : Set
     [SecondCountableTopologyEither X (C(t, E))]
     (hs : MeasurableSet s) (f : X → Y → E) (g : C(t, E))
     (f_cont : ContinuousOn (Function.uncurry f) (s ×ˢ t)) :
-    AEStronglyMeasurable (fun x ↦ mkD (t.restrict (f x)) g) (μ.restrict s) :=
+    AEStronglyMeasurable (fun x ↦ mkD (t.domRestrict (f x)) g) (μ.restrict s) :=
   continuousOn_mkD_restrict_of_uncurry _ _ f_cont |>.aestronglyMeasurable hs
 
 end ContinuousMap

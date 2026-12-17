@@ -5,17 +5,18 @@ Authors: Antoine Chambert-Loir, Bolton Bailey
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.Variables
-public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
-public import Mathlib.Algebra.MvPolynomial.Division
+
+import Mathlib.Algebra.MvPolynomial.Division
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Multivariate polynomials over integral domains
 
 This file proves results about multivariate polynomials
 that hold when the coefficient (semi)ring has no zero divisors.
-
 -/
 
 public section
@@ -26,7 +27,7 @@ variable {R : Type*}
 
 namespace MvPolynomial
 
-variable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}
+variable {σ : Type*} {a a' : R} {n m : σ} {s : σ →₀ ℕ}
 
 section CommSemiring
 
@@ -50,7 +51,7 @@ lemma degreeOf_prod_eq {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial σ 
     (h : ∀ i ∈ s, f i ≠ 0) :
     degreeOf n (∏ i ∈ s, f i) = ∑ i ∈ s, degreeOf n (f i) := by
   rcases subsingleton_or_nontrivial (MvPolynomial σ R) with nontrivial | nontrivial
-  · simp [Subsingleton.eq_zero]
+  · simp [Subsingleton.eq_zero (α := MvPolynomial σ R)]
   · classical
     induction s using Finset.induction_on with
     | empty => simp
@@ -94,7 +95,7 @@ theorem dvd_C_iff_exists {f : MvPolynomial σ R} {a : R} (ha : a ≠ 0) :
     f ∣ C a ↔ ∃ b, b ∣ a ∧ f = C b := by
   constructor
   · intro hf
-    use coeff 0 f
+    use f.coeff 0
     suffices f.totalDegree = 0 by
       rw [totalDegree_eq_zero_iff_eq_C] at this
       refine ⟨?_, this⟩
@@ -126,7 +127,7 @@ theorem degreeOf_C_mul (j : σ) (c : R) (hc : c ∈ R⁰) : degreeOf j (C c * p)
     contrapose hp'
     ext m
     apply hc.1
-    simpa using congr_arg (coeff m) hp'
+    simpa using congr($(hp').coeff m)
 
 end nonZeroDivisors
 
@@ -134,7 +135,7 @@ end CommSemiring
 
 section CommRing
 
-variable [CommRing R] [NoZeroDivisors R] {p q r : MvPolynomial σ R}
+variable [CommRing R] [NoZeroDivisors R] {p r : MvPolynomial σ R}
 
 theorem dvd_monomial_iff_exists {n : σ →₀ ℕ} {a : R} (ha : a ≠ 0) :
     p ∣ monomial n a ↔ ∃ m b, m ≤ n ∧ b ∣ a ∧ p = monomial m b := by
@@ -175,7 +176,7 @@ theorem dvd_smul_X_iff_exists {i : σ} {r : R} (hr : r ≠ 0) :
     by_cases hm : m i = 0
     · left
       ext j
-      simp only [Finsupp.coe_zero, Pi.zero_apply, ← Nat.le_zero]
+      simp only [zero_apply, ← Nat.le_zero]
       by_cases hj : j = i
       · rw [← hm, hj]
       · exact (hmn j).trans (Finsupp.single_eq_of_ne hj).le

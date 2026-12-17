@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Norm.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Norms on free modules over principal ideal domains
 -/
@@ -21,8 +24,6 @@ variable {R S ι : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Co
   [IsDomain S] [Algebra R S]
 
 section CommRing
-
-variable (F : Type*)
 
 /-- For a nonzero element `f` in an algebra `S` over a principal ideal domain `R` that is finite and
 free as an `R`-module, the norm of `f` relative to `R` is associated to the product of the Smith
@@ -41,8 +42,8 @@ theorem associated_norm_prod_smith [Fintype ι] (b : Basis ι R S) {f : S} (hf :
   simp_rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.comp_apply, ← LinearMap.ext_iff]
   refine b'.ext fun i => ?_
   simp_rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Matrix.toLin_apply, Basis.repr_self,
-    Finsupp.single_eq_pi_single, Matrix.diagonal_mulVec_single, Pi.single_apply, ite_smul,
-    zero_smul, Finset.sum_ite_eq', mul_one, if_pos (Finset.mem_univ _), b'.equiv_apply]
+    Finsupp.coe_single, Matrix.diagonal_mulVec_single, Pi.single_apply, ite_smul,
+    zero_smul, Finset.sum_ite_eq', mul_one, ite_eq_left (Finset.mem_univ _), b'.equiv_apply]
   change _ = f * _
   rw [mul_comm, ← smul_eq_mul, LinearEquiv.restrictScalars_apply, LinearEquiv.coord_apply_smul]
   grind [Ideal.selfBasis_def]
@@ -57,12 +58,12 @@ instance (b : Basis ι F[X] S) {I : Ideal S} (hI : I ≠ ⊥) (i : ι) :
     FiniteDimensional F (F[X] ⧸ span ({I.smithCoeffs b hI i} : Set F[X])) :=
   PowerBasis.finite <| AdjoinRoot.powerBasis <| I.smithCoeffs_ne_zero b hI i
 
-/-- For a nonzero element `f` in a `F[X]`-module `S`, the dimension of $S/\langle f \rangle$ as an
+/-- For a nonzero element `f` in a `F[X]`-module `S`, the dimension of $`S/\langle f \rangle` as an
 `F`-vector space is the degree of the norm of `f` relative to `F[X]`. -/
 theorem finrank_quotient_span_eq_natDegree_norm [Algebra F S] [IsScalarTower F F[X] S]
     (b : Basis ι F[X] S) {f : S} (hf : f ≠ 0) :
     Module.finrank F (S ⧸ span ({f} : Set S)) = (Algebra.norm F[X] f).natDegree := by
-  haveI := Fintype.ofFinite ι
+  have := Fintype.ofFinite ι
   have h := span_singleton_eq_bot.not.2 hf
   rw [natDegree_eq_of_degree_eq
       (degree_eq_degree_of_associated <| associated_norm_prod_smith b hf)]

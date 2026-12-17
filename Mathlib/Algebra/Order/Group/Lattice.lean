@@ -14,6 +14,7 @@ Lattice ordered groups were introduced by [Birkhoff][birkhoff1942]. They form th
 underpinnings of vector lattices, Banach lattices, AL-space, AM-space etc.
 
 A lattice ordered group is a type `α` satisfying:
+
 * `Lattice α`
 * `CommGroup α`
 * `MulLeftMono α`
@@ -38,8 +39,6 @@ lattice, order, group
 -/
 
 @[expose] public section
-
-open Function
 
 variable {α : Type*}
 
@@ -119,7 +118,7 @@ lemma inf_mul_sup [MulLeftMono α] (a b : α) : (a ⊓ b) * (a ⊔ b) = a * b :=
 
 /-- Every lattice ordered commutative group is a distributive lattice. -/
 -- Non-comm case needs cancellation law https://ncatlab.org/nlab/show/distributive+lattice
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
   /-- Every lattice ordered commutative additive group is a distributive lattice -/]
 def CommGroup.toDistribLattice (α : Type*) [Lattice α] [CommGroup α]
     [MulLeftMono α] : DistribLattice α where

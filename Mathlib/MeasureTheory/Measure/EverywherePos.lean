@@ -6,14 +6,17 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Group.Measure
-public import Mathlib.Tactic.Group
-public import Mathlib.Topology.UrysohnsLemma
+
+import Mathlib.Topology.UrysohnsLemma
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Everywhere positive sets in measure spaces
 
-A set `s` in a topological space with a measure `μ` is *everywhere positive* (also called
-*self-supporting*) if any neighborhood `n` of any point of `s` satisfies `μ (s ∩ n) > 0`.
+A set `s` in a topological space with a measure `μ` is _everywhere positive_ (also called
+_self-supporting_) if any neighborhood `n` of any point of `s` satisfies `μ (s ∩ n) > 0`.
 
 ## Main definitions and results
 
@@ -47,7 +50,7 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
 
-/-- A set `s` is *everywhere positive* (also called *self-supporting*) with respect to a
+/-- A set `s` is _everywhere positive_ (also called _self-supporting_) with respect to a
 measure `μ` if it has positive measure around each of its points, i.e., if all neighborhoods `n`
 of points of `s` satisfy `μ (s ∩ n) > 0`. -/
 def IsEverywherePos (μ : Measure α) (s : Set α) : Prop :=
@@ -147,8 +150,8 @@ lemma isEverywherePos_everywherePosSubset
   have A : 0 < μ (u ∩ s) := by
     have : u ∩ s ∈ 𝓝[s] x := by rw [inter_comm]; exact inter_mem_nhdsWithin s u_mem
     exact hx.2 _ this
-  have B : (u ∩ μ.everywherePosSubset s : Set α) =ᵐ[μ] (u ∩ s : Set α) :=
-    ae_eq_set_inter (ae_eq_refl _) (everywherePosSubset_ae_eq hs)
+  have B : u ∩ μ.everywherePosSubset s =ᵐ[μ] u ∩ s :=
+    .inter .rfl (everywherePosSubset_ae_eq hs)
   rw [← B.measure_eq] at A
   exact A.trans_le (measure_mono hu)
 
@@ -165,8 +168,8 @@ lemma isEverywherePos_everywherePosSubset_of_measure_ne_top
   have A : 0 < μ (u ∩ s) := by
     have : u ∩ s ∈ 𝓝[s] x := by rw [inter_comm]; exact inter_mem_nhdsWithin s u_mem
     exact hx.2 _ this
-  have B : (u ∩ μ.everywherePosSubset s : Set α) =ᵐ[μ] (u ∩ s : Set α) :=
-    ae_eq_set_inter (ae_eq_refl _) (everywherePosSubset_ae_eq_of_measure_ne_top hs h's)
+  have B : u ∩ μ.everywherePosSubset s =ᵐ[μ] u ∩ s :=
+    .inter .rfl (everywherePosSubset_ae_eq_of_measure_ne_top hs h's)
   rw [← B.measure_eq] at A
   exact A.trans_le (measure_mono hu)
 
@@ -216,7 +219,11 @@ open scoped Pointwise
 topological group, then it is a Gδ set. This is nontrivial, as there is no second-countability or
 metrizability assumption in the statement, so a general compact closed set has no reason to be
 a countable intersection of open sets. -/
-@[to_additive]
+@[to_additive
+/-- If a compact closed set is everywhere positive with respect to a left-invariant measure on a
+topological additive group, then it is a Gδ set. This is nontrivial, as there is no
+second-countability or metrizability assumption in the statement, so a general compact closed set
+has no reason to be a countable intersection of open sets. -/]
 lemma IsEverywherePos.IsGdelta_of_isMulLeftInvariant
     {k : Set G} (h : μ.IsEverywherePos k) (hk : IsCompact k) (h'k : IsClosed k) :
     IsGδ k := by
@@ -275,7 +282,10 @@ lemma IsEverywherePos.IsGdelta_of_isMulLeftInvariant
 
 /-- **Halmos' theorem: Haar measure is completion regular.** More precisely, any finite measure
 set can be approximated from inside by a level set of a continuous function with compact support. -/
-@[to_additive innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_addGroup]
+@[to_additive innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_addGroup
+/-- **Halmos' theorem: Haar measure is completion regular.** More precisely, any finite measure
+set can be approximated from inside by a level set of a continuous function with compact
+support. -/]
 theorem innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group :
     InnerRegularWRT μ (fun s ↦ ∃ (f : G → ℝ), Continuous f ∧ HasCompactSupport f ∧ s = f ⁻¹' {1})
     (fun s ↦ MeasurableSet s ∧ μ s ≠ ∞) := by
@@ -298,7 +308,7 @@ theorem innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group :
       exists_continuous_one_zero_of_isCompact_of_isGδ L_comp L_Gδ isClosed_empty
         (disjoint_empty L)
     exact ⟨f, f_cont, f_comp, Lf⟩
-  · convert! hr using 1
+  · convert hr using 1
     apply measure_congr
     exact everywherePosSubset_ae_eq_of_measure_ne_top K_closed.measurableSet
       K_comp.measure_lt_top.ne

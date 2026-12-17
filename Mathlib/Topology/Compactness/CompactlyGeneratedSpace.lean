@@ -6,7 +6,11 @@ Authors: Dagur Asgeirsson, Etienne Marion
 module
 
 public import Mathlib.Topology.Category.CompHaus.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
+
+import Mathlib.Topology.Compactification.OnePoint.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Compactly generated topological spaces
@@ -35,8 +39,8 @@ as well as a Hausdorff `WeaklyLocallyCompactSpace`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Compactly_generated_space>
-* <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>
+* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
+* {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`
 
 ## Tags
 
@@ -47,7 +51,9 @@ compactly generated space
 
 universe u v w x
 
-open TopologicalSpace Filter Topology Set
+open TopologicalSpace Filter Set
+
+open scoped Topology
 
 section UCompactlyGeneratedSpace
 
@@ -61,7 +67,7 @@ topology, continuous.
 Note: this definition should be used with an explicit universe parameter `u` for the size of the
 compact Hausdorff spaces mapping to `X`.
 -/
-@[implicit_reducible]
+@[instance_reducible]
 def TopologicalSpace.compactlyGenerated (X : Type w) [TopologicalSpace X] : TopologicalSpace X :=
   let f : (Σ (i : (S : CompHaus.{u}) × C(S, X)), i.fst) → X := fun ⟨⟨_, i⟩, s⟩ ↦ i s
   coinduced f inferInstance
@@ -95,7 +101,7 @@ lemma eq_compactlyGenerated [t : TopologicalSpace X] [UCompactlyGeneratedSpace.{
   · exact UCompactlyGeneratedSpace.le_compactlyGenerated
   · simp only [compactlyGenerated, ← continuous_iff_coinduced_le, continuous_sigma_iff,
       Sigma.forall]
-    exact fun S f ↦ f.2
+    exact fun S f ↦ map_continuous f
 
 instance (X : Type v) [t : TopologicalSpace X] [DiscreteTopology X] :
     UCompactlyGeneratedSpace.{u} X where
@@ -188,10 +194,10 @@ instance [UCompactlyGeneratedSpace.{u} X] [UCompactlyGeneratedSpace.{v} Y] :
     refine UCompactlyGeneratedSpace.isClosed fun S ⟨f, hf⟩ ↦ ?_
   · let g : ULift.{v} S → X ⊕ Y := Sum.inl ∘ f ∘ ULift.down
     have hg : Continuous g := continuous_inl.comp <| hf.comp continuous_uliftDown
-    exact (h (CompHaus.of (ULift.{v} S)) ⟨g, hg⟩).preimage continuous_uliftUp
+    exact (h ↧(ULift.{v} S) ⟨g, hg⟩).preimage continuous_uliftUp
   · let g : ULift.{u} S → X ⊕ Y := Sum.inr ∘ f ∘ ULift.down
     have hg : Continuous g := continuous_inr.comp <| hf.comp continuous_uliftDown
-    exact (h (CompHaus.of (ULift.{u} S)) ⟨g, hg⟩).preimage continuous_uliftUp
+    exact (h ↧(ULift.{u} S) ⟨g, hg⟩).preimage continuous_uliftUp
 
 /-- The sigma type associated to a family of compactly generated spaces is compactly generated. -/
 instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
@@ -203,7 +209,7 @@ instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
 open OnePoint in
 /-- A sequential space is compactly generated.
 
-The proof is taken from <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>,
+The proof is taken from {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`,
 Proposition 1.6. -/
 instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X := by
   refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦
@@ -216,7 +222,7 @@ instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X 
   apply IsClosed.mem_of_tendsto _ ((continuous_uliftUp.tendsto ∞).comp this)
   · simp only [Function.comp_apply, mem_preimage, eventually_atTop]
     exact ⟨0, fun b _ ↦ hu b⟩
-  · exact h (CompHaus.of (ULift.{u} (OnePoint ℕ))) ⟨g, by fun_prop⟩
+  · exact h ↧(ULift.{u} (OnePoint ℕ)) ⟨g, by fun_prop⟩
 
 end UCompactlyGeneratedSpace
 
@@ -253,7 +259,7 @@ lemma compactlyGeneratedSpace_of_continuous_maps
         (∀ g : K → X, Continuous g → Continuous (f ∘ g))) → Continuous f) :
     CompactlyGeneratedSpace X :=
   uCompactlyGeneratedSpace_of_continuous_maps fun f h' ↦ h f fun K _ _ _ g hg ↦
-    h' (CompHaus.of K) ⟨g, hg⟩
+    h' ↧K ⟨g, hg⟩
 
 /-- A topological space `X` is compactly generated if a set `s` is closed when `f ⁻¹' s` is
 closed for every continuous map `f : K → X`, where `K` is compact Hausdorff. -/
@@ -261,7 +267,7 @@ theorem compactlyGeneratedSpace_of_isClosed
     (h : ∀ (s : Set X), (∀ (K : Type u) [TopologicalSpace K], [CompactSpace K] → [T2Space K] →
       ∀ (f : K → X), Continuous f → IsClosed (f ⁻¹' s)) → IsClosed s) :
     CompactlyGeneratedSpace X :=
-  uCompactlyGeneratedSpace_of_isClosed fun s h' ↦ h s fun K _ _ _ f hf ↦ h' (CompHaus.of K) ⟨f, hf⟩
+  uCompactlyGeneratedSpace_of_isClosed fun s h' ↦ h s fun K _ _ _ f hf ↦ h' ↧K ⟨f, hf⟩
 
 /-- In a compactly generated space `X`, a set `s` is closed when `f ⁻¹' s` is
 closed for every continuous map `f : K → X`, where `K` is compact Hausdorff. -/
@@ -284,7 +290,7 @@ theorem compactlyGeneratedSpace_of_isOpen
     (h : ∀ (s : Set X), (∀ (K : Type u) [TopologicalSpace K], [CompactSpace K] → [T2Space K] →
       ∀ (f : K → X), Continuous f → IsOpen (f ⁻¹' s)) → IsOpen s) :
     CompactlyGeneratedSpace X :=
-  uCompactlyGeneratedSpace_of_isOpen fun s h' ↦ h s fun K _ _ _ f hf ↦ h' (CompHaus.of K) ⟨f, hf⟩
+  uCompactlyGeneratedSpace_of_isOpen fun s h' ↦ h s fun K _ _ _ f hf ↦ h' ↧K ⟨f, hf⟩
 
 /-- In a compactly generated space `X`, a set `s` is open when `f ⁻¹' s` is
 open for every continuous map `f : K → X`, where `K` is compact Hausdorff. -/
@@ -333,9 +339,9 @@ theorem compactlyGeneratedSpace_of_isClosed_of_t2
     CompactlyGeneratedSpace X := by
   refine compactlyGeneratedSpace_of_isClosed fun s hs ↦ h s fun K hK ↦ ?_
   rw [Set.inter_comm, ← Subtype.image_preimage_coe]
-  apply hK.isClosed.isClosedMap_subtype_val
+  apply hK.isClosed.isClosedMap_subtypeVal
   have : CompactSpace ↑K := isCompact_iff_compactSpace.1 hK
-  exact hs _ Subtype.val continuous_subtype_val
+  exact hs _ Subtype.val continuous_subtypeVal
 
 open scoped Set.Notation in
 /-- Let `s ⊆ X`. Suppose that `X` is Hausdorff, and that to prove that `s` is open,
@@ -346,7 +352,7 @@ theorem compactlyGeneratedSpace_of_isOpen_of_t2
     CompactlyGeneratedSpace X := by
   refine compactlyGeneratedSpace_of_isOpen fun s hs ↦ h s fun K hK ↦ ?_
   have : CompactSpace ↑K := isCompact_iff_compactSpace.1 hK
-  exact hs _ Subtype.val continuous_subtype_val
+  exact hs _ Subtype.val continuous_subtypeVal
 
 /-- A Hausdorff and weakly locally compact space is compactly generated. -/
 instance (priority := 100) [WeaklyLocallyCompactSpace X] :

@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
-public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Translation operator
@@ -75,9 +77,6 @@ lemma translate_neg_right [Neg α] (a : G) (f : G → α) : τ a (-f) = -τ a f 
 section AddCommMonoid
 variable [AddCommMonoid M]
 
-lemma translate_sum_right (a : G) (f : ι → G → M) (s : Finset ι) :
-    τ a (∑ i ∈ s, f i) = ∑ i ∈ s, τ a (f i) := by ext; simp
-
 lemma sum_translate [Fintype G] (a : G) (f : G → M) : ∑ b, τ a f b = ∑ b, f b :=
   Fintype.sum_equiv (Equiv.subRight _) _ _ fun _ ↦ rfl
 
@@ -93,5 +92,6 @@ end AddCommGroup
 
 variable [CommMonoid M]
 
+@[to_additive]
 lemma translate_prod_right (a : G) (f : ι → G → M) (s : Finset ι) :
     τ a (∏ i ∈ s, f i) = ∏ i ∈ s, τ a (f i) := by ext; simp

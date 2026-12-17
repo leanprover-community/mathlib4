@@ -9,6 +9,9 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Geometrically connected schemes
 
@@ -19,11 +22,10 @@ of a geometrically connected scheme over a field.
 
 ## Main results
 
-- `AlgebraicGeometry.GeometricallyConnected`: A morphism `f : X ⟶ Y` is geometrically connected if
+* `AlgebraicGeometry.GeometricallyConnected`: A morphism `f : X ⟶ Y` is geometrically connected if
   for all `Spec K ⟶ Y` with `K` a field, `X ×[Y] Spec K` is connected.
-- `GeometricallyConnected.iff_geometricallyConnected_fiber`: A scheme is geometrically connected
+* `GeometricallyConnected.iff_geometricallyConnected_fiber`: A scheme is geometrically connected
   over `S` iff the fibers of all `s : S` are geometrically connected.
-
 -/
 
 @[expose] public section
@@ -47,15 +49,18 @@ lemma GeometricallyConnected.eq_geometrically :
 instance : IsStableUnderBaseChange @GeometricallyConnected :=
   GeometricallyConnected.eq_geometrically ▸ inferInstance
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyConnected g] : GeometricallyConnected (pullback.fst f g) :=
   MorphismProperty.pullback_fst f g inferInstance
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyConnected f] : GeometricallyConnected (pullback.snd f g) :=
   MorphismProperty.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyConnected f] : GeometricallyConnected (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance (s : S) [GeometricallyConnected f] :
     GeometricallyConnected (f.fiberToSpecResidueField s) :=
   MorphismProperty.pullback_snd _ _ inferInstance

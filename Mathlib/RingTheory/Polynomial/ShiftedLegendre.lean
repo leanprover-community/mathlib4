@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # shifted Legendre Polynomials
 
@@ -19,9 +22,9 @@ polynomial in `ℤ[X]`. We prove some basic properties of the Legendre polynomia
 * `shiftedLegendre_eval_symm`: The values of the shifted Legendre polynomial at `x` and `1 - x`
   differ by a factor `(-1)ⁿ`.
 
-## Reference
+## References
 
-* <https://en.wikipedia.org/wiki/Legendre_polynomials>
+* {url}`https://en.wikipedia.org/wiki/Legendre_polynomials`
 
 ## Tags
 
@@ -40,7 +43,6 @@ These polynomials appear in combinatorics and the theory of orthogonal polynomia
 noncomputable def shiftedLegendre (n : ℕ) : ℤ[X] :=
   ∑ k ∈ Finset.range (n + 1), C ((-1 : ℤ) ^ k * n.choose k * (n + k).choose n) * X ^ k
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The shifted Legendre polynomial multiplied by a factorial equals the higher-order derivative of
 the combinatorial function `X ^ n * (1 - X) ^ n`. This is the analogue of Rodrigues' formula for
 the shifted Legendre polynomials. -/

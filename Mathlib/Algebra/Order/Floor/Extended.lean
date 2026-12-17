@@ -5,11 +5,14 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Basic.NNReal.Basic
+public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Data.NNReal.Basic
-public import Mathlib.Data.Real.ENatENNReal
 
-import Mathlib.Data.ENNReal.Operations
+import Mathlib.Basic.ENNReal.Operations
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Extended floor and ceil
@@ -26,7 +29,7 @@ This file defines the extended floor and ceil functions `ENat.floor, ENat.ceil :
 * `⌊r⌋ₑ` is `ENat.floor r`.
 * `⌈r⌉ₑ` is `ENat.ceil r`.
 
-The index `ₑ` is used in analogy to the notation for `enorm`.
+The index `ₑ` is used in analogy to the notation for `eNorm`.
 
 ## TODO
 
@@ -256,11 +259,11 @@ alias ⟨_, natCeil_pos⟩ := ENat.ceil_pos
 
 /-- Extension for the `positivity` tactic: `ENat.ceil` is positive if its input is. -/
 @[positivity ⌈_⌉ₑ]
-meta def evalENatCeil : PositivityExt where eval {u α} _zα _pα e := do
+meta def evalENatCeil : PositivityExt where eval {u α} _zα pα? e :=
+  match pα? with | none => pure .none | some _ => do
   match u, α, e with
   | 0, ~q(ℕ∞), ~q(ENat.ceil $r) =>
-    assertInstancesCommute
-    match ← core q(inferInstance) q(inferInstance) r with
+    match ← core q(inferInstance) (some q(inferInstance)) r with
     | .positive pr =>
       assertInstancesCommute
       pure (.positive q(natCeil_pos $pr))

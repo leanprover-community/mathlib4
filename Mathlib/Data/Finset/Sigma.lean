@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.CompleteLattice.Finset
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite sets in a sigma type
 
@@ -28,8 +31,9 @@ worth it, we must first refactor the functor library so that the `alternative` i
 is computable and universe-polymorphic.
 -/
 
-@[expose] public section
+open scoped Finset
 
+@[expose] public section
 
 open Function Multiset
 
@@ -59,9 +63,6 @@ theorem coe_sigma (s : Finset ι) (t : ∀ i, Finset (α i)) :
 @[simp]
 theorem sigma_nonempty : (s.sigma t).Nonempty ↔ ∃ i ∈ s, (t i).Nonempty := by simp [Finset.Nonempty]
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
-alias ⟨_, Aesop.sigma_nonempty_of_exists_nonempty⟩ := sigma_nonempty
-
 @[simp]
 theorem sigma_eq_empty : s.sigma t = ∅ ↔ ∀ i ∈ s, t i = ∅ := by
   contrapose!; exact sigma_nonempty
@@ -78,7 +79,7 @@ theorem pairwiseDisjoint_map_sigmaMk :
   rw [Function.onFun, disjoint_left]
   simp_rw [mem_map, Function.Embedding.sigmaMk_apply]
   rintro _ ⟨y, _, rfl⟩ ⟨z, _, hz'⟩
-  exact hij (congr_arg Sigma.fst hz'.symm)
+  exact hij congr($(hz'.symm).fst)
 
 @[simp]
 theorem disjiUnion_map_sigma_mk :
@@ -112,7 +113,7 @@ theorem sup_sigma [SemilatticeSup β] [OrderBot β] :
 
 theorem inf_sigma [SemilatticeInf β] [OrderTop β] :
     (s.sigma t).inf f = s.inf fun i => (t i).inf fun b => f ⟨i, b⟩ :=
-  @sup_sigma _ _ βᵒᵈ _ _ _ _ _
+  @sup_sigma _ _ βᵒᵈ ..
 
 theorem _root_.biSup_finsetSigma [CompleteLattice β] (s : Finset ι) (t : ∀ i, Finset (α i))
     (f : Sigma α → β) : ⨆ ij ∈ s.sigma t, f ij = ⨆ (i ∈ s) (j ∈ t i), f ⟨i, j⟩ := by
@@ -169,16 +170,16 @@ theorem mem_sigmaLift (f : ∀ ⦃i⦄, α i → β i → Finset (γ i)) (a : Si
       rintro x hx rfl
       exact ⟨rfl, rfl, hx⟩
     · rintro ⟨⟨⟩, ⟨⟩, hx⟩
-      rw [sigmaLift, dif_pos rfl, mem_map]
+      rw [sigmaLift, dite_eq_left rfl, mem_map]
       exact ⟨_, hx, by simp⟩
-  · rw [sigmaLift, dif_neg h]
+  · rw [sigmaLift, dite_eq_right h]
     refine iff_of_false (notMem_empty _) ?_
     rintro ⟨⟨⟩, ⟨⟩, _⟩
     exact h rfl
 
 theorem mk_mem_sigmaLift (f : ∀ ⦃i⦄, α i → β i → Finset (γ i)) (i : ι) (a : α i) (b : β i)
     (x : γ i) : (⟨i, x⟩ : Sigma γ) ∈ sigmaLift f ⟨i, a⟩ ⟨i, b⟩ ↔ x ∈ f a b := by
-  rw [sigmaLift, dif_pos rfl, mem_map]
+  rw [sigmaLift, dite_eq_left rfl, mem_map]
   refine ⟨?_, fun hx => ⟨_, hx, rfl⟩⟩
   rintro ⟨x, hx, _, rfl⟩
   exact hx
@@ -197,7 +198,7 @@ variable {f g : ∀ ⦃i⦄, α i → β i → Finset (γ i)} {a : Σ i, α i} {
 
 theorem sigmaLift_nonempty :
     (sigmaLift f a b).Nonempty ↔ ∃ h : a.1 = b.1, (f (h ▸ a.2) b.2).Nonempty := by
-  simp_rw [nonempty_iff_ne_empty, sigmaLift]
+  simp_rw [sigmaLift]
   split_ifs with h <;> simp [h]
 
 theorem sigmaLift_eq_empty : sigmaLift f a b = ∅ ↔ ∀ h : a.1 = b.1, f (h ▸ a.2) b.2 = ∅ := by
@@ -217,7 +218,7 @@ theorem sigmaLift_mono
 variable (f a b)
 
 theorem card_sigmaLift :
-    (sigmaLift f a b).card = dite (a.1 = b.1) (fun h => (f (h ▸ a.2) b.2).card) fun _ => 0 := by
+    #(sigmaLift f a b) = dite (a.1 = b.1) (fun h => #(f (h ▸ a.2) b.2)) fun _ => 0 := by
   simp_rw [sigmaLift]
   split_ifs with h <;> simp
 

@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Data.Nat.Multiplicity
-public import Mathlib.Data.Nat.Choose.Sum
+
+import Mathlib.Data.Nat.Choose.Sum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Characteristic of semirings
@@ -19,7 +23,7 @@ assert_not_exists Algebra LinearMap orderOf
 
 open Finset
 
-variable {R S : Type*}
+variable {R : Type*}
 
 namespace Commute
 
@@ -275,7 +279,6 @@ lemma Nat.Prime.dvd_add_pow_sub_pow_of_dvd (hpri : p.Prime) {r : R} (h₁ : r �
 
 end CommRing
 
-
 namespace CharP
 
 section
@@ -285,7 +288,7 @@ variable (R) [NonAssocRing R]
 /-- The characteristic of a finite ring cannot be zero. -/
 theorem char_ne_zero_of_finite (p : ℕ) [CharP R p] [Finite R] : p ≠ 0 := by
   rintro rfl
-  haveI : CharZero R := charP_to_charZero R
+  have : CharZero R := charP_to_charZero R
   exact absurd Nat.cast_injective (not_injective_infinite_finite ((↑) : ℕ → R))
 
 theorem ringChar_ne_zero_of_finite [Finite R] : ringChar R ≠ 0 :=

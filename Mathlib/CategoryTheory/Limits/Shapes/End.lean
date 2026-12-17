@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ends and coends
 
@@ -18,8 +21,8 @@ We also introduce `coend F` as multicoequalizers of
 `(F.obj (op j)).obj j` for all `j : J`. In these cases, cocones are named cowedges.
 
 ## References
-* https://ncatlab.org/nlab/show/end
 
+* {url}`https://ncatlab.org/nlab/show/end`
 -/
 
 @[expose] public section
@@ -104,6 +107,9 @@ lemma mk_ι (j : J) : (mk pt π hπ).ι j = π j := rfl
 
 end Constructor
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma condition (c : Wedge F) {i j : J} (f : i ⟶ j) :
     c.ι i ≫ (F.obj (op i)).map f = c.ι j ≫ (F.map f.op).app j :=
@@ -129,7 +135,6 @@ lemma lift_ι (hc : IsLimit c) {X : C} (f : ∀ j, X ⟶ (F.obj (op j)).obj j)
     lift hc f hf ≫ c.ι j = f j := by
   apply IsLimit.fac
 
-
 end IsLimit
 
 end Wedge
@@ -143,6 +148,7 @@ namespace Cowedge
 
 variable {F}
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A variant of `CategoryTheory.Limits.Cocone.ext` specialized to produce
 isomorphisms of cowedges. -/
 @[simps!]
@@ -167,6 +173,9 @@ lemma mk_π (j : J) : (mk pt ι hι).π j = ι j := rfl
 
 end Constructor
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma condition (c : Cowedge F) {i j : J} (f : i ⟶ j) :
     (F.map f.op).app i ≫ c.π i = (F.obj (op j)).map f ≫ c.π j :=
@@ -237,7 +246,7 @@ lemma end_.lift_π (j : J) : lift f hf ≫ π F j = f j := by
 
 variable {F' : Jᵒᵖ ⥤ J ⥤ C} [HasEnd F'] (f : F ⟶ F')
 
-/-- A natural transformation of functors F ⟶ F' induces a map end_ F ⟶ end_ F'. -/
+/-- A natural transformation of functors `F ⟶ F'` induces a map `end_ F ⟶ end_ F'`. -/
 noncomputable def end_.map : end_ F ⟶ end_ F' :=
   end_.lift (fun x ↦ end_.π _ _ ≫ (f.app (op x)).app x) (fun j j' φ ↦ by
     have e := (f.app (op j)).naturality φ

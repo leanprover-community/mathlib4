@@ -5,8 +5,11 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Data.Finsupp.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Operations on `Finsupp`s with an `Option` domain
@@ -30,11 +33,9 @@ We prove a variety of API lemmas, see `Mathlib/Data/Finsupp/Fin.lean` for compar
 ## Implementation notes
 
 This file is a `noncomputable theory` and uses classical logic throughout.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -90,7 +91,7 @@ theorem some_single_some (a : α) (m : M) :
   ext; rw [some_apply]; exact embDomain_apply_self _ _ _
 
 @[simp] lemma embDomain_some_none (f : α →₀ M) : f.embDomain .some .none = 0 :=
-  embDomain_notin_range _ _ _ (by simp)
+  embDomain_of_notMem_range _ _ _ (by simp)
 
 @[simp]
 theorem embDomain_some_some (f : α →₀ M) (x) : f.embDomain .some (.some x) = f x := by
@@ -162,16 +163,14 @@ theorem optionElim_ne_zero_of_left (y : M) (f : α →₀ M) (h : y ≠ 0) : f.o
   contrapose h with c
   have : f.optionElim y none = (0 : Option α →₀ M) none := by
     rw [c]
-  simp only [optionElim_apply_eq_elim, Option.elim_none, coe_zero, Pi.zero_apply] at this
-  exact this
+  simpa
 
 theorem optionElim_ne_zero_of_right (y : M) (f : α →₀ M) (h : f ≠ 0) : f.optionElim y ≠ 0 := by
   contrapose h with c
   ext a
   have : f.optionElim y (Option.some a) = (0 : Option α →₀ M) (Option.some a) := by
     rw [c]
-  simp only [optionElim_apply_eq_elim, Option.elim_some, coe_zero, Pi.zero_apply] at this
-  exact this
+  simpa
 
 theorem optionElim_ne_zero_iff (y : M) (f : α →₀ M) :
     f.optionElim y ≠ 0 ↔ f ≠ 0 ∨ y ≠ 0 := by
@@ -187,7 +186,7 @@ theorem optionElim_ne_zero_iff (y : M) (f : α →₀ M) :
 
 theorem eq_option_embedding_update_none_iff {n : Option α →₀ M} {m : α →₀ M} {i : M} :
     n = (embDomain Embedding.some m).update none i ↔ n none = i ∧ n.some = m :=
-  (optionEquiv.apply_eq_iff_eq_symm_apply (y := (_, _))).symm.trans Prod.ext_iff
+  (optionEquiv.eq_symm_apply (x := (_, _))).trans Prod.ext_iff
 
 end Zero
 
@@ -201,7 +200,7 @@ theorem prod_option_index [AddZeroClass M] [CommMonoid N] (f : Option α →₀ 
     | zero => simp [some_zero, h_zero]
     | add f₁ f₂ h₁ h₂ =>
       rw [Finsupp.prod_add_index, h₁, h₂, some_add, Finsupp.prod_add_index]
-      · simp only [h_add, Pi.add_apply, Finsupp.coe_add]
+      · simp only [add_apply, h_add]
         rw [mul_mul_mul_comm]
       all_goals simp [h_zero, h_add]
     | single a m => cases a <;> simp [h_zero]

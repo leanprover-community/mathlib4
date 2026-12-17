@@ -5,15 +5,18 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.FieldTheory.Finiteness
 public import Mathlib.LinearAlgebra.AffineSpace.Basis
-public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.Dimension
 public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
-import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.FieldTheory.Finiteness
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.RingTheory.Finiteness.Prod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finite-dimensional subspaces of affine spaces.
@@ -25,11 +28,9 @@ subspaces of affine spaces.
 
 * `Collinear` defines collinear sets of points as those that span a
   subspace of dimension at most 1.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -43,74 +44,155 @@ variable {ι : Type*}
 
 open AffineSubspace Module
 
-variable [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
+section Ring
+
+variable [Ring k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 
 /-- The `vectorSpan` of a finite set is finite-dimensional. -/
-theorem finiteDimensional_vectorSpan_of_finite {s : Set P} (h : Set.Finite s) :
-    FiniteDimensional k (vectorSpan k s) :=
+theorem finite_vectorSpan_of_finite {s : Set P} (h : Set.Finite s) :
+    Module.Finite k (vectorSpan k s) :=
   .span_of_finite k <| h.vsub h
 
-/-- The vector span of a singleton is finite-dimensional. -/
-instance finiteDimensional_vectorSpan_singleton (p : P) :
-    FiniteDimensional k (vectorSpan k {p}) :=
-  finiteDimensional_vectorSpan_of_finite _ (Set.finite_singleton p)
+@[deprecated (since := "2026-11-26")]
+alias finiteDimensional_vectorSpan_of_finite := finite_vectorSpan_of_finite
 
-/-- The `vectorSpan` of a family indexed by a `Fintype` is
-finite-dimensional. -/
-instance finiteDimensional_vectorSpan_range [Finite ι] (p : ι → P) :
-    FiniteDimensional k (vectorSpan k (Set.range p)) :=
-  finiteDimensional_vectorSpan_of_finite k (Set.finite_range _)
+/-- The vector span of a singleton is finite-dimensional. -/
+instance (p : P) : Module.Finite k (vectorSpan k {p}) :=
+  finite_vectorSpan_of_finite _ (Set.finite_singleton p)
+
+/-- The `vectorSpan` of a family indexed by a `Fintype` is finite-dimensional. -/
+instance [Finite ι] (p : ι → P) : Module.Finite k (vectorSpan k (Set.range p)) :=
+  finite_vectorSpan_of_finite k (Set.finite_range _)
 
 /-- The `vectorSpan` of a subset of a family indexed by a `Fintype`
 is finite-dimensional. -/
-instance finiteDimensional_vectorSpan_image_of_finite [Finite ι] (p : ι → P) (s : Set ι) :
-    FiniteDimensional k (vectorSpan k (p '' s)) :=
-  finiteDimensional_vectorSpan_of_finite k (Set.toFinite _)
+instance [Finite ι] (p : ι → P) (s : Set ι) : Module.Finite k (vectorSpan k (p '' s)) :=
+  finite_vectorSpan_of_finite k (Set.toFinite _)
 
-/-- The direction of the affine span of a finite set is
-finite-dimensional. -/
-theorem finiteDimensional_direction_affineSpan_of_finite {s : Set P} (h : Set.Finite s) :
-    FiniteDimensional k (affineSpan k s).direction :=
-  (direction_affineSpan k s).symm ▸ finiteDimensional_vectorSpan_of_finite k h
+/-- The direction of the affine span of a finite set is finite-dimensional. -/
+theorem finite_direction_affineSpan_of_finite {s : Set P} (h : Set.Finite s) :
+    Module.Finite k (affineSpan k s).direction :=
+  (direction_affineSpan k s).symm ▸ finite_vectorSpan_of_finite k h
+
+@[deprecated (since := "2026-11-26")]
+alias finiteDimensional_direction_affineSpan_of_finite := finite_direction_affineSpan_of_finite
 
 /-- The direction of the affine span of a singleton is finite-dimensional. -/
-instance finiteDimensional_direction_affineSpan_singleton (p : P) :
-    FiniteDimensional k (affineSpan k {p}).direction := by
+instance (p : P) : Module.Finite k (affineSpan k {p}).direction := by
   rw [direction_affineSpan]
   infer_instance
 
-/-- The direction of the affine span of a family indexed by a
-`Fintype` is finite-dimensional. -/
-instance finiteDimensional_direction_affineSpan_range [Finite ι] (p : ι → P) :
-    FiniteDimensional k (affineSpan k (Set.range p)).direction :=
-  finiteDimensional_direction_affineSpan_of_finite k (Set.finite_range _)
+/-- The direction of a singleton is finite-dimensional. -/
+instance (p : P) : Module.Finite k ({p} : AffineSubspace k P).direction := by
+  rw [← affineSpan_singleton]
+  infer_instance
+
+/-- The direction of the affine span of a family indexed by a `Fintype` is finite-dimensional. -/
+instance [Finite ι] (p : ι → P) : Module.Finite k (affineSpan k (Set.range p)).direction :=
+  finite_direction_affineSpan_of_finite k (Set.finite_range _)
 
 /-- The direction of the affine span of a subset of a family indexed
 by a `Fintype` is finite-dimensional. -/
-instance finiteDimensional_direction_affineSpan_image_of_finite [Finite ι] (p : ι → P) (s : Set ι) :
-    FiniteDimensional k (affineSpan k (p '' s)).direction :=
-  finiteDimensional_direction_affineSpan_of_finite k (Set.toFinite _)
+instance [Finite ι] (p : ι → P) (s : Set ι) : Module.Finite k (affineSpan k (p '' s)).direction :=
+  finite_direction_affineSpan_of_finite k (Set.toFinite _)
 
-/-- An affine-independent family of points in a finite-dimensional affine space is finite. -/
-theorem finite_of_fin_dim_affineIndependent [FiniteDimensional k V] {p : ι → P}
-    (hi : AffineIndependent k p) : Finite ι := by
+section StrongRankCondition
+
+variable [StrongRankCondition k]
+
+/-- An affine-independent family of points `p` generates a finite-dimensional subspace iff `p` is
+finite. -/
+theorem finite_vectorSpan_iff_finite {p : ι → P} (hi : AffineIndependent k p) :
+    Module.Finite k (vectorSpan k (Set.range p)) ↔ Finite ι := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
   nontriviality ι; inhabit ι
   rw [affineIndependent_iff_linearIndependent_vsub k p default] at hi
-  letI : IsNoetherian k V := IsNoetherian.iff_fg.2 inferInstance
-  exact
-    (Set.finite_singleton default).finite_of_compl (Set.finite_coe_iff.1 hi.finite_of_isNoetherian)
+  refine (Set.finite_singleton default).finite_of_compl (Set.finite_coe_iff.mp ?_)
+  exact hi.codRestrict (vectorSpan k (Set.range p)) (by simp [vsub_mem_vectorSpan]) |>.finite
 
-/-- An affine-independent subset of a finite-dimensional affine space is finite. -/
-theorem finite_set_of_fin_dim_affineIndependent [FiniteDimensional k V] {s : Set ι} {f : s → P}
-    (hi : AffineIndependent k f) : s.Finite :=
-  @Set.toFinite _ s (finite_of_fin_dim_affineIndependent k hi)
+@[deprecated (since := "2026-11-26")]
+alias finiteDimensional_iff_finite := finite_vectorSpan_iff_finite
+
+/-- An affine-independent family of points in a finite-dimensional affine subspace is finite. -/
+@[deprecated finite_vectorSpan_iff_finite +typeChanged (since := "2026-09-01")]
+theorem finite_of_fin_dim_affineIndependent {p : ι → P} (hi : AffineIndependent k p)
+    [Module.Finite k (vectorSpan k (Set.range p))] : Finite ι :=
+  finite_vectorSpan_iff_finite k hi |>.mp inferInstance
+
+/-- An affine-independent subset `s` generates a finite-dimensional subspace iff `s` is finite. -/
+theorem finite_vectorSpan_iff_setFinite {s : Set ι} {f : s → P} (hi : AffineIndependent k f) :
+    Module.Finite k (vectorSpan k (Set.range f)) ↔ s.Finite := by
+  refine ⟨fun _ ↦ ?_, fun h ↦ ?_⟩
+  · exact @s.toFinite _ (finite_vectorSpan_iff_finite k hi |>.mp inferInstance)
+  · have := h.to_subtype
+    infer_instance
+
+@[deprecated (since := "2026-11-26")]
+alias finiteDimensional_iff_setFinite := finite_vectorSpan_iff_setFinite
+
+/-- An affine-independent subset of a finite-dimensional affine subspace is finite. -/
+@[deprecated finite_vectorSpan_iff_setFinite +typeChanged (since := "2026-09-01")]
+theorem finite_set_of_fin_dim_affineIndependent {s : Set ι} {f : s → P} (hi : AffineIndependent k f)
+    [Module.Finite k (vectorSpan k (Set.range f))] : s.Finite :=
+  finite_vectorSpan_iff_setFinite k hi |>.mp inferInstance
+
+/-- The `vectorSpan` of `n + 1` points in an indexed family has
+dimension at most `n`. -/
+theorem finrank_vectorSpan_image_finset_le [DecidableEq P] (p : ι → P) (s : Finset ι) {n : ℕ}
+    (hc : #s = n + 1) : finrank k (vectorSpan k (s.image p : Set P)) ≤ n := by
+  classical
+  have hn : (s.image p).Nonempty := by
+    rw [Finset.image_nonempty, ← Finset.card_pos, hc]
+    apply Nat.succ_pos
+  rcases hn with ⟨p₁, hp₁⟩
+  rw [vectorSpan_eq_span_vsub_finset_right_ne k hp₁]
+  refine le_trans (finrank_span_finset_le_card (((s.image p).erase p₁).image fun p => p -ᵥ p₁)) ?_
+  rw [Finset.card_image_of_injective _ (vsub_left_injective p₁), Finset.card_erase_of_mem hp₁,
+    tsub_le_iff_right, ← hc]
+  apply Finset.card_image_le
+
+/-- The `vectorSpan` of an indexed family of `n + 1` points has
+dimension at most `n`. -/
+theorem finrank_vectorSpan_range_le [Fintype ι] (p : ι → P) {n : ℕ} (hc : Fintype.card ι = n + 1) :
+    finrank k (vectorSpan k (Set.range p)) ≤ n := by
+  classical
+  rw [← Set.image_univ, ← Finset.coe_univ, ← Finset.coe_image]
+  rw [← Finset.card_univ] at hc
+  exact finrank_vectorSpan_image_finset_le _ _ _ hc
+
+/-- The `vectorSpan` of an indexed family of `n + 1` points has dimension at most `n`. -/
+lemma finrank_vectorSpan_range_add_one_le [Fintype ι] [Nonempty ι] (p : ι → P) :
+    finrank k (vectorSpan k (Set.range p)) + 1 ≤ Fintype.card ι :=
+  (le_tsub_iff_right <| Nat.succ_le_iff.2 Fintype.card_pos).1 <| finrank_vectorSpan_range_le _ _
+    (tsub_add_cancel_of_le <| Nat.succ_le_iff.2 Fintype.card_pos).symm
+
+lemma affineSpan_image_ne_top_of_encard_le_finrank {s : Set ι}
+    (hs : s.encard ≤ finrank k V) (p : ι → P) : affineSpan k (p '' s) ≠ ⊤ := by
+  have hsfin : s.Finite := Set.finite_of_encard_le_coe hs
+  obtain rfl | ⟨i, hi⟩ := s.eq_empty_or_nonempty
+  · simp
+  set t := (· -ᵥ p i) '' p '' (s \ {i})
+  have : Fintype t := ((hsfin.sdiff.image p).image _).fintype
+  have hcard : t.toFinset.card < finrank k V := by
+    rw [← ENat.natCast_lt_natCast, ← Set.encard_eq_coe_toFinset_card]
+    calc
+    _ ≤ (s \ {i}).encard := by grind [Set.encard_image_le]
+    _ < _ := (hsfin.sdiff.encard_lt_encard (by grind)).trans_le hs
+  intro htop
+  apply (span_lt_top_of_card_lt_finrank hcard).ne
+  rw [← vectorSpan_image_eq_span_vsub_set_right_ne k p hi,
+    ← direction_affineSpan, htop, direction_top]
+
+lemma affineSpan_range_ne_top_of_card_le_finrank (hι : ENat.card ι ≤ finrank k V) (p : ι → P) :
+    affineSpan k (Set.range p) ≠ ⊤ := by
+  simpa using affineSpan_image_ne_top_of_encard_le_finrank k (s := .univ) (by simpa) p
 
 variable {k}
 
 /-- The supremum of two finite-dimensional affine subspaces is finite-dimensional. -/
-instance AffineSubspace.finiteDimensional_sup (s₁ s₂ : AffineSubspace k P)
-    [FiniteDimensional k s₁.direction] [FiniteDimensional k s₂.direction] :
-    FiniteDimensional k (s₁ ⊔ s₂).direction := by
+instance (s₁ s₂ : AffineSubspace k P)
+    [Module.Finite k s₁.direction] [Module.Finite k s₂.direction] :
+    Module.Finite k (s₁ ⊔ s₂).direction := by
   rcases eq_bot_or_nonempty s₁ with rfl | ⟨p₁, hp₁⟩
   · rwa [bot_sup_eq]
   rcases eq_bot_or_nonempty s₂ with rfl | ⟨p₂, hp₂⟩
@@ -119,9 +201,9 @@ instance AffineSubspace.finiteDimensional_sup (s₁ s₂ : AffineSubspace k P)
   infer_instance
 
 /-- The image of a finite-dimensional affine subspace under an affine map is finite-dimensional. -/
-instance finiteDimensional_direction_map {V₂ P₂ : Type*} [AddCommGroup V₂] [Module k V₂]
-    [AffineSpace V₂ P₂] (s : AffineSubspace k P) [FiniteDimensional k s.direction]
-    (f : P →ᵃ[k] P₂) : FiniteDimensional k (s.map f).direction := by
+instance finite_direction_map {V₂ P₂ : Type*} [AddCommGroup V₂] [Module k V₂]
+    [AffineSpace V₂ P₂] (s : AffineSubspace k P) [Module.Finite k s.direction] (f : P →ᵃ[k] P₂) :
+    Module.Finite k (s.map f).direction := by
   rw [map_direction]
   infer_instance
 
@@ -160,45 +242,79 @@ lemma AffineIndependent.finrank_vectorSpan_add_one [Fintype ι] [Nonempty ι] {p
   rw [hi.finrank_vectorSpan (tsub_add_cancel_of_le _).symm, tsub_add_cancel_of_le] <;>
     exact Fintype.card_pos
 
-/-- The `vectorSpan` of a finite affinely independent family whose
-cardinality is one more than that of the finite-dimensional space is
-`⊤`. -/
-theorem AffineIndependent.vectorSpan_eq_top_of_card_eq_finrank_add_one [FiniteDimensional k V]
-    [Fintype ι] {p : ι → P} (hi : AffineIndependent k p) (hc : Fintype.card ι = finrank k V + 1) :
-    vectorSpan k (Set.range p) = ⊤ :=
-  Submodule.eq_top_of_finrank_eq <| hi.finrank_vectorSpan hc
+/-- The `vectorSpan` of the image of an affinely independent finite nonempty set has dimension one
+less than its cardinality. -/
+theorem AffineIndepOn.finrank_vectorSpan_image {p : ι → P} {s : Set ι} (hs₁ : s.Finite)
+    (hs₂ : s.Nonempty) (hi : AffineIndepOn k p s) :
+    finrank k (vectorSpan k (p '' s)) = s.ncard - 1 := by
+  have := hs₁.fintype
+  rw [Set.image_eq_range]
+  apply hi.affineIndependent.finrank_vectorSpan
+  simp [Nat.sub_add_cancel <| (Set.ncard_pos hs₁).mpr hs₂]
 
-variable (k)
+/-- The `vectorSpan` of an affinely independent finite nonempty set has dimension one less than its
+cardinality. -/
+theorem AffineIndepOn.finrank_vectorSpan {s : Set P} (hs₁ : s.Finite) (hs₂ : s.Nonempty)
+    (hi : AffineIndepOn k id s) : finrank k (vectorSpan k s) = s.ncard - 1 := by
+  rw [← hi.finrank_vectorSpan_image hs₁ hs₂, Set.image_id]
 
-/-- The `vectorSpan` of `n + 1` points in an indexed family has
-dimension at most `n`. -/
-theorem finrank_vectorSpan_image_finset_le [DecidableEq P] (p : ι → P) (s : Finset ι) {n : ℕ}
-    (hc : #s = n + 1) : finrank k (vectorSpan k (s.image p : Set P)) ≤ n := by
-  classical
-  have hn : (s.image p).Nonempty := by
-    rw [Finset.image_nonempty, ← Finset.card_pos, hc]
-    apply Nat.succ_pos
-  rcases hn with ⟨p₁, hp₁⟩
-  rw [vectorSpan_eq_span_vsub_finset_right_ne k hp₁]
-  refine le_trans (finrank_span_finset_le_card (((s.image p).erase p₁).image fun p => p -ᵥ p₁)) ?_
-  rw [Finset.card_image_of_injective _ (vsub_left_injective p₁), Finset.card_erase_of_mem hp₁,
-    tsub_le_iff_right, ← hc]
-  apply Finset.card_image_le
+theorem AffineIndepOn.ncard_eq_succ_finDim_affineSpan {s : Set P} (hai : AffineIndepOn k id s)
+    [hf : Module.Finite k (vectorSpan k s)] : s.ncard = (affineSpan k s).finDim.succ := by
+  rcases Set.eq_empty_or_nonempty s with rfl | hs
+  · simp
+  rw [← Subtype.range_coe (s := s)] at hf
+  have := finite_vectorSpan_iff_setFinite k hai |>.mp hf
+  have := hai.finrank_vectorSpan this hs
+  rw [finDim_eq_finrank (by simp [hs]), direction_affineSpan,
+    WithBot.succ_natCast, this]
+  grind only [Set.ncard_eq_zero, Set.not_nonempty_empty]
 
-/-- The `vectorSpan` of an indexed family of `n + 1` points has
-dimension at most `n`. -/
-theorem finrank_vectorSpan_range_le [Fintype ι] (p : ι → P) {n : ℕ} (hc : Fintype.card ι = n + 1) :
-    finrank k (vectorSpan k (Set.range p)) ≤ n := by
-  classical
-  rw [← Set.image_univ, ← Finset.coe_univ, ← Finset.coe_image]
-  rw [← Finset.card_univ] at hc
-  exact finrank_vectorSpan_image_finset_le _ _ _ hc
+theorem AffineIndependent.ncard_eq_succ_finDim_affineSpan {s : Set P}
+    (hai : AffineIndependent k ((↑) : s → P)) [hf : Module.Finite k (vectorSpan k s)] :
+    s.ncard = (affineSpan k s).finDim.succ :=
+  AffineIndepOn.ncard_eq_succ_finDim_affineSpan ((affineIndependent_subtype_iff _).mp hai)
 
-/-- The `vectorSpan` of an indexed family of `n + 1` points has dimension at most `n`. -/
-lemma finrank_vectorSpan_range_add_one_le [Fintype ι] [Nonempty ι] (p : ι → P) :
-    finrank k (vectorSpan k (Set.range p)) + 1 ≤ Fintype.card ι :=
-  (le_tsub_iff_right <| Nat.succ_le_iff.2 Fintype.card_pos).1 <| finrank_vectorSpan_range_le _ _
-    (tsub_add_cancel_of_le <| Nat.succ_le_iff.2 Fintype.card_pos).symm
+namespace Affine.Simplex
+
+/-- A convenience instance for use when restricting to the affine subspace spanned by the vertices
+of a simplex. -/
+scoped instance fact_finrank_direction_affineSpan_eq {n : ℕ} {s : Simplex k P n} :
+    Fact (finrank k (affineSpan k (Set.range s.points)).direction = n) :=
+  ⟨by rw [direction_affineSpan]; exact s.independent.finrank_vectorSpan (Fintype.card_fin _)⟩
+
+end Affine.Simplex
+
+lemma AffineIndependent.card_le_finrank_succ [Fintype ι] {p : ι → P} (hp : AffineIndependent k p) :
+    Fintype.card ι ≤ Module.finrank k (vectorSpan k (Set.range p)) + 1 := by
+  cases isEmpty_or_nonempty ι
+  · simp [Fintype.card_eq_zero]
+  exact hp.finrank_vectorSpan_add_one.ge
+
+open Finset in
+/-- If an affine independent finset is contained in the affine span of another finset, then its
+cardinality is at most the cardinality of that finset. -/
+lemma AffineIndependent.card_le_card_of_subset_affineSpan {s t : Finset V}
+    (hs : AffineIndependent k ((↑) : s → V)) (hst : (s : Set V) ⊆ affineSpan k (t : Set V)) :
+    #s ≤ #t := by
+  obtain rfl | hs' := s.eq_empty_or_nonempty
+  · simp
+  obtain rfl | ht' := t.eq_empty_or_nonempty
+  · simpa [Set.subset_empty_iff] using hst
+  have := hs'.to_subtype
+  have := ht'.to_set.to_subtype
+  have direction_le := AffineSubspace.direction_le (affineSpan_mono k hst)
+  rw [AffineSubspace.affineSpan_coe, direction_affineSpan, direction_affineSpan,
+    ← @Subtype.range_coe _ (s : Set V), ← @Subtype.range_coe _ (t : Set V)] at direction_le
+  have finrank_le := add_le_add_left (Submodule.finrank_mono direction_le) 1
+  -- We use `erw` to elide the difference between `↥s` and `↥(s : Set V)}`
+  erw [hs.finrank_vectorSpan_add_one] at finrank_le
+  simpa using finrank_le.trans <| finrank_vectorSpan_range_add_one_le _ _
+
+end StrongRankCondition
+
+section OrzechProperty
+
+variable [Nontrivial k] [OrzechProperty k]
 
 /-- `n + 1` points are affinely independent if and only if their
 `vectorSpan` has dimension `n`. -/
@@ -240,35 +356,38 @@ theorem finrank_vectorSpan_le_iff_not_affineIndependent [Fintype ι] (p : ι →
     finrank k (vectorSpan k (Set.range p)) ≤ n ↔ ¬AffineIndependent k p :=
   (not_iff_comm.1 (affineIndependent_iff_not_finrank_vectorSpan_le k p hc).symm).symm
 
+end OrzechProperty
+
+end Ring
+
+variable [DivisionRing k] [AddCommGroup V] [Module k V] [AffineSpace V P]
+
+variable (V) in
+theorem exists_affineIndependent_of_finiteDimensional (s : Set P)
+    [F : FiniteDimensional k (vectorSpan k s)] :
+    ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndependent k ((↑) : t → P) ∧
+      t.ncard = (affineSpan k s).finDim.succ := by
+  obtain ⟨t, ht₁, ht₂, ht₃⟩ := exists_affineIndependent k V s
+  refine ⟨t, ht₁, ht₂, ht₃, ?_⟩
+  rw [← direction_affineSpan, ← ht₂, direction_affineSpan] at F
+  exact ht₂ ▸ ht₃.ncard_eq_succ_finDim_affineSpan
+
+variable (V) in
+theorem exists_affineIndepOn_of_finiteDimensional (s : Set P)
+    [F : FiniteDimensional k (vectorSpan k s)] :
+    ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t ∧
+      t.ncard = (affineSpan k s).finDim.succ :=
+  exists_affineIndependent_of_finiteDimensional k V s
+
 variable {k}
 
-lemma AffineIndependent.card_le_finrank_succ [Fintype ι] {p : ι → P} (hp : AffineIndependent k p) :
-    Fintype.card ι ≤ Module.finrank k (vectorSpan k (Set.range p)) + 1 := by
-  cases isEmpty_or_nonempty ι
-  · simp [Fintype.card_eq_zero]
-  rw [← tsub_le_iff_right]
-  exact (affineIndependent_iff_le_finrank_vectorSpan _ _
-    (tsub_add_cancel_of_le <| Nat.one_le_iff_ne_zero.2 Fintype.card_ne_zero).symm).1 hp
-
-open Finset in
-/-- If an affine independent finset is contained in the affine span of another finset, then its
-cardinality is at most the cardinality of that finset. -/
-lemma AffineIndependent.card_le_card_of_subset_affineSpan {s t : Finset V}
-    (hs : AffineIndependent k ((↑) : s → V)) (hst : (s : Set V) ⊆ affineSpan k (t : Set V)) :
-    #s ≤ #t := by
-  obtain rfl | hs' := s.eq_empty_or_nonempty
-  · simp
-  obtain rfl | ht' := t.eq_empty_or_nonempty
-  · simpa [Set.subset_empty_iff] using hst
-  have := hs'.to_subtype
-  have := ht'.to_set.to_subtype
-  have direction_le := AffineSubspace.direction_le (affineSpan_mono k hst)
-  rw [AffineSubspace.affineSpan_coe, direction_affineSpan, direction_affineSpan,
-    ← @Subtype.range_coe _ (s : Set V), ← @Subtype.range_coe _ (t : Set V)] at direction_le
-  have finrank_le := add_le_add_left (Submodule.finrank_mono direction_le) 1
-  -- We use `erw` to elide the difference between `↥s` and `↥(s : Set V)}`
-  erw [hs.finrank_vectorSpan_add_one] at finrank_le
-  simpa using finrank_le.trans <| finrank_vectorSpan_range_add_one_le _ _
+/-- The `vectorSpan` of a finite affinely independent family whose
+cardinality is one more than that of the finite-dimensional space is
+`⊤`. -/
+theorem AffineIndependent.vectorSpan_eq_top_of_card_eq_finrank_add_one [FiniteDimensional k V]
+    [Fintype ι] {p : ι → P} (hi : AffineIndependent k p) (hc : Fintype.card ι = finrank k V + 1) :
+    vectorSpan k (Set.range p) = ⊤ :=
+  Submodule.eq_top_of_finrank_eq <| hi.finrank_vectorSpan hc
 
 open Finset in
 /-- If the affine span of an affine independent finset is strictly contained in the affine span of
@@ -353,10 +472,13 @@ theorem AffineIndependent.affineSpan_eq_top_iff_card_eq_finrank_add_one [FiniteD
     rw [← finrank_top, ← direction_top k V P] at hc
     exact hi.affineSpan_eq_of_le_of_card_eq_finrank_add_one le_top hc
 
-theorem Affine.Simplex.span_eq_top [FiniteDimensional k V] {n : ℕ} (T : Affine.Simplex k V n)
+theorem Affine.Simplex.affineSpan_eq_top [FiniteDimensional k V] {n : ℕ} (T : Affine.Simplex k P n)
     (hrank : finrank k V = n) : affineSpan k (Set.range T.points) = ⊤ := by
   rw [AffineIndependent.affineSpan_eq_top_iff_card_eq_finrank_add_one T.independent,
     Fintype.card_fin, hrank]
+
+@[deprecated (since := "2026-09-07")] alias Affine.Simplex.span_eq_top :=
+  Affine.Simplex.affineSpan_eq_top
 
 /-- The `vectorSpan` of adding a point to a finite-dimensional subspace is finite-dimensional. -/
 instance finiteDimensional_vectorSpan_insert (s : AffineSubspace k P)
@@ -383,7 +505,7 @@ variable (k)
 finite-dimensional. -/
 instance finiteDimensional_vectorSpan_insert_set (s : Set P) [FiniteDimensional k (vectorSpan k s)]
     (p : P) : FiniteDimensional k (vectorSpan k (insert p s)) := by
-  haveI : FiniteDimensional k (affineSpan k s).direction :=
+  have : FiniteDimensional k (affineSpan k s).direction :=
     (direction_affineSpan k s).symm ▸ inferInstance
   rw [← direction_affineSpan, ← affineSpan_insert_affineSpan, direction_affineSpan]
   exact finiteDimensional_vectorSpan_insert (affineSpan k s) p
@@ -393,7 +515,7 @@ direction of the `affineSpan` is finite-dimensional. -/
 instance finiteDimensional_direction_affineSpan_insert_set (s : Set P)
     [FiniteDimensional k (affineSpan k s).direction] (p : P) :
     FiniteDimensional k (affineSpan k (insert p s)).direction := by
-  haveI : FiniteDimensional k (vectorSpan k s) := (direction_affineSpan k s) ▸ inferInstance
+  have : FiniteDimensional k (vectorSpan k s) := (direction_affineSpan k s) ▸ inferInstance
   rw [direction_affineSpan]
   infer_instance
 
@@ -476,7 +598,7 @@ theorem collinear_iff_of_mem {s : Set P} {p₀ : P} (h : p₀ ∈ s) :
       rcases hp₀v p hp with ⟨r, rfl⟩
       use r
       simp
-    have hw' := SetLike.le_def.1 hs hw
+    have hw' := mem_of_le_of_mem hs hw
     rwa [Submodule.mem_span_singleton] at hw'
 
 /-- A set of points is collinear if and only if they can all be
@@ -666,7 +788,7 @@ theorem affineIndependent_iff_affineIndependent_collinear_ne {p₁ p₂ p₃ p :
     AffineIndependent k ![p₁, p₂, p] ↔ AffineIndependent k ![p₁, p₂, p₃] := by
   refine ⟨fun h ↦ affineIndependent_of_affineIndependent_collinear_ne h hcol hne2,
     fun h ↦ affineIndependent_of_affineIndependent_collinear_ne h ?_ hne1⟩
-  convert! hcol using 1
+  convert hcol using 1
   aesop
 
 variable (k) in
@@ -753,7 +875,7 @@ theorem finrank_vectorSpan_insert_le (s : AffineSubspace k P) (p : P) :
   · rw [coe_eq_bot_iff] at hs
     rw [hs, bot_coe, span_empty, bot_coe, direction_affineSpan, direction_bot, finrank_bot,
       zero_add]
-    convert! zero_le_one' ℕ
+    convert zero_le_one' ℕ
     rw [← finrank_bot k V]
     convert! rfl <;> simp
   · rw [affineSpan_coe, direction_affineSpan_insert hp₀, add_comm]
@@ -827,11 +949,14 @@ protected theorem finiteDimensional [Finite ι] (b : AffineBasis ι k P) : Finit
   (b.basisOf i).finiteDimensional_of_finite
 
 protected theorem finite [FiniteDimensional k V] (b : AffineBasis ι k P) : Finite ι :=
-  finite_of_fin_dim_affineIndependent k b.ind
+  finite_vectorSpan_iff_finite k b.ind |>.mp inferInstance
 
-protected theorem finite_set [FiniteDimensional k V] {s : Set ι} (b : AffineBasis s k P) :
+protected theorem setFinite [FiniteDimensional k V] {s : Set ι} (b : AffineBasis s k P) :
     s.Finite :=
-  finite_set_of_fin_dim_affineIndependent k b.ind
+  finite_vectorSpan_iff_setFinite k b.ind |>.mp inferInstance
+
+@[deprecated AffineBasis.setFinite (since := "2026-09-01")]
+protected alias finite_set := AffineBasis.setFinite
 
 theorem card_eq_finrank_add_one [Fintype ι] (b : AffineBasis ι k P) :
     Fintype.card ι = Module.finrank k V + 1 :=
@@ -841,7 +966,7 @@ theorem card_eq_finrank_add_one [Fintype ι] (b : AffineBasis ι k P) :
 theorem exists_affineBasis_of_finiteDimensional [Fintype ι] [FiniteDimensional k V]
     (h : Fintype.card ι = Module.finrank k V + 1) : Nonempty (AffineBasis ι k P) := by
   obtain ⟨s, b, hb⟩ := AffineBasis.exists_affineBasis k V P
-  lift s to Finset P using b.finite_set
+  lift s to Finset P using b.setFinite
   refine ⟨b.reindex <| Fintype.equivOfCardEq ?_⟩
   rw [h, ← b.card_eq_finrank_add_one]
 

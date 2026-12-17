@@ -5,10 +5,13 @@ Authors: Anne Baanen
 -/
 module
 
+public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Int.Basic
 public import Mathlib.RingTheory.ZMod
-public import Mathlib.Data.Nat.Factorization.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `ZMod n` and quotient groups / rings
@@ -17,7 +20,7 @@ This file relates `ZMod n` to the quotient ring `ℤ ⧸ Ideal.span {(n : ℤ)}`
 
 ## Main definitions
 
-- `ZMod.quotient_span_nat_equiv_zmod` and `ZMod.quotientSpanEquivZMod `:
+* `ZMod.quotient_span_nat_equiv_zmod` and `ZMod.quotientSpanEquivZMod `:
   `ZMod n` is the ring quotient of `ℤ` by `n ℤ : Ideal.span {n}`
   (where `n : ℕ` and `n : ℤ` respectively)
 
@@ -28,9 +31,9 @@ zmod, quotient ring, ideal quotient
 
 @[expose] public section
 
-open QuotientAddGroup Set ZMod
+open Set ZMod
 
-variable (n : ℕ) {A R : Type*} [AddGroup A] [Ring R]
+variable (n : ℕ) {R : Type*} [Ring R]
 
 namespace Int
 
@@ -84,10 +87,18 @@ def ZMod.prodEquivPi {ι : Type*} [Fintype ι] (a : ι → ℕ)
   quotientInfRingEquivPiQuotient _ this |>.trans <|
   RingEquiv.piCongrRight fun i ↦ Int.quotientSpanNatEquivZMod (a i)
 
+open Finset Function in
+@[simp]
+theorem ZMod.prodEquivPi_apply {ι : Type*} [Fintype ι] (a : ι → ℕ)
+    (coprime : Pairwise (Nat.Coprime on a)) (b : ZMod (∏ i, a i)) (i : ι) :
+    prodEquivPi a coprime b i = castHom (dvd_prod_of_mem a (mem_univ i)) _ b :=
+  congr($(Subsingleton.elim ((Pi.evalRingHom (fun _ ↦ ZMod _) i).comp
+    (prodEquivPi a coprime).toRingHom) _) b)
+
 /-- The **Chinese remainder theorem**, version for `ZMod n`. -/
 def ZMod.equivPi (hn : n ≠ 0) :
     ZMod n ≃+* Π (p : n.primeFactors), ZMod (p ^ (n.factorization p)) :=
-  (ringEquivCongr <| Nat.prod_pow_primeFactors_factorization hn).trans
+  (ringEquivCongr <| Nat.prod_primeFactors_coe_pow_factorization hn).trans
     <| prodEquivPi (fun (p : n.primeFactors) ↦ (p : ℕ) ^ (n.factorization p))
       n.pairwise_coprime_pow_primeFactors_factorization
 

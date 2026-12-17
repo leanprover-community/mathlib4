@@ -7,9 +7,13 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 public import Mathlib.Algebra.Notation.Pi.Basic
-public import Mathlib.Data.Sum.Basic
-public import Mathlib.Logic.Unique
+public import Mathlib.Basic.Unique
 public import Mathlib.Tactic.Spread
+
+import Mathlib.Data.Sum.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Instances and theorems on pi types
@@ -22,7 +26,7 @@ instances are defined in `Algebra.Group.Pi.Lemmas` files elsewhere.
 This file relied on the `pi_instance` tactic, which was not available at the time of porting. The
 comment `--pi_instance` is inserted before all fields which were previously derived by
 `pi_instance`. See this Zulip discussion:
-[https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance]
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/not.20porting.20pi_instance`
 -/
 
 @[expose] public section
@@ -39,7 +43,7 @@ variable {α β γ : Type*}
 
 -- The families of types already equipped with instances
 variable {f : I → Type v₁} {g : I → Type v₂} {h : I → Type v₃}
-variable (x y : ∀ i, f i) (i : I)
+variable (x : ∀ i, f i) (i : I)
 
 namespace Pi
 
@@ -65,6 +69,11 @@ instance mulOneClass [∀ i, MulOneClass (f i)] : MulOneClass (∀ i, f i) where
   mul_one := by intros; ext; exact mul_one _
 
 @[to_additive]
+instance [∀ i, MulOneClass (f i)] [∀ i, IsDedekindFiniteMonoid (f i)] :
+    IsDedekindFiniteMonoid (∀ i, f i) where
+  mul_eq_one_symm := by simp [funext_iff, mul_eq_one_comm]
+
+@[to_additive]
 instance invOneClass [∀ i, InvOneClass (f i)] : InvOneClass (∀ i, f i) where
   inv_one := by ext; exact inv_one
 
@@ -79,7 +88,7 @@ instance monoid [∀ i, Monoid (f i)] : Monoid (∀ i, f i) where
 @[to_additive]
 instance commMonoid [∀ i, CommMonoid (f i)] : CommMonoid (∀ i, f i) where
 
-@[to_additive Pi.subNegMonoid]
+@[to_additive]
 instance divInvMonoid [∀ i, DivInvMonoid (f i)] : DivInvMonoid (∀ i, f i) where
   zpow := fun z x i => x i ^ z
   div_eq_mul_inv := by intros; ext; exact div_eq_mul_inv _ _
@@ -154,9 +163,15 @@ namespace Function
 
 section Extend
 
-@[to_additive]
+@[to_additive (attr := simp)]
 theorem extend_one [One γ] (f : α → β) : Function.extend f (1 : α → γ) (1 : β → γ) = 1 :=
   funext fun _ => by apply ite_self
+
+@[to_additive (attr := simp)]
+theorem Injective.extend_mulSingle [DecidableEq α] [DecidableEq β] [One γ] {f : α → β}
+    (hf : Injective f) (i : α) (a : γ) :
+    extend f (Pi.mulSingle i a) 1 = Pi.mulSingle (f i) a := by
+  simp [Pi.mulSingle, hf.extend_update]
 
 @[to_additive]
 theorem extend_mul [Mul γ] (f : α → β) (g₁ g₂ : α → γ) (e₁ e₂ : β → γ) :
@@ -198,7 +213,7 @@ lemma comp_ne_one_iff [One β] [One γ] (f : α → β) {g : β → γ} (hg : In
 end Function
 
 /-- If the one function is surjective, the codomain is trivial. -/
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
   /-- If the zero function is surjective, the codomain is trivial. -/]
 def uniqueOfSurjectiveOne (α : Type*) {β : Type*} [One β] (h : Function.Surjective (1 : α → β)) :
     Unique β :=

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Norm for (finite) ring extensions
 
@@ -30,12 +33,10 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_norm
-
+* {url}`https://en.wikipedia.org/wiki/Field_norm`
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -48,7 +49,7 @@ open Module
 
 open LinearMap
 
-open Matrix Polynomial
+open Matrix
 
 open scoped Matrix
 
@@ -69,7 +70,7 @@ theorem norm_self : Algebra.norm R = MonoidHom.id R := by
   simp [norm_apply]
 
 theorem norm_eq_one_of_not_exists_basis (h : ¬∃ s : Finset S, Nonempty (Basis s R S)) (x : S) :
-    norm R x = 1 := by rw [norm_apply, LinearMap.det]; split_ifs <;> trivial
+    norm R x = 1 := by rw [norm_apply, LinearMap.det_def]; split_ifs <;> trivial
 
 variable {R}
 
@@ -86,13 +87,14 @@ theorem norm_eq_matrix_det [Fintype ι] [DecidableEq ι] (b : Basis ι R S) (s :
 /-- If `x` is in the base ring `K`, then the norm is `x ^ [L : K]`. -/
 theorem norm_algebraMap_of_basis [Fintype ι] (b : Basis ι R S) (x : R) :
     norm R (algebraMap R S x) = x ^ Fintype.card ι := by
-  haveI := Classical.decEq ι
+  have := Classical.decEq ι
   rw [norm_apply, ← det_toMatrix b, lmul_algebraMap]
   simp
 
 variable [Free R S]
 
-/-- If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
+/--
+If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
 
 (If `S` is not finitely generated over `R`, then `norm = 1 = x ^ 0 = x ^ (finrank R S)`.)
 -/

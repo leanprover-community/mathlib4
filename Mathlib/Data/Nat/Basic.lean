@@ -5,11 +5,16 @@ Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 -/
 module
 
+public import Mathlib.Basic.Nontrivial.Defs
 public import Mathlib.Data.Nat.Init
-public import Mathlib.Logic.Basic
-public import Mathlib.Logic.Nontrivial.Defs
+public import Mathlib.Data.Set.Defs
 public import Mathlib.Order.Defs.LinearOrder
-public import Mathlib.Tactic.GCongr.Core
+public import Mathlib.Tactic.GCongr
+
+import Mathlib.Basic.Logic.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Basic operations on the natural numbers
@@ -17,7 +22,7 @@ public import Mathlib.Tactic.GCongr.Core
 This file builds on `Mathlib/Data/Nat/Init.lean` by adding basic lemmas on natural numbers
 depending on Mathlib definitions.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
@@ -28,7 +33,7 @@ assert_not_exists Monoid
 open Function
 
 namespace Nat
-variable {a b c d m n k : ℕ} {p : ℕ → Prop}
+variable {a b c m n k : ℕ}
 
 -- TODO: Move the `LinearOrder ℕ` instance to `Order.Nat` (https://github.com/leanprover-community/mathlib4/pull/13092).
 instance instLinearOrder : LinearOrder ℕ where
@@ -49,19 +54,17 @@ instance : PartialOrder ℕ := inferInstance
 
 instance instNontrivial : Nontrivial ℕ := ⟨⟨0, 1, Nat.zero_ne_one⟩⟩
 
-attribute [gcongr] Nat.succ_le_succ Nat.div_le_div_right Nat.div_le_div
-
-/-! ### `succ`, `pred` -/
+/-! ## `succ`, `pred` -/
 
 lemma succ_injective : Injective Nat.succ := @succ.inj
 
-/-! ### `div` -/
+/-! ## `div` -/
 
 protected theorem div_right_comm (a b c : ℕ) : a / b / c = a / c / b := by
   rw [Nat.div_div_eq_div_mul, Nat.mul_comm, ← Nat.div_div_eq_div_mul]
 
 /-!
-### `pow`
+## `pow`
 -/
 
 lemma pow_left_injective (hn : n ≠ 0) : Injective (fun a : ℕ ↦ a ^ n) := by
@@ -75,7 +78,7 @@ protected theorem pow_sub_one {x a : ℕ} (hx : x ≠ 0) (ha : a ≠ 0) :
   rw [← Nat.pow_div (one_le_iff_ne_zero.mpr ha) (Nat.pos_iff_ne_zero.mpr hx), Nat.pow_one]
 
 /-!
-### Recursion and induction principles
+## Recursion and induction principles
 
 This section is here due to dependencies -- the lemmas here require some of the lemmas
 proved above, and some of the results in later sections depend on the definitions in this section.
@@ -106,7 +109,6 @@ lemma leRecOn_surjective {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {
     refine ⟨x, ?_⟩
     rw [leRecOn_succ]
 
-
 /-- A subset of `ℕ` containing `k : ℕ` and closed under `Nat.succ` contains every `n ≥ k`. -/
 lemma set_induction_bounded {S : Set ℕ} (hk : k ∈ S) (h_ind : ∀ k : ℕ, k ∈ S → k + 1 ∈ S)
     (hnk : k ≤ n) : n ∈ S :=
@@ -117,7 +119,11 @@ lemma set_induction {S : Set ℕ} (hb : 0 ∈ S) (h_ind : ∀ k : ℕ, k ∈ S �
     n ∈ S :=
   set_induction_bounded hb h_ind (zero_le n)
 
-/-! ### `mod`, `dvd` -/
+/-! ## `mod`, `dvd` -/
+
+/-- Two natural numbers dividing each other are equal. -/
+protected lemma dvd_antisymm_iff : m = n ↔ m ∣ n ∧ n ∣ m :=
+  ⟨by simp +contextual, fun ⟨h₁, h₂⟩ ↦ Nat.dvd_antisymm h₁ h₂⟩
 
 /-- `dvd` is injective in the left argument -/
 lemma dvd_left_injective : Function.Injective ((· ∣ ·) : ℕ → ℕ → Prop) := fun _ _ h =>
@@ -141,7 +147,7 @@ protected lemma dvd_sub_self_right {n m : ℕ} :
   · simp [h]
   · simp [dvd_sub_iff_left (le_of_lt h) (Nat.dvd_refl _), h.not_ge]
 
-/-! ### Miscellaneous -/
+/-! ## Miscellaneous -/
 
 lemma mul_le_pow {a : ℕ} (ha : a ≠ 1) (b : ℕ) :
     a * b ≤ a ^ b := by

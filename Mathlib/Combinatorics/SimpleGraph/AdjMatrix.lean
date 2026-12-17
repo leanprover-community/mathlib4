@@ -6,12 +6,14 @@ Authors: Aaron Anderson, Jalex Stark, Kyle Miller, Lu-Ming Zhang
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
-public import Mathlib.LinearAlgebra.Matrix.Symmetric
-public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
 
 import Mathlib.Algebra.GroupWithZero.Idempotent
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Adjacency Matrices
@@ -25,23 +27,17 @@ properties to computational properties of the matrix.
   (1) every entry of `A` is `0` or `1`,
   (2) `A` is symmetric,
   (3) every diagonal entry of `A` is `0`.
-
 * `Matrix.IsAdjMatrix.toGraph`: for `A : Matrix V V α` and `h : A.IsAdjMatrix`,
   `h.toGraph` is the simple graph induced by `A`.
-
 * `Matrix.compl`: for `A : Matrix V V α`, `A.compl` is supposed to be
   the adjacency matrix of the complement graph of the graph induced by `A`.
-
 * `SimpleGraph.adjMatrix`: the adjacency matrix of a `SimpleGraph`.
-
 * `SimpleGraph.adjMatrix_pow_apply_eq_card_walk`: each entry of the `n`th power of
   a graph's adjacency matrix counts the number of length-`n` walks between the corresponding
   pair of vertices.
-
 -/
 
 @[expose] public section
-
 
 open Matrix
 
@@ -109,6 +105,7 @@ def toGraph [MulZeroOneClass α] [Nontrivial α] (h : IsAdjMatrix A) : SimpleGra
   Adj i j := A i j = 1
   symm.symm i j hij := by rwa [h.symm.apply i j]
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance [MulZeroOneClass α] [Nontrivial α] [DecidableEq α] (h : IsAdjMatrix A) :
     DecidableRel h.toGraph.Adj := by
   simp only [toGraph]
@@ -314,9 +311,6 @@ theorem one_add_adjMatrix_add_compl_adjMatrix_eq_of_one [DecidableEq V] [Decidab
     [AddMonoid α] [One α] : 1 + G.adjMatrix α + (G.adjMatrix α).compl = of 1 := by
   aesop (add simp [add_assoc])
 
-@[deprecated (since := "2026-01-30")] alias one_add_adjMatrix_add_compl_adjMatrix_eq_allOnes :=
-  one_add_adjMatrix_add_compl_adjMatrix_eq_of_one
-
 variable (V)
 
 @[simp] theorem compl_adjMatrix_completeGraph [Zero α] [One α] [DecidableEq α] [DecidableEq V] :
@@ -326,7 +320,7 @@ variable (V)
     (0 : Matrix V V α).compl = (completeGraph V).adjMatrix α := by simp [← IsAdjMatrix.compl_inj]
 
 theorem adjMatrix_completeGraph_eq_of_one_sub_one [AddGroup α] [One α] [DecidableEq V] :
-    (completeGraph V).adjMatrix α = of 1 - 1 := by ext; simp [one_apply, sub_ite]
+    (completeGraph V).adjMatrix α = of 1 - 1 := by ext; simp [Matrix.one_apply, sub_ite]
 
 theorem _root_.Matrix.compl_zero_eq_of_one_sub_one [AddGroup α] [One α] [DecidableEq V]
     [DecidableEq α] : (0 : Matrix V V α).compl = of 1 - 1 := by
@@ -369,14 +363,14 @@ theorem adjMatrix_vecMul_apply [NonAssocSemiring α] (v : V) (vec : V → α) :
   rw [← transpose_apply (adjMatrix α G) x v, transpose_adjMatrix]
 
 @[simp]
-theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem adjMatrix_mul_apply [NonAssocSemiring α] (M : Matrix V W α) (v : V) (w : W) :
     (G.adjMatrix α * M) v w = ∑ u ∈ G.neighborFinset v, M u w := by
-  simp [mul_apply, neighborFinset_eq_filter, sum_filter]
+  simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter]
 
 @[simp]
-theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix V V α) (v w : V) :
+theorem mul_adjMatrix_apply [NonAssocSemiring α] (M : Matrix W V α) (v : W) (w : V) :
     (M * G.adjMatrix α) v w = ∑ u ∈ G.neighborFinset w, M v u := by
-  simp [mul_apply, neighborFinset_eq_filter, sum_filter, adj_comm]
+  simp [Matrix.mul_apply, neighborFinset_eq_filter, sum_filter, adj_comm]
 
 variable (α) in
 @[simp]
@@ -417,7 +411,7 @@ theorem adjMatrix_pow_apply_eq_card_walk [DecidableEq V] [Semiring α] (n : ℕ)
     · rintro ⟨x, hx⟩ - ⟨y, hy⟩ - hxy
       rw [Function.onFun, disjoint_iff_inf_le]
       intro p hp
-      simp only [inf_eq_inter, mem_inter, mem_map, Function.Embedding.coeFn_mk] at hp
+      simp only [mem_inter, mem_map] at hp
       obtain ⟨⟨px, _, rfl⟩, ⟨py, hpy, hp⟩⟩ := hp
       cases hp
       simp at hxy

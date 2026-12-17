@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Unitary maps in C⋆-algebras
 
 This file defines some basic maps by unitaries in C⋆-algebras. -/
@@ -19,6 +22,7 @@ variable {R A : Type*} [NormedRing A] [StarRing A] [CStarRing A] [Ring R] [Modul
 section mulLeft
 variable [SMulCommClass R A A]
 
+set_option backward.isDefEq.respectTransparency false in
 variable (R A) in
 /-- Left multiplication by a unitary as a linear isometric equivalence. -/
 noncomputable def mulLeft : unitary A →* A ≃ₗᵢ[R] A where

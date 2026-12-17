@@ -6,7 +6,9 @@ Authors: Yakov Pechersky
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.Symmetric
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Integer powers of square matrices
@@ -14,7 +16,7 @@ public import Mathlib.LinearAlgebra.Matrix.Symmetric
 In this file, we define integer power of matrices, relying on
 the nonsingular inverse definition for negative powers.
 
-## Implementation details
+## Implementation notes
 
 The main definition is a direct recursive call on the integer inductive type,
 as provided by the `DivInvMonoid.Pow` default implementation.
@@ -26,7 +28,6 @@ matrix inverse, matrix powers
 -/
 
 public section
-
 
 open Matrix
 
@@ -97,8 +98,7 @@ theorem inv_zpow (A : M) : ∀ n : ℤ, A⁻¹ ^ n = (A ^ n)⁻¹
 
 @[simp]
 theorem zpow_neg_one (A : M) : A ^ (-1 : ℤ) = A⁻¹ := by
-  convert! DivInvMonoid.zpow_neg' 0 A
-  simp only [zpow_one, Int.ofNat_zero, Int.natCast_succ, zpow_eq_pow, zero_add]
+  simpa using DivInvMonoid.zpow_neg' 0 A
 
 @[simp]
 theorem zpow_neg_natCast (A : M) (n : ℕ) : A ^ (-n : ℤ) = (A ^ n)⁻¹ := by
@@ -239,7 +239,6 @@ theorem zpow_mul (A : M) (h : IsUnit A.det) : ∀ m n : ℤ, A ^ (m * n) = (A ^ 
 theorem zpow_mul' (A : M) (h : IsUnit A.det) (m n : ℤ) : A ^ (m * n) = (A ^ n) ^ m := by
   rw [mul_comm, zpow_mul _ h]
 
-
 @[simp, norm_cast]
 theorem coe_units_zpow (u : Mˣ) : ∀ n : ℤ, ((u ^ n : Mˣ) : M) = (u : M) ^ n
   | (n : ℕ) => by rw [zpow_natCast, zpow_natCast, Units.val_pow_eq_pow_val]
@@ -250,7 +249,7 @@ theorem zpow_ne_zero_of_isUnit_det [Nonempty n'] [Nontrivial R] {A : M} (ha : Is
     (z : ℤ) : A ^ z ≠ 0 := by
   have := ha.det_zpow z
   contrapose this
-  rw [this, det_zero ‹_›]
+  rw [this, det_zero]
   exact not_isUnit_zero
 
 theorem zpow_sub {A : M} (ha : IsUnit A.det) (z1 z2 : ℤ) : A ^ (z1 - z2) = A ^ z1 / A ^ z2 := by

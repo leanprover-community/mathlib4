@@ -7,8 +7,10 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Group.Subgroup.MulOpposite
-public import Mathlib.Algebra.Group.Submonoid.MulOpposite
 public import Mathlib.Logic.Encodable.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Mul-opposite subgroups
@@ -18,8 +20,8 @@ that rely on further theory to define. As such it is a somewhat arbitrary assort
 which might be organized and split up further.
 
 ## Tags
-subgroup, subgroups
 
+subgroup, subgroups
 -/
 
 public section
@@ -107,7 +109,7 @@ theorem unop_iInf (S : ι → Subgroup Gᵐᵒᵖ) : (iInf S).unop = ⨅ i, (S i
 
 @[to_additive]
 theorem op_closure (s : Set G) : (closure s).op = closure (MulOpposite.unop ⁻¹' s) := by
-  simp_rw [closure, op_sInf, Set.preimage_setOf_eq, Subgroup.coe_unop]
+  simp_rw [closure, op_sInf, Set.preimage_ofPred_eq, Subgroup.coe_unop]
   congr with a
   exact MulOpposite.unop_surjective.forall
 

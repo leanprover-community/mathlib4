@@ -5,8 +5,10 @@ Authors: Mario Carneiro, Kyle Miller
 -/
 module
 
-public meta import Batteries.Data.Nat.Basic
 public import Mathlib.Tactic.NormNum
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # `norm_num` extension for `Nat.sqrt`
 
@@ -15,7 +17,7 @@ This module defines a `norm_num` extension for `Nat.sqrt`.
 
 public meta section
 
-namespace Tactic
+namespace Mathlib.Meta
 
 namespace NormNum
 
@@ -56,4 +58,4 @@ def evalNatSqrt : NormNumExt where eval {_ _} e := do
 
 end NormNum
 
-end Tactic
+end Mathlib.Meta

@@ -6,7 +6,9 @@ Authors: Eric Wieser, Jujian Zhang
 module
 
 public import Mathlib.Algebra.DirectSum.Module
-public import Mathlib.Algebra.Module.Submodule.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Decompositions of additive monoids, groups, and modules into direct sums
@@ -17,12 +19,11 @@ public import Mathlib.Algebra.Module.Submodule.Basic
   an additive monoid `M` into a family of additive submonoids `ℳ`
 * `DirectSum.decompose ℳ`: The canonical equivalence provided by the above typeclass
 
-
 ## Main statements
 
 * `DirectSum.Decomposition.isInternal`: The link to `DirectSum.IsInternal`.
 
-## Implementation details
+## Implementation notes
 
 As we want to talk about different types of decomposition (additive monoids, modules, rings, ...),
 we choose to avoid heavily bundling `DirectSum.decompose`, instead making copies for the
@@ -31,7 +32,6 @@ bundled homs, but means we don't have to repeat statements for different types o
 -/
 
 @[expose] public section
-
 
 variable {ι R M σ : Type*}
 
@@ -44,7 +44,8 @@ section AddCommMonoid
 variable [DecidableEq ι] [AddCommMonoid M]
 variable [SetLike σ M] [AddSubmonoidClass σ M] (ℳ : ι → σ)
 
-/-- A decomposition is an equivalence between an additive monoid `M` and a direct sum of additive
+/--
+A decomposition is an equivalence between an additive monoid `M` and a direct sum of additive
 submonoids `ℳ i` of that `M`, such that the "recomposition" is canonical. This definition also
 works for additive groups and modules.
 
@@ -52,7 +53,8 @@ This is a version of `DirectSum.IsInternal` which comes with a constructive inve
 canonical "recomposition" rather than just a proof that the "recomposition" is bijective.
 
 Often it is easier to construct a term of this type via `Decomposition.ofAddHom` or
-`Decomposition.ofLinearMap`. -/
+`Decomposition.ofLinearMap`.
+-/
 class Decomposition where
   decompose' : M → ⨁ i, ℳ i
   left_inv : Function.LeftInverse (DirectSum.coeAddMonoidHom ℳ) decompose'
@@ -76,7 +78,7 @@ abbrev Decomposition.ofAddHom (decompose : M →+ ⨁ i, ℳ i)
   right_inv := DFunLike.congr_fun h_right_inv
 
 /-- Noncomputably conjure a decomposition instance from a `DirectSum.IsInternal` proof. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def IsInternal.chooseDecomposition (h : IsInternal ℳ) :
     DirectSum.Decomposition ℳ where
   decompose' := (Equiv.ofBijective _ h).symm
@@ -108,7 +110,7 @@ protected theorem Decomposition.inductionOn {motive : M → Prop} (zero : motive
     (add : ∀ m m' : M, motive m → motive m' → motive (m + m')) : ∀ m, motive m := by
   let ℳ' : ι → AddSubmonoid M := fun i ↦
     (⟨⟨ℳ i, fun x y ↦ AddMemClass.add_mem x y⟩, (ZeroMemClass.zero_mem _)⟩ : AddSubmonoid M)
-  haveI t : DirectSum.Decomposition ℳ' :=
+  have t : DirectSum.Decomposition ℳ' :=
     { decompose' := DirectSum.decompose ℳ
       left_inv := fun _ ↦ (decompose ℳ).left_inv _
       right_inv := fun _ ↦ (decompose ℳ).right_inv _ }
@@ -146,11 +148,19 @@ theorem degree_eq_of_mem_mem {x : M} {i j : ι} (hxi : x ∈ ℳ i) (hxj : x ∈
     i = j := by
   contrapose! hx; rw [← decompose_of_mem_same ℳ hxj, decompose_of_mem_ne ℳ hxi hx]
 
+#adaptation_note
+/--
+`simps!` won't apply `AddEquiv.symm_mk` without the `id <|` in `map_add'`.
+`decompose` and `Equiv.symm` are not implicit-reducible, so the type of the proof doesn't match the
+expected type up to implicit reducibility. If we remove `id`, we don't get an immediate error,
+but some downstream declarations will break.
+-/
 /-- If `M` is graded by `ι` with degree `i` component `ℳ i`, then it is isomorphic as
 an additive monoid to a direct sum of components. -/
 @[simps!]
 def decomposeAddEquiv : M ≃+ ⨁ i, ℳ i :=
-  AddEquiv.symm { (decompose ℳ).symm with map_add' := map_add (DirectSum.coeAddMonoidHom ℳ) }
+  AddEquiv.symm { (decompose ℳ).symm with
+    map_add' := id <| map_add (DirectSum.coeAddMonoidHom ℳ) }
 
 @[simp]
 theorem decompose_zero : decompose ℳ (0 : M) = 0 :=
@@ -203,7 +213,7 @@ theorem AddSubmonoidClass.IsHomogeneous.ext
   refine SetLike.ext fun m ↦ ?_
   rw [AddSubmonoidClass.IsHomogeneous.mem_iff ℳ p hp,
     AddSubmonoidClass.IsHomogeneous.mem_iff ℳ q hq]
-  exact forall_congr' fun i ↦ hpq i _ (decompose ℳ _ i).2
+  exact forall_congr' fun i ↦ hpq i _ (decompose ℳ _ i).property
 
 end AddCommMonoid
 
@@ -276,9 +286,11 @@ theorem decompose_smul (r : R) (x : M) : decompose ℳ (r • x) = r • decompo
     decomposeLinearEquiv ℳ x = lof R _ _ i x :=
   (LinearEquiv.eq_symm_apply _).mp (decomposeLinearEquiv_symm_lof ..).symm
 
-/-- Two linear maps from a module with a decomposition agree if they agree on every piece.
+/--
+Two linear maps from a module with a decomposition agree if they agree on every piece.
 
-Note this cannot be `@[ext]` as `ℳ` cannot be inferred. -/
+Note this cannot be `@[ext]` as `ℳ` cannot be inferred.
+-/
 theorem decompose_lhom_ext {N} [AddCommMonoid N] [Module R N] ⦃f g : M →ₗ[R] N⦄
     (h : ∀ i, f ∘ₗ (ℳ i).subtype = g ∘ₗ (ℳ i).subtype) : f = g :=
   LinearMap.ext <| (decomposeLinearEquiv ℳ).symm.surjective.forall.mpr <|

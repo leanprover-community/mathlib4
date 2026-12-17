@@ -5,8 +5,12 @@ Authors: Thomas Browning, Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import Mathlib.CategoryTheory.Monoidal.Cartesian.GrpLimits
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Normal subgroup objects
@@ -19,17 +23,17 @@ This is applied in the study of group schemes.
 
 ## Main declarations
 
-- `CategoryTheory.IsMonHom.Normal`: The predicate on morphisms to be a normal monoid morphism.
-- `CategoryTheory.IsMonHom.normal_iff_normal_monoidHom`: A monoid morphism `H ⟶ G` that is mono
+* `CategoryTheory.IsMonHom.Normal`: The predicate on morphisms to be a normal monoid morphism.
+* `CategoryTheory.IsMonHom.normal_iff_normal_monoidHom`: A monoid morphism `H ⟶ G` that is mono
   is normal if and only if for every `X`, the image of `H(X)` in `G(X)` is a normal subgroup.
 
 ## References
 
-- In the context of group schemes:
-  [Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3][goertz-wedhorn-2]
+* In the context of group schemes:
+  {cite "goertz-wedhorn-2"}[Görtz, Wedhorn, Algebraic Geometry II, Definition 27.3]
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
@@ -49,7 +53,7 @@ attribute [instance] IsAddMonHom.Normal.mono IsAddMonHom.Normal.isAddMonHom
 
 namespace IsMonHom
 
-variable {G H K : C} [GrpObj G] [GrpObj H] [GrpObj K] {φ : H ⟶ G}
+variable {G H : C} [GrpObj G] [GrpObj H] {φ : H ⟶ G}
 
 /-- A morphism `φ : H ⟶ G` of group objects is a normal monoid homomorphism if it is a
 monoid homomorphism that is mono and such that the conjugation map `(g, h) ↦ g * h * g⁻¹`
@@ -78,7 +82,8 @@ lemma isNormalHom_iff [IsMonHom φ] [Mono φ] : Normal φ ↔ ∃ ψ : G ⊗ H �
 
 /-- If `φ` is mono, it is a normal group homomorphism if and only if for all `X` the image of
 `H(X)` in `G(X)` is a normal subgroup. -/
-@[to_additive]
+@[to_additive /-- If `φ` is mono, it is a normal additive group homomorphism if and only if for all
+`X` the image of `H(X)` in `G(X)` is a normal additive subgroup. -/]
 theorem normal_iff_normal_monoidHom [IsMonHom φ] [Mono φ] :
     Normal φ ↔ ∀ (X : C), (monoidHom φ X).range.Normal := by
   rw [isNormalHom_iff]
