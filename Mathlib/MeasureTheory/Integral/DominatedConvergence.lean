@@ -183,25 +183,36 @@ nonrec theorem tendsto_integral_filter_of_dominated_convergence {ι} {l : Filter
   exact tendsto_const_nhds.smul <|
     tendsto_integral_filter_of_dominated_convergence bound hF_meas h_bound bound_integrable h_lim
 
+theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral
+    {l : Filter ι} {F : ι → ℝ → E} [IsLocallyFiniteMeasure μ]
+    (hF : ∀ᶠ i in l, IntervalIntegrable (F i) μ a b) (hf : IntervalIntegrable f μ a b)
+    (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
+    Tendsto (fun n => ∫ x in a..b, F n x ∂μ) l (𝓝 <| ∫ x in a..b, f x ∂μ) := by
+  rw [EMetric.tendstoUniformlyOn_iff] at h_lim
+  rw [EMetric.tendsto_nhds]
+  intro ε hε
+  obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > 0, δ * μ (Ι a b) < ε :=
+    ENNReal.exists_pos_mul_lt measure_uIoc_lt_top.ne hε.ne'
+  filter_upwards [hF, h_lim δ hδ₀] with i hFi hedist
+  calc
+    edist (∫ x in a..b, F i x ∂μ) (∫ x in a..b, f x ∂μ) ≤ ∫⁻ x in Ι a b, edist (F i x) (f x) ∂μ :=
+      intervalIntegral.eDist_integral_le_lintegral_eDist hFi hf
+    _ ≤ δ * μ (Ι a b) := by
+      grw [setLIntegral_le_iSup_mul _ measurableSet_uIoc]
+      gcongr
+      refine iSup₂_le fun x hx ↦ ?_
+      simpa only [edist_comm] using hedist x (uIoc_subset_uIcc hx) |>.le
+    _ < ε := hδ
+
 theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn
-    {l : Filter ι} [l.IsCountablyGenerated] {F : ι → ℝ → E}
-    [IsLocallyFiniteMeasure μ] (hF : ∀ᶠ i in l, ContinuousOn (F i) [[a, b]])
+    {l : Filter ι} {F : ι → ℝ → E} [IsLocallyFiniteMeasure μ]
+    (hF : ∀ᶠ i in l, ContinuousOn (F i) [[a, b]])
     (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
     Tendsto (fun n => ∫ x in a..b, F n x ∂μ) l (𝓝 <| ∫ x in a..b, f x ∂μ) := by
   rcases l.eq_or_neBot with rfl | hl
   · simp
-  rcases isCompact_uIcc.bddAbove_image (h_lim.continuousOn hF.frequently).norm with ⟨C, hC⟩
-  apply tendsto_integral_filter_of_dominated_convergence (bound := fun _ ↦ C + 1)
-  case hF_meas =>
-    exact hF.mono fun i hi ↦ hi.mono uIoc_subset_uIcc |>.aestronglyMeasurable measurableSet_uIoc
-  case h_bound =>
-    have := uniformContinuous_norm.comp_tendstoUniformlyOn h_lim
-      |>.eventually_forall_le (show C < C + 1 by simp) (by simpa [upperBounds] using hC)
-    exact this.mono fun i hi ↦ .of_forall fun x hx ↦ hi x <| uIoc_subset_uIcc hx
-  case bound_integrable =>
-    exact intervalIntegrable_const
-  case h_lim =>
-    exact .of_forall fun x hx ↦ h_lim.tendsto_at <| uIoc_subset_uIcc hx
+  · exact h_lim.tendsto_intervalIntegral (hF.mono fun i hi ↦ hi.intervalIntegrable) <|
+      h_lim.continuousOn hF.frequently |>.intervalIntegrable
 
 theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral_nhds_zero {l : Filter ι}
     [IsLocallyFiniteMeasure μ]
