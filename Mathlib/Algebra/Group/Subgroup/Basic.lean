@@ -160,6 +160,34 @@ theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
 def prodEquiv (H : Subgroup G) (K : Subgroup N) : H.prod K ≃* H × K :=
   { Equiv.Set.prod (H : Set G) (K : Set N) with map_mul' := fun _ _ => rfl }
 
+@[to_additive]
+theorem map_inl (H : Subgroup G) : H.map (MonoidHom.inl G N) = H.prod ⊥ :=
+  ext fun p =>
+    ⟨fun ⟨_, hx, hp⟩ => hp ▸ ⟨hx, Set.mem_singleton 1⟩, fun ⟨hpH, hp1⟩ =>
+      ⟨p.1, hpH, Prod.ext rfl (Set.eq_of_mem_singleton hp1).symm⟩⟩
+
+@[to_additive]
+theorem map_inr (K : Subgroup N) : K.map (MonoidHom.inr G N) = prod ⊥ K :=
+  ext fun p =>
+    ⟨fun ⟨_, hx, hp⟩ => hp ▸ ⟨Set.mem_singleton 1, hx⟩, fun ⟨hp1, hpK⟩ =>
+      ⟨p.2, hpK, Prod.ext (Set.eq_of_mem_singleton hp1).symm rfl⟩⟩
+
+@[to_additive]
+theorem range_inl : MonoidHom.range (MonoidHom.inl G N) = prod ⊤ ⊥ := by
+  simpa only [MonoidHom.range_eq_map] using map_inl ⊤
+
+@[to_additive]
+theorem range_inr : MonoidHom.range (MonoidHom.inr G N) = prod ⊥ ⊤ := by
+  simpa only [MonoidHom.range_eq_map] using map_inr ⊤
+
+@[to_additive]
+theorem range_inl' : MonoidHom.range (MonoidHom.inl G N) = comap (MonoidHom.snd G N) ⊥ :=
+  range_inl.trans (top_prod _)
+
+@[to_additive]
+theorem range_inr' : MonoidHom.range (MonoidHom.inr G N) = comap (MonoidHom.fst G N) ⊥ :=
+  range_inr.trans (prod_top _)
+
 section FstSnd
 
 variable (G N)
