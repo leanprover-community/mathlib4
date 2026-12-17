@@ -398,18 +398,18 @@ lemma mk_ne_zero [Nontrivial R] {X Y : R} (h : W'.NonsingularLift ⟦![X, Y, 1]�
 
 /-- The natural map from a nonsingular point on a Weierstrass curve in affine coordinates to its
 corresponding nonsingular Jacobian point. -/
-def fromAffine : W.toAffine.Point → W.Point
+def fromAffine [Nontrivial R] : W'.toAffine.Point → W'.Point
   | 0 => 0
   | .some _ _ h => ⟨nonsingularLift_some .. |>.mpr h⟩
 
-lemma fromAffine_zero : fromAffine 0 = (0 : W.Point) :=
+lemma fromAffine_zero [Nontrivial R] : fromAffine 0 = (0 : W'.Point) :=
   rfl
 
-lemma fromAffine_some {X Y : F} (h : W.toAffine.Nonsingular X Y) :
+lemma fromAffine_some [Nontrivial R] {X Y : R} (h : W'.toAffine.Nonsingular X Y) :
     fromAffine (.some _ _ h) = ⟨nonsingularLift_some .. |>.mpr h⟩ :=
   rfl
 
-lemma fromAffine_some_ne_zero {X Y : F} (h : W.toAffine.Nonsingular X Y) :
+lemma fromAffine_some_ne_zero [Nontrivial R] {X Y : R} (h : W'.toAffine.Nonsingular X Y) :
     fromAffine (.some _ _ h) ≠ 0 :=
   mk_ne_zero <| nonsingularLift_some .. |>.mpr h
 
@@ -471,7 +471,7 @@ lemma toAffine_of_Z_ne_zero {P : Fin 3 → F} (hP : W.Nonsingular P) (hPz : P z 
 
 lemma toAffine_some {X Y : F} (h : W.Nonsingular ![X, Y, 1]) :
     toAffine W ![X, Y, 1] = .some _ _ (nonsingular_some .. |>.mp h) := by
-  simp only [toAffine_of_Z_ne_zero h one_ne_zero, fin3_def_ext, one_pow, div_one]
+  simp [toAffine_of_Z_ne_zero h one_ne_zero]
 
 lemma toAffine_smul (P : Fin 3 → F) {u : F} (hu : IsUnit u) :
     toAffine W (u • P) = toAffine W P := by
@@ -649,7 +649,7 @@ lemma baseChange_add [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R 
 end Jacobian
 
 /-- An abbreviation for `WeierstrassCurve.Jacobian.Point.fromAffine` for dot notation. -/
-abbrev Affine.Point.toJacobian {W : Affine F} (P : W.Point) : W.toJacobian.Point :=
+abbrev Affine.Point.toJacobian [Nontrivial R] {W : Affine R} (P : W.Point) : W.toJacobian.Point :=
   Jacobian.Point.fromAffine P
 
 end WeierstrassCurve
