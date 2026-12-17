@@ -274,25 +274,22 @@ variable {R : Type*} [CommRing R] {M₁ M₂ M₃ N₁ N₂ N₃ : Type*}
 private lemma comp_eq {A B C D : Type*} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
     [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D] {f : A →ₗ[R] B} {g : B →ₗ[R] C}
     {f' : A →ₗ[R] D} {g' : D →ₗ[R] C} (h : g' ∘ₗ f' = g ∘ₗ f) :
-    g'.toAddMonoidHom.comp f'.toAddMonoidHom = g.toAddMonoidHom.comp f.toAddMonoidHom :=
+    (g' : D →+ C).comp (f' : A →+ D) = (g : B →+ C).comp (f : A →+ B) :=
   congr(toAddMonoidHom $h)
 
 include hg hρ h₂ hσ hι₃ in
 @[deprecated "No replacement; this was an auxiliary lemma used to define `SnakeLemma.δ`."
   (since := "2026-12-07")]
 lemma δ_aux (x : K₃) : g₁ (ρ (i₂ (σ (ι₃ x)))) = i₂ (σ (ι₃ x)) :=
-  AddMonoidHom.SnakeLemma.δ_aux i₂.toAddMonoidHom i₃.toAddMonoidHom f₂.toAddMonoidHom
-    g₁.toAddMonoidHom g₂.toAddMonoidHom hg (comp_eq h₂) σ hσ ρ hρ ι₃.toAddMonoidHom
-    hι₃ x
+  AddMonoidHom.SnakeLemma.δ_aux i₂ (i₃ : M₃ →+ N₃) f₂ g₁ g₂ hg (comp_eq h₂) σ hσ ρ hρ ι₃ hι₃ x
 
 include hf h₁ hρ hπ₁ in
 @[deprecated "No replacement; this was an auxiliary lemma, see `SnakeLemma.δ_eq` instead."
   (since := "2026-12-07")]
 lemma eq_of_eq (x : K₃) (y₁ : M₂) (hy₁ : f₂ y₁ = ι₃ x) (z₁ : N₁) (hz₁ : g₁ z₁ = i₂ y₁) (y₂ : M₂)
     (hy₂ : f₂ y₂ = ι₃ x) (z₂) (hz₂ : g₁ z₂ = i₂ y₂) : π₁ z₁ = π₁ z₂ :=
-  AddMonoidHom.SnakeLemma.eq_of_eq i₁.toAddMonoidHom i₂.toAddMonoidHom f₁.toAddMonoidHom
-    f₂.toAddMonoidHom hf g₁.toAddMonoidHom (comp_eq h₁) ρ hρ ι₃.toAddMonoidHom
-    π₁.toAddMonoidHom hπ₁ x y₁ hy₁ z₁ hz₁ y₂ hy₂ z₂ hz₂
+  AddMonoidHom.SnakeLemma.eq_of_eq (i₁ : M₁ →+ N₁) i₂ f₁ (f₂ : M₂ →+ M₃) hf g₁ (comp_eq h₁) ρ hρ ι₃
+    (π₁ : N₁ →+ C₁) hπ₁ x y₁ hy₁ z₁ hz₁ y₂ hy₂ z₂ hz₂
 
 /--
 **Snake Lemma** for modules:
@@ -323,27 +320,23 @@ Also see `SnakeLemma.δ'` for a noncomputable version
 that does not require an explicit section and retraction.
 -/
 def δ : K₃ →ₗ[R] C₁ where
-  __ := AddMonoidHom.SnakeLemma.δ i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
-    f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
-    congr(toAddMonoidHom $h₁) congr(toAddMonoidHom $h₂) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃
-    π₁.toAddMonoidHom hπ₁
+  __ := AddMonoidHom.SnakeLemma.δ (i₁ : M₁ →+ N₁) (i₂ : M₂ →+ N₂) (i₃ : M₃ →+ N₃) f₁ (f₂ : M₂ →+ M₃)
+          hf (g₁ : N₁ →+ N₂) (g₂ : N₂ →+ N₃) hg congr(toAddMonoidHom $h₁) congr(toAddMonoidHom $h₂)
+          σ hσ ρ hρ ι₃ hι₃ π₁ hπ₁
   map_smul' r x := by
-    have H := AddMonoidHom.SnakeLemma.δ_aux i₂.toAddMonoidHom i₃.toAddMonoidHom f₂.toAddMonoidHom
-      g₁.toAddMonoidHom g₂.toAddMonoidHom hg (comp_eq h₂) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃ x
-    simp only [toAddMonoidHom_coe] at H
-    refine AddMonoidHom.SnakeLemma.δ_eq i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
-      f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
-      (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃
-      π₁.toAddMonoidHom hπ₁ (r • x) (r • σ (ι₃ x)) ?_ (r • ρ (i₂ (σ (ι₃ x)))) ?_ |>.trans
-        (map_smul π₁ r _)
-    · rw [toAddMonoidHom_coe, toAddMonoidHom_coe, map_smul, map_smul, hσ]
-    · rw [toAddMonoidHom_coe, toAddMonoidHom_coe, map_smul, map_smul, H]
+    have H :=
+      AddMonoidHom.SnakeLemma.δ_aux i₂ (i₃ : M₃ →+ N₃) f₂ g₁ g₂ hg (comp_eq h₂) σ hσ ρ hρ ι₃ hι₃ x
+    refine AddMonoidHom.SnakeLemma.δ_eq (i₁ : M₁ →+ N₁) i₂ (i₃ : M₃ →+ N₃) f₁ f₂ hf g₁ g₂ hg
+      (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ ι₃ hι₃ (π₁ : N₁ →+ C₁) hπ₁ (r • x) (r • σ (ι₃ x)) ?_
+      (r • ρ (i₂ (σ (ι₃ x)))) ?_ |>.trans (map_smul π₁ r _)
+    · simpa using congr(r • $(hσ (ι₃ x)))
+    · simpa using congr(r • $H)
 
 lemma δ_eq (x : K₃) (y : M₂) (hy : f₂ y = ι₃ x) (z : N₁) (hz : g₁ z = i₂ y) :
     δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ σ hσ ρ hρ ι₃ hι₃ π₁ hπ₁ x = π₁ z :=
-  AddMonoidHom.SnakeLemma.δ_eq i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
-    f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
-    (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃ π₁.toAddMonoidHom hπ₁ x y hy z hz
+  AddMonoidHom.SnakeLemma.δ_eq (i₁ : M₁ →+ N₁) (i₂ : M₂ →+ N₂) (i₃ : M₃ →+ N₃) (f₁ : M₁ →+ M₂)
+    (f₂ : M₂ →+ M₃) hf g₁ g₂ hg (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ (ι₃ : K₃ →+ M₃) hι₃
+    (π₁ : N₁ →+ C₁) hπ₁ x y hy z hz
 
 include hι₂ in
 /--
@@ -370,10 +363,9 @@ such that `f₂` is surjective with a (set-theoretic) section `σ`, `g₁` is in
 -/
 lemma exact_δ_right (F : K₂ →ₗ[R] K₃) (hF : f₂.comp ι₂ = ι₃.comp F) (h : Injective ι₃) :
     Exact F (δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ σ hσ ρ hρ ι₃ hι₃ π₁ hπ₁) :=
-  AddMonoidHom.SnakeLemma.exact_δ_right i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
-    f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
-    (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ ι₂.toAddMonoidHom hι₂ ι₃.toAddMonoidHom hι₃
-    π₁.toAddMonoidHom hπ₁ F.toAddMonoidHom (comp_eq hF) h
+  AddMonoidHom.SnakeLemma.exact_δ_right (i₁ : M₁ →+ N₁) (i₂ : M₂ →+ N₂) (i₃ : M₃ →+ N₃) f₁ f₂ hf g₁
+    g₂ hg (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ (ι₂ : K₂ →+ M₂) hι₂ (ι₃ : K₃ →+ M₃) hι₃
+    (π₁ : N₁ →+ C₁) hπ₁ F (comp_eq hF) h
 
 include hπ₂ in
 /--
@@ -400,10 +392,9 @@ such that `f₂` is surjective with a (set-theoretic) section `σ`, `g₁` is in
 -/
 lemma exact_δ_left (G : C₁ →ₗ[R] C₂) (hG : G.comp π₁ = π₂.comp g₁) (h : Surjective π₁) :
     Exact (δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ σ hσ ρ hρ ι₃ hι₃ π₁ hπ₁) G :=
-  AddMonoidHom.SnakeLemma.exact_δ_left i₁.toAddMonoidHom i₂.toAddMonoidHom i₃.toAddMonoidHom
-    f₁.toAddMonoidHom f₂.toAddMonoidHom hf g₁.toAddMonoidHom g₂.toAddMonoidHom hg
-    (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ ι₃.toAddMonoidHom hι₃ π₁.toAddMonoidHom hπ₁
-    π₂.toAddMonoidHom hπ₂ G.toAddMonoidHom (comp_eq hG) h
+  AddMonoidHom.SnakeLemma.exact_δ_left (i₁ : M₁ →+ N₁) (i₂ : M₂ →+ N₂) (i₃ : M₃ →+ N₃) f₁ f₂ hf g₁
+    g₂ hg (comp_eq h₁) (comp_eq h₂) σ hσ ρ hρ (ι₃ : K₃ →+ M₃) hι₃ (π₁ : N₁ →+ C₁) hπ₁
+    (π₂ : N₂ →+ C₂) hπ₂ G (comp_eq hG) h
 
 /--
 Suppose we have an exact commutative diagram of `R`-modules
@@ -430,11 +421,11 @@ then this is the linear map `K₃ → C₁` given by the snake lemma.
 Also see `SnakeLemma.δ` for a computable version.
 -/
 noncomputable def δ' (hf₂ : Surjective f₂) (hg₁ : Injective g₁) : K₃ →ₗ[R] C₁ :=
-  δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ _ (rightInverse_surjInv hf₂) _ (leftInverse_invFun hg₁)
-    ι₃ hι₃ π₁ hπ₁
+  δ i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ _ (rightInverse_surjInv hf₂) _ (leftInverse_invFun hg₁) ι₃ hι₃
+    π₁ hπ₁
 
-lemma δ'_eq (hf₂ : Surjective f₂) (hg₁ : Injective g₁) (x : K₃) (y : M₂)
-    (hy : f₂ y = ι₃ x) (z) (hz : g₁ z = i₂ y) :
+lemma δ'_eq (hf₂ : Surjective f₂) (hg₁ : Injective g₁) (x : K₃) (y : M₂) (hy : f₂ y = ι₃ x)
+    (z : N₁) (hz : g₁ z = i₂ y) :
     δ' i₁ i₂ i₃ f₁ f₂ hf g₁ g₂ hg h₁ h₂ ι₃ hι₃ π₁ hπ₁ hf₂ hg₁ x = π₁ z :=
   δ_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ‹_› ‹_› _ ‹_›
 
@@ -501,10 +492,9 @@ lemma exact_kernels {K₁ : Type*} [AddCommGroup K₁] [Module R K₁] (ι₁ : 
     (hι₁ : Exact ι₁ i₁) (E : K₁ →ₗ[R] K₂) (hE : f₁.comp ι₁ = ι₂.comp E) (F : K₂ →ₗ[R] K₃)
     (hF : f₂.comp ι₂ = ι₃.comp F) (hg₁ : Injective g₁) (hι₂_inj : Injective ι₂)
     (hι₃_inj : Injective ι₃) : Exact E F :=
-  AddMonoidHom.SnakeLemma.exact_kernels i₁.toAddMonoidHom i₂.toAddMonoidHom f₁.toAddMonoidHom
-    f₂.toAddMonoidHom hf g₁.toAddMonoidHom (comp_eq h₁) ι₂.toAddMonoidHom hι₂ ι₃.toAddMonoidHom
-    ι₁.toAddMonoidHom hι₁ E.toAddMonoidHom (comp_eq hE) F.toAddMonoidHom (comp_eq hF) hg₁ hι₂_inj
-    hι₃_inj
+  AddMonoidHom.SnakeLemma.exact_kernels (i₁ : M₁ →+ N₁) (i₂ : M₂ →+ N₂) (f₁ : M₁ →+ M₂)
+    (f₂ : M₂ →+ M₃) hf g₁ (comp_eq h₁) (ι₂ : K₂ →+ M₂) hι₂ (ι₃ : K₃ →+ M₃) (ι₁ : K₁ →+ M₁) hι₁ E
+    (comp_eq hE) F (comp_eq hF) hg₁ hι₂_inj hι₃_inj
 
 include hg h₂ hπ₂ in
 /-- For the diagram in the module documentation, the sequence `C₁ -G→ C₂ -H→ C₃` of cokernels is
@@ -513,9 +503,8 @@ lemma exact_cokernels {C₃ : Type*} [AddCommGroup C₃] [Module R C₃] (π₃ 
     (hπ₃ : Exact i₃ π₃) (G : C₁ →ₗ[R] C₂) (hG : G.comp π₁ = π₂.comp g₁) (H : C₂ →ₗ[R] C₃)
     (hH : H.comp π₂ = π₃.comp g₂) (hf₂ : Surjective f₂) (hπ₁_surj : Surjective π₁)
     (hπ₂_surj : Surjective π₂) : Exact G H :=
-  AddMonoidHom.SnakeLemma.exact_cokernels i₂.toAddMonoidHom i₃.toAddMonoidHom f₂.toAddMonoidHom
-    g₁.toAddMonoidHom g₂.toAddMonoidHom hg (comp_eq h₂) π₁.toAddMonoidHom
-    π₂.toAddMonoidHom hπ₂ π₃.toAddMonoidHom hπ₃ G.toAddMonoidHom (comp_eq hG)
-    H.toAddMonoidHom (comp_eq hH) hf₂ hπ₁_surj hπ₂_surj
+  AddMonoidHom.SnakeLemma.exact_cokernels (i₂ : M₂ →+ N₂) (i₃ : M₃ →+ N₃) f₂ (g₁ : N₁ →+ N₂) g₂ hg
+    (comp_eq h₂) (π₁ : N₁ →+ C₁) (π₂ : N₂ →+ C₂) hπ₂ (π₃ : N₃ →+ C₃) hπ₃ G (comp_eq hG) H
+    (comp_eq hH) hf₂ hπ₁_surj hπ₂_surj
 
 end SnakeLemma
