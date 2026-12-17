@@ -272,12 +272,13 @@ lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : Measur
   _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
   _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
 
-lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s := by
-  calc ∫⁻ x in s, f x ∂μ
-  _ ≤ ∫⁻ y in s, ⨆ x ∈ s, f x ∂μ :=
-    setLIntegral_mono' hs fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
-  _ = (⨆ x ∈ s, f x) * μ s := by simp
+lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} (h : ∀ x ∈ s, f x ≤ c) :
+    ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
+  grw [setLIntegral_mono (by fun_prop) h, setLIntegral_const]
+
+lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) (s : Set α) :
+    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s :=
+  setLIntegral_le_mul fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
 
 theorem lintegral_congr_ae {f g : α → ℝ≥0∞} (h : f =ᵐ[μ] g) : ∫⁻ a, f a ∂μ = ∫⁻ a, g a ∂μ :=
   le_antisymm (lintegral_mono_ae h.le) (lintegral_mono_ae h.symm.le)

@@ -329,14 +329,8 @@ theorem _root_.TendstoUniformlyOn.tendsto_setIntegral {ι : Type*} {l : Filter �
   intro ε hε
   obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > 0, δ * μ s < ε := ENNReal.exists_pos_mul_lt hs hε.ne'
   filter_upwards [h δ hδ₀] with i hi
-  calc
-    ∫⁻ x in s, ‖F i x - f x‖ₑ ∂μ ≤ ∫⁻ _ in s, δ ∂μ := by
-      refine lintegral_mono_ae ?_
-      filter_upwards [ae_restrict_mem₀ hsm] with x hx
-      rw [← eDist_eq_eNorm_sub, edist_comm]
-      exact (hi x hx).le
-    _ = δ * μ s := setLIntegral_const _ _
-    _ ≤ ε := hδ.le
+  grw [← hδ, setLIntegral_le_mul]
+  simpa only [← eDist_eq_eNorm_sub, edist_comm] using fun x hx ↦ (hi x hx).le
 
 /-- If `F i` converges to `f` uniformly, then the integrals of `F i` with respect to a finite
 measure converge to the integral of `f`. The filter does not need to be countably generated. -/
