@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.PGroup
 
 import Mathlib.Data.Fintype.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sylow theorems
 
@@ -42,7 +45,6 @@ The Sylow theorems are the following results for every finite group `G` and ever
 -/
 
 @[expose] public section
-
 
 open MulAction Subgroup
 
@@ -481,7 +483,7 @@ private theorem not_dvd_index_aux [hp : Fact p.Prime] (P : Sylow p G) [P.Normal]
     QuotientGroup.ker_mk'] at hp
   exact hp.ne' (P.maximal_isPGroup.eq_of_ge hQ hp.le)
 
-/-- A Sylow p-subgroup has index indivisible by `p`, assuming [N(P) : P] < ∞. -/
+/-- A Sylow `p`-subgroup has index indivisible by `p`, assuming `[N(P) : P] < ∞`. -/
 theorem not_dvd_index' [hp : Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     (hP : P.relIndex (normalizer P) ≠ 0) : ¬ p ∣ P.index := by
   rw [← relIndex_mul_index le_normalizer, P.coe_coe, ← card_eq_index_normalizer]
@@ -582,7 +584,7 @@ theorem mem_fixedPoints_mul_left_cosets_iff_mem_normalizer {H : Subgroup G} [Fin
           rw [inv_inv]),
     fun hx : ∀ n : G, n ∈ H ↔ x * n * x⁻¹ ∈ H =>
     mem_fixedPoints'.2 fun y =>
-      Quotient.inductionOn' y fun y hy =>
+      Quotient.inductionOn y fun y hy =>
         QuotientGroup.eq.2
           (let ⟨⟨b, hb₁⟩, hb₂⟩ := hy
           have hb₂ : (b * x)⁻¹ * y ∈ H := QuotientGroup.eq.1 hb₂

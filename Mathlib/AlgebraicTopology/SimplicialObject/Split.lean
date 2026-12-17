@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.Data.Fintype.Sigma
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Split simplicial objects
 
@@ -30,11 +33,11 @@ Simplicial objects equipped with a splitting form a category
 `SimplicialObject.Split C`.
 
 ## References
-* [Stacks: Splitting simplicial objects] https://stacks.math.columbia.edu/tag/017O
+
+* [Stacks: Splitting simplicial objects](https://stacks.math.columbia.edu/tag/017O)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -168,7 +171,6 @@ of epimorphisms `p.unop ≫ A.e`. -/
 def epiComp {Δ₁ Δ₂ : SimplexCategoryᵒᵖ} (A : IndexSet Δ₁) (p : Δ₁ ⟶ Δ₂) [Epi p.unop] :
     IndexSet Δ₂ :=
   ⟨A.1, ⟨p.unop ≫ A.e, epi_comp _ _⟩⟩
-
 
 variable {Δ' : SimplexCategoryᵒᵖ} (θ : Δ ⟶ Δ')
 

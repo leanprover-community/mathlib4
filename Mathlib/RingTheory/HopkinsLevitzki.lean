@@ -30,7 +30,7 @@ import Mathlib.RingTheory.Noetherian.Nilpotent
 
 ## References
 
-* [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
+* [F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics_][Lorenz2008]
 -/
 
 public section

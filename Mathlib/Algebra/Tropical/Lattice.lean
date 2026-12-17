@@ -8,6 +8,11 @@ module
 public import Mathlib.Algebra.Tropical.Basic
 public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
+import Mathlib.Order.Bounds.OrderIso
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order on tropical algebraic structure
 
@@ -26,7 +31,6 @@ constructions quicker to implement.
 -/
 
 public section
-
 
 variable {R : Type*}
 
@@ -56,12 +60,23 @@ instance [SupSet R] : SupSet (MinTropical R) where sSup s := trop (sSup (untrop 
 instance [InfSet R] : InfSet (MinTropical R) where sInf s := trop (sInf (untrop '' s))
 
 @[to_dual]
-instance [ConditionallyCompleteLattice R] :
-    ConditionallyCompleteLattice (MinTropical R) where
-  isLUB_csSup _ hn hb :=
-    .of_image untrop_le_iff <| isLUB_csSup (hn.image _) (untrop_monotone.map_bddAbove hb)
-  isGLB_csInf _ hn hb :=
-    .of_image untrop_le_iff <| isGLB_csInf (hn.image _) (untrop_monotone.map_bddBelow hb)
+instance [Preorder R] [OrderSupSet R] : OrderSupSet (MinTropical R) where
+  isLUB_sSup_of_isLUB _ _ hx := by
+    rw [← tropOrderIso.symm.isLUB_image'] at hx ⊢
+    exact hx.isLUB_sSup
+
+@[to_dual]
+instance [Preorder R] [OrderInfSet R] : OrderInfSet (MinTropical R) where
+  isGLB_sInf_of_isGLB _ _ hx := by
+    rw [← tropOrderIso.symm.isGLB_image'] at hx ⊢
+    exact hx.isGLB_sInf
+
+@[to_dual]
+instance [ConditionallyCompleteLattice R] : ConditionallyCompleteLattice (MinTropical R) where
+  exists_isLUB_of_nonempty_bddAbove s hn hb := ⟨sSup s,
+    .of_image untrop_le_iff <| isLUB_csSup (hn.image _) (untrop_monotone.map_bddAbove hb)⟩
+  exists_isGLB_of_nonempty_bddBelow s hn hb := ⟨sInf s,
+    .of_image untrop_le_iff <| isGLB_csInf (hn.image _) (untrop_monotone.map_bddBelow hb)⟩
 
 instance [ConditionallyCompleteLinearOrder R] : ConditionallyCompleteLinearOrder (MinTropical R) :=
   { instConditionallyCompleteLattice, instLinearOrder with

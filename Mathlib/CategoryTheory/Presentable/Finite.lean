@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import Mathlib.CategoryTheory.Presentable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finitely Presentable Objects
 
@@ -17,7 +20,6 @@ and link this definition with the preservation of filtered colimits.
 -/
 
 @[expose] public section
-
 
 universe w v' v u' u
 

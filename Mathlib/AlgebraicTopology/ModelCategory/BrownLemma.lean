@@ -26,7 +26,8 @@ morphisms `i`, `p` and `s` are weak equivalences.
 between fibrant objects.)
 
 ## References
-* [Brown, Kenneth S., *Abstract homotopy theory and generalized sheaf cohomology*, §I.1][brown-1973]
+
+* [Brown, Kenneth S., _Abstract homotopy theory and generalized sheaf cohomology_, §I.1][brown-1973]
 -/
 
 @[expose] public section
@@ -77,8 +78,6 @@ noncomputable def mk' [IsCofibrant X] [IsCofibrant Y]
   s := coprod.inr ≫ h.i
   hi := by rw [← cofibration_iff]; infer_instance
   hp := by rw [mem_trivialFibrations_iff]; constructor <;> infer_instance
-
-variable (h : MapFactorizationData (cofibrations C) (trivialFibrations C) (coprod.desc f (𝟙 Y)))
 
 instance [IsCofibrant X] [IsCofibrant Y] :
     Nonempty (CofibrantBrownFactorization f) :=

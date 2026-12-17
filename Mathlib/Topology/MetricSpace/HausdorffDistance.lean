@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hausdorff distance
 
@@ -21,12 +24,14 @@ expressed in the setting of emetric spaces.
 ## Main definitions
 
 This file introduces:
+
 * `Metric.infEDist x s`, the infimum edistance of a point `x` to a set `s` in an emetric space
 * `Metric.hausdorffEDist s t`, the Hausdorff edistance of two sets in an emetric space
 * Versions of these notions on metric spaces, called respectively `Metric.infDist`
   and `Metric.hausdorffDist`
 
 ## Main results
+
 * `infEDist_closure`: the edistance to a set and its closure coincide
 * `Metric.mem_closure_iff_infEDist_zero`: a point `x` belongs to the closure of `s` iff
   `infEDist x s = 0`
@@ -34,24 +39,22 @@ This file introduces:
   which attains this edistance
 * `IsOpen.exists_iUnion_isClosed`: every open set `U` can be written as the increasing union
   of countably many closed subsets of `U`
-
 * `hausdorffEDist_closure`: replacing a set by its closure does not change the Hausdorff edistance
 * `hausdorffEDist_zero_iff_closure_eq_closure`: two sets have Hausdorff edistance zero
   iff their closures coincide
 * the Hausdorff edistance is symmetric and satisfies the triangle inequality
 * in particular, closed sets in an emetric space are an emetric space
   (this is shown in `EMetricSpace.Closeds.emetricSpace`)
-
 * versions of these notions on metric spaces
 * `hausdorffEDist_ne_top_of_nonempty_of_bounded`: if two sets in a metric space
   are nonempty and bounded in a metric space, they are at finite Hausdorff edistance.
 
 ## Tags
+
 metric space, Hausdorff distance
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -226,7 +229,7 @@ theorem _root_.IsOpen.exists_iUnion_isClosed {U : Set α} (hU : IsOpen U) :
   show Monotone F
   intro m n hmn x hx
   simp only [F, mem_Ici, mem_preimage] at hx ⊢
-  apply le_trans (pow_le_pow_right_of_le_one' a_lt_one.le hmn) hx
+  apply le_trans (pow_le_pow_right_of_le_one a_lt_one.le hmn) hx
 
 theorem _root_.IsCompact.exists_infEDist_eq_edist (hs : IsCompact s) (hne : s.Nonempty) (x : α) :
     ∃ y ∈ s, infEDist x s = edist x y := by

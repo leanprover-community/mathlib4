@@ -31,7 +31,6 @@ universe u v w' w
 
 variable (C : Type u) [Category.{v} C]
 
-
 -- We could enable the following line:
 -- attribute [local aesop safe cases (rule_sets := [CategoryTheory])] Opposite
 -- but may need
@@ -127,7 +126,6 @@ attribute [local simp] id comp
 theorem id_hom (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom = 𝟙 X.toPresheafedSpace :=
   rfl
 
-@[simp]
 theorem id_hom_base (X : SheafedSpace C) : (𝟙 X : X ⟶ X).hom.base = 𝟙 (X : TopCat) :=
   rfl
 

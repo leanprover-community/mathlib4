@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
 public import Mathlib.Order.BourbakiWitt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of types with an omega complete partial order
 
@@ -23,11 +26,9 @@ an `OmegaCompletePartialOrder`.
 
 @[expose] public section
 
-
 open CategoryTheory
 
 universe u v
-
 
 /-- The category of types with an omega complete partial order. -/
 structure ωCPO : Type (u + 1) where

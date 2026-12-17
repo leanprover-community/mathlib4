@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localized Module
 
@@ -56,7 +59,7 @@ theorem isLocalizedModule_iff_isBaseChange : IsLocalizedModule S f ↔ IsBaseCha
   let e := (this.equiv.symm.trans h.equiv).restrictScalars R
   convert IsLocalizedModule.of_linearEquiv S (LocalizedModule.mkLinearMap S M) e
   ext
-  rw [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.restrictScalars_apply, LinearEquiv.trans_apply, IsBaseChange.equiv_symm_apply,
     IsBaseChange.equiv_tmul, one_smul]
 
@@ -220,7 +223,7 @@ instance {α} [IsLocalizedModule S f] :
   apply (finsuppRight R R (Localization S) M α).injective
   ext b
   apply e.injective
-  suffices (if a = b then f m else 0) = e (1 ⊗ₜ[R] if a = b then m else 0) by
+  suffices (if b = a then f m else 0) = e (1 ⊗ₜ[R] if b = a then m else 0) by
     simpa [e', Finsupp.single_apply, -EmbeddingLike.apply_eq_iff_eq, apply_ite]
   split_ifs with h
   · simp [e]
@@ -445,7 +448,7 @@ lemma IsLocalization.Away.tensorProductEquivTMulRight_tmul (g : A) (B : Type*) [
       (Localization.Away ((1 : S) ⊗ₜ[R] g)) := by
     simp only [Submonoid.map_powers, Algebra.TensorProduct.includeRight_apply]
     infer_instance
-  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul _ _ _ _ _ _
+  IsLocalization.tensorProductEquivOfMapIncludeRight_tmul ..
 
 namespace IsLocalization.Away
 
