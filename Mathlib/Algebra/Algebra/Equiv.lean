@@ -648,6 +648,18 @@ theorem toNonUnitalAlgHom_trans (e₁ : A₁ ≃ₐ[R] A₂) (e₂ : A₂ ≃ₐ
     (e₁.trans e₂).toNonUnitalAlgHom = e₂.toNonUnitalAlgHom.comp e₁.toNonUnitalAlgHom :=
   rfl
 
+theorem toNonUnitalAlgHom_injective :
+    Function.Injective (toNonUnitalAlgHom : (A₁ ≃ₐ[R] A₂) → A₁ →ₙₐ[R] A₂) :=
+  fun _ _ h ↦ ext fun x ↦ congr($h x)
+
+theorem toNonUnitalAlgHom_eq_coe (e : A₁ ≃ₐ[R] A₂) : e.toNonUnitalAlgHom = (e : A₁ →ₙₐ[R] A₂) :=
+  rfl
+
+theorem toNonUnitalAlgHom_toAlgHom {R A₁ A₂ : Type*} [CommSemiring R] [Semiring A₁] [Semiring A₂]
+    [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂) :
+    e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
+  rfl
+
 end toNonUnitalAlgHom
 
 section algHom_linearMap_ofBijective
