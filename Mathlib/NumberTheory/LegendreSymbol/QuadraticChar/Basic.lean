@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Group.EvenFunction
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quadratic characters of finite fields
 
@@ -30,7 +33,8 @@ We define the quadratic character of a finite field `F` with values in ℤ.
 
 section Define
 
-/-- Define the quadratic character with values in ℤ on a monoid with zero `α`.
+/--
+Define the quadratic character with values in ℤ on a monoid with zero `α`.
 It takes the value zero at zero; for non-zero argument `a : α`, it is `1`
 if `a` is a square, otherwise it is `-1`.
 
@@ -231,6 +235,16 @@ theorem quadraticChar_card_sqrts (hF : ringChar F ≠ 2) (a : F) :
     · rw [quadraticChar_neg_one_iff_not_isSquare.mpr h]
       simp only [neg_add_cancel, Int.natCast_eq_zero, card_eq_zero, eq_empty_iff_forall_notMem]
       simpa [s, isSquare_iff_exists_sq, eq_comm] using h
+
+open Finset in
+/-- The number of pairs `(x, y)` with `y ^ 2 = f x` is determined by the sum of the values of the
+quadratic character on `f`. -/
+theorem quadraticChar_card_sqrts_comp {ι : Type*} [Fintype ι] (hF : ringChar F ≠ 2) (f : ι → F) :
+    #{(x, y) : ι × F | y ^ 2 = f x} = ∑ x, quadraticChar F (f x) + Fintype.card ι := by
+  have h (x : ι) : #{y : F | y ^ 2 = f x} = quadraticChar F (f x) + 1 := by
+    simpa using quadraticChar_card_sqrts hF (f x)
+  rw [card_filter, Fintype.sum_prod_type]
+  simp [h, sum_add_distrib]
 
 /-- The sum over the values of the quadratic character is zero when the characteristic is odd. -/
 theorem quadraticChar_sum_zero (hF : ringChar F ≠ 2) : ∑ a : F, quadraticChar F a = 0 :=

@@ -291,6 +291,7 @@ lemma span_root_image_eq_top_of_forall_orthogonal (s : Set ι)
 
 /-
 Note that this actually holds for `RootPairing` provided we:
+
 * assume `RootPairing.IsBalanced`,
 * replace the assumption `q ≠ ⊥` with `¬ Disjoint P.rootSpan q`,
 * replace the conclusion `q = ⊤` with `P.rootSpan ≤ q`.

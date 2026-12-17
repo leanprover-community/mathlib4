@@ -13,6 +13,9 @@ import Mathlib.Analysis.Normed.Affine.AddTorsor
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Order.ExtrClosure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maximum modulus principle
 
@@ -29,20 +32,20 @@ conclusion (either equality of norms or of the values of the function).
 Consider a function `f : E → F` that is complex differentiable on a set `s`, is continuous on its
 closure, and `‖f x‖` has a maximum on `s` at `c`. We prove the following theorems.
 
-- `Complex.norm_eqOn_closedBall_of_isMaxOn`: if `s = Metric.ball c r`, then `‖f x‖ = ‖f c‖` for
+* `Complex.norm_eqOn_closedBall_of_isMaxOn`: if `s = Metric.ball c r`, then `‖f x‖ = ‖f c‖` for
   any `x` from the corresponding closed ball;
 
-- `Complex.norm_eq_norm_of_isMaxOn_of_ball_subset`: if `Metric.ball c (dist w c) ⊆ s`, then
+* `Complex.norm_eq_norm_of_isMaxOn_of_ball_subset`: if `Metric.ball c (dist w c) ⊆ s`, then
   `‖f w‖ = ‖f c‖`;
 
-- `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`: if `U` is an open (pre)connected set, `f` is
+* `Complex.norm_eqOn_of_isPreconnected_of_isMaxOn`: if `U` is an open (pre)connected set, `f` is
   complex differentiable on `U`, and `‖f x‖` has a maximum on `U` at `c ∈ U`, then `‖f x‖ = ‖f c‖`
   for all `x ∈ U`;
 
-- `Complex.norm_eqOn_closure_of_isPreconnected_of_isMaxOn`: if `s` is open and (pre)connected
+* `Complex.norm_eqOn_closure_of_isPreconnected_of_isMaxOn`: if `s` is open and (pre)connected
   and `c ∈ s`, then `‖f x‖ = ‖f c‖` for all `x ∈ closure s`;
 
-- `Complex.norm_eventually_eq_of_isLocalMax`: if `f` is complex differentiable in a neighborhood
+* `Complex.norm_eventually_eq_of_isLocalMax`: if `f` is complex differentiable in a neighborhood
   of `c` and `‖f x‖` has a local maximum at `c`, then `‖f x‖` is locally a constant in a
   neighborhood of `c`.
 
@@ -62,18 +65,18 @@ its values on the frontier of the set. All these lemmas assume that `E` is a non
 this section `f g : E → F` are functions that are complex differentiable on a bounded set `s` and
 are continuous on its closure. We prove the following theorems.
 
-- `Complex.exists_mem_frontier_isMaxOn_norm`: If `E` is a finite-dimensional space and `s` is a
+* `Complex.exists_mem_frontier_isMaxOn_norm`: If `E` is a finite-dimensional space and `s` is a
   nonempty bounded set, then there exists a point `z ∈ frontier s` such that `(‖f ·‖)` takes it
   maximum value on `closure s` at `z`.
 
-- `Complex.norm_le_of_forall_mem_frontier_norm_le`: if `‖f z‖ ≤ C` for all `z ∈ frontier s`, then
+* `Complex.norm_le_of_forall_mem_frontier_norm_le`: if `‖f z‖ ≤ C` for all `z ∈ frontier s`, then
   `‖f z‖ ≤ C` for all `z ∈ s`; note that this theorem does not require `E` to be a
   finite-dimensional space.
 
-- `Complex.eqOn_closure_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
+* `Complex.eqOn_closure_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
   on `closure s`;
 
-- `Complex.eqOn_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
+* `Complex.eqOn_of_eqOn_frontier`: if `f x = g x` on the frontier of `s`, then `f x = g x`
   on `s`.
 
 ## Tags
@@ -312,9 +315,9 @@ theorem eq_of_isMaxOn_of_ball_subset {f : E → F} {s : Set E} {z w : E} (hd : D
 /-- **Maximum modulus principle** on a closed ball. Suppose that a function `f : E → F` from a
 normed complex space to a strictly convex normed complex space has the following properties:
 
-- it is continuous on a closed ball `Metric.closedBall z r`,
-- it is complex differentiable on the corresponding open ball;
-- the norm `‖f w‖` takes its maximum value on the open ball at its center.
+* it is continuous on a closed ball `Metric.closedBall z r`,
+* it is complex differentiable on the corresponding open ball;
+* the norm `‖f w‖` takes its maximum value on the open ball at its center.
 
 Then `f` is a constant on the closed ball. -/
 theorem eqOn_closedBall_of_isMaxOn_norm {f : E → F} {z : E} {r : ℝ}

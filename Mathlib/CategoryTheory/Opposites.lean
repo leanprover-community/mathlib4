@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Equivalence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Opposite categories
 
@@ -839,6 +842,7 @@ instance decidableEqOfUnop (A B : Cᵒᵖ) [DecidableEq (unop B ⟶ unop A)] : D
 /-- The equivalence between isomorphisms of the form `A ≅ B` and `B.unop ≅ A.unop`.
 
 Note this is definitionally the same as the other three variants:
+
 * `(Opposite.op A ≅ B) ≃ (B.unop ≅ A)`
 * `(A ≅ Opposite.op B) ≃ (B ≅ A.unop)`
 * `(Opposite.op A ≅ Opposite.op B) ≃ (B ≅ A)`

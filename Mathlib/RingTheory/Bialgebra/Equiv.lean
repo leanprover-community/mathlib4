@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Bialgebra.Hom
 public import Mathlib.RingTheory.Coalgebra.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Isomorphisms of `R`-bialgebras
 
@@ -64,7 +67,7 @@ instance (priority := 100) toBialgHomClass : BialgHomClass F R A B where
   map_one := map_one
 
 /-- Reinterpret an element of a type of bialgebra equivalences as a bialgebra equivalence. -/
-def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
+protected def _root_.BialgEquiv.ofClass (f : F) : A ≃ₐc[R] B :=
   { CoalgEquiv.ofClass f, BialgHom.ofClass f with }
 
 @[deprecated (since := "2026-11-22")] alias toBialgEquiv := BialgEquiv.ofClass
@@ -144,7 +147,7 @@ theorem toBialgHom_inj {e₁ e₂ : A ≃ₐc[R] B} : e₁.toBialgHom = e₂.toB
 
 @[simp]
 protected lemma coe_ofClass {F : Type*} [EquivLike F A B] [BialgEquivClass F R A B] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(BialgEquiv.ofClass f) = f := rfl
 
 end
 
@@ -199,13 +202,13 @@ protected theorem congr_fun (h : e = e') (x : A) : e x = e' x :=
 
 end
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply {R : Type u} [CommSemiring R] {α : Type v} {β : Type w}
     [Semiring α] [Semiring β] [Algebra R α]
     [Algebra R β] [CoalgebraStruct R α] [CoalgebraStruct R β]
     (f : α ≃ₐc[R] β) : α → β := f
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply {R : Type*} [CommSemiring R]
     {A : Type*} {B : Type*} [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
     [CoalgebraStruct R A] [CoalgebraStruct R B]

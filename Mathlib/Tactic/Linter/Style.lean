@@ -15,6 +15,9 @@ public import Mathlib.Tactic.DeclarationNames
 
 meta import Lean.Parser.Command
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Style linters
 
@@ -22,17 +25,18 @@ This file contain linters about stylistic aspects: these are only about coding s
 but do not affect correctness nor global coherence of mathlib.
 
 This file defines the following linters:
-- the `setOption` linter checks for the presence of `set_option` commands activating
+
+* the `setOption` linter checks for the presence of `set_option` commands activating
   options disallowed in mathlib: these are meant to be temporary, and not for polished code.
   It also checks for `maxHeartbeats` options being present which are not scoped to single commands.
-- the `missingEnd` linter checks for sections or namespaces which are not closed by the end
+* the `missingEnd` linter checks for sections or namespaces which are not closed by the end
   of the file: enforcing this invariant makes minimising files or moving code between files easier
-- the `longFile` linter checks for files which have more than 1500 lines
-- the `longLine` linter checks for lines which have more than 100 characters
-- the `openClassical` linter checks for `open (scoped) Classical` statements which are not
+* the `longFile` linter checks for files which have more than 1500 lines
+* the `longLine` linter checks for lines which have more than 100 characters
+* the `openClassical` linter checks for `open (scoped) Classical` statements which are not
   scoped to a single declaration
-- the `show` linter checks for `show`s that change the goal and should be replaced by `change`
-- the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
+* the `show` linter checks for `show`s that change the goal and should be replaced by `change`
+* the `nameCheck` linter checks for declarations whose names are in non-standard style, such as
   by containing a double underscore. The `defsWithUnderscore` environment linter checks for
   definitions whose name contains an underscore: that is also very likely to be a violation of
   mathlib's naming convention.
@@ -121,7 +125,7 @@ initialize addLinter setOptionLinter
 end Style.setOption
 
 /-!
-### The "missing end" linter
+## The "missing end" linter
 
 The "missing end" linter emits a warning on non-closed `section`s and `namespace`s.
 It allows the "outermost" `noncomputable section` to be left open (whether or not it is named).
@@ -168,7 +172,7 @@ initialize addModuleLinter missingEndLinter
 end Style.missingEnd
 
 /-!
-### The "longFile" linter
+## The "longFile" linter
 
 The "longFile" linter emits a warning on files which are longer than a certain number of lines
 (1500 by default).
@@ -253,7 +257,7 @@ initialize addLinter longFileLinter
 
 end Style.longFile
 
-/-! ### The "longLine linter" -/
+/-! ## The "longLine linter" -/
 
 /-- The "longLine" linter emits a warning on lines longer than
 `linter.style.longLine.maxLineLength` (which defaults to 100) characters.
@@ -357,6 +361,7 @@ initialize addLinter doubleUnderscore
 
 /-- Check `name` is a `Name` containing an underscore that should be linted against
 by the `defsWithUnderscore` linter. Namely, we do not lint
+
 * names ending in an underscore, or in a namespace ending with an underscore,
 * names containing guillemets `«»` (these tend to be `term<something>` declarations,
   i.e. internal names for notation, not user-facing commands),
@@ -405,7 +410,7 @@ such names violate the naming convention. -/
 
 end Style.nameCheck
 
-/-! ### The "openClassical" linter -/
+/-! ## The "openClassical" linter -/
 
 /-- The "openClassical" linter emits a warning on `open Classical` statements which are not
 scoped to a single declaration. A non-scoped `open Classical` can hide that some theorem statements
@@ -418,7 +423,8 @@ public register_option linter.style.openClassical : Bool := {
 
 namespace Style.openClassical
 
-/-- If `stx` is syntax describing an `open` command, `extractOpenNames stx`
+/--
+If `stx` is syntax describing an `open` command, `extractOpenNames stx`
 returns an array of the syntax corresponding to the opened names,
 omitting any renamed or hidden items.
 
@@ -455,7 +461,7 @@ initialize addLinter openClassicalLinter
 
 end Style.openClassical
 
-/-! ### The "show" linter -/
+/-! ## The "show" linter -/
 
 /--
 The "show" linter emits a warning if the `show` tactic changed the goal. `show` should only be used

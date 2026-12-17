@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Lattice.Image
 public import Mathlib.Order.Hom.BoundedLattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complete lattice homomorphisms
 
@@ -76,32 +79,40 @@ attribute [nolint docBlame] CompleteLatticeHom.tosSupHom
 
 section
 
-/-- `sSupHomClass F α β` states that `F` is a type of `⨆`-preserving morphisms.
+/--
+`sSupHomClass F α β` states that `F` is a type of `⨆`-preserving morphisms.
 
-You should extend this class when you extend `sSupHom`. -/
+You should extend this class when you extend `sSupHom`.
+-/
 class sSupHomClass (F α β : Type*) [SupSet α] [SupSet β] [FunLike F α β] : Prop where
   /-- The proposition that members of `sSupHomClass`s commute with arbitrary suprema/joins. -/
   map_sSup (f : F) (s : Set α) : f (sSup s) = sSup (f '' s)
 
-/-- `sInfHomClass F α β` states that `F` is a type of `⨅`-preserving morphisms.
+/--
+`sInfHomClass F α β` states that `F` is a type of `⨅`-preserving morphisms.
 
-You should extend this class when you extend `sInfHom`. -/
+You should extend this class when you extend `sInfHom`.
+-/
 @[to_dual]
 class sInfHomClass (F α β : Type*) [InfSet α] [InfSet β] [FunLike F α β] : Prop where
   /-- The proposition that members of `sInfHomClass`s commute with arbitrary infima/meets. -/
   map_sInf (f : F) (s : Set α) : f (sInf s) = sInf (f '' s)
 
-/-- `FrameHomClass F α β` states that `F` is a type of frame morphisms. They preserve `⊓` and `⨆`.
+/--
+`FrameHomClass F α β` states that `F` is a type of frame morphisms. They preserve `⊓` and `⨆`.
 
-You should extend this class when you extend `FrameHom`. -/
+You should extend this class when you extend `FrameHom`.
+-/
 class FrameHomClass (F α β : Type*) [CompleteLattice α] [CompleteLattice β] [FunLike F α β] : Prop
   extends InfTopHomClass F α β where
   /-- The proposition that members of `FrameHomClass` commute with arbitrary suprema/joins. -/
   map_sSup (f : F) (s : Set α) : f (sSup s) = sSup (f '' s)
 
-/-- `CompleteLatticeHomClass F α β` states that `F` is a type of complete lattice morphisms.
+/--
+`CompleteLatticeHomClass F α β` states that `F` is a type of complete lattice morphisms.
 
-You should extend this class when you extend `CompleteLatticeHom`. -/
+You should extend this class when you extend `CompleteLatticeHom`.
+-/
 class CompleteLatticeHomClass (F α β : Type*) [CompleteLattice α] [CompleteLattice β]
     [FunLike F α β] : Prop
   extends sInfHomClass F α β, sSupHomClass F α β where
@@ -118,18 +129,18 @@ attribute [simp] map_sSup map_sInf
 
 /-- Turn a bundled morphism with a `sSupHomClass` instance into a `sSupHom`. -/
 @[to_dual /-- Turn a bundled morphism with a `sInfHomClass` instance into a `sInfHom`. -/]
-def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
+protected def sSupHom.ofClass [SupSet α] [SupSet β] [FunLike F α β] [sSupHomClass F α β] (f : F) :
     sSupHom α β :=
   ⟨f, map_sSup f⟩
 
 /-- Turn a bundled morphism with a `FrameHomClass` instance into a `FrameHom`. -/
-def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β] [FrameHomClass F α β]
-    (f : F) : FrameHom α β :=
+protected def FrameHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+    [FrameHomClass F α β] (f : F) : FrameHom α β :=
   { InfTopHom.ofClass f with map_sSup' := FrameHomClass.map_sSup f }
 
 /-- Turn a bundled morphism with a `CompleteLatticeHomClass` instance into a
 `CompleteLatticeHom`. -/
-def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
+protected def CompleteLatticeHom.ofClass [CompleteLattice α] [CompleteLattice β] [FunLike F α β]
     [CompleteLatticeHomClass F α β] (f : F) : CompleteLatticeHom α β :=
   ⟨⟨f, map_sInf f⟩, map_sSup f⟩
 
@@ -219,7 +230,7 @@ instance : sSupHomClass (sSupHom α β) α β where
   map_sSup := sSupHom.map_sSup'
 
 @[to_dual (attr := simp)]
-protected lemma coe_ofClass [sSupHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [sSupHomClass F α β] (f : F) : ⇑(sSupHom.ofClass f) = f := rfl
 
 @[to_dual (attr := simp)]
 lemma toFun_eq_coe (f : sSupHom α β) : f.toFun = f := rfl
@@ -355,7 +366,7 @@ instance : FrameHomClass (FrameHom α β) α β where
   map_top f := f.map_top'
 
 @[simp]
-protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [FrameHomClass F α β] (f : F) : ⇑(FrameHom.ofClass f) = f := rfl
 
 /-- Reinterpret a `FrameHom` as a `LatticeHom`. -/
 def toLatticeHom (f : FrameHom α β) : LatticeHom α β := .ofClass f
@@ -458,7 +469,8 @@ instance : CompleteLatticeHomClass (CompleteLatticeHom α β) α β where
   map_sInf f := f.map_sInf'
 
 @[simp]
-protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+protected lemma coe_ofClass [CompleteLatticeHomClass F α β] (f : F) :
+    ⇑(CompleteLatticeHom.ofClass f) = f := rfl
 
 /-- Reinterpret an order isomorphism as a morphism of complete lattices. -/
 @[simps] def _root_.OrderIso.toCompleteLatticeHom (f : α ≃o β) : CompleteLatticeHom α β where
@@ -632,6 +644,76 @@ theorem symm_dual_comp (g : CompleteLatticeHom βᵒᵈ γᵒᵈ) (f : CompleteL
 
 end CompleteLatticeHom
 
+/-! ### Adjoint homs -/
+
+namespace Order
+
+variable {α β : Type*}
+
+to_dual_name_hint Left Right
+
+/-- The right order adjoint (or Galois adjoint) to a morphism between orders. See
+`rightAdj_gc` for the defining Galois connection, in the case that `f` preserves suprema. -/
+@[to_dual /-- The left order adjoint (or Galois adjoint) to a morphism between
+orders. See `leftAdj_gc` for the defining Galois connection, in the case that `f` preserves
+infima. -/]
+def rightAdj [SupSet α] [LE β] (f : α → β) : β → α := (sSup {a | f a ≤ ·})
+
+@[to_dual (attr := simp)]
+theorem rightAdj_apply [SupSet α] [LE β] (f : α → β) (b : β) :
+    rightAdj f b = sSup {a | f a ≤ b} := rfl
+
+@[to_dual (rename := f ↔ g) (reorder := f g) (attr := gcongr)]
+theorem rightAdj_anti [CompleteLattice α] [Preorder β] {f g : α → β} (h : f ≤ g) :
+    rightAdj g ≤ rightAdj f :=
+  fun _ => sSup_le_sSup fun x hx => (h x).trans hx
+
+@[to_dual leftAdj_apply_le]
+theorem le_rightAdj_apply [CompleteLattice α] [LE β] {f : α → β} {a : α} {b : β}
+    (h : f a ≤ b) : a ≤ rightAdj f b := le_sSup h
+
+variable [CompleteLattice α] [CompleteLattice β] {F : Type*} [FunLike F α β] [sSupHomClass F α β]
+
+@[to_dual]
+theorem rightAdj_gc (f : F) : GaloisConnection f (rightAdj f) := by
+  intro x y
+  refine ⟨le_rightAdj_apply, fun h => (OrderHomClass.monotone f h).trans ?_⟩
+  simp
+
+@[to_dual (reorder := u l, α β, 3 4) (rename := u ↔ l, α ↔ β) leftAdj_u_eq_l]
+theorem _root_.GaloisConnection.rightAdj_l_eq_u {l : α → β} {u : β → α}
+    (h : GaloisConnection l u) : rightAdj l = u :=
+  funext fun _ ↦
+    (rightAdj_gc (F := sSupHom α β) ⟨l, @h.l_sSup_eq_sSup_image⟩).u_unique h fun _ ↦ rfl
+
+@[to_dual (attr := simp)]
+theorem leftAdj_rightAdj (f : F) : leftAdj (rightAdj f) = f := (rightAdj_gc f).leftAdj_u_eq_l
+
+@[to_dual (attr := simp) (reorder := f g) (rename := f ↔ g)]
+theorem rightAdj_le_rightAdj_iff {f g : F} :
+    rightAdj f ≤ rightAdj g ↔ (g : α → β) ≤ f := by
+  refine ⟨fun h x => ?_, rightAdj_anti⟩
+  grw [(rightAdj_gc g).le_iff_le, (rightAdj_gc f).le_u_l x, h _]
+
+/-- Taking order adjoints defines an equivalence between `sSupHom α β` and `sInfHom β α`. -/
+@[to_dual (attr := simps apply_toFun) /-- Taking order adjoints defines an equivalence between
+`sInfHom α β` and `sSupHom β α`. -/]
+def _root_.sSupHom.adjEquiv : sSupHom α β ≃ sInfHom β α where
+  toFun f := ⟨rightAdj f, fun _ => (rightAdj_gc f).u_sInf_eq_sInf_image⟩
+  invFun g := ⟨leftAdj g, fun _ => (leftAdj_gc g).l_sSup_eq_sSup_image⟩
+  left_inv f := DFunLike.coe_injective <| leftAdj_rightAdj f
+  right_inv g := DFunLike.coe_injective <| rightAdj_leftAdj g
+
+/-- Taking order adjoints defines an order isomorphism between `sSupHom α β` and
+`(sInfHom β α)ᵒᵈ`. -/
+@[to_dual /-- Taking order adjoints defines an order isomorphism between `sInfHom α β` and
+`(sSupHom β α)ᵒᵈ`. -/]
+def _root_.sSupHom.adjOrderIsoDual : sSupHom α β ≃o (sInfHom β α)ᵒᵈ where
+  __ := sSupHom.adjEquiv.trans toDual
+  map_rel_iff' := rightAdj_le_rightAdj_iff
+
+end Order
+
 /-! ### Concrete homs -/
 
 namespace CompleteLatticeHom
@@ -666,10 +748,12 @@ end CompleteLatticeHom
 theorem Set.image_sSup {f : α → β} (s : Set (Set α)) : f '' sSup s = sSup (image f '' s) :=
   Set.image_sUnion
 
-/-- Using `Set.image`, a function between types yields a `sSupHom` between their lattices of
+/--
+Using `Set.image`, a function between types yields a `sSupHom` between their lattices of
 subsets.
 
-See also `CompleteLatticeHom.setPreimage`. -/
+See also `CompleteLatticeHom.setPreimage`.
+-/
 @[simps]
 def sSupHom.setImage (f : α → β) : sSupHom (Set α) (Set β) where
   toFun := image f

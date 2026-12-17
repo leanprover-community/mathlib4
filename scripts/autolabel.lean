@@ -151,6 +151,7 @@ run_cmd
 
 /--
 A `LabelData` consists of the
+
 * The `dirs` field is the array of all "root paths" such that a modification in a file contained
   in one of these paths should be labelled with `label`.
 * The `exclusions` field is the array of all "root paths" that are excluded, among the
