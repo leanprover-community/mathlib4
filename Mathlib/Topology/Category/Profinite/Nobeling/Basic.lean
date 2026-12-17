@@ -8,7 +8,10 @@ module
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 public import Mathlib.SetTheory.Ordinal.Basic
 public import Mathlib.Topology.Category.Profinite.Product
+public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.LocallyConstant.Algebra
+
+import Mathlib.LinearAlgebra.Span.Basic
 
 /-!
 # Preliminaries for Nöbeling's theorem

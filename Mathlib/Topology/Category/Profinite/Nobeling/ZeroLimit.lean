@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import Mathlib.LinearAlgebra.Span.Basic
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
