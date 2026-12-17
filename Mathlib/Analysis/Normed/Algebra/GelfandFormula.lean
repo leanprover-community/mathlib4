@@ -30,7 +30,7 @@ complex Banach algebra has nonempty spectrum.
   resolvent set.
 * `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in Banach algebras over `ℂ`.
-* `spectrum.nonempty`: the spectrum of any element in a complex Banach algebra is nonempty.
+* `Complex.nonempty_spectrum`: the spectrum of any element in a complex Banach algebra is nonempty.
 * `NormedRing.algEquivComplexOfComplete`: **Gelfand-Mazur theorem** For a complex
   Banach division algebra, the natural `algebraMap ℂ A` is an algebra isomorphism whose inverse
   is given by selecting the (unique) element of `spectrum ℂ a`
@@ -190,7 +190,7 @@ section Nontrivial
 variable [Nontrivial A]
 
 /-- In a (nontrivial) complex Banach algebra, every element has nonempty spectrum. -/
-protected theorem spectrum.nonempty (a : A) : (spectrum ℂ a).Nonempty := by
+theorem Complex.nonempty_spectrum (a : A) : (spectrum ℂ a).Nonempty := by
   /- Suppose `σ a = ∅`, then resolvent set is `ℂ`, any `(z • 1 - a)` is a unit, and `resolvent a`
     is differentiable on `ℂ`. -/
   by_contra! h
@@ -201,14 +201,17 @@ protected theorem spectrum.nonempty (a : A) : (spectrum ℂ a).Nonempty := by
   /- Since `resolvent a` tends to zero at infinity, by Liouville's theorem `resolvent a = 0`,
   which contradicts that `resolvent a z` is invertible. -/
   have H₃ := H₁.apply_eq_of_tendsto_cocompact 0 <| by
-    simpa [Metric.cobounded_eq_cocompact] using _root_.resolvent_tendsto_cobounded a (𝕜 := ℂ)
+    simpa [Metric.cobounded_eq_cocompact] using resolvent_tendsto_cobounded a (𝕜 := ℂ)
   exact not_isUnit_zero <| H₃ ▸ (spectrum.isUnit_resolvent.mp <| H₀.symm ▸ Set.mem_univ 0)
+
+@[deprecated (since := "2026-12-17")]
+protected alias spectrum.nonempty := Complex.nonempty_spectrum
 
 /-- In a complex Banach algebra, the spectral radius is always attained by some element of the
 spectrum. -/
 theorem exists_eNorm_spectrum_eq_spectralRadius (a : A) :
     ∃ z ∈ spectrum ℂ a, ‖z‖ₑ = spectralRadius ℂ a :=
-  exists_eNorm_spectrum_eq_spectralRadius_of_nonempty (spectrum.nonempty a)
+  exists_eNorm_spectrum_eq_spectralRadius_of_nonempty (Complex.nonempty_spectrum a)
 
 @[deprecated (since := "2026-10-31")]
 alias spectrum.exists_nnnorm_eq_spectralRadius := exists_eNorm_spectrum_eq_spectralRadius
@@ -221,7 +224,7 @@ alias spectrum.exists_eNorm_eq_spectralRadius := exists_eNorm_spectrum_eq_spectr
 `r : ℝ≥0`, then the spectral radius is also strictly less than `r`. -/
 theorem spectralRadius_lt_of_forall_mem_spectrum_lt (a : A) {r : ℝ≥0}
     (hr : ∀ z ∈ spectrum ℂ a, ‖z‖ₑ < r) : spectralRadius ℂ a < r :=
-  spectralRadius_lt_of_forall_lt_of_nonempty (spectrum.nonempty a) hr
+  spectralRadius_lt_of_forall_lt_of_nonempty (Complex.nonempty_spectrum a) hr
 
 @[deprecated (since := "2026-12-17")]
 protected alias spectrum.spectralRadius_lt_of_forall_lt :=
@@ -233,7 +236,7 @@ omit [Nontrivial A] in
 theorem spectrum.map_polynomial_aeval (a : A) (p : ℂ[X]) :
     spectrum ℂ (aeval a p) = (fun k => eval k p) '' spectrum ℂ a := by
   nontriviality A
-  exact map_polynomial_aeval_of_nonempty a p (spectrum.nonempty a)
+  exact map_polynomial_aeval_of_nonempty a p (Complex.nonempty_spectrum a)
 
 open Polynomial in
 omit [Nontrivial A] in
@@ -269,11 +272,11 @@ noncomputable def NormedRing.algEquivComplexOfComplete (hA : ∀ {a : A}, IsUnit
   let nt : Nontrivial A := ⟨⟨1, 0, hA.mp ⟨⟨1, 1, mul_one _, mul_one _⟩, rfl⟩⟩⟩
   { Algebra.ofId ℂ A with
     toFun := algebraMap ℂ A
-    invFun := fun a => (@spectrum.nonempty _ _ _ _ nt a).some
+    invFun := fun a => (@Complex.nonempty_spectrum _ _ _ _ nt a).some
     left_inv := fun z => by
       simpa only [@spectrum.scalar_eq _ _ _ _ _ nt _] using!
-        (@spectrum.nonempty _ _ _ _ nt <| algebraMap ℂ A z).some_mem
+        (@Complex.nonempty_spectrum _ _ _ _ nt <| algebraMap ℂ A z).some_mem
     right_inv := fun a =>
-      algebraMap_eq_of_mem_spectrum (@hA) (@spectrum.nonempty _ _ _ _ nt a).some_mem }
+      algebraMap_eq_of_mem_spectrum (@hA) (@Complex.nonempty_spectrum _ _ _ _ nt a).some_mem }
 
 end Complex
