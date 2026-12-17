@@ -1,55 +1,78 @@
 /-
-Copyright (c) 2024 Mario Carneiro. All rights reserved.
+Copyright (c) 2026 Michail Karatarakis. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Mario Carneiro, James Davenport, Michail Karatarakis
+Authors: Michail Karatarakis
 -/
 import Mathlib.Tactic.ComputablePolynomial.DvdCert
 
-/-!
-# Tests for `poly_dvd_cert`
-
-Divisibility of `Polynomial K` by symbolic certificate, over fields, comm rings with monic or
-unit-leading-coefficient divisors, with concrete and symbolic coefficients — all axiom-free.
--/
+/-! # Tests for `poly_dvd_cert` -/
 
 open Polynomial
 
+-- Monic divisors over `ℚ`
+example : (X - 1 : ℚ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
+example : (X ^ 2 + X + 1 : ℚ[X]) ∣ X ^ 3 - 1 := by poly_dvd_cert
+example : (X - 1 : ℚ[X]) ∣ X ^ 6 - 1 := by poly_dvd_cert
 
--- Monic divisor over `ℚ`:
-example : (X - 1 : Polynomial ℚ) ∣ (X ^ 2 - 1) := by poly_dvd_cert
-example : (X ^ 2 + X + 1 : Polynomial ℚ) ∣ (X ^ 3 - 1) := by poly_dvd_cert
+-- The zero polynomial is divisible by anything nonzero
+example : (X + 1 : ℚ[X]) ∣ X - X := by poly_dvd_cert
 
--- Non-monic divisor with genuinely rational quotient (`2X − 2 ∣ X² − 1`, quotient `X/2 + 1/2`):
-example : (2 * X - 2 : Polynomial ℚ) ∣ (X ^ 2 - 1) := by poly_dvd_cert
+-- A non-monic divisor whose quotient `X / 2 + 1 / 2` has non-integer coefficients
+example : (2 * X - 2 : ℚ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
 
--- Monic divisor over a non-field commutative ring (`ℤ[X]`) — no field, no side goal:
-example : (X - 1 : Polynomial ℤ) ∣ (X ^ 2 - 1) := by poly_dvd_cert
-
--- Symbolic monic divisor over an arbitrary commutative ring — no `Field`, no side goal:
-example {R : Type*} [CommRing R] (a : R) : (X - C a : Polynomial R) ∣ (X ^ 2 - C (a ^ 2)) := by
+-- Monic divisors over a commutative ring that is not a field
+example : (X - 1 : ℤ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
+example {R : Type*} [CommRing R] (a : R) : (X - C a : R[X]) ∣ X ^ 2 - C (a ^ 2) := by
   poly_dvd_cert
 
--- Symbolic coefficients, several at once:
-example {K : Type*} [Field K] (a b : K) :
-    (X - C a : Polynomial K) ∣ ((X - C a) * (X - C b)) := by poly_dvd_cert
+-- Coefficients are compared as `ring` (and `norm_num`) would, so `2 / 2 = 1` in `ℤ`
+example : (X - C (2 / 2) : ℤ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
 
--- Higher-degree symbolic monic divisor:
-example {K : Type*} [Field K] (a : K) :
-    (X ^ 2 - C (a ^ 2) : Polynomial K) ∣ (X ^ 4 - C (a ^ 4)) := by poly_dvd_cert
+-- Symbolic coefficients
+example {K : Type*} [Field K] (a b : K) : (X - C a : K[X]) ∣ (X - C a) * (X - C b) := by
+  poly_dvd_cert
+example {K : Type*} [Field K] (a : K) : (X ^ 2 - C (a ^ 2) : K[X]) ∣ X ^ 4 - C (a ^ 4) := by
+  poly_dvd_cert
+example {R : Type*} [CommRing R] (a b : R) :
+    (X ^ 2 - C (a + b) * X + C (a * b) : R[X]) ∣ X ^ 3 - C (a + b) * X ^ 2 + C (a * b) * X := by
+  poly_dvd_cert
 
--- Arbitrary field, symbolic *non-monic* divisor — the `lc ≠ 0` side goal is discharged from `hu`:
-example {K : Type*} [Field K] (u : K) (hu : u ≠ 0) :
-    (C u * X - C u : Polynomial K) ∣ (X ^ 2 - 1) := by poly_dvd_cert
+-- `monomial` and `algebraMap`
+example : (monomial 1 (1 : ℚ) - 1) ∣ X ^ 2 - 1 := by poly_dvd_cert
+example : (X - algebraMap ℚ ℚ[X] 1) ∣ X ^ 2 - 1 := by poly_dvd_cert
 
--- Non-monic over a non-field comm ring, unit leading coefficient `-1` (`ℤ[X]`):
-example : (1 - X : Polynomial ℤ) ∣ (X ^ 2 - 1) := by poly_dvd_cert
+-- A non-monic divisor; `u ≠ 0` is found in the context
+example {K : Type*} [Field K] (u : K) (hu : u ≠ 0) : (C u * X - C u : K[X]) ∣ X ^ 2 - 1 := by
+  poly_dvd_cert
 
--- Non-monic over a comm ring with an `IsUnit` hypothesis — no field needed:
+-- Otherwise the side goal is left to the user
+example (u : ℚ) (hu : 0 < u) : (C u * X - C u : ℚ[X]) ∣ X ^ 2 - 1 := by
+  poly_dvd_cert
+  guard_target = u ≠ 0
+  exact hu.ne'
+
+-- A non-monic divisor over `ℤ` whose leading coefficient is `-1`
+example : (1 - X : ℤ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
+
+-- A non-monic divisor over a commutative ring, with a unit leading coefficient
 example {R : Type*} [CommRing R] (u : R) (hu : IsUnit u) :
-    (C u * X - C u : Polynomial R) ∣ (X ^ 2 - 1) := by poly_dvd_cert
+    (C u * X - C u : R[X]) ∣ X ^ 2 - 1 := by
+  poly_dvd_cert
 
--- A bigger one, instantly (compiled `MetaM` search; only the `ring` check is verified):
-theorem big_dvd : (X - 1 : Polynomial ℚ) ∣ (X ^ 6 - 1) := by poly_dvd_cert
-/-- info: 'big_dvd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/--
+error: poly_dvd_cert failed: dividing X ^ 2 + 1 by X - 1 leaves the remainder
+  C 2
+-/
 #guard_msgs in
-#print axioms big_dvd
+example : (X - 1 : ℚ[X]) ∣ X ^ 2 + 1 := by poly_dvd_cert
+
+/--
+error: poly_dvd_cert failed: dividing X + 1 by X ^ 2 leaves the remainder
+  C 1 + C 1 * X
+-/
+#guard_msgs in
+example : (X ^ 2 : ℚ[X]) ∣ X + 1 := by poly_dvd_cert
+
+/-- error: poly_dvd_cert: the divisor 0 is zero -/
+#guard_msgs in
+example : (0 : ℚ[X]) ∣ 0 := by poly_dvd_cert

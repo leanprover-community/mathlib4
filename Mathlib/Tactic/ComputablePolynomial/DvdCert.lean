@@ -6,241 +6,258 @@ Authors: Michail Karatarakis
 module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Tactic.Common
-public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Util.Qq
+public import Mathlib.Tactic.Ring.RingNF
 
 /-!
-# `poly_dvd_cert`: divisibility of `Polynomial K` by **symbolic certificate**
+# The `poly_dvd_cert` tactic
 
-A `polyrith`/`linarith`-style tactic: search for the quotient uncertified, then check it certified.
+`poly_dvd_cert` proves goals `p ∣ q` where `p q : R[X]` and `R` is a commutative ring.
 
-For `p q : Polynomial K` over any field `K` (coefficients may be concrete *or* symbolic), it:
+It reads `p` and `q` as lists of coefficients and computes a quotient `Q` by pseudo-division. This
+is long division of polynomials, except that before each step the dividend is multiplied by the
+leading coefficient `d` of `p`, so that no coefficient ever has to be divided. After
+`k = deg q - deg p + 1` steps this gives `d ^ k * q = p * Q + r` with `deg r < deg p`.
 
-1. parses `p`, `q` into dense vectors of coefficient **expressions** (elements of `K`);
-2. runs **pseudo-division as plain compiled Lean**, like `norm_num`'s arithmetic, so it
-   never enters the proof term and adds **no axiom**, in particular **no `native_decide`** —
-   producing
-   a quotient `Q` and the scale `d ^ δ` (`d` = leading coefficient of `p`, `δ = deg q - deg p + 1`)
-   with the universal identity `d ^ δ • q = p * Q + (remainder)`;
-3. closes the goal with `(IsUnit (C (d ^ δ))).dvd_mul_left.mp ⟨Q, by simp only [map_…]; ring⟩`, i.e.
-   verifies `C (d ^ δ) * q = p * Q` by `ring` and cancels the leading-coefficient unit.
-
-The kernel never divides. Because pseudo-division scales by powers of `d`, the certified identity is
-**division-free**, so plain `ring` checks it over the (commutative) coefficient ring. The only field
-input is that `d ^ δ` is a unit, i.e. `d ≠ 0`; this side goal is discharged automatically when it is
-a nonzero numeral or follows from a hypothesis, and otherwise is **left for the user** (e.g. a
-symbolic
-non-monic divisor needs its leading coefficient `≠ 0`). Monic divisors need nothing — they even work
-over any commutative ring, and over a commutative semiring with subtraction such as `ℕ` (where the
-certificate is still checked by `ring`, so a wrong quotient from truncated subtraction is rejected
-rather than believed).
+If `r` is not zero, the tactic fails and reports `r`. Otherwise it proves `C (d ^ k) * q = p * Q`
+with `ring1` and concludes `p ∣ q`, using that `C (d ^ k)` is a unit when `d` is. When `d = 1` the
+factor `C (d ^ k)` is left out. The computation of `Q` does not appear in the proof term: only the
+final identity is checked by `ring1`.
 -/
 
 public meta section
 
-open Lean Elab Tactic Meta Qq
+open Lean Elab Tactic Meta Qq Mathlib.Tactic
 
 namespace Polynomial.DvdCert
 
-variable {u : Level} {K : Q(Type u)}
+variable {u : Level} {R : Q(Type u)}
 
-/-! ### Smart constructors for coefficient (`K`-valued) expressions, with `0`/`1` peephole
+/-! ### Arithmetic on coefficients
 
-`cs`, `sub` and `neg` are the coefficient ring's instances, resolved once per `poly_dvd_cert`
-call so that nothing is searched for inside the pseudo-division loops. `neg` is `none` over a
-semiring that has no negation, such as `ℕ`. -/
+Coefficients are expressions of type `R`. After every operation the result is put in the normal
+form of `ring_nf`, so that a coefficient is the literal `0` exactly when `ring` can prove it is
+zero. Numerals are evaluated with `norm_num` along the way. -/
 
-private def kMul (cs : Q(CommSemiring $K)) (a b : Q($K)) : Q($K) :=
-  if a.nat? == some 0 then a
-  else if b.nat? == some 0 then b
-  else if a.nat? == some 1 then b
-  else if b.nat? == some 1 then a
-  else q($a * $b)
+/-- Put a coefficient in `ring_nf` normal form. -/
+private def normalize (e : Q($R)) : AtomM Q($R) := do
+  match ← RingNF.evalExpr? e with
+  | none => return e
+  | some r => return (← RingNF.cleanup {} r).expr
 
-private def kAdd (cs : Q(CommSemiring $K)) (a b : Q($K)) : Q($K) :=
-  if a.nat? == some 0 then b
-  else if b.nat? == some 0 then a
-  else q($a + $b)
+private def isZero (e : Q($R)) : Bool := e.nat? == some 0
 
-private def kSub (sub : Q(Sub $K)) (neg : Option Q(Neg $K)) (a b : Q($K)) : Q($K) :=
-  if b.nat? == some 0 then a
-  else if a.nat? == some 0 then
-    match neg with
-    | some _nK => q(-$b)
-    | none => q($a - $b)
-  else q($a - $b)
+private def coeffAdd (rR : Q(CommRing $R)) (a b : Q($R)) : AtomM Q($R) := normalize q($a + $b)
 
-private def kNeg (nK : Q(Neg $K)) (a : Q($K)) : Q($K) :=
-  if a.nat? == some 0 then a
-  else q(-$a)
+private def coeffSub (rR : Q(CommRing $R)) (a b : Q($R)) : AtomM Q($R) := normalize q($a - $b)
 
-/-! ### Dense polynomial arithmetic over coefficient expressions
-(index `i` ↦ coefficient of `Xⁱ`) -/
+private def coeffMul (rR : Q(CommRing $R)) (a b : Q($R)) : AtomM Q($R) := normalize q($a * $b)
 
-/-- Pointwise combine, padding the shorter vector with the zero expression `z`. -/
-private def kZip (op : Q($K) → Q($K) → Q($K)) (z : Q($K)) (a b : Array Q($K)) :
-    Array Q($K) := Id.run do
-  let n := max a.size b.size
-  let mut r := (List.replicate n z).toArray
-  for i in [0:n] do
-    r := r.set! i (op (a.getD i z) (b.getD i z))
-  return r
+private def coeffNeg (rR : Q(CommRing $R)) (a : Q($R)) : AtomM Q($R) := normalize q(-$a)
 
-private def kConv (cs : Q(CommSemiring $K)) (a b : Array Q($K)) : Array Q($K) := Id.run do
+/-! ### Arithmetic on polynomials
+
+A polynomial is stored as the array `#[a₀, a₁, ..., aₙ]` of its coefficients, where `aᵢ` is the
+coefficient of `X ^ i`. Coefficients that are zero are stored too, so the entry at index `i` is
+always the coefficient of `X ^ i`. The array may end with zeros; `trimZeros` removes them. -/
+
+/-- Combine two coefficient arrays entry by entry, treating missing entries as `0`. -/
+private def zipWithZero (rR : Q(CommRing $R)) (op : Q($R) → Q($R) → AtomM Q($R))
+    (a b : Array Q($R)) : AtomM (Array Q($R)) :=
+  (Array.range (max a.size b.size)).mapM fun i => op (a.getD i q(0)) (b.getD i q(0))
+
+private def polyAdd (rR : Q(CommRing $R)) (a b : Array Q($R)) : AtomM (Array Q($R)) :=
+  zipWithZero rR (coeffAdd rR) a b
+
+private def polySub (rR : Q(CommRing $R)) (a b : Array Q($R)) : AtomM (Array Q($R)) :=
+  zipWithZero rR (coeffSub rR) a b
+
+private def polyNeg (rR : Q(CommRing $R)) (a : Array Q($R)) : AtomM (Array Q($R)) :=
+  a.mapM (coeffNeg rR)
+
+/-- Multiply every coefficient by `c`. -/
+private def polyScale (rR : Q(CommRing $R)) (c : Q($R)) (a : Array Q($R)) :
+    AtomM (Array Q($R)) :=
+  a.mapM (coeffMul rR c)
+
+/-- Multiply by `X ^ n`, that is, put `n` zeros in front. -/
+private def polyShift (rR : Q(CommRing $R)) (n : ℕ) (a : Array Q($R)) : Array Q($R) :=
+  Array.replicate n (q(0) : Q($R)) ++ a
+
+/-- The product of two polynomials: the coefficient of `X ^ k` is the sum of `a i * b j` over
+`i + j = k`. -/
+private def polyMul (rR : Q(CommRing $R)) (a b : Array Q($R)) : AtomM (Array Q($R)) := do
   if a.isEmpty || b.isEmpty then return #[]
-  let mut r := (List.replicate (a.size + b.size - 1) (q(0) : Q($K))).toArray
-  for i in [0:a.size] do
-    for j in [0:b.size] do
-      r := r.set! (i + j) (kAdd cs r[i + j]! (kMul cs a[i]! b[j]!))
+  let mut r : Array Q($R) := Array.replicate (a.size + b.size - 1) q(0)
+  for h : i in [0:a.size] do
+    for h' : j in [0:b.size] do
+      r := r.set! (i + j) (← coeffAdd rR r[i + j]! (← coeffMul rR a[i] b[j]))
   return r
 
-private def kPow (cs : Q(CommSemiring $K)) (a : Array Q($K)) : ℕ → Array Q($K)
-  | 0 => #[q(1)]
-  | n + 1 => kConv cs a (kPow cs a n)
+private def polyPow (rR : Q(CommRing $R)) (a : Array Q($R)) : ℕ → AtomM (Array Q($R))
+  | 0 => pure #[q(1)]
+  | n + 1 => do polyMul rR a (← polyPow rR a n)
 
-/-- Drop trailing zero coefficients. -/
-private partial def trimZeros (a : Array Q($K)) : Array Q($K) :=
-  if 0 < a.size then
-    if a[a.size - 1]!.nat? == some 0 then trimZeros a.pop else a
-  else a
+/-- Drop the zero coefficients at the end of the array. -/
+private def trimZeros (a : Array Q($R)) : Array Q($R) :=
+  a.popWhile isZero
 
-/-- Parse a `Polynomial K` expression into a dense vector of coefficient expressions in `K`. -/
-private partial def toCoeffs (cs : Q(CommSemiring $K)) (sub : Q(Sub $K))
-    (neg : Option Q(Neg $K)) (e : Expr) : MetaM (Array Q($K)) := do
+/-- Read a polynomial `e : R[X]` as its array of coefficients. -/
+private partial def toCoeffs (rR : Q(CommRing $R)) (e : Expr) : AtomM (Array Q($R)) := do
   match e.getAppFnArgs with
-  | (``HAdd.hAdd, #[_, _, _, _, a, b]) =>
-      return kZip (kAdd cs) q(0) (← toCoeffs cs sub neg a) (← toCoeffs cs sub neg b)
-  | (``HSub.hSub, #[_, _, _, _, a, b]) =>
-      return kZip (kSub sub neg) q(0) (← toCoeffs cs sub neg a) (← toCoeffs cs sub neg b)
-  | (``HMul.hMul, #[_, _, _, _, a, b]) =>
-      return kConv cs (← toCoeffs cs sub neg a) (← toCoeffs cs sub neg b)
-  | (``HPow.hPow, #[_, _, _, _, a, k]) =>
-      let some n := k.nat? | throwError "poly_dvd_cert: non-literal exponent {k}"
-      return kPow cs (← toCoeffs cs sub neg a) n
-  | (``Neg.neg, #[_, _, a]) =>
-      let some nK := neg | throwError "poly_dvd_cert: `{K}` has no negation"
-      return (← toCoeffs cs sub neg a).map (kNeg nK)
+  | (``HAdd.hAdd, #[_, _, _, _, a, b]) => polyAdd rR (← toCoeffs rR a) (← toCoeffs rR b)
+  | (``HSub.hSub, #[_, _, _, _, a, b]) => polySub rR (← toCoeffs rR a) (← toCoeffs rR b)
+  | (``HMul.hMul, #[_, _, _, _, a, b]) => polyMul rR (← toCoeffs rR a) (← toCoeffs rR b)
+  | (``HPow.hPow, #[_, _, _, _, a, n]) =>
+    let some n := n.nat? | throwError "poly_dvd_cert: the exponent {n} is not a numeral"
+    polyPow rR (← toCoeffs rR a) n
+  | (``Neg.neg, #[_, _, a]) => polyNeg rR (← toCoeffs rR a)
   | (``Polynomial.X, _) => pure #[q(0), q(1)]
   | (``DFunLike.coe, #[_, _, _, _, f, c]) =>
-      match f.getAppFnArgs with
-      | (``Polynomial.C, _) => pure #[c]                            -- `C c`  ↦  constant `c`
-      | (``algebraMap, _) => pure #[c]                              -- `algebraMap _ _ c`  ↦  `c`
-      | (``Polynomial.monomial, #[_, _, n]) =>                     -- `monomial k c` ↦ `c * X ^ k`
-          let some k := n.nat? | throwError "poly_dvd_cert: non-literal monomial degree {n}"
-          pure ((List.replicate k (q(0) : Q($K))).toArray.push c)
-      | _ => throwError "poly_dvd_cert: cannot parse {e}"
-  | (``OfNat.ofNat, #[_, lit, _]) => pure #[← mkAppOptM ``OfNat.ofNat #[some K, some lit, none]]
-  | (``Nat.cast, #[_, _, n]) => pure #[← mkAppOptM ``Nat.cast #[some K, none, some n]]
-  | (``Int.cast, #[_, _, n]) => pure #[← mkAppOptM ``Int.cast #[some K, none, some n]]
-  | _ => throwError "poly_dvd_cert: cannot parse polynomial {e}"
+    match f.getAppFnArgs with
+    -- `C c` and `algebraMap R R[X] c` are the constant polynomial `c`
+    | (``Polynomial.C, _) | (``algebraMap, _) => pure #[← normalize (R := R) c]
+    -- `monomial n c` is `c * X ^ n`
+    | (``Polynomial.monomial, #[_, _, n]) =>
+      let some n := n.nat? | throwError "poly_dvd_cert: the degree {n} is not a numeral"
+      pure (polyShift rR n #[← normalize (R := R) c])
+    | _ => throwError "poly_dvd_cert: cannot read {e} as a polynomial"
+  | (``OfNat.ofNat, #[_, n, _]) =>
+    have n : Q(ℕ) := n
+    pure #[← normalize q(($n : $R))]
+  | (``Nat.cast, #[_, _, n]) =>
+    have n : Q(ℕ) := n
+    pure #[← normalize q(($n : $R))]
+  | (``Int.cast, #[_, _, n]) =>
+    have n : Q(ℤ) := n
+    pure #[← normalize q(($n : $R))]
+  | _ => throwError "poly_dvd_cert: cannot read {e} as a polynomial"
 
-/-- Pseudo-division `lc p ^ δ • q = p * Q + R` over the coefficient ring (no division): returns
-the quotient vector `Q`, where `δ = deg q - deg p + 1`. Expects `pc`, `qc` trimmed and `pc`
-nonempty. -/
-private def pseudoQuotient (cs : Q(CommSemiring $K)) (sub : Q(Sub $K))
-    (neg : Option Q(Neg $K)) (pc qc : Array Q($K)) : Array Q($K) := Id.run do
-  let dp := pc.size - 1
-  let dq := qc.size - 1
-  let d := pc[dp]!
-  let δ := dq - dp + 1
-  let mut quot := (List.replicate δ (q(0) : Q($K))).toArray
-  let mut R := qc
-  for k in [0:δ] do
-    let w := dq - k
-    let lc := R[w]!
-    let shift := w - dp
-    quot := quot.map (kMul cs d)
-    quot := quot.set! shift (kAdd cs quot[shift]! lc)
-    R := R.map (kMul cs d)
-    for i in [0:dp + 1] do
-      R := R.set! (i + shift) (kSub sub neg R[i + shift]! (kMul cs lc pc[i]!))
-  return quot
+/-- Pseudo-division of `q` by `p`, where `p` has no zero coefficients at the end and is not empty.
 
-/-- Prove `p ∣ q` for `p q : Polynomial K` (any field `K`) by searching for the quotient with
-pseudo-division and certifying the division-free identity `C (lc p ^ δ) * q = p * Q` with
-`ring`, then cancelling the leading-coefficient unit. Axiom-free; never `native_decide`. -/
-elab "poly_dvd_cert" : tactic => withMainContext do
-  let g ← getMainGoal
-  let tgt ← whnfR (← g.getType)
+Let `d` be the leading coefficient of `p` and `k = deg q - deg p + 1` (or `0` if `deg q < deg p`).
+Returns `(Q, r)` with `d ^ k * q = p * Q + r` and `deg r < deg p`; the remainder `r` is trimmed. -/
+private def pseudoDivide (rR : Q(CommRing $R)) (p q : Array Q($R)) :
+    AtomM (Array Q($R) × Array Q($R)) := do
+  let degP := p.size - 1
+  let d := p[degP]!
+  let k := q.size - degP
+  let mut quot : Array Q($R) := #[]
+  let mut rem := q
+  -- Each step keeps `d ^ i * q = p * quot + rem` and kills the coefficient of `X ^ (deg q - i)`
+  -- in `rem`: if `c` is that coefficient, replace `quot` by `d * quot + c * X ^ s` and `rem` by
+  -- `d * rem - c * X ^ s * p`, where `s = deg q - i - deg p`.
+  for i in [0:k] do
+    let s := q.size - 1 - i - degP
+    let c := rem.getD (s + degP) q(0)
+    quot ← polyAdd rR (← polyScale rR d quot) (polyShift rR s #[c])
+    rem ← polySub rR (← polyScale rR d rem) (polyShift rR s (← polyScale rR c p))
+  return (quot, trimZeros rem)
+
+/-- The polynomial `C a₀ + C a₁ * X + ... + C aₙ * X ^ n`, leaving out the zero terms. -/
+private def ofCoeffs (rR : Q(CommRing $R)) (a : Array Q($R)) : Q(Polynomial $R) := Id.run do
+  let mut terms : Array Q(Polynomial $R) := #[]
+  for h : i in [0:a.size] do
+    let c := a[i]
+    if isZero c then continue
+    have n : Q(ℕ) := mkNatLit i
+    terms := terms.push <|
+      if i = 0 then q(Polynomial.C ($c))
+      else if i = 1 then q(Polynomial.C ($c) * Polynomial.X)
+      else q(Polynomial.C ($c) * Polynomial.X ^ $n)
+  if h : 0 < terms.size then
+    return terms[1:].foldl (fun s t => q($s + $t)) terms[0]
+  return q(0)
+
+/--
+`poly_dvd_cert` proves a goal `p ∣ q`, where `p q : R[X]` and `R` is a commutative ring.
+
+The polynomials `p` and `q` must be built from `X`, `C a`, `algebraMap R R[X] a`, `monomial n a`,
+numerals, casts of natural numbers and integers, `+`, `-`, `*`, negation and powers with numeral
+exponents. The coefficients `a` can be any terms of `R`: they are treated like `ring` treats them.
+
+The tactic divides `q` by `p` and then checks `q = p * Q` (or `C (d ^ k) * q = p * Q`, see below)
+with `ring1`, where `Q` is the quotient it found. It fails if the goal does not have this form, if
+`p` is zero, or if the division leaves a nonzero remainder; in the last case the error shows the
+remainder.
+
+If the leading coefficient `d` of `p` is not `1`, the tactic multiplies `q` by `d ^ k` to avoid
+dividing coefficients, and then needs `d` to be a unit. It tries to prove this from a hypothesis
+`IsUnit d` or `d ≠ 0`, from `d = -1`, or with `norm_num`. If this fails, the goal `IsUnit d`, or
+`d ≠ 0` when `R` is a field, is left to the user.
+
+```lean
+example : (X - 1 : ℤ[X]) ∣ X ^ 2 - 1 := by poly_dvd_cert
+example (a : ℚ) (ha : a ≠ 0) : (C a * X - C a) ∣ X ^ 2 - 1 := by poly_dvd_cert
+```
+-/
+elab (name := polyDvdCert) "poly_dvd_cert" : tactic => withMainContext do
+  let tgt ← whnfR (← getMainTarget)
   let (``Dvd.dvd, #[ty, _, p, q]) := tgt.getAppFnArgs
-    | throwError "poly_dvd_cert: goal is not `p ∣ q`"
-  let (``Polynomial, #[KE, _]) := ty.getAppFnArgs
-    | throwError "poly_dvd_cert: not a divisibility of polynomials"
-  let .sort (.succ u) ← whnf (← inferType KE) | throwError "poly_dvd_cert: `{KE}` is not a type"
-  have K : Q(Type u) := KE
-  have cs : Q(CommSemiring $K) := ← synthInstanceQ q(CommSemiring $K)
-  let some sub ← synthInstanceQ? q(Sub $K)
-    | throwError "poly_dvd_cert: `{K}` has no subtraction, so pseudo-division is unavailable"
-  let neg ← synthInstanceQ? q(Neg $K)
-  let pc := trimZeros (← toCoeffs cs sub neg p)
-  let qc := trimZeros (← toCoeffs cs sub neg q)
-  if pc.isEmpty then throwError "poly_dvd_cert: divisor is the zero polynomial"
-  let dp := pc.size - 1
-  let d := pc[dp]!
-  -- Build the quotient. `scale = none` ⇒ a division-free witness `q = p * Q` (monic divisor, or
-  -- `deg q < deg p`), which works over *any commutative ring*. `scale = some (lc p ^ δ)` ⇒ the
-  -- denominator-cleared identity, needing the leading coefficient to be a unit (a field).
-  let (quot, scale) : Array Q($K) × Option Q($K) :=
-    if qc.isEmpty || qc.size - 1 < dp then
-      (#[], none)                            -- `deg q < deg p`: quotient `0`, witness `q = p * 0`
+    | throwError "poly_dvd_cert: the goal is not of the form `p ∣ q`"
+  let (``Polynomial, #[R, _]) := ty.getAppFnArgs
+    | throwError "poly_dvd_cert: the goal is not a divisibility of polynomials"
+  let .sort (.succ u) ← whnf (← inferType R) | throwError "poly_dvd_cert: {R} is not a type"
+  have R : Q(Type u) := R
+  let some rR ← synthInstanceQ? q(CommRing $R)
+    | throwError "poly_dvd_cert: {R} is not a commutative ring"
+  let (pc, qc, quot, rem) ← AtomM.run .reducible do
+    let pc := trimZeros (← toCoeffs rR p)
+    let qc := trimZeros (← toCoeffs rR q)
+    if pc.isEmpty then throwError "poly_dvd_cert: the divisor {p} is zero"
+    let (quot, rem) ← pseudoDivide rR pc qc
+    return (pc, qc, quot, rem)
+  let d := pc[pc.size - 1]!
+  let k := qc.size - (pc.size - 1)
+  let scaled := k ≠ 0 && d.nat? != some 1
+  unless rem.isEmpty do
+    if scaled then
+      throwError "poly_dvd_cert failed: dividing {d} ^ {k} * ({q}) by {p} leaves the \
+        remainder{indentExpr (ofCoeffs rR rem)}"
     else
-      let dq := qc.size - 1
-      let quot := pseudoQuotient cs sub neg pc qc
-      if d.nat? == some 1 then (quot, none)      -- monic: `d ^ δ = 1`, no scaling needed
-      else
-        have δ : Q(ℕ) := mkNatLit (dq - dp + 1)
-        (quot, some q($d ^ $δ))
-  -- reflect the quotient back to a `Polynomial K` term `∑ C (Qᵢ) * X ^ i`
-  let mut terms : Array Q(Polynomial $K) := #[]
-  for i in [0:quot.size] do
-    if quot[i]!.nat? == some 0 then continue
-    have c : Q($K) := quot[i]!
-    terms := terms.push <| if i == 0 then q(Polynomial.C ($c)) else
-      have n : Q(ℕ) := mkNatLit i
-      q(Polynomial.C ($c) * Polynomial.X ^ $n)
-  let Qexpr : Q(Polynomial $K) :=
-    if terms.isEmpty then q(0) else terms[1:].foldl (fun a b => q($a + $b)) terms[0]!
-  let Qstx ← Term.exprToSyntax Qexpr
-  -- the `ring` check that the reflected witness is correct, after pushing `C` to atoms/numerals;
-  -- a failure here means the computed quotient does not check out, i.e. `p` does not divide `q`.
-  let runCert : TacticM Unit := do
-    try
-      evalTactic (← `(tactic| case hcert =>
-        set_option linter.unusedSimpArgs false in
-          (simp only [map_mul, map_add, map_sub, map_neg, map_pow, map_one, map_zero, map_ofNat,
-            map_natCast, map_intCast]; ring)))
-    catch _ =>
-      throwError "poly_dvd_cert: `{p}` does not divide `{q}` (the certificate identity failed)"
-  match scale with
-  | none =>
-    -- division-free: `p ∣ q` via the witness `⟨Q, (q = p * Q)⟩`
-    evalTactic (← `(tactic| refine ⟨$Qstx, ?hcert⟩))
-    runCert
-  | some scaleExpr =>
-    -- denominator-cleared: cancel the unit `C (lc p ^ δ)`, then check `C (lc p ^ δ) * q = p * Q`
-    let scaleStx ← Term.exprToSyntax scaleExpr
-    let Kstx ← Term.exprToSyntax K
+      throwError "poly_dvd_cert failed: dividing {q} by {p} leaves the \
+        remainder{indentExpr (ofCoeffs rR rem)}"
+  let quotStx ← Term.exprToSyntax (ofCoeffs rR quot)
+  let g :: rest ← getUnsolvedGoals | throwError "poly_dvd_cert: no goals"
+  setGoals [g]
+  if scaled then
+    have d : Q($R) := d
+    have k : Q(ℕ) := mkNatLit k
+    let unitStx ← Term.exprToSyntax q(Polynomial.C ($d ^ $k))
     evalTactic (← `(tactic|
-      refine (?hunit : IsUnit (Polynomial.C $scaleStx : Polynomial $Kstx)).dvd_mul_left.mp
-        ⟨$Qstx, ?hcert⟩))
-    runCert
-    -- discharge `IsUnit (C (lc ^ δ))`: reduce to `IsUnit lc`, then try units valid over any
-    -- comm ring
-    -- (a hypothesis, `±1`) and finally the field route `lc ≠ 0`; leave a clean residual otherwise.
-    evalTactic (← `(tactic| case hunit =>
+      refine (?_ : IsUnit $unitStx).dvd_mul_left.mp ⟨$quotStx, ?_⟩))
+  else
+    evalTactic (← `(tactic| refine ⟨$quotStx, ?_⟩))
+  let newGoals ← getGoals
+  -- The new goals are the identity `C (d ^ k) * q = p * Q` (or `q = p * Q`) and possibly
+  -- `IsUnit (C (d ^ k))`.
+  let isEq (g : MVarId) : MetaM Bool := return (← instantiateMVars (← g.getType)).isAppOf ``Eq
+  let certGoals ← newGoals.filterM fun g => isEq g
+  let unitGoals ← newGoals.filterM fun g => return !(← isEq g)
+  -- Check the identity with `ring1`. It treats `C a` as an atom, so first write `monomial` and
+  -- `algebraMap` in terms of `C`, push `C` inside the coefficients and evaluate numerals.
+  setGoals certGoals
+  try
+    withoutRecover <| evalTactic (← `(tactic|
+      ((try norm_num only [map_add, map_sub, map_neg, map_mul, map_pow, map_one, map_zero,
+          map_ofNat, map_natCast, map_intCast, Polynomial.algebraMap_eq,
+          ← Polynomial.C_mul_X_pow_eq_monomial]) <;> ring1)))
+  catch e =>
+    throwError "poly_dvd_cert failed to check the quotient{indentExpr (ofCoeffs rR quot)}\n\
+      with `ring1`: {e.toMessageData}"
+  -- Reduce `IsUnit (C (d ^ k))` to `IsUnit d` and try to prove it. Whatever is left goes back
+  -- to the user.
+  setGoals unitGoals
+  for _ in unitGoals do
+    evalTactic (← `(tactic| (
       apply Polynomial.isUnit_C.mpr
       apply IsUnit.pow
       first
         | assumption
-        | exact isUnit_one
         | exact isUnit_one.neg
         | (rw [isUnit_iff_ne_zero]
-           first | assumption | (apply pow_ne_zero <;> assumption) | norm_num | skip)
-        | skip))
-
-attribute [nolint defsWithUnderscore] tacticPoly_dvd_cert
+           first | assumption | (norm_num; done) | skip)
+        | skip)))
+  setGoals ((← getGoals) ++ rest)
 
 end Polynomial.DvdCert
