@@ -11,6 +11,9 @@ public import Mathlib.Data.DFinsupp.Module
 
 import Mathlib.Algebra.Order.Pi
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise order on finitely supported dependent functions
 
@@ -102,7 +105,7 @@ instance [∀ i, SemilatticeInf (α i)] : SemilatticeInf (Π₀ i, α i) :=
 lemma coe_inf [∀ i, SemilatticeInf (α i)] (f g : Π₀ i, α i) : f ⊓ g = ⇑f ⊓ g := rfl
 
 theorem inf_apply [∀ i, SemilatticeInf (α i)] (f g : Π₀ i, α i) (i : ι) : (f ⊓ g) i = f i ⊓ g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 instance [∀ i, SemilatticeSup (α i)] : SemilatticeSup (Π₀ i, α i) :=
   { (inferInstance : PartialOrder (DFinsupp α)) with
@@ -115,7 +118,7 @@ instance [∀ i, SemilatticeSup (α i)] : SemilatticeSup (Π₀ i, α i) :=
 lemma coe_sup [∀ i, SemilatticeSup (α i)] (f g : Π₀ i, α i) : f ⊔ g = ⇑f ⊔ g := rfl
 
 theorem sup_apply [∀ i, SemilatticeSup (α i)] (f g : Π₀ i, α i) (i : ι) : (f ⊔ g) i = f i ⊔ g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 section Lattice
 variable [∀ i, Lattice (α i)] (f g : Π₀ i, α i)
@@ -246,7 +249,7 @@ instance tsub : Sub (Π₀ i, α i) :=
 variable {α}
 
 theorem tsub_apply (f g : Π₀ i, α i) (i : ι) : (f - g) i = f i - g i :=
-  zipWith_apply _ _ _ _ _
+  zipWith_apply ..
 
 @[simp, norm_cast]
 theorem coe_tsub (f g : Π₀ i, α i) : ⇑(f - g) = f - g := by

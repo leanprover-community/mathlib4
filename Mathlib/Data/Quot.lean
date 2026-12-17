@@ -9,6 +9,9 @@ public import Mathlib.Basic.Unique
 public import Mathlib.Logic.Relation
 public import Mathlib.Util.Notation3
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotient types
 
@@ -190,7 +193,7 @@ instance (r : α → α → Prop) (s : β → β → Prop) (q₁ : Quot r) (q₂
     (ha : ∀ a b₁ b₂, s b₁ b₂ → f a b₁ = f a b₂) (hb : ∀ a₁ a₂ b, r a₁ a₂ → f a₁ b = f a₂ b)
     [∀ a, DecidablePred (f a)] :
     Decidable (Quot.liftOn₂ q₁ q₂ f ha hb) :=
-  Quot.lift₂.decidablePred _ _ _ _ _ _ _
+  Quot.lift₂.decidablePred ..
 
 end Quot
 

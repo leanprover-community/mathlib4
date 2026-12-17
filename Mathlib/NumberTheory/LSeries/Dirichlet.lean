@@ -12,6 +12,9 @@ public import Mathlib.NumberTheory.LSeries.Positivity
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Mathlib.NumberTheory.SumPrimeReciprocals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # L-series of Dirichlet characters and arithmetic functions
 

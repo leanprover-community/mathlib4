@@ -32,7 +32,7 @@ We only need `R` to be `p`-adically complete.
 
 Establish that our definition (explicit construction of `θ mod p ^ n`) agrees with the
 deformation-theoretic approach via the cotangent complex, as in
-[Bhatt, *Lecture notes for a class on perfectoid spaces*.
+[Bhatt, _Lecture notes for a class on perfectoid spaces_.
 Remark 6.1.7](https://www.math.ias.edu/~bhatt/teaching/mat679w17/lectures.pdf).
 
 ## Tags
@@ -41,9 +41,9 @@ Fontaine's theta map, perfectoid theory, p-adic Hodge theory
 
 ## References
 
-* [Fontaine, *Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
-  Construction d'un Anneau de Barsotti-Tate*][fontaine1982certains]
-* [Fontaine, *Le corps des périodes p-adiques*][fontaine1994corps]
+* [Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
+  Construction d'un Anneau de Barsotti-Tate_][fontaine1982certains]
+* [Fontaine, _Le corps des périodes p-adiques_][fontaine1994corps]
 -/
 
 @[expose] public section

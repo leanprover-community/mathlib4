@@ -11,6 +11,9 @@ public meta import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Tactic.Bound.Attribute
 public import Mathlib.Tactic.Linarith.Frontend
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `bound` tactic
 
@@ -210,7 +213,8 @@ def boundConfig : Aesop.Options := {
 
 end Mathlib.Tactic.Bound
 
-/-- `bound` tactic for proving inequalities via straightforward recursion on expression structure.
+/--
+`bound` tactic for proving inequalities via straightforward recursion on expression structure.
 
 An example use case is
 
@@ -227,6 +231,7 @@ lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
 ```
 
 `bound` is built on top of `aesop`, and uses
+
 1. Apply lemmas registered via the `@[bound]` attribute
 2. Forward lemmas registered via the `@[bound_forward]` attribute
 3. Local hypotheses from the context

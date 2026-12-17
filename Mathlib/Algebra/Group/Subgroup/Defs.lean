@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Set.Inclusion
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgroups
 
@@ -24,24 +27,22 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `A` is an `AddGroup`
+* `A` is an `AddGroup`
 
-- `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
+* `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
 * `Subgroup G` : the type of subgroups of a group `G`
-
 * `AddSubgroup A` : the type of subgroups of an additive group `A`
-
 * `Subgroup.subtype` : the natural group homomorphism from a subgroup of group `G` to `G`
 
 ## Implementation notes
@@ -332,7 +333,7 @@ initialize_simps_projections AddSubgroup (carrier → coe, as_prefix coe)
 /-- The actual `Subgroup` obtained from an element of a `SubgroupClass` -/
 @[to_additive (attr := simps) /-- The actual `AddSubgroup` obtained from an element of a
 `AddSubgroupClass` -/]
-def ofClass {S G : Type*} [Group G] [SetLike S G] [SubgroupClass S G]
+protected def ofClass {S G : Type*} [Group G] [SetLike S G] [SubgroupClass S G]
     (s : S) : Subgroup G :=
   ⟨⟨⟨s, MulMemClass.mul_mem⟩, OneMemClass.one_mem s⟩, InvMemClass.inv_mem⟩
 
