@@ -9,6 +9,10 @@ public meta import ProofWidgets.Component.Basic
 public import Mathlib.Tactic.Widget.SelectPanelUtils
 
 meta import ProofWidgets.Component.OfRpcMethod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # CongrM widget
 
 This file defines a `congrm?` tactic that displays a widget panel allowing to generate
@@ -19,8 +23,7 @@ public meta section
 
 open Lean Meta Server ProofWidgets
 
-
-/-! ### CongrM widget -/
+/-! ## CongrM widget -/
 
 /-- Return the link text and inserted text above and below of the congrm widget. -/
 @[nolint unusedArguments]

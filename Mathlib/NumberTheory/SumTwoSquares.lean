@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sums of two squares
 
@@ -26,7 +29,6 @@ natural number such that `-1` is a square modulo `b`; see `Nat.eq_sq_add_sq_iff_
 
 public section
 
-
 section Fermat
 
 open GaussianInt
@@ -41,9 +43,8 @@ theorem Nat.Prime.sq_add_sq {p : ℕ} [Fact p.Prime] (hp : p % 4 ≠ 3) :
 end Fermat
 
 /-!
-### Generalities on sums of two squares
+## Generalities on sums of two squares
 -/
-
 
 section General
 
@@ -64,9 +65,8 @@ theorem Nat.sq_add_sq_mul {a b x y u v : ℕ} (ha : a = x ^ 2 + y ^ 2) (hb : b =
 end General
 
 /-!
-### Results on when -1 is a square modulo a natural number
+## Results on when -1 is a square modulo a natural number
 -/
-
 
 section NegOneSquare
 
@@ -139,9 +139,8 @@ theorem ZMod.isSquare_neg_one_iff' {n : ℕ} (hn : Squarefree n) :
     exact help p q hp hq
 
 /-!
-### Relation to sums of two squares
+## Relation to sums of two squares
 -/
-
 
 /-- If `-1` is a square modulo the natural number `n`, then `n` is a sum of two squares. -/
 theorem Nat.eq_sq_add_sq_of_isSquare_mod_neg_one {n : ℕ} (h : IsSquare (-1 : ZMod n)) :
@@ -199,9 +198,8 @@ theorem Nat.eq_sq_add_sq_iff_eq_sq_mul {n : ℕ} :
 end NegOneSquare
 
 /-!
-### Characterization in terms of the prime factorization
+## Characterization in terms of the prime factorization
 -/
-
 
 section Main
 
@@ -218,7 +216,7 @@ theorem Nat.eq_sq_add_sq_iff {n : ℕ} :
   refine eq_sq_add_sq_iff_eq_sq_mul.trans ⟨fun ⟨a, b, h₁, h₂⟩ q hq h ↦ ?_, fun H ↦ ?_⟩
   · have : Fact q.Prime := ⟨prime_of_mem_primeFactors hq⟩
     have : q ∣ b → q ∈ b.primeFactors := by grind
-    grind (splits := 10) [multiplicity_mul, multiplicity_pow,
+    grind [multiplicity_mul, multiplicity_pow,
       multiplicity_eq_zero_of_not_dvd, mod_four_ne_three_of_mem_primeFactors_of_isSquare_neg_one]
   · obtain ⟨b, a, hb₀, ha₀, hab, hb⟩ := sq_mul_squarefree_of_pos hn₀
     refine ⟨a, b, hab.symm, ZMod.isSquare_neg_one_iff_forall_mem_primeFactors_mod_four_ne_three hb

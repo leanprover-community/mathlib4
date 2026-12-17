@@ -11,8 +11,10 @@ public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 import Mathlib.Topology.Algebra.Group.Units
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Topological monoids with open units
 
 We say that a topological monoid `M` has open units (`IsOpenUnits`) if `Mˣ` is open in `M` and
@@ -77,15 +79,15 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   simp only [Homeomorph.comap_nhds_eq, Homeomorph.symm_symm, MulOpposite.opHomeomorph_apply,
     MulOpposite.op_one, and_self, Set.image_add_left] at this
   have : ∃ n₁ n₂, ∀ (u : Rˣ), (-1 + u : R) ∈ I ^ n₁ → (-1 + u⁻¹ : R) ∈ I ^ n₂ → ↑u ∈ s := by
-    simpa [Set.subset_def, forall_comm (β := Rˣ), forall_comm (β := _ = _)] using
-      (((this.comap (Units.embedProduct R)).map (Units.coeHom R)).1 _).mp hs
+    simpa [Set.subset_def] using
+      (((this.comap (Units.embedProduct R)).map (Units.coeHom R)).mem_iff' _).mp hs
   obtain ⟨n, hn, hn'⟩ : ∃ n ≠ 0, ∀ (u : Rˣ), (-1 + u : R) ∈ I ^ n →
       (-1 + u⁻¹ : R) ∈ I ^ n → ↑u ∈ s := by
     obtain ⟨n₁, n₂, H⟩ := this
     exact ⟨n₁ ⊔ n₂ ⊔ 1, by simp, fun u h₁ h₂ ↦ H u
       (Ideal.pow_le_pow_right (by simp) h₁)
       (Ideal.pow_le_pow_right (by simp) h₂)⟩
-  rw [H.1]
+  rw [H.mem_iff']
   refine ⟨n, trivial, ?_⟩
   rintro _ ⟨x, hx, rfl⟩
   have := Ring.mem_jacobson_iff.mp (hI (Ideal.pow_le_self hn hx)) 1
@@ -99,7 +101,7 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   exact Ideal.mul_mem_left _ _ hx
 
 /-!
-### Units of products
+## Units of products
 
 This section contains the instances that the units in a product of two or finitely many topological
 monoids with open units are open.

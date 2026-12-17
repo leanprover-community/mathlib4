@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Homology.CommSq
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The exact sequence attached to a pushout square
 
@@ -25,7 +28,6 @@ l|    |r
 
 We study the associated exact sequence `X₁ ⟶ X₂ ⊞ X₃ ⟶ X₄ ⟶ 0`.
 We also show that the induced morphism `kernel t ⟶ kernel b` is an epimorphism.
-
 -/
 
 public section
@@ -56,8 +58,6 @@ lemma exact_shortComplex (h : IsPushout t l r b) : h.shortComplex.Exact :=
   h.shortComplex.exact_of_g_is_cokernel
     h.isColimitCokernelCofork
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a pushout square in an abelian category
 ```
 X₁ ⟶ X₂
@@ -81,6 +81,7 @@ lemma hom_eq_add_up_to_refinements (h : IsPushout t l r b) {T : C} (x₄ : T ⟶
 
 /--
 Given a commutative diagram in an abelian category
+
 ```
 X₁ ⟶ X₂
 |    |  \
@@ -90,6 +91,7 @@ X₃ ⟶ X₄   \
   \     \> X₅
    \_____>
 ```
+
 where the top/left square is a pushout square,
 the outer square involving `X₁`, `X₂`, `X₃` and `X₅`
 is a pullback square, and `X₂ ⟶ X₅` is mono,
@@ -135,7 +137,7 @@ namespace Abelian
 variable {X₁ X₂ X₃ X₄ : C} {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
 
 lemma mono_cokernel_map_of_isPullback (sq : IsPullback t l r b) :
-    Mono (cokernel.map _ _ _ _ sq.w) := by
+    Mono (cokernel.map _ _ _ _ sq.w.symm) := by
   rw [Preadditive.mono_iff_cancel_zero]
   intro A₀ z hz
   obtain ⟨A₁, π₁, _, x₂, hx₂⟩ :=
@@ -143,7 +145,7 @@ lemma mono_cokernel_map_of_isPullback (sq : IsPullback t l r b) :
   have : (ShortComplex.mk _ _ (cokernel.condition b)).Exact :=
     ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel b)
   obtain ⟨A₂, π₂, _, x₃, hx₃⟩ := this.exact_up_to_refinements (x₂ ≫ r) (by
-    simpa [hz] using hx₂.symm =≫ cokernel.map _ _ _ _ sq.w)
+    simpa [hz] using hx₂.symm =≫ cokernel.map _ _ _ _ sq.w.symm)
   obtain ⟨x₁, hx₁, rfl⟩ := sq.exists_lift (π₂ ≫ x₂) x₃ (by simpa)
   simp [← cancel_epi π₁, ← cancel_epi π₂, hx₂, ← reassoc_of% hx₁]
 

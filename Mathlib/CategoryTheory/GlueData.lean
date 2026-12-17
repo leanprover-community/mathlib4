@@ -10,17 +10,18 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
 import Mathlib.CategoryTheory.Limits.Types.Coproducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gluing data
 
 We define `GlueData` as a family of data needed to glue topological spaces, schemes, etc. We
 provide the API to realize it as a multispan diagram, and also state lemmas about its
 interaction with a functor that preserves certain pullbacks.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -189,7 +190,6 @@ end
 theorem types_π_surjective (D : GlueData Type*) : Function.Surjective D.π :=
   (epi_iff_surjective _).mp inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem types_ι_jointly_surjective (D : GlueData (Type v)) (x : D.glued) :
     ∃ (i : _) (y : D.U i), D.ι i y = x := by
   delta CategoryTheory.GlueData.ι

@@ -8,10 +8,16 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.InductiveDimension.Classes
 
+import Mathlib.Logic.Function.Const
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Totally disconnected and totally separated topological spaces
 
 ## Main definitions
+
 We define the following properties for sets in a topological space:
 
 * `IsTotallyDisconnected`: all of its connected components are singletons.
@@ -44,7 +50,7 @@ theorem isTotallyDisconnected_singleton {x} : IsTotallyDisconnected ({x} : Set �
   subsingleton_singleton.anti ht
 
 /-- A space is totally disconnected if all of its connected components are singletons. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000047]
 class TotallyDisconnectedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally disconnected space is totally disconnected. -/
   isTotallyDisconnected_univ : IsTotallyDisconnected (univ : Set α)
@@ -95,7 +101,7 @@ theorem totallyDisconnectedSpace_iff_connectedComponent_subsingleton :
     TotallyDisconnectedSpace α ↔ ∀ x : α, (connectedComponent x).Subsingleton := by
   constructor
   · intro h x
-    apply h.1
+    apply h.isTotallyDisconnected_univ
     · exact subset_univ _
     exact isPreconnected_connectedComponent
   intro h; constructor
@@ -141,7 +147,7 @@ noncomputable def TotallyDisconnectedSpace.continuousMapEquivOfConnectedSpace
     C(X, Y) ≃ Y where
   toFun f := f (Classical.arbitrary _)
   invFun y := ⟨fun _ ↦ y, by fun_prop⟩
-  left_inv f := ContinuousMap.ext (TotallyDisconnectedSpace.eq_of_continuous _ f.2 _)
+  left_inv f := ContinuousMap.ext (TotallyDisconnectedSpace.eq_of_continuous _ (map_continuous f) _)
   right_inv _ := rfl
 
 theorem isTotallyDisconnected_of_image [TopologicalSpace β] {f : α → β} (hf : ContinuousOn f s)
@@ -211,7 +217,8 @@ alias IsTotallySeparated.isTotallyDisconnected := isTotallyDisconnected_of_isTot
 
 /-- A space is totally separated if any two points can be separated by two disjoint open sets
 covering the whole space. -/
-@[mk_iff] class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
+@[mk_iff, pibase topology P000048]
+class TotallySeparatedSpace (α : Type u) [TopologicalSpace α] : Prop where
   /-- The universal set `Set.univ` in a totally separated space is totally separated. -/
   isTotallySeparated_univ : IsTotallySeparated (univ : Set α)
 
@@ -240,7 +247,6 @@ theorem exists_isClopen_of_totally_separated {α : Type*} [TopologicalSpace α]
   totallySeparatedSpace_iff_exists_isClopen.mp ‹_›
 
 end TotallySeparated
-
 
 variable [TopologicalSpace β] [TotallyDisconnectedSpace β] {f : α → β}
 
@@ -332,9 +338,14 @@ theorem IsPreconnected.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopolo
   (hs.image f hf).subsingleton (mem_image_of_mem f hx) (mem_image_of_mem f hy)
 
 /-- A `PreconnectedSpace` version of `isPreconnected.constant` -/
+theorem Continuous.isConst_of_preconnectedSpace {Y : Type*} [TopologicalSpace Y]
+    [DiscreteTopology Y] [PreconnectedSpace α] {f : α → Y} (hf : Continuous f) : f.IsConst :=
+  fun _ _ ↦ isPreconnected_univ.constant hf.continuousOn trivial trivial
+
+@[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-11-09")]
 theorem PreconnectedSpace.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopology Y]
     (hp : PreconnectedSpace α) {f : α → Y} (hf : Continuous f) {x y : α} : f x = f y :=
-  IsPreconnected.constant hp.isPreconnected_univ (Continuous.continuousOn hf) trivial trivial
+  hf.isConst_of_preconnectedSpace x y
 
 /-- Refinement of `IsPreconnected.constant` only assuming the map factors through a
 discrete subset of the target. -/
@@ -342,9 +353,10 @@ theorem IsPreconnected.constant_of_mapsTo {S : Set α} (hS : IsPreconnected S)
     {β} [TopologicalSpace β] {T : Set β} (hT : IsDiscrete T) {f : α → β} (hc : ContinuousOn f S)
     (hTm : MapsTo f S T) {x y : α} (hx : x ∈ S) (hy : y ∈ S) : f x = f y := by
   let F : S → T := hTm.restrict f S T
-  suffices F ⟨x, hx⟩ = F ⟨y, hy⟩ by rwa [← Subtype.coe_inj] at this
+  suffices F ⟨x, hx⟩ = F ⟨y, hy⟩ from Subtype.coe_inj.mpr this
+  rw [isPreconnected_iff_preconnectedSpace] at hS
   rw [isDiscrete_iff_discreteTopology] at hT
-  exact (isPreconnected_iff_preconnectedSpace.mp hS).constant (hc.mapsToRestrict _)
+  exact hc.mapsToRestrict hTm |>.isConst_of_preconnectedSpace _ _
 
 /-- A version of `IsPreconnected.constant_of_mapsTo` that assumes that the codomain is nonempty and
 proves that `f` is equal to `const α y` on `S` for some `y ∈ T`. -/

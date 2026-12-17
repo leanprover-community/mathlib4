@@ -9,6 +9,9 @@ public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1964 Q1
 

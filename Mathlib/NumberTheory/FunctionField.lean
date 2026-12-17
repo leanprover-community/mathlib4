@@ -14,6 +14,9 @@ import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.Topology.Algebra.Valued.ValuedField
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Function fields
 
@@ -21,29 +24,31 @@ This file defines a function field and the ring of integers corresponding to it.
 
 ## Main definitions
 
-- `FunctionField F K` states that `K` is a function field over the field `F`,
+* `FunctionField F K` states that `K` is a function field over the field `F`,
   i.e. it is a finite extension of the field of rational functions in one variable over `F`.
-- `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
+* `FunctionField.ringOfIntegers` defines the ring of integers corresponding to a function field
   as the integral closure of `F[X]` in the function field.
 
 ## Implementation notes
+
 The definitions that involve a field of fractions choose a canonical field of fractions,
 but are independent of that choice. We also omit assumptions like
 `IsScalarTower F[X] (FractionRing F[X]) K` in definitions,
 adding them back in lemmas when they are needed.
 
 ## References
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
-* [M. Rosen, *Number Theory in Function Fields*][rosen2002]
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "rosen2002"}[M. Rosen, _Number Theory in Function Fields_]
 
 ## Tags
+
 function field, ring of integers
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -51,7 +56,8 @@ open scoped nonZeroDivisors Polynomial WithZero RatFunc
 
 variable (F K : Type*) [Field F] [Field K]
 
-/-- `K` is a function field over the field `F` if it is a finite
+/--
+`K` is a function field over the field `F` if it is a finite
 extension of the field of rational functions in one variable over `F`.
 
 Note that `K` can be a function field over multiple, non-isomorphic, `F`.
@@ -86,7 +92,8 @@ theorem algebraMap_injective [Algebra F[X] K] [Algebra F⟮X⟯ K]
   rw [IsScalarTower.algebraMap_eq F[X] F⟮X⟯ K]
   exact (algebraMap F⟮X⟯ K).injective.comp (IsFractionRing.injective F[X] F⟮X⟯)
 
-/-- The function field analogue of `NumberField.ringOfIntegers`:
+/--
+The function field analogue of `NumberField.ringOfIntegers`:
 `FunctionField.ringOfIntegers F K` is the integral closure of `F[X]` in `K`.
 
 We don't actually assume `K` is a function field over `F` in the definition,
@@ -156,8 +163,8 @@ theorem FiniteDimensional.adjoin_algebraMap_X :
   .of_restrictScalars_finite F⟮(X : F⟮X⟯)⟯ _ _
 
 theorem Algebra.IsAlgebraic.adjoin_algebraMap_X :
-    Algebra.IsAlgebraic F⟮algebraMap _ K (X : F⟮X⟯)⟯ K := by
-  exact .tower_top (K := F⟮(X : F⟮X⟯)⟯) _
+    Algebra.IsAlgebraic F⟮algebraMap _ K (X : F⟮X⟯)⟯ K :=
+  .tower_top (K := F⟮(X : F⟮X⟯)⟯) _
 
 variable {y : K}
 
@@ -172,13 +179,6 @@ lemma finiteDimensional_of_adjoin_transcendental (hy : Transcendental F y) :
   let x := algebraMap _ K (X : F⟮X⟯)
   let Fyx := restrictScalars F F⟮y⟯⟮x⟯
   let Fxy := restrictScalars F F⟮x⟯⟮y⟯
-  -- Recalling instance to speed up search
-  let : Algebra F⟮y⟯ Fyx := F⟮y⟯⟮x⟯.algebra
-  let : Module F⟮y⟯ Fyx := Algebra.toModule
-  let : SMul F⟮y⟯ Fyx := Algebra.toSMul
-  let : Algebra F⟮x⟯ Fxy := F⟮x⟯⟮y⟯.algebra
-  let : Module F⟮x⟯ Fxy := Algebra.toModule
-  let : SMul F⟮x⟯ Fxy := Algebra.toSMul
   have : FiniteDimensional F⟮y⟯ Fyx :=
     adjoin.finiteDimensional
       (isAlgebraic_iff_isIntegral.mp (isAlgebraic_X_over_adjoin_transcendental hy))
@@ -186,9 +186,7 @@ lemma finiteDimensional_of_adjoin_transcendental (hy : Transcendental F y) :
     have := FiniteDimensional.adjoin_algebraMap_X (F := F) (K := K)
     unfold Fyx
     rw [adjoin_simple_comm]
-    have : IsScalarTower F⟮x⟯ Fxy K := isScalarTower_mid' F⟮x⟯⟮y⟯
     exact .right F⟮x⟯ Fxy K
-  have : IsScalarTower F⟮y⟯ Fyx K := isScalarTower_mid' F⟮y⟯⟮x⟯
   .trans F⟮y⟯ Fyx K
 
 end AdjoinTranscendental

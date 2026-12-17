@@ -27,13 +27,12 @@ coverage, pretopology, site
 
 ## References
 
-* [nLab, *Grothendieck pretopology*](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
-* [Stacks, *00VG*](https://stacks.math.columbia.edu/tag/00VG)
+* [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
+* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
+* [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
 @[expose] public section
-
 
 universe v u
 

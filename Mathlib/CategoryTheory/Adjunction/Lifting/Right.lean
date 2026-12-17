@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Monad.Adjunction
 public import Mathlib.CategoryTheory.Monad.Equalizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Adjoint lifting
 
@@ -47,19 +50,19 @@ Please try to keep them in sync.
 
 ## TODO
 
-- Dualise to lift left adjoints through comonads (by reversing 2-cells).
-- Investigate whether it is possible to give a more explicit description of the lifted adjoint,
+* Dualise to lift left adjoints through comonads (by reversing 2-cells).
+* Investigate whether it is possible to give a more explicit description of the lifted adjoint,
   especially in the case when the isomorphism `comm` is `Iso.refl _`
 
 ## References
-* https://ncatlab.org/nlab/show/adjoint+triangle+theorem
-* https://ncatlab.org/nlab/show/adjoint+lifting+theorem
-* Adjoint Lifting Theorems for Categories of Algebras (PT Johnstone, 1975)
-* A unified approach to the lifting of adjoints (AJ Power, 1988)
+
+* {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
+* {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
+* {cite "johnstone1975"}[P. T. Johnstone, _Adjoint lifting theorems for categories of algebras_]
+* {cite "power1988"}[A. J. Power, _A unified approach to the lifting of adjoints_]
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -83,17 +86,17 @@ def unitEqualizes (h : ∀ X : B, RegularMono (adj₁.unit.app X)) (X : B) :
     IsLimit (Fork.ofι (adj₁.unit.app X) (adj₁.unit_naturality _)) :=
   Fork.IsLimit.mk' _ fun s => by
     have := fun Y ↦ h Y |>.mono
-    refine ⟨((h X).lift' s.ι ?_).1, ?_, ?_⟩
+    refine ⟨((h X).lift' s.ι ?_).val, ?_, ?_⟩
     · rw [← cancel_mono (adj₁.unit.app ((h X).Z)), assoc, ← adj₁.unit_naturality (h _).left]
       dsimp only [Functor.comp_obj]
       have := s.condition
       dsimp only [Functor.comp_obj] at this
       rw [← assoc, ← this, assoc, ← U.map_comp, ← F.map_comp, RegularMono.w, F.map_comp,
         U.map_comp, s.condition_assoc, assoc, ← adj₁.unit_naturality (h _).right]
-    · apply ((h X).lift' s.ι _).2
+    · apply ((h X).lift' s.ι _).property
     · intro m hm
       rw [← cancel_mono (adj₁.unit.app X)]
-      apply hm.trans ((h X).lift' s.ι _).2.symm
+      apply hm.trans ((h X).lift' s.ι _).property.symm
 
 /-- Deprecated alias for `unitEqualizes`. -/
 @[deprecated unitEqualizes (since := "2026-10-05")]
@@ -101,7 +104,8 @@ abbrev unitEqualises (h : ∀ X : B, RegularMono (adj₁.unit.app X)) (X : B) :
     IsLimit (Fork.ofι (adj₁.unit.app X) (adj₁.unit_naturality _)) :=
   unitEqualizes adj₁ h X
 
-/-- (Implementation)
+/--
+(Implementation)
 To construct the right adjoint, we use the equalizer of `U' F η_X` with the composite
 
 `U' F X ⟶ U' F L U' F X ⟶ U' F U F L U' F X ⟶ U' F U F X`
@@ -173,12 +177,13 @@ noncomputable def constructRightAdjoint (h : ∀ X : B, RegularMono (adj₁.unit
 
 end LiftRightAdjoint
 
-/-- The adjoint triangle theorem: Suppose `U : A ⥤ B` has a left adjoint `F` such that each unit
+/--
+The adjoint triangle theorem: Suppose `U : A ⥤ B` has a left adjoint `F` such that each unit
 `η_X : X ⟶ UFX` is a regular monomorphism. Then if a category `C` has equalizers of coreflexive
 pairs, then a functor `L : C ⥤ B` has a right adjoint if the composite `L ⋙ F` does.
 
 Note the converse is true (with weaker assumptions), by `Adjunction.comp`.
-See https://ncatlab.org/nlab/show/adjoint+triangle+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
 -/
 lemma isLeftAdjoint_triangle_lift {U : A ⥤ B} {F : B ⥤ A} (L : C ⥤ B) (adj₁ : F ⊣ U)
     (h : ∀ X, RegularMono (adj₁.unit.app X)) [HasCoreflexiveEqualizers C]
@@ -212,7 +217,8 @@ lemma isLeftAdjoint_triangle_lift_comonadic (F : B ⥤ A) [ComonadicLeftAdjoint 
 variable {D : Type u₄}
 variable [Category.{v₄} D]
 
-/-- Suppose we have a commutative square of functors
+/--
+Suppose we have a commutative square of functors
 
 ```
       Q
@@ -226,7 +232,7 @@ where `U` has a right adjoint, `A` has coreflexive equalizers and `V` has a righ
 each component of the counit is a regular mono.
 Then `Q` has a right adjoint if `L` has a right adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isLeftAdjoint_square_lift (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C ⥤ D)
     (comm : U ⋙ L ≅ Q ⋙ V) [U.IsLeftAdjoint] [V.IsLeftAdjoint] [L.IsLeftAdjoint]
@@ -235,7 +241,8 @@ lemma isLeftAdjoint_square_lift (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C
   have := ((Adjunction.ofIsLeftAdjoint (U ⋙ L)).ofNatIsoLeft comm).isLeftAdjoint
   isLeftAdjoint_triangle_lift Q (Adjunction.ofIsLeftAdjoint V) h
 
-/-- Suppose we have a commutative square of functors
+/--
+Suppose we have a commutative square of functors
 
 ```
       Q
@@ -248,7 +255,7 @@ lemma isLeftAdjoint_square_lift (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C
 where `U` has a right adjoint, `A` has reflexive equalizers and `V` is comonadic.
 Then `Q` has a right adjoint if `L` has a right adjoint.
 
-See https://ncatlab.org/nlab/show/adjoint+lifting+theorem
+See {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
 -/
 lemma isLeftAdjoint_square_lift_comonadic (Q : A ⥤ B) (V : B ⥤ D) (U : A ⥤ C) (L : C ⥤ D)
     (comm : U ⋙ L ≅ Q ⋙ V) [U.IsLeftAdjoint] [ComonadicLeftAdjoint V] [L.IsLeftAdjoint]

@@ -10,8 +10,10 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.Data.Fintype.Sigma
 
-/-!
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
+/-!
 # Split simplicial objects
 
 In this file, we introduce the notion of split simplicial object.
@@ -31,12 +33,11 @@ Simplicial objects equipped with a splitting form a category
 `SimplicialObject.Split C`.
 
 ## References
-* [Stacks: Splitting simplicial objects] https://stacks.math.columbia.edu/tag/017O
 
+* [Stacks: Splitting simplicial objects](https://stacks.math.columbia.edu/tag/017O)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -67,12 +68,12 @@ variable {Δ : SimplexCategoryᵒᵖ} (A : IndexSet Δ)
 
 /-- The epimorphism in `SimplexCategory` associated to `A : Splitting.IndexSet Δ` -/
 def e :=
-  A.2.1
+  A.2.val
 
 instance : Epi A.e :=
-  A.2.2
+  A.2.property
 
-theorem ext' : A = ⟨A.1, ⟨A.e, A.2.2⟩⟩ := rfl
+theorem ext' : A = ⟨A.1, ⟨A.e, A.2.property⟩⟩ := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem ext (A₁ A₂ : IndexSet Δ) (h₁ : A₁.1 = A₂.1) (h₂ : A₁.e ≫ eqToHom (by rw [h₁]) = A₂.e) :
@@ -170,7 +171,6 @@ of epimorphisms `p.unop ≫ A.e`. -/
 def epiComp {Δ₁ Δ₂ : SimplexCategoryᵒᵖ} (A : IndexSet Δ₁) (p : Δ₁ ⟶ Δ₂) [Epi p.unop] :
     IndexSet Δ₂ :=
   ⟨A.1, ⟨p.unop ≫ A.e, epi_comp _ _⟩⟩
-
 
 variable {Δ' : SimplexCategoryᵒᵖ} (θ : Δ ⟶ Δ')
 
