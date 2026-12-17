@@ -70,7 +70,7 @@ section First
 
 variable {μ : Measure ℝ}
 
-/-- *First mean value theorem for interval integrals (arbitrary measure, a.e. nonnegativity).*
+/-- **First mean value theorem for interval integrals (arbitrary measure, a.e. nonnegativity).**
 Let `f g : ℝ → ℝ` and let `μ` be a measure on `ℝ`. Assume that `f` is continuous on `uIcc a b`,
 that `g` is interval integrable on `a..b` w.r.t. `μ`, and that `g ≥ 0` a.e. on `Ι a b` w.r.t.
 `μ.restrict (Ι a b)`. Then
@@ -100,7 +100,7 @@ theorem exists_eq_const_mul_intervalIntegral_of_ae_nonneg
     simpa [intervalIntegral.integral_of_le hab.le, hs] using h
   exact ⟨c, mem_of_subset_of_mem hs' hc, h'⟩
 
-/-- *First mean value theorem for interval integrals (arbitrary measure, nonnegativity).*
+/-- **First mean value theorem for interval integrals (arbitrary measure, nonnegativity).**
 Let `f g : ℝ → ℝ` and let `μ` be a measure on `ℝ`. Assume that `f` is continuous on `uIcc a b`,
 that `g` is interval integrable on `a..b` w.r.t. `μ`, and that `g ≥ 0` on `Ι a b`. Then
 `∃ c ∈ uIcc a b, (∫ x in a..b, f x * g x ∂μ) = f c * (∫ x in a..b, g x ∂μ)`. -/
@@ -117,7 +117,7 @@ end First
 
 section Second
 
-/-- *Second mean value theorem for interval integrals* with a nonnegative antitone weight. -/
+/-- **Second mean value theorem for interval integrals** with a nonnegative antitone weight. -/
 theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn
     (hab : a ≤ b) (hf : 0 ≤ f b) (hf_mon : AntitoneOn f (Icc a b))
     (hg : IntervalIntegrable g volume a b) :
@@ -189,7 +189,7 @@ theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn
   obtain ⟨ξ, hξ, hGξ⟩ := (isPreconnected_Icc.intermediate_value hξmin hξmax hGcont) hy_mem
   exact ⟨ξ, hξ, by grind⟩
 
-/-- *Second mean value theorem for interval integrals* with a nonnegative monotone weight. -/
+/-- **Second mean value theorem for interval integrals** with a nonnegative monotone weight. -/
 theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_monotoneOn
     (hab : a ≤ b) (hf : 0 ≤ f a) (hf_mon : MonotoneOn f (Icc a b))
     (hg : IntervalIntegrable g volume a b) :

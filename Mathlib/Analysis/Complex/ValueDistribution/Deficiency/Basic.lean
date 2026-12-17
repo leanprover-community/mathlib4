@@ -64,7 +64,7 @@ section Definitions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /--
-The *deficiency* of a value `a`: the asymptotic proportion of the characteristic function that
+The **deficiency** of a value `a`: the asymptotic proportion of the characteristic function that
 stems from the proximity function, i.e. from radii `r` where `f` is close to `a` on a large portion
 of the circle `‖z‖ = r`. Values with positive deficiency are attained less often than the First Main
 Theorem allows.
@@ -73,7 +73,7 @@ noncomputable def deficiency (f : ℂ → E) (a : WithTop E) : ℝ :=
   liminf (fun r ↦ proximity f a r / characteristic f ⊤ r) atTop
 
 /--
-The *truncated deficiency* of a value `a`, defined through the truncated logarithmic counting
+The **truncated deficiency** of a value `a`, defined through the truncated logarithmic counting
 function `truncatedLogCounting f a`, which counts the solutions of `f = a` without multiplicity. It
 measures both the deficiency of `a` and the asymptotic amount of ramification of `f` over `a`. For
 meromorphic functions with unbounded characteristic function, the truncated deficiency dominates the

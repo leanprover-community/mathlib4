@@ -127,7 +127,7 @@ lemma bergelson' {s : ℕ → Set α} (hs : ∀ n, MeasurableSet (s n)) (hr₀ :
     rw [laverage_eq] at hn
     exact (ENNReal.div_le_div_right (hrf _) _).trans hn
 
-/-- *Bergelson Intersectivity Lemma*: In a finite measure space, a sequence of events that have
+/-- **Bergelson Intersectivity Lemma**: In a finite measure space, a sequence of events that have
 measure at least `r` has an infinite subset whose finite intersections all have positive volume. -/
 lemma bergelson [Infinite ι] {s : ι → Set α} (hs : ∀ i, MeasurableSet (s i)) (hr₀ : r ≠ 0)
     (hr : ∀ i, r ≤ μ (s i)) :

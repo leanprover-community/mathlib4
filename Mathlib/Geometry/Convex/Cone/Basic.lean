@@ -60,7 +60,7 @@ variable (R M) in
 and `x, y ∈ s`. -/
 @[wikidata Q2256541]
 structure ConvexCone [AddCommMonoid M] [SMul R M] where
-  /-- The *carrier set* underlying this cone: the set of points contained in it -/
+  /-- The **carrier set** underlying this cone: the set of points contained in it -/
   carrier : Set M
   smul_mem' : ∀ ⦃c : R⦄, 0 < c → ∀ ⦃x : M⦄, x ∈ carrier → c • x ∈ carrier
   add_mem' : ∀ ⦃x⦄ (_ : x ∈ carrier) ⦃y⦄ (_ : y ∈ carrier), x + y ∈ carrier

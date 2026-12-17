@@ -752,7 +752,7 @@ theorem multiplicity_choose' {n k b : ℕ} [hp : Fact p.Prime] (hnb : log p (n +
 
 @[deprecated (since := "2026-10-28")] alias padicValNat_choose' := multiplicity_choose'
 
-/-- *Kummer's Theorem*
+/-- **Kummer's Theorem**
 Taking (`p - 1`) times the `p`-adic valuation of the binomial `n + k` over `k` equals the sum of the
 digits of `k` plus the sum of the digits of `n` minus the sum of digits of `n + k`, all base `p`.
 -/
@@ -772,7 +772,7 @@ theorem sub_one_mul_multiplicity_choose_eq_sub_sum_digits' {k n : ℕ} [hp : Fac
 @[deprecated (since := "2026-10-28")] alias sub_one_mul_padicValNat_choose_eq_sub_sum_digits' :=
   sub_one_mul_multiplicity_choose_eq_sub_sum_digits'
 
-/-- *Kummer's Theorem*
+/-- **Kummer's Theorem**
 Taking (`p - 1`) times the `p`-adic valuation of the binomial `n` over `k` equals the sum of the
 digits of `k` plus the sum of the digits of `n - k` minus the sum of digits of `n`, all base `p`.
 -/

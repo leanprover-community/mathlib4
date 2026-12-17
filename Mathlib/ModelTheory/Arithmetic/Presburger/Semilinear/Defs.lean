@@ -383,7 +383,7 @@ lemma IsLinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsLinearSet s) :
   · exact .biUnion_finset fun j hj => .biUnion_finset fun k hk =>
       ih _ (Finset.card_lt_card (Finset.erase_ssubset (ht' hj))) _ _ rfl
 
-/-- The *proper decomposition* of semilinear sets: every semilinear set is a finite union of
+/-- The **proper decomposition** of semilinear sets: every semilinear set is a finite union of
 proper linear sets. -/
 theorem IsSemilinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsSemilinearSet s) :
     IsProperSemilinearSet s := by

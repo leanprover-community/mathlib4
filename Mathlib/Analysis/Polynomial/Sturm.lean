@@ -136,7 +136,7 @@ theorem signVariations_sturmSeq_sub_eq_cauchyIndex {a b : ℝ} {p : ℝ[X]} (q :
   exact signVariations_sturmSeq_sub_eq_cauchyIndex_of_forall_ne_zero hab'.le fun s hs =>
     ⟨ha' s hs, hb' s hs⟩
 
-/-- *Sturm–Tarski theorem*: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
+/-- **Sturm–Tarski theorem**: if `p` does not vanish at `a` and `b`, the sum of the signs of `q`
 at the roots of `p` in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and
 `p' * q` at `a` minus the number at `b`. -/
 theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (q : ℝ[X])
@@ -147,7 +147,7 @@ theorem tarskiQueryOn_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (q
   (sum_sign_eval_eq_cauchyIndex p q a b).trans
     (signVariations_sturmSeq_sub_eq_cauchyIndex _ hab hpa hpb).symm
 
-/-- *Sturm's theorem*: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
+/-- **Sturm's theorem**: if `p` does not vanish at `a` and `b`, the number of distinct roots of `p`
 in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p'` at `a` minus
 the number at `b`. -/
 theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)

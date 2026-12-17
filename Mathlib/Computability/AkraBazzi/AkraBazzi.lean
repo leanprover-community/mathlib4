@@ -651,7 +651,7 @@ lemma smoothingFn_mul_asympBound_isBigO_T :
       exact mul_nonneg (by grw [sub_nonneg, this, mul_comm, hC]) g_pos
     _ = ((1 + ε n) * asympBound g a b n) := by ring
 
-/-- The *Akra-Bazzi theorem*: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The **Akra-Bazzi theorem**: `T ∈ O(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
   calc T
     _ =O[atTop] (fun n => (1 - ε n) * asympBound g a b n) := by
@@ -663,7 +663,7 @@ theorem isBigO_asympBound : T =O[atTop] asympBound g a b := by
         tendsto_natCast_atTop_atTop
     _ = asympBound g a b := by simp
 
-/-- The *Akra-Bazzi theorem*: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The **Akra-Bazzi theorem**: `T ∈ Ω(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
   calc asympBound g a b
     _ = (fun n => 1 * asympBound g a b n) := by simp
@@ -675,7 +675,7 @@ theorem isBigO_symm_asympBound : asympBound g a b =O[atTop] T := by
         tendsto_natCast_atTop_atTop
     _ =O[atTop] T := R.smoothingFn_mul_asympBound_isBigO_T
 
-/-- The *Akra-Bazzi theorem*: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
+/-- The **Akra-Bazzi theorem**: `T ∈ Θ(n^p (1 + ∑_u^n g(u) / u^{p+1}))` -/
 theorem isTheta_asympBound : T =Θ[atTop] asympBound g a b :=
   ⟨R.isBigO_asympBound, R.isBigO_symm_asympBound⟩
 
