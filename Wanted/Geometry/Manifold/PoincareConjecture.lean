@@ -48,7 +48,7 @@ proof_wanted exists_homeomorph_isEmpty_diffeomorph_sphere_seven :
       (_ : IsManifold (𝓡 7) ∞ M) (_homeo : M ≃ₜ 𝕊⁷),
       IsEmpty (M ≃ₘ⟮𝓡 7, 𝓡 7⟯ 𝕊⁷)
 
-/-- The existence of a small exotic ℝ⁴, i.e. an open subset of ℝ⁴ that is homeomorphic but
-not diffeomorphic to ℝ⁴. See {url}`https://en.wikipedia.org/wiki/Exotic_R4`. -/
+/-- The existence of a small exotic `ℝ⁴`, i.e. an open subset of `ℝ⁴` that is homeomorphic but
+not diffeomorphic to `ℝ⁴`. See {url}`https://en.wikipedia.org/wiki/Exotic_R4`. -/
 proof_wanted exists_open_nonempty_homeomorph_isEmpty_diffeomorph_euclideanSpace_four :
     ∃ M : TopologicalSpace.Opens ℝ⁴, Nonempty (M ≃ₜ ℝ⁴) ∧ IsEmpty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ ℝ⁴)
