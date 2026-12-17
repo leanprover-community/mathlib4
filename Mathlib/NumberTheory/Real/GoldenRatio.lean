@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Tactic.NormNum.NatFib
 public import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The golden ratio and its conjugate
 
@@ -23,7 +26,6 @@ Binet's formula.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -113,7 +115,6 @@ theorem neg_one_lt_goldenConj : -1 < ψ := by
 /-!
 ## Irrationality
 -/
-
 
 /-- The golden ratio is irrational. -/
 theorem goldenRatio_irrational : Irrational φ := by

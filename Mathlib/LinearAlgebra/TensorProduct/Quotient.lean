@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interaction between Quotients and Tensor Products
 
@@ -293,7 +296,6 @@ lemma tensorQuotientEquiv_symm_apply_mk_tmul (n : Submodule B N) (x : M) (y : N)
     (tensorQuotientEquiv A B M n).symm (Submodule.Quotient.mk (x ⊗ₜ[R] y)) =
       x ⊗ₜ[R] Submodule.Quotient.mk y :=
   rfl
-
 
 variable [Module A N] [IsScalarTower R A N]
 

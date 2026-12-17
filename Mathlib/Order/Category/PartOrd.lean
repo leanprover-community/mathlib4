@@ -145,8 +145,8 @@ instance hasForgetToPreord : HasForget₂ PartOrd Preord where
 /-- Constructs an equivalence between partial orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : PartOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

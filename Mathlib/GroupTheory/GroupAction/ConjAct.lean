@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conjugation action of a group on itself
 
@@ -21,6 +24,7 @@ A type alias `ConjAct G` is introduced for a group `G`. The group `ConjAct G` ac
 by conjugation. The group `ConjAct G` also acts on any normal subgroup of `G` by conjugation.
 
 As a generalization, this also allows:
+
 * `ConjAct Mˣ` to act on `M`, when `M` is a `Monoid`
 * `ConjAct G₀` to act on `G₀`, when `G₀` is a `GroupWithZero`
 
@@ -150,7 +154,6 @@ instance unitsMulDistribMulAction : MulDistribMulAction (ConjAct Mˣ) M where
   mul_smul := by simp [units_smul_def, mul_assoc]
   smul_mul := by simp [units_smul_def, mul_assoc]
   smul_one := by simp [units_smul_def]
-
 
 instance unitsSMulCommClass [SMul α M] [SMulCommClass α M M] [IsScalarTower α M M] :
     SMulCommClass α (ConjAct Mˣ) M where

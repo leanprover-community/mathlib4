@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.
@@ -32,29 +35,22 @@ fields, etc.
 
 * `FiberBundle.chartedSpace`: A fiber bundle `E` over a base `B` with model fiber `F` is naturally
   a charted space modelled on `B × F`.
-
 * `FiberBundle.chartedSpace'`: Let `B` be a charted space modelled on `HB`.  Then a fiber bundle
   `E` over a base `B` with model fiber `F` is naturally a charted space modelled on `HB.prod F`.
-
 * `ContMDiffVectorBundle`: Mixin class stating that a (topological) `VectorBundle` is `C^n`, in the
   sense of having `C^n` transition functions, where the smoothness index `n`
   belongs to `ℕ∞ω` (notation for `WithTop ℕ∞` in the `ContDiff` scope).
-
 * `ContMDiffFiberwiseLinear.hasGroupoid`: For a `C^n` vector bundle `E` over `B` with fiber
   modelled on `F`, the change-of-co-ordinates between two trivializations `e`, `e'` for `E`,
   considered as charts to `B × F`, is `C^n` and fiberwise linear, in the sense of belonging to the
   structure groupoid `contMDiffFiberwiseLinear`.
-
 * `Bundle.TotalSpace.isManifold`: A `C^n` vector bundle is naturally a `C^n` manifold.
-
 * `VectorBundleCore.instContMDiffVectorBundle`: If a (topological) `VectorBundleCore` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorBundleCore.IsContMDiff`),
   then the vector bundle constructed from it is a `C^n` vector bundle.
-
 * `VectorPrebundle.contMDiffVectorBundle`: If a `VectorPrebundle` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorPrebundle.IsContMDiff`),
   then the vector bundle constructed from it is a `C^n` vector bundle.
-
 * `Bundle.Prod.contMDiffVectorBundle`: The direct sum of two `C^n` vector bundles is a `C^n`
   vector bundle.
 -/
@@ -70,7 +66,6 @@ open scoped Manifold Topology ContDiff
 variable {n : ℕ∞ω} {𝕜 B F M : Type*} {E : B → Type*}
 
 /-! ### Charted space structure on a fiber bundle -/
-
 
 section
 
@@ -294,7 +289,6 @@ end Bundle
 end
 
 /-! ### `C^n` vector bundles -/
-
 
 variable [NontriviallyNormedField 𝕜] {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
@@ -650,7 +644,6 @@ instance Bundle.Trivial.contMDiffVectorBundle :
     exact contMDiff_const.contMDiffOn
 
 /-! ### Direct sums of `C^n` vector bundles -/
-
 
 section Prod
 

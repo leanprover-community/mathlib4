@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of groups in a Cartesian monoidal category
 
@@ -105,11 +108,11 @@ instance : Inhabited (Grp C) where
 instance : Category (Grp C) :=
   inferInstanceAs (Category (InducedCategory _ Grp.toMon))
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem id_hom_hom (A : Grp C) : Mon.Hom.hom (InducedCategory.Hom.hom (𝟙 A)) = 𝟙 A.X :=
   rfl
 
-@[to_additive (attr := simp, reassoc)]
+@[to_additive (attr := reassoc)]
 theorem comp_hom_hom {R S T : Grp C} (f : R ⟶ S) (g : S ⟶ T) :
     Mon.Hom.hom (f ≫ g).hom = f.hom.hom ≫ g.hom.hom :=
   rfl
@@ -460,7 +463,7 @@ lemma zero_hom (G H : Grp C) : (0 : G ⟶ H).hom = 0 := rfl
 @[to_additive]
 noncomputable instance : HasZeroMorphisms (Grp C) where
 
-/-! ### `Grp C` is cartesian-monoidal -/
+/-! ## `Grp C` is cartesian-monoidal -/
 
 variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
 
@@ -479,9 +482,9 @@ instance instMonoidalCategoryStruct : MonoidalCategoryStruct (Grp C) where
 @[to_additive (attr := simp)]
 lemma tensorUnit_X : (𝟙_ (Grp C)).X = 𝟙_ C := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_one : η[(𝟙_ (Grp C)).X] = η[𝟙_ C] := rfl
-@[to_additive (attr := simp)]
+@[to_additive]
 lemma tensorUnit_mul : μ[(𝟙_ (Grp C)).X] = μ[𝟙_ C] := rfl
 
 @[to_additive (attr := simp)]
@@ -496,7 +499,6 @@ lemma whiskerLeft_hom_hom {G H : Grp C} (f : G ⟶ H) (I : Grp C) :
 @[to_additive (attr := simp)]
 lemma whiskerRight_hom_hom (G : Grp C) {H I : Grp C} (f : H ⟶ I) :
     (G ◁ f).hom.hom = G.X ◁ f.hom.hom := rfl
-
 
 @[to_additive (attr := simp)]
 lemma leftUnitor_hom_hom_hom (G : Grp C) : (λ_ G).hom.hom.hom = (λ_ G.X).hom := rfl
@@ -678,7 +680,7 @@ noncomputable def mapGrpFunctor : (C ⥤ₗ D) ⥤ Grp C ⥤ Grp D where
   map {F G} α := { app A := Grp.homMk'' (α.hom.app A.X) }
 
 /-- Pullback a group object along a fully faithful monoidal functor. -/
-@[to_additive (attr := simps)
+@[to_additive
 /-- Pullback an additive group object along a fully faithful monoidal functor. -/]
 abbrev FullyFaithful.grpObj (hF : F.FullyFaithful) (X : C) [GrpObj (F.obj X)] :
     GrpObj X where

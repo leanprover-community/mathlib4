@@ -12,7 +12,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 
 import Mathlib.Algebra.Group.Pointwise.Set.Card
-import Mathlib.Algebra.HierarchyDesign
 import Mathlib.GroupTheory.Complement
 
 set_option doc.verso true
@@ -33,7 +32,6 @@ We also give analogues of all these notions in the additive world.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

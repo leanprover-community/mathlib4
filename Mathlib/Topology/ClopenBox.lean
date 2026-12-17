@@ -27,8 +27,8 @@ Cartesian products of compact spaces (this is relevant to the theory of light pr
 
 ## References
 
-- [buzyakovaClopenBox]: *On clopen sets in Cartesian products*, 2001.
-- [engelking1989]: *General Topology*, 1989.
+- [buzyakovaClopenBox]: _On clopen sets in Cartesian products_, 2001.
+- [engelking1989]: _General Topology_, 1989.
 -/
 
 public section

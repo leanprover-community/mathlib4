@@ -11,7 +11,7 @@ public import Mathlib.Topology.Sets.Compacts
 /-!
 # Contents
 
-In this file we work with *contents*. A content `λ` is a function from a certain class of subsets
+In this file we work with _contents_. A content `λ` is a function from a certain class of subsets
 (such as the compact subsets) to `ℝ≥0` that is
 * additive: If `K₁` and `K₂` are disjoint sets in the domain of `λ`,
   then `λ(K₁ ∪ K₂) = λ(K₁) + λ(K₂)`;
@@ -19,9 +19,10 @@ In this file we work with *contents*. A content `λ` is a function from a certai
 * monotone: If `K₁ ⊆ K₂` are in the domain of `λ`, then `λ(K₁) ≤ λ(K₂)`.
 
 We show that:
+
 * Given a content `λ` on compact sets, let us define a function `λ*` on open sets, by letting
   `λ* U` be the supremum of `λ K` for `K` included in `U`. This is a countably subadditive map that
-  vanishes at `∅`. In Halmos (1950) this is called the *inner content* `λ*` of `λ`, and formalized
+  vanishes at `∅`. In Halmos (1950) this is called the _inner content_ `λ*` of `λ`, and formalized
   as `innerContent`.
 * Given an inner content, we define an outer measure `μ*`, by letting `μ* E` be the infimum of
   `λ* U` over the open sets `U` containing `E`. This is indeed an outer measure. It is formalized
@@ -36,6 +37,7 @@ other choices can be made, and it is not a priori clear what the best interface 
 ## Main definitions
 
 For `μ : Content G`, we define
+
 * `μ.innerContent` : the inner content associated to `μ`.
 * `μ.outerMeasure` : the outer measure associated to `μ`.
 * `μ.measure`      : the Borel measure associated to `μ`.
@@ -46,14 +48,13 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* [P. R. Halmos, *Measure Theory*][halmos1950measure], §53
+* [P. R. Halmos, _Measure Theory_][halmos1950measure], §53
 * <https://en.wikipedia.org/wiki/Content_(measure_theory)>
 -/
 
 open scoped Finset
 
 @[expose] public section
-
 
 universe u v w
 
@@ -195,7 +196,7 @@ theorem innerContent_iUnion_nat [R1Space G] ⦃U : ℕ → Set G⦄
   rwa [Opens.iSup_def] at this
 
 theorem innerContent_comap (f : G ≃ₜ G) (h : ∀ ⦃K : Compacts G⦄, μ (K.map f f.continuous) = μ K)
-    (U : Opens G) : μ.innerContent (Opens.comap f U) = μ.innerContent U := by
+    (U : Opens G) : μ.innerContent (Opens.comap f.toContinuousMap U) = μ.innerContent U := by
   refine (Compacts.equiv f).surjective.iSup_congr _ fun K => iSup_congr_Prop image_subset_iff ?_
   intro hK
   simp only [Compacts.equiv]
@@ -205,7 +206,7 @@ theorem innerContent_comap (f : G ≃ₜ G) (h : ∀ ⦃K : Compacts G⦄, μ (K
 theorem is_mul_left_invariant_innerContent [Group G] [SeparatelyContinuousMul G]
     (h : ∀ (g : G) {K : Compacts G}, μ (K.map _ <| continuous_const_mul g) = μ K) (g : G)
     (U : Opens G) :
-    μ.innerContent (Opens.comap (Homeomorph.mulLeft g) U) = μ.innerContent U := by
+    μ.innerContent (Opens.comap (Homeomorph.mulLeft g).toContinuousMap U) = μ.innerContent U := by
   convert μ.innerContent_comap (Homeomorph.mulLeft g) (fun K => h g) U
 
 @[to_additive]
@@ -216,7 +217,7 @@ theorem innerContent_pos_of_is_mul_left_invariant [Group G] [IsTopologicalGroup 
   rcases compact_covered_by_mul_left_translates K.isCompact' this with ⟨s, hs⟩
   suffices μ K ≤ #s * μ.innerContent U by
     exact (ENNReal.mul_pos_iff.mp <| hK.bot_lt.trans_le this).2
-  have : (K : Set G) ⊆ ↑(⨆ g ∈ s, Opens.comap (Homeomorph.mulLeft g : C(G, G)) U) := by
+  have : (K : Set G) ⊆ ↑(⨆ g ∈ s, Opens.comap (Homeomorph.mulLeft g).toContinuousMap U) := by
     simpa only [Opens.iSup_def, Opens.coe_comap, Subtype.coe_mk]
   refine (μ.le_innerContent _ _ this).trans ?_
   refine

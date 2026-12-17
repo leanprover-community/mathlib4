@@ -59,7 +59,6 @@ open scoped ExternalProduct
 
 variable (J₁ J₂ C)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- When both diagrams have the same source category, composing the external product with
 the diagonal gives the pointwise functor tensor product.
 Note that `(externalProductCompDiagIso _ _).app (F₁, F₂) : Functor.diag J₁ ⋙ F₁ ⊠ F₂ ≅ F₁ ⊗ F₂`

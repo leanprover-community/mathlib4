@@ -10,6 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 import Mathlib.Data.FunLike.Fintype
 import Mathlib.Logic.Embedding.Set
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps between graphs
 
@@ -41,7 +44,6 @@ abbreviations as well.
 
 @[expose] public section
 
-
 open Function
 
 namespace SimpleGraph
@@ -49,7 +51,6 @@ namespace SimpleGraph
 variable {V W X Y : Type*} (G : SimpleGraph V) (G' : SimpleGraph W) {u v : V}
 
 /-! ## Map and comap -/
-
 
 /-- Given a function, there is a covariant induced map on graphs by pushing forward
 the adjacency relation.
@@ -117,19 +118,27 @@ theorem support_map (f : V ↪ W) (G : SimpleGraph V) :
     (G.map f).support = f '' G.support := by
   ext; simp [mem_support]
 
+theorem support_map_subset (f : V → W) (G : SimpleGraph V) :
+    (G.map f).support ⊆ f '' G.support :=
+  fun _ ⟨_, _, u, v, hadj, hu, _⟩ ↦ ⟨u, ⟨v, hadj⟩, hu⟩
+
 @[simp]
 theorem map_top {f : V → W} (hf : f.Surjective) : SimpleGraph.map f ⊤ = ⊤ := by
   ext u v
-  refine ⟨And.left, fun h ↦ ⟨h, ?_⟩⟩
-  obtain ⟨u, rfl⟩ := hf u
-  obtain ⟨v, rfl⟩ := hf v
-  exact ⟨u, v, ne_of_apply_ne f h.ne, rfl, rfl⟩
+  exact ⟨And.left, fun h ↦ ⟨h, Relation.le_map_of_onFun_le hf (fun _ _ ↦ ne_of_apply_ne f) u v h⟩⟩
 
-/-- Given a function, there is a contravariant induced map on graphs by pulling back the
+@[simp]
+theorem map_bot (f : V → W) : SimpleGraph.map f ⊥ = ⊥ := by
+  ext
+  simp [map_adj']
+
+/--
+Given a function, there is a contravariant induced map on graphs by pulling back the
 adjacency relation.
 This is one of the ways of creating induced graphs. See `SimpleGraph.induce` for a wrapper.
 
-This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`). -/
+This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`).
+-/
 protected def comap (f : V → W) (G : SimpleGraph W) : SimpleGraph V where
   Adj u v := G.Adj (f u) (f v)
   symm.symm _ _ h := h.symm
@@ -250,9 +259,11 @@ Two vertices are adjacent if and only if their indices are not equal. -/
 abbrev completeMultipartiteGraph {ι : Type*} (V : ι → Type*) : SimpleGraph (Σ i, V i) :=
   .comap Sigma.fst ⊤
 
-/-- Equivalent types have equivalent simple graphs.
+/--
+Equivalent types have equivalent simple graphs.
 
-See `equivOfBijective` to lift a bijection instead of an `Equiv`. -/
+See `equivOfBijective` to lift a bijection instead of an `Equiv`.
+-/
 @[simps apply]
 protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .comap e.symm
@@ -269,9 +280,11 @@ protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleG
 @[simp]
 lemma _root_.Equiv.symm_simpleGraph (e : V ≃ W) : e.simpleGraph.symm = e.symm.simpleGraph := rfl
 
-/-- A bijective function between vertex types induces an equivalence between simple graphs on them.
+/--
+A bijective function between vertex types induces an equivalence between simple graphs on them.
 
-See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function. -/
+See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function.
+-/
 def equivOfBijective (f : V → W) (hf : f.Bijective) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .map f
   invFun := .comap f
@@ -302,7 +315,6 @@ theorem equivOfBijective_trans {U V W : Type*} {g : U → V} {f : V → W} (hg :
   simp
 
 /-! ## Induced graphs -/
-
 
 /- Given a set `s` of vertices, we can restrict a graph to those vertices by restricting its
 adjacency relation. This gives a map between `SimpleGraph V` and `SimpleGraph s`.
@@ -381,6 +393,9 @@ theorem spanningCoe_induce_eq_inf (s : Set V) :
     (G.induce s).spanningCoe = G ⊓ (⊤ : SimpleGraph s).spanningCoe :=
   G.map_comap_eq_inf _
 
+theorem spanningCoe_bot (s : Set V) : (⊥ : SimpleGraph s).spanningCoe = ⊥ :=
+  map_bot _
+
 open Set.Notation in
 theorem IsCompleteBetween.induce {s t : Set V} (h : G.IsCompleteBetween s t) (u : Set V) :
     (G.induce u).IsCompleteBetween (u ↓∩ s) (u ↓∩ t) := by
@@ -389,7 +404,6 @@ theorem IsCompleteBetween.induce {s t : Set V} (h : G.IsCompleteBetween s t) (u 
   exact h hs ht
 
 /-! ## Homomorphisms, embeddings and isomorphisms -/
-
 
 /-- A graph homomorphism is a map on vertex sets that respects adjacency relations.
 
@@ -540,10 +554,8 @@ theorem coe_comp (f' : G' →g G'') (f : G →g G') : ⇑(f'.comp f) = f' ∘ f 
 theorem comp_assoc (f : G'' →g G''') (g : G' →g G'') (h : G →g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_id (f : G →g G') : f.comp .id = f := rfl
 
-@[simp]
 theorem id_comp (f : G →g G') : .comp .id f = f := rfl
 
 @[simp]
@@ -564,7 +576,7 @@ abbrev refl : G ↪g G :=
 abbrev toHom : G →g G' :=
   f.toRelHom
 
-@[simp] lemma coe_toHom (f : G ↪g H) : ⇑f.toHom = f := rfl
+lemma coe_toHom (f : G ↪g H) : ⇑f.toHom = f := rfl
 
 @[simp] theorem map_adj_iff {v w : V} : G'.Adj (f v) (f w) ↔ G.Adj v w :=
   f.map_rel_iff
@@ -631,10 +643,12 @@ protected def map (f : V ↪ W) (G : SimpleGraph V) : G ↪g G.map f where
 theorem map_apply (f : V ↪ W) (G : SimpleGraph V) (v : V) : Embedding.map f G v = f v :=
   rfl
 
-/-- Induced graphs embed in the original graph.
+/--
+Induced graphs embed in the original graph.
 
 Note that if `G.induce s = ⊤` (i.e., if `s` is a clique) then this gives the embedding of a
-complete graph. -/
+complete graph.
+-/
 protected abbrev induce (s : Set V) : G.induce s ↪g G :=
   .comap (.subtype _) G
 
@@ -655,17 +669,14 @@ variable {G'' : SimpleGraph X} {G''' : SimpleGraph Y}
 abbrev comp (f' : G' ↪g G'') (f : G ↪g G') : G ↪g G'' :=
   f.trans f'
 
-@[simp]
 theorem coe_comp (f' : G' ↪g G'') (f : G ↪g G') : ⇑(f'.comp f) = f' ∘ f :=
   rfl
 
 theorem comp_assoc (f : G'' ↪g G''') (g : G' ↪g G'') (h : G ↪g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_refl (f : G ↪g G') : f.comp .refl = f := rfl
 
-@[simp]
 theorem refl_comp (f : G ↪g G') : .comp .refl f = f := rfl
 
 /-- Graph embeddings from `G` to `H` are the same thing as graph embeddings from `Gᶜ` to `Hᶜ`. -/
@@ -855,10 +866,8 @@ theorem coe_comp (f' : G' ≃g G'') (f : G ≃g G') : ⇑(f'.comp f) = f' ∘ f 
 theorem comp_assoc (f : G'' ≃g G''') (g : G' ≃g G'') (h : G ≃g G') :
     f.comp (g.comp h) = (f.comp g).comp h := rfl
 
-@[simp]
 theorem comp_refl (f : G ≃g G') : f.comp .refl = f := rfl
 
-@[simp]
 theorem refl_comp (f : G ≃g G') : .comp .refl f = f := rfl
 
 section induce

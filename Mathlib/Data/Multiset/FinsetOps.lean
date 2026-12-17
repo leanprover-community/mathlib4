@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.List.Infix
 public import Mathlib.Data.Multiset.Dedup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preparations for defining operations on `Finset`.
 
@@ -16,7 +19,6 @@ and prepare for defining the corresponding operations on `Finset`.
 -/
 
 @[expose] public section
-
 
 -- Assert that we define `Finset` without the material on the set lattice.
 -- Note that we cannot put this in `Data.Finset.Basic` because we proved relevant lemmas there.
@@ -28,8 +30,7 @@ open List
 
 variable {α : Type*} [DecidableEq α] {s : Multiset α}
 
-/-! ### finset insert -/
-
+/-! ## finset insert -/
 
 /-- `ndinsert a s` is the lift of the list `insert` operation. This operation
   does not respect multiplicities, unlike `cons`, but it is suitable as
@@ -116,8 +117,7 @@ theorem disjoint_ndinsert_right {a : α} {s t : Multiset α} :
     Disjoint s (ndinsert a t) ↔ a ∉ s ∧ Disjoint s t := by
   rw [_root_.disjoint_comm, disjoint_ndinsert_left]; tauto
 
-/-! ### finset union -/
-
+/-! ## finset union -/
 
 /-- `ndunion s t` is the lift of the list `union` operation. This operation
   does not respect multiplicities, unlike `s ∪ t`, but it is suitable as
@@ -186,8 +186,7 @@ theorem Subset.ndunion_eq_right {s t : Multiset α} (h : s ⊆ t) : s.ndunion t 
   induction s, t using Quot.induction_on₂
   exact congr_arg ((↑) : List α → Multiset α) <| List.Subset.union_eq_right h
 
-/-! ### finset inter -/
-
+/-! ## finset inter -/
 
 /-- `ndinter s t` is the lift of the list `∩` operation. This operation
   does not respect multiplicities, unlike `s ∩ t`, but it is suitable as
@@ -255,6 +254,6 @@ alias ⟨_, Disjoint.ndinter_eq_zero⟩ := ndinter_eq_zero_iff_disjoint
 
 theorem Subset.ndinter_eq_left {s t : Multiset α} (h : s ⊆ t) : s.ndinter t = s := by
   induction s, t using Quot.induction_on₂
-  rw [quot_mk_to_coe'', quot_mk_to_coe'', coe_ndinter, List.Subset.inter_eq_left h]
+  rw [quot_mk_to_coe', quot_mk_to_coe', coe_ndinter, List.Subset.inter_eq_left h]
 
 end Multiset

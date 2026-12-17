@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Algebra.Group.Invertible.Defs
 public import Mathlib.Logic.Equiv.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theorems about invertible elements
 -/
@@ -48,9 +51,11 @@ theorem IsUnit.nonempty_invertible [Monoid α] {a : α} (h : IsUnit a) : Nonempt
   let ⟨x, hx⟩ := h
   ⟨x.invertible.copy _ hx.symm⟩
 
-/-- Convert `IsUnit` to `Invertible` using `Classical.choice`.
+/--
+Convert `IsUnit` to `Invertible` using `Classical.choice`.
 
-Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice. -/
+Prefer `casesI h.nonempty_invertible` over `letI := h.invertible` if you want to avoid choice.
+-/
 @[instance_reducible]
 noncomputable def IsUnit.invertible [Monoid α] {a : α} (h : IsUnit a) : Invertible a :=
   Classical.choice h.nonempty_invertible
@@ -128,7 +133,6 @@ def invertibleOfPowEqOne (x : α) (n : ℕ) (hx : x ^ n = 1) (hn : n ≠ 0) : In
   inferInstanceAs <| Invertible (Units.ofPowEqOne x n hx hn : α)
 
 end Monoid
-
 
 /-- Monoid homs preserve invertibility. -/
 @[instance_reducible]

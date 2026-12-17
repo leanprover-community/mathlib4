@@ -93,14 +93,6 @@ theorem associated_one_iff_isUnit [Monoid M] {a : M} : (a : M) ~ᵤ 1 ↔ IsUnit
       h ▸ ⟨c, (one_mul _).symm⟩)
     fun ⟨c, h⟩ => Associated.symm ⟨c, by simp [h]⟩
 
-@[simp]
-theorem associated_zero_iff_eq_zero [MonoidWithZero M] (a : M) : a ~ᵤ 0 ↔ a = 0 :=
-  Iff.intro
-    (fun h => by
-      let ⟨u, h⟩ := h.symm
-      simpa using h.symm)
-    fun h => h ▸ Associated.refl a
-
 theorem associated_one_of_mul_eq_one [CommMonoid M] {a : M} (b : M) (hab : a * b = 1) : a ~ᵤ 1 :=
   show (Units.mkOfMulEqOne a b hab : M) ~ᵤ 1 from unit_associated_one
 
@@ -189,8 +181,18 @@ protected theorem Associated.dvd' [Monoid M] {a b : M} (h : a ~ᵤ b) : b ∣ a 
 protected theorem Associated.dvd_dvd [Monoid M] {a b : M} (h : a ~ᵤ b) : a ∣ b ∧ b ∣ a :=
   ⟨h.dvd, h.symm.dvd⟩
 
-theorem associated_of_dvd_dvd [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : M}
-    (hab : a ∣ b) (hba : b ∣ a) : a ~ᵤ b := by
+section MonoidWithZero
+variable [MonoidWithZero M] {a b : M}
+
+@[simp] lemma associated_zero_iff : a ~ᵤ 0 ↔ a = 0 := by simp [Associated]
+@[simp] lemma zero_associated_iff : 0 ~ᵤ a ↔ 0 = a := by simp [Associated]
+
+@[deprecated associated_zero_iff (since := "2026-11-28")]
+lemma associated_zero_iff_eq_zero (a : M) : a ~ᵤ 0 ↔ a = 0 := by simp
+
+variable [IsLeftCancelMulZero M]
+
+lemma associated_of_dvd_dvd (hab : a ∣ b) (hba : b ∣ a) : a ~ᵤ b := by
   rcases hab with ⟨c, rfl⟩
   rcases hba with ⟨d, a_eq⟩
   by_cases ha0 : a = 0
@@ -205,12 +207,13 @@ theorem associated_of_dvd_dvd [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : 
   have hdc : d * c = 1 := mul_left_cancel₀ hac0 this
   exact ⟨⟨c, d, hcd, hdc⟩, rfl⟩
 
-theorem dvd_dvd_iff_associated [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : M} :
-    a ∣ b ∧ b ∣ a ↔ a ~ᵤ b :=
+theorem dvd_dvd_iff_associated : a ∣ b ∧ b ∣ a ↔ a ~ᵤ b :=
   ⟨fun ⟨h1, h2⟩ => associated_of_dvd_dvd h1 h2, Associated.dvd_dvd⟩
 
-instance [MonoidWithZero M] [IsLeftCancelMulZero M] [DecidableRel ((· ∣ ·) : M → M → Prop)] :
-    DecidableRel ((· ~ᵤ ·) : M → M → Prop) := fun _ _ => decidable_of_iff _ dvd_dvd_iff_associated
+instance [DecidableRel ((· ∣ ·) : M → M → Prop)] : DecidableRel ((· ~ᵤ ·) : M → M → Prop) :=
+  fun _ _ => decidable_of_iff _ dvd_dvd_iff_associated
+
+end MonoidWithZero
 
 theorem Associated.dvd_iff_dvd_left [Monoid M] {a b c : M} (h : a ~ᵤ b) : a ∣ c ↔ b ∣ c :=
   let ⟨_, hu⟩ := h
@@ -619,7 +622,7 @@ variable [MonoidWithZero M]
 
 @[simp]
 theorem mk_eq_zero {a : M} : Associates.mk a = 0 ↔ a = 0 :=
-  ⟨fun h => (associated_zero_iff_eq_zero a).1 <| Quotient.exact h, fun h => h.symm ▸ rfl⟩
+  ⟨fun h => associated_zero_iff.1 <| Quotient.exact h, fun h => h.symm ▸ rfl⟩
 
 @[simp]
 theorem quot_out_zero : Quot.out (0 : Associates M) = 0 := by rw [← mk_eq_zero, quot_out]

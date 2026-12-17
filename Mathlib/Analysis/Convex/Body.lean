@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convex bodies
 
@@ -21,9 +24,9 @@ If `V` is a normed space, `ConvexBody V` is a metric space.
 
 ## TODO
 
-- define positive convex bodies, requiring the interior to be nonempty
-- introduce support sets
-- Characterise the interaction of the distance with algebraic operations, e.g.
+* define positive convex bodies, requiring the interior to be nonempty
+* introduce support sets
+* Characterise the interaction of the distance with algebraic operations, e.g.
   `dist (a • K) (a • L) = ‖a‖ * dist K L`, `dist (a +ᵥ K) (a +ᵥ L) = dist K L`
 
 ## Tags
@@ -32,7 +35,6 @@ convex, convex body
 -/
 
 public section
-
 
 open scoped Pointwise Topology NNReal
 

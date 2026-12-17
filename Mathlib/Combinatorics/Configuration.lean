@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Projectivization.Constructions
 
 import Mathlib.Combinatorics.Hall.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Configurations of Points and lines
 
@@ -38,7 +41,6 @@ Together, these four statements say that any two of the following properties imp
 -/
 
 @[expose] public section
-
 
 open Finset
 
