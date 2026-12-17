@@ -47,31 +47,31 @@ variable (b : Basis ι R M) (c : Basis κ R M)
 /-- The trace of an endomorphism given a basis. -/
 @[deprecated "`LinearMap.trace` no longer uses this helper. If this was being used downstream it
   can be replaced with `Matrix.traceLinearMap ι R R ∘ₗ LinearMap.toMatrix b b`"
-  (since := "2026-12-10")]
+  (since := "2026-12-16")]
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
   Matrix.traceLinearMap ι R R ∘ₗ ↑(LinearMap.toMatrix b b)
 
 -- Can't be `simp` because it would cause a loop.
-@[deprecated "`LinearMap.traceAux` is being deprecated." (since := "2026-12-10")]
+@[deprecated "`LinearMap.traceAux` is being deprecated." (since := "2026-12-16")]
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
     traceAux R b f = Matrix.trace (LinearMap.toMatrix b b f) :=
   rfl
 
-/-- The `Matrix.trace` of a linear map is independent of basis. For the corresponding equivalence of
-linear maps see `LinearMap.traceLinearMap_comp_toMatrix_eq`. -/
+/-- The `Matrix.trace` of a linear map is independent of basis. For the unapplied version as an
+equality of linear maps see `LinearMap.traceLinearMap_comp_toMatrix_eq`. -/
 theorem trace_toMatrix_eq_trace_toMatrix (f : M →ₗ[R] M) :
     (toMatrix b b f).trace = (toMatrix c c f).trace := by
   trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
   · simp [← toMatrix_comp]
   · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c]
 
-/-- `LinearMap.trace_toMatrix_eq_trace_toMatrix` as an equivalence of linear maps. -/
+/-- `LinearMap.trace_toMatrix_eq_trace_toMatrix` as an equality of linear maps. -/
 theorem traceLinearMap_comp_toMatrix_eq : Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b =
     Matrix.traceLinearMap κ R R ∘ₗ (toMatrix c c).toLinearMap :=
   LinearMap.ext (fun f ↦ trace_toMatrix_eq_trace_toMatrix R b c f)
 
 @[deprecated "`LinearMap.traceAux` is being deprecated, `LinearMap.traceLinearMap_comp_toMatrix_eq`
-  now proves this result (with `traceAux` unfolded)" (since := "2026-12-10")]
+  now proves this result (with `traceAux` unfolded)" (since := "2026-12-16")]
 theorem traceAux_eq : traceAux R b = traceAux R c :=
   LinearMap.ext fun f =>
     calc
@@ -107,8 +107,7 @@ def trace : (M →ₗ[R] M) →ₗ[R] R :=
     Matrix.traceLinearMap H.choose R R ∘ₗ toMatrix H.choose_spec.some H.choose_spec.some
   else 0
 
-/-- `LinearMap.trace_eq_matrix_trace` (with the equality filped) as an equivalence of linear maps.
--/
+/-- For the applied version (with the equality fliped) see `LinearMap.trace_eq_matrix_trace`. -/
 @[simp]
 theorem traceLinearMap_comp_toMatrix :
     Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b = trace R M := by
@@ -122,15 +121,14 @@ theorem trace_eq_zero_of_isEmpty (h : ∀ s : Finset M, IsEmpty (Basis s R M)) :
   simp_rw [not_exists, not_nonempty_iff, h, forall_true_iff]
 
 /-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
-the corrseponding equivalence of linear maps (with the equality flipped) see
-`trace_eq_traceLinearMap_comp_toMatrix`. -/
+the corrseponding statement about of linear maps see `trace_eq_traceLinearMap_comp_toMatrix`. -/
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   simp [← traceLinearMap_comp_toMatrix R b, -traceLinearMap_comp_toMatrix]
 
 @[deprecated "This result is now a special case of `trace_eq_matrix_trace` (the proof of
   `trace_eq_matrix_trace` has been refactored and no longer depends on this theorem)."
-  (since := "2026-12-14")]
+  (since := "2026-12-16")]
 alias trace_eq_matrix_trace_of_finset := trace_eq_matrix_trace
 
 variable {R} in
@@ -164,7 +162,7 @@ lemma trace_mul_cycle_assoc (f g h : M →ₗ[R] M) :
     trace R M (f * (g * h)) = trace R M (h * (f * g)) := by
   rw [← mul_assoc, trace_mul_comm]
 
-@[deprecated (since := "2026-12-10")]
+@[deprecated (since := "2026-12-16")]
 alias trace_mul_cycle' := trace_mul_cycle_assoc
 
 lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -177,7 +175,7 @@ theorem trace_conj_inv_right (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f * g * f⁻¹) = trace R M g := by
   simp [trace_mul_cycle R f g]
 
-@[deprecated (since := "2026-12-10")]
+@[deprecated (since := "2026-12-16")]
 alias trace_conj := trace_conj_inv_right
 
 /-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
@@ -352,7 +350,7 @@ lemma trace_comp_cycle_assoc (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →�
     trace R P ((g ∘ₗ f) ∘ₗ h) = trace R M ((h ∘ₗ g) ∘ₗ f) := by
   rw [trace_comp_comm', ← comp_assoc]
 
-@[deprecated (since := "2026-12-10")]
+@[deprecated (since := "2026-12-16")]
 alias trace_comp_cycle' := trace_comp_cycle_assoc
 
 @[simp]
@@ -372,7 +370,7 @@ theorem trace_linearEquivConj (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) :
     exact hM ⟨s.image e.symm, ⟨(b.map e.symm).reindex
       ((e.symm.toEquiv.image s).trans (Set.equivOfEq Finset.coe_image.symm))⟩⟩
 
-@[deprecated (since := "2026-12-10")]
+@[deprecated (since := "2026-12-16")]
 alias trace_conj' := trace_linearEquivConj
 
 @[simp] theorem trace_map {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
