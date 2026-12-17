@@ -23,7 +23,7 @@ such as splittings and equivalences.
 - `(Add?)GroupExtension.Equiv S S'`: structure for equivalences of two group extensions `S` and `S'`
   as specific homomorphisms `E → E'` such that each diagram below is commutative
 
-```
+```code text
 For multiplicative groups:
       ↗ E  ↘
 1 → N   ↓    G → 1
