@@ -177,7 +177,7 @@ end MonomialOrder
 
 section Lex
 
-open Finsupp
+open Lex Finsupp
 
 open scoped MonomialOrder
 
@@ -207,9 +207,9 @@ noncomputable def MonomialOrder.lex [WellFoundedGT σ] :
     MonomialOrder σ where
   syn := Lex (σ →₀ ℕ)
   toSyn :=
-  { toEquiv := toLex
+  { toEquiv := toLexEquiv
     map_add' := toLex_add }
-  toSyn_monotone := Finsupp.toLex_monotone
+  toSyn_monotone := by simpa [toLexEquiv] using Finsupp.toLex_monotone
 
 theorem MonomialOrder.lex_le_iff [WellFoundedGT σ] {c d : σ →₀ ℕ} :
     c ≼[lex] d ↔ toLex c ≤ toLex d := Iff.rfl
@@ -219,10 +219,10 @@ theorem MonomialOrder.lex_lt_iff [WellFoundedGT σ] {c d : σ →₀ ℕ} :
 
 theorem MonomialOrder.lex_lt_iff_of_unique [Unique σ] {c d : σ →₀ ℕ} :
     c ≺[lex] d ↔ c default < d default := by
-  simp only [MonomialOrder.lex_lt_iff, Finsupp.Lex.lt_iff_of_unique, ofLex_toLex]
+  simp only [MonomialOrder.lex_lt_iff, Finsupp.Lex.lt_iff_of_unique]
 
 theorem MonomialOrder.lex_le_iff_of_unique [Unique σ] {c d : σ →₀ ℕ} :
     c ≼[lex] d ↔ c default ≤ d default := by
-  simp only [MonomialOrder.lex_le_iff, Finsupp.Lex.le_iff_of_unique, ofLex_toLex]
+  simp only [MonomialOrder.lex_le_iff, Finsupp.Lex.le_iff_of_unique]
 
 end Lex
