@@ -376,8 +376,8 @@ instance monoid : Monoid Ordinal.{u} where
   mul_assoc a b c :=
     Quotient.inductionOn₃ a b c fun _ _ _ ↦
       .symm <| Quotient.sound ⟨⟨prodAssoc .., by grind [Prod.mk.injEq]⟩⟩
-  mul_one a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_def]⟩⟩
-  one_mul a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨prodPUnit α, by simp [Prod.lex_def]⟩⟩
+  mul_one a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨punitProd α, by simp [Prod.lex_iff]⟩⟩
+  one_mul a := inductionOn a fun α _ _ ↦ Quotient.sound ⟨⟨prodPUnit α, by simp [Prod.lex_iff]⟩⟩
 
 @[simp]
 theorem type_prod_lex {α β : Type u} (r : α → α → Prop) (s : β → β → Prop) [IsWellOrder α r]
@@ -415,7 +415,7 @@ theorem card_mul (a b) : card (a * b) = card a * card b :=
 
 instance leftDistribClass : LeftDistribClass Ordinal where
   left_distrib a b c := Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ↦
-    Quotient.sound ⟨⟨sumProdDistrib .., by simp [Prod.lex_def]⟩⟩
+    Quotient.sound ⟨⟨sumProdDistrib .., by simp [Prod.lex_iff]⟩⟩
 
 theorem mul_succ (a b : Ordinal) : a * succ b = a * b + a :=
   mul_add_one a b
@@ -425,18 +425,18 @@ instance mulLeftMono : MulLeftMono Ordinal.{u} :=
     Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ⟨f⟩ => by
       refine
         (RelEmbedding.ofMonotone (fun a : α × γ => (f a.1, a.2)) fun a b h => ?_).ordinal_type_le
-      obtain ⟨-, -, h'⟩ | ⟨-, h'⟩ := h
+      obtain h' | ⟨he, h'⟩ := h
       · exact Prod.Lex.left _ _ (f.toRelEmbedding.map_rel_iff.2 h')
-      · exact Prod.Lex.right _ h'⟩
+      · exact Prod.lex_iff.mpr (.inr ⟨by simp [he], h'⟩)⟩
 
 instance mulRightMono : MulRightMono Ordinal.{u} :=
   ⟨fun c a b =>
     Quotient.inductionOn₃ a b c fun ⟨α, r, _⟩ ⟨β, s, _⟩ ⟨γ, t, _⟩ ⟨f⟩ => by
       refine
         (RelEmbedding.ofMonotone (fun a : γ × α => (a.1, f a.2)) fun a b h => ?_).ordinal_type_le
-      obtain ⟨-, -, h'⟩ | ⟨-, h'⟩ := h
+      obtain h' | ⟨he, h'⟩ := h
       · exact Prod.Lex.left _ _ h'
-      · exact Prod.Lex.right _ (f.toRelEmbedding.map_rel_iff.2 h')⟩
+      · exact Prod.lex_iff.mpr (.inr ⟨he, f.toRelEmbedding.map_rel_iff.2 h'⟩)⟩
 
 theorem le_mul_left (a : Ordinal) {b : Ordinal} (hb : 0 < b) : a ≤ a * b := by
   convert mul_le_mul_right (one_le_iff_pos.2 hb) a

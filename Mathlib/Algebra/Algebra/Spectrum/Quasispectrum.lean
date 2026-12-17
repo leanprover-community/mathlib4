@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Algebra.Unitization
 
 import Mathlib.Algebra.Algebra.Tower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quasiregularity and quasispectrum
 
@@ -357,7 +360,7 @@ theorem NonUnitalAlgHom.apply_mem_quasispectrum {F : Type*} [FunLike F A R]
     have : 1 = 0
 
 /-- A version of `NonUnitalAlgHom.quasispectrum_apply_subset` which allows for `quasispectrum R`,
-where `R` is a *semi*ring, but `φ` must still function over a scalar ring `S`. In this case, we
+where `R` is a _semi_ring, but `φ` must still function over a scalar ring `S`. In this case, we
 need `S` to be explicit. The primary use case is, for instance, `R := ℝ≥0` and `S := ℝ` or
 `S := ℂ`. -/
 lemma NonUnitalAlgHom.quasispectrum_apply_subset' {F R : Type*} (S : Type*) {A B : Type*}
