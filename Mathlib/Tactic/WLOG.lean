@@ -260,8 +260,8 @@ syntax (name := wlog) "wlog " binderIdent " : " term
   (" with " binderIdent)? : tactic
 
 elab_rules : tactic
-| `(tactic| wlog $h:binderIdent : $P:term $[ generalizing $generalized*]? $[ replacing $replaced*]?
-    $[ with $H:ident]?) =>
+| `(tactic| wlog $h:binderIdent : $P:term $[generalizing $generalized*]? $[replacing $replaced*]?
+    $[with $H:ident]?) =>
   wlogCore h P generalized replaced H
 
 @[tactic_alt wlog]
@@ -270,8 +270,8 @@ syntax (name := wlog!) "wlog! " optConfig binderIdent " : " term
   (" with " binderIdent)? : tactic
 
 elab_rules : tactic
-| `(tactic| wlog! $cfg:optConfig $h:binderIdent : $P:term $[ generalizing $generalized*]?
-    $[ replacing $replaced*]? $[ with $H:ident]?) =>
+| `(tactic| wlog! $cfg:optConfig $h:binderIdent : $P:term $[generalizing $generalized*]?
+    $[replacing $replaced*]? $[with $H:ident]?) =>
   wlogCore h P generalized replaced H cfg
 
 end Mathlib.Tactic
