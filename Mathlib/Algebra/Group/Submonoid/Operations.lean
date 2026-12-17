@@ -503,7 +503,7 @@ theorem bot_prod_bot : (⊥ : Submonoid M).prod (⊥ : Submonoid N) = ⊥ :=
   SetLike.coe_injective <| by simp [coe_prod]
 
 /-- The product of `Submonoid`s is isomorphic to their product as `Monoid`s. -/
-@[to_additive prodEquiv
+@[to_additive (attr := simps!) prodEquiv
   /-- The product of `AddSubmonoid`s is isomorphic to their product as `AddMonoid`s. -/]
 def prodEquiv (s : Submonoid M) (t : Submonoid N) : s.prod t ≃* s × t :=
   { (Equiv.Set.prod (s : Set M) (t : Set N)) with
