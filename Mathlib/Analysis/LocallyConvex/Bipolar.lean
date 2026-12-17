@@ -60,7 +60,8 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
   /- The inclusion `closedAbsConvexHull 𝕜 s ⊆ B.flip.polar (B.polar s)` follows from minimality
   of the closed absolutely convex hull. Indeed, being a polar, the latter is absolutely convex;
   and since `(B, E, F)` forms a compatible dual system, `B.flip.polar _` is closed; finally,
-  `s ⊆ B.flip.polar (B.polar s)`. -/
+  `s ⊆ B.flip.polar (B.polar s)`. We're left to show that every `x` in the bipolar belongs to the
+  closed absolutely convex hull. -/
   refine subset_antisymm (fun x hx ↦ ?_) <| closedAbsConvexHull_min (subset_bipolar B s)
     (absConvex_polar _) (isClosed_polar B.flip _)
   /- We argue by contradiction: assume `x ∈ B.flip.polar (B.polar s)`, but
