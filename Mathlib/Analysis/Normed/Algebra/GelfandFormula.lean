@@ -159,10 +159,11 @@ alias gelfand_formula := pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius
 protected alias spectrum.gelfand_formula :=
   spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
 
-/- This is the same as `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius` but for `norm`
-instead of `eNorm`. -/
 /-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
-`spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
+`spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`.
+
+This is the same as `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius` but for `norm`
+instead of `eNorm`. -/
 theorem pow_norm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ENNReal.ofReal (‖a ^ n‖ ^ (1 / n : ℝ))) atTop
       (𝓝 (spectralRadius ℂ a)) := by
