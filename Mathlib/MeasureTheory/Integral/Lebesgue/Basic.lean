@@ -272,12 +272,13 @@ lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : Measur
   _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
   _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
 
-lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s := by
-  calc ∫⁻ x in s, f x ∂μ
-  _ ≤ ∫⁻ y in s, ⨆ x ∈ s, f x ∂μ :=
-    setLIntegral_mono' hs fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
-  _ = (⨆ x ∈ s, f x) * μ s := by simp
+lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} (h : ∀ x ∈ s, f x ≤ c) :
+    ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
+  grw [setLIntegral_mono (by fun_prop) h, setLIntegral_const]
+
+lemma setLIntegral_le_iSup_mul (f : α → ℝ≥0∞) (s : Set α) :
+    ∫⁻ x in s, f x ∂μ ≤ (⨆ x ∈ s, f x) * μ s :=
+  setLIntegral_le_mul fun x hx ↦ le_iSup₂ (f := fun x _ ↦ f x) x hx
 
 theorem lintegral_congr_ae {f g : α → ℝ≥0∞} (h : f =ᵐ[μ] g) : ∫⁻ a, f a ∂μ = ∫⁻ a, g a ∂μ :=
   le_antisymm (lintegral_mono_ae h.le) (lintegral_mono_ae h.symm.le)
@@ -702,8 +703,8 @@ Note that this lemma assumes no regularity of either `f` or `s`. -/
 theorem setLIntegral_lt_top_of_le_nnreal {s : Set α} (hs : μ s ≠ ∞) {f : α → ℝ≥0∞}
     (hbdd : ∃ y : ℝ≥0, ∀ x ∈ s, f x ≤ y) : ∫⁻ x in s, f x ∂μ < ∞ := by
   obtain ⟨M, hM⟩ := hbdd
-  refine lt_of_le_of_lt (setLIntegral_mono measurable_const hM) ?_
-  simp [ENNReal.mul_lt_top, hs.lt_top]
+  grw [setLIntegral_le_mul hM]
+  finiteness
 
 /-- Lebesgue integral of a bounded function over a set of finite measure is finite.
 Note that this lemma assumes no regularity of either `f` or `s`. -/
