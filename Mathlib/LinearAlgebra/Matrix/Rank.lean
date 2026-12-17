@@ -258,7 +258,7 @@ theorem cRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m]
   rw [← cast_toNat_of_lt_aleph0 hlt, cRank_toNat_eq_rank, rank_of_det_mem_nonZeroDivisors hA]
 
 theorem eRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
-    {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    {A : Matrix m m R} (hA : A.Nonsingular) :
     A.eRank = ENat.card m := by
   simp [← toENat_cRank, cRank_of_det_mem_nonZeroDivisors hA, ENat.card_eq_coe_fintype_card]
 
