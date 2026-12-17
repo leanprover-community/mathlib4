@@ -97,7 +97,8 @@ theorem flip_polar_polar_eq_closedAbsConvexHull_insert_zero [B.IsCompatibleDual]
     B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 (insert 0 s) := by
   simp [← B.flip_polar_polar]
 
-/-- This fails for `s = ∅`, see `LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
+/-- The equality `B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s` fails for `s = ∅`, see
+`LinearMap.closureOperator_polar_gc_empty_of_separatingLeft`. -/
 lemma closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
   B.flip_polar_polar hs
