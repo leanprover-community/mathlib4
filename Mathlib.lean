@@ -5279,6 +5279,7 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.LinearAlgebra.Coevaluation
 public import Mathlib.LinearAlgebra.Complex.Determinant
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Complex.Model
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.Complex.Orientation
 public import Mathlib.LinearAlgebra.Contraction
@@ -5364,7 +5365,9 @@ public import Mathlib.LinearAlgebra.FreeProduct.Basic
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Goursat
+public import Mathlib.LinearAlgebra.HodgeTheory.Complex.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
+public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Isomorphisms
@@ -7120,6 +7123,7 @@ public import Mathlib.RingTheory.IsGaloisGroup.Basic
 public import Mathlib.RingTheory.IsGaloisGroup.Defs
 public import Mathlib.RingTheory.IsPrimary
 public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.RingTheory.ScalarExtension
 public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.Jacobson.Polynomial

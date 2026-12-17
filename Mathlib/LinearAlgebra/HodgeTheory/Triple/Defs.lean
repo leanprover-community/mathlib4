@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Order.ModularLattice.OppModulo
 public import Mathlib.Order.Monotone.Defs
 
@@ -54,7 +55,60 @@ theorem IsOppModulo.iff_isCompl_mkQ {B T X Y : Submodule ℂ VC} (hBT : B ≤ T)
     IsOppModulo B T X Y ↔
       IsCompl ((X.comap T.subtype).map (B.comap T.subtype).mkQ)
               ((Y.comap T.subtype).map (B.comap T.subtype).mkQ) := by
-  sorry
+  set B' := B.comap T.subtype
+  set X' := X.comap T.subtype
+  set Y' := Y.comap T.subtype
+  set q := B'.mkQ
+  have hB'X' : B' ≤ X' := Submodule.comap_mono hXB
+  have hB'Y' : B' ≤ Y' := Submodule.comap_mono hYB
+  have hTsubinj : Function.Injective T.subtype := T.subtype_injective
+  rw [IsOppModulo, sup_eq_left.mpr hXB, sup_eq_left.mpr hYB,
+      sup_eq_left.mpr (hXB.trans le_sup_left)]
+  rw [isCompl_iff, disjoint_iff, codisjoint_iff]
+  have hmX : X'.map T.subtype = X := by
+    rw [Submodule.map_comap_subtype, inf_eq_right.mpr hXT]
+  have hmY : Y'.map T.subtype = Y := by
+    rw [Submodule.map_comap_subtype, inf_eq_right.mpr hYT]
+  have hmB : B'.map T.subtype = B := by
+    rw [Submodule.map_comap_subtype, inf_eq_right.mpr hBT]
+  have hmtop : (⊤ : Submodule ℂ T).map T.subtype = T := by
+    rw [Submodule.map_top]; exact Submodule.range_subtype T
+  have hsup : X'.map q ⊔ Y'.map q = ⊤ ↔ X ⊔ Y = T := by
+    rw [← Submodule.map_sup, Submodule.map_mkQ_eq_top,
+        show B' ⊔ (X' ⊔ Y') = X' ⊔ Y' from sup_eq_right.mpr (hB'X'.trans le_sup_left)]
+    constructor
+    · intro h
+      have := congr_arg (Submodule.map T.subtype) h
+      rwa [Submodule.map_sup, hmX, hmY, hmtop] at this
+    · intro h
+      exact Submodule.map_injective_of_injective hTsubinj
+        (by rw [Submodule.map_sup, hmX, hmY, hmtop, h])
+  have hinf : X'.map q ⊓ Y'.map q = ⊥ ↔ X ⊓ Y = B := by
+    have hmeet : X'.map q ⊓ Y'.map q = (X' ⊓ Y').map q := by
+      apply le_antisymm
+      · intro c hc
+        simp only [Submodule.mem_inf, Submodule.mem_map] at hc ⊢
+        obtain ⟨⟨x, hxX', hqxc⟩, y, hyY', hqyc⟩ := hc
+        have hxy_B' : x - y ∈ B' := by
+          rw [← Submodule.ker_mkQ B', LinearMap.mem_ker, map_sub, hqxc, hqyc, sub_self]
+        have hxY' : x ∈ Y' := by
+          have key : y + (x - y) ∈ Y' := Y'.add_mem hyY' (hB'Y' hxy_B')
+          rwa [add_comm y (x - y), sub_add_cancel] at key
+        exact ⟨x, ⟨hxX', hxY'⟩, hqxc⟩
+      · exact le_inf (Submodule.map_mono inf_le_left) (Submodule.map_mono inf_le_right)
+    rw [hmeet, ← LinearMap.le_ker_iff_map, Submodule.ker_mkQ,
+        show X' ⊓ Y' ≤ B' ↔ X' ⊓ Y' = B' from
+          ⟨fun h => le_antisymm h (le_inf hB'X' hB'Y'), le_of_eq⟩]
+    constructor
+    · intro h
+      have := congr_arg (Submodule.map T.subtype) h
+      rwa [Submodule.map_inf T.subtype hTsubinj, hmX, hmY, hmB] at this
+    · intro h
+      rw [show X' ⊓ Y' = (X ⊓ Y).comap T.subtype from
+            (Submodule.comap_inf X Y T.subtype).symm, h]
+  constructor
+  · rintro ⟨hspan, hsep⟩; exact ⟨hinf.mpr hsep, hsup.mpr hspan⟩
+  · rintro ⟨hinf_eq, hcod⟩; exact ⟨hsup.mp hcod, hinf.mp hinf_eq⟩
 
 /-! ### IsMixedHodgeTriple -/
 
