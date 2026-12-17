@@ -181,8 +181,10 @@ theorem support_singleton_subset_iff {x : α} : {x} ⊆ f.support ↔ f x ≠ x 
 theorem exists_mem_support_ne (hf : f ≠ 1) (x : α) : ∃ y ∈ f.support, y ≠ x :=
   (support_nontrivial hf).exists_ne x
 
-theorem support_pair_subset_iff {x y} : {x, y} ⊆ f.support ↔ f x ≠ x ∧ f y ≠ y := by
+@[simp] theorem pair_subset_support_iff {x y} : {x, y} ⊆ f.support ↔ f x ≠ x ∧ f y ≠ y := by
   simp [pair_subset_iff]
+
+theorem pair_apply_support_subset_iff {x} : {x, f x} ⊆ f.support ↔ f x ≠ x := by simp
 
 theorem support_eq_pair_iff {x y} : f.support = {x, y} ↔ x ≠ y ∧ f x = y ∧ f y = x ∧
     ∀ {z}, z ≠ x → z ≠ y → f z = z := by
@@ -190,15 +192,26 @@ theorem support_eq_pair_iff {x y} : f.support = {x, y} ↔ x ≠ y ∧ f x = y �
   have : ∀ {x}, f x ≠ x → f (f x) ≠ f x := f.injective.ne
   grind
 
-theorem support_subset_pair_iff {x y} : f.support ⊆ {x, y} ↔ f = 1 ∨ x ≠ y ∧ f x = y ∧ f y = x ∧
-    (∀ {z}, z ≠ x → z ≠ y → f z = z) := by simp [subset_pair_iff_eq, support_eq_pair_iff]
+theorem support_subset_pair_iff {x y} : f.support ⊆ {x, y} ↔
+    ∀ {z}, z ≠ x → z ≠ y → f z = z := by simp [subset_pair_iff, not_imp_comm]
+
+theorem support_subset_pair_iff_eq_one_or_swap {x y} : f.support ⊆ {x, y} ↔
+    f = 1 ∨ x ≠ y ∧ f x = y ∧ f y = x ∧
+    ∀ {z}, z ≠ x → z ≠ y → f z = z := by simp [subset_pair_iff_eq, support_eq_pair_iff]
 
 theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} ↔
    x ≠ y ∧ f = swap x y := support_eq_pair_iff.trans (and_congr_right (fun _ => eq_swap_iff.symm))
 
+theorem support_swap_subset_pair [DecidableEq α] {x y : α} : (swap x y).support ⊆ {x, y} := by
+  rw [support_subset_pair_iff]
+  exact swap_apply_of_ne_of_ne
+
 theorem support_swap_eq_pair_iff [DecidableEq α] {x y : α} :
     (swap x y).support = {x, y} ↔ x ≠ y :=
   support_eq_pair_iff_eq_swap.trans <| and_iff_left_of_imp (congrFun rfl)
+
+theorem support_swap_eq_empty_iff [DecidableEq α] {x y : α} :
+    (swap x y).support = ∅ ↔ x = y := by simp
 
 @[simp]
 theorem support_swap_of_ne [DecidableEq α] {x y : α} (h : x ≠ y) : (swap x y).support = {x, y} :=
@@ -206,6 +219,17 @@ theorem support_swap_of_ne [DecidableEq α] {x y : α} (h : x ≠ y) : (swap x y
 
 theorem support_swap [DecidableEq α] {x y : α} : (swap x y).support =
     if x = y then ∅ else {x, y} := by if h : x = y then simp [h] else simp [support_swap_of_ne, h]
+
+theorem support_swap_subset_support_iff [DecidableEq α] {x y : α} :
+    (swap x y).support ⊆ f.support ↔ x = y ∨ f x ≠ x ∧ f y ≠ y := by
+  rcases h : eq_or_ne x y with (rfl | h) <;> simp_all
+
+theorem not_mem_support_swap_apply_mul [DecidableEq α] {x : α} :
+    x ∉ (swap x (f x) * f).support := by grind [mul_apply]
+
+theorem support_swap_apply_subset_support [DecidableEq α] {x : α} :
+    (swap x (f x)).support ⊆ f.support := by
+  simp [support_swap_subset_support_iff, eq_comm (a := x), Decidable.eq_or_ne]
 
 @[simp]
 theorem support_conj_inv : (g⁻¹ * f * g).support = g ⁻¹' f.support :=
@@ -302,14 +326,21 @@ theorem support_zpow_subset (n : ℤ) : (f ^ n).support ⊆ f.support := by
 
 @[deprecated (since := "2026-11-17")] alias set_support_zpow_subset := support_zpow_subset
 
-theorem support_mul_subset (f g : Perm α) : (f * g).support ⊆ f.support ∪ g.support := by
-  grind [mul_apply]
+theorem support_mul_subset_union : (f * g).support ⊆ f.support ∪ g.support := by grind [mul_apply]
 
-@[deprecated (since := "2026-11-17")] alias set_support_mul_subset := support_mul_subset
+theorem support_subset_union_mul_left :
+    f.support ⊆ g.support ∪ (g * f).support := by grind [mul_apply, g.injective]
+
+theorem support_subset_union_mul_right :
+    f.support ⊆ g.support ∪ (f * g).support := by grind [mul_apply]
+
+@[deprecated (since := "2026-11-17")] alias support_mul_subset := support_mul_subset_union
+
+@[deprecated (since := "2026-11-17")] alias set_support_mul_subset := support_mul_subset_union
 
 theorem exists_mem_support_of_mem_support_prod {l : List (Perm α)} {x : α}
     (hx : x ∈ l.prod.support) : ∃ f : Perm α, f ∈ l ∧ x ∈ f.support := by
-  induction l <;> grind [support_mul_subset, support_one]
+  induction l <;> grind [support_mul_subset_union, support_one]
 
 theorem apply_mem_iff_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) (x : α) :
     c x ∈ s ↔ x ∈ s := by grind [apply_mem_support, apply_eq_of_notMem_support]
@@ -353,17 +384,21 @@ theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g
   | zero => simp | succ k hk => grind [apply_mem_support_iff, pow_succ, mul_apply]
 
 theorem support_prod_subset (l : List (Perm α)) : l.prod.support ⊆
-    (l.map support).foldr (· ∪ ·) ⊥ := by induction l <;> grind [support_mul_subset]
+    (l.map support).foldr (· ∪ ·) ⊥ := by induction l <;> grind [support_mul_subset_union]
 
 theorem support_swap_mul_swap [DecidableEq α] {x y z : α} (h : List.Nodup [x, y, z]) :
     support (swap x y * swap y z) = {x, y, z} := by grind [mul_apply]
 
 theorem support_sdiff_subset_support_swap_mul [DecidableEq α] (f : Perm α) (x y : α) :
-    f.support \ {x, y} ⊆ (swap x y * f).support := by grind [mul_apply]
+    f.support \ {x, y} ⊆ (swap x y * f).support :=
+  Set.sdiff_subset_iff.mpr <| support_subset_union_mul_left.trans <|
+    Set.union_subset_union_left _ support_swap_subset_pair
 
 theorem support_swap_mul_subset [DecidableEq α] (f : Perm α) (x : α) :
-    (swap x (f x) * f).support ⊆ f.support \ {x} :=
-  support_subset_of_forall_apply_ne_mem <| by grind [mul_apply, f.injective.eq_iff]
+    (swap x (f x) * f).support ⊆ f.support \ {x} := by
+  simp only [subset_sdiff, disjoint_singleton_right]
+  exact ⟨support_mul_subset_union.trans <|
+    Set.union_subset support_swap_apply_subset_support Subset.rfl, not_mem_support_swap_apply_mul⟩
 
 theorem support_swap_mul_eq [DecidableEq α] (f : Perm α) (x : α) (h : f (f x) ≠ x) :
     (swap x (f x) * f).support = f.support \ {x} := by
