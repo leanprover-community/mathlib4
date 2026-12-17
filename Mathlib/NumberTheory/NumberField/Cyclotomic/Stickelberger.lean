@@ -819,16 +819,16 @@ theorem smul_gaussSum_eq_self [NeZero p] (hmn : m ∣ n) (hnd : n ∣ m * d) {ν
 
 omit [NumberField F] in
 theorem smul_gaussSum_eq_self_of_apply_eq [NeZero p] (hmn : m ∣ n) (hnd : n ∣ m * d) {η : L}
-    (hη : IsPrimitiveRoot η (m * p)) (τ : Gal(L/ℚ)) (hτ : τ η = η) :
+    (hη : IsPrimitiveRoot η (p * m)) (τ : Gal(L/ℚ)) (hτ : τ η = η) :
     τ • 𝓖 n L P hζ d = 𝓖 n L P hζ d := by
-  have hpos : 0 < m * p := Nat.mul_pos (Nat.pos_of_dvd_of_pos hmn (NeZero.pos n)) (NeZero.pos p)
+  have hpos : 0 < p * m := Nat.mul_pos (NeZero.pos p) (Nat.pos_of_dvd_of_pos hmn (NeZero.pos n))
   have hζL : IsPrimitiveRoot (algebraMap F L ζ) p :=
     (IsPrimitiveRoot.coe_submonoidClass_iff.mpr hζ).map_of_injective (algebraMap F L).injective
-  obtain ⟨k, -, hk⟩ := (hη.pow hpos rfl).eq_pow_of_pow_eq_one hζL.pow_eq_one
-  exact smul_gaussSum_eq_self P hζ hmn hnd (hη.pow hpos (mul_comm m p)) τ
+  obtain ⟨k, -, hk⟩ := (hη.pow hpos (mul_comm p m)).eq_pow_of_pow_eq_one hζL.pow_eq_one
+  exact smul_gaussSum_eq_self P hζ hmn hnd (hη.pow hpos rfl) τ
     (by rw [← hk, map_pow, map_pow, hτ]) (by rw [map_pow, hτ])
 
-variable [IsCyclotomicExtension {p * n} ℚ L] [NeZero (m * p)] [Fact p.Prime]
+variable [IsCyclotomicExtension {p * n} ℚ L] [NeZero (p * m)] [Fact p.Prime]
   [hnp : Fact (n.Coprime p)] [P.IsMaximal]
 
 omit [NumberField F] in
@@ -844,9 +844,9 @@ theorem exists_gaussSum_pow_eq_algebraMap [IsCyclotomicExtension {m} ℚ k] (hmd
   let ξ := zeta (p * n) ℚ L
   have hξ := zeta_spec (p * n) ℚ L
   let η := ξ ^ d
-  have hη : IsPrimitiveRoot η (m * p) := hξ.pow (NeZero.pos _) (by grind)
+  have hη : IsPrimitiveRoot η (p * m) := hξ.pow (NeZero.pos _) (by grind)
   let E := ℚ⟮η⟯
-  have : IsCyclotomicExtension {m * p} ℚ E := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
+  have : IsCyclotomicExtension {p * m} ℚ E := hη.intermediateField_adjoin_isCyclotomicExtension ℚ
   let K' := (IsScalarTower.toAlgHom ℚ K L).fieldRange
   have : IsCyclotomicExtension {n} ℚ K' := .equiv _ ℚ K (AlgHom.equivFieldRange _)
   let k' := (IsScalarTower.toAlgHom ℚ k L).fieldRange
@@ -861,9 +861,9 @@ theorem exists_gaussSum_pow_eq_algebraMap [IsCyclotomicExtension {m} ℚ k] (hmd
         ⟨d, hmd⟩ (hmd ▸ dvd_rfl) hη (τ.restrictScalars ℚ)
         (τ.commutes ⟨η, mem_adjoin_simple_self ℚ η⟩)
   have hk : k' = K' ⊓ E := by
-    have := IsCyclotomicExtension.Rat.gcd_inf n (m * p) K' E
-    rw [hmd, Nat.gcd_mul_left, hnp.out.coprime_dvd_left (Dvd.intro_left m hmd.symm), mul_one]
-      at this
+    have := IsCyclotomicExtension.Rat.gcd_inf n (p * m) K' E
+    rw [hmd, mul_comm p m, Nat.gcd_mul_left,
+      hnp.out.coprime_dvd_left (Dvd.intro_left m hmd.symm), mul_one] at this
     exact IntermediateField.isCyclotomicExtension_eq {m} ℚ L k' ↑(K' ⊓ E)
   obtain ⟨y, hy⟩ : (𝓖 n L P hζ d ^ m : L) ∈ k' :=
     hk ▸ ⟨h₀ ▸ ⟨Γ₀, rfl⟩, h₁ ▸ Γ₁.prop⟩
