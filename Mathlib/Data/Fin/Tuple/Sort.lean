@@ -12,6 +12,9 @@ public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Order.Interval.Finset.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sorting tuples by their values
 

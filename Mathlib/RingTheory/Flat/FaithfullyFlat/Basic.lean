@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Flat.Stability
 
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Faithfully flat modules
 

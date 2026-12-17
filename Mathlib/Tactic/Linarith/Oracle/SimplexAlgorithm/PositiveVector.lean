@@ -9,6 +9,9 @@ public meta import Lean.Meta.Basic
 public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.Gauss
 public import Mathlib.Tactic.Linarith.Oracle.SimplexAlgorithm.SimplexAlgorithm
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `linarith` certificate search as an LP problem
 

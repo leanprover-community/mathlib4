@@ -22,6 +22,9 @@ import Mathlib.RingTheory.Finiteness.Projective
 import Mathlib.Topology.Algebra.Module.Simple
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite-dimensional topological vector spaces over complete fields
 

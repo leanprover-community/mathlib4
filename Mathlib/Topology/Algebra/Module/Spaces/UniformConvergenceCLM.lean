@@ -12,6 +12,9 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topologies of uniform convergence on the space of continuous linear maps
 
@@ -55,7 +58,7 @@ The most important examples for such topologies are:
 
 ## References
 
-* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 

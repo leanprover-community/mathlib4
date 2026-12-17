@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Measure.Real
 
 import Mathlib.Analysis.Oscillation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integrals of Riemann, Henstock-Kurzweil, and McShane
 
@@ -397,7 +400,7 @@ to be a function `r` such that
   the integral of `f` over `I` by at most `ε`.
 
 The proof is mostly based on
-[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_][Gordon55].
+{cite "Gordon55"}[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
 -/
 namespace Integrable
 

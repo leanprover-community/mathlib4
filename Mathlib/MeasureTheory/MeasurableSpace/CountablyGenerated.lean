@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.MemPartition
 public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 public import Mathlib.Order.Filter.CountableSeparatingOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Countably generated measurable spaces
 

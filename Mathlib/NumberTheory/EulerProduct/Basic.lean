@@ -11,6 +11,9 @@ public import Mathlib.NumberTheory.SmoothNumbers
 
 import Mathlib.Data.Nat.Factorization.PrimePow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Euler Products
 

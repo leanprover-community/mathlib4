@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Projection to a subspace
 

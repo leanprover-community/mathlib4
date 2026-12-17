@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Init
 public import Mathlib.Tactic.OfNat
 public import Mathlib.Tactic.SplitIfs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of natural numbers
 
@@ -186,5 +189,13 @@ section nsmul
 @[simp] lemma nsmul_one {A} [AddMonoidWithOne A] : ∀ n : ℕ, n • (1 : A) = n
   | 0 => by simp [zero_nsmul]
   | n + 1 => by simp [succ_nsmul, nsmul_one n]
+
+lemma Nat.cast_mul_eq_nsmul {A} [AddMonoidWithOne A] (n m : ℕ) :
+    (↑(n * m : ℕ) : A) = n • (m : A) := by
+  rw [← nsmul_one, ← nsmul_one, mul_nsmul']
+
+lemma Nat.cast_mul_eq_nsmul' {A} [AddMonoidWithOne A] (n m : ℕ) :
+    (↑(n * m : ℕ) : A) = m • (n : A) :=
+  Nat.mul_comm m n ▸ Nat.cast_mul_eq_nsmul m n
 
 end nsmul

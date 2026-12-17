@@ -11,6 +11,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 
 import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The corners theorem and Roth's theorem
 
@@ -18,7 +21,7 @@ This file proves the corners theorem and Roth's theorem on arithmetic progressio
 
 ## References
 
-* [Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_][srl_itp]
+* {cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 * [Wikipedia, _Corners theorem_](https://en.wikipedia.org/wiki/Corners_theorem)
 -/
 

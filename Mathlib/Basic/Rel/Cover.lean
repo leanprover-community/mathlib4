@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Basic.Rel.Separated
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Covers in a uniform space
 
@@ -23,7 +26,7 @@ The concept of uniform covers is used to define two further notions of covering:
 
 ## References
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], Section 4.2.
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], Section 4.2.
 -/
 
 @[expose] public section
@@ -38,7 +41,7 @@ to some point of `N`.
 
 This is also called a _`U`-net_ in the literature.
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], 4.2.1. -/
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], 4.2.1. -/
 def IsCover (U : SetRel X X) (s N : Set X) : Prop := ∀ ⦃x⦄, x ∈ s → ∃ y ∈ N, x ~[U] y
 
 @[simp] lemma IsCover.empty : IsCover U ∅ N := by simp [IsCover]
@@ -71,7 +74,7 @@ lemma IsCover.union (hs : IsCover U s N₁) (ht : IsCover U t N₂) : IsCover U 
 
 /-- A maximal `U`-separated subset of a set `s` is a `U`-cover of `s`.
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], 4.2.6. -/
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], 4.2.6. -/
 lemma IsCover.of_maximal_isSeparated [U.IsRefl] [U.IsSymm]
     (hN : Maximal (fun N ↦ N ⊆ s ∧ IsSeparated U N) N) : IsCover U s N := by
   rintro x hx

@@ -312,11 +312,16 @@ theorem lift'_comp_uniformity : ((𝓤 α).lift' fun s : SetRel α α => s ○ s
   comp_le_uniformity.antisymm <| le_lift'.2 fun _s hs ↦ mem_of_superset hs <|
     have := isRefl_of_mem_uniformity hs; SetRel.left_subset_comp
 
+protected theorem Filter.HasBasis.comp_uniformity {ι : Sort*} {p : ι → Prop}
+    {s : ι → SetRel α α} (hs : (𝓤 α).HasBasis p s) : (𝓤 α).HasBasis p (fun i ↦ s i ○ s i) := by
+  rw [← lift'_comp_uniformity]
+  exact hs.lift' <| monotone_id.relComp monotone_id
+
 theorem tendsto_swap_uniformity : Tendsto (@Prod.swap α α) (𝓤 α) (𝓤 α) :=
   symm_le_uniformity
 
 theorem comp_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) : ∃ t ∈ 𝓤 α, t ○ t ⊆ s :=
-  (mem_lift'_sets <| monotone_id.relComp monotone_id).mp <| comp_le_uniformity hs
+  (𝓤 α).basis_sets.comp_uniformity.mem_iff.mp hs
 
 /-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is transitive. -/
 theorem Filter.Tendsto.uniformity_trans {l : Filter β} {f₁ f₂ f₃ : β → α}

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.WSeq.Relation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Productive weak sequences
 

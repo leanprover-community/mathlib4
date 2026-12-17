@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A construction by Gabriel and Zisman
 
@@ -25,7 +28,7 @@ by Gabriel and Zisman.
 
 ## References
 
-* [P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_][gabriel-zisman-1967]
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_]
 -/
 
 @[expose] public section

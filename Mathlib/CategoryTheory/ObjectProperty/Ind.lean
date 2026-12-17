@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct
 public import Mathlib.CategoryTheory.Presentable.ColimitPresentation
 public import Mathlib.CategoryTheory.Presentable.Dense
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ind and pro-properties
 

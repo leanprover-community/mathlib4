@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of kernels
 

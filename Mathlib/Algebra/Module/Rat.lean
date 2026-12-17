@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.Basic
 
 import Mathlib.Algebra.Module.End
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results about modules over the rationals.
 -/

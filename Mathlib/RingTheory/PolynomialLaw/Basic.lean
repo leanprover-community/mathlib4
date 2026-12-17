@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Congruence.Hom
 import Mathlib.RingTheory.FiniteType
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Polynomial laws on modules
 
 Let `M` and `N` be a modules over a commutative ring `R`.
@@ -54,8 +57,8 @@ only assumes `R` is a commutative semiring.
 
 ## References
 
-* [Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
-  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348][Roby-1963]
+* {cite "Roby-1963"}[Roby, Norbert. 1963. «Lois polynomes et lois formelles en théorie des modules».
+  Annales scientifiques de l’École Normale Supérieure 80 (3): 213‑348]
 -/
 
 open scoped Finset

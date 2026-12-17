@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Coprime.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Partial fractions
 

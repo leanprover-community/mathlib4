@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 
 import Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Diophantine Approximation using continued fractions
 

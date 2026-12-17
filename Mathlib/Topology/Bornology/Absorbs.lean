@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Action.Pointwise.Set
 public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.Topology.Bornology.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absorption of sets
 

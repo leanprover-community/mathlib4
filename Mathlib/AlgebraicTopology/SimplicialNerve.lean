@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialCategory.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The simplicial nerve of a simplicial category
 
@@ -34,7 +37,7 @@ the linear order `Fin (n + 1)` to `C`, in other words
 
 ## References
 
-* [Jacob Lurie, _Higher Topos Theory_, Section 1.1.5][LurieHTT]
+* {cite "LurieHTT"}[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5]
 -/
 
 @[expose] public section

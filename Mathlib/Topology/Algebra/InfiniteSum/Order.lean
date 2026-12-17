@@ -14,6 +14,9 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import Mathlib.Topology.Algebra.Order.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Infinite sum or product in an order
 

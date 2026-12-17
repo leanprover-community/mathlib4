@@ -10,6 +10,9 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 
 import Mathlib.Data.ZMod.Units
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additive characters of finite rings and fields
 

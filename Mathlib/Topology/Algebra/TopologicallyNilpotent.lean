@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Ideal.Basic
 public import Mathlib.Topology.Algebra.LinearTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Topologically nilpotent elements
 
 Let `M` be a monoid with zero `M`, endowed with a topology.

@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Environment
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Private module linter
 

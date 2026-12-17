@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Field.Krasner
 
 import Mathlib.Analysis.Normed.Field.Approximation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transfer algebraic properties from dense subfields
 

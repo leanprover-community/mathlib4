@@ -10,6 +10,9 @@ public import Mathlib.Order.SetNotation
 
 import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definitions about filters
 
@@ -60,7 +63,7 @@ at the cost of including the assumption `[NeBot f]` in a number of lemmas and de
 
 ## References
 
-*  [N. Bourbaki, _General Topology_][bourbaki1966]
+*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section

@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Rayleigh quotient
 

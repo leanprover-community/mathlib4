@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.Additive.ETransform
 public import Mathlib.GroupTheory.Order.Min
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Cauchy-Davenport theorem
 
@@ -45,7 +48,7 @@ Version for `circle`.
 
 ## References
 
-* [M. DeVos, *On a generalization of the Cauchy-Davenport theorem*][devos2016]
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
 
 ## Tags
 

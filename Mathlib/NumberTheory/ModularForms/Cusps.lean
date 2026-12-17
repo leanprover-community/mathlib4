@@ -12,6 +12,9 @@ public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.RingTheory.Localization.NumDen
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cusps
 

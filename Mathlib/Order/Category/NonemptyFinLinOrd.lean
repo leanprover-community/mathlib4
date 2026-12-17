@@ -11,6 +11,9 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.Order.Category.FinPartOrd
 public import Mathlib.Order.Category.LinOrd
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nonempty finite linear orders
 

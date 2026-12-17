@@ -16,6 +16,9 @@ public import Mathlib.Tactic.Matrix.Cert
 public import Mathlib.Tactic.Matrix.MulExpand
 public import Mathlib.Tactic.Matrix.Swaps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Certificate construction for Hessenberg similarity
 

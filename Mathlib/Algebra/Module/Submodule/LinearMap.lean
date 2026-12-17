@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Submodule.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear maps involving submodules of a module
 

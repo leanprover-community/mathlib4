@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Connectivity of simple graphs
 

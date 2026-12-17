@@ -11,6 +11,9 @@ public import Mathlib.Init
 
 meta import Qq.Typ
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A monad for tracking and deduplicating atoms
 

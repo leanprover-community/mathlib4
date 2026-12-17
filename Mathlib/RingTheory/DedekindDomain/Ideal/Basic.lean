@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.FractionalIdeal.Inverse
 
 import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dedekind domains and invertible ideals
 
@@ -38,9 +41,9 @@ to add a `(h : ¬ IsField A)` assumption whenever this is explicitly needed.
 
 ## References
 
-* [D. Marcus, _Number Fields_][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
-* [J. Neukirch, _Algebraic Number Theory_][Neukirch1992]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 

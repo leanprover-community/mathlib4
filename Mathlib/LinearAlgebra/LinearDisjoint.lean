@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Submodule
 public import Mathlib.RingTheory.Flat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linearly disjoint submodules
 
@@ -16,7 +19,7 @@ This file contains basics about linearly disjoint submodules.
 
 ## Mathematical background
 
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 Let `R` be a commutative ring, `S` be an `R`-algebra (not necessarily commutative).
 Let `M` and `N` be `R`-submodules in `S` (`Submodule R S`).
 

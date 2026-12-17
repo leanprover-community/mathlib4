@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.Basis.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dimension of modules and vector spaces
 

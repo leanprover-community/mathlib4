@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derived adjunction
 
@@ -26,8 +29,8 @@ that `F' ⋙ G'` is the right derived functor of `F ⋙ L₁ ⋙ G'`).
 
 ## References
 
-* [Georges Maltsiniotis, _Le théorème de Quillen, d'adjonction des
-  foncteurs dérivés, revisité_][Maltsiniotis2007]
+* {cite "Maltsiniotis2007"}[Georges Maltsiniotis, _Le théorème de Quillen, d'adjonction des
+  foncteurs dérivés, revisité_]
 -/
 
 @[expose] public section

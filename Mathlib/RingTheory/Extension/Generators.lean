@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.MvPolynomial.Tower
 
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Generators of algebras
 
@@ -77,7 +80,7 @@ instance : Algebra P.Ring S := P.algebra
 /-- The designated section w.r.t. a family of generators. -/
 def σ : S → P.Ring := P.σ'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.σ : S → P.Ring := P.σ
 
 initialize_simps_projections Algebra.Generators (σ' → σ)
@@ -388,10 +391,12 @@ variable [Algebra R R'] [Algebra R' R''] [Algebra R' S'']
 variable [Algebra S S'] [Algebra S' S''] [Algebra S S'']
 
 /-- Given a commuting square
+```
 R --→ P = R[X] ---→ S
 |                   |
 ↓                   ↓
 R' -→ P' = R'[X'] → S
+```
 A hom between `P` and `P'` is an assignment `I → P'` such that the arrows commute.
 Also see `Algebra.Generators.Hom.equivAlgHom`.
 -/
@@ -702,14 +707,14 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
         classical
         simp only [coeff_monomial, ← e.injective.eq_iff,
           map_zero, AddEquiv.apply_symm_apply, apply_ite]
-        rw [← apply_ite, Finset.sum_ite_eq]
+        rw [← apply_ite, Finset.sum_ite_eq']
         simp only [Finset.mem_filter, Finset.mem_map_equiv, AddEquiv.coe_toEquiv_symm,
           mem_support_iff, coeff_monomial, ↓reduceIte, ne_eq, ite_and, ite_not]
         split
         · simp only [*, map_zero, ite_self]
-        · congr
+        · simp [eq_comm]
       | add p q hp hq =>
-        simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, map_add, ite_add_zero]
+        simp only [AddMonoidAlgebra.coeff_add,add_apply, map_add, ite_add_zero]
         rw [finsum_add_distrib, hp, hq]
         · refine (((support p).map e).finite_toSet.subset ?_)
           convert this p

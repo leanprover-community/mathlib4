@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Hom.Instances
 public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Tactic.FastInstance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Star instances on `ZeroHom`
 -/
@@ -34,6 +37,11 @@ theorem coe_star [Zero M] [AddMonoid N] [StarAddMonoid N] (f : ZeroHom M N) :
 theorem star_apply [Zero M] [AddMonoid N] [StarAddMonoid N] (f : ZeroHom M N) (x : M) :
     star f x = star (f x) :=
   rfl
+
+@[simp]
+theorem ofFun_star [Zero M] [AddMonoid N] [StarAddMonoid N] [DecidableEq M] (f : M → N) :
+    ofFun (star f) = star (ofFun f) :=
+  DFunLike.coe_injective <| by simp [← Function.update_star]
 
 theorem star_comp [Zero M] [Zero N] [AddMonoid P] [StarAddMonoid P] (g : ZeroHom N P)
     (f : ZeroHom M N) : (star g).comp f = star (g.comp f) :=

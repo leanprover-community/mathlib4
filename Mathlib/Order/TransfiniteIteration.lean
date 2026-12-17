@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.SuccPred.Limit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Transfinite iteration of a function `I → I`
 

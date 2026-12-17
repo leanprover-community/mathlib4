@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Bialgebra.Quotient
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hopf algebra structure on quotients by Hopf ideals
 

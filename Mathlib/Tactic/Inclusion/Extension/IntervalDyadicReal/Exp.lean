@@ -9,8 +9,11 @@ public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Exponential enclosures for interval_dyadic_real
+# Exponential enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.exp` of an interval.

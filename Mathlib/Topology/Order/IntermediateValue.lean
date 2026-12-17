@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.Monotone
 
 import Mathlib.Order.CompleteLatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intermediate Value Theorem
 

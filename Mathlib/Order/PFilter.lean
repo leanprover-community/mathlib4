@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order filters
 
@@ -24,7 +27,7 @@ Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Filter_(mathematics)>
+- {url}`https://en.wikipedia.org/wiki/Filter_(mathematics)`
 
 ## Tags
 

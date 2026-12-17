@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 public import Mathlib.AlgebraicTopology.TopologicalSimplex
 public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The singular simplicial set of a topological space and geometric realization of a simplicial set
 

@@ -12,6 +12,9 @@ public import Mathlib.Probability.Distributions.Gaussian.CharFun
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Measurable
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate Gaussian distributions
 

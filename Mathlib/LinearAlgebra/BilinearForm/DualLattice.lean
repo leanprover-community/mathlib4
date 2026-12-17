@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual submodule with respect to a bilinear form.
 

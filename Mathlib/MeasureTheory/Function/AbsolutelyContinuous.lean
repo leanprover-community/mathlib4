@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Order.SuccPred.IntervalSucc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolutely Continuous Functions
 

@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 import Mathlib.Analysis.Analytic.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Discreteness of the zeros of the Riemann zeta function
 

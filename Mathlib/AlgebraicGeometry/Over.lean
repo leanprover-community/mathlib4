@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.CategoryTheory.Comma.Over.OverClass
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclasses for `S`-schemes and `S`-morphisms
 

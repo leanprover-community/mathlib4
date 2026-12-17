@@ -12,6 +12,9 @@ import Mathlib.Analysis.Asymptotics.Theta
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.EReal.Inv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order at infinity
 
@@ -21,14 +24,14 @@ independent of any holomorphy or periodicity hypotheses; but if `f` is periodic 
 holomorphic on `ℍ ∪ ∞`, we show that the order of vanishing is determined by the order of
 vanishing of its `q`-expansion (divided by the period).
 
-### Main statements (general functions)
+## Main statements (general functions)
 
 * `UpperHalfPlane.le_orderAtInfty_iff`: the order is at least `t` iff there is an exponential
   bound at every rate `s < t`.
 * `orderAtInfty_eq_of_isTheta`: matching exponential upper and lower bounds determine the order at
   infinity.
 
-### Main statements (periodic holomorphic functions)
+## Main statements (periodic holomorphic functions)
 
 Here the functions are holomorphic on `ℍ`, bounded at infinity, and periodic with positive
 period `h`. (The obvious examples are modular forms, but we keep the hypotheses un-bundled, since

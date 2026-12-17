@@ -12,6 +12,9 @@ import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import Mathlib.Analysis.InnerProductSpace.Positive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inner product space structure on tensor product spaces
 
