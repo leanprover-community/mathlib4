@@ -5,15 +5,16 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.Meromorphic.Complex
-public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Analysis.PSeries
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.NumberTheory.Harmonic.GammaDeriv
-public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
+public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 
+import Mathlib.Analysis.Complex.SummableUniformlyOn
 import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Analysis.PSeries
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
 
 /-!
@@ -192,7 +193,8 @@ end Complex
 
 namespace Real
 
-open Complex Set
+open Complex Filter Set
+open scoped Topology
 
 variable {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) (n : ℕ)
 
@@ -268,11 +270,18 @@ theorem log_le_digamma_add_one (hx : 0 < x) : x.log ≤ digamma (x + 1) :=
 theorem abs_digamma_sub_log_le (hx : 0 < x) : |digamma x - x.log| ≤ 1 / x := by
   grind [abs_le, digamma_apply_add_one (ne_neg_natCast_of_pos hx), digamma_le_log_le hx]
 
-end Real
+theorem tendsto_digamma_sub_log : Tendsto (fun x ↦ digamma x - Real.log x) atTop (𝓝 0) := by
+  refine squeeze_zero_norm' ?_ ((tendsto_const_nhds (x := (1 : ℝ))).div_atTop tendsto_id)
+  filter_upwards [eventually_gt_atTop 0] with x hx using abs_digamma_sub_log_le hx
 
--- close the file-wide public section: the Gauss' series development below keeps its many
--- auxiliary declarations module-private by placing them outside a `public section`.
-end
+theorem tendsto_digamma_comp_add_sub_digamma (y : ℝ) :
+    Tendsto (fun x ↦ digamma (x + y) - digamma x) atTop (𝓝 0) := by
+  convert ((tendsto_digamma_sub_log.comp (tendsto_atTop_add_const_right _ y tendsto_id)).sub
+    tendsto_digamma_sub_log).add (tendsto_log_comp_add_sub_log y) using 1
+  · ext; simp; ring
+  · simp
+
+end Real
 
 /-!
 ### Gauss' series for the digamma function
@@ -287,8 +296,6 @@ open scoped Real Topology
 open Filter Set
 
 variable {s : ℂ} {x : ℝ}
-
-@[expose] public section
 
 /-- The set where `Gamma` or `digamma` is analytic: the complement of the non-positive integers. -/
 def gammaAnalyticSet : Set ℂ := {s | ∀ m : ℕ, s ≠ -m}
@@ -333,29 +340,9 @@ theorem differentiableOn_digamma : DifferentiableOn ℂ digamma gammaAnalyticSet
     s hs).deriv.differentiableAt.div (differentiableAt_Gamma s hs)
     (Gamma_ne_zero hs)).differentiableWithinAt
 
-end
-
--- The auxiliary declarations below are module-private: they live outside a `public section`,
--- and build up to the public results at the end.
-
-/-- The `n`-th summand of Gauss' series for the digamma function. -/
-noncomputable def gaussTerm (s : ℂ) (n : ℕ) : ℂ := 1 / (n + 1) - 1 / (s + n)
-
-/-- Gauss' series for the digamma function. -/
-noncomputable def gaussSeries (s : ℂ) : ℂ := -Real.eulerMascheroniConstant + ∑' n, gaussTerm s n
-
-/-- The error between `digamma` and its Gauss series; we show it is identically zero. -/
-noncomputable def gaussErr (s : ℂ) : ℂ := digamma s - gaussSeries s
-
-variable (hs : s ∈ gammaAnalyticSet) (hx : ↑x ∈ gammaAnalyticSet)
-
-include hs in
-theorem gaussTerm_eq (n : ℕ) : gaussTerm s n = (s - 1) / ((n + 1) * (s + n)) := by
-  rw [gaussTerm, div_sub_div _ _ n.cast_add_one_ne_zero (by grind [hs n])]
-  ring_nf
-
-theorem summableLocallyUniformlyOn_gaussTerm :
-    SummableLocallyUniformlyOn (fun n s ↦ gaussTerm s n) gammaAnalyticSet := by
+theorem summableLocallyUniformlyOn_gaussSeries :
+    SummableLocallyUniformlyOn (fun (n : ℕ) (s : ℂ) ↦ 1 / (n + 1) - 1 / (s + n))
+      gammaAnalyticSet := by
   apply SummableLocallyUniformlyOn.of_locally_bounded_eventually isOpen_gammaAnalyticSet
   intro K hK hKc
   obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.mp hKc.isBounded
@@ -367,7 +354,10 @@ theorem summableLocallyUniformlyOn_gaussTerm :
     have := hR s hs
     have : (2 * ⌈R⌉₊ + 1 : ℝ) ≤ n := mod_cast hn
     have : (0 : ℝ) < n := by grind
-    rw [gaussTerm_eq (hK hs), norm_div, norm_mul]
+    have : 1 / (n + 1 : ℂ) - 1 / (s + n) = (s - 1) / ((n + 1) * (s + n)) := by
+      rw [div_sub_div _ _ n.cast_add_one_ne_zero (by grind [hK hs n])]
+      ring_nf
+    rw [this, norm_div, norm_mul]
     norm_cast; push_cast
     have : ↑n ^ 2 / 2 ≤ (↑n + 1) * ‖s + ↑n‖ := by
       have := norm_sub_le_norm_add (n : ℂ) s
@@ -376,132 +366,81 @@ theorem summableLocallyUniformlyOn_gaussTerm :
     grw [← this]
     field_simp; grind [norm_sub_le, norm_one]
 
-include hs in
-theorem summable_gaussTerm : Summable (gaussTerm s) :=
-  summableLocallyUniformlyOn_gaussTerm.summable hs
-
-include hx in
-theorem partialSum_gaussTerm_ofReal (N : ℕ) : ∑ k ∈ .range N, gaussTerm x k
-      = digamma (N + 1) + Real.eulerMascheroniConstant - digamma (x + N) + digamma x := by
-  have : harmonic N = ∑ k ∈ .range N, (1 / ((k : ℂ) + 1)) := by simp [harmonic]
-  simp_rw [gaussTerm, Finset.sum_sub_distrib, digamma_nat_add_one]
-  grind [digamma_apply_add_nat hx]
-
-theorem tendsto_digamma_diff_real :
-    Tendsto (fun N : ℕ ↦ (N + 1 : ℝ).digamma - (x + N : ℝ).digamma) atTop (𝓝 0) := by
-  have (N) (hN : ⌈-x⌉₊ + 1 ≤ N) : 0 < x + (N : ℝ) := by
-    grind [Nat.le_ceil (-x), (mod_cast hN : (⌈-x⌉₊ : ℝ) + 1 ≤ N)]
-  have hA : Tendsto (fun N : ℕ ↦ (N + 1 : ℝ).digamma - (N + 1 : ℝ).log)
-      atTop (𝓝 0) := by
-    have (N : ℕ) : ‖(N + 1 : ℝ).digamma - (N + 1 : ℝ).log‖ ≤ 1 / (N + 1 : ℝ) := by
-      rw [Real.norm_eq_abs]; exact Real.abs_digamma_sub_log_le (by positivity)
-    exact squeeze_zero_norm this (Tendsto.div_atTop tendsto_const_nhds
-      (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop))
-  have hB : Tendsto (fun N : ℕ ↦ (x + N).digamma - (x + N).log) atTop (𝓝 0) := by
-    have : ∀ᶠ N : ℕ in atTop, ‖(x + N).digamma - (x + N).log‖ ≤ 1 / (x + N) := by
-      filter_upwards [eventually_ge_atTop (⌈-x⌉₊ + 1)]
-      grind [Real.norm_eq_abs, Real.abs_digamma_sub_log_le]
-    exact squeeze_zero_norm' this (Tendsto.div_atTop tendsto_const_nhds
-      (tendsto_atTop_add_const_left atTop x tendsto_natCast_atTop_atTop))
-  have hC : Tendsto (fun N : ℕ ↦ (N + 1 : ℝ).log - (x + N).log) atTop (𝓝 0) := by
-    have : Tendsto (fun N : ℕ ↦ (N + 1) / (x + N)) atTop (𝓝 1) := by
-      have : Tendsto (fun N : ℕ ↦ 1 + (1 - x) / (x + N)) atTop (𝓝 (1 + 0)) :=
-        tendsto_const_nhds.add (Tendsto.div_atTop tendsto_const_nhds
-          (tendsto_atTop_add_const_left atTop x tendsto_natCast_atTop_atTop))
-      convert this.congr' ?_
-      · simp
-      · filter_upwards [eventually_ge_atTop (⌈-x⌉₊ + 1)]; grind
-    convert ((Real.continuousAt_log one_ne_zero).tendsto.comp this).congr' ?_
-    · simp
-    · filter_upwards [eventually_ge_atTop (⌈-x⌉₊ + 1)]; grind [Real.log_div]
-  grind [((hA.sub hB).add hC).congr]
-
-theorem tendsto_digamma_diff :
-    Tendsto (fun N : ℕ ↦ digamma (N + 1) - digamma (x + N)) atTop (𝓝 0) := by
-  refine ((continuous_ofReal.tendsto 0).comp (tendsto_digamma_diff_real (x := x))).congr ?_
-  simp only [Function.comp_apply]
-  push_cast
-  simp [← Complex.digamma_ofReal]
-
-include hx in
-/-- **Real case**: the error vanishes on the reals (off the poles). -/
-theorem gaussErr_ofReal : gaussErr x = 0 := by
-  have hsum : Summable (‖gaussTerm x ·‖) := summable_norm_iff.mpr (summable_gaussTerm hx)
-  suffices HasSum (gaussTerm x) (digamma x + Real.eulerMascheroniConstant) by
-    grind [gaussErr, gaussSeries, HasSum.tsum_eq]
-  have : (∑ k ∈ .range ·, gaussTerm x k) = fun N : ℕ ↦ (digamma (N + 1) - digamma (x + N))
-      + (digamma x + Real.eulerMascheroniConstant) := by grind [partialSum_gaussTerm_ofReal hx]
-  simpa [hasSum_iff_tendsto_nat_of_summable_norm hsum, this] using tendsto_digamma_diff.add_const _
-
-theorem differentiableOn_gaussSeries : DifferentiableOn ℂ gaussSeries gammaAnalyticSet := by
-  obtain ⟨g, hg⟩ := summableLocallyUniformlyOn_gaussTerm
-  refine ((hg.differentiableOn (Eventually.of_forall (fun _ ↦ ?_)) isOpen_gammaAnalyticSet).congr
-    (fun s hs ↦ hg.tsum_eqOn hs)).const_add _
-  refine DifferentiableOn.fun_sum fun n _ ↦ ?_
-  simp only [gaussTerm]
-  exact (differentiableOn_const _).sub
-    ((differentiableOn_const _).div (by fun_prop) fun s hs ↦ by grind [hs n])
-
-theorem analyticOnNhd_gaussErr : AnalyticOnNhd ℂ gaussErr gammaAnalyticSet :=
-  (differentiableOn_digamma.sub differentiableOn_gaussSeries).analyticOnNhd
-    isOpen_gammaAnalyticSet
-
-include hs in
-theorem gaussErr_eq_zero : gaussErr s = 0 := by
-  have h1 : 1 ∈ gammaAnalyticSet := by simpa using ofReal_mem_gammaAnalyticSet one_pos
-  have : Tendsto (fun k : ℕ ↦ ((1 + 1 / (k + 1) : ℝ) : ℂ)) atTop (𝓝[≠] 1) := by
-    rw [tendsto_nhdsWithin_iff]
-    refine ⟨?_, ?_⟩
-    · convert! (Complex.continuous_ofReal.tendsto _).comp (tendsto_const_nhds.add
-        (Tendsto.div_atTop tendsto_const_nhds (tendsto_atTop_add_const_right atTop 1
-        tendsto_natCast_atTop_atTop)))
-      simp
-    · filter_upwards
-      grind [Complex.ofReal_eq_one]
-  refine analyticOnNhd_gaussErr.eqOn_zero_of_preconnected_of_frequently_eq_zero
-    isPreconnected_gammaAnalyticSet h1 ?_ hs
-  exact this.frequently (Eventually.of_forall fun _ ↦ gaussErr_ofReal
-      (ofReal_mem_gammaAnalyticSet (by positivity))).frequently
-
-public section
-
 theorem summable_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
-    Summable (fun n : ℕ ↦ 1 / (n + 1) - 1 / (s + n)) := summable_gaussTerm hs
-
-/-- **Gauss' series for the digamma function**:
-`ψ(s) = −γ + ∑ₙ (1/(n+1) − 1/(s+n))` for `s` not a non-positive integer. -/
-theorem digamma_eq_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
-    digamma s = -Real.eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (s + n)) := by
-  simpa [gaussErr, gaussSeries, gaussTerm, sub_eq_zero] using gaussErr_eq_zero (s := s) hs
-
-theorem hasSum_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
-    HasSum (fun n : ℕ ↦ 1 / (n + 1) - 1 / (s + n)) (digamma s + Real.eulerMascheroniConstant) := by
-  simpa [digamma_eq_gaussSeries hs] using (summable_gaussSeries hs).hasSum
-
-end
+    Summable (fun n : ℕ ↦ 1 / (n + 1) - 1 / (s + n)) :=
+  summableLocallyUniformlyOn_gaussSeries.summable hs
 
 end Complex
 
 namespace Real
 
-public section
+open Complex Filter
+open scoped Topology
 
-theorem summable_gaussSeries {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
+variable {x : ℝ}
+
+theorem summable_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     Summable (fun n : ℕ ↦ 1 / (n + 1) - 1 / (x + n)) := by
   rw [← Complex.summable_ofReal]; push_cast
   exact Complex.summable_gaussSeries (s := x) (mod_cast hx)
 
-/-- **Gauss' series for the digamma function (real version)** -/
-theorem digamma_eq_gaussSeries {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
-    digamma x = -eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (x + n)) := by
-  rw [← Complex.ofReal_inj]; push_cast
-  convert Complex.digamma_eq_gaussSeries (s := x) (mod_cast hx)
-  simp [← Complex.digamma_ofReal]
-
-theorem hasSum_gaussSeries {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
+theorem hasSum_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
     HasSum (fun n : ℕ ↦ 1 / (n + 1) - 1 / (x + n)) (digamma x + eulerMascheroniConstant) := by
-  simpa [digamma_eq_gaussSeries hx] using (summable_gaussSeries hx).hasSum
+  rw [(summable_gaussSeries hx).hasSum_iff_tendsto_nat]
+  have := (tendsto_digamma_comp_add_sub_digamma (1 - x)).comp
+    (tendsto_atTop_add_const_left _ x tendsto_natCast_atTop_atTop)
+  convert this.const_add (digamma x + eulerMascheroniConstant) using 1
+  · ext N
+    have : digamma (x + N + (1 - x)) = harmonic N - eulerMascheroniConstant := by
+      convert digamma_nat_add_one N using 2; ring
+    simp [harmonic, Finset.sum_sub_distrib, digamma_apply_add_nat hx, this]
+    ring
+  · simp
 
-end
+/-- **Gauss' series for the digamma function (real version)** -/
+theorem digamma_eq_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
+    digamma x = -eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (x + n)) := by
+  rw [(hasSum_gaussSeries hx).tsum_eq]
+  ring
 
 end Real
+
+namespace Complex
+
+open scoped Real Topology
+open Filter Set
+
+variable {s : ℂ}
+
+/-- **Gauss' series for the digamma function**:
+`ψ(s) = −γ + ∑ₙ (1/(n+1) − 1/(s+n))` for `s` not a non-positive integer. -/
+theorem digamma_eq_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
+    digamma s = -Real.eulerMascheroniConstant + ∑' n : ℕ, (1 / (n + 1) - 1 / (s + n)) := by
+  /- Both sides are analytic on the connected set `gammaAnalyticSet` and agree on the reals
+  greater than `1` by `Real.digamma_eq_gaussSeries`, a set which accumulates at `1`; so they
+  agree throughout `gammaAnalyticSet`. -/
+  have hreal : Tendsto ((↑) : ℝ → ℂ) (𝓝[>] 1) (𝓝[≠] ((1 : ℝ) : ℂ)) :=
+    continuous_ofReal.continuousWithinAt.tendsto_nhdsWithin fun x hx ↦ by simpa using hx.ne'
+  obtain ⟨g, hg⟩ := summableLocallyUniformlyOn_gaussSeries
+  have hG : AnalyticOnNhd ℂ (fun s ↦ -(Real.eulerMascheroniConstant : ℂ)
+      + ∑' n : ℕ, (1 / ((n : ℂ) + 1) - 1 / (s + n))) gammaAnalyticSet := by
+    refine (((hg.differentiableOn (Eventually.of_forall fun _ ↦ ?_)
+      isOpen_gammaAnalyticSet).congr fun s hs ↦ hg.tsum_eqOn hs).const_add _).analyticOnNhd
+      isOpen_gammaAnalyticSet
+    refine DifferentiableOn.fun_sum fun n _ ↦ ?_
+    exact (differentiableOn_const _).sub
+      ((differentiableOn_const _).div (by fun_prop) fun s hs ↦ by grind [hs n])
+  refine differentiableOn_digamma.analyticOnNhd isOpen_gammaAnalyticSet
+    |>.eqOn_of_preconnected_of_frequently_eq hG isPreconnected_gammaAnalyticSet
+    (ofReal_mem_gammaAnalyticSet one_pos) (hreal.frequently (Eventually.frequently ?_)) hs
+  filter_upwards [self_mem_nhdsWithin] with x (hx : 1 < x)
+  simp [digamma_ofReal, Real.digamma_eq_gaussSeries (ne_neg_natCast_of_pos (by linarith : 0 < x)),
+    ofReal_tsum]
+
+theorem hasSum_gaussSeries (hs : ∀ m : ℕ, s ≠ -m) :
+    HasSum (fun n : ℕ ↦ 1 / (n + 1) - 1 / (s + n)) (digamma s + Real.eulerMascheroniConstant) := by
+  simpa [digamma_eq_gaussSeries hs] using (summable_gaussSeries hs).hasSum
+
+end Complex
+
+end
