@@ -12,6 +12,9 @@ import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Option
 import Mathlib.Data.Fintype.Shrink
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Hales-Jewett theorem
 
@@ -63,7 +66,7 @@ combinatorial line, Ramsey theory, arithmetic progression
 
 ### References
 
-* https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem
+* {url}`https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem`
 -/
 
 @[expose] public section

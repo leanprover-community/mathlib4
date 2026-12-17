@@ -6,13 +6,17 @@ Authors: Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Data.Nat.FoundationalLibraryNote
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The natural numbers form a monoid
 
 This file contains the additive and multiplicative monoid instances on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section

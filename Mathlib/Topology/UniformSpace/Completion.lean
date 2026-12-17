@@ -315,7 +315,6 @@ variable {α} in
 instance : Coe α (Completion α) :=
   ⟨coe'⟩
 
--- note [use has_coe_t]
 protected theorem coe_eq : ((↑) : α → Completion α) = SeparationQuotient.mk ∘ pureCauchy := rfl
 
 theorem isUniformInducing_coe : IsUniformInducing ((↑) : α → Completion α) :=
