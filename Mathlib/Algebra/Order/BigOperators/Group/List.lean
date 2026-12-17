@@ -55,9 +55,9 @@ lemma Sublist.prod_le_prod_of_mem_diff [BEq M] [LawfulBEq M] [Preorder M]
     grw [ih h₁]
 
 /-- If `l₁` is a sublist of `l₂` and all elements of `l₂` are greater than or equal to one, then
-`l₁.prod ≤ l₂.prod`. -/
+`l₁.prod ≤ l₂.prod`. See `Sublist.prod_le_prod_of_mem_diff` for a stronger version. -/
 @[to_additive /-- If `l₁` is a sublist of `l₂` and all elements of `l₂` are nonnegative,
-  then `l₁.sum ≤ l₂.sum`. -/]
+  then `l₁.sum ≤ l₂.sum`. See `Sublist.sum_le_sum_of_mem_diff` for a stronger version. -/]
 lemma Sublist.prod_le_prod [Preorder M] [MulRightMono M]
     [MulLeftMono M] {l₁ l₂ : List M} (h : l₁ <+ l₂)
     (h₁ : ∀ a ∈ l₂, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod := by
