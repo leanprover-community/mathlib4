@@ -640,6 +640,10 @@ def toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : A₁ →ₙₐ[R] A₂ :=
     map_zero' := map_zero e }
 
 @[simp]
+theorem coe_toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : ⇑e.toNonUnitalAlgHom = e :=
+  rfl
+
+@[simp]
 theorem toNonUnitalAlgHom_refl : (refl : A₁ ≃ₐ[R] A₁).toNonUnitalAlgHom = .id R A₁ :=
   rfl
 
