@@ -32,6 +32,11 @@ padRight ["hi", "hello"] = ["hi   ", "hello"]
 ```
 -/
 def padRight (mds : List MessageData) : MetaM (List MessageData) := do
+  -- Measure and display names in the same namespace context.
+  let ctx : NamingContext :=
+    { currNamespace := ← getCurrNamespace, openDecls := ← getOpenDecls }
+  let mds := mds.map (MessageData.withNamingContext ctx)
+
   -- 1. Find the max length of the word in a list
   let mut maxLength := 0
   for md in mds do
