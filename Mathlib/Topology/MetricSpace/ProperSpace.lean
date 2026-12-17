@@ -50,9 +50,8 @@ attribute [compactness .] isCompact_closedBall
 @[compactness .]
 theorem isCompact_closedEBall [PseudoMetricSpace α] [ProperSpace α]
     (x : α) {r : ℝ≥0∞} (hr : r ≠ ∞) : IsCompact (Metric.closedEBall x r) := by
-  lift r to ℝ≥0 using hr
-  rw [closedEBall_coe]
-  exact isCompact_closedBall x r
+  rw [← r.coe_toNNReal hr, closedEBall_coe]
+  exact isCompact_closedBall x _
 
 /-- In a proper pseudometric space, all spheres are compact. -/
 @[compactness .]
