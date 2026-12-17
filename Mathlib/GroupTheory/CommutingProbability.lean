@@ -230,13 +230,11 @@ theorem commProb_le_index_center' :
 
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
-  by_contra hG
-  have hi : 4 ≤ (center G).index :=
-    not_lt.mp fun hi ↦ hG (isMulCommutative_of_index_center_le_three G (by lia))
-  refine h.not_ge (commProb_le_index_center'.trans ?_)
-  have hi : (4 : ℚ) ≤ (center G).index := mod_cast hi
-  have : 1 / ((center G).index : ℚ) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) hi
-  linarith
+  by_cases hG : 4 ≤ (center G).index
+  · contrapose! h
+    grw [commProb_le_index_center', ← hG]
+    norm_num
+  · exact isMulCommutative_of_index_center_le_three G (by lia)
 
 theorem five_eighths_lt_commProb_iff : 5 / 8 < commProb G ↔ IsMulCommutative G :=
   ⟨isMulCommutative_of_five_eighths_lt_commProb, fun _ ↦ by rw [commProb_eq_one]; norm_num⟩
