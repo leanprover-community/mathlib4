@@ -192,10 +192,21 @@ def FunctionTheorem.getProof (thm : FunctionTheorem) : MetaM Expr := do
   | .decl name => mkConstWithFreshMVarLevels name
   | .fvar id => return .fvar id
 
-/-- Given a theorem `thm` in uncurried form, returns a tuple `(xs, p, f, g)`, where `xy` is an array
-of metavariables corresponding to the theorem's arguments and `p` is an expression
-containing metavariables that should be unified with the goal. If this unification is successful,
-then the goal is of the form `f ∘ g`, where `f` is an instantiation of `thm`. -/
+/-- Given a theorem `thm` in uncurried form, returns a tuple `(xs, p, f, g)`, where `xs` is an array
+of metavariables corresponding to the theorem's arguments and `p` is an expression containing
+metavariables that should be unified with the function in the goal. If this unification is
+successful, then this function in the goal is of the form `f ∘ g`, where `f` is an instantiation of
+the function appearing in `thm`.
+
+For example, assume that `thm` is the theorem `Continuous (fun x : ℝ × ℝ => x.1 + x.2)`. Then
+this function returns `p = fun y : ?Y => ?f y + ?g y`, `f = fun x : ℝ × ℝ => x.1 + x.2)` and
+`g = fun y : ?Y => (?f y, ?g y)`. Now assume that we are given a goal
+`Continuous (fun y : ℝ => sin y + 1)`. First, we do the unification
+`fun y : ℝ => sin y + 1 ≟ fun y : ?Y => ?f y + ?g y`, which assigns `?f := fun y => sin y` and
+`?g := fun _ => 1`. We can then write the goal as
+`Continuous ((fun x : ℝ × ℝ => x.1 + x.2) ∘ (fun y => (sin y, 1)))`. After applying the
+compositional theorem, the resulting goal `Continuous (fun x : ℝ × ℝ => x.1 + x.2)` can be solved
+directly by applying `thm`. -/
 def FunctionTheorem.mkPattern (thm : FunctionTheorem) :
     MetaM (Array Expr × Expr × Expr × Expr) := do
   let .uncurried argCount := thm.form
