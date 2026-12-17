@@ -12,6 +12,9 @@ import Mathlib.Basic.Countable.Small
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Data.Fintype.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Deterministic Finite Automata
 
@@ -27,14 +30,14 @@ a `Fintype` instance must be supplied for true DFAs.
 
 ## Main definitions
 
-- `DFA α σ`: automaton over alphabet `α` and set of states `σ`
-- `M.accepts`: the language accepted by the DFA `M`
-- `Language.IsRegular L`: a predicate stating that `L` is a regular language, i.e. there exists
+* `DFA α σ`: automaton over alphabet `α` and set of states `σ`
+* `M.accepts`: the language accepted by the DFA `M`
+* `Language.IsRegular L`: a predicate stating that `L` is a regular language, i.e. there exists
   a DFA that recognizes the language
 
 ## Main theorems
 
-- `DFA.pumping_lemma` : every sufficiently long string accepted by the DFA has a substring that can
+* `DFA.pumping_lemma` : every sufficiently long string accepted by the DFA has a substring that can
   be repeated arbitrarily many times (and have the overall string still be accepted)
 
 ## Implementation notes
@@ -44,8 +47,8 @@ Currently, there are two disjoint sets of simp lemmas: one for `DFA.eval`, and a
 
 ## TODO
 
-- Should we unify these simp sets, such that `eval` is rewritten to `evalFrom` automatically?
-- Should `mem_accepts` and `mem_acceptsFrom` be marked `@[simp]`?
+* Should we unify these simp sets, such that `eval` is rewritten to `evalFrom` automatically?
+* Should `mem_accepts` and `mem_acceptsFrom` be marked `@[simp]`?
 -/
 
 @[expose] public section
@@ -84,7 +87,6 @@ theorem evalFrom_cons (s : σ) (a : α) (x : List α) :
     M.evalFrom s (a :: x) = M.evalFrom (M.step s a) x :=
   rfl
 
-@[simp]
 theorem evalFrom_singleton (s : σ) (a : α) : M.evalFrom s [a] = M.step s a :=
   rfl
 
@@ -137,16 +139,8 @@ theorem evalFrom_split [Fintype σ] {x : List α} {s t : σ} (hlen : Fintype.car
       (fun n : Fin (Fintype.card σ + 1) => M.evalFrom s (x.take n)) (by simp)
   wlog hle : (n : ℕ) ≤ m generalizing n m
   · exact this m n hneq.symm heq.symm (le_of_not_ge hle)
-  refine
-    ⟨M.evalFrom s ((x.take m).take n), (x.take m).take n, (x.take m).drop n,
-                    x.drop m, ?_, ?_, ?_, by rfl, ?_⟩
-  · rw [List.take_append_drop, List.take_append_drop]
-  · simp only [List.length_drop, List.length_take]
-    omega
-  · intro h
-    have hlen' := congr($(h).length)
-    simp only [List.length_drop, List.length, List.length_take] at hlen'
-    omega
+  refine ⟨M.evalFrom s ((x.take m).take n), (x.take m).take n, (x.take m).drop n, x.drop m, ?_⟩
+  refine ⟨by simp, by grind, fun h ↦ by grind [congr($(h).length)], rfl, ?_⟩
   have hq : M.evalFrom (M.evalFrom s ((x.take m).take n)) ((x.take m).drop n) =
       M.evalFrom s ((x.take m).take n) := by
     rw [List.take_take, min_eq_left hle, ← evalFrom_of_append, heq, ← min_eq_left hle, ←

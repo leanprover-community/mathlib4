@@ -5,16 +5,19 @@ Authors: Johannes Hölzl
 -/
 module
 
+public import Mathlib.Algebra.Star.SelfAdjoint
 public import Mathlib.Order.Filter.AtTopBot.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
 public import Mathlib.Topology.Algebra.Star
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Topological sums and functorial constructions
 
 Lemmas on the interaction of `tprod`, `tsum`, `HasProd`, `HasSum` etc. with products, Sigma and Pi
 types, `MulOpposite`, etc.
-
 -/
 
 public section
@@ -24,7 +27,6 @@ open Filter Finset Function
 open scoped Topology
 
 variable {α β γ : Type*} {L : SummationFilter β}
-
 
 /-! ## Product, Sigma and Pi types -/
 
@@ -290,7 +292,6 @@ theorem Pi.tprod_apply [L.NeBot] [∀ x, T2Space (X x)] {f : ι → ∀ x, X x} 
 
 end Pi
 
-
 /-! ## Multiplicative opposite -/
 
 section MulOpposite
@@ -362,5 +363,16 @@ theorem summable_star_iff' : Summable (star f) L ↔ Summable f L :=
 
 theorem tsum_star [T2Space α] : star (∑'[L] b, f b) = ∑'[L] b, star (f b) :=
   Function.LeftInverse.map_tsum (g := starAddEquiv) f continuous_star continuous_star star_star
+
+theorem isClosed_setOfPred_isSelfAdjoint [T2Space α] : IsClosed {a : α | IsSelfAdjoint a} :=
+  isClosed_eq continuous_star continuous_id
+
+theorem HasSum.isSelfAdjoint [T2Space α] [L.NeBot] (hf : HasSum f a L)
+    (h : ∀ b, IsSelfAdjoint (f b)) : IsSelfAdjoint a :=
+  hf.mem (s := selfAdjoint.addSubmonoid α) (L := L) isClosed_setOfPred_isSelfAdjoint h
+
+theorem IsSelfAdjoint.tsum [T2Space α] (h : ∀ b, IsSelfAdjoint (f b)) :
+    IsSelfAdjoint (∑'[L] b, f b) :=
+  tsum_mem (s := selfAdjoint.addSubmonoid α) (L := L) isClosed_setOfPred_isSelfAdjoint h
 
 end ContinuousStar

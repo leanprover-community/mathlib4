@@ -5,12 +5,16 @@ Authors: Jean Lo
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Tactic.Bound.Init
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.ContinuousOn
+
+import Mathlib.Algebra.Order.Monoid.Canonical.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Flows and invariant sets
@@ -34,13 +38,12 @@ flow onto an invariant subset, and the time-reversal of a flow by a group.
 
 @[expose] public section
 
-
 open Set Function
 
 variable {τ α : Type*}
 
 /-!
-### Invariant sets
+## Invariant sets
 -/
 section Invariant
 
@@ -60,23 +63,22 @@ def IsForwardInvariant [Preorder τ] [Zero τ] (ϕ : τ → α → α) (s : Set 
 theorem IsInvariant.isForwardInvariant [Preorder τ] [Zero τ] {ϕ : τ → α → α} {s : Set α}
     (h : IsInvariant ϕ s) : IsForwardInvariant ϕ s := fun t _ht => h t
 
-/-- If `τ` is a `CanonicallyOrderedAdd` monoid (e.g., `ℕ` or `ℝ≥0`), then the notions
-`IsForwardInvariant` and `IsInvariant` are equivalent. -/
-theorem IsForwardInvariant.isInvariant [AddMonoid τ] [PartialOrder τ] [CanonicallyOrderedAdd τ]
-    {ϕ : τ → α → α} {s : Set α}
-    (h : IsForwardInvariant ϕ s) : IsInvariant ϕ s := fun _ => h zero_le
+/-- If `τ` has `0` as a bottom element, then the notions `IsForwardInvariant` and `IsInvariant` are
+equivalent. -/
+theorem IsForwardInvariant.isInvariant [Preorder τ] [Zero τ] [IsBotZeroClass τ]
+    {ϕ : τ → α → α} {s : Set α} (h : IsForwardInvariant ϕ s) : IsInvariant ϕ s :=
+  fun _ => h zero_le
 
-/-- If `τ` is a `CanonicallyOrderedAdd` monoid (e.g., `ℕ` or `ℝ≥0`), then the notions
-`IsForwardInvariant` and `IsInvariant` are equivalent. -/
-theorem isForwardInvariant_iff_isInvariant [AddMonoid τ] [PartialOrder τ] [CanonicallyOrderedAdd τ]
-    {ϕ : τ → α → α} {s : Set α} :
-    IsForwardInvariant ϕ s ↔ IsInvariant ϕ s :=
+/-- If `τ` has `0` as a bottom element, then the notions `IsForwardInvariant` and `IsInvariant` are
+equivalent. -/
+theorem isForwardInvariant_iff_isInvariant [Preorder τ] [Zero τ] [IsBotZeroClass τ]
+    {ϕ : τ → α → α} {s : Set α} : IsForwardInvariant ϕ s ↔ IsInvariant ϕ s :=
   ⟨IsForwardInvariant.isInvariant, IsInvariant.isForwardInvariant⟩
 
 end Invariant
 
 /-!
-### Flows
+## Flows
 -/
 
 variable (τ α) in
@@ -262,7 +264,7 @@ end Orbit
 variable {β γ : Type*} [TopologicalSpace β] [TopologicalSpace γ] (ψ : Flow τ β) (χ : Flow τ γ)
 
 /-- Given flows `ϕ` by `τ` on `α` and `ψ` by `τ` on `β`, a function `π : α → β` is called a
-*semiconjugacy* from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
+_semiconjugacy_ from `ϕ` to `ψ` if `π` is continuous and surjective, and `π ∘ (ϕ t) = (ψ t) ∘ π` for
 all `t : τ`. -/
 structure IsSemiconjugacy (π : α → β) (ϕ : Flow τ α) (ψ : Flow τ β) : Prop where
   cont : Continuous π
@@ -278,7 +280,7 @@ theorem IsSemiconjugacy.comp {π : α → β} {ρ : β → γ}
 theorem isSemiconjugacy_id_iff_eq (ϕ ψ : Flow τ α) : IsSemiconjugacy id ϕ ψ ↔ ϕ = ψ :=
   ⟨fun h => ext h.semiconj, fun h => h.recOn ⟨continuous_id, surjective_id, fun _ => .id_left⟩⟩
 
-/-- A flow `ψ` is called a *factor* of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
+/-- A flow `ψ` is called a _factor_ of `ϕ` if there exists a semiconjugacy from `ϕ` to `ψ`. -/
 def IsFactorOf (ψ : Flow τ β) (ϕ : Flow τ α) : Prop := ∃ π : α → β, IsSemiconjugacy π ϕ ψ
 
 theorem IsSemiconjugacy.isFactorOf {π : α → β} (h : IsSemiconjugacy π ϕ ψ) : IsFactorOf ψ ϕ :=

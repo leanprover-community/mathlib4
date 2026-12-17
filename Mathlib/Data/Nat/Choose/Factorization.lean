@@ -10,6 +10,9 @@ public import Mathlib.Data.Nat.Choose.Central
 public import Mathlib.Data.Nat.Digits.Lemmas
 public import Mathlib.Data.Nat.Factorization.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Factorization of Binomial Coefficients
 
@@ -25,7 +28,7 @@ bounds in binomial coefficients. These include:
 * `Nat.factorization_choose_eq_zero_of_lt`: Primes greater than `n` do not
   appear in the factorization of `n` choose `k`.
 
-These results appear in the [Erdős proof of Bertrand's postulate][aigner1999proofs].
+These results appear in the {cite "aigner1999proofs"}[Erdős proof of Bertrand's postulate].
 -/
 
 public section
@@ -46,7 +49,7 @@ theorem factorization_factorial {p : ℕ} (hp : p.Prime) :
     calc
       (n + 1)!.factorization p = (n + 1).factorization p + (n)!.factorization p := by
         rw [factorial_succ, factorization_mul (zero_ne_add_one n).symm n.factorial_ne_zero,
-          coe_add, Pi.add_apply]
+          add_apply]
       _ = #{i ∈ Ico 1 b | p ^ i ∣ n + 1} + ∑ i ∈ Ico 1 b, n / p ^ i := by
         rw [factorization_factorial hp ((log_mono_right <| le_succ _).trans_lt hb), add_left_inj]
         apply factorization_eq_card_pow_dvd_of_lt hp (zero_lt_succ n)
@@ -78,8 +81,7 @@ theorem factorization_factorial_mul_succ {n p : ℕ} (hp : p.Prime) :
     (mem_Ico.mp hx).left), ← sum_Ico_consecutive _ h1 h3, add_assoc, sum_Ico_succ_top h2,
     ← prod_Ico_id_eq_factorial, factorization_prod_apply (fun _ hx ↦ ne_zero_of_lt
     (mem_Ico.mp hx).left), factorization_mul (ne_zero_of_lt h0) (zero_ne_add_one n).symm,
-    coe_add, Pi.add_apply, hp.factorization_self, sum_congr rfl h4, sum_const_zero, zero_add,
-    add_comm 1]
+    add_apply, hp.factorization_self, sum_congr rfl h4, sum_const_zero, zero_add, add_comm 1]
 
 /-- The factorization of `p` in `(p * n)!` is `n` more than that of `n!`. -/
 theorem factorization_factorial_mul {n p : ℕ} (hp : p.Prime) :
@@ -116,10 +118,10 @@ theorem factorization_choose' {p n k b : ℕ} (hp : p.Prime) (hnb : log p (n + k
   have h₁ : (choose (n + k) k).factorization p + (k ! * n !).factorization p
     = #{i ∈ Ico 1 b | p ^ i ≤ k % p ^ i + n % p ^ i} + (k ! * n !).factorization p := by
     have h2 := (add_tsub_cancel_right n k) ▸ choose_mul_factorial_mul_factorial (le_add_left k n)
-    rw [← Pi.add_apply, ← coe_add, ← factorization_mul (ne_of_gt <| choose_pos (le_add_left k n))
+    rw [← add_apply, ← factorization_mul (ne_of_gt <| choose_pos (le_add_left k n))
       (by positivity), ← mul_assoc, h2,
       factorization_factorial hp hnb, factorization_mul (factorial_ne_zero k) (factorial_ne_zero n),
-      coe_add, Pi.add_apply, factorization_factorial hp ((log_mono_right (le_add_left k n)).trans_lt
+      add_apply, factorization_factorial hp ((log_mono_right (le_add_left k n)).trans_lt
       hnb), factorization_factorial hp ((log_mono_right (le_add_left n k)).trans_lt
       (add_comm n k ▸ hnb)), multiplicity_choose_aux hp (le_add_left k n)]
     simp only [add_tsub_cancel_right, add_comm]
@@ -145,8 +147,7 @@ theorem factorization_le_factorization_choose_add {p : ℕ} :
   | n, 0, _, _ => by tauto
   | 0, x + 1, _, _ => by simp
   | n + 1, k + 1, hkn, hk => by
-    rw [← Pi.add_apply, ← coe_add, ← factorization_mul (ne_of_gt <| choose_pos hkn)
-      (zero_ne_add_one k).symm]
+    rw [← add_apply, ← factorization_mul (ne_of_gt <| choose_pos hkn) (zero_ne_add_one k).symm]
     refine factorization_le_factorization_of_dvd_right ?_ (zero_ne_add_one n).symm
       (Nat.mul_ne_zero (ne_of_gt <| choose_pos hkn) (by positivity))
     rw [← add_one_mul_choose_eq]
@@ -169,28 +170,33 @@ theorem factorization_choose_prime_pow_add_factorization (hp : p.Prime) (hkn : k
   · nth_rewrite 1 [← factorization_pow_self (n := n) hp]
     exact factorization_le_factorization_choose_add hkn hk0
 
-theorem factorization_choose_prime_pow {p n k : ℕ} (hp : p.Prime) (hkn : k ≤ p ^ n) (hk0 : k ≠ 0) :
+theorem factorization_choose_prime_pow (hp : p.Prime) (hkn : k ≤ p ^ n) (hk0 : k ≠ 0) :
     (choose (p ^ n) k).factorization p = n - k.factorization p := by
   nth_rewrite 2 [← factorization_choose_prime_pow_add_factorization hp hkn hk0]
   rw [Nat.add_sub_cancel_right]
 
-end Nat
-
-
-namespace Nat
-
-variable {p n k : ℕ}
+lemma factorization_add_factorization_choose_le_log (lk : k ≤ n) :
+    k.factorization p + (n.choose k).factorization p ≤ log p n := by
+  by_cases! pp : ¬p.Prime
+  · simp [factorization_eq_zero_of_not_prime _ pp]
+  by_cases! nk : k = 0
+  · simp [nk]
+  have dj : Disjoint {i ∈ Ico 1 (log p n + 1) | p ^ i ∣ k}
+      {i ∈ Ico 1 (log p n + 1) | p ^ i ≤ k % p ^ i + (n - k) % p ^ i} := by
+    simp only [Finset.disjoint_right, Finset.mem_filter, dvd_iff_mod_eq_zero]
+    intro i
+    have := mod_lt (n - k) (pow_pos pp.pos i)
+    lia
+  rw [factorization_choose pp lk (lt_add_one _), factorization_eq_card_pow_dvd_of_lt pp nk.pos
+    (lk.trans_lt (lt_pow_succ_log_self pp.one_lt n)), ← card_union_of_disjoint dj]
+  conv_rhs => rw [← (log p n).add_one_sub_one, ← card_Ico]
+  exact card_le_card (by grind)
 
 /-- A logarithmic upper bound on the multiplicity of a prime in a binomial coefficient. -/
-theorem factorization_choose_le_log : (choose n k).factorization p ≤ log p n := by
-  by_cases h : (choose n k).factorization p = 0
-  · simp [h]
-  have hp : p.Prime := Not.imp_symm (choose n k).factorization_eq_zero_of_not_prime h
-  have hkn : k ≤ n := by
-    refine le_of_not_gt fun hnk => h ?_
-    simp [choose_eq_zero_of_lt hnk]
-  rw [factorization_choose hp hkn (Nat.lt_add_one _)]
-  exact (card_filter_le ..).trans_eq (Nat.card_Ico _ _)
+theorem factorization_choose_le_log : (n.choose k).factorization p ≤ log p n := by
+  by_cases! lk : n < k
+  · simp [choose_eq_zero_of_lt lk]
+  exact le_of_add_left_le (factorization_add_factorization_choose_le_log lk)
 
 /-- A `pow` form of `Nat.factorization_choose_le` -/
 theorem pow_factorization_choose_le (hn : 0 < n) : p ^ (choose n k).factorization p ≤ n :=
@@ -243,8 +249,8 @@ theorem factorization_factorial_eq_zero_of_lt (h : n < p) : (factorial n).factor
   induction n with
   | zero => simp
   | succ n hn =>
-    rw [factorial_succ, factorization_mul n.succ_ne_zero n.factorial_ne_zero, Finsupp.coe_add,
-      Pi.add_apply, hn (lt_of_succ_lt h), add_zero, factorization_eq_zero_of_lt h]
+    rw [factorial_succ, factorization_mul n.succ_ne_zero n.factorial_ne_zero, add_apply,
+      hn (lt_of_succ_lt h), add_zero, factorization_eq_zero_of_lt h]
 
 theorem factorization_choose_eq_zero_of_lt (h : n < p) : (choose n k).factorization p = 0 := by
   by_cases! hnk : n < k; · simp [choose_eq_zero_of_lt hnk]

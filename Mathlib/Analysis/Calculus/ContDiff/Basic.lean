@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of continuously-differentiable functions
 
@@ -43,50 +46,29 @@ theorem iteratedFDerivWithin_succ_const (n : ℕ) (c : F) :
     simp [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp, comp_def]
   | succ n IH =>
     rw [iteratedFDerivWithin_succ_eq_comp_left, IH]
-    simp only [Pi.zero_def, comp_def, fderivWithin_fun_const, map_zero]
+    simp
 
-@[simp]
+@[to_fun (attr := simp) iteratedFDerivWithin_fun_zero]
 theorem iteratedFDerivWithin_zero {i : ℕ} :
     iteratedFDerivWithin 𝕜 i (0 : E → F) s = 0 := by
   cases i with
   | zero => ext; simp
   | succ i => apply iteratedFDerivWithin_succ_const
 
-@[simp]
-theorem iteratedFDerivWithin_fun_zero {i : ℕ} :
-    iteratedFDerivWithin 𝕜 i (fun (_ : E) ↦ (0 : F)) s = 0 := by
-  apply iteratedFDerivWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeriesWithin_fun_zero]
 theorem ftaylorSeriesWithin_zero :
     ftaylorSeriesWithin 𝕜 (0 : E → F) = 0 := by
   ext
   simp [ftaylorSeriesWithin]
 
-@[simp]
-theorem ftaylorSeriesWithin_fun_zero :
-    ftaylorSeriesWithin 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply ftaylorSeriesWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) iteratedFDeriv_fun_zero]
 theorem iteratedFDeriv_zero {n : ℕ} :
     iteratedFDeriv 𝕜 n (0 : E → F) = 0 :=
   funext fun x ↦ by simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_zero]
 
-@[simp]
-theorem iteratedFDeriv_fun_zero {n : ℕ} :
-    iteratedFDeriv 𝕜 n (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply iteratedFDeriv_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeries_fun_zero]
 theorem ftaylorSeries_zero :
     ftaylorSeries 𝕜 (0 : E → F) = 0 := by
-  ext
-  simp [ftaylorSeries]
-
-@[simp]
-theorem ftaylorSeries_fun_zero :
-    ftaylorSeries 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
   ext
   simp [ftaylorSeries]
 
@@ -346,7 +328,6 @@ theorem ContinuousLinearEquiv.comp_contDiff_iff (e : F ≃L[𝕜] G) :
     ContDiff 𝕜 n (e ∘ f) ↔ ContDiff 𝕜 n f := by
   simp only [← contDiffOn_univ, e.comp_contDiffOn_iff]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `f` admits a Taylor series `p` in a set `s`, and `g` is affine, then `f ∘ g` admits a Taylor
 series in `g ⁻¹' s`, whose `k`-th term at `x` is given
 by `p (g x) k (g.contLinear v₁, ..., g.contLinear vₖ)` . -/
@@ -573,8 +554,9 @@ theorem iteratedFDerivWithin_prodMk {f : E → F} {g : E → G} (hf : ContDiffWi
     (hg : ContDiffWithinAt 𝕜 n g s x) (hs : UniqueDiffOn 𝕜 s) (ha : x ∈ s) {i : ℕ} (hi : i ≤ n) :
     iteratedFDerivWithin 𝕜 i (fun x ↦ (f x, g x)) s x =
       (iteratedFDerivWithin 𝕜 i f s x).prod (iteratedFDerivWithin 𝕜 i g s x) := by
-  ext <;>
-  · rw [← ContinuousLinearMap.iteratedFDerivWithin_comp_left _ (hf.prodMk hg) hs ha hi]
+  ext
+  all_goals
+    rw [← ContinuousLinearMap.iteratedFDerivWithin_comp_left _ (hf.prodMk hg) hs ha hi]
     simp [Function.comp_def]
 
 theorem iteratedFDeriv_prodMk {f : E → F} {g : E → G} (hf : ContDiffAt 𝕜 n f x)
@@ -636,7 +618,7 @@ end contDiffOn_union
 
 Warning: if you think you need this lemma, it is likely that you can simplify your proof by
 reformulating the lemma that you're applying next using the tips in
-Note [continuity lemma statement]
+{library_note}`continuity lemma statement`
 -/
 theorem contDiff_prodAssoc {n : ℕ∞ω} : ContDiff 𝕜 n <| Equiv.prodAssoc E F G :=
   (LinearIsometryEquiv.prodAssoc 𝕜 E F G).contDiff

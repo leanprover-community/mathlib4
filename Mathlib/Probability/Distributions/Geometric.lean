@@ -6,9 +6,12 @@ Authors: Josha Dekker, Etienne Marion
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import Mathlib.Probability.ProbabilityMassFunction.Basic
 
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import Mathlib.Probability.ProbabilityMassFunction.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Geometric distributions
 
@@ -27,7 +30,7 @@ follows a geometric distribution with parameter `p`.
 * `geometricMeasure p`: a geometric measure on `ℕ`,
   parametrized by its success probability `p`.
 
-## Implementation note
+## Implementation notes
 
 To avoid having to carry around a hypothesis `p ≠ 0`, we define
 `geometricMeasure 0 := Measure.dirac 0`. That way `IsProbabilityMeasure (geometricMeasure p)`
@@ -63,7 +66,7 @@ lemma geometricMeasure_eq (hp : p ≠ 0) :
 /-- The `positivity` tactic does not work for this goal. Use this lemma to rewrite
 `(ENNReal.ofReal ((1 - p) ^ n * p)).toReal = (1 - p) ^ n * p`. -/
 lemma geometricMeasure_nonneg (p : unitInterval) n :
-    0 ≤ (1 - p : ℝ) ^ n * p := mul_nonneg (pow_nonneg (by grind) n) p.2.1
+    0 ≤ (1 - p : ℝ) ^ n * p := mul_nonneg (pow_nonneg (by grind) n) p.property.1
 
 lemma geometricMeasure_pos (h1 : p ≠ 0) (h2 : p ≠ 1) n :
     0 < (1 - p : ℝ) ^ n * p := mul_pos (pow_pos (by grind) n) (by grind)
@@ -118,22 +121,26 @@ lemma hasSum_integral_geometricMeasure [CompleteSpace E]
   convert! (integrable_geometricMeasure_iff hp).1 hf with n
   rw [ENNReal.toReal_ofReal (geometricMeasure_nonneg p n)]
 
-/-- If a function is integrable with respect to `geometricMeasure p`, then its integral
+/--
+If a function is integrable with respect to `geometricMeasure p`, then its integral
 against this measure is given by its sum weighted by `(1 - p) ^ n * p`.
 
 See `integral_geometricMeasure` for a version where the codomain is finite-dimensional
-and does not require the integrability hypothesis. -/
+and does not require the integrability hypothesis.
+-/
 lemma integral_geometricMeasure' [CompleteSpace E] (hp : p ≠ 0)
     (hf : Integrable f (geometricMeasure p)) :
     ∫ n, f n ∂geometricMeasure p = ∑' n : ℕ, ((1 - p : ℝ) ^ n * p) • f n :=
   (hasSum_integral_geometricMeasure hp hf).tsum_eq.symm
 
-/-- The integral of a function taking values in a finite-dimensional space
+/--
+The integral of a function taking values in a finite-dimensional space
 against `geometricMeasure p` is given by its sum weighted by `(1 - p) ^ n * p`. This version
 does not require integrability, as the integral exists if and only if the sum exists, and otherwise
 they are both defined to be zero.
 
-See `integral_geometricMeasure'` with a general codomain which assumes integrability. -/
+See `integral_geometricMeasure'` with a general codomain which assumes integrability.
+-/
 lemma integral_geometricMeasure [FiniteDimensional ℝ E] (hp : p ≠ 0) (f : ℕ → E) :
     ∫ n, f n ∂geometricMeasure p = ∑' n : ℕ, ((1 - p : ℝ) ^ n * p) • f n := by
   rw [geometricMeasure_eq hp, integral_sum_dirac (by simp)]

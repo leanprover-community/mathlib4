@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hofer's lemma
 
 This is an elementary lemma about complete metric spaces. It is motivated by an
 application to the bubbling-off analysis for holomorphic curves in symplectic topology.
-We are *very* far away from having these applications, but the proof here is a nice
+We are _very_ far away from having these applications, but the proof here is a nice
 example of a proof needing to construct a sequence by induction in the middle of the proof.
 
-## References:
+## References
 
-* H. Hofer and C. Viterbo, *The Weinstein conjecture in the presence of holomorphic spheres*
+* H. Hofer and C. Viterbo, _The Weinstein conjecture in the presence of holomorphic spheres_
 -/
 
 public section
@@ -51,14 +54,14 @@ theorem hofer {X : Type*} [MetricSpace X] [CompleteSpace X] (x : X) (ε : ℝ) (
   have hu :
     ∀ n,
       d (u n) x ≤ 2 * ε ∧ 2 ^ n * ϕ x ≤ ϕ (u n) →
-        d (u n) (u <| n + 1) ≤ ε / 2 ^ n ∧ 2 * ϕ (u n) < ϕ (u <| n + 1) := by
-    exact fun n ↦ hF n (u n)
+        d (u n) (u <| n + 1) ≤ ε / 2 ^ n ∧ 2 * ϕ (u n) < ϕ (u <| n + 1) :=
+    fun n ↦ hF n (u n)
   -- Key properties of u, to be proven by induction
   have key : ∀ n, d (u n) (u (n + 1)) ≤ ε / 2 ^ n ∧ 2 * ϕ (u n) < ϕ (u (n + 1)) := by
     intro n
     induction n using Nat.case_strong_induction_on with
-    | hz => simpa [u, ε_pos.le] using! hu 0
-    | hi n IH =>
+    | zero => simpa [u, ε_pos.le] using! hu 0
+    | succ n IH =>
       have A : d (u (n + 1)) x ≤ 2 * ε := by
         rw [dist_comm]
         let r := range (n + 1) -- range (n+1) = {0, ..., n}

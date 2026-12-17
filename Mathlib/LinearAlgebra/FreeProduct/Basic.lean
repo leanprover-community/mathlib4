@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.ToTensorPower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The free product of $R$-algebras
 
@@ -39,8 +42,8 @@ general $R$-algebras.
 * `FreeProduct` is the coproduct in the category of `R`-algebras.
 
 ## TODO
-- Induction principle for `FreeProduct`
 
+* Induction principle for `FreeProduct`
 -/
 
 @[expose] public section
@@ -113,7 +116,6 @@ def ringCon' : RingCon (PowerAlgebra R A) := ringConGen (rel' R A)
 
 theorem rel_id (i : I) : rel R A (ι R <| lof R I A i 1) 1 := rel.id
 
-
 /-- The free product of the collection of `R`-algebras `A i`, as a quotient of
 `FreeTensorAlgebra R A` -/
 @[reducible] def _root_.LinearAlgebra.FreeProduct := FreeProduct.ringCon R A |>.Quotient
@@ -177,12 +179,12 @@ theorem lof_map_one (i : I) : lof R A i 1 = 1 := by
   rw [lof]; dsimp [mkAlgHom]; exact identify_one R A i
 
 /-- The `i`th canonical injection, from `A i` to the free product -/
-irreducible_def ι (i : I) : A i →ₐ[R] FreeProduct R A :=
+@[no_expose] def ι (i : I) : A i →ₐ[R] FreeProduct R A :=
   AlgHom.ofLinearMap (ι' R A ∘ₗ DirectSum.lof R I A i)
     (lof_map_one R A i) (mul_injections R A · · |>.symm)
 
 /-- The family of canonical injection maps, with `i` left implicit -/
-irreducible_def of {i : I} : A i →ₐ[R] FreeProduct R A := ι R A i
+@[no_expose] def of {i : I} : A i →ₐ[R] FreeProduct R A := ι R A i
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Universal property of the free product of algebras:

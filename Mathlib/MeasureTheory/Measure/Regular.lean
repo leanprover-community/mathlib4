@@ -17,11 +17,13 @@ A measure is `OuterRegular` if the measure of any measurable set `A` is the infi
 all open sets `U` containing `A`.
 
 A measure is `WeaklyRegular` if it satisfies the following properties:
+
 * it is outer regular;
 * it is inner regular for open sets with respect to closed sets: the measure of any open set `U`
   is the supremum of `μ F` over all closed sets `F` contained in `U`.
 
 A measure is `Regular` if it satisfies the following properties:
+
 * it is finite on compact sets;
 * it is outer regular;
 * it is inner regular for open sets with respect to compact closed sets: the measure of any open
@@ -36,6 +38,7 @@ measure with respect to compact sets: the measure of any measurable set `s` is t
 of `μ K` over all compact sets contained in `s`.
 
 There is a reason for this zoo of regularity classes:
+
 * A finite measure on a metric space is always weakly regular. Therefore, in probability theory,
   weakly regular measures play a prominent role.
 * In locally compact topological spaces, there are two competing notions of Radon measures: the
@@ -62,6 +65,7 @@ satisfying a predicate `q` with respect to sets satisfying a predicate `p` if fo
 `U ∈ {U | q U}` and a number `r < μ U` there exists `F ⊆ U` such that `p F` and `r < μ F`.
 
 There are two main nontrivial results in the development below:
+
 * `InnerRegularWRT.measurableSet_of_isOpen` shows that, for an outer regular measure, inner
   regularity for open sets with respect to compact sets or closed sets implies inner regularity for
   all measurable sets of finite measure (with respect to compact sets or closed sets respectively).
@@ -174,8 +178,8 @@ again the same statement).
 
 For non-Hausdorff spaces, one may argue whether the right condition for inner regularity is with
 respect to compact sets, or to compact closed sets. For instance,
-[Fremlin, *Measure Theory* (volume 4, 411J)][fremlin_vol4] considers measures which are inner
-regular with respect to compact closed sets (and calls them *tight*). However, since most of the
+[Fremlin, _Measure Theory_ (volume 4, 411J)][fremlin_vol4] considers measures which are inner
+regular with respect to compact closed sets (and calls them _tight_). However, since most of the
 literature uses mere compact sets, we have chosen to follow this convention. It doesn't make a
 difference in Hausdorff spaces, of course. In locally compact topological groups, the two
 conditions coincide, since if a compact set `k` is contained in a measurable set `u`, then the
@@ -195,14 +199,14 @@ proofs or statements do not apply directly.
 
 @[expose] public section
 
-open Set Filter ENNReal NNReal TopologicalSpace
+open Set Filter ENNReal NNReal TopologicalSpace CompleteLattice
 open scoped symmDiff Topology
 
 namespace MeasureTheory
 
 namespace Measure
 
-/-- We say that a measure `μ` is *inner regular* with respect to predicates `p q : Set α → Prop`,
+/-- We say that a measure `μ` is _inner regular_ with respect to predicates `p q : Set α → Prop`,
 if for every `U` such that `q U` and `r < μ U`, there exists a subset `K ⊆ U` satisfying `p K`
 of measure greater than `r`.
 
@@ -310,16 +314,16 @@ class OuterRegular (μ : Measure α) : Prop where
     ∀ ⦃A : Set α⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
 
 /-- A measure `μ` is regular if
-  - it is finite on all compact sets;
-  - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  - it is inner regular for open sets, using compact sets:
+  * it is finite on all compact sets;
+  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+  * it is inner regular for open sets, using compact sets:
     `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
 class Regular (μ : Measure α) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
   innerRegular : InnerRegularWRT μ IsCompact IsOpen
 
 /-- A measure `μ` is weakly regular if
-  - it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  - it is inner regular for open sets, using closed sets:
+  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+  * it is inner regular for open sets, using closed sets:
     `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
 class WeaklyRegular (μ : Measure α) : Prop extends OuterRegular μ where
   protected innerRegular : InnerRegularWRT μ IsClosed IsOpen
@@ -463,8 +467,8 @@ lemma of_restrict [OpensMeasurableSpace α] {μ : Measure α} {s : ℕ → Set �
   refine ⟨⋃ n, U n, iUnion_mono hAU, isOpen_iUnion hUo, ?_⟩
   calc
     μ (⋃ n, U n) ≤ ∑' n, μ (U n) := measure_iUnion_le _
-    _ ≤ ∑' n, (μ (A n) + δ n) := ENNReal.tsum_le_tsum fun n => (hU n).le
-    _ = ∑' n, μ (A n) + ∑' n, δ n := ENNReal.tsum_add
+    _ ≤ ∑' n, (μ (A n) + δ n) := tsum_le_tsum fun n => (hU n).le
+    _ = ∑' n, μ (A n) + ∑' n, δ n := tsum_add
     _ = μ (⋃ n, A n) + ∑' n, δ n := congr($((measure_iUnion hAd hAm).symm) + _)
     _ < r := hδε
 
@@ -644,7 +648,7 @@ theorem weaklyRegular_of_finite [BorelSpace α] (μ : Measure α) [IsFiniteMeasu
     -- taking the union of these (finitely many) `F i`.
     have : Tendsto (fun t => (∑ k ∈ t, μ (s k)) + ε / 2) atTop (𝓝 <| μ (⋃ n, s n) + ε / 2) := by
       rw [measure_iUnion hsd hsm]
-      exact Tendsto.add ENNReal.summable.hasSum tendsto_const_nhds
+      exact Tendsto.add summable.hasSum tendsto_const_nhds
     rcases (this.eventually <| lt_mem_nhds <| ENNReal.lt_add_right hfin ε0').exists with ⟨t, ht⟩
     -- the approximating open set is constructed by taking for each `s n` an approximating open set
     -- `U n` with measure at most `μ (s n) + δ n` for a summable `δ`, and taking the union of these.
@@ -658,15 +662,15 @@ theorem weaklyRegular_of_finite [BorelSpace α] (μ : Measure α) [IsFiniteMeasu
           apply hF
         _ ≤ (∑ k ∈ t, μ (F k)) + ε / 2 + ε / 2 := by
           gcongr
-          exact (ENNReal.sum_le_tsum _).trans hδε.le
+          exact (sum_le_tsum _).trans hδε.le
         _ = μ (⋃ k ∈ t, F k) + ε := by
           rw [measure_biUnion_finset, add_assoc, ENNReal.add_halves]
           exacts [fun k _ n _ hkn => (hsd hkn).mono (hFs k) (hFs n),
             fun k _ => (hFc k).measurableSet]
     · calc
         μ (⋃ n, U n) ≤ ∑' n, μ (U n) := measure_iUnion_le _
-        _ ≤ ∑' n, (μ (s n) + δ n) := ENNReal.tsum_le_tsum hU
-        _ = μ (⋃ n, s n) + ∑' n, δ n := by rw [measure_iUnion hsd hsm, ENNReal.tsum_add]
+        _ ≤ ∑' n, (μ (s n) + δ n) := tsum_le_tsum hU
+        _ = μ (⋃ n, s n) + ∑' n, δ n := by rw [measure_iUnion hsd hsm, tsum_add]
         _ ≤ μ (⋃ n, s n) + ε := by grw [hδε, ENNReal.half_le_self]
 
 /-- In a metrizable space (or even a pseudometrizable space), an open set can be approximated from
@@ -770,7 +774,7 @@ protected theorem comap [BorelSpace α] {mβ : MeasurableSpace β} [TopologicalS
 instance {μ ν : Measure α} [InnerRegular μ] [InnerRegular ν] : InnerRegular (μ + ν) := by
   constructor
   intro s hs r hr
-  simp only [Measure.coe_add, Pi.add_apply] at hr
+  simp only [add_apply] at hr
   rcases eq_or_ne (μ s) 0 with h | h
   · simp only [h, zero_add] at hr
     rcases MeasurableSet.exists_lt_isCompact hs hr with ⟨K, Ks, hK, h'K⟩
@@ -784,7 +788,7 @@ instance {μ ν : Measure α} [InnerRegular μ] [InnerRegular ν] : InnerRegular
   rcases MeasurableSet.exists_lt_isCompact hs hv with ⟨K', K's, hK', h'K'⟩
   refine ⟨K ∪ K', union_subset Ks K's, hK.union hK', huv.trans_le ?_⟩
   apply (add_le_add h'K.le h'K'.le).trans
-  simp only [Measure.coe_add, Pi.add_apply]
+  simp only [add_apply]
   gcongr <;> simp
 
 instance {ι : Type*} {μ : ι → Measure α} [∀ i, InnerRegular (μ i)] (a : Finset ι) :
@@ -800,14 +804,14 @@ instance {ι : Type*} {μ : ι → Measure α} [∀ i, InnerRegular (μ i)] :
   intro s hs r hr
   have : Tendsto (fun (a : Finset ι) ↦ ∑ i ∈ a, μ i s) atTop (𝓝 (Measure.sum μ s)) := by
     simp only [hs, Measure.sum_apply]
-    exact ENNReal.summable.hasSum
+    exact summable.hasSum
   obtain ⟨a, ha⟩ : ∃ (a : Finset ι), r < (∑ i ∈ a, μ i) s := by
-    simp only [coe_finsetSum, Finset.sum_apply]
+    simp only [sum_apply]
     exact ((tendsto_order.1 this).1 r hr).exists
   rcases MeasurableSet.exists_lt_isCompact hs ha with ⟨K, Ks, hK, h'K⟩
   refine ⟨K, Ks, hK, h'K.trans_le ?_⟩
-  simp only [coe_finsetSum, Finset.sum_apply]
-  exact (ENNReal.sum_le_tsum _).trans (le_sum_apply _ _)
+  simp only [sum_apply]
+  exact (sum_le_tsum _).trans (le_sum_apply _ _)
 
 end InnerRegular
 
@@ -1082,7 +1086,7 @@ instance (priority := 100) of_pseudoMetrizableSpace_secondCountable_of_locallyFi
     [TopologicalSpace X] [PseudoMetrizableSpace X] [SecondCountableTopology X] [MeasurableSpace X]
     [BorelSpace X] (μ : Measure X) [IsLocallyFiniteMeasure μ] : WeaklyRegular μ :=
   have : OuterRegular μ := by
-    refine (μ.finiteSpanningSetsInOpen'.mono' fun U hU => ?_).outerRegular
+    refine (μ.finiteSpanningSetsInOpen.mono' fun U hU => ?_).outerRegular
     have : Fact (μ U < ∞) := ⟨hU.2⟩
     exact ⟨hU.1, inferInstance⟩
   ⟨InnerRegularWRT.of_pseudoMetrizableSpace μ⟩

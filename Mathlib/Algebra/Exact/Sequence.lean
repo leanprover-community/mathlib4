@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Exactness of sequences
 
 In this file we provide some API for handling exact sequences.
@@ -21,7 +24,6 @@ In this file we provide some API for handling exact sequences.
 Write a simproc to generate unrolled, universe-polymorphic versions of
 `Module.sum_neg_one_pow_finrank_eq_zero_of_exact` on the fly and so obviate the need for
 `Module.sum_neg_one_pow_finrank_eq_zero_of_exact_six`.
-
 -/
 
 universe u₀ u₁ u₂ u₃ u₄ u₅
@@ -55,7 +57,7 @@ public lemma sum_neg_one_pow_finrank_eq_zero_of_exact {n : ℕ} (V : Fin (n + 2)
         finrank k ↥(LinearMap.range (f i.castSucc)) :=
       congrArg (fun S : Submodule k (V i.succ.castSucc) => finrank k ↥S)
         (h_exact i).linearMap_ker_eq
-    omega
+    lia
   · #adaptation_note /-- Prior to v4.31.0-rc1, this proof was
       ```
       grind [finrank_top]
@@ -93,12 +95,14 @@ private lemma sum_neg_one_pow_finrank_eq_zero_of_exact_six_aux {V₀ V₁ V₂ V
   simpa [Fin.sum_univ_six] using! Module.sum_neg_one_pow_finrank_eq_zero_of_exact Vs fs inj
     (fun i ↦ by fin_cases i; exacts [exact₁, exact₂, exact₃, exact₄]) surj
 
-/-- This is an unrolled, universe-polymorphic version of
+/--
+This is an unrolled, universe-polymorphic version of
 `Module.sum_neg_one_pow_finrank_eq_zero_of_exact`. This special case exists because of the role that
 this lemma plays in the proof of `LinearMap.index_comp`.
 
 In theory one could write a `simproc` which conjured up this lemma for a sequence of any length and
-then one would not need to have this special-case lemma at all. -/
+then one would not need to have this special-case lemma at all.
+-/
 public lemma sum_neg_one_pow_finrank_eq_zero_of_exact_six
     {V₀ : Type u₀} [AddCommGroup V₀] [Module k V₀] [FiniteDimensional k V₀]
     {V₁ : Type u₁} [AddCommGroup V₁] [Module k V₁] [FiniteDimensional k V₁]

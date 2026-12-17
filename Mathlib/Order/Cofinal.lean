@@ -5,14 +5,17 @@ Authors: Violeta Hernández Palacios
 -/
 module
 
-public import Mathlib.Order.Bounds.Defs
-public import Mathlib.Order.GaloisConnection.Defs
+public import Mathlib.Order.Directed
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 public import Mathlib.Order.SetNotation
-public import Mathlib.Tactic.ToAdditive
 
 import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Order.Bounds.Defs
+import Mathlib.Order.GaloisConnection.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Cofinal sets
@@ -24,7 +27,7 @@ For the cofinality of a set as a cardinal, see `Mathlib/SetTheory/Cardinal/Cofin
 
 ## TODO
 
-- Deprecate `Order.Cofinal` in favor of this predicate.
+* Deprecate `Order.Cofinal` in favor of this predicate.
 -/
 
 public section
@@ -81,7 +84,7 @@ theorem IsCofinal.image {f : α → β} {s : Set α} (hs : IsCofinal s)
 /-- A cofinal subset of a cofinal subset is cofinal. -/
 theorem IsCofinal.trans {s : Set α} {t : Set s} (hs : IsCofinal s) (ht : IsCofinal t) :
     IsCofinal (Subtype.val '' t) :=
-  ht.image (Subtype.mono_coe _) (by simpa)
+  ht.image (Subtype.val_monotone _) (by simpa)
 
 theorem GaloisConnection.isCofinal_range {f : β → α} {g : α → β} (h : GaloisConnection f g) :
     IsCofinal (range g) :=
@@ -115,6 +118,12 @@ theorem isCofinal_iff_iUnion_Iio_eq_univ [NoMaxOrder α] {s : Set α} :
     obtain ⟨z, hz, hz'⟩ := hs y
     exact ⟨z, hz, hy.trans_le hz'⟩
 
+@[simp]
+theorem not_isCofinal_Iio (x : α) : ¬ IsCofinal (Iio x) := by
+  intro hx
+  have := hx x
+  grind
+
 end Preorder
 
 section PartialOrder
@@ -130,6 +139,30 @@ theorem IsCofinal.top_mem [OrderTop α] {s : Set α} (hs : IsCofinal s) : ⊤ �
 @[simp]
 theorem isCofinal_iff_top_mem [OrderTop α] {s : Set α} : IsCofinal s ↔ ⊤ ∈ s :=
   ⟨IsCofinal.top_mem, fun hs _ ↦ ⟨⊤, hs, le_top⟩⟩
+
+variable [IsDirectedOrder α]
+
+theorem IsCofinal.inter_of_isUpperSet_left {s t : Set α} (hs : IsCofinal s) (ht : IsUpperSet t)
+    (ht₀ : t.Nonempty) : IsCofinal (t ∩ s) := by
+  intro y
+  obtain ⟨x, hx⟩ := ht₀
+  obtain ⟨m, hxm, hym⟩ := exists_ge_ge x y
+  obtain ⟨z, hz, hyz⟩ := hs m
+  exact ⟨z, ⟨ht (hxm.trans hyz) hx, hz⟩, hym.trans hyz⟩
+
+theorem IsCofinal.inter_of_isUpperSet_right {s t : Set α} (hs : IsCofinal s) (ht : IsUpperSet t)
+    (ht₀ : t.Nonempty) : IsCofinal (s ∩ t) := by
+  rw [inter_comm]
+  exact hs.inter_of_isUpperSet_left ht ht₀
+
+theorem IsUpperSet.isCofinal {s : Set α} (hs : IsUpperSet s) (hs₀ : s.Nonempty) : IsCofinal s := by
+  simpa using IsCofinal.univ.inter_of_isUpperSet_left hs hs₀
+
+@[simp] protected theorem IsCofinal.Ici (x : α) : IsCofinal (Ici x) := by
+  simpa using (IsUpperSet.Ici x).isCofinal
+
+@[simp] protected theorem IsCofinal.Ioi [NoMaxOrder α] (x : α) : IsCofinal (Ioi x) := by
+  simpa using (IsUpperSet.Ioi x).isCofinal
 
 end PartialOrder
 
@@ -166,7 +199,7 @@ alias ⟨_, IsCofinal.not_bddAbove⟩ := not_bddAbove_iff_isCofinal
 
 theorem IsCofinal.noMaxOrder [NoMaxOrder α] {s : Set α} (hs : IsCofinal s) : NoMaxOrder s where
   exists_gt x := by
-    obtain ⟨y, hxy⟩ := exists_gt x.1
+    obtain ⟨y, hxy⟩ := exists_gt x.val
     obtain ⟨z, hz, hyz⟩ := hs y
     exact ⟨⟨z, hz⟩, hxy.trans_le hyz⟩
 

@@ -11,6 +11,9 @@ public import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Analysis.LocallyConvex.AbsConvex
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Michael's selection theorem
 
@@ -19,10 +22,10 @@ convex closed nonempty values admits a continuous selection.
 
 ## Main results
 
-- `HasOpenLowerSections.exists_continuous_selection`: A correspondence with open lower sections and
+* `HasOpenLowerSections.exists_continuous_selection`: A correspondence with open lower sections and
   convex, nonempty values admits a continuous selection. A key ingredient to the proof of Michael's
   selection theorem. This holds in any topological vector space over ℝ.
-- `LowerHemicontinuous.exists_continuous_selection`: Michael's selection theorem that a lower
+* `LowerHemicontinuous.exists_continuous_selection`: Michael's selection theorem that a lower
   hemicontinuous function from a paracompact space to a Fréchet space which takes convex, closed,
   nonempty values admits a continuous selection.
 -/
@@ -128,7 +131,7 @@ theorem LowerHemicontinuous.exists_continuous_selection (hf : LowerHemicontinuou
     rw [← forall_and, ← forall_and]
     intro n
     induction n with
-    | zero => exact ⟨by fun_prop, hg_mem, (hF 0 g ⟨hg_cont, hg_mem⟩).2.2⟩
+    | zero => exact ⟨hg_cont, hg_mem, (hF 0 g ⟨hg_cont, hg_mem⟩).2.2⟩
     | succ n ih => simp [ih, P, hF, -singleton_add]
   -- Prove the sequence is uniformly cauchy. The (necessarily continuous) limit is a selection
   have hUnif : UniformCauchySeqOn h Filter.atTop univ := by

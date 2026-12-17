@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Base change properties for modules of linear maps
 
 * `IsBaseChange.linearMapRight`:
@@ -24,7 +27,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Prod
 * `IsBaseChange.end`:
   If `M` is finite free and `P` is a base change of `M` to `S`,
   then `P →ₗ[S] P` is a base change of `M →ₗ[R] M` to `S`.
-
 -/
 
 @[expose] public section
@@ -210,7 +212,6 @@ theorem endHom_toMatrix (f : M →ₗ[R] M) :
   ext i j
   simp only [toMatrix_apply, Matrix.map_apply]
   simp only [basis_apply, endHom_comp_apply, basis_repr_comp_apply]
-
 
 end Matrix
 

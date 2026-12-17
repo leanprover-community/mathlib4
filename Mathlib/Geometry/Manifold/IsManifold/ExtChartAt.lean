@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extended charts in smooth manifolds
 
@@ -29,10 +32,8 @@ in general, but we can still register them as `PartialEquiv`s.
 
 * `ModelWithCorners.contDiffOn_extendCoordChange`: if `f` and `f'` lie in the maximal atlas on `M`,
   `I.extendCoordChange f f'` is Cⁿ on its source
-
 * `contDiffOn_ext_coord_change`: for `x x' : M`, the coordinate change
   `(extChartAt I x').symm ≫ extChartAt I x` is continuous on its source
-
 * `Manifold.locallyCompact_of_finiteDimensional`: a finite-dimensional manifold
   modelled on a locally compact field (such as ℝ, ℂ or the `p`-adic numbers) is locally compact
 * `LocallyCompactSpace.of_locallyCompact_manifold`: a locally compact manifold must be modelled
@@ -48,7 +49,6 @@ appropriate models with corners. This is not a definition, so technically deviat
 convention.
 
 TODO: this file uses more made-up names; document these as well
-
 -/
 
 @[expose] public section
@@ -164,7 +164,7 @@ theorem extend_image_nhds_mem_nhds_of_mem_interior_range {x} (hx : x ∈ f.sourc
   rw [← f.map_extend_nhds_of_mem_interior_range hx h'x, Filter.mem_map]
   filter_upwards [h] using subset_preimage_image (f.extend I) s
 
-theorem extend_target_subset_range : (f.extend I).target ⊆ range I := by simp only [mfld_simps]
+theorem extend_target_subset_range : (f.extend I).target ⊆ range I := by simp
 
 lemma interior_extend_target_subset_interior_range :
     interior (f.extend I).target ⊆ interior (range I) := by
@@ -561,7 +561,7 @@ theorem extChartAt_target_mem_nhds' [I.Boundaryless] {x : M} {y : E}
   (isOpen_extChartAt_target x).mem_nhds m
 
 theorem extChartAt_target_subset_range (x : M) : (extChartAt I x).target ⊆ range I := by
-  simp only [mfld_simps]
+  simp
 
 /-- Around the image of a point in the source, the neighborhoods are the same
 within `(extChartAt I x).target` and within `range I`. -/

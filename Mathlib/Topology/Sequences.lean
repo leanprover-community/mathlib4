@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Defs.Sequences
 public import Mathlib.Topology.Metrizable.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sequences in topological spaces
 
@@ -20,6 +23,7 @@ The following notions are defined in `Topology/Defs/Sequences`.
 We build theory about these definitions here, so we remind the definitions.
 
 ### Set operation
+
 * `seqClosure s`: sequential closure of a set, the set of limits of sequences of points of `s`;
 
 ### Predicates
@@ -33,9 +37,9 @@ We build theory about these definitions here, so we remind the definitions.
 
 ### Type classes
 
-* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a *Fréchet-Urysohn
-  space*, i.e., the sequential closure of any set is equal to its closure.
-* `SequentialSpace X`: a typeclass saying that a topological space is a *sequential space*, i.e.,
+* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a _Fréchet-Urysohn
+  space_, i.e., the sequential closure of any set is equal to its closure.
+* `SequentialSpace X`: a typeclass saying that a topological space is a _sequential space_, i.e.,
   any sequentially closed set in this space is closed. This condition is weaker than being a
   Fréchet-Urysohn space.
 * `SeqCompactSpace X`: a typeclass saying that a topological space is sequentially compact, i.e.,
@@ -63,7 +67,6 @@ sequentially closed, sequentially compact, sequential space
 -/
 
 public section
-
 
 open Filter Function Set TopologicalSpace Topology
 open scoped Uniformity
@@ -110,12 +113,14 @@ theorem mem_closure_iff_seq_limit [FrechetUrysohnSpace X] {s : Set X} {a : X} :
   rw [← seqClosure_eq_closure]
   rfl
 
-/-- If the domain of a function `f : α → β` is a Fréchet-Urysohn space, then convergence
+/--
+If the domain of a function `f : α → β` is a Fréchet-Urysohn space, then convergence
 is equivalent to sequential convergence. See also `Filter.tendsto_iff_seq_tendsto` for a version
 that works for any pair of filters assuming that the filter in the domain is countably generated.
 
 This property is equivalent to the definition of `FrechetUrysohnSpace`, see
-`FrechetUrysohnSpace.of_seq_tendsto_imp_tendsto`. -/
+`FrechetUrysohnSpace.of_seq_tendsto_imp_tendsto`.
+-/
 theorem tendsto_nhds_iff_seq_tendsto [FrechetUrysohnSpace X] {f : X → Y} {a : X} {b : Y} :
     Tendsto f (𝓝 a) (𝓝 b) ↔ ∀ u : ℕ → X, Tendsto u atTop (𝓝 a) → Tendsto (f ∘ u) atTop (𝓝 b) := by
   refine
@@ -355,7 +360,8 @@ protected theorem IsSeqCompact.totallyBounded (h : IsSeqCompact s) : TotallyBoun
   intro V V_in
   unfold IsSeqCompact at h
   contrapose! h
-  obtain ⟨u, u_in, hu⟩ : ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ ∀ n m, m < n → u m ∉ ball (u n) V := by
+  obtain ⟨u, u_in, hu⟩ :
+      ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ ∀ n m, m < n → u n ∉ SetRel.ball V (u m) := by
     simp only [not_subset, mem_iUnion₂, not_exists, exists_prop] at h
     simpa only [forall_and, forall_mem_image, not_and] using! seq_of_forall_finite_exists h
   refine ⟨u, u_in, fun x _ φ hφ huφ => ?_⟩
@@ -391,11 +397,11 @@ protected theorem IsSeqCompact.isComplete (hs : IsSeqCompact s) : IsComplete s :
   have huc : CauchySeq u := hV.toHasBasis.cauchySeq_iff.2 fun N _ =>
       ⟨N, fun m hm n hn => hWV' _ <| @htW N (_, _) ⟨ht_anti hm (hu _), ht_anti hn (hu _)⟩⟩
   rcases hs.exists_tendsto (fun n => hts n (hu n)) huc with ⟨x, hxs, hx⟩
-  refine ⟨x, hxs, (nhds_basis_uniformity' hV.toHasBasis).ge_iff.2 fun N _ => ?_⟩
-  obtain ⟨n, hNn, hn⟩ : ∃ n, N ≤ n ∧ u n ∈ ball x (W N) :=
-    ((eventually_ge_atTop N).and (hx <| ball_mem_nhds x (hW N))).exists
-  refine mem_of_superset (htl n) fun y hy => hWV N ⟨u n, hn, htW N ?_⟩
-  exact ⟨ht_anti hNn (hu n), ht_anti hNn hy⟩
+  refine ⟨x, hxs, (nhds_basis_uniformity hV.toHasBasis).ge_iff.2 fun N _ => ?_⟩
+  obtain ⟨n, hNn, hn⟩ : ∃ n, N ≤ n ∧ u n ∈ SetRel.ball (W N) x :=
+    ((eventually_ge_atTop N).and (hx <| SetRel.ball_mem_nhds x (hW N))).exists
+  refine mem_of_superset (htl n) fun y hy => hWV N ⟨u n, htW N ?_, hn⟩
+  exact ⟨ht_anti hNn hy, ht_anti hNn (hu n)⟩
 
 end UniformSpaceSeqCompact
 

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Order.BoundedOrder.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Typeclasses expressing `IsBot 1` and `IsBot 0`
 -/
@@ -37,9 +40,6 @@ theorem isBot_one : IsBot (1 : α) :=
 @[to_additive (attr := simp) zero_le]
 theorem one_le {a : α} : 1 ≤ a :=
   isBot_one a
-
-@[deprecated (since := "2026-05-27")]
-alias zero_le' := zero_le
 
 variable (α) in
 /-- Create an `OrderBot` instance, setting `1` as the bottom element. -/
@@ -76,9 +76,6 @@ variable [Preorder α] [One α] [IsBotOneClass α]
 @[to_additive (attr := simp) not_lt_zero]
 theorem not_lt_one : ¬ a < 1 := one_le.not_gt
 
-@[deprecated (since := "2026-05-07")]
-alias not_lt_zero' := not_lt_zero
-
 @[to_additive] -- `(attr := simp)` cannot be used here because `a` cannot be inferred by `simp`.
 theorem one_lt_of_gt (h : a < b) : 1 < b :=
   one_le.trans_lt h
@@ -100,14 +97,11 @@ variable [PartialOrder α] [One α] [IsBotOneClass α]
 @[to_additive]
 theorem bot_eq_one [OrderBot α] : (⊥ : α) = 1 := isBot_one.eq_bot.symm
 
-@[deprecated (since := "2026-05-07")]
-alias bot_eq_zero'' := bot_eq_zero
-
 @[to_additive (attr := simp)]
 theorem le_one_iff_eq_one : a ≤ 1 ↔ a = 1 :=
   one_le.ge_iff_eq'
 
--- TODO: deprecate
+@[deprecated (since := "2026-11-13")]
 alias le_zero_iff := nonpos_iff_eq_zero
 
 @[to_additive] alias ⟨eq_one_of_le_one, _⟩ := le_one_iff_eq_one
@@ -117,7 +111,7 @@ alias le_zero_iff := nonpos_iff_eq_zero
 theorem one_lt_iff_ne_one : 1 < a ↔ a ≠ 1 :=
   one_le.lt_iff_ne.trans ne_comm
 
--- TODO: deprecate
+@[deprecated (since := "2026-11-13")]
 alias zero_lt_iff := pos_iff_ne_zero
 
 @[to_additive] alias ⟨_, one_lt_of_ne_one⟩ := one_lt_iff_ne_one
@@ -126,10 +120,22 @@ alias zero_lt_iff := pos_iff_ne_zero
 @[to_additive]
 theorem eq_one_or_one_lt (a : α) : a = 1 ∨ 1 < a := one_le.eq_or_lt'
 
+attribute [local instance] IsBotOneClass.toOrderBot
+
 @[to_additive]
-lemma one_notMem_iff {s : Set α} : 1 ∉ s ↔ ∀ x ∈ s, 1 < x :=
-  let := IsBotOneClass.toOrderBot α
-  bot_notMem_iff
+lemma one_notMem_iff {s : Set α} : 1 ∉ s ↔ ∀ x ∈ s, 1 < x := bot_notMem_iff
+
+@[to_additive (attr := gcongr)]
+theorem eq_one_of_le_of_eq_one (h : b ≤ a) (e : a = 1) : b = 1 := eq_bot_mono h e
+
+@[to_additive (attr := gcongr)]
+theorem one_eq_of_le_of_one_eq (h : b ≤ a) (e : 1 = a) : 1 = b := bot_eq_mono h e
+
+@[to_additive (attr := gcongr)]
+theorem ne_one_of_le_of_ne_one (h : a ≤ b) (e : a ≠ 1) : b ≠ 1 := ne_bot_mono h e
+
+@[to_additive (attr := gcongr)]
+theorem one_ne_of_le_of_one_ne (h : a ≤ b) (e : 1 ≠ a) : 1 ≠ b := bot_ne_mono h e
 
 end PartialOrder
 

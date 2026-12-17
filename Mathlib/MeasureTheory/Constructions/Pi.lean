@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Indexed product measures
 
@@ -26,7 +29,7 @@ To apply Fubini's theorem or Tonelli's theorem along some subset, we recommend u
 construction `MeasureTheory.lmarginal` and (todo) `MeasureTheory.marginal`. This allows you to
 apply these theorems without any bookkeeping with measurable equivalences.
 
-## Implementation Notes
+## Implementation notes
 
 We define `MeasureTheory.OuterMeasure.pi`, the product of finitely many outer measures, as the
 maximal outer measure `n` with the property that `n (pi univ s) ≤ ∏ i, m i (s i)`,
@@ -35,6 +38,7 @@ where `pi univ s` is the product of the sets `{s i | i : ι}`.
 We then show that this induces a product of measures, called `MeasureTheory.Measure.pi`.
 For a collection of σ-finite measures `μ` and a collection of measurable sets `s` we show that
 `Measure.pi μ (pi univ s) = ∏ i, m i (s i)`. To do this, we follow the following steps:
+
 * We know that there is some ordering on `ι`, given by an element of `[Countable ι]`.
 * Using this, we have an equivalence `MeasurableEquiv.piMeasurableEquivTProd` between
   `∀ i, α i` and an iterated product of `α i`, called `List.tprod α l` for some list `l`.
@@ -50,7 +54,6 @@ For a collection of σ-finite measures `μ` and a collection of measurable sets 
 ## Tags
 
 finitary product measure
-
 -/
 
 @[expose] public section
@@ -208,7 +211,7 @@ theorem pi_caratheodory :
 
 /-- `Measure.pi μ` is the finite product of the measures `{μ i | i : ι}`.
   It is defined to be measure corresponding to `MeasureTheory.OuterMeasure.pi`. -/
-protected irreducible_def pi : Measure (∀ i, α i) :=
+@[no_expose] protected def pi : Measure (∀ i, α i) :=
   toMeasure (OuterMeasure.pi fun i => (μ i).toOuterMeasure) (pi_caratheodory μ)
 
 instance _root_.MeasureTheory.MeasureSpace.pi {α : ι → Type*} [∀ i, MeasureSpace (α i)] :
@@ -370,14 +373,14 @@ theorem pi_eval_preimage_null {i : ι} {s : Set (α i)} (hs : μ i s = 0) :
 
 theorem quasiMeasurePreserving_eval (i : ι) :
     QuasiMeasurePreserving (Function.eval i) (Measure.pi μ) (μ i) := by
-  refine ⟨by fun_prop, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
-  rw [map_apply (by fun_prop) hs, pi_eval_preimage_null μ h2s]
+  refine ⟨(measurable_pi_apply i).aemeasurable, AbsolutelyContinuous.mk fun s hs h2s => ?_⟩
+  rw [map_apply (measurable_pi_apply i) hs, pi_eval_preimage_null μ h2s]
 
 lemma pi_map_eval [DecidableEq ι] (i : ι) :
      (Measure.pi μ).map (Function.eval i) = (∏ j ∈ Finset.univ.erase i, μ j Set.univ) • (μ i) := by
   ext s hs
   rw [Measure.map_apply (measurable_pi_apply i) hs, ← Set.univ_pi_update_univ, Measure.pi_pi,
-    Measure.smul_apply, smul_eq_mul, ← Finset.prod_erase_mul _ _ (a := i) (by simp)]
+    smul_apply, smul_eq_mul, ← Finset.prod_erase_mul _ _ (a := i) (by simp)]
   congrm ?_ * ?_
   swap; · simp
   refine Finset.prod_congr rfl fun j hj ↦ ?_
@@ -437,14 +440,17 @@ theorem ae_le_pi {β : ι → Type*} [∀ i, Preorder (β i)] {f f' : ∀ i, α 
     (fun (x : ∀ i, α i) i => f i (x i)) ≤ᵐ[Measure.pi μ] fun x i => f' i (x i) :=
   (eventually_all.2 fun i => tendsto_eval_ae_ae.eventually (h i)).mono fun _ hx => hx
 
-theorem ae_le_set_pi {I : Set ι} {s t : ∀ i, Set (α i)} (h : ∀ i ∈ I, s i ≤ᵐ[μ i] t i) :
+theorem ae_subset_pi {I : Set ι} {s t : ∀ i, Set (α i)} (h : ∀ i ∈ I, s i ≤ᵐ[μ i] t i) :
     Set.pi I s ≤ᵐ[Measure.pi μ] Set.pi I t :=
   ((eventually_all_finite I.toFinite).2 fun i hi => tendsto_eval_ae_ae.eventually (h i hi)).mono
     fun _ hst hx i hi => hst i hi <| hx i hi
 
+@[deprecated (since := "2026-11-05")] alias ae_le_set_pi := ae_subset_pi
+
 theorem ae_eq_set_pi {I : Set ι} {s t : ∀ i, Set (α i)} (h : ∀ i ∈ I, s i =ᵐ[μ i] t i) :
     Set.pi I s =ᵐ[Measure.pi μ] Set.pi I t :=
-  (ae_le_set_pi fun i hi => (h i hi).le).antisymm (ae_le_set_pi fun i hi => (h i hi).symm.le)
+  (ae_subset_pi fun i hi => (h i hi).subset).antisymm
+    (ae_subset_pi fun i hi => (h i hi).symm.subset)
 
 lemma pi_map_piOptionEquivProd {β : Option ι → Type*} [∀ i, MeasurableSpace (β i)]
     (μ : (i : Option ι) → Measure (β i)) [∀ (i : Option ι), SigmaFinite (μ i)] :
@@ -512,7 +518,7 @@ theorem univ_pi_Ico_ae_eq_Icc {f g : ∀ i, α i} :
 
 end Intervals
 
-/-- If one of the measures `μ i` has value zero on singeltons, them `Measure.pi µ`
+/-- If one of the measures `μ i` has value zero on singletons, then `Measure.pi µ`
 has value zero on singletons. The instance below assumes that all `μ i` have value zero on
 singletons. -/
 theorem pi_nullSingletonClass (i : ι) [NullSingletonClass (μ i)] :
@@ -705,7 +711,6 @@ between `Fin 2 → α` and `α × α`) preserve measure or volume. These lemmas 
 measures of corresponding sets (images or preimages) have equal measures and functions `f ∘ e` and
 `f` have equal integrals, see lemmas in the `MeasureTheory.measurePreserving` prefix.
 -/
-
 
 section MeasurePreserving
 

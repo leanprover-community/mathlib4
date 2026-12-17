@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
-public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Spectral theory of self-adjoint operators
 
@@ -20,6 +23,7 @@ This file covers the spectral theory of self-adjoint operators on an inner produ
 
 The first part of the file covers general properties, true without any condition on boundedness or
 compactness of the operator or finite-dimensionality of the underlying space, notably:
+
 * `LinearMap.IsSymmetric.conj_eigenvalue_eq_self`: the eigenvalues are real
 * `LinearMap.IsSymmetric.orthogonalFamily_eigenspaces`: the eigenspaces are orthogonal
 * `LinearMap.IsSymmetric.orthogonalComplement_iSup_eigenspaces`: the restriction of the operator to
@@ -27,6 +31,7 @@ compactness of the operator or finite-dimensionality of the underlying space, no
 
 The second part of the file covers properties of self-adjoint operators in finite dimension.
 Letting `T` be a self-adjoint operator on a finite-dimensional inner product space `T`,
+
 * The definition `LinearMap.IsSymmetric.diagonalization` provides a linear isometry equivalence `E`
   to the direct sum of the eigenspaces of `T`.  The theorem
   `LinearMap.IsSymmetric.diagonalization_apply_self_apply` states that, when `T` is transferred via
@@ -47,10 +52,11 @@ Letting `T` be a self-adjoint operator on a finite-dimensional inner product spa
   of the matrix representation of a selfadjoint linear map is majorized by the eigenvalue sequence
   listed in decreasing order.
 
-These are forms of the *diagonalization theorem* for self-adjoint operators on finite-dimensional
+These are forms of the _diagonalization theorem_ for self-adjoint operators on finite-dimensional
 inner product spaces.
 
 The third part of the file covers properties of compact self-adjoint operators:
+
 * `orthogonalComplement_iSup_eigenspaces_eq_bot`: the eigenspaces of a compact self-adjoint operator
   have trivial orthogonal complement.
 * `finite_dimensional_eigenspace`: the eigenspaces of a compact self-adjoint operator are
@@ -63,7 +69,6 @@ Spectral theory for bounded self-adjoint operators.
 ## Tags
 
 self-adjoint operator, spectral theorem, diagonalization theorem
-
 -/
 
 @[expose] public section
@@ -149,10 +154,12 @@ theorem orthogonalComplement_iSup_eigenspaces_eq_bot' (hT : T.IsSymmetric) :
   show (⨆ μ : { μ // eigenspace T μ ≠ ⊥ }, eigenspace T μ)ᗮ = ⊥ by
     rw [iSup_ne_bot_subtype, hT.orthogonalComplement_iSup_eigenspaces_eq_bot]
 
-/-- The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
+/--
+The eigenspaces of a self-adjoint operator on a finite-dimensional inner product space `E` gives
 an internal direct sum decomposition of `E`.
 
-Note this takes `hT` as a `Fact` to allow it to be an instance. -/
+Note this takes `hT` as a `Fact` to allow it to be an instance.
+-/
 noncomputable instance directSumDecomposition [hT : Fact T.IsSymmetric] :
     DirectSum.Decomposition fun μ : Eigenvalues T => eigenspace T μ :=
   haveI h : ∀ μ : Eigenvalues T, CompleteSpace (eigenspace T μ) := fun μ => by infer_instance
@@ -186,7 +193,7 @@ theorem diagonalization_symm_apply (hT : T.IsSymmetric)
   hT.direct_sum_isInternal.isometryL2OfOrthogonalFamily_symm_apply
     hT.orthogonalFamily_eigenspaces' w
 
-/-- *Diagonalization theorem*, *spectral theorem*; version 1: A self-adjoint operator `T` on a
+/-- _Diagonalization theorem_, _spectral theorem_; version 1: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the decomposition of `E` into the
 direct sum of the eigenspaces of `T`. -/
 theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eigenvalues T) :
@@ -197,7 +204,7 @@ theorem diagonalization_apply_self_apply (hT : T.IsSymmetric) (v : E) (μ : Eige
     simpa only [LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.apply_symm_apply] using
       congr(hT.diagonalization $(this (hT.diagonalization v)) μ)
   intro w
-  have hwT : ∀ μ, T (w μ) = (μ : 𝕜) • w μ := fun μ => mem_eigenspace_iff.1 (w μ).2
+  have hwT : ∀ μ, T (w μ) = (μ : 𝕜) • w μ := fun μ => mem_eigenspace_iff.1 (w μ).property
   simp only [diagonalization_symm_apply, map_sum, hwT, SetLike.val_smul]
 
 end Version1
@@ -206,7 +213,6 @@ section Version2
 
 variable {n : ℕ}
 
-set_option backward.privateInPublic true in
 /-- Unsorted eigenvalues and eigenvectors.  These private definitions should not be used directly.
 Instead use the functions eigenvalues and eigenvectorBasis defined below. -/
 private noncomputable def unsortedEigenvalues (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n)
@@ -272,11 +278,10 @@ private theorem hasEigenvector_eigenvectorBasis_helper (hT : T.IsSymmetric)
     exact hT.conj_eigenvalue_eq_self (hasEigenvalue_of_hasEigenvector key)
   simpa [re_μ] using key
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- The eigenvalues for a self-adjoint operator `T` on a
 finite-dimensional inner product space `E`, sorted in decreasing order -/
-noncomputable irreducible_def eigenvalues (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) :
+@[no_expose]
+noncomputable def eigenvalues (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) :
     Fin n → ℝ :=
   (hT.unsortedEigenvalues hn) ∘ Tuple.sortDesc (hT.unsortedEigenvalues hn)
 
@@ -284,20 +289,19 @@ theorem exists_eigenvalues_eq (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E =
     (hμ : HasEigenvalue T μ) : ∃ i : Fin n, hT.eigenvalues hn i = μ := by
   obtain ⟨i, hi⟩ := hT.exists_unsortedEigenvalues_eq hn hμ
   use (Tuple.sortDesc (hT.unsortedEigenvalues hn)).symm i
-  simp [eigenvalues_def, hi]
+  simp [eigenvalues, hi]
 
 theorem card_filter_eigenvalues_eq (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) (μ : 𝕜) :
     Finset.card {i | hT.eigenvalues hn i = μ} = Module.finrank 𝕜 (eigenspace T μ) := by
-  rw [← hT.card_filter_unsortedEigenvalues_eq hn, eigenvalues_def]
+  rw [← hT.card_filter_unsortedEigenvalues_eq hn, eigenvalues]
   apply Finset.card_equiv (Tuple.sortDesc (hT.unsortedEigenvalues hn))
   simp
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- A choice of orthonormal basis of eigenvectors for self-adjoint operator `T` on a
 finite-dimensional inner product space `E`.  Eigenvectors are sorted in decreasing
 order of their eigenvalues. -/
-noncomputable irreducible_def eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) :
+@[no_expose]
+noncomputable def eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) :
     OrthonormalBasis (Fin n) 𝕜 E :=
   (hT.direct_sum_isInternal.subordinateOrthonormalBasis
     hn hT.orthogonalFamily_eigenspaces').reindex
@@ -305,13 +309,13 @@ noncomputable irreducible_def eigenvectorBasis (hT : T.IsSymmetric) (hn : Module
 
 theorem hasEigenvector_eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n)
     (i : Fin n) : HasEigenvector T (hT.eigenvalues hn i) (hT.eigenvectorBasis hn i) := by
-  rw [eigenvalues_def, eigenvectorBasis_def, OrthonormalBasis.reindex_apply]
+  rw [eigenvalues, eigenvectorBasis, OrthonormalBasis.reindex_apply]
   apply hasEigenvector_eigenvectorBasis_helper
 
 /-- Eigenvalues are sorted in decreasing order. -/
 theorem eigenvalues_antitone (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) :
     Antitone (hT.eigenvalues hn) := by
-  rw [eigenvalues_def]
+  rw [eigenvalues]
   exact Tuple.antitone_sortDesc _
 
 theorem hasEigenvalue_eigenvalues (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) (i : Fin n) :
@@ -323,7 +327,7 @@ theorem apply_eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E 
     T (hT.eigenvectorBasis hn i) = (hT.eigenvalues hn i : 𝕜) • hT.eigenvectorBasis hn i :=
   mem_eigenspace_iff.mp (hT.hasEigenvector_eigenvectorBasis hn i).1
 
-/-- *Diagonalization theorem*, *spectral theorem*; version 2: A self-adjoint operator `T` on a
+/-- _Diagonalization theorem_, _spectral theorem_; version 2: A self-adjoint operator `T` on a
 finite-dimensional inner product space `E` acts diagonally on the identification of `E` with
 Euclidean space induced by an orthonormal basis of eigenvectors of `T`. -/
 theorem eigenvectorBasis_apply_self_apply (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n)
@@ -428,7 +432,7 @@ variable [CompleteSpace E] {T : E →L[𝕜] E}
 
 theorem eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
     (∀ μ, HasEigenvalue (T : End 𝕜 E) μ → μ = 0) ↔ T = 0 := by
-  rw [← nnnorm_eq_zero, ← ENNReal.coe_eq_zero, ← T.spectralRadius_eq_nnnorm hT'.isSelfAdjoint,
+  rw [← eNorm_eq_zero, ← T.spectralRadius_eq_eNorm hT'.isSelfAdjoint,
     spectralRadius_eq_of_unital, ← not_iff_not, ENNReal.iSup_eq_zero]
   push Not
   apply exists_congr

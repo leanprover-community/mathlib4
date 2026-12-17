@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.CompactOpen
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Second countable topology on `C(X, Y)`
 
 In this file we prove that `C(X, Y)` with compact-open topology has second countable topology, if
 
-- both `X` and `Y` have second countable topology;
-- `X` is a locally compact space;
+* both `X` and `Y` have second countable topology;
+* `X` is a locally compact space;
 -/
 
 public section
@@ -86,14 +89,14 @@ theorem secondCountableTopology [SecondCountableTopology Y]
 instance instSecondCountableTopology [SecondCountableTopology X] [LocallyCompactSpace X]
     [SecondCountableTopology Y] : SecondCountableTopology C(X, Y) := by
   apply secondCountableTopology
-  have (U : countableBasis X) : LocallyCompactSpace U.1 :=
-    (isOpen_of_mem_countableBasis U.2).locallyCompactSpace
-  set K := fun U : countableBasis X ↦ CompactExhaustion.choice U.1
+  have (U : countableBasis X) : LocallyCompactSpace U.val :=
+    (isOpen_of_mem_countableBasis U.property).locallyCompactSpace
+  set K := fun U : countableBasis X ↦ CompactExhaustion.choice U.val
   use ⋃ U : countableBasis X, Set.range fun n ↦ K U n
   refine ⟨countable_iUnion fun _ ↦ countable_range _, ?_, ?_⟩
   · simp only [mem_iUnion, mem_range]
     rintro K ⟨U, n, rfl⟩
-    exact ((K U).isCompact _).image continuous_subtype_val
+    exact ((K U).isCompact _).image continuous_subtypeVal
   · intro f V hVo x hxV
     obtain ⟨U, hU, hxU, hUV⟩ : ∃ U ∈ countableBasis X, x ∈ U ∧ U ⊆ f ⁻¹' V := by
       rw [← (isBasis_countableBasis _).mem_nhds_iff]
@@ -102,10 +105,10 @@ instance instSecondCountableTopology [SecondCountableTopology X] [LocallyCompact
     lift U to countableBasis X using hU
     rcases (K U).exists_mem_nhds x with ⟨n, hn⟩
     refine ⟨K U n, mem_iUnion.2 ⟨U, mem_range_self _⟩, ?_, ?_⟩
-    · rw [← map_nhds_subtype_coe_eq_nhds x.2]
-      exacts [image_mem_map hn, (isOpen_of_mem_countableBasis U.2).mem_nhds x.2]
+    · rw [← map_nhds_subtypeVal_eq_nhds x.property]
+      exacts [image_mem_map hn, (isOpen_of_mem_countableBasis U.property).mem_nhds x.property]
     · rw [mapsTo_image_iff]
-      exact fun y _ ↦ hUV y.2
+      exact fun y _ ↦ hUV y.property
 
 instance instSeparableSpace [SecondCountableTopology X] [LocallyCompactSpace X]
     [SecondCountableTopology Y] : SeparableSpace C(X, Y) :=

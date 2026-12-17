@@ -5,12 +5,18 @@ Authors: Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.Algebra.HierarchyDesign
 public import Mathlib.Tactic.Push.Attr
+
+import Mathlib.Tactic.CrossRefAttribute
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Nontrivial types
 
-A type is *nontrivial* if it contains at least two elements. This is useful in particular for rings
+A type is _nontrivial_ if it contains at least two elements. This is useful in particular for rings
 (where it is equivalent to the fact that zero is different from one) and for vector spaces
 (where it is equivalent to the fact that the dimension is positive).
 
@@ -25,6 +31,7 @@ variable {α : Type*} {β : Type*}
 
 /-- Predicate typeclass for expressing that a type is not reduced to a single element. In rings,
 this is equivalent to `0 ≠ 1`. In vector spaces, this is equivalent to positive dimension. -/
+@[pibase topology P000125]
 class Nontrivial (α : Type*) : Prop where
   /-- In a nontrivial type, there exists a pair of distinct terms. -/
   exists_pair_ne : ∃ x y : α, x ≠ y
@@ -79,7 +86,8 @@ theorem Function.nontrivial_of_nontrivial (α β : Type*) [Nontrivial (α → β
 instance : Nontrivial Prop :=
   ⟨⟨True, False, true_ne_false⟩⟩
 
-/-- See Note [lower instance priority]
+/--
+See {library_note}`lower instance priority`.
 
 Note that since this and `instNonemptyOfInhabited` are the most "obvious" way to find a nonempty
 instance if no direct instance can be found, we give this a higher priority than the usual `100`.
@@ -95,7 +103,7 @@ theorem subsingleton_iff : Subsingleton α ↔ ∀ x y : α, x = y :=
 
 @[push]
 theorem not_nontrivial_iff_subsingleton : ¬Nontrivial α ↔ Subsingleton α := by
-  simp only [nontrivial_iff, subsingleton_iff, not_exists, Classical.not_not]
+  simp [nontrivial_iff, subsingleton_iff]
 
 theorem not_nontrivial (α) [Subsingleton α] : ¬Nontrivial α :=
   fun ⟨⟨x, y, h⟩⟩ ↦ h <| Subsingleton.elim x y

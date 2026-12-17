@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Denumerable
 public import Mathlib.Order.Lattice.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation embeddings from the naturals
 
@@ -28,7 +31,6 @@ defines the limit value of an eventually-constant sequence.
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 
@@ -65,9 +67,11 @@ theorem not_acc (f : ((· > ·) : ℕ → ℕ → Prop) ↪r r) (k : ℕ) : ¬Ac
   rw [acc_iff_isEmpty_subtype_mem_range, not_isEmpty_iff]
   exact ⟨⟨f, k, rfl⟩⟩
 
-/-- A strict order relation is well-founded iff it doesn't have any infinite descending chain.
+/--
+A strict order relation is well-founded iff it doesn't have any infinite descending chain.
 
-See `wellFounded_iff_isEmpty_descending_chain` for a version which works on any relation. -/
+See `wellFounded_iff_isEmpty_descending_chain` for a version which works on any relation.
+-/
 theorem wellFounded_iff_isEmpty :
     WellFounded r ↔ IsEmpty (((· > ·) : ℕ → ℕ → Prop) ↪r r) where
   mp := fun ⟨h⟩ ↦ ⟨fun f ↦ f.not_acc 0 (h _)⟩
@@ -144,8 +148,10 @@ theorem exists_subseq_of_forall_mem_union {s t : Set α} (e : ℕ → α) (he : 
       simp only [Set.infinite_coe_iff, ← Set.infinite_union, ← Set.preimage_union,
         Set.eq_univ_of_forall fun n => Set.mem_preimage.2 (he n), Set.infinite_univ]
     cases this
-    exacts [⟨Nat.orderEmbeddingOfSet (e ⁻¹' s), Or.inl fun n => (Nat.Subtype.ofNat (e ⁻¹' s) _).2⟩,
-      ⟨Nat.orderEmbeddingOfSet (e ⁻¹' t), Or.inr fun n => (Nat.Subtype.ofNat (e ⁻¹' t) _).2⟩]
+    exacts [⟨Nat.orderEmbeddingOfSet (e ⁻¹' s), Or.inl fun n =>
+        (Nat.Subtype.ofNat (e ⁻¹' s) _).property⟩,
+      ⟨Nat.orderEmbeddingOfSet (e ⁻¹' t), Or.inr fun n =>
+        (Nat.Subtype.ofNat (e ⁻¹' t) _).property⟩]
 
 end Nat
 
@@ -319,8 +325,9 @@ theorem exists_covBy_seq_of_wellFoundedLT_wellFoundedGT_of_le {α : Type*} [Part
     ∃ a : ℕ → α, a 0 = x ∧ ∃ n, a n = y ∧ ∀ i < n, a i ⋖ a (i + 1) := by
   let S := Set.Icc x y
   let hS : BoundedOrder S :=
-    { top := ⟨y, h, le_rfl⟩, le_top x := x.2.2, bot := ⟨x, le_rfl, h⟩, bot_le x := x.2.1 }
+    { top := ⟨y, h, le_rfl⟩, le_top x := x.property.2, bot := ⟨x, le_rfl, h⟩,
+      bot_le x := x.property.1 }
   obtain ⟨a, h₁, n, h₂, e⟩ := exists_covBy_seq_of_wellFoundedLT_wellFoundedGT S
   simp only [isMin_iff_eq_bot, Subtype.ext_iff, isMax_iff_eq_top] at h₁ h₂
   exact ⟨Subtype.val ∘ a, h₁, n, h₂, fun i hi ↦ ⟨(e i hi).1, fun c hc h ↦ (e i hi).2
-    (c := ⟨c, (a i).2.1.trans hc.le, h.le.trans (a _).2.2⟩) hc h⟩⟩
+    (c := ⟨c, (a i).property.1.trans hc.le, h.le.trans (a _).property.2⟩) hc h⟩⟩

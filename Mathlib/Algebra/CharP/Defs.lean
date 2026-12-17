@@ -12,10 +12,14 @@ import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Data.Int.Order.Basic
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Characteristic of semirings
 
 ## Main definitions
+
 * `CharP R p` expresses that the ring (additive monoid with one) `R` has characteristic `p`
 * `ringChar`: the characteristic of a ring
 * `ExpChar R p` expresses that the ring (additive monoid with one) `R` has
@@ -35,7 +39,7 @@ variable [AddMonoidWithOne R] (p : ℕ)
 
 /-- The generator of the kernel of the unique homomorphism ℕ → R for a semiring R.
 
-*Warning*: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
+_Warning_: for a semiring `R`, `CharP R 0` and `CharZero R` need not coincide.
 * `CharP R 0` asks that only `0 : ℕ` maps to `0 : R` under the map `ℕ → R`;
 * `CharZero R` requires an injection `ℕ ↪ R`.
 
@@ -92,6 +96,36 @@ lemma eq {p q : ℕ} (hp : CharP R p) (hq : CharP R q) : p = q :=
 instance ofCharZero [CharZero R] : CharP R 0 where
   cast_eq_zero_iff x := by rw [zero_dvd_iff, ← Nat.cast_zero, Nat.cast_inj]
 
+lemma «exists» : ∃ p, CharP R p :=
+  letI := Classical.decEq R
+  by_cases
+    (fun H : ∀ p : ℕ, (p : R) = 0 → p = 0 =>
+      ⟨0, ⟨fun x => by rw [zero_dvd_iff]; exact ⟨H x, by rintro rfl; simp⟩⟩⟩)
+    fun H =>
+    ⟨Nat.find (not_forall.1 H),
+      ⟨fun x =>
+        ⟨fun H1 =>
+          Nat.dvd_of_mod_eq_zero
+            (by_contradiction fun H2 =>
+              Nat.find_min (not_forall.1 H)
+                (Nat.mod_lt x <|
+                  Nat.pos_of_ne_zero <| not_of_not_imp <| Nat.find_spec (not_forall.1 H))
+                (not_imp_of_and_not
+                  ⟨by
+                    rwa [← Nat.mod_add_div x (Nat.find (not_forall.1 H)), Nat.cast_add,
+                      Nat.cast_mul_eq_nsmul',
+                      of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
+                      nsmul_zero, add_zero] at H1,
+                    H2⟩)),
+          fun H1 => by
+          rw [← Nat.mul_div_cancel' H1, Nat.cast_mul_eq_nsmul',
+            of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
+            nsmul_zero]⟩⟩⟩
+
+lemma existsUnique : ∃! p, CharP R p :=
+  let ⟨c, H⟩ := CharP.exists R
+  ⟨c, H, fun _y H2 => CharP.eq R H2 H⟩
+
 end AddMonoidWithOne
 
 section AddGroupWithOne
@@ -114,40 +148,6 @@ lemma charP_zero_iff_charZero : CharP R 0 ↔ CharZero R :=
 
 end AddGroupWithOne
 
-section NonAssocSemiring
-variable [NonAssocSemiring R]
-
-lemma «exists» : ∃ p, CharP R p :=
-  letI := Classical.decEq R
-  by_cases
-    (fun H : ∀ p : ℕ, (p : R) = 0 → p = 0 =>
-      ⟨0, ⟨fun x => by rw [zero_dvd_iff]; exact ⟨H x, by rintro rfl; simp⟩⟩⟩)
-    fun H =>
-    ⟨Nat.find (not_forall.1 H),
-      ⟨fun x =>
-        ⟨fun H1 =>
-          Nat.dvd_of_mod_eq_zero
-            (by_contradiction fun H2 =>
-              Nat.find_min (not_forall.1 H)
-                (Nat.mod_lt x <|
-                  Nat.pos_of_ne_zero <| not_of_not_imp <| Nat.find_spec (not_forall.1 H))
-                (not_imp_of_and_not
-                  ⟨by
-                    rwa [← Nat.mod_add_div x (Nat.find (not_forall.1 H)), Nat.cast_add,
-                      Nat.cast_mul,
-                      of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
-                      zero_mul, add_zero] at H1,
-                    H2⟩)),
-          fun H1 => by
-          rw [← Nat.mul_div_cancel' H1, Nat.cast_mul,
-            of_not_not (not_not_of_not_imp <| Nat.find_spec (not_forall.1 H)),
-            zero_mul]⟩⟩⟩
-
-lemma existsUnique : ∃! p, CharP R p :=
-  let ⟨c, H⟩ := CharP.exists R
-  ⟨c, H, fun _y H2 => CharP.eq R H2 H⟩
-
-end NonAssocSemiring
 end CharP
 
 /-- Noncomputable function that outputs the unique characteristic of a semiring. -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.GammaCompN
 public import Mathlib.AlgebraicTopology.DoldKan.NReflectsIso
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The unit isomorphism of the Dold-Kan equivalence
 
 In order to construct the unit isomorphism of the Dold-Kan equivalence,
@@ -20,11 +23,9 @@ that it becomes an isomorphism after the application of the functor
 which reflects isomorphisms.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -215,7 +216,6 @@ theorem identity_N₂_objectwise (P : Karoubi (SimplicialObject C)) :
   simp only [Karoubi.comp_f, HomologicalComplex.comp_f, Karoubi.id_f, N₂_obj_p_f, assoc,
     eq₁, eq₂, PInfty_f_naturality_assoc, app_idem, PInfty_f_idem_assoc]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem identity_N₂ :
     (𝟙 (N₂ : Karoubi (SimplicialObject C) ⥤ _) ◫ N₂Γ₂.inv) ≫
     (Functor.associator _ _ _).inv ≫ Γ₂N₂.natTrans ◫ 𝟙 (@N₂ C _ _) = 𝟙 N₂ := by

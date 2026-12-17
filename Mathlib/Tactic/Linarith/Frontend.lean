@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith.Verification
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `linarith`: solving linear arithmetic goals
 
@@ -24,7 +27,7 @@ where `R ∈ {<, ≤, =, ≥, >}`.
 Our goal is to determine if the inequalities in `S` are jointly satisfiable, that is, if there is
 an assignment of values to `x₁, ..., xₙ` such that every inequality in `S` is true.
 
-Specifically, we aim to show that they are *not* satisfiable. This amounts to proving a
+Specifically, we aim to show that they are _not_ satisfiable. This amounts to proving a
 contradiction. If our goal is also a linear inequality, we negate it and move it to a hypothesis
 before trying to prove `False`.
 
@@ -63,7 +66,7 @@ calls, and should be used sparingly. The default preprocessor set does not inclu
 
 There are two oracles that can be used in `linarith` so far.
 
-1. **Fourier-Motzkin elimination.**
+1. *Fourier-Motzkin elimination.*
   This technique transforms a set of inequalities in `n` variables to an equisatisfiable set in
   `n - 1` variables. Once all variables have been eliminated, we conclude that the original set was
   unsatisfiable iff the comparison `0 < 0` is in the resulting set.
@@ -75,7 +78,7 @@ There are two oracles that can be used in `linarith` so far.
   has [bugs](https://github.com/leanprover-community/mathlib4/issues/2717) and cannot handle
   large problems. You can use it with `linarith (oracle := .fourierMotzkin)`.
 
-2. **Simplex Algorithm (default).**
+2. *Simplex Algorithm (default).*
   This oracle reduces the search for an unsatisfiability certificate to some Linear Programming
   problem. The problem is then solved by a standard Simplex Algorithm. We use
   [Bland's pivot rule](https://en.wikipedia.org/wiki/Bland%27s_rule) to guarantee that the algorithm
@@ -83,7 +86,7 @@ There are two oracles that can be used in `linarith` so far.
   The default version of the algorithm operates with sparse matrices as it is usually faster. You
   can invoke the dense version by `linarith (oracle := .simplexAlgorithmDense)`.
 
-## Implementation details
+## Implementation notes
 
 `linarith` homogenizes numerical constants: the expression `1` is treated as a variable `t₀`.
 
@@ -105,7 +108,7 @@ An alternate oracle can be specified in the `LinarithConfig` object.
 A variant, `nlinarith`, adds an extra preprocessing step to handle some basic nonlinear goals.
 There is a hook in the `LinarithConfig` configuration object to add custom preprocessing routines.
 
-The certificate checking step is *not* by reflection. `linarith` converts the certificate into a
+The certificate checking step is _not_ by reflection. `linarith` converts the certificate into a
 proof term of type `False`.
 
 Some of the behavior of `linarith` can be inspected with the option
@@ -139,14 +142,12 @@ public meta section
 open Lean Elab Parser Tactic Meta
 open Batteries
 
-
 namespace Mathlib.Tactic.Linarith
 
 /-! ### Config objects
 
 The config object is defined in the frontend, instead of in `Datatypes.lean`, since the oracles must
 be in context to choose a default.
-
 -/
 
 section
@@ -424,7 +425,7 @@ this tactic is not complete for these theories and will not prove every true goa
 goals over arbitrary types that instantiate `CommRing`, `LinearOrder` and `IsStrictOrderedRing`.
 
 An example:
-```lean
+```code lean
 example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
         (h3 : 12*y - 4* z < 0) : False := by
   linarith
@@ -440,7 +441,7 @@ Disequality hypotheses require case splitting and are not normally considered
 `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 `linarith!` will use a stronger reducibility setting to try to identify atoms. For example,
-```lean
+```code lean
 example (x : ℚ) : id x ≥ x := by
   linarith
 ```
@@ -449,6 +450,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.
@@ -532,6 +534,24 @@ elab_rules : tactic
     let cfg := (← elabLinarithConfig cfg).updateReducibility bang.isSome
     commitIfNoEx do liftMetaFinishingTactic <| Linarith.linarith o.isSome args.toList cfg
 
+/--
+Filter out `minimize` options from the config syntax.
+Items that cannot be interpreted as configuration items are conservatively kept.
+-/
+private def filterMinimizeFromLinarithConfig {m : Type → Type} [Monad m] [MonadRef m]
+    (cfg : TSyntax ``Lean.Parser.Tactic.optConfig) :
+    m (TSyntax ``Lean.Parser.Tactic.optConfig) := do
+  -- `foldConfigM` unwraps the `configItem` node, so we re-wrap the kept items.
+  let wrap (stx : Syntax) : TSyntax ``Lean.Parser.Tactic.configItem :=
+    ⟨mkNode ``Lean.Parser.Tactic.configItem #[stx]⟩
+  return mkOptConfig <| ←
+    ConfigEval.foldConfigM (init := #[]) cfg.raw
+      -- Keep any item that is not `minimize`.
+      (fun items item =>
+        pure <| if item.origOptionName != `minimize then items.push (wrap item.ref) else items)
+      -- Keep any item we cannot interpret.
+      (fun items stx => pure <| items.push (wrap stx))
+
 private meta partial def minimize (cfg : Linarith.LinarithConfig) (st : Tactic.SavedState)
     (g : MVarId) (hs : List Expr) (i : Nat) : TacticM (List Expr) := do
   if _h : i < hs.length then
@@ -549,27 +569,31 @@ elab_rules : tactic
       withMainContext do
         let args ←
           ((args.map (TSepArray.getElems)).getD {}).mapM (elabTermWithoutNewMVars `linarith)
-        let cfg := (← elabLinarithConfig cfg).updateReducibility bang.isSome
+        let config := (← elabLinarithConfig cfg).updateReducibility bang.isSome
         let g ← getMainGoal
         let st ← saveState
         try
-          let used₀ ← Linarith.linarithUsedHyps o.isSome args.toList cfg g
+          let used₀ ← Linarith.linarithUsedHyps o.isSome args.toList config g
           -- Check that all used hypotheses are fvars (not arbitrary terms)
           if used₀.any (fun e => e.fvarId?.isNone) then
             throwError "linarith? currently only supports named hypothesis, not terms"
           let used ←
-            if cfg.minimize then
-              minimize cfg st g used₀ 0
+            if config.minimize then
+              minimize config st g used₀ 0
             else
               pure used₀
           st.restore
-          discard <| Linarith.linarith true used cfg g
+          discard <| Linarith.linarith true used config g
           replaceMainGoal []
+          let filteredCfg ← filterMinimizeFromLinarithConfig cfg
           -- TODO: we should check for, and deal with, shadowed names here.
           let idsList ← used.mapM fun e => do
             pure (Lean.mkIdent (← e.fvarId!.getUserName))
-          let sugg ← `(tactic| linarith only [$(idsList.toArray),*])
-          Lean.Meta.Tactic.TryThis.addSuggestion tk sugg
+          let sugg ← if bang.isSome then
+            `(tactic| linarith! $filteredCfg:optConfig only [$(idsList.toArray),*])
+          else
+            `(tactic| linarith $filteredCfg:optConfig only [$(idsList.toArray),*])
+          Lean.Meta.Tactic.TryThis.addSuggestion tk sugg (origSpan? := ← getRef)
         catch e =>
           discard st.restore
           throw e

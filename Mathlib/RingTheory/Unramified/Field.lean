@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.Unramified.Finite
 public import Mathlib.RingTheory.Unramified.Locus
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Unramified algebras over fields
 
@@ -17,17 +20,16 @@ public import Mathlib.RingTheory.Unramified.Locus
 
 Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
-- `Algebra.FormallyUnramified.bijective_of_isAlgClosed_of_isLocalRing`:
+* `Algebra.FormallyUnramified.bijective_of_isAlgClosed_of_isLocalRing`:
     If `A` is `K`-unramified and `K` is alg-closed, then `K = A`.
-- `Algebra.FormallyUnramified.isReduced_of_field`:
+* `Algebra.FormallyUnramified.isReduced_of_field`:
     If `A` is `K`-unramified then `A` is reduced.
-- `Algebra.FormallyUnramified.iff_isSeparable`:
+* `Algebra.FormallyUnramified.iff_isSeparable`:
     `L` is unramified over `K` iff `L` is separable over `K`.
 
 ## References
 
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
-
+- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -64,9 +66,8 @@ theorem bijective_of_isAlgClosed_of_isLocalRing
   have := finite_of_free (R := K) (S := A)
   have : IsArtinianRing A := isArtinian_of_tower K inferInstance
   have hA : IsNilpotent (IsLocalRing.maximalIdeal A) := by
-    rw [← IsLocalRing.jacobson_eq_maximalIdeal ⊥]
-    · exact IsArtinianRing.isNilpotent_jacobson_bot
-    · exact bot_ne_top
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson A
   let e : K ≃ₐ[K] A ⧸ IsLocalRing.maximalIdeal A := {
     __ := Algebra.ofId K (A ⧸ IsLocalRing.maximalIdeal A)
     __ := Equiv.ofBijective _ IsAlgClosed.algebraMap_bijective_of_isIntegral }

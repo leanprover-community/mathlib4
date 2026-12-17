@@ -10,6 +10,9 @@ public import Mathlib.Order.Defs.Unbundled
 
 import Batteries.Logic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lexicographic order on a sigma type
 
@@ -23,6 +26,7 @@ related by the summand's relation.
 ## See also
 
 Related files are:
+
 * `Combinatorics.CoLex`: Colexicographic order on finite sets.
 * `Data.List.Lex`: Lexicographic order on lists.
 * `Order.Sigma`: Lexicographic order on `Σ i, α i` per se.
@@ -32,7 +36,6 @@ Related files are:
 -/
 
 public section
-
 
 namespace Sigma
 
@@ -76,10 +79,11 @@ theorem Lex.mono_right (hs : ∀ i a b, s₁ i a b → s₂ i a b) {a b : Σ i, 
   h.mono (fun _ _ => id) hs
 
 theorem lex_swap : Lex (Function.swap r) s a b ↔ Lex r (fun i => Function.swap (s i)) b a := by
-  constructor <;>
-    · rintro (⟨a, b, h⟩ | ⟨a, b, h⟩)
-      · exact Lex.left _ _ h
-      · exact Lex.right _ _ h
+  constructor
+  all_goals
+    rintro (⟨a, b, h⟩ | ⟨a, b, h⟩)
+    · exact Lex.left _ _ h
+    · exact Lex.right _ _ h
 
 instance [∀ i, Std.Refl (s i)] : Std.Refl (Lex r s) :=
   ⟨fun ⟨_, _⟩ => Lex.right _ _ <| refl _⟩
@@ -138,7 +142,6 @@ instance [Std.Trichotomous r] [∀ i, Std.Trichotomous (s i)] : Std.Trichotomous
 end Sigma
 
 /-! ### `PSigma` -/
-
 
 namespace PSigma
 

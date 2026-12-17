@@ -9,6 +9,9 @@ public meta import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.PureCoherence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Coherence tactic for bicategories
 
@@ -16,7 +19,6 @@ We provide a `bicategory_coherence` tactic,
 which proves that any two morphisms (with the same source and target)
 in a bicategory which are built out of associators and unitors
 are equal.
-
 -/
 
 public meta section
@@ -269,7 +271,7 @@ open Elab.Tactic
 
 /-- Close the goal of the form `η.hom = θ.hom`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+```code lean
 example {B : Type} [Bicategory B] {a : B} :
   (λ_ (𝟙 a)).hom = (ρ_ (𝟙 a)).hom := by
   bicategory_coherence

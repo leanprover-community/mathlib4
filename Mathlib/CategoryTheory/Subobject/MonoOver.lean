@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.WithTerminal.Cone
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monomorphisms over a fixed object
 
@@ -24,6 +27,7 @@ so we can think of it as a preorder. However as it is not skeletal, it is not ye
 `Subobject X` will be defined as the skeletalization of `MonoOver X`.
 
 We provide
+
 * `def pullback [HasPullbacks C] (f : X ⟶ Y) : MonoOver Y ⥤ MonoOver X`
 * `def map (f : X ⟶ Y) [Mono f] : MonoOver X ⥤ MonoOver Y`
 * `def «exists» [HasImages C] (f : X ⟶ Y) : MonoOver X ⥤ MonoOver Y`
@@ -34,11 +38,9 @@ and prove their basic properties and relationships.
 
 This development originally appeared in Bhavik Mehta's "Topos theory for Lean" repository,
 and was ported to mathlib by Kim Morrison.
-
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -55,7 +57,8 @@ variable {D : Type u₂} [Category.{v₂} D]
 abbrev Over.isMono (X : C) : ObjectProperty (Over X) :=
   fun f : Over X => Mono f.hom
 
-/-- The category of monomorphisms into `X` as a full subcategory of the over category.
+/--
+The category of monomorphisms into `X` as a full subcategory of the over category.
 This isn't skeletal, so it's not a partial order.
 
 Later we define `Subobject X` as the quotient of this by isomorphisms.
@@ -64,7 +67,7 @@ abbrev MonoOver (X : C) := (Over.isMono X).FullSubcategory
 
 namespace MonoOver
 
-instance mono_obj_hom (S : MonoOver X) : Mono S.obj.hom := S.2
+instance mono_obj_hom (S : MonoOver X) : Mono S.obj.hom := S.property
 
 /-- Construct a `MonoOver X`. -/
 @[simps]
@@ -78,7 +81,6 @@ abbrev forget (X : C) : MonoOver X ⥤ Over X :=
 
 instance : CoeOut (MonoOver X) C where coe Y := Y.obj.left
 
-@[simp]
 theorem forget_obj_left {f} : ((forget X).obj f).left = (f : C) :=
   rfl
 
@@ -162,7 +164,7 @@ def liftComp {X Z : C} {Y : D} (F : Over X ⥤ Over Y) (G : Over Y ⥤ Over Z) (
   Functor.fullyFaithfulCancelRight (MonoOver.forget _) (Iso.refl _)
 
 /-- `MonoOver.lift` preserves the identity functor. -/
-def liftId : (lift (𝟭 (Over X)) fun f => f.2) ≅ 𝟭 _ :=
+def liftId : (lift (𝟭 (Over X)) fun f => f.property) ≅ 𝟭 _ :=
   Functor.fullyFaithfulCancelRight (MonoOver.forget _) (Iso.refl _)
 
 @[simp]
@@ -231,7 +233,6 @@ def strongEpiMonoFactorisationSigmaDesc (F : J ⥤ MonoOver Y) :
     StrongEpiMonoFactorisation (Sigma.desc fun i ↦ (F.obj i).arrow) :=
   Classical.choice <| HasStrongEpiMonoFactorisations.has_fac (Sigma.desc fun i ↦ (F.obj i).arrow)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If a category `C` has strong epi-mono factorization, for any `Y : C` and functor
 `F : J ⥤ MonoOver Y`, there is a cocone under F. -/
 def coconeOfHasStrongEpiMonoFactorisation (F : J ⥤ MonoOver Y) :
@@ -240,7 +241,6 @@ def coconeOfHasStrongEpiMonoFactorisation (F : J ⥤ MonoOver Y) :
   ι.app j := homMk (Sigma.ι (fun i ↦ (F.obj i : C)) j ≫
     (strongEpiMonoFactorisationSigmaDesc F).e)
 
-set_option backward.defeqAttrib.useBackward true in
 lemma commSqOfHasStrongEpiMonoFactorisation (F : J ⥤ MonoOver Y) (c : Cocone F) :
     CommSq (Sigma.desc fun i ↦ (c.ι.app i).hom.left) (strongEpiMonoFactorisationSigmaDesc F).e
       c.pt.arrow (strongEpiMonoFactorisationSigmaDesc F).m where

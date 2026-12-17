@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.IsConnected
 public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.GroupTheory.SemidirectProduct
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Actions as functors and as categories
 
@@ -18,11 +21,10 @@ types, mapping the single object of M to X and an element `m : M` to the map `X 
 multiplication by `m`.
   This functor induces a category structure on X -- a special case of the category of elements.
 A morphism `x ⟶ y` in this category is simply a scalar `m : M` such that `m • x = y`. In the case
-where M is a group, this category is a groupoid -- the *action groupoid*.
+where M is a group, this category is a groupoid -- the _action groupoid_.
 -/
 
 @[expose] public section
-
 
 open MulAction SemidirectProduct
 
@@ -172,7 +174,6 @@ protected def cases {P : ∀ ⦃a b : ActionCategory G X⦄, (a ⟶ b) → Sort*
 
 variable {H : Type*} [Group H]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given `G` acting on `X`, a functor from the corresponding action groupoid to a group `H`
 can be curried to a group homomorphism `G →* (X → H) ⋊ G`. -/
 @[simps]

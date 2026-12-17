@@ -10,8 +10,10 @@ public import Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
 
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
-
 import Mathlib.Tactic.LinearCombination
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Erdős-Stone-Simonovits theorem
@@ -36,11 +38,13 @@ namespace ErdosStone
 
 variable {ε : ℝ} {r t t' : ℕ} (K : G.CompleteEquipartiteSubgraph r t')
 
-/-- `ErdosStone.filter` is the set of vertices in the complement of a complete equipartite
+/--
+`ErdosStone.filter` is the set of vertices in the complement of a complete equipartite
 subgraph, in `r` parts each of size `t'`, adjacent to at least `t` vertices in each part of the
 complete equipartite subgraph.
 
-This is an auxiliary definition for the Erdős-Stone theorem. -/
+This is an auxiliary definition for the Erdős-Stone theorem.
+-/
 def filter (t : ℕ) : Finset (Fin n) :=
   { v ∈ K.vertsᶜ | ∀ p ∈ K.parts, ∃ s ∈ p.powersetCard t, ∀ w ∈ s, G.Adj v w }
 
@@ -52,11 +56,13 @@ theorem between_verts_isBipartiteWith :
   rw [coe_compl K.verts]
   exact between_isBipartiteWith (disjoint_compl_right)
 
-/-- For `v ∈ K.vertsᶜ \ ErdosStone.filter`, since `v` is adjacent to fewer than `t`
+/--
+For `v ∈ K.vertsᶜ \ ErdosStone.filter`, since `v` is adjacent to fewer than `t`
 vertices in at least one part of the complete equipartite subgraph, it follows that `v` is
 adjacent to fewer than `#K.verts - (t' - t)` vertices in `K.verts`.
 
-This is an auxiliary lemma for the Erdős-Stone theorem. -/
+This is an auxiliary lemma for the Erdős-Stone theorem.
+-/
 lemma degree_between_verts_lt_of_mem_sdiff
     {v : Fin n} (hv : v ∈ K.vertsᶜ \ filter K t) (ht'_pos : 0 < t') :
     (G.between K.verts K.vertsᶜ).degree v < #K.verts - t' + t := by
@@ -87,8 +93,8 @@ lemma le_card_edgeFinset_between_verts :
     (#K.verts * (G.minDegree - #K.verts) : ℝ) ≤ #(G.between K.verts K.vertsᶜ).edgeFinset := by
   rw [← isBipartiteWith_sum_degrees_eq_card_edges (between_verts_isBipartiteWith K),
     ← nsmul_eq_mul, ← sum_const, Nat.cast_sum]
-  exact sum_le_sum (fun v hv ↦ sub_le_iff_le_add.mpr <|
-    mod_cast (G.minDegree_le_degree v).trans (degree_le_between_add hv))
+  gcongr with v hv
+  exact sub_le_iff_le_add.mpr <| mod_cast (G.minDegree_le_degree v).trans (degree_le_between_add hv)
 
 lemma card_edgeFinset_between_verts_le (hr_pos : 0 < r) (ht'_pos : 0 < t') :
     (#(G.between K.verts K.vertsᶜ).edgeFinset : ℝ) ≤
@@ -97,14 +103,14 @@ lemma card_edgeFinset_between_verts_le (hr_pos : 0 < r) (ht'_pos : 0 < t') :
     _ = ∑ v ∈ K.vertsᶜ \ filter K t, ((G.between K.verts K.vertsᶜ).degree v : ℝ)
       + ∑ v ∈ filter K t, ((G.between K.verts K.vertsᶜ).degree v : ℝ) := by
         rw [ErdosStone.filter, sum_sdiff (filter_subset _ K.vertsᶜ), eq_comm]
-        exact_mod_cast isBipartiteWith_sum_degrees_eq_card_edges'
+        exact mod_cast isBipartiteWith_sum_degrees_eq_card_edges'
           (between_verts_isBipartiteWith K)
     _ ≤ ∑ _ ∈ K.vertsᶜ \ filter K t, (#K.verts - t' + t : ℝ)
       + ∑ _ ∈ filter K t, (#K.verts : ℝ) := by
-        apply add_le_add <;> refine sum_le_sum (fun v hv ↦ ?_)
+        gcongr with v hv v hv
         · rw [← Nat.cast_sub ((Nat.le_mul_of_pos_left t' hr_pos).trans_eq K.card_verts.symm)]
-          exact_mod_cast (degree_between_verts_lt_of_mem_sdiff K hv ht'_pos).le
-        · exact_mod_cast isBipartiteWith_degree_le'
+          exact mod_cast (degree_between_verts_lt_of_mem_sdiff K hv ht'_pos).le
+        · exact mod_cast isBipartiteWith_degree_le'
             (between_verts_isBipartiteWith K) (filter_subset_compl_verts K hv)
     _ = (n - #K.verts) * (#K.verts - (t' - t))
       + #(filter K t) * (t' - t) := by
@@ -114,9 +120,11 @@ lemma card_edgeFinset_between_verts_le (hr_pos : 0 < r) (ht'_pos : 0 < t') :
           sub_add (#K.verts : ℝ) _ _, mul_sub (#(filter K t) : ℝ) _ _,
           ← sub_add, sub_add_eq_add_sub, sub_add_cancel]
 
-/-- `#ErdosStone.filter` is arbitrarily large with respect to `n`.
+/--
+`#ErdosStone.filter` is arbitrarily large with respect to `n`.
 
-This is an auxiliary lemma for the Erdős-Stone theorem. -/
+This is an auxiliary lemma for the Erdős-Stone theorem.
+-/
 lemma mul_le_card_filter_mul (hr_pos : 0 < r) (ht'_pos : 0 < t')
     (hδ : G.minDegree ≥ (1 - 1 / r + ε) * n)
     {N : ℕ} (hN : (N + r * t') * (t' - t) ≤ n * (r * t' * ε - t)) :
@@ -133,10 +141,12 @@ lemma mul_le_card_filter_mul (hr_pos : 0 < r) (ht'_pos : 0 < t')
         sub_left_le_of_le_add <| (le_card_edgeFinset_between_verts K).trans
           (card_edgeFinset_between_verts_le K hr_pos ht'_pos)
 
-/-- For `w ∈ ErdosStone.filter`, there exists a `r` subets of vertices of size `t < t'`
+/--
+For `w ∈ ErdosStone.filter`, there exists a `r` subsets of vertices of size `t < t'`
 adjacent to `w`.
 
-This is an auxiliary definition for the Erdős-Stone theorem. -/
+This is an auxiliary definition for the Erdős-Stone theorem.
+-/
 noncomputable def filter.pi :
     filter K t → K.parts.pi (·.powersetCard t) :=
   fun ⟨_, h⟩ ↦
@@ -148,10 +158,12 @@ theorem filter.pi.mem_val {p} (hp : p ∈ K.parts) (w : filter K t) :
   let s := Multiset.of_mem_filter w.prop p hp
   s.choose_spec.right
 
-/-- If `#ErdosStone.filter` is sufficiently large, then there exist a `y` such that there
+/--
+If `#ErdosStone.filter` is sufficiently large, then there exist a `y` such that there
 are least `t` vertices in the fiber `ErdosStone.filter.pi A · = y`.
 
-This is an auxiliary theorem for the Erdős-Stone theorem. -/
+This is an auxiliary theorem for the Erdős-Stone theorem.
+-/
 theorem filter.pi.exists_le_card_fiber (hr_pos : 0 < r) (ht'_pos : 0 < t')
     (ht_lt_t' : t < t') (hδ : G.minDegree ≥ (1 - 1 / r + ε) * n)
     (hN : (t'.choose t ^ r * t + r * t') * (t' - t) ≤ n * (r * t' * ε - t)) :
@@ -256,7 +268,7 @@ public theorem eventually_completeEquipartiteGraph_isContained_of_minDegree
       rw [← div_le_iff₀ (sub_pos_of_lt ht_lt_rt'ε)]
       trans (N : ℝ)
       · exact (Nat.le_ceil _).trans (Nat.cast_le.mpr <| le_max_right _ _)
-      · exact_mod_cast hn
+      · exact mod_cast hn
     rw [Finset.mem_pi] at hy
     have ⟨s, hs_subset, hcards⟩ := exists_subset_card_eq ht_le_card_filter
     -- identify the `t` vertices in each `K.parts` as a `CompleteEquipartiteSubgraph r t` in `K`

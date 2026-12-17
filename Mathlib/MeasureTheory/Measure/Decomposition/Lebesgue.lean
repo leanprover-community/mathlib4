@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Function.AEEqOfLIntegral
 public import Mathlib.MeasureTheory.Measure.Decomposition.Hahn
 public import Mathlib.MeasureTheory.Measure.Sub
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lebesgue decomposition
 
@@ -70,14 +73,14 @@ open scoped Classical in
 /-- If a pair of measures `HaveLebesgueDecomposition`, then `singularPart` chooses the
 measure from `HaveLebesgueDecomposition`, otherwise it returns the zero measure. For sigma-finite
 measures, `μ = μ.singularPart ν + ν.withDensity (μ.rnDeriv ν)`. -/
-noncomputable irreducible_def singularPart (μ ν : Measure α) : Measure α :=
+@[no_expose] noncomputable def singularPart (μ ν : Measure α) : Measure α :=
   if h : HaveLebesgueDecomposition μ ν then (Classical.choose h.lebesgue_decomposition).1 else 0
 
 open scoped Classical in
 /-- If a pair of measures `HaveLebesgueDecomposition`, then `rnDeriv` chooses the
 measurable function from `HaveLebesgueDecomposition`, otherwise it returns the zero function.
 For sigma-finite measures, `μ = μ.singularPart ν + ν.withDensity (μ.rnDeriv ν)`. -/
-noncomputable irreducible_def rnDeriv (μ ν : Measure α) : α → ℝ≥0∞ :=
+@[no_expose] noncomputable def rnDeriv (μ ν : Measure α) : α → ℝ≥0∞ :=
   if h : HaveLebesgueDecomposition μ ν then (Classical.choose h.lebesgue_decomposition).2 else 0
 
 section ByDefinition
@@ -231,7 +234,7 @@ lemma absolutelyContinuous_withDensity_rnDeriv [HaveLebesgueDecomposition ν μ]
   simp only [nonpos_iff_eq_zero, add_eq_zero]
   constructor
   · refine hμν ?_
-    simp only [coe_add, Pi.add_apply, add_eq_zero]
+    simp only [add_apply, add_eq_zero]
     constructor
     · exact measure_mono_null Set.inter_subset_right ht1
     · exact measure_mono_null Set.inter_subset_left hνs
@@ -369,7 +372,7 @@ theorem lintegral_rnDeriv_lt_top_of_measure_ne_top (ν : Measure α) {s : Set α
     rw [← withDensity_apply _ (measurableSet_toMeasurable _ _)]
     calc
       _ ≤ (singularPart μ ν) (toMeasurable μ s) + _ := le_add_self
-      _ = μ s := by rw [← Measure.add_apply, ← haveLebesgueDecomposition_add, measure_toMeasurable]
+      _ = μ s := by rw [← add_apply, ← haveLebesgueDecomposition_add, measure_toMeasurable]
       _ < ⊤ := hs.lt_top
   · simp only [Measure.rnDeriv, dite_eq_right hl, Pi.zero_apply, lintegral_zero,
       ENNReal.zero_lt_top]
@@ -395,12 +398,14 @@ lemma rnDeriv_ne_top (μ ν : Measure α) [SigmaFinite μ] : ∀ᵐ x ∂ν, μ.
 
 end RNDerivFinite
 
-/-- Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
+/--
+Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
 measurable function such that `μ = s + fν`, then `s = μ.singularPart μ`.
 
 This theorem provides the uniqueness of the `singularPart` in the Lebesgue decomposition theorem,
 while `MeasureTheory.Measure.eq_rnDeriv` provides the uniqueness of the
-`rnDeriv`. -/
+`rnDeriv`.
+-/
 theorem eq_singularPart {s : Measure α} {f : α → ℝ≥0∞} (hf : Measurable f) (hs : s ⟂ₘ ν)
     (hadd : μ = s + ν.withDensity f) : s = μ.singularPart ν := by
   have : HaveLebesgueDecomposition μ ν := ⟨⟨⟨s, f⟩, hf, hs, hadd⟩⟩
@@ -512,13 +517,15 @@ lemma measure_sub_rnDeriv (μ ν : Measure α) [HaveLebesgueDecomposition μ ν]
   nth_rw 1 [← singularPart_add_rnDeriv μ ν]
   exact Measure.add_sub_cancel
 
-/-- Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
+/--
+Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
 measurable function such that `μ = s + fν`, then `f = μ.rnDeriv ν`.
 
 This theorem provides the uniqueness of the `rnDeriv` in the Lebesgue decomposition
 theorem, while `MeasureTheory.Measure.eq_singularPart` provides the uniqueness of the
 `singularPart`. Here, the uniqueness is given in terms of the measures, while the uniqueness in
-terms of the functions is given in `eq_rnDeriv`. -/
+terms of the functions is given in `eq_rnDeriv`.
+-/
 theorem eq_withDensity_rnDeriv {s : Measure α} {f : α → ℝ≥0∞} (hf : Measurable f) (hs : s ⟂ₘ ν)
     (hadd : μ = s + ν.withDensity f) : ν.withDensity f = ν.withDensity (μ.rnDeriv ν) := by
   have : HaveLebesgueDecomposition μ ν := ⟨⟨⟨s, f⟩, hf, hs, hadd⟩⟩
@@ -569,13 +576,15 @@ theorem eq_rnDeriv₀ [SigmaFinite ν] {s : Measure α} {f : α → ℝ≥0∞}
   (withDensity_eq_iff_of_sigmaFinite hf (measurable_rnDeriv _ _).aemeasurable).mp
     (eq_withDensity_rnDeriv₀ hf hs hadd)
 
-/-- Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
+/--
+Given measures `μ` and `ν`, if `s` is a measure mutually singular to `ν` and `f` is a
 measurable function such that `μ = s + fν`, then `f = μ.rnDeriv ν`.
 
 This theorem provides the uniqueness of the `rnDeriv` in the Lebesgue decomposition
 theorem, while `MeasureTheory.Measure.eq_singularPart` provides the uniqueness of the
 `singularPart`. Here, the uniqueness is given in terms of the functions, while the uniqueness in
-terms of the functions is given in `eq_withDensity_rnDeriv`. -/
+terms of the functions is given in `eq_withDensity_rnDeriv`.
+-/
 theorem eq_rnDeriv [SigmaFinite ν] {s : Measure α} {f : α → ℝ≥0∞} (hf : Measurable f) (hs : s ⟂ₘ ν)
     (hadd : μ = s + ν.withDensity f) : f =ᵐ[ν] μ.rnDeriv ν :=
   eq_rnDeriv₀ hf.aemeasurable hs hadd
@@ -682,8 +691,7 @@ theorem rnDeriv_smul_same (ν μ : Measure α) [IsFiniteMeasure ν]
 /-- Radon-Nikodym derivative of a sum of two measures.
 See also `rnDeriv_add'`, which requires sigma-finite `ν₁`, `ν₂` and `μ`. -/
 lemma rnDeriv_add (ν₁ ν₂ μ : Measure α) [IsFiniteMeasure ν₁] [IsFiniteMeasure ν₂]
-    [ν₁.HaveLebesgueDecomposition μ] [ν₂.HaveLebesgueDecomposition μ]
-    [(ν₁ + ν₂).HaveLebesgueDecomposition μ] :
+    [ν₁.HaveLebesgueDecomposition μ] [ν₂.HaveLebesgueDecomposition μ] :
     (ν₁ + ν₂).rnDeriv μ =ᵐ[μ] ν₁.rnDeriv μ + ν₂.rnDeriv μ := by
   rw [← withDensity_eq_iff]
   · suffices (ν₁ + ν₂).singularPart μ + μ.withDensity ((ν₁ + ν₂).rnDeriv μ)
@@ -697,10 +705,12 @@ lemma rnDeriv_add (ν₁ ν₂ μ : Measure α) [IsFiniteMeasure ν₁] [IsFinit
   · exact ((measurable_rnDeriv _ _).add (measurable_rnDeriv _ _)).aemeasurable
   · exact (lintegral_rnDeriv_lt_top (ν₁ + ν₂) μ).ne
 
-/-- If two finite measures `μ` and `ν` are not mutually singular, there exists some `ε > 0` and
+/--
+If two finite measures `μ` and `ν` are not mutually singular, there exists some `ε > 0` and
 a measurable set `E`, such that `ν(E) > 0` and `E` is positive with respect to `μ - εν`.
 
-This lemma is useful for the Lebesgue decomposition theorem. -/
+This lemma is useful for the Lebesgue decomposition theorem.
+-/
 theorem exists_positive_of_not_mutuallySingular (μ ν : Measure α) [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (h : ¬ μ ⟂ₘ ν) :
     ∃ ε : ℝ≥0, 0 < ε ∧
@@ -731,8 +741,8 @@ theorem exists_positive_of_not_mutuallySingular (μ ν : Measure α) [IsFiniteMe
     rw [ENNReal.coe_eq_zero]
     by_cases! hb : 0 < νA
     · suffices ∀ b, 0 < b → μA ≤ b by
-        by_contra h
-        have h' := this (μA / 2) (half_pos (zero_lt_iff.2 h))
+        by_contra! h
+        have h' := this (μA / 2) (half_pos h.pos)
         rw [← @Classical.not_not (μA ≤ μA / 2)] at h'
         exact h' (not_le.2 (NNReal.half_lt_self h))
       intro c hc
@@ -750,8 +760,7 @@ theorem exists_positive_of_not_mutuallySingular (μ ν : Measure α) [IsFiniteMe
       refine le_trans ?_ h'.le
       rw [← ENNReal.coe_le_coe, ENNReal.coe_mul]
       exact hA₃ n
-    · rw [le_zero_iff] at hb
-      simpa [hb] using hA₃ 0
+    · simpa [hb.eq_zero] using hA₃ 0
   -- since `μ` and `ν` are not mutually singular, `μ A = 0` implies `ν Aᶜ > 0`
   rw [MutuallySingular] at h; push Not at h
   have := h _ hAmeas hμ
@@ -763,10 +772,12 @@ theorem exists_positive_of_not_mutuallySingular (μ ν : Measure α) [IsFiniteMe
 
 namespace LebesgueDecomposition
 
-/-- Given two measures `μ` and `ν`, `measurableLE μ ν` is the set of measurable
+/--
+Given two measures `μ` and `ν`, `measurableLE μ ν` is the set of measurable
 functions `f`, such that, for all measurable sets `A`, `∫⁻ x in A, f x ∂μ ≤ ν A`.
 
-This is useful for the Lebesgue decomposition theorem. -/
+This is useful for the Lebesgue decomposition theorem.
+-/
 def measurableLE (μ ν : Measure α) : Set (α → ℝ≥0∞) :=
   {f | Measurable f ∧ ∀ (A : Set α), MeasurableSet A → (∫⁻ x in A, f x ∂μ) ≤ ν A}
 
@@ -817,7 +828,7 @@ theorem iSup_mem_measurableLE' (f : ℕ → α → ℝ≥0∞) (hf : ∀ n, f n 
   convert! iSup_mem_measurableLE f hf n
   simp
 
-section SuprLemmas
+section iSupLemmas
 
 --TODO: these statements should be moved elsewhere
 
@@ -832,7 +843,7 @@ theorem iSup_le_le {α : Type*} (f : ℕ → α → ℝ≥0∞) (n k : ℕ) (hk 
     f k ≤ fun x ↦ ⨆ (k) (_ : k ≤ n), f k x :=
   fun x ↦ le_iSup₂ (f := fun k (_ : k ≤ n) ↦ f k x) k hk
 
-end SuprLemmas
+end iSupLemmas
 
 /-- `measurableLEEval μ ν` is the set of `∫⁻ x, f x ∂μ` for all `f ∈ measurableLE μ ν`. -/
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
@@ -844,12 +855,14 @@ end LebesgueDecomposition
 
 open LebesgueDecomposition
 
-/-- Any pair of finite measures `μ` and `ν`, `HaveLebesgueDecomposition`. That is to say,
+/--
+Any pair of finite measures `μ` and `ν`, `HaveLebesgueDecomposition`. That is to say,
 there exist a measure `ξ` and a measurable function `f`, such that `ξ` is mutually singular
 with respect to `ν` and `μ = ξ + ν.withDensity f`.
 
 This is not an instance since this is also shown for the more general σ-finite measures with
-`MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite`. -/
+`MeasureTheory.Measure.haveLebesgueDecomposition_of_sigmaFinite`.
+-/
 theorem haveLebesgueDecomposition_of_finiteMeasure [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     HaveLebesgueDecomposition μ ν where
   lebesgue_decomposition := by
@@ -931,8 +944,7 @@ theorem haveLebesgueDecomposition_of_finiteMeasure [IsFiniteMeasure μ] [IsFinit
     -- since `ν.withDensity ξ ≤ μ`, it is clear that `μ = μ₁ + ν.withDensity ξ`
     · rw [hμ₁]
       ext1 A hA
-      rw [Measure.coe_add, Pi.add_apply, Measure.sub_apply hA hle, add_comm,
-        add_tsub_cancel_of_le (hle A)]
+      rw [add_apply, Measure.sub_apply hA hle, add_comm, add_tsub_cancel_of_le (hle A)]
 
 /-- If any finite measure has a Lebesgue decomposition with respect to `ν`,
 then the same is true for any s-finite measure. -/

@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.Tactic.ComputeDegree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Example of an application of the generalized Eisenstein criterion
 
 We show here how `Polynomial.generalizedEisenstein` can be applied
@@ -19,7 +22,6 @@ to establish the irreducibility of the explicit polynomial of degree 4
   `X ^ 4 - 10 * X ^ 2 + 1 : ℤ[X]`.
 (to which the standard criterion) wouldn't apply.
 One argues modulo `3`, with `q := X ^ 2 + 1`.
-
 -/
 
 namespace Polynomial

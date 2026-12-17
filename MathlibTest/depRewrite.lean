@@ -1,4 +1,8 @@
-import Mathlib.Tactic.DepRewrite
+module
+
+-- for `Type*`, which `DepRewrite` only imports privately
+public meta import Mathlib.Tactic.TypeStar
+public import Mathlib.Tactic.DepRewrite
 
 /-!
 # Tests for the `rewrite!` and `rw!` tactics
@@ -318,7 +322,6 @@ example (f : Nat → Nat → Nat) : P (f (id n) (id n)) := by
   rewrite! (occs := .neg [1]) [eq]
   guard_target =ₐ P (f (id n) (id m))
   exact test_sorry
-
 
 /-! ## Tests for `rw!` -/
 

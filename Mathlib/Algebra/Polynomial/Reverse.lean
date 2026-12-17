@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.TrailingDegree
 public import Mathlib.Algebra.Polynomial.EraseLead
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reverse of a univariate polynomial
 
@@ -20,10 +23,9 @@ coefficients of `f` and `g` do not multiply to zero.
 
 @[expose] public section
 
-
 namespace Polynomial
 
-open Finsupp Finset
+open AddMonoidAlgebra Finsupp Finset
 
 open scoped Polynomial
 
@@ -79,26 +81,29 @@ theorem revAt_add {N O n o : ℕ} (hn : n ≤ N) (ho : o ≤ O) :
 
 theorem revAt_zero (N : ℕ) : revAt N 0 = N := by simp
 
-/-- `reflect N f` is the polynomial such that `(reflect N f).coeff i = f.coeff (revAt N i)`.
+/--
+`reflect N f` is the polynomial such that `(reflect N f).coeff i = f.coeff (revAt N i)`.
 In other words, the terms with exponent `[0, ..., N]` now have exponent `[N, ..., 0]`.
 
 In practice, `reflect` is only used when `N` is at least as large as the degree of `f`.
 
-Eventually, it will be used with `N` exactly equal to the degree of `f`. -/
+Eventually, it will be used with `N` exactly equal to the degree of `f`.
+-/
 noncomputable def reflect (N : ℕ) : R[X] → R[X]
-  | ⟨f⟩ => ⟨.ofCoeff <| f.coeff.embDomain (revAt N)⟩
+  | ⟨f⟩ => .ofCoeff <| f.embDomain (revAt N)
 
 theorem reflect_support (N : ℕ) (f : R[X]) :
-    (reflect N f).support = Finset.image (revAt N) f.support := by cases f; ext1; simp [reflect]
+    (reflect N f).support = Finset.image (revAt N) f.support := by
+  cases f; ext1; simp [reflect, support]
 
 @[simp, grind =]
 theorem coeff_reflect (N : ℕ) (f : R[X]) (i : ℕ) : coeff (reflect N f) i = f.coeff (revAt N i) := by
   rcases f with ⟨f⟩
-  simp only [reflect, coeff]
+  simp only [reflect]
   calc
-    f.coeff.embDomain (revAt N) i
-      = f.coeff.embDomain (revAt N) (revAt N (revAt N i)) := by rw [revAt_invol]
-    _ = f.coeff (revAt N i) := Finsupp.embDomain_apply_self _ _ _
+    f.embDomain (revAt N) i
+      = f.embDomain (revAt N) (revAt N (revAt N i)) := by rw [revAt_invol]
+    _ = f (revAt N i) := Finsupp.embDomain_apply_self _ _ _
 
 @[simp] lemma reflect_reflect {N : ℕ} {p : R[X]} : (p.reflect N).reflect N = p := by ext; simp
 
@@ -245,7 +250,7 @@ theorem natDegree_eq_reverse_natDegree_add_natTrailingDegree (f : R[X]) :
   · refine tsub_le_iff_right.mp ?_
     apply le_natDegree_of_ne_zero
     rw [reverse, coeff_reflect, ← revAt_le f.natTrailingDegree_le_natDegree, revAt_invol]
-    exact trailingCoeff_nonzero_iff_nonzero.mpr hf
+    exact trailingCoeff_ne_zero.mpr hf
   · rw [← le_tsub_iff_left f.reverse_natDegree_le]
     apply natTrailingDegree_le_of_ne_zero
     have key := mt leadingCoeff_eq_zero.mp (mt reverse_eq_zero.mp hf)

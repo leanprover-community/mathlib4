@@ -7,6 +7,9 @@ module
 
 public meta import Mathlib.Data.Rat.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reduction of a matrix over ℚ to Hessenberg form
 
@@ -16,11 +19,11 @@ lower triangular matrix `L` and an upper Hessenberg matrix `H` such that `Aσ * 
 
 ## Implementation notes
 
-`reduce` follows steps 1 to 4 of [Cohen][cohen1993], Algorithm 2.2.9.
+`reduce` follows steps 1 to 4 of {cite "cohen1993"}[Cohen], Algorithm 2.2.9.
 
 ## References
 
-* [H. Cohen, *A Course in Computational Algebraic Number Theory*][cohen1993], Algorithm 2.2.9
+* {cite "cohen1993"}[H. Cohen, _A Course in Computational Algebraic Number Theory_], Algorithm 2.2.9
 -/
 
 public meta section
@@ -41,6 +44,13 @@ structure Reduction where
 `i` means that row and column `e` of the original matrix move to position `i`. -/
 def Reduction.perm (d : Reduction) : Array ℕ :=
   d.swaps.foldl (fun ord (a, b) => ord.swapIfInBounds a b) (Array.range d.L.size)
+
+/-- Arrange the rows and columns of the matrix `M`, given as an array of rows, by the interchanges
+of the reduction: the entry at `(i, j)` of the result is the entry of `M` at
+`(d.perm[i], d.perm[j])`. -/
+def Reduction.arrange {β : Type} [Inhabited β] (d : Reduction) (M : Array (Array β)) :
+    Array (Array β) :=
+  d.perm.map fun i => d.perm.map fun j => (M[i]!)[j]!
 
 /-- Reduce the `n × n` matrix `A` over `ℚ`, given as an array of rows, to upper Hessenberg form by
 Gaussian elimination with row and column swaps. -/

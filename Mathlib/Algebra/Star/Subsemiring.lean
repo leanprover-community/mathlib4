@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
 public import Mathlib.Algebra.Star.NonUnitalSubsemiring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Star subrings
 
@@ -46,7 +49,7 @@ variable {R : Type v} [NonAssocSemiring R] [StarRing R]
 
 /-- The actual `StarSubsemiring` obtained from an element of a `StarSubsemiringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocSemiring R] [SetLike S R] [StarRing R] [SubsemiringClass S R]
+protected def ofClass {S : Type*} [SetLike S R] [SubsemiringClass S R]
     [StarMemClass S R] (s : S) : StarSubsemiring R where
   carrier := s
   add_mem' := add_mem

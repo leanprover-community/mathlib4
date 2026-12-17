@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.CatCommSq
 public import Mathlib.CategoryTheory.Localization.Predicate
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localization functors are preserved through equivalences
 
@@ -20,7 +23,6 @@ More generally, `Localization.of_equivalences` shows that we may replace both th
 source and target categories by equivalent categories. This is obtained using
 `Localization.isEquivalence` which provide a sufficient condition in order to show
 that a functor between localized categories is an equivalence.
-
 -/
 
 @[expose] public section
@@ -46,14 +48,13 @@ noncomputable def equivalence : D₁ ≌ D₂ :=
   Equivalence.mk G' F' (liftNatIso L₁ W₁ L₁ (G ⋙ F') (𝟭 D₁) (G' ⋙ F') α.symm)
     (liftNatIso L₂ W₂ (F ⋙ G') L₂ (F' ⋙ G') (𝟭 D₂) β)
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma equivalence_counitIso_app (X : C₂) :
     (equivalence L₁ W₁ L₂ W₂ G G' F F' α β).counitIso.app (L₂.obj X) =
       (Lifting.iso L₂ W₂ (F ⋙ G') (F' ⋙ G')).app X ≪≫ β.app X := by
   ext
   dsimp [equivalence, Equivalence.mk]
-  rw [liftNatTrans_app]
+  rw [liftNatIso_hom, liftNatTrans_app]
   dsimp [Lifting.iso]
   rw [comp_id]
 
@@ -111,6 +112,25 @@ lemma of_equivalences (L₁ : C₁ ⥤ D₁) (W₁ : MorphismProperty C₁) [L�
   have : (E.functor ⋙ L₂).IsLocalization W₁ :=
     of_equivalence_target L₁ W₁ _ E' ((CatCommSq.iso _ _ _ _).symm)
   exact of_equivalence_source (E.functor ⋙ L₂) W₁ L₂ W₂ E hW₁ hW₂ (Iso.refl _)
+
+instance (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+    (L : C₁ᵒᵖ × C₂ᵒᵖ ⥤ D) [L.IsLocalization (W₁.op.prod W₂.op)] :
+    ((prodOpEquiv C₁ C₂).functor ⋙ L).IsLocalization (W₁.prod W₂).op :=
+  Functor.IsLocalization.of_equivalence_source L (W₁.op.prod W₂.op) _ (W₁.prod W₂).op
+    (prodOpEquiv C₁ C₂).symm (fun _ _ _ h ↦ by
+      simp only [Equivalence.symm_functor, MorphismProperty.inverseImage_iff,
+        prodOpEquiv_inverse_map]
+      exact MorphismProperty.le_isoClosure _ _ h)
+        (fun _ _ _ h ↦ Localization.inverts L (W₁.op.prod W₂.op) _ h) (Iso.refl _)
+
+instance (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+    (L : (C₁ × C₂)ᵒᵖ ⥤ D) [L.IsLocalization (W₁.prod W₂).op] :
+    ((prodOpEquiv C₁ C₂).inverse ⋙ L).IsLocalization (W₁.op.prod W₂.op) :=
+  Functor.IsLocalization.of_equivalence_source L  (W₁.prod W₂).op _ (W₁.op.prod W₂.op)
+    (prodOpEquiv C₁ C₂) (fun _ _ _ h ↦ by
+      simp only [MorphismProperty.inverseImage_iff, prodOpEquiv_functor_map]
+      exact MorphismProperty.le_isoClosure _ _ h)
+        (fun _ _ _ h ↦ Localization.inverts L (W₁.prod W₂).op _ h) (Iso.refl _)
 
 end IsLocalization
 
