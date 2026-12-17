@@ -52,6 +52,8 @@ three possible intervals with the same endpoints for two reasons:
 integral
 -/
 
+set_option linter.style.longFile 1700
+
 @[expose] public section
 
 noncomputable section
@@ -541,6 +543,15 @@ theorem Continuous.intervalIntegrable {u : ℝ → E} (hu : Continuous u) (a b :
     IntervalIntegrable u μ a b :=
   hu.continuousOn.intervalIntegrable
 
+/-- A uniform limit of interval integrable functions is interval integrable. -/
+theorem TendstoUniformlyOn.intervalIntegrable {l : Filter ι} [l.NeBot] {F : ι → ℝ → E}
+    {f : ℝ → E} {a b : ℝ} (hF : ∀ᶠ i in l, IntervalIntegrable (F i) μ a b)
+    (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
+    IntervalIntegrable f μ a b := by
+  simp only [intervalIntegrable_iff] at hF ⊢
+  exact (h_lim.mono uIoc_subset_uIcc).integrableOn measure_uIoc_lt_top.ne
+    measurableSet_uIoc.nullMeasurableSet hF
+
 end
 
 /-!
@@ -868,6 +879,35 @@ theorem integral_const [CompleteSpace E] (c : E) : ∫ _ in a..b, c = (b - a) �
 nonrec theorem integral_smul_measure (c : ℝ≥0∞) :
     ∫ x in a..b, f x ∂c • μ = c.toReal • ∫ x in a..b, f x ∂μ := by
   simp only [intervalIntegral, Measure.restrict_smul, integral_smul_measure, smul_sub]
+
+/-- If `F i` converges to `f` uniformly on `[a, b]`, then the integrals of `F i` over `[a, b]`
+converge to the integral of `f`. -/
+theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral [IsLocallyFiniteMeasure μ]
+    {l : Filter ι} {F : ι → ℝ → E} (hF : ∀ᶠ i in l, IntervalIntegrable (F i) μ a b)
+    (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
+    Tendsto (fun n => ∫ x in a..b, F n x ∂μ) l (𝓝 <| ∫ x in a..b, f x ∂μ) := by
+  simp only [intervalIntegrable_iff, intervalIntegral_eq_integral_uIoc] at hF ⊢
+  exact tendsto_const_nhds.smul <| (h_lim.mono uIoc_subset_uIcc).tendsto_setIntegral
+    measure_uIoc_lt_top.ne measurableSet_uIoc.nullMeasurableSet hF
+
+theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral_of_continuousOn
+    {l : Filter ι} {F : ι → ℝ → E} [IsLocallyFiniteMeasure μ]
+    (hF : ∀ᶠ i in l, ContinuousOn (F i) [[a, b]])
+    (h_lim : TendstoUniformlyOn F f l [[a, b]]) :
+    Tendsto (fun n => ∫ x in a..b, F n x ∂μ) l (𝓝 <| ∫ x in a..b, f x ∂μ) :=
+  h_lim.tendsto_intervalIntegral (hF.mono fun _ hi ↦ hi.intervalIntegrable)
+
+theorem _root_.TendstoUniformlyOn.tendsto_intervalIntegral_nhds_zero {l : Filter ι}
+    [IsLocallyFiniteMeasure μ]
+    {F : ι → ℝ → E} (h : TendstoUniformlyOn F 0 l [[a, b]]) :
+    Tendsto (fun i ↦ ∫ x in a..b, F i x ∂μ) l (𝓝 0) := by
+  -- The family coverges both along `i`s such that `F i` is integrable and `i`s such that it isn't.
+  rw [← tendsto_inf_principal_and_compl_iff {i | IntervalIntegrable (F i) μ a b}]
+  constructor
+  · simpa using h.filter_mono inf_le_left |>.tendsto_intervalIntegral <| by
+      simp [eventually_inf_principal]
+  · refine tendsto_const_nhds.congr' ?_
+    simp +contextual [EventuallyEq, eventually_inf_principal, integral_undef]
 
 end Basic
 

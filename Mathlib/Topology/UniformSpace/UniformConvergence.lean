@@ -185,10 +185,13 @@ theorem TendstoUniformlyOnFilter.mono_right {p'' : Filter α} (h : TendstoUnifor
     (hp : p'' ≤ p') : TendstoUniformlyOnFilter F f p p'' := fun u hu =>
   (h u hu).filter_mono (p.prod_mono_right hp)
 
+theorem TendstoUniformlyOn.filter_mono {p''} (h : TendstoUniformlyOn F f p s) (hp : p'' ≤ p) :
+    TendstoUniformlyOn F f p'' s :=
+  h.tendstoUniformlyOnFilter.mono_left hp |>.tendstoUniformlyOn
+
 theorem TendstoUniformlyOn.mono (h : TendstoUniformlyOn F f p s) (h' : s' ⊆ s) :
     TendstoUniformlyOn F f p s' :=
-  tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr
-    (h.tendstoUniformlyOnFilter.mono_right (le_principal_iff.mpr <| mem_principal.mpr h'))
+  h.tendstoUniformlyOnFilter.mono_right (principal_mono.mpr h') |>.tendstoUniformlyOn
 
 theorem TendstoUniformlyOnFilter.congr_inseparable {F' : ι → α → β}
     (hf : TendstoUniformlyOnFilter F f p p')
@@ -618,6 +621,44 @@ theorem tendstoUniformly_iff_seq_tendstoUniformly {l : Filter ι} [l.IsCountably
       ∀ u : ℕ → ι, Tendsto u atTop l → TendstoUniformly (fun n => F (u n)) f atTop := by
   simp_rw [← tendstoUniformlyOn_univ]
   exact tendstoUniformlyOn_iff_seq_tendstoUniformlyOn
+
+/-- If `F i` tends to `f` uniformly on `p'` along a nontrivial filter `p`
+and the uniformity on the codomain is countably generated,
+then for any property `P` that holds eventually along `p`,
+there exists a sequence `u n` such that `P (u n)` holds for all `n`
+and `F (u n)` tends to `f` uniformly on `p'`.
+
+Note that `p` does not have to be countably generated. -/
+theorem TendstoUniformlyOnFilter.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+    (h : TendstoUniformlyOnFilter F f p p') {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
+    ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformlyOnFilter (fun n ↦ F (u n)) f atTop p' :=
+  (tendstoUniformlyOnFilter_iff_tendsto.1 h).exists_seq_tendsto_prod hP
+
+/-- If `F i` tends to `f` uniformly on `s` along a nontrivial filter `p`
+and the uniformity on the codomain is countably generated,
+then for any property `P` that holds eventually along `p`,
+there exists a sequence `u n` such that `P (u n)` holds for all `n`
+and `F (u n)` tends to `f` uniformly on `s`.
+
+Note that `p` does not have to be countably generated. -/
+theorem TendstoUniformlyOn.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+    (h : TendstoUniformlyOn F f p s) {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
+    ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformlyOn (fun n ↦ F (u n)) f atTop s := by
+  simpa only [tendstoUniformlyOn_iff_tendstoUniformlyOnFilter] using
+    h.tendstoUniformlyOnFilter.exists_seq hP
+
+/-- If `F i` tends to `f` uniformly along a nontrivial filter `p`
+and the uniformity on the codomain is countably generated,
+then for any property `P` that holds eventually along `p`,
+there exists a sequence `u n` such that `P (u n)` holds for all `n`
+and `F (u n)` tends to `f` uniformly.
+
+Note that `p` does not have to be countably generated. -/
+theorem TendstoUniformly.exists_seq [p.NeBot] [(𝓤 β).IsCountablyGenerated]
+    (h : TendstoUniformly F f p) {P : ι → Prop} (hP : ∀ᶠ i in p, P i) :
+    ∃ u : ℕ → ι, (∀ n, P (u n)) ∧ TendstoUniformly (fun n ↦ F (u n)) f atTop := by
+  simpa only [tendstoUniformly_iff_tendstoUniformlyOnFilter] using
+    h.tendstoUniformlyOnFilter.exists_seq hP
 
 end SeqTendsto
 

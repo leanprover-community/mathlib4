@@ -751,6 +751,29 @@ lemma IntegrableAtFilter.eq_zero_of_tendsto {f : α → E}
   have : μ v ≠ ∞ := ne_of_lt (by simpa only [Measure.restrict_apply_self])
   exact this (h' v vl)
 
+/-- A uniform limit of functions integrable on a set of finite measure is integrable on this set. -/
+theorem _root_.TendstoUniformlyOn.integrableOn {ι : Type*} {l : Filter ι} [l.NeBot]
+    {F : ι → α → E} {f : α → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
+    (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :
+    IntegrableOn f s μ := by
+  obtain ⟨u, hu_int, hu⟩ := h.exists_seq hF
+  have hmem : ∀ᵐ x ∂μ.restrict s, x ∈ s := ae_restrict_mem₀ hsm
+  have hmeas : AEStronglyMeasurable f (μ.restrict s) :=
+    aestronglyMeasurable_of_tendsto_ae atTop (fun n ↦ (hu_int n).1) <|
+      hmem.mono fun _ hx ↦ hu.tendsto_at hx
+  obtain ⟨n, hn⟩ := (Metric.tendstoUniformlyOn_iff.1 hu 1 one_pos).exists
+  have : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.2 hs
+  refine ((hu_int n).norm.add (integrable_const 1)).mono' hmeas ?_
+  filter_upwards [hmem] with x hx
+  grw [Pi.add_apply, norm_le_norm_add_norm_sub' (f x) (F (u n) x), ← dist_eq_norm, (hn x hx).le]
+
+/-- A uniform limit of integrable functions with respect to a finite measure is integrable. -/
+theorem _root_.TendstoUniformly.integrable {ι : Type*} {l : Filter ι} [l.NeBot]
+    [IsFiniteMeasure μ] {F : ι → α → E} {f : α → E} (hF : ∀ᶠ i in l, Integrable (F i) μ)
+    (h : TendstoUniformly F f l) : Integrable f μ := by
+  simpa using (tendstoUniformlyOn_univ.2 h).integrableOn (measure_ne_top μ univ) .univ
+    (by simpa using hF)
+
 end NormedAddCommGroup
 
 end MeasureTheory

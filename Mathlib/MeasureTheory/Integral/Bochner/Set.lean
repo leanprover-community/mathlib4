@@ -315,6 +315,31 @@ theorem tendsto_setIntegral_of_antitone
   · rw [← sdiff_iInter]
     exact hi₀.mono_set sdiff_subset
 
+/-- If `F i` converges to `f` uniformly on a (null)measurable set `s` of finite measure,
+then the integrals of `F i` over `s` converge to the integral of `f`. -/
+theorem _root_.TendstoUniformlyOn.tendsto_setIntegral {ι : Type*} {l : Filter ι}
+    {F : ι → X → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
+    (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :
+    Tendsto (fun i ↦ ∫ x in s, F i x ∂μ) l (𝓝 (∫ x in s, f x ∂μ)) := by
+  rcases l.eq_or_neBot with rfl | hl
+  · simp
+  refine tendsto_integral_of_L1 f (h.integrableOn hs hsm hF).1 hF ?_
+  rw [EMetric.tendstoUniformlyOn_iff] at h
+  rw [ENNReal.tendsto_nhds_zero]
+  intro ε hε
+  obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ > 0, δ * μ s < ε := ENNReal.exists_pos_mul_lt hs hε.ne'
+  filter_upwards [h δ hδ₀] with i hi
+  grw [← hδ, setLIntegral_le_mul]
+  simpa only [← eDist_eq_eNorm_sub, edist_comm] using fun x hx ↦ (hi x hx).le
+
+/-- If `F i` converges to `f` uniformly, then the integrals of `F i` with respect to a finite
+measure converge to the integral of `f`. The filter does not need to be countably generated. -/
+theorem _root_.TendstoUniformly.tendsto_integral {ι : Type*} {l : Filter ι} [IsFiniteMeasure μ]
+    {F : ι → X → E} (hF : ∀ᶠ i in l, Integrable (F i) μ) (h : TendstoUniformly F f l) :
+    Tendsto (fun i ↦ ∫ x, F i x ∂μ) l (𝓝 (∫ x, f x ∂μ)) := by
+  simpa using (tendstoUniformlyOn_univ.2 h).tendsto_setIntegral (measure_ne_top μ univ)
+    .univ (by simpa using hF)
+
 theorem hasSum_integral_iUnion_ae {ι : Type*} [Countable ι] {s : ι → Set X}
     (hm : ∀ i, NullMeasurableSet (s i) μ) (hd : Pairwise (AEDisjoint μ on s))
     (hfi : IntegrableOn f (⋃ i, s i) μ) :
