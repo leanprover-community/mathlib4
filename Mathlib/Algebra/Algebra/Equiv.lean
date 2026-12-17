@@ -652,6 +652,11 @@ theorem toNonUnitalAlgHom_injective :
     Function.Injective (toNonUnitalAlgHom : (A₁ ≃ₐ[R] A₂) → A₁ →ₙₐ[R] A₂) :=
   fun _ _ h ↦ ext fun x ↦ congr($h x)
 
+@[simp]
+theorem toNonUnitalAlgHom_inj {e₁ e₂ : A₁ ≃ₐ[R] A₂} :
+    e₁.toNonUnitalAlgHom = e₂.toNonUnitalAlgHom ↔ e₁ = e₂ :=
+  toNonUnitalAlgHom_injective.eq_iff
+
 theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) : e.toNonUnitalAlgHom = (e : A₁ →ₙₐ[R] A₂) :=
   rfl
 
