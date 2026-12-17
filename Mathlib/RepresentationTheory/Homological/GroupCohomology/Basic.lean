@@ -24,11 +24,11 @@ $$`+ \sum_{i = 0}^{n - 1} (-1)^{i + 1}\cdot f(g_0, \dots, g_ig_{i + 1}, \dots, g
 $$`+ (-1)^{n + 1}\cdot f(g_0, \dots, g_{n - 1})` (where `ρ` is the representation attached to `A`).
 
 We have a `k`-linear isomorphism
-$`\mathrm{Fun}(G^n, A) \cong \mathrm{Hom}(\bigoplus_{G^n} k[G], A)`, where the right-hand side is
-morphisms in `Rep k G`, and $`k[G]` is equipped with the left regular representation. If we
-conjugate the $`n$th differential in  `\\mathrm\{Hom\}(P, A)\$ by this isomorphism, where `P` is the
-bar resolution of `k` as a trivial `k`-linear `G`-representation, then the resulting map agrees with
-the differential $`d^n` defined above, a fact we prove.
+$`\mathrm{Fun}(G^n, A) \cong \mathrm{Hom}(\bigoplus_{G^n} k[G], A)`, where
+the right-hand side is morphisms in `Rep k G`, and `k[G]` is equipped with the left regular
+representation. If we conjugate the `n`th differential in $`\mathrm{Hom}(P, A)` by this isomorphism,
+where `P` is the bar resolution of `k` as a trivial `k`-linear `G`-representation, then the
+resulting map agrees with the differential $`d^n` defined above, a fact we prove.
 
 This gives us for free a proof that our $`d^n` squares to zero. It also gives us an isomorphism
 $`\mathrm{H}^n(G, A) \cong \mathrm{Ext}^n(k, A),` where $`\mathrm{Ext}` is taken in the category
@@ -44,7 +44,7 @@ specialized to `H⁰`, `H¹`, `H²`.
   $`\mathrm{Fun}(G^n, A)` and whose cohomology is the group cohomology $`\mathrm{H}^n(G, A).`
 * `groupCohomology.inhomogeneousCochainsIso A`: an isomorphism between the above complex and the
   complex $`\mathrm{Hom}(P, A),` where `P` is the bar resolution of `k` as a trivial resolution.
-* `groupCohomology A n`: this is $`\mathrm{H}^n(G, A),` defined as the \$n\$th cohomology of
+* `groupCohomology A n`: this is $`\mathrm{H}^n(G, A),` defined as the `n`th cohomology of
   `inhomogeneousCochains A`.
 * `groupCohomologyIsoExt A n`: an isomorphism $`\mathrm{H}^n(G, A) \cong \mathrm{Ext}^n(k, A)`
   (where $`\mathrm{Ext}` is taken in the category `Rep k G`) induced by
@@ -117,11 +117,9 @@ variable [Group G] (n) (A : Rep.{u} k G)
 
 open inhomogeneousCochains Rep
 
-/--
-Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous cochains
+/-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous cochains
 $$`0 \to \mathrm{Fun}(G^0, A) \to \mathrm{Fun}(G^1, A) \to \mathrm{Fun}(G^2, A) \to \dots`
-which calculates the group cohomology of `A`.
--/
+which calculates the group cohomology of `A`. -/
 noncomputable abbrev inhomogeneousCochains : CochainComplex (ModuleCat k) ℕ :=
   CochainComplex.of (fun n => ↧((Fin n → G) → A))
     (fun n => inhomogeneousCochains.d A n) fun n => by

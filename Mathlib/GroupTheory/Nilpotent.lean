@@ -28,27 +28,26 @@ by the commutators `hkh⁻¹k⁻¹`. Recall also Lean's conventions that `⊤` d
 subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
 
 * `Subgroup.upperCentralSeries G : ℕ → Subgroup G` : the upper central series of a group `G`.
-  This is an increasing sequence of characteristic subgroups `H n` of `G` with `H 0 = ⊥` and
-  `H (n + 1) / H n` is the centre of `G / H n`.
+     This is an increasing sequence of characteristic subgroups `H n` of `G` with `H 0 = ⊥` and
+     `H (n + 1) / H n` is the centre of `G / H n`.
 * `IsNilpotent` : A group G is nilpotent if its upper central series reaches `⊤`, or
-  equivalently if its lower central series reaches `⊥`.
+    equivalently if its lower central series reaches `⊥`.
 * `Group.nilpotencyClass` : the length of the upper central series of a nilpotent group.
 * `IsAscendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-  a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
-  `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
-  central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
-  on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
-  _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
-  requirement that the series reaches `⊤` or that the `H i` are normal.
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
+    `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
+    central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
+    on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
+    _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
+    requirement that the series reaches `⊤` or that the `H i` are normal.
 
 ## Main theorems
 
 `G` is _defined_ to be nilpotent if the upper central series reaches `⊤`.
-
 * `nilpotent_iff_finite_ascending_central_series` : `G` is nilpotent iff some ascending central
-  series reaches `⊤`.
+    series reaches `⊤`.
 * `nilpotent_iff_finite_descending_central_series` : `G` is nilpotent iff some descending central
-  series reaches `⊥`.
+    series reaches `⊥`.
 * `nilpotent_iff_lower` : `G` is nilpotent iff the lower central series reaches `⊥`.
 * The `Group.nilpotencyClass` can likewise be obtained from these equivalent
   definitions, see `least_ascending_central_series_length_eq_nilpotencyClass`,
@@ -111,7 +110,7 @@ open QuotientGroup
 
 /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N` under
 the canonical surjection. -/
-@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`\
+@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`
 under the canonical surjection. -/]
 theorem upperCentralSeriesStep_eq_comap_center :
     upperCentralSeriesStep N = Subgroup.comap (mk' N) (center (G ⧸ N)) := by
@@ -165,8 +164,7 @@ In particular, the identities
 hold.
 -/
 @[to_additive
-/--
-`upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
+/-- `upperCentralSeries G n` is the `n`th term in the upper central series of `G`.
 
 This is the increasing chain of additive subgroups of `G` that starts with the trivial additive
 subgroup `⊥` of `G` and then continues defining `upperCentralSeries G (n + 1)` to be all the

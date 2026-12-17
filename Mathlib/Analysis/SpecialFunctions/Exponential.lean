@@ -216,16 +216,14 @@ theorem Complex.exp_eq_exp_ℂ : Complex.exp = NormedSpace.exp := by
 theorem Real.exp_eq_exp_ℝ : Real.exp = NormedSpace.exp := by
   ext x; exact mod_cast congr_fun Complex.exp_eq_exp_ℂ x
 
-/-!
-# Derivative of $`\exp (ux)` by $`u`
+/-! ### Derivative of $`\exp (ux)` by `u`
 
 Note that since for `x : 𝔸` we have `NormedRing 𝔸` not `NormedCommRing 𝔸`, we cannot deduce
 these results from `hasFDerivAt_exp_of_mem_ball` applied to the algebra `𝔸`.
 
-One possible solution for that would be to apply `hasFDerivAt_exp_of_mem_ball` to the commutative
-algebra `Algebra.elementalAlgebra 𝕊 x`. Unfortunately we don't have all the required API, so we
-leave that to a future refactor (see https://github.com/leanprover-community/mathlib3/pull/19062 for
-discussion).
+One possible solution for that would be to apply `hasFDerivAt_exp_of_mem_ball` to the
+commutative algebra `Algebra.elementalAlgebra 𝕊 x`. Unfortunately we don't have all the required
+API, so we leave that to a future refactor (see {url}`https://github.com/leanprover-community/mathlib3/pull/19062` for discussion).
 
 We could also go the other way around and deduce `hasFDerivAt_exp_of_mem_ball` from
 `hasFDerivAt_exp_smul_const_of_mem_ball` applied to `𝕊 := 𝔸`, `x := (1 : 𝔸)`, and `t := x`.

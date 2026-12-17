@@ -203,7 +203,7 @@ def limitConeIsLimit {J : Type v} [SmallCategory J] (F : J ⥤ Profinite.{max u 
           simp [← h]
           rfl))
 
-/-- The adjunction between CompHaus.to\_Profinite and Profinite.to\_CompHaus -/
+/-- The adjunction between {name}`CompHaus.toProfinite` and {name}`profiniteToCompHaus` -/
 def toProfiniteAdjToCompHaus : CompHaus.toProfinite ⊣ profiniteToCompHaus :=
   Adjunction.adjunctionOfEquivLeft _ _
 

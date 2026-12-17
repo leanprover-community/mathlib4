@@ -73,7 +73,9 @@ assert_not_exists MonoidWithZero
 
 variable {M N P σ : Type*}
 
-/-! # Conversion to/from `Additive`/`Multiplicative` -/
+/-!
+### Conversion to/from `Additive`/`Multiplicative`
+-/
 
 section
 
@@ -156,7 +158,9 @@ namespace Subsemigroup
 
 open Set
 
-/-! # `comap` and `map` -/
+/-!
+### `comap` and `map`
+-/
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
@@ -535,7 +539,8 @@ open Subsemigroup
 
 variable [Mul M] [Mul N] [Mul P] (S : Subsemigroup M)
 
-/-- The range of a semigroup homomorphism is a subsemigroup. See Note \[range copy pattern\]. -/
+/-- The range of a semigroup homomorphism is a subsemigroup.
+See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddHom` is an `AddSubsemigroup`. -/]
 def srange (f : M →ₙ* N) : Subsemigroup N :=
   ((⊤ : Subsemigroup M).map f).copy (Set.range f) Set.image_univ.symm

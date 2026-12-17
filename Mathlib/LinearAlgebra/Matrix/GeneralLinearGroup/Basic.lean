@@ -11,10 +11,10 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Basic lemmas about the general linear group $`GL(n, R)`
+# Basic lemmas about the general linear group `GL(n, R)`
 
-This file lists various basic lemmas about the general linear group $`GL(n, R)`. For the
-definitions, see `Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean`.
+This file lists various basic lemmas about the general linear group `GL(n, R)`. For the definitions,
+see `Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean`.
 -/
 
 @[expose] public section
@@ -23,10 +23,8 @@ namespace Matrix
 
 section Examples
 
-/--
-The matrix $`[a, -b; b, a]` (inspired by multiplication by a complex number); it is an element of
-$`GL_2(R)` if `a ^ 2 + b ^ 2` is nonzero.
--/
+/-- The matrix `[a, -b; b, a]` (inspired by multiplication by a complex number); it is an element of
+$`GL_2(R)` if `a ^ 2 + b ^ 2` is nonzero. -/
 @[simps! -fullyApplied val]
 def planeConformalMatrix {R} [Field R] (a b : R) (hab : a ^ 2 + b ^ 2 ≠ 0) :
     Matrix.GeneralLinearGroup (Fin 2) R :=

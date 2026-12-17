@@ -84,6 +84,7 @@ there exists a neighborhood V ⊆ U such that the inclusion V ↪ U is null-homo
 
 This is weaker than `StronglyLocallyContractibleSpace`.
 -/
+@[pibase topology P000225]
 def LocallyContractibleSpace (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ (x : X) (U : Set X), U ∈ 𝓝 x →
     ∃ (V : Set X) (hVU : V ⊆ U), V ∈ 𝓝 x ∧ Nullhomotopic (inclusion hVU)

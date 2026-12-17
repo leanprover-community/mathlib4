@@ -78,8 +78,6 @@ macro_rules
 
 macro "run_conv" e:doSeq : conv => `(conv| tactic' => run_tac $e)
 
-
-set_option doc.verso false
 /--
 `conv in pat => cs` runs the `conv` tactic sequence `cs`
 on the first subexpression matching the pattern `pat` in the target.
@@ -89,15 +87,13 @@ The arguments `in` are the same as those as the in `pattern`.
 In fact, `conv in pat => cs` is a macro for `conv => pattern pat; cs`.
 
 The syntax also supports the `occs` clause. Example:
-```lean
+```code lean
 conv in (occs := *) x + y => rw [add_comm]
 ```
 -/
 macro (name := convInConv) "conv" " in " occs?:(occs)? p:term " => " code:convSeq : conv =>
   `(conv| conv => pattern $[$occs?]? $p; ($code:convSeq))
 
-
-set_option doc.verso true
 /--
 * `discharge => tac` is a conv tactic which rewrites target `p` to `True` if `tac` is a tactic
   which proves the goal `⊢ p`.

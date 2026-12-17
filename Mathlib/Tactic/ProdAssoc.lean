@@ -10,7 +10,6 @@ public meta import Mathlib.Tactic.Simps
 public import Mathlib.Logic.Equiv.Defs
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -18,7 +17,7 @@ set_option doc.verso.suggestions false
 
 This file constructs a term elaborator for "obvious" equivalences between iterated products.
 For example,
-```lean
+```code lean
 (prod_assoc% : (α × β) × (γ × δ) ≃ α × (β × γ) × δ)
 ```
 gives the "obvious" equivalence between `(α × β) × (γ × δ)` and `α × (β × γ) × δ`.
@@ -143,8 +142,6 @@ def elabProdAssoc : TermElab := fun stx expectedType? => do
     mkProdEquiv a b
   | _ => throwUnsupportedSyntax
 
-
-set_option doc.verso false
 /--
 `prod_assoc%` elaborates to the "obvious" equivalence between iterated products of types,
 regardless of how the products are parenthesized.
@@ -153,13 +150,11 @@ For example, `(prod_assoc% : (α × β) × (γ × δ) ≃ α × (β × γ) × δ
 
 The elaborator can handle holes in the expected type,
 so long as they eventually get filled by unification.
-```lean
+```code lean
 example : (α × β) × (γ × δ) ≃ α × (β × γ) × δ :=
   (prod_assoc% : _ ≃ α × β × γ × δ).trans prod_assoc%
 ```
 -/
 macro "prod_assoc%" : term => `((prod_assoc_internal% : _ ≃ _))
 
-
-set_option doc.verso true
 end Lean.Expr

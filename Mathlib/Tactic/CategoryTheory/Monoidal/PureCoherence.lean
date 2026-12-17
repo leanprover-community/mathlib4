@@ -266,11 +266,9 @@ instance : MkEqOfNaturality MonoidalM where
 
 open Elab.Tactic
 
-
-set_option doc.verso false
 /-- Close the goal of the form `η = θ`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+```code lean
 example {C : Type} [Category* C] [MonoidalCategory C] :
   (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by
   monoidal_coherence
@@ -279,8 +277,6 @@ example {C : Type} [Category* C] [MonoidalCategory C] :
 def pureCoherence (mvarId : MVarId) : MetaM (List MVarId) :=
   BicategoryLike.pureCoherence Monoidal.Context `monoidal mvarId
 
-
-set_option doc.verso true
 @[inherit_doc pureCoherence]
 elab "monoidal_coherence" : tactic => withMainContext do
   replaceMainGoal <| ← Monoidal.pureCoherence <| ← getMainGoal

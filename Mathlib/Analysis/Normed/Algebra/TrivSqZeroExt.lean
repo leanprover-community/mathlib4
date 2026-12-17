@@ -32,7 +32,6 @@ we could keep the collection of instances behind an `open scoped`.
 * `TrivSqZeroExt.exp_inl`
 * `TrivSqZeroExt.exp_inr`
 * The $`ℓ^1` norm on `TrivSqZeroExt`:
-
   * `TrivSqZeroExt.instL1SeminormedAddCommGroup`
   * `TrivSqZeroExt.instL1SeminormedRing`
   * `TrivSqZeroExt.instL1SeminormedCommRing`
@@ -49,7 +48,7 @@ we could keep the collection of instances behind an `open scoped`.
   we should expect
   `(exp x).snd = ∫ t in 0..1, exp (t • x.fst) • op (exp ((1 - t) • x.fst)) • x.snd`
   ([Physics.SE](https://physics.stackexchange.com/a/41671/185147), and
-  https://link.springer.com/chapter/10.1007/978-3-540-44953-9\_2).
+  {url}`https://link.springer.com/chapter/10.1007/978-3-540-44953-9_2`).
 -/
 
 public section
@@ -190,7 +189,9 @@ end Field
 
 end Topology
 
-/-! # The $`ℓ^1` norm on the trivial square zero extension -/
+/-!
+## The $`ℓ^1` norm on the trivial square zero extension
+-/
 
 noncomputable section Seminormed
 

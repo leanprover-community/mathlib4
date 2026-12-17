@@ -269,11 +269,9 @@ instance : MkEqOfNaturality BicategoryM where
 
 open Elab.Tactic
 
-
-set_option doc.verso false
 /-- Close the goal of the form `η.hom = θ.hom`, where `η` and `θ` are 2-isomorphisms made up only of
 associators, unitors, and identities.
-```lean
+```code lean
 example {B : Type} [Bicategory B] {a : B} :
   (λ_ (𝟙 a)).hom = (ρ_ (𝟙 a)).hom := by
   bicategory_coherence
@@ -282,8 +280,6 @@ example {B : Type} [Bicategory B] {a : B} :
 def pureCoherence (mvarId : MVarId) : MetaM (List MVarId) :=
   BicategoryLike.pureCoherence Bicategory.Context `bicategory mvarId
 
-
-set_option doc.verso true
 @[inherit_doc pureCoherence]
 elab "bicategory_coherence" : tactic => withMainContext do
   replaceMainGoal <| ← Bicategory.pureCoherence <| ← getMainGoal

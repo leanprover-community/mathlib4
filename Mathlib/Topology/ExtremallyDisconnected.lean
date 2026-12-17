@@ -30,7 +30,7 @@ compact Hausdorff spaces.
 
 ## References
 
-\[Gleason, _Projective topological spaces_\]\[gleason1958\]
+‍\[Gleason, _Projective topological spaces_\]\[gleason1958\]
 -/
 
 @[expose] public section
@@ -45,6 +45,7 @@ variable (X : Type u) [TopologicalSpace X]
 
 /-- An extremally disconnected topological space is a space
 in which the closure of every open set is open. -/
+@[pibase topology P000049]
 class ExtremallyDisconnected : Prop where
   /-- The closure of every open set is open. -/
   open_closure : ∀ U : Set X, IsOpen U → IsOpen (closure U)

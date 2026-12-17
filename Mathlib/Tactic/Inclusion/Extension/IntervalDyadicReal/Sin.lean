@@ -11,7 +11,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Sine enclosures for interval\_dyadic\_real
+# Sine enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.sin` using `Real.cos` and `Real.pi`.
@@ -24,8 +24,7 @@ namespace Inclusion
 namespace IntervalDyadicReal
 open Inclusion.IntervalDyadicReal
 
-/--
-The sine of an interval `I`, computed as `cos (π / 2 - I)`.
+/-- The sine of an interval `I`, computed as `cos (π / 2 - I)`.
 
 `π / 2` and the `cos` are both requested at precision `prec + 1`. This is sufficient to guarantee
 the resulting interval for `sin` is at most `2 ^ (-prec)` wider than the true range of `Real.sin I`

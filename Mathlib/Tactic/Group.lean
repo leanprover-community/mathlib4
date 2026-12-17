@@ -52,8 +52,6 @@ theorem _zpow_trick_one {G : Type*} [Group G] (a b : G) (m : ℤ) :
 theorem _zpow_trick_one' {G : Type*} [Group G] (a b : G) (n : ℤ) :
     a * b ^ n * b = a * b ^ (n + 1) := by rw [mul_assoc, mul_zpow_self]
 
-
-set_option doc.verso false
 /-- `group` normalizes expressions in multiplicative groups that occur in the goal. `group` does not
 assume commutativity, instead using only the group axioms without any information about which group
 is manipulated. If the goal is an equality, and after normalization the two sides are equal, `group`
@@ -64,7 +62,7 @@ For additive commutative groups, use the `abel` tactic instead.
 * `group at l1 l2 ...` normalizes at the given locations.
 
 Example:
-```lean
+```code lean
 example {G : Type} [Group G] (a b c d : G) (h : c = (a*b^2)*((b*b)⁻¹*a⁻¹)*d) : a*c*d⁻¹ = a := by
   group at h -- normalizes `h` which becomes `h : c = d`
   rw [h]     -- the goal is now `a*d*d⁻¹ = a`
@@ -73,8 +71,6 @@ example {G : Type} [Group G] (a b c d : G) (h : c = (a*b^2)*((b*b)⁻¹*a⁻¹)*
 -/
 syntax (name := group) "group" (location)? : tactic
 
-
-set_option doc.verso true
 macro_rules
 | `(tactic| group $[$loc]?) =>
   `(tactic| first

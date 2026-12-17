@@ -40,10 +40,9 @@ There are three attributes being defined here
   these notation classes instead of the projections of the superclasses.
   Example: if `Mul` is tagged with `@[notation_class]` then the projection used for `Semigroup`
   will be `fun α hα ↦ @Mul.mul α (@Semigroup.toMul α hα)` instead of `@Semigroup.mul`.
-  \[this is not correctly implemented in Lean 4 yet\]
+  (this is not correctly implemented in Lean 4 yet)
 
 ### Possible Future Improvements
-
 * If multiple declarations are generated from a `simps` without explicit projection names, then
   only the first one is shown when mousing over `simps`.
 
@@ -152,17 +151,15 @@ syntax simpsConfig := many(simpsConfigItem)
 /-- Arguments to `@[simps]` attribute. -/
 syntax simpsArgsRest := simpsConfig (ppSpace ident)*
 
-
-set_option doc.verso false
 /-- The `@[simps]` attribute automatically derives lemmas specifying the projections of this
 declaration.
 
 Example:
-```lean
+```code lean
 @[simps] def foo : ℕ × ℤ := (1, 2)
 ```
 derives two `simp` lemmas:
-```lean
+```code lean
 @[simp] lemma foo_fst : foo.fst = 1
 @[simp] lemma foo_snd : foo.snd = 2
 ```
@@ -174,16 +171,16 @@ derives two `simp` lemmas:
 * If the structure is a class that has an instance to a notation class, like `Neg` or `Mul`,
   then this notation is used instead of the corresponding projection.
 * You can specify custom projections, by giving a declaration with name
-  `{StructureName}.Simps.{projectionName}`. See Note [custom simps projection].
+  `{StructureName}.Simps.{projectionName}`. See note "custom simps projection" below.
 
   Example:
-  ```lean
+  ```code lean
   def Equiv.Simps.invFun (e : α ≃ β) : β → α := e.symm
   @[simps] def Equiv.trans (e₁ : α ≃ β) (e₂ : β ≃ γ) : α ≃ γ :=
   ⟨e₂ ∘ e₁, e₁.symm ∘ e₂.symm⟩
   ```
   generates
-  ```
+  ```code lean
   @[simp] lemma Equiv.trans_toFun : ∀ {α β γ} (e₁ e₂) (a : α), ⇑(e₁.trans e₂) a = (⇑e₂ ∘ ⇑e₁) a
   @[simp] lemma Equiv.trans_invFun : ∀ {α β γ} (e₁ e₂) (a : γ),
     ⇑((e₁.trans e₂).symm) a = (⇑(e₁.symm) ∘ ⇑(e₂.symm)) a
@@ -201,12 +198,12 @@ derives two `simp` lemmas:
     `Simps.Config.notRecursive` to override this behavior.
 
   Example:
-  ```lean
+  ```code lean
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```lean
+  ```code lean
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_snd_fst : foo.snd.fst = 3
   @[simp] lemma foo_snd_snd : foo.snd.snd = 4
@@ -218,12 +215,12 @@ derives two `simp` lemmas:
   This will create a lemma of the form `foo.proj1.proj2.proj3 = ...`.
 
   Example:
-  ```lean
+  ```code lean
   structure MyProd (α β : Type*) := (fst : α) (snd : β)
   @[simps fst fst_fst snd] def foo : Prod ℕ ℕ × MyProd ℕ ℕ := ⟨⟨1, 2⟩, 3, 4⟩
   ```
   generates
-  ```lean
+  ```code lean
   @[simp] lemma foo_fst : foo.fst = (1, 2)
   @[simp] lemma foo_fst_fst : foo.fst.fst = 1
   @[simp] lemma foo_snd : foo.snd = {fst := 3, snd := 4}
@@ -231,13 +228,13 @@ derives two `simp` lemmas:
 * If one of the values is an eta-expanded structure, we will eta-reduce this structure.
 
   Example:
-  ```lean
+  ```code lean
   structure EquivPlusData (α β) extends α ≃ β where
     data : Bool
   @[simps] def EquivPlusData.rfl {α} : EquivPlusData α α := { Equiv.refl α with data := true }
   ```
   generates the following:
-  ```lean
+  ```code lean
   @[simp] lemma bar_toEquiv : ∀ {α : Sort*}, bar.toEquiv = Equiv.refl α
   @[simp] lemma bar_data : ∀ {α : Sort*}, bar.data = true
   ```
@@ -262,8 +259,6 @@ derives two `simp` lemmas:
   (this likely never happens, so is not included in the official doc). -/
 syntax (name := simps) "simps" "!"? "?"? simpsArgsRest : attr
 
-
-set_option doc.verso true
 @[inherit_doc simps] macro "simps?"  rest:simpsArgsRest : attr => `(attr| simps   ? $rest)
 @[inherit_doc simps] macro "simps!"  rest:simpsArgsRest : attr => `(attr| simps !   $rest)
 @[inherit_doc simps] macro "simps!?" rest:simpsArgsRest : attr => `(attr| simps ! ? $rest)
@@ -343,7 +338,7 @@ Some common uses:
   `initialize_simps_projections` after defining the `DFunLike` instance (or instance that implies
   a `DFunLike` instance).
 
-  ```
+  ```code lean
     @[macro_inline]
     instance {mM : Mul M} {mN : Mul N} : FunLike (MulHom M N) M N := ...
     initialize_simps_projections MulHom (toFun → apply)
@@ -356,7 +351,7 @@ Some common uses:
 * You can also initialize to use both, in which case you have to choose which one to use by default,
   by using either of the following
 
-  ```
+  ```code lean
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -coe)
     initialize_simps_projections MulHom (toFun → apply, toFun → coe, as_prefix coe, -apply)
   ```
@@ -367,13 +362,13 @@ Some common uses:
   then `initialize_simps_projections` will automatically find any `DFunLike` coercions
   that will be used as the default projection for the `toFun` field.
 
-  ```
+  ```code lean
     initialize_simps_projections relEmbedding (toFun → apply)
   ```
 * If you have an isomorphism-like structure (like `Equiv`) you often want to define a custom
   projection for the inverse:
 
-  ```
+  ```code lean
     def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
     initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
   ```
@@ -427,7 +422,7 @@ structure, used by the `@[simps]` attribute.
 
 * You can generate this with the command `initialize_simps_projections`.
 * If not generated, the `@[simps]` attribute will generate this automatically.
-* To change the default value, see Note \[custom simps projection\].
+* To change the default value, see note "custom simps projection" below.
 * The first argument is the list of names of the universe variables used in the structure
 * The second argument is an array that consists of the projection data for each projection.
 -/
@@ -570,25 +565,21 @@ partial def getCompositeOfProjectionsAux (proj : String) (e : Expr) (pos : Array
   forallTelescopeReducing type fun typeArgs _tgt ↦ do
     getCompositeOfProjectionsAux projRest (mkAppN newE typeArgs) newPos (args ++ typeArgs)
 
-/--
-Suppose we are given a structure `str` and a projection `proj`, that could be multiple nested
+/-- Suppose we are given a structure `str` and a projection `proj`, that could be multiple nested
 projections (separated by `_`), where each projection could be a projection of a parent structure.
 This function returns an expression that is the composition of these projections and a
 list of natural numbers, that are the projection numbers of the applied projections.
 Note that this function is similar to elaborating dot notation, but it can do a little more.
 
 Example: if we do
-
-```
+```code lean
 structure gradedFun (A : ℕ → Type*) where
   toFun := ∀ i j, A i →+ A j →+ A (i + j)
 initialize_simps_projections (toFun_toFun_toFun → myMul)
 ```
-
 we will be able to generate the "projection"
-`fun {A} (f : gradedFun A) (x : A i) (y : A j) ↦ ↑(↑(f.toFun i j) x) y`,
-which projection notation cannot do.
--/
+  `fun {A} (f : gradedFun A) (x : A i) (y : A j) ↦ ↑(↑(f.toFun i j) x) y`,
+which projection notation cannot do. -/
 def getCompositeOfProjections (structName : Name) (proj : String) : MetaM (Expr × Array Nat) := do
   let strExpr ← mkConstWithLevelParams structName
   let type ← inferType strExpr
@@ -715,17 +706,15 @@ def checkForUnusedCustomProjs (stx : Syntax) (str : Name) (projs : Array ParsedP
       Not all of the custom declarations {customDeclarations} are used. Double check the \
       spelling, and use `?` to get more information."
 
-/--
-If a structure has a field that corresponds to a coercion to functions or sets, or corresponds
-to notation, find the custom projection that uses this coercion or notation.
-Returns the custom projection and the name of the projection used.
+/-- If a structure has a field that corresponds to a coercion to functions or sets, or corresponds
+  to notation, find the custom projection that uses this coercion or notation.
+  Returns the custom projection and the name of the projection used.
 
 We catch most errors this function causes, so that we don't fail if an unrelated projection has
 an applicable name. (e.g. `Iso.inv`)
 
 Implementation note: getting rid of TermElabM is tricky, since `Expr.mkAppOptM` doesn't allow to
-keep metavariables around, which are necessary for `OutParam`.
--/
+keep metavariables around, which are necessary for `OutParam`. -/
 def findAutomaticProjectionsAux (str : Name) (proj : ParsedProjectionData) (args : Array Expr) :
     TermElabM <| Option (Expr × Name) := do
   if let some ⟨className, isNotation, findArgs⟩ :=
@@ -813,7 +802,7 @@ are three cases
 * Otherwise, the projection of the structure is chosen.
   For example: ``getRawProjections env `Prod`` gives the default projections.
 
-  ```
+  ```code lean
   ([u, v], [(`fst, `(Prod.fst.{u v}), [0], true, false),
      (`snd, `(@Prod.snd.{u v}), [1], true, false)])
   ```
@@ -862,15 +851,13 @@ def getRawProjections (stx : Syntax) (str : Name) (traceIfExists : Bool := false
   trace[simps.debug] "Generated raw projection data:{indentD <| toMessageData (rawLevels, projs)}"
   pure (rawLevels, projs)
 
-
-set_option doc.verso false
 library_note «custom simps projection» /--
 You can specify custom projections for the `@[simps]` attribute.
 To do this for the projection `MyStructure.originalProjection` by adding a declaration
 `MyStructure.Simps.myProjection` that is definitionally equal to
 `MyStructure.originalProjection` but has the projection in the desired (simp-normal) form.
 Then you can call
-```
+```code lean
 initialize_simps_projections (originalProjection → myProjection, ...)
 ```
 to register this projection. See `elabInitializeSimpsProjections` for more information.
@@ -883,8 +870,6 @@ are definitionally equal to a projection of the structure (but not when they are
 composite of multiple projections).
 -/
 
-
-set_option doc.verso true
 /-- Parse a rule for `initialize_simps_projections`. It is `<name>→<name>`, `-<name>`, `+<name>`
 or `as_prefix <name>`. -/
 def elabSimpsRule : Syntax → CommandElabM ProjectionRule
@@ -946,46 +931,39 @@ declare_core_config_elab elabSimpsConfig Config where
     | _ =>
       throwErrorAt item.value "Expecting a list of one or more attributes."
 
-/--
-`instantiateLambdasOrApps es e` instantiates lambdas in `e` by expressions from `es`.
+/-- `instantiateLambdasOrApps es e` instantiates lambdas in `e` by expressions from `es`.
 If the length of `es` is larger than the number of lambdas in `e`,
 then the term is applied to the remaining terms.
 Also reduces head let-expressions in `e`, including those after instantiating all lambdas.
 
-This is very similar to `expr.substs`, but this also reduces head let-expressions.
--/
+This is very similar to `expr.substs`, but this also reduces head let-expressions. -/
 partial def _root_.Lean.Expr.instantiateLambdasOrApps (es : Array Expr) (e : Expr) : Expr :=
   e.betaRev es.reverse true -- check if this is what I want
 
-/--
-Get the projections of a structure used by `@[simps]` applied to the appropriate arguments.
+/-- Get the projections of a structure used by `@[simps]` applied to the appropriate arguments.
 Returns a list of tuples
-
 ```
 (corresponding right-hand-side, given projection name, projection Expression,
   future projection numbers, used by default, is prefix)
 ```
-
 (where all fields except the first are packed in a `ProjectionData` structure)
 one for each projection. The given projection name is the name for the projection used by the user
 used to generate (and parse) projection names. For example, in the structure
 
-Example 1: ``getProjectionExprs env `(α × β) `(⟨x, y⟩)`` will give the output
+  Example 1: ``getProjectionExprs env `(α × β) `(⟨x, y⟩)`` will give the output
+  ```code lean
+    [(`(x), `fst, `(@Prod.fst.{u v} α β), [], true, false),
+     (`(y), `snd, `(@Prod.snd.{u v} α β), [], true, false)]
+  ```
 
-```
-  [(`(x), `fst, `(@Prod.fst.{u v} α β), [], true, false),
-   (`(y), `snd, `(@Prod.snd.{u v} α β), [], true, false)]
-```
-
-Example 2: ``getProjectionExprs env `(α ≃ α) `(⟨id, id, fun _ ↦ rfl, fun _ ↦ rfl⟩)``
-will give the output
-
-```
-  [(`(id), `apply, (Equiv.toFun), [], true, false),
-   (`(id), `symm_apply, (fun e ↦ e.symm.toFun), [], true, false),
-   ...,
-   ...]
-```
+  Example 2: ``getProjectionExprs env `(α ≃ α) `(⟨id, id, fun _ ↦ rfl, fun _ ↦ rfl⟩)``
+  will give the output
+  ```code lean
+    [(`(id), `apply, (Equiv.toFun), [], true, false),
+     (`(id), `symm_apply, (fun e ↦ e.symm.toFun), [], true, false),
+     ...,
+     ...]
+  ```
 -/
 def getProjectionExprs (stx : Syntax) (tgt : Expr) (rhs : Expr) (cfg : Config) :
     MetaM <| Array <| Expr × ProjectionData := do

@@ -17,8 +17,7 @@ public import Mathlib.Topology.ContinuousMap.ContinuousMapZero.Unitization
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# Instances of the continuous functional calculus
+/-! # Instances of the continuous functional calculus
 
 ## Main theorems
 
@@ -49,7 +48,9 @@ noncomputable section
 local notation "σₙ" => quasispectrum
 local notation "σ" => spectrum
 
-/-! # Pull back a non-unital instance from a unital one on the unitization -/
+/-!
+### Pull back a non-unital instance from a unital one on the unitization
+-/
 
 section RCLike
 
@@ -64,15 +65,13 @@ variable [ClosedEmbeddingContinuousFunctionalCalculus 𝕜 (Unitization 𝕜 A) 
 
 open scoped ContinuousMapZero
 
-
-set_option doc.verso false
 open Unitization in
 /--
 This is an auxiliary definition used for constructing an instance of the non-unital continuous
 functional calculus given an instance of the unital one on the unitization.
 
 This is the natural non-unital star homomorphism obtained from the chain
-```lean
+```code lean
 calc
   C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] C(σₙ 𝕜 a, 𝕜) := ContinuousMapZero.toContinuousMapHom
   _             ≃⋆[𝕜] C(σ 𝕜 (↑a : A⁺¹), 𝕜) := Homeomorph.compStarAlgEquiv'
@@ -88,8 +87,6 @@ functional calculus.
         (quasispectrum_eq_spectrum_inr' 𝕜 𝕜 a).symm).toNonUnitalStarAlgHom
     |>.comp ContinuousMapZero.toContinuousMapHom
 
-
-set_option doc.verso true
 lemma cfcₙAux_id : cfcₙAux hp₁ a ha (.id _) = a := cfcHom_id (hp₁.mpr ha)
 
 lemma continuous_cfcₙAux : Continuous (cfcₙAux hp₁ a ha) :=
@@ -240,14 +237,12 @@ namespace Unitization
 
 variable (x : Unitization 𝕜 A) (hx : p x.snd)
 
-
-set_option doc.verso false
 /--
 This is an auxiliary definition used for constructing an instance of the unital continuous
 functional calculus on `Unitization 𝕜 A` given an instance of the non-unital one on `A`.
 
 This is the natural star homomorphism obtained from the chain
-```lean
+```code lean
 calc
   C(σ 𝕜 x, 𝕜) ≃⋆ₐ[𝕜] C(σₙ 𝕜 x.snd, 𝕜) := Homeomorph.compStarAlgEquiv'
   _           ≃⋆ₐ[𝕜] Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ :=
@@ -262,8 +257,6 @@ private def cfcAux : C(σ 𝕜 x, 𝕜) →⋆ₐ[𝕜] Unitization 𝕜 A :=
     (unitizationStarAlgEquiv (σₙ 𝕜 x.snd) 𝕜).symm.toStarAlgHom.comp
       (Homeomorph.compStarAlgEquiv' 𝕜 𝕜 (quasispectrumHomeomorphSpectrum x)).toStarAlgHom
 
-
-set_option doc.verso true
 private lemma toProd_cfcAux (f : C(σ 𝕜 x, 𝕜)) :
     (cfcAux x hx f).toProd =
       (f ⟨x.fst, fst_mem_spectrum x⟩,
@@ -335,7 +328,9 @@ end StandardInstances
 
 end RCLikeUnitization
 
-/-! # Continuous functional calculus for selfadjoint elements -/
+/-!
+### Continuous functional calculus for selfadjoint elements
+-/
 
 section SelfAdjointNonUnital
 
@@ -393,7 +388,9 @@ instance IsSelfAdjoint.instContinuousFunctionalCalculus :
 
 end SelfAdjointUnital
 
-/-! # Continuous functional calculus for nonnegative elements -/
+/-!
+### Continuous functional calculus for nonnegative elements
+-/
 
 section Nonneg
 
@@ -470,7 +467,9 @@ theorem IsStrictlyPositive.commute_iff {a b : A} (ha : IsStrictlyPositive a)
 
 end Nonneg
 
-/-! # The restriction of a continuous functional calculus is equal to the original one -/
+/-!
+### The restriction of a continuous functional calculus is equal to the original one
+-/
 section RealEqComplex
 
 variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]

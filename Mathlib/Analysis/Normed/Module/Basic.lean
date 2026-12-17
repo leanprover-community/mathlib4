@@ -55,7 +55,7 @@ instance (priority := 100) NormedSpace.toNormSMulClass : NormSMulClass 𝕜 E :=
 
 /--
 This is a shortcut instance, which was found to help with performance in
-https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Normed.20modules/near/516757412.
+{url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Normed.20modules/near/516757412`.
 
 It is implied via `NormedSpace.toNormSMulClass`.
 -/
@@ -190,12 +190,10 @@ instance (priority := 75) SubmoduleClass.toNormedSpace : NormedSpace 𝕜 s wher
 
 end SeminormedAddCommGroup
 
-/--
-A linear map from a `Module` to a `NormedSpace` induces a `NormedSpace` structure on the
+/-- A linear map from a `Module` to a `NormedSpace` induces a `NormedSpace` structure on the
 domain, using the `SeminormedAddCommGroup.induced` norm.
 
-See note \[reducible non-instances\]
--/
+See {library_note}`reducible non-instances` -/
 abbrev NormedSpace.induced {F : Type*} (𝕜 E G : Type*) [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
     [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [FunLike F E G] [LinearMapClass F 𝕜 E G] (f : F) :
     @NormedSpace 𝕜 E _ (SeminormedAddCommGroup.induced E G f) :=
@@ -268,13 +266,12 @@ end NormedSpace
 
 section NormedAlgebra
 
-/--
-A normed algebra `𝕜'` over `𝕜` is normed module that is also an algebra.
+/-- A normed algebra `𝕜'` over `𝕜` is normed module that is also an algebra.
 
 See the implementation notes for `Algebra` for a discussion about non-unital algebras. Following
 the strategy there, a non-unital _normed_ algebra can be written as:
-
 ```lean
+variable {𝕜 𝕜' : Type*}
 variable [NormedField 𝕜] [NonUnitalSeminormedRing 𝕜']
 variable [NormedSpace 𝕜 𝕜'] [SMulCommClass 𝕜 𝕜' 𝕜'] [IsScalarTower 𝕜 𝕜' 𝕜']
 ```
@@ -430,12 +427,10 @@ instance MulOpposite.instNormedAlgebra {E : Type*} [SeminormedRing E] [NormedAlg
 
 end NormedAlgebra
 
-/--
-A non-unital algebra homomorphism from an `Algebra` to a `NormedAlgebra` induces a
+/-- A non-unital algebra homomorphism from an `Algebra` to a `NormedAlgebra` induces a
 `NormedAlgebra` structure on the domain, using the `SeminormedRing.induced` norm.
 
-See note \[reducible non-instances\]
--/
+See {library_note}`reducible non-instances` -/
 abbrev NormedAlgebra.induced {F : Type*} (𝕜 R S : Type*) [NormedField 𝕜] [Ring R] [Algebra 𝕜 R]
     [SeminormedRing S] [NormedAlgebra 𝕜 S] [FunLike F R S] [NonUnitalAlgHomClass F 𝕜 R S]
     (f : F) :
@@ -509,15 +504,14 @@ variable (𝕜 𝕜' E)
 variable [NormedField 𝕜] [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
   [SeminormedAddCommGroup E] [NormedSpace 𝕜' E]
 
-/--
-Warning: This declaration should be used judiciously.
+/-- Warning: This declaration should be used judiciously.
 Please consider using `IsScalarTower` instead.
 
 This definition allows the `RestrictScalars.normedSpace` instance to be put directly on `E`
 rather on `RestrictScalars 𝕜 𝕜' E`. This would be a very bad instance; both because `𝕜'` cannot be
 inferred, and because it is likely to create instance diamonds.
 
-See Note \[reducible non-instances\].
+See {library_note}`reducible non-instances`.
 -/
 @[instance_reducible]
 def NormedSpace.restrictScalars : NormedSpace 𝕜 E :=
@@ -554,15 +548,14 @@ variable (𝕜 𝕜' E)
 variable [NormedField 𝕜] [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
   [SeminormedRing E] [NormedAlgebra 𝕜' E]
 
-/--
-Warning: This declaration should be used judiciously.
+/-- Warning: This declaration should be used judiciously.
 Please consider using `IsScalarTower` instead.
 
 This definition allows the `RestrictScalars.normedAlgebra` instance to be put directly on `E`
 rather on `RestrictScalars 𝕜 𝕜' E`. This would be a very bad instance; both because `𝕜'` cannot be
 inferred, and because it is likely to create instance diamonds.
 
-See Note \[reducible non-instances\].
+See {library_note}`reducible non-instances`.
 -/
 @[instance_reducible]
 def NormedAlgebra.restrictScalars : NormedAlgebra 𝕜 E :=
@@ -588,7 +581,7 @@ end RestrictScalars
 
 section Core
 /-!
-# Structures for constructing new normed spaces
+## Structures for constructing new normed spaces
 
 This section contains tools meant for constructing new normed spaces. These allow one to easily
 construct all the relevant instances (distances measures, etc) while proving only a minimal
@@ -608,11 +601,9 @@ structure SeminormedSpace.Core (𝕜 : Type*) (E : Type*) [NormedField 𝕜] [Ad
   norm_smul (c : 𝕜) (x : E) : ‖c • x‖ = ‖c‖ * ‖x‖
   norm_triangle (x y : E) : ‖x + y‖ ≤ ‖x‖ + ‖y‖
 
-/--
-Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core`. Note that
+/-- Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core`. Note that
 if this is used to define an instance on a type, it also provides a new uniformity and
-topology on the type. See note \[reducible non-instances\].
--/
+topology on the type. See {library_note}`reducible non-instances`. -/
 abbrev PseudoMetricSpace.ofSeminormedSpaceCore {𝕜 E : Type*} [NormedField 𝕜] [AddCommGroup E]
     [Norm E] [Module 𝕜 E] (core : SeminormedSpace.Core 𝕜 E) :
     PseudoMetricSpace E where
@@ -635,21 +626,17 @@ abbrev PseudoMetricSpace.ofSeminormedSpaceCore {𝕜 E : Type*} [NormedField �
     exact core.norm_triangle _ _
   edist_dist x y := by exact (ENNReal.ofReal_eq_coe_nnreal _).symm
 
-/--
-Produces a `PseudoEMetricSpace E` instance from a `SeminormedSpace.Core`. Note that
+/-- Produces a `PseudoEMetricSpace E` instance from a `SeminormedSpace.Core`. Note that
 if this is used to define an instance on a type, it also provides a new uniformity and
-topology on the type. See note \[reducible non-instances\].
--/
+topology on the type. See {library_note}`reducible non-instances`. -/
 abbrev PseudoEMetricSpace.ofSeminormedSpaceCore {𝕜 E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E]
     (core : SeminormedSpace.Core 𝕜 E) : PseudoEMetricSpace E :=
   (PseudoMetricSpace.ofSeminormedSpaceCore core).toPseudoEMetricSpace
 
-/--
-Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
+/-- Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
 already has an existing uniform space structure. This requires a proof that the uniformity induced
-by the norm is equal to the preexisting uniformity. See note \[reducible non-instances\].
--/
+by the norm is equal to the preexisting uniformity. See {library_note}`reducible non-instances`. -/
 abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceUniformity {𝕜 E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [U : UniformSpace E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -658,11 +645,9 @@ abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceUniformity {𝕜 E : Type*}
     PseudoMetricSpace E :=
   .replaceUniformity (.ofSeminormedSpaceCore core) H
 
-/--
-Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
+/-- Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
 already has an existing topology. This requires a proof that the topology induced
-by the norm is equal to the preexisting topology. See note \[reducible non-instances\].
--/
+by the norm is equal to the preexisting topology. See {library_note}`reducible non-instances`. -/
 abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceTopology {𝕜 E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [T : TopologicalSpace E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -672,12 +657,10 @@ abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceTopology {𝕜 E : Type*} [
   .replaceTopology (.ofSeminormedSpaceCore core) H
 
 open Bornology in
-/--
-Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
+/-- Produces a `PseudoMetricSpace E` instance from a `SeminormedSpace.Core` on a type that
 already has a preexisting uniform space structure and a preexisting bornology. This requires proofs
 that the uniformity induced by the norm is equal to the preexisting uniformity, and likewise for
-the bornology. See note \[reducible non-instances\].
--/
+the bornology. See {library_note}`reducible non-instances`. -/
 abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceAll {𝕜 E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [U : UniformSpace E] [B : Bornology E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -688,21 +671,18 @@ abbrev PseudoMetricSpace.ofSeminormedSpaceCoreReplaceAll {𝕜 E : Type*} [Norme
     PseudoMetricSpace E :=
   .replaceBornology (.replaceUniformity (.ofSeminormedSpaceCore core) HU) HB
 
-/--
-Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core`. Note that
+/-- Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core`. Note that
 if this is used to define an instance on a type, it also provides a new distance measure from the
 norm.  it must therefore not be used on a type with a preexisting distance measure or topology.
-See note \[reducible non-instances\].
--/
+See {library_note}`reducible non-instances`. -/
 abbrev SeminormedAddCommGroup.ofCore {𝕜 : Type*} {E : Type*} [NormedField 𝕜] [AddCommGroup E]
     [Norm E] [Module 𝕜 E] (core : SeminormedSpace.Core 𝕜 E) : SeminormedAddCommGroup E :=
   { PseudoMetricSpace.ofSeminormedSpaceCore core with }
 
-/--
-Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
+/-- Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
 that already has an existing uniform space structure. This requires a proof that the uniformity
-induced by the norm is equal to the preexisting uniformity. See note \[reducible non-instances\].
--/
+induced by the norm is equal to the preexisting uniformity.
+See {library_note}`reducible non-instances`. -/
 abbrev SeminormedAddCommGroup.ofCoreReplaceUniformity {𝕜 : Type*} {E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [U : UniformSpace E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -711,11 +691,10 @@ abbrev SeminormedAddCommGroup.ofCoreReplaceUniformity {𝕜 : Type*} {E : Type*}
     SeminormedAddCommGroup E :=
   { PseudoMetricSpace.ofSeminormedSpaceCoreReplaceUniformity core H with }
 
-/--
-Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
+/-- Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
 that already has an existing topology. This requires a proof that the uniformity
-induced by the norm is equal to the preexisting uniformity. See note \[reducible non-instances\].
--/
+induced by the norm is equal to the preexisting uniformity.
+See {library_note}`reducible non-instances`. -/
 abbrev SeminormedAddCommGroup.ofCoreReplaceTopology {𝕜 : Type*} {E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [T : TopologicalSpace E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -725,12 +704,10 @@ abbrev SeminormedAddCommGroup.ofCoreReplaceTopology {𝕜 : Type*} {E : Type*} [
   { PseudoMetricSpace.ofSeminormedSpaceCoreReplaceTopology core H with }
 
 open Bornology in
-/--
-Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
+/-- Produces a `SeminormedAddCommGroup E` instance from a `SeminormedSpace.Core` on a type
 that already has a preexisting uniform space structure and a preexisting bornology. This requires
 proofs that the uniformity induced by the norm is equal to the preexisting uniformity, and likewise
-for the bornology. See note \[reducible non-instances\].
--/
+for the bornology. See {library_note}`reducible non-instances`. -/
 abbrev SeminormedAddCommGroup.ofCoreReplaceAll {𝕜 : Type*} {E : Type*} [NormedField 𝕜]
     [AddCommGroup E] [Norm E] [Module 𝕜 E] [U : UniformSpace E] [B : Bornology E]
     (core : SeminormedSpace.Core 𝕜 E)
@@ -751,12 +728,10 @@ structure NormedSpace.Core (𝕜 : Type*) (E : Type*)
 
 variable {𝕜 : Type*} {E : Type*} [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] [Norm E]
 
-/--
-Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core`. Note that if this is
+/-- Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core`. Note that if this is
 used to define an instance on a type, it also provides a new distance measure from the norm.
 it must therefore not be used on a type with a preexisting distance measure.
-See note \[reducible non-instances\].
--/
+See {library_note}`reducible non-instances`. -/
 abbrev NormedAddCommGroup.ofCore (core : NormedSpace.Core 𝕜 E) : NormedAddCommGroup E :=
   { SeminormedAddCommGroup.ofCore core.toCore with
     eq_of_dist_eq_zero := by
@@ -765,11 +740,10 @@ abbrev NormedAddCommGroup.ofCore (core : NormedSpace.Core 𝕜 E) : NormedAddCom
       rw [← sub_eq_zero, ← core.norm_eq_zero_iff, ← norm_neg_add]
       exact h }
 
-/--
-Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
+/-- Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
 that already has an existing uniform space structure. This requires a proof that the uniformity
-induced by the norm is equal to the preexisting uniformity. See note \[reducible non-instances\].
--/
+induced by the norm is equal to the preexisting uniformity.
+See {library_note}`reducible non-instances`. -/
 abbrev NormedAddCommGroup.ofCoreReplaceUniformity [U : UniformSpace E] (core : NormedSpace.Core 𝕜 E)
     (H : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace
       (self := PseudoEMetricSpace.ofSeminormedSpaceCore core.toCore)]) :
@@ -781,11 +755,10 @@ abbrev NormedAddCommGroup.ofCoreReplaceUniformity [U : UniformSpace E] (core : N
       rw [← sub_eq_zero, ← core.norm_eq_zero_iff, ← norm_neg_add]
       exact h }
 
-/--
-Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
+/-- Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
 that already has an existing topology. This requires a proof that the uniformity
-induced by the norm is equal to the preexisting uniformity. See note \[reducible non-instances\].
--/
+induced by the norm is equal to the preexisting uniformity.
+See {library_note}`reducible non-instances`. -/
 abbrev NormedAddCommGroup.ofCoreReplaceTopology [T : TopologicalSpace E]
     (core : NormedSpace.Core 𝕜 E)
     (H : T = (PseudoEMetricSpace.ofSeminormedSpaceCore
@@ -799,12 +772,10 @@ abbrev NormedAddCommGroup.ofCoreReplaceTopology [T : TopologicalSpace E]
       exact h }
 
 open Bornology in
-/--
-Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
+/-- Produces a `NormedAddCommGroup E` instance from a `NormedSpace.Core` on a type
 that already has a preexisting uniform space structure and a preexisting bornology. This requires
 proofs that the uniformity induced by the norm is equal to the preexisting uniformity, and likewise
-for the bornology. See note \[reducible non-instances\].
--/
+for the bornology. See {library_note}`reducible non-instances`. -/
 abbrev NormedAddCommGroup.ofCoreReplaceAll [U : UniformSpace E] [B : Bornology E]
     (core : NormedSpace.Core 𝕜 E)
     (HU : 𝓤[U] = 𝓤[PseudoEMetricSpace.toUniformSpace
@@ -819,11 +790,9 @@ abbrev NormedAddCommGroup.ofCoreReplaceAll [U : UniformSpace E] [B : Bornology E
       rw [← sub_eq_zero, ← core.norm_eq_zero_iff, ← norm_neg_add]
       exact h }
 
-/--
-Produces a `NormedSpace 𝕜 E` instance from a `NormedSpace.Core`. This is meant to be used
+/-- Produces a `NormedSpace 𝕜 E` instance from a `NormedSpace.Core`. This is meant to be used
 on types where the `NormedAddCommGroup E` instance has also been defined using `core`.
-See note \[reducible non-instances\].
--/
+See {library_note}`reducible non-instances`. -/
 abbrev NormedSpace.ofCore {𝕜 : Type*} {E : Type*} [NormedField 𝕜] [SeminormedAddCommGroup E]
     [Module 𝕜 E] (core : NormedSpace.Core 𝕜 E) : NormedSpace 𝕜 E where
   norm_smul_le r x := by rw [core.norm_smul r x]

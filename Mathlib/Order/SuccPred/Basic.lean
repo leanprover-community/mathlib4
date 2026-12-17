@@ -128,7 +128,7 @@ noncomputable def SuccOrder.ofLinearWellFoundedLT [WellFoundedLT α] : SuccOrder
 
 end LinearOrder
 
-/-! # Successor and predecessor orders -/
+/-! ### Successor and predecessor orders -/
 
 namespace Order
 
@@ -649,7 +649,7 @@ theorem isMin_iterate_pred_of_eq_of_ne {n m : ℕ} (h_eq : pred^[n] a = pred^[m]
 
 end Preorder
 
-/-! # Successor-predecessor orders -/
+/-! ### Successor-predecessor orders -/
 
 section SuccPredOrder
 section Preorder
@@ -705,9 +705,7 @@ end Order
 
 open Order
 
-/-!
-# `WithBot`, `WithTop`
-
+/-! ### `WithBot`, `WithTop`
 Adding a greatest/least element to a `SuccOrder` or to a `PredOrder`.
 
 As far as successors and predecessors are concerned, there are four ways to add a bottom or top

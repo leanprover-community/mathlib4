@@ -11,7 +11,6 @@ public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -87,7 +86,7 @@ order isomorphism `α ≃ ℕ` or `α ≃ ℤ`, depending on whether we have `Or
 
 We can provide `SuccOrder α` from `LinearOrder α` and `LocallyFiniteOrder α` using
 
-```lean
+```code lean
 lemma exists_min_greater [LinearOrder α] [LocallyFiniteOrder α] {x ub : α} (hx : x < ub) :
     ∃ lub, x < lub ∧ ∀ y, x < y → lub ≤ y := by
   -- very non-golfed
@@ -258,17 +257,13 @@ protected abbrev IsEmpty.toLocallyFiniteOrder [Preorder α] [IsEmpty α] : Local
   finset_mem_Ioo := isEmptyElim
 
 -- See note [reducible non-instances]
-/--
-An empty type is locally finite.
+/-- An empty type is locally finite.
 
-This is not an instance as it would not be defeq to more specific instances.
--/
+This is not an instance as it would not be defeq to more specific instances. -/
 @[to_dual
-/--
-An empty type is locally finite.
+/-- An empty type is locally finite.
 
-This is not an instance as it would not be defeq to more specific instances.
--/]
+This is not an instance as it would not be defeq to more specific instances. -/]
 protected abbrev IsEmpty.toLocallyFiniteOrderTop [Preorder α] [IsEmpty α] :
     LocallyFiniteOrderTop α where
   finsetIci := isEmptyElim
@@ -276,7 +271,7 @@ protected abbrev IsEmpty.toLocallyFiniteOrderTop [Preorder α] [IsEmpty α] :
   finset_mem_Ici := isEmptyElim
   finset_mem_Ioi := isEmptyElim
 
-/-! ### Intervals as finsets -/
+/-! ## Intervals as finsets -/
 
 namespace Finset
 
@@ -288,33 +283,25 @@ section LocallyFiniteOrder
 
 variable [LocallyFiniteOrder α] {a b x : α}
 
-/--
-The finset $`[a, b]` of elements `x` such that `a ≤ x` and `x ≤ b`. Basically `Set.Icc a b` as a
-finset.
--/
+/-- The finset `[a, b]` of elements `x` such that `a ≤ x` and `x ≤ b`. Basically `Set.Icc a b` as a
+finset. -/
 @[to_dual self (reorder := a b)]
 def Icc (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIcc a b
 
-/--
-The finset $`[a, b)` of elements `x` such that `a ≤ x` and `x < b`. Basically `Set.Ico a b` as a
-finset.
--/
+/-- The finset `[a, b)` of elements `x` such that `a ≤ x` and `x < b`. Basically `Set.Ico a b` as a
+finset. -/
 def Ico (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIco a b
 
-/--
-The finset $`(a, b]` of elements `x` such that `a < x` and `x ≤ b`. Basically `Set.Ioc a b` as a
-finset.
--/
+/-- The finset `(a, b]` of elements `x` such that `a < x` and `x ≤ b`. Basically `Set.Ioc a b` as a
+finset. -/
 @[to_dual existing (reorder := a b)]
 def Ioc (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIoc a b
 
-/--
-The finset $`(a, b)` of elements `x` such that `a < x` and `x < b`. Basically `Set.Ioo a b` as a
-finset.
--/
+/-- The finset `(a, b)` of elements `x` such that `a < x` and `x < b`. Basically `Set.Ioo a b` as a
+finset. -/
 @[to_dual self (reorder := a b)]
 def Ioo (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIoo a b
@@ -373,15 +360,15 @@ section LocallyFiniteOrderTop
 
 variable [LocallyFiniteOrderTop α] {a x : α}
 
-/-- The finset $`[a, ∞)` of elements `x` such that `a ≤ x`. Basically `Set.Ici a` as a finset. -/
+/-- The finset `[a, ∞)` of elements `x` such that `a ≤ x`. Basically `Set.Ici a` as a finset. -/
 @[to_dual
-/-- The finset $`(-∞, b]` of elements `x` such that `x ≤ b`. Basically `Set.Iic b` as a finset. -/]
+/-- The finset `(-∞, b]` of elements `x` such that `x ≤ b`. Basically `Set.Iic b` as a finset. -/]
 def Ici (a : α) : Finset α :=
   LocallyFiniteOrderTop.finsetIci a
 
-/-- The finset $`(a, ∞)` of elements `x` such that `a < x`. Basically `Set.Ioi a` as a finset. -/
+/-- The finset `(a, ∞)` of elements `x` such that `a < x`. Basically `Set.Ioi a` as a finset. -/
 @[to_dual
-/-- The finset $`(-∞, b)` of elements `x` such that `x < b`. Basically `Set.Iio b` as a finset. -/]
+/-- The finset `(-∞, b)` of elements `x` such that `x < b`. Basically `Set.Iio b` as a finset. -/]
 def Ioi (a : α) : Finset α :=
   LocallyFiniteOrderTop.finsetIoi a
 
@@ -517,7 +504,7 @@ meta def elabFinsetBuilderIxx : TermElab
 
 end Mathlib.Meta
 
-/-! ### Finiteness of `Set` intervals -/
+/-! ## Finiteness of `Set` intervals -/
 
 namespace Set
 
@@ -572,7 +559,7 @@ end Lattice
 
 end Set
 
-/-! ### Instances -/
+/-! ## Instances -/
 
 section Preorder
 
@@ -649,7 +636,7 @@ protected noncomputable def OrderEmbedding.locallyFiniteOrder [LocallyFiniteOrde
   finset_mem_Ioc a b x := by rw [mem_preimage, mem_Ioc, f.lt_iff_lt, f.le_iff_le]
   finset_mem_Ioo a b x := by rw [mem_preimage, mem_Ioo, f.lt_iff_lt, f.lt_iff_lt]
 
-/-! ### `OrderDual` -/
+/-! ## `OrderDual` -/
 
 open OrderDual
 
@@ -657,11 +644,9 @@ section LocallyFiniteOrder
 
 variable [LocallyFiniteOrder α] (a b : α)
 
-/--
-Note we define `Icc (toDual a) (toDual b)` as `Icc α _ _ b a` (which has type `Finset α` not
+/-- Note we define `Icc (toDual a) (toDual b)` as `Icc α _ _ b a` (which has type `Finset α` not
 `Finset αᵒᵈ`!) instead of `(Icc b a).map toDual.toEmbedding` as this means the
 following is defeq:
-
 ```
 lemma this : (Icc (toDual (toDual a)) (toDual (toDual b)) :) = (Icc a b :) := rfl
 ```
@@ -718,19 +703,15 @@ section LocallyFiniteOrderTop
 
 variable [LocallyFiniteOrderTop α]
 
-/--
-Note we define `Iic (toDual a)` as `Ici a` (which has type `Finset α` not `Finset αᵒᵈ`!)
+/-- Note we define `Iic (toDual a)` as `Ici a` (which has type `Finset α` not `Finset αᵒᵈ`!)
 instead of `(Ici a).map toDual.toEmbedding` as this means the following is defeq:
-
 ```
 lemma this : (Iic (toDual (toDual a)) :) = (Iic a :) := rfl
 ```
 -/
 @[to_dual
-/--
-Note we define `Ici (toDual a)` as `Iic a` (which has type `Finset α` not `Finset αᵒᵈ`!)
+/-- Note we define `Ici (toDual a)` as `Iic a` (which has type `Finset α` not `Finset αᵒᵈ`!)
 instead of `(Iic a).map toDual.toEmbedding` as this means the following is defeq:
-
 ```
 lemma this : (Ici (toDual (toDual a)) :) = (Ici a :) := rfl
 ```
@@ -765,7 +746,7 @@ lemma Finset.Ioi_ofDual (a : αᵒᵈ) : Ioi (ofDual a) = (Iio a).map ofDual.toE
 
 end LocallyFiniteOrderTop
 
-/-! ### `Prod` -/
+/-! ## `Prod` -/
 
 section LocallyFiniteOrder
 variable [LocallyFiniteOrder α] [LocallyFiniteOrder β] [DecidableLE (α × β)]
@@ -822,7 +803,7 @@ lemma Finset.card_uIcc_prod (x y : α × β) : #(uIcc x y) = #(uIcc x.1 y.1) * #
 end Lattice
 
 /-!
-#### `WithTop`, `WithBot`
+### `WithTop`, `WithBot`
 
 Adding a `⊤` to a locally finite `OrderTop` keeps it locally finite.
 Adding a `⊥` to a locally finite `OrderBot` keeps it locally finite.
@@ -921,7 +902,7 @@ namespace OrderIso
 
 variable [Preorder α] [Preorder β]
 
-/-! #### Transfer locally finite orders across order isomorphisms -/
+/-! ### Transfer locally finite orders across order isomorphisms -/
 
 -- See note [reducible non-instances]
 /-- Transfer `LocallyFiniteOrder` across an `OrderIso`. -/
@@ -946,7 +927,7 @@ abbrev locallyFiniteOrderTop [LocallyFiniteOrderTop β] (f : α ≃o β) : Local
 
 end OrderIso
 
-/-! #### Subtype of a locally finite order -/
+/-! ### Subtype of a locally finite order -/
 
 variable [Preorder α] (p : α → Prop) [DecidablePred p]
 

@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -74,7 +73,7 @@ the first or second argument is a constant. This makes writing chains of `HasDer
 and they more frequently lead to the desired result.
 
 We set up the simplifier so that it can compute the derivative of simple functions. For instance,
-```lean
+```code lean
 example (x : ℝ) :
     deriv (fun x ↦ cos (sin x) * exp x) x = (cos (sin x) - sin (sin x) * cos x) * exp x := by
   simp; ring
@@ -529,13 +528,11 @@ theorem HasDerivAtFilter.isBigO_sub (h : HasDerivAtFilter f f' L) :
 theorem HasDerivAt.isBigO_sub (h : HasDerivAt f f' x) : (f · - f x) =O[𝓝 x] (· - x) :=
   h.hasFDerivAt.isBigO_sub
 
-/--
-This theorem holds for any T2 TVS, see `isClosedEmbedding_smul_left`,
+/-- This theorem holds for any T2 TVS, see `isClosedEmbedding_smul_left`,
 but this would require more imports.
 
 The proof for a TVS is more complicated, and we wouldn't benefit from that form here,
-so we prove a weaker version as a private lemma instead.
--/
+so we prove a weaker version as a private lemma instead. -/
 private lemma isInducing_toSpanSingleton (hf' : f' ≠ 0) :
     Topology.IsInducing (toSpanSingleton 𝕜 f') := by
   refine AntilipschitzWith.isInducing (K := ‖f'‖₊⁻¹) ?_ (map_continuous _)
@@ -601,13 +598,12 @@ theorem Filter.EventuallyEq.hasDerivWithinAt_iff_of_mem (h₁ : f₁ =ᶠ[𝓝[s
   ⟨fun h' ↦ h'.congr_of_eventuallyEq_of_mem h₁.symm hx,
   fun h' ↦ h'.congr_of_eventuallyEq_of_mem h₁ hx⟩
 
-/--
-If `f` has derivative `f'` in the strict sense and `f x' = f₁ x'` near `x`,
+/-- If `f` has derivative `f'` in the strict sense and `f x' = f₁ x'` near `x`,
 then `f₁` has the same derivative in the strict sense.
 
 Note that this lemma assumes `f =ᶠ[𝓝 x] f₁`, while other lemmas in this file assume `f₁ =ᶠ[𝓝 x] f`.
-This is done for backward compatibility, and may change in the future. See [Zulip
-discussion](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/MyProp.2Econgr_*.20lemmas.2C.20LHS.20vs.20RHS/with/572593573).
+This is done for backward compatibility, and may change in the future.
+See [Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/MyProp.2Econgr_*.20lemmas.2C.20LHS.20vs.20RHS/with/572593573).
 -/
 theorem HasStrictDerivAt.congr_of_eventuallyEq (h : HasStrictDerivAt f f' x) (h₁ : f =ᶠ[𝓝 x] f₁) :
     HasStrictDerivAt f₁ f' x :=
@@ -865,13 +861,9 @@ theorem deriv_intCast [IntCast F] (z : ℤ) : deriv (z : 𝕜 → F) = 0 := fune
 theorem deriv_ofNat (n : ℕ) [OfNat F n] : deriv (ofNat(n) : 𝕜 → F) = 0 :=
   funext fun _ => deriv_const _ _
 
-@[simp]
-theorem derivWithin_fun_const : derivWithin (fun _ => c) s = 0 := by
+@[to_fun (attr := simp) derivWithin_fun_const]
+theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 := by
   ext; simp [derivWithin]
-
-@[simp]
-theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 :=
-  derivWithin_fun_const _ _
 
 @[simp]
 theorem derivWithin_zero : derivWithin (0 : 𝕜 → F) s = 0 := derivWithin_const _ _

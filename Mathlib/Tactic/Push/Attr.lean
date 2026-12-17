@@ -86,13 +86,11 @@ initialize pullExt : SimpleScopedEnvExtension PullTheorem (DiscrTree PullTheorem
     addEntry := fun d e => d.insertKeyValue e.1.keys e
   }
 
-
-set_option doc.verso false
 /--
 The `push` attribute is used to tag lemmas that "push" a constant into an expression.
 
 For example:
-```lean
+```code lean
 @[push] theorem log_mul (hx : x ≠ 0) (hy : y ≠ 0) : log (x * y) = log x + log y
 @[push] theorem log_abs : log |x| = log x
 
@@ -111,8 +109,6 @@ To tag the reverse direction of the lemma, use `@[push ←]`.
 -/
 syntax (name := pushAttr) "push" (" ←" <|> " <-")? (&" only")? (ppSpace prio)? : attr
 
-
-set_option doc.verso true
 @[inherit_doc pushAttr]
 initialize registerBuiltinAttribute {
   name := `pushAttr

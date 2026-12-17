@@ -17,7 +17,6 @@ set_option doc.verso.suggestions false
 # Bi-Cartesian squares
 
 `BicartesianSq f g h i` is the proposition that
-
 ```
   W ---f---> X
   |          |
@@ -27,7 +26,6 @@ set_option doc.verso.suggestions false
   Y ---i---> Z
 
 ```
-
 is a pullback square _and_ a pushout square.
 
 We show that the pullback and pushout squares for a biproduct are bi-Cartesian.
@@ -47,9 +45,7 @@ namespace CategoryTheory
 
 variable {C : Type u₁} [Category.{v₁} C]
 
-/--
-A _bi-Cartesian_ square is a commutative square
-
+/-- A _bi-Cartesian_ square is a commutative square
 ```
   W ---f---> X
   |          |
@@ -119,9 +115,7 @@ theorem inl_snd' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_right ?_ (by simp) (of_isBilimit h)
   simp
 
-/--
-The square
-
+/-- The square
 ```
   X --inl--> X ⊞ Y
   |            |
@@ -144,9 +138,7 @@ theorem inr_fst' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_bot ?_ (by simp) (of_isBilimit h)
   simp
 
-/--
-The square
-
+/-- The square
 ```
   Y --inr--> X ⊞ Y
   |            |
@@ -236,9 +228,7 @@ theorem inl_snd' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_left ?_ (by simp) (of_isBilimit h)
   simp
 
-/--
-The square
-
+/-- The square
 ```
   X --inl--> X ⊞ Y
   |            |
@@ -259,9 +249,7 @@ theorem inr_fst' {b : BinaryBicone X Y} (h : b.IsBilimit) :
   refine of_top ?_ (by simp) (of_isBilimit h)
   simp
 
-/--
-The square
-
+/-- The square
 ```
   Y --inr--> X ⊞ Y
   |            |
@@ -322,7 +310,6 @@ end
    v            v
    Y -----0---> 0
 ```
-
 is a bi-Cartesian square.
 -/
 theorem of_is_biproduct₁ {b : BinaryBicone X Y} (h : b.IsBilimit) :
@@ -338,7 +325,6 @@ theorem of_is_biproduct₁ {b : BinaryBicone X Y} (h : b.IsBilimit) :
    v            v
    Y --inr--> X ⊞ Y
 ```
-
 is a bi-Cartesian square.
 -/
 theorem of_is_biproduct₂ {b : BinaryBicone X Y} (h : b.IsBilimit) :

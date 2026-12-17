@@ -36,21 +36,19 @@ Rather than duplicating the API of `TrivSqZeroExt`, this file reuses the functio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dual\_number
+* {url}`https://en.wikipedia.org/wiki/Dual_number`
 -/
 
 @[expose] public section
 
 variable {R A B : Type*}
 
-/--
-The type of dual numbers, numbers of the form $`a + bε` where $`ε^2 = 0`.
-`R[ε]` is notation for `DualNumber R`.
--/
+/-- The type of dual numbers, numbers of the form `a + bε` where $`ε^2 = 0`.
+`R[ε]` is notation for `DualNumber R`. -/
 abbrev DualNumber (R : Type*) : Type _ :=
   TrivSqZeroExt R R
 
-/-- The unit element $`ε` that squares to zero, with notation `ε`. -/
+/-- The unit element `ε` that squares to zero, with notation `ε`. -/
 def DualNumber.eps [Zero R] [One R] : DualNumber R :=
   TrivSqZeroExt.inr 1
 

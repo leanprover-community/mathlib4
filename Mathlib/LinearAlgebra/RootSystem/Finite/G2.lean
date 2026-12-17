@@ -150,14 +150,12 @@ lemma chainBotCoeff_add_chainTopCoeff_le_two [P.IsNotG2] :
   have := IsNotG2.pairingIn_mem_zero_one_two (P := P) (P.chainTopIdx i j) i
   aesop
 
-
-set_option doc.verso false
 /-- For a reduced, crystallographic, irreducible root pairing other than `𝔤₂`, if the sum of two
 roots is a root, they cannot make an acute angle.
 
 To see that this lemma fails for `𝔤₂`, let `α` (short) and `β` (long) be a base. Then the roots
 `α + β` and `2α + β` make an angle `π / 3` even though `3α + 2β` is a root. We can even witness as:
-```lean
+```code lean
 example (P : RootPairing ι R M N) [P.EmbeddedG2] :
     P.pairingIn ℤ (EmbeddedG2.shortAddLong P) (EmbeddedG2.twoShortAddLong P) = 1 := by
   simp
@@ -172,21 +170,17 @@ lemma pairingIn_le_zero_of_root_add_mem [P.IsNotG2] (h : P.root i + P.root j ∈
   rw [← P.chainBotCoeff_sub_chainTopCoeff aux₁]
   lia
 
-
-set_option doc.verso true
 lemma zero_le_pairingIn_of_root_sub_mem [P.IsNotG2] (h : P.root i - P.root j ∈ range P.root) :
     0 ≤ P.pairingIn ℤ i j := by
   replace h : P.root i + P.root (P.reflectionPerm j j) ∈ range P.root := by simpa [← sub_eq_add_neg]
   simpa using P.pairingIn_le_zero_of_root_add_mem h
 
-/--
-For a reduced, crystallographic, irreducible root pairing other than `𝔤₂`, if the sum of two
+/-- For a reduced, crystallographic, irreducible root pairing other than `𝔤₂`, if the sum of two
 roots is a root, the bottom chain coefficient is either one or zero according to whether they are
 perpendicular.
 
 To see that this lemma fails for `𝔤₂`, let `α` (short) and `β` (long) be a base. Then the roots
-`α` and `α + β` provide a counterexample.
--/
+`α` and `α + β` provide a counterexample. -/
 lemma chainBotCoeff_if_one_zero [P.IsNotG2] (h : P.root i + P.root j ∈ range P.root) :
     P.chainBotCoeff i j = if P.pairingIn ℤ i j = 0 then 1 else 0 := by
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap

@@ -23,7 +23,7 @@ we instead show that the homsets are subsingleton.
 
 ## References
 
-* https://ncatlab.org/nlab/show/complete+small+category#in\_classical\_logic
+* {url}`https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic`
 
 ## Tags
 

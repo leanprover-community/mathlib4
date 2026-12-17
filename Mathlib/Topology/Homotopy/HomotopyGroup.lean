@@ -39,7 +39,7 @@ We provide a group instance using path composition and show commutativity when `
 
 * `Ω^M (Ω^N X) ≃ₜ Ω^(M⊕N) X`, and `Ω^M X ≃ₜ Ω^N X` when `M ≃ N`. Similarly for `π_`.
 * Examples with `𝕊^n`: `π_n (𝕊^n) = ℤ`, `π_m (𝕊^n)` trivial for `m < n`.
-* Actions of π\_1 on π\_n.
+* Actions of `π_1` on `π_n`.
 * Lie algebra: `⁅π_(n+1), π_(m+1)⁆` contained in `π_(n+m+1)`.
 -/
 
@@ -63,17 +63,13 @@ def boundary (N : Type*) : Set (I^N) :=
 
 variable {N : Type*} [DecidableEq N]
 
-/--
-The forward direction of the homeomorphism
-between the cube $`I^N` and $`I × I^{N\setminus\{j\}}`.
--/
+/-- The forward direction of the homeomorphism
+  between the cube $`I^N` and $`I × I^{N\setminus\{j\}}`. -/
 abbrev splitAt (i : N) : (I^N) ≃ₜ I × I^{ j // j ≠ i } :=
   funSplitAt I i
 
-/--
-The backward direction of the homeomorphism
-between the cube $`I^N` and $`I × I^{N\setminus\{j\}}`.
--/
+/-- The backward direction of the homeomorphism
+  between the cube $`I^N` and $`I × I^{N\setminus\{j\}}`. -/
 abbrev insertAt (i : N) : (I × I^{ j // j ≠ i }) ≃ₜ I^N :=
   (funSplitAt I i).symm
 

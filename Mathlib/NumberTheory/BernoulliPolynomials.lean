@@ -18,10 +18,10 @@ are an important tool obtained from Bernoulli numbers.
 
 ## Mathematical overview
 
-The $`n`-th Bernoulli polynomial is defined as
-$$`  B_n(X) = ∑_{k = 0}^n {n \choose k} (-1)^k B_k X^{n - k}  `
-where $`B_k` is the $`k`-th Bernoulli number. The Bernoulli polynomials are generating functions,
-$$`  \frac{t e^{tX} }{ e^t - 1} = ∑_{n = 0}^{\infty} B_n(X) \frac{t^n}{n!}  `
+The `n`-th Bernoulli polynomial is defined as
+$$`B_n(X) = ∑_{k = 0}^n {n \choose k} (-1)^k B_k X^{n - k}`
+where $`B_k` is the `k`-th Bernoulli number. The Bernoulli polynomials are generating functions,
+$$`\frac{t e^{tX} }{ e^t - 1} = ∑_{n = 0}^{\infty} B_n(X) \frac{t^n}{n!}`
 
 ## Implementation detail
 
@@ -175,7 +175,7 @@ theorem bernoulli_succ_eval (n p : ℕ) : (bernoulli p.succ).eval (n : ℚ) =
 
 theorem bernoulli_comp_one_add_X (n : ℕ) :
     (bernoulli n).comp (1 + X) = bernoulli n + n • X ^ (n - 1) := by
-  refine Nat.strong_induction_on n fun d hd => ?_
+  induction n using Nat.strong_induction_on with | ind d hd
   cases d with
   | zero => simp
   | succ d =>

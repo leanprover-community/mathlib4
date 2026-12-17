@@ -21,7 +21,7 @@ We derive the so-called _determinant formula_ for `GenContFract`:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Generalized\_continued\_fraction#The\_determinant\_formula
+* {url}`https://en.wikipedia.org/wiki/Generalized_continued_fraction#The_determinant_formula`
 -/
 
 public section

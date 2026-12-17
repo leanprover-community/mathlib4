@@ -14,27 +14,26 @@ import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Group.ULift
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
 # Unique products and related notions
 
-A group `G` has *unique products* if for any two non-empty finite subsets `A, B ⊆ G`, there is an
+A group `G` has _unique products_ if for any two non-empty finite subsets `A, B ⊆ G`, there is an
 element `g ∈ A * B` that can be written uniquely as a product of an element of `A` and an element
 of `B`.  We call the formalization this property `UniqueProds`.  Since the condition requires no
 property of the group operation, we define it for a Type simply satisfying `Mul`.  We also
 introduce the analogous "additive" companion, `UniqueSums`, and link the two so that `to_additive`
 converts `UniqueProds` into `UniqueSums`.
 
-A common way of *proving* that a group satisfies the `UniqueProds/Sums` property is by assuming
+A common way of _proving_ that a group satisfies the `UniqueProds/Sums` property is by assuming
 the existence of some kind of ordering on the group that is well-behaved with respect to the
 group operation and showing that minima/maxima are the "unique products/sums".
 However, the order is just a convenience and is not part of the `UniqueProds/Sums` setup.
 
 Here you can see several examples of Types that have `UniqueSums/Prods`
 (`inferInstance` uses `Covariant.to_uniqueProds_left` and `Covariant.to_uniqueSums_left`).
-```lean
+```code lean
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.PNat.Basic
@@ -53,6 +52,11 @@ example : UniqueProds ℕ+ := inferInstance
 about the grading type and then a generic statement of the form "look at the coefficient of the
 'unique product/sum'".
 The file `Algebra/MonoidAlgebra/NoZeroDivisors` contains several examples of this use.
+
+## References
+
+* {cite "Strojnowski1980"}[A. Strojnowski, _A note on u.p. groups_]
+* {cite "Okninski1991"}[J. Okniński, _Semigroup Algebras_]
 -/
 
 @[expose] public section
@@ -158,17 +162,13 @@ theorem mulHom_preimage (f : G →ₙ* H) (hf : Function.Injective f) (a0 b0 : G
   fun a b ha hb ab ↦ hf ab
     (h (Finset.mem_image_of_mem f ha) (Finset.mem_image_of_mem f hb) <| by simp_rw [← map_mul, ab])
 
-/--
-`Unique_Mul` is preserved under multiplicative maps that are injective.
+/-- `Unique_Mul` is preserved under multiplicative maps that are injective.
 
-See `UniqueMul.mulHom_map_iff` for a version with swapped bundling.
--/
+See `UniqueMul.mulHom_map_iff` for a version with swapped bundling. -/
 @[to_additive
-      /--
-      `UniqueAdd` is preserved under additive maps that are injective.
+      /-- `UniqueAdd` is preserved under additive maps that are injective.
 
-      See `UniqueAdd.addHom_map_iff` for a version with swapped bundling.
-      -/]
+See `UniqueAdd.addHom_map_iff` for a version with swapped bundling. -/]
 theorem mulHom_image_iff [DecidableEq H] (f : G →ₙ* H) (hf : Function.Injective f) :
     UniqueMul (A.image f) (B.image f) (f a0) (f b0) ↔ UniqueMul A B a0 b0 :=
   ⟨of_mulHom_image f fun _ _ _ _ _ ↦ .imp (hf ·) (hf ·), fun h _ _ ↦ by
@@ -177,17 +177,13 @@ theorem mulHom_image_iff [DecidableEq H] (f : G →ₙ* H) (hf : Function.Inject
     simp_rw [← map_mul, hf.eq_iff] at ab ⊢
     exact h aA bB ab⟩
 
-/--
-`UniqueMul` is preserved under embeddings that are multiplicative.
+/-- `UniqueMul` is preserved under embeddings that are multiplicative.
 
-See `UniqueMul.mulHom_image_iff` for a version with swapped bundling.
--/
+See `UniqueMul.mulHom_image_iff` for a version with swapped bundling. -/
 @[to_additive
-      /--
-      `UniqueAdd` is preserved under embeddings that are additive.
+      /-- `UniqueAdd` is preserved under embeddings that are additive.
 
-      See `UniqueAdd.addHom_image_iff` for a version with swapped bundling.
-      -/]
+See `UniqueAdd.addHom_image_iff` for a version with swapped bundling. -/]
 theorem mulHom_map_iff (f : G ↪ H) (mul : ∀ x y, f (x * y) = f x * f y) :
     UniqueMul (A.map f) (B.map f) (f a0) (f b0) ↔ UniqueMul A B a0 b0 := by
   classical simp_rw [← mulHom_image_iff ⟨f, mul⟩ f.inj', Finset.map_eq_image]; rfl
@@ -365,7 +361,7 @@ open MulOpposite in
   mul_right_cancel _ _ _ h :=
     op_injective <| toIsLeftCancelMul.mul_left_cancel _ <| unop_injective h
 
-/-! Two theorems in [Andrzej Strojnowski, *A note on u.p. groups*][Strojnowski1980] -/
+/-! Two theorems in {cite "Strojnowski1980"}[Strojnowski 1980] -/
 
 /-- `UniqueProds G` says that for any two nonempty `Finset`s `A` and `B` in `G`, `A × B`
   contains a unique pair with the `UniqueMul` property. Strojnowski showed that if `G` is
@@ -385,12 +381,10 @@ open MulOpposite in
     · rw [mul_assoc b1, ← mul_assoc a, he, mul_assoc a1, ← mul_assoc b1]
     exact ⟨mul_left_cancel hu.1, mul_right_cancel hu.2⟩
 
-/--
-If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
-For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
-but not `TwoUniqueProds`, see Example 10.13 in
-\[J. Okniński, _Semigroup Algebras_\]\[Okninski1991\].
--/
+/-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
+  For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
+  but not `TwoUniqueProds`, see Example 10.13 in
+  {cite "Okninski1991"}[Okniński 1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by

@@ -70,7 +70,7 @@ section invOneSubPow
 variable (S : Type*) [CommRing S] (d : ℕ)
 
 /--
-(1 + X + X^2 + ...) \* (1 - X) = 1.
+`(1 + X + X^2 + ...) * (1 - X) = 1`.
 
 Note that the power series `1 + X + X^2 + ...` is written as `mk 1` where `1` is the constant
 function so that `mk 1` is the power series with all coefficients equal to one.

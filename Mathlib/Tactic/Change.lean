@@ -27,23 +27,19 @@ public meta section
 
 namespace Mathlib.Tactic
 
-
-set_option doc.verso false
 /-- `change? term` unifies `term` with the current goal, then suggests explicit `change` syntax
 that uses the resulting unified term.
 
 If `term` is not present, `change?` suggests the current goal itself. This is useful after tactics
 which transform the goal while maintaining definitional equality, such as `dsimp`; those preceding
 tactic calls can then be deleted.
-```lean
+```code lean
 example : (fun x : Nat => x) 0 = 1 := by
   change? 0 = _  -- `Try this: change 0 = 1`
 ```
 -/
 syntax (name := change?) "change?" (ppSpace colGt term)? : tactic
 
-
-set_option doc.verso true
 open Lean Meta Elab.Tactic Meta.Tactic.TryThis in
 elab_rules : tactic
 | `(tactic|change?%$tk $[$sop:term]?) => withMainContext do

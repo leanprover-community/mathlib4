@@ -8,7 +8,6 @@ module
 public import Mathlib.Order.Defs.LinearOrder
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -19,13 +18,13 @@ from Std ones.
 
 When all instances are present, the factories may be used without arguments:
 
-```lean
+```code lean
 instance : LinearOrder X := .ofStd X
 ```
 
 Otherwise, it may be necessary to provide some instances manually:
 
-```lean
+```code lean
 instance : LinearOrder X := .ofStd X
   { lawfulOrderOrd := sorry }
 ```

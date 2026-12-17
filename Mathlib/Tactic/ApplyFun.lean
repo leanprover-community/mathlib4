@@ -180,8 +180,6 @@ def applyFunTarget (f : Term) (using? : Option Term) (g : MVarId) : TacticM (Lis
     return [g'.mvarId!, ginj.mvarId!] ++ gs
   | _ => applyFunTargetFailure f
 
-
-set_option doc.verso false
 /--
 Apply a function to an equality or inequality in either a local hypothesis or the goal.
 
@@ -205,7 +203,7 @@ Apply a function to an equality or inequality in either a local hypothesis or th
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
 
 Typical usage is:
-```lean
+```code lean
 open Function
 
 example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :
@@ -220,8 +218,6 @@ placeholders. Named placeholders (like `?a` or `?_`) will produce new goals.
 -/
 syntax (name := applyFun) "apply_fun " term (location)? (" using " term)? : tactic
 
-
-set_option doc.verso true
 elab_rules : tactic | `(tactic| apply_fun $f $[$loc]? $[using $P]?) => do
   withLocation (expandOptLocation (Lean.mkOptionalNode loc))
     (atLocal := fun h ↦ do replaceMainGoal <| ← applyFunHyp f P h (← getMainGoal))

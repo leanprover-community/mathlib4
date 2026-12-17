@@ -27,8 +27,6 @@ open Lean Parser Elab Tactic Meta
 
 initialize registerTraceClass `Tactic.congrm
 
-
-set_option doc.verso false
 /--
 `congrm e` is a tactic for proving goals of the form `lhs = rhs`, `lhs ↔ rhs`, `lhs ≍ rhs`,
 or `R lhs rhs` when `R` is a reflexive relation.
@@ -39,7 +37,7 @@ in `lhs` and `rhs` are equal.
 If the placeholders have names, such as `?m`, then the new goals are given tags with those names.
 
 Examples:
-```lean
+```code lean
 example {a b c d : ℕ} :
     Nat.pred a.succ * (d + (c + a.pred)) = Nat.pred b.succ * (b + (c + d.pred)) := by
   congrm Nat.pred (Nat.succ ?h1) * (?h2 + ?h3)
@@ -68,8 +66,6 @@ equality proofs into the congruence, just like for congruence quotations.
 -/
 syntax (name := congrM) "congrm " term : tactic
 
-
-set_option doc.verso true
 elab_rules : tactic
   | `(tactic| congrm $expr:term) => do
     -- Wrap all synthetic holes `?m` as `c(?m)` to form `congr(...)` pattern

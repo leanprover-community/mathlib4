@@ -39,6 +39,7 @@ differentiability at all but countably many points of the set mentioned below.
   its integral over the boundary of this rectangle is equal to the integral of
   `I • f' (x + y * I) 1 - f' (x + y * I) I` over the rectangle, where `f' z w : E` is the derivative
   of `f` at `z` in the direction `w` and `I = Complex.I` is the imaginary unit.
+
 * `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`: If a function
   `f : ℂ → E` is continuous on a closed rectangle and is _complex_ differentiable on its interior,
   then its integral over the boundary of this rectangle is equal to zero.
@@ -50,6 +51,7 @@ differentiability at all but countably many points of the set mentioned below.
   differentiable on its interior, tends to zero as the imaginary part of its argument tends to
   infinity inside the strip `[[x₁, x₂]] ×ℂ Ici y`, and its integrals along the two vertical sides
   converge, then its integral over the boundary of this rectangle is equal to zero.
+
 * `Complex.tendsto_integral_boundary_unbounded_rect_one_side_atTop_nhds_sum_other_two_sides`: In
   the same setting, the integrals along one vertical side tend to the sum of the integral along
   the horizontal side and the limit of the integrals along the other vertical side.
@@ -67,6 +69,7 @@ differentiability at all but countably many points of the set mentioned below.
   `z ≠ c`, then the integral of `(z - c)⁻¹ • f z` over the circle `|z - c| = R` is equal to
   `2πiy`. In particular, if `f` is continuous on the whole closed disc and is complex differentiable
   on the corresponding open disc, then this integral is equal to `2πif(c)`.
+
 * `Complex.circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`,
   `Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`
   *Cauchy integral formula*: if `f : ℂ → E` is continuous on a closed disc of radius `R` and is
@@ -122,7 +125,9 @@ rectangle is zero. Thus we get the Cauchy-Goursat theorem for a rectangle in `�
 
 Next, we apply this theorem to the function $`F(z)=f(c+e^{z})` on the rectangle
 $`[\ln r, \ln R]\times [0, 2\pi]` to prove that
-$$`  \oint_{|z-c|=r}\frac{f(z)\,dz}{z-c}=\oint_{|z-c|=R}\frac{f(z)\,dz}{z-c}  `
+$$`
+  \oint_{|z-c|=r}\frac{f(z)\,dz}{z-c}=\oint_{|z-c|=R}\frac{f(z)\,dz}{z-c}
+`
 provided that `f` is continuous on the closed annulus `r ≤ |z - c| ≤ R` and is complex
 differentiable on its interior `r < |z - c| < R` (possibly, at all but countably many points).
 
@@ -131,16 +136,23 @@ Here and below, we write $`\frac{f(z)}{z-c}` in the documentation while the actu
 undefined.
 
 Taking the limit of this equality as `r` tends to `𝓝[>] 0`, we prove
-$$`  \oint_{|z-c|=R}\frac{f(z)\,dz}{z-c}=2\pi if(c)  `
+$$`
+  \oint_{|z-c|=R}\frac{f(z)\,dz}{z-c}=2\pi if(c)
+`
 provided that `f` is continuous on the closed disc `|z - c| ≤ R` and is differentiable at all but
 countably many points of its interior. This is the Cauchy integral formula for the center of a
 circle. In particular, if we apply this function to `F z = (z - c) • f z`, then we get
-$$`  \oint_{|z-c|=R} f(z)\,dz=0.  `
+$$`
+  \oint_{|z-c|=R} f(z)\,dz=0.
+`
 
 In order to deduce the Cauchy integral formula for any point `w`, `|w - c| < R`, we consider the
 slope function `g : ℂ → E` given by `g z = (z - w)⁻¹ • (f z - f w)` if `z ≠ w` and `g w = f' w`.
 This function satisfies assumptions of the previous theorem, so we have
-$$`  \oint_{|z-c|=R} \frac{f(z)\,dz}{z-w}=\oint_{|z-c|=R} \frac{f(w)\,dz}{z-w}= \left(\oint_{|z-c|=R} \frac{dz}{z-w}\right)f(w).  `
+$$`
+  \oint_{|z-c|=R} \frac{f(z)\,dz}{z-w}=\oint_{|z-c|=R} \frac{f(w)\,dz}{z-w}=
+  \left(\oint_{|z-c|=R} \frac{dz}{z-w}\right)f(w).
+`
 The latter integral was computed in `circleIntegral.integral_sub_inv_of_mem_ball` and is equal to
 `2 * π * Complex.I`.
 
@@ -180,16 +192,16 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
 namespace Complex
 
 section rectangle
-/-! # Functions on rectangles -/
+/-!
+## Functions on rectangles
+-/
 
-/--
-Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
+/-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
 `z w : ℂ`, is _real_ differentiable at all but countably many points of the corresponding open
 rectangle, and $`\frac{\partial f}{\partial \bar z}` is integrable on this rectangle. Then the
 integral of `f` over the boundary of the rectangle is equal to the integral of
 $`2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}`
-over the rectangle.
--/
+over the rectangle. -/
 theorem integral_boundary_rect_of_hasFDerivAt_real_off_countable (f : ℂ → E) (f' : ℂ → ℂ →L[ℝ] E)
     (z w : ℂ) (s : Set ℂ) (hs : s.Countable)
     (Hc : ContinuousOn f ([[z.re, w.re]] ×ℂ [[z.im, w.im]]))
@@ -228,14 +240,12 @@ theorem integral_boundary_rect_of_hasFDerivAt_real_off_countable (f : ℂ → E)
     (MeasurableEquiv.measurableEmbedding _)] at Hi
   simpa only [hF'] using! Hi.neg
 
-/--
-Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
+/-- Suppose that a function `f : ℂ → E` is continuous on a closed rectangle with opposite corners at
 `z w : ℂ`, is _real_ differentiable on the corresponding open rectangle, and
 $`\frac{\partial f}{\partial \bar z}` is integrable on this rectangle. Then the integral of `f` over
 the boundary of the rectangle is equal to the integral of
 $`2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}`
-over the rectangle.
--/
+over the rectangle. -/
 theorem integral_boundary_rect_of_continuousOn_of_hasFDerivAt_real (f : ℂ → E) (f' : ℂ → ℂ →L[ℝ] E)
     (z w : ℂ) (Hc : ContinuousOn f ([[z.re, w.re]] ×ℂ [[z.im, w.im]]))
     (Hd : ∀ x ∈ Ioo (min z.re w.re) (max z.re w.re) ×ℂ Ioo (min z.im w.im) (max z.im w.im),
@@ -248,13 +258,11 @@ theorem integral_boundary_rect_of_continuousOn_of_hasFDerivAt_real (f : ℂ → 
   integral_boundary_rect_of_hasFDerivAt_real_off_countable f f' z w ∅ countable_empty Hc
     (fun x hx => Hd x hx.1) Hi
 
-/--
-Suppose that a function `f : ℂ → E` is _real_ differentiable on a closed rectangle with opposite
+/-- Suppose that a function `f : ℂ → E` is _real_ differentiable on a closed rectangle with opposite
 corners at `z w : ℂ` and $`\frac{\partial f}{\partial \bar z}` is integrable on this rectangle. Then
 the integral of `f` over the boundary of the rectangle is equal to the integral of
 $`2i\frac{\partial f}{\partial \bar z}=i\frac{\partial f}{\partial x}-\frac{\partial f}{\partial y}`
-over the rectangle.
--/
+over the rectangle. -/
 theorem integral_boundary_rect_of_differentiableOn_real (f : ℂ → E) (z w : ℂ)
     (Hd : DifferentiableOn ℝ f ([[z.re, w.re]] ×ℂ [[z.im, w.im]]))
     (Hi : IntegrableOn (fun z => I • fderiv ℝ f z 1 - fderiv ℝ f z I)
@@ -270,7 +278,7 @@ theorem integral_boundary_rect_of_differentiableOn_real (f : ℂ → E) (z w : �
       simpa only [← mem_interior_iff_mem_nhds, interior_reProdIm, uIcc, interior_Icc] using hx.1)
     Hi
 
-/-- **Cauchy-Goursat theorem** for a rectangle: the integral of a complex differentiable function
+/-- *Cauchy-Goursat theorem* for a rectangle: the integral of a complex differentiable function
 over the boundary of a rectangle equals zero. More precisely, if `f` is continuous on a closed
 rectangle and is complex differentiable at all but countably many points of the corresponding open
 rectangle, then its integral over the boundary of the rectangle equals zero. -/
@@ -286,7 +294,7 @@ theorem integral_boundary_rect_eq_zero_of_differentiable_on_off_countable (f : �
     (fun x hx => (Hd x hx).hasFDerivAt.restrictScalars ℝ) ?_).trans ?_ <;>
       simp
 
-/-- **Cauchy-Goursat theorem for a rectangle**: the integral of a complex differentiable function
+/-- *Cauchy-Goursat theorem for a rectangle*: the integral of a complex differentiable function
 over the boundary of a rectangle equals zero. More precisely, if `f` is continuous on a closed
 rectangle and is complex differentiable on the corresponding open rectangle, then its integral over
 the boundary of the rectangle equals zero. -/
@@ -300,7 +308,7 @@ theorem integral_boundary_rect_eq_zero_of_continuousOn_of_differentiableOn (f : 
   integral_boundary_rect_eq_zero_of_differentiable_on_off_countable f z w ∅ countable_empty Hc
     fun _x hx => Hd.differentiableAt <| (isOpen_Ioo.reProdIm isOpen_Ioo).mem_nhds hx.1
 
-/-- **Cauchy-Goursat theorem** for a rectangle: the integral of a complex differentiable function
+/-- *Cauchy-Goursat theorem* for a rectangle: the integral of a complex differentiable function
 over the boundary of a rectangle equals zero. More precisely, if `f` is complex differentiable on a
 closed rectangle, then its integral over the boundary of the rectangle equals zero. -/
 theorem integral_boundary_rect_eq_zero_of_differentiableOn (f : ℂ → E) (z w : ℂ)
@@ -315,7 +323,9 @@ theorem integral_boundary_rect_eq_zero_of_differentiableOn (f : ℂ → E) (z w 
 end rectangle
 
 section annulus
-/-! # Functions on annuli -/
+/-!
+## Functions on annuli
+-/
 
 /-- If `f : ℂ → E` is continuous on the closed annulus `r ≤ ‖z - c‖ ≤ R`, `0 < r ≤ R`,
 and is complex differentiable at all but countably many points of its interior,
@@ -353,7 +363,7 @@ theorem circleIntegral_sub_center_inv_smul_eq_of_differentiable_on_annulus_off_c
   simpa [g, circleMap, exp_periodic _, sub_eq_zero, ← exp_add] using
     integral_boundary_rect_eq_zero_of_differentiable_on_off_countable _ ⟨a, 0⟩ ⟨b, 2 * π⟩ _ hs hc hd
 
-/-- **Cauchy-Goursat theorem** for an annulus. If `f : ℂ → E` is continuous on the closed annulus
+/-- *Cauchy-Goursat theorem* for an annulus. If `f : ℂ → E` is continuous on the closed annulus
 `r ≤ ‖z - c‖ ≤ R`, `0 < r ≤ R`, and is complex differentiable at all but countably many points of
 its interior, then the integrals of `f` over the circles `‖z - c‖ = r` and `‖z - c‖ = R` are equal
 to each other. -/
@@ -376,14 +386,14 @@ end annulus
 variable [CompleteSpace E]
 
 section circle
-/-! # Circle integrals -/
+/-!
+## Circle integrals
+-/
 
-/--
-*Cauchy integral formula* for the value at the center of a disc. If `f` is continuous on a
+/-- *Cauchy integral formula* for the value at the center of a disc. If `f` is continuous on a
 punctured closed disc of radius `R`, is differentiable at all but countably many points of the
 interior of this disc, and has a limit `y` at the center of the disc, then the integral
-$`\oint_{‖z-c‖=R} \frac{f(z)}{z-c}\,dz` is equal to `2πiy`.
--/
+$`\oint_{‖z-c‖=R} \frac{f(z)}{z-c}\,dz` is equal to `2πiy`. -/
 theorem circleIntegral_sub_center_inv_smul_of_differentiable_on_off_countable_of_tendsto {c : ℂ}
     {R : ℝ} (h0 : 0 < R) {f : ℂ → E} {y : E} {s : Set ℂ} (hs : s.Countable)
     (hc : ContinuousOn f (closedBall c R \ {c}))
@@ -445,11 +455,9 @@ theorem circleIntegral_sub_center_inv_smul_of_differentiable_on_off_countable {R
     (hc.continuousAt <| closedBall_mem_nhds _ h0).continuousWithinAt
 
 omit [CompleteSpace E] in
-/--
-*Cauchy-Goursat theorem* for a disk: if `f : ℂ → E` is continuous on a closed disk
+/-- *Cauchy-Goursat theorem* for a disk: if `f : ℂ → E` is continuous on a closed disk
 `{z | ‖z - c‖ ≤ R}` and is complex differentiable at all but countably many points of its interior,
-then the integral $`\oint_{|z-c|=R}f(z)\,dz` equals zero.
--/
+then the integral $`\oint_{|z-c|=R}f(z)\,dz` equals zero. -/
 theorem circleIntegral_eq_zero_of_differentiable_on_off_countable {R : ℝ} (h0 : 0 ≤ R) {f : ℂ → E}
     {c : ℂ} {s : Set ℂ} (hs : s.Countable) (hc : ContinuousOn f (closedBall c R))
     (hd : ∀ z ∈ ball c R \ s, DifferentiableAt ℂ f z) : (∮ z in C(c, R), f z) = 0 := by
@@ -466,11 +474,9 @@ theorem circleIntegral_eq_zero_of_differentiable_on_off_countable {R : ℝ} (h0 
     _ = 0 := by rw [sub_self, zero_smul, smul_zero]
 
 omit [CompleteSpace E] in
-/--
-*Cauchy-Goursat theorem* for a disk: if `f : ℂ → E` is continuous on a closed disk
+/-- *Cauchy-Goursat theorem* for a disk: if `f : ℂ → E` is continuous on a closed disk
 `{z | ‖z - c‖ ≤ R}` and is complex differentiable on the open disk,
-then the integral $`\oint_{|z-c|=R}f(z)\,dz` equals zero.
--/
+then the integral $`\oint_{|z-c|=R}f(z)\,dz` equals zero. -/
 theorem _root_.DiffContOnCl.circleIntegral_eq_zero {R : ℝ} (h0 : 0 ≤ R) {f : ℂ → E}
     {c : ℂ} (hc : DiffContOnCl ℂ f (ball c R)) : ∮ z in C(c, R), f z = 0 :=
   circleIntegral_eq_zero_of_differentiable_on_off_countable h0 countable_empty
@@ -504,8 +510,7 @@ theorem circleIntegral_sub_inv_smul_of_differentiable_on_off_countable_aux {R : 
   exacts [(hc'.smul (hc.mono sphere_subset_closedBall)).circleIntegrable hR.le,
     (hc'.smul continuousOn_const).circleIntegrable hR.le]
 
-/--
-*Cauchy integral formula*: if `f : ℂ → E` is continuous on a closed disc of radius `R` and is
+/-- *Cauchy integral formula*: if `f : ℂ → E` is continuous on a closed disc of radius `R` and is
 complex differentiable at all but countably many points of its interior, then for any `w` in this
 interior we have $`\frac{1}{2πi}\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=f(w)`.
 -/
@@ -541,8 +546,7 @@ theorem two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_c
     exact this.not_gt Cardinal.aleph0_lt_continuum
   exact ⟨g x, (hlu_sub hx.1).1, (hlu_sub hx.1).2, hx.2⟩
 
-/--
-*Cauchy integral formula*: if `f : ℂ → E` is continuous on a closed disc of radius `R` and is
+/-- *Cauchy integral formula*: if `f : ℂ → E` is continuous on a closed disc of radius `R` and is
 complex differentiable at all but countably many points of its interior, then for any `w` in this
 interior we have $`\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=2πif(w)`.
 -/
@@ -554,22 +558,18 @@ theorem circleIntegral_sub_inv_smul_of_differentiable_on_off_countable {R : ℝ}
     hs hw hc hd, smul_inv_smul₀]
   simp [Real.pi_ne_zero, I_ne_zero]
 
-/--
-*Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on an open disc and is
+/-- *Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on an open disc and is
 continuous on its closure, then for any `w` in this open ball we have
-$`\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=2πif(w)`.
--/
+$`\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=2πif(w)`. -/
 theorem _root_.DiffContOnCl.circleIntegral_sub_inv_smul {R : ℝ} {c w : ℂ} {f : ℂ → E}
     (h : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
     (∮ z in C(c, R), (z - w)⁻¹ • f z) = (2 * π * I : ℂ) • f w :=
   circleIntegral_sub_inv_smul_of_differentiable_on_off_countable countable_empty hw
     h.continuousOn_ball fun _x hx => h.differentiableAt isOpen_ball hx.1
 
-/--
-*Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on an open disc and is
+/-- *Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on an open disc and is
 continuous on its closure, then for any `w` in this open ball we have
-$`\frac{1}{2πi}\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=f(w)`.
--/
+$`\frac{1}{2πi}\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=f(w)`. -/
 theorem _root_.DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul {R : ℝ} {c w : ℂ}
     {f : ℂ → E} (hf : DiffContOnCl ℂ f (ball c R)) (hw : w ∈ ball c R) :
     ((2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), (z - w)⁻¹ • f z) = f w := by
@@ -579,17 +579,14 @@ theorem _root_.DiffContOnCl.two_pi_i_inv_smul_circleIntegral_sub_inv_smul {R : �
   · simpa only [closure_ball c hR.ne.symm] using hf.continuousOn
   · simpa only [sdiff_empty] using fun z hz => hf.differentiableAt isOpen_ball hz
 
-/--
-*Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on a closed disc of radius
-`R`, then for any `w` in its interior we have $`\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=2πif(w)`.
--/
+/-- *Cauchy integral formula*: if `f : ℂ → E` is complex differentiable on a closed disc of radius
+`R`, then for any `w` in its interior we have $`\oint_{|z-c|=R}(z-w)^{-1}f(z)\,dz=2πif(w)`. -/
 theorem _root_.DifferentiableOn.circleIntegral_sub_inv_smul {R : ℝ} {c w : ℂ} {f : ℂ → E}
     (hd : DifferentiableOn ℂ f (closedBall c R)) (hw : w ∈ ball c R) :
     (∮ z in C(c, R), (z - w)⁻¹ • f z) = (2 * π * I : ℂ) • f w :=
   (hd.mono closure_ball_subset_closedBall).diffContOnCl.circleIntegral_sub_inv_smul hw
 
-/--
-*Cauchy integral formula*: if `f : ℂ → ℂ` is continuous on a closed disc of radius `R` and is
+/-- *Cauchy integral formula*: if `f : ℂ → ℂ` is continuous on a closed disc of radius `R` and is
 complex differentiable at all but countably many points of its interior, then for any `w` in this
 interior we have $`\oint_{|z-c|=R}\frac{f(z)}{z-w}dz=2\pi i\,f(w)`.
 -/
@@ -602,7 +599,7 @@ theorem circleIntegral_div_sub_of_differentiable_on_off_countable {R : ℝ} {c w
 
 omit [CompleteSpace E] in
 /--
-**Derivative of Cauchy-type integrals**: if `f` is circle integrable and `w` does not lie on the
+*Derivative of Cauchy-type integrals*: if `f` is circle integrable and `w` does not lie on the
 circle, then for every `n : ℤ` the Cauchy-type integral
 `fun w ↦ ∮ z in C(c, R), (z - w) ^ n • f z` has derivative
 `-n • ∮ z in C(c, R), (z - w) ^ (n - 1) • f z` at `w`.
@@ -665,7 +662,7 @@ theorem hasDerivAt_circleIntegral_sub_zpow_smul {f : ℂ → E} {R : ℝ} {c w :
 
 omit [CompleteSpace E] in
 /--
-**Derivative of the Cauchy integral**: if `f` is circle integrable and `w` does not lie on the
+*Derivative of the Cauchy integral*: if `f` is circle integrable and `w` does not lie on the
 circle, then the Cauchy-type integral `fun w ↦ ∮ z in C(c, R), (z - w)⁻¹ • f z` has derivative
 `∮ z in C(c, R), (z - w) ^ (-2) • f z` at `w`.
 -/
@@ -680,7 +677,9 @@ theorem hasDerivAt_circleIntegral_sub_inv_smul {f : ℂ → E} {R : ℝ} {c w : 
 end circle
 
 section analyticity
-/-! # Applications to analyticity -/
+/-!
+## Applications to analyticity
+-/
 
 /-- If `f : ℂ → E` is continuous on a closed ball of positive radius and is differentiable at all
 but countably many points of the corresponding open ball, then it is analytic on the open ball with
@@ -808,7 +807,9 @@ end analyticity
 
 section unbounded
 
-/-! # Integrals over unbounded rectangular contours -/
+/-!
+## Integrals over unbounded rectangular contours
+-/
 
 open Set Real Complex intervalIntegral Metric Filter MeasureTheory
 
@@ -818,13 +819,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} 
 
 section tendsto_zero
 
-/--
-If a family of functions `g m` tends to zero uniformly along the product filter
+/-- If a family of functions `g m` tends to zero uniformly along the product filter
 `atTop ×ˢ (comap im atTop ⊓ 𝓟 ([[x₁, x₂]] ×ℂ Ici y))` (i.e., as `m → ∞` and the imaginary part of
 the input → ∞ jointly, within `[[x₁, x₂]] ×ℂ Ici y`), then
 $`\lim_{m \to \infty} \int_{x_1}^{x_2} g(m, x + m I) \, dx = 0`. This generalises
-`tendsto_integral_atTop_nhds_zero_of_tendsto_im_atTop_nhds_zero`.
--/
+`tendsto_integral_atTop_nhds_zero_of_tendsto_im_atTop_nhds_zero`. -/
 lemma tendsto_integral_atTop_nhds_zero_of_tendsto_unif_im_atTop_nhds_zero {g : ℝ → ℂ → E}
     (htendsto : TendstoUniformlyOnFilter g 0 atTop (comap im atTop ⊓ 𝓟 ([[x₁, x₂]] ×ℂ Ici y))) :
     Tendsto (fun (m : ℝ) ↦ ∫ (x : ℝ) in x₁..x₂, g m (x + m * I)) atTop (𝓝 0) := by
@@ -837,10 +836,8 @@ lemma tendsto_integral_atTop_nhds_zero_of_tendsto_unif_im_atTop_nhds_zero {g : �
       tendsto_snd.eventually (eventually_principal.mpr fun _ h ↦ h)] with q hq₁ hq₂
     simpa [Complex.mem_reProdIm] using ⟨hq₂, hq₁⟩
 
-/--
-If $`f(z) \to 0` as $`\Im(z) \to \infty` within `[[x₁, x₂]] ×ℂ univ`, then
-$`\lim_{m \to \infty} \int_{x_1}^{x_2} f(x + mI) dx = 0`.
--/
+/-- If $`f(z) \to 0` as $`\Im(z) \to \infty` within `[[x₁, x₂]] ×ℂ univ`, then
+$`\lim_{m \to \infty} \int_{x_1}^{x_2} f(x + mI) dx = 0`. -/
 lemma tendsto_integral_atTop_nhds_zero_of_tendsto_im_atTop_nhds_zero
     (htendsto : Tendsto f (comap im atTop ⊓ 𝓟 ([[x₁, x₂]] ×ℂ univ)) (𝓝 0)) :
     Tendsto (fun (m : ℝ) ↦ ∫ (x : ℝ) in x₁..x₂, f (x + m * I)) atTop (𝓝 0) :=
@@ -871,7 +868,7 @@ private lemma integral_intermediate_rectangle_eq_zero
       · grind [hcont.mono, reProdIm_subset_iff, uIcc_of_le]
       · grind [mem_reProdIm]
 
-/-- **Deformation of unbounded rectangular contours:** Given two infinite vertical contours such
+/-- *Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
 that a function satisfies Cauchy-Goursat conditions between them, interval integrals of increasing
 interval length along the first contour tend to the sum of a translation integral and the limit of
 interval integrals along the second integral. ("Unbounded rectangular contours" refers to contours
@@ -888,7 +885,7 @@ theorem tendsto_integral_boundary_unbounded_rect_one_side_atTop_nhds_sum_other_t
   simpa using (tendsto_const_nhds.sub
     (tendsto_integral_atTop_nhds_zero_of_tendsto_im_atTop_nhds_zero htendsto)).add hC₂
 
-/-- **Deformation of unbounded rectangular contours:** Given two infinite vertical contours such
+/-- *Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
 that a function satisfies Cauchy-Goursat conditions between them, the limit of interval integrals
 along the first contour equals the sum of a translation integral and the limit of interval integrals
 along the second integral. -/
@@ -904,8 +901,7 @@ theorem integral_boundary_unbounded_rect_eq_zero_of_differentiable_on_off_counta
     tendsto_integral_boundary_unbounded_rect_one_side_atTop_nhds_sum_other_two_sides
       y hcont s hs hdiff hC₂ htendsto).symm
 
-/--
-*Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
+/-- *Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
 that a function satisfies Cauchy-Goursat conditions between them, the limit of interval integrals
 along the first contour equals the sum of a translation integral and the limit of interval integrals
 along the second integral.
@@ -929,8 +925,7 @@ end tendsto
 
 section integrable
 
-/--
-*Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
+/-- *Deformation of unbounded rectangular contours:* Given two infinite vertical contours such
 that a function satisfies Cauchy-Goursat conditions between them and is integrable along both
 vertical contours, the improper integral along the first contour equals the sum of a translation
 integral and the improper integrals along the second integral.
@@ -960,11 +955,13 @@ end unbounded
 
 section derivatives
 
-/-! # Circle integrals for higher derivatives -/
+/-!
+## Circle integrals for higher derivatives
+-/
 
 variable {R : ℝ} {f : ℂ → E} {c w : ℂ} {s : Set ℂ}
 
-/-- **Cauchy integral formula for derivatives** at any point `w` in an open ball, assuming `f` is
+/-- *Cauchy integral formula for derivatives* at any point `w` in an open ball, assuming `f` is
 continuous on the corresponding closed ball and differentiable on its interior away from a
 countable set. -/
 lemma circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable
@@ -995,7 +992,7 @@ lemma circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable
         push_cast
         field
 
-/-- **Cauchy integral formula for derivatives**, assuming `f` is continuous on a closed ball and
+/-- *Cauchy integral formula for derivatives*, assuming `f` is continuous on a closed ball and
 differentiable on its interior away from a countable set. -/
 lemma circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable
     (h0 : 0 < R) (n : ℕ) (hs : s.Countable)
@@ -1005,7 +1002,7 @@ lemma circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_counta
   circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable n hs
     (mem_ball_self h0) hc hd
 
-/-- **Cauchy integral formula for the first order derivative**, assuming `f` is continuous on a
+/-- *Cauchy integral formula for the first order derivative*, assuming `f` is continuous on a
 closed ball and differentiable on its interior away from a countable set. -/
 lemma differentiable_on_off_countable_deriv_eq_smul_circleIntegral
     (h0 : 0 < R) (hs : s.Countable) (hc : ContinuousOn f (closedBall c R))
@@ -1014,7 +1011,7 @@ lemma differentiable_on_off_countable_deriv_eq_smul_circleIntegral
   simpa using circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable
     h0 1 hs hc hd
 
-/-- **Cauchy integral formula for derivatives** at any point `w` in an open ball, assuming `f` is
+/-- *Cauchy integral formula for derivatives* at any point `w` in an open ball, assuming `f` is
 continuous on the closure of the ball and differentiable on the open ball. -/
 lemma _root_.DiffContOnCl.circleIntegral_one_div_sub_pow_smul
     (hc : DiffContOnCl ℂ f (ball c R)) (n : ℕ) (hw : w ∈ ball c R) :
@@ -1023,7 +1020,7 @@ lemma _root_.DiffContOnCl.circleIntegral_one_div_sub_pow_smul
   circleIntegral_one_div_sub_pow_smul_of_differentiable_on_off_countable n countable_empty hw
     hc.continuousOn_ball fun _ hx ↦ hc.differentiableAt isOpen_ball hx.1
 
-/-- **Cauchy integral formula for derivatives**, assuming `f` is continuous on a closed ball and
+/-- *Cauchy integral formula for derivatives*, assuming `f` is continuous on a closed ball and
 differentiable on its interior. -/
 lemma _root_.DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul
     (h0 : 0 < R) (n : ℕ) (hc : DiffContOnCl ℂ f (ball c R)) :
@@ -1032,14 +1029,14 @@ lemma _root_.DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul
   c.circleIntegral_one_div_sub_center_pow_smul_of_differentiable_on_off_countable h0 n
     Set.countable_empty hc.continuousOn_ball fun _ hx ↦ hc.differentiableAt isOpen_ball hx.1
 
-/-- **Cauchy integral formula for the first order derivative**, assuming `f` is continuous on a
+/-- *Cauchy integral formula for the first order derivative*, assuming `f` is continuous on a
 closed ball and differentiable on its interior. -/
 lemma _root_.DiffContOnCl.deriv_eq_smul_circleIntegral (h0 : 0 < R)
     (hc : DiffContOnCl ℂ f (ball c R)) :
     ∮ z in C(c, R), (1 / (z - c) ^ 2) • f z = (2 * π * I) • deriv f c := by
   simpa using DiffContOnCl.circleIntegral_one_div_sub_center_pow_smul h0 1 hc
 
-/-- **Cauchy integral formula for derivatives** at any point `w` in an open ball, assuming `f` is
+/-- *Cauchy integral formula for derivatives* at any point `w` in an open ball, assuming `f` is
 differentiable on the corresponding closed ball. -/
 lemma _root_.DifferentiableOn.circleIntegral_one_div_sub_pow_smul
     (hc : DifferentiableOn ℂ f (closedBall c R)) (n : ℕ) (hw : w ∈ ball c R) :
@@ -1048,7 +1045,7 @@ lemma _root_.DifferentiableOn.circleIntegral_one_div_sub_pow_smul
   (hc.mono closure_ball_subset_closedBall).diffContOnCl
     |>.circleIntegral_one_div_sub_pow_smul n hw
 
-/-- **Cauchy integral formula for derivatives**, assuming `f` is differentiable on a closed ball. -/
+/-- *Cauchy integral formula for derivatives*, assuming `f` is differentiable on a closed ball. -/
 lemma _root_.DifferentiableOn.circleIntegral_one_div_sub_center_pow_smul (h0 : 0 < R) (n : ℕ)
     (hc : DifferentiableOn ℂ f (closedBall c R)) :
     ∮ z in C(c, R), (1 / (z - c) ^ (n + 1)) • f z
@@ -1056,7 +1053,7 @@ lemma _root_.DifferentiableOn.circleIntegral_one_div_sub_center_pow_smul (h0 : 0
   (hc.mono closure_ball_subset_closedBall).diffContOnCl
     |>.circleIntegral_one_div_sub_center_pow_smul h0 n
 
-/-- **Cauchy integral formula for the first order derivative**, assuming `f` is differentiable on
+/-- *Cauchy integral formula for the first order derivative*, assuming `f` is differentiable on
 a closed ball. -/
 lemma _root_.DifferentiableOn.deriv_eq_smul_circleIntegral (h0 : 0 < R)
     (hc : DifferentiableOn ℂ f (closedBall c R)) :

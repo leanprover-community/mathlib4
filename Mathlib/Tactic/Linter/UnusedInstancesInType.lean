@@ -70,12 +70,10 @@ instance : ToMessageData Parameter where
       msg := m!"{msg} (used in type, but only in a proof)"
     return msg
 
-
-set_option doc.verso false
 /--
 Given a (full, resolvable) declaration name `foo` and an array of parameters
 `#[p₁, p₂, ..., pₙ]`, constructs the message:
-```null
+```
 `{foo}` does not use the following hypothes(is/es) in its type{ outside of proofs}:
   • {p₁}
   • {p₂}
@@ -95,8 +93,6 @@ def _root_.Lean.Name.unusedInstancesMsg (declName : Name)
   {(unusedInstanceBinders.map (m!"\n  • {·}") |>.foldl (init := .nil) .compose)}"
 
 /- Perf note: could cache visited exprs like `collectFVars` does. -/
-
-set_option doc.verso true
 /-- Collects free variables that do not appear in proofs. Ignores `sorry`s (and their types). -/
 def collectFVarsOutsideOfProofs (e : Expr) : StateRefT FVarIdSet MetaM Unit :=
   Meta.forEachExpr' e fun subExpr =>
@@ -119,9 +115,8 @@ structure InstanceOfConcern where
 /--
 Gets the indices `i` (in ascending order) of the binders of a nested `.forallE`,
 `(x₀ : A₀) → (x₁ : A₁) → ⋯ → X`, such that
-
 * the binder `[xᵢ : Aᵢ]` has `instImplicit` `binderInfo`
-* `p Aᵢ` is `true`
+*  `p Aᵢ` is `true`
 * The rest of the type `(xᵢ₊₁ : Aᵢ₊₁) → ⋯ → X` does not depend on `xᵢ` outside of proofs.
 
 This is like `getForallUnusedInstanceBinderIdxsWhere`, but ignores dependence that arises from
@@ -134,19 +129,17 @@ partial def _root_.Lean.Expr.collectUnnecessaryInstanceBinderIdxsWhere (p : Expr
   let (instances, fvarIdSet) ← go e 0 #[] |>.run {}
   return instances.filterMap fun i => if fvarIdSet.contains i.fvarId then none else some i.idx
 where
-  /--
-  Enter foralls recursively, creating a telescope for binders which are instances of concern
-and instantiating all other bvars with `sorry`. The only free variables therefore arise from
-instances of concern which we want to track the usage of.
+  /-- Enter foralls recursively, creating a telescope for binders which are instances of concern
+  and instantiating all other bvars with `sorry`. The only free variables therefore arise from
+  instances of concern which we want to track the usage of.
 
   By instantiating ordinary binders with `sorry`, `collectFVarsOutsideOfProofs` can use the
-computed field accessed by `hasFVar` (in constant time) to avoid traversing any subexpressions
-that do not contain a free variable for an instance of concern, which helps performance.
+  computed field accessed by `hasFVar` (in constant time) to avoid traversing any subexpressions
+  that do not contain a free variable for an instance of concern, which helps performance.
 
   Used fvarIds (i.e., instances of concern) are recorded in the `StateRefT`'s `FVarIdSet`; the
-returned `Array InstanceOfConcern` records all instances of concern that have been introduced,
-used or not.
-  -/
+  returned `Array InstanceOfConcern` records all instances of concern that have been introduced,
+  used or not. -/
   go (e : Expr) (currentBinderIdx : Nat) (currentFVars : Array InstanceOfConcern) :
       StateRefT FVarIdSet MetaM (Array InstanceOfConcern) := do
     let e := e.cleanupAnnotations
@@ -214,8 +207,6 @@ def _root_.Lean.ConstantVal.onUnusedInstancesWhere (decl : ConstantVal)
               }
           logOnUnused unusedInstances
 
-
-set_option doc.verso false
 /--
 Checks the type of `thm` to see if it contains instance hypotheses
 that (1) are unused in the remainder of the type (2) have types which satisfy `instanceTypeFilter`.
@@ -235,7 +226,7 @@ fun unusedParams => do
     <extra caption>"
 ```
 which logs
-```null
+```
 `{foo}` has the hypothes(is/es):
   • {p₁}
   • {p₂}
@@ -256,14 +247,11 @@ def _root_.Lean.ConstantVal.logOnUnusedInstancesInTypeWhere (thm : ConstantVal)
   if thm.type.hasInstanceBinderOf instanceTypeFilter then
     thm.onUnusedInstancesWhere instanceTypeFilter log
 
-
-set_option doc.verso true
 section Decidable
 
 /--
 Checks if `type` is an application of (or forall with return type which is an application of) a
 `Decidable*` constant. Specifically, checks if the constant is one of:
-
 * `Decidable`
 * `DecidablePred`
 * `DecidableRel`
@@ -309,9 +297,8 @@ which are not used in the remainder of the type. If so, it suggests removing the
 
 This linter fires only on theorems. (This includes `lemma`s and `instance`s of `Prop` classes.)
 
-Note: `set_option linter.unusedDecidableInType _ in <command>` currently only works at the outermost
-level of a command due to working around [
-lean4#11313](https://github.com/leanprover/lean4/pull/11313).
+Note: `set_option linter.unusedDecidableInType _ in <command>` currently only works at the
+outermost level of a command due to working around [lean4#11313](https://github.com/leanprover/lean4/pull/11313).
 -/
 public register_option linter.unusedDecidableInType : Bool := {
   defValue := false

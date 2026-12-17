@@ -8,7 +8,6 @@ module
 public import Mathlib.Init
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -22,7 +21,7 @@ these rules and also under binders like `∀ x, ...`, `∃ x, ...` and `fun x �
 
 `rw` alone cannot solve the following, but `simp_rw` can:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -35,7 +34,7 @@ that `simp_rw` shows. `rw` alone cannot solve this because [it cannot rewrite ex
 containing bound variables](https://github.com/leanprover/lean4/issues/6033). With `conv` and
 `intro`, `rw` can be used:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -56,7 +55,7 @@ Unlike `rw`, `simp_rw` cannot introduce new subgoals for conditional rewrite rul
 For example, the following works with `rw`, while `simp_rw` requires the proofs of the side
 conditions to be provided upfront, such as `simp_rw [h1 h2 h3]`:
 
-```lean
+```code lean
 example (a b c : ℕ) (h1 : a = b → b = c → a = c) (h2 : a = b) (h3 : b = c) : a + 1 = c + 1 := by
   rw [h1]
   -- The rewrite rule `a = c` is applied on the goal, closing it.
@@ -98,8 +97,6 @@ def withSimpRWRulesSeq (rwRulesSeqStx : Syntax)
         -- let processId (id : Syntax) : TacticM Unit := do
         x symm term
 
-
-set_option doc.verso false
 /--
 `simp_rw` functions as a mix of `simp` and `rw`. Like `rw`, it applies each
 rewrite rule in the given order, but like `simp` it repeatedly applies these
@@ -118,7 +115,7 @@ and `rw`.
 
 Examples:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -143,6 +140,4 @@ elab s:"simp_rw " cfg:optConfig rws:rwRuleSeq g:(location)? : tactic => focus do
       else
         `(tactic| simp%$e $cfg only [$e:term] $g ?))
 
-
-set_option doc.verso true
 end Mathlib.Tactic

@@ -21,7 +21,7 @@ supremum.
 
 ## Main definitions
 
-* `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
+- `ChainCompletePartialOrder`: A partial order such that every nonempty chain has a supremum
 -/
 
 public section

@@ -87,8 +87,6 @@ theorem _add_neg_neg_trick {G : Type*} [AddGroup G] (a b : G) :
     a + (-b) + (-b) = a + (-2 : ℤ) • b := by
   rw [add_assoc, _neg_neg_trick]
 
-
-set_option doc.verso false
 /--
 `add_group` normalizes expressions in additive groups without assuming commutativity. Unlike
 `abel`, which does take advantage of commutativity, `add_group` instead only uses the additive
@@ -101,7 +99,7 @@ For additive commutative groups, use the `abel` tactic instead.
 For multiplicative groups, use the `group` tactic instead.
 
 Example:
-```lean
+```code lean
 example {G : Type} [AddGroup G] (a b c d : G) (h : c = (a + 2 • b) + (-(b + b) + (-a)) + d) :
     a + c + (-d) = a := by
   add_group at h -- normalizes `h` which becomes `h : c = d`
@@ -111,8 +109,6 @@ example {G : Type} [AddGroup G] (a b c d : G) (h : c = (a + 2 • b) + (-(b + b)
 -/
 syntax (name := addGroup) "add_group" (location)? : tactic
 
-
-set_option doc.verso true
 macro_rules
 | `(tactic| add_group $[$loc]?) =>
   `(tactic| first

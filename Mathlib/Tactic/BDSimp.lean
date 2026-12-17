@@ -21,8 +21,6 @@ public meta section
 
 open Lean.Parser.Tactic
 
-
-set_option doc.verso false
 /-- `bdsimp` definitionally simplifies the goal. This is a backward compatibility macro for `dsimp`.
 Like `dsimp`, it applies only theorems that hold by reflexivity, and the result is guaranteed to be
 definitionally equal to the input. The difference is that `bdsimp` allows any theorem whose proof is
@@ -31,7 +29,7 @@ reflexivity, while `dsimp` requires the proof to hold at `.instances` transparen
 This tactic is a temporary workaround.
 `bdsimp` also rewrites in depended-on positions, which means the result can fail to typecheck at
 the expected `.instances` transparency level. For example:
-```lean
+```code lean
 @[expose] def two := 2
 @[defeq] lemma two_eq : two = 2 := by rfl
 instance : NeZero two := inferInstanceAs (NeZero 2)
@@ -46,8 +44,6 @@ This tactic supports all options supported by `dsimp`.
 syntax (name := bdsimp) "bdsimp" optConfig (discharger)? (&" only")?
   (" [" withoutPosition((simpErase <|> simpLemma),*,?) "]")? (location)? : tactic
 
-
-set_option doc.verso true
 macro_rules
 | `(tactic|bdsimp $cfg $[$disch]? $[only%$only]? $[[$lemmas]]? $[$loc]?) =>
     `(tactic|set_option backward.defeqAttrib.useBackward true in

@@ -49,8 +49,8 @@ needed.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Dilation\_(metric\_space)
-* \[Marcel Berger, _Geometry_\]\[berger1987\]
+- {url}`https://en.wikipedia.org/wiki/Dilation_(metric_space)`
+- {cite "berger1987"}[M. Berger, _Geometry_]
 -/
 
 @[expose] public section

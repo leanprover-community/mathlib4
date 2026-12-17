@@ -23,14 +23,14 @@ from normed spaces to topological vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `K`,
-we say that $`f = o(g)` (resp., $`f = O(g)`)
+we say that `f = o(g)` (resp., `f = O(g)`)
 if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
 such that $`\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))`
 (resp., $`\operatorname{gauge}_{K, U} (f(x)) = O(\operatorname{gauge}_{K, V} (g(x)))`),
 where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
 
-We say that $`f=Θ(g)`, if both $`f=O(g)` and $`g=O(f)`.
+We say that `f=Θ(g)`, if both `f=O(g)` and `g=O(f)`.
 
 In a normed space, we can use balls of positive radius as both `U` and `V`,
 thus reducing the definition to the classical one.
@@ -41,14 +41,14 @@ This is exactly the tradeoff we want in `HasFDerivAtFilter`,
 as there the base field is already chosen,
 and this removes the choice of norm being part of the statement.
 
-These definitions were added to the library in order to migrate Fréchet derivatives from normed
-vector spaces to topological vector spaces. The definitions are motivated by
-https://en.wikipedia.org/wiki/Fr%C3%A9chet\_derivative#Generalization\_to\_topological\_vector\_spaces
-but the definition there doesn't work for topological vector spaces over general normed fields. [
-This Zulip
-discussion](https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/generalizing.20deriv.20to.20TVS)
-led to the current choice of the definition of `Asymptotics.IsLittleOTVS`, and
-`Asymptotics.IsBigOTVS` was defined in a similar manner.
+These definitions were added to the library in order to migrate Fréchet derivatives
+from normed vector spaces to topological vector spaces.
+The definitions are motivated by
+{url}`https://en.wikipedia.org/wiki/Fr%C3%A9chet_derivative#Generalization_to_topological_vector_spaces`
+but the definition there doesn't work for topological vector spaces over general normed fields.
+[This Zulip discussion](https://leanprover.zulipchat.com/#narrow/channel/116395-maths/topic/generalizing.20deriv.20to.20TVS)
+led to the current choice of the definition of `Asymptotics.IsLittleOTVS`,
+and `Asymptotics.IsBigOTVS` was defined in a similar manner.
 
 ## Main results
 
@@ -75,20 +75,18 @@ section Defs
 variable (𝕜 : Type*) {α E F : Type*}
   [ENorm 𝕜] [TopologicalSpace E] [TopologicalSpace F] [Zero E] [Zero F] [SMul 𝕜 E] [SMul 𝕜 F]
 
-/--
-`f =o[𝕜; l] g` (`IsLittleOTVS 𝕜 l f g`) is a generalization of `f =o[l] g` (`IsLittleO l f g`)
+/-- `f =o[𝕜; l] g` (`IsLittleOTVS 𝕜 l f g`) is a generalization of `f =o[l] g` (`IsLittleO l f g`)
 that works in topological `𝕜`-vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `K`,
-we say that $`f = o(g)` if for any neighborhood of zero `U` in the codomain of `f`
+we say that `f = o(g)` if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
 such that $`\operatorname{gauge}_{K, U} (f(x)) = o(\operatorname{gauge}_{K, V} (g(x)))`,
 where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
 
 We use an `ENNReal`-valued function `egauge` for the gauge,
-so we unfold the definition of little o instead of reusing it.
--/
+so we unfold the definition of little o instead of reusing it. -/
 @[mk_iff]
 structure IsLittleOTVS (l : Filter α) (f : α → E) (g : α → F) : Prop where
   exists_eventuallyLE_mul : ∀ U ∈ 𝓝 (0 : E), ∃ V ∈ 𝓝 (0 : F), ∀ ε ≠ (0 : ℝ≥0),
@@ -97,13 +95,12 @@ structure IsLittleOTVS (l : Filter α) (f : α → E) (g : α → F) : Prop wher
 @[inherit_doc]
 notation:100 f " =o[" 𝕜 "; " l "] " g:100 => IsLittleOTVS 𝕜 l f g
 
-/--
-`f =O[𝕜; l] g` (`IsBigOTVS 𝕜 l f g`) is a generalization of `f =O[l] g` (`IsBigO l f g`)
+/-- `f =O[𝕜; l] g` (`IsBigOTVS 𝕜 l f g`) is a generalization of `f =O[l] g` (`IsBigO l f g`)
 that works in topological `𝕜`-vector spaces.
 
 Given two functions `f` and `g` taking values in topological vector spaces
 over a normed field `𝕜`,
-we say that $`f = O(g)` if for any neighborhood of zero `U` in the codomain of `f`
+we say that `f = O(g)` if for any neighborhood of zero `U` in the codomain of `f`
 there exists a neighborhood of zero `V` in the codomain of `g`
 such that $`\operatorname{gauge}_{K, U} (f(x)) \le \operatorname{gauge}_{K, V} (g(x))`,
 where $`\operatorname{gauge}_{K, U}(y) = \inf \{‖c‖ \mid y ∈ c • U\}`.
@@ -230,7 +227,9 @@ theorem IsThetaTVS.symm (h : f =Θ[𝕜; l] g) : g =Θ[𝕜; l] f := And.symm h
 
 theorem isThetaTVS_comm : f =Θ[𝕜; l] g ↔ g =Θ[𝕜; l] f := and_comm
 
-/-! # Transitivity lemmas -/
+/-!
+## Transitivity lemmas
+-/
 
 section Trans
 
@@ -423,11 +422,9 @@ lemma _root_.ContinuousLinearMap.isBigOTVS_id {l : Filter E} (f : E →L[𝕜] F
   ⟨fun U hU ↦ ⟨f ⁻¹' U, (map_continuous f).tendsto' 0 0 (map_zero f) hU, .of_forall <|
     (mapsTo_preimage f U).egauge_le 𝕜 f⟩⟩
 
+@[to_fun _root_.ContinuousLinearMap.isBigOTVS_fun_comp]
 lemma _root_.ContinuousLinearMap.isBigOTVS_comp (g : E →L[𝕜] F) : (g ∘ f) =O[𝕜; l] f :=
   g.isBigOTVS_id.comp_tendsto tendsto_top
-
-lemma _root_.ContinuousLinearMap.isBigOTVS_fun_comp (g : E →L[𝕜] F) : (g <| f ·) =O[𝕜; l] f :=
-  g.isBigOTVS_comp
 
 lemma _root_.LinearMap.isBigOTVS_rev_comp (g : E →ₗ[𝕜] F) (hg : comap g (𝓝 0) ≤ 𝓝 0) :
     f =O[𝕜; l] (g ∘ f) := by
@@ -582,50 +579,36 @@ variable [ContinuousNeg E]
 theorem IsBigOTVS.neg_left (h : f =O[𝕜; l] g) : (-f) =O[𝕜; l] g :=
   .trans ((ContinuousLinearMap.mk (-.id (R := 𝕜)) continuous_neg).isBigOTVS_comp) h
 
-@[simp]
+@[to_fun (attr := simp) isBigOTVS_fun_neg_left]
 theorem isBigOTVS_neg_left : (-f) =O[𝕜; l] g ↔ f =O[𝕜; l] g :=
   ⟨fun h ↦ by simpa using h.neg_left, .neg_left⟩
-
-@[simp]
-theorem isBigOTVS_fun_neg_left : (-f ·) =O[𝕜; l] g ↔ f =O[𝕜; l] g :=
-  isBigOTVS_neg_left
 
 theorem IsLittleOTVS.neg_left (h : f =o[𝕜; l] g) : (-f) =o[𝕜; l] g :=
   IsBigOTVS.rfl.neg_left.trans_isLittleOTVS h
 
-@[simp]
+@[to_fun (attr := simp) isLittleOTVS_fun_neg_left]
 theorem isLittleOTVS_neg_left : (-f) =o[𝕜; l] g ↔ f =o[𝕜; l] g :=
   ⟨fun h ↦ by simpa using h.neg_left, .neg_left⟩
-
-@[simp]
-theorem isLittleOTVS_fun_neg_left : (-f ·) =o[𝕜; l] g ↔ f =o[𝕜; l] g :=
-  isLittleOTVS_neg_left
 
 @[to_fun]
 protected theorem IsLittleOTVS.symm {f₁ f₂ : α → E} (h : (f₁ - f₂) =o[𝕜; l] g) :
     (f₂ - f₁) =o[𝕜; l] g := by
   simpa using h.neg_left
 
+@[to_fun isLittleOTVS_fun_comm]
 theorem isLittleOTVS_comm {f₁ f₂ : α → E} :
     (f₁ - f₂) =o[𝕜; l] g ↔ (f₂ - f₁) =o[𝕜; l] g :=
   ⟨.symm, .symm⟩
-
-theorem isLittleOTVS_fun_comm {f₁ f₂ : α → E} :
-    (fun a ↦ f₁ a - f₂ a) =o[𝕜; l] g ↔ (fun a ↦ f₂ a - f₁ a) =o[𝕜; l] g :=
-  isLittleOTVS_comm
 
 @[to_fun]
 protected theorem IsBigOTVS.symm {f₁ f₂ : α → E} (h : (f₁ - f₂) =O[𝕜; l] g) :
     (f₂ - f₁) =O[𝕜; l] g := by
   simpa using h.neg_left
 
+@[to_fun isBigOTVS_fun_comm]
 theorem isBigOTVS_comm {f₁ f₂ : α → E} :
     (f₁ - f₂) =O[𝕜; l] g ↔ (f₂ - f₁) =O[𝕜; l] g :=
   ⟨.symm, .symm⟩
-
-theorem isBigOTVS_fun_comm {f₁ f₂ : α → E} :
-    (fun a ↦ f₁ a - f₂ a) =O[𝕜; l] g ↔ (fun a ↦ f₂ a - f₁ a) =O[𝕜; l] g :=
-  isBigOTVS_comm
 
 end NegLeft
 
@@ -636,24 +619,16 @@ variable [ContinuousNeg F]
 theorem IsBigOTVS.neg_right (h : f =O[𝕜; l] g) : f =O[𝕜; l] (-g) :=
   h.trans <| by simpa using (IsBigOTVS.refl (-g) l).neg_left
 
-@[simp]
+@[to_fun (attr := simp) isBigOTVS_fun_neg_right]
 theorem isBigOTVS_neg_right : f =O[𝕜; l] (-g) ↔ f =O[𝕜; l] g :=
   ⟨fun h ↦ by simpa using h.neg_right, .neg_right⟩
-
-@[simp]
-theorem isBigOTVS_fun_neg_right : f =O[𝕜; l] (-g ·) ↔ f =O[𝕜; l] g :=
-  isBigOTVS_neg_right
 
 theorem IsLittleOTVS.neg_right (h : f =o[𝕜; l] g) : f =o[𝕜; l] (-g) :=
   h.trans_isBigOTVS (.neg_right .rfl)
 
-@[simp]
+@[to_fun (attr := simp) isLittleOTVS_fun_neg_right]
 theorem isLittleOTVS_neg_right : f =o[𝕜; l] (-g) ↔ f =o[𝕜; l] g :=
   ⟨fun h ↦ by simpa using h.neg_right, .neg_right⟩
-
-@[simp]
-theorem isLittleOTVS_fun_neg_right : f =o[𝕜; l] (-g ·) ↔ f =o[𝕜; l] g :=
-  isLittleOTVS_neg_right
 
 end NegRight
 

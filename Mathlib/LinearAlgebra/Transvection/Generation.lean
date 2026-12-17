@@ -16,8 +16,7 @@ set_option doc.verso.suggestions false
 /-!
 # Dilatransvections generate the special linear group
 
-We prove the theorem of \[dieudonne-1955\]\[J. Dieudonné, “Sur les générateurs
-des groupes classiques”\].
+We prove the theorem of {cite "dieudonne-1955"}[Dieudonné 1955].
 
 Let `K` be a division ring and `V` be a `K`-module.
 
@@ -50,6 +49,10 @@ Let `K` be a division ring and `V` be a `K`-module.
 * In the statements above, the dilatransvection is at the right of the product;
   show that it can be inserted anywhere.
   (The point is that transvections normalize dilatransvections.)
+
+## References
+
+* {cite "dieudonne-1955"}[J. Dieudonné, _Sur les générateurs des groupes classiques_]
 -/
 
 public section

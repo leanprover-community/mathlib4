@@ -78,7 +78,9 @@ open Function
 
 variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [MulOneClass P] (S : Submonoid M)
 
-/-! # Conversion to/from `Additive`/`Multiplicative` -/
+/-!
+### Conversion to/from `Additive`/`Multiplicative`
+-/
 
 section
 
@@ -167,7 +169,9 @@ variable {F : Type*} [FunLike F M N] [mc : MonoidHomClass F M N]
 
 open Set
 
-/-! # `comap` and `map` -/
+/-!
+### `comap` and `map`
+-/
 
 /-- The preimage of a `Submonoid` along a `MonoidHom` is a `Submonoid`. -/
 @[to_additive
@@ -484,11 +488,11 @@ theorem prod_mono {s₁ s₂ : Submonoid M} {t₁ t₂ : Submonoid N} (hs : s₁
 
 @[to_additive prod_top]
 theorem prod_top (s : Submonoid M) : s.prod (⊤ : Submonoid N) = s.comap (MonoidHom.fst M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_fst]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive top_prod]
 theorem top_prod (s : Submonoid N) : (⊤ : Submonoid M).prod s = s.comap (MonoidHom.snd M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_snd]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive (attr := simp) top_prod_top]
 theorem top_prod_top : (⊤ : Submonoid M).prod (⊤ : Submonoid N) = ⊤ :=
@@ -668,42 +672,7 @@ variable {F : Type*} [FunLike F M N] [mc : MonoidHomClass F M N]
 
 open Submonoid
 
-
-set_option doc.verso false
-library_note «range copy pattern» /--
-For many categories (monoids, modules, rings, ...) the set-theoretic image of a morphism `f` is
-a subobject of the codomain. When this is the case, it is useful to define the range of a morphism
-in such a way that the underlying carrier set of the range subobject is definitionally
-`Set.range f`. In particular this means that the types `↥(Set.range f)` and `↥f.range` are
-interchangeable without proof obligations.
-
-A convenient candidate definition for range which is mathematically correct is `map ⊤ f`, just as
-`Set.range` could have been defined as `f '' Set.univ`. However, this lacks the desired definitional
-convenience, in that it both does not match `Set.range`, and that it introduces a redundant `x ∈ ⊤`
-term which clutters proofs. In such a case one may resort to the `copy`
-pattern. A `copy` function converts the definitional problem for the carrier set of a subobject
-into a one-off propositional proof obligation which one discharges while writing the definition of
-the definitionally convenient range (the parameter `hs` in the example below).
-
-A good example is the case of a morphism of monoids. A convenient definition for
-`MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
-definitional convenience, we first define `Submonoid.copy` as follows:
-```lean
-protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
-  { carrier  := s,
-    one_mem' := hs.symm ▸ S.one_mem',
-    mul_mem' := hs.symm ▸ S.mul_mem' }
-```
-and then finally define:
-```lean
-def mrange (f : M →* N) : Submonoid N :=
-  ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
-```
--/
-
-
-set_option doc.verso true
-/-- The range of a `MonoidHom` is a `Submonoid`. See Note \[range copy pattern\]. -/
+/-- The range of a `MonoidHom` is a `Submonoid`. See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddMonoidHom` is an `AddSubmonoid`. -/]
 def mrange (f : F) : Submonoid N :=
   ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm

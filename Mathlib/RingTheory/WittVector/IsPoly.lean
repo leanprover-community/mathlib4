@@ -10,7 +10,6 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.RingTheory.WittVector.Basic
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -20,7 +19,7 @@ set_option doc.verso.suggestions false
 It asserts that there is a family of polynomials `φ : ℕ → MvPolynomial ℕ ℤ`,
 such that the `n`th coefficient of `f x` is equal to `φ n` evaluated on the coefficients of `x`.
 Many operations on Witt vectors satisfy this predicate (or an analogue for higher arity functions).
-We say that such a function `f` is a *polynomial function*.
+We say that such a function `f` is a _polynomial function_.
 
 The power of satisfying this predicate comes from `WittVector.IsPoly.ext`.
 It shows that if `φ` and `ψ` witness that `f` and `g` are polynomial functions,
@@ -75,14 +74,14 @@ This no longer seems to be an issue, so that such instances can be defined direc
 
 Any lemma doing "ring equation rewriting" with polynomial functions should be tagged
 `@[ghost_simps]`, e.g.
-```lean
+```code lean
 @[ghost_simps]
-lemma bind₁_frobenius_poly_wittPolynomial (n : ℕ) :
-    bind₁ (frobenius_poly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
+lemma bind₁_frobeniusPoly_wittPolynomial (n : ℕ) :
+    bind₁ (frobeniusPoly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
 ```
 
 Proofs of identities between polynomial functions will often follow the pattern
-```lean
+```code lean
   ghost_calc _
   <minor preprocessing>
   ghost_simp
@@ -90,8 +89,8 @@ Proofs of identities between polynomial functions will often follow the pattern
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -215,8 +214,7 @@ instance comp {g f} [hg : IsPoly p g] [hf : IsPoly p f] :
 
 end IsPoly
 
-/--
-A binary function `f : Π R, 𝕎 R → 𝕎 R → 𝕎 R` on Witt vectors
+/-- A binary function `f : Π R, 𝕎 R → 𝕎 R → 𝕎 R` on Witt vectors
 is said to be _polynomial_ if there is a family of polynomials `φₙ` over `ℤ` such that the `n`th
 coefficient of `f x y` is given by evaluating `φₙ` at the coefficients of `x` and `y`.
 
@@ -408,11 +406,9 @@ macro_rules
     let args := simpArgs.map (·.getElems) |>.getD #[]
     `(tactic| simp only [← sub_eq_add_neg, ghost_simps, $args,*])
 
-
-set_option doc.verso false
 /-- `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like
-```lean
+```code lean
 ∀ (x y : 𝕎 R), verschiebung (x * frobenius y) = verschiebung x * y
 ```
 you can
@@ -436,8 +432,6 @@ so it is easier (and prettier) to put it in a tactic script.
 -/
 syntax (name := ghostCalc) "ghost_calc" (ppSpace colGt term:max)* : tactic
 
-
-set_option doc.verso true
 private meta def runIntro (ref : Syntax) (n : Name) : TacticM FVarId := do
   let fvarId ← liftMetaTacticAux fun g => do
     let (fv, g') ← g.intro n

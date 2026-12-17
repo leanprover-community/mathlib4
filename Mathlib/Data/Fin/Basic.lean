@@ -113,7 +113,9 @@ lemma neZero {n : ℕ} (i : Fin n) : NeZero n := ⟨Nat.ne_zero_of_lt i.isLt⟩
 
 section coe
 
-/-! # coercions and constructions -/
+/-!
+### coercions and constructions
+-/
 
 theorem val_eq_val (a b : Fin n) : (a : ℕ) = b ↔ a = b :=
   Fin.ext_iff.symm
@@ -152,7 +154,9 @@ end coe
 
 section Order
 
-/-! # order -/
+/-!
+### order
+-/
 
 /-- `Fin.lt_or_ge` is an alias of `Fin.lt_or_le`.
 It is preferred since it follows the mathlib naming convention. -/
@@ -178,13 +182,13 @@ theorem min_val {a : Fin n} : min (a : ℕ) n = a := by simp
 
 theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
-
-set_option doc.verso false
+-- TODO: the example in the following docstring is stale: it uses Lean 3 syntax, and once
+-- updated, the definition is accepted even without this instance.
 /-- Use the ordering on `Fin n` for checking recursive definitions.
 
 For example, the following definition is not accepted by the termination checker,
 unless we declare the `WellFoundedRelation` instance:
-```lean
+```code lean
 def factorial {n : ℕ} : Fin n → ℕ
   | ⟨0, _⟩ := 1
   | ⟨i + 1, hi⟩ := (i + 1) * factorial ⟨i, i.lt_succ_self.trans hi⟩
@@ -193,8 +197,6 @@ def factorial {n : ℕ} : Fin n → ℕ
 instance {n : ℕ} : WellFoundedRelation (Fin n) :=
   measure (val : Fin n → ℕ)
 
-
-set_option doc.verso true
 /-- `Fin.mk_zero` in `Lean` only applies in `Fin (n + 1)`.
 This one instead uses a `NeZero n` typeclass hypothesis.
 -/
@@ -230,7 +232,7 @@ theorem one_lt_last [NeZero n] : 1 < last (n + 1) := by
 
 end Order
 
-/-! # Coercions to `ℤ` and the `fin_omega` tactic. -/
+/-! ### Coercions to `ℤ` and the `fin_omega` tactic. -/
 
 open Int
 
@@ -283,7 +285,9 @@ macro "fin_omega" : tactic => `(tactic|
 
 section Add
 
-/-! # addition, numerals, and coercion from Nat -/
+/-!
+### addition, numerals, and coercion from Nat
+-/
 
 theorem val_one' (n : ℕ) [NeZero n] : ((1 : Fin n) : ℕ) = 1 % n :=
   rfl
@@ -458,15 +462,19 @@ end DivMod
 
 section Rec
 
-/-! # recursion and induction principles -/
+/-!
+### recursion and induction principles
+-/
 
+-- false positive on `ih`, which is used by the `casesExpand` tactic code action
+set_option linter.unusedVariables false in
 @[elab_as_elim]
 lemma strong_induction_on {n : ℕ} {motive : Fin n → Prop}
-    (h : ∀ (j : Fin n) (_ : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
+    (ind : ∀ (j : Fin n) (ih : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
     motive i := by
   obtain ⟨i, hi⟩ := i
   induction i using Nat.strong_induction_on with
-  | ind j hj => exact h _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
+  | ind j hj => exact ind _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
 
 end Rec
 

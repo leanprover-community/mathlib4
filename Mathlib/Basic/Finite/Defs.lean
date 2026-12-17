@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Set.CoeSort
 public import Mathlib.Logic.Equiv.Defs
 
+import Mathlib.Tactic.CrossRefAttribute
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -72,8 +74,6 @@ open Function
 
 variable {α β : Sort*}
 
-
-set_option doc.verso false
 /-- A type is `Finite` if it is in bijective correspondence to some `Fin n`.
 
 This is similar to `Fintype`, but `Finite` is a proposition rather than data.
@@ -89,7 +89,7 @@ Implementation note: this is a reason `Finite α` is not defined as `Nonempty (F
 Every `Fintype` instance provides a `Finite` instance via `Finite.of_fintype`.
 Conversely, one can noncomputably create a `Fintype` instance from a `Finite` instance
 via `Fintype.ofFinite`. In a proof one might write
-```lean
+```code lean
   have := Fintype.ofFinite α
 ```
 to obtain such an instance.
@@ -103,11 +103,10 @@ require `Fintype`.
 Definitions should prefer `Finite` as well, unless it is important that the definitions
 are meant to be computable in the reduction or `#eval` sense.
 -/
+@[pibase topology P000078]
 class inductive Finite (α : Sort*) : Prop
   | intro {n : ℕ} : α ≃ Fin n → Finite _
 
-
-set_option doc.verso true
 theorem finite_iff_exists_equiv_fin {α : Sort*} : Finite α ↔ ∃ n, Nonempty (α ≃ Fin n) :=
   ⟨fun ⟨e⟩ => ⟨_, ⟨e⟩⟩, fun ⟨_, ⟨e⟩⟩ => ⟨e⟩⟩
 
@@ -179,7 +178,9 @@ instance Prop.instFinite : Finite Prop := .of_equiv _ Equiv.propEquivBool.symm
 
 section Set
 
-/-! # Finite sets -/
+/-!
+### Finite sets
+-/
 
 variable {α : Type u} {β : Type v}
 
@@ -239,7 +240,7 @@ theorem Equiv.set_finite_iff {s : Set α} {t : Set β} (hst : s ≃ t) : s.Finit
 
 namespace Set
 
-/-! # Infinite sets -/
+/-! ### Infinite sets -/
 
 variable {s : Set α}
 

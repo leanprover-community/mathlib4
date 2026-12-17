@@ -249,10 +249,8 @@ namespace Filtration
 
 section IsRightContinuous
 
-
-set_option doc.verso false
 open scoped Classical in
-/-- Given a filtration `𝓕`, its **right continuation** is the filtration `𝓕₊` defined as follows:
+/-- Given a filtration `𝓕`, its *right continuation* is the filtration `𝓕₊` defined as follows:
 - If `i` is isolated on the right, then `𝓕₊ i := 𝓕 i`;
 - Otherwise, `𝓕₊ i := ⨅ j > i, 𝓕 j`.
 
@@ -267,7 +265,7 @@ the order topology `Preorder.topology` inside the definition. Say you write a st
 `𝓕₊` which does not require a `TopologicalSpace` structure on `ι`,
 but you wish to use a statement which requires a topology (such as `rightCont_apply`).
 Then you can endow `ι` with the order topology by writing
-```lean
+```code lean
   letI := Preorder.topology ι
   haveI : OrderTopology ι := ⟨rfl⟩
 ``` -/
@@ -290,8 +288,6 @@ noncomputable def rightCont [PartialOrder ι] (𝓕 : Filtration ι m) : Filtrat
         exact iInf₂_le_of_le j hj (𝓕.le j)
       · exact 𝓕.le i }
 
-
-set_option doc.verso true
 @[inherit_doc] scoped postfix:max "₊" => rightCont
 
 open scoped Classical in
@@ -486,7 +482,7 @@ end
 
 section piLE
 
-/-! # Filtration of the first events -/
+/-! ### Filtration of the first events -/
 
 open MeasurableSpace Preorder
 

@@ -25,10 +25,10 @@ $$`+ (-1)^{n + 1}a\cdot (g_0, \dots, g_{n - 1})` (where `ρ` is the representati
 
 We have a `k`-linear isomorphism
 $`\bigoplus_{G^n} A \cong (A \otimes_k \left(\bigoplus_{G^n} k[G]\right))_G` given by
-`Rep.coinvariantsTensorFreeLEquiv`. If we conjugate the $`n$th differential in  `(A \\otimes\_k
-P)\_G\$ by this isomorphism, where `P` is the bar resolution of `k` as a trivial `k`-linear
-`G`-representation, then the resulting map agrees with the differential $`d_n` defined above, a fact
-we prove.
+`Rep.coinvariantsTensorFreeLEquiv`. If we conjugate the `n`th differential in $`(A \otimes_k P)_G`
+by this isomorphism, where `P` is the bar resolution of `k` as a trivial `k`-linear
+`G`-representation, then the resulting map agrees with the differential $`d_n` defined
+above, a fact we prove.
 
 Hence our $`d_n` squares to zero, and we get
 $`\mathrm{H}_n(G, A) \cong \mathrm{Tor}_n(A, k),` where $`\mathrm{Tor}` is defined by deriving the
@@ -45,7 +45,7 @@ To talk about homology in low degree, the file
 * `groupHomology.inhomogeneousChains A`: a complex whose objects are
   $`\bigoplus_{G^n} A` and whose homology is the group homology $`\mathrm{H}_n(G, A).`
 * `groupHomology.inhomogeneousChainsIso A`: an isomorphism between the above two complexes.
-* `groupHomology A n`: this is $`\mathrm{H}_n(G, A),` defined as the \$n\$th homology of the
+* `groupHomology A n`: this is $`\mathrm{H}_n(G, A),` defined as the `n`th homology of the
   second complex, `inhomogeneousChains A`.
 * `groupHomologyIsoTor A n`: an isomorphism $`\mathrm{H}_n(G, A) \cong \mathrm{Tor}_n(A, k)`
   induced by `inhomogeneousChainsIso A`.
@@ -149,11 +149,9 @@ theorem d_eq :
 
 end inhomogeneousChains
 
-/--
-Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous chains
+/-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous chains
 $$`\dots \to \bigoplus_{G^1} A \to \bigoplus_{G^0} A \to 0`
-which calculates the group homology of `A`.
--/
+which calculates the group homology of `A`. -/
 noncomputable abbrev inhomogeneousChains :
     ChainComplex (ModuleCat k) ℕ :=
   ChainComplex.of (fun n => ↧((Fin n → G) →₀ A))

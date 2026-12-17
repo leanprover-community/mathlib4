@@ -22,8 +22,6 @@ public meta section
 namespace Mathlib.Tactic.ByContra
 open Lean Parser.Tactic
 
-
-set_option doc.verso false
 /--
 If the target of the main goal is a proposition `p`,
 `by_contra!` reduces the goal to proving `False` using the additional hypothesis `this : ¬ p`.
@@ -40,7 +38,7 @@ If the name `h` is not explicitly provided, then `this` will be used as name.
 This tactic uses classical reasoning.
 It is a variant on the tactic `by_contra`.
 Examples:
-```lean
+```code lean
 example : 1 < 2 := by
   by_contra! h
   -- h : 2 ≤ 1 ⊢ False
@@ -53,8 +51,6 @@ example : 1 < 2 := by
 syntax (name := byContra!)
   "by_contra!" optConfig (ppSpace colGt rcasesPatMed)? (" : " term)? : tactic
 
-
-set_option doc.verso true
 local elab "try_push_not_at" cfg:optConfig h:ident : tactic => do
   Push.push (← Push.elabPushConfig cfg) none (.const ``Not) (.targets #[h] false)
     (ifUnchanged := .warning)

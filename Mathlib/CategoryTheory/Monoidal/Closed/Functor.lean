@@ -27,8 +27,8 @@ categories, and these could be generalised.
 
 ## References
 
-https://ncatlab.org/nlab/show/cartesian+closed+functor
-https://ncatlab.org/nlab/show/Frobenius+reciprocity
+{url}`https://ncatlab.org/nlab/show/cartesian+closed+functor`
+{url}`https://ncatlab.org/nlab/show/Frobenius+reciprocity`
 
 ## Tags
 
@@ -50,8 +50,7 @@ variable {D : Type u'} [Category.{v} D]
 variable [CartesianMonoidalCategory C] [CartesianMonoidalCategory D]
 variable (F : C ⥤ D) {L : D ⥤ C}
 
-/--
-The Frobenius morphism for an adjunction `L ⊣ F` at `A` is given by the morphism
+/-- The Frobenius morphism for an adjunction `L ⊣ F` at `A` is given by the morphism
 
 ```
 L(FA ⨯ B) ⟶ LFA ⨯ LB ⟶ A ⨯ LB

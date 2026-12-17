@@ -41,6 +41,8 @@ The theory will be expanded in future PRs.
 * `Distribution.mapCLM`: any continuous linear map `A : F →L[ℝ] G` induces a continuous linear
   map `𝓓'(Ω, F) →L[ℝ] 𝓓'(Ω, G)`. On locally integrable functions, this corresponds to applying `A`
   pointwise.
+* `Distribution.smulLeftCLM`: multiplication by a `C^n` function as a continuous linear map on
+  `𝓓'^{n}(Ω, F)`. On locally integrable functions, this corresponds to pointwise multiplication.
 * `Distribution.ofFun Ω f μ n`: the distribution induced by a function `f : E → F`,
   sending a test function `φ` to `∫ x, φ x • f x ∂μ`. This is the zero map if
   `f` is not locally integrable on `Ω`.
@@ -74,7 +76,7 @@ do not hesitate to refactor to a `def` instead.
 
 The theory of vector-valued distributions is not as well-known as its scalar-valued analog. The
 definition we choose is studied in
-\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\].
+‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\].
 
 Let us give two examples of how we plan to use this level of generality:
 
@@ -125,11 +127,11 @@ Note that the topology on `𝓓'^{n}(Ω, F)` has no reason to be the subspace to
 ### Choice of topology
 
 Our choice of the compact convergence topology on `𝓓'^{n}(Ω, F)` follows
-\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49\]\[schwartz1957\].
+‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_, §2, p. 49\]\[schwartz1957\].
 
 Note that, since `𝓓(Ω, ℝ)` is a Montel space, the topology on `𝓓'(Ω, F)` is also that of
 bounded convergence. Hence, our definition also agrees with
-\[L. Schwartz, _Théorie des distributions_, Chapitre III, §3\]\[schwartz1950\].
+‍\[L. Schwartz, _Théorie des distributions_, Chapitre III, §3\]\[schwartz1950\].
 
 When `n` is finite, however, `𝓓^{n}(Ω, ℝ)` is no longer a Montel space (see \[L. Schwartz, _Théorie
 des distributions_, Chapitre III, §2, p. 71\]\[schwartz1950\]), hence these two topologies have no
@@ -145,9 +147,9 @@ longer true for general filters.
 
 ## References
 
-* \[L. Schwartz, _Théorie des distributions_\]\[schwartz1950\]
-* \[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\]
-* \[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_\]\[hormander2003\]
+* ‍\[L. Schwartz, _Théorie des distributions_\]\[schwartz1950\]
+* ‍\[L. Schwartz, _Théorie des distributions à valeurs vectorielles_\]\[schwartz1957\]
+* ‍\[L. Hörmander, _The Analysis of Linear Partial Differential Operators I_\]\[hormander2003\]
 -/
 
 @[expose] public section
@@ -297,6 +299,50 @@ lemma lineDerivOpCLM_eq_lineDerivCLM {v : E} :
 
 end LineDerivCLM
 
+section Multiplication
+
+variable (Ω F) in
+/-- Multiplication by a `C^n` function as a continuous linear map on `𝓓'^{n}(Ω, F)`.
+Takes junk value 0 if `g` is not C^n. -/
+noncomputable def smulLeftCLM (n : ℕ∞) (g : E → ℝ) :
+    𝓓'^{n}(Ω, F) →L[ℝ] 𝓓'^{n}(Ω, F) :=
+  (TestFunction.smulLeftCLM Ω ℝ n g).precompCompactConvergenceCLM _
+
+@[simp]
+theorem smulLeftCLM_apply_apply (g : E → ℝ) (T : 𝓓'^{n}(Ω, F)) (f : 𝓓^{n}(Ω, ℝ)) :
+    smulLeftCLM Ω F n g T f = T (TestFunction.smulLeftCLM Ω ℝ n g f) :=
+  rfl
+
+@[simp]
+theorem smulLeftCLM_smulLeftCLM_apply {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁)
+    (hg₂ : ContDiff ℝ n g₂) (T : 𝓓'^{n}(Ω, F)) :
+    smulLeftCLM Ω F n g₂ (smulLeftCLM Ω F n g₁ T) = smulLeftCLM Ω F n (g₁ * g₂) T := by
+  ext f
+  simp [TestFunction.smulLeftCLM_smulLeftCLM_apply hg₁ hg₂]
+
+theorem smulLeftCLM_compL_smulLeftCLM {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁)
+    (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n g₂ ∘L smulLeftCLM Ω F n g₁ = smulLeftCLM Ω F n (g₁ * g₂) := by
+  ext1 T
+  exact smulLeftCLM_smulLeftCLM_apply hg₁ hg₂ T
+
+theorem smulLeftCLM_add {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n (g₁ + g₂) = smulLeftCLM Ω F n g₁ + smulLeftCLM Ω F n g₂ := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_add hg₁ hg₂]
+
+theorem smulLeftCLM_sub {g₁ g₂ : E → ℝ} (hg₁ : ContDiff ℝ n g₁) (hg₂ : ContDiff ℝ n g₂) :
+    smulLeftCLM Ω F n (g₁ - g₂) = smulLeftCLM Ω F n g₁ - smulLeftCLM Ω F n g₂ := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_sub hg₁ hg₂]
+
+theorem smulLeftCLM_neg {g : E → ℝ} (hg : ContDiff ℝ n g) :
+    smulLeftCLM Ω F n (-g) = -smulLeftCLM Ω F n g := by
+  ext T f
+  simp [TestFunction.smulLeftCLM_neg hg]
+
+end Multiplication
+
 section ofFun
 
 open MeasureTheory
@@ -371,6 +417,16 @@ theorem ofFun_smul {f : E → F} {μ : Measure E} (c : ℝ) :
     refine integral_congr_ae (ae_of_all _ fun x ↦ ?_)
     simp [smul_comm c]
   · grind [zero_smul, locallyIntegrableOn_smul_iff, smul_zero]
+
+theorem smulLeftCLM_ofFun [LocallyCompactSpace E] {g : E → ℝ} (hg : ContDiff ℝ n g)
+    {f : E → F} {μ : Measure E} (hf : LocallyIntegrableOn f Ω μ) :
+    smulLeftCLM Ω F n g (ofFun Ω f μ n) = ofFun Ω (fun x ↦ g x • f x) μ n := by
+  have hgf : LocallyIntegrableOn (fun x ↦ g x • f x) Ω μ :=
+    hf.continuousOn_smul Ω.isOpen.isLocallyClosed hg.continuous.continuousOn
+  ext φ
+  rw [smulLeftCLM_apply_apply, ofFun_apply hf, ofFun_apply hgf]
+  congr with x
+  simp (disch := fun_prop) [smul_smul, mul_comm]
 
 @[simp] theorem ofFun_dirac_eq_delta (x : E) :
     ofFun Ω (1 : E → ℝ) (Measure.dirac x) n = delta x := by

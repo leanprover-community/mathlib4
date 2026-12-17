@@ -58,21 +58,17 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 ## Main results
 
 ### Topology comparison
-
 * `NormedSpace.Dual.toWeakDual_continuous`: The weak-\* topology is coarser than the norm topology.
 
 ### Bornology and pointwise bounds
-
 * `WeakDual.isBounded_iff_isVonNBounded`: Equivalence of norm and weak-\* boundedness for
   Banach spaces.
 
 ### Metrizability of compact sets
-
 * `WeakDual.metrizable_of_isCompact`: A compact subset of the weak dual of a separable normed space
   is metrizable.
 
 ### Compactness and Banach-Alaoglu
-
 * `WeakDual.isCompact_polar`: Polars of neighborhoods of the origin are weak-\* compact.
 * `WeakDual.isCompact_closedBall`: Closed balls are weak-\* compact.
 * `WeakDual.isSeqCompact_closedBall`: Sequential version for separable spaces.
@@ -85,7 +81,6 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
   `StrongDual 𝕜 E` via `inferInstanceAs` and corresponds to the operator-norm bornology.
   While the natural bornology for a weak topology is technically the von Neumann bornology
   (pointwise boundedness), we use the norm bornology for several pragmatic reasons:
-
   1. *Practicality:* In the normed setting, "bounded" is almost universally synonymous with
      "norm-bounded". This allows `IsBounded` to be used directly in statements like Banach-Alaoglu.
   2. *Clarity:* It preserves a clear distinction between norm-boundedness (`IsBounded`) and
@@ -107,8 +102,8 @@ the weak-\* topology on (its type synonym) `WeakDual 𝕜 E`:
 
 ## References
 
-* https://en.wikipedia.org/wiki/Weak\_topology#Weak-\*\_topology
-* https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu\_theorem
+* {url}`https://en.wikipedia.org/wiki/Weak_topology#Weak-*_topology`
+* {url}`https://en.wikipedia.org/wiki/Banach%E2%80%93Alaoglu_theorem`
 
 ## Tags
 
@@ -159,7 +154,7 @@ end Bornology
 end WeakDual
 
 /-!
-# Weak star topology on duals of normed spaces
+## Weak star topology on duals of normed spaces
 
 In this section, we prove properties about the weak-\* topology on duals of normed spaces.
 We prove in particular that the canonical mapping `StrongDual 𝕜 E → WeakDual 𝕜 E` is continuous,
@@ -198,14 +193,14 @@ namespace WeakDual
 open NormedSpace
 
 /-!
-# Bornology and pointwise bounds
+## Bornology and pointwise bounds
 
 This section relates the inherited norm bornology (`IsBounded`) to the intrinsic
 von Neumann bornology of the weak-\* topology (`IsVonNBounded`).
 
 The following results justify using the norm bornology as the default instance: by the
 Uniform Boundedness Principle, it coincides with the von Neumann bornology whenever
-$`E` is a Banach space.
+`E` is a Banach space.
 -/
 
 variable (𝕜 E) in
@@ -236,7 +231,7 @@ theorem isBounded_iff_isVonNBounded [CompleteSpace E] {s : Set (WeakDual 𝕜 E)
     exact ⟨C, fun f hf ↦ hC ⟨StrongDual.toWeakDual f, hf⟩⟩
 
 /-!
-# Compactness of bounded closed sets
+## Compactness of bounded closed sets
 
 While the coercion `↑ : WeakDual 𝕜 E → (E → 𝕜)` is not a closed map, it sends _bounded_
 closed sets to closed sets.
@@ -255,7 +250,9 @@ theorem isCompact_of_bounded_of_closed [ProperSpace 𝕜] {s : Set (WeakDual �
     ContinuousLinearMap.isCompact_image_coe_of_bounded_of_closed_image hb <|
       isClosed_image_coe_of_bounded_of_closed hb hc
 
-/-! # Closed balls -/
+/-!
+## Closed balls
+-/
 
 /-- Closed balls in `StrongDual 𝕜 E` pull back to closed sets in `WeakDual 𝕜 E`. -/
 theorem isClosed_closedBall (x' : StrongDual 𝕜 E) (r : ℝ) :
@@ -275,13 +272,15 @@ theorem isBounded_closure {s : Set (WeakDual 𝕜 E)} (hb : IsBounded s) :
   exact (isBounded_closedBall 0 R).subset
     (closure_minimal (fun y hy ↦ hR (a := toStrongDual y) hy) (isClosed_closedBall 0 R))
 
-/-- The **Banach-Alaoglu theorem**: closed balls of the dual of a normed space `E` are compact in
+/-- The *Banach-Alaoglu theorem*: closed balls of the dual of a normed space `E` are compact in
 the weak-star topology. -/
 theorem isCompact_closedBall [ProperSpace 𝕜] (x' : StrongDual 𝕜 E) (r : ℝ) :
     IsCompact (toStrongDual ⁻¹' closedBall x' r) :=
   isCompact_of_bounded_of_closed (isBounded_closedBall x' r) (isClosed_closedBall x' r)
 
-/-! # Polar sets in the weak dual space -/
+/-!
+## Polar sets in the weak dual space
+-/
 
 section PolarSets
 
@@ -317,7 +316,7 @@ theorem _root_.NormedSpace.Dual.isClosed_image_polar_of_mem_nhds {s : Set E}
     IsClosed (((↑) : StrongDual 𝕜 E → E → 𝕜) '' StrongDual.polar 𝕜 s) :=
   WeakDual.isClosed_image_polar_of_mem_nhds 𝕜 s_nhds
 
-/-- The **Banach-Alaoglu theorem**: the polar set of a neighborhood `s` of the origin in a
+/-- The *Banach-Alaoglu theorem*: the polar set of a neighborhood `s` of the origin in a
 normed space `E` is a compact subset of `WeakDual 𝕜 E`. -/
 theorem isCompact_polar [ProperSpace 𝕜] {s : Set E} (s_nhds : s ∈ 𝓝 (0 : E)) :
     IsCompact (polar 𝕜 s) :=
@@ -325,7 +324,9 @@ theorem isCompact_polar [ProperSpace 𝕜] {s : Set E} (s_nhds : s ∈ 𝓝 (0 :
 
 end PolarSets
 
-/-! # Sequential compactness -/
+/-!
+## Sequential compactness
+-/
 
 open TopologicalSpace
 
@@ -365,13 +366,13 @@ theorem isSeqCompact_of_isBounded_of_isClosed {s : Set (WeakDual 𝕜 E)}
     continuous_iff_seqContinuous.mp continuous_subtypeVal
   simpa using IsSeqCompact.range seq_cont_phi
 
-/-- The **Sequential Banach-Alaoglu theorem**: the polar set of a neighborhood `s` of the origin in
+/-- The *Sequential Banach-Alaoglu theorem*: the polar set of a neighborhood `s` of the origin in
 a separable normed space `V` is a sequentially compact subset of `WeakDual 𝕜 V`. -/
 theorem isSeqCompact_polar {s : Set E} (s_nhd : s ∈ 𝓝 (0 : E)) :
     IsSeqCompact (polar 𝕜 s) :=
   isSeqCompact_of_isBounded_of_isClosed 𝕜 _ (isBounded_polar 𝕜 s_nhd) (isClosed_polar _ _)
 
-/-- The **Sequential Banach-Alaoglu theorem**: closed balls of the dual of a separable
+/-- The *Sequential Banach-Alaoglu theorem*: closed balls of the dual of a separable
 normed space `V` are sequentially compact in the weak-\* topology. -/
 theorem isSeqCompact_closedBall (x' : StrongDual 𝕜 E) (r : ℝ) :
     IsSeqCompact (toStrongDual ⁻¹' Metric.closedBall x' r) :=

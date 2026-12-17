@@ -161,12 +161,10 @@ meta register_option warn.refl_coherence : Bool := {
   descr := "warn when the deprecated coherence tactic is used"
 }
 
-
-set_option doc.verso false
 /--
 `pure_coherence` uses the coherence theorem for monoidal categories to prove the goal.
 It can prove any equality made up only of associators, unitors, and identities.
-```lean
+```code lean
 example {C : Type} [Category* C] [MonoidalCategory C] :
   (λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom := by
   pure_coherence
@@ -186,8 +184,6 @@ elab (name := pure_coherence) "pure_coherence" : tactic => do
   let g ← getMainGoal
   monoidalCoherence g <|> bicategoryCoherence g
 
-
-set_option doc.verso true
 /-- The same as `pure_coherence`, but used internally in `coherence` without the warning. -/
 elab (name := pure_coherence_internal) "pure_coherence_internal" : tactic => do
   let g ← getMainGoal

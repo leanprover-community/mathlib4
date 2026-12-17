@@ -11,19 +11,21 @@ public meta import Lean.Elab.Command
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Parser.Term
+meta import Mathlib.Util.VersoRoles
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # `#parse` -- a command to parse text and log outputs -/
+/-!
+# `#parse` -- a command to parse text and log outputs
+-/
 
 public meta section
 
 namespace Mathlib.GuardExceptions
 
 open Lean Parser Elab Command
-/--
-`captureException env s input` uses the given `Environment` `env` to parse the `String` `input`
+/-- `captureException env s input` uses the given `Environment` `env` to parse the `String` `input`
 using the `ParserFn` `s`.
 
 This is a variation of `Lean.Parser.runParserCategory`.
@@ -55,8 +57,6 @@ def parseAsTacticSeq (env : Environment) (input : String) (fileName := "<input>"
   else
     .error ((s.mkError "end of input").toErrorMsg ictx)
 
-
-set_option doc.verso false
 /-- `#parse parserFnId => str` allows to capture parsing exceptions.
 `parserFnId` is the identifier of a `ParserFn` and `str` is the string that
 `parserFnId` should parse.
@@ -67,15 +67,13 @@ if the parse is successful, then the output is captured in an exception.
 In either case, `#guard_msgs` can then be used to capture the resulting parsing errors.
 
 For instance, `#parse` can be used as follows
-```lean
+```code lean
 /-- error: <input>:1:3: Stacks tags must be exactly 4 characters -/
 #guard_msgs in #parse Mathlib.Stacks.stacksTagFn => "A05"
 ```
 -/
 syntax (name := parseCmd) "#parse " ident " => " str : command
 
-
-set_option doc.verso true
 @[inherit_doc parseCmd]
 elab_rules : command
   | `(command| #parse $parserFnId => $str) => do

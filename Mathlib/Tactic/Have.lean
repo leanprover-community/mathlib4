@@ -38,18 +38,16 @@ def optBinderIdent : Parser := leading_parser
 def optBinderIdent.name (id : TSyntax ``optBinderIdent) : Name :=
   if id.raw[0].isIdent then id.raw[0].getId else HygieneInfo.mkIdent ⟨id.raw[0]⟩ `this |>.getId
 
-
-set_option doc.verso false
 /--
 Uses `checkColGt` to prevent
 
-```lean
+```code lean
 have h
 exact Nat
 ```
 
 From being interpreted as
-```lean
+```code lean
 have h
   exact Nat
 ```
@@ -58,8 +56,6 @@ def haveIdLhs' : Parser :=
   optBinderIdent >> many (ppSpace >>
     checkColGt "expected to be indented" >> letIdBinder) >> optType
 
-
-set_option doc.verso true
 @[tactic_alt Lean.Parser.Tactic.tacticHave__]
 syntax "have" haveIdLhs' : tactic
 @[tactic_alt Lean.Parser.Tactic.tacticLet__]

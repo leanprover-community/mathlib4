@@ -144,12 +144,10 @@ instance : LawfulMonad PMF := LawfulMonad.mk'
   (pure_bind := pure_bind)
   (bind_assoc := bind_bind)
 
-
-set_option doc.verso false
 /--
 This instance allows `do` notation for `PMF` to be used across universes, for instance as
-```lean4
-example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
+```lean
+noncomputable example {R : Type u} [Ring R] (x : PMF ℕ) : PMF R := do
   let ⟨n⟩ ← ULiftable.up x
   pure n
 ```
@@ -161,8 +159,6 @@ instance : ULiftable PMF.{u} PMF.{v} where
       left_inv := fun a => by simp [map_comp, map_id]
       right_inv := fun a => by simp [map_comp, map_id] }
 
-
-set_option doc.verso true
 section OfFinset
 
 /-- Given a finset `s` and a function `f : α → ℝ≥0∞` with sum `1` on `s`,

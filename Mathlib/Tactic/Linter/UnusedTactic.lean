@@ -12,6 +12,8 @@ public meta import Lean.Parser.Syntax
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 public import Batteries.Tactic.Unreachable
 
+meta import Mathlib.Util.VersoRoles
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -34,13 +36,13 @@ Possible reason for whitelisting are
 
 ## Special cases
 
-* `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
+- `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
   So, to check that `try` was used, we check that the goals did not change.
-* `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
+- `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
   If there are no goals, then these could in principle not be redundant,
   but we lint against such cases as well.
   We also warn if `any_goals` can be replaced with `all_goals`, or with `on_goal n =>`.
-* `t <;> [t1; t2; ...]`: padding `skip`s (to match the number of goals) are considered used.
+- `t <;> [t1; t2; ...]`: padding `skip`s (to match the number of goals) are considered used.
 
 ## Notable exclusions
 
@@ -125,8 +127,6 @@ def addAllowedUnusedTactic {m : Type → Type} [Monad m] [MonadEnv m]
     m Unit :=
   stxNodes.foldM (init := ()) fun _ d => modifyEnv (allowedUnusedTacticExt.addEntry · d)
 
-
-set_option doc.verso false
 /--
 `allow_unused_tactic` takes as input a space-separated list of identifiers.
 These identifiers are then allowed by the unused tactic linter:
@@ -135,7 +135,7 @@ even if these tactics do not modify goals, there will be no warning emitted.
 Note: for this to work, these identifiers should be the `SyntaxNodeKind` of each tactic.
 
 For instance, you can allow the `done` and `skip` tactics using
-```lean
+```code lean
 allow_unused_tactic Lean.Parser.Tactic.done Lean.Parser.Tactic.skip
 ```
 
@@ -159,8 +159,6 @@ elab (name := allowUnusedTactic) attrKind:attrKind "allow_unused_tactic"
       if (← getEnv).isImportedConst id then
         recordIndirectModUse "allow_unused_tactic" id
 
-
-set_option doc.verso true
 /-- `#allow_unused_tactic` is deprecated in favour of `allow_unused_tactic` -/
 syntax (name := hashStx) "#allow_unused_tactic" ("!")? ppSpace colGt ident* : command
 
@@ -171,15 +169,13 @@ macro_rules
 deprecated_syntax hashStx "use `allow_usused_tactic` instead of `#allow_unused_tactic"
   (since := "2026-08-07")
 
-
-set_option doc.verso false
 /--
 `#show_kind tac` takes as input the syntax of a tactic and returns the `SyntaxNodeKind`
 at the head of the tactic syntax tree.
 
-The input syntax needs to parse, though it can be *extremely* elided.
+The input syntax needs to parse, though it can be _extremely_ elided.
 For instance, to see the `SyntaxNodeKind` of the `refine` tactic, you could use
-```lean
+```code lean
 #show_kind refine _
 ```
 The trailing underscore `_` makes the syntax valid, since `refine` expects something else.
@@ -187,8 +183,6 @@ The trailing underscore `_` makes the syntax valid, since `refine` expects somet
 elab "#show_kind " stx:tactic : command =>
   logInfoAt stx m!"The `{.ofConstName ``SyntaxNodeKind}` is `{stx.raw.getKind}`."
 
-
-set_option doc.verso true
 /--
 A list of blocklisted syntax kinds, which are expected to have subterms that contain
 unused tactics.

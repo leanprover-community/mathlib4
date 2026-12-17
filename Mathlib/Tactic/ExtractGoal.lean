@@ -13,9 +13,9 @@ public meta import Lean.PrettyPrinter
 public import Mathlib.Tactic.MinImports
 
 meta import Lean.Elab.Command
+meta import Mathlib.Util.VersoRoles
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -24,7 +24,7 @@ set_option doc.verso.suggestions false
 Useful for testing tactics or creating
 [minimal working examples](https://leanprover-community.github.io/mwe.html).
 
-```lean
+```code lean
 example (i j k : Nat) (h₀ : i ≤ j) (h₁ : j ≤ k) : i ≤ k := by
   extract_goal
 
@@ -47,7 +47,7 @@ For this reason, the extracted goal may not be equivalent to the given goal.
 However, the tactic responds to pretty printing options.
 For example, calling `set_option pp.all true in extract_goal` in the examples below actually works.
 
-```lean
+```code lean
 -- `theorem int_eq_nat` is the output of the `extract_goal` from the example below
 -- the type ascription is removed and the `↑` is replaced by `Int.ofNat`:
 -- Lean infers the correct (false) statement
@@ -60,7 +60,7 @@ example {z : Int} : ∃ n : Nat, ↑n = z := by
 
 However, importing `Batteries.Classes.Cast`, makes `extract_goal` produce a different theorem
 
-```lean
+```code lean
 import Batteries.Classes.Cast
 
 -- `theorem extracted_1` is the output of the `extract_goal` from the example below
@@ -82,7 +82,7 @@ z: Int
 ```
 
 Similarly, the extracted goal may fail to type-check:
-```lean
+```code lean
 example (a : α) : ∃ f : α → α, f a = a := by
   extract_goal
   exact ⟨id, rfl⟩
@@ -91,7 +91,7 @@ theorem extracted_1.{u_1} {α : Sort u_1} (a : α) : ∃ f, f a = a := sorry
 -- `f` is uninterpreted: `⊢ ∃ f, sorryAx α true = a`
 ```
 and also
-```lean
+```code lean
 import Mathlib.Algebra.Polynomial.Basic
 
 --  The `extract_goal` below produces this statement:
@@ -142,8 +142,7 @@ For example, `set_option pp.all true in extract_goal` gives the `pp.all` form.
 -/
 syntax (name := extractGoal) "extract_goal" config (" using " ident)? : tactic
 
-/--
-Format a goal into a type signature for a declaration named `name`.
+/-- Format a goal into a type signature for a declaration named `name`.
 
 Example output: `myTheorem (a b : Nat) : a + b = b + a`.
 

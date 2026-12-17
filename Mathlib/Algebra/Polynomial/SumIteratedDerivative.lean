@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 
 This file introduces `Polynomial.sumIDeriv`, the sum of the iterated derivatives of a polynomial,
 as a linear map. This is used in particular in the proof of the Lindemann-Weierstrass theorem
-(see https://github.com/leanprover-community/mathlib4/pull/6718).
+(see {url}`https://github.com/leanprover-community/mathlib4/pull/6718`).
 
 ## Main results
 

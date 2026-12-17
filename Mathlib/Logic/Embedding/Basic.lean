@@ -15,7 +15,9 @@ import Mathlib.Basic.IsEmpty.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-! # Injective functions -/
+/-!
+# Injective functions
+-/
 
 @[expose] public section
 
@@ -56,15 +58,15 @@ namespace Equiv
 
 variable {α : Sort u} {β : Sort v} (f : α ≃ β)
 
-
-set_option doc.verso false
+-- TODO: the second example in the following docstring, marked as an error, now succeeds, so the
+-- stated problem with the coercion may be gone. This should be looked at.
 /-- Convert an `α ≃ β` to `α ↪ β`.
 
 This is also available as a coercion `Equiv.coeEmbedding`.
 The explicit `Equiv.toEmbedding` version is preferred though, since the coercion can have issues
 inferring the type of the resulting embedding. For example:
 
-```lean
+```code lean
 -- Works:
 example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f.toEmbedding = s.map f := by simp
 -- Error, `f` has type `Fin 3 ≃ Fin 3` but is expected to have type `Fin 3 ↪ ?m_1 : Type ?`
@@ -75,8 +77,6 @@ example (s : Finset (Fin 3)) (f : Equiv.Perm (Fin 3)) : s.map f = s.map f.toEmbe
 protected def toEmbedding : α ↪ β :=
   ⟨f, f.injective⟩
 
-
-set_option doc.verso true
 theorem coe_toEmbedding : (f.toEmbedding : α → β) = f :=
   rfl
 

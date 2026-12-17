@@ -15,7 +15,9 @@ set_option doc.verso.suggestions false
 
 A commutative multiplication on a real or complex space can be constructed from any multiplication
 by "symmetrization" i.e.
-$$`  a \circ b = \frac{1}{2}(ab + ba)  `
+$$`
+a \circ b = \frac{1}{2}(ab + ba)
+`
 
 We provide the symmetrized version of a type `α` as `SymAlg α`, with notation `αˢʸᵐ`.
 
@@ -30,7 +32,7 @@ See `SymmetricAlgebra` instead if you are looking for the symmetric algebra of a
 
 ## References
 
-* \[Hanche-Olsen and Størmer, Jordan Operator Algebras\]\[hancheolsenstormer1984\]
+* {cite "hancheolsenstormer1984"}[H. Hanche-Olsen, E. Størmer, _Jordan Operator Algebras_]
 -/
 
 @[expose] public section

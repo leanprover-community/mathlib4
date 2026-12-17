@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-\[Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_\]\[dyckhoff\_1992\].
+{cite "dyckhoff_1992"}[Dyckhoff 1992].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
 `Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
@@ -49,9 +49,7 @@ The intuitionistic logic rules are separated into three groups:
 
 * level 1: No splitting, validity preserving: apply whenever you can.
   Left rules in `Context.add`, right rules in `prove`.
-
   * `Context.add`:
-
     * simplify `Γ, ⊤ ⊢ B` to `Γ ⊢ B`
     * `Γ, ⊥ ⊢ B` is true
     * simplify `Γ, A ∧ B ⊢ C` to `Γ, A, B ⊢ C`
@@ -60,20 +58,16 @@ The intuitionistic logic rules are separated into three groups:
     * simplify `Γ, A ∧ B → C ⊢ D` to `Γ, A → B → C ⊢ D`
     * simplify `Γ, A ∨ B → C ⊢ D` to `Γ, A → C, B → C ⊢ D`
   * `prove`:
-
     * `Γ ⊢ ⊤` is true
     * simplify `Γ ⊢ A → B` to `Γ, A ⊢ B`
   * `search`:
-
     * `Γ, P ⊢ P` is true
     * simplify `Γ, P, P → A ⊢ B` to `Γ, P, A ⊢ B`
 * level 2: Splitting rules, validity preserving: apply after level 1 rules. Done in `prove`
-
   * simplify `Γ ⊢ A ∧ B` to `Γ ⊢ A` and `Γ ⊢ B`
   * simplify `Γ, A ∨ B ⊢ C` to `Γ, A ⊢ C` and `Γ, B ⊢ C`
 * level 3: Splitting rules, not validity preserving: apply only if nothing else applies.
   Done in `search`
-
   * `Γ ⊢ A ∨ B` follows from `Γ ⊢ A`
   * `Γ ⊢ A ∨ B` follows from `Γ ⊢ B`
   * `Γ, (A₁ → A₂) → C ⊢ B` follows from `Γ, A₂ → C, A₁ ⊢ A₂` and `Γ, C ⊢ B`
@@ -84,6 +78,10 @@ a different `IProp` representation because we have to remember to apply differen
 replay. For definitions like `Not` and `Xor`, we just eagerly unfold them. (This could potentially
 cause a blowup issue for `Xor`, but it isn't used very often anyway. We could add it to the `IProp`
 grammar if it matters.)
+
+## References
+
+* {cite "dyckhoff_1992"}[R. Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_]
 
 ## Tags
 
@@ -211,12 +209,10 @@ inductive Proof
   * `ak = .eq`: `(p: (A = B) → C) ⊢ (A → B) → (B → A) → C`
   -/
   | curry (ak : AndKind) (p : Proof) : Proof
-  /--
-  This is a partial application of curry.
-
+  /-- This is a partial application of curry.
   * `ak = .and`: `(p: A ∧ B → C) (q : A) ⊢ B → C`
-* `ak = .iff`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
-* `ak = .eq`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
+  * `ak = .iff`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
+  * `ak = .eq`: `(p: (A ↔ B) → C) (q: A → B) ⊢ (B → A) → C`
   -/
   | curry₂ (ak : AndKind) (p q : Proof) : Proof
   /-- `(p: A → B) (q: A) ⊢ B` -/
@@ -238,9 +234,7 @@ inductive Proof
   * `classical = true`: `(p: Prop) ⊢ p ∨ ¬p`
   -/
   | em (classical : Bool) (p : Name) : Proof
-  /--
-  The variable `x` here names the variable that will be used in the elaborated proof.
-
+  /-- The variable `x` here names the variable that will be used in the elaborated proof.
   * `(p: ((x:A) → B) → C) ⊢ B → C`
   -/
   | impImpSimp (x : Name) (p : Proof) : Proof
@@ -714,8 +708,6 @@ def itautoCore (g : MVarId)
 
 open Elab Tactic
 
-
-set_option doc.verso false
 /-- `itauto` solves the main goal when it is a tautology of intuitionistic propositional logic.
 Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle (without the `!`
 option), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
@@ -726,18 +718,16 @@ propositional logic: it will solve any goal that is provable in this logic.
 * `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
 * `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
   situation.
-* `itauto! *` will case on all propositional atoms. *Warning:* This can blow up the proof search, so
+* `itauto! *` will case on all propositional atoms. _Warning:_ This can blow up the proof search, so
   it should be used sparingly.
 
 Example:
-```lean
+```code lean
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
 -/
 syntax (name := itauto) "itauto" "!"? (" *" <|> (" [" term,* "]"))? : tactic
 
-
-set_option doc.verso true
 elab_rules : tactic
   | `(tactic| itauto $[!%$cl]?) => liftMetaTactic (itautoCore · false cl.isSome #[] *> pure [])
   | `(tactic| itauto $[!%$cl]? *) => liftMetaTactic (itautoCore · true cl.isSome #[] *> pure [])

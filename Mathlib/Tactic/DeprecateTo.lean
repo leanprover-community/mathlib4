@@ -11,20 +11,19 @@ public meta import Std.Time.Format
 import Mathlib.Init
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
 # `#deprecate to` -- a deprecation tool
 
 Writing
-```lean
+```code lean
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```code lean
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name
@@ -87,18 +86,16 @@ def renameTheorem (newName : String) (stx : TSyntax `command) : CoreM (Name × S
     return (id.raw[0].getId, newCmd)
   | _ => throwError m!"Command is not a `theorem` or a `lemma`{indentD stx}"
 
-
-set_option doc.verso false
 open Meta.Tactic.TryThis in
 /--
 Writing
-```lean
+```code lean
 #deprecate to new_name new_name₂ ... new_nameₙ
 theorem old_name : True := .intro
 ```
 where `new_name new_name₂ ... new_nameₙ` is a sequence of identifiers produces the
 `Try this` suggestion:
-```lean
+```code lean
 theorem new_name : True := .intro
 
 @[deprecated (since := "YYYY-MM-DD")] alias old_name := new_name
@@ -160,8 +157,6 @@ elab (name := deprecateTo) tk:"#deprecate " "to" id:ident+ date:(ppSpace str ppS
       addSuggestion (header := msg ++ "\n\nTry this:\n") (← getRef)
         suggestion
 
-
-set_option doc.verso true
 @[inherit_doc deprecateTo]
 macro (name := oldStx) "deprecate" "to" id:ident* dat:(ppSpace str ppSpace)? ppLine cmd:command :
     command =>

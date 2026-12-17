@@ -10,8 +10,7 @@ public import Mathlib.Tactic.Push
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# Contrapose
+/-! # Contrapose
 
 The `contrapose` tactic transforms the goal into its contrapositive when that goal is an
 implication or an iff. It also avoids creating a double negation if there already is a negation.
@@ -46,8 +45,6 @@ lemma contrapose_iff₂ {p q : Prop} : (p ↔ ¬ q) → (¬ p ↔ q) := (iff_not
 lemma contrapose_iff₃ {p q : Prop} : (¬ p ↔ q) → (p ↔ ¬ q) := (not_iff_comm.trans Iff.comm).mp
 lemma contrapose_iff₄ {p q : Prop} : (p ↔ q) → (¬ p ↔ ¬ q) := fun ⟨h₁, h₂⟩ ↦ ⟨mt h₂, mt h₁⟩
 
-
-set_option doc.verso false
 /--
 `contrapose` transforms the main goal into its contrapositive. If the goal has the form `⊢ P → Q`,
 then `contrapose` turns it into `⊢ ¬ Q → ¬ P`. If the goal has the form `⊢ P ↔ Q`, then `contrapose`
@@ -65,8 +62,8 @@ turns it into `⊢ ¬ P ↔ ¬ Q`.
   * `contrapose! +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`.
 
 Examples:
-```lean4
-variables (P Q R : Prop)
+```code lean
+variable (P Q R : Prop)
 
 example (H : ¬ Q → ¬ P) : P → Q := by
   contrapose
@@ -90,8 +87,6 @@ example (H : ¬ R → ¬ P ∨ ¬ Q) : (P ∧ Q) → R := by
 ```
 -/
 syntax (name := contrapose) "contrapose" (ppSpace colGt ident (" with " ident)?)? : tactic
-
-set_option doc.verso true
 macro_rules
   | `(tactic| contrapose $e) => `(tactic| (revert $e:ident; contrapose; intro $e:ident))
   | `(tactic| contrapose $e with $e') => `(tactic| (revert $e:ident; contrapose; intro $e':ident))

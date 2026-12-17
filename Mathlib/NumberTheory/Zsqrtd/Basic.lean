@@ -13,8 +13,7 @@ import Mathlib.Algebra.EuclideanDomain.Int
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-/-!
-# ℤ\[√d\]
+/-! # `ℤ[√d]`
 
 The ring of integers adjoined with a square root of `d : ℤ`.
 

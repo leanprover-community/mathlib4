@@ -32,13 +32,13 @@ of requiring self adjointness in the definition.
 
 * `ContinuousLinearMap.IsPositive.conj_adjoint` : if `T : E →L[𝕜] E` is positive,
   then for any `S : E →L[𝕜] F`, `S ∘L T ∘L S†` is also positive.
-* `ContinuousLinearMap.isPositive_iff_complex` : in a _*complex*_ Hilbert space,
+* `ContinuousLinearMap.isPositive_iff_complex` : in a _complex_ Hilbert space,
   checking that `⟪T x, x⟫` is a nonnegative real number for all `x` suffices to prove that
   `T` is positive.
 
 ## References
 
-* \[Bourbaki, _Topological Vector Spaces_\]\[bourbaki1987\]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -522,25 +522,20 @@ theorem norm_map_le_norm_iff_le [CompleteSpace E] [CompleteSpace F]
     (∀ x : E, ‖p x‖ ≤ ‖x‖) ↔ adjoint p ∘L p ≤ .id 𝕜 E := by
   simpa [adjoint_id] using norm_map_le_norm_map_iff_le p (.id 𝕜 E)
 
-/--
-A star projection operator is positive.
+/-- A star projection operator is positive.
 
 The proof of this will soon be simplified to `IsStarProjection.nonneg` when we
-have `StarOrderedRing (E →L[𝕜] E)`.
--/
+have `StarOrderedRing (E →L[𝕜] E)`. -/
 @[aesop 10% apply, grind →]
 theorem IsPositive.of_isStarProjection [CompleteSpace E] {p : E →L[𝕜] E}
     (hp : IsStarProjection p) : p.IsPositive :=
   hp.isIdempotentElem.isPositive_iff_isSelfAdjoint.mpr hp.isSelfAdjoint
 
-/--
-For an idempotent operator `p`, TFAE:
-
+/-- For an idempotent operator `p`, TFAE:
 * `(range p)ᗮ = ker p`
 * `p` is normal
 * `p` is self-adjoint
-* `p` is positive
--/
+* `p` is positive -/
 theorem IsIdempotentElem.TFAE [CompleteSpace E] {p : E →L[𝕜] E} (hp : IsIdempotentElem p) :
     [p.rangeᗮ = p.ker,
       IsStarNormal p,

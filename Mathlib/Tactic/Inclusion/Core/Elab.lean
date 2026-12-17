@@ -8,7 +8,6 @@ module
 public meta import Mathlib.Tactic.Inclusion.Core.Core
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -21,8 +20,8 @@ the type of a goal), compute an inclusion expression for `e`:
 
 ```lean
 structure ExprInclusion where
-  inclusion : Expr
-  proof : Expr
+  inclusion : Lean.Expr
+  proof : Lean.Expr
 ```
 
 where `inclusion` is some expression that is built up of some kernel-computation-friendly
@@ -44,7 +43,7 @@ radius" to sets of `ℂ`, etc.
 
 The most important example, however, is `IntervalBool` to `Prop`:
 
-```lean
+```code lean
 def IntervalBool.toPropSet : IntervalBool → Set Prop
   | true => {True}
   | false => {False}
@@ -66,8 +65,8 @@ first phase takes place in the `InclusionM` monad and is to construct an inclusi
 
 ```lean
 structure ExprInclusionBody where
-  inclusionBody : Expr
-  proofBody : Expr
+  inclusionBody : Lean.Expr
+  proofBody : Lean.Expr
 ```
 
 which is the same as `ExprInclusion` except that `inclusionBody` is allowed to have "free `IVar`s
@@ -88,7 +87,7 @@ The `InclusionM` phase uses inclusion extensions:
 
 (In `Inclusion/Core/Extensions`)
 
-```lean
+```code lean
 structure InclusionExt where
   declName : Name := by exact decl_name%
   family : Name
@@ -123,7 +122,7 @@ This phase uses hypothesis extensions:
 
 (In `Inclusion/Core/Extensions`)
 
-```lean
+```code lean
 structure HypothesisExt where
   declName : Name := by exact decl_name%
   family : Name
@@ -178,7 +177,7 @@ refactoring) which will be added later are:
 
 One can directly write inclusion and hypothesis extensions like:
 
-```lean
+```code lean
 @[inclusion_ext (_ : ℝ)]
 meta def mkRealIVar : InclusionExt :=
   mkNDIVarExt `interval_dyadic_real
@@ -186,7 +185,7 @@ meta def mkRealIVar : InclusionExt :=
     (Interval.mkBinarySplitCover q(binarySplit))
 ```
 
-```lean
+```code lean
 @[hypothesis_ext _ ∧ _]
 meta def andHyp : HypothesisExt where
   family := `core
@@ -233,14 +232,14 @@ API for defining extensions that doesn't even require metaprogramming. Instead y
 to a theorem which must be formatted in a specific way. We give these a special name
 `InclusionOp`s and `HypothesisOp`s. Here are some examples:
 
-```lean
+```code lean
 @[inclusion_op interval_dyadic_real]
 theorem add_mem {x y : ℝ} {I J : Interval Dyadic} (hx : x ∈ I) (hy : y ∈ J) :
     x + y ∈ I.add J :=
   Interval.add_mem Dyadic.toRealAddMonoidHom hx hy
 ```
 
-```lean
+```code lean
 @[hypothesis_op interval_dyadic_real]
 theorem Iic_mem_of_le {x y : ℝ} {I : Interval Dyadic} (hxy : x ≤ y) (hy : y ∈ I) :
     x ∈ Interval.Iic I.ub :=
@@ -322,8 +321,7 @@ def collectInclusionArgs (argStxs : Array Syntax) : TacticM InclusionConfig := d
     throwError "At least one inclusion family must be specified"
   return { paramSettings, families }
 
-/--
-`inclusion [fam₁, fam₂, ...]` is a low-level tactic for proving the main goal by reasoning
+/-- `inclusion [fam₁, fam₂, ...]` is a low-level tactic for proving the main goal by reasoning
 about the set inclusion operator `∈` using the _inclusion families_ `fam₁`, `fam₂`, ...
 The goal `⊢ P` is first transformed into `⊢ P ∈ {True}` and then each family defines forward-
 and backward reasoning rules to replace the goal with a form suitable for checking by computation
@@ -341,7 +339,6 @@ is recommended to be included by default.
   All the families in an `inclusion` call can access this parameter.
 * `inclusion (config := cfg) [fam₁, ...]` uses `cfg : InclusionConfig` as configuration options.
   In particular:
-
   * `inclusion +native [fam₁, ...]` only uses evaluation, rather than kernel computation, to perform
     the final proof check. Warning: this adds the Lean compiler to the trusted codebase.
   * `inclusion +kernel [fam₁, ...]` only uses the kernel to perform the final proof check and skips

@@ -20,7 +20,7 @@ set_option doc.verso.suggestions false
 
 This file proves the pentagonal number theorem for power series:
 
-$$`  \prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k}  `
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) = \sum_{k=-\infty}^{\infty} (-1)^k x^{a_k}`
 
 where $`a_k = k(3k - 1)/2` are the pentagonal numbers. We state the theorem in two parts by
 introducing the intermediate power series `PowerSeries.pentagonalSeries`, whose coefficients are
@@ -167,7 +167,7 @@ private theorem tprod_one_sub_X_pow' [IsTopologicalRing R] [T2Space R] :
 
 end WithPiTopology
 
-/-- **Pentagonal number theorem** for power series, expressed as the statement that the coefficients
+/-- *Pentagonal number theorem* for power series, expressed as the statement that the coefficients
 of the product `∏ n, 1 - X ^ (n + 1)` are eventually constants as `(pentagonalSeries R).coeff`. -/
 theorem coeff_prod_one_sub_X_pow_eventually_eq (n : ℕ) :
     ∀ᶠ s in atTop, (∏ n ∈ s, (1 - X ^ (n + 1) : R⟦X⟧)).coeff n = (pentagonalSeries R).coeff n := by
@@ -180,7 +180,7 @@ theorem coeff_prod_one_sub_X_pow_eventually_eq (n : ℕ) :
 namespace WithPiTopology
 variable [TopologicalSpace R]
 
-/-- **Pentagonal number theorem** for power series, expressed as an infinite product. See also
+/-- *Pentagonal number theorem* for power series, expressed as an infinite product. See also
 `PowerSeries.WithPiTopology.hasSum_pentagonalSeries` that expresses `pentagonalSeries` as an
 infinite sum. -/
 theorem hasProd_one_sub_X_pow :
