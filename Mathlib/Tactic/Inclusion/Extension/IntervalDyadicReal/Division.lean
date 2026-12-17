@@ -7,8 +7,11 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-# Division and inversion for interval_dyadic_real
+# Division and inversion for `interval_dyadic_real`
 
 This file defines division and inversion of dyadic intervals, rounding each finite output endpoint
 once, using the `prec` parameter. In particular, it does not first round a reciprocal and then
