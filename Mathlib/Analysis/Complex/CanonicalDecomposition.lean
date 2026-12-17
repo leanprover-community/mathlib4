@@ -27,7 +27,7 @@ provides API for the canonical decomposition.
 This file also formulates an extended version of the canonical decomposition that takes zeros on
 poles on the boundary of the ball into account.
 
-See Page 160f of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
+See Page 160f of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
 discussion.
 -/
 

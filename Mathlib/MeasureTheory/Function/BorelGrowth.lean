@@ -31,7 +31,7 @@ regularity assumption on `S`.
 
 * Lemma 2.4 in {cite "MR164038"}[Hayman, _Meromorphic functions_].
 
-* Lemma 3.7 in Section VI.3 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
+* Lemma 3.7 in Section VI.3 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section

@@ -21,13 +21,13 @@ of the characteristic function `characteristic f ⊤` under modifications of `f`
 
 * If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
   the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of
-  {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_].
+  {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_].
 
 * If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
   the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of
-  {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
+  {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_]
 
-See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
+See Section VI.2 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
 1.1 of {cite "MR3156076"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 -/
 

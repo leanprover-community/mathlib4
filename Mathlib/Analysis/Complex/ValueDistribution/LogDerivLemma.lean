@@ -17,7 +17,7 @@ set_option doc.verso.suggestions false
 This file will, in the future, establish Nevanlinna's "Lemma on Logarithmic Derivatives". At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
+See Section VI.4 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
 detailed discussion. A full formalized proof of the lemma on logarithmic derivatives is available at
 {url}`https://github.com/kebekus/ProjectVD`
 -/

@@ -22,7 +22,7 @@ The proximity function is a logarithmically weighted measure quantifying how wel
 function `f` approximates the constant function `a` on the circle of radius `R` in the complex
 plane.  The definition ensures that large values correspond to good approximation.
 
-See Section VI.2 of {cite "MR886677"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
+See Section VI.2 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] or Section
 1.1 of {cite "MR3156076"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 -/
 
