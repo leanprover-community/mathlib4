@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Perfect Sets
 
@@ -32,7 +35,7 @@ including a version of the Cantor-Bendixson Theorem.
   A closed set in a second countable space can be written as the union of a countable set and a
   perfect set.
 
-## Implementation Notes
+## Implementation notes
 
 We do not require perfect sets to be nonempty.
 
@@ -43,7 +46,7 @@ namely Polish spaces.
 
 ## References
 
-* [kechris1995] (Chapters 6-7)
+* {cite "kechris1995"}[A. S. Kechris, _Classical descriptive set theory_] (Chapters 6-7)
 
 ## Tags
 
@@ -209,6 +212,19 @@ lemma IsPreconnected.preperfect_of_nontrivial [T1Space α] {U : Set α} (hu : U.
       ← accPt_principal_iff_clusterPt] at h
     exact h
 
+/-- The filter `codiscreteWithin S` is nontrivial if `S` is preperfect and nonempty. -/
+theorem Preperfect.codiscreteWithin_neBot {U : Set α} (h₁U : Preperfect U) (h₂U : U.Nonempty) :
+    (codiscreteWithin U).NeBot := by
+  obtain ⟨x, hx⟩ := h₂U
+  exact (h₁U x hx).codiscreteWithin_neBot hx
+
+/--
+The filter `codiscreteWithin S` is nontrivial if `S` is preconnected and has at least two points.
+-/
+theorem IsPreconnected.codiscreteWithin_neBot [T1Space α] {U : Set α} (h₁U : IsPreconnected U)
+    (h₂U : U.Nontrivial) : (codiscreteWithin U).NeBot :=
+  (h₁U.preperfect_of_nontrivial h₂U).codiscreteWithin_neBot h₂U.nonempty
+
 instance [T1Space α] [ConnectedSpace α] [Nontrivial α] : PerfectSpace α := by
   constructor
   apply isPreconnected_univ.preperfect_of_nontrivial
@@ -261,8 +277,7 @@ theorem exists_perfect_nonempty_of_isClosed_of_not_countable [SecondCountableTop
   rcases exists_countable_union_perfect_of_isClosed hclosed with ⟨V, D, Vct, Dperf, VD⟩
   refine ⟨D, ⟨Dperf, ?_⟩⟩
   constructor
-  · rw [nonempty_iff_ne_empty]
-    by_contra h
+  · by_contra! h
     rw [h, union_empty] at VD
     rw [VD] at hunc
     contradiction

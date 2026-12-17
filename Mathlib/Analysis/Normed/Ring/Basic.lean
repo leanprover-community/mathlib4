@@ -13,6 +13,9 @@ public import Mathlib.Analysis.Normed.Group.Submodule
 
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Normed rings
 
@@ -43,7 +46,7 @@ class NonUnitalSeminormedRing (α : Type*) extends Norm α, NonUnitalRing α,
   /-- The norm is submultiplicative. -/
   protected norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalSeminormedRing.toNonUnitalRing
 
 /-- A seminormed ring is a ring endowed with a seminorm which satisfies the inequality
@@ -54,10 +57,10 @@ class SeminormedRing (α : Type*) extends Norm α, Ring α, PseudoMetricSpace α
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] SeminormedRing.toRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A seminormed ring is a non-unital seminormed ring. -/
 instance (priority := 100) SeminormedRing.toNonUnitalSeminormedRing [β : SeminormedRing α] :
     NonUnitalSeminormedRing α :=
@@ -71,10 +74,10 @@ class NonUnitalNormedRing (α : Type*) extends Norm α, NonUnitalRing α, Metric
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalNormedRing.toNonUnitalRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A non-unital normed ring is a non-unital seminormed ring. -/
 instance (priority := 100) NonUnitalNormedRing.toNonUnitalSeminormedRing
     [β : NonUnitalNormedRing α] : NonUnitalSeminormedRing α :=
@@ -87,15 +90,15 @@ class NormedRing (α : Type*) extends Norm α, Ring α, MetricSpace α where
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NormedRing.toRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed ring is a seminormed ring. -/
 instance (priority := 100) NormedRing.toSeminormedRing [β : NormedRing α] : SeminormedRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed ring is a non-unital normed ring. -/
 instance (priority := 100) NormedRing.toNonUnitalNormedRing [β : NormedRing α] :
     NonUnitalNormedRing α :=
@@ -106,17 +109,17 @@ seminorm which satisfies the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NonUnitalSeminormedCommRing (α : Type*)
     extends NonUnitalSeminormedRing α, NonUnitalCommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalSeminormedCommRing.toNonUnitalCommRing
 
 /-- A non-unital normed commutative ring is a non-unital commutative ring endowed with a
 norm which satisfies the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NonUnitalNormedCommRing (α : Type*) extends NonUnitalNormedRing α, NonUnitalCommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalNormedCommRing.toNonUnitalCommRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A non-unital normed commutative ring is a non-unital seminormed commutative ring. -/
 instance (priority := 100) NonUnitalNormedCommRing.toNonUnitalSeminormedCommRing
     [β : NonUnitalNormedCommRing α] : NonUnitalSeminormedCommRing α :=
@@ -126,29 +129,29 @@ instance (priority := 100) NonUnitalNormedCommRing.toNonUnitalSeminormedCommRing
 the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class SeminormedCommRing (α : Type*) extends SeminormedRing α, CommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] SeminormedCommRing.toCommRing
 
 /-- A normed commutative ring is a commutative ring endowed with a norm which satisfies
 the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NormedCommRing (α : Type*) extends NormedRing α, CommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NormedCommRing.toCommRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A seminormed commutative ring is a non-unital seminormed commutative ring. -/
 instance (priority := 100) SeminormedCommRing.toNonUnitalSeminormedCommRing
     [β : SeminormedCommRing α] : NonUnitalSeminormedCommRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed commutative ring is a non-unital normed commutative ring. -/
 instance (priority := 100) NormedCommRing.toNonUnitalNormedCommRing
     [β : NormedCommRing α] : NonUnitalNormedCommRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed commutative ring is a seminormed commutative ring. -/
 instance (priority := 100) NormedCommRing.toSeminormedCommRing [β : NormedCommRing α] :
     SeminormedCommRing α :=
@@ -186,12 +189,12 @@ end SeminormedAddCommGroup
 
 end NormOneClass
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 instance (priority := 100) NonUnitalNormedRing.toNormedAddCommGroup [β : NonUnitalNormedRing α] :
     NormedAddCommGroup α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 instance (priority := 100) NonUnitalSeminormedRing.toSeminormedAddCommGroup
     [NonUnitalSeminormedRing α] : SeminormedAddCommGroup α :=
   { ‹NonUnitalSeminormedRing α› with }
@@ -265,7 +268,7 @@ instance NonUnitalSubring.nonUnitalSeminormedRing {E : Type*}
     NonUnitalSeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toNonUnitalRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A non-unital subalgebra of a non-unital seminormed ring is also a non-unital seminormed ring,
 with the restriction of the norm. -/
@@ -325,7 +328,7 @@ instance Subring.seminormedRing {E : Type*} [SeminormedRing E] (s : Subring E) :
     SeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A subalgebra of a seminormed ring is also a seminormed ring, with the restriction of the
 norm. -/
@@ -355,8 +358,7 @@ theorem List.norm_prod_le' : ∀ {l : List α}, l ≠ [] → ‖l.prod‖ ≤ (l
   | [a], _ => by simp
   | a::b::l, _ => by
     rw [List.map_cons, List.prod_cons, List.prod_cons (a := ‖a‖)]
-    refine le_trans (norm_mul_le _ _) (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-    exact List.norm_prod_le' (List.cons_ne_nil b l)
+    grw [norm_mul_le, List.norm_prod_le' (List.cons_ne_nil b l)]
 
 theorem List.nnNorm_prod_le' {l : List α} (hl : l ≠ []) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
   (List.norm_prod_le' hl).trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
@@ -524,8 +526,8 @@ lemma nnNorm_commutator_units_sub_one_le (a b : αˣ) :
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_commutator_units_sub_one_le := nnNorm_commutator_units_sub_one_le
 
-/-- A homomorphism `f` between semi_normed_rings is bounded if there exists a positive
-  constant `C` such that for all `x` in `α`, `norm (f x) ≤ C * norm x`. -/
+/-- A homomorphism `f` between semi-normed rings is bounded if there exists a positive
+constant `C` such that for all `x` in `α`, `norm (f x) ≤ C * norm x`. -/
 def RingHom.IsBounded {α : Type*} [SeminormedRing α] {β : Type*} [SeminormedRing β]
     (f : α →+* β) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ x : α, norm (f x) ≤ C * norm x
@@ -689,11 +691,11 @@ instance MulOpposite.instNormedCommRing : NormedCommRing αᵐᵒᵖ where
   __ := instNormedRing
   __ := instSeminormedCommRing
 
-/-- The restriction of a power-multiplicative function to a subalgebra is power-multiplicative. -/
+@[deprecated "Use `IsPowMul.comp` instead." (since := "2026-11-18")]
 theorem IsPowMul.restriction {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     (A : Subalgebra R S) {f : S → ℝ} (hf_pm : IsPowMul f) :
-    IsPowMul fun x : A => f x.val := fun x n hn => by
-  simpa using hf_pm (↑x) hn
+    IsPowMul fun x : A => f x.val :=
+  hf_pm.comp (.ofHom A.val)
 
 end NormedCommRing
 
@@ -913,7 +915,7 @@ end NormedRing
 
 end NormMulClass
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 
@@ -922,7 +924,7 @@ variable {F : Type*} (R S : Type*) [FunLike F R S]
 /-- A non-unital ring homomorphism from a `NonUnitalRing` to a `NonUnitalSeminormedRing`
 induces a `NonUnitalSeminormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NonUnitalSeminormedRing.induced [NonUnitalRing R] [NonUnitalSeminormedRing S]
     [NonUnitalRingHomClass F R S] (f : F) : NonUnitalSeminormedRing R := fast_instance%
   { SeminormedAddCommGroup.induced R S f, ‹NonUnitalRing R› with
@@ -931,7 +933,7 @@ abbrev NonUnitalSeminormedRing.induced [NonUnitalRing R] [NonUnitalSeminormedRin
 /-- An injective non-unital ring homomorphism from a `NonUnitalRing` to a
 `NonUnitalNormedRing` induces a `NonUnitalNormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NonUnitalNormedRing.induced [NonUnitalRing R] [NonUnitalNormedRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) :
     NonUnitalNormedRing R := fast_instance%
@@ -940,7 +942,7 @@ abbrev NonUnitalNormedRing.induced [NonUnitalRing R] [NonUnitalNormedRing S]
 /-- A non-unital ring homomorphism from a `Ring` to a `SeminormedRing` induces a
 `SeminormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev SeminormedRing.induced [Ring R] [SeminormedRing S] [NonUnitalRingHomClass F R S] (f : F) :
     SeminormedRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, SeminormedAddCommGroup.induced R S f, ‹Ring R› with }
@@ -948,7 +950,7 @@ abbrev SeminormedRing.induced [Ring R] [SeminormedRing S] [NonUnitalRingHomClass
 /-- An injective non-unital ring homomorphism from a `Ring` to a `NormedRing` induces a
 `NormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NormedRing.induced [Ring R] [NormedRing S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, NormedAddCommGroup.induced R S f hf, ‹Ring R› with }
@@ -956,7 +958,7 @@ abbrev NormedRing.induced [Ring R] [NormedRing S] [NonUnitalRingHomClass F R S] 
 /-- A non-unital ring homomorphism from a `NonUnitalCommRing` to a `NonUnitalSeminormedCommRing`
 induces a `NonUnitalSeminormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NonUnitalSeminormedCommRing.induced [NonUnitalCommRing R] [NonUnitalSeminormedCommRing S]
     [NonUnitalRingHomClass F R S] (f : F) : NonUnitalSeminormedCommRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, ‹NonUnitalCommRing R› with }
@@ -964,7 +966,7 @@ abbrev NonUnitalSeminormedCommRing.induced [NonUnitalCommRing R] [NonUnitalSemin
 /-- An injective non-unital ring homomorphism from a `NonUnitalCommRing` to a
 `NonUnitalNormedCommRing` induces a `NonUnitalNormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NonUnitalNormedCommRing.induced [NonUnitalCommRing R] [NonUnitalNormedCommRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) :
     NonUnitalNormedCommRing R := fast_instance%
@@ -972,7 +974,7 @@ abbrev NonUnitalNormedCommRing.induced [NonUnitalCommRing R] [NonUnitalNormedCom
 /-- A non-unital ring homomorphism from a `CommRing` to a `SeminormedRing` induces a
 `SeminormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev SeminormedCommRing.induced [CommRing R] [SeminormedRing S] [NonUnitalRingHomClass F R S]
     (f : F) : SeminormedCommRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, SeminormedAddCommGroup.induced R S f, ‹CommRing R› with }
@@ -980,7 +982,7 @@ abbrev SeminormedCommRing.induced [CommRing R] [SeminormedRing S] [NonUnitalRing
 /-- An injective non-unital ring homomorphism from a `CommRing` to a `NormedRing` induces a
 `NormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See note {library_note}`reducible non-instances` -/
 abbrev NormedCommRing.induced [CommRing R] [NormedRing S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedCommRing R := fast_instance%
   { SeminormedCommRing.induced R S f, NormedAddCommGroup.induced R S f hf with }
@@ -1137,38 +1139,46 @@ end Real
 section IsUnital
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital seminormed ring is a seminormed ring.
+/--
+A unital non-unital seminormed ring is a seminormed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedRing {A : Type*} [NonUnitalSeminormedRing A]
     [IsUnital A] : SeminormedRing A where
   __ := ‹NonUnitalSeminormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toSeminormedRing in
-/-- A unital non-unital seminormed commutative ring is a seminormed commutative ring.
+/--
+A unital non-unital seminormed commutative ring is a seminormed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedCommRing {A : Type*} [NonUnitalSeminormedCommRing A]
     [IsUnital A] : SeminormedCommRing A where
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital normed ring is a normed ring.
+/--
+A unital non-unital normed ring is a normed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedRing {A : Type*} [NonUnitalNormedRing A] [IsUnital A] :
     NormedRing A where
   __ := ‹NonUnitalNormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toNormedRing in
-/-- A unital non-unital normed commutative ring is a normed commutative ring.
+/--
+A unital non-unital normed commutative ring is a normed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedCommRing {A : Type*} [NonUnitalNormedCommRing A]
     [IsUnital A] : NormedCommRing A where
 

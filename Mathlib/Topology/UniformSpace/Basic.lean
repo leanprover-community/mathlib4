@@ -29,8 +29,8 @@ and `○` for composition of relations, seen as terms with type `Set (X × X)`.
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* [N. Bourbaki, _General Topology_][bourbaki1966]
+* [I. M. James, _Topologies and Uniformities_][james1999]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -377,13 +377,13 @@ theorem UniformSpace.gc_generateFilter_uniformity :
   · intro hf U hU
     choose desc hdesc using (@comp_mem_uniformity_sets α u)
     let seq (n : Nat) : 𝓤[u].sets :=
-      Nat.rec n (zero := ⟨U, hU⟩) (succ := fun n ih => ⟨desc ih.2, (hdesc ih.2).1⟩)
-    refine ⟨fun n => (seq n).1, rfl, fun n => ⟨?_, ?_⟩⟩
+      Nat.rec n (zero := ⟨U, hU⟩) (succ := fun n ih => ⟨desc ih.property, (hdesc ih.property).1⟩)
+    refine ⟨fun n => (seq n).val, rfl, fun n => ⟨?_, ?_⟩⟩
     · refine ⟨⟨?_, ?_⟩, ?_⟩
-      · exact hf (seq n).2
-      · exact Filter.map_mono hf (uniformity_le_symm (seq n).2)
-      · exact refl_le_uniformity (seq n).2
-    · exact (hdesc (seq n).2).2
+      · exact hf (seq n).property
+      · exact Filter.map_mono hf (uniformity_le_symm (seq n).property)
+      · exact refl_le_uniformity (seq n).property
+    · exact (hdesc (seq n).property).2
 
 /-- Galois insertion between `generateFilter` and `uniformity`. -/
 def UniformSpace.giGenerateFilter :
@@ -536,9 +536,6 @@ theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : Un
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
 
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
-
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
   rw [uniformContinuous_iff_le_comap, UniformSpace.comap_id, id]
@@ -554,7 +551,7 @@ theorem uniformContinuous_comap' {f : γ → β} {g : α → γ} [v : UniformSpa
 set_option warn.classDefReducibility false in
 /-- Given `f : α → β` and a uniformity `u` on `α`, the image of `u` under `f`
 is the finest uniformity on `β` making the map `f` uniformly continuous.
-You almost *never* want to put this as an instance on a type,
+You almost _never_ want to put this as an instance on a type,
 and it does not always agree with the coinduced topology. -/
 def UniformSpace.map (f : α → β) (u : UniformSpace α) : UniformSpace β :=
   UniformSpace.generateFilter (𝓤[u].map (Prod.map f f))
@@ -694,7 +691,7 @@ instance ULift.uniformSpace [UniformSpace α] : UniformSpace (ULift α) :=
 instance OrderDual.instUniformSpace [UniformSpace α] : UniformSpace (αᵒᵈ) :=
   ‹UniformSpace α›
 
-section UniformContinuousInfi
+section UniformContinuousIInf
 
 -- TODO: add an `iff` lemma?
 theorem UniformContinuous.inf_rng {f : α → β} {u₁ : UniformSpace α} {u₂ u₃ : UniformSpace β}
@@ -733,7 +730,7 @@ theorem uniformContinuous_iInf_rng {f : α → β} {u₁ : UniformSpace α} {u�
   delta UniformContinuous
   rw [iInf_uniformity, tendsto_iInf]
 
-end UniformContinuousInfi
+end UniformContinuousIInf
 
 /-- A uniform space with the discrete uniformity has the discrete topology. -/
 theorem discreteTopology_of_discrete_uniformity [hα : UniformSpace α]
@@ -781,7 +778,7 @@ instance instUniformSpaceSubtype {p : α → Prop} [t : UniformSpace α] : Unifo
   UniformSpace.comap Subtype.val t
 
 theorem uniformity_subtype {p : α → Prop} [UniformSpace α] :
-    𝓤 (Subtype p) = comap (fun q : Subtype p × Subtype p => (q.1.1, q.2.1)) (𝓤 α) :=
+    𝓤 (Subtype p) = comap (fun q : Subtype p × Subtype p => (q.1.val, q.2.val)) (𝓤 α) :=
   rfl
 
 theorem uniformity_setCoe {s : Set α} [UniformSpace α] :
@@ -793,9 +790,12 @@ theorem map_uniformity_set_coe {s : Set α} [UniformSpace α] :
   rw [uniformity_setCoe, map_comap, range_prodMap, Subtype.range_val]
 
 @[fun_prop]
-theorem uniformContinuous_subtype_val {p : α → Prop} [UniformSpace α] :
+theorem uniformContinuous_subtypeVal {p : α → Prop} [UniformSpace α] :
     UniformContinuous (Subtype.val : { a : α // p a } → α) :=
   uniformContinuous_comap
+
+@[deprecated (since := "2026-11-10")]
+alias uniformContinuous_subtype_val := uniformContinuous_subtypeVal
 
 @[fun_prop]
 theorem UniformContinuous.subtype_mk {p : α → Prop} [UniformSpace α] [UniformSpace β] {f : β → α}
@@ -806,7 +806,7 @@ theorem UniformContinuous.subtype_mk {p : α → Prop} [UniformSpace α] [Unifor
 theorem UniformContinuous.subtype_map [UniformSpace α] [UniformSpace β] {p : α → Prop}
     {q : β → Prop} {f : α → β} (hf : UniformContinuous f) (h : ∀ x, p x → q (f x)) :
     UniformContinuous (Subtype.map f h) :=
-  (hf.comp uniformContinuous_subtype_val).subtype_mk _
+  (hf.comp uniformContinuous_subtypeVal).subtype_mk _
 
 theorem uniformContinuousOn_iff_restrict [UniformSpace α] [UniformSpace β] {f : α → β} {s : Set α} :
     UniformContinuousOn f s ↔ UniformContinuous (s.domRestrict f) := by
@@ -819,7 +819,7 @@ alias ⟨UniformContinuousOn.restrict, UniformContinuousOn.of_restrict⟩ :=
 theorem tendsto_of_uniformContinuous_subtype [UniformSpace α] [UniformSpace β] {f : α → β}
     {s : Set α} {a : α} (hf : UniformContinuous fun x : s => f x.val) (ha : s ∈ 𝓝 a) :
     Tendsto f (𝓝 a) (𝓝 (f a)) := by
-  rw [(@map_nhds_subtype_coe_eq_nhds α _ (· ∈ s) a (mem_of_mem_nhds ha) ha).symm]
+  rw [(@map_nhds_subtypeVal_eq_nhds α _ (· ∈ s) a (mem_of_mem_nhds ha) ha).symm]
   exact tendsto_map' hf.continuous.continuousAt
 
 @[fun_prop]
@@ -1155,7 +1155,6 @@ on both sides. These lemmas are generally written without primes, and the versio
 the target is a metric space is primed. We follow the same convention here, thus giving lemmas
 with primes.
 -/
-
 
 namespace Uniform
 

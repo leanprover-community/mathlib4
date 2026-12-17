@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # circleMap
 
-This file defines the circle map $θ ↦ c + R e^{θi}$, a parametrization of a circle.
+This file defines the circle map $`θ ↦ c + R e^{θi}`, a parametrization of a circle.
 
 ## Main definitions
 
-* `circleMap c R`: the exponential map $θ ↦ c + R e^{θi}$.
+* `circleMap c R`: the exponential map $`θ ↦ c + R e^{θi}`.
 
 ## Tags
 -/
@@ -26,7 +29,7 @@ open Complex Function Metric Real
 
 open scoped ComplexConjugate
 
-/-- The exponential map $θ ↦ c + R e^{θi}$. The range of this map is the circle in `ℂ` with center
+/-- The exponential map $`θ ↦ c + R e^{θi}`. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/
 def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
 
@@ -108,11 +111,11 @@ lemma circleMap_zero_inv (R θ : ℝ) : (circleMap 0 R θ)⁻¹ = circleMap 0 R�
 
 lemma circleMap_zero_pow (n : ℕ) (R θ : ℝ) :
     (circleMap 0 R θ) ^ n = circleMap 0 (R ^ n) (n * θ) := by
-  simp [circleMap_zero, mul_pow, ← Complex.exp_nat_mul, ← mul_assoc]
+  simp [circleMap_zero, mul_pow, ← Complex.exp_natCast_mul, ← mul_assoc]
 
 lemma circleMap_zero_zpow (n : ℤ) (R θ : ℝ) :
     (circleMap 0 R θ) ^ n = circleMap 0 (R ^ n) (n * θ) := by
-  simp [circleMap_zero, mul_zpow, ← exp_int_mul, ← mul_assoc]
+  simp [circleMap_zero, mul_zpow, ← Complex.exp_intCast_mul, ← mul_assoc]
 
 lemma conj_circleMap_zero (r θ : ℝ) :
     conj (circleMap 0 r θ) = circleMap 0 r (-θ) := by

@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 public import Mathlib.Order.SuccPred.Limit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Relation between `IsSuccPrelimit` and `iSup` in (conditionally) complete linear orders.
 -/
@@ -23,7 +26,19 @@ variable [ConditionallyCompleteLattice α] {x : α}
 
 @[to_dual]
 theorem Order.IsSuccLimit.sSup_Iio (h : IsSuccLimit x) : sSup (Iio x) = x :=
-  h.isLUB_Iio.csSup_eq <| Set.Iio_nonempty.mpr h.not_isMin
+  h.isLUB_Iio.sSup_eq
+
+@[to_dual]
+theorem Order.IsSuccPrelimit.sSup_Iio (h : IsSuccPrelimit x) : sSup (Iio x) = x :=
+  h.isLUB_Iio.sSup_eq
+
+@[to_dual]
+theorem Order.IsSuccPrelimit.iSup_Iio (h : IsSuccPrelimit x) : ⨆ a : Iio x, a.val = x := by
+  rw [← sSup_eq_iSup', h.sSup_Iio]
+
+@[to_dual]
+theorem Order.IsSuccLimit.iSup_Iio (h : IsSuccLimit x) : ⨆ a : Iio x, a.val = x :=
+  h.isSuccPrelimit.iSup_Iio
 
 end ConditionallyCompleteLattice
 
@@ -49,7 +64,7 @@ lemma exists_eq_ciSup_of_not_isSuccLimit (hbdd : BddAbove (range f))
 @[to_dual]
 lemma IsLUB.mem_of_nonempty_of_not_isSuccLimit (hs : IsLUB s x) (hne : s.Nonempty)
     (hx : ¬ IsSuccLimit x) : x ∈ s :=
-  hs.csSup_eq hne ▸ csSup_mem_of_not_isSuccLimit hne hs.bddAbove (hs.csSup_eq hne ▸ hx)
+  hs.sSup_eq ▸ csSup_mem_of_not_isSuccLimit hne hs.bddAbove (hs.sSup_eq ▸ hx)
 
 @[to_dual]
 lemma IsLUB.exists_of_nonempty_of_not_isSuccLimit (hf : IsLUB (range f) x) (hx : ¬ IsSuccLimit x) :
@@ -67,7 +82,7 @@ lemma csSup_mem_of_not_isSuccPrelimit (hlim : ¬ IsSuccPrelimit (sSup s)) : sSup
   · simp [isSuccPrelimit_bot] at hlim
   · apply csSup_mem_of_not_isSuccLimit hs _ <| mt IsSuccLimit.isSuccPrelimit hlim
     contrapose hlim
-    rw [csSup_of_not_bddAbove hlim, csSup_empty]
+    rw [csSup_of_not_bddAbove hlim, sSup_empty]
     exact isSuccPrelimit_bot
 
 /-- See `exists_eq_ciSup_of_not_isSuccLimit` for the `ConditionallyCompleteLinearOrder` version. -/
@@ -75,32 +90,21 @@ lemma exists_eq_ciSup_of_not_isSuccPrelimit (hf' : ¬ IsSuccPrelimit (⨆ i, f i
     ∃ i, f i = ⨆ i, f i :=
   csSup_mem_of_not_isSuccPrelimit hf'
 
-theorem Order.IsSuccPrelimit.sSup_Iio (h : IsSuccPrelimit x) : sSup (Iio x) = x := by
-  obtain rfl | hx := eq_bot_or_bot_lt x
-  · simp
-  · exact h.isLUB_Iio.csSup_eq ⟨⊥, hx⟩
-
-theorem Order.IsSuccPrelimit.iSup_Iio (h : IsSuccPrelimit x) : ⨆ a : Iio x, a.1 = x := by
-  rw [← sSup_eq_iSup', h.sSup_Iio]
-
-theorem Order.IsSuccLimit.iSup_Iio (h : IsSuccLimit x) : ⨆ a : Iio x, a.1 = x :=
-  h.isSuccPrelimit.iSup_Iio
-
 theorem sSup_Iio_eq_self_iff_isSuccPrelimit : sSup (Iio x) = x ↔ IsSuccPrelimit x := by
   refine ⟨fun h ↦ ?_, IsSuccPrelimit.sSup_Iio⟩
   by_contra hx
   rw [← h] at hx
   simpa [h] using csSup_mem_of_not_isSuccPrelimit hx
 
-theorem iSup_Iio_eq_self_iff_isSuccPrelimit : ⨆ a : Iio x, a.1 = x ↔ IsSuccPrelimit x := by
+theorem iSup_Iio_eq_self_iff_isSuccPrelimit : ⨆ a : Iio x, a.val = x ↔ IsSuccPrelimit x := by
   rw [← sSup_eq_iSup', sSup_Iio_eq_self_iff_isSuccPrelimit]
 
-theorem iSup_succ [SuccOrder α] (x : α) : ⨆ a : Iio x, succ a.1 = x := by
-  have H : BddAbove (range fun a : Iio x ↦ succ a.1) :=
+theorem iSup_succ [SuccOrder α] (x : α) : ⨆ a : Iio x, succ a.val = x := by
+  have H : BddAbove (range fun a : Iio x ↦ succ a.val) :=
     ⟨succ x, by simp +contextual [upperBounds, succ_le_succ, le_of_lt]⟩
   apply le_antisymm _ (le_of_forall_lt fun y hy ↦ ?_)
   · rw [ciSup_le_iff' H]
-    exact fun a ↦ succ_le_of_lt a.2
+    exact fun a ↦ succ_le_of_lt a.property
   · rw [lt_ciSup_iff' H]
     exact ⟨⟨y, hy⟩, lt_succ_of_not_isMax hy.not_isMax⟩
 

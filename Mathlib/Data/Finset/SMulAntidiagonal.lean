@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 public import Mathlib.Data.Set.SMulAntidiagonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Antidiagonal for scalar multiplication as a `Finset`.
 
@@ -15,7 +18,8 @@ Given sets `G` and `P`, with an action of `G` on `P`, we construct, for any elem
 the `Finset` of all pairs of an element in `s` and an element in `t` that scalar-multiply to `a`,
 assuming that set is finite.
 
-## Definitions
+## Main definitions
+
 * Finset.SMulAntidiagonal : Finset antidiagonal for PWO inputs.
 * Finset.VAddAntidiagonal : Finset antidiagonal for PWO inputs.
 -/

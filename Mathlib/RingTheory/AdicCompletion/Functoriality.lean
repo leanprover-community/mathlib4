@@ -5,8 +5,12 @@ Authors: Judith Ludwig, Christian Merten
 -/
 module
 
-public import Mathlib.LinearAlgebra.SModEq.Pointwise
 public import Mathlib.RingTheory.AdicCompletion.Algebra
+
+import Mathlib.LinearAlgebra.SModEq.Pointwise
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Functoriality of adic completions
@@ -15,13 +19,13 @@ In this file we establish functorial properties of the adic completion.
 
 ## Main definitions
 
-- `AdicCauchySequence.map I f`: the linear map on `I`-adic Cauchy sequences induced by `f`
-- `AdicCompletion.map I f`: the linear map on `I`-adic completions induced by `f`
+* `AdicCauchySequence.map I f`: the linear map on `I`-adic Cauchy sequences induced by `f`
+* `AdicCompletion.map I f`: the linear map on `I`-adic completions induced by `f`
 
 ## Main results
 
-- `sumEquivOfFintype`: adic completion commutes with finite sums
-- `piEquivOfFintype`: adic completion commutes with finite products
+* `sumEquivOfFintype`: adic completion commutes with finite sums
+* `piEquivOfFintype`: adic completion commutes with finite products
 -/
 
 @[expose] public section
@@ -208,8 +212,8 @@ section Families
 In this section we consider a family `M : ι → Type*` of `R`-modules. Purely from
 the formal properties of adic completions we obtain two canonical maps
 
-- `AdicCompletion I (∀ j, M j) →ₗ[R] ∀ j, AdicCompletion I (M j)`
-- `(⨁ j, (AdicCompletion I (M j))) →ₗ[R] AdicCompletion I (⨁ j, M j)`
+* `AdicCompletion I (∀ j, M j) →ₗ[R] ∀ j, AdicCompletion I (M j)`
+* `(⨁ j, (AdicCompletion I (M j))) →ₗ[R] AdicCompletion I (⨁ j, M j)`
 
 If `ι` is finite, both are isomorphisms and, modulo
 the equivalence `⨁ j, (AdicCompletion I (M j)` and `∀ j, AdicCompletion I (M j)`,
@@ -431,10 +435,10 @@ theorem map_surjective_of_mkQ_comp_surjective {f : M →ₗ[R] N}
       exact Subsingleton.elim _ _
     | succ n xn =>
       choose z hz using exists_smodEq_pow_smul_top_and_mkQ_eq h
-          (y' := eval _ _ (n + 1) y) (by simp) xn.2
+          (y' := eval _ _ (n + 1) y) (by simp) xn.property
       exact ⟨z, hz.2⟩
   exact ⟨fun n ↦ (x n).val, fun n ↦ ⟨(Classical.choose_spec (exists_smodEq_pow_smul_top_and_mkQ_eq
-      h (y' := eval I _ (n + 1) y) (by simp) (x n).2)).1, (x n).property⟩⟩
+      h (y' := eval I _ (n + 1) y) (by simp) (x n).property)).1, (x n).property⟩⟩
 
 end AdicCompletion
 

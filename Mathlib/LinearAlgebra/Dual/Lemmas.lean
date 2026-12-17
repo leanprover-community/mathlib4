@@ -5,7 +5,6 @@ Authors: Johan Commelin, Fabian Glöckle, Kyle Miller
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -15,10 +14,15 @@ public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+import Mathlib.Algebra.Module.LinearMap.DivisionRing
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Dual vector spaces
 
-The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+The dual space of an `R`-module `M` is the `R`-module of `R`-linear maps $`M \to R`.
 This file contains basic results on dual vector spaces.
 
 ## Main definitions
@@ -224,7 +228,7 @@ instance instNontrivialDual [Nontrivial V] : Nontrivial (Dual K V) :=
 
 omit [Projective K V] in
 /-- For an example of a non-free projective `K`-module `V` for which the forward implication
-fails, see https://stacks.math.columbia.edu/tag/05WG#comment-9913. -/
+fails, see {url}`https://stacks.math.columbia.edu/tag/05WG#comment-9913`. -/
 theorem finite_dual_iff [Free K V] : Module.Finite K (Dual K V) ↔ Module.Finite K V := by
   refine ⟨fun h ↦ ?_, fun _ ↦ inferInstance⟩
   have ⟨⟨ι, b⟩⟩ := Free.exists_basis (R := K) (M := V)
@@ -273,7 +277,7 @@ instance _root_.Prod.instModuleIsReflexive [IsReflexive R N] :
     have : Dual.eval R (M × N) = e.symm.comp ((Dual.eval R M).prodMap (Dual.eval R N)) := by
       ext m f <;> simp [e]
     simp only [this,
-      coe_comp, LinearEquiv.coe_coe, EquivLike.comp_bijective]
+      coe_comp, LinearEquiv.coe_toLinearMap, EquivLike.comp_bijective]
     exact (bijective_dual_eval R M).prodMap (bijective_dual_eval R N)
 
 instance _root_.ULift.instModuleIsReflexive.{w} : IsReflexive R (ULift.{w} M) :=
@@ -394,9 +398,9 @@ theorem _root_.FiniteDimensional.mem_span_of_iInf_ker_le_ker [FiniteDimensional 
     exact ⟨L i, Submodule.subset_span ⟨i, rfl⟩, (apply_evalEquiv_symm_apply 𝕜 E _ φ).symm⟩
   simp only [apply_evalEquiv_symm_apply, φs, φne] at this
 
-/-- Given some linear forms $L_1, ..., L_n, K$ over a vector space $E$, if
-$\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)$, then $K$ is in the space generated
-by $L_1, ..., L_n$. -/
+/-- Given some linear forms $`L_1, ..., L_n, K` over a vector space `E`, if
+$`\bigcap_{i=1}^n \mathrm{ker}(L_i) \subseteq \mathrm{ker}(K)`, then `K` is in the space generated
+by $`L_1, ..., L_n`. -/
 theorem _root_.mem_span_of_iInf_ker_le_ker [Finite ι] {L : ι → E →ₗ[𝕜] 𝕜} {K : E →ₗ[𝕜] 𝕜}
     (h : ⨅ i, ker (L i) ≤ ker K) : K ∈ span 𝕜 (range L) := by
   have _ := Fintype.ofFinite ι
@@ -595,10 +599,12 @@ variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R 
 
 namespace Submodule
 
-/-- Given a submodule, corestrict to the pairing on `M ⧸ W` by
+/--
+Given a submodule, corestrict to the pairing on `M ⧸ W` by
 simultaneously restricting to `W.dualAnnihilator`.
 
-See `Subspace.dualCopairing_nondegenerate`. -/
+See `Subspace.dualCopairing_nondegenerate`.
+-/
 def dualCopairing (W : Submodule R M) : W.dualAnnihilator →ₗ[R] M ⧸ W →ₗ[R] R :=
   LinearMap.flip <| W.liftQ W.dualAnnihilator.subtype.flip (by
     intro w hw
@@ -618,12 +624,14 @@ theorem dualCopairing_apply {W : Submodule R M} (φ : W.dualAnnihilator) (x : M)
     W.dualCopairing φ (Quotient.mk x) = φ x :=
   rfl
 
-/-- Given a submodule, restrict to the pairing on `W` by
+/--
+Given a submodule, restrict to the pairing on `W` by
 simultaneously corestricting to `Module.Dual R M ⧸ W.dualAnnihilator`.
 This is `Submodule.dualRestrict` factored through the quotient by its kernel (which
 is `W.dualAnnihilator` by definition).
 
-See `Subspace.dualPairing_nondegenerate`. -/
+See `Subspace.dualPairing_nondegenerate`.
+-/
 def dualPairing (W : Submodule R M) : Module.Dual R M ⧸ W.dualAnnihilator →ₗ[R] W →ₗ[R] R :=
   W.dualAnnihilator.liftQ W.dualRestrict le_rfl
 
@@ -632,7 +640,7 @@ theorem dualPairing_apply {W : Submodule R M} (φ : Module.Dual R M) (x : W) :
     W.dualPairing (Quotient.mk φ) x = φ x :=
   rfl
 
-/-- That $\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)$. -/
+/-- That $`\operatorname{im}(q^* : (V/W)^* \to V^*) = \operatorname{ann}(W)`. -/
 theorem range_dualMap_mkQ_eq (W : Submodule R M) :
     LinearMap.range W.mkQ.dualMap = W.dualAnnihilator := by
   ext φ
@@ -644,7 +652,7 @@ theorem range_dualMap_mkQ_eq (W : Submodule R M) :
   · intro hφ
     exists W.dualCopairing ⟨φ, hφ⟩
 
-/-- Equivalence $(M/W)^* \cong \operatorname{ann}(W)$. That is, there is a one-to-one
+/-- Equivalence $`(M/W)^* \cong \operatorname{ann}(W)`. That is, there is a one-to-one
 correspondence between the dual of `M ⧸ W` and those elements of the dual of `M` that
 vanish on `W`.
 
@@ -698,7 +706,7 @@ def quotDualCoannihilatorToDual (W : Submodule R (Dual R M)) :
 
 @[simp]
 theorem quotDualCoannihilatorToDual_apply (W : Submodule R (Dual R M)) (m : M) (w : W) :
-    W.quotDualCoannihilatorToDual (Quotient.mk m) w = w.1 m := rfl
+    W.quotDualCoannihilatorToDual (Quotient.mk m) w = w.val m := rfl
 
 theorem quotDualCoannihilatorToDual_injective (W : Submodule R (Dual R M)) :
     Function.Injective W.quotDualCoannihilatorToDual :=
@@ -1031,11 +1039,11 @@ open OrderDual in
 def orderIsoFiniteCodimDim :
     {W : Subspace K V // FiniteDimensional K (V ⧸ W)} ≃o
     {W : Subspace K (Dual K V) // FiniteDimensional K W}ᵒᵈ where
-  toFun W := toDual ⟨W.1.dualAnnihilator, Submodule.finite_dualAnnihilator_iff.mpr W.2⟩
-  invFun W := ⟨(ofDual W).1.dualCoannihilator,
-    finiteDimensional_quot_dualCoannihilator_iff.mpr (ofDual W).2⟩
+  toFun W := toDual ⟨W.val.dualAnnihilator, Submodule.finite_dualAnnihilator_iff.mpr W.property⟩
+  invFun W := ⟨(ofDual W).val.dualCoannihilator,
+    finiteDimensional_quot_dualCoannihilator_iff.mpr (ofDual W).property⟩
   left_inv _ := Subtype.ext dualAnnihilator_dualCoannihilator_eq
-  right_inv W := have := (ofDual W).2; Subtype.ext dualCoannihilator_dualAnnihilator_eq
+  right_inv W := have := (ofDual W).property; Subtype.ext dualCoannihilator_dualAnnihilator_eq
   map_rel_iff' := dualAnnihilator_le_dualAnnihilator_iff
 
 open OrderDual in

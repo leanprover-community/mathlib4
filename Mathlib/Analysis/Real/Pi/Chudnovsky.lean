@@ -5,11 +5,14 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Tactic.Positivity
 
 meta import Batteries.Data.Float.Rat  -- shake: keep (for `#eval` sanity check)
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Chudnovsky's formula for π
@@ -22,7 +25,7 @@ but at present we are a long way off.
 
 * `chudnovskySum`: The infinite sum in Chudnovsky's formula
 
-## Future work
+## TODO
 
 * Use this formula to give approximations for `π`.
 * Prove the sum equals `π⁻¹`, as stated using `proof_wanted` in
@@ -33,8 +36,9 @@ but at present we are a long way off.
   Eisenstein series.
 
 ## References
-* [Milla, *A detailed proof of the Chudnovsky formula*][Milla_2018]
-* [Chen and Glebov, *On Chudnovsky--Ramanujan type formulae*][Chen_Glebov_2018]
+
+* {cite "Milla_2018"}[Milla, _A detailed proof of the Chudnovsky formula_]
+* {cite "Chen_Glebov_2018"}[Chen and Glebov, _On Chudnovsky--Ramanujan type formulae_]
 -/
 
 @[expose] public section

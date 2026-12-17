@@ -11,6 +11,9 @@ public import Mathlib.Order.UpperLower.Closure
 
 import Mathlib.Order.Interval.Finset.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Birkhoff representation
 
@@ -23,9 +26,11 @@ This file proves two facts which together are commonly referred to as "Birkhoff 
 ## Main declarations
 
 For a finite nonempty partial order `α`:
+
 * `OrderEmbedding.supIrredLowerSet`: `α` is isomorphic to the order of its irreducible lower sets.
 
 If `α` is moreover a distributive lattice:
+
 * `OrderIso.lowerSetSupIrred`: `α` is isomorphic to the lattice of lower sets of its irreducible
   elements.
 * `OrderEmbedding.birkhoffSet`, `OrderEmbedding.birkhoffFinset`: Order embedding of `α` into the
@@ -44,7 +49,7 @@ partial orders. TODO: extend to morphisms.
 
 ## References
 
-* [G. Birkhoff, *Rings of sets*][birkhoff1937]
+* {cite "birkhoff1937"}[G. Birkhoff, _Rings of sets_]
 
 ## Tags
 
@@ -130,7 +135,7 @@ variable [SemilatticeSup α] [OrderBot α] [Finite α]
 
 @[to_dual (attr := simp)]
 lemma supIrredLowerSet_symm_apply (s : {s : LowerSet α // SupIrred s}) [Fintype s] :
-    supIrredLowerSet.symm s = (s.1 : Set α).toFinset.sup id := by
+    supIrredLowerSet.symm s = (s.val : Set α).toFinset.sup id := by
   classical
   obtain ⟨s, hs⟩ := s
   obtain ⟨a, rfl⟩ := supIrred_iff_of_finite.1 hs
@@ -160,7 +165,7 @@ noncomputable def OrderIso.lowerSetSupIrred [OrderBot α] : α ≃o LowerSet {a 
         ext a
         dsimp
         refine ⟨fun ha ↦ ?_, fun ha ↦ ?_⟩
-        · obtain ⟨i, hi, ha⟩ := a.2.supPrime.le_finset_sup.1 ha
+        · obtain ⟨i, hi, ha⟩ := a.property.supPrime.le_finset_sup.1 ha
           exact s.lower ha (Set.mem_toFinset.1 hi)
         · exact le_sup (Set.mem_toFinset.2 ha) }
     (fun _ _ hbc _ ↦ le_trans' hbc) fun _ _ hst ↦ Finset.sup_mono <| Set.toFinset_mono hst

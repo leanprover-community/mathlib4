@@ -10,6 +10,9 @@ public import Mathlib.Order.Hom.Basic
 
 import Mathlib.Data.ULift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preorders as categories
 
@@ -28,7 +31,6 @@ categories.
 
 @[expose] public section
 
-
 universe u v
 
 namespace Preorder
@@ -41,13 +43,15 @@ The category structure coming from a preorder. There is a morphism `X ⟶ Y` if 
 
 Because we don't allow morphisms to live in `Prop`,
 we have to define `X ⟶ Y` as `ULift (PLift (X ≤ Y))`.
-See `CategoryTheory.homOfLE` and `CategoryTheory.leOfHom`. -/
+See `CategoryTheory.homOfLE` and `CategoryTheory.leOfHom`.
+-/
 @[stacks 00D3]
 instance (priority := 100) smallCategory (α : Type u) [Preorder α] : SmallCategory α where
   Hom U V := ULift (PLift (U ≤ V))
   id X := ⟨⟨le_refl X⟩⟩
   comp f g := ⟨⟨le_trans f.down.down g.down.down⟩⟩
 
+@[to_dual self]
 instance subsingleton_hom {α : Type u} [Preorder α] (U V : α) : Subsingleton (U ⟶ V) :=
   ⟨fun _ _ => ULift.ext (Subsingleton.elim _ _ )⟩
 
@@ -77,12 +81,12 @@ theorem homOfLE_comp {x y z : X} (h : x ≤ y) (k : y ≤ z) :
   rfl
 
 /-- Extract the underlying inequality from a morphism in a preorder category. -/
+@[to_dual self]
 theorem leOfHom {x y : X} (h : x ⟶ y) : x ≤ y :=
   h.down.down
 
 alias _root_.Quiver.Hom.le := leOfHom
 
-@[simp]
 theorem homOfLE_leOfHom {x y : X} (h : x ⟶ y) : h.le.hom = h :=
   rfl
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Morphisms of star rings
 
@@ -36,7 +39,7 @@ open EquivLike
 
 /-! ### Non-unital star ring homomorphisms -/
 
-/-- A *non-unital ⋆-ring homomorphism* is a non-unital ring homomorphism between non-unital
+/-- A _non-unital ⋆-ring homomorphism_ is a non-unital ring homomorphism between non-unital
 non-associative semirings `A` and `B` equipped with a `star` operation, and this homomorphism is
 also `star`-preserving. -/
 structure NonUnitalStarRingHom (A B : Type*) [NonUnitalNonAssocSemiring A]
@@ -47,11 +50,13 @@ structure NonUnitalStarRingHom (A B : Type*) [NonUnitalNonAssocSemiring A]
 /-- `α →⋆ₙ+* β` denotes the type of non-unital ring homomorphisms from `α` to `β`. -/
 infixr:25 " →⋆ₙ+* " => NonUnitalStarRingHom
 
-/-- Reinterpret a non-unital star ring homomorphism as a non-unital ring homomorphism
+/--
+Reinterpret a non-unital star ring homomorphism as a non-unital ring homomorphism
 by forgetting the interaction with the star operation.
 
 Users should not make use of this, but instead utilize the coercion obtained through
-the `NonUnitalRingHomClass` instance. -/
+the `NonUnitalRingHomClass` instance.
+-/
 add_decl_doc NonUnitalStarRingHom.toNonUnitalRingHom
 
 /-- `NonUnitalStarRingHomClass F A B` states that `F` is a type of non-unital ⋆-ring homomorphisms.
@@ -70,7 +75,7 @@ variable [FunLike F A B] [NonUnitalRingHomClass F A B]
 
 /-- Turn an element of a type `F` satisfying `NonUnitalRingHomClass F A B` and `StarHomClass F A B`
 into an actual `NonUnitalStarRingHom`. -/
-def _root_.NonUnitalStarRingHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙ+* B :=
+protected def _root_.NonUnitalStarRingHom.ofClass [StarHomClass F A B] (f : F) : A →⋆ₙ+* B :=
   { (f : A →ₙ+* B) with
     map_star' := map_star f }
 
@@ -101,14 +106,14 @@ instance : NonUnitalRingHomClass (A →⋆ₙ+* B) A B where
 instance : StarHomClass (A →⋆ₙ+* B) A B where
   map_star f := f.map_star'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (f : A →⋆ₙ+* B) : A → B := f
 
 initialize_simps_projections NonUnitalStarRingHom (toFun → apply)
 
 @[simp]
 protected theorem coe_ofClass {F : Type*} [FunLike F A B] [NonUnitalRingHomClass F A B]
-    [StarHomClass F A B] (f : F) : ⇑(ofClass f) = f :=
+    [StarHomClass F A B] (f : F) : ⇑(NonUnitalStarRingHom.ofClass f) = f :=
   rfl
 
 @[deprecated (since := "2026-09-08")] alias coe_coe := NonUnitalStarRingHom.coe_ofClass
@@ -228,12 +233,11 @@ theorem zero_apply (a : A) : (0 : A →⋆ₙ+* B) a = 0 :=
 
 end Zero
 
-
 end NonUnitalStarRingHom
 
 /-! ### Star ring equivalences -/
 
-/-- A *⋆-ring* equivalence is an equivalence preserving addition, multiplication, and the star
+/-- A _⋆-ring_ equivalence is an equivalence preserving addition, multiplication, and the star
 operation, which allows for considering both unital and non-unital equivalences with a single
 structure. -/
 structure StarRingEquiv (A B : Type*) [Add A] [Add B] [Mul A] [Mul B] [Star A] [Star B]
@@ -266,9 +270,9 @@ instance (priority := 50) {F A B : Type*} [Add A] [Mul A] [Star A] [Add B] [Mul 
 
 /-- Turn an element of a type `F` satisfying `StarRingEquivClass F A B` into an actual
 `StarRingEquiv`. -/
-def _root_.StarRingEquiv.ofClass {F A B : Type*} [Add A] [Mul A] [Star A] [Add B] [Mul B] [Star B]
-    [EquivLike F A B] [StarRingEquivClass F A B] (f : F) : A ≃⋆+* B :=
-  { (RingEquivClass.toRingEquiv f : A ≃+* B) with
+protected def _root_.StarRingEquiv.ofClass {F A B : Type*} [Add A] [Mul A] [Star A] [Add B] [Mul B]
+    [Star B] [EquivLike F A B] [StarRingEquivClass F A B] (f : F) : A ≃⋆+* B :=
+  { RingEquiv.ofClass f with
     map_star' := map_star f }
 
 @[deprecated (since := "2026-09-03")] alias toStarRingEquiv := StarRingEquiv.ofClass
@@ -304,6 +308,8 @@ instance : StarRingEquivClass (A ≃⋆+* B) A B where
 instance : FunLike (A ≃⋆+* B) A B where
   coe f := f.toFun
   coe_injective := DFunLike.coe_injective
+
+@[simp] lemma coe_toRingEquiv (f : A ≃⋆+* B) : ⇑f.toRingEquiv = f := rfl
 
 section
 
@@ -357,10 +363,10 @@ nonrec def symm (e : A ≃⋆+* B) : B ≃⋆+* A :=
 theorem toRingEquiv_symm (e : A ≃⋆+* B) :
     e.symm.toRingEquiv = e.toRingEquiv.symm := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (e : A ≃⋆+* B) : A → B := e
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : A ≃⋆+* B) : B → A :=
   e.symm
 

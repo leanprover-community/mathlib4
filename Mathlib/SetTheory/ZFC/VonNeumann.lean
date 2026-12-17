@@ -8,6 +8,9 @@ module
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.ZFC.Ordinal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Von Neumann hierarchy
 
@@ -17,7 +20,7 @@ that `⋃ o, V_ o = univ`.
 
 ## Notation
 
-- `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
+* `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace.
 -/
 
 @[expose] public section
@@ -31,14 +34,14 @@ namespace ZFSet
 /-- The von Neumann hierarchy is defined so that `V_ o` is the union of the powersets of all
 `V_ a` for `a < o`. It satisfies the following properties:
 
-- `vonNeumann_zero`: `V_ 0 = ∅`
-- `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
-- `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
+* `vonNeumann_zero`: `V_ 0 = ∅`
+* `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`
+* `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`
 -/
 noncomputable def vonNeumann (o : Ordinal.{u}) : ZFSet.{u} :=
   ⋃ a : Set.Iio o, powerset (vonNeumann a)
 termination_by o
-decreasing_by exact a.2
+decreasing_by exact a.property
 
 @[inherit_doc]
 scoped notation "V_ " => vonNeumann
@@ -120,10 +123,6 @@ theorem vonNeumann_zero : V_ 0 = ∅ :=
 theorem vonNeumann_add_one (o : Ordinal) : V_ (o + 1) = powerset (V_ o) :=
   ext fun z ↦ by rw [mem_vonNeumann, mem_powerset, subset_vonNeumann, lt_add_one_iff]
 
-@[deprecated vonNeumann_add_one +typeChanged (since := "2026-05-25")]
-theorem vonNeumann_succ (o : Ordinal) : V_ (succ o) = powerset (V_ o) :=
-  vonNeumann_add_one o
-
 theorem vonNeumann_of_isSuccPrelimit (h : IsSuccPrelimit o) :
     V_ o = ⋃ a : Set.Iio o, vonNeumann a :=
   ext fun z ↦ by simp [mem_vonNeumann, h.lt_iff_nonempty_Ioo (b := z.rank), Set.Nonempty, and_comm]
@@ -143,7 +142,7 @@ theorem card_vonNeumann (o : Ordinal.{u}) : card (V_ o) = preBeth o := by
   | zero => simp
   | add_one o ih => simp [ih]
   | limit o ho ih =>
-    simp_rw [preBeth_limit ho.isSuccPrelimit, ← fun i : Set.Iio o => ih i i.2,
+    simp_rw [preBeth_limit ho.isSuccPrelimit, ← fun i : Set.Iio o => ih i i.property,
       vonNeumann_of_isSuccPrelimit ho.isSuccPrelimit]
     apply iSup_card_le_card_iUnion.antisymm'
     rw [← lift_le.{u + 1}]

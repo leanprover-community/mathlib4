@@ -9,6 +9,9 @@ public import Mathlib.Order.Filter.AtTopBot.CompleteLattice
 public import Mathlib.Order.Filter.AtTopBot.Group
 public import Mathlib.Topology.Order.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Neighborhoods to the left and to the right on an `OrderTopology`
 
@@ -35,21 +38,22 @@ section OrderTopology
 variable [OrderTopology α]
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `(a, +∞)`;
-1. `s` is a neighborhood of `a` within `(a, b]`;
-2. `s` is a neighborhood of `a` within `(a, b)`;
-3. `s` includes `(a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `(a, u)` for some `u > a`.
+* (0) `s` is a neighborhood of `a` within `(a, +∞)`;
+* (1) `s` is a neighborhood of `a` within `(a, b]`;
+* (2) `s` is a neighborhood of `a` within `(a, b)`;
+* (3) `s` includes `(a, u)` for some `u ∈ (a, b]`;
+* (4) `s` includes `(a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b)`
-1. `s` is a neighborhood of `b` within `[a, b)`
-2. `s` is a neighborhood of `b` within `(a, b)`
-3. `s` includes `(u, b)` for some `u ∈ [a, b)`
-4. `s` includes `(u, b)` for some `u < b` -/]
+* (0) `s` is a neighborhood of `b` within `(-∞, b)`
+* (1) `s` is a neighborhood of `b` within `[a, b)`
+* (2) `s` is a neighborhood of `b` within `(a, b)`
+* (3) `s` includes `(u, b)` for some `u ∈ [a, b)`
+* (4) `s` includes `(u, b)` for some `u < b` -/]
 theorem tfae_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[>] a,
       s ∈ 𝓝[Ioc a b] a,
@@ -200,7 +204,7 @@ theorem exists_countable_subset_mem_closure_inter_Ici [SecondCountableTopology �
   · exact ⟨x, hxu, .inr ⟨hxs, empty_mem_iff_bot.1 <| h ▸ inter_mem
       (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hxu)) self_mem_nhdsWithin⟩, le_rfl⟩
   · obtain ⟨z, hzd, hz⟩ := hd.exists_mem_open
-      ((hu.inter isOpen_Ioi).preimage continuous_subtype_val) ⟨⟨y, hys⟩, hyu, hyx⟩
+      ((hu.inter isOpen_Ioi).preimage continuous_subtypeVal) ⟨⟨y, hys⟩, hyu, hyx⟩
     exact ⟨z, hz.1, .inl ⟨z, hzd, rfl⟩, hz.2.le⟩
 
 /-- A set is a neighborhood of `a` within `(a, +∞)` if and only if it contains an interval `(a, u]`
@@ -218,21 +222,22 @@ theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a 
     exact ⟨u, au, Subset.trans Ioo_subset_Ioc_self as⟩
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `[a, +∞)`;
-1. `s` is a neighborhood of `a` within `[a, b]`;
-2. `s` is a neighborhood of `a` within `[a, b)`;
-3. `s` includes `[a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `[a, u)` for some `u > a`.
+* (0) `s` is a neighborhood of `a` within `[a, +∞)`;
+* (1) `s` is a neighborhood of `a` within `[a, b]`;
+* (2) `s` is a neighborhood of `a` within `[a, b)`;
+* (3) `s` includes `[a, u)` for some `u ∈ (a, b]`;
+* (4) `s` includes `[a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b]`
-1. `s` is a neighborhood of `b` within `[a, b]`
-2. `s` is a neighborhood of `b` within `(a, b]`
-3. `s` includes `(u, b]` for some `u ∈ [a, b)`
-4. `s` includes `(, b]` for some `u < b` -/]
+* (0) `s` is a neighborhood of `b` within `(-∞, b]`
+* (1) `s` is a neighborhood of `b` within `[a, b]`
+* (2) `s` is a neighborhood of `b` within `(a, b]`
+* (3) `s` includes `(u, b]` for some `u ∈ [a, b)`
+* (4) `s` includes `(u, b]` for some `u < b` -/]
 theorem tfae_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[≥] a,
       s ∈ 𝓝[Icc a b] a,

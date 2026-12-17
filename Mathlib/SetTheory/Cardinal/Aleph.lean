@@ -11,6 +11,9 @@ public import Mathlib.SetTheory.Cardinal.ToNat
 
 import Mathlib.SetTheory.Ordinal.Principal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Omega, aleph, and beth functions
 
@@ -32,12 +35,12 @@ and "preliminary" versions which include finite values and are sometimes more co
 
 The following notations are scoped to the `Ordinal` namespace.
 
-- `ω_ o` is notation for `Ordinal.omega o`. `ω₁` is notation for `ω_ 1`.
+* `ω_ o` is notation for `Ordinal.omega o`. `ω₁` is notation for `ω_ 1`.
 
 The following notations are scoped to the `Cardinal` namespace.
 
-- `ℵ_ o` is notation for `aleph o`. `ℵ₁` is notation for `ℵ_ 1`.
-- `ℶ_ o` is notation for `beth o`. The value `ℶ_ 1` equals the continuum `𝔠`, which is defined in
+* `ℵ_ o` is notation for `aleph o`. `ℵ₁` is notation for `ℵ_ 1`.
+* `ℶ_ o` is notation for `beth o`. The value `ℶ_ 1` equals the continuum `𝔠`, which is defined in
   `Mathlib/SetTheory/Cardinal/Continuum.lean`.
 -/
 
@@ -102,23 +105,21 @@ theorem isInitial_succ {o : Ordinal} : IsInitial (succ o) ↔ o < ω :=
 theorem isCofinal_setOfPred_isInitial : IsCofinal {x | IsInitial x} :=
   fun _ ↦ ⟨_, isInitial_ord _, (lt_ord_succ_card _).le⟩
 
-@[deprecated isCofinal_setOfPred_isInitial +typeChanged (since := "2026-05-25")]
-theorem not_bddAbove_isInitial : ¬ BddAbove {x | IsInitial x} :=
-  isCofinal_setOfPred_isInitial.not_bddAbove
-
 /-- Initial ordinals are order-isomorphic to the cardinals. -/
 @[simps!]
 def isInitialIso : {x // IsInitial x} ≃o Cardinal where
-  toFun x := x.1.card
+  toFun x := x.val.card
   invFun x := ⟨x.ord, isInitial_ord _⟩
-  left_inv x := Subtype.ext x.2.ord_card
+  left_inv x := Subtype.ext x.property.ord_card
   right_inv x := card_ord x
-  map_rel_iff' {a _} := a.2.card_le_card
+  map_rel_iff' {a _} := a.property.card_le_card
 
-/-- The "pre-omega" function gives the initial ordinals listed by their ordinal index.
+/--
+The "pre-omega" function gives the initial ordinals listed by their ordinal index.
 `preOmega n = n`, `preOmega ω = ω`, `preOmega (ω + 1) = ω₁`, etc.
 
-For the more common omega function skipping over finite ordinals, see `Ordinal.omega`. -/
+For the more common omega function skipping over finite ordinals, see `Ordinal.omega`.
+-/
 def preOmega : Ordinal.{u} ↪o Ordinal.{u} where
   toFun x := Order.enum _ isCofinal_setOfPred_isInitial x
   inj' _ _ h := Subtype.coe_injective.comp (OrderIso.injective _) h
@@ -196,12 +197,14 @@ theorem omega0_le_preOmega_iff {x : Ordinal} : ω ≤ preOmega x ↔ ω ≤ x :=
 theorem omega0_lt_preOmega_iff {x : Ordinal} : ω < preOmega x ↔ ω < x := by
   conv_lhs => rw [← preOmega_omega0, preOmega_lt_preOmega]
 
-/-- The `omega` function gives the infinite initial ordinals listed by their ordinal index.
+/--
+The `omega` function gives the infinite initial ordinals listed by their ordinal index.
 `omega 0 = ω`, `omega 1 = ω₁` is the first uncountable ordinal, and so on.
 
 This is not to be confused with the first infinite ordinal `Ordinal.omega0`.
 
-For a version including finite ordinals, see `Ordinal.preOmega`. -/
+For a version including finite ordinals, see `Ordinal.preOmega`.
+-/
 def omega : Ordinal ↪o Ordinal :=
   (OrderEmbedding.addLeft ω).trans preOmega
 
@@ -344,8 +347,6 @@ theorem preAleph_symm_natCast (n : ℕ) : preAleph.symm n = n := by
 theorem preAleph_symm_ofNat (n : ℕ) [n.AtLeastTwo] : preAleph.symm ofNat(n) = ofNat(n) :=
   preAleph_symm_natCast n
 
-@[deprecated (since := "2026-05-22")] alias preAleph_nat := preAleph_natCast
-
 @[simp]
 theorem preAleph_omega0 : preAleph ω = ℵ₀ := by
   rw [← card_preOmega, preOmega_omega0, card_omega0]
@@ -401,10 +402,12 @@ theorem _root_.Ordinal.card_le_preAleph_iff {x y : Ordinal} :
     x.card ≤ preAleph y ↔ x < preOmega (y + 1) := by
   rw [card_le_iff, succ_preAleph, ord_preAleph]
 
-/-- The `aleph` function gives the infinite cardinals listed by their ordinal index. `aleph 0 = ℵ₀`,
+/--
+The `aleph` function gives the infinite cardinals listed by their ordinal index. `aleph 0 = ℵ₀`,
 `aleph 1 = succ ℵ₀` is the first uncountable cardinal, and so on.
 
-For a version including finite cardinals, see `Cardinal.preAleph`. -/
+For a version including finite cardinals, see `Cardinal.preAleph`.
+-/
 def aleph : Ordinal ↪o Cardinal :=
   (OrderEmbedding.addLeft ω).trans preAleph
 
@@ -557,7 +560,7 @@ For the usual function starting at `ℵ₀`, see `Cardinal.beth`. -/
 def preBeth (o : Ordinal.{u}) : Cardinal.{u} :=
   ⨆ a : Iio o, 2 ^ preBeth a
 termination_by o
-decreasing_by exact a.2
+decreasing_by exact a.property
 
 theorem preBeth_strictMono : StrictMono preBeth := by
   intro a b h
@@ -593,10 +596,6 @@ theorem preBeth_add_one (o : Ordinal) : preBeth (o + 1) = 2 ^ preBeth o := by
   rw [preBeth, ← succ_eq_add_one, Iio_succ]
   exact ciSup_Iic o fun x y h ↦ power_le_power_left two_ne_zero (preBeth_mono h)
 
-@[deprecated preBeth_add_one +typeChanged (since := "2026-05-26")]
-theorem preBeth_succ (o : Ordinal) : preBeth (succ o) = 2 ^ preBeth o :=
-  preBeth_add_one o
-
 theorem preBeth_limit {o : Ordinal} (ho : IsSuccPrelimit o) :
     preBeth o = ⨆ a : Iio o, preBeth a := by
   rw [preBeth]
@@ -604,7 +603,7 @@ theorem preBeth_limit {o : Ordinal} (ho : IsSuccPrelimit o) :
   rw [ciSup_le_iff' bddAbove_of_small]
   intro a
   rw [← preBeth_add_one]
-  exact le_ciSup bddAbove_of_small (⟨_, ho.succ_lt a.2⟩ : Iio o)
+  exact le_ciSup bddAbove_of_small (⟨_, ho.succ_lt a.property⟩ : Iio o)
 
 theorem isNormal_preBeth : Order.IsNormal preBeth := by
   rw [isNormal_iff]
@@ -657,7 +656,7 @@ theorem isStrongPrelimit_preBeth {o : Ordinal} :
     · simp
   · rw [preBeth_limit ho] at hx
     obtain ⟨a, ha⟩ := exists_lt_of_lt_ciSup' hx
-    apply (preBeth_strictMono (ho.add_one_lt a.2)).trans_le'
+    apply (preBeth_strictMono (ho.add_one_lt a.property)).trans_le'
     simpa using power_le_power_left two_ne_zero ha.le
 
 @[simp]
@@ -679,13 +678,15 @@ theorem lift_preBeth (o : Ordinal) : lift.{v} (preBeth o) = preBeth (Ordinal.lif
       rw [mem_Iio, Ordinal.lift_lt] at hi
       exact ⟨⟨i, hi⟩, IH _ hi⟩
 
-/-- The Beth function is defined so that `beth 0 = ℵ₀`, `beth (succ o) = 2 ^ beth o`, and that for a
+/--
+The Beth function is defined so that `beth 0 = ℵ₀`, `beth (succ o) = 2 ^ beth o`, and that for a
 limit ordinal `o`, `beth o` is the supremum of `beth a` for `a < o`.
 
 Assuming the generalized continuum hypothesis, which is undecidable in ZFC, we have `ℶ_ o = ℵ_ o`
 for all ordinals.
 
-For a version which starts at zero, see `Cardinal.preBeth`. -/
+For a version which starts at zero, see `Cardinal.preBeth`.
+-/
 def beth (o : Ordinal.{u}) : Cardinal.{u} :=
   preBeth (ω + o)
 

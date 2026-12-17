@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Measurability of the integral against a kernel
 
@@ -21,7 +24,6 @@ The Bochner integral of a strongly measurable function against a kernel is stron
 -/
 
 public section
-
 
 open MeasureTheory ProbabilityTheory Function Set Filter
 

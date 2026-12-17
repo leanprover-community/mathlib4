@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.Homotopies
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Study of face maps for the Dold-Kan correspondence
 
@@ -24,7 +27,6 @@ on two technical lemmas `HigherFacesVanish.comp_Hσ_eq` and
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Category
   CategoryTheory.Preadditive CategoryTheory.SimplicialObject

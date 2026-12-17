@@ -18,18 +18,18 @@ of a group isomorphism `W ≃* M.group`, where `M.group` refers to the quotient 
 `B` by the Coxeter relations given by the matrix `M`. See `Mathlib/GroupTheory/Coxeter/Basic.lean`
 for more details.
 
-Given any element $w \in W$, its *length* (`CoxeterSystem.length`), denoted $\ell(w)$, is the
+Given any element $w \in W$, its _length_ (`CoxeterSystem.length`), denoted $\ell(w)$, is the
 minimum number $\ell$ such that $w$ can be written as a product of a sequence of $\ell$ simple
 reflections:
 $$w = s_{i_1} \cdots s_{i_\ell}.$$
 We prove for all $w_1, w_2 \in W$ that $\ell (w_1 w_2) \leq \ell (w_1) + \ell (w_2)$
 and that $\ell (w_1 w_2)$ has the same parity as $\ell (w_1) + \ell (w_2)$.
 
-We define a *reduced word* (`CoxeterSystem.IsReduced`) for an element $w \in W$ to be a way of
+We define a _reduced word_ (`CoxeterSystem.IsReduced`) for an element $w \in W$ to be a way of
 writing $w$ as a product of exactly $\ell(w)$ simple reflections. Every element of $W$ has a reduced
 word.
 
-We say that $i \in B$ is a *left descent* (`CoxeterSystem.IsLeftDescent`) of $w \in W$ if
+We say that $i \in B$ is a _left descent_ (`CoxeterSystem.IsLeftDescent`) of $w \in W$ if
 $\ell(s_i w) < \ell(w)$. We show that if $i$ is a left descent of $w$, then
 $\ell(s_i w) + 1 = \ell(w)$. On the other hand, if $i$ is not a left descent of $w$, then
 $\ell(s_i w) = \ell(w) + 1$. We similarly define right descents (`CoxeterSystem.IsRightDescent`) and
@@ -44,7 +44,7 @@ prove analogous results.
 
 ## References
 
-* [A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*][bjorner2005]
+* [A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_][bjorner2005]
 -/
 
 @[expose] public section
@@ -195,7 +195,6 @@ theorem isReduced_reverse_iff (ω : List B) : cs.IsReduced (ω.reverse) ↔ cs.I
 theorem IsReduced.reverse {cs : CoxeterSystem M W} {ω : List B}
     (hω : cs.IsReduced ω) : cs.IsReduced (ω.reverse) :=
   (cs.isReduced_reverse_iff ω).mpr hω
-
 
 private theorem isReduced_take_and_drop {ω : List B} (hω : cs.IsReduced ω) (j : ℕ) :
     cs.IsReduced (ω.take j) ∧ cs.IsReduced (ω.drop j) := by

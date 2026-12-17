@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.Cofinal
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cofinality of an order
 
@@ -23,7 +26,7 @@ universe u v w
 
 variable {α γ : Type u} {β : Type v}
 
-/-! ### Cofinality of orders -/
+/-! ## Cofinality of orders -/
 
 namespace Order
 section Preorder
@@ -50,9 +53,7 @@ variable (α) in
 /-- Every well-order has a cofinal subset of cardinal `cof α`. -/
 theorem exists_cof_eq : ∃ s : Set α, IsCofinal s ∧ #s = cof α := by
   obtain ⟨s, hs⟩ := ciInf_mem fun s : {s : Set α // IsCofinal s} ↦ #s
-  exact ⟨s.1, s.2, hs⟩
-
-@[deprecated (since := "2026-05-25")] alias cof_eq := exists_cof_eq
+  exact ⟨s.val, s.property, hs⟩
 
 variable (α) in
 theorem cof_le_cardinalMk : cof α ≤ #α :=
@@ -134,7 +135,7 @@ theorem cof_congr_of_strictMono {f : α → γ} (hf : StrictMono f) (hf' : IsCof
   simpa using lift_cof_congr_of_strictMono hf hf'
 
 theorem cof_eq_of_isCofinal {s : Set α} (hs : IsCofinal s) : cof s = cof α :=
-  cof_congr_of_strictMono (Subtype.strictMono_coe _) (by simpa)
+  cof_congr_of_strictMono (Subtype.val_strictMono _) (by simpa)
 
 @[simp]
 theorem cof_lt_aleph0_iff : cof α < ℵ₀ ↔ cof α ≤ 1 := by
@@ -191,7 +192,7 @@ theorem isCofinal_of_isCofinal_sUnion {α : Type*} [LinearOrder α] {s : Set (Se
   contrapose! h₂
   simp_rw [not_isCofinal_iff] at h₂
   choose f hf using h₂
-  refine (cof_le (s := range fun x ↦ f x.1 x.2) fun a ↦ ?_).trans mk_range_le
+  refine (cof_le (s := range fun x ↦ f x.val x.property) fun a ↦ ?_).trans mk_range_le
   obtain ⟨b, ⟨t, ht, hb⟩, hab⟩ := h₁ a
   simpa using ⟨t, ht, hab.trans (hf t ht b hb).le⟩
 

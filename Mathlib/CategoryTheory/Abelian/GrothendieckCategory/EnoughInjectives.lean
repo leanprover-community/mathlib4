@@ -17,6 +17,9 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms
 import Mathlib.CategoryTheory.Preadditive.Injective.LiftingProperties
 import Mathlib.CategoryTheory.Subobject.HasCardinalLT
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Grothendieck abelian categories have enough injectives
 
@@ -53,6 +56,7 @@ the ordered set of subobjects `A'` of `B` containing `A` equipped
 with a lifting `A' ⟶ X` is introduced. The existence of a lifting `B ⟶ X`
 is usually obtained by applying Zorn's lemma in this situation.
 Here, we split the argument into two separate facts:
+
 * any monomorphism `A ⟶ B` is a transfinite composition of pushouts of monomorphisms in
   `generatingMonomorphisms G` (see `generatingMonomorphisms.exists_transfiniteCompositionOfShape`);
 * the class of morphisms that have the left lifting property with respect to `p` is stable under
@@ -60,7 +64,7 @@ Here, we split the argument into two separate facts:
 
 ## References
 
-- [Alexander Grothendieck, *Sur quelques points d'algèbre homologique*][grothendieck-1957]
+- {cite "grothendieck-1957"}[Alexander Grothendieck, _Sur quelques points d'algèbre homologique_]
 -/
 
 @[expose] public section
@@ -251,13 +255,13 @@ noncomputable def transfiniteCompositionOfShapeMapFromBot [OrderBot J] [SuccOrde
   F := (Set.initialSegIic j).monotone.functor ⋙ functor hG A₀ J
   isoBot := Iso.refl _
   incl :=
-    { app k := (functor hG A₀ J).map (homOfLE k.2)
+    { app k := (functor hG A₀ J).map (homOfLE k.property)
       naturality k k' h := by simp [MonoOver.forget] }
   isColimit := colimitOfDiagramTerminal isTerminalTop _
   map_mem k hk := by
     dsimp [MonoOver.forget]
     convert pushouts_ofLE_le_largerSubobject hG
-      (supTransfiniteIterate (largerSubobject hG) k.1 A₀) using 2
+      (supTransfiniteIterate (largerSubobject hG) k.val A₀) using 2
     all_goals
       rw [Set.Iic.succ_eq_of_not_isMax hk,
         supTransfiniteIterate_succ_of_not_isMax _ _ (Set.not_isMax_coe _ hk)]

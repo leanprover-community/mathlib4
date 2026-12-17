@@ -10,6 +10,9 @@ public import Mathlib.Topology.Sheaves.Limits
 
 import Mathlib.Topology.Category.TopCat.Limits.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `PresheafedSpace C` has colimits.
 
@@ -34,7 +37,6 @@ The limit of this diagram then constitutes the colimit presheaf.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -111,7 +113,6 @@ def pushforwardDiagramToColimit (F : J ⥤ PresheafedSpace.{_, _, v} C) :
     induction U with
     | op U =>
       simp [opEquiv]
-      rfl
   map_comp {j₁ j₂ j₃} f g := by
     apply (opEquiv _ _).injective
     refine NatTrans.ext (funext fun U => ?_)
@@ -163,7 +164,8 @@ def colimitCocone (F : J ⥤ PresheafedSpace.{_, _, v} C) : Cocone F where
         · ext x
           exact colimit.w_apply (F ⋙ PresheafedSpace.forget C) f x
         · ext ⟨⟩
-          simp [← congr($(limit.w (pushforwardDiagramToColimit F).leftOp f.op).app)] }
+          simp [← congr($(limit.w (pushforwardDiagramToColimit F).leftOp f.op).app)]
+          aesop }
 
 variable [HasLimitsOfShape Jᵒᵖ C]
 
@@ -233,7 +235,7 @@ theorem desc_fac (F : J ⥤ PresheafedSpace.{_, _, v} C) (s : Cocone F) (j : J) 
   -- but this has to be expanded a bit
   ext U
   · simp [desc]
-  · simp only [op_obj, desc, descCApp, Presheaf.comp_app, comp_c_app, colimitCocone_ι_app_c, assoc]
+  · simp only [op_obj, desc, descCApp, NatTrans.comp_app, comp_c_app, colimitCocone_ι_app_c, assoc]
     rw [limitObjIsoLimitCompEvaluation_inv_π_app_assoc]
     simp
 
@@ -312,7 +314,7 @@ def colimitPresheafObjIsoComponentwiseLimit (F : J ⥤ PresheafedSpace.{_, _, v}
     refine (F.obj (unop X)).presheaf.mapIso (eqToIso ?_)
     simp only [Functor.op_obj, op_inj_iff, Opens.map_coe, SetLike.ext'_iff,
       Set.preimage_preimage]
-    congrm Set.preimage $(funext fun x => ?_) U.1
+    congrm Set.preimage $(funext fun x => ?_) U.carrier
     simp only [colimitCocone, colimit, ← TopCat.comp_app]
     congr
     exact ι_preservesColimitIso_inv (forget C) F (unop X)

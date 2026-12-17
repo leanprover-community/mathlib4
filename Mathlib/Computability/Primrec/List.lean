@@ -17,14 +17,13 @@ relate to operation on lists.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* [Mario Carneiro, _Formalizing computability theory via partial recursive functions_][carneiro2019]
 -/
 
 @[expose] public section
 
 open List (Vector)
 open Denumerable Encodable Function
-
 
 section
 
@@ -45,7 +44,7 @@ private theorem list_casesOn' {f : α → List β} {g : α → σ} {h : α → �
   have :
     @Primrec _ (Option σ) _ _ fun a =>
       (@decode (Option (β × List β)) _ (encode (f a))).map fun o => Option.casesOn o (g a) (h a) :=
-    ((@map_decode_iff _ (Option (β × List β)) _ _ _ _ _).2 <|
+    ((@map_decode_iff _ (Option (β × List β)) ..).2 <|
       to₂ <|
         option_casesOn snd (hg.comp fst) (hh.comp₂ (fst.comp₂ Primrec₂.left) Primrec₂.right)).comp
       .id (encode_iff.2 hf)
@@ -551,11 +550,11 @@ variable {α : Type*} {β : Type*} {σ : Type*}
 variable [Primcodable α] [Primcodable β] [Primcodable σ]
 
 theorem vector_toList {n} : Primrec (@List.Vector.toList α n) :=
-  subtype_val (hp := (@Primrec.eq ℕ _).comp list_length (const _))
+  subtypeVal (hp := (@Primrec.eq ℕ _).comp list_length (const _))
 
 theorem vector_toList_iff {n} {f : α → List.Vector β n} :
     (Primrec fun a => (f a).toList) ↔ Primrec f :=
-  subtype_val_iff (hp := (@Primrec.eq ℕ _).comp list_length (const _))
+  subtypeVal_iff (hp := (@Primrec.eq ℕ _).comp list_length (const _))
 
 theorem vector_cons {n} : Primrec₂ (@List.Vector.cons α n) :=
   vector_toList_iff.1 <| by simpa using list_cons.comp fst (vector_toList_iff.2 snd)

@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 public import Mathlib.CategoryTheory.Triangulated.Opposite.Triangle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The pretriangulated structure on the opposite category
 
@@ -23,16 +26,17 @@ an equivalence `(Triangle C)ᵒᵖ ≌ Triangle Cᵒᵖ`, called
 Here, we defined the notion of distinguished triangles in `Cᵒᵖ`, such that
 `triangleOpEquivalence` sends distinguished triangles in `C` to distinguished triangles
 in `Cᵒᵖ`. In other words, if `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` is a distinguished triangle in `C`,
-then the triangle `op Z ⟶ op Y ⟶ op X ⟶ (op Z)⟦1⟧` that is deduced *without introducing signs*
+then the triangle `op Z ⟶ op Y ⟶ op X ⟶ (op Z)⟦1⟧` that is deduced _without introducing signs_
 shall be a distinguished triangle in `Cᵒᵖ`. This is equivalent to the definition
-in [Verdier's thesis, p. 96][verdier1996] which would require that the triangle
-`(op X)⟦-1⟧ ⟶ op Z ⟶ op Y ⟶ op X` (without signs) is *antidistinguished*.
+in {cite "verdier1996"}[Verdier's thesis, p. 96] which would require that the triangle
+`(op X)⟦-1⟧ ⟶ op Z ⟶ op Y ⟶ op X` (without signs) is _antidistinguished_.
 
 In the file `Mathlib.Triangulated.Opposite.Triangulated`, we show that `Cᵒᵖ` is
 triangulated if `C` is triangulated.
 
 ## References
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section
@@ -94,7 +98,7 @@ noncomputable def contractibleTriangleIso (X : Cᵒᵖ) :
     (IsZero.iso (isZero_zero _) (by
       dsimp
       rw [IsZero.iff_id_eq_zero]
-      change (𝟙 ((0 : C)⟦(-1 : ℤ)⟧)).op = 0
+      change (𝟙 ((0 : C)⟦-1⟧)).op = 0
       rw [← Functor.map_id, id_zero, Functor.map_zero, op_zero]))
     (by simp) (by simp) (by simp)
 
@@ -120,11 +124,11 @@ lemma rotate_distinguished_triangle (T : Triangle Cᵒᵖ) :
   exact distinguished_iff_of_iso (rotateTriangleOpEquivalenceInverseObjRotateUnopIso T).symm
 
 lemma distinguished_cocone_triangle {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    ∃ (Z : Cᵒᵖ) (g : Y ⟶ Z) (h : Z ⟶ X⟦(1 : ℤ)⟧),
+    ∃ (Z : Cᵒᵖ) (g : Y ⟶ Z) (h : Z ⟶ X⟦1⟧),
       Triangle.mk f g h ∈ distinguishedTriangles C := by
   obtain ⟨Z, g, h, H⟩ := Pretriangulated.distinguished_cocone_triangle₁ f.unop
   refine ⟨_, g.op, (opShiftFunctorEquivalence C 1).counitIso.inv.app (Opposite.op Z) ≫
-    (shiftFunctor Cᵒᵖ (1 : ℤ)).map h.op, ?_⟩
+    (shiftFunctor Cᵒᵖ 1).map h.op, ?_⟩
   simp only [mem_distinguishedTriangles_iff]
   refine Pretriangulated.isomorphic_distinguished _ H _ ?_
   exact Triangle.isoMk _ _ (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp)
@@ -144,7 +148,7 @@ lemma complete_distinguished_triangle_morphism (T₁ T₂ : Triangle Cᵒᵖ)
   dsimp at hc₂
   simp only [assoc, Iso.unop_hom_inv_id_app_assoc] at hc₂
   refine ⟨c.op, Quiver.Hom.unop_inj hc₁.symm, Quiver.Hom.unop_inj ?_⟩
-  apply (shiftFunctor C (1 : ℤ)).map_injective
+  apply (shiftFunctor C 1).map_injective
   rw [unop_comp, unop_comp, Functor.map_comp, Functor.map_comp,
     Quiver.Hom.unop_op, hc₂, ← unop_comp_assoc, ← unop_comp_assoc,
     ← opShiftFunctorEquivalence_unitIso_inv_naturality]

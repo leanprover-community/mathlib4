@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.GroupWithZero.Associated
 
 import Mathlib.Algebra.Group.Submonoid.Membership
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Products of associated, prime, and irreducible elements.
 
@@ -82,8 +85,8 @@ theorem exists_associated_mem_of_dvd_prod [CommMonoidWithZero M₀] [IsCancelMul
       exact ⟨q, Multiset.mem_cons.2 (Or.inr hq₁), hq₂⟩
 
 open Submonoid in
-/-- Let x, y ∈ M₀. If x * y can be written as a product of units and prime elements, then x can be
-written as a product of units and prime elements. -/
+/-- Let `x, y ∈ M₀`. If `x * y` can be written as a product of units and prime elements, then `x`
+can be written as a product of units and prime elements. -/
 theorem divisor_closure_eq_closure [CommMonoidWithZero M₀] [IsCancelMulZero M₀]
     (x y : M₀) (hxy : x * y ∈ closure { r : M₀ | IsUnit r ∨ Prime r}) :
     x ∈ closure { r : M₀ | IsUnit r ∨ Prime r} := by
@@ -172,8 +175,7 @@ theorem rel_associated_iff_map_eq_map {p q : Multiset M} :
 
 theorem prod_eq_one_iff {p : Multiset (Associates M)} :
     p.prod = 1 ↔ ∀ a ∈ p, (a : Associates M) = 1 :=
-  Multiset.induction_on p (by simp)
-    (by simp +contextual [mul_eq_one, or_imp, forall_and])
+  Multiset.induction_on p (by simp) (by simp [or_imp, forall_and])
 
 theorem prod_le_prod {p q : Multiset (Associates M)} (h : p ≤ q) : p.prod ≤ q.prod := by
   have := Classical.decEq (Associates M)

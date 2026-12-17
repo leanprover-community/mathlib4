@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Submonoid of inverses
 
@@ -31,7 +34,6 @@ implementation.
 
 @[expose] public section
 
-
 variable {M : Type*}
 
 namespace Submonoid
@@ -52,12 +54,6 @@ noncomputable instance [CommMonoid M] : CommGroup (IsUnit.submonoid M) :=
 theorem _root_.IsUnit.submonoid.coe_inv [Monoid M] (x : IsUnit.submonoid M) :
     ↑x⁻¹ = (↑x.prop.unit⁻¹ : M) :=
   rfl
-
-@[deprecated (since := "2026-05-24")]
-alias _root_.AddSubmonoid.IsUnit.Submonoid.coe_neg := IsAddUnit.addSubmonoid.coe_neg
-set_option linter.dupNamespace false in
-@[to_additive existing, deprecated (since := "2026-05-24")]
-alias IsUnit.Submonoid.coe_inv := IsUnit.submonoid.coe_inv
 
 section Monoid
 
@@ -145,7 +141,7 @@ set_option backward.isDefEq.respectTransparency false in
 is `AddEquiv` to `S`. -/]
 noncomputable def leftInvEquiv : S.leftInv ≃* S :=
   { S.fromCommLeftInv with
-    invFun := fun x ↦ ⟨↑(hS x.2).unit⁻¹, x, by simp⟩
+    invFun := fun x ↦ ⟨↑(hS x.property).unit⁻¹, x, by simp⟩
     left_inv := by
       intro x
       ext

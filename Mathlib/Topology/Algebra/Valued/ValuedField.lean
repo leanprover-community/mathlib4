@@ -5,10 +5,14 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.Algebra.UniformField
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
-public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
-public import Mathlib.Topology.Algebra.WithZeroTopology
+
+import Mathlib.Topology.Algebra.UniformField
+import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
+import Mathlib.Topology.Algebra.WithZeroTopology
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Valued fields and their completions
@@ -20,18 +24,21 @@ valuation.basic).
 We already know from valuation.topology that one can build a topology on `K` which
 makes it a topological ring.
 
-The first goal is to show `K` is a topological *field*, i.e. inversion is continuous
+The first goal is to show `K` is a topological _field_, i.e. inversion is continuous
 at every non-zero element.
 
-The next goal is to prove `K` is a *completable* topological field. This gives us
+The next goal is to prove `K` is a _completable_ topological field. This gives us
 a completion `hat K` which is a topological field. We also prove that `K` is automatically
 separated, so the map from `K` to `hat K` is injective.
 
 Then we extend the valuation given on `K` to a valuation on `hat K`.
+
+## References
+
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_]
 -/
 
 @[expose] public section
-
 
 open Filter Set
 
@@ -50,7 +57,7 @@ section Valued
 open Valued
 
 /-- The topology coming from a valuation on a division ring makes it a topological division ring
-[BouAC, VI.5.1 middle of Proposition 1] -/
+{cite "bourbaki1989b"}[Bourbaki 1989], VI.5.1 middle of Proposition 1 -/
 instance (priority := 100) Valued.isTopologicalDivisionRing [Valued K Γ₀] :
     IsTopologicalDivisionRing K :=
   { (by infer_instance : IsTopologicalRing K) with
@@ -136,7 +143,7 @@ instance (priority := 100) completable : CompletableTopField K :=
     nice := by
       rintro F hF h0
       have : ∃ γ₀ : hv.v.ValueGroup₀ˣ, ∃ M ∈ F,
-          ∀ x ∈ M, (γ₀.1) ≤ v.restrict x := by
+          ∀ x ∈ M, (γ₀.val) ≤ v.restrict x := by
         rcases Filter.inf_eq_bot_iff.mp h0 with ⟨U, U_in, M, M_in, H⟩
         rcases Valued.mem_nhds_zero.mp U_in with ⟨γ₀, hU⟩
         exists γ₀, M, M_in
@@ -182,7 +189,7 @@ lemma valuation_isClosedMap : IsClosedMap (v.restrict : K → hv.v.ValueGroup₀
   refine (em _).imp_right fun h ↦ ?_
   obtain ⟨γ, h⟩ := hU _ h
   simp only [sub_zero] at h
-  refine ⟨γ.1, γ.ne_zero, h.trans ?_⟩
+  refine ⟨γ.val, γ.ne_zero, h.trans ?_⟩
   intro
   simp
 
@@ -447,12 +454,12 @@ noncomputable instance valuedCompletion : Valued (hat K) Γ₀ where
   is_topological_valuation s := by
     suffices HasBasis (𝓝 (0 : hat K)) (fun _ ↦ True)
         fun γ : hv.v.ValueGroup₀ˣ ↦ { x | extensionValuation x <
-          (Units.map (ValueGroup₀.embedding (f := (hv.v : K →*₀ Γ₀))) γ).1 } by
+          (Units.map (ValueGroup₀.embedding (f := (hv.v : K →*₀ Γ₀))) γ).val } by
       rw [this.mem_iff]
       simp only [extensionValuation_toFun, Units.coe_map, MonoidHom.coe_ofClass, true_and]
       have (x : hat K) (γ : hv.v.ValueGroup₀ˣ) : extensionValuation.restrict x <
-          ((Units.map valueGroup₀_equiv_extensionValuation.toMonoidHom) γ).1 ↔
-          embedding (extension x) < embedding γ.1 := by
+          ((Units.map valueGroup₀_equiv_extensionValuation.toMonoidHom) γ).val ↔
+          embedding (extension x) < embedding γ.val := by
         simp only [MulEquiv.toMonoidHom_eq_coe, Units.coe_map, MonoidHom.coe_ofClass]
         rw [embedding_strictMono.lt_iff_lt, Valuation.restrict_def, restrict₀_apply]
         by_cases hx0 : x = 0

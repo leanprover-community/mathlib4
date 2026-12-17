@@ -15,6 +15,9 @@ import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Geometry.Euclidean.Volume.Basic
 import Mathlib.Geometry.Euclidean.Volume.Incenter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Area of a triangle
 
@@ -22,8 +25,8 @@ This file collects formulas for the area of a triangle and other related results
 
 ## Main theorems
 
-* `Affine.Triangle.volume_eq_height_mul`: $S = \frac{1}{2}hb$
-* `Affine.Triangle.volume_eq_mul_sin`: $S = \frac{1}{2}ab \sin C$
+* `Affine.Triangle.volume_eq_height_mul`: $`S = \frac{1}{2}hb`
+* `Affine.Triangle.volume_eq_mul_sin`: $`S = \frac{1}{2}ab \sin C`
 * `Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub`: Heron's formula.
 * `Affine.Triangle.volume_eq_mul_div_circumradius`: $S = abc/(4R)$ where $R$ is the circumradius.
 * `Affine.Triangle.dist_excenter_singleton_circumcenter_sq`:

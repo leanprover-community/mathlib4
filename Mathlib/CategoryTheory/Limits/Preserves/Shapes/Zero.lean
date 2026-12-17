@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preservation of zero objects and zero morphisms
 
@@ -16,6 +19,7 @@ We define the class `PreservesZeroMorphisms` and show basic properties.
 ## Main results
 
 We provide the following results:
+
 * Left adjoints and right adjoints preserve zero morphisms;
 * full functors preserve zero morphisms;
 * if both categories involved have a zero object, then a functor preserves zero morphisms if and
@@ -24,7 +28,6 @@ We provide the following results:
 -/
 
 @[expose] public section
-
 
 universe v u v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -141,6 +144,8 @@ def mapZeroObject [PreservesZeroMorphisms F] : F.obj 0 ≅ 0 where
   inv := 0
   hom_inv_id := by rw [← F.map_id, id_zero, F.map_zero, zero_comp]
   inv_hom_id := by rw [id_zero, comp_zero]
+
+attribute [to_dual existing mapZeroObject_inv] mapZeroObject_hom
 
 variable {F}
 
