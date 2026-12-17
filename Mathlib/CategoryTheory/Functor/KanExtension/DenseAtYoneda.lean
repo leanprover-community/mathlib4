@@ -10,12 +10,16 @@ public import Mathlib.CategoryTheory.Limits.Over
 
 import Mathlib.CategoryTheory.Comma.Presheaf.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Yoneda embedding is dense
 
 Any presheaf of types is a colimit of representable presheaves.
 This is stated in two ways for each of the variants of the
 Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
+
 * as the fact that for any `P : Cᵒᵖ ⥤ Type _`, there is a colimit
   cocone involving representable presheaves that is indexed by
   the opposite category of the category of elements of `P`,
@@ -29,7 +33,8 @@ Yoneda embedding (`yoneda`, `uliftYoneda` and `shrinkYoneda`):
 
 ## References
 
-* https://ncatlab.org/nlab/show/dense+subcategory
+* {url}`https://ncatlab.org/nlab/show/dense+subcategory`
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section
@@ -191,13 +196,12 @@ category `CostructuredArrow uliftYoneda P`. -/
 noncomputable def denseAtUliftYoneda (P : Cᵒᵖ ⥤ Type max w v) : uliftYoneda.DenseAt P :=
   Functor.denseAt _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a functor `F : I ⥤ C`, a cocone `c` on `F ⋙ yoneda : I ⥤ Cᵒᵖ ⥤ Type v₁` induces a
 functor `I ⥤ CostructuredArrow yoneda c.pt` which maps `i : I` to the leg
 `yoneda.obj (F.obj i) ⟶ c.pt`. If `c` is a colimit cocone, then that functor is
 final.
 
-Proposition 2.6.3(ii) in [Kashiwara2006] -/
+Proposition 2.6.3(ii) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem Presheaf.final_toCostructuredArrow_comp_pre
     {I : Type v} [SmallCategory I] (F : I ⥤ C)
     {c : Cocone (F ⋙ yoneda)} (hc : IsColimit c) :

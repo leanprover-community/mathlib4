@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 import Mathlib.Analysis.Calculus.TangentCone.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Derivatives of integrals depending on parameters
 
@@ -31,10 +34,10 @@ derivative, especially Fréchet derivatives vs elementary derivative of function
 variable.
 
 * `hasFDerivAt_integral_of_dominated_loc_of_lip`: this version assumes that
-  - `F x` is ae-measurable for x near `x₀`,
-  - `F x₀` is integrable,
-  - `fun x ↦ F x a` has derivative `F' a : H →L[ℝ] E` at `x₀` which is ae-measurable,
-  - `fun x ↦ F x a` is locally Lipschitz near `x₀` for almost every `a`,
+  * `F x` is ae-measurable for x near `x₀`,
+  * `F x₀` is integrable,
+  * `fun x ↦ F x a` has derivative `F' a : H →L[ℝ] E` at `x₀` which is ae-measurable,
+  * `fun x ↦ F x a` is locally Lipschitz near `x₀` for almost every `a`,
     with a Lipschitz bound which is integrable with respect to `a`.
 
   A subtle point is that the "near x₀" in the last condition has to be uniform in `a`. This is
@@ -46,9 +49,9 @@ variable.
 
 * `hasFDerivAt_integral_of_continuousOn_fderiv`: this version assumes that `F : H → α → E` is
   continuously differentiable in the first argument near `x₀` in the sense that:
-  - `F.uncurry : H × α → E` is continuous on `u ×ˢ k` for a neighbourhood `u` of `x₀`,
-  - `fun x ↦ F x a` is differentiable on `u` for each parameter `a ∈ k`,
-  - `fun (x, a) ↦ fderiv 𝕜 (fun y ↦ F y a) x` is continuous on `u ×ˢ k`.
+  * `F.uncurry : H × α → E` is continuous on `u ×ˢ k` for a neighbourhood `u` of `x₀`,
+  * `fun x ↦ F x a` is differentiable on `u` for each parameter `a ∈ k`,
+  * `fun (x, a) ↦ fderiv 𝕜 (fun y ↦ F y a) x` is continuous on `u ×ˢ k`.
 
   Here `k : Set α` is the domain of integration and is required to be compact, regarding some
   sufficiently compatible topology on `α`.

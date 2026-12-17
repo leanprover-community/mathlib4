@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Field.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas on `Nat.floor` and `Nat.ceil` for semifields
 

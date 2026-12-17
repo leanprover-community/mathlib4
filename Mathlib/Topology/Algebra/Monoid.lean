@@ -11,6 +11,9 @@ public import Mathlib.Topology.ContinuousMap.Basic
 
 import Mathlib.Topology.Algebra.Monoid.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of topological monoids
 
@@ -624,6 +627,15 @@ def Subsemigroup.topologicalClosure (s : Subsemigroup M) : Subsemigroup M where
 theorem Subsemigroup.coe_topologicalClosure (s : Subsemigroup M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
 
+/-- A subsemigroup of a topological semigroup is dense if and only if its topological closure is the
+entire semigroup. -/
+@[to_additive /-- An additive subsemigroup of a topological semigroup is dense if and only if its
+topological closure is the entire semigroup. -/]
+theorem Subsemigroup.dense_iff_topologicalClosure_eq_top {s : Subsemigroup M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
+
 @[to_additive]
 theorem Subsemigroup.le_topologicalClosure (s : Subsemigroup M) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -656,13 +668,13 @@ open scoped IsMulCommutative in
 /-- If a subsemigroup of a topological semigroup is commutative, then so is its topological
 closure.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 @[to_additive (attr := deprecated Subsemigroup.isMulCommutative_topologicalClosure
   +typeChanged (since := "2026-07-29"))
 /-- If a subsemigroup of an additive topological semigroup is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/]
+See {library_note}`reducible non-instances` -/]
 abbrev Subsemigroup.commSemigroupTopologicalClosure [T2Space M] (s : Subsemigroup M)
     (hs : ∀ x y : s, x * y = y * x) : CommSemigroup s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -708,6 +720,15 @@ def Submonoid.topologicalClosure (s : Submonoid M) : Submonoid M where
 theorem Submonoid.coe_topologicalClosure (s : Submonoid M) :
     (s.topologicalClosure : Set M) = _root_.closure (s : Set M) := rfl
 
+/-- A submonoid of a topological monoid is dense if and only if its topological closure is the
+entire monoid. -/
+@[to_additive /-- An additive submonoid of a topological monoid is dense if and only if its
+topological closure is the entire monoid. -/]
+theorem Submonoid.dense_iff_topologicalClosure_eq_top {s : Submonoid M} :
+    Dense (s : Set M) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp [coe_topologicalClosure]
+
 @[to_additive]
 theorem Submonoid.le_topologicalClosure (s : Submonoid M) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -739,7 +760,7 @@ open scoped IsMulCommutative in
 /-- If a submonoid of an additive topological monoid is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/]
+See {library_note}`reducible non-instances`. -/]
 abbrev Submonoid.commMonoidTopologicalClosure [T2Space M] (s : Submonoid M)
     (hs : ∀ x y : s, x * y = y * x) : CommMonoid s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
@@ -867,10 +888,12 @@ theorem IsScalarTower.continuousConstSMul (R S M : Type*) [Monoid S] [MulAction 
     simp +singlePass only [← smul_one_smul S]
     fun_prop
 
-/-- If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
+/--
+If `R` acts on `A` via `A`, then continuous multiplication implies continuous scalar
 multiplication by constants.
 
-Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available. -/
+Notably, this instance applies when `R = A`, or when `[Algebra R A]` is available.
+-/
 @[to_additive /-- If `R` acts on `A` via `A`, then continuous addition implies
 continuous affine addition by constants. -/]
 instance (priority := 100) IsScalarTower.continuousConstSMul' {R A : Type*} [Monoid A] [SMul R A]

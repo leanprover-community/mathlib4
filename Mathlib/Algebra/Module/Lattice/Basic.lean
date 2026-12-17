@@ -7,14 +7,18 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Localization
 
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FreeModule.PID
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lattices
 
 Let `A` be an `R`-algebra and `V` an `A`-module. An `R`-submodule `M` of `V` is a lattice if it is
 finitely generated and every `R`-linearly independent subset of `M` is `A`-linearly independent.
-If `A` is a field, this is equivalent to the `R`-rank of `M` being equal to the `A`-rank of its
+If `A` is a domain, this is equivalent to the `R`-rank of `M` being equal to the `A`-rank of its
 `A`-span (see `Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank`).
 
 The typical use-case of this is when `A = K` is a field with `[FaithfulSMul R K]`,
@@ -24,15 +28,15 @@ We do not require a lattice to be full. See `Submodule.IsFullLattice` for full l
 
 ## Main definitions
 
-- `Submodule.IsLattice`: an `R`-submodule `M` of `V` that is finitely generated
+* `Submodule.IsLattice`: an `R`-submodule `M` of `V` that is finitely generated
   and such that every `R`-linearly independent subset of `M` is `A`-linearly independent.
 
 ## Main statements
 
-- `Submodule.IsLattice.of_fg`: over the fraction field `A = K` of a domain `R` the second axiom
+* `Submodule.IsLattice.of_fg`: over the fraction field `A = K` of a domain `R` the second axiom
   is automatic, so there lattices are exactly the finitely generated submodules.
-- `Submodule.IsLattice.free`: over a PID, every lattice is `R`-free.
-- `Submodule.IsLattice.inf_left`, `Submodule.IsLattice.inf_right`: over a
+* `Submodule.IsLattice.free`: over a PID, every lattice is `R`-free.
+* `Submodule.IsLattice.inf_left`, `Submodule.IsLattice.inf_right`: over a
   Noetherian ring, the intersection of a lattice with a submodule is a lattice.
 
 ## TODO
@@ -48,7 +52,7 @@ finite-dimensional, but API relating them is still missing.
 
 ## References
 
-* [S. Viguié, *Index-modules and applications*][viguie2011]
+* {cite "viguie2011"}[S. Viguié, _Index-modules and applications_]
 -/
 @[expose] public section
 
@@ -60,7 +64,7 @@ variable {R : Type*} [CommRing R]
 namespace Submodule
 
 /-- An `R`-submodule `M` of an `A`-module `V` is a lattice if it is finitely generated and every
-`R`-linearly independent subset of `M` is `A`-linearly independent. If `A` is a field, this is
+`R`-linearly independent subset of `M` is `A`-linearly independent. If `A` is a domain, this is
 equivalent to the `R`-rank of `M` being equal to the `A`-rank of its `A`-span, see
 `Submodule.IsLattice.iff_fg_and_finrank_span_eq_finrank`.
 
@@ -102,6 +106,12 @@ theorem finite [IsLattice A M] : Module.Finite R M := by
   rw [Module.Finite.iff_fg]
   exact IsLattice.fg A M
 
+/-- The `R`-rank of a lattice is at most the `A`-rank of its `A`-span. -/
+theorem rank_le_rank_span [Nontrivial A] [IsLattice A M] :
+    Module.rank R M ≤ Module.rank A (span A (M : Set V)) :=
+  have : Nontrivial R := (algebraMap R A).domain_nontrivial
+  M.rank_le_rank_span_of_linearIndepOn linearIndepOn
+
 /-- A finitely generated submodule of a lattice is a lattice. -/
 theorem mono_of_fg {M N : Submodule R V} (hle : M ≤ N) (hfg : M.FG) [IsLattice A N] :
     IsLattice A M where
@@ -136,6 +146,81 @@ instance smul [IsLattice A M] (a : Aˣ) : IsLattice A (a • M : Submodule R V) 
     rw [← linearIndepOn_id_smul_set_iff a⁻¹] at hs ⊢
     exact linearIndepOn _ hsM hs
 
+/-- If a lattice contains an element that is not `R`-torsion, then `A` has no `R`-torsion. -/
+theorem isTorsionFree [IsLattice A M] [IsDomain R] {m : V} (hmM : m ∈ M)
+    (hm : ∀ r : R, r • m = 0 → r = 0) : Module.IsTorsionFree R A := by
+  refine .of_smul_eq_zero fun r a hra ↦ or_iff_not_imp_left.mpr fun hr ↦ ?_
+  refine linearIndepOn _ (Set.singleton_subset_iff.mpr (M.smul_mem r hmM))
+    (.singleton' fun c hc ↦ ?_) |>.eq_zero_of_smul_mem_span rfl a ?_
+  · rw [id, smul_smul] at hc
+    exact (mul_eq_zero.mp (hm _ hc)).resolve_right hr
+  simp [smul_comm a r m, ← smul_assoc, hra]
+
+/-- The `R`-rank of a lattice equals the `A`-rank of its `A`-span. -/
+theorem rank_span_eq_rank [IsDomain R] [FaithfulSMul R A] [IsLattice A M] :
+    Module.rank A (span A (M : Set V)) = Module.rank R M := by
+  have : Nontrivial A := (FaithfulSMul.algebraMap_injective R A).nontrivial
+  refine le_antisymm ?_ (rank_le_rank_span A M)
+  obtain ⟨S, hS⟩ := fg A M
+  obtain ⟨s, -, -, hs, r, hr0, hr⟩ := exists_linearIndepOn_extension_smul_mem_span
+    (linearIndepOn_empty R ((↑) : S → V)) (Set.empty_subset .univ) (Set.toFinite _)
+  rw [Set.image_univ, Subtype.range_coe, hS] at hr
+  set s' := ((↑) : S → V) '' s
+  have hsub : s' ⊆ M := by rintro _ ⟨x, _, rfl⟩; exact hS ▸ subset_span x.property
+  have hs' : LinearIndepOn R id s' := hs.id_image
+  have hrV : r • span A (M : Set V) ≤ span A s' := by
+    rw [← span_smul]
+    exact (span_mono (Set.smul_set_subset_iff.mpr hr)).trans (span_span_of_tower R A s').le
+  rcases s'.eq_empty_or_nonempty with hs₀ | ⟨m₀, hm₀⟩
+  · refine (rank_eq_zero_iff.mpr fun x ↦ ⟨algebraMap R A r, ?_, Subtype.ext ?_⟩).trans_le zero_le
+    · exact (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective R A)).mpr hr0
+    · simpa [hs₀] using hrV ⟨x.val, x.property, rfl⟩
+  have := isTorsionFree A M (hsub hm₀) fun c hc ↦ hs'.eq_zero_of_smul_mem_span hm₀ _ (by simp [hc])
+  have hc : IsRightRegular (algebraMap R A r) :=
+    ((isSMulRegular_algebraMap_iff A).mpr (.of_ne_zero hr0)).isLeftRegular.right_of_commute
+      (Commute.all _)
+  grw [rank_le_of_isRightRegular _ _ hc fun x hx ↦ by simpa using hrV ⟨x, hx, rfl⟩,
+    rank_span_set (linearIndepOn s' hsub hs'), ← rank_span_set hs']
+  exact Submodule.rank_mono (span_le.mpr hsub)
+
+/-- The `R`-rank of a lattice equals the `A`-rank of its `A`-span.
+This is the finrank version of `rank_span_eq_rank`. -/
+theorem finrank_span_eq_finrank [IsDomain R] [FaithfulSMul R A] [IsLattice A M] :
+    finrank A (span A (M : Set V)) = finrank R M :=
+  congr(Cardinal.toNat $(rank_span_eq_rank A M))
+
+/-- If the `R`-span of `s` is a lattice, then the `A`-rank of `s` equals its `R`-rank. -/
+theorem _root_.Set.finrank_eq_of_isLattice [IsDomain R] [FaithfulSMul R A] (s : Set V)
+    (hs : IsLattice A (span R s)) : Set.finrank A s = Set.finrank R s := by
+  rw [Set.finrank, Set.finrank, ← span_span_of_tower R A s]
+  exact finrank_span_eq_finrank A _
+
+/-- Over a domain `A`, an `R`-module `M` is a lattice in an ambient `A`-module `V` if and only
+if `M` is finitely generated, and its `R`-rank equals the `A`-rank of its `A`-span. -/
+theorem iff_fg_and_finrank_span_eq_finrank [IsDomain A] [FaithfulSMul R A] :
+    IsLattice A M ↔ M.FG ∧ finrank A (span A (M : Set V)) = finrank R M := by
+  have : IsDomain R := .of_faithfulSMul R A
+  refine ⟨fun _ ↦ ⟨fg A M, finrank_span_eq_finrank A M⟩, fun ⟨hfg, h⟩ ↦ ⟨hfg, fun s hsM hs ↦ ?_⟩⟩
+  have : Module.Finite R M := .of_fg hfg
+  obtain ⟨S, hS⟩ := hfg
+  obtain ⟨t, hts, hst, ht, a, ha, hat⟩ := exists_linearIndepOn_extension_smul_mem_span hs
+    (Set.subset_union_left (t := S)) (by rw [Set.union_sdiff_left]; exact S.finite_toSet.sdiff)
+  rw [Set.image_id, Set.image_id] at hat
+  have htM : t ⊆ M := hts.trans (Set.union_subset hsM fun x hx ↦ hS ▸ subset_span hx)
+  have htfin : t.Finite := (ht.linearIndependent.codRestrict M fun x ↦ htM x.property).finite
+  refine LinearIndepOn.mono (?_ : LinearIndependent A ((↑) : t → V)) hst
+  have := htfin.fintype
+  rw [linearIndependent_iff_card_le_finrank_span, ← Set.toFinset_card,
+    ← finrank_span_set_eq_card ht, Set.finrank, Subtype.range_coe]
+  grw [finrank_mono (span_le.mpr htM), h.ge]
+  have hc : IsRightRegular (algebraMap R A a) := (IsRegular.of_ne_zero (by simpa)).right
+  refine Cardinal.toNat_le_toNat (rank_le_of_isRightRegular _ _ hc fun x hx ↦ ?_) ?_
+  · rw [← hS, span_span_of_tower] at hx
+    refine span_le (p := (span A t).comap (LinearMap.lsmul A V _)) |>.mpr (fun y hy ↦ ?_) hx
+    simpa using span_le_restrictScalars R A t (hat y (subset_span (.inr hy)))
+  · have := Module.Finite.span_of_finite A htfin
+    exact rank_lt_aleph0 A ↥(span A t)
+
 end CommRing
 
 section Field
@@ -143,30 +228,6 @@ section Field
 variable (K : Type*) [Field K] [Algebra R K] [FaithfulSMul R K]
 variable {V : Type*} [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 variable (M : Submodule R V)
-
-/-- The `R`-rank of a lattice equals the `K`-dimension of its `K`-span. -/
-theorem rank_span_eq_rank [IsLattice K M] :
-    Module.rank K (span K (M : Set V)) = Module.rank R M :=
-  have : Nontrivial R := (algebraMap R K).domain_nontrivial
-  rank_span_eq_rank_of_linearIndepOn M linearIndepOn
-
-/-- The `R`-rank of a lattice equals the `K`-dimension of its `K`-span.
-This is the finrank version of `rank_span_eq_rank`. -/
-theorem finrank_span_eq_finrank [IsLattice K M] : finrank K (span K (M : Set V)) = finrank R M :=
-  congr(Cardinal.toNat $(rank_span_eq_rank K M))
-
-/-- If the `R`-span of `s` is a lattice, then the `K`-rank of `s` equals its `R`-rank. -/
-theorem _root_.Set.finrank_eq_of_isLattice (s : Set V) (hs : IsLattice K (span R s)) :
-    Set.finrank K s = Set.finrank R s := by
-  rw [Set.finrank, Set.finrank, ← span_span_of_tower R K s]
-  exact finrank_span_eq_finrank K _
-
-/-- An `R`-module `M` is a lattice in an ambient `K`-module `V` if and only if `M`
-is finitely generated, and its `R`-rank equals the `K`-dimension of its `K`-span. -/
-theorem iff_fg_and_finrank_span_eq_finrank :
-    IsLattice K M ↔ M.FG ∧ finrank K (span K (M : Set V)) = finrank R M := by
-  have : Nontrivial R := (algebraMap R K).domain_nontrivial
-  simp +contextual [isLattice_iff, finrank_span_eq_finrank_iff]
 
 /-- The `R`-span of a finite `K`-linearly independent family is a lattice. -/
 theorem span_of_linearIndependent {ι : Type*} [Finite ι] {v : ι → V}

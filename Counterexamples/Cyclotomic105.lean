@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Not all coefficients of cyclotomic polynomials are -1, 0, or 1
 

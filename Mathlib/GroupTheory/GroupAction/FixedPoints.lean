@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 
 import Mathlib.Algebra.Group.Commute.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Properties of `fixedPoints` and `fixedBy`
 
@@ -126,6 +129,15 @@ lemma fixedBy_mul_eq_empty_iff [IsRightCancelMul M] {m : M} :
 lemma fixedBy_mul_op_eq_empty_iff [IsLeftCancelMul M] {m : M} :
     fixedBy M (MulOpposite.op m) = ∅ ↔ m ≠ 1 := by
   simp [MulAction.fixedBy, Set.eq_empty_iff_forall_notMem]
+
+@[to_additive]
+theorem mem_fixedPoints_iff_le_stabilizer {H : Subgroup G} {a : α} :
+    a ∈ fixedPoints H α ↔ H ≤ stabilizer G a :=
+  Subtype.forall
+
+@[to_additive]
+theorem mem_fixedPoints_stabilizer (a : α) : a ∈ fixedPoints (stabilizer G a) α :=
+  mem_fixedPoints.mpr fun h ↦ mem_stabilizer_iff.mp h.property
 
 end FixedPoints
 

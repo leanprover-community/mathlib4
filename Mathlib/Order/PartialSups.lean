@@ -12,6 +12,9 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Order
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monotone sequence of partial supremums of a sequence
 
@@ -32,6 +35,7 @@ We show this construction gives a Galois insertion between functions `ι → α`
 ## Implementation notes
 
 One might dispute whether this sequence should start at `f 0` or `⊥`. We choose the former because:
+
 * Starting at `⊥` requires... having a bottom element.
 * `fun f i ↦ (Finset.Iio i).sup f` is already effectively the sequence starting at `⊥`.
 * If we started at `⊥` we wouldn't have the Galois insertion. See `partialSups.gi`.

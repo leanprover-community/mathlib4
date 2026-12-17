@@ -8,6 +8,9 @@ module
 public import Mathlib.Dynamics.HittingTime
 public import Mathlib.Probability.Process.Stopping
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hitting times of stochastic processes
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Nat.Digits.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1962 Q1
 
