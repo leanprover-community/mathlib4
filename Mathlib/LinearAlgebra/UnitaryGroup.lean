@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 import Mathlib.Data.Matrix.Reflection
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Unitary Group
 
@@ -31,7 +34,7 @@ We also define the orthogonal group `Matrix.orthogonalGroup n R`, where `R` is a
 
 ## References
 
-* https://en.wikipedia.org/wiki/Unitary_group
+* {url}`https://en.wikipedia.org/wiki/Unitary_group`
 
 ## Tags
 

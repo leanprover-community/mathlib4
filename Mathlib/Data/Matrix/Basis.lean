@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matrices with a single non-zero element.
 
@@ -230,7 +233,7 @@ section ext
 
 /-- Additive maps from finite matrices are equal if they agree on the standard basis.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext]
 theorem ext_addMonoidHom
     [Finite m] [Finite n] [AddCommMonoid α] [AddCommMonoid β] ⦃f g : Matrix m n α →+ β⦄
@@ -246,7 +249,7 @@ theorem ext_addMonoidHom
 
 /-- Linear maps from finite matrices are equal if they agree on the standard basis.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext]
 theorem ext_linearMap
     [Finite m] [Finite n] [Semiring R] [AddCommMonoid α] [AddCommMonoid β] [Module R α] [Module R β]

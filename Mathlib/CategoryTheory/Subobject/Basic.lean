@@ -12,6 +12,9 @@ public import Mathlib.CategoryTheory.Subobject.MonoOver
 import Mathlib.CategoryTheory.Category.GaloisConnection
 import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subobjects
 
@@ -725,7 +728,7 @@ section Exists
 variable [HasImages C]
 
 /-- The functor from subobjects of `X` to subobjects of `Y` given by
-sending the subobject `S` to its "image" under `f`, usually denoted $\exists_f$.
+sending the subobject `S` to its "image" under `f`, usually denoted $`\exists_f`.
 For instance, when `C` is the category of types,
 viewing `Subobject X` as `Set X` this is just `Set.image f`.
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multigraphs
 
@@ -22,7 +25,7 @@ and these objects are also formalized as `SimpleGraph`.
 
 This module defines `Graph α β` for a vertex type `α` and an edge type `β`,
 and gives basic API for incidence, adjacency and extensionality.
-The design broadly follows [Chou1994].
+The design broadly follows {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -67,6 +70,10 @@ the vertex or edge set. This is an issue, but is likely amenable to automation.
 Reflecting written mathematics, we use the compact notations `V(G)` and `E(G)` to
 refer to the `vertexSet` and `edgeSet` of `G : Graph α β`.
 If `G.IsLink e x y` then we refer to `e` as `edge` and `x` and `y` as `left` and `right` in names.
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 -/
 
 @[expose] public section

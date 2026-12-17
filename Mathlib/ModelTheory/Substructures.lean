@@ -11,6 +11,9 @@ public import Mathlib.Order.Closure
 
 import Mathlib.Data.Fintype.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # First-Order Substructures
 
@@ -110,7 +113,7 @@ instance instSetLike : SetLike (L.Substructure M) M :=
 
 instance : PartialOrder (L.Substructure M) := .ofSetLike (L.Substructure M)
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.coe (S : L.Substructure M) : Set M :=
   S
 
@@ -792,7 +795,7 @@ theorem domRestrict_comp_codRestrict (g : N →[L] P) (f : M →[L] N) (p : L.Su
   rfl
 
 /-- The range of a first-order hom `f : M → N` is a submodule of `N`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range (f : M →[L] N) : L.Substructure N :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Metric separation
 
@@ -32,7 +35,7 @@ variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 variable {s t : Set X} {ε δ : ℝ≥0∞} {x : X} {y : Y}
 
 /-!
-### Metric-separated sets
+## Metric-separated sets
 
 In this section we define the predicate `Metric.IsSeparated` for `ε`-separated sets.
 -/
@@ -84,7 +87,7 @@ lemma IsSeparated.image_antilipschitz {ε K₁ : ℝ≥0} {f : X → Y}
   exact ENNReal.coe_div hK₁.ne' ▸ ENNReal.div_lt_of_lt_mul hmul
 
 /-!
-### Metric separated pairs of sets
+## Metric separated pairs of sets
 
 In this section we define the predicate `Metric.AreSeparated`. We say that two sets in an
 (extended) metric space are _metric separated_ if the (extended) distance between `x ∈ s` and

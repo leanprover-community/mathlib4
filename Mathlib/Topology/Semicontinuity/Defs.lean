@@ -9,6 +9,9 @@ public import Mathlib.Topology.Constructions.SumProd
 
 import Mathlib.Topology.ContinuousOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semicontinuous maps
 
@@ -56,8 +59,8 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Semi-continuity>
-* <https://en.wikipedia.org/wiki/Hemicontinuity>
+* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
+* {url}`https://en.wikipedia.org/wiki/Hemicontinuity`
 -/
 
 @[expose] public section
@@ -214,7 +217,7 @@ theorem Semicontinuous.inf {r' : α → β → Prop} (h : Semicontinuous r) (h' 
 theorem Semicontinuous.sup {r' : α → β → Prop} (h : Semicontinuous r) (h' : Semicontinuous r') :
     Semicontinuous (r ⊔ r') := fun a ↦ (h a).sup (h' a)
 
-/-! #### Constants -/
+/-! ### Constants -/
 
 theorem SemicontinuousWithinAt.const {f : β → Prop} : SemicontinuousWithinAt (fun _x => f) s x :=
   fun _y hy => Filter.Eventually.of_forall fun _x => hy
