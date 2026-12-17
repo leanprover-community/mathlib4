@@ -38,7 +38,7 @@ $`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 
 ## `Complex.besselI a x`: modified Bessel function of the first kind $`I_a(x)`
 
-Similarly, we define $I_a(x)$ using
+Similarly, we define $`I_a(x)` using
 $$`
 I_a(x) = (x / 2)^a \frac{₀F₁(-; a + 1; (x/2)^2)} {Γ(a + 1)}
 `
