@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.NumberTheory.Padics.ValuativeRel
 public import Mathlib.Topology.Algebra.ValuativeRel.LinearTopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The topologies on `ℚ_[p]` and `ℤ_[p]` are `ℤ_[p]`-linear
 
