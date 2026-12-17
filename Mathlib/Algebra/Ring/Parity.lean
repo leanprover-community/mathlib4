@@ -166,9 +166,13 @@ lemma Odd.pow_add_pow_eq_zero [IsCancelAdd α] (hn : Odd n) (hab : a + b = 0) :
 /-- In a semiring, two elements whose sum is zero have equal even powers. -/
 theorem Even.pow_eq_pow_of_add_eq_zero (hn : Even n) (hab : a + b = 0) : a ^ n = b ^ n := by
   obtain ⟨k, rfl⟩ := even_iff_two_dvd.mp hn
-  let u : AddUnits α := ⟨a, b, hab, add_eq_zero_comm.mp hab⟩
-  rw [pow_mul, pow_mul, sq, sq, ← AddUnits.neg_mul_neg (x := u) (y := u)]
-  rfl
+  have h₁ : a * a + a * b = 0 := by rw [← mul_add, hab, mul_zero]
+  have h₂ : b * b + a * b = 0 := by rw [← add_mul, add_comm b a, hab, zero_mul]
+  have : a ^ 2 = b ^ 2 :=
+    calc a ^ 2 = a * a + (b * b + a * b) := by rw [h₂, add_zero, sq]
+      _ = b * b + (a * a + a * b) := add_left_comm _ _ _
+      _ = b ^ 2 := by rw [h₁, add_zero, sq]
+  rw [pow_mul, pow_mul, this]
 
 /-- In a semiring, two elements whose sum is zero have odd powers summing to zero. -/
 theorem Odd.pow_add_pow_eq_zero_of_add_eq_zero (hn : Odd n) (hab : a + b = 0) :
