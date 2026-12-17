@@ -70,7 +70,7 @@ be open is potentially strictly stronger than SLC.
 
 * {cite "borsuk_mazurkiewicz1934"}[K. Borsuk, S. Mazurkiewicz,
   _Sur les rétractes absolus indécomposables_]
-* {cite "MO88628"}[S. Melikhov, _Well-pointed space which is not locally contractible_]
+* {cite "melikhov2012"}[S. Melikhov, _Well-pointed space which is not locally contractible_]
 -/
 
 @[expose] public section
@@ -102,7 +102,8 @@ neighborhoods form a neighborhood basis. Here "contractible" means contractible 
 This is strictly stronger than the classical notion of locally contractible, which only requires
 null-homotopic inclusions.
 This distinction is witnessed by an example from
-{cite "borsuk_mazurkiewicz1934"}[Borsuk–Mazurkiewicz 1934]; see also {cite "MO88628"}[Melikhov 2012]
+{cite "borsuk_mazurkiewicz1934"}[Borsuk–Mazurkiewicz 1934]; see also
+{cite "melikhov2012"}[Melikhov 2012]
 for discussion and the Whitehead manifold example. -/
 class StronglyLocallyContractibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Each neighborhood filter has a basis of contractible subspace neighborhoods. -/
@@ -179,7 +180,7 @@ section Implications
 implies the classical notion (null-homotopic inclusions).
 The converse is false by the Borsuk-Mazurkiewicz counterexample
 ({cite "borsuk_mazurkiewicz1934"}[Borsuk–Mazurkiewicz 1934]); see also
-{cite "MO88628"}[Melikhov 2012] for discussion and the Whitehead manifold example. -/
+{cite "melikhov2012"}[Melikhov 2012] for discussion and the Whitehead manifold example. -/
 theorem StronglyLocallyContractibleSpace.locallyContractible [StronglyLocallyContractibleSpace X] :
     LocallyContractibleSpace X := by
   intro x U hU
