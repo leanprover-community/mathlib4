@@ -190,9 +190,9 @@ variable {G}
 
 /-- An upper bound on `commProb G` in terms of the index of the center: writing `p` for the
 smallest prime factor of `Nat.card G` and `i` for the index of the center,
-`commProb G ≤ (1 + (p - 1) / i) / p`. -/
+`commProb G ≤ 1 / i + (1 - 1 / i) / p`. -/
 theorem commProb_le_index_center :
-    commProb G ≤ (1 + ((Nat.card G).minFac - 1) / (center G).index) / (Nat.card G).minFac := by
+    commProb G ≤ 1 / (center G).index + (1 - 1 / (center G).index) / (Nat.card G).minFac := by
   classical
   have := Fintype.ofFinite G
   set n := Nat.card G
@@ -223,22 +223,20 @@ theorem commProb_le_index_center :
   have : (1 + (p - 1) / (center G).index : ℚ) * n ^ 2 =
       n * n + Nat.card (center G) * (p * n - n) := by
     rw [← hZ]; field_simp
+  rw [show (1 / (center G).index + (1 - 1 / (center G).index) / p : ℚ) =
+    (1 + (p - 1) / (center G).index) / p by field_simp; ring]
   rw [commProb_eq_sum_card_centralizer, Nat.cast_sum, div_le_div_iff₀ (by positivity)
     (Nat.cast_pos.mpr hp), this]
   linarith
 
 theorem commProb_le_index_center' :
     commProb G ≤ (1 + 1 / (center G).index) / 2 := by
-  rcases le_or_gt (center G).index 1 with hi | hi
-  · rw [hi.antisymm (center G).index_pos]
-    norm_num [commProb_le_one]
-  have hp : 2 ≤ (Nat.card G).minFac := (Nat.minFac_prime (by
-    have := Nat.le_of_dvd Nat.card_pos (center G).index_dvd_card; lia)).two_le
-  refine commProb_le_index_center.trans ?_
-  have hi : (2 : ℚ) ≤ (center G).index := mod_cast hi
-  have hp : (2 : ℚ) ≤ (Nat.card G).minFac := mod_cast hp
-  rw [div_le_div_iff₀ (by positivity) (by positivity), ← sub_nonneg]
-  field_simp; nlinarith
+  by_cases hG : Nat.card G = 1
+  · have : Subsingleton G := (Nat.card_eq_one_iff_unique.mp hG).1
+    simpa [center_eq_top] using commProb_le_one G
+  grw [commProb_le_index_center, ← (Nat.minFac_prime hG).two_le]
+  · grind
+  · simp [inv_le_one_iff₀, show 1 ≤ (center G).index from index_pos]
 
 theorem isMulCommutative_of_five_eighths_lt_commProb (h : 5 / 8 < commProb G) :
     IsMulCommutative G := by
@@ -271,7 +269,7 @@ theorem isNilpotent_of_one_half_lt_commProb (h : 1 / 2 < commProb G) : IsNilpote
     have hk : p * k + 1 ≤ m + p := by
       have hm : (0 : ℚ) < m := by positivity
       have hp : (0 : ℚ) < p := by positivity
-      rw [div_le_div_iff₀ hm hp, add_mul, div_mul_cancel₀ _ hm.ne'] at hc
+      field_simp at hc
       exact_mod_cast (by linarith : (p * k + 1 : ℚ) ≤ m + p)
     rw [commProb_def', lt_div_iff₀ (Nat.cast_pos.mpr (by lia))] at h
     have hlt : m < 2 * k := mod_cast (by linarith : (m : ℚ) < 2 * k)
