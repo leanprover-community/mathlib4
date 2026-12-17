@@ -261,10 +261,24 @@ theorem map_inf_principal_preimage {f : α → β} {s : Set β} {l : Filter α} 
     map f (l ⊓ 𝓟 (f ⁻¹' s)) = map f l ⊓ 𝓟 s :=
   Filter.ext fun t => by simp only [mem_map', mem_inf_principal, mem_ofPred_eq, mem_preimage]
 
+/-- A function converges along a filter restricted to the values in `s`
+and along the filter restricted to the values not in `s`
+iff it converges along the filter.
+
+This lemma is mostly useful for rewriting right-to-left,
+but it is stated with the more complicated term on the left. -/
 theorem tendsto_inf_principal_and_compl_iff {f : α → β} (s : Set α) {la : Filter α}
     {lb : Filter β} :
     Tendsto f (la ⊓ 𝓟 s) lb ∧ Tendsto f (la ⊓ 𝓟 sᶜ) lb ↔ Tendsto f la lb := by
   simp [tendsto_iff_comap, ← sup_le_iff, ← inf_sup_left]
+
+/-- In order to prove that a function converges along a filter,
+it suffices to show that it converges both along the filter restricted to a set `s`
+and along the filter restricted to its complement. -/
+theorem Tendsto.of_inf_principal_and_compl {f : α → β} (s : Set α) {la : Filter α}
+    {lb : Filter β} (hs : Tendsto f (la ⊓ 𝓟 s) lb) (hsc : Tendsto f (la ⊓ 𝓟 sᶜ) lb) :
+    Tendsto f la lb :=
+  tendsto_inf_principal_and_compl_iff s |>.mp ⟨hs, hsc⟩
 
 /-- If two filters are disjoint, then a function cannot tend to both of them along a non-trivial
 filter. -/
