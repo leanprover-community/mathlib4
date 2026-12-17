@@ -227,21 +227,18 @@ requires showing that the case `h : ¬ P` can be reduced to the case where `P` h
 (typically by symmetry). The side goal will be at the top of the stack. In this side goal,
 there will be two additional assumptions:
 
-* `h : ¬ P`: the assumption that `P` does not hold
-* `this`: which is the statement that in the old context `P` suffices to prove the goal.
+- `h : ¬ P`: the assumption that `P` does not hold
+- `this`: which is the statement that in the old context `P` suffices to prove the goal.
   By default, the entire context is reverted to produce `this`.
-
-In addition:
 
 * `wlog h : P with H` gives the name `H` to the statement that `P` proves the goal.
 * `wlog h : P generalizing x y ...` reverts certain parts of the context before creating the new
   goal. In this way, the wlog-claim `this` can be applied to `x` and `y` in different orders
   (exploiting symmetry, which is the typical use case).
-* `wlog h : P replacing z ...` removes `z` (and all of its forward dependencies) both from the
-  hypotheses of `this` and from the context of the main goal, so that `h` "replaces" `z`.
-  For this to make sense, `z` and all its forward dependencies must be among the hypotheses
-  that would be generalized without `replacing`, and `P` must not depend on `z`;
-  `wlog` fails otherwise.
+* `wlog h : P replacing z ...` removes `z` (and all of its forward
+  dependencies) both from the hypotheses of `this` and from the context of the main goal, so that
+  `h` "replaces" `z`. This is useful if `h` obviously implies the hypotheses it replaces, e.g.
+  `wlog h : a < b replacing hne` where `hne : a ≠ b`.
 * `wlog! h : P` also calls `push Not` at the generated hypothesis `h`.
   `wlog! h : P ∧ Q` will transform `¬ (P ∧ Q)` to `P → ¬ Q`
 * `wlog! +distrib h : P` also calls `push +distrib Not` at the generated hypothesis `h`.
