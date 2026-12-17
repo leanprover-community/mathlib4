@@ -245,24 +245,14 @@ theorem le_sqrt' (hx : 0 < x) : x ≤ √y ↔ x ^ 2 ≤ y :=
   le_iff_le_iff_lt_iff_lt.2 <| sqrt_lt' hx
 /-- **Subadditivity of the real square root**: `√(x + y) ≤ √x + √y`. -/
 theorem sqrt_add_le (x y : ℝ) : √(x + y) ≤ √x + √y := by
-  have hx0 : 0 ≤ √x := sqrt_nonneg x
-  have hy0 : 0 ≤ √y := sqrt_nonneg y
-  have hxy0 : 0 ≤ √(x + y) := sqrt_nonneg (x + y)
-  have hR : 0 ≤ √x + √y := add_nonneg hx0 hy0
-  rcases le_total (x + y) 0 with hxy | hxy
-  · rw [sqrt_eq_zero_of_nonpos hxy]
-    exact hR
-  · rcases le_total x 0 with hx | hx
-    · have hle : x + y ≤ y := by linarith
-      have h1 : √(x + y) ≤ √y := sqrt_le_sqrt hle
-      linarith
-    · rcases le_total y 0 with hy | hy
-      · have hle : x + y ≤ x := by linarith
-        have h1 : √(x + y) ≤ √x := sqrt_le_sqrt hle
-        linarith
-      · rw [← sqrt_sq hR, le_sqrt hxy0 (sq_nonneg _)]
-        have hprod : 0 ≤ √x * √y := mul_nonneg hx0 hy0
-        nlinarith [sq_sqrt hxy, sq_sqrt hx, sq_sqrt hy, hprod]
+  rcases le_total x 0 with hx | hx
+  · rw [sqrt_eq_zero_of_nonpos hx, zero_add]
+    exact sqrt_le_sqrt (by linarith)
+  · rcases le_total y 0 with hy | hy
+    · rw [sqrt_eq_zero_of_nonpos hy, add_zero]
+      exact sqrt_le_sqrt (by linarith)
+    · have h := rpow_add_le_add_rpow (p := (1 : ℝ) / 2) hx hy (by norm_num) (by norm_num)
+      simpa [sqrt_eq_rpow] using h
 
 
 theorem abs_le_sqrt (h : x ^ 2 ≤ y) : |x| ≤ √y := by
