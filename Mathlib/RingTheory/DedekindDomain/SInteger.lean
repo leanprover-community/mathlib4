@@ -59,7 +59,7 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 
 ## Tags
 
-S integer, S-integer, S-unit
+S-integer, S-unit
 -/
 
 @[expose] public noncomputable section
