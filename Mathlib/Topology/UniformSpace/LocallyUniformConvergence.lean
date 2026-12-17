@@ -61,6 +61,14 @@ to a filter `p` if, for any entourage of the diagonal `u`, for any `x`, one has 
 def TendstoLocallyUniformly (F : ι → α → β) (f : α → β) (p : Filter ι) :=
   ∀ u ∈ 𝓤 β, ∀ x : α, ∃ t ∈ 𝓝 x, ∀ᶠ n in p, ∀ y ∈ t, (f y, F n y) ∈ u
 
+@[simp]
+protected theorem TendstoLocallyUniformlyOn.bot : TendstoLocallyUniformlyOn F f ⊥ s :=
+  fun _ _ _ _ ↦ ⟨univ, by simp⟩
+
+@[simp]
+protected theorem TendstoLocallyUniformly.bot : TendstoLocallyUniformly F f ⊥ :=
+  fun _ _ _ ↦ ⟨univ, by simp⟩
+
 theorem tendstoLocallyUniformlyOn_univ :
     TendstoLocallyUniformlyOn F f p univ ↔ TendstoLocallyUniformly F f p := by
   simp [TendstoLocallyUniformlyOn, TendstoLocallyUniformly, nhdsWithin_univ]
