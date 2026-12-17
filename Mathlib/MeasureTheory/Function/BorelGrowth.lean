@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 /-!
 # The Borel Growth Lemma
 
-This file proves Émile Borel's **Growth Lemma**: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and
+This file proves Émile Borel's *Growth Lemma*: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and
 satisfies `0 ≤ S a`, then
 
 `∀ᶠ r in volume.cofinite ⊓ atTop, S (r + (S r)⁻¹) ≤ 2 * S r`.
@@ -125,7 +125,7 @@ private theorem MonotoneOn.eventually_le_two_mul' {S : ℝ → ℝ} {a : ℝ}
   exact h₃r ⟨h₄r, not_le.1 h₅⟩
 
 /--
-**Borel's Growth Lemma**: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and is non-negative at `a`, then
+*Borel's Growth Lemma*: if `S : ℝ → ℝ` is monotone on `Set.Ici a` and is non-negative at `a`, then
 the inequality `S (r + (S r)⁻¹) ≤ 2 * S r` holds for all sufficiently large `r` outside a set of
 finite Lebesgue measure.
 -/

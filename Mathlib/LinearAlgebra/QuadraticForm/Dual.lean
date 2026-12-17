@@ -22,6 +22,11 @@ set_option doc.verso.suggestions false
   `f x`.
 * `QuadraticForm.toDualProd : (Q.prod <| -Q) →qᵢ QuadraticForm.dualProd R M` a form-preserving map
   from `(Q.prod <| -Q)` to `QuadraticForm.dualProd R M`.
+
+## References
+
+* {cite "hyman1973"}[H. Bass, _Unitary algebraic K-theory_]
+* {cite "serre1965"}[J.-P. Serre, _Complex semisimple Lie algebras_]
 -/
 
 @[expose] public section

@@ -24,6 +24,8 @@ In general, kernel pairs in any category are internal equivalence relations.
 
 ## References
 
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
+  _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
 * {url}`https://ncatlab.org/nlab/show/congruence`
 -/
 
@@ -295,7 +297,8 @@ class IsUniversallyEffectiveEquivalenceRelation {R A : C} (p₁ p₂ : R ⟶ A) 
 
 variable (C) in
 /-- A category in which every equivalence relation is universally effective. This is condition (c)
-in Giraud's characterisation of Grothendieck toposes, {cite "sga-4-tome-1"}[SGA4, IV, 1.1.2]. -/
+in Giraud's characterisation of Grothendieck toposes,
+{cite "sga-4-tome-1"}[SGA 4], Exposé IV, 1.1.2. -/
 class IsUniversallyEffectiveEquivalenceRelationCategory : Prop where
   /-- Every equivalence relation `p₁, p₂ : R ⟶ A` is universally effective. -/
   isUniversallyEffectiveEquivalenceRelation {R A : C} (p₁ p₂ : R ⟶ A)

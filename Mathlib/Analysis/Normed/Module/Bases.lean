@@ -131,10 +131,10 @@ An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
 
-* An *Extended Basis* {cite "MartiJurg1969"}[Marti, Jürg T., Introduction to the theory of bases]:
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti 1969]:
   Defined via convergence of the net of finite partial sums.
-* An *Unconditional Basis* {cite "Singer_1970"}[Singer, Ivan., Bases in Banach spaces]: On an
-  arbitrary set, convergence is necessarily unconditional.
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer 1970]:
+  On an arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential
 convergence with summability over the directed set of finite subsets.
