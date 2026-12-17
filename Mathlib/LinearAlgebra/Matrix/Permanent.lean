@@ -126,6 +126,6 @@ theorem two_dvd_det_sub_permanent {R : Type*} [CommRing R] (M : Matrix n n R) :
   refine Finset.dvd_sum fun σ _ ↦ ?_
   obtain h | h := Int.units_eq_one_or (Equiv.Perm.sign σ)
   · simp [h]
-  · simp [h, Ring.sub_eq_add_neg, ← two_mul]
+  · simp [h, sub_eq_add_neg, ← two_mul]
 
 end Matrix
