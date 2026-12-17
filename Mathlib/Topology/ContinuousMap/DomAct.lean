@@ -56,11 +56,11 @@ theorem mk_smul_continuousMap_apply (c : M) (f : C(α, β)) (a : α) : (mk c •
 variable [SMul N β] [ContinuousConstSMul N β]
 
 @[to_additive]
-instance instSMulCommClass_right : SMulCommClass Mᵈᵐᵃ N C(α, β) where
+instance : SMulCommClass Mᵈᵐᵃ N C(α, β) where
   smul_comm _ _ _ := ext fun _ => rfl
 
 @[to_additive]
-instance instSMulCommClass_left : SMulCommClass N Mᵈᵐᵃ C(α, β) where
+instance : SMulCommClass N Mᵈᵐᵃ C(α, β) where
   smul_comm _ _ _ := ext fun _ => rfl
 
 variable [SMul N α] [SMulCommClass M N α] [ContinuousConstSMul N α]
@@ -81,6 +81,17 @@ instance instMulActionContinuousMap : MulAction Mᵈᵐᵃ C(α, β) where
   mul_smul x y f := by ext; simp [smul_continuousMap_apply, mul_smul]
 
 end MulAction
+
+section ContinuousConstSMul
+
+variable [SMul M α] [ContinuousConstSMul M α]
+
+@[to_additive /-- Continuity of the additive domain action of `Mᵈᵃᵃ` on `C(α, β)` for fixed
+scalars. -/]
+instance instContinuousConstSMulContinuousMap : ContinuousConstSMul Mᵈᵐᵃ C(α, β) where
+  continuous_const_smul c := continuous_precomp ⟨_, continuous_const_smul (mk.symm c)⟩
+
+end ContinuousConstSMul
 
 section ContinuousSMul
 
