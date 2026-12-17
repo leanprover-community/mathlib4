@@ -267,6 +267,11 @@ theorem iSup_lt_of_lt_cof {f : α → Ordinal.{u}} {a : Ordinal.{u}}
   rw [← Cardinal.lift_lt.{_, u}, lift_cof] at ha
   simpa using lift_iSup_lt_of_lt_cof ha hf
 
+/-- A finite supremum of finite ordinals is finite. -/
+theorem iSup_lt_omega0 {α : Type*} [Finite α] {f : α → Ordinal} :
+    (∀ i, f i < ω) → ⨆ i, f i < ω :=
+  Ordinal.lift_iSup_lt_of_lt_cof (by simp)
+
 theorem cof_lift_iSup_add_one_le [Small.{u} β] (f : β → Ordinal.{u}) :
     cof (lift.{v} (⨆ i, f i + 1)) ≤ Cardinal.lift.{u} (#β) := by
   by_contra! hf
