@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.GroupTheory.Congruence.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Congruence relations on rings
 
@@ -199,8 +202,7 @@ variable {c}
 variable (c)
 
 /-- Coercion from a type with addition and multiplication to its quotient by a congruence relation.
-
-See Note [use has_coe_t]. -/
+-/
 instance : CoeTC R c.Quotient :=
   ⟨toQuotient⟩
 
