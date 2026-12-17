@@ -25,7 +25,8 @@ The file contains a partial proof of the classification of Cartan matrices of fi
   matrix, it is one of `Aₙ₊₁, Bₙ₊₁, Cₙ₊₁, Dₙ₊₁, E₆, E₇, E₈, G₂` after relabelling.
 * `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: if `addLeaf (B n) u a b` is a finite Cartan
   matrix, it is one of `Bₙ₊₁, C₃, F₄` after relabelling.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: the same for `Cₙ`, by transposition.
+* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: if `addLeaf (C n) u a b` is a finite Cartan
+  matrix, it is one of `Cₙ₊₁, B₃, F₄` after relabelling.
 * `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `addLeaf (D n) u a b` is a finite Cartan
   matrix, it is one of `Dₙ₊₁, E₆, E₇, E₈` after relabelling.
 * `Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄`,
@@ -119,65 +120,54 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_A
       exact ⟨.G₂, .refl _, by decide⟩
     · simpa using h.eq_zero_of_addLeaf_A_mulVec_eq_zero (1 : Fin 2) ![1, 2, 1]
 
-/-- If `addLeaf M u a b` is a finite Cartan matrix and `f` is a path of simple bonds in `M` starting
-at `u`, then the leaf, the nodes `s₀` joined to the start of `f`, and the nodes `s₁` joined to its
-end carry fewer than four bonds. -/
-private lemma IsFiniteCartan.mul_add_sum_add_sum_lt_four {M : Matrix (Fin n) (Fin n) ℤ}
-    (h : (addLeaf M u a b).IsFiniteCartan) (f : Fin (m + 1) → Fin n) (hf : f.Injective)
-    (hu : f 0 = u) (hp : ∀ i : Fin m, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
-    {s₀ s₁ : Finset (Fin n)} (hs : ∀ i, f i ∉ s₀ ∪ s₁) (hd : Disjoint s₀ s₁) :
-    a * b + ∑ j ∈ s₀, M (f 0) j * M j (f 0) + ∑ j ∈ s₁, M (f (.last m)) j * M j (f (.last m)) <
+private lemma IsFiniteCartan.mul_add_sum_add_sum_lt_four (f : Fin (m + 1) ↪ Fin n)
+    {M : Matrix (Fin n) (Fin n) ℤ} (h : (addLeaf M (f 0) a b).IsFiniteCartan)
+    (hp : ∀ i : Fin m, M (f i.castSucc) (f i.succ) * M (f i.succ) (f i.castSucc) = 1)
+    {s t : Finset (Fin n)} (hs : ∀ i, f i ∉ s ∪ t) (hd : Disjoint s t) :
+    a * b + ∑ j ∈ s, M (f 0) j * M j (f 0) + ∑ j ∈ t, M (f (.last m)) j * M j (f (.last m)) <
       4 := by
   let g := Fin.castSuccEmb (n := n)
-  have := h.sum_mul_lt_four_of_path (g ∘ f) ((Fin.castSucc_injective n).comp hf)
+  have := h.sum_mul_lt_four_of_path (g ∘ f) ((Fin.castSucc_injective n).comp f.injective)
     (by simpa [g] using hp)
-    (s := insert (.last n) (s₀.map g) ∪ s₁.map g) (by simpa [g] using hs)
+    (s := insert (.last n) (s.map g) ∪ t.map g) (by simpa [g] using hs)
   rw [Finset.sum_union (by simpa [g] using hd), Finset.sum_insert (by simp [g])] at this
-  refine lt_of_le_of_lt ?_ this
-  let N := addLeaf M u a b
+  grw [← this]
+  let N := addLeaf M (f 0) a b
   have hle (j : Fin (n + 1)) (i : Fin (m + 1)) :
-      N (g (f i)) j * N j (g (f i)) ≤ ∑ i, N (g (f i)) j * N j (g (f i)) :=
+      N (g (f i)) j * N j (g (f i)) ≤ ∑ k, N (g (f k)) j * N j (g (f k)) :=
     Finset.single_le_sum (f := fun i ↦ N (g (f i)) j * N j (g (f i)))
       (fun i _ ↦ h.mul_nonneg_of_ne _ _) (Finset.mem_univ _)
   gcongr
-  · simpa [g, N, hu] using hle (.last n) 0
+  · simp [g]
   · simpa [g, N] using Finset.sum_le_sum fun j _ ↦ hle (g j) 0
   · simpa [g, N] using Finset.sum_le_sum fun j _ ↦ hle (g j) (.last m)
-
-/-- A sub-diagram of a finite Cartan matrix has no non-zero null vector. -/
-private lemma IsFiniteCartan.eq_zero_of_addLeaf_submatrix_mulVec_eq_zero
-    {M : Matrix (Fin n) (Fin n) ℤ} (h : (addLeaf M u a b).IsFiniteCartan)
-    (N : Matrix (Fin m) (Fin m) ℤ) (f : Fin m → Fin n) (hf : f.Injective) (k : Fin m)
-    (hk : f k = u) (hN : M.submatrix f f = N) (x : Fin (m + 1) → ℤ)
-    (hx : addLeaf N k a b *ᵥ x = 0 := by decide) :
-    x = 0 := by
-  subst hk hN
-  exact (h.addLeaf_submatrix_of_injective hf).mulVec_eq_zero_iff.mp hx
 
 theorem IsFiniteCartan.hasDynkinType_addLeaf_B
     (h : (addLeaf (B n) u a b).IsFiniteCartan) (ha : a ≠ 0) (hn : 2 ≤ n) :
     (addLeaf (B n) u a b).HasDynkinType := by
   have hab := h.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul ha
   obtain hu | hu : u.val + 1 < n ∨ u.val + 1 = n := by lia
-  -- the path `u, …, n - 2` is joined to the leaf, to `n - 1` by a double bond, and to `u - 1`
+  -- the path `u, …, n - 2` is joined to the leaf, to `n - 1` by a double bond, and to `u - 1` if
+  -- `0 < u`
   · let f (i : Fin (n - 2 - u + 1)) : Fin n := ⟨u + i, by lia⟩
-    have := h.mul_add_sum_add_sum_lt_four f (fun i j ↦ by simp [f, Fin.ext_iff]) (by simp [f])
-      (fun i ↦ by simp [f, B, Fin.ext_iff]; split_ifs <;> lia)
-      (s₀ := if u.val = 0 then ∅ else {⟨u - 1, by lia⟩}) (s₁ := {⟨n - 1, by lia⟩})
+    have hf : f.Injective := fun i j ↦ by simp [f, Fin.ext_iff]
+    have := h.mul_add_sum_add_sum_lt_four ⟨f, hf⟩
+      (fun i ↦ by simp [f, B, Fin.ext_iff]; lia)
+      (s := if u.val = 0 then ∅ else {⟨u - 1, by lia⟩}) (t := {⟨n - 1, by lia⟩})
       (fun i ↦ by split_ifs <;> simp [f, Fin.ext_iff] <;> lia)
       (by split_ifs <;> simp [Fin.ext_iff]; lia)
     obtain hu₀ | hu₀ : u.val = 0 ∨ 0 < u.val := by lia
     -- `Bₙ₊₁`
     · obtain ⟨rfl, rfl⟩ : a = -1 ∧ b = -1 := by
-        simp [hu₀, f, B] at this; grind
-      have : addLeaf (B n) u (-1) (-1) = (B (n + 1)).submatrix (finRotate _) (finRotate _) := by
-        ext i j
-        induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-          simp [B, Fin.ext_iff] <;> split_ifs <;> lia
-      exact ⟨.B (n + 1), finRotate _, this⟩
-    -- containing `B₍ₙ₊₁₎⁽¹⁾` or `C₍ₙ₊₁₎⁽¹⁾`
+        simp [hu₀, f, B] at this
+        grind
+      refine ⟨.B _, finRotate _, (?_ : _ = (B (n + 1)).submatrix (finRotate _) (finRotate _))⟩
+      ext i j
+      induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+        simp [B, Fin.ext_iff] <;> lia
+    -- a branch point at `u` and a double bond, or two multiple bonds
     · simp [hu₀.ne', f, B, Fin.ext_iff] at this
-      split_ifs at this <;> grind
+      grind
   · obtain ⟨rfl, rfl⟩ | hab := hab
     · obtain rfl | rfl | hn : n = 2 ∨ n = 3 ∨ 4 ≤ n := by lia
       -- `C₃`
@@ -187,15 +177,17 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_B
       · obtain rfl : u = 2 := Fin.ext (by simpa using hu)
         exact ⟨.F₄, .refl _, by decide⟩
       -- containing `F₄⁽¹⁾`
-      · simpa using h.eq_zero_of_addLeaf_submatrix_mulVec_eq_zero (B 4)
-          (fun i : Fin 4 ↦ ⟨n - 4 + i, by lia⟩)
-          (fun i j ↦ by simp [Fin.ext_iff]) 3 (Fin.ext (by simp; lia)) (by ext; simp [B]; lia)
-          ![1, 2, 3, 2, 1]
+      · let f (i : Fin 4) : Fin n := ⟨n - 4 + i, by lia⟩
+        obtain rfl : u = f 3 := Fin.ext (by simp [f]; lia)
+        have := h.addLeaf_submatrix_of_injective (f := f) fun i j ↦ by simp [f, Fin.ext_iff]
+        rw [show (B n).submatrix f f = B 4 by ext; simp [f, B]; lia] at this
+        simpa using (this.mulVec_eq_zero_iff (x := ![1, 2, 3, 2, 1])).mp (by decide)
     -- two multiple bonds at `n - 1`
-    · have := h.mul_add_sum_add_sum_lt_four ![u] (by simp [Function.Injective]) rfl nofun
-        (s₀ := {⟨n - 2, by lia⟩}) (s₁ := ∅) (by simp [Fin.ext_iff]; lia) (by simp)
+    · have hf : Function.Injective ![u] := Function.injective_of_subsingleton _
+      have := h.mul_add_sum_add_sum_lt_four ⟨_, hf⟩ nofun
+        (s := {⟨n - 2, by lia⟩}) (t := ∅) (by simp [Fin.ext_iff]; lia) (by simp)
       simp [B, Fin.ext_iff] at this
-      split_ifs at this <;> lia
+      lia
 
 theorem IsFiniteCartan.hasDynkinType_addLeaf_C
     (h : (addLeaf (C n) u a b).IsFiniteCartan) (ha : a ≠ 0) (hn : 2 ≤ n) :
@@ -230,14 +222,16 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D
       · obtain rfl : u = 0 := Fin.ext hu₀
         exact ⟨.E₈, c[0, 2, 3, 4, 5, 6, 7], by decide⟩
       -- containing `E₈⁽¹⁾`
-      · simpa using h.eq_zero_of_addLeaf_submatrix_mulVec_eq_zero (D 8) (Fin.castLE hn)
-          (Fin.castLE_injective hn) 0 (Fin.ext hu₀.symm) (by ext; simp [D, hn₂])
-          ![4, 3, 6, 5, 4, 3, 2, 1, 2]
+      · let f := Fin.castLE hn
+        obtain rfl : u = f 0 := Fin.ext hu₀
+        have := h.addLeaf_submatrix_of_injective (f := f) (Fin.castLE_injective hn)
+        rw [show (D n).submatrix f f = D 8 by ext; simp [f, D, hn₂]] at this
+        simpa using (this.mulVec_eq_zero_iff (x := ![4, 3, 6, 5, 4, 3, 2, 1, 2])).mp (by decide)
     -- the path `0, 2` is joined to the leaf by a multiple bond, and to `1` and `3`
-    · have := h.mul_add_sum_add_sum_lt_four ![u, ⟨2, by lia⟩]
-        (fun i j ↦ by fin_cases i <;> fin_cases j <;> simp [Fin.ext_iff] <;> lia) rfl
+    · have hf : Function.Injective ![u, ⟨2, by lia⟩] := by simp [Fin.ext_iff, hu₀]
+      have := h.mul_add_sum_add_sum_lt_four ⟨_, hf⟩
         (by simp [Fin.forall_fin_one, D, Fin.ext_iff, hu₀, hn₂])
-        (s₀ := ∅) (s₁ := {⟨1, by lia⟩, ⟨3, by lia⟩})
+        (s := ∅) (t := {⟨1, by lia⟩, ⟨3, by lia⟩})
         (by simp [Fin.forall_fin_two, Fin.ext_iff]; lia) (by simp)
       simp [D, Fin.ext_iff, hn₂] at this
       lia
@@ -246,21 +240,21 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D
     have hf : f.Injective := fun i j ↦ by simp [f, Fin.ext_iff]; lia
     have hp (i : Fin (u - 2)) :
         D n (f i.castSucc) (f i.succ) * D n (f i.succ) (f i.castSucc) = 1 := by
-      simp [f, D, Fin.ext_iff, hn₂]; split_ifs <;> lia
+      simp [f, D, Fin.ext_iff, hn₂]; lia
     obtain hu' | hu' : u.val + 1 = n ∨ u.val + 1 < n := by lia
     -- `Dₙ₊₁`
-    · have := h.mul_add_sum_add_sum_lt_four f hf (by simp [f]) hp (s₀ := ∅)
-        (s₁ := {⟨0, by lia⟩, ⟨1, by lia⟩}) (fun i ↦ by simp [f, Fin.ext_iff]; lia) (by simp)
+    · have := h.mul_add_sum_add_sum_lt_four ⟨f, hf⟩ hp (s := ∅)
+        (t := {⟨0, by lia⟩, ⟨1, by lia⟩}) (fun i ↦ by simp [f, Fin.ext_iff]; lia) (by simp)
       obtain ⟨rfl, rfl⟩ : a = -1 ∧ b = -1 := by
         simp [f, D, Fin.ext_iff, hn₂] at this
         grind
       refine ⟨.D (n + 1), .refl _, (?_ : _ = D (n + 1))⟩
       ext i j
       induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
-        simp [D, Fin.ext_iff] <;> split_ifs <;> lia
-    -- containing `D₍ₙ₊₁₎⁽¹⁾`
-    · have := h.mul_add_sum_add_sum_lt_four f hf (by simp [f]) hp (s₀ := {⟨u + 1, hu'⟩})
-        (s₁ := {⟨0, by lia⟩, ⟨1, by lia⟩}) (fun i ↦ by simp [f, Fin.ext_iff]; lia)
+        simp [D, Fin.ext_iff] <;> lia
+    -- a second branch point at `u` (or four bonds at `2`), or a branch point and a multiple bond
+    · have := h.mul_add_sum_add_sum_lt_four ⟨f, hf⟩ hp (s := {⟨u + 1, hu'⟩})
+        (t := {⟨0, by lia⟩, ⟨1, by lia⟩}) (fun i ↦ by simp [f, Fin.ext_iff]; lia)
         (by simp [Fin.ext_iff]; lia)
       simp [f, D, Fin.ext_iff, hn₂] at this
       grind
