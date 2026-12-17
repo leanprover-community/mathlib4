@@ -115,6 +115,8 @@ lemma commute_iff {R : Type*} [Mul R] [StarMul R] {x y : R}
   · rw [isSelfAdjoint_iff, star_mul, hx.star_eq, hy.star_eq, h.eq]
   · simpa only [star_mul, hx.star_eq, hy.star_eq] using! h.symm
 
+alias ⟨of_commute, _⟩ := commute_iff
+
 lemma commute_of_mul_eq_isSelfAdjoint {R : Type*} [Mul R] [StarMul R] (x y z : R)
     (hx : IsSelfAdjoint x) (hy : IsSelfAdjoint y) (hz : IsSelfAdjoint z) (hxyz : x * y = z) :
     Commute x y := by
