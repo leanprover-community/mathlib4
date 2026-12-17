@@ -6,17 +6,17 @@ open Lake DSL
 ## Mathlib dependencies on upstream projects
 -/
 
-require "leanprover-community" / "batteries" @ git "bump/v4.38.0"
-require "leanprover-community" / "Qq" @ git "nightly/v4.38.0"
+require "leanprover-community" / "batteries" @ git "main"
+require "leanprover-community" / "Qq" @ git "master"
 
-require "leanprover-community" / "aesop" @ git "nightly/v4.38.0"
-require "leanprover-community" / "proofwidgets" @ git "nightly/v4.38.0"
+require "leanprover-community" / "aesop" @ git "master"
+require "leanprover-community" / "proofwidgets" @ git "main"
   with NameMap.empty.insert `errorOnBuild
     "ProofWidgets failed to reuse pre-built JS code. \
     Please report this issue on the Lean Zulip."
-require "leanprover-community" / "importGraph" @ git "nightly/v4.38.0"
-require "leanprover-community" / "LeanSearchClient" @ git "nightly/v4.38.0"
-require "leanprover-community" / "plausible" @ git "nightly/v4.38.0"
+require "leanprover-community" / "importGraph" @ git "main"
+require "leanprover-community" / "LeanSearchClient" @ git "main"
+require "leanprover-community" / "plausible" @ git "main"
 
 
 /-!
