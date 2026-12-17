@@ -39,14 +39,10 @@ variable {𝕜 E F : Type*}
 
 namespace LinearMap
 
-section RCLike
-
 open scoped ComplexOrder
 
 variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommMonoid F] [Module 𝕜 F]
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-
-section LocallyConvex
 
 variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
@@ -104,9 +100,5 @@ theorem flip_polar_polar_eq_closedAbsConvexHull_insert_zero [B.IsCompatibleDual]
 lemma closureOperator_polar_gc [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.polar_gc.closureOperator s = closedAbsConvexHull 𝕜 s :=
   B.flip_polar_polar hs
-
-end LocallyConvex
-
-end RCLike
 
 end LinearMap
