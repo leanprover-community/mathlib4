@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 public import Mathlib.Data.Nat.Digits.Defs
+public import Mathlib.Tactic.Polynomial.Core
 
 import Mathlib.Algebra.Polynomial.EraseLead
 
@@ -189,10 +190,11 @@ noncomputable def ofCoeffList : List R → R[X]
   | [] => 0
   | c :: p => C c + X * ofCoeffList p
 
-@[simp]
+@[simp, polynomial_pre]
 theorem ofCoeffList_nil : ofCoeffList ([] : List R) = 0 := by
   simp [ofCoeffList]
 
+@[polynomial_pre]
 theorem ofCoeffList_cons (c : R) (p : List R) :
     ofCoeffList (c :: p) = C c + X * ofCoeffList p := by
   simp [ofCoeffList]

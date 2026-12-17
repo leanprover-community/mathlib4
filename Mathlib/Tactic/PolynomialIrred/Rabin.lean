@@ -16,6 +16,9 @@ import Mathlib.Data.List.GetD
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.RingTheory.Polynomial.Content
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Rabin certificates for the irreducibility of integer polynomials
 
@@ -48,10 +51,10 @@ theorem isCoprime_X_pow_sub_X_of_mul_eq {p e : ℕ} {fp g u : List ℕ}
     (hg : polyMod p fp [0, 1] ^ e = polyMod p fp g)
     (hmul : polyMod p fp u * polyMod p fp g = polyMod p fp (1 :: u)) :
     IsCoprime (ofCoeffListZMod p fp) (X ^ e - X) := by
-  let v : (ZMod p)[X] := (ofCoeffList u).map (Nat.castRingHom (ZMod p))
+  let v := ofCoeffListZMod p u
   obtain ⟨c, hc⟩ : ofCoeffListZMod p fp ∣ v * (X ^ e - X) - 1 := by
     rw [← Ideal.Quotient.eq_zero_iff_dvd]
-    simp_all [v, polyMod, ofCoeffList_cons, mul_sub, mul_comm]
+    simp_all [v, polyMod, ofCoeffListZMod, ofCoeffList_cons, mul_sub, mul_comm]
   refine ⟨-c, v, ?_⟩
   rw [neg_mul, mul_comm c, ← hc, neg_sub, sub_add_cancel]
 
@@ -165,7 +168,8 @@ def proveRabin (p : ℕ) (f : List ℤ) (hprim : Q(coeffGcd $f = 1)) :
     catch e => throwError "{e.toMessageData} (Rabin's test is done modulo a prime)"
   let fp : List ℕ := f.map (·.natMod p)
   if coeffLead fp == 0 then
-    return .error m!"{p} cannot be a divisor of the leading coefficient of the polynomial"
+    return .error m!"Rabin's test needs a prime that does not divide the leading coefficient, but \
+      {p} divides it"
   let notIrreducible := m!"the polynomial is not irreducible modulo {p}"
   have fpQ : Q(List ℕ) := toExpr fp
   have n : ℕ := f.length - 1

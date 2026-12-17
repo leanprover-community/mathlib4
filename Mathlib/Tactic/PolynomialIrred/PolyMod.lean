@@ -14,6 +14,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Arithmetic modulo a prime and a polynomial
 
@@ -31,22 +34,22 @@ public section
 
 namespace Mathlib.Tactic.PolynomialIrred
 
-/-- `Nat.ofDigits b l` written with the eliminator directly for fewer kernel steps (around 1/4
-of the kernel steps only). -/
-@[expose] noncomputable def ofDigits_k (b : ℕ) (l : List ℕ) : ℕ :=
+/-- `Nat.ofDigits b l` written with the eliminator directly for fewer kernel steps (takes about a
+quarter of the kernel steps of `Nat.ofDigits`). -/
+@[expose] noncomputable def ofDigitsRec (b : ℕ) (l : List ℕ) : ℕ :=
   List.rec 0 (fun a _ v ↦ Nat.add a (Nat.mul b v)) l
 
-theorem ofDigits_k_eq (b : ℕ) (l : List ℕ) : ofDigits_k b l = Nat.ofDigits b l := by
-  induction l <;> simp_all [ofDigits_k, Nat.ofDigits_cons]
+theorem ofDigitsRec_eq_ofDigits (b : ℕ) (l : List ℕ) : ofDigitsRec b l = Nat.ofDigits b l := by
+  induction l <;> simp_all [ofDigitsRec, Nat.ofDigits_cons]
 
 /-- `mulModCheck b p f g h q r c` checks that `g * h + q * f = r + p * c` as polynomials over `ℕ`,
 by testing that the two sides agree at a large number `b`, and that their values at `1` are below
 `b` (so `b` bounds all coefficients). -/
 @[expose] noncomputable def mulModCheck (b p : ℕ) (f g h q r c : List ℕ) : Bool :=
-  ofDigits_k b g * ofDigits_k b h + ofDigits_k b q * ofDigits_k b f ==
-      ofDigits_k b r + p * ofDigits_k b c &&
-    decide (ofDigits_k 1 g * ofDigits_k 1 h + ofDigits_k 1 q * ofDigits_k 1 f < b) &&
-    decide (ofDigits_k 1 r + p * ofDigits_k 1 c < b)
+  ofDigitsRec b g * ofDigitsRec b h + ofDigitsRec b q * ofDigitsRec b f ==
+      ofDigitsRec b r + p * ofDigitsRec b c &&
+    decide (ofDigitsRec 1 g * ofDigitsRec 1 h + ofDigitsRec 1 q * ofDigitsRec 1 f < b) &&
+    decide (ofDigitsRec 1 r + p * ofDigitsRec 1 c < b)
 
 /-- The polynomial in `𝔽ₚ[X]` with coefficients `f`. -/
 noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℕ) : (ZMod p)[X] :=
@@ -55,17 +58,17 @@ noncomputable abbrev ofCoeffListZMod (p : ℕ) (f : List ℕ) : (ZMod p)[X] :=
 /-- The class of `g` in `𝔽ₚ[X]/(f)`, where `f` and `g` are lists of coefficients. -/
 @[expose] noncomputable def polyMod (p : ℕ) (f g : List ℕ) :
     (ZMod p)[X] ⧸ Ideal.span {ofCoeffListZMod p f} :=
-  Ideal.Quotient.mk _ ((ofCoeffList g).map (Nat.castRingHom (ZMod p)))
+  Ideal.Quotient.mk _ (ofCoeffListZMod p g)
 
 theorem polyMod_X {p : ℕ} {f : List ℕ} : polyMod p f [0, 1] = Ideal.Quotient.mk _ X := by
-  simp [polyMod, ofCoeffList_cons]
+  simp [polyMod, ofCoeffListZMod, ofCoeffList_cons]
 
 theorem polyMod_mul_polyMod_of_mulModCheck {b p : ℕ} {f g h q r c : List ℕ}
     (hc : mulModCheck b p f g h q r c = true) :
     polyMod p f g * polyMod p f h = polyMod p f r := by
   have key : ofCoeffList g * ofCoeffList h + ofCoeffList q * ofCoeffList f =
       ofCoeffList r + C p * ofCoeffList c := by
-    simp only [mulModCheck, ofDigits_k_eq, Bool.and_eq_true] at hc
+    simp only [mulModCheck, ofDigitsRec_eq_ofDigits, Bool.and_eq_true] at hc
     refine eq_of_eval_eq_of_eval_one_lt (b := b) ?_ ?_ ?_
     · simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.1
     · simpa [eval_ofCoeffList_eq_ofDigits] using hc.1.2

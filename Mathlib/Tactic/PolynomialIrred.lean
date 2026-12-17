@@ -15,6 +15,9 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Polynomial.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `polynomial_irred`
 
@@ -67,7 +70,7 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     return q(irreducible_of_length_le_one $hp $hlen)
   let hprim : Q(coeffGcd $l = 1) ←
     if coeffGcd l == 1 then pure (q(Eq.refl 1) : Expr)
-    else throwError "the polynomial is not primitive"
+    else throwError "the polynomial is not primitive, so it is reducible in `ℤ[X]`"
   if l.length == 2 then
     -- A primitive polynomial of degree `1` is irreducible, so it needs no certificate.
     have hlen : Q(List.length $l = 2) := (q(Eq.refl 2) : Expr)
@@ -82,7 +85,8 @@ def proveIrreducible (l : List ℤ) (cert : Option Cert) :
     for p in Primality.smallPrimes rabinSearchBound do
       if let .ok pf ← proveRabin p l hprim then return pf
     throwError "the polynomial is not irreducible modulo any prime below {rabinSearchBound} \
-      that does not divide its leading coefficient"
+      that does not divide its leading coefficient. If you know a large prime `p` which works you \
+      can supply it manually using `(cert := .rabin p)`."
 
 /-- Configuration for `polynomial_irred`. -/
 structure Config where
@@ -92,7 +96,17 @@ structure Config where
 /-- Function elaborating `Config`. -/
 declare_config_elab elabPolynomialIrredConfig Config
 
-/-- `polynomial_irred` proves a goal `Irreducible f` for polynomials `f : ℤ[X]`. -/
+/--
+`polynomial_irred` proves a goal `Irreducible f` for an explicit polynomial `f : ℤ[X]`.
+
+```
+example : Irreducible (X ^ 4 + X + 1 : ℤ[X]) := by polynomial_irred
+example : Irreducible (X ^ 20 - X - 1 : ℤ[X]) := by polynomial_irred (cert := .rabin 229)
+```
+
+The polynomial must be built from `X`, `C`, numerals, `+`, `-`, `*` and `^`, where `norm_num` can
+evaluate each exponent and each argument of `C` to a number.
+-/
 syntax (name := polynomialIrred) "polynomial_irred" optConfig : tactic
 
 elab_rules : tactic

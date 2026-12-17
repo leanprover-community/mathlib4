@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Polynomial.CoeffList
 public import Mathlib.Tactic.NormNum.Core
 public import Mathlib.Tactic.Polynomial.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Reading the coefficients of an explicit polynomial
 
@@ -51,9 +54,5 @@ where
       | Polynomial.C _ _ => return [← ratOf c]
       | _ => return [← ratOf e]
     | _ => return [← ratOf e]
-
--- With these lemmas the `polynomial` tactic proves `f = ofCoeffList l` for the coefficients `l`
--- that `coeffsOf` reads from `f`.
-attribute [polynomial_pre] Polynomial.ofCoeffList_cons Polynomial.ofCoeffList_nil
 
 end Mathlib.Tactic.Polynomial
