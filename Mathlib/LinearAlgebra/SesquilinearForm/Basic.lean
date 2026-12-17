@@ -311,21 +311,18 @@ section AdjointPair
 
 section AddCommMonoid
 
-variable {R₁ R₂ R₃ S₁ S₂ S₃ T₁ T₂ T₃ T₄ T₅ T₆ : Type*}
+variable {R₁ R₂ R₃ S₁ S₂ S₃ T₁ T₂ : Type*}
 variable [Semiring R₁] [Semiring R₂] [Semiring R₃]
 variable [Semiring S₁] [Semiring S₂] [Semiring S₃]
-variable [Semiring T₁] [Semiring T₂] [Semiring T₃]
-variable [Semiring T₄] [Semiring T₅] [Semiring T₆]
+variable [Semiring T₁] [Semiring T₂]
 variable {M N M' N' M'' N'' P : Type*}
 variable [AddCommMonoid M] [Module R₁ M] [AddCommMonoid N] [Module S₁ N]
 variable [AddCommMonoid M'] [Module R₂ M'] [AddCommMonoid N'] [Module S₂ N']
 variable [AddCommMonoid M''] [Module R₃ M''] [AddCommMonoid N''] [Module S₃ N'']
-variable [AddCommMonoid P]
-variable [Module T₁ P] [Module T₂ P] [Module T₃ P] [Module T₄ P] [Module T₅ P] [Module T₆ P]
-variable [SMulCommClass T₂ T₁ P] [SMulCommClass T₄ T₃ P] [SMulCommClass T₆ T₅ P]
+variable [AddCommMonoid P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
 variable {σ₁ : R₁ →+* T₁} {σ₂ : S₁ →+* T₂}
-variable {ρ₁ : R₂ →+* T₃} {ρ₂ : S₂ →+* T₄}
-variable {π₁ : R₃ →+* T₅} {π₂ : S₃ →+* T₆}
+variable {ρ₁ : R₂ →+* T₁} {ρ₂ : S₂ →+* T₂}
+variable {π₁ : R₃ →+* T₁} {π₂ : S₃ →+* T₂}
 
 variable (B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P) (B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P)
   {B'' : M'' →ₛₗ[π₁] N'' →ₛₗ[π₂] P}
@@ -348,15 +345,6 @@ theorem IsAdjointPair.comp {f : M → M'} {g : N' → N} {f' : M' → M''} {g' :
     (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B' B'' f' g') :
     IsAdjointPair B B'' (f' ∘ f) (g ∘ g') := fun _ _ ↦ by
   rw [Function.comp_def, Function.comp_def, h', h]
-
-section
-
-variable {P : Type*}
-variable [AddCommMonoid P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
-variable {σ₁ : R₁ →+* T₁} {σ₂ : S₁ →+* T₂}
-variable {ρ₁ : R₂ →+* T₁} {ρ₂ : S₂ →+* T₂}
-
-variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
 
 theorem isAdjointPair_iff_comp_eq_compl₂
     {α : R₁ →+* R₂} {β : S₂ →+* S₁}
@@ -381,16 +369,12 @@ theorem IsAdjointPair.mul {f f' : Module.End R₁ M} {g g' : Module.End S₁ N}
     (h : IsAdjointPair B B f g) (h' : IsAdjointPair B B f' g') :
     IsAdjointPair B B (f * f') (g' * g) := h'.comp h
 
-end
-
 section AddCommGroup
 
 variable {M' N P : Type*}
 variable [AddCommGroup N] [Module S₁ N]
 variable [AddCommGroup M'] [Module R₂ M']
-variable [AddCommGroup P]
-variable [Module T₁ P] [Module T₂ P] [Module T₃ P] [Module T₄ P]
-variable [SMulCommClass T₂ T₁ P] [SMulCommClass T₄ T₃ P]
+variable [AddCommGroup P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
 
 variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
 variable {f f' : M → M'} {g g' : N' → N}
