@@ -252,7 +252,7 @@ theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] 
     Module.finrank_eq_card_basis (Pi.basisFun R m)]
 
 theorem cRank_of_det_mem_nonZeroDivisors [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
-    {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    {A : Matrix m m R} (hA : A.Nonsingular) :
     A.cRank = Fintype.card m := by
   have hlt : A.cRank < ℵ₀ := (cRank_le_card_height A).trans_lt natCast_lt_aleph0
   rw [← cast_toNat_of_lt_aleph0 hlt, cRank_toNat_eq_rank, rank_of_det_mem_nonZeroDivisors hA]
