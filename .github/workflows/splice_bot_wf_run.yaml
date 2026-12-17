@@ -63,10 +63,8 @@ jobs:
           branch_token: ${{ steps.branch-token.outputs.token }}
           label_commands: ${{ vars.SPLICEBOT_LABEL_COMMANDS }}
           # When a split adds or deletes a module, update the aggregator files (Mathlib.lean,
-          # Mathlib/Tactic.lean, ...) as `lake exe mk_all` would. This runs in a privileged job,
-          # in a checkout holding a file from the PR, which could be lean-toolchain,
-          # lakefile.lean or a file that mk_all builds. So it must not run anything from the
-          # checkout, and it edits the files as text instead. See "post_splice_run runs with
+          # Mathlib/Tactic.lean, ...) as `lake exe mk_all` would. This must not run anything from
+          # the checkout since this job is privileged. See "post_splice_run runs with
           # the job's privileges" in SpliceBot's README.
           post_splice_run: |
             export LC_ALL=C
