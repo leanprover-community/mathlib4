@@ -124,7 +124,7 @@ theorem IsClique.egirth_le_encard {s : Set α} (hs : G.IsClique s) (hcard : 3 �
   · by_contra! hlt
     have : 3 ≤ s.ncard := ENat.natCast_le_natCast.mp <| hcard.trans_eq hfin.cast_ncard_eq.symm
     have := (free_cycleGraph_of_lt_egirth this <| hfin.cast_ncard_eq.trans_lt hlt).cliqueFree
-    exact this hfin.toFinset ⟨by simpa using hs, s.ncard_eq_toFinset_card (hs := hfin).symm⟩
+    exact this hfin.toFinset ⟨by simp [hs], s.ncard_eq_toFinset_card (hs := hfin).symm⟩
   · simp [hinf]
 
 theorem egirth_ne_three_iff_cliqueFree : G.egirth ≠ 3 ↔ G.CliqueFree 3 := by
@@ -226,7 +226,7 @@ lemma Iso.girth_eq (f : G ≃g G') : G.girth = G'.girth := by
   simp [girth, f.egirth_eq]
 
 theorem le_girth_iff_free_cycleGraph {k : ℕ} :
-    k ≤ G.girth ↔ (k = 0 ∨ ¬G.IsAcyclic) ∧ ∀ n : ℕ, 3 ≤ n → n < k → (cycleGraph n).Free G := by
+    k ≤ G.girth ↔ (k = 0 ∨ ¬G.IsAcyclic) ∧ ∀ n, 3 ≤ n → n < k → (cycleGraph n).Free G := by
   simp_rw [le_girth_iff_natCast_le_egirth, and_comm, le_egirth_iff_free_cycleGraph, Nat.cast_lt]
 
 theorem free_cycleGraph_of_lt_girth {n : ℕ} (hle : 3 ≤ n) (hlt : n < G.girth) :
@@ -235,8 +235,8 @@ theorem free_cycleGraph_of_lt_girth {n : ℕ} (hle : 3 ≤ n) (hlt : n < G.girth
 
 theorem IsClique.girth_le_encard {s : Set α} (hs : G.IsClique s) (hcard : 3 ≤ s.ncard) :
     G.girth ≤ s.ncard := by
-  have := s.finite_of_ncard_pos <| by lia
-  grw [← Nat.cast_le (α := ℕ∞), G.natCast_girth_le_egirth, this.cast_ncard_eq, hs.egirth_le_encard]
+  have : s.Finite := s.finite_of_ncard_pos <| by lia
+  grw [← Nat.cast_le (α := ℕ∞), natCast_girth_le_egirth, this.cast_ncard_eq, hs.egirth_le_encard ?_]
   grw [← Nat.cast_ofNat, hcard, this.cast_ncard_eq]
 
 theorem girth_ne_three_iff_cliqueFree : G.girth ≠ 3 ↔ G.CliqueFree 3 := by
