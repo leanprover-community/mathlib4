@@ -493,13 +493,13 @@ instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
   infer_instance
 
 @[to_additive]
-instance [IsMulFG G] [H.Normal] : IsMulFG (G ⧸ H) :=
-  .of_surjective (QuotientGroup.mk' H) (QuotientGroup.mk'_surjective H)
-
-@[to_additive]
 theorem isMulFG_of_map_injective (hf : Function.Injective f) [IsMulFG (H.map f)] : IsMulFG H :=
   (isMulFG_congr (MulEquiv.ofBijective (f.subgroupMap H)
     ⟨f.subgroupMap_injective H hf, f.subgroupMap_surjective H⟩)).mpr ‹_›
+
+@[to_additive]
+instance [IsMulFG G] [H.Normal] : IsMulFG (G ⧸ H) :=
+  .of_surjective (QuotientGroup.mk' H) (QuotientGroup.mk'_surjective H)
 
 end Subgroup
 
