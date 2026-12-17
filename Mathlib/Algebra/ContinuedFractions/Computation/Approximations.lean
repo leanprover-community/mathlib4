@@ -46,7 +46,7 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-* ‍\[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
+* \[_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman,
   Joseph_\]\[hardy2008introduction\]
 -/
 

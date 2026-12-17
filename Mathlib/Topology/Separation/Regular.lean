@@ -60,7 +60,7 @@ If the space is also Lindelöf:
 
 * [https://en.wikipedia.org/wiki/Separation\_axiom](https://en.wikipedia.org/wiki/Separation_axiom)
 * [https://en.wikipedia.org/wiki/Normal\_space](https://en.wikipedia.org/wiki/Normal_space)
-* ‍\[Willard's _General Topology_\]\[zbMATH02107988\]
+* \[Willard's _General Topology_\]\[zbMATH02107988\]
 -/
 
 public section

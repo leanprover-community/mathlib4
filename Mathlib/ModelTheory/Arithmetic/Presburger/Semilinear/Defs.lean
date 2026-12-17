@@ -49,8 +49,8 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* ‍\[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_\]\[ginsburg1964\]
-* ‍\[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
+* \[Seymour Ginsburg and Edwin H. Spanier, _Bounded ALGOL-Like Languages_\]\[ginsburg1964\]
+* \[Samuel Eilenberg and M. P. Schützenberger, _Rational Sets in Commutative
   Monoids_\]\[eilenberg1969\]
 -/
 

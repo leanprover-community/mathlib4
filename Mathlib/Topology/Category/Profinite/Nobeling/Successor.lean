@@ -77,7 +77,7 @@ The main results in the section `GoodProducts` are as follows:
 
 ## References
 
-* ‍\[scholze2019condensed\], Theorem 5.4.
+* \[scholze2019condensed\], Theorem 5.4.
 -/
 
 @[expose] public section

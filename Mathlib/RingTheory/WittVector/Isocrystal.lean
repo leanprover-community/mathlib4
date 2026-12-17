@@ -26,7 +26,7 @@ Any one-dimensional isocrystal is isomorphic to `φ(p^m • x) : K(p,k) → K(p,
 
 This file proves this one-dimensional case of the classification theorem.
 The construction is described in Dupuis, Lewis, and Macbeth,
-‍\[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\].
+\[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\].
 
 ## Main declarations
 
@@ -49,8 +49,8 @@ This file introduces notation in the scope `Isocrystal`.
 
 ## References
 
-* ‍\[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\]
-* ‍\[Theory of commutative formal groups over fields of finite characteristic\]\[manin1963\]
+* \[Formalized functional analysis via semilinear maps\]\[dupuis-lewis-macbeth2022\]
+* \[Theory of commutative formal groups over fields of finite characteristic\]\[manin1963\]
 * [
   https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf](https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf)
 -/

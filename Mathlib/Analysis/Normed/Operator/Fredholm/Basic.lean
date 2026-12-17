@@ -90,7 +90,7 @@ Here are some notable changes:
 
 ## References
 
-* ‍\[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2\]\[bourbaki2023\]
+* \[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 3, n° 2\]\[bourbaki2023\]
 -/
 
 @[expose] public noncomputable section

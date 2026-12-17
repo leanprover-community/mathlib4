@@ -32,9 +32,9 @@ have to be multiplicative.)
 
 ## References
 
-* ‍\[Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
+* \[Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
   SGA 4 I 8.1.6\]\[sga-4-tome-1\]
-* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+* \[Adámek, J. and Rosický, J., _Locally presentable and accessible
   categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 

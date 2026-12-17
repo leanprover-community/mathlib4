@@ -49,7 +49,7 @@ Some notable properties of `H-spaces` are
 
 ## References
 
-* ‍\[J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_,
+* \[J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_,
   Ann. of Math (2) 1951, 54, 425–505\]\[serre1951\]
 -/
 

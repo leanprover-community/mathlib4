@@ -79,7 +79,7 @@ We have obtained the desired density function.
 ## References
 
 The construction of the density process in this file follows the proof of Theorem 9.27 in
-‍\[O. Kallenberg, Foundations of modern probability\]\[kallenberg2021\], adapted to use a countably
+\[O. Kallenberg, Foundations of modern probability\]\[kallenberg2021\], adapted to use a countably
 generated hypothesis instead of specializing to `ℝ`.
 -/
 

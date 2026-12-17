@@ -66,12 +66,12 @@ Here are some additions to this file that could be made in the future:
 
 ## References
 
-* ‍\[Aigner, _Combinatorial Theory, Chapter IV_\]\[aigner1997\]
-* ‍\[Jacobson, _Basic Algebra I, 8.6_\]\[jacobson1974\]
-* ‍\[Doubilet, Rota, Stanley, _On the foundations of Combinatorial Theory
+* \[Aigner, _Combinatorial Theory, Chapter IV_\]\[aigner1997\]
+* \[Jacobson, _Basic Algebra I, 8.6_\]\[jacobson1974\]
+* \[Doubilet, Rota, Stanley, _On the foundations of Combinatorial Theory
   VI_\]\[doubilet\_rota\_stanley\_vi\]
-* ‍\[Spiegel, O'Donnell, _Incidence Algebras_\]\[spiegel\_odonnell1997\]
-* ‍\[Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_\]\[kung\_rota\_yan2009\]
+* \[Spiegel, O'Donnell, _Incidence Algebras_\]\[spiegel\_odonnell1997\]
+* \[Kung, Rota, Yan, _Combinatorics: The Rota Way, Chapter 3_\]\[kung\_rota\_yan2009\]
 -/
 
 @[expose] public section

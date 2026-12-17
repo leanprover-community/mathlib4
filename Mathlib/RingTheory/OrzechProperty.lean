@@ -34,9 +34,9 @@ It's proved in the above papers that
 
 ## References
 
-* ‍\[Orzech, Morris. _Onto endomorphisms are isomorphisms_\]\[orzech1971\]
-* ‍\[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_\]\[djokovic1973\]
-* ‍\[Ribenboim, Paulo.
+* \[Orzech, Morris. _Onto endomorphisms are isomorphisms_\]\[orzech1971\]
+* \[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_\]\[djokovic1973\]
+* \[Ribenboim, Paulo.
   _Épimorphismes de modules qui sont nécessairement des isomorphismes_\]\[ribenboim1971\]
 
 ## Tags

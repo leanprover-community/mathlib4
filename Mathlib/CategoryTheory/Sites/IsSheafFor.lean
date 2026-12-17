@@ -66,9 +66,9 @@ which can be convenient.
 
 ## References
 
-* ‍\[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
+* \[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
-* ‍\[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
+* \[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 * https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
 -/
@@ -477,7 +477,7 @@ This version is also useful to establish that being a sheaf is preserved under i
 presheaves.
 
 See the discussion before Equation (3) of \[MM92\], Chapter III, Section 4. See also C2.1.4 of
-‍\[Elephant\].
+\[Elephant\].
 -/
 @[stacks 00Z8 "Direct reformulation"]
 def YonedaSheafCondition (P : Cᵒᵖ ⥤ Type v₁) (S : Sieve X) : Prop :=
@@ -673,7 +673,7 @@ theorem isSheafFor_iff_generate (R : Presieve X) :
 /--
 Every presheaf is a sheaf for the family `{𝟙 X}`.
 
-‍\[Elephant\] C2.1.5(i)
+\[Elephant\] C2.1.5(i)
 -/
 theorem isSheafFor_singleton_iso (P : Cᵒᵖ ⥤ Type w) :
     IsSheafFor P (Presieve.singleton (𝟙 X)) := by
@@ -687,7 +687,7 @@ theorem isSheafFor_singleton_iso (P : Cᵒᵖ ⥤ Type w) :
 /--
 Every presheaf is a sheaf for the maximal sieve.
 
-‍\[Elephant\] C2.1.5(ii)
+\[Elephant\] C2.1.5(ii)
 -/
 theorem isSheafFor_top (P : Cᵒᵖ ⥤ Type w) : IsSheafFor P (⊤ : Presieve X) := by
   rw [← arrows_top, ← generate_of_singleton_isSplitEpi (𝟙 X)]

@@ -23,7 +23,7 @@ locally `κ'`-presentable for any regular cardinal `κ'` such that `κ ≤ κ'`.
 
 ## References
 
-* ‍\[Adámek, J. and Rosický, J., _Locally presentable and accessible
+* \[Adámek, J. and Rosický, J., _Locally presentable and accessible
   categories_\]\[Adamek\_Rosicky\_1994\]
 -/
 

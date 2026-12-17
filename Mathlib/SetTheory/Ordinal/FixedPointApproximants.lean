@@ -36,9 +36,9 @@ ordinals from mathlib. It still allows an approximation scheme indexed over the 
 
 ## References
 
-* ‍\[F. Echenique, _A short and constructive proof of Tarski’s fixed-point
+* \[F. Echenique, _A short and constructive proof of Tarski’s fixed-point
   theorem_\]\[Echenique2005\]
-* ‍\[P. Cousot & R. Cousot, _Constructive Versions of Tarski's Fixed Point Theorems_\]\[Cousot1979\]
+* \[P. Cousot & R. Cousot, _Constructive Versions of Tarski's Fixed Point Theorems_\]\[Cousot1979\]
 
 ## Tags
 

@@ -42,8 +42,8 @@ fields.
 
 ## References
 
-* ‍\[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_\]\[basu2006\]
-* ‍\[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs\]\[li2014\]
+* \[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_\]\[basu2006\]
+* \[W. Li, _The Sturm–Tarski Theorem_, Archive of Formal Proofs\]\[li2014\]
 -/
 
 open List RatFunc Set SignType Topology

@@ -62,7 +62,7 @@ then an `InnerProductSpace` over `ℂ`.
 
 ## References
 
-* ‍\[E. Wittlich, _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
+* \[E. Wittlich, _Formalizing Hilbert Modules in C⋆-algebras with the Lean Proof
   Assistant_\]\[wittlich2022\]
 -/
 

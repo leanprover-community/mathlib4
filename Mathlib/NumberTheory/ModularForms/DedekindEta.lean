@@ -25,7 +25,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* ‍\[F. Diamond and J. Shurman, _A First Course in Modular Forms_\]\[diamondshurman2005\], section
+* \[F. Diamond and J. Shurman, _A First Course in Modular Forms_\]\[diamondshurman2005\], section
   1.2
 -/
 

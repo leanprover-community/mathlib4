@@ -42,8 +42,8 @@ the vanishing of `f` at any `x : σ → R` such that `x s ∈ S s` for all `s`.
 
 ## References
 
-* ‍\[Alon, _Combinatorial Nullstellensatz_\]\[Alon\_1999\]
-* ‍\[Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
+* \[Alon, _Combinatorial Nullstellensatz_\]\[Alon\_1999\]
+* \[Rote, _The Generalized Combinatorial Lasoń-Alon-Zippel-Schwartz
   Nullstellensatz Lemma_\]\[Rote\_2023\]
 -/
 
@@ -197,7 +197,7 @@ then it can be written as a linear combination
 for some `h : σ →₀ MvPolynomial σ R` such that
 `((∏ r ∈ S s, (X i - C r)) * h i).totalDegree ≤ f.totalDegree` for all `s`.
 
-‍\[Alon\_1999\], theorem 1.
+\[Alon\_1999\], theorem 1.
 -/
 theorem combinatorial_nullstellensatz_exists_linearCombination
     [IsDomain R] (S : σ → Finset R) (Sne : ∀ i, (S i).Nonempty)
@@ -234,7 +234,7 @@ Given a multi-index `t : σ →₀ ℕ` such that `t s < #(S s)` for all `s`,
 `f.totalDegree = t.degree` and `f.coeff t ≠ 0`,
 there exists a point `x : σ → R` such that `x s ∈ S s` for all `s` and `f.eval s ≠ 0`.
 
-‍\[Alon\_1999\], theorem 2
+\[Alon\_1999\], theorem 2
 -/
 theorem combinatorial_nullstellensatz_exists_eval_ne_zero [IsDomain R]
     (f : MvPolynomial σ R)

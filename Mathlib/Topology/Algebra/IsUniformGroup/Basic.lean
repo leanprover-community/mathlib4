@@ -689,7 +689,7 @@ instance QuotientGroup.completeSpace_right' (G : Type u) [Group G] [TopologicalS
 The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_right'`, in this version `G` is
 already equipped with a uniform structure.
-‍\[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
+\[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.rightUniformSpace`.
@@ -700,7 +700,7 @@ quotient obtained via other means.
               The quotient `G ⧸ N` of a complete first countable uniform additive group `G` by a
 normal additive subgroup is itself complete. Consequently, quotients of Banach spaces
 by subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_right'`, in
-this version `G` is already equipped with a uniform structure. ‍\[N. Bourbaki,
+this version `G` is already equipped with a uniform structure. \[N. Bourbaki,
 _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
 
               Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not
@@ -748,7 +748,7 @@ instance QuotientGroup.completeSpace_left' (G : Type u) [Group G] [TopologicalSp
 The quotient `G ⧸ N` of a complete first countable uniform group `G` by a normal subgroup
 is itself complete. In contrast to `QuotientGroup.completeSpace_left'`, in this version `G` is
 already equipped with a uniform structure.
-‍\[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
+\[N. Bourbaki, _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
 
 Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not inherit a
 uniform structure, so it is still provided manually via `IsTopologicalGroup.leftUniformSpace`.
@@ -759,7 +759,7 @@ quotient obtained via other means.
               The quotient `G ⧸ N` of a complete first countable uniform additive group `G` by a
 normal additive subgroup is itself complete. Consequently, quotients of Banach spaces
 by subspaces are complete. In contrast to `QuotientAddGroup.completeSpace_left'`, in
-this version `G` is already equipped with a uniform structure. ‍\[N. Bourbaki,
+this version `G` is already equipped with a uniform structure. \[N. Bourbaki,
 _General Topology_, IX.3.1 Proposition 4\]\[bourbaki1966b\]
 
               Even though `G` is equipped with a uniform structure, the quotient `G ⧸ N` does not

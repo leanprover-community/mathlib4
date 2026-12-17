@@ -42,7 +42,7 @@ other design choices in this formalization, see \[carneiro2019\].
 
 ## References
 
-* ‍\[Mario Carneiro, _Formalizing computability theory via partial recursive
+* \[Mario Carneiro, _Formalizing computability theory via partial recursive
   functions_\]\[carneiro2019\]
 -/
 

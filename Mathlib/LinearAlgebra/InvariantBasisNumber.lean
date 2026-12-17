@@ -82,10 +82,10 @@ variants) should be formalized.
 
 * https://en.wikipedia.org/wiki/Invariant\_basis\_number
 * https://mathoverflow.net/a/2574/
-* ‍\[Lam, T. Y. _Lectures on Modules and Rings_\]\[lam\_1999\]
-* ‍\[Orzech, Morris. _Onto endomorphisms are isomorphisms_\]\[orzech1971\]
-* ‍\[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_\]\[djokovic1973\]
-* ‍\[Ribenboim, Paulo.
+* \[Lam, T. Y. _Lectures on Modules and Rings_\]\[lam\_1999\]
+* \[Orzech, Morris. _Onto endomorphisms are isomorphisms_\]\[orzech1971\]
+* \[Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_\]\[djokovic1973\]
+* \[Ribenboim, Paulo.
   _Épimorphismes de modules qui sont nécessairement des isomorphismes_\]\[ribenboim1971\]
 
 ## Tags

@@ -44,8 +44,8 @@ is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* ‍\[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_\]\[atiyah-macdonald\]
-* ‍\[P. Samuel, _Algebraic Theory of Numbers_\]\[samuel1967\]
+* \[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_\]\[atiyah-macdonald\]
+* \[P. Samuel, _Algebraic Theory of Numbers_\]\[samuel1967\]
 
 ## Tags
 

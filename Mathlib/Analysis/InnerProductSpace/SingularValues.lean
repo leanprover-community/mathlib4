@@ -68,7 +68,7 @@ We take the last approach for the following reasons:
 
 ## References
 
-* ‍\[Sheldon Axler, _Linear Algebra Done Right_\]\[axler2024\]
+* \[Sheldon Axler, _Linear Algebra Done Right_\]\[axler2024\]
 
 ## Tags
 

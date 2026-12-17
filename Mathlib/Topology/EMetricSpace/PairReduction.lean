@@ -19,7 +19,7 @@ set_option doc.verso.suggestions false
 # Pair Reduction
 
 The goal of this file is to prove the theorem `pair_reduction`. This is essentially Lemma 6.1 in
-‍\[kratschmer\_urusov2023\] which is an extension of Lemma B.2.7. in \[talagrand2014\].
+\[kratschmer\_urusov2023\] which is an extension of Lemma B.2.7. in \[talagrand2014\].
 Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that
 `|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²`
 such that for any function `f : T → E`:
@@ -112,9 +112,9 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
 
-* ‍\[V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
+* \[V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
   Applications to Limit Theorems for Banach-Valued Processes_\]\[kratschmer\_urusov2023\]
-* ‍\[M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_\]\[talagrand2014\]
+* \[M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_\]\[talagrand2014\]
 -/
 
 @[expose] public section
