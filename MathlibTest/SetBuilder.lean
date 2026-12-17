@@ -10,7 +10,9 @@ section PatternMatching
 
 /-!
 With pattern matching, the type is always shown. Without it, `{(m, n) | m < n}` would be read
-back as the extended binder notation `{x | ∃ m < n, (m, n) = x}`, which is a different set.
+back as the extended binder notation `{x | ∃ m < n, (m, n) = x}`. There only `m` is bound, so `n`
+is an unknown identifier, or a variable `n` from outside, and the result is a different set
+(see the examples at the end of this section).
 -/
 
 /-- info: {(m, n) : Nat × Nat | m < n} : Set (Nat × Nat) -/
@@ -34,8 +36,16 @@ back as the extended binder notation `{x | ∃ m < n, (m, n) = x}`, which is a d
 set_option pp.funBinderTypes true in
 #check {(m, n) : Nat × Nat | m < n}
 
--- The untyped form means something else, so the type is needed to read the output back.
+-- The untyped form is read back with extended binder notation, where only `m` is bound.
 example (n : Nat) : {(m, n) | m < n} = {x | ∃ m < n, (m, n) = x} := rfl
+
+-- So for a variable `n` from outside, it is a different set: `(0, n + 1)` is in the typed set
+-- but not in the untyped one.
+example (n : Nat) : (0, n + 1) ∈ {(m, n) : Nat × Nat | m < n} := Nat.succ_pos n
+
+example (n : Nat) : (0, n + 1) ∉ ({(m, n) | m < n} : Set (Nat × Nat)) := by
+  rintro ⟨m, -, h⟩
+  simp at h
 
 end PatternMatching
 
