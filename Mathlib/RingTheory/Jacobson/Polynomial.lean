@@ -50,7 +50,7 @@ theorem jacobson_polynomial_eq_bot_of_jacobson_eq_bot (h : Ring.jacobson R = ⊥
   ext n
   suffices f.coeff n ∈ Ring.jacobson R by simpa [h] using this
   rw [Ring.jacobson_eq_sInf_isMaximal]
-  exact mem_sInf.2 fun j hj => (mem_map_C_iff.1 ((mem_sInf.1 hf) ⟨j, ⟨hj, rfl⟩⟩)) n
+  exact mem_sInf.2 fun j hj => (Polynomial.mem_map_C_iff.1 ((mem_sInf.1 hf) ⟨j, ⟨hj, rfl⟩⟩)) n
 
 end Polynomial
 

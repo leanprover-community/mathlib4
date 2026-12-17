@@ -84,27 +84,32 @@ open Polynomial
 
 variable {R : Type*} [CommRing R]
 
-theorem quotient_map_C_eq_zero {I : Ideal R} :
-    ∀ a ∈ I, ((Quotient.mk (map (C : R →+* R[X]) I : Ideal R[X])).comp C) a = 0 := by
+theorem _root_.Polynomial.quotient_map_C_eq_zero {I : Ideal R} :
+    ∀ a ∈ I, ((Ideal.Quotient.mk (I.map (C : R →+* R[X]) : Ideal R[X])).comp C) a = 0 := by
   intro a ha
-  rw [RingHom.comp_apply, Quotient.eq_zero_iff_mem]
-  exact mem_map_of_mem _ ha
+  rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]
+  exact Ideal.mem_map_of_mem _ ha
 
-theorem eval₂_C_mk_eq_zero {I : Ideal R} :
-    ∀ f ∈ (map (C : R →+* R[X]) I : Ideal R[X]), eval₂RingHom (C.comp (Quotient.mk I)) X f = 0 := by
+@[deprecated (since := "2026-12-17")]
+alias quotient_map_C_eq_zero := Polynomial.quotient_map_C_eq_zero
+
+theorem _root_.Polynomial.eval₂_C_mk_eq_zero {I : Ideal R} :
+    ∀ f ∈ I.map (C : R →+* R[X]), eval₂RingHom (C.comp (Ideal.Quotient.mk I)) X f = 0 := by
   intro a ha
   rw [← sum_monomial_eq a]
   dsimp
   rw [eval₂_sum]
   refine Finset.sum_eq_zero fun n _ => ?_
   dsimp
-  rw [eval₂_monomial (C.comp (Quotient.mk I)) X]
+  rw [eval₂_monomial (C.comp (Ideal.Quotient.mk I)) X]
   refine mul_eq_zero_of_left ?_ (X ^ n)
   ext m
   rw [RingHom.comp_apply, coeff_C]
   by_cases h : m = 0
-  · simpa [h] using Quotient.eq_zero_iff_mem.2 ((mem_map_C_iff.1 ha) n)
+  · simpa [h] using Ideal.Quotient.eq_zero_iff_mem.2 ((Polynomial.mem_map_C_iff.1 ha) n)
   · simp [h]
+
+@[deprecated (since := "2026-12-17")] alias eval₂_C_mk_eq_zero := Polynomial.eval₂_C_mk_eq_zero
 
 /-- If `I` is an ideal of `R`, then the ring polynomials over the quotient ring `I.quotient` is
 isomorphic to the quotient of `R[X]` by the ideal `map C I`,
@@ -113,11 +118,12 @@ def polynomialQuotientEquivQuotientPolynomial (I : Ideal R) :
     (R ⧸ I)[X] ≃+* R[X] ⧸ (map C I : Ideal R[X]) where
   toFun :=
     eval₂RingHom
-      (Quotient.lift I ((Quotient.mk (map C I : Ideal R[X])).comp C) quotient_map_C_eq_zero)
+      (Quotient.lift I ((Quotient.mk (map C I : Ideal R[X])).comp C)
+        Polynomial.quotient_map_C_eq_zero)
       (Quotient.mk (map C I : Ideal R[X]) X)
   invFun :=
     Quotient.lift (map C I : Ideal R[X]) (eval₂RingHom (C.comp (Quotient.mk I)) X)
-      eval₂_C_mk_eq_zero
+      Polynomial.eval₂_C_mk_eq_zero
   map_mul' f g := by simp only [coe_eval₂RingHom, eval₂_mul]
   map_add' f g := by simp only [eval₂_add, coe_eval₂RingHom]
   left_inv := by
@@ -171,7 +177,7 @@ theorem eq_zero_of_polynomial_mem_map_range (I : Ideal R[X]) (x : ((Quotient.mk 
     (hx : C x ∈ I.map (Polynomial.mapRingHom ((Quotient.mk I).comp C).rangeRestrict)) : x = 0 := by
   let i := ((Quotient.mk I).comp C).rangeRestrict
   have hi' : RingHom.ker (Polynomial.mapRingHom i) ≤ I := by
-    refine fun f hf => polynomial_mem_ideal_of_coeff_mem_ideal I f fun n => ?_
+    refine fun f hf => Polynomial.mem_ideal_of_coeff_mem_ideal I f fun n => ?_
     rw [mem_comap, ← Quotient.eq_zero_iff_mem, ← RingHom.comp_apply]
     rw [RingHom.mem_ker, coe_mapRingHom] at hf
     replace hf := congr($(hf).coeff n)

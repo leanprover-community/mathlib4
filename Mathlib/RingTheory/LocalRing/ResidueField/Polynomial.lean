@@ -46,7 +46,7 @@ def residueFieldMapCAlgEquiv (hJ : J = I.map C) :
       suffices ∃ i, x.coeff i ∉ I by
         simpa [IsUnit.mem_submonoid_iff, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
       contrapose! hx
-      rwa [hJ, Ideal.mem_map_C_iff]
+      rwa [hJ, mem_map_C_iff]
   haveI hf : f.comp (algebraMap I.ResidueField _) = algebraMap _ _ := by
     ext
     simp [f, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply R R[X] J.ResidueField]
@@ -70,7 +70,7 @@ def residueFieldMapCAlgEquiv (hJ : J = I.map C) :
     simp only [← algebraMap_eq, ← Algebra.smul_def]
     rw [algebraMap_smul]
     simp only [← hr]
-    simpa [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, Ideal.mem_map_C_iff] using! hJ.le hx
+    simpa [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff, mem_map_C_iff] using! hJ.le hx
   · apply AlgHom.toRingHom_injective
     apply IsFractionRing.injective_comp_algebraMap (A := I.ResidueField[X])
     dsimp [RatFunc.liftAlgHom]

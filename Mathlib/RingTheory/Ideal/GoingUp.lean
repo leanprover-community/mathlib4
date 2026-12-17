@@ -77,7 +77,7 @@ theorem injective_quotient_le_comap_map (P : Ideal R[X]) :
   refine quotientMap_injective' (le_of_eq ?_)
   rw [comap_map_of_surjective (mapRingHom (Ideal.Quotient.mk (P.comap (C : R →+* R[X]))))
       (map_surjective (Quotient.mk (P.comap (C : R →+* R[X]))) Quotient.mk_surjective), sup_eq_left]
-  refine fun p hp ↦ polynomial_mem_ideal_of_coeff_mem_ideal P p fun n ↦ ?_
+  refine fun p hp ↦ Polynomial.mem_ideal_of_coeff_mem_ideal P p fun n ↦ ?_
   simpa [Quotient.eq_zero_iff_mem] using congr($(hp).coeff n)
 
 /-- The identity in this lemma asserts that the "obvious" square
