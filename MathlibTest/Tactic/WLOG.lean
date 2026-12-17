@@ -228,25 +228,26 @@ example (n : ℕ) (h : A n) (_h' : S n h) : True := by
 
 -- Can't replace something not generalized
 /--
-error: replaced hypotheses
-  [m]
-were expected to depend on the generalized hypotheses
-  [n]
+@ +2:41...42
+error: Cannot replace `m`: it is not among the generalized hypotheses.
+---
+@ +2:43...44
+error: Cannot replace `k`: it is not among the generalized hypotheses.
 -/
-#guard_msgs in
-example (n m : ℕ) : True := by
-  wlog h : True generalizing n replacing m
+#guard_msgs (positions := true) in
+example (n m k : ℕ) : True := by
+  wlog h : True generalizing n replacing m k
   all_goals trivial
 
 /- If this worked, we'd have `this : ∀ (n : ℕ), S n h → True`, which can't be type-correct:
 `h : A n` refers to the `n` in the local context, not the one bound by `∀ (n : ℕ)`. -/
 /--
-error: the statement
+@ +2:44...45
+error: Cannot replace `h`: the statement
   S n h → True
-depends on the replaced hypotheses
-  [h]
+depends on it.
 -/
-#guard_msgs in
+#guard_msgs (positions := true) in
 example (n : ℕ) (h : A n) : True := by
   wlog h'' : S n h generalizing n replacing h
   all_goals trivial
