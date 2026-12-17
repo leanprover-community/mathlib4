@@ -113,6 +113,8 @@ section MapsTo
 theorem mapsTo_iff_image_subset : MapsTo f s t ↔ f '' s ⊆ t :=
   image_subset_iff.symm
 
+alias ⟨MapsTo.image_subset, MapsTo.of_image_subset⟩ := mapsTo_iff_image_subset
+
 theorem mapsTo_iff_subset_preimage : MapsTo f s t ↔ s ⊆ f ⁻¹' t := Iff.rfl
 
 alias ⟨MapsTo.subset_preimage, MapsTo.of_subset_preimage⟩ := mapsTo_iff_subset_preimage
@@ -132,10 +134,7 @@ theorem mapsTo_empty (f : α → β) (t : Set β) : MapsTo f ∅ t :=
 
 /-- If `f` maps `s` to `t` and `s` is non-empty, `t` is non-empty. -/
 theorem MapsTo.nonempty (h : MapsTo f s t) (hs : s.Nonempty) : t.Nonempty :=
-  (hs.image f).mono (mapsTo_iff_image_subset.mp h)
-
-theorem MapsTo.image_subset (h : MapsTo f s t) : f '' s ⊆ t :=
-  mapsTo_iff_image_subset.1 h
+  (hs.image f).mono (image_subset h)
 
 theorem MapsTo.congr (h₁ : MapsTo f₁ s t) (h : EqOn f₁ f₂ s) : MapsTo f₂ s t := fun _ hx =>
   h hx ▸ h₁ hx
