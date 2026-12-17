@@ -9,6 +9,9 @@ public meta import Lean.Elab.Tactic.RCases
 public import Mathlib.Data.PFunctor.Multivariate.M
 public import Mathlib.Data.QPF.Multivariate.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The final co-algebra of a multivariate qpf is again a qpf.
 
@@ -31,16 +34,15 @@ For `F` a QPF, we define `Cofix F α` in terms of the M-type of the polynomial f
 We define the relation `Mcongr` and take its quotient as the definition of `Cofix F α`.
 
 `Mcongr` is taken as the weakest bisimulation on M-type. See
-[avigad-carneiro-hudon2019] for more details.
+{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019] for more details.
 
 ## References
 
-* Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -78,7 +80,7 @@ def Mcongr {α : TypeVec n} (x y : q.P.M α) : Prop :=
 /-- Greatest fixed point of functor F. The result is a functor with one fewer parameters
 than the input. For `F a b c` a ternary functor, fix F is a binary functor such that
 
-```lean
+```code lean
 Cofix F a b = F a b (Cofix F a b)
 ```
 -/
@@ -189,7 +191,6 @@ A bisimulation relation `R` for values `x y : Cofix F α`:
 * for any values `x y` that satisfy `R`, their root has the same shape
   and their children can be paired in such a way that they satisfy `R`.
 -/
-
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem Cofix.bisim_aux {α : TypeVec n} (r : Cofix F α → Cofix F α → Prop) (h' : ∀ x, r x x)
@@ -340,7 +341,6 @@ theorem Cofix.ext_mk {α : TypeVec n} (x y : F (α ::: Cofix F α)) (h : Cofix.m
 `liftR_map`, `liftR_map_last` and `liftR_map_last'` are useful for reasoning about
 the induction step in bisimulation proofs.
 -/
-
 
 section LiftRMap
 

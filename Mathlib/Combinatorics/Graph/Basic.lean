@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Data.Sym.Sym2
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multigraphs
 
 A multigraph is a set of vertices and a set of edges,
 together with incidence data that associates each edge `e`
-with an unordered pair `s(x,y)` of vertices called the *ends* of `e`.
-The pair of `e` and `s(x,y)` is called a *link*.
-The vertices `x` and `y` may be equal, in which case `e` is a *loop*.
+with an unordered pair `s(x,y)` of vertices called the _ends_ of `e`.
+The pair of `e` and `s(x,y)` is called a _link_.
+The vertices `x` and `y` may be equal, in which case `e` is a _loop_.
 There may be more than one edge with the same ends.
 
-If a multigraph has no loops and has at most one edge for every given ends, it is called *simple*,
+If a multigraph has no loops and has at most one edge for every given ends, it is called _simple_,
 and these objects are also formalized as `SimpleGraph`.
 
 This module defines `Graph α β` for a vertex type `α` and an edge type `β`,
 and gives basic API for incidence, adjacency and extensionality.
-The design broadly follows [Chou1994].
+The design broadly follows {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -67,6 +70,10 @@ the vertex or edge set. This is an issue, but is likely amenable to automation.
 Reflecting written mathematics, we use the compact notations `V(G)` and `E(G)` to
 refer to the `vertexSet` and `edgeSet` of `G : Graph α β`.
 If `G.IsLink e x y` then we refer to `e` as `edge` and `x` and `y` as `left` and `right` in names.
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 -/
 
 @[expose] public section
@@ -75,7 +82,8 @@ variable {α β : Type*} {x y z u v w : α} {e f : β}
 
 open Set
 
-/-- A multigraph with vertices of type `α` and edges of type `β`,
+/--
+A multigraph with vertices of type `α` and edges of type `β`,
 as described by vertex and edge sets `vertexSet : Set α` and `edgeSet : Set β`,
 and a predicate `IsLink` describing whether an edge `e : β` has vertices `x y : α` as its ends.
 

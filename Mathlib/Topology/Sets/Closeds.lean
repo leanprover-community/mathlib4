@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Clopen
 public import Mathlib.Topology.Sets.Opens
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Closed sets
 
@@ -16,22 +19,20 @@ We define a few types of closed sets in a topological space.
 ## Main Definitions
 
 For a topological space `α`,
+
 * `TopologicalSpace.Closeds α`: The type of closed sets.
 * `TopologicalSpace.Clopens α`: The type of clopen sets.
 -/
 
 @[expose] public section
 
-
 open Order OrderDual Set Topology
-
 
 variable {ι α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
 
 namespace TopologicalSpace
 
 /-! ### Closed sets -/
-
 
 /-- The type of closed subsets of a topological space. -/
 structure Closeds (α : Type*) [TopologicalSpace α] where
@@ -53,7 +54,7 @@ instance : CanLift (Set α) (Closeds α) (↑) IsClosed where
 theorem isClosed (s : Closeds α) : IsClosed (s : Set α) :=
   s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Closeds α) : Set α := s
 
 initialize_simps_projections Closeds (carrier → coe, as_prefix coe)
@@ -303,7 +304,6 @@ theorem Opens.isCoatom_iff [T1Space α] {s : Opens α} :
 
 /-! ### Clopen sets -/
 
-
 /-- The type of clopen sets of a topological space. -/
 structure Clopens (α : Type*) [TopologicalSpace α] where
   /-- the carrier set, i.e. the points in this set -/
@@ -325,7 +325,7 @@ lemma isOpen (s : Clopens α) : IsOpen (s : Set α) := s.isClopen.isOpen
 
 lemma isClosed (s : Clopens α) : IsClosed (s : Set α) := s.isClopen.isClosed
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : Clopens α) : Set α := s
 
 initialize_simps_projections Clopens (carrier → coe, as_prefix coe)
@@ -413,7 +413,7 @@ theorem isIrreducible (s : IrreducibleCloseds α) : IsIrreducible (s : Set α) :
 
 theorem isClosed (s : IrreducibleCloseds α) : IsClosed (s : Set α) := s.isClosed'
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (s : IrreducibleCloseds α) : Set α := s
 
 initialize_simps_projections IrreducibleCloseds (carrier → coe, as_prefix coe)

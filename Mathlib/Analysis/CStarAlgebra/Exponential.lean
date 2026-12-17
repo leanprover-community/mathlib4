@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The exponential map from selfadjoint to unitary
 In this file, we establish various properties related to the map
 `fun a ↦ NormedSpace.exp ℂ A (I • a)` between the subtypes `selfAdjoint A` and `unitary A`.

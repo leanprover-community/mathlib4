@@ -14,10 +14,13 @@ import Mathlib.Data.Sym.Sym2
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complemented subspaces of Banach spaces
 
-A submodule `p` of a topological module `E` over `R` is called *complemented*
+A submodule `p` of a topological module `E` over `R` is called _complemented_
 (`Submodule.ClosedComplemented`) if there exists a continuous linear projection `f : E →ₗ[R] p`,
 `∀ x : p, f x = x`.
 
@@ -41,7 +44,6 @@ complemented subspace, Banach space
 -/
 
 @[expose] public section
-
 
 variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup G] [NormedSpace 𝕜 G]

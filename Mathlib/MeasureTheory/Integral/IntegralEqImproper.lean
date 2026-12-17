@@ -10,13 +10,16 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Links between an integral and its "improper" version
 
 In its current state, mathlib only knows how to talk about definite ("proper") integrals,
 in the sense that it treats integrals over `[x, +∞)` the same as it treats integrals over
-`[y, z]`. For example, the integral over `[1, +∞)` is **not** defined to be the limit of
-the integral over `[1, x]` as `x` tends to `+∞`, which is known as an **improper integral**.
+`[y, z]`. For example, the integral over `[1, +∞)` is *not* defined to be the limit of
+the integral over `[1, x]` as `x` tends to `+∞`, which is known as an *improper integral*.
 
 Indeed, the "proper" definition is stronger than the "improper" one. The usual counterexample
 is `x ↦ sin(x)/x`, which has an improper integral over `[1, +∞)` but no definite integral.
@@ -42,33 +45,33 @@ more complicated than necessary. See for example the proof of
 
 ## Main statements
 
-- `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated` : if `φ` is a
+* `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, and if `f` is a measurable
   `ENNReal`-valued function, then `∫⁻ x in φ n, f x ∂μ` tends to `∫⁻ x, f x ∂μ` as `n` tends to `l`
 
-- `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` : if `φ` is a
+* `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, if `f` is measurable and
   integrable on each `φ n`, and if `∫ x in φ n, ‖f x‖ ∂μ` tends to some `I : ℝ` as n tends to `l`,
   then `f` is integrable
 
-- `MeasureTheory.AECover.integral_tendsto_of_countably_generated` : if `φ` is a
+* `MeasureTheory.AECover.integral_tendsto_of_countably_generated` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, and if `f` is measurable
   and integrable (globally), then `∫ x in φ n, f x ∂μ` tends to `∫ x, f x ∂μ` as `n` tends to `+∞`.
 
 We then specialize these lemmas to various use cases involving intervals, which are frequent
 in analysis. In particular,
 
-- `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
+* `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
   `(a, +∞)`, giving the formula `∫ x in (a, +∞), g' x = l - g a` if `g'` is integrable and
   `g` tends to `l` at `+∞`.
-- `MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg` gives the same result assuming that
+* `MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg` gives the same result assuming that
   `g'` is nonnegative instead of integrable. Its automatic integrability in this context is proved
   in `MeasureTheory.integrableOn_Ioi_deriv_of_nonneg`.
-- `MeasureTheory.integral_deriv_smul_comp_Ioi` is a version of the change of variables formula
+* `MeasureTheory.integral_deriv_smul_comp_Ioi` is a version of the change of variables formula
   on semi-infinite intervals.
-- `MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi` shows that a function whose
+* `MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi` shows that a function whose
   derivative is integrable on `(a, +∞)` has a limit at `+∞`.
-- `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi` shows that an integrable function
+* `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi` shows that an integrable function
   whose derivative is integrable on `(a, +∞)` tends to `0` at `+∞`.
 
 Versions of these results are also given on the intervals `(-∞, a]` and `(-∞, +∞)`, as well as
@@ -806,7 +809,7 @@ theorem tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi
 
 variable [CompleteSpace E]
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(a, +∞)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(a, +∞)`.
 When a function has a limit at infinity `m`, and its derivative is integrable, then the
 integral of the derivative on `(a, +∞)` is `m - f a`. Version assuming differentiability
 on `(a, +∞)` and continuity at `a⁺`.
@@ -831,7 +834,7 @@ theorem integral_Ioi_of_hasDerivAt_of_tendsto (hcont : ContinuousWithinAt f (Ici
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le h'x]
   exact f'int.mono (fun y hy => hy.1) le_rfl
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(a, +∞)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(a, +∞)`.
 When a function has a limit at infinity `m`, and its derivative is integrable, then the
 integral of the derivative on `(a, +∞)` is `m - f a`. Version assuming differentiability
 on `[a, +∞)`.
@@ -1002,7 +1005,7 @@ theorem tendsto_zero_of_hasDerivAt_of_integrableOn_Iic
 
 variable [CompleteSpace E]
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(-∞, a)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(-∞, a)`.
 When a function has a limit `m` at `-∞`, and its derivative is integrable, then the
 integral of the derivative on `(-∞, a)` is `f a - m`. Version assuming differentiability
 on `(-∞, a)` and continuity at `a⁻`.
@@ -1025,7 +1028,7 @@ theorem integral_Iic_of_hasDerivAt_of_tendsto (hcont : ContinuousWithinAt f (Iic
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hx]
   exact f'int.mono (fun y hy => hy.2) le_rfl
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(-∞, a)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(-∞, a)`.
 When a function has a limit `m` at `-∞`, and its derivative is integrable, then the
 integral of the derivative on `(-∞, a)` is `f a - m`. Version assuming differentiability
 on `(-∞, a]`.
@@ -1078,7 +1081,7 @@ section UnivFTC
 variable {E : Type*} {f f' : ℝ → E} {m n : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **Fundamental theorem of calculus-2**, on the whole real line
+/-- *Fundamental theorem of calculus-2*, on the whole real line
 When a function has a limit `m` at `-∞` and `n` at `+∞`, and its derivative is integrable, then the
 integral of the derivative is `n - m`.
 
@@ -1336,7 +1339,7 @@ theorem integral_bilinear_hasDerivAt_eq_sub [CompleteSpace G]
   integral_of_hasDerivAt_of_tendsto (fun x ↦ L.hasDerivAt_of_bilinear (hu x) (hv x))
     huv h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 With respect to a general bilinear form. For the specific case of multiplication, see
 `integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_bilinear_hasDerivAt_right_eq_sub [CompleteSpace G]
@@ -1349,7 +1352,7 @@ theorem integral_bilinear_hasDerivAt_right_eq_sub [CompleteSpace G]
   rw [eq_sub_iff_add_eq, ← integral_add huv' hu'v]
   exact integral_bilinear_hasDerivAt_eq_sub hu hv (huv'.add hu'v) h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 With respect to a general bilinear form, assuming moreover that the total function is integrable.
 -/
 theorem integral_bilinear_hasDerivAt_right_eq_neg_left_of_integrable
@@ -1387,7 +1390,7 @@ theorem integral_deriv_mul_eq_sub [CompleteSpace A]
   refine integral_of_hasDerivAt_of_tendsto (fun x ↦ ?_) huv h_bot h_top
   simpa [add_comm] using! (ContinuousLinearMap.mul ℝ A).hasDerivAt_of_bilinear (hu x) (hv x)
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_mul_deriv_eq_deriv_mul [CompleteSpace A]
     (hu : ∀ x ∈ tsupport v, HasDerivAt u (u' x) x)
@@ -1398,7 +1401,7 @@ theorem integral_mul_deriv_eq_deriv_mul [CompleteSpace A]
   integral_bilinear_hasDerivAt_right_eq_sub (L := ContinuousLinearMap.mul ℝ A)
     hu hv huv' hu'v h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 Version assuming that the total function is integrable -/
 theorem integral_mul_deriv_eq_deriv_mul_of_integrable
     (hu : ∀ x ∈ tsupport v, HasDerivAt u (u' x) x)
@@ -1432,7 +1435,7 @@ theorem integral_Ioi_deriv_mul_eq_sub
   simpa using integral_Ioi_of_hasDerivAt_of_tendsto
     (continuousWithinAt_update_same.mpr h_zero) hderiv huv htendsto
 
-/-- **Integration by parts on (a, ∞).**
+/-- *Integration by parts on (a, ∞).*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_Ioi_mul_deriv_eq_deriv_mul
     (hu : ∀ x ∈ Ioi a, HasDerivAt u (u' x) x) (hv : ∀ x ∈ Ioi a, HasDerivAt v (v' x) x)
@@ -1463,7 +1466,7 @@ theorem integral_Iic_deriv_mul_eq_sub
   simpa using integral_Iic_of_hasDerivAt_of_tendsto
     (continuousWithinAt_update_same.mpr h_zero) hderiv huv htendsto
 
-/-- **Integration by parts on $(∞, a]$.**
+/-- *Integration by parts on `(∞, a]`.*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_Iic_mul_deriv_eq_deriv_mul
     (hu : ∀ x ∈ Iio a, HasDerivAt u (u' x) x) (hv : ∀ x ∈ Iio a, HasDerivAt v (v' x) x)

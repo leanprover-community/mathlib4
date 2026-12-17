@@ -124,7 +124,7 @@ theorem restrict_sub_eq_restrict_sub_restrict (h_meas_s : MeasurableSet s) :
     · rw [mem_ofPred_eq, add_right_comm, Measure.le_iff]
       intro t h_meas_t
       repeat rw [← measure_inter_add_sdiff t h_meas_s]
-      refine add_le_add ?_ ?_
+      gcongr ?_ + ?_
       · rw [add_apply, add_apply]
         apply le_add_right _
         rw [← restrict_eq_self μ inter_subset_right,

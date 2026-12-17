@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Encode
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matching with a RefinedDiscrTree
 
 This file defines the matching procedure for the `RefinedDiscrTree`.
 
 The main definitions are
+
 * The structure `MatchResult`, which contains the match results, ordered by matching score.
 * The (private) function `evalNode` which evaluates a node of the `RefinedDiscrTree`
 * The (private) function `getMatchLoop`, which is the main function that computes the matches.
@@ -118,7 +122,6 @@ private def evalNode (trie : TrieIndex) : TreeM α (Trie α) := do
   setTrie trie node
   return node
 
-
 /--
 A match result contains the results from matching a term against
 patterns in the discrimination tree.
@@ -168,7 +171,6 @@ private structure PartialMatch where
   treeStars : Std.HashMap Nat (List Key) := {}
   deriving Inhabited
 
-
 /--
 Add to the `todo` stack all matches that result from a `.star` in the query expression.
 -/
@@ -200,18 +202,18 @@ private def matchEverything (root : Std.HashMap Key TrieIndex) : TreeM α (Match
 Types are counted less towards the total matching score.
 The reason is that types are usually implicit arguments. For example
 
-- If the goal is `(1 : ℕ) = 1`, we could find
-  - `rfl (a : α) : a = a`.
+* If the goal is `(1 : ℕ) = 1`, we could find
+  * `rfl (a : α) : a = a`.
     This gets extra points for matching `1`
-  - `Nat.succ.inj (n m : ℕ) (h : n.succ = m.succ) : n = m`.
+  * `Nat.succ.inj (n m : ℕ) (h : n.succ = m.succ) : n = m`.
     This gets extra points for matching `ℕ`
 
   Clearly, `rfl` is better.
 
-- If we rewrite `|(0 : ℝ)|`, we could find
-  - `abs_zero : |(0 : α)| = 0`
+* If we rewrite `|(0 : ℝ)|`, we could find
+  * `abs_zero : |(0 : α)| = 0`
     This gets extra points for matching `0`
-  - `Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|`
+  * `Real.norm_eq_abs : ∀ (r : ℝ), ‖r‖ = |r|`
     This gets extra points for matching `ℝ`
 
   Clearly, `abs_zero` is better
@@ -331,6 +333,7 @@ private def matchTreeRootStar (root : Std.HashMap Key TrieIndex) : TreeM α (Mat
 
 /--
 Find values that match `e` in `d`.
+
 * If `unify == true` then metavariables in `e` can be assigned.
 * If `matchRootStar == true` then we allow metavariables at the root to unify.
   Set this to `false` to avoid getting excessively many results.

@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Multiset.Replicate
 public import Mathlib.Data.Set.List
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mapping and folding multisets
 
@@ -37,7 +40,6 @@ variable {α : Type*} {β : Type v} {γ : Type*}
 namespace Multiset
 
 /-! ### `Multiset.map` -/
-
 
 /-- `map f s` is the lift of the list `map` operation. The multiplicity
   of `b` in `map f s` is the number of `a ∈ s` (counting multiplicity)
@@ -216,7 +218,6 @@ theorem map_surjective_of_surjective {f : α → β} (hf : Function.Surjective f
 
 /-! ### `Multiset.fold` -/
 
-
 section foldl
 
 /-- `foldl f H b s` is the lift of the list operation `foldl f b l`,
@@ -377,7 +378,6 @@ lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
 end sub
 
 /-! ### Lift a relation to `Multiset`s -/
-
 
 section Rel
 

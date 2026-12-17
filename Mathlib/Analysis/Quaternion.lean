@@ -35,7 +35,6 @@ quaternion, normed ring, normed space, normed algebra
 
 @[expose] public noncomputable section
 
-
 @[inherit_doc] scoped[Quaternion] notation "ℍ" => Quaternion ℝ
 
 open scoped RealInnerProductSpace
@@ -75,7 +74,7 @@ theorem norm_coe (a : ℝ) : ‖(a : ℍ)‖ = ‖a‖ := by
 
 @[simp, norm_cast]
 theorem nnNorm_coe (a : ℝ) : ‖(a : ℍ)‖₊ = ‖a‖₊ :=
-  Subtype.ext <| norm_coe a
+  Nonneg.ext <| norm_coe a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_coe := nnNorm_coe
 
@@ -85,7 +84,7 @@ theorem norm_star (a : ℍ) : ‖star a‖ = ‖a‖ := by
 
 -- This does not need to be `@[simp]`, as it is a consequence of later simp lemmas.
 theorem nnNorm_star (a : ℍ) : ‖star a‖₊ = ‖a‖₊ :=
-  Subtype.ext <| norm_star a
+  Nonneg.ext <| norm_star a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_star := nnNorm_star
 
@@ -170,7 +169,7 @@ def linearIsometryEquivTuple : ℍ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) :=
     norm_map' := norm_toLp_equivTuple }
 
 @[continuity]
-theorem continuous_coe : Continuous (coe : ℝ → ℍ) :=
+theorem continuous_coe : Continuous ((↑) : ℝ → ℍ) :=
   continuous_algebraMap ℝ ℍ
 
 @[continuity]

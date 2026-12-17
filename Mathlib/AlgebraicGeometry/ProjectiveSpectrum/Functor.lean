@@ -9,6 +9,9 @@ module
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Functoriality of Proj -/
 
 @[expose] public section
@@ -32,7 +35,7 @@ namespace ProjectiveSpectrum
 /-- The underlying function of `Proj ℬ ⟶ Proj 𝒜` on the level of points. -/
 @[simps] def comapFun (p : ProjectiveSpectrum ℬ) : ProjectiveSpectrum 𝒜 where
   asHomogeneousIdeal := p.asHomogeneousIdeal.comap f
-  isPrime := p.isPrime.comap f
+  isPrime := p.isPrime.comap (f : A →+* B)
   not_irrelevant_le le := p.not_irrelevant_le <| hf.trans <| map_le_of_le_comap _ le
 
 /-- The underlying continuous function of `Proj ℬ ⟶ Proj 𝒜` on the level of points. -/
@@ -179,6 +182,7 @@ theorem ι_comp_map (s : A) : (basicOpen ℬ (f s)).ι ≫ map f hf =
 
 /--
 The following square commutes:
+
 ```
 Proj ℬ      ⟶        Proj 𝒜
   ^                    ^

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Basic
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cross products
 
@@ -37,7 +40,6 @@ cross product
 -/
 
 @[expose] public section
-
 
 open Matrix
 

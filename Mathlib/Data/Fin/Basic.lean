@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Int.DivMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The finite type with `n` elements
 
@@ -27,7 +30,6 @@ This file expands on the development in the core library.
 -/
 
 @[expose] public section
-
 
 assert_not_exists Monoid Finset Preorder
 
@@ -150,7 +152,6 @@ protected theorem heq_ext_iff {k l : ℕ} (h : k = l) {i : Fin k} {j : Fin l} :
 
 end coe
 
-
 section Order
 
 /-!
@@ -181,11 +182,13 @@ theorem min_val {a : Fin n} : min (a : ℕ) n = a := by simp
 
 theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
+-- TODO: the example in the following docstring is stale: it uses Lean 3 syntax, and once
+-- updated, the definition is accepted even without this instance.
 /-- Use the ordering on `Fin n` for checking recursive definitions.
 
 For example, the following definition is not accepted by the termination checker,
 unless we declare the `WellFoundedRelation` instance:
-```lean
+```code lean
 def factorial {n : ℕ} : Fin n → ℕ
   | ⟨0, _⟩ := 1
   | ⟨i + 1, hi⟩ := (i + 1) * factorial ⟨i, i.lt_succ_self.trans hi⟩
@@ -463,13 +466,15 @@ section Rec
 ### recursion and induction principles
 -/
 
+-- false positive on `ih`, which is used by the `casesExpand` tactic code action
+set_option linter.unusedVariables false in
 @[elab_as_elim]
 lemma strong_induction_on {n : ℕ} {motive : Fin n → Prop}
-    (h : ∀ (j : Fin n) (_ : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
+    (ind : ∀ (j : Fin n) (ih : ∀ (k : Fin n), k < j → motive k), motive j) (i : Fin n) :
     motive i := by
   obtain ⟨i, hi⟩ := i
   induction i using Nat.strong_induction_on with
-  | ind j hj => exact h _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
+  | ind j hj => exact ind _ (fun ⟨k, hk₁⟩ hk₂ ↦ hj _ hk₂ hk₁)
 
 end Rec
 
