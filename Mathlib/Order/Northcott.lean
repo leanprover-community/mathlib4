@@ -27,7 +27,7 @@ In number theory, the height function `h` satisfies the _Northcott property_ tha
 
 ## References
 
-* ‍\[D. Northcott, _An inequality in the theory of arithmetic on algebraic
+* \[D. Northcott, _An inequality in the theory of arithmetic on algebraic
   varieties_\]\[northcott1949\]
 -/
 

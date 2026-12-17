@@ -108,7 +108,7 @@ This shortens the overall argument, as the definition of submersions has the sam
 
 ## References
 
-* ‍\[Juan Margalef-Roig and Enrique Outerelo Dominguez, _Differential
+* \[Juan Margalef-Roig and Enrique Outerelo Dominguez, _Differential
   topology_\]\[roigdomingues1992\]
 -/
 

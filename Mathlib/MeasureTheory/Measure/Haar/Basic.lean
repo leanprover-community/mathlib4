@@ -34,7 +34,7 @@ This function `h` forms a content, which we can extend to an outer measure and t
 (`haarMeasure`).
 We normalize the Haar measure so that the measure of `K₀` is `1`.
 
-Note that `μ` need not coincide with `h` on compact sets, according to ‍\[halmos1950measure, ch. X,
+Note that `μ` need not coincide with `h` on compact sets, according to \[halmos1950measure, ch. X,
 §53 p.233\]. However, we know that `h(K)` lies between `μ(Kᵒ)` and `μ(K)`, where `ᵒ` denotes the
 interior.
 
@@ -59,8 +59,8 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 ## References
 
-* ‍\[P. R. Halmos, _Measure Theory_\]\[halmos1950measure\], §53
-* ‍\[J. Gleason, _Existence and uniqueness of Haar measure_\]\[gleason2010\]
+* \[P. R. Halmos, _Measure Theory_\]\[halmos1950measure\], §53
+* \[J. Gleason, _Existence and uniqueness of Haar measure_\]\[gleason2010\]
 
   * Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
     sets, see Halmos (1950) p. 233, bottom of the page. This makes some other steps (like step 11)

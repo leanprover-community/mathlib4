@@ -28,7 +28,7 @@ equalizer diagrams.
 
 ## References
 
-* ‍\[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
+* \[MM92\]: _Sheaves in geometry and logic_, Saunders MacLane, and Ieke Moerdijk:
   Chapter III, Section 4.
 * https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
 -/

@@ -26,7 +26,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-* ‍\[caramello2020\]: Olivia Caramello, _Denseness conditions, morphisms and equivalences of
+* \[caramello2020\]: Olivia Caramello, _Denseness conditions, morphisms and equivalences of
   toposes_
 -/
 

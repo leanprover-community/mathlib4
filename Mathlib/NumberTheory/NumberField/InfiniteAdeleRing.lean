@@ -33,7 +33,7 @@ finite product of completions over its infinite places.
 
 ## References
 
-* ‍\[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_\]\[cassels1967algebraic\]
+* \[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_\]\[cassels1967algebraic\]
 
 ## Tags
 

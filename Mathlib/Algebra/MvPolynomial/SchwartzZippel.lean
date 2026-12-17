@@ -50,9 +50,9 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## References
 
-* ‍\[demillo\_lipton\_1978\]
-* ‍\[schwartz\_1980\]
-* ‍\[zippel\_1979\]
+* \[demillo\_lipton\_1978\]
+* \[schwartz\_1980\]
+* \[zippel\_1979\]
 -/
 
 public section

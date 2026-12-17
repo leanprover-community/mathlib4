@@ -38,7 +38,7 @@ it usually does _not_ satisfy `IsOrderedRing`.
 
 * In a Banach star algebra without a well-defined square root, the natural ordering is given by the
   positive cone which is the _closure_ of the sums of elements `star r * r`. A weaker version of
-  `StarOrderedRing` could be defined for this case (again, see ‍\[_The positive cone in Banach
+  `StarOrderedRing` could be defined for this case (again, see \[_The positive cone in Banach
   algebras_\]\[kelleyVaught1953\]). Note that the current definition has the advantage of not
   requiring a topology.
 -/

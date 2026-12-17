@@ -38,7 +38,7 @@ that satisfies `Module ι (Additive ℤˣ)`).
 ## References
 
 * https://math.stackexchange.com/q/202718/1896
-* ‍\[_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)\]\[bourbaki1989\]
+* \[_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)\]\[bourbaki1989\]
 
 ## Implementation notes
 

@@ -161,10 +161,10 @@ For instance, we have `ground_indep_iff_isBase` rather than `indep_ground_iff_is
 
 ## References
 
-* ‍\[J. Oxley, Matroid Theory\]\[oxley2011\]
-* ‍\[H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
+* \[J. Oxley, Matroid Theory\]\[oxley2011\]
+* \[H. Bruhn, R. Diestel, M. Kriesell, R. Pendavingh, P. Wollan, Axioms for infinite matroids,
   Adv. Math 239 (2013), 18-46\]\[bruhnDiestelKriesellPendavinghWollan2013\]
-* ‍\[N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
+* \[N. Bowler, S. Geschke, Self-dual uniform matroids on infinite sets,
   Proc. Amer. Math. Soc. 144 (2016), 459-471\]\[bowlerGeschke2015\]
 -/
 

@@ -24,13 +24,13 @@ http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf](http://www.math
 Hensel's lemma gives a simple condition for the existence of a root of a polynomial.
 
 The proof and motivation are described in the paper
-‍\[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\].
+\[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\].
 
 ## References
 
 * [
   http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf](http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf)
-* ‍\[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\]
+* \[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\]
 * [https://en.wikipedia.org/wiki/Hensel%27s\_lemma](https://en.wikipedia.org/wiki/Hensel%27s_lemma)
 
 ## Tags

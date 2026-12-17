@@ -75,10 +75,10 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* ‍\[Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space
+* \[Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space
   Theory\]\[Albiac\_Kalton\_2016\].
-* ‍\[Singer, Ivan, Bases in Banach spaces\]\[Singer\_1970\].
-* ‍\[Marti, Jürg T., Introduction to the theory of bases\]\[MartiJurg1969\].
+* \[Singer, Ivan, Bases in Banach spaces\]\[Singer\_1970\].
+* \[Marti, Jürg T., Introduction to the theory of bases\]\[MartiJurg1969\].
 -/
 
 @[expose] public section

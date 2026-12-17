@@ -37,8 +37,8 @@ we do not require that target categories are groupoids.
 
 ## References
 
-* ‍\[Jean Giraud, _Cohomologie non abélienne_\]\[giraud1971\]
-* ‍\[Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_\]\[laumon-morel-bailly-2000\]
+* \[Jean Giraud, _Cohomologie non abélienne_\]\[giraud1971\]
+* \[Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_\]\[laumon-morel-bailly-2000\]
 -/
 
 @[expose] public section

@@ -27,7 +27,7 @@ ideal, filter, prime, distributive lattice
 
 ## References
 
-* ‍\[M. H. Stone, Topological representations of distributive lattices and Brouwerian logics
+* \[M. H. Stone, Topological representations of distributive lattices and Brouwerian logics
   (1938)\]\[Stone1938\]
 -/
 

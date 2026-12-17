@@ -45,7 +45,7 @@ and `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`, using
 `Asymptotics.div_isBoundedUnder_of_isBigO`.
 
 See Section VII.3 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\], Section 2.5
-of ‍\[Hayman, _Meromorphic Functions_\]\[MR164038\] or Section 2.3 of \[Noguchi-Winkelmann,
+of \[Hayman, _Meromorphic Functions_\]\[MR164038\] or Section 2.3 of \[Noguchi-Winkelmann,
 _Nevanlinna Theory in Several Complex Variables and Diophantine Approximation_\]\[MR3156076\] for a
 detailed discussion.
 -/

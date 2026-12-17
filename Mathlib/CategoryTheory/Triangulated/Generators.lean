@@ -47,7 +47,7 @@ This is not to be confused with `ObjectProperty.IsStrongGenerator` defined in
 
 ## References
 
-* ‍\[Bondal and Van den Bergh, _Generators and representability of functors in commutative and
+* \[Bondal and Van den Bergh, _Generators and representability of functors in commutative and
   noncommutative geometry_\]\[bondal\_vandenbergh\_2003\]
 * [Stacks 09SJ](https://stacks.math.columbia.edu/tag/09SJ)
 -/

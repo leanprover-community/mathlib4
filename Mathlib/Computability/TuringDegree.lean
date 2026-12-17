@@ -30,7 +30,7 @@ equivalence relation, and defines Turing degrees as the quotient under this rela
 
 ## References
 
-* ‍\[Odifreddi, Piergiorgio, _Classical Recursion Theory: The Theory of Functions and Sets of
+* \[Odifreddi, Piergiorgio, _Classical Recursion Theory: The Theory of Functions and Sets of
   Natural Numbers_\]\[odifreddi1989\]
 
 ## Tags

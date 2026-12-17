@@ -55,8 +55,8 @@ compatible with the application of additive functors (see `map_Hσ`).
 
 ## References
 
-* ‍\[Albrecht Dold, _Homology of Symmetric Products and Other Functors of Complexes_\]\[dold1958\]
-* ‍\[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_\]\[goerss-jardine-2009\]
+* \[Albrecht Dold, _Homology of Symmetric Products and Other Functors of Complexes_\]\[dold1958\]
+* \[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_\]\[goerss-jardine-2009\]
 -/
 
 @[expose] public section

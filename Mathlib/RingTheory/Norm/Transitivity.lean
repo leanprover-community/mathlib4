@@ -20,7 +20,7 @@ about the roots of the minimal polynomial of `s` over `R`.
 
 ## References
 
-* ‍\[silvester2000\] Silvester, _Determinants of Block Matrices_, The Mathematical Gazette (2000).
+* \[silvester2000\] Silvester, _Determinants of Block Matrices_, The Mathematical Gazette (2000).
 -/
 
 @[expose] public section

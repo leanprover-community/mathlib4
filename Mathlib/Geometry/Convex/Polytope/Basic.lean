@@ -60,7 +60,7 @@ We decided not to implement bundled polytopes until a clear use case comes up.
 
 ## References
 
-* ‍\[G. M. Ziegler, _Lectures on Polytopes_\]\[ziegler1995\]
+* \[G. M. Ziegler, _Lectures on Polytopes_\]\[ziegler1995\]
 -/
 
 public section

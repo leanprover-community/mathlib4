@@ -60,7 +60,7 @@ Note that:
 
 ## References
 
-* ‍\[M. Kashiwara, P. Schapira, _Categories and Sheaves_\]\[Kashiwara2006\], Chapter 6
+* \[M. Kashiwara, P. Schapira, _Categories and Sheaves_\]\[Kashiwara2006\], Chapter 6
 -/
 
 @[expose] public section

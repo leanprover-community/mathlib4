@@ -30,7 +30,7 @@ It is a modification of \[silverman2009\], Chapter III, Proposition 1.4 (c).
 
 ## References
 
-* ‍\[J Silverman, _The Arithmetic of Elliptic Curves_\]\[silverman2009\]
+* \[J Silverman, _The Arithmetic of Elliptic Curves_\]\[silverman2009\]
 
 ## Tags
 

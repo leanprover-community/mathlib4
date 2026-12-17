@@ -55,9 +55,9 @@ supremum helps define the meaning of recursive procedures.
 
 ## References
 
-* ‍\[Chain-complete posets and directed sets with applications\]\[markowsky1976\]
-* ‍\[Recursive definitions of partial functions and their computations\]\[cadiou1972\]
-* ‍\[Semantics of Programming Languages: Structures and Techniques\]\[gunter1992\]
+* \[Chain-complete posets and directed sets with applications\]\[markowsky1976\]
+* \[Recursive definitions of partial functions and their computations\]\[cadiou1972\]
+* \[Semantics of Programming Languages: Structures and Techniques\]\[gunter1992\]
 -/
 
 @[expose] public section

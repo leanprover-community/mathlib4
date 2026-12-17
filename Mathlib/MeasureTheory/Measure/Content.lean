@@ -52,7 +52,7 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* ‍\[P. R. Halmos, _Measure Theory_\]\[halmos1950measure\], §53
+* \[P. R. Halmos, _Measure Theory_\]\[halmos1950measure\], §53
 * [
   https://en.wikipedia.org/wiki/Content\_(measure\_theory)](https://en.wikipedia.org/wiki/Content_(measure_theory))
 -/

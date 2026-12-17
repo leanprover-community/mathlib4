@@ -28,7 +28,7 @@ notation these are the short exact sequences `0 → s → L → L ⧸ s → 0`.
 
 ## References
 
-* ‍\[J. Huebschmann,
+* \[J. Huebschmann,
   _Extensions of Lie-Rinehart algebras and the Chern-Weil construction_\]\[huebschmann\_1999\]
 -/
 

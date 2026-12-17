@@ -26,8 +26,8 @@ In this file we derive common identities between the Frobenius and Verschiebung 
 
 ## References
 
-* ‍\[Hazewinkel, _Witt Vectors_\]\[Haze09\]
-* ‍\[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_\]\[CL21\]
+* \[Hazewinkel, _Witt Vectors_\]\[Haze09\]
+* \[Commelin and Lewis, _Formalizing the Ring of Witt Vectors_\]\[CL21\]
 -/
 
 public section

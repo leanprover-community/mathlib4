@@ -44,7 +44,7 @@ This file defines `CompletelyRegularSpace` and `T35Space`.
 ## Implementation notes
 
 The present definition `CompletelyRegularSpace` is a slight modification of the one given in
-‍\[walker1974\]. There it's assumed that any point `x ∈ Kᶜ` is separated from the closed set `K` by
+\[walker1974\]. There it's assumed that any point `x ∈ Kᶜ` is separated from the closed set `K` by
 a continuous _real_-valued function `f` (as opposed to `f` being unit-interval-valued). This can be
 converted to the present definition by replacing a real-valued `f` by `h ∘ g ∘ f`, with
 `g : x ↦ max(x, 0)` and `h : x ↦ min(x, 1)`. Some sources (e.g. \[walker1974\]) also assume that a
@@ -53,7 +53,7 @@ space.
 
 ## References
 
-* ‍\[Russell C. Walker, _The Stone-Čech Compactification_\]\[walker1974\]
+* \[Russell C. Walker, _The Stone-Čech Compactification_\]\[walker1974\]
 -/
 
 public section
