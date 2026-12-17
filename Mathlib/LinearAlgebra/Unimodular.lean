@@ -173,12 +173,15 @@ theorem isUnimodular_iff_span_eq_top [Finite ι] : IsUnimodular R v ↔ Ideal.sp
 
 alias ⟨IsUnimodular.span_eq_top, _⟩ := isUnimodular_iff_span_eq_top
 
+theorem isUnimodular_of_isCoprime (i j : ι) (h : IsCoprime (v i) (v j)) : IsUnimodular R v :=
+  h.elim fun a ⟨b, h⟩ ↦ isUnimodular_of_apply_eq_one (f := a • .proj i + b • .proj j) <| by simpa
+
 theorem isUnimodular_iff_isCoprime {v : Fin 2 → R} : IsUnimodular R v ↔ IsCoprime (v 0) (v 1) :=
   Pi.basisFun .. |>.isUnimodular_iff_isCoprime
 
 alias ⟨IsUnimodular.isCoprime, _⟩ := isUnimodular_iff_isCoprime
 
-theorem isUnimodular_of_isUnit {i : ι} (h : IsUnit <| v i) : IsUnimodular R v :=
+theorem isUnimodular_of_isUnit (i : ι) (h : IsUnit <| v i) : IsUnimodular R v :=
   isUnimodular_of_apply_eq_one (f := h.unit⁻¹ • .proj i) <| by simp [Units.smul_def]
 
 theorem IsUnimodular.comp' [Finite ι] [CommSemiring A] {f : R →+* A} (h : IsUnimodular R v) :
@@ -188,12 +191,12 @@ theorem IsUnimodular.comp' [Finite ι] [CommSemiring A] {f : R →+* A} (h : IsU
 variable [Semifield F] [CommSemiring A] {f : F →+* A} {v : ι → F}
 
 theorem IsUnimodular.comp (h : IsUnimodular F v) : IsUnimodular A <| f ∘ v :=
-  Function.ne_iff.mp h.ne_zero |>.elim fun _ h' ↦ isUnimodular_of_isUnit <| h'.isUnit.map f
+  Function.ne_iff.mp h.ne_zero |>.elim fun _ h' ↦ isUnimodular_of_isUnit _ <| h'.isUnit.map f
 
 @[simp]
 theorem isUnimodular_comp_iff [Nontrivial A] : IsUnimodular A (f ∘ v) ↔ IsUnimodular F v :=
   ⟨fun h ↦ Function.ne_iff.mp h.ne_zero |>.elim
-    fun _ h' ↦ isUnimodular_of_isUnit <| Ne.isUnit <| ne_zero_of_map h', .comp⟩
+    fun _ h' ↦ isUnimodular_of_isUnit _ <| Ne.isUnit <| ne_zero_of_map h', .comp⟩
 
 alias ⟨IsUnimodular.of_comp, _⟩ := isUnimodular_comp_iff
 
