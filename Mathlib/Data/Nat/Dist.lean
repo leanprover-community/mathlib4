@@ -5,8 +5,12 @@ Authors: Floris van Doorn, Jeremy Avigad
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Algebra.Order.Ring.Canonical
+
+import Mathlib.Algebra.Order.Group.Nat
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Distance function on ℕ
@@ -15,7 +19,6 @@ This file defines a simple distance function on naturals from truncated subtract
 -/
 
 @[expose] public section
-
 
 namespace Nat
 

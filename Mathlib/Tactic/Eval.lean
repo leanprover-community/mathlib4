@@ -5,8 +5,11 @@ Authors: Eric Wieser
 -/
 module
 
+public meta import Qq.Macro
 public import Mathlib.Init
-public import Qq.Macro
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The `eval%` term elaborator
@@ -17,7 +20,6 @@ in the interpreter, and interpolates it into the expression.
 
 public meta section
 
-
 open Qq Lean Elab Term
 
 namespace Mathlib.Meta
@@ -26,7 +28,7 @@ namespace Mathlib.Meta
 `eval% x` evaluates the term `x : X` in the interpreter, and then injects the resulting expression.
 
 As an example:
-```lean
+```lean +warning
 example : 2^10 = eval% 2^10 := by
   -- goal is `2^10 = 1024`
   sorry

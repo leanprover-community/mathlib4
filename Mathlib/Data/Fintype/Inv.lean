@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computable inverses for injective/surjective functions on finite types
 
@@ -26,7 +29,7 @@ open Function
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 section Inv
 

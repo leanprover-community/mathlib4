@@ -7,11 +7,14 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The heart of a t-structure
 
 Let `t` be a t-structure on a triangulated category `C`. We define
-the heart of `t` as a property `t.heart : ObjectProperty C`. As the
+the heart of `t` as a property `t.heart : ObjectProperty C`. As
 the heart is usually identified to a particular category in the applications
 (e.g. the heart of the canonical t-structure on the derived category of
 an abelian category `A` identifies to `A`), instead of working
@@ -20,11 +23,12 @@ with the full subcategory defined by `t.heart`, we introduce a typeclass
 the full subcategory `t.heart`.
 
 ## TODO (@joelriou)
+
 * Show that the heart is an abelian category.
 
 ## References
-* [Beilinson, Bernstein, Deligne, Gabber, *Faisceaux pervers*][bbd-1982]
 
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_]
 -/
 
 @[expose] public section

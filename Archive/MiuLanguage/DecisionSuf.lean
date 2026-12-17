@@ -3,8 +3,10 @@ Copyright (c) 2020 Gihan Marasingha. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Gihan Marasingha
 -/
-import Archive.MiuLanguage.DecisionNec
-import Mathlib.Tactic.Linarith
+module
+
+public import Archive.MiuLanguage.DecisionNec
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Decision procedure - sufficient condition and decidability
@@ -44,6 +46,7 @@ introduce an additional `U` and ensure that the final number of `U`s will be eve
 miu, decision procedure, decidability, decidable_pred, decidable
 -/
 
+@[expose] public section
 
 namespace Miu
 
@@ -76,7 +79,6 @@ As an intermediate step, we show that derive `z` from `zt`, where `t` is an `Miu
 an even number of `U`s and `z` is any `Miustr`.
 -/
 
-
 /--
 Any number of successive occurrences of `"UU"` can be removed from the end of a `Derivable` `Miustr`
 to produce another `Derivable` `Miustr`.
@@ -100,7 +102,6 @@ In fine-tuning my application of `simp`, I issued the following command to deter
 
 `set_option trace.simplify.rewrite true`
 -/
-
 
 /-- We may replace several consecutive occurrences of `"III"` with the same number of `"U"`s.
 In application of the following lemma, `xs` will either be `[]` or `[U]`.
@@ -129,7 +130,6 @@ We collect purely arithmetic lemmas: `add_mod2` is used to ensure we have an eve
 while `le_pow2_and_pow2_eq_mod3` treats the congruence condition modulo 3.
 -/
 
-
 section Arithmetic
 
 /-- For every `a`, the number `a + a % 2` is even.
@@ -144,7 +144,7 @@ private theorem le_pow2_and_pow2_eq_mod3' (c : ℕ) (x : ℕ) (h : c = 1 ∨ c =
   induction x with
   | zero =>
     use c + 1
-    rcases h with hc | hc <;> · rw [hc]; norm_num
+    rcases h with rfl | rfl <;> norm_num
   | succ k hk =>
     rcases hk with ⟨g, hkg, hgmod⟩
     by_cases hp : c + 3 * (k + 1) ≤ 2 ^ g
@@ -168,7 +168,7 @@ theorem le_pow2_and_pow2_eq_mod3 (a : ℕ) (h : a % 3 = 1 ∨ a % 3 = 2) :
 
 end Arithmetic
 
-theorem replicate_pow_minus_append {m : ℕ} :
+theorem replicate_pow_sub_append {m : ℕ} :
     M :: replicate (2 ^ m - 1) I ++ [I] = M :: replicate (2 ^ m) I := by
   change M :: replicate (2 ^ m - 1) I ++ replicate 1 I = M :: replicate (2 ^ m) I
   rw [cons_append, ← replicate_add, tsub_add_cancel_of_le (one_le_pow' m 1)]
@@ -186,9 +186,9 @@ theorem der_replicate_I_of_mod3 (c : ℕ) (h : c % 3 = 1 ∨ c % 3 = 2) :
     · -- `(2^m - c)/3 ≡ 0 [MOD 2]`
       simp only [der_cons_replicate m, append_nil, List.replicate, h_zero]
     · -- case `(2^m - c)/3 ≡ 1 [MOD 2]`
-      rw [h_one, ← replicate_pow_minus_append, append_assoc]
+      rw [h_one, ← replicate_pow_sub_append, append_assoc]
       apply Derivable.r1
-      rw [replicate_pow_minus_append]
+      rw [replicate_pow_sub_append]
       exact der_cons_replicate m
   have hw₃ : Derivable (M :: replicate c I ++
       replicate ((2 ^ m - c) / 3) U ++ replicate ((2 ^ m - c) / 3 % 2) U) := by
@@ -212,9 +212,9 @@ example (c : ℕ) (h : c % 3 = 1 ∨ c % 3 = 2) : Derivable (M :: replicate c I)
     · -- `(2^m - c)/3 ≡ 0 [MOD 2]`
       simp only [der_cons_replicate m, append_nil, List.replicate, h_zero]
     · -- case `(2^m - c)/3 ≡ 1 [MOD 2]`
-      rw [h_one, ← replicate_pow_minus_append, append_assoc]
+      rw [h_one, ← replicate_pow_sub_append, append_assoc]
       apply Derivable.r1
-      rw [replicate_pow_minus_append]
+      rw [replicate_pow_sub_append]
       exact der_cons_replicate m
   have hw₃ : Derivable (M :: replicate c I ++
       replicate ((2 ^ m - c) / 3) U ++ replicate ((2 ^ m - c) / 3 % 2) U) := by
@@ -241,7 +241,6 @@ The proof proceeds by induction on the `count U` of `en`.
 We tackle first the base case of the induction. This requires auxiliary results giving
 conditions under which `count I ys = length ys`.
 -/
-
 
 /-- If an `Miustr` has a zero `count U` and contains no `M`, then its `count I` is its length.
 -/
@@ -282,7 +281,6 @@ theorem base_case_suf (en : Miustr) (h : Decstr en) (hu : count U en = 0) : Deri
 Before continuing to the proof of the induction step, we need other auxiliary results that
 relate to `count U`.
 -/
-
 
 theorem mem_of_count_U_eq_succ {xs : Miustr} {k : ℕ} (h : count U xs = succ k) : U ∈ xs := by
   induction xs with
@@ -343,7 +341,6 @@ theorem der_of_decstr {en : Miustr} (h : Decstr en) : Derivable en := by
 ### Decidability of `Derivable`
 -/
 
-
 /-- Finally, we have the main result, namely that `Derivable` is a decidable predicate.
 -/
 instance : DecidablePred Derivable := fun _ => decidable_of_iff _ ⟨der_of_decstr, decstr_of_der⟩
@@ -351,7 +348,6 @@ instance : DecidablePred Derivable := fun _ => decidable_of_iff _ ⟨der_of_decs
 /-!
 By decidability, we can automatically determine whether any given `Miustr` is `Derivable`.
 -/
-
 
 example : ¬Derivable "MU" := by decide
 

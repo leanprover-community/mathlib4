@@ -3,8 +3,13 @@ Copyright (c) 2020 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jalex Stark, Kyle Miller
 -/
-import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Friendship Theorem
@@ -19,6 +24,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
+
 - Assume `G` is a finite friendship graph.
 - First we show that any two nonadjacent vertices have the same degree
 - Assume for contradiction that `G` does not have a politician.
@@ -30,10 +36,12 @@ be phrased in terms of counting walks.
 - This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
 
 ## References
-- [P. Erdős, A. Rényi, V. Sós, *On A Problem of Graph Theory*][erdosrenyisos]
-- [C. Huneke, *The Friendship Theorem*][huneke2002]
 
+* {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
+* {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
 -/
+
+@[expose] public section
 
 namespace Theorems100
 
@@ -200,9 +208,7 @@ theorem card_mod_p_of_regular {p : ℕ} (dmod : (d : ZMod p) = 1) (hd : G.IsRegu
     (Fintype.card V : ZMod p) = 1 := by
   have hpos : 0 < Fintype.card V := Fintype.card_pos_iff.mpr inferInstance
   rw [← Nat.succ_pred_eq_of_pos hpos, Nat.succ_eq_add_one, Nat.pred_eq_sub_one]
-  simp only [add_eq_right, Nat.cast_add, Nat.cast_one]
-  have h := congr_arg (fun n : ℕ => (n : ZMod p)) (card_of_regular hG hd)
-  revert h; simp [dmod]
+  simpa [dmod] using congr(($(card_of_regular hG hd) : ZMod p))
 
 end Nonempty
 

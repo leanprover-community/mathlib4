@@ -3,7 +3,12 @@ Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison
 -/
-import Mathlib.NumberTheory.LucasLehmer
+module
+
+public import Mathlib.NumberTheory.LucasLehmer
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Explicit Mersenne primes

@@ -13,6 +13,9 @@ public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Operations on `Submonoid`s
 
@@ -78,7 +81,6 @@ variable {M N P : Type*} [MulOneClass M] [MulOneClass N] [MulOneClass P] (S : Su
 /-!
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
-
 
 section
 
@@ -213,7 +215,7 @@ theorem coe_map (f : F) (S : Submonoid M) : (S.map f : Set N) = f '' S :=
   rfl
 
 @[to_additive (attr := simp)]
-theorem map_coe_toMonoidHom (f : F) (S : Submonoid M) : S.map (f : M →* N) = S.map f :=
+theorem map_coe_toMonoidHom (f : F) (S : Submonoid M) : S.map (f : M →* N) = S.map f := by
   rfl
 
 @[to_additive (attr := simp)]
@@ -230,7 +232,7 @@ theorem mem_map_of_mem (f : F) {S : Submonoid M} {x : M} (hx : x ∈ S) : f x �
 
 @[to_additive]
 theorem apply_coe_mem_map (f : F) (S : Submonoid M) (x : S) : f x ∈ S.map f :=
-  mem_map_of_mem f x.2
+  mem_map_of_mem f x.property
 
 @[to_additive]
 theorem map_map (g : N →* P) (f : M →* N) : (S.map f).map g = S.map (g.comp f) :=
@@ -486,11 +488,11 @@ theorem prod_mono {s₁ s₂ : Submonoid M} {t₁ t₂ : Submonoid N} (hs : s₁
 
 @[to_additive prod_top]
 theorem prod_top (s : Submonoid M) : s.prod (⊤ : Submonoid N) = s.comap (MonoidHom.fst M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_fst]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive top_prod]
 theorem top_prod (s : Submonoid N) : (⊤ : Submonoid M).prod s = s.comap (MonoidHom.snd M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_snd]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive (attr := simp) top_prod_top]
 theorem top_prod_top : (⊤ : Submonoid M).prod (⊤ : Submonoid N) = ⊤ :=
@@ -507,13 +509,70 @@ def prodEquiv (s : Submonoid M) (t : Submonoid N) : s.prod t ≃* s × t :=
   { (Equiv.Set.prod (s : Set M) (t : Set N)) with
     map_mul' := fun _ _ => rfl }
 
+section FstSnd
+
+-- Create a new section and re-declare the variables in the opposite order for legibility
+variable (M N : Type*) [MulOneClass M] [MulOneClass N]
+
+/-- `M` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with `MonoidHom.fst`.
+-/
+@[to_additive
+  /-- `M` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with
+  `AddMonoidHom.fst`. -/]
+protected def fst : Submonoid (M × N) :=
+  (⊥ : Submonoid N).comap (MonoidHom.snd M N)
+
+/-- `M` as a submonoid of `M × N` is isomorphic to `M`. -/
+@[to_additive (attr := simps)
+  /-- `M` as a submonoid of `M × N` is isomorphic to `M`. -/]
+def fstEquiv : Submonoid.fst M N ≃* M where
+  toFun x := x.val.1
+  invFun m := ⟨⟨m, 1⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Submonoid.fst)
+
+@[to_additive]
+theorem fst_map_fst : (Submonoid.fst M N).map (MonoidHom.fst M N) = ⊤ := by
+  aesop
+
+@[to_additive]
+theorem fst_map_snd : (Submonoid.fst M N).map (MonoidHom.snd M N) = ⊥ := by
+  aesop (add simp Submonoid.fst)
+
+/-- `N` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with `MonoidHom.snd`.
+-/
+@[to_additive
+  /-- `N` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with
+  `AddMonoidHom.snd`. -/]
+protected def snd : Submonoid (M × N) :=
+  (⊥ : Submonoid M).comap (MonoidHom.fst M N)
+
+/-- `N` as a submonoid of `M × N` is isomorphic to `N`. -/
+@[to_additive (attr := simps)
+  /-- `N` as a submonoid of `M × N` is isomorphic to `N`. -/]
+def sndEquiv : Submonoid.snd M N ≃* N where
+  toFun x := x.val.2
+  invFun n := ⟨⟨1, n⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Submonoid.snd)
+
+@[to_additive]
+theorem snd_map_fst : (Submonoid.snd M N).map (MonoidHom.fst M N) = ⊥ := by
+  aesop (add simp Submonoid.snd)
+
+@[to_additive]
+theorem snd_map_snd : (Submonoid.snd M N).map (MonoidHom.snd M N) = ⊤ := by
+  aesop
+
+end FstSnd
+
 open MonoidHom
 
 @[to_additive]
 theorem map_inl (s : Submonoid M) : s.map (inl M N) = s.prod ⊥ :=
   ext fun p =>
     ⟨fun ⟨_, hx, hp⟩ => hp ▸ ⟨hx, Set.mem_singleton 1⟩, fun ⟨hps, hp1⟩ =>
-      ⟨p.1, hps, Prod.ext rfl <| (Set.eq_of_mem_singleton hp1).symm⟩⟩
+      ⟨p.1, hps, Prod.ext rfl (Set.eq_of_mem_singleton hp1).symm⟩⟩
 
 @[to_additive]
 theorem map_inr (s : Submonoid N) : s.map (inr M N) = prod ⊥ s :=
@@ -613,38 +672,7 @@ variable {F : Type*} [FunLike F M N] [mc : MonoidHomClass F M N]
 
 open Submonoid
 
-library_note «range copy pattern» /--
-For many categories (monoids, modules, rings, ...) the set-theoretic image of a morphism `f` is
-a subobject of the codomain. When this is the case, it is useful to define the range of a morphism
-in such a way that the underlying carrier set of the range subobject is definitionally
-`Set.range f`. In particular this means that the types `↥(Set.range f)` and `↥f.range` are
-interchangeable without proof obligations.
-
-A convenient candidate definition for range which is mathematically correct is `map ⊤ f`, just as
-`Set.range` could have been defined as `f '' Set.univ`. However, this lacks the desired definitional
-convenience, in that it both does not match `Set.range`, and that it introduces a redundant `x ∈ ⊤`
-term which clutters proofs. In such a case one may resort to the `copy`
-pattern. A `copy` function converts the definitional problem for the carrier set of a subobject
-into a one-off propositional proof obligation which one discharges while writing the definition of
-the definitionally convenient range (the parameter `hs` in the example below).
-
-A good example is the case of a morphism of monoids. A convenient definition for
-`MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
-definitional convenience, we first define `Submonoid.copy` as follows:
-```lean
-protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
-  { carrier  := s,
-    one_mem' := hs.symm ▸ S.one_mem',
-    mul_mem' := hs.symm ▸ S.mul_mem' }
-```
-and then finally define:
-```lean
-def mrange (f : M →* N) : Submonoid N :=
-  ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
-```
--/
-
-/-- The range of a `MonoidHom` is a `Submonoid`. See Note [range copy pattern]. -/
+/-- The range of a `MonoidHom` is a `Submonoid`. See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddMonoidHom` is an `AddSubmonoid`. -/]
 def mrange (f : F) : Submonoid N :=
   ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
@@ -653,8 +681,12 @@ def mrange (f : F) : Submonoid N :=
 theorem coe_mrange (f : F) : (mrange f : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_mrange {f : F} {y : N} : y ∈ mrange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_mrange' {f : F} {y : N} : y ∈ mrange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
@@ -768,7 +800,7 @@ def codRestrict {S} [SetLike S N] [SubmonoidClass S N] (f : M →* N) (s : S) (h
 @[to_additive (attr := simp)]
 lemma injective_codRestrict {S} [SetLike S N] [SubmonoidClass S N] (f : M →* N) (s : S)
     (h : ∀ x, f x ∈ s) : Function.Injective (f.codRestrict s h) ↔ Function.Injective f :=
-  ⟨fun H _ _ hxy ↦ H <| Subtype.ext hxy, fun H _ _ hxy ↦ H (congr_arg Subtype.val hxy)⟩
+  ⟨fun H _ _ hxy ↦ H <| Subtype.ext hxy, fun H _ _ hxy ↦ H congr($(hxy).val)⟩
 
 /-- Restriction of a `MonoidHom` to its range interpreted as a `Submonoid`. -/
 @[to_additive
@@ -866,17 +898,25 @@ lemma mker_snd : mker (snd M N) = .prod ⊤ ⊥ := SetLike.ext fun _ => (iff_of_
   /-- The `AddMonoidHom` from the preimage of an `AddSubmonoid` to itself. -/]
 def submonoidComap (f : M →* N) (N' : Submonoid N) :
     N'.comap f →* N' where
-  toFun x := ⟨f x, x.2⟩
+  toFun x := ⟨f x, x.property⟩
   map_one' := Subtype.ext f.map_one
   map_mul' x y := Subtype.ext (f.map_mul x y)
 
 @[to_additive]
-lemma submonoidComap_surjective_of_surjective (f : M →* N) (N' : Submonoid N) (hf : Surjective f) :
+lemma submonoidComap_surjective (f : M →* N) (N' : Submonoid N) (hf : Surjective f) :
     Surjective (f.submonoidComap N') := fun y ↦ by
   obtain ⟨x, hx⟩ := hf y
-  use ⟨x, mem_comap.mpr (hx ▸ y.2)⟩
+  use ⟨x, mem_comap.mpr (hx ▸ y.property)⟩
   apply Subtype.val_injective
   simp [hx]
+
+@[to_additive (attr := deprecated (since := "2026-09-09"))]
+alias submonoidComap_surjective_of_surjective := submonoidComap_surjective
+
+@[to_additive]
+lemma submonoidComap_injective (f : M →* N) (N' : Submonoid N) (hf : Injective f) :
+    Injective (f.submonoidComap N') :=
+  fun _ _ h ↦ Subtype.ext (hf (congrArg Subtype.val h))
 
 /-- The `MonoidHom` from a `Submonoid` to its image.
 See `MulEquiv.SubmonoidMap` for a variant for `MulEquiv`s. -/
@@ -884,8 +924,8 @@ See `MulEquiv.SubmonoidMap` for a variant for `MulEquiv`s. -/
   /-- The `AddMonoidHom` from an `AddSubmonoid` to its image.
   See `AddEquiv.AddSubmonoidMap` for a variant for `AddEquiv`s. -/]
 def submonoidMap (f : M →* N) (M' : Submonoid M) : M' →* M'.map f where
-  toFun x := ⟨f x, ⟨x, x.2, rfl⟩⟩
-  map_one' := Subtype.ext <| f.map_one
+  toFun x := ⟨f x, ⟨x, x.property, rfl⟩⟩
+  map_one' := Subtype.ext f.map_one
   map_mul' x y := Subtype.ext <| f.map_mul x y
 
 @[to_additive]
@@ -947,7 +987,7 @@ theorem mrange_inl_sup_mrange_inr : mrange (inl M N) ⊔ mrange (inr M N) = ⊤ 
 /-- The `MonoidHom` associated to an inclusion of `Submonoid`s. -/
 @[to_additive /-- The `AddMonoidHom` associated to an inclusion of `AddSubmonoid`s. -/]
 def inclusion {S T : Submonoid M} (h : S ≤ T) : S →* T :=
-  S.subtype.codRestrict _ fun x => h x.2
+  S.subtype.codRestrict _ fun x => h x.property
 
 @[to_additive (attr := simp)]
 theorem coe_inclusion {S T : Submonoid M} (h : S ≤ T) (a : S) : (inclusion h a : M) = a :=
@@ -969,7 +1009,7 @@ theorem subtype_comp_inclusion {S T : Submonoid M} (h : S ≤ T) :
 
 @[to_additive (attr := simp)]
 theorem mrange_subtype (s : Submonoid M) : mrange s.subtype = s :=
-  SetLike.coe_injective <| (coe_mrange _).trans <| Subtype.range_coe
+  SetLike.coe_injective <| (coe_mrange _).trans Subtype.range_coe
 
 @[to_additive]
 theorem eq_top_iff' : S = ⊤ ↔ ∀ x : M, x ∈ S :=
@@ -983,7 +1023,7 @@ theorem eq_bot_iff_forall : S = ⊥ ↔ ∀ x ∈ S, x = (1 : M) :=
 theorem eq_bot_of_subsingleton [Subsingleton S] : S = ⊥ := by
   rw [eq_bot_iff_forall]
   intro y hy
-  simpa using congr_arg ((↑) : S → M) <| Subsingleton.elim (⟨y, hy⟩ : S) 1
+  simpa using congr(($(Subsingleton.elim (⟨y, hy⟩ : S) 1) : M))
 
 @[to_additive]
 theorem nontrivial_iff_exists_ne_one (S : Submonoid M) : Nontrivial S ↔ ∃ x ∈ S, x ≠ (1 : M) :=
@@ -1096,7 +1136,7 @@ monoid are equal. -/
   /-- Makes the identity additive isomorphism from a proof two submonoids of an additive monoid are
   equal. -/]
 def submonoidCongr (h : S = T) : S ≃* T :=
-  { Equiv.setCongr <| congr_arg _ h with map_mul' := fun _ _ => rfl }
+  { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
 -- this name is primed so that the version to `f.range` instead of `f.mrange` can be unprimed.
 /-- A monoid homomorphism `f : M →* N` with a left-inverse `g : N → M` defines a multiplicative
@@ -1114,7 +1154,7 @@ def ofLeftInverse' (f : M →* N) {g : N → M} (h : Function.LeftInverse g f) :
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := MonoidHom.mem_mrange.mp x.2
+        let ⟨x', hx'⟩ := MonoidHom.mem_mrange.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 /-- A `MulEquiv` `φ` between two monoids `M` and `N` induces a `MulEquiv` between
@@ -1134,7 +1174,7 @@ theorem coe_submonoidMap_apply (e : M ≃* N) (S : Submonoid M) (g : S) :
 
 @[to_additive (attr := simp)]
 theorem submonoidMap_symm_apply (e : M ≃* N) (S : Submonoid M) (g : S.map (e : M →* N)) :
-    (e.submonoidMap S).symm g = ⟨e.symm g, SetLike.mem_coe.1 <| Set.mem_image_equiv.1 g.2⟩ :=
+    (e.submonoidMap S).symm g = ⟨e.symm g, SetLike.mem_coe.1 <| Set.mem_image_equiv.1 g.property⟩ :=
   rfl
 
 end MulEquiv

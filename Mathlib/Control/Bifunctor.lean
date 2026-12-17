@@ -5,10 +5,12 @@ Authors: Simon Hudon
 -/
 module
 
+public import Mathlib.Control.Basic
 public import Mathlib.Control.Functor
 public import Mathlib.Tactic.Common
-public import Mathlib.Tactic.Attr.Register
-public import Mathlib.Control.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Functors with two arguments
@@ -17,6 +19,7 @@ This file defines bifunctors.
 
 A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap which turns `F α β` into
 `F α' β'` given two functions `α → α'` and `β → β'`. It further
+
 * respects the identity: `bimap id id = id`
 * composes in the obvious way: `(bimap f' g') ∘ (bimap f g) = bimap (f' ∘ f) (g' ∘ g)`
 
@@ -27,7 +30,6 @@ A bifunctor is a function `F : Type* → Type* → Type*` along with a bimap whi
 -/
 
 public section
-
 
 universe u₀ u₁ u₂ v₀ v₁ v₂
 

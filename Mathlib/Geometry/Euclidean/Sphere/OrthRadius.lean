@@ -6,9 +6,10 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-public import Mathlib.Geometry.Euclidean.Projection
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Geometry.Euclidean.Sphere.SecondInter
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Spaces orthogonal to the radius vector in spheres.
@@ -20,18 +21,19 @@ This file defines the affine subspace orthogonal to the radius vector at a point
 * `EuclideanGeometry.Sphere.orthRadius`: the affine subspace orthogonal to the radius vector at
   a point (the tangent space, if that point lies in the sphere; more generally, the polar of the
   inversion of that point in the sphere).
-
+* `EuclideanGeometry.Sphere.lineOrOrthRadius`: the line through two distinct points, or the
+  affine subspace orthogonal to the radius vector when the points coincide.
 -/
 
 @[expose] public section
-
 
 namespace EuclideanGeometry
 
 namespace Sphere
 
-open AffineSubspace Function RealInnerProductSpace
-open scoped Affine
+open AffineSubspace Function
+
+open scoped RealInnerProductSpace Affine
 
 variable {V P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
@@ -120,7 +122,7 @@ lemma orthRadius_injective (s : Sphere P) : Injective s.orthRadius :=
 lemma finrank_orthRadius [FiniteDimensional ℝ V] {s : Sphere P} {p : P} (hp : p ≠ s.center) :
     Module.finrank ℝ (s.orthRadius p).direction + 1 = Module.finrank ℝ V := by
   rw [orthRadius, add_comm, direction_mk']
-  convert! (ℝ ∙ (p -ᵥ s.center)).finrank_add_finrank_orthogonal
+  convert (ℝ ∙ (p -ᵥ s.center)).finrank_add_finrank_orthogonal
   exact (finrank_span_singleton (vsub_ne_zero.2 hp)).symm
 
 lemma orthRadius_map {s : Sphere P} (p : P) {f : P ≃ᵃⁱ[ℝ] P} (h : f s.center = s.center) :
@@ -209,7 +211,7 @@ lemma inter_orthRadius_eq_singleton_iff {s : Sphere P} {p q : P} :
       simpa [-neg_vsub_eq_vsub_rev] using hq'
     have hqq := (h' _).1 hq''
     rw [eq_comm, eq_vadd_iff_vsub_eq, eq_neg_iff_add_eq_zero, ← two_smul ℝ,
-      smul_eq_zero_iff_right (by norm_num), vsub_eq_zero_iff_eq] at hqq
+      smul_eq_zero_iff_right (by simp), vsub_eq_zero_iff_eq] at hqq
     refine ⟨hqq, ?_⟩
     subst hqq
     exact hq.1
@@ -252,7 +254,7 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
       · have hs' := (AddTorsor.subsingleton_iff V P).1 hs
         simp [hs, Metric.sphere_eq_empty_of_subsingleton (dist_nonneg.trans_lt h).ne']
       · simp only [orthRadius_center, top_coe, Set.inter_univ, not_true_eq_false, and_false,
-          not_subsingleton_iff_nontrivial.2 hs, or_self, iff_false, ← Set.nonempty_iff_ne_empty]
+          not_subsingleton_iff_nontrivial.2 hs, or_self, iff_false, Set.ne_empty_iff_nonempty]
         obtain ⟨v, hv⟩ := exists_norm_eq V (dist_nonneg.trans_lt h).le
         exact ⟨v +ᵥ s.center, by simp [hv]⟩
     · simp only [hp, not_false_eq_true, and_true]
@@ -280,7 +282,7 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
           obtain ⟨c', rfl⟩ := hv v'
           refine ⟨c' / c, ?_⟩
           simp [← hc, smul_smul, hc0]
-        simp only [hnf, hn, or_self, iff_false, ← Set.nonempty_iff_ne_empty]
+        simp only [hnf, hn, or_self, iff_false, Set.ne_empty_iff_nonempty]
         rw [ne_eq, ← Submodule.orthogonal_eq_bot_iff] at hb
         obtain ⟨v, hvm, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
         refine ⟨(√(s.radius ^ 2 - (dist p s.center) ^ 2) / ‖v‖) • v +ᵥ p, ?_⟩
@@ -292,19 +294,21 @@ lemma inter_orthRadius_eq_empty_iff {s : Sphere P} {p : P} :
         rw [sub_nonneg, sq_le_sq, abs_of_nonneg dist_nonneg]
         exact h.le.trans (le_abs_self _)
   · rw [inter_orthRadius_eq_singleton_of_dist_eq_radius h]
-    simp only [Set.singleton_ne_empty, h, lt_self_iff_false, ne_eq, false_and, and_false, false_or,
-      false_iff, not_and, not_not]
+    simp only [Set.singleton_nonempty, Set.Nonempty.ne_empty, h, lt_self_iff_false, ne_eq,
+      false_and, and_false, false_or, false_iff, not_and, not_not]
     intro hs
     rw [AddTorsor.subsingleton_iff V P] at hs
     rw [Subsingleton.elim p s.center] at h
     simpa using h.symm
   · simp [h, inter_orthRadius_eq_empty_of_radius_lt_dist]
 
-/-- In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
+/--
+In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
 lies within `s` and not at its center.
 
 This version provides expressions for those points in terms of an arbitrary vector in
-`s.orthRadius p` with norm `1`. -/
+`s.orthRadius p` with norm `1`.
+-/
 lemma inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one [hf2 : Fact (Module.finrank ℝ V = 2)]
     {s : Sphere P} {p : P} (hp : dist p s.center ≤ s.radius) (hpc : p ≠ s.center) {v : V}
     (hv : v ∈ (ℝ ∙ (p -ᵥ s.center))ᗮ) (hv1 : ‖v‖ = 1) :
@@ -316,7 +320,7 @@ lemma inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one [hf2 : Fact (Module.f
   have hf := finrank_orthRadius hpc
   rw [direction_orthRadius] at hf
   simp only [hf2.out, Nat.reduceEqDiff] at hf
-  rw [finrank_eq_one_iff_of_nonzero' ⟨v, hv⟩ (by simpa using hv0)] at hf
+  rw [finrank_eq_one_iff_of_ne_zero' ⟨v, hv⟩ (by simpa using hv0)] at hf
   have hvc : ∀ w ∈ (ℝ ∙ (p -ᵥ s.center))ᗮ, ∃ c : ℝ, c • v = w := by
     intro w hw
     simpa using hf ⟨w, hw⟩
@@ -341,17 +345,19 @@ lemma inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one [hf2 : Fact (Module.f
       rw [vadd_mem_inter_orthRadius_iff_norm_sq hr (Submodule.smul_mem _ _ hv)] <;>
       simp [norm_smul, hv1, hvp]
 
-/-- In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
+/--
+In 2D, the line defined by `s.orthRadius p` intersects `s` at at most two points so long as `p`
 lies within `s` and not at its center.
 
 This version provides expressions for those points in terms of an arbitrary vector in
-`s.orthRadius p`. -/
+`s.orthRadius p`.
+-/
 lemma inter_orthRadius_eq_of_dist_le_radius [hf2 : Fact (Module.finrank ℝ V = 2)]
     {s : Sphere P} {p : P} (hp : dist p s.center ≤ s.radius) (hpc : p ≠ s.center) {v : V}
     (hv : v ∈ (ℝ ∙ (p -ᵥ s.center))ᗮ) (hv0 : v ≠ 0) :
     (s ∩ s.orthRadius p : Set P) = {(√(s.radius ^ 2 - (dist p s.center) ^ 2) / ‖v‖) • v +ᵥ p,
       -(√(s.radius ^ 2 - (dist p s.center) ^ 2) / ‖v‖) • v +ᵥ p} := by
-  convert!
+  convert
     inter_orthRadius_eq_of_dist_le_radius_of_norm_eq_one hp hpc (v := ‖v‖⁻¹ • v)
       (Submodule.smul_mem _ _ hv) ?_ using 2
   · simp [div_eq_mul_inv, smul_smul]
@@ -385,26 +391,26 @@ lemma ncard_inter_orthRadius_le_two [hf2 : Fact (Module.finrank ℝ V = 2)]
   · simp [inter_orthRadius_eq_empty_of_radius_lt_dist h]
 
 open Classical in
-/-- The line through `p` and `q`, or the orthogonal radius (tangent) `s.orthRadius p`
-at `p` when `p = q`. -/
+/-- The line through `p` and `q`, or `s.orthRadius p` if `p = q`.
+
+This is typically used with `p` and `q` on `s` to represent the line containing a chord, with the
+tangent space at `p` as the limiting case when the two points coincide. -/
 noncomputable def lineOrOrthRadius (s : Sphere P) (p q : P) : AffineSubspace ℝ P :=
   if p = q then s.orthRadius p else line[ℝ, p, q]
 
 variable {s : Sphere P} {p q : P}
 
-@[simp]
-lemma lineOrOrthRadius_of_eq (h : p = q) : s.lineOrOrthRadius p q = s.orthRadius p := by
-  rw [lineOrOrthRadius, ite_eq_left h]
+@[simp] lemma lineOrOrthRadius_self (s : Sphere P) (p : P) :
+    s.lineOrOrthRadius p p = s.orthRadius p := ite_eq_left rfl
 
-@[simp]
-lemma lineOrOrthRadius_of_ne (h : p ≠ q) : s.lineOrOrthRadius p q = line[ℝ, p, q] := by
-  rw [lineOrOrthRadius, ite_eq_right h]
+@[simp] lemma lineOrOrthRadius_of_ne (h : p ≠ q) :
+    s.lineOrOrthRadius p q = line[ℝ, p, q] := ite_eq_right h
 
-lemma left_mem_lineOrOrthRadius : p ∈ s.lineOrOrthRadius p q := by
-  by_cases h : p = q <;> simp [lineOrOrthRadius, h, self_mem_orthRadius, left_mem_affineSpan_pair]
+@[simp] lemma left_mem_lineOrOrthRadius : p ∈ s.lineOrOrthRadius p q := by
+  by_cases h : p = q <;> simp [h, left_mem_affineSpan_pair]
 
-lemma right_mem_lineOrOrthRadius : q ∈ s.lineOrOrthRadius p q := by
-  by_cases h : p = q <;> simp [lineOrOrthRadius, h, self_mem_orthRadius, right_mem_affineSpan_pair]
+@[simp] lemma right_mem_lineOrOrthRadius : q ∈ s.lineOrOrthRadius p q := by
+  by_cases h : p = q <;> simp [h, right_mem_affineSpan_pair]
 
 lemma lineOrOrthRadius_comm : s.lineOrOrthRadius p q = s.lineOrOrthRadius q p := by
   rcases eq_or_ne p q with rfl | h
@@ -416,37 +422,25 @@ lemma lineOrOrthRadius_comm : s.lineOrOrthRadius p q = s.lineOrOrthRadius q p :=
 lemma notMem_lineOrOrthRadius_of_mem_sphere {A B C : P}
     (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ s) (hBA : B ≠ A) (hBC : B ≠ C) :
     B ∉ s.lineOrOrthRadius A C := by
-  by_cases hAC : A = C
-  · subst hAC
-    simp only [lineOrOrthRadius_of_eq, mem_orthRadius_iff_inner_left]
-    intro h
-    have := inner_pos_or_eq_of_dist_le_radius hA (mem_sphere.mp hB).le
-    rw [← neg_vsub_eq_vsub_rev, inner_neg_left, h, neg_zero, lt_self_iff_false, false_or] at this
-    exact hBA this.symm
-  · simp only [lineOrOrthRadius_of_ne hAC]
+  rcases eq_or_ne A C with rfl | hAC
+  · intro h
+    have hmem : B ∈ (s ∩ s.orthRadius A : Set P) := ⟨hB, by simpa using h⟩
+    rw [inter_orthRadius_eq_singleton_of_dist_eq_radius (mem_sphere.mp hA)] at hmem
+    exact hBA (Set.mem_singleton_iff.mp hmem)
+  · rw [lineOrOrthRadius_of_ne hAC]
     intro hB_mem
-    have hB_eq := (s.eq_or_eq_secondInter_iff_mem_of_mem_affineSpan_pair hA hB_mem).mpr hB
-    have hC_eq := (s.eq_or_eq_secondInter_iff_mem_of_mem_affineSpan_pair hA
-      (right_mem_affineSpan_pair ℝ A C)).mpr hC
-    rcases hB_eq with rfl | hB'
-    · exact hBA rfl
-    · rcases hC_eq with rfl | hC'
-      · exact hAC rfl
-      · exact hBC (hB'.trans hC'.symm)
+    exact (affineIndependent_iff_not_collinear_set.mp
+      (s.cospherical.affineIndependent_of_mem_of_ne hB hA hC hBA hBC hAC))
+      (collinear_insert_of_mem_affineSpan_pair hB_mem)
 
 /-- A point of the sphere lies on `s.lineOrOrthRadius A C` if and only if it is one of the
 endpoints `A` or `C`. -/
 lemma mem_lineOrOrthRadius_iff_of_mem_sphere {A B C : P}
     (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ s) :
     B ∈ s.lineOrOrthRadius A C ↔ B = A ∨ B = C := by
-  constructor
-  · intro h
-    by_contra hne
-    push Not at hne
-    exact notMem_lineOrOrthRadius_of_mem_sphere hA hB hC hne.1 hne.2 h
-  · rintro (rfl | rfl)
-    · exact left_mem_lineOrOrthRadius
-    · exact right_mem_lineOrOrthRadius
+  refine ⟨fun h ↦ ?_, by rintro (rfl | rfl) <;> simp⟩
+  by_contra! hne
+  exact notMem_lineOrOrthRadius_of_mem_sphere hA hB hC hne.1 hne.2 h
 
 end Sphere
 

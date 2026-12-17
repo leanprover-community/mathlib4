@@ -5,8 +5,12 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Analysis.SpecificLimits.Normed
+
+import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # A linear map which is locally an embedding is an embedding
@@ -16,6 +20,7 @@ Fix `𝕜` a `NontriviallyNormedField`, `E`, `F` two topological vector spaces o
 such that the restriction `V → F` is an embedding, then `f` itself is an embedding.
 
 Note that this result is false for topological groups, as shown by the following counterexamples:
+
 * first, in the group setting, there are local embeddings (even local homeomorphisms) which
   are not globally injective; an example is the quotient map `ℝ → 𝕋 := ℝ ⧸ ℤ`;
 * even if assume that `f` is globally injective, the theorem still fails. Consider for example
@@ -38,14 +43,14 @@ Note that this result is false for topological groups, as shown by the following
 
 ## TODO
 
-We will also need the fact that if the restriction `V → F` is a *closed* embedding, then
-`f : E → F` is a *closed* embedding. This will follow from the fact that a subgroup which is
+We will also need the fact that if the restriction `V → F` is a _closed_ embedding, then
+`f : E → F` is a _closed_ embedding. This will follow from the fact that a subgroup which is
 locally closed at `0` is in fact closed, which we don't have yet
 
-## Implementation details
+## Implementation notes
 
 The content of this file is essentially (variations of)
-[N. Bourbaki, *Théories Spectrales*, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023], except
+{cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1], except
 Bourbaki's proof is very specific to `𝕜 = ℝ` or `𝕜 = ℂ`, since it relies crucially on balanced
 sets being connected.
 
@@ -57,8 +62,7 @@ proof for more details.
 
 ## References
 
-* [N. Bourbaki, *Théories Spectrales*, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023]
-
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1]
 -/
 
 public section
@@ -74,7 +78,7 @@ variable (𝕜₁) in
 vector space topologies on `E`.
 
 Assume that there is a `t₁`-neighborhood of zero `V` such that the two topogies induce the
-same filter of neighborhoods of `0` *in the subspace `V`*. Then `t₁ = t₂`. -/
+same filter of neighborhoods of `0` _in the subspace `V`_. Then `t₁ = t₂`. -/
 lemma ContinuousSMul.topology_eq_of_nhds_inf_principal_eq (t₁ t₂ : TopologicalSpace E)
     [@IsTopologicalAddGroup E t₁ _] [@IsTopologicalAddGroup E t₂ _]
     [@ContinuousSMul 𝕜₁ E _ _ t₁] [@ContinuousSMul 𝕜₁ E _ _ t₂]
@@ -87,7 +91,7 @@ lemma ContinuousSMul.topology_eq_of_nhds_inf_principal_eq (t₁ t₂ : Topologic
   -- Note that, because `V ∈ 𝓕₁`, `H` may be rewritten as `𝓕₁ = 𝓕₂ ⊓ 𝓟 V`.
   replace H : 𝓕₁ = 𝓕₂ ⊓ 𝓟 V := by simpa [← H]
   -- Because both `t₁` and `t₂` are additive group topologies, it is enough to show `𝓕₁ = 𝓕₂`.
-  suffices 𝓕₁ = 𝓕₂ by rwa [IsTopologicalAddGroup.ext_iff] <;> infer_instance
+  suffices 𝓕₁ = 𝓕₂ by rwa [IsTopologicalAddGroup.ext_iff]
   -- If we can show that `V ∈ 𝓕₂` we are done, because then `𝓕₁ = 𝓕₂ ⊓ 𝓟 V = 𝓕₂`.
   suffices V ∈ 𝓕₂ by simpa [H]
   -- Hence, let us show that `V ∈ 𝓕₂`. Fix a scalar `c` with `0 < ‖c‖ < 1`.
@@ -126,7 +130,7 @@ variable (𝕜₁) in
 on `E` which are compatible with the vector space structure.
 
 Assume that there is a `t₁`-neighborhood of zero `V` such that the two topogies induce the
-same topology *on the subspace `V`*. Then `t₁ = t₂`. -/
+same topology _on the subspace `V`_. Then `t₁ = t₂`. -/
 lemma ContinuousSMul.topology_eq_of_induced_eq (t₁ t₂ : TopologicalSpace E)
     [@IsTopologicalAddGroup E t₁ _] [@IsTopologicalAddGroup E t₂ _]
     [@ContinuousSMul 𝕜₁ E _ _ t₁] [@ContinuousSMul 𝕜₁ E _ _ t₂]
@@ -147,7 +151,7 @@ lemma LinearMap.isInducing_of_restrict_nhds_zero {V : Set E}
   rw [isInducing_iff]
   -- Call `t₁` the original topology on `E`, and `t₂` the topology induced by `f`. Because
   -- `f` is linear, `t₂` is also a vector space topology.
-  have := topologicalAddGroup_induced f
+  have := isTopologicalAddGroup_induced f
   have := continuousSMul_inducedₛₗ f σ.isometry.continuous
   -- Because `Set.domRestrict V f` is an inducing, `t₁` and `t₂` induce the same topology
   -- on `V`, so we get `t₁ = t₂` from the lemmas above.

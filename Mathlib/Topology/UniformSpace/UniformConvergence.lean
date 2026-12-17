@@ -5,8 +5,10 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Topology.UniformSpace.Cauchy
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Uniform convergence
@@ -56,7 +58,9 @@ Uniform limit, uniform convergence, tends uniformly to
 
 noncomputable section
 
-open Topology Uniformity Filter Set Uniform
+open Filter Set Uniform
+
+open scoped Topology Uniformity
 
 variable {α β γ ι : Type*} [UniformSpace β]
 variable {F : ι → α → β} {f : α → β} {s s' : Set α} {x : α} {p : Filter ι} {p' : Filter α}
@@ -153,12 +157,25 @@ theorem TendstoUniformlyOnFilter.tendsto_at (h : TendstoUniformlyOnFilter F f p 
 theorem TendstoUniformlyOn.tendsto_at (h : TendstoUniformlyOn F f p s) (hx : x ∈ s) :
     Tendsto (fun n => F n x) p <| 𝓝 (f x) :=
   h.tendstoUniformlyOnFilter.tendsto_at
-    (le_principal_iff.mpr <| mem_principal.mpr <| singleton_subset_iff.mpr <| hx)
+    (le_principal_iff.mpr <| mem_principal.mpr <| singleton_subset_iff.mpr hx)
 
 /-- Uniform convergence implies pointwise convergence. -/
 theorem TendstoUniformly.tendsto_at (h : TendstoUniformly F f p) (x : α) :
     Tendsto (fun n => F n x) p <| 𝓝 (f x) :=
   h.tendstoUniformlyOnFilter.tendsto_at le_top
+
+/-- The family `F i x = f x` converges to `f` uniformly along any filters. -/
+theorem TendstoUniformlyOnFilter.const_left :
+    TendstoUniformlyOnFilter (Function.const ι f) f p p' :=
+  fun _U hU ↦ .of_forall fun _ ↦ refl_mem_uniformity hU
+
+/-- The family `F i x = f x` converges to `f` uniformly on the whole space. -/
+theorem TendstoUniformly.const_left : TendstoUniformly (Function.const ι f) f p :=
+  tendstoUniformly_iff_tendstoUniformlyOnFilter.mpr .const_left
+
+/-- The family `F i x = f x` converges to `f` uniformly on any set. -/
+theorem TendstoUniformlyOn.const_left : TendstoUniformlyOn (Function.const ι f) f p s :=
+  tendstoUniformlyOn_iff_tendstoUniformlyOnFilter.mpr .const_left
 
 theorem TendstoUniformlyOnFilter.mono_left {p'' : Filter ι} (h : TendstoUniformlyOnFilter F f p p')
     (hp : p'' ≤ p) : TendstoUniformlyOnFilter F f p'' p' := fun u hu =>
@@ -205,7 +222,7 @@ lemma tendstoUniformly_congr_inseparable {F' : ι → α → β}
 
 lemma tendstoUniformly_congr {F' : ι → α → β} (hF : F =ᶠ[p] F') :
     TendstoUniformly F f p ↔ TendstoUniformly F' f p :=
-  tendstoUniformly_congr_inseparable (hF.mono fun _ hx y => .of_eq (congrFun hx y))
+  tendstoUniformly_congr_inseparable (hF.mono fun _ hx y => .of_eq congr($hx y))
 
 theorem TendstoUniformlyOn.congr_inseparable_right {g : α → β} (hf : TendstoUniformlyOn F f p s)
     (hfg : ∀ x ∈ s, Inseparable (f x) (g x)) : TendstoUniformlyOn F g p s := by
@@ -320,7 +337,7 @@ theorem tendsto_prod_top_iff {c : β} :
   exact tendsto_prod_filter_iff
 
 /-- Uniform convergence on the empty set is vacuously true -/
-theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ => by simp
+@[simp] theorem tendstoUniformlyOn_empty : TendstoUniformlyOn F f p ∅ := fun u _ => by simp
 
 /-- Uniform convergence on a singleton is equivalent to regular convergence -/
 theorem tendstoUniformlyOn_singleton_iff_tendsto :

@@ -10,19 +10,20 @@ public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Rings with finite quotients
 
 A commutative ring is said to have finite quotients if, for any nonzero ideal `I` of `R`, the
 quotient `R ⧸ I` is finite.
 
 ## Main results
-- `Ring.HasFiniteQuotients.instDimensionLEOne`: A ring with finite quotients has dimension `≤ 1`.
-- `Ring.HasFiniteQuotients.instIsNoetherianRing` : A ring with finite quotients is noetherian.
-- `Ring.HasFiniteQuotients.of_module_finite`: Assume that `R` has finite quotients and that `S` is
-  a domain and a finite `R`-module. Then `S` has finite quotients.
-- `Ring.HasFiniteQuotients.instOfIsDomainOfFG`: A domain that is also a finite `ℤ`-module
-  has finite quotients.
 
+* `Ring.HasFiniteQuotients.instDimensionLEOne`: A ring with finite quotients has dimension `≤ 1`.
+* `Ring.HasFiniteQuotients.instIsNoetherianRing` : A ring with finite quotients is noetherian.
+* `Ring.HasFiniteQuotients.of_module_finite`: Assume that `R` has finite quotients and that `S` is
+  a domain and a finite `R`-module. Then `S` has finite quotients.
 -/
 
 public section
@@ -44,6 +45,11 @@ instance [Finite R] : Ring.HasFiniteQuotients R where
 section properties
 
 variable [HasFiniteQuotients R]
+
+/-- A quotient of a ring with finite quotients by a nonzero ideal is finite. -/
+instance {I : Ideal R} [NeZero I] :
+    Finite (R ⧸ I) :=
+  finiteQuotient (NeZero.ne I)
 
 /-- A nonzero prime ideal of a ring with finite quotients is maximal. -/
 theorem maximalOfPrime {P : Ideal R} [P.IsPrime] (hp : P ≠ ⊥) :
@@ -100,8 +106,22 @@ instance : HasFiniteQuotients ℤ where
     have : NeZero n := ⟨by simpa using hI⟩
     exact inferInstanceAs <| Finite (ℤ ⧸ Ideal.span {n})
 
-/-- A domain that is finitely generated has finite quotients. -/
-instance [IsDomain R] [Module.Finite ℤ R] : HasFiniteQuotients R :=
-  .of_module_finite ℤ R
-
 end Ring.HasFiniteQuotients
+
+namespace Ideal
+
+variable {S : Type*} [CommRing S] [Ring.HasFiniteQuotients S]
+
+lemma finiteIndex {I : Ideal S} (hI : I ≠ ⊥) : I.toAddSubgroup.FiniteIndex :=
+  AddSubgroup.finiteIndex_iff_finite_quotient.mpr (Ring.HasFiniteQuotients.finiteQuotient hI)
+
+@[deprecated (since := "2026-10-23")] alias finiteIndex' := finiteIndex
+
+lemma isFiniteRelIndex {I : Ideal S} (hI : I ≠ ⊥) (J : Ideal S) :
+    I.toAddSubgroup.IsFiniteRelIndex J.toAddSubgroup :=
+  have := finiteIndex hI
+  AddSubgroup.isFiniteRelIndex_of_finiteIndex
+
+@[deprecated (since := "2026-10-23")] alias isFiniteRelIndex' := isFiniteRelIndex
+
+end Ideal

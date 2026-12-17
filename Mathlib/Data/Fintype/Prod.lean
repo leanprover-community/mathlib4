@@ -8,19 +8,20 @@ module
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Fintype.EquivFin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # fintype instance for the product of two fintypes.
-
 -/
 
 public section
-
 
 open Function
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 open Finset
 

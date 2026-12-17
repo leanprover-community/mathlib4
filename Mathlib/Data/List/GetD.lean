@@ -7,7 +7,11 @@ Mario Carneiro
 module
 
 public import Mathlib.Data.List.Defs
-public import Mathlib.Logic.Basic
+
+import Mathlib.Basic.Logic.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # getD and getI
 

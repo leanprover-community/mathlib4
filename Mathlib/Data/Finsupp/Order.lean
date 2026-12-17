@@ -13,6 +13,9 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 public import Mathlib.Order.Preorder.Finsupp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pointwise order on finitely supported functions
 
@@ -24,18 +27,22 @@ This file lifts order structures on `α` to `ι →₀ α`.
   functions.
 -/
 
-public section
-
-noncomputable section
-
 open Finset
 
-variable {ι κ α β : Type*}
+public noncomputable section
+
+variable {ι κ α β M : Type*}
 
 namespace Finsupp
 
-/-! ### Order structures -/
+@[simp] lemma support_mapDomain_of_nonneg [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
+    [DecidableEq β] {x : α →₀ M} (hx : 0 ≤ x) (f : α → β) :
+    (mapDomain f x).support = x.support.image f := by
+  ext b
+  simp [mapDomain_apply, Finsupp.sum, single_apply]
+  grind [Finset.sum_eq_zero_iff_of_nonneg, Finsupp.le_def]
 
+/-! ### Order structures -/
 
 section Zero
 
@@ -70,7 +77,7 @@ theorem sum_pos' (h : ∀ i ∈ f.support, 0 ≤ g i (f i)) (hf : ∃ i ∈ f.su
 end IsOrderedCancelAddMonoid
 
 section Preorder
-variable [Preorder α] {f g : ι →₀ α} {i : ι} {a b : α}
+variable [Preorder α] {i : ι} {a b : α}
 
 @[simp, gcongr] lemma single_le_single : single i a ≤ single i b ↔ a ≤ b := by
   classical exact Pi.single_le_single
@@ -177,16 +184,16 @@ section SMulZeroClass
 variable [Zero α] [Preorder α] [Zero β] [Preorder β] [SMulZeroClass α β]
 
 instance instPosSMulMono [PosSMulMono α β] : PosSMulMono α (ι →₀ β) :=
-  PosSMulMono.lift _ coe_le_coe coe_smul
+  PosSMulMono.lift _ coe_le_coe FunLike.coe_smul
 
 instance instSMulPosMono [SMulPosMono α β] : SMulPosMono α (ι →₀ β) :=
-  SMulPosMono.lift _ coe_le_coe coe_smul coe_zero
+  SMulPosMono.lift _ coe_le_coe FunLike.coe_smul FunLike.coe_zero
 
 instance instPosSMulReflectLE [PosSMulReflectLE α β] : PosSMulReflectLE α (ι →₀ β) :=
-  PosSMulReflectLE.lift _ coe_le_coe coe_smul
+  PosSMulReflectLE.lift _ coe_le_coe FunLike.coe_smul
 
 instance instSMulPosReflectLE [SMulPosReflectLE α β] : SMulPosReflectLE α (ι →₀ β) :=
-  SMulPosReflectLE.lift _ coe_le_coe coe_smul coe_zero
+  SMulPosReflectLE.lift _ coe_le_coe FunLike.coe_smul FunLike.coe_zero
 
 end SMulZeroClass
 
@@ -194,15 +201,15 @@ section SMulWithZero
 variable [Zero α] [PartialOrder α] [Zero β] [PartialOrder β] [SMulWithZero α β]
 
 instance instPosSMulStrictMono [PosSMulStrictMono α β] : PosSMulStrictMono α (ι →₀ β) :=
-  PosSMulStrictMono.lift _ coe_le_coe coe_smul
+  PosSMulStrictMono.lift _ coe_le_coe FunLike.coe_smul
 
 instance instSMulPosStrictMono [SMulPosStrictMono α β] : SMulPosStrictMono α (ι →₀ β) :=
-  SMulPosStrictMono.lift _ coe_le_coe coe_smul coe_zero
+  SMulPosStrictMono.lift _ coe_le_coe FunLike.coe_smul FunLike.coe_zero
 
 -- `PosSMulReflectLT α (ι →₀ β)` already follows from the other instances
 
 instance instSMulPosReflectLT [SMulPosReflectLT α β] : SMulPosReflectLT α (ι →₀ β) :=
-  SMulPosReflectLT.lift _ coe_le_coe coe_smul coe_zero
+  SMulPosReflectLT.lift _ coe_le_coe FunLike.coe_smul FunLike.coe_zero
 
 end SMulWithZero
 
@@ -216,10 +223,6 @@ instance orderBot [IsBotZeroClass α] : OrderBot (ι →₀ α) where
 
 instance [IsBotZeroClass α] : IsBotZeroClass (ι →₀ α) where
   isBot_zero := isBot_bot
-
-@[deprecated _root_.bot_eq_zero (since := "2026-05-07")]
-protected theorem bot_eq_zero [IsBotZeroClass α] : (⊥ : ι →₀ α) = 0 :=
-  rfl
 
 variable [CanonicallyOrderedAdd α]
 
@@ -293,17 +296,19 @@ lemma mapDomain_tsub {f : ι → κ} (h : f.Injective) (f1 f2 : ι →₀ α) :
   by_cases! hy : y ∉ Set.range f
   · simp [mapDomain_of_notMem_range _ _ hy]
   · obtain ⟨x, rfl⟩ := hy
-    simp [mapDomain_apply h]
+    simp [h]
 
 lemma embDomain_tsub (f : ι ↪ κ) (f1 f2 : ι →₀ α) :
     (f1 - f2).embDomain f = f1.embDomain f - f2.embDomain f := by
   simp_rw [embDomain_eq_mapDomain, mapDomain_tsub f.injective]
 
-/-- The support of a sum is the union of the supports, when the coefficients satisfy
+/--
+The support of a sum is the union of the supports, when the coefficients satisfy
 `CanonicallyOrderedAdd`.
 
 In the case where the supports are disjoint, there is also `Finsupp.support_add_eq`,
-which holds in any `AddZeroClass`. -/
+which holds in any `AddZeroClass`.
+-/
 lemma support_add_eq_union {f1 f2 : ι →₀ α} [DecidableEq ι] :
     (f1 + f2).support = f1.support ∪ f2.support :=
   le_antisymm support_add <| Finset.union_subset

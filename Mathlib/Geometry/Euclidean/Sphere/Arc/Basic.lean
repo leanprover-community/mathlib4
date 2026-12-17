@@ -5,12 +5,12 @@ Authors: Li Jiale
 -/
 module
 
-public import Mathlib.Geometry.Euclidean.Angle.Sphere
-public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 public import Mathlib.Analysis.Convex.Side
-public import Mathlib.Geometry.Euclidean.Sphere.OrthRadius
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Geometry.Euclidean.Angle.Sphere
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Euclidean.Sphere.OrthRadius
 
 /-!
 # Arcs on spheres
@@ -614,7 +614,8 @@ returns that endpoint. -/
 lemma minorMidpoint_self {A : P}
     (hA : A ∈ s) (hr : s.radius ≠ 0) :
     minorMidpoint s A A = A := by
-  rw [minorMidpoint, ← two_smul ℝ (A -ᵥ s.center), norm_smul,
+  dsimp only [minorMidpoint]
+  rw [← two_smul ℝ (A -ᵥ s.center), norm_smul,
     Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
     norm_vsub_center_eq_radius hA, smul_smul,
     show s.radius / (2 * s.radius) * 2 = 1 by field_simp, one_smul, vsub_vadd]
@@ -763,7 +764,7 @@ lemma throughMidpoint_mem {A B C : P} (hA : A ∈ s) (hB : B ∈ s) (hC : C ∈ 
     refine div_mul_cancel₀ _ (norm_ne_zero_iff.mpr ?_)
     intro heq; apply hB_not_mem)
   · subst hAC
-    simp only [lineOrOrthRadius_of_eq, mem_orthRadius_iff_inner_left]
+    simp only [lineOrOrthRadius_self, mem_orthRadius_iff_inner_left]
     by_cases ha : A -ᵥ s.center = 0
     · have : A = s.center := vsub_eq_zero_iff_eq.mp ha
       have : s.radius = 0 := by rw [← mem_sphere.mp hA, this, dist_self]
@@ -813,7 +814,7 @@ lemma through_right [Fact (Module.finrank ℝ V = 2)] {A B C : P}
     have ht_ne : t ≠ 0 := by
       intro ht
       have := notMem_lineOrOrthRadius_of_mem_sphere hA hB hA hBA hBA
-      simp only [lineOrOrthRadius_of_eq] at this
+      simp only [lineOrOrthRadius_self] at this
       exact this (mem_orthRadius_iff_inner_left.mpr
         (by rwa [div_eq_zero_iff, inner_self_eq_zero, or_iff_left hrv_ne] at ht))
     have hcoeff : s.radius / ‖t • rv‖ * t ≠ 0 :=
@@ -925,7 +926,7 @@ lemma mem_interior_through [Fact (Module.finrank ℝ V = 2)] {A B C : P}
   have hB_not := notMem_lineOrOrthRadius_of_mem_sphere hA hB hC hBA hBC
   by_cases hAC : A = C
   · subst hAC
-    rw [lineOrOrthRadius_of_eq rfl, throughMidpoint_eq_antipodal_of_eq hA hB hBA]
+    rw [lineOrOrthRadius_self, throughMidpoint_eq_antipodal_of_eq hA hB hBA]
     set rv := A -ᵥ s.center with hrv_def
     have hrv_ne : rv ≠ 0 := by
       intro h
@@ -955,7 +956,7 @@ lemma mem_interior_through [Fact (Module.finrank ℝ V = 2)] {A B C : P}
       rw [mem_orthRadius_iff_inner_left, AffineEquiv.pointReflection_apply,
           vadd_vsub_assoc, hcA, inner_add_left, inner_neg_left] at h
       linarith [real_inner_self_pos.mpr hrv_ne]
-    · rwa [lineOrOrthRadius_of_eq rfl] at hB_not
+    · rwa [lineOrOrthRadius_self] at hB_not
   · unfold throughMidpoint
     rw [ite_eq_right hAC, lineOrOrthRadius_of_ne hAC]
     set d := C -ᵥ A with hd_def

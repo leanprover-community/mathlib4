@@ -5,11 +5,13 @@ Authors: Floris van Doorn
 -/
 module
 
-public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
-public import Mathlib.Algebra.Group.Equiv.Basic
-public import Mathlib.Algebra.Group.Even
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/
@@ -76,8 +78,7 @@ protected theorem tsub_right_inj (ha : AddLECancellable a) (hb : AddLECancellabl
 
 end AddLECancellable
 
-/-! #### Lemmas where addition is order-reflecting. -/
-
+/-! ## Lemmas where addition is order-reflecting. -/
 
 section Contra
 
@@ -95,7 +96,7 @@ variable (α)
 /-- A `CanonicallyOrderedAddCommMonoid` with ordered subtraction and order-reflecting addition is
 cancellative. This is not an instance as it would form a typeclass loop.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev CanonicallyOrderedAddCommMonoid.toAddCancelCommMonoid : AddCancelCommMonoid α :=
   { (by infer_instance : AddCommMonoid α) with
     add_left_cancel := fun a b c h => by
@@ -105,8 +106,7 @@ end Contra
 
 end CanonicallyOrderedAddCommMonoid
 
-/-! ### Lemmas in a linearly canonically ordered monoid. -/
-
+/-! ## Lemmas in a linearly canonically ordered monoid. -/
 
 section CanonicallyLinearOrderedAddCommMonoid
 
@@ -175,8 +175,7 @@ lemma tsub_tsub_eq_min (a b : α) : a - (a - b) = min a b := by
 
 end Contra
 
-/-! ### Lemmas about `max` and `min`. -/
-
+/-! ## Lemmas about `max` and `min`. -/
 
 theorem tsub_add_eq_max : a - b + b = max a b := by
   rcases le_total a b with h | h
@@ -203,7 +202,7 @@ lemma Even.tsub [AddLeftReflectLE α] {m n : α} (hm : Even m) (hn : Even n) :
 
 end CanonicallyLinearOrderedAddCommMonoid
 
-/-! ### `Sub` structure in linearly canonically ordered monoid using choice. -/
+/-! ## `Sub` structure in linearly canonically ordered monoid using choice. -/
 
 namespace CanonicallyOrderedAdd
 
