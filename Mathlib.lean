@@ -502,6 +502,7 @@ public import Mathlib.Algebra.Group.Submonoid.Support
 public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
+public import Mathlib.Algebra.Group.Subsemigroup.DirectedSupClosed
 public import Mathlib.Algebra.Group.Subsemigroup.Lemmas
 public import Mathlib.Algebra.Group.Subsemigroup.Membership
 public import Mathlib.Algebra.Group.Subsemigroup.MulOpposite
@@ -6346,6 +6347,10 @@ public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Order.CompleteLattice.Chain
 public import Mathlib.Order.CompleteLattice.Defs
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.CompactlyGenerated
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.Finset
+public import Mathlib.Order.CompleteLattice.DirectedSupClosed.Scott
 public import Mathlib.Order.CompleteLattice.Finset
 public import Mathlib.Order.CompleteLattice.Group
 public import Mathlib.Order.CompleteLattice.Lemmas
