@@ -186,6 +186,15 @@ instance PSigma.finEnumPropRight {β : α → Prop} [FinEnum α] [∀ a, Decidab
   FinEnum.ofEquiv { a // β a }
     ⟨fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨x, y⟩ => ⟨x, y⟩, fun ⟨_, _⟩ => rfl, fun ⟨_, _⟩ => rfl⟩
 
+instance PSigma.finEnumPropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
+    FinEnum (Σ' a, β a) :=
+  if h : ∃ a, β a then
+    let _ : Unique (Σ' a, β a) := uniqueOfSubsingleton ⟨h.1, h.2⟩
+    .ofEquiv _ (Equiv.equivPUnit.{_, 1} _)
+  else
+    let _ : IsEmpty (Σ' a, β a) := ⟨fun ⟨a, b⟩ => h ⟨a, b⟩⟩
+    .ofEquiv _ (Equiv.equivEmpty _)
+
 instance [DecidableEq α] (xs : List α) : FinEnum { x : α // x ∈ xs } := ofList xs.attach (by simp)
 
 instance (priority := 100) [FinEnum α] : Fintype α where
