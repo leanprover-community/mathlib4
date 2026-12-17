@@ -15,39 +15,34 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The convolution algebra `L¹(G)`
 
-Let `G` be a locally compact additive group with a Haar measure `μ`. We define the type synonym
-`MeasureTheory.L1Conv 𝕜 μ` of `L¹(G) = Lp 𝕜 1 μ`, and make it a non-unital normed ring under
-convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, commutative if `G` is.
+For a Haar measure `μ` on a locally compact additive group `G`, `MeasureTheory.L1Conv 𝕜 μ` is a
+type synonym of `Lp 𝕜 1 μ` whose multiplication is the convolution
+`(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`.
 
-## Main definitions and results
+## Main results
 
-* `MeasureTheory.L1Conv 𝕜 μ`: the type synonym of `Lp 𝕜 1 μ` whose multiplication is convolution.
-  `L1Conv.toConv` and `L1Conv.ofConv` convert between the two.
-* `MeasureTheory.L1Conv.instNonUnitalNormedRing`: `L¹(G)` is a non-unital normed ring under
-  convolution.
-* `MeasureTheory.L1Conv.coeFn_mul_of_hasCompactSupport`: on continuous functions with compact
-  support, the product is `MeasureTheory.convolution`.
-* `MeasureTheory.L1Conv.coeFn_mul`: if `G` is second countable, the product is
-  `MeasureTheory.convolution` almost everywhere.
-* `MeasureTheory.L1Conv.instNonUnitalNormedCommRing`: `L¹(G)` is commutative if `G` is.
+* `MeasureTheory.L1Conv.instNonUnitalNormedRing`: `L¹(G)` is a non-unital normed ring.
+* `MeasureTheory.L1Conv.instNonUnitalNormedCommRing`: it is commutative if `G` is.
+* `MeasureTheory.L1Conv.coeFn_mul`: if `G` is second countable, the product agrees a.e. with
+  `MeasureTheory.convolution`.
 
 ## Implementation notes
 
-We use a type synonym since `Lp 𝕜 1 μ` already has a pointwise `Star`, which is not the involution
-`f ↦ (x ↦ conj (f (-x)))` of the convolution algebra.
-
-The product is the `Lp 𝕜 1 μ`-valued Bochner integral `∫ y, f y • τ_y g ∂μ` of the translates
-`τ_y g = (x ↦ g (-y + x))` of `g`, rather than `MeasureTheory.convolution`.
+We use a type synonym because the pointwise `Star` on `Lp 𝕜 1 μ` is not the involution of the
+convolution algebra. The product is defined as the `Lp 𝕜 1 μ`-valued integral
+`∫ y, f y • τ_y g ∂μ`, where `τ_y g = (x ↦ g (-y + x))`.
 
 ## TODO
 
 * The involution `f ↦ (x ↦ conj (f (-x)))`, making `L¹(G)` a Banach `⋆`-algebra when `G` is
   commutative.
-* The multiplicative version, including the involution `f ↦ (x ↦ Δ(x⁻¹) conj (f x⁻¹))` for
-  non-unimodular groups, where `Δ` is `MeasureTheory.Measure.modularCharacter`.
+* The multiplicative version, whose involution involves `MeasureTheory.Measure.modularCharacter`.
 -/
 
 @[expose] public section
@@ -57,8 +52,7 @@ open scoped ENNReal Convolution
 
 namespace MeasureTheory
 
-/-- The type synonym of `L¹(G) = Lp 𝕜 1 μ` whose multiplication is the convolution with respect to
-`μ`. Use `L1Conv.toConv` and `L1Conv.ofConv` to convert between `Lp 𝕜 1 μ` and `L1Conv 𝕜 μ`. -/
+/-- A type synonym of `Lp 𝕜 1 μ`, with multiplication given by convolution with respect to `μ`. -/
 structure L1Conv (𝕜 : Type*) [NormedAddCommGroup 𝕜] {G : Type*} [MeasurableSpace G]
     (μ : Measure G) where
   /-- Converts an element of `Lp 𝕜 1 μ` to `L1Conv 𝕜 μ`. -/ toConv ::
@@ -247,8 +241,7 @@ section AddGroup
 variable [AddGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [BorelSpace G] {μ : Measure G} [μ.IsAddHaarMeasure]
 
-/-- The convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)` on `L¹(G)`, defined as the
-`L¹(G)`-valued integral of the translates `x ↦ g (-y + x)` of `g` against `f`. -/
+/-- The convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`, as an integral of translates of `g`. -/
 noncomputable instance : Mul (L1Conv 𝕜 μ) where
   mul f g := toConv (∫ y, f y • (DomAddAct.mk (-y) +ᵥ ofConv g) ∂μ)
 
