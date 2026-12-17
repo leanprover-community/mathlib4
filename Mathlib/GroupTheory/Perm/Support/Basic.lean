@@ -364,12 +364,49 @@ theorem surjOn_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆
 theorem bijOn_compl_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
     BijOn c sᶜ sᶜ := (bijOn_of_support_subset hcs).compl c.bijective
 
-theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : Set α}
-    [DecidablePred (· ∈ s)] (hg : ∀ x, g x ∈ s ↔ x ∈ s) :
-    ofSubtype (g.subtypePerm hg) = c ↔ c.support ⊆ s ∧
-      ∀ (hc' : ∀ x, c x ∈ s ↔ x ∈ s), c.subtypePerm hc' = g.subtypePerm hg := by
+theorem mapsTo_inter_right_support_of_eqOn_inter_support
+    (h : EqOn f g (f.support ∩ g.support)) :
+    MapsTo g (f.support ∩ g.support) (f.support ∩ g.support) :=
+  ((f.mapsTo_support.mono_left inter_subset_left).congr h).inter <|
+      g.mapsTo_support.mono_left inter_subset_right
+
+alias _root_.Set.EqOn.mapsTo_inter_right_support :=
+  mapsTo_inter_right_support_of_eqOn_inter_support
+
+theorem mapsTo_inter_left_support_of_eqOn_inter_support
+    (h : EqOn f g (f.support ∩ g.support)) :
+    MapsTo f (f.support ∩ g.support) (f.support ∩ g.support) :=
+  (f.mapsTo_support.mono_left inter_subset_left).inter <|
+      (g.mapsTo_support.mono_left inter_subset_right).congr h.symm
+
+alias _root_.Set.EqOn.mapsTo_inter_left_support :=
+  mapsTo_inter_left_support_of_eqOn_inter_support
+
+theorem eqOn_pow_inter_support_of_eqOn_inter_support
+    (h : Set.EqOn f g (f.support ∩ g.support)) (k : ℕ) :
+    Set.EqOn ⇑(f ^ k) ⇑(g ^ k) (f.support ∩ g.support) := by
+  induction k with
+  | zero => exact eqOn_refl id (f.support ∩ g.support)
+  | succ k ih => exact h.comp_left.trans (ih.comp_right h.mapsTo_inter_right_support)
+
+theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x)
+    (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x :=
+  eqOn_pow_inter_support_of_eqOn_inter_support h k
+
+theorem ofSubtypeSet_eq_iff {s : Set α} {g : Equiv.Perm s} {c : Equiv.Perm α}
+    [DecidablePred (· ∈ s)] : ofSubtype g = c ↔ ∃ (h : c.support ⊆ s),
+    g = c.subtypePerm (apply_mem_iff_of_support_subset h) := by
   grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem, subtypePerm_apply,
     apply_mem_iff_of_support_subset]
+
+theorem ofSubtype_eq_iff {p : α → Prop} {g : Equiv.Perm (Subtype p)} {c : Equiv.Perm α}
+    [DecidablePred p] : ofSubtype g = c ↔ ∃ (h : c.support ⊆ {x | p x}),
+    g = c.subtypePerm (apply_mem_iff_of_support_subset h) := ofSubtypeSet_eq_iff
+
+theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : Set α}
+    [DecidablePred (· ∈ s)] (hg : ∀ x, g x ∈ s ↔ x ∈ s) :
+    ofSubtype (g.subtypePerm hg) = c ↔ ∃ (h : c.support ⊆ s),
+    g.subtypePerm hg = c.subtypePerm (apply_mem_iff_of_support_subset h) := ofSubtypeSet_eq_iff
 
 theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
     (ofSubtype u).support = Subtype.val '' u.support := by
@@ -377,11 +414,6 @@ theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype
 
 theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α) (u : Perm (Subtype p)) :
     x ∈ (ofSubtype u).support ↔ ∃ (hx : p x), ⟨x, hx⟩ ∈ u.support := by simp [support_ofSubtype]
-
-theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x)
-    (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x := by
-  induction k with
-  | zero => simp | succ k hk => grind [apply_mem_support_iff, pow_succ, mul_apply]
 
 theorem support_prod_subset (l : List (Perm α)) : l.prod.support ⊆
     (l.map support).foldr (· ∪ ·) ⊥ := by induction l <;> grind [support_mul_subset_union]
