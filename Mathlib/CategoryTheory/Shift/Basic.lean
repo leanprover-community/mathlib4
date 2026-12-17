@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 public import Mathlib.CategoryTheory.Monoidal.Discrete
 public import Mathlib.CategoryTheory.Monoidal.End
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Shift
 
@@ -39,7 +42,6 @@ which are stated in lemmas like `shiftFunctorAdd'_assoc`, `shiftFunctorAdd'_zero
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Asymptotics.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of asymptotic relations
 
@@ -33,7 +36,7 @@ variable [SeminormedAddCommGroup E'] [SeminormedAddCommGroup F'] [SeminormedAddC
 variable {c c' c₁ c₂ : ℝ} {f : α → E} {g : α → F} {k : α → G}
 variable {f' : α → E'} {g' : α → F'} {f'' : α → E''} {l l' : Filter α}
 
-/-! ### NNNorm -/
+/-! ## NNNorm -/
 
 /-- `IsBigO` in terms of the non-negative norm. -/
 theorem isBigO_iff_nnNorm :
@@ -56,7 +59,7 @@ theorem isLittleO_iff_nnNorm :
 
 @[deprecated (since := "2026-10-31")] alias isLittleO_iff_nnnorm := isLittleO_iff_nnNorm
 
-/-! ### Conversions -/
+/-! ## Conversions -/
 
 theorem IsBigOWith.isBigO (h : IsBigOWith c l f g) : f =O[l] g := by
   rw [isBigO_iff_isBigOWith]; exact ⟨c, h⟩
@@ -137,7 +140,7 @@ theorem isLittleO_iff_nat_mul_le : f =o[l] g' ↔ ∀ n : ℕ, ∀ᶠ x in l, �
 theorem isLittleO_iff_nat_mul_le' : f' =o[l] g ↔ ∀ n : ℕ, ∀ᶠ x in l, ↑n * ‖f' x‖ ≤ ‖g x‖ :=
   isLittleO_iff_nat_mul_le_aux (Or.inl fun _x => norm_nonneg _)
 
-/-! ### Subsingleton -/
+/-! ## Subsingleton -/
 
 @[nontriviality]
 theorem isLittleO_of_subsingleton [Subsingleton E'] : f' =o[l] g' :=
@@ -151,7 +154,7 @@ section congr
 
 variable {f₁ f₂ : α → E} {g₁ g₂ : α → F}
 
-/-! ### Congruence -/
+/-! ## Congruence -/
 
 theorem isBigOWith_congr (hc : c₁ = c₂) (hf : f₁ =ᶠ[l] f₂) (hg : g₁ =ᶠ[l] g₂) :
     IsBigOWith c₁ l f₁ g₁ ↔ IsBigOWith c₂ l f₂ g₂ := by
@@ -252,7 +255,7 @@ instance transIsLittleOEventuallyEq :
 
 end congr
 
-/-! ### Filter operations and transitivity -/
+/-! ## Filter operations and transitivity -/
 
 theorem IsBigOWith.comp_tendsto (hcfg : IsBigOWith c l f g) {k : β → α} {l' : Filter β}
     (hk : Tendsto k l' l) : IsBigOWith c l' (f ∘ k) (g ∘ k) :=
@@ -360,6 +363,26 @@ theorem IsLittleO.trans {f : α → E} {g : α → F} {k : α → G} (hfg : f =o
 instance transIsLittleOIsLittleO :
     @Trans (α → E) (α → F) (α → G) (· =o[l] ·) (· =o[l] ·) (· =o[l] ·) where
   trans := IsLittleO.trans
+
+@[gcongr]
+theorem isBigO_imp_isBigO {f₁ f₂ : α → E'} {g₁ g₂ : α → F'} (hf : f₁ =O[l] f₂)
+    (hg : g₁ =O[l] g₂) (h : f₂ =O[l] g₁) : f₁ =O[l] g₂ :=
+  hf.trans (h.trans hg)
+
+@[gcongr]
+theorem isLittleO_imp_isLittleO {f₁ f₂ : α → E'} {g₁ g₂ : α → F'} (hf : f₁ =O[l] f₂)
+    (hg : g₁ =O[l] g₂) (h : f₂ =o[l] g₁) : f₁ =o[l] g₂ :=
+  hf.trans_isLittleO (h.trans_isBigO hg)
+
+@[gcongr strict]
+theorem isBigO_imp_isLittleO_left {f₁ f₂ : α → E} {g : α → F'} (hf : f₁ =o[l] f₂) :
+    f₂ =O[l] g → f₁ =o[l] g :=
+  hf.trans_isBigO
+
+@[gcongr strict]
+theorem isBigO_imp_isLittleO_right {f : α → E} {g₁ g₂ : α → F'} (hg : g₁ =o[l] g₂) :
+    f =O[l] g₁ → f =o[l] g₂ :=
+  (·.trans_isLittleO hg)
 
 theorem _root_.Filter.Eventually.trans_isBigO {f : α → E} {g : α → F'} {k : α → G}
     (hfg : ∀ᶠ x in l, ‖f x‖ ≤ ‖g x‖) (hgk : g =O[l] k) : f =O[l] k :=
@@ -498,7 +521,7 @@ protected theorem IsLittleO.insert [TopologicalSpace α] {x : α} {s : Set α} {
     {g' : α → F'} (h1 : g =o[𝓝[s] x] g') (h2 : g x = 0) : g =o[𝓝[insert x s] x] g' :=
   (isLittleO_insert h2).mpr h1
 
-/-! ### Simplification: norm -/
+/-! ## Simplification: norm -/
 
 section Norm
 
@@ -561,3 +584,11 @@ alias ⟨IsLittleO.of_norm_norm, IsLittleO.norm_norm⟩ := isLittleO_norm_norm
 end Norm
 
 end Asymptotics
+
+namespace Mathlib.Tactic.GCongr
+
+/-- See if the term is `f =o[l] g` and the goal is `f =O[l] g`. -/
+@[gcongr_forward] meta def exactIsBigOOfIsLittleO : ForwardExt where
+  eval h goal := do goal.assignIfDefEq (← Lean.Meta.mkAppM ``Asymptotics.IsLittleO.isBigO #[h])
+
+end Mathlib.Tactic.GCongr

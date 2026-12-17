@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Co-Cartesian morphisms
 
@@ -166,10 +169,12 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [IsStronglyCocartesian p f φ]
 
-/-- The universal property of a strongly co-Cartesian morphism.
+/--
+The universal property of a strongly co-Cartesian morphism.
 
 This lemma is more flexible with respect to non-definitional equalities than the field
-`universal_property'` of `IsStronglyCocartesian`. -/
+`universal_property'` of `IsStronglyCocartesian`.
+-/
 lemma universal_property {S' : 𝒮} {b' : 𝒳} (g : S ⟶ S') (f' : R ⟶ S') (hf' : f' = f ≫ g)
     (φ' : a ⟶ b') [IsHomLift p f' φ'] : ∃! χ : b ⟶ b', IsHomLift p g χ ∧ φ ≫ χ = φ' := by
   subst_hom_lift p f' φ'; clear a b R S
@@ -202,7 +207,6 @@ instance map_isHomLift : IsHomLift p g (map p f φ hf' φ') :=
 @[reassoc (attr := simp)]
 lemma fac : φ ≫ (map p f φ hf' φ') = φ' :=
   (Classical.choose_spec <| universal_property p f φ _ _ hf' φ').1.2
-
 
 /-- Given a diagram
 ```

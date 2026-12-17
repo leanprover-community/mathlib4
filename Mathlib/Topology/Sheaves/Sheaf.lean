@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sheaves.Presheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves
 
@@ -26,7 +29,6 @@ presheaves, and the fully faithful functor `Sheaf.forget : TopCat.Sheaf C X ⥤ 
 -/
 
 @[expose] public section
-
 
 universe w v u
 

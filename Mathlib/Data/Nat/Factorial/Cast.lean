@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cast of factorials
 
@@ -21,7 +24,6 @@ to `↑a - 1`, the other factor is `0` anyway.
 -/
 
 public section
-
 
 open Nat
 

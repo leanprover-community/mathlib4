@@ -46,8 +46,8 @@ and do not have `map (Int.castRingHom R)` interfering all the time.
 
 ## References
 
-[Lionel Ponton, *Roots of the Chebyshev polynomials: A purely algebraic
-approach*][ponton2020chebyshev]
+[Lionel Ponton, _Roots of the Chebyshev polynomials: A purely algebraic
+approach_][ponton2020chebyshev]
 
 ## TODO
 
@@ -129,7 +129,6 @@ theorem T_neg_one : T R (-1) = X := by
   rw [T]
   suffices 2 * X - X = X by simpa
   ring
-
 
 theorem T_two : T R 2 = 2 * X ^ 2 - 1 := by
   unfold T; simp [pow_two, mul_assoc]

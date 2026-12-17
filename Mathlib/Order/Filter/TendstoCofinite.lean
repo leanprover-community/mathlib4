@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Antidiag.Prod
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functions tending to the cofinite filter
 

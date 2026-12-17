@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith.Verification
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Util.ElabWithoutMVars
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `linarith`: solving linear arithmetic goals
 
@@ -24,7 +27,7 @@ where `R ∈ {<, ≤, =, ≥, >}`.
 Our goal is to determine if the inequalities in `S` are jointly satisfiable, that is, if there is
 an assignment of values to `x₁, ..., xₙ` such that every inequality in `S` is true.
 
-Specifically, we aim to show that they are *not* satisfiable. This amounts to proving a
+Specifically, we aim to show that they are _not_ satisfiable. This amounts to proving a
 contradiction. If our goal is also a linear inequality, we negate it and move it to a hypothesis
 before trying to prove `False`.
 
@@ -63,7 +66,7 @@ calls, and should be used sparingly. The default preprocessor set does not inclu
 
 There are two oracles that can be used in `linarith` so far.
 
-1. **Fourier-Motzkin elimination.**
+1. *Fourier-Motzkin elimination.*
   This technique transforms a set of inequalities in `n` variables to an equisatisfiable set in
   `n - 1` variables. Once all variables have been eliminated, we conclude that the original set was
   unsatisfiable iff the comparison `0 < 0` is in the resulting set.
@@ -75,7 +78,7 @@ There are two oracles that can be used in `linarith` so far.
   has [bugs](https://github.com/leanprover-community/mathlib4/issues/2717) and cannot handle
   large problems. You can use it with `linarith (oracle := .fourierMotzkin)`.
 
-2. **Simplex Algorithm (default).**
+2. *Simplex Algorithm (default).*
   This oracle reduces the search for an unsatisfiability certificate to some Linear Programming
   problem. The problem is then solved by a standard Simplex Algorithm. We use
   [Bland's pivot rule](https://en.wikipedia.org/wiki/Bland%27s_rule) to guarantee that the algorithm
@@ -105,7 +108,7 @@ An alternate oracle can be specified in the `LinarithConfig` object.
 A variant, `nlinarith`, adds an extra preprocessing step to handle some basic nonlinear goals.
 There is a hook in the `LinarithConfig` configuration object to add custom preprocessing routines.
 
-The certificate checking step is *not* by reflection. `linarith` converts the certificate into a
+The certificate checking step is _not_ by reflection. `linarith` converts the certificate into a
 proof term of type `False`.
 
 Some of the behavior of `linarith` can be inspected with the option
@@ -138,7 +141,6 @@ public meta section
 
 open Lean Elab Parser Tactic Meta
 open Batteries
-
 
 namespace Mathlib.Tactic.Linarith
 
@@ -423,7 +425,7 @@ this tactic is not complete for these theories and will not prove every true goa
 goals over arbitrary types that instantiate `CommRing`, `LinearOrder` and `IsStrictOrderedRing`.
 
 An example:
-```lean
+```code lean
 example (x y z : ℚ) (h1 : 2*x < 3*y) (h2 : -4*x + 2*z < 0)
         (h3 : 12*y - 4* z < 0) : False := by
   linarith
@@ -439,7 +441,7 @@ Disequality hypotheses require case splitting and are not normally considered
 `h1`, `h2`, `h3`, and proofs `t1`, `t2`, `t3`. It will ignore the rest of the local context.
 
 `linarith!` will use a stronger reducibility setting to try to identify atoms. For example,
-```lean
+```code lean
 example (x : ℚ) : id x ≥ x := by
   linarith
 ```
@@ -448,6 +450,7 @@ This can sometimes be expensive.
 
 `linarith (config := { .. })` takes a config object with five
 optional arguments:
+
 * `discharger` specifies a tactic to be used for reducing an algebraic equation in the
   proof stage. The default is `ring`. Other options include `simp` for basic
   problems.

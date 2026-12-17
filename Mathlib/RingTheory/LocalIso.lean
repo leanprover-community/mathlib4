@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.RingHom.OpenImmersion
 
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local isomorphisms
 
@@ -17,11 +20,11 @@ it is a standard open immersion.
 
 ## Main declarations
 
-- `Algebra.IsLocalIso`: The class of algebras that are locally standard open immersions.
+* `Algebra.IsLocalIso`: The class of algebras that are locally standard open immersions.
 
 We show that local isomorphisms are local, stable under composition and base change.
 
-## Implementation note
+## Implementation notes
 
 Most results in this file follow purely formally from the corresponding property of
 standard open immersion. We could use the `RingHom.Locally` API to obtain them, but
@@ -175,7 +178,8 @@ lemma iff_of_algEquiv [Algebra R T] (e : S ≃ₐ[R] T) : IsLocalIso R S ↔ IsL
 
 instance [Algebra R T] [IsLocalIso R S] : IsLocalIso T (T ⊗[R] S) := by
   rw [iff_span_isStandardOpenImmersion_eq_top, _root_.eq_top_iff,
-    ← Ideal.map_top Algebra.TensorProduct.includeRight, ← span_isStandardOpenImmersion_eq_top R S,
+    ← Ideal.map_top (RingHomClass.toRingHom Algebra.TensorProduct.includeRight),
+    ← span_isStandardOpenImmersion_eq_top R S,
     Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg
   apply Ideal.subset_span

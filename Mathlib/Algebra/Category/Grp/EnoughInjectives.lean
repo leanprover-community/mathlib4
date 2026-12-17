@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Module.CharacterModule
 import Mathlib.Algebra.Category.Grp.EpiMono
 import Mathlib.Algebra.Category.Grp.EquivalenceGroupAddGroup
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Category of abelian groups has enough injectives
 
@@ -18,9 +21,9 @@ injective presentation for `A`, hence category of abelian groups has enough inje
 
 ## Main results
 
-- `AddCommGrpCat.enoughInjectives` : the category of abelian groups (written additively) has
+* `AddCommGrpCat.enoughInjectives` : the category of abelian groups (written additively) has
   enough injectives.
-- `CommGrpCat.enoughInjectives` : the category of abelian groups (written multiplicatively) has
+* `CommGrpCat.enoughInjectives` : the category of abelian groups (written multiplicatively) has
   enough injectives.
 
 ## Implementation notes
@@ -41,13 +44,12 @@ open CharacterModule
 instance enoughInjectives : EnoughInjectives AddCommGrpCat.{u} where
   presentation A_ := Nonempty.intro
     { J := of <| (CharacterModule A_) → ULift.{u} (AddCircle (1 : ℚ))
-      injective := injective_of_divisible _
+      injective := injective_of_isDivisibleBy _
       f := ofHom ⟨⟨fun a i ↦ ULift.up (i a), by aesop⟩, by aesop⟩
       mono := (AddCommGrpCat.mono_iff_injective _).mpr <| (injective_iff_map_eq_zero _).mpr
         fun _ h0 ↦ eq_zero_of_character_apply (congr(ULift.down <| $h0 ·)) }
 
 end AddCommGrpCat
-
 
 namespace CommGrpCat
 

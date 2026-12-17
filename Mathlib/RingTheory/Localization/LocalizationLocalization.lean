@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Localizations of localizations
 
@@ -24,8 +27,6 @@ commutative ring, field of fractions
 
 @[expose] public section
 
-
-
 open Function
 
 namespace IsLocalization
@@ -34,7 +35,6 @@ section LocalizationLocalization
 
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) {S : Type*} [CommSemiring S] [Algebra R S]
 variable (N : Submonoid S) (T : Type*) [CommSemiring T] [Algebra R T]
-
 
 section
 

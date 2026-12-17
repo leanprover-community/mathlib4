@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hamming spaces
 
@@ -29,7 +32,6 @@ code.
 -/
 
 @[expose] public section
-
 
 section HammingDistNorm
 
@@ -264,7 +266,6 @@ instance (α) [Semiring α] (β : ι → Type*) [∀ i, AddCommMonoid (β i)] [�
   inferInstanceAs <| Module α (∀ i, β i)
 
 /-! API to/from the type synonym. -/
-
 
 /-- `Hamming.toHamming` is the identity function to the `Hamming` of a type. -/
 @[match_pattern]
