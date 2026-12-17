@@ -340,15 +340,15 @@ theorem isAdjointPair_iff_comp_eq_compl₂
     IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
   ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
+theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
+  simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
+
 theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : N → N) :=
   fun _ _ ↦ rfl
 
 theorem isAdjointPair_one :
     IsAdjointPair B B (1 : Module.End R₁ M) (1 : Module.End S₁ N) :=
   isAdjointPair_id
-
-theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
-  simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
 
 theorem IsAdjointPair.add {f f' : M → M'} {g g' : N' → N}
     (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' f' g') :
