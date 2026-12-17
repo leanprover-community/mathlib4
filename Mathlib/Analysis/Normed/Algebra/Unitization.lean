@@ -258,6 +258,9 @@ lemma nnNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖₊ = ‖a‖₊ :=
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_inr := nnNorm_inr
 
+lemma eNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ₑ = ‖a‖ₑ := by
+  simp [eNorm_eq_nnNorm, nnNorm_inr]
+
 lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm (inrNonUnitalAlgHom 𝕜 A) norm_inr
 

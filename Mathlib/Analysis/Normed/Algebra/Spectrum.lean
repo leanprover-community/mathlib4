@@ -109,6 +109,12 @@ alias spectrum.SpectralRadius.of_subsingleton := spectralRadius_of_subsingleton
 theorem spectralRadius_zero : spectralRadius 𝕜 (0 : A) = 0 := by
   simp [spectralRadius_def]
 
+@[simp]
+theorem AlgEquiv.spectralRadius_eq {F B : Type*} [NonUnitalRing B] [Module 𝕜 B]
+    [EquivLike F A B] [AlgEquivClass F 𝕜 A B] (f : F) (a : A) :
+    spectralRadius 𝕜 (f a) = spectralRadius 𝕜 a := by
+  simp [spectralRadius_def]
+
 @[deprecated (since := "2026-11-10")]
 alias spectrum.spectralRadius_zero := spectralRadius_zero
 

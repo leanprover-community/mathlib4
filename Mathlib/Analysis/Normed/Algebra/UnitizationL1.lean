@@ -83,6 +83,10 @@ lemma unitization_nnNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖₊ 
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_inr := unitization_nnNorm_inr
 
+@[simp]
+lemma unitization_eNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖ₑ = ‖x‖ₑ := by
+  simp [eNorm_eq_nnNorm]
+
 lemma unitization_isometry_inr : Isometry fun x : A ↦ toLp 1 (x : Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm
     ((WithLp.linearEquiv 1 𝕜 (Unitization 𝕜 A)).symm.comp <| Unitization.inrHom 𝕜 𝕜 A)
