@@ -32,11 +32,6 @@ def FixedPoints.addSubmonoid : AddSubmonoid α where
 lemma FixedPoints.mem_addSubmonoid (a : α) : a ∈ addSubmonoid M α ↔ ∀ m : M, m • a = a :=
   Iff.rfl
 
-variable {M α} in
-lemma FixedPoints.mem_fixedPoints_of_mem_addSubmonoid {a : α} (ha : a ∈ addSubmonoid M α) :
-    a ∈ MulAction.fixedPoints M α :=
-  MulAction.mem_fixedPoints.mpr ((mem_addSubmonoid M α a).mp ha)
-
 end AddMonoid
 
 section AddGroup
@@ -57,3 +52,35 @@ lemma FixedPoints.addSubgroup_toAddSubmonoid :
   rfl
 
 end AddGroup
+
+namespace MulAction.fixedPoints
+
+variable {M α}
+
+instance [AddMonoid α] [DistribMulAction M α] : AddMonoid (fixedPoints M α) :=
+  inferInstanceAs <| AddMonoid (FixedPoints.addSubmonoid M α)
+
+instance [AddCommMonoid α] [DistribMulAction M α] : AddCommMonoid (fixedPoints M α) :=
+  inferInstanceAs <| AddCommMonoid (FixedPoints.addSubmonoid M α)
+
+instance [AddGroup α] [DistribMulAction M α] : AddGroup (fixedPoints M α) :=
+  inferInstanceAs <| AddGroup (FixedPoints.addSubgroup M α)
+
+instance [AddCommGroup α] [DistribMulAction M α] : AddCommGroup (fixedPoints M α) :=
+  inferInstanceAs <| AddCommGroup (FixedPoints.addSubgroup M α)
+
+@[simp, norm_cast]
+theorem coe_zero [AddMonoid α] [DistribMulAction M α] : ((0 : fixedPoints M α) : α) = 0 :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_add [AddMonoid α] [DistribMulAction M α] (a b : fixedPoints M α) :
+    ((a + b : fixedPoints M α) : α) = a + b :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_neg [AddGroup α] [DistribMulAction M α] (a : fixedPoints M α) :
+    ((-a : fixedPoints M α) : α) = -(a : α) :=
+  rfl
+
+end MulAction.fixedPoints

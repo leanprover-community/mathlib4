@@ -192,11 +192,6 @@ def FixedPoints.submonoid : Submonoid α where
 lemma FixedPoints.mem_submonoid (a : α) : a ∈ submonoid M α ↔ ∀ m : M, m • a = a :=
   Iff.rfl
 
-variable {M α} in
-lemma FixedPoints.mem_fixedPoints_of_mem_submonoid {a : α} (ha : a ∈ submonoid M α) :
-    a ∈ MulAction.fixedPoints M α :=
-  MulAction.mem_fixedPoints.mpr ((mem_submonoid M α a).mp ha)
-
 instance : SMulCommClass M (FixedPoints.submonoid M α) α where
   smul_comm g x y := by simp_rw [Submonoid.smul_def, smul_eq_mul, smul_mul', x.property g]
 
@@ -223,7 +218,41 @@ lemma subgroup_toSubmonoid : (FixedPoints.subgroup M α).toSubmonoid = submonoid
   rfl
 
 end FixedPoints
+
 end Group
+
+namespace MulAction.fixedPoints
+
+variable {M α}
+
+instance [Monoid α] [MulDistribMulAction M α] : Monoid (fixedPoints M α) :=
+  inferInstanceAs <| Monoid (FixedPoints.submonoid M α)
+
+instance [CommMonoid α] [MulDistribMulAction M α] : CommMonoid (fixedPoints M α) :=
+  inferInstanceAs <| CommMonoid (FixedPoints.submonoid M α)
+
+instance [Group α] [MulDistribMulAction M α] : Group (fixedPoints M α) :=
+  inferInstanceAs <| Group (FixedPoints.subgroup M α)
+
+instance [CommGroup α] [MulDistribMulAction M α] : CommGroup (fixedPoints M α) :=
+  inferInstanceAs <| CommGroup (FixedPoints.subgroup M α)
+
+@[simp, norm_cast]
+theorem coe_one [Monoid α] [MulDistribMulAction M α] : ((1 : fixedPoints M α) : α) = 1 :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_mul [Monoid α] [MulDistribMulAction M α] (a b : fixedPoints M α) :
+    ((a * b : fixedPoints M α) : α) = a * b :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_inv [Group α] [MulDistribMulAction M α] (a : fixedPoints M α) :
+    ((a⁻¹ : fixedPoints M α) : α) = (a : α)⁻¹ :=
+  rfl
+
+end MulAction.fixedPoints
+
 end FixedPoints
 
 namespace MulAction
