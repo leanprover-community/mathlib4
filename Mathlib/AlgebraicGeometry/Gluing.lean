@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.LocallyDirected
 public import Mathlib.CategoryTheory.MorphismProperty.Local
 public import Mathlib.Geometry.RingedSpace.PresheafedSpace.Gluing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gluing Schemes
 
@@ -71,8 +74,8 @@ namespace Scheme
 1. An index type `J`
 2. A scheme `U i` for each `i : J`.
 3. A scheme `V i j` for each `i j : J`.
-  (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
-  limits library easier.)
+   (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
+   limits library easier.)
 4. An open immersion `f i j : V i j ⟶ U i` for each `i j : ι`.
 5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
