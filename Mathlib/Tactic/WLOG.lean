@@ -56,7 +56,8 @@ structure WLOGResult where
   * `negHypFVarId`: `h : ¬ P`, the assumption that `P` does not hold
   -/
   reductionFVarIds : FVarId × FVarId
-  /-- The original goal with the additional assumption `h : P`. -/
+  /-- The original goal with the additional assumption `h : P`, and without the hypotheses in
+  `replacedFVarIds`. -/
   hypothesisGoal   : MVarId
   /-- The `FVarId` of the hypothesis `h` in `hypothesisGoal` -/
   hypothesisFVarId : FVarId
@@ -64,28 +65,12 @@ structure WLOGResult where
   `reductionGoal`, which are still present in the context of `reductionGoal` (but not necessarily
   `hypothesisGoal`). -/
   revertedFVarIds  : Array FVarId
+  /-- The array of `FVarId`s of the replaced hypotheses and their forward dependencies. They are
+  present in the context of `reductionGoal`, but absent from the type of `H` and from the context
+  of `hypothesisGoal`. -/
+  replacedFVarIds  : Array FVarId
 
-/-- `HType` must be formed in `MkBinding.M`, where we cannot throw custom errors. Instead, we
-run that computation in `ExceptT HTypeError`; this type describes what went wrong, together with all
-the data needed to produce an error message once we are back in `TacticM`. -/
-private inductive HTypeError where
-  /-- The replaced fvars `notGeneralized` are not among the fvars `generalized` that would be
-  reverted without `replacing`. -/
-  | unreplaceable (notGeneralized generalized : Array FVarId) : HTypeError
-  /-- The statement `HSuffix` depended on the replaced fvars `offending`, so it cannot be stated
-  once they have been removed from the context. -/
-  | illFormed (HSuffix : Expr) (offending : Array FVarId) : HTypeError
-
-private instance : ToMessageData HTypeError where
-  toMessageData
-    | .unreplaceable notGeneralized generalized =>
-      m!"replaced hypotheses{indentD (notGeneralized.map Expr.fvar).toList}\n\
-        were expected to depend on the generalized hypotheses\
-        {indentD (generalized.map Expr.fvar).toList}"
-    | .illFormed HSuffix offending =>
-      m!"the statement{indentExpr HSuffix}\n\
-        depends on the replaced hypotheses{indentD (offending.map Expr.fvar).toList}"
-
+/- TODO: lower to `MetaM` by taking the hypotheses as `FVarId`s. -/
 /-- `wlog goal h P generalized replaced H` will return two goals: the `hypothesisGoal`, which adds
 an assumption `h : P` to the context of `goal`, and the `reductionGoal`, which requires showing that
 the case `h : ¬ P` can be reduced to the case where `P` holds (typically by symmetry).
