@@ -1131,6 +1131,11 @@ theorem map_mul_left_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [Mu
     (f : F) (a b : M) (n : ℕ) : f ((a * ·)^[n] b) = (f a * ·)^[n] (f b) :=
   Function.Semiconj.iterate_right (map_mul f a) n b
 
+@[to_additive]
+theorem map_mul_right_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((· * a)^[n] b) = (· * f a)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f · a) n b
+
 @[to_additive (attr := simp)]
 lemma iterate_map_mul {M F : Type*} [Mul M] [FunLike F M M] [MulHomClass F M M]
     (f : F) (n : ℕ) (x y : M) :
