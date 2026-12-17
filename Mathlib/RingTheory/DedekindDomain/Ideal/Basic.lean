@@ -121,8 +121,9 @@ theorem PrimeSpectrum.exists_multiset_prod_cons_le_and_prod_not_le (hNF : ¬IsFi
       exact hZP0
 
 namespace FractionalIdeal
+variable {I : Ideal A}
 
-lemma not_inv_le_one_of_ne_bot {I : Ideal A} (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) :
+lemma not_inv_le_one_of_ne_bot (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) :
     ¬(I⁻¹ : FractionalIdeal A⁰ K) ≤ 1 := by
   have hNF : ¬IsField A := fun h ↦ letI := h.toField; (eq_bot_or_eq_top I).elim hI0 hI1
   wlog hM : I.IsMaximal generalizing I
@@ -163,7 +164,7 @@ lemma not_inv_le_one_of_ne_bot {I : Ideal A} (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤)
     have := Ideal.mem_span_singleton'.mpr ⟨x', IsFractionRing.injective A K h₂_abs⟩
     contradiction
 
-private theorem mul_inv_cancel_of_le_one {I : Ideal A} (hI0 : I ≠ ⊥)
+private theorem mul_inv_cancel_of_le_one (hI0 : I ≠ ⊥)
     (hI : (I * (I : FractionalIdeal A⁰ K)⁻¹)⁻¹ ≤ 1) : I * (I : FractionalIdeal A⁰ K)⁻¹ = 1 := by
   -- We'll show a contradiction with `exists_notMem_one_of_ne_bot`:
   -- `J⁻¹ = (I * I⁻¹)⁻¹` cannot have an element `x ∉ 1`, so it must equal `1`.
