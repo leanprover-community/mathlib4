@@ -337,15 +337,17 @@ lemma rank_mul_eq_left_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R
     (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
   rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
 
-theorem rank_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
+theorem rank_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Finite m]
     [LinearOrder m] {A : Matrix m m R} (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) :
-    A.rank = Fintype.card m :=
-  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+    A.rank = Nat.card m := by
+  have := Fintype.ofFinite m
+  simpa [Nat.card_eq_fintype_card] using rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
 
-theorem rank_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
+theorem rank_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Finite m]
     [LinearOrder m] {A : Matrix m m R} (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) :
-    A.rank = Fintype.card m :=
-  rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+    A.rank = Nat.card m := by
+  have := Fintype.ofFinite m
+  simpa [Nat.card_eq_fintype_card] using rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
 
 theorem rank_submatrix_le [Semiring R]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) (h : A.eRank ≠ ⊤) :
@@ -393,15 +395,15 @@ theorem card_le_eRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
   A.card_le_eRank_of_det_submatrix_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
 
 theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
-    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    [Finite l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
-    Fintype.card l ≤ A.rank :=
+    Nat.card l ≤ A.rank :=
   (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_rank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite n]
-    [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    [Finite l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
-    Fintype.card l ≤ A.rank :=
+    Nat.card l ≤ A.rank :=
   (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_cRank_of_isLowerTriangular [CommRing R] [IsDomain R] [Fintype l] [LinearOrder l]
