@@ -76,14 +76,6 @@ theorem polyMod_mul_polyMod_of_mulModCheck {b p : ℕ} {f g h q r c : List ℕ}
   simpa [polyMod] using
     congr(Ideal.Quotient.mk (Ideal.span {ofCoeffListZMod p f}) (($key).map (Nat.castRingHom _)))
 
-theorem pow_eq_of_eq_two_mul {M : Type*} [Monoid M] {x y z : M} {m n : ℕ} (hn : n = 2 * m)
-    (hy : x ^ m = y) (hz : y * y = z) : x ^ n = z := by
-  rw [hn, two_mul, pow_add, hy, hz]
-
-theorem pow_eq_of_eq_two_mul_add_one {M : Type*} [Monoid M] {x y z w : M} {m n : ℕ}
-    (hn : n = 2 * m + 1) (hy : x ^ m = y) (hz : y * y = z) (hw : z * x = w) : x ^ n = w := by
-  rw [hn, pow_succ, two_mul, pow_add, hy, hz, hw]
-
 end Mathlib.Tactic.PolynomialIrred
 
 end
@@ -153,11 +145,9 @@ partial def evalPow (g : CoeffListLit) (e : ℕ) :
     let ⟨y, hy⟩ := evalPow g e₂
     let ⟨z, hz⟩ := evalMul p fp fpQ y y
     if e % 2 = 0 then
-      have he : Q($e = 2 * $e₂) := (q(Eq.refl $e) : Expr)
-      ⟨z, q(pow_eq_of_eq_two_mul $he $hy $hz)⟩
+      ⟨z, (q(Ring.Common.pow_bit0 $hy $hz) : Expr)⟩
     else
-      have he : Q($e = 2 * $e₂ + 1) := (q(Eq.refl $e) : Expr)
       let ⟨w, hw⟩ := evalMul p fp fpQ z g
-      ⟨w, q(pow_eq_of_eq_two_mul_add_one $he $hy $hz $hw)⟩
+      ⟨w, (q(Ring.Common.pow_bit1 $hy $hz $hw) : Expr)⟩
 
 end Mathlib.Tactic.PolynomialIrred
