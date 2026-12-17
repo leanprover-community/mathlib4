@@ -162,7 +162,13 @@ theorem MonoidHom.commProb_le_commProb_of_surjective {G' : Type*} [Group G']
     apply commProb_nonneg
 
 variable {G}
-variable [Finite G] (H : Subgroup G)
+variable (H : Subgroup G)
+
+theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
+    commProb G ≤ commProb (G ⧸ H) :=
+  (QuotientGroup.mk' H).commProb_le_commProb_of_surjective _ QuotientGroup.mk_surjective
+
+variable [Finite G]
 
 theorem Subgroup.commProb_subgroup_le : commProb H ≤ commProb G * (H.index : ℚ) ^ 2 := by
   /- After rewriting with `commProb_def`, we reduce to showing that `G` has at least as many
@@ -184,10 +190,6 @@ theorem Subgroup.commProb_quotient_le [H.Normal] : commProb (G ⧸ H) ≤ commPr
     exact ConjClasses.map_surjective Quotient.mk''_surjective
   · exact Nat.cast_ne_zero.mpr Finite.card_pos.ne'
   · exact Nat.cast_pos.mpr Finite.card_pos
-
-theorem Subgroup.commProb_le_commProb_quotient [H.Normal] :
-    commProb G ≤ commProb (G ⧸ H) :=
-  (QuotientGroup.mk' H).commProb_le_commProb_of_surjective QuotientGroup.mk_surjective
 
 variable (G)
 
