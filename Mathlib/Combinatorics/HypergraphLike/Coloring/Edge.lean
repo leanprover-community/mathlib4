@@ -5,10 +5,7 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Combinatorics.Hypergraph.Basic
 public import Mathlib.Combinatorics.HypergraphLike.Basic
-public import Mathlib.Order.Lattice.Nat
-public import Mathlib.SetTheory.Cardinal.NatCard
 
 /-!
 # Coloring of a hypergraph
