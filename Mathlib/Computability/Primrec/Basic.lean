@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Basic.Denumerable
+public import Mathlib.Data.Nat.Dist
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # The primitive recursive functions
@@ -113,6 +115,10 @@ theorem mul : Nat.Primrec (unpaired (· * ·)) :=
 theorem pow : Nat.Primrec (unpaired (· ^ ·)) :=
   (prec (const 1) (mul.comp (pair (right.comp right) left))).of_eq fun p => by
     simp; induction p.unpair.2 <;> simp [*, Nat.pow_succ]
+
+protected theorem factorial : Nat.Primrec (·!) :=
+  (prec1 1 (mul.comp (pair (Primrec.succ.comp left) right))).of_eq fun n ↦ by
+    simp; induction n <;> simp [*, Nat.factorial_succ]
 
 end Primrec
 
@@ -593,8 +599,17 @@ theorem nat_add : Primrec₂ ((· + ·) : ℕ → ℕ → ℕ) :=
 theorem nat_sub : Primrec₂ ((· - ·) : ℕ → ℕ → ℕ) :=
   Primrec₂.unpaired'.1 Nat.Primrec.sub
 
+theorem nat_dist : Primrec₂ Nat.dist :=
+  nat_add.comp nat_sub nat_sub.swap
+
 theorem nat_mul : Primrec₂ ((· * ·) : ℕ → ℕ → ℕ) :=
   Primrec₂.unpaired'.1 Nat.Primrec.mul
+
+theorem nat_pow : Primrec₂ ((· ^ ·) : ℕ → ℕ → ℕ) :=
+  Primrec₂.unpaired'.1 Nat.Primrec.pow
+
+theorem nat_factorial : Primrec Nat.factorial :=
+  Primrec.nat_iff.2 Nat.Primrec.factorial
 
 theorem cond {c : α → Bool} {f : α → σ} {g : α → σ} (hc : Primrec c) (hf : Primrec f)
     (hg : Primrec g) : Primrec fun a => bif (c a) then (f a) else (g a) :=
@@ -726,6 +741,13 @@ theorem nat_mod : Primrec₂ ((· % ·) : ℕ → ℕ → ℕ) :=
   (nat_sub.comp fst (nat_mul.comp snd nat_div)).to₂.of_eq fun m n => by
     apply Nat.sub_eq_of_eq_add
     simp [add_comm (m % n), Nat.div_add_mod]
+
+theorem nat_dvd : PrimrecRel ((· ∣ ·) : ℕ → ℕ → Prop) :=
+  Primrec₂.primrecRel ((nat_casesOn nat_mod.swap (const true) (const false).to₂).of_eq fun p => by
+    dsimp [swap]
+    rcases e : p.2 % p.1 with - | n
+    · simp [Nat.dvd_of_mod_eq_zero e]
+    · simp_all [Nat.dvd_iff_mod_eq_zero])
 
 theorem nat_bodd : Primrec Nat.bodd :=
   (Primrec.beq.comp (nat_mod.comp .id (const 2)) (const 1)).of_eq fun n => by
