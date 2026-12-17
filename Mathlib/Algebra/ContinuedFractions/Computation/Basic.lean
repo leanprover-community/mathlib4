@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.ContinuedFractions.Basic
 public import Mathlib.Algebra.Order.Floor.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computable Continued Fractions
 
@@ -53,7 +56,7 @@ with a head term (`seq1`) is then transformed to a generalized continued fractio
 
 ## References
 
-* https://en.wikipedia.org/wiki/Continued_fraction
+* {url}`https://en.wikipedia.org/wiki/Continued_fraction`
 
 ## Tags
 

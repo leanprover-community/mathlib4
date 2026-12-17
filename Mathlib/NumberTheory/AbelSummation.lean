@@ -11,6 +11,9 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Abel's summation formula
 
@@ -37,7 +40,7 @@ Primed versions of the three results above are also stated for when the endpoint
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Abel%27s_summation_formula>
+* {url}`https://en.wikipedia.org/wiki/Abel%27s_summation_formula`
 -/
 
 public section
