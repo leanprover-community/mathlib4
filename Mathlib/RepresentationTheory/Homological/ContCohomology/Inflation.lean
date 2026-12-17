@@ -101,15 +101,16 @@ variable [TopologicalSpace R] (N : Subgroup G) [N.Normal] (R)
 
 namespace TopRep
 
+variable {R} in
+/-- The `G ⧸ N`-representation induced by a `G`-representation `A` on its `N`-invariants. -/
+abbrev relInvariants (A : TopRep R G) : TopRep R (G ⧸ N) := TopRep.of (A.ρ.relInvariantsInfl N)
+
 /-- The functor `TopRep R G ⥤ TopRep R (G ⧸ N)` sending a topological representation of `G` to
 the induced representation of `G ⧸ N` on its `N`-invariants. -/
 @[implicit_reducible, simps]
 def relInvariantsFunctor : TopRep R G ⥤ TopRep R (G ⧸ N) where
-  obj A := TopRep.of (A.ρ.relInvariantsInfl N)
+  obj A := A.relInvariants N
   map f := TopRep.ofHom (relInvariantsIntertwining' _ _ N f.hom)
-
-variable {R} in
-abbrev relInvariants (A : TopRep R G) : TopRep R (G ⧸ N) := (relInvariantsFunctor R N).obj A
 
 variable {R} in
 /-- The inclusion into `π` of the `N`-invariants of `π`, regarded as a `G`-representation by
