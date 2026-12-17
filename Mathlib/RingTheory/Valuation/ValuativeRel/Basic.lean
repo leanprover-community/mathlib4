@@ -983,7 +983,6 @@ variable (R) in
 lemma vle_one_of_isIntegerRing [IsIntegerRing R] (x : R) : x ≤ᵥ 1 := by
   simpa using smul_vle x (1 : R)
 
-/-- To check that a ring acts by integers it suffices to check it on `1`. -/
 lemma IsIntegerSMul.of_forall_smul_one_vle_one {O : Type*} [SMul O R] [IsScalarTower O R R]
     (h : ∀ o : O, o • (1 : R) ≤ᵥ 1) : IsIntegerSMul O R where
   smul_vle o x := by

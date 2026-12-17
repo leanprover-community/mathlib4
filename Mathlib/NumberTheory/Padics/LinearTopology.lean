@@ -13,18 +13,16 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# The topologies on `ℚ_[p]` and `ℤ_[p]` are `ℤ_[p]`-linear
+# Linear topologies on `ℚ_[p]` and `ℤ_[p]`
 
-The topology on `ℚ_[p]` comes from its valuative relation, and `ℤ_[p]` is its ring of integers.
-The balls `{x | v x < γ}` are `ℤ_[p]`-submodules forming a basis of neighborhoods of zero. The same
-balls, intersected with `ℤ_[p]`, are ideals of `ℤ_[p]` forming a basis of neighborhoods of zero
-of `ℤ_[p]`, which carries the topology induced from `ℚ_[p]`.
+In this file, we show that the topologies on `ℚ_[p]` and `ℤ_[p]` are `ℤ_[p]`-linear, as an
+application of the results in `Mathlib/Topology/Algebra/ValuativeRel/LinearTopology.lean`.
 
-## Main results
+## Main statements
 
-* `IsLinearTopology ℤ_[p] ℚ_[p]`: the topology on `ℚ_[p]` is `ℤ_[p]`-linear.
-* `IsLinearTopology ℤ_[p] ℤ_[p]`: the topology on `ℤ_[p]` is `ℤ_[p]`-linear, i.e. `ℤ_[p]` is a
+* `IsLinearTopology ℤ_[p] ℤ_[p]` : the topology on `ℤ_[p]` is `ℤ_[p]`-linear, i.e. `ℤ_[p]` is a
   linearly topologized ring.
+* `IsLinearTopology ℤ_[p] ℚ_[p]` : the topology on `ℚ_[p]` is `ℤ_[p]`-linear.
 
 ## Tags
 
@@ -43,6 +41,7 @@ instance : IsIntegerRing ℤ_[p] :=
       Valuation.vle_one_iff (Padic.mulValuation.comap (algebraMap ℤ_[p] ℚ_[p]))]
     exact Padic.mulValuation_le_one_iff_norm_le_one.mpr x.property
 
+-- These instances can be inferred, but are kept around as useful shortcuts.
 instance : IsLinearTopology ℤ_[p] ℤ_[p] := inferInstance
 
 instance : IsLinearTopology ℤ_[p] ℚ_[p] := inferInstance
