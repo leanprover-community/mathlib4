@@ -91,8 +91,8 @@ The hypotheses specified by `replaced` (and their forward dependencies) will be 
 type of `H` and from the context of the resulting `hypothesisGoal`, as long as they are among the
 hypotheses that would be reverted if `replaced` were empty. Otherwise, `wlog` fails. -/
 def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
-    (generalized : Option (TSyntaxArray `ident)) (replaced : TSyntaxArray `ident)
-    (H : Option Name) : TacticM WLOGResult := goal.withContext do
+    (generalized : Option (TSyntaxArray `ident) := none) (replaced : TSyntaxArray `ident := #[])
+    (H : Option Name := none) : TacticM WLOGResult := goal.withContext do
   goal.checkNotAssigned `wlog
   let H := H.getD `this
   let inaccessible := h.isNone
