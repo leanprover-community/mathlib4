@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous functions vanishing at infinity
 
@@ -24,7 +27,6 @@ compact space, this type has nice properties.
 
 @[expose] public section
 
-
 universe u v w
 
 variable {F : Type*} {α : Type u} {β : Type v} {γ : Type w} [TopologicalSpace α]
@@ -35,13 +37,15 @@ open scoped Topology
 
 open Filter Metric
 
-/-- `C₀(α, β)` is the type of continuous functions `α → β` which vanish at infinity from a
+/--
+`C₀(α, β)` is the type of continuous functions `α → β` which vanish at infinity from a
 topological space to a metric space with a zero element.
 
 When possible, instead of parametrizing results over `(f : C₀(α, β))`,
 you should parametrize over `(F : Type*) [ZeroAtInftyContinuousMapClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `ZeroAtInftyContinuousMapClass`. -/
+When you extend this structure, make sure to extend `ZeroAtInftyContinuousMapClass`.
+-/
 structure ZeroAtInftyContinuousMap (α : Type u) (β : Type v) [TopologicalSpace α] [Zero β]
     [TopologicalSpace β] : Type max u v extends ContinuousMap α β where
   /-- The function tends to zero along the `cocompact` filter. -/
@@ -57,10 +61,12 @@ open scoped ZeroAtInfty
 
 section
 
-/-- `ZeroAtInftyContinuousMapClass F α β` states that `F` is a type of continuous maps which
+/--
+`ZeroAtInftyContinuousMapClass F α β` states that `F` is a type of continuous maps which
 vanish at infinity.
 
-You should also extend this typeclass when you extend `ZeroAtInftyContinuousMap`. -/
+You should also extend this typeclass when you extend `ZeroAtInftyContinuousMap`.
+-/
 class ZeroAtInftyContinuousMapClass (F : Type*) (α β : outParam Type*) [TopologicalSpace α]
     [Zero β] [TopologicalSpace β] [FunLike F α β] : Prop extends ContinuousMapClass F α β where
   /-- Each member of the class tends to zero along the `cocompact` filter. -/
@@ -69,6 +75,13 @@ class ZeroAtInftyContinuousMapClass (F : Type*) (α β : outParam Type*) [Topolo
 end
 
 export ZeroAtInftyContinuousMapClass (zero_at_infty)
+
+/-- Turn a bundled morphism with a `ZeroAtInftyContinuousMapClass` instance into a
+`ZeroAtInftyContinuousMap`. -/
+protected def ZeroAtInftyContinuousMap.ofClass [Zero β] [TopologicalSpace β] [FunLike F α β]
+    [ZeroAtInftyContinuousMapClass F α β] (f : F) : α →C₀ β :=
+  { ContinuousMap.ofClass f with
+    zero_at_infty' := zero_at_infty f }
 
 namespace ZeroAtInftyContinuousMap
 
@@ -88,11 +101,8 @@ instance instZeroAtInftyContinuousMapClass : ZeroAtInftyContinuousMapClass C₀(
   map_continuous f := f.continuous_toFun
   zero_at_infty f := f.zero_at_infty'
 
-instance instCoeTC : CoeTC F C₀(α, β) :=
-  ⟨fun f =>
-    { toFun := f
-      continuous_toFun := map_continuous f
-      zero_at_infty' := zero_at_infty f }⟩
+@[simp]
+protected theorem coe_ofClass (f : F) : ⇑(ZeroAtInftyContinuousMap.ofClass f) = f := rfl
 
 @[simp]
 theorem coe_toContinuousMap (f : C₀(α, β)) : (f.toContinuousMap : α → β) = f :=
@@ -137,7 +147,10 @@ def ContinuousMap.liftZeroAtInfty [CompactSpace α] : C(α, β) ≃ C₀(α, β)
   toFun f :=
     { toFun := f
       zero_at_infty' := by simp }
-  invFun f := f
+  invFun f := f.toContinuousMap
+
+lemma ContinuousMap.liftZeroAtInfty_symm_apply_apply [CompactSpace α] (f : C₀(α, β)) (a : α) :
+    liftZeroAtInfty.symm f a = f a := rfl
 
 /-- A continuous function on a compact space is automatically a continuous function vanishing at
 infinity. This is not an instance to avoid type class loops. -/
@@ -154,7 +167,6 @@ Whenever `β` has suitable algebraic structure and a compatible topological stru
 `C₀(α, β)` inherits a corresponding algebraic structure. The primary exception to this is that
 `C₀(α, β)` will not have a multiplicative identity.
 -/
-
 
 section AlgebraicStructure
 
@@ -178,7 +190,8 @@ protected theorem zero_apply [Zero β] : (0 : C₀(α, β)) x = 0 :=
 
 instance instMul [MulZeroClass β] [ContinuousMul β] : Mul C₀(α, β) :=
   ⟨fun f g =>
-    ⟨f * g, by simpa only [mul_zero] using! (zero_at_infty f).mul (zero_at_infty g)⟩⟩
+    ⟨f.toContinuousMap * g.toContinuousMap,
+      by simpa only [mul_zero] using! (zero_at_infty f).mul (zero_at_infty g)⟩⟩
 
 instance [MulZeroClass β] [ContinuousMul β] : IsMulApply C₀(α, β) where
 
@@ -198,7 +211,8 @@ instance instSemigroupWithZero [SemigroupWithZero β] [ContinuousMul β] :
     SemigroupWithZero C₀(α, β) := fast_instance% FunLike.semigroupWithZero
 
 instance instAdd [AddZeroClass β] [ContinuousAdd β] : Add C₀(α, β) :=
-  ⟨fun f g => ⟨f + g, by simpa only [add_zero] using! (zero_at_infty f).add (zero_at_infty g)⟩⟩
+  ⟨fun f g => ⟨f.toContinuousMap + g.toContinuousMap,
+    by simpa only [add_zero] using! (zero_at_infty f).add (zero_at_infty g)⟩⟩
 
 instance [AddZeroClass β] [ContinuousAdd β] : IsAddApply C₀(α, β) where
 
@@ -215,7 +229,7 @@ instance instAddZeroClass [AddZeroClass β] [ContinuousAdd β] : AddZeroClass C�
 
 instance instSMul [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β] :
     SMul R C₀(α, β) :=
-  ⟨fun r f => ⟨r • f, by simpa [smul_zero] using! (zero_at_infty f).const_smul r⟩⟩
+  ⟨fun r f => ⟨r • f.toContinuousMap, by simpa [smul_zero] using! (zero_at_infty f).const_smul r⟩⟩
 
 instance [Zero β] {R : Type*} [SMulZeroClass R β] [ContinuousConstSMul R β] :
     IsSMulApply R C₀(α, β) where
@@ -246,7 +260,7 @@ section AddGroup
 variable [AddGroup β] [IsTopologicalAddGroup β] (f g : C₀(α, β))
 
 instance instNeg : Neg C₀(α, β) :=
-  ⟨fun f => ⟨-f, by simpa only [neg_zero] using! (zero_at_infty f).neg⟩⟩
+  ⟨fun f => ⟨-f.toContinuousMap, by simpa only [neg_zero] using! (zero_at_infty f).neg⟩⟩
 
 instance : IsNegApply C₀(α, β) where
 
@@ -259,7 +273,8 @@ theorem neg_apply : (-f) x = -f x :=
   rfl
 
 instance instSub : Sub C₀(α, β) :=
-  ⟨fun f g => ⟨f - g, by simpa only [sub_zero] using! (zero_at_infty f).sub (zero_at_infty g)⟩⟩
+  ⟨fun f g => ⟨f.toContinuousMap - g.toContinuousMap,
+    by simpa only [sub_zero] using! (zero_at_infty f).sub (zero_at_infty g)⟩⟩
 
 instance : IsSubApply C₀(α, β) where
 
@@ -346,7 +361,6 @@ inherits a metric as the pullback of the metric on `α →ᵇ β`. Moreover, thi
 in `α →ᵇ β` and consequently `C₀(α, β)` is a complete space whenever `β` is complete.
 -/
 
-
 section Metric
 
 open Metric Set
@@ -377,9 +391,11 @@ instance (priority := 100) instBoundedContinuousMapClass : BoundedContinuousMapC
     map_bounded := fun f => ZeroAtInftyContinuousMap.bounded f }
 
 /-- Construct a bounded continuous function from a continuous function vanishing at infinity. -/
-@[simps!]
 def toBCF (f : C₀(α, β)) : α →ᵇ β :=
-  ⟨f, map_bounded f⟩
+  ⟨f.toContinuousMap, map_bounded f⟩
+
+@[simp]
+lemma toBCF_apply (f : C₀(α, β)) (a : α) : f.toBCF a = f a := rfl
 
 section
 
@@ -433,7 +449,6 @@ theorem isClosed_range_toBCF : IsClosed (range (toBCF : C₀(α, β) → α →�
       _ ≤ ε := by grw [mem_ball.1 hg, add_halves ε]
   exact ⟨⟨f.toContinuousMap, this⟩, rfl⟩
 
-
 /-- Continuous functions vanishing at infinity taking values in a complete space form a
 complete space. -/
 instance instCompleteSpace [CompleteSpace β] : CompleteSpace C₀(α, β) :=
@@ -450,7 +465,6 @@ The norm structure on `C₀(α, β)` is the one induced by the inclusion `toBCF 
 viewed as an additive monoid homomorphism. Then `C₀(α, β)` is naturally a normed space over a normed
 field `𝕜` whenever `β` is as well.
 -/
-
 
 section NormedSpace
 
@@ -508,7 +522,6 @@ It is possible to equip `C₀(α, β)` with a pointwise `star` operation wheneve
 The `StarAddMonoid` and `NormedStarGroup` classes on `C₀(α, β)` are inherited from their
 counterparts on `α →ᵇ β`. Ultimately, when `β` is a C⋆-ring, then so is `C₀(α, β)`.
 -/
-
 
 variable [TopologicalSpace β] [AddMonoid β] [StarAddMonoid β] [ContinuousStar β]
 
@@ -575,7 +588,6 @@ For each `β` with sufficient structure, there is a contravariant functor `C₀(
 category of topological spaces with morphisms given by `CocompactMap`s.
 -/
 
-
 variable {δ : Type*} [TopologicalSpace β] [TopologicalSpace γ] [TopologicalSpace δ]
 
 local notation α " →co " β => CocompactMap α β
@@ -587,7 +599,7 @@ variable [Zero δ]
 /-- Composition of a continuous function vanishing at infinity with a cocompact map yields another
 continuous function vanishing at infinity. -/
 def comp (f : C₀(γ, δ)) (g : β →co γ) : C₀(β, δ) where
-  toContinuousMap := (f : C(γ, δ)).comp g
+  toContinuousMap := f.toContinuousMap.comp g.toContinuousMap
   zero_at_infty' := (zero_at_infty f).comp (cocompact_tendsto g)
 
 @[simp]

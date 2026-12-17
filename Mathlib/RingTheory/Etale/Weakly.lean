@@ -7,15 +7,18 @@ module
 
 public import Mathlib.RingTheory.Smooth.Flat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weakly étale algebras
 
 In this file we define weakly étale algebras. An `R`-algebra `S` is weakly étale if
 `S` is `R`-flat and the multiplication map `S ⊗[R] S → S` is flat.
 
-## TODOs
+## TODO
 
-- Show that a weakly étale algebra is formally unramified and in particular that
+* Show that a weakly étale algebra is formally unramified and in particular that
   a weakly étale algebra of finite presentation is étale (@chrisflav).
 -/
 

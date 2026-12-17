@@ -103,6 +103,22 @@ lemma lift₀_def (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, I
 lemma lift₀_apply (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) (x) :
     f.lift₀ g hg x = g (f.sec x).1 * (IsUnit.liftRight (g.domRestrict S) hg (f.sec x).2)⁻¹ := rfl
 
+@[simp]
+theorem lift₀_eq (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) (x : M) :
+    f.lift₀ g hg (f x) = g x :=
+  f.lift_eq _ x
+
+section GroupWithZero
+
+variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : M →*₀ G₀)
+  (hg : ∀ y : S, IsUnit (g y))
+
+@[simp]
+theorem lift₀_mk' (x : M) (y : S) : f.lift₀ g hg (f.mk' x y) = g x / g y := by
+  rw [eq_div_iff (hg y).ne_zero, ← lift₀_eq f g hg y, ← map_mul, f.mk'_spec, lift₀_eq]
+
+end GroupWithZero
+
 /-- Given a Localization map `f : M →*₀ N` for a Submonoid `S ⊆ M`,
 if `M` is a cancellative monoid with zero, and all elements of `S` are
 regular, then N is a cancellative monoid with zero. -/

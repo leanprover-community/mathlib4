@@ -13,12 +13,15 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Algebra.Ring.GrindInstances  -- shake: keep (used in `example` only)
 import Mathlib.Algebra.Ring.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of `ZMod n` + basic results.
 
 This file provides the basic details of `ZMod n`, including its commutative ring structure.
 
-## Implementation details
+## Implementation notes
 
 This used to be inlined into `Data.ZMod.Basic`. This file imports `CharP.Lemmas`, which is an
 issue; all `CharP` instances create an `Algebra (ZMod p) R` instance; however, this instance may
@@ -33,7 +36,6 @@ able to import some part of `ZMod`.
 
 @[expose] public section
 
-
 namespace Fin
 
 /-!
@@ -43,7 +45,6 @@ We define a commutative ring structure on `Fin n`.
 Afterwards, when we define `ZMod n` in terms of `Fin n`, we use these definitions
 to register the ring structure on `ZMod n` as type class instance.
 -/
-
 
 open Nat.ModEq Int
 

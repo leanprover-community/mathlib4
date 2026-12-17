@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.ToTensorPower
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The free product of $R$-algebras
 
@@ -39,7 +42,8 @@ general $R$-algebras.
 * `FreeProduct` is the coproduct in the category of `R`-algebras.
 
 ## TODO
-- Induction principle for `FreeProduct`
+
+* Induction principle for `FreeProduct`
 -/
 
 @[expose] public section
@@ -111,7 +115,6 @@ that are identified in the free product -/
 def ringCon' : RingCon (PowerAlgebra R A) := ringConGen (rel' R A)
 
 theorem rel_id (i : I) : rel R A (ι R <| lof R I A i 1) 1 := rel.id
-
 
 /-- The free product of the collection of `R`-algebras `A i`, as a quotient of
 `FreeTensorAlgebra R A` -/

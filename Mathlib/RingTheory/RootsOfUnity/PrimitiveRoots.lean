@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.RootsOfUnity.Basic
 
 import Mathlib.Algebra.Group.TypeTags.Finite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Primitive roots of unity
 
@@ -36,7 +39,7 @@ monoids, expressing that an element is a primitive root of unity.
 * `nthRootsFinset_eq_of_prime`: for `p` prime, the `p`-th roots of unity are the primitive `p`-th
   roots of unity together with `1`.
 
-## Implementation details
+## Implementation notes
 
 For primitive roots of unity, it is desirable to have a predicate
 not just on units, but directly on elements of the ring/field.
@@ -55,7 +58,6 @@ noncomputable section
 open Polynomial Finset
 
 variable {M N G R S F : Type*} [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
-
 
 /-- An element `ζ` is a primitive `k`-th root of unity if `ζ ^ k = 1`,
 and if `l` satisfies `ζ ^ l = 1` then `k ∣ l`. -/
@@ -720,8 +722,8 @@ theorem card_primitiveRoots {ζ : R} {k : ℕ} (h : IsPrimitiveRoot ζ k) :
     rcases hξ with ⟨i, hin, hi, H⟩
     exact ⟨i, ⟨hin, hi.symm⟩, H⟩
 
-/-- Equivalence of coprime powers of primitive roots. If a * b ≡ 1 (mod n), then x ↦ x ^ a and
-    x ↦ x ^ b restricts to a bijection on the n-th primitive roots. -/
+/-- Equivalence of coprime powers of primitive roots. If `a * b ≡ 1 [MOD n]`, then `x ↦ x ^ a`
+and `x ↦ x ^ b` restrict to a bijection on the `n`-th primitive roots. -/
 @[simps]
 def primitiveRootsPowEquiv {a b n : ℕ} (h : a * b ≡ 1 [MOD n]) :
     primitiveRoots n R ≃ primitiveRoots n R where

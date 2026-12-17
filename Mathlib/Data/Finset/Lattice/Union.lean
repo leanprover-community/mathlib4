@@ -47,7 +47,7 @@ variable [SemilatticeInf α] [OrderTop α]
 
 @[simp, grind =] theorem inf_biUnion [DecidableEq β] (s : Finset γ) (t : γ → Finset β) :
     (s.biUnion t).inf f = s.inf fun x => (t x).inf f :=
-  @sup_biUnion αᵒᵈ _ _ _ _ _ _ _ _
+  @sup_biUnion αᵒᵈ ..
 
 end Inf
 

@@ -9,12 +9,15 @@ public import Mathlib.Basic.ENNReal.Holder
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real conjugate exponents
 
 This file defines Hölder triple and Hölder conjugate exponents in `ℝ` and `ℝ≥0`. Real numbers `p`,
-`q` and `r` form a *Hölder triple* if `0 < p` and `0 < q` and `p⁻¹ + q⁻¹ = r⁻¹` (which of course
-implies `0 < r`). We say `p` and `q` are *Hölder conjugate* if `p`, `q` and `1` are a Hölder triple.
+`q` and `r` form a _Hölder triple_ if `0 < p` and `0 < q` and `p⁻¹ + q⁻¹ = r⁻¹` (which of course
+implies `0 < r`). We say `p` and `q` are _Hölder conjugate_ if `p`, `q` and `1` are a Hölder triple.
 In this case, `1 < p` and `1 < q`. This property shows up often in analysis, especially when dealing
 with `L^p` spaces.
 
@@ -265,30 +268,36 @@ protected lemma symm : q.HolderTriple p r where
   right_pos := h.left_pos
 
 theorem pos : 0 < p := h.left_pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem nonneg : 0 ≤ p := h.pos.le
 theorem ne_zero : p ≠ 0 := h.pos.ne'
 protected lemma inv_pos : 0 < p⁻¹ := inv_pos.2 h.pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 protected lemma inv_nonneg : 0 ≤ p⁻¹ := h.inv_pos.le
 protected lemma inv_ne_zero : p⁻¹ ≠ 0 := h.inv_pos.ne'
 theorem one_div_pos : 0 < 1 / p := _root_.one_div_pos.2 h.pos
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem one_div_nonneg : 0 ≤ 1 / p := le_of_lt h.one_div_pos
 theorem one_div_ne_zero : 1 / p ≠ 0 := ne_of_gt h.one_div_pos
 
 /-- For `r`, instead of `p` -/
 theorem pos' : 0 < r := inv_pos.mp <| h.inv_add_inv_eq_inv ▸ add_pos h.inv_pos h.symm.inv_pos
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem nonneg' : 0 ≤ r := h.pos'.le
 /-- For `r`, instead of `p` -/
 theorem ne_zero' : r ≠ 0 := h.pos'.ne'
 /-- For `r`, instead of `p` -/
 protected lemma inv_pos' : 0 < r⁻¹ := inv_pos.2 h.pos'
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 protected lemma inv_nonneg' : 0 ≤ r⁻¹ := h.inv_pos'.le
 /-- For `r`, instead of `p` -/
 protected lemma inv_ne_zero' : r⁻¹ ≠ 0 := h.inv_pos'.ne'
 /-- For `r`, instead of `p` -/
 theorem one_div_pos' : 0 < 1 / r := _root_.one_div_pos.2 h.pos'
 /-- For `r`, instead of `p` -/
+@[deprecated zero_le +typeChanged (since := "2026-11-04")]
 theorem one_div_nonneg' : 0 ≤ 1 / r := le_of_lt h.one_div_pos'
 /-- For `r`, instead of `p` -/
 theorem one_div_ne_zero' : 1 / r ≠ 0 := ne_of_gt h.one_div_pos'
@@ -409,7 +418,6 @@ lemma coe_conjExponent {p : ℝ≥0} (hp : 1 < p) : p.conjExponent = conjExponen
   norm_cast
   field_simp [(tsub_pos_of_lt hp).ne']
   rw [tsub_add_cancel_of_le hp.le]
-
 
 variable {a b p q r : ℝ≥0∞}
 

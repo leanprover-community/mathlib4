@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Radical
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Mason-Stothers theorem
 

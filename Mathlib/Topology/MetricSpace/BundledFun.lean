@@ -105,7 +105,7 @@ instance [AddZeroClass R] [SemilatticeSup R] [AddLeftMono R] [AddRightMono R] :
       intro x y z
       simp only [sup_le_iff]
       refine ⟨(d.triangle x y z).trans ?_, (d'.triangle x y z).trans ?_⟩ <;>
-      apply add_le_add <;> simp
+      gcongr <;> simp
   }
 
 @[simp, push_cast]

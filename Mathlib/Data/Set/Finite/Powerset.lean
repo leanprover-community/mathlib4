@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Powerset
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finiteness of the powerset of a finite set
 
@@ -41,7 +44,6 @@ Every constructor here should have a corresponding `Fintype` instance in the `Fi
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 

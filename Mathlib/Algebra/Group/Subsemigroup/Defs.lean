@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Tactic.GrindAttrs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subsemigroups: definition
 
@@ -45,6 +48,7 @@ This file is designed to have very few dependencies. In particular, it should no
 numbers.
 
 ## Tags
+
 subsemigroup, subsemigroups
 -/
 
@@ -106,7 +110,8 @@ initialize_simps_projections AddSubsemigroup (carrier → coe, as_prefix coe)
 /-- The actual `Subsemigroup` obtained from an element of a `MulMemClass`. -/
 @[to_additive (attr := simps) /-- The actual `AddSubsemigroup` obtained from an element of a
 `AddMemClass` -/]
-def ofClass {S M : Type*} [Mul M] [SetLike S M] [MulMemClass S M] (s : S) : Subsemigroup M :=
+protected def ofClass {S M : Type*} [Mul M] [SetLike S M] [MulMemClass S M] (s : S) :
+    Subsemigroup M :=
   ⟨s, MulMemClass.mul_mem⟩
 
 @[to_additive]

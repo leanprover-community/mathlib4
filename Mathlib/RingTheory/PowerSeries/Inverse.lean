@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Formal power series - Inverses
 
 If the constant coefficient of a formal (univariate) power series is invertible,
@@ -27,7 +30,6 @@ field of `k⟦X⟧` and `k`, when `k` is a field.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial
@@ -39,7 +41,6 @@ namespace PowerSeries
 open Finsupp (single)
 
 variable {R : Type*}
-
 
 section Ring
 
@@ -337,7 +338,6 @@ def residueFieldOfPowerSeries : ResidueField k⟦X⟧ ≃+* k :=
     (RingHom.quotientKerEquivOfSurjective constantCoeff_surj)
 
 end IsDiscreteValuationRing
-
 
 end PowerSeries
 
