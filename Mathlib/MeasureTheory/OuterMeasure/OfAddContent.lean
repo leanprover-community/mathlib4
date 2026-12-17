@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.AddContent
 public import Mathlib.MeasureTheory.Measure.Trim
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Carathéodory's extension theorem
 
@@ -25,6 +28,7 @@ the outer measure induced by `m`. The induced outer measure is equal to `m` on `
   defined on this measurable structure.
 
 ## Main results
+
 * `MeasureTheory.AddContent.inducedOuterMeasure_eq`: The outer measure induced by
   a sigma-subadditive content on a semiring is equal to the content on the sets of the semiring.
 * `MeasureTheory.AddContent.isCaratheodory_inducedOuterMeasure_of_mem`: all sets of the semiring are
@@ -95,7 +99,7 @@ theorem isCaratheodory_ofFunction_of_mem (hC : IsSetSemiring C) (m : AddContent 
     eq_add_disjointOfDiff_of_subset hC (hC.inter_mem (f i) (hf i) s hs) (hf i) inter_subset_left
   simp_rw [h_m_eq]
   rw [tsum_add]
-  refine add_le_add ?_ ?_
+  gcongr
   · refine iInf_le_of_le (fun i ↦ f i ∩ s) <| iInf_le_of_le ?_ le_rfl
     rw [← iUnion_inter]
     exact Set.inter_subset_inter_left _ hf_subset

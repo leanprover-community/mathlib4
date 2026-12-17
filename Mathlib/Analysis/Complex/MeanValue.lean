@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Mean Value Property of Complex Differentiable Functions
 

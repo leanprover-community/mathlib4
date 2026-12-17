@@ -121,15 +121,14 @@ set_option backward.isDefEq.respectTransparency.types false in
 monoidal structure on the functor `free R`.) -/
 def εIso : 𝟙_ (ModuleCat R) ≅ (free R).obj (𝟙_ (Type u)) where
   hom := ofHom <| Finsupp.lsingle PUnit.unit
-  inv := ofHom <| Finsupp.lapply PUnit.unit
+  inv := ofHom <| FunLike.evalLinearMap R (𝟙_ (Type u) →₀ R) PUnit.unit
   hom_inv_id := by
     ext
     simp [free]
   inv_hom_id := by
     ext ⟨⟩
     dsimp [freeMk]
-    erw [Finsupp.lapply_apply, Finsupp.lsingle_apply]
-    rw [Finsupp.single_eq_same]
+    erw [FunLike.evalLinearMap_apply, Finsupp.lsingle_apply, Finsupp.single_eq_same]
 
 @[simp]
 lemma εIso_hom_one : (εIso R).hom 1 = freeMk PUnit.unit := rfl
@@ -137,8 +136,7 @@ lemma εIso_hom_one : (εIso R).hom 1 = freeMk PUnit.unit := rfl
 @[simp]
 lemma εIso_inv_freeMk (x : PUnit) : (εIso R).inv (freeMk x) = 1 := by
   dsimp [εIso, freeMk]
-  erw [Finsupp.lapply_apply]
-  rw [Finsupp.single_eq_same]
+  erw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same]
 
 /-- The canonical isomorphism `(free R).obj X ⊗ (free R).obj Y ≅ (free R).obj (X ⊗ Y)`
 for two types `X` and `Y`.
@@ -260,12 +258,12 @@ instance : Preadditive (Free R C) where
   homGroup _ _ := Finsupp.instAddCommGroup
   add_comp X Y Z f f' g := by
     dsimp +instances [CategoryTheory.categoryFree]
-    rw [Finsupp.sum_add_index'] <;> · simp [add_mul]
+    rw [Finsupp.sum_add_index'] <;> simp [add_mul]
   comp_add X Y Z f g g' := by
     dsimp +instances [CategoryTheory.categoryFree]
     rw [← Finsupp.sum_add]
     congr; ext r h
-    rw [Finsupp.sum_add_index'] <;> · simp [mul_add]
+    rw [Finsupp.sum_add_index'] <;> simp [mul_add]
 
 instance : Linear R (Free R C) where
   homModule _ _ := Finsupp.module _ R

@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.Powerset
 
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Hall's Marriage Theorem for finite index types
 
@@ -22,7 +25,7 @@ The modules are split like this since the generalized statement
 depends on the topology and category theory libraries, but the finite
 case in this module has few dependencies.
 
-A description of this formalization is in [Gusakov2021].
+A description of this formalization is in {cite "Gusakov2021"}[Gusakov–Mehta–Miller 2021].
 
 ## Main statements
 
@@ -30,13 +33,17 @@ A description of this formalization is in [Gusakov2021].
   a finite index set.  This is elsewhere generalized to
   `Finset.all_card_le_biUnion_card_iff_existsInjective`.
 
+## References
+
+* {cite "Gusakov2021"}[A. Gusakov, B. Mehta, K. A. Miller,
+  _Formalizing Hall's Marriage Theorem in Lean_]
+
 ## Tags
 
 Hall's Marriage Theorem, indexed families
 -/
 
 public section
-
 
 open Finset
 

@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Localization.HasLocalization
 public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 public import Mathlib.CategoryTheory.Shift.Induced
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The shift induced on a localized category
 
@@ -29,7 +32,6 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   {E : Type u₃} [Category.{v₃} E]
   (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
   (A : Type w) [AddMonoid A] [HasShift C A]
-
 
 namespace MorphismProperty
 

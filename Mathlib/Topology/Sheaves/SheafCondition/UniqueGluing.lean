@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Sheaves.Forget
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The sheaf condition in terms of unique gluings
 
@@ -63,7 +66,7 @@ def IsCompatible (sf : ∀ i : ι, ToType (F.obj (op (U i)))) : Prop :=
 for all `i`
 -/
 def IsGluing (sf : ∀ i : ι, ToType (F.obj (op (U i)))) (s : ToType (F.obj (op (iSup U)))) : Prop :=
-  ∀ i : ι, F.map (Opens.leSupr U i).op s = sf i
+  ∀ i : ι, F.map (Opens.leISup U i).op s = sf i
 
 /--
 The sheaf condition in terms of unique gluings. A presheaf `F : Presheaf C X` satisfies this sheaf
@@ -187,22 +190,22 @@ which can be more convenient in practice.
 theorem existsUnique_gluing' (V : Opens X) (iUV : ∀ i : ι, U i ⟶ V) (hcover : V ≤ iSup U)
     (sf : ∀ i : ι, ToType (F.obj.obj (op (U i)))) (h : IsCompatible F.obj U sf) :
     ∃! s : ToType (F.obj.obj (op V)), ∀ i : ι, F.obj.map (iUV i).op s = sf i := by
-  have V_eq_supr_U : V = iSup U := le_antisymm hcover (iSup_le fun i => (iUV i).le)
+  have V_eq_iSup_U : V = iSup U := le_antisymm hcover (iSup_le fun i => (iUV i).le)
   obtain ⟨gl, gl_spec, gl_uniq⟩ := F.existsUnique_gluing U sf h
-  refine ⟨F.obj.map (eqToHom V_eq_supr_U).op gl, ?_, ?_⟩
+  refine ⟨F.obj.map (eqToHom V_eq_iSup_U).op gl, ?_, ?_⟩
   · intro i
     rw [← ConcreteCategory.comp_apply, ← F.obj.map_comp]
     exact gl_spec i
   · intro gl' gl'_spec
-    convert congr_arg _ (gl_uniq (F.obj.map (eqToHom V_eq_supr_U.symm).op gl') fun i => _) <;>
+    convert congr_arg _ (gl_uniq (F.obj.map (eqToHom V_eq_iSup_U.symm).op gl') fun i => _) <;>
       rw [← ConcreteCategory.comp_apply, ← F.obj.map_comp]
     · simp
     · exact gl'_spec i
 
 @[ext]
 theorem eq_of_locally_eq (s t : ToType (F.obj.obj (op (iSup U))))
-    (h : ∀ i, F.obj.map (Opens.leSupr U i).op s = F.obj.map (Opens.leSupr U i).op t) : s = t := by
-  let sf : ∀ i : ι, ToType (F.obj.obj (op (U i))) := fun i => F.obj.map (Opens.leSupr U i).op s
+    (h : ∀ i, F.obj.map (Opens.leISup U i).op s = F.obj.map (Opens.leISup U i).op t) : s = t := by
+  let sf : ∀ i : ι, ToType (F.obj.obj (op (U i))) := fun i => F.obj.map (Opens.leISup U i).op s
   have sf_compatible : IsCompatible _ U sf := by
     intro i j
     simp_rw [sf, ← ConcreteCategory.comp_apply, ← F.obj.map_comp]
@@ -223,9 +226,9 @@ which can be more convenient in practice.
 theorem eq_of_locally_eq' (V : Opens X) (iUV : ∀ i : ι, U i ⟶ V) (hcover : V ≤ iSup U)
     (s t : ToType (F.obj.obj (op V))) (h : ∀ i, F.obj.map (iUV i).op s = F.obj.map (iUV i).op t) :
     s = t := by
-  have V_eq_supr_U : V = iSup U := le_antisymm hcover (iSup_le fun i => (iUV i).le)
-  suffices F.obj.map (eqToHom V_eq_supr_U.symm).op s = F.obj.map (eqToHom V_eq_supr_U.symm).op t by
-    convert congr(F.obj.map (eqToHom V_eq_supr_U).op $this) <;>
+  have V_eq_iSup_U : V = iSup U := le_antisymm hcover (iSup_le fun i => (iUV i).le)
+  suffices F.obj.map (eqToHom V_eq_iSup_U.symm).op s = F.obj.map (eqToHom V_eq_iSup_U.symm).op t by
+    convert congr(F.obj.map (eqToHom V_eq_iSup_U).op $this) <;>
     rw [← ConcreteCategory.comp_apply, ← F.obj.map_comp, eqToHom_op, eqToHom_op, eqToHom_trans,
       eqToHom_refl, F.obj.map_id, ConcreteCategory.id_apply]
   apply eq_of_locally_eq

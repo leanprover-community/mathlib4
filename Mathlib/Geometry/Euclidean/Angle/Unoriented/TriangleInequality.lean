@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine
 
 import Mathlib.Geometry.Euclidean.Triangle
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Triangle Inequality for Angles
 
@@ -185,7 +188,6 @@ lemma angle_expression_of_angle_eq_angle_sum :
   rw [H8]; match_scalars <;> grind [Real.sin_add, angle_comm]
 
 end UnitVectorAngles
-
 
 /-- **Triangle inequality** for angles between vectors. -/
 public theorem angle_le_angle_add_angle (x y z : V) :

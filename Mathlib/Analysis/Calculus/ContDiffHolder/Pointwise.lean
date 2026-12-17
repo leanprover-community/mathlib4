@@ -14,11 +14,11 @@ public import Mathlib.Topology.MetricSpace.Holder
 We say that a function is of class $C^{k+(α)}$ at a point `a`,
 where `k` is a natural number and `0 ≤ α ≤ 1`, if
 
-- it is of class $C^k$ at `a` in the sense of `ContDiffAt`;
-- its `k`th derivative satisfies $D^kf(x)-D^kf(a) = O(‖x - a‖ ^ α)$ as `x → a`.
+* it is of class $C^k$ at `a` in the sense of `ContDiffAt`;
+* its `k`th derivative satisfies $D^kf(x)-D^kf(a) = O(‖x - a‖ ^ α)$ as `x → a`.
 
 Note that the Hölder condition used in this definition fixes one of the points at `a`.
-In different sources, it is called *pointwise*, *local*, or *weak* Hölder condition,
+In different sources, it is called _pointwise_, _local_, or _weak_ Hölder condition,
 though the term "local" may also mean a stronger condition
 saying that a function is Hölder continuous on a neighborhood of `a`.
 

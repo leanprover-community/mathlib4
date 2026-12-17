@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.MorphismProperty.Factorization
 public import Mathlib.CategoryTheory.ObjectProperty.Opposite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subcategories of comma categories defined by morphism properties
 
@@ -17,8 +20,8 @@ Given functors `L : A ⥤ T` and `R : B ⥤ T` and morphism properties `P`, `Q` 
 on `T`, `A` and `B` respectively, we define the subcategory `P.Comma L R Q W` of
 `Comma L R` where
 
-- objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
-- morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
+* objects are objects of `Comma L R` with the structural morphism satisfying `P`, and
+* morphisms are morphisms of `Comma L R` where the left morphism satisfies `Q` and the
   right morphism satisfies `W`.
 
 For an object `X : T`, this specializes to `P.Over Q X` which is the subcategory of `Over X`
@@ -26,16 +29,14 @@ where the structural morphism satisfies `P` and where the horizontal morphisms s
 Common examples of the latter are e.g. the category of schemes étale (finite, affine, etc.)
 over a base `X`. Here `Q = ⊤`.
 
-## Implementation details
+## Implementation notes
 
-- We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
+* We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
   special cases of the more general setup.
 
-- Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
+* Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
   is setup in the general case to allow for a later generalization if needed.
 -/
-
-set_option backward.defeqAttrib.useBackward true
 
 @[expose] public section
 
@@ -131,6 +132,50 @@ def underObj (W : MorphismProperty T) {X : T} : ObjectProperty (Under X) := fun 
 instance [W.RespectsIso] : (W.underObj (X := X)).IsClosedUnderIsomorphisms :=
   inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
 
+/-- The object property on `Arrow T` induced by a morphism property on `T`. -/
+def objectPropertyArrow (W : MorphismProperty T) : ObjectProperty (Arrow T) := fun f ↦ W f.hom
+
+@[simp] lemma objectPropertyArrow_iff (Y : Arrow T) : W.objectPropertyArrow Y ↔ W Y.hom := .rfl
+
+instance [W.RespectsIso] : W.objectPropertyArrow.IsClosedUnderIsomorphisms :=
+  inferInstanceAs <| (W.commaObj _ _).IsClosedUnderIsomorphisms
+
+/-- The morphism property on `T` induced by an object property on `Arrow T`. -/
+def _root_.CategoryTheory.ObjectProperty.toMorphismProperty (W : ObjectProperty (Arrow T)) :
+    MorphismProperty T := fun _ _ f ↦ W f
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.toMorphismProperty_iff {W : ObjectProperty (Arrow T)}
+    {X Y : T} (f : X ⟶ Y) : W.toMorphismProperty f ↔ W (Arrow.mk f) := .rfl
+
+instance _root_.CategoryTheory.ObjectProperty.respectsIso_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) [W.IsClosedUnderIsomorphisms] :
+    W.toMorphismProperty.RespectsIso :=
+  RespectsIso.of_respects_arrow_iso _ (fun _ _ ↦ ObjectProperty.IsClosedUnderIsomorphisms.of_iso)
+
+@[simp]
+lemma isClosedUnderIsomorphisms_objectPropertyArrow_iff :
+    W.objectPropertyArrow.IsClosedUnderIsomorphisms ↔ W.RespectsIso :=
+  ⟨fun _ ↦ inferInstanceAs W.objectPropertyArrow.toMorphismProperty.RespectsIso,
+    fun _ ↦ inferInstance⟩
+
+variable (T) in
+/-- There is an equivalence between morphism properties on `T` and object properties
+on `Arrow T`. -/
+@[simps]
+def objectPropertyArrowOrderIso : MorphismProperty T ≃o ObjectProperty (Arrow T) where
+  toFun := objectPropertyArrow
+  invFun := ObjectProperty.toMorphismProperty
+  map_rel_iff' := ⟨fun h _ _ f ha ↦ h f ha, fun h f ha ↦ h _ ha⟩
+
+@[simp]
+lemma toMorphismProperty_objectPropertyArrow (W : MorphismProperty T) :
+    W.objectPropertyArrow.toMorphismProperty = W := rfl
+
+@[simp]
+lemma _root_.CategoryTheory.ObjectProperty.objectPropertyArrow_toMorphismProperty
+    (W : ObjectProperty (Arrow T)) : W.toMorphismProperty.objectPropertyArrow = W := rfl
+
 @[simp]
 lemma inverseImage_op_overObj (W : MorphismProperty T) {X : T} :
     W.overObj.op.inverseImage (Under.opEquivOpOver X).functor = W.op.underObj := rfl
@@ -173,7 +218,7 @@ lemma Hom.hom_left {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.left = f.
 
 lemma Hom.hom_right {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.right = f.right := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Hom.Simps.hom {X Y : P.Comma L R Q W} (f : X.Hom Y) :
     X.toComma ⟶ Y.toComma :=
   f.hom
@@ -264,7 +309,7 @@ def isoMk [Q.RespectsIso] [W.RespectsIso] {X Y : P.Comma L R Q W} (l : X.left �
 variable (L R P Q W)
 
 /-- The forgetful functor. -/
-@[simps]
+@[simps, implicit_reducible]
 def forget : P.Comma L R Q W ⥤ Comma L R where
   obj X := X.toComma
   map f := f.hom
@@ -328,6 +373,7 @@ variable {P P' : MorphismProperty T} {Q Q' : MorphismProperty A} {W W' : Morphis
 variable [Q.IsMultiplicative] [Q'.IsMultiplicative] [W.IsMultiplicative] [W'.IsMultiplicative]
 
 /-- Weaken the conditions on all components. -/
+@[implicit_reducible]
 def changeProp : P.Comma L R Q W ⥤ P'.Comma L R Q' W' where
   obj X := ⟨X.toComma, hP _ X.prop⟩
   map f := ⟨f.toCommaMorphism, hQ _ f.prop_hom_left, hW _ f.prop_hom_right⟩
@@ -352,7 +398,7 @@ variable {L₁ L₂ L₃ : A ⥤ T} {R₁ R₂ R₃ : B ⥤ T}
 
 /-- Lift a functor `F : C ⥤ Comma L R` to the subcategory `P.Comma L R Q W` under
 suitable assumptions on `F`. -/
-@[simps obj_toComma map_hom]
+@[simps obj_toComma map_hom, implicit_reducible]
 def lift {C : Type*} [Category* C] (F : C ⥤ Comma L R)
     (hP : ∀ X, P (F.obj X).hom)
     (hQ : ∀ {X Y} (f : X ⟶ Y), Q (F.map f).left)
@@ -368,13 +414,12 @@ def lift {C : Type*} [Category* C] (F : C ⥤ Comma L R)
 
 variable (R) in
 /-- A natural transformation `L₁ ⟶ L₂` induces a functor `P.Comma L₂ R Q W ⥤ P.Comma L₁ R Q W`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def mapLeft (l : L₁ ⟶ L₂) (hl : ∀ X : P.Comma L₂ R Q W, P (l.app X.left ≫ X.hom)) :
     P.Comma L₂ R Q W ⥤ P.Comma L₁ R Q W :=
-  lift (forget _ _ _ _ _ ⋙ CategoryTheory.Comma.mapLeft R l) hl
+  lift (forget .. ⋙ CategoryTheory.Comma.mapLeft R l) hl
     (fun f ↦ f.prop_hom_left) (fun f ↦ f.prop_hom_right)
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (L R) in
 /-- The functor `P.Comma L R Q W ⥤ P.Comma L R Q W` induced by the identity natural transformation
 on `L` is naturally isomorphic to the identity functor. -/
@@ -383,7 +428,6 @@ def mapLeftId [Q.RespectsIso] [W.RespectsIso] :
     mapLeft (P := P) (Q := Q) (W := W) R (𝟙 L) (fun X ↦ by simpa using X.prop) ≅ 𝟭 _ :=
   NatIso.ofComponents (fun X => isoMk (Iso.refl _) (Iso.refl _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in
 /-- The functor `P.Comma L₁ R Q W ⥤ P.Comma L₃ R Q W` induced by the composition of two natural
 transformations `l : L₁ ⟶ L₂` and `l' : L₂ ⟶ L₃` is naturally isomorphic to the composition of the
@@ -397,7 +441,6 @@ def mapLeftComp [Q.RespectsIso] [W.RespectsIso] (l : L₁ ⟶ L₂) (l' : L₂ �
       mapLeft R l' hl' ⋙ mapLeft R l hl :=
   NatIso.ofComponents (fun X => isoMk (Iso.refl _) (Iso.refl _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (R) in
 /-- Two equal natural transformations `L₁ ⟶ L₂` yield naturally isomorphic functors
 `P.Comma L₁ R Q W ⥤ P.Comma L₂ R Q W`. -/
@@ -433,13 +476,12 @@ def mapLeftIso [P.RespectsIso] [Q.RespectsIso] [W.RespectsIso]
 
 variable (L) in
 /-- A natural transformation `R₁ ⟶ R₂` induces a functor `P.Comma L R₁ Q W ⥤ P.Comma L R₂ Q W`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def mapRight (r : R₁ ⟶ R₂) (hr : ∀ X : P.Comma L R₁ Q W, P (X.hom ≫ r.app X.right)) :
     P.Comma L R₁ Q W ⥤ P.Comma L R₂ Q W :=
-  lift (forget _ _ _ _ _ ⋙ CategoryTheory.Comma.mapRight L r) hr
+  lift (forget .. ⋙ CategoryTheory.Comma.mapRight L r) hr
     (fun f ↦ f.prop_hom_left) (fun f ↦ f.prop_hom_right)
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (L R) in
 /-- The functor `P.Comma L R Q W ⥤ P.Comma L R Q W` induced by the identity natural transformation
 on `R` is naturally isomorphic to the identity functor. -/
@@ -448,7 +490,6 @@ def mapRightId [Q.RespectsIso] [W.RespectsIso] :
     mapRight (P := P) (Q := Q) (W := W) L (𝟙 R) (fun X ↦ by simpa using X.prop) ≅ 𝟭 _ :=
   NatIso.ofComponents (fun X => isoMk (Iso.refl _) (Iso.refl _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (L) in
 /-- The functor `P.Comma L R₁ Q W ⥤ P.Comma L R₃ Q W` induced by the composition of the natural
 transformations `r : R₁ ⟶ R₂` and `r' : R₂ ⟶ R₃` is naturally isomorphic to the composition of the
@@ -462,7 +503,6 @@ def mapRightComp [Q.RespectsIso] [W.RespectsIso] (r : R₁ ⟶ R₂) (r' : R₂ 
       mapRight L r hr ⋙ mapRight L r' hr' :=
   NatIso.ofComponents (fun X => isoMk (Iso.refl _) (Iso.refl _))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable (L) in
 /-- Two equal natural transformations `R₁ ⟶ R₂` yield naturally isomorphic functors
 `P.Comma L R₁ Q W ⥤ P.Comma L R₂ Q W`. -/
@@ -475,7 +515,7 @@ def mapRightEq [Q.RespectsIso] [W.RespectsIso] (r r' : R₁ ⟶ R₂) (h : r = r
 variable (L) in
 /-- A natural isomorphism `R₁ ≅ R₂` induces an equivalence of categories
 `P.Comma L R₁ Q W ≌ P.Comma L R₂ Q W`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def mapRightIso [P.RespectsIso] [Q.RespectsIso] [W.RespectsIso]
       (e : R₁ ≅ R₂) :
     P.Comma L R₁ Q W ≌ P.Comma L R₂ Q W where
@@ -515,8 +555,8 @@ protected abbrev Arrow : Type _ := P.Comma (𝟭 T) (𝟭 T) Q W
 /-- The forgetful functor from the full subcategory of `Arrow T` defined by `P` to `Arrow T`. -/
 protected abbrev Arrow.forget : P.Arrow Q W ⥤ Arrow T := Comma.forget (𝟭 T) (𝟭 T) P Q W
 
-instance : (Arrow.forget P Q W).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Arrow.forget P ⊤ ⊤).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Arrow.forget P Q W).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Arrow.forget P ⊤ ⊤).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Arrow.forget_comp_leftFunc_map {A B : P.Arrow Q W} (f : A ⟶ B) :
@@ -537,7 +577,7 @@ def Arrow.Hom.mk {A B : P.Arrow Q W} (f : (Arrow.forget _ _ _).obj A ⟶ (Arrow.
   prop_hom_right := hfr
 
 /-- Make an object of `P.Arrow Q X` from a morphism `f : A ⟶ B` and a proof of `P f`. -/
-@[simps hom left]
+@[simps hom left, implicit_reducible]
 protected def Arrow.mk {A B : T} (f : A ⟶ B) (hf : P f) : P.Arrow Q W where
   left := A
   right := B
@@ -613,8 +653,8 @@ protected abbrev Over : Type _ :=
 protected abbrev Over.forget : P.Over Q X ⥤ Over X :=
   Comma.forget (Functor.id T) (Functor.fromPUnit.{0} X) P Q ⊤
 
-instance : (Over.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Over.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Over.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Over.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Over.forget_comp_forget_map {A B : P.Over Q X} (f : A ⟶ B) :
@@ -632,7 +672,7 @@ def Over.Hom.mk {A B : P.Over Q X}
 
 variable (Q) in
 /-- Make an object of `P.Over Q X` from a morphism `f : A ⟶ X` and a proof of `P f`. -/
-@[simps hom left]
+@[simps hom left, implicit_reducible]
 protected def Over.mk {A : T} (f : A ⟶ X) (hf : P f) : P.Over Q X where
   left := A
   right := ⟨⟨⟩⟩
@@ -699,8 +739,8 @@ protected abbrev Under : Type _ :=
 protected abbrev Under.forget : P.Under Q X ⥤ Under X :=
   Comma.forget (Functor.fromPUnit.{0} X) (Functor.id T) P ⊤ Q
 
-instance : (Under.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget _ _ _ _ _).Faithful
-instance : (Under.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget _ _ _ _ _).Full
+instance : (Under.forget P Q X).Faithful := inferInstanceAs <| (Comma.forget ..).Faithful
+instance : (Under.forget P ⊤ X).Full := inferInstanceAs <| (Comma.forget ..).Full
 
 /-- Occasionally useful for rewriting in the backwards direction. -/
 lemma Under.forget_comp_forget_map {A B : P.Under Q X} (f : A ⟶ B) :
@@ -718,7 +758,7 @@ def Under.Hom.mk {A B : P.Under Q X}
 
 variable (Q) in
 /-- Make an object of `P.Under Q X` from a morphism `f : A ⟶ X` and a proof of `P f`. -/
-@[simps hom left]
+@[simps hom left, implicit_reducible]
 protected def Under.mk {A : T} (f : X ⟶ A) (hf : P f) : P.Under Q X where
   left := ⟨⟨⟩⟩
   right := A
@@ -745,7 +785,6 @@ lemma Under.Hom.ext {A B : P.Under Q X} {f g : A ⟶ B} (h : f.right = g.right) 
   · simp
   · exact h
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma Under.w {A B : P.Under Q X} (f : A ⟶ B) :
     A.hom ≫ f.right = B.hom := by
@@ -766,7 +805,7 @@ section CostructuredArrow
 
 variable {P F X} in
 /-- Construct an object of `P.CostructuredArrow Q F X` from a morphism `F.obj A ⟶ X`. -/
-@[simps left hom]
+@[simps left hom, implicit_reducible]
 protected def CostructuredArrow.mk {A : C} (f : F.obj A ⟶ X) (hf : P f) :
     P.CostructuredArrow Q F X where
   left := A
@@ -806,10 +845,10 @@ def CostructuredArrow.isoMk {A B : P.CostructuredArrow Q F X} (f : A.left ≅ B.
 /-- The forgetful functor from the subcategory `P.CostructuredArrow Q F X`. -/
 protected abbrev CostructuredArrow.forget :
     P.CostructuredArrow Q F X ⥤ CostructuredArrow F X :=
-  Comma.forget _ _ _ _ _
+  Comma.forget ..
 
 /-- Reinterpreting an `F`-costructured arrow `F.obj A ⟶ X` as an arrow over `X`. -/
-@[simps]
+@[simps, implicit_reducible]
 protected def CostructuredArrow.toOver : P.CostructuredArrow ⊤ F X ⥤ P.Over ⊤ X where
   obj A := Over.mk _ A.hom A.prop
   map f := Over.homMk (F.map f.left) _
@@ -820,7 +859,6 @@ instance [F.Faithful] : (CostructuredArrow.toOver P F X).Faithful := by
   ext
   exact F.map_injective congr($(hfg).left)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [F.Full] : (CostructuredArrow.toOver P F X).Full := by
   constructor
   intro A B f
@@ -840,6 +878,20 @@ instance HasFactorization.over
       Z := .mk (hf.p ≫ Y.hom)
       i := CategoryTheory.Over.homMk hf.i
       p := CategoryTheory.Over.homMk hf.p
+      hi := hf.hi
+      hp := hf.hp
+    }⟩
+
+instance HasFactorization.under
+    {C : Type*} [Category* C] (W₁ W₂ : MorphismProperty C)
+    [W₁.HasFactorization W₂] (S : C) :
+    (W₁.under (X := S)).HasFactorization W₂.under where
+  nonempty_mapFactorizationData {X Y} f := by
+    let hf := W₁.factorizationData W₂ f.right
+    exact ⟨{
+      Z := .mk (X.hom ≫ hf.i)
+      i := CategoryTheory.Under.homMk hf.i
+      p := CategoryTheory.Under.homMk hf.p
       hi := hf.hi
       hp := hf.hp
     }⟩

@@ -137,19 +137,10 @@ theorem toPNat'_coe {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
 theorem coe_toPNat' (n : ℕ+) : (n : ℕ).toPNat' = n :=
   eq (toPNat'_coe n.pos)
 
-@[deprecated "use `one_le`" (since := "2026-05-07")]
-protected theorem one_le (n : ℕ+) : (1 : ℕ+) ≤ n :=
-  n.property
-
-@[deprecated "use `not_lt_one`" (since := "2026-05-07")]
-protected theorem not_lt_one (n : ℕ+) : ¬n < 1 :=
-  not_lt_of_ge n.property
-
 instance : Inhabited ℕ+ :=
   ⟨1⟩
 
 -- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
-@[simp]
 theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
   rfl
 
@@ -244,7 +235,6 @@ instance Int.canLiftPNat : CanLift ℤ ℕ+ (↑) ((0 < ·)) :=
         Int.natAbs_of_nonneg hn.le]⟩⟩
 
 end CanLift
-
 
 /-- A `Subtype.mk`-free eliminator for `ℕ+`, exposing the underlying natural and its positivity.
 See `NNReal.recToNNReal` for why `basify` needs this shape. -/

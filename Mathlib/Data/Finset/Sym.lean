@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Multiset.Sym
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Symmetric powers of a finset
 
@@ -117,7 +120,6 @@ theorem sym2_eq_empty : s.sym2 = ∅ ↔ s = ∅ := by
 theorem sym2_nonempty : s.sym2.Nonempty ↔ s.Nonempty := by
   contrapose!; exact sym2_eq_empty
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected alias ⟨_, Nonempty.sym2⟩ := sym2_nonempty
 
 @[simp]

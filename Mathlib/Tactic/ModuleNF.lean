@@ -8,6 +8,9 @@ module
 public import Mathlib.Tactic.Algebra.Basic
 public import Mathlib.Tactic.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `module_nf` - a normalization tactic for module expressions.
 
 `module_nf` rewrites every linear combination `a • x + ... + b • y` appearing at the targeted
@@ -22,6 +25,7 @@ scalar ring encountered, and subtraction requires a ring (see `match_scalars` fo
 on scalar types).
 
 Examples:
+
 ```
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by
@@ -116,10 +120,12 @@ open Qq Parser.Tactic Elab.Tactic Meta
 
 namespace Mathlib.Tactic.ModuleNF
 
-/-- Infer the scalar ring over which the scalar rings appearing in `es` should be normalized.
+/--
+Infer the scalar ring over which the scalar rings appearing in `es` should be normalized.
 
 This is similar to `Mathlib.Tactic.Algebra.inferBase` which infers a base using the ring / field
-structure of the ambient type. -/
+structure of the ambient type.
+-/
 def inferBase (es : Array Expr) : MetaM (Σ u : Level, Q(Type u)) := do
   let rings := (← es.toList.mapM Algebra.collectScalarRings).flatten
   let rings ← rings.eraseDups.mapM getLevelQ'
@@ -127,10 +133,12 @@ def inferBase (es : Array Expr) : MetaM (Σ u : Level, Q(Type u)) := do
   | [] => return ⟨0, q(ℕ)⟩
   | r :: rs => rs.foldlM Algebra.pickLargerRing r
 
-/-- Infer a common base scalar ring across all locations targeted by `loc`.
+/--
+Infer a common base scalar ring across all locations targeted by `loc`.
 
 The locations read are exactly those that `transformAtNondepPropLocation` rewrites when the
-tactic runs, so the inferred ring reflects the rewrite set. -/
+tactic runs, so the inferred ring reflects the rewrite set.
+-/
 def inferBaseAtLocation (loc : Location) : TacticM (Σ u : Level, Q(Type u)) :=
   withMainContext do
     inferBase (← (← mapNondepPropLocation loc (fun fvarId => fvarId.getType) getMainTarget).mapM
@@ -159,10 +167,12 @@ def cleanupCtx : MetaM Simp.Context := do
 def cleanup (ctx : Simp.Context) (r : Simp.Result) : MetaM Simp.Result := do
   r.mkEqTrans (← Simp.main r.expr ctx (methods := Simp.mkDefaultMethodsCore {})).1
 
-/-- Run the `module_nf` rewrite on the expression `e`.
+/--
+Run the `module_nf` rewrite on the expression `e`.
 
 `s` is a reference to the `AtomM` state, shared between all locations visited by a single
-`module_nf` call. This ensures they normalize with a consistent atom ordering. -/
+`module_nf` call. This ensures they normalize with a consistent atom ordering.
+-/
 def moduleNFCore (s : IO.Ref AtomM.State) (base : Σ u : Level, Q(Type u)) (e : Expr) :
     ReaderT Simp.Context MetaM Simp.Result := do
   let postCtx ← read
@@ -185,7 +195,7 @@ on scalar types).
 
 Examples:
 
-```lean
+```code lean
 example [AddCommMonoid M] [CommSemiring R] [Module R M] (a b : R) (x : M) :
     a • x + b • x = (a + b) • x := by
   module_nf

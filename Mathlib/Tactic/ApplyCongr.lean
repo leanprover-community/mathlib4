@@ -8,8 +8,11 @@ module
 public meta import Lean.Elab.Tactic.Conv.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
-## Introduce the `apply_congr` conv mode tactic.
+# The `apply_congr` conv mode tactic
 
 `apply_congr` will apply congruence lemmas inside `conv` mode.
 It is particularly useful when the automatically generated congruence lemmas
@@ -48,7 +51,7 @@ as it provides an extra hypothesis asserting we are inside the domain.
 
 For example:
 
-```lean
+```code lean
 example (f g : ℤ → ℤ) (S : Finset ℤ) (h : ∀ m ∈ S, f m = g m) :
     Finset.sum S f = Finset.sum S g := by
   conv_lhs =>

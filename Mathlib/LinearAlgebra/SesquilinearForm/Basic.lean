@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 import Mathlib.Algebra.Module.Torsion.Field
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sesquilinear maps
 
@@ -28,7 +31,7 @@ basic lemmas about construction and elementary calculations are found there.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings>
+* {url}`https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings`
 
 ## Tags
 
@@ -44,7 +47,6 @@ variable {R R₁ R₂ R₃ M M₁ M₂ M₃ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K 
 namespace LinearMap
 
 /-! ### Orthogonal vectors -/
-
 
 section CommRing
 
@@ -479,13 +481,13 @@ theorem isPairSelfAdjoint_equiv (e : M₁ ≃ₗ[R] M) (f : Module.End R M) :
     (F.compl₁₂ (↑e : M₁ →ₗ[R] M) (↑e : M₁ →ₗ[R] M)).comp (e.symm.conj f) =
       (F.comp f).compl₁₂ (↑e : M₁ →ₗ[R] M) (↑e : M₁ →ₗ[R] M) := by
     ext
-    simp only [LinearEquiv.symm_conj_apply, coe_comp, LinearEquiv.coe_coe, compl₁₂_apply,
+    simp only [LinearEquiv.symm_conj_apply, coe_comp, LinearEquiv.coe_toLinearMap, compl₁₂_apply,
       LinearEquiv.apply_symm_apply, Function.comp_apply]
   have hᵣ :
     (B.compl₁₂ (↑e : M₁ →ₗ[R] M) (↑e : M₁ →ₗ[R] M)).compl₂ (e.symm.conj f) =
       (B.compl₂ f).compl₁₂ (↑e : M₁ →ₗ[R] M) (↑e : M₁ →ₗ[R] M) := by
     ext
-    simp only [LinearEquiv.symm_conj_apply, compl₂_apply, coe_comp, LinearEquiv.coe_coe,
+    simp only [LinearEquiv.symm_conj_apply, compl₂_apply, coe_comp, LinearEquiv.coe_toLinearMap,
       compl₁₂_apply, LinearEquiv.apply_symm_apply, Function.comp_apply]
   have he : Function.Surjective (⇑(↑e : M₁ →ₗ[R] M) : M₁ → M) := e.surjective
   simp_rw [IsPairSelfAdjoint, isAdjointPair_iff_comp_eq_compl₂, hₗ, hᵣ, compl₁₂_inj he he]
@@ -652,6 +654,29 @@ alias eval_separatingRight := SeparatingRight.eval
 
 end SMulCommClass
 
+section AddCommGroup
+
+variable {S₁ S₂ : Type*} [Semiring S₁] [Semiring S₂] [Semiring R₁] [Semiring R₂]
+  [AddCommMonoid M] [Module S₁ M] [Module S₂ M] [SMulCommClass S₂ S₁ M]
+  {I₁ : R₁ →+* S₁} {I₂ : R₂ →+* S₂}
+
+theorem separatingLeft_iff_injective [AddCommGroup M₁] [Module R₁ M₁] [AddCommMonoid M₂]
+    [Module R₂ M₂] {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M} :
+    B.SeparatingLeft ↔ Function.Injective B := by
+  rw [separatingLeft_iff_linear_nontrivial, injective_iff_map_eq_zero]
+
+attribute [local instance] SMulCommClass.symm in
+theorem separatingRight_iff_flip_injective [AddCommMonoid M₁] [Module R₁ M₁] [AddCommGroup M₂]
+    [Module R₂ M₂] {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M} :
+    B.SeparatingRight ↔ Function.Injective B.flip := by
+  rw [← flip_separatingLeft, separatingLeft_iff_injective]
+
+alias ⟨SeparatingLeft.injective, _⟩ := separatingLeft_iff_injective
+
+alias ⟨SeparatingRight.flip_injective, _⟩ := separatingRight_iff_flip_injective
+
+end AddCommGroup
+
 section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M₁] [Module R M₁]
@@ -739,7 +764,7 @@ theorem IsOrthoᵢ.separatingLeft_of_not_isOrtho_basis_self {B : M →ₗ[R] M �
   obtain ⟨vi, rfl⟩ := v.repr.symm.surjective m
   rw [LinearEquiv.map_eq_zero_iff]
   ext i
-  rw [Finsupp.zero_apply]
+  rw [zero_apply]
   specialize hB (v i)
   simp_rw [Basis.repr_symm_apply, Finsupp.linearCombination_apply, Finsupp.sum, map_sum₂,
            map_smulₛₗ₂] at hB

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Composition of kernels
 
@@ -33,7 +36,6 @@ a kernel from `α` to `γ`.
 -/
 
 @[expose] public section
-
 
 open MeasureTheory
 
@@ -245,7 +247,7 @@ noncomputable instance : Monoid (Kernel α α) where
 
 /-- The **Chapman-Kolmogorov equation**, kernel composition version.
 The `n+m`-step transition kernel is the composition of the `n`-step and `m`-step kernels.
-Ref. *Meyn-Tweedie* Theorem 3.4.2, page 68 -/
+Ref. _Meyn-Tweedie_ Theorem 3.4.2, page 68 -/
 theorem pow_add (κ : Kernel α α) (m n : ℕ) :
     κ ^ (m + n) = (κ ^ m) ∘ₖ (κ ^ n) := _root_.pow_add κ m n
 
