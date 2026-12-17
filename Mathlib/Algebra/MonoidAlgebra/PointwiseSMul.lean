@@ -74,32 +74,8 @@ theorem smul_apply_mulAction [Group G] [MulAction G P] [Semiring R] [AddCommMono
   rw [smul_eq, Finset.sum_of_injOn Prod.fst h₁ h₂ h₃]
   aesop
 
-@[to_additive]
-theorem finite_smulAntidiagonal [SMul G P] [IsLeftCancelSMul G P] [Semiring R] [Zero V]
-    (f : MonoidAlgebra R G) (x : P → V) (p : P) :
-    (Set.smulAntidiagonal (SetLike.coe f.coeff.support) x.support p).Finite := by
-  refine Set.Finite.of_injOn (t := SetLike.coe f.coeff.support) (fun _ ⟨h, _⟩ ↦ h) ?_
-    f.coeff.support.finite_toSet
-  intro _ ⟨_, _, hp⟩ gp ⟨_, _, hgp⟩ h
-  rw [h, ← hgp] at hp
-  exact Prod.ext h (IsLeftCancelSMul.left_cancel gp.1 _ _ hp)
-
-/-- The finset of pairs, whose parts lie in the support of specified functions, that scalar-multiply
-to a given element. -/
-@[to_additive /-- The finset of pairs, whose parts lie in the support of specified functions, that
-vector-add to a given element. -/]
-def smulAntidiagonal [SMul G P] [IsLeftCancelSMul G P] [Semiring R] [Zero V]
-    (f : MonoidAlgebra R G) (x : P → V) (p : P) : Finset (G × P) :=
-  (f.finite_smulAntidiagonal x p).toFinset
-
-@[to_additive]
-theorem mem_smulAntidiagonal_iff [SMul G P] [IsLeftCancelSMul G P] [Semiring R] [Zero V]
-    (f : MonoidAlgebra R G) (x : P → V) (p : P) (gh : G × P) :
-    gh ∈ smulAntidiagonal f x p ↔ f.coeff gh.1 ≠ 0 ∧ x gh.2 ≠ 0 ∧ gh.1 • gh.2 = p := by
-  simp [smulAntidiagonal]
-
 @[to_additive (dont_translate := R) smul_coeff_eq_coeff_mul]
-theorem smul_coeff_eq_coeff_mul [Semiring R] [CancelMonoid G] (a b : MonoidAlgebra R G) :
+theorem smul_coeff_eq_coeff_mul [Semiring R] [Mul G] [IsLeftCancelMul G] (a b : MonoidAlgebra R G) :
     a • (b.coeff : G → R) = (a * b).coeff := by
   ext g
   classical
