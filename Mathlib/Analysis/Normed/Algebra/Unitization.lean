@@ -275,6 +275,9 @@ lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization �
 
 @[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
 
+lemma eDist_inr (a b : A) : edist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = edist a b :=
+  isometry_inr a b
+
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/
 example : (instNormedRing (𝕜 := 𝕜) (A := A)).toMetricSpace = instMetricSpace := rfl
