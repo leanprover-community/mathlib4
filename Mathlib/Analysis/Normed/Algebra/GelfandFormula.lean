@@ -185,20 +185,12 @@ theorem spectralRadius_eq_gelfandRadius (a : A) :
 @[deprecated (since := "2026-12-17")]
 protected alias spectrum.spectralRadius_eq_gelfandRadius := spectralRadius_eq_gelfandRadius
 
-end Complex
-
-namespace spectrum
-
-section Complex
-
-variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-
 section Nontrivial
 
 variable [Nontrivial A]
 
 /-- In a (nontrivial) complex Banach algebra, every element has nonempty spectrum. -/
-protected theorem nonempty (a : A) : (spectrum ℂ a).Nonempty := by
+protected theorem spectrum.nonempty (a : A) : (spectrum ℂ a).Nonempty := by
   /- Suppose `σ a = ∅`, then resolvent set is `ℂ`, any `(z • 1 - a)` is a unit, and `resolvent a`
     is differentiable on `ℂ`. -/
   by_contra! h
@@ -210,29 +202,35 @@ protected theorem nonempty (a : A) : (spectrum ℂ a).Nonempty := by
   which contradicts that `resolvent a z` is invertible. -/
   have H₃ := H₁.apply_eq_of_tendsto_cocompact 0 <| by
     simpa [Metric.cobounded_eq_cocompact] using _root_.resolvent_tendsto_cobounded a (𝕜 := ℂ)
-  exact not_isUnit_zero <| H₃ ▸ (isUnit_resolvent.mp <| H₀.symm ▸ Set.mem_univ 0)
+  exact not_isUnit_zero <| H₃ ▸ (spectrum.isUnit_resolvent.mp <| H₀.symm ▸ Set.mem_univ 0)
 
 /-- In a complex Banach algebra, the spectral radius is always attained by some element of the
 spectrum. -/
-theorem exists_eNorm_eq_spectralRadius (a : A) :
+theorem exists_eNorm_spectrum_eq_spectralRadius (a : A) :
     ∃ z ∈ spectrum ℂ a, ‖z‖ₑ = spectralRadius ℂ a :=
   exists_eNorm_spectrum_eq_spectralRadius_of_nonempty (spectrum.nonempty a)
 
 @[deprecated (since := "2026-10-31")]
-alias exists_nnnorm_eq_spectralRadius := exists_eNorm_eq_spectralRadius
+alias spectrum.exists_nnnorm_eq_spectralRadius := exists_eNorm_spectrum_eq_spectralRadius
 @[deprecated (since := "2026-11-10")]
-alias exists_nnNorm_eq_spectralRadius := exists_eNorm_eq_spectralRadius
+alias spectrum.exists_nnNorm_eq_spectralRadius := exists_eNorm_spectrum_eq_spectralRadius
+@[deprecated (since := "2026-12-17")]
+alias spectrum.exists_eNorm_eq_spectralRadius := exists_eNorm_spectrum_eq_spectralRadius
 
 /-- In a complex Banach algebra, if every element of the spectrum has norm strictly less than
 `r : ℝ≥0`, then the spectral radius is also strictly less than `r`. -/
-theorem spectralRadius_lt_of_forall_lt (a : A) {r : ℝ≥0}
+theorem spectralRadius_lt_of_forall_mem_spectrum_lt (a : A) {r : ℝ≥0}
     (hr : ∀ z ∈ spectrum ℂ a, ‖z‖ₑ < r) : spectralRadius ℂ a < r :=
   spectralRadius_lt_of_forall_lt_of_nonempty (spectrum.nonempty a) hr
+
+@[deprecated (since := "2026-12-17")]
+protected alias spectrum.spectralRadius_lt_of_forall_lt :=
+  spectralRadius_lt_of_forall_mem_spectrum_lt
 
 open Polynomial in
 omit [Nontrivial A] in
 /-- The **spectral mapping theorem** for polynomials in a Banach algebra over `ℂ`. -/
-theorem map_polynomial_aeval (a : A) (p : ℂ[X]) :
+theorem spectrum.map_polynomial_aeval (a : A) (p : ℂ[X]) :
     spectrum ℂ (aeval a p) = (fun k => eval k p) '' spectrum ℂ a := by
   nontriviality A
   exact map_polynomial_aeval_of_nonempty a p (spectrum.nonempty a)
@@ -241,16 +239,19 @@ open Polynomial in
 omit [Nontrivial A] in
 /-- A specialization of the spectral mapping theorem for polynomials in a Banach algebra over `ℂ`
 to monic monomials. -/
-protected theorem map_pow (a : A) (n : ℕ) :
+protected theorem spectrum.map_pow (a : A) (n : ℕ) :
     spectrum ℂ (a ^ n) = (· ^ n) '' spectrum ℂ a := by
   simpa only [aeval_X_pow, eval_X_pow] using map_polynomial_aeval a (X ^ n)
 
 end Nontrivial
 
 omit [CompleteSpace A] in
-theorem algebraMap_eq_of_mem (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) {a : A} {z : ℂ}
+theorem algebraMap_eq_of_mem_spectrum (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) {a : A} {z : ℂ}
     (h : z ∈ spectrum ℂ a) : algebraMap ℂ A z = a := by
-  rwa [mem_iff, hA, Classical.not_not, sub_eq_zero] at h
+  rwa [spectrum.mem_iff, hA, Classical.not_not, sub_eq_zero] at h
+
+@[deprecated (since := "2026-12-17")]
+alias spectrum.algebraMap_eq_of_mem := algebraMap_eq_of_mem_spectrum
 
 /-- **Gelfand-Mazur theorem**: For a complex Banach division algebra, the natural `algebraMap ℂ A`
 is an algebra isomorphism whose inverse is given by selecting the (unique) element of
@@ -263,17 +264,16 @@ to the quotient of a complex Banach algebra by a maximal ideal. In the case when
 `NormedDivisionRing`, one may fill in the argument `hA` with the lemma `isUnit_iff_ne_zero`.
 -/
 @[simps]
-noncomputable def _root_.NormedRing.algEquivComplexOfComplete (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) :
+noncomputable def NormedRing.algEquivComplexOfComplete (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) :
     ℂ ≃ₐ[ℂ] A :=
   let nt : Nontrivial A := ⟨⟨1, 0, hA.mp ⟨⟨1, 1, mul_one _, mul_one _⟩, rfl⟩⟩⟩
   { Algebra.ofId ℂ A with
     toFun := algebraMap ℂ A
     invFun := fun a => (@spectrum.nonempty _ _ _ _ nt a).some
     left_inv := fun z => by
-      simpa only [@scalar_eq _ _ _ _ _ nt _] using!
+      simpa only [@spectrum.scalar_eq _ _ _ _ _ nt _] using!
         (@spectrum.nonempty _ _ _ _ nt <| algebraMap ℂ A z).some_mem
-    right_inv := fun a => algebraMap_eq_of_mem (@hA) (@spectrum.nonempty _ _ _ _ nt a).some_mem }
+    right_inv := fun a =>
+      algebraMap_eq_of_mem_spectrum (@hA) (@spectrum.nonempty _ _ _ _ nt a).some_mem }
 
 end Complex
-
-end spectrum
