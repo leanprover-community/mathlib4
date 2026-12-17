@@ -30,7 +30,6 @@ Unlike the related `#find_home`, this command takes into account notation and ta
 
 Parsing of `attribute`s is hard and the command makes minimal effort to support them.
 Here is an example where the command fails to notice a dependency:
-```
 import Mathlib.Data.Sym.Sym2.Init -- the actual minimal import
 import Aesop.Frontend.Attribute   -- the import that `#min_imports in` suggests
 
@@ -254,7 +253,6 @@ def getIrredundantImports (env : Environment) (importNames : NameSet) : NameSet 
 
 /-- `minImpsCore stx id` is the internal function to elaborate the `#min_imports in` command.
 It collects the irredundant imports to parse and elaborate `stx` and logs
-```
 import A
 import B
 ...

@@ -50,9 +50,6 @@ That is, we want to prove something like:
 
 To do so, we will need to introduce a pair of quantifiers
 
-```
-∀ ε > 0, ∃ N, ∀ n ≥ N, ∃ δ > 0, ∀ y ∈ B_δ(x), |y - x|⁻¹ * |(g y - g x) - g' x (y - x)| < ε.
-```
 
 So how do we write this in terms of filters? Well, the initial definition of the derivative is
 
