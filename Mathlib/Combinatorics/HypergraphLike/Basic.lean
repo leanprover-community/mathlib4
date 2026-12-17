@@ -158,6 +158,36 @@ scoped notation:50 u:50 " ~[" G "] " v:50 => Adj G u v
 @[inherit_doc IsLink]
 scoped notation:50 u:50 " ~[" G "; " e "] " v:50 => IsLink G e u v
 
+/-- An edge link of `e` and `e'` through `v` consists of a source incidence of `e` attached to `v`
+and a distinct target incidence of `e'` attached to `v`. The edges `e` and `e'` may coincide. -/
+@[ext]
+structure EdgeLink (G : Gr) [HypergraphLike V I E G] (v : V) (e e' : E) where
+  /-- The source incidence of the link. -/
+  source : I
+  /-- The target incidence of the link. -/
+  target : I
+  /-- The two incidences are distinct, even when the attached vertices coincide. -/
+  source_ne_target : source ≠ target
+  /-- `source` is a valid source incidence. -/
+  isSource_source : IsSource G source
+  /-- `target` is a valid target incidence. -/
+  isTarget_target : IsTarget G target
+  /-- The source incidence belongs to the first edge. -/
+  edgeMap'_source : edgeMap' ⟨source, isSource_source.mem_incs⟩ = e
+  /-- The target incidence belongs to the second edge. -/
+  edgeMap'_target : edgeMap' ⟨target, isTarget_target.mem_incs⟩ = e'
+  /-- The source incidence is attached to the vertex. -/
+  attach'_source : attach' ⟨source, isSource_source.mem_incs⟩ = v
+  /-- The target incidence is attached to the vertex. -/
+  attach'_target : attach' ⟨target, isTarget_target.mem_incs⟩ = v
+
+/-- `IsEdgeLink G e u v` means that the edges `e` and `e'` are adjacent through `v`. -/
+def IsEdgeLink (G : Gr) [HypergraphLike V I E G] (v : V) (e e' : E) : Prop :=
+  Nonempty (EdgeLink G v e e')
+
+/-- `Adj G u v` means that the edges `e` and `e'` are adjacent through some vertex. -/
+def EAdj (G : Gr) [HypergraphLike V I E G] (e e' : E) : Prop := ∃ v, IsEdgeLink G v e e'
+
 section HypergraphLike
 
 /-! ### Incidence maps -/
