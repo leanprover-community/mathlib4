@@ -204,6 +204,9 @@ section InvolutiveInv
 variable [InvolutiveInv α] {s t : Set α} {a : α}
 
 @[to_additive]
+theorem preimage_inv {ι : Type*} (f : ι → α) {s : Set α} : f ⁻¹' (s⁻¹) = (f⁻¹) ⁻¹' s := rfl
+
+@[to_additive]
 theorem inv_mem_inv : a⁻¹ ∈ s⁻¹ ↔ a ∈ s := by simp only [mem_inv, inv_inv]
 
 @[to_additive (attr := simp)]
