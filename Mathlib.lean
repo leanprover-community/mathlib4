@@ -2199,6 +2199,7 @@ public import Mathlib.Analysis.LocallyConvex.Asymptotics
 public import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
 public import Mathlib.Analysis.LocallyConvex.Barrelled
 public import Mathlib.Analysis.LocallyConvex.Basic
+public import Mathlib.Analysis.LocallyConvex.Bipolar
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Analysis.LocallyConvex.ContinuousOfBounded
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
@@ -7944,7 +7945,12 @@ public import Mathlib.Tactic.PNatToNat
 public import Mathlib.Tactic.PPWithUniv
 public import Mathlib.Tactic.Peel
 public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.Polynomial.CoeffList
 public import Mathlib.Tactic.Polynomial.Core
+public import Mathlib.Tactic.Polynomial.Parser
+public import Mathlib.Tactic.PolynomialIrred
+public import Mathlib.Tactic.PolynomialIrred.PolyMod
+public import Mathlib.Tactic.PolynomialIrred.Rabin
 public import Mathlib.Tactic.Polyrith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Positivity.Basic

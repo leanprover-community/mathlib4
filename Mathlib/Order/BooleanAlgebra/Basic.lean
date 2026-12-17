@@ -19,10 +19,10 @@ classes related to Boolean algebras as defined in `Mathlib/Order/BooleanAlgebra/
 
 ## References
 
-* [
-  https://en.wikipedia.org/wiki/Boolean\_algebra\_(structure)#Generalizations](https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations)
-* \[_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone\]\[Stone1935\]
-* \[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
+* {url}`https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations`
+* {cite "Stone1935"}[M. H. Stone,
+  _Postulates for Boolean Algebras and Generalized Boolean Algebras_]
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
 
 ## Tags
 
@@ -36,15 +36,13 @@ universe u v
 variable {α : Type u} {β : Type*} {x y z : α}
 
 /-!
-# Generalized Boolean algebras
+### Generalized Boolean algebras
 
 Some of the lemmas in this section are from:
 
-* \[_Lattice Theory: Foundation_, George Grätzer\]\[Gratzer2011\]
-* [
-  https://ncatlab.org/nlab/show/relative+complement](https://ncatlab.org/nlab/show/relative+complement)
-* [
-  https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf](https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf)
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
+* {url}`https://ncatlab.org/nlab/show/relative+complement`
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 -/
 
 -- We might want an `IsCompl_of` predicate (for relative complements) generalizing `IsCompl`,
@@ -396,7 +394,9 @@ instance Pi.instGeneralizedBooleanAlgebra {ι : Type*} {α : ι → Type*}
 
 end GeneralizedBooleanAlgebra
 
-/-! # Boolean algebras -/
+/-!
+### Boolean algebras
+-/
 -- See note [reducible non-instances]
 /-- A bounded generalized Boolean algebra is a Boolean algebra. -/
 abbrev GeneralizedBooleanAlgebra.toBooleanAlgebra [GeneralizedBooleanAlgebra α] [OrderTop α] :

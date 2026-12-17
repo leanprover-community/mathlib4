@@ -32,8 +32,8 @@ structure on `GeneratedByTopCat X` under suitable assumptions (TODO @joelriou).
 
 ## References
 
-* \[Martín Escardó, Jimmie Lawson and Alex Simpson, _Comparing Cartesian closed
-  categories of (core) compactly generated spaces_\]\[escardo-lawson-simpson-2004\]
+* {cite "escardo-lawson-simpson-2004"}[M. Escardó, J. Lawson, A. Simpson,
+  _Comparing Cartesian closed categories of (core) compactly generated spaces_]
 -/
 
 @[expose] public section
@@ -86,13 +86,11 @@ instance (Y : GeneratedByTopCat.{v} X) : IsGeneratedBy X Y := Y.property
 
 end GeneratedByTopCat
 
-/--
-Let `X i` be a family of topological spaces. This is the type of objects
-in a category `  ContinuousGeneratedByCat X` where:
+/-- Let `X i` be a family of topological spaces. This is the type of objects
+in a category ` ContinuousGeneratedByCat X` where:
 
 * objects are topological spaces;
-* morphisms are `X`-continuous maps.
--/
+* morphisms are `X`-continuous maps. -/
 structure ContinuousGeneratedByCat (X : ι → Type u) [∀ i, TopologicalSpace (X i)] where
   /-- Constructor for objects in `ContinuousGeneratedByCat X`. -/
   of ::

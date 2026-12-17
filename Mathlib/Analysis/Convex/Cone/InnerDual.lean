@@ -73,10 +73,10 @@ lemma innerDual_univ : innerDual (univ : Set E) = ⊥ :=
 @[gcongr] lemma innerDual_le_innerDual (h : t ⊆ s) : innerDual s ≤ innerDual t :=
   fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The inner dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `fun y ↦ ⟪x, y⟫`. -/
 lemma innerDual_singleton (x : E) :
-    innerDual ({x} : Set E) = (positive ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
+    innerDual ({x} : Set E) = (nonneg ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
 
 lemma innerDual_union (s t : Set E) : innerDual (s ∪ t) = innerDual s ⊓ innerDual t :=
   le_antisymm (le_inf (fun _ hx _ hy ↦ hx <| .inl hy) fun _ hx _ hy ↦ hx <| .inr hy)

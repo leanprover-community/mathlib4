@@ -56,9 +56,9 @@ Coercions from `ℚ` to `ℚ_[p]` are set up to work with the `norm_cast` tactic
 
 ## References
 
-* \[F. Q. Gouvêa, _p-adic numbers_\]\[gouvea1997\]
-* \[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_\]\[lewis2019\]
-* [https://en.wikipedia.org/wiki/P-adic\_number](https://en.wikipedia.org/wiki/P-adic_number)
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 
@@ -306,7 +306,7 @@ open CauSeq
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-! # Valuation on `PadicSeq` -/
+/-! ### Valuation on `PadicSeq` -/
 
 open scoped Classical in
 /-- The `p`-adic valuation on `ℚ` lifts to `PadicSeq p`.
@@ -1050,7 +1050,7 @@ instance : CompleteSpace ℚ_[p] := by
   simp only [mem_map, mem_atTop_sets]
   exact this.imp fun N hN n hn ↦ hε (hN n hn)
 
-/-! # Valuation on `ℚ_[p]` -/
+/-! ### Valuation on `ℚ_[p]` -/
 
 /-- `Padic.valuation` lifts the `p`-adic valuation on rationals to `ℚ_[p]`. -/
 def valuation : ℚ_[p] → ℤ :=
@@ -1251,7 +1251,7 @@ theorem addValuation.apply {x : ℚ_[p]} (hx : x ≠ 0) :
 
 section NormLEIff
 
-/-! # Various characterizations of open unit balls -/
+/-! ### Various characterizations of open unit balls -/
 
 theorem norm_le_pow_iff_norm_lt_pow_add_one (x : ℚ_[p]) (n : ℤ) :
     ‖x‖ ≤ (p : ℝ) ^ n ↔ ‖x‖ < (p : ℝ) ^ (n + 1) := by

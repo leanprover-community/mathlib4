@@ -27,8 +27,8 @@ that the subcategory `P.FullSubcategory` is accessibly embedded in `C`.
 
 ## References
 
-* \[Adámek, J. and Rosický, J., _Locally presentable and accessible
-  categories_\]\[Adamek\_Rosicky\_1994\]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section

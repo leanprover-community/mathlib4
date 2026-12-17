@@ -40,8 +40,8 @@ of some code.
 
 ## References
 
-* \[Mario Carneiro, _Formalizing computability theory via partial recursive
-  functions_\]\[carneiro2019\]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section
@@ -445,9 +445,7 @@ theorem computable_recOn {α σ} [Primcodable α] [Primcodable σ] {c : α → C
 
 end
 
-/--
-The interpretation of a `Nat.Partrec.Code` as a partial function.
-
+/-- The interpretation of a `Nat.Partrec.Code` as a partial function.
 * `Nat.Partrec.Code.zero`: The constant zero function.
 * `Nat.Partrec.Code.succ`: The successor function.
 * `Nat.Partrec.Code.left`: Left unpairing of a pair of ℕ (encoded by `Nat.pair`)
@@ -455,7 +453,6 @@ The interpretation of a `Nat.Partrec.Code` as a partial function.
 * `Nat.Partrec.Code.pair`: Pairs the outputs of argument codes using `Nat.pair`.
 * `Nat.Partrec.Code.comp`: Composition of two argument codes.
 * `Nat.Partrec.Code.prec`: Primitive recursion. Given an argument of the form `Nat.pair a n`:
-
   * If `n = 0`, returns `eval cf a`.
   * If `n = succ k`, returns `eval cg (pair a (pair k (eval (prec cf cg) (pair a k))))`
 * `Nat.Partrec.Code.rfind'`: Minimization starting at a provided value. Given an argument of the
@@ -533,7 +530,7 @@ theorem smn :
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A function is partial recursive if and only if there is a code implementing it. Therefore,
-`eval` is a **universal partial recursive function**. -/
+`eval` is a *universal partial recursive function*. -/
 theorem exists_code {f : ℕ →. ℕ} : Nat.Partrec f ↔ ∃ c : Code, eval c = f := by
   refine ⟨fun h => ?_, ?_⟩
   · induction h with
@@ -1021,7 +1018,7 @@ theorem eval_part : Partrec₂ eval :=
       ((Computable.snd.pair (fst.comp fst)).pair (snd.comp fst))).to₂).of_eq
     fun a => by simp [eval_eq_rfindOpt]
 
-/-- **Roger's fixed-point theorem**: any total, computable `f` has a fixed point.
+/-- *Roger's fixed-point theorem*: any total, computable `f` has a fixed point.
 That is, under the interpretation given by `Nat.Partrec.Code.eval`, there is a code `c`
 such that `c` and `f c` have the same evaluation.
 -/
@@ -1042,7 +1039,7 @@ theorem fixed_point {f : Code → Code} (hf : Computable f) : ∃ c : Code, eval
       show eval (f (curry cg (encode cF))) n = eval (curry cg (encode cF)) n by
         simp [F, g, eg', eF', Part.map_id']⟩
 
-/-- **Kleene's second recursion theorem** -/
+/-- *Kleene's second recursion theorem* -/
 theorem fixed_point₂ {f : Code → ℕ →. ℕ} (hf : Partrec₂ f) : ∃ c : Code, eval c = f c :=
   let ⟨cf, ef⟩ := exists_code.1 hf
   (fixed_point (primrec₂_curry.comp (_root_.Primrec.const cf) Primrec.encode).to_comp).imp

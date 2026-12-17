@@ -41,8 +41,8 @@ measurable functions, as a basis for the Bochner integral.
 
 ## References
 
-* \[Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
-  Springer, 2016.\]\[Hytonen\_VanNeerven\_Veraar\_Wies\_2016\]
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 @[expose] public section
@@ -104,7 +104,7 @@ theorem aefinStronglyMeasurable_zero {α β} {_ : MeasurableSpace α} (μ : Meas
     [TopologicalSpace β] : AEFinStronglyMeasurable (0 : α → β) μ :=
   ⟨0, finStronglyMeasurable_zero, EventuallyEq.rfl⟩
 
-/-! # Almost everywhere strongly measurable functions -/
+/-! ## Almost everywhere strongly measurable functions -/
 
 section AEStronglyMeasurable
 variable [TopologicalSpace β] [TopologicalSpace γ] {m m₀ : MeasurableSpace α} {μ ν : Measure[m₀] α}
@@ -438,7 +438,9 @@ protected theorem leOnePart [Group β] [Lattice β] [ContinuousSup β] [Continuo
 
 end Order
 
-/-! # Big operators: `∏` and `∑` -/
+/-!
+### Big operators: `∏` and `∑`
+-/
 
 section Monoid
 
@@ -535,14 +537,12 @@ protected theorem nnNorm {β : Type*} [SeminormedAddCommGroup β] {f : α → β
 
 @[deprecated (since := "2026-10-31")] protected alias nnnorm := AEStronglyMeasurable.nnNorm
 
-/--
-The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
+/-- The `eNorm` of a strongly a.e. measurable function is a.e. measurable.
 
 Note that unlike `AEStronglyMeasurable.norm` and `AEStronglyMeasurable.nnNorm`, this lemma proves
 a.e. measurability, *not* a.e. strong measurability. This is an intentional decision:
 for functions taking values in `ℝ≥0∞`, a.e. measurability is much more useful than
-a.e. strong measurability.
--/
+a.e. strong measurability. -/
 @[fun_prop]
 protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] {f : α → β}
     (hf : AEStronglyMeasurable f μ) : AEMeasurable (‖f ·‖ₑ) μ :=
@@ -550,13 +550,11 @@ protected theorem eNorm {β : Type*} [TopologicalSpace β] [ContinuousENorm β] 
 
 @[deprecated (since := "2026-11-06")] protected alias enorm := AEStronglyMeasurable.eNorm
 
-/--
-Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
+/-- Given a.e. strongly measurable functions `f` and `g`, `edist f g` is measurable.
 
 Note that this lemma proves a.e. measurability, *not* a.e. strong measurability.
 This is an intentional decision: for functions taking values in ℝ≥0∞,
-a.e. measurability is much more useful than a.e. strong measurability.
--/
+a.e. measurability is much more useful than a.e. strong measurability. -/
 @[fun_prop]
 protected theorem edist {β : Type*} [PseudoEMetricSpace β] {f g : α → β}
     (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
@@ -911,7 +909,7 @@ end MulAction
 end AEStronglyMeasurable
 end AEStronglyMeasurable
 
-/-! # Almost everywhere finitely strongly measurable functions -/
+/-! ## Almost everywhere finitely strongly measurable functions -/
 
 namespace AEFinStronglyMeasurable
 

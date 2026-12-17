@@ -35,8 +35,9 @@ deterministic, the positivity equation fails.
 
 ## References
 
-* \[A synthetic approach to
-  Markov kernels, conditional independence and theorems on sufficient statistics\]\[fritz2020\]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_]
 -/
 
 public section

@@ -39,8 +39,8 @@ from the coproduct to the target.
 
 ## References
 
-* \[Elephant\]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
-* [nLab, _Coherent Coverage_](https://ncatlab.org/nlab/show/coherent+coverage)
+- {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+- [nLab, _Coherent Coverage_](https://ncatlab.org/nlab/show/coherent+coverage)
 -/
 
 @[expose] public section
@@ -85,8 +85,6 @@ The coherent Grothendieck topology on a precoherent category `C`.
 def coherentTopology [Precoherent C] : GrothendieckTopology C :=
   (coherentCoverage C).toGrothendieck
 
-
-set_option doc.verso false
 /--
 The condition `Preregular C` is a property that effective epis can be "pulled back" along any
 morphism. This is satisfied e.g. by categories that have pullbacks that preserve effective
@@ -109,8 +107,6 @@ class Preregular : Prop where
   exists_fac : ∀ {X Y Z : C} (f : X ⟶ Y) (g : Z ⟶ Y) [EffectiveEpi g],
     (∃ (W : C) (h : W ⟶ X) (_ : EffectiveEpi h) (i : W ⟶ Z), i ≫ g = h ≫ f)
 
-
-set_option doc.verso true
 /--
 The regular coverage on a regular category `C`.
 -/

@@ -26,8 +26,8 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 ## References
 
-* https://en.wikipedia.org/wiki/Zero\_morphism
-* \[F. Borceux, _Handbook of Categorical Algebra 2_\]\[borceux-vol2\]
+* {url}`https://en.wikipedia.org/wiki/Zero_morphism`
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

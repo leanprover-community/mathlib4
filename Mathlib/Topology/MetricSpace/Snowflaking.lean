@@ -30,13 +30,15 @@ where we equip that space with the natural metric induced by the `α⁻¹`-Hausd
 Snowflake metrics are used regularly in the geometry of metric spaces where, among other things,
 they characterize doubling metrics. In particular, a metric is doubling if and only
 if every `α`-snowflaking (with `0 < α < 1`) of it is bilipschitz equivalent to a subset of some
-Euclidean space (the dimension of the Euclidean space depends on `α`). See \[heinonen2001\].
+Euclidean space (the dimension of the Euclidean space depends on `α`). See
+{cite "heinonen2001"}[Heinonen 2001].
 
 Another reason to introduce this definition is the following.
 In the proof of his version of the Morse-Sard theorem,
-Moreira \[Moreira2001\] studies maps of two variables that are Lipschitz continuous in one variable,
-but satisfy a stronger assumption `‖f (a, y) - f (a, b)‖ = O(‖y - b‖ ^ (k + α))`
-along the second variable, as long as `(a, b)` is one of the "interesting" points.
+Moreira ({cite "Moreira2001"}[Moreira 2001]) studies maps of two
+variables that are Lipschitz continuous in one variable, but satisfy a stronger assumption
+`‖f (a, y) - f (a, b)‖ = O(‖y - b‖ ^ (k + α))` along the second variable, as long as `(a, b)` is one
+of the "interesting" points.
 
 If we want to apply Vitali covering theorem in this context, we need to cover the set by products
 `closedBall a (R ^ (k + α)) ×ˢ closedBall b R` so that both components make a similar contribution
@@ -49,8 +51,8 @@ then these sets become balls, and we can apply Vitali theorem.
 
 ## References
 
-* \[Carlos Gustavo T. de A. Moreira, _Hausdorff measures and the Morse-Sard
-  theorem_\]\[Moreira2001\]
+* {cite "Moreira2001"}[C. G. T. de A. Moreira, _Hausdorff measures and the Morse-Sard theorem_]
+* {cite "heinonen2001"}[J. Heinonen, _Lectures on analysis on metric spaces_]
 -/
 
 @[expose] public section
@@ -155,7 +157,7 @@ theorem image_ofSnowflaking_image_toSnowflaking (s : Set X) :
   ofSnowflaking.image_symm_image _
 
 /-!
-# Topological space structure
+### Topological space structure
 
 The topology on `Snowflaking X α hα₀ hα₁` is induced from `X`.
 -/
@@ -199,7 +201,7 @@ instance [SecondCountableTopology X] : SecondCountableTopology (Snowflaking X α
 end TopologicalSpace
 
 /-!
-# Bornology
+### Bornology
 
 The bornology on `Snowflaking X α hα₀ hα₁` is induced from `X`.
 -/
@@ -235,7 +237,7 @@ theorem isBounded_preimage_ofSnowflaking_iff {s : Set X} :
 end Bornology
 
 /-!
-# Uniform space structure
+### Uniform space structure
 
 The uniform space structure on `Snowflaking X α hα₀ hα₁` is induced from `X`.
 -/
@@ -266,7 +268,7 @@ def uniformEquiv : Snowflaking X α hα₀ hα₁ ≃ᵤ X where
 end UniformSpace
 
 /-!
-# Extended distance and a (pseudo) extended metric space structure
+### Extended distance and a (pseudo) extended metric space structure
 
 Th extended distance on `Snowflaking X α hα₀ hα₁`
 is given by `edist x y = (edist x.ofSnowflaking y.ofSnowflaking) ^ α`.
@@ -394,7 +396,7 @@ instance [EMetricSpace X] : EMetricSpace (Snowflaking X α hα₀ hα₁) :=
   .ofT0PseudoEMetricSpace _
 
 /-!
-# Distance and a (pseudo) metric space structure
+### Distance and a (pseudo) metric space structure
 
 Th extended distance on `Snowflaking X α hα₀ hα₁`
 is given by `dist x y = (dist x.ofSnowflaking y.ofSnowflaking) ^ α`.

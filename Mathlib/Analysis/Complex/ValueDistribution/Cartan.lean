@@ -32,8 +32,8 @@ This file also establishes circle integrability of the function
 
 ## References
 
-See Section VI.2 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] for a detailed
-discussion.
+See Section VI.2 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
+detailed discussion.
 -/
 
 public section
@@ -44,7 +44,9 @@ variable {f : ℂ → ℂ} {R : ℝ}
 
 namespace ValueDistribution
 
-/-! # Terms in Cartan's formula -/
+/-!
+## Terms in Cartan's formula
+-/
 
 private lemma log_trailingCoeff_eq_zero_on_unitSphere {a : ℂ} (h : 0 < meromorphicOrderAt f 0)
     (ha : a ∈ sphere 0 |1|) :
@@ -159,7 +161,9 @@ theorem circleIntegrable_logCounting (h : Meromorphic f) :
   simpa using eq_sub_of_add_eq
     (logCounting_add_log_trailingCoeff_eq_circleAverage_add_logCounting_top h hR _)
 
-/-! # Cartan's formula -/
+/-!
+## Cartan's formula
+-/
 
 /--
 *Cartan's formula* with the additive constant written explicitly as a circle average of the
@@ -185,7 +189,7 @@ theorem characteristic_top_eq_circleAverage_add_circleAverage (h : Meromorphic f
       simp [logCounting_add_log_trailingCoeff_eq_circleAverage_add_logCounting_top h hR a]
 
 /--
-**Cartan's formula** in the case where `0 < meromorphicOrderAt f 0`.
+*Cartan's formula* in the case where `0 < meromorphicOrderAt f 0`.
 -/
 theorem characteristic_top_eq_circleAverage_of_meromorphicOrderAt_pos
     (h₁f : Meromorphic f) (h₂f : 0 < meromorphicOrderAt f 0) (hR : R ≠ 0) :
@@ -194,7 +198,7 @@ theorem characteristic_top_eq_circleAverage_of_meromorphicOrderAt_pos
   simp [circleAverage_log_norm_meromorphicTrailingCoeffAt_of_meromorphicOrderAt_pos h₂f]
 
 /--
-Qualitative version of **Cartan's formula**: Away from the point `0`, the difference between
+Qualitative version of *Cartan's formula*: Away from the point `0`, the difference between
 `characteristic f ⊤` and `fun R ↦ circleAverage (logCounting f · R) 0 1` is constant. This
 qualitative version of Cartan's formula exists because the specific value of the constant does not
 matter in practice.
@@ -204,7 +208,9 @@ theorem characteristic_top_eq_circleAverage_add_const (h : Meromorphic f) :
   ⟨circleAverage (fun a ↦ log ‖meromorphicTrailingCoeffAt (f · - a) 0‖) 0 1,
     fun _ hr ↦ characteristic_top_eq_circleAverage_add_circleAverage h hr⟩
 
-/-! # Application: Monotonicity of the Characteristic Function -/
+/-!
+## Application: Monotonicity of the Characteristic Function
+-/
 
 /--
 The characteristic function is monotone on `(0, ∞)`. This result is surprisingly non-trivial, given

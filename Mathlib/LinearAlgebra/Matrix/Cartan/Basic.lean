@@ -46,8 +46,8 @@ and shows that two distinct indices of such a matrix are joined by at most a tri
 
 ## References
 
-* \[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_\]\[bourbaki1968\] plates I -- IX
-* \[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_\]\[humphreys1972\]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] plates I -- IX
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and Representation Theory_]
   Chapter 11
 
 ## Tags
@@ -61,7 +61,7 @@ open Function Matrix Set
 
 namespace CartanMatrix
 
-/-! # Exceptional Cartan matrices -/
+/-! ### Exceptional Cartan matrices -/
 
 /-- The generalized Cartan matrix of type Eₙ, extending E₆, E₇, E₈ by the same Dynkin-diagram
 pattern. -/
@@ -73,7 +73,8 @@ def E (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       (2 ≤ i.val ∧ i.val + 1 = j.val) ∨ (2 ≤ j.val ∧ j.val + 1 = i.val)
     then -1 else 0
 
-/-- `E 6` is the Cartan matrix of type E₆. See \[bourbaki1968\] plate V, page 277. -/
+/-- `E 6` is the Cartan matrix of type E₆. See {cite "bourbaki1968"}[Bourbaki 2002], plate V,
+page 277. -/
 lemma E_six_eq :
     E 6 = !![ 2,  0, -1,  0,  0,  0;
               0,  2,  0, -1,  0,  0;
@@ -86,7 +87,8 @@ lemma E_six_eq :
 @[deprecated "Use `E 6` instead" (since := "2026-07-29")]
 abbrev E₆ : Matrix (Fin 6) (Fin 6) ℤ := E 6
 
-/-- `E 7` is the Cartan matrix of type E₇. See \[bourbaki1968\] plate VI, page 281. -/
+/-- `E 7` is the Cartan matrix of type E₇. See {cite "bourbaki1968"}[Bourbaki 2002], plate VI,
+page 281. -/
 lemma E_seven_eq :
     E 7 = !![ 2,  0, -1,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0;
@@ -100,7 +102,8 @@ lemma E_seven_eq :
 @[deprecated "Use `E 7` instead" (since := "2026-07-29")]
 abbrev E₇ : Matrix (Fin 7) (Fin 7) ℤ := E 7
 
-/-- `E 8` is the Cartan matrix of type E₈. See \[bourbaki1968\] plate VII, page 285. -/
+/-- `E 8` is the Cartan matrix of type E₈. See {cite "bourbaki1968"}[Bourbaki 2002], plate VII,
+page 285. -/
 lemma E_eight_eq :
     E 8 = !![ 2,  0, -1,  0,  0,  0,  0,  0;
               0,  2,  0, -1,  0,  0,  0,  0;
@@ -126,22 +129,20 @@ lemma E_nine_eq :
               0,  0,  0,  0,  0,  0, -1,  2, -1;
               0,  0,  0,  0,  0,  0,  0, -1,  2] := by decide
 
-/-- The Cartan matrix of type F₄. See \[bourbaki1968\] plate VIII, page 288. -/
+/-- The Cartan matrix of type F₄. See {cite "bourbaki1968"}[Bourbaki 2002], plate VIII, page 288. -/
 def F₄ : Matrix (Fin 4) (Fin 4) ℤ :=
   !![ 2, -1,  0,  0;
      -1,  2, -2,  0;
       0, -1,  2, -1;
       0,  0, -1,  2]
 
-/--
-The Cartan matrix of type G₂. See \[bourbaki1968\] plate IX, page 290.
-We use the transpose of Bourbaki's matrix for consistency with F₄.
--/
+/-- The Cartan matrix of type G₂. See {cite "bourbaki1968"}[Bourbaki 2002], plate IX, page 290. We
+use the transpose of Bourbaki's matrix for consistency with F₄. -/
 def G₂ : Matrix (Fin 2) (Fin 2) ℤ :=
   !![ 2, -3;
      -1,  2]
 
-/-! # Classical Cartan matrices -/
+/-! ### Classical Cartan matrices -/
 
 /-- The Cartan matrix of type Aₙ₋₁ (rank n-1, corresponding to sl(n)). -/
 def A (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
@@ -168,13 +169,11 @@ def C (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
       if i.val = n - 1 then -2 else -1
     else 0
 
-/--
-The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
+/-- The Cartan matrix of type Dₙ (rank n, corresponding to so(2n)).
 
 Note that rows are columns have the opposite ordering to Bourbaki. Thus the first three nodes in the
 corresponding Dynkin diagram are the non-linear part of the diagram. See `CartanMatrix.D_three` and
-`CartanMatrix.D_four`.
--/
+`CartanMatrix.D_four`. -/
 def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
   Matrix.of fun i j =>
     if i = j then 2
@@ -185,7 +184,7 @@ def D (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
     else if j.val + 1 = i.val ∧ j.val ≥ 2 then -1
     else 0
 
-/-! # Properties -/
+/-! ### Properties -/
 
 section Properties
 
@@ -208,7 +207,7 @@ theorem C_off_diag_nonpos (i j : Fin n) (h : i ≠ j) : C n i j ≤ 0 := by
 theorem D_off_diag_nonpos (i j : Fin n) (h : i ≠ j) : D n i j ≤ 0 := by
   simp only [D, Matrix.of_apply]; split_ifs <;> lia
 
-/-! # Transpose properties -/
+/-! ### Transpose properties -/
 
 @[simp] theorem A_transpose : (A n).transpose = A n := by
   ext; simp only [A, transpose_apply, of_apply]; grind
@@ -226,7 +225,7 @@ theorem A_isSymm : (A n).IsSymm := A_transpose n
 
 theorem D_isSymm : (D n).IsSymm := D_transpose n
 
-/-! # Symmetries -/
+/-! ### Symmetries -/
 
 /-- Reversing the order of the indices is a symmetry of the path `Aₙ`. -/
 theorem A_submatrix_revPerm :
@@ -255,7 +254,7 @@ theorem D_submatrix_swap_zero_one [n.AtLeastTwo] :
     (E n).submatrix (Fin.castLE h) (Fin.castLE h) = E m := by
   ext; simp [E]
 
-/-! # Small cases -/
+/-! ### Small cases -/
 
 theorem A_one : A 1 = !![2] := by decide
 
@@ -292,7 +291,7 @@ theorem D_four : D 4 = !![ 2,  0, -1,  0;
                           -1, -1,  2, -1;
                            0,  0, -1,  2] := by decide
 
-/-! # Exceptional matrix diagonal entries -/
+/-! ### Exceptional matrix diagonal entries -/
 
 @[simp] theorem E_diag (n : ℕ) (i : Fin n) : E n i i = 2 := by
   simp [E]
@@ -310,7 +309,7 @@ theorem E₈_diag (i : Fin 8) : E 8 i i = 2 := E_diag 8 i
 
 @[simp] theorem G₂_diag (i : Fin 2) : G₂ i i = 2 := by fin_cases i <;> decide
 
-/-! # Exceptional matrix off-diagonal entries -/
+/-! ### Exceptional matrix off-diagonal entries -/
 
 theorem E_off_diag_nonpos (n : ℕ) (i j : Fin n) (h : i ≠ j) : E n i j ≤ 0 := by
   simp only [E, of_apply]
@@ -334,7 +333,7 @@ theorem F₄_off_diag_nonpos (i j : Fin 4) (h : i ≠ j) : F₄ i j ≤ 0 := by
 theorem G₂_off_diag_nonpos (i j : Fin 2) (h : i ≠ j) : G₂ i j ≤ 0 := by
   fin_cases i <;> fin_cases j <;> simp_all [G₂]
 
-/-! # Exceptional matrix transpose properties -/
+/-! ### Exceptional matrix transpose properties -/
 
 @[simp] theorem E_transpose (n : ℕ) : (E n).transpose = E n := by
   ext i j
@@ -361,7 +360,7 @@ theorem E₇_isSymm : (E 7).IsSymm := E_isSymm 7
 @[deprecated "Use `E_isSymm` instead" (since := "2026-08-11")]
 theorem E₈_isSymm : (E 8).IsSymm := E_isSymm 8
 
-/-! # Exceptional matrix determinants -/
+/-! ### Exceptional matrix determinants -/
 
 theorem G₂_det : G₂.det = 1 := by decide
 

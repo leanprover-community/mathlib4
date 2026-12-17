@@ -15,7 +15,6 @@ set_option doc.verso.suggestions false
 # Noetherian rings and modules
 
 The following are equivalent for a module M over a ring R:
-
 1. Every increasing chain of submodules M₁ ⊆ M₂ ⊆ M₃ ⊆ ⋯ eventually stabilises.
 2. Every submodule is finitely generated.
 
@@ -44,8 +43,8 @@ is proved in `RingTheory.Polynomial`.
 
 ## References
 
-* \[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_\]\[atiyah-macdonald\]
-* \[P. Samuel, _Algebraic Theory of Numbers_\]\[samuel1967\]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 

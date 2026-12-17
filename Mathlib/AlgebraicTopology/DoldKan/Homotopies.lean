@@ -55,8 +55,8 @@ compatible with the application of additive functors (see `map_Hσ`).
 
 ## References
 
-* \[Albrecht Dold, _Homology of Symmetric Products and Other Functors of Complexes_\]\[dold1958\]
-* \[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_\]\[goerss-jardine-2009\]
+* {cite "dold1958"}[A. Dold, _Homology of Symmetric Products and Other Functors of Complexes_]
+* {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
 -/
 
 @[expose] public section
@@ -122,7 +122,7 @@ theorem hσ'_eq' {q n a : ℕ} (ha : n = a + q) :
       (-1 : ℤ) ^ a • X.σ ⟨a, Nat.lt_succ_iff.mpr (Nat.le.intro (Eq.symm ha))⟩ := by
   rw [hσ'_eq ha rfl, eqToHom_refl, comp_id]
 
-/-- The null homotopic map $`(hσ q) ∘ d + d ∘ (hσ q)` -/
+/-- The null homotopic map `(hσ q) ∘ d + d ∘ (hσ q)` -/
 def Hσ (q : ℕ) : K[X] ⟶ K[X] :=
   nullHomotopicMap' (hσ' q)
 

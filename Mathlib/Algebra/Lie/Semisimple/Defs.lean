@@ -22,6 +22,10 @@ In this file we define simple and semisimple Lie algebras, together with related
 * `LieAlgebra.HasTrivialRadical`
 * `LieAlgebra.IsSemisimple`
 
+## References
+
+* {cite "seligman1967"}[G. B. Seligman, _Modular Lie algebras_]
+
 ## Tags
 
 lie algebra, radical, simple, semisimple
@@ -61,8 +65,9 @@ Note that the label 'semisimple' is apparently not universally agreed
 [upon](https://mathoverflow.net/questions/149391/on-radicals-of-a-lie-algebra#comment383669_149391)
 for general coefficients.
 
-For example \[Seligman, page 15\]\[seligman1967\] uses the label for `LieAlgebra.HasTrivialRadical`,
-whereas we reserve it for Lie algebras that are a direct sum of simple Lie algebras.
+For example, {cite "seligman1967"}[Seligman 1967], p. 15, uses the label for
+`LieAlgebra.HasTrivialRadical`, whereas we reserve it for Lie algebras that are a direct sum of
+simple Lie algebras.
 -/
 @[mk_iff] class HasTrivialRadical : Prop where
   radical_eq_bot : radical R L = ⊥
@@ -70,13 +75,11 @@ whereas we reserve it for Lie algebras that are a direct sum of simple Lie algeb
 export HasTrivialRadical (radical_eq_bot)
 attribute [simp] radical_eq_bot
 
-/--
-A Lie algebra _has central radical_ if its radical coincides with its center. Such Lie algebras
+/-- A Lie algebra _has central radical_ if its radical coincides with its center. Such Lie algebras
 are called _reductive_, if the coefficients are a field of characteristic zero.
 
 Note that there is absolutely [no agreement](https://mathoverflow.net/questions/284713/) on what
-the label 'reductive' should mean when the coefficients are not a field of characteristic zero.
--/
+the label 'reductive' should mean when the coefficients are not a field of characteristic zero. -/
 @[mk_iff] class HasCentralRadical : Prop where
   radical_eq_center : radical R L = center R L
 
@@ -104,8 +107,9 @@ Note that the label 'semisimple' is apparently not universally agreed
 [upon](https://mathoverflow.net/questions/149391/on-radicals-of-a-lie-algebra#comment383669_149391)
 for general coefficients.
 
-For example \[Seligman, page 15\]\[seligman1967\] uses the label for `LieAlgebra.HasTrivialRadical`,
-the weakest of the various properties which are all equivalent over a field of characteristic zero.
+For example, {cite "seligman1967"}[Seligman 1967], p. 15, uses the label for
+`LieAlgebra.HasTrivialRadical`, the weakest of the various properties which are all equivalent over
+a field of characteristic zero.
 -/
 class IsSemisimple : Prop where
   /-- In a semisimple Lie algebra, the supremum of the atoms is the whole Lie algebra. -/

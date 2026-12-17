@@ -25,8 +25,7 @@ on `d` is `d ⊙ᵣ c`, and the structure isomorphisms are of the form
 
 ## References
 
-* \[Janelidze, G, and Kelly, G.M., _A note on actions of a monoidal
-  category_\]\[JanelidzeKelly2001\]
+* {cite "JanelidzeKelly2001"}[G. Janelidze, G. M. Kelly, _A note on actions of a monoidal category_]
 
 ## TODO
 
@@ -106,9 +105,7 @@ scoped notation "λₗ["J"]" => MonoidalLeftActionStruct.actionUnitIso (C := J)
 end MonoidalLeftAction
 
 open scoped MonoidalLeftAction in
-/--
-A `MonoidalLeftAction C D` is the data of:
-
+/-- A `MonoidalLeftAction C D` is the data of:
 * For every object `c : C` and `d : D`, an object `c ⊙ₗ d` of `D`.
 * For every morphism `f : (c : C) ⟶ c'` and every `d : D`, a morphism
   `f ⊵ₗ d : c ⊙ₗ d ⟶ c' ⊙ₗ d`.
@@ -121,8 +118,7 @@ A `MonoidalLeftAction C D` is the data of:
 
 Furthermore, we require identities that turn `- ⊙ₗ -` into a bifunctor,
 ensure naturality of `αₗ` and `λₗ`, and ensure compatibilities with
-the associator and unitor isomorphisms in `C`.
--/
+the associator and unitor isomorphisms in `C`. -/
 class MonoidalLeftAction [MonoidalCategory C] extends
     MonoidalLeftActionStruct C D where
   actionHom_def {c c' : C} {d d' : D} (f : c ⟶ c') (g : d ⟶ d') :
@@ -423,9 +419,7 @@ scoped notation "ρᵣ[" J "]" => MonoidalRightActionStruct.actionUnitIso (C := 
 end MonoidalRightAction
 
 open scoped MonoidalRightAction in
-/--
-A `MonoidalRightAction C D` is the data of:
-
+/-- A `MonoidalRightAction C D` is the data of:
 * For every object `c : C` and `d : D`, an object `c ⊙ᵣ d` of `D`.
 * For every morphism `f : (c : C) ⟶ c'` and every `d : D`, a morphism
   `f ⊵ᵣ d : c ⊙ᵣ d ⟶ c' ⊙ᵣ d`.
@@ -438,8 +432,7 @@ A `MonoidalRightAction C D` is the data of:
 
 Furthermore, we require identities that turn `- ⊙ᵣ -` into a bifunctor,
 ensure naturality of `αᵣ` and `ρᵣ`, and ensure compatibilities with
-the associator and unitor isomorphisms in `C`.
--/
+the associator and unitor isomorphisms in `C`. -/
 class MonoidalRightAction [MonoidalCategory C] extends
     MonoidalRightActionStruct C D where
   actionHom_def {c c' : C} {d d' : D} (f : d ⟶ d') (g : c ⟶ c') :

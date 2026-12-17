@@ -20,15 +20,21 @@ The First Main Theorem of Value Distribution Theory is a two-part statement, est
 of the characteristic function `characteristic f ⊤` under modifications of `f`.
 
 * If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
-  the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of \[Lang,
-  _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\].
-* If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
-  the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of \[Lang,
-  _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\]
+  the function `f` and `f⁻¹` agree up to a constant, see Proposition 2.1 on p. 168 of
+  {cite "lang1987"}[Lang 1987].
 
-See Section VI.2 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] or Section 1.1
-of \[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_\]\[MR3156076\] for a detailed discussion.
+* If `f` is meromorphic on the complex plane, then the characteristic functions for the value `⊤` of
+  the function `f` and `f - const` agree up to a constant, see Proposition 2.2 on p. 168 of
+  {cite "lang1987"}[Lang 1987].
+
+See Section VI.2 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
 -/
 
 public section
@@ -40,7 +46,9 @@ section FirstPart
 
 variable {f : ℂ → ℂ} {R : ℝ}
 
-/-! # First Part of the First Main Theorem -/
+/-!
+## First Part of the First Main Theorem
+-/
 
 /--
 Helper lemma for the first part of the First Main Theorem: Given a meromorphic function `f`, compute
@@ -121,7 +129,9 @@ variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {a₀ : E} {f : ℂ → E}
 
-/-! # Second Part of the First Main Theorem -/
+/-!
+## Second Part of the First Main Theorem
+-/
 
 /--
 Second part of the First Main Theorem of Value Distribution Theory, quantitative version: If `f` is
@@ -165,7 +175,7 @@ theorem isBigO_characteristic_sub_characteristic_shift (h : Meromorphic f) :
 end SecondPart
 
 /-!
-# Combined Form of the First Main Theorem
+## Combined Form of the First Main Theorem
 
 The two parts of the First Main Theorem combine to the statement that the characteristic functions
 of `f` for the value `⊤` and for any other value agree up to a bounded function. If the
@@ -253,7 +263,9 @@ end CombinedForm
 
 section moebius
 
-/-! # Postcomposition with an Automorphism of the Projective Line -/
+/-!
+## Postcomposition with an Automorphism of the Projective Line
+-/
 
 /-
 Private transitivity lemma, used in the proof of `isBigO_characteristic_sub_characteristic_moebius`:

@@ -20,7 +20,7 @@ We define a structure containing the data of a subobject classifier in a categor
 `CategoryTheory.Subobject.Classifier C`.
 
 c.f. the following Lean 3 code, where similar work was done:
-https://github.com/b-mehta/topos/blob/master/src/subobject\_classifier.lean
+{url}`https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean`
 
 ## Main definitions
 
@@ -36,18 +36,21 @@ Let `C` refer to a category with a terminal object.
   monomorphism, simply because its source is the terminal object.
 * An instance of `IsRegularMonoCategory C` is exhibited for any category with a subobject
   classifier.
+
 * `CategoryTheory.Subobject.Classifier.representableBy`: any subobject classifier `Ω` in `C`
   represents the subobjects functor `CategoryTheory.Subobject.presheaf C`, assuming `C` has
   pullbacks.
+
 * `CategoryTheory.SubobjectRepresentableBy.classifier`: any representation `Ω` of
   `CategoryTheory.Subobject.presheaf C` is a subobject classifier in `C`.
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
-  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of \[MM92\]).
+  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of
+  {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]).
 
 ## References
 
-* \[S. MacLane and I. Moerdijk, _Sheaves in Geometry and Logic_\]\[MM92\]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
@@ -62,11 +65,9 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Subobject
 
-/--
-A monomorphism `truth : Ω₀ ⟶ Ω` is a subobject classifier if, for every monomorphism
+/-- A monomorphism `truth : Ω₀ ⟶ Ω` is a subobject classifier if, for every monomorphism
 `m : U ⟶ X` in `C`, there is a unique map `χ : X ⟶ Ω` such that for some (necessarily unique)
 `χ₀ : U ⟶ Ω₀` the following square is a pullback square:
-
 ```
       U ---------m----------> X
       |                       |
@@ -167,9 +168,7 @@ variable {C} {U X : C} (m : U ⟶ X) [Mono m]
 def χ : X ⟶ Ω C :=
   HasSubobjectClassifier.exists_classifier.some.χ m
 
-/--
-The diagram
-
+/-- The diagram
 ```
       U ---------m----------> X
       |                       |
@@ -178,15 +177,12 @@ The diagram
       v                       v
       Ω₀ ------truth--------> Ω
 ```
-
 is a pullback square.
 -/
 lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=
   Classifier.isPullback _ m
 
-/--
-The diagram
-
+/-- The diagram
 ```
       U ---------m----------> X
       |                       |
@@ -216,9 +212,7 @@ noncomputable def truthIsRegularMono : RegularMono (truth C) :=
 
 instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩
 
-/--
-The following diagram
-
+/-- The following diagram
 ```
       U ---------m----------> X
       |                       |
@@ -257,13 +251,13 @@ instance reflectsIsomorphismsOp (D : Type u₀) [Category.{v₀} D] (F : Cᵒᵖ
 end
 end HasSubobjectClassifier
 
-/-! # The representability theorem of subobject classifiers -/
+/-! ### The representability theorem of subobject classifiers -/
 
 section Representability
 
 namespace Subobject.Classifier
 
-/-! # From classifiers to representations -/
+/-! #### From classifiers to representations -/
 
 section RepresentableBy
 
@@ -311,7 +305,7 @@ noncomputable def representableBy :
 end RepresentableBy
 end Subobject.Classifier
 
-/-! # From representations to classifiers -/
+/-! #### From representations to classifiers -/
 
 section FromRepresentation
 
@@ -356,17 +350,16 @@ noncomputable def iso : MonoOver.mk m ≅
   (Subobject.representativeIso (.mk m)).symm ≪≫ Subobject.representative.mapIso
     (eqToIso (h.pullback_homEquiv_symm_obj_Ω₀ (.mk m)).symm)
 
-/--
-`h.π m` is the first projection in the following pullback square:
+/-- `h.π m` is the first projection in the following pullback square:
 
-```
-U --h.π m--> (Ω₀ : C)
-|                |
-m             Ω₀.arrow
-|                |
-v                v
-X -----h.χ m---> Ω
-```
+    ```
+    U --h.π m--> (Ω₀ : C)
+    |                |
+    m             Ω₀.arrow
+    |                |
+    v                v
+    X -----h.χ m---> Ω
+    ```
 -/
 noncomputable def π : U ⟶ Subobject.underlying.obj h.Ω₀ :=
   (h.iso m).hom.hom.left ≫ Subobject.pullbackπ (h.χ m) h.Ω₀

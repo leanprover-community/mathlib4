@@ -22,9 +22,14 @@ The proximity function is a logarithmically weighted measure quantifying how wel
 function `f` approximates the constant function `a` on the circle of radius `R` in the complex
 plane.  The definition ensures that large values correspond to good approximation.
 
-See Section VI.2 of \[Lang, _Introduction to Complex Hyperbolic Spaces_\]\[MR886677\] or Section 1.1
-of \[Noguchi-Winkelmann, _Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation_\]\[MR3156076\] for a detailed discussion.
+See Section VI.2 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
 -/
 
 open scoped Finset
@@ -76,7 +81,9 @@ Expand the definition of `proximity f a` in case where `a₀ = ⊤`.
 -/
 lemma proximity_top : proximity f ⊤ = circleAverage (log⁺ ‖f ·‖) 0 := rfl
 
-/-! # Elementary Properties of the Proximity Function -/
+/-!
+## Elementary Properties of the Proximity Function
+-/
 
 /--
 If two functions differ only on a discrete set, then their proximity functions
@@ -161,7 +168,9 @@ If `f` is continuous, then so is its proximity function at `⊤`.
   rw [proximity_top]
   fun_prop
 
-/-! # Behaviour under Arithmetic Operations -/
+/-!
+## Behaviour under Arithmetic Operations
+-/
 
 /--
 The proximity function of a sum of functions at `⊤` is less than or equal to the sum of the
