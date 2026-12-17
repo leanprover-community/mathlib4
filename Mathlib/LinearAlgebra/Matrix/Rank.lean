@@ -646,7 +646,7 @@ theorem rank_eq_finrank_span_row [Field R] [Finite m] [Finite n] (A : Matrix m n
     A.rank = finrank R (Submodule.span R (Set.range A.row)) :=
   A.finrank_span_range_row.symm
 
-theorem _root_.LinearIndependent.rank_matrix [Field R] [Fintype m] [Finite n]
+theorem _root_.LinearIndependent.rank_matrix [Field R] [Fintype m]
     {M : Matrix m n R} (h : LinearIndependent R M.row) : M.rank = Fintype.card m := by
   rw [← finrank_span_range_row, linearIndependent_iff_card_eq_finrank_span.mp h, Set.finrank]
 
