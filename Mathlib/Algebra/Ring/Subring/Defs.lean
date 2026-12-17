@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Defs
 public import Mathlib.RingTheory.NonUnitalSubring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subrings
 
@@ -30,24 +33,17 @@ Notation used here:
 `(A : Subring R) (B : Subring S) (s : Set R)`
 
 * `Subring R` : the type of subrings of a ring `R`.
-
 * `instance : CompleteLattice (Subring R)` : the complete lattice structure on the subrings.
-
 * `Subring.center` : the center of a ring `R`.
-
 * `Subring.closure` : subring closure of a set, i.e., the smallest subring that includes the set.
 
 * `Subring.gi` : `closure : Set M → Subring M` and coercion `(↑) : Subring M → et M`
   form a `GaloisInsertion`.
-
 * `comap f B : Subring A` : the preimage of a subring `B` along the ring homomorphism `f`
-
 * `map f A : Subring B` : the image of a subring `A` along the ring homomorphism `f`.
 
 * `prod A B : Subring (R × S)` : the product of subrings
-
 * `f.range : Subring B` : the range of the ring homomorphism `f`.
-
 * `eqLocus f g : Subring R` : given ring homomorphisms `f g : R →+* S`,
      the subring of `R` where `f x = g x`
 
@@ -189,13 +185,20 @@ lemma toAddSubgroup_injective : (toAddSubgroup : Subring R → AddSubgroup R).In
 lemma toSubmonoid_injective : (fun s : Subring R => s.toSubmonoid).Injective :=
   fun _ _ h ↦ SetLike.ext (SetLike.ext_iff.mp h :)
 
+-- Not `@[simp]` since `simp` can already prove it.
+lemma toAddSubgroup_inj {s t : Subring R} : s.toAddSubgroup = t.toAddSubgroup ↔ s = t := by simp
+
+-- Not `@[simp]` since `simp` can prove it via `Subsemiring.toSubmonoid_inj`.
+lemma toSubmonoid_inj {s t : Subring R} : s.toSubmonoid = t.toSubmonoid ↔ s = t :=
+  toSubmonoid_injective.eq_iff
+
 instance : PartialOrder (Subring R) := .ofSetLike (Subring R)
 
 initialize_simps_projections Subring (carrier → coe, as_prefix coe)
 
 /-- The actual `Subring` obtained from an element of a `SubringClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
+protected def ofClass {S R : Type*} [NonAssocRing R] [SetLike S R] [SubringClass S R]
     (s : S) : Subring R where
   carrier := s
   add_mem' := add_mem

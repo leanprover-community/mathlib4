@@ -11,6 +11,9 @@ public import Mathlib.Data.PNat.Basic
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `pnat_to_nat`
 

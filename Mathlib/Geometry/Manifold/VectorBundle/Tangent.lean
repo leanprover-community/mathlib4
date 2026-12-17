@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 import Mathlib.Geometry.Manifold.Notation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tangent bundles
 
 This file defines the tangent bundle as a `C^n` vector bundle.
@@ -31,7 +34,6 @@ This defines a vector bundle `TangentBundle` with fibers `TangentSpace`.
 ## Main definitions and results
 
 * `tangentBundleCore I M` is the vector bundle core for the tangent bundle over `M`.
-
 * When `M` is a `C^{n+1}` manifold, `TangentBundle I M` has a `C^n` vector bundle
   structure over `M`. In particular, it is a topological space, a vector bundle, a fiber bundle,
   and a `C^n` manifold.
@@ -135,12 +137,14 @@ theorem tangentBundleCore_coordChange_achart (x x' z : M) :
 section tangentCoordChange
 
 variable (I) in
-/-- In a manifold `M`, given two preferred charts indexed by `x y : M`, `tangentCoordChange I x y`
+/--
+In a manifold `M`, given two preferred charts indexed by `x y : M`, `tangentCoordChange I x y`
 is the family of derivatives of the corresponding change-of-coordinates map. It takes junk values
 outside the intersection of the sources of the two charts.
 
 Note that this definition takes advantage of the fact that `tangentBundleCore` has the same base
-sets as the preferred charts of the base manifold. -/
+sets as the preferred charts of the base manifold.
+-/
 abbrev tangentCoordChange (x y : M) : M → E →L[𝕜] E :=
   (tangentBundleCore I M).coordChange (achart H x) (achart H y)
 
@@ -262,22 +266,26 @@ theorem coe_chartAt_symm_fst (p : H × E) (q : TM) :
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The trivialization of the tangent space can be expressed in terms of the tangent bundle core.
+/--
+The trivialization of the tangent space can be expressed in terms of the tangent bundle core.
 To write it as the manifold derivative of `extChartAt`, see
 `TangentBundle.continuousLinearMapAt_trivializationAt`.
 
-Use with care as it abuses the defeq `TangentSpace I b = E`. -/
+Use with care as it abuses the defeq `TangentSpace I b = E`.
+-/
 theorem continuousLinearMapAt_trivializationAt_eq_core {b₀ b : M} (hb : b ∈ (chartAt H b₀).source) :
     (trivializationAt E (TangentSpace I) b₀).continuousLinearMapAt 𝕜 b =
       (tangentBundleCore I M).coordChange (achart H b) (achart H b₀) b := by
   simp [hb]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The inverse trivialization of the tangent space can be expressed in terms of the tangent bundle
+/--
+The inverse trivialization of the tangent space can be expressed in terms of the tangent bundle
 core. To write it as the manifold derivative of `(extChartAt I b₀).symm`, see
 `TangentBundle.symmL_trivializationAt`.
 
-Use with care as it abuses the defeq `TangentSpace I b = E`. -/
+Use with care as it abuses the defeq `TangentSpace I b = E`.
+-/
 theorem symmL_trivializationAt_eq_core {b₀ b : M} (hb : b ∈ (chartAt H b₀).source) :
     (trivializationAt E (TangentSpace I) b₀).symmL 𝕜 b =
       (tangentBundleCore I M).coordChange (achart H b₀) (achart H b) b := by
@@ -507,7 +515,8 @@ theorem inCoordinates_tangent_bundle_core_model_space (x₀ x : H) (y₀ y : H')
     ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id]
 
 variable (I I') in
-/-- When `ϕ x` is a continuous linear map that changes vectors in charts around `f x` to vectors
+/--
+When `ϕ x` is a continuous linear map that changes vectors in charts around `f x` to vectors
 in charts around `g x`, `inTangentCoordinates I I' f g ϕ x₀ x` is a coordinate change of
 this continuous linear map that makes sense from charts around `f x₀` to charts around `g x₀`
 by composing it with appropriate coordinate changes.

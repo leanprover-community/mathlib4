@@ -95,7 +95,7 @@ end Completion
 end UniformSpace
 
 /-!
-# Real scalars on a complete normed `ℚ`-algebra
+## Real scalars on a complete normed `ℚ`-algebra
 
 A complete normed ring `𝔸` with a `NormedAlgebra ℚ 𝔸` structure carries a `NormedAlgebra ℝ 𝔸`
 structure, and that structure is unique.

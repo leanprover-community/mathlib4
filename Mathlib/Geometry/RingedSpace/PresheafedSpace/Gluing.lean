@@ -8,6 +8,9 @@ module
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.HasColimits
 public import Mathlib.Topology.Gluing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Gluing structured spaces
 
@@ -453,8 +456,6 @@ theorem π_ιInvApp_π (i j : D.J) (U : Opens (D.U i).carrier) :
     apply +allowSynthFailures mono_comp
     · erw [D.ι_image_preimage_eq i j U]
       infer_instance
-    · have : IsIso (D.t i j).c := by apply c_isIso_of_iso
-      infer_instance
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- `ιInvApp` is the inverse of `D.ι i` on `U`. -/
@@ -489,7 +490,8 @@ instance ιIsOpenImmersion (i : D.J) : IsOpenImmersion (𝖣.ι i) where
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-/-- The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
+/--
+The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
 
 ```
 Vᵢⱼ ⟶ Uᵢ
@@ -591,7 +593,8 @@ instance ιIsOpenImmersion (i : D.J) : IsOpenImmersion (𝖣.ι i) := by
 theorem ι_jointly_surjective (x : 𝖣.glued) : ∃ (i : D.J) (y : D.U i), (𝖣.ι i).hom.base y = x :=
   𝖣.ι_jointly_surjective (SheafedSpace.forget _ ⋙ CategoryTheory.forget TopCat) x
 
-/-- The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
+/--
+The following diagram is a pullback, i.e. `Vᵢⱼ` is the intersection of `Uᵢ` and `Uⱼ` in `X`.
 
 ```
 Vᵢⱼ ⟶ Uᵢ

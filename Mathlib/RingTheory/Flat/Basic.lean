@@ -19,7 +19,7 @@ import Mathlib.RingTheory.Nilpotent.Defs
 /-!
 # Flat modules
 
-A module `M` over a commutative semiring `R` is *mono-flat* if for all monomorphisms of modules
+A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
 (cf. [Katsov2004], [KatsovNam2011]).
 To show a module is mono-flat, it suffices to check inclusions of finitely generated
@@ -503,11 +503,13 @@ lemma map_injective_of_flat_flat'
 
 variable {ι κ : Type*} {v : ι → M} {w : κ → N} {s : Set ι} {t : Set κ}
 
-/-- Tensor product of linearly independent families is linearly
+/--
+Tensor product of linearly independent families is linearly
 independent under some flatness conditions.
 
 The flatness condition could be removed over domains.
-See `LinearIndependent.tmul_of_isDomain`. -/
+See `LinearIndependent.tmul_of_isDomain`.
+-/
 lemma _root_.LinearIndependent.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndependent R v)
     (hw : LinearIndependent R w) : LinearIndependent R fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2 := by
   rw [LinearIndependent]
@@ -519,31 +521,37 @@ lemma _root_.LinearIndependent.tmul_of_flat_left [Module.Flat R M] (hv : LinearI
   ext i
   simp [finsuppTensorFinsupp'_symm_single_eq_single_one_tmul]
 
-/-- Tensor product of linearly independent families is linearly
+/--
+Tensor product of linearly independent families is linearly
 independent under some flatness conditions.
 
 The flatness condition could be removed over domains.
-See `LinearIndepOn.tmul_of_isDomain`. -/
+See `LinearIndepOn.tmul_of_isDomain`.
+-/
 nonrec lemma LinearIndepOn.tmul_of_flat_left [Module.Flat R M] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_left hw).comp _ (Equiv.Set.prod _ _).injective :)
 
-/-- Tensor product of linearly independent families is linearly
+/--
+Tensor product of linearly independent families is linearly
 independent under some flatness conditions.
 
 The flatness condition could be removed over domains.
-See `LinearIndependent.tmul_of_isDomain`. -/
+See `LinearIndependent.tmul_of_isDomain`.
+-/
 lemma _root_.LinearIndependent.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndependent R v)
     (hw : LinearIndependent R w) : LinearIndependent R fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2 :=
   (((TensorProduct.comm R N M).toLinearMap.linearIndependent_iff_of_injOn
     (TensorProduct.comm R N M).injective.injOn).mpr
       (hw.tmul_of_flat_left hv)).comp Prod.swap Prod.swap_bijective.injective
 
-/-- Tensor product of linearly independent families is linearly
+/--
+Tensor product of linearly independent families is linearly
 independent under some flatness conditions.
 
 The flatness condition could be removed over domains.
-See `LinearIndepOn.tmul_of_isDomain`. -/
+See `LinearIndepOn.tmul_of_isDomain`.
+-/
 nonrec lemma LinearIndepOn.tmul_of_flat_right [Module.Flat R N] (hv : LinearIndepOn R v s)
     (hw : LinearIndepOn R w t) : LinearIndepOn R (fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2) (s ×ˢ t) :=
   ((hv.tmul_of_flat_right hw).comp _ (Equiv.Set.prod _ _).injective :)

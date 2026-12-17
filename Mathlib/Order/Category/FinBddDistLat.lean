@@ -169,8 +169,8 @@ instance hasForgetToFinPartOrd : HasForget₂ FinBddDistLat FinPartOrd where
 between them. -/
 @[simps]
 def Iso.mk {α β : FinBddDistLat.{u}} (e : α.carrier ≃o β.carrier) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toBoundedLatticeHom
+  inv := ofHom e.symm.toBoundedLatticeHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 

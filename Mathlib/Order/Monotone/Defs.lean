@@ -10,6 +10,9 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Coe
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monotonicity
 
@@ -109,7 +112,7 @@ to_dual_insert_cast StrictAntiOn := by grind only
 
 end MonotoneDef
 
-/-- `σ` is *stable* for `f` if it breaks ties by increasing index: among elements with equal
+/-- `σ` is _stable_ for `f` if it breaks ties by increasing index: among elements with equal
 `f`-value, `σ` preserves their order. This property does not use the order on the codomain of `f`,
 only its equality, so it is unchanged by reversing that order. -/
 def IsStable {α γ : Type*} [Preorder α] (f : α → γ) (σ : α → α) : Prop :=
@@ -486,20 +489,28 @@ end Preorder
 
 end LinearOrder
 
-theorem Subtype.mono_coe [Preorder α] (p : α → Prop) : Monotone ((↑) : Subtype p → α) :=
+theorem Subtype.val_monotone [Preorder α] (p : α → Prop) : Monotone ((↑) : Subtype p → α) :=
   fun _ _ ↦ id
 
-lemma Set.mono_coe [Preorder α] (A : Set α) :
-    Monotone (fun (a : A) ↦ a.val) :=
-  Subtype.mono_coe _
+@[deprecated (since := "2026-11-26")] alias Subtype.mono_coe := Subtype.val_monotone
 
-theorem Subtype.strictMono_coe [Preorder α] (p : α → Prop) :
+lemma Set.subtypeVal_monotone [Preorder α] (A : Set α) :
+    Monotone (fun (a : A) ↦ a.val) :=
+  Subtype.val_monotone _
+
+@[deprecated (since := "2026-11-26")] alias Set.mono_coe := Set.subtypeVal_monotone
+
+theorem Subtype.val_strictMono [Preorder α] (p : α → Prop) :
     StrictMono ((↑) : Subtype p → α) :=
   fun _ _ ↦ id
 
-theorem Set.strictMono_coe [Preorder α] (A : Set α) :
+@[deprecated (since := "2026-11-26")] alias Subtype.strictMono_coe := Subtype.val_strictMono
+
+theorem Set.subtypeVal_strictMono [Preorder α] (A : Set α) :
     StrictMono (fun (a : A) ↦ a.val) :=
-  Subtype.strictMono_coe _
+  Subtype.val_strictMono _
+
+@[deprecated (since := "2026-11-26")] alias Set.strictMono_coe := Set.subtypeVal_strictMono
 
 section Preorder
 

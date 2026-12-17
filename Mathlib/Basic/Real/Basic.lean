@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.CauSeq.Completion
 public import Mathlib.Algebra.Order.Ring.Rat
 public import Mathlib.Data.Rat.Cast.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Real numbers from Cauchy sequences
 
@@ -164,16 +167,16 @@ instance commRing : CommRing ℝ where
   zsmul := @zsmulRec ℝ ⟨0⟩ ⟨(· + ·)⟩ ⟨@Neg.neg ℝ _⟩ (@nsmulRec ℝ ⟨0⟩ ⟨(· + ·)⟩)
   add_zero a := by apply ext_cauchy; simp [cauchy_add, cauchy_zero]
   zero_add a := by apply ext_cauchy; simp [cauchy_add, cauchy_zero]
-  add_comm a b := by apply ext_cauchy; simp only [cauchy_add, add_comm]
-  add_assoc a b c := by apply ext_cauchy; simp only [cauchy_add, add_assoc]
+  add_comm a b := by apply ext_cauchy; simp [cauchy_add, add_comm]
+  add_assoc a b c := by apply ext_cauchy; simp [cauchy_add, add_assoc]
   mul_zero a := by apply ext_cauchy; simp [cauchy_mul, cauchy_zero]
   zero_mul a := by apply ext_cauchy; simp [cauchy_mul, cauchy_zero]
   mul_one a := by apply ext_cauchy; simp [cauchy_mul, cauchy_one]
   one_mul a := by apply ext_cauchy; simp [cauchy_mul, cauchy_one]
-  mul_comm a b := by apply ext_cauchy; simp only [cauchy_mul, mul_comm]
-  mul_assoc a b c := by apply ext_cauchy; simp only [cauchy_mul, mul_assoc]
-  left_distrib a b c := by apply ext_cauchy; simp only [cauchy_add, cauchy_mul, mul_add]
-  right_distrib a b c := by apply ext_cauchy; simp only [cauchy_add, cauchy_mul, add_mul]
+  mul_comm a b := by apply ext_cauchy; simp [cauchy_mul, mul_comm]
+  mul_assoc a b c := by apply ext_cauchy; simp [cauchy_mul, mul_assoc]
+  left_distrib a b c := by apply ext_cauchy; simp [cauchy_add, cauchy_mul, mul_add]
+  right_distrib a b c := by apply ext_cauchy; simp [cauchy_add, cauchy_mul, add_mul]
   neg_add_cancel a := by apply ext_cauchy; simp [cauchy_add, cauchy_neg, cauchy_zero]
   natCast_zero := by apply ext_cauchy; simp [cauchy_zero]
   natCast_succ n := by apply ext_cauchy; simp [cauchy_one, cauchy_add]
@@ -188,11 +191,13 @@ def ringEquivCauchy : ℝ ≃+* CauSeq.Completion.Cauchy (abs : ℚ → ℚ) :=
     map_add' := cauchy_add
     map_mul' := cauchy_mul }
 
-/-! Extra instances to short-circuit type class resolution.
+/-!
+Extra instances to short-circuit type class resolution.
 
 These short-circuits have an additional property of ensuring that a computable path is found; if
 `Field ℝ` is found first, then decaying it to these typeclasses would result in a `noncomputable`
-version of them. -/
+version of them.
+-/
 
 instance instRing : Ring ℝ := by infer_instance
 
@@ -327,7 +332,7 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid ℝ where
   add_le_add_left := by
     simp only [le_iff_eq_or_lt]
     rintro a b ⟨rfl, h⟩
-    · simp only [lt_self_iff_false, or_false, forall_const]
+    · simp
     · refine fun c => Or.inr ?_
       induction a using Real.ind_mk with | _ a =>
       induction b using Real.ind_mk with | _ b =>
@@ -478,7 +483,8 @@ noncomputable instance decidableLE (a b : ℝ) : Decidable (a ≤ b) := by infer
 
 noncomputable instance decidableEq (a b : ℝ) : Decidable (a = b) := by infer_instance
 
-/-- Show an underlying Cauchy sequence for real numbers.
+/--
+Show an underlying Cauchy sequence for real numbers.
 
 The representative chosen is the one passed in the VM to `Quot.mk`, so two Cauchy sequences
 converging to the same number may be printed differently.
@@ -536,6 +542,15 @@ end Real
 `f (r ^ n) = (f r) ^ n`. -/
 def IsPowMul {R S : Type*} [Pow R ℕ] [Pow S ℕ] (f : R → S) :=
   ∀ (a : R) {n : ℕ}, 1 ≤ n → f (a ^ n) = f a ^ n
+
+protected theorem IsPowMul.comp {R S T : Type*} [Pow R ℕ] [Pow S ℕ] [Pow T ℕ]
+    {f : S → T} {g : R → S} (hf : IsPowMul f) (hg : IsPowMul g) :
+    IsPowMul (f ∘ g) :=
+  fun x ↦ by simp +contextual [hf (g x), hg x]
+
+theorem IsPowMul.ofHom {R S F : Type*} [Monoid R] [Monoid S] [FunLike F R S] [MonoidHomClass F R S]
+    (f : F) : IsPowMul f :=
+  fun a n _ ↦ map_pow f a n
 
 lemma IsPowMul.map_one_eq_zero_or_one {R S : Type*} [Monoid R] [MonoidWithZero S]
     [IsRightCancelMulZero S] {f : R → S} (hf : IsPowMul f) : f 1 = 0 ∨ f 1 = 1 :=

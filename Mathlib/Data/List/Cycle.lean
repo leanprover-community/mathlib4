@@ -10,6 +10,9 @@ public import Mathlib.Data.Fintype.OfMap
 
 import Mathlib.Data.Fin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cycles of a list
 
@@ -108,6 +111,7 @@ element of `l`. This works from head to tail, (including a check for last elemen
 so it will match on first hit, ignoring later duplicates.
 
 For example:
+
 * `next [1, 2, 3] 2 _ = 3`
 * `next [1, 2, 3] 3 _ = 1`
 * `next [1, 2, 3, 2, 4] 2 _ = 3`
@@ -117,7 +121,8 @@ For example:
 def next (l : List α) (x : α) (h : x ∈ l) : α :=
   nextOr l x (l.get ⟨0, length_pos_of_mem h⟩)
 
-/-- Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
+/--
+Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
 element of `l`. This works from head to tail, (including a check for last element)
 so it will match on first hit, ignoring later duplicates.
 
@@ -786,9 +791,11 @@ is different.
 unsafe instance [Repr α] : Repr (Cycle α) :=
   ⟨fun s _ => "c[" ++ Std.Format.joinSep (s.map repr).lists.unquot.head! ", " ++ "]"⟩
 
-/-- `chain R s` means that `R` holds between adjacent elements of `s`.
+/--
+`chain R s` means that `R` holds between adjacent elements of `s`.
 
-`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a` -/
+`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a`
+-/
 nonrec def Chain (r : α → α → Prop) (c : Cycle α) : Prop :=
   Quotient.liftOn' c
     (fun l =>
@@ -909,3 +916,21 @@ theorem forall_eq_of_chain [IsTrans α r] [Std.Antisymm r] (hs : Chain r s) {a b
   exact antisymm (hs a ha b hb) (hs b hb a ha)
 
 end Cycle
+
+namespace List
+
+variable {l : List Prop}
+
+theorem cycle_chain_iff_tfae : (l : Cycle Prop).Chain (· ↔ ·) ↔ l.TFAE := by
+  simp [Cycle.chain_iff_pairwise, TFAE]
+
+alias ⟨_root_.Cycle.Chain.tfae_of_iff, TFAE.cycle_chain⟩ := cycle_chain_iff_tfae
+
+theorem cycle_chain_imp_iff_tfae : (l : Cycle Prop).Chain (· → ·) ↔ l.TFAE := by
+  refine ⟨fun h ↦ ?_, fun h ↦ h.cycle_chain.imp fun _ _ ↦ Iff.mp⟩
+  rw [Cycle.chain_iff_pairwise] at h
+  exact fun a ha b hb ↦ ⟨h a ha b hb, h b hb a ha⟩
+
+alias ⟨_root_.Cycle.Chain.tfae_of_imp, TFAE.cycle_chain_imp⟩ := cycle_chain_imp_iff_tfae
+
+end List

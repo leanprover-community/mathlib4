@@ -11,6 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute value defined via the continuous functional calculus
 
@@ -19,7 +22,7 @@ and provides basic API.
 
 ## Main declarations
 
-+ `CFC.abs`: The absolute value as `abs a := CFC.sqrt (star a * a)`.
+* `CFC.abs`: The absolute value as `abs a := CFC.sqrt (star a * a)`.
 -/
 
 @[expose] public section
@@ -56,6 +59,27 @@ lemma abs_star (a : A) (ha : IsStarNormal a := by cfc_tac) : abs (star a) = abs 
 @[simp, grind =]
 lemma abs_zero : abs (0 : A) = 0 := by
   simp [abs]
+
+/-- The function `a ↦ 2⁻¹ • (abs a + a)`. On self-adjoint elements it coincides with `a⁺`
+(see `CFC.halfAbsAddSelf_eq_posPart`), but unlike `a ↦ a⁺` it is continuous on all of `A`
+(see `CFC.continuous_halfAbsAddSelf`). -/
+noncomputable def halfAbsAddSelf (a : A) : A := (2 : ℝ)⁻¹ • (abs a + a)
+
+lemma halfAbsAddSelf_def (a : A) : halfAbsAddSelf a = (2 : ℝ)⁻¹ • (abs a + a) := rfl
+
+@[simp, grind =]
+lemma halfAbsAddSelf_zero : halfAbsAddSelf (0 : A) = 0 := by
+  simp [halfAbsAddSelf_def]
+
+lemma halfAbsAddSelf_add_halfAbsAddSelf_neg (a : A) :
+    halfAbsAddSelf a + halfAbsAddSelf (-a) = abs a := by
+  simp only [halfAbsAddSelf_def, abs_neg]
+  module
+
+lemma halfAbsAddSelf_sub_halfAbsAddSelf_neg (a : A) :
+    halfAbsAddSelf a - halfAbsAddSelf (-a) = a := by
+  simp only [halfAbsAddSelf_def, abs_neg]
+  module
 
 variable [IsTopologicalRing A] [T2Space A]
 
@@ -139,6 +163,17 @@ lemma abs_sub_self (a : A) (ha : IsSelfAdjoint a := by cfc_tac) : abs a - a = 2 
 lemma abs_add_self (a : A) (ha : IsSelfAdjoint a := by cfc_tac) : abs a + a = 2 • a⁺ := by
   simpa [two_smul] using
     congr($(CFC.posPart_add_negPart a) + $(CFC.posPart_sub_negPart a)).symm
+
+@[grind =]
+lemma halfAbsAddSelf_eq_posPart (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
+    halfAbsAddSelf a = a⁺ := by
+  rw [halfAbsAddSelf, abs_add_self a, ← ofNat_smul_eq_nsmul ℝ, smul_smul]
+  norm_num
+
+@[grind =]
+lemma halfAbsAddSelf_neg_eq_negPart (a : A) (ha : IsSelfAdjoint a := by cfc_tac) :
+    halfAbsAddSelf (-a) = a⁻ := by
+  rw [halfAbsAddSelf_eq_posPart _, posPart_neg]
 
 @[simp, grind =]
 lemma cfcAbs_cfcAbs (a : A) : abs (abs a) = abs a := abs_of_nonneg ..
@@ -289,8 +324,14 @@ variable [NonUnitalNormedRing A] [StarRing A] [ContinuousStar A]
   [NonUnitalIsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
   [PartialOrder A] [StarOrderedRing A] [CompleteSpace A]
 
+@[fun_prop]
 protected lemma continuous_abs : Continuous (CFC.abs : A → A) :=
   continuousOn_sqrt.comp_continuous (by fun_prop) (by cfc_tac)
+
+@[fun_prop]
+lemma continuous_halfAbsAddSelf : Continuous (halfAbsAddSelf : A → A) := by
+  unfold halfAbsAddSelf
+  fun_prop
 
 end Isometric
 

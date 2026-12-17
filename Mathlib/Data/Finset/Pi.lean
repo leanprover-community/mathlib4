@@ -10,6 +10,9 @@ public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Multiset.Pi
 public import Mathlib.Logic.Function.DependsOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Cartesian product of finsets
 
@@ -97,7 +100,6 @@ theorem pi_empty {t : ∀ a : α, Finset (β a)} : pi (∅ : Finset α) t = sing
 lemma pi_nonempty : (s.pi t).Nonempty ↔ ∀ a ∈ s, (t a).Nonempty := by
   simp [Finset.Nonempty, Classical.skolem]
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 alias ⟨_, pi_nonempty_of_forall_nonempty⟩ := pi_nonempty
 
 @[simp]

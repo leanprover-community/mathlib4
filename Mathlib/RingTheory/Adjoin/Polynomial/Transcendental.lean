@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Algebraic.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Polynomials and adjoining transcendental elements
 
@@ -83,7 +86,8 @@ open Ideal Polynomial
 
 variable {T : Type*} [CommRing T] [Algebra R T] {p : R[X]}
 
-/-- If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
+/--
+If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
 evaluation at some element `c`.
 
 For the more general case where `s` is not nec. transcendental see `Algebra.adjoin.liftSingleton`.

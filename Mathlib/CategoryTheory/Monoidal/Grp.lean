@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mon
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of groups in a Cartesian monoidal category
 
@@ -460,7 +463,7 @@ lemma zero_hom (G H : Grp C) : (0 : G ⟶ H).hom = 0 := rfl
 @[to_additive]
 noncomputable instance : HasZeroMorphisms (Grp C) where
 
-/-! ### `Grp C` is cartesian-monoidal -/
+/-! ## `Grp C` is cartesian-monoidal -/
 
 variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
 
