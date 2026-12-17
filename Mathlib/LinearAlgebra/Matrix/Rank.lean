@@ -365,7 +365,7 @@ theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] 
 theorem card_le_rank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : Fintype.card l ≤ A.rank :=
-  (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le ..)
+  (rank_of_det_mem_nonZeroDivisors h).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_cRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
@@ -380,7 +380,7 @@ theorem card_le_eRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontriv
 theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
     [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
-  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le ..)
+  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_cRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
     [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
@@ -396,13 +396,13 @@ theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
     [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
     Fintype.card l ≤ A.rank :=
-  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
+  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_rank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite n]
     [Fintype l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
     (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
     Fintype.card l ≤ A.rank :=
-  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le ..)
+  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
 
 theorem card_le_cRank_of_isLowerTriangular [CommRing R] [IsDomain R] [Fintype l] [LinearOrder l]
     (A : Matrix m n R) {r : l → m} {c : l → n}
