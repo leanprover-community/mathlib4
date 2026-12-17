@@ -11,6 +11,9 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Logic.Equiv.Fin.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Big operators and `Fin`
 
@@ -423,7 +426,8 @@ theorem prod_Ioi_zero (f : Fin (n + 1) → M) :
 
 end succ
 
-/-- The product of `g i j` over `i j : Fin (n + 1)`, `i ≠ j`,
+/--
+The product of `g i j` over `i j : Fin (n + 1)`, `i ≠ j`,
 is equal to the product of `g i j * g j i` over `i < j`.
 
 The additive version of this lemma is useful for some proofs about differential forms.
@@ -769,11 +773,13 @@ theorem alternatingProd_eq_finsetProd {G : Type*} [DivisionCommMonoid G] :
 
 end List
 
-/-- This is a classic "telescoping sum" lemma. It says:
+/--
+This is a classic "telescoping sum" lemma. It says:
 `r₀ - (r₀ + r₁) + (r₁ + r₂) - (r₂+ r₃) + ⋯ ± (rₙ₋₁ + rₙ) ∓ rₙ = 0`.
 
 The chosen spelling, which gives definitional power over `d`, is influenced by downstream
-applications such as `Module.sum_neg_one_pow_finrank_eq_zero_of_exact`. -/
+applications such as `Module.sum_neg_one_pow_finrank_eq_zero_of_exact`.
+-/
 lemma Fin.sum_neg_one_pow_eq_zero {α : Type*} [AddCommGroup α]
     {n : ℕ} (d : Fin (n + 2) → α) (r : Fin (n + 1) → α)
     (h_first : d 0 = r 0)

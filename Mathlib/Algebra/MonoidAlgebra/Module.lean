@@ -13,6 +13,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 
 import Mathlib.LinearAlgebra.Span.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Module structure on monoid algebras
 
@@ -194,7 +197,8 @@ lemma basis_apply (k) [Semiring k] (r : R) :
     MonoidAlgebra.basis R k r = MonoidAlgebra.single r 1 :=
   rfl
 
-/-- This is not an instance as it conflicts with `MonoidAlgebra.distribMulAction` when `M = kˣ`.
+/--
+This is not an instance as it conflicts with `MonoidAlgebra.distribMulAction` when `M = kˣ`.
 
 TODO: Change the type to `DistribMulAction Gᵈᵐᵃ S[M]` and then it can be an instance.
 TODO: Generalise to a group acting on another, instead of just the left multiplication action.

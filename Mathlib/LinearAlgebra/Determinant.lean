@@ -13,6 +13,9 @@ import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.RingTheory.SimpleRing.Matrix
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Determinant of families of vectors
 
@@ -88,9 +91,11 @@ theorem det_comm' [DecidableEq m] [DecidableEq n] {M : Matrix n m A} {N : Matrix
   rw [← det_submatrix_equiv_self e, ← submatrix_mul_equiv _ _ _ (Equiv.refl n) _, det_comm,
     submatrix_mul_equiv, Equiv.coe_refl, submatrix_id_id]
 
-/-- If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
+/--
+If `M'` is a two-sided inverse for `M` (indexed differently), `det (M * N * M') = det N`.
 
-See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa. -/
+See `Matrix.det_conj` and `Matrix.det_conj'` for the case when `M' = M⁻¹` or vice versa.
+-/
 theorem det_conj_of_mul_eq_one [DecidableEq m] [DecidableEq n] {M : Matrix m n A}
     {M' : Matrix n m A} {N : Matrix n n A} (hMM' : M * M' = 1) (hM'M : M' * M = 1) :
     det (M * N * M') = det N := by
@@ -128,7 +133,8 @@ or avoid mentioning a basis at all using `LinearMap.det`.
     (fun b : Basis ι A M => detMonoidHom.comp (toMatrixAlgEquiv b : (M →ₗ[A] M) →* Matrix ι ι A))
     fun b c => MonoidHom.ext <| det_toMatrix_eq_det_toMatrix b c
 
-/-- Unfold lemma for `detAux`.
+/--
+Unfold lemma for `detAux`.
 
 See also `detAux_def''` which allows you to vary the basis.
 -/
@@ -154,7 +160,8 @@ section
 
 open scoped Classical in
 -- Stop the elaborator from unfolding `det` and producing a huge term by marking it `no_expose`.
-/-- The determinant of an endomorphism independent of basis.
+/--
+The determinant of an endomorphism independent of basis.
 
 If there is no finite basis on `M`, the result is `1` instead.
 -/
@@ -371,12 +378,21 @@ lemma det_mulLeft (a : R) : (mulLeft R a).det = a := by simp
 lemma det_mulRight (a : R) : (mulRight R a).det = a := by simp
 
 theorem det_prodMap [Module.Free R M] [Module.Free R M'] [Module.Finite R M] [Module.Finite R M']
-    (f : Module.End R M) (f' : Module.End R M') :
+    (f : M →ₗ[R] M) (f' : M' →ₗ[R] M') :
     (prodMap f f').det = f.det * f'.det := by
   let b := Module.Free.chooseBasis R M
   let b' := Module.Free.chooseBasis R M'
   rw [← det_toMatrix (b.prod b'), ← det_toMatrix b, ← det_toMatrix b', toMatrix_prodMap,
     det_fromBlocks_zero₂₁, det_toMatrix]
+
+/-- The determinant of an endomorphism preserving a pair of complementary submodules is the
+product of the determinants of its restrictions. -/
+theorem det_eq_det_restrict_mul_of_isCompl {p q : Submodule R M} (h : IsCompl p q)
+    [Module.Free R p] [Module.Finite R p] [Module.Free R q] [Module.Finite R q]
+    {f : M →ₗ[R] M} (hp : p ∈ Module.End.invtSubmodule f) (hq : q ∈ Module.End.invtSubmodule f) :
+    f.det = (f.restrict hp).det * (f.restrict hq).det := by
+  rw [← det_prodMap, ← Submodule.conj_symm_prodEquivOfIsCompl_eq_prodMap_restrict h hp hq,
+    LinearEquiv.conj_apply, comp_assoc, LinearMap.det_conj]
 
 omit [DecidableEq ι] in
 theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) :
@@ -397,7 +413,7 @@ theorem det_pi [Module.Free R M] [Module.Finite R M] (f : ι → M →ₗ[R] M) 
       LinearMap.toMatrix_apply', LinearMap.coe_proj, Function.eval, Pi.single_apply]
     split_ifs with h
     · rw [h]
-    · simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    · simp
   rw [this, Matrix.det_blockDiagonal]
 
 end LinearMap
@@ -589,8 +605,7 @@ multilinear map. -/
 nonrec def det : M [⋀^ι]→ₗ[R] R where
   toMultilinearMap :=
     MultilinearMap.mk' (fun v ↦ det (e.toMatrix v))
-      (fun v i x y ↦ by
-        simp only [e.toMatrix_update, map_add, Finsupp.coe_add, det_updateCol_add])
+      (fun v i x y ↦ by simp [e.toMatrix_update, det_updateCol_add])
       (fun u i c x ↦ by
         simp only [e.toMatrix_update, smul_eq_mul, map_smul]
         apply det_updateCol_smul)

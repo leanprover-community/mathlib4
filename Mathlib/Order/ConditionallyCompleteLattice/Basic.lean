@@ -9,6 +9,9 @@ public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Order.ConditionallyCompleteLattice.Defs
 public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Theory of conditionally complete lattices
 
@@ -242,6 +245,14 @@ theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub 
     (h_b_le_ub : ∀ ub, (∀ a ∈ s, a ≤ ub) → b ≤ ub) : sSup s = b :=
   (csSup_le hs h_is_ub).antisymm ((h_b_le_ub _) fun _ => le_csSup ⟨b, h_is_ub⟩)
 
+@[to_dual WithBot.coe_csSup_le]
+lemma WithTop.le_coe_csInf {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, a ≤ (b : WithTop α)) :
+    a ≤ (sInf s : α) := by
+  obtain ⟨b, hb⟩ := hs
+  obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
+  simp only [WithTop.coe_le_coe] at h ⊢
+  exact le_csInf ⟨b, hb⟩ h
+
 end ConditionallyCompleteLattice
 
 instance Pi.conditionallyCompleteLattice {ι : Type*} {α : ι → Type*}
@@ -387,7 +398,7 @@ theorem Monotone.map_csInf {β : Type*} [ConditionallyCompleteLattice β] {f : �
 end ConditionallyCompleteLinearOrder
 
 /-!
-### Lemmas about a conditionally complete linear order with bottom element
+## Lemmas about a conditionally complete linear order with bottom element
 
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
@@ -551,7 +562,7 @@ theorem AntitoneOn.sInf_image_Icc [Preorder α] [PartialOrder β] [OrderInfSet �
   exact h'.dual_left.sInf_image_Icc (α := αᵒᵈ) hab
 
 /-!
-### Supremum/infimum of `Set.image2`
+## Supremum/infimum of `Set.image2`
 
 A collection of lemmas showing what happens to the suprema/infima of `s` and `t` when mapped under
 a binary function whose partial evaluations are lower/upper adjoints of Galois connections.

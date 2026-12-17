@@ -237,7 +237,8 @@ lemma monomial_mul_monomial [MulSemiringAction (Multiplicative ℕ) R] (n m : �
 lemma mul_def {f g : SkewPolynomial R} [MulSemiringAction (Multiplicative ℕ) R] : f * g =
     f.sum fun (a₁ : ℕ) b₁ ↦ g.sum fun (a₂ : ℕ) b₂ ↦ monomial (a₁ + a₂) (b₁ * φ^[a₁] b₂) := by
   ext
-  simp [φ_iterate_apply, sum_def', coeff_mul, monomial, lsingle_apply, Finsupp.single_apply]
+  simp [φ_iterate_apply, sum_def', coeff_mul, monomial, lsingle_apply, Finsupp.single_apply,
+    eq_comm]
 
 section Constant
 
@@ -339,7 +340,7 @@ section Coefficient
 
 variable {a b : R}
 
-lemma coeff_monomial : coeff (monomial n a) m = if n = m then a else 0 :=
+lemma coeff_monomial : coeff (monomial n a) m = if m = n then a else 0 :=
   SkewMonoidAlgebra.coeff_single_apply
 
 @[simp] lemma coeff_zero (n : ℕ) : coeff (0 : SkewPolynomial R) n = 0 := rfl
@@ -347,7 +348,7 @@ lemma coeff_monomial : coeff (monomial n a) m = if n = m then a else 0 :=
 @[simp] lemma coeff_one_zero : coeff (1 : SkewPolynomial R) 0 = 1 := coeff_monomial
 
 lemma coeff_one [MulSemiringAction (Multiplicative ℕ) R] (n : ℕ) :
-    coeff (1 : SkewPolynomial R) n = if 0 = n then 1 else 0 := by
+    coeff (1 : SkewPolynomial R) n = if n = 0 then 1 else 0 := by
   have : (1 : SkewPolynomial R) = monomial 0 1 := by simp [← CRingHom_eq_C]
   rw [this, coeff_monomial]
 
@@ -357,13 +358,12 @@ lemma coeff_one [MulSemiringAction (Multiplicative ℕ) R] (n : ℕ) :
 
 @[simp] lemma coeff_monomial_succ : coeff (monomial (n + 1) a) 0 = 0 := by simp [coeff_monomial]
 
-lemma coeff_X : coeff (X : SkewPolynomial R) n = if 1 = n then 1 else 0 := coeff_monomial
+lemma coeff_X : coeff (X : SkewPolynomial R) n = if n = 1 then 1 else 0 := coeff_monomial
 
 lemma coeff_X_of_ne_one {n : ℕ} (hn : n ≠ 1) : coeff (X : SkewPolynomial R) n = 0 := by
-  rw [coeff_X, ite_eq_right hn.symm]
+  rw [coeff_X, ite_eq_right hn]
 
-lemma coeff_C : coeff (C a) n = ite (n = 0) a 0 := by
-  convert! coeff_monomial using 2; simp [eq_comm]
+lemma coeff_C : coeff (C a) n = ite (n = 0) a 0 := coeff_monomial
 
 @[simp] lemma coeff_C_zero : coeff (C a) 0 = a := coeff_monomial
 

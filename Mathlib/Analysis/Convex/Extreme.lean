@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Analysis.Convex.Hull
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Extreme sets
 
@@ -35,7 +38,7 @@ In practice, `A` is often assumed to be a convex set.
 
 ## References
 
-See chapter 8 of [Barry Simon, *Convexity*][simon2011]
+See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 
 ## TODO
 
@@ -52,12 +55,14 @@ section SMul
 
 variable (𝕜) [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
 
-/-- A set `B` is an extreme subset of `A` if `B ⊆ A` and all points of `B` only belong to open
+/--
+A set `B` is an extreme subset of `A` if `B ⊆ A` and all points of `B` only belong to open
 segments whose ends are in `B`.
 
 Our definition only requires that the left endpoint of the segment lies in `B`,
 but by symmetry of open segments, the right endpoint must also lie in `B`.
-See `IsExtreme.right_mem_of_mem_openSegment`. -/
+See `IsExtreme.right_mem_of_mem_openSegment`.
+-/
 @[mk_iff]
 structure IsExtreme (A B : Set E) : Prop where
   subset : B ⊆ A
@@ -124,13 +129,15 @@ theorem isExtreme_biInter {F : Set (Set E)} (hF : F.Nonempty) (hA : ∀ B ∈ F,
 theorem isExtreme_sInter {F : Set (Set E)} (hF : F.Nonempty) (hAF : ∀ B ∈ F, IsExtreme 𝕜 A B) :
     IsExtreme 𝕜 A (⋂₀ F) := by simpa [sInter_eq_biInter] using isExtreme_biInter hF hAF
 
-/-- A point `x` is an extreme point of a set `A`
+/--
+A point `x` is an extreme point of a set `A`
 iff `x ∈ A` and for any `x₁`, `x₂` such that `x` belongs to the open segment `(x₁, x₂)`,
 we have `x₁ = x` and `x₂ = x`.
 
 We used to use the RHS as the definition of `extremePoints`.
 However, the conclusion `x₂ = x` is redundant,
-so we changed the definition to the RHS of `mem_extremePoints_iff_left`. -/
+so we changed the definition to the RHS of `mem_extremePoints_iff_left`.
+-/
 theorem mem_extremePoints : x ∈ A.extremePoints 𝕜 ↔
     x ∈ A ∧ ∀ x₁ ∈ A, ∀ x₂ ∈ A, x ∈ openSegment 𝕜 x₁ x₂ → x₁ = x ∧ x₂ = x := by
   refine ⟨fun h ↦ ⟨h.1, fun x₁ hx₁ x₂ hx₂ hx ↦ ⟨h.2 hx₁ hx₂ hx, ?_⟩⟩,
@@ -298,6 +305,21 @@ theorem extremePoints_convexHull_subset : (convexHull 𝕜 A).extremePoints 𝕜
     hx.1).2 rfl
 
 end LinearOrderedRing
+
+/-- `x` is an extreme point of a convex set `A` if and only if `x ∈ A` and
+for all `y` if `x ± y` are both in `A` then `y = 0`. -/
+theorem Convex.mem_extremePoints_iff_forall_add_sub [Field 𝕜] [LinearOrder 𝕜]
+    [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] {A : Set E} (hA : Convex 𝕜 A) {x : E} :
+    x ∈ A.extremePoints 𝕜 ↔ x ∈ A ∧ ∀ y, x + y ∈ A → x - y ∈ A → y = 0 := by
+  rw [mem_extremePoints_iff_left, and_congr_right]
+  refine fun hx ↦ ⟨fun h y h1 h2 ↦ ?_, fun h y hy z hz ⟨α, β, hα, hβ, hαβ, hxyz⟩ ↦ ?_⟩
+  · simpa using h _ h1 _ h2 ⟨2⁻¹, 2⁻¹, by grind, by grind, by grind, by module⟩
+  · have := by simpa [sub_eq_zero, min_eq_iff, hα.ne', hβ.ne'] using h (min α β • (y - z))
+    rw [← hxyz, ← this, ← add_smul, hαβ, one_smul]
+    · rw [← hxyz, smul_sub, add_sub_left_comm, ← add_sub, ← add_assoc, ← add_smul, ← sub_smul]
+      apply hA hy hz <;> grind
+    · rw [← hxyz, smul_sub, ← sub_sub_eq_add_sub, sub_sub, ← add_smul, ← sub_add, ← sub_smul]
+      apply hA hy hz <;> grind
 
 section star
 variable {𝕜 E : Type*} [Semiring 𝕜] [StarRing 𝕜] [PartialOrder 𝕜] [StarOrderedRing 𝕜]
