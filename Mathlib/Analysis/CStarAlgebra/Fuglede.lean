@@ -163,7 +163,7 @@ section NonUnital
 
 variable [NonUnitalCStarAlgebra A] {a b x : A}
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` and `b` are normal elements in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` and `b` are normal elements in a C⋆-algebra `A` which
 are interwined by `x`, then `star a` and `star b` are also intertwined by `x`. -/
 public lemma SemiconjBy.star_right (ha : IsStarNormal a) (hb : IsStarNormal b)
     (h : SemiconjBy x a b) : SemiconjBy x (star a) (star b) := by
@@ -174,13 +174,13 @@ public lemma SemiconjBy.star_right (ha : IsStarNormal a) (hb : IsStarNormal b)
 
 public alias fuglede_putnam_rosenblum := SemiconjBy.star_right
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` is a normal element in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` is a normal element in a C⋆-algebra `A` which
 commutes with `x`, then `star a` commutes with `x`. -/
 public lemma IsStarNormal.commute_star_right (ha : IsStarNormal a) (h : Commute x a) :
     Commute x (star a) :=
   h.semiconjBy.star_right ha ha
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` is a normal element in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` is a normal element in a C⋆-algebra `A` which
 commutes with `x`, then `star a` commutes with `x`. -/
 public lemma IsStarNormal.commute_star_left (ha : IsStarNormal a) (h : Commute a x) :
     Commute (star a) x :=

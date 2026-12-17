@@ -174,7 +174,7 @@ assert_not_exists Field
 
 open Set
 
-/-- A predicate `P` on sets satisfies the **exchange property** if,
+/-- A predicate `P` on sets satisfies the *exchange property* if,
 for all `X` and `Y` satisfying `P` and all `a ∈ X \ Y`, there exists `b ∈ Y \ X` so that
 swapping `a` for `b` in `X` maintains `P`. -/
 def Matroid.ExchangeProperty {α : Type*} (P : Set α → Prop) : Prop :=

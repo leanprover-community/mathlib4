@@ -333,7 +333,7 @@ lemma fwdDiff_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) (n) :
       Finset.mem_range, lt_add_iff_pos_right, zero_lt_one, ↓reduceIte]
 
 /--
-**Mahler's theorem**: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
+*Mahler's theorem*: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
 Mahler series with coefficients `n ↦ Δ_[1]^[n] f 0` converges to the original function `f`.
 -/
 lemma hasSum_mahler (f : C(ℤ_[p], E)) : HasSum (fun n ↦ mahlerTerm (Δ_[1]^[n] f 0) n) f := by

@@ -100,14 +100,14 @@ lemma riskIncrease_lt_top (hℓ : Measurable (uncurry ℓ)) [IsMarkovKernel P] [
     riskIncrease ℓ P π < ∞ :=
   (riskIncrease_le_iInf hℓ).trans_lt (iInf_lt_top.mpr ⟨y, h_finite.lt_top⟩)
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_comp_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     (η : Kernel 𝓧 𝓧') [IsMarkovKernel η] :
     riskIncrease ℓ (η ∘ₖ P) π ≤ riskIncrease ℓ P π := by
   refine tsub_le_tsub ?_ (bayesRisk_le_bayesRisk_comp _ _ _ _)
   simp [← Kernel.comp_assoc]
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_map_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     {f : 𝓧 → 𝓧'} (hf : Measurable f) :
     riskIncrease ℓ (P.map f) π ≤ riskIncrease ℓ P π := by

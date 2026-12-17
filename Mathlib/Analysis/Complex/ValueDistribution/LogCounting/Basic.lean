@@ -240,7 +240,7 @@ theorem logCounting_eventuallyLE {E : Type*} [NormedAddCommGroup E] [ProperSpace
   filter_upwards [eventually_ge_atTop 1] using fun _ hr ↦ logCounting_le h hr
 
 /--
-**Counting estimate**: for a nonnegative function `D` on `ℂ` with locally finite support and for
+*Counting estimate*: for a nonnegative function `D` on `ℂ` with locally finite support and for
 radii `1 ≤ ρ < r`, the total mass of `D` on the closed ball of radius `ρ`, weighted by
 `log (r / ρ)`, is bounded by the logarithmic counting function of `D` at radius `r`.
 -/

@@ -47,7 +47,7 @@ open Set Filter
 
 variable {ι α β : Type*}
 
-/-- A **bornology** on a type `α` is a filter of cobounded sets which contains the cofinite filter.
+/-- A *bornology* on a type `α` is a filter of cobounded sets which contains the cofinite filter.
 Such spaces are equivalently specified by their bounded sets, see `Bornology.ofBounded`
 and `Bornology.ext_iff_isBounded` -/
 @[wikidata Q96373820]
@@ -280,7 +280,7 @@ abbrev Bornology.cofinite : Bornology α where
   cobounded := Filter.cofinite
   le_cofinite := le_rfl
 
-/-- A space with a `Bornology` is a **bounded space** if `Set.univ : Set α` is bounded. -/
+/-- A space with a `Bornology` is a *bounded space* if `Set.univ : Set α` is bounded. -/
 class BoundedSpace (α : Type*) [Bornology α] : Prop where
   /-- The `Set.univ` is bounded. -/
   bounded_univ : Bornology.IsBounded (univ : Set α)
