@@ -29,15 +29,17 @@ by a sequence of simple functions.
   measurable and `MemLp` (for `p < ∞`), then the simple functions
   `SimpleFunc.approxOn f hf s 0 h₀ n` may be considered as elements of `Lp E p μ`, and they tend
   in Lᵖ to `f`.
+* `tendsto_approxOn_Lp_eLpNorm_top` (L∞ convergence): If `E` is a `NormedAddCommGroup` and
+  a `Proper Space` and `f` is measurable and `MemLp f ∞`, then the simple functions
+  `SimpleFunc.approxOn f hf s 0 h₀ n` may be considered as elements of `Lp E ∞ μ`, and they tend
+  in L∞ to `f`.
 * `Lp.simpleFunc.isDenseEmbedding`: the embedding `coeToLp` of the `Lp` simple functions into
-  `Lp` is dense.
+  `Lp` is dense (for `p < ∞`).
+* `Lp.simpleFunc.isDenseEmbedding_top`: the embedding `coeToLp` of the `Lp E ∞` simple functions
+  into `Lp E ∞` is dense (for `ProperSpace E`).
 * `Lp.simpleFunc.induction`, `Lp.induction`, `MemLp.induction`, `Integrable.induction`: to prove
   a predicate for all elements of one of these classes of functions, it suffices to check that it
   behaves correctly on simple functions.
-
-## TODO
-
-For `E` finite-dimensional, simple functions `α →ₛ E` are dense in L^∞ -- prove this.
 
 ## Notation
 
@@ -281,6 +283,28 @@ theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt {E : Type*}
     StronglyMeasurable.separableSpace_range_union_singleton
       hf.aestronglyMeasurable.stronglyMeasurable_mk
   rcases ((tendsto_approxOn_range_Lp_eLpNorm hp_ne_top f'meas hf'.eLpNorm_lt_top).eventually <|
+    gt_mem_nhds hε.bot_lt).exists with ⟨n, hn⟩
+  rw [← eLpNorm_neg, neg_sub] at hn
+  exact ⟨_, hn, memLp_approxOn_range f'meas hf' _⟩
+
+/-- Any function in `ℒ∞` can be approximated by a simple function if its codomain is proper. -/
+theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_top_sub_lt {E : Type*}
+    [NormedAddCommGroup E] [ProperSpace E] {f : β → E} {μ : Measure β} (hf : MemLp f ∞ μ)
+    {ε : ℝ≥0∞} (hε : ε ≠ 0) : ∃ g : β →ₛ E, eLpNorm (f - ⇑g) ∞ μ < ε ∧ MemLp g ∞ μ := by
+  borelize E
+  let f' := hf.aestronglyMeasurable.mk f
+  rsuffices ⟨g, hg, g_mem⟩ : ∃ g : β →ₛ E, eLpNorm (f' - ⇑g) ∞ μ < ε ∧ MemLp g ∞ μ
+  · refine ⟨g, ?_, g_mem⟩
+    suffices eLpNorm (f - ⇑g) ∞ μ = eLpNorm (f' - ⇑g) ∞ μ by rwa [this]
+    apply eLpNorm_congr_ae
+    filter_upwards [hf.aestronglyMeasurable.ae_eq_mk] with x hx
+    simpa only [Pi.sub_apply, sub_left_inj] using hx
+  have hf' : MemLp f' ∞ μ := hf.ae_eq hf.aestronglyMeasurable.ae_eq_mk
+  have f'meas : Measurable f' := hf.aestronglyMeasurable.measurable_mk
+  have : SeparableSpace (range f' ∪ {0} : Set E) :=
+    StronglyMeasurable.separableSpace_range_union_singleton
+      hf.aestronglyMeasurable.stronglyMeasurable_mk
+  rcases ((tendsto_approxOn_range_Lp_eLpNorm_top f'meas hf'.eLpNorm_lt_top).eventually <|
     gt_mem_nhds hε.bot_lt).exists with ⟨n, hn⟩
   rw [← eLpNorm_neg, neg_sub] at hn
   exact ⟨_, hn, memLp_approxOn_range f'meas hf' _⟩
@@ -900,6 +924,58 @@ theorem denseRange_coeSimpleFuncNonnegToLpNonneg [hp : Fact (1 ≤ p)] (hp_ne_to
   exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (fun n ↦ (x n : α → G)) hx_memLp
     (g : α → G) hg_memLp).2 hx_tendsto
 
+theorem denseRange_coeSimpleFuncNonnegToLpNonneg_top [ProperSpace G] :
+    DenseRange (coeSimpleFuncNonnegToLpNonneg ∞ μ G) := fun g ↦ by
+  borelize G
+  rw [mem_closure_iff_seq_limit]
+  have hg_memLp : MemLp (g : α → G) ∞ μ := Lp.memLp (g : Lp G ∞ μ)
+  have zero_mem : (0 : G) ∈ (range (g : α → G) ∪ {0} : Set G) ∩ { y | 0 ≤ y } := by
+    simp only [union_singleton, mem_inter_iff, mem_insert_iff, true_or,
+      mem_ofPred_eq, le_refl, and_self_iff]
+  have : SeparableSpace ((range (g : α → G) ∪ {0}) ∩ { y | 0 ≤ y } : Set G) := by
+    apply IsSeparable.separableSpace
+    apply IsSeparable.mono _ Set.inter_subset_left
+    exact
+      (Lp.stronglyMeasurable (g : Lp G ∞ μ)).isSeparable_range.union
+        (finite_singleton _).isSeparable
+  have g_meas : Measurable (g : α → G) := (Lp.stronglyMeasurable (g : Lp G ∞ μ)).measurable
+  let x n := SimpleFunc.approxOn (g : α → G) g_meas
+    ((range (g : α → G) ∪ {0}) ∩ { y | 0 ≤ y }) 0 zero_mem n
+  have hx_nonneg : ∀ n, 0 ≤ x n := by
+    intro n a
+    change x n a ∈ { y : G | 0 ≤ y }
+    have A : (range (g : α → G) ∪ {0} : Set G) ∩ { y | 0 ≤ y } ⊆ { y | 0 ≤ y } :=
+      inter_subset_right
+    apply A
+    exact SimpleFunc.approxOn_mem g_meas _ n a
+  have hx_memLp : ∀ n, MemLp (x n) ∞ μ :=
+    SimpleFunc.memLp_approxOn _ hg_memLp _ MemLp.zero
+  have h_toLp := fun n => MemLp.coeFn_toLp (hx_memLp n)
+  have hx_nonneg_Lp : ∀ n, 0 ≤ toLp (x n) (hx_memLp n) := by
+    intro n
+    rw [← Lp.simpleFunc.coeFn_le, Lp.simpleFunc.toLp_eq_toLp]
+    filter_upwards [Lp.simpleFunc.coeFn_zero ∞ μ G, h_toLp n] with a ha0 ha_toLp
+    rw [ha0, ha_toLp]
+    exact hx_nonneg n a
+  have hx_tendsto :
+      Tendsto (fun n : ℕ => eLpNorm ((x n : α → G) - (g : α → G)) ∞ μ) atTop (𝓝 0) := by
+    apply SimpleFunc.tendsto_approxOn_Lp_eLpNorm_top g_meas zero_mem
+    · have hg_nonneg : (0 : α → G) ≤ᵐ[μ] g := (Lp.coeFn_nonneg _).mpr g.val_nonneg
+      refine hg_nonneg.mono fun a ha => subset_closure ?_
+      simpa using ha
+    · simp_rw [sub_zero]; finiteness
+  refine
+    ⟨fun n =>
+      (coeSimpleFuncNonnegToLpNonneg ∞ μ G) ⟨toLp (x n) (hx_memLp n), hx_nonneg_Lp n⟩,
+      fun n => mem_range_self _, ?_⟩
+  suffices Tendsto (fun n : ℕ => (toLp (x n) (hx_memLp n) : Lp G ∞ μ)) atTop (𝓝 (g : Lp G ∞ μ)) by
+    rw [tendsto_iff_dist_tendsto_zero] at this ⊢
+    exact this
+  have hg_toLp : hg_memLp.toLp (g : α → G) = (g : Lp G ∞ μ) :=
+    Lp.toLp_coeFn (g : Lp G ∞ μ) hg_memLp
+  rw [← hg_toLp]
+  exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (fun n ↦ (x n : α → G)) hx_memLp
+    (g : α → G) hg_memLp).2 hx_tendsto
 end Order
 
 end simpleFunc
