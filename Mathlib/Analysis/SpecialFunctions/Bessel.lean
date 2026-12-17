@@ -237,7 +237,7 @@ private theorem summable_bound (u v : ℝ) (t : ℂ) :
   · simpa [mul_pow] using
       (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℝ) (u * ‖t‖⁻¹)).summable.mul_right v
 
-/-- $f(t) = e^{x(t - t^{-1})/2}$ at $t = 0$ is the generating function for $J_a(x)$. -/
+/-- $`f(t) = e^{x(t - t^{-1})/2}` at $`t = 0` is the generating function for $`J_a(x)`. -/
 @[dlmf 10.12.E1]
 theorem tsum_zpow_mul_besselJ (x : ℂ) {t : ℂ} (ht : t ≠ 0) :
     ∑' a : ℤ, t ^ a * J a x = exp (x / 2 * (t - t⁻¹)) := by
