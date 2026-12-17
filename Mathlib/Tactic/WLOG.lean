@@ -77,19 +77,20 @@ the case `h : ¬ P` can be reduced to the case where `P` holds (typically by sym
 
 In `reductionGoal`, there will be two additional assumptions:
 
-* `h : ¬ P`: the assumption that `P` does not hold
-* `H`: which is the statement that in the old context `P` suffices to prove the goal.
+- `h : ¬ P`: the assumption that `P` does not hold
+- `H`: which is the statement that in the old context `P` suffices to prove the goal.
   If `H` is `none`, the name `this` is used.
 
 If `generalized` is `none`, all hypotheses are reverted to produce the reduction goal's hypothesis
 `H`. Otherwise, the `generalized` identifiers are elaborated to hypotheses in the context of `goal`,
 and only those hypotheses are reverted (and any that depend on them).
 
-If `h` is `none`, the hypotheses of types `P` and `¬ P` in both branches will be inaccessible.
-
 The hypotheses specified by `replaced` (and their forward dependencies) will be excluded from the
-type of `H` and from the context of the resulting `hypothesisGoal`, as long as they are among the
-hypotheses that would be reverted if `replaced` were empty. Otherwise, `wlog` fails. -/
+type of `H` and from the context of the resulting `hypothesisGoal`. `wlog` logs errors and aborts
+if `P` or the goal depends on any `replaced` hypotheses (in which case they can't be successfully
+cleared), or if they are not among the hypotheses that would otherwise be generalized.
+
+If `h` is `none`, the hypotheses of types `P` and `¬ P` in both branches will be inaccessible. -/
 def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
     (generalized : Option (TSyntaxArray `ident) := none) (replaced : TSyntaxArray `ident := #[])
     (H : Option Name := none) : TacticM WLOGResult := goal.withContext do
