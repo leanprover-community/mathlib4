@@ -47,9 +47,9 @@ In the special case where `C` has pullbacks, the compatibility condition can be 
 
 We also provide equivalent conditions to satisfy alternate definitions given in the literature.
 
-* Stacks: The condition of {url}`https://stacks.math.columbia.edu/tag/00Z8` is virtually identical to the
-  statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
-  the same information as the unique existence.)
+* Stacks: The condition of {url}`https://stacks.math.columbia.edu/tag/00Z8` is virtually identical
+  to the statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there
+  carries the same information as the unique existence.)
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]: Using
   `compatible_iff_sieveCompatible`, the definitions of `IsSheaf` are equivalent. There are also

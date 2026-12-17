@@ -254,7 +254,8 @@ def trivial : GrothendieckTopology C where
 
 /-- The discrete Grothendieck topology, in which every sieve is covering.
 
-See {url}`https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies`.
+See
+{url}`https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies`.
 -/
 def discrete : GrothendieckTopology C where
   sieves _ := Set.univ
