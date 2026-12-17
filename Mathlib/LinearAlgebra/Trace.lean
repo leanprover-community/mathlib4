@@ -121,7 +121,7 @@ theorem trace_eq_zero_of_isEmpty (h : ∀ s : Finset M, IsEmpty (Basis s R M)) :
   simp_rw [not_exists, not_nonempty_iff, h, forall_true_iff]
 
 /-- The `LinearMap.trace` of an endomorphism is equal to its `Matrix.trace` in a given basis. For
-the corrseponding statement about of linear maps see `trace_eq_traceLinearMap_comp_toMatrix`. -/
+the corrseponding statement about linear maps see `trace_eq_traceLinearMap_comp_toMatrix`. -/
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
   simp [← traceLinearMap_comp_toMatrix R b, -traceLinearMap_comp_toMatrix]
