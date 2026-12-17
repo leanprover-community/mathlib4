@@ -314,6 +314,17 @@ theorem map_id : F.map (@id α) = id := funext F.map_id_apply
 
 theorem map_comp_map : F.map g ∘ F.map f = F.map (g ∘ f) := funext (F.map_map f g)
 
+variable {f} in
+theorem map_injective [Nonempty α] (hf : f.Injective) : (F.map f).Injective := by
+  intro x y hxy
+  apply_fun F.map f.invFun at hxy
+  rwa [F.map_map, F.map_map, f.invFun_comp hf, F.map_id_apply, F.map_id_apply] at hxy
+
+variable {f} in
+theorem map_surjective (hf : f.Surjective) : (F.map f).Surjective := by
+  apply Quotient.map_surjective
+  exact F.P.map_surjective hf
+
 end
 
 end QPF
