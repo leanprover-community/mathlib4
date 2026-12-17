@@ -21,8 +21,8 @@ This is in some sense a finitary version of the second Borel-Cantelli lemma.
 
 ## References
 
-{cite "bergelson1985"}[Bergelson, _Sets of recurrence of `ℤᵐ`-actions and properties of sets of
-differences in `ℤᵐ`_]
+* {cite "bergelson1985"}[V. Bergelson, _Sets of recurrence of `ℤᵐ`-actions and properties of sets
+  of differences in `ℤᵐ`_]
 
 ## TODO
 

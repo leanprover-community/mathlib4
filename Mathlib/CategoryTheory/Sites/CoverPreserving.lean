@@ -36,7 +36,7 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 * {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
   _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
-* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
 * {url}`https://stacks.math.columbia.edu/tag/00WU`
 -/
 

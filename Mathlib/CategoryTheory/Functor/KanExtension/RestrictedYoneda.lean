@@ -29,7 +29,7 @@ see `Presheaf.restrictedShrinkYonedaAdjunction`.
 
 ## References
 
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * https://ncatlab.org/nlab/show/Yoneda+extension
 -/
 

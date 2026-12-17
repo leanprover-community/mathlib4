@@ -38,8 +38,8 @@ small colimits.
 
 ## References
 
-* {cite "Elephant"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
 

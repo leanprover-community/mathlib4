@@ -64,7 +64,7 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 
 ## Counterexamples to converse results
 
-The following examples can be found in {cite "lam_1999"}[Lam 1999]
+The following examples can be found in {cite "lam1999"}[Lam 1999]
 (see also {url}`https://math.stackexchange.com/questions/4711904`):
 
 * Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
@@ -89,7 +89,7 @@ variants) should be formalized.
 
 * {url}`https://en.wikipedia.org/wiki/Invariant_basis_number`
 * {url}`https://mathoverflow.net/a/2574/`
-* {cite "lam_1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
+* {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 * {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
 * {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
 * {cite "ribenboim1971"}[P. Ribenboim,

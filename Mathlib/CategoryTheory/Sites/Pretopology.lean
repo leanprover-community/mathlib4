@@ -31,7 +31,7 @@ coverage, pretopology, site
 ## References
 
 * [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
@@ -61,7 +61,7 @@ In some sense, a pretopology can be seen as Grothendieck topology with weaker sa
 in that each covering is not necessarily downward closed.
 
 See {url}`https://ncatlab.org/nlab/show/Grothendieck+pretopology` or
-{cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Definition 2. -/
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
 and Mac Lane and Moerdijk (1992) call this a basis for a topology."]
 structure Pretopology extends Precoverage C where
@@ -109,7 +109,7 @@ variable {C}
 /-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
-See also {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equation (2).
+See also {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equation (2).
 -/
 @[stacks 00ZC]
 def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
@@ -137,7 +137,7 @@ end Pretopology
 variable {C} in
 /-- The largest pretopology generating the given Grothendieck topology.
 
-See {cite "MM92"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equations (3,4).
+See {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equations (3,4).
 -/
 def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopology C where
   coverings X := {R | Sieve.generate R ∈ J X}

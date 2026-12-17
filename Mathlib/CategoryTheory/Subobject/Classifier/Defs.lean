@@ -46,11 +46,11 @@ Let `C` refer to a category with a terminal object.
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
   `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of
-  {cite "MM92"}[Mac Lane–Moerdijk 1992]).
+  {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]).
 
 ## References
 
-* {cite "MM92"}[S. MacLane and I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section

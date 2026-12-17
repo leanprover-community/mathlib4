@@ -13,7 +13,7 @@ set_option doc.verso.suggestions false
 /-!
 # Bird–Wadler duality of list folds
 
-In their 1988 book {cite "birdwadler"}[_Introduction to Functional Programming_],
+In their 1988 book {cite "birdwadler1988"}[_Introduction to Functional Programming_],
 Richard Bird and Philip Wadler stated three duality theorems between `foldl` and `foldr`.
 Denoting the combining function as `f`, the theorems are:
 
@@ -23,7 +23,7 @@ Denoting the combining function as `f`, the theorems are:
 
 Note that `f`'s type differs between Lean's `foldl` (`β → α → β`) and `foldr` (`α → β → β`),
 so `flip`s need to be inserted judiciously. For the history behind this type difference
-see the appendix to {cite "danvy"}[Danvy 2023], which uses a version of
+see the appendix to {cite "danvy2023"}[Danvy 2023], which uses a version of
 `foldl` where `f : α → β → β` to derive among other things a slight generalisation of the first
 theorem:
 
@@ -40,8 +40,8 @@ The third duality theorem is in the standard library under the names
 
 ## References
 
-* {cite "birdwadler"}[R. Bird, P. Wadler, _Introduction to Functional Programming_]
-* {cite "danvy"}[O. Danvy,
+* {cite "birdwadler1988"}[R. Bird, P. Wadler, _Introduction to Functional Programming_]
+* {cite "danvy2023"}[O. Danvy,
   _Folding Left and Right Matters: Direct Style, Accumulators, and Continuations_]
 -/
 
