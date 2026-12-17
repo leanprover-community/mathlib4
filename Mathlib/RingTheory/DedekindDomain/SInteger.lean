@@ -269,7 +269,7 @@ open WithZero
 variable {R : Type u} [CommRing R] [IsDedekindDomain R] {K : Type v} [Field K]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
 
-/-! ### Valuations of non-zero elements -/
+/-! ## Valuations of non-zero elements -/
 
 /-- The multiplicative `v`-adic valuation on `Kˣ`. -/
 def valuationOfNeZero : Kˣ →* Multiplicative ℤ :=
@@ -320,7 +320,7 @@ theorem valuation_of_unit_eq (x : Rˣ) :
 
 end IsDedekindDomain.HeightOneSpectrum
 
-/-! ### Valuations on S-units -/
+/-! ## Valuations on S-units -/
 
 open IsDedekindDomain
 
@@ -342,7 +342,7 @@ theorem ker_unitValuation :
   simpa [funext_iff, HeightOneSpectrum.valuationOfNeZero_eq_iff] using
     ⟨fun h v _ ↦ (em _).elim (h v) (S.unit_valuation_eq_one K x), fun h v _ ↦ h v id⟩
 
-/-! ### Finite generation of `S`-units -/
+/-! ## Finite generation of `S`-units -/
 
 variable {S K} in
 /-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
