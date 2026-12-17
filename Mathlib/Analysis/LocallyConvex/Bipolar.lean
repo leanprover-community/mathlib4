@@ -67,7 +67,7 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
   /- We argue by contradiction: assume `x ∈ B.flip.polar (B.polar s)`, but
   `x ∉ closedAbsConvexHull 𝕜 s`. By the Hahn–Banach separation theorem, there is some
   `f : StrongDual 𝕜 E` and `u : ℝ` such that `re (f a) < u` for all `a ∈ closedAbsConvexHull 𝕜 s`
-  and `u < f x`. In particular, `0 < u`. Since `(B, E, F)` is a compatible dual system, `f` is
+  and `u < re (f x)`. In particular, `0 < u`. Since `(B, E, F)` is a compatible dual system, `f` is
   represented as `B · y` for some `y : F`. -/
   by_contra hx'
   obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
