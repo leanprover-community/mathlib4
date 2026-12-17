@@ -292,8 +292,8 @@ theorem isPrime_map_C_iff_isPrime (I : Ideal R) :
   · rw [← I.mk_ker, ← ker_map]
     exact RingHom.ker_isPrime _
 
-instance {P : Ideal R} [P.IsPrime] : (P.map (C : R →+* MvPolynomial σ R)).IsPrime :=
-  (isPrime_map_C_iff_isPrime P).mpr ‹_›
+instance {I : Ideal R} [I.IsPrime] : (I.map (C : R →+* MvPolynomial σ R)).IsPrime :=
+  (isPrime_map_C_iff_isPrime I).mpr ‹_›
 
 end MvPolynomial
 
