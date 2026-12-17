@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.CountableInter
 public import Mathlib.Topology.Compactness.SigmaCompact
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -44,13 +46,32 @@ universe u v
 variable {X : Type u} {Y : Type v} {ι : Type*}
 variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
 
-section Lindelof
+section Defs
 
 /-- A set `s` is Lindelöf if every nontrivial filter `f` with the countable intersection
   property that contains `s`, has a cluster point in `s`. The filter-free definition is given by
   `isLindelof_iff_countable_subcover`. -/
 def IsLindelof (s : Set X) :=
   ∀ ⦃f⦄ [NeBot f] [CountableInterFilter f], f ≤ 𝓟 s → ∃ x ∈ s, ClusterPt x f
+
+/-- X is a Lindelöf space iff every open cover has a countable subcover. -/
+@[pibase topology P000018]
+class LindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
+  /-- In a Lindelöf space, `Set.univ` is a Lindelöf set. -/
+  isLindelof_univ : IsLindelof (univ : Set X)
+
+/-- `X` is a non-Lindelöf topological space if it is not a Lindelöf space. -/
+class NonLindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
+  /-- In a non-Lindelöf space, `Set.univ` is not a Lindelöf set. -/
+  nonLindelof_univ : ¬IsLindelof (univ : Set X)
+
+@[univ_simps, to_univ_ns]
+theorem isLindelof_univ_iff : IsLindelof (univ : Set X) ↔ LindelofSpace X :=
+  ⟨fun h => ⟨h⟩, fun h => h.isLindelof_univ⟩
+
+end Defs
+
+section Lindelof
 
 /-- The complement to a Lindelöf set belongs to a filter `f` with the countable intersection
   property if it belongs to each filter `𝓝 x ⊓ f`, `x ∈ s`. -/
@@ -96,6 +117,7 @@ theorem IsLindelof.diff (hs : IsLindelof s) (ht : IsOpen t) : IsLindelof (s \ t)
   hs.inter_right (isClosed_compl_iff.mpr ht)
 
 /-- A closed subset of a Lindelöf set is a Lindelöf set. -/
+@[to_univ _root_.IsClosed.isLindelof (sets := s) (drop := h)]
 theorem IsLindelof.of_isClosed_subset (hs : IsLindelof s) (ht : IsClosed t) (h : t ⊆ s) :
     IsLindelof t := inter_eq_self_of_subset_right h ▸ hs.inter_right ht
 
@@ -169,6 +191,7 @@ theorem IsLindelof.elim_nhds_subcover' (hs : IsLindelof s) (U : ∀ x ∈ s, Set
   apply Subset.trans interior_subset
   exact subset_iUnion_of_subset i (subset_iUnion_of_subset hi (Subset.refl _))
 
+@[to_univ]
 theorem IsLindelof.elim_nhds_subcover (hs : IsLindelof s) (U : X → Set X)
     (hU : ∀ x ∈ s, U x ∈ 𝓝 x) :
     ∃ t : Set X, t.Countable ∧ (∀ x ∈ t, x ∈ s) ∧ s ⊆ ⋃ x ∈ t, U x := by
@@ -275,6 +298,7 @@ theorem isLindelof_of_countable_subcover
 
 /-- A set `s` is Lindelöf if for every family of closed sets whose intersection avoids `s`,
 there exists a countable subfamily whose intersection avoids `s`. -/
+@[to_univ lindelofSpace_of_countable_subfamily_closed]
 theorem isLindelof_of_countable_subfamily_closed
     (h :
       ∀ {ι : Type u} (t : ι → Set X), (∀ i, IsClosed (t i)) → (s ∩ ⋂ i, t i) = ∅ →
@@ -465,9 +489,12 @@ theorem mem_coclosedLindelof : s ∈ coclosedLindelof X ↔
     ∃ t, IsClosed t ∧ IsLindelof t ∧ tᶜ ⊆ s := by
   simp only [hasBasis_coclosedLindelof.mem_iff, and_assoc]
 
-theorem mem_coclosed_Lindelof' : s ∈ coclosedLindelof X ↔
+theorem mem_coclosedLindelof' : s ∈ coclosedLindelof X ↔
     ∃ t, IsClosed t ∧ IsLindelof t ∧ sᶜ ⊆ t := by
   simp only [mem_coclosedLindelof, compl_subset_comm]
+
+@[deprecated (since := "2026-12-16")]
+alias mem_coclosed_Lindelof' := mem_coclosedLindelof'
 
 theorem coLindelof_le_coclosedLindelof : coLindelof X ≤ coclosedLindelof X :=
   iInf_mono fun _ => le_iInf fun _ => le_rfl
@@ -480,39 +507,18 @@ theorem IsLindelof.compl_mem_coclosedLindelof_of_isClosed (hs : IsLindelof s) (h
 alias IsLindeof.compl_mem_coclosedLindelof_of_isClosed :=
   IsLindelof.compl_mem_coclosedLindelof_of_isClosed
 
-/-- X is a Lindelöf space iff every open cover has a countable subcover. -/
-@[pibase topology P000018]
-class LindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
-  /-- In a Lindelöf space, `Set.univ` is a Lindelöf set. -/
-  isLindelof_univ : IsLindelof (univ : Set X)
-
 instance (priority := 10) Subsingleton.lindelofSpace [Subsingleton X] : LindelofSpace X :=
   ⟨subsingleton_univ.isLindelof⟩
-
-theorem isLindelof_univ_iff : IsLindelof (univ : Set X) ↔ LindelofSpace X :=
-  ⟨fun h => ⟨h⟩, fun h => h.isLindelof_univ⟩
 
 theorem isLindelof_univ [h : LindelofSpace X] : IsLindelof (univ : Set X) :=
   h.isLindelof_univ
 
-theorem cluster_point_of_Lindelof [LindelofSpace X] (f : Filter X) [NeBot f]
+theorem LindelofSpace.exists_clusterPt [LindelofSpace X] (f : Filter X) [NeBot f]
     [CountableInterFilter f] : ∃ x, ClusterPt x f := by
   simpa using isLindelof_univ (show f ≤ 𝓟 univ by simp)
 
-theorem LindelofSpace.elim_nhds_subcover [LindelofSpace X] (U : X → Set X) (hU : ∀ x, U x ∈ 𝓝 x) :
-    ∃ t : Set X, t.Countable ∧ ⋃ x ∈ t, U x = univ := by
-  obtain ⟨t, tc, -, s⟩ := IsLindelof.elim_nhds_subcover isLindelof_univ U fun x _ => hU x
-  use t, tc
-  apply top_unique s
-
-theorem lindelofSpace_of_countable_subfamily_closed
-    (h : ∀ {ι : Type u} (t : ι → Set X), (∀ i, IsClosed (t i)) → ⋂ i, t i = ∅ →
-      ∃ u : Set ι, u.Countable ∧ ⋂ i ∈ u, t i = ∅) :
-    LindelofSpace X where
-  isLindelof_univ := isLindelof_of_countable_subfamily_closed fun t => by simpa using h t
-
-theorem IsClosed.isLindelof [LindelofSpace X] (h : IsClosed s) : IsLindelof s :=
-  isLindelof_univ.of_isClosed_subset h (subset_univ _)
+@[deprecated (since := "2026-12-16")]
+alias cluster_point_of_Lindelof := LindelofSpace.exists_clusterPt
 
 /-- A compact set `s` is Lindelöf. -/
 theorem IsCompact.isLindelof (hs : IsCompact s) :
@@ -534,11 +540,6 @@ instance (priority := 100) [CompactSpace X] : LindelofSpace X :=
 /-- A sigma-compact space `X` is Lindelöf. -/
 instance (priority := 100) [SigmaCompactSpace X] : LindelofSpace X :=
   { isLindelof_univ := isSigmaCompact_univ.isLindelof }
-
-/-- `X` is a non-Lindelöf topological space if it is not a Lindelöf space. -/
-class NonLindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
-  /-- In a non-Lindelöf space, `Set.univ` is not a Lindelöf set. -/
-  nonLindelof_univ : ¬IsLindelof (univ : Set X)
 
 lemma nonLindelof_univ (X : Type*) [TopologicalSpace X] [NonLindelofSpace X] :
     ¬IsLindelof (univ : Set X) :=
@@ -567,11 +568,18 @@ theorem nonLindelofSpace_of_neBot (_ : NeBot (Filter.coLindelof X)) : NonLindelo
 theorem Filter.coLindelof_neBot_iff : NeBot (Filter.coLindelof X) ↔ NonLindelofSpace X :=
   ⟨nonLindelofSpace_of_neBot, fun _ => inferInstance⟩
 
-theorem not_LindelofSpace_iff : ¬LindelofSpace X ↔ NonLindelofSpace X :=
+theorem not_lindelofSpace_iff : ¬LindelofSpace X ↔ NonLindelofSpace X :=
   ⟨fun h₁ => ⟨fun h₂ => h₁ ⟨h₂⟩⟩, fun ⟨h₁⟩ ⟨h₂⟩ => h₁ h₂⟩
 
-theorem countable_of_Lindelof_of_discrete [LindelofSpace X] [DiscreteTopology X] : Countable X :=
+@[deprecated (since := "2026-12-16")]
+alias not_LindelofSpace_iff := not_lindelofSpace_iff
+
+theorem LindelofSpace.countable_of_discreteTopology [LindelofSpace X] [DiscreteTopology X] :
+    Countable X :=
   countable_univ_iff.mp isLindelof_univ.countable_of_discrete
+
+@[deprecated (since := "2026-12-16")]
+alias countable_of_Lindelof_of_discrete := LindelofSpace.countable_of_discreteTopology
 
 theorem countable_cover_nhds_interior [LindelofSpace X] {U : X → Set X} (hU : ∀ x, U x ∈ 𝓝 x) :
     ∃ t : Set X, t.Countable ∧ ⋃ x ∈ t, interior (U x) = univ :=
@@ -648,8 +656,7 @@ theorem isLindelof_iff_lindelofSpace : IsLindelof s ↔ LindelofSpace s :=
 lemma IsLindelof.of_coe [LindelofSpace s] : IsLindelof s := isLindelof_iff_lindelofSpace.mpr ‹_›
 
 theorem IsLindelof.countable (hs : IsLindelof s) (hs' : DiscreteTopology s) : s.Countable :=
-  countable_coe_iff.mp
-  (@countable_of_Lindelof_of_discrete _ _ (isLindelof_iff_lindelofSpace.mp hs) hs')
+  (@LindelofSpace.countable_of_discreteTopology _ _ (isLindelof_iff_lindelofSpace.mp hs) hs')
 
 theorem IsLindelof.countable_of_isDiscrete (hs : IsLindelof s) (hs' : IsDiscrete s) :
     s.Countable := hs.countable hs'.to_subtype

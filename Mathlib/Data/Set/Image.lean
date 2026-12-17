@@ -612,7 +612,7 @@ alias ⟨_, _root_.Function.Surjective.range_eq⟩ := range_eq_univ
 theorem subset_range_of_surjective {f : α → β} (h : Surjective f) (s : Set β) :
     s ⊆ range f := Surjective.range_eq h ▸ subset_univ s
 
-@[simp]
+@[simp, univ_simps]
 theorem image_univ {f : α → β} : f '' univ = range f := by grind
 
 lemma image_compl_eq_range_sdiff_image {f : α → β} (hf : Injective f) (s : Set α) :

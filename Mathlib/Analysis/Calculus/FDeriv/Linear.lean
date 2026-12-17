@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Defs
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Tactic.ToUniv
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -56,40 +57,30 @@ protected theorem hasFDerivAtFilter : HasFDerivAtFilter f f L :=
 protected theorem hasStrictFDerivAt : HasStrictFDerivAt f f x :=
   f.hasFDerivAtFilter
 
-@[fun_prop]
+@[to_univ hasFDerivAt (attr := fun_prop)]
 protected theorem hasFDerivWithinAt : HasFDerivWithinAt f f s x :=
   f.hasFDerivAtFilter
 
-@[fun_prop]
-protected theorem hasFDerivAt : HasFDerivAt f f x :=
-  f.hasFDerivAtFilter
-
-@[simp, fun_prop]
-protected theorem differentiableAt : DifferentiableAt 𝕜 f x :=
-  f.hasFDerivAt.differentiableAt
-
-@[fun_prop]
+@[to_univ differentiableAt (attr := fun_prop)]
 protected theorem differentiableWithinAt : DifferentiableWithinAt 𝕜 f s x :=
-  f.differentiableAt.differentiableWithinAt
+  f.hasFDerivWithinAt.differentiableWithinAt
 
-@[simp, fun_prop]
-protected theorem differentiable : Differentiable 𝕜 f := fun _ =>
-  f.differentiableAt
+attribute [simp] ContinuousLinearMap.differentiableAt
 
-@[fun_prop]
+@[to_univ differentiable (attr := fun_prop)]
 protected theorem differentiableOn : DifferentiableOn 𝕜 f s :=
-  f.differentiable.differentiableOn
+  fun _ _ ↦ f.differentiableWithinAt
+
+attribute [simp] ContinuousLinearMap.differentiable
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
 
-@[simp]
-protected theorem fderiv : fderiv 𝕜 f x = f :=
-  f.hasFDerivAt.fderiv
-
+@[to_univ fderiv (drop := hxs)]
 protected theorem fderivWithin (hxs : UniqueDiffWithinAt 𝕜 s x) :
-    fderivWithin 𝕜 f s x = f := by
-  rw [DifferentiableAt.fderivWithin f.differentiableAt hxs]
-  exact f.fderiv
+    fderivWithin 𝕜 f s x = f :=
+  f.hasFDerivWithinAt.fderivWithin hxs
+
+attribute [simp] ContinuousLinearMap.fderiv
 
 end Basic
 
@@ -127,31 +118,23 @@ theorem comp_hasStrictFDerivAt (hf : HasStrictFDerivAt f f' x) :
     HasStrictFDerivAt (g ∘ f) (g ∘L f') x :=
   g.comp_hasFDerivAtFilter hf
 
-theorem comp_hasFDerivAt (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g ∘L f') x :=
-  g.comp_hasFDerivAtFilter hf
-
+@[to_univ comp_hasFDerivAt]
 theorem comp_hasFDerivWithinAt (hf : HasFDerivWithinAt f f' s x) :
     HasFDerivWithinAt (g ∘ f) (g ∘L f') s x :=
   g.comp_hasFDerivAtFilter hf
 
+@[to_univ comp_differentiableAt]
 theorem comp_differentiableWithinAt (hf : DifferentiableWithinAt 𝕜 f s x) :
     DifferentiableWithinAt 𝕜 (g ∘ f) s x :=
   g.comp_hasFDerivWithinAt hf.hasFDerivWithinAt |>.differentiableWithinAt
 
+@[to_univ comp_differentiable]
 theorem comp_differentiableOn (hf : DifferentiableOn 𝕜 f s) : DifferentiableOn 𝕜 (g ∘ f) s :=
   fun x hx ↦ g.comp_differentiableWithinAt (hf x hx)
 
-theorem comp_differentiableAt (hf : DifferentiableAt 𝕜 f x) : DifferentiableAt 𝕜 (g ∘ f) x :=
-  g.comp_hasFDerivAt hf.hasFDerivAt |>.differentiableAt
-
-theorem comp_differentiable (hf : Differentiable 𝕜 f) : Differentiable 𝕜 (g ∘ f) :=
-  fun x ↦ g.comp_differentiableAt (hf x)
-
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd G] [ContinuousSMul 𝕜 G] [T2Space G]
 
-theorem fderiv_comp_left (hf : DifferentiableAt 𝕜 f x) : fderiv 𝕜 (g ∘ f) x = g ∘L fderiv 𝕜 f x :=
-  g.comp_hasFDerivAt hf.hasFDerivAt |>.fderiv
-
+@[to_univ fderiv_comp_left (drop := hs)]
 theorem fderivWithin_comp_left (hf : DifferentiableWithinAt 𝕜 f s x)
     (hs : UniqueDiffWithinAt 𝕜 s x) :
     fderivWithin 𝕜 (g ∘ f) s x = g ∘L fderivWithin 𝕜 f s x :=
@@ -187,15 +170,7 @@ theorem HasStrictFDerivAt.comp_continuousLinearMap (x : E) (h : HasStrictFDerivA
     HasStrictFDerivAt (g ∘ f) (g' ∘L f) x :=
   h.comp_continuousLinearMap_of_eq f rfl
 
-theorem HasFDerivAt.comp_continuousLinearMap_of_eq (h : HasFDerivAt g g' y) (hxy : f x = y) :
-    HasFDerivAt (g ∘ f) (g' ∘L f) x :=
-  HasFDerivAtFilter.comp_continuousLinearMap f h <|
-    (f.continuous.tendsto' x y hxy).prodMap <| by simpa
-
-theorem HasFDerivAt.comp_continuousLinearMap (x : E) (h : HasFDerivAt g g' (f x)) :
-    HasFDerivAt (g ∘ f) (g' ∘L f) x :=
-  h.comp_continuousLinearMap_of_eq f rfl
-
+@[to_univ (sets := s t) (drop := hst)]
 theorem HasFDerivWithinAt.comp_continuousLinearMap_of_eq (h : HasFDerivWithinAt g g' t y)
     (hxy : f x = y) (hst : Set.MapsTo f s t) :
     HasFDerivWithinAt (g ∘ f) (g' ∘L f) s x := by
@@ -204,26 +179,21 @@ theorem HasFDerivWithinAt.comp_continuousLinearMap_of_eq (h : HasFDerivWithinAt 
   refine f.continuous.continuousWithinAt.tendsto_nhdsWithin hst |>.prodMap ?_
   simp
 
+@[to_univ (sets := s t) (drop := hst)]
 theorem HasFDerivWithinAt.comp_continuousLinearMap (x : E) (h : HasFDerivWithinAt g g' t (f x))
     (hst : Set.MapsTo f s t) : HasFDerivWithinAt (g ∘ f) (g' ∘L f) s x :=
   h.comp_continuousLinearMap_of_eq f rfl hst
 
+@[to_univ (sets := s t) (drop := hst)]
 theorem DifferentiableWithinAt.comp_continuousLinearMap (x : E)
     (h : DifferentiableWithinAt 𝕜 g t (f x)) (hst : Set.MapsTo f s t) :
     DifferentiableWithinAt 𝕜 (g ∘ f) s x :=
   (h.hasFDerivWithinAt.comp_continuousLinearMap f x hst).differentiableWithinAt
 
-theorem DifferentiableAt.comp_continuousLinearMap (x : E) (h : DifferentiableAt 𝕜 g (f x)) :
-    DifferentiableAt 𝕜 (g ∘ f) x :=
-  (h.hasFDerivAt.comp_continuousLinearMap f x).differentiableAt
-
+@[to_univ (sets := s t) (drop := hst)]
 theorem DifferentiableOn.comp_continuousLinearMap (h : DifferentiableOn 𝕜 g t)
     (hst : Set.MapsTo f s t) : DifferentiableOn 𝕜 (g ∘ f) s :=
   fun x hx ↦ (h _ (hst hx)).comp_continuousLinearMap f x hst
-
-theorem Differentiable.comp_continuousLinearMap (h : Differentiable 𝕜 g) :
-    Differentiable 𝕜 (g ∘ f) :=
-  fun x ↦ (h _).comp_continuousLinearMap f x
 
 end CompRight
 
@@ -242,40 +212,23 @@ theorem hasFDerivAtFilter (h : IsBoundedLinearMap 𝕜 f) :
     HasFDerivAtFilter f h.toContinuousLinearMap L :=
   h.toContinuousLinearMap.hasFDerivAtFilter
 
-@[fun_prop]
+@[to_univ hasFDerivAt (attr := fun_prop)]
 theorem hasFDerivWithinAt (h : IsBoundedLinearMap 𝕜 f) :
     HasFDerivWithinAt f h.toContinuousLinearMap s x :=
   h.hasFDerivAtFilter
 
-@[fun_prop]
-theorem hasFDerivAt (h : IsBoundedLinearMap 𝕜 f) :
-    HasFDerivAt f h.toContinuousLinearMap x :=
-  h.hasFDerivAtFilter
-
-@[fun_prop]
-theorem differentiableAt (h : IsBoundedLinearMap 𝕜 f) : DifferentiableAt 𝕜 f x :=
-  h.hasFDerivAt.differentiableAt
-
-@[fun_prop]
+@[to_univ differentiableAt (attr := fun_prop)]
 theorem differentiableWithinAt (h : IsBoundedLinearMap 𝕜 f) :
     DifferentiableWithinAt 𝕜 f s x :=
-  h.differentiableAt.differentiableWithinAt
+  h.hasFDerivWithinAt.differentiableWithinAt
 
-protected theorem fderiv (h : IsBoundedLinearMap 𝕜 f) :
-    fderiv 𝕜 f x = h.toContinuousLinearMap :=
-  HasFDerivAt.fderiv h.hasFDerivAt
-
+@[to_univ fderiv (drop := hxs)]
 protected theorem fderivWithin (h : IsBoundedLinearMap 𝕜 f)
-    (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 f s x = h.toContinuousLinearMap := by
-  rw [DifferentiableAt.fderivWithin h.differentiableAt hxs]
-  exact h.fderiv
+    (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 f s x = h.toContinuousLinearMap :=
+  h.hasFDerivWithinAt.fderivWithin hxs
 
-@[fun_prop]
-theorem differentiable (h : IsBoundedLinearMap 𝕜 f) : Differentiable 𝕜 f :=
-  fun _ => h.differentiableAt
-
-@[fun_prop]
+@[to_univ differentiable (attr := fun_prop)]
 theorem differentiableOn (h : IsBoundedLinearMap 𝕜 f) : DifferentiableOn 𝕜 f s :=
-  h.differentiable.differentiableOn
+  fun _ _ ↦ h.differentiableWithinAt
 
 end IsBoundedLinearMap

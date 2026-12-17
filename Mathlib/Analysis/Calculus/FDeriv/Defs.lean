@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -205,10 +207,23 @@ theorem fderivWithin_zero_of_not_differentiableWithinAt (h : ¬DifferentiableWit
     fderivWithin 𝕜 f s x = 0 := by
   simp [fderivWithin, h]
 
-@[simp]
+@[simp, univ_simps]
 theorem fderivWithin_univ : fderivWithin 𝕜 f univ = fderiv 𝕜 f := by
   ext
   rw [fderiv]
+
+@[simp, univ_simps, to_univ_ns]
+theorem hasFDerivWithinAt_univ : HasFDerivWithinAt f f' univ x ↔ HasFDerivAt f f' x := by
+  simp only [HasFDerivWithinAt, nhdsWithin_univ, HasFDerivAt]
+
+@[univ_simps, to_univ_ns]
+theorem differentiableWithinAt_univ :
+    DifferentiableWithinAt 𝕜 f univ x ↔ DifferentiableAt 𝕜 f x := by
+  simp only [DifferentiableWithinAt, hasFDerivWithinAt_univ, DifferentiableAt]
+
+@[univ_simps, to_univ_ns]
+theorem differentiableOn_univ : DifferentiableOn 𝕜 f univ ↔ Differentiable 𝕜 f := by
+  simp [DifferentiableOn, Differentiable, univ_simps]
 
 end TVS
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+import Mathlib.Tactic.ToUniv
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -83,204 +85,115 @@ theorem hasStrictFDerivAt_intCast [IntCast F] (z : ℤ) (x : E) :
 theorem hasStrictFDerivAt_ofNat (n : ℕ) [OfNat F n] (x : E) :
     HasStrictFDerivAt (ofNat(n) : E → F) (0 : E →L[𝕜] F) x := hasStrictFDerivAt_const _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_const (attr := fun_prop)]
 theorem hasFDerivWithinAt_const (c : F) (x : E) (s : Set E) :
     HasFDerivWithinAt (fun _ => c) (0 : E →L[𝕜] F) s x :=
   hasFDerivAtFilter_const _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_zero (attr := fun_prop)]
 theorem hasFDerivWithinAt_zero (x : E) (s : Set E) :
     HasFDerivWithinAt (0 : E → F) (0 : E →L[𝕜] F) s x := hasFDerivWithinAt_const _ _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_one (attr := fun_prop)]
 theorem hasFDerivWithinAt_one [One F] (x : E) (s : Set E) :
     HasFDerivWithinAt (1 : E → F) (0 : E →L[𝕜] F) s x := hasFDerivWithinAt_const _ _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_natCast (attr := fun_prop)]
 theorem hasFDerivWithinAt_natCast [NatCast F] (n : ℕ) (x : E) (s : Set E) :
     HasFDerivWithinAt (n : E → F) (0 : E →L[𝕜] F) s x :=
   hasFDerivWithinAt_const _ _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_intCast (attr := fun_prop)]
 theorem hasFDerivWithinAt_intCast [IntCast F] (z : ℤ) (x : E) (s : Set E) :
     HasFDerivWithinAt (z : E → F) (0 : E →L[𝕜] F) s x :=
   hasFDerivWithinAt_const _ _ _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_ofNat (attr := fun_prop)]
 theorem hasFDerivWithinAt_ofNat (n : ℕ) [OfNat F n] (x : E) (s : Set E) :
     HasFDerivWithinAt (ofNat(n) : E → F) (0 : E →L[𝕜] F) s x :=
   hasFDerivWithinAt_const _ _ _
 
-@[fun_prop]
-theorem hasFDerivAt_const (c : F) (x : E) : HasFDerivAt (fun _ => c) (0 : E →L[𝕜] F) x :=
-  hasFDerivAtFilter_const _ _
-
-@[fun_prop]
-theorem hasFDerivAt_zero (x : E) :
-    HasFDerivAt (0 : E → F) (0 : E →L[𝕜] F) x := hasFDerivAt_const _ _
-
-@[fun_prop]
-theorem hasFDerivAt_one [One F] (x : E) :
-    HasFDerivAt (1 : E → F) (0 : E →L[𝕜] F) x := hasFDerivAt_const _ _
-
-@[fun_prop]
-theorem hasFDerivAt_natCast [NatCast F] (n : ℕ) (x : E) :
-    HasFDerivAt (n : E → F) (0 : E →L[𝕜] F) x := hasFDerivAt_const _ _
-
-@[fun_prop]
-theorem hasFDerivAt_intCast [IntCast F] (z : ℤ) (x : E) :
-    HasFDerivAt (z : E → F) (0 : E →L[𝕜] F) x := hasFDerivAt_const _ _
-
-@[fun_prop]
-theorem hasFDerivAt_ofNat (n : ℕ) [OfNat F n] (x : E) :
-    HasFDerivAt (ofNat(n) : E → F) (0 : E →L[𝕜] F) x := hasFDerivAt_const _ _
-
-@[simp, fun_prop]
-theorem differentiableAt_const (c : F) : DifferentiableAt 𝕜 (fun _ => c) x :=
-  ⟨0, hasFDerivAt_const c x⟩
-
-@[simp, fun_prop]
-theorem differentiableAt_zero (x : E) :
-    DifferentiableAt 𝕜 (0 : E → F) x := differentiableAt_const _
-
-@[simp, fun_prop]
-theorem differentiableAt_one [One F] (x : E) :
-    DifferentiableAt 𝕜 (1 : E → F) x := differentiableAt_const _
-
-@[simp, fun_prop]
-theorem differentiableAt_natCast [NatCast F] (n : ℕ) (x : E) :
-    DifferentiableAt 𝕜 (n : E → F) x := differentiableAt_const _
-
-@[simp, fun_prop]
-theorem differentiableAt_intCast [IntCast F] (z : ℤ) (x : E) :
-    DifferentiableAt 𝕜 (z : E → F) x := differentiableAt_const _
-
-@[simp low, fun_prop]
-theorem differentiableAt_ofNat (n : ℕ) [OfNat F n] (x : E) :
-    DifferentiableAt 𝕜 (ofNat(n) : E → F) x := differentiableAt_const _
-
-@[fun_prop]
+@[to_univ differentiableAt_const (attr := fun_prop)]
 theorem differentiableWithinAt_const (c : F) : DifferentiableWithinAt 𝕜 (fun _ => c) s x :=
-  DifferentiableAt.differentiableWithinAt (differentiableAt_const _)
+  ⟨0, hasFDerivWithinAt_const c x s⟩
 
-@[fun_prop]
+@[to_univ differentiableAt_zero (explicit := x) (attr := fun_prop)]
 theorem differentiableWithinAt_zero :
     DifferentiableWithinAt 𝕜 (0 : E → F) s x := differentiableWithinAt_const _
 
-@[fun_prop]
+@[to_univ differentiableAt_one (explicit := x) (attr := fun_prop)]
 theorem differentiableWithinAt_one [One F] :
     DifferentiableWithinAt 𝕜 (1 : E → F) s x := differentiableWithinAt_const _
 
-@[fun_prop]
-theorem differentiableWithinAt_natCast [NatCast F] (n : ℕ) :
+@[to_univ differentiableAt_natCast (explicit := x) (attr := fun_prop)]
+theorem differentiableWithinAt_natCast [NatCast F] (n : ℕ) {x : E} :
     DifferentiableWithinAt 𝕜 (n : E → F) s x := differentiableWithinAt_const _
 
-@[fun_prop]
-theorem differentiableWithinAt_intCast [IntCast F] (z : ℤ) :
+@[to_univ differentiableAt_intCast (explicit := x) (attr := fun_prop)]
+theorem differentiableWithinAt_intCast [IntCast F] (z : ℤ) {x : E} :
     DifferentiableWithinAt 𝕜 (z : E → F) s x := differentiableWithinAt_const _
 
-@[fun_prop]
-theorem differentiableWithinAt_ofNat (n : ℕ) [OfNat F n] :
+@[to_univ differentiableAt_ofNat (explicit := x) (attr := fun_prop)]
+theorem differentiableWithinAt_ofNat (n : ℕ) [OfNat F n] {x : E} :
     DifferentiableWithinAt 𝕜 (ofNat(n) : E → F) s x := differentiableWithinAt_const _
 
+attribute [simp] differentiableAt_const differentiableAt_zero differentiableAt_one
+  differentiableAt_natCast differentiableAt_intCast
+attribute [simp low] differentiableAt_ofNat
+
+@[to_univ fderiv_const_apply]
 theorem fderivWithin_const_apply (c : F) : fderivWithin 𝕜 (fun _ => c) s x = 0 := by
   rw [fderivWithin_def, ite_eq_left]
   apply hasFDerivWithinAt_const
 
-@[simp]
+@[to_univ fderiv_fun_const (attr := simp)]
 theorem fderivWithin_fun_const (c : F) : fderivWithin 𝕜 (fun _ ↦ c) s = 0 := by
   ext
   rw [fderivWithin_const_apply, Pi.zero_apply]
 
-@[simp]
+@[to_univ fderiv_const (attr := simp)]
 theorem fderivWithin_const (c : F) : fderivWithin 𝕜 (Function.const E c) s = 0 :=
   fderivWithin_fun_const c
 
-@[simp]
+@[to_univ fderiv_zero (attr := simp)]
 theorem fderivWithin_zero : fderivWithin 𝕜 (0 : E → F) s = 0 := fderivWithin_const _
 
-@[simp]
+@[to_univ fderiv_one (attr := simp)]
 theorem fderivWithin_one [One F] : fderivWithin 𝕜 (1 : E → F) s = 0 := fderivWithin_const _
 
-@[simp]
+@[to_univ fderiv_natCast (attr := simp)]
 theorem fderivWithin_natCast [NatCast F] (n : ℕ) : fderivWithin 𝕜 (n : E → F) s = 0 :=
   fderivWithin_const _
 
-@[simp]
+@[to_univ fderiv_intCast (attr := simp)]
 theorem fderivWithin_intCast [IntCast F] (z : ℤ) : fderivWithin 𝕜 (z : E → F) s = 0 :=
   fderivWithin_const _
 
-@[simp low]
+@[to_univ fderiv_ofNat (attr := simp low)]
 theorem fderivWithin_ofNat (n : ℕ) [OfNat F n] : fderivWithin 𝕜 (ofNat(n) : E → F) s = 0 :=
   fderivWithin_const _
 
-theorem fderiv_const_apply (c : F) : fderiv 𝕜 (fun _ => c) x = 0 := by
-  rw [← fderivWithin_univ, fderivWithin_const_apply]
-
-@[to_fun (attr := simp) fderiv_fun_const]
-theorem fderiv_const (c : F) : fderiv 𝕜 (Function.const E c) = 0 := by
-  rw [← fderivWithin_univ, fderivWithin_const]
-
-@[simp]
-theorem fderiv_zero : fderiv 𝕜 (0 : E → F) = 0 := fderiv_const _
-
-@[simp]
-theorem fderiv_one [One F] : fderiv 𝕜 (1 : E → F) = 0 := fderiv_const _
-
-@[simp]
-theorem fderiv_natCast [NatCast F] (n : ℕ) : fderiv 𝕜 (n : E → F) = 0 := fderiv_const _
-
-@[simp]
-theorem fderiv_intCast [IntCast F] (z : ℤ) : fderiv 𝕜 (z : E → F) = 0 := fderiv_const _
-
-@[simp low]
-theorem fderiv_ofNat (n : ℕ) [OfNat F n] : fderiv 𝕜 (ofNat(n) : E → F) = 0 := fderiv_const _
-
-@[simp, fun_prop]
-theorem differentiable_const (c : F) : Differentiable 𝕜 fun _ : E => c := fun _ =>
-  differentiableAt_const _
-
-@[simp, fun_prop]
-theorem differentiable_zero :
-    Differentiable 𝕜 (0 : E → F) := differentiable_const _
-
-@[simp, fun_prop]
-theorem differentiable_one [One F] :
-    Differentiable 𝕜 (1 : E → F) := differentiable_const _
-
-@[simp, fun_prop]
-theorem differentiable_natCast [NatCast F] (n : ℕ) :
-    Differentiable 𝕜 (n : E → F) := differentiable_const _
-
-@[simp, fun_prop]
-theorem differentiable_intCast [IntCast F] (z : ℤ) :
-    Differentiable 𝕜 (z : E → F) := differentiable_const _
-
-@[simp low, fun_prop]
-theorem differentiable_ofNat (n : ℕ) [OfNat F n] :
-    Differentiable 𝕜 (ofNat(n) : E → F) := differentiable_const _
-
-@[simp, fun_prop]
+@[to_univ differentiable_const (attr := simp, fun_prop)]
 theorem differentiableOn_const (c : F) : DifferentiableOn 𝕜 (fun _ => c) s :=
-  (differentiable_const _).differentiableOn
+  fun _ _ ↦ differentiableWithinAt_const _
 
-@[simp, fun_prop]
+@[to_univ differentiable_zero (attr := simp, fun_prop)]
 theorem differentiableOn_zero :
     DifferentiableOn 𝕜 (0 : E → F) s := differentiableOn_const _
 
-@[simp, fun_prop]
+@[to_univ differentiable_one (attr := simp, fun_prop)]
 theorem differentiableOn_one [One F] :
     DifferentiableOn 𝕜 (1 : E → F) s := differentiableOn_const _
 
-@[simp, fun_prop]
+@[to_univ differentiable_natCast (attr := simp, fun_prop)]
 theorem differentiableOn_natCast [NatCast F] (n : ℕ) :
     DifferentiableOn 𝕜 (n : E → F) s := differentiableOn_const _
 
-@[simp, fun_prop]
+@[to_univ differentiable_intCast (attr := simp, fun_prop)]
 theorem differentiableOn_intCast [IntCast F] (z : ℤ) :
     DifferentiableOn 𝕜 (z : E → F) s := differentiableOn_const _
 
-@[simp low, fun_prop]
+@[to_univ differentiable_ofNat (attr := simp low, fun_prop)]
 theorem differentiableOn_ofNat (n : ℕ) [OfNat F n] :
     DifferentiableOn 𝕜 (ofNat(n) : E → F) s := differentiableOn_const _
 
@@ -291,18 +204,12 @@ theorem hasFDerivWithinAt_singleton (f : E → F) (x : E) :
   rw [accPt_iff_clusterPt, inf_principal]
   simp [ClusterPt]
 
-@[fun_prop, nontriviality]
+@[to_univ hasFDerivAt_of_subsingleton (attr := fun_prop, nontriviality)]
 theorem hasFDerivWithinAt_of_subsingleton [h : Subsingleton E] (f : E → F) (s : Set E) (x : E) :
     HasFDerivWithinAt f (0 : E →L[𝕜] F) s x := by
   obtain rfl | ⟨a, rfl⟩ := s.eq_empty_or_singleton_of_subsingleton
   · simp
   · exact HasFDerivWithinAt.singleton
-
-@[fun_prop, nontriviality]
-theorem hasFDerivAt_of_subsingleton [h : Subsingleton E] (f : E → F) (x : E) :
-    HasFDerivAt f (0 : E →L[𝕜] F) x := by
-  rw [← hasFDerivWithinAt_univ, subsingleton_univ.eq_singleton_of_mem (mem_univ x)]
-  exact hasFDerivWithinAt_singleton f x
 
 @[nontriviality]
 theorem differentiable_of_subsingleton [Subsingleton E] {f : E → F} : Differentiable 𝕜 f :=
@@ -329,6 +236,8 @@ end Const
 
 /-- If `f : E → F` has injective differential within `s` at `x`,
 it is differentiable within `s` at `x`. -/
+@[to_univ differentiableAt_of_fderiv_injective
+/-- If `f : E → F` has injective differential at `x`, it is differentiable at `x`. -/]
 lemma differentiableWithinAt_of_fderivWithin_injective (hf : Injective (fderivWithin 𝕜 f s x)) :
     DifferentiableWithinAt 𝕜 f s x := by
   nontriviality E
@@ -336,19 +245,10 @@ lemma differentiableWithinAt_of_fderivWithin_injective (hf : Injective (fderivWi
   rw [fderivWithin_zero_of_not_differentiableWithinAt hf]
   exact not_injective_const
 
-/-- If `f : E → F` has injective differential at `x`, it is differentiable at `x`. -/
-lemma differentiableAt_of_fderiv_injective (hf : Injective (fderiv 𝕜 f x)) :
-    DifferentiableAt 𝕜 f x := by
-  simp only [← differentiableWithinAt_univ, ← fderivWithin_univ] at hf ⊢
-  exact differentiableWithinAt_of_fderivWithin_injective hf
-
+@[to_univ differentiableAt_of_isInvertible_fderiv]
 theorem differentiableWithinAt_of_isInvertible_fderivWithin
     (hf : (fderivWithin 𝕜 f s x).IsInvertible) : DifferentiableWithinAt 𝕜 f s x :=
   differentiableWithinAt_of_fderivWithin_injective hf.injective
-
-theorem differentiableAt_of_isInvertible_fderiv
-    (hf : (fderiv 𝕜 f x).IsInvertible) : DifferentiableAt 𝕜 f x :=
-  differentiableAt_of_fderiv_injective hf.injective
 
 /-! ### Support of derivatives -/
 
@@ -360,13 +260,10 @@ theorem HasStrictFDerivAt.of_notMem_tsupport (h : x ∉ tsupport f) :
   rw [notMem_tsupport_iff_eventuallyEq] at h
   exact (hasStrictFDerivAt_const (0 : F) x).congr_of_eventuallyEq h.symm
 
-theorem HasFDerivAt.of_notMem_tsupport (h : x ∉ tsupport f) :
-    HasFDerivAt f (0 : E →L[𝕜] F) x :=
-  (HasStrictFDerivAt.of_notMem_tsupport 𝕜 h).hasFDerivAt
-
+@[to_univ]
 theorem HasFDerivWithinAt.of_notMem_tsupport {s : Set E} {x : E} (h : x ∉ tsupport f) :
     HasFDerivWithinAt f (0 : E →L[𝕜] F) s x :=
-  (HasFDerivAt.of_notMem_tsupport 𝕜 h).hasFDerivWithinAt
+  (HasStrictFDerivAt.of_notMem_tsupport 𝕜 h).hasFDerivAt.hasFDerivWithinAt
 
 theorem fderiv_of_notMem_tsupport (h : x ∉ tsupport f) : fderiv 𝕜 f x = 0 := by
   rw [notMem_tsupport_iff_eventuallyEq] at h

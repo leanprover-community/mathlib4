@@ -83,7 +83,7 @@ section LE
 
 variable [LE α] [OrderTop α] {a : α}
 
-@[to_dual (attr := simp) bot_le, basify_simp]
+@[to_dual (attr := simp, univ_simps) bot_le, basify_simp]
 theorem le_top : a ≤ ⊤ :=
   OrderTop.le_top a
 

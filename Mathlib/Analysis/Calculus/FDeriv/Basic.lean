@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Normed.Operator.Asymptotics
 
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.Calculus.TangentCone.DimOne
+import Mathlib.Tactic.ToUniv
 
 set_option doc.verso true
 set_option doc.verso.module false
@@ -141,6 +142,7 @@ i.e., `n (f (x + (1/n) v) - f x)` converges to `f' v`. More generally, if `d n` 
 and `c n * d n` tends to `v`, then `c n * (f (x + d n) - f x)` tends to `f' v`. This lemma expresses
 this fact, for functions having a derivative within a set. Its specific formulation is useful for
 tangent cone related discussions. -/
+@[to_univ lim' (drop := dtop)]
 theorem HasFDerivWithinAt.lim (h : HasFDerivWithinAt f f' s x) {α : Type*} {l : Filter α}
     {c : α → 𝕜} {d : α → E} {v : E} (dlim : Tendsto d l (𝓝 0)) (dtop : ∀ᶠ n in l, x + d n ∈ s)
     (cdlim : Tendsto (fun n => c n • d n) l (𝓝 v)) :
@@ -225,15 +227,7 @@ theorem HasFDerivWithinAt.differentiableWithinAt (h : HasFDerivWithinAt f f' s x
 theorem HasFDerivAt.differentiableAt (h : HasFDerivAt f f' x) : DifferentiableAt 𝕜 f x :=
   ⟨f', h⟩
 
-@[simp]
-theorem hasFDerivWithinAt_univ : HasFDerivWithinAt f f' univ x ↔ HasFDerivAt f f' x := by
-  simp only [HasFDerivWithinAt, nhdsWithin_univ, HasFDerivAt]
-
 alias ⟨HasFDerivWithinAt.hasFDerivAt_of_univ, _⟩ := hasFDerivWithinAt_univ
-
-theorem differentiableWithinAt_univ :
-    DifferentiableWithinAt 𝕜 f univ x ↔ DifferentiableAt 𝕜 f x := by
-  simp only [DifferentiableWithinAt, hasFDerivWithinAt_univ, DifferentiableAt]
 
 theorem fderiv_zero_of_not_differentiableAt (h : ¬DifferentiableAt 𝕜 f x) : fderiv 𝕜 f x = 0 := by
   rw [← fderivWithin_univ, fderivWithin_zero_of_not_differentiableWithinAt]
@@ -339,7 +333,7 @@ theorem HasFDerivAt.lim
     (hf : HasFDerivAt f f' x) (v : E) {α : Type*} {c : α → 𝕜} {l : Filter α}
     (hc : Tendsto (fun n => ‖c n‖) l atTop) :
     Tendsto (fun n => c n • (f (x + (c n)⁻¹ • v) - f x)) l (𝓝 (f' v)) := by
-  refine (hasFDerivWithinAt_univ.2 hf).lim ?_ (.of_forall fun _ ↦ mem_univ _) ?_
+  refine hf.lim' ?_ ?_
   · rw [tendsto_norm_atTop_iff_cobounded] at hc
     simpa using (tendsto_inv₀_cobounded.comp hc).smul (tendsto_const_nhds (x := v))
   · refine tendsto_nhds_of_eventually_eq ?_
@@ -392,17 +386,12 @@ theorem fderivWithin_zero_of_not_uniqueDiffWithinAt {f : 𝕜 → F} {x : 𝕜} 
     (h : ¬UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 f s x = 0 :=
   fderivWithin_zero_of_not_accPt <| mt AccPt.uniqueDiffWithinAt h
 
+@[to_univ hasFDerivAt]
 theorem DifferentiableWithinAt.hasFDerivWithinAt (h : DifferentiableWithinAt 𝕜 f s x) :
     HasFDerivWithinAt f (fderivWithin 𝕜 f s x) s x := by
   simp only [fderivWithin_def, dite_eq_left h]
   split_ifs with h₀
   exacts [h₀, Classical.choose_spec h]
-
-theorem DifferentiableAt.hasFDerivAt (h : DifferentiableAt 𝕜 f x) :
-    HasFDerivAt f (fderiv 𝕜 f x) x := by
-  rw [← fderivWithin_univ, ← hasFDerivWithinAt_univ]
-  rw [← differentiableWithinAt_univ] at h
-  exact h.hasFDerivWithinAt
 
 theorem DifferentiableOn.hasFDerivAt (h : DifferentiableOn 𝕜 f s) (hs : s ∈ 𝓝 x) :
     HasFDerivAt f (fderiv 𝕜 f x) x :=
@@ -416,22 +405,17 @@ theorem DifferentiableOn.eventually_differentiableAt (h : DifferentiableOn 𝕜 
     ∀ᶠ y in 𝓝 x, DifferentiableAt 𝕜 f y :=
   (eventually_eventually_nhds.2 hs).mono fun _ => h.differentiableAt
 
-protected theorem HasFDerivAt.fderiv
-    [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
-    (h : HasFDerivAt f f' x) :
-    fderiv 𝕜 f x = f' := by
-  rw [h.unique h.differentiableAt.hasFDerivAt]
-
-theorem fderiv_eq
-    [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
-    {f' : E → E →L[𝕜] F} (h : ∀ x, HasFDerivAt f (f' x) x) : fderiv 𝕜 f = f' :=
-  funext fun x => (h x).fderiv
-
+@[to_univ fderiv (drop := hxs)]
 protected theorem HasFDerivWithinAt.fderivWithin
     [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
     (h : HasFDerivWithinAt f f' s x)
     (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 f s x = f' :=
   (hxs.eq h h.differentiableWithinAt.hasFDerivWithinAt).symm
+
+theorem fderiv_eq
+    [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
+    {f' : E → E →L[𝕜] F} (h : ∀ x, HasFDerivAt f (f' x) x) : fderiv 𝕜 f = f' :=
+  funext fun x => (h x).fderiv
 
 @[gcongr]
 theorem DifferentiableWithinAt.mono (h : DifferentiableWithinAt 𝕜 f t x) (st : s ⊆ t) :
@@ -494,10 +478,6 @@ protected theorem DifferentiableAt.fderivWithin
 theorem DifferentiableOn.mono (h : DifferentiableOn 𝕜 f t) (st : s ⊆ t) : DifferentiableOn 𝕜 f s :=
   fun x hx => (h x (st hx)).mono st
 
-theorem differentiableOn_univ : DifferentiableOn 𝕜 f univ ↔ Differentiable 𝕜 f := by
-  simp only [DifferentiableOn, Differentiable, differentiableWithinAt_univ, mem_univ,
-    forall_true_left]
-
 @[fun_prop]
 theorem Differentiable.differentiableOn (h : Differentiable 𝕜 f) : DifferentiableOn 𝕜 f s :=
   (differentiableOn_univ.2 h).mono (subset_univ _)
@@ -520,10 +500,10 @@ theorem fderivWithin_subset (st : s ⊆ t) (ht : UniqueDiffWithinAt 𝕜 s x)
     (h : DifferentiableWithinAt 𝕜 f t x) : fderivWithin 𝕜 f s x = fderivWithin 𝕜 f t x :=
   fderivWithin_of_mem_nhdsWithin (nhdsWithin_mono _ st self_mem_nhdsWithin) ht h
 
-set_option backward.isDefEq.respectTransparency false in
 theorem fderivWithin_inter (ht : t ∈ 𝓝 x) : fderivWithin 𝕜 f (s ∩ t) x = fderivWithin 𝕜 f s x := by
   classical
-  simp [fderivWithin_def, hasFDerivWithinAt_inter ht, DifferentiableWithinAt]
+  simp only [fderivWithin_def, hasFDerivWithinAt_inter ht, DifferentiableWithinAt]
+  rfl
 
 theorem fderivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : fderivWithin 𝕜 f s x = fderiv 𝕜 f x := by
   rw [← fderivWithin_univ, ← univ_inter s, fderivWithin_inter h]
@@ -538,10 +518,7 @@ theorem fderivWithin_eq_fderiv
   rw [← fderivWithin_univ]
   exact fderivWithin_subset (subset_univ _) hs h.differentiableWithinAt
 
-theorem fderiv_mem_iff {f : E → F} {s : Set (E →L[𝕜] F)} {x : E} : fderiv 𝕜 f x ∈ s ↔
-    DifferentiableAt 𝕜 f x ∧ fderiv 𝕜 f x ∈ s ∨ ¬DifferentiableAt 𝕜 f x ∧ (0 : E →L[𝕜] F) ∈ s := by
-  by_cases hx : DifferentiableAt 𝕜 f x <;> simp [fderiv_zero_of_not_differentiableAt, *]
-
+@[to_univ fderiv_mem_iff (sets := t)]
 theorem fderivWithin_mem_iff {f : E → F} {t : Set E} {s : Set (E →L[𝕜] F)} {x : E} :
     fderivWithin 𝕜 f t x ∈ s ↔
       DifferentiableWithinAt 𝕜 f t x ∧ fderivWithin 𝕜 f t x ∈ s ∨
@@ -616,20 +593,15 @@ theorem HasStrictFDerivAt.isBigOTVS_sub (hf : HasStrictFDerivAt f f' x) :
     (fun p : E × E => f p.1 - f p.2) =O[𝕜; 𝓝 (x, x)] fun p : E × E => p.1 - p.2 :=
   HasFDerivAtFilter.isBigOTVS_sub hf
 
+@[to_univ]
 theorem HasFDerivWithinAt.isBigOTVS_sub (h : HasFDerivWithinAt f f' s x) :
     (f · - f x) =O[𝕜; 𝓝[s] x] (· - x) := by
   simpa using! HasFDerivAtFilter.isBigOTVS_sub h
 
+@[to_univ]
 lemma DifferentiableWithinAt.isBigOTVS_sub (h : DifferentiableWithinAt 𝕜 f s x) :
     (f · - f x) =O[𝕜; 𝓝[s] x] (· - x) :=
   h.hasFDerivWithinAt.isBigOTVS_sub
-
-theorem HasFDerivAt.isBigOTVS_sub (h : HasFDerivAt f f' x) : (f · - f x) =O[𝕜; 𝓝 x] (· - x) := by
-  simpa using! HasFDerivAtFilter.isBigOTVS_sub h
-
-theorem DifferentiableAt.isBigOTVS_sub (h : DifferentiableAt 𝕜 f x) :
-    (f · - f x) =O[𝕜; 𝓝 x] (· - x) :=
-  h.hasFDerivAt.isBigOTVS_sub
 
 end Asymptotics
 
@@ -648,31 +620,20 @@ theorem HasFDerivAtFilter.tendsto_nhds {L : Filter E} (hL : L ≤ 𝓝 x)
   rw [isLittleOTVS_one] at this
   simpa using! this.add_const (f x)
 
+@[to_univ continuousAt]
 theorem HasFDerivWithinAt.continuousWithinAt (h : HasFDerivWithinAt f f' s x) :
     ContinuousWithinAt f s x :=
   HasFDerivAtFilter.tendsto_nhds inf_le_left h
 
-theorem HasFDerivAt.continuousAt (h : HasFDerivAt f f' x) : ContinuousAt f x :=
-  HasFDerivAtFilter.tendsto_nhds le_rfl h
-
-@[fun_prop]
+@[to_univ continuousAt (attr := fun_prop)]
 theorem DifferentiableWithinAt.continuousWithinAt (h : DifferentiableWithinAt 𝕜 f s x) :
     ContinuousWithinAt f s x :=
   let ⟨_, hf'⟩ := h
   hf'.continuousWithinAt
 
-@[fun_prop]
-theorem DifferentiableAt.continuousAt (h : DifferentiableAt 𝕜 f x) : ContinuousAt f x :=
-  let ⟨_, hf'⟩ := h
-  hf'.continuousAt
-
-@[fun_prop]
+@[to_univ continuous (attr := fun_prop)]
 theorem DifferentiableOn.continuousOn (h : DifferentiableOn 𝕜 f s) : ContinuousOn f s := fun x hx =>
   (h x hx).continuousWithinAt
-
-@[fun_prop]
-theorem Differentiable.continuous (h : Differentiable 𝕜 f) : Continuous f :=
-  continuous_iff_continuousAt.2 fun x => (h x).continuousAt
 
 protected theorem HasStrictFDerivAt.continuousAt (hf : HasStrictFDerivAt f f' x) :
     ContinuousAt f x :=
@@ -691,38 +652,28 @@ theorem hasFDerivAtFilter_id (L : Filter (E × E)) : HasFDerivAtFilter id (.id �
 theorem hasStrictFDerivAt_id (x : E) : HasStrictFDerivAt id (.id 𝕜 E) x :=
   hasFDerivAtFilter_id _
 
-@[fun_prop]
+@[to_univ hasFDerivAt_id (attr := fun_prop)]
 theorem hasFDerivWithinAt_id (x : E) (s : Set E) : HasFDerivWithinAt id (.id 𝕜 E) s x :=
   hasFDerivAtFilter_id _
 
-@[fun_prop]
-theorem hasFDerivAt_id (x : E) : HasFDerivAt id (.id 𝕜 E) x :=
-  hasFDerivAtFilter_id _
-
-@[to_fun (attr := simp, fun_prop) differentiableAt_fun_id]
-theorem differentiableAt_id : DifferentiableAt 𝕜 id x :=
-  (hasFDerivAt_id x).differentiableAt
-
-@[to_fun (attr := fun_prop) differentiableWithinAt_fun_id]
+@[to_fun (attr := fun_prop) differentiableWithinAt_fun_id, to_univ differentiableAt_id]
 theorem differentiableWithinAt_id : DifferentiableWithinAt 𝕜 id s x :=
-  differentiableAt_id.differentiableWithinAt
+  hasFDerivWithinAt_id x s |>.differentiableWithinAt
 
-@[to_fun (attr := simp, fun_prop) differentiable_fun_id]
-theorem differentiable_id : Differentiable 𝕜 (id : E → E) := fun _ => differentiableAt_id
+attribute [to_fun (attr := simp, fun_prop) differentiableAt_fun_id] differentiableAt_id
 
-@[fun_prop]
+@[fun_prop, to_univ differentiable_id]
 theorem differentiableOn_id : DifferentiableOn 𝕜 id s :=
-  differentiable_id.differentiableOn
+  fun _ _ ↦ differentiableWithinAt_id
 
-@[to_fun (attr := simp) fderiv_fun_id]
-theorem fderiv_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E] : fderiv 𝕜 id x = .id 𝕜 E :=
-  HasFDerivAt.fderiv (hasFDerivAt_id x)
+attribute [to_fun (attr := simp, fun_prop) differentiable_fun_id] differentiable_id
 
-@[to_fun fderivWithin_fun_id]
+@[to_fun fderivWithin_fun_id, to_univ fderiv_id (drop := hxs)]
 theorem fderivWithin_id [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space E]
-    (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 id s x = .id 𝕜 E := by
-  rw [DifferentiableAt.fderivWithin differentiableAt_id hxs]
-  exact fderiv_id
+    (hxs : UniqueDiffWithinAt 𝕜 s x) : fderivWithin 𝕜 id s x = .id 𝕜 E :=
+  hasFDerivWithinAt_id x s |>.fderivWithin hxs
+
+attribute [to_fun (attr := simp) fderiv_fun_id] fderiv_id
 
 end id
 
@@ -750,19 +701,13 @@ theorem HasFDerivAtFilter.isThetaTVS_sub (hf : HasFDerivAtFilter f f' L)
     (fun p ↦ f p.1 - f p.2) =Θ[𝕜; L] (fun p ↦ p.1 - p.2) :=
   hf.isEquivalent_sub hf' |>.isTheta.isThetaTVS.trans <| f'.isThetaTVS_comp hf'
 
-theorem HasFDerivAt.isEquivalent_sub (hf : HasFDerivAt f f' x) (hf' : Topology.IsInducing f') :
-    (f · - f x) ~[𝓝 x] (f' <| · - x) := by
-  simpa using! HasFDerivAtFilter.isEquivalent_sub hf hf'
-
-theorem HasFDerivAt.isThetaTVS_sub (hf : HasFDerivAt f f' x) (hf' : Topology.IsInducing f') :
-    (f · - f x) =Θ[𝕜; 𝓝 x] (· - x) := by
-  simpa [IsThetaTVS] using! HasFDerivAtFilter.isThetaTVS_sub hf hf'
-
+@[to_univ]
 theorem HasFDerivWithinAt.isEquivalent_sub (hf : HasFDerivWithinAt f f' s x)
     (hf' : Topology.IsInducing f') :
     (f · - f x) ~[𝓝[s] x] (f' <| · - x) := by
   simpa using! HasFDerivAtFilter.isEquivalent_sub hf hf'
 
+@[to_univ]
 theorem HasFDerivWithinAt.isThetaTVS_sub (hf : HasFDerivWithinAt f f' s x)
     (hf' : Topology.IsInducing f') :
     (f · - f x) =Θ[𝕜; 𝓝[s] x] (· - x) := by
@@ -801,15 +746,11 @@ theorem hasFDerivAtFilter_iff_tendsto :
   · simp [div_eq_inv_mul]
   · simp +contextual [sub_eq_zero]
 
+@[to_univ hasFDerivAt_iff_tendsto]
 theorem hasFDerivWithinAt_iff_tendsto :
     HasFDerivWithinAt f f' s x ↔
       Tendsto (fun x' => ‖x' - x‖⁻¹ * ‖f x' - f x - f' (x' - x)‖) (𝓝[s] x) (𝓝 0) := by
   simp [HasFDerivWithinAt, hasFDerivAtFilter_iff_tendsto, Function.comp_def]
-
-theorem hasFDerivAt_iff_tendsto :
-    HasFDerivAt f f' x ↔
-      Tendsto (fun x' => ‖x' - x‖⁻¹ * ‖f x' - f x - f' (x' - x)‖) (𝓝 x) (𝓝 0) := by
-  rw [← hasFDerivWithinAt_univ, hasFDerivWithinAt_iff_tendsto, nhdsWithin_univ]
 
 theorem hasFDerivAt_iff_isLittleO_nhds_zero :
     HasFDerivAt f f' x ↔ (fun h : E => f (x + h) - f x - f' h) =o[𝓝 0] fun h => h := by
@@ -824,32 +765,23 @@ theorem HasFDerivAtFilter.isBigO_sub (h : HasFDerivAtFilter f f' L) :
     (fun p => f p.1 - f p.2) =O[L] fun p => p.1 - p.2 :=
   h.isBigOTVS_sub.isBigO
 
+@[to_univ]
 theorem HasFDerivWithinAt.isBigO_sub (h : HasFDerivWithinAt f f' s x₀) :
     (f · - f x₀) =O[𝓝[s] x₀] (· - x₀) :=
   h.isBigOTVS_sub.isBigO
 
+@[to_univ]
 lemma DifferentiableWithinAt.isBigO_sub (h : DifferentiableWithinAt 𝕜 f s x₀) :
     (f · - f x₀) =O[𝓝[s] x₀] (· - x₀) :=
   h.hasFDerivWithinAt.isBigO_sub
 
-theorem HasFDerivAt.isBigO_sub (h : HasFDerivAt f f' x₀) : (f · - f x₀) =O[𝓝 x₀] (· - x₀) :=
-  h.isBigOTVS_sub.isBigO
-
-theorem DifferentiableAt.isBigO_sub (h : DifferentiableAt 𝕜 f x₀) :
-    (f · - f x₀) =O[𝓝 x₀] (· - x₀) :=
-  h.hasFDerivAt.isBigO_sub
-
+@[to_univ hasFDerivAt (drop := hx₀)]
 theorem Asymptotics.IsBigO.hasFDerivWithinAt {n : ℕ}
     (h : f =O[𝓝[s] x₀] fun x => ‖x - x₀‖ ^ n) (hx₀ : x₀ ∈ s) (hn : 1 < n) :
     HasFDerivWithinAt f (0 : E →L[𝕜] F) s x₀ := by
   simp_rw [hasFDerivWithinAt_iff_isLittleO,
     h.eq_zero_of_norm_pow_within hx₀ hn.ne_bot, zero_apply, sub_zero,
     h.trans_isLittleO ((isLittleO_pow_sub_sub x₀ hn).mono nhdsWithin_le_nhds)]
-
-theorem Asymptotics.IsBigO.hasFDerivAt {x₀ : E} {n : ℕ} (h : f =O[𝓝 x₀] fun x => ‖x - x₀‖ ^ n)
-    (hn : 1 < n) : HasFDerivAt f (0 : E →L[𝕜] F) x₀ := by
-  rw [← nhdsWithin_univ] at h
-  exact (h.hasFDerivWithinAt (mem_univ _) hn).hasFDerivAt_of_univ
 
 theorem HasStrictFDerivAt.isTheta_sub (hf : HasStrictFDerivAt f f' x)
     (hf' : Topology.IsInducing f') :
@@ -861,13 +793,10 @@ theorem HasFDerivAtFilter.isTheta_sub (hf : HasFDerivAtFilter f f' L)
     (fun p ↦ f p.1 - f p.2) =Θ[L] (fun p ↦ p.1 - p.2) :=
   hf.isThetaTVS_sub hf' |>.isTheta
 
+@[to_univ]
 theorem HasFDerivWithinAt.isTheta_sub (hf : HasFDerivWithinAt f f' s x)
     (hf' : Topology.IsInducing f') :
     (f · - f x) =Θ[𝓝[s] x] (· - x) :=
-  hf.isThetaTVS_sub hf' |>.isTheta
-
-theorem HasFDerivAt.isTheta_sub (hf : HasFDerivAt f f' x) (hf' : Topology.IsInducing f') :
-    (f · - f x) =Θ[𝓝 x] (· - x) :=
   hf.isThetaTVS_sub hf' |>.isTheta
 
 section Lipschitz

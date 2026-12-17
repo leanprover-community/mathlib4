@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.Tactic.ToUniv
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -63,7 +64,7 @@ theorem HasStrictFDerivAt.smul (hc : HasStrictFDerivAt c c' x) (hf : HasStrictFD
     HasStrictFDerivAt (c • f) (c x • f' + c'.smulRight (f x)) x :=
   (isBoundedBilinearMap_smul.hasStrictFDerivAt (c x, f x)).comp x <| hc.prodMk hf
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem HasFDerivWithinAt.smul
     (hc : HasFDerivWithinAt c c' s x) (hf : HasFDerivWithinAt f f' s x) :
     HasFDerivWithinAt (c • f) (c x • f' + c'.smulRight (f x)) s x := by
@@ -71,83 +72,52 @@ theorem HasFDerivWithinAt.smul
   exact (isBoundedBilinearMap_smul.hasFDerivAt (𝕜 := 𝕜) (c x, f x)).comp_hasFDerivWithinAt x <|
     hc.prodMk hf
 
-@[to_fun (attr := fun_prop)]
-theorem HasFDerivAt.smul (hc : HasFDerivAt c c' x) (hf : HasFDerivAt f f' x) :
-    HasFDerivAt (c • f) (c x • f' + c'.smulRight (f x)) x := by
-  -- `by exact` to solve unification issues.
-  exact (isBoundedBilinearMap_smul.hasFDerivAt (𝕜 := 𝕜) (c x, f x)).comp x <| hc.prodMk hf
-
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableWithinAt.smul (hc : DifferentiableWithinAt 𝕜 c s x)
     (hf : DifferentiableWithinAt 𝕜 f s x) : DifferentiableWithinAt 𝕜 (c • f) s x :=
   (hc.hasFDerivWithinAt.smul hf.hasFDerivWithinAt).differentiableWithinAt
 
-@[to_fun (attr := simp, fun_prop)]
-theorem DifferentiableAt.smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
-    DifferentiableAt 𝕜 (c • f) x :=
-  (hc.hasFDerivAt.smul hf.hasFDerivAt).differentiableAt
+attribute [simp] DifferentiableAt.smul DifferentiableAt.fun_smul
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableOn.smul (hc : DifferentiableOn 𝕜 c s) (hf : DifferentiableOn 𝕜 f s) :
     DifferentiableOn 𝕜 (c • f) s := fun x hx => (hc x hx).smul (hf x hx)
 
-@[to_fun (attr := simp, fun_prop)]
-theorem Differentiable.smul (hc : Differentiable 𝕜 c) (hf : Differentiable 𝕜 f) :
-    Differentiable 𝕜 (c • f) := fun x => (hc x).smul (hf x)
+attribute [simp] Differentiable.smul Differentiable.fun_smul
 
-@[to_fun fderivWithin_fun_smul]
+@[to_fun fderivWithin_fun_smul, to_univ fderiv_smul (drop := hxs)]
 theorem fderivWithin_smul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
     (hf : DifferentiableWithinAt 𝕜 f s x) :
     fderivWithin 𝕜 (c • f) s x =
       c x • fderivWithin 𝕜 f s x + (fderivWithin 𝕜 c s x).smulRight (f x) :=
   (hc.hasFDerivWithinAt.smul hf.hasFDerivWithinAt).fderivWithin hxs
 
-@[to_fun fderiv_fun_smul]
-theorem fderiv_smul (hc : DifferentiableAt 𝕜 c x) (hf : DifferentiableAt 𝕜 f x) :
-    fderiv 𝕜 (c • f) x = c x • fderiv 𝕜 f x + (fderiv 𝕜 c x).smulRight (f x) :=
-  (hc.hasFDerivAt.smul hf.hasFDerivAt).fderiv
+attribute [to_fun fderiv_fun_smul] fderiv_smul
 
 @[fun_prop]
 theorem HasStrictFDerivAt.smul_const (hc : HasStrictFDerivAt c c' x) (f : F) :
     HasStrictFDerivAt (fun y => c y • f) (c'.smulRight f) x := by
   simpa only [smul_zero, zero_add] using! hc.smul (hasStrictFDerivAt_const f x)
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem HasFDerivWithinAt.smul_const (hc : HasFDerivWithinAt c c' s x) (f : F) :
     HasFDerivWithinAt (fun y => c y • f) (c'.smulRight f) s x := by
   simpa only [smul_zero, zero_add] using! hc.smul (hasFDerivWithinAt_const f x s)
 
-@[fun_prop]
-theorem HasFDerivAt.smul_const (hc : HasFDerivAt c c' x) (f : F) :
-    HasFDerivAt (fun y => c y • f) (c'.smulRight f) x := by
-  simpa only [smul_zero, zero_add] using! hc.smul (hasFDerivAt_const f x)
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableWithinAt.smul_const (hc : DifferentiableWithinAt 𝕜 c s x) (f : F) :
     DifferentiableWithinAt 𝕜 (fun y => c y • f) s x :=
   (hc.hasFDerivWithinAt.smul_const f).differentiableWithinAt
 
-@[fun_prop]
-theorem DifferentiableAt.smul_const (hc : DifferentiableAt 𝕜 c x) (f : F) :
-    DifferentiableAt 𝕜 (fun y => c y • f) x :=
-  (hc.hasFDerivAt.smul_const f).differentiableAt
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableOn.smul_const (hc : DifferentiableOn 𝕜 c s) (f : F) :
     DifferentiableOn 𝕜 (fun y => c y • f) s := fun x hx => (hc x hx).smul_const f
 
-@[fun_prop]
-theorem Differentiable.smul_const (hc : Differentiable 𝕜 c) (f : F) :
-    Differentiable 𝕜 fun y => c y • f := fun x => (hc x).smul_const f
-
+@[to_univ fderiv_smul_const (drop := hxs)]
 theorem fderivWithin_smul_const (hxs : UniqueDiffWithinAt 𝕜 s x)
     (hc : DifferentiableWithinAt 𝕜 c s x) (f : F) :
     fderivWithin 𝕜 (fun y => c y • f) s x = (fderivWithin 𝕜 c s x).smulRight f :=
   (hc.hasFDerivWithinAt.smul_const f).fderivWithin hxs
-
-theorem fderiv_smul_const (hc : DifferentiableAt 𝕜 c x) (f : F) :
-    fderiv 𝕜 (fun y => c y • f) x = (fderiv 𝕜 c x).smulRight f :=
-  (hc.hasFDerivAt.smul_const f).fderiv
 
 end SMul
 
@@ -174,75 +144,50 @@ theorem HasStrictFDerivAt.mul (hc : HasStrictFDerivAt c c' x) (hd : HasStrictFDe
   ext z
   apply mul_comm
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem HasFDerivWithinAt.mul' (ha : HasFDerivWithinAt a a' s x) (hb : HasFDerivWithinAt b b' s x) :
     HasFDerivWithinAt (a * b) (a x • b' + a' <• b x) s x := by
   -- `by exact` to solve unification issues.
   exact ((ContinuousLinearMap.mul 𝕜 𝔸).isBoundedBilinearMap.hasFDerivAt
     (a x, b x)).comp_hasFDerivWithinAt x (ha.prodMk hb)
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem HasFDerivWithinAt.mul (hc : HasFDerivWithinAt c c' s x) (hd : HasFDerivWithinAt d d' s x) :
     HasFDerivWithinAt (c * d) (c x • d' + d x • c') s x := by
   convert! hc.mul' hd
   ext z
   apply mul_comm
 
-@[to_fun (attr := fun_prop)]
-theorem HasFDerivAt.mul' (ha : HasFDerivAt a a' x) (hb : HasFDerivAt b b' x) :
-    HasFDerivAt (a * b) (a x • b' + a' <• b x) x := by
-  -- `by exact` to solve unification issues.
-  exact ((ContinuousLinearMap.mul 𝕜 𝔸).isBoundedBilinearMap.hasFDerivAt
-    (a x, b x)).comp x (ha.prodMk hb)
-
-@[to_fun (attr := fun_prop)]
-theorem HasFDerivAt.mul (hc : HasFDerivAt c c' x) (hd : HasFDerivAt d d' x) :
-    HasFDerivAt (c * d) (c x • d' + d x • c') x := by
-  convert! hc.mul' hd
-  ext z
-  apply mul_comm
-
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableWithinAt.mul (ha : DifferentiableWithinAt 𝕜 a s x)
     (hb : DifferentiableWithinAt 𝕜 b s x) : DifferentiableWithinAt 𝕜 (a * b) s x :=
   (ha.hasFDerivWithinAt.mul' hb.hasFDerivWithinAt).differentiableWithinAt
 
-@[to_fun (attr := simp, fun_prop)]
-theorem DifferentiableAt.mul (ha : DifferentiableAt 𝕜 a x) (hb : DifferentiableAt 𝕜 b x) :
-    DifferentiableAt 𝕜 (a * b) x :=
-  (ha.hasFDerivAt.mul' hb.hasFDerivAt).differentiableAt
+attribute [simp] DifferentiableAt.mul DifferentiableAt.fun_mul
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableOn.mul (ha : DifferentiableOn 𝕜 a s) (hb : DifferentiableOn 𝕜 b s) :
     DifferentiableOn 𝕜 (a * b) s := fun x hx => (ha x hx).mul (hb x hx)
 
-@[to_fun (attr := simp, fun_prop)]
-theorem Differentiable.mul (ha : Differentiable 𝕜 a) (hb : Differentiable 𝕜 b) :
-    Differentiable 𝕜 (a * b) := fun x => (ha x).mul (hb x)
+attribute [simp] Differentiable.mul Differentiable.fun_mul
 
-@[to_fun fderivWithin_fun_mul']
+@[to_fun fderivWithin_fun_mul', to_univ fderiv_mul' (drop := hxs)]
 theorem fderivWithin_mul' (hxs : UniqueDiffWithinAt 𝕜 s x) (ha : DifferentiableWithinAt 𝕜 a s x)
     (hb : DifferentiableWithinAt 𝕜 b s x) :
     fderivWithin 𝕜 (a * b) s x =
       a x • fderivWithin 𝕜 b s x + fderivWithin 𝕜 a s x <• b x :=
   (ha.hasFDerivWithinAt.mul' hb.hasFDerivWithinAt).fderivWithin hxs
 
-@[to_fun fderivWithin_fun_mul]
+attribute [to_fun fderiv_fun_mul'] fderiv_mul'
+
+@[to_fun fderivWithin_fun_mul, to_univ fderiv_mul (drop := hxs)]
 theorem fderivWithin_mul (hxs : UniqueDiffWithinAt 𝕜 s x) (hc : DifferentiableWithinAt 𝕜 c s x)
     (hd : DifferentiableWithinAt 𝕜 d s x) :
     fderivWithin 𝕜 (c * d) s x =
       c x • fderivWithin 𝕜 d s x + d x • fderivWithin 𝕜 c s x :=
   (hc.hasFDerivWithinAt.mul hd.hasFDerivWithinAt).fderivWithin hxs
 
-@[to_fun fderiv_fun_mul']
-theorem fderiv_mul' (ha : DifferentiableAt 𝕜 a x) (hb : DifferentiableAt 𝕜 b x) :
-    fderiv 𝕜 (a * b) x = a x • fderiv 𝕜 b x + fderiv 𝕜 a x <• b x :=
-  (ha.hasFDerivAt.mul' hb.hasFDerivAt).fderiv
-
-@[to_fun fderiv_fun_mul]
-theorem fderiv_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :
-    fderiv 𝕜 (c * d) x = c x • fderiv 𝕜 d x + d x • fderiv 𝕜 c x :=
-  (hc.hasFDerivAt.mul hd.hasFDerivAt).fderiv
+attribute [to_fun fderiv_fun_mul] fderiv_mul
 
 @[fun_prop]
 theorem HasStrictFDerivAt.mul_const' (ha : HasStrictFDerivAt a a' x) (b : 𝔸) :
@@ -256,107 +201,63 @@ theorem HasStrictFDerivAt.mul_const (hc : HasStrictFDerivAt c c' x) (d : 𝔸') 
   ext z
   apply mul_comm
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem HasFDerivWithinAt.mul_const' (ha : HasFDerivWithinAt a a' s x) (b : 𝔸) :
     HasFDerivWithinAt (fun y => a y * b) (a' <• b) s x :=
   ((ContinuousLinearMap.mul 𝕜 𝔸).flip b).hasFDerivAt.comp_hasFDerivWithinAt x ha
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem HasFDerivWithinAt.mul_const (hc : HasFDerivWithinAt c c' s x) (d : 𝔸') :
     HasFDerivWithinAt (fun y => c y * d) (d • c') s x := by
   convert! hc.mul_const' d
   ext z
   apply mul_comm
 
-@[fun_prop]
-theorem HasFDerivAt.mul_const' (ha : HasFDerivAt a a' x) (b : 𝔸) :
-    HasFDerivAt (fun y => a y * b) (a' <• b) x :=
-  ((ContinuousLinearMap.mul 𝕜 𝔸).flip b).hasFDerivAt.comp x ha
-
-@[fun_prop]
-theorem HasFDerivAt.mul_const (hc : HasFDerivAt c c' x) (d : 𝔸') :
-    HasFDerivAt (fun y => c y * d) (d • c') x := by
-  convert! hc.mul_const' d
-  ext z
-  apply mul_comm
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableWithinAt.mul_const (ha : DifferentiableWithinAt 𝕜 a s x) (b : 𝔸) :
     DifferentiableWithinAt 𝕜 (fun y => a y * b) s x :=
   (ha.hasFDerivWithinAt.mul_const' b).differentiableWithinAt
 
-@[fun_prop]
-theorem DifferentiableAt.mul_const (ha : DifferentiableAt 𝕜 a x) (b : 𝔸) :
-    DifferentiableAt 𝕜 (fun y => a y * b) x :=
-  (ha.hasFDerivAt.mul_const' b).differentiableAt
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableOn.mul_const (ha : DifferentiableOn 𝕜 a s) (b : 𝔸) :
     DifferentiableOn 𝕜 (fun y => a y * b) s := fun x hx => (ha x hx).mul_const b
 
-@[fun_prop]
-theorem Differentiable.mul_const (ha : Differentiable 𝕜 a) (b : 𝔸) :
-    Differentiable 𝕜 fun y => a y * b := fun x => (ha x).mul_const b
-
+@[to_univ fderiv_mul_const' (drop := hxs)]
 theorem fderivWithin_mul_const' (hxs : UniqueDiffWithinAt 𝕜 s x)
     (ha : DifferentiableWithinAt 𝕜 a s x) (b : 𝔸) :
     fderivWithin 𝕜 (fun y => a y * b) s x = fderivWithin 𝕜 a s x <• b :=
   (ha.hasFDerivWithinAt.mul_const' b).fderivWithin hxs
 
+@[to_univ fderiv_mul_const (drop := hxs)]
 theorem fderivWithin_mul_const (hxs : UniqueDiffWithinAt 𝕜 s x)
     (hc : DifferentiableWithinAt 𝕜 c s x) (d : 𝔸') :
     fderivWithin 𝕜 (fun y => c y * d) s x = d • fderivWithin 𝕜 c s x :=
   (hc.hasFDerivWithinAt.mul_const d).fderivWithin hxs
-
-theorem fderiv_mul_const' (ha : DifferentiableAt 𝕜 a x) (b : 𝔸) :
-    fderiv 𝕜 (fun y => a y * b) x = fderiv 𝕜 a x <• b :=
-  (ha.hasFDerivAt.mul_const' b).fderiv
-
-theorem fderiv_mul_const (hc : DifferentiableAt 𝕜 c x) (d : 𝔸') :
-    fderiv 𝕜 (fun y => c y * d) x = d • fderiv 𝕜 c x :=
-  (hc.hasFDerivAt.mul_const d).fderiv
 
 @[fun_prop]
 theorem HasStrictFDerivAt.const_mul (ha : HasStrictFDerivAt a a' x) (b : 𝔸) :
     HasStrictFDerivAt (fun y => b * a y) (b • a') x :=
   ((ContinuousLinearMap.mul 𝕜 𝔸) b).hasStrictFDerivAt.comp x ha
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem HasFDerivWithinAt.const_mul (ha : HasFDerivWithinAt a a' s x) (b : 𝔸) :
     HasFDerivWithinAt (fun y => b * a y) (b • a') s x :=
   ((ContinuousLinearMap.mul 𝕜 𝔸) b).hasFDerivAt.comp_hasFDerivWithinAt x ha
 
-@[fun_prop]
-theorem HasFDerivAt.const_mul (ha : HasFDerivAt a a' x) (b : 𝔸) :
-    HasFDerivAt (fun y => b * a y) (b • a') x :=
-  ((ContinuousLinearMap.mul 𝕜 𝔸) b).hasFDerivAt.comp x ha
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableWithinAt.const_mul (ha : DifferentiableWithinAt 𝕜 a s x) (b : 𝔸) :
     DifferentiableWithinAt 𝕜 (fun y => b * a y) s x :=
   (ha.hasFDerivWithinAt.const_mul b).differentiableWithinAt
 
-@[fun_prop]
-theorem DifferentiableAt.const_mul (ha : DifferentiableAt 𝕜 a x) (b : 𝔸) :
-    DifferentiableAt 𝕜 (fun y => b * a y) x :=
-  (ha.hasFDerivAt.const_mul b).differentiableAt
-
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableOn.const_mul (ha : DifferentiableOn 𝕜 a s) (b : 𝔸) :
     DifferentiableOn 𝕜 (fun y => b * a y) s := fun x hx => (ha x hx).const_mul b
 
-@[fun_prop]
-theorem Differentiable.const_mul (ha : Differentiable 𝕜 a) (b : 𝔸) :
-    Differentiable 𝕜 fun y => b * a y := fun x => (ha x).const_mul b
-
+@[to_univ fderiv_const_mul (drop := hxs)]
 theorem fderivWithin_const_mul (hxs : UniqueDiffWithinAt 𝕜 s x)
     (ha : DifferentiableWithinAt 𝕜 a s x) (b : 𝔸) :
     fderivWithin 𝕜 (fun y => b * a y) s x = b • fderivWithin 𝕜 a s x :=
   (ha.hasFDerivWithinAt.const_mul b).fderivWithin hxs
-
-theorem fderiv_const_mul (ha : DifferentiableAt 𝕜 a x) (b : 𝔸) :
-    fderiv 𝕜 (fun y => b * a y) x = b • fderiv 𝕜 a x :=
-  (ha.hasFDerivAt.const_mul b).fderiv
 
 end Mul
 
@@ -479,23 +380,10 @@ theorem HasStrictFDerivAt.list_prod' {l : List ι} {x : E}
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
     proj_apply, pi_apply]
 
+@[to_univ (attr := fun_prop)
 /--
 Unlike `HasFDerivAt.finsetProd`, supports non-commutative multiply and duplicate elements.
--/
-@[fun_prop]
-theorem HasFDerivAt.list_prod' {l : List ι} {x : E}
-    (h : ∀ i ∈ l, HasFDerivAt (f i ·) (f' i) x) :
-    HasFDerivAt (fun x ↦ (l.map (f · x)).prod)
-      (∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
-        f' l[i] <• ((l.drop (.succ i)).map (f · x)).prod) x := by
-  simp_rw [Fin.getElem_fin, ← l.get_eq_getElem, ← List.map_get_finRange l, List.map_map]
-  refine .congr_fderiv (hasFDerivAt_list_prod_finRange'.comp x
-    (hasFDerivAt_pi.mpr fun i ↦ h (l.get i) (l.get_mem i))) ?_
-  ext m
-  simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
-    proj_apply, pi_apply]
-
-@[fun_prop]
+-/]
 theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
     (h : ∀ i ∈ l, HasFDerivWithinAt (f i ·) (f' i) s x) :
     HasFDerivWithinAt (fun x ↦ (l.map (f · x)).prod)
@@ -508,13 +396,7 @@ theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
     proj_apply, pi_apply]
 
-theorem fderiv_list_prod' {l : List ι} {x : E}
-    (h : ∀ i ∈ l, DifferentiableAt 𝕜 (f i ·) x) :
-    fderiv 𝕜 (fun x ↦ (l.map (f · x)).prod) x =
-      ∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
-        (fderiv 𝕜 (fun x ↦ f l[i] x) x) <• ((l.drop (.succ i)).map (f · x)).prod :=
-  (HasFDerivAt.list_prod' fun i hi ↦ (h i hi).hasFDerivAt).fderiv
-
+@[to_univ fderiv_list_prod' (drop := hxs)]
 theorem fderivWithin_list_prod' {l : List ι} {x : E}
     (hxs : UniqueDiffWithinAt 𝕜 s x) (h : ∀ i ∈ l, DifferentiableWithinAt 𝕜 (f i ·) s x) :
     fderivWithin 𝕜 (fun x ↦ (l.map (f · x)).prod) s x =
@@ -533,20 +415,10 @@ theorem HasStrictFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
       hasStrictFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
+@[to_univ (attr := fun_prop)
 /--
 Unlike `HasFDerivAt.finsetProd`, supports duplicate elements.
--/
-@[fun_prop]
-theorem HasFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
-    (h : ∀ i ∈ u, HasFDerivAt (g i ·) (g' i) x) :
-    HasFDerivAt (fun x ↦ (u.map (g · x)).prod)
-      (u.map fun i ↦ ((u.erase i).map (g · x)).prod • g' i).sum x := by
-  simp only [← Multiset.attach_map_val u, Multiset.map_map]
-  exact .congr_fderiv
-    (hasFDerivAt_multiset_prod.comp x <| hasFDerivAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
-    (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
-
-@[fun_prop]
+-/]
 theorem HasFDerivWithinAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
     (h : ∀ i ∈ u, HasFDerivWithinAt (g i ·) (g' i) s x) :
     HasFDerivWithinAt (fun x ↦ (u.map (g · x)).prod)
@@ -557,12 +429,7 @@ theorem HasFDerivWithinAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
       hasFDerivWithinAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
-theorem fderiv_multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
-    (h : ∀ i ∈ u, DifferentiableAt 𝕜 (g i ·) x) :
-    fderiv 𝕜 (fun x ↦ (u.map (g · x)).prod) x =
-      (u.map fun i ↦ ((u.erase i).map (g · x)).prod • fderiv 𝕜 (g i) x).sum :=
-  (HasFDerivAt.multiset_prod fun i hi ↦ (h i hi).hasFDerivAt).fderiv
-
+@[to_univ fderiv_multiset_prod (drop := hxs)]
 theorem fderivWithin_multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
     (hxs : UniqueDiffWithinAt 𝕜 s x) (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (g i ·) s x) :
     fderivWithin 𝕜 (fun x ↦ (u.map (g · x)).prod) s x =
@@ -576,13 +443,7 @@ theorem HasStrictFDerivAt.finsetProd [DecidableEq ι] {x : E}
     (hasStrictFDerivAt_finsetProd.comp x <| hasStrictFDerivAt_pi.mpr fun i ↦ hg i i.prop)
     (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
 
-theorem HasFDerivAt.finsetProd [DecidableEq ι] {x : E}
-    (hg : ∀ i ∈ u, HasFDerivAt (g i) (g' i) x) :
-    HasFDerivAt (∏ i ∈ u, g i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • g' i) x := by
-  simpa [← Finset.prod_attach u] using .congr_fderiv
-    (hasFDerivAt_finsetProd.comp x <| hasFDerivAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop)
-    (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
-
+@[to_univ]
 theorem HasFDerivWithinAt.finsetProd [DecidableEq ι] {x : E}
     (hg : ∀ i ∈ u, HasFDerivWithinAt (g i) (g' i) s x) :
     HasFDerivWithinAt (∏ i ∈ u, g i ·) (∑ i ∈ u, (∏ j ∈ u.erase i, g j x) • g' i) s x := by
@@ -591,10 +452,7 @@ theorem HasFDerivWithinAt.finsetProd [DecidableEq ι] {x : E}
       hasFDerivWithinAt_pi.mpr fun i ↦ hg (Subtype.val i) i.prop)
     (by ext; simp [Finset.prod_erase_attach (g · x), ← u.sum_attach])
 
-theorem fderiv_finsetProd [DecidableEq ι] {x : E} (hg : ∀ i ∈ u, DifferentiableAt 𝕜 (g i) x) :
-    fderiv 𝕜 (∏ i ∈ u, g i ·) x = ∑ i ∈ u, (∏ j ∈ u.erase i, (g j x)) • fderiv 𝕜 (g i) x :=
-  (HasFDerivAt.finsetProd fun i hi ↦ (hg i hi).hasFDerivAt).fderiv
-
+@[to_univ fderiv_finsetProd (drop := hxs)]
 theorem fderivWithin_finsetProd [DecidableEq ι] {x : E} (hxs : UniqueDiffWithinAt 𝕜 s x)
     (hg : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (g i) s x) :
     fderivWithin 𝕜 (∏ i ∈ u, g i ·) s x =
@@ -625,15 +483,10 @@ theorem hasFDerivAt_ringInverse (x : Rˣ) :
     (inverse_add_norm_diff_second_order x).trans_isLittleO (isLittleO_norm_pow_id one_lt_two)
   simpa [hasFDerivAt_iff_isLittleO_nhds_zero] using! this
 
-@[fun_prop]
-theorem differentiableAt_inverse {x : R} (hx : IsUnit x) :
-    DifferentiableAt 𝕜 (@Ring.inverse R _) x :=
-  let ⟨u, hu⟩ := hx; hu ▸ (hasFDerivAt_ringInverse u).differentiableAt
-
-@[fun_prop]
+@[to_univ differentiableAt_inverse (attr := fun_prop)]
 theorem differentiableWithinAt_inverse {x : R} (hx : IsUnit x) (s : Set R) :
     DifferentiableWithinAt 𝕜 (@Ring.inverse R _) s x :=
-  (differentiableAt_inverse hx).differentiableWithinAt
+  let ⟨u, hu⟩ := hx; hu ▸ (hasFDerivAt_ringInverse u).hasFDerivWithinAt.differentiableWithinAt
 
 @[fun_prop]
 theorem differentiableOn_inverse : DifferentiableOn 𝕜 (@Ring.inverse R _) {x | IsUnit x} :=
@@ -649,23 +502,18 @@ theorem hasStrictFDerivAt_ringInverse (x : Rˣ) :
 
 variable {h : E → R} {z : E} {S : Set E}
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableWithinAt.inverse (hf : DifferentiableWithinAt 𝕜 h S z) (hz : IsUnit (h z)) :
     DifferentiableWithinAt 𝕜 (fun x => (h x)⁻¹ʳ) S z :=
   (differentiableAt_inverse hz).comp_differentiableWithinAt z hf
 
-@[simp, fun_prop]
-theorem DifferentiableAt.inverse (hf : DifferentiableAt 𝕜 h z) (hz : IsUnit (h z)) :
-    DifferentiableAt 𝕜 (fun x => (h x)⁻¹ʳ) z :=
-  (differentiableAt_inverse hz).comp z hf
+attribute [simp] DifferentiableAt.inverse
 
-@[fun_prop]
+@[to_univ (attr := fun_prop)]
 theorem DifferentiableOn.inverse (hf : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S, IsUnit (h x)) :
     DifferentiableOn 𝕜 (fun x => (h x)⁻¹ʳ) S := fun x h => (hf x h).inverse (hz x h)
 
-@[simp, fun_prop]
-theorem Differentiable.inverse (hf : Differentiable 𝕜 h) (hz : ∀ x, IsUnit (h x)) :
-    Differentiable 𝕜 fun x => (h x)⁻¹ʳ := fun x => (hf x).inverse (hz x)
+attribute [simp] Differentiable.inverse
 
 end AlgebraInverse
 
@@ -722,23 +570,18 @@ theorem fderivWithin_inv' {s : Set R} {x : R} (hx : x ≠ 0) (hxs : UniqueDiffWi
 
 variable {h : E → R} {z : E} {S : Set E}
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableWithinAt.inv (hf : DifferentiableWithinAt 𝕜 h S z) (hz : h z ≠ 0) :
     DifferentiableWithinAt 𝕜 (h⁻¹) S z :=
   (differentiableAt_inv hz).comp_differentiableWithinAt z hf
 
-@[to_fun (attr := simp, fun_prop)]
-theorem DifferentiableAt.inv (hf : DifferentiableAt 𝕜 h z) (hz : h z ≠ 0) :
-    DifferentiableAt 𝕜 (h⁻¹) z :=
-  (differentiableAt_inv hz).comp z hf
+attribute [simp] DifferentiableAt.inv DifferentiableAt.fun_inv
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := to_univ (attr := fun_prop))]
 theorem DifferentiableOn.inv (hf : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S, h x ≠ 0) :
     DifferentiableOn 𝕜 (h⁻¹) S := fun x h => (hf x h).inv (hz x h)
 
-@[to_fun (attr := simp, fun_prop)]
-theorem Differentiable.inv (hf : Differentiable 𝕜 h) (hz : ∀ x, h x ≠ 0) :
-    Differentiable 𝕜 (h⁻¹) := fun x => (hf x).inv (hz x)
+attribute [simp] Differentiable.inv Differentiable.fun_inv
 
 end DivisionRingInverse
 

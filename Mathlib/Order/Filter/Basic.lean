@@ -388,7 +388,7 @@ theorem principal_injective : Injective (𝓟 : Set α → Filter α) :=
 
 @[simp] theorem join_principal_eq_sSup {s : Set (Filter α)} : join (𝓟 s) = sSup s := rfl
 
-@[simp] theorem principal_univ : 𝓟 (univ : Set α) = ⊤ :=
+@[simp, univ_simps] theorem principal_univ : 𝓟 (univ : Set α) = ⊤ :=
   top_unique <| by simp only [le_principal_iff, mem_top]
 
 @[simp]
@@ -662,7 +662,7 @@ protected theorem Eventually.and {p q : α → Prop} {f : Filter α} :
     f.Eventually p → f.Eventually q → ∀ᶠ x in f, p x ∧ q x :=
   inter_mem
 
-@[simp] theorem eventually_true (f : Filter α) : ∀ᶠ _ in f, True := univ_mem
+@[simp, univ_simps] theorem eventually_true (f : Filter α) : ∀ᶠ _ in f, True := univ_mem
 
 theorem Eventually.of_forall {p : α → Prop} {f : Filter α} (hp : ∀ x, p x) : ∀ᶠ x in f, p x :=
   univ_mem' hp
