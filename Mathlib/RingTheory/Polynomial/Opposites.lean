@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Polynomial.Degree.Support
 
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Interactions between `R[X]` and `Rᵐᵒᵖ[X]`
 
 This file contains the basic API for "pushing through" the isomorphism

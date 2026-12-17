@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.GradedFunLike
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homomorphisms of graded (semi)rings
 
@@ -56,13 +59,15 @@ namespace GradedRingHom
 section ofClass
 variable {F : Type*} [FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]
 
-/-- Turn an element of a type `F` satisfying
+/--
+Turn an element of a type `F` satisfying
 `[FunLike F A B] [GradedFunLike F 𝒜 ℬ] [RingHomClass F A B]` into an actual `GradedRingHom`.
 
 This should not be used directly. In the future, Mathlib will prefer structural projections over
-these general constructions from hom classes. -/
+these general constructions from hom classes.
+-/
 @[coe]
-def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
+protected def ofClass (f : F) : 𝒜 →+*ᵍ ℬ where
   __ := (f : A →+* B)
   map_mem := map_mem f
 

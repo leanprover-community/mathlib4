@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `fast_instance%` and `inferInstanceAs%` term elaborators
 -/
@@ -37,6 +40,7 @@ def error {α : Type _} (trace : Array Name) (m : MessageData) : MetaM α :=
 
 /--
 Core algorithm for normalizing instances.
+
 * Ideally, the term is replaced with a synthesized instance.
 * If not, it is reduced to a constructor
   and each instance implicit field is given the same treatment.
@@ -124,7 +128,7 @@ constructor applications that leverage existing instances. It uses the expected 
 the constructor applications and lambda binders of data fields.
 
 For instance, when used as
-```lean
+```code lean
 instance instSemiring : Semiring X := sorry
 instance instRing : Ring X := fast_instance% Function.Injective.ring ..
 ```

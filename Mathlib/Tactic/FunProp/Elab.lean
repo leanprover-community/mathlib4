@@ -11,6 +11,9 @@ public import Mathlib.Tactic.FunProp.Core
 meta import Lean.Elab.InfoTree.Main
 import Mathlib.Tactic.InferParam
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `funProp` tactic syntax
 -/
@@ -45,11 +48,11 @@ documentation for `Mathlib/Tactic/FunProp.lean` for a detailed explanation.
 
 Examples:
 
-```lean
+```code lean
 example : Continuous (fun x : ℝ ↦ x * sin x) := by fun_prop
 ```
 
-```lean
+```code lean
 -- Solving `ContinuousAt`/`Within`/`On` goals might require using dischargers:
 example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x : ℝ ↦ 1/x) y := by
   fun_prop
@@ -145,6 +148,7 @@ Differentiable
 ```
 
 You can also see only theorems about a concrete function property
+
 ```
 #print_fun_prop_theorems HAdd.hAdd Continuous
 ```

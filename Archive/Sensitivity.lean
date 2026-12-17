@@ -46,9 +46,10 @@ local notation "√" => Real.sqrt
 open Bool Finset Fintype Function LinearMap Module Module.DualBases
 
 /-!
-### The hypercube
+## The hypercube
 
 Notations:
+
 - `ℕ` denotes natural numbers (including zero).
 - `Fin n` = {0, ⋯ , n - 1}.
 - `Bool` = {`true`, `false`}.
@@ -145,7 +146,7 @@ theorem adjacent.symm {p q : Q n} : q ∈ p.adjacent ↔ p ∈ q.adjacent := by
 
 end Q
 
-/-! ### The vector space -/
+/-! ## The vector space -/
 
 /-- The free vector space on vertices of a hypercube, defined inductively. -/
 def V : ℕ → Type
@@ -252,7 +253,7 @@ theorem finrank_V : finrank ℝ (V n) = 2 ^ n := by
   have := @dim_V n
   rw [← finrank_eq_rank] at this; assumption_mod_cast
 
-/-! ### The linear map -/
+/-! ## The linear map -/
 
 /-- The linear operator $f_n$ corresponding to Huang's matrix $A_n$,
 defined inductively as a ℝ-linear map from `V n` to `V n`. -/
@@ -336,7 +337,7 @@ theorem f_image_g (w : V m.succ) (hv : ∃ v, g m v = w) : f m.succ w = √(m + 
   abel
 
 /-!
-### The main proof
+## The main proof
 
 In this section, in order to enforce that `n` is positive, we write it as
 `m + 1` for some natural number `m`. -/

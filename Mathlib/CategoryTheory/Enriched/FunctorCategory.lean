@@ -243,7 +243,7 @@ noncomputable def enrichedOrdinaryCategory [∀ (F₁ F₂ : J ⥤ C), HasEnrich
   Hom F₁ F₂ := enrichedHom V F₁ F₂
   id F := enrichedId V F
   comp F₁ F₂ F₃ := enrichedComp V F₁ F₂ F₃
-  assoc _ _ _ _ := enriched_assoc _ _ _ _ _
+  assoc _ _ _ _ := enriched_assoc ..
   homEquiv := homEquiv V
   homEquiv_id _ := homEquiv_id V _
   homEquiv_comp f g := homEquiv_comp V f g

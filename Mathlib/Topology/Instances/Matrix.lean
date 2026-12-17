@@ -14,6 +14,9 @@ public import Mathlib.Topology.Algebra.Star
 import Mathlib.LinearAlgebra.Matrix.Hermitian
 import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological properties of matrices
 
@@ -51,6 +54,9 @@ instance [TopologicalSpace R] : TopologicalSpace (Matrix m n R) :=
 
 instance [TopologicalSpace R] [T2Space R] : T2Space (Matrix m n R) :=
   inferInstanceAs <| T2Space (m → n → R)
+
+instance [TopologicalSpace R] [CompactSpace R] : CompactSpace (Matrix m n R) :=
+  inferInstanceAs <| CompactSpace (m → n → R)
 
 /-- The topology on finite matrices over a discrete space is discrete. -/
 instance [TopologicalSpace R] [Finite m] [Finite n] [DiscreteTopology R] :
@@ -111,6 +117,41 @@ lemma continuous_matrixOf [TopologicalSpace α] {f : α → m → n → R} :
 @[fun_prop]
 alias ⟨_, Continuous.matrixOf⟩ := continuous_matrixOf
 
+lemma continuous_matrixRow [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).row) ↔ Continuous f := by
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixRow⟩ := continuous_matrixRow
+
+lemma continuous_matrixCol [TopologicalSpace α] {f : α → Matrix m n R} :
+    Continuous (fun x ↦ (f x).col) ↔ Continuous f := by
+  simp_rw [← continuous_matrixRow, continuous_pi_iff]
+  rw [forall_comm]
+  rfl
+
+@[fun_prop]
+alias ⟨_, Continuous.matrixCol⟩ := continuous_matrixCol
+
+/-- `Matrix.of` bundled as a homeomorphism. -/
+@[expose] def Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R where
+  toEquiv := Matrix.of
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R) = Matrix.of :=
+  rfl
+
+@[simp]
+lemma Matrix.coe_ofHomeomorph_symm :
+    ⇑(Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).symm = Matrix.of.symm :=
+  rfl
+
+@[simp]
+lemma Matrix.toEquiv_ofHomeomorph :
+    (Matrix.ofHomeomorph : (m → n → R) ≃ₜ Matrix m n R).toEquiv = Matrix.of :=
+  rfl
+
 @[continuity, fun_prop]
 theorem Continuous.matrix_map [TopologicalSpace S] {A : X → Matrix m n S} {f : S → R}
     (hA : Continuous A) (hf : Continuous f) : Continuous fun x => (A x).map f :=
@@ -143,6 +184,15 @@ theorem Continuous.matrix_replicateRow {ι : Type*} {A : X → n → R} (hA : Co
 theorem Continuous.matrix_diagonal [Zero R] [DecidableEq n] {A : X → n → R} (hA : Continuous A) :
     Continuous fun x => diagonal (A x) :=
   continuous_matrix fun i _ => ((continuous_apply i).comp hA).if_const _ continuous_zero
+
+@[fun_prop]
+theorem Continuous.matrix_single [DecidableEq m] [DecidableEq n] [Zero R] {A : X → R}
+    (hA : Continuous A) (i : m) (j : n) :
+    Continuous (fun x ↦ Matrix.single i j (A x)) := by
+  refine continuous_matrix (fun i' j' ↦ ?_)
+  by_cases h : i = i' ∧ j = j'
+  · simpa [h] using hA
+  · simpa [h] using continuous_const
 
 @[continuity, fun_prop]
 protected theorem Continuous.dotProduct [Fintype n] [Mul R] [AddCommMonoid R] [ContinuousAdd R]
@@ -201,9 +251,7 @@ theorem Continuous.matrix_diag {A : X → Matrix n n R} (hA : Continuous A) :
     Continuous fun x => Matrix.diag (A x) :=
   continuous_pi fun _ => hA.matrix_elem _ _
 
--- note this doesn't elaborate well from the above
-theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) :=
-  show Continuous fun x : Matrix n n R => Matrix.diag x from continuous_id.matrix_diag
+theorem continuous_matrix_diag : Continuous (Matrix.diag : Matrix n n R → n → R) := by fun_prop
 
 @[continuity, fun_prop]
 theorem Continuous.matrix_trace [Fintype n] [AddCommMonoid R] [ContinuousAdd R]
