@@ -38,7 +38,7 @@ instance : IsIntegerRing ℤ_[p] :=
   .of_forall_smul_one_vle_one fun x ↦ by
     rw [smul_eq_mul, mul_one,
       Valuation.vle_one_iff (Padic.mulValuation.comap (algebraMap ℤ_[p] ℚ_[p]))]
-    exact Padic.mulValuation_le_one_iff_norm_le_one.mpr x.2
+    exact Padic.mulValuation_le_one_iff_norm_le_one.mpr x.property
 
 instance : IsLinearTopology ℤ_[p] ℤ_[p] := inferInstance
 
