@@ -384,7 +384,7 @@ theorem formPerm_pow_length_eq_one_of_nodup (hl : Nodup l) : formPerm l ^ length
   · have : x ∉ { x | (l.formPerm ^ l.length) x ≠ x } := by
       intro H
       refine hx ?_
-      replace H := support_pow_subset (f := l.formPerm) l.length (mem_support_of_apply_ne H)
+      replace H := support_pow_subset l.length (mem_support_of_apply_ne H)
       simpa using support_formPerm_subset _ H
     simpa using this
 

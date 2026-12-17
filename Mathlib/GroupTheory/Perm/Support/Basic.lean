@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Data.Set.Subsingleton
 
+import Mathlib.Data.Set.Function
+
 set_option doc.verso true
 
 /-!
@@ -44,158 +46,253 @@ section Support
 
 variable {f g : Perm α} {s : Set α}
 
-@[grind =, simp] theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Set.mem_ofPred
+@[simp] theorem mem_support_iff {x : α} : x ∈ f.support ↔ f x ≠ x := Iff.rfl
 
-protected theorem support_def : f.support = {x | f x ≠ x} := by grind
+attribute [irreducible] support
 
-theorem compl_support_def : f.supportᶜ = {x | f x = x} := by grind
+protected theorem support_def : f.support = {x | f x ≠ x} := Set.ext @f.mem_support_iff
 
-theorem apply_ne_of_mem_support {x} (h : x ∈ f.support) : f x ≠ x := by grind
-theorem mem_support_of_apply_ne {x} (h : f x ≠ x) : x ∈ f.support := by grind
+alias ⟨apply_ne_of_mem_support, mem_support_of_apply_ne⟩ := mem_support_iff
+
+attribute [grind =>] apply_ne_of_mem_support mem_support_of_apply_ne
+
+theorem compl_support_def : f.supportᶜ = {x | f x = x} := by simp [Set.ext_iff]
+
+theorem mem_compl_support {x} : x ∈ f.supportᶜ ↔ f x = x := by grind
 
 theorem mem_support_iff_not_isFixedPt {x : α} : x ∈ f.support ↔ ¬ (⇑f).IsFixedPt x :=
-  mem_support_iff.trans Iff.rfl
+  mem_support_iff
 
 theorem support_subset_iff : f.support ⊆ s ↔ ∀ x, f x ≠ x → x ∈ s := by grind
-theorem support_subset_of_forall_apply_ne_mem (h : ∀ x, f x ≠ x → x ∈ s) : f.support ⊆ s :=
-  support_subset_iff.mpr h
+
+alias ⟨_, support_subset_of_forall_apply_ne_mem⟩ := support_subset_iff
+
+theorem compl_support_subset_iff : f.supportᶜ ⊆ s ↔ ∀ x, f x = x → x ∈ s := by grind
+
+alias ⟨_, compl_support_subset_of_forall_apply_eq_mem⟩ := compl_support_subset_iff
 
 theorem subset_support_iff : s ⊆ f.support ↔ ∀ x ∈ s, f x ≠ x := by grind
-theorem subset_support_of_forall_mem_apply_ne (h : ∀ x ∈ s, f x ≠ x) : s ⊆ f.support :=
-  subset_support_iff.mpr h
 
-instance [DecidableEq α] : DecidablePred (· ∈ f.support) := fun _ =>
-  decidable_of_decidable_of_iff mem_support_iff.symm
+alias ⟨_, subset_support_of_forall_mem_apply_ne⟩ := subset_support_iff
+
+theorem subset_compl_support_iff : s ⊆ f.supportᶜ ↔ ∀ x ∈ s, f x = x := by grind
+
+alias ⟨_, subset_compl_support_of_forall_mem_apply_eq⟩ := subset_compl_support_iff
+
+instance {s : Set α} [DecidablePred (· ∈ s)] : DecidablePred (· ∈ sᶜ) := inferInstance
+
+instance [DecidableEq α] : DecidablePred (· ∈ f.support) :=
+  fun _ => decidable_of_decidable_of_iff mem_support_iff.symm
 
 theorem notMem_support_iff {x : α} : x ∉ f.support ↔ f x = x := mem_support_iff.not_left
 
-theorem apply_eq_of_notMem_support {x} (h : x ∉ f.support) : f x = x := by grind
-theorem notMem_support_of_apply_eq {x} (h : f x = x) : x ∉ f.support := by grind
+alias ⟨apply_eq_of_notMem_support, notMem_support_of_apply_eq⟩ := notMem_support_iff
 
-@[simp] theorem support_one : (1 : Perm α).support = ∅ := by ext; simp
+@[simp, grind =] theorem support_refl : support (Equiv.refl α) = ∅ := by grind
 
-@[simp] theorem support_refl : support (Equiv.refl α) = ∅ := by simp [push_end]
-
-@[simp] theorem support_inv (f : Perm α) : f⁻¹.support = f.support := by grind [f.inv_eq_iff_eq]
+@[simp, grind =] theorem support_one : (1 : Perm α).support = ∅ := support_refl
 
 @[simp] theorem support_symm : support f.symm = f.support := by grind
 
+@[simp] theorem support_inv (f : Perm α) : f⁻¹.support = f.support := support_symm
+
 @[deprecated (since := "2026-11-17")] alias set_support_symm_eq := support_symm
 
-theorem apply_mem_support_iff {x : α} : f x ∈ f.support ↔ x ∈ f.support := by simp
+/-- An element is in the support of the conjugate of {lean}`f` by {lean}`g` exactly when
+  the element permuted by {lean}`g⁻¹` is in the support of {lean}`f`. -/
+theorem mem_conj_support_iff {x} : x ∈ (g * f * g⁻¹).support ↔ g⁻¹ x ∈ f.support := by
+  simp [g.eq_symm_apply]
+
+alias ⟨apply_mem_support_of_mem_conj, mem_conj_support_of_apply_mem⟩ := mem_conj_support_iff
+
+/-- An element is in the support of the conjugate of {lean}`f` by {lean}`g⁻¹` exactly when
+  the element permuted by {lean}`g` is in the support of {lean}`f`. -/
+theorem mem_conj_inv_support_iff {x} : x ∈ (g⁻¹ * f * g).support ↔ g x ∈ f.support := by
+  simp [g.symm_apply_eq]
+
+alias ⟨apply_mem_support_of_mem_conj_inv, mem_conj_inv_support_of_apply_mem⟩ :=
+  mem_conj_inv_support_iff
+
+/-- If {lean}`g` and {lean}`f` commute, then {lean}`g` stabilizes the support of {lean}`f`. -/
+theorem apply_mem_support_iff_of_commute (h : Commute g f) {x} :
+    g x ∈ f.support ↔ x ∈ f.support :=
+  mem_conj_inv_support_iff.symm.trans <| by simp [h.inv_mul_cancel]
+
+alias _root_.Commute.apply_mem_support_iff := apply_mem_support_iff_of_commute
+
+theorem apply_mem_support_iff {x : α} : f x ∈ f.support ↔ x ∈ f.support :=
+  (Commute.refl f).apply_mem_support_iff
+
+alias ⟨_, apply_mem_support⟩ := apply_mem_support_iff
 
 @[deprecated (since := "2026-11-17")] alias set_support_apply_mem := apply_mem_support_iff
 
-theorem exists_mem_support_apply_eq_iff {y} : (∃ x ∈ f.support, f x = y) ↔ y ∈ f.support := by
-  simp [← f.eq_inv_iff_eq]
+theorem inv_apply_mem_support_iff {x : α} : f⁻¹ x ∈ f.support ↔ x ∈ f.support :=
+  (Commute.inv_left_self f).apply_mem_support_iff
 
-@[simp] theorem image_support : f '' f.support = f.support :=
-  Set.ext <| fun _ => exists_mem_support_apply_eq_iff
+alias ⟨_, inv_apply_mem_support⟩ := inv_apply_mem_support_iff
 
-@[simp] theorem preimage_support : f ⁻¹' f.support = f.support :=
-  Set.ext fun _ => apply_mem_support_iff
+theorem pow_apply_mem_support_iff {n : ℕ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support :=
+  (Commute.pow_self f n).apply_mem_support_iff
 
-theorem mapsTo_support : MapsTo f f.support f.support :=
-  fun _ => apply_mem_support_iff.mpr
+alias ⟨_, pow_apply_mem_support⟩ := pow_apply_mem_support_iff
 
-theorem surjOn_support : SurjOn f f.support f.support :=
-  fun _ => exists_mem_support_apply_eq_iff.mpr
+theorem zpow_apply_mem_support_iff {n : ℤ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support :=
+  (Commute.zpow_self f n).apply_mem_support_iff
 
-theorem bijOn_support : BijOn f f.support f.support :=
-  ⟨mapsTo_support, fun _ _ _ _ h => f.injective h, surjOn_support⟩
-
-theorem eqOn_support_compl : EqOn f id f.supportᶜ := fun _ => apply_eq_of_notMem_support
-
-theorem bijOn_support_compl : BijOn f f.supportᶜ f.supportᶜ :=
-  ⟨fun _ hx => by rwa [eqOn_support_compl hx], fun _ _ _ _ h => f.injective h,
-    fun y hy => ⟨y, hy, eqOn_support_compl hy⟩⟩
-
-theorem eqOn_id_iff_subset_support_compl {s : Set α} : EqOn f id s ↔ s ⊆ f.supportᶜ :=
-  ⟨fun h _ hx => notMem_support_of_apply_eq (h hx), fun h _ hx => eqOn_support_compl (h hx)⟩
-
-theorem eqOn_id_iff_disjoint_support {s : Set α} : EqOn f id s ↔ Disjoint s f.support :=
-  eqOn_id_iff_subset_support_compl.trans Set.disjoint_left.symm
-
-theorem apply_inv_mem_support_iff {x : α} : f⁻¹ x ∈ f.support ↔ x ∈ f.support :=
-  f.support_inv ▸ apply_mem_support_iff
-
-theorem pow_apply_mem_support_iff {n : ℕ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support := by
-  simp
-
-theorem zpow_apply_mem_support_iff {n : ℤ} {x : α} : (f ^ n) x ∈ f.support ↔ x ∈ f.support := by
-  simp
+alias ⟨_, zpow_apply_mem_support⟩ := zpow_apply_mem_support_iff
 
 @[simp] theorem support_eq_empty_iff : f.support = ∅ ↔ f = 1 := by
   simp [Set.ext_iff, Equiv.ext_iff]
 
-@[simp] theorem support_nonempty_iff : f.support.Nonempty ↔ f ≠ 1 := by
+theorem support_nonempty_iff : f.support.Nonempty ↔ f ≠ 1 := by
   rw [iff_not_comm, not_nonempty_iff_eq_empty, support_eq_empty_iff]
 
-theorem support_nonempty (hf : f ≠ 1) : f.support.Nonempty := support_nonempty_iff.mpr hf
+alias ⟨_, support_nonempty⟩ := support_nonempty_iff
 
-theorem support_nontrivial_iff_support_nonempty : f.support.Nontrivial ↔ f.support.Nonempty :=
-  ⟨Nontrivial.nonempty, fun ⟨x, hx⟩ =>
-    ⟨f x, mapsTo_support hx, x, hx, apply_ne_of_mem_support hx⟩⟩
+theorem nontrivial_of_nonempty_support : f.support.Nonempty → f.support.Nontrivial :=
+  fun ⟨x, hx⟩ => ⟨f x, apply_mem_support hx, x, hx, apply_ne_of_mem_support hx⟩
 
-@[simp] theorem support_nontrivial_iff : f.support.Nontrivial ↔ f ≠ 1 := by
-  rw [support_nontrivial_iff_support_nonempty, support_nonempty_iff]
+alias _root_.Nonempty.nonempty_support := nontrivial_of_nonempty_support
 
-theorem support_nontrivial (hf : f ≠ 1) : f.support.Nontrivial := support_nontrivial_iff.mpr hf
+@[simp]
+theorem support_nonempty_iff_support_nontrivial : f.support.Nonempty ↔ f.support.Nontrivial :=
+  ⟨Nonempty.nonempty_support, Nontrivial.nonempty⟩
+
+theorem support_nontrivial_iff : f.support.Nontrivial ↔ f ≠ 1 :=
+  support_nonempty_iff_support_nontrivial.symm.trans support_nonempty_iff
+
+alias ⟨_, support_nontrivial⟩ := support_nontrivial_iff
 
 @[simp] theorem support_subsingleton_iff : f.support.Subsingleton ↔ f = 1 :=
-  not_nontrivial_iff.symm.trans <| by simp
+  not_nontrivial_iff.symm.trans support_nontrivial_iff.not_left
 
-@[simp] theorem support_ne_singleton (x : α) : f.support ≠ {x} := fun h => by
-  have := h ▸ support_nonempty_iff
-  have := h ▸ support_nontrivial_iff
-  simp_all
+theorem eq_one_or_support_nontrivial : f = 1 ∨ f.support.Nontrivial :=
+  or_iff_not_imp_left.mpr support_nontrivial
 
-theorem support_subset_singleton_iff {x} : f.support ⊆ {x} ↔ f = 1 :=
-  ⟨support_subsingleton_iff.mp ∘ subsingleton_of_subset_singleton,
-    (· ▸ support_one ▸ Set.empty_subset _)⟩
+@[simp] theorem support_ne_singleton (x : α) : f.support ≠ {x} :=
+  (f.eq_one_or_support_nontrivial).elim (fun h => by simp [h]) Nontrivial.ne_singleton
+
+theorem support_subset_singleton_iff {x} : f.support ⊆ {x} ↔ f = 1 := by
+  simp only [subset_singleton_iff_eq, support_eq_empty_iff, support_ne_singleton, or_false]
 
 theorem support_singleton_subset_iff {x : α} : {x} ⊆ f.support ↔ f x ≠ x := by simp
 
 theorem exists_mem_support_ne (hf : f ≠ 1) (x : α) : ∃ y ∈ f.support, y ≠ x :=
   (support_nontrivial hf).exists_ne x
 
-theorem support_subset_pair_iff {x y} : f.support ⊆ {x, y} ↔ ∀ {z}, z ≠ x → z ≠ y → f z = z := by
-  simp [subset_pair_iff, not_imp_comm]
-
 theorem support_pair_subset_iff {x y} : {x, y} ⊆ f.support ↔ f x ≠ x ∧ f y ≠ y := by
   simp [pair_subset_iff]
 
 theorem support_eq_pair_iff {x y} : f.support = {x, y} ↔ x ≠ y ∧ f x = y ∧ f y = x ∧
-    (∀ {z}, z ≠ x → z ≠ y → f z = z) := by
-  cases (eq_or_ne x y) with | inl h => simp [h] | inr h =>
-  simp only [Subset.antisymm_iff, and_iff_right h, support_subset_pair_iff,
-    support_pair_subset_iff]
-  exact ⟨fun ⟨hz, hx, hy⟩ => have := f.injective.ne hx
-    have := f.injective.ne hy; by grind, by grind⟩
-
-theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} ↔
-    x ≠ y ∧ f = swap x y := support_eq_pair_iff.trans (and_congr_right (fun _ => eq_swap_iff.symm))
-
-/-- If {lean}`g` and {lean}`c` commute, then {lean}`g` stabilizes the support of {lean}`c`. -/
-theorem mem_support_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x : α) :
-    g x ∈ c.support ↔ x ∈ c.support := by
-  rw [mem_support_iff, mem_support_iff, ← mul_apply, hgc.symm.eq, mul_apply, g.injective.ne_iff]
-
-theorem support_congr (h : f.support ⊆ g.support) (h' : ∀ x ∈ g.support, f x = g x) : f = g := by
+    ∀ {z}, z ≠ x → z ≠ y → f z = z := by
+  cases (eq_or_ne x y) with | inl => simp_all | inr =>
+  have : ∀ {x}, f x ≠ x → f (f x) ≠ f x := f.injective.ne
   grind
 
-theorem support_swap_iff [DecidableEq α] {x y : α} :
+theorem support_subset_pair_iff {x y} : f.support ⊆ {x, y} ↔ f = 1 ∨ x ≠ y ∧ f x = y ∧ f y = x ∧
+    (∀ {z}, z ≠ x → z ≠ y → f z = z) := by simp [subset_pair_iff_eq, support_eq_pair_iff]
+
+theorem support_eq_pair_iff_eq_swap {x y} [DecidableEq α] : f.support = {x, y} ↔
+   x ≠ y ∧ f = swap x y := support_eq_pair_iff.trans (and_congr_right (fun _ => eq_swap_iff.symm))
+
+theorem support_swap_eq_pair_iff [DecidableEq α] {x y : α} :
     (swap x y).support = {x, y} ↔ x ≠ y :=
   support_eq_pair_iff_eq_swap.trans <| and_iff_left_of_imp (congrFun rfl)
 
 @[simp]
 theorem support_swap_of_ne [DecidableEq α] {x y : α} (h : x ≠ y) : (swap x y).support = {x, y} :=
-  support_swap_iff.mpr h
+  support_swap_eq_pair_iff.mpr h
 
 theorem support_swap [DecidableEq α] {x y : α} : (swap x y).support =
-    if x = y then ∅ else {x, y} := if h : x = y then
-    Eq.trans (h ▸ swap_self x ▸ support_refl) ((ite_eq_left h).symm) else
-    Eq.trans (support_swap_of_ne h) (ite_eq_right h).symm
+    if x = y then ∅ else {x, y} := by if h : x = y then simp [h] else simp [support_swap_of_ne, h]
+
+@[simp]
+theorem support_conj_inv : (g⁻¹ * f * g).support = g ⁻¹' f.support :=
+  Set.ext (fun _ => mem_conj_inv_support_iff)
+
+@[simp]
+theorem support_conj : (g * f * g⁻¹).support = g '' f.support :=
+  (Set.preimage_eq_iff_eq_image g.bijective).symm.mpr <|
+  support_conj_inv.symm.trans <| by simp [mul_assoc]
+
+theorem support_permCongr : (g.permCongr f).support = g '' f.support := by simp
+
+theorem _root_.MulAut.support_conj_apply : (MulAut.conj g f).support = g '' f.support := by simp
+
+theorem preimage_support_of_commute (h : Commute g f) : g ⁻¹' f.support = f.support :=
+  support_conj_inv.symm.trans <| by simp [h.inv_mul_cancel]
+
+alias _root_.Commute.preimage_support := preimage_support_of_commute
+
+theorem bijOn_support_of_commute (h : Commute g f) : BijOn g f.support f.support := by
+  simpa [h.preimage_support] using g.bijective.bijOn_preimage (t := f.support)
+
+alias _root_.Commute.bijOn_support := bijOn_support_of_commute
+
+theorem image_support_of_commute (h : Commute g f) : g '' f.support = f.support :=
+  h.bijOn_support.image_eq
+
+alias _root_.Commute.image_support := image_support_of_commute
+
+theorem mapsTo_support_of_commute (h : Commute g f) : MapsTo g f.support f.support :=
+  h.bijOn_support.mapsTo
+
+alias _root_.Commute.mapsTo_support := mapsTo_support_of_commute
+
+theorem surjOn_support_of_commute (h : Commute g f) : SurjOn g f.support f.support :=
+  h.bijOn_support.surjOn
+
+alias _root_.Commute.surjOn_support := surjOn_support_of_commute
+
+theorem bijOn_compl_support_of_commute (h : Commute g f) : BijOn g f.supportᶜ f.supportᶜ :=
+  h.bijOn_support.compl g.bijective
+
+alias _root_.Commute.bijOn_compl_support := bijOn_compl_support_of_commute
+
+@[simp] theorem preimage_support : f ⁻¹' f.support = f.support :=
+  (Commute.refl f).preimage_support
+
+theorem bijOn_support : BijOn f f.support f.support := (Commute.refl f).bijOn_support
+
+@[simp] theorem image_support : f '' f.support = f.support := (Commute.refl f).image_support
+
+theorem mapsTo_support : MapsTo f f.support f.support := (Commute.refl f).mapsTo_support
+theorem surjOn_support : SurjOn f f.support f.support := (Commute.refl f).surjOn_support
+
+theorem bijOn_compl_support : BijOn f f.supportᶜ f.supportᶜ :=
+  (Commute.refl f).bijOn_compl_support
+
+theorem eqOn_id_iff_subset_compl_support {s : Set α} : EqOn f id s ↔ s ⊆ f.supportᶜ :=
+  subset_compl_support_iff.symm
+
+alias ⟨_, eqOn_id_of_subset_compl_support⟩ := eqOn_id_iff_subset_compl_support
+
+theorem eqOn_id_iff_support_subset_compl {s : Set α} : EqOn f id s ↔ f.support ⊆ sᶜ :=
+  eqOn_id_iff_subset_compl_support.trans subset_compl_comm
+
+alias ⟨_, eqOn_id_of_support_subset_compl⟩ := eqOn_id_iff_support_subset_compl
+
+theorem eqOn_id_iff_disjoint_support_right {s : Set α} : EqOn f id s ↔ Disjoint s f.support :=
+  eqOn_id_iff_subset_compl_support.trans subset_compl_iff_disjoint_right
+
+alias ⟨_, eqOn_id_of_disjoint_support_right⟩ := eqOn_id_iff_disjoint_support_right
+
+theorem eqOn_id_iff_disjoint_support_left {s : Set α} : EqOn f id s ↔ Disjoint f.support s :=
+  eqOn_id_iff_subset_compl_support.trans subset_compl_iff_disjoint_left
+
+alias ⟨_, eqOn_id_of_disjoint_support_left⟩ := eqOn_id_iff_disjoint_support_left
+
+theorem eqOn_compl_support : EqOn f id f.supportᶜ := eqOn_id_of_subset_compl_support Subset.rfl
+
+theorem support_congr (s : Set α) (hf : f.support ⊆ s) (hg : g.support ⊆ s) (h : EqOn f g s) :
+    f = g := by
+  have hc : EqOn f g sᶜ := (eqOn_id_of_subset_compl_support (by simpa)).trans <|
+    (eqOn_id_of_subset_compl_support (by simpa)).symm
+  simpa using h.union hc
+
+theorem support_congr_of_subset_support (h : f.support ⊆ g.support) (h' : EqOn f g g.support) :
+    f = g := support_congr g.support h Subset.rfl h'
 
 theorem support_pow_subset (n : ℕ) : (f ^ n).support ⊆ f.support := by
   grind [pow_apply_eq_self_of_apply_eq_self]
@@ -210,50 +307,42 @@ theorem support_mul_subset (f g : Perm α) : (f * g).support ⊆ f.support ∪ g
 
 @[deprecated (since := "2026-11-17")] alias set_support_mul_subset := support_mul_subset
 
-@[simp]
-theorem support_conj : (f * g * f⁻¹).support = f '' g.support := by
-  ext; simp [← f.eq_symm_apply]
-
-@[simp]
-theorem support_conj_inv : (f⁻¹ * g * f).support = ⇑f⁻¹ '' g.support := by
-  simpa using f⁻¹.support_conj
-
-theorem support_permCongr : (f.permCongr g).support = f '' g.support := by simp
-
-theorem _root_.MulAut.support_conj_apply : (MulAut.conj f g).support = f '' g.support := by simp
-
 theorem exists_mem_support_of_mem_support_prod {l : List (Perm α)} {x : α}
     (hx : x ∈ l.prod.support) : ∃ f : Perm α, f ∈ l ∧ x ∈ f.support := by
   induction l <;> grind [support_mul_subset, support_one]
 
-theorem isInvariant_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s)
-    (x : α) : c x ∈ s ↔ x ∈ s := by
-  by_cases hx' : x ∈ c.support
-  · simp only [hcs hx', hcs (mapsTo_support hx')]
-  · rw [apply_eq_of_notMem_support hx']
+theorem apply_mem_iff_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) (x : α) :
+    c x ∈ s ↔ x ∈ s := by grind [apply_mem_support, apply_eq_of_notMem_support]
+
+theorem preimage_eq_self_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    c ⁻¹' s = s := Set.ext (apply_mem_iff_of_support_subset hcs)
+
+theorem bijOn_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    BijOn c s s := by
+  simpa [preimage_eq_self_of_support_subset hcs] using c.bijective.bijOn_preimage (t := s)
+
+theorem image_eq_self_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    c '' s = s := (bijOn_of_support_subset hcs).image_eq
+
+theorem mapsTo_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    MapsTo c s s := (bijOn_of_support_subset hcs).mapsTo
+
+theorem surjOn_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    SurjOn c s s := (bijOn_of_support_subset hcs).surjOn
+
+theorem bijOn_compl_of_support_subset {c : Perm α} {s : Set α} (hcs : c.support ⊆ s) :
+    BijOn c sᶜ sᶜ := (bijOn_of_support_subset hcs).compl c.bijective
 
 theorem ofSubtype_subtypePerm_eq_iff_support_subset {g c : Equiv.Perm α} {s : Set α}
     [DecidablePred (· ∈ s)] (hg : ∀ x, g x ∈ s ↔ x ∈ s) :
     ofSubtype (g.subtypePerm hg) = c ↔ c.support ⊆ s ∧
       ∀ (hc' : ∀ x, c x ∈ s ↔ x ∈ s), c.subtypePerm hc' = g.subtypePerm hg := by
-  simp only [Equiv.ext_iff, subtypePerm_apply, Subtype.mk.injEq, Subtype.forall,
-    support_subset_iff]
-  refine ⟨fun h => ⟨fun a ha => ?_, fun _ a ha => ?_⟩, fun ⟨hc, h⟩ a => ?_⟩
-  · by_contra ha'; simp [← h a, ofSubtype_apply_of_not_mem _ ha'] at ha
-  · simp [← h a, ofSubtype_apply_of_mem _ ha]
-  · by_cases ha : a ∈ s
-    · simp [h (isInvariant_of_support_subset (support_subset_of_forall_apply_ne_mem hc)) a ha,
-        ofSubtype_apply_of_mem _ ha]
-    · grind [ofSubtype_apply_of_not_mem]
+  grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem, subtypePerm_apply,
+    apply_mem_iff_of_support_subset]
 
 theorem support_ofSubtype {p : α → Prop} [DecidablePred p] (u : Perm (Subtype p)) :
     (ofSubtype u).support = Subtype.val '' u.support := by
-  ext x
-  simp only [mem_support_iff, ne_eq, mem_image, Subtype.exists, exists_and_right,
-    exists_eq_right, not_iff_comm, not_exists, not_not, Subtype.ext_iff]
-  by_cases hx : p x
-  · simp only [forall_prop_of_true hx, ofSubtype_apply_of_mem u hx]
-  · simp only [forall_prop_of_false hx, ofSubtype_apply_of_not_mem u hx]
+  grind [ofSubtype_apply_of_mem, ofSubtype_apply_of_not_mem]
 
 theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α) (u : Perm (Subtype p)) :
     x ∈ (ofSubtype u).support ↔ ∃ (hx : p x), ⟨x, hx⟩ ∈ u.support := by simp [support_ofSubtype]
@@ -261,16 +350,10 @@ theorem mem_support_ofSubtype {p : α → Prop} [DecidablePred p] (x : α) (u : 
 theorem pow_eq_on_of_mem_support (h : ∀ x ∈ f.support ∩ g.support, f x = g x)
     (k : ℕ) : ∀ x ∈ f.support ∩ g.support, (f ^ k) x = (g ^ k) x := by
   induction k with
-  | zero => simp
-  | succ k hk => grind [apply_mem_support_iff, pow_succ, mul_apply]
+  | zero => simp | succ k hk => grind [apply_mem_support_iff, pow_succ, mul_apply]
 
 theorem support_prod_subset (l : List (Perm α)) : l.prod.support ⊆
-    (l.map support).foldr (· ∪ ·) ⊥ := by
-  induction l with
-  | nil => simp
-  | cons hd tl hl =>
-    rw [List.prod_cons, List.map_cons, List.foldr_cons]
-    exact (support_mul_subset hd tl.prod).trans <| sup_le_sup le_rfl hl
+    (l.map support).foldr (· ∪ ·) ⊥ := by induction l <;> grind [support_mul_subset]
 
 theorem support_swap_mul_swap [DecidableEq α] {x y z : α} (h : List.Nodup [x, y, z]) :
     support (swap x y * swap y z) = {x, y, z} := by grind [mul_apply]
@@ -299,11 +382,8 @@ variable {β} {p : β → Prop} [DecidablePred p]
 @[simp]
 theorem support_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
     support (g.extendDomain f) = Subtype.val ∘ f '' g.support := Set.ext fun b => by
-  by_cases pb : p b
-  · simp only [mem_support_iff, extendDomain_apply_subtype _ _ pb, ne_eq, mem_image,
-    Function.comp_apply]; grind
-  · simp only [mem_support_iff, extendDomain_apply_not_subtype _ _ pb, ne_eq, not_true_eq_false,
-    mem_image, Function.comp_apply, false_iff, not_exists, not_and]; grind
+  simp only [mem_support_iff, mem_image]
+  grind [extendDomain_apply_subtype, extendDomain_apply_not_subtype]
 
 end ExtendDomain
 
@@ -312,11 +392,10 @@ section SubtypePerm
 @[simp]
 theorem support_subtypePerm {s : Set α} (f : Perm α) (h) :
     (f.subtypePerm h : Perm s).support = Subtype.val ⁻¹' f.support := by
-  simp [Set.ext_iff, Subtype.ext_iff]
+  grind [subtypePerm_apply]
 
 theorem image_val_support_subtypePerm {s : Set α} (f : Perm α) (h : ∀ x, f x ∈ s ↔ x ∈ s) :
-    Subtype.val '' (f.subtypePerm h : Perm s).support = s ∩ f.support := by
-  simp [Set.ext_iff, and_comm]
+    Subtype.val '' (f.subtypePerm h : Perm s).support = s ∩ f.support := by simp
 
 end SubtypePerm
 

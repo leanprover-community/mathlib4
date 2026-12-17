@@ -78,6 +78,9 @@ theorem mem_supportFinset_iff_of_commute {g c : Perm α} (hgc : Commute g c) (x 
   simp only [mem_supportFinset_iff, not_iff_not, ← mul_apply]
   rw [← hgc, mul_apply, Equiv.apply_eq_iff_eq]
 
+@[deprecated (since := "2026-11-16")] alias mem_support_iff_of_commute :=
+    mem_supportFinset_iff_of_commute
+
 theorem supportFinset_mul_subset (f g : Perm α) :
     (f * g).supportFinset ⊆ f.supportFinset ∪ g.supportFinset := fun x => by
   rw [mem_union, mem_supportFinset_iff, mem_supportFinset_iff, mem_supportFinset_iff, mul_apply,
@@ -247,6 +250,8 @@ theorem supportFinset_swap_iff (x y : α) : supportFinset (swap x y) = {x, y} �
   refine ⟨fun h => ?_, fun h => supportFinset_swap h⟩
   rintro rfl
   simp [Finset.ext_iff] at h
+
+@[deprecated (since := "2026-11-16")] alias support_swap_iff := supportFinset_swap_iff
 
 theorem supportFinset_swap_mul_swap {x y z : α} (h : List.Nodup [x, y, z]) :
     supportFinset (swap x y * swap y z) = {x, y, z} := by
