@@ -376,7 +376,7 @@ theorem card_le_cRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontriv
 
 theorem card_le_eRank_of_det_submatrix_mem_nonZeroDivisors [CommRing R] [Nontrivial R]
     [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
-    (h : (A.submatrix r c).det ∈ nonZeroDivisors R) : ENat.card l ≤ A.eRank :=
+    (h : (A.submatrix r c).Nonsingular) : ENat.card l ≤ A.eRank :=
   (eRank_of_det_mem_nonZeroDivisors h).ge.trans (eRank_submatrix_le ..)
 
 theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
