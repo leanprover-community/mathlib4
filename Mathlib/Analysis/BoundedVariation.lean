@@ -156,8 +156,12 @@ namespace BoundedVariationOn
 
 variable {α E M : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
   [PseudoEMetricSpace M]
-  [SecondCountableTopologyEither α M] [MeasurableSpace α] [BorelSpace α]
+  [SecondCountableTopologyEither α M] [MeasurableSpace α]
   [NormedAddCommGroup E] [SecondCountableTopologyEither α E]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace α]
 
 theorem stronglyMeasurable {f : α → M} (hf : BoundedVariationOn f univ) :
     StronglyMeasurable f :=
@@ -167,7 +171,9 @@ theorem measurable [MeasurableSpace M] [BorelSpace M] {f : α → M} (hf : Bound
     Measurable f :=
   hf.stronglyMeasurable.measurable
 
-variable {μ : Measure α} {f : α → E}
+end OpensMeasurableSpace
+
+variable [BorelSpace α] {μ : Measure α} {f : α → E}
 
 theorem memLp_top (hf : BoundedVariationOn f univ) : MemLp f ∞ μ := by
   rcases isEmpty_or_nonempty α with hα | ⟨⟨x⟩⟩
