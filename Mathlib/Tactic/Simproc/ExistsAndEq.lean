@@ -10,6 +10,9 @@ public import Mathlib.Init
 
 meta import Qq.Typ
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Simprocs for `∃ a', ... ∧ a' = a ∧ ...` and `∀ a', ... → a' = a → ...`
 
@@ -466,7 +469,7 @@ def hasEqBinder (e : Expr) (d : Nat) : Bool :=
 /-- Walks the binders of `e`, introducing them as local variables, until it finds a hypothesis of
 the form `a = a'` or `a' = a` where `a'` doesn't contain any of the free variables in `forbidden`.
 
-At each binder `x : T` on the way, `x` is marked as *hoisted* (to be moved in front of the
+At each binder `x : T` on the way, `x` is marked as _hoisted_ (to be moved in front of the
 quantifier over `a`) if the rest of `e` depends on `x` and `T` doesn't contain any of the free
 variables in `forbidden`. Otherwise `x` stays in place, and is added to `forbidden`.
 
