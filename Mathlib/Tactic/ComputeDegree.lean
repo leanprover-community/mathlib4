@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 set_option doc.verso true
-set_option doc.verso.module false
 set_option doc.verso.suggestions false
 
 /-!
@@ -38,7 +37,7 @@ See the doc-strings for more details.
 ## TODO
 
 * Currently, `compute_degree` does not deal correctly with some edge cases.  For instance,
-  ```lean
+  ```code lean
   example [Semiring R] : natDegree (C 0 : R[X]) = 0 := by
     compute_degree
   --  ⊢ 0 ≠ 0
@@ -161,8 +160,7 @@ end SMul
 
 section congr_lemmas
 
-/--
-The following two lemmas should be viewed as a hand-made "congr"-lemmas.
+/-- The following two lemmas should be viewed as a hand-made "congr"-lemmas.
 They achieve the following goals.
 
 * They introduce _two_ fresh metavariables replacing the given one `deg`,
@@ -224,8 +222,7 @@ section Tactic
 
 open Lean Elab Tactic Meta Expr
 
-/--
-`twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
+/-- `twoHeadsArgs e` takes an `Expr`ession `e` as input and recurses into `e` to make sure
 that `e` looks like `lhs ≤ rhs`, `lhs < rhs` or `lhs = rhs` and that `lhs` is one of
 `natDegree f, degree f, coeff f d`.
 It returns
@@ -234,7 +231,6 @@ It returns
   or else `.anonymous` if it's none of these;
 * the name of the relation (`Eq`, `LE.le` or `LT.lt`), or else `.anonymous` if it's none of these;
 * either
-
   * `.inl zero`, `.inl one`, or `.inl many` if the polynomial in a numeral;
   * or `.inr` of the head symbol of `f`;
   * or `.inl .anonymous` if inapplicable;
@@ -287,13 +283,13 @@ def twoHeadsArgs (e : Expr) : Name × Name × (Name ⊕ Name) × List Bool := Id
 `getCongrLemma (lhs_name, rel_name, Mvars?)` returns the name of a lemma that preprocesses
 one of the seven targets
 
-* `natDegree f ≤ d`;
-* `natDegree f < d`;
-* `natDegree f = d`;
-* `degree f ≤ d`;
-* `degree f < d`;
-* `degree f = d`.
-* `coeff f d = r`.
+*  `natDegree f ≤ d`;
+*  `natDegree f < d`;
+*  `natDegree f = d`;
+*  `degree f ≤ d`;
+*  `degree f < d`;
+*  `degree f = d`.
+*  `coeff f d = r`.
 
 The end goals are of the form
 
@@ -441,9 +437,7 @@ def splitApply (mvs static : List MVarId) : MetaM ((List MVarId) × (List MVarId
     mv.applyConst lem
   return (progress.flatten, static ++ curr_static)
 
-/--
-`miscomputedDegree? deg false_goals` takes as input
-
+/-- `miscomputedDegree? deg false_goals` takes as input
 * an `Expr`ession `deg`, representing the degree of a polynomial
   (i.e. an `Expr`ession of inferred type either `ℕ` or `WithBot ℕ`);
 * a list of `MVarId`s `false_goals`.
@@ -479,12 +473,11 @@ def miscomputedDegree? (deg : Expr) : List Expr → List MessageData
 
 /--
 `compute_degree` is a tactic to solve goals of the form
-
-* `natDegree f = d`,
-* `degree f = d`,
-* `natDegree f ≤ d` (or `<`),
-* `degree f ≤ d` (or `<`),
-* `coeff f d = r`, if `d` is the degree of `f`.
+*  `natDegree f = d`,
+*  `degree f = d`,
+*  `natDegree f ≤ d` (or `<`),
+*  `degree f ≤ d` (or `<`),
+*  `coeff f d = r`, if `d` is the degree of `f`.
 
 The tactic may leave goals of the form `d' = d`, `d' ≤ d`, `d' < d`, or `r ≠ 0`, where `d'` in `ℕ`
 or `WithBot ℕ` is the tactic's guess of the degree, and `r` is the coefficient's guess of the

@@ -33,7 +33,7 @@ and `fderiv`/`deriv` instead of `HasFDerivAt`/`HasDerivAt`.
 * `IsLocalMaxOn.hasFDerivWithinAt_eq_zero` : In the settings of the previous theorem, if both
   `y` and `-y` belong to the positive tangent cone, then `f' y = 0`.
 * `IsLocalMax.hasFDerivAt_eq_zero` :
-  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points)),
+  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\)),
   the derivative of a differentiable function at a local extremum point equals zero.
 
 ## Implementation notes
@@ -48,7 +48,7 @@ due to the fact that `fderiv` and `deriv` are defined to be zero for non-differe
 
 ## References
 
-* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points));
+* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\));
 * [Tangent cone](https://en.wikipedia.org/wiki/Tangent_cone);
 
 ## Tags
@@ -69,7 +69,9 @@ section Module
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : E → ℝ} {f' : StrongDual ℝ E} {s : Set E} {a x y : E}
 
-/-! # Positive tangent cone -/
+/-!
+### Positive tangent cone
+-/
 
 theorem posTangentConeAt_mono : Monotone fun s => posTangentConeAt s a := by
   intro s t hst
@@ -93,7 +95,9 @@ theorem mem_posTangentConeAt_of_segment_subset (h : [x -[ℝ] x + y] ⊆ s) :
 
 theorem posTangentConeAt_univ : posTangentConeAt univ a = univ := tangentConeAt_univ
 
-/-! # Fermat's Theorem (vector space) -/
+/-!
+### Fermat's Theorem (vector space)
+-/
 
 /-- If `f` has a local max on `s` at `a`, `f'` is the derivative of `f` at `a` within `s`, and
 `y` belongs to the positive tangent cone of `s` at `a`, then `f' y ≤ 0`. -/
@@ -199,7 +203,9 @@ theorem IsLocalExtr.fderiv_eq_zero (h : IsLocalExtr f a) : fderiv ℝ f a = 0 :=
 
 end Module
 
-/-! # Fermat's Theorem -/
+/-!
+### Fermat's Theorem
+-/
 
 section Real
 

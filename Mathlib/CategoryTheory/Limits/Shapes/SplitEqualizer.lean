@@ -77,20 +77,19 @@ structure IsSplitEqualizer {W : C} (ι : W ⟶ X) where
   /-- `f` composed with `rightRetraction` is `leftRetraction` composed with `ι` -/
   top_rightRetraction : f ≫ rightRetraction = leftRetraction ≫ ι := by cat_disch
 
-/--
-A split coequalizer diagram consists of morphisms
+/-- A split coequalizer diagram consists of morphisms
 
 ```
-  f   π
-X ⇉ Y → Z
-  g
+      f   π
+    X ⇉ Y → Z
+      g
 ```
 
 satisfying `f ≫ π = g ≫ π` together with morphisms
 
 ```
-  t   s
-X ← Y ← Z
+      t   s
+    X ← Y ← Z
 ```
 
 satisfying `s ≫ π = 𝟙 Z`, `t ≫ g = 𝟙 Y` and `t ≫ f = π ≫ s`.

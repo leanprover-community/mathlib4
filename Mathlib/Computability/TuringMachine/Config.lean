@@ -23,7 +23,6 @@ Turing machine for evaluating these functions. This amounts to a constructive pr
 
 * `ToPartrec.Code`: a simplified basis for partial recursive functions, valued in
   `List ℕ →. List ℕ`.
-
   * `ToPartrec.Code.eval`: semantics for a `ToPartrec.Code` program
 -/
 
@@ -38,35 +37,29 @@ open Relation
 namespace Turing
 
 /-!
-# A simplified basis for partrec
+## A simplified basis for partrec
 
 This section constructs the type `Code`, which is a data type of programs with `List ℕ` input and
 output, with enough expressivity to write any partial recursive function. The primitives are:
 
 * `zero'` appends a `0` to the input. That is, `zero' v = 0 :: v`.
 * `succ` returns the successor of the head of the input, defaulting to zero if there is no head:
-
   * `succ [] = [1]`
   * `succ (n :: v) = [n + 1]`
 * `tail` returns the tail of the input
-
   * `tail [] = []`
   * `tail (n :: v) = v`
 * `cons f fs` calls `f` and `fs` on the input and conses the results:
-
   * `cons f fs v = (f v).head :: fs v`
 * `comp f g` calls `f` on the output of `g`:
-
   * `comp f g v = f (g v)`
 * `case f g` cases on the head of the input, calling `f` or `g` depending on whether it is zero or
   a successor (similar to `Nat.casesOn`).
-
   * `case f g [] = f []`
   * `case f g (0 :: v) = f v`
   * `case f g (n+1 :: v) = g (n :: v)`
 * `fix f` calls `f` repeatedly, using the head of the result of `f` to decide whether to call `f`
   again or finish:
-
   * `fix f v = []` if `f v = []`
   * `fix f v = w` if `f v = 0 :: w`
   * `fix f v = fix f w` if `f v = n+1 :: w` (the exact value of `n` is discarded)
@@ -92,35 +85,28 @@ inductive Code
   | fix : Code → Code
   deriving DecidableEq, Inhabited
 
-/--
-The semantics of the `Code` primitives, as partial functions `List ℕ →. List ℕ`.
+/-- The semantics of the `Code` primitives, as partial functions `List ℕ →. List ℕ`.
 By convention, functions that return a single result return a singleton `[n]`,
 or in some cases `n :: v` where `v` will be ignored by a subsequent function.
 
 * `zero'` appends a `0` to the input. That is, `zero' v = 0 :: v`.
 * `succ` returns the successor of the head of the input, defaulting to zero if there is no head:
-
   * `succ [] = [1]`
   * `succ (n :: v) = [n + 1]`
 * `tail` returns the tail of the input
-
   * `tail [] = []`
   * `tail (n :: v) = v`
 * `cons f fs` calls `f` and `fs` on the input and conses the results:
-
   * `cons f fs v = (f v).head :: fs v`
 * `comp f g` calls `f` on the output of `g`:
-
   * `comp f g v = f (g v)`
 * `case f g` cases on the head of the input, calling `f` or `g` depending on whether it is zero or
   a successor (similar to `Nat.casesOn`).
-
   * `case f g [] = f []`
   * `case f g (0 :: v) = f v`
   * `case f g (n+1 :: v) = g (n :: v)`
 * `fix f` calls `f` repeatedly, using the head of the result of `f` to decide whether to call `f`
   again or finish:
-
   * `fix f v = []` if `f v = []`
   * `fix f v = w` if `f v = 0 :: w`
   * `fix f v = fix f w` if `f v = n+1 :: w` (the exact value of `n` is discarded)
@@ -212,13 +198,12 @@ def pred : Code :=
 theorem pred_eval (v) : pred.eval v = pure [v.headI.pred] := by
   simp [pred]; cases v.headI <;> simp
 
-/--
-`rfind f` performs the function of the `rfind` primitive of partial recursive functions.
+/-- `rfind f` performs the function of the `rfind` primitive of partial recursive functions.
 `rfind f v` returns the smallest `n` such that `(f (n :: v)).head = 0`.
 
 It is implemented as:
 
-```
+```code lean
 rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
 ```
 
@@ -239,7 +224,7 @@ functions. `prec f g` evaluates as:
 
 It is implemented as:
 
-```
+```code lean
 G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
 F (0 :: f_v :: v) = (f_v :: v)
 F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
@@ -404,7 +389,7 @@ theorem exists_code {n} {f : List.Vector ℕ n →. ℕ} (hf : Nat.Partrec' f) :
 end Code
 
 /-!
-# From compositional semantics to sequential semantics
+## From compositional semantics to sequential semantics
 
 Our initial sequential model is designed to be as similar as possible to the compositional
 semantics in terms of its primitives, but it is a sequential semantics, meaning that rather than
