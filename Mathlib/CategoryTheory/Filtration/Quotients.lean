@@ -256,6 +256,8 @@ lemma map_πGr_eq_zero (i j : J) (hij : i ≤ Order.pred j := by grind) :
   rw [← homOfLE_comp hij (Order.pred_le j), Functor.map_comp]
   simp [πGr]
 
+/-- The short complex `G.obj i ⟶ G.obj j ⟶ G.gr j` with `G : Filtration X J` and
+`i ≤ Order.pred j`. -/
 @[expose, simps, implicit_reducible]
 noncomputable def shortComplexGr (i j : J) (hij : i ≤ Order.pred j := by grind) :
     ShortComplex C where
@@ -288,6 +290,9 @@ section
 variable {X' : A} (F' : Filtration X' J)
   (i j : J) (hij : Order.pred j = i) (S : ShortComplex A) (hS : S.ShortExact)
 
+/-- If `F' : Filtration X' J`, that `i` and `j` are such that `Order.pred j = i`
+and `S` is an exact short complex such that the arrow `S.f` identifies
+to `F'.obj i ⟶ F'.obj `, then this is the isomorphism `F'.gr j ≅ S.X₃`. -/
 noncomputable def grIsoOfShortExact
     (e : Arrow.mk S.f ≅
       F'.diagram.map (homOfLE (by simpa only [hij] using Order.pred_le j) : i ⟶ j)) :
@@ -316,6 +321,9 @@ section
 
 variable {Y : A} (G : Filtration Y I) {i j k : I} (f : i ⟶ j) (g : j ⟶ k) (fg : i ⟶ k)
 
+/-- If `G : Filtration Y I`, and morphisms `f : i ⟶ j`, `g : j ⟶ k`, `fg : i ⟶ k`
+are such that `f ≫ g = fg`, this is the short exact short complex
+`cokernel (G.obj i ⟶ G.obj j) ⟶ cokernel (G.obj i ⟶ G.obj k) ⟶ cokernel (G.obj j ⟶ G.obj k)` -/
 @[expose, simps, implicit_reducible]
 noncomputable def shortComplex (hfg : f ≫ g = fg := by cat_disch) :
     ShortComplex C where
