@@ -203,7 +203,6 @@ theorem pred_eval (v) : pred.eval v = pure [v.headI.pred] := by
 
 It is implemented as:
 
-```
 rfind f v = pred (fix (fun (n::v) => f (n::v) :: n+1 :: v) (0 :: v))
 ```
 
@@ -224,7 +223,6 @@ functions. `prec f g` evaluates as:
 
 It is implemented as:
 
-```
 G (a :: b :: IH :: v) = (b :: a+1 :: b-1 :: g (a :: IH :: v) :: v)
 F (0 :: f_v :: v) = (f_v :: v)
 F (n+1 :: f_v :: v) = (fix G (0 :: n :: f_v :: v)).tail.tail
