@@ -13,6 +13,8 @@ public import Mathlib.Tactic.ExtractGoal
 public import Mathlib.Tactic.TacticAnalysis
 public import Mathlib.Util.ParseCommand
 
+import Mathlib.Util.VersoRoles
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -494,12 +496,12 @@ Reads from environment variables:
 If `TRY_AT_EACH_STEP_TACTIC` is missing, this linter does nothing.
 
 To enable, add to the `mathlibOnlyLinters` array in `lakefile.lean`:
-```
+```code lean
 ⟨`linter.tacticAnalysis.tryAtEachStepFromEnv, true⟩,
 ```
 
 Then run with the environment variable:
-```
+```code bash
 TRY_AT_EACH_STEP_TACTIC="grind" lake build Mathlib
 ```
 
