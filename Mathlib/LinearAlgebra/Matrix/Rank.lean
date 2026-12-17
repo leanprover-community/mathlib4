@@ -633,7 +633,7 @@ theorem rank_self_mul_transpose [Field R] [LinearOrder R] [IsStrictOrderedRing R
   simpa only [rank_transpose, transpose_transpose] using rank_transpose_mul_self Aᵀ
 
 /-- The rank of a matrix is the rank of the space spanned by its rows. -/
-theorem finrank_span_range_row [Field R] [Finite m] [Finite n] (A : Matrix m n R) :
+theorem finrank_span_range_row [Field R] [Finite m] (A : Matrix m n R) :
     finrank R (Submodule.span R (Set.range A.row)) = A.rank := by
   cases nonempty_fintype m
   rw [← rank_transpose, ← finrank_span_range_col, col_transpose]
