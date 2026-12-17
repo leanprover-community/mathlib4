@@ -216,9 +216,11 @@ has trivial 12-torsion, such as a field or a PID.
 def Nonsingular (x y : R) : Prop :=
   W.Equation x y ∧ IsCoprime (W.polynomialX.evalEval x y) (W.polynomialY.evalEval x y)
 
-lemma nonsingular_iff' (x y : R) : W.Nonsingular x y ↔ W.Equation x y ∧
+lemma nonsingular_iff (x y : R) : W.Nonsingular x y ↔ W.Equation x y ∧
     IsCoprime (W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄)) (2 * y + W.a₁ * x + W.a₃) := by
   rw [Nonsingular, evalEval_polynomialX, evalEval_polynomialY]
+
+@[deprecated (since := "2026-12-17")] alias nonsingular_iff' := nonsingular_iff
 
 @[simp]
 lemma nonsingular_zero : W.Nonsingular 0 0 ↔ W.a₆ = 0 ∧ IsCoprime W.a₃ W.a₄ := by
@@ -226,7 +228,7 @@ lemma nonsingular_zero : W.Nonsingular 0 0 ↔ W.a₆ = 0 ∧ IsCoprime W.a₃ W
 
 lemma nonsingular_iff_variableChange (x y : R) :
     W.Nonsingular x y ↔ (VariableChange.mk 1 x 0 y • W).toAffine.Nonsingular 0 0 := by
-  rw [nonsingular_iff', equation_iff_variableChange, nonsingular_iff']
+  rw [nonsingular_iff, equation_iff_variableChange, nonsingular_iff]
   congr! 2 <;> simp [variableChange_def] <;> ring1
 
 private lemma equation_zero_iff_nonsingular_zero_of_isUnit_Δ (hΔ : IsUnit W.Δ) :
@@ -258,7 +260,7 @@ variable (S) in
 abbrev baseChange [Algebra R S] : Affine S :=
   WeierstrassCurve.baseChange W S
 
-/-- The notation `\textf` for `WeierstrassCurve.Affine.baseChange W S`. -/
+/-- The notation `\textf` for `WeierstrassCurve.Affine.baseChange S W`. -/
 scoped notation:max W:max "⁄" S:max => baseChange S W
 
 lemma map_polynomial : (W.map f).polynomial = W.polynomial.map (mapRingHom f) := by
@@ -322,27 +324,30 @@ end CommRing
 
 section Field
 
+/-! ## Weierstrass curves over fields -/
+
 variable {W : Affine F}
 
-lemma nonsingular_iff (x y : F) : W.Nonsingular x y ↔ W.Equation x y ∧
+lemma nonsingular_iff_of_field (x y : F) : W.Nonsingular x y ↔ W.Equation x y ∧
     (W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) ≠ 0 ∨ 2 * y + W.a₁ * x + W.a₃ ≠ 0) := by
-  rw [nonsingular_iff', Semifield.isCoprime_iff]
+  rw [nonsingular_iff, Semifield.isCoprime_iff]
 
 @[deprecated equation_iff_nonsingular_of_isUnit_Δ +typeChanged (since := "2026-12-08")]
 lemma equation_iff_nonsingular_of_Δ_ne_zero {x y : F} (hΔ : W.Δ ≠ 0) :
     W.Equation x y ↔ W.Nonsingular x y :=
   equation_iff_nonsingular_of_isUnit_Δ hΔ.isUnit
 
+variable (W) in
 lemma map_nonsingular {f : F →+* S} (hf : Function.Injective f) (x y : F) :
     (W.map f).Nonsingular (f x) (f y) ↔ W.Nonsingular x y := by
-  grind [Nonsingular, Nonsingular.map, map_equation, map_polynomialX, map_polynomialY,
-    map_mapRingHom_evalEval, Semifield.isCoprime_iff, @not_isCoprime_zero_zero _ _ hf.nontrivial]
+  simp [Nonsingular, W.map_equation hf, map_polynomialX, map_polynomialY, map_mapRingHom_evalEval,
+    hf.nontrivial]
 
-variable [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R S F] [Algebra R B] [Algebra S B]
-  [IsScalarTower R S B] in
-lemma baseChange_nonsingular (W : Affine R) {f : F →ₐ[S] B} (hf : Function.Injective f) (x y : F) :
+lemma baseChange_nonsingular [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R S F]
+    [Algebra R B] [Algebra S B] [IsScalarTower R S B] (W : Affine R) {f : F →ₐ[S] B}
+    (hf : Function.Injective f) (x y : F) :
     (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄F).Nonsingular x y := by
-  rw [← map_nonsingular hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
+  rw [← map_nonsingular _ hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
 
 end Field
 
