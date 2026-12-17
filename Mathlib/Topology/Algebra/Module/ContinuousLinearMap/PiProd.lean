@@ -8,6 +8,9 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous linear maps on products and Pi types
 
@@ -412,7 +415,8 @@ lemma coprod_comp_inl_inr [ContinuousAdd M₁] [ContinuousAdd M₂] (f : M × M�
 
 /-- Taking the product of two maps with the same codomain is equivalent to taking the product of
 their domains.
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used.
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used.
 
 See `ContinuousLinearMap.coprodEquivL` for the `ContinuousLinearEquiv` version.
 -/

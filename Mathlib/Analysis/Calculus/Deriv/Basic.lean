@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # One-dimensional derivatives
 
@@ -70,7 +73,7 @@ the first or second argument is a constant. This makes writing chains of `HasDer
 and they more frequently lead to the desired result.
 
 We set up the simplifier so that it can compute the derivative of simple functions. For instance,
-```lean
+```code lean
 example (x : ℝ) :
     deriv (fun x ↦ cos (sin x) * exp x) x = (cos (sin x) - sin (sin x) * cos x) * exp x := by
   simp; ring
@@ -858,13 +861,9 @@ theorem deriv_intCast [IntCast F] (z : ℤ) : deriv (z : 𝕜 → F) = 0 := fune
 theorem deriv_ofNat (n : ℕ) [OfNat F n] : deriv (ofNat(n) : 𝕜 → F) = 0 :=
   funext fun _ => deriv_const _ _
 
-@[simp]
-theorem derivWithin_fun_const : derivWithin (fun _ => c) s = 0 := by
+@[to_fun (attr := simp) derivWithin_fun_const]
+theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 := by
   ext; simp [derivWithin]
-
-@[simp]
-theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 :=
-  derivWithin_fun_const _ _
 
 @[simp]
 theorem derivWithin_zero : derivWithin (0 : 𝕜 → F) s = 0 := derivWithin_const _ _

@@ -11,6 +11,10 @@ public meta import Lean.Elab.Command
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 meta import Lean.Parser.Term
+meta import Mathlib.Util.VersoRoles
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # `#parse` -- a command to parse text and log outputs
@@ -63,7 +67,7 @@ if the parse is successful, then the output is captured in an exception.
 In either case, `#guard_msgs` can then be used to capture the resulting parsing errors.
 
 For instance, `#parse` can be used as follows
-```lean
+```code lean
 /-- error: <input>:1:3: Stacks tags must be exactly 4 characters -/
 #guard_msgs in #parse Mathlib.Stacks.stacksTagFn => "A05"
 ```
