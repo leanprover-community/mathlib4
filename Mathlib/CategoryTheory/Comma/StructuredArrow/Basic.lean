@@ -25,7 +25,6 @@ We prove that `𝟙 (T.obj Y)` is the initial object in `T`-structured objects w
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 -- morphism levels before object levels. See note [category theory universes].
@@ -277,6 +276,13 @@ def eta (f : StructuredArrow S T) : f ≅ mk f.hom :=
 lemma mk_surjective (f : StructuredArrow S T) :
     ∃ (Y : C) (g : S ⟶ T.obj Y), f = mk g :=
   ⟨_, _, eq_mk f⟩
+
+@[simp, grind =]
+lemma _root_.CategoryTheory.ObjectProperty.StructuredArrow.hom_comp_right_hom
+    {K : Type*} [Category* K] {P : ObjectProperty K} {X : K}
+    {x y : StructuredArrow X P.ι} (f : x ⟶ y) :
+    x.hom ≫ f.right.hom = y.hom := by
+  simpa using f.w
 
 /-- A morphism between source objects `S ⟶ S'`
 contravariantly induces a functor between structured arrows,
@@ -587,6 +593,13 @@ theorem obj_ext (x y : CostructuredArrow S T) (hl : x.left = y.left)
 def eta (f : CostructuredArrow S T) : f ≅ mk f.hom :=
   isoMk (Iso.refl _)
 
+@[simp, grind =]
+lemma _root_.CategoryTheory.ObjectProperty.CostructuredArrow.left_hom_comp_hom
+    {K : Type*} [Category* K] {P : ObjectProperty K} {X : K}
+    {x y : CostructuredArrow P.ι X} (f : x ⟶ y) :
+    f.left.hom ≫ y.hom = x.hom := by
+  simpa using f.w
+
 open CategoryTheory.Limits
 
 variable {A : Type u₃} [Category.{v₃} A] {B : Type u₄} [Category.{v₄} B]
@@ -689,7 +702,7 @@ the obvious triangles involving all `F.map (G.map g)` commute.
 
 This is of course the same as providing a cone over `F ⋙ G` with cone point `X`, see
 `Functor.toStructuredArrowIsoToStructuredArrow`. -/
-@[to_dual (attr := simps) (reorder := X F)
+@[to_dual (attr := simps, implicit_reducible) (reorder := X F)
 /-- Given `F : C ⥤ D` and `X : D`, to upgrade a functor `G : E ⥤ C` to a functor
 `E ⥤ CostructuredArrow F X`, it suffices to provide maps `F.obj (G.obj Y) ⟶ X` for all `Y`
 making the obvious triangles involving all `F.map (G.map g)` commute.

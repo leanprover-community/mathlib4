@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Image
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Restrict the domain of a function to a set
 

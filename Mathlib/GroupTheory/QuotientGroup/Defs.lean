@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.GroupTheory.Congruence.Hom
 public import Mathlib.GroupTheory.Coset.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Quotients of groups by normal subgroups
 
@@ -108,11 +111,11 @@ theorem mk'_eq_mk' {x y : G} : mk' N x = mk' N y ↔ ∃ z ∈ N, x * z = y :=
 /-- Two `MonoidHom`s from a quotient group are equal if their compositions with
 `QuotientGroup.mk'` are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[to_additive (attr := ext 1100) /-- Two `AddMonoidHom`s from an additive quotient group are equal
 if their compositions with `AddQuotientGroup.mk'` are equal.
 
-See note [partially-applied ext lemmas]. -/]
+See {library_note}`partially-applied ext lemmas`. -/]
 theorem monoidHom_ext ⦃f g : G ⧸ N →* M⦄ (h : f.comp (mk' N) = g.comp (mk' N)) : f = g :=
   MonoidHom.ext fun x => QuotientGroup.induction_on x (DFunLike.congr_fun h :)
 
@@ -253,7 +256,7 @@ def lift (φ : G →* M) (HN : N ≤ φ.ker) : Q →* M :=
 theorem lift_mk {φ : G →* M} (HN : N ≤ φ.ker) (g : G) : lift N φ HN (g : Q) = φ g :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem lift_mk' {φ : G →* M} (HN : N ≤ φ.ker) (g : G) : lift N φ HN (mk g : Q) = φ g :=
   rfl
 -- TODO: replace `mk` with `mk'`
@@ -299,7 +302,7 @@ noncomputable def liftEquiv {φ : G →* H} (hφ : Function.Surjective φ)
 theorem liftEquiv_coe {φ : G →* H} (hφ : Function.Surjective φ) (HN : N = φ.ker) (g : G) :
     liftEquiv N hφ HN (g : Q) = φ g := rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem liftEquiv_mk {φ : G →* H} (hφ : Function.Surjective φ) (HN : N = φ.ker) (g : G) :
     liftEquiv N hφ HN (mk g : Q) = φ g := rfl
 
@@ -422,7 +425,6 @@ theorem congr_mk' (e : G ≃* H) (he : G'.map ↑e = H') (x) :
     congr G' H' e he (mk' G' x) = mk' H' (e x) :=
   rfl
 
-@[simp]
 theorem congr_apply (e : G ≃* H) (he : G'.map ↑e = H') (x : G) :
     congr G' H' e he x = mk' H' (e x) :=
   rfl

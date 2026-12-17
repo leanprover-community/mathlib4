@@ -148,9 +148,9 @@ displays:
 This indicates that the theorem `continuous_add` states the continuity of `HAdd.hAdd` in the 4th and
 5th arguments and the theorem is in compositional form.
 
-### Advanced
+## Advanced
 
-### Type of Theorems
+## Type of Theorems
 
 There are four types of theorems that are used a bit differently.
 
@@ -263,7 +263,6 @@ There are four types of theorems that are used a bit differently.
     in the maximal set of arguments. Once we state that addition is jointly continuous in both
     arguments, we do not need to add new theorems that addition is also continuous only in the first
     or only in the second argument. This is automatically inferred using lambda theorems.
-
 
 - Morphism Theorems:
     The `fun_prop` tactic can also deal with bundled morphisms. For example, we can state that every

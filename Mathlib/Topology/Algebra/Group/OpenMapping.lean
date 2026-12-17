@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Pointwise
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Open mapping theorem for morphisms of topological groups
 
 We prove that a continuous surjective group morphism from a sigma-compact group to a locally compact

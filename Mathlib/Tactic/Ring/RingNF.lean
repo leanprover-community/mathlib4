@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `ring_nf` tactic
 
@@ -76,6 +79,7 @@ Evaluates an expression `e` into a normalized representation as a polynomial.
 
 This is a variant of `Mathlib.Tactic.Ring.eval`, the main driver of the `ring` tactic.
 It differs in
+
 * operating on `Expr` (input) and `Simp.Result` (output), rather than typed `Qq` versions of these;
 * throwing an error if the expression `e` is an atom for the `ring` tactic.
 -/
@@ -190,7 +194,7 @@ macro "ring1_nf!" cfg:optConfig : tactic =>
   `(conv| ring_nf ! $cfg:optConfig)
 
 /--
-`ring` solves equations in *commutative* (semi)rings, allowing for variables in the
+`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
 exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 
@@ -218,7 +222,7 @@ macro (name := ring) "ring" : tactic =>
   `noncomm_ring`, `abel` or `module` instead.")
 
 /--
-The tactic `ring` evaluates expressions in *commutative* (semi)rings.
+The tactic `ring` evaluates expressions in _commutative_ (semi)rings.
 This is the conv tactic version, which rewrites a target which is a ring equality to `True`.
 
 See also the `ring` tactic.

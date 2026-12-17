@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Continuous affine equivalences
 
@@ -30,7 +33,7 @@ which are continuous with continuous inverse.
 
 ## TODO
 
-- equip `ContinuousAffineEquiv k P P` with a `Group` structure,
+* equip `ContinuousAffineEquiv k P P` with a `Group` structure,
   with multiplication corresponding to composition in `AffineEquiv.group`.
 -/
 
@@ -95,7 +98,7 @@ instance instFunLike : FunLike (P₁ ≃ᴬ[k] P₂) P₁ P₂ where
 theorem coe_coe (e : P₁ ≃ᴬ[k] P₂) : ⇑(e : P₁ ≃ᵃ[k] P₂) = e :=
   rfl
 
-@[simp]
+@[deprecated "AffineEquiv.coe_toEquiv and ContinuousAffineEquiv.coe_coe" (since := "2026-11-26")]
 theorem coe_toEquiv (e : P₁ ≃ᴬ[k] P₂) : ⇑e.toEquiv = e :=
   rfl
 
@@ -157,7 +160,6 @@ theorem refl_apply (x : P₁) : refl k P₁ x = x :=
 theorem toAffineEquiv_refl : (refl k P₁).toAffineEquiv = AffineEquiv.refl k P₁ :=
   rfl
 
-@[simp]
 theorem toEquiv_refl : (refl k P₁).toEquiv = Equiv.refl P₁ :=
   rfl
 
@@ -168,13 +170,13 @@ def symm (e : P₁ ≃ᴬ[k] P₂) : P₂ ≃ᴬ[k] P₁ where
   continuous_toFun := e.continuous_invFun
   continuous_invFun := e.continuous_toFun
 
-/-- See Note [custom simps projection].
+/-- See {library_note}`custom simps projection`.
   We need to specify this projection explicitly in this case,
   because it is a composition of multiple projections. -/
 def Simps.apply (e : P₁ ≃ᴬ[k] P₂) : P₁ → P₂ :=
   e
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.symm_apply (e : P₁ ≃ᴬ[k] P₂) : P₂ → P₁ :=
   e.symm
 
@@ -187,10 +189,8 @@ theorem toAffineEquiv_symm (e : P₁ ≃ᴬ[k] P₂) : e.symm.toAffineEquiv = e.
 @[simp]
 theorem coe_symm_toAffineEquiv (e : P₁ ≃ᴬ[k] P₂) : ⇑e.toAffineEquiv.symm = e.symm := rfl
 
-@[simp]
 theorem toEquiv_symm (e : P₁ ≃ᴬ[k] P₂) : e.symm.toEquiv = e.toEquiv.symm := rfl
 
-@[simp]
 theorem coe_symm_toEquiv (e : P₁ ≃ᴬ[k] P₂) : ⇑e.toEquiv.symm = e.symm := rfl
 
 @[simp]
@@ -265,7 +265,6 @@ theorem image_symm_image (e : P₁ ≃ᴬ[k] P₂) (s : Set P₂) : e '' e.symm 
 theorem refl_symm : (refl k P₁).symm = refl k P₁ :=
   rfl
 
-@[simp]
 theorem symm_refl : (refl k P₁).symm = refl k P₁ :=
   rfl
 
