@@ -751,6 +751,39 @@ lemma IntegrableAtFilter.eq_zero_of_tendsto {f : α → E}
   have : μ v ≠ ∞ := ne_of_lt (by simpa only [Measure.restrict_apply_self])
   exact this (h' v vl)
 
+/-- A uniform limit of functions integrable on a set of finite measure is integrable on this set.
+The filter does not need to be countably generated. -/
+theorem _root_.TendstoUniformlyOn.integrableOn {ι : Type*} {l : Filter ι} [l.NeBot]
+    {F : ι → α → E} {f : α → E} (hs : μ s ≠ ∞) (hsm : NullMeasurableSet s μ)
+    (hF : ∀ᶠ i in l, IntegrableOn (F i) s μ) (h : TendstoUniformlyOn F f l s) :
+    IntegrableOn f s μ := by
+  have (n : ℕ) : ∃ i, IntegrableOn (F i) s μ ∧ ∀ x ∈ s, dist (f x) (F i x) < 1 / (n + 1) := by
+    rw [Metric.tendstoUniformlyOn_iff] at h
+    exact (hF.and (h (1 / (n + 1)) (by positivity))).exists
+  choose i hi_int hi_dist using this
+  have hmem : ∀ᵐ x ∂μ.restrict s, x ∈ s := ae_restrict_mem₀ hsm
+  have hmeas : AEStronglyMeasurable f (μ.restrict s) := by
+    refine aestronglyMeasurable_of_tendsto_ae atTop (fun n ↦ (hi_int n).1) ?_
+    filter_upwards [hmem] with x hx
+    rw [tendsto_iff_dist_tendsto_zero]
+    refine squeeze_zero (fun _ ↦ dist_nonneg) (fun n ↦ ?_) tendsto_one_div_add_atTop_nhds_zero_nat
+    rw [dist_comm]
+    exact (hi_dist n x hx).le
+  have : IsFiniteMeasure (μ.restrict s) := isFiniteMeasure_restrict.2 hs
+  refine ((hi_int 0).norm.add (integrable_const 1)).mono' hmeas ?_
+  filter_upwards [hmem] with x hx
+  grw [Pi.add_apply, norm_le_norm_add_norm_sub' (f x) (F (i 0) x), ← dist_eq_norm,
+    (hi_dist 0 x hx).le]
+  simp
+
+/-- A uniform limit of integrable functions with respect to a finite measure is integrable.
+The filter does not need to be countably generated. -/
+theorem _root_.TendstoUniformly.integrable {ι : Type*} {l : Filter ι} [l.NeBot]
+    [IsFiniteMeasure μ] {F : ι → α → E} {f : α → E} (hF : ∀ᶠ i in l, Integrable (F i) μ)
+    (h : TendstoUniformly F f l) : Integrable f μ := by
+  simpa using (tendstoUniformlyOn_univ.2 h).integrableOn (measure_ne_top μ univ) .univ
+    (by simpa using hF)
+
 end NormedAddCommGroup
 
 end MeasureTheory
