@@ -21,43 +21,43 @@ open Set
 
 variable {M : Type*} [Zero M]
 
-namespace Positive
+namespace Pos
 
 section Preorder
 variable [Preorder M]
 
-@[simp] lemma image_val_Ici (a : Positive M) : val '' Ici a = Ici a.val :=
+@[simp] lemma image_val_Ici (a : Pos M) : val '' Ici a = Ici a.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hb, hx⟩ ↦ hx ▸ hb, fun hx ↦ ⟨⟨_, a.val_pos.trans_le hx⟩, hx, rfl⟩⟩
 
-@[simp] lemma image_val_Ioi (a : Positive M) : val '' Ioi a = Ioi a.val :=
+@[simp] lemma image_val_Ioi (a : Pos M) : val '' Ioi a = Ioi a.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hb, hx⟩ ↦ hx ▸ hb, fun hx ↦ ⟨⟨_, a.val_pos.trans hx⟩, hx, rfl⟩⟩
 
-@[simp] lemma image_val_Iic (a : Positive M) : val '' Iic a = Ioc 0 a.val :=
+@[simp] lemma image_val_Iic (a : Pos M) : val '' Iic a = Ioc 0 a.val :=
   Set.ext fun _ ↦ ⟨fun ⟨b, hb, hx⟩ ↦ hx ▸ ⟨b.val_pos, hb⟩, fun hx ↦ ⟨⟨_, hx.left⟩, hx.right, rfl⟩⟩
 
-@[simp] lemma image_val_Iio (a : Positive M) : val '' Iio a = Ioo 0 a.val :=
+@[simp] lemma image_val_Iio (a : Pos M) : val '' Iio a = Ioo 0 a.val :=
   Set.ext fun _ ↦ ⟨fun ⟨b, hb, hx⟩ ↦ hx ▸ ⟨b.val_pos, hb⟩, fun hx ↦ ⟨⟨_, hx.left⟩, hx.right, rfl⟩⟩
 
-@[simp] lemma image_val_Icc (a b : Positive M) : val '' Icc a b = Icc a.val b.val :=
+@[simp] lemma image_val_Icc (a b : Pos M) : val '' Icc a b = Icc a.val b.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hc, hx⟩ ↦ hx ▸ hc,
     fun hx ↦ ⟨⟨_, a.val_pos.trans_le hx.left⟩, hx, rfl⟩⟩
 
-@[simp] lemma image_val_Ico (a b : Positive M) : val '' Ico a b = Ico a.val b.val :=
+@[simp] lemma image_val_Ico (a b : Pos M) : val '' Ico a b = Ico a.val b.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hc, hx⟩ ↦ hx ▸ hc,
     fun hx ↦ ⟨⟨_, a.val_pos.trans_le hx.left⟩, hx, rfl⟩⟩
 
-@[simp] lemma image_val_Ioc (a b : Positive M) : val '' Ioc a b = Ioc a.val b.val :=
+@[simp] lemma image_val_Ioc (a b : Pos M) : val '' Ioc a b = Ioc a.val b.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hc, hx⟩ ↦ hx ▸ hc,
     fun hx ↦ ⟨⟨_, a.val_pos.trans hx.left⟩, hx, rfl⟩⟩
 
-@[simp] lemma image_val_Ioo (a b : Positive M) : val '' Ioo a b = Ioo a.val b.val :=
+@[simp] lemma image_val_Ioo (a b : Pos M) : val '' Ioo a b = Ioo a.val b.val :=
   Set.ext fun _ ↦ ⟨fun ⟨_, hc, hx⟩ ↦ hx ▸ hc,
     fun hx ↦ ⟨⟨_, a.val_pos.trans hx.left⟩, hx, rfl⟩⟩
 
 end Preorder
 
 section LinearOrder
-variable [LinearOrder M] (a b : Positive M)
+variable [LinearOrder M] (a b : Pos M)
 
 @[simp] lemma image_val_uIcc : val '' uIcc a b = uIcc a.val b.val := by
   rw [uIcc, image_val_Icc, val_inf, val_sup, uIcc]
@@ -70,4 +70,4 @@ variable [LinearOrder M] (a b : Positive M)
 
 end LinearOrder
 
-end Positive
+end Pos

@@ -21,16 +21,16 @@ public section
 
 variable {α : Type*}
 
-namespace Positive
+namespace Pos
 
 open Lean.PrettyPrinter.Delaborator in
 /-- This prevents `mk x hx` being printed as `{ val := x, val_pos := hx }`
 by `delabStructureInstance`. -/
 @[app_delab mk] meta def delabMk : Delab := delabApp
 
-attribute [ext (iff := false)] Positive.ext
+attribute [ext (iff := false)] Pos.ext
 
-lemma val_injective [Zero α] [LT α] : Function.Injective (val : Positive α → α) :=
-  fun _ _ ↦ Positive.ext
+lemma val_injective [Zero α] [LT α] : Function.Injective (val : Pos α → α) :=
+  fun _ _ ↦ Pos.ext
 
-end Positive
+end Pos

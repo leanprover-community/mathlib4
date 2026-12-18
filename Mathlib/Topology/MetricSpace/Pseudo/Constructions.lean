@@ -116,28 +116,28 @@ lemma UniformContinuous.nonnegMk {M X : Type*} [Zero M] [LE M] [PseudoMetricSpac
     UniformContinuous fun x ↦ (⟨f x, hf₀ x⟩ : Nonneg M) :=
   uniformContinuous_comap' hf
 
-namespace Positive
+namespace Pos
 variable {M : Type*} [Zero M] [LT M] [PseudoMetricSpace M]
 
-instance : PseudoMetricSpace (Positive M) := isInducing_val.comapPseudoMetricSpace
+instance : PseudoMetricSpace (Pos M) := isInducing_val.comapPseudoMetricSpace
 
-lemma dist_def (x y : Positive M) : dist x y = dist (x : M) y := rfl
-lemma nnDist_def (x y : Positive M) : nnDist x y = nnDist (x : M) y := rfl
+lemma dist_def (x y : Pos M) : dist x y = dist (x : M) y := rfl
+lemma nnDist_def (x y : Pos M) : nnDist x y = nnDist (x : M) y := rfl
 
-lemma isUniformInducing_val : IsUniformInducing (val : Positive M → M) := ⟨rfl⟩
+lemma isUniformInducing_val : IsUniformInducing (val : Pos M → M) := ⟨rfl⟩
 
-lemma isUniformEmbedding_val : IsUniformEmbedding (val : Positive M → M) :=
+lemma isUniformEmbedding_val : IsUniformEmbedding (val : Pos M → M) :=
   ⟨isUniformInducing_val, val_injective⟩
 
 @[fun_prop]
-lemma uniformContinuous_val : UniformContinuous (val : Positive M → M) := uniformContinuous_comap
+lemma uniformContinuous_val : UniformContinuous (val : Pos M → M) := uniformContinuous_comap
 
-end Positive
+end Pos
 
 @[fun_prop]
-lemma UniformContinuous.positiveMk {M X : Type*} [Zero M] [LT M] [PseudoMetricSpace M]
+lemma UniformContinuous.posMk {M X : Type*} [Zero M] [LT M] [PseudoMetricSpace M]
     [UniformSpace X] {f : X → M} (hf : UniformContinuous f) (hf₀ : ∀ x, 0 < f x) :
-    UniformContinuous fun x ↦ (⟨f x, hf₀ x⟩ : Positive M) :=
+    UniformContinuous fun x ↦ (⟨f x, hf₀ x⟩ : Pos M) :=
   uniformContinuous_comap' hf
 
 namespace MulOpposite

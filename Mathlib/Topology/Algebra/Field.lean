@@ -96,15 +96,15 @@ set_option fun_prop.projDefaultTransparency true in
 def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
     [IsStrictOrderedRing R] [PosMulReflectLT R]
     [TopologicalSpace R] [ContinuousInv₀ R] :
-    (Nonneg R)ˣ ≃ₜ Positive R where
+    (Nonneg R)ˣ ≃ₜ Pos R where
   __ := Nonneg.unitsEquivPos R
   continuous_toFun := by
-    rw [Positive.isInducing_val.continuous_iff]
+    rw [Pos.isInducing_val.continuous_iff]
     exact Nonneg.continuous_val.comp Units.continuous_val
   continuous_invFun := by
     rw [Units.continuous_iff]
     refine ⟨by fun_prop, ?_⟩
-    suffices Continuous fun (x : Positive R) ↦ (x⁻¹ : R) by
+    suffices Continuous fun (x : Pos R) ↦ (x⁻¹ : R) by
       simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def,
         Nonneg.unitsEquivPos] using this.nonnegMk fun x ↦ inv_nonneg.2 x.val_nonneg
     rw [continuous_iff_continuousAt]

@@ -28,7 +28,7 @@ namespace PNat
 variable (a b : ℕ+)
 
 instance instLocallyFiniteOrder : LocallyFiniteOrder ℕ+ :=
-  (Positive.orderIsoIoi (M := ℕ)).locallyFiniteOrder
+  (Pos.orderIsoIoi (M := ℕ)).locallyFiniteOrder
 
 theorem map_val_Icc : (Icc a b).map ⟨(↑), coe_injective⟩ = Icc (a : ℕ) b := by
   ext n

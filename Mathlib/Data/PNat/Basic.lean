@@ -116,7 +116,7 @@ subtraction, division and powers.
 -/
 @[simp, norm_cast, basify_simp ←]
 theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Positive.val_inj
+  Pos.val_inj
 
 @[simp, norm_cast, basify_op]
 theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=

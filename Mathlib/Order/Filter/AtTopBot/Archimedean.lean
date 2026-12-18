@@ -42,7 +42,7 @@ theorem tendsto_natCast_atTop_iff [Semiring R] [PartialOrder R] [IsStrictOrdered
 
 theorem PNat.tendsto_comp_val_iff {β : Type*} {f : ℕ → β} {l : Filter β} :
     Tendsto (fun x : ℕ+ => f x) atTop l ↔ Tendsto f atTop l := by
-  rw [← tendsto_comp_val_Ioi_atTop (a := (0 : ℕ)), ← (Positive.orderIsoIoi (M := ℕ)).map_atTop,
+  rw [← tendsto_comp_val_Ioi_atTop (a := (0 : ℕ)), ← (Pos.orderIsoIoi (M := ℕ)).map_atTop,
     tendsto_map'_iff]
   rfl
 

@@ -15,17 +15,17 @@ set_option doc.verso.suggestions false
 
 @[expose] public section
 
-/-- `ℕ+` is the type of positive natural numbers. It is defined as `Positive ℕ`,
+/-- `ℕ+` is the type of positive natural numbers. It is defined as `Pos ℕ`,
   and the VM representation of `ℕ+` is the same as `ℕ` because the proof
   is not stored. -/
-def PNat := Positive ℕ deriving DecidableEq
+def PNat := Pos ℕ deriving DecidableEq
 
 @[inherit_doc]
 notation "ℕ+" => PNat
 
 /-- The underlying natural number -/
 @[coe]
-def PNat.val : ℕ+ → ℕ := Positive.val
+def PNat.val : ℕ+ → ℕ := Pos.val
 
 instance coePNatNat : Coe ℕ+ ℕ :=
   ⟨PNat.val⟩
