@@ -9,9 +9,6 @@ public import Mathlib.Algebra.CharZero.AddMonoidHom
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Number fields
 

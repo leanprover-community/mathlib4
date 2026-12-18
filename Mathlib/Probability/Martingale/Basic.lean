@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Probability.Process.Stopping
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Martingales
 

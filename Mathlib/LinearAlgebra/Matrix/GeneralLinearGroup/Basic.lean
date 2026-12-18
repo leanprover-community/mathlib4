@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic lemmas about the general linear group `GL(n, R)`
 

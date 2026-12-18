@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The characteristic predicate of tensor product
 

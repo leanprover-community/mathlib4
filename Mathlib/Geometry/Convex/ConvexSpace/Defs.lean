@@ -15,9 +15,6 @@ public import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Positivity.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex spaces
 

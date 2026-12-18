@@ -13,9 +13,6 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Analysis.SpecialFunctions.GeneratingFunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bessel function
 

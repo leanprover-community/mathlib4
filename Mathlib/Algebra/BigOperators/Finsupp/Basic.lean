@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Data.Finsupp.Ext
 public import Mathlib.Data.Finsupp.Indicator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators for finsupps
 

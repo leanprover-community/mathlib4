@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Valuation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring of integers under a given valuation
 

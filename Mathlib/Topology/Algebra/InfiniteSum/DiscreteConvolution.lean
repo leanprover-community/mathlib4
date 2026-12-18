@@ -11,9 +11,6 @@ public import Mathlib.Data.Set.MulAntidiagonal
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete Convolution
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Nat.Units
 public import Mathlib.Algebra.GroupWithZero.Divisibility
 public import Mathlib.Algebra.GroupWithZero.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of `Nat.gcd`, `Nat.lcm`, and `Nat.Coprime`
 

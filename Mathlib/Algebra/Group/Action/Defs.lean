@@ -11,9 +11,6 @@ public import Mathlib.Logic.Function.Iterate
 
 import Mathlib.Tactic.Spread
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions of group actions
 
