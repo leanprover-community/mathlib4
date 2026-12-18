@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic Algebra
 

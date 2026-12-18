@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Real.Pi.Wallis
 
 import Mathlib.Tactic.AdaptationNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stirling's formula
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Connected.Clopen
 import Mathlib.Topology.Separation.Hausdorff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regular, normal, T₃, T₄ and T₅ spaces
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Sets.Compacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base changes among different families of neighbourhoods
 

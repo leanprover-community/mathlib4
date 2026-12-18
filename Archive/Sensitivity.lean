@@ -14,9 +14,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.Tactic.ApplyFun
 public import Mathlib.Tactic.FinCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Huang's sensitivity theorem
 

@@ -9,9 +9,6 @@ public import Mathlib.Topology.DenseEmbedding
 
 import Mathlib.Topology.Connected.TotallyDisconnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Stone-Čech compactification
 
 Construction of the Stone-Čech compactification using ultrafilters.

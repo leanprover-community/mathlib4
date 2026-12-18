@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Types.Coyoneda
 
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Enriched categories
 

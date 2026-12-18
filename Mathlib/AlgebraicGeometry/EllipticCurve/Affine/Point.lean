@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
 public import Mathlib.LinearAlgebra.FreeModule.Norm
 public import Mathlib.RingTheory.ClassGroup.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonsingular points and the group law in affine coordinates
 

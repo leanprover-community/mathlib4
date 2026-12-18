@@ -10,9 +10,6 @@ public import Mathlib.Analysis.RCLike.TangentCone
 public import Mathlib.Data.Bundle
 public import Mathlib.Geometry.Manifold.HasGroupoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `C^n` manifolds (possibly with boundary or corners)
 

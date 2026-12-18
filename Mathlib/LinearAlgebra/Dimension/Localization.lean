@@ -13,9 +13,6 @@ import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 import Mathlib.Algebra.Module.LocalizedModule.Submodule
 import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank of localization
 

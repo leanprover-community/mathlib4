@@ -13,9 +13,6 @@ import Mathlib.Analysis.Normed.Ring.InfiniteProd
 import Mathlib.NumberTheory.ModularForms.Basic
 import Mathlib.NumberTheory.ModularForms.DedekindEta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The modular discriminant Δ
 

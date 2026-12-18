@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 
 import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quadratic maps
 

@@ -11,9 +11,6 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.ContinuousMap.ContinuousSqrt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The exponential and logarithm based on the continuous functional calculus
 

@@ -18,9 +18,6 @@ public import Mathlib.Tactic.LinearCombination
 
 import Batteries.Classes.Cast
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `RCLike`: a typeclass for ℝ or ℂ
 

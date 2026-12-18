@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The successor case in the induction for Nöbeling's theorem
 

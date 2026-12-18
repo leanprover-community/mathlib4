@@ -10,9 +10,6 @@ public import Mathlib.Data.Num.Lemmas
 
 import Mathlib.Data.Int.Cast.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the `ZNum` representation of integers
 
