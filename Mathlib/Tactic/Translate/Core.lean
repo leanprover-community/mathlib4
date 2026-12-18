@@ -287,20 +287,24 @@ def updateDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
     throwError "`{t.attrName}` does not support mutually recursive declarations."
   let decl := srcDecl.updateName tgt
   let decl := decl.updateAll [tgt]
-  let mut type := decl.type
-  let mut value := decl.value! (allowOpaque := true)
-  if let some b := unfoldBoundaries? then
-    type ← b.insertBoundaries type t.attrName
-    value ← b.insertBoundaries value t.attrName (some type)
-  trace[translate_detail] "Value before translation:{indentExpr value}"
-  let (value', relevantArg₁) ← applyReplacementLambda t dont value
-  value ← reorderLambda reorder value'
-  if let some b := unfoldBoundaries? then
-    value ← b.unfoldInsertions value
+  let type ← match unfoldBoundaries? with
+    | some b => b.insertBoundaries decl.type t.attrName
+    | none => pure decl.type
+  let exposeBody := (← getEnv).hasExposedBody srcDecl.name
+  let (value, relevantArg₁) ← withExporting (isExporting := exposeBody) do
+    let mut value := decl.value! (allowOpaque := true)
+    if let some b := unfoldBoundaries? then
+      value ← b.insertBoundaries value t.attrName (some type)
+    trace[translate_detail] "Value before translation:{indentExpr value}"
+    let (value', relevantArg) ← applyReplacementLambda t dont value
+    value ← reorderLambda reorder value'
+    if let some b := unfoldBoundaries? then
+      value ← b.unfoldInsertions value
+    return (value, relevantArg)
   let decl := decl.updateValue value
   let (type', relevantArg₂) ← applyReplacementForall t dont <|
     GuessName.renameBinderNames (t.guessNameExt.getState (← getEnv)) rename type
-  type ← reorderForall reorder type'
+  let mut type ← reorderForall reorder type'
   if let some b := unfoldBoundaries? then
     type ← b.unfoldInsertions type
   return (decl.updateType type, .min relevantArg₁ relevantArg₂)
@@ -321,24 +325,22 @@ def updateAndAddDecl (t : TranslateData) (tgt : Name) (srcDecl : ConstantInfo)
   withOptions (Elab.async.set · false) do
   /- `addDecl` infers visibility from whether the name `tgt` is private, and exposure
   from the current value of `isExporting` (and whether the declaration is a theorem).
-  So, we use `withExporting (isExporting := exposeBody)` around `addDecl`.
-  We also need this around `updateDecl` to make sure all identifiers are recognized. -/
+  The signature is translated in the scope set by `transformDeclRec`. -/
   let exposeBody := (← getEnv).hasExposedBody srcDecl.name
-  let decl ← withExporting (isExporting := exposeBody) do←
-    if let some unfoldBoundaries := t.unfoldBoundaries? then
-      let env ← getEnv
-      -- First attempt to generate the translation without unfold boundaries.
-      let declAttempt ← updateDecl t tgt srcDecl reorder dont none rename
-      try
-        addDecl declAttempt.1.toDeclaration!
-        trace[translate_detail] "generating\n{tgt} : {declAttempt.1.type} :=\
-          {indentExpr <| declAttempt.1.value! (allowOpaque := true)}"
-        return declAttempt -- early return
-      catch _ =>
-        setEnv env
-        updateDecl t tgt srcDecl reorder dont (unfoldBoundaries.getState env) rename
-    else
-      updateDecl t tgt srcDecl reorder dont none rename
+  let decl ← if let some unfoldBoundaries := t.unfoldBoundaries? then
+    let env ← getEnv
+    -- First attempt to generate the translation without unfold boundaries.
+    let declAttempt ← updateDecl t tgt srcDecl reorder dont none rename
+    try
+      withExporting (isExporting := exposeBody) <| addDecl declAttempt.1.toDeclaration!
+      trace[translate_detail] "generating\n{tgt} : {declAttempt.1.type} :=\
+        {indentExpr <| declAttempt.1.value! (allowOpaque := true)}"
+      return declAttempt -- early return
+    catch _ =>
+      setEnv env
+      updateDecl t tgt srcDecl reorder dont (unfoldBoundaries.getState env) rename
+  else
+    updateDecl t tgt srcDecl reorder dont none rename
   let value := decl.1.value! (allowOpaque := true)
   trace[translate_detail] "generating\n{tgt} : {decl.1.type} :={indentExpr value}"
   try

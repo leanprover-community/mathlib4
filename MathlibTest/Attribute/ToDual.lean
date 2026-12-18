@@ -259,17 +259,12 @@ example (a b : β) :
 
 end
 
--- Unfolding a referenced proof can expose private helpers, including `simp` auxlemmas.
--- Boundary insertion must expand them before checking applications in the public scope.
-private theorem private_boundary_proof (a : α) : a ≤ a := le_refl a
+private theorem private_boundary_proof {p : Prop} (hp : p) : p := hp
 
-open Lean Meta Mathlib.Tactic.UnfoldBoundary in
-run_meta withExporting (isExporting := true) do
-  let info ← withoutExporting <| getConstInfo ``private_boundary_proof
-  forallTelescope info.type fun args _ => do
-    let e ← ({} : UnfoldBoundaries).insertBoundaries
-      (mkAppN (mkConst ``private_boundary_proof) args) `to_dual
-    check e
+@[to_dual ge_via_private]
+theorem le_via_private (a b : α) (h : a ≤ b) : a ≤ b := private_boundary_proof h
+
+example (a b : α) (h : b ≤ a) : b ≤ a := ge_via_private a b h
 
 -- The arguments to `h` have been introduced, and swapped:
 /--
