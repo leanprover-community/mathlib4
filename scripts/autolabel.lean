@@ -286,7 +286,7 @@ def mathlibUnlabelled : Array FilePath := #[
     "Mathlib" / "Std" ]
 
 /-- Checks if the folder `path` lies inside the folder `dir`. -/
-def _root_.System.FilePath.isPrefixOf (dir path : FilePath) : Bool :=
+def System.FilePath.isPrefixOf (dir path : FilePath) : Bool :=
   -- use `dir / ""` to prevent partial matching of folder names
   (dir / "").normalize.toString.isPrefixOf (path / "").normalize.toString
 
