@@ -316,6 +316,9 @@ jobs:
           SEED_REV: ${{ steps.seed.outputs.rev }}
         run: |
           cd pr-branch
+          # Lake writes the configuration of its `curl` calls in the temporary directory.
+          export TMPDIR="${PWD}/.lake/tmp"
+          mkdir -p "${TMPDIR}"
           lake env ../tools-branch/.lake/build/bin/cache get --lake-cache --scope="${SEED_REV}"
 
       - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
