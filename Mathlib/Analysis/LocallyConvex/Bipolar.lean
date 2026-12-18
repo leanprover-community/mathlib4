@@ -41,8 +41,8 @@ open scoped ComplexOrder
 variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommMonoid F] [Module 𝕜 F]
 variable (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
 
-variable [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
-  [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
+variable [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
+  [LocallyConvexSpace 𝕜 E]
 
 open IsCompatibleDual in
 /-- The **Bipolar Theorem**: let `E` be a locally convex space over `𝕜` and
@@ -68,7 +68,7 @@ theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
   represented as `B · y` for some `y : F`. -/
   by_contra hx'
   obtain ⟨f, u, hfu, hux⟩ := RCLike.geometric_hahn_banach_closed_point (𝕜 := 𝕜)
-    (convex_RCLike_iff_convex_real.mp absConvex_convexClosedHull.2)
+    absConvex_convexClosedHull.2
     isClosed_closedAbsConvexHull hx'
   have hu : 0 < u := by
     simpa using hfu 0 (absConvexHull_subset_closedAbsConvexHull zero_mem_absConvexHull)

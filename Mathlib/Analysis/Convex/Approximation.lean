@@ -57,8 +57,10 @@ theorem _root_.LowerSemicontinuousOn.isClosed_re_epigraph (hsc : IsClosed s)
 
 section RCLike
 
+open scoped ComplexOrder
+
 variable [AddCommGroup E] [Module ℝ E] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E] [IsTopologicalAddGroup E]
-  [ContinuousSMul 𝕜 E] [LocallyConvexSpace ℝ E]
+  [ContinuousSMul 𝕜 E] [LocallyConvexSpace 𝕜 E]
 
 /-- Let `φ : E → ℝ` be a convex and lower-semicontinuous function on a closed convex subset `s`. For
 any point `x ∈ s` and `a < φ x`, there exists a continuous affine linear function `f` in `E` such
@@ -69,7 +71,7 @@ lemma exists_affine_le_of_lt {x : E} {a : ℝ} (hx : x ∈ s) (hax : a < φ x) (
     ∃ (l : E →L[𝕜] 𝕜) (c : ℝ),
       s.domRestrict (re ∘ l) + const s c ≤ s.domRestrict φ ∧ re (l x) + c = a := by
   let A := { p : E × 𝕜 | p.1 ∈ s ∧ φ p.1 ≤ re p.2 }
-  obtain ⟨L, ⟨b, hLb⟩⟩ := geometric_hahn_banach_point_closed (𝕜 := 𝕜) hφcv.convex_re_epigraph
+  obtain ⟨L, ⟨b, hLb⟩⟩ := geometric_hahn_banach_point_closed (hφcv.convex_re_epigraph.rcLike 𝕜)
     (hφc.isClosed_re_epigraph hsc) (by simp [A, hax] : (x, ofReal a) ∉ A)
   let u := L.comp (.inl 𝕜 E 𝕜)
   let c := (re (L (0, 1)))⁻¹
