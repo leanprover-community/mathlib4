@@ -17,9 +17,6 @@ public import Mathlib.Tactic.Bound.Attribute
 import Mathlib.Algebra.Order.Monoid.OrderDual
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators on a finset in ordered groups
 
@@ -381,7 +378,7 @@ theorem abs_sum_of_nonneg {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftM
   rw [abs_of_nonneg (Finset.sum_nonneg hf)]
 
 set_option linter.deprecated false in
-@[deprecated abs_sum_of_nonneg (since := "2026-09-01")]
+@[deprecated abs_sum_of_nonneg +typeChanged (since := "2026-09-01")]
 theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftMono G]
     {f : ι → G} {s : Finset ι}
     (hf : ∀ i, 0 ≤ f i) : |∑ i ∈ s, f i| = ∑ i ∈ s, f i := by

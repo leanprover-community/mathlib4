@@ -58,7 +58,7 @@ written `≠ ∞` rather than `< ∞`. See `Ne.lt_top` and `ne_of_lt` to switch 
 
 ## References
 
-* [D. L. Cohn, *Measure Theory*][cohn2013measure]
+* {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_]
 
 ## Tags
 
@@ -86,7 +86,8 @@ sets with finite measure.
 
 The term "measure-dense" is justified by the fact that the approximating condition translates
 to the usual notion of density in the metric space made by constant indicators of measurable sets
-equipped with the `Lᵖ` norm. -/
+equipped with the `Lᵖ` norm.
+-/
 structure Measure.MeasureDense (μ : Measure X) (𝒜 : Set (Set X)) : Prop where
   /-- Each set has to be measurable. -/
   measurable : ∀ s ∈ 𝒜, MeasurableSet s
@@ -234,7 +235,7 @@ theorem Measure.MeasureDense.of_generateFrom_isSetAlgebra_finite [IsFiniteMeasur
                     toReal_sub_of_le (ha := measure_ne_top _ _)]
                   · apply lt_of_le_of_lt (sub_le_dist ..)
                     simp only [Finset.mem_range, Nat.lt_add_one_iff]
-                    exact (dist_comm (α := ℝ) .. ▸ hN N (le_refl N))
+                    exact (dist_comm (X := ℝ) .. ▸ hN N (le_refl N))
                   · exact measure_mono <| iUnion_subset <|
                       fun i ↦ iUnion_subset fun _ ↦ subset_iUnion f i
                   · exact iUnion_subset <| fun i ↦ iUnion_subset (fun _ ↦ subset_iUnion f i)
@@ -393,13 +394,11 @@ instance [CountablyGenerated X] [SFinite μ] : IsSeparable μ where
         rcases h𝒜.approx s ms this ε ε_pos with ⟨t, t_mem, ht⟩
         refine ⟨t ∩ μ.sigmaFiniteSet, ⟨t, t_mem, rfl⟩, ?_⟩
         have : μ (s ∆ (t ∩ μ.sigmaFiniteSet) \ μ.sigmaFiniteSet) = 0 := by
-          rw [sdiff_eq_compl_inter, inter_symmDiff_distrib_left, ← ENNReal.bot_eq_zero, eq_bot_iff]
+          rw [sdiff_eq_compl_inter, inter_symmDiff_distrib_left, ← nonpos_iff_eq_zero]
           calc
             μ ((μ.sigmaFiniteSetᶜ ∩ s) ∆ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)))
-              ≤ μ ((μ.sigmaFiniteSetᶜ ∩ s) ∪ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet))) :=
-                measure_mono symmDiff_subset_union
-            _ ≤ μ (μ.sigmaFiniteSetᶜ ∩ s) + μ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)) :=
-                measure_union_le _ _
+              ≤ μ (μ.sigmaFiniteSetᶜ ∩ s) + μ (μ.sigmaFiniteSetᶜ ∩ (t ∩ μ.sigmaFiniteSet)) := by
+                grw [symmDiff_subset_union, measure_union_le]
             _ = 0 := by
                 rw [inter_comm, ← μ.restrict_apply ms, hs, ← inter_assoc, inter_comm,
                   ← inter_assoc, inter_compl_self, empty_inter, measure_empty, zero_add]

@@ -15,7 +15,7 @@ In this file we define various instances related to groups for `FunLike` types.
 
 For example given a `FunLike F α β` with `IsMulApply F` and `Semigroup β`, then `F` is naturally
 a semigroup. Note that currently, these are not registered as instances, but only `abbrev`s to
-avoid long typeclass searches. See note [IsApply classes].
+avoid long typeclass searches. See {library_note}`IsApply classes`.
 
 Moreover, we define the homomorphism `FunLike.coeMulHom : F →* (a : α) → β a` that acts by coercion.
 This definition is mainly needed to define a module instance on `F`.
@@ -104,6 +104,18 @@ end MonoidHom
 end CoercionHom
 
 section GroupInstances
+
+/-- A `FunLike` type that satisfies `(f ^ n) x = f x ^ n` has unique roots
+if `β` has unique roots. -/
+@[to_additive /-- A `FunLike` type that satisfies `(n • f) x = n • f x` has unique div
+if `β` has unique div. -/]
+protected abbrev hasUniqueRoots [Monoid F] [∀ a, Monoid (β a)] [∀ a, HasUniqueRoots (β a)]
+    [IsPowApply ℕ F] :
+    HasUniqueRoots F where
+  pow_left_injective n hn a b h := by
+    refine DFunLike.ext _ _ fun x ↦ ?_
+    apply pow_left_injective hn
+    simp_rw [← pow_apply, h]
 
 variable [Mul F]
 

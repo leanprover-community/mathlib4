@@ -22,18 +22,13 @@ cochain complex using the norm map.
 
 * `Rep.tateNorm`: the map induced by the norm map from the zeroth term of the inhomogeneous chain
   complex to the zeroth term of the inhomogeneous cochain complex.
-
 * `tateComplex`: the Tate complex defined by connecting the inhomogeneous chain complex and
   cochain complex using the Tate norm.
-
 * `tateComplexFunctor`: the functor taking a representation of `G` to its Tate complex.
-
 * `tateCohomologyFunctor`: the functor taking a representation of `G` to its `n`-th Tate
   cohomology group.
-
 * `isoGroupCohomology`: the isomorphism between the `n`-th Tate cohomology and
   `n`-th group cohomology for `n : ℕ` non-zero.
-
 * `isoGroupHomology`: the isomorphism between the `-n-1`-th Tate cohomology and `n`-th group
   homology for `n : ℕ` non-zero.
 
@@ -63,10 +58,16 @@ open CategoryTheory groupCohomology groupHomology
 def Rep.tateNorm : (inhomogeneousChains M).X 0 ⟶ (inhomogeneousCochains M).X 0 :=
   (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom ≫ (cochainsIso₀ M).inv
 
+/-- The Tate norm composed with `cochainsIso₀` is `chainsIso₀` composed with the norm map. -/
+@[reassoc (attr := simp), elementwise (attr := simp)]
+lemma Rep.tateNorm_comp_cochainsIso₀_hom :
+    M.tateNorm ≫ (cochainsIso₀ M).hom = (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom := by
+  simp [tateNorm]
+
 lemma Rep.tateNorm_eq :
     M.tateNorm = ModuleCat.ofHom (Finsupp.lsum R fun _ ↦ LinearMap.pi fun _ ↦ M.ρ.norm) := by
   ext
-  simp_all [tateNorm, chainsIso₀, cochainsIso₀, Unique.eq_default]
+  simp [tateNorm, chainsIso₀, cochainsIso₀, Unique.eq_default]
 
 @[reassoc (attr := simp), elementwise]
 lemma Rep.norm_comp_d_eq_zero : M.norm.asHom.toModuleCatHom ≫ d₀₁ M = 0 := by
@@ -127,7 +128,7 @@ lemma tateComplex.map_add (f g : X ⟶ Y) : tateComplex.map (f + g) =
 
 variable (R G) in
 /-- The functor taking a representation of `G` to its Tate complex. -/
-@[simps]
+@[implicit_reducible, simps]
 def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
   obj M := tateComplex M
   map := tateComplex.map
@@ -136,6 +137,7 @@ def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
     rfl
 
 /-- The functor taking a representation of `G` to its `n`-th Tate cohomology group. -/
+@[implicit_reducible]
 def tateCohomologyFunctor (n : ℤ) : Rep R G ⥤ ModuleCat R :=
   tateComplexFunctor R G ⋙ HomologicalComplex.homologyFunctor _ _ n
 
@@ -147,7 +149,6 @@ namespace TateCohomology
 
 section Exact
 
-set_option backward.isDefEq.respectTransparency false in
 instance : (tateComplexFunctor R G).PreservesZeroMorphisms where
   map_zero X Y := by simp
 
@@ -223,7 +224,6 @@ lemma δ_naturality {X1 X2 : ShortComplex (Rep R G)}
     ((tateComplexFunctor R G).mapShortComplex.map F)
     (map_tateComplexFunctor_shortExact hX1) (map_tateComplexFunctor_shortExact hX2) i (i + 1) rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `n`-th Tate cohomology and `n`-th group cohomology for `n : ℕ`
 non-zero. -/
 def isoGroupCohomology (n : ℕ) [NeZero n] :
@@ -231,7 +231,6 @@ def isoGroupCohomology (n : ℕ) [NeZero n] :
   NatIso.ofComponents (fun M ↦ (tateComplexConnectData M).homologyIsoPos _ _ rfl) fun {X Y} f ↦ by
     simp [tateCohomologyFunctor, CochainComplex.ConnectData.homologyMap_map_of_eq_succ (n := n)]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `-n-1`-th Tate cohomology and `n`-th group homology for `n : ℕ`
 non-zero. -/
 def isoGroupHomology (m : ℤ) (n : ℕ) (hmn : m = -(n + 1)) [NeZero n] :
