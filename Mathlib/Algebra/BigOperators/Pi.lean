@@ -14,9 +14,6 @@ public import Mathlib.Algebra.Ring.Pi
 import Mathlib.Algebra.Group.IsApply
 import Mathlib.Data.Fintype.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators for Pi Types
 
