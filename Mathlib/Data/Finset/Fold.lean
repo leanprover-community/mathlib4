@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Multiset.Fold
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The fold operation for a commutative associative operation over a finset.
 -/
@@ -23,7 +26,7 @@ open Multiset
 
 variable {α β γ : Type*}
 
-/-! ### fold -/
+/-! ## fold -/
 
 section Fold
 
@@ -99,7 +102,7 @@ theorem fold_hom {op' : γ → γ → γ} [Std.Commutative op'] [Std.Associative
 
 theorem fold_disjUnion {s₁ s₂ : Finset α} {b₁ b₂ : β} (h) :
     (s₁.disjUnion s₂ h).fold op (b₁ * b₂) f = s₁.fold op b₁ f * s₂.fold op b₂ f :=
-  (congr_arg _ <| Multiset.map_add _ _ _).trans (Multiset.fold_add _ _ _ _ _)
+  (congr_arg _ <| Multiset.map_add _ _ _).trans (Multiset.fold_add ..)
 
 theorem fold_union_inter [DecidableEq α] {s₁ s₂ : Finset α} {b₁ b₂ : β} :
     ((s₁ ∪ s₂).fold op b₁ f * (s₁ ∩ s₂).fold op b₂ f) = s₁.fold op b₂ f * s₂.fold op b₁ f := by

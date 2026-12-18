@@ -74,7 +74,7 @@ lemma coeff_rTensorAlgEquiv_tmul (s : S) (p : MvPolynomial σ N) (d : σ →₀ 
 
 lemma coeff_rTensorAlgEquiv_monomial_tmul [DecidableEq σ] (e : σ →₀ ℕ) (s : S) (n : N)
     (d : σ →₀ ℕ) :
-    (rTensorAlgEquiv (s ⊗ₜ[R] monomial e n)).coeff d = if e = d then s ⊗ₜ[R] n else 0 := by
+    (rTensorAlgEquiv (s ⊗ₜ[R] monomial e n)).coeff d = if d = e then s ⊗ₜ[R] n else 0 := by
   simp [tmul_ite]
 
 @[deprecated "Now a syntactic tautology" (since := "2026-06-18")]

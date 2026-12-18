@@ -9,12 +9,15 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Bounds.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The natural numbers form a linear order
 
 This file contains the linear order instance on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## TODO
 

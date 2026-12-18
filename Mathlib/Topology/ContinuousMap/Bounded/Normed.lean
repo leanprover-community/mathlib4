@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inheritance of normed algebraic structures by bounded continuous functions
 
@@ -223,7 +226,7 @@ theorem nnDist_le_two_nnNorm (x y : α) : nnDist (f x) (f y) ≤ 2 * ‖f‖₊ 
 
 /-- The `nnNorm` of a function is controlled by the supremum of the pointwise `nnNorm`s. -/
 theorem nnNorm_le (C : ℝ≥0) : ‖f‖₊ ≤ C ↔ ∀ x : α, ‖f x‖₊ ≤ C :=
-  norm_le C.prop
+  norm_le C.val_nonneg
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_le := nnNorm_le
 
@@ -234,12 +237,12 @@ theorem nnNorm_const_le (b : β) : ‖const α b‖₊ ≤ ‖b‖₊ :=
 
 @[simp]
 theorem nnNorm_const_eq [Nonempty α] (b : β) : ‖const α b‖₊ = ‖b‖₊ :=
-  Subtype.ext <| norm_const_eq _
+  Nonneg.ext <| norm_const_eq _
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_const_eq := nnNorm_const_eq
 
 theorem nnNorm_eq_iSup_nnNorm : ‖f‖₊ = ⨆ x : α, ‖f x‖₊ :=
-  Subtype.ext <| (norm_eq_iSup_norm f).trans <| by simp_rw [val_eq_coe, NNReal.coe_iSup, coe_nnNorm]
+  Nonneg.ext <| (norm_eq_iSup_norm f).trans <| by simp_rw [val_eq_coe, NNReal.coe_iSup, coe_nnNorm]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_eq_iSup_nnnorm := nnNorm_eq_iSup_nnNorm
 
@@ -564,7 +567,7 @@ theorem coe_toContinuousMapₐ (f : α →ᵇ γ) : (f.toContinuousMapₐ 𝕜 :
 
 variable {𝕜} [SeminormedAddCommGroup β] [NormedSpace 𝕜 β]
 
-/-! ### Structure as normed module over scalar functions
+/-! ## Structure as normed module over scalar functions
 
 If `β` is a normed `𝕜`-space, then we show that the space of bounded continuous
 functions from `α` to `β` is naturally a module over the algebra of bounded continuous

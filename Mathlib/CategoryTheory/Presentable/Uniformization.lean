@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
 public import Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The uniformization theorem
 
@@ -19,7 +22,8 @@ which preserves `κ`-presentable objects.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -49,7 +53,7 @@ lemma Cardinal.SharplyLT.exists_retract_of_isCardinalPresentable
     (isColimit κ₁ κ₂ p) (𝟙 X)
   exact ⟨colimit κ₁ κ₂ p K,
     { i := i, r := colimit.π κ₁ κ₂ p K }, K.val,
-    inferInstance, K.prop.1, K.prop.2, ⟨.colimit (K.val.mono_coe.functor ⋙ p.diag)
+    inferInstance, K.prop.1, K.prop.2, ⟨.colimit (K.val.subtypeVal_monotone.functor ⋙ p.diag)
       (fun _ ↦ p.prop_diag_obj _)⟩⟩
 
 namespace CategoryTheory

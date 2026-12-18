@@ -13,7 +13,7 @@ set_option doc.verso.suggestions false
 /-!
 # Sequence of measurable functions associated to a sequence of a.e.-measurable functions
 
-We define here tools to prove statements about limits (infi, supr...) of sequences of
+We define here tools to prove statements about limits (`iInf`, `iSup`...) of sequences of
 `AEMeasurable` functions.
 Given a sequence of a.e.-measurable functions `f : ι → α → β` with hypothesis
 `hf : ∀ i, AEMeasurable (f i) μ`, and a pointwise property `p : α → (ι → β) → Prop` such that we

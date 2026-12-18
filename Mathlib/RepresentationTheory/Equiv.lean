@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructions of equivalences of representations
 
@@ -98,7 +101,7 @@ def freeLiftLEquiv (α : Type*) : ((free k G α).IntertwiningMap σ) ≃ₗ[k] (
   `α →₀ (V ⊗[k] W)`. -/
 def finsuppTensorLeft (α : Type*) :
     ((σ.finsupp α).tprod ρ).Equiv ((σ.tprod ρ).finsupp α) :=
-  open scoped Classical in .mk (TensorProduct.finsuppLeft _ _ _ _ _) fun g ↦ by
+  open scoped Classical in .mk (TensorProduct.finsuppLeft ..) fun g ↦ by
     ext; simp [TensorProduct.finsuppLeft_apply_tmul]
 
 lemma finsuppTensorLeft_apply_tmul {α : Type*} (f : α →₀ V) (w : W) :
@@ -119,7 +122,7 @@ lemma finsuppTensorLeft_symm_apply_single {α : Type*} (i : α) (v : V) (w : W) 
   `α →₀ (V ⊗[k] W)`. -/
 def finsuppTensorRight (α : Type*) :
     (σ.tprod (ρ.finsupp α)).Equiv ((σ.tprod ρ).finsupp α) :=
-  open scoped Classical in .mk (TensorProduct.finsuppRight _ _ _ _ _) fun g ↦ by
+  open scoped Classical in .mk (TensorProduct.finsuppRight ..) fun g ↦ by
     ext; simp [TensorProduct.finsuppRight_apply_tmul]
 
 lemma finsuppTensorRight_apply_tmul {α : Type*} (v : V) (f : α →₀ W) :

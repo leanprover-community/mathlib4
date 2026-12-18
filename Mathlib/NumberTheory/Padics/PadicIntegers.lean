@@ -10,11 +10,15 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
 import Mathlib.Tactic.Bound
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # p-adic integers
 
 This file defines the `p`-adic integers `ℤ_[p]` as the subtype of `ℚ_[p]` with norm `≤ 1`.
 We show that `ℤ_[p]`
+
 * is complete,
 * is nonarchimedean,
 * is a normed ring,
@@ -40,9 +44,9 @@ Coercions into `ℤ_[p]` are set up to work with the `norm_cast` tactic.
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 
@@ -186,6 +190,7 @@ def ofIntSeq (seq : ℕ → ℤ) (h : IsCauSeq (padicNorm p) fun n => seq n) : �
 /-! ### Instances
 
 We now show that `ℤ_[p]` is a
+
 * complete metric space
 * normed ring
 * integral domain

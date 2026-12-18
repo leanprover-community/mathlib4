@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 
 import Mathlib.Data.List.FinRange
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Additively-graded multiplicative structures
 
@@ -207,10 +210,12 @@ macro "apply_gmonoid_gnpowRec_zero_tac" : tactic => `(tactic| apply GMonoid.gnpo
 /-- A tactic to for use as an optional value for `GMonoid.gnpow_succ'`. -/
 macro "apply_gmonoid_gnpowRec_succ_tac" : tactic => `(tactic| apply GMonoid.gnpowRec_succ)
 
-/-- A graded version of `Monoid`
+/--
+A graded version of `Monoid`
 
 Like `Monoid.npow`, this has an optional `GMonoid.gnpow` field to allow definitional control of
-natural powers of a graded monoid. -/
+natural powers of a graded monoid.
+-/
 class GMonoid [AddMonoid ι] extends GMul A, GOne A where
   /-- Multiplication by `one` on the left is the identity -/
   one_mul (a : GradedMonoid A) : 1 * a = a
@@ -385,11 +390,13 @@ theorem List.dProdIndex_eq_map_sum (l : List α) (fι : α → ι) :
   | [] => simp
   | head::tail => simp [List.dProdIndex_eq_map_sum tail fι]
 
-/-- A dependent product for graded monoids represented by the indexed family of types `A i`.
+/--
+A dependent product for graded monoids represented by the indexed family of types `A i`.
 This is a dependent version of `(l.map fA).prod`.
 
 For a list `l : List α`, this computes the product of `fA a` over `a`, where each `fA` is of type
-`A (fι a)`. -/
+`A (fι a)`.
+-/
 def List.dProd (l : List α) (fι : α → ι) (fA : ∀ a, A (fι a)) : A (l.dProdIndex fι) :=
   l.foldrRecOn _ GradedMonoid.GOne.one fun _ x a _ => GradedMonoid.GMul.mul (fA a) x
 

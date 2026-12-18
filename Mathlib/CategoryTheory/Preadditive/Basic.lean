@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Module.NatInt
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preadditive categories
 
@@ -38,7 +41,7 @@ is simplified to `f ≫ g`.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 
 ## Tags
 
@@ -207,9 +210,9 @@ instance {X : C} : Ring (End X) :=
     neg_add_cancel := neg_add_cancel }
 
 instance moduleEndRight {X Y : C} : Module (End Y) (X ⟶ Y) where
-  smul_add _ _ _ := add_comp _ _ _ _ _ _
+  smul_add _ _ _ := add_comp ..
   smul_zero _ := zero_comp
-  add_smul _ _ _ := comp_add _ _ _ _ _ _
+  add_smul _ _ _ := comp_add ..
   zero_smul _ := comp_zero
 
 to_dual_name_hint Mono Epi, ι π, Lift Desc
