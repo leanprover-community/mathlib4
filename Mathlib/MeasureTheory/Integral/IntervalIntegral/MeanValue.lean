@@ -12,6 +12,9 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.MeanValue
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # First and second mean value theorems for interval integrals
 
@@ -20,31 +23,33 @@ We prove versions of the first and second mean value theorems for interval integ
 ## Main results
 
 First mean value theorem
+
 * `exists_eq_const_mul_intervalIntegral_of_ae_nonneg` (a.e. nonnegativity of `g` on `s`):
     `∃ c ∈ uIcc a b, (∫ x in a..b, f x * g x ∂μ) = f c * (∫ x in a..b, g x ∂μ)`.
 * `exists_eq_const_mul_intervalIntegral_of_nonneg` (pointwise nonnegativity of `g` on `s`):
     `∃ c ∈ uIcc a b, (∫ x in a..b, f x * g x ∂μ) = f c * (∫ x in a..b, g x ∂μ)`.
 
 Second mean value theorem
+
 * `exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn`
   For nonnegative and nonincreasing `f : ℝ → ℝ` and integrable `g : ℝ → ℝ` on `Icc a b`:
     `∃ ξ ∈ Icc a b, ∫ x in a..b, f x * g x = f a * ∫ x in a..ξ, g x`
 * `exists_eq_const_mul_intervalIntegral_of_nonneg_of_monotoneOn` (nondecreasing variant)
 
 A vector-valued inequality variant of the second mean value theorem
+
 * `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn`
   Let `E` be a real Banach space. For nonnegative and nonincreasing
   `f : ℝ → ℝ` and integrable `g : ℝ → E` on `Icc a b`:
   `∃ ξ ∈ Icc a b, ‖∫ x in a..b, f x • g x‖ ≤ f a * ‖∫ x in a..ξ, g x‖`
 * `exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_monotoneOn` (nondecreasing variant)
 
-
 ## References
 
-* [V. A. Zorich, *Mathematical Analysis I*][zorich2015],
+* {cite "zorich2015"}[V. A. Zorich, _Mathematical Analysis I_],
     Thm. 5 (First mean-value theorem for the integral).
-* <https://proofwiki.org/wiki/Mean_Value_Theorem_for_Integrals/Generalization>
-* [E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 5th edition][WW21]
+* {url}`https://proofwiki.org/wiki/Mean_Value_Theorem_for_Integrals/Generalization`
+* {cite "WW21"}[E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_]
     p. 63
 
 ## Tags
@@ -64,7 +69,7 @@ section First
 
 variable {μ : Measure ℝ}
 
-/-- **First mean value theorem for interval integrals (arbitrary measure, a.e. nonnegativity).**
+/-- *First mean value theorem for interval integrals (arbitrary measure, a.e. nonnegativity).*
 Let `f g : ℝ → ℝ` and let `μ` be a measure on `ℝ`. Assume that `f` is continuous on `uIcc a b`,
 that `g` is interval integrable on `a..b` w.r.t. `μ`, and that `g ≥ 0` a.e. on `Ι a b` w.r.t.
 `μ.restrict (Ι a b)`. Then
@@ -94,7 +99,7 @@ theorem exists_eq_const_mul_intervalIntegral_of_ae_nonneg
     simpa [intervalIntegral.integral_of_le hab.le, hs] using h
   exact ⟨c, mem_of_subset_of_mem hs' hc, h'⟩
 
-/-- **First mean value theorem for interval integrals (arbitrary measure, nonnegativity).**
+/-- *First mean value theorem for interval integrals (arbitrary measure, nonnegativity).*
 Let `f g : ℝ → ℝ` and let `μ` be a measure on `ℝ`. Assume that `f` is continuous on `uIcc a b`,
 that `g` is interval integrable on `a..b` w.r.t. `μ`, and that `g ≥ 0` on `Ι a b`. Then
 `∃ c ∈ uIcc a b, (∫ x in a..b, f x * g x ∂μ) = f c * (∫ x in a..b, g x ∂μ)`. -/
@@ -111,7 +116,7 @@ end First
 
 section Second
 
-/-- **Second mean value theorem for interval integrals** with a nonnegative antitone weight. -/
+/-- *Second mean value theorem for interval integrals* with a nonnegative antitone weight. -/
 theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn
     (hab : a ≤ b) (hf : 0 ≤ f b) (hf_mon : AntitoneOn f (Icc a b))
     (hg : IntervalIntegrable g volume a b) :
@@ -183,7 +188,7 @@ theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_antitoneOn
   obtain ⟨ξ, hξ, hGξ⟩ := (isPreconnected_Icc.intermediate_value hξmin hξmax hGcont) hy_mem
   exact ⟨ξ, hξ, by grind⟩
 
-/-- **Second mean value theorem for interval integrals** with a nonnegative monotone weight. -/
+/-- *Second mean value theorem for interval integrals* with a nonnegative monotone weight. -/
 theorem exists_eq_const_mul_intervalIntegral_of_nonneg_of_monotoneOn
     (hab : a ≤ b) (hf : 0 ≤ f a) (hf_mon : MonotoneOn f (Icc a b))
     (hg : IntervalIntegrable g volume a b) :
@@ -225,9 +230,9 @@ theorem exists_le_const_mul_norm_intervalIntegral_of_nonneg_of_antitoneOn
     _ = ∫ x in a..b, f x * L (g x) := by rw [← L.intervalIntegral_comp_comm hfg_interval]; simp
     _ = f a * ∫ x in a..ξ, L (g x) := hξ_eq
     _ = f a * L (∫ x in a..ξ, g x) := by rw [L.intervalIntegral_comp_comm hg_aξ]
-    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := mul_le_mul_of_nonneg_left
-      ((le_abs_self _).trans <| by simpa using
-        (L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x))) hfa
+    _ ≤ f a * ‖∫ x in a..ξ, g x‖ := by
+      gcongr
+      exact (le_abs_self _).trans <| by simpa using L.le_of_opNorm_le hL_norm (∫ x in a..ξ, g x)
 
 /-- An inequality version of the second mean value theorem for interval integrals
 for vector-valued functions with a nonnegative monotone weight.

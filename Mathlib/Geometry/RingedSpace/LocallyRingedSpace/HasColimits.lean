@@ -10,16 +10,23 @@ public import Mathlib.Geometry.RingedSpace.OpenImmersion
 
 import Mathlib.CategoryTheory.Limits.Types.Coequalizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Colimits of LocallyRingedSpace
 
 We construct the explicit coproducts and coequalizers of `LocallyRingedSpace`.
 It then follows that `LocallyRingedSpace` has all colimits, and
 `forgetToSheafedSpace` preserves them.
+
+## References
+
+* {cite "demazuregabriel1970"}[M. Demazure, P. Gabriel,
+  _Groupes algébriques. Tome I: Géométrie algébrique, généralités, groupes commutatifs_]
 -/
 
 @[expose] public section
-
 
 namespace AlgebraicGeometry
 
@@ -147,11 +154,11 @@ theorem coequalizer_π_app_isLocalHom
   · apply isLocalHom_of_isIso
 
 /-!
-We roughly follow the construction given in [MR0302656]. Given a pair `f, g : X ⟶ Y` of morphisms
-of locally ringed spaces, we want to show that the stalk map of
-`π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
-`coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of
-locally ringed space.
+We roughly follow the construction given in {cite "demazuregabriel1970"}[Demazure–Gabriel 1970].
+Given a pair `f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want to show that the stalk
+map of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
+`coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of locally
+ringed space.
 
 Given a germ `⟨U, s⟩` of `x : coequalizer f g` such that `π꙳ x : Y` is invertible, we ought to show
 that `⟨U, s⟩` is invertible. That is, there exists an open set `U' ⊆ U` containing `x` such that the
@@ -163,7 +170,6 @@ Since `f ⁻¹' V = Y.basic_open (f ≫ π)꙳ x = Y.basic_open (g ≫ π)꙳ x 
 This shows that `π '' V` is indeed open, and `s` is invertible on `π '' V` as the components of `π꙳`
 are local ring homs.
 -/
-
 
 variable (U : Opens (coequalizer f.toShHom g.toShHom).carrier)
 variable (s : (coequalizer f.toShHom g.toShHom).presheaf.obj (op U))

@@ -3,7 +3,9 @@ Copyright (c) 2024 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Eugster, Damiano Testa
 -/
-import Lean.Elab.Command
+module
+
+meta import Lean.Elab.Command
 import Cli.Basic
 
 /-!
@@ -149,6 +151,7 @@ run_cmd
 
 /--
 A `LabelData` consists of the
+
 * The `dirs` field is the array of all "root paths" such that a modification in a file contained
   in one of these paths should be labelled with `label`.
 * The `exclusions` field is the array of all "root paths" that are excluded, among the

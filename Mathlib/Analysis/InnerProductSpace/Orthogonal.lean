@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Subspace
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Orthogonal complements of submodules
 
@@ -251,7 +254,6 @@ In this section we define `Submodule.IsOrtho U V`, denoted as `U ⟂ V`.
 
 The API roughly matches that of `Disjoint`.
 -/
-
 
 namespace Submodule
 

@@ -11,7 +11,10 @@ public meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypothe
 public meta import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Basic
 public meta import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Hypotheses
 
-import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The `dyadic_interval` tactic
@@ -26,7 +29,8 @@ open Lean.Parser.Tactic
 
 namespace Inclusion
 
-/-- `dyadic_interval` proves real number equalities, inequalities and interval memberships by
+/--
+`dyadic_interval` proves real number equalities, inequalities and interval memberships by
 approximating as an interval of dyadic rational numbers.
 
 This tactic is implemented as a family for the `inclusion` tactic: `dyadic_interval` is the same as

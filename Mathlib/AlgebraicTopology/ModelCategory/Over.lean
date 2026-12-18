@@ -26,7 +26,6 @@ from `Mathlib.CategoryTheory.Limits.Constructions.Over.Basic`, the verification
 of the axioms is straightforward.)
 
 We also proceed to the dual construction for `Under` categories.
-
 -/
 
 public section

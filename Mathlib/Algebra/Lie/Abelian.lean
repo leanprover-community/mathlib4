@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Lie.IdealOperations
 public import Mathlib.Algebra.Lie.OfAssociative
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Trivial Lie modules and Abelian Lie algebras
 
@@ -32,7 +35,6 @@ lie algebra, abelian, commutative, center
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 

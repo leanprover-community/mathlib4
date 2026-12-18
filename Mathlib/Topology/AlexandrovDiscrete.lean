@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.NhdsKer
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Alexandrov-discrete topological spaces
 
@@ -15,7 +18,7 @@ This file defines Alexandrov-discrete spaces, aka finitely generated spaces.
 
 A space is Alexandrov-discrete if the (arbitrary) intersection of open sets is open. As such,
 the intersection of all neighborhoods of a set is a neighborhood itself. Hence every set has a
-minimal neighborhood, which we call the *neighborhoods kernel* of the set.
+minimal neighborhood, which we call the _neighborhoods kernel_ of the set.
 
 ## Main declarations
 
@@ -32,7 +35,7 @@ open Filter Set TopologicalSpace Topology
 
 /-- A topological space is **Alexandrov-discrete** or **finitely generated** if the intersection of
 a family of open sets is open. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000090]
 class AlexandrovDiscrete (α : Type*) [TopologicalSpace α] : Prop where
   /-- The intersection of a family of open sets is an open set. Use `isOpen_sInter` in the root
   namespace instead. -/

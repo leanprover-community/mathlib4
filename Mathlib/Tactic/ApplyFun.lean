@@ -9,6 +9,9 @@ public meta import Mathlib.Lean.Expr.Basic
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `apply_fun` tactic.
 
@@ -199,9 +202,8 @@ Apply a function to an equality or inequality in either a local hypothesis or th
   `apply_fun f` will replace the goal with `f a ≤ f b`.
   If `f` is anything else (e.g. just a function, or an `Equiv`), `apply_fun` will fail.
 
-
 Typical usage is:
-```lean
+```code lean
 open Function
 
 example (X Y Z : Type) (f : X → Y) (g : Y → Z) (H : Injective <| g ∘ f) :

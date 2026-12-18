@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.MeasureTheory.Group.LIntegral
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lebesgue measure on the real line and on `ℝⁿ`
 
@@ -30,7 +33,6 @@ additive Haar measure on a finite-dimensional real vector space.
 
 @[expose] public section
 
-
 assert_not_exists MeasureTheory.integral
 
 noncomputable section
@@ -42,9 +44,8 @@ open ENNReal (ofReal)
 open scoped ENNReal NNReal Topology
 
 /-!
-### Definition of the Lebesgue measure and lengths of intervals
+## Definition of the Lebesgue measure and lengths of intervals
 -/
-
 
 namespace Real
 
@@ -61,7 +62,7 @@ theorem volume_eq_stieltjes_id : (volume : Measure ℝ) = StieltjesFunction.id.m
             sub_sub_sub_cancel_right, StieltjesFunction.measure_Ioo, StieltjesFunction.id_leftLim,
             StieltjesFunction.id_apply, id, preimage_const_add_Ioo]⟩
   have A : StieltjesFunction.id.measure (stdOrthonormalBasis ℝ ℝ).toBasis.parallelepiped = 1 := by
-    change StieltjesFunction.id.measure (parallelepiped (stdOrthonormalBasis ℝ ℝ)) = 1
+    change StieltjesFunction.id.measure (parallelepiped ℝ (stdOrthonormalBasis ℝ ℝ)) = 1
     rcases parallelepiped_orthonormalBasis_one_dim (stdOrthonormalBasis ℝ ℝ) with (H | H) <;>
       simp only [H, StieltjesFunction.measure_Icc, StieltjesFunction.id_apply, id, tsub_zero,
         StieltjesFunction.id_leftLim, sub_neg_eq_add, zero_add, ENNReal.ofReal_one]
@@ -229,9 +230,8 @@ theorem _root_.Filter.Eventually.volume_pos_of_nhds_real {p : ℝ → Prop} {a :
   simpa [-mem_Ioo] using hx.1.trans hx.2
 
 /-!
-### Volume of a box in `ℝⁿ`
+## Volume of a box in `ℝⁿ`
 -/
-
 
 theorem volume_Icc_pi {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i) := by
   rw [← pi_univ_Icc, volume_pi_pi]
@@ -300,9 +300,8 @@ theorem volume_pi_le_diam_pow (s : Set (ι → ℝ)) : volume s ≤ ediam s ^ Fi
       simp only [ENNReal.coe_one, one_mul, Finset.prod_const, Fintype.card]
 
 /-!
-### Images of the Lebesgue measure under multiplication in ℝ
+## Images of the Lebesgue measure under multiplication in ℝ
 -/
-
 
 theorem smul_map_volume_mul_left {a : ℝ} (h : a ≠ 0) :
     ENNReal.ofReal |a| • Measure.map (a * ·) volume = volume := by
@@ -347,9 +346,8 @@ theorem volume_preimage_mul_right {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
     _ = ENNReal.ofReal (abs a⁻¹) * volume s := by rw [map_volume_mul_right h]; rfl
 
 /-!
-### Images of the Lebesgue measure under translation/linear maps in ℝⁿ
+## Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 -/
-
 
 open Matrix
 
