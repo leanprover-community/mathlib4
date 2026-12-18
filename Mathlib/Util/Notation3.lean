@@ -378,12 +378,22 @@ partial def mkExprMatcher (stx : Term) (boundNames : Array Name) :
       catch e =>
         -- Tactic blocks often fail on the pattern, since it contains free variables in place of
         -- the notation's arguments. They usually produce proofs, which `exprToMatcher` does not
-        -- match anyway, so we try again with all tactic blocks replaced by holes.
+        -- match anyway, so we try again with all tactic blocks replaced by named holes.
+        let holes ← IO.mkRef #[]
         let stx' : Term := ⟨← stx.raw.replaceM fun s => do
-          if s.isOfKind ``Parser.Term.byTactic then return some (← `(_)) else return none⟩
+          unless s.isOfKind ``Parser.Term.byTactic do return none
+          let n ← mkFreshUserName `h
+          holes.modify (·.push n)
+          return some (← `(?$(mkIdent n)))⟩
         try
-          if stx' == stx then throw e
-          Term.elabPattern stx' none
+          if (← holes.get).isEmpty then throw e
+          let patt ← Term.elabPattern stx' none
+          -- The holes are matched by `matchProof` if they are proofs, but they would match
+          -- anything if they were data, so we only accept the result if all holes are proofs.
+          for n in ← holes.get do
+            let some mvarId := (← getMCtx).findUserName? n | continue
+            unless ← isProof (.mvar mvarId) do throw e
+          pure patt
         catch _ =>
           logException e
           trace[notation3] "Could not elaborate pattern{indentD stx}\nError: {e.toMessageData}"
