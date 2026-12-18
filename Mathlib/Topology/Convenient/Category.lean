@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.Topology.Convenient.ContinuousMapGeneratedBy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of `X`-generated spaces
 
@@ -29,8 +32,8 @@ structure on `GeneratedByTopCat X` under suitable assumptions (TODO @joelriou).
 
 ## References
 
-* [Martín Escardó, Jimmie Lawson and Alex Simpson, *Comparing Cartesian closed
-  categories of (core) compactly generated spaces*][escardo-lawson-simpson-2004]
+* {cite "escardo-lawson-simpson-2004"}[M. Escardó, J. Lawson, A. Simpson,
+  _Comparing Cartesian closed categories of (core) compactly generated spaces_]
 -/
 
 @[expose] public section
@@ -85,6 +88,7 @@ end GeneratedByTopCat
 
 /-- Let `X i` be a family of topological spaces. This is the type of objects
 in a category ` ContinuousGeneratedByCat X` where:
+
 * objects are topological spaces;
 * morphisms are `X`-continuous maps. -/
 structure ContinuousGeneratedByCat (X : ι → Type u) [∀ i, TopologicalSpace (X i)] where

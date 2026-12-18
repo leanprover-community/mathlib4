@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Triangulated.TriangleShift
 
 import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Pretriangulated Categories
 
@@ -45,6 +48,7 @@ variable (C : Type u) [Category.{v} C] [HasZeroObject C] [HasShift C ℤ] [Pread
 
 /-- A preadditive category `C` with an additive shift, and a class of "distinguished triangles"
 relative to that shift is called pretriangulated if the following hold:
+
 * Any triangle that is isomorphic to a distinguished triangle is also distinguished.
 * Any triangle of the form `(X,X,0,id,0,0)` is distinguished.
 * For any morphism `f : X ⟶ Y` there exists a distinguished triangle of the form `(X,Y,Z,f,g,h)`.
@@ -59,6 +63,7 @@ relative to that shift is called pretriangulated if the following hold:
     X' ───> Y' ───> Z' ───> X'⟦1⟧
         f'      g'      h'
   ```
+
   where the left square commutes, and whose rows are distinguished triangles,
   there exists a morphism `c : Z ⟶ Z'` such that `(a,b,c)` is a triangle morphism.
 -/

@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The square zero ideal of the trivial square-zero extension
 
-- `TrivSqZeroExt.kerIdeal`: the ideal in the trivial square-zero extension
+* `TrivSqZeroExt.kerIdeal`: the ideal in the trivial square-zero extension
 
-- `TrivSqZeroExt.kerIdeal_sq `: this ideal has square zero.
+* `TrivSqZeroExt.kerIdeal_sq `: this ideal has square zero.
 -/
 
 @[expose] public section
@@ -26,12 +29,12 @@ variable (R M : Type*)
   [CommSemiring R] [AddCommMonoid M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M]
 
 /-- The kernel of the `AlgHom` `fstHom R R M` -/
-def kerIdeal : Ideal (TrivSqZeroExt R M) := RingHom.ker (fstHom R R M)
+def kerIdeal : Ideal (TrivSqZeroExt R M) := RingHom.ker (fstHom R R M : TrivSqZeroExt R M →+* R)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem mem_kerIdeal_iff_inr (x : TrivSqZeroExt R M) : x ∈ kerIdeal R M ↔ x = inr x.snd := by
   obtain ⟨r, m⟩ := x
-  simp only [kerIdeal, RingHom.mem_ker, fstHom_apply, fst_mk]
+  simp only [kerIdeal, RingHom.mem_ker, RingHom.coe_coe, fstHom_apply, fst_mk]
   exact ⟨fun hr => by rw [hr]; rfl, fun hrm => by rw [← fst_mk r m, hrm, fst_inr]⟩
 
 @[simp] theorem kerIdeal_sq : kerIdeal R M ^ 2 = ⊥ := by

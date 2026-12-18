@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Swapping limits and derivatives via uniform convergence
 
@@ -29,7 +32,7 @@ _uniformly_. The formal statement appears as `hasFDerivAt_of_tendstoLocallyUnifo
   `g` (resp. `g'`) be the limiting function of the `f` (resp. `g'`). Then `f'` is the derivative of
   `g` on a neighborhood of `x`
 * `hasFDerivAt_of_tendstoUniformlyOn`: An often-easier-to-use version of the above theorem when
-  *all* the derivatives exist and functions converge on a common open set and the derivatives
+  _all_ the derivatives exist and functions converge on a common open set and the derivatives
   converge uniformly there.
 
 Each of the above statements also has variations that support `deriv` instead of `fderiv`.
@@ -47,19 +50,16 @@ That is, we want to prove something like:
 
 To do so, we will need to introduce a pair of quantifiers
 
-```lean
-∀ ε > 0, ∃ N, ∀ n ≥ N, ∃ δ > 0, ∀ y ∈ B_δ(x), |y - x|⁻¹ * |(g y - g x) - g' x (y - x)| < ε.
-```
 
 So how do we write this in terms of filters? Well, the initial definition of the derivative is
 
-```lean
+```code lean
 tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
 There are two ways we might introduce `n`. We could do:
 
-```lean
+```code lean
 ∀ᶠ (n : ℕ) in atTop, Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
@@ -67,7 +67,7 @@ but this is equivalent to the quantifier order `∃ N, ∀ n ≥ N, ∀ ε > 0, 
 which _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is _not_ equivalent to it. On the other hand, we might
 try
 
-```lean
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop ×ˢ 𝓝 x) (𝓝 0)
 ```
 
@@ -77,7 +77,7 @@ again _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is not equivalent to it.
 So to get the quantifier order we want, we need to introduce a new filter construction, which we
 call a "curried filter"
 
-```lean
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop.curry (𝓝 x)) (𝓝 0)
 ```
 
@@ -166,7 +166,8 @@ theorem uniformCauchySeqOnFilter_of_fderiv (hf' : UniformCauchySeqOnFilter f' l 
           by simp,
           fun {n} hn {y} _ => by simpa [norm_sub_rev, dist_eq_norm] using ht' _ hn.1 _ hn.2⟩
 
-/-- A variant of the second fundamental theorem of calculus (FTC-2): If a sequence of functions
+/--
+A variant of the second fundamental theorem of calculus (FTC-2): If a sequence of functions
 between real or complex normed spaces are differentiable on a ball centered at `x`, they
 form a Cauchy sequence _at_ `x`, and their derivatives are Cauchy uniformly on the ball, then the
 functions form a uniform Cauchy sequence on the ball.

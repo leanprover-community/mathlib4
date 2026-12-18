@@ -11,6 +11,9 @@ public import Mathlib.Topology.MetricSpace.Perfect
 
 import Mathlib.Topology.Separation.CountableSeparatingOn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Borel sigma-algebra on Polish spaces
 
@@ -89,12 +92,14 @@ Instead one should use `letI := upgradeStandardBorel α`. -/
 class UpgradedStandardBorel extends MeasurableSpace α, TopologicalSpace α,
   BorelSpace α, PolishSpace α
 
-/-- Use as `letI := upgradeStandardBorel α` to endow a standard Borel space `α` with
+/--
+Use as `letI := upgradeStandardBorel α` to endow a standard Borel space `α` with
 a compatible Polish topology.
 
 Warning: following this with `borelize α` will cause an error. Instead, one can
 rewrite with `eq_borel_upgradeStandardBorel α`.
-TODO: fix the corresponding bug in `borelize`. -/
+TODO: fix the corresponding bug in `borelize`.
+-/
 @[instance_reducible]
 noncomputable
 def upgradeStandardBorel [MeasurableSpace α] [h : StandardBorelSpace α] :
@@ -182,7 +187,8 @@ in `analyticSet_iff_exists_polishSpace_range`.
 
 Warning: these are analytic sets in the context of descriptive set theory (which is why they are
 registered in the namespace `MeasureTheory`). They have nothing to do with analytic sets in the
-context of complex analysis. -/
+context of complex analysis.
+-/
 @[no_expose] def AnalyticSet (s : Set α) : Prop :=
   s = ∅ ∨ ∃ f : (ℕ → ℕ) → α, Continuous f ∧ range f = s
 
@@ -1166,7 +1172,7 @@ theorem MeasureTheory.IsZeroOneMeasure.exists_eq_dirac
     have : μ {x₀} ≤ μ s := measure_mono (μ := μ) (by grind)
     rw [← hx₀, hBn] at this
     simp_all
-  · simp [h]
+  · simp [Measure.dirac_apply' _ hs, h]
     have : μ s ≤ μ {x₀}ᶜ := measure_mono (μ := μ) (by grind)
     rw [← hx₀, measure_compl mBn (by simp), MeasureTheory.measure_univ, hBn] at this
     simp_all
