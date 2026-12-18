@@ -26,6 +26,20 @@ variable (F : QPF.{uA, uB})
 
 section Fix
 
+/--
+The initial algebra of `F`. This is a type `F.Fix` equipped with a map
+`mk : F F.Fix → F.Fix`, and furthermore is _universal_ for this property,
+meaning if `α` is any other type with a map `f : F α → α` then there is a unique map
+`rec f : F.Fix → α` such that the square
+```
+                     mk
+             F F.Fix → F F.Fix
+  F.map (rec f) ↓       ↓ rec f
+               F α   →  α
+                     f
+```
+commutes.
+-/
 def Fix : Type (max uA uB) :=
   Quot fun u v => ∀ r : F.P.W → F.P.W → Prop, (∀ (x y : F.P F.P.W),
       F.map (Quot.mk r) (.mk x) = F.map (Quot.mk r) (.mk y) → r (.mk x) (.mk y)) → r u v
@@ -33,6 +47,7 @@ def Fix : Type (max uA uB) :=
 namespace Fix
 variable {F}
 
+/-- Construct an element of `F.Fix` by providing an element of `F F.Fix`. -/
 def mk (x : F F.Fix) : F.Fix :=
   QPF.Obj.lift (fun x => Quot.mk _ (.mk (F.P.map Quot.out x)))
     (fun x y hxy => Quot.sound fun r hr => by
@@ -40,6 +55,9 @@ def mk (x : F F.Fix) : F.Fix :=
       apply hr
       rw [← F.map_mk, ← F.map_mk, hxy]) x
 
+/-- Destruct an element of `F.Fix` by providing a type `α` along with a map `f : F α → α`.
+`rec f` is then the unique map `F.Fix → α`
+satisfying `rec f (mk x) = f (F.map (rec f) x)`. -/
 def rec {α : Type u} (f : F α → α) (x : F.Fix) : α :=
   Quot.lift (fun x => PFunctor.W.rec (fun c => (f (.mk c))) x)
     (fun a b hab => by
@@ -55,9 +73,13 @@ theorem rec_mk {α : Type u} (f : F α → α) (x : F F.Fix) : rec f (.mk x) = f
   rw [PFunctor.W.rec_mk, F.P.map_map, ← F.map_mk, Function.comp_def]
   exact congr(f (F.map (fun c => rec f $(Quot.out_eq c)) (.mk x)))
 
+/-- Induction principle for `F.Fix`: to prove a property holds of all `t : F.Fix`, it suffices to
+show it holds for every `mk p` assuming an induction hypothesis that it holds for all
+the "elements" of `p`. The induction hypothesis is implemented by
+letting the type of `p` be `F { x // motive x }`. -/
 @[elab_as_elim]
 theorem induction {motive : F.Fix → Prop}
-    (mk : ∀ p : F {x | motive x}, motive (.mk (F.map Subtype.val p))) :
+    (mk : ∀ p : F { x // motive x }, motive (.mk (F.map Subtype.val p))) :
     ∀ t, motive t :=
   Quot.ind (PFunctor.W.induction fun p hp => by
     refine congr(motive $(?_)).mp <| mk (.mk (.mk p.fst fun i => ⟨Quot.mk _ (p.snd i), hp i⟩))
@@ -68,6 +90,7 @@ theorem induction {motive : F.Fix → Prop}
     funext i
     exact congr(Quot.map id (fun a b hab => hab r hr) $(Quot.out_eq (Quot.mk _ (p.snd i)))))
 
+/-- Destruct an element of `F.Fix` into an `F F.Fix`. -/
 def dest (x : F.Fix) : F F.Fix := rec (F.map mk) x
 
 @[simp]
@@ -83,13 +106,15 @@ theorem dest_mk (x : F F.Fix) : (mk x).dest = x := by
   rw [rec_mk, F.map_map]
   exact congr(F.map (fun c => $(mk_dest c)) x).trans (F.map_id_apply x)
 
+/-- If `α` is a type equipped with a map `F α → α`, then `rec f` is the unique
+map `F.Fix → α` satisfying `rec f (mk x) = f (F.map (rec f) x)`. -/
 theorem mk_uniq {α : Type u} (f : F α → α) (g : F.Fix → α)
     (hg : ∀ x, g (.mk x) = f (F.map g x)) :
     g = rec f := by
   funext x
   induction x using induction with | mk p
   rw [hg, F.map_map, Function.comp_def, rec_mk, F.map_map, Function.comp_def,
-    funext fun c : {x | g x = rec f x} => c.prop]
+    funext fun c : { x // g x = rec f x } => c.prop]
 
 theorem rec_eq_dest {α : Type u} (f : F α → α) (x : F.Fix) :
     rec f x = f (F.map (rec f) x.dest) := by
@@ -101,6 +126,20 @@ end Fix
 
 section Cofix
 
+/--
+The final algebra of `F`. This is a type `F.Cofix` equipped with a map
+`dest : F.Cofix → F F.Cofix`, and furthermore is _universal_ for this property,
+meaning if `α` is any other type with a map `f : α → F α` then there is a unique map
+`corec f : α → F.Cofix` such that the square
+```
+               f
+          α    →    F α
+  corec f ↓          ↓ F.map (corec f)
+       F.Cofix → F F.Cofix
+              dest
+```
+commutes.
+-/
 def Cofix : Type (max uA uB) :=
   Quot fun u v => ∃ r : F.P.M → F.P.M → Prop, r u v ∧ ∀ (x y : F.P.M), r x y →
       F.map (Quot.mk r) (.mk x.dest) = F.map (Quot.mk r) (.mk y.dest)
@@ -108,12 +147,16 @@ def Cofix : Type (max uA uB) :=
 namespace Cofix
 variable {F}
 
+/-- Destruct an element of `F.Cofix` into an element of `F F.Cofix`. -/
 def dest (x : F.Cofix) : F F.Cofix :=
   x.lift (fun x => F.map (Quot.mk _) (.mk x.dest)) fun a b hab => by
     unfold Cofix
     obtain ⟨r, hab, hr⟩ := hab
     exact congr(F.map (Quot.map id fun a b hab => ⟨r, hab, hr⟩) $(hr a b hab))
 
+/-- Construct an element of `F.Cofix` by providing a type `α` along with a map `f : α → F α`.
+`corec f` is then the unique map `α → F.Cofix`
+satisfying `dest (corec f x) = F.map (corec f) (f x)`. -/
 def corec {α : Type u} (f : α → F α) (x : α) : F.Cofix :=
   Quot.mk _ (.corec (fun a => (f a).out) x)
 
@@ -125,9 +168,14 @@ theorem dest_corec {α : Type u} (f : α → F α) (x : α) :
   unfold Obj.mk
   rw [Quotient.out_eq]
 
+/-- Bisimulation principle for `F.Cofix`: to prove two elements `x` and `y` in `F.Cofix` are equal,
+it suffices to provide a binary relation `r : F.Cofix → F.Cofix → Prop` such that
+whenever two elements `u` and `v` are related by `r`, `u.dest` and `v.dest` are also related by `r`,
+in the sense that there exists a `p : F { p : F.Cofix × F.Cofix // r p.fst p.snd }` such that
+`u.dest` is equal to `F.map (·.val.fst) p` and `v.dest` is equal to `F.map (·.val.snd) p`. -/
 theorem eq_of_bisim (r : F.Cofix → F.Cofix → Prop)
-    (hr : ∀ x y, r x y → ∃ p : F { p : F.Cofix × F.Cofix // r p.fst p.snd },
-      x.dest = F.map (·.val.fst) p ∧ y.dest = F.map (·.val.snd) p)
+    (hr : ∀ u v, r u v → ∃ p : F { p : F.Cofix × F.Cofix // r p.fst p.snd },
+      u.dest = F.map (·.val.fst) p ∧ v.dest = F.map (·.val.snd) p)
     (x y : F.Cofix) (hxy : r x y) : x = y := by
   unfold Cofix at *
   refine Quot.induction_on₂ x y (fun a b hab => ?_) hxy
@@ -146,6 +194,7 @@ theorem eq_of_bisim (r : F.Cofix → F.Cofix → Prop)
   intro ⟨⟨u, v⟩, huv⟩
   exact Quot.induction_on₂ u v (fun u v huv => Quot.sound (.inr huv)) huv
 
+/-- Construct an element of `F.Cofix` from a `F F.Cofix`. -/
 def mk (x : F F.Cofix) : F.Cofix := corec (F.map dest) x
 
 @[simp]
@@ -162,6 +211,8 @@ theorem dest_mk (x : F F.Cofix) : dest (.mk x) = x := by
   rw [dest_corec, F.map_map, Function.comp_def]
   exact congr(F.map (fun x => $(mk_dest x)) x).trans (F.map_id_apply x)
 
+/-- If `α` is a type equipped with a map `α → F α`, then `corec f` is the unique
+map `α → F.Cofix` satisfying `dest (corec f x) = F.map (corec f) (f x)`. -/
 theorem corec_uniq {α : Type u} (f : α → F α) (g : α → F.Cofix)
     (hg : ∀ x, (g x).dest = F.map g (f x)) :
     g = corec f := by
