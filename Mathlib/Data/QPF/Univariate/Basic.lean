@@ -96,11 +96,6 @@ section inducedSetoid
 
 open Cardinal Set Setoid
 
--- see lean4#14894
-@[macro_inline]
-def setoidComputableHack {α : Type*} (s : Setoid α) : Setoid α := Setoid.mk s.r s.iseqv
-theorem setoidComputableHack_eq {α : Type*} (s : Setoid α) : setoidComputableHack s = s := rfl
-
 variable (α) in
 /--
 The unique extension of `QPF.setoid` to a type `α` in an arbitrary universe,
