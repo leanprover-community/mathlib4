@@ -18,31 +18,31 @@ set_option doc.verso.suggestions false
 public section
 
 /-!
-We now provide formulas for `f ⊓ g` and `f ⊔ g`, where `f g : C(α, β)`,
+We now provide formulas for `f ⊓ g` and `f ⊔ g`, where `f g : C(X, β)`,
 in terms of `ContinuousMap.abs`.
 -/
 
 namespace ContinuousMap
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 variable {β : Type*} [TopologicalSpace β]
 
 section Lattice
 
-/-! `C(α, β)` is a lattice ordered group. -/
+/-! `C(X, β)` is a lattice ordered group. -/
 
 @[to_additive]
 instance [PartialOrder β] [CommMonoid β] [IsOrderedMonoid β] [ContinuousMul β] :
-    IsOrderedMonoid C(α, β) where
+    IsOrderedMonoid C(X, β) where
   mul_le_mul_left _ _ hfg c x := mul_le_mul_left (hfg x) (c x)
 
 variable [Group β] [IsTopologicalGroup β] [Lattice β] [TopologicalLattice β]
 
 @[to_additive (attr := simp, norm_cast)]
-lemma coe_mabs (f : C(α, β)) : ⇑|f|ₘ = |⇑f|ₘ := rfl
+lemma coe_mabs (f : C(X, β)) : ⇑|f|ₘ = |⇑f|ₘ := rfl
 
 @[to_additive (attr := simp)]
-lemma mabs_apply (f : C(α, β)) (x : α) : |f|ₘ x = |f x|ₘ := rfl
+lemma mabs_apply (f : C(X, β)) (x : X) : |f|ₘ x = |f x|ₘ := rfl
 
 end Lattice
 

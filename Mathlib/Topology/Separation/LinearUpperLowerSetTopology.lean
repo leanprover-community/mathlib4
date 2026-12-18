@@ -19,8 +19,8 @@ public section
 
 open Set Topology.IsUpperSet
 
-instance (priority := low) {α : Type*}
-    [TopologicalSpace α] [LinearOrder α] [Topology.IsUpperSet α] : CompletelyNormalSpace α where
+instance (priority := low) {X : Type*}
+    [TopologicalSpace X] [LinearOrder X] [Topology.IsUpperSet X] : CompletelyNormalSpace X where
   completely_normal s t hcst hsct := by
     obtain (rfl | ⟨a, ha⟩) := s.eq_empty_or_nonempty
     case inl => simp
@@ -32,10 +32,10 @@ instance (priority := low) {α : Type*}
     conv at hsct => equals b < a => simp
     exact lt_asymm hcst hsct
 
-instance (priority := low) {α : Type*}
-    [TopologicalSpace α] [LinearOrder α] [Topology.IsLowerSet α] :
-    CompletelyNormalSpace α :=
-  inferInstanceAs (CompletelyNormalSpace αᵒᵈ)
+instance (priority := low) {X : Type*}
+    [TopologicalSpace X] [LinearOrder X] [Topology.IsLowerSet X] :
+    CompletelyNormalSpace X :=
+  inferInstanceAs (CompletelyNormalSpace Xᵒᵈ)
 
 instance : CompletelyNormalSpace Prop :=
   let := Prop.linearOrder

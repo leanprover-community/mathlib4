@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cocontinuous functors between sites.
 
@@ -35,9 +38,9 @@ small colimits.
 
 ## References
 
-* [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.3.
-* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
-* https://stacks.math.columbia.edu/tag/00XI
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {url}`https://stacks.math.columbia.edu/tag/00XI`
 -/
 
 @[expose] public section
@@ -142,7 +145,7 @@ end IsCocontinuous
 We will now prove that `G.op.ran : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)` maps sheaves
 to sheaves when `G : C ⥤ D` is a cocontinuous functor.
 
-We do not follow the proofs in SGA 4 III 2.2 or <https://stacks.math.columbia.edu/tag/00XK>.
+We do not follow the proofs in SGA 4 III 2.2 or {url}`https://stacks.math.columbia.edu/tag/00XK`.
 Instead, we verify as directly as possible that if `F : Cᵒᵖ ⥤ A` is a sheaf,
 then `G.op.ran.obj F` is a sheaf. In order to do this, we use the "multifork"
 characterization of sheaves which involves limits in the category `A`.
