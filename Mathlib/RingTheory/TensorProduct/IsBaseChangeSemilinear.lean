@@ -43,10 +43,7 @@ variable {A B M N M' N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
 identification `B ⊗[A] M ≃ N` of `IsBaseChange.equiv`, it is `σ ⊗ id`. It is the unique
 `σ`-semilinear map fixing the image of `f` (`IsBaseChange.semilinearMap_unique`). -/
 noncomputable def semilinearMap : N →ₛₗ[σ] N :=
-  let σA : B →ₗ[A] B :=
-    { toFun := σ
-      map_add' := map_add σ
-      map_smul' a c := by simp [Algebra.smul_def, hσ] }
+  let σA : B →ₗ[A] B := ({ σ with commutes' := hσ } : B →ₐ[A] B).toLinearMap
   let τ : B ⊗[A] M →ₗ[A] B ⊗[A] M := σA.rTensor M
   { toFun x := h.equiv (τ (h.equiv.symm x))
     map_add' x y := by simp only [map_add]
@@ -58,7 +55,7 @@ noncomputable def semilinearMap : N →ₛₗ[σ] N :=
       simp only [map_smul, hτ] }
 
 @[simp]
-theorem semilinearMap_apply (m : M) : h.semilinearMap hσ (f m) = f m := by
+theorem semilinearMap_eq (m : M) : h.semilinearMap hσ (f m) = f m := by
   simp [semilinearMap]
 
 /-- The base change of `σ` is the unique `σ`-semilinear map fixing the image of `f`. -/
@@ -87,8 +84,8 @@ theorem semilinearMap_prodMap (x : N × N') :
     (prodMap f f' h h').semilinearMap hσ x = (h.semilinearMap hσ x.1, h'.semilinearMap hσ x.2) := by
   induction x using (prodMap f f' h h').inductionOn with
   | tmul m =>
-    rw [semilinearMap_apply]
-    simp only [LinearMap.prodMap_apply, semilinearMap_apply]
+    rw [semilinearMap_eq]
+    simp only [LinearMap.prodMap_apply, semilinearMap_eq]
   | smul b x ih => simp [map_smulₛₗ, ih]
   | add x y hx hy => simp [hx, hy]
 

@@ -5,7 +5,7 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Hom
+public import Mathlib.LinearAlgebra.HodgeTheory.Hom
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
 
 /-!
@@ -15,14 +15,19 @@ A complex mixed Hodge structure in the sense of Deligne consists of a weight fil
 decreasing filtrations `F`, `F''` on a complex vector space satisfying the opposition axioms of
 `IsMixedHodgeTriple`. Here the weight filtration is defined over a field `K` with `K → ℂ`, i.e. it
 comes from a weight filtration on a `K`-vector space `V` with complexification `VC`; the
-opposite filtration `F''` is an explicit parameter. For `K` a subfield of `ℝ` and `F''` the
-conjugate of `F` these are the real mixed Hodge structures of `IsMixedHodge`.
+opposite filtration `F''` is an explicit parameter. For `K → ℝ` and `F''` the conjugate of `F`
+these are the mixed Hodge structures of `IsMixedHodge`.
 
 ## Main definitions
 
 * `IsComplexMixedHodge K V VC F''` : the triple $(W_ℂ, F, F'')$ satisfies the axioms.
 * `ComplexMixedHodgeHom K V VC V' VC' F'' G''` : morphisms, which in addition to the conditions
   of `MixedHodgeHom` respect the opposite filtrations.
+
+## Implementation notes
+
+No finiteness hypothesis is imposed on `V`. Mixed Hodge structures in the literature are finite
+dimensional; results that need this (for instance about duals) assume `FiniteDimensional`.
 
 ## References
 
@@ -44,6 +49,15 @@ class IsComplexMixedHodge (K V VC : Type*) [Field K] [Algebra K ℂ]
     (F'' : ℤ → Submodule ℂ VC) : Prop where
   /-- The triple $(W_ℂ, F, F'')$ satisfies the mixed Hodge structure axioms. -/
   triple : IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
+
+/-- The triple $(W_ℂ, F, F'')$ of a complex mixed Hodge structure is a mixed Hodge triple. -/
+theorem IsComplexMixedHodge.isMixedHodgeTriple (K V VC : Type*) [Field K] [Algebra K ℂ]
+    [AddCommGroup V] [Module K V]
+    [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
+    [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+    (F'' : ℤ → Submodule ℂ VC) [h : IsComplexMixedHodge K V VC F''] :
+    IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F'' :=
+  h.triple
 
 /-! ### Morphisms -/
 
@@ -105,7 +119,7 @@ theorem ext {f g : ComplexMixedHodgeHom K V VC V' VC' F'' G''} (h : ∀ v, f v =
   DFunLike.ext _ _ h
 
 /-- The complexification of a morphism is a morphism of the underlying triples. -/
-theorem toIsTripleHom (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
+theorem isTripleHom_toComplex (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
     IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
       (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') G'' f.toComplex where
   map_W_le := f.map_WC_le
@@ -113,33 +127,38 @@ theorem toIsTripleHom (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
   map_F''_le := f.map_F''_le
 
 /-- Build a morphism from a `K`-linear map, with complexification its `ℂ`-linear extension. -/
-@[expose] noncomputable def mk' (f : V →ₗ[K] V')
+noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
     (map_F_le : ∀ p,
       (HodgeFiltration.F VC p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤
         HodgeFiltration.F VC' p)
     (map_F''_le : ∀ p, (F'' p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤ G'' p) :
     ComplexMixedHodgeHom K V VC V' VC' F'' G'' :=
-  ⟨.mk' f map_W_le map_F_le, map_F''_le⟩
+  ⟨.mk' f map_W_le map_F_le, fun p ↦ by rw [MixedHodgeHom.toComplex_mk']; exact map_F''_le p⟩
 
 @[simp]
-theorem mk'_toMixedHodgeHom (f : V →ₗ[K] V') (hW hF hF'') :
-    (mk' (F'' := F'') (G'' := G'') f hW hF hF'').toMixedHodgeHom = .mk' f hW hF := rfl
+theorem toMixedHodgeHom_mk' (f : V →ₗ[K] V') (hW hF hF'') :
+    (mk' (F'' := F'') (G'' := G'') f hW hF hF'').toMixedHodgeHom = .mk' f hW hF := (rfl)
+
+@[simp]
+theorem coe_mk' (f : V →ₗ[K] V') (hW hF hF'') :
+    ⇑(mk' (F'' := F'') (G'' := G'') f hW hF hF'') = f :=
+  MixedHodgeHom.coe_mk' f hW hF
 
 variable (K V VC F'') in
 /-- The identity morphism. -/
-@[expose] def id : ComplexMixedHodgeHom K V VC V VC F'' F'' where
+def id : ComplexMixedHodgeHom K V VC V VC F'' F'' where
   toMixedHodgeHom := .id K V VC
-  map_F''_le _ := (Submodule.map_id _).le
+  map_F''_le _ := by rw [MixedHodgeHom.toComplex_id, Submodule.map_id]
 
 @[simp]
-theorem coe_id : ⇑(id K V VC F'') = _root_.id := rfl
+theorem toMixedHodgeHom_id : (id K V VC F'').toMixedHodgeHom = .id K V VC := (rfl)
 
 @[simp]
-theorem id_toMixedHodgeHom : (id K V VC F'').toMixedHodgeHom = .id K V VC := rfl
+theorem coe_id : ⇑(id K V VC F'') = _root_.id := MixedHodgeHom.coe_id
 
 /-- Composition of morphisms. -/
-@[expose] def comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
+def comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
     (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
     ComplexMixedHodgeHom K V VC V'' VC'' F'' H'' where
   toMixedHodgeHom := g.toMixedHodgeHom.comp f.toMixedHodgeHom
@@ -149,20 +168,21 @@ theorem id_toMixedHodgeHom : (id K V VC F'').toMixedHodgeHom = .id K V VC := rfl
 
 @[simp]
 theorem coe_comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
-    (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : ⇑(g.comp f) = g ∘ f := rfl
+    (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : ⇑(g.comp f) = g ∘ f :=
+  MixedHodgeHom.coe_comp _ _
 
 @[simp]
-theorem comp_toMixedHodgeHom (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
+theorem toMixedHodgeHom_comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
     (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
-    (g.comp f).toMixedHodgeHom = g.toMixedHodgeHom.comp f.toMixedHodgeHom := rfl
+    (g.comp f).toMixedHodgeHom = g.toMixedHodgeHom.comp f.toMixedHodgeHom := (rfl)
 
 @[simp]
 theorem id_comp (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : (id K V' VC' G'').comp f = f :=
-  rfl
+  toMixedHodgeHom_injective (MixedHodgeHom.id_comp _)
 
 @[simp]
 theorem comp_id (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : f.comp (id K V VC F'') = f :=
-  rfl
+  toMixedHodgeHom_injective (MixedHodgeHom.comp_id _)
 
 theorem comp_assoc {V''' VC''' : Type*} [AddCommGroup V'''] [Module K V'''] [AddCommGroup VC''']
     [Module K VC'''] [Module ℂ VC'''] [IsScalarTower K ℂ VC'''] [Module.BaseChange K V''' ℂ VC''']
@@ -170,7 +190,7 @@ theorem comp_assoc {V''' VC''' : Type*} [AddCommGroup V'''] [Module K V'''] [Add
     (h : ComplexMixedHodgeHom K V'' VC'' V''' VC''' H'' I'')
     (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
     (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : (h.comp g).comp f = h.comp (g.comp f) :=
-  rfl
+  toMixedHodgeHom_injective (MixedHodgeHom.comp_assoc _ _ _)
 
 end ComplexMixedHodgeHom
 

@@ -8,14 +8,15 @@ module
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Complexified
 
 /-!
-# Morphisms of filtered complexifications
+# Morphisms of mixed Hodge structures
 
 A morphism between `K`-vector spaces `V`, `V'` with weight filtrations and complexifications
 `VC`, `VC'` with Hodge filtrations is a `K`-linear map `V → V'` respecting the weight filtrations
-whose complexification `VC → VC'` respects the Hodge filtrations. For real mixed Hodge structures
-these are exactly the morphisms of mixed Hodge structures (compatibility with the conjugate
-filtrations is automatic, see `MixedHodgeHom.map_Fbar_le`); morphisms of complex mixed Hodge
-structures (`ComplexMixedHodgeHom`) also respect the opposite filtrations.
+whose complexification `VC → VC'` respects the Hodge filtrations. No axioms of mixed Hodge
+structures are assumed. For mixed Hodge structures over `K → ℝ` (`IsMixedHodge`) these are
+exactly the morphisms of mixed Hodge structures (compatibility with the conjugate filtrations is
+automatic, see `MixedHodgeHom.map_Fbar_le`); morphisms of complex mixed Hodge structures
+(`ComplexMixedHodgeHom`) also respect the opposite filtrations.
 
 ## Main definitions
 
@@ -44,8 +45,10 @@ variable (K V VC V' VC' : Type*) [Field K] [Algebra K ℂ]
   [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
   [HodgeFiltration VC']
 
-/-- A **morphism of mixed Hodge structures**: a `K`-linear map respecting the weight
-filtrations, together with its complexification, which respects the Hodge filtrations. -/
+/-- A morphism between `K`-vector spaces with weight filtrations and complexifications with Hodge
+filtrations: a `K`-linear map respecting the weight filtrations, together with its
+complexification, which respects the Hodge filtrations. When the source and target are mixed
+Hodge structures (`IsMixedHodge`), these are the **morphisms of mixed Hodge structures**. -/
 structure MixedHodgeHom where
   /-- The underlying `K`-linear map. -/
   toLinearMap : V →ₗ[K] V'
@@ -107,17 +110,13 @@ theorem coe_mk (f : V →ₗ[K] V') (g : VC →ₗ[ℂ] VC') (hg hW hF) :
 theorem ext {f g : MixedHodgeHom K V VC V' VC'} (h : ∀ v, f v = g v) : f = g :=
   DFunLike.ext _ _ h
 
-theorem toComplex_apply_ι (f : MixedHodgeHom K V VC V' VC') (v : V) :
-    f.toComplex (ι K ℂ v) = ι K ℂ (f v) :=
-  f.toComplex_ι v
-
 /-- The complexified map respects the complexified weight filtrations. -/
 theorem map_WC_le (f : MixedHodgeHom K V VC V' VC') (k : ℤ) :
     (WeightFiltration.WC K V VC k).map f.toComplex ≤ WeightFiltration.WC K V' VC' k :=
   WeightFiltration.map_WC_le f.toComplex_ι (f.map_W_le k)
 
 /-- Build a morphism from a `K`-linear map, with complexification its `ℂ`-linear extension. -/
-@[expose] noncomputable def mk' (f : V →ₗ[K] V')
+noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
     (map_F_le : ∀ p,
       (HodgeFiltration.F VC p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤
@@ -127,16 +126,19 @@ theorem map_WC_le (f : MixedHodgeHom K V VC V' VC') (k : ℤ) :
     map_F_le⟩
 
 @[simp]
-theorem mk'_toLinearMap (f : V →ₗ[K] V') (hW hF) :
-    (mk' (VC := VC) (VC' := VC') f hW hF).toLinearMap = f := rfl
+theorem toLinearMap_mk' (f : V →ₗ[K] V') (hW hF) :
+    (mk' (VC := VC) (VC' := VC') f hW hF).toLinearMap = f := (rfl)
 
 @[simp]
-theorem mk'_toComplex (f : V →ₗ[K] V') (hW hF) :
+theorem coe_mk' (f : V →ₗ[K] V') (hW hF) : ⇑(mk' (VC := VC) (VC' := VC') f hW hF) = f := (rfl)
+
+@[simp]
+theorem toComplex_mk' (f : V →ₗ[K] V') (hW hF) :
     (mk' (VC := VC) (VC' := VC') f hW hF).toComplex =
-      (isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f) := rfl
+      (isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f) := (rfl)
 
 /-- Replace the underlying maps by propositionally equal ones. -/
-@[expose] def copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)
+def copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)
     (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) : MixedHodgeHom K V VC V' VC' where
   toLinearMap := f'
   toComplex := g'
@@ -146,7 +148,12 @@ theorem mk'_toComplex (f : V →ₗ[K] V') (hW hF) :
 
 @[simp]
 theorem coe_copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)
-    (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) : ⇑(f.copy f' hf' g' hg') = f' := rfl
+    (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) : ⇑(f.copy f' hf' g' hg') = f' := (rfl)
+
+@[simp]
+theorem toComplex_copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V')
+    (hf' : f' = f.toLinearMap) (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) :
+    (f.copy f' hf' g' hg').toComplex = g' := (rfl)
 
 theorem copy_eq (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)
     (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) : f.copy f' hf' g' hg' = f :=
@@ -154,7 +161,7 @@ theorem copy_eq (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f
 
 variable (K V VC) in
 /-- The identity morphism. -/
-@[expose] def id : MixedHodgeHom K V VC V VC where
+def id : MixedHodgeHom K V VC V VC where
   toLinearMap := .id
   toComplex := .id
   toComplex_ι _ := rfl
@@ -162,15 +169,18 @@ variable (K V VC) in
   map_F_le _ := (Submodule.map_id _).le
 
 @[simp]
-theorem coe_id : ⇑(id K V VC) = _root_.id := rfl
+theorem coe_id : ⇑(id K V VC) = _root_.id := (rfl)
 
-theorem id_apply (v : V) : id K V VC v = v := rfl
+theorem id_apply (v : V) : id K V VC v = v := (rfl)
 
 @[simp]
-theorem toComplex_id : (id K V VC).toComplex = LinearMap.id := rfl
+theorem toLinearMap_id : (id K V VC).toLinearMap = LinearMap.id := (rfl)
+
+@[simp]
+theorem toComplex_id : (id K V VC).toComplex = LinearMap.id := (rfl)
 
 /-- Composition of morphisms. -/
-@[expose] def comp (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC') :
+def comp (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC') :
     MixedHodgeHom K V VC V'' VC'' where
   toLinearMap := g.toLinearMap ∘ₗ f.toLinearMap
   toComplex := g.toComplex ∘ₗ f.toComplex
@@ -184,23 +194,27 @@ theorem toComplex_id : (id K V VC).toComplex = LinearMap.id := rfl
 
 @[simp]
 theorem coe_comp (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC') :
-    ⇑(g.comp f) = g ∘ f := rfl
+    ⇑(g.comp f) = g ∘ f := (rfl)
 
 theorem comp_apply (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC')
-    (v : V) : g.comp f v = g (f v) := rfl
+    (v : V) : g.comp f v = g (f v) := (rfl)
+
+@[simp]
+theorem toLinearMap_comp (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC') :
+    (g.comp f).toLinearMap = g.toLinearMap ∘ₗ f.toLinearMap := (rfl)
 
 @[simp]
 theorem toComplex_comp (g : MixedHodgeHom K V' VC' V'' VC'') (f : MixedHodgeHom K V VC V' VC') :
-    (g.comp f).toComplex = g.toComplex ∘ₗ f.toComplex := rfl
+    (g.comp f).toComplex = g.toComplex ∘ₗ f.toComplex := (rfl)
 
 @[simp]
-theorem id_comp (f : MixedHodgeHom K V VC V' VC') : (id K V' VC').comp f = f := rfl
+theorem id_comp (f : MixedHodgeHom K V VC V' VC') : (id K V' VC').comp f = f := (rfl)
 
 @[simp]
-theorem comp_id (f : MixedHodgeHom K V VC V' VC') : f.comp (id K V VC) = f := rfl
+theorem comp_id (f : MixedHodgeHom K V VC V' VC') : f.comp (id K V VC) = f := (rfl)
 
 theorem comp_assoc (h : MixedHodgeHom K V'' VC'' V''' VC''') (g : MixedHodgeHom K V' VC' V'' VC'')
-    (f : MixedHodgeHom K V VC V' VC') : (h.comp g).comp f = h.comp (g.comp f) := rfl
+    (f : MixedHodgeHom K V VC V' VC') : (h.comp g).comp f = h.comp (g.comp f) := (rfl)
 
 end MixedHodgeHom
 

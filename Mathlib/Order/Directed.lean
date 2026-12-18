@@ -310,6 +310,30 @@ theorem Monotone.forall_le_of_antitone [IsDirectedOrder α] [Preorder β] {f g :
     _ ≤ g k := h _
     _ ≤ g n := hg hkn
 
+/-- If two monotone functions on a directed order each reach `⊤`, then they reach `⊤` at a common
+point. -/
+@[to_dual /-- If two monotone functions on a codirected order each reach `⊥`, then they reach `⊥`
+at a common point. -/]
+theorem Monotone.exists_eq_top_and_eq_top {γ : Type*} [IsDirectedOrder α] [PartialOrder β]
+    [OrderTop β] [PartialOrder γ] [OrderTop γ] {f : α → β} {g : α → γ} (hf : Monotone f)
+    (hg : Monotone g) (h : ∃ a, f a = ⊤) (h' : ∃ a, g a = ⊤) : ∃ a, f a = ⊤ ∧ g a = ⊤ := by
+  obtain ⟨a, ha⟩ := h
+  obtain ⟨b, hb⟩ := h'
+  obtain ⟨c, hac, hbc⟩ := exists_ge_ge a b
+  exact ⟨c, top_le_iff.1 (ha ▸ hf hac), top_le_iff.1 (hb ▸ hg hbc)⟩
+
+/-- If two antitone functions on a codirected order each reach `⊤`, then they reach `⊤` at a
+common point. -/
+@[to_dual /-- If two antitone functions on a directed order each reach `⊥`, then they reach `⊥`
+at a common point. -/]
+theorem Antitone.exists_eq_top_and_eq_top {γ : Type*} [IsCodirectedOrder α] [PartialOrder β]
+    [OrderTop β] [PartialOrder γ] [OrderTop γ] {f : α → β} {g : α → γ} (hf : Antitone f)
+    (hg : Antitone g) (h : ∃ a, f a = ⊤) (h' : ∃ a, g a = ⊤) : ∃ a, f a = ⊤ ∧ g a = ⊤ := by
+  obtain ⟨a, ha⟩ := h
+  obtain ⟨b, hb⟩ := h'
+  obtain ⟨c, hca, hcb⟩ := exists_le_le a b
+  exact ⟨c, top_le_iff.1 (ha ▸ hf hca), top_le_iff.1 (hb ▸ hg hcb)⟩
+
 end Preorder
 
 section PartialOrder

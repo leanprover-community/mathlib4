@@ -6,8 +6,8 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Basic.Complex.Basic
-public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
 public import Mathlib.Order.ModularLattice.OppModulo
 
 /-!
@@ -15,9 +15,9 @@ public import Mathlib.Order.ModularLattice.OppModulo
 
 A complex mixed Hodge structure on a complex vector space `VC` consists of an increasing weight
 filtration `W` and two decreasing filtrations `F`, `F''` such that on each graded piece
-`gr^W_k = W_k / W_{k-1}` the filtrations induced by `F` and `F''` are `k`-opposed: `F^p` and
-`F''^{k+1-p}` are complementary. For a real mixed Hodge structure `F''` is the complex conjugate
-of `F`.
+$\mathrm{gr}^W_k = W_k / W_{k-1}$ the filtrations induced by `F` and `F''` are `k`-opposed: the
+images of $F^p \cap W_k$ and $F''^{k+1-p} \cap W_k$ are complementary. For a mixed Hodge
+structure over a field `K → ℝ`, `F''` is the complex conjugate of `F`.
 
 This file states these axioms for three plain functions `W F F'' : ℤ → α` with values in a
 bounded lattice, the typical case being `α = Submodule ℂ VC`. Theorems about mixed Hodge
@@ -26,9 +26,9 @@ the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
 
 ## Main definitions
 
-* `IsMixedHodgeTriple W F F''` : the axioms of a complex mixed Hodge structure.
-* `deligneI W F F'' p q` : Deligne's subspace `I^{p,q}`.
-* `IsTripleHom W F F'' W' F' F''' f` : a `ℂ`-linear map respecting all three filtrations.
+* `IsMixedHodgeTriple WC F F''` : the axioms of a complex mixed Hodge structure.
+* `deligneI WC F F'' p q` : Deligne's subspace $I^{p,q}$.
+* `IsTripleHom WC F F'' WC' F' F''' f` : a `ℂ`-linear map respecting all three filtrations.
 
 ## Main statements
 
@@ -40,9 +40,25 @@ the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
 
 * [P. Deligne, *Théorie de Hodge II*, §1.2][deligne_hodge2]
 * [C. Peters, J. Steenbrink, *Mixed Hodge Structures*, Chapter 3][peters_steenbrink2008]
+
+The formalization follows the earlier formalization of mixed Hodge structures in the Tau Ceti
+project (`TauCeti.Hodge.MixedHodgeStructure`); in particular the formula for `deligneI` is
+its `deligneSplitting`.
 -/
 
 public section
+
+/-- If a monotone `ℤ`-indexed family satisfies `f k₀ = ⊥` and `f k₁ = ⊤`, and `X` satisfies
+`X ≤ f k → X ≤ f (k - 1)` for all `k ≤ k₁`, then `X = ⊥`. -/
+private theorem Monotone.eq_bot_of_le_sub_one {α : Type*} [PartialOrder α] [BoundedOrder α]
+    {f : ℤ → α} (hf : Monotone f) {k₀ k₁ : ℤ} (hk₀ : f k₀ = ⊥) (hk₁ : f k₁ = ⊤) {X : α}
+    (step : ∀ k ≤ k₁, X ≤ f k → X ≤ f (k - 1)) : X = ⊥ := by
+  have key (k : ℤ) : k ≤ k₁ → X ≤ f k := by
+    induction k using Int.inductionOn' (b := k₁) with
+    | zero => simp [hk₁]
+    | succ k hk _ => omega
+    | pred k hk ih => exact fun _ ↦ step k hk (ih hk)
+  exact le_bot_iff.1 (hk₀ ▸ (key _ (min_le_right k₀ k₁)).trans (hf (min_le_left _ _)))
 
 /-! ### Mixed Hodge triples -/
 
@@ -102,7 +118,7 @@ theorem exists_F_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F p = ⊥ := 
   have hopp := h.gr_opposed k (k₁ + 1 - q)
   have hT : F'' (k + 1 - (k₁ + 1 - q)) = ⊤ := top_unique (hq ▸ h.antitone_F'' (by omega))
   rw [inf_eq_left.2 hX, hT, top_inf_eq] at hopp
-  exact hopp.le_of_right_top hX
+  exact hopp.le_of_right_top
 
 /-- The opposite filtration of a mixed Hodge triple is separated. -/
 theorem exists_F''_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F'' p = ⊥ :=
@@ -112,10 +128,12 @@ end IsMixedHodgeTriple
 
 /-! ### Deligne splitting -/
 
-/-- **Deligne's subspace `I^{p,q}`** of a triple `(WC, F, F'')`
-([Peters–Steenbrink, *Mixed Hodge Structures*, Chapter 3][peters_steenbrink2008]):
+/-- **Deligne's subspace $I^{p,q}$** of a triple `(WC, F, F'')`
+([Deligne, *Théorie de Hodge II*, 1.2.8][deligne_hodge2];
+[Peters–Steenbrink, *Mixed Hodge Structures*, Lemma–Definition 3.4][peters_steenbrink2008]):
 
-`I^{p,q} = F^p ∩ W_{p+q} ∩ (F''^q ∩ W_{p+q} + ∑_{j ≥ 1} F''^{q-j} ∩ W_{p+q-j-1})`.
+$$I^{p,q} = F^p \cap W_{p+q} \cap
+  \Big(F''^q \cap W_{p+q} + \sum_{j \geq 1} F''^{q-j} \cap W_{p+q-j-1}\Big).$$
 
 The sum over `j ≥ 1` is written as a supremum over `j : ℕ`, with `j + 1` in place of `j`. -/
 def deligneI {α : Type*} [CompleteLattice α] (WC F F'' : ℤ → α) (p q : ℤ) : α :=

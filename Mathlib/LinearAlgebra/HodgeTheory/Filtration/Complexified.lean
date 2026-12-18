@@ -25,9 +25,15 @@ axioms of mixed Hodge structures with a `K`-form.
 
 ## Main statements
 
+* `WeightFiltration.WC_eq_top`, `WeightFiltration.WC_eq_bot` : `W_ℂ` is `⊤` or `⊥` where `W` is.
 * `HodgeFiltration.mem_Fbar` : $x \in \bar F^p \iff \bar x \in F^p$.
 * `WeightFiltration.map_WC_le`, `HodgeFiltration.map_Fbar_le` : complexifications of maps
   respecting the filtrations respect the complexified filtrations.
+
+## References
+
+The names and statements follow the earlier formalization of mixed Hodge structures in the
+Tau Ceti project (`TauCeti.Hodge.MixedHodgeStructure`), where `Fbar` is called `conjF`.
 -/
 
 public section
@@ -49,6 +55,12 @@ theorem WC_def (k : ℤ) : WC K V VC k = Submodule.span ℂ (ι K ℂ '' (W K V 
 
 theorem ι_mem_WC {k : ℤ} {v : V} (hv : v ∈ W K V k) : ι K ℂ v ∈ WC K V VC k :=
   Submodule.subset_span ⟨v, hv, rfl⟩
+
+theorem WC_eq_top {k : ℤ} (h : W K V k = ⊤) : WC K V VC k = ⊤ := by
+  rw [WC_def, h, Submodule.top_coe, Set.image_univ, Module.BaseChange.span_range_ι]
+
+theorem WC_eq_bot {k : ℤ} (h : W K V k = ⊥) : WC K V VC k = ⊥ := by
+  simp [WC_def, h]
 
 variable (K V VC) in
 theorem monotone_WC : Monotone (WC K V VC) :=
@@ -76,8 +88,8 @@ namespace HodgeFiltration
 
 open Module.BaseChange (conj conj_symm_apply map_conj)
 
-variable {K V VC : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
-  [AddCommGroup V] [Module K V]
+variable {K V VC : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
+  [AddCommMonoid V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
   [Module.BaseChange K V ℂ VC] [HodgeFiltration VC]
 
@@ -103,7 +115,7 @@ theorem Fbar_anti {p q : ℤ} (h : p ≤ q) : Fbar K V VC q ≤ Fbar K V VC p :=
 
 /-- A `ℂ`-linear map compatible with `ι` respects the conjugate Hodge filtrations, provided it
 respects the Hodge filtrations. -/
-theorem map_Fbar_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
+theorem map_Fbar_le {V' VC' : Type*} [AddCommMonoid V'] [Module K V'] [AddCommGroup VC']
     [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC']
     [HodgeFiltration VC'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) {p : ℤ}

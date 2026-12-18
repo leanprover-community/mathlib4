@@ -17,7 +17,13 @@ The product `V × V'` of two mixed Hodge structures, with complexification `VC �
 ## Main definitions
 
 * `WeightFiltration.prod`, `HodgeFiltration.prod` : the componentwise filtrations.
-* `IsComplexMixedHodge.prod` and `IsMixedHodge.prod` : the product structures.
+* `IsMixedHodge.prod` : the product of mixed Hodge structures.
+
+## Main statements
+
+* `IsComplexMixedHodge.prod` : the product of complex mixed Hodge structures, with opposite
+  filtration `fun p ↦ (F'' p).prod (G'' p)`. This is a theorem rather than an instance, because
+  instance search cannot recognise this opposite filtration in other forms (for instance `F _`).
 -/
 
 public section
@@ -28,29 +34,31 @@ variable {K V VC V' VC' : Type*} [Field K]
 
 /-! ### Filtrations -/
 
+/-- The componentwise weight filtration `W_k (V × V') = W_k V × W_k V'`. -/
 instance WeightFiltration.prod [WeightFiltration K V] [WeightFiltration K V'] :
     WeightFiltration K (V × V') :=
   .ofMonotone (fun k ↦ (W K V k).prod (W K V' k))
     (fun _ _ h ↦ Submodule.prod_mono (W_mono h) (W_mono h))
     (by
-      obtain ⟨k, hk, hk'⟩ := (monotone K V).exists_eq_bot_and_eq_bot (monotone K V')
+      obtain ⟨k, hk, hk'⟩ := (monotone_W K V).exists_eq_bot_and_eq_bot (monotone_W K V')
         (exists_W_eq_bot K V) (exists_W_eq_bot K V')
       exact ⟨k, by simp [hk, hk']⟩)
     (by
-      obtain ⟨k, hk, hk'⟩ := (monotone K V).exists_eq_top_and_eq_top (monotone K V')
+      obtain ⟨k, hk, hk'⟩ := (monotone_W K V).exists_eq_top_and_eq_top (monotone_W K V')
         (exists_W_eq_top K V) (exists_W_eq_top K V')
       exact ⟨k, by simp [hk, hk']⟩)
 
+/-- The componentwise Hodge filtration `F^p (VC × VC') = F^p VC × F^p VC'`. -/
 instance HodgeFiltration.prod [HodgeFiltration VC] [HodgeFiltration VC'] :
     HodgeFiltration (VC × VC') :=
   .ofAntitone (fun p ↦ (F VC p).prod (F VC' p))
     (fun _ _ h ↦ Submodule.prod_mono (F_anti h) (F_anti h))
     (by
-      obtain ⟨p, hp, hp'⟩ := (antitone VC).exists_eq_top_and_eq_top (antitone VC')
+      obtain ⟨p, hp, hp'⟩ := (antitone_F VC).exists_eq_top_and_eq_top (antitone_F VC')
         (exists_F_eq_top VC) (exists_F_eq_top VC')
       exact ⟨p, by simp [hp, hp']⟩)
     (by
-      obtain ⟨p, hp, hp'⟩ := (antitone VC).exists_eq_bot_and_eq_bot (antitone VC')
+      obtain ⟨p, hp, hp'⟩ := (antitone_F VC).exists_eq_bot_and_eq_bot (antitone_F VC')
         (exists_F_eq_bot VC) (exists_F_eq_bot VC')
       exact ⟨p, by simp [hp, hp']⟩)
 
@@ -79,8 +87,10 @@ theorem WeightFiltration.WC_prod (k : ℤ) :
 
 variable [HodgeFiltration VC] [HodgeFiltration VC']
 
-instance IsComplexMixedHodge.prod {F'' : ℤ → Submodule ℂ VC} {G'' : ℤ → Submodule ℂ VC'}
-    [h : IsComplexMixedHodge K V VC F''] [h' : IsComplexMixedHodge K V' VC' G''] :
+/-- The product of complex mixed Hodge structures, with opposite filtration
+`fun p ↦ (F'' p).prod (G'' p)`. -/
+theorem IsComplexMixedHodge.prod {F'' : ℤ → Submodule ℂ VC} {G'' : ℤ → Submodule ℂ VC'}
+    (h : IsComplexMixedHodge K V VC F'') (h' : IsComplexMixedHodge K V' VC' G'') :
     IsComplexMixedHodge K (V × V') (VC × VC') (fun p ↦ (F'' p).prod (G'' p)) where
   triple := by
     rw [show WeightFiltration.WC K (V × V') (VC × VC') = _
@@ -106,14 +116,10 @@ theorem HodgeFiltration.Fbar_prod (p : ℤ) :
 variable [WeightFiltration K V] [WeightFiltration K V']
 
 instance IsMixedHodge.prod [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'] :
-    IsMixedHodge K (V × V') (VC × VC') where
-  triple := by
-    rw [show WeightFiltration.WC K (V × V') (VC × VC') = _
-        from funext WeightFiltration.WC_prod,
-      show HodgeFiltration.F (VC × VC') = _ from funext HodgeFiltration.F_prod,
-      show HodgeFiltration.Fbar K (V × V') (VC × VC') = _
-        from funext HodgeFiltration.Fbar_prod]
-    exact h.triple.prod h'.triple
+    IsMixedHodge K (V × V') (VC × VC') := by
+  rw [isMixedHodge_iff_isComplexMixedHodge,
+    show HodgeFiltration.Fbar K (V × V') (VC × VC') = _ from funext HodgeFiltration.Fbar_prod]
+  exact (isMixedHodge_iff_isComplexMixedHodge.1 h).prod (isMixedHodge_iff_isComplexMixedHodge.1 h')
 
 end Real
 

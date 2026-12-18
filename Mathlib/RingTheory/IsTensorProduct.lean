@@ -20,7 +20,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 * `Module.BaseChange A M B M'`: A typeclass choosing a map `Module.BaseChange.ι A B : M →ₗ[A] M'`
   that realizes `M'` as the base change of `M` along `A → B`, so that it can be found by instance
   search. Unlike `B ⊗[A] M`, `M'` can be chosen with good definitional properties (for instance
-  `ℂ` as the base change of `ℚ`), and one `M'` can be a base change of several `A`-forms `M`.
+  `ℂ` itself, rather than `ℂ ⊗[ℚ] ℚ`, as the base change of `ℚ` along `ℚ → ℂ`), and one `M'` can
+  be a base change of several `A`-forms `M`.
 * `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
   ```
     R  →  S
@@ -367,6 +368,14 @@ nonrec theorem IsBaseChange.inductionOn (x : N) {motive : N → Prop}
     (tmul : ∀ m : M, motive (f m)) (smul : ∀ (s : S) (n), motive n → motive (s • n))
     (add : ∀ n₁ n₂, motive n₁ → motive n₂ → motive (n₁ + n₂)) : motive x :=
   h.inductionOn x (fun _ _ => smul _ _ (tmul _)) add
+
+/-- The image of `M` spans its base change. -/
+theorem IsBaseChange.span_range_eq_top : Submodule.span S (Set.range f) = ⊤ := by
+  refine Submodule.eq_top_iff'.2 fun x ↦ ?_
+  induction x using h.inductionOn with
+  | tmul m => exact Submodule.subset_span ⟨m, rfl⟩
+  | smul s x ih => exact Submodule.smul_mem _ s ih
+  | add x y hx hy => exact add_mem hx hy
 
 theorem IsBaseChange.algHom_ext (g₁ g₂ : N →ₗ[S] Q) (e : ∀ x, g₁ (f x) = g₂ (f x)) : g₁ = g₂ := by
   ext x
@@ -889,8 +898,8 @@ variable {A M B M' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
 
 variable (A B) in
 /-- The structure map `ι A B : M →ₗ[A] M'` of a base change. This is the public name of the
-field `BaseChange.toLinearMap`, with `A` and `B` explicit (`B` cannot be inferred from the type);
-all lemmas are stated in terms of `ι`. -/
+field `Module.BaseChange.toLinearMap`, with `A` and `B` explicit (`B` cannot be inferred from the
+type); all lemmas are stated in terms of `ι`. -/
 def ι [c : BaseChange A M B M'] : M →ₗ[A] M' :=
   c.toLinearMap
 
@@ -916,6 +925,12 @@ instance tensorProduct : BaseChange A M B (B ⊗[A] M) where
 
 /-- Not a `simp` lemma: `ι` is the `simp` normal form, so that lemmas about `ι` apply. -/
 theorem ι_tensorProduct (m : M) : ι A B (M' := B ⊗[A] M) m = 1 ⊗ₜ m := rfl
+
+variable (A M B M') in
+/-- The image of `M` spans its base change `M'`. -/
+theorem span_range_ι [BaseChange A M B M'] :
+    Submodule.span B (Set.range (ι A B : M →ₗ[A] M')) = ⊤ :=
+  (isBaseChange A M B M').span_range_eq_top
 
 end BaseChange
 

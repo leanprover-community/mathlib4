@@ -18,7 +18,8 @@ Let `K` be a commutative semiring with `K → ℝ → ℂ`, and let `VC` be a ba
 fixing the image of `V`: the base change of `starRingEnd ℂ`.
 
 The conjugation depends on the `K`-form `V`, not only on `VC`: this is why it is not a `Star`
-instance on `VC`.
+instance on `VC`. It is specific to `ℂ`; for a general ring endomorphism `σ` of `B` see
+`IsBaseChange.semilinearMap`.
 
 ## Main definitions
 
@@ -33,12 +34,6 @@ instance on `VC`.
 -/
 
 public section
-
-/-- Complex conjugation fixes the image of `K → ℂ` when it factors through `ℝ`. -/
-@[simp]
-theorem Complex.conj_algebraMap {K : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K ℂ]
-    [IsScalarTower K ℝ ℂ] (k : K) : starRingEnd ℂ (algebraMap K ℂ k) = algebraMap K ℂ k := by
-  rw [IsScalarTower.algebraMap_apply K ℝ ℂ k, Complex.coe_algebraMap, Complex.conj_ofReal]
 
 namespace Module.BaseChange
 
@@ -69,12 +64,6 @@ theorem conj_ι (v : V) : conj K V (ι K ℂ v : VC) = ι K ℂ v := by
 theorem conj_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v) :
     σ = (conj K V).toLinearMap :=
   (isBaseChange K V ℂ VC).semilinearMap_unique _ σ hσ
-
-/-- Conjugation agrees with any semilinear map fixing the image of `V`. -/
-theorem conj_apply_eq (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v)
-    (x : VC) : conj K V x = σ x := by
-  rw [conj_unique σ hσ]
-  rfl
 
 @[simp]
 theorem conj_conj (x : VC) : conj K V (conj K V x) = x :=

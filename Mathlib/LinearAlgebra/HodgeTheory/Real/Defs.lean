@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Complex.Defs
 A mixed Hodge structure over a field `K → ℝ` (typically `ℚ` or `ℝ`) is a `K`-vector space `V` with
 an increasing weight filtration `W`, together with a decreasing Hodge filtration `F` on its
 complexification `VC`, such that `F` and its complex conjugate are `k`-opposed on each graded
-piece `gr^W_k`.
+piece $\mathrm{gr}^W_k$.
 
 ## Main definitions
 
@@ -50,6 +50,16 @@ class IsMixedHodge (K V VC : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ] [I
   triple : IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC)
     (HodgeFiltration.Fbar K V VC)
 
+/-- The triple $(W_ℂ, F, \bar F)$ of a mixed Hodge structure is a mixed Hodge triple. -/
+theorem IsMixedHodge.isMixedHodgeTriple (K V VC : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ]
+    [IsScalarTower K ℝ ℂ] [AddCommGroup V] [Module K V]
+    [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
+    [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+    [h : IsMixedHodge K V VC] :
+    IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC)
+      (HodgeFiltration.Fbar K V VC) :=
+  h.triple
+
 variable {K V VC V' VC' : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
   [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
@@ -70,22 +80,26 @@ theorem map_Fbar_le (f : MixedHodgeHom K V VC V' VC') (p : ℤ) :
 
 /-- A morphism of mixed Hodge structures, as a morphism of complex mixed Hodge structures with
 the conjugate filtrations as opposite filtrations. -/
-@[expose] def toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
+def toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
     ComplexMixedHodgeHom K V VC V' VC' (HodgeFiltration.Fbar K V VC)
       (HodgeFiltration.Fbar K V' VC') :=
   ⟨f, f.map_Fbar_le⟩
 
 @[simp]
 theorem coe_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
-    ⇑f.toComplexMixedHodgeHom = f := rfl
+    ⇑f.toComplexMixedHodgeHom = f := (rfl)
+
+@[simp]
+theorem toMixedHodgeHom_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
+    f.toComplexMixedHodgeHom.toMixedHodgeHom = f := (rfl)
 
 /-- The complexification of a morphism of mixed Hodge structures is a morphism of the underlying
 triples. -/
-theorem toIsTripleHom (f : MixedHodgeHom K V VC V' VC') :
+theorem isTripleHom_toComplex (f : MixedHodgeHom K V VC V' VC') :
     IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) (HodgeFiltration.Fbar K V VC)
       (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') (HodgeFiltration.Fbar K V' VC')
       f.toComplex :=
-  f.toComplexMixedHodgeHom.toIsTripleHom
+  f.toComplexMixedHodgeHom.isTripleHom_toComplex
 
 end MixedHodgeHom
 

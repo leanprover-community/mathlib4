@@ -13,26 +13,31 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 # Tate objects
 
 The Tate object `K(m)` is the one-dimensional mixed Hodge structure of weight `-2m` and Hodge
-type `(-m, -m)`. Its underlying `K`-vector space is `MixedHodge.Tate K m := K`, with complex
-model `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → ℝ`, its conjugation is `star`
-(`MixedHodge.Tate.conj_eq`).
+type `(-m, -m)`. Its underlying `K`-vector space is `MixedHodge.Tate K m := K`, with
+complexification `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → ℝ`, its conjugation is
+`star` (`Module.BaseChange.conj_tate`).
 
 ## Main definitions
 
-* `MixedHodge.Tate K m`, `MixedHodge.TateC m` : the type synonyms.
-* `W_k = ⊤` iff `-2m ≤ k`, and `F^p = ⊤` iff `p ≤ -m` (both `⊥` otherwise).
+* `MixedHodge.Tate K m`, `MixedHodge.TateC m` : the type synonyms, with `W_k = ⊤` iff `-2m ≤ k`
+  and `F^p = ⊤` iff `p ≤ -m` (both `⊥` otherwise).
 * `IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _)` and
   `IsMixedHodge K (Tate K m) (TateC m)`.
 
+## Main statements
+
+* `WeightFiltration.W_tate`, `WeightFiltration.WC_tate`, `HodgeFiltration.F_tate`,
+  `HodgeFiltration.Fbar_tate` : the filtrations.
+* `Module.BaseChange.ι_tate`, `Module.BaseChange.conj_tate` : the structure map and conjugation.
+
 ## Implementation notes
 
-`Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map `Tate.toExt` and
-`Tate.conj` are `algebraMap K ℂ` and `star` through these identifications. The proofs of
-`conj_eq` and `span_ι_top` below compute with `K` and `ℂ` directly.
+`Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map is `algebraMap K ℂ`
+through these identifications.
 
 ## References
 
-* [P. Deligne, *Théorie de Hodge II*][deligne_hodge2]
+* [P. Deligne, *Théorie de Hodge II*, 2.1.13][deligne_hodge2]
 * [C. Peters, J. Steenbrink, *Mixed Hodge Structures*, Chapter 3][peters_steenbrink2008]
 -/
 
@@ -64,86 +69,79 @@ instance [Algebra K ℂ] : Module K (TateC m) := inferInstanceAs (Module K ℂ)
 
 instance [Algebra K ℂ] : IsScalarTower K ℂ (TateC m) := inferInstanceAs (IsScalarTower K ℂ ℂ)
 
-/-- The map `K → ℂ` exhibiting `TateC m` as the complexification of `Tate K m`. -/
-@[expose] def toExt [Algebra K ℂ] : Tate K m →ₗ[K] TateC m := Algebra.linearMap K ℂ
-
 instance [Algebra K ℂ] : Module.BaseChange K (Tate K m) ℂ (TateC m) where
-  toLinearMap := toExt K m
+  toLinearMap := Algebra.linearMap K ℂ
   isBaseChange' := IsBaseChange.linearMap K ℂ
 
-@[simp]
-theorem ι_eq [Algebra K ℂ] : ι K ℂ (M := Tate K m) (M' := TateC m) = toExt K m := (rfl)
-
-/-- Complex conjugation on `TateC m`. -/
-@[expose] def conj : TateC m ≃ₗ⋆[ℂ] TateC m := starLinearEquiv ℂ (A := ℂ)
-
-/-- The complex conjugation of the complexification `TateC m` of `Tate K m` is `star`. -/
-theorem conj_eq [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] :
-    Module.BaseChange.conj K (Tate K m) (VC := TateC m) = conj m := by
-  refine LinearEquiv.toLinearMap_injective (Module.BaseChange.conj_unique _ fun v ↦ ?_).symm
-  -- `conj m` is `star` and `toExt K m` is `algebraMap K ℂ`, as `TateC m = ℂ`.
-  exact Complex.conj_algebraMap (K := K) v
-
 instance : WeightFiltration K (Tate K m) :=
-  .ofMonotone (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (IsMixedHodgeTriple.monotone_ite_le _)
+  .ofMonotone (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (monotone_ite_le_top_bot _)
     ⟨-2 * m - 1, ite_eq_right (by omega)⟩ ⟨-2 * m, ite_eq_left le_rfl⟩
 
 instance : HodgeFiltration (TateC m) :=
-  .ofAntitone (fun p ↦ if p ≤ -m then ⊤ else ⊥) (IsMixedHodgeTriple.antitone_ite_le _)
+  .ofAntitone (fun p ↦ if p ≤ -m then ⊤ else ⊥) (antitone_ite_le_top_bot _)
     ⟨-m, ite_eq_left le_rfl⟩ ⟨-m + 1, ite_eq_right (by omega)⟩
-
-@[simp]
-theorem W_eq (k : ℤ) : WeightFiltration.W K (Tate K m) k = if -2 * m ≤ k then ⊤ else ⊥ := (rfl)
-
-@[simp]
-theorem F_eq (p : ℤ) : HodgeFiltration.F (TateC m) p = if p ≤ -m then ⊤ else ⊥ := (rfl)
-
-variable [Algebra K ℂ]
-
-theorem span_ι_top :
-    Submodule.span ℂ (ι K ℂ '' ((⊤ : Submodule K (Tate K m)) : Set (Tate K m))) =
-      (⊤ : Submodule ℂ (TateC m)) := by
-  -- `ι K ℂ 1 = 1` in `TateC m = ℂ`, and a `ℂ`-submodule of `ℂ` containing `1` is `⊤`.
-  have h1 : (1 : ℂ) ∈ Submodule.span ℂ
-      ((ι K ℂ : Tate K m →ₗ[K] TateC m) '' ((⊤ : Submodule K (Tate K m)) : Set (Tate K m))) :=
-    Submodule.subset_span ⟨(1 : K), trivial, map_one (algebraMap K ℂ)⟩
-  exact (Ideal.eq_top_iff_one (α := ℂ) _).2 h1
-
-theorem WC_eq (k : ℤ) :
-    WeightFiltration.WC K (Tate K m) (TateC m) k = if -2 * m ≤ k then ⊤ else ⊥ := by
-  rw [WeightFiltration.WC_def, W_eq]
-  split_ifs
-  · exact span_ι_top K m
-  · simp
-
-instance : IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _) where
-  triple := by
-    rw [show WeightFiltration.WC K (Tate K m) (TateC m) = _ from funext (WC_eq K m),
-      show HodgeFiltration.F (TateC m) = _ from funext (F_eq m)]
-    exact IsMixedHodgeTriple.tate m
-
-end Tate
-
-namespace Tate
-
-variable (K : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] (m : ℤ)
-
-theorem Fbar_eq (p : ℤ) :
-    HodgeFiltration.Fbar K (Tate K m) (TateC m) p = if p ≤ -m then ⊤ else ⊥ := by
-  rw [HodgeFiltration.Fbar_def, F_eq]
-  split_ifs
-  · rw [Submodule.map_top, LinearEquiv.range]
-  · rw [Submodule.map_bot]
-
-instance : IsMixedHodge K (Tate K m) (TateC m) where
-  triple := by
-    rw [show WeightFiltration.WC K (Tate K m) (TateC m) = _ from funext (WC_eq K m),
-      show HodgeFiltration.F (TateC m) = _ from funext (F_eq m),
-      show HodgeFiltration.Fbar K (Tate K m) (TateC m) = _ from funext (Fbar_eq K m)]
-    exact IsMixedHodgeTriple.tate m
 
 end Tate
 
 end MixedHodge
+
+open MixedHodge
+
+section
+
+variable (K : Type*) [Field K] (m : ℤ)
+
+/-- The structure map of `TateC m` is `algebraMap K ℂ`. Not a `simp` lemma: `ι` is the `simp`
+normal form. -/
+theorem Module.BaseChange.ι_tate [Algebra K ℂ] (v : Tate K m) :
+    (ι K ℂ v : TateC m) = algebraMap K ℂ v := (rfl)
+
+@[simp]
+theorem WeightFiltration.W_tate (k : ℤ) :
+    W K (Tate K m) k = if -2 * m ≤ k then ⊤ else ⊥ := (rfl)
+
+@[simp]
+theorem HodgeFiltration.F_tate (p : ℤ) :
+    F (TateC m) p = if p ≤ -m then ⊤ else ⊥ := (rfl)
+
+@[simp]
+theorem WeightFiltration.WC_tate [Algebra K ℂ] (k : ℤ) :
+    WC K (Tate K m) (TateC m) k = if -2 * m ≤ k then ⊤ else ⊥ := by
+  split_ifs with h
+  · exact WC_eq_top (by simp only [W_tate, h, ↓reduceIte])
+  · exact WC_eq_bot (by simp only [W_tate, h, ↓reduceIte])
+
+instance MixedHodge.Tate.instIsComplexMixedHodge [Algebra K ℂ] :
+    IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _) where
+  triple := by
+    rw [show WeightFiltration.WC K (Tate K m) (TateC m) = _ from
+        funext (WeightFiltration.WC_tate K m),
+      show HodgeFiltration.F (TateC m) = _ from funext (HodgeFiltration.F_tate m)]
+    exact IsMixedHodgeTriple.tate m
+
+variable [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
+
+/-- The complex conjugation of the complexification `TateC m` of `Tate K m` is `star`. Not a
+`simp` lemma, as the right-hand side is a term of `ℂ` rather than of `TateC m`. -/
+theorem Module.BaseChange.conj_tate (x : TateC m) :
+    conj K (Tate K m) x = (star (x : ℂ) : ℂ) := by
+  have : (conj K (Tate K m) (VC := TateC m)).toLinearMap =
+      ((starLinearEquiv ℂ (A := ℂ)).toLinearMap : TateC m →ₛₗ[starRingEnd ℂ] TateC m) :=
+    (conj_unique (K := K) (V := Tate K m) _ fun v ↦ Complex.conj_algebraMap (K := K) v).symm
+  exact congr($this x)
+
+@[simp]
+theorem HodgeFiltration.Fbar_tate (p : ℤ) :
+    Fbar K (Tate K m) (TateC m) p = if p ≤ -m then ⊤ else ⊥ := by
+  rw [Fbar_def, F_tate]
+  split_ifs
+  · rw [Submodule.map_top, LinearEquiv.range]
+  · rw [Submodule.map_bot]
+
+instance MixedHodge.Tate.instIsMixedHodge : IsMixedHodge K (Tate K m) (TateC m) := by
+  rw [isMixedHodge_iff_isComplexMixedHodge,
+    show HodgeFiltration.Fbar K (Tate K m) (TateC m) = HodgeFiltration.F (TateC m) from
+      funext fun p ↦ by simp]
+  infer_instance
 
 end

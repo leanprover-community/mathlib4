@@ -110,3 +110,25 @@ theorem forall_le_iff {P : α → Prop} {x₀ : α} (hP : Antitone P) :
 end Preorder
 
 end Logic
+
+section Ite
+
+variable [Preorder α] [Preorder β] [BoundedOrder β]
+
+/-- The function that jumps from `⊥` to `⊤` at `a` is monotone. -/
+theorem monotone_ite_le_top_bot (a : α) [DecidablePred (a ≤ ·)] :
+    Monotone fun x ↦ if a ≤ x then (⊤ : β) else ⊥ := by
+  intro x y h
+  dsimp only
+  split_ifs with hx hy
+  exacts [le_rfl, absurd (hx.trans h) hy, bot_le, le_rfl]
+
+/-- The function that drops from `⊤` to `⊥` after `a` is antitone. -/
+theorem antitone_ite_le_top_bot (a : α) [DecidablePred (· ≤ a)] :
+    Antitone fun x ↦ if x ≤ a then (⊤ : β) else ⊥ := by
+  intro x y h
+  dsimp only
+  split_ifs with hy hx
+  exacts [le_rfl, absurd (h.trans hy) hx, bot_le, le_rfl]
+
+end Ite

@@ -37,54 +37,6 @@ filtration, and `ℤᵒᵈ →o Submodule ℂ VC` for the decreasing Hodge filtr
 
 public section
 
-/-! ### Eventually constant monotone families -/
-
-section Eventually
-
-variable {ι α β : Type*} [LinearOrder ι] [PartialOrder α] [PartialOrder β] {f : ι → α} {g : ι → β}
-
-theorem Monotone.exists_eq_bot_and_eq_bot [OrderBot α] [OrderBot β] (hf : Monotone f)
-    (hg : Monotone g) (h : ∃ i, f i = ⊥) (h' : ∃ i, g i = ⊥) : ∃ i, f i = ⊥ ∧ g i = ⊥ := by
-  obtain ⟨i, hi⟩ := h
-  obtain ⟨j, hj⟩ := h'
-  exact ⟨min i j, le_bot_iff.1 (hi ▸ hf (min_le_left i j)),
-    le_bot_iff.1 (hj ▸ hg (min_le_right i j))⟩
-
-theorem Monotone.exists_eq_top_and_eq_top [OrderTop α] [OrderTop β] (hf : Monotone f)
-    (hg : Monotone g) (h : ∃ i, f i = ⊤) (h' : ∃ i, g i = ⊤) : ∃ i, f i = ⊤ ∧ g i = ⊤ := by
-  obtain ⟨i, hi⟩ := h
-  obtain ⟨j, hj⟩ := h'
-  exact ⟨max i j, top_le_iff.1 (hi ▸ hf (le_max_left i j)),
-    top_le_iff.1 (hj ▸ hg (le_max_right i j))⟩
-
-theorem Antitone.exists_eq_bot_and_eq_bot [OrderBot α] [OrderBot β] (hf : Antitone f)
-    (hg : Antitone g) (h : ∃ i, f i = ⊥) (h' : ∃ i, g i = ⊥) : ∃ i, f i = ⊥ ∧ g i = ⊥ := by
-  obtain ⟨i, hi⟩ := h
-  obtain ⟨j, hj⟩ := h'
-  exact ⟨max i j, le_bot_iff.1 (hi ▸ hf (le_max_left i j)),
-    le_bot_iff.1 (hj ▸ hg (le_max_right i j))⟩
-
-theorem Antitone.exists_eq_top_and_eq_top [OrderTop α] [OrderTop β] (hf : Antitone f)
-    (hg : Antitone g) (h : ∃ i, f i = ⊤) (h' : ∃ i, g i = ⊤) : ∃ i, f i = ⊤ ∧ g i = ⊤ := by
-  obtain ⟨i, hi⟩ := h
-  obtain ⟨j, hj⟩ := h'
-  exact ⟨min i j, top_le_iff.1 (hi ▸ hf (min_le_left i j)),
-    top_le_iff.1 (hj ▸ hg (min_le_right i j))⟩
-
-/-- If a monotone `ℤ`-indexed family reaches `⊥` and `⊤`, and an element `X` below some step
-below the top is always below the previous step, then `X = ⊥`. -/
-theorem Monotone.eq_bot_of_le_sub_one {α : Type*} [PartialOrder α] [BoundedOrder α]
-    {f : ℤ → α} (hf : Monotone f) {k₀ k₁ : ℤ} (hk₀ : f k₀ = ⊥) (hk₁ : f k₁ = ⊤) {X : α}
-    (step : ∀ k ≤ k₁, X ≤ f k → X ≤ f (k - 1)) : X = ⊥ := by
-  have key (k : ℤ) : k ≤ k₁ → X ≤ f k := by
-    induction k using Int.inductionOn' (b := k₁) with
-    | zero => simp [hk₁]
-    | succ k hk _ => omega
-    | pred k hk ih => exact fun _ ↦ step k hk (ih hk)
-  exact le_bot_iff.1 (hk₀ ▸ (key _ (min_le_right k₀ k₁)).trans (hf (min_le_left _ _)))
-
-end Eventually
-
 /-! ### Weight filtration -/
 
 /-- An **increasing**, **exhaustive** (`∃ k, W k = ⊤`), **separated** (`∃ k, W k = ⊥`)
@@ -107,13 +59,13 @@ variable (K V : Type*) [Field K] [AddCommGroup V] [Module K V] [WeightFiltration
 /-- The `k`-th step `W_k` of the weight filtration. -/
 abbrev W (k : ℤ) : Submodule K V := WeightFiltration.toHom (K := K) (V := V) k
 
-theorem monotone : Monotone (W K V) :=
+theorem monotone_W : Monotone (W K V) :=
   toHom.monotone
 
 variable {K V} in
 @[gcongr]
 theorem W_mono {k l : ℤ} (h : k ≤ l) : W K V k ≤ W K V l :=
-  monotone K V h
+  monotone_W K V h
 
 theorem exists_W_eq_bot : ∃ k, W K V k = ⊥ := exists_eq_bot
 
@@ -161,13 +113,13 @@ variable (VC : Type*) [AddCommGroup VC] [Module ℂ VC] [HodgeFiltration VC]
 /-- The `p`-th step `F^p` of the Hodge filtration. -/
 abbrev F (p : ℤ) : Submodule ℂ VC := HodgeFiltration.toHom (VC := VC) (OrderDual.toDual p)
 
-theorem antitone : Antitone (F VC) :=
+theorem antitone_F : Antitone (F VC) :=
   fun _ _ h ↦ toHom.monotone (OrderDual.toDual_le_toDual.mpr h)
 
 variable {VC} in
 @[gcongr]
 theorem F_anti {p q : ℤ} (h : p ≤ q) : F VC q ≤ F VC p :=
-  antitone VC h
+  antitone_F VC h
 
 theorem exists_F_eq_top : ∃ p, F VC p = ⊤ := exists_eq_top
 

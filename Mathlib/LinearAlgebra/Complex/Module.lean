@@ -261,6 +261,12 @@ def conjAe : ℂ ≃ₐ[ℝ] ℂ :=
 theorem conjAe_coe : ⇑conjAe = conj :=
   rfl
 
+/-- Complex conjugation fixes the image of `K → ℂ` when it factors through `ℝ`. -/
+@[simp]
+theorem conj_algebraMap {K : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K ℂ]
+    [IsScalarTower K ℝ ℂ] (k : K) : conj (algebraMap K ℂ k) = algebraMap K ℂ k :=
+  (conjAe.toAlgHom.restrictScalars K).commutes k
+
 /-- The matrix representation of `conjAe`. -/
 @[simp]
 theorem toMatrix_conjAe :

@@ -161,6 +161,8 @@ variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
   [IsScalarTower A B M'] [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
   [Module B N'] [IsScalarTower A B N'] [BaseChange A M B M'] [BaseChange A N B N']
 
+/-- The product `M' × N'` of base changes is a base change of `M × N`, with structure map
+`ι × ι`. -/
 instance prod : BaseChange A (M × N) B (M' × N') where
   toLinearMap := (ι A B : M →ₗ[A] M').prodMap (ι A B : N →ₗ[A] N')
   isBaseChange' := .prodMap _ _ (isBaseChange A M B M') (isBaseChange A N B N')

@@ -5371,7 +5371,7 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Tate
 public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Twist
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Complexified
-public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Hom
+public import Mathlib.LinearAlgebra.HodgeTheory.Hom
 public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs

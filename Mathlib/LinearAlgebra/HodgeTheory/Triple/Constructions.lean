@@ -18,6 +18,8 @@ identify their filtrations with the ones below.
 ## Main statements
 
 * `IsMixedHodgeTriple.tate m` : the Tate triple of weight `-2m` and type `(-m, -m)`.
+* `IsMixedHodgeTriple.deligneI_tate`, `IsMixedHodgeTriple.deligneI_tate_of_ne` : its Deligne
+  splitting is concentrated in type `(-m, -m)`.
 * `IsMixedHodgeTriple.twist` : the Tate twist `(WC (· + 2m), F (· + m), F'' (· + m))`.
 * `IsMixedHodgeTriple.prod` : the componentwise product of two triples of submodules.
 * `IsMixedHodgeTriple.dual` : the dual triple `(WC (-k-1))^⊥`, `(F (1-p))^⊥`, `(F'' (1-p))^⊥`
@@ -26,7 +28,7 @@ identify their filtrations with the ones below.
 ## References
 
 The conventions for Tate objects and duals are those of
-[P. Deligne, *Théorie de Hodge II*][deligne_hodge2] and
+[P. Deligne, *Théorie de Hodge II*, 2.1.13 and 1.1.6][deligne_hodge2] and
 [C. Peters, J. Steenbrink, *Mixed Hodge Structures*, Chapter 3][peters_steenbrink2008].
 -/
 
@@ -40,16 +42,6 @@ section Tate
 
 variable {α : Type*} [Lattice α] [BoundedOrder α]
 
-theorem monotone_ite_le (a : ℤ) : Monotone fun k : ℤ ↦ if a ≤ k then (⊤ : α) else ⊥ := by
-  intro k l hkl
-  dsimp only
-  split_ifs <;> simp; omega
-
-theorem antitone_ite_le (a : ℤ) : Antitone fun p : ℤ ↦ if p ≤ a then (⊤ : α) else ⊥ := by
-  intro p q hpq
-  dsimp only
-  split_ifs <;> simp; omega
-
 /-- The Tate triple of weight `-2m` and Hodge type `(-m, -m)`: the weight filtration jumps
 from `⊥` to `⊤` at `-2m`, and both Hodge filtrations jump from `⊤` to `⊥` after `-m`. -/
 theorem tate (m : ℤ) :
@@ -57,9 +49,9 @@ theorem tate (m : ℤ) :
       (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥)
       (fun p ↦ if p ≤ -m then ⊤ else ⊥)
       (fun p ↦ if p ≤ -m then ⊤ else ⊥) where
-  monotone_W := monotone_ite_le _
-  antitone_F := antitone_ite_le _
-  antitone_F'' := antitone_ite_le _
+  monotone_W := monotone_ite_le_top_bot _
+  antitone_F := antitone_ite_le_top_bot _
+  antitone_F'' := antitone_ite_le_top_bot _
   exists_W_eq_bot := ⟨-2 * m - 1, ite_eq_right (by omega)⟩
   exists_W_eq_top := ⟨-2 * m, ite_eq_left le_rfl⟩
   exists_F_eq_top := ⟨-m, ite_eq_left le_rfl⟩
@@ -68,12 +60,27 @@ theorem tate (m : ℤ) :
     simp only [isOppModulo_iff]
     split_ifs <;> first | (exfalso; omega) | simp
 
-/-- Deligne's splitting of the Tate triple of weight `-2m` is concentrated in type `(-m, -m)`. -/
+/-- Deligne's subspace $I^{-m,-m}$ of the Tate triple of weight `-2m` is everything. -/
 theorem deligneI_tate {α : Type*} [CompleteLattice α] (m : ℤ) :
     deligneI (α := α) (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
       (fun p ↦ if p ≤ -m then ⊤ else ⊥) (-m) (-m) = ⊤ := by
-  simp [deligneI_def]
-  omega
+  simp [deligneI_def, ← two_mul]
+
+/-- Deligne's subspaces $I^{p,q}$ of the Tate triple of weight `-2m` vanish for
+`(p, q) ≠ (-m, -m)`. With `deligneI_tate`, the Tate triple is concentrated in type `(-m, -m)`. -/
+theorem deligneI_tate_of_ne {α : Type*} [CompleteLattice α] (m : ℤ) {p q : ℤ}
+    (hpq : p ≠ -m ∨ q ≠ -m) :
+    deligneI (α := α) (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
+      (fun p ↦ if p ≤ -m then ⊤ else ⊥) p q = ⊥ := by
+  simp only [deligneI_def]
+  by_cases hp : p ≤ -m
+  · by_cases hw : -2 * m ≤ p + q
+    · have hq : ¬ q ≤ -m := by omega
+      simp only [hp, hw, hq, ↓reduceIte, top_inf_eq, bot_inf_eq, bot_sup_eq]
+      refine le_bot_iff.1 (iSup_le fun j ↦ ?_)
+      split_ifs <;> simp_all; omega
+    · simp only [hw, ↓reduceIte, inf_bot_eq, bot_inf_eq]
+  · simp [hp]
 
 end Tate
 
@@ -108,7 +115,8 @@ theorem twist (h : IsMixedHodgeTriple WC F F'') (m : ℤ) :
 
 section Prod
 
-variable {R M M' : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
+variable {R M M' : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M']
+  [Module R M']
   {WC F F'' : ℤ → Submodule R M} {WC' F' F''' : ℤ → Submodule R M'}
 
 /-- The product of two mixed Hodge triples, with componentwise filtrations. -/
