@@ -114,6 +114,12 @@ toolchain and configuration. Branches with different toolchains therefore live
 in disjoint key spaces, so even within one container their artifacts cannot
 collide unless an attacker aligns all of those inputs — which Layer 3 prevents.
 
+A key is a SHA-256 digest of those inputs when `Cache/config.json` of the
+checkout has the field `"hash": "sha256"`, so two different sets of inputs do
+not have the same key. Without the field a key has 64 bits. A second set of
+inputs with the same 64-bit key is easy to construct, so for those keys only
+the trust in the writers of a container ties a file to its sources.
+
 This layer is not sufficient alone: it relies on Layer 2 for an honest binary
 computing the keys, Layer 3 to keep the inputs honest, and Layer 1 to bound the
 damage if partitioning ever fails.

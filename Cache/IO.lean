@@ -150,15 +150,34 @@ def spawnLeanTarDecompress (config : Array Lean.Json) (force : Bool) : IO UInt32
   stdin.putStr <| Lean.Json.compress <| .arr config
   child.wait
 
-/-- Bump this number to invalidate the cache, in case the existing hashing inputs are insufficient.
-It is not a global counter, and can be reset to 0 as long as the lean githash or lake manifest has
-changed since the last time this counter was touched.
+/--
+The path of the cache configuration in the Mathlib checkout: a JSON object with two optional
+fields.
+
+* `rootHashGeneration`: a natural number that the root hash mixes. Bump this number to invalidate
+  the cache, in case the existing hashing inputs are insufficient. A checkout without the field
+  has `defaultRootHashGeneration`.
+* `hash`: the hash function of the cache. The value `"sha256"` selects SHA-256 hashes. A checkout
+  without the field has 64-bit hashes.
 
 NOTE: making changes to the generated `.ltar` files invalidates them while it *does not* change
 the file hash! This means any such change needs to be accompanied by a change
 to the root hash affecting *all* files
-(e.g. any modification to lakefile, lean-toolchain or manifest). -/
-def rootHashGeneration : UInt64 := 5
+(e.g. any modification to `rootHashGeneration`, lakefile, lean-toolchain or manifest).
+
+These values are in the checkout, and not in `cache`, because `cache` can run on a checkout that
+is not the one it was built from: CI runs the `cache` of the trusted branch on the checkout of a
+pull request. The hashes of a checkout thus do not depend on which `cache` computes them, and a
+new value changes the hashes of a branch only when the branch merges it.
+
+`cache` rejects a file with a field or a hash function that it does not know, because it cannot
+compute the hashes that a newer `cache` gives to that checkout. A new field therefore needs two
+changes: the first teaches `cache` the field, and the second adds the field to the file.
+-/
+def CONFIGFILE : FilePath := "Cache" / "config.json"
+
+/-- The generation number of a checkout without `CONFIGFILE`, or without the field. -/
+def defaultRootHashGeneration : UInt64 := 5
 
 /--
 `CacheM` stores the following information:
@@ -320,9 +339,41 @@ partial def getFilesWithExtension
   else return if fp.extension == some extension then acc.push fp else acc
 
 /--
+The hash of a module in the Mathlib cache. `hex` is the name of the module's `.ltar` file
+without the extension: lowercase hexadecimal digits. It has 64 digits for a SHA-256 hash and
+16 digits for a 64-bit hash (see `CONFIGFILE`).
+-/
+structure ModuleHash where
+  hex : String
+  deriving BEq, Hashable, Ord, Inhabited, Repr
+
+namespace ModuleHash
+
+instance : ToString ModuleHash := ⟨(·.hex)⟩
+
+/-- The name of the `.ltar` file of the hash. -/
+def asLTar (hash : ModuleHash) : String :=
+  s!"{hash.hex}.ltar"
+
+/-- The 64-bit hash `n`. -/
+def ofUInt64 (n : UInt64) : ModuleHash :=
+  ⟨Nat.toHexDigits n.toNat 8⟩
+
+/-- The hash that the file stem `stem` names, if `stem` is 16 or 64 lowercase hexadecimal
+digits. -/
+def ofFileStem? (stem : String) : Option ModuleHash :=
+  if (stem.length == 16 || stem.length == 64) &&
+      stem.all (fun c => c.isDigit || ('a' ≤ c && c ≤ 'f')) then
+    some ⟨stem⟩
+  else
+    none
+
+end ModuleHash
+
+/--
 The Hash map of the cache.
 -/
-abbrev ModuleHashMap := Std.HashMap Name UInt64
+abbrev ModuleHashMap := Std.HashMap Name ModuleHash
 
 namespace ModuleHashMap
 
@@ -337,7 +388,7 @@ def filterExists (hashMap : ModuleHashMap) (keep : Bool) : BaseIO ModuleHashMap 
     let add := if keep then exist else !exist
     if add then return acc.insert mod hash else return acc
 
-def hashes (hashMap : ModuleHashMap) : Std.TreeSet UInt64 compare :=
+def hashes (hashMap : ModuleHashMap) : Std.TreeSet ModuleHash compare :=
   hashMap.fold (init := ∅) fun acc _ hash => acc.insert hash
 
 end ModuleHashMap
@@ -476,7 +527,7 @@ def readLtarHash (ltarPath : FilePath) : IO (Option UInt64) := do
 /-- Check if a module's trace file indicates it is already decompressed with the correct hash.
     The hash to compare comes from the ltar file header, not the mathlib cache hash.
     Returns `true` if the module needs decompression, `false` if it can be skipped. -/
-def needsDecompression (mod : Name) (mathlibHash : UInt64) : CacheM Bool := do
+def needsDecompression (mod : Name) (mathlibHash : ModuleHash) : CacheM Bool := do
   -- Read the Lake depHash from the ltar file header
   let ltarPath := CACHEDIR / mathlibHash.asLTar
   let some ltarHash ← readLtarHash ltarPath | return true

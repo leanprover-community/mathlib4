@@ -227,16 +227,22 @@ Each Lean file's cache is identified by a hash computed from:
    - `lakefile.lean` content
    - `lean-toolchain` content
    - `lake-manifest.json` content
-   - The Lean compiler's git hash
-   - A generation counter (bumped to invalidate all caches)
+   - The generation number in `Cache/config.json` (bumped to invalidate all caches)
 
 2. **File hash**: Mixing:
    - The root hash
-   - The file's path relative to its package
+   - The module's name
    - The file's content hash
    - Hashes of all imported files
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
+
+`cache` reads two values from `Cache/config.json` of the checkout that it runs on. Each field is optional.
+
+- `rootHashGeneration`: the generation number. A checkout without the field has the number 5.
+- `hash`: the hash function. With `"sha256"` the hashes are SHA-256 digests, and the name of a cache file has 64 hexadecimal digits. Without the field the hashes have 64 bits, and the names have 16 digits.
+
+CI runs the `cache` of the `master` branch on the checkout of each pull request, so the file gives a branch the same hashes in CI and on the machine of its author. A new value reaches a branch when the branch merges it.
 
 ### Cache File Format
 
