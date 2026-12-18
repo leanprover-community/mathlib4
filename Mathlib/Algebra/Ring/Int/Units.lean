@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Algebra.Ring.Units
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic lemmas for `ℤˣ`.
 

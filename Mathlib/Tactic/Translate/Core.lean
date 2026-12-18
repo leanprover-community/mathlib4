@@ -63,7 +63,6 @@ The reason is that whether we translate a declaration is an all-or-nothing decis
 we will not be able to translate declarations that (e.g.) talk about multiplication on `ℕ × α`
 anyway.
 -/
-
 syntax relevantArgOption := &"relevant_arg" " := " hole <|> ident <|> num
 /--
 `(dont_translate := ...)` takes a list of type variables (separated by spaces) that should not be
@@ -75,7 +74,6 @@ lemma foo {α β : Type} [Group α] [Group β] (a : α) (b : β) : a * a⁻¹ = 
 
 we can choose to only translate `α` by writing `to_additive (dont_translate := β)`.
 -/
-
 syntax dontTranslateOption := &"dont_translate" " := " (ident <|> num)+
 
 syntax renameRule := ident (" → " <|> " ↔ ") ident
@@ -573,7 +571,7 @@ partial def transformDeclRec (t : TranslateData) (cfg : Config) (rootSrc rootTgt
 
 /-- Copy the instance attribute in a `to_additive`
 
-[todo] it seems not to work when the `to_additive` is added as an attribute later. -/
+TODO: it seems not to work when the `to_additive` is added as an attribute later. -/
 def copyInstanceAttribute (src tgt : Name) : CoreM Unit := do
   if let some prio ← getInstancePriority? src then
     let attr_kind := (← getInstanceAttrKind? src).getD .global

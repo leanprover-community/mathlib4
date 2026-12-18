@@ -19,9 +19,6 @@ public import Mathlib.RingTheory.AlgebraTower
 
 import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear maps and matrices
 
