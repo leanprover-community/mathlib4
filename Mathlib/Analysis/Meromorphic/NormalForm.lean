@@ -55,15 +55,6 @@ def MeromorphicNFAt :=
   f =ᶠ[𝓝 x] 0 ∨
     ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ g x ≠ 0 ∧ f =ᶠ[𝓝 x] (· - x) ^ n • g
 
-/-- If `f =ᶠ[𝓝[≠] x] (· - x) ^ n • g` with `n ≠ 0`, then this equality extends to `𝓝 x`
-iff `f x = 0`. -/
-theorem eventuallyEq_nhdsNE_zpow_smul_iff_of_ne_zero {n : ℤ} {g : 𝕜 → E} (hn : n ≠ 0)
-    (hfg : f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) :
-    f =ᶠ[𝓝 x] (· - x) ^ n • g ↔ f x = 0 := by
-  have : ((· - x) ^ n • g) x = 0 := by simp [zero_zpow _ hn]
-  exact ⟨fun h ↦ h.eq_of_nhds.trans this,
-    fun h ↦ eventuallyEq_nhds_of_eventuallyEq_nhdsNE hfg (h.trans this.symm)⟩
-
 /--
 A meromorphic function has normal form at `x` iff it is either analytic there, or if it has a pole
 at `x` and takes the default value `0`.
@@ -82,7 +73,7 @@ theorem meromorphicNFAt_iff_analyticAt_or :
       · right
         refine ⟨MeromorphicAt.congr (f := (· - x) ^ n • g) (by fun_prop) h₃g'.symm, ?_, ?_⟩
         · simp [meromorphicOrderAt_eq_int_of_eventuallyEq h₁g h₂g h₃g', hn]
-        · exact (eventuallyEq_nhdsNE_zpow_smul_iff_of_ne_zero hn.ne h₃g').1 h₃g
+        · simp [h₃g.eq_of_nhds, zero_zpow _ hn.ne]
   · rintro (h | ⟨h₁, h₂, h₃⟩)
     · by_cases h₂f : analyticOrderAt f x = ⊤
       · rw [analyticOrderAt_eq_top] at h₂f
