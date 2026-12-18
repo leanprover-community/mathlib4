@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.RingTheory.FreeRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free commutative rings
 

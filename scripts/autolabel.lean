@@ -8,6 +8,9 @@ module
 meta import Lean.Elab.Command
 import Cli.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Automatic labelling of PRs
 
@@ -46,8 +49,8 @@ Currently it is set to run only one time when a PR is created.
 
 Additionally, the script does a few consistency checks:
 
-- it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
-- It makes sure all subfolders of `Mathlib/` belong to at least one label.
+* it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
+* It makes sure all subfolders of `Mathlib/` belong to at least one label.
   There is `AutoLabel.mathlibUnlabelled` to add exceptions for this test.
 -/
 
@@ -500,11 +503,11 @@ def autolabel : Cli.Cmd := `[Cli|
 
 /-- lake exe autolabel
 
-## Exit codes:
+# Exit codes
 
-- `0`: success
-- `2`: invalid labels defined
-- `3`: labels do not cover all of `Mathlib/`
+* `0`: success
+* `2`: invalid labels defined
+* `3`: labels do not cover all of `Mathlib/`
 -/
 public def main (args : List String) : IO UInt32 :=
   autolabel.validate args

@@ -13,9 +13,6 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 
 import Mathlib.Algebra.Group.Fin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators and `Fin`
 

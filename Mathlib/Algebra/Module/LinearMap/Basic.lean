@@ -11,9 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 import Mathlib.Algebra.Module.LinearMap.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further results on (semi)linear maps
 -/

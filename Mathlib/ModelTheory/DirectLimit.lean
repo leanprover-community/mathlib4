@@ -11,9 +11,6 @@ public import Mathlib.ModelTheory.FinitelyGenerated
 public import Mathlib.ModelTheory.Quotients
 public import Mathlib.Order.DirectedInverseSystem
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Direct Limits of First-Order Structures
 

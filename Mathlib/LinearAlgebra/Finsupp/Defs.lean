@@ -25,6 +25,10 @@ In this file we define `LinearMap` versions of various maps:
 * `Finsupp.restrictDom`: `Finsupp.filter` as a linear map to `Finsupp.supported s`;
 * `Finsupp.lmapDomain`: a linear map version of `Finsupp.mapDomain`;
 
+## References
+
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra_]
+
 ## Tags
 
 function with finite support, module, linear algebra
@@ -362,7 +366,7 @@ variable {ι}
 /-- If `M` is an `R`-module and `ι` is a nonempty type, then every additive endomorphism
 of `ι →₀ M` that commutes with all `R`-endomorphisms of `ι →₀ M` comes from an additive
 endomorphism of `M` that commutes with all `R`-endomorphisms of `M`.
-See (15) in F4 of §28 on p.131 of [Lorenz2008]. -/
+See (15) in F4 of §28 on p.131 of {cite "Lorenz2008"}[Lorenz 2008]. -/
 @[simps!] noncomputable def ringEquivEndFinsupp (i : ι) :
     End (End R M) M ≃+* End (End R (ι →₀ M)) (ι →₀ M) where
   __ := ringHomEndFinsupp ι
