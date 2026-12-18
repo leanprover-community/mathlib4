@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Common
 
 import Mathlib.Data.Int.DivMod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The finite type with `n` elements
 
@@ -179,11 +182,13 @@ theorem min_val {a : Fin n} : min (a : ℕ) n = a := by simp
 
 theorem max_val {a : Fin n} : max (a : ℕ) n = n := by simp
 
+-- TODO: the example in the following docstring is stale: it uses Lean 3 syntax, and once
+-- updated, the definition is accepted even without this instance.
 /-- Use the ordering on `Fin n` for checking recursive definitions.
 
 For example, the following definition is not accepted by the termination checker,
 unless we declare the `WellFoundedRelation` instance:
-```lean
+```code lean
 def factorial {n : ℕ} : Fin n → ℕ
   | ⟨0, _⟩ := 1
   | ⟨i + 1, hi⟩ := (i + 1) * factorial ⟨i, i.lt_succ_self.trans hi⟩

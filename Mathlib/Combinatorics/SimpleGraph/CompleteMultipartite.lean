@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Complete Multipartite Graphs
 
@@ -28,7 +31,7 @@ A graph is complete multipartite iff non-adjacency is transitive.
   The lemma `colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree` states that a maximally
   `r + 1`-cliquefree graph is `r`-colorable iff it is complete multipartite.
 
-* `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of _equal_
+* `SimpleGraph.completeEquipartiteGraph`: the *complete equipartite graph* in parts of _equal_
   size such that two vertices are adjacent if and only if they are in different parts.
 * `SimpleGraph.CompleteEquipartiteSubgraph G r t` is a complete equipartite subgraph, that is,
   `r` subsets of vertices each of size `t` such that the vertices in distinct subsets are
@@ -208,8 +211,8 @@ section CompleteEquipartiteGraph
 
 variable {r t : ℕ}
 
-/-- The **complete equipartite graph** in `r` parts each of _equal_ size `t` such that two
-vertices are adjacent if and only if they are in different parts, often denoted $K_r(t)$.
+/-- The *complete equipartite graph* in `r` parts each of _equal_ size `t` such that two
+vertices are adjacent if and only if they are in different parts, often denoted $`K_r(t)`.
 
 This is isomorphic to a corresponding `completeMultipartiteGraph` and `turanGraph`. The difference
 is that the former vertices are a product type.
