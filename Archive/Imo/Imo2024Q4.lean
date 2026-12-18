@@ -371,7 +371,7 @@ lemma sbtw_A_A'_P : Sbtw ℝ cfg.A cfg.A' cfg.P := by
       AffineMap.lineMap_eq_right_iff, hn, false_or, AffineMap.lineMap_lineMap_left,
       AffineMap.lineMap_apply_one_sub, Set.mem_image, Set.mem_Ioi, hn.symm]
     refine ⟨by linarith, 1 - (1 - r / 2)⁻¹, ?_, by grind⟩
-    rw [← sub_pos, sub_sub_cancel_left, Left.neg_pos_iff, inv_neg'']
+    rw [← sub_pos, sub_sub_cancel_left, Left.neg_pos_iff, inv_neg_iff]
     linarith
   have hAI := cfg.AI_lt_PI
   rw [← hP, dist_lineMap_right] at hAI
