@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.StructureSheaf
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # $Spec$ as a functor to locally ringed spaces.
 

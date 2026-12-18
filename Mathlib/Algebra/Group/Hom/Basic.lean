@@ -91,6 +91,11 @@ instance [One M] [MulOneClass N] : Mul (OneHom M N) where
 @[to_additive]
 instance [One M] [MulOneClass N] : IsMulApply (OneHom M N) where
 
+@[to_additive (attr := simp)]
+theorem ofFun_mul [One M] [MulOneClass N] [DecidableEq M] (f g : M → N) :
+    ofFun (f * g) = ofFun f * ofFun g :=
+  ext fun x ↦ by by_cases hx : x = 1 <;> simp [hx]
+
 @[deprecated FunLike.coe_add +typeChanged (since := "2026-11-10")]
 theorem _root_.ZeroHom.coe_add [Zero M] [AddZeroClass N] (f g : ZeroHom M N) :
     ⇑(f + g) = ⇑f + ⇑g := rfl

@@ -459,7 +459,7 @@ instance : FunLike (SpinalMap C) α α where
   coe := SpinalMap.toFun
   coe_injective | ⟨f, _, _, _⟩, ⟨g, _, _, _⟩, h => by simp_all only
 
-/-! ### Basic lemmas for spinal maps -/
+/-! ## Basic lemmas for spinal maps -/
 namespace SpinalMap
 
 variable (f : SpinalMap C)
@@ -552,7 +552,7 @@ theorem exists_partition_iff_nonempty_spinalMap
 
 variable {f : SpinalMap C}
 
-/-! ### Explicit chains
+/-! ## Explicit chains
 In this section we construct an explicit chain in ℕ × ℕ that will be useful later.
 These comprise part of 5.8(iv) from [hollom2025]: the full strength of that observation is not
 actually needed.

@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tensor product of graded algebra
 
 In this file we show that if `𝒜` is a graded `R`-algebra, and `S` is any `R`-algebra, then
@@ -141,11 +144,13 @@ variable {𝒜 ℬ}
 
 variable (S 𝒜)
 
-/-- Graded version of  `Algebra.TensorProduct.includeRight`, i.e. the inclusion from a graded
+/--
+Graded version of  `Algebra.TensorProduct.includeRight`, i.e. the inclusion from a graded
 `R`-algebra `𝒜` to its base change to `S` and then restricted back to `R`. (The restriction does
 not change the actual sets).
 
-In categorical terms, this is the unit of the adjunction `GradedAlgHom.liftEquiv`. -/
+In categorical terms, this is the unit of the adjunction `GradedAlgHom.liftEquiv`.
+-/
 def includeRight : 𝒜 →ₐᵍ[R] (𝒜 · |>.baseChange S |>.restrictScalars R) where
   __ := Algebra.TensorProduct.includeRight
   map_mem hx := tmul_mem_baseChange_of_mem _ hx

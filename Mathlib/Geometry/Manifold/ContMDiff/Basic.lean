@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic properties of `C^n` functions between manifolds
 
@@ -82,7 +85,7 @@ theorem ContMDiffWithinAt.comp {t : Set M'} {g : M' → M''} (x : M)
   · simp only [e, e', comp_apply, extChartAt_to_inv,
       writtenInExtChartAt_apply_extChartAt (mem_extChartAt_source x)]
 
-/-- See note [comp_of_eq lemmas] -/
+/-- See {library_note}`comp_of_eq lemmas` -/
 theorem ContMDiffWithinAt.comp_of_eq {t : Set M'} {g : M' → M''} {x : M} {y : M'}
     (hg : ContMDiffWithinAt I' I'' n g t y) (hf : ContMDiffWithinAt I I' n f s x)
     (st : MapsTo f s t) (hx : f x = y) : ContMDiffWithinAt I I'' n (g ∘ f) s x := by
@@ -129,7 +132,7 @@ nonrec theorem ContMDiffAt.comp {g : M' → M''} (x : M) (hg : ContMDiffAt I' I'
     (hf : ContMDiffAt I I' n f x) : ContMDiffAt I I'' n (g ∘ f) x :=
   hg.comp x hf (mapsTo_univ _ _)
 
-/-- See note [comp_of_eq lemmas] -/
+/-- See {library_note}`comp_of_eq lemmas` -/
 theorem ContMDiffAt.comp_of_eq {g : M' → M''} {x : M} {y : M'} (hg : ContMDiffAt I' I'' n g y)
     (hf : ContMDiffAt I I' n f x) (hx : f x = y) : ContMDiffAt I I'' n (g ∘ f) x := by
   subst hx; exact hg.comp x hf
@@ -461,10 +464,12 @@ lemma contMDiffOn_isOpenEmbedding_symm [Nonempty M] :
 variable [ChartedSpace H M]
 variable [Nonempty M'] {e' : M' → H'} (h' : IsOpenEmbedding e')
 
-/-- Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
+/--
+Let `M'` be a manifold whose chart structure is given by an open embedding `e'` into its model
 space `H'`. If `e' ∘ f : M → H'` is `C^n`, then `f` is `C^n`.
 
-This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`. -/
+This is useful, for example, when `e' ∘ f = g ∘ e` for smooth maps `e : M → X` and `g : X → H'`.
+-/
 lemma ContMDiff.of_comp_isOpenEmbedding {f : M → M'} (hf : ContMDiff I I' n (e' ∘ f)) :
     haveI := h'.singletonChartedSpace; ContMDiff I I' n f := by
   have : f = (h'.toOpenPartialHomeomorph e').symm ∘ e' ∘ f := by

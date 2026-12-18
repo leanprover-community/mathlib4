@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Properties of C⋆-algebra homomorphisms
 
 Here we collect properties of C⋆-algebra homomorphisms.
 
 ## Main declarations
 
-+ `NonUnitalStarAlgHom.norm_map`: A non-unital star algebra monomorphism of complex C⋆-algebras
+* `NonUnitalStarAlgHom.norm_map`: A non-unital star algebra monomorphism of complex C⋆-algebras
   is isometric.
 -/
 
@@ -122,7 +125,7 @@ lemma norm_map (φ : F) (hφ : Function.Injective φ) (a : A) : ‖φ a‖ = ‖
 
 /-- A non-unital star algebra monomorphism of complex C⋆-algebras is isometric. -/
 lemma nnNorm_map (φ : F) (hφ : Function.Injective φ) (a : A) : ‖φ a‖₊ = ‖a‖₊ :=
-  Subtype.ext <| norm_map φ hφ a
+  Nonneg.ext <| norm_map φ hφ a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_map := nnNorm_map
 
