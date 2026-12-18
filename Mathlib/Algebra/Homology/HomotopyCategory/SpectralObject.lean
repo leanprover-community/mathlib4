@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.SpectralObject
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The spectral object with values in the homotopy category
 
@@ -36,7 +39,7 @@ noncomputable def composableArrowsFunctor :
   obj f := CochainComplex.mappingCone (f.map' 0 1)
   map φ := map _ _ (φ.app 0) (φ.app 1) (ComposableArrows.naturality' φ 0 1)
   map_id _ := map_id _
-  map_comp _ _ := map_comp _ _ _ _ _ _ _ _ _
+  map_comp _ _ := map_comp ..
 
 /-- The spectral object with values in `(HomotopyCategory C (.up ℤ)` that
 is indexed by `CochainComplex C ℤ`. -/

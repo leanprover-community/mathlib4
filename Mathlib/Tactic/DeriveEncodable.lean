@@ -12,6 +12,10 @@ meta import Aesop.BuiltinRules
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Encodable.Basic
 
+set_option doc.verso true
+set_option doc.verso.module false
+set_option doc.verso.suggestions false
+
 /-!
 # `Encodable` deriving handler
 
@@ -355,7 +359,9 @@ def mkEncodableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive || indVal.numIndices != 0 then
+    if indVal.isNested || indVal.numIndices != 0 then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal

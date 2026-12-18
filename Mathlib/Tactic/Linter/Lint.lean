@@ -5,25 +5,28 @@ Authors: Floris van Doorn
 -/
 module
 
--- This module imports all of `Batteries.Tactic.Lint`, not just `Batteries.Tactic.Lint.Basic`.
+-- This module imports all of `Batteries.Linter`, not just `Batteries.Linter.Basic`.
 -- It is responsible for making `#lint` available through `Mathlib.Init`.
 -- TODO: consider removing `-- shake: keep` after batteries#1613
-public meta import Batteries.Tactic.Lint -- shake: keep
+public meta import Batteries.Linter -- shake: keep
 public meta import Lean.Linter.Deprecated
 public import Mathlib.Tactic.DeclarationNames
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Linters for Mathlib
 
 In this file we define additional linters for mathlib,
-which concern the *behaviour* of the linted code, and not issues of code style or formatting.
+which concern the _behaviour_ of the linted code, and not issues of code style or formatting.
 
 Perhaps these should be moved to Batteries in the future.
 -/
 
 meta section
 
-namespace Batteries.Tactic.Lint
+namespace Batteries.Linter
 open Lean Meta
 
 /--
@@ -55,12 +58,12 @@ Linter that checks whether a structure should be in Prop.
     | some _ => return none -- TODO: enforce `YYYY-MM-DD` format
     | none => return m!"`deprecated` attribute without `since` date"
 
-end Batteries.Tactic.Lint
+end Batteries.Linter
 
 namespace Mathlib.Linter
 
 /-!
-### `dupNamespace` linter
+## `dupNamespace` linter
 
 The `dupNamespace` linter produces a warning when a component of a declaration name is repeated
 several times. The repetition does not have to be consecutive. Examples: `Nat.Nat.foo`,

@@ -14,6 +14,9 @@ import Mathlib.Order.Interval.Set.Final
 import Mathlib.Order.Interval.Set.Limit
 import Mathlib.Order.LatticeIntervals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Limits of inverse systems indexed by well-ordered types
 
@@ -55,10 +58,10 @@ structure WellOrderInductionData where
   /-- When `j` is a limit element, and `x` is a compatible family of elements
   in `F.obj (op i)` for all `i < j`, this is a lifting to `F.obj (op j)`. -/
   lift (j : J) (hj : Order.IsSuccLimit j)
-    (x : ((Set.Iio j).mono_coe.functor.op ⋙ F).sections) :
+    (x : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙ F).sections) :
       F.obj (op j)
   map_lift (j : J) (hj : Order.IsSuccLimit j)
-    (x : ((Set.Iio j).mono_coe.functor.op ⋙ F).sections)
+    (x : ((Set.Iio j).subtypeVal_monotone.functor.op ⋙ F).sections)
     (i : J) (hi : i < j) :
         F.map (homOfLE hi.le).op (lift j hj x) = x.val (op ⟨i, hi⟩)
 
@@ -144,7 +147,7 @@ instance [WellFoundedLT J] (j : J) : Subsingleton (d.Extension val₀ j) := by
     refine Subsingleton.intro (fun e₁ e₂ ↦ val_injective ?_)
     have h₁ := e₁.map_succ i (Order.lt_succ_of_not_isMax hi)
     have h₂ := e₂.map_succ i (Order.lt_succ_of_not_isMax hi)
-    simp only [homOfLE_refl, op_id, map_id, id_apply, homOfLE_leOfHom] at h₁ h₂
+    simp only [homOfLE_refl, op_id, map_id, id_apply] at h₁ h₂
     rw [h₁, h₂]
     congr 1
     exact congrArg val (Subsingleton.elim (e₁.ofLE (Order.le_succ i)) (e₂.ofLE (Order.le_succ i)))
@@ -152,7 +155,7 @@ instance [WellFoundedLT J] (j : J) : Subsingleton (d.Extension val₀ j) := by
     refine Subsingleton.intro (fun e₁ e₂ ↦ val_injective ?_)
     have h₁ := e₁.map_limit i hi (by rfl)
     have h₂ := e₂.map_limit i hi (by rfl)
-    simp only [homOfLE_refl, op_id, map_id, id_apply, homOfLE_leOfHom] at h₁ h₂
+    simp only [homOfLE_refl, op_id, map_id, id_apply] at h₁ h₂
     rw [h₁, h₂]
     congr
     ext ⟨⟨l, hl⟩⟩
@@ -192,7 +195,7 @@ def succ {j : J} (e : d.Extension val₀ j) (hj : ¬IsMax j) :
         map_comp, comp_apply, d.map_succ, ← e.map_succ i hij,
         ← homOfLE_comp (Order.succ_le_of_lt hij) (Order.le_succ j), op_comp,
         map_comp, comp_apply, d.map_succ]
-    · simp only [homOfLE_refl, op_id, map_id, id_apply, homOfLE_leOfHom, d.map_succ]
+    · simp only [homOfLE_refl, op_id, map_id, id_apply, d.map_succ]
   map_limit i hi hij := by
     obtain hij | rfl := hij.lt_or_eq
     · have hij' : i ≤ j := (Order.lt_succ_iff_of_not_isMax hj).mp hij
@@ -287,7 +290,7 @@ variable (t : J) in
 This is used as a way to construct sections of `F` from non-minimal elements. -/
 private noncomputable def restrictIci (d : F.WellOrderInductionData)
     (t : J) (ht : ¬ Order.IsSuccLimit t) :
-    ((Set.Ici t).mono_coe.functor.op ⋙ F).WellOrderInductionData :=
+    ((Set.Ici t).subtypeVal_monotone.functor.op ⋙ F).WellOrderInductionData :=
   have hj' (j : Set.Ici t) (hj : Order.IsSuccLimit j) :
       Order.IsSuccLimit j.val := Set.Ici.isSuccLimit_coe j hj
   letI φ (j : Set.Ici t) : Set.Iio j → Set.Iio j.val := fun u ↦ ⟨u, u.property⟩
@@ -314,9 +317,9 @@ private noncomputable def restrictIci (d : F.WellOrderInductionData)
       rw [dsimp% d.map_lift j (Set.Ici.isSuccLimit_coe _ hj)
         ((sectionsEquivOfInitial (hφ j).functor.op _).symm s) i hi]
       obtain ⟨t, rfl⟩ := (sectionsEquivOfInitial (hφ j).functor.op
-        ((Set.mono_coe _).functor.op ⋙ F)).surjective s
+        ((Set.subtypeVal_monotone _).functor.op ⋙ F)).surjective s
       simp [dsimp% (sectionsEquivOfInitial (hφ j).functor.op
-        ((Set.mono_coe _).functor.op ⋙ F)).symm_apply_apply t, φ] }
+        ((Set.subtypeVal_monotone _).functor.op ⋙ F)).symm_apply_apply t, φ] }
 
 omit [OrderBot J] in
 include d in
@@ -324,13 +327,13 @@ lemma surjective' (t : J) (ht : ¬ Order.IsSuccLimit t) :
     Function.Surjective ((fun s ↦ s (op t)) ∘ Subtype.val : F.sections → F.obj (op t)) := by
   -- The idea is to apply `surjective` to Set.Ici t
   let _ : OrderBot (Set.Ici t) := Set.Ici.orderBot
-  let F' : (Set.Ici t)ᵒᵖ ⥤ Type v := (Set.Ici t).mono_coe.functor.op ⋙ F
+  let F' : (Set.Ici t)ᵒᵖ ⥤ Type v := (Set.Ici t).subtypeVal_monotone.functor.op ⋙ F
   let d' : F'.WellOrderInductionData := d.restrictIci t ht
   intro u
   obtain ⟨s, hs⟩ := d'.surjective u
-  have : (Set.Ici t).mono_coe.functor.op.Initial := Functor.initial_op_of_final _
+  have : (Set.Ici t).subtypeVal_monotone.functor.op.Initial := Functor.initial_op_of_final _
   let e : F.sections ≃ F'.sections := Equiv.ofBijective _ <|
-    (Set.Ici t).mono_coe.functor.op.bijective_sectionsPrecomp F
+    (Set.Ici t).subtypeVal_monotone.functor.op.bijective_sectionsPrecomp F
   use ⟨e.symm s, by simp⟩
   rw [← hs]
   exact congr($(e.apply_symm_apply s).val (op ⊥))

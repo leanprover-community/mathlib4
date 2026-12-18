@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The monoidal coherence theorem
 
@@ -29,12 +32,12 @@ is thin.
 
 ## References
 
-* [Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
-  proof of normalization for monoids][beylin1996]
+* {cite "beylin1996"}[I. Beylin, P. Dybjer,
+  _Extracting a proof of coherence for monoidal categories from a proof of normalization for
+  monoids_]
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -233,7 +236,6 @@ def normalizeIsoAux (X : F C) : (tensorFunc C).obj X ≅ (normalize' C).obj X :=
       subst f
       dsimp
       simp)
-
 
 section
 

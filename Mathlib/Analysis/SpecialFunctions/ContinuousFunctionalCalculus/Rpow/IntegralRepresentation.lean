@@ -12,6 +12,9 @@ public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Integral representations of `rpow`
 
@@ -25,31 +28,31 @@ operator monotone and concave through direct means, and this integral lifts thes
 to `rpow`. These results can be found in
 `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order`.
 
-## Notes
+## Main declarations
+
+* `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
+* `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
+* `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
+  `exists_measure_rpow_eq_integral_rpowIntegrand₁₂`: there exists a measure on `ℝ` such that
+  `x ^ p = ∫ t, rpowIntegrand₀₁ p t x ∂μ` (resp `x ^ p = ∫ t, rpowIntegrand₁₂ p t x ∂μ`)
+* `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
+  `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₁₂`: the corresponding statements where
+  `x ^ p` is defined via the CFC.
+
+## Implementation notes
 
 Here we only compute the integral up to a constant, even though the actual constant can be
 computed via contour integration. We chose to avoid this, as the constant is seldom if ever
 relevant in applications, and would needlessly complicate the proof.
 
-## Main declarations
-
-+ `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
-+ `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
-+ `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
-  `exists_measure_rpow_eq_integral_rpowIntegrand₁₂`: there exists a measure on `ℝ` such that
-  `x ^ p = ∫ t, rpowIntegrand₀₁ p t x ∂μ` (resp `x ^ p = ∫ t, rpowIntegrand₁₂ p t x ∂μ`)
-+ `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
-  `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₁₂`: the corresponding statements where
-  `x ^ p` is defined via the CFC.
-
 ## TODO
 
-+ Give analogous representations for the range `Ioo (-1) 0`.
+* Give analogous representations for the range `Ioo (-1) 0`.
 
 ## References
 
-+ [carlen2010] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
-  (see Lemma 2.8)
+* {cite "carlen2010"}[E. A. Carlen,
+  _Trace inequalities and quantum entropies: An introductory course_] (see Lemma 2.8)
 -/
 
 @[expose] public section
@@ -107,7 +110,7 @@ lemma rpowIntegrand₀₁_eq_pow_div (hp : p ∈ Ioo 0 1) (ht : 0 ≤ t) (hx : 0
     calc _ = (t : ℝ) ^ p * (t⁻¹ - (t + x)⁻¹) := rfl
       _ = (t : ℝ) ^ p * ((t + x - t) / (t * (t + x))) := by
           simp only [inv_eq_one_div]
-          rw [div_sub_div _ _ (by lia) (by lia)]
+          rw [div_sub_div _ _ (by lia -filterFacts) (by lia -filterFacts)]
           simp
       _ = t ^ p / t * x / (t + x) := by simp [field]
       _ = t ^ (p - 1) * x / (t + x) := by congr; exact (Real.rpow_sub_one ht' p).symm
@@ -515,7 +518,7 @@ open Real
 section NonUnitalCFC
 
 variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [NormedSpace ℝ A] [SMulCommClass ℝ A A]
-  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A] [NonnegSpectrumClass ℝ A]
+  [IsScalarTower ℝ A A] [PartialOrder A] [StarOrderedRing A]
   [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 lemma cfcₙ_rpowIntegrand₀₁_eq_cfcₙ_rpowIntegrand₀₁_one {p t : ℝ} (hp : p ∈ Ioo 0 1) (ht : 0 < t)
@@ -637,7 +640,7 @@ end NonUnitalCFC
 section UnitalCFC
 
 variable {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A] [PartialOrder A]
-  [StarOrderedRing A] [NonnegSpectrumClass ℝ A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
+  [StarOrderedRing A] [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 
 variable (A) in
 /-- The integral representation of the function `x ↦ x ^ p` (where `p ∈ (-1, 0)`). -/

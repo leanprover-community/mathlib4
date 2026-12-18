@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Undirected hypergraphs
 
-An *undirected hypergraph* (here abbreviated as *hypergraph*) `H` is a generalization of a graph
+An _undirected hypergraph_ (here abbreviated as _hypergraph_) `H` is a generalization of a graph
 (see `Mathlib.Combinatorics.Graph` or `Mathlib.Combinatorics.SimpleGraph`) and consists of a set of
-*vertices*, usually denoted `V` or `V(H)`, and a set of *hyperedges*, here called *edges* and
+_vertices_, usually denoted `V` or `V(H)`, and a set of _hyperedges_, here called _edges_ and
 denoted `E` or `E(H)`. In contrast with a graph, where edges are unordered pairs of vertices, in
 hypergraphs, edges are unordered sets of vertices; i.e., they are subsets of the vertex set `V`.
 
-A hypergraph where `V = ∅` and `E = ∅` is *empty*, denoted `⊥`. A hypergraph with a nonempty
-vertex set (`V ≠ ∅`) and empty edge set is *trivial*. A hypergraph where the edge set is the power
+A hypergraph where `V = ∅` and `E = ∅` is _empty_, denoted `⊥`. A hypergraph with a nonempty
+vertex set (`V ≠ ∅`) and empty edge set is _trivial_. A hypergraph where the edge set is the power
 set of the vertex set (or, equivalently, where all possible subsets of the vertex sets are in the
-edge set) is *complete*.
+edge set) is _complete_.
 
-If a edge `e` contains only one vertex (i.e., `|e| = 1`), then it is a *loop*.
+If a edge `e` contains only one vertex (i.e., `|e| = 1`), then it is a _loop_.
 
 This module defines `Hypergraph α` for a vertex type `α` (edges are defined as `Set (Set α)`).
 
@@ -41,7 +44,7 @@ For `H : Hypergraph α`:
 * `H.EAdj e f` means that there exists some vertex that is incident to the edges `e` and
   `f : Set α`.
 
-## Implementation details
+## Implementation notes
 
 This implementation is heavily inspired by Peter Nelson and Jun Kwon's `Graph` implementation,
 which was in turn inspired by `Matroid`.
@@ -52,7 +55,7 @@ Paraphrasing `Mathlib.Combinatorics.Graph.Basic`:
 the vertex or edge set. This is an issue, but is likely amenable to automation."
 
 Because `edgeSet` is a `Set (Set α)`, rather than a multiset, here we are assuming that
-all hypergraphs are *without repeated edge*.
+all hypergraphs are _without repeated edge_.
 -/
 
 public section
@@ -89,7 +92,6 @@ scoped notation "V(" H ")" => Hypergraph.vertexSet H
 /-- `E(H)` denotes the `edgeSet` of a hypergraph `H` -/
 scoped notation "E(" H ")" => Hypergraph.edgeSet H
 
-
 /-! ## Vertex-Hyperedge Incidence -/
 
 @[simp]
@@ -121,7 +123,7 @@ the vertex set cannot be incident to any edge.
 -/
 @[expose]
 def Adj (H : Hypergraph α) (x : α) (y : α) : Prop :=
-  ∃ e ∈ E(H), x ∈ e ∧ y ∈ e
+  x ≠ y ∧ ∃ e ∈ E(H), x ∈ e ∧ y ∈ e
 
 lemma Adj.symm (h : H.Adj x y) : H.Adj y x := by grind [Adj]
 
@@ -133,22 +135,22 @@ adjacent if there is some vertex `x ∈ V(H)` where `x` is incident to both `e` 
 -/
 @[expose]
 def EAdj (H : Hypergraph α) (e : Set α) (f : Set α) : Prop :=
-  e ∈ E(H) ∧ f ∈ E(H) ∧ ∃ x, x ∈ e ∧ x ∈ f
+  e ∈ E(H) ∧ f ∈ E(H) ∧ e ≠ f ∧ ∃ x, x ∈ e ∧ x ∈ f
 
 lemma EAdj.exists_vertex (h : H.EAdj e f) : ∃ x ∈ V(H), x ∈ e ∧ x ∈ f := by
   obtain ⟨x, hx⟩ := h.2.2
-  exact ⟨x, mem_vertexSet_of_mem_edgeSet h.1 hx.1, hx⟩
+  grind only [eq_def, mem_vertexSet_of_mem_edgeSet]
 
 lemma EAdj.symm (h : H.EAdj e f) : H.EAdj f e := by grind [EAdj]
 
 lemma EAdj.inter_nonempty (hef : H.EAdj e f) : (e ∩ f).Nonempty :=
-  Set.inter_nonempty.mpr hef.2.2
+  Set.inter_nonempty.mpr hef.2.2.2
 
 lemma eAdj_comm (e f) : H.EAdj e f ↔ H.EAdj f e := ⟨.symm, .symm⟩
 
 /-! ## Basic Hypergraph Definitions & Predicates-/
 
-/-- The *image* of a hypergraph `H : Hypergraph α` under a function `f : α → β` is the hypergraph
+/-- The _image_ of a hypergraph `H : Hypergraph α` under a function `f : α → β` is the hypergraph
 `Hᶠ : Hypergraph β` where the vertex set of `Hᶠ` is the image of `V(H)` under `f` and the edge set
 of `Hᶠ` is the set of images of the edges (subsets of vertices) in `E(H)`. -/
 @[simps, expose]

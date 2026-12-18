@@ -11,6 +11,9 @@ public import Mathlib.Data.Nat.Count
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Counting elements in an interval with given residue
 
@@ -21,13 +24,11 @@ zero, which reduces to the multiples). Theorems are given for `Ico` and `Ioc` in
 
 public section
 
-
 open Finset Int
 
 namespace Int
 
 variable (a b : ℤ) {r : ℤ}
-
 
 lemma Ico_filter_modEq_eq (v : ℤ) :
     {x ∈ Ico a b | x ≡ v [ZMOD r]} =

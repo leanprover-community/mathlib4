@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.Normed.Lp.WithLp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `L^p` distance on products of two metric spaces
 
@@ -15,9 +18,7 @@ Given two metric spaces, one can put the max distance on their product, but ther
 a whole family of natural distances, indexed by a parameter `p : ℝ≥0∞`, that also induce
 the product topology. We define them in this file. For `0 < p < ∞`, the distance on `α × β`
 is given by
-$$
-d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.
-$$
+$$`  d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.  `
 For `p = ∞` the distance is the supremum of the distances and `p = 0` the distance is the
 cardinality of the elements that are not equal.
 
@@ -34,7 +35,6 @@ statements for the coordinate functions, for instance.
 
 If you wish to endow a type synonym of `α × β` with the `L^p` distance, you can use
 `pseudoMetricSpaceToProd` and the declarations below that one.
-
 
 ## Implementation notes
 
@@ -158,7 +158,6 @@ assuming `[Fact (1 ≤ p)]` or metric properties of the spaces `α` and `β`. Th
 the rewrite lemmas for each of three cases `p = 0`, `p = ∞` and `0 < p.toReal`.
 -/
 
-
 section EDist
 
 variable [EDist α] [EDist β]
@@ -169,7 +168,7 @@ separate from `WithLp.instProdPseudoEMetric` since the latter requires the type 
 
 Registering this separately allows for a future emetric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdEDist : EDist (WithLp p (α × β)) where
   edist f g :=
     if _hp : p = 0 then
@@ -202,10 +201,12 @@ section EDistProp
 variable {α β}
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 
-/-- The distance from one point to itself is always zero.
+/--
+The distance from one point to itself is always zero.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   rcases p.trichotomy with (rfl | rfl | h)
   · classical
@@ -214,10 +215,12 @@ theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   · simp [prod_edist_eq_add h, ENNReal.zero_rpow_of_pos h,
       ENNReal.zero_rpow_of_pos (inv_pos.2 h)]
 
-/-- The distance is symmetric.
+/--
+The distance is symmetric.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_comm (f g : WithLp p (α × β)) : edist f g = edist g f := by
   rcases p.trichotomy with (rfl | rfl | h)
   · simp only [prod_edist_eq_card, edist_comm]
@@ -236,7 +239,7 @@ separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the t
 
 Registering this separately allows for a future metric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdDist : Dist (WithLp p (α × β)) where
   dist f g :=
     if _hp : p = 0 then
@@ -271,7 +274,7 @@ separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires 
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `WithLp p (α × β)` for
-`p < 1` satisfying a relaxed triangle inequality. These are called *quasi-norms*. -/
+`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instProdNorm : Norm (WithLp p (α × β)) where
   norm f :=
     if _hp : p = 0 then
@@ -311,14 +314,13 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note [forgetful inheritance]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
 `Mathlib.Topology.MetricSpace.Bilipschitz`, so that they can be inlined in the next section and
 the only remaining results are about `Lipschitz` and `Antilipschitz`.
 -/
-
 
 variable [hp : Fact (1 ≤ p)]
 
@@ -367,7 +369,8 @@ theorem prod_sup_edist_ne_top_aux [PseudoMetricSpace α] [PseudoMetricSpace β]
 
 variable (α β)
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
 not satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal
@@ -375,7 +378,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
@@ -608,18 +611,22 @@ instance instProdMetricSpace [MetricSpace α] [MetricSpace β] : MetricSpace (Wi
 
 variable {p α β}
 
-theorem prod_nndist_eq_add [PseudoMetricSpace α] [PseudoMetricSpace β]
+theorem prod_nnDist_eq_add [PseudoMetricSpace α] [PseudoMetricSpace β]
     (hp : p ≠ ∞) (x y : WithLp p (α × β)) :
-    nndist x y = (nndist x.fst y.fst ^ p.toReal + nndist x.snd y.snd ^ p.toReal) ^ (1 / p.toReal) :=
+    nnDist x y = (nnDist x.fst y.fst ^ p.toReal + nnDist x.snd y.snd ^ p.toReal) ^ (1 / p.toReal) :=
   NNReal.eq <| by
     push_cast
     exact prod_dist_eq_add (p.toReal_pos_iff_ne_top.mpr hp) _ _
 
-theorem prod_nndist_eq_sup [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp ∞ (α × β)) :
-    nndist x y = nndist x.fst y.fst ⊔ nndist x.snd y.snd :=
+@[deprecated (since := "2026-11-07")] alias prod_nndist_eq_add := prod_nnDist_eq_add
+
+theorem prod_nnDist_eq_sup [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp ∞ (α × β)) :
+    nnDist x y = nnDist x.fst y.fst ⊔ nnDist x.snd y.snd :=
   NNReal.eq <| by
     push_cast
     exact prod_dist_eq_sup _ _
+
+@[deprecated (since := "2026-11-07")] alias prod_nndist_eq_sup := prod_nnDist_eq_sup
 
 theorem edist_fst_le [PseudoEMetricSpace α] [PseudoEMetricSpace β] (x y : WithLp p (α × β)) :
     edist x.fst y.fst ≤ edist x y :=
@@ -629,21 +636,25 @@ theorem edist_snd_le [PseudoEMetricSpace α] [PseudoEMetricSpace β] (x y : With
     edist x.snd y.snd ≤ edist x y :=
   (edist_proj_le_edist_aux p x y).2
 
-theorem nndist_fst_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
-    nndist x.fst y.fst ≤ nndist x y := by
-  simpa [← coe_nnreal_ennreal_nndist] using edist_fst_le x y
+theorem nnDist_fst_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
+    nnDist x.fst y.fst ≤ nnDist x y := by
+  simpa [← coe_nnreal_ennreal_nnDist] using edist_fst_le x y
 
-theorem nndist_snd_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
-    nndist x.snd y.snd ≤ nndist x y := by
-  simpa [← coe_nnreal_ennreal_nndist] using edist_snd_le x y
+@[deprecated (since := "2026-11-07")] alias nndist_fst_le := nnDist_fst_le
+
+theorem nnDist_snd_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
+    nnDist x.snd y.snd ≤ nnDist x y := by
+  simpa [← coe_nnreal_ennreal_nnDist] using edist_snd_le x y
+
+@[deprecated (since := "2026-11-07")] alias nndist_snd_le := nnDist_snd_le
 
 theorem dist_fst_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
     dist x.fst y.fst ≤ dist x y :=
-  nndist_fst_le x y
+  nnDist_fst_le x y
 
 theorem dist_snd_le [PseudoMetricSpace α] [PseudoMetricSpace β] (x y : WithLp p (α × β)) :
     dist x.snd y.snd ≤ dist x y :=
-  nndist_snd_le x y
+  nnDist_snd_le x y
 
 variable (p α β)
 
@@ -706,13 +717,13 @@ theorem eNorm_snd_le [SeminormedAddCommGroup α] [SeminormedAddCommGroup β] (x 
 
 theorem nnNorm_fst_le [SeminormedAddCommGroup α] [SeminormedAddCommGroup β] (x : WithLp p (α × β)) :
     ‖x.fst‖₊ ≤ ‖x‖₊ := by
-  simpa using nndist_fst_le x 0
+  simpa using nnDist_fst_le x 0
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fst_le := nnNorm_fst_le
 
 theorem nnNorm_snd_le [SeminormedAddCommGroup α] [SeminormedAddCommGroup β] (x : WithLp p (α × β)) :
     ‖x.snd‖₊ ≤ ‖x‖₊ := by
-  simpa using nndist_snd_le x 0
+  simpa using nnDist_snd_le x 0
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_snd_le := nnNorm_snd_le
 
@@ -805,11 +816,13 @@ theorem prod_dist_eq_of_L1 (x y : WithLp 1 (α × β)) :
     dist x y = dist x.fst y.fst + dist x.snd y.snd := by
   simp_rw [dist_eq_norm, prod_norm_eq_of_L1, sub_fst, sub_snd]
 
-theorem prod_nndist_eq_of_L1 (x y : WithLp 1 (α × β)) :
-    nndist x y = nndist x.fst y.fst + nndist x.snd y.snd :=
+theorem prod_nnDist_eq_of_L1 (x y : WithLp 1 (α × β)) :
+    nnDist x y = nnDist x.fst y.fst + nnDist x.snd y.snd :=
   NNReal.eq <| by
     push_cast
     exact prod_dist_eq_of_L1 _ _
+
+@[deprecated (since := "2026-11-07")] alias prod_nndist_eq_of_L1 := prod_nnDist_eq_of_L1
 
 set_option backward.isDefEq.respectTransparency false in
 theorem prod_edist_eq_of_L1 (x y : WithLp 1 (α × β)) :
@@ -842,11 +855,13 @@ theorem prod_dist_eq_of_L2 (x y : WithLp 2 (α × β)) :
     dist x y = √(dist x.fst y.fst ^ 2 + dist x.snd y.snd ^ 2) := by
   simp_rw [dist_eq_norm, prod_norm_eq_of_L2, sub_fst, sub_snd]
 
-theorem prod_nndist_eq_of_L2 (x y : WithLp 2 (α × β)) :
-    nndist x y = NNReal.sqrt (nndist x.fst y.fst ^ 2 + nndist x.snd y.snd ^ 2) :=
+theorem prod_nnDist_eq_of_L2 (x y : WithLp 2 (α × β)) :
+    nnDist x y = NNReal.sqrt (nnDist x.fst y.fst ^ 2 + nnDist x.snd y.snd ^ 2) :=
   NNReal.eq <| by
     push_cast
     exact prod_dist_eq_of_L2 _ _
+
+@[deprecated (since := "2026-11-07")] alias prod_nndist_eq_of_L2 := prod_nnDist_eq_of_L2
 
 theorem prod_edist_eq_of_L2 (x y : WithLp 2 (α × β)) :
     edist x y = (edist x.fst y.fst ^ 2 + edist x.snd y.snd ^ 2) ^ (1 / 2 : ℝ) := by
@@ -889,34 +904,38 @@ lemma norm_toLp_snd (y : β) : ‖toLp p ((0 : α), y)‖ = ‖y‖ :=
   congr($(nnNorm_toLp_inr p α β y))
 
 @[simp]
-lemma nndist_toLp_fst (x₁ x₂ : α) :
-    nndist (toLp p (x₁, (0 : β))) (toLp p (x₂, 0)) = nndist x₁ x₂ := by
+lemma nnDist_toLp_fst (x₁ x₂ : α) :
+    nnDist (toLp p (x₁, (0 : β))) (toLp p (x₂, 0)) = nnDist x₁ x₂ := by
   rw [nnDist_eq_nnNorm, nnDist_eq_nnNorm, ← toLp_sub, Prod.mk_sub_mk, sub_zero,
     nnNorm_toLp_inl]
 
+@[deprecated (since := "2026-11-07")] alias nndist_toLp_fst := nnDist_toLp_fst
+
 @[simp]
-lemma nndist_toLp_snd (y₁ y₂ : β) :
-    nndist (toLp p ((0 : α), y₁)) (toLp p (0, y₂)) = nndist y₁ y₂ := by
+lemma nnDist_toLp_snd (y₁ y₂ : β) :
+    nnDist (toLp p ((0 : α), y₁)) (toLp p (0, y₂)) = nnDist y₁ y₂ := by
   rw [nnDist_eq_nnNorm, nnDist_eq_nnNorm, ← toLp_sub, Prod.mk_sub_mk, sub_zero,
     nnNorm_toLp_inr]
 
+@[deprecated (since := "2026-11-07")] alias nndist_toLp_snd := nnDist_toLp_snd
+
 @[simp]
 lemma dist_toLp_fst (x₁ x₂ : α) : dist (toLp p (x₁, (0 : β))) (toLp p (x₂, 0)) = dist x₁ x₂ :=
-  congr($(nndist_toLp_fst p α β x₁ x₂))
+  congr($(nnDist_toLp_fst p α β x₁ x₂))
 
 @[simp]
 lemma dist_toLp_snd (y₁ y₂ : β) :
     dist (toLp p ((0 : α), y₁)) (toLp p (0, y₂)) = dist y₁ y₂ :=
-  congr($(nndist_toLp_snd p α β y₁ y₂))
+  congr($(nnDist_toLp_snd p α β y₁ y₂))
 
 @[simp]
 lemma edist_toLp_fst (x₁ x₂ : α) : edist (toLp p (x₁, (0 : β))) (toLp p (x₂, 0)) = edist x₁ x₂ := by
-  simp only [edist_nndist, nndist_toLp_fst p α β x₁ x₂]
+  simp only [eDist_nnDist, nnDist_toLp_fst p α β x₁ x₂]
 
 @[simp]
 lemma edist_toLp_snd (y₁ y₂ : β) :
     edist (toLp p ((0 : α), y₁)) (toLp p (0, y₂)) = edist y₁ y₂ := by
-  simp only [edist_nndist, nndist_toLp_snd p α β y₁ y₂]
+  simp only [eDist_nnDist, nnDist_toLp_snd p α β y₁ y₂]
 
 end Single
 
@@ -944,7 +963,6 @@ def prodEquivₗᵢ : WithLp ∞ (α × β) ≃ₗᵢ[𝕜] α × β where
   map_add' _f _g := rfl
   map_smul' _c _f := rfl
   norm_map' x := prod_norm_toLp (ofLp x)
-
 
 end IsBoundedSMul
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Convenient.GeneratedBy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `X`-continuous maps
 
@@ -16,8 +19,9 @@ Given a family `X i` of topological spaces, we introduce a predicate
 the composition `g ∘ f` is continuous.
 
 ## References
-* [Martín Escardó, Jimmie Lawson and Alex Simpson, *Comparing Cartesian closed
-  categories of (core) compactly generated spaces*][escardo-lawson-simpson-2004]
+
+* {cite "escardo-lawson-simpson-2004"}[M. Escardó, J. Lawson, A. Simpson,
+  _Comparing Cartesian closed categories of (core) compactly generated spaces_]
 -/
 
 universe v v' t u
@@ -100,7 +104,7 @@ instance : FunLike (ContinuousMapGeneratedBy X Y Z) Y Z where
 
 initialize_simps_projections ContinuousMapGeneratedBy (toFun → apply)
 
-/-- The identity, as a `X`-continous map. -/
+/-- The identity, as a `X`-continuous map. -/
 @[simps]
 def ContinuousMapGeneratedBy.id : ContinuousMapGeneratedBy X Y Y where
   toFun := _root_.id

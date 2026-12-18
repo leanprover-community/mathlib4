@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ExtremalEpi
 public import Mathlib.CategoryTheory.Generator.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strong generators
 
@@ -26,7 +29,9 @@ We also show that if any object in `C` is a colimit of objects in `S`,
 then `S` is a strong generator.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -36,7 +41,6 @@ universe w' w v u
 namespace CategoryTheory
 
 open Limits
-
 
 namespace ObjectProperty
 

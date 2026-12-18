@@ -9,7 +9,10 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Opposite
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Type tags for right action on the domain of a function
@@ -23,17 +26,17 @@ the Mean Ergodic Theorem in terms of an operator on `L²`.
 
 ## Main definitions
 
-- `DomMulAct M` (notation: `Mᵈᵐᵃ`): type synonym for `Mᵐᵒᵖ`; if `M` multiplicatively acts on `α`,
+* `DomMulAct M` (notation: `Mᵈᵐᵃ`): type synonym for `Mᵐᵒᵖ`; if `M` multiplicatively acts on `α`,
   then `Mᵈᵐᵃ` acts on `α → β` for any type `β`;
-- `DomAddAct M` (notation: `Mᵈᵃᵃ`): the additive version.
+* `DomAddAct M` (notation: `Mᵈᵃᵃ`): the additive version.
 
 We also define actions of `Mᵈᵐᵃ` on:
 
-- `α → β` provided that `M` acts on `α`;
-- `A →* B` provided that `M` acts on `A` by a `MulDistribMulAction`;
-- `A →+ B` provided that `M` acts on `A` by a `DistribMulAction`.
+* `α → β` provided that `M` acts on `α`;
+* `A →* B` provided that `M` acts on `A` by a `MulDistribMulAction`;
+* `A →+ B` provided that `M` acts on `A` by a `DistribMulAction`.
 
-## Implementation details
+## Implementation notes
 
 ### Motivation
 
@@ -57,16 +60,16 @@ If the action of `M` on `A` preserves some structure, then `Mᵈᵐᵃ` acts on 
 `A` to any type `B` that preserve the same structure. Examples (some of them are not yet in the
 library) include:
 
-- a `MulDistribMulAction` generates an action on `A →* B`;
-- a `DistribMulAction` generates an action on `A →+ B`;
-- an action on `α` that commutes with action of some other monoid `N` generates an action on
+* a `MulDistribMulAction` generates an action on `A →* B`;
+* a `DistribMulAction` generates an action on `A →+ B`;
+* an action on `α` that commutes with action of some other monoid `N` generates an action on
   `α →[N] β`;
-- a `DistribMulAction` on an `R`-module that commutes with scalar multiplications by `c : R`
+* a `DistribMulAction` on an `R`-module that commutes with scalar multiplications by `c : R`
   generates an action on `R`-linear maps from this module;
-- a continuous action on `X` generates an action on `C(X, Y)`;
-- a measurable action on `X` generates an action on `{ f : X → Y // Measurable f }`;
-- a quasi-measure-preserving action on `X` generates an action on `X →ₘ[μ] Y`;
-- a measure-preserving action generates an isometric action on `MeasureTheory.Lp _ _ _`.
+* a continuous action on `X` generates an action on `C(X, Y)`;
+* a measurable action on `X` generates an action on `{ f : X → Y // Measurable f }`;
+* a quasi-measure-preserving action on `X` generates an action on `X →ₘ[μ] Y`;
+* a measure-preserving action generates an isometric action on `MeasureTheory.Lp _ _ _`.
 
 ### Left action vs right action
 
@@ -78,7 +81,7 @@ The left action can be written in terms of `DomMulAct` as `(DomMulAct.mk c)⁻¹
 level dynamics objects (orbits, invariant functions etc), they coincide for the left and for the
 right action, so lemmas can be formulated in terms of `DomMulAct`.
 
-## Keywords
+## Tags
 
 group action, function, domain
 -/
@@ -98,33 +101,49 @@ def DomMulAct (M : Type*) := MulOpposite M
 @[inherit_doc] postfix:max "ᵈᵐᵃ" => DomMulAct
 @[inherit_doc] postfix:max "ᵈᵃᵃ" => DomAddAct
 
-namespace DomMulAct
-
 variable {M : Type*}
 
+namespace DomMulAct
+
 /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/
-@[to_additive /-- Equivalence between `M` and `Mᵈᵐᵃ`. -/]
+@[to_additive /-- Equivalence between `M` and `Mᵈᵃᵃ`. -/]
 def mk : M ≃ Mᵈᵐᵃ := MulOpposite.opEquiv
 
 /-!
 ### Copy instances from `Mᵐᵒᵖ`
 -/
 
-set_option hygiene false in
 run_cmd
-  for n in [`Mul, `One, `Inv, `Semigroup, `CommSemigroup, `LeftCancelSemigroup,
-    `RightCancelSemigroup, `MulOneClass, `Monoid, `CommMonoid, `LeftCancelMonoid,
-    `RightCancelMonoid, `CancelMonoid, `CancelCommMonoid, `InvolutiveInv, `DivInvMonoid,
-    `InvOneClass, `DivInvOneMonoid, `DivisionMonoid, `DivisionCommMonoid, `Group,
-    `CommGroup, `NonAssocSemiring, `NonUnitalSemiring, `Semiring,
-    `Ring, `CommRing].map Lean.mkIdent do
-  Lean.Elab.Command.elabCommand (← `(
-    @[to_additive] instance [$n Mᵐᵒᵖ] : $n Mᵈᵐᵃ := ‹_›
-  ))
+  for n in [``Mul, ``One, ``Inv, ``Semigroup, ``CommSemigroup, ``MulOneClass, ``Monoid,
+      ``CommMonoid, ``CancelMonoid, ``CancelCommMonoid, ``InvolutiveInv, ``DivInvMonoid,
+      ``DivisionMonoid, ``DivisionCommMonoid, ``Group, ``CommGroup].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(
+      @[to_additive] instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
 
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsLeftCancelMul Mᵐᵒᵖ] : IsLeftCancelMul Mᵈᵐᵃ := ‹_›
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsRightCancelMul Mᵐᵒᵖ] : IsRightCancelMul Mᵈᵐᵃ := ‹_›
-@[to_additive] instance [Mul Mᵐᵒᵖ] [IsCancelMul Mᵐᵒᵖ] : IsCancelMul Mᵈᵐᵃ := ‹_›
+@[to_additive] instance [Mul M] [IsRightCancelMul M] : IsLeftCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsLeftCancelMul Mᵐᵒᵖ
+@[to_additive] instance [Mul M] [IsLeftCancelMul M] : IsRightCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsRightCancelMul Mᵐᵒᵖ
+@[to_additive] instance [Mul M] [IsCancelMul M] : IsCancelMul Mᵈᵐᵃ :=
+  inferInstanceAs <| IsCancelMul Mᵐᵒᵖ
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
+
+end DomMulAct
+
+namespace DomAddAct
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵃᵃ := inferInstanceAs <| $n Mᵃᵒᵖ))
+
+end DomAddAct
+
+namespace DomMulAct
 
 @[to_additive (attr := simp)]
 lemma mk_one [One M] : mk (1 : M) = 1 := rfl
@@ -266,5 +285,13 @@ instance [Monoid M] [Monoid A] [MulDistribMulAction M A] [CommMonoid B] :
   DFunLike.coe_injective.mulDistribMulAction (MonoidHom.coeFn A B) fun _ _ ↦ rfl
 
 end AddMonoidHom
+
+run_cmd
+  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
+      ].map Lean.mkIdent do
+    Lean.Elab.Command.elabCommand
+      (← `(instance {R : Type*} [$n R] : $n Rᵈᵐᵃ := inferInstanceAs <| $n Rᵐᵒᵖ))
+    Lean.Elab.Command.elabCommand
+      (← `(instance {R : Type*} [$n R] : $n Rᵈᵃᵃ := inferInstanceAs <| $n Rᵃᵒᵖ))
 
 end DomMulAct

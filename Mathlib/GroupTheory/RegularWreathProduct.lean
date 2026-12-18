@@ -10,6 +10,9 @@ public import Mathlib.Data.Finite.Perm
 public import Mathlib.Data.Nat.Multiplicity
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular wreath product
 
@@ -32,6 +35,7 @@ operation `⟨a₁, a₂⟩ * ⟨b₁, b₂⟩ = ⟨a₁ * (fun x ↦ b₁ (a₂
 This file introduces the global notation `D ≀ᵣ Q` for `RegularWreathProduct D Q`.
 
 ## Tags
+
 group, regular wreath product, sylow p-subgroup
 -/
 

@@ -9,6 +9,9 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnit
 
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuous functional calculus and projections
 
 This file collects some results related to projections, idempotents,
@@ -33,9 +36,3 @@ theorem isIdempotentElem_iff_spectrum_subset [Ring A] [StarRing A] [Algebra R A]
   grind [quasispectrum_eq_spectrum_union_zero, isIdempotentElem_iff_quasispectrum_subset R]
 
 end Field
-
-theorem isIdempotentElem_star_mul_self_iff_isIdempotentElem_self_mul_star {A : Type*}
-    [TopologicalSpace A] [NonUnitalRing A] [StarRing A] [Module ℝ A] [IsScalarTower ℝ A A]
-    [SMulCommClass ℝ A A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
-    {x : A} : IsIdempotentElem (star x * x) ↔ IsIdempotentElem (x * star x) := by
-  simp [isIdempotentElem_iff_quasispectrum_subset ℝ, quasispectrum.mul_comm]

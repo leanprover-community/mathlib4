@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Ring.Prod
 public import Mathlib.Order.Interval.Basic
 public import Mathlib.Tactic.Positivity.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Interval arithmetic
 
@@ -21,7 +24,6 @@ full precision operations.
 
 @[expose] public section
 
-
 open Function Set
 
 open scoped Pointwise
@@ -30,8 +32,7 @@ universe u
 
 variable {ι α : Type*}
 
-/-! ### One/zero -/
-
+/-! ## One/zero -/
 
 section One
 
@@ -118,11 +119,10 @@ end PartialOrder
 end One
 
 /-!
-### Addition/multiplication
+## Addition/multiplication
 
 Note that this multiplication does not apply to `ℚ` or `ℝ`.
 -/
-
 
 section Mul
 
@@ -181,7 +181,7 @@ end Interval
 
 end Mul
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 section Pow
 
@@ -190,7 +190,7 @@ variable [Monoid α] [Preorder α]
 @[to_additive]
 instance NonemptyInterval.instPow [MulLeftMono α] [MulRightMono α] :
     Pow (NonemptyInterval α) ℕ :=
-  ⟨fun s n => ⟨s.toProd ^ n, pow_le_pow_left' s.fst_le_snd _⟩⟩
+  ⟨fun s n => ⟨s.toProd ^ n, pow_le_pow_left s.fst_le_snd _⟩⟩
 
 namespace NonemptyInterval
 
@@ -268,7 +268,7 @@ theorem bot_pow : ∀ {n : ℕ}, n ≠ 0 → (⊥ : Interval α) ^ n = ⊥
 end Interval
 
 /-!
-### Semiring structure
+## Semiring structure
 
 When `α` is a canonically `OrderedCommSemiring`, the previous `+` and `*` on `NonemptyInterval α`
 form a `CommSemiring`.
@@ -303,14 +303,13 @@ instance [CommSemiring α] [PartialOrder α] [CanonicallyOrderedAdd α] :
 end NonemptyInterval
 
 /-!
-### Subtraction
+## Subtraction
 
 Subtraction is defined more generally than division so that it applies to `ℕ` (and `OrderedDiv`
 is not a thing and probably should not become one).
 
 However, this means that we can't use `to_additive` in this section.
 -/
-
 
 section Sub
 
@@ -364,18 +363,17 @@ end Interval
 end Sub
 
 /-!
-### Division in ordered groups
+## Division in ordered groups
 
 Note that this division does not apply to `ℚ` or `ℝ`.
 -/
-
 
 section Div
 
 variable [Preorder α] [CommGroup α] [MulLeftMono α]
 
 instance : Div (NonemptyInterval α) :=
-  ⟨fun s t => ⟨(s.fst / t.snd, s.snd / t.fst), div_le_div'' s.fst_le_snd t.fst_le_snd⟩⟩
+  ⟨fun s t => ⟨(s.fst / t.snd, s.snd / t.fst), div_le_div s.fst_le_snd t.fst_le_snd⟩⟩
 
 instance : Div (Interval α) :=
   ⟨WithBot.map₂ (· / ·)⟩
@@ -397,7 +395,7 @@ theorem coe_div_interval : (↑(s / t) : Interval α) = s / t :=
   rfl
 
 theorem div_mem_div (ha : a ∈ s) (hb : b ∈ t) : a / b ∈ s / t :=
-  ⟨div_le_div'' ha.1 hb.2, div_le_div'' ha.2 hb.1⟩
+  ⟨div_le_div ha.1 hb.2, div_le_div ha.2 hb.1⟩
 
 @[simp]
 theorem pure_div_pure : pure a / pure b = pure (a / b) :=
@@ -421,8 +419,7 @@ end Interval
 
 end Div
 
-/-! ### Negation/inversion -/
-
+/-! ## Negation/inversion -/
 
 section Inv
 
@@ -430,7 +427,7 @@ variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
 
 @[to_additive]
 instance : Inv (NonemptyInterval α) :=
-  ⟨fun s => ⟨(s.snd⁻¹, s.fst⁻¹), inv_le_inv' s.fst_le_snd⟩⟩
+  ⟨fun s => ⟨(s.snd⁻¹, s.fst⁻¹), inv_le_inv s.fst_le_snd⟩⟩
 
 @[to_additive]
 instance : Inv (Interval α) :=
@@ -454,7 +451,7 @@ theorem coe_inv_interval : (↑(s⁻¹) : Interval α) = (↑s)⁻¹ :=
 
 @[to_additive]
 theorem inv_mem_inv (ha : a ∈ s) : a⁻¹ ∈ s⁻¹ :=
-  ⟨inv_le_inv' ha.2, inv_le_inv' ha.1⟩
+  ⟨inv_le_inv ha.2, inv_le_inv ha.1⟩
 
 @[to_additive (attr := simp)]
 theorem inv_pure : (pure a)⁻¹ = pure a⁻¹ :=

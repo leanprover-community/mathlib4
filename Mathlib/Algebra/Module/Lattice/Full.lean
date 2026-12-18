@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Lattice.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Full lattices
 
@@ -14,13 +17,13 @@ A lattice in an `A`-module `V` is full if its `A`-span is all of `V`.
 
 ## Main definitions
 
-- `Submodule.IsFullLattice`: a `Submodule.IsLattice` whose `A`-span is `V`.
+* `Submodule.IsFullLattice`: a `Submodule.IsLattice` whose `A`-span is `V`.
 
 ## Main statements
 
-- `Module.Basis.extendOfIsFullLattice`: an `R`-basis of a full lattice is an `A`-basis of `V`.
-- `Submodule.IsFullLattice.rank`: a full lattice has `R`-rank the `A`-rank of `V`.
-- `Submodule.IsFullLattice.inf`: over a fraction field, the intersection of two full lattices is
+* `Module.Basis.extendOfIsFullLattice`: an `R`-basis of a full lattice is an `A`-basis of `V`.
+* `Submodule.IsFullLattice.rank`: a full lattice has `R`-rank the `A`-rank of `V`.
+* `Submodule.IsFullLattice.inf`: over a fraction field, the intersection of two full lattices is
   again a full lattice.
 -/
 
@@ -33,7 +36,9 @@ variable {R : Type*} [CommRing R]
 
 namespace Submodule
 
-/-- A lattice that spans `V` over `A`. -/
+/-- An `R`-submodule `M` of an `A`-module `V` is a full lattice if it is a lattice, i.e. it is
+finitely generated and every `R`-linearly independent subset of `M` is `A`-linearly independent,
+and if additionally, its `A`-span is all of `V`. -/
 class IsFullLattice (A : Type*) [CommRing A] [Algebra R A] {V : Type*} [AddCommGroup V]
     [Module R V] [Module A V] [IsScalarTower R A V] (M : Submodule R V) extends IsLattice A M where
   span_eq_top : span A (M : Set V) = ⊤
@@ -69,27 +74,44 @@ instance smul (M : Submodule R V) [IsFullLattice A M] (a : Aˣ) :
     IsFullLattice A (a • M : Submodule R V) where
   span_eq_top := by rw [Submodule.coe_pointwise_smul, span_smul, span_eq_top, smul_top]
 
+/-- The `R`-rank of a full lattice equals the `A`-rank of the ambient module. -/
+theorem rank_eq [IsDomain R] [FaithfulSMul R A] (M : Submodule R V) [IsFullLattice A M] :
+    Module.rank R M = Module.rank A V := by
+  rw [← IsLattice.rank_span_eq_rank A M, span_eq_top, rank_top]
+
+/-- The `R`-finrank of a full lattice equals the `A`-finrank of the ambient module. -/
+theorem finrank_eq [IsDomain R] [FaithfulSMul R A] (M : Submodule R V) [IsFullLattice A M] :
+    finrank R M = finrank A V :=
+  congr(Cardinal.toNat $(rank_eq A M))
+
 end CommRing
 
 section Field
 
-variable (K : Type*) [Field K] [Algebra R K] [FaithfulSMul R K]
+variable (K : Type*) [Field K] [Algebra R K]
 variable {V : Type*} [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
 variable (M : Submodule R V)
 
-/-- The `R`-rank of a full lattice equals the `K`-rank of the ambient module. -/
-theorem rank_eq [IsFullLattice K M] : Module.rank R M = Module.rank K V := by
-  rw [← IsLattice.rank_span_eq_rank K M, span_eq_top, rank_top]
+/-- The ambient space of a full lattice is finite-dimensional. -/
+lemma finiteDimensional [IsFullLattice K M] : FiniteDimensional K V := by
+  have h := IsLattice.finiteDimensional_span K M
+  rw [span_eq_top] at h
+  exact Finite.equiv topEquiv
 
-/-- The `R`-finrank of a full lattice equals the `K`-finrank of the ambient module. -/
-theorem finrank_eq [IsFullLattice K M] : finrank R M = finrank K V :=
-  congr(Cardinal.toNat $(rank_eq K M))
+variable [FaithfulSMul R K]
+
+/-- The `R`-span of a finite `K`-basis is a full lattice. -/
+instance span_range_basis {ι : Type*} [Finite ι] (b : Basis ι K V) :
+    IsFullLattice K (span R (Set.range b)) where
+  toIsLattice := IsLattice.span_of_linearIndependent K b.linearIndependent
+  span_eq_top := by rw [span_span_of_tower, b.span_eq]
 
 /-- A lattice whose `R`-finrank is at least the `K`-finrank of a finite-dimensional ambient module
 is full. -/
 theorem of_finrank_le [Module.Finite K V] [IsLattice K M]
     (hr : Module.finrank K V ≤ Module.finrank R M) : IsFullLattice K M where
   span_eq_top := eq_of_le_of_finrank_le le_top <| by
+    have := IsDomain.of_faithfulSMul R K
     rwa [finrank_top, IsLattice.finrank_span_eq_finrank]
 
 /-- A lattice whose `R`-rank is at least the `K`-rank of a finite-dimensional ambient module
@@ -150,6 +172,7 @@ alias IsLattice.rank' := IsFullLattice.rank_eq
 theorem IsLattice.rank_of_pi (K : Type*) [Field K] [Algebra R K] [FaithfulSMul R K] {ι : Type*}
     [Fintype ι] (M : Submodule R (ι → K)) [IsFullLattice K M] :
     Module.rank R M = Fintype.card ι := by
+  have := IsDomain.of_faithfulSMul R K
   rw [IsFullLattice.rank_eq K M, rank_fun']
 
 @[deprecated "Use `IsFullLattice.finrank` and `Module.finrank_fintype_fun_eq_card`."
@@ -157,6 +180,7 @@ theorem IsLattice.rank_of_pi (K : Type*) [Field K] [Algebra R K] [FaithfulSMul R
 theorem IsLattice.finrank_of_pi (K : Type*) [Field K] [Algebra R K] [FaithfulSMul R K]
     {ι : Type*} [Fintype ι] (M : Submodule R (ι → K)) [IsFullLattice K M] :
     finrank R M = Fintype.card ι := by
+  have := IsDomain.of_faithfulSMul R K
   rw [IsFullLattice.finrank_eq K M, finrank_fintype_fun_eq_card]
 
 @[deprecated (since := "2026-10-27")]

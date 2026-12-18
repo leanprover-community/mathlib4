@@ -9,6 +9,9 @@ public import Mathlib.Order.Hom.CompleteLattice
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lower and Upper topology
 
@@ -20,10 +23,10 @@ right-closed left-infinite intervals.
 
 ## Main statements
 
-- `IsLower.t0Space` - the lower topology on a partial order is T₀
-- `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
+* `IsLower.t0Space` - the lower topology on a partial order is T₀
+* `IsLower.isTopologicalBasis` - the complements of the upper closures of finite
   subsets form a basis for the lower topology
-- `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
+* `IsLower.continuousInf` - the inf map is continuous with respect to the lower topology
 
 ## Implementation notes
 
@@ -44,7 +47,8 @@ of the lower topology to the spectrum of a complete lattice coincides with the h
 
 ## References
 
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "GierzEtAl1980"}[G. Gierz, K. H. Hofmann, K. Keimel, J. D. Lawson, M. W. Mislove, D. S.
+  Scott, _A Compendium of Continuous Lattices_]
 
 ## Tags
 
@@ -243,7 +247,7 @@ theorem isOpen_iff_generate_Ici_compl : IsOpen s ↔ GenerateOpen { t | ∃ a, (
 instance _root_.OrderDual.instIsUpper : IsUpper αᵒᵈ where
   topology_eq_upperTopology := topology_eq_lowerTopology (α := α)
 
-/-- Left-closed right-infinite intervals $[a, ∞)$ are closed in the lower topology. -/
+/-- Left-closed right-infinite intervals `[a, ∞)` are closed in the lower topology. -/
 instance : ClosedIciTopology α :=
   ⟨fun a ↦ isOpen_compl_iff.1 <| isOpen_iff_generate_Ici_compl.2 <| GenerateOpen.basic _ ⟨a, rfl⟩⟩
 
@@ -271,7 +275,7 @@ theorem tendsto_nhds_iff_not_le {β : Type*} {f : β → α} {l : Filter β} {x 
 
 /--
 The closure of a singleton `{a}` in the lower topology is the left-closed right-infinite interval
-$[a, ∞)$.
+`[a, ∞)`.
 -/
 @[simp]
 theorem closure_singleton (a : α) : closure {a} = Ici a :=
@@ -301,18 +305,6 @@ lemma continuous_iff_Ici [TopologicalSpace β] {f : β → α} :
   simp [continuous_generateFrom_iff]
 
 end Preorder
-
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsLower α]
-
--- see Note [lower instance priority]
-/-- The lower topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  (t0Space_iff_inseparable α).2 fun x y h =>
-    Ici_injective <| by simpa only [inseparable_iff_closure_eq, closure_singleton] using h
-
-end PartialOrder
 
 section LinearOrder
 
@@ -375,7 +367,6 @@ end CompleteLinearOrder
 
 end IsLower
 
-
 namespace IsUpper
 
 /-- The complements of the lower closures of finite sets are a collection of upper sets
@@ -403,7 +394,7 @@ theorem isOpen_iff_generate_Iic_compl : IsOpen s ↔ GenerateOpen { t | ∃ a, (
 instance _root_.OrderDual.instIsLower : IsLower αᵒᵈ where
   topology_eq_lowerTopology := topology_eq_upperTopology (α := α)
 
-/-- Left-infinite right-closed intervals $(-∞,a]$ are closed in the upper topology. -/
+/-- Left-infinite right-closed intervals `(-∞,a]` are closed in the upper topology. -/
 instance : ClosedIicTopology α :=
   ⟨fun a ↦ isOpen_compl_iff.1 <| isOpen_iff_generate_Iic_compl.2 <| GenerateOpen.basic _ ⟨a, rfl⟩⟩
 
@@ -424,7 +415,7 @@ theorem tendsto_nhds_iff_not_le {β : Type*} {f : β → α} {l : Filter β} {x 
 
 /--
 The closure of a singleton `{a}` in the upper topology is the left-infinite right-closed interval
-$(-∞,a]$.
+`(-∞,a]`.
 -/
 @[simp]
 theorem closure_singleton (a : α) : closure {a} = Iic a :=
@@ -440,18 +431,6 @@ lemma continuous_iff_Iic [TopologicalSpace β] {f : β → α} :
   IsLower.continuous_iff_Ici (α := αᵒᵈ)
 
 end Preorder
-
-
-section PartialOrder
-
-variable [PartialOrder α] [TopologicalSpace α] [IsUpper α]
-
--- see Note [lower instance priority]
-/-- The upper topology on a partial order is T₀. -/
-instance (priority := 90) t0Space : T0Space α :=
-  IsLower.t0Space (α := αᵒᵈ)
-
-end PartialOrder
 
 section LinearOrder
 
@@ -530,7 +509,7 @@ protected lemma _root_.sInfHom.continuous (f : sInfHom α β) : Continuous f := 
   refine IsLower.continuous_iff_Ici.2 fun b => ?_
   convert isClosed_Ici (a := sInf <| f ⁻¹' Ici b)
   refine Subset.antisymm (fun a => sInf_le) fun a ha => le_trans ?_ <|
-    OrderHomClass.mono (f : α →o β) ha
+    OrderHomClass.mono (OrderHom.ofClass f) ha
   refine LE.le.trans ?_ (map_sInf f _).ge
   simp
 

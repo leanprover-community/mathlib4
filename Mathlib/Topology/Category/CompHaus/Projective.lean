@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
 public import Mathlib.Topology.Category.CompHaus.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # CompHaus has enough projectives
 
@@ -22,13 +25,16 @@ Let `X` be a compact Hausdorff space.
 * `CompHaus.projectivePresentation`: the natural map `Ultrafilter X → X`
   is a projective presentation
 
-## Reference
+## References
 
-See [miraglia2006introduction] Chapter 21 for a proof that `CompHaus` has enough projectives.
+See {cite "miraglia2006introduction"}[Miraglia 2006], Chapter 21 for a proof that
+`CompHaus` has enough projectives.
+
+* {cite "miraglia2006introduction"}[F. Miraglia,
+  _An Introduction to Partially Ordered Structures and Sheaves_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

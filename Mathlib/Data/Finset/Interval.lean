@@ -10,6 +10,9 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Finset.Grade
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intervals of finsets as finsets
 
@@ -28,14 +31,14 @@ out of `Finset α` in terms of `Finset.insert`
 
 public section
 
-
 variable {α β : Type*}
 
 namespace Finset
 
 section Decidable
 
-/-- `LocallyFiniteOrder` instance for `Finset α`.
+/--
+`LocallyFiniteOrder` instance for `Finset α`.
 
 We provide an optimized definition for `Finset.Icc (s : Finset α) t`,
 then define the other intervals based on `Icc`.

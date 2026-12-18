@@ -11,6 +11,9 @@ public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Turing machines
 
@@ -99,7 +102,6 @@ machine. (This is actually a `ListBlank Γ`, not a `List Γ`, because we don't k
 of generality, where the output ends. If equality to `default : Γ` is decidable we can trim the list
 to remove the infinite tail of blanks.)
 -/
-
 
 namespace TM0
 
@@ -280,9 +282,7 @@ the halt have a chance to be "committed", since the `eval` relation uses the fin
 before the halt as the output, and `move` and `write` etc. take 0 steps in this model.
 -/
 
-
 namespace TM1
-
 
 section
 
@@ -475,7 +475,6 @@ Even though `Stmt₁` contains a statement called `halt`, we must separate it fr
 TM1 semantics.
 -/
 
-
 namespace TM1to0
 
 variable {Γ : Type*}
@@ -623,7 +622,6 @@ nevertheless a bounded number of `write` calls between `goto` statements because
 finitely long.
 -/
 
-
 namespace TM1to1
 
 open TM1
@@ -704,7 +702,10 @@ theorem stepAux_move (d : Dir) (q : Stmt Bool (Λ' Γ Λ σ) σ) (v : σ) (T : T
 theorem supportsStmt_move {S : Finset (Λ' Γ Λ σ)} {d : Dir} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (move n d q) = SupportsStmt S q := by
   suffices ∀ {i}, SupportsStmt S ((Stmt.move d)^[i] q) = _ from this
-  intro i; induction i generalizing q <;> simp only [*, iterate]; rfl
+  intro i
+  induction i generalizing q with
+  | zero => rfl
+  | succ i ih => exact ih
 
 theorem supportsStmt_write {S : Finset (Λ' Γ Λ σ)} {l : List Bool} {q : Stmt Bool (Λ' Γ Λ σ) σ} :
     SupportsStmt S (write l q) = SupportsStmt S q := by
@@ -878,7 +879,6 @@ theorem tr_respects :
 
 end
 
-
 variable [Fintype Γ]
 
 open scoped Classical in
@@ -957,7 +957,6 @@ One issue with this is that the `halt` instruction is supposed to halt immediate
 to a halting state. To resolve this we do a check for `halt` first, then `goto` (with an
 unreachable branch).
 -/
-
 
 namespace TM0to1
 

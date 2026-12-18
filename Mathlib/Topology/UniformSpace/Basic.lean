@@ -9,6 +9,9 @@ public import Mathlib.Order.Filter.SmallSets
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.UniformSpace.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic results on uniform spaces
 
@@ -29,8 +32,8 @@ and `○` for composition of relations, seen as terms with type `Set (X × X)`.
 
 The formalization uses the books:
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -482,7 +485,7 @@ instance [Subsingleton α] : Unique (UniformSpace α) where
 
 /-- Given `f : α → β` and a uniformity `u` on `β`, the inverse image of `u` under `f`
   is the inverse image in the filter sense of the induced function `α × α → β × β`.
-  See note [reducible non-instances]. -/
+  See {library_note}`reducible non-instances`. -/
 abbrev UniformSpace.comap (f : α → β) (u : UniformSpace β) : UniformSpace α where
   uniformity := 𝓤[u].comap fun p : α × α => (f p.1, f p.2)
   symm := by
@@ -536,9 +539,6 @@ theorem uniformContinuous_iff_le_comap {α β} {uα : UniformSpace α} {uβ : Un
     {f : α → β} : UniformContinuous f ↔ uα ≤ uβ.comap f :=
   Filter.map_le_iff_le_comap
 
-@[deprecated (since := "2026-05-23")]
-alias uniformContinuous_iff := uniformContinuous_iff_le_comap
-
 theorem le_iff_uniformContinuous_id {u v : UniformSpace α} :
     u ≤ v ↔ @UniformContinuous _ _ u v id := by
   rw [uniformContinuous_iff_le_comap, UniformSpace.comap_id, id]
@@ -554,7 +554,7 @@ theorem uniformContinuous_comap' {f : γ → β} {g : α → γ} [v : UniformSpa
 set_option warn.classDefReducibility false in
 /-- Given `f : α → β` and a uniformity `u` on `α`, the image of `u` under `f`
 is the finest uniformity on `β` making the map `f` uniformly continuous.
-You almost *never* want to put this as an instance on a type,
+You almost _never_ want to put this as an instance on a type,
 and it does not always agree with the coinduced topology. -/
 def UniformSpace.map (f : α → β) (u : UniformSpace α) : UniformSpace β :=
   UniformSpace.generateFilter (𝓤[u].map (Prod.map f f))
@@ -694,7 +694,7 @@ instance ULift.uniformSpace [UniformSpace α] : UniformSpace (ULift α) :=
 instance OrderDual.instUniformSpace [UniformSpace α] : UniformSpace (αᵒᵈ) :=
   ‹UniformSpace α›
 
-section UniformContinuousInfi
+section UniformContinuousIInf
 
 -- TODO: add an `iff` lemma?
 theorem UniformContinuous.inf_rng {f : α → β} {u₁ : UniformSpace α} {u₂ u₃ : UniformSpace β}
@@ -733,7 +733,7 @@ theorem uniformContinuous_iInf_rng {f : α → β} {u₁ : UniformSpace α} {u�
   delta UniformContinuous
   rw [iInf_uniformity, tendsto_iInf]
 
-end UniformContinuousInfi
+end UniformContinuousIInf
 
 /-- A uniform space with the discrete uniformity has the discrete topology. -/
 theorem discreteTopology_of_discrete_uniformity [hα : UniformSpace α]
@@ -1158,7 +1158,6 @@ on both sides. These lemmas are generally written without primes, and the versio
 the target is a metric space is primed. We follow the same convention here, thus giving lemmas
 with primes.
 -/
-
 
 namespace Uniform
 

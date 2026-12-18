@@ -12,6 +12,9 @@ public import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Data.Nat.Factorization.PrimePow
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Carmichael numbers
 
@@ -31,7 +34,7 @@ by leveraging Korselt's criterion.
 
 ## References
 
-https://en.wikipedia.org/wiki/Carmichael_number
+{url}`https://en.wikipedia.org/wiki/Carmichael_number`
 -/
 
 public section
