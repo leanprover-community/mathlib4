@@ -46,7 +46,7 @@ theorem ContinuousOn.continuousAt_mulIndicator (hf : ContinuousOn f (interior s)
   · exact ContinuousAt.congr continuousAt_const <| Filter.eventuallyEq_iff_exists_mem.mpr
       ⟨sᶜ, mem_interior_iff_mem_nhds.mp h, Set.eqOn_mulIndicator'.symm⟩
 
-@[to_additive]
+@[to_additive (attr := fun_prop)]
 lemma IsClopen.continuous_mulIndicator (hs : IsClopen s) (hf : Continuous f) :
     Continuous (s.mulIndicator f) :=
   hf.mulIndicator (by simp [isClopen_iff_frontier_eq_empty.mp hs])
