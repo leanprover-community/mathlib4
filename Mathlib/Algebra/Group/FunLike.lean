@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Pi.Hom
 public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.PowIterate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Group instances for `FunLike` types
 In this file we define various instances related to groups for `FunLike` types.
 

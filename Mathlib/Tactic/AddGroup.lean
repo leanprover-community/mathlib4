@@ -96,7 +96,7 @@ For additive commutative groups, use the `abel` tactic instead.
 For multiplicative groups, use the `group` tactic instead.
 
 Example:
-```lean
+```code lean
 example {G : Type} [AddGroup G] (a b c d : G) (h : c = (a + 2 • b) + (-(b + b) + (-a)) + d) :
     a + c + (-d) = a := by
   add_group at h -- normalizes `h` which becomes `h : c = d`

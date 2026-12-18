@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Filter.Bases.Finite
 public import Mathlib.Order.Filter.CountableInter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countably generated filters
 

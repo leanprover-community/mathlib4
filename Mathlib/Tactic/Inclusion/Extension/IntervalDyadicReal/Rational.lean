@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic
 import Mathlib.Data.Rat.Cast.Lemmas
 
 /-!
-# Rational enclosures for interval_dyadic_real
+# Rational enclosures for `interval_dyadic_real`
 
 This file defines inclusion operations for the `interval_dyadic_real` inclusion family which
 define dyadic interval enclosures for rational numbers.

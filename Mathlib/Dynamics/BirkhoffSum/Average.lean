@@ -14,9 +14,9 @@ public import Mathlib.Tactic.Positivity
 # Birkhoff average
 
 In this file we define `birkhoffAverage f g n x` to be
-$$
+$$`
 \frac{1}{n}\sum_{k=0}^{n-1}g(f^{[k]}(x)),
-$$
+`
 where `f : α → α` is a self-map on some type `α`,
 `g : α → M` is a function from `α` to a module over a division semiring `R`,
 and `R` is used to formalize division by `n` as `(n : R)⁻¹ • _`.
