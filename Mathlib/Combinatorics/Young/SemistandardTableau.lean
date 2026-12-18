@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Young.YoungDiagram
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Semistandard Young tableaux
 
@@ -16,7 +19,7 @@ strictly-increasing top-to-bottom along columns (i.e. for fixed `j`).
 
 An example of an SSYT of shape `μ = [4, 2, 1]` is:
 
-```text
+```code text
 0 0 0 2
 1 1
 2
@@ -39,7 +42,7 @@ Semistandard Young tableau
 
 ## References
 
-<https://en.wikipedia.org/wiki/Young_tableau>
+{url}`https://en.wikipedia.org/wiki/Young_tableau`
 -/
 
 @[expose] public section
