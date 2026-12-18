@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Approximation of continuous functions by smooth functions
 
@@ -45,8 +48,8 @@ More precisely, we strengthen this result in three ways :
 
 With minor work, we could strengthen the statements in the following ways:
 
-- the precision function `ε : M → ℝ` may be assumed `LowerSemicontinuous` instead of `Continuous`,
-- the condition `support g ⊆ support f`, which translates to `∀ x, f x = 0 → g x = 0`,
+* the precision function `ε : M → ℝ` may be assumed `LowerSemicontinuous` instead of `Continuous`,
+* the condition `support g ⊆ support f`, which translates to `∀ x, f x = 0 → g x = 0`,
   may be strengthened to `∀ x, f x = h x → g x = h x` for some arbitrary smooth `h : M → F`.
 
 This file depends on the manifold library, which may be annoying if you only need the normed space
@@ -56,9 +59,9 @@ about the need for a non-manifold version of `SmoothPartitionOfUnity`.
 
 ## TODO
 
-- More generally, all results should apply to approximating continuous sections of a smooth
+* More generally, all results should apply to approximating continuous sections of a smooth
   vector bundle by smooth sections.
-- If needed, specialize to `M = U` an open subset of a normed space `E`
+* If needed, specialize to `M = U` an open subset of a normed space `E`
   (we currently do `M = E` only).
 -/
 

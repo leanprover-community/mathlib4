@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.NAry
 public import Mathlib.Data.Finset.Slice
 public import Mathlib.Data.Set.Sups
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Set family operations
 
@@ -35,7 +38,7 @@ We define the following notation in scope `FinsetFamily`:
 
 ## References
 
-[B. Bollobás, *Combinatorics*][bollobas1986]
+{cite "bollobas1986"}[B. Bollobás, _Combinatorics_]
 -/
 
 @[expose] public section

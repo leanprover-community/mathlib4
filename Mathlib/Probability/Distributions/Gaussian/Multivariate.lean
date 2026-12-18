@@ -12,6 +12,9 @@ public import Mathlib.Probability.Distributions.Gaussian.CharFun
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Measurable
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Multivariate Gaussian distributions
 
@@ -28,7 +31,7 @@ Gaussian distributions over `EuclideanSpace ℝ ι`.
 
 ## TODO
 
-- Generalize `multivariateGaussian μ S` when `S` is a symmetric trace class operator over a
+* Generalize `multivariateGaussian μ S` when `S` is a symmetric trace class operator over a
   Hilbert space.
 
 ## Tags

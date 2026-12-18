@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Category.Pairwise
 public import Mathlib.Topology.Sheaves.SheafCondition.OpensLeCover
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalent formulations of the sheaf condition
 
@@ -51,7 +54,8 @@ namespace TopCat.Presheaf
 
 section
 
-/-- An alternative formulation of the sheaf condition
+/--
+An alternative formulation of the sheaf condition
 (which we prove equivalent to the usual one below as
 `isSheaf_iff_isSheafPairwiseIntersections`).
 
@@ -61,7 +65,8 @@ A presheaf is a sheaf if `F` sends the cone `(Pairwise.cocone U).op` to a limit 
 def IsSheafPairwiseIntersections (F : Presheaf C X) : Prop :=
   ∀ ⦃ι : Type w⦄ (U : ι → Opens X), Nonempty (IsLimit (F.mapCone (Pairwise.cocone U).op))
 
-/-- An alternative formulation of the sheaf condition
+/--
+An alternative formulation of the sheaf condition
 (which we prove equivalent to the usual one below as
 `isSheaf_iff_isSheafPreservesLimitPairwiseIntersections`).
 

@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.IsWeak
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Weak dual topology
 
@@ -41,7 +44,7 @@ The main definition is the type `WeakBilin B`.
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 

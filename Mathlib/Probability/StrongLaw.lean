@@ -13,6 +13,9 @@ import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.FloorPow
 import Mathlib.Probability.Independence.Integrable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The strong law of large numbers
 
@@ -32,7 +35,7 @@ of Banach-space-valued random variables follows from this case and approximation
 functions. The real version is given in `ProbabilityTheory.strong_law_ae_real`.
 
 We follow the proof by Etemadi
-[Etemadi, *An elementary proof of the strong law of large numbers*][etemadi_strong_law],
+{cite "etemadi_strong_law"}[Etemadi, _An elementary proof of the strong law of large numbers_],
 which goes as follows.
 
 It suffices to prove the result for nonnegative `X`, as one can prove the general result by
@@ -430,7 +433,7 @@ theorem strong_law_aux1 {c : ℝ} (c_one : 1 < c) {ε : ℝ} (εpos : 0 < ε) : 
         rcases eq_zero_or_pos j with (rfl | hj)
         · simp only [Nat.cast_zero]
           simp only [Y, Nat.cast_zero, truncation_zero, variance_zero, mul_zero, le_rfl]
-        apply mul_le_mul_of_nonneg_right _ (variance_nonneg _ _)
+        gcongr
         convert! sum_div_nat_floor_pow_sq_le_div_sq N (Nat.cast_pos.2 hj) c_one using 2
         · simp only [u, Nat.cast_lt]
         · simp only [u, one_div]

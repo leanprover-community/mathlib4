@@ -8,6 +8,9 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import Mathlib.RepresentationTheory.Invariants
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The low-degree homology of a `k`-linear `G`-representation
 
@@ -222,6 +225,7 @@ square commutes:
     v                   v
   (G →₀ A) ----d₁₀----> A
 ```
+
 where the vertical arrows are `chainsIso₁` and `chainsIso₀` respectively.
 -/
 theorem comp_d₁₀_eq :
@@ -247,6 +251,7 @@ square commutes:
     v                    v
   (G² →₀ A) --d₂₁--> (G →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₂` and `chainsIso₁` respectively.
 -/
 theorem comp_d₂₁_eq :
@@ -272,6 +277,7 @@ square commutes:
     v                    v
   (G³ →₀ A) --d₃₂--> (G² →₀ A)
 ```
+
 where the vertical arrows are `chainsIso₃` and `chainsIso₂` respectively.
 -/
 theorem comp_d₃₂_eq :

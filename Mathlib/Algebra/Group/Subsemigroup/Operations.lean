@@ -713,10 +713,12 @@ def subsemigroupCongr (h : S = T) : S ≃* T :=
   { Set.equivOfEq <| congr_arg _ h with map_mul' := fun _ _ => rfl }
 
 -- this name is primed so that the version to `f.range` instead of `f.srange` can be unprimed.
-/-- A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
+/--
+A semigroup homomorphism `f : M →ₙ* N` with a left-inverse `g : N → M` defines a multiplicative
 equivalence between `M` and `f.srange`.
 
-This is a bidirectional version of `MulHom.srangeRestrict`. -/
+This is a bidirectional version of `MulHom.srangeRestrict`.
+-/
 @[to_additive (attr := simps +simpRhs)
       /-- An additive semigroup homomorphism `f : M →+ N` with a left-inverse
       `g : N → M` defines an additive equivalence between `M` and `f.srange`.

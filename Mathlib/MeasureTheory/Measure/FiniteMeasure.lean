@@ -15,6 +15,9 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Topology.TietzeExtension
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Finite measures
 
@@ -80,7 +83,7 @@ considerations:
 
 ## References
 
-* [Billingsley, *Convergence of probability measures*][billingsley1999]
+* {cite "billingsley1999"}[Billingsley, _Convergence of probability measures_]
 
 ## Tags
 
@@ -629,7 +632,8 @@ This section is about bounded convergence theorems for finite measures.
 
 variable {Ω : Type*} [MeasurableSpace Ω] [TopologicalSpace Ω] [OpensMeasurableSpace Ω]
 
-/-- A bounded convergence theorem for a finite measure:
+/--
+A bounded convergence theorem for a finite measure:
 If a sequence of bounded continuous non-negative functions are uniformly bounded by a constant
 and tend pointwise to a limit, then their integrals (`MeasureTheory.lintegral`) against the finite
 measure tend to the integral of the limit.
