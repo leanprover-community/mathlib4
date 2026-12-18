@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Trim
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Functions a.e. measurable with respect to a sub-σ-algebra
 
 A function `f` verifies `AEStronglyMeasurable[m] f μ` if it is `μ`-a.e. equal to
@@ -27,6 +30,7 @@ measure `μ.trim hm`. As a consequence, the completeness of `Lp` implies complet
 `Lp.induction_stronglyMeasurable` (see also `MemLp.induction_stronglyMeasurable`):
 To prove something for an `Lp` function a.e. strongly measurable with respect to a
 sub-σ-algebra `m` in a normed space, it suffices to show that
+
 * the property holds for (multiples of) characteristic functions which are measurable w.r.t. `m`;
 * is closed under addition;
 * the set of functions in `Lp` strongly measurable w.r.t. `m` for which the property holds is
@@ -41,16 +45,16 @@ open scoped ENNReal MeasureTheory
 
 namespace MeasureTheory
 
-theorem ae_eq_trim_iff_of_aestronglyMeasurable {α β} [TopologicalSpace β] [MetrizableSpace β]
-    {m m0 : MeasurableSpace α} {μ : Measure α} {f g : α → β} (hm : m ≤ m0)
+theorem ae_eq_trim_iff_of_aestronglyMeasurable {α X} [TopologicalSpace X] [MetrizableSpace X]
+    {m m0 : MeasurableSpace α} {μ : Measure α} {f g : α → X} (hm : m ≤ m0)
     (hfm : AEStronglyMeasurable[m] f μ) (hgm : AEStronglyMeasurable[m] g μ) :
     hfm.mk f =ᵐ[μ.trim hm] hgm.mk g ↔ f =ᵐ[μ] g :=
   (hfm.stronglyMeasurable_mk.ae_eq_trim_iff hm hgm.stronglyMeasurable_mk).trans
     ⟨fun h => hfm.ae_eq_mk.trans (h.trans hgm.ae_eq_mk.symm), fun h =>
       hfm.ae_eq_mk.symm.trans (h.trans hgm.ae_eq_mk)⟩
 
-theorem AEStronglyMeasurable.comp_ae_measurable' {α β γ : Type*} [TopologicalSpace β]
-    {mα : MeasurableSpace α} {_ : MeasurableSpace γ} {f : α → β} {μ : Measure γ} {g : γ → α}
+theorem AEStronglyMeasurable.comp_ae_measurable' {α X γ : Type*} [TopologicalSpace X]
+    {mα : MeasurableSpace α} {_ : MeasurableSpace γ} {f : α → X} {μ : Measure γ} {g : γ → α}
     (hf : AEStronglyMeasurable f (μ.map g)) (hg : AEMeasurable g μ) :
     AEStronglyMeasurable[mα.comap g] (f ∘ g) μ :=
   ⟨hf.mk f ∘ g, hf.stronglyMeasurable_mk.comp_measurable (measurable_iff_comap_le.mpr le_rfl),
@@ -395,6 +399,7 @@ theorem Lp.induction_stronglyMeasurable_aux (hm : m ≤ m0) (hp_ne_top : p ≠ �
 
 /-- To prove something for an `Lp` function a.e. strongly measurable with respect to a
 sub-σ-algebra `m` in a normed space, it suffices to show that
+
 * the property holds for (multiples of) characteristic functions which are measurable w.r.t. `m`;
 * is closed under addition;
 * the set of functions in `Lp` strongly measurable w.r.t. `m` for which the property holds is
@@ -457,6 +462,7 @@ theorem Lp.induction_stronglyMeasurable (hm : m ≤ m0) (hp_ne_top : p ≠ ∞) 
 
 /-- To prove something for an arbitrary `MemLp` function a.e. strongly measurable with respect
 to a sub-σ-algebra `m` in a normed space, it suffices to show that
+
 * the property holds for (multiples of) characteristic functions which are measurable w.r.t. `m`;
 * is closed under addition;
 * the set of functions in the `Lᵖ` space strongly measurable w.r.t. `m` for which the property

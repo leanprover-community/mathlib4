@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
 import Mathlib.CategoryTheory.Limits.Types.CardinalFiltered
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Presentable objects
 
 A functor `F : C ⥤ D` is `κ`-accessible (`Functor.IsCardinalAccessible`)
@@ -24,7 +27,8 @@ Similarly as for accessible functors, we define a type class `IsPresentable`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -402,7 +406,9 @@ and a commutative square
  v          v
 F(j₀) --> colim F
 ```
+
 where X₁ is κ-presentable, there exists an index j₁ and a commutative diagram
+
 ```
   X₀ -------------> X₁
   |                 |  \

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Lie.Abelian
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lie algebra cohomology in low degree
 
@@ -30,7 +33,7 @@ general theory of Lie algebra cohomology.
 
 ## References
 
-* [H. Cartan, S. Eilenberg, *Homological Algebra*][cartan-eilenberg-1956]
+* {cite "cartan-eilenberg-1956"}[H. Cartan, S. Eilenberg, _Homological Algebra_]
 -/
 
 @[expose] public section

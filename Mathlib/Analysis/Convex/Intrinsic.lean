@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Intrinsic frontier and interior
 
@@ -29,6 +32,7 @@ same as the topological closure.
 ## Results
 
 The main results are:
+
 * `AffineIsometry.intrinsicInterior_image`/`AffineIsometry.intrinsicFrontier_image`/
   `AffineIsometry.intrinsicClosure_image`: Intrinsic interiors/frontiers/closures commute with
   taking the image under an affine isometry.
@@ -36,8 +40,8 @@ The main results are:
 
 ## References
 
-* Chapter 8 of [Barry Simon, *Convexity*][simon2011]
-* Chapter 1 of [Rolf Schneider, *Convex Bodies: The Brunn-Minkowski theory*][schneider2014].
+* Chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
+* Chapter 1 of {cite "schneider2014"}[Rolf Schneider, _Convex Bodies: The Brunn-Minkowski theory_].
 
 ## TODO
 
@@ -457,8 +461,8 @@ theorem Convex.openSegment_intrinsicInterior_intrinsicClosure_subset_intrinsicIn
 
 end IntrinsicClosure
 
-private theorem aux {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] (φ : α ≃ₜ β)
-    (s : Set β) : (interior s).Nonempty ↔ (interior (φ ⁻¹' s)).Nonempty := by
+private theorem aux {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (φ : X ≃ₜ Y)
+    (s : Set Y) : (interior s).Nonempty ↔ (interior (φ ⁻¹' s)).Nonempty := by
   rw [← φ.image_symm, ← φ.symm.image_interior, image_nonempty]
 
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {s : Set V}

@@ -62,8 +62,8 @@ instance Monad.algebraPreadditive : Preadditive (Monad.Algebra T) where
       zsmul_neg' _ _ := Algebra.Hom.ext <| SubNegMonoid.zsmul_neg' _ _
       neg_add_cancel _ := Algebra.Hom.ext <| neg_add_cancel _
       add_comm _ _ := Algebra.Hom.ext <| add_comm _ _ }
-  add_comp _ _ _ _ _ _ := Algebra.Hom.ext <| add_comp _ _ _ _ _ _
-  comp_add _ _ _ _ _ _ := Algebra.Hom.ext <| comp_add _ _ _ _ _ _
+  add_comp _ _ _ _ _ _ := Algebra.Hom.ext <| add_comp ..
+  comp_add _ _ _ _ _ _ := Algebra.Hom.ext <| comp_add ..
 
 instance Monad.forget_additive : (Monad.forget T).Additive where
 
@@ -102,8 +102,8 @@ instance Comonad.coalgebraPreadditive : Preadditive (Comonad.Coalgebra U) where
       zsmul_neg' _ _ := Coalgebra.Hom.ext <| SubNegMonoid.zsmul_neg' _ _
       neg_add_cancel _ := Coalgebra.Hom.ext <| neg_add_cancel _
       add_comm _ _ := Coalgebra.Hom.ext <| add_comm _ _ }
-  add_comp _ _ _ _ _ _ := Coalgebra.Hom.ext <| add_comp _ _ _ _ _ _
-  comp_add _ _ _ _ _ _ := Coalgebra.Hom.ext <| comp_add _ _ _ _ _ _
+  add_comp _ _ _ _ _ _ := Coalgebra.Hom.ext <| add_comp ..
+  comp_add _ _ _ _ _ _ := Coalgebra.Hom.ext <| comp_add ..
 
 instance Comonad.forget_additive : (Comonad.forget U).Additive where
 

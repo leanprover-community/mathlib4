@@ -15,10 +15,13 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Analytic part of the Lindemann-Weierstrass theorem
 
-The proof is partially based on [Jacobson, *Basic Algebra I, 4.12*][jacobson1974].
+The proof is partially based on {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_].
 -/
 
 noncomputable section
@@ -137,7 +140,7 @@ theorem exp_polynomial_approx_aux (f : ℤ[X]) (s : ℂ) :
   simp_rw [Polynomial.map_mul, Polynomial.map_pow, map_X, eval_mul, eval_pow, eval_X, norm_mul,
     Complex.norm_pow, real_smul, norm_mul, norm_real, eval_map_algebraMap, abs_mul,
     abs_norm, mul_pow, Real.norm_of_nonneg hx.1.le]
-  refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg (norm_nonneg _) _)
+  gcongr
   rw [← mul_pow, abs_of_nonneg (by positivity), max_def]
   split_ifs with hx1
   · rw [one_pow]

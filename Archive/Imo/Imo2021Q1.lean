@@ -9,6 +9,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2021 Q1
 
@@ -22,15 +25,19 @@ We show there exists a triplet `a, b, c ∈ [n , 2n]` with `a < b < c` and each 
 `(b + c)`, `(a + c)` being a perfect square. Specifically, we consider the linear system of
 equations
 
-    a + b = (2 * l - 1) ^ 2
-    a + c = (2 * l) ^ 2
-    b + c = (2 * l + 1) ^ 2
+```
+a + b = (2 * l - 1) ^ 2
+a + c = (2 * l) ^ 2
+b + c = (2 * l + 1) ^ 2
+```
 
 which can be solved to give
 
-    a = 2 * l ^ 2 - 4 * l
-    b = 2 * l ^ 2 + 1
-    c = 2 * l ^ 2 + 4 * l
+```
+a = 2 * l ^ 2 - 4 * l
+b = 2 * l ^ 2 + 1
+c = 2 * l ^ 2 + 4 * l
+```
 
 Therefore, it is enough to show that there exists a natural number `l` such that
 `n ≤ 2 * l ^ 2 - 4 * l` and `2 * l ^ 2 + 4 * l ≤ 2 * n` for `n ≥ 100`.

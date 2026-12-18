@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Group.ConjFinite
 public import Mathlib.Data.Fintype.Lattice
 public import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Not all complementary decompositions of a module over a semiring make up a direct sum
 

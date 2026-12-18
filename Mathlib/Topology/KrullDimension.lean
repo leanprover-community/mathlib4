@@ -9,6 +9,9 @@ public import Mathlib.Order.KrullDimension
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sober
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Krull dimension of a topological space
 
@@ -18,7 +21,7 @@ the length of longest series of closed irreducible subsets ordered by inclusion.
 
 ## Main results
 
-- `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
+* `topologicalKrullDim_subspace_le`: For any subspace Y ⊆ X, we have dim(Y) ≤ dim(X)
 
 ## Implementation notes
 
@@ -81,8 +84,8 @@ lemma Topology.IsOpenEmbedding.coheight_map {f : X → Y} (hf : IsOpenEmbedding 
 attribute [local instance] specializationOrder in
 lemma Topology.IsOpenEmbedding.coheight_eq [QuasiSober Y] [T0Space Y] [QuasiSober X] [T0Space X]
     {x : X} (f : X → Y) (hf : IsOpenEmbedding f) : coheight (f x) = coheight x := by
-  rw [← coheight_orderIso (irreducibleSetEquivPoints (α := Y)).symm (f x),
-    ← coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm x,
+  rw [← coheight_orderIso (irreducibleSetEquivPoints (X := Y)).symm (f x),
+    ← coheight_orderIso (irreducibleSetEquivPoints (X := X)).symm x,
     ← Topology.IsOpenEmbedding.coheight_map hf]
   congr
   ext : 1
@@ -104,7 +107,7 @@ def coheightZeroSetOrderIsoIrreducibleComponents [QuasiSober X] [T0Space X] :
   rw [irreducibleComponents_eq_maximals_closed, this]
   exact OrderIso.mapSetOfPredMaximal (s := .univ)
       (t := {s : Set X | IsClosed s ∧ IsIrreducible s}) <| OrderIso.trans
-    (OrderIso.trans univIso (irreducibleSetEquivPoints (α := X)).symm) <|
+    (OrderIso.trans univIso (irreducibleSetEquivPoints (X := X)).symm) <|
     TopologicalSpace.IrreducibleCloseds.orderIsoSubtype' X
 
 attribute [local instance] specializationPreorder in
