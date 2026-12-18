@@ -867,28 +867,24 @@ theorem mker_one : mker (1 : M →* N) = ⊤ := by
   simp [mem_mker]
 
 /-- This theorem uses `Submonoid.prod`. For `Subgroup.prod` see the unprimed version
-`MonoidHom.prodMap_comap_prod` -/
-@[to_additive prodMap_comap_prod' /-- This theorem uses `Submonoid.prod`. For `Subgroup.prod` see
-  the unprimed version `MonoidHom.prodMap_comap_prod` -/]
+`MonoidHom.prodMap_comap_prod`. -/
+@[to_additive prodMap_comap_prod' /-- This theorem uses `AddSubmonoid.prod`. For `AddSubgroup.prod`
+  see the unprimed version `AddMonoidHom.prodMap_comap_prod`. -/]
 theorem prodMap_comap_prod' {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N']
     (f : M →* N) (g : M' →* N') (S : Submonoid N) (S' : Submonoid N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
   SetLike.coe_injective <| Set.preimage_prod_map_prod f g _ _
 
-@[deprecated (since := "2026-12-17")]
+@[to_additive (attr := deprecated (since := "2026-12-17"))]
 alias prod_map_comap_prod' := prodMap_comap_prod'
-@[deprecated (since := "2026-12-17")]
-alias _root_.AddMonoidHom.prod_map_comap_prod' := AddMonoidHom.prodMap_comap_prod'
 
 @[to_additive mker_prodMap]
 theorem mker_prodMap {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N'] (f : M →* N)
     (g : M' →* N') : mker (prodMap f g) = (mker f).prod (mker g) := by
   rw [← comap_bot', ← comap_bot', ← comap_bot', ← prodMap_comap_prod', bot_prod_bot]
 
-@[deprecated (since := "2026-12-17")]
+@[to_additive (attr := deprecated (since := "2026-12-17"))]
 alias mker_prod_map := mker_prodMap
-@[deprecated (since := "2026-12-17")]
-alias _root_.AddMonoidHom.mker_prod_map := AddMonoidHom.mker_prodMap
 
 @[to_additive (attr := simp)]
 theorem mker_inl : mker (inl M N) = ⊥ := by
