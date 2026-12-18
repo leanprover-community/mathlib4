@@ -421,7 +421,10 @@ construct its value at `0` and its value at `exp a` for all `a : M`. -/
 -- See https://github.com/leanprover-community/mathlib4/issues/31213
 @[elab_as_elim] -- , induction_eliminator, cases_eliminator]
 def expRecOn {motive : Mᵐ⁰ → Sort*} (x : Mᵐ⁰) (zero : motive 0) (exp : ∀ a, motive (exp a)) :
-    motive x := Option.recOn x zero exp
+    motive x :=
+  match x with
+  | none => zero
+  | some a => exp a
 
 @[simp] lemma expRecOn_zero {motive : Mᵐ⁰ → Sort*} (zero : motive 0) (exp : ∀ a, motive (exp a)) :
     expRecOn 0 zero exp = zero := rfl

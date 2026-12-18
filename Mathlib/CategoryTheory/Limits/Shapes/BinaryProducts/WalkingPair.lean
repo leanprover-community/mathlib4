@@ -75,7 +75,9 @@ def WalkingPair.equivBool : WalkingPair ≃ Bool where
     | left => true
     | right => false
   -- to match equiv.sum_equiv_sigma_bool
-  invFun b := Bool.recOn b right left
+  invFun
+    | false => right
+    | true => left
   left_inv j := by cases j <;> rfl
   right_inv b := by cases b <;> rfl
 
