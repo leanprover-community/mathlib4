@@ -283,79 +283,145 @@ theorem toFunctionRing_eq_iff (hf : MeromorphicOn f U) (hg : MeromorphicOn g U) 
 namespace FunctionRing
 
 /-!
-### Choice of Representatives
+### The Normal Form Representative
 
 Every element of `functionRing 𝕜 𝕜' U` has a representative that is meromorphic on `U`. The
-function `MeromorphicOn.FunctionRing.out` chooses one. The choice is compatible with the algebraic
-operations along `codiscreteWithin U`: the chosen representative of a sum agrees with the sum of the
-chosen representatives, and similarly for products, powers, inverses and quotients.
+function `MeromorphicOn.FunctionRing.toNF` chooses one that is in normal form on `U`. On preperfect
+sets, this determines the representative on `U`. The choice is compatible with the algebraic
+operations along `codiscreteWithin U`: the representative of a sum agrees with the sum of the
+representatives, and similarly for products, powers, inverses and quotients.
 -/
 
-/-- A choice of meromorphic representative of an element of `functionRing 𝕜 𝕜' U`. -/
-noncomputable def out (a : functionRing 𝕜 𝕜' U) : 𝕜 → 𝕜' :=
-  (mem_functionRing_iff.1 a.property).choose
+/--
+The canonical representative of an element of `functionRing 𝕜 𝕜' U`: a representative that is in
+normal form on `U`. On preperfect sets, this is the unique representative in normal form, up to
+values outside of `U`, see `MeromorphicOn.FunctionRing.eqOn_toNF`.
 
-/-- The chosen representative is meromorphic on `U`. -/
-theorem meromorphicOn_out (a : functionRing 𝕜 𝕜' U) : MeromorphicOn (out a) U :=
-  (mem_functionRing_iff.1 a.property).choose_spec.1
+Since functions in normal form are not stable under addition or multiplication, `toNF` is a section
+of `MeromorphicOn.toFunctionRingAlgHom` as a map of sets, not an algebra homomorphism.
+-/
+noncomputable def toNF (a : functionRing 𝕜 𝕜' U) : 𝕜 → 𝕜' :=
+  toMeromorphicNFOn (mem_functionRing_iff.1 a.property).choose U
 
+/-- The canonical representative is in normal form. -/
+theorem meromorphicNFOn_toNF (a : functionRing 𝕜 𝕜' U) : MeromorphicNFOn (toNF a) U :=
+  meromorphicNFOn_toMeromorphicNFOn _ U
+
+/-- The canonical representative is meromorphic on `U`. -/
+theorem meromorphicOn_toNF (a : functionRing 𝕜 𝕜' U) : MeromorphicOn (toNF a) U :=
+  (meromorphicNFOn_toNF a).meromorphicOn
+
+/-- The canonical representative represents the element. -/
 @[simp]
-theorem coe_out (a : functionRing 𝕜 𝕜' U) :
-    ((out a : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜') = a :=
-  (mem_functionRing_iff.1 a.property).choose_spec.2
+theorem coe_toNF (a : functionRing 𝕜 𝕜' U) :
+    ((toNF a : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜') = a :=
+  have h := (mem_functionRing_iff.1 a.property).choose_spec
+  (Germ.coe_eq.2 (toMeromorphicNFOn_eqOn_codiscrete h.1)).symm.trans h.2
 
-/-- Any representative of an element agrees with the chosen one along `codiscreteWithin U`. -/
-theorem out_eventuallyEq {a : functionRing 𝕜 𝕜' U}
-    (hfa : (f : Germ (codiscreteWithin U) 𝕜') = a) : out a =ᶠ[codiscreteWithin U] f :=
-  Germ.coe_eq.1 (by rw [hfa, coe_out])
-
-/--
-The chosen representative of the element represented by `f` agrees with `f` along
-`codiscreteWithin U`.
--/
-theorem out_toFunctionRing (hf : MeromorphicOn f U) :
-    out hf.toFunctionRing =ᶠ[codiscreteWithin U] f := out_eventuallyEq rfl
+/-- Any representative of an element agrees with the canonical one along `codiscreteWithin U`. -/
+theorem toNF_eventuallyEq {a : functionRing 𝕜 𝕜' U}
+    (hfa : (f : Germ (codiscreteWithin U) 𝕜') = a) : toNF a =ᶠ[codiscreteWithin U] f :=
+  Germ.coe_eq.1 (by rw [hfa, coe_toNF])
 
 /--
-The chosen representative of an element is zero along `codiscreteWithin U` iff the element vanishes.
+The canonical representative of the element represented by `f` agrees with `f` along
+`codiscreteWithin U`. If `f` is in normal form and `U` is preperfect, the two agree on `U`, see
+`MeromorphicOn.FunctionRing.eqOn_toNF_toFunctionRing`.
 -/
-theorem out_eventuallyEq_zero_iff {a : functionRing 𝕜 𝕜' U} :
-    out a =ᶠ[codiscreteWithin U] 0 ↔ a = 0 := by
-  rw [← Germ.coe_eq, coe_out, Germ.coe_zero, ZeroMemClass.coe_eq_zero]
+theorem toNF_toFunctionRing (hf : MeromorphicOn f U) :
+    toNF hf.toFunctionRing =ᶠ[codiscreteWithin U] f := toNF_eventuallyEq rfl
 
-theorem out_zero : out (0 : functionRing 𝕜 𝕜' U) =ᶠ[codiscreteWithin U] 0 :=
-  out_eventuallyEq rfl
+/--
+The canonical representative of an element is zero along `codiscreteWithin U` iff the element
+vanishes.
+-/
+theorem toNF_eventuallyEq_zero_iff {a : functionRing 𝕜 𝕜' U} :
+    toNF a =ᶠ[codiscreteWithin U] 0 ↔ a = 0 := by
+  rw [← Germ.coe_eq, coe_toNF, Germ.coe_zero, ZeroMemClass.coe_eq_zero]
 
-theorem out_one : out (1 : functionRing 𝕜 𝕜' U) =ᶠ[codiscreteWithin U] 1 :=
-  out_eventuallyEq rfl
+/--
+On preperfect sets, any normal-form representative of an element agrees with the canonical
+representative on `U`.
+-/
+theorem eqOn_toNF (hU : Preperfect U) {a : functionRing 𝕜 𝕜' U}
+    (h₁g : MeromorphicNFOn g U) (h₂g : (g : Germ (codiscreteWithin U) 𝕜') = a) :
+    EqOn g (toNF a) U := fun x hx ↦
+  (((h₁g hx).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds (meromorphicNFOn_toNF a hx)).1
+    (MeromorphicAt.eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin_preperfect
+      (h₁g.meromorphicOn x hx) (meromorphicOn_toNF a x hx) hx hU
+      (Germ.coe_eq.1 (by rw [h₂g, coe_toNF])))).eq_of_nhds
 
-theorem out_add (a b : functionRing 𝕜 𝕜' U) : out (a + b) =ᶠ[codiscreteWithin U] out a + out b :=
-  out_eventuallyEq (by simp)
+/--
+On preperfect sets, the canonical representative of the element represented by a function `f` in
+normal form agrees with `f` on `U`.
+-/
+theorem eqOn_toNF_toFunctionRing (hU : Preperfect U) (hf : MeromorphicNFOn f U) :
+    EqOn (toNF hf.meromorphicOn.toFunctionRing) f U :=
+  (eqOn_toNF hU hf rfl).symm
 
-theorem out_neg (a : functionRing 𝕜 𝕜' U) : out (-a) =ᶠ[codiscreteWithin U] -out a :=
-  out_eventuallyEq (by simp)
+theorem toNF_zero : toNF (0 : functionRing 𝕜 𝕜' U) =ᶠ[codiscreteWithin U] 0 :=
+  toNF_eventuallyEq rfl
 
-theorem out_sub (a b : functionRing 𝕜 𝕜' U) : out (a - b) =ᶠ[codiscreteWithin U] out a - out b :=
-  out_eventuallyEq (by simp)
+/-- On preperfect sets, the canonical representative of zero vanishes on `U`. -/
+theorem eqOn_toNF_zero (hU : Preperfect U) : EqOn (toNF (0 : functionRing 𝕜 𝕜' U)) 0 U :=
+  (eqOn_toNF hU (g := 0) analyticOnNhd_const.meromorphicNFOn rfl).symm
 
-theorem out_mul (a b : functionRing 𝕜 𝕜' U) : out (a * b) =ᶠ[codiscreteWithin U] out a * out b :=
-  out_eventuallyEq (by simp)
+theorem toNF_one : toNF (1 : functionRing 𝕜 𝕜' U) =ᶠ[codiscreteWithin U] 1 :=
+  toNF_eventuallyEq rfl
 
-theorem out_inv (a : functionRing 𝕜 𝕜' U) : out a⁻¹ =ᶠ[codiscreteWithin U] (out a)⁻¹ :=
-  out_eventuallyEq (by simp)
+/-- On preperfect sets, the canonical representative of one is constant one on `U`. -/
+theorem eqOn_toNF_one (hU : Preperfect U) : EqOn (toNF (1 : functionRing 𝕜 𝕜' U)) 1 U :=
+  (eqOn_toNF hU (g := 1) analyticOnNhd_const.meromorphicNFOn rfl).symm
 
-theorem out_div (a b : functionRing 𝕜 𝕜' U) : out (a / b) =ᶠ[codiscreteWithin U] out a / out b :=
-  out_eventuallyEq (by simp)
+theorem toNF_add (a b : functionRing 𝕜 𝕜' U) :
+    toNF (a + b) =ᶠ[codiscreteWithin U] toNF a + toNF b :=
+  toNF_eventuallyEq (by simp)
 
-theorem out_pow (a : functionRing 𝕜 𝕜' U) (n : ℕ) : out (a ^ n) =ᶠ[codiscreteWithin U] out a ^ n :=
-  out_eventuallyEq (by simp)
+theorem toNF_neg (a : functionRing 𝕜 𝕜' U) : toNF (-a) =ᶠ[codiscreteWithin U] -toNF a :=
+  toNF_eventuallyEq (by simp)
 
-theorem out_zpow (a : functionRing 𝕜 𝕜' U) (n : ℤ) : out (a ^ n) =ᶠ[codiscreteWithin U] out a ^ n :=
-  out_eventuallyEq (by simp)
+theorem toNF_sub (a b : functionRing 𝕜 𝕜' U) :
+    toNF (a - b) =ᶠ[codiscreteWithin U] toNF a - toNF b :=
+  toNF_eventuallyEq (by simp)
 
-theorem out_sum {ι : Type*} (s : Finset ι) (c : ι → functionRing 𝕜 𝕜' U) :
-    out (∑ i ∈ s, c i) =ᶠ[codiscreteWithin U] ∑ i ∈ s, out (c i) :=
-  out_eventuallyEq ((map_sum (Germ.coeRingHom _) _ s).trans (by simp))
+theorem toNF_mul (a b : functionRing 𝕜 𝕜' U) :
+    toNF (a * b) =ᶠ[codiscreteWithin U] toNF a * toNF b :=
+  toNF_eventuallyEq (by simp)
+
+theorem toNF_inv (a : functionRing 𝕜 𝕜' U) : toNF a⁻¹ =ᶠ[codiscreteWithin U] (toNF a)⁻¹ :=
+  toNF_eventuallyEq (by simp)
+
+/--
+On preperfect sets, the canonical representative of an inverse is the inverse of the canonical
+representative on `U`.
+-/
+theorem eqOn_toNF_inv (hU : Preperfect U) (a : functionRing 𝕜 𝕜 U) :
+    EqOn (toNF a⁻¹) (toNF a)⁻¹ U :=
+  (eqOn_toNF hU (meromorphicNFOn_inv.2 (meromorphicNFOn_toNF a)) (by simp)).symm
+
+theorem toNF_div (a b : functionRing 𝕜 𝕜' U) :
+    toNF (a / b) =ᶠ[codiscreteWithin U] toNF a / toNF b :=
+  toNF_eventuallyEq (by simp)
+
+theorem toNF_pow (a : functionRing 𝕜 𝕜' U) (n : ℕ) :
+    toNF (a ^ n) =ᶠ[codiscreteWithin U] toNF a ^ n :=
+  toNF_eventuallyEq (by simp)
+
+theorem toNF_zpow (a : functionRing 𝕜 𝕜' U) (n : ℤ) :
+    toNF (a ^ n) =ᶠ[codiscreteWithin U] toNF a ^ n :=
+  toNF_eventuallyEq (by simp)
+
+/--
+On preperfect sets, the canonical representative of an integer power is the power of the canonical
+representative on `U`.
+-/
+theorem eqOn_toNF_zpow (hU : Preperfect U) (a : functionRing 𝕜 𝕜 U) (n : ℤ) :
+    EqOn (toNF (a ^ n)) (toNF a ^ n) U :=
+  (eqOn_toNF hU (meromorphicNFOn_toNF a).zpow (by simp)).symm
+
+theorem toNF_sum {ι : Type*} (s : Finset ι) (c : ι → functionRing 𝕜 𝕜' U) :
+    toNF (∑ i ∈ s, c i) =ᶠ[codiscreteWithin U] ∑ i ∈ s, toNF (c i) :=
+  toNF_eventuallyEq ((map_sum (Germ.coeRingHom _) _ s).trans (by simp))
 
 /-!
 ### The Algebra Structure over the Field of Constants
@@ -416,59 +482,30 @@ theorem algebraMap_injective (h : (codiscreteWithin U).NeBot) :
     Function.Injective (algebraMap 𝕜' (functionRing 𝕜 𝕜' U)) :=
   fun _ _ hcd ↦ Germ.const_inj.1 (congrArg Subtype.val hcd)
 
-/-- The chosen representative of a constant is the constant function along `codiscreteWithin U`. -/
-theorem out_algebraMap (c : 𝕜') :
-    out (algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U] fun _ ↦ c :=
-  out_eventuallyEq rfl
+/--
+The canonical representative of a constant is the constant function along `codiscreteWithin U`.
+-/
+theorem toNF_algebraMap (c : 𝕜') :
+    toNF (algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U] fun _ ↦ c :=
+  toNF_eventuallyEq rfl
+
+/-- On preperfect sets, the canonical representative of a constant is constant on `U`. -/
+theorem eqOn_toNF_algebraMap (hU : Preperfect U) (c : 𝕜') :
+    EqOn (toNF (algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c)) (fun _ ↦ c) U :=
+  (eqOn_toNF hU analyticOnNhd_const.meromorphicNFOn rfl).symm
 
 /--
-Variant of `MeromorphicOn.FunctionRing.out_algebraMap` for scalars in `𝕜`: the chosen representative
-of a scalar is the constant function along `codiscreteWithin U`.
+Variant of `MeromorphicOn.FunctionRing.toNF_algebraMap` for scalars in `𝕜`: the canonical
+representative of a scalar is the constant function along `codiscreteWithin U`.
 -/
-theorem out_algebraMap' (c : 𝕜) :
-    out (algebraMap 𝕜 (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U] fun _ ↦ algebraMap 𝕜 𝕜' c :=
-  out_eventuallyEq rfl
+theorem toNF_algebraMap' (c : 𝕜) :
+    toNF (algebraMap 𝕜 (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U]
+      fun _ ↦ algebraMap 𝕜 𝕜' c :=
+  toNF_eventuallyEq rfl
 
-theorem out_smul (c : 𝕜') (a : functionRing 𝕜 𝕜' U) :
-    out (c • a) =ᶠ[codiscreteWithin U] c • out a :=
-  out_eventuallyEq (by simp)
-
-/-!
-### The Normal Form Representative
--/
-
-/--
-The canonical representative of an element of `functionRing 𝕜 𝕜' U`: the normal form of the chosen
-representative. On preperfect sets, this is the unique representative in normal form, up to values
-outside of `U`, see `MeromorphicOn.FunctionRing.eqOn_toNF`.
-
-Since functions in normal form are not stable under addition or multiplication, `toNF` is a section
-of `MeromorphicOn.toFunctionRingAlgHom` as a map of sets, not an algebra homomorphism.
--/
-noncomputable def toNF (a : functionRing 𝕜 𝕜' U) : 𝕜 → 𝕜' := toMeromorphicNFOn (out a) U
-
-/-- The canonical representative is in normal form. -/
-theorem meromorphicNFOn_toNF (a : functionRing 𝕜 𝕜' U) : MeromorphicNFOn (toNF a) U :=
-  meromorphicNFOn_toMeromorphicNFOn (out a) U
-
-/-- The canonical representative represents the element. -/
-@[simp]
-theorem coe_toNF (a : functionRing 𝕜 𝕜' U) :
-    ((toNF a : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜') = a := by
-  rw [← coe_out a]
-  exact (Germ.coe_eq.2 (toMeromorphicNFOn_eqOn_codiscrete (meromorphicOn_out a))).symm
-
-/--
-On preperfect sets, any normal-form representative of an element agrees with the canonical
-representative on `U`.
--/
-theorem eqOn_toNF (hU : Preperfect U) {a : functionRing 𝕜 𝕜' U}
-    (h₁g : MeromorphicNFOn g U) (h₂g : (g : Germ (codiscreteWithin U) 𝕜') = a) :
-    EqOn g (toNF a) U := fun x hx ↦
-  (((h₁g hx).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds (meromorphicNFOn_toNF a hx)).1
-    (MeromorphicAt.eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin_preperfect
-      (h₁g.meromorphicOn x hx) ((meromorphicNFOn_toNF a).meromorphicOn x hx) hx hU
-      (Germ.coe_eq.1 (by rw [h₂g, coe_toNF])))).eq_of_nhds
+theorem toNF_smul (c : 𝕜') (a : functionRing 𝕜 𝕜' U) :
+    toNF (c • a) =ᶠ[codiscreteWithin U] c • toNF a :=
+  toNF_eventuallyEq (by simp)
 
 end FunctionRing
 
@@ -491,9 +528,9 @@ noncomputable instance MeromorphicOn.FunctionRing.instFieldUniv [PreconnectedSpa
     Field (functionRing 𝕜 𝕜' univ) :=
   instField (h₁U := ⟨isPreconnected_univ⟩) (h₂U := ⟨nontrivial_univ⟩)
 
-/-- The chosen representative of an element of `functionRing 𝕜 𝕜' univ` is meromorphic. -/
-theorem MeromorphicOn.FunctionRing.meromorphic_out (a : functionRing 𝕜 𝕜' univ) :
-    Meromorphic (out a) := meromorphicOn_univ.1 (meromorphicOn_out a)
+/-- The canonical representative of an element of `functionRing 𝕜 𝕜' univ` is meromorphic. -/
+theorem MeromorphicOn.FunctionRing.meromorphic_toNF (a : functionRing 𝕜 𝕜' univ) :
+    Meromorphic (toNF a) := meromorphicOn_univ.1 (meromorphicOn_toNF a)
 
 /-- The element of `functionRing 𝕜 𝕜' univ` represented by a meromorphic function. -/
 def Meromorphic.toFunctionRing (hf : Meromorphic f) : MeromorphicOn.functionRing 𝕜 𝕜' univ :=
