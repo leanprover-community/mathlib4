@@ -593,8 +593,8 @@ theorem ofLeftInverse'_eq_ofInjective {α β : Type*} (f : α → β) (f_inv : �
 
 /-- If two functions are injective and have the same range, the corresponding equivalence between
 the domains. -/
-noncomputable def ofRangeEqOfInjective (f : α → γ) (g : β → γ) (h : range f = range g)
-    (h₁ : Injective f) (h₂ : Injective g) : α ≃ β :=
+noncomputable def offInjectiveRange (f : α → γ) (g : β → γ) (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) : α ≃ β :=
   ((ofInjective f h₁).trans (Equiv.cast (congrArg _ h))).trans
     (ofInjective g h₂).symm
 
@@ -616,7 +616,7 @@ noncomputable def ofRangeEqOfInjective (f : α → γ) (g : β → γ) (h : rang
   ext
   simp [ofRangeEqOfInjective]
 
-lemma apply_ofRangeEqOfInjective_apply {f : α → γ} {g : β → γ} (h : Set.range f = Set.range g)
+lemma map_ofRangeEqOfInjective_apply {f : α → γ} {g : β → γ} (h : Set.range f = Set.range g)
     (h₁ : Injective f) (h₂ : Injective g) (x : α) :
     g (ofRangeEqOfInjective f g h h₁ h₂ x) = f x := by
   simp only [ofRangeEqOfInjective, Equiv.coe_trans, comp_apply,
@@ -626,7 +626,7 @@ lemma apply_ofRangeEqOfInjective_apply {f : α → γ} {g : β → γ} (h : Set.
 
 @[simp] lemma comp_ofRangeEqOfInjective {f : α → γ} {g : β → γ} (h : Set.range f = Set.range g)
     (h₁ : Injective f) (h₂ : Injective g) :
-    g ∘ (ofRangeEqOfInjective f g h h₁ h₂) = f := by
+    g ∘ ofRangeEqOfInjective f g h h₁ h₂ = f := by
   ext
   simp [apply_ofRangeEqOfInjective_apply]
 
