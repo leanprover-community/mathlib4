@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Seminorms and norms on rings
 
@@ -35,11 +38,11 @@ absolute values; see `Mathlib/Algebra/Order/AbsoluteValue/Basic.lean` for the bu
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
-ring_seminorm, ring_norm
+ring seminorm, ring norm
 -/
 
 @[expose] public section

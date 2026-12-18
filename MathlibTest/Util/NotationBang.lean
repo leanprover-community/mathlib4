@@ -3,6 +3,9 @@ module
 public import Mathlib.Util.NotationBang
 public import Mathlib.Data.Nat.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.style.setOption false
 set_option pp.unicode.fun true
 set_option autoImplicit true

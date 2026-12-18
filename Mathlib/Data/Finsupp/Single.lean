@@ -57,15 +57,14 @@ def single (a : α) (b : M) : α →₀ M where
   mem_support_toFun a' := by grind
 
 @[grind =]
-theorem single_apply [Decidable (a = a')] : single a b a' = if a = a' then b else 0 := by
-  classical
-  simp_rw [@eq_comm _ a a', single, coe_mk, Pi.single_apply]
+theorem single_apply [Decidable (a' = a)] : single a b a' = if a' = a then b else 0 := by
+  classical simp [single, Pi.single_apply]
 
 theorem single_apply_left {f : α → β} (hf : Function.Injective f) (x z : α) (y : M) :
     single (f x) y (f z) = single x y z := by classical simp only [single_apply, hf.eq_iff]
 
 theorem coe_single [DecidableEq α] (a : α) (b : M) : ⇑(single a b) = Pi.single a b := by
-  ext; simp [single_apply, Pi.single_apply, eq_comm]
+  ext; simp [single_apply, Pi.single_apply]
 
 @[deprecated (since := "2026-11-28")] alias single_eq_pi_single := coe_single
 

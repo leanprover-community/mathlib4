@@ -10,6 +10,9 @@ public meta import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # A tactic for normalization over modules
 
 This file provides the two tactics `match_scalars` and `module`.  Given a goal which is an equality
@@ -422,7 +425,7 @@ end qNF
 variable {M : Q(Type v)}
 
 /-- The main algorithm behind the `match_scalars` and `module` tactics: partially-normalizing an
-expression in an additive commutative monoid `M` into the form c1 • x1 + c2 • x2 + ... c_k • x_k,
+expression in an additive commutative monoid `M` into the form `c1 • x1 + c2 • x2 + ... c_k • x_k`,
 where x1, x2, ... are distinct atoms in `M`, and c1, c2, ... are scalars. The scalar type of the
 expression is not pre-determined: instead it starts as `ℕ` (when each atom is initially given a
 scalar `(1:ℕ)`) and gets bumped up into bigger semirings when such semirings are encountered.
@@ -431,13 +434,13 @@ It is assumed that there is a "linear order" on all the semirings which appear i
 for any two semirings `R` and `S` which occur, we have either `Algebra R S` or `Algebra S R`.
 
 TODO: implement a variant in which a semiring `R` is provided by the user, and the assumption is
-instead that for any semiring `S` which occurs, we have `Algebra S R`. The PR https://github.com/leanprover-community/mathlib4/pull/16984 provides a
+instead that for any semiring `S` which occurs, we have `Algebra S R`. The PR {url}`https://github.com/leanprover-community/mathlib4/pull/16984` provides a
 proof-of-concept implementation of this variant, but it would need some polishing before joining
 Mathlib.
 
 Possible TODO, if poor performance on large problems is witnessed: switch the implementation from
 `AtomM` to `CanonM`, per the discussion
-https://github.com/leanprover-community/mathlib4/pull/16593/files#r1749623191 -/
+{url}`https://github.com/leanprover-community/mathlib4/pull/16593/files#r1749623191` -/
 partial def parse (iM : Q(AddCommMonoid $M)) (x : Q($M)) :
     AtomM (Σ u : Level, Σ R : Q(Type u), Σ iR : Q(Semiring $R), Σ _ : Q(@Module $R $M $iR $iM),
       Σ l : qNF R M, Q($x = NF.eval $(l.toNF))) := do

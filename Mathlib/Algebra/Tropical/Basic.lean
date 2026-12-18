@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Order.Hom.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tropical algebraic structures
 
@@ -37,8 +40,8 @@ most references rely on `Semiring (MinTropical R)` for building up the whole the
 
 ## References followed
 
-* https://arxiv.org/pdf/math/0408099.pdf
-* https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf
+* {url}`https://arxiv.org/pdf/math/0408099.pdf`
+* {url}`https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf`
 -/
 
 @[expose] public section

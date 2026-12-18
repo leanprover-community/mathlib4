@@ -8,6 +8,9 @@ module
 public import Mathlib.Basic.Rel.Cover
 public import Mathlib.Topology.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Uniform spaces
 
@@ -95,15 +98,14 @@ the uniformity filter `𝓤 X : Filter (X × X)`.
 
 The structure `UniformSpace X` bundles a uniform structure on `X`, a topology on `X` and
 an assumption saying those are compatible. This may not seem mathematically reasonable at first,
-but is in fact an instance of the forgetful inheritance pattern. See Note [forgetful inheritance]
-below.
+but is in fact an instance of the {library_note}`forgetful inheritance` pattern.
 
 ## References
 
 The formalization uses the books:
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
-* [I. M. James, _Topologies and Uniformities_][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 But it makes a more systematic use of the filter library.
 -/
@@ -185,7 +187,7 @@ theorem UniformSpace.Core.nhds_toTopologicalSpace {α : Type u} (u : Core α) (x
     exact hVU ⟨b, hb, hc⟩
 
 -- the topological structure is embedded in the uniform structure
--- to avoid instance diamond issues. See Note [forgetful inheritance].
+-- to avoid instance diamond issues. See note [forgetful inheritance].
 /-- A uniform space is a generalization of the "uniform" topological aspects of a
   metric space. It consists of a filter on `α × α` called the "uniformity", which
   satisfies properties analogous to the reflexivity, symmetry, and triangle properties
@@ -312,11 +314,16 @@ theorem lift'_comp_uniformity : ((𝓤 α).lift' fun s : SetRel α α => s ○ s
   comp_le_uniformity.antisymm <| le_lift'.2 fun _s hs ↦ mem_of_superset hs <|
     have := isRefl_of_mem_uniformity hs; SetRel.left_subset_comp
 
+protected theorem Filter.HasBasis.comp_uniformity {ι : Sort*} {p : ι → Prop}
+    {s : ι → SetRel α α} (hs : (𝓤 α).HasBasis p s) : (𝓤 α).HasBasis p (fun i ↦ s i ○ s i) := by
+  rw [← lift'_comp_uniformity]
+  exact hs.lift' <| monotone_id.relComp monotone_id
+
 theorem tendsto_swap_uniformity : Tendsto (@Prod.swap α α) (𝓤 α) (𝓤 α) :=
   symm_le_uniformity
 
 theorem comp_mem_uniformity_sets {s : SetRel α α} (hs : s ∈ 𝓤 α) : ∃ t ∈ 𝓤 α, t ○ t ⊆ s :=
-  (mem_lift'_sets <| monotone_id.relComp monotone_id).mp <| comp_le_uniformity hs
+  (𝓤 α).basis_sets.comp_uniformity.mem_iff.mp hs
 
 /-- Relation `fun f g ↦ Tendsto (fun x ↦ (f x, g x)) l (𝓤 α)` is transitive. -/
 theorem Filter.Tendsto.uniformity_trans {l : Filter β} {f₁ f₂ f₃ : β → α}

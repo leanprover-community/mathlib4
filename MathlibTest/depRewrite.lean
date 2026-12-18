@@ -4,6 +4,9 @@ module
 public meta import Mathlib.Tactic.TypeStar
 public import Mathlib.Tactic.DepRewrite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `rewrite!` and `rw!` tactics
 -/

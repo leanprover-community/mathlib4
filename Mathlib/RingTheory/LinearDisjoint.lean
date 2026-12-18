@@ -19,11 +19,14 @@ import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.RingTheory.Adjoin.Dimension
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linearly disjoint subalgebras
 
 This file contains basics about linearly disjoint subalgebras.
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 
 ## Main definitions
@@ -68,7 +71,7 @@ See the file `Mathlib/LinearAlgebra/LinearDisjoint.lean` for details.
 ### Equivalent characterization by `IsDomain` or `IsField` of tensor product
 
 The following results are related to the equivalent characterizations in
-<https://mathoverflow.net/questions/8324>.
+{url}`https://mathoverflow.net/questions/8324`.
 
 * `Subalgebra.LinearDisjoint.isDomain_of_injective`,
   `Subalgebra.LinearDisjoint.exists_field_of_isDomain_of_injective`:

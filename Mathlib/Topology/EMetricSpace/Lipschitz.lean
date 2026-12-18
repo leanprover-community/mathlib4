@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Topology.EMetricSpace.Diam
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Lipschitz continuous functions
 
@@ -267,7 +270,7 @@ protected theorem uncurry {f : α → β → γ} {Kα Kβ : ℝ≥0} (hα : ∀ 
 /-- Iterates of a Lipschitz function are Lipschitz. -/
 protected theorem iterate {f : α → α} (hf : LipschitzWith K f) : ∀ n, LipschitzWith (K ^ n) f^[n]
   | 0 => by simpa only [pow_zero] using! LipschitzWith.id
-  | n + 1 => by rw [pow_succ]; exact (LipschitzWith.iterate hf n).comp hf
+  | n + 1 => by rw [pow_succ']; exact hf.comp (LipschitzWith.iterate hf n)
 
 theorem edist_iterate_succ_le_geometric {f : α → α} (hf : LipschitzWith K f) (x n) :
     edist (f^[n] x) (f^[n + 1] x) ≤ edist x (f x) * (K : ℝ≥0∞) ^ n := by
@@ -365,7 +368,7 @@ protected lemma const (b : β) : LocallyLipschitz (fun _ : α ↦ b) :=
   (LipschitzWith.const b).locallyLipschitz
 
 /-- A locally Lipschitz function is continuous. (The converse is false: for example,
-$x ↦ \sqrt{x}$ is continuous, but not locally Lipschitz at 0.) -/
+$`x ↦ \sqrt{x}` is continuous, but not locally Lipschitz at 0.) -/
 protected theorem continuous {f : α → β} (hf : LocallyLipschitz f) : Continuous f := by
   rw [continuous_iff_continuousAt]
   intro x
