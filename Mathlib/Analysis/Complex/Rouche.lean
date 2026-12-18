@@ -1,16 +1,36 @@
+/-
+Copyright (c) 2026 Yury Kudryashov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yury Kudryashov
+-/
 module
 
-public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.Analysis.Calculus.DiffContOnCl
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Meromorphic.Divisor
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Meromorphic.FactorizedRational
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-!
+# Argument principle and Rouché's theorem
+
+In this file we prove the argument principle for meromorphic functions on a closed disc
+and Rouché's theorem in its symmetric form:
+if `‖f z - g z‖ < ‖f z‖ + ‖g z‖` on the boundary circle,
+then `f` and `g` have the same number of zeros (counted with multiplicities) in the closed disc.
+
+## Main results
+
+* `Complex.circleIntegral_logDeriv_smul_eq_finsum_divisor_closedBall`,
+  `Complex.circleIntegral_logDeriv_eq_finsum_divisor_closedBall`: the argument principle.
+* `Complex.finsum_divisor_closedBall_eq_of_norm_sub_lt`: Rouché's theorem for meromorphic functions.
+* `Complex.finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt`: Rouché's theorem
+  for functions that are complex differentiable on an open disc and continuous on its closure.
 -/
 
 public section
@@ -18,42 +38,9 @@ public section
 open Filter Function MeromorphicOn Metric
 open scoped Real Topology
 
-protected theorem TendstoUniformlyOn.eventually_norm_sub_lt {ι X E : Type*} [TopologicalSpace X]
-    [NormedAddCommGroup E] {l : Filter ι} {s : Set X} {F : ι → X → E} {f : X → E}
-    (hF : TendstoUniformlyOn F f l s) (hFc : ∃ᶠ i in l, ContinuousOn (F i) s)
-    (hs : IsCompact s) (hf₀ : ∀ x ∈ s, f x ≠ 0) :
-    ∀ᶠ i in l, ∀ x ∈ s, ‖F i x - f x‖ < ‖f x‖ := by
-  obtain ⟨a, ha₀, ha⟩ : ∃ a, 0 < a ∧ ∀ b ∈ s, a ≤ ‖f b‖ :=
-    hs.exists_forall_le' (hF.continuousOn hFc).norm <| by simpa
-  refine Metric.tendstoUniformlyOn_iff.mp hF a ha₀ |>.mono fun i hi z hz ↦ ?_
-  rw [← dist_eq_norm']
-  exact (hi z hz).trans_le (ha z hz)
-
 namespace Complex
 
 variable {c : ℂ} {r : ℝ} {f g : ℂ → ℂ}
-
-theorem mem_slitPlane_iff_re_lt_norm {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
-  rw [mem_slitPlane_iff]
-  cases le_or_gt z.re 0 with
-  | inl hle =>
-    rw [neg_lt_iff_pos_add, ← neg_lt_iff_pos_add',
-      ← sq_lt_sq₀ (neg_nonneg_of_nonpos hle) (norm_nonneg z), Complex.sq_norm, normSq_apply]
-    simp [hle.not_gt, ← sq, sq_pos_iff]
-  | inr hgt =>
-    simp [hgt, (neg_nonpos_of_nonneg (norm_nonneg z)).trans_lt]
-
-theorem mem_slitPlane_iff_norm_sub_one_lt {z : ℂ} : z ∈ slitPlane ↔ ‖z - 1‖ < ‖z‖ + 1 := by
-  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_re_lt_norm]
-  simp [add_sq, Complex.sq_norm, normSq_apply]
-  grind
-
-theorem div_mem_slitPlane_iff_triangle {z w : ℂ} : z / w ∈ slitPlane ↔ ‖z - w‖ < ‖z‖ + ‖w‖ := by
-  rcases eq_or_ne w 0 with rfl | hw₀
-  · simp
-  · rw [mem_slitPlane_iff_norm_sub_one_lt, div_sub_one hw₀, norm_div]
-    simp [field]
-
 
 /-- If two functions `f g : ℂ → ℂ` are analytic on a neighborhood of the circle `sphere c r`
 and never have opposite directions, `‖f z - g z‖ < ‖f z‖ + ‖g z‖` for all `z ∈ sphere c r`,
@@ -63,13 +50,13 @@ theorem circleIntegral_logDeriv_congr_of_norm_sub_lt (hr : 0 ≤ r)
     (hf : AnalyticOnNhd ℂ f (sphere c r)) (hg : AnalyticOnNhd ℂ g (sphere c r))
     (hfg : ∀ z ∈ sphere c r, ‖f z - g z‖ < ‖f z‖ + ‖g z‖) :
     ∮ z in C(c, r), logDeriv f z = ∮ z in C(c, r), logDeriv g z := by
-  have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz hfz ↦ by simpa [hfz] using hfg z hz
-  have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz hgz ↦ by simpa [hgz] using hfg z hz
+  have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz ↦ ne_zero_left_of_norm_sub_lt_add (hfg z hz)
+  have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦ ne_zero_right_of_norm_sub_lt_add (hfg z hz)
   have hflog : AnalyticOnNhd ℂ (logDeriv f) (sphere c r) := hf.deriv.div hf hf₀
   have hglog : AnalyticOnNhd ℂ (logDeriv g) (sphere c r) := hg.deriv.div hg hg₀
   have hslit : ∀ z ∈ sphere c r, f z / g z ∈ slitPlane := by
     intro z hz
-    rw [div_mem_slitPlane_iff_triangle]
+    rw [div_mem_slitPlane_iff_norm_sub_lt_add]
     exact hfg z hz
   have hfg_diff : ∀ z ∈ sphere c r, DifferentiableAt ℂ (f / g) z := by
     intro z hz
@@ -93,42 +80,23 @@ theorem circleIntegral_logDeriv_smul_eq_finsum_divisor_closedBall {E : Type*}
     (hf₀ : ∀ z ∈ sphere c r, f z ≠ 0) {g' : ℂ → E} (hg' : DiffContOnCl ℂ g' (ball c r)) :
     ∮ z in C(c, r), logDeriv f z • g' z =
       (2 * π * I) • ∑ᶠ z, divisor f (closedBall c r) z • g' z := by
-  set B := closedBall c r
-  set S := sphere c r
-  set d := divisor f B
-  have htop : ∀ z ∈ B, meromorphicOrderAt f z ≠ ⊤ := by
-    intro z hz hfz
+  set d := divisor f (closedBall c r)
+  have htop : ∀ z ∈ closedBall c r, meromorphicOrderAt f z ≠ ⊤ := by
+    intro z hz
     rcases NormedSpace.sphere_nonempty (x := c) |>.mpr hr with ⟨w, hw⟩
-    refine hf₀ w hw <| apply_eq_zero_of_analyticOrderAt_ne_zero fun hfw ↦ ?_
-    have : meromorphicOrderAt f w = ⊤ :=
-      hf_ball.meromorphicOrderAt_eq_top_of_isPreconnected isPreconnected_closedBall hz
-        (sphere_subset_closedBall hw) hfz
-    simp [(hf_sphere w hw).meromorphicOrderAt_eq, hfw] at this
+    refine hf_ball.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_closedBall
+      (sphere_subset_closedBall hw) hz ?_
+    simp [(hf_sphere w hw).meromorphicOrderAt_eq_zero_iff.2 (hf₀ w hw)]
   have hdfin : d.support.Finite := (divisor _ _).finiteSupport (isCompact_closedBall _ _)
   obtain ⟨s, hs⟩ : ∃ s : Finset ℂ, d.support = s := ⟨hdfin.toFinset, by simp⟩
-  rcases hf_ball.extract_zeros_poles_eqOn htop hdfin with ⟨g, hga, hg₀, hfg⟩
-  have hd₀ : ∀ x ∈ sphere c r, d x = 0 := fun  x hx ↦
-    (hf_sphere x hx).divisor_eq_zero (hf₀ x hx)
+  rcases hf_ball.extract_zeros_poles_logDeriv htop hs.le with ⟨g, hga, hg₀, hfg⟩
+  have hd₀ : ∀ x ∈ sphere c r, d x = 0 := fun x hx ↦ (hf_sphere x hx).divisor_eq_zero (hf₀ x hx)
   calc
     ∮ z in C(c, r), logDeriv f z • g' z
-      = ∮ z in C(c, r), logDeriv (factorizedRational d * g) z • g' z := by
-      apply circleIntegral.integral_congr hr
-      intro x hx
-      refine congrArg (· • g' x) ?_
-      refine logDeriv_congr_nhds ?_ |>.eq_of_nhds
-      exact hfg.eventuallyEq_of_mem <| (hf_sphere x hx).eventually_analyticAt.mono fun _ h _ ↦ h
-    _ = ∮ z in C(c, r), (∑ w ∈ s, (d w / (z - w)) • g' z) + (logDeriv g z) • g' z := by
-      apply circleIntegral.integral_congr hr
-      intro x hx
-      specialize @hf₀ x hx
-      rw [hfg (fun _ ↦ hf_sphere x hx), Pi.smul_apply', smul_ne_zero_iff] at hf₀
-      simp only
-      rw [logDeriv_mul, Function.FactorizedRational.logDeriv_eq_sum (hd₀ x hx) hs.le, add_smul,
+      = ∮ z in C(c, r), (∑ w ∈ s, (d w / (z - w)) • g' z) + (logDeriv g z) • g' z := by
+      refine circleIntegral.integral_congr hr fun x hx ↦ ?_
+      rw [hfg x (sphere_subset_closedBall hx) (hf_sphere x hx) (hf₀ x hx), add_smul,
         Finset.sum_smul]
-      · exact hf₀.left
-      · exact hf₀.right
-      · exact FactorizedRational.analyticAt (hd₀ x hx).ge |>.differentiableAt
-      · exact (hga x <| sphere_subset_closedBall hx).differentiableAt
     _ = ∑ w ∈ s, ∮ z in C(c, r), (d w / (z - w)) • g' z := by
       have Hi : ∀ z ∈ s, CircleIntegrable (fun w ↦ (d z / (w - z)) • g' w) c r := by
         intro z hz
@@ -178,89 +146,55 @@ theorem finsum_divisor_closedBall_eq_of_norm_sub_lt
     ∑ᶠ z, divisor f (closedBall c r) z = ∑ᶠ z, divisor g (closedBall c r) z := by
   rcases lt_or_ge r 0 with hr | hr
   · simp [hr]
-  · have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz hfz ↦ by simpa [hfz] using hfg z hz
-    have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz hgz ↦ by simpa [hgz] using hfg z hz
+  · have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz ↦
+      ne_zero_left_of_norm_sub_lt_add (hfg z hz)
+    have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦
+      ne_zero_right_of_norm_sub_lt_add (hfg z hz)
     simpa [circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hfm hfa hf₀,
       circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hgm hga hg₀, ← Int.cast_finsum']
       using circleIntegral_logDeriv_congr_of_norm_sub_lt hr hfa hga hfg
 
-/-- For an analytic function, the number of zeros in a set
-is equal to the number of zeros and poles. -/
-theorem finsum_mem_analyticOrderNatAt_eq_finsum_divisor {s : Set ℂ} (hs : AnalyticOnNhd ℂ f s) :
-    ∑ᶠ z ∈ s, (analyticOrderNatAt f z : ℤ) = ∑ᶠ z, divisor f s z := by
-  classical
-  refine finsum_congr fun z ↦ ?_
-  by_cases hzs : z ∈ s
-  · simp [hzs, (hs z hzs).divisor_apply hs.meromorphicOn]
-  · simp [hzs]
+/-- **Rouché's theorem** for functions analytic on a neighborhood of a closed ball:
+if `‖f z - g z‖ < ‖f z‖ + ‖g z‖` on the boundary sphere,
+then `f` and `g` have the same number of zeros in the closed ball. -/
+theorem finsum_mem_closedBall_analyticOrderNatAt_eq_of_analyticOnNhd
+    (hf : AnalyticOnNhd ℂ f (closedBall c r)) (hg : AnalyticOnNhd ℂ g (closedBall c r))
+    (hfg : ∀ z ∈ sphere c r, ‖f z - g z‖ < ‖f z‖ + ‖g z‖) :
+    ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt f z =
+      ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt g z := by
+  zify
+  rw [hf.finsum_mem_analyticOrderNatAt_eq_finsum_divisor,
+    hg.finsum_mem_analyticOrderNatAt_eq_finsum_divisor]
+  exact finsum_divisor_closedBall_eq_of_norm_sub_lt hf.meromorphicOn hg.meromorphicOn
+    (hf.mono sphere_subset_closedBall) (hg.mono sphere_subset_closedBall) hfg
 
+/-- **Rouché's theorem**: if `f` and `g` are complex differentiable on an open ball,
+continuous on its closure, and `‖f z - g z‖ < ‖f z‖ + ‖g z‖` on the boundary sphere,
+then `f` and `g` have the same number of zeros in the closed ball. -/
 theorem finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt
     (hf : DiffContOnCl ℂ f (ball c r)) (hg : DiffContOnCl ℂ g (ball c r))
     (hfg : ∀ z ∈ sphere c r, ‖f z - g z‖ < ‖f z‖ + ‖g z‖) :
     ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt f z =
       ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt g z := by
-  obtain ⟨r', hr'r, hfgr'⟩ :
-      ∃ r' < r, ∀ z ∈ closedBall c r \ ball c r', ‖f z - g z‖ < ‖f z‖ + ‖g z‖ := by
-    set K := {z ∈ closedBall c r | ‖f z - g z‖ ≥ ‖f z‖ + ‖g z‖}
-    have hKc : IsCompact K := by
-      refine .of_isClosed_subset (isCompact_closedBall c r) ?_ (Set.sep_subset _ _)
-      exact isClosed_closedBall.isClosed_le
-        (hf.continuousOn_ball.norm.add hg.continuousOn_ball.norm)
-        (hf.continuousOn_ball.sub hg.continuousOn_ball).norm
-    obtain ⟨r', hr'r, hr'⟩ : ∃ r' < r, ∀ z ∈ K, dist z c ≤ r' := by
-      refine hKc.exists_forall_ge' (continuous_id.dist continuous_const).continuousOn fun x hx ↦ ?_
-      contrapose! hx
-      simp_all [K, dist_eq_norm, le_antisymm hx]
-    rcases exists_between hr'r with ⟨r'', h⟩
-    refine ⟨r'', h.right, fun z hz ↦ ?_⟩
-    contrapose! hz
-    simp_all [K, h.left.trans_le']
+  obtain ⟨r', hr'r, hfgr'⟩ := exists_lt_forall_lt_of_forall_mem_sphere
+    (hf.continuousOn_ball.sub hg.continuousOn_ball).norm
+    (hf.continuousOn_ball.norm.add hg.continuousOn_ball.norm) hfg
+  have hsub : closedBall c r' ⊆ closedBall c r := closedBall_subset_closedBall hr'r.le
+  have hann : ∀ z ∈ closedBall c r \ closedBall c r', ‖f z - g z‖ < ‖f z‖ + ‖g z‖ :=
+    fun z hz ↦ hfgr' z ⟨hz.1, fun h ↦ hz.2 (ball_subset_closedBall h)⟩
   calc
     ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt f z
-      = ∑ᶠ z ∈ closedBall c r', analyticOrderNatAt f z := by
-      classical
-      refine finsum_congr fun z ↦ .symm <|
-        finsum_eq_of_imp (fun hz ↦ closedBall_subset_closedBall hr'r.le hz) (fun _ ↦ rfl) ?_
-      refine fun hzr hzr' ↦ analyticOrderNatAt_eq_zero.mpr <| .inr <| .inl fun hz₀ ↦ ?_
-      simpa [hz₀] using hfgr' z ⟨hzr, by grw [ball_subset_closedBall]; exact hzr'⟩
+      = ∑ᶠ z ∈ closedBall c r', analyticOrderNatAt f z :=
+      .symm <| finsum_mem_analyticOrderNatAt_eq_of_subset hsub fun z hz ↦
+        ne_zero_left_of_norm_sub_lt_add (hann z hz)
     _ = ∑ᶠ z ∈ closedBall c r', analyticOrderNatAt g z := by
-      zify
-      replace hf := hf.differentiableOn.analyticOnNhd isOpen_ball |>.mono
-        <| closedBall_subset_ball hr'r
-      replace hg := hg.differentiableOn.analyticOnNhd isOpen_ball |>.mono
-        <| closedBall_subset_ball hr'r
-      rw [finsum_mem_analyticOrderNatAt_eq_finsum_divisor,
-        finsum_mem_analyticOrderNatAt_eq_finsum_divisor,
-        finsum_divisor_closedBall_eq_of_norm_sub_lt]
-      · exact hf.meromorphicOn
-      · exact hg.meromorphicOn
-      · exact hf.mono sphere_subset_closedBall
-      · exact hg.mono sphere_subset_closedBall
-      · simp_all [dist_eq_norm, hr'r.le]
-      · exact hg
-      · exact hf
-    _ = ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt g z := by
-      classical
-      refine finsum_congr fun z ↦
-        finsum_eq_of_imp (fun hz ↦ closedBall_subset_closedBall hr'r.le hz) (fun _ ↦ rfl) ?_
-      refine fun hzr hzr' ↦ analyticOrderNatAt_eq_zero.mpr <| .inr <| .inl fun hz₀ ↦ ?_
-      simpa [hz₀] using hfgr' z ⟨hzr, by grw [ball_subset_closedBall]; exact hzr'⟩
-
-
-theorem _root_.TendstoUniformlyOn.eventually_finsum_divisor_closedBall_eq_finsum {ι : Type*}
-    {F : ι → ℂ → ℂ} {l : Filter ι} (hF : TendstoUniformlyOn F f l (sphere c r))
-    (hFm : ∀ᶠ i in l, MeromorphicOn (F i) (closedBall c r))
-    (hFa : ∀ᶠ i in l, AnalyticOnNhd ℂ (F i) (sphere c r))
-    (hfm : MeromorphicOn f (closedBall c r))
-    (hfa : AnalyticOnNhd ℂ f (sphere c r))
-    (hf₀ : ∀ z ∈ sphere c r, f z ≠ 0) :
-    ∀ᶠ i in l, ∑ᶠ z, divisor (F i) (closedBall c r) z = ∑ᶠ z, divisor f (closedBall c r) z := by
-  rcases l.eq_or_neBot with rfl | hl; · simp
-  filter_upwards [hF.eventually_norm_sub_lt (hFa.frequently.mono fun i hi ↦ hi.continuousOn)
-    (isCompact_sphere _ _) hf₀, hFm, hFa] with i hi_lt him hia
-  exact finsum_divisor_closedBall_eq_of_norm_sub_lt him hfm hia hfa fun z hz ↦
-    (hi_lt z hz).trans_le <| by simp
-
-
+      refine finsum_mem_closedBall_analyticOrderNatAt_eq_of_analyticOnNhd ?_ ?_ fun z hz ↦ ?_
+      · exact hf.differentiableOn.analyticOnNhd isOpen_ball |>.mono (closedBall_subset_ball hr'r)
+      · exact hg.differentiableOn.analyticOnNhd isOpen_ball |>.mono (closedBall_subset_ball hr'r)
+      · exact hfgr' z ⟨hsub (sphere_subset_closedBall hz),
+          fun h ↦ (mem_ball.1 h).ne (mem_sphere.1 hz)⟩
+    _ = ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt g z :=
+      finsum_mem_analyticOrderNatAt_eq_of_subset hsub fun z hz ↦
+        ne_zero_right_of_norm_sub_lt_add (hann z hz)
 
 end Complex

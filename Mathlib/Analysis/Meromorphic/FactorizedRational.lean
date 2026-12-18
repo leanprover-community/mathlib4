@@ -470,6 +470,30 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
   filter_upwards [analyticAt_mem_codiscreteWithin h₁f] with _ h _ using h
 
 /--
+In the setting of `MeromorphicOn.extract_zeros_poles`, the logarithmic derivative of `f`
+at a point `x ∈ U` where `f` is analytic and does not vanish
+is equal to `∑ y ∈ s, divisor f U y / (x - y) + logDeriv g x`,
+where `s` is any finite set containing the support of the divisor of `f`.
+-/
+theorem MeromorphicOn.extract_zeros_poles_logDeriv [CompleteSpace 𝕜] {f : 𝕜 → 𝕜}
+    (h₁f : MeromorphicOn f U) (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) {s : Finset 𝕜}
+    (hs : (divisor f U).support ⊆ s) :
+    ∃ g : 𝕜 → 𝕜, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
+      ∀ x ∈ U, AnalyticAt 𝕜 f x → f x ≠ 0 →
+        logDeriv f x = ∑ y ∈ s, divisor f U y / (x - y) + logDeriv g x := by
+  rcases h₁f.extract_zeros_poles_eqOn h₂f (s.finite_toSet.subset hs) with ⟨g, hga, hg₀, hfg⟩
+  refine ⟨g, hga, hg₀, fun x hxU hfx hfx₀ ↦ ?_⟩
+  have hdx : divisor f U x = 0 := hfx.divisor_eq_zero hfx₀
+  have hfg' : f =ᶠ[𝓝 x] factorizedRational (divisor f U) * g :=
+    hfg.eventuallyEq_of_mem <| hfx.eventually_analyticAt.mono fun _ h _ ↦ h
+  rw [(logDeriv_congr_nhds hfg').eq_of_nhds, logDeriv_mul,
+    Function.FactorizedRational.logDeriv_eq_sum hdx hs]
+  · exact Function.FactorizedRational.ne_zero hdx
+  · exact hg₀ x hxU
+  · exact (Function.FactorizedRational.analyticAt hdx.ge).differentiableAt
+  · exact (hga x hxU).differentiableAt
+
+/--
 In the setting of `MeromorphicOn.extract_zeros_poles`, the function `log ‖f‖` is equivalent, modulo
 equality on codiscrete subsets, to `log ‖factorizedRational (divisor f U) ·‖ + log ‖g ·‖`.
 
