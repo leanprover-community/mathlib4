@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Sym
 
+set_option doc.verso.module false
+
 /-! # Unordered tuples of elements of a multiset
 
 Defines `Multiset.sym` and the specialized `Multiset.sym2` for computing multisets of all
@@ -27,9 +29,7 @@ unordered n-tuples from a given multiset. These are multiset versions of `Nat.mu
   and then use this to remove the `DecidableEq` assumption from `Finset.sym`.
 
 * `theorem injective_sym2 : Function.Injective (Multiset.sym2 : Multiset α → _)`
-
 * `theorem strictMono_sym2 : StrictMono (Multiset.sym2 : Multiset α → _)`
-
 -/
 
 @[expose] public section

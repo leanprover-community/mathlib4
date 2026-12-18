@@ -5,13 +5,11 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialObject.Split
 public import Mathlib.AlgebraicTopology.DoldKan.PInfty
+public import Mathlib.AlgebraicTopology.SimplicialObject.Split
 
 /-!
-
 # Construction of the inverse functor of the Dold-Kan equivalence
-
 
 In this file, we construct the functor `Γ₀ : ChainComplex C ℕ ⥤ SimplicialObject C`
 which shall be the inverse functor of the Dold-Kan equivalence in the case of abelian categories,
@@ -27,11 +25,9 @@ We also construct `Γ₂ : Karoubi (ChainComplex C ℕ) ⥤ Karoubi (SimplicialO
 which shall be an equivalence for any additive category `C`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -336,7 +332,7 @@ theorem HigherFacesVanish.on_Γ₀_summand_id (K : ChainComplex C ℕ) (n : ℕ)
   have eq := Γ₀.Obj.mapMono_on_summand_id K (SimplexCategory.δ j.succ)
   rw [Γ₀.Obj.Termwise.mapMono_eq_zero K, zero_comp] at eq; rotate_left
   · intro h
-    exact (Nat.succ_ne_self n) (congr_arg SimplexCategory.len h)
+    exact (Nat.succ_ne_self n) congr($(h).len)
   · exact fun h => Fin.succ_ne_zero j (by simpa only [Isδ₀.iff] using h)
   exact eq
 

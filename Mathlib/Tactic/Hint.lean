@@ -16,7 +16,8 @@ The `hint` tactic tries the kitchen sink:
 it runs every tactic registered via the `register_hint <prio> tac` command
 on the current goal, and reports which ones succeed.
 
-## Future work
+## TODO
+
 It would be nice to run the tactics in parallel.
 -/
 
@@ -63,6 +64,7 @@ initialize
 
 /--
 Construct a suggestion for a tactic.
+
 * Check the passed `MessageLog` for an info message beginning with "Try this: ".
 * If found, use that as the suggestion.
 * Otherwise use the provided syntax.

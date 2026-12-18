@@ -17,6 +17,7 @@ you're in for some trouble, and if there is another way to approach the problem 
 rely on this equality, it may be worth pursuing.
 
 You have two options:
+
 1. Use the equality `h` as one normally would in Lean (e.g. using `rw` and `subst`).
    This may immediately cause difficulties, because in category theory everything is dependently
    typed, and equations between objects quickly lead to nasty goals with `eq.rec`.
@@ -35,7 +36,8 @@ namespace CategoryTheory
 
 open Opposite
 
-/-- An equality `X = Y` gives us a morphism `X ⟶ Y`.
+/--
+An equality `X = Y` gives us a morphism `X ⟶ Y`.
 
 It is typically better to use this, rather than rewriting by the equality then using `𝟙 _`
 which usually leads to dependent type theory hell.
@@ -45,11 +47,7 @@ def eqToHom {C : Type u₁} [CategoryStruct.{v₁} C] {X Y : C} (p : X = Y) :
   rw [p]
   exact 𝟙 _
 
-/-- `eqToHom'` is the dual of `eqToHom`, which we need for `to_dual`.
-Please avoid using this directly. -/
-@[to_dual existing eqToHom]
-abbrev eqToHom' {C : Type u₁} [CategoryStruct.{v₁} C] {X Y : C} (p : X = Y) : Y ⟶ X :=
-  eqToHom p.symm
+to_dual_for eqToHom := eqToHom p.symm
 
 @[simp]
 theorem eqToHom_refl {C : Type u₁} [CategoryStruct.{v₁} C] (X : C) (p : X = X) :
@@ -173,7 +171,8 @@ theorem congrArg_cast_hom_left {X Y Z : C} (p : X = Y) (q : Y ⟶ Z) :
   cases p
   simp
 
-/-- If we (perhaps unintentionally) perform equational rewriting on
+/--
+If we (perhaps unintentionally) perform equational rewriting on
 the source object of a morphism,
 we can replace the resulting `_.mpr f` term by a composition with an `eqToHom`.
 
@@ -193,7 +192,8 @@ theorem congrArg_cast_hom_right {X Y Z : C} (p : X ⟶ Y) (q : Z = Y) :
   cases q
   simp
 
-/-- If we (perhaps unintentionally) perform equational rewriting on
+/--
+If we (perhaps unintentionally) perform equational rewriting on
 the target object of a morphism,
 we can replace the resulting `_.mpr f` term by a composition with an `eqToHom`.
 
@@ -206,7 +206,8 @@ theorem congrArg_mpr_hom_right {X Y Z : C} (p : X ⟶ Y) (q : Z = Y) :
   cases q
   simp
 
-/-- An equality `X = Y` gives us an isomorphism `X ≅ Y`.
+/--
+An equality `X = Y` gives us an isomorphism `X ≅ Y`.
 
 It is typically better to use this, rather than rewriting by the equality then using `Iso.refl _`
 which usually leads to dependent type theory hell.
@@ -214,12 +215,8 @@ which usually leads to dependent type theory hell.
 def eqToIso {X Y : C} (p : X = Y) : X ≅ Y :=
   ⟨eqToHom p, eqToHom p.symm, by simp, by simp⟩
 
-@[simp]
+@[to_dual (attr := simp) inv]
 theorem eqToIso.hom {X Y : C} (p : X = Y) : (eqToIso p).hom = eqToHom p :=
-  rfl
-
-@[simp, to_dual existing hom]
-theorem eqToIso.inv {X Y : C} (p : X = Y) : (eqToIso p).inv = eqToHom p.symm :=
   rfl
 
 @[simp]
@@ -231,13 +228,13 @@ theorem eqToIso_trans {X Y Z : C} (p : X = Y) (q : Y = Z) :
     eqToIso p ≪≫ eqToIso q = eqToIso (p.trans q) := by ext; simp
 
 @[simp, to_dual none]
-theorem eqToHom_op {X Y : C} (h : X = Y) : (eqToHom h).op = eqToHom (congr_arg op h.symm) := by
+theorem eqToHom_op {X Y : C} (h : X = Y) : (eqToHom h).op = eqToHom congr(op $h.symm) := by
   cases h
   rfl
 
 @[simp, to_dual none]
 theorem eqToHom_unop {X Y : Cᵒᵖ} (h : X = Y) :
-    (eqToHom h).unop = eqToHom (congr_arg unop h.symm) := by
+    (eqToHom h).unop = eqToHom congr(unop $h.symm) := by
   cases h
   rfl
 
@@ -333,7 +330,8 @@ end HEq
 
 end Functor
 
-/-- This is not always a good idea as a `@[simp]` lemma,
+/--
+This is not always a good idea as a `@[simp]` lemma,
 as we lose the ability to use results that interact with `F`,
 e.g. the naturality of a natural transformation.
 
@@ -341,7 +339,7 @@ In some files it may be appropriate to use `attribute [local simp] eqToHom_map`,
 -/
 @[to_dual none]
 theorem eqToHom_map (F : C ⥤ D) {X Y : C} (p : X = Y) :
-    F.map (eqToHom p) = eqToHom (congr_arg F.obj p) := by cases p; simp
+    F.map (eqToHom p) = eqToHom congr(F.obj $p) := by cases p; simp
 
 @[to_dual none, reassoc (attr := simp)]
 theorem eqToHom_map_comp (F : C ⥤ D) {X Y Z : C} (p : X = Y) (q : Y = Z) :
@@ -350,7 +348,7 @@ theorem eqToHom_map_comp (F : C ⥤ D) {X Y Z : C} (p : X = Y) (q : Y = Z) :
 /-- See the note on `eqToHom_map` regarding using this as a `simp` lemma.
 -/
 theorem eqToIso_map (F : C ⥤ D) {X Y : C} (p : X = Y) :
-    F.mapIso (eqToIso p) = eqToIso (congr_arg F.obj p) := by ext; cases p; simp
+    F.mapIso (eqToIso p) = eqToIso congr(F.obj $p) := by ext; cases p; simp
 
 @[simp]
 theorem eqToIso_map_trans (F : C ⥤ D) {X Y Z : C} (p : X = Y) (q : Y = Z) :
@@ -372,7 +370,7 @@ theorem eq_conj_eqToHom {X Y : C} (f : X ⟶ Y) : f = eqToHom rfl ≫ f ≫ eqTo
 
 @[to_dual none]
 theorem dcongr_arg {ι : Type*} {F G : ι → C} (α : ∀ i, F i ⟶ G i) {i j : ι} (h : i = j) :
-    α i = eqToHom (congr_arg F h) ≫ α j ≫ eqToHom (congr_arg G h.symm) := by
+    α i = eqToHom congr(F $h) ≫ α j ≫ eqToHom congr(G $h.symm) := by
   subst h
   simp
 
