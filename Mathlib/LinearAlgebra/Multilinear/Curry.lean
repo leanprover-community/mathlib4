@@ -241,7 +241,7 @@ linear maps on `(fun (i : ι') ↦ N (.inr i))`. -/
 def currySum (f : (Π i, N i) →ₘₛₗ[σ] M₂) :
     (Π i : ι, N (.inl i)) →ₘₛₗ[σ] (Π i : ι', N (.inr i)) →ₘₛₗ[σ] M₂ where
   toFun u :=
-    { toFun v := f (Sum.rec u v)
+    { toFun v := f fun i ↦ Sum.casesOn i u v
       map_update_add' := by let := Classical.decEq ι; simp
       map_update_smul' := by let := Classical.decEq ι; simp }
   map_update_add' u i x y :=
