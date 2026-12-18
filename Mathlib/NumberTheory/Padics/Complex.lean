@@ -5,11 +5,14 @@ Authors: María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Analysis.Normed.Field.Dense
+public import Mathlib.Analysis.Normed.Field.IsAlgClosed
+public import Mathlib.Analysis.Normed.Field.Separable
 public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import Mathlib.Topology.Algebra.Valued.ValuedField
+
+import Mathlib.Analysis.Normed.Field.Dense
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -105,6 +108,10 @@ theorem valuation_p (p : ℕ) [Fact p.Prime] : Valued.v (p : PadicAlgCl p) = 1 /
   rw [valuation_coe, norm_extends, Padic.norm_p, one_div, NNReal.coe_inv,
     NNReal.coe_natCast]
 
+/-- The norm of `p : PadicAlgCl p` is `p⁻¹`. -/
+theorem norm_p (p : ℕ) [Fact p.Prime] : ‖(p : PadicAlgCl p)‖ = (p : ℝ)⁻¹ := by
+  rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)), norm_extends, Padic.norm_p]
+
 open MonoidWithZeroHom.ValueGroup₀
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
@@ -123,12 +130,8 @@ instance : UniformContinuousConstSMul ℚ_[p] (PadicAlgCl p) :=
   uniformContinuousConstSMul_of_continuousConstSMul ℚ_[p] (PadicAlgCl p)
 
 /-- The norm on `PadicAlgCl p` is nontrivial. -/
-instance nontriviallyNormedField : NontriviallyNormedField (PadicAlgCl p) where
-  non_trivial := by
-    choose x hx using NontriviallyNormedField.non_trivial (α := ℚ_[p])
-    use x
-    rw [PadicAlgCl.norm_extends]
-    exact hx
+instance nontriviallyNormedField : NontriviallyNormedField (PadicAlgCl p) :=
+  spectralNorm.nontriviallyNormedField ℚ_[p] (PadicAlgCl p)
 
 /-- `PadicAlgCl p` has characteristic zero. -/
 instance charZero : CharZero (PadicAlgCl p) :=
@@ -238,11 +241,7 @@ theorem nnNorm_extends' (x : ℚ_[p]) : ‖(x : ℂ_[p])‖₊ = ‖x‖₊ := b
 @[deprecated (since := "2026-10-31")] alias nnnorm_extends' := nnNorm_extends'
 
 /-- The norm on `ℂ_[p]` is nontrivial. -/
-instance nontriviallyNormedField : NontriviallyNormedField ℂ_[p] where
-  non_trivial := by
-    choose x hx using NontriviallyNormedField.non_trivial (α := ℚ_[p])
-    use x
-    simpa only [norm_extends']
+instance nontriviallyNormedField : NontriviallyNormedField ℂ_[p] := inferInstance
 
 /-- `ℂ_[p]` has characteristic zero. -/
 instance charZero : CharZero ℂ_[p] :=
