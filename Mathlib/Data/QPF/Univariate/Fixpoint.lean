@@ -33,9 +33,9 @@ meaning if `α` is any other type with a map `f : F α → α` then there is a u
 `rec f : F.Fix → α` such that the square
 ```
                      mk
-             F F.Fix → F F.Fix
-  F.map (rec f) ↓         ↓ rec f
-               F α   →    α
+             F F.Fix → F.Fix
+  F.map (rec f) ↓        ↓ rec f
+               F α   →   α
                      f
 ```
 commutes.
