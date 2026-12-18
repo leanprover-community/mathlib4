@@ -22,10 +22,10 @@ open Filter
 
 open Topology Filter
 
-variable {α β : Type*}
+variable {X Y : Type*}
 
 /-- In a separated space, a complete set is closed. -/
-theorem IsComplete.isClosed [UniformSpace α] [T0Space α] {s : Set α} (h : IsComplete s) :
+theorem IsComplete.isClosed [UniformSpace X] [T0Space X] {s : Set X} (h : IsComplete s) :
     IsClosed s :=
   isClosed_iff_clusterPt.2 fun a ha => by
     let f := 𝓝[s] a
@@ -33,8 +33,8 @@ theorem IsComplete.isClosed [UniformSpace α] [T0Space α] {s : Set α} (h : IsC
     rcases h f this inf_le_right with ⟨y, ys, fy⟩
     rwa [(tendsto_nhds_unique' ha inf_le_left fy : a = y)]
 
-theorem IsUniformEmbedding.isClosedEmbedding [UniformSpace α] [UniformSpace β] [CompleteSpace α]
-    [T0Space β] {f : α → β} (hf : IsUniformEmbedding f) :
+theorem IsUniformEmbedding.isClosedEmbedding [UniformSpace X] [UniformSpace Y] [CompleteSpace X]
+    [T0Space Y] {f : X → Y} (hf : IsUniformEmbedding f) :
     IsClosedEmbedding f :=
   ⟨hf.isEmbedding, hf.isUniformInducing.isComplete_range.isClosed⟩
 
@@ -42,11 +42,11 @@ namespace IsDenseInducing
 
 open Filter
 
-variable [TopologicalSpace α] {β : Type*} [TopologicalSpace β]
-variable {γ : Type*} [UniformSpace γ] [CompleteSpace γ] [T0Space γ]
+variable [TopologicalSpace X] {Y : Type*} [TopologicalSpace Y]
+variable {Z : Type*} [UniformSpace Z] [CompleteSpace Z] [T0Space Z]
 
-theorem continuous_extend_of_cauchy {e : α → β} {f : α → γ} (de : IsDenseInducing e)
-    (h : ∀ b : β, Cauchy (map f (comap e <| 𝓝 b))) : Continuous (de.extend f) :=
+theorem continuous_extend_of_cauchy {e : X → Y} {f : X → Z} (de : IsDenseInducing e)
+    (h : ∀ b : Y, Cauchy (map f (comap e <| 𝓝 b))) : Continuous (de.extend f) :=
   de.continuous_extend fun b => CompleteSpace.complete (h b)
 
 end IsDenseInducing

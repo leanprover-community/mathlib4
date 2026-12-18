@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCon
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fundamental Cone: set of elements of norm ≤ 1
 
@@ -19,7 +22,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
+The proof is loosely based on the strategy given in {cite "marcus1977number"}[Marcus 1977].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -112,6 +115,10 @@ identify `realSpace K` with its image in `mixedSpace K`).
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.
+
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section

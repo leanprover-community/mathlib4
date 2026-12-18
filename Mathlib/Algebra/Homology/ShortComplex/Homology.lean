@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.RightHomology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Homology of short complexes
 
@@ -942,7 +945,7 @@ lemma homologyι_naturality (φ : S₁ ⟶ S₂) [S₁.HasHomology] [S₂.HasHom
 
 variable (C) in
 /-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+as a natural transformation. -/
 @[simps]
 noncomputable def homologyπNatTrans [CategoryWithHomology C] :
     cyclesFunctor C ⟶ homologyFunctor C where
@@ -950,7 +953,7 @@ noncomputable def homologyπNatTrans [CategoryWithHomology C] :
 
 variable (C) in
 /-- The morphism `S.homologyπ : S.cycles ⟶ S.homology` for any `S : Shortcomplex C`,
-as a natural transformation`. -/
+as a natural transformation. -/
 @[simps]
 noncomputable def homologyιNatTrans [CategoryWithHomology C] :
     homologyFunctor C ⟶ opcyclesFunctor C where

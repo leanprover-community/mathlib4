@@ -8,10 +8,13 @@ module
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.SetTheory.Cardinal.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2024 Q6
 
-A function `f: ℚ → ℚ` is called *aquaesulian* if the following
+A function `f: ℚ → ℚ` is called _aquaesulian_ if the following
 property holds: for every `x, y ∈ ℚ`,
 `f(x + f(y)) = f(x) + y` or `f(f(x) + y) = x + f(y)`.
 

@@ -85,8 +85,8 @@ protected theorem continuous_inner :
   exact (isDenseInducing_toCompl E).extend_Z_bilin (isDenseInducing_toCompl E) this
 
 @[fun_prop]
-protected theorem Continuous.inner {α : Type*} [TopologicalSpace α] {f g : α → Completion E}
-    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : α => ⟪f x, g x⟫) :=
+protected theorem Continuous.inner {X : Type*} [TopologicalSpace X] {f g : X → Completion E}
+    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : X => ⟪f x, g x⟫) :=
   UniformSpace.Completion.continuous_inner.comp (hf.prodMk hg :)
 
 instance innerProductSpace : InnerProductSpace 𝕜 (Completion E) where
