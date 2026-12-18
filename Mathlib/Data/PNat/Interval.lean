@@ -58,11 +58,27 @@ theorem map_val_uIcc : (uIcc a b).map ⟨(↑), coe_injective⟩ = uIcc (a : ℕ
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioc := map_val_Ioc
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_Ioo := map_val_Ioo
 @[deprecated (since := "2026-12-14")] alias map_subtype_embedding_uIcc := map_val_uIcc
-@[deprecated (since := "2026-12-16")] alias Icc_eq_finset_subtype := map_val_Icc
-@[deprecated (since := "2026-12-16")] alias Ico_eq_finset_subtype := map_val_Ico
-@[deprecated (since := "2026-12-16")] alias Ioc_eq_finset_subtype := map_val_Ioc
-@[deprecated (since := "2026-12-16")] alias Ioo_eq_finset_subtype := map_val_Ioo
-@[deprecated (since := "2026-12-16")] alias uIcc_eq_finset_subtype := map_val_uIcc
+theorem Icc_eq_finset_preimage : Icc a b = (Icc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+theorem Ico_eq_finset_preimage : Ico a b = (Ico (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+theorem Ioc_eq_finset_preimage : Ioc a b = (Ioc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+theorem Ioo_eq_finset_preimage : Ioo a b = (Ioo (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+theorem uIcc_eq_finset_preimage :
+    uIcc a b = (uIcc (a : ℕ) b).preimage (↑) coe_injective.injOn := by
+  ext; simp
+
+@[deprecated (since := "2026-12-16")] alias Icc_eq_finset_subtype := Icc_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ico_eq_finset_subtype := Ico_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ioc_eq_finset_subtype := Ioc_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias Ioo_eq_finset_subtype := Ioo_eq_finset_preimage
+@[deprecated (since := "2026-12-16")] alias uIcc_eq_finset_subtype := uIcc_eq_finset_preimage
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
