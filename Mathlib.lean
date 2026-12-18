@@ -5370,6 +5370,8 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Prod
 public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Tate
 public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Twist
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
+public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Complexified
+public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Hom
 public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
@@ -5532,6 +5534,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import Mathlib.LinearAlgebra.Quotient.Card
 public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.LinearAlgebra.Quotient.OppModulo
 public import Mathlib.LinearAlgebra.Quotient.Pi
 public import Mathlib.LinearAlgebra.Ray
 public import Mathlib.LinearAlgebra.Reflection
@@ -6545,7 +6548,6 @@ public import Mathlib.Order.Notation
 public import Mathlib.Order.Nucleus
 public import Mathlib.Order.OmegaCompletePartialOrder
 public import Mathlib.Order.OrdContinuous
-public import Mathlib.Order.OrderAntiHom
 public import Mathlib.Order.OrderDual
 public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Order.PFilter
@@ -7127,7 +7129,6 @@ public import Mathlib.RingTheory.IsGaloisGroup.Basic
 public import Mathlib.RingTheory.IsGaloisGroup.Defs
 public import Mathlib.RingTheory.IsPrimary
 public import Mathlib.RingTheory.IsTensorProduct
-public import Mathlib.RingTheory.ScalarExtension
 public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.Jacobson.Polynomial
@@ -7413,6 +7414,7 @@ public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 public import Mathlib.RingTheory.RootsOfUnity.Lemmas
 public import Mathlib.RingTheory.RootsOfUnity.Minpoly
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.ScalarExtension
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
