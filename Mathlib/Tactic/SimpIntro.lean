@@ -10,6 +10,9 @@ public meta import Lean.Elab.Tactic.Simp
 import Lean.Elab.Tactic.Simp
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # `simp_intro` tactic -/
 
 public meta section
@@ -68,6 +71,7 @@ and the goal.
 * `simp_intro x y z ..` introduces variables named `x y z` and then keeps introducing `_` binders
 * `simp_intro (config := cfg) (discharger := tac) x y .. only [h₁, h₂]`:
   `simp_intro` takes the same options as `simp` (see `simp`)
+
   ```
   example : x + 0 = y → x = z := by
     simp_intro h

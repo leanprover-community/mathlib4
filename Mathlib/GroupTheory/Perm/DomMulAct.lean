@@ -11,6 +11,9 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Subgroup of `Equiv.Perm α` preserving a function
 

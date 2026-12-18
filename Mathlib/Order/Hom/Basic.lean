@@ -9,6 +9,9 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Order homomorphisms
 
@@ -236,7 +239,7 @@ protected theorem monotone (f : α →o β) : Monotone f :=
 protected theorem mono (f : α →o β) : Monotone f :=
   f.monotone
 
-/-- See Note [custom simps projection]. We give this manually so that we use `toFun` as the
+/-- See {library_note}`custom simps projection`. We give this manually so that we use `toFun` as the
 projection directly instead. -/
 def Simps.coe (f : α →o β) : α → β := f
 
@@ -1495,3 +1498,5 @@ universe v u in
 def ULift.orderIso {α : Type u} [Preorder α] :
     ULift.{v} α ≃o α :=
   Equiv.ulift.toOrderIso (fun _ _ ↦ id) (fun _ _ ↦ id)
+
+set_option linter.style.longFile 1700

@@ -243,34 +243,38 @@ all repos use `cs` instead.
 initialize cacheFromOverride : IO.Ref (Option (List Container)) ← IO.mkRef none
 
 /-- Pair each container in a lookup chain with the read base (`getBaseURL`), in
-the chain's trust order. -/
+the chain's trust order. `MATHLIB_CACHE_GET_URL` replaces the `master`
+container with a user-supplied endpoint. -/
 private def chainWithGetBases (containers : List Container) :
     BaseIO (List (Option Container × String)) := do
   let base ← getBaseURL
-  return containers.map (some ·, base)
+  let endpoint? := normalizeBaseURL (← IO.getEnv "MATHLIB_CACHE_GET_URL")
+  return containers.map fun c =>
+    match c, endpoint? with
+    | .master, some url => (none, url)
+    | c, _ => (some c, base)
 
 /--
 Resolve the read bases for a GitHub repo. Each base carries its container
 identity. The bases retain the lookup chain's trust order. A user-supplied
 endpoint has no container identity and names its complete root URL.
 
-Precedence (most specific wins):
-1. `MATHLIB_CACHE_GET_URL` env var: a single anonymous URL that bypasses the
-   container logic entirely.
-2. `--cache-from` CLI override (via `cacheFromOverride`).
-3. `MATHLIB_CACHE_FROM` env var (same comma-separated shape as `--cache-from`):
+`MATHLIB_CACHE_GET_URL` names a single anonymous URL that replaces the `master`
+container in the lookup chain. The other containers read under `getBaseURL`.
+
+Precedence of the lookup chain (most specific wins):
+1. `--cache-from` CLI override (via `cacheFromOverride`).
+2. `MATHLIB_CACHE_FROM` env var (same comma-separated shape as `--cache-from`):
    how CI widens the lookup chain to match its write target without touching
    each `cache get` call. The (repo, branch) → chain mapping lives in CI config,
    not here.
-4. `defaultContainersForRepo repo`: the repo-level fallback when nothing
+3. `defaultContainersForRepo repo`: the repo-level fallback when nothing
    overrides it.
 
 An empty value means unset for both variables here, as it does for
 `MATHLIB_CACHE_BASE_URL`. `nonEmptyEnvValue` holds that rule.
 -/
 def effectiveGetBases (repo : String) : IO (List (Option Container × String)) := do
-  if let some url := normalizeBaseURL (← IO.getEnv "MATHLIB_CACHE_GET_URL") then
-    return [(none, url)]
   if let some cliOverride ← cacheFromOverride.get then
     return ← chainWithGetBases cliOverride
   let envOverride? ← do
@@ -864,7 +868,8 @@ def readLocationsFrom (repo : String) (containerBases : List (Option Container �
   containerBases.flatMap fun (c, base) =>
     let location scope? := match c with
       | some c => c.location base repo scope?
-      | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" repo scope?
+      -- The read endpoint is flat for every repo.
+      | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" MATHLIBREPO none
     if unsafeScopes.isEmpty then
       [location (if c == some Container.forks then scope? <|> headScope? else scope?)]
     else if c == some Container.forks then

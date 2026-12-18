@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.Matroid.Closure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid IsCircuits
 
@@ -435,7 +438,8 @@ lemma IsCircuit.strong_multi_elimination_insert (x : ι → α) (I : ι → Set 
   rw [union_sdiff_distrib, union_comm]
   exact union_subset_union_left _ sdiff_subset
 
-/-- A generalization of the strong circuit elimination axiom `Matroid.IsCircuit.strong_elimination`
+/--
+A generalization of the strong circuit elimination axiom `Matroid.IsCircuit.strong_elimination`
 to an infinite collection of circuits.
 
 It states that, given a circuit `C₀`, an arbitrary collection `C : ι → Set α` of circuits,
@@ -444,7 +448,8 @@ the union of `C₀` and the `C i` contains a circuit containing `z` but none of 
 
 This is one of the axioms when defining infinite matroids via circuits.
 
-TODO : A similar statement will hold even when all mentions of `z` are removed. -/
+TODO : A similar statement will hold even when all mentions of `z` are removed.
+-/
 lemma IsCircuit.strong_multi_elimination (hC₀ : M.IsCircuit C₀) (x : ι → α) (C : ι → Set α) (z : α)
     (hC : ∀ i, M.IsCircuit (C i)) (h_mem_C₀ : ∀ i, x i ∈ C₀) (h_mem : ∀ i, x i ∈ C i)
     (h_unique : ∀ ⦃i i'⦄, x i ∈ C i' → i = i') (hzC₀ : z ∈ C₀) (hzC : ∀ i, z ∉ C i) :
@@ -498,11 +503,13 @@ lemma IsCircuit.strong_elimination (hC₁ : M.IsCircuit C₁) (hC₂ : M.IsCircu
     (by simpa) (by simpa) (by simpa) (by simp) (by simpa) (by simpa)
   exact ⟨C, hCs.trans (sdiff_subset_sdiff (by simp) (by simp)), hC, hfC⟩
 
-/-- The circuit elimination axiom : for any pair of distinct circuits `C₁, C₂` and any `e`,
+/--
+The circuit elimination axiom : for any pair of distinct circuits `C₁, C₂` and any `e`,
 some circuit is contained in `(C₁ ∪ C₂) \ {e}`.
 
 This is one of the axioms when defining a finitary matroid via circuits;
-as an axiom, it is usually stated with the extra assumption that `e ∈ C₁ ∩ C₂`. -/
+as an axiom, it is usually stated with the extra assumption that `e ∈ C₁ ∩ C₂`.
+-/
 lemma IsCircuit.elimination (hC₁ : M.IsCircuit C₁) (hC₂ : M.IsCircuit C₂) (h : C₁ ≠ C₂) (e : α) :
     ∃ C ⊆ (C₁ ∪ C₂) \ {e}, M.IsCircuit C := by
   have hnss : ¬ (C₁ ⊆ C₂) := fun hss ↦ h <| hC₁.eq_of_subset_isCircuit hC₂ hss
