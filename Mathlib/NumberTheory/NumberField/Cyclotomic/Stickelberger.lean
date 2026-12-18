@@ -1155,36 +1155,26 @@ Stickelberger element, see {cite "washington_cyclotomic"}[Washington 1997], Theo
 theorem _root_.stickelberger_theorem (m : ℕ) [NeZero m] {k : Type*} [Field k] [NumberField k]
     [IsCyclotomicExtension {m} ℚ k] (C : ClassGroup (𝓞 k)) :
     ∏ a : (ZMod m)ˣ, (((galEquivZMod m k).symm a)⁻¹ • C) ^ a.val.val = 1 := by
-  obtain ⟨⟨I, hI⟩, rfl, hI'⟩ := ClassGroup.exists_mk0_eq_and_isCoprime C
-    (J := span {(2 * m : 𝓞 k)}) (by simpa using NeZero.ne m)
-  simp_rw [ClassGroup.smul_mk0, ← map_pow, ← map_prod]
-  rw [ClassGroup.mk0_eq_one_iff]
-  have hI : I ≠ ⊥ := mem_nonZeroDivisors_iff_ne_zero.mp hI
-  simp only [← mem_isPrincipalSubmonoid_iff, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow,
-    nonZeroDivisors.val_smul]
-  rw [← Ideal.prod_normalizedFactors_eq_self hI]
-  simp_rw +singlePass [← smul_pow', ← Multiset.map_id',
-    ← Multiset.prod_map_pow, pointwise_smul_def, ← mapHom_apply, map_multiset_prod,
-    Multiset.map_map, ← Multiset.prod_map_prod]
-  refine Submonoid.multiset_prod_mem _ _ (fun P hP ↦ mem_isPrincipalSubmonoid_iff.mp ?_)
-  by_cases hP₀ : P = 0
-  · simpa [hP₀] using! bot_isPrincipal
-  rw [← Subtype.coe_mk P (mem_nonZeroDivisors_of_ne_zero hP₀)]
-  obtain ⟨𝔭, h𝔭, rfl⟩ := Multiset.mem_map.mp hP
-  obtain ⟨h𝔭₁, h𝔭₂⟩ := (UniqueFactorizationMonoid.mem_normalizedFactors_iff hI).mp h𝔭
-  have : NeZero 𝔭 := ⟨Prime.ne_zero h𝔭₁⟩
-  have : 𝔭.IsMaximal := (isPrime_of_prime h𝔭₁).isMaximal (NeZero.ne _)
-  have h₁ : Nat.Coprime (Ideal.absNorm 𝔭) (2 * m) := by
-    refine Nat.Coprime.of_dvd_left (map_dvd absNorm h𝔭₂) ?_
-    exact coprime_absNorm_of_isCoprime_span_singleton (mod_cast hI')
-  let p := (under ℤ 𝔭).absNorm
-  have : Fact p.Prime := ⟨Nat.absNorm_under_prime 𝔭⟩
-  have h₂ : p ∣ absNorm 𝔭 := absNorm_dvd_absNorm_of_liesOver (under ℤ 𝔭) 𝔭
-  have : Fact (Odd p) :=
-    ⟨Nat.coprime_two_right.mp <| (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_right 2 m)⟩
-  simp only [← pointwise_smul_def, Function.comp_apply, mapHom_apply, Ideal.map_pow,
-    mem_isPrincipalSubmonoid_iff]
-  exact isPrincipal_prod_smul_pow_of_coprime p 𝔭 <|
-    (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_left m 2)
+  have hJ : span {(2 * m : 𝓞 k)} ≠ ⊥ := by simpa using NeZero.ne m
+  induction C using ClassGroup.induction_on_not_dvd hJ with
+  | one => simp
+  | mul 𝔭 C h𝔭 h𝔭' hC =>
+    have : NeZero 𝔭.val := ⟨nonZeroDivisors.coe_ne_zero 𝔭⟩
+    have : 𝔭.val.IsMaximal := isMaximal_of_isPrime_of_ne_bot 𝔭.val (NeZero.ne _)
+    set p := (under ℤ 𝔭.val).absNorm with p_def
+    have hp : Fact p.Prime := ⟨Nat.absNorm_under_prime _⟩
+    have hp' : ¬ p ∣ 2 * m := by
+      rw [p_def, ← Int.natCast_dvd_natCast, ← Int.cast_mem_ideal_iff, ← dvd_span_singleton]
+      exact_mod_cast h𝔭'
+    have : Fact (Odd p) := ⟨by
+      contrapose hp'
+      have := hp.out.eq_two_or_odd'.resolve_right hp'
+      exact this ▸ Nat.dvd_mul_right 2 m⟩
+    have hpm : p.Coprime m := by grind [hp.out.coprime_iff_not_dvd]
+    simp_rw [smul_mul', mul_pow, Finset.prod_mul_distrib, hC, mul_one, ClassGroup.smul_mk0,
+      ← map_pow, ← map_prod]
+    rw [ClassGroup.mk0_eq_one_iff]
+    simp_rw [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, nonZeroDivisors.val_smul]
+    exact isPrincipal_prod_smul_pow_of_coprime p 𝔭.val hpm
 
 end Stickelberger

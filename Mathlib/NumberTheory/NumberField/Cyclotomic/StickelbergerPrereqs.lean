@@ -256,18 +256,6 @@ theorem smul_eq_galRestrict_apply (A : Type*) {K L B : Type*} [CommRing A] [Fiel
   apply FaithfulSMul.algebraMap_injective B L
   rw [algebraMap.smul', AlgEquiv.smul_def, algebraMap_galRestrict_apply]
 
-@[simp]
-theorem IsFractionRing.map_algebraMap {A B K L : Type*} [CommRing A] [CommRing B] [IsDomain B]
-    [CommRing K] [Algebra A K] [IsFractionRing A K] [CommRing L] [Algebra B L] [IsFractionRing B L]
-    {j : A →+* B} (hj : Function.Injective j) (x : A) :
-    IsFractionRing.map hj (algebraMap A K x) = algebraMap B L (j x) := by simp [map]
-
-theorem IntermediateField.linearDisjoint_iff_linearDisjoint_fieldRange {F E : Type*} [Field F]
-    [Field E] [Algebra F E] (A : IntermediateField F E) (L : Type*) [Field L] [Algebra F L]
-    [Algebra L E] [IsScalarTower F L E] :
-    A.LinearDisjoint L ↔ A.LinearDisjoint (IsScalarTower.toAlgHom F L E).fieldRange := by
-  rw [linearDisjoint_iff', AlgHom.fieldRange_toSubalgebra]
-
 /-- `restrictHom` is `AlgEquiv.restrictNormal`. -/
 theorem IsGaloisGroup.restrictHom_eq_restrictNormal (K E L : Type*) [Field K] [Field E] [Field L]
     [Algebra K E] [Algebra K L] [Algebra E L] [IsScalarTower K E L] [FiniteDimensional K L]
@@ -338,36 +326,6 @@ theorem IntermediateField.finrank_sup_mul_finrank_inf_eq {k L : Type*} [Field k]
 end PR46051
 
 section Ideals
-
-namespace Ideal
-
-variable {S : Type*} [CommRing S] [IsDedekindDomain S] [Module.Free ℤ S]
-  [Module.Finite ℤ S]
-
-/-- A rational prime `p` dividing `absNorm I` lies under a maximal ideal containing `I`. -/
-theorem exists_isMaximal_le_of_prime_dvd_absNorm {p : ℕ} (hp : p.Prime) {I : Ideal S}
-    (hpI : p ∣ I.absNorm) : ∃ P : Ideal S, P.IsMaximal ∧ I ≤ P ∧ (p : S) ∈ P := by
-  obtain ⟨P, hPmax, hPunder, hPI⟩ := exists_isMaximal_dvd_of_dvd_absNorm' hp I hpI
-  refine ⟨P, hPmax, Ideal.dvd_iff_le.mp hPI, ?_⟩
-  have hmem : (p : ℤ) ∈ P.under ℤ := hPunder ▸ mem_span_singleton_self (p : ℤ)
-  rw [mem_under] at hmem
-  simpa using hmem
-
-/-- If `I` is coprime to the ideal `(n)` for `n : ℕ`, then `absNorm I` is coprime to `n`. -/
-theorem coprime_absNorm_of_isCoprime_span_singleton {n : ℕ} {I : Ideal S}
-    (h : IsCoprime I (Ideal.span {(n : S)})) : Nat.Coprime I.absNorm n := by
-  by_contra hc
-  obtain ⟨p, hp, hpg⟩ := Nat.exists_prime_and_dvd hc
-  obtain ⟨P, hPmax, hIP, hpP⟩ :=
-    exists_isMaximal_le_of_prime_dvd_absNorm hp (hpg.trans (Nat.gcd_dvd_left _ _))
-  refine hPmax.ne_top (top_le_iff.mp ?_)
-  rw [← Ideal.isCoprime_iff_sup_eq.mp h]
-  refine sup_le hIP ((span_singleton_le_iff_mem _).mpr ?_)
-  obtain ⟨c, hc'⟩ : (p : S) ∣ (n : S) := Nat.cast_dvd_cast (hpg.trans (Nat.gcd_dvd_right _ _))
-  rw [hc']
-  exact mul_mem_right c P hpP
-
-end Ideal
 
 theorem Ideal.pow_liesOver_of_le_ramificationIdx {R S : Type*} [CommRing R] [CommRing S]
     [IsDedekindDomain S] [Algebra R S] (p : Ideal R) (P : Ideal S) [P.LiesOver p]
@@ -622,28 +580,6 @@ theorem NumberField.isUnit_iff_natAbs_norm {K : Type*} [Field K] [NumberField K]
   rw [isUnit_iff_norm, ← Rat.natCast_injective.eq_iff, RingOfIntegers.coe_norm,
     Nat.cast_natAbs, Nat.cast_one, ← Algebra.coe_norm_int, Int.cast_abs]
 
-open NumberField in
-theorem IsCyclotomicExtension.Rat.isCoprime_discr_of_coprime (n₁ n₂ : ℕ) [NeZero n₁] [NeZero n₂]
-    (K₁ K₂ : Type*) [Field K₁] [Field K₂] [NumberField K₁] [NumberField K₂]
-    [IsCyclotomicExtension {n₁} ℚ K₁] [IsCyclotomicExtension {n₂} ℚ K₂] (h : n₁.Coprime n₂) :
-    IsCoprime (NumberField.discr K₁) (NumberField.discr K₂) := by
-  rw [Int.isCoprime_iff_nat_coprime, natAbs_discr  n₁ K₁, natAbs_discr  n₂ K₂]
-  refine Nat.Coprime.coprime_div_left ?_ (Nat.prod_primeFactors_pow_totient_ediv_dvd _)
-  refine Nat.Coprime.coprime_div_right ?_ (Nat.prod_primeFactors_pow_totient_ediv_dvd _)
-  exact Nat.Coprime.pow_left _ (Nat.Coprime.pow_right _ h)
-
-theorem IsCyclotomicExtension.Rat.linearDisjoint_of_coprime (n₁ n₂ : ℕ) [NeZero n₁] [NeZero n₂]
-    {E : Type*} [Field E] [NumberField E] (K₁ : IntermediateField ℚ E) [NumberField K₁] (K₂ : Type*)
-    [Field K₂] [NumberField K₂] [Algebra K₂ E] [IsCyclotomicExtension {n₁} ℚ K₁]
-    [IsCyclotomicExtension {n₂} ℚ K₂] (h : n₁.Coprime n₂) :
-    K₁.LinearDisjoint K₂ := by
-  have : IsCyclotomicExtension {n₂} ℚ (IsScalarTower.toAlgHom ℚ K₂ E).fieldRange :=
-    .equiv _ ℚ K₂ (IsScalarTower.toAlgHom ℚ K₂ E).equivFieldRange
-  have : IsGalois ℚ K₁ := IsCyclotomicExtension.isGalois {n₁} ℚ K₁
-  rw [IntermediateField.linearDisjoint_iff_linearDisjoint_fieldRange]
-  exact NumberField.linearDisjoint_of_isGalois_isCoprime_discr E _ _ <|
-    isCoprime_discr_of_coprime n₁ n₂ K₁ _ h
-
 open IntermediateField in
 set_option backward.isDefEq.respectTransparency false in
 theorem IsCyclotomicExtension.Rat.gcd_inf {K : Type*} [Field K] [NumberField K]
@@ -692,15 +628,6 @@ theorem IsCyclotomicExtension.apply_eq_pow_iff_autEquivPow_eq {n : ℕ} [NeZero 
     ←  Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.ext_iff, pow_eq_pow_iff_modEq,
     ← (hζ.isUnit_unit (NeZero.ne n)).eq_orderOf, ← ZMod.natCast_eq_natCast_iff,
     ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
-
--- TODO: use this to golf `IsCyclotomicExtension.Rat.galEquivZMod_restrictNormal_apply`.
-open NumberField IsCyclotomicExtension IsCyclotomicExtension.Rat in
-/-- An automorphism `σ` sends `ζ` to `ζ ^ k` exactly when `galEquivZMod` sends `σ` to `k`. -/
-theorem IsCyclotomicExtension.Rat.apply_eq_pow_iff_galEquivZMod_eq {n : ℕ} [NeZero n]
-    {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K] {σ : Gal(K/ℚ)}
-    {k : ZMod n} {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
-    σ ζ = ζ ^ k.val ↔ galEquivZMod n K σ = k :=
-  apply_eq_pow_iff_autEquivPow_eq _ hζ
 
 open NumberField in
 @[simp]
