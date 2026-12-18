@@ -47,8 +47,9 @@ variable {V E : Type*} [LineDeriv V E E]
 
 /-- `∂^{m} f` is the iterated line derivative of `f`, where `m` is a finite number of (different)
 directions. -/
-def iteratedLineDerivOp {n : ℕ} : (Fin n → V) → E → E :=
-  Nat.recOn n (fun _ ↦ id) (fun _ rec y ↦ LineDeriv.lineDerivOp (y 0) ∘ rec (tail y))
+def iteratedLineDerivOp : {n : ℕ} → (Fin n → V) → E → E
+  | 0, _ => id
+  | _ + 1, y => LineDeriv.lineDerivOp (y 0) ∘ iteratedLineDerivOp (tail y)
 
 @[inherit_doc] scoped notation "∂^{" v "}" => LineDeriv.iteratedLineDerivOp v
 

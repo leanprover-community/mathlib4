@@ -270,7 +270,7 @@ number), build an `Expr` representing an object of type `NF R M` (i.e. `List (R 
 in the obvious way: by forgetting the natural numbers and gluing together the `Expr`s. -/
 def toNF (l : qNF R M) : Q(NF $R $M) :=
   let l' : List Q($R × $M) := (l.map Prod.fst).map (fun (a, x) ↦ q(($a, $x)))
-  let qt : List Q($R × $M) → Q(List ($R × $M)) := List.rec q([]) (fun e _ l ↦ q($e ::ᵣ $l))
+  let qt : List Q($R × $M) → Q(List ($R × $M)) := List.foldr (fun e l ↦ q($e ::ᵣ $l)) q([])
   qt l'
 
 /-- Given `l` of type `qNF R₁ M`, i.e. a list of `(Q($R₁) × Q($M)) × ℕ`s (two `Expr`s and a natural
