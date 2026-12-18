@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Notation
 
+import Mathlib.Tactic.Basify.Attr
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -17,17 +19,142 @@ set_option doc.verso.suggestions false
 /-- `ℕ+` is the type of positive natural numbers. It is defined as a subtype,
   and the VM representation of `ℕ+` is the same as `ℕ` because the proof
   is not stored. -/
-def PNat := { n : ℕ // 0 < n } deriving DecidableEq
+def PNat := { n : ℕ // 0 < n } deriving DecidableEq, LE, LT
 
 @[inherit_doc]
 notation "ℕ+" => PNat
 
+/-- Helper constructor for `PNat`. -/
+protected def PNat.mk (n : ℕ) (h : 0 < n) : ℕ+ := ⟨n, h⟩
+
+example (n : ℕ+) : n = PNat.mk n.val n.property := by
+  rfl
+
 /-- The underlying natural number -/
 @[coe]
 def PNat.val : ℕ+ → ℕ := Subtype.val
+
+example (n : ℕ+) : n = PNat.mk (PNat.val n) n.property := by
+  rfl
 
 instance coePNatNat : Coe ℕ+ ℕ :=
   ⟨PNat.val⟩
 
 instance : Repr ℕ+ :=
   ⟨fun n n' => reprPrec n.val n'⟩
+
+instance : One ℕ+ :=
+  ⟨.mk 1 Nat.zero_lt_one⟩
+
+instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
+  ⟨.mk n (Nat.pos_of_ne_zero <| NeZero.ne n)⟩
+
+namespace PNat
+
+lemma mk_one : PNat.mk 1 Nat.zero_lt_one = (1 : ℕ+) :=
+  rfl
+
+@[simp]
+lemma val_one : (1 : ℕ+).val = 1 :=
+  rfl
+
+-- Note: similar to Subtype.coe_mk
+@[simp]
+theorem mk_coe (n h) : PNat.val (.mk n h) = n :=
+  rfl
+
+@[simp, norm_cast, basify_simp ←]
+theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
+  Subtype.ext_iff.symm
+
+instance : Add ℕ+ where
+  add m n := .mk (m.val + n.val) (Nat.add_pos_right m.val n.property)
+
+/-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
+not only to `Prop`. -/
+@[elab_as_elim, induction_eliminator]
+def recOn (n : ℕ+) {p : ℕ+ → Sort*} (one : p 1) (succ : ∀ n, p n → p (n + 1)) :
+    p n := by
+  rcases n with ⟨n, h⟩
+  induction n with
+  | zero => exact absurd h (by decide)
+  | succ n IH =>
+    rcases n with - | n
+    · exact one
+    · exact succ _ (IH n.succ_pos)
+
+@[simp]
+theorem recOn_one {p} (one succ) : @PNat.recOn 1 p one succ = one :=
+  rfl
+
+@[simp]
+theorem recOn_succ (n : ℕ+) {p : ℕ+ → Sort*} (one succ) :
+    @PNat.recOn (n + 1) p one succ = succ n (@PNat.recOn n p one succ) := by
+  obtain ⟨n, h⟩ := n
+  cases n with
+  | zero => exact absurd h (by decide)
+  | succ n => rfl
+
+@[simp, norm_cast, basify_op]
+theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
+  rfl
+
+/-- Strong induction on `ℕ+`. -/
+def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) :
+    (∀ k, (∀ m, m < k → p m) → p k) → p n
+  | IH => IH _ fun a _ => strongInductionOn a IH
+termination_by n.val
+
+/-- We now define a long list of structures on ℕ+ induced by
+similar structures on ℕ. Most of these behave in a completely
+obvious way, but there are a few things to be said about
+subtraction, division and powers.
+-/
+theorem mk_le_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
+    PNat.mk n hn ≤ .mk k hk ↔ n ≤ k :=
+  Iff.rfl
+
+theorem mk_lt_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) :
+    PNat.mk n hn < .mk k hk ↔ n < k :=
+  Iff.rfl
+
+@[simp high, norm_cast, basify_simp ←]
+theorem coe_le_coe (n k : ℕ+) : (n : ℕ) ≤ k ↔ n ≤ k :=
+  Iff.rfl
+
+@[simp high, norm_cast, basify_simp ←]
+theorem coe_lt_coe (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
+  Iff.rfl
+
+@[simp]
+theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
+  n.property
+
+theorem eq {m n : ℕ+} : (m : ℕ) = n → m = n :=
+  Subtype.ext
+
+theorem coe_injective : Function.Injective PNat.val :=
+  fun _ _ ↦ eq
+
+@[simp]
+theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
+  Nat.ne_of_gt n.property
+
+instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
+  ⟨a.ne_zero⟩
+
+instance : Inhabited ℕ+ :=
+  ⟨1⟩
+
+@[norm_cast, basify_op]
+theorem one_coe : ((1 : ℕ+) : ℕ) = 1 :=
+  rfl
+
+@[simp, norm_cast]
+theorem coe_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
+  coe_injective.eq_iff' one_coe
+
+instance : WellFoundedRelation ℕ+ :=
+  measure (fun (a : ℕ+) => (a : ℕ))
+
+end PNat

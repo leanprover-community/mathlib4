@@ -65,9 +65,7 @@ attribute [pnat_to_nat_coe] PNat.add_coe PNat.mul_coe PNat.val_ofNat
 set_option backward.isDefEq.respectTransparency false in
 @[pnat_to_nat_coe]
 lemma sub_coe (a b : PNat) : ((a - b : PNat) : Nat) = a.val - 1 - b.val + 1 := by
-  cases a
-  cases b
-  simp only [PNat.mk_coe, _root_.PNat.sub_coe, ← _root_.PNat.coe_lt_coe]
+  simp only [_root_.PNat.sub_coe, ← _root_.PNat.coe_lt_coe]
   split_ifs <;> lia
 
 /-- `pnat_to_nat` shifts all `PNat`s in the context to `Nat`, rewriting propositions about them.

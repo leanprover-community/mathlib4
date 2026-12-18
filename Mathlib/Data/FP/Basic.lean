@@ -183,9 +183,9 @@ unsafe def nextDn : Float → Float
 unsafe def ofRatUp : ℚ → Float
   | ⟨0, _, _, _⟩ => Float.zero false
   | ⟨Nat.succ n, d, h, _⟩ =>
-    let (f, exact) := ofPosRatDn n.succPNat ⟨d, Nat.pos_of_ne_zero h⟩
+    let (f, exact) := ofPosRatDn n.succPNat (.mk d (Nat.pos_of_ne_zero h))
     if exact then f else nextUp f
-  | ⟨Int.negSucc n, d, h, _⟩ => Float.neg (ofPosRatDn n.succPNat ⟨d, Nat.pos_of_ne_zero h⟩).1
+  | ⟨Int.negSucc n, d, h, _⟩ => Float.neg (ofPosRatDn n.succPNat (.mk d (Nat.pos_of_ne_zero h))).1
 
 @[nolint docBlame, deprecated "no replacement" (since := "2026-10-02")]
 unsafe def ofRatDn (r : ℚ) : Float :=

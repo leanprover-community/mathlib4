@@ -563,7 +563,7 @@ theorem tprod_pnat_eq_tprod_of_eq_one {f : ℕ → M} (hf : f 0 = 1) :
   PNat.coe_injective.tprod_eq fun n hn ↦ by
     rcases Nat.eq_zero_or_pos n with rfl | h
     · exact absurd hf hn
-    · exact ⟨⟨n, h⟩, rfl⟩
+    · exact ⟨.mk n h, rfl⟩
 
 @[to_additive]
 lemma tprod_zero_pnat_eq_tprod_nat [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]

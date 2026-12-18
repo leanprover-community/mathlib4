@@ -32,9 +32,8 @@ open scoped Topology
 /-- The map from `Nat.divisorsAntidiagonal n` to `ℕ+ × ℕ+` given by sending `n = a * b`
 to `(a, b)`. -/
 def divisorsAntidiagonalFactors (n : ℕ+) : Nat.divisorsAntidiagonal n → ℕ+ × ℕ+ := fun x ↦
-  ⟨⟨x.val.1, Nat.pos_of_mem_divisors (Nat.fst_mem_divisors_of_mem_antidiagonal x.property)⟩,
-    (⟨x.val.2, Nat.pos_of_mem_divisors (Nat.snd_mem_divisors_of_mem_antidiagonal x.property)⟩ : ℕ+),
-    Nat.pos_of_mem_divisors (Nat.snd_mem_divisors_of_mem_antidiagonal x.property)⟩
+  (.mk x.val.1 (Nat.pos_of_mem_divisors (Nat.fst_mem_divisors_of_mem_antidiagonal x.property)),
+    .mk x.val.2 (Nat.pos_of_mem_divisors (Nat.snd_mem_divisors_of_mem_antidiagonal x.property)))
 
 lemma divisorsAntidiagonalFactors_eq {n : ℕ+} (x : Nat.divisorsAntidiagonal n) :
     (divisorsAntidiagonalFactors n x).1.val * (divisorsAntidiagonalFactors n x).2.val = n := by
@@ -52,7 +51,7 @@ given by sending `n = a * b` to `(a, b)`. -/
 def sigmaAntidiagonalEquivProd : (Σ n : ℕ+, Nat.divisorsAntidiagonal n) ≃ ℕ+ × ℕ+ where
   toFun x := divisorsAntidiagonalFactors x.1 x.2
   invFun x :=
-    ⟨⟨x.1.val * x.2.val, mul_pos x.1.property x.2.property⟩, ⟨x.1, x.2⟩,
+    ⟨.mk (x.1.val * x.2.val) (mul_pos x.1.property x.2.property), ⟨x.1, x.2⟩,
       by simp [Nat.mem_divisorsAntidiagonal]⟩
   left_inv := by
     rintro ⟨n, ⟨k, l⟩, h⟩
