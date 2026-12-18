@@ -18,13 +18,13 @@ The monad laws hold for arbitrary functions and kernels.
 ## Main statements
 
 * `map_discreteMeasure`, `discreteMeasure_bind`: `map` and `bind` along a.e.-measurable maps.
-* `join_discreteMeasure`, `isDiscreteMeasure_join`: `join` of a discrete mixture of measures.
-* `isDiscreteMeasure_map`: the pushforward of a discrete measure along any map is discrete.
-* `IsDiscreteMeasure.bind`, `IsDiscreteMeasure.sFinite_bind`,
-  `IsDiscreteMeasure.measurableSingletonClass_bind`, `IsDiscreteMeasure.sFinite_map`,
-  `IsDiscreteMeasure.isProbabilityMeasure_bind`: inheritance under `bind` and `map`.
-* `IsDiscreteMeasure.bind_bind`, `IsDiscreteMeasure.bind_dirac_eq_map`,
-  `IsDiscreteMeasure.dirac_bind`: the monad laws for arbitrary (not necessarily measurable) `f` and
+* `join_discreteMeasure`, `Measure.isDiscrete_join`: `join` of a discrete mixture of measures.
+* `Measure.isDiscrete_map`: the pushforward of a discrete measure along any map is discrete.
+* `Measure.IsDiscrete.bind`, `Measure.IsDiscrete.sFinite_bind`,
+  `Measure.IsDiscrete.measurableSingletonClass_bind`, `Measure.IsDiscrete.sFinite_map`,
+  `Measure.IsDiscrete.isProbabilityMeasure_bind`: inheritance under `bind` and `map`.
+* `Measure.IsDiscrete.bind_bind`, `Measure.IsDiscrete.bind_dirac_eq_map`,
+  `Measure.IsDiscrete.dirac_bind`: the monad laws for arbitrary (not necessarily measurable) `f` and
   `g`, provided the measures involved are discrete, s-finite and have null measurable points.
 -/
 
@@ -83,10 +83,10 @@ open Measure
 
 /-- The pushforward of a discrete measure along any map is discrete. (If `g` is not
 a.e.-measurable, `μ.map g` is a junk value, which is a multiple of a Dirac measure.) -/
-instance isDiscreteMeasure_map (μ : Measure α) [IsDiscreteMeasure μ] (g : α → β) :
-    IsDiscreteMeasure (μ.map g) := by
+instance Measure.isDiscrete_map (μ : Measure α) [μ.IsDiscrete] (g : α → β) :
+    (μ.map g).IsDiscrete := by
   by_cases hg : AEMeasurable g μ
-  · obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+  · obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
     rw [map_discreteMeasure hg]
     infer_instance
   by_cases hμ : μ = 0
@@ -96,15 +96,15 @@ instance isDiscreteMeasure_map (μ : Measure α) [IsDiscreteMeasure μ] (g : α 
   infer_instance
 
 /-- `bind` of a discrete measure along an a.e.-measurable kernel of discrete measures. -/
-lemma isDiscreteMeasure_bind (μ : Measure α) [IsDiscreteMeasure μ] {f : α → Measure β}
-    (hf : AEMeasurable f μ) [∀ a, IsDiscreteMeasure (f a)] : IsDiscreteMeasure (μ.bind f) := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+lemma Measure.isDiscrete_bind (μ : Measure α) [μ.IsDiscrete] {f : α → Measure β}
+    (hf : AEMeasurable f μ) [∀ a, (f a).IsDiscrete] : (μ.bind f).IsDiscrete := by
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
   rw [discreteMeasure_bind hf]
   infer_instance
 
 /-- `join` of a discrete mixture of discrete measures is discrete. -/
-instance isDiscreteMeasure_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
-    [∀ i, IsDiscreteMeasure (ν i)] : IsDiscreteMeasure (join (discreteMeasure p ν)) := by
+instance Measure.isDiscrete_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
+    [∀ i, (ν i).IsDiscrete] : (join (discreteMeasure p ν)).IsDiscrete := by
   rw [join_discreteMeasure]
   infer_instance
 
@@ -112,14 +112,14 @@ instance isDiscreteMeasure_join (p : ι → ℝ≥0∞) (ν : ι → Measure α)
 
 section Inherit
 
-variable (μ : Measure α) [IsDiscreteMeasure μ] [SFinite μ]
+variable (μ : Measure α) [μ.IsDiscrete] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
 
-lemma IsDiscreteMeasure.exists_countable_bind (f : α → Measure β) [∀ a, IsDiscreteMeasure (f a)]
+lemma Measure.IsDiscrete.exists_countable_bind (f : α → Measure β) [∀ a, (f a).IsDiscrete]
     [∀ a, SFinite (f a)] [∀ a, MeasurableSingletonClass (NullMeasurableSpace β (f a))] :
     ∃ D : Set β, D.Countable ∧ (∀ d ∈ D, MeasurableSet ({d} : Set β)) ∧ μ.bind f Dᶜ = 0 := by
-  obtain ⟨C, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
-  choose D hD hDm hf using fun a ↦ IsDiscreteMeasure.exists_countable (f a)
+  obtain ⟨C, hC, hCm, hμ⟩ := IsDiscrete.exists_countable μ
+  choose D hD hDm hf using fun a ↦ IsDiscrete.exists_countable (f a)
   have hpts : ∀ x ∈ ⋃ a ∈ C, D a, MeasurableSet ({x} : Set β) := by
     intro x hx
     simp only [mem_iUnion] at hx
@@ -134,24 +134,24 @@ lemma IsDiscreteMeasure.exists_countable_bind (f : α → Measure β) [∀ a, Is
   rw [lintegral_congr_ae h0]
   simp
 
-variable (f : α → Measure β) [∀ a, IsDiscreteMeasure (f a)] [∀ a, SFinite (f a)]
+variable (f : α → Measure β) [∀ a, (f a).IsDiscrete] [∀ a, SFinite (f a)]
   [∀ a, MeasurableSingletonClass (NullMeasurableSpace β (f a))]
 
-instance IsDiscreteMeasure.bind : IsDiscreteMeasure (μ.bind f) :=
-  isDiscreteMeasure_bind μ (IsDiscreteMeasure.aemeasurable μ f)
+instance Measure.IsDiscrete.bind : (μ.bind f).IsDiscrete :=
+  isDiscrete_bind μ (IsDiscrete.aemeasurable μ f)
 
-instance IsDiscreteMeasure.sFinite_bind : SFinite (μ.bind f) :=
-  have ⟨_, hD, hDm, h⟩ := IsDiscreteMeasure.exists_countable_bind μ f
+instance Measure.IsDiscrete.sFinite_bind : SFinite (μ.bind f) :=
+  have ⟨_, hD, hDm, h⟩ := IsDiscrete.exists_countable_bind μ f
   sFinite_of_countable hD hDm h
 
-instance IsDiscreteMeasure.measurableSingletonClass_bind :
+instance Measure.IsDiscrete.measurableSingletonClass_bind :
     MeasurableSingletonClass (NullMeasurableSpace β (μ.bind f)) :=
-  have ⟨_, hD, hDm, h⟩ := IsDiscreteMeasure.exists_countable_bind μ f
+  have ⟨_, hD, hDm, h⟩ := IsDiscrete.exists_countable_bind μ f
   measurableSingletonClass_nullMeasurableSpace_of_countable hD hDm h
 
-instance IsDiscreteMeasure.sFinite_map (g : α → β) : SFinite (μ.map g) := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
-  obtain ⟨C, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable (discreteMeasure p id)
+instance Measure.IsDiscrete.sFinite_map (g : α → β) : SFinite (μ.map g) := by
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
+  obtain ⟨C, hC, hCm, hμ⟩ := IsDiscrete.exists_countable (discreteMeasure p id)
   have : Countable C := hC.to_subtype
   rw [eq_discreteMeasure_of_countable hC hCm hμ,
     map_discreteMeasure (aemeasurable_of_countable hC hCm (by
@@ -164,30 +164,30 @@ end Inherit
 
 section Laws
 
-lemma IsDiscreteMeasure.dirac_bind (a : α)
+lemma Measure.IsDiscrete.dirac_bind (a : α)
     [MeasurableSingletonClass (NullMeasurableSpace α (dirac a))] (f : α → Measure β) :
     (dirac a).bind f = f a :=
-  dirac_bind₀ (IsDiscreteMeasure.aemeasurable _ f)
+  dirac_bind₀ (IsDiscrete.aemeasurable _ f)
 
-variable (μ : Measure α) [IsDiscreteMeasure μ] [SFinite μ]
+variable (μ : Measure α) [μ.IsDiscrete] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
 
-lemma IsDiscreteMeasure.bind_bind (f : α → Measure β) [∀ a, IsDiscreteMeasure (f a)]
+lemma Measure.IsDiscrete.bind_bind (f : α → Measure β) [∀ a, (f a).IsDiscrete]
     [∀ a, SFinite (f a)] [∀ a, MeasurableSingletonClass (NullMeasurableSpace β (f a))]
     (g : β → Measure γ) :
     (μ.bind f).bind g = μ.bind fun a ↦ (f a).bind g :=
-  Measure.bind_bind (IsDiscreteMeasure.aemeasurable μ f) (IsDiscreteMeasure.aemeasurable _ g)
+  Measure.bind_bind (IsDiscrete.aemeasurable μ f) (IsDiscrete.aemeasurable _ g)
 
-lemma IsDiscreteMeasure.bind_dirac_eq_map (g : α → β) :
+lemma Measure.IsDiscrete.bind_dirac_eq_map (g : α → β) :
     μ.bind (fun a ↦ dirac (g a)) = μ.map g := by
-  have hg := IsDiscreteMeasure.aemeasurable μ g
+  have hg := IsDiscrete.aemeasurable μ g
   rw [bind_congr_right (g := fun a ↦ dirac (hg.mk g a)) (hg.ae_eq_mk.mono fun a ha ↦ by rw [ha]),
     Measure.bind_dirac_eq_map _ hg.measurable_mk]
   exact (map_congr hg.ae_eq_mk).symm
 
-instance IsDiscreteMeasure.isProbabilityMeasure_bind [IsProbabilityMeasure μ]
+instance Measure.IsDiscrete.isProbabilityMeasure_bind [IsProbabilityMeasure μ]
     (f : α → Measure β) [∀ a, IsProbabilityMeasure (f a)] : IsProbabilityMeasure (μ.bind f) :=
-  ⟨by simp [bind_apply .univ (IsDiscreteMeasure.aemeasurable μ f)]⟩
+  ⟨by simp [bind_apply .univ (IsDiscrete.aemeasurable μ f)]⟩
 
 end Laws
 
