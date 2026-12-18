@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Conductor
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.IsAdjoinRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kummer-Dedekind theorem
 

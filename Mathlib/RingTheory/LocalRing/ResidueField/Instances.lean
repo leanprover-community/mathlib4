@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Finiteness.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Instances on residue fields -/
 
 public section
@@ -64,9 +61,6 @@ section prime
 
 variable [p.IsPrime] [q.IsPrime] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
   [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
-
-instance : Algebra.IsAlgebraic (A ⧸ p) p.ResidueField :=
-  IsLocalization.isAlgebraic _ (nonZeroDivisors (A ⧸ p))
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.IsIntegral A B] :

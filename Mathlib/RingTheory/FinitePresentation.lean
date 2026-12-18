@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.Basic.Finite.Sum
 import Mathlib.RingTheory.MvPolynomial.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness conditions in commutative algebra
 

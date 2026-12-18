@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.Polynomial.Lifts
 public import Mathlib.Algebra.Polynomial.Taylor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Split polynomials
 

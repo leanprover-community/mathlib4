@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric Polynomials and Elementary Symmetric Polynomials
 

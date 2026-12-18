@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Action of the polynomial ring on module induced by an algebra element.
 

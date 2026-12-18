@@ -9,9 +9,6 @@ public import Mathlib.Algebra.CubicDiscriminant
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass equations of elliptic curves
 

@@ -51,7 +51,7 @@ coordinates will be defined in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/P
 
 ## References
 
-[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+{cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -404,7 +404,7 @@ lemma addX_of_X_ne {x₁ y₁ x₂ y₂ : F} (hn : x₁ ≠ x₂) :
   grind only [addX, slope]
 
 /-!
-### Some statements about the numerator and denominator of the x-coordinate of 2*P
+### Some statements about the numerator and denominator of the x-coordinate of `2*P`
 
 We add the explicit formula for the duplication map on the `x`-coordinate here
 (see `WeierstrassCurve.Affine.addX_self_of_Y_ne` below)

@@ -15,9 +15,6 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ℓ`-adic cohomology of a scheme
 

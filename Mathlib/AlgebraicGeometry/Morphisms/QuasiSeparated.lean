@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quasi-separated morphisms
 

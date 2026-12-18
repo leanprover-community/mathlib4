@@ -14,9 +14,6 @@ import Mathlib.Data.Rat.Floor
 import Mathlib.RingTheory.Nakayama
 import Mathlib.Tactic.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ramification index
 

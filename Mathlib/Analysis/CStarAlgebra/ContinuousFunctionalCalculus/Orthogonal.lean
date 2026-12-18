@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star-orthogonality and the continuous functional calculus
 

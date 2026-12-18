@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind rings and domains
 

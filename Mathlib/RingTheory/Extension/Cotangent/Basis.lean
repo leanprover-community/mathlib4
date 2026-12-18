@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.LocalizationAway
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basis of cotangent space can be realized as a presentation
 

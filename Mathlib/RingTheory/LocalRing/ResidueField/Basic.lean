@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Residue Field of local rings
 

@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 import Mathlib.RingTheory.Jacobson.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nullstellensatz
 

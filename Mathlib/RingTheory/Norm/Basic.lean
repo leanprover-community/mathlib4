@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.PrimitiveElement
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm for (finite) ring extensions
 

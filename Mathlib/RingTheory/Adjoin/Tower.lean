@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Adjoin.FG
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining elements and being finitely generated in an algebra tower
 

@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.FinCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integers mod `n`
 
@@ -595,6 +592,11 @@ theorem intCast_eq_iff (p : ℕ) (n : ℤ) (z : ZMod p) [NeZero p] :
 theorem intCast_mod (a : ℤ) (b : ℕ) : ((a % b : ℤ) : ZMod b) = (a : ZMod b) := by
   rw [ZMod.intCast_eq_intCast_iff]
   apply Int.mod_modEq
+
+@[simp]
+theorem natCast_natMod (n : ℕ) [NeZero n] (a : ℤ) : ((a.natMod n : ℕ) : ZMod n) = a := by
+  have : (n : ℤ) ≠ 0 := by aesop
+  rw [Int.natMod, ← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ this), intCast_mod]
 
 theorem ker_intCastAddHom (n : ℕ) :
     (Int.castAddHom (ZMod n)).ker = AddSubgroup.zmultiples (n : ℤ) := by

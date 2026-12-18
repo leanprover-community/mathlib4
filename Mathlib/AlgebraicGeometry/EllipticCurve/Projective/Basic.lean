@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
 
 import Mathlib.Tactic.Ring.NamePolyVars
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weierstrass equations and the nonsingular condition in projective coordinates
 

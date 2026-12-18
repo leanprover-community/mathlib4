@@ -77,7 +77,7 @@ instance : Algebra P.Ring S := P.algebra
 /-- The designated section w.r.t. a family of generators. -/
 def σ : S → P.Ring := P.σ'
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.σ : S → P.Ring := P.σ
 
 initialize_simps_projections Algebra.Generators (σ' → σ)
@@ -388,10 +388,12 @@ variable [Algebra R R'] [Algebra R' R''] [Algebra R' S'']
 variable [Algebra S S'] [Algebra S' S''] [Algebra S S'']
 
 /-- Given a commuting square
+```
 R --→ P = R[X] ---→ S
 |                   |
 ↓                   ↓
 R' -→ P' = R'[X'] → S
+```
 A hom between `P` and `P'` is an assignment `I → P'` such that the arrows commute.
 Also see `Algebra.Generators.Hom.equivAlgHom`.
 -/

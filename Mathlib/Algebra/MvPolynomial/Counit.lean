@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counit morphisms for multivariate polynomials
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.Counit
 public import Mathlib.Algebra.MvPolynomial.Invertible
 public import Mathlib.RingTheory.WittVector.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt vectors
 
@@ -57,9 +54,6 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => WittVector p
 local notation "W_" => wittPolynomial p
-
--- type as `\bbW`
-open scoped Witt
 
 namespace WittVector
 

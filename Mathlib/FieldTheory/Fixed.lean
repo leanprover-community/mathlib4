@@ -14,9 +14,6 @@ public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 import Mathlib.FieldTheory.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fixed field under a group action.
 
