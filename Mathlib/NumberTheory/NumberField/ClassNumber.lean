@@ -134,11 +134,11 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
     (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, (I : Ideal (𝓞 K)).IsPrime →
       absNorm (I : Ideal (𝓞 K)) ≤ M K → Submodule.IsPrincipal (I : Ideal (𝓞 K))) :
     IsPrincipalIdealRing (𝓞 K) := by
-  refine IsPrincipalIdealRing.of_isPrime_of_forall_exists (Q := fun I ↦ absNorm I ≤ M K) ?_
+  refine IsPrincipalIdealRing.of_isPrime_of_forall_exists (fun I ↦ absNorm I ≤ M K) ?_
     exists_ideal_in_class_of_norm_le (fun 𝔭 h𝔭 h𝔭' ↦ h h𝔭 h𝔭')
-  rintro _ I hI ⟨J, rfl⟩ h
+  intro I I' hI hd h
   exact (cast_le.mpr (le_of_dvd (pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hI))
-    (absNorm_dvd_absNorm_of_le Ideal.mul_le_left))).trans h
+    (map_dvd absNorm hd))).trans h
 
 /-- Let `K` be a number field and let `M K` be the Minkowski bound of `K`.
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
