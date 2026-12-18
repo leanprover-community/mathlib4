@@ -280,20 +280,15 @@ theorem toAddChar_sub_apply (χ η : AddPontryaginDual A) (a : A) :
     (χ - η).toAddChar a = χ.toAddChar a / η.toAddChar a := by
   simp [toAddChar_apply, sub_eq_add_neg, toCircle_add, toCircle_neg, div_eq_mul_inv]
 
-/-- For every `a : A`, the evaluation `χ ↦ χ.toAddChar a` is continuous. -/
 @[fun_prop]
 theorem continuous_toAddChar_apply (a : A) :
     Continuous fun χ : AddPontryaginDual A ↦ χ.toAddChar a :=
   continuous_toCircle.comp (continuous_eval_const a)
 
-/-- If `A` is locally compact, then the evaluation `(χ, a) ↦ χ.toAddChar a` is jointly
-continuous. -/
 theorem continuous_toAddChar_uncurry [LocallyCompactSpace A] :
     Continuous fun p : AddPontryaginDual A × A ↦ p.1.toAddChar p.2 :=
   continuous_toCircle.comp continuous_eval
 
-/-- A map `f` into the additive Pontryagin dual is continuous if `(x, a) ↦ (f x).toAddChar a` is
-jointly continuous. -/
 theorem continuous_of_continuous_uncurry {X : Type*} [TopologicalSpace X]
     (f : X → AddPontryaginDual A) (h : Continuous fun p : X × A ↦ (f p.1).toAddChar p.2) :
     Continuous f :=
@@ -325,7 +320,6 @@ instance [LocallyCompactSpace H] : LocallyCompactSpace (AddPontryaginDual H) :=
   have : LocallyCompactSpace (Multiplicative H) := ‹LocallyCompactSpace H›
   (toMultiplicative H).isClosedEmbedding.locallyCompactSpace
 
-/-- A compact additive monoid has discrete Pontryagin dual. -/
 instance [CompactSpace A] : DiscreteTopology (AddPontryaginDual A) :=
   have : CompactSpace (Multiplicative A) := ‹CompactSpace A›
   (toMultiplicative A).symm.discreteTopology
