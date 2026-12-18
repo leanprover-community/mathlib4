@@ -34,7 +34,7 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
 * `SchreierCosetGraph ι H` - The Schreier graph of the action of `M` on cosets `M ⧸ H`.
 * `CayleyGraph ι` - The Cayley graph of a group with generators, defined as the Schreier
   coset graph with trivial subgroup `H = ⊥`.
-* `SchreierCosetGraph.asAutom` - The prefunctor on a Schreier coset graph induced by right
+* `SchreierCosetGraph.asAut` - The prefunctor on a Schreier coset graph induced by right
   multiplication by `g⁻¹`, for a normal subgroup.
 
 ## Main results
@@ -55,13 +55,13 @@ vertices `V` and a directed edge `x → ι(s) • x` for each `x : V` and `s : S
   weakly connected component when the generators generate the entire group.
 * `Quiver.cayleyUniqueWeaklyConnectedComponent` - A Cayley graph has exactly one weakly
   connected component when the generators generate the entire group.
-* `Quiver.SchreierCosetGraph.asAutom_comp_inv` - Right multiplication by `g⁻¹` is invertible,
-  `asAutom ι N g⁻¹` being inverse to `asAutom ι N g`, so these prefunctors are automorphisms.
-* `Quiver.SchreierCosetGraph.asAutom_labelling` - Right multiplication by `g⁻¹` induces an
+* `Quiver.SchreierCosetGraph.asAut_comp_inv` - Right multiplication by `g⁻¹` is invertible,
+  `asAut ι N g⁻¹` being inverse to `asAut ι N g`, so these prefunctors are automorphisms.
+* `Quiver.SchreierCosetGraph.asAut_labelling` - Right multiplication by `g⁻¹` induces an
   automorphism of the Schreier coset graph preserving labels.
-* `Quiver.SchreierCosetGraph.exists_asAutom_obj_eq` - These automorphisms act transitively on
+* `Quiver.SchreierCosetGraph.exists_asAut_obj_eq` - These automorphisms act transitively on
   the vertices: any coset can be carried to any other.
-* `Quiver.CayleyGraph.exists_asAutom_obj_eq` - Vertex-transitivity of Cayley graphs.
+* `Quiver.CayleyGraph.exists_asAut_obj_eq` - Vertex-transitivity of Cayley graphs.
 
 ## Implementation notes
 
@@ -356,7 +356,7 @@ abbrev CayleyGraph.labelling : CayleyGraph ι ⥤q SingleObj S :=
 /-- The set of neighbors (targets of edges) from a vertex in a Cayley graph is the orbit of
 that vertex under the generators `ι s`. -/
 lemma cayleyGraph_neighborSet_eq (g : CayleyGraph ι) :
-    {h : CayleyGraph ι | Nonempty (g ⟶ h)} = (fun m ↦ m • g) '' (Set.range ι) := by
+    {h : CayleyGraph ι | Nonempty (g ⟶ h)} = (fun m ↦ m • g) '' Set.range ι := by
   ext h
   exact nonempty_subtype.trans (by simp [eq_comm])
 
@@ -365,7 +365,7 @@ are the union of forward and backward generator shifts. -/
 lemma cayleyGraph_symmetrify_neighborSet_eq (g : CayleyGraph ι) :
     {h : CayleyGraph ι |
       Nonempty (Symmetrify.of.obj g ⟶ (Symmetrify.of.obj h : Symmetrify (CayleyGraph ι)))} =
-    ((fun m ↦ m • g) '' (Set.range ι)) ∪ ((fun m ↦ m⁻¹ • g) '' (Set.range ι)) := by
+    (fun m ↦ m • g) '' Set.range ι ∪ (fun m ↦ m⁻¹ • g) '' Set.range ι := by
   refine Set.Subset.antisymm ?_ ?_
   · rintro h (⟨s, hs⟩ | ⟨s, hs⟩)
     · exact .inl ⟨ι s, Set.mem_range_self s, hs⟩
@@ -446,7 +446,7 @@ instance [Fintype S] [DecidableEq V] (x y : SchreierGraph V ι) :
 /-- When `S` is finite, the star (set of all outgoing arrows) from any vertex in a Schreier graph
 is finite. -/
 instance [Fintype S] (x : SchreierGraph V ι) : Fintype (Σ y, x ⟶ y) :=
-  Fintype.ofBijective (fun s ↦ ⟨ι s • x, s, rfl⟩)
+  .ofBijective (fun s ↦ ⟨ι s • x, s, rfl⟩)
     ⟨fun _ _ h ↦ congrArg (fun p ↦ p.2.val) h, fun ⟨_, s, hs⟩ ↦ ⟨s, by subst hs; rfl⟩⟩
 
 end Finiteness
@@ -455,112 +455,62 @@ section Automorphisms
 
 variable {M : Type*} [Group M] {S : Type*} (ι : S → M) (N : Subgroup M) [N.Normal]
 
-/-- Right multiplication by `g⁻¹` on the quotient `M ⧸ N`. This is well-defined because
-right multiplication preserves left cosets when `N` is normal. -/
-def quotientRightMul (g : M) : M ⧸ N → M ⧸ N :=
-  Quotient.lift (fun x ↦ QuotientGroup.mk (x * g⁻¹))
-    (fun x y (h : QuotientGroup.leftRel N x y) ↦ by
-      rw [QuotientGroup.eq]
-      rw [QuotientGroup.leftRel_eq] at h
-      convert ‹N.Normal›.conj_mem _ h g using 1
-      simp [mul_inv_rev, mul_assoc])
-
-/-- Right multiplication by `g⁻¹` sends the coset of `m` to the coset of `m * g⁻¹`. -/
-@[simp]
-theorem quotientRightMul_mk (g m : M) :
-    quotientRightMul N g (QuotientGroup.mk m) = QuotientGroup.mk (m * g⁻¹) := rfl
-
 /-- The prefunctor on a Schreier coset graph induced by right multiplication by `g⁻¹`.
 This maps each coset `xN` to `xg⁻¹N`. -/
-def SchreierCosetGraph.asAutom (g : M) :
+def SchreierCosetGraph.asAut (g : M) :
     SchreierCosetGraph ι N ⥤q SchreierCosetGraph ι N where
-  obj x := ⟨quotientRightMul N g x.toVertex⟩
-  map := fun {x y} ⟨s, hs⟩ ↦ ⟨s, by
-    apply SchreierGraph.ext
-    have hs_val : ι s • x.toVertex = y.toVertex := congr_arg SchreierGraph.toVertex hs
-    obtain ⟨x⟩ := x
-    induction x using QuotientGroup.induction_on with
-    | H m =>
-      have hs_mk : y.toVertex = QuotientGroup.mk (ι s * m) := hs_val.symm
-      rw [quotientRightMul_mk, hs_mk, quotientRightMul_mk]
-      simp only [SchreierGraph.smul_toVertex, MulAction.Quotient.smul_mk, smul_eq_mul, mul_assoc]⟩
+  obj x := ⟨x.toVertex * (g : M ⧸ N)⁻¹⟩
+  map := fun {x _} ⟨s, hs⟩ ↦ ⟨s, by
+    subst hs
+    exact SchreierGraph.ext (mul_assoc (ι s : M ⧸ N) x.toVertex (g : M ⧸ N)⁻¹).symm⟩
 
 /-- Right multiplication by the identity is the identity prefunctor. -/
-theorem SchreierCosetGraph.asAutom_one :
-    SchreierCosetGraph.asAutom ι N 1 = .id (SchreierCosetGraph ι N) := by
-  have h_obj : ∀ X : SchreierCosetGraph ι N, (SchreierCosetGraph.asAutom ι N 1).obj X = X := by
-    rintro ⟨x⟩
-    induction x using QuotientGroup.induction_on with
-    | H m =>
-      apply SchreierGraph.ext
-      dsimp [SchreierCosetGraph.asAutom]
-      rw [inv_one, mul_one]
-  refine Prefunctor.ext' h_obj (fun X Y ⟨s, hs⟩ ↦ ?_)
+theorem SchreierCosetGraph.asAut_one :
+    SchreierCosetGraph.asAut ι N 1 = .id (SchreierCosetGraph ι N) := by
+  refine Prefunctor.ext' (fun X ↦ by simp [asAut]) (fun X Y ⟨s, hs⟩ ↦ ?_)
   exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
 
 /-- Right multiplication by a product is the composition of right multiplications.
-Together with `SchreierCosetGraph.asAutom_one`, this exhibits `g ↦ asAutom ι N g` as a monoid
+Together with `SchreierCosetGraph.asAut_one`, this exhibits `g ↦ asAut ι N g` as a monoid
 homomorphism to endomorphisms of the coset graph under composition. The factors appear in the
 opposite order because `⋙q` composes diagrammatically. -/
-theorem SchreierCosetGraph.asAutom_mul (g h : M) :
-    SchreierCosetGraph.asAutom ι N (g * h) =
-    SchreierCosetGraph.asAutom ι N h ⋙q SchreierCosetGraph.asAutom ι N g := by
-  have h_obj : ∀ X : SchreierCosetGraph ι N,
-      (SchreierCosetGraph.asAutom ι N (g * h)).obj X =
-      (SchreierCosetGraph.asAutom ι N h ⋙q SchreierCosetGraph.asAutom ι N g).obj X := by
-    rintro ⟨x⟩
-    apply SchreierGraph.ext
-    dsimp [SchreierCosetGraph.asAutom]
-    induction x using QuotientGroup.induction_on with
-    | H m =>
-      change QuotientGroup.mk (m * (g * h)⁻¹) = QuotientGroup.mk (m * h⁻¹ * g⁻¹)
-      rw [mul_inv_rev, mul_assoc]
-  refine Prefunctor.ext' h_obj (fun X Y ⟨s, hs⟩ ↦ ?_)
+theorem SchreierCosetGraph.asAut_mul (g h : M) :
+    SchreierCosetGraph.asAut ι N (g * h) =
+    SchreierCosetGraph.asAut ι N h ⋙q SchreierCosetGraph.asAut ι N g := by
+  refine Prefunctor.ext' (fun X ↦ by simp [asAut, mul_assoc]) (fun X Y ⟨s, hs⟩ ↦ ?_)
   exact Subtype.ext (by rw [SchreierGraph.homOfEq_val]; rfl)
 
 /-- Right multiplication by `g⁻¹` followed by right multiplication by `g` is the identity,
-so each `SchreierCosetGraph.asAutom ι N g` is invertible. -/
-theorem SchreierCosetGraph.asAutom_comp_inv (g : M) :
-    SchreierCosetGraph.asAutom ι N g ⋙q SchreierCosetGraph.asAutom ι N g⁻¹ =
+so each `SchreierCosetGraph.asAut ι N g` is invertible. -/
+theorem SchreierCosetGraph.asAut_comp_inv (g : M) :
+    SchreierCosetGraph.asAut ι N g ⋙q SchreierCosetGraph.asAut ι N g⁻¹ =
       .id (SchreierCosetGraph ι N) := by
-  rw [← SchreierCosetGraph.asAutom_mul, inv_mul_cancel, SchreierCosetGraph.asAutom_one]
+  rw [← SchreierCosetGraph.asAut_mul, inv_mul_cancel, SchreierCosetGraph.asAut_one]
 
 /-- Right multiplication by `g` followed by right multiplication by `g⁻¹` is the identity. -/
-theorem SchreierCosetGraph.asAutom_inv_comp (g : M) :
-    SchreierCosetGraph.asAutom ι N g⁻¹ ⋙q SchreierCosetGraph.asAutom ι N g =
+theorem SchreierCosetGraph.asAut_inv_comp (g : M) :
+    SchreierCosetGraph.asAut ι N g⁻¹ ⋙q SchreierCosetGraph.asAut ι N g =
       .id (SchreierCosetGraph ι N) := by
-  rw [← SchreierCosetGraph.asAutom_mul, mul_inv_cancel, SchreierCosetGraph.asAutom_one]
+  rw [← SchreierCosetGraph.asAut_mul, mul_inv_cancel, SchreierCosetGraph.asAut_one]
 
 /-- Right multiplication preserves the edge labelling of the Schreier coset graph. -/
-theorem SchreierCosetGraph.asAutom_labelling (g : M) :
-    SchreierCosetGraph.asAutom ι N g ⋙q SchreierCosetGraph.labelling ι N =
-    SchreierCosetGraph.labelling ι N := by
-  fapply Prefunctor.ext
-  · rintro ⟨x⟩
-    rfl
-  · intro x y ⟨s, hs⟩
-    rfl
+theorem SchreierCosetGraph.asAut_labelling (g : M) :
+    SchreierCosetGraph.asAut ι N g ⋙q SchreierCosetGraph.labelling ι N =
+    SchreierCosetGraph.labelling ι N :=
+  rfl
 
 /-- The automorphisms given by right multiplication act transitively on the vertices of a
 Schreier coset graph: any coset can be carried to any other. This is vertex-transitivity. -/
-theorem SchreierCosetGraph.exists_asAutom_obj_eq (x y : SchreierCosetGraph ι N) :
-    ∃ g : M, (SchreierCosetGraph.asAutom ι N g).obj x = y := by
-  obtain ⟨x⟩ := x
-  obtain ⟨y⟩ := y
-  induction x using QuotientGroup.induction_on with
-  | H a =>
-    induction y using QuotientGroup.induction_on with
-    | H b =>
-      refine ⟨b⁻¹ * a, ?_⟩
-      apply SchreierGraph.ext
-      dsimp [SchreierCosetGraph.asAutom]
-      rw [mul_inv_rev, inv_inv, ← mul_assoc, mul_inv_cancel, one_mul]
+theorem SchreierCosetGraph.exists_asAut_obj_eq (x y : SchreierCosetGraph ι N) :
+    ∃ g : M, (SchreierCosetGraph.asAut ι N g).obj x = y := by
+  obtain ⟨g, hg⟩ := QuotientGroup.mk_surjective (y.toVertex⁻¹ * x.toVertex)
+  exact ⟨g, by simp [asAut, hg]⟩
 
 /-- Vertex-transitivity of Cayley graphs: right multiplication carries any vertex to any
-other. This is the special case `N = ⊥` of `SchreierCosetGraph.exists_asAutom_obj_eq`. -/
-theorem CayleyGraph.exists_asAutom_obj_eq (x y : CayleyGraph ι) :
-    ∃ g : M, (SchreierCosetGraph.asAutom ι (⊥ : Subgroup M) g).obj x = y :=
-  SchreierCosetGraph.exists_asAutom_obj_eq ι ⊥ x y
+other. This is the special case `N = ⊥` of `SchreierCosetGraph.exists_asAut_obj_eq`. -/
+theorem CayleyGraph.exists_asAut_obj_eq (x y : CayleyGraph ι) :
+    ∃ g : M, (SchreierCosetGraph.asAut ι (⊥ : Subgroup M) g).obj x = y :=
+  SchreierCosetGraph.exists_asAut_obj_eq ι ⊥ x y
 
 end Automorphisms
 
