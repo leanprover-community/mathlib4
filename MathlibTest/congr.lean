@@ -4,6 +4,9 @@ import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Subtype
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 set_option autoImplicit true
 
@@ -347,7 +350,7 @@ example
 /-!
 Check that congruence theorem generator operates at default transparency.
 Fixes error reported on Zulip:
-https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/congr!.20internal.20error/near/464820779
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/congr!.20internal.20error/near/464820779`
 -/
 
 def F := ∀ x : ℕ, x = 0 → ℕ

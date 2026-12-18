@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.LSeries.Deriv
 import Mathlib.Analysis.Complex.Positivity
 import Mathlib.Analysis.Complex.TaylorSeries
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Positivity of values of L-series
 

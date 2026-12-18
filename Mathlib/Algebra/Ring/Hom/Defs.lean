@@ -375,7 +375,7 @@ section coe
 
 /-!
 Throughout this section, some `Semiring` arguments are specified with `{}` instead of `[]`.
-See note [implicit instance arguments].
+See {library_note}`implicit instance arguments`.
 -/
 
 variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β}

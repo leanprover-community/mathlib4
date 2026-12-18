@@ -298,7 +298,8 @@ theorem flip (p : BicartesianSq f g h i) : BicartesianSq g f i h :=
 
 end
 
-/-- ```
+/--
+```
  X ⊞ Y --fst--> X
    |            |
   snd           0
@@ -312,7 +313,8 @@ theorem of_is_biproduct₁ {b : BinaryBicone X Y} (h : b.IsBilimit) :
     BicartesianSq b.fst b.snd (0 : X ⟶ 0) (0 : Y ⟶ 0) :=
   of_isPullback_isPushout (IsPullback.of_isBilimit h) (IsPushout.of_is_bilimit' h)
 
-/-- ```
+/--
+```
    0 -----0---> X
    |            |
    0           inl
@@ -326,7 +328,8 @@ theorem of_is_biproduct₂ {b : BinaryBicone X Y} (h : b.IsBilimit) :
     BicartesianSq (0 : 0 ⟶ X) (0 : 0 ⟶ Y) b.inl b.inr :=
   of_isPullback_isPushout (IsPullback.of_is_bilimit' h) (IsPushout.of_isBilimit h)
 
-/-- ```
+/--
+```
  X ⊞ Y --fst--> X
    |            |
   snd           0

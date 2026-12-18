@@ -373,7 +373,7 @@ instance instDFunLike : DFunLike (lp E p) α E where
   coe := toFun
   coe_injective | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe {α : Type*} (E : α → Type*) [∀ i, NormedAddCommGroup (E i)] (p : ℝ≥0∞)
     (f : lp E p) : Π i, E i :=
   f
@@ -1279,7 +1279,7 @@ protected theorem hasSum_single [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : lp E p) :
 
 /-- Two continuous additive maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousAddMonoidHom
     {F : Type*} [AddCommMonoid F] [TopologicalSpace F] [T2Space F]
@@ -1295,7 +1295,7 @@ theorem ext_continuousAddMonoidHom
 
 /-- Two continuous linear maps from `lp E p` agree if they agree on `lp.single`.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[local ext] -- not globally `ext` due to `hp`
 theorem ext_continuousLinearMap
     {F : Type*} [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] [T2Space F]
@@ -1379,7 +1379,7 @@ open scoped Topology uniformity
 
 /-- The coercion from `lp E p` to `Π i, E i` is uniformly continuous. -/
 theorem uniformContinuous_coe [_i : Fact (1 ≤ p)] :
-    UniformContinuous (α := lp E p) ((↑) : lp E p → Π i, E i) :=
+    UniformContinuous (X := lp E p) ((↑) : lp E p → Π i, E i) :=
   uniformContinuous_pi.2 fun i ↦ (lipschitzWith_one_eval p i).uniformContinuous
 
 variable {ι : Type*} {l : Filter ι} [Filter.NeBot l]

@@ -38,8 +38,8 @@ there exists `t : ℕ^β` with `p (v, t) = 0`.
 
 ## References
 
-* [M. Carneiro, _A Lean formalization of Matiyasevic's theorem_][carneiro2018matiyasevic]
-* [M. Davis, _Hilbert's tenth problem is unsolvable_][MR317916]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevic's theorem_]
+* {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
 

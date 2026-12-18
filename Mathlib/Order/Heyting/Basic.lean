@@ -43,7 +43,7 @@ use of `to_dual none`.
 
 ## References
 
-* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
+* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
 
 ## Tags
 
