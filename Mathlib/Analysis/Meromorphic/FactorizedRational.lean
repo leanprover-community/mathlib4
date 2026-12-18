@@ -501,19 +501,19 @@ See `MeromorphicOn.extract_zeros_poles_log` for a variant where the first summan
 sum of logarithms.
 -/
 theorem MeromorphicOn.log_norm_extract_zeros_poles {f g : 𝕜 → E}
-    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u : U, g u ≠ 0)
+    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u ∈ U, g u ≠ 0)
     (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] (log ‖factorizedRational D ·‖) + (log ‖g ·‖) := by
   filter_upwards [h, D.eq_zero_codiscreteWithin, self_mem_codiscreteWithin U] with z hz h₂z h₃z
   simp [hz, norm_smul, log_mul (norm_ne_zero_iff.2 (FactorizedRational.ne_zero h₂z))
-    (norm_ne_zero_iff.2 (hg ⟨z, h₃z⟩))]
+    (norm_ne_zero_iff.2 (hg z h₃z))]
 
 /--
 In the setting of `MeromorphicOn.extract_zeros_poles`, the function `log ‖f‖` is equivalent, modulo
 equality on codiscrete subsets, to `∑ᶠ u, (divisor f U u * log ‖· - u‖) + log ‖g ·‖`.
 -/
 theorem MeromorphicOn.extract_zeros_poles_log {f g : 𝕜 → E} {D : Function.locallyFinsuppWithin U ℤ}
-    (hg : ∀ u : U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
+    (hg : ∀ u ∈ U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] ∑ᶠ u, (D u * log ‖· - u‖) + (log ‖g ·‖) :=
   (log_norm_extract_zeros_poles hg h).trans
     ((log_norm_eventuallyEq_codiscreteWithin D).add .rfl)

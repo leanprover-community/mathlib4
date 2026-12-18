@@ -165,12 +165,12 @@ theorem norm_div_le_of_le {r₁ r₂ : ℝ} (H₁ : ‖a₁‖ ≤ r₁) (H₂ :
   (norm_div_le a₁ a₂).trans <| add_le_add H₁ H₂
 
 @[to_additive]
-theorem ne_one_left_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : a ≠ 1 := by
+theorem left_ne_one_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : a ≠ 1 := by
   rintro rfl
   simp at h
 
 @[to_additive]
-theorem ne_one_right_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : b ≠ 1 := by
+theorem right_ne_one_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : b ≠ 1 := by
   rintro rfl
   simp at h
 

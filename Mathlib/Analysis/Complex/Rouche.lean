@@ -50,8 +50,8 @@ theorem circleIntegral_logDeriv_congr_of_norm_sub_lt (hr : 0 ≤ r)
     (hf : AnalyticOnNhd ℂ f (sphere c r)) (hg : AnalyticOnNhd ℂ g (sphere c r))
     (hfg : ∀ z ∈ sphere c r, ‖f z - g z‖ < ‖f z‖ + ‖g z‖) :
     ∮ z in C(c, r), logDeriv f z = ∮ z in C(c, r), logDeriv g z := by
-  have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz ↦ ne_zero_left_of_norm_sub_lt_add (hfg z hz)
-  have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦ ne_zero_right_of_norm_sub_lt_add (hfg z hz)
+  have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz ↦ left_ne_zero_of_norm_sub_lt_add (hfg z hz)
+  have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦ right_ne_zero_of_norm_sub_lt_add (hfg z hz)
   have hflog : AnalyticOnNhd ℂ (logDeriv f) (sphere c r) := hf.deriv.div hf hf₀
   have hglog : AnalyticOnNhd ℂ (logDeriv g) (sphere c r) := hg.deriv.div hg hg₀
   have hslit : ∀ z ∈ sphere c r, f z / g z ∈ slitPlane := by
@@ -147,9 +147,9 @@ theorem finsum_divisor_closedBall_eq_of_norm_sub_lt
   rcases lt_or_ge r 0 with hr | hr
   · simp [hr]
   · have hf₀ : ∀ z ∈ sphere c r, f z ≠ 0 := fun z hz ↦
-      ne_zero_left_of_norm_sub_lt_add (hfg z hz)
+      left_ne_zero_of_norm_sub_lt_add (hfg z hz)
     have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦
-      ne_zero_right_of_norm_sub_lt_add (hfg z hz)
+      right_ne_zero_of_norm_sub_lt_add (hfg z hz)
     simpa [circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hfm hfa hf₀,
       circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hgm hga hg₀, ← Int.cast_finsum']
       using circleIntegral_logDeriv_congr_of_norm_sub_lt hr hfa hga hfg
@@ -186,7 +186,7 @@ theorem finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt
     ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt f z
       = ∑ᶠ z ∈ closedBall c r', analyticOrderNatAt f z :=
       .symm <| finsum_mem_analyticOrderNatAt_eq_of_subset hsub fun z hz ↦
-        ne_zero_left_of_norm_sub_lt_add (hann z hz)
+        left_ne_zero_of_norm_sub_lt_add (hann z hz)
     _ = ∑ᶠ z ∈ closedBall c r', analyticOrderNatAt g z := by
       refine finsum_mem_closedBall_analyticOrderNatAt_eq_of_analyticOnNhd ?_ ?_ fun z hz ↦ ?_
       · exact hf.differentiableOn.analyticOnNhd isOpen_ball |>.mono (closedBall_subset_ball hr'r)
@@ -195,6 +195,6 @@ theorem finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt
           fun h ↦ (mem_ball.1 h).ne (mem_sphere.1 hz)⟩
     _ = ∑ᶠ z ∈ closedBall c r, analyticOrderNatAt g z :=
       finsum_mem_analyticOrderNatAt_eq_of_subset hsub fun z hz ↦
-        ne_zero_right_of_norm_sub_lt_add (hann z hz)
+        right_ne_zero_of_norm_sub_lt_add (hann z hz)
 
 end Complex

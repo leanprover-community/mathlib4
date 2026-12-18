@@ -237,12 +237,6 @@ theorem finprod_congr_Prop {p q : Prop} {f : p → M} {g : q → M} (hpq : p = q
   subst q
   exact finprod_congr hfg
 
-@[to_additive]
-theorem finprod_eq_of_imp {p q : Prop} {f : p → M} {g : q → M} (hpq : p → q)
-    (hp : ∀ h : p, f h = g (hpq h)) (hq : ∀ h : q, ¬p → g h = 1) :
-    finprod f = finprod g := by
-  classical simp +contextual [finprod_eq_dif, dite_eq_iff, *, em]
-
 /-- To prove a property of a finite product, it suffices to prove that the property is
 multiplicative and holds on the factors. -/
 @[to_additive
