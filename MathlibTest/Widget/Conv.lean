@@ -3,6 +3,9 @@ module
 public import Lean.Elab.Tactic.ElabTerm
 public import Mathlib.Tactic.Widget.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Instead of testing `conv?` directly, we test the `insertEnterSyntax` function.
 This has the advantage of not having to run javascript in the tests,
