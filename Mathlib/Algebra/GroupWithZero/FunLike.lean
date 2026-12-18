@@ -12,9 +12,6 @@ import Mathlib.Algebra.Group.FunLike
 import Mathlib.Algebra.GroupWithZero.InjSurj
 import Mathlib.Algebra.GroupWithZero.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Group with zero instances for `FunLike` types
 In this file we define various instances related to `GroupWithZero` for `FunLike` types.
 There are two different variants: either the multiplication is given by composition or it is

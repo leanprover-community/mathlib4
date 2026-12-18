@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.ModEq
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pigeonhole principles
 

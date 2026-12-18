@@ -44,9 +44,9 @@ the codomain is not a field or even an integral domain.
 
 ## References
 
-* [Kleiman, *Misconceptions about $K_X$*][kleiman1979]
-* https://freedommathdance.blogspot.com/2012/11/misconceptions-about-kx.html
-* https://stacks.math.columbia.edu/tag/01X1
+* {cite "kleiman1979"}[S. L. Kleiman, _Misconceptions about $`K_X`_]
+* {url}`https://freedommathdance.blogspot.com/2012/11/misconceptions-about-kx.html`
+* {url}`https://stacks.math.columbia.edu/tag/01X1`
 -/
 
 @[expose] public section
@@ -81,7 +81,7 @@ variable [CommRing K]
 
 section Rec
 
-/-! ### Constructing `RatFunc`s and their induction principles -/
+/-! ## Constructing `RatFunc`s and their induction principles -/
 
 theorem ofFractionRing_injective : Function.Injective (ofFractionRing : _ → K⟮X⟯) :=
   fun _ _ => ofFractionRing.inj

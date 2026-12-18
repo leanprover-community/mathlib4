@@ -10,9 +10,6 @@ public import Mathlib.Algebra.GradedMonoid
 
 import Mathlib.Algebra.Ring.Associator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additively-graded multiplicative structures on `⨁ i, A i`
 

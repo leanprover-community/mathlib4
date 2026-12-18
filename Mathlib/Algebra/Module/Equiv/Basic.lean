@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Module.LinearMap.Basic
 public import Mathlib.Algebra.Module.LinearMap.End
 public import Mathlib.Algebra.Module.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further results on (semi)linear equivalences.
 -/
