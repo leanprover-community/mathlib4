@@ -70,7 +70,7 @@ def range [IsLocalRing R] [Nontrivial S] (f : R →+* S) : LocalSubring S :=
   .copy (map f (mk ⊤)) f.range (by ext x; congrm x ∈ $Set.image_univ.symm)
 
 @[simp]
-theorem range_id [IsLocalRing R] : range (RingHom.id R) = ⟨(⊤ : Subring R)⟩ := by
+theorem range_id [IsLocalRing R] : range (RingHom.id R) = ⟨⊤⟩ := by
   ext
   simp [Subring.copy_eq]
 
