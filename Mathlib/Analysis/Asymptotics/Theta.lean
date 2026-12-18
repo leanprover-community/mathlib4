@@ -6,8 +6,12 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Asymptotics.Lemmas
-public import Mathlib.Analysis.Asymptotics.Prod
 public import Mathlib.Analysis.Normed.Module.Basic
+
+import Mathlib.Analysis.Asymptotics.Prod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Asymptotic equivalence up to a constant
@@ -18,13 +22,11 @@ given by `f =Θ[l] g ↔ f =O[l] g ∧ g =O[l] f`.
 
 public section
 
-
 open Filter
 
 open scoped Topology
 
 namespace Asymptotics
-
 
 variable {α : Type*} {β : Type*} {E : Type*} {F : Type*} {G : Type*} {E' : Type*}
   {F' : Type*} {G' : Type*} {E'' : Type*} {F'' : Type*}
@@ -322,8 +324,8 @@ end Asymptotics
 
 namespace ContinuousOn
 
-variable {α E F : Type*} [NormedAddGroup E] [SeminormedAddGroup F] [TopologicalSpace α]
-  {s : Set α} {f : α → E} {c : F}
+variable {X E F : Type*} [NormedAddGroup E] [SeminormedAddGroup F] [TopologicalSpace X]
+  {s : Set X} {f : X → E} {c : F}
 
 protected theorem isTheta_principal
     (hf : ContinuousOn f s) (hs : IsCompact s) (hc : ‖c‖ ≠ 0) (hC : ∀ i ∈ s, f i ≠ 0) :

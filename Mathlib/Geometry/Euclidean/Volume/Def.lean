@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Geometry.Euclidean.Altitude
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Volume of a simplex
 
@@ -24,6 +27,7 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [Norme
 from the 0-th vertex.
 
 See also:
+
 * `Affine.Simplex.volume_eq_euclideanHausdorffMeasure_real_closedInterior` for connection between
   the definition and the Euclidean Hausdorff measure.
 * `Affine.Simplex.volume_eq` for the base-and-height formula from any vertex. -/

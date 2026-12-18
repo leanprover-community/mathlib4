@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Centers of semigroups, as subsemigroups.
 
@@ -21,8 +24,8 @@ We provide `Submonoid.center`, `AddSubmonoid.center`, `Subgroup.center`, `AddSub
 
 ## References
 
-* [Cabrera García and Rodríguez Palacios, Non-associative normed algebras. Volume 1]
-  [cabreragarciarodriguezpalacios2014]
+* {cite "cabreragarciarodriguezpalacios2014"}[M. Cabrera García, Á. Rodríguez Palacios,
+  _Non-associative normed algebras. Volume 1_]
 -/
 
 @[expose] public section
@@ -49,8 +52,8 @@ variable {M}
 /-- The center of a magma is commutative and associative. -/
 @[to_additive /-- The center of an additive magma is commutative and associative. -/]
 instance center.commSemigroup : CommSemigroup (center M) where
-  mul_assoc _ b _ := Subtype.ext <| b.2.mid_assoc _ _
-  mul_comm a _ := Subtype.ext <| a.2.comm _
+  mul_assoc _ b _ := Subtype.ext <| b.property.mid_assoc _ _
+  mul_comm a _ := Subtype.ext <| a.property.comm _
 
 end Mul
 

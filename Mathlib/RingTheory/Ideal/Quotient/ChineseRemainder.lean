@@ -6,8 +6,12 @@ Authors: Junyan Xu
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Module version of Chinese remainder theorem
 -/

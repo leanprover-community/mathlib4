@@ -5,10 +5,14 @@ Authors: Stefan Kebekus
 -/
 module
 
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.HasPrimitives
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Complex.HasPrimitives
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Analyticity of Harmonic Functions
@@ -42,7 +46,7 @@ theorem HarmonicAt.differentiableAt_complex_partial (hf : HarmonicAt f x) :
     smul_apply, smul_eq_mul]
   ring_nf
   rw [fderiv_clm_apply (by fun_prop) (by fun_prop), fderiv_clm_apply (by fun_prop) (by fun_prop)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero, zero_add,
+  simp only [fderiv_fun_const, ContinuousLinearMap.comp_zero, zero_add,
     ContinuousLinearMap.flip_apply, I_sq, neg_mul, one_mul, sub_neg_eq_add]
   rw [add_comm, sub_eq_add_neg]
   congr 1
@@ -99,10 +103,6 @@ theorem InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq {z : ℂ
     simp [HasDerivAt.deriv (hF.2 y hy), g]
   all_goals simp_all
 
-@[deprecated (since := "2026-03-03")]
-alias harmonic_is_realOfHolomorphic :=
-  InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_ball_re_eq
-
 /--
 If a function `f : ℂ → ℝ` is harmonic, then `f` is the real part of a holomorphic function.
 -/
@@ -131,10 +131,6 @@ theorem InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq {f : ℂ
       simp [(h₁F y).hasFDerivAt.restrictScalars ℝ |>.fderiv, g]
     · simp
   all_goals simp_all
-
-@[deprecated (since := "2026-03-03")]
-alias InnerProductSpace.harmonic_is_realOfHolomorphic_univ :=
-  InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq
 
 /-
 Harmonic functions are real analytic.

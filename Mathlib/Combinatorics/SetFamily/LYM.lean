@@ -5,12 +5,16 @@ Authors: Bhavik Mehta, Alena Gusakov, Yaël Dillies
 -/
 module
 
-import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Combinatorics.SetFamily.Shadow
+
+import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Ring.NNRat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-public import Mathlib.Combinatorics.SetFamily.Shadow
 import Mathlib.Data.Nat.Cast.Order.Ring
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem

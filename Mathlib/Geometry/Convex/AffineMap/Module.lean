@@ -5,9 +5,13 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Geometry.Convex.AffineMap.Defs
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The module of affine maps from a convex space to a module
@@ -36,19 +40,19 @@ variable [AddCommMonoid M] [Module R M] [ConvexSpace R M] [IsModuleConvexSpace R
 
 instance : Zero (ConvexSpace.AffineMap R X M) := ⟨.const 0⟩
 
-instance : IsZeroApply (ConvexSpace.AffineMap R X M) X M where
+instance : IsZeroApply (ConvexSpace.AffineMap R X M) where
 
 instance : Add (ConvexSpace.AffineMap R X M) where
   add f g := ⟨f + g, f.isAffineMap.add g.isAffineMap⟩
 
-instance : IsAddApply (ConvexSpace.AffineMap R X M) X M where
+instance : IsAddApply (ConvexSpace.AffineMap R X M) where
 
 section SMul
 variable [DistribSMul S M] [SMulCommClass S R M]
 
 instance : SMul S (ConvexSpace.AffineMap R X M) where smul s f := ⟨s • f, by fun_prop⟩
 
-instance : IsSMulApply S (ConvexSpace.AffineMap R X M) X M where
+instance : IsSMulApply S (ConvexSpace.AffineMap R X M) where
 
 variable {T : Type*} [DistribSMul T M] [SMulCommClass T R M]
 
@@ -81,12 +85,12 @@ variable [AddCommGroup M] [Module R M] [ConvexSpace R M] [IsModuleConvexSpace R 
 instance : Neg (ConvexSpace.AffineMap R X M) where
   neg f := ⟨-f, f.isAffineMap.neg⟩
 
-instance : IsNegApply (ConvexSpace.AffineMap R X M) X M where
+instance : IsNegApply (ConvexSpace.AffineMap R X M) where
 
 instance : Sub (ConvexSpace.AffineMap R X M) where
   sub f g := ⟨f - g, f.isAffineMap.sub g.isAffineMap⟩
 
-instance : IsSubApply (ConvexSpace.AffineMap R X M) X M where
+instance : IsSubApply (ConvexSpace.AffineMap R X M) where
 
 instance : AddCommGroup (ConvexSpace.AffineMap R X M) :=
   fast_instance% FunLike.addCommGroup

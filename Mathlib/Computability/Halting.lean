@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Computability.RE
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Computability theory and the halting problem
 
@@ -14,7 +17,8 @@ A universal partial recursive function, Rice's theorem, and the halting problem.
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 public section
@@ -28,7 +32,7 @@ namespace ComputablePred
 
 variable {α : Type*} [Primcodable α]
 
-/-- **Rice's Theorem** -/
+/-- *Rice's Theorem* -/
 theorem rice (C : Set (ℕ →. ℕ)) (h : ComputablePred fun c => eval c ∈ C) {f g} (hf : Nat.Partrec f)
     (hg : Nat.Partrec g) (fC : f ∈ C) : g ∈ C := by
   obtain ⟨_, h⟩ := h
@@ -47,7 +51,7 @@ theorem rice₂ (C : Set Code) (H : ∀ cf cg, eval cf = eval cg → (cf ∈ C �
       ⟨fun h =>
         or_iff_not_imp_left.2 fun C0 =>
           Set.eq_univ_of_forall fun cg =>
-            let ⟨cf, fC⟩ := Set.nonempty_iff_ne_empty.2 C0
+            let ⟨cf, fC⟩ := Set.ne_empty_iff_nonempty.1 C0
             (hC _).2 <|
               rice (eval '' C) (h.of_eq hC)
                 (Partrec.nat_iff.1 <| eval_part.comp (const cf) Computable.id)
@@ -60,7 +64,7 @@ theorem rice₂ (C : Set Code) (H : ∀ cf cg, eval cf = eval cg → (cf ∈ C �
 theorem halting_problem_re (n) : REPred fun c => (eval c n).Dom :=
   (eval_part.comp Computable.id (Computable.const _)).dom_re
 
-/-- The **Halting problem** is not computable -/
+/-- The *Halting problem* is not computable -/
 theorem halting_problem (n) : ¬ComputablePred fun c => (eval c n).Dom
   | h => rice { f | (f n).Dom } h Nat.Partrec.zero Nat.Partrec.none trivial
 

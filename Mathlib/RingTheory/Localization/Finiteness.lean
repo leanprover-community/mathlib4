@@ -5,24 +5,27 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.Algebra.Module.LocalizedModule.Int
-public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 public import Mathlib.RingTheory.Localization.Algebra
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 
-/-!
+import Mathlib.Algebra.Module.LocalizedModule.Int
+import Mathlib.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-!
 # Finiteness properties under localization
 
 In this file we establish behaviour of `Module.Finite` under localizations.
 
 ## Main results
 
-- `Module.Finite.of_isLocalizedModule`: If `M` is a finite `R`-module,
+* `Module.Finite.of_isLocalizedModule`: If `M` is a finite `R`-module,
   `S` is a submonoid of `R`, `Rₚ` is the localization of `R` at `S`
   and `Mₚ` is the localization of `M` at `S`, then `Mₚ` is a finite
   `Rₚ`-module.
-- `Module.Finite.of_localizationSpan_finite`: If `M` is an `R`-module
+* `Module.Finite.of_localizationSpan_finite`: If `M` is an `R`-module
   and `{ r }` is a finite set generating the unit ideal such that
   `Mᵣ` is a finite `Rᵣ`-module for each `r`, then `M` is a finite `R`-module.
 
@@ -30,7 +33,6 @@ In this file we establish behaviour of `Module.Finite` under localizations.
 
 * Move the results that `Module.Finite` over a semilocal ring is a local property from
   `Mathlib/RingTheory/LocalProperties/Semilocal.lean` to this file.
-
 -/
 
 public section
@@ -200,7 +202,7 @@ theorem of_localizationSpan_finite' (t : Finset R) (ht : Ideal.span (t : Set R) 
     Module.Finite R M := by
   classical
   constructor
-  choose s₁ s₂ using (fun g ↦ (H g).1)
+  choose s₁ s₂ using (fun g ↦ (H g).fg_top)
   let sf := fun x : t ↦
     IsLocalizedModule.finsetIntegerMultiple (Submonoid.powers x.val) (f x) (s₁ x)
   use t.attach.biUnion sf
@@ -282,15 +284,15 @@ lemma of_localizationSpan' (s : Set R) (hs : Ideal.span (s : Set R) = ⊤)
     [∀ (g : s), IsLocalization.Away g.val (Rₚ g)]
     [∀ (g : s), Module (Rₚ g) (Mₚ g)] [∀ (g : s), IsScalarTower R (Rₚ g) (Mₚ g)]
     (ϕ : ∀ (g : s), M →ₗ[R] Mₚ g) [∀ (g : s), IsLocalizedModule (Submonoid.powers g.val) (ϕ g)]
-    (H : ∀ (g : s), (N.localized' (Rₚ g) (Submonoid.powers g.1) (ϕ g)).FG) :
+    (H : ∀ (g : s), (N.localized' (Rₚ g) (Submonoid.powers g.val) (ϕ g)).FG) :
     N.FG := by
   simp [← Module.Finite.iff_fg, Module.Finite.of_localizationSpan' s hs
-    (fun g ↦ N.toLocalized' (Rₚ g) (Submonoid.powers g.1) (ϕ g))
+    (fun g ↦ N.toLocalized' (Rₚ g) (Submonoid.powers g.val) (ϕ g))
     (fun g ↦ Module.Finite.iff_fg.mpr (H g))]
 
 lemma of_localizationSpan (s : Set R) (hs : Ideal.span (s : Set R) = ⊤)
-    (H : ∀ (g : s), (localized (Submonoid.powers g.1) N).FG) : N.FG :=
-  N.of_localizationSpan' s hs (fun g ↦ LocalizedModule.mkLinearMap (Submonoid.powers g.1) M) H
+    (H : ∀ (g : s), (localized (Submonoid.powers g.val) N).FG) : N.FG :=
+  N.of_localizationSpan' s hs (fun g ↦ LocalizedModule.mkLinearMap (Submonoid.powers g.val) M) H
 
 variable (R' : Type*) [CommSemiring R'] [Algebra R R']
   {M' : Type*} [AddCommMonoid M'] [Module R M'] [Module R' M'] [IsScalarTower R R' M']

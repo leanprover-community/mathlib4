@@ -5,9 +5,13 @@ Authors: Alena Gusakov, Jeremy Tan
 -/
 module
 
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Diam
+
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Strongly regular graphs
@@ -30,7 +34,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Diam
 -/
 
 public section
-
 
 open Finset
 

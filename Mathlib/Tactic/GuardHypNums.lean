@@ -5,10 +5,16 @@ Authors: Robert Y. Lewis
 -/
 module
 
-import Mathlib.Init
 public meta import Lean.Elab.Tactic.Basic
 
+import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
+# The `guard_hyp_nums` tactic
+
 A tactic stub file for the `guard_hyp_nums` tactic.
 -/
 

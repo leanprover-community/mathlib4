@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.WLOG
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1988 Q6 and constant descent Vieta jumping
 
@@ -119,8 +122,7 @@ theorem constant_descent_vieta_jumping (x y : ℕ) {claim : Prop} {H : ℕ → �
       solve_by_elim
   -- To finish the main proof, we need to show that the exceptional locus is nonempty.
   -- So we assume that the exceptional locus is empty, and work towards deriving a contradiction.
-  rw [Set.nonempty_iff_ne_empty]
-  intro exceptional_empty
+  by_contra! exceptional_empty
   -- Observe that S is nonempty.
   have S_nonempty : S.Nonempty := by
     -- It contains the image of p.
@@ -190,8 +192,8 @@ end Imo1988Q6
 
 open Imo1988Q6
 
-/-- Question 6 of IMO1988. If a and b are two natural numbers
-such that a*b+1 divides a^2 + b^2, show that their quotient is a perfect square. -/
+/-- Question 6 of IMO1988. If `a` and `b` are two natural numbers
+such that `a * b + 1` divides $`a ^ 2 + b ^ 2`, show that their quotient is a perfect square. -/
 theorem imo1988_q6 {a b : ℕ} (h : a * b + 1 ∣ a ^ 2 + b ^ 2) :
     ∃ d, d ^ 2 = (a ^ 2 + b ^ 2) / (a * b + 1) := by
   rcases h with ⟨k, hk⟩

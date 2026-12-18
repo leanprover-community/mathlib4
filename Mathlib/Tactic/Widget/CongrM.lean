@@ -5,10 +5,13 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Tactic.Widget.SelectPanelUtils
-import ProofWidgets.Component.Basic
-import ProofWidgets.Component.OfRpcMethod
 public meta import ProofWidgets.Component.Basic
+public import Mathlib.Tactic.Widget.SelectPanelUtils
+
+meta import ProofWidgets.Component.OfRpcMethod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # CongrM widget
 
@@ -20,8 +23,7 @@ public meta section
 
 open Lean Meta Server ProofWidgets
 
-
-/-! ### CongrM widget -/
+/-! ## CongrM widget -/
 
 /-- Return the link text and inserted text above and below of the congrm widget. -/
 @[nolint unusedArguments]

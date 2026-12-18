@@ -6,7 +6,11 @@ Authors: Fabrizio Barroero, Laura Capuano, Amos Turchet
 module
 
 public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Data.Pi.Interval
+
+import Mathlib.Data.Pi.Interval
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Siegel's Lemma
@@ -18,18 +22,18 @@ coefficients.
 
 ## Main results
 
-- `exists_ne_zero_int_vec_norm_le`: Given a non-zero `m × n` matrix `A` with `m < n` the linear
+* `exists_ne_zero_int_vec_norm_le`: Given a non-zero `m × n` matrix `A` with `m < n` the linear
   system it determines has a non-zero integer solution `t` with
   `‖t‖ ≤ ((n * ‖A‖) ^ ((m : ℝ) / (n - m)))`
 
 ## Notation
 
-- `‖_‖ ` : Matrix.seminormedAddCommGroup is the sup norm, the maximum of the absolute values of
+* `‖_‖ ` : Matrix.seminormedAddCommGroup is the sup norm, the maximum of the absolute values of
   the entries of the matrix
 
 ## References
 
-See [M. Hindry and J. Silverman, Diophantine Geometry: an Introduction][hindrysilverman00].
+See {cite "hindrysilverman00"}[M. Hindry and J. Silverman, Diophantine Geometry: an Introduction].
 -/
 
 public section
@@ -108,7 +112,7 @@ lemma one_le_norm_A_of_ne_zero (hA : A ≠ 0) : 1 ≤ ‖A‖ := by
     1 ≤ ‖A i j‖ := by
       rw [Int.norm_eq_abs, ← Int.cast_abs, ← Int.cast_one, Int.cast_le]
       exact Int.one_le_abs hij
-    _ ≤ ‖A‖ := norm_entry_le_entrywise_sup_norm A
+    _ ≤ ‖A‖ := norm_apply_le_norm A
 
 -- # Step 2: #S < #T
 
@@ -133,7 +137,7 @@ private lemma card_S_lt_card_T [DecidableEq α] [DecidableEq β]
         simp_rw [h1, ← Finset.sum_add_distrib, ← mul_add, mul_comm (max 1 ‖A‖), ← Int.cast_add]
         gcongr with j _
         rw [posPart_add_negPart (A i j), Int.cast_abs]
-        exact le_trans (norm_entry_le_entrywise_sup_norm A) (le_max_right ..)
+        exact le_trans (norm_apply_le_norm A) (le_max_right ..)
   _ = (n * max 1 ‖A‖ * B + 1) ^ m := by simp
   _ ≤ (n * max 1 ‖A‖) ^ m * (B + 1) ^ m := by
         rw [← mul_pow, mul_add, mul_one]

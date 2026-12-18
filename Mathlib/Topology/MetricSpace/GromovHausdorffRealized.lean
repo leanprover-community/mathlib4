@@ -5,9 +5,13 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.MetricSpace.Gluing
+
+import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The Gromov-Hausdorff distance is realized
@@ -33,7 +37,6 @@ space structure on `X ⊕ Y`. The corresponding metric quotient is `OptimalGHCou
 
 @[expose] public section
 
-
 noncomputable section
 
 universe u v w
@@ -47,7 +50,6 @@ attribute [local instance] metricSpaceSum
 
 namespace GromovHausdorff
 
-
 section GromovHausdorffRealized
 
 /-! This section shows that the Gromov-Hausdorff distance
@@ -58,7 +60,6 @@ theorem. The existence of a minimizer follows. -/
 section Definitions
 
 variable (X : Type u) (Y : Type v) [MetricSpace X] [MetricSpace Y]
-
 
 set_option backward.privateInPublic true in
 private abbrev ProdSpaceFun : Type _ :=
@@ -90,7 +91,8 @@ def candidates : Set (ProdSpaceFun X Y) :=
       ∀ x y, f (x, y) ≤ maxVar X Y }
 
 set_option backward.privateInPublic true in
-/-- Version of the set of candidates in bounded_continuous_functions, to apply Arzela-Ascoli. -/
+/-- Version of the set of candidates in {name}`BoundedContinuousFunction`, to apply
+Arzela-Ascoli. -/
 private def candidatesB : Set (Cb X Y) :=
   { f : Cb X Y | (f : _ → ℝ) ∈ candidates X Y }
 

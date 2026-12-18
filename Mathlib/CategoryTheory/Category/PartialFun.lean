@@ -6,8 +6,11 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.CategoryTheory.Category.Pointed
-public import Mathlib.Data.PFun
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
+public import Mathlib.Data.PFun
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The category of types with partial functions
@@ -25,8 +28,8 @@ constructive.
 
 ## References
 
-* [nLab, *The category of sets and partial functions*]
-  (https://ncatlab.org/nlab/show/partial+function)
+* [nLab,
+  _The category of sets and partial functions_](https://ncatlab.org/nlab/show/partial+function)
 -/
 
 @[expose] public section
@@ -134,7 +137,7 @@ noncomputable def partialFunEquivPointed : PartialFun.{u} ≌ Pointed where
   inverse := pointedToPartialFun
   unitIso := NatIso.ofComponents (fun X => PartialFun.Iso.mk
       { toFun := fun a => ⟨some a, some_ne_none a⟩
-        invFun := fun a => Option.get _ (Option.ne_none_iff_isSome.1 a.2)
+        invFun := fun a => Option.get _ (Option.ne_none_iff_isSome.1 a.property)
         left_inv := fun _ => Option.get_some _ _
         right_inv := fun a => by simp only [some_get, Subtype.coe_eta] })
       fun f =>

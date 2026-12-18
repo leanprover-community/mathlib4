@@ -5,10 +5,14 @@ Authors: Kyle Miller
 -/
 module
 
-public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.ULift
+public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Set.NAry
+
+import Mathlib.Data.ULift
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Finiteness of products
@@ -79,7 +83,7 @@ variable {γ : Type*}
 
 namespace Set
 
-/-! ### Fintype instances
+/-! ## Fintype instances
 
 Every instance here should have a corresponding `Set.Finite` constructor in the next section.
 -/
@@ -103,7 +107,7 @@ end FintypeInstances
 
 end Set
 
-/-! ### Finite instances
+/-! ## Finite instances
 
 There is seemingly some overlap between the following instances and the `Fintype` instances
 in `Mathlib.Data.Set.Finite.Basic`. While every `Fintype` instance gives a `Finite` instance, those
@@ -113,7 +117,6 @@ to be able to generally apply.
 Some set instances do not appear here since they are consequences of others, for example
 `Subtype.Finite` for subsets of a finite type.
 -/
-
 
 namespace Finite.Set
 
@@ -130,7 +133,7 @@ end Finite.Set
 
 namespace Set
 
-/-! ### Constructors for `Set.Finite`
+/-! ## Constructors for `Set.Finite`
 
 Every constructor here should have a corresponding `Fintype` instance in the previous section
 (or in the `Fintype` module).
@@ -138,7 +141,6 @@ Every constructor here should have a corresponding `Fintype` instance in the pre
 The implementation of these constructors ideally should be no more than `Set.toFinite`,
 after possibly setting up some `Fintype` and classical `Decidable` instances.
 -/
-
 
 section SetFiniteConstructors
 
@@ -189,7 +191,7 @@ end Prod
 
 end SetFiniteConstructors
 
-/-! ### Properties -/
+/-! ## Properties -/
 
 theorem Finite.toFinset_prod {s : Set α} {t : Set β} (hs : s.Finite) (ht : t.Finite) :
     hs.toFinset ×ˢ ht.toFinset = (hs.prod ht).toFinset :=
@@ -204,7 +206,7 @@ theorem finite_image_fst_and_snd_iff {s : Set (α × β)} :
   ⟨fun h => (h.1.prod h.2).subset fun _ h => ⟨mem_image_of_mem _ h, mem_image_of_mem _ h⟩,
     fun h => ⟨h.image _, h.image _⟩⟩
 
-/-! ### Infinite sets -/
+/-! ## Infinite sets -/
 
 variable {s t : Set α}
 

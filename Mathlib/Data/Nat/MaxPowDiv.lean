@@ -5,8 +5,10 @@ Authors: Matthew Robert Ballard, Yury Kudryashov
 -/
 module
 
-
 import Mathlib.Data.Nat.Notation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The maximal power of one natural number dividing another
@@ -28,7 +30,7 @@ namespace Nat
 Find largest `k : ℕ` such that `p ^ k ∣ n` for any `p : ℕ`, as well as the ratio `n / p ^ k`.
 
 The implementation recurses from `(p, n)` to `(p * p, n)`,
-so the recursion depth is $$O(\log(\nu_p(n)))$$, thus it is $$O(\log(\log(n)))$$.
+so the recursion depth is $$`O(\log(\nu_p(n)))`, thus it is $$`O(\log(\log(n)))`.
 -/
 def maxPowDvdDiv (p n : ℕ) : ℕ × ℕ :=
   if H : 1 < p ∧ n ≠ 0 then
@@ -96,7 +98,7 @@ theorem divMaxPow_zero_left (p : ℕ) : divMaxPow 0 p = 0 := by simp [divMaxPow]
 theorem not_dvd_divMaxPow {p n : ℕ} (hp : 1 < p) (hn : n ≠ 0) : ¬p ∣ divMaxPow n p := by
   simp [divMaxPow, maxPowDvdDiv, maxPowDvdDiv.go_spec, *]
 
-private theorem pow_dvd_iff_le_of_spec {p k n a b : ℕ} (hp : 1 < p) (hn : n ≠ 0)
+private theorem pow_dvd_iff_le_of_spec {p k n a b : ℕ} (hp : 1 < p)
     (hab : p ^ a * b = n) (hb : ¬p ∣ b) : p ^ k ∣ n ↔ k ≤ a := by
   subst hab
   cases Nat.lt_or_ge a k with

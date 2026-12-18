@@ -5,9 +5,12 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Hypercover.Homotopy
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
+public import Mathlib.CategoryTheory.Sites.Hypercover.Homotopy
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Saturation of a `0`-hypercover

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.AbsoluteValue.Euclidean
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute value on polynomials over a finite field.
 
@@ -21,13 +24,12 @@ to `q ^ degree p` (where `q ^ degree 0 = 0`) is an absolute value.
   to `q ^ degree p` (where `q ^ degree 0 = 0`)
 
 ## Main results
+
 * `Polynomial.cardPowDegree_isEuclidean`: `cardPowDegree` respects the
   Euclidean domain structure on the ring of polynomials
-
 -/
 
 @[expose] public section
-
 
 namespace Polynomial
 
@@ -37,9 +39,11 @@ open AbsoluteValue
 
 open Polynomial
 
-/-- `cardPowDegree` is the absolute value on `𝔽_q[t]` sending `f` to `q ^ degree f`.
+/--
+`cardPowDegree` is the absolute value on `𝔽_q[t]` sending `f` to `q ^ degree f`.
 
-`cardPowDegree 0` is defined to be `0`. -/
+`cardPowDegree 0` is defined to be `0`.
+-/
 noncomputable def cardPowDegree : AbsoluteValue Fq[X] ℤ :=
   have card_pos : 0 < Fintype.card Fq := Fintype.card_pos_iff.mpr inferInstance
   have pow_pos : ∀ n, 0 < (Fintype.card Fq : ℤ) ^ n := fun n =>
@@ -77,9 +81,11 @@ theorem cardPowDegree_apply [DecidableEq Fq] (p : Fq[X]) :
 theorem cardPowDegree_zero : cardPowDegree (0 : Fq[X]) = 0 := rfl
 
 @[simp]
-theorem cardPowDegree_nonzero (p : Fq[X]) (hp : p ≠ 0) :
+theorem cardPowDegree_of_ne_zero (p : Fq[X]) (hp : p ≠ 0) :
     cardPowDegree p = (Fintype.card Fq : ℤ) ^ p.natDegree :=
   ite_eq_right hp
+
+@[deprecated (since := "2026-10-13")] alias cardPowDegree_nonzero := cardPowDegree_of_ne_zero
 
 theorem cardPowDegree_isEuclidean : IsEuclidean (cardPowDegree : AbsoluteValue Fq[X] ℤ) :=
   have card_pos : 0 < Fintype.card Fq := Fintype.card_pos_iff.mpr inferInstance

@@ -14,6 +14,9 @@ public import Mathlib.Topology.MetricSpace.Equicontinuity
 
 import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology induced by a family of seminorms
 
@@ -26,11 +29,11 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 * `WithSeminorms p`, when `p` is a family of seminorms on `E`, is a proposition expressing that the
   (existing) topology on `E` is induced by the seminorms `p`.
 * `IsNormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* `𝕜`-seminorm
+  by _some_ `𝕜`-seminorm
 * `PolynormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
-  by *some* family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
+  by _some_ family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
   `LocallyConvexSpace 𝕜 E`.
-  The terminology is inspired by N. Bourbaki, *Variétés différentielles et analytiques*. However,
+  The terminology is inspired by N. Bourbaki, _Variétés différentielles et analytiques_. However,
   unlike Bourbaki, we do not ask seminorms to be ultrametric when `𝕜` is ultrametric.
 
 ## Main statements
@@ -44,6 +47,7 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 If `E` and `F` are topological vector space with the topology induced by a family of seminorms, then
 we have a direct method to prove that a linear map is continuous:
+
 * `Seminorm.continuous_from_bounded`: A bounded linear map `f : E →ₗ[𝕜] F` is continuous.
 
 If the topology of a space `E` is induced by a family of seminorms, then we can characterize von
@@ -59,6 +63,8 @@ Neumann boundedness in terms of that seminorm family. Together with
 
 seminorm, locally convex
 -/
+
+open scoped Finset
 
 @[expose] public section
 
@@ -264,7 +270,7 @@ theorem isBounded_sup {p : ι → Seminorm 𝕜 E} {q : ι' → Seminorm 𝕜₂
   obtain rfl | _ := s'.eq_empty_or_nonempty
   · exact ⟨1, ∅, by simp [Seminorm.bot_eq_zero]⟩
   choose fₛ fC hf using hf
-  use s'.card • s'.sup fC, Finset.biUnion s' fₛ
+  use #s' • s'.sup fC, Finset.biUnion s' fₛ
   have hs : ∀ i : ι', i ∈ s' → (q i).comp f ≤ s'.sup fC • (Finset.biUnion s' fₛ).sup p := by
     intro i hi
     refine (hf i).trans (IsOrderedSMul.smul_le_smul (Finset.le_sup hi) ?_)
@@ -288,7 +294,7 @@ structure WithSeminorms (p : SeminormFamily 𝕜 E ι) [topology : TopologicalSp
 
 variable (𝕜 E) in
 /-- A topological vector space `E` is **normable** over `𝕜` if its topology is induced by
-*some* `𝕜`-seminorm. Note that this does not imply that the space is Hausdorff.
+_some_ `𝕜`-seminorm. Note that this does not imply that the space is Hausdorff.
 To endow such a space with a normed space structure with the same topology, use:
 ```
   let : SeminormedAddCommGroup E := IsNormableSpace.toSeminormedAddCommGroup 𝕜 E
@@ -300,23 +306,23 @@ class IsNormableSpace [topology : TopologicalSpace E] where
 
 variable (𝕜 E) in
 /-- A topological vector space `E` is **polynormable** over `𝕜` if its topology is induced by
-*some* family of `𝕜`-seminorms. Equivalently, its topology is induced by *all* its continuous
+_some_ family of `𝕜`-seminorms. Equivalently, its topology is induced by _all_ its continuous
 seminorm.
 
 If `𝕜` is `RCLike`, this is equivalent to `LocallyConvexSpace 𝕜 E`. -/
 class PolynormableSpace [topology : TopologicalSpace E] where
-  withSeminorms' : WithSeminorms (fun p : {p : Seminorm 𝕜 E // Continuous p} ↦ p.1)
+  withSeminorms' : WithSeminorms (fun p : {p : Seminorm 𝕜 E // Continuous p} ↦ p.val)
 
 theorem WithSeminorms.withSeminorms_eq {p : SeminormFamily 𝕜 E ι} [t : TopologicalSpace E]
     (hp : WithSeminorms p) : t = p.moduleFilterBasis.topology :=
-  hp.1
+  hp.topology_eq_withSeminorms
 
 variable [TopologicalSpace E]
 variable {p : SeminormFamily 𝕜 E ι}
 
 variable (𝕜 E) in
 theorem PolynormableSpace.withSeminorms [PolynormableSpace 𝕜 E] :
-    WithSeminorms (fun p : {p : Seminorm 𝕜 E // Continuous p} ↦ p.1) :=
+    WithSeminorms (fun p : {p : Seminorm 𝕜 E // Continuous p} ↦ p.val) :=
   PolynormableSpace.withSeminorms'
 
 theorem WithSeminorms.isTopologicalAddGroup (hp : WithSeminorms p) : IsTopologicalAddGroup E := by
@@ -327,9 +333,11 @@ theorem WithSeminorms.isTopologicalAddGroup (hp : WithSeminorms p) : IsTopologic
 alias WithSeminorms.topologicalAddGroup := WithSeminorms.isTopologicalAddGroup
 
 variable (𝕜 E) in
-/-- A polynormable space is a topological additive group.
+/--
+A polynormable space is a topological additive group.
 
-This cannot be an instance, because `𝕜` can't be inferred. -/
+This cannot be an instance, because `𝕜` can't be inferred.
+-/
 theorem PolynormableSpace.isTopologicalAddGroup [PolynormableSpace 𝕜 E] :
     IsTopologicalAddGroup E :=
   PolynormableSpace.withSeminorms 𝕜 E |>.isTopologicalAddGroup
@@ -346,7 +354,7 @@ instance PolynormableSpace.continuousSMul [PolynormableSpace 𝕜 E] :
 
 theorem WithSeminorms.hasBasis (hp : WithSeminorms p) :
     (𝓝 (0 : E)).HasBasis (fun s : Set E => s ∈ p.basisSets) id := by
-  rw [congr_fun (congr_arg (@nhds E) hp.1) 0]
+  rw [congr_fun (congr_arg (@nhds E) hp.topology_eq_withSeminorms) 0]
   exact AddGroupFilterBasis.nhds_zero_hasBasis _
 
 theorem WithSeminorms.hasBasis_zero_ball (hp : WithSeminorms p) :
@@ -365,7 +373,7 @@ theorem PolynormableSpace.hasBasis_zero_ball [PolynormableSpace 𝕜 E] :
     use r⁻¹.toNNReal • (s.sup (↑))
     constructor
     · have := PolynormableSpace.isTopologicalAddGroup
-      exact (Seminorm.continuous_finsetSup fun t ht ↦ t.2).const_smul _
+      exact (Seminorm.continuous_finsetSup fun t ht ↦ t.property).const_smul _
     · rw [ball_smul, Real.coe_toNNReal, one_div, inv_inv] <;>
       positivity
   · intro p p_cont
@@ -383,6 +391,30 @@ theorem WithSeminorms.hasBasis_ball (hp : WithSeminorms p) {x : E} :
   have : (sr.fst.sup p).ball (x +ᵥ (0 : E)) sr.snd = x +ᵥ (sr.fst.sup p).ball 0 sr.snd :=
     Eq.symm (Seminorm.vadd_ball (sr.fst.sup p))
   rwa [vadd_eq_add, add_zero] at this
+
+theorem WithSeminorms.hasBasis_zero_ball_of_directed [Nonempty ι] (hp : WithSeminorms p)
+    (hp_dir : Directed (· ≤ ·) p) :
+    (𝓝 (0 : E)).HasBasis (fun ir : ι × ℝ ↦ 0 < ir.2) fun ir ↦ (p ir.1).ball 0 ir.2 := by
+  refine hp.hasBasis_zero_ball.to_hasBasis ?_ ?_
+  · rintro ⟨s, r⟩ (hr : 0 < r)
+    obtain ⟨i, hi⟩ := hp_dir.finset_le s
+    exact ⟨(i, r), hr, ball_antitone (Finset.sup_le hi)⟩
+  · rintro ⟨i, r⟩ (hr : 0 < r)
+    exact ⟨({i}, r), hr, by simp⟩
+
+theorem WithSeminorms.hasBasis_zero_closedBall (hp : WithSeminorms p) :
+    (𝓝 (0 : E)).HasBasis
+    (fun sr : Finset ι × ℝ ↦ 0 < sr.2) fun sr ↦ (sr.1.sup p).closedBall 0 sr.2 :=
+  hp.hasBasis_zero_ball.to_hasBasis
+    (fun i hi ↦ ⟨(i.1, i.2 / 2), half_pos hi, fun _ (hx : _ ≤ _) ↦ hx.trans_lt (half_lt_self hi)⟩)
+    fun i hi ↦ ⟨i, hi, ball_subset_closedBall _ 0 i.2⟩
+
+theorem WithSeminorms.hasBasis_zero_closedBall_of_directed [Nonempty ι] (hp : WithSeminorms p)
+    (hp_dir : Directed (· ≤ ·) p) :
+    (𝓝 (0 : E)).HasBasis (fun ir : ι × ℝ ↦ 0 < ir.2) fun ir ↦ (p ir.1).closedBall 0 ir.2 :=
+  (hp.hasBasis_zero_ball_of_directed hp_dir).to_hasBasis
+    (fun i hi ↦ ⟨(i.1, i.2 / 2), half_pos hi, fun _ (hx : _ ≤ _) ↦ hx.trans_lt (half_lt_self hi)⟩)
+    fun i hi ↦ ⟨i, hi, ball_subset_closedBall _ 0 i.2⟩
 
 /-- The `x`-neighbourhoods of a space whose topology is induced by a family of seminorms
 are exactly the sets which contain seminorm balls around `x`. -/
@@ -413,7 +445,7 @@ theorem WithSeminorms.T1_of_separating (hp : WithSeminorms p)
 /-- A family of seminorms inducing a T₁ topology is separating. -/
 theorem WithSeminorms.separating_of_T1 [T1Space E] (hp : WithSeminorms p) (x : E) (hx : x ≠ 0) :
     ∃ i, p i x ≠ 0 := by
-  have := ((t1Space_TFAE E).out 1 10).mp (inferInstance : T1Space E)
+  have := ((t1Space_tfae E).out 1 10).mp (inferInstance : T1Space E)
   by_contra! h
   refine hx (this ?_)
   rw [hp.hasBasis_zero_ball.specializes_iff]
@@ -434,9 +466,11 @@ section Tendsto
 variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 variable {p : SeminormFamily 𝕜 E ι}
 
-/-- Convergence along filters for `WithSeminorms`.
+/--
+Convergence along filters for `WithSeminorms`.
 
-Variant with `Finset.sup`. -/
+Variant with `Finset.sup`.
+-/
 theorem WithSeminorms.tendsto_nhds' (hp : WithSeminorms p) (u : F → E) {f : Filter F} (y₀ : E) :
     Filter.Tendsto u f (𝓝 y₀) ↔
     ∀ (s : Finset ι) (ε), 0 < ε → ∀ᶠ x in f, s.sup p (u x - y₀) < ε := by
@@ -514,6 +548,11 @@ theorem WithSeminorms.continuous_seminorm {p : SeminormFamily 𝕜 E ι} (hp : W
   have := hp.isTopologicalAddGroup
   rw [p.withSeminorms_iff_topologicalSpace_eq_iInf.mp hp]
   exact continuous_iInf_dom (@continuous_norm _ (p i).toSeminormedAddGroup)
+
+theorem WithSeminorms.continuous_finsetSup_seminorm {p : SeminormFamily 𝕜 E ι}
+    (hp : WithSeminorms p) (s : Finset ι) : Continuous (s.sup p : Seminorm 𝕜 E) :=
+  have := hp.isTopologicalAddGroup
+  Seminorm.continuous_finsetSup fun i _ ↦ hp.continuous_seminorm i
 
 theorem WithSeminorms.toPolynormableSpace {p : SeminormFamily 𝕜 E ι} (hp : WithSeminorms p) :
     PolynormableSpace 𝕜 E where
@@ -766,16 +805,10 @@ theorem continuous_of_continuous_comp {q : SeminormFamily 𝕝₂ F ι'} [Topolo
   convert! (hf i).continuousAt.tendsto
   exact (map_zero _).symm
 
-@[deprecated (since := "2026-03-09")]
-alias _root_.Seminorm.continuous_of_continuous_comp := continuous_of_continuous_comp
-
 theorem continuous_iff_continuous_comp {q : SeminormFamily 𝕝₂ F ι'} [TopologicalSpace E]
     [IsTopologicalAddGroup E] [TopologicalSpace F] (hq : WithSeminorms q) (f : E →ₛₗ[τ₁₂] F) :
     Continuous f ↔ ∀ i, Continuous ((q i).comp f) :=
   ⟨fun h i => (hq.continuous_seminorm i).comp h, continuous_of_continuous_comp hq f⟩
-
-@[deprecated (since := "2026-03-09")]
-alias _root_.Seminorm.continuous_iff_continuous_comp := continuous_iff_continuous_comp
 
 theorem continuous_of_isBounded {p : SeminormFamily 𝕝 E ι} {q : SeminormFamily 𝕝₂ F ι'}
     {_ : TopologicalSpace E} (hp : WithSeminorms p) {_ : TopologicalSpace F} (hq : WithSeminorms q)
@@ -786,9 +819,6 @@ theorem continuous_of_isBounded {p : SeminormFamily 𝕝 E ι} {q : SeminormFami
   rw [← finset_sup_smul] at hC
   exact continuous_of_le
     (continuous_finsetSup fun i _ ↦ (hp.continuous_seminorm i).const_smul C) hC
-
-@[deprecated (since := "2026-03-09")]
-alias _root_.Seminorm.continuous_from_bounded := continuous_of_isBounded
 
 theorem continuous_normedSpace_rng (F) [SeminormedAddCommGroup F] [NormedSpace 𝕝₂ F]
     [TopologicalSpace E] {p : ι → Seminorm 𝕝 E} (hp : WithSeminorms p)
@@ -809,9 +839,6 @@ theorem continuous_real_rng [Module ℝ E] [TopologicalSpace E] {p : ι → Semi
   obtain ⟨s, C, hC⟩ := hf
   exact continuous_normedSpace_rng ℝ hp f ⟨s, C, abs_le_of_le hC⟩
 
-@[deprecated (since := "2026-03-09")]
-alias _root_.Seminorm.cont_withSeminorms_normedSpace := continuous_normedSpace_rng
-
 theorem continuous_normedSpace_dom (E) [SeminormedAddCommGroup E] [NormedSpace 𝕝 E]
     [TopologicalSpace F] {q : ι → Seminorm 𝕝₂ F} (hq : WithSeminorms q)
     (f : E →ₛₗ[τ₁₂] F) (hf : ∀ i : ι, ∃ C : ℝ≥0, (q i).comp f ≤ C • normSeminorm 𝕝 E) :
@@ -819,12 +846,10 @@ theorem continuous_normedSpace_dom (E) [SeminormedAddCommGroup E] [NormedSpace �
   rw [← Seminorm.const_isBounded Unit] at hf
   exact continuous_of_isBounded (norm_withSeminorms 𝕝 E) hq f hf
 
-@[deprecated (since := "2026-03-09")]
-alias _root_.Seminorm.cont_normedSpace_to_withSeminorms := continuous_normedSpace_dom
-
 /-- Let `E` and `F` be two topological vector spaces over a `NontriviallyNormedField`, and assume
 that the topology of `F` is generated by some family of seminorms `q`. For a family `f` of linear
 maps from `E` to `F`, the following are equivalent:
+
 * `f` is equicontinuous at `0`.
 * `f` is equicontinuous.
 * `f` is uniformly equicontinuous.
@@ -834,8 +859,9 @@ maps from `E` to `F`, the following are equivalent:
 
 In particular, if you can determine all continuous seminorms on `E`, that gives you a complete
 characterization of equicontinuity for linear maps from `E` to `F`. For example `E` and `F` are
-both normed spaces, you get `NormedSpace.equicontinuous_TFAE`. -/
-protected theorem equicontinuous_TFAE {κ : Type*}
+both normed spaces, you get `NormedSpace.equicontinuous_tfae`.
+-/
+protected theorem equicontinuous_tfae {κ : Type*}
     {q : SeminormFamily 𝕜₂ F ι'} [UniformSpace E] [IsUniformAddGroup E] [u : UniformSpace F]
     [hu : IsUniformAddGroup F] (hq : WithSeminorms q) [ContinuousSMul 𝕜 E]
     (f : κ → E →ₛₗ[σ₁₂] F) : TFAE
@@ -875,13 +901,16 @@ protected theorem equicontinuous_TFAE {κ : Type*}
       Eventually.of_forall fun x k ↦ by simpa using! hfp k x
   tfae_finish
 
+@[deprecated (since := "2026-10-27")]
+protected alias equicontinuous_TFAE := WithSeminorms.equicontinuous_tfae
+
 theorem uniformEquicontinuous_iff_exists_continuous_seminorm {κ : Type*}
     {q : SeminormFamily 𝕜₂ F ι'} [UniformSpace E] [IsUniformAddGroup E] [u : UniformSpace F]
     [IsUniformAddGroup F] (hq : WithSeminorms q) [ContinuousSMul 𝕜 E]
     (f : κ → E →ₛₗ[σ₁₂] F) :
     UniformEquicontinuous ((↑) ∘ f) ↔
     ∀ i, ∃ p : Seminorm 𝕜 E, Continuous p ∧ ∀ k, (q i).comp (f k) ≤ p :=
-  (hq.equicontinuous_TFAE f).out 3 4
+  (hq.equicontinuous_tfae f).out 3 4
 
 theorem uniformEquicontinuous_iff_bddAbove_and_continuous_iSup {κ : Type*}
     {q : SeminormFamily 𝕜₂ F ι'} [UniformSpace E] [IsUniformAddGroup E] [u : UniformSpace F]
@@ -890,7 +919,7 @@ theorem uniformEquicontinuous_iff_bddAbove_and_continuous_iSup {κ : Type*}
     UniformEquicontinuous ((↑) ∘ f) ↔ ∀ i,
     BddAbove (range fun k ↦ (q i).comp (f k)) ∧
       Continuous (⨆ k, (q i).comp (f k)) :=
-  (hq.equicontinuous_TFAE f).out 3 5
+  (hq.equicontinuous_tfae f).out 3 5
 
 end WithSeminorms
 
@@ -901,13 +930,15 @@ namespace WithSeminorms
 variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
 variable [SeminormedRing 𝕜₂] [AddCommGroup F] [Module 𝕜₂ F]
 
-/-- Two families of seminorms `p` and `q` on the same space generate the same topology
+/--
+Two families of seminorms `p` and `q` on the same space generate the same topology
 if each `p i` is bounded by some `C • Finset.sup s q` and vice-versa.
 
 We formulate these boundedness assumptions as `Seminorm.IsBounded q p LinearMap.id` (and
 vice-versa) to reuse the API. Furthermore, we don't actually state it as an equality of topologies
 but as a way to deduce `WithSeminorms q` from `WithSeminorms p`, since this should be more
-useful in practice. -/
+useful in practice.
+-/
 protected theorem congr {p : SeminormFamily 𝕜 E ι} {q : SeminormFamily 𝕜 E ι'}
     [t : TopologicalSpace E] (hp : WithSeminorms p) (hpq : Seminorm.IsBounded p q LinearMap.id)
     (hqp : Seminorm.IsBounded q p LinearMap.id) : WithSeminorms q := by
@@ -993,7 +1024,7 @@ lemma bound_of_continuous_normedSpace (q : Seminorm 𝕜 F)
 
 /-- Let `E` be a topological vector space (over a `NontriviallyNormedField`) whose topology is
 generated by some family of seminorms `p`, and let `q` be a seminorm on `E`. If `q` is continuous,
-then it is uniformly controlled by *finitely many* seminorms of `p`, that is there
+then it is uniformly controlled by _finitely many_ seminorms of `p`, that is there
 is some finset `s` of the index set and some `C > 0` such that `q ≤ C • s.sup p`. -/
 lemma bound_of_continuous [t : TopologicalSpace E] (hp : WithSeminorms p)
     (q : Seminorm 𝕜 E) (hq : Continuous q) :
@@ -1021,7 +1052,7 @@ lemma bound_of_continuous [t : TopologicalSpace E] (hp : WithSeminorms p)
 
 /-- Let `E` be a topological vector space (over a `NontriviallyNormedField`) whose topology is
 generated by some family of seminorms `p`, and let `q` be a seminorm on `E`. If `q` is continuous,
-then it is uniformly controlled by the sum of *finitely many* seminorms of `p`, that is there
+then it is uniformly controlled by the sum of _finitely many_ seminorms of `p`, that is there
 is some finset `s` of the index set and some `C > 0` such that `q ≤ C • ∑ i ∈ s, p i`. -/
 lemma bound_sum_of_continuous [t : TopologicalSpace E] (hp : WithSeminorms p)
     (q : Seminorm 𝕜 E) (hq : Continuous q) :
@@ -1032,6 +1063,15 @@ lemma bound_sum_of_continuous [t : TopologicalSpace E] (hp : WithSeminorms p)
     _ ≤ C • s.sup p := hC
     _ ≤ _ := by gcongr; apply finset_sup_le_sum
 
+end Seminorm
+
+namespace WithSeminorms
+
+variable [NontriviallyNormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {p : SeminormFamily 𝕜 E ι}
+
+@[elab_as_elim]
 lemma induction_sup_of_continuous [TopologicalSpace E] (hp : WithSeminorms p)
     {motive : Seminorm 𝕜 E → Prop}
     (base : ∀ i, motive (p i))
@@ -1045,11 +1085,12 @@ lemma induction_sup_of_continuous [TopologicalSpace E] (hp : WithSeminorms p)
   rcases bound_of_continuous hp q cont with ⟨s, C, hC, hs⟩
   refine le _ _ hs (smul _ _ ?_)
   refine s.induction_on ?_ ?_
-  · simpa [bot_eq_zero] using zero
+  · simpa [Seminorm.bot_eq_zero] using zero
   · intro _ t _ ht
     rw [Finset.sup_insert]
     exact sup _ _ (base _) ht
 
+@[elab_as_elim]
 lemma induction_add_of_continuous [TopologicalSpace E] (hp : WithSeminorms p)
     {motive : Seminorm 𝕜 E → Prop}
     (base : ∀ i, motive (p i))
@@ -1062,7 +1103,7 @@ lemma induction_add_of_continuous [TopologicalSpace E] (hp : WithSeminorms p)
   induction_sup_of_continuous hp base zero
     (fun r s hr hs ↦ le _ _ (fun x ↦ by simp) (add r s hr hs)) le smul cont
 
-end Seminorm
+end WithSeminorms
 
 end bounded_of_continuous
 
@@ -1077,7 +1118,7 @@ theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : 
     LocallyConvexSpace ℝ E := by
   have := hp.isTopologicalAddGroup
   apply ofBasisZero ℝ E id fun s => s ∈ p.basisSets
-  · rw [hp.1, AddGroupFilterBasis.nhds_eq _, AddGroupFilterBasis.N_zero]
+  · rw [hp.topology_eq_withSeminorms, AddGroupFilterBasis.nhds_eq _, AddGroupFilterBasis.N_zero]
     exact FilterBasis.hasBasis _
   · intro s hs
     change s ∈ Set.iUnion _ at hs
@@ -1085,9 +1126,11 @@ theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : 
     rcases hs with ⟨I, r, _, rfl⟩
     exact convex_ball _ _ _
 
-/-- A `PolynormableSpace` over `ℝ` is locally convex.
+/--
+A `PolynormableSpace` over `ℝ` is locally convex.
 
-TODO: generalize to `RCLike`. -/
+TODO: generalize to `RCLike`.
+-/
 instance (priority := low) [PolynormableSpace ℝ E] : LocallyConvexSpace ℝ E :=
   PolynormableSpace.withSeminorms ℝ E |>.toLocallyConvexSpace
 
@@ -1209,7 +1252,7 @@ theorem Seminorm.exists_le_comp_of_isInducing {p : Seminorm 𝕜 E} (hp : Contin
   obtain ⟨s, C, -, hqC⟩ := Seminorm.bound_comp_of_isInducing hp
     (PolynormableSpace.withSeminorms 𝕜₂ F) hf
   have := (PolynormableSpace.withSeminorms 𝕜₂ F).isTopologicalAddGroup
-  exact ⟨_, Continuous.const_smul (continuous_finsetSup fun i _ => i.2) C, hqC⟩
+  exact ⟨_, Continuous.const_smul (continuous_finsetSup fun i _ => i.property) C, hqC⟩
 
 end NontriviallyNormedField
 
@@ -1239,7 +1282,7 @@ theorem PolynormableSpace.sInf {ts : Set (TopologicalSpace E)}
     (hts : ∀ t ∈ ts, PolynormableSpace 𝕜 E (topology := t)) :
     PolynormableSpace 𝕜 E (topology := sInf ts) := by
   rw [sInf_eq_iInf']
-  exact .iInf fun t ↦ hts t.1 t.2
+  exact .iInf fun t ↦ hts t.val t.property
 
 theorem PolynormableSpace.inf {t₁ t₂ : TopologicalSpace E}
     (ht₁ : PolynormableSpace 𝕜 E (topology := t₁))

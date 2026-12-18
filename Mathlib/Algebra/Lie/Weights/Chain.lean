@@ -7,9 +7,13 @@ module
 
 public import Mathlib.Algebra.DirectSum.LinearMap
 public import Mathlib.Algebra.Lie.Weights.Cartan
+public import Mathlib.Data.Int.Interval
+
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.RingTheory.Finiteness.Nilpotent
-public import Mathlib.Data.Int.Interval
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Chains of roots and weights
@@ -47,11 +51,15 @@ We provide basic definitions and results to support `α`-chain techniques in thi
 It should be possible to unify some of the definitions here such as `LieModule.chainBotCoeff`,
 `LieModule.chainTopCoeff` with corresponding definitions such as `RootPairing.chainBotCoeff`,
 `RootPairing.chainTopCoeff`. This is not quite trivial since:
+
 * The definitions here allow for chains in representations of Lie algebras.
 * The proof that the roots of a Lie algebra are a root system currently depends on these results.
   (This can be resolved by proving the root reflection formula using the approach outlined in
   Bourbaki Ch. VIII §2.2 Lemma 1 (page 80 of English translation, 88 of English PDF).)
 
+## References
+
+* {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
 -/
 
 @[expose] public section
@@ -89,7 +97,7 @@ lemma exists_genWeightSpace_smul_add_eq_bot :
   (Nat.eventually_pos.and <| eventually_genWeightSpace_smul_add_eq_bot M χ₁ χ₂ hχ₁).exists
 
 lemma exists₂_genWeightSpace_smul_add_eq_bot :
-    ∃ᵉ (p < (0 : ℤ)) (q > (0 : ℤ)),
+    ∃ p < (0 : ℤ), ∃ q > (0 : ℤ),
       genWeightSpace M (p • χ₁ + χ₂) = ⊥ ∧
       genWeightSpace M (q • χ₁ + χ₂) = ⊥ := by
   obtain ⟨q, hq₀, hq⟩ := exists_genWeightSpace_smul_add_eq_bot M χ₁ χ₂ hχ₁
@@ -147,11 +155,8 @@ lemma lie_mem_genWeightSpaceChain_of_genWeightSpace_eq_bot_right [LieRing.IsNilp
     obtain ⟨k, hk⟩ := k
     suffices genWeightSpace M ((k + 1) • α + χ) ≤ genWeightSpaceChain M α χ p q by
       apply this
-      -- was `simpa using! [...]` and very slow
-      -- (https://github.com/leanprover-community/mathlib4/issues/19751)
-      simpa only [zsmul_eq_mul, Int.cast_add, Pi.intCast_def, Int.cast_one] using!
-        (rootSpaceWeightSpaceProduct R L H M α (k • α + χ) ((k + 1) • α + χ)
-            (by rw [add_smul]; abel) (⟨x, hx⟩ ⊗ₜ ⟨z, hz⟩)).property
+      simpa using! (rootSpaceWeightSpaceProduct R L H M α (k • α + χ) ((k + 1) • α + χ)
+        (by rw [add_smul]; abel) (⟨x, hx⟩ ⊗ₜ ⟨z, hz⟩)).property
     rw [genWeightSpaceChain]
     rcases eq_or_ne (k + 1) q with rfl | hk'; · simp only [hq, bot_le]
     replace hk' : k + 1 ∈ Ioo p q := ⟨by linarith [hk.1], lt_of_le_of_ne hk.2 hk'⟩
@@ -207,9 +212,10 @@ set_option backward.isDefEq.respectTransparency.types false in
 `I = corootSpace α` of `H` (informally, `I = ⁅H(α), H(-α)⁆`), we may find an
 integral linear combination between `α` and any weight `χ` of a representation.
 
-This is Proposition 4.4 from [carter2005] and is a key step in the proof that the roots of a
-semisimple Lie algebra form a root system. It shows that the restriction of `α` to `I` vanishes iff
-the restriction of every root to `I` vanishes (which cannot happen in a semisimple Lie algebra). -/
+This is Proposition 4.4 from {cite "carter2005"}[Carter 2005]
+and is a key step in the proof that the roots of a semisimple Lie algebra form a root system. It
+shows that the restriction of `α` to `I` vanishes iff the restriction of every root to `I` vanishes
+(which cannot happen in a semisimple Lie algebra). -/
 lemma exists_forall_mem_corootSpace_smul_add_eq_zero
     [IsDomain R] [IsPrincipalIdealRing R] [CharZero R] [Module.IsTorsionFree R M] [IsNoetherian R M]
     (hα : α ≠ 0) (hχ : genWeightSpace M χ ≠ ⊥) :
@@ -235,7 +241,7 @@ lemma exists_forall_mem_corootSpace_smul_add_eq_zero
     ← LieSubmodule.toEnd_restrict_eq_toEnd]
   -- The lines below illustrate the cost of treating `LieSubmodule` as both a
   -- `Submodule` and a `LieSubmodule` simultaneously.
-  #adaptation_note /-- 2025-06-18 (https://github.com/leanprover/lean4/issues/8804).
+  #adaptation_note /-- 2025-06-18 ({url}`https://github.com/leanprover/lean4/issues/8804`).
     The `erw` causes a kernel timeout if there is no `subst`. -/
   subst a b N
   erw [LinearMap.trace_eq_sum_trace_restrict_of_eq_biSup _ h₁ h₂ (genWeightSpaceChain M α χ p q) h₃]
@@ -286,9 +292,7 @@ lemma chainTopCoeff_add_one :
       Nat.find (eventually_genWeightSpace_smul_add_eq_bot M α β hα).exists := by
   classical
   rw [chainTopCoeff, dite_eq_right hα]
-  apply Nat.succ_pred_eq_of_pos
-  rw [zero_lt_iff]
-  intro e
+  refine Nat.succ_pred_eq_of_pos (pos_of_ne_zero fun e ↦ ?_)
   have : genWeightSpace M (0 • α + β : L → R) = ⊥ := by
     rw [← e]
     exact Nat.find_spec (eventually_genWeightSpace_smul_add_eq_bot M α β hα).exists
@@ -379,7 +383,7 @@ end
 
 lemma chainTop_isNonZero (α β : Weight R L M) (hα : α.IsNonZero) :
     (chainTop α β).IsNonZero :=
-  chainTop_isNonZero' α β hα α.2
+  chainTop_isNonZero' α β hα α.genWeightSpace_ne_bot'
 
 end
 

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The shrinking lemma
 
@@ -39,7 +42,8 @@ variable {ι X : Type*} [TopologicalSpace X]
 namespace ShrinkingLemma
 
 -- the trivial refinement needs `u` to be a covering
-/-- Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
+/--
+Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
 `⋃ i, u i` of a set `s` is a map `v : ι → Set X` and a set `carrier : Set ι` such that
 
 * `s ⊆ ⋃ i, v i`;
@@ -49,7 +53,8 @@ namespace ShrinkingLemma
 
 This type is equipped with the following partial order: `v ≤ v'` if `v.carrier ⊆ v'.carrier`
 and `v i = v' i` for `i ∈ v.carrier`. We will use Zorn's lemma to prove that this type has
-a maximal element, then show that the maximal element must have `carrier = univ`. -/
+a maximal element, then show that the maximal element must have `carrier = univ`.
+-/
 @[ext] structure PartialRefinement (u : ι → Set X) (s : Set X) (p : Set X → Prop) where
   /-- A family of sets that form a partial refinement of `u`. -/
   toFun : ι → Set X
@@ -174,7 +179,8 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
     rcases mem_iUnion.1 (v.subset_iUnion hxs) with ⟨j, hj⟩
     exact (em (j = i)).elim (fun h => h ▸ hj) fun h => (H j h hj).elim
   have C : IsClosed (s ∩ ⋂ (j) (_ : j ≠ i), (v j)ᶜ) :=
-    IsClosed.inter hs (isClosed_biInter fun _ _ => isClosed_compl_iff.2 <| v.isOpen _)
+    IsClosed.inter hs
+      (isClosed_biInter (s := {j | j ≠ i}) fun _ _ => isClosed_compl_iff.2 <| v.isOpen _)
   rcases normal_exists_closure_subset C (v.isOpen i) I with ⟨vi, ovi, hvi, cvi⟩
   classical
   refine ⟨⟨update v i vi, insert i v.carrier, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩
@@ -187,7 +193,7 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
       rwa [update_of_ne hji]
     · use i
       rw [update_self]
-      exact hvi ⟨hx, mem_biInter h⟩
+      exact hvi ⟨hx, mem_biInter (s := {j | j ≠ i}) h⟩
   · rintro j (rfl | hj)
     · rwa [update_self, ← v.apply_eq hi]
     · rw [update_of_ne (ne_of_mem_of_not_mem hj hi)]
@@ -276,7 +282,7 @@ theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closur
   simp only [ne_eq, compl_iUnion] at hsi
   have hsic : IsCompact si := by
     apply hs.of_isClosed_subset _ Set.inter_subset_left
-    exact hs.isClosed.inter (isOpen_biUnion (fun j _ ↦ v.isOpen j)).isClosed_compl
+    exact hs.isClosed.inter (isOpen_biUnion (s := {j | j ≠ i}) fun j _ ↦ v.isOpen j).isClosed_compl
   have : si ⊆ v i := by
     intro x hx
     have (j) (hj : j ≠ i) : x ∉ v j := by

@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.GroupTheory.MonoidLocalization.Maps
+
 import Mathlib.RingTheory.OreLocalization.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Localizations of commutative monoids with zeroes
-
 -/
 
 @[expose] public section
@@ -33,7 +36,7 @@ theorem LocalizationMap.subsingleton (f : LocalizationMap S N) (h : 0 ∈ S) : S
 
 theorem LocalizationMap.subsingleton_iff (f : LocalizationMap S N) : Subsingleton N ↔ 0 ∈ S :=
   ⟨fun _ ↦ have ⟨c, eq⟩ := f.exists_of_eq (Subsingleton.elim (f 0) (f 1))
-    by rw [mul_zero, mul_one] at eq; exact eq ▸ c.2, f.subsingleton⟩
+    by rw [mul_zero, mul_one] at eq; exact eq ▸ c.property, f.subsingleton⟩
 
 theorem LocalizationMap.nontrivial (f : LocalizationMap S N) (h : 0 ∉ S) : Nontrivial N := by
   rwa [← not_subsingleton_iff_nontrivial, f.subsingleton_iff]
@@ -100,6 +103,22 @@ lemma lift₀_def (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, I
 lemma lift₀_apply (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) (x) :
     f.lift₀ g hg x = g (f.sec x).1 * (IsUnit.liftRight (g.domRestrict S) hg (f.sec x).2)⁻¹ := rfl
 
+@[simp]
+theorem lift₀_eq (f : LocalizationMap S N) (g : M →*₀ P) (hg : ∀ y : S, IsUnit (g y)) (x : M) :
+    f.lift₀ g hg (f x) = g x :=
+  f.lift_eq _ x
+
+section GroupWithZero
+
+variable {G₀ : Type*} [CommGroupWithZero G₀] (f : LocalizationMap S N) (g : M →*₀ G₀)
+  (hg : ∀ y : S, IsUnit (g y))
+
+@[simp]
+theorem lift₀_mk' (x : M) (y : S) : f.lift₀ g hg (f.mk' x y) = g x / g y := by
+  rw [eq_div_iff (hg y).ne_zero, ← lift₀_eq f g hg y, ← map_mul, f.mk'_spec, lift₀_eq]
+
+end GroupWithZero
+
 /-- Given a Localization map `f : M →*₀ N` for a Submonoid `S ⊆ M`,
 if `M` is a cancellative monoid with zero, and all elements of `S` are
 regular, then N is a cancellative monoid with zero. -/
@@ -108,7 +127,7 @@ theorem isCancelMulZero (f : LocalizationMap S N) [IsCancelMulZero M] : IsCancel
     ← Commute.isRightRegular_iff (Commute.all _)]
   intro n hn
   have ⟨ms, eq⟩ := f.surj n
-  refine (eq ▸ f.map_isRegular (isCancelMulZero_iff_forall_isRegular.mp ‹_› ?_)).2.of_mul
+  refine (eq ▸ f.map_isRegular (isCancelMulZero_iff_forall_isRegular.mp ‹_› ?_)).right.of_mul
   refine fun h ↦ hn ?_
   rwa [h, map_zero, (f.map_units _).mul_left_eq_zero] at eq
 

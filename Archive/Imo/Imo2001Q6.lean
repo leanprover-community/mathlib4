@@ -9,15 +9,17 @@ public import Mathlib.Algebra.Ring.Associated
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2001 Q6
 
-Let $a$, $b$, $c$, $d$ be integers with $a > b > c > d > 0$. Suppose that
+Let `a`, `b`, `c`, `d` be integers with `a > b > c > d > 0`. Suppose that
 
-$$ a*c + b*d = (a + b - c + d) * (-a + b + c + d). $$
+$$` a*c + b*d = (a + b - c + d) * (-a + b + c + d). `
 
-Prove that $a*b + c*d$ is not prime.
-
+Prove that `a*b + c*d` is not prime.
 -/
 
 variable {a b c d : ℤ}

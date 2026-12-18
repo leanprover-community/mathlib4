@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `IsRepresentedBy` predicate
 
@@ -16,18 +19,18 @@ by `x` is an isomorphism.
 
 For other declarations expressing a functor is representable, see also:
 
-- `CategoryTheory.Functor.RepresentableBy`:
+* `CategoryTheory.Functor.RepresentableBy`:
   Structure bundling an explicit natural isomorphism `yoneda.obj X ⟶ F`.
-- `CategoryTheory.Functor.IsRepresentable`:
+* `CategoryTheory.Functor.IsRepresentable`:
   Predicate asserting the existence of a representing object.
 
 The relations to these other notions are given as
 `CategoryTheory.Functor.IsRepresentable.iff_exists_isRepresentedBy` and
 `CategoryTheory.Functor.IsRepresentedBy.iff_exists_representableBy`.
 
-## TODOs
+## TODO
 
-- Dualize to `IsCorepresentedBy`.
+* Dualize to `IsCorepresentedBy`.
 -/
 
 @[expose] public section
@@ -52,7 +55,6 @@ structure IsRepresentedBy (F : Cᵒᵖ ⥤ Type w) {X : C} (x : F.obj (op X)) : 
 
 variable {F : Cᵒᵖ ⥤ Type w} {X : C} {x : F.obj (op X)}
 
-set_option backward.isDefEq.respectTransparency false in
 lemma IsRepresentedBy.iff_isIso_uliftYonedaEquiv :
     F.IsRepresentedBy x ↔
       IsIso ((uliftYonedaEquiv (F := F ⋙ uliftFunctor.{v})).symm ⟨x⟩) := by
@@ -83,8 +85,6 @@ lemma IsRepresentedBy.representableBy_homEquiv_apply (h : F.IsRepresentedBy x)
     h.representableBy.homEquiv f = F.map f.op x :=
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 lemma RepresentableBy.isRepresentedBy (R : F.RepresentableBy X) :
     F.IsRepresentedBy (R.homEquiv (𝟙 X)) := by
   rw [IsRepresentedBy.iff_isIso_uliftYonedaEquiv]

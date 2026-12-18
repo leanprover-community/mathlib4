@@ -6,8 +6,12 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Algebra.MonoidAlgebra.Support
 public import Mathlib.RingTheory.GradedAlgebra.Basic
+
+import Mathlib.Algebra.MonoidAlgebra.Support
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Internal grading of an `AddMonoidAlgebra`
@@ -33,7 +37,6 @@ In this file, we show that an `AddMonoidAlgebra` has an internal direct sum stru
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace AddMonoidAlgebra
@@ -42,7 +45,7 @@ variable {M : Type*} {ι : Type*} {R : Type*}
 
 section
 
-variable (R) [CommSemiring R]
+variable (R) [Semiring R]
 
 /-- The submodule corresponding to each grade given by the degree function `f`. -/
 abbrev gradeBy (f : M → ι) (i : ι) : Submodule R R[M] where
@@ -50,7 +53,7 @@ abbrev gradeBy (f : M → ι) (i : ι) : Submodule R R[M] where
   zero_mem' m h := by cases h
   add_mem' {a b} ha hb m h := by
     classical exact (Finset.mem_union.mp (Finsupp.support_add h)).elim (ha m) (hb m)
-  smul_mem' _ _ h := Set.Subset.trans Finsupp.support_smul h
+  smul_mem' _ _ h m hm := h m (Finsupp.support_smul hm)
 
 /-- The submodule corresponding to each grade. -/
 abbrev grade (m : M) : Submodule R R[M] :=
@@ -59,11 +62,11 @@ abbrev grade (m : M) : Submodule R R[M] :=
 theorem gradeBy_id : gradeBy R (id : M → M) = grade R := rfl
 
 theorem mem_gradeBy_iff (f : M → ι) (i : ι) (a : R[M]) :
-    a ∈ gradeBy R f i ↔ (a.coeff.support : Set M) ⊆ f ⁻¹' {i} := by rfl
+    a ∈ gradeBy R f i ↔ (a.coeff.support : Set M) ⊆ f ⁻¹' {i} :=
+  ⟨fun h m hm => h m hm, fun h _ hm => h hm⟩
 
 theorem mem_grade_iff (m : M) (a : R[M]) : a ∈ grade R m ↔ a.coeff.support ⊆ {m} := by
-  rw [← Finset.coe_subset, Finset.coe_singleton]
-  rfl
+  simp [← Finset.coe_subset]
 
 theorem mem_grade_iff' (m : M) (a : R[M]) :
     a ∈ grade R m ↔ a ∈ LinearMap.range (lsingle (R := R) m) := by
@@ -72,12 +75,12 @@ theorem mem_grade_iff' (m : M) (a : R[M]) :
 theorem grade_eq_lsingle_range (m : M) : grade R m = LinearMap.range (lsingle m) :=
   Submodule.ext (mem_grade_iff' R m)
 
-theorem single_mem_gradeBy {R} [CommSemiring R] (f : M → ι) (m : M) (r : R) :
+theorem single_mem_gradeBy {R} [Semiring R] (f : M → ι) (m : M) (r : R) :
     single m r ∈ gradeBy R f (f m) := by
   intro x hx
   rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hx)]
 
-theorem single_mem_grade {R} [CommSemiring R] (i : M) (r : R) :
+theorem single_mem_grade {R} [Semiring R] (i : M) (r : R) :
     single i r ∈ grade R i :=
   single_mem_gradeBy _ _ _
 
@@ -85,7 +88,7 @@ end
 
 open DirectSum
 
-instance gradeBy.gradedMonoid [AddMonoid M] [AddMonoid ι] [CommSemiring R] (f : M →+ ι) :
+instance gradeBy.gradedMonoid [AddMonoid M] [AddMonoid ι] [Semiring R] (f : M →+ ι) :
     SetLike.GradedMonoid (gradeBy R f : ι → Submodule R R[M]) where
   one_mem m h := by
     rw [one_def] at h
@@ -97,7 +100,7 @@ instance gradeBy.gradedMonoid [AddMonoid M] [AddMonoid ι] [CommSemiring R] (f :
       Finset.mem_add.1 <| support_coeff_mul_subset a b hc
     rw [map_add, ha ma hma, hb mb hmb]
 
-instance grade.gradedMonoid [AddMonoid M] [CommSemiring R] :
+instance grade.gradedMonoid [AddMonoid M] [Semiring R] :
     SetLike.GradedMonoid (grade R : M → Submodule R R[M]) := by
   apply gradeBy.gradedMonoid (AddMonoidHom.id _)
 
@@ -173,6 +176,14 @@ theorem grade.decompose_single (i : ι) (r : R) :
     DirectSum.decompose (grade R : ι → Submodule _ _) (single i r) =
       .of (fun i ↦ grade R i) i ⟨single i r, single_mem_grade _ _⟩ :=
   decomposeAux_single _ _ _
+
+/-- The component of degree `i` in the decomposition of `x` is its `i`-term. -/
+@[simp] lemma grade.decompose_apply (x : R[ι]) (i : ι) :
+    decompose (grade R) x i = single i (x.coeff i) := by
+  induction x using induction_linear with
+  | zero => simp
+  | add _ _ h1 h2 => simp [h1, h2]
+  | single _ _ => aesop (add simp [grade.decompose_single, coe_of_apply])
 
 /-- `AddMonoidAlgebra.gradeBy` describe an internally graded algebra. -/
 theorem gradeBy.isInternal : DirectSum.IsInternal (gradeBy R f) :=

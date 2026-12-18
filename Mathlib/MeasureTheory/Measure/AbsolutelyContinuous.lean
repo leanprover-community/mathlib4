@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Sum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Absolute Continuity of Measures
 
@@ -29,7 +32,6 @@ It is equivalent to an inequality of the almost everywhere filters of the measur
 
 * `μ ≪ ν`: `MeasureTheory.Measure.AbsolutelyContinuous μ ν`. That is: `μ` is absolutely continuous
   with respect to `ν`
-
 -/
 
 @[expose] public section
@@ -99,9 +101,11 @@ protected theorem smul_left [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ�
     c • μ ≪ ν := fun s hνs => by
   simp only [h hνs, smul_apply, smul_zero, ← smul_one_smul ℝ≥0∞ c (0 : ℝ≥0∞)]
 
-/-- If `μ ≪ ν`, then `c • μ ≪ c • ν`.
+/--
+If `μ ≪ ν`, then `c • μ ≪ c • ν`.
 
-Earlier, this name was used for what's now called `AbsolutelyContinuous.smul_left`. -/
+Earlier, this name was used for what's now called `AbsolutelyContinuous.smul_left`.
+-/
 protected theorem smul [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞] (h : μ ≪ ν) (c : R) :
     c • μ ≪ c • ν := by
   intro s hνs
@@ -110,7 +114,7 @@ protected theorem smul [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0�
 
 protected lemma add (h1 : μ₁ ≪ ν) (h2 : μ₂ ≪ ν') : μ₁ + μ₂ ≪ ν + ν' := by
   intro s hs
-  simp only [coe_add, Pi.add_apply, add_eq_zero] at hs ⊢
+  simp only [add_apply, add_eq_zero] at hs ⊢
   exact ⟨h1 hs.1, h2 hs.2⟩
 
 lemma add_left_iff {μ₁ μ₂ ν : Measure α} :
@@ -126,7 +130,7 @@ lemma add_left {μ₁ μ₂ ν : Measure α} (h₁ : μ₁ ≪ ν) (h₂ : μ₂
 
 lemma add_right (h1 : μ ≪ ν) (ν' : Measure α) : μ ≪ ν + ν' := by
   intro s hs
-  simp only [coe_add, Pi.add_apply, add_eq_zero] at hs ⊢
+  simp only [add_apply, add_eq_zero] at hs ⊢
   exact h1 hs.1
 
 lemma add_right' (h : μ ≪ ν') (ν : Measure α) : μ ≪ ν + ν' := by
@@ -152,12 +156,12 @@ alias absolutelyContinuous_rfl := AbsolutelyContinuous.rfl
 
 lemma absolutelyContinuous_sum_left {μs : ι → Measure α} (hμs : ∀ i, μs i ≪ ν) :
     Measure.sum μs ≪ ν :=
-  AbsolutelyContinuous.mk fun s hs hs0 ↦ by simp [sum_apply _ hs, fun i ↦ hμs i hs0]
+  AbsolutelyContinuous.mk fun s hs hs0 ↦ by simp [Measure.sum_apply _ hs, fun i ↦ hμs i hs0]
 
 lemma absolutelyContinuous_sum_right {μs : ι → Measure α} (i : ι) (hνμ : ν ≪ μs i) :
     ν ≪ Measure.sum μs := by
   refine AbsolutelyContinuous.mk fun s hs hs0 ↦ ?_
-  simp only [sum_apply _ hs, ENNReal.tsum_eq_zero] at hs0
+  simp only [Measure.sum_apply _ hs, tsum_eq_zero_iff] at hs0
   exact hνμ (hs0 i)
 
 lemma smul_absolutelyContinuous {c : ℝ≥0∞} : c • μ ≪ μ := .smul_left .rfl _

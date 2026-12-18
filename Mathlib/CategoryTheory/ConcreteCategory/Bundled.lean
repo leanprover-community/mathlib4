@@ -5,8 +5,11 @@ Authors: Kim Morrison, Johannes Hölzl, Reid Barton, Sean Leather
 -/
 module
 
+import Batteries.Linter.Misc
 import Mathlib.Init
-import Batteries.Tactic.Lint.Misc
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bundled types

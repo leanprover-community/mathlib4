@@ -5,12 +5,16 @@ Authors: Robin Böhne, Wojciech Nawrocki, Patrick Massot, Aaron Liu
 -/
 module
 
-public import Mathlib.Lean.Name
-public import Mathlib.Tactic.Widget.SelectPanelUtils
-import ProofWidgets.Component.OfRpcMethod
-import ProofWidgets.Component.Basic
 public meta import Lean.PrettyPrinter.Delaborator.Builtins
+public meta import Mathlib.Lean.Name
 public meta import ProofWidgets.Component.Basic
+public import Mathlib.Tactic.Widget.SelectPanelUtils
+
+import ProofWidgets.Component.Basic
+import ProofWidgets.Component.OfRpcMethod
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Conv widget
 
@@ -148,7 +152,7 @@ where
     | _ =>
       if let some n := n then do -- found the argument (it is `acc[n]`)
         let bis : Array BinderInfo :=
-          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).map (·.bInfo)
+          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).2.map (·.bInfo)
         if bis[n]? == some .default then -- explicit argument
           -- find the number of explicit arguments between the head and this arg (inclusive)
           arg ((bis.take n).count .default + 1)

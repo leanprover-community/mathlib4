@@ -5,14 +5,17 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Analysis.Normed.Group.Pointwise
+public import Mathlib.Analysis.Normed.Order.Lattice
+
 import Mathlib.Algebra.Order.Field.Pi
 import Mathlib.Algebra.Order.Pi
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Algebra.Order.UpperLower
 import Mathlib.Topology.MetricSpace.Sequences
 
-public import Mathlib.Analysis.Normed.Group.Pointwise
-public import Mathlib.Analysis.Normed.Order.Lattice
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Upper/lower/order-connected sets in normed groups
@@ -69,8 +72,7 @@ protected theorem IsLowerSet.cthickening' (hs : IsLowerSet s) (ε : ℝ) :
 
 end NormedOrderedGroup
 
-/-! ### `ℝⁿ` -/
-
+/-! ## `ℝⁿ` -/
 
 section Finite
 variable [Finite ι] {s : Set (ι → ℝ)} {x y : ι → ℝ}
@@ -195,7 +197,7 @@ section Finite
 variable [Finite ι] {s : Set (ι → ℝ)}
 
 /-!
-#### Note
+### Note
 
 The closure and frontier of an antichain might not be antichains. Take for example the union
 of the open segments from `(0, 2)` to `(1, 1)` and from `(2, 1)` to `(3, 0)`. `(1, 1)` and `(2, 1)`
