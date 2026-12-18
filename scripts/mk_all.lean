@@ -22,7 +22,7 @@ By default, aggregator files are generated for each `lean_lib`'s root which has 
 folder of the same name, but extra aggregator files may be requested via the `--lib` flag.
 
 If you modify this file, please also ensure the logic of the `post_splice_run` script in
-`.github/workflows/splice_bot_wf_run.yml` remains correct.
+`.github/workflows/splice_bot_wf_run.yaml` remains correct.
 -/
 
 open Lean System.FilePath
