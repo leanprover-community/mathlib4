@@ -28,6 +28,11 @@ namespace IsSymmetricStarRing
 open Complex Polynomial
 open scoped TensorProduct
 
+section map
+
+variable {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower ℝ 𝕜 ℂ]
+  [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A] [StarModule 𝕜 A]
+
 /- If `a` is a selfadjoint element of a symmetric star `𝕜`-algebra `A`, and `f : A → B` is a
 non-unital `𝕜`-algebra homomorphism into a unital `ℂ`-algebra `B`, then the `ℂ`-spectrum of `f a`
 is real.
@@ -35,10 +40,8 @@ is real.
 This may seem overly general, but the advantage is that we can choose `f` to be the identity to
 get the result over `ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] a : A → ℂ ⊗[𝕜] A`
 to get the result over `ℝ`. -/
-theorem spectrumRestricts_map {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower ℝ 𝕜 ℂ]
-    [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A] [StarModule 𝕜 A]
-    [Ring B] [Algebra ℂ B] [Module 𝕜 B] [IsScalarTower 𝕜 ℂ B] [FunLike F A B]
-    [NonUnitalAlgHomClass F 𝕜 A B] (f : F) {a : A} (ha : IsSelfAdjoint a) :
+theorem spectrumRestricts_map [Ring B] [Algebra ℂ B] [Module 𝕜 B] [IsScalarTower 𝕜 ℂ B]
+    [FunLike F A B] [NonUnitalAlgHomClass F 𝕜 A B] (f : F) {a : A} (ha : IsSelfAdjoint a) :
     SpectrumRestricts (f a) re := by
   refine .of_rightInvOn ofReal_re fun z hz ↦ ?_
   suffices z.im = 0 from Complex.ext rfl this.symm
@@ -69,14 +72,14 @@ theorem spectrumRestricts_map {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 �
   · simp [p, b, sq, hsmul, ← Algebra.smul_def]
   · simp [p, hxy]
 
-theorem quasispectrumRestricts_map {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ]
-    [IsScalarTower ℝ 𝕜 ℂ] [NonUnitalRing A] [StarRing A] [IsSymmetricStarRing A] [Module 𝕜 A]
-    [StarModule 𝕜 A] [NonUnitalRing B] [Module ℂ B] [IsScalarTower ℂ B B] [SMulCommClass ℂ B B]
-    [Module 𝕜 B] [IsScalarTower 𝕜 ℂ B] [FunLike F A B] [NonUnitalAlgHomClass F 𝕜 A B] (f : F)
-    {a : A} (ha : IsSelfAdjoint a) :
+theorem quasispectrumRestricts_map [NonUnitalRing B] [Module ℂ B] [IsScalarTower ℂ B B]
+    [SMulCommClass ℂ B B] [Module 𝕜 B] [IsScalarTower 𝕜 ℂ B] [FunLike F A B]
+    [NonUnitalAlgHomClass F 𝕜 A B] (f : F) {a : A} (ha : IsSelfAdjoint a) :
     QuasispectrumRestricts (f a) re :=
   (quasispectrumRestricts_iff_spectrumRestricts_inr ℂ).mpr <| spectrumRestricts_map
     (((Unitization.inrNonUnitalAlgHom ℂ B).restrictScalars 𝕜).comp (f : A →ₙₐ[𝕜] B)) ha
+
+end map
 
 /-- The `ℂ`-quasispectrum of a selfadjoint element `a` of a non-unital symmetric star `ℂ`-algebra
 `A` is real. -/
