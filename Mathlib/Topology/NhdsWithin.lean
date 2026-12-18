@@ -76,7 +76,6 @@ theorem nhdsWithin_bind_nhdsWithin {a : X} {s : Set X} :
 
 theorem nhdsWithin_eq (a : X) (s : Set X) :
     𝓝[s] a = ⨅ t ∈ { t : Set X | a ∈ t ∧ IsOpen t }, 𝓟 (t ∩ s) :=
-
   ((nhds_basis_opens a).inf_principal s).eq_biInf
 
 @[simp] lemma nhdsWithin_univ (a : X) : 𝓝[Set.univ] a = 𝓝 a := by
