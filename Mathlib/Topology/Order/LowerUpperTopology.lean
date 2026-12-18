@@ -9,9 +9,6 @@ public import Mathlib.Order.Hom.CompleteLattice
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lower and Upper topology
 

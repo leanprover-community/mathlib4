@@ -12,9 +12,6 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.ZMultiples
 import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The action of the modular group SL(2, ℤ) on the upper half-plane
 

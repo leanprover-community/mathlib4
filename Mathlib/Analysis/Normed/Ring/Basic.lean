@@ -13,9 +13,6 @@ public import Mathlib.Analysis.Normed.Group.Submodule
 
 import Mathlib.Data.Fintype.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed rings
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.Algebra.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological star (sub)algebras
 

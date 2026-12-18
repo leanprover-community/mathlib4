@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 public import Mathlib.Geometry.Convex.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex polytopes
 

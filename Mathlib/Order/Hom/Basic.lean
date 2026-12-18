@@ -9,9 +9,6 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order homomorphisms
 

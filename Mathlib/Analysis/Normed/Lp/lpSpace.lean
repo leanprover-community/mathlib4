@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 import Mathlib.Analysis.MeanInequalitiesPow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℓp space
 

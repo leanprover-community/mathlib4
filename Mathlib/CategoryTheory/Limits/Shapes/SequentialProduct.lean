@@ -13,9 +13,6 @@ import Mathlib.CategoryTheory.EffectiveEpi.Basic
 import Mathlib.CategoryTheory.Limits.Shapes.PiProd
 import Mathlib.Order.Interval.Finset.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℕ-indexed products as sequential limits
 

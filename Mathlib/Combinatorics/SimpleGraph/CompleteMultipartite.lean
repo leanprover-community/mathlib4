@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Turan
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Complete Multipartite Graphs
 

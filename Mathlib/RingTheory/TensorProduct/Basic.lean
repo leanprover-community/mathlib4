@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 public import Mathlib.RingTheory.Adjoin.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The tensor product of R-algebras
 

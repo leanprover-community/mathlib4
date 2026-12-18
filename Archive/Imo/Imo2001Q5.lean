@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Triangle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2001 Q5
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Category.PartOrd
 public import Mathlib.Order.Hom.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of lattices
 

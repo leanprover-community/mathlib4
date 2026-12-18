@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Nat.Factorial.NatCast
 public import Mathlib.RingTheory.DividedPowers.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Examples of divided power structures
 
 In this file we show that, for certain choices of a commutative (semi)ring `A` and an ideal `I` of

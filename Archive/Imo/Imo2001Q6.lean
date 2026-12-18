@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Ring.Associated
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2001 Q6
 

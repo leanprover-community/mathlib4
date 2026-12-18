@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
 public import Mathlib.CategoryTheory.Preadditive.Transfer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transferring "abelian-ness" across a functor
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
 import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `κ`-filtered categories and `κ`-directed poset
 

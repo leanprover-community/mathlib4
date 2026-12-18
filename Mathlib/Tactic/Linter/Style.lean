@@ -15,9 +15,6 @@ public import Mathlib.Tactic.DeclarationNames
 
 meta import Lean.Parser.Command
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Style linters
 

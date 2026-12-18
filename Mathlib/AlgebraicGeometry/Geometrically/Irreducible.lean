@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Geometrically Irreducible Schemes
 

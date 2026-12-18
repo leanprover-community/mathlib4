@@ -13,9 +13,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Topology.Sequences
 import Mathlib.Topology.UniformSpace.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Hemicontinuity
 
 This files provides basic facts about upper and lower hemicontinuity of correspondences

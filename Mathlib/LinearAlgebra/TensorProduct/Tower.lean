@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.TensorProduct.Associator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `A`-module structure on `M ⊗[R] N`
 

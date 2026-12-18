@@ -8,9 +8,7 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
 set_option doc.verso.module false
-set_option doc.verso.suggestions false
 
 /-! # Weak topologies on modules
 
