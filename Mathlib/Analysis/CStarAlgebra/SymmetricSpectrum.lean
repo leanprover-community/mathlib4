@@ -14,10 +14,11 @@ import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 
 /-! # Selfadjoint elements in symmetric star rings have real spectrum
 
-If `A` is a symmetric star algebra over `𝕜` (either `ℝ` or `ℂ`), and `a : A` has real spectrum
-(or real quasispectrum if `A` is non-unital). This is nontrivial to interpret when `𝕜 := ℝ` because
-in that case `A` is not a `ℂ`-algebra. In that case, what we mean is rather that `(1 : ℂ) ⊗ₜ[ℝ] a`
-(i.e., `a` viewed as an element of the complexification) has real (quasi)spectrum.
+If `A` is a symmetric star algebra over `𝕜` (either `ℝ` or `ℂ`), and `a : A` is selfadjoint,
+then `a` has real spectrum (or real quasispectrum if `A` is non-unital). This is nontrivial to
+interpret when `𝕜 := ℝ` because in that case `A` is not a `ℂ`-algebra. In that case, what we mean
+is rather that `(1 : ℂ) ⊗ₜ[ℝ] a` (i.e., `a` viewed as an element of the complexification) has real
+(quasi)spectrum.
 -/
 
 public section
