@@ -5,9 +5,12 @@ Authors: Junyan Xu
 -/
 module
 
-public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.Derivation.MapCoeffs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Bivariate polynomials
@@ -84,8 +87,6 @@ lemma evalEval_sum (x y : R) (p : R[X]) (f : ℕ → R → R[X][Y]) :
 lemma evalEval_finsetSum {ι : Type*} (s : Finset ι) (x y : R) (f : ι → R[X][Y]) :
     (∑ i ∈ s, f i).evalEval x y = ∑ i ∈ s, (f i).evalEval x y := by
   simp only [evalEval, eval_finsetSum]
-
-@[deprecated (since := "2026-04-08")] alias evalEval_finset_sum := evalEval_finsetSum
 
 @[simp]
 lemma evalEval_smul [DistribSMul S R] [IsScalarTower S R R] (x y : R) (s : S)
@@ -233,10 +234,9 @@ abbrev aevalAeval (x y : A) : R[X][Y] →ₐ[R] A :=
 lemma aevalAevalEquiv_apply (xy : A × A) : aevalAevalEquiv R A xy = aevalAeval xy.1 xy.2 :=
   rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem coe_aevalAeval_eq_evalEval (x y : A) : ⇑(aevalAeval x y) = evalEval x y := by
   ext
-  simp [aeval, aevalEquiv]
+  simp [aeval_def]
 
 lemma aevalAeval_C (x y : A) (p : R[X]) : (C p).aevalAeval x y = aeval x p := by simp
 
@@ -292,7 +292,7 @@ theorem Bivariate.aevalAeval_swap (x y : A) (p : R[X][Y]) :
     induction a using Polynomial.induction_on' <;> aesop (add norm add_mul)
 
 attribute [local instance] Polynomial.algebra in
-theorem Bivariate.aveal_eq_map_swap (x : A) (p : R[X][Y]) :
+theorem Bivariate.aeval_eq_map_swap (x : A) (p : R[X][Y]) :
     aeval (C x) p = mapAlgHom (aeval x) (swap p) := by
   induction p using Polynomial.induction_on' with
   | add => aesop
@@ -300,6 +300,9 @@ theorem Bivariate.aveal_eq_map_swap (x : A) (p : R[X][Y]) :
       simp
       induction a using Polynomial.induction_on'
         <;> aesop (add norm [add_mul, C_mul_X_pow_eq_monomial])
+
+@[deprecated (since := "2026-09-17")]
+alias Bivariate.aveal_eq_map_swap := Bivariate.aeval_eq_map_swap
 
 end
 

@@ -5,10 +5,13 @@ Authors: Arthur Paulino, Edward Ayers, Mario Carneiro
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.Elab.Binders
 public meta import Lean.Elab.SyntheticMVars
 public meta import Lean.Meta.Tactic.Assert
+public import Mathlib.Init
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Extending `have`, `let` and `suffices`
@@ -38,13 +41,13 @@ def optBinderIdent.name (id : TSyntax ``optBinderIdent) : Name :=
 /--
 Uses `checkColGt` to prevent
 
-```lean
+```code lean
 have h
 exact Nat
 ```
 
 From being interpreted as
-```lean
+```code lean
 have h
   exact Nat
 ```

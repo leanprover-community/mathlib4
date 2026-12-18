@@ -5,10 +5,13 @@ Authors: Mario Carneiro
 -/
 module
 
+public meta import Mathlib.Data.Multiset.Defs
+public meta import Mathlib.Util.Qq
 public import Mathlib.Data.List.Sort
 public import Mathlib.Data.Multiset.Range
-public meta import Mathlib.Util.Qq
-public meta import Mathlib.Data.Multiset.Defs
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Construct a sorted list from a multiset.
@@ -23,7 +26,6 @@ namespace Multiset
 open List
 
 section sort
-
 
 /-- `sort s` constructs a sorted list from the multiset `s`.
   (Uses merge sort algorithm.) -/
@@ -83,7 +85,7 @@ variable (r : α → α → Prop) [DecidableRel r] [IsTrans α r] [Std.Antisymm 
 theorem mem_sort : a ∈ sort s r ↔ a ∈ s := by rw [← mem_coe, sort_eq]
 
 @[simp]
-theorem length_sort : (sort s r).length = card s := Quot.inductionOn s <| length_mergeSort
+theorem length_sort : (sort s r).length = card s := Quot.inductionOn s length_mergeSort
 
 end
 

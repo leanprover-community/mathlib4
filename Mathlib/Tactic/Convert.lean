@@ -7,7 +7,11 @@ module
 
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.CongrExclamation
+
 meta import Mathlib.Tactic.CongrExclamation
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # The `convert` tactic.
@@ -19,7 +23,7 @@ goal. Instead, new goals are created for differences between the type
 of `e` and the goal using the same strategies as the `congr!` tactic.
 For example, in the proof state
 
-```lean
+```
 n : ℕ,
 e : Prime (2 * n + 1)
 ⊢ Prime (n + n + 1)
@@ -27,7 +31,7 @@ e : Prime (2 * n + 1)
 
 the tactic `convert e` will change the goal to
 
-```lean
+```
 ⊢ n + n = 2 * n
 ```
 
@@ -35,7 +39,7 @@ In this example, the new goal can be solved using `ring`.
 
 The `convert` tactic applies congruence lemmas eagerly before reducing,
 therefore it can fail in cases where `exact` succeeds:
-```lean
+```code lean
 def p (n : ℕ) := True
 example (h : p 0) : p 1 := by exact h -- succeeds
 example (h : p 0) : p 1 := by convert h -- fails, with leftover goal `1 = 0`
@@ -60,7 +64,7 @@ Like `congr!`, `convert` takes an optional `with` clause of `rintro` patterns,
 for example `convert e using n with x y z`.
 
 The `convert` tactic also takes a configuration option, for example
-```lean
+```code lean
 convert (config := {transparency := .default}) h
 ```
 These are passed to `congr!`. See `Congr!.Config` for options.
@@ -77,6 +81,10 @@ To elaborate config options for `convert`, use `Convert.elabConfig` which choose
 between `Convert.CheapConfig` and `Convert.ExpensiveConfig` based on other flags.
 -/
 structure Convert.CheapConfig extends Congr!.Config where
+  /-- Solve instance equality at the pre-step, since there are no cases where doing so at the
+  post-step solves more goals, and doing this earlier means less work for the congruence algorithm.
+  -/
+  preTransparency := .instances
   postTransparency := .reducible
   sameFun := true
 
@@ -96,10 +104,12 @@ example the following call runs at `.instances` transparency.
 convert! (postTransparency := .instances)
 ```
 -/
-structure Convert.ExpensiveConfig extends Congr!.Config where
+structure Convert.ExpensiveConfig extends Convert.CheapConfig where
   -- TODO: also enable this in the future?
   -- preTransparency := .default
   -- transparency := .default
+  postTransparency := .default
+  sameFun := false
 
 /-- Internal elaborator for `Convert.ExpensiveConfig`: use `Convert.elabConfig` instead. -/
 declare_config_elab Convert.elabExpensiveConfig Convert.ExpensiveConfig
@@ -187,7 +197,7 @@ In other words, `convert_to t` works like `convert (?_ : t)`. Both tactics use t
 
 Examples:
 
-```lean
+```code lean
 example {n : ℕ} (e : Prime (2 * n + 1)) :
     Prime (n + n + 1) := by
   convert e
@@ -327,7 +337,7 @@ pattern-matched, like `rintro` would, using the `with` keyword.
   The default value for `n` is 1.
 
 Example:
-```lean
+```code lean
 example (a b c d e f g N : ℕ) : (a + b) + (c + d) + (e + f) + g ≤ N := by
   ac_change a + d + e + f + c + g + b ≤ _
   -- ⊢ a + d + e + f + c + g + b ≤ N

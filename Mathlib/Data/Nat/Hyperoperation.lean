@@ -5,8 +5,10 @@ Authors: Mark Andrew Gerads, Junyan Xu, Eric Wieser
 -/
 module
 
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
+public import Mathlib.Algebra.Group.Nat.Even
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Hyperoperation sequence
@@ -21,7 +23,7 @@ This file defines the Hyperoperation sequence.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Hyperoperation>
+* {url}`https://en.wikipedia.org/wiki/Hyperoperation`
 
 ## Tags
 
@@ -29,7 +31,6 @@ hyperoperation
 -/
 
 @[expose] public section
-
 
 /-- Implementation of the hyperoperation sequence
 where `hyperoperation n m k` is the `n`th hyperoperation between `m` and `k`.

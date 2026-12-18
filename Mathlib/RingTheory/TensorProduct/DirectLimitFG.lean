@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.TensorProduct.DirectLimit
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Adjoin.FG
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tensor products and finitely generated submodules
 
 Various results about how tensor products of arbitrary modules are direct limits of
@@ -17,28 +20,21 @@ tensor products of finitely-generated modules.
 ## Main definitions
 
 * `Submodule.FG.directedSystem`, the directed system of finitely generated submodules of a module.
-
 * `Submodule.FG.directLimit` proves that a module is the direct limit
   of its finitely generated submodules, with respect to the inclusion maps
-
 * `DirectedSystem.rTensor`, the directed system deduced from a directed system of modules
   by applying `rTensor`.
-
 * `Submodule.FG.rTensor.directSystem`, the directed system of
   modules `P ⊗[R] N`, for all finitely generated
   submodules `P`, with respect to the maps deduced from the inclusions
-
 * `Submodule.FG.rTensor.directLimit` : a tensor product `M ⊗[R] N` is the direct limit
   of the modules `P ⊗[R] N`, where `P` ranges over all finitely generated submodules of `M`,
   as a linear equivalence.
-
 * `DirectedSystem.lTensor`, the directed system deduced from a directed system of modules
   by applying `lTensor`.
-
 * `Submodule.FG.lTensor.directSystem`, the directed system of
   modules `M ⊗[R] Q`, for all finitely generated
   submodules `Q`, with respect to the maps deduced from the inclusions
-
 * `Submodule.FG.lTensor.directLimit` : a tensor product `M ⊗[R] N` is the direct limit
   of the modules `M ⊗[R] Q`, where `Q` ranges over all finitely generated submodules of `N`,
   as a linear equivalence.
@@ -129,7 +125,7 @@ theorem Submodule.FG.rTensor.directLimit_apply [DecidableEq {P : Submodule R M /
       (Module.DirectLimit.of R {P : Submodule R M // P.FG} (fun P ↦ P.val ⊗[R] N)
         (fun _ _ hPQ ↦ rTensor N (Submodule.inclusion hPQ)) P)
       = rTensor N (Submodule.subtype P.val) by
-    exact DFunLike.congr_fun this u
+    congrm $this u
   ext p n
   simp [Submodule.FG.rTensor.directLimit, Submodule.FG.directLimit]
 
@@ -183,7 +179,7 @@ theorem Submodule.FG.lTensor.directLimit_apply [DecidableEq {P : Submodule R N /
       (Module.DirectLimit.of R {Q : Submodule R N // Q.FG} (fun Q ↦ M ⊗[R] Q.val)
         (fun _ _ hPQ ↦ lTensor M (inclusion hPQ)) Q)
       = lTensor M (Submodule.subtype Q.val) by
-    exact DFunLike.congr_fun this u
+    congrm $this u
   ext p n
   simp [Submodule.FG.lTensor.directLimit, Submodule.FG.directLimit]
 

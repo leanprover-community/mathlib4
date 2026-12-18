@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local extrema of differentiable functions
 
@@ -27,12 +30,10 @@ and `fderiv`/`deriv` instead of `HasFDerivAt`/`HasDerivAt`.
 * `IsLocalMaxOn.hasFDerivWithinAt_nonpos` : `f' y ≤ 0` whenever `a` is a local maximum
   of `f` on `s`, `f` has derivative `f'` at `a` within `s`, and `y` belongs to the positive tangent
   cone of `s` at `a`.
-
 * `IsLocalMaxOn.hasFDerivWithinAt_eq_zero` : In the settings of the previous theorem, if both
   `y` and `-y` belong to the positive tangent cone, then `f' y = 0`.
-
 * `IsLocalMax.hasFDerivAt_eq_zero` :
-  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points)),
+  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\)),
   the derivative of a differentiable function at a local extremum point equals zero.
 
 ## Implementation notes
@@ -47,7 +48,7 @@ due to the fact that `fderiv` and `deriv` are defined to be zero for non-differe
 
 ## References
 
-* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points));
+* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\));
 * [Tangent cone](https://en.wikipedia.org/wiki/Tangent_cone);
 
 ## Tags
@@ -56,7 +57,6 @@ local extremum, tangent cone, Fermat's Theorem
 -/
 
 public section
-
 
 universe u v
 
@@ -235,7 +235,7 @@ lemma one_mem_posTangentConeAt_iff_frequently :
 
 /-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.hasDerivAt_eq_zero (h : IsLocalMin f a) (hf : HasDerivAt f f' a) : f' = 0 := by
-  simpa using DFunLike.congr_fun (h.hasFDerivAt_eq_zero (hasDerivAt_iff_hasFDerivAt.1 hf)) 1
+  simpa using congr($(h.hasFDerivAt_eq_zero (hasDerivAt_iff_hasFDerivAt.1 hf)) 1)
 
 /-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.deriv_eq_zero (h : IsLocalMin f a) : deriv f a = 0 := by

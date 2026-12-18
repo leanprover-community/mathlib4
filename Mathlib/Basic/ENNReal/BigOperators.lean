@@ -5,10 +5,12 @@ Authors: Johannes Hölzl, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.BigOperators.WithTop
 public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Basic.NNReal.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Properties of big operators extended non-negative real numbers
@@ -34,15 +36,11 @@ lemma ofNNReal_finsetSum (s : Finset ι) (f : ι → ℝ≥0) : ↑(∑ i ∈ s,
   map_sum ofNNRealHom ..
 
 @[deprecated (since := "2026-06-04")] alias coe_finsetSum := ofNNReal_finsetSum
-@[deprecated (since := "2026-04-08")] alias coe_finset_sum := ofNNReal_finsetSum
-
 @[simp, norm_cast]
 lemma ofNNReal_finsetProd (s : Finset ι) (f : ι → ℝ≥0) :
     ↑(∏ i ∈ s, f i) = ∏ i ∈ s, ofNNReal (f i) := map_prod ofNNRealHom f s
 
 @[deprecated (since := "2026-06-04")] alias coe_finsetProd := ofNNReal_finsetProd
-@[deprecated (since := "2026-04-08")] alias coe_finset_prod := ofNNReal_finsetProd
-
 @[simp, norm_cast]
 lemma ofNNReal_finsuppSum (f : ι →₀ M) (g : ι → M → ℝ≥0) :
     f.sum g = f.sum (fun i m ↦ ofNNReal (g i m)) := map_finsuppSum ofNNRealHom ..
@@ -70,7 +68,7 @@ theorem iInf_sum {ι α : Type*} {f : ι → α → ℝ≥0∞} {s : Finset α} 
     (h : ∀ (t : Finset α) (i j : ι), ∃ k, ∀ a ∈ t, f k a ≤ f i a ∧ f k a ≤ f j a) :
     ⨅ i, ∑ a ∈ s, f i a = ∑ a ∈ s, ⨅ i, f i a := by
   induction s using Finset.cons_induction_on with
-  | empty => simp only [Finset.sum_empty, ciInf_const]
+  | empty => simp
   | cons a s ha ih =>
     simp only [Finset.sum_cons, ← ih]
     refine (iInf_add_iInf fun i j => ?_).symm
@@ -163,7 +161,7 @@ lemma prod_inv_distrib (hf : (s : Set ι).Pairwise fun i j ↦ f i ≠ 0 ∨ f j
 
 lemma prod_div_distrib (hg : (s : Set ι).Pairwise fun i j ↦ g i ≠ 0 ∨ g j ≠ ∞) :
     (∏ i ∈ s, f i / g i) = (∏ i ∈ s, f i) / (∏ i ∈ s, g i) := by
-  simp only [div_eq_mul_inv, prod_inv_distrib hg, ← Finset.prod_mul_distrib]
+  simp [div_eq_mul_inv, prod_inv_distrib hg, ← Finset.prod_mul_distrib]
 
 lemma prod_div_distrib_of_ne_top (hg : ∀ i ∈ s, g i ≠ ∞) :
     (∏ i ∈ s, f i / g i) = (∏ i ∈ s, f i) / (∏ i ∈ s, g i) :=

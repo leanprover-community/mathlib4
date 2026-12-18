@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Asymptotics.TVS
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Fréchet derivative: definition
 
@@ -35,6 +38,7 @@ supporting lemmas; a much wider range of elementary properties are proved in the
 
 Other files in the folder `Analysis/Calculus/FDeriv/` contain the usual formulas
 (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * the identity
 * bounded linear maps (`Linear.lean`)
@@ -50,7 +54,7 @@ Other files in the folder `Analysis/Calculus/FDeriv/` contain the usual formulas
 * inverse function (`Mul.lean`)
   (assuming that it exists; the inverse function theorem is in `../Inverse.lean`)
 
-## Implementation details
+## Implementation notes
 
 The derivative is defined in terms of the `IsLittleOTVS` relation to ensure the definition does not
 ingrain a choice of norm, and is then quickly translated to the more convenient `IsLittleO` in the
@@ -77,7 +81,6 @@ Generalize more results to topological vector spaces.
 ## Tags
 
 derivative, differentiable, Fréchet, calculus
-
 -/
 
 @[expose] public section
@@ -100,10 +103,10 @@ variable {F : Type*} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 `f x₁ = f x₂ + f' (x₁ - x₂) + o (x₁ - x₂)` when `x = (x₁, x₂)` converges along the filter `L`.
 This definition is designed to be specialized
 
-- for `L = 𝓝 (x, x)` (in `HasStrictFDerivAt`),
+* for `L = 𝓝 (x, x)` (in `HasStrictFDerivAt`),
   giving rise to the derivative in the sense of strict differentiability;
-- for `L = 𝓝 x ×ˢ pure x` (in `HasFDerivAt`), giving rise to the usual notion of Fréchet derivative;
-- for `L = 𝓝[s] x ×ˢ pure x` (in `HasFDerivWithinAt`),
+* for `L = 𝓝 x ×ˢ pure x` (in `HasFDerivAt`), giving rise to the usual notion of Fréchet derivative;
+* for `L = 𝓝[s] x ×ˢ pure x` (in `HasFDerivWithinAt`),
   giving rise to the notion of Fréchet derivative along the set `s`.
 -/
 @[mk_iff hasFDerivAtFilter_iff_isLittleOTVS]
@@ -123,7 +126,7 @@ def HasFDerivWithinAt (f : E → F) (f' : E →L[𝕜] F) (s : Set E) (x : E) :=
 def HasFDerivAt (f : E → F) (f' : E →L[𝕜] F) (x : E) :=
   HasFDerivAtFilter f f' (𝓝 x ×ˢ pure x)
 
-/-- A function `f` has derivative `f'` at `a` in the sense of *strict differentiability*
+/-- A function `f` has derivative `f'` at `a` in the sense of _strict differentiability_
 if `f x - f y - f' (x - y) = o(x - y)` as `x, y → a`. This form of differentiability is required,
 e.g., by the inverse function theorem. Any `C^1` function on a vector space over `ℝ` is strictly
 differentiable but this definition works, e.g., for vector spaces over `p`-adic numbers. -/
@@ -148,16 +151,18 @@ def DifferentiableAt (f : E → F) (x : E) :=
 open scoped Classical in
 /-- If `f` has a derivative at `x` within `s`, then `fderivWithin 𝕜 f s x` is such a derivative.
 Otherwise, it is set to `0`. We also set it to be zero, if zero is one of possible derivatives. -/
-irreducible_def fderivWithin (f : E → F) (s : Set E) (x : E) : E →L[𝕜] F :=
+@[no_expose] def fderivWithin (f : E → F) (s : Set E) (x : E) : E →L[𝕜] F :=
   if HasFDerivWithinAt f (0 : E →L[𝕜] F) s x
     then 0
   else if h : DifferentiableWithinAt 𝕜 f s x
     then Classical.choose h
   else 0
 
+alias fderivWithin_def := fderivWithin.eq_def
+
 /-- If `f` has a derivative at `x`, then `fderiv 𝕜 f x` is such a derivative. Otherwise, it is
 set to `0`. -/
-irreducible_def fderiv (f : E → F) (x : E) : E →L[𝕜] F :=
+@[no_expose] def fderiv (f : E → F) (x : E) : E →L[𝕜] F :=
   fderivWithin 𝕜 f univ x
 
 /-- `DifferentiableOn 𝕜 f s` means that `f` is differentiable within `s` at any point of `s`. -/

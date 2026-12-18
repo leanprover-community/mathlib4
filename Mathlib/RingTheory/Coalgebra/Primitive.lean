@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Coalgebra.Equiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Skew-primitive elements in a coalgebra
 
@@ -26,7 +29,7 @@ This file defines `(g, h)`-skew-primitive elements in a coalgebra, i.e. elements
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15]
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_]
 -/
 
 @[expose] public section
@@ -80,7 +83,7 @@ end IsSkewPrimitiveElem
 @[simp] lemma isSkewPrimitiveElem_map_equiv [EquivLike F A B] [CoalgEquivClass F R A B] (f : F) :
     IsSkewPrimitiveElem R (f g) (f h) (f a) ↔ IsSkewPrimitiveElem R g h a where
   mp ha :=
-    let e := CoalgEquivClass.toCoalgEquiv f
+    let e := CoalgEquiv.ofClass f
     e.symm_apply_apply g ▸ e.symm_apply_apply h ▸ e.symm_apply_apply a ▸ ha.map _
   mpr := .map f
 
