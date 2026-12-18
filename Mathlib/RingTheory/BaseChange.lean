@@ -5,7 +5,6 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
@@ -17,18 +16,15 @@ base change `B ⊗[A] M`, i.e. an `A`-linear map `ι A B : M →ₗ[A] M'` with 
 
 Unlike `B ⊗[A] M`, the module `M'` can be chosen with good definitional properties (for
 instance `ℂ` as the base change of `ℚ`), and one module `M'` can be a base change of several
-`A`-forms `M`. Everything below is derived from the structure map `ι A B`.
+`A`-forms `M`.
+
+The class only *chooses* the map, so that it can be found by instance search from the types. All
+constructions from it are `IsBaseChange` API, applied to `Module.BaseChange.isBaseChange A M B M'`.
 
 ## Main definitions
 
 * `Module.BaseChange A M B M'` : the typeclass, with structure map `Module.BaseChange.ι A B`.
   Its field `toLinearMap` is not meant to be used directly.
-* `Module.BaseChange.submodule B U` : the base change `B • U ⊆ M'` of a submodule `U ≤ M`, the
-  `B`-span of its image.
-* `Module.BaseChange.map B f` : the base change `M' →ₗ[B] N'` of an `A`-linear map `f : M → N`.
-* `Module.BaseChange.semilinearMap A M hσ` : the base change `M' →ₛₗ[σ] M'` of a ring
-  endomorphism `σ` of `B` fixing `A` (that is, `σ ⊗ id` on `B ⊗[A] M`); for instance complex
-  conjugation.
 
 ## Instances
 
@@ -117,176 +113,6 @@ theorem ι_prod_eq_prodMap [BaseChange A M B M'] [BaseChange A N B N'] :
     ι A B (M := M × N) (M' := M' × N') = (ι A B (M' := M')).prodMap (ι A B (M' := N')) := rfl
 
 end Instances
-
-/-! ### Submodules -/
-
-section Submodule
-
-variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
-  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
-  [IsScalarTower A B M'] [BaseChange A M B M']
-
-variable (B) in
-/-- The base change of a submodule `U ≤ M` to a `B`-submodule of `M'`: the `B`-span of the image
-of `U`. For `M' = B ⊗[A] M` this is `Submodule.baseChange` (`submodule_tensorProduct`). -/
-def submodule (U : Submodule A M) : Submodule B M' :=
-  Submodule.span B (ι A B '' (U : Set M))
-
-theorem submodule_eq_span (U : Submodule A M) :
-    submodule B (M' := M') U = Submodule.span B (ι A B '' (U : Set M)) := (rfl)
-
-variable (B M') in
-theorem monotone_submodule : Monotone (submodule B (A := A) (M := M) (M' := M')) :=
-  fun _ _ h ↦ Submodule.span_mono (Set.image_mono (SetLike.coe_subset_coe.2 h))
-
-@[gcongr]
-theorem submodule_mono {U U' : Submodule A M} (h : U ≤ U') :
-    submodule B (M' := M') U ≤ submodule B U' :=
-  monotone_submodule B M' h
-
-theorem ι_mem_submodule {U : Submodule A M} {m : M} (hm : m ∈ U) :
-    ι A B m ∈ submodule B (M' := M') U :=
-  Submodule.subset_span ⟨m, hm, rfl⟩
-
-@[simp]
-theorem submodule_bot : submodule B (M' := M') (⊥ : Submodule A M) = ⊥ := by
-  rw [submodule_eq_span, Submodule.span_eq_bot]
-  rintro _ ⟨x, hx, rfl⟩
-  rw [(Submodule.mem_bot A).1 hx, map_zero]
-
-theorem submodule_prod [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
-    [Module B N'] [IsScalarTower A B N'] [BaseChange A N B N']
-    (U : Submodule A M) (U' : Submodule A N) :
-    submodule B (M' := M' × N') (U.prod U') =
-      (submodule B (M' := M') U).prod (submodule B (M' := N') U') := by
-  rw [submodule_eq_span, submodule_eq_span, submodule_eq_span, Submodule.prod_coe,
-    ι_prod_eq_prodMap, LinearMap.coe_prodMap, Set.prodMap_image_prod]
-  apply Submodule.span_prod_eq <;> exact ⟨0, zero_mem _, map_zero _⟩
-
-@[simp]
-theorem submodule_tensorProduct (U : Submodule A M) :
-    submodule B (M' := B ⊗[A] M) U = U.baseChange B := by
-  rw [Submodule.baseChange_eq_span, submodule_eq_span, Submodule.map_coe]
-  rfl
-
-end Submodule
-
-/-! ### Maps -/
-
-section Map
-
-variable {A M B M' N N' P P' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
-  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
-  [IsScalarTower A B M'] [BaseChange A M B M']
-  [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N'] [Module B N']
-  [IsScalarTower A B N'] [BaseChange A N B N']
-  [AddCommMonoid P] [Module A P] [AddCommMonoid P'] [Module A P'] [Module B P']
-  [IsScalarTower A B P'] [BaseChange A P B P']
-
-variable (B) in
-/-- The base change `M' →ₗ[B] N'` of an `A`-linear map `f : M →ₗ[A] N`, from the universal
-property of `ι A B : M → M'`. -/
-noncomputable def map (f : M →ₗ[A] N) : M' →ₗ[B] N' :=
-  (isBaseChange A M B M').lift ((ι A B : N →ₗ[A] N').comp f)
-
-@[simp]
-theorem map_ι (f : M →ₗ[A] N) (m : M) :
-    map B (M' := M') (N' := N') f (ι A B m) = ι A B (f m) :=
-  IsBaseChange.lift_eq _ _ _
-
-@[simp]
-theorem map_id : map B (M' := M') (N' := M') (LinearMap.id : M →ₗ[A] M) = LinearMap.id :=
-  (isBaseChange A M B M').algHom_ext _ _ fun m ↦ by simp
-
-theorem map_comp (g : N →ₗ[A] P) (f : M →ₗ[A] N) :
-    map B (M' := M') (N' := P') (g ∘ₗ f) = map B (M' := N') g ∘ₗ map B f :=
-  (isBaseChange A M B M').algHom_ext _ _ fun m ↦ by simp
-
-/-- A `B`-linear map `g` extending `f` (that is, `g ∘ ι = ι ∘ f`) is the base change of `f`. -/
-theorem eq_map {f : M →ₗ[A] N} {g : M' →ₗ[B] N'} (hg : ∀ m, g (ι A B m) = ι A B (f m)) :
-    g = map B f :=
-  (isBaseChange A M B M').algHom_ext _ _ fun m ↦ by simp [hg]
-
-/-- A `B`-linear map compatible with `ι` along `f` sends `submodule B U` into `submodule B U'`
-whenever `f` sends `U` into `U'`. -/
-theorem map_submodule_le {f : M →ₗ[A] N} {g : M' →ₗ[B] N'}
-    (hg : ∀ m, g (ι A B m) = ι A B (f m))
-    {U : Submodule A M} {U' : Submodule A N} (hU : U.map f ≤ U') :
-    (submodule B (M' := M') U).map g ≤ submodule B U' := by
-  rw [submodule_eq_span, Submodule.map_span, Submodule.span_le]
-  rintro _ ⟨_, ⟨m, hm, rfl⟩, rfl⟩
-  rw [hg]
-  exact ι_mem_submodule (hU ⟨m, hm, rfl⟩)
-
-end Map
-
-/-! ### Base change of ring endomorphisms -/
-
-section Semilinear
-
-variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
-  [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
-  [IsScalarTower A B M'] [BaseChange A M B M']
-  {σ : B →+* B} (hσ : ∀ a : A, σ (algebraMap A B a) = algebraMap A B a)
-
-variable (A M) in
-/-- The base change `M' →ₛₗ[σ] M'` of a ring endomorphism `σ` of `B` fixing `A`. Under the
-identification `M' ≃ B ⊗[A] M` of `IsBaseChange.equiv` it is `σ ⊗ id`. It is the unique
-`σ`-semilinear map fixing the image of `M` (`Module.BaseChange.semilinearMap_unique`). -/
-noncomputable def semilinearMap : M' →ₛₗ[σ] M' :=
-  let e := (isBaseChange A M B M').equiv
-  let σA : B →ₗ[A] B :=
-    { toFun := σ
-      map_add' := map_add σ
-      map_smul' a c := by simp [Algebra.smul_def, hσ] }
-  let τ : B ⊗[A] M →ₗ[A] B ⊗[A] M := σA.rTensor M
-  { toFun x := e (τ (e.symm x))
-    map_add' x y := by simp only [map_add]
-    map_smul' b x := by
-      have hτ (t : B ⊗[A] M) : τ (b • t) = σ b • τ t := by
-        induction t using TensorProduct.inductionOn with
-        | tmul c m => simp [τ, σA, TensorProduct.smul_tmul']
-        | add s t hs ht => simp only [smul_add, map_add, hs, ht]
-      simp only [map_smul, hτ] }
-
-@[simp]
-theorem semilinearMap_ι (m : M) : semilinearMap A M hσ (ι A B m : M') = ι A B m := by
-  simp [semilinearMap, IsBaseChange.equiv_symm_apply, IsBaseChange.equiv_tmul]
-
-/-- The base change of `σ` is the unique `σ`-semilinear map fixing the image of `M`. -/
-theorem semilinearMap_unique (g : M' →ₛₗ[σ] M') (hg : ∀ m : M, g (ι A B m) = ι A B m) :
-    g = semilinearMap A M hσ := by
-  ext x
-  refine (isBaseChange A M B M').inductionOn x (fun m ↦ ?_) (fun b x ih ↦ ?_)
-    (fun x y hx hy ↦ ?_)
-  · simp [hg]
-  · rw [map_smulₛₗ, map_smulₛₗ, ih]
-  · rw [map_add, map_add, hx, hy]
-
-/-- A `B`-linear map compatible with `ι` commutes with the base changes of `σ`. -/
-theorem map_semilinearMap [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
-    [Module B N'] [IsScalarTower A B N'] [BaseChange A N B N']
-    {f : M →ₗ[A] N} {g : M' →ₗ[B] N'} (hg : ∀ m, g (ι A B m) = ι A B (f m)) (x : M') :
-    g (semilinearMap A M hσ x) = semilinearMap A N hσ (g x) := by
-  refine (isBaseChange A M B M').inductionOn x (fun m ↦ ?_) (fun b x ih ↦ ?_)
-    (fun x y hx hy ↦ ?_)
-  · simp [hg]
-  · simp [map_smulₛₗ, ih]
-  · simp [hx, hy]
-
-/-- The base change of `σ` on a product is componentwise. -/
-@[simp]
-theorem semilinearMap_prod [AddCommMonoid N] [Module A N] [AddCommMonoid N'] [Module A N']
-    [Module B N'] [IsScalarTower A B N'] [BaseChange A N B N'] (x : M' × N') :
-    semilinearMap A (M × N) hσ x = (semilinearMap A M hσ x.1, semilinearMap A N hσ x.2) := by
-  refine (isBaseChange A (M × N) B (M' × N')).inductionOn x (fun m ↦ ?_) (fun b x ih ↦ ?_)
-    (fun x y hx hy ↦ ?_)
-  · rw [semilinearMap_ι]
-    simp only [ι_prod, semilinearMap_ι]
-  · simp [map_smulₛₗ, ih]
-  · simp [hx, hy]
-
-end Semilinear
 
 end BaseChange
 

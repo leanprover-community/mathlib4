@@ -73,7 +73,9 @@ variable [Algebra K ℂ] [IsScalarTower K ℂ VC] [IsScalarTower K ℂ VC']
 @[simp]
 theorem WeightFiltration.WC_prod (k : ℤ) :
     WC K (V × V') (VC × VC') k = (WC K V VC k).prod (WC K V' VC' k) := by
-  simp only [WC_def, WeightFiltration.W_prod, Module.BaseChange.submodule_prod]
+  rw [WC_def, WC_def, WC_def, W_prod, Submodule.prod_coe, Module.BaseChange.ι_prod_eq_prodMap,
+    LinearMap.coe_prodMap, Set.prodMap_image_prod]
+  apply Submodule.span_prod_eq <;> exact ⟨0, zero_mem _, map_zero _⟩
 
 variable [HodgeFiltration VC] [HodgeFiltration VC']
 

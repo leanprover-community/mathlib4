@@ -31,7 +31,7 @@ conjugate of `F` these are the real mixed Hodge structures of `IsMixedHodge`.
 
 public section
 
-open Module.BaseChange (ι)
+open Module.BaseChange (ι isBaseChange)
 
 /-- A **complex mixed Hodge structure** with a `K`-form of the weight filtration: a `K`-vector
 space `V` with complexification `VC`, weight filtration on `V`, Hodge filtration on `VC`, and an
@@ -112,12 +112,13 @@ theorem toIsTripleHom (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
   map_F_le := f.map_F_le
   map_F''_le := f.map_F''_le
 
-/-- Build a morphism from a `K`-linear map, with complexification `Module.BaseChange.map ℂ f`. -/
+/-- Build a morphism from a `K`-linear map, with complexification its `ℂ`-linear extension. -/
 @[expose] noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
     (map_F_le : ∀ p,
-      (HodgeFiltration.F VC p).map (Module.BaseChange.map ℂ f) ≤ HodgeFiltration.F VC' p)
-    (map_F''_le : ∀ p, (F'' p).map (Module.BaseChange.map ℂ f) ≤ G'' p) :
+      (HodgeFiltration.F VC p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤
+        HodgeFiltration.F VC' p)
+    (map_F''_le : ∀ p, (F'' p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤ G'' p) :
     ComplexMixedHodgeHom K V VC V' VC' F'' G'' :=
   ⟨.mk' f map_W_le map_F_le, map_F''_le⟩
 

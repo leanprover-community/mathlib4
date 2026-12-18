@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.BaseChange
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 
 /-!
 # Complex conjugation on complexifications
@@ -46,20 +47,20 @@ variable (K V : Type*) {VC : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K 
   [IsScalarTower K ℝ ℂ] [AddCommMonoid V] [Module K V] [AddCommMonoid VC] [Module K VC]
   [Module ℂ VC] [IsScalarTower K ℂ VC] [BaseChange K V ℂ VC]
 
-/-- Complex conjugation on a base change `VC` of `V` to `ℂ`: the base change of `starRingEnd ℂ`,
-i.e. the unique conjugate-linear map fixing the image of `V` (`Module.BaseChange.conj_unique`).
-It is an involution (`Module.BaseChange.conj_conj`). -/
+/-- Complex conjugation on a base change `VC` of `V` to `ℂ`: the base change of `starRingEnd ℂ`
+(`IsBaseChange.semilinearMap`), i.e. the unique conjugate-linear map fixing the image of `V`
+(`Module.BaseChange.conj_unique`). It is an involution (`Module.BaseChange.conj_conj`). -/
 noncomputable def conj : VC ≃ₛₗ[starRingEnd ℂ] VC :=
-  .ofInvolutive (semilinearMap K V Complex.conj_algebraMap) fun x ↦ by
-    refine (isBaseChange K V ℂ VC).inductionOn x (fun v ↦ ?_) (fun s x ih ↦ ?_)
-      (fun x y hx hy ↦ ?_)
-    · simp
-    · simp [map_smulₛₗ, ih]
-    · simp [hx, hy]
+  .ofInvolutive ((isBaseChange K V ℂ VC).semilinearMap Complex.conj_algebraMap) fun x ↦ by
+    induction x using (isBaseChange K V ℂ VC).inductionOn with
+    | tmul v => simp
+    | smul s x ih => simp [map_smulₛₗ, ih]
+    | add x y hx hy => simp [hx, hy]
 
 variable {K V}
 
-theorem conj_apply (x : VC) : conj K V x = semilinearMap K V Complex.conj_algebraMap x := (rfl)
+theorem conj_apply (x : VC) :
+    conj K V x = (isBaseChange K V ℂ VC).semilinearMap Complex.conj_algebraMap x := (rfl)
 
 @[simp]
 theorem conj_ι (v : V) : conj K V (ι K ℂ v : VC) = ι K ℂ v := by
@@ -68,7 +69,7 @@ theorem conj_ι (v : V) : conj K V (ι K ℂ v : VC) = ι K ℂ v := by
 /-- Conjugation is the unique semilinear map fixing the image of `V`. -/
 theorem conj_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v) :
     σ = (conj K V).toLinearMap :=
-  semilinearMap_unique _ σ hσ
+  (isBaseChange K V ℂ VC).semilinearMap_unique _ σ hσ
 
 /-- Conjugation agrees with any semilinear map fixing the image of `V`. -/
 theorem conj_apply_eq (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v)
@@ -91,13 +92,13 @@ variable {V' VC' : Type*} [AddCommMonoid V'] [Module K V'] [AddCommMonoid VC'] [
 theorem map_conj {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) (x : VC) :
     g (conj K V x) = conj K V' (g x) :=
-  map_semilinearMap _ hg x
+  (isBaseChange K V ℂ VC).map_semilinearMap _ (isBaseChange K V' ℂ VC') hg x
 
 /-- Conjugation on a product is componentwise. -/
 @[simp]
 theorem conj_prod (x : VC × VC') :
     conj K (V × V') x = (conj K V x.1, conj K V' x.2) :=
-  semilinearMap_prod _ x
+  (isBaseChange K V ℂ VC).semilinearMap_prodMap _ (isBaseChange K V' ℂ VC') x
 
 end Module.BaseChange
 

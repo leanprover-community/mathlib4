@@ -28,7 +28,7 @@ model `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → ℝ`, its c
 
 `Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map `Tate.toExt` and
 `Tate.conj` are `algebraMap K ℂ` and `star` through these identifications. The proofs of
-`conj_eq` and `submodule_top` below compute with `K` and `ℂ` directly.
+`conj_eq` and `span_ι_top` below compute with `K` and `ℂ` directly.
 
 ## References
 
@@ -100,20 +100,21 @@ theorem F_eq (p : ℤ) : HodgeFiltration.F (TateC m) p = if p ≤ -m then ⊤ el
 
 variable [Algebra K ℂ]
 
-@[simp]
-theorem submodule_top :
-    Module.BaseChange.submodule ℂ (M' := TateC m) (⊤ : Submodule K (Tate K m)) = ⊤ := by
-  -- `toExt K m 1 = 1` in `TateC m = ℂ`, and a `ℂ`-submodule of `ℂ` containing `1` is `⊤`.
-  have h1 :
-      (1 : ℂ) ∈ Module.BaseChange.submodule ℂ (M' := TateC m) (⊤ : Submodule K (Tate K m)) := by
-    rw [Module.BaseChange.submodule_eq_span]
-    exact Submodule.subset_span ⟨(1 : K), trivial, map_one (algebraMap K ℂ)⟩
+theorem span_ι_top :
+    Submodule.span ℂ (ι K ℂ '' ((⊤ : Submodule K (Tate K m)) : Set (Tate K m))) =
+      (⊤ : Submodule ℂ (TateC m)) := by
+  -- `ι K ℂ 1 = 1` in `TateC m = ℂ`, and a `ℂ`-submodule of `ℂ` containing `1` is `⊤`.
+  have h1 : (1 : ℂ) ∈ Submodule.span ℂ
+      ((ι K ℂ : Tate K m →ₗ[K] TateC m) '' ((⊤ : Submodule K (Tate K m)) : Set (Tate K m))) :=
+    Submodule.subset_span ⟨(1 : K), trivial, map_one (algebraMap K ℂ)⟩
   exact (Ideal.eq_top_iff_one (α := ℂ) _).2 h1
 
 theorem WC_eq (k : ℤ) :
     WeightFiltration.WC K (Tate K m) (TateC m) k = if -2 * m ≤ k then ⊤ else ⊥ := by
   rw [WeightFiltration.WC_def, W_eq]
-  split_ifs <;> simp
+  split_ifs
+  · exact span_ι_top K m
+  · simp
 
 instance : IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _) where
   triple := by

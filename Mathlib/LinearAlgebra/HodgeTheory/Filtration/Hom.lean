@@ -20,20 +20,20 @@ structures (`ComplexMixedHodgeHom`) also respect the opposite filtrations.
 ## Main definitions
 
 * `MixedHodgeHom K V VC V' VC'` : the morphisms, with the complexified map stored as data.
-* `MixedHodgeHom.mk'` : the morphism with complexification `Module.BaseChange.map ℂ f`.
+* `MixedHodgeHom.mk'` : the morphism with complexification the `ℂ`-linear extension of `f`.
 * `MixedHodgeHom.id`, `MixedHodgeHom.comp` : identity and composition.
 
 ## Implementation notes
 
 The complexified map `toComplex` is determined by `toLinearMap`
-(`MixedHodgeHom.toComplex_eq_map`, `MixedHodgeHom.toLinearMap_injective`), but is stored so that
+(`MixedHodgeHom.toComplex_eq_lift`, `MixedHodgeHom.toLinearMap_injective`), but is stored so that
 concrete constructions can provide a definitionally convenient complexification; use
 `MixedHodgeHom.copy` to replace it by a propositionally equal map.
 -/
 
 public section
 
-open Module.BaseChange (ι)
+open Module.BaseChange (ι isBaseChange)
 
 section
 
@@ -78,14 +78,14 @@ variable {K V VC V' VC' V'' VC'' V''' VC''' : Type*} [Field K] [Algebra K ℂ]
   [HodgeFiltration VC''']
 
 /-- The complexified map is the `ℂ`-linear extension of the underlying map. -/
-theorem toComplex_eq_map (f : MixedHodgeHom K V VC V' VC') :
-    f.toComplex = Module.BaseChange.map ℂ f.toLinearMap :=
-  Module.BaseChange.eq_map f.toComplex_ι
+theorem toComplex_eq_lift (f : MixedHodgeHom K V VC V' VC') :
+    f.toComplex = (isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f.toLinearMap) :=
+  (isBaseChange K V ℂ VC).algHom_ext _ _ fun v ↦ by simp [IsBaseChange.lift_eq]
 
 theorem toLinearMap_injective :
     Function.Injective (toLinearMap : MixedHodgeHom K V VC V' VC' → V →ₗ[K] V') := by
   intro f g h
-  have hc : f.toComplex = g.toComplex := by rw [toComplex_eq_map, toComplex_eq_map, h]
+  have hc : f.toComplex = g.toComplex := by rw [toComplex_eq_lift, toComplex_eq_lift, h]
   cases f; cases g; cases h; cases hc; rfl
 
 instance : FunLike (MixedHodgeHom K V VC V' VC') V V' where
@@ -116,13 +116,15 @@ theorem map_WC_le (f : MixedHodgeHom K V VC V' VC') (k : ℤ) :
     (WeightFiltration.WC K V VC k).map f.toComplex ≤ WeightFiltration.WC K V' VC' k :=
   WeightFiltration.map_WC_le f.toComplex_ι (f.map_W_le k)
 
-/-- Build a morphism from a `K`-linear map, with complexification `Module.BaseChange.map ℂ f`. -/
+/-- Build a morphism from a `K`-linear map, with complexification its `ℂ`-linear extension. -/
 @[expose] noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
     (map_F_le : ∀ p,
-      (HodgeFiltration.F VC p).map (Module.BaseChange.map ℂ f) ≤ HodgeFiltration.F VC' p) :
+      (HodgeFiltration.F VC p).map ((isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f)) ≤
+        HodgeFiltration.F VC' p) :
     MixedHodgeHom K V VC V' VC' :=
-  ⟨f, Module.BaseChange.map ℂ f, Module.BaseChange.map_ι f, map_W_le, map_F_le⟩
+  ⟨f, (isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f), (isBaseChange K V ℂ VC).lift_eq _, map_W_le,
+    map_F_le⟩
 
 @[simp]
 theorem mk'_toLinearMap (f : V →ₗ[K] V') (hW hF) :
@@ -130,7 +132,8 @@ theorem mk'_toLinearMap (f : V →ₗ[K] V') (hW hF) :
 
 @[simp]
 theorem mk'_toComplex (f : V →ₗ[K] V') (hW hF) :
-    (mk' (VC := VC) (VC' := VC') f hW hF).toComplex = Module.BaseChange.map ℂ f := rfl
+    (mk' (VC := VC) (VC' := VC') f hW hF).toComplex =
+      (isBaseChange K V ℂ VC).lift (ι K ℂ ∘ₗ f) := rfl
 
 /-- Replace the underlying maps by propositionally equal ones. -/
 @[expose] def copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)

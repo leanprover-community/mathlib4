@@ -19,7 +19,8 @@ axioms of mixed Hodge structures with a `K`-form.
 
 ## Main definitions
 
-* `WeightFiltration.WC K V VC k` : the complexified weight filtration `W_ℂ`, the `ℂ`-span of `W_k`.
+* `WeightFiltration.WC K V VC k` : the complexified weight filtration `W_ℂ`, the `ℂ`-span of
+  `W_k`.
 * `HodgeFiltration.Fbar K V VC p` : the conjugate Hodge filtration $\bar F^p = \overline{F^p}$.
 
 ## Main statements
@@ -40,22 +41,18 @@ variable {K V VC : Type*} [Field K] [Algebra K ℂ] [AddCommGroup V] [Module K V
   [Module.BaseChange K V ℂ VC] [WeightFiltration K V]
 
 variable (K V VC) in
-/-- The complexified weight filtration `W_ℂ`: the base change of `W_k` to `VC`. -/
+/-- The complexified weight filtration `W_ℂ`: the `ℂ`-span of the image of `W_k` in `VC`. -/
 def WC (k : ℤ) : Submodule ℂ VC :=
-  Module.BaseChange.submodule ℂ (W K V k)
+  Submodule.span ℂ (ι K ℂ '' (W K V k : Set V))
 
-theorem WC_def (k : ℤ) : WC K V VC k = Module.BaseChange.submodule ℂ (W K V k) := (rfl)
-
-theorem WC_eq_span (k : ℤ) :
-    WC K V VC k = Submodule.span ℂ (ι K ℂ '' (W K V k : Set V)) :=
-  Module.BaseChange.submodule_eq_span _
+theorem WC_def (k : ℤ) : WC K V VC k = Submodule.span ℂ (ι K ℂ '' (W K V k : Set V)) := (rfl)
 
 theorem ι_mem_WC {k : ℤ} {v : V} (hv : v ∈ W K V k) : ι K ℂ v ∈ WC K V VC k :=
-  Module.BaseChange.ι_mem_submodule hv
+  Submodule.subset_span ⟨v, hv, rfl⟩
 
 variable (K V VC) in
 theorem monotone_WC : Monotone (WC K V VC) :=
-  fun _ _ h ↦ Module.BaseChange.submodule_mono (W_mono h)
+  fun _ _ h ↦ Submodule.span_mono (Set.image_mono (SetLike.coe_subset_coe.2 (W_mono h)))
 
 @[gcongr]
 theorem WC_mono {k l : ℤ} (h : k ≤ l) : WC K V VC k ≤ WC K V VC l :=
@@ -67,8 +64,11 @@ theorem map_WC_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup
     [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC']
     [WeightFiltration K V'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) {k : ℤ} (hf : (W K V k).map f ≤ W K V' k) :
-    (WC K V VC k).map g ≤ WC K V' VC' k :=
-  Module.BaseChange.map_submodule_le hg hf
+    (WC K V VC k).map g ≤ WC K V' VC' k := by
+  rw [WC_def, Submodule.map_span, Submodule.span_le]
+  rintro _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+  rw [hg]
+  exact ι_mem_WC (hf ⟨v, hv, rfl⟩)
 
 end WeightFiltration
 
