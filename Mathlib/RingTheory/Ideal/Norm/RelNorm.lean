@@ -13,9 +13,6 @@ import Mathlib.RingTheory.DedekindDomain.Instances
 import Mathlib.RingTheory.Ideal.Int
 import Mathlib.RingTheory.NormalClosure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideal norms
 

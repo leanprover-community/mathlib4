@@ -10,9 +10,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 
 import Mathlib.Tactic.Qify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Ruzsa-Szemerédi problem
 

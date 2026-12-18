@@ -9,9 +9,6 @@ public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 public import Mathlib.RingTheory.DedekindDomain.SInteger
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Selmer groups of fraction fields of Dedekind domains
 

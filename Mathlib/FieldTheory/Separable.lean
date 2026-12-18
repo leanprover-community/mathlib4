@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.PowerBasis
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separable polynomials
 

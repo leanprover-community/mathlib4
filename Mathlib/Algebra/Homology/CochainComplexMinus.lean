@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.ObjectProperty.Shift
 
 import Mathlib.Algebra.Homology.HomotopyCategory.Shift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounded above cochain complexes
 

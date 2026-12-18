@@ -9,9 +9,6 @@ public meta import Lean.Meta.Tactic.Simp
 public meta import Mathlib.Lean.Meta.RefinedDiscrTree.Basic
 public meta import Mathlib.Tactic.FunProp.FunctionData
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `funProp`
 

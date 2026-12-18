@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Symmetric star rings
 
 A non-unital star ring `R` is said to be _symmetric_ if `star x * x` is quasiregular

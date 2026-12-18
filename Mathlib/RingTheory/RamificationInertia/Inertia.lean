@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.QuasiFinite.Basic
 
 import Mathlib.RingTheory.Finiteness.Quotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inertia degree
 

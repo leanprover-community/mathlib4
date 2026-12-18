@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Trace.Defs
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trace for (finite) ring extensions.
 
@@ -421,6 +418,11 @@ theorem embeddingsMatrix_apply (b : κ → B) (i) (σ : B →ₐ[A] C) :
   `e := equivOfCardEq ((AlgHom.card A B C).trans h.symm)`. -/
 def embeddingsMatrixReindex (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) :=
   reindex (Equiv.refl κ) e.symm (embeddingsMatrix A C b)
+
+@[simp]
+theorem embeddingsMatrixReindex_apply (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) (i j : κ) :
+    embeddingsMatrixReindex A C b e i j = e j (b i) :=
+  rfl
 
 variable {A}
 

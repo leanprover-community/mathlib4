@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 import Mathlib.Analysis.Complex.Convex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Spectral properties in C⋆-algebras
 
 In this file, we establish various properties related to the spectrum of elements in C⋆-algebras.

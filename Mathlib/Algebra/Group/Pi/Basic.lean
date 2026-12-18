@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Spread
 
 import Mathlib.Data.Sum.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Instances and theorems on pi types
 

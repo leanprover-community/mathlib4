@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Preadditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The forget functor is corepresentable
 

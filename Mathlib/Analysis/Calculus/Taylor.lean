@@ -14,9 +14,6 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Taylor's theorem
 
