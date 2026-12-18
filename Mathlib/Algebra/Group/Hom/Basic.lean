@@ -88,6 +88,11 @@ instance [One M] [MulOneClass N] : Mul (OneHom M N) where
 @[to_additive]
 instance [One M] [MulOneClass N] : IsMulApply (OneHom M N) where
 
+@[to_additive (attr := simp)]
+theorem ofFun_mul [One M] [MulOneClass N] [DecidableEq M] (f g : M → N) :
+    ofFun (f * g) = ofFun f * ofFun g :=
+  ext fun x ↦ by by_cases hx : x = 1 <;> simp [hx]
+
 @[deprecated FunLike.coe_add +typeChanged (since := "2026-11-10")]
 theorem _root_.ZeroHom.coe_add [Zero M] [AddZeroClass N] (f g : ZeroHom M N) :
     ⇑(f + g) = ⇑f + ⇑g := rfl
@@ -266,17 +271,14 @@ variable [MulOneClass M] [CommMonoid N]
 
 /-- Given two monoid morphisms `f`, `g` to a commutative monoid, `f * g` is the monoid morphism
 sending `x` to `f x * g x`. -/
-@[to_additive]
+@[to_additive /-- Given two additive monoid morphisms `f`, `g` to an additive commutative monoid,
+`f + g` is the additive monoid morphism sending `x` to `f x + g x`. -/]
 instance mul : Mul (M →* N) :=
   ⟨fun f g =>
     { toFun := fun m => f m * g m,
       map_one' := by simp,
       map_mul' := fun x y => by
         rw [f.map_mul, g.map_mul, ← mul_assoc, ← mul_assoc, mul_right_comm (f x)] }⟩
-
-/-- Given two additive monoid morphisms `f`, `g` to an additive commutative monoid,
-`f + g` is the additive monoid morphism sending `x` to `f x + g x`. -/
-add_decl_doc AddMonoidHom.add
 
 @[to_additive (attr := simp)] lemma mul_apply (f g : M →* N) (x : M) : (f * g) x = f x * g x := rfl
 

@@ -131,7 +131,9 @@ theorem dist_map (x y : P) : dist (f x) (f y) = dist x y := by
   rw [dist_eq_norm_vsub V₂, dist_eq_norm_vsub V, ← map_vsub, f.linearIsometry.norm_map]
 
 @[simp]
-theorem nndist_map (x y : P) : nndist (f x) (f y) = nndist x y := by simp [nndist_dist]
+theorem nnDist_map (x y : P) : nnDist (f x) (f y) = nnDist x y := by simp [nnDist_dist]
+
+@[deprecated (since := "2026-11-07")] alias nndist_map := nnDist_map
 
 @[simp]
 theorem edist_map (x y : P) : edist (f x) (f y) = edist x y := by simp [edist_dist]
@@ -197,7 +199,7 @@ theorem toContinuousAffineMap_inj {f g : P →ᵃⁱ[𝕜] P₂} :
 theorem coe_toContinuousAffineMap : ⇑f.toContinuousAffineMap = f := rfl
 
 @[simp]
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] {g : α → P} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] {g : X → P} :
     Continuous (f ∘ g) ↔ Continuous g :=
   f.isometry.comp_continuous_iff
 
@@ -376,7 +378,7 @@ theorem coeFn_injective : @Injective (P ≃ᵃⁱ[𝕜] P₂) (P → P₂) (fun 
 
 /-- Reinterpret an `AffineIsometryEquiv` as an `AffineIsometry`. -/
 def toAffineIsometry : P →ᵃⁱ[𝕜] P₂ :=
-  ⟨e.1.toAffineMap, e.2⟩
+  ⟨e.toAffineEquiv.toAffineMap, e.norm_map⟩
 
 @[simp]
 theorem coe_toAffineIsometry : ⇑e.toAffineIsometry = e :=
@@ -654,13 +656,13 @@ theorem edist_map (x y : P) : edist (e x) (e y) = edist x y :=
   e.toAffineIsometry.edist_map x y
 
 protected theorem bijective : Bijective e :=
-  e.1.bijective
+  e.toAffineEquiv.bijective
 
 protected theorem injective : Injective e :=
-  e.1.injective
+  e.toAffineEquiv.injective
 
 protected theorem surjective : Surjective e :=
-  e.1.surjective
+  e.toAffineEquiv.surjective
 
 theorem map_eq_iff {x y : P} : e x = e y ↔ x = y :=
   e.injective.eq_iff
@@ -685,14 +687,14 @@ theorem ediam_image (s : Set P) : ediam (e '' s) = ediam s :=
 theorem diam_image (s : Set P) : Metric.diam (e '' s) = Metric.diam s :=
   e.isometry.diam_image s
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 @[simp]
-theorem comp_continuousOn_iff {f : α → P} {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {f : X → P} {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.isometry.comp_continuousOn_iff
 
 @[simp]
-theorem comp_continuous_iff {f : α → P} : Continuous (e ∘ f) ↔ Continuous f :=
+theorem comp_continuous_iff {f : X → P} : Continuous (e ∘ f) ↔ Continuous f :=
   e.isometry.comp_continuous_iff
 
 section Constructions
@@ -870,7 +872,8 @@ section isometryEquivMap
 variable {V₁' P₁' : Type*} [SeminormedAddCommGroup V₁'] [NormedSpace 𝕜 V₁'] [MetricSpace P₁']
   [NormedAddTorsor V₁' P₁']
 
-/-- Restricts an affine isometry to an affine isometry equivalence between a nonempty affine
+/--
+Restricts an affine isometry to an affine isometry equivalence between a nonempty affine
 subspace `E` and its image.
 
 This is an isometry version of `AffineSubspace.equivMap`, having a stronger premise and a stronger

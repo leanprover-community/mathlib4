@@ -5,14 +5,12 @@ Authors: Simon Hudon, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Algebra.Group.Pi.Hom
-public import Mathlib.Algebra.Group.SelfInv
 public import Mathlib.Data.Set.Piecewise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Group.Commute.Defs
+import Mathlib.Algebra.Group.SelfInv
 
 /-!
 # Extra lemmas about products of monoids and groups

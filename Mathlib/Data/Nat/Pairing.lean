@@ -5,8 +5,11 @@ Authors: Leonardo de Moura, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Nat.Sqrt
 public import Mathlib.Data.Set.Lattice.Image
+
+import Mathlib.Data.Nat.Sqrt
+
+set_option doc.verso.module false
 
 /-!
 # Naturals pairing function
