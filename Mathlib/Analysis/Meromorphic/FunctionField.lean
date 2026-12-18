@@ -434,13 +434,18 @@ end MeromorphicOn
 ## The Global Case
 
 For `U = univ`, the ring `MeromorphicOn.functionRing 𝕜 𝕜' univ` is the ring of meromorphic
-functions on `𝕜`, modulo equality away from a discrete set. The following instances make it a field
-whenever `𝕜` is preconnected, for instance if `𝕜` is `ℝ` or `ℂ`.
+functions on `𝕜`, modulo equality away from a discrete set. It is a field whenever `𝕜` is
+preconnected, for instance if `𝕜` is `ℝ` or `ℂ`.
 -/
 
-instance [PreconnectedSpace 𝕜] : Fact (IsPreconnected (univ : Set 𝕜)) := ⟨isPreconnected_univ⟩
-
-instance : Fact (univ : Set 𝕜).Nontrivial := ⟨nontrivial_univ⟩
+/--
+If `𝕜` is preconnected, then the ring of meromorphic functions on `𝕜` modulo equality away from a
+discrete set is a field. This is `MeromorphicOn.FunctionRing.instField` for `U = univ`, stated
+separately so that no `Fact` assumptions are needed.
+-/
+noncomputable instance MeromorphicOn.FunctionRing.instFieldUniv [PreconnectedSpace 𝕜] :
+    Field (functionRing 𝕜 𝕜' univ) :=
+  instField (h₁U := ⟨isPreconnected_univ⟩) (h₂U := ⟨nontrivial_univ⟩)
 
 /-- The chosen representative of an element of `functionRing 𝕜 𝕜' univ` is meromorphic. -/
 theorem MeromorphicOn.FunctionRing.meromorphic_out (a : functionRing 𝕜 𝕜' univ) :
