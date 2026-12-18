@@ -32,6 +32,13 @@ variable {σ : Type*} {α : σ → Type*}
   [∀ n, LinearOrder (α n)]
 
 variable (ι α) in
+/-- In order to formalize the convergence of spectral sequences, we subdivide the
+indices `ι` of the objects in pages into "stripes". These stripes are indexed by
+a type `σ` (field `stripe : ι → σ`). To each stripe `n : σ` is attached a type `α n`
+(which we shall assume is linearly ordered with a predecessor function), and we
+assume that for each `n : σ`, we have `position` which maps a non-minimal element
+in `α n` to an element in `ι` which belongs to the `n`th stripe.
+See `SpectralSequence.cohomologicalStripes` for an example. -/
 structure ConvergenceStripes where
   stripe : ι → σ
   position (n : σ) (i : α n) (hi : ¬ IsMin i) : ι
@@ -39,6 +46,8 @@ structure ConvergenceStripes where
 
 attribute [simp] ConvergenceStripes.stripe_position
 
+/-- The convergence stripes for cohomogical spectral sequences when the objects of
+pages are indexed by `ℤ × ℤ`. -/
 @[simps, implicit_reducible]
 def cohomologicalStripes :
     ConvergenceStripes (ℤ × ℤ) (fun (_ : ℤ) ↦ ℤ) where
@@ -49,9 +58,10 @@ def cohomologicalStripes :
 def cohomomologicalStripesFin (l : ℕ) :
     ConvergenceStripes (ℤ × Fin l) (fun (_ : ℤ) ↦ Fin (l + 1)) where
   stripe pq := pq.1 + pq.2.val
-  position n i hi := --⟨n - i.val, i⟩
-    ⟨n + 1 - i.val, i.pred (by simpa using! hi)⟩
+  position n i hi := ⟨n + 1 - i.val, i.pred (by simpa using! hi)⟩
 
+/-- The convergence stripes for cohomogical spectral sequences when the objects of
+pages are indexed by `ℕ × ℕ`. -/
 @[simps, implicit_reducible]
 def cohomologicalStripesNat :
     ConvergenceStripes (ℕ × ℕ) (fun (n : ℕ) ↦ Fin (n + 2)) where
