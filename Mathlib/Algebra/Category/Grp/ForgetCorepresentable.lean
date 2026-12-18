@@ -22,7 +22,7 @@ universe u
 open CategoryTheory Opposite
 
 /-!
-### `(ULift ℤ →+ G) ≃ G`
+## `(ULift ℤ →+ G) ≃ G`
 
 These universe-monomorphic variants of `zmultiplesHom`/`zpowersHom` are put here since they
 shouldn't be useful outside of category theory.
@@ -81,7 +81,7 @@ instance AddCommGrpCat.forget_isCorepresentable :
 theorem uliftZMultiplesHom_apply_add (G : Type u) [AddCommGroup G] (x y : G) :
     uliftZMultiplesHom G (x + y) = uliftZMultiplesHom G x + uliftZMultiplesHom G y := by
   ext
-  simp_all only [uliftZMultiplesHom_apply_apply, smul_add, AddMonoidHom.add_apply]
+  simp only [uliftZMultiplesHom_apply_apply, smul_add, AddMonoidHom.add_apply]
 
 /-- The additive equivalence `(ℤ ⟶ G) ≃+ G` -/
 @[simps!]

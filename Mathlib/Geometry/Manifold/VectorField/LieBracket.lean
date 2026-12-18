@@ -51,7 +51,7 @@ namespace VectorField
 
 section LieBracket
 
-/-! ### The Lie bracket of vector fields in manifolds -/
+/-! ## The Lie bracket of vector fields in manifolds -/
 
 variable {V W V₁ W₁ : Π (x : M), TangentSpace I x}
 

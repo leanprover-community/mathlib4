@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 
 import Mathlib.MeasureTheory.Integral.ExpDecay
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Evaluation of specific improper integrals
 
