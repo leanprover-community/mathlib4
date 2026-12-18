@@ -125,7 +125,7 @@ instance instTransLT : @Trans α α α LT.lt LT.lt LT.lt := ⟨lt_trans⟩
 instance instTransLTLE : @Trans α α α LT.lt LE.le LT.lt := ⟨lt_of_lt_of_le⟩
 instance instTransLELT : @Trans α α α LE.le LT.lt LT.lt := ⟨lt_of_le_of_lt⟩
 -- we have to express the following 4 instances in terms of `≥` instead of flipping the arguments
--- to `≤`, because otherwise `calc` gets confused.
+-- to `≤`, because `calc` gets confused otherwise.
 @[to_dual existing instTransLE]
 instance instTransGE : @Trans α α α GE.ge GE.ge GE.ge := ⟨ge_trans⟩
 @[to_dual existing instTransLT]

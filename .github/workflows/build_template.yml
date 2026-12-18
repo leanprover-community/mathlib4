@@ -273,7 +273,7 @@ jobs:
       # The repository variable MATHLIB_CI_LAKE_CACHE_SEED turns the two steps on.
       - name: find a master commit in Lake's cache
         id: seed
-        if: ${{ vars.MATHLIB_CI_LAKE_CACHE_SEED == 'true' }}
+        # test only: the PR gates this step with the repository variable
         continue-on-error: true # without Lake's cache, the build compiles the modules
         shell: bash # runs no PR code
         env:
