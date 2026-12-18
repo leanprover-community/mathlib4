@@ -46,7 +46,7 @@ The proof goes through Gauss sums attached to the Teichmüller character. Let `p
 
 ## References
 
-* [L. C. Washington, *Introduction to Cyclotomic Fields*, §6.2][washington_cyclotomic]
+* {cite "washington_cyclotomic"}[L. C. Washington, _Introduction to Cyclotomic Fields_, §6.2]
 -/
 
 @[expose] public section
@@ -1137,7 +1137,7 @@ theorem isPrincipal_prod_smul_pow_of_coprime {m : ℕ} [NeZero m] {k : Type*} [F
     HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure k) (p * (p ^ f - 1))
   let L := ℚ⟮ξ⟯
   have : NumberField L :=
-    { to_finiteDimensional := adjoin.finiteDimensional <| hξ.isIntegral' (NeZero.pos _) }
+    { to_finiteDimensional := adjoin.finiteDimensional <| hξ.isIntegral (NeZero.pos _) }
   have : IsCyclotomicExtension {p * (p ^ f - 1)} ℚ L :=
     hξ.intermediateField_adjoin_isCyclotomicExtension ℚ
   let η := (zeta (p * (p ^ f - 1)) ℚ L) ^ (p * d)
@@ -1151,7 +1151,7 @@ theorem isPrincipal_prod_smul_pow_of_coprime {m : ℕ} [NeZero m] {k : Type*} [F
 /-- **Stickelberger's theorem**: for `k = ℚ(μ_m)`, the element `∑ a • σₐ⁻¹` of `ℤ[Gal(k/ℚ)]`
 annihilates the class group of `k`, where `σₐ` sends `ζ` to `ζ ^ a` and `a` runs over the
 representatives in `[0, m)` of the units of `ZMod m`. This is `m • θ`, where `θ` is the
-Stickelberger element, see [Washington, *Introduction to Cyclotomic Fields*, Theorem 6.10]. -/
+Stickelberger element, see {cite "washington_cyclotomic"}[Washington 1997], Theorem 6.10. -/
 theorem _root_.stickelberger_theorem (m : ℕ) [NeZero m] {k : Type*} [Field k] [NumberField k]
     [IsCyclotomicExtension {m} ℚ k] (C : ClassGroup (𝓞 k)) :
     ∏ a : (ZMod m)ˣ, (((galEquivZMod m k).symm a)⁻¹ • C) ^ a.val.val = 1 := by
@@ -1179,7 +1179,7 @@ theorem _root_.stickelberger_theorem (m : ℕ) [NeZero m] {k : Type*} [Field k] 
     exact coprime_absNorm_of_isCoprime_span_singleton (mod_cast hI')
   let p := (under ℤ 𝔭).absNorm
   have : Fact p.Prime := ⟨Nat.absNorm_under_prime 𝔭⟩
-  have h₂ : p ∣ absNorm 𝔭 := Int.absNorm_under_dvd_absNorm 𝔭
+  have h₂ : p ∣ absNorm 𝔭 := absNorm_dvd_absNorm_of_liesOver (under ℤ 𝔭) 𝔭
   have : Fact (Odd p) :=
     ⟨Nat.coprime_two_right.mp <| (Nat.Coprime.of_dvd_left h₂ h₁).of_dvd_right (dvd_mul_right 2 m)⟩
   simp only [← pointwise_smul_def, Function.comp_apply, mapHom_apply, Ideal.map_pow,

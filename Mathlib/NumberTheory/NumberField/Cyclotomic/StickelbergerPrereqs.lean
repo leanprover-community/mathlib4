@@ -408,7 +408,7 @@ theorem Ideal.liesOver_of_absNorm_dvd_prime_pow {R : Type*} [CommRing R] [IsDede
     contrapose hI
     rw [hI, map_zero, Nat.zero_dvd]
     exact NeZero.ne (p ^ k)⟩
-  have := (Int.absNorm_under_dvd_absNorm I).trans hI
+  have := (absNorm_dvd_absNorm_of_liesOver (I.under ℤ) I).trans hI
   rw [Ideal.liesOver_iff, ← Nat.prime_eq_prime_of_dvd_pow (Nat.absNorm_under_prime I)
     hp.out this, Int.ideal_span_absNorm_eq_self]
 
@@ -621,11 +621,6 @@ theorem NumberField.isUnit_iff_natAbs_norm {K : Type*} [Field K] [NumberField K]
     IsUnit x ↔ (Algebra.norm ℤ x).natAbs = 1 := by
   rw [isUnit_iff_norm, ← Rat.natCast_injective.eq_iff, RingOfIntegers.coe_norm,
     Nat.cast_natAbs, Nat.cast_one, ← Algebra.coe_norm_int, Int.cast_abs]
-
-theorem IsPrimitiveRoot.isIntegral' {n : ℕ} {K L : Type*} [CommRing K] [CommRing L] [Algebra K L]
-    {μ : L} (h : IsPrimitiveRoot μ n) (hpos : 0 < n) :
-    IsIntegral K μ :=
-  IsIntegral.tower_top (h.isIntegral hpos)
 
 open NumberField in
 theorem IsCyclotomicExtension.Rat.isCoprime_discr_of_coprime (n₁ n₂ : ℕ) [NeZero n₁] [NeZero n₂]
@@ -956,15 +951,6 @@ end Stickelberger
 
 namespace IsCyclotomicExtension
 
-/-- The minimal polynomial over an integrally closed domain `A` of a primitive `n`-th root of unity
-`μ` divides the `n`-th cyclotomic polynomial over `A`. -/
-theorem _root_.IsPrimitiveRoot.minpoly_dvd_cyclotomic' {A R : Type*} [CommRing A] [IsDomain A]
-    [IsIntegrallyClosed A] [CommRing R] [IsDomain R] [Algebra A R] [Module.IsTorsionFree A R]
-    {μ : R} {n : ℕ} (hμ : IsPrimitiveRoot μ n) (hpos : 0 < n) :
-    minpoly A μ ∣ Polynomial.cyclotomic n A :=
-  minpoly.isIntegrallyClosed_dvd (hμ.isIntegral' hpos) <| by
-    rw [← Polynomial.eval_map_algebraMap, Polynomial.map_cyclotomic, hμ.isRoot_cyclotomic hpos]
-
 open Polynomial
 
 /-- Let `μ` be a primitive `n`-th root of unity. The `n`-th cyclotomic polynomial is the minimal
@@ -974,7 +960,7 @@ theorem _root_.IsPrimitiveRoot.cyclotomic_eq_minpoly_iff_irreducible {K : Type*}
     (hμ : IsPrimitiveRoot μ n) :
     cyclotomic n K = minpoly K μ ↔ Irreducible (cyclotomic n K) :=
   have : NeZero n := ⟨by aesop⟩
-  ⟨fun h ↦ h ▸ minpoly.irreducible <| hμ.isIntegral' (NeZero.pos n),
+  ⟨fun h ↦ h ▸ minpoly.irreducible <| hμ.isIntegral (NeZero.pos n),
     fun h ↦ hμ.minpoly_eq_cyclotomic_of_irreducible h⟩
 
 /-- Let `μ` be a primitive `n`-th root of unity. The `n`-th cyclotomic polynomial is the minimal
@@ -984,8 +970,8 @@ theorem _root_.IsPrimitiveRoot.cyclotomic_eq_minpoly_iff_natDegree_eq_totient {n
     [Algebra A R] [Module.IsTorsionFree A R] {μ : R} (hμ : IsPrimitiveRoot μ n) :
     cyclotomic n A = minpoly A μ ↔ (minpoly A μ).natDegree = n.totient := by
   refine ⟨fun h ↦ h ▸ natDegree_cyclotomic n A, fun h ↦ ?_⟩
-  exact eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic <| hμ.isIntegral' (NeZero.pos n))
-    (cyclotomic.monic n A) (hμ.minpoly_dvd_cyclotomic' (NeZero.pos _))
+  exact eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic <| hμ.isIntegral (NeZero.pos n))
+    (cyclotomic.monic n A) (hμ.minpoly_dvd_cyclotomic (NeZero.pos _))
     (by rw [h, Polynomial.natDegree_cyclotomic])
 
 /-- If `L/K` is a cyclotomic extension of level `n` and `ζ` is a primitive `n`-th root of unity in
@@ -994,7 +980,7 @@ theorem intermediateField_adjoin_primitive_root_eq_top {n : ℕ} [NeZero n] {K L
     [Field L] [Algebra K L] [IsCyclotomicExtension {n} K L] {ζ : L} (hζ : IsPrimitiveRoot ζ n) :
     IntermediateField.adjoin K {ζ} = ⊤ :=
   (IntermediateField.adjoin_simple_eq_top_iff_of_isAlgebraic
-    (hζ.isIntegral' (NeZero.pos n)).isAlgebraic).mpr (adjoin_primitive_root_eq_top hζ)
+    (hζ.isIntegral (NeZero.pos n)).isAlgebraic).mpr (adjoin_primitive_root_eq_top hζ)
 
 variable (m n : ℕ) [NeZero m] [NeZero n] (A B C : Type*) [CommRing A] [CommRing B]
   [CommRing C] [IsDomain C] [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
