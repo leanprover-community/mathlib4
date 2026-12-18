@@ -101,8 +101,8 @@ lemma tendstoUniformlyOn_of_forall_tendsto {s : Set α} (hs : IsCompact s)
     (hF_cont : ∀ i, ContinuousOn (F i) s) (hF_mono : ∀ x ∈ s, Monotone (F · x))
     (hf : ContinuousOn f s) (h_tendsto : ∀ x ∈ s, Tendsto (F · x) atTop (𝓝 (f x))) :
     TendstoUniformlyOn F f atTop s :=
-  tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact hs |>.mp <|
-    tendstoLocallyUniformlyOn_of_forall_tendsto hF_cont hF_mono hf h_tendsto
+  tendstoLocallyUniformlyOn_of_forall_tendsto hF_cont hF_mono hf h_tendsto
+    |>.tendstoUniformlyOn hs
 
 end Monotone
 

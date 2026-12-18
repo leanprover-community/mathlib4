@@ -195,6 +195,15 @@ theorem mem_quotient_iff_mem {I J : Ideal R} [I.IsTwoSided] (hIJ : I ≤ J) {x :
     Quotient.mk I x ∈ J.map (Quotient.mk I) ↔ x ∈ J := by
   rw [mem_quotient_iff_mem_sup, sup_eq_left.mpr hIJ]
 
+theorem map_mk_eq_top_iff {I J : Ideal R} [I.IsTwoSided] :
+    J.map (Quotient.mk I) = ⊤ ↔ J ⊔ I = ⊤ := by
+  rw [eq_top_iff_one, eq_top_iff_one, ← map_one (Quotient.mk I), mem_quotient_iff_mem_sup]
+
+theorem Quotient.isUnit_mk_span_singleton_iff {R : Type*} [CommRing R] {a b : R} :
+    IsUnit (mk (R ∙ a) b) ↔ IsCoprime a b := by
+  rw [← span_singleton_eq_top, ← Set.image_singleton, ← map_span, map_mk_eq_top_iff,
+    ← isCoprime_iff_sup_eq, isCoprime_span_singleton_iff, isCoprime_comm]
+
 section ChineseRemainder
 open Function Ideal.Quotient Finset
 
