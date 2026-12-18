@@ -15,7 +15,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # The fixed submodule of a linear map
 
-- `LinearMap.fixedSubmodule`: the submodule of a linear map consisting of its fixed points.
+* `LinearMap.fixedSubmodule`: the submodule of a linear map consisting of its fixed points.
 -/
 
 @[expose] public section
@@ -25,7 +25,6 @@ namespace LinearMap
 variable {R : Type*} [Semiring R]
   {U V : Type*} [AddCommMonoid U] [AddCommMonoid V]
   [Module R U] [Module R V] (e : V ≃ₗ[R] V)
-
 
 /-- The fixed submodule of a linear map. -/
 def fixedSubmodule (f : V →ₗ[R] V) : Submodule R V where

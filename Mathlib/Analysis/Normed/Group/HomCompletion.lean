@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Completion
 public import Mathlib.Analysis.Normed.Group.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completion of normed group homs
 
@@ -52,7 +49,6 @@ The vertical maps in the above diagrams are also normed group homs constructed i
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

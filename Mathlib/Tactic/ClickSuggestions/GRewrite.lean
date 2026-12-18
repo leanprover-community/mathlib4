@@ -69,7 +69,8 @@ private def gcongrBackward (relName : Name) (relation : Expr) (symm : Bool) :
         result := result.push { relName := ``LT.lt, relation := lt, symm? := symm }
   return result
 
-/-- This function is passed to `MVarId.gcongr` as the main discharger.
+/--
+This function is passed to `MVarId.gcongr` as the main discharger.
 It doesn't try to prove the goal, but instead observes what the goal is,
 to help determine which lemmas could work with `grw`.
 
@@ -110,7 +111,6 @@ def getGrwInfo? (rootExpr subExpr : Expr) (pos : SubExpr.Pos) (hyp? : Bool) :
     unless (collectFVars {} relation).fvarIds.all (← getLCtx).contains do
       return none
   return (result, state.newGoals)
-
 
 /-- The structure for rewrite lemmas stored in the `RefinedDiscrTree`. -/
 structure GrwLemma where

@@ -81,7 +81,6 @@ For statements without an `Extr` variant we list the min variant.
 
 @[expose] public section
 
-
 universe u v w x
 
 variable {α : Type u} {β : Type v} {γ : Type w} {δ : Type x}
@@ -94,7 +93,6 @@ variable [Preorder β] [Preorder γ]
 variable (f : α → β) (s : Set α) (l : Filter α) (a : α)
 
 /-! ### Definitions -/
-
 
 /-- `IsMinFilter f l a` means that `f a ≤ f x` for all `x` in some `l`-neighborhood of `a` -/
 @[to_dual
@@ -149,7 +147,6 @@ theorem IsMinFilter.tendsto_principal_Ici (h : IsMinFilter f l a) : Tendsto f l 
 
 /-! ### Conversion to `IsExtr*` -/
 
-
 theorem IsMinFilter.isExtrFilter (h : IsMinFilter f l a) :  IsExtrFilter f l a :=
   Or.inl h
 
@@ -169,7 +166,6 @@ theorem IsMinOn.isExtrOn (h : IsMinOn f s a) : IsExtrOn f s a :=
 @[deprecated (since := "2026-07-17")] alias IsMaxOn.isExtr := IsMaxOn.isExtrOn
 
 /-! ### Constant function -/
-
 
 @[to_dual]
 theorem isMinFilter_const {b : β} : IsMinFilter (fun _ => b) l a :=
@@ -193,7 +189,6 @@ lemma eventuallyEq_of_isMinFilter_of_isMaxFilter {β : Type*} [PartialOrder β] 
   filter_upwards [h₁, h₂] using by grind
 
 /-! ### Order dual -/
-
 
 open OrderDual (toDual)
 
@@ -222,7 +217,6 @@ alias ⟨IsMinOn.undual, IsMaxOn.dual⟩ := isMinOn_dual_iff
 alias ⟨IsExtrOn.undual, IsExtrOn.dual⟩ := isExtrOn_dual_iff
 
 /-! ### Operations on the filter/set -/
-
 
 @[to_dual]
 theorem IsMinFilter.filter_mono (h : IsMinFilter f l a) (hl : l' ≤ l) : IsMinFilter f l' a :=
@@ -258,7 +252,6 @@ theorem IsExtrOn.inter (hf : IsExtrOn f s a) (t) : IsExtrOn f (s ∩ t) a :=
   hf.of_subset inter_subset_left
 
 /-! ### Composition with (anti)monotone functions -/
-
 
 @[to_dual]
 theorem IsMinFilter.comp_mono (hf : IsMinFilter f l a) {g : β → γ} (hg : Monotone g) :
@@ -323,7 +316,6 @@ theorem IsMaxOn.bicomp_mono [Preorder δ] {op : β → γ → δ}
 
 /-! ### Composition with `Tendsto` -/
 
-
 @[to_dual]
 theorem IsMinFilter.comp_of_tendsto {g : δ → α} {l' : Filter δ} {b : δ} (hf : IsMinFilter f l (g b))
     (hg : Tendsto g l' l) : IsMinFilter (f ∘ g) l' b :=
@@ -372,7 +364,6 @@ end Preorder
 
 /-! ### Pointwise addition -/
 
-
 section OrderedAddCommMonoid
 
 variable [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β]
@@ -391,7 +382,6 @@ theorem IsMinOn.add (hf : IsMinOn f s a) (hg : IsMinOn g s a) : IsMinOn (fun x =
 end OrderedAddCommMonoid
 
 /-! ### Pointwise negation and subtraction -/
-
 
 section OrderedAddCommGroup
 
@@ -425,7 +415,6 @@ end OrderedAddCommGroup
 
 /-! ### Pointwise `sup`/`inf` -/
 
-
 section SemilatticeSup
 
 variable [SemilatticeSup β] {f g : α → β} {a : α} {s : Set α} {l : Filter α}
@@ -453,7 +442,6 @@ theorem IsMaxOn.sup (hf : IsMaxOn f s a) (hg : IsMaxOn g s a) : IsMaxOn (fun x =
 end SemilatticeSup
 
 /-! ### Pointwise `min`/`max` -/
-
 
 section LinearOrder
 
@@ -623,7 +611,6 @@ section Eventually
 
 /-! ### Relation with `eventually` comparisons of two functions -/
 
-
 @[to_dual]
 theorem Filter.EventuallyLE.isMaxFilter {α β : Type*} [Preorder β] {f g : α → β} {a : α}
     {l : Filter α} (hle : g ≤ᶠ[l] f) (hfga : f a = g a) (h : IsMaxFilter f l a) :
@@ -654,7 +641,6 @@ theorem Filter.EventuallyEq.isExtrFilter_iff {α β : Type*} [Preorder β] {f g 
 end Eventually
 
 /-! ### `isMaxOn`/`isMinOn` imply `ciSup`/`ciInf` -/
-
 
 section ConditionallyCompleteLinearOrder
 

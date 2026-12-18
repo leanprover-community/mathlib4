@@ -11,9 +11,6 @@ public import Mathlib.Logic.Equiv.Sum
 public import Mathlib.Logic.Function.Conjugate
 public import Mathlib.Tactic.Lift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence between types
 
@@ -435,7 +432,6 @@ def sigmaSubtype {α : Type*} {β : α → Type*} (a : α) :
   invFun b := ⟨⟨a, b⟩, rfl⟩
   left_inv := fun ⟨a, h⟩ ↦ by cases h; simp
   right_inv b := by simp
-
 
 section
 attribute [local simp] Trans.trans sigmaAssoc subtypeEquiv subtypeSigmaEquiv uniqueSigma

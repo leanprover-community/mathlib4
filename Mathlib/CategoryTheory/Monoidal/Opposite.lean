@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Tactic.CategoryTheory.CancelIso
 public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal opposites
 
@@ -19,7 +16,6 @@ We write `Cᵐᵒᵖ` for the monoidal opposite of a monoidal category `C`.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

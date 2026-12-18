@@ -36,7 +36,6 @@ see `ProjectiveResolution.extIsoHomologyLinearYonedaObj`.
 (Using this definition is not recommended though: it is advisable to use
 `ProjectiveResolution.extMk` and the related API from the file
 `Mathlib/CategoryTheory/Abelian/Projective/Ext.lean` instead)
-
 -/
 
 universe v

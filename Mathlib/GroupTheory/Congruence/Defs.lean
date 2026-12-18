@@ -52,7 +52,6 @@ quotient monoid, isomorphism theorems
 
 @[expose] public section
 
-
 variable (M : Type*) {N : Type*} {P : Type*}
 
 open Function Setoid
@@ -202,9 +201,7 @@ def toQuotient : M → c.Quotient :=
 
 variable (c)
 
-/-- Coercion from a type with a multiplication to its quotient by a congruence relation.
-
-See Note [use has_coe_t]. -/
+/-- Coercion from a type with a multiplication to its quotient by a congruence relation. -/
 @[to_additive /-- Coercion from a type with an addition to its quotient by an additive congruence
 relation -/]
 instance (priority := 10) : CoeTC M c.Quotient :=
@@ -500,7 +497,6 @@ theorem sSup_eq_conGen (S : Set (Con M)) :
   simp
 
 variable (c)
-
 
 /-- Given types with multiplications `M, N` and a congruence relation `c` on `N`, a
 multiplication-preserving map `f : M → N` induces a congruence relation on `f`'s domain

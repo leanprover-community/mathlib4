@@ -14,6 +14,8 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Data.Nat.Pairing
 
+set_option doc.verso.module false
+
 /-!
 # `Countable` deriving handler
 
@@ -97,7 +99,6 @@ theorem pair_encode_step {p : Prop} {α : Sort*} [Countable α]
     {a b : α} {m n : ℕ}
     (h : a = b → m = n → p) : Nat.pair (encode a) m = Nat.pair (encode b) n → p :=
   cons_eq_imp fun ha => h (encode_injective ha)
-
 
 /-!
 ### Implementation
@@ -271,7 +272,9 @@ def mkCountableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive then
+    if indVal.isNested then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal
