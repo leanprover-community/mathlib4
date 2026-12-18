@@ -405,7 +405,7 @@ lemma ofReal_eq_re_of_isSelfAdjoint {x : K} {y : ℝ} (hx : IsSelfAdjoint x) :
   simpa [eq_comm] using re_eq_ofReal_of_isSelfAdjoint hx
 
 @[aesop safe apply (rule_sets := [CStarAlgebra])]
-lemma isSelfAdjoint_ofReal (r : ℝ) : IsSelfAdjoint (r : K) :=
+lemma _root_.IsSelfAdjoint.ofReal (r : ℝ) : IsSelfAdjoint (r : K) :=
   conj_ofReal r
 
 variable (K)
