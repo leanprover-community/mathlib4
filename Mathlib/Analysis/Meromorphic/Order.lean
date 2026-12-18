@@ -319,6 +319,17 @@ theorem AnalyticAt.meromorphicOrderAt_nonneg (hf : AnalyticAt 𝕜 f x) :
     0 ≤ meromorphicOrderAt f x := by
   simp [hf.meromorphicOrderAt_eq]
 
+/-- An analytic function has order zero at `x` iff it does not vanish at `x`. -/
+theorem AnalyticAt.meromorphicOrderAt_eq_zero_iff (hf : AnalyticAt 𝕜 f x) :
+    meromorphicOrderAt f x = 0 ↔ f x ≠ 0 := by
+  rw [hf.meromorphicOrderAt_eq, ENat.map_natCast_eq_zero, hf.analyticOrderAt_eq_zero]
+
+/-- If `f` can be written as `(z - x) ^ n • g z` on a punctured neighborhood of `x`,
+where `g` is analytic and does not vanish at `x`, then `f` has order `n` at `x`. -/
+theorem meromorphicOrderAt_eq_int_of_eventuallyEq {n : ℤ} {g : 𝕜 → E} (hg : AnalyticAt 𝕜 g x)
+    (hg₀ : g x ≠ 0) (hfg : f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) : meromorphicOrderAt f x = n :=
+  (meromorphicOrderAt_eq_int_iff <| .congr (by fun_prop) hfg.symm).2 ⟨g, hg, hg₀, hfg⟩
+
 /-- A meromorphic function has non-negative order iff there exists an analytic extension. -/
 theorem MeromorphicAt.meromorphicOrderAt_nonneg_iff
     (hf : MeromorphicAt f x) :
@@ -358,6 +369,10 @@ protected theorem MeromorphicAt.analyticAt {f : 𝕜 → E} {x : 𝕜}
       apply (ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop) h').1
       filter_upwards [hg] with z hz using by simpa using hz.symm
     exact AnalyticAt.congr (by fun_prop) A
+
+theorem MeromorphicAt.analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
+    AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
+  ⟨(·.continuousAt), hf.analyticAt⟩
 
 lemma AnalyticAt.of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
     (h : 0 < meromorphicOrderAt f x) (hf : f x = 0) :
