@@ -111,7 +111,7 @@ Suffix for a download still in flight, before it is renamed to `<hash>.ltar`. On
 def PARTSUFFIX :=
   s!".{PROCTAG}.part"
 
-/-- curl version at [https://github.com/leanprover-community/static-curl](https://github.com/leanprover-community/static-curl) -/
+/-- curl version at [static-curl](https://github.com/leanprover-community/static-curl) -/
 def CURLVERSION :=
   "8.23.0"
 

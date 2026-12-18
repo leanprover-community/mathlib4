@@ -48,12 +48,12 @@ Condition to determine if a non-default scope warning should be printed.
 
 Returns `true` if any of these hold:
 
-* `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
+* (0) `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
    fork commits and trusts whoever built each of them
-* `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
+* (1) `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
    and differs from the checked-out HEAD (see `scopeIsHead`)
-* `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
-* `--repo` was passed and does not match the git remote (`detectedRepo?`)
+* (2) `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
+* (3) `--repo` was passed and does not match the git remote (`detectedRepo?`)
 
 `detectedRepo?` is the repo reported by the git remote (from `resolveRepo`,
 probed once per command); it is `none` if it could not be determined.
