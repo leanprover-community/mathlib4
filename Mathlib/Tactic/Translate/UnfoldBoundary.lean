@@ -39,12 +39,6 @@ namespace Mathlib.Tactic.UnfoldBoundary
 
 open Lean Meta
 
-/-- Auxiliary lemmas that must be unfolded rather than translated by name. -/
-public def isSimpAuxLemma : Name → Bool
-  | .str _ s => "_simp_".isPrefixOf s || "_gcongr_".isPrefixOf s ||
-      isHCongrReservedNameSuffix s || s == congrSimpSuffix
-  | _ => false
-
 /-- `UnfoldBoundaries` stores abstraction boundaries for definitions that shouldn't be unfolded. -/
 public structure UnfoldBoundaries where
   /-- For propositions and terms of types, we store a rewrite theorem that unfolds it. -/
@@ -154,9 +148,11 @@ public def UnfoldBoundaries.cast (b : UnfoldBoundaries) (e expectedType : Expr) 
 Modify `e` so that it is well typed if the constants in `b` cannot be unfolded.
 
 If an expected type is provided, also cast the result to that type.
+On a mismatch, retry after unfolding visible definitions and proofs whose types need repair
+and any auxiliaries selected by `unfoldAux`.
 -/
 public def UnfoldBoundaries.insertBoundaries (b : UnfoldBoundaries) (e : Expr) (attr : Name)
-    (expectedType? : Option Expr := none) :
+    (expectedType? : Option Expr := none) (unfoldAux : Name → Bool := fun _ => false) :
     MetaM Expr :=
   run b do
     let post (e : Expr) : SimpM TransformStep := e.withApp fun f args =>
@@ -165,24 +161,22 @@ public def UnfoldBoundaries.insertBoundaries (b : UnfoldBoundaries) (e : Expr) (
       catch ex =>
         throwError "@[{attr}] failed to insert a cast to make `{f}` applied to `{args.toList}` \
           well typed\n\n{ex.toMessageData}"
-    let finish (e : Expr) : SimpM Expr := do
+    let e ← try
+      let e ← Meta.transform e (post := post)
       let some expectedType := expectedType? | return e
       return ← b.cast e expectedType attr
-    -- Only expand referenced proofs if inserting casts into applications doesn't suffice.
-    -- Unnecessary expansion can prevent their types from matching definitionally.
-    try
-      finish (← Meta.transform e (post := post))
     catch _ =>
-      finish (← Meta.transform e (pre := fun e => do
+      Meta.transform e (post := post) (pre := fun e => do
         let .const c _ := e | return .continue
-        -- Preserve the registered abstraction boundaries and their conversion functions.
         if b.unfolds.contains c || b.casts.contains c || b.insertionFuns.contains c then
           return .continue
-        -- Newly exposed auxiliaries also need unfolding when they are visible in a private scope.
-        if !isPrivateName c && !isSimpAuxLemma c && (← getEnv).contains c then
-          if ← isTypeCorrect (← inferType e) then return .continue
-        let some e' ← withoutExporting <| delta? e (allowOpaque := true) | return .continue
-        return .visit e') (post := post))
+        let some info := (← getEnv).find? c | return .continue
+        unless info.hasValue (allowOpaque := info.isTheorem) do return .continue
+        if !unfoldAux c && (← isTypeCorrect (← inferType e)) then return .continue
+        let some body ← delta? e (allowOpaque := info.isTheorem) | return .continue
+        return .visit body)
+    let some expectedType := expectedType? | return e
+    b.cast e expectedType attr
 
 /-- Unfold all of the auxiliary functions that were inserted as unfold boundaries. -/
 public def UnfoldBoundaries.unfoldInsertions (e : Expr) (b : UnfoldBoundaries) : CoreM Expr :=
