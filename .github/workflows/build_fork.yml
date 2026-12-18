@@ -125,5 +125,8 @@ jobs:
       concurrency_group: ${{ github.workflow }}-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
       pr_branch_ref: ${{ github.event.pull_request.head.sha }}
       cache_environment: cache-upload-forks
+      # The cache writer credentials of a fork pull request cover the `forks`
+      # container, so they cover the shared scope of the fork.
+      shared_cache_scope: true
       runs_on: pr
     secrets: inherit
