@@ -15,6 +15,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Data.Nat.Prime.Int
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Chebyshev functions
 
@@ -53,7 +56,7 @@ functions.
 
 ## References
 
-Parts of this file were upstreamed from the PrimeNumberTheoremAnd project by Kontorovich et al, https://github.com/alexKontorovich/PrimeNumberTheoremAnd.
+Parts of this file were upstreamed from the PrimeNumberTheoremAnd project by Kontorovich et al, {url}`https://github.com/alexKontorovich/PrimeNumberTheoremAnd`.
 -/
 
 @[expose] public section
@@ -914,7 +917,7 @@ private theorem pi_mul_log_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
     simp only [mem_filter, mem_Icc, mem_primesLE] at hp ⊢
     exact ⟨hp.1.2.one_le, le_floor hp.2⟩
 
-/-- A weak but completely explicit upper bound on $\pi(x)$. -/
+/-- A weak but completely explicit upper bound on $`\pi(x)`. -/
 theorem pi_le_log4_mul_div {x : ℝ} (hx : 1 < x) : π ⌊x⌋₊ ≤ log 4 * x / log √x + √x := by
   have : 0 < log √x := log_pos (lt_sqrt_of_sq_lt (by simp [hx]))
   field_simp

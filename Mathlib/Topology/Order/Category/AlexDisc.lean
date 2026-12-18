@@ -59,10 +59,10 @@ open Lean.PrettyPrinter.Delaborator in
 @[app_delab AlexDisc.of]
 meta def delabOf : Delab := CategoryTheory.delabOf
 
-lemma coe_of (α : Type*) [TopologicalSpace α] [AlexandrovDiscrete α] : ↥(of α) = α := rfl
+lemma coe_of (X : Type*) [TopologicalSpace X] [AlexandrovDiscrete X] : ↥(of X) = X := rfl
 
-@[simp] lemma forgetToTop_of (α : Type*) [TopologicalSpace α] [AlexandrovDiscrete α] :
-    (forget₂ AlexDisc TopCat).obj (of α) = ↧α := rfl
+@[simp] lemma forgetToTop_of (X : Type*) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    (forget₂ AlexDisc TopCat).obj (of X) = ↧X := rfl
 
 @[simp] lemma coe_forgetToTop (X : AlexDisc) : ↥((forget₂ _ TopCat).obj X) = X := rfl
 

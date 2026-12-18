@@ -11,23 +11,26 @@ public import Mathlib.Data.Fintype.Pigeonhole
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Tactic.ApplyFun
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2024 Q3
 
-Let $a_1, a_2, a_3, \ldots$ be an infinite sequence of positive integers, and let $N$ be a
-positive integer. Suppose that, for each $n > N$, $a_n$ is equal to the number of times
-$a_{n-1}$ appears in the list $a_1, a_2, \ldots, a_{n-1}$.
+Let $`a_1, a_2, a_3, \ldots` be an infinite sequence of positive integers, and let `N` be a
+positive integer. Suppose that, for each `n > N`, $`a_n` is equal to the number of times
+$`a_{n-1}` appears in the list $`a_1, a_2, \ldots, a_{n-1}`.
 
-Prove that at least one of the sequences $a_1, a_3, a_5, \ldots$ and $a_2, a_4, a_6, \ldots$
+Prove that at least one of the sequences $`a_1, a_3, a_5, \ldots` and $`a_2, a_4, a_6, \ldots`
 is eventually periodic.
 
 We follow Solution 1 from the
 [official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). We show that
-the positive integers up to some positive integer $k$ (referred to as small numbers) all appear
+the positive integers up to some positive integer `k` (referred to as small numbers) all appear
 infinitely often in the given sequence while all larger positive integers appear only finitely
 often and then that the sequence eventually alternates between small numbers and larger integers.
 A further detailed analysis of the eventual behavior of the sequence ends up showing that the
-sequence of small numbers is eventually periodic with period at most $k$ (in fact exactly $k$).
+sequence of small numbers is eventually periodic with period at most `k` (in fact exactly `k`).
 -/
 
 @[expose] public section

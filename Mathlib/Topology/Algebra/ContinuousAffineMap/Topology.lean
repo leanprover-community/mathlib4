@@ -49,18 +49,18 @@ instance : ContinuousEvalConst (P →ᴬ[R] Q) P Q where
     (continuous_apply p).comp
       (continuous_induced_dom (f := fun f : P →ᴬ[R] Q => (⇑f, f.contLinear))).fst
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
-theorem continuous_rng [IsTopologicalAddGroup W] {f : α → P →ᴬ[R] Q}
+theorem continuous_rng [IsTopologicalAddGroup W] {f : X → P →ᴬ[R] Q}
     (h₁ : ∀ p, Continuous (fun x => f x p)) (h₂ : Continuous (fun x => (f x).contLinear)) :
     Continuous f :=
   continuous_induced_rng.mpr <| (continuous_pi h₁).prodMk h₂
 
-theorem continuous_rng_iff [IsTopologicalAddGroup W] (f : α → P →ᴬ[R] Q) :
+theorem continuous_rng_iff [IsTopologicalAddGroup W] (f : X → P →ᴬ[R] Q) :
     Continuous f ↔ (∀ p, Continuous (fun x => f x p)) ∧ Continuous (fun x => (f x).contLinear) :=
   ⟨fun h => ⟨by fun_prop, by fun_prop⟩, fun ⟨h₁, h₂⟩ => continuous_rng h₁ h₂⟩
 
-theorem continuous_rng_of_exists [IsTopologicalAddGroup W] [ContinuousSMul R V] {f : α → P →ᴬ[R] Q}
+theorem continuous_rng_of_exists [IsTopologicalAddGroup W] [ContinuousSMul R V] {f : X → P →ᴬ[R] Q}
     (h₁ : ∃ p, Continuous (fun x => f x p)) (h₂ : Continuous (fun x => (f x).contLinear)) :
     Continuous f := by
   refine continuous_rng (fun q => ?_) h₂

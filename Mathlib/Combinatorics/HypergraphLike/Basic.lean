@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Set.Lattice.Indexed
 public import Mathlib.Data.Set.Pairwise.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # General interface for graph-like structures
 
@@ -49,7 +52,7 @@ used to model undirected edges.
 
 A link traverses an edge by entering at a source incidence and leaving at a distinct target
 incidence of the same edge.
-Requiring two *distinct* incidences separates a loop (an edge with two incidences at the same
+Requiring two _distinct_ incidences separates a loop (an edge with two incidences at the same
 vertex), which has links from that vertex to itself, from a dangling edge (an edge with a single
 incidence), which has no links.
 The relation `IsLink G e u v` forgets the incidence data. `Adj G u v` then additionally forgets the

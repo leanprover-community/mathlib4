@@ -10,6 +10,9 @@ public import Mathlib.Algebra.ContinuedFractions.TerminatedStable
 import Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence
 import Mathlib.Algebra.Field.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Equivalence of Recursive and Direct Computations of Convergents of Generalized Continued Fractions
 
@@ -18,16 +21,16 @@ import Mathlib.Algebra.Field.Basic
 We show the equivalence of two computations of convergents (recurrence relation (`convs`) vs.
 direct evaluation (`convs'`)) for generalized continued fractions
 (`GenContFract`s) on linear ordered fields. We follow the proof from
-[hardy2008introduction], Chapter 10. Here's a sketch:
+{cite "hardy2008introduction"}[Hardy–Wright 2008], Chapter 10. Here's a sketch:
 
 Let `c` be a continued fraction `[h; (a₀, b₀), (a₁, b₁), (a₂, b₂),...]`, visually:
-$$
+$$`
   c = h + \dfrac{a_0}
                 {b_0 + \dfrac{a_1}
                              {b_1 + \dfrac{a_2}
                                           {b_2 + \dfrac{a_3}
                                                        {b_3 + \dots}}}}
-$$
+`
 One can compute the convergents of `c` in two ways:
 1. Directly evaluating the fraction described by `c` up to a given `n` (`convs'`)
 2. Using the recurrence (`convs`):
@@ -57,8 +60,9 @@ The corresponding lemma in this file is `succ_nth_conv_eq_squashGCF_nth_conv`.
 
 ## References
 
-- https://en.wikipedia.org/wiki/Generalized_continued_fraction
-- [_Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph_][hardy2008introduction]
+* {url}`https://en.wikipedia.org/wiki/Generalized_continued_fraction`
+* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
+  _An Introduction to the Theory of Numbers_]
 
 ## Tags
 

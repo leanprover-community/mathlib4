@@ -36,7 +36,7 @@ theorem uniformity :
   simp_rw [Pi.uniformity, Filter.comap_iInf, Filter.comap_comap]
   rfl
 
-theorem uniformContinuous {β : Type*} [UniformSpace β] {f : β → Matrix m n 𝕜} :
+theorem uniformContinuous {X : Type*} [UniformSpace X] {f : X → Matrix m n 𝕜} :
     UniformContinuous f ↔ ∀ i j, UniformContinuous fun x => f x i j := by
   simp only [UniformContinuous, Matrix.uniformity, Filter.tendsto_iInf, Filter.tendsto_comap_iff]
   apply Iff.intro <;> intro a <;> apply a

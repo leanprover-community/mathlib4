@@ -31,13 +31,13 @@ open ENNReal MeasureTheory Set TopologicalSpace
 
 variable {α : Type*} {m : MeasurableSpace α} (μ : Measure α)
 
-/-- If a function `f : α → β` is such that the level sets `{f < p}` and `{q < f}` have measurable
+/-- If a function `f : α → X` is such that the level sets `{f < p}` and `{q < f}` have measurable
 supersets which are disjoint up to measure zero when `p < q`, then `f` is almost-everywhere
 measurable. It is even enough to have this for `p` and `q` in a countable dense set. -/
-theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {β : Type*}
-    [CompleteLinearOrder β] [DenselyOrdered β] [TopologicalSpace β] [OrderTopology β]
-    [SecondCountableTopology β] [MeasurableSpace β] [BorelSpace β] (s : Set β)
-    (s_count : s.Countable) (s_dense : Dense s) (f : α → β)
+theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {X : Type*}
+    [CompleteLinearOrder X] [DenselyOrdered X] [TopologicalSpace X] [OrderTopology X]
+    [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X] (s : Set X)
+    (s_count : s.Countable) (s_dense : Dense s) (f : α → X)
     (h : ∀ p ∈ s, ∀ q ∈ s, p < q → ∃ u v, MeasurableSet u ∧ MeasurableSet v ∧
       { x | f x < p } ⊆ u ∧ { x | q < f x } ⊆ v ∧ μ (u ∩ v) = 0) :
     AEMeasurable f μ := by
@@ -54,11 +54,11 @@ theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {β : Type
           fun ps qs pq => ?_⟩
       exact (H ⟨ps, qs, pq⟩).elim
   choose! u v huv using h'
-  let u' : β → Set α := fun p => ⋂ q ∈ s ∩ Ioi p, u p q
+  let u' : X → Set α := fun p => ⋂ q ∈ s ∩ Ioi p, u p q
   have u'_meas : ∀ i, MeasurableSet (u' i) := by
     intro i
     exact MeasurableSet.biInter (s_count.mono inter_subset_left) fun b _ => (huv i b).1
-  let f' : α → β := fun x => ⨅ i : s, piecewise (u' i) (fun _ => (i : β)) (fun _ => (⊤ : β)) x
+  let f' : α → X := fun x => ⨅ i : s, piecewise (u' i) (fun _ => (i : X)) (fun _ => (⊤ : X)) x
   have f'_meas : Measurable f' := by fun_prop (disch := simp_all)
   let t := ⋃ (p : s) (q : ↥(s ∩ Ioi p)), u' p ∩ v p q
   have μt : μ t = 0 := by
@@ -84,7 +84,7 @@ theorem MeasureTheory.aemeasurable_of_exist_almost_disjoint_supersets {β : Type
       · simp only [H, le_top, not_false_iff, piecewise_eq_of_notMem]
       simp only [H, piecewise_eq_of_mem]
       contrapose! hx
-      obtain ⟨r, ⟨xr, rq⟩, rs⟩ : ∃ r, r ∈ Ioo (i : β) (f x) ∩ s :=
+      obtain ⟨r, ⟨xr, rq⟩, rs⟩ : ∃ r, r ∈ Ioo (i : X) (f x) ∩ s :=
         dense_iff_inter_open.1 s_dense (Ioo i (f x)) isOpen_Ioo (nonempty_Ioo.2 hx)
       have A : x ∈ v i r := (huv i r).2.2.2.1 rq
       refine mem_iUnion.2 ⟨i, ?_⟩

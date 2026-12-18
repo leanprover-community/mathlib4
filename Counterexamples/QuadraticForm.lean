@@ -7,12 +7,15 @@ module
 
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # `QuadraticForm R M` and `Subtype LinearMap.IsSymm` are distinct notions in characteristic 2
 
 The main result of this file is `LinearMap.BilinForm.not_injOn_toQuadraticForm_isSymm`.
 
-The counterexample we use is $B (x, y) (x', y') ↦ xy' + x'y$ where `x y x' y' : ZMod 2`.
+The counterexample we use is `B (x, y) (x', y') ↦ xy' + x'y` where `x y x' y' : ZMod 2`.
 -/
 
 @[expose] public section

@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linter for `attribute [...] in` declarations
 
 Linter for global attributes created via `attribute [...] in` declarations.
 
 The syntax `attribute [instance] instName in` can be used to accidentally create a global instance.
-This is **not** obvious from reading the code, and in fact happened twice during the port,
+This is *not* obvious from reading the code, and in fact happened twice during the port,
 hence, we lint against it.
 
 _Example_: before this was discovered, `Mathlib/Topology/Category/TopCat/Basic.lean`
@@ -26,7 +29,7 @@ instance (X Y : TopCat.{u}) : CoeFun (X ⟶ Y) fun _ => X → Y where
 Despite the `in`, this makes `HasForget.instFunLike` a global instance.
 
 This seems to apply to all attributes. For example:
-```lean
+```lean +warning
 theorem what : False := sorry
 
 attribute [simp] what in
