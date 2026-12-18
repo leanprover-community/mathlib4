@@ -11,6 +11,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
 import Mathlib.Algebra.Notation.Pi.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Zero morphisms and zero objects
 
@@ -23,8 +26,8 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 ## References
 
-* https://en.wikipedia.org/wiki/Zero_morphism
-* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
+* {url}`https://en.wikipedia.org/wiki/Zero_morphism`
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

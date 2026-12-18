@@ -18,6 +18,9 @@ public import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Order.Filter.AtTopBot.ModEq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A collection of specific limit computations
 
@@ -81,15 +84,15 @@ theorem isLittleO_pow_pow_of_abs_lt_left {r₁ r₂ : ℝ} (h : |r₁| < |r₂|)
 open List in
 /-- Various statements equivalent to the fact that `f n` grows exponentially slower than `R ^ n`.
 
-* 0: $f n = o(a ^ n)$ for some $-R < a < R$;
-* 1: $f n = o(a ^ n)$ for some $0 < a < R$;
-* 2: $f n = O(a ^ n)$ for some $-R < a < R$;
-* 3: $f n = O(a ^ n)$ for some $0 < a < R$;
-* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $|f n| ≤ Ca^n$
+* 0: $`f n = o(a ^ n)` for some `-R < a < R`;
+* 1: $`f n = o(a ^ n)` for some `0 < a < R`;
+* 2: $`f n = O(a ^ n)` for some `-R < a < R`;
+* 3: $`f n = O(a ^ n)` for some `0 < a < R`;
+* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $`|f n| ≤ Ca^n`
   for all `n`;
-* 5: there exists `0 < a < R` and a positive `C` such that $|f n| ≤ Ca^n$ for all `n`;
-* 6: there exists `a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`;
-* 7: there exists `0 < a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`.
+* 5: there exists `0 < a < R` and a positive `C` such that $`|f n| ≤ Ca^n` for all `n`;
+* 6: there exists `a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`;
+* 7: there exists `0 < a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`.
 
 NB: For backwards compatibility, if you add more items to the list, please append them at the end of
 the list. -/
@@ -944,7 +947,7 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {b : ℝ} {f : ℕ → ℝ} {z : ℕ → E}
 
-/-- **Dirichlet's test** for monotone sequences. -/
+/-- *Dirichlet's test* for monotone sequences. -/
 theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) (hgb : ∀ n, ‖∑ i ∈ range n, z i‖ ≤ b) :
     CauchySeq fun n ↦ ∑ i ∈ range n, f i • z i := by
@@ -963,7 +966,7 @@ theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone
   · rw [norm_smul, Real.norm_eq_abs, ← sub_eq_add_neg, mul_comm]
     grw [hgb]
 
-/-- **Dirichlet's test** for antitone sequences. -/
+/-- *Dirichlet's test* for antitone sequences. -/
 theorem Antitone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) (hzb : ∀ n, ‖∑ i ∈ range n, z i‖ ≤ b) :
     CauchySeq fun n ↦ ∑ i ∈ range n, f i • z i := by
@@ -977,27 +980,27 @@ theorem norm_sum_neg_one_pow_le (n : ℕ) : ‖∑ i ∈ range n, (-1 : ℝ) ^ i
   rw [neg_one_geom_sum]
   split_ifs <;> simp
 
-/-- The **alternating series test** for monotone sequences.
+/-- The *alternating series test* for monotone sequences.
 See also `Monotone.tendsto_alternating_series_of_tendsto_zero`. -/
 theorem Monotone.cauchySeq_alternating_series_of_tendsto_zero (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) : CauchySeq fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i := by
   simp_rw [mul_comm]
   exact hfa.cauchySeq_series_mul_of_tendsto_zero_of_bounded hf0 norm_sum_neg_one_pow_le
 
-/-- The **alternating series test** for monotone sequences. -/
+/-- The *alternating series test* for monotone sequences. -/
 theorem Monotone.tendsto_alternating_series_of_tendsto_zero (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) :
     ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i) atTop (𝓝 l) :=
   cauchySeq_tendsto_of_complete <| hfa.cauchySeq_alternating_series_of_tendsto_zero hf0
 
-/-- The **alternating series test** for antitone sequences.
+/-- The *alternating series test* for antitone sequences.
 See also `Antitone.tendsto_alternating_series_of_tendsto_zero`. -/
 theorem Antitone.cauchySeq_alternating_series_of_tendsto_zero (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) : CauchySeq fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i := by
   simp_rw [mul_comm]
   exact hfa.cauchySeq_series_mul_of_tendsto_zero_of_bounded hf0 norm_sum_neg_one_pow_le
 
-/-- The **alternating series test** for antitone sequences. -/
+/-- The *alternating series test* for antitone sequences. -/
 theorem Antitone.tendsto_alternating_series_of_tendsto_zero (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) :
     ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i) atTop (𝓝 l) :=
@@ -1145,7 +1148,7 @@ section NormedAddCommGroup
 variable [SeminormedRing K] [SeminormedAddCommGroup E]
 variable [Module K E] [NormSMulClass K E]
 
-/-- If `‖f x‖` tends to infinity while `‖f x • g x‖ stays bounded, then `g x` tends to zero. -/
+/-- If `‖f x‖` tends to infinity while `‖f x • g x‖` stays bounded, then `g x` tends to zero. -/
 lemma tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded {f : α → K} {g : α → E}
     {l : Filter α} (hmul : IsBoundedUnder (· ≤ ·) l fun x ↦ ‖f x • g x‖)
     (hf : Tendsto f l (cobounded K)) :

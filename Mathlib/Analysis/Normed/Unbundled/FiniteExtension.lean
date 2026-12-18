@@ -11,12 +11,16 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basis.norm
 
-In this file, we prove [BGR, Lemma 3.2.1./3][bosch-guntzer-remmert] : if `K` is a normed field
-with a nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists
-at least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`.
+In this file, we prove {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3 :
+if `K` is a normed field with a nonarchimedean power-multiplicative norm and `L/K` is a finite
+extension, then there exists at least one power-multiplicative `K`-algebra norm on `L` extending
+the norm on `K`.
 
 ## Main Definitions
 
@@ -31,11 +35,11 @@ at least one power-multiplicative `K`-algebra norm on `L` extending the norm on 
 * `exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional` : if `K` is a normed field with a
   nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists at
   least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`. This is
-  [BGR, Lemma 3.2.1./3].
+  {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3.
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_][bosch-guntzer-remmert]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 

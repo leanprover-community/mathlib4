@@ -4,6 +4,9 @@ import ImportGraph.Lean.Environment
 import MathlibTest.UnusedInstancesInType.Basic
 import Mathlib.Data.Fintype.EquivFin
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedFintypeInType true
 set_option linter.concreteInstances false
 
