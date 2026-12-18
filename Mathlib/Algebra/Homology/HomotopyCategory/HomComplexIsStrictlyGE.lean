@@ -16,7 +16,7 @@ from `K` to `L` is `≥ n` if `K ≤ p`, `L ≥ q`, and `p + n ≤ q`.
 In particular, if `K ≤ 0` and `L ≥ 0`, then `linearHomComplex R K L` if `≥ 0`.
 -/
 
-@[expose] public section
+public section
 
 open CategoryTheory Category Limits Preadditive
 

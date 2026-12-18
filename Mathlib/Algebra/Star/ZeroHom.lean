@@ -14,7 +14,7 @@ public import Mathlib.Tactic.FastInstance
 # Star instances on `ZeroHom`
 -/
 
-@[expose] public section
+public section
 
 namespace ZeroHom
 

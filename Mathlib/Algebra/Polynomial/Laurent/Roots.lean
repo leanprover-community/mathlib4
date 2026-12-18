@@ -25,7 +25,7 @@ soon as there are infinitely many of them: this is the analogue for `R[T;T⁻¹]
   many units are equal.
 -/
 
-@[expose] public section
+public section
 
 namespace LaurentPolynomial
 

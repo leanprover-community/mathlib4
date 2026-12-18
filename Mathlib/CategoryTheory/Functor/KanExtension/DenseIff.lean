@@ -19,7 +19,7 @@ the restricted Yoneda functor `D ⥤ Cᵒᵖ ⥤ Type _` is fully faithful.
 * https://ncatlab.org/nlab/show/dense+subcategory
 -/
 
-@[expose] public section
+public section
 
 universe w v₁ v₂ u₁ u₂
 

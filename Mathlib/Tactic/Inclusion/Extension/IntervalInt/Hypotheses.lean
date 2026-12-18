@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.Init
 This file defines the hypothesis extensions for `interval_int`.
 -/
 
-@[expose] public section
+public section
 
 namespace Inclusion.IntervalInt
 
