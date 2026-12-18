@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The successor case in the induction for Nöbeling's theorem
 
@@ -15,8 +18,8 @@ Here we assume that `o` is an ordinal such that `contained C (o+1)` and `o < I`.
 corresponding to `o` is called `term I ho`, but in this informal docstring we refer to it simply as
 `o`.
 
-This section follows the proof in [scholze2019condensed] quite closely. A translation of the
-notation there is as follows:
+This section follows the proof in {cite "scholze2019condensed"}[Scholze 2019] quite closely. A
+translation of the notation there is as follows:
 
 ```
 [scholze2019condensed]                  | This file
@@ -28,15 +31,18 @@ The left map in the exact sequence      |`πs`
 The right map in the exact sequence     |`Linear_CC'`
 ```
 
-When comparing the proof of the successor case in Theorem 5.4 in [scholze2019condensed] with this
-proof, one should read the phrase "is a basis" as "is linearly independent". Also, the short exact
-sequence in [scholze2019condensed] is only proved to be left exact here (indeed, that is enough
+When comparing the proof of the successor case in Theorem 5.4 in
+{cite "scholze2019condensed"}[Scholze 2019] with this proof, one
+should read the phrase "is a basis" as "is linearly independent". Also, the short exact sequence in
+{cite "scholze2019condensed"}[Scholze 2019] is only proved to be
+left exact here (indeed, that is enough
 since we are only proving linear independence).
 
 This section is split into two sections. The first one, `ExactSequence` defines the left exact
 sequence mentioned in the previous paragraph (see `succ_mono` and `succ_exact`). It corresponds to
-the penultimate paragraph of the proof in [scholze2019condensed]. The second one, `GoodProducts`
-corresponds to the last paragraph in the proof in [scholze2019condensed].
+the penultimate paragraph of the proof in {cite "scholze2019condensed"}[Scholze 2019]. The second
+one, `GoodProducts` corresponds to the last paragraph in the proof in
+{cite "scholze2019condensed"}[Scholze 2019].
 
 For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/Basic.lean`.
 
@@ -49,7 +55,6 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * `MaxProducts`: the set of good products that contain the ordinal `o` (since we have
   `contained C (o+1)`, these all start with `o`).
-
 * `GoodProducts.sum_equiv`: the equivalence between `GoodProducts C` and the disjoint union of
   `MaxProducts C` and `GoodProducts (π C (ord I · < o))`.
 
@@ -57,10 +62,12 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * The main results in the section `ExactSequence` are `succ_mono` and `succ_exact` which together
   say that the sequence given by `πs` and `Linear_CC'` is left exact:
+
   ```
                                               f                        g
   0 --→ LocallyConstant (π C (ord I · < o)) ℤ --→ LocallyConstant C ℤ --→ LocallyConstant C' ℤ
   ```
+
   where `f` is `πs` and `g` is `Linear_CC'`.
 
 The main results in the section `GoodProducts` are as follows:
@@ -74,7 +81,7 @@ The main results in the section `GoodProducts` are as follows:
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -192,7 +199,6 @@ noncomputable
 def Linear_CC' : LocallyConstant C ℤ →ₗ[ℤ] LocallyConstant (C' C ho) ℤ :=
   Linear_CC'₁ C hsC ho - Linear_CC'₀ C ho
 
-set_option backward.defeqAttrib.useBackward true in
 theorem CC_comp_zero : ∀ y, (Linear_CC' C hsC ho) ((πs C o) y) = 0 := by
   intro y
   ext x
@@ -350,7 +356,8 @@ theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
   ext ⟨_, _⟩ <;> [rfl; rfl]
 
-/-- Let
+/--
+Let
 
 `N := LocallyConstant (π C (ord I · < o)) ℤ`
 
@@ -367,6 +374,7 @@ theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
 Then `SumEval C ho` is the map `u` in the diagram below. It is linearly independent if and only if
 `GoodProducts.eval C` is, see `linearIndependent_iff_sum`. The top row is the exact sequence given
 by `succ_exact` and `succ_mono`. The left square commutes by `GoodProducts.square_commutes`.
+
 ```
 0 --→ N --→ M --→  P
       ↑     ↑      ↑

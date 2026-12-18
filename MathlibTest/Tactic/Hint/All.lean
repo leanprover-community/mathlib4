@@ -20,6 +20,9 @@ public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Tactic.Ring.RingNF
 public import Mathlib.Tactic.TautoSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /--
 info: Try these:
   [apply] 🎉️ trivial

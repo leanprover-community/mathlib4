@@ -9,6 +9,9 @@ public import Mathlib.Data.Finset.Lattice.Union
 public import Mathlib.Data.Multiset.Powerset
 public import Mathlib.Data.Set.Pairwise.Lattice
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The powerset of a finset
 -/
@@ -21,7 +24,7 @@ open Function Multiset
 
 variable {α : Type*} {s t : Finset α}
 
-/-! ### powerset -/
+/-! ## powerset -/
 
 section Powerset
 
@@ -341,7 +344,7 @@ theorem powersetCard_sup [DecidableEq α] (u : Finset α) (n : ℕ) (hn : n < u.
     intro x hx
     simp only [mem_biUnion, id]
     obtain ⟨t, ht⟩ : ∃ t, t ∈ powersetCard n (u.erase x) := powersetCard_nonempty.2
-      (le_trans (Nat.le_sub_one_of_lt hn) pred_card_le_card_erase)
+      (le_trans (Nat.le_sub_one_of_lt hn) card_sub_one_le_card_erase)
     refine ⟨insert x t, ?_, mem_insert_self _ _⟩
     rw [← insert_erase hx, powersetCard_succ_insert (notMem_erase _ _)]
     exact mem_union_right _ (mem_image_of_mem _ ht)

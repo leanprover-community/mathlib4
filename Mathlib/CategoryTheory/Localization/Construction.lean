@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Category.Quiv
 public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Construction of the localized category
 
@@ -31,7 +34,7 @@ uniqueness is expressed by `uniq`.
 
 ## References
 
-* [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*][gabriel-zisman-1967]
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman, _Calculus of fractions and homotopy theory_]
 -/
 
 public section
@@ -150,7 +153,7 @@ def lift : W.Localization ⥤ D :=
   Quotient.lift (relations W) (liftToPathCategory G hG)
     (by
       rintro ⟨X⟩ ⟨Y⟩ f₁ f₂ r
-      rcases r with ⟨⟩ <;> aesop)
+      rcases r with ⟨⟩ <;> aesop (add simp ιPaths))
 
 @[simp]
 theorem fac : W.Q ⋙ lift G hG = G :=

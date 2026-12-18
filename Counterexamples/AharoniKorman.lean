@@ -459,7 +459,7 @@ instance : FunLike (SpinalMap C) α α where
   coe := SpinalMap.toFun
   coe_injective | ⟨f, _, _, _⟩, ⟨g, _, _, _⟩, h => by simp_all only
 
-/-! ### Basic lemmas for spinal maps -/
+/-! ## Basic lemmas for spinal maps -/
 namespace SpinalMap
 
 variable (f : SpinalMap C)
@@ -552,7 +552,7 @@ theorem exists_partition_iff_nonempty_spinalMap
 
 variable {f : SpinalMap C}
 
-/-! ### Explicit chains
+/-! ## Explicit chains
 In this section we construct an explicit chain in ℕ × ℕ that will be useful later.
 These comprise part of 5.8(iv) from [hollom2025]: the full strength of that observation is not
 actually needed.
@@ -706,7 +706,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
       card_chainBetween h₂l.1 h₁l.2, card_chainBetween h₁h.1 h₂h.2]
     · lia
     · simp [disjoint_left, chainBetween, *]
-      lia
+      lia -filterFacts
   -- It is easy to see that our chain `B` lives entirely within `int`
   have hB : B ⊆ int := by
     refine Finset.image_subset_image ?_

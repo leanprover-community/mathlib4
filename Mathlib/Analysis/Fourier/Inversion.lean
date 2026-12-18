@@ -9,6 +9,9 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 
 import Mathlib.MeasureTheory.Integral.PeakFunction
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Fourier inversion formula
 

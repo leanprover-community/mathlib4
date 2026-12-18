@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Opens
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The category of open neighborhoods of a point
 

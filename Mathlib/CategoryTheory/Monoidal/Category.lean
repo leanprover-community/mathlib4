@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.Trifunctor
 public import Mathlib.CategoryTheory.Products.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Monoidal categories
 
@@ -70,8 +73,8 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 ## References
 
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
-  http://www-math.mit.edu/~etingof/egnobookfinal.pdf
-* <https://stacks.math.columbia.edu/tag/0FFK>.
+  {url}`http://www-math.mit.edu/~etingof/egnobookfinal.pdf`
+* {url}`https://stacks.math.columbia.edu/tag/0FFK`.
 -/
 
 @[expose] public section
@@ -892,7 +895,8 @@ theorem tensorLeftTensor_inv_app (X Y Z : C) :
 
 variable (C)
 
-/-- Tensoring on the left, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the left, as a functor from `C` into endofunctors of `C`.
 
 TODO: show this is an op-monoidal functor.
 -/
@@ -904,7 +908,8 @@ instance : (tensoringLeft C).Faithful where
     replace h := congr($h (𝟙_ C))
     simpa using h
 
-/-- Tensoring on the right, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the right, as a functor from `C` into endofunctors of `C`.
 
 We later show this is a monoidal functor.
 -/
