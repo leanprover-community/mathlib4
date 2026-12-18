@@ -71,7 +71,6 @@ In this section we define the relevant projection maps and prove some compatibil
 
 * Let `J : I → Prop`. Then `Proj J : (I → Bool) → (I → Bool)` is the projection mapping everything
   that satisfies `J i` to itself, and everything else to `false`.
-
 * The image of `C` under `Proj J` is denoted `π C J` and the corresponding map `C → π C J` is called
   `ProjRestrict`. If `J` implies `K` we have a map `ProjRestricts : π C K → π C J`.
 
@@ -266,13 +265,11 @@ of `e`.
 
 * For `i : I`, we let `e C i : LocallyConstant C ℤ` denote the map
   `fun f ↦ (if f.val i then 1 else 0)`.
-
 * `Products I` is the type of lists of decreasing elements of `I`, so a typical element is
   `[i₁, i₂,..., iᵣ]` with `i₁ > i₂ > ... > iᵣ`.
 
 * `Products.eval C` is the `C`-evaluation of a list. It takes a term `[i₁, i₂,..., iᵣ] : Products I`
   and returns the actual product `e C i₁ ··· e C iᵣ : LocallyConstant C ℤ`.
-
 * `GoodProducts C` is the set of `Products I` such that their `C`-evaluation cannot be written as
   a linear combination of evaluations of lexicographically smaller lists.
 
@@ -280,7 +277,6 @@ of `e`.
 
 * `Products.evalFacProp` and `Products.evalFacProps` establish the fact that `Products.eval`
   interacts nicely with the projection maps from the previous section.
-
 * `GoodProducts.span_iff_products`: the good products span `LocallyConstant C ℤ` iff all the
   products span `LocallyConstant C ℤ`.
 -/
@@ -385,7 +381,7 @@ namespace Products
 set_option backward.defeqAttrib.useBackward true in
 theorem eval_eq (l : Products I) (x : C) :
     l.eval C x = if ∀ i, i ∈ l.val → (x.val i = true) then 1 else 0 := by
-  change LocallyConstant.evalMonoidHom x (l.eval C) = _
+  change FunLike.evalMonoidHom _ x (l.eval C) = _
   rw [eval, map_list_prod]
   split_ifs with h
   · simp only [List.map_map]
@@ -426,7 +422,7 @@ theorem prop_of_isGood {l : Products I} (J : I → Prop) [∀ j, Decidable (J j)
     rw [this]
     exact Submodule.zero_mem _
   ext ⟨_, _, _, rfl⟩
-  rw [eval_eq, ite_eq_right fun h ↦ ?_, LocallyConstant.zero_apply]
+  rw [eval_eq, ite_eq_right fun h ↦ ?_, _root_.zero_apply]
   simpa [Proj, h'] using h i hi
 
 end Products
@@ -466,9 +462,7 @@ can be regarded as the set of all strictly smaller ordinals, allowing to apply o
 ### Main definitions
 
 * `ord I i` is the term `i` of `I` regarded as an ordinal.
-
 * `term I ho` is a sufficiently small ordinal regarded as a term of `I`.
-
 * `contained C o` is a predicate saying that `C` is "small" enough in relation to the ordinal `o`
   to satisfy the inductive hypothesis.
 
@@ -524,7 +518,7 @@ theorem Products.prop_of_isGood_of_contained {l : Products I} (o : Ordinal) (h :
   apply h
   suffices eval C l = 0 by simp [this]
   ext x
-  simp only [eval_eq, LocallyConstant.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
+  simp only [eval_eq, FunLike.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
   contrapose! h'
   exact hsC x.val x.prop i (h'.1 i hi)
 

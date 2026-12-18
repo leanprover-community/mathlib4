@@ -9,6 +9,9 @@ public import Mathlib.Order.Preorder.Chain
 
 import Mathlib.Order.Bounds.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Antichains
 
@@ -265,7 +268,7 @@ theorem IsAntichain.maximal_mem_iff (hs : IsAntichain (· ≤ ·) s) : Maximal (
   hs.to_dual.minimal_mem_iff
 
 /-- If `t` is an antichain shadowing and including the set of maximal elements of `s`,
-then `t` *is* the set of maximal elements of `s`. -/
+then `t` _is_ the set of maximal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Maximal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, b ≤ a ∧ Maximal (· ∈ s) b) :
     {x | Maximal (· ∈ s) x} = t := by
@@ -277,7 +280,7 @@ theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
 alias IsAntichain.eq_setOf_maximal := IsAntichain.eq_setOfPred_maximal
 
 /-- If `t` is an antichain shadowed by and including the set of minimal elements of `s`,
-then `t` *is* the set of minimal elements of `s`. -/
+then `t` _is_ the set of minimal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_minimal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Minimal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, a ≤ b ∧ Minimal (· ∈ s) b) :
     {x | Minimal (· ∈ s) x} = t :=

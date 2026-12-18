@@ -14,6 +14,9 @@ public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Image and map operations on finite sets
 
 This file provides the finite analog of `Set.image`, along with some other similar functions.
@@ -244,7 +247,7 @@ protected alias ⟨_, Nonempty.map⟩ := map_nonempty
 
 @[simp]
 theorem map_nontrivial : (s.map f).Nontrivial ↔ s.Nontrivial :=
-  mod_cast Set.image_nontrivial f.injective (s := s)
+  mod_cast f.injective.injOn.nontrivial_image_iff (s := s)
 
 theorem attach_map_val {s : Finset α} : s.attach.map (Embedding.subtype _) = s :=
   eq_of_veq <| by rw [map_val, attach_val]; exact Multiset.attach_map_val _
@@ -339,7 +342,7 @@ For the converse direction under an injectivity hypothesis see `Finset.Nontrivia
 and for the combined iff see `Finset.image_nontrivial_iff_of_injOn`. -/
 theorem nontrivial_of_image (h : (s.image f).Nontrivial) : s.Nontrivial := by
   simp only [Finset.Nontrivial, coe_image] at h ⊢
-  exact Set.nontrivial_of_image _ _ h
+  exact Set.nontrivial_of_image h
 
 /-- The image of a nontrivial finset under a function injective on the finset is nontrivial.
 For the version assuming `Function.Injective` see `Finset.map_nontrivial`, and for the combined
@@ -740,16 +743,20 @@ theorem List.toFinset_map [DecidableEq α] [DecidableEq β] (f : α → β) (l :
 
 namespace Equiv
 
-/-- A `Finset` is bijective to its image under an equivalence.
+/--
+A `Finset` is bijective to its image under an equivalence.
 
-See `Equiv.image` for the `Set` version. -/
+See `Equiv.image` for the `Set` version.
+-/
 @[simps!] def imageFinset [DecidableEq β] (e : α ≃ β) (s : Finset α) :
     s ≃ s.image e :=
   e.subtypeEquiv <| by simp
 
-/-- If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
+/--
+If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
 
-See also `Equiv.setCongr`. -/
+See also `Equiv.setCongr`.
+-/
 def finsetCongr (e : α ≃ β) : Finset α ≃ Finset β where
   toFun s := s.map e.toEmbedding
   invFun s := s.map e.symm.toEmbedding
@@ -807,9 +814,11 @@ end Equiv
 namespace Finset
 variable {s t u : Finset α}
 
-/-- The subtypes corresponding to equal finsets are equivalent.
+/--
+The subtypes corresponding to equal finsets are equivalent.
 
-See also `Set.equivOfEq`. -/
+See also `Set.equivOfEq`.
+-/
 @[simps!] def equivOfEq (h : s = t) : s ≃ t := .subtypeEquivProp <| by simp [h]
 
 @[simp] lemma equivOfEq_refl : equivOfEq (s := s) rfl = .refl _ := rfl

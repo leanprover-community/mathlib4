@@ -12,10 +12,14 @@ public import Mathlib.Tactic.Field
 import Mathlib.Algebra.Ring.Action.Pointwise.Set
 import Mathlib.Tactic.NoncommRing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Convex sets
 
 In a 𝕜-vector space, we define the following property:
+
 * `Convex 𝕜 s`: A set `s` is convex if for any two points `x y ∈ s` it includes `segment 𝕜 x y`.
 
 We provide various equivalent versions, and prove that some specific sets are convex.

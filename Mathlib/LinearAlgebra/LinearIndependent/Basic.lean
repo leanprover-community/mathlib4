@@ -11,6 +11,9 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 
 import Mathlib.Algebra.Regular.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Linear independence
 
@@ -62,13 +65,15 @@ variable (R) (v)
 
 variable {R v}
 
-/-- A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
+/--
+A set of linearly independent vectors in a module `M` over a semiring `K` is also linearly
 independent over a subring `R` of `K`.
 
 See also `LinearIndependent.restrict_scalars'` for a version with more convenient typeclass
 assumptions.
 
-TODO : `LinearIndepOn` version. -/
+TODO : `LinearIndepOn` version.
+-/
 theorem LinearIndependent.restrict_scalars [Semiring K] [SMulWithZero R K] [Module K M]
     [IsScalarTower R K M] (hinj : Injective fun r : R ↦ r • (1 : K))
     (li : LinearIndependent K v) : LinearIndependent R v := by

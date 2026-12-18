@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.EMetricSpace.ArcLength
 public import Mathlib.Topology.Path
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Length of paths
 

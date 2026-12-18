@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Inner dual cone of a set
 
@@ -17,6 +20,7 @@ consisting of all points `y` such that `0 ≤ ⟪x, y⟫` for all `x ∈ s`.
 ## Main statements
 
 We prove the following theorems:
+
 * `ProperCone.innerDual_innerDual`: The double inner dual of a proper convex cone is itself.
 * `ProperCone.hyperplane_separation'`:
   This variant of the
@@ -69,7 +73,7 @@ lemma innerDual_univ : innerDual (univ : Set E) = ⊥ :=
 @[gcongr] lemma innerDual_le_innerDual (h : t ⊆ s) : innerDual s ≤ innerDual t :=
   fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The inner dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `fun y ↦ ⟪x, y⟫`. -/
 lemma innerDual_singleton (x : E) :
     innerDual ({x} : Set E) = (nonneg ℝ ℝ).comap (innerSL ℝ x) := by ext; simp

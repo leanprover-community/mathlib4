@@ -127,10 +127,11 @@ removes trailing slashes, and treats an empty value as unset.
 A read URL is `{base}/{pathSegment}/{key}`, the namespace every cache
 host serves. Any host that mirrors that namespace is therefore a valid base.
 This override differs from `MATHLIB_CACHE_GET_URL`. That variable serves
-external consumers: it names one flat endpoint and bypasses the container
-lookup chain. `MATHLIB_CACHE_BASE_URL` serves internal consumers, that is,
-CI and contributors to the mathlib4 repository. It keeps the lookup chain and
-rebases each container read under the given host.
+external consumers: it names one flat endpoint that replaces the `master`
+container in the lookup chain. `MATHLIB_CACHE_BASE_URL` serves internal
+consumers, that is, CI and contributors to the mathlib4 repository. It keeps
+every container in the lookup chain and rebases each container read under the
+given host.
 
 The tool uses this base only for reads, and `uploadLocation` for uploads and
 marker writes.
