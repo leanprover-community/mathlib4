@@ -17,10 +17,15 @@ for all natural numbers `n`.
 
 ## Main theorems
 
-- `Nat.coprime_fermatNumber_fermatNumber`: two distinct Fermat numbers are coprime.
-- `Nat.pepin_primality`: For 0 < n, Fermat number Fₙ is prime if `3 ^ (2 ^ (2 ^ n - 1)) = -1 mod Fₙ`
-- `fermat_primeFactors_one_lt`: For 1 < n, Prime factors the Fermat number Fₙ are of
+* `Nat.coprime_fermatNumber_fermatNumber`: two distinct Fermat numbers are coprime.
+* `Nat.pepin_primality`: For 0 < n, Fermat number Fₙ is prime if `3 ^ (2 ^ (2 ^ n - 1)) = -1 mod Fₙ`
+* `fermat_primeFactors_one_lt`: For 1 < n, Prime factors the Fermat number Fₙ are of
   form `k * 2 ^ (n + 2) + 1`.
+
+## References
+
+* {cite "juskevic2022"}[A. P. Juškevič, E. Winter,
+  _Leonhard Euler und Christian Goldbach: Briefwechsel 1729–1764_]
 -/
 
 @[expose] public section
@@ -99,7 +104,7 @@ open Finset
 /--
 **Goldbach's theorem** : no two distinct Fermat numbers share a common factor greater than one.
 
-From a letter to Euler, see page 37 in [juskevic2022].
+From a letter to Euler, see page 37 in {cite "juskevic2022"}[Juškevič–Winter 2022].
 -/
 theorem coprime_fermatNumber_fermatNumber {m n : ℕ} (hmn : m ≠ n) :
     Coprime (fermatNumber m) (fermatNumber n) := by

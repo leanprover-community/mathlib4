@@ -41,7 +41,7 @@ separately.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Multiplier_algebra
+* {url}`https://en.wikipedia.org/wiki/Multiplier_algebra`
 
 ## TODO
 
@@ -60,10 +60,10 @@ open NNReal ContinuousLinearMap MulOpposite
 
 universe u v
 
-/-- The type of *double centralizers*, also known as the *multiplier algebra* and denoted by
+/-- The type of _double centralizers_, also known as the _multiplier algebra_ and denoted by
 `𝓜(𝕜, A)`, of a non-unital normed algebra.
 
-If `x : 𝓜(𝕜, A)`, then `x.fst` and `x.snd` are what is usually referred to as $L$ and $R$. -/
+If `x : 𝓜(𝕜, A)`, then `x.fst` and `x.snd` are what is usually referred to as `L` and `R`. -/
 structure DoubleCentralizer (𝕜 : Type u) (A : Type v) [NontriviallyNormedField 𝕜]
     [NonUnitalNormedRing A] [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A] extends
     (A →L[𝕜] A) × (A →L[𝕜] A) where
@@ -91,7 +91,7 @@ variable (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
 variable [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A]
 
 /-!
-### Algebraic structure
+## Algebraic structure
 
 Because the multiplier algebra is defined as the algebra of double centralizers, there is a natural
 injection `DoubleCentralizer.toProdMulOpposite : 𝓜(𝕜, A) → (A →L[𝕜] A) × (A →L[𝕜] A)ᵐᵒᵖ`
@@ -374,7 +374,7 @@ theorem algebraMap_snd (k : 𝕜) : (algebraMap 𝕜 𝓜(𝕜, A) k).snd = alge
   rfl
 
 /-!
-### Star structure
+## Star structure
 -/
 
 section Star
@@ -419,7 +419,7 @@ instance instStarModule : StarModule 𝕜 𝓜(𝕜, A) :=
 end Star
 
 /-!
-### Coercion from an algebra into its multiplier algebra
+## Coercion from an algebra into its multiplier algebra
 -/
 
 variable (𝕜) in
@@ -475,7 +475,7 @@ noncomputable def coeHom [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [Norme
     (ContinuousLinearMap.ext fun _ => (star_mul_star _ _).symm)
 
 /-!
-### Norm structures
+## Norm structures
 We define the norm structure on `𝓜(𝕜, A)` as the pullback under
 `DoubleCentralizer.toProdMulOppositeHom : 𝓜(𝕜, A) →+* (A →L[𝕜] A) × (A →L[𝕜] A)ᵐᵒᵖ`, which
 provides a definitional isometric embedding. Consequently, completeness of `𝓜(𝕜, A)` is obtained
@@ -562,7 +562,7 @@ theorem norm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖ = ‖a.snd‖ := by
   exact le_antisymm (h0 _ _ h1) (h0 _ _ h2)
 
 theorem nnNorm_fst_eq_snd (a : 𝓜(𝕜, A)) : ‖a.fst‖₊ = ‖a.snd‖₊ :=
-  Subtype.ext <| norm_fst_eq_snd a
+  Nonneg.ext <| norm_fst_eq_snd a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fst_eq_snd := nnNorm_fst_eq_snd
 
@@ -575,13 +575,13 @@ theorem norm_snd (a : 𝓜(𝕜, A)) : ‖a.snd‖ = ‖a‖ := by rw [← norm_
 
 @[simp]
 theorem nnNorm_fst (a : 𝓜(𝕜, A)) : ‖a.fst‖₊ = ‖a‖₊ :=
-  Subtype.ext (norm_fst a)
+  Nonneg.ext (norm_fst a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_fst := nnNorm_fst
 
 @[simp]
 theorem nnNorm_snd (a : 𝓜(𝕜, A)) : ‖a.snd‖₊ = ‖a‖₊ :=
-  Subtype.ext (norm_snd a)
+  Nonneg.ext (norm_snd a)
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_snd := nnNorm_snd
 

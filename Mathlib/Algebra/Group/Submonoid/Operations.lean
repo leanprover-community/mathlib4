@@ -212,7 +212,7 @@ theorem coe_map (f : F) (S : Submonoid M) : (S.map f : Set N) = f '' S :=
   rfl
 
 @[to_additive (attr := simp)]
-theorem map_coe_toMonoidHom (f : F) (S : Submonoid M) : S.map (f : M →* N) = S.map f :=
+theorem map_coe_toMonoidHom (f : F) (S : Submonoid M) : S.map (f : M →* N) = S.map f := by
   rfl
 
 @[to_additive (attr := simp)]
@@ -485,11 +485,11 @@ theorem prod_mono {s₁ s₂ : Submonoid M} {t₁ t₂ : Submonoid N} (hs : s₁
 
 @[to_additive prod_top]
 theorem prod_top (s : Submonoid M) : s.prod (⊤ : Submonoid N) = s.comap (MonoidHom.fst M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_fst]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive top_prod]
 theorem top_prod (s : Submonoid N) : (⊤ : Submonoid M).prod s = s.comap (MonoidHom.snd M N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_snd]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive (attr := simp) top_prod_top]
 theorem top_prod_top : (⊤ : Submonoid M).prod (⊤ : Submonoid N) = ⊤ :=
@@ -505,6 +505,63 @@ theorem bot_prod_bot : (⊥ : Submonoid M).prod (⊥ : Submonoid N) = ⊥ :=
 def prodEquiv (s : Submonoid M) (t : Submonoid N) : s.prod t ≃* s × t :=
   { (Equiv.Set.prod (s : Set M) (t : Set N)) with
     map_mul' := fun _ _ => rfl }
+
+section FstSnd
+
+-- Create a new section and re-declare the variables in the opposite order for legibility
+variable (M N : Type*) [MulOneClass M] [MulOneClass N]
+
+/-- `M` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with `MonoidHom.fst`.
+-/
+@[to_additive
+  /-- `M` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with
+  `AddMonoidHom.fst`. -/]
+protected def fst : Submonoid (M × N) :=
+  (⊥ : Submonoid N).comap (MonoidHom.snd M N)
+
+/-- `M` as a submonoid of `M × N` is isomorphic to `M`. -/
+@[to_additive (attr := simps)
+  /-- `M` as a submonoid of `M × N` is isomorphic to `M`. -/]
+def fstEquiv : Submonoid.fst M N ≃* M where
+  toFun x := x.val.1
+  invFun m := ⟨⟨m, 1⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Submonoid.fst)
+
+@[to_additive]
+theorem fst_map_fst : (Submonoid.fst M N).map (MonoidHom.fst M N) = ⊤ := by
+  aesop
+
+@[to_additive]
+theorem fst_map_snd : (Submonoid.fst M N).map (MonoidHom.snd M N) = ⊥ := by
+  aesop (add simp Submonoid.fst)
+
+/-- `N` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with `MonoidHom.snd`.
+-/
+@[to_additive
+  /-- `N` as a submonoid of `M × N`. Declared as `protected` to avoid conflict with
+  `AddMonoidHom.snd`. -/]
+protected def snd : Submonoid (M × N) :=
+  (⊥ : Submonoid M).comap (MonoidHom.fst M N)
+
+/-- `N` as a submonoid of `M × N` is isomorphic to `N`. -/
+@[to_additive (attr := simps)
+  /-- `N` as a submonoid of `M × N` is isomorphic to `N`. -/]
+def sndEquiv : Submonoid.snd M N ≃* N where
+  toFun x := x.val.2
+  invFun n := ⟨⟨1, n⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Submonoid.snd)
+
+@[to_additive]
+theorem snd_map_fst : (Submonoid.snd M N).map (MonoidHom.fst M N) = ⊥ := by
+  aesop (add simp Submonoid.snd)
+
+@[to_additive]
+theorem snd_map_snd : (Submonoid.snd M N).map (MonoidHom.snd M N) = ⊤ := by
+  aesop
+
+end FstSnd
 
 open MonoidHom
 
@@ -612,38 +669,7 @@ variable {F : Type*} [FunLike F M N] [mc : MonoidHomClass F M N]
 
 open Submonoid
 
-library_note «range copy pattern» /--
-For many categories (monoids, modules, rings, ...) the set-theoretic image of a morphism `f` is
-a subobject of the codomain. When this is the case, it is useful to define the range of a morphism
-in such a way that the underlying carrier set of the range subobject is definitionally
-`Set.range f`. In particular this means that the types `↥(Set.range f)` and `↥f.range` are
-interchangeable without proof obligations.
-
-A convenient candidate definition for range which is mathematically correct is `map ⊤ f`, just as
-`Set.range` could have been defined as `f '' Set.univ`. However, this lacks the desired definitional
-convenience, in that it both does not match `Set.range`, and that it introduces a redundant `x ∈ ⊤`
-term which clutters proofs. In such a case one may resort to the `copy`
-pattern. A `copy` function converts the definitional problem for the carrier set of a subobject
-into a one-off propositional proof obligation which one discharges while writing the definition of
-the definitionally convenient range (the parameter `hs` in the example below).
-
-A good example is the case of a morphism of monoids. A convenient definition for
-`MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
-definitional convenience, we first define `Submonoid.copy` as follows:
-```lean
-protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
-  { carrier  := s,
-    one_mem' := hs.symm ▸ S.one_mem',
-    mul_mem' := hs.symm ▸ S.mul_mem' }
-```
-and then finally define:
-```lean
-def mrange (f : M →* N) : Submonoid N :=
-  ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
-```
--/
-
-/-- The range of a `MonoidHom` is a `Submonoid`. See Note [range copy pattern]. -/
+/-- The range of a `MonoidHom` is a `Submonoid`. See {library_note}`range copy pattern`. -/
 @[to_additive /-- The range of an `AddMonoidHom` is an `AddSubmonoid`. -/]
 def mrange (f : F) : Submonoid N :=
   ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
@@ -652,8 +678,12 @@ def mrange (f : F) : Submonoid N :=
 theorem coe_mrange (f : F) : (mrange f : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_mrange {f : F} {y : N} : y ∈ mrange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_mrange' {f : F} {y : N} : y ∈ mrange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]

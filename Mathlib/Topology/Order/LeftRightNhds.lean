@@ -35,21 +35,22 @@ section OrderTopology
 variable [OrderTopology α]
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `(a, +∞)`;
-1. `s` is a neighborhood of `a` within `(a, b]`;
-2. `s` is a neighborhood of `a` within `(a, b)`;
-3. `s` includes `(a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `(a, u)` for some `u > a`.
+* (0) `s` is a neighborhood of `a` within `(a, +∞)`;
+* (1) `s` is a neighborhood of `a` within `(a, b]`;
+* (2) `s` is a neighborhood of `a` within `(a, b)`;
+* (3) `s` includes `(a, u)` for some `u ∈ (a, b]`;
+* (4) `s` includes `(a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b)`
-1. `s` is a neighborhood of `b` within `[a, b)`
-2. `s` is a neighborhood of `b` within `(a, b)`
-3. `s` includes `(u, b)` for some `u ∈ [a, b)`
-4. `s` includes `(u, b)` for some `u < b` -/]
+* (0) `s` is a neighborhood of `b` within `(-∞, b)`
+* (1) `s` is a neighborhood of `b` within `[a, b)`
+* (2) `s` is a neighborhood of `b` within `(a, b)`
+* (3) `s` includes `(u, b)` for some `u ∈ [a, b)`
+* (4) `s` includes `(u, b)` for some `u < b` -/]
 theorem tfae_mem_nhdsGT {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[>] a,
       s ∈ 𝓝[Ioc a b] a,
@@ -218,21 +219,22 @@ theorem mem_nhdsGT_iff_exists_Ioc_subset [NoMaxOrder α] [DenselyOrdered α] {a 
     exact ⟨u, au, Subset.trans Ioo_subset_Ioc_self as⟩
 
 open List in
-/-- The following statements are equivalent:
+/--
+The following statements are equivalent:
 
-0. `s` is a neighborhood of `a` within `[a, +∞)`;
-1. `s` is a neighborhood of `a` within `[a, b]`;
-2. `s` is a neighborhood of `a` within `[a, b)`;
-3. `s` includes `[a, u)` for some `u ∈ (a, b]`;
-4. `s` includes `[a, u)` for some `u > a`.
+* (0) `s` is a neighborhood of `a` within `[a, +∞)`;
+* (1) `s` is a neighborhood of `a` within `[a, b]`;
+* (2) `s` is a neighborhood of `a` within `[a, b)`;
+* (3) `s` includes `[a, u)` for some `u ∈ (a, b]`;
+* (4) `s` includes `[a, u)` for some `u > a`.
 -/
 @[to_dual (rename := a ↔ b) /-- The following statements are equivalent:
 
-0. `s` is a neighborhood of `b` within `(-∞, b]`
-1. `s` is a neighborhood of `b` within `[a, b]`
-2. `s` is a neighborhood of `b` within `(a, b]`
-3. `s` includes `(u, b]` for some `u ∈ [a, b)`
-4. `s` includes `(, b]` for some `u < b` -/]
+* (0) `s` is a neighborhood of `b` within `(-∞, b]`
+* (1) `s` is a neighborhood of `b` within `[a, b]`
+* (2) `s` is a neighborhood of `b` within `(a, b]`
+* (3) `s` includes `(u, b]` for some `u ∈ [a, b)`
+* (4) `s` includes `(u, b]` for some `u < b` -/]
 theorem tfae_mem_nhdsGE {a b : α} (hab : a < b) (s : Set α) :
     TFAE [s ∈ 𝓝[≥] a,
       s ∈ 𝓝[Icc a b] a,

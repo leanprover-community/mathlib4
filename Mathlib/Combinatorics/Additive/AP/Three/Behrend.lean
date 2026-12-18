@@ -36,11 +36,10 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 
 ## References
 
-* [Bryan Gillespie, *Behrend’s Construction*]
-  (http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
-* [F. A. Behrend, *On sets of integers which contain no three terms in arithmetical
-  progression*][behrend1946]
-* [Wikipedia, *Salem-Spencer set*](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Bryan Gillespie, _Behrend’s Construction_](http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
+* {cite "behrend1946"}[F. A. Behrend, _On sets of integers which contain no three terms in
+  arithmetical progression_]
+* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 
@@ -85,10 +84,10 @@ namespace Behrend
 variable {n d k N : ℕ} {x : Fin n → ℕ}
 
 /-!
-### Turning the sphere into 3AP-free set
+## Turning the sphere into 3AP-free set
 
-We define `Behrend.sphere`, the intersection of the $L^2$ sphere with the positive quadrant of
-integer points. Because the $L^2$ closed ball is strictly convex, the $L^2$ sphere and
+We define `Behrend.sphere`, the intersection of the $`L^2` sphere with the positive quadrant of
+integer points. Because the $`L^2` closed ball is strictly convex, the $`L^2` sphere and
 `Behrend.sphere` are 3AP-free (`threeAPFree_sphere`). Then we can turn this set in
 `Fin n → ℕ` into a set in `ℕ` using `Behrend.map`, which preserves `ThreeAPFree` because it is
 an additive monoid homomorphism.
@@ -226,7 +225,7 @@ theorem card_sphere_le_rothNumberNat (n d k : ℕ) :
   exact fun h _ i => (h i).trans_le le_self_add
 
 /-!
-### Optimization
+## Optimization
 
 Now that we know how to turn the integer points of any sphere into a 3AP-free set, we find a
 sphere containing many integer points by the pigeonhole principle. This gives us an implicit bound
@@ -365,7 +364,7 @@ theorem dValue_pos (hN₃ : 8 ≤ N) : 0 < dValue N := by
       apply le_sqrt_of_sq_le
       rw [one_pow, le_log_iff_exp_le hN₀]
       exact (exp_one_lt_d9.le.trans <| by norm_num).trans (cast_le.2 hN₃)
-    apply (mul_le_mul_of_nonneg_left this <| log_nonneg one_le_two).trans _
+    grw [this]
     rw [← mul_assoc, ← le_div_iff₀ (Real.sqrt_pos.2 <| log_pos <| one_lt_cast.2 _), div_sqrt]
     · apply log_two_mul_two_le_sqrt_log_eight.trans
       apply Real.sqrt_le_sqrt
