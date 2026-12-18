@@ -200,7 +200,7 @@ lemma IsDershowitzMannaLT.add_left (h : IsDershowitzMannaLT M N) (P : Multiset �
   simpa only [add_comm P] using h.add_right P
 
 @[simp]
-lemma isDershowitzMannaLT_singleton_iff : IsDershowitzMannaLT {a} {b} ↔ a < b := by
+lemma isDershowitzMannaLT_singleton_singleton : IsDershowitzMannaLT {a} {b} ↔ a < b := by
   refine ⟨fun hDM ↦ ?_, fun h ↦ ⟨0, {a}, {b}, by simpa⟩⟩
   obtain ⟨X, Y, Z, hZ, hM, hN, hYZ⟩ := hDM
   have hX : X = 0 := by
@@ -246,6 +246,5 @@ lemma isDershowitzMannaLT_irrefl (M : Multiset α) : ¬ IsDershowitzMannaLT M M 
 instance : IsTrans (Multiset α) IsDershowitzMannaLT := ⟨fun _ _ _ ↦ IsDershowitzMannaLT.trans⟩
 
 instance : Std.Irrefl (α := Multiset α) IsDershowitzMannaLT := ⟨isDershowitzMannaLT_irrefl⟩
-
 
 end Multiset
