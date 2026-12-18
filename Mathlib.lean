@@ -5366,8 +5366,12 @@ public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Goursat
 public import Mathlib.LinearAlgebra.HodgeTheory.Complex.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Prod
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Tate
+public import Mathlib.LinearAlgebra.HodgeTheory.Constructions.Twist
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
 public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Isomorphisms

@@ -71,6 +71,47 @@ def weightC (k : ℤ) : Submodule ℂ VC :=
 theorem monotone_weightC : Monotone (weightC (K := K) (V := V) (VC := VC)) :=
   fun _ _ h => (extend (K := K) (V := V) (VC := VC)).monotone (WeightFiltration.monotone h)
 
+section Maps
+
+variable {V' VC' Q : Type*} [AddCommGroup V'] [Module K V']
+  [AddCommGroup VC'] [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ComplexModel K V' VC']
+  [AddCommGroup Q] [Module ℂ Q]
+
+omit [WeightFiltration K V] in
+/-- `ℂ`-linear maps out of a complex model are determined by their values on `toExt`. -/
+theorem linearMap_ext {g₁ g₂ : VC →ₗ[ℂ] Q}
+    (h : ∀ v : V, g₁ (ScalarExtension.toExt (A := K) (B := ℂ) v) =
+      g₂ (ScalarExtension.toExt (A := K) (B := ℂ) v)) : g₁ = g₂ :=
+  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).algHom_ext g₁ g₂ h
+
+omit [WeightFiltration K V] in
+/-- The `ℂ`-linear extension of a `K`-linear map, from the universal property of `toExt`. -/
+noncomputable def mapC (f : V →ₗ[K] V') : VC →ₗ[ℂ] VC' :=
+  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).lift
+    ((ScalarExtension.toExt (A := K) (B := ℂ) (M := V') (M' := VC')).comp f)
+
+omit [WeightFiltration K V] in
+@[simp]
+theorem mapC_toExt (f : V →ₗ[K] V') (v : V) :
+    mapC (VC := VC) (VC' := VC') f (ScalarExtension.toExt (A := K) (B := ℂ) v) =
+      ScalarExtension.toExt (A := K) (B := ℂ) (f v) :=
+  IsBaseChange.lift_eq _ _ _
+
+omit [WeightFiltration K V] in
+/-- A `ℂ`-linear map compatible with `toExt` along `f` sends `extend U` into `extend U'`
+whenever `f` sends `U` into `U'`. -/
+theorem map_extend_le {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
+    (hg : ∀ v : V, g (ScalarExtension.toExt (A := K) (B := ℂ) v) =
+      ScalarExtension.toExt (A := K) (B := ℂ) (f v))
+    {U : Submodule K V} {U' : Submodule K V'} (hU : U.map f ≤ U') :
+    (extend (K := K) (V := V) (VC := VC) U).map g ≤ extend (K := K) (V := V') (VC := VC') U' := by
+  rw [extend_eq, extend_eq, Submodule.map_span, Submodule.span_le]
+  rintro _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
+  rw [hg]
+  exact Submodule.subset_span ⟨f v, hU ⟨v, hv, rfl⟩, rfl⟩
+
+end Maps
+
 end ComplexModel
 
 /-! ### Complexification -/
@@ -108,6 +149,36 @@ def conjF (p : ℤ) : Submodule ℂ VC :=
 
 theorem antitone_conjF : Antitone (conjF (inst := inst)) :=
   fun _ _ h => Submodule.map_mono (HodgeFiltration.antitone h)
+
+section Maps
+
+variable {V' VC' : Type*} [AddCommGroup V'] [Module K V']
+  [AddCommGroup VC'] [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC']
+  [inst' : Complexification K V' VC']
+
+omit [HodgeFiltration VC] in
+/-- A `ℂ`-linear map compatible with `toExt` commutes with complex conjugation. -/
+theorem map_conjEquiv {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
+    (hg : ∀ v : V, g (ScalarExtension.toExt (A := K) (B := ℂ) v) =
+      ScalarExtension.toExt (A := K) (B := ℂ) (f v)) (x : VC) :
+    g (inst.conjEquiv x) = inst'.conjEquiv (g x) := by
+  refine (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).inductionOn x
+    (fun v ↦ ?_) (fun s x ih ↦ ?_) (fun x y hx hy ↦ ?_)
+  · rw [inst.conj_toExt, hg, inst'.conj_toExt]
+  · simp [map_smulₛₗ, ih]
+  · simp [hx, hy]
+
+/-- A `ℂ`-linear map compatible with `toExt` respects the conjugate Hodge filtrations,
+provided it respects the Hodge filtrations. -/
+theorem map_conjF_le [HodgeFiltration VC'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
+    (hg : ∀ v : V, g (ScalarExtension.toExt (A := K) (B := ℂ) v) =
+      ScalarExtension.toExt (A := K) (B := ℂ) (f v))
+    {p : ℤ} (hF : (HodgeFiltration.F (VC := VC) p).map g ≤ HodgeFiltration.F (VC := VC') p) :
+    (conjF (inst := inst) p).map g ≤ conjF (inst := inst') p := by
+  rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+  exact ⟨g x, hF ⟨x, hx, rfl⟩, (map_conjEquiv hg x).symm⟩
+
+end Maps
 
 end Complexification
 

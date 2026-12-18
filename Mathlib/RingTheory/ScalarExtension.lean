@@ -6,6 +6,7 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 /-!
 # Scalar extension (base change) typeclass
@@ -32,5 +33,23 @@ class ScalarExtension (A M B M' : Type*)
   toExt : M →ₗ[A] M'
   /-- `toExt` exhibits `M'` as the base change of `M` along `A → B`. -/
   isBaseChange : IsBaseChange B toExt
+
+namespace ScalarExtension
+
+variable {A M B M' N N' : Type*} [CommRing A] [CommRing B] [Algebra A B]
+  [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M'] [Module B M']
+  [IsScalarTower A B M'] [AddCommGroup N] [Module A N] [AddCommGroup N'] [Module A N']
+  [Module B N'] [IsScalarTower A B N']
+
+instance prod [ScalarExtension A M B M'] [ScalarExtension A N B N'] :
+    ScalarExtension A (M × N) B (M' × N') where
+  toExt := (toExt (B := B) (M' := M')).prodMap (toExt (B := B) (M' := N'))
+  isBaseChange := .prodMap _ _ isBaseChange isBaseChange
+
+theorem toExt_prod [ScalarExtension A M B M'] [ScalarExtension A N B N'] :
+    toExt (A := A) (B := B) (M := M × N) (M' := M' × N') =
+      (toExt (B := B) (M' := M')).prodMap (toExt (B := B) (M' := N')) := rfl
+
+end ScalarExtension
 
 end

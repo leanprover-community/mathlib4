@@ -94,6 +94,24 @@ theorem X_le_B_of_Y_eq_T (h : IsOppModulo B T X T) (hXT : X ≤ T) : X ≤ B := 
   -- sep : X ⊔ B = B, i.e., X ≤ B
   exact sup_eq_right.mp sep
 
+/-- Opposition is preserved by a map that sends `⊔` to `⊓` and `⊓` to `⊔`, such as the
+annihilator of subspaces.  The roles of `B` and `T` are swapped. -/
+theorem of_antiLatticeHom {β : Type*} [Lattice β] [IsModularLattice α] {φ : α → β}
+    (map_sup : ∀ a b, φ (a ⊔ b) = φ a ⊓ φ b) (map_inf : ∀ a b, φ (a ⊓ b) = φ a ⊔ φ b)
+    (hBT : B ≤ T) (h : IsOppModulo B T (X ⊓ T) (Y ⊓ T)) :
+    IsOppModulo (φ T) (φ B) (φ (X ⊔ B)) (φ (Y ⊔ B)) := by
+  have key (Z : α) : φ (Z ⊔ B) ⊔ φ T = φ (Z ⊓ T ⊔ B) := by
+    rw [← map_inf, sup_comm Z B, sup_inf_assoc_of_le Z hBT, sup_comm]
+  constructor
+  · rw [sup_sup_distrib_right, key, key, ← map_inf, h.sep]
+  · rw [key, key, ← map_sup, ← sup_sup_distrib_right, h.span]
+
+/-- Opposition is preserved by a lattice homomorphism. -/
+theorem map {β : Type*} [Lattice β] {φ : α → β}
+    (map_sup : ∀ a b, φ (a ⊔ b) = φ a ⊔ φ b) (map_inf : ∀ a b, φ (a ⊓ b) = φ a ⊓ φ b)
+    (h : IsOppModulo B T X Y) : IsOppModulo (φ B) (φ T) (φ X) (φ Y) :=
+  ⟨by rw [← map_sup, ← map_sup, h.span], by rw [← map_sup, ← map_sup, ← map_inf, h.sep]⟩
+
 end IsOppModulo
 
 end
