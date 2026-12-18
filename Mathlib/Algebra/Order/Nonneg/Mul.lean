@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Nonneg.Add
 public import Mathlib.Algebra.Order.ZeroLEOne
 public import Mathlib.Algebra.Ring.InjSurj
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplicative structures on the types of nonnegative and positive elements
 -/

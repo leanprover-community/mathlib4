@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Algebra.Order.Nonneg.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group structures on the types of nonnegative and positive elements
 -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Definition and notation for positive natural numbers -/
 
 @[expose] public section

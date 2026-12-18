@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Interval.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice structures on the types of nonnegative and positive elements
 -/

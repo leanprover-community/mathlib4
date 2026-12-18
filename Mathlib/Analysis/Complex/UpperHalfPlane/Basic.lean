@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
 public import Mathlib.Analysis.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The upper half plane
 

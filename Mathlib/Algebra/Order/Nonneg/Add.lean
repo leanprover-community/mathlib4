@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Nonneg.Order
 
 import Mathlib.Tactic.TermCongr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additive structures on the types of nonnegative and positive elements
 -/

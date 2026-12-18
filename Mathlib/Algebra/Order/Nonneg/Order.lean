@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Lift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order structure on the types of nonnegative and positive elements
 -/
