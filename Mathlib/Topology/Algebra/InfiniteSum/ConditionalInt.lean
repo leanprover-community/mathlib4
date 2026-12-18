@@ -13,7 +13,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Order.Filter.AtTopBot.Interval
 
-
 /-!
 # Sums over symmetric integer intervals
 

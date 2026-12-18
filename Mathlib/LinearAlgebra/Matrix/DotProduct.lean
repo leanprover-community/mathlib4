@@ -5,9 +5,10 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Order.Star.Pi
 public import Mathlib.LinearAlgebra.Matrix.RowCol
+
+import Mathlib.Algebra.Order.Star.Basic
 
 /-!
 # Dot product of two vectors
@@ -28,7 +29,6 @@ matrix
 -/
 
 public section
-
 
 variable {m n p R : Type*}
 

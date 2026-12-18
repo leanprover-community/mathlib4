@@ -12,11 +12,12 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 /-!
 # Glaisher's theorem
 
-This file proves Glaisher's theorem: the number of partitions of an integer $n$ into parts not
-divisible by $d$ is equal to the number of partitions in which no part is repeated $d$ or more
+This file proves Glaisher's theorem: the number of partitions of an integer `n` into parts not
+divisible by `d` is equal to the number of partitions in which no part is repeated `d` or more
 times.
 
 ## Main declarations
+
 * `Nat.Partition.card_restricted_eq_card_countRestricted`: Glaisher's theorem.
 * `Nat.Partition.card_odds_eq_card_distincts`: Euler's partition theorem, a special case
   of Glaisher's theorem when `m = 2`. This is also Theorem 45 from the
@@ -27,10 +28,11 @@ times.
 The proof is based on the generating functions for `restricted` and `countRestricted` partitions,
 which turn out to be equal:
 
-$$\prod_{i=1,i\nmid m}^\infty\frac{1}{1-X^i}=\prod_{i=0}^\infty (1+X^{i+1}+\cdots+X^{(m-1)(i+1)})$$
+$$`\prod_{i=1,i\nmid m}^\infty\frac{1}{1-X^i}=\prod_{i=0}^\infty (1+X^{i+1}+\cdots+X^{(m-1)(i+1)})`
 
 ## References
-https://en.wikipedia.org/wiki/Glaisher%27s_theorem
+
+{url}`https://en.wikipedia.org/wiki/Glaisher%27s_theorem`
 -/
 
 public section
@@ -44,9 +46,9 @@ section Semiring
 variable [CommSemiring R]
 
 /-- The generating function of `Nat.Partition.restricted n p` is
-$$
+$$`
 \prod_{i \in p} \sum_{j = 0}^{\infty} X^{ij}
-$$ -/
+` -/
 theorem hasProd_powerSeriesMk_card_restricted [IsTopologicalSemiring R]
     (p : ℕ → Prop) [DecidablePred p] :
     HasProd (fun i ↦ if p (i + 1) then ∑' j : ℕ, X ^ ((i + 1) * j) else 1)
@@ -75,9 +77,9 @@ theorem powerSeriesMk_card_restricted_eq_tprod [IsTopologicalSemiring R]
   (hasProd_powerSeriesMk_card_restricted R p).tprod_eq.symm
 
 /-- The generating function of `Nat.Partition.countRestricted n m` is
-$$
+$$`
 \prod_{i = 1}^{\infty} \sum_{j = 0}^{m - 1} X^{ij}
-$$ -/
+` -/
 theorem hasProd_powerSeriesMk_card_countRestricted {m : ℕ} (hm : 0 < m) :
     HasProd (fun i ↦ ∑ j ∈ range m, X ^ ((i + 1) * j))
     (PowerSeries.mk fun n ↦ (#(countRestricted n m) : R)) := by

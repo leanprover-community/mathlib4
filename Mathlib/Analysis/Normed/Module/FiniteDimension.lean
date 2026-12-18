@@ -16,14 +16,13 @@ public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-
 /-!
 # Finite-dimensional normed spaces over complete fields
 
 Over a complete nontrivially normed field, in finite dimension, all norms are equivalent and all
 linear maps are continuous. Moreover, a finite-dimensional subspace is always complete and closed.
 
-## Main results:
+## Main results
 
 * `FiniteDimensional.complete` : a finite-dimensional space over a complete field is complete. This
   is not registered as an instance, as the field would be an unknown metavariable in typeclass
@@ -146,23 +145,6 @@ theorem AffineEquiv.toAffineEquiv_toContinuousAffineEquiv (f : PE ≃ᵃ[𝕜] P
 theorem AffineEquiv.toContinuousAffineEquiv_symm_apply (f : PE ≃ᴬ[𝕜] PF) :
     toContinuousAffineEquiv.symm f = f.toAffineEquiv := rfl
 
-/-- Reinterpret an affine equivalence as a homeomorphism. -/
-def AffineEquiv.toHomeomorphOfFiniteDimensional (f : PE ≃ᵃ[𝕜] PF) : PE ≃ₜ PF :=
-  (toContinuousAffineEquiv f).toHomeomorph
-
-@[simp]
-theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional (f : PE ≃ᵃ[𝕜] PF) :
-    ⇑f.toHomeomorphOfFiniteDimensional = f :=
-  rfl
-
-@[simp]
-theorem AffineEquiv.coe_toHomeomorphOfFiniteDimensional_symm (f : PE ≃ᵃ[𝕜] PF) :
-    ⇑f.toHomeomorphOfFiniteDimensional.symm = f.symm :=
-  rfl
-
-attribute [deprecated AffineEquiv.toContinuousAffineEquiv +typeChanged (since := "2026-05-11")]
-  AffineEquiv.toHomeomorphOfFiniteDimensional
-
 /-- An affine map from a finite-dimensional space is automatically Lipschitz. -/
 theorem AffineMap.lipschitzWith_of_finiteDimensional (f : PE →ᵃ[𝕜] PF) :
     ∃ K : ℝ≥0, LipschitzWith K f := by
@@ -202,13 +184,13 @@ theorem lipschitzExtensionConstant_pos (E' : Type*) [NormedAddCommGroup E'] [Nor
   rw [lipschitzExtensionConstant]
   exact zero_lt_one.trans_le (le_max_right _ _)
 
-/-- Any `K`-Lipschitz map from a subset `s` of a metric space `α` to a finite-dimensional real
-vector space `E'` can be extended to a Lipschitz map on the whole space `α`, with a slightly worse
+/-- Any `K`-Lipschitz map from a subset `s` of a metric space `X` to a finite-dimensional real
+vector space `E'` can be extended to a Lipschitz map on the whole space `X`, with a slightly worse
 constant `lipschitzExtensionConstant E' * K`. -/
-theorem LipschitzOnWith.extend_finite_dimension {α : Type*} [PseudoMetricSpace α] {E' : Type*}
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {s : Set α} {f : α → E'}
+theorem LipschitzOnWith.extend_finite_dimension {X : Type*} [PseudoMetricSpace X] {E' : Type*}
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {s : Set X} {f : X → E'}
     {K : ℝ≥0} (hf : LipschitzOnWith K f s) :
-    ∃ g : α → E', LipschitzWith (lipschitzExtensionConstant E' * K) g ∧ EqOn f g s := by
+    ∃ g : X → E', LipschitzWith (lipschitzExtensionConstant E' * K) g ∧ EqOn f g s := by
   /- This result is already known for spaces `ι → ℝ`. We use a continuous linear equiv between
     `E'` and such a space to transfer the result to `E'`. -/
   let ι : Type _ := Basis.ofVectorSpaceIndex ℝ E'
@@ -217,7 +199,7 @@ theorem LipschitzOnWith.extend_finite_dimension {α : Type*} [PseudoMetricSpace 
   have L : LipschitzOnWith (‖A.toContinuousLinearMap‖₊ * K) (A ∘ f) s :=
     LA.comp_lipschitzOnWith hf
   obtain ⟨g, hg, gs⟩ :
-    ∃ g : α → ι → ℝ, LipschitzWith (‖A.toContinuousLinearMap‖₊ * K) g ∧ EqOn (A ∘ f) g s :=
+    ∃ g : X → ι → ℝ, LipschitzWith (‖A.toContinuousLinearMap‖₊ * K) g ∧ EqOn (A ∘ f) g s :=
     L.extend_pi
   refine ⟨A.symm ∘ g, ?_, ?_⟩
   · have LAsymm : LipschitzWith ‖A.symm.toContinuousLinearMap‖₊ A.symm := by
@@ -648,7 +630,6 @@ theorem summable_of_isBigO_nat' {E F : Type*} [NormedAddCommGroup E] [CompleteSp
     (hg : Summable g) (h : f =O[atTop] g) : Summable f :=
   summable_of_isBigO_nat hg.norm h.norm_right
 
-
 open Nat Asymptotics in
 /-- This is a version of `summable_norm_mul_geometric_of_norm_lt_one` for more general codomains. We
 keep the original one due to import restrictions. -/
@@ -720,9 +701,8 @@ theorem continuous_coe_repr : Continuous (fun m : M => ⇑(B.repr m)) :=
 
 -- Note: this could be generalized if we had some typeclass to indicate "each of the projections
 -- into the basis is continuous".
-theorem continuous_toMatrix : Continuous fun (v : ι → M) => B.toMatrix v :=
-  let _ := Fintype.ofFinite ι
-  have := Finite.of_basis B
-  LinearMap.continuous_of_finiteDimensional B.toMatrixEquiv.toLinearMap
+theorem continuous_toMatrix {ι' : Type*} : Continuous fun (v : ι' → M) => B.toMatrix v :=
+  continuous_matrix fun i j =>
+    (continuous_apply i).comp (B.continuous_coe_repr.comp (continuous_apply j))
 
 end Module.Basis

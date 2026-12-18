@@ -13,8 +13,8 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 Currently this file contains two lemmas:
 
-- `isFixedPt_of_tendsto_iterate`: if `f^n(x) → y` and `f` is continuous at `y`, then `f y = y`;
-- `isClosed_fixedPoints`: the set of fixed points of a continuous map is a closed set.
+* `isFixedPt_of_tendsto_iterate`: if `f^n(x) → y` and `f` is continuous at `y`, then `f y = y`;
+* `isClosed_fixedPoints`: the set of fixed points of a continuous map is a closed set.
 
 ## TODO
 
@@ -23,8 +23,7 @@ fixed points, iterates
 
 public section
 
-
-variable {α : Type*} [TopologicalSpace α] [T2Space α] {f : α → α}
+variable {X : Type*} [TopologicalSpace X] [T2Space X] {f : X → X}
 
 open Function Filter
 
@@ -32,7 +31,7 @@ open scoped Topology
 
 /-- If the iterates `f^[n] x` converge to `y` and `f` is continuous at `y`,
 then `y` is a fixed point for `f`. -/
-theorem isFixedPt_of_tendsto_iterate {x y : α} (hy : Tendsto (fun n => f^[n] x) atTop (𝓝 y))
+theorem isFixedPt_of_tendsto_iterate {x y : X} (hy : Tendsto (fun n => f^[n] x) atTop (𝓝 y))
     (hf : ContinuousAt f y) : IsFixedPt f y := by
   refine tendsto_nhds_unique ((tendsto_add_atTop_iff_nat 1).1 ?_) hy
   simp only [iterate_succ' f]

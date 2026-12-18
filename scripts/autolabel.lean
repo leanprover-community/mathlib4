@@ -3,8 +3,13 @@ Copyright (c) 2024 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Eugster, Damiano Testa
 -/
-import Lean.Elab.Command
+module
+
+meta import Lean.Elab.Command
 import Cli.Basic
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Automatic labelling of PRs
@@ -44,8 +49,8 @@ Currently it is set to run only one time when a PR is created.
 
 Additionally, the script does a few consistency checks:
 
-- it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
-- It makes sure all subfolders of `Mathlib/` belong to at least one label.
+* it ensures all paths in specified in `AutoLabel.mathlibLabels` exist
+* It makes sure all subfolders of `Mathlib/` belong to at least one label.
   There is `AutoLabel.mathlibUnlabelled` to add exceptions for this test.
 -/
 
@@ -149,6 +154,7 @@ run_cmd
 
 /--
 A `LabelData` consists of the
+
 * The `dirs` field is the array of all "root paths" such that a modification in a file contained
   in one of these paths should be labelled with `label`.
 * The `exclusions` field is the array of all "root paths" that are excluded, among the
@@ -497,11 +503,11 @@ def autolabel : Cli.Cmd := `[Cli|
 
 /-- lake exe autolabel
 
-## Exit codes:
+# Exit codes
 
-- `0`: success
-- `2`: invalid labels defined
-- `3`: labels do not cover all of `Mathlib/`
+* `0`: success
+* `2`: invalid labels defined
+* `3`: labels do not cover all of `Mathlib/`
 -/
 public def main (args : List String) : IO UInt32 :=
   autolabel.validate args

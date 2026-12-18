@@ -17,7 +17,6 @@ This file defines the lexicographic order on `Finsupp`.
 
 @[expose] public section
 
-
 variable {α N : Type*}
 
 namespace Finsupp
@@ -26,7 +25,8 @@ section NHasZero
 
 variable [Zero N]
 
-/-- `Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
+/--
+`Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
 and `N` is ordered by `s`.
 
 The type synonym `Lex (α →₀ N)` has an order given by `Finsupp.Lex (· < ·) (· < ·)`.
@@ -170,12 +170,11 @@ section Covariants
 variable [LinearOrder α] [AddMonoid N] [LinearOrder N]
 
 /-!  We are about to sneak in a hypothesis that might appear to be too strong.
-We assume `AddLeftStrictMono` (covariant with *strict* inequality `<`) also when proving the one
-with the *weak* inequality `≤`.  This is actually necessary: addition on `Lex (α →₀ N)` may fail to
+We assume `AddLeftStrictMono` (covariant with _strict_ inequality `<`) also when proving the one
+with the _weak_ inequality `≤`.  This is actually necessary: addition on `Lex (α →₀ N)` may fail to
 be monotone, when it is "just" monotone on `N`.
 
 See `Counterexamples/ZeroDivisorsInAddMonoidAlgebras.lean` for a counterexample. -/
-
 
 section Left
 

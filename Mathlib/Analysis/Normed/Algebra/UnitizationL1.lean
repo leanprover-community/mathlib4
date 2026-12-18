@@ -69,7 +69,7 @@ lemma unitization_norm_def (x : WithLp 1 (Unitization 𝕜 A)) :
 
 lemma unitization_nnNorm_def (x : WithLp 1 (Unitization 𝕜 A)) :
     ‖x‖₊ = ‖(ofLp x).fst‖₊ + ‖(ofLp x).snd‖₊ :=
-  Subtype.ext <| unitization_norm_def x
+  Nonneg.ext <| unitization_norm_def x
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_def := unitization_nnNorm_def
 
@@ -120,7 +120,7 @@ def unitizationAlgEquiv (R : Type*) [CommSemiring R] [Algebra R 𝕜] [DistribMu
   __ := WithLp.linearEquiv _ R _
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-  commutes' _ := rfl
+  map_smul' _ _ := rfl
 
 attribute [simp] unitizationAlgEquiv_apply unitizationAlgEquiv_symm_apply
 

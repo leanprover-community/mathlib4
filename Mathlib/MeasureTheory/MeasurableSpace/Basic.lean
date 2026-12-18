@@ -6,10 +6,11 @@ Authors: Johannes Hölzl, Mario Carneiro
 module
 
 public import Mathlib.Algebra.Notation.Indicator
-public import Mathlib.Data.Int.Cast.Pi
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
 public import Mathlib.Order.SupClosed
+
+import Mathlib.Data.Int.Cast.Pi
 
 /-!
 # Measurable spaces and measurable functions
@@ -34,9 +35,9 @@ Galois connection induced by `f`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Measurable_space>
-* <https://en.wikipedia.org/wiki/Sigma-algebra>
-* <https://en.wikipedia.org/wiki/Dynkin_system>
+* {url}`https://en.wikipedia.org/wiki/Measurable_space`
+* {url}`https://en.wikipedia.org/wiki/Sigma-algebra`
+* {url}`https://en.wikipedia.org/wiki/Dynkin_system`
 
 ## Tags
 
@@ -300,7 +301,7 @@ variable {m : MeasurableSpace α}
 @[fun_prop]
 theorem Measurable.iterate {f : α → α} (hf : Measurable f) : ∀ n, Measurable f^[n]
   | 0 => measurable_id
-  | n + 1 => (Measurable.iterate hf n).comp hf
+  | n + 1 => hf.comp (Measurable.iterate hf n)
 
 variable {mβ : MeasurableSpace β}
 
