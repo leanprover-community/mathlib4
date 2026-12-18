@@ -32,7 +32,6 @@ can be shown that this construction gives a quasi-inverse to the whiskering oper
 
 open CategoryTheory MonoidalCategory Limits
 
-
 universe v v' u u'
 
 namespace AddCommGrpCat
@@ -63,7 +62,7 @@ noncomputable def inverseAux : (C ⥤ₗ Type v) ⥤ C ⥤ AddCommGrpCat.{v} :=
 instance (F : C ⥤ₗ Type v) : PreservesFiniteLimits (inverseAux.obj F) where
   preservesFiniteLimits J _ _ :=
     have : PreservesLimitsOfShape J (inverseAux.obj F ⋙ forget AddCommGrpCat) :=
-      inferInstanceAs (PreservesLimitsOfShape J F.1)
+      inferInstanceAs (PreservesLimitsOfShape J F.obj)
     preservesLimitsOfShape_of_reflects_of_preserves _ (forget AddCommGrpCat)
 
 /-- Implementation, see `leftExactFunctorForgetEquivalence`. -/

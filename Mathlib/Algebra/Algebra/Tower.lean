@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.Span.Basic
 
-
 /-!
 # Towers of algebras
 
@@ -19,11 +18,9 @@ An algebra tower A/S/R is expressed by having instances of `Algebra A S`,
 compatibility condition `(r • s) • a = r • (s • a)`.
 
 An important definition is `toAlgHom R S A`, the canonical `R`-algebra homomorphism `S →ₐ[R] A`.
-
 -/
 
 @[expose] public section
-
 
 open scoped Pointwise
 
@@ -37,7 +34,6 @@ variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 variable [AddCommMonoid M] [Module R M] [Module A M] [Module B M]
 variable [IsScalarTower R A M] [IsScalarTower R B M] [SMulCommClass A B M]
 variable {A}
-
 
 /-- The `R`-algebra morphism `A → End (M)` corresponding to the representation of the algebra `A`
 on the `B`-module `M`.
@@ -59,7 +55,7 @@ where the diagram commutes, the action by `R` commutes with everything, and the 
 Typically this is most useful with `B = R` as `Algebra.lsmul R R A : A →ₐ[R] Module.End R M`.
 However this can be used to get the fact that left-multiplication by `A` is right `A`-linear, and
 vice versa, as
-```lean
+```code lean
 example : A →ₐ[R] Module.End Aᵐᵒᵖ A := Algebra.lsmul R Aᵐᵒᵖ A
 example : Aᵐᵒᵖ →ₐ[R] Module.End A A := Algebra.lsmul R A A
 ```
@@ -115,7 +111,7 @@ theorem of_algebraMap_eq [Algebra R A]
     (h : ∀ x, algebraMap R A x = algebraMap S A (algebraMap R S x)) : IsScalarTower R S A :=
   ⟨fun x y z => by simp_rw [Algebra.smul_def, map_mul, mul_assoc, h]⟩
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 theorem of_algebraMap_eq' [Algebra R A]
     (h : algebraMap R A = (algebraMap S A).comp (algebraMap R S)) : IsScalarTower R S A :=
   of_algebraMap_eq <| RingHom.ext_iff.1 h
@@ -209,7 +205,7 @@ variable {R}
 @[simps! apply symm_apply]
 def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
     (A →ₐ[R] B) ≃ (A →ₐ[S] B) where
-  toFun f := { f with commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply] }
+  toFun f := { f.toRingHom with commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply] }
   invFun := restrictScalars R
 
 @[simp]
@@ -233,10 +229,10 @@ namespace AlgEquiv
 
 /-- R ⟶ S induces S-Alg ⥤ R-Alg -/
 def restrictScalars (f : A ≃ₐ[S] B) : A ≃ₐ[R] B :=
-  { (f : A ≃+* B) with
-    commutes' := fun r => by
+  .ofCommutes (f : A ≃+* B)
+    fun r => by
       rw [algebraMap_apply R S A, algebraMap_apply R S B]
-      exact f.commutes (algebraMap R S r) }
+      exact f.commutes (algebraMap R S r)
 
 theorem restrictScalars_apply (f : A ≃ₐ[S] B) (x : A) : f.restrictScalars R x = f x := rfl
 
@@ -299,7 +295,7 @@ variable {R}
 @[simps! apply symm_apply]
 def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
     (A ≃ₐ[R] B) ≃ A ≃ₐ[S] B where
-  toFun f := { f with commutes' := (f.toAlgHom.extendScalarsOfSurjective h).commutes' }
+  toFun f := .ofCommutes f (f.toAlgHom.extendScalarsOfSurjective h).commutes'
   invFun := AlgEquiv.restrictScalars R
 
 @[simp] lemma coe_extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))
@@ -364,7 +360,7 @@ def orderIsoOfAlgebraMapSurjective
     [Algebra R S] [Module R M] [Module S M] [IsScalarTower R S M]
     (h : Function.Surjective (algebraMap R S)) : Submodule S M ≃o Submodule R M where
   toFun N := N.restrictScalars R
-  invFun N := ⟨N.toAddSubmonoid, by simpa [h.forall] using N.2⟩
+  invFun N := ⟨N.toAddSubmonoid, by simpa [h.forall] using N.smul_mem'⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := .rfl

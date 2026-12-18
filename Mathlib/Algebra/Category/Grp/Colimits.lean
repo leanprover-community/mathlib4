@@ -17,7 +17,6 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 This file constructs colimits in the category of additive commutative groups, as
 quotients of finitely supported functions.
-
 -/
 
 @[expose] public section
@@ -269,7 +268,6 @@ instance [DecidableEq J] [Small.{w} J] : Small.{w} (Quot F) :=
 instance hasColimit [Small.{w} J] (F : J ⥤ AddCommGrpCat.{w}) : HasColimit F := by
   classical
   exact hasColimit_of_small_quot F inferInstance
-
 
 /--
 If `J` is `w`-small, then any functor `J ⥤ AddCommGrpCat.{w}` has a colimit.

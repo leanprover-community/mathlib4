@@ -13,9 +13,6 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Slope of a differentiable function
 
@@ -204,6 +201,21 @@ theorem AnalyticWithinAt.dslope_of_ne (hf : AnalyticWithinAt 𝕜 f s z) (hz : z
     exact hp.dslope_fslope.analyticAt
   · exact analyticWithinAt_univ.1 (hf.analyticWithinAt.dslope_of_ne hz)
 
+@[simp]
+theorem analyticAt_dslope : AnalyticAt 𝕜 (dslope f a) z ↔ AnalyticAt 𝕜 f z := by
+  refine ⟨fun h ↦ ?_, (·.dslope a)⟩
+  simpa using (analyticAt_id.sub (analyticAt_const (v := a))).fun_smul h
+    |>.fun_add (analyticAt_const (v := f a))
+
+@[simp]
+theorem analyticAt_iterate_dslope (n : ℕ) :
+    AnalyticAt 𝕜 ((dslope · a)^[n] f) z ↔ AnalyticAt 𝕜 f z :=
+  Function.iterate_iff (P := (AnalyticAt 𝕜 · z)) (fun _ ↦ analyticAt_dslope) n f
+
+theorem AnalyticAt.iterate_dslope (h : AnalyticAt 𝕜 f z) (a : 𝕜) (n : ℕ) :
+    AnalyticAt 𝕜 ((dslope · a)^[n] f) z :=
+  analyticAt_iterate_dslope n |>.mpr h
+
 /--
 If `f` is analytic on `s` and the base point `a` does not lie in `s`, then `dslope f a` is analytic
 on `s`.
@@ -226,11 +238,28 @@ protected theorem AnalyticOn.dslope (hf : AnalyticOn 𝕜 f s) (ha : s ∈ 𝓝 
     exact hz' ▸ (hfa.dslope a).analyticWithinAt
   · exact (hf z hz).dslope_of_ne hz'
 
+@[simp]
+theorem analyticOnNhd_dslope : AnalyticOnNhd 𝕜 (dslope f a) s ↔ AnalyticOnNhd 𝕜 f s := by
+  simp [AnalyticOnNhd]
+
 /--
 If `f` is analytic on a neighbourhood of `s`, then so is `dslope f a`, for any base point `a`.
 -/
 @[fun_prop] protected theorem AnalyticOnNhd.dslope (hf : AnalyticOnNhd 𝕜 f s) (a : 𝕜) :
     AnalyticOnNhd 𝕜 (dslope f a) s :=
-  fun z hz ↦ (hf z hz).dslope a
+  analyticOnNhd_dslope.mpr hf
+
+@[simp]
+theorem analyticOnNhd_iterate_dslope (n : ℕ) :
+    AnalyticOnNhd 𝕜 ((dslope · a)^[n] f) s ↔ AnalyticOnNhd 𝕜 f s := by
+  simp [AnalyticOnNhd]
+
+/--
+If `f` is analytic on a neighbourhood of `s`, then so is `dslope f a`, for any base point `a`.
+-/
+@[fun_prop]
+protected theorem AnalyticOnNhd.iterate_dslope (hf : AnalyticOnNhd 𝕜 f s) (a : 𝕜) (n : ℕ) :
+    AnalyticOnNhd 𝕜 ((dslope · a)^[n] f) s :=
+  analyticOnNhd_iterate_dslope n |>.mpr hf
 
 end analytic

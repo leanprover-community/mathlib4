@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.Hull
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex join
 
@@ -19,7 +16,6 @@ convex hulls of finite sets.
 -/
 
 @[expose] public section
-
 
 open Set
 
