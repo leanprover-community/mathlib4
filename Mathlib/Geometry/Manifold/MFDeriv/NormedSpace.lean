@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 
+import Mathlib.Util.IncludeDocstring
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -584,10 +586,12 @@ end smul
 
 /-! ### Exterior derivative of a vector-valued function -/
 
+variable {g : M → F}
+
 variable (I) in
-/-- `mvfderivWithin I J f s x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`
-within the set `s`, but taking values in the target normed space directly.
-The difference to `mfderivWithin` is explained in the module-docstring for
+/-- {lean}`mvfderivWithin I g s x` is the {name}`mfderiv` of a vector-valued function {lean}`g`
+on {lean}`M` at {lean}`x` within the set {lean}`s`, but taking values in the target normed space
+directly. The difference to {name}`mfderivWithin` is explained in the module-docstring for
 `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`.
 
 Future: this could be generalised to functions into additive torsors over abelian Lie groups.
@@ -599,9 +603,9 @@ noncomputable def mvfderivWithin (g : M → F) (s : Set M) :
 
 variable (I) in
 /--
-`mvfderiv I J f x` is the `mfderiv` of a vector-valued function `f` on `M` at `x`,
-but taking values in the target normed space directly.
-The difference to `mfderiv` is explained in the module-docstring for
+{lean}`mvfderiv I g x` is the {name}`mfderiv` of a vector-valued function {lean}`g` on {lean}`M` at
+{lean}`x`, but taking values in the target normed space directly.
+The difference to {name}`mfderiv` is explained in the module-docstring for
 `Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.lean`.
 
 Future: this could be generalised to functions into additive torsors over abelian Lie groups.
@@ -616,16 +620,24 @@ open scoped Bundle Manifold ContDiff
 
 open Lean Meta Elab Tactic
 
-/-- `d[s] f x` (scoped to the `Manifold` namespace) elaborates to `mvfderivWithin I f s x`,
-trying to determine `I` and `J` from the local context. -/
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
+/-- `d[s] g x` (scoped to the `Manifold` namespace) elaborates to {lean}`mvfderivWithin I g s x`,
+trying to determine {lean}`I` and {lean}`J` from the local context.
+
+{insertDocstringOf mvfderivWithin} -/
 scoped elab:max "d[" s:term "]" ppSpace t:term:arg : term => do
   let es ← Term.elabTerm s none
   let e ← ensureIsFunction <| ← Term.elabTerm t none
   let (srcI, _tgtI) ← findModels e none
   mkAppM ``mvfderivWithin #[srcI, e, es]
 
-/-- `d% f x` (scoped to the `Manifold` namespace) elaborates to `mvfderiv I f x`,
-trying to determine `I` and `J` from the local context. -/
+set_option doc.verso true in
+set_option doc.verso.suggestions false in
+/-- `d% g x` (scoped to the `Manifold` namespace) elaborates to {lean}`mvfderiv I g x`,
+trying to determine {lean}`I` and {lean}`J` from the local context.
+
+{insertDocstringOf mvfderiv} -/
 scoped elab:max "d%" ppSpace t:term:arg : term => do
   let e ← ensureIsFunction <| ← Term.elabTerm t none
   let (srcI, _tgtI) ← findModels e none
@@ -633,7 +645,8 @@ scoped elab:max "d%" ppSpace t:term:arg : term => do
 
 open Bundle PrettyPrinter Delaborator SubExpr
 
-/-- Delaborator for `mvfderivWithin`. -/
+set_option doc.verso true in
+/-- Delaborator for {name}`mvfderivWithin`. -/
 -- There is no need to special-case any arguments which could use the `T%` elaborator:
 -- the argument to `mvfderivWithin` is a vector-valued function, which a map to a total space
 -- can never be.
@@ -644,7 +657,8 @@ open Bundle PrettyPrinter Delaborator SubExpr
   let fs ← withNaryArg 14 delab
   `(d[$ss] $fs) >>= annotateGoToSyntaxDef
 
-/-- Delaborator for `mvfderiv`. -/
+set_option doc.verso true in
+/-- Delaborator for {name}`mvfderiv`. -/
 -- There is no need to special-case any arguments which could use the `T%` elaborator:
 -- the argument to `mvfderiv` is a vector-valued function, which a map to a total space
 -- can never be.
@@ -784,7 +798,7 @@ section
 
 variable {f : E → E'} {s : Set E} {x : E}
 
-/-- For maps between vector spaces, `mvfderivWithin` and `fderivWithin` coincide. -/
+/-- For maps between vector spaces, {name}`mvfderivWithin` and {name}`fderivWithin` coincide. -/
 @[simp]
 theorem mvfderivWithin_eq_fderivWithin :
     d[s] f x = (fderivWithin 𝕜 f s x) ∘L (NormedSpace.fromTangentSpace (𝕜 := 𝕜) x) := by
@@ -795,20 +809,20 @@ theorem mvfderivWithin_eq_fderivWithin :
     rw [mdifferentiableWithinAt_iff_differentiableWithinAt] at h
     exact (fderivWithin_zero_of_not_differentiableWithinAt h).symm
 
-/-- For maps between vector spaces, `mvfderiv` and `fderiv` coincide. -/
+/-- For maps between vector spaces, {name}`mvfderiv` and {name}`fderiv` coincide. -/
 @[simp]
 theorem mvfderiv_eq_fderiv :
     d% f x = (fderiv 𝕜 f x) ∘L (NormedSpace.fromTangentSpace (𝕜 := 𝕜) x) := by
   rw [← mvfderivWithin_univ, ← fderivWithin_univ, mvfderivWithin_eq_fderivWithin]
 
-/-- For maps between vector spaces, `mfderivWithin` and `fderivWithin` coincide. -/
+/-- For maps between vector spaces, {name}`mfderivWithin` and {name}`fderivWithin` coincide. -/
 theorem mfderivWithin_eq_fderivWithin :
     mfderiv[s] f x =
       (NormedSpace.fromTangentSpace (𝕜 := 𝕜) (f x)).symm ∘L (fderivWithin 𝕜 f s x) ∘L
         (NormedSpace.fromTangentSpace (𝕜 := 𝕜) x) := by
   convert! mvfderivWithin_eq_fderivWithin
 
-/-- For maps between vector spaces, `mfderiv` and `fderiv` coincide. -/
+/-- For maps between vector spaces, {name}`mfderiv` and {name}`fderiv` coincide. -/
 theorem mfderiv_eq_fderiv :
     mfderiv% f x =
       (NormedSpace.fromTangentSpace (𝕜 := 𝕜) (f x)).symm ∘L (fderiv 𝕜 f x) ∘L
