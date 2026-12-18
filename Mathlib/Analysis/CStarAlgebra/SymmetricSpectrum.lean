@@ -90,8 +90,8 @@ theorem spectrumRestricts {A : Type*} [Ring A] [StarRing A] [IsSymmetricStarRing
     [StarModule ℝ A] {a : A} (ha : IsSelfAdjoint a) : SpectrumRestricts a re :=
   quasispectrumRestricts ha
 
-/- These lemmas could be generalized to `(1 : ℂ) ⊗ₜ[𝕜] a` if we were to make `RCLike 𝕜`
-extend `Algebra 𝕜 ℂ`. -/
+/- `quasispectrumRestricts_one_tmul` and `spectrumRestricts_one_tmul` could be generalized to
+`(1 : ℂ) ⊗ₜ[𝕜] a` if we were to make `RCLike 𝕜` extend `Algebra 𝕜 ℂ`. -/
 
 /-- The `ℂ`-quasispectrum of a selfadjoint element `a` of a non-unital symmetric star `ℝ`-algebra
 `A`, viewed as an element in the complexification `ℂ ⊗[ℝ] A`, is real. -/
