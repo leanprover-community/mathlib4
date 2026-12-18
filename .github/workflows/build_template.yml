@@ -933,7 +933,7 @@ jobs:
           ## diff can report declarations moving into or out of `meta`. Older
           ## pinned `mathlib-ci` dumpers lack the flag, so only pass it when supported.
           META_ARGS=()
-          if grep -q -- '--meta-out' "${CI_SCRIPTS_DIR}/pr_summary/dumpReasonableDecls.lean"; then
+          if grep -- '--meta-out' "${CI_SCRIPTS_DIR}/pr_summary/dumpReasonableDecls.lean"; then
             META_ARGS=(--meta-out meta_decls.txt)
           fi
           lake env lean --run "${CI_SCRIPTS_DIR}/pr_summary/dumpReasonableDecls.lean" \
