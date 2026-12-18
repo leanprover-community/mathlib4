@@ -422,6 +422,11 @@ theorem embeddingsMatrix_apply (b : κ → B) (i) (σ : B →ₐ[A] C) :
 def embeddingsMatrixReindex (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) :=
   reindex (Equiv.refl κ) e.symm (embeddingsMatrix A C b)
 
+@[simp]
+theorem embeddingsMatrixReindex_apply (b : κ → B) (e : κ ≃ (B →ₐ[A] C)) (i j : κ) :
+    embeddingsMatrixReindex A C b e i j = e j (b i) :=
+  rfl
+
 variable {A}
 
 theorem embeddingsMatrixReindex_eq_vandermonde (pb : PowerBasis A B)

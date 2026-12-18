@@ -842,6 +842,18 @@ theorem smulLeftCLM_neg {g : E → 𝕜} (hg : ContDiff ℝ n g) :
   ext f x
   simp [Pi.neg_def, hg, hg.neg, neg_smul]
 
+theorem tsupport_smulLeftCLM_subset_left (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport g := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_left g f
+  · simp [smulLeftCLM, hg]
+
+theorem tsupport_smulLeftCLM_subset_right (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport f := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_right g f
+  · simp [smulLeftCLM, hg]
+
 end smul
 
 end Multiplication

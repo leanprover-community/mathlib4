@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local extrema of differentiable functions
 
@@ -30,7 +33,7 @@ and `fderiv`/`deriv` instead of `HasFDerivAt`/`HasDerivAt`.
 * `IsLocalMaxOn.hasFDerivWithinAt_eq_zero` : In the settings of the previous theorem, if both
   `y` and `-y` belong to the positive tangent cone, then `f' y = 0`.
 * `IsLocalMax.hasFDerivAt_eq_zero` :
-  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points)),
+  [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\)),
   the derivative of a differentiable function at a local extremum point equals zero.
 
 ## Implementation notes
@@ -45,7 +48,7 @@ due to the fact that `fderiv` and `deriv` are defined to be zero for non-differe
 
 ## References
 
-* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_(stationary_points));
+* [Fermat's Theorem](https://en.wikipedia.org/wiki/Fermat's_theorem_\(stationary_points\));
 * [Tangent cone](https://en.wikipedia.org/wiki/Tangent_cone);
 
 ## Tags

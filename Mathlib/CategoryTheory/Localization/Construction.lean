@@ -153,7 +153,7 @@ def lift : W.Localization ⥤ D :=
   Quotient.lift (relations W) (liftToPathCategory G hG)
     (by
       rintro ⟨X⟩ ⟨Y⟩ f₁ f₂ r
-      rcases r with ⟨⟩ <;> aesop)
+      rcases r with ⟨⟩ <;> aesop (add simp ιPaths))
 
 @[simp]
 theorem fac : W.Q ⋙ lift G hG = G :=

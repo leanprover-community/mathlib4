@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
-public import Mathlib.RingTheory.MvPowerSeries.Trunc
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -43,7 +43,7 @@ namespace MvPowerSeries
 
 open MvPolynomial Finsupp
 
-variable {σ R : Type*}
+variable {σ τ R S : Type*}
 
 section Semiring
 
@@ -74,7 +74,7 @@ end Semiring
 
 section CommSemiring
 
-variable [CommSemiring R]
+variable [CommSemiring R] [CommSemiring S]
 
 private theorem pderivFun_coe {i : σ} (f : MvPolynomial σ R) :
     (f : MvPowerSeries σ R).pderivFun i = f.pderiv i := by
@@ -134,6 +134,11 @@ theorem coeff_pderiv {i : σ} (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
 theorem pderiv_coe {i : σ} (f : MvPolynomial σ R) :
     pderiv i (f : MvPowerSeries σ R) = MvPolynomial.pderiv i f := pderivFun_coe f
 
+theorem pderiv_map {φ : R →+* S} {f : MvPowerSeries σ R} {i : σ} :
+    pderiv i (map φ f) = map φ (pderiv i f) := by
+  ext n
+  simp [coeff_pderiv]
+
 @[simp]
 theorem pderiv_X_self {i : σ} : pderiv i (X i) = (1 : MvPowerSeries σ R) := by
   classical
@@ -162,6 +167,17 @@ theorem trunc_pderiv [DecidableEq σ] {i : σ} (f : MvPowerSeries σ R) (n : σ 
 theorem pderiv_pow {i : σ} (g : MvPowerSeries σ R) (n : ℕ) :
     pderiv i (g ^ n) = n * g ^ (n - 1) * pderiv i g := by
   rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, mul_assoc]
+
+/-- Renaming the variables along an injective map commutes with partial differentiation. -/
+lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoCofinite f]
+    (x : σ) (p : MvPowerSeries σ R) :
+    pderiv (f x) (rename f p) = rename f (pderiv x p) := by
+  lift f to σ ↪ τ using hf
+  ext n
+  by_cases hn : n ∈ Set.range (mapDomain f)
+  · obtain ⟨m, rfl⟩ := hn
+    simp [coeff_pderiv, ← embDomain_eq_mapDomain, ← embDomain_single, ← embDomain_add]
+  · simp_all [coeff_pderiv, coeff_rename_eq_zero, mem_range_mapDomain_iff _ f.injective]
 
 end CommSemiring
 

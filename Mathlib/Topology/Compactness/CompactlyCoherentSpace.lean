@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.Separation.Hausdorff
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactly coherent spaces and the compact coherentification
 
@@ -41,8 +44,8 @@ the literature while the compact coherentification is often called the k-ificati
 
 ## References
 
-* [J. Munkres, _Topology_][Munkres2000]
-* <https://en.wikipedia.org/wiki/Compactly_generated_space>
+* {cite "Munkres2000"}[J. Munkres, _Topology_]
+* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
 -/
 
 public section
