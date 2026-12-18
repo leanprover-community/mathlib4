@@ -577,7 +577,7 @@ def comap (f : R →+* S) (hf : Function.Surjective f) (v : HeightOneSpectrum S)
   ne_bot := (Ideal.eq_bot_of_comap_eq_bot' hf).mt v.ne_bot
 
 /-- The isomorphism between `HeightOneSpectrum`s of isomorphic rings. -/
-@[simps]
+@[simps apply symm_apply, simps! -isSimp apply_asIdeal symm_apply_asIdeal]
 def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpectrum S) where
   toFun := HeightOneSpectrum.comap (e.symm : S →+* R) (by simpa using e.symm.surjective)
   invFun := HeightOneSpectrum.comap (e : R →+* S) (by simpa using e.surjective)
@@ -586,14 +586,6 @@ def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpect
     ext
     rw [← Ideal.map_comap_eq_self_of_equiv e x.asIdeal]
     simp only [comap_asIdeal, Ideal.mem_comap, RingHom.coe_coe, Ideal.symm_apply_mem_of_equiv_iff]
-
-omit [IsDedekindDomain R] in
-theorem equivOfRingEquiv_apply_asIdeal (e : R ≃+* S) (v : HeightOneSpectrum R) :
-    (equivOfRingEquiv e v).asIdeal = v.asIdeal.comap (e.symm : S →+* R) := rfl
-
-omit [IsDedekindDomain R] in
-theorem equivOfRingEquiv_symm_apply_asIdeal (e : R ≃+* S) (v : HeightOneSpectrum S) :
-    ((equivOfRingEquiv e).symm v).asIdeal = v.asIdeal.comap (e : R →+* S) := rfl
 
 theorem RingEquiv.nontrivial_heightOneSpectrum {R S : Type*} [CommRing R] [CommRing S]
     [Nontrivial (HeightOneSpectrum S)] (e : R ≃+* S) : Nontrivial (HeightOneSpectrum R) :=

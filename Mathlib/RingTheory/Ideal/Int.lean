@@ -145,11 +145,14 @@ noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes :=
 theorem primesEquiv_apply_coe (v : HeightOneSpectrum R) :
     (primesEquiv v : ℕ) = absNorm (v.asIdeal.under ℤ) := by
   rw [primesEquiv, Equiv.trans_apply, primesEquivInt_apply_coe, equivOfRingEquiv_apply_asIdeal]
-  congr; ext; simp
+  exact congr_arg absNorm (by ext; simp)
 
 @[simp]
 theorem primesEquiv_symm_apply_asIdeal (p : Nat.Primes) :
     (primesEquiv.symm p).asIdeal = span {(p : R)} := by
   simp [primesEquiv, Ideal.map_span, ← map_symm, -AlgEquiv.toRingEquiv_toRingHom]
+
+theorem primesEquiv_int : primesEquiv (R := ℤ) = primesEquivInt :=
+  Equiv.ext fun _ ↦ Subtype.ext (by simp [Ideal.under])
 
 end IsDedekindDomain.HeightOneSpectrum
