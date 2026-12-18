@@ -35,6 +35,6 @@ This is `CliffordAlgebra.map` through the lens of category theory.
 @[simps]
 def QuadraticModuleCat.cliffordAlgebra : QuadraticModuleCat.{u} R ⥤ AlgCat.{u} R where
   obj M := ↧(CliffordAlgebra M.form)
-  map {_M _N} f := AlgCat.ofHom <| CliffordAlgebra.map f.toIsometry
+  map {_M _N} f := ⇓(CliffordAlgebra.map f.toIsometry)
   map_id _M := by simp
   map_comp {_M _N _P} f g := by ext; simp

@@ -80,8 +80,8 @@ instance : sequentialToTop.{u}.Faithful :=
 /-- Construct an isomorphism from a homeomorphism. -/
 @[simps hom inv]
 def isoOfHomeo {X Y : Sequential.{u}} (f : X ≃ₜ Y) : X ≅ Y where
-  hom := InducedCategory.homMk (TopCat.ofHom ⟨f, f.continuous⟩)
-  inv := InducedCategory.homMk (TopCat.ofHom ⟨f.symm, f.symm.continuous⟩)
+  hom := InducedCategory.homMk ⇓⟨f, f.continuous⟩
+  inv := InducedCategory.homMk ⇓⟨f.symm, f.symm.continuous⟩
   hom_inv_id := by
     ext x
     exact f.symm_apply_apply x

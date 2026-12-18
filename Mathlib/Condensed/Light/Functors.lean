@@ -60,7 +60,7 @@ noncomputable def lightProfiniteToLightCondSetIsoTopCatToLightCondSet :
   dsimp% NatIso.ofComponents fun X ↦ FullyFaithful.preimageIso (fullyFaithfulSheafToPresheaf _ _) <|
     NatIso.ofComponents fun S ↦ {
       hom := ↾fun f ↦ { toFun := f.hom }
-      inv := ↾fun f ↦ InducedCategory.homMk (TopCat.ofHom f) }
+      inv := ↾fun f ↦ InducedCategory.homMk ⇓f }
 
 /--
 The functor from `LightProfinite` to `LightCondSet` preserves countable limits.

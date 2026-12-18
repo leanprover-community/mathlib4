@@ -41,12 +41,11 @@ variable [Ring R]
 @[simps obj map, pp_with_univ]
 def uliftFunctor : ModuleCat.{v} R ⥤ ModuleCat.{max v v'} R where
   obj X := ↧(ULift.{v', v} X)
-  map f := ModuleCat.ofHom <|
-    ULift.moduleEquiv.symm.toLinearMap.comp (f.hom.comp ULift.moduleEquiv.toLinearMap)
+  map f := ⇓(ULift.moduleEquiv.symm.toLinearMap.comp (f.hom.comp ULift.moduleEquiv.toLinearMap))
 
 /-- The universe lift functor for `R`-module is fully faithful. -/
 def fullyFaithfulUliftFunctor : (uliftFunctor R).FullyFaithful where
-  preimage f := ModuleCat.ofHom (ULift.moduleEquiv.toLinearMap.comp
+  preimage f := ⇓(ULift.moduleEquiv.toLinearMap.comp
     (f.hom.comp ULift.moduleEquiv.symm.toLinearMap))
 
 #adaptation_note

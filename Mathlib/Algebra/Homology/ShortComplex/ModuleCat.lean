@@ -37,7 +37,7 @@ linear maps `f` and `g` and the vanishing of their composition. -/
 def moduleCatMk {X₁ X₂ X₃ : Type v} [AddCommGroup X₁] [AddCommGroup X₂] [AddCommGroup X₃]
     [Module R X₁] [Module R X₂] [Module R X₃] (f : X₁ →ₗ[R] X₂) (g : X₂ →ₗ[R] X₃)
     (hfg : g.comp f = 0) : ShortComplex (ModuleCat.{v} R) :=
-  ShortComplex.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g) (ModuleCat.hom_ext hfg)
+  .mk ⇓f ⇓g (ModuleCat.hom_ext hfg)
 
 variable (S : ShortComplex (ModuleCat.{v} R))
 
@@ -103,12 +103,12 @@ not simp lemmas because the generic lemmas about `LeftHomologyData` are more use
 def moduleCatLeftHomologyData : S.LeftHomologyData where
   K := ↧S.g.hom.ker
   H := ↧(S.g.hom.ker ⧸ S.moduleCatToCycles.range)
-  i := ModuleCat.ofHom (LinearMap.ker S.g.hom).subtype
-  π := ModuleCat.ofHom (LinearMap.range S.moduleCatToCycles).mkQ
+  i := ⇓(LinearMap.ker S.g.hom).subtype
+  π := ⇓(LinearMap.range S.moduleCatToCycles).mkQ
   wi := by aesop
   hi := ModuleCat.kernelIsLimit _
   wπ := by aesop
-  hπ := ModuleCat.cokernelIsColimit (ModuleCat.ofHom S.moduleCatToCycles)
+  hπ := ModuleCat.cokernelIsColimit ⇓S.moduleCatToCycles
 
 @[simp]
 lemma moduleCatLeftHomologyData_f'_hom :
@@ -154,7 +154,7 @@ noncomputable def moduleCatOpcyclesIso : S.opcycles ≅ ↧(S.X₂ ⧸ S.f.hom.r
 
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem pOpcycles_comp_moduleCatOpcyclesIso_hom :
-    S.pOpcycles ≫ S.moduleCatOpcyclesIso.hom = ModuleCat.ofHom (Submodule.mkQ _) := by
+    S.pOpcycles ≫ S.moduleCatOpcyclesIso.hom = ⇓(Submodule.mkQ _) := by
   simp [moduleCatOpcyclesIso]
 
 theorem moduleCat_pOpcycles_eq_iff (x y : S.X₂) :
@@ -220,8 +220,8 @@ variable {L : Type v} [AddCommGroup L] [Module R L]
 /-- The short complex in `ModuleCat` obtained from two linear map with composition equal to zero. -/
 abbrev ModuleCat.shortComplexOfCompEqZero (f : M →ₗ[R] N) (g : N →ₗ[R] L) (eq0 : g.comp f = 0) :
     ShortComplex (ModuleCat.{v} R) where
-  f := ModuleCat.ofHom f
-  g := ModuleCat.ofHom g
+  f := ⇓f
+  g := ⇓g
 
 lemma ModuleCat.shortComplex_exact (S : ShortComplex (ModuleCat.{v} R))
     (exac : Function.Exact S.f S.g) : S.Exact :=

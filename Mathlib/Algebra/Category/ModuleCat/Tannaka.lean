@@ -41,8 +41,7 @@ def ringEquivEndForget₂ (R : Type u) [Ring R] :
   left_inv _ := by simp
   right_inv φ := by
     ext M (x : M)
-    have w := CategoryTheory.congr_fun
-      (φ.asHom.hom.naturality (ModuleCat.ofHom (LinearMap.toSpanSingleton R M x))) (1 : R)
+    have w := CategoryTheory.congr_fun (φ.asHom.hom.naturality ⇓(.toSpanSingleton R M x)) (1 : R)
     exact w.symm.trans congr(φ.asHom.hom.app M $(one_smul R x))
   map_add' := by cat_disch
   map_mul' := by cat_disch

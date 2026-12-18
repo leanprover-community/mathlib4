@@ -167,7 +167,7 @@ open inhomogeneousChains
 variable {A n} in
 @[ext]
 theorem inhomogeneousChains.ext {M : ModuleCat k} {x y : (inhomogeneousChains A).X n ⟶ M}
-    (h : ∀ g, ModuleCat.ofHom (lsingle g) ≫ x = ModuleCat.ofHom (lsingle g) ≫ y) :
+    (h : ∀ g, ⇓(lsingle g) ≫ x = ⇓(lsingle g) ≫ y) :
     x = y := ModuleCat.hom_ext <| lhom_ext' fun g => ModuleCat.hom_ext_iff.1 (h g)
 
 theorem inhomogeneousChains.d_def (n : ℕ) :

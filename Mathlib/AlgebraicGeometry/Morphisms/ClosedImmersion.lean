@@ -110,7 +110,7 @@ theorem spec_of_surjective {R S : CommRingCat} (f : R ⟶ S) (h : Function.Surje
 /-- For any ideal `I` in a commutative ring `R`, the quotient map `specObj R ⟶ specObj (R ⧸ I)`
 is a closed immersion. -/
 instance spec_of_quotient_mk {R : CommRingCat.{u}} (I : Ideal R) :
-    IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
+    IsClosedImmersion (Spec.map ⇓(Ideal.Quotient.mk I)) :=
   spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- Any morphism between affine schemes that is surjective on global sections is a
@@ -322,7 +322,7 @@ theorem isAffine_surjective_of_isAffine [IsClosedImmersion f] :
 
 lemma Spec_iff {R : CommRingCat} {f : X ⟶ Spec R} :
     IsClosedImmersion f ↔ ∃ I : Ideal R, ∃ e : X ≅ Spec (.of <| R ⧸ I),
-      f = e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) := by
+      f = e.hom ≫ Spec.map ⇓(Ideal.Quotient.mk I) := by
   constructor
   · intro H
     obtain ⟨h₁, h₂⟩ := IsClosedImmersion.isAffine_surjective_of_isAffine f

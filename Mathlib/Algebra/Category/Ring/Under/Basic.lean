@@ -58,8 +58,7 @@ lemma toAlgHom_apply {A B : Under R} (f : A ⟶ B) (a : A) :
 variable (R) in
 /-- Make an object of `Under R` from an `R`-algebra. -/
 @[implicit_reducible, simps! hom, simps! -isSimp right]
-def mkUnder (A : Type u) [CommRing A] [Algebra R A] : Under R :=
-  Under.mk (CommRingCat.ofHom <| algebraMap R A)
+def mkUnder (A : Type u) [CommRing A] [Algebra R A] : Under R := Under.mk ⇓(algebraMap R A)
 
 @[ext]
 lemma mkUnder_ext {A : Type u} [CommRing A] [Algebra R A] {B : Under R}
@@ -75,7 +74,7 @@ namespace AlgHom
 /-- Make a morphism in `Under R` from an algebra map. -/
 def toUnder {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (f : A →ₐ[R] B) : CommRingCat.mkUnder R A ⟶ CommRingCat.mkUnder R B :=
-  Under.homMk (CommRingCat.ofHom f.toRingHom) <| by
+  Under.homMk ⇓f.toRingHom <| by
     ext a
     exact f.commutes' a
 
@@ -153,7 +152,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma pushout_inr_tensorProdObjIsoPushoutObj_inv_right (A : Under R) :
     pushout.inr A.hom (ofHom <| algebraMap R S) ≫
       (tensorProdObjIsoPushoutObj S A).inv.right =
-      (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) := by
+      ⇓Algebra.TensorProduct.includeLeftRingHom := by
   simp [tensorProdObjIsoPushoutObj]
 
 set_option backward.defeqAttrib.useBackward true in

@@ -72,6 +72,11 @@ abbrev Hom.hom {X Y : PartOrd.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [PartialOrder X] [PartialOrder Y] (f : X →o Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := PartOrd) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `PartOrd.ofHom f` as `⇓f`. -/
+@[app_delab PartOrd.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : PartOrd.{u}) (f : Hom X Y) :=
@@ -140,7 +145,7 @@ lemma hom_inv_apply {X Y : PartOrd} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s 
 
 instance hasForgetToPreord : HasForget₂ PartOrd Preord where
   forget₂.obj X := ↧X
-  forget₂.map f := Preord.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 /-- Constructs an equivalence between partial orders from an order isomorphism between them. -/
 @[simps]
@@ -166,7 +171,7 @@ def dualEquiv : PartOrd ≌ PartOrd where
 @[simps]
 def uliftFunctor : PartOrd.{u} ⥤ PartOrd.{max u v} where
   obj X := ↧(ULift.{v} X)
-  map f := PartOrd.ofHom ⟨fun x ↦ ULift.up (f (ULift.down x)),
+  map f := ⇓⟨fun x ↦ ULift.up (f (ULift.down x)),
     fun x y hxy ↦ f.hom.monotone hxy⟩
 
 end PartOrd
@@ -179,7 +184,7 @@ theorem partOrd_dual_comp_forget_to_preord :
 /-- `Antisymmetrization` as a functor. It is the free functor. -/
 def preordToPartOrd : Preord.{u} ⥤ PartOrd where
   obj X := ↧(Antisymmetrization X (· ≤ ·))
-  map f := PartOrd.ofHom f.hom.antisymmetrization
+  map f := ⇓f.hom.antisymmetrization
   map_id X := by
     ext x
     induction x using Quotient.inductionOn
@@ -195,11 +200,10 @@ def preordToPartOrdForgetAdjunction :
     preordToPartOrd.{u} ⊣ forget₂ PartOrd Preord :=
   Adjunction.mkOfHomEquiv
     { homEquiv _ _ :=
-        { toFun f := Preord.ofHom
-            ⟨f ∘ toAntisymmetrization (· ≤ ·), f.hom.mono.comp toAntisymmetrization_mono⟩
-          invFun f := PartOrd.ofHom
-            ⟨fun a => Quotient.liftOn' a f (fun _ _ h => (AntisymmRel.image h f.hom.mono).eq),
-              fun a b => Quotient.inductionOn₂ a b fun _ _ h => f.hom.mono h⟩
+        { toFun f := ⇓⟨f ∘ toAntisymmetrization (· ≤ ·), f.hom.mono.comp toAntisymmetrization_mono⟩
+          invFun f :=
+            ⇓⟨fun a => Quotient.liftOn' a f (fun _ _ h => (AntisymmRel.image h f.hom.mono).eq),
+               fun a b => Quotient.inductionOn₂ a b fun _ _ h => f.hom.mono h⟩
           left_inv _ := PartOrd.ext fun x => Quotient.inductionOn x fun _ => rfl }
       homEquiv_naturality_left_symm _ _ :=
         PartOrd.ext fun x => Quotient.inductionOn x fun _ => rfl }

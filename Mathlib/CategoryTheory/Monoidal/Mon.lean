@@ -562,6 +562,16 @@ instance. -/]
 def ofHom {A B : C} [MonObj A] [MonObj B] (f : A ⟶ B) [IsMonHom f] : Mon.mk A ⟶ Mon.mk B :=
   .mk f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddMon.ofHom f` as `⇓f`. -/
+@[app_delab AddMon.ofHom]
+meta def _root_.CategoryTheory.AddMon.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Mon.ofHom f` as `⇓f`. -/
+@[app_delab Mon.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[to_additive]
 instance {M N : Mon C} (f : M ⟶ N) : IsMonHom f.hom := f.isMonHom_hom
 

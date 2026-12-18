@@ -343,8 +343,7 @@ lemma valuativeCriterion_existence [Algebra.FiniteType (𝒜 0) A] :
     obtain rfl := Subsingleton.elim x (IsLocalRing.closedPoint K)
     exact hi
   let φ : Spec (.of K) ⟶ _ := IsOpenImmersion.lift _ _ this
-  have H : Spec.preimage i₂ ≫ CommRingCat.ofHom (algebraMap O K) =
-      CommRingCat.ofHom (fromZeroRingHom 𝒜 _) ≫ Spec.preimage φ := by
+  have H : Spec.preimage i₂ ≫ ⇓(algebraMap O K) = ⇓(fromZeroRingHom 𝒜 _) ≫ Spec.preimage φ := by
     apply Spec.map_injective
     simp only [Spec.map_comp, Spec.map_preimage, ← w.w]
     rw [← Proj.awayι_toSpecZero _ _ (hxd i i.property), IsOpenImmersion.lift_fac_assoc]
@@ -360,8 +359,7 @@ lemma valuativeCriterion_existence [Algebra.FiniteType (𝒜 0) A] :
       φ'.comp (awayMap 𝒜 (hxd _ i.property) (mul_comm _ _)) := by
     ext x
     exact congr_arg Subtype.val (e.apply_symm_apply _)
-  refine ⟨⟨Spec.map (CommRingCat.ofHom φ'') ≫ Proj.awayι 𝒜 _ (hxd _ i₀.property) (hd _ _).bot_lt,
-    ?_, ?_⟩⟩
+  refine ⟨⟨Spec.map ⇓φ'' ≫ Proj.awayι 𝒜 _ (hxd _ i₀.property) (hd _ _).bot_lt, ?_, ?_⟩⟩
   · rw [← Spec.map_comp_assoc]
     convert IsOpenImmersion.lift_fac _ _ this using 1
     change _ = φ ≫ _

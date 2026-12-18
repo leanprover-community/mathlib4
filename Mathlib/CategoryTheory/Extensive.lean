@@ -327,8 +327,7 @@ instance finitaryExtensive_TopCat : FinitaryExtensive TopCat.{u} := by
             (congr($hαY val) :).symm
       delta ExistsUnique at this
       choose l hl hl' using this
-      refine ⟨TopCat.ofHom ⟨l, ?_⟩, TopCat.ext fun a => (hl a).symm,
-        TopCat.isTerminalPUnit.hom_ext _ _,
+      refine ⟨⇓⟨l, ?_⟩, TopCat.ext fun a => (hl a).symm, TopCat.isTerminalPUnit.hom_ext _ _,
         fun {l'} h₁ _ => TopCat.ext fun x =>
           hl' x (l' x) congr($h₁ x).symm⟩
       apply (IsEmbedding.inl (X := X') (Y := Y')).isInducing.continuous_iff.mpr
@@ -345,8 +344,7 @@ instance finitaryExtensive_TopCat : FinitaryExtensive TopCat.{u} := by
         · exact ⟨val, rfl, fun y h => Sum.inr_injective h.symm⟩
       delta ExistsUnique at this
       choose l hl hl' using this
-      refine ⟨TopCat.ofHom ⟨l, ?_⟩, TopCat.ext fun a => (hl a).symm,
-        TopCat.isTerminalPUnit.hom_ext _ _,
+      refine ⟨⇓⟨l, ?_⟩, TopCat.ext fun a => (hl a).symm, TopCat.isTerminalPUnit.hom_ext _ _,
         fun {l'} h₁ _ =>
           TopCat.ext fun x => hl' x (l' x) congr($h₁ x).symm⟩
       apply (IsEmbedding.inr (X := X') (Y := Y')).isInducing.continuous_iff.mpr

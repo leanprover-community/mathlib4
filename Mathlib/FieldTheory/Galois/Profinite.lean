@@ -67,7 +67,7 @@ noncomputable def finGaloisGroupMap {L₁ L₂ : (FiniteGaloisIntermediateField 
   haveI : Normal k L₂.unop := IsGalois.to_normal
   letI : Algebra L₂.unop L₁.unop := RingHom.toAlgebra (Subsemiring.inclusion <| leOfHom le.unop)
   haveI : IsScalarTower k L₂.unop L₁.unop := IsScalarTower.of_algebraMap_eq (congrFun rfl)
-  FiniteGrp.ofHom (AlgEquiv.restrictNormalHom L₂.unop)
+  ⇓(AlgEquiv.restrictNormalHom L₂.unop)
 
 namespace finGaloisGroupMap
 

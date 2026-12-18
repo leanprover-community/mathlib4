@@ -43,7 +43,7 @@ instance projective_ultrafilter (X : Type u) : Projective (of <| Ultrafilter X) 
     let t : X → Y := g' ∘ f ∘ (pure : X → Ultrafilter X)
     let h : Ultrafilter X → Y := Ultrafilter.extend t
     have hh : Continuous h := continuous_ultrafilter_extend _
-    use CompHausLike.ofHom _ ⟨h, hh⟩
+    use ⇓⟨h, hh⟩
     apply ConcreteCategory.coe_ext
     simp only [h]
     convert! denseRange_pure.equalizer (g.hom.hom.continuous.comp hh) f.hom.hom.continuous _
@@ -54,7 +54,7 @@ instance projective_ultrafilter (X : Type u) : Projective (of <| Ultrafilter X) 
 /-- For any profinite `X`, the natural map `Ultrafilter X → X` is a projective presentation. -/
 def projectivePresentation (X : Profinite.{u}) : ProjectivePresentation X where
   p := of <| Ultrafilter X
-  f := CompHausLike.ofHom _ ⟨_, continuous_ultrafilter_extend id⟩
+  f := ⇓⟨_, continuous_ultrafilter_extend id⟩
   projective := Profinite.projective_ultrafilter X
   epi := ConcreteCategory.epi_of_surjective _ fun x =>
     ⟨(pure x : Ultrafilter X), congr_fun (ultrafilter_extend_extends (𝟙 X)) x⟩

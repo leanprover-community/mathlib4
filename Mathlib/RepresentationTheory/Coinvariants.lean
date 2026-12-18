@@ -314,8 +314,7 @@ the `S`-coinvariants `A_S`. -/
 abbrev toCoinvariants : Rep k G := Rep.of (A.ρ.toCoinvariants S)
 
 /-- The quotient map `A → A_S` as a representation morphism. -/
-abbrev toCoinvariantsMkQ : A ⟶ toCoinvariants A S :=
-  Rep.ofHom (Representation.toCoinvariantsMkQ _ _)
+abbrev toCoinvariantsMkQ : A ⟶ toCoinvariants A S := ⇓(Representation.toCoinvariantsMkQ _ _)
 
 /-- Given a normal subgroup `S ≤ G`, a `G`-representation `ρ` induces a `G ⧸ S`-representation on
 the coinvariants of `ρ|_S`. -/
@@ -349,7 +348,7 @@ variable (k G) [Monoid G] (A B : Rep.{w} k G)
 @[implicit_reducible, simps! obj_carrier map_hom]
 noncomputable def coinvariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
   obj A := ↧A.ρ.Coinvariants
-  map f := ModuleCat.ofHom (Representation.Coinvariants.map _ _ f.hom)
+  map f := ⇓(Representation.Coinvariants.map _ _ f.hom)
   map_id _ := by simp
   map_comp _ _ := by ext; simp
 
@@ -357,7 +356,7 @@ noncomputable def coinvariantsFunctor : Rep.{w} k G ⥤ ModuleCat k where
 from the forgetful functor `Rep k G ⥤ ModuleCat k` to the coinvariants functor. -/
 @[simps! app_hom]
 noncomputable def coinvariantsMk : forget₂ (Rep k G) (ModuleCat k) ⟶ coinvariantsFunctor k G where
-  app (X : Rep k G) := ModuleCat.ofHom <| Representation.Coinvariants.mk X.ρ
+  app (X : Rep k G) := ⇓(Representation.Coinvariants.mk X.ρ)
 
 instance (X : Rep k G) : Epi ((coinvariantsMk k G).app X) :=
   (ModuleCat.epi_iff_surjective _).2 <| Representation.Coinvariants.mk_surjective X.ρ
@@ -373,8 +372,8 @@ lemma coinvariantsFunctor_hom_ext {M : ModuleCat k} {f g : (coinvariantsFunctor 
 representation, factors through `A_G`. -/
 noncomputable abbrev desc [B.ρ.IsTrivial] (f : A ⟶ B) :
     (coinvariantsFunctor k G).obj A ⟶ ↧B.V :=
-  ModuleCat.ofHom <| Representation.Coinvariants.lift _ f.hom.toLinearMap <| by
-    simp [f.hom.isIntertwining', isTrivial_def]
+  ⇓(Representation.Coinvariants.lift _ f.hom.toLinearMap <| by
+    simp [f.hom.isIntertwining', isTrivial_def])
 
 variable (k G)
 
@@ -385,7 +384,7 @@ instance : (coinvariantsFunctor k G).Linear k where
 equipping a module with the trivial representation. -/
 @[simps]
 noncomputable def coinvariantsAdjunction : coinvariantsFunctor.{w} k G ⊣ trivialFunctor k G where
-  unit := { app X := Rep.ofHom ⟨((coinvariantsMk k G).app X).hom, fun g ↦ by ext; simp ⟩}
+  unit := { app X := ⇓⟨((coinvariantsMk k G).app X).hom, fun g ↦ by ext; simp ⟩}
   counit := { app X := desc (B := trivial k G X) (𝟙 _) }
 
 @[simp]
@@ -443,7 +442,7 @@ variable (k : Type u) {G : Type v} [CommRing k] [Group G]
 noncomputable def quotientToCoinvariantsFunctor (S : Subgroup G) [S.Normal] :
     Rep.{w} k G ⥤ Rep k (G ⧸ S) where
   obj X := X.quotientToCoinvariants S
-  map {X Y} f := Rep.ofHom ⟨((coinvariantsFunctor k S).map ((resFunctor S.subtype).map f)).hom,
+  map {X Y} f := ⇓⟨((coinvariantsFunctor k S).map ((resFunctor S.subtype).map f)).hom,
     fun g ↦ QuotientGroup.induction_on g fun g ↦ by ext; simp [hom_comm_apply]⟩
   map_id X := by ext; simp
   map_comp f g := by ext; simp

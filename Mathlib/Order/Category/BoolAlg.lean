@@ -74,6 +74,11 @@ abbrev ofHom {X Y : Type u} [BooleanAlgebra X] [BooleanAlgebra Y] (f : BoundedLa
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := BoolAlg) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BoolAlg.ofHom f` as `⇓f`. -/
+@[app_delab BoolAlg.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : BoolAlg.{u}) (f : Hom X Y) :=
@@ -159,14 +164,14 @@ theorem coe_toBddDistLat (X : BoolAlg) : ↥X.toBddDistLat = ↥X :=
 
 instance hasForgetToBddDistLat : HasForget₂ BoolAlg BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 section
 
 @[simps]
 instance hasForgetToHeytAlg : HasForget₂ BoolAlg HeytAlg where
   forget₂.obj X := ↧X
-  forget₂.map {X Y} f := HeytAlg.ofHom f.hom.toHeytingHom
+  forget₂.map {X Y} f := ⇓f.hom.toHeytingHom
 
 end
 
@@ -201,5 +206,4 @@ theorem boolAlg_dual_comp_forget_to_bddDistLat :
 @[simps]
 def typeToBoolAlgOp : Type u ⥤ BoolAlgᵒᵖ where
   obj X := op ↧(Set X)
-  map {X Y} f := Quiver.Hom.op
-    (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f).toBoundedLatticeHom)
+  map {X Y} f := Quiver.Hom.op ⇓(CompleteLatticeHom.setPreimage f).toBoundedLatticeHom

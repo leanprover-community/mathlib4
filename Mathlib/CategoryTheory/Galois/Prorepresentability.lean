@@ -215,7 +215,7 @@ as an object of `C`. -/
 @[simps]
 noncomputable def autGaloisSystem : PointedGaloisObject F ⥤ GrpCat.{u₂} where
   obj := fun A ↦ ↧(Aut (A : C))
-  map := fun {A B} f ↦ GrpCat.ofHom (autMapHom f)
+  map := fun {A B} f ↦ ⇓(autMapHom f)
 
 /-- The limit of `autGaloisSystem`. -/
 noncomputable def AutGalois : Type (max u₁ u₂) :=

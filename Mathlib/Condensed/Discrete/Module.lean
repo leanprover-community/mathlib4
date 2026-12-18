@@ -44,8 +44,8 @@ constant maps.
 def functorToPresheaves : ModuleCat.{max u w} R ⥤ ((CompHausLike.{u} P)ᵒᵖ ⥤ ModuleCat R) where
   obj X := {
     obj := fun ⟨S⟩ ↦ ↧(LocallyConstant S X)
-    map := fun f ↦ ModuleCat.ofHom (comapₗ R f.unop.hom.hom) }
-  map f := { app := fun S ↦ ModuleCat.ofHom (mapₗ R f.hom) }
+    map := fun f ↦ ⇓(comapₗ R f.unop.hom.hom) }
+  map f := { app := fun S ↦ ⇓(mapₗ R f.hom) }
 
 variable [HasExplicitFiniteCoproducts.{0} P] [HasExplicitPullbacks.{u} P]
   (hs : ∀ ⦃X Y : CompHausLike P⦄ (f : X ⟶ Y), EffectiveEpi f → Function.Surjective f)
@@ -80,8 +80,8 @@ abbrev functor : ModuleCat R ⥤ CondensedMod.{u} R :=
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₁ (M : ModuleCat.{u + 1} R) :
     M ≅ ↧(LocallyConstant (CompHaus.of PUnit.{u + 1}) M) where
-  hom := ModuleCat.ofHom (constₗ R)
-  inv := ModuleCat.ofHom (FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
+  hom := ⇓(constₗ R)
+  inv := ⇓(FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
 
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₂ (M : ModuleCat R) :
@@ -190,8 +190,8 @@ abbrev functor : ModuleCat R ⥤ LightCondMod.{u} R :=
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₁ (M : ModuleCat.{u} R) :
     M ≅ ↧(LocallyConstant (LightProfinite.of PUnit.{u + 1}) M) where
-  hom := ModuleCat.ofHom (constₗ R)
-  inv := ModuleCat.ofHom (FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
+  hom := ⇓(constₗ R)
+  inv := ⇓(FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
 
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₂ (M : ModuleCat.{u} R) :

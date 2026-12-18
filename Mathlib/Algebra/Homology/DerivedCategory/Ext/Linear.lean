@@ -179,7 +179,7 @@ variable (R : Type t) [CommRing R] {C : Type u} [Category.{v} C] [Abelian C] [Li
 @[implicit_reducible, simps]
 noncomputable def linearExtFunctorObj (X : C) (n : ℕ) : C ⥤ ModuleCat.{w} R where
   obj Y := ModuleCat.of R (Ext X Y n)
-  map f := ModuleCat.ofHom (Ext.postcompOfLinear (Ext.mk₀ f) R X (add_zero n))
+  map f := ⇓(Ext.postcompOfLinear (Ext.mk₀ f) R X (add_zero n))
 
 variable (C) in
 /-- The functor `Cᵒᵖ ⥤ C ⥤ ModuleCat R` which sends `X : C` and `Y : C`
@@ -187,8 +187,7 @@ to `Ext X Y n`. -/
 @[implicit_reducible, simps]
 noncomputable def linearExtFunctor (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat.{w} R where
   obj X := linearExtFunctorObj R X.unop n
-  map {X₁ X₂} f :=
-    { app Y := ModuleCat.ofHom (Ext.precompOfLinear (Ext.mk₀ f.unop) _ _ (zero_add n)) }
+  map {X₁ X₂} f := { app Y := ⇓(Ext.precompOfLinear (Ext.mk₀ f.unop) _ _ (zero_add n)) }
 
 end
 

@@ -164,7 +164,7 @@ the topological space `WithGeneratedByTopology X Y`. -/
 @[simps obj]
 def toTopCat : ContinuousGeneratedByCat.{v} X ⥤ TopCat where
   obj Y := ↧(WithGeneratedByTopology X Y)
-  map f := TopCat.ofHom (f.hom.prop.continuousMap)
+  map f := ⇓(f.hom.prop.continuousMap)
 
 variable {X} in
 lemma toTopCat_map_apply {Y Z : ContinuousGeneratedByCat.{v} X}
@@ -200,7 +200,7 @@ def adjUnitIso :
 /-- The counit of the adjunction `ContinuousGeneratedByCat.adj` between
 the categories `ContinuousGeneratedByCat X` and `TopCat`. -/
 def adjCounit : TopCat.toContinuousGeneratedByCat.{v} X ⋙ toTopCat X ⟶ 𝟭 TopCat where
-  app Z := TopCat.ofHom (⟨_,  WithGeneratedByTopology.continuous_equiv⟩)
+  app Z := ⇓(⟨_,  WithGeneratedByTopology.continuous_equiv⟩)
 
 /-- The adjunction between the categories `ContinuousGeneratedByCat X` and `TopCat`. -/
 @[simps]

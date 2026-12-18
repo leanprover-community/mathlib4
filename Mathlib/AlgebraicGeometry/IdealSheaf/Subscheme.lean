@@ -52,26 +52,25 @@ def glueDataObj (U : X.affineOpens) : Scheme :=
 /-- `Spec (𝒪ₓ(U)/I(U)) ⟶ Spec (𝒪ₓ(U)) = U`, the closed immersion into `U`. -/
 noncomputable
 def glueDataObjι (U : X.affineOpens) : I.glueDataObj U ⟶ U.val :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ U.property.isoSpec.inv
+  Spec.map ⇓(Ideal.Quotient.mk _) ≫ U.property.isoSpec.inv
 
 set_option backward.isDefEq.respectTransparency false in
 instance (U : X.affineOpens) : IsPreimmersion (I.glueDataObjι U) :=
-  have : IsPreimmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.ideal U)))) :=
-    .mk_SpecMap
-      (isClosedEmbedding_comap_of_surjective _ _ Ideal.Quotient.mk_surjective).isEmbedding
-      (RingHom.surjectiveOnStalks_of_surjective Ideal.Quotient.mk_surjective)
+  have : IsPreimmersion (Spec.map ⇓(Ideal.Quotient.mk (I.ideal U))) := .mk_SpecMap
+    (isClosedEmbedding_comap_of_surjective _ _ Ideal.Quotient.mk_surjective).isEmbedding
+    (RingHom.surjectiveOnStalks_of_surjective Ideal.Quotient.mk_surjective)
   .comp _ _
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma glueDataObjι_ι (U : X.affineOpens) : I.glueDataObjι U ≫ U.val.ι =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) ≫ U.property.fromSpec := by
+    Spec.map ⇓(Ideal.Quotient.mk _) ≫ U.property.fromSpec := by
   rw [glueDataObjι, Category.assoc]; rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
     RingHom.ker (I.glueDataObjι U).appTop.hom = (I.ideal U).comap U.val.topIso.hom.hom := by
   let φ : Γ(X, U) ⟶ ↧(Γ(X, U) ⧸ I.ideal U) :=
-    CommRingCat.ofHom (Ideal.Quotient.mk (I.ideal U))
+    ⇓(Ideal.Quotient.mk (I.ideal U))
   rw [← Ideal.mk_ker (I := I.ideal _)]
   change RingHom.ker (Spec.map φ ≫ _).appTop.hom = (RingHom.ker φ.hom).comap _
   rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv, RingHom.comap_ker,
@@ -110,7 +109,7 @@ def glueDataObjCarrierIso (U : X.affineOpens) :
 /-- The open immersion `Spec Γ(𝒪ₓ/I, U) ⟶ Spec Γ(𝒪ₓ/I, V)` if `U ≤ V`. -/
 noncomputable
 def glueDataObjMap {U V : X.affineOpens} (h : U ≤ V) : I.glueDataObj U ⟶ I.glueDataObj V :=
-  Spec.map (CommRingCat.ofHom (Ideal.quotientMap _ _ (I.ideal_le_comap_ideal h)))
+  Spec.map ⇓(Ideal.quotientMap _ _ (I.ideal_le_comap_ideal h))
 
 lemma isLocalization_away {U V : X.affineOpens}
     (h : U ≤ V) (f : Γ(X, V.val)) (hU : U = X.affineBasicOpen f) :
@@ -452,14 +451,13 @@ def gluedHomeo : I.glueData.glued ≃ₜ I.support :=
 
 /-- The subscheme associated to an ideal sheaf. -/
 noncomputable def subscheme : Scheme :=
-  I.glueData.glued.restrict (f := TopCat.ofHom (.ofClass I.gluedHomeo.symm))
-    I.gluedHomeo.symm.isOpenEmbedding
+  I.glueData.glued.restrict (f := ⇓(.ofClass I.gluedHomeo.symm)) I.gluedHomeo.symm.isOpenEmbedding
 
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation) The isomorphism between the subscheme and the glued scheme. -/
 noncomputable
 def subschemeIso : I.subscheme ≅ I.glueData.glued :=
-  letI F := I.glueData.glued.ofRestrict (f := TopCat.ofHom (.ofClass I.gluedHomeo.symm))
+  letI F := I.glueData.glued.ofRestrict (f := ⇓(.ofClass I.gluedHomeo.symm))
     I.gluedHomeo.symm.isOpenEmbedding
   have : Epi F.base := ConcreteCategory.epi_of_surjective _ I.gluedHomeo.symm.surjective
   letI := IsOpenImmersion.isIso F
@@ -535,8 +533,7 @@ def subschemeObjIso (U : X.affineOpens) :
     (I.subschemeCover.f U).appIso _ ≪≫ Scheme.ΓSpecIso ↧(Γ(X, U) ⧸ I.ideal U)
 
 set_option backward.isDefEq.respectTransparency false in
-lemma subschemeι_app (U : X.affineOpens) : I.subschemeι.app U =
-    CommRingCat.ofHom (Ideal.Quotient.mk (I.ideal U)) ≫
+lemma subschemeι_app (U : X.affineOpens) : I.subschemeι.app U = ⇓(Ideal.Quotient.mk (I.ideal U)) ≫
     (I.subschemeObjIso U).inv := by
   have := I.subschemeCover_map_subschemeι U
   simp only [glueDataObjι, Category.assoc, IsAffineOpen.isoSpec_inv_ι] at this
@@ -581,7 +578,7 @@ instance : IsEmpty (⊤ : X.IdealSheafData).subscheme := by
 noncomputable
 def glueDataObjHom {I J : IdealSheafData X} (h : I ≤ J) (U) :
     J.glueDataObj U ⟶ I.glueDataObj U :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (h U)))
+  Spec.map ⇓(Ideal.Quotient.factor (h U))
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
@@ -734,8 +731,8 @@ lemma isIso_subschemeι_iff_eq_bot (I : X.IdealSheafData) : IsIso I.subschemeι 
 set_option backward.isDefEq.respectTransparency false in
 lemma Hom.toImage_app :
     f.toImage.app (f.imageι ⁻¹ᵁ U) =
-      (f.ker.subschemeObjIso U).hom ≫ CommRingCat.ofHom
-        (Ideal.Quotient.lift _ (f.app U.val).hom (IdealSheafData.ideal_ofIdeals_le _ _)) := by
+      (f.ker.subschemeObjIso U).hom ≫
+        ⇓(Ideal.Quotient.lift _ (f.app U.val).hom (IdealSheafData.ideal_ofIdeals_le _ _)) := by
   have := ConcreteCategory.epi_of_surjective _ (f.ker.subschemeι_app_surjective U)
   rw [← cancel_epi (f.ker.subschemeι.app U), ← Scheme.Hom.comp_app,
     Scheme.Hom.congr_app f.toImage_imageι, f.ker.subschemeι_app,

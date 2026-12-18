@@ -201,9 +201,9 @@ lemma coind'_ext {f g : coind' φ A} (hfg : ∀ h, f.hom.toLinearMap (.single h 
 /-- Given a monoid morphism `φ : G →* H` and a morphism of `G`-representations `f : A ⟶ B`, there
 is a natural `H`-representation morphism `coind' φ A ⟶ coind' φ B`, given by postcomposition
 by `f`. -/
-noncomputable def coindMap' {A B : Rep k G} (f : A ⟶ B) : coind' φ A ⟶ coind' φ B := Rep.ofHom
-  { __ := Linear.rightComp k _ f
-    isIntertwining' h := by ext; simp }
+noncomputable def coindMap' {A B : Rep k G} (f : A ⟶ B) : coind' φ A ⟶ coind' φ B :=
+  ⇓{ __ := Linear.rightComp k _ f
+     isIntertwining' h := by ext; simp }
 
 variable (k) in
 /-- Given a monoid homomorphism `φ : G →* H`, this is the functor sending a `G`-representation `A`
@@ -222,7 +222,7 @@ to the `G`-representation morphisms `k[H] ⟶ A`. -/
 @[simps]
 noncomputable def coindVEquiv :
     A.ρ.coindV φ ≃ₗ[k] (res φ (leftRegular k H) ⟶ A) where
-  toFun f := Rep.ofHom ⟨linearCombination _ f.val ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).toLinearMap,
+  toFun f := ⇓⟨linearCombination _ f.val ∘ₗ (MonoidAlgebra.coeffLinearEquiv _).toLinearMap,
     fun g ↦ by dsimp; ext; simp [f.property g]⟩
   map_add' _ _ := coind'_ext φ <| by simp [Rep.add_hom]
   map_smul' _ _ := coind'_ext φ <| by simp [smul_hom]
@@ -255,7 +255,7 @@ noncomputable section Adjunction
   `f : res φ B ⟶ A` to the morphism `B ⟶ coind φ A` given by the underlying linear map sending
   `b : B.V` to the function sending `h : H` to `f ((B.ρ h) b)`. -/
 def resCoindToHom (B : Rep k H) (A : Rep k G) (f : res φ B ⟶ A) : B ⟶ (coind φ A) :=
-  Rep.ofHom ⟨(LinearMap.pi fun h => f.hom.toLinearMap ∘ₗ Rep.ρ B h).codRestrict _ fun b =>
+  ⇓⟨(LinearMap.pi fun h => f.hom.toLinearMap ∘ₗ Rep.ρ B h).codRestrict _ fun b =>
     A.ρ.mem_coindV.mpr <| fun g h => by simpa using hom_comm_apply f g _, fun _ ↦ by ext; simp⟩
 
 @[simp]
@@ -289,12 +289,11 @@ def resCoindHomEquiv (B : Rep.{max w t} k H) (A : Rep.{max w t} k G) :
   toFun f := resCoindToHom φ B A f
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun f := Rep.ofHom ⟨LinearMap.proj 1 ∘ₗ (A.ρ.coindV φ).subtype ∘ₗ f.hom.toLinearMap,
-    fun g => by
-      ext x
-      have := ((f.hom x).property g 1).symm
-      have := hom_comm_apply f (φ g) x
-      simp_all⟩
+  invFun f := ⇓⟨LinearMap.proj 1 ∘ₗ (A.ρ.coindV φ).subtype ∘ₗ f.hom.toLinearMap, fun g => by
+    ext x
+    have := ((f.hom x).property g 1).symm
+    have := hom_comm_apply f (φ g) x
+    simp_all⟩
   left_inv x := by ext; simp
   right_inv z := by ext; simp [resCoindToHom, hom_comm_apply z]
 

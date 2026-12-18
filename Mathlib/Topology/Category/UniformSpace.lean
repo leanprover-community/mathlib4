@@ -77,6 +77,11 @@ abbrev ofHom {X Y : Type u} [UniformSpace X] [UniformSpace Y]
     (f : { f : X → Y // UniformContinuous f }) : of X ⟶ of Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `UniformSpaceCat.ofHom f` as `⇓f`. -/
+@[app_delab UniformSpaceCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 instance : Inhabited UniformSpaceCat :=
   ⟨↧Empty⟩
 
@@ -115,9 +120,9 @@ theorem hom_ext {X Y : UniformSpaceCat} {f g : X ⟶ Y} (h : (f : X → Y) = g) 
 instance hasForgetToTop : HasForget₂ UniformSpaceCat.{u} TopCat.{u} where
   forget₂ :=
     { obj := fun X => ↧X
-      map := fun f => TopCat.ofHom
-        { toFun := f
-          continuous_toFun := f.hom.property.continuous } }
+      map := fun f =>
+        ⇓{ toFun := f
+           continuous_toFun := f.hom.property.continuous } }
 
 end UniformSpaceCat
 

@@ -108,9 +108,9 @@ def geometricFiber (Ω : Type u) [Field Ω] [IsSepClosed Ω] : etaleTopology.Poi
     algebraize [((𝒰.f i).residueFieldMap y).hom, a.hom]
     let b : (𝒰.X i).residueField y →ₐ[S.residueField (𝒰.f i y)] Ω :=
       IsSepClosed.lift
-    have hfac : (𝒰.f i).residueFieldMap y ≫ CommRingCat.ofHom b.toRingHom = a := by
+    have hfac : (𝒰.f i).residueFieldMap y ≫ ⇓b.toRingHom = a := by
       ext1; exact b.comp_algebraMap
-    use Spec.map (CommRingCat.ofHom b.toRingHom) ≫ (𝒰.X i).fromSpecResidueField y
+    use Spec.map ⇓b.toRingHom ≫ (𝒰.X i).fromSpecResidueField y
     simp [SpecToEquivOfField, ← hfac]
 
 end AlgebraicGeometry.Scheme

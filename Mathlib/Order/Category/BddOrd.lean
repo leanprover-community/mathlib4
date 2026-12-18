@@ -74,6 +74,11 @@ abbrev ofHom {X Y : Type u} [PartialOrder X] [BoundedOrder X] [PartialOrder Y] [
     (f : BoundedOrderHom X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := BddOrd) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `BddOrd.ofHom f` as `⇓f`. -/
+@[app_delab BddOrd.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : BddOrd.{u}) (f : Hom X Y) :=
@@ -153,7 +158,7 @@ instance : Inhabited BddOrd :=
 
 instance hasForgetToPartOrd : HasForget₂ BddOrd PartOrd where
   forget₂.obj X := X.toPartOrd
-  forget₂.map f := PartOrd.ofHom f.hom.toOrderHom
+  forget₂.map f := ⇓f.hom.toOrderHom
 
 instance hasForgetToBipointed : HasForget₂ BddOrd Bipointed where
   forget₂ :=

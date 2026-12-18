@@ -102,14 +102,14 @@ theorem algebraMap (A : ModuleCat.{u} R) [MonObj A] (r : R) : algebraMap R A r =
 @[simps!]
 def functor : Mon (ModuleCat.{u} R) ⥤ AlgCat R where
   obj A := ↧A.X
-  map {_ _} f := AlgCat.ofHom
-    { f.hom.hom.toAddMonoidHom with
-      toFun := f.hom
-      map_one' := congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) ((1 : R)))
-      map_mul' := fun x y =>
-        congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.mul_hom f.hom)) (x ⊗ₜ y))
-      commutes' := fun r =>
-        congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) r) }
+  map {_ _} f :=
+    ⇓{ f.hom.hom.toAddMonoidHom with
+       toFun := f.hom
+       map_one' := congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) ((1 : R)))
+       map_mul' := fun x y =>
+         congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.mul_hom f.hom)) (x ⊗ₜ y))
+       commutes' := fun r =>
+         congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) r) }
 
 /-- Converting a bundled algebra to a monoid object in `ModuleCat R`.
 -/
@@ -203,20 +203,20 @@ def monModuleEquivalenceAlgebra : Mon (ModuleCat.{u} R) ≌ AlgCat R where
   counitIso :=
     NatIso.ofComponents
       (fun A =>
-        { hom := AlgCat.ofHom
-            { toFun := _root_.id
-              map_zero' := rfl
-              map_add' := fun _ _ => rfl
-              map_one' := (algebraMap R A).map_one
-              map_mul' := fun x y => @LinearMap.mul'_apply R _ _ _ _ _ _ x y
-              commutes' := fun _ => rfl }
-          inv := AlgCat.ofHom
-            { toFun := _root_.id
-              map_zero' := rfl
-              map_add' := fun _ _ => rfl
-              map_one' := (algebraMap R A).map_one.symm
-              map_mul' := fun x y => (@LinearMap.mul'_apply R _ _ _ _ _ _ x y).symm
-              commutes' := fun _ => rfl } })
+        { hom :=
+            ⇓{ toFun := _root_.id
+               map_zero' := rfl
+               map_add' := fun _ _ => rfl
+               map_one' := (algebraMap R A).map_one
+               map_mul' := fun x y => @LinearMap.mul'_apply R _ _ _ _ _ _ x y
+               commutes' := fun _ => rfl }
+          inv :=
+            ⇓{ toFun := _root_.id
+               map_zero' := rfl
+               map_add' := fun _ _ => rfl
+               map_one' := (algebraMap R A).map_one.symm
+               map_mul' := fun x y => (@LinearMap.mul'_apply R _ _ _ _ _ _ x y).symm
+               commutes' := fun _ => rfl } })
 
 /-- The equivalence `Mon (ModuleCat R) ≌ AlgCat R`
 is naturally compatible with the forgetful functors to `ModuleCat R`.

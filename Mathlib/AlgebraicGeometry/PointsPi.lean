@@ -66,7 +66,7 @@ lemma eq_top_of_sigmaSpec_subset_of_isCompact
 
 lemma eq_bot_of_comp_quotientMk_eq_sigmaSpec (I : Ideal (Π i, R i))
     (f : (∐ fun i ↦ Spec (R i)) ⟶ Spec (.of <| (Π i, R i) ⧸ I))
-    (hf : f ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = sigmaSpec R) :
+    (hf : f ≫ Spec.map ⇓(Ideal.Quotient.mk I) = sigmaSpec R) :
     I = ⊥ := by
   refine le_bot_iff.mp fun x hx ↦ ?_
   ext i
@@ -99,7 +99,7 @@ This is injective if `X` is quasi-separated, surjective if `X` is affine,
 or if `X` is compact and each `Rᵢ` is local. -/
 noncomputable
 def pointsPi : (Spec (.of <| Π i, R i) ⟶ X) → Π i, Spec (R i) ⟶ X :=
-  fun f i ↦ Spec.map (CommRingCat.ofHom (Pi.evalRingHom (R ·) i)) ≫ f
+  fun f i ↦ Spec.map ⇓(Pi.evalRingHom (R ·) i) ≫ f
 
 lemma pointsPi_injective [QuasiSeparatedSpace X] : Function.Injective (pointsPi R X) := by
   rintro f g e
@@ -110,8 +110,7 @@ lemma pointsPi_injective [QuasiSeparatedSpace X] : Function.Injective (pointsPi 
 
 lemma pointsPi_surjective_of_isAffine [IsAffine X] : Function.Surjective (pointsPi R X) := by
   rintro f
-  refine ⟨Spec.map (CommRingCat.ofHom
-    (RingHom.pi fun i ↦ (Spec.preimage (f i ≫ X.isoSpec.hom)).hom')) ≫ X.isoSpec.inv, ?_⟩
+  refine ⟨Spec.map ⇓(.pi fun i ↦ (Spec.preimage (f i ≫ X.isoSpec.hom)).hom') ≫ X.isoSpec.inv, ?_⟩
   ext i : 1
   simp only [pointsPi, ← Spec.map_comp_assoc, Iso.comp_inv_eq]
   exact Spec.map_preimage _
@@ -137,8 +136,7 @@ lemma pointsPi_surjective [CompactSpace X] [∀ i, IsLocalRing (R i)] :
     right_inv _ := funext₂ fun j₀ i ↦ by rcases i with ⟨i, rfl⟩; rfl
     map_mul' _ _ := rfl
     map_add' _ _ := rfl }
-  refine ⟨Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫ inv (sigmaSpec R') ≫
-    Sigma.desc fun j₀ ↦ g j₀ ≫ 𝒰.f j₀, ?_⟩
+  refine ⟨Spec.map ⇓e.symm.toRingHom ≫ inv (sigmaSpec R') ≫ Sigma.desc fun j₀ ↦ g j₀ ≫ 𝒰.f j₀, ?_⟩
   ext i : 1
   have : (Pi.evalRingHom (R ·) i).comp e.symm.toRingHom =
     (Pi.evalRingHom _ ⟨i, rfl⟩).comp (Pi.evalRingHom (R' ·) (j i)) := rfl

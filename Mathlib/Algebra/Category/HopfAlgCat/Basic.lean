@@ -93,6 +93,11 @@ abbrev ofHom {X Y : Type v} [Ring X] [Ring Y]
     of R X ⟶ of R Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `HopfAlgCat.ofHom f` as `⇓f`. -/
+@[app_delab HopfAlgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 lemma Hom.toBialgHom_injective (V W : HopfAlgCat.{v} R) :
     Function.Injective (Hom.toBialgHom : Hom V W → _) :=
   fun ⟨f⟩ ⟨g⟩ _ => by congr
@@ -113,7 +118,7 @@ lemma hom_ext {X Y : HopfAlgCat.{v} R} (f g : X ⟶ Y) (h : f.toBialgHom = g.toB
 instance hasForgetToBialgebra : HasForget₂ (HopfAlgCat R) (BialgCat R) where
   forget₂ :=
     { obj := fun X => ↧X
-      map := fun {_ _} f => BialgCat.ofHom f.toBialgHom }
+      map := fun {_ _} f => ⇓f.toBialgHom }
 
 @[simp]
 theorem forget₂_bialgebra_obj (X : HopfAlgCat R) :
@@ -122,7 +127,7 @@ theorem forget₂_bialgebra_obj (X : HopfAlgCat R) :
 
 @[simp]
 theorem forget₂_bialgebra_map (X Y : HopfAlgCat R) (f : X ⟶ Y) :
-    (forget₂ (HopfAlgCat R) (BialgCat R)).map f = BialgCat.ofHom f.toBialgHom :=
+    (forget₂ (HopfAlgCat R) (BialgCat R)).map f = ⇓f.toBialgHom :=
   rfl
 
 end HopfAlgCat
@@ -139,8 +144,8 @@ variable [HopfAlgebra R X] [HopfAlgebra R Y] [HopfAlgebra R Z]
 `BialgEquiv`. -/
 @[simps]
 def toHopfAlgIso (e : X ≃ₐc[R] Y) : HopfAlgCat.of R X ≅ HopfAlgCat.of R Y where
-  hom := HopfAlgCat.ofHom e.toBialgHom
-  inv := HopfAlgCat.ofHom e.symm.toBialgHom
+  hom := ⇓e.toBialgHom
+  inv := ⇓e.symm.toBialgHom
   hom_inv_id := Hom.ext <| DFunLike.ext _ _ e.left_inv
   inv_hom_id := Hom.ext <| DFunLike.ext _ _ e.right_inv
 

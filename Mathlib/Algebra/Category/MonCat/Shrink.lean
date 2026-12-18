@@ -36,8 +36,8 @@ monoids are `w`-small. -/
 noncomputable def MonCat.shrinkFunctor (F : C ⥤ MonCat.{w'}) [∀ X, Small.{w} (F.obj X)] :
     C ⥤ MonCat.{w} where
   obj X := ↧(Shrink.{w} (F.obj X))
-  map {X Y} f := MonCat.ofHom <|
-    (Shrink.mulEquiv.symm.toMonoidHom.comp (F.map f).hom).comp Shrink.mulEquiv.toMonoidHom
+  map {X Y} f :=
+    ⇓((Shrink.mulEquiv.symm.toMonoidHom.comp (F.map f).hom).comp Shrink.mulEquiv.toMonoidHom)
 
 /-- The natural transformation `MonCat.shrinkFunctor.{w} F ⟶ MonCat.shrinkFunctor.{w} G`
 induces by a natural transformation `τ : F ⟶ G` between `w`-small functors to monoids. -/
@@ -45,8 +45,7 @@ induces by a natural transformation `τ : F ⟶ G` between `w`-small functors to
 noncomputable def MonCat.shrinkFunctorMap {F G : C ⥤ MonCat.{w'}} (τ : F ⟶ G)
     [∀ X, Small.{w} (F.obj X)] [∀ X, Small.{w} (G.obj X)] :
     MonCat.shrinkFunctor.{w} F ⟶ MonCat.shrinkFunctor.{w} G where
-  app X := MonCat.ofHom <|
-    (Shrink.mulEquiv.symm.toMonoidHom.comp (τ.app X).hom).comp Shrink.mulEquiv.toMonoidHom
+  app X := ⇓((Shrink.mulEquiv.symm.toMonoidHom.comp (τ.app X).hom).comp Shrink.mulEquiv.toMonoidHom)
   naturality X Y f := by
     ext x
     exact

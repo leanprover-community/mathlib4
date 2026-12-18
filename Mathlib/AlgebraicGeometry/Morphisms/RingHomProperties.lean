@@ -78,13 +78,10 @@ theorem IsStableUnderBaseChange.pullback_fst_appTop
     {X Y S : Scheme} [IsAffine X] [IsAffine Y] [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
     (H : P g.appTop.hom) : P (pullback.fst f g).appTop.hom := by
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11224): change `rw` to `erw`
-  erw [← PreservesPullback.iso_inv_fst AffineScheme.forgetToScheme (AffineScheme.ofHom f)
-      (AffineScheme.ofHom g)]
+  erw [← PreservesPullback.iso_inv_fst AffineScheme.forgetToScheme ⇓f ⇓g]
   rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, hP'.cancel_right_isIso,
     AffineScheme.forgetToScheme_map]
-  have := congr_arg Quiver.Hom.unop
-      (PreservesPullback.iso_hom_fst AffineScheme.Γ.rightOp (AffineScheme.ofHom f)
-        (AffineScheme.ofHom g))
+  have := congr_arg Quiver.Hom.unop (PreservesPullback.iso_hom_fst AffineScheme.Γ.rightOp ⇓f ⇓g)
   simp only [AffineScheme.Γ, unop_comp, Functor.rightOp_map, Functor.comp_map, Functor.op_map,
     Quiver.Hom.unop_op, AffineScheme.forgetToScheme_map, Scheme.Γ_map] at this
   rw [← this, CommRingCat.hom_comp, hP'.cancel_right_isIso, ← pushoutIsoUnopPullback_inl_hom,
@@ -219,7 +216,7 @@ lemma exists_basicOpen_le_appLE_of_appLE_of_isAffine
     simp [Scheme.Hom.appLE]
   have heq : f.appLE (Y.basicOpen r') (X.basicOpen s') (hBrr' ▸ hBss' ▸ ers) =
       f.appLE (Y.basicOpen r') (X.basicOpen (f.appLE U₂ V₂ e₂ r')) (by simp [Scheme.Hom.appLE]) ≫
-        CommRingCat.ofHom (algebraMap _ _) := by
+        ⇓(algebraMap _ _) := by
     simp only [Scheme.Hom.appLE, Category.assoc]
     congr
     apply X.presheaf.map_comp
@@ -403,15 +400,15 @@ variable (P) in
 open _root_.PrimeSpectrum in
 lemma isLocal_ringHomProperty_of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget
     [IsZariskiLocalAtTarget P] [IsZariskiLocalAtSource P] :
-    RingHom.PropertyIsLocal fun f ↦ P (Spec.map (CommRingCat.ofHom f)) := by
-  have hP : RingHom.RespectsIso (fun f ↦ P (Spec.map (CommRingCat.ofHom f))) :=
+    RingHom.PropertyIsLocal fun f ↦ P (Spec.map ⇓f) := by
+  have hP : RingHom.RespectsIso (fun f ↦ P (Spec.map ⇓f)) :=
     RingHom.toMorphismProperty_respectsIso_iff.mpr
       (inferInstanceAs (P.inverseImage Scheme.Spec).unop.RespectsIso)
   constructor
   · intro R S _ _ f r R' S' _ _ _ _ _ _ H
     refine (RingHom.RespectsIso.isLocalization_away_iff hP ..).mp ?_
     exact (MorphismProperty.arrow_mk_iso_iff P (SpecMapRestrictBasicOpenIso
-      (CommRingCat.ofHom f) r)).mp (IsZariskiLocalAtTarget.restrict H (basicOpen r))
+      ⇓f r)).mp (IsZariskiLocalAtTarget.restrict H (basicOpen r))
   · intro R S _ _ f s hs H
     apply IsZariskiLocalAtSource.of_openCover (Scheme.affineOpenCoverOfSpanRangeEqTop
       (fun i : s ↦ (i : S)) (by simpa)).openCover
@@ -423,11 +420,10 @@ lemma isLocal_ringHomProperty_of_isZariskiLocalAtSource_of_isZariskiLocalAtTarge
     apply IsZariskiLocalAtTarget.of_iSup_eq_top _ (PrimeSpectrum.iSup_basicOpen_eq_top_iff
       (f := fun i : s ↦ (i : R)).mpr (by simpa))
     intro i
-    exact (MorphismProperty.arrow_mk_iso_iff P (SpecMapRestrictBasicOpenIso
-      (CommRingCat.ofHom f) i.val)).mpr (H i)
+    exact (MorphismProperty.arrow_mk_iso_iff P (SpecMapRestrictBasicOpenIso ⇓f i.val)).mpr (H i)
   · intro R S T _ _ _ _ r _ f hf
     have := AlgebraicGeometry.IsOpenImmersion.of_isLocalization (S := T) r
-    change P (Spec.map (CommRingCat.ofHom f ≫ CommRingCat.ofHom (algebraMap _ _)))
+    change P (Spec.map (⇓f ≫ ⇓(algebraMap _ _)))
     rw [Spec.map_comp]
     exact IsZariskiLocalAtSource.comp hf ..
 
@@ -435,12 +431,12 @@ open _root_.PrimeSpectrum in
 variable (P) in
 lemma of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget [IsZariskiLocalAtTarget P]
     [IsZariskiLocalAtSource P] :
-    HasRingHomProperty P (fun f ↦ P (Spec.map (CommRingCat.ofHom f))) where
+    HasRingHomProperty P (fun f ↦ P (Spec.map ⇓f)) where
   isLocal_ringHomProperty :=
     isLocal_ringHomProperty_of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget P
   eq_affineLocally' := by
-    let Q := affineLocally (fun f ↦ P (Spec.map (CommRingCat.ofHom f)))
-    have : HasRingHomProperty Q (fun f ↦ P (Spec.map (CommRingCat.ofHom f))) :=
+    let Q := affineLocally (fun f ↦ P (Spec.map ⇓f))
+    have : HasRingHomProperty Q (fun f ↦ P (Spec.map ⇓f)) :=
       ⟨isLocal_ringHomProperty_of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget P, rfl⟩
     change P = Q
     ext X Y f
@@ -480,7 +476,7 @@ lemma stalkwise {P} (hP : RingHom.RespectsIso P) :
   convert!
     of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget (P := AlgebraicGeometry.stalkwise P) with R
     S _ _ φ
-  exact (stalkwise_SpecMap_iff hP (CommRingCat.ofHom φ)).symm
+  exact (stalkwise_SpecMap_iff hP ⇓φ).symm
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma stableUnderComposition (hP : RingHom.StableUnderComposition Q) :

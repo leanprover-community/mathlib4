@@ -161,8 +161,7 @@ lemma CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bij
   rw [preservesLimit_iff_isLimit_mapCone hc, e.nonempty_congr,
     (Under.equalizerForkIsLimit _ _).nonempty_isLimit_iff_isIso_lift]
   have heq : (Under.equalizerForkIsLimit _ _).lift (Fork.ofι h' w') =
-      (AlgHom.tensorEqualizer S S (toAlgHom f) (toAlgHom g)).toUnder ≫
-        Under.homMk (CommRingCat.ofHom (.id _)) := by
+      (AlgHom.tensorEqualizer S S (toAlgHom f) (toAlgHom g)).toUnder ≫ Under.homMk ⇓(.id _) := by
     refine Fork.IsLimit.hom_ext (Under.equalizerForkIsLimit _ _) ?_
     rw [Fork.IsLimit.lift_ι]
     ext : 2

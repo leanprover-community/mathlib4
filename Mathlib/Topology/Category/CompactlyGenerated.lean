@@ -73,6 +73,11 @@ variable {X} {Y : Type w} [TopologicalSpace Y] [UCompactlyGeneratedSpace.{u} Y]
 /-- Typecheck a `ContinuousMap` as a morphism in `CompactlyGenerated`. -/
 abbrev ofHom (f : C(X, Y)) : of X ⟶ of Y := ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CompactlyGenerated.ofHom f` as `⇓f`. -/
+@[app_delab CompactlyGenerated.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 end
 
 /-- The fully faithful embedding of `CompactlyGenerated` in `TopCat`. -/

@@ -56,9 +56,8 @@ lemma iff_lTensor_preserves_shortComplex_exact :
   ⟨fun _ _ ↦ lTensor_shortComplex_exact _ _, fun H ↦ iff_lTensor_exact.2
     fun _ _ _ _ _ _ _ _ _ f g h ↦
       moduleCat_exact_iff_function_exact _ |>.1 <|
-      H (.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g)
-        (ModuleCat.hom_ext (DFunLike.ext _ _ h.apply_apply_eq_zero)))
-          (moduleCat_exact_iff_function_exact _ |>.2 h)⟩
+      H (.mk ⇓f ⇓g (ModuleCat.hom_ext (DFunLike.ext _ _ h.apply_apply_eq_zero)))
+        (moduleCat_exact_iff_function_exact _ |>.2 h)⟩
 
 lemma iff_rTensor_preserves_shortComplex_exact :
     Flat R M ↔
@@ -66,9 +65,8 @@ lemma iff_rTensor_preserves_shortComplex_exact :
   ⟨fun _ _ ↦ rTensor_shortComplex_exact _ _, fun H ↦ iff_rTensor_exact.2
     fun _ _ _ _ _ _ _ _ _ f g h ↦
       moduleCat_exact_iff_function_exact _ |>.1 <|
-      H (.mk (ModuleCat.ofHom f) (ModuleCat.ofHom g)
-        (ModuleCat.hom_ext (DFunLike.ext _ _ h.apply_apply_eq_zero)))
-          (moduleCat_exact_iff_function_exact _ |>.2 h)⟩
+      H (.mk ⇓f ⇓g (ModuleCat.hom_ext (DFunLike.ext _ _ h.apply_apply_eq_zero)))
+        (moduleCat_exact_iff_function_exact _ |>.2 h)⟩
 
 open Limits
 

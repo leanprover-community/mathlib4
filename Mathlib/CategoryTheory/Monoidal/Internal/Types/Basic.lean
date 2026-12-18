@@ -42,10 +42,10 @@ instance monMonoid (A : Type u) [MonObj A] : Monoid A where
 -/
 noncomputable def functor : Mon (Type u) ⥤ MonCat.{u} where
   obj A := ↧A.X
-  map f := MonCat.ofHom
-    { toFun := f.hom
-      map_one' := congr_hom (IsMonHom.one_hom f.hom) PUnit.unit
-      map_mul' x y := congr_hom (CC := fun X ↦ X) (IsMonHom.mul_hom f.hom) (x, y) }
+  map f :=
+    ⇓{ toFun := f.hom
+       map_one' := congr_hom (IsMonHom.one_hom f.hom) PUnit.unit
+       map_mul' x y := congr_hom (CC := fun X ↦ X) (IsMonHom.mul_hom f.hom) (x, y) }
 
 attribute [local simp] types_tensorObj_def types_tensorUnit_def in
 /-- Converting a bundled monoid to a monoid object in `Type`.
@@ -104,7 +104,7 @@ instance commMonCommMonoid (A : Type u) [MonObj A] [IsCommMonObj A] : CommMonoid
 -/
 noncomputable def functor : CommMon (Type u) ⥤ CommMonCat.{u} where
   obj A := ↧A.X
-  map f := CommMonCat.ofHom (MonTypeEquivalenceMon.functor.map f.hom).hom
+  map f := ⇓(MonTypeEquivalenceMon.functor.map f.hom).hom
 
 /-- Converting a bundled commutative monoid to a commutative monoid object in `Type`.
 -/

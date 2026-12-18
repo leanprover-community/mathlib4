@@ -147,7 +147,7 @@ variable {M IM IN}
 def ChartedSpace.locallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN ∞ f) :
     (locallyRingedSpace IM M).toPresheafedSpace ⟶
       (locallyRingedSpace IN N).toPresheafedSpace where
-  base := TopCat.ofHom ⟨f, hf.continuous⟩
+  base := ⇓⟨f, hf.continuous⟩
   c := (hf.smoothSheafCommRingHom _ _ f).hom
 
 /-- (Implementation): Use `ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom`. -/
@@ -204,7 +204,7 @@ instance (U : Opens M) :
     refine ⟨fun a b hab ↦ Subtype.ext ?_, fun ⟨g, hg⟩ ↦ ?_⟩
     · ext ⟨x, y, hy, rfl⟩
       congrm $(hab).val ⟨y, ⟨y, hy, rfl⟩⟩
-    · let a : TopCat.of U ⟶ TopCat.of M := TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
+    · let a : TopCat.of U ⟶ TopCat.of M := ⇓⟨Subtype.val, continuous_subtypeVal⟩
       have ha : IsOpenEmbedding a.hom := U.isOpenEmbedding'
       let V' : Opens U := (Opens.map a).obj (ha.isOpenMap.functor.obj V)
       let b : V' ≃ₜ ha.isOpenMap.functor.obj V :=

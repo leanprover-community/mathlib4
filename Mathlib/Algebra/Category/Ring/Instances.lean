@@ -27,7 +27,7 @@ instance localization_unit_isIso (R : CommRingCat) :
   Iso.isIso_hom (IsLocalization.atOne R (Localization.Away (1 : R))).toRingEquiv.toCommRingCatIso
 
 instance localization_unit_isIso' (R : CommRingCat) :
-    @IsIso CommRingCat _ R _ (CommRingCat.ofHom <| algebraMap R (Localization.Away (1 : R))) := by
+    @IsIso CommRingCat _ R _ ⇓(algebraMap R (Localization.Away (1 : R))) := by
   cases R
   exact localization_unit_isIso _
 
@@ -40,7 +40,7 @@ instance Localization.epi {R : Type*} [CommRing R] (M : Submonoid R) :
   IsLocalization.epi M _
 
 instance Localization.epi' {R : CommRingCat} (M : Submonoid R) :
-    @Epi CommRingCat _ R _ (CommRingCat.ofHom <| algebraMap R <| Localization M :) := by
+    @Epi CommRingCat _ R _ ⇓(algebraMap R <| Localization M :) := by
   rcases R with ⟨α, str⟩
   exact IsLocalization.epi M _
 

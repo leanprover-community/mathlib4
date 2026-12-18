@@ -46,7 +46,7 @@ variable {I : Type u} (X : I → TopCat.{u})
 /-- The projection map Π i, X i → X i induces a map π(Π i, X i) ⟶ π(X i).
 -/
 def proj (i : I) : πₓ ↧(∀ i, X i) ⥤ πₓ (X i) :=
-  πₘ (TopCat.ofHom ⟨_, continuous_apply i⟩)
+  πₘ ⇓⟨_, continuous_apply i⟩
 
 /-- The projection map is precisely `Path.Homotopic.proj` interpreted as a functor -/
 @[simp]

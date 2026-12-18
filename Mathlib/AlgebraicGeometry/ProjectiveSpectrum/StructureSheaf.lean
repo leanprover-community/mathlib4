@@ -182,12 +182,12 @@ structure presheaf. -/
 @[simps obj_carrier]
 def structurePresheafInCommRing : Presheaf CommRingCat (ProjectiveSpectrum.top 𝒜) where
   obj U := ↧((structureSheafInType 𝒜).obj.obj U)
-  map i := CommRingCat.ofHom
-    { toFun := (structureSheafInType 𝒜).obj.map i
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl }
+  map i :=
+    ⇓{ toFun := (structureSheafInType 𝒜).obj.map i
+       map_zero' := rfl
+       map_add' := fun _ _ => rfl
+       map_one' := rfl
+       map_mul' := fun _ _ => rfl }
 
 /-- Some glue, verifying that the structure presheaf valued in `CommRing` agrees with the
 `Type`-valued structure presheaf. -/
@@ -243,12 +243,11 @@ implemented as a subtype of dependent functions to localizations at homogeneous 
 evaluates the section on the point corresponding to a given homogeneous prime ideal. -/
 def openToLocalization (U : Opens (ProjectiveSpectrum.top 𝒜)) (x : ProjectiveSpectrum.top 𝒜)
     (hx : x ∈ U) : (Proj.structureSheaf 𝒜).obj.obj (op U) ⟶ ↧(at x) :=
-  CommRingCat.ofHom
-  { toFun s := (s.val ⟨x, hx⟩ :)
-    map_one' := rfl
-    map_mul' _ _ := rfl
-    map_zero' := rfl
-    map_add' _ _ := rfl }
+  ⇓{ toFun s := (s.val ⟨x, hx⟩ :)
+     map_one' := rfl
+     map_mul' _ _ := rfl
+     map_zero' := rfl
+     map_add' _ _ := rfl }
 
 /-- The ring homomorphism from the stalk of the structure sheaf of `Proj` at a point corresponding
 to a homogeneous prime ideal `x` to the _homogeneous localization_ at `x`,

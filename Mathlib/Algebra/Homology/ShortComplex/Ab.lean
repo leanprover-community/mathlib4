@@ -59,8 +59,8 @@ given by a kernel and a quotient given by the `AddMonoidHom` API. -/
 def abLeftHomologyData : S.LeftHomologyData where
   K := ↧S.g.hom.ker
   H := ↧(S.g.hom.ker ⧸ S.abToCycles.range)
-  i := AddCommGrpCat.ofHom (AddMonoidHom.ker S.g.hom).subtype
-  π := AddCommGrpCat.ofHom <| QuotientAddGroup.mk' _
+  i := ⇓(AddMonoidHom.ker S.g.hom).subtype
+  π := ⇓(QuotientAddGroup.mk' _)
   wi := by
     ext ⟨_, hx⟩
     exact hx
@@ -70,10 +70,10 @@ def abLeftHomologyData : S.LeftHomologyData where
     dsimp
     rw [QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
     apply exists_apply_eq_apply
-  hπ := AddCommGrpCat.cokernelIsColimit (AddCommGrpCat.ofHom S.abToCycles)
+  hπ := AddCommGrpCat.cokernelIsColimit ⇓S.abToCycles
 
 @[simp]
-lemma abLeftHomologyData_f' : S.abLeftHomologyData.f' = AddCommGrpCat.ofHom S.abToCycles := rfl
+lemma abLeftHomologyData_f' : S.abLeftHomologyData.f' = ⇓S.abToCycles := rfl
 
 /-- Given a short complex `S` of abelian groups, this is the isomorphism between
 the abstract `S.cycles` of the homology API and the more concrete description as

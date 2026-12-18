@@ -105,10 +105,10 @@ noncomputable abbrev ind : Rep k H := Rep.of (A.ρ.ind φ)
 
 /-- Given a group homomorphism `φ : G →* H`, a morphism of `G`-representations `f : A ⟶ B` induces
 a morphism of `H`-representations `(k[H] ⊗[k] A)_G ⟶ (k[H] ⊗[k] B)_G`. -/
-noncomputable def indMap {A B : Rep k G} (f : A ⟶ B) : ind φ A ⟶ ind φ B := Rep.ofHom
-  ⟨Representation.Coinvariants.map _ _ ⟨f.hom.toLinearMap.lTensor _, by
-    simp [LinearMap.lTensor_comp_map, f.hom.isIntertwining', LinearMap.map_comp_lTensor]⟩,
-    fun g ↦ by ext; simp⟩
+noncomputable def indMap {A B : Rep k G} (f : A ⟶ B) : ind φ A ⟶ ind φ B :=
+  ⇓⟨Representation.Coinvariants.map _ _ ⟨f.hom.toLinearMap.lTensor _, by
+     simp [LinearMap.lTensor_comp_map, f.hom.isIntertwining', LinearMap.map_comp_lTensor]⟩,
+     fun g ↦ by ext; simp⟩
 
 variable (k) in
 /-- Given a group homomorphism `φ : G →* H`, this is the functor sending a `G`-representation `A`
@@ -133,13 +133,13 @@ the `G`-representation morphisms `A ⟶ res φ B`. -/
 @[simps]
 noncomputable def indResHomEquiv (A : Rep.{max w v' u} k G) (B : Rep.{max w v' u} k H) :
     (ind φ A ⟶ B) ≃ₗ[k] (A ⟶ res φ B) where
-  toFun f := Rep.ofHom ⟨f.hom.toLinearMap ∘ₗ IndV.mk φ A.ρ 1, fun g ↦ by
+  toFun f := ⇓⟨f.hom.toLinearMap ∘ₗ IndV.mk φ A.ρ 1, fun g ↦ by
     ext x
     have := (hom_comm_apply f (φ g) (IndV.mk φ A.ρ 1 x)).symm
     simp_all [← Coinvariants.mk_inv_tmul] ⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun f := Rep.ofHom ⟨Representation.Coinvariants.lift _
+  invFun f := ⇓⟨Representation.Coinvariants.lift _
     (TensorProduct.lift <| (Finsupp.lift _ _ _ fun h => B.ρ h⁻¹ ∘ₗ f.hom.toLinearMap) ∘ₗ
       (MonoidAlgebra.coeffLinearEquiv k).toLinearMap)
     fun g ↦ by
@@ -182,7 +182,7 @@ open Representation
 noncomputable def coinvariantsTensorIndHom :
     ((coinvariantsTensor k H).obj (ind φ A)).obj B ⟶
       ((coinvariantsTensor k G).obj A).obj (res φ B) :=
-  ModuleCat.ofHom <| Coinvariants.lift _ (TensorProduct.lift <| Coinvariants.lift _
+  ⇓(Coinvariants.lift _ (TensorProduct.lift <| Coinvariants.lift _
     (TensorProduct.lift <| (Finsupp.lift _ _ _ <| fun g ↦
       (coinvariantsTensorMk A (res φ B)).compl₂ (B.ρ g)) ∘ₗ
       (MonoidAlgebra.coeffLinearEquiv k).toLinearMap)
@@ -191,7 +191,7 @@ noncomputable def coinvariantsTensorIndHom :
     simp only [MonoidalCategory.curriedTensor_obj_obj, tensor_V, tensor_ρ, res_obj_ρ,
       Functor.postcompose₂_obj_obj_obj_obj, coinvariantsFunctor_obj_carrier,
       tprod_apply, ind_apply]
-    ext; simp
+    ext; simp)
 
 variable {A B} in
 lemma coinvariantsTensorIndHom_mk_tmul_indVMk (h : H) (x : A) (y : B) :
@@ -205,14 +205,14 @@ lemma coinvariantsTensorIndHom_mk_tmul_indVMk (h : H) (x : A) (y : B) :
 noncomputable def coinvariantsTensorIndInv :
     ((coinvariantsTensor k G).obj A).obj (res φ B) ⟶
       ((coinvariantsTensor k H).obj (ind φ A)).obj B :=
-  ModuleCat.ofHom <| Coinvariants.lift _ (TensorProduct.lift <|
+  ⇓(Coinvariants.lift _ (TensorProduct.lift <|
     (coinvariantsTensorMk (ind (k := k) φ A) B) ∘ₗ IndV.mk _ _ 1) fun s ↦ by
     simp only [MonoidalCategory.curriedTensor_obj_obj, tensor_V, tensor_ρ, tprod_apply,
       MonoidHom.coe_comp, Function.comp_apply]
     ext x y
     simpa [Coinvariants.mk_eq_iff, coinvariantsTensorMk] using
       Coinvariants.mem_ker_of_eq (φ s) (IndV.mk φ A.ρ (1 : H) x ⊗ₜ[k] y) _ <| by
-      simp [← Coinvariants.mk_inv_tmul]
+      simp [← Coinvariants.mk_inv_tmul])
 
 variable {A B} in
 lemma coinvariantsTensorIndInv_mk_tmul_indMk (x : A) (y : B) :

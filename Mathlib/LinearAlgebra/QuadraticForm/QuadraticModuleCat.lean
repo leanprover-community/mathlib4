@@ -74,6 +74,11 @@ abbrev ofHom {X Y : Type v} [AddCommGroup X] [Module R X] [AddCommGroup Y] [Modu
     of Q₁ ⟶ of Q₂ :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `QuadraticModuleCat.ofHom f` as `⇓f`. -/
+@[app_delab QuadraticModuleCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 lemma Hom.toIsometry_injective (V W : QuadraticModuleCat.{v} R) :
     Function.Injective (Hom.toIsometry : Hom V W → _) :=
   fun ⟨f⟩ ⟨g⟩ _ => by congr
@@ -94,7 +99,7 @@ lemma hom_ext {M N : QuadraticModuleCat.{v} R} (f g : M ⟶ N) (h : f.toIsometry
 instance hasForgetToModule : HasForget₂ (QuadraticModuleCat R) (ModuleCat R) where
   forget₂ :=
     { obj := fun M => ↧M
-      map := fun f => ModuleCat.ofHom f.toIsometry.toLinearMap }
+      map := fun f => ⇓f.toIsometry.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : QuadraticModuleCat R) :
@@ -103,8 +108,7 @@ theorem forget₂_obj (X : QuadraticModuleCat R) :
 
 @[simp]
 theorem forget₂_map (X Y : QuadraticModuleCat R) (f : X ⟶ Y) :
-    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).map f =
-      ModuleCat.ofHom f.toIsometry.toLinearMap :=
+    (forget₂ (QuadraticModuleCat R) (ModuleCat R)).map f = ⇓f.toIsometry.toLinearMap :=
   rfl
 
 variable {X Y Z : Type v}

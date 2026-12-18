@@ -77,7 +77,7 @@ Use `homOverEquiv` instead.
 def toSpecMvPolyIntEquiv {X : Scheme.{u}} : (X ⟶ Spec ℤ[n]) ≃ (n → Γ(X, ⊤)) where
   toFun f i := f.appTop ((Scheme.ΓSpecIso ℤ[n]).inv (.X i))
   invFun v := X.toSpecΓ ≫ Spec.map
-    (CommRingCat.ofHom (MvPolynomial.eval₂Hom ((algebraMap ℤ _).comp ULift.ringEquiv.toRingHom) v))
+    ⇓(MvPolynomial.eval₂Hom ((algebraMap ℤ _).comp ULift.ringEquiv.toRingHom) v)
   left_inv f := by
     apply (ΓSpec.adjunction.homEquiv _ _).symm.injective
     apply Quiver.Hom.unop_inj
@@ -167,9 +167,8 @@ Also see `AffineSpace.SpecIso`.
 @[simps -isSimp hom inv]
 def isoOfIsAffine [IsAffine S] :
     𝔸(n; S) ≅ Spec <| .of <| MvPolynomial n Γ(S, ⊤) where
-      hom := 𝔸(n; S).toSpecΓ ≫ Spec.map (CommRingCat.ofHom
-        (eval₂Hom ((𝔸(n; S) ↘ S).appTop).hom (coord S)))
-      inv := homOfVector (Spec.map (CommRingCat.ofHom C) ≫ S.isoSpec.inv)
+      hom := 𝔸(n; S).toSpecΓ ≫ Spec.map ⇓(eval₂Hom ((𝔸(n; S) ↘ S).appTop).hom (coord S))
+      inv := homOfVector (Spec.map ⇓C ≫ S.isoSpec.inv)
         ((Scheme.ΓSpecIso ↧(MvPolynomial n Γ(S, ⊤))).inv ∘ MvPolynomial.X)
       hom_inv_id := by
         ext1
@@ -203,8 +202,7 @@ def isoOfIsAffine [IsAffine S] :
 @[simp]
 lemma isoOfIsAffine_hom_appTop [IsAffine S] :
     (isoOfIsAffine n S).hom.appTop =
-      (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom
-        (eval₂Hom ((𝔸(n; S) ↘ S).appTop).hom (coord S)) := by
+      (Scheme.ΓSpecIso _).hom ≫ ⇓(eval₂Hom ((𝔸(n; S) ↘ S).appTop).hom (coord S)) := by
   simp [isoOfIsAffine_hom]
 
 @[simp]
@@ -214,7 +212,7 @@ lemma isoOfIsAffine_inv_appTop_coord [IsAffine S] (i) :
 
 @[reassoc (attr := simp)]
 lemma isoOfIsAffine_inv_over [IsAffine S] :
-    (isoOfIsAffine n S).inv ≫ 𝔸(n; S) ↘ S = Spec.map (CommRingCat.ofHom C) ≫ S.isoSpec.inv :=
+    (isoOfIsAffine n S).inv ≫ 𝔸(n; S) ↘ S = Spec.map ⇓C ≫ S.isoSpec.inv :=
   pullback.lift_fst _ _ _
 
 instance [IsAffine S] : IsAffine 𝔸(n; S) := .of_isIso (isoOfIsAffine n S).hom
@@ -228,9 +226,8 @@ def SpecIso (R : CommRingCat.{u}) :
 
 @[simp]
 lemma SpecIso_hom_appTop (R : CommRingCat.{u}) :
-    (SpecIso n R).hom.appTop = (Scheme.ΓSpecIso _).hom ≫
-      CommRingCat.ofHom (eval₂Hom ((Scheme.ΓSpecIso _).inv ≫
-        (𝔸(n; Spec R) ↘ Spec R).appTop).hom (coord (Spec R))) := by
+    (SpecIso n R).hom.appTop = (Scheme.ΓSpecIso _).hom ≫ ⇓(eval₂Hom ((Scheme.ΓSpecIso _).inv ≫
+      (𝔸(n; Spec R) ↘ Spec R).appTop).hom (coord (Spec R))) := by
   ext i
   simp [SpecIso]
 
@@ -247,7 +244,7 @@ lemma SpecIso_inv_appTop_coord (R : CommRingCat.{u}) (i) :
 
 @[reassoc (attr := simp)]
 lemma SpecIso_inv_over (R : CommRingCat.{u}) :
-    (SpecIso n R).inv ≫ 𝔸(n; Spec R) ↘ Spec R = Spec.map (CommRingCat.ofHom C) := by
+    (SpecIso n R).inv ≫ 𝔸(n; Spec R) ↘ Spec R = Spec.map ⇓C := by
   simp only [SpecIso, Iso.trans_inv, Functor.mapIso_inv, Iso.op_inv, Scheme.Spec_map,
     Quiver.Hom.unop_op, Category.assoc, isoOfIsAffine_inv_over, Scheme.isoSpec_Spec_inv,
     ← Spec.map_comp]
@@ -294,8 +291,7 @@ lemma map_comp {S S' S'' : Scheme} (f : S ⟶ S') (g : S' ⟶ S'') :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma map_SpecMap {R S : CommRingCat.{u}} (φ : R ⟶ S) :
     map n (Spec.map φ) =
-      (SpecIso n S).hom ≫ Spec.map (CommRingCat.ofHom (MvPolynomial.map φ.hom)) ≫
-        (SpecIso n R).inv := by
+      (SpecIso n S).hom ≫ Spec.map ⇓(MvPolynomial.map φ.hom) ≫ (SpecIso n R).inv := by
   rw [← Iso.inv_comp_eq]
   ext1
   · simp only [map_over, Category.assoc, SpecIso_inv_over, SpecIso_inv_over_assoc,
@@ -310,8 +306,7 @@ lemma map_SpecMap {R S : CommRingCat.{u}} (φ : R ⟶ S) :
 /-- The map between affine spaces over affine bases is
 isomorphic to the natural map between polynomial rings. -/
 def mapSpecMap {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    Arrow.mk (map n (Spec.map φ)) ≅
-      Arrow.mk (Spec.map (CommRingCat.ofHom (MvPolynomial.map (σ := n) φ.hom))) :=
+    Arrow.mk (map n (Spec.map φ)) ≅ Arrow.mk (Spec.map ⇓(MvPolynomial.map (σ := n) φ.hom)) :=
   Arrow.isoMk (SpecIso n S) (SpecIso n R) (by have := (SpecIso n R).inv_hom_id; simp [map_SpecMap])
 
 set_option backward.isDefEq.respectTransparency false in
@@ -369,7 +364,7 @@ instance : IsAffineHom (𝔸(n; S) ↘ S) := MorphismProperty.pullback_fst _ _ i
 set_option backward.isDefEq.respectTransparency.types false in
 instance : Surjective (𝔸(n; S) ↘ S) := MorphismProperty.pullback_fst _ _ <| by
   have := isIso_of_isTerminal specULiftZIsTerminal terminalIsTerminal (terminal.from _)
-  rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C)),
+  rw [← terminal.comp_from (Spec.map ⇓C),
     MorphismProperty.cancel_right_of_respectsIso (P := @Surjective)]
   exact ⟨MvPolynomial.comap_C_surjective⟩
 
@@ -380,7 +375,7 @@ instance smoothOfRelativeDimension [Finite n] :
     SmoothOfRelativeDimension (Nat.card n) (𝔸(n; S) ↘ S) :=
   MorphismProperty.pullback_fst _ _ <| by
   have := isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal (terminal.from _)
-  rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C)),
+  rw [← terminal.comp_from (Spec.map ⇓C),
     MorphismProperty.cancel_right_of_respectsIso (P := @SmoothOfRelativeDimension _),
     HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension _)]
   apply RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso
@@ -450,7 +445,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 open MorphismProperty in
 instance [IsEmpty n] : IsIso (𝔸(n; S) ↘ S) := pullback_fst
     (P := isomorphisms _) _ _ <| by
-  rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C))]
+  rw [← terminal.comp_from (Spec.map ⇓C)]
   apply IsStableUnderComposition.comp_mem
   · rw [HasAffineProperty.iff_of_isAffine (P := isomorphisms _), ← isomorphisms,
       ← arrow_mk_iso_iff (isomorphisms _) (arrowIsoΓSpecOfIsAffine _)]

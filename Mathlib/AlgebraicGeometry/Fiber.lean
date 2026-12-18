@@ -79,9 +79,8 @@ set_option backward.isDefEq.respectTransparency false in
 is isomorphic to the map induced by `κ(p) ⟶ κ(p) ⊗[R] S`. -/
 noncomputable def Spec.fiberToSpecResidueFieldIso (R S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] (p : PrimeSpectrum R) :
-    Arrow.mk ((Spec.map (CommRingCat.ofHom <| algebraMap R S)).fiberToSpecResidueField p) ≅
-      Arrow.mk (Spec.map <| CommRingCat.ofHom <|
-        algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber S)) := by
+    Arrow.mk ((Spec.map ⇓(algebraMap R S)).fiberToSpecResidueField p) ≅
+      Arrow.mk (Spec.map ⇓(algebraMap p.asIdeal.ResidueField (p.asIdeal.Fiber S))) := by
   refine Arrow.isoMk' _ _
     (pullbackSymmetry _ _ ≪≫ ?_ ≪≫ pullbackSpecIso R p.asIdeal.ResidueField S) ?_ ?_
   · refine pullback.congrHom

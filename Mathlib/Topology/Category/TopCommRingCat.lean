@@ -82,7 +82,7 @@ theorem coe_of (X : Type u) [CommRing X] [TopologicalSpace X] [IsTopologicalRing
 
 instance hasForgetToCommRingCat : HasForget₂ TopCommRingCat CommRingCat :=
   HasForget₂.mk' (fun R => ↧R) (fun _ => rfl)
-    (fun f => CommRingCat.ofHom f.val) HEq.rfl
+    (fun f => ⇓f.val) HEq.rfl
 
 instance forgetToCommRingCatTopologicalSpace (R : TopCommRingCat) :
     TopologicalSpace ((forget₂ TopCommRingCat CommRingCat).obj R) :=
@@ -90,7 +90,7 @@ instance forgetToCommRingCatTopologicalSpace (R : TopCommRingCat) :
 
 /-- The forgetful functor to `TopCat`. -/
 instance hasForgetToTopCat : HasForget₂ TopCommRingCat TopCat :=
-  HasForget₂.mk' (fun R => ↧R) (fun _ => rfl) (fun f => TopCat.ofHom ⟨⇑f.val, f.property⟩) HEq.rfl
+  HasForget₂.mk' (fun R => ↧R) (fun _ => rfl) (fun f => ⇓⟨⇑f.val, f.property⟩) HEq.rfl
 
 instance forgetToTopCatCommRing (R : TopCommRingCat) :
     CommRing ((forget₂ TopCommRingCat TopCat).obj R) :=

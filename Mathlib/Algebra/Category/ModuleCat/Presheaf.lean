@@ -147,7 +147,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The underlying presheaf of abelian groups of a presheaf of modules. -/
 noncomputable def presheaf : Cᵒᵖ ⥤ Ab where
   obj X := (forget₂ _ _).obj (M.obj X)
-  map f := AddCommGrpCat.ofHom <| AddMonoidHom.mk' (M.map f) (by simp)
+  map f := ⇓(.mk' (M.map f) (by simp))
 
 @[simp]
 lemma presheaf_obj_coe (X : Cᵒᵖ) :
@@ -173,7 +173,7 @@ variable (R) in
 noncomputable def toPresheaf : PresheafOfModules.{v} R ⥤ Cᵒᵖ ⥤ Ab where
   obj M := M.presheaf
   map f :=
-    { app := fun X ↦ AddCommGrpCat.ofHom <| AddMonoidHom.mk' (Hom.app f X) (by simp)
+    { app X := ⇓(.mk' (Hom.app f X) (by simp))
       naturality := fun X Y g ↦ by ext x; exact naturality_apply f g x }
 
 @[simp]
@@ -225,10 +225,10 @@ which satisfy a suitable linearity condition. -/
 noncomputable def homMk (φ : M₁.presheaf ⟶ M₂.presheaf)
     (hφ : ∀ (X : Cᵒᵖ) (r : R.obj X) (m : M₁.obj X), φ.app X (r • m) = r • φ.app X m) :
     M₁ ⟶ M₂ where
-  app X := ModuleCat.ofHom
-    { toFun := φ.app X
-      map_add' := by simp +instances
-      map_smul' := hφ X }
+  app X :=
+    ⇓{ toFun := φ.app X
+       map_add' := by simp +instances
+       map_smul' := hφ X }
   naturality := fun f ↦ by
     ext x
     congrm $(φ.naturality f) x
@@ -367,8 +367,7 @@ noncomputable def unitHomEquiv (M : PresheafOfModules R) :
   toFun f := sectionsMk (fun X ↦ Hom.app f X (1 : R.obj X))
     (by intros; rw [← naturality_apply, unit_map_one])
   invFun s :=
-    { app := fun X ↦ ModuleCat.ofHom
-        ((LinearMap.ringLmapEquivSelf (R.obj X) ℤ (M.obj X)).symm (s.val X))
+    { app := fun X ↦ ⇓((LinearMap.ringLmapEquivSelf (R.obj X) ℤ (M.obj X)).symm (s.val X))
       naturality := fun {X Y} f ↦ by
         ext
         dsimp

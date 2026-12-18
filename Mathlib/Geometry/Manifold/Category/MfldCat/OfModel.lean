@@ -97,6 +97,11 @@ abbrev Hom.hom (f : Hom M N) := ConcreteCategory.hom (C := MfldCat I n) f
 abbrev ofHom (f : ContMDiffMap I I X Y n) : of (I := I) (n := n) X ⟶ of (I := I) (n := n) Y :=
   ConcreteCategory.ofHom (C := MfldCat I n) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `MfldCat.ofHom f` as `⇓f`. -/
+@[app_delab MfldCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (M N : MfldCat.{u} I n) (f : Hom M N) := f.hom
 
@@ -132,13 +137,13 @@ instance inhabited : Inhabited (MfldCat I n) := ⟨of H⟩
 
 instance hasForgetToTopCat : HasForget₂ (MfldCat I n) TopCat.{u} where
   forget₂.obj M := ↧M
-  forget₂.map f := TopCat.ofHom ⟨f.hom, f.hom.contMDiff.continuous⟩
+  forget₂.map f := ⇓⟨f.hom, f.hom.contMDiff.continuous⟩
 
 @[simp] lemma forget₂_topCat_obj (M : MfldCat I n) :
     (forget₂ (MfldCat I n) TopCat).obj M = ↧M := rfl
 
 @[simp] lemma forget₂_topCat_map (f : M ⟶ N) :
-    (forget₂ (MfldCat I n) TopCat).map f = TopCat.ofHom ⟨f.hom, f.hom.contMDiff.continuous⟩ := rfl
+    (forget₂ (MfldCat I n) TopCat).map f = ⇓⟨f.hom, f.hom.contMDiff.continuous⟩ := rfl
 
 /-- Build an isomorphism in `ModelWithCorners.MfldCat I n` from a diffeomorphism. -/
 @[expose, simps]

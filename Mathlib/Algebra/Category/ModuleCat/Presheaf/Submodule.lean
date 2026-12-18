@@ -80,7 +80,7 @@ lemma toPresheafOfModules_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (m : N.obj X) 
 /-- The inclusion of a submodule into the ambient presheaf of modules. -/
 @[simps!]
 noncomputable def ι : N.toPresheafOfModules ⟶ M :=
-  homMk { app X := AddCommGrpCat.ofHom (N.obj X).subtype.toAddMonoidHom } (by cat_disch)
+  homMk { app X := ⇓(N.obj X).subtype.toAddMonoidHom } (by cat_disch)
 
 instance : Mono N.ι := mono_of_injective fun _ ↦ Subtype.val_injective
 
@@ -95,7 +95,7 @@ of presheaves of modules. -/
 @[simps!]
 noncomputable def homOfLE {N₁ N₂ : M.Submodule} (hle : N₁ ≤ N₂) :
     N₁.toPresheafOfModules ⟶ N₂.toPresheafOfModules :=
-  homMk { app X := AddCommGrpCat.ofHom (Submodule.inclusion (hle X)).toAddMonoidHom } (by cat_disch)
+  homMk { app X := ⇓(Submodule.inclusion (hle X)).toAddMonoidHom } (by cat_disch)
 
 instance (N₁ N₂ : M.Submodule) (hle : N₁ ≤ N₂) : Mono (homOfLE hle) :=
   mono_of_injective fun _ ↦ Submodule.inclusion_injective (hle _)

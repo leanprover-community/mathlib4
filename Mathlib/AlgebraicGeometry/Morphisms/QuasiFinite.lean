@@ -246,8 +246,7 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
   algebraize [φ.hom]
   simp only [HasRingHomProperty.Spec_iff, id_eq]
   refine ⟨fun P hP ↦ ?_⟩
-  suffices LocallyQuasiFinite (Spec.map <|
-      CommRingCat.ofHom <| algebraMap P.ResidueField (P.Fiber S)) by
+  suffices LocallyQuasiFinite (Spec.map <| ⇓(algebraMap P.ResidueField (P.Fiber S))) by
     simp only [HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite), CommRingCat.hom_ofHom,
       RingHom.quasiFinite_algebraMap] at this
     exact .of_quasiFinite

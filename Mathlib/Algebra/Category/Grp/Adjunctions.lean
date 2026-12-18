@@ -156,7 +156,7 @@ section Abelianization
 -/
 def abelianize : GrpCat.{u} ⥤ CommGrpCat.{u} where
   obj G := ↧(Group.Abelianization G)
-  map f := CommGrpCat.ofHom (Group.Abelianization.lift (Group.Abelianization.of.comp f.hom))
+  map f := ⇓(Group.Abelianization.lift (Group.Abelianization.of.comp f.hom))
   map_id := by
     intros
     ext : 1
@@ -192,7 +192,7 @@ end GrpCat
 @[simps!]
 def MonCat.units : MonCat.{u} ⥤ GrpCat.{u} where
   obj R := ↧Rˣ
-  map f := GrpCat.ofHom <| Units.map f.hom
+  map f := ⇓(Units.map f.hom)
   map_id _ := GrpCat.ext fun _ => Units.ext rfl
   map_comp _ _ := GrpCat.ext fun _ => Units.ext rfl
 
@@ -200,12 +200,12 @@ def MonCat.units : MonCat.{u} ⥤ GrpCat.{u} where
 def GrpCat.forget₂MonAdj : forget₂ GrpCat MonCat ⊣ MonCat.units.{u} := Adjunction.mk' {
   homEquiv _ Y :=
     { toFun f := ofHom (MonoidHom.toHomUnits f.hom)
-      invFun f := MonCat.ofHom ((Units.coeHom Y).comp f.hom) }
+      invFun f := ⇓((Units.coeHom Y).comp f.hom) }
   unit :=
     { app X := ofHom (@toUnits X _)
       naturality _ _ _ := GrpCat.ext fun _ => Units.ext rfl }
   counit :=
-    { app X := MonCat.ofHom (Units.coeHom X)
+    { app X := ⇓(Units.coeHom X)
       naturality _ _ _ := MonCat.ext fun _ => rfl } }
 
 instance : MonCat.units.{u}.IsRightAdjoint :=
@@ -215,7 +215,7 @@ instance : MonCat.units.{u}.IsRightAdjoint :=
 @[simps!]
 def CommMonCat.units : CommMonCat.{u} ⥤ CommGrpCat.{u} where
   obj R := ↧Rˣ
-  map f := CommGrpCat.ofHom <| Units.map f.hom
+  map f := ⇓(Units.map f.hom)
   map_id _ := CommGrpCat.ext fun _ => Units.ext rfl
   map_comp _ _ := CommGrpCat.ext fun _ => Units.ext rfl
 
@@ -224,11 +224,11 @@ def CommGrpCat.forget₂CommMonAdj : forget₂ CommGrpCat CommMonCat ⊣ CommMon
   Adjunction.mk' {
     homEquiv := fun _ Y ↦
       { toFun f := ofHom (MonoidHom.toHomUnits f.hom)
-        invFun f := CommMonCat.ofHom ((Units.coeHom Y).comp f.hom) }
+        invFun f := ⇓((Units.coeHom Y).comp f.hom) }
     unit.app X := ofHom toUnits.toMonoidHom
     -- `aesop` can find the following proof but it takes `0.5`s.
     unit.naturality _ _ _ := CommGrpCat.ext fun _ => Units.ext rfl
-    counit.app X := CommMonCat.ofHom (Units.coeHom X)
+    counit.app X := ⇓(Units.coeHom X)
     -- `aesop` can find the following proof but it takes `0.5`s.
     counit.naturality _ _ _ := CommMonCat.ext fun _ => rfl
     -- `aesop` can find the following proof but it takes `0.2`s.

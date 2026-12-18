@@ -64,7 +64,7 @@ instance : ConcreteCategory CompleteLat (CompleteLatticeHom · ·) where
 
 instance hasForgetToBddLat : HasForget₂ CompleteLat BddLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddLat.ofHom (CompleteLatticeHom.toBoundedLatticeHom f)
+  forget₂.map f := ⇓(CompleteLatticeHom.toBoundedLatticeHom f)
 
 /-- Constructs an isomorphism of complete lattices from an order isomorphism between them. -/
 @[simps]

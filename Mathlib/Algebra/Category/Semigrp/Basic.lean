@@ -123,6 +123,16 @@ abbrev Hom.hom {X Y : MagmaCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Mul X] [Mul Y] (f : X →ₙ* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := MagmaCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddMagmaCat.ofHom f` as `⇓f`. -/
+@[app_delab AddMagmaCat.ofHom]
+meta def _root_.AddMagmaCat.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `MagmaCat.ofHom f` as `⇓f`. -/
+@[app_delab MagmaCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : MagmaCat.{u}) (f : Hom X Y) :=
@@ -292,6 +302,16 @@ abbrev Hom.hom {X Y : Semigrp.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Semigroup X] [Semigroup Y] (f : X →ₙ* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := Semigrp) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddSemigrp.ofHom f` as `⇓f`. -/
+@[app_delab AddSemigrp.ofHom]
+meta def _root_.AddSemigrp.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Semigrp.ofHom f` as `⇓f`. -/
+@[app_delab Semigrp.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : Semigrp.{u}) (f : Hom X Y) :=
@@ -379,9 +399,8 @@ instance : Inhabited Semigrp :=
 
 @[to_additive]
 instance hasForgetToMagmaCat : HasForget₂ Semigrp MagmaCat where
-  forget₂ :=
-    { obj R := ↧R
-      map f := MagmaCat.ofHom f.hom }
+  forget₂.obj R := ↧R
+  forget₂.map f := ⇓f.hom
 
 end Semigrp
 
@@ -395,8 +414,8 @@ variable [Mul X] [Mul Y]
 @[to_additive (attr := simps)
       /-- Build an isomorphism in the category `AddMagmaCat` from an `AddEquiv` between `Add`s. -/]
 def MulEquiv.toMagmaCatIso (e : X ≃* Y) : MagmaCat.of X ≅ MagmaCat.of Y where
-  hom := MagmaCat.ofHom e.toMulHom
-  inv := MagmaCat.ofHom e.symm.toMulHom
+  hom := ⇓e.toMulHom
+  inv := ⇓e.symm.toMulHom
 
 end
 
@@ -409,8 +428,8 @@ variable [Semigroup X] [Semigroup Y]
   /-- Build an isomorphism in the category
   `AddSemigroup` from an `AddEquiv` between `AddSemigroup`s. -/]
 def MulEquiv.toSemigrpIso (e : X ≃* Y) : Semigrp.of X ≅ Semigrp.of Y where
-  hom := Semigrp.ofHom e.toMulHom
-  inv := Semigrp.ofHom e.symm.toMulHom
+  hom := ⇓e.toMulHom
+  inv := ⇓e.symm.toMulHom
 
 end
 

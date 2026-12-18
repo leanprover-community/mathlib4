@@ -88,6 +88,11 @@ abbrev ofHom {A B : Type v} [Ring A] [Ring B] [Algebra R A] [Algebra R B] (f : A
     of R A ⟶ of R B :=
   ConcreteCategory.ofHom (C := AlgCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AlgCat.ofHom f` as `⇓f`. -/
+@[app_delab AlgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : AlgCat.{v} R) (f : Hom A B) :=
@@ -158,7 +163,7 @@ instance {S : AlgCat.{v} R} : Algebra R ((forget (AlgCat R)).obj S) :=
 instance hasForgetToRing : HasForget₂ (AlgCat.{v} R) RingCat.{v} where
   forget₂ :=
     { obj := fun A => ↧A
-      map := fun f => RingCat.ofHom f.hom.toRingHom }
+      map := fun f => ⇓f.hom.toRingHom }
 
 @[simp]
 lemma forget₂_ringCat_obj (X : AlgCat.{v} R) :
@@ -167,7 +172,7 @@ lemma forget₂_ringCat_obj (X : AlgCat.{v} R) :
 
 @[simp]
 lemma forget₂_ringCat_map {X Y : AlgCat.{v} R} (f : X ⟶ Y) :
-    (forget₂ (AlgCat.{v} R) RingCat.{v}).map f = RingCat.ofHom f.hom :=
+    (forget₂ (AlgCat.{v} R) RingCat.{v}).map f = ⇓f.hom :=
   rfl
 
 instance (A : AlgCat.{v} R) : Algebra R ((forget₂ (AlgCat.{v} R) RingCat).obj A) :=
@@ -176,7 +181,7 @@ instance (A : AlgCat.{v} R) : Algebra R ((forget₂ (AlgCat.{v} R) RingCat).obj 
 instance hasForgetToModule : HasForget₂ (AlgCat.{v} R) (ModuleCat.{v} R) where
   forget₂ :=
     { obj := fun M => ↧M
-      map := fun f => ModuleCat.ofHom f.hom.toLinearMap }
+      map := fun f => ⇓f.hom.toLinearMap }
 
 @[simp]
 lemma forget₂_module_obj (X : AlgCat.{v} R) :
@@ -185,7 +190,7 @@ lemma forget₂_module_obj (X : AlgCat.{v} R) :
 
 @[simp]
 lemma forget₂_module_map {X Y : AlgCat.{v} R} (f : X ⟶ Y) :
-    (forget₂ (AlgCat.{v} R) (ModuleCat.{v} R)).map f = ModuleCat.ofHom f.hom.toLinearMap :=
+    (forget₂ (AlgCat.{v} R) (ModuleCat.{v} R)).map f = ⇓f.hom.toLinearMap :=
   rfl
 
 /-- The "free algebra" functor, sending a type `S` to the free algebra on `S`. -/
@@ -216,8 +221,8 @@ variable {X₁ X₂ : Type v}
 @[simps]
 def AlgEquiv.toAlgebraIso {g₁ : Ring X₁} {g₂ : Ring X₂} {m₁ : Algebra R X₁} {m₂ : Algebra R X₂}
     (e : X₁ ≃ₐ[R] X₂) : AlgCat.of R X₁ ≅ AlgCat.of R X₂ where
-  hom := AlgCat.ofHom (e : X₁ →ₐ[R] X₂)
-  inv := AlgCat.ofHom (e.symm : X₂ →ₐ[R] X₁)
+  hom := ⇓e
+  inv := ⇓e.symm
 
 namespace CategoryTheory.Iso
 
@@ -262,7 +267,7 @@ def restrictScalars {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
     letI : Algebra R S := f.toAlgebra
     haveI : IsScalarTower R S A := .of_algebraMap_eq' rfl
     haveI : IsScalarTower R S B := .of_algebraMap_eq' rfl
-    AlgCat.ofHom (g.hom.restrictScalars _)
+    ⇓(g.hom.restrictScalars _)
 
 -- The option makes `simps` produce the correct lemmas
 set_option backward.isDefEq.respectTransparency false in
@@ -315,7 +320,7 @@ instance {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) :
 def intEquivalence : AlgCat.{u} ℤ ≌ RingCat.{u} where
   functor := forget₂ _ _
   inverse.obj A := ↧A
-  inverse.map f := AlgCat.ofHom f.hom.toIntAlgHom
+  inverse.map f := ⇓f.hom.toIntAlgHom
   unitIso := NatIso.ofComponents
     fun A ↦ AlgEquiv.toAlgebraIso (@.ofCommutes (e := RingEquiv.refl _)
       _ _ _ _ _ _ _ (Ring.toIntAlgebra _) fun _ ↦ by simp)

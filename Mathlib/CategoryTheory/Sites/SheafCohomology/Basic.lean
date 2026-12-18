@@ -157,7 +157,7 @@ variable (J) in
 @[simps]
 noncomputable def functorH (n : ℕ) : Sheaf J AddCommGrpCat.{w} ⥤ AddCommGrpCat.{w'} where
   obj F := ↧(H F n)
-  map f := AddCommGrpCat.ofHom (H.map f n)
+  map f := ⇓(H.map f n)
 
 instance (n : ℕ) : (functorH J n).Additive where
 

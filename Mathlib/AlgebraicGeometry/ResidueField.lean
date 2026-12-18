@@ -53,7 +53,7 @@ instance (x : X) : Unique (Spec (X.residueField x)) := inferInstanceAs (Unique (
 
 /-- The residue map from the stalk to the residue field. -/
 def residue (X : Scheme.{u}) (x) : X.presheaf.stalk x ⟶ X.residueField x :=
-  CommRingCat.ofHom (IsLocalRing.residue (X.presheaf.stalk x))
+  ⇓(IsLocalRing.residue (X.presheaf.stalk x))
 
 /-- See `AlgebraicGeometry.IsClosedImmersion.SpecMap_residue` for the stronger result that
 `Spec.map (X.residue x)` is a closed immersion. -/
@@ -79,7 +79,7 @@ map `κ(x) ⟶ K`. -/
 def descResidueField {K : Type u} [Field K] {X : Scheme.{u}} {x : X}
     (f : X.presheaf.stalk x ⟶ ↧K) [IsLocalHom f.hom] :
     X.residueField x ⟶ ↧K :=
-  CommRingCat.ofHom (IsLocalRing.ResidueField.lift (S := K) f.hom)
+  ⇓(IsLocalRing.ResidueField.lift f.hom)
 
 @[reassoc (attr := simp)]
 lemma residue_descResidueField {K : Type u} [Field K] {X : Scheme.{u}} {x}
@@ -123,7 +123,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 a morphism of residue fields in the other direction. -/
 def Hom.residueFieldMap (f : X ⟶ Y) (x : X) :
     Y.residueField (f x) ⟶ X.residueField x :=
-  CommRingCat.ofHom <| IsLocalRing.ResidueField.map (f.stalkMap x).hom
+  ⇓(IsLocalRing.ResidueField.map (f.stalkMap x).hom)
 
 @[reassoc]
 lemma residue_residueFieldMap (x : X) :
@@ -306,21 +306,19 @@ def Spec.residueFieldIso :
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc (attr := simp)]
-lemma Spec.algebraMap_residueFieldIso_inv :
-    CommRingCat.ofHom (algebraMap R _) ≫ (residueFieldIso R x).inv =
-      (Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ x trivial ≫ (Spec R).residue x := by
+lemma Spec.algebraMap_residueFieldIso_inv : ⇓(algebraMap R _) ≫ (residueFieldIso R x).inv =
+    (Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ x trivial ≫ (Spec R).residue x := by
   rw [← Spec.algebraMap_stalkIso_inv_assoc]; rfl
 
 @[reassoc (attr := simp)]
 lemma Spec.residue_residueFieldIso_hom :
     (Spec R).residue x ≫ (residueFieldIso R x).hom =
-      (Spec.stalkIso R x).hom ≫ CommRingCat.ofHom (algebraMap _ _) := rfl
+      (Spec.stalkIso R x).hom ≫ ⇓(algebraMap _ _) := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc (attr := simp)]
 lemma Spec.map_residueFieldIso_inv_eq_fromSpecResidueField :
-    Spec.map (residueFieldIso _ _).inv ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R x.asIdeal.ResidueField)) =
+    Spec.map (residueFieldIso _ _).inv ≫ Spec.map ⇓(algebraMap R x.asIdeal.ResidueField) =
     (Spec R).fromSpecResidueField x := by
   simp only [Scheme.fromSpecResidueField, Spec.fromSpecStalk_eq, ← Spec.map_comp]
   rw [Spec.map_inj]
@@ -333,7 +331,7 @@ lemma Spec.Γevaluation_eq_of_field {k : Type u} [Field k] (x : Spec (.of k)) :
         (Spec.residueFieldIso (.of k) x).inv := by
   have := x.isPrime
   have : (Ideal.algEquivResidueFieldOfField x.asIdeal).toRingEquiv.toCommRingCatIso.hom =
-      CommRingCat.ofHom (algebraMap (CommRingCat.of k) x.asIdeal.ResidueField) := by
+      ⇓(algebraMap k x.asIdeal.ResidueField) := by
     ext a; simp [Ideal.algEquivResidueFieldOfField_apply]
   rw [this, Spec.algebraMap_residueFieldIso_inv, Iso.hom_inv_id_assoc]
   exact ((Spec (.of k)).germ_residue (U := ⊤) x trivial).symm

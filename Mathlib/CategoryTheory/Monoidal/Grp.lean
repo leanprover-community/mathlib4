@@ -142,6 +142,16 @@ instance. -/]
 def ofHom {A B : C} [GrpObj A] [GrpObj B] (f : A ⟶ B) [IsMonHom f] : Grp.mk A ⟶ Grp.mk B :=
   Grp.homMk f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddGrp.ofHom f` as `⇓f`. -/
+@[app_delab AddGrp.ofHom]
+meta def _root_.CategoryTheory.AddGrp.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Grp.ofHom f` as `⇓f`. -/
+@[app_delab Grp.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Constructor for morphisms in `Grp C`. -/
 @[to_additive (attr := simps!) /-- Constructor for morphisms in `AddGrp C`. -/]
 def homMk'' {A B : Grp C} (f : A.X ⟶ B.X)

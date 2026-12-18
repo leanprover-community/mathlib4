@@ -88,16 +88,15 @@ calculate group cohomology. -/
 @[simps! -isSimp]
 def d [Monoid G] (A : Rep k G) (n : ℕ) :
     ModuleCat.of k ((Fin n → G) → A) ⟶ ModuleCat.of k ((Fin (n + 1) → G) → A) :=
-  ModuleCat.ofHom
-  { toFun f g :=
-      A.ρ (g 0) (f fun i => g i.succ) + Finset.univ.sum fun j : Fin (n + 1) =>
-        (-1 : k) ^ ((j : ℕ) + 1) • f (Fin.contractNth j (· * ·) g)
-    map_add' f g := by
-      ext
-      simp [Finset.sum_add_distrib, add_add_add_comm]
-    map_smul' r f := by
-      ext
-      simp [Finset.smul_sum, ← smul_assoc, mul_comm r] }
+  ⇓{ toFun f g :=
+       A.ρ (g 0) (f fun i => g i.succ) + Finset.univ.sum fun j : Fin (n + 1) =>
+         (-1 : k) ^ ((j : ℕ) + 1) • f (Fin.contractNth j (· * ·) g)
+     map_add' f g := by
+       ext
+       simp [Finset.sum_add_distrib, add_add_add_comm]
+     map_smul' r f := by
+       ext
+       simp [Finset.smul_sum, ← smul_assoc, mul_comm r] }
 
 variable [Group G] (A : Rep k G) (n : ℕ)
 

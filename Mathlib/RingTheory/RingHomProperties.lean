@@ -67,8 +67,8 @@ theorem RespectsIso.isLocalization_away_iff (hP : RingHom.RespectsIso @P) {R S :
     (IsLocalization.algEquiv (Submonoid.powers r) _ _).toRingEquiv
   let e₂ : Localization.Away (f r) ≃+* S' :=
     (IsLocalization.algEquiv (Submonoid.powers (f r)) _ _).toRingEquiv
-  refine (hP.cancel_left_isIso e₁.toCommRingCatIso.hom (CommRingCat.ofHom _)).symm.trans ?_
-  refine (hP.cancel_right_isIso (CommRingCat.ofHom _) e₂.toCommRingCatIso.hom).symm.trans ?_
+  refine (hP.cancel_left_isIso e₁.toCommRingCatIso.hom ⇓_).symm.trans ?_
+  refine (hP.cancel_right_isIso ⇓_ e₂.toCommRingCatIso.hom).symm.trans ?_
   rw [← eq_iff_iff]
   congr 1
   -- Porting note: Here, the proof used to have a huge `simp` involving `[anonymous]`, which didn't
@@ -195,18 +195,16 @@ lemma toMorphismProperty_respectsIso_iff :
   · intro X Y Z e f hf
     exact h.left f.hom e.commRingCatIsoToRingEquiv hf
   · intro X Y Z _ _ _ f e hf
-    exact MorphismProperty.RespectsIso.postcomp (toMorphismProperty P)
-      e.toCommRingCatIso.hom (CommRingCat.ofHom f) hf
+    exact MorphismProperty.RespectsIso.postcomp (toMorphismProperty P) e.toCommRingCatIso.hom ⇓f hf
   · intro X Y Z _ _ _ f e
-    exact MorphismProperty.RespectsIso.precomp (toMorphismProperty P)
-      e.toCommRingCatIso.hom (CommRingCat.ofHom f)
+    exact MorphismProperty.RespectsIso.precomp (toMorphismProperty P) e.toCommRingCatIso.hom ⇓f
 
 lemma isStableUnderCobaseChange_toMorphismProperty_iff :
     (toMorphismProperty P).IsStableUnderCobaseChange ↔ IsStableUnderBaseChange P := by
   refine ⟨fun h R S R' S' _ _ _ _ _ _ _ _ _ _ _ hsq hRS ↦ ?_,
       fun h ↦ ⟨fun {R} S R' S' f g f' g' hsq hf ↦ ?_⟩⟩
   · rw [← CommRingCat.isPushout_iff_isPushout] at hsq
-    exact h.of_isPushout (f := CommRingCat.ofHom (algebraMap R S)) hsq.flip hRS
+    exact h.of_isPushout (f := ⇓(algebraMap R S)) hsq.flip hRS
   · algebraize [f.hom, g.hom, f'.hom, g'.hom, f'.hom.comp g.hom]
     have : IsScalarTower R S S' := .of_algebraMap_eq fun x ↦ congr($(hsq.toCommSq.w).hom x)
     have : Algebra.IsPushout R S R' S' := (CommRingCat.isPushout_iff_isPushout.mp hsq).symm

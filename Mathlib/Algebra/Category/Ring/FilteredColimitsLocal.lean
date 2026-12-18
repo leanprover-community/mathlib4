@@ -143,7 +143,7 @@ we don't have the category of local rings.
 @[simps]
 noncomputable def residueFieldFunctor : J ⥤ CommRingCat.{u} where
   obj j := CommRingCat.of <| ResidueField (F.obj j)
-  map f := CommRingCat.ofHom <| ResidueField.map (F.map f).hom
+  map f := ⇓(ResidueField.map (F.map f).hom)
 
 variable (c) in
 /-- The cocone of residue fields from a cocone of local homomorphisms between local rings. -/
@@ -151,7 +151,7 @@ noncomputable def residueFieldCocone' [c_pt : IsLocalRing c.pt]
     [c_ι : ∀ j, IsLocalHom (c.ι.app j).hom] : Cocone (residueFieldFunctor F) where
   pt := CommRingCat.of <| ResidueField c.pt
   ι := {
-    app j := CommRingCat.ofHom <| ResidueField.map (c.ι.app j).hom
+    app j := ⇓(ResidueField.map (c.ι.app j).hom)
     naturality j j' f := by
       simp [residueFieldFunctor, Functor.const, ← ofHom_comp, ← ResidueField.map_comp, ← hom_comp]
   }
@@ -195,7 +195,7 @@ theorem residueField_map_desc_eq_isColimitResidueFieldCocone_desc (hc : IsColimi
     haveI := isLocalRing_of_isColimit F hc
     haveI := isLocalHom_desc F s hc
     ((isColimitResidueFieldCocone F hc).desc (residueFieldCocone' F s)) =
-    CommRingCat.ofHom (ResidueField.map (hc.desc s).hom) := by
+    ⇓(ResidueField.map (hc.desc s).hom) := by
   refine ((isColimitResidueFieldCocone F hc).uniq _ _ fun j ↦ ?_).symm
   simp only [residueFieldCocone', residueFieldCocone, ← hc.fac s j]
   apply (ofHom_comp _ _).symm.trans

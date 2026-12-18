@@ -245,17 +245,17 @@ noncomputable def homEquiv {N : ModuleCat.{w} cR.pt} :
   toFun φ := PresheafOfModules.homMk
     (homEquiv' hcR hcM ((forget₂ _ AddCommGrpCat).map φ).hom)
       ((map_smul_homEquiv'_iff hcR hcM ((forget₂ _ AddCommGrpCat).map φ).hom).2 (by simp))
-  invFun ψ := ModuleCat.ofHom
-    { toFun := (homEquiv' hcR hcM).symm ((toPresheaf _).map ψ)
-      map_add' := by simp
-      map_smul' := by
-        obtain ⟨φ, hφ⟩ := (homEquiv' hcR hcM).surjective ((toPresheaf _).map ψ)
-        simp only [← hφ, AddEquiv.symm_apply_apply, RingHom.id_apply]
-        refine (map_smul_homEquiv'_iff hcR hcM φ).1 (fun U r m ↦ ?_)
-        rw [hφ]
-        erw [toPresheaf_map_app_apply]
-        rw [map_smul]
-        rfl }
+  invFun ψ :=
+    ⇓{ toFun := (homEquiv' hcR hcM).symm ((toPresheaf _).map ψ)
+       map_add' := by simp
+       map_smul' := by
+         obtain ⟨φ, hφ⟩ := (homEquiv' hcR hcM).surjective ((toPresheaf _).map ψ)
+         simp only [← hφ, AddEquiv.symm_apply_apply, RingHom.id_apply]
+         refine (map_smul_homEquiv'_iff hcR hcM φ).1 (fun U r m ↦ ?_)
+         rw [hφ]
+         erw [toPresheaf_map_app_apply]
+         rw [map_smul]
+         rfl }
   left_inv φ := (forget₂ _ AddCommGrpCat).map_injective (by
     ext : 1
     exact (homEquiv' hcR hcM).left_inv ((forget₂ _ AddCommGrpCat).map φ).hom)
@@ -328,7 +328,7 @@ lemma homEquiv_naturality_left {M' : PresheafOfModules.{w} R} {cM' : Cocone M'.p
     (hcM' : IsColimit cM') {N : ModuleCat.{w} cR.pt}
     (φ' : ↧(ModuleColimit hcR hcM') ⟶ N)
     (f : M ⟶ M') :
-    homEquiv hcR hcM (ModuleCat.ofHom (map hcR hcM hcM' f) ≫ φ') =
+    homEquiv hcR hcM (⇓(map hcR hcM hcM' f) ≫ φ') =
       f ≫ homEquiv hcR hcM' φ' := by
   ext U m
   simp only [homEquiv_app_apply, ModuleCat.hom_comp, ModuleCat.hom_ofHom, LinearMap.coe_comp,
@@ -339,8 +339,7 @@ lemma homEquiv_naturality_left {M' : PresheafOfModules.{w} R} {cM' : Cocone M'.p
 lemma homEquiv_naturality_left_symm {M' : PresheafOfModules.{w} R} {cM' : Cocone M'.presheaf}
     (hcM' : IsColimit cM') {N : ModuleCat.{w} cR.pt}
     (f : M ⟶ M') (g : M' ⟶ (constFunctor cR).obj N) :
-    (homEquiv hcR hcM).symm (f ≫ g) =
-      ModuleCat.ofHom (map hcR hcM hcM' f) ≫ (homEquiv hcR hcM').symm g :=
+    (homEquiv hcR hcM).symm (f ≫ g) = ⇓(map hcR hcM hcM' f) ≫ (homEquiv hcR hcM').symm g :=
   (homEquiv hcR hcM).injective (by
     obtain ⟨g, rfl⟩ := (homEquiv hcR hcM').surjective g
     simp [homEquiv_naturality_left])
@@ -354,7 +353,7 @@ over a presheaf of rings `R` on a cofiltered category to the category
 of modules over a colimit of `R`. -/
 noncomputable def colimitFunctor : PresheafOfModules.{w} R ⥤ ModuleCat.{w} cR.pt where
   obj M := ↧(ModuleColimit hcR (colimit.isColimit M.presheaf))
-  map f := ModuleCat.ofHom (ModuleColimit.map _ _ _ f)
+  map f := ⇓(ModuleColimit.map _ _ _ f)
   map_comp f g := by ext : 1; exact (ModuleColimit.comp_map ..).symm
 
 /-- Given a presheaf of rings `R` on a cofiltered category, this is the

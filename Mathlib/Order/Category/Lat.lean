@@ -80,6 +80,11 @@ abbrev Hom.hom {X Y : Lat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Lattice X] [Lattice Y] (f : LatticeHom X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := Lat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Lat.ofHom f` as `⇓f`. -/
+@[app_delab Lat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : Lat.{u}) (f : Hom X Y) :=
@@ -152,7 +157,7 @@ lemma hom_inv_apply {X Y : Lat} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) = s := b
 
 instance hasForgetToPartOrd : HasForget₂ Lat PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom f.hom.toOrderHom
+  forget₂.map f := ⇓f.hom.toOrderHom
 
 /-- Constructs an isomorphism of lattices from an order isomorphism between them. -/
 @[simps]

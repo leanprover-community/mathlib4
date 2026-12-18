@@ -48,18 +48,17 @@ def normalizationDiagram : Y.Opensᵒᵖ ⥤ CommRingCat where
   obj U :=
     letI := (f.app U.unop).hom.toAlgebra
     .of (integralClosure Γ(Y, U.unop) Γ(X, f ⁻¹ᵁ U.unop))
-  map {V U} i :=
-    CommRingCat.ofHom ((X.presheaf.map (homOfLE (f.preimage_mono i.unop.le)).op).hom.restrict
-      _ _ fun x hx ↦ by
-      obtain ⟨U, rfl⟩ := Opposite.op_surjective U
-      obtain ⟨V, rfl⟩ := Opposite.op_surjective V
-      algebraize [(f.app U).hom, (f.app V).hom, (Y.presheaf.map i).hom,
-        (X.presheaf.map (homOfLE (f.preimage_mono i.unop.le)).op).hom,
-        (f.appLE V (f ⁻¹ᵁ U) (f.preimage_mono i.unop.le)).hom]
-      have : IsScalarTower Γ(Y, V) Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := .of_algebraMap_eq' <| by
-        simp [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp]; rfl
-      have : IsScalarTower Γ(Y, V) Γ(X, f ⁻¹ᵁ V) Γ(X, f ⁻¹ᵁ U) := .of_algebraMap_eq' rfl
-      exact (hx.map (IsScalarTower.toAlgHom Γ(Y, V) _ Γ(X, f ⁻¹ᵁ U))).tower_top)
+  map {V U} i := ⇓((X.presheaf.map (homOfLE (f.preimage_mono i.unop.le)).op).hom.restrict
+    _ _ fun x hx ↦ by
+    obtain ⟨U, rfl⟩ := Opposite.op_surjective U
+    obtain ⟨V, rfl⟩ := Opposite.op_surjective V
+    algebraize [(f.app U).hom, (f.app V).hom, (Y.presheaf.map i).hom,
+      (X.presheaf.map (homOfLE (f.preimage_mono i.unop.le)).op).hom,
+      (f.appLE V (f ⁻¹ᵁ U) (f.preimage_mono i.unop.le)).hom]
+    have : IsScalarTower Γ(Y, V) Γ(Y, U) Γ(X, f ⁻¹ᵁ U) := .of_algebraMap_eq' <| by
+      simp [RingHom.algebraMap_toAlgebra, ← CommRingCat.hom_comp]; rfl
+    have : IsScalarTower Γ(Y, V) Γ(X, f ⁻¹ᵁ V) Γ(X, f ⁻¹ᵁ U) := .of_algebraMap_eq' rfl
+    exact (hx.map (IsScalarTower.toAlgHom Γ(Y, V) _ Γ(X, f ⁻¹ᵁ U))).tower_top)
   map_id U := by simp; rfl
   map_comp i j := by
     simp only [← CommRingCat.ofHom_comp]
@@ -71,7 +70,7 @@ def normalizationDiagram : Y.Opensᵒᵖ ⥤ CommRingCat where
 def normalizationDiagramMap : Y.presheaf ⟶ f.normalizationDiagram where
   app U :=
     letI := (f.app U.unop).hom.toAlgebra
-    CommRingCat.ofHom (algebraMap Γ(Y, U.unop) (integralClosure Γ(Y, U.unop) Γ(X, f ⁻¹ᵁ U.unop)))
+    ⇓(algebraMap Γ(Y, U.unop) (integralClosure Γ(Y, U.unop) Γ(X, f ⁻¹ᵁ U.unop)))
   naturality {U V} i := by ext x; exact Subtype.ext congr($(f.naturality i) x)
 
 variable [QuasiCompact f] [QuasiSeparated f]
@@ -162,8 +161,7 @@ set_option backward.defeqAttrib.useBackward true in
 lemma ι_toNormalization (U : Y.affineOpens) :
     letI := (f.app U.val).hom.toAlgebra
     (f ⁻¹ᵁ U.val).ι ≫ f.toNormalization = (f ⁻¹ᵁ U.val).toSpecΓ ≫
-      Spec.map
-        (CommRingCat.ofHom <| integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val) |>.val.toRingHom) ≫
+      Spec.map ⇓(integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val) |>.val.toRingHom) ≫
         f.normalizationOpenCover.f U := by
   rw [← cancel_epi (pullbackRestrictIsoRestrict f U.val).hom, ← Category.assoc]
   trans ((directedCover Y).pullback₁ f).f U ≫ f.toNormalization
@@ -232,14 +230,14 @@ lemma toNormalization_app_preimage (U : Y.affineOpens) :
     let := (f.app U.val).hom.toAlgebra
     dsimp% f.toNormalization.app (f.fromNormalization ⁻¹ᵁ ↑U) =
       (f.normalizationObjIso U.property).hom ≫
-      CommRingCat.ofHom (integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
+      ⇓(integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
       X.presheaf.map (eqToHom (by simp [← Scheme.Hom.comp_preimage])).op := by
   let := (f.app U.val).hom.toAlgebra
   dsimp [normalizationObjIso]
   change _ = f.normalization.presheaf.map (eqToHom (by simp [fromNormalization_preimage])).op ≫
       ((f.normalizationOpenCover.f U).appIso _).hom ≫
       (Scheme.ΓSpecIso _).hom ≫
-      CommRingCat.ofHom (integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
+      ⇓(integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
       X.presheaf.map (eqToHom (by simp [← Scheme.Hom.comp_preimage])).op
   have H : f.toNormalization ⁻¹ᵁ f.fromNormalization ⁻¹ᵁ U =
       (f ⁻¹ᵁ U).ι ''ᵁ (((f ⁻¹ᵁ U).ι ≫ f.toNormalization) ⁻¹ᵁ f.fromNormalization ⁻¹ᵁ U) := by
@@ -252,15 +250,13 @@ lemma toNormalization_app_preimage (U : Y.affineOpens) :
     ← Functor.map_comp_assoc, eqToHom_map (TopologicalSpace.Opens.map _), eqToHom_trans]
   congr 1
   rw [← IsIso.eq_inv_comp, ← Functor.map_inv, inv_eqToHom]
-  simp [← Functor.map_comp, Scheme.Opens.toSpecΓ_appTop,
-    ΓSpecIso_naturality_assoc (CommRingCat.ofHom _)]
+  simp [← Functor.map_comp, Scheme.Opens.toSpecΓ_appTop, ΓSpecIso_naturality_assoc ⇓_]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma fromNormalization_app {U : Y.Opens} (hU : IsAffineOpen U) :
-    f.fromNormalization.app U = CommRingCat.ofHom (algebraMap _ _) ≫
-      (f.normalizationObjIso hU).inv := by
+    f.fromNormalization.app U = ⇓(algebraMap _ _) ≫ (f.normalizationObjIso hU).inv := by
   let := (f.app U).hom.toAlgebra
   have : IsIso (((normalizationOpenCover f).f ⟨U, hU⟩).app (f.fromNormalization ⁻¹ᵁ U)) :=
     Scheme.Hom.isIso_app _ _ (by simp [← fromNormalization_preimage])
@@ -277,7 +273,7 @@ lemma fromNormalization_app {U : Y.Opens} (hU : IsAffineOpen U) :
 
 lemma normalizationObjIso_hom_val {U : Y.Opens} (hU : IsAffineOpen U) :
     letI := (f.app U).hom.toAlgebra
-    (f.normalizationObjIso hU).hom ≫ CommRingCat.ofHom (Subalgebra.val _).toRingHom =
+    (f.normalizationObjIso hU).hom ≫ ⇓(Subalgebra.val _).toRingHom =
     f.toNormalization.appLE _ _ (by simp [← Scheme.Hom.comp_preimage]) := by
   rw [appLE, f.toNormalization_app_preimage ⟨U, hU⟩, Category.assoc]
   simp [← Functor.map_comp]
@@ -295,8 +291,7 @@ instance [IsIntegralHom f] : IsIso f.toNormalization := by
   rw [← MorphismProperty.cancel_left_of_respectsIso (.isomorphisms _)
     (e ≪≫ (U.property.preimage f).isoSpec).inv]
   let := (f.app U.val).hom.toAlgebra
-  convert_to! IsIso (Spec.map (CommRingCat.ofHom
-      (integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val)).val.toRingHom))
+  convert_to! IsIso (Spec.map ⇓(integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val)).val.toRingHom)
   · rw [← cancel_mono (f.normalizationOpenCover.f U),
       ← cancel_epi (U.property.preimage f).isoSpec.hom]
     simp [e, -Iso.cancel_iso_hom_left, IsAffineOpen.isoSpec_hom,
@@ -379,8 +374,8 @@ noncomputable
 def normalizationDesc (H : f = f₁ ≫ f₂) : f.normalization ⟶ T := by
   refine colimit.desc _
     { pt := _
-      ι.app U := Spec.map (CommRingCat.ofHom ((f₁.appLE _ _ (by simp [H])).hom.codRestrict _
-        fun x ↦ ?_)) ≫ (U.property.preimage f₂).fromSpec,
+      ι.app U := Spec.map ⇓((f₁.appLE _ _ (by simp [H])).hom.codRestrict _
+        fun x ↦ ?_) ≫ (U.property.preimage f₂).fromSpec,
       ι.naturality := ?_ }
   · algebraize [(f.app U.val).hom, (f₂.app U.val).hom,
       (f₁.appLE (f₂ ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) (by simp [H])).hom]
@@ -453,7 +448,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
   let f₀ := toNormalization f ≫ f₁
   have hf₀ : f₀ = toNormalization f ≫ f₂ := H₁
   refine eq_of_SpecMap_comp_eq_of_isAffineOpen
-    (CommRingCat.ofHom (integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val)).val.toRingHom)
+    ⇓(integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val)).val.toRingHom
     Subtype.val_injective _ (U.property.preimage g) ?_ ?_ ?_
   · simp only [← Scheme.Hom.comp_preimage, Category.assoc, hf₁, ι_fromNormalization]; simp
   · simp only [← Scheme.Hom.comp_preimage, Category.assoc, hf₂, ι_fromNormalization]; simp
@@ -634,8 +629,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
   let e : Γ(Y, V) ⊗[Γ(S, U)] Γ(X, f ⁻¹ᵁ U) ≃ₐ[Γ(Y, V)] Γ(pullback f g, pullback.snd f g ⁻¹ᵁ V) :=
     .ofCommutes e₀.commRingCatIsoToRingEquiv
       fun r ↦ by
-        change (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom ≫ e₀.hom) r =
-          (pullback.snd f g).app V r
+        change (⇓Algebra.TensorProduct.includeLeftRingHom ≫ e₀.hom) r = (pullback.snd f g).app V r
         congr 2
         simp [e₀, pushout.inr_desc_assoc, Scheme.Hom.app_eq_appLE]
   let ψ : Γ(Y, V) ⊗[Γ(S, U)] integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U) →ₐ[Γ(Y, V)]
@@ -645,7 +639,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
     TensorProduct.toIntegralClosure_bijective_of_smooth
   let φ : pushout (f.fromNormalization.app U) (g.appLE U V hVU) ⟶
       Γ((pullback.snd f g).normalization, f.normalizationPullback g ⁻¹ᵁ W) :=
-    pushout.map _ _ (CommRingCat.ofHom (algebraMap Γ(S, U) (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U))))
+    pushout.map _ _ ⇓(algebraMap Γ(S, U) (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)))
       (g.appLE U V hVU) (f.normalizationObjIso hU).hom (𝟙 _) (𝟙 _)
       (by simp [Scheme.Hom.fromNormalization_app _ hU]) (by simp) ≫
     (CommRingCat.isPushout_tensorProduct ..).flip.isoPushout.inv ≫
@@ -665,19 +659,19 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
     have : Mono (CommRingCat.ofHom (integralClosure Γ(Y, V)
         Γ(pullback f g, pullback.snd f g ⁻¹ᵁ V)).val.toRingHom) :=
       ConcreteCategory.mono_of_injective _ Subtype.val_injective
-    rw [← cancel_mono (CommRingCat.ofHom (Subalgebra.val _).toRingHom)]
+    rw [← cancel_mono ⇓(Subalgebra.val _).toRingHom]
     simp only [Category.assoc, Scheme.Hom.normalizationObjIso_hom_val, Scheme.Hom.appLE_comp_appLE,
       Scheme.Hom.toNormalization_normalizationPullback_fst, ← CommRingCat.ofHom_comp]
     have H : pullback.snd f g ⁻¹ᵁ V ≤ pullback.fst f g ⁻¹ᵁ f ⁻¹ᵁ U := by
       rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
       exact Scheme.Hom.preimage_mono _ hVU
-    trans (f.normalizationObjIso hU).hom ≫ CommRingCat.ofHom
-        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val.toRingHom ≫ (pullback.fst f g).appLE _ _ H
+    trans (f.normalizationObjIso hU).hom ≫
+        ⇓(integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val.toRingHom ≫ (pullback.fst f g).appLE _ _ H
     · rw [reassoc_of% Scheme.Hom.normalizationObjIso_hom_val, Scheme.Hom.appLE_comp_appLE]
     · congr 1
       ext x
       change (pullback.fst f g).appLE _ _ H x = _
-      trans (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom ≫ e₀.hom) x
+      trans (⇓Algebra.TensorProduct.includeRight.toRingHom ≫ e₀.hom) x
       · congr 2; simp [e₀, pushout.inl_desc_assoc]
       · simp [ψ, toIntegralClosure, e]; rfl
   · dsimp [φ]

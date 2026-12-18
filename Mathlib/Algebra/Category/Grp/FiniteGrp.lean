@@ -72,7 +72,17 @@ def of (G : Type u) [Group G] [Finite G] : FiniteGrp where
 @[to_additive
 /-- The morphism in `FiniteAddGrp`, induced from a morphism of the category `AddGrpCat` -/]
 def ofHom {X Y : Type u} [Group X] [Finite X] [Group Y] [Finite Y] (f : X →* Y) : of X ⟶ of Y :=
-  InducedCategory.homMk (GrpCat.ofHom f)
+  InducedCategory.homMk ⇓f
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FiniteAddGrp.ofHom f` as `⇓f`. -/
+@[app_delab FiniteAddGrp.ofHom]
+meta def _root_.FiniteAddGrp.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FiniteGrp.ofHom f` as `⇓f`. -/
+@[app_delab FiniteGrp.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
 
 @[to_additive]
 lemma ofHom_apply {X Y : Type u} [Group X] [Finite X] [Group Y] [Finite Y] (f : X →* Y) (x : X) :

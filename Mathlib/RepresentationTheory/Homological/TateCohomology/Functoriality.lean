@@ -49,8 +49,8 @@ noncomputable def cochainsMap (e : G ≃* H) (φ : M ⟶ res e N) :
     (tateComplexConnectData M).cochainComplex ⟶ (tateComplexConnectData N).cochainComplex :=
   (tateComplexConnectData M).map (tateComplexConnectData N)
     (groupHomology.chainsMap e φ)
-    (groupCohomology.cochainsMap e.symm.toMonoidHom (Rep.ofHom ⟨φ.hom.toLinearMap, fun h ↦ by
-      simpa using φ.hom.isIntertwining' (e.symm h)⟩)) <| by
+    (groupCohomology.cochainsMap e.symm.toMonoidHom ⇓⟨φ.hom.toLinearMap, fun h ↦ by
+      simpa using φ.hom.isIntertwining' (e.symm h)⟩) <| by
   ext f0 (m : M)
   simpa [tateNorm_eq, cochainsMap_f, Representation.norm, hom_comm_apply φ _ m] using
     Finset.sum_equiv e.symm (by simp) (by simp)
@@ -102,9 +102,9 @@ See `mapIso'` for the version taking an equivalence of representations. -/
 noncomputable def mapIso (e : G ≃* H) (e' : M.V ≃ₗ[R] N.V)
     (he : ∀ (g : G), e' ∘ₗ M.ρ g = N.ρ (e g) ∘ₗ e') (n : ℤ) :
     tateCohomology M n ≅ tateCohomology N n where
-  hom := map e (Rep.ofHom ⟨e', by simp [he]⟩) n
-  inv := map e.symm (Rep.ofHom ⟨e'.symm, e.surjective.forall.mpr fun g ↦ by
-    simpa using e'.isIntertwining_symm_isIntertwining (σ := N.ρ.comp e) he g⟩) n
+  hom := map e ⇓⟨e', by simp [he]⟩ n
+  inv := map e.symm ⇓⟨e'.symm, e.surjective.forall.mpr fun g ↦ by
+    simpa using e'.isIntertwining_symm_isIntertwining (σ := N.ρ.comp e) he g⟩ n
   hom_inv_id := by
     rw [← map_comp, ← map_id]
     exact map_congr e.self_trans_symm (by simp) n
@@ -118,9 +118,9 @@ See `mapIso` for the version taking a linear equivalence compatible with the act
 @[simps]
 noncomputable def mapIso' (e : G ≃* H) (e' : M.ρ.Equiv (res e N).ρ) (n : ℤ) :
     tateCohomology M n ≅ tateCohomology N n where
-  hom := map e (Rep.ofHom e'.toIntertwiningMap) n
-  inv := map e.symm (Rep.ofHom ⟨e'.symm.toLinearMap, fun h ↦ by
-    simpa using e'.symm.isIntertwining' (e.symm h)⟩) n
+  hom := map e ⇓e'.toIntertwiningMap n
+  inv := map e.symm ⇓⟨e'.symm.toLinearMap, fun h ↦ by
+    simpa using e'.symm.isIntertwining' (e.symm h)⟩ n
   hom_inv_id := by
     rw [← map_comp, ← map_id]
     exact map_congr e.self_trans_symm (by simp [← Representation.Equiv.toLinearMap_trans]) n

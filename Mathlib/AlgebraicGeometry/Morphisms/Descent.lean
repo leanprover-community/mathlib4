@@ -102,8 +102,7 @@ lemma of_pullback_fst_Spec_of_codescendsAlong [P.RespectsIso]
   obtain ⟨φ, rfl⟩ := Spec.map_surjective g
   obtain ⟨ψ, rfl⟩ := Spec.map_surjective f
   algebraize [φ.hom, ψ.hom]
-  replace hf : P (pullback.fst (Spec.map <| CommRingCat.ofHom <| algebraMap R T)
-    (Spec.map <| CommRingCat.ofHom <| algebraMap R S)) := hf
+  replace hf : P (pullback.fst (Spec.map ⇓(algebraMap R T)) (Spec.map ⇓(algebraMap R S))) := hf
   rw [H₂]
   refine hQQ'.algebraMap_tensorProduct (R := R) (S := T) (T := S) _ (H₁ h) ?_
   rwa [← pullbackSpecIso_hom_fst R T S, P.cancel_left_of_respectsIso, H₂] at hf

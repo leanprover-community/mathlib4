@@ -105,6 +105,11 @@ abbrev ofHom {X Y : Type v}
     (f : X →L[R] Y) : of R X ⟶ of R Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `TopModuleCat.ofHom f` as `⇓f`. -/
+@[app_delab TopModuleCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp] lemma hom_ofHom {X Y : Type v}
     [AddCommGroup X] [Module R X] [TopologicalSpace X] [ContinuousAdd X] [ContinuousSMul R X]
     [AddCommGroup Y] [Module R Y] [TopologicalSpace Y] [ContinuousAdd Y] [ContinuousSMul R Y]
@@ -187,12 +192,12 @@ instance (M : TopModuleCat R) : IsTopologicalAddGroup M := M.isTopologicalAddGro
 instance : HasForget₂ (TopModuleCat R) (ModuleCat R) where
   forget₂ :=
   { obj M := ↧M
-    map φ := ModuleCat.ofHom φ.hom }
+    map φ := ⇓φ.hom }
 
 instance : HasForget₂ (TopModuleCat R) TopCat where
   forget₂ :=
   { obj M := ↧M
-    map φ := TopCat.ofHom ⟨φ, φ.hom'.cont⟩ }
+    map φ := ⇓⟨φ, φ.hom'.cont⟩ }
 
 instance : (forget₂ (TopModuleCat R) TopCat).ReflectsIsomorphisms where
   reflects {X Y} f hf := by
@@ -451,8 +456,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable
 def freeAdj : free.{max v u} R ⊣ forget₂ (TopModuleCat.{max v u} R) TopCat.{max v u} where
   unit :=
-  { app X := TopCat.ofHom ⟨(Finsupp.single · 1),
-      continuous_iff_coinduced_le.mpr (le_sInf fun _ h ↦ h.2.2)⟩,
+  { app X := ⇓⟨(Finsupp.single · 1), continuous_iff_coinduced_le.mpr (le_sInf fun _ h ↦ h.2.2)⟩,
     naturality {X Y} f := by ext x; simp [freeMap_map] }
   counit :=
   { app X := ConcreteCategory.ofHom (C := TopModuleCat R) ⟨Finsupp.lift _ R X id, by
@@ -490,7 +494,7 @@ continuous `R`-linear endomorphisms of `M`. -/
 def endRingEquiv (M : TopModuleCat R) :
     End M ≃+* (M →L[R] M) where
   toFun f := TopModuleCat.Hom.hom f.asHom
-  invFun f := .of (TopModuleCat.ofHom f)
+  invFun f := .of ⇓f
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 

@@ -318,15 +318,15 @@ variable (M) in
 /-- If `M` is an additive monoid object, then `Hom(-, M)` is a presheaf of additive monoids. -/]
 def yonedaMonObj : Cᵒᵖ ⥤ MonCat.{v} where
   obj X := ↧(unop X ⟶ M)
-  map {X Y₂} φ := MonCat.ofHom
-    { toFun := (φ.unop ≫ ·)
-      map_one' := by
-        change φ.unop ≫ toUnit _ ≫ η = toUnit _ ≫ η
-        rw [← Category.assoc, toUnit_unique (φ.unop ≫ toUnit _)]
-      map_mul' f₁ f₂ := by
-        change φ.unop ≫ lift f₁ f₂ ≫ μ = lift (φ.unop ≫ f₁) (φ.unop ≫ f₂) ≫ μ
-        rw [← Category.assoc]
-        cat_disch }
+  map {X Y₂} φ :=
+    ⇓{ toFun := (φ.unop ≫ ·)
+       map_one' := by
+         change φ.unop ≫ toUnit _ ≫ η = toUnit _ ≫ η
+         rw [← Category.assoc, toUnit_unique (φ.unop ≫ toUnit _)]
+       map_mul' f₁ f₂ := by
+         change φ.unop ≫ lift f₁ f₂ ≫ μ = lift (φ.unop ≫ f₁) (φ.unop ≫ f₂) ≫ μ
+         rw [← Category.assoc]
+         cat_disch }
   map_id _ := MonCat.hom_ext (MonoidHom.ext Category.id_comp)
   map_comp _ _ := MonCat.hom_ext (MonoidHom.ext (Category.assoc _ _))
 
@@ -356,7 +356,7 @@ def yonedaMonObjIsoOfRepresentableBy
 def yonedaMon : Mon C ⥤ Cᵒᵖ ⥤ MonCat.{v} where
   obj M := yonedaMonObj M.X
   map ψ :=
-  { app _ := MonCat.ofHom <| IsMonHom.monoidHom _ _
+  { app _ := ⇓(IsMonHom.monoidHom _ _)
     naturality {_ _} φ := MonCat.hom_ext <| MonoidHom.ext fun f ↦ Category.assoc φ.unop f ψ.hom }
   map_id _ := NatTrans.ext <| funext fun _ ↦ MonCat.hom_ext IsMonHom.monoidHom_id
   map_comp _ _ := NatTrans.ext <| funext fun _ ↦ MonCat.hom_ext <| IsMonHom.monoidHom_comp _ _

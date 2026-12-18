@@ -91,7 +91,7 @@ lemma mk_SpecMap {R S : CommRingCat.{u}} {f : R ⟶ S}
 
 lemma of_isLocalization {R S : Type u} [CommRing R] (M : Submonoid R) [CommRing S]
     [Algebra R S] [IsLocalization M S] :
-    IsPreimmersion (Spec.map (CommRingCat.ofHom <| algebraMap R S)) :=
+    IsPreimmersion (Spec.map ⇓(algebraMap R S)) :=
   IsPreimmersion.mk_SpecMap
     (PrimeSpectrum.localization_comap_isEmbedding (R := R) S M)
     (RingHom.surjectiveOnStalks_of_isLocalization (M := M) S)

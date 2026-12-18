@@ -119,6 +119,11 @@ abbrev ofHom {X Y : Type v} [AddCommMonoid X] [Module R X] [AddCommMonoid Y] [Mo
     (f : X →ₗ[R] Y) : of R X ⟶ of R Y :=
   ConcreteCategory.ofHom (C := SemimoduleCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `SemimoduleCat.ofHom f` as `⇓f`. -/
+@[app_delab SemimoduleCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : SemimoduleCat.{v} R) (f : Hom A B) :=
   f.hom
@@ -205,7 +210,7 @@ lemma forget_obj {M : SemimoduleCat.{v} R} : ((forget (SemimoduleCat.{v} R)).obj
 instance hasForgetToAddCommMonoid : HasForget₂ (SemimoduleCat R) AddCommMonCat where
   forget₂ :=
     { obj := fun M => ↧M
-      map := fun f => AddCommMonCat.ofHom f.hom.toAddMonoidHom }
+      map f := ⇓f.hom.toAddMonoidHom }
 
 @[simp]
 theorem forget₂_obj (X : SemimoduleCat R) :
@@ -218,7 +223,7 @@ theorem forget₂_obj_moduleCat_of (X : Type v) [AddCommMonoid X] [Module R X] :
 
 @[simp]
 theorem forget₂_map (X Y : SemimoduleCat R) (f : X ⟶ Y) :
-    (forget₂ (SemimoduleCat R) AddCommMonCat).map f = AddCommMonCat.ofHom f.hom :=
+    (forget₂ (SemimoduleCat R) AddCommMonCat).map f = ⇓f.hom :=
   rfl
 
 instance : Inhabited (SemimoduleCat R) :=

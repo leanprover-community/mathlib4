@@ -115,6 +115,16 @@ abbrev Hom.hom {X Y : GrpCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Group X] [Group Y] (f : X →* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := GrpCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddGrpCat.ofHom f` as `⇓f`. -/
+@[app_delab AddGrpCat.ofHom]
+meta def _root_.AddGrpCat.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `GrpCat.ofHom f` as `⇓f`. -/
+@[app_delab GrpCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : GrpCat.{u}) (f : Hom X Y) :=
@@ -200,11 +210,11 @@ instance : Inhabited GrpCat :=
 @[to_additive hasForgetToAddMonCat]
 instance hasForgetToMonCat : HasForget₂ GrpCat MonCat where
   forget₂.obj X := ↧X
-  forget₂.map f := MonCat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 @[to_additive (attr := simp)] lemma forget₂_map_ofHom {X Y : Type u} [Group X] [Group Y]
     (f : X →* Y) :
-    (forget₂ GrpCat MonCat).map (ofHom f) = MonCat.ofHom f := rfl
+    (forget₂ GrpCat MonCat).map (ofHom f) = ⇓f := rfl
 
 @[to_additive (attr := simp)] lemma forget₂_map {R S : GrpCat} (f : R ⟶ S) (x) :
     (forget₂ GrpCat MonCat).map f x = f x := rfl
@@ -252,8 +262,7 @@ example {R S : GrpCat} (i : R ⟶ S) (r : R) (h : r = 1) : i r = 1 := by simp [h
   /-- Universe lift functor for additive groups. -/]
 def uliftFunctor : GrpCat.{v} ⥤ GrpCat.{max v u} where
   obj X := ↧(ULift.{u, v} X)
-  map {_ _} f := GrpCat.ofHom <|
-    MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom
+  map {_ _} f := ⇓(MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom)
   map_id X := by rfl
   map_comp {X Y Z} f g := by rfl
 
@@ -345,6 +354,16 @@ abbrev Hom.hom {X Y : CommGrpCat.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [CommGroup X] [CommGroup Y] (f : X →* Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := CommGrpCat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AddCommGrpCat.ofHom f` as `⇓f`. -/
+@[app_delab AddCommGrpCat.ofHom]
+meta def _root_.AddCommGrpCat.delabOfHom : Delab := CategoryTheory.delabOfHom
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommGrpCat.ofHom f` as `⇓f`. -/
+@[app_delab CommGrpCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 @[to_additive /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/]
 def Hom.Simps.hom (X Y : CommGrpCat.{u}) (f : Hom X Y) :=
@@ -430,11 +449,11 @@ lemma hom_inv_apply {X Y : CommGrpCat} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) =
 @[to_additive]
 instance hasForgetToGroup : HasForget₂ CommGrpCat GrpCat where
   forget₂.obj X := ↧X
-  forget₂.map f := GrpCat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 @[to_additive (attr := simp)] lemma forget₂_grp_map_ofHom {X Y : Type u} [CommGroup X] [CommGroup Y]
     (f : X →* Y) :
-    (forget₂ CommGrpCat GrpCat).map (ofHom f) = GrpCat.ofHom f := rfl
+    (forget₂ CommGrpCat GrpCat).map (ofHom f) = ⇓f := rfl
 
 @[to_additive (attr := simp)] lemma forget₂_map {R S : CommGrpCat} (f : R ⟶ S) (x) :
     (forget₂ CommGrpCat GrpCat).map f x = f x := rfl
@@ -461,11 +480,11 @@ instance : (forget₂ CommGrpCat.{u} GrpCat).Full :=
 @[to_additive hasForgetToAddCommMonCat]
 instance hasForgetToCommMonCat : HasForget₂ CommGrpCat CommMonCat where
   forget₂.obj X := ↧X
-  forget₂.map f := CommMonCat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 @[to_additive (attr := simp)] lemma forget₂_commMonCat_map_ofHom {X Y : Type u}
     [CommGroup X] [CommGroup Y] (f : X →* Y) :
-    (forget₂ CommGrpCat CommMonCat).map (ofHom f) = CommMonCat.ofHom f := rfl
+    (forget₂ CommGrpCat CommMonCat).map (ofHom f) = ⇓f := rfl
 
 @[to_additive]
 instance : Coe CommGrpCat.{u} CommMonCat.{u} where coe := (forget₂ CommGrpCat CommMonCat).obj
@@ -494,8 +513,7 @@ example {R S : CommGrpCat} (i : R ⟶ S) (r : R) (h : r = 1) : i r = 1 := by sim
   /-- Universe lift functor for additive commutative groups. -/]
 def uliftFunctor : CommGrpCat.{v} ⥤ CommGrpCat.{max v u} where
   obj X := ↧(ULift.{u, v} X)
-  map {_ _} f := CommGrpCat.ofHom <|
-    MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom
+  map {_ _} f := ⇓(MulEquiv.ulift.symm.toMonoidHom.comp <| f.hom.comp MulEquiv.ulift.toMonoidHom)
   map_id X := by rfl
   map_comp {X Y Z} f g := by rfl
 
@@ -533,8 +551,8 @@ end AddCommGrpCat
 /-- Build an isomorphism in the category `GrpCat` from a `MulEquiv` between `Group`s. -/
 @[to_additive (attr := simps)]
 def MulEquiv.toGrpIso {X Y : GrpCat} (e : X ≃* Y) : X ≅ Y where
-  hom := GrpCat.ofHom e.toMonoidHom
-  inv := GrpCat.ofHom e.symm.toMonoidHom
+  hom := ⇓e.toMonoidHom
+  inv := ⇓e.symm.toMonoidHom
 
 /-- Build an isomorphism in the category `AddGrpCat` from an `AddEquiv` between `AddGroup`s. -/
 add_decl_doc AddEquiv.toAddGrpIso
@@ -543,8 +561,8 @@ add_decl_doc AddEquiv.toAddGrpIso
 between `CommGroup`s. -/
 @[to_additive (attr := simps)]
 def MulEquiv.toCommGrpIso {X Y : CommGrpCat} (e : X ≃* Y) : X ≅ Y where
-  hom := CommGrpCat.ofHom e.toMonoidHom
-  inv := CommGrpCat.ofHom e.symm.toMonoidHom
+  hom := ⇓e.toMonoidHom
+  inv := ⇓e.symm.toMonoidHom
 
 /-- Build an isomorphism in the category `AddCommGrpCat` from an `AddEquiv`
 between `AddCommGroup`s. -/
@@ -597,14 +615,14 @@ namespace CategoryTheory.Aut
 /-- The (bundled) group of automorphisms of a type is isomorphic to the (bundled) group
 of permutations. -/
 def isoPerm {α : Type u} : GrpCat.of (Aut α) ≅ GrpCat.of (Equiv.Perm α) where
-  hom := GrpCat.ofHom
-    { toFun g := g.asIso.toEquiv
-      map_one' := by aesop
-      map_mul' := by aesop }
-  inv := GrpCat.ofHom
-    { toFun g := .of g.toIso
-      map_one' := by aesop
-      map_mul' := by aesop }
+  hom :=
+    ⇓{ toFun g := g.asIso.toEquiv
+       map_one' := by aesop
+       map_mul' := by aesop }
+  inv :=
+    ⇓{ toFun g := .of g.toIso
+       map_one' := by aesop
+       map_mul' := by aesop }
 
 /-- The (unbundled) group of automorphisms of a type is `MulEquiv` to the (unbundled) group
 of permutations. -/

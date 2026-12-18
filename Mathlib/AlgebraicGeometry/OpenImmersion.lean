@@ -320,20 +320,20 @@ def IsOpenImmersion.opensEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion
 namespace Scheme
 
 instance isOpenImmersion_SpecMap_localizationAway {R : CommRingCat.{u}} (f : R) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))) := by
+    IsOpenImmersion (Spec.map ⇓(algebraMap R (Localization.Away f))) := by
   apply SheafedSpace.IsOpenImmersion.of_stalk_iso (H := ?_)
   · exact (PrimeSpectrum.localization_away_isOpenEmbedding (Localization.Away f) f :)
   · intro x
     exact isIso_specMap_stalkMap_localization R (Submonoid.powers f) x
 
 instance {R} [CommRing R] (f : R) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))) :=
+    IsOpenImmersion (Spec.map ⇓(algebraMap R (Localization.Away f))) :=
   isOpenImmersion_SpecMap_localizationAway (R := ↧R) f
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma Hom.opensRange_localizationAway {R : CommRingCat.{u}} (g : R) :
-    (Spec.map <| CommRingCat.ofHom <| algebraMap R (Localization.Away g)).opensRange =
+    (Spec.map ⇓(algebraMap R (Localization.Away g))).opensRange =
       PrimeSpectrum.basicOpen g := by
   rw [SetLike.ext'_iff]
   exact PrimeSpectrum.localization_away_comap_range _ g
@@ -361,7 +361,7 @@ theorem exists_affine_mem_range_and_range_subset
   obtain ⟨_, ⟨_, ⟨r : R, rfl⟩, rfl⟩, hr, hr'⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open this (Opens.is_open' _)
   let f : Spec ↧(Localization.Away r) ⟶ X :=
-    Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away r))) ≫ ⟨e.inv ≫ X.ofRestrict _⟩
+    Spec.map ⇓(algebraMap R (Localization.Away r)) ≫ ⟨e.inv ≫ X.ofRestrict _⟩
   refine ⟨↧(Localization.Away r), f, inferInstance, ?_⟩
   rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
   erw [PrimeSpectrum.localization_away_comap_range (Localization.Away r) r]

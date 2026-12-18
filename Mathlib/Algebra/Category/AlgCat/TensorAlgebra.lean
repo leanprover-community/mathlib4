@@ -35,7 +35,7 @@ namespace AlgCat
 @[simps]
 def tensorAlgebra (R : Type u) [CommRing R] : ModuleCat.{w} R ⥤ AlgCat.{max u w} R where
   obj M := ↧(TensorAlgebra R M)
-  map f := AlgCat.ofHom (TensorAlgebra.lift _ (TensorAlgebra.ι _ ∘ₗ f.hom))
+  map f := ⇓(TensorAlgebra.lift _ (TensorAlgebra.ι _ ∘ₗ f.hom))
 
 variable (R : Type u) [CommRing R]
 
@@ -45,8 +45,8 @@ set_option backward.defeqAttrib.useBackward true in
 `ModuleCat R`. -/
 @[simps]
 def tensorAlgebraAdj : tensorAlgebra.{u} R ⊣ forget₂ (AlgCat.{u} R) (ModuleCat.{u} R) where
-  unit.app M := ModuleCat.ofHom (TensorAlgebra.ι _)
-  counit.app A := AlgCat.ofHom (TensorAlgebra.lift R .id)
+  unit.app M := ⇓(TensorAlgebra.ι _)
+  counit.app A := ⇓(TensorAlgebra.lift R .id)
   counit.naturality _ _ _ := by
     ext : 1
     apply TensorAlgebra.hom_ext
