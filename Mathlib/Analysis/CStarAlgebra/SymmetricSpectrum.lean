@@ -28,7 +28,11 @@ namespace IsSymmetricStarRing
 open Complex Polynomial
 open scoped TensorProduct
 
-/- This may seem overly general, but the advantage is that we can choose `f` to be the identity to
+/- If `a` is a selfadjoint element of a symmetric star `𝕜`-algebra `A`, and `f : A → B` is a
+non-unital `𝕜`-algebra homomorphism into a unital `ℂ`-algebra `B`, then the `ℂ`-spectrum of `f a`
+is real.
+
+This may seem overly general, but the advantage is that we can choose `f` to be the identity to
 get the result over `ℂ`, or else choose `f` to be the inclusion `a ↦ 1 ⊗ₜ[𝕜] a : A → ℂ ⊗[𝕜] A`
 to get the result over `ℝ`. -/
 theorem spectrumRestricts_map {𝕜 F A B : Type*} [RCLike 𝕜] [Algebra 𝕜 ℂ] [IsScalarTower ℝ 𝕜 ℂ]
