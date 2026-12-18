@@ -122,7 +122,6 @@ def fixedPointsMulEquivQuotientMulActionHom (M : Type*) [Monoid M] [MulDistribMu
     induction q using QuotientGroup.induction_on
     simp
 
-@[simp]
 theorem coe_fixedPointsMulEquivQuotientMulActionHom (M : Type*) [Monoid M]
     [MulDistribMulAction G M] :
     ⇑(fixedPointsMulEquivQuotientMulActionHom H M) = fixedPointsEquivQuotientMulActionHom H :=
@@ -137,7 +136,6 @@ def fixedPointsAddEquivQuotientMulActionHom (M : Type*) [AddMonoid M] [DistribMu
     induction q using QuotientGroup.induction_on
     simp
 
-@[simp]
 theorem coe_fixedPointsAddEquivQuotientMulActionHom (M : Type*) [AddMonoid M]
     [DistribMulAction G M] :
     ⇑(fixedPointsAddEquivQuotientMulActionHom H M) = fixedPointsEquivQuotientMulActionHom H :=
@@ -157,21 +155,20 @@ variable (M : Type*) [CommMonoid M] [MulDistribMulAction G M]
 
 /-- The relative norm `x ↦ ∏_{gH ∈ G ⧸ H} g • x` from `H`-fixed points to `G`-fixed points. -/
 def relNorm : fixedPoints H M →* fixedPoints G M where
-  toFun x := ⟨∏ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q,
+  toFun x := ⟨∏ q : G ⧸ H, fixedPointsMulEquivQuotientMulActionHom H M x q,
     mem_fixedPoints.mpr fun g ↦ by
       rw [Finset.smul_prod']
       exact Fintype.prod_equiv (toPerm g) _ _ fun q ↦
-        (map_smul (fixedPointsEquivQuotientMulActionHom H x) g q).symm⟩
+        (map_smul (fixedPointsMulEquivQuotientMulActionHom H M x) g q).symm⟩
   map_one' := by
     ext
-    simpa using congr(∏ q, $(map_one (fixedPointsMulEquivQuotientMulActionHom H M)) q)
+    simp
   map_mul' x y := by
     ext
-    simpa [Finset.prod_mul_distrib] using
-      congr(∏ q, $(map_mul (fixedPointsMulEquivQuotientMulActionHom H M) x y) q)
+    simp [Finset.prod_mul_distrib]
 
 theorem coe_relNorm_apply (x : fixedPoints H M) :
-    relNorm H M x = ∏ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q :=
+    relNorm H M x = ∏ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q := by
   rfl
 
 theorem coe_relNorm_eq_pow_of_mem_fixedPoints (x : fixedPoints H M)
@@ -186,21 +183,20 @@ variable (M : Type*) [AddCommMonoid M] [DistribMulAction G M]
 
 /-- The relative trace `x ↦ ∑_{gH ∈ G ⧸ H} g • x` from `H`-fixed points to `G`-fixed points. -/
 def relTrace : fixedPoints H M →+ fixedPoints G M where
-  toFun x := ⟨∑ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q,
+  toFun x := ⟨∑ q : G ⧸ H, fixedPointsAddEquivQuotientMulActionHom H M x q,
     mem_fixedPoints.mpr fun g ↦ by
       rw [Finset.smul_sum]
       exact Fintype.sum_equiv (toPerm g) _ _ fun q ↦
-        (map_smul (fixedPointsEquivQuotientMulActionHom H x) g q).symm⟩
+        (map_smul (fixedPointsAddEquivQuotientMulActionHom H M x) g q).symm⟩
   map_zero' := by
     ext
-    simpa using congr(∑ q, $(map_zero (fixedPointsAddEquivQuotientMulActionHom H M)) q)
+    simp
   map_add' x y := by
     ext
-    simpa [Finset.sum_add_distrib] using
-      congr(∑ q, $(map_add (fixedPointsAddEquivQuotientMulActionHom H M) x y) q)
+    simp [Finset.sum_add_distrib]
 
 theorem coe_relTrace_apply (x : fixedPoints H M) :
-    relTrace H M x = ∑ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q :=
+    relTrace H M x = ∑ q : G ⧸ H, fixedPointsEquivQuotientMulActionHom H x q := by
   rfl
 
 theorem coe_relTrace_eq_nsmul_of_mem_fixedPoints (x : fixedPoints H M)
