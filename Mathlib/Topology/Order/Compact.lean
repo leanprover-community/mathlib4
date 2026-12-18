@@ -299,16 +299,16 @@ alias ContinuousOn.exists_isMinOn' := ContinuousOn.exists_isMinOn
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 smaller than a value in its image away from compact sets, then it has a maximum on this set. -/
-theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set β} {f : β → α}
-    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : β} (h₀ : x₀ ∈ s)
-    (hc : ∀ᶠ x in cocompact β ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
-  ContinuousOn.exists_isMinOn' (α := αᵒᵈ) hf hsc h₀ hc
+theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set X} {f : X → α}
+    (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
+    (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
+  ContinuousOn.exists_isMinOn (α := αᵒᵈ) hf hsc h₀ hc
 
 /-- The **extreme value theorem**: if a continuous function `f` is larger than a value in its range
 away from compact sets, then it has a global minimum. -/
-theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : β → α} (hf : Continuous f)
-    (x₀ : β) (h : ∀ᶠ x in cocompact β, f x₀ ≤ f x) : ∃ x : β, ∀ y : β, f x ≤ f y :=
-  let ⟨x, _, hx⟩ := hf.continuousOn.exists_isMinOn' isClosed_univ (mem_univ x₀)
+theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : X → α} (hf : Continuous f)
+    (x₀ : X) (h : ∀ᶠ x in cocompact X, f x₀ ≤ f x) : ∃ x : X, ∀ y : X, f x ≤ f y :=
+  let ⟨x, _, hx⟩ := hf.continuousOn.exists_isMinOn isClosed_univ (mem_univ x₀)
     (by rwa [principal_univ, inf_top_eq])
   ⟨x, fun y => hx (mem_univ y)⟩
 
