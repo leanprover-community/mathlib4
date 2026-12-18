@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Asymptotics.Arith
 public import Mathlib.Analysis.Normed.Field.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring and field operations on asymptotic relations
 

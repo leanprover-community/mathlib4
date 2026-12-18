@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.SupClosed
 public import Mathlib.Order.UpperLower.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Set family operations
 
