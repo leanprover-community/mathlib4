@@ -74,11 +74,11 @@ theorem rec_mk {α : Type u} (f : F α → α) (x : F F.Fix) : rec f (.mk x) = f
   exact congr(f (F.map (fun c => rec f $(Quot.out_eq c)) (.mk x)))
 
 /-- Induction principle for `F.Fix`: to prove a property holds of all `t : F.Fix`, it suffices to
-show it holds for every `mk p` assuming an induction hypothesis that it holds for all
-the "elements" of `p`. The induction hypothesis is implemented by
-letting the type of `p` be `F { x // motive x }`. -/
+show it holds for every `mk x` assuming an induction hypothesis that it holds for all
+the "elements" of `x`, in the sense that `x` can be
+written as `F.map Subtype.val p` for some `p : F { x // motive x }`. -/
 @[elab_as_elim]
-theorem induction {motive : F.Fix → Prop}
+theorem induction_subtype {motive : F.Fix → Prop}
     (mk : ∀ p : F { x // motive x }, motive (.mk (F.map Subtype.val p))) :
     ∀ t, motive t :=
   Quot.ind (PFunctor.W.induction fun p hp => by
@@ -90,12 +90,24 @@ theorem induction {motive : F.Fix → Prop}
     funext i
     exact congr(Quot.map id (fun a b hab => hab r hr) $(Quot.out_eq (Quot.mk _ (p.snd i)))))
 
+/-- Induction principle for `F.Fix`: to prove a property holds of all `t : F.Fix`, it suffices to
+show it holds for every `mk x` assuming an induction hypothesis that it holds for all
+the "elements" of `x`, in the sense that `x` can be written as `.mk (.mk a f)` for some
+`a : F.P.A` and `f : F.P.B a → F.Fix` satisfying `∀ i : F.P.B a, motive (f i)`. -/
+@[elab_as_elim]
+theorem induction_mk {motive : F.Fix → Prop}
+    (mk : ∀ a : F.P.A, ∀ f : F.P.B a → F.Fix, (∀ i, motive (f i)) →
+      motive (.mk (.mk (.mk a f)))) :
+    ∀ t, motive t :=
+  induction_subtype (Obj.ind (PFunctor.Obj.rec fun a f =>
+    mk a (Subtype.val ∘ f) (fun i => (f i).prop)))
+
 /-- Destruct an element of `F.Fix` into an `F F.Fix`. -/
 def dest (x : F.Fix) : F F.Fix := rec (F.map mk) x
 
 @[simp]
 theorem mk_dest (x : F.Fix) : .mk x.dest = x := by
-  induction x using induction with | mk p
+  induction x using induction_subtype with | mk p
   unfold dest at p ⊢
   rw [rec_mk, F.map_map, F.map_map]
   exact congr(.mk (F.map (fun c => $(c.prop)) p))
@@ -112,7 +124,7 @@ theorem mk_uniq {α : Type u} (f : F α → α) (g : F.Fix → α)
     (hg : ∀ x, g (.mk x) = f (F.map g x)) :
     g = rec f := by
   funext x
-  induction x using induction with | mk p
+  induction x using induction_subtype with | mk p
   rw [hg, F.map_map, Function.comp_def, rec_mk, F.map_map, Function.comp_def,
     funext fun c : { x // g x = rec f x } => c.prop]
 
@@ -171,13 +183,10 @@ theorem dest_corec {α : Type u} (f : α → F α) (x : α) :
 /-- Bisimulation principle for `F.Cofix`: to prove two elements `x` and `y` in `F.Cofix` are equal,
 it suffices to provide a binary relation `r : F.Cofix → F.Cofix → Prop` such that
 whenever two elements `u` and `v` are related by `r`, `u.dest` and `v.dest` are also related by `r`,
-in the sense that there exists a `p : F { p : F.Cofix × F.Cofix // r p.fst p.snd }` such that
-`u.dest` is equal to `F.map (·.val.fst) p` and `v.dest` is equal to `F.map (·.val.snd) p`. -/
-theorem eq_of_bisim (r : F.Cofix → F.Cofix → Prop)
-    (hr : ∀ u v, r u v → ∃ p : F { p : F.Cofix × F.Cofix // r p.fst p.snd },
-      u.dest = F.map (·.val.fst) p ∧ v.dest = F.map (·.val.snd) p)
+in the sense that applying `Quot.mk r` to `u.dest` and `v.dest` results in the same value. -/
+theorem eq_of_bisim_quot (r : F.Cofix → F.Cofix → Prop)
+    (hr : ∀ u v, r u v → F.map (Quot.mk r) u.dest = F.map (Quot.mk r) v.dest)
     (x y : F.Cofix) (hxy : r x y) : x = y := by
-  unfold Cofix at *
   refine Quot.induction_on₂ x y (fun a b hab => ?_) hxy
   refine Quot.sound ⟨fun u v =>
     (∃ r : F.P.M → F.P.M → Prop, r u v ∧ ∀ (x y : F.P.M), r x y →
@@ -185,21 +194,32 @@ theorem eq_of_bisim (r : F.Cofix → F.Cofix → Prop)
     ∨ r (.mk _ u) (.mk _ v), .inr hab, fun u v huv => ?_⟩
   obtain ⟨r, huv, hr⟩ | huv := huv
   · exact congr(F.map (Quot.map id fun a b hab => .inl ⟨r, hab, hr⟩) $(hr u v huv))
-  obtain ⟨c, hc⟩ := hr _ _ huv
-  dsimp only [dest] at hc
-  refine (congr(F.map (Quot.map id fun a b hab => .inl hab) $(hc.1)).trans ?_).trans
-    congr(F.map (Quot.map id fun a b hab => .inl hab) $(hc.2.symm))
-  rw [F.map_map, F.map_map]
-  refine congr(F.map $(funext ?_) c)
-  intro ⟨⟨u, v⟩, huv⟩
-  exact Quot.induction_on₂ u v (fun u v huv => Quot.sound (.inr huv)) huv
+  refine congr(F.map (Quot.lift (Quot.lift (Quot.mk _) ?_) ?_) $(hr _ _ huv))
+  · intro u v huv
+    exact Quot.sound (.inl huv)
+  · intro a b
+    exact Quot.induction_on₂ a b (fun a b hab => Quot.sound (.inr hab))
+
+/-- Bisimulation principle for `F.Cofix`: to prove two elements `x` and `y` in `F.Cofix` are equal,
+it suffices to provide a binary relation `r : F.Cofix → F.Cofix → Prop` such that
+whenever two elements `u` and `v` are related by `r`, `u.dest` and `v.dest` are also related by `r`,
+in the sense that there exists a `p : F { p : F.Cofix × F.Cofix // r p.fst p.snd }` such that
+`u.dest` is equal to `F.map (·.val.fst) p` and `v.dest` is equal to `F.map (·.val.snd) p`. -/
+theorem eq_of_bisim_subtype (r : F.Cofix → F.Cofix → Prop)
+    (hr : ∀ u v, r u v → ∃ p : F { p : F.Cofix × F.Cofix // r p.fst p.snd },
+      u.dest = F.map (·.val.fst) p ∧ v.dest = F.map (·.val.snd) p)
+    (x y : F.Cofix) (hxy : r x y) : x = y := by
+  refine eq_of_bisim_quot r (fun u v huv => ?_) x y hxy
+  obtain ⟨p, hpu, hpv⟩ := hr u v huv
+  rw [hpu, hpv, F.map_map, F.map_map]
+  exact congr(F.map (fun c => $(Quot.sound c.prop)) p)
 
 /-- Construct an element of `F.Cofix` from a `F F.Cofix`. -/
 def mk (x : F F.Cofix) : F.Cofix := corec (F.map dest) x
 
 @[simp]
 theorem mk_dest (x : F.Cofix) : .mk x.dest = x := by
-  refine eq_of_bisim (fun x y => .mk y.dest = x) (fun x y hxy => ?_) (.mk x.dest) x rfl
+  refine eq_of_bisim_subtype (fun x y => .mk y.dest = x) (fun x y hxy => ?_) (.mk x.dest) x rfl
   refine ⟨F.map (fun x => ⟨(.mk x.dest, x), rfl⟩) y.dest, ?_, ?_⟩
   · rw [← hxy, mk, dest_corec, F.map_map, F.map_map, Function.comp_def, Function.comp_def]
     rfl
@@ -217,7 +237,8 @@ theorem corec_uniq {α : Type u} (f : α → F α) (g : α → F.Cofix)
     (hg : ∀ x, (g x).dest = F.map g (f x)) :
     g = corec f := by
   funext x
-  refine eq_of_bisim (fun x y => ∃ z, g z = x ∧ corec f z = y) (fun x y hxy => ?_) _ _ ⟨_, rfl, rfl⟩
+  refine eq_of_bisim_subtype (fun x y => ∃ z, g z = x ∧ corec f z = y) (fun x y hxy => ?_)
+    _ _ ⟨_, rfl, rfl⟩
   obtain ⟨z, rfl, rfl⟩ := hxy
   refine ⟨F.map (fun c => ⟨(g c, corec f c), ⟨c, rfl, rfl⟩⟩) (f z), ?_, ?_⟩
   · rw [F.map_map, Function.comp_def, hg]
