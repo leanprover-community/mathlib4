@@ -226,9 +226,9 @@ instance instWeakEMetricSpaceWithTop [m : WeakEMetricSpace X] : WeakEMetricSpace
 open scoped OnePoint in
 instance [EDist X] : EDist (OnePoint X) where
   edist
-  | ∞, (x : X) => none
+  | ∞, (x : X) => ⊤
   | ∞, ∞ => 0
-  | (x : X), ∞ => none
+  | (x : X), ∞ => ⊤
   | (x : X), (y : X) => edist x y
 
 /-- The one point compactification of a weak pseudo extended metric space is again a weak pseudo
