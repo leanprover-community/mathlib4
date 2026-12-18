@@ -24,6 +24,83 @@ namespace QPF
 
 variable (F : QPF.{uA, uB})
 
+section Fix
+
+def Fix : Type (max uA uB) :=
+  Quot fun u v => ∀ r : F.P.W → F.P.W → Prop, (∀ (x y : F.P F.P.W),
+      F.map (Quot.mk r) (.mk x) = F.map (Quot.mk r) (.mk y) → r (.mk x) (.mk y)) → r u v
+
+namespace Fix
+variable {F}
+
+def mk (x : F F.Fix) : F.Fix :=
+  QPF.Obj.lift (fun x => Quot.mk _ (.mk (F.P.map Quot.out x)))
+    (fun x y hxy => Quot.sound fun r hr => by
+      rw [← Obj.ker_mk, Setoid.ker_def] at hxy
+      apply hr
+      rw [← F.map_mk, ← F.map_mk, hxy]) x
+
+def rec {α : Type u} (f : F α → α) (x : F.Fix) : α :=
+  Quot.lift (fun x => PFunctor.W.rec (fun c => (f (.mk c))) x)
+    (fun a b hab => by
+      apply hab
+      intro x y hxy
+      rw [PFunctor.W.rec_mk, PFunctor.W.rec_mk, ← F.map_mk, ← F.map_mk]
+      exact congr(f (F.map (Setoid.kerLift _) $hxy))) x
+
+theorem rec_mk {α : Type u} (f : F α → α) (x : F F.Fix) : rec f (.mk x) = f (F.map (rec f) x) := by
+  cases x with | mk x
+  unfold rec mk Fix at *
+  dsimp only [Obj.lift_mk]
+  rw [PFunctor.W.rec_mk, F.P.map_map, ← F.map_mk, Function.comp_def]
+  exact congr(f (F.map (fun c => rec f $(Quot.out_eq c)) (.mk x)))
+
+@[elab_as_elim]
+theorem induction {motive : F.Fix → Prop}
+    (mk : ∀ p : F {x | motive x}, motive (.mk (F.map Subtype.val p))) :
+    ∀ t, motive t :=
+  Quot.ind (PFunctor.W.induction fun p hp => by
+    refine congr(motive $(?_)).mp <| mk (.mk (.mk p.fst fun i => ⟨Quot.mk _ (p.snd i), hp i⟩))
+    refine Quot.sound fun r hr => ?_
+    apply hr
+    simp_rw [F.map_mk, F.P.map_eq]
+    refine congr(Obj.mk (.mk p.fst $(?_))).trans congr(.mk (F.P.map _ $(p.eta)))
+    funext i
+    exact congr(Quot.map id (fun a b hab => hab r hr) $(Quot.out_eq (Quot.mk _ (p.snd i)))))
+
+def dest (x : F.Fix) : F F.Fix := rec (F.map mk) x
+
+@[simp]
+theorem mk_dest (x : F.Fix) : .mk x.dest = x := by
+  induction x using induction with | mk p
+  unfold dest at p ⊢
+  rw [rec_mk, F.map_map, F.map_map]
+  exact congr(.mk (F.map (fun c => $(c.prop)) p))
+
+@[simp]
+theorem dest_mk (x : F F.Fix) : (mk x).dest = x := by
+  unfold dest
+  rw [rec_mk, F.map_map]
+  exact congr(F.map (fun c => $(mk_dest c)) x).trans (F.map_id_apply x)
+
+theorem mk_uniq {α : Type u} (f : F α → α) (g : F.Fix → α)
+    (hg : ∀ x, g (.mk x) = f (F.map g x)) :
+    g = rec f := by
+  funext x
+  induction x using induction with | mk p
+  rw [hg, F.map_map, Function.comp_def, rec_mk, F.map_map, Function.comp_def,
+    funext fun c : {x | g x = rec f x} => c.prop]
+
+theorem rec_eq_dest {α : Type u} (f : F α → α) (x : F.Fix) :
+    rec f x = f (F.map (rec f) x.dest) := by
+  rw [← rec_mk f x.dest, mk_dest]
+
+end Fix
+
+end Fix
+
+section Cofix
+
 def Cofix : Type (max uA uB) :=
   Quot fun u v => ∃ r : F.P.M → F.P.M → Prop, r u v ∧ ∀ (x y : F.P.M), r x y →
       F.map (Quot.mk r) (.mk x.dest) = F.map (Quot.mk r) (.mk y.dest)
@@ -71,6 +148,7 @@ theorem eq_of_bisim (r : F.Cofix → F.Cofix → Prop)
 
 def mk (x : F F.Cofix) : F.Cofix := corec (F.map dest) x
 
+@[simp]
 theorem mk_dest (x : F.Cofix) : .mk x.dest = x := by
   refine eq_of_bisim (fun x y => .mk y.dest = x) (fun x y hxy => ?_) (.mk x.dest) x rfl
   refine ⟨F.map (fun x => ⟨(.mk x.dest, x), rfl⟩) y.dest, ?_, ?_⟩
@@ -78,6 +156,7 @@ theorem mk_dest (x : F.Cofix) : .mk x.dest = x := by
     rfl
   · rw [F.map_map, Function.comp_def, ← funext id_def, F.map_id_apply]
 
+@[simp]
 theorem dest_mk (x : F F.Cofix) : dest (.mk x) = x := by
   unfold mk
   rw [dest_corec, F.map_map, Function.comp_def]
@@ -92,6 +171,12 @@ theorem corec_uniq {α : Type u} (f : α → F α) (g : α → F.Cofix)
   refine ⟨F.map (fun c => ⟨(g c, corec f c), ⟨c, rfl, rfl⟩⟩) (f z), ?_, ?_⟩
   · rw [F.map_map, Function.comp_def, hg]
   · rw [F.map_map, Function.comp_def, dest_corec]
+
+theorem corec_eq_mk {α : Type u} (f : α → F α) (x : α) :
+    corec f x = .mk (F.map (corec f) (f x)) := by
+  rw [← mk_dest (corec f x), dest_corec]
+
+end Cofix
 
 end Cofix
 
