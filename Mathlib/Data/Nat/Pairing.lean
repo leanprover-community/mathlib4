@@ -9,6 +9,8 @@ public import Mathlib.Data.Set.Lattice.Image
 
 import Mathlib.Data.Nat.Sqrt
 
+set_option doc.verso.module false
+
 /-!
 # Naturals pairing function
 

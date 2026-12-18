@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.Teichmuller
 
 In this file, we define the untilt function from the pretilt of a
 `p`-adically complete ring to the ring itself. Note that this
-is not the untilt *functor*.
+is not the untilt _functor_.
 
 ## Main definition
 
@@ -28,7 +28,7 @@ is not the untilt *functor*.
 
 ## References
 
-* [Berkeley Lectures on \( p \)-adic Geometry][MR4446467]
+* {cite "MR4446467"}[Berkeley Lectures on \( p \)-adic Geometry]
 
 ## Tags
 

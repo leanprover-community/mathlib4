@@ -110,9 +110,11 @@ def bcount (p : { a : Associates α // Irreducible a }) :
 
 variable [∀ p : Associates α, Decidable (Irreducible p)] {p : Associates α}
 
-/-- `count p s` is the multiplicity of the irreducible `p` in the FactorSet `s`.
+/--
+`count p s` is the multiplicity of the irreducible `p` in the FactorSet `s`.
 
-If `p` is not irreducible, `count p s` is defined to be `0`. -/
+If `p` is not irreducible, `count p s` is defined to be `0`.
+-/
 def count (p : Associates α) : FactorSet α → ℕ :=
   if hp : Irreducible p then bcount ⟨p, hp⟩ else 0
 
@@ -125,6 +127,11 @@ theorem count_some (hp : Irreducible p) (s : Multiset _) :
 theorem count_zero (hp : Irreducible p) : count p (0 : FactorSet α) = 0 := by
   simp only [count, dite_eq_left hp, bcount, Multiset.count_zero]
 
+@[simp]
+theorem count_top : count p (⊤ : FactorSet α) = 0 := by
+  rw [count]
+  split_ifs <;> simp [bcount]
+
 theorem count_reducible (hp : ¬Irreducible p) : count p = 0 := dite_eq_right hp
 
 end count
@@ -136,10 +143,12 @@ def BfactorSetMem : { a : Associates α // Irreducible a } → FactorSet α → 
   | _, ⊤ => True
   | p, some l => p ∈ l
 
-/-- `FactorSetMem p s` is the predicate that the irreducible `p` is a member of
+/--
+`FactorSetMem p s` is the predicate that the irreducible `p` is a member of
 `s : FactorSet α`.
 
-If `p` is not irreducible, `p` is not a member of any `FactorSet`. -/
+If `p` is not irreducible, `p` is not a member of any `FactorSet`.
+-/
 def FactorSetMem (s : FactorSet α) (p : Associates α) : Prop :=
   letI : Decidable (Irreducible p) := Classical.dec _
   if hp : Irreducible p then BfactorSetMem ⟨p, hp⟩ s else False
@@ -200,11 +209,11 @@ theorem map_subtypeVal_factors' {a : α} :
 
 theorem factors'_cong {a b : α} (h : a ~ᵤ b) : factors' a = factors' b := by
   obtain rfl | hb := eq_or_ne b 0
-  · rw [associated_zero_iff_eq_zero] at h
+  · rw [associated_zero_iff] at h
     rw [h]
   have ha : a ≠ 0 := by
     contrapose hb with ha
-    rw [← associated_zero_iff_eq_zero, ← ha]
+    rw [← associated_zero_iff, ← ha]
     exact h.symm
   rw [← Multiset.map_eq_map Subtype.coe_injective, map_subtypeVal_factors',
     map_subtypeVal_factors', ← rel_associated_iff_map_eq_map]
@@ -219,14 +228,13 @@ noncomputable def factors (a : Associates α) : FactorSet α := by
   intro a b hab
   apply Function.hfunext
   · have : a ~ᵤ 0 ↔ b ~ᵤ 0 := Iff.intro (fun ha0 => hab.symm.trans ha0) fun hb0 => hab.trans hb0
-    simp only [associated_zero_iff_eq_zero] at this
+    simp only [associated_zero_iff] at this
     simp only [quotient_mk_eq_mk, this, mk_eq_zero]
   exact fun ha hb _ => heq_of_eq congr(some $(factors'_cong hab))
 
 @[simp]
 theorem factors_zero : (0 : Associates α).factors = ⊤ :=
   dite_eq_left rfl
-
 
 @[simp]
 theorem factors_mk (a : α) (h : a ≠ 0) : (Associates.mk a).factors = factors' a := by
@@ -537,7 +545,7 @@ theorem dvd_count_of_dvd_count_mul {a b : Associates α} (hb : b ≠ 0)
     {p : Associates α} (hp : Irreducible p) (hab : ∀ d, d ∣ a → d ∣ b → ¬Prime d) {k : ℕ}
     (habk : k ∣ count p (a * b).factors) : k ∣ count p a.factors := by
   by_cases ha : a = 0
-  · simpa [*] using habk
+  · simp [ha]
   rcases count_of_coprime hab hp with hz | h
   · rw [hz]
     exact dvd_zero k

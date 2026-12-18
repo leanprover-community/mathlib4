@@ -68,7 +68,7 @@ This is an auxiliary definition used for constructing an instance of the non-uni
 functional calculus given an instance of the unital one on the unitization.
 
 This is the natural non-unital star homomorphism obtained from the chain
-```lean
+```code lean
 calc
   C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] C(σₙ 𝕜 a, 𝕜) := ContinuousMapZero.toContinuousMapHom
   _             ≃⋆[𝕜] C(σ 𝕜 (↑a : A⁺¹), 𝕜) := Homeomorph.compStarAlgEquiv'
@@ -171,7 +171,6 @@ lemma inrNonUnitalStarAlgHom_comp_cfcₙHom_eq_cfcₙAux (a : A) (ha : p a) :
     (by simp [cfcₙHom_id ha, cfcₙAux_id hp₁ a ha])
   all_goals infer_instance
 
-
 include hp₁ in
 open Unitization NonUnitalStarAlgHom in
 theorem RCLike.nonUnitalContinuousFunctionalCalculusIsClosedEmbedding :
@@ -240,7 +239,7 @@ This is an auxiliary definition used for constructing an instance of the unital 
 functional calculus on `Unitization 𝕜 A` given an instance of the non-unital one on `A`.
 
 This is the natural star homomorphism obtained from the chain
-```lean
+```code lean
 calc
   C(σ 𝕜 x, 𝕜) ≃⋆ₐ[𝕜] C(σₙ 𝕜 x.snd, 𝕜) := Homeomorph.compStarAlgEquiv'
   _           ≃⋆ₐ[𝕜] Unitization 𝕜 C(σₙ 𝕜 x.snd, 𝕜)₀ :=
@@ -370,7 +369,6 @@ instance IsSelfAdjoint.instNonUnitalContinuousFunctionalCalculus :
 end SelfAdjointNonUnital
 
 section SelfAdjointUnital
-
 
 variable {A : Type*} [TopologicalSpace A] [Ring A] [StarRing A] [Algebra ℂ A]
   [ContinuousFunctionalCalculus ℂ A IsStarNormal]

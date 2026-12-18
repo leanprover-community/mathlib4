@@ -9,11 +9,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.Order.Hom.CompleteLattice
 public import Mathlib.Order.Hom.Lattice
 
-import Mathlib.Data.Finset.Attr
 import Mathlib.Tactic.SetLike
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Multicoequalizer diagrams in complete lattices

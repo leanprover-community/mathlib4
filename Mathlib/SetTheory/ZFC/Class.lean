@@ -31,10 +31,12 @@ universe u
 namespace ZFClass
 variable {A B C : ZFClass.{u}} {x y : ZFSet.{u}}
 
-/-- Membership of classes. `A ᶜ∈ B` if `A` is a ZFC set which satisfies `B`.
+/--
+Membership of classes. `A ᶜ∈ B` if `A` is a ZFC set which satisfies `B`.
 
 Note that the `A ∈ B` notation is already taken for the case where `A : ZFSet` instead
-(the `OutParam` in `Mem` forces the type of `A` to be uniquely inferrable from the type of `B`). -/
+(the `OutParam` in `Mem` forces the type of `A` to be uniquely inferrable from the type of `B`).
+-/
 protected def CMem (A B : ZFClass.{u}) : Prop :=
   ∃ x : ZFSet, ↑x = A ∧ x ∈ B
 
@@ -197,7 +199,7 @@ state that `x : ZFSet` belongs to `A : Class` is to write `A x`. This is poor pr
 the reasons why `Class` is deprecated in favor of `ZFClass`. -/
 @[deprecated ZFClass (since := "2026-09-25"), pp_with_univ, use_set_notation_for_order]
 def Class :=
-  Set ZFSet deriving LE, EmptyCollection, Nonempty, Max, Min, Compl, SDiff
+  Set ZFSet deriving LE, EmptyCollection, Nonempty, Compl, SDiff
 
 @[deprecated Set.insert +typeChanged (since := "2026-09-25")]
 instance : Insert ZFSet Class :=

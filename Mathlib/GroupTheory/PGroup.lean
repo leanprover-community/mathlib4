@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 import Mathlib.Data.Fintype.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # p-groups
 
@@ -566,10 +563,6 @@ theorem isMulCommutative_of_card_eq_prime_sq (hG : Nat.card G = p ^ 2) : IsMulCo
 def commGroupOfCardEqPrimeSq (hG : Nat.card G = p ^ 2) : CommGroup G :=
   let := cyclic_center_quotient_of_card_eq_prime_sq hG
   commGroupOfCyclicCenterQuotient _ (QuotientGroup.ker_mk' <| center G).le
-
-@[deprecated isMulCommutative_of_card_eq_prime_sq +typeChanged (since := "2026-05-26")]
-theorem commutative_of_card_eq_prime_sq (hG : Nat.card G = p ^ 2) : ∀ a b : G, a * b = b * a :=
-  isMulCommutative_of_card_eq_prime_sq hG |>.is_comm.comm
 
 end P2comm
 

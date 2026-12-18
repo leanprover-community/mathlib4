@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullbacks and pushouts in the category of topological spaces
 -/
@@ -272,7 +269,6 @@ theorem pullback_map_isOpenEmbedding {W X Y Z S T : TopCat.{u}} (f₁ : W ⟶ S)
     · exact H₁.isOpen_range
     · apply ContinuousMap.continuous_toFun
     · exact H₂.isOpen_range
-
 
 lemma snd_isEmbedding_of_left {X Y S : TopCat.{u}} {f : X ⟶ S} (H : IsEmbedding f) (g : Y ⟶ S) :
     IsEmbedding <| ⇑(pullback.snd f g) := by

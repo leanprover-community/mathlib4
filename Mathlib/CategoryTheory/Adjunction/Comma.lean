@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of comma categories relating to adjunctions
 
@@ -25,7 +22,6 @@ The duals are also shown.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
