@@ -8,9 +8,7 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
 set_option doc.verso.module false
-set_option doc.verso.suggestions false
 
 /-! # Weak topologies on modules
 
@@ -96,14 +94,14 @@ theorem coeFn_continuous : Continuous (B · ·) :=
 lemma continuous_eval (y : F) : Continuous (B · y) :=
   continuous_pi_iff.mp (coeFn_continuous B) _
 
-/-- A map `f : α → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
+/-- A map `f : X → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
 for each `y : F`. -/
-lemma continuous_of_continuous_eval {α : Type*} [TopologicalSpace α]
-    {f : α → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
+lemma continuous_of_continuous_eval {X : Type*} [TopologicalSpace X]
+    {f : X → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
     Continuous f :=
   hB.eq_induced ▸ continuous_induced_rng.mpr (continuous_pi_iff.mpr hf)
 
-lemma continuous_iff {α : Type*} [TopologicalSpace α] {f : α → E} :
+lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E} :
     Continuous f ↔ ∀ y, Continuous (fun x ↦ B (f x) y) :=
   ⟨fun _ ↦ by fun_prop, hB.continuous_of_continuous_eval⟩
 
@@ -139,7 +137,9 @@ protected theorem congr [AddCommMonoid E'] [Module 𝕜 E']
     simp
 
 set_option fun_prop.projDefaultTransparency true in
-/-- Map `F` into the topological dual of `E` with the weak topology induced by `F` -/
+/-- Map `F` into the topological dual of `E` with the weak topology induced by `B`.
+If `𝕜` is a field, prefer `LinearMap.IsCompatibleDual.toStrongDual` instead. -/
+@[simps! apply_apply]
 def eval [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] : F →ₗ[𝕜] StrongDual 𝕜 E where
   toFun f := ⟨B.flip f, by fun_prop⟩
   map_add' _ _ := by ext; simp

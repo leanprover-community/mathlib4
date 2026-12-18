@@ -19,7 +19,7 @@ For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ theorem Products.lt_nil_empty {I} [LinearOrder I] : { m : Products I | m < Produ
   refine ⟨fun h ↦ ?_, by tauto⟩
   simp only [Set.mem_ofPred_eq, lt_iff_lex_lt, nil, List.not_lex_nil] at h
 
-instance {α : Type*} [TopologicalSpace α] [Nonempty α] : Nontrivial (LocallyConstant α ℤ) :=
+instance {X : Type*} [TopologicalSpace X] [Nonempty X] : Nontrivial (LocallyConstant X ℤ) :=
   ⟨0, 1, ne_of_apply_ne DFunLike.coe <| (Function.const_injective (β := ℤ)).ne zero_ne_one⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -95,8 +95,8 @@ instance : Unique { l // Products.isGood ({fun _ ↦ false} : Set (I → Bool)) 
     rw [Products.span_nil_eq_top]
     exact Submodule.mem_top
 
-instance (α : Type*) [TopologicalSpace α] : HasUniqueDiv (LocallyConstant α ℤ) :=
-  LocallyConstant.coe_injective.hasUniqueDiv LocallyConstant.coeFnAddMonoidHom
+instance (X : Type*) [TopologicalSpace X] : HasUniqueDiv (LocallyConstant X ℤ) :=
+  FunLike.coeAddMonoidHom_injective.hasUniqueDiv (FunLike.coeAddMonoidHom (LocallyConstant X ℤ) _ _)
 
 theorem GoodProducts.linearIndependentSingleton {I} [LinearOrder I] :
     LinearIndependent ℤ (eval ({fun _ ↦ false} : Set (I → Bool))) :=
@@ -121,7 +121,6 @@ directed union is in bijection with the good products w.r.t. `π C (ord I · < o
 ### Main definitions
 
 * `GoodProducts.smaller` is the image of good products coming from a smaller ordinal.
-
 * `GoodProducts.range_equiv`: The image of the `GoodProducts` in `C` is equivalent to the union of
   `smaller C o'` over all ordinals `o' < o`.
 
