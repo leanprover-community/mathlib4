@@ -6,11 +6,11 @@ Authors: Marcelo Lynch
 module
 
 public meta import Lean.Elab.Command
-public import Batteries.Linter.Basic
-public import Lean.Elab.Command
 -- Import `Mathlib.Init`, not the header linter directly, to ensure that this
 -- file has a valid copyright header and module docstring.
 public import Mathlib.Init  -- shake: keep
+
+meta import Batteries.Linter.Basic
 
 /-!
 # Superfluous-expose linter
