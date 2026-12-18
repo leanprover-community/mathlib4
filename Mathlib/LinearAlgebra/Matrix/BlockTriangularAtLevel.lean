@@ -48,8 +48,6 @@ namespace Matrix
 
 variable {α m n R : Type*} {M N : Matrix m m R} {b : m → α} {k l : ℤ}
 
-section LinearOrder
-
 variable [LinearOrder α] [LocallyFiniteOrder α]
 
 section Zero
@@ -128,6 +126,39 @@ theorem blockTriangularAtLevel_diagonal [DecidableEq m] (d : m → R) (hk : k �
   intro i j hij
   exact blockTriangular_diagonal d (signedDist_lt_zero_iff.mp (hij.trans_le hk))
 
+theorem BlockTriangularAtLevel.of_le (hM : M.BlockTriangularAtLevel b k) (hlk : l ≤ k) :
+    M.BlockTriangularAtLevel b l := fun _ _ hij => hM (hij.trans_le hlk)
+
+theorem BlockTriangularAtLevel.blockTriangular (hM : M.BlockTriangularAtLevel b k) (hk : 0 ≤ k) :
+    M.BlockTriangular b := blockTriangularAtLevel_zero_iff.mp (hM.of_le hk)
+
+theorem BlockTriangularAtLevel.strictBlockTriangular
+    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.StrictBlockTriangular b :=
+  blockTriangularAtLevel_one_iff.mp (hM.of_le hk)
+
+theorem BlockTriangularAtLevel.diag_eq_zero
+    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.diag = 0 :=
+  (hM.strictBlockTriangular hk).diag_eq_zero
+
+theorem BlockTriangularAtLevel.toSquareBlock_eq_zero
+    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) (a : α) : M.toSquareBlock b a = 0 :=
+  (hM.strictBlockTriangular hk).toSquareBlock_eq_zero a
+
+theorem BlockTriangularAtLevel.eq_zero_of_range_subset {lo hi : α}
+    (hM : M.BlockTriangularAtLevel b k) (hb : Set.range b ⊆ Set.Icc lo hi)
+    (hk : (Finset.Icc lo hi).card ≤ k) : M = 0 := by
+  ext i j
+  apply hM.of_le hk
+  rw [signedDist_lt_iff_card_Icc_le]
+  exact Finset.card_le_card (Finset.Icc_subset_Icc (hb ⟨i, rfl⟩).1 (hb ⟨j, rfl⟩).2)
+
+theorem BlockTriangularAtLevel.eq_zero_of_card_le [Fintype α]
+    (hM : M.BlockTriangularAtLevel b k) (hk : Fintype.card α ≤ k) : M = 0 := by
+  ext i j
+  apply hM.of_le hk
+  rw [signedDist_lt_iff_card_Icc_le]
+  exact Finset.card_le_univ _
+
 end Zero
 
 protected theorem BlockTriangularAtLevel.neg [NegZeroClass R]
@@ -195,50 +226,9 @@ protected lemma BlockTriangularAtLevel.comp [Zero R] {M : Matrix m m (Matrix n n
     (M.comp m m n n R).BlockTriangularAtLevel (fun i ↦ b i.1) k :=
   fun _ _ hij => by simp [h hij]
 
-end LinearOrder
-
-section Order
-
-variable [LinearOrder α] [LocallyFiniteOrder α] [Zero R]
-
-theorem BlockTriangularAtLevel.of_le (hM : M.BlockTriangularAtLevel b k) (hlk : l ≤ k) :
-    M.BlockTriangularAtLevel b l := fun _ _ hij => hM (hij.trans_le hlk)
-
-theorem BlockTriangularAtLevel.blockTriangular (hM : M.BlockTriangularAtLevel b k) (hk : 0 ≤ k) :
-    M.BlockTriangular b := blockTriangularAtLevel_zero_iff.mp (hM.of_le hk)
-
-theorem BlockTriangularAtLevel.strictBlockTriangular
-    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.StrictBlockTriangular b :=
-  blockTriangularAtLevel_one_iff.mp (hM.of_le hk)
-
-theorem BlockTriangularAtLevel.diag_eq_zero
-    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.diag = 0 :=
-  (hM.strictBlockTriangular hk).diag_eq_zero
-
-theorem BlockTriangularAtLevel.toSquareBlock_eq_zero
-    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) (a : α) : M.toSquareBlock b a = 0 :=
-  (hM.strictBlockTriangular hk).toSquareBlock_eq_zero a
-
-theorem BlockTriangularAtLevel.eq_zero_of_range_subset {lo hi : α}
-    (hM : M.BlockTriangularAtLevel b k) (hb : Set.range b ⊆ Set.Icc lo hi)
-    (hk : (Finset.Icc lo hi).card ≤ k) : M = 0 := by
-  ext i j
-  apply hM.of_le hk
-  rw [signedDist_lt_iff_card_Icc_le]
-  exact Finset.card_le_card (Finset.Icc_subset_Icc (hb ⟨i, rfl⟩).1 (hb ⟨j, rfl⟩).2)
-
-theorem BlockTriangularAtLevel.eq_zero_of_card_le [Fintype α]
-    (hM : M.BlockTriangularAtLevel b k) (hk : Fintype.card α ≤ k) : M = 0 := by
-  ext i j
-  apply hM.of_le hk
-  rw [signedDist_lt_iff_card_Icc_le]
-  exact Finset.card_le_univ _
-
-end Order
-
 section Multiplication
 
-variable [LinearOrder α] [LocallyFiniteOrder α] [Fintype m]
+variable [Fintype m]
 
 protected theorem BlockTriangularAtLevel.mul [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
@@ -296,8 +286,6 @@ end Multiplication
 
 section TraceDet
 
-variable [LinearOrder α] [LocallyFiniteOrder α]
-
 theorem BlockTriangularAtLevel.trace_eq_zero [Fintype m] [AddCommMonoid R]
     (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : M.trace = 0 :=
   (hM.strictBlockTriangular hk).trace_eq_zero
@@ -340,7 +328,7 @@ section Commutator
 
 variable [Fintype m]
 
-theorem BlockTriangularAtLevel.lie [LinearOrder α] [LocallyFiniteOrder α] [NonUnitalRing R]
+theorem BlockTriangularAtLevel.lie [NonUnitalRing R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
     ⁅M, N⁆.BlockTriangularAtLevel b (k + l) :=
   (hM.mul hN).sub (by simpa only [add_comm] using hN.mul hM)
