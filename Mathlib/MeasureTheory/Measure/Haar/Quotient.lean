@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Group.FundamentalDomain
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Haar quotient measure
 
@@ -224,7 +221,7 @@ itself Haar. -/]
 theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
-  obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
+  obtain ⟨K⟩ := PositiveCompacts.nonempty' (X := G)
   let K' : PositiveCompacts (G ⧸ Γ) :=
     K.map π QuotientGroup.continuous_mk QuotientGroup.isOpenMap_coe
   have : IsMulLeftInvariant μ :=

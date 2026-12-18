@@ -13,9 +13,6 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Polynomial.Degree.Domain
 import Mathlib.Algebra.Polynomial.Degree.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative map on polynomials
 

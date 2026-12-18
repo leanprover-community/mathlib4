@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.WittVector.IsPoly
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `init` and `tail`
 

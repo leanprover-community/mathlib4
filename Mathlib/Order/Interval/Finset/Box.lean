@@ -13,9 +13,6 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Decomposing a locally finite ordered ring into boxes
 
