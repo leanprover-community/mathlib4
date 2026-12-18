@@ -245,7 +245,7 @@ theorem mem_range' {f : R →+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range �
   Iff.rfl
 
 @[simp]
-theorem range_id : range (RingHom.id R) = ⊤ := by
+theorem range_id : (RingHom.id R).range = ⊤ := by
   ext
   simp
 
