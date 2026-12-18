@@ -19,15 +19,15 @@ everywhere defined linear maps, the abstract definitions coincide with the ones 
 
 ## Main definitions
 
-- `LinearPMap.resolventSet`: the set of points `z : R` where `z - f` is bijective.
-- `LinearPMap.resolventLM`: the inverse of `z - f` as a linear map if `z` is in the resolvent set
+* `LinearPMap.resolventSet`: the set of points `z : R` where `z - f` is bijective.
+* `LinearPMap.resolventLM`: the inverse of `z - f` as a linear map if `z` is in the resolvent set
   and `0` otherwise.
 
 ## Main statements
 
-- `LinearPMap.resolventLM_apply_eq`: the fundamental property of the resolvent
-- `LinearPMap.resolventLM_sub_resolventLM`: the first resolvent identity
-- `LinearPMap.resolventLM_sub_resolventLM'`: the second resolvent identity
+* `LinearPMap.resolventLM_apply_eq`: the fundamental property of the resolvent
+* `LinearPMap.resolventLM_sub_resolventLM`: the first resolvent identity
+* `LinearPMap.resolventLM_sub_resolventLM'`: the second resolvent identity
 
 -/
 
