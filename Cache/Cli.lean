@@ -30,7 +30,7 @@ def knownNamedOpts : List String :=
     "lake-cache"]
 
 /-- The flag options supported by the CLI. -/
-def knownFlagOpts : List String := ["help", "unsafe", "lake-cache"]
+def knownFlagOpts : List String := ["help", "unsafe", "lake-cache", "ancestor"]
 
 /-- Parses an optional `--foo=bar` option. Returns the value for the
 last-mentioned occurrence (so a later `--foo=` overrides an earlier one). -/

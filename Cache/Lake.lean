@@ -282,6 +282,35 @@ def put (stagingDir : FilePath) (target : Target) : CacheM Unit := do
       #[(dir / stagedOutputsFile, revisionURL root scope revs[name]!)] config (overwrite := true)
       (signArgs ++ #["-H", s!"Content-Type: {CacheService.mapContentType}"])
 
+/-- The commit `rev` and its ancestors in the mathlib checkout of `CacheM`, newest first, at most
+`max` commits. The list follows every parent of a merge commit, so it reaches the master commits
+that a branch merged. A shallow clone lists only the commits that it holds. -/
+def ancestors (rev : String) (max : Nat := 100) : CacheM (List String) := do
+  let out ← IO.Process.output {
+    cmd := "git"
+    args := #["rev-list", s!"--max-count={max}", rev]
+    cwd := (← read).mathlibDepPath }
+  unless out.exitCode == 0 do
+    throw <| IO.userError s!"git rev-list failed:\n{out.stderr.trimAscii}"
+  return out.stdout.splitOn "\n" |>.filter isCommitSha
+
+/-- The target of the newest commit among `target.rev` and its ancestors (`ancestors`) for which
+Lake's cache holds outputs of mathlib. The download leaves the revision file of that commit in
+`cache`. Throws when the cache holds none of these commits. -/
+def nearestAncestor (service : CacheService) (cache : Lake.Cache) (target : Target) :
+    CacheM Target := do
+  let revs ← ancestors target.rev
+  for rev in revs do
+    let revScope := CacheServiceScope.ofString (revisionScope mathlibName target.slug rev)
+    let localScope := s!"{mathlibName}/{target.slug}/{rev}"
+    let map? ← runLogger (service.downloadRevisionOutputs? rev cache localScope revScope)
+      { outLv := .warning }
+    if map?.isSome then
+      IO.println s!"Lake's cache holds the outputs of mathlib for commit {rev}."
+      return { target with rev }
+  throw <| IO.userError s!"The Lake cache has no outputs of mathlib for commit {target.rev} or \
+    for its {revs.length - 1} newest ancestors in this checkout, for toolchain {target.slug}."
+
 /--
 Downloads the revision file and the artifacts of every package of `packageRevs` into
 `LAKE_CACHE_DIR`. `lake exe` and `lake env` set it to the Lake cache of the workspace, which Lake
@@ -297,6 +326,11 @@ revision file of a dependency is a warning, and that dependency builds from sour
 workspace pins a package of mathlib's manifest at another revision, or takes it from a local
 directory: Lake then builds that package and its importers from source.
 
+With `ancestor := true`, `get` downloads the outputs of the newest commit among `target.rev` and
+its ancestors that Lake's cache holds (`nearestAncestor`). Lake looks up a module by its input
+hash, so `lake build` takes from these outputs the modules that have the same inputs at
+`target.rev`, and compiles the others.
+
 With `mappingsOnly := true`, `get` writes the mappings and downloads no artifact. `lake build` then
 downloads the artifacts of the modules that it builds, from the same named service. A user
 configuration overrides that service for both commands.
@@ -306,13 +340,15 @@ the dependency has no build directory. After it finds mathlib's revision file, `
 build directory of every Git package of mathlib's workspace, so the outputs come only from Lake's
 cache or from a local build. Path dependencies get no directory.
 -/
-def get (target : Target) (force := false) (mappingsOnly := false) : CacheM Unit := do
+def get (target : Target) (force := false) (mappingsOnly := false) (ancestor := false) :
+    CacheM Unit := do
   let some cacheDir ← getEnvNonEmpty "LAKE_CACHE_DIR"
     | throw <| IO.userError "`cache get --lake-cache` needs LAKE_CACHE_DIR.\n\
         Note: `lake exe` and `lake env` set it to the Lake cache of the workspace.\n\
         Hint: run `lake exe cache get --lake-cache`."
   let cache : Lake.Cache := ⟨cacheDir⟩
   let service ← downloadService
+  let target ← if ancestor then nearestAncestor service cache target else pure target
   let quiet : LogConfig := { outLv := .warning }
   let workspace ← Lake.Manifest.load? "lake-manifest.json"
   let deps := workspace.map (·.packages) |>.getD #[]
@@ -391,6 +427,8 @@ def lakeCacheOpt? (options : List String) : Except String (Option Bool) :=
 `MATHLIB_USE_LAKE_CACHE` selects it. Otherwise returns `false`, and the caller uses the legacy
 cache. The variable affects only downloads; `get-` is unsupported and fails. The option overrides
 the variable. `--scope=REF` selects the mathlib commit, and `put` needs `--staging-dir=DIR`.
+`--ancestor` makes `get` take the newest commit that Lake's cache holds among that commit and its
+ancestors.
 With module or file arguments, `get` writes only the mappings. Exits with code 1 on an invalid
 option or command, and when the command fails. -/
 def runIfSelected (args options : List String) : CacheM Bool := do
@@ -411,12 +449,13 @@ def runIfSelected (args options : List String) : CacheM Bool := do
     IO.Process.exit 1
   for o in options do
     unless o == "--lake-cache" || o.startsWith "--lake-cache=" || o.startsWith "--scope=" ||
-        o.startsWith "--staging-dir=" do
+        o.startsWith "--staging-dir=" || o == "--ancestor" do
       fail s!"The option '{o}' does not work with `--lake-cache`.\n\
-        Note: `--lake-cache` accepts `--scope=REF` and `--staging-dir=DIR`."
+        Note: `--lake-cache` accepts `--scope=REF`, `--ancestor` and `--staging-dir=DIR`."
+  let ancestor := Cli.parseFlagOpt "ancestor" options
   let run : Target → CacheM Unit ← match args with
-    | ["get"] => pure (get ·)
-    | ["get!"] => pure (get · (force := true))
+    | ["get"] => pure (get · (ancestor := ancestor))
+    | ["get!"] => pure (get · (force := true) (ancestor := ancestor))
     | ["put"] =>
       let some dir ← Cli.parseNamedOpt "staging-dir" options
         | fail "`cache put --lake-cache` needs `--staging-dir=DIR`."
