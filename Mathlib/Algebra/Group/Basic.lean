@@ -13,9 +13,6 @@ public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.SplitIfs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic lemmas about semigroups, monoids, and groups
 

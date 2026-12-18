@@ -13,9 +13,6 @@ public import Mathlib.Data.Nat.Cast.Order.Ring
 
 import Mathlib.Algebra.Ring.Divisibility.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute values in linear ordered rings.
 -/

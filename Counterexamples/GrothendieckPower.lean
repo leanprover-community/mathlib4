@@ -15,9 +15,6 @@ public import Mathlib.RingTheory.Coalgebra.GroupLike
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A finite free group scheme of rank four that is not killed by four
 
