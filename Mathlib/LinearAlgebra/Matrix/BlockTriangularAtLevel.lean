@@ -40,7 +40,7 @@ The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 matrix, block triangular, commutator
 -/
 
-@[expose] public section
+public section
 
 open Function Order OrderDual
 
@@ -57,6 +57,7 @@ section Zero
 variable [Zero R]
 
 /-- Entries vanish when the signed distance between their block labels is less than `k`. -/
+@[expose]
 def BlockTriangularAtLevel (M : Matrix m m R) (b : m → α) (k : ℤ) : Prop :=
   ∀ ⦃i j⦄, signedDist (b i) (b j) < k → M i j = 0
 
