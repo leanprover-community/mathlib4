@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # shifted Legendre Polynomials
 

@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 
 import Mathlib.RingTheory.Etale.Descent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local properties satisfying fpqc descent
 

@@ -13,6 +13,9 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum.OfScientific
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 namespace GCongrTests

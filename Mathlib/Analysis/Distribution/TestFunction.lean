@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 public import Mathlib.Analysis.Distribution.DerivNotation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuously differentiable functions with compact support
 

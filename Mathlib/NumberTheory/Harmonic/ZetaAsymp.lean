@@ -12,9 +12,6 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Normed.Module.Connected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotics of `ζ s` as `s → 1` or `s → 0`
 

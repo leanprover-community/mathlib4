@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.Polynomial.Quotient
 public import Mathlib.RingTheory.PowerBasis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoining roots of polynomials
 

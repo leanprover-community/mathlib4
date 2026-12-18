@@ -15,9 +15,6 @@ import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Geometry.Euclidean.Volume.Basic
 import Mathlib.Geometry.Euclidean.Volume.Incenter
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Area of a triangle
 
