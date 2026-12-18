@@ -55,9 +55,9 @@ If the space is also Lindelöf:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* <https://en.wikipedia.org/wiki/Normal_space>
-* [Willard's *General Topology*][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {url}`https://en.wikipedia.org/wiki/Normal_space`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 public section
@@ -72,10 +72,10 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X]
 
 section RegularSpace
 
-/-- A topological space is called a *regular space* if for any closed set `s` and `a ∉ s`, there
+/-- A topological space is called a _regular space_ if for any closed set `s` and `a ∉ s`, there
 exist disjoint open sets `U ⊇ s` and `V ∋ a`. We formulate this condition in terms of `Disjoint`ness
 of filters `𝓝ˢ s` and `𝓝 a`. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000011]
 class RegularSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- If `a` is a point that does not belong to a closed set `s`, then `a` and `s` admit disjoint
   neighborhoods. -/
@@ -404,6 +404,7 @@ section T25
 /-- A T₂.₅ space, also known as a Urysohn space, is a topological space
   where for every pair `x ≠ y`, there are two open sets, with the intersection of closures
   empty, one containing `x` and the other `y` . -/
+@[pibase topology P000004]
 class T25Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- Given two distinct points in a T₂.₅ space, their filters of closed neighborhoods are
   disjoint. -/
@@ -452,6 +453,7 @@ section T3
 
 /-- A T₃ space is a T₀ space which is a regular space. Any T₃ space is a T₁ space, a T₂ space, and
 a T₂.₅ space. -/
+@[pibase topology P000005]
 class T3Space (X : Type u) [TopologicalSpace X] : Prop extends T0Space X, RegularSpace X
 
 instance (priority := 90) instT3Space [T0Space X] [RegularSpace X] : T3Space X := ⟨⟩
@@ -507,8 +509,9 @@ end T3
 
 section NormalSpace
 
-/-- A topological space is said to be a *normal space* if any two disjoint closed sets
+/-- A topological space is said to be a _normal space_ if any two disjoint closed sets
 have disjoint open neighborhoods. -/
+@[pibase topology P000013]
 class NormalSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- Two disjoint sets in a normal space admit disjoint neighbourhoods. -/
   normal : ∀ s t : Set X, IsClosed s → IsClosed t → Disjoint s t → SeparatedNhds s t
@@ -608,7 +611,7 @@ instance (priority := 100) NormalSpace.of_compactSpace_r1Space [CompactSpace X] 
   normal _s _t hs ht := .of_isCompact_isCompact_isClosed hs.isCompact ht.isCompact ht
 
 /-- A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
-Corollaries 20.8 and 20.10 of [Willard's *General Topology*][zbMATH02107988] (without the
+Corollaries 20.8 and 20.10 of {cite "willard2004"}[Willard's _General Topology_] (without the
 assumption of Hausdorff). -/
 instance (priority := 100) NormalSpace.of_regularSpace_lindelofSpace
     [RegularSpace X] [LindelofSpace X] : NormalSpace X where
@@ -625,6 +628,7 @@ end NormalSpace
 section Normality
 
 /-- A T₄ space is a normal T₁ space. -/
+@[pibase topology P000007]
 class T4Space (X : Type u) [TopologicalSpace X] : Prop extends T1Space X, NormalSpace X
 
 instance (priority := 100) [T1Space X] [NormalSpace X] : T4Space X := ⟨⟩
@@ -660,9 +664,10 @@ end Normality
 
 section CompletelyNormal
 
-/-- A topological space `X` is a *completely normal space* provided that for any two sets `s`, `t`
+/-- A topological space `X` is a _completely normal space_ provided that for any two sets `s`, `t`
 such that if both `closure s` is disjoint with `t`, and `s` is disjoint with `closure t`,
 then there exist disjoint neighbourhoods of `s` and `t`. -/
+@[pibase topology P000014]
 class CompletelyNormalSpace (X : Type u) [TopologicalSpace X] : Prop where
   /-- If `closure s` is disjoint with `t`, and `s` is disjoint with `closure t`, then `s` and `t`
   admit disjoint neighbourhoods. -/
@@ -744,6 +749,7 @@ instance (priority := 100) CompletelyNormalSpace.of_regularSpace_secondCountable
   .of_forall_normalSpace fun _ => .of_regularSpace_secondCountableTopology
 
 /-- A T₅ space is a completely normal T₁ space. -/
+@[pibase topology P000008]
 class T5Space (X : Type u) [TopologicalSpace X] : Prop extends T1Space X, CompletelyNormalSpace X
 
 theorem Topology.IsEmbedding.t5Space [TopologicalSpace Y] [T5Space Y] {e : X → Y}
@@ -871,7 +877,7 @@ instance ConnectedComponents.t2 [T2Space X] [CompactSpace X] : T2Space (Connecte
   obtain ⟨U, V, hU, ha, hb, rfl⟩ : ∃ (U : Set X) (V : Set (ConnectedComponents X)),
       IsClopen U ∧ connectedComponent a ∩ U = ∅ ∧ connectedComponent b ⊆ U ∧ (↑) ⁻¹' V = U := by
     obtain ⟨fin_a, ha⟩ :=
-      (isClosed_connectedComponent (α := X)).isCompact.elim_finite_subfamily_closed
+      (isClosed_connectedComponent (X := X)).isCompact.elim_finite_subfamily_closed
         _ (fun s : { s : Set X // IsClopen s ∧ b ∈ s } => s.property.1.1) h
     -- This clopen and its complement will separate the connected components of `a` and `b`
     set U : Set X := ⋂ (i : { s // IsClopen s ∧ b ∈ s }) (_ : i ∈ fin_a), i

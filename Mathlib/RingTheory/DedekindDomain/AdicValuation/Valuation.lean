@@ -51,9 +51,9 @@ We are only interested in Dedekind domains with Krull dimension 1.
 
 ## References
 
-* [G. J. Janusz, *Algebraic Number Fields*][janusz1996]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "janusz1996"}[G. J. Janusz, _Algebraic Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 

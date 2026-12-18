@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Lie.Derivation.Basic
 /-!
 # Adjoint action of a Lie algebra on itself
 
-This file defines the *adjoint action* of a Lie algebra on itself, and establishes basic properties.
+This file defines the _adjoint action_ of a Lie algebra on itself, and establishes basic properties.
 
 ## Main definitions
 

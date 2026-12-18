@@ -38,7 +38,7 @@ is simplified to `f ≫ g`.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 
 ## Tags
 

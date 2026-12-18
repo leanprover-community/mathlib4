@@ -29,7 +29,7 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 ## References
 
 - https://stacks.math.columbia.edu/tag/00TH
-- [B. Iversen, *Generic Local Structure of the Morphisms in Commutative Algebra*][iversen]
+- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section

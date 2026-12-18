@@ -9,8 +9,6 @@ public import Mathlib.Algebra.CharZero.AddMonoidHom
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
-import Mathlib.Algebra.Algebra.Rat
-
 /-!
 # Number fields
 
@@ -30,9 +28,9 @@ but are independent of that choice.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -289,8 +287,10 @@ theorem isIntegral (x : 𝓞 K) : IsIntegral ℤ x := by
   refine ⟨P, hPm, ?_⟩
   rwa [IsScalarTower.algebraMap_eq (S := 𝓞 K), ← Polynomial.hom_eval₂, coe_eq_zero_iff] at hP
 
-instance [NumberField K] : IsFractionRing (𝓞 K) K :=
-  integralClosure.isFractionRing_of_finite_extension ℚ _
+/-- If `K` is an algebraic extension of `ℚ`, then `K` is the fraction field of `𝓞 K`. -/
+instance [CharZero K] [Algebra.IsAlgebraic ℚ K] : IsFractionRing (𝓞 K) K :=
+  have : Algebra.IsAlgebraic ℤ K := .trans ℤ ℚ K
+  integralClosure.isFractionRing_of_algebraic <| by simp
 
 instance : IsIntegralClosure (𝓞 K) ℤ K :=
   integralClosure.isIntegralClosure _ _

@@ -20,7 +20,7 @@ import Mathlib.Topology.Semicontinuity.Hemicontinuity
 # The spectrum of elements in a complete normed algebra
 
 This file contains the basic theory for the resolvent and spectrum of a Banach algebra.
-Theorems specific to *complex* Banach algebras, such as *Gelfand's formula* can be found in
+Theorems specific to _complex_ Banach algebras, such as _Gelfand's formula_ can be found in
 `Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean`.
 
 ## Main definitions
@@ -65,7 +65,7 @@ variable {𝕜 A : Type*}
 local notation "σ" => spectrum
 local notation "σₙ" => quasispectrum
 
-/-- The *spectral radius* is the supremum of the `eNorm` (`‖·‖ₑ`) of elements in the quasispectrum.
+/-- The _spectral radius_ is the supremum of the `eNorm` (`‖·‖ₑ`) of elements in the quasispectrum.
 
 It is also possible that `quasispectrum 𝕜 a` be unbounded (though not for Banach
 algebras, see `spectrum.isBounded`/`quasispectrum.isBounded`, below). In this case,
@@ -218,7 +218,7 @@ instance quasispectrum.instCompactSpaceNNReal (a : A) [CompactSpace (σₙ ℝ a
     CompactSpace (σₙ ℝ≥0 a) := by
   rw [← isCompact_iff_compactSpace] at *
   rw [← preimage_algebraMap ℝ]
-  exact isClosed_nonneg.isClosedEmbedding_subtypeVal.isCompact_preimage ‹_›
+  exact NNReal.isClosedEmbedding_coe.isCompact_preimage ‹_›
 
 @[simp]
 theorem quasispectrum.isCompact_nnReal (a : A) [CompactSpace (σₙ ℝ a)] :
@@ -433,7 +433,7 @@ instance spectrum.instCompactSpaceNNReal (a : A) [CompactSpace (σ ℝ a)] :
     CompactSpace (σ ℝ≥0 a) := by
   rw [← isCompact_iff_compactSpace] at *
   rw [← preimage_algebraMap ℝ]
-  exact isClosed_nonneg.isClosedEmbedding_subtypeVal.isCompact_preimage <| by assumption
+  exact NNReal.isClosedEmbedding_coe.isCompact_preimage <| by assumption
 
 @[simp]
 theorem spectrum.isCompact_nnReal (a : A) [CompactSpace (σ ℝ a)] :

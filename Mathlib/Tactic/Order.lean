@@ -26,7 +26,7 @@ This module defines the `order` tactic, a decision procedure for the theories of
 
 Below, we describe the algorithm for each type of order. All algorithms begin with two steps:
 1. Negate the goal so that our goal now is to derive `False`.
-2. Collect the set of *facts*, i.e., atomic expressions in one of six forms: `x = y`, `x ≠ y`,
+2. Collect the set of _facts_, i.e., atomic expressions in one of six forms: `x = y`, `x ≠ y`,
    `x ≤ y`, `¬(x ≤ y)`, `x < y`, and `¬(x < y)`. We then attempt to derive a contradiction from this
    set of facts.
 

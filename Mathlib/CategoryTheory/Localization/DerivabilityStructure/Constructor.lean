@@ -26,11 +26,11 @@ two following conditions:
 (The dual statement for left derivability structures is also obtained.)
 
 This statement is essentially Lemme 6.5 in
-[the paper by Kahn and Maltsiniotis][KahnMaltsiniotis2008].
+{cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis].
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

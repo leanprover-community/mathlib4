@@ -318,7 +318,7 @@ end symm
 
 section simps
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : R ≃+* S) : S → R :=
   e.symm
 
