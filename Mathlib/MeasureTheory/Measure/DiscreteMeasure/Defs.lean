@@ -15,21 +15,23 @@ their closure properties.
 
 ## Main definitions
 
-* `Measure.discreteMeasure p x`: the measure `sum fun i ↦ p i • dirac (x i)`.
-* `IsDiscreteMeasure μ`: the typeclass stating that `∃ p : α → ℝ≥0∞, μ = discreteMeasure p id`.
+* `Measure.discreteMeasure p x`: the discrete measure $\sum_i p_i \delta_{x_i}$, giving weight
+  `p i` to `x i` (if `x` is injective).
+* `Measure.IsDiscrete μ`: predicate for a measure to be discrete.
 
 ## Main statements
 
-* `discreteMeasure` and `IsDiscreteMeasure` are closed under `•`
-  (`discreteMeasure_smul`, `isDiscreteMeasure_smul`), `+` (`discreteMeasure_add`,
-  `isDiscreteMeasure_add`), `sum` and `tsum` (`discreteMeasure_tsum`, `sum_discreteMeasure`,
-  `isDiscreteMeasure_sum`).
+* `discreteMeasure` and `Measure.IsDiscrete` are closed under `•`
+  (`discreteMeasure_smul`, `isDiscrete_smul`), `+` (`discreteMeasure_add`,
+  `isDiscrete_add`), `sum` and `tsum` (`discreteMeasure_tsum`, `sum_discreteMeasure`,
+  `isDiscrete_sum`).
 * `discreteMeasure_eq_discreteMeasure_id`: regrouping along the fibres of `x`, every
-  `discreteMeasure p x` is of the form `discreteMeasure w id`; hence it is an `IsDiscreteMeasure`.
+  `discreteMeasure p x` is of the form `discreteMeasure w id`; hence it is discrete
+  (`isDiscrete_discreteMeasure`).
 
 ## Implementation notes
 
-`IsDiscreteMeasure` neither implies `SFinite μ` nor `MeasurableSingletonClass`. Results that need
+`Measure.IsDiscrete` neither implies `SFinite μ` nor `MeasurableSingletonClass`. Results that need
 these properties assume them separately, typically as
 `[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
 
@@ -73,7 +75,7 @@ lemma measurableSet_singleton_of_discreteMeasure₀ {p : ι → ℝ≥0∞} {x :
     (hs : NullMeasurableSet {x i} (discreteMeasure p x)) (hi : p i ≠ 0) :
     MeasurableSet {x i} := by
   have h := hs.mono_ac (dirac_absolutelyContinuous_discreteMeasure x hi)
-  exact h.measurableSet_singleton_of_measure_ne_zero (by simp)
+  exact h.measurableSet_of_measure_singleton_ne_zero (by simp)
 
 /-- If points are null measurable for `discreteMeasure p x`, then every point `x i` with positive
 weight is measurable. -/
@@ -126,57 +128,52 @@ lemma discreteMeasure_eq_discreteMeasure_id (p : ι → ℝ≥0∞) (x : ι → 
   rw [← tsum_fiberwise]
   exact tsum_congr fun a ↦ tsum_congr fun i ↦ by rw [i.property]
 
-end Measure
-
-open Measure
-
 /-- A measure is discrete if it is a sum of weighted Dirac measures. -/
-class IsDiscreteMeasure (μ : Measure α) : Prop where
+protected class IsDiscrete (μ : Measure α) : Prop where
   exists_eq_discreteMeasure : ∃ p : α → ℝ≥0∞, μ = discreteMeasure p id
 
 section Instances
 
-instance isDiscreteMeasure_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) :
-    IsDiscreteMeasure (discreteMeasure p x) :=
+instance isDiscrete_discreteMeasure (p : ι → ℝ≥0∞) (x : ι → α) :
+    (discreteMeasure p x).IsDiscrete :=
   ⟨⟨_, discreteMeasure_eq_discreteMeasure_id p x⟩⟩
 
-lemma IsDiscreteMeasure.exists_eq (μ : Measure α) [IsDiscreteMeasure μ] :
+lemma IsDiscrete.exists_eq (μ : Measure α) [μ.IsDiscrete] :
     ∃ p : α → ℝ≥0∞, μ = discreteMeasure p id :=
-  IsDiscreteMeasure.exists_eq_discreteMeasure
+  IsDiscrete.exists_eq_discreteMeasure
 
-instance isDiscreteMeasure_dirac (a : α) : IsDiscreteMeasure (dirac a) := by
+instance isDiscrete_dirac (a : α) : (dirac a).IsDiscrete := by
   rw [dirac_eq_discreteMeasure]
   infer_instance
 
-instance isDiscreteMeasure_zero : IsDiscreteMeasure (0 : Measure α) := by
+instance isDiscrete_zero : (0 : Measure α).IsDiscrete := by
   rw [← discreteMeasure_zero (id : α → α)]
   infer_instance
 
-instance isDiscreteMeasure_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
-    (μ : Measure α) [IsDiscreteMeasure μ] (c : R) :
-    IsDiscreteMeasure (c • μ) := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+instance isDiscrete_smul {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
+    (μ : Measure α) [μ.IsDiscrete] (c : R) : (c • μ).IsDiscrete := by
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
   rw [← discreteMeasure_smul]
   infer_instance
 
 /-- A sum of discrete measures, over any index type, is discrete. -/
-instance isDiscreteMeasure_sum (μ : ι → Measure α) [∀ i, IsDiscreteMeasure (μ i)] :
-    IsDiscreteMeasure (sum μ) := by
-  choose p hp using fun i ↦ IsDiscreteMeasure.exists_eq (μ i)
+instance isDiscrete_sum (μ : ι → Measure α) [∀ i, (μ i).IsDiscrete] : (sum μ).IsDiscrete := by
+  choose p hp using fun i ↦ IsDiscrete.exists_eq (μ i)
   rw [show μ = fun i ↦ discreteMeasure (p i) id from funext hp, sum_discreteMeasure]
   infer_instance
 
-instance isDiscreteMeasure_add (μ ν : Measure α) [IsDiscreteMeasure μ] [IsDiscreteMeasure ν] :
-    IsDiscreteMeasure (μ + ν) := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
-  obtain ⟨q, rfl⟩ := IsDiscreteMeasure.exists_eq ν
+instance isDiscrete_add (μ ν : Measure α) [μ.IsDiscrete] [ν.IsDiscrete] : (μ + ν).IsDiscrete := by
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
+  obtain ⟨q, rfl⟩ := IsDiscrete.exists_eq ν
   rw [← discreteMeasure_add]
   infer_instance
 
-instance isDiscreteMeasure_of_countable [Countable α] (μ : Measure α) : IsDiscreteMeasure μ := by
+instance isDiscrete_of_countable [Countable α] (μ : Measure α) : μ.IsDiscrete := by
   obtain ⟨s, hs⟩ := μ.exists_sum_smul_dirac
   exact ⟨⟨_, hs.trans (discreteMeasure_eq_discreteMeasure_id _ _)⟩⟩
 
 end Instances
+
+end Measure
 
 end MeasureTheory
