@@ -869,7 +869,7 @@ theorem repr_opow_aux₂ {a0 a'} [N0 : NF a0] [Na' : NF a'] (m : ℕ) (d : ω �
       add_mul_of_isSuccLimit _ ⟨α0, isSuccPrelimit_iff_omega0_dvd.2 αd⟩, mul_assoc,
       @mul_omega0_dvd n (Nat.cast_pos'.2 n.pos) (natCast_lt_omega0 _) _ αd]
     apply @add_of_omega0_opow_le _ (repr a0 * succ ↑k)
-    · refine IsAddPrincipal.omega0_opow _ ?_ Rl
+    · refine .omega0_opow _ ?_ Rl
       rw [opow_mul, succ_eq_add_one, opow_add_one]
       gcongr
       exact No.snd'.repr_lt

@@ -494,40 +494,40 @@ alias mul_eq_opow_log_succ := IsMulPrincipal.mul_eq_opow_log_add_one
 
 Note that under this definition, `0`, `2`, and `ω` are considered exponentially principal. Every
 other exponentially principal ordinal is an epsilon number, see
-`isOpowPrincipal_iff_zero_or_two_or_omega0_or_epsilon`. -/
-abbrev IsOpowPrincipal : Ordinal → Prop := IsPrincipal (· ^ ·)
+`isOPowPrincipal_iff_zero_or_two_or_omega0_or_epsilon`. -/
+abbrev IsOPowPrincipal : Ordinal → Prop := IsPrincipal (· ^ ·)
 
-theorem not_isOpowPrincipal_one : ¬ IsOpowPrincipal 1 := by simp
+theorem not_isOPowPrincipal_one : ¬ IsOPowPrincipal 1 := by simp
 
 @[simp]
-theorem IsOpowPrincipal.two : IsOpowPrincipal 2 := by
+theorem IsOPowPrincipal.two : IsOPowPrincipal 2 := by
   intro a b ha _
   simpa using opow_le_opow_left b (lt_two_iff.1 ha)
 
 @[deprecated (since := "2026-12-09")]
-alias isPrincipal_opow_two := IsOpowPrincipal.two
+alias isPrincipal_opow_two := IsOPowPrincipal.two
 
-theorem IsOpowPrincipal.isMulPrincipal (ho : IsOpowPrincipal o) : IsMulPrincipal o := by
+theorem IsOPowPrincipal.isMulPrincipal (ho : IsOPowPrincipal o) : IsMulPrincipal o := by
   rcases le_or_gt o 2 with ho₂ | ho₂
   · exact .of_le_two ho₂
   · refine fun a b ha hb ↦ mul_le_mul' (le_max_left a b) (le_max_right a b) |>.trans_lt ?_
     simpa [← one_add_one_eq_two] using ho (max_lt ha hb) ho₂
 
 @[deprecated (since := "2026-12-09")]
-alias IsPrincipal.mul_of_opow := IsOpowPrincipal.isMulPrincipal
+alias IsPrincipal.mul_of_opow := IsOPowPrincipal.isMulPrincipal
 
-theorem IsOpowPrincipal.isSuccLimit (ho₂ : 2 < o) (ho : IsOpowPrincipal o) : IsSuccLimit o :=
+theorem IsOPowPrincipal.isSuccLimit (ho₂ : 2 < o) (ho : IsOPowPrincipal o) : IsSuccLimit o :=
   ho.isMulPrincipal.isSuccLimit ho₂
 
 @[deprecated (since := "2026-12-09")]
-alias isSuccLimit_of_isPrincipal_opow := IsOpowPrincipal.isSuccLimit
+alias isSuccLimit_of_isPrincipal_opow := IsOPowPrincipal.isSuccLimit
 
 theorem omega0_lt_of_omega0_opow_eq_self (ho : ω ^ o = o) : ω < o := by
   rcases le_or_gt o 1 with ho₁ | ho₁
   · rcases le_one_iff.1 ho₁ with rfl | rfl <;> simp [one_lt_omega0.ne'] at ho
   · grw [left_lt_opow one_lt_omega0 ho₁, ho]
 
-theorem omega0_lt_and_isOpowPrincipal_iff : ω < o ∧ IsOpowPrincipal o ↔ ω ^ o = o := by
+theorem omega0_lt_and_isOPowPrincipal_iff : ω < o ∧ IsOPowPrincipal o ↔ ω ^ o = o := by
   refine ⟨fun ⟨hoω, ho⟩ ↦ ?_, fun ho ↦ ?_⟩
   · apply op_eq_self_of_isPrincipal hoω (isNormal_opow one_lt_omega0) ho
     exact ho.isSuccLimit ((natCast_lt_omega0 2).trans hoω)
@@ -540,43 +540,43 @@ theorem omega0_lt_and_isOpowPrincipal_iff : ω < o ∧ IsOpowPrincipal o ↔ ω 
     grw [← opow_mul, ← ho, opow_lt_opow_iff_right one_lt_omega0, ← hom hc hb]
 
 @[deprecated (since := "2026-12-09")]
-alias omega0_lt_and_isPrincipal_opow_iff := omega0_lt_and_isOpowPrincipal_iff
+alias omega0_lt_and_isPrincipal_opow_iff := omega0_lt_and_isOPowPrincipal_iff
 
 /-- Above `ω`, closure under exponentiation is equivalent to being a fixed point of `ω ^ ·`. -/
-theorem isOpowPrincipal_iff_omega0_opow_eq_self (hoω : ω < o) :
-    IsOpowPrincipal o ↔ ω ^ o = o := by
-  simp [← omega0_lt_and_isOpowPrincipal_iff, hoω]
+theorem isOPowPrincipal_iff_omega0_opow_eq_self (hoω : ω < o) :
+    IsOPowPrincipal o ↔ ω ^ o = o := by
+  simp [← omega0_lt_and_isOPowPrincipal_iff, hoω]
 
 @[deprecated (since := "2026-12-09")]
-alias isPrincipal_opow_iff_omega0_opow_eq_self := isOpowPrincipal_iff_omega0_opow_eq_self
+alias isPrincipal_opow_iff_omega0_opow_eq_self := isOPowPrincipal_iff_omega0_opow_eq_self
 
-theorem IsOpowPrincipal.omega0 : IsOpowPrincipal ω := fun a b ha hb =>
+theorem IsOPowPrincipal.omega0 : IsOPowPrincipal ω := fun a b ha hb =>
   match a, b, lt_omega0.1 ha, lt_omega0.1 hb with
   | _, _, ⟨m, rfl⟩, ⟨n, rfl⟩ => by simp [← natCast_pow]
 
 @[deprecated (since := "2026-12-09")]
-alias isPrincipal_opow_omega0 := IsOpowPrincipal.omega0
+alias isPrincipal_opow_omega0 := IsOPowPrincipal.omega0
 
 /-- The exponential principal ordinals are `0`, `2`, `ω`, and the fixed points of `ω ^ ·`. -/
-theorem isOpowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq :
-    IsOpowPrincipal o ↔ o = 0 ∨ o = 2 ∨ o = ω ∨ ω ^ o = o := by
+theorem isOPowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq :
+    IsOPowPrincipal o ↔ o = 0 ∨ o = 2 ∨ o = ω ∨ ω ^ o = o := by
   refine ⟨fun ho ↦ ?_, ?_⟩
   · simp_rw [or_iff_not_imp_left]
     intro ho₀ ho₂ hoω
-    refine omega0_lt_and_isOpowPrincipal_iff.1 ⟨lt_of_le_of_ne' ?_ hoω, ho⟩
+    refine omega0_lt_and_isOPowPrincipal_iff.1 ⟨lt_of_le_of_ne' ?_ hoω, ho⟩
     refine omega0_le_of_isSuccLimit (ho.isSuccLimit ?_)
     by_contra!
     simp_all [le_two_iff]
   · rintro (rfl | rfl | rfl | ho)
-    exacts [.zero, .two, .omega0, (omega0_lt_and_isOpowPrincipal_iff.2 ho).2]
+    exacts [.zero, .two, .omega0, (omega0_lt_and_isOPowPrincipal_iff.2 ho).2]
 
 @[deprecated (since := "2026-12-09")]
 alias isPrincipal_opow_iff_zero_or_two_or_omega0_or_omega0_opow_eq :=
-  isOpowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq
+  isOPowPrincipal_iff_zero_or_two_or_omega0_or_omega0_opow_eq
 
 theorem opow_omega0 (a1 : 1 < a) (h : a < ω) : a ^ ω = ω :=
   ((opow_le_of_isSuccLimit (one_le_iff_ne_zero.1 <| le_of_lt a1) isSuccLimit_omega0).2 fun _ hb =>
-      (IsOpowPrincipal.omega0 h hb).le).antisymm
+      (IsOPowPrincipal.omega0 h hb).le).antisymm
   (right_le_opow _ a1)
 
 theorem natCast_opow_omega0 {n : ℕ} (hn : 1 < n) : n ^ ω = ω :=

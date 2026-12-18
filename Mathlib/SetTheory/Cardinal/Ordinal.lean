@@ -217,7 +217,7 @@ theorem card_opow_omega0 {a : Ordinal} (h : 1 < a) : card (a ^ ω) = max ℵ₀ 
 
 /-! ## Initial ordinals are principal -/
 
-protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipal (· + ·) c.ord := by
+protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrincipalAdd c.ord := by
   intro a b ha hb
   rw [lt_ord, card_add] at *
   exact add_lt_of_lt hc ha hb
@@ -225,14 +225,14 @@ protected theorem IsAddPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsPrin
 @[deprecated (since := "2026-12-09")] alias isPrincipal_add_ord := IsAddPrincipal.ord
 
 protected theorem IsInitial.isAddPrincipal {o : Ordinal} (h : IsInitial o) (ho : ω ≤ o) :
-    IsPrincipal (· + ·) o := by
+    IsPrincipalAdd o := by
   rw [← h.ord_card]
   apply IsAddPrincipal.ord
   rwa [aleph0_le_card]
 
 @[deprecated (since := "2026-12-09")] alias IsInitial.isPrincipal_add := IsInitial.isAddPrincipal
 
-protected theorem IsAddPrincipal.omega (o : Ordinal) : IsPrincipal (· + ·) (ω_ o) :=
+protected theorem IsAddPrincipal.omega (o : Ordinal) : IsPrincipalAdd (ω_ o) :=
   (isInitial_omega o).isAddPrincipal (omega0_le_omega o)
 
 @[deprecated (since := "2026-12-09")] alias isPrincipal_add_omega := IsAddPrincipal.omega
@@ -257,7 +257,7 @@ protected theorem IsMulPrincipal.omega (o : Ordinal) : IsMulPrincipal (ω_ o) :=
 
 @[deprecated (since := "2026-12-09")] alias isPrincipal_mul_omega := IsMulPrincipal.omega
 
-protected theorem IsOpowPrincipal.omega (o : Ordinal) : IsOpowPrincipal (ω_ o) := by
+protected theorem IsOPowPrincipal.omega (o : Ordinal) : IsOPowPrincipal (ω_ o) := by
   obtain rfl | ho := eq_zero_or_pos o
   · rw [omega_zero]
     exact .omega0
@@ -266,19 +266,19 @@ protected theorem IsOpowPrincipal.omega (o : Ordinal) : IsOpowPrincipal (ω_ o) 
     apply (card_opow_le a b).trans_lt (max_lt _ (max_lt ha hb))
     rwa [← aleph_zero, aleph_lt_aleph]
 
-@[deprecated (since := "2026-12-09")] alias isPrincipal_opow_omega := IsOpowPrincipal.omega
+@[deprecated (since := "2026-12-09")] alias isPrincipal_opow_omega := IsOPowPrincipal.omega
 
-theorem IsInitial.isOpowPrincipal {o : Ordinal} (h : IsInitial o) (ho : ω ≤ o) :
-    IsOpowPrincipal o := by
+theorem IsInitial.isOPowPrincipal {o : Ordinal} (h : IsInitial o) (ho : ω ≤ o) :
+    IsOPowPrincipal o := by
   obtain ⟨a, rfl⟩ := mem_range_omega_iff.2 ⟨ho, h⟩
   exact .omega a
 
-@[deprecated (since := "2026-12-09")] alias IsInitial.isPrincipal_opow := IsInitial.isOpowPrincipal
+@[deprecated (since := "2026-12-09")] alias IsInitial.isPrincipal_opow := IsInitial.isOPowPrincipal
 
-protected theorem IsOpowPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsOpowPrincipal c.ord := by
-  apply (isInitial_ord c).isOpowPrincipal
+protected theorem IsOPowPrincipal.ord {c : Cardinal} (hc : ℵ₀ ≤ c) : IsOPowPrincipal c.ord := by
+  apply (isInitial_ord c).isOPowPrincipal
   rwa [omega0_le_ord]
 
-@[deprecated (since := "2026-12-09")] alias isPrincipal_opow_ord := IsOpowPrincipal.ord
+@[deprecated (since := "2026-12-09")] alias isPrincipal_opow_ord := IsOPowPrincipal.ord
 
 end Ordinal
