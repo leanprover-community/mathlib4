@@ -48,8 +48,8 @@ attribute [compactness .] isCompact_closedBall
 
 /-- In a proper pseudometric space, all closed eballs with finite radius are compact. -/
 @[compactness .]
-theorem isCompact_closedEBall [PseudoMetricSpace α] [ProperSpace α]
-    (x : α) {r : ℝ≥0∞} (hr : r ≠ ∞) : IsCompact (closedEBall x r) := by
+theorem isCompact_closedEBall [PseudoMetricSpace X] [ProperSpace X]
+    (x : X) {r : ℝ≥0∞} (hr : r ≠ ∞) : IsCompact (closedEBall x r) := by
   rw [← r.coe_toNNReal hr, closedEBall_coe]
   exact isCompact_closedBall x _
 
