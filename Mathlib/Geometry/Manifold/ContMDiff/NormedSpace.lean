@@ -99,7 +99,7 @@ theorem ContDiff.comp_contMDiff {g : F → F'} {f : M → F} (hg : ContDiff 𝕜
 
 end Module
 
-/-! ### Linear maps between normed spaces are smooth -/
+/-! ## Linear maps between normed spaces are smooth -/
 
 theorem ContinuousLinearMap.contMDiff (L : E →L[𝕜] F) : CMDiff n L :=
   L.contDiff.contMDiff
@@ -247,7 +247,7 @@ theorem ContMDiff.clm_prodMap {g : M → F₁ →L[𝕜] F₃} {f : M → F₂ �
     (hg : CMDiff n g) (hf : CMDiff n f) : CMDiff n fun x => (g x).prodMap (f x) := fun x =>
   (hg x).clm_prodMap (hf x)
 
-/-! ### Continuous alternating maps between normed spaces are smooth -/
+/-! ## Continuous alternating maps between normed spaces are smooth -/
 
 variable {ι : Type*} [Fintype ι]
 

@@ -25,6 +25,7 @@ ring homomorphism `f : R →+* S` satisfying 3 properties:
 
 In the following, let `R, P` be commutative rings, `S, Q` be `R`- and `P`-algebras
 and `M, T` be submonoids of `R` and `P` respectively, e.g.:
+
 ```
 variable (R S P Q : Type*) [CommRing R] [CommRing S] [CommRing P] [CommRing Q]
 variable [Algebra R S] [Algebra P Q] (M : Submonoid R) (T : Submonoid P)
@@ -532,12 +533,12 @@ variable (M)
 section
 include M
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem monoidHom_ext {P : Type*} [Monoid P] ⦃j k : S →* P⦄
     (h : j.comp (algebraMap R S : R →* S) = k.comp (algebraMap R S)) : j = k :=
   (toLocalizationMap M S).epic_of_localizationMap h
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem ringHom_ext {P : Type*} [Semiring P] ⦃j k : S →+* P⦄
     (h : j.comp (algebraMap R S) = k.comp (algebraMap R S)) :
     j = k :=
@@ -593,12 +594,14 @@ section
 
 variable (Q)
 
-/-- Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
+/--
+Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
 localizations of `R` and `P` at `M` and `T` respectively,
 such that `g(M) ⊆ T`.
 
 We send `z : S` to `algebraMap P Q (g x) * (algebraMap P Q (g y))⁻¹`, where
-`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`. -/
+`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`.
+-/
 noncomputable def map (g : R →+* P) (hy : M ≤ T.comap g) : S →+* Q :=
   lift (M := M) (g := (algebraMap P Q).comp g) fun y => map_units _ ⟨g y, hy y.property⟩
 

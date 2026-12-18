@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.CompStructTruncated
 public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edges, "triangles" and isos in simplicial sets
 

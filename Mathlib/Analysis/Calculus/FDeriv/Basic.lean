@@ -13,9 +13,7 @@ public import Mathlib.Analysis.Normed.Operator.Asymptotics
 import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.Analysis.Calculus.TangentCone.DimOne
 
-set_option doc.verso true
 set_option doc.verso.module false
-set_option doc.verso.suggestions false
 
 /-!
 # The Fréchet derivative: basic properties
@@ -47,6 +45,7 @@ relatively straightforward properties of the derivative.
 
 Deeper properties are defined in other files in the folder `Analysis/Calculus/FDeriv/`, which
 contain the usual formulas (and existence assertions) for the derivative of
+
 * constants (`Const.lean`)
 * bounded linear maps (`Linear.lean`)
 * bounded bilinear maps (`Bilinear.lean`)

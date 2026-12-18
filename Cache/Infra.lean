@@ -7,6 +7,9 @@ module
 
 public import Cache.Env
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cache backend infrastructure
 
@@ -100,9 +103,9 @@ artifacts from several writers whose `repo` need not match the container's
 trust level, and a stable per-container layout is what keeps readers and
 writers in sync.
 
-- `master` is flat: RBAC admits only master CI, whose writes all carry
+* `master` is flat: RBAC admits only master CI, whose writes all carry
   `repo == MATHLIBREPO`, so a single hash never collides.
-- `forks` always namespaces by repo. It collects artifacts from many writers —
+* `forks` always namespaces by repo. It collects artifacts from many writers —
   different forks and canonical-repo builds whose
   trust is fork-equivalent (`ci-dev/*`, `bors trying`) — so identical hashes
   from different writers must stay on distinct paths.
@@ -127,10 +130,11 @@ removes trailing slashes, and treats an empty value as unset.
 A read URL is `{base}/{pathSegment}/{key}`, the namespace every cache
 host serves. Any host that mirrors that namespace is therefore a valid base.
 This override differs from `MATHLIB_CACHE_GET_URL`. That variable serves
-external consumers: it names one flat endpoint and bypasses the container
-lookup chain. `MATHLIB_CACHE_BASE_URL` serves internal consumers, that is,
-CI and contributors to the mathlib4 repository. It keeps the lookup chain and
-rebases each container read under the given host.
+external consumers: it names one flat endpoint that replaces the `master`
+container in the lookup chain. `MATHLIB_CACHE_BASE_URL` serves internal
+consumers, that is, CI and contributors to the mathlib4 repository. It keeps
+every container in the lookup chain and rebases each container read under the
+given host.
 
 The tool uses this base only for reads, and `uploadLocation` for uploads and
 marker writes.

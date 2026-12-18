@@ -76,7 +76,8 @@ variable {F : Type*}
 -- homs
 section Zero
 
-/-- `ZeroHom M N` is the type of functions `M → N` that preserve zero.
+/--
+`ZeroHom M N` is the type of functions `M → N` that preserve zero.
 
 When possible, instead of parametrizing results over `(f : ZeroHom M N)`,
 you should parametrize over `(F : Type*) [ZeroHomClass F M N] (f : F)`.
@@ -89,7 +90,8 @@ structure ZeroHom (M : Type*) (N : Type*) [Zero M] [Zero N] where
   /-- The proposition that the function preserves 0 -/
   protected map_zero' : toFun 0 = 0
 
-/-- `ZeroHomClass F M N` states that `F` is a type of zero-preserving homomorphisms.
+/--
+`ZeroHomClass F M N` states that `F` is a type of zero-preserving homomorphisms.
 
 You should extend this typeclass when you extend `ZeroHom`.
 -/
@@ -103,7 +105,8 @@ end Zero
 
 section Add
 
-/-- `M →ₙ+ N` is the type of functions `M → N` that preserve addition. The `ₙ` in the notation
+/--
+`M →ₙ+ N` is the type of functions `M → N` that preserve addition. The `ₙ` in the notation
 stands for "non-unital" because it is intended to match the notation for `NonUnitalAlgHom` and
 `NonUnitalRingHom`, so a `AddHom` is a non-unital additive monoid hom.
 
@@ -133,7 +136,8 @@ end Add
 
 section add_zero
 
-/-- `M →+ N` is the type of functions `M → N` that preserve the `AddZero` structure.
+/--
+`M →+ N` is the type of functions `M → N` that preserve the `AddZero` structure.
 
 `AddMonoidHom` is also used for group homomorphisms.
 
@@ -151,7 +155,8 @@ attribute [nolint docBlame] AddMonoidHom.toZeroHom
 /-- `M →+ N` denotes the type of additive monoid homomorphisms from `M` to `N`. -/
 infixr:25 " →+ " => AddMonoidHom
 
-/-- `AddMonoidHomClass F M N` states that `F` is a type of `AddZero`-preserving
+/--
+`AddMonoidHomClass F M N` states that `F` is a type of `AddZero`-preserving
 homomorphisms.
 
 You should also extend this typeclass when you extend `AddMonoidHom`.
@@ -167,7 +172,8 @@ section One
 
 variable [One M] [One N]
 
-/-- `OneHom M N` is the type of functions `M → N` that preserve one.
+/--
+`OneHom M N` is the type of functions `M → N` that preserve one.
 
 When possible, instead of parametrizing results over `(f : OneHom M N)`,
 you should parametrize over `(F : Type*) [OneHomClass F M N] (f : F)`.
@@ -218,7 +224,7 @@ with `mid` priority in order to ensure that they are not tried first.
 
 We do not use `low`, to allow bundled morphisms to unfold themselves with `low` priority such that
 the generic morphism lemmas are applied first. For instance, we might have
-```lean
+```code lean
 def fooMonoidHom : M →* N where
   toFun := foo; map_one' := sorry; map_mul' := sorry
 
@@ -230,7 +236,7 @@ is the behavior we desire.
 
 variable [FunLike F M N]
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =)]
 theorem map_one [OneHomClass F M N] (f : F) : f 1 = 1 :=
   OneHomClass.map_one f
@@ -283,7 +289,8 @@ section Mul
 
 variable [Mul M] [Mul N]
 
-/-- `M →ₙ* N` is the type of functions `M → N` that preserve multiplication. The `ₙ` in the notation
+/--
+`M →ₙ* N` is the type of functions `M → N` that preserve multiplication. The `ₙ` in the notation
 stands for "non-unital" because it is intended to match the notation for `NonUnitalAlgHom` and
 `NonUnitalRingHom`, so a `MulHom` is a non-unital monoid hom.
 
@@ -301,7 +308,8 @@ structure MulHom (M : Type*) (N : Type*) [Mul M] [Mul N] where
 /-- `M →ₙ* N` denotes the type of multiplication-preserving maps from `M` to `N`. -/
 infixr:25 " →ₙ* " => MulHom
 
-/-- `MulHomClass F M N` states that `F` is a type of multiplication-preserving homomorphisms.
+/--
+`MulHomClass F M N` states that `F` is a type of multiplication-preserving homomorphisms.
 
 You should declare an instance of this typeclass when you extend `MulHom`.
 -/
@@ -322,7 +330,7 @@ instance MulHom.mulHomClass : MulHomClass (M →ₙ* N) M N where
 
 variable [FunLike F M N]
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =)]
 theorem map_mul [MulHomClass F M N] (f : F) (x y : M) : f (x * y) = f x * f y :=
   MulHomClass.map_mul f x y
@@ -355,7 +363,8 @@ section mul_one
 
 variable [MulOne M] [MulOne N]
 
-/-- `M →* N` is the type of functions `M → N` that preserve the `MulOne` structure.
+/--
+`M →* N` is the type of functions `M → N` that preserve the `MulOne` structure.
 `MonoidHom` is used for both monoid and group homomorphisms.
 
 When possible, instead of parametrizing results over `(f : M →* N)`,
@@ -443,7 +452,7 @@ lemma map_comp_div' [DivInvMonoid G] [DivInvMonoid H] [MulHomClass F G H] (f : F
 
 /-- Group homomorphisms preserve inverse.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) /-- Additive group homomorphisms preserve negation. -/]
 theorem map_inv [Group G] [DivisionMonoid H] [MonoidHomClass F G H]
     (f : F) (a : G) : f a⁻¹ = (f a)⁻¹ :=
@@ -464,7 +473,7 @@ lemma map_comp_mul_inv [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : 
 
 /-- Group homomorphisms preserve division.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) /-- Additive group homomorphisms preserve subtraction. -/]
 theorem map_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) :
     ∀ a b, f (a / b) = f a / f b := map_div' _ <| map_inv f
@@ -473,7 +482,7 @@ theorem map_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) :
 lemma map_comp_div [Group G] [DivisionMonoid H] [MonoidHomClass F G H] (f : F) (g h : ι → G) :
     f ∘ (g / h) = f ∘ g / f ∘ h := by ext; simp
 
-/-- See note [hom simp lemma priority] -/
+/-- See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) (reorder := a n)]
 theorem map_pow [Monoid G] [Monoid H] [MonoidHomClass F G H] (f : F) (a : G) :
     ∀ n : ℕ, f (a ^ n) = f a ^ n
@@ -497,7 +506,7 @@ lemma map_comp_zpow' [DivInvMonoid G] [DivInvMonoid H] [MonoidHomClass F G H] (f
 
 /-- Group homomorphisms preserve integer power.
 
-See note [hom simp lemma priority] -/
+See {library_note}`hom simp lemma priority` -/
 @[to_additive (attr := simp mid, grind =) (reorder := g n)
 /-- Additive group homomorphisms preserve integer scaling. -/]
 theorem map_zpow [Group G] [DivisionMonoid H] [MonoidHomClass F G H]
@@ -682,6 +691,17 @@ theorem MonoidHom.coe_copy {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M 
 theorem MonoidHom.copy_eq {_ : MulOne M} {_ : MulOne N} (f : M →* N) (f' : M → N)
     (h : f' = f) : f.copy f' h = f :=
   DFunLike.ext' h
+
+/-- A function `f : M → N` as a `OneHom` by setting its value at `1` to `1`. -/
+@[to_additive /-- A function `f : M → N` as a `ZeroHom` by setting its value at `0` to `0`. -/]
+def OneHom.ofFun [One M] [One N] [DecidableEq M] (f : M → N) : OneHom M N where
+  toFun := Function.update f 1 1
+  map_one' := Function.update_self ..
+
+@[to_additive (attr := simp)]
+theorem OneHom.coe_ofFun [One M] [One N] [DecidableEq M] (f : M → N) :
+    ⇑(OneHom.ofFun f) = Function.update f 1 1 :=
+  rfl
 
 @[to_additive]
 protected theorem OneHom.map_one [One M] [One N] (f : OneHom M N) : f 1 = 1 :=
@@ -896,7 +916,7 @@ theorem MulHom.comp_id [Mul M] [Mul N] (f : M →ₙ* N) : f.comp (MulHom.id M) 
 
 @[to_additive (attr := simp)]
 theorem MonoidHom.comp_id [MulOne M] [MulOne N] (f : M →* N) :
-    f.comp (MonoidHom.id M) = f := MonoidHom.ext fun _ => rfl
+    f.comp (MonoidHom.id M) = f := rfl
 
 @[to_additive (attr := simp)]
 theorem OneHom.id_comp [One M] [One N] (f : OneHom M N) : (OneHom.id N).comp f = f :=
@@ -1028,6 +1048,10 @@ instance [One M] [One N] : One (OneHom M N) := ⟨⟨fun _ => 1, rfl⟩⟩
 @[to_additive]
 instance [One M] [One N] : IsOneApply (OneHom M N) where
 
+@[to_additive (attr := simp)]
+theorem OneHom.ofFun_one [One M] [One N] [DecidableEq M] : OneHom.ofFun (1 : M → N) = 1 :=
+  DFunLike.coe_injective <| update_eq_self (1 : M) (1 : M → N)
+
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
@@ -1098,6 +1122,16 @@ protected theorem map_mul_inv [Group α] [DivisionMonoid β] (f : α →* β) (g
     f (g * h⁻¹) = f g * (f h)⁻¹ := by simp
 
 end MonoidHom
+
+@[to_additive]
+theorem map_mul_left_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((a * ·)^[n] b) = (f a * ·)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f a) n b
+
+@[to_additive]
+theorem map_mul_right_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((· * a)^[n] b) = (· * f a)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f · a) n b
 
 @[to_additive (attr := simp)]
 lemma iterate_map_mul {M F : Type*} [Mul M] [FunLike F M M] [MulHomClass F M M]

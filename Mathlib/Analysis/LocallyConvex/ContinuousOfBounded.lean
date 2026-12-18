@@ -18,7 +18,7 @@ if `E` is first countable, then every locally bounded linear map `E →ₛₗ[σ
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section
