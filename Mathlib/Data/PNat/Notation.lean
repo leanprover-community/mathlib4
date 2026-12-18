@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Simon Hudon, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Defs
+public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Data.Nat.Notation
 
 set_option doc.verso true

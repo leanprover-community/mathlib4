@@ -7,8 +7,8 @@ module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Order.Field.Canonical
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
 public import Mathlib.Algebra.Order.Nonneg.Ring
-public import Mathlib.Algebra.Order.Positive.Ring
 
 import Mathlib.Data.Nat.Cast.Order.Ring
 
@@ -64,43 +64,6 @@ alias val_inv_unitsEquivPos_symm_apply_coe := val_inv_unitsEquivPos_symm_apply_v
 section LinearOrderedDivisionSemiring
 
 variable [DivisionSemiring α] [LinearOrder α] [IsStrictOrderedRing α] {x y : α}
-
-instance inv : Inv (Nonneg α) :=
-  ⟨fun x => ⟨x⁻¹, inv_nonneg.2 x.val_nonneg⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_inv (a : Nonneg α) : ((a⁻¹ : Nonneg α) : α) = (a : α)⁻¹ :=
-  rfl
-
-@[simp]
-theorem inv_mk (hx : 0 ≤ x) :
-    (⟨x, hx⟩ : Nonneg α)⁻¹ = ⟨x⁻¹, inv_nonneg.2 hx⟩ :=
-  rfl
-
-instance div : Div (Nonneg α) :=
-  ⟨fun x y => ⟨x / y, div_nonneg x.val_nonneg y.val_nonneg⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_div (a b : Nonneg α) : ((a / b : Nonneg α) : α) = a / b :=
-  rfl
-
-@[simp]
-theorem mk_div_mk (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    (⟨x, hx⟩ : Nonneg α) / ⟨y, hy⟩ = ⟨x / y, div_nonneg hx hy⟩ :=
-  rfl
-
-instance zpow : Pow (Nonneg α) ℤ :=
-  ⟨fun a n => ⟨(a : α) ^ n, zpow_nonneg a.val_nonneg _⟩⟩
-
-@[simp, norm_cast]
-protected theorem coe_zpow (a : Nonneg α) (n : ℤ) :
-    ((a ^ n : Nonneg α) : α) = (a : α) ^ n :=
-  rfl
-
-@[simp]
-theorem mk_zpow (hx : 0 ≤ x) (n : ℤ) :
-    (⟨x, hx⟩ : Nonneg α) ^ n = ⟨x ^ n, zpow_nonneg hx n⟩ :=
-  rfl
 
 instance instNNRatCast : NNRatCast (Nonneg α) := ⟨fun q ↦ ⟨q, q.cast_nonneg⟩⟩
 instance instNNRatSMul : SMul ℚ≥0 (Nonneg α) where

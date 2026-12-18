@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Neil Strickland
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Order
+public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Data.Int.Order.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.PNat.Notation

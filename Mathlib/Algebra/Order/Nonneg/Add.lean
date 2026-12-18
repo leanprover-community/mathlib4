@@ -1,13 +1,13 @@
 /-
-Copyright (c) 2022 Yury Kudryashov. All rights reserved.
+Copyright (c) 2021 Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yury Kudryashov, Jireh Loreaux
+Authors: Floris van Doorn, Yury Kudryashov, Jireh Loreaux
 -/
 module
 
 public import Mathlib.Algebra.Group.InjSurj
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
-public import Mathlib.Algebra.Order.Positive.Order
+public import Mathlib.Algebra.Order.Nonneg.Order
 
 import Mathlib.Tactic.TermCongr
 
@@ -15,12 +15,53 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Additive structures on the type of positive elements
+# Additive structures on the types of nonnegative and positive elements
 -/
 
 @[expose] public section
 
 variable {α : Type*}
+
+namespace Nonneg
+
+instance zero [Zero α] [Preorder α] : Zero (Nonneg α) :=
+  ⟨⟨0, le_rfl⟩⟩
+
+@[simp, norm_cast]
+protected theorem coe_zero [Zero α] [Preorder α] : ((0 : Nonneg α) : α) = 0 :=
+  rfl
+
+@[simp]
+theorem mk_eq_zero [Zero α] [Preorder α] {x : α} (hx : 0 ≤ x) :
+    (⟨x, hx⟩ : Nonneg α) = 0 ↔ x = 0 :=
+  Nonneg.ext_iff
+
+instance add [AddZeroClass α] [Preorder α] [AddLeftMono α] : Add (Nonneg α) :=
+  ⟨fun x y => ⟨x + y, add_nonneg x.val_nonneg y.val_nonneg⟩⟩
+
+@[simp]
+theorem mk_add_mk [AddZeroClass α] [Preorder α] [AddLeftMono α] {x y : α}
+    (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    (⟨x, hx⟩ : Nonneg α) + ⟨y, hy⟩ = ⟨x + y, add_nonneg hx hy⟩ :=
+  rfl
+
+@[simp, norm_cast]
+protected theorem coe_add [AddZeroClass α] [Preorder α] [AddLeftMono α]
+    (a b : Nonneg α) : ((a + b : Nonneg α) : α) = a + b :=
+  rfl
+
+instance [AddZeroClass α] [Preorder α] [AddLeftMono α] [IsLeftCancelAdd α] :
+    IsLeftCancelAdd (Nonneg α) where
+  add_left_cancel _ _ _ eq := Nonneg.ext (add_left_cancel congr($eq))
+
+instance [AddZeroClass α] [Preorder α] [AddLeftMono α] [IsRightCancelAdd α] :
+    IsRightCancelAdd (Nonneg α) where
+  add_right_cancel _ _ _ eq := Nonneg.ext (add_right_cancel congr($eq))
+
+instance [AddZeroClass α] [Preorder α] [AddLeftMono α] [IsCancelAdd α] :
+    IsCancelAdd (Nonneg α) where
+
+end Nonneg
 
 namespace Pos
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Topology.Bornology.Constructions
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Order.Nonneg
-public import Mathlib.Topology.Order.Positive
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

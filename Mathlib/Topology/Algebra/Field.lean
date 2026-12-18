@@ -12,7 +12,6 @@ public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Topology.Order.Nonneg
-public import Mathlib.Topology.Order.Positive
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
