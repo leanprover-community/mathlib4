@@ -286,8 +286,9 @@ trace: [Tactic.evalRank] no registered model handles the element type; using the
       ℚ[X]
 [Tactic.evalRank] `decide` cannot settle equality in the element type; using the `norm_num` entry certifier
       ℚ[X]
-[Tactic.evalRank] the following entry cannot be simplified to a numeral
+[Tactic.evalRank] cannot read
       X
+    as a rational number
 -/
 #guard_msgs in
 example : Matrix.rank (R := ℚ[X]) !![X, 1; 1, X] = 2 := by eval_rank
@@ -299,8 +300,9 @@ Additional information may be available using `set_option trace.Tactic.evalRank 
 ---
 trace: [Tactic.evalRank] no registered model handles the element type; using the rational model for
       ZMod 7
-[Tactic.evalRank] the following entry cannot be simplified to a numeral
+[Tactic.evalRank] cannot read
       2 / 3
+    as a rational number
 -/
 #guard_msgs in
 example : Matrix.rank (R := ZMod 7) !![2/3, 0; 0, 1] = 2 := by eval_rank
@@ -311,8 +313,9 @@ error: `simp` made no progress
 ---
 trace: [Tactic.evalRank] no registered model handles the element type; using the rational model for
       ZMod 7
-[Tactic.evalRank] the following entry cannot be simplified to a numeral
+[Tactic.evalRank] cannot read
       2 / 3
+    as a rational number
 -/
 #guard_msgs in
 example : Matrix.rank (R := ZMod 7) !![2/3, 0; 0, 1] = 2 := by

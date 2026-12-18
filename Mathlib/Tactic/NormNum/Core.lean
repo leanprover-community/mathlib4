@@ -143,6 +143,13 @@ def deriveRat {α : Q(Type u)} (e : Q($α))
   let some res := (← derive e).toRat' | failure
   pure res
 
+/-- Run each registered `norm_num` extension on an expression, returning its rational value. -/
+def ratOf (e : Expr) : MetaM ℚ := do
+  let ⟨_, _, e⟩ ← inferTypeQ' e
+  let some q := (← observing? (derive e)).bind (·.toRat)
+    | throwError "cannot read{indentExpr e}\nas a rational number"
+  return q
+
 /-- Run each registered `norm_num` extension on a typed expression `p : Prop`,
 and returning the truth or falsity of `p' : Prop` from an equivalence `p ↔ p'`. -/
 def deriveBool (p : Q(Prop)) : MetaM ((b : Bool) × BoolResult p b) := do

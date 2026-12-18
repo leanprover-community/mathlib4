@@ -70,11 +70,8 @@ def charpolyCoeffList {u : Level} (S : Q(Type u)) (r : CharpolyRing S) (n : ℕ)
     (A : Q(Matrix (Fin $n) (Fin $n) $S)) (entries : Array (Array Expr)) :
     MetaM (CoeffListResult r.cS A) := do
   have ⟨_cS, _aS, _fS⟩ := r
-  let evalEntry (e : Q($S)) : MetaM ℚ := do
-    let some v := (← Mathlib.Meta.NormNum.derive e).toRat
-      | throwError "the following entry cannot be evaluated to a rational{indentExpr e}"
-    return v
-  let ⟨cert, Harr, hH, red⟩ ← mkHessenbergSimilarity q(algebraMap $S ℚ) n A entries evalEntry
+  let ⟨cert, Harr, hH, red⟩ ←
+    mkHessenbergSimilarity q(algebraMap $S ℚ) n A entries Mathlib.Meta.NormNum.ratOf
 
   -- The coefficients of the characteristic polynomial pulled back to `S`.
   have cs : Q(List $S) :=
