@@ -177,10 +177,12 @@ open LieModule
 
 set_option backward.isDefEq.respectTransparency false in
 variable {R L M} in
-/-- If `A` is an `R`-algebra, any Lie submodule of a Lie module `M` with coefficients in `R` may be
+/--
+If `A` is an `R`-algebra, any Lie submodule of a Lie module `M` with coefficients in `R` may be
 pushed forward to a Lie submodule of `A ⊗ M` with coefficients in `A`.
 
-This "base change" operation is also known as "extension of scalars". -/
+This "base change" operation is also known as "extension of scalars".
+-/
 def baseChange : LieSubmodule A (A ⊗[R] L) (A ⊗[R] M) :=
   { (N : Submodule R M).baseChange A with
     lie_mem := by

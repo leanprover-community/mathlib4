@@ -16,7 +16,7 @@ element and inf-semilattices with a top element.
 
 ## References
 
-* [nLab, *semilattice*](https://ncatlab.org/nlab/show/semilattice)
+* [nLab, _semilattice_](https://ncatlab.org/nlab/show/semilattice)
 -/
 
 @[expose] public section

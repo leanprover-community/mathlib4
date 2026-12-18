@@ -36,10 +36,12 @@ prime characteristic.
 
 open Function Polynomial
 
-/-- A perfect ring of characteristic `p` (prime) in the sense of Serre.
+/--
+A perfect ring of characteristic `p` (prime) in the sense of Serre.
 
 NB: This is not related to the concept with the same name introduced by Bass (related to projective
-covers of modules). -/
+covers of modules).
+-/
 class PerfectRing (R : Type*) (p : ℕ) [Pow R ℕ] : Prop where
   /-- A ring is perfect if the Frobenius map is bijective. -/
   bijective_frobenius : Bijective fun x : R ↦ x ^ p
@@ -282,9 +284,11 @@ end CommSemiring
 
 end PerfectRing
 
-/-- A perfect field.
+/--
+A perfect field.
 
-See also `PerfectRing` for a generalisation in positive characteristic. -/
+See also `PerfectRing` for a generalisation in positive characteristic.
+-/
 class PerfectField (K : Type*) [Field K] : Prop where
   /-- A field is perfect if every irreducible polynomial is separable. -/
   separable_of_irreducible : ∀ {f : K[X]}, Irreducible f → f.Separable
