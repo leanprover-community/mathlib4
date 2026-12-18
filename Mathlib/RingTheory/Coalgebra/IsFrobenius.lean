@@ -99,7 +99,7 @@ lemma Coalgebra.IsFrobenius.left_def : left R A = lT A μ[R] ∘ₗ α ∘ₗ rT
 
 lemma Coalgebra.IsFrobenius.right_def : right R A = rT A μ[R] ∘ₗ α⁻¹ ∘ₗ lT A δ := rfl
 
-/-- A coalgebra with an algebra structure is said to be **Frobenius** when
+/-- A coalgebra with an algebra structure is said to be *Frobenius* when
 the Frobenius equation is satisfied, i.e., `IsFrobenius.left` and `IsFrobenius.right` are equal,
 in other words,
 

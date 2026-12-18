@@ -260,7 +260,7 @@ variable {A : Type*} [CommRing A] [IsDomain A] (p : Ideal A) [p.IsPrime]
   (B : Type*) [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B] [Flat A B]
   (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
 
-/-- The form of the **fundamental identity** in the case of Galois extension. -/
+/-- The form of the *fundamental identity* in the case of Galois extension. -/
 theorem ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn :
     (primesOver p B).ncard * (ramificationIdxIn p B * inertiaDegIn p B) = Nat.card G := by
   have : Fintype (primesOver p B) := (QuasiFinite.finite_primesOver p).fintype

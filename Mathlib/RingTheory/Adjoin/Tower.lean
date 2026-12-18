@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.Adjoin.FG
 
 * `Algebra.fg_trans'`: if `S` is finitely generated as `R`-algebra and `A` as `S`-algebra,
   then `A` is finitely generated as `R`-algebra
-* `fg_of_fg_of_fg`: **Artin--Tate lemma**: if C/B/A is a tower of rings, and A is Noetherian, and
+* `fg_of_fg_of_fg`: *Artin--Tate lemma*: if C/B/A is a tower of rings, and A is Noetherian, and
   C is algebra-finite over A, and C is module-finite over B, then B is algebra-finite over A.
 -/
 
@@ -135,7 +135,7 @@ section Ring
 variable [CommRing A] [CommRing B] [CommRing C]
 variable [Algebra A B] [Algebra B C] [Algebra A C] [IsScalarTower A B C]
 
-/-- **Artin--Tate lemma**: if A ⊆ B ⊆ C is a chain of subrings of commutative rings, and
+/-- *Artin--Tate lemma*: if A ⊆ B ⊆ C is a chain of subrings of commutative rings, and
 A is Noetherian, and C is algebra-finite over A, and C is module-finite over B,
 then B is algebra-finite over A.
 

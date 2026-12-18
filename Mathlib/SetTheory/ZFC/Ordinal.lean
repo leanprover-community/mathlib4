@@ -397,7 +397,7 @@ noncomputable def _root_.Ordinal.toZFSetIso : Ordinal ≃o {x // ZFSet.IsOrdinal
   map_rel_iff' {a b} := by simp
 
 open scoped ZFClass in
-/-- The **Burali-Forti paradox**: ordinals form a proper class. -/
+/-- The *Burali-Forti paradox*: ordinals form a proper class. -/
 theorem isOrdinal_notCMem_univ : {x | IsOrdinal x} ᶜ∉ univ := by
   rintro ⟨x, hx, -⟩
   suffices IsOrdinal x by

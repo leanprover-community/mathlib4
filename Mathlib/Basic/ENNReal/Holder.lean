@@ -11,7 +11,7 @@ public import Mathlib.Basic.ENNReal.Inv
 
 This file defines a new class: `ENNReal.HolderTriple` which takes arguments `p q r : ℝ≥0∞`,
 with `r` marked as a `semiOutParam`, and states that `p⁻¹ + q⁻¹ = r⁻¹`. This is exactly the
-condition for which **Hölder's inequality** is valid (see `MeasureTheory.MemLp.smul`).
+condition for which *Hölder's inequality* is valid (see `MeasureTheory.MemLp.smul`).
 This allows us to declare a heterogeneous scalar multiplication (`HSMul`) instance on
 `MeasureTheory.Lp` spaces.
 
@@ -28,10 +28,10 @@ public section
 namespace ENNReal
 
 /-- A class stating that `p q r : ℝ≥0∞` satisfy `p⁻¹ + q⁻¹ = r⁻¹`.
-This is exactly the condition for which **Hölder's inequality** is valid
+This is exactly the condition for which *Hölder's inequality* is valid
 (see `MeasureTheory.MemLp.smul`).
 
-When `r := 1`, one generally says that `p q` are **Hölder conjugate**.
+When `r := 1`, one generally says that `p q` are *Hölder conjugate*.
 
 This class exists so that we can define a heterogeneous scalar multiplication
 on `MeasureTheory.Lp`, and this is why `r` must be marked as a

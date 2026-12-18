@@ -16,8 +16,8 @@ public import Mathlib.Tactic.Monotonicity.Attr
 
 This file defines two `ℕ`-valued analogs of the logarithm of `n` with base `b`:
 
-* `log b n`: Lower logarithm, or floor **log**. Greatest `k` such that `b^k ≤ n`.
-* `clog b n`: Upper logarithm, or **c**eil **log**. Least `k` such that `n ≤ b^k`.
+* `log b n`: Lower logarithm, or floor *log*. Greatest `k` such that `b^k ≤ n`.
+* `clog b n`: Upper logarithm, or *c*eil *log*. Least `k` such that `n ≤ b^k`.
 
 These are interesting because, for `1 < b`, `Nat.log b` and `Nat.clog b` are respectively right and
 left adjoints of `(b ^ ·)`. See `le_log_iff_pow_le` and `clog_le_iff_le_pow`.

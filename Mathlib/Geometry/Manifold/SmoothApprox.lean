@@ -26,7 +26,7 @@ More precisely, we strengthen this result in three ways :
   for some additional control in a setting with iterated approximations.
 * finally, one may prescribe the approximation to vanish wherever the original function vanishes.
   For example, this shows that continuous functions supported on some compact set `K` may be
-  approximated uniformly by smooth function supported on the **same** compact `K`.
+  approximated uniformly by smooth function supported on the *same* compact `K`.
   (Compare with arguments based on convolution where one needs to thicken `K` a bit).
 
 ## Main results
@@ -50,7 +50,7 @@ With minor work, we could strengthen the statements in the following ways:
   may be strengthened to `∀ x, f x = h x → g x = h x` for some arbitrary smooth `h : M → F`.
 
 This file depends on the manifold library, which may be annoying if you only need the normed space
-statements. **Please do not let this refrain you from using them** if they apply naturally in your
+statements. *Please do not let this refrain you from using them* if they apply naturally in your
 context: if this is too much of a problem, you should complain on Zulip, so that we get more data
 about the need for a non-manifold version of `SmoothPartitionOfUnity`.
 

@@ -34,7 +34,7 @@ lemma isConstructible_comap_C
   rw [hT]
   exact T.isConstructible_toSet
 
-/-- **Chevalley's theorem**: If `f` is of finite presentation,
+/-- *Chevalley's theorem*: If `f` is of finite presentation,
 then the image of a constructible set under `Spec(f)` is constructible. -/
 lemma isConstructible_comap_image
     {f : R →+* S} (hf : f.FinitePresentation)

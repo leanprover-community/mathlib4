@@ -680,7 +680,7 @@ theorem generate_inter {s : Set (Set α)} (hs : IsPiSystem s) {t₁ t₂ : Set �
       show (generate s).Has (s₁ ∩ t₂) by rwa [inter_comm]
   this _ ht₁
 
-/-- **Dynkin's π-λ theorem**:
+/-- *Dynkin's π-λ theorem*:
   Given a collection of sets closed under binary intersections, then the Dynkin system it
   generates is equal to the σ-algebra it generates.
   This result is known as the π-λ theorem.

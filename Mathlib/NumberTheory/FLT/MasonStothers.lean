@@ -50,7 +50,7 @@ private theorem abc_subcall {a b c w : k[X]} {hw : w ≠ 0} (wab : w = wronskian
     _ < a.natDegree + b.natDegree + abc_r.natDegree :=
       Nat.add_lt_add_right abc_dr_ndeg_lt _
 
-/-- **Polynomial ABC theorem.** -/
+/-- *Polynomial ABC theorem.* -/
 protected theorem Polynomial.abc
     {a b c : k[X]} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
     (hab : IsCoprime a b) (hsum : a + b + c = 0) :

@@ -40,7 +40,7 @@ theorem dvd_iff_dvd_digits_sum (b b' : ℕ) (h : b' % b = 1) (n : ℕ) :
   conv_lhs => rw [← ofDigits_digits b' n]
   rw [Nat.dvd_iff_mod_eq_zero, Nat.dvd_iff_mod_eq_zero, ofDigits_mod, h]
 
-/-- **Divisibility by 3 Rule** -/
+/-- *Divisibility by 3 Rule* -/
 theorem three_dvd_iff (n : ℕ) : 3 ∣ n ↔ 3 ∣ (digits 10 n).sum :=
   dvd_iff_dvd_digits_sum 3 10 (by simp) n
 

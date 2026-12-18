@@ -492,7 +492,7 @@ end IsOpenMap
 /-- A map is open if and only if the `Set.kernImage` of every _closed_ set is closed.
 
 One way to understand this result is that `f : X → Y` is open if and only if its fibers vary in a
-**lower hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*lower hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `(f ⁻¹' {y} ∩ U).Nonempty` is open in `Y`. See `isOpenMap_iff_lowerHemicontinuous`. -/
 lemma isOpenMap_iff_kernImage :
     IsOpenMap f ↔ ∀ {u : Set X}, IsClosed u → IsClosed (kernImage f u) := by
@@ -581,7 +581,7 @@ end IsClosedMap
 /-- A map is closed if and only if the `Set.kernImage` of every _open_ set is open.
 
 One way to understand this result is that `f : X → Y` is closed if and only if its fibers vary in an
-**upper hemicontinuous** way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
+*upper hemicontinuous* way: for any open subset `U ⊆ X`, the set of all `y ∈ Y` such that
 `f ⁻¹' {y} ⊆ U` is open in `Y`. See `isClosedMap_iff_upperHemicontinuous`. -/
 lemma isClosedMap_iff_kernImage :
     IsClosedMap f ↔ ∀ {u : Set X}, IsOpen u → IsOpen (kernImage f u) := by
@@ -611,7 +611,7 @@ theorem isClosedMap_iff_kernImage_interior :
 /-- A map `f : X → Y` is closed if and only if for all sets `s`, any cluster point of `f '' s` is
 the image by `f` of some cluster point of `s`.
 If you require this for all filters instead of just principal filters, and also that `f` is
-continuous, you get the notion of **proper map**. See `isProperMap_iff_clusterPt`. -/
+continuous, you get the notion of *proper map*. See `isProperMap_iff_clusterPt`. -/
 theorem isClosedMap_iff_clusterPt :
     IsClosedMap f ↔ ∀ s y, MapClusterPt y (𝓟 s) f → ∃ x, f x = y ∧ ClusterPt x (𝓟 s) := by
   simp [MapClusterPt, isClosedMap_iff_closure_image, subset_def, mem_closure_iff_clusterPt,

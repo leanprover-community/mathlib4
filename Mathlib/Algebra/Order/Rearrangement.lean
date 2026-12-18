@@ -66,7 +66,7 @@ section SMul
 section weak_inequality
 variable [PosSMulMono α β] {s : Finset ι} {σ : Perm ι} {f : ι → α} {g : ι → β}
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is maximized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is maximized when
 `f` and `g` monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_smul_comp_perm_le_sum_smul (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i • g (σ i) ≤ ∑ i ∈ s, f i • g i := by
@@ -112,13 +112,13 @@ theorem MonovaryOn.sum_smul_comp_perm_le_sum_smul (hfg : MonovaryOn f g s)
     rintro rfl
     exact has hx.2
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is minimized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is minimized when
 `f` and `g` antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_smul_le_sum_smul_comp_perm (hfg : AntivaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i • g i ≤ ∑ i ∈ s, f i • g (σ i) :=
   hfg.dual_right.sum_smul_comp_perm_le_sum_smul hσ
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is maximized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is maximized when
 `f` and `g` monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_smul_le_sum_smul (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f (σ i) • g i ≤ ∑ i ∈ s, f i • g i := by
@@ -127,7 +127,7 @@ theorem MonovaryOn.sum_comp_perm_smul_le_sum_smul (hfg : MonovaryOn f g s)
       (show {x | σ⁻¹ x ≠ x} ⊆ s by simp [set_support_symm_eq, hσ]) using 1
   exact σ.sum_comp' s (fun i j ↦ f i • g j) hσ
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is minimized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is minimized when
 `f` and `g` antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_smul_le_sum_comp_perm_smul (hfg : AntivaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i • g i ≤ ∑ i ∈ s, f (σ i) • g i :=
@@ -135,25 +135,25 @@ theorem AntivaryOn.sum_smul_le_sum_comp_perm_smul (hfg : AntivaryOn f g s)
 
 variable [Fintype ι]
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is maximized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is maximized when
 `f` and `g` monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_smul_comp_perm_le_sum_smul (hfg : Monovary f g) :
     ∑ i, f i • g (σ i) ≤ ∑ i, f i • g i :=
   (hfg.monovaryOn _).sum_smul_comp_perm_le_sum_smul fun _ _ ↦ mem_univ _
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is minimized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is minimized when
 `f` and `g` antivary together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_smul_le_sum_smul_comp_perm (hfg : Antivary f g) :
     ∑ i, f i • g i ≤ ∑ i, f i • g (σ i) :=
   (hfg.antivaryOn _).sum_smul_le_sum_smul_comp_perm fun _ _ ↦ mem_univ _
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is maximized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is maximized when
 `f` and `g` monovary together. Stated by permuting the entries of `f`. -/
 theorem Monovary.sum_comp_perm_smul_le_sum_smul (hfg : Monovary f g) :
     ∑ i, f (σ i) • g i ≤ ∑ i, f i • g i :=
   (hfg.monovaryOn _).sum_comp_perm_smul_le_sum_smul fun _ _ ↦ mem_univ _
 
-/-- **Rearrangement Inequality**: Pointwise scalar multiplication of `f` and `g` is minimized when
+/-- *Rearrangement Inequality*: Pointwise scalar multiplication of `f` and `g` is minimized when
 `f` and `g` antivary together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_smul_le_sum_comp_perm_smul (hfg : Antivary f g) :
     ∑ i, f i • g i ≤ ∑ i, f (σ i) • g i :=
@@ -166,7 +166,7 @@ end weak_inequality
 section equality_case
 variable [PosSMulStrictMono α β] {s : Finset ι} {σ : Perm ι} {f : ι → α} {g : ι → β}
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which monovary together on `s`, is unchanged by a permutation if and only if `f` and `g ∘ σ`
 monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
@@ -193,7 +193,7 @@ theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
   simp_rw [mem_erase] at hz
   rw [swap_apply_of_ne_of_ne hz.2.1 hz.1]
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which antivary together on `s`, is unchanged by a permutation if and only if `f` and `g ∘ σ`
 antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : AntivaryOn f g s)
@@ -201,7 +201,7 @@ theorem AntivaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : AntivaryOn f g s)
     ∑ i ∈ s, f i • g (σ i) = ∑ i ∈ s, f i • g i ↔ AntivaryOn f (g ∘ σ) s :=
   (hfg.dual_right.sum_smul_comp_perm_eq_sum_smul_iff hσ).trans monovaryOn_toDual_right
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which monovary together on `s`, is unchanged by a permutation if and only if `f ∘ σ` and `g`
 monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_smul_eq_sum_smul_iff (hfg : MonovaryOn f g s)
@@ -221,7 +221,7 @@ theorem MonovaryOn.sum_comp_perm_smul_eq_sum_smul_iff (hfg : MonovaryOn f g s)
     · rw [σ.symm.eq_preimage_iff_image_eq]
       exact Set.image_perm hσinv
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which antivary together on `s`, is unchanged by a permutation if and only if `f ∘ σ` and `g`
 antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_comp_perm_smul_eq_sum_smul_iff (hfg : AntivaryOn f g s)
@@ -231,28 +231,28 @@ theorem AntivaryOn.sum_comp_perm_smul_eq_sum_smul_iff (hfg : AntivaryOn f g s)
 
 variable [Fintype ι]
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which monovary together, is unchanged by a permutation if and only if `f` and `g ∘ σ` monovary
 together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_smul_comp_perm_eq_sum_smul_iff (hfg : Monovary f g) :
     ∑ i, f i • g (σ i) = ∑ i, f i • g i ↔ Monovary f (g ∘ σ) := by
   simp [(hfg.monovaryOn _).sum_smul_comp_perm_eq_sum_smul_iff fun _ _ ↦ mem_univ _]
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which monovary together, is unchanged by a permutation if and only if `f ∘ σ` and `g` monovary
 together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_comp_perm_smul_eq_sum_smul_iff (hfg : Monovary f g) :
     ∑ i, f (σ i) • g i = ∑ i, f i • g i ↔ Monovary (f ∘ σ) g := by
   simp [(hfg.monovaryOn _).sum_comp_perm_smul_eq_sum_smul_iff fun _ _ ↦ mem_univ _]
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which antivary together, is unchanged by a permutation if and only if `f` and `g ∘ σ` antivary
 together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_smul_comp_perm_eq_sum_smul_iff (hfg : Antivary f g) :
     ∑ i, f i • g (σ i) = ∑ i, f i • g i ↔ Antivary f (g ∘ σ) := by
   simp [(hfg.antivaryOn _).sum_smul_comp_perm_eq_sum_smul_iff fun _ _ ↦ mem_univ _]
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise scalar multiplication of `f` and
+/-- *Equality case of the Rearrangement Inequality*: Pointwise scalar multiplication of `f` and
 `g`, which antivary together, is unchanged by a permutation if and only if `f ∘ σ` and `g` antivary
 together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_comp_perm_smul_eq_sum_smul_iff (hfg : Antivary f g) :
@@ -266,7 +266,7 @@ end equality_case
 section strict_inequality
 variable [PosSMulStrictMono α β] {s : Finset ι} {σ : Perm ι} {f : ι → α} {g : ι → β}
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which monovary together on `s`, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_smul_comp_perm_lt_sum_smul_iff (hfg : MonovaryOn f g s)
@@ -275,7 +275,7 @@ theorem MonovaryOn.sum_smul_comp_perm_lt_sum_smul_iff (hfg : MonovaryOn f g s)
   simp [← hfg.sum_smul_comp_perm_eq_sum_smul_iff hσ, lt_iff_le_and_ne,
     hfg.sum_smul_comp_perm_le_sum_smul hσ]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which antivary together on `s`, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_smul_lt_sum_smul_comp_perm_iff (hfg : AntivaryOn f g s)
@@ -284,7 +284,7 @@ theorem AntivaryOn.sum_smul_lt_sum_smul_comp_perm_iff (hfg : AntivaryOn f g s)
   simp [← hfg.sum_smul_comp_perm_eq_sum_smul_iff hσ, lt_iff_le_and_ne, eq_comm,
     hfg.sum_smul_le_sum_smul_comp_perm hσ]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which monovary together on `s`, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_smul_lt_sum_smul_iff (hfg : MonovaryOn f g s)
@@ -293,7 +293,7 @@ theorem MonovaryOn.sum_comp_perm_smul_lt_sum_smul_iff (hfg : MonovaryOn f g s)
   simp [← hfg.sum_comp_perm_smul_eq_sum_smul_iff hσ, lt_iff_le_and_ne,
     hfg.sum_comp_perm_smul_le_sum_smul hσ]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which antivary together on `s`, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_smul_lt_sum_comp_perm_smul_iff (hfg : AntivaryOn f g s)
@@ -304,28 +304,28 @@ theorem AntivaryOn.sum_smul_lt_sum_comp_perm_smul_iff (hfg : AntivaryOn f g s)
 
 variable [Fintype ι]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which monovary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_smul_comp_perm_lt_sum_smul_iff (hfg : Monovary f g) :
     ∑ i, f i • g (σ i) < ∑ i, f i • g i ↔ ¬Monovary f (g ∘ σ) := by
   simp [(hfg.monovaryOn _).sum_smul_comp_perm_lt_sum_smul_iff fun _ _ ↦ mem_univ _]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which monovary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_comp_perm_smul_lt_sum_smul_iff (hfg : Monovary f g) :
     ∑ i, f (σ i) • g i < ∑ i, f i • g i ↔ ¬Monovary (f ∘ σ) g := by
   simp [(hfg.monovaryOn _).sum_comp_perm_smul_lt_sum_smul_iff fun _ _ ↦ mem_univ _]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which antivary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not antivary together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_smul_lt_sum_smul_comp_perm_iff (hfg : Antivary f g) :
     ∑ i, f i • g i < ∑ i, f i • g (σ i) ↔ ¬Antivary f (g ∘ σ) := by
   simp [(hfg.antivaryOn _).sum_smul_lt_sum_smul_comp_perm_iff fun _ _ ↦ mem_univ _]
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which antivary together, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not antivary together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_smul_lt_sum_comp_perm_smul_iff (hfg : Antivary f g) :
@@ -344,13 +344,13 @@ Special cases of the above when scalar multiplication is actually multiplication
 section Mul
 variable {s : Finset ι} {σ : Perm ι} {f g : ι → α}
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is maximized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is maximized when `f` and
 `g` monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_mul_comp_perm_le_sum_mul (hfg : MonovaryOn f g s) (hσ : {x | σ x ≠ x} ⊆ s) :
     ∑ i ∈ s, f i * g (σ i) ≤ ∑ i ∈ s, f i * g i :=
   hfg.sum_smul_comp_perm_le_sum_smul hσ
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which monovary together on `s`, is unchanged by a permutation if and only if `f` and `g ∘ σ`
 monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_mul_comp_perm_eq_sum_mul_iff (hfg : MonovaryOn f g s)
@@ -358,7 +358,7 @@ theorem MonovaryOn.sum_mul_comp_perm_eq_sum_mul_iff (hfg : MonovaryOn f g s)
     ∑ i ∈ s, f i * g (σ i) = ∑ i ∈ s, f i * g i ↔ MonovaryOn f (g ∘ σ) s :=
   hfg.sum_smul_comp_perm_eq_sum_smul_iff hσ
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise scalar multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise scalar multiplication of
 `f` and `g`, which monovary together on `s`, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together on `s`. Stated by permuting the entries of `g`. -/
 theorem MonovaryOn.sum_mul_comp_perm_lt_sum_mul_iff (hfg : MonovaryOn f g s)
@@ -366,13 +366,13 @@ theorem MonovaryOn.sum_mul_comp_perm_lt_sum_mul_iff (hfg : MonovaryOn f g s)
     ∑ i ∈ s, f i • g (σ i) < ∑ i ∈ s, f i • g i ↔ ¬MonovaryOn f (g ∘ σ) s :=
   hfg.sum_smul_comp_perm_lt_sum_smul_iff hσ
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is maximized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is maximized when `f` and
 `g` monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_mul_le_sum_mul (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f (σ i) * g i ≤ ∑ i ∈ s, f i * g i :=
   hfg.sum_comp_perm_smul_le_sum_smul hσ
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which monovary together on `s`, is unchanged by a permutation if and only if `f ∘ σ` and `g`
 monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_mul_eq_sum_mul_iff (hfg : MonovaryOn f g s)
@@ -380,7 +380,7 @@ theorem MonovaryOn.sum_comp_perm_mul_eq_sum_mul_iff (hfg : MonovaryOn f g s)
     ∑ i ∈ s, f (σ i) * g i = ∑ i ∈ s, f i * g i ↔ MonovaryOn (f ∘ σ) g s :=
   hfg.sum_comp_perm_smul_eq_sum_smul_iff hσ
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which monovary together on `s`, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not monovary together on `s`. Stated by permuting the entries of `f`. -/
 theorem MonovaryOn.sum_comp_perm_mul_lt_sum_mul_iff (hfg : MonovaryOn f g s)
@@ -388,13 +388,13 @@ theorem MonovaryOn.sum_comp_perm_mul_lt_sum_mul_iff (hfg : MonovaryOn f g s)
     ∑ i ∈ s, f (σ i) * g i < ∑ i ∈ s, f i * g i ↔ ¬MonovaryOn (f ∘ σ) g s :=
   hfg.sum_comp_perm_smul_lt_sum_smul_iff hσ
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is minimized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is minimized when `f` and
 `g` antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_mul_le_sum_mul_comp_perm (hfg : AntivaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i * g i ≤ ∑ i ∈ s, f i * g (σ i) :=
   hfg.sum_smul_le_sum_smul_comp_perm hσ
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which antivary together on `s`, is unchanged by a permutation if and only if `f` and `g ∘ σ`
 antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_mul_eq_sum_mul_comp_perm_iff (hfg : AntivaryOn f g s)
@@ -402,7 +402,7 @@ theorem AntivaryOn.sum_mul_eq_sum_mul_comp_perm_iff (hfg : AntivaryOn f g s)
     ∑ i ∈ s, f i * g (σ i) = ∑ i ∈ s, f i * g i ↔ AntivaryOn f (g ∘ σ) s :=
   hfg.sum_smul_comp_perm_eq_sum_smul_iff hσ
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which antivary together on `s`, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not antivary together on `s`. Stated by permuting the entries of `g`. -/
 theorem AntivaryOn.sum_mul_lt_sum_mul_comp_perm_iff (hfg : AntivaryOn f g s)
@@ -410,13 +410,13 @@ theorem AntivaryOn.sum_mul_lt_sum_mul_comp_perm_iff (hfg : AntivaryOn f g s)
     ∑ i ∈ s, f i * g i < ∑ i ∈ s, f i * g (σ i) ↔ ¬AntivaryOn f (g ∘ σ) s :=
   hfg.sum_smul_lt_sum_smul_comp_perm_iff hσ
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is minimized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is minimized when `f` and
 `g` antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_mul_le_sum_comp_perm_mul (hfg : AntivaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i * g i ≤ ∑ i ∈ s, f (σ i) * g i :=
   hfg.sum_smul_le_sum_comp_perm_smul hσ
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which antivary together on `s`, is unchanged by a permutation if and only if `f ∘ σ` and `g`
 antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_comp_perm_mul_eq_sum_mul_iff (hfg : AntivaryOn f g s)
@@ -424,7 +424,7 @@ theorem AntivaryOn.sum_comp_perm_mul_eq_sum_mul_iff (hfg : AntivaryOn f g s)
     ∑ i ∈ s, f (σ i) * g i = ∑ i ∈ s, f i * g i ↔ AntivaryOn (f ∘ σ) g s :=
   hfg.sum_comp_perm_smul_eq_sum_smul_iff hσ
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which antivary together on `s`, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not antivary together on `s`. Stated by permuting the entries of `f`. -/
 theorem AntivaryOn.sum_mul_lt_sum_comp_perm_mul_iff (hfg : AntivaryOn f g s)
@@ -434,80 +434,80 @@ theorem AntivaryOn.sum_mul_lt_sum_comp_perm_mul_iff (hfg : AntivaryOn f g s)
 
 variable [Fintype ι]
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is maximized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is maximized when `f` and
 `g` monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_mul_comp_perm_le_sum_mul (hfg : Monovary f g) :
     ∑ i, f i * g (σ i) ≤ ∑ i, f i * g i :=
   hfg.sum_smul_comp_perm_le_sum_smul
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which monovary together, is unchanged by a permutation if and only if `f` and `g ∘ σ` monovary
 together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_mul_comp_perm_eq_sum_mul_iff (hfg : Monovary f g) :
     ∑ i, f i * g (σ i) = ∑ i, f i * g i ↔ Monovary f (g ∘ σ) :=
   hfg.sum_smul_comp_perm_eq_sum_smul_iff
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which monovary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_mul_comp_perm_lt_sum_mul_iff (hfg : Monovary f g) :
     ∑ i, f i * g (σ i) < ∑ i, f i * g i ↔ ¬Monovary f (g ∘ σ) :=
   hfg.sum_smul_comp_perm_lt_sum_smul_iff
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is maximized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is maximized when `f` and
 `g` monovary together. Stated by permuting the entries of `f`. -/
 theorem Monovary.sum_comp_perm_mul_le_sum_mul (hfg : Monovary f g) :
     ∑ i, f (σ i) * g i ≤ ∑ i, f i * g i :=
   hfg.sum_comp_perm_smul_le_sum_smul
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which monovary together, is unchanged by a permutation if and only if `f ∘ σ` and `g` monovary
 together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_comp_perm_mul_eq_sum_mul_iff (hfg : Monovary f g) :
     ∑ i, f (σ i) * g i = ∑ i, f i * g i ↔ Monovary (f ∘ σ) g :=
   hfg.sum_comp_perm_smul_eq_sum_smul_iff
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which monovary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not monovary together. Stated by permuting the entries of `g`. -/
 theorem Monovary.sum_comp_perm_mul_lt_sum_mul_iff (hfg : Monovary f g) :
     ∑ i, f (σ i) * g i < ∑ i, f i * g i ↔ ¬Monovary (f ∘ σ) g :=
   hfg.sum_comp_perm_smul_lt_sum_smul_iff
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is minimized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is minimized when `f` and
 `g` antivary together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_mul_le_sum_mul_comp_perm (hfg : Antivary f g) :
     ∑ i, f i * g i ≤ ∑ i, f i * g (σ i) :=
   hfg.sum_smul_le_sum_smul_comp_perm
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which antivary together, is unchanged by a permutation if and only if `f` and `g ∘ σ` antivary
 together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_mul_eq_sum_mul_comp_perm_iff (hfg : Antivary f g) :
     ∑ i, f i * g (σ i) = ∑ i, f i * g i ↔ Antivary f (g ∘ σ) :=
   hfg.sum_smul_comp_perm_eq_sum_smul_iff
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which antivary together, is strictly decreased by a permutation if and only if
 `f` and `g ∘ σ` do not antivary together. Stated by permuting the entries of `g`. -/
 theorem Antivary.sum_mul_lt_sum_mul_comp_perm_iff (hfg : Antivary f g) :
     ∑ i, f i • g i < ∑ i, f i • g (σ i) ↔ ¬Antivary f (g ∘ σ) :=
   hfg.sum_smul_lt_sum_smul_comp_perm_iff
 
-/-- **Rearrangement Inequality**: Pointwise multiplication of `f` and `g` is minimized when `f` and
+/-- *Rearrangement Inequality*: Pointwise multiplication of `f` and `g` is minimized when `f` and
 `g` antivary together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_mul_le_sum_comp_perm_mul (hfg : Antivary f g) :
     ∑ i, f i * g i ≤ ∑ i, f (σ i) * g i :=
   hfg.sum_smul_le_sum_comp_perm_smul
 
-/-- **Equality case of the Rearrangement Inequality**: Pointwise multiplication of `f` and `g`,
+/-- *Equality case of the Rearrangement Inequality*: Pointwise multiplication of `f` and `g`,
 which antivary together, is unchanged by a permutation if and only if `f ∘ σ` and `g` antivary
 together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_comp_perm_mul_eq_sum_mul_iff (hfg : Antivary f g) :
     ∑ i, f (σ i) * g i = ∑ i, f i * g i ↔ Antivary (f ∘ σ) g :=
   hfg.sum_comp_perm_smul_eq_sum_smul_iff
 
-/-- **Strict inequality case of the Rearrangement Inequality**: Pointwise multiplication of
+/-- *Strict inequality case of the Rearrangement Inequality*: Pointwise multiplication of
 `f` and `g`, which antivary together, is strictly decreased by a permutation if and only if
 `f ∘ σ` and `g` do not antivary together. Stated by permuting the entries of `f`. -/
 theorem Antivary.sum_mul_lt_sum_comp_perm_mul_iff (hfg : Antivary f g) :

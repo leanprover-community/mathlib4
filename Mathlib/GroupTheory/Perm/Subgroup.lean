@@ -21,7 +21,7 @@ It also provides decidable instances on membership in these subgroups, since
 The presence of these instances induces a `Fintype` instance on the `QuotientGroup.Quotient` of
 these subgroups.
 
-In particular, we prove **Cayley's theorem** in `Equiv.Perm.subgroupOfMulAction`:
+In particular, we prove *Cayley's theorem* in `Equiv.Perm.subgroupOfMulAction`:
 every group `G` is isomorphic to a subgroup of the symmetric group acting on `G`.
 -/
 
@@ -65,7 +65,7 @@ theorem subtypeCongrHom.card_range {α : Type*} (p : α → Prop) [DecidablePred
       Fintype.card (Perm { a // p a } × Perm { a // ¬p a }) :=
   Fintype.card_eq.mpr ⟨(ofInjective (subtypeCongrHom p) (subtypeCongrHom_injective p)).symm⟩
 
-/-- **Cayley's theorem**: Every group G is isomorphic to a subgroup of the symmetric group acting on
+/-- *Cayley's theorem*: Every group G is isomorphic to a subgroup of the symmetric group acting on
 `G`. Note that we generalize this to an arbitrary "faithful" group action by `G`. Setting `H = G`
 recovers the usual statement of Cayley's theorem via `RightCancelMonoid.faithfulSMul` -/
 @[wikidata Q179208]

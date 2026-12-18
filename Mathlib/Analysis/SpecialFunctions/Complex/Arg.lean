@@ -72,7 +72,7 @@ lemma norm_mul_sin_arg (x : ℂ) : ‖x‖ * Real.sin (arg x) = x.im := by
   simpa [-norm_mul_cos_add_sin_mul_I] using! congr(im $(norm_mul_cos_add_sin_mul_I x))
 
 /--
-**Law of cosines** in `ℂ`: the squared distance between `a` and `b` is expressed in terms of their
+*Law of cosines* in `ℂ`: the squared distance between `a` and `b` is expressed in terms of their
 norms and the angle `a.arg - b.arg` between them. See `Complex.norm_sub_sq_eq_norm_sub_norm_sq_add`
 for the half-angle form.
 -/
@@ -84,7 +84,7 @@ theorem norm_sub_sq_eq_norm_sq_add_norm_sq_sub (a b : ℂ) :
   ring
 
 /--
-**Law of cosines** in `ℂ`, half-angle form: the squared distance between `a` and `b` is expressed in
+*Law of cosines* in `ℂ`, half-angle form: the squared distance between `a` and `b` is expressed in
 terms of their norms and the half-angle `(a.arg - b.arg) / 2`. See
 `Complex.norm_sub_sq_eq_norm_sq_add_norm_sq_sub` for the standard form, and
 `Complex.norm_exp_I_mul_ofReal_sub_one` for the chord from a point of the unit circle to `1`.

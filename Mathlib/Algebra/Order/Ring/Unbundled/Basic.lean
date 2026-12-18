@@ -293,7 +293,7 @@ theorem StrictAnti.mul_const_of_neg [ExistsAddOfLE R] [MulPosStrictMono R]
 
 end Monotone
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_le_mul_add_mul [ExistsAddOfLE R] [MulPosMono R]
     [AddLeftMono R] [AddLeftReflectLE R]
     (hab : a ≤ b) (hcd : c ≤ d) : a * d + b * c ≤ a * c + b * d := by
@@ -301,7 +301,7 @@ lemma mul_add_mul_le_mul_add_mul [ExistsAddOfLE R] [MulPosMono R]
   rw [mul_add, add_right_comm, mul_add, ← add_assoc]
   gcongr
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_le_mul_add_mul' [ExistsAddOfLE R] [MulPosMono R]
     [AddLeftMono R] [AddLeftReflectLE R]
     (hba : b ≤ a) (hdc : d ≤ c) : a * d + b * c ≤ a * c + b * d := by
@@ -309,7 +309,7 @@ lemma mul_add_mul_le_mul_add_mul' [ExistsAddOfLE R] [MulPosMono R]
 
 variable [AddLeftReflectLT R]
 
-/-- Binary strict **rearrangement inequality**. -/
+/-- Binary strict *rearrangement inequality*. -/
 lemma mul_add_mul_lt_mul_add_mul [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftStrictMono R]
     (hab : a < b) (hcd : c < d) : a * d + b * c < a * c + b * d := by
@@ -317,7 +317,7 @@ lemma mul_add_mul_lt_mul_add_mul [ExistsAddOfLE R] [MulPosStrictMono R]
   rw [mul_add, add_right_comm, mul_add, ← add_assoc]
   gcongr
 
-/-- Binary **rearrangement inequality**. -/
+/-- Binary *rearrangement inequality*. -/
 lemma mul_add_mul_lt_mul_add_mul' [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftStrictMono R]
     (hba : b < a) (hdc : d < c) : a * d + b * c < a * c + b * d := by
@@ -683,7 +683,7 @@ lemma max_mul_mul_le_max_mul_max [PosMulMono R] [MulPosMono R] (b c : R) (ha : 0
     mul_le_mul (le_max_right a c) (le_max_right b d) hd (le_trans ha (le_max_left a c))
   max_le (by simpa [mul_comm, max_comm] using ba) (by simpa [mul_comm, max_comm] using cd)
 
-/-- Binary, squared, and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary, squared, and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma two_mul_le_add_sq [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R]
@@ -693,7 +693,7 @@ lemma two_mul_le_add_sq [ExistsAddOfLE R] [MulPosStrictMono R]
 
 alias two_mul_le_add_pow_two := two_mul_le_add_sq
 
-/-- Binary, squared, and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary, squared, and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma four_mul_le_sq_add [ExistsAddOfLE R] [MulPosStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R]
@@ -706,7 +706,7 @@ lemma four_mul_le_sq_add [ExistsAddOfLE R] [MulPosStrictMono R]
 
 alias four_mul_le_pow_two_add := four_mul_le_sq_add
 
-/-- Binary and division-free **arithmetic mean-geometric mean inequality**
+/-- Binary and division-free *arithmetic mean-geometric mean inequality*
 (aka AM-GM inequality) for linearly ordered commutative semirings. -/
 lemma two_mul_le_add_of_sq_le_mul [ExistsAddOfLE R] [MulPosStrictMono R] [PosMulStrictMono R]
     [AddLeftReflectLE R] [AddLeftMono R] {a b r : R}

@@ -435,7 +435,7 @@ open scoped ENNReal NNReal nonZeroDivisors IntermediateField
 variable [NumberField K] (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ)
 
 open scoped Classical in
-/-- The bound that appears in **Minkowski Convex Body theorem**, see
+/-- The bound that appears in *Minkowski Convex Body theorem*, see
 `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`. See
 `NumberField.mixedEmbedding.volume_fundamentalDomain_idealLatticeBasis_eq` and
 `NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis` for the computation of

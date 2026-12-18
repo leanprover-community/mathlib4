@@ -172,7 +172,7 @@ section LiftingTheExponent
 variable (hp : Nat.Prime p) (hp1 : Odd p)
 include hp hp1
 
-/-- **Lifting the exponent lemma** for odd primes. -/
+/-- *Lifting the exponent lemma* for odd primes. -/
 theorem Int.emultiplicity_pow_sub_pow {x y : ℤ} (hxy : ↑p ∣ x - y) (hx : ¬↑p ∣ x) (n : ℕ) :
     emultiplicity (↑p) (x ^ n - y ^ n) = emultiplicity (↑p) (x - y) + emultiplicity p n := by
   rcases n with - | n
@@ -282,7 +282,7 @@ theorem Int.two_pow_sub_pow' {x y : ℤ} (n : ℕ) (hxy : 4 ∣ x - y) (hx : ¬2
   conv_rhs => rw [hk]
   exact mul_dvd_mul_left _ hpn
 
-/-- **Lifting the exponent lemma** for `p = 2` -/
+/-- *Lifting the exponent lemma* for `p = 2` -/
 theorem Int.two_pow_sub_pow {x y : ℤ} {n : ℕ} (hxy : 2 ∣ x - y) (hx : ¬2 ∣ x) (hn : Even n) :
     emultiplicity 2 (x ^ n - y ^ n) + 1 =
       emultiplicity 2 (x + y) + emultiplicity 2 (x - y) + emultiplicity (2 : ℤ) n := by

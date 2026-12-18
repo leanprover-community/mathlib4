@@ -13,14 +13,14 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 # Local frames in a vector bundle
 
 Let `V → M` be a finite rank smooth vector bundle with standard fiber `F`.
-A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff each
+A family of sections `s i` of `V → M` is called a *C^k local frame* on a set `U ⊆ M` iff each
 section `s i` is `C^k` on `U`, and the section values `s i x` form a basis for each `x ∈ U`.
 We define a predicate `IsLocalFrame` for a collection of sections to be a local frame on a set,
 and define basic notions (such as the coefficients of a section w.r.t. a local frame, and
 checking the smoothness of `t` via its coefficients in a local frame).
 
 Given a basis `b` for `F` and a local trivialisation `e` for `V`, we construct a
-**smooth local frame** on `V` w.r.t. `e` and `b`, i.e. a collection of sections `sᵢ` of `V`
+*smooth local frame* on `V` w.r.t. `e` and `b`, i.e. a collection of sections `sᵢ` of `V`
 which is smooth on `e.baseSet` such that `{sᵢ x}` is a basis of `V x` for each `x ∈ e.baseSet`.
 Any section `s` of `e` can be uniquely written as `s = ∑ i, f^i sᵢ` near `x`,
 and `s` is smooth at `x` iff the functions `f^i` are.
@@ -33,7 +33,7 @@ has smooth partitions of unity.
 
 ## Main definitions and results
 
-* `IsLocalFrameOn`: a family of sections `s i` of `V → M` is called a **C^k local frame** on a set
+* `IsLocalFrameOn`: a family of sections `s i` of `V → M` is called a *C^k local frame* on a set
   `U ⊆ M` iff each section `s i` is `C^k` on `U`, and the section values `s i x` form a basis for
   each `x ∈ U`
 
@@ -124,7 +124,7 @@ variable {ι : Type*} {s s' : ι → (x : M) → V x} {u u' : Set M} {x : M} {n 
 
 variable (I F n) in
 /--
-A family of sections `s i` of `V → M` is called a **C^k local frame** on a set `U ⊆ M` iff
+A family of sections `s i` of `V → M` is called a *C^k local frame* on a set `U ⊆ M` iff
 
 * the section values `s i x` form a basis for each `x ∈ U`,
 * each section `s i` is `C^k` on `U`.

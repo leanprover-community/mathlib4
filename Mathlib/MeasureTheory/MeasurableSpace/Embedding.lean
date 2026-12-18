@@ -23,7 +23,7 @@ the equivalence are measurable functions.
 
 We prove a multitude of elementary lemmas about these, and one more substantial theorem:
 
-* `MeasurableEmbedding.schroederBernstein`: the **measurable Schröder-Bernstein Theorem**: given
+* `MeasurableEmbedding.schroederBernstein`: the *measurable Schröder-Bernstein Theorem*: given
   measurable embeddings `α → β` and `β → α`, we can find a measurable equivalence `α ≃ᵐ β`.
 
 ## Notation
@@ -724,7 +724,7 @@ theorem of_measurable_inverse (hf₁ : Measurable f) (hf₂ : MeasurableSet (ran
     (hg : Measurable g) (H : LeftInverse g f) : MeasurableEmbedding f :=
   of_measurable_inverse_on_range hf₁ hf₂ (hg.comp measurable_subtypeVal) H
 
-/-- The **measurable Schröder-Bernstein Theorem**: given measurable embeddings
+/-- The *measurable Schröder-Bernstein Theorem*: given measurable embeddings
 `α → β` and `β → α`, we can find a measurable equivalence `α ≃ᵐ β`. -/
 noncomputable def schroederBernstein {f : α → β} {g : β → α} (hf : MeasurableEmbedding f)
     (hg : MeasurableEmbedding g) : α ≃ᵐ β := by

@@ -229,13 +229,13 @@ protected lemma eq :
 
 end ValuativeCriterion.Existence
 
-/-- The **valuative criterion** for universally closed morphisms. -/
+/-- The *valuative criterion* for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.eq_valuativeCriterion :
     @UniversallyClosed = ValuativeCriterion.Existence ⊓ @QuasiCompact := by
   rw [universallyClosed_eq_universallySpecializing, ValuativeCriterion.Existence.eq]
 
-/-- The **valuative criterion** for universally closed morphisms. -/
+/-- The *valuative criterion* for universally closed morphisms. -/
 @[stacks 01KF]
 lemma UniversallyClosed.of_valuativeCriterion [QuasiCompact f]
     (hf : ValuativeCriterion.Existence f) : UniversallyClosed f := by
@@ -244,7 +244,7 @@ lemma UniversallyClosed.of_valuativeCriterion [QuasiCompact f]
 
 section Uniqueness
 
-/-- The **valuative criterion** for separated morphisms. -/
+/-- The *valuative criterion* for separated morphisms. -/
 @[stacks 01L0]
 lemma IsSeparated.of_valuativeCriterion [QuasiSeparated f]
     (hf : ValuativeCriterion.Uniqueness f) : IsSeparated f where
@@ -318,7 +318,7 @@ lemma IsSeparated.valuativeCriterion [IsSeparated f] : ValuativeCriterion.Unique
   · rw [@HasAffineProperty.iff_of_isAffine @IsClosedImmersion] at this
     exact this.right
 
-/-- The **valuative criterion** for separated morphisms. -/
+/-- The *valuative criterion* for separated morphisms. -/
 lemma IsSeparated.eq_valuativeCriterion :
     @IsSeparated = ValuativeCriterion.Uniqueness ⊓ @QuasiSeparated := by
   ext X Y f
@@ -328,7 +328,7 @@ lemma IsSeparated.eq_valuativeCriterion :
 end Uniqueness
 
 set_option backward.isDefEq.respectTransparency.types false in
-/-- The **valuative criterion** for proper morphisms. -/
+/-- The *valuative criterion* for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.eq_valuativeCriterion :
     @IsProper = ValuativeCriterion ⊓ @QuasiCompact ⊓ @QuasiSeparated ⊓ @LocallyOfFiniteType := by
@@ -339,7 +339,7 @@ lemma IsProper.eq_valuativeCriterion :
   change _ ∧ _ ∧ _ ∧ _ ∧ _ ↔ _ ∧ _ ∧ _ ∧ _ ∧ _
   tauto
 
-/-- The **valuative criterion** for proper morphisms. -/
+/-- The *valuative criterion* for proper morphisms. -/
 @[stacks 0BX5]
 lemma IsProper.of_valuativeCriterion [QuasiCompact f] [QuasiSeparated f] [LocallyOfFiniteType f]
     (H : ValuativeCriterion f) : IsProper f := by

@@ -11,7 +11,7 @@ public import Mathlib.Init
 /-!
 # The `#defeq_abuse` tactic and command combinators
 
-**WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking changes to
+*WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking changes to
 transparency handling (associated with `backward.isDefEq.respectTransparency`). Its syntax may
 change at any time, and it may not behave as expected. Please report unexpected behavior
 [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
@@ -362,7 +362,7 @@ def reportDefEqAbuse {m : Type → Type} [Monad m] [MonadLog m] [AddMessageConte
         The following isDefEq checks are the root causes of the failure:\n{failureList}"
 
 /--
-> **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
+> *WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking
 changes to transparency handling. Its syntax may change at any time, and it may not behave as
 expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 
@@ -430,7 +430,7 @@ elab (name := defeqAbuse) "#defeq_abuse " "in " tac:tactic : tactic => withMainC
           evalTactic tac
 
 /--
-> **WARNING:** `#defeq_abuse` is an experimental tool intended to assist with breaking
+> *WARNING:* `#defeq_abuse` is an experimental tool intended to assist with breaking
 changes to transparency handling. Its syntax may change at any time, and it may not behave as
 expected. Please report unexpected behavior [on Zulip](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/backward.2EisDefEq.2ErespectTransparency/with/575685551).
 

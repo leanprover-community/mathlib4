@@ -30,7 +30,7 @@ namespace Commute
 
 variable [Semiring R] {x y : R}
 
-/-- A version of the **binomial theorem** for commuting elements in noncommutative semirings. -/
+/-- A version of the *binomial theorem* for commuting elements in noncommutative semirings. -/
 theorem add_pow (h : Commute x y) (n : ℕ) :
     (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m := by
   let t : ℕ → ℕ → R := fun n m ↦ x ^ m * y ^ (n - m) * n.choose m
@@ -72,18 +72,18 @@ theorem add_pow' (h : Commute x y) (n : ℕ) :
 
 end Commute
 
-/-- The **binomial theorem** -/
+/-- The *binomial theorem* -/
 theorem add_pow [CommSemiring R] (x y : R) (n : ℕ) :
     (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m :=
   (Commute.all x y).add_pow n
 
-/-- A version of  the **binomial theorem** that avoids ℕ-subtraction by summing over the
+/-- A version of  the *binomial theorem* that avoids ℕ-subtraction by summing over the
 antidiagonal and also with the binomial coefficient applied via scalar action of ℕ. -/
 theorem add_pow' [CommSemiring R] (x y : R) (n : ℕ) :
     (x + y) ^ n = ∑ m ∈ antidiagonal n, n.choose m.1 • (x ^ m.1 * y ^ m.2) :=
   (Commute.all x y).add_pow' n
 
-/-- A special case of the **binomial theorem** -/
+/-- A special case of the *binomial theorem* -/
 theorem sub_pow [CommRing R] (x y : R) (n : ℕ) :
     (x - y) ^ n = ∑ m ∈ range (n + 1), (-1) ^ (m + n) * x ^ m * y ^ (n - m) * n.choose m := by
   rw [sub_eq_add_neg, add_pow]
@@ -124,7 +124,7 @@ theorem choose_middle_le_pow (n : ℕ) : (2 * n + 1).choose n ≤ 4 ^ n := by
     single_le_sum (fun x _ ↦ by lia) (self_mem_range_succ n)
   simpa [sum_range_choose_halfway n] using t
 
-/-- **Zhu Shijie's identity** aka hockey-stick identity, version with `Icc`. -/
+/-- *Zhu Shijie's identity* aka hockey-stick identity, version with `Icc`. -/
 theorem sum_Icc_choose (n k : ℕ) : ∑ m ∈ Icc k n, m.choose k = (n + 1).choose (k + 1) := by
   rcases lt_or_ge n k with h | h
   · rw [choose_eq_zero_of_lt (by lia), Icc_eq_empty_of_lt h, sum_empty]
@@ -134,7 +134,7 @@ theorem sum_Icc_choose (n k : ℕ) : ∑ m ∈ Icc k n, m.choose k = (n + 1).cho
       rw [← insert_right_Ico (by lia), sum_insert (by simp), Ico_add_one_right_eq_Icc, ih,
         choose_succ_succ' (n + 1)]
 
-/-- **Zhu Shijie's identity** aka hockey-stick identity, version with `range`.
+/-- *Zhu Shijie's identity* aka hockey-stick identity, version with `range`.
 Summing `(i + k).choose k` for `i ∈ [0, n]` gives `(n + k + 1).choose (k + 1)`.
 
 Combinatorial interpretation: `(i + k).choose k` is the number of decompositions of `[0, i)` in

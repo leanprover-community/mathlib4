@@ -79,7 +79,7 @@ end SchwarzTransform
 
 section BorelCaratheodory
 
-/-- **Borel-Carathéodory theorem** for functions vanishing at the origin.
+/-- *Borel-Carathéodory theorem* for functions vanishing at the origin.
 
 If `f` is analytic on the open ball `‖z‖ < R`, satisfies `(f z).re ≤ M` for all such `z`,
 and `f 0 = 0`, then `‖f z‖ ≤ 2 * M * ‖z‖ / (R - ‖z‖)` for all `‖z‖ < R`. -/
@@ -102,7 +102,7 @@ public theorem borelCaratheodory_zero (hM : 0 < M) (hf : DifferentiableOn ℂ f 
     _ ≤ 2 * M * (‖z‖ / R / (1 - ‖z‖ / R)) := by gcongr; simpa [div_lt_one hR]
     _ = 2 * M * ‖z‖ / (R - ‖z‖) := by field_simp
 
-/-- **Borel-Carathéodory theorem**.
+/-- *Borel-Carathéodory theorem*.
 
 If `f` is analytic on the open ball `‖z‖ < R` and satisfies `(f z).re ≤ M` for all such `z`,
 then `‖f z‖ ≤ 2 * M * ‖z‖ / (R - ‖z‖) + ‖f 0‖ * (R + ‖z‖) / (R - ‖z‖)` for all `‖z‖ < R`. -/

@@ -178,7 +178,7 @@ def withIncreasedTransitionDepth {α} (go : FunPropM (Option α)) : FunPropM (Op
 
 /-- Log error message that will displayed to the user at the end.
 
-Messages are logged only when `transitionDepth = 0` i.e. when `fun_prop` is **not** trying to infer
+Messages are logged only when `transitionDepth = 0` i.e. when `fun_prop` is *not* trying to infer
 function property like continuity from another property like differentiability.
 The main reason is that if the user forgets to add a continuity theorem for function `foo` then
 `fun_prop` should report that there is a continuity theorem for `foo` missing. If we would log
