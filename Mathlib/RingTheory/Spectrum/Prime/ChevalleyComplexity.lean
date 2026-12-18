@@ -696,7 +696,7 @@ lemma chevalley_mvPolynomialC
   have hS' : S'.degBound ≤ k * (1 + d.count 0) := by
     apply Finset.sup_le fun x hxS ↦ ?_
     simp only [ConstructibleSetData.map, Finset.mem_image, BasicConstructibleSetData.map,
-      AlgEquiv.coe_toRingHom, S'] at hxS
+      RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, S'] at hxS
     obtain ⟨C, hxS, rfl⟩ := hxS
     trans ∑ i : Fin C.n, (1 + d.count 0)
     · gcongr with j hj
@@ -718,7 +718,7 @@ lemma chevalley_mvPolynomialC
       (by simpa [MvPolynomial.coeff_one, apply_ite] using hM)
       S' (fun x hxS j k ↦ by
         simp only [ConstructibleSetData.map, Finset.mem_image, BasicConstructibleSetData.map,
-          AlgEquiv.coe_toRingHom, S', e] at hxS
+          RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, S', e] at hxS
         obtain ⟨C, hxS, rfl⟩ := hxS
         simp only [comp_apply, Submodule.mem_inf, mem_coeffsIn, Submodule.restrictScalars_mem,
           mem_degreesLE]

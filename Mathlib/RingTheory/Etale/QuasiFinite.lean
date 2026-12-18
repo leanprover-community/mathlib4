@@ -588,7 +588,7 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
         e₁.toAlgHom.toRingHom).LiesOver Q)
     have hP'' : (1 - φ e) ∉ P'' :=
       fun h ↦ ‹P''.IsPrime›.one_notMem (by convert add_mem heP'' h; ring)
-    simp only [Ideal.mem_comap, AlgEquiv.coe_toRingHom, he''e'',
+    simp only [Ideal.mem_comap, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, he''e'',
       Ideal.mem_map_span_singleton_iff_of_isIdempotentElem (he.map φ),
       Ideal.IsPrime.mul_mem_left_iff hP''] at this
     refine ⟨this.1, fun i hi ↦ (this.2 i hi).symm ▸ ?_⟩

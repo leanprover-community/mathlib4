@@ -81,9 +81,9 @@ lemma trace_quotient_eq_trace_localization_quotient (x) :
     (equivQuotientMapMaximalIdeal S p Rₚ Sₚ)]
   · congr
   · ext x
-    simp_rw [RingHom.coe_comp, AlgEquiv.coe_toRingHom, Function.comp_apply,
-      equivQuotMaximalIdeal_apply_mk, Ideal.Quotient.algebraMap_quotient_map_quotient,
-      RingEquiv.coe_toRingHom, equivQuotientMapMaximalIdeal_apply_mk,
+    simp_rw [RingHom.coe_comp, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv,
+      Function.comp_apply, equivQuotMaximalIdeal_apply_mk,
+      Ideal.Quotient.algebraMap_quotient_map_quotient, equivQuotientMapMaximalIdeal_apply_mk,
       ← IsScalarTower.algebraMap_apply, Ideal.Quotient.mk_algebraMap]
 
 open nonZeroDivisors in

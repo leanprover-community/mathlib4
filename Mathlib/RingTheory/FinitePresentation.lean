@@ -92,7 +92,7 @@ theorem equiv [FinitePresentation R A] (e : A ≃ₐ[R] B) : FinitePresentation 
     have h1 : e.toRingEquiv.toRingHom = e.toAlgHom.toRingHom := rfl
     rw [h, h1]
   rw [RingHom.ker_eq_comap_bot, hco, ← Ideal.comap_comap, ← RingHom.ker_eq_comap_bot,
-    RingHom.ker_toRingHom_equiv, RingHom.ker_eq_comap_bot]
+    RingEquiv.ker_toRingHom, RingHom.ker_eq_comap_bot]
 
 variable (R)
 
@@ -172,7 +172,7 @@ theorem mvPolynomial_of_finitePresentation [FinitePresentation R A] (ι : Type v
     ⟨ι ⊕ ι', by infer_instance, g,
       (MvPolynomial.map_surjective f.toRingHom hf_surj).comp (AlgEquiv.surjective _),
       Ideal.fg_ker_comp _ _ ?_ ?_ (AlgEquiv.surjective _)⟩
-  · rw [AlgEquiv.toRingHom_toAlgHom, RingHom.ker_toRingHom_equiv]
+  · rw [AlgEquiv.toRingHom_toAlgHom, RingEquiv.ker_toRingHom]
     exact Submodule.fg_bot
   · rw [MvPolynomial.toRingHom_mapAlgHom, MvPolynomial.ker_map]
     exact hf_ker.map MvPolynomial.C

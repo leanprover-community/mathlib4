@@ -467,7 +467,7 @@ theorem AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_X_some
     hx.mvPolynomialOptionEquivPolynomialAdjoin (X (some i)) =
       Polynomial.C (hx.aevalEquiv (X i)) := by
   rw [AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_apply, aeval_X, Option.elim,
-    Polynomial.map_C, AlgEquiv.coe_toRingHom]
+    Polynomial.map_C, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
 
 theorem AlgebraicIndependent.aeval_comp_mvPolynomialOptionEquivPolynomialAdjoin
     (hx : AlgebraicIndependent R x) (a : A) :

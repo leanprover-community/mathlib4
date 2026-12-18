@@ -296,9 +296,10 @@ lemma span_range_relation_eq_ker_baseChange :
     rw [H] at H'
     replace H' : e.symm x ∈ Ideal.map TensorProduct.includeRight.toRingHom P.ker :=
       H'
-    rw [← P.span_range_relation_eq_ker, ← AlgEquiv.coe_toRingHom e.symm, ← Ideal.mem_comap,
-      AlgEquiv.symm_toRingEquiv, Ideal.comap_symm, Ideal.map_map, Ideal.map_span, ← Set.range_comp,
-      RingHom.coe_comp, AlgEquiv.coe_toRingHom] at H'
+    rw [← P.span_range_relation_eq_ker, ← AlgEquiv.coe_toRingEquiv e.symm,
+      ← RingEquiv.coe_toRingHom e.symm.toRingEquiv, ← Ideal.mem_comap, AlgEquiv.symm_toRingEquiv,
+      Ideal.comap_symm, Ideal.map_map, Ideal.map_span, ← Set.range_comp, RingHom.coe_comp,
+      RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv] at H'
     convert! H'
     simp [e]
 
