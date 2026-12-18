@@ -34,10 +34,10 @@ The new goal will be placed at the top of the goal stack.
 
 ## Future work
 
-- Improve the default heuristic for selecting which hypotheses to generalize, instead of
+* Improve the default heuristic for selecting which hypotheses to generalize, instead of
   generalizing all of them, and require `generalizing *` for that case
-- require the syntax e.g. `wlog ... := by` instead of producing a sidegoal
-- add support for rcases patterns in place of `h` in `wlog h : P`
+* require the syntax e.g. `wlog ... := by` instead of producing a sidegoal
+* add support for rcases patterns in place of `h` in `wlog h : P`
 -/
 
 public meta section
@@ -82,8 +82,8 @@ the case `h : ¬ P` can be reduced to the case where `P` holds (typically by sym
 
 In `reductionGoal`, there will be two additional assumptions:
 
-- `h : ¬ P`: the assumption that `P` does not hold
-- `H`: which is the statement that in the old context `P` suffices to prove the goal.
+* `h : ¬ P`: the assumption that `P` does not hold
+* `H`: which is the statement that in the old context `P` suffices to prove the goal.
   If `H` is `none`, the name `this` is used.
 
 If `generalized` is `none`, all hypotheses are reverted to produce the reduction goal's hypothesis
