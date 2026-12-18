@@ -131,7 +131,7 @@ theorem tendsto_approxOn_eLpNormEssSup [OpensMeasurableSpace E] [ProperSpace E]
   have hK : IsCompact K := (isCompact_closedEBall y₀ hi.ne).inter_left isClosed_closure
   apply TendstoUniformlyOnFilter.tendsto_eLpNormEssSup_sub
   apply (tendstoUniformlyOn_approxOn
-    hf h₀ hK inter_subset_left).tendstoUniformlyOnFilter.mono_right
+    hf h₀ hK.totallyBounded inter_subset_left).tendstoUniformlyOnFilter.mono_right
   rw [le_principal_iff]
   filter_upwards [hμ, ae_le_eLpNormEssSup (f := fun x => f x - y₀) (μ := μ)] with x hxs hxC
   exact ⟨hxs, Metric.mem_closedEBall.mpr (by rwa [eDist_eq_eNorm_sub])⟩
