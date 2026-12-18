@@ -647,6 +647,12 @@ lemma transvection_mulVec_single_other {i j : ι} (hij : i ≠ j) (b : F) :
   rw [transvection_coe]
   simp [-mulVec_single, add_mulVec, single_mulVec_eq]
 
+/-- The transvection `transvection hij b` fixes `e_k = Pi.single k 1` whenever `k ≠ j`. -/
+lemma transvection_smul_single_of_ne {i j : ι} (hij : i ≠ j) (b : F) {k : ι} (hk : k ≠ j) :
+    (transvection hij b) • (Pi.single k 1 : ι → F) = Pi.single k 1 := by
+  simp [SpecialLinearGroup.smul_def, -mulVec_single, transvection_coe,
+    add_mulVec, single_mulVec_eq, hk.symm]
+
 /-- Inverse of a transvection: `transvection i j hij b * transvection i j hij (-b) = 1`. -/
 lemma transvection_mul_neg {i j : ι} (hij : i ≠ j) (b : F) :
     transvection hij b * transvection hij (-b) = 1 := Subtype.ext <| by
@@ -670,6 +676,17 @@ lemma transvection_mem_center_iff {i j : ι} (hij : i ≠ j) (b : F) :
   · simp only [hb, mem_center_iff, scalar_apply, transvection_coe, single_zero,
       add_zero, diagonal_eq_one]
     exact ⟨1, one_pow _, rfl⟩
+
+open scoped commutatorElement in
+lemma commutator_transvection_transvection {i j k : ι} (hij : i ≠ j) (hik : i ≠ k) (hkj : k ≠ j)
+    (a b : F) : ⁅transvection hik a, transvection hkj b⁆ = transvection hij (a * b) := by
+  rw [commutatorElement_def, transvection_inv, transvection_inv]
+  refine Subtype.ext ?_
+  simp only [Matrix.SpecialLinearGroup.coe_mul, transvection_coe, mul_add, add_mul, one_mul,
+    mul_one, ← single_neg, mul_neg, neg_mul, add_zero, single_mul_single_same,
+    single_mul_single_of_ne _ _ _ _ hij.symm, single_mul_single_of_ne _ _ _ _ hik.symm,
+    single_mul_single_of_ne _ _ _ _ hkj.symm]
+  abel
 
 end SpecialLinearGroup
 
@@ -747,6 +764,60 @@ lemma diag2_inv (a : F) (ha : a ≠ 0) :
     (diag2 a ha)⁻¹ = diag2 a⁻¹ (inv_ne_zero ha) := by
   apply inv_eq_of_mul_eq_one_right
   exact diag2_mul_inv a ha
+
+section elemDiag
+
+/-! ### The Whitehead identity for an elementary diagonal
+
+For distinct indices `i j : ι` and a nonzero scalar `α : F`, the elementary diagonal
+`diag2n hij α hα` is a product of six transvections:
+`diag_{ij}(α) = U(α) · L(-α⁻¹) · U(α) · U(-1) · L(1) · U(-1)`,
+where `U(b) := 1 + b · E_{i,j}` and `L(b) := 1 + b · E_{j,i}`. This is the general-index
+counterpart of `Matrix.diag2_decompose`. -/
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- `diag2n hij α hα` acts on `e_k` as multiplication by the `k`-th diagonal entry. -/
+lemma diag2n_smul_single {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) (k : ι) :
+    diag2n hij α hα • (Pi.single k 1 : ι → F) =
+      (if k = i then α else if k = j then α⁻¹ else 1) • Pi.single k 1 := by
+  rw [SpecialLinearGroup.smul_def, diag2n_coe, smul_eq_mulVec, diagonal_mulVec_single,
+    ← smul_eq_mul, Pi.single_smul']
+
+/-- `diag2n hij α hα` acts as multiplication by `α` on `e_i`. -/
+lemma diag2n_smul_single_fst {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα • (Pi.single i 1 : ι → F) = α • Pi.single i 1 := by
+  rw [diag2n_smul_single, ite_eq_left rfl]
+
+/-- `diag2n hij α hα` acts as multiplication by `α⁻¹` on `e_j`. -/
+lemma diag2n_smul_single_snd {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα • (Pi.single j 1 : ι → F) = α⁻¹ • Pi.single j 1 := by
+  rw [diag2n_smul_single, ite_eq_right hij.symm, ite_eq_left rfl]
+
+/-- `diag2n hij α hα` fixes `e_k` whenever `k ∉ {i, j}`. -/
+lemma diag2n_smul_single_of_ne {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) {k : ι}
+    (hki : k ≠ i) (hkj : k ≠ j) : diag2n hij α hα • (Pi.single k 1 : ι → F) = Pi.single k 1 := by
+  rw [diag2n_smul_single, ite_eq_right hki, ite_eq_right hkj, one_smul]
+
+/-- The Whitehead decomposition: the elementary diagonal `diag2n hij α hα` is a product of six
+transvections. -/
+lemma diag2n_decompose {i j : ι} (hij : i ≠ j) (α : F) (hα : α ≠ 0) :
+    diag2n hij α hα = transvection hij α * transvection hij.symm (-α⁻¹) * transvection hij α *
+      transvection hij (-1) * transvection hij.symm 1 * transvection hij (-1) := by
+  refine Subtype.ext (ext_of_mulVec_single fun k ↦ ?_)
+  simp only [← smul_eq_mulVec, ← SpecialLinearGroup.smul_def, mul_smul]
+  rcases eq_or_ne k i with rfl | hki
+  · simp only [diag2n_smul_single_fst, transvection_smul_single_fst, transvection_smul_single_snd,
+      smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
+    match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
+  rcases eq_or_ne k j with rfl | hkj
+  · simp only [diag2n_smul_single_snd, transvection_smul_single_fst, transvection_smul_single_snd,
+      smul_add, smul_comm (M := SpecialLinearGroup ι F) (N := F)]
+    match_scalars <;> simp [inv_mul_cancel₀ hα, mul_inv_cancel₀ hα]
+  · simp only [diag2n_smul_single_of_ne hij α hα hki hkj, transvection_smul_single_of_ne _ _ hki,
+      transvection_smul_single_of_ne _ _ hkj]
+
+end elemDiag
 
 section induction
 
