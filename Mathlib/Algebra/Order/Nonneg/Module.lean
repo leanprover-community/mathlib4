@@ -33,7 +33,9 @@ section SMul
 
 variable [SMul R S]
 
-instance instSMul : SMul R≥0 S where
+-- The scalar action instances in this file have low priority because they also apply to `ℚ≥0`,
+-- where they must lose to the `nnqsmul` field of `DivisionSemiring`.
+instance (priority := 100) instSMul : SMul R≥0 S where
   smul c x := c.val • x
 
 @[simp, norm_cast]
@@ -50,7 +52,7 @@ section IsScalarTower
 
 variable [IsOrderedRing R] [SMul R S] [SMul R M] [SMul S M] [IsScalarTower R S M]
 
-instance instIsScalarTower : IsScalarTower R≥0 S M :=
+instance (priority := 100) instIsScalarTower : IsScalarTower R≥0 S M :=
   SMul.comp.isScalarTower ↑Nonneg.coeRingHom
 
 end IsScalarTower
@@ -59,7 +61,7 @@ section SMulWithZero
 
 variable [Zero S] [SMulWithZero R S]
 
-instance instSMulWithZero : SMulWithZero R≥0 S where
+instance (priority := 100) instSMulWithZero : SMulWithZero R≥0 S where
   smul_zero _ := smul_zero _
   zero_smul _ := zero_smul _ _
 
@@ -86,7 +88,7 @@ section Module
 variable [IsOrderedRing R] [AddCommMonoid M] [Module R M]
 
 /-- A module over an ordered semiring is also a module over just the non-negative scalars. -/
-instance instModule : Module R≥0 M where
+instance (priority := 100) instModule : Module R≥0 M where
   smul := instSMul.smul
   __ := Module.compHom M coeRingHom
 

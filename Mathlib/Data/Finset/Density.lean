@@ -10,7 +10,9 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Tactic.Positivity.Basic
 
-import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Rat.Cast.CharZero
 
 /-!
