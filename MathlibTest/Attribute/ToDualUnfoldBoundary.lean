@@ -41,6 +41,41 @@ run_meta withoutExporting do
     (privateToUserName n).getPrefix == ``gtEmbedding
   guard <| !hasAux body && body.containsConst (· == ``lt_iff_le_not_ge)
 
+-- the signature unfolds `DecidableLE` while the body keeps it folded
+@[expose] def decLERefl (d : DecidableLE Nat) : PLift (@Eq (∀ a b : Nat, Decidable (a ≤ b)) d d) :=
+  @PLift.up (@Eq (DecidableLE Nat) d d) rfl
+
+def hiddenRefl := decLERefl
+private abbrev privateRefl := decLERefl
+private opaque _simp_refl (d : DecidableLE Nat) :
+    PLift (@Eq (∀ a b : Nat, Decidable (a ≤ b)) d d) :=
+  @PLift.up (@Eq (DecidableLE Nat) d d) rfl
+
+private def opaqueRefl := _simp_refl
+
+open Lean Meta Mathlib.Tactic in
+run_meta withoutExporting do
+  let b := ToDual.unfoldBoundaries.getState (← getEnv)
+  let proof := mkConst ``decLERefl
+  let expected ← inferType (← getConstInfo ``decLERefl).value!
+  guard <| (← b.insertBoundaries proof `to_dual) == proof
+  guard <| (← observing? <| b.cast proof expected `to_dual).isNone
+  for exporting in [false, true] do
+    withExporting (isExporting := exporting) do
+      let e ← b.insertBoundaries proof `to_dual (some expected)
+      check e
+      guard <| (← b.cast e expected `to_dual) == e
+      for n in [``hiddenRefl, ``privateRefl] do
+        let result ← observing? <| b.insertBoundaries (mkConst n) `to_dual (some expected)
+        guard <| result.isSome == !exporting
+  let opaqueProof := mkConst ``_simp_refl
+  let cleaned ← Translate.declUnfoldSimpAuxLemmas (← getConstInfo ``opaqueRefl)
+  guard <| cleaned.value! == opaqueProof
+  let body := (← getConstInfo ``_simp_refl).value! (allowOpaque := true)
+  check (← b.insertBoundaries body `to_dual (some expected))
+  guard <| (← b.insertBoundaries opaqueProof `to_dual) == opaqueProof
+  guard <| (← observing? <| b.insertBoundaries opaqueProof `to_dual (some expected)).isNone
+
 example (f : α ↪o β) (a : α) : f.gtEmbedding a = f a :=
   OrderEmbedding.gtEmbedding_apply f a
 
