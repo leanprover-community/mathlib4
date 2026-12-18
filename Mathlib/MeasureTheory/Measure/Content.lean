@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.Topology.Sets.Compacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Contents
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.Order.Closure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed sieves
 

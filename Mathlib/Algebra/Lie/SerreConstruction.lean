@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.Free
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Serre construction of Lie algebras from Cartan matrices
 

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Group.Basic
 
 import Mathlib.Tactic.NoncommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # M-structure
 

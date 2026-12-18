@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Functor.Flat
 public import Mathlib.CategoryTheory.Sites.Closed
 public import Mathlib.CategoryTheory.Sites.Continuous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cover-preserving functors between sites.
 

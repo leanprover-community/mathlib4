@@ -14,9 +14,6 @@ import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cartan's criteria
 

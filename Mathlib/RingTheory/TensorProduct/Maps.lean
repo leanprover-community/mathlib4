@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maps between tensor products of R-algebras
 

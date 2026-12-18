@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.WittVector.Truncated
 
 import Mathlib.RingTheory.WittVector.Identities
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison isomorphism between `WittVector p (ZMod p)` and `ℤ_[p]`
 

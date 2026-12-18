@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.SpectralObject.Page
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentials of a spectral object
 

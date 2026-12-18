@@ -11,9 +11,6 @@ import Mathlib.Data.Fintype.Option
 import Mathlib.Topology.Clopen
 import Mathlib.Topology.Compactness.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Small inductive dimension
 

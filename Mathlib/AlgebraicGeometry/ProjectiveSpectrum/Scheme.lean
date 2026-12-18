@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
 
 import Mathlib.RingTheory.GradedAlgebra.Radical
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Proj as a scheme
 

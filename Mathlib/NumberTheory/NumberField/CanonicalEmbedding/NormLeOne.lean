@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCon
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord
 public import Mathlib.NumberTheory.NumberField.Units.Regulator
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fundamental Cone: set of elements of norm ≤ 1
 
