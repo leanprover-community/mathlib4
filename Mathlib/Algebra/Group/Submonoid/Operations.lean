@@ -695,8 +695,8 @@ theorem mrange_eq_map (f : F) : mrange f = (⊤ : Submonoid M).map f :=
   Submonoid.copy_eq _
 
 @[to_additive (attr := simp)]
-theorem mrange_id : mrange (MonoidHom.id M) = ⊤ := by
-  simp [mrange_eq_map]
+theorem mrange_id : mrange (MonoidHom.id M) = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 @[to_additive]
 theorem map_mrange (g : N →* P) (f : M →* N) : (mrange f).map g = mrange (comp g f) := by
