@@ -12,14 +12,14 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Main statements
 
-* `discreteMeasure_iUnion_le`, `discreteMeasure_iUnion`, `IsDiscreteMeasure.measure_iUnion`:
+* `discreteMeasure_iUnion_le`, `discreteMeasure_iUnion`, `Measure.IsDiscrete.measure_iUnion`:
   subadditivity for arbitrary, not only countable, unions of measurable sets, and additivity for
   disjoint such unions.
 * `discreteMeasure_id_apply`, `discreteMeasure_id_apply_singleton`: the measure of a set and of a
   point under `discreteMeasure w id`.
-* `IsDiscreteMeasure.ext_iff`: a discrete measure with null measurable points is determined by the
+* `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by the
   masses of its points.
-* `IsDiscreteMeasure.isProbabilityMeasure_iff`: characterisation of probability measures among
+* `Measure.IsDiscrete.isProbabilityMeasure_iff`: characterisation of probability measures among
   discrete measures, assuming `[MeasurableSingletonClass (NullMeasurableSpace α μ)]`.
 
 ## Tags
@@ -204,41 +204,41 @@ open Measure
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 measurable sets. -/
-lemma IsDiscreteMeasure.measure_iUnion (μ : Measure α) [IsDiscreteMeasure μ] {s : ι → Set α}
+lemma Measure.IsDiscrete.measure_iUnion (μ : Measure α) [μ.IsDiscrete] {s : ι → Set α}
     (hs : ∀ i, MeasurableSet (s i)) (hU : MeasurableSet (⋃ i, s i))
     (hd : Pairwise (Disjoint on s)) : μ (⋃ i, s i) = ∑' i, μ (s i) := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
   exact discreteMeasure_iUnion _ _ hs hU hd
 
 section MeasurableSingletonClass
 
-variable {μ ν : Measure α} [IsDiscreteMeasure μ]
+variable {μ ν : Measure α} [μ.IsDiscrete]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
 
-lemma IsDiscreteMeasure.eq_discreteMeasure (μ : Measure α) [IsDiscreteMeasure μ]
+lemma Measure.IsDiscrete.eq_discreteMeasure (μ : Measure α) [μ.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α μ)] :
     μ = discreteMeasure (fun a ↦ μ {a}) id := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
   simp
 
-lemma IsDiscreteMeasure.ext_iff [IsDiscreteMeasure ν]
+lemma Measure.IsDiscrete.ext_iff [ν.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α ν)] : μ = ν ↔ ∀ a, μ {a} = ν {a} := by
   refine ⟨fun h _ ↦ h ▸ rfl, fun h ↦ ?_⟩
-  rw [IsDiscreteMeasure.eq_discreteMeasure μ, IsDiscreteMeasure.eq_discreteMeasure ν]
+  rw [IsDiscrete.eq_discreteMeasure μ, IsDiscrete.eq_discreteMeasure ν]
   simp_rw [h]
 
-lemma IsDiscreteMeasure.apply_eq_tsum₀ {s : Set α} (hs : NullMeasurableSet s μ) :
+lemma Measure.IsDiscrete.apply_eq_tsum₀ {s : Set α} (hs : NullMeasurableSet s μ) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a := by
-  rw [IsDiscreteMeasure.eq_discreteMeasure μ] at hs
-  conv_lhs => rw [IsDiscreteMeasure.eq_discreteMeasure μ]
+  rw [IsDiscrete.eq_discreteMeasure μ] at hs
+  conv_lhs => rw [IsDiscrete.eq_discreteMeasure μ]
   exact discreteMeasure_id_apply₀ hs
 
-lemma IsDiscreteMeasure.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
+lemma Measure.IsDiscrete.apply_eq_tsum {s : Set α} (hs : MeasurableSet s) :
     μ s = ∑' a, s.indicator (fun a ↦ μ {a}) a :=
   apply_eq_tsum₀ hs.nullMeasurableSet
 
-lemma IsDiscreteMeasure.isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ ∑' a, μ {a} = 1 := by
-  rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscreteMeasure.apply_eq_tsum .univ]
+lemma Measure.IsDiscrete.isProbabilityMeasure_iff : IsProbabilityMeasure μ ↔ ∑' a, μ {a} = 1 := by
+  rw [MeasureTheory.isProbabilityMeasure_iff, IsDiscrete.apply_eq_tsum .univ]
   simp
 
 end MeasurableSingletonClass
