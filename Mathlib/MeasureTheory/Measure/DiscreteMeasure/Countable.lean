@@ -13,11 +13,11 @@ public import Mathlib.MeasureTheory.Measure.WithDensity
 
 ## Main statements
 
-* `isDiscreteMeasure_sFinite_nullMeasurable_iff`: `[IsDiscreteMeasure μ] [SFinite μ]
+* `Measure.isDiscrete_sFinite_nullMeasurable_iff`: `[μ.IsDiscrete] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]` holds if and only if there is a countable
   set `C` of measurable points with `μ Cᶜ = 0`. Under these assumptions, every set is
-  null measurable (`IsDiscreteMeasure.nullMeasurableSet`) and every function is a.e.-measurable
-  (`IsDiscreteMeasure.aemeasurable`).
+  null measurable (`Measure.IsDiscrete.nullMeasurableSet`) and every function is a.e.-measurable
+  (`Measure.IsDiscrete.aemeasurable`).
 -/
 
 @[expose] public section
@@ -80,7 +80,7 @@ lemma eq_discreteMeasure_of_countable :
         rw [tsum_subtype C, indicator_indicator, inter_comm]
     _ = _ := tsum_congr fun c ↦ by by_cases h : (c : α) ∈ s <;> simp [h, dirac_apply' _ hs]
 
-lemma isDiscreteMeasure_of_measure_compl_eq_zero : IsDiscreteMeasure μ := by
+lemma Measure.isDiscrete_of_measure_compl_eq_zero : μ.IsDiscrete := by
   rw [eq_discreteMeasure_of_countable hC hCm hμ]
   infer_instance
 
@@ -99,12 +99,12 @@ end Countable
 
 section SFinite
 
-variable {β : Type*} [MeasurableSpace β] (μ : Measure α) [IsDiscreteMeasure μ] [SFinite μ]
+variable {β : Type*} [MeasurableSpace β] (μ : Measure α) [μ.IsDiscrete] [SFinite μ]
   [MeasurableSingletonClass (NullMeasurableSpace α μ)]
 
 /-- A discrete, s-finite measure whose points of positive mass are measurable lives on countably
 many measurable points. -/
-lemma IsDiscreteMeasure.exists_countable :
+lemma Measure.IsDiscrete.exists_countable :
     ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
   have hnm (a : α) : NullMeasurableSet ({a} : Set α) μ :=
     measurableSet_singleton (α := NullMeasurableSpace α μ) a
@@ -113,29 +113,29 @@ lemma IsDiscreteMeasure.exists_countable :
     countable_meas_pos_of_disjoint_iUnion₀ (As := fun a : α ↦ ({a} : Set α)) hnm
       (fun a b hab ↦ (disjoint_singleton.2 hab).aedisjoint)
   have hCm : ∀ c ∈ C, MeasurableSet ({c} : Set α) := fun c hc ↦
-    (hnm c).measurableSet_singleton_of_measure_ne_zero (ne_of_gt hc)
+    (hnm c).measurableSet_of_measure_singleton_ne_zero (by simpa using hc.ne')
   have hCmeas := measurableSet_of_countable_of_singleton hC hCm
-  have hμ : μ Cᶜ = 0 := by simp [IsDiscreteMeasure.apply_eq_tsum hCmeas.compl, C, indicator_apply]
+  have hμ : μ Cᶜ = 0 := by simp [IsDiscrete.apply_eq_tsum hCmeas.compl, C, indicator_apply]
   exact ⟨C, hC, hCm, hμ⟩
 
-lemma IsDiscreteMeasure.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
-  have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
+lemma Measure.IsDiscrete.nullMeasurableSet (s : Set α) : NullMeasurableSet s μ :=
+  have ⟨_, hC, hCm, hμ⟩ := IsDiscrete.exists_countable μ
   nullMeasurableSet_of_countable hC hCm hμ s
 
-lemma IsDiscreteMeasure.aemeasurable (f : α → β) : AEMeasurable f μ :=
-  have ⟨_, hC, hCm, hμ⟩ := IsDiscreteMeasure.exists_countable μ
+lemma Measure.IsDiscrete.aemeasurable (f : α → β) : AEMeasurable f μ :=
+  have ⟨_, hC, hCm, hμ⟩ := IsDiscrete.exists_countable μ
   aemeasurable_of_countable hC hCm hμ f
 
 end SFinite
 
-lemma isDiscreteMeasure_sFinite_nullMeasurable_iff (μ : Measure α) :
-    (IsDiscreteMeasure μ ∧ SFinite μ ∧ MeasurableSingletonClass (NullMeasurableSpace α μ)) ↔
+lemma Measure.isDiscrete_sFinite_nullMeasurable_iff (μ : Measure α) :
+    (μ.IsDiscrete ∧ SFinite μ ∧ MeasurableSingletonClass (NullMeasurableSpace α μ)) ↔
       ∃ C : Set α, C.Countable ∧ (∀ c ∈ C, MeasurableSet ({c} : Set α)) ∧ μ Cᶜ = 0 := by
   constructor
   · rintro ⟨_, _, _⟩
-    exact IsDiscreteMeasure.exists_countable μ
+    exact IsDiscrete.exists_countable μ
   · rintro ⟨C, hC, hCm, hμ⟩
-    exact ⟨isDiscreteMeasure_of_measure_compl_eq_zero hC hCm hμ, sFinite_of_countable hC hCm hμ,
+    exact ⟨isDiscrete_of_measure_compl_eq_zero hC hCm hμ, sFinite_of_countable hC hCm hμ,
       measurableSingletonClass_nullMeasurableSpace_of_countable hC hCm hμ⟩
 
 end MeasureTheory

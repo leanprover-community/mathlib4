@@ -134,10 +134,10 @@ lemma lintegral_discreteMeasure {ι : Type*} {p : ι → ℝ≥0∞} {x : ι →
   rw [lintegral_smul_measure, smul_eq_mul,
     lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discreteMeasure x hi))]
 
-lemma IsDiscreteMeasure.lintegral_eq_tsum [IsDiscreteMeasure μ]
+lemma Measure.IsDiscrete.lintegral_eq_tsum [μ.IsDiscrete]
     [MeasurableSingletonClass (NullMeasurableSpace α μ)] (f : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂μ = ∑' a, μ {a} * f a := by
-  obtain ⟨p, rfl⟩ := IsDiscreteMeasure.exists_eq μ
+  obtain ⟨p, rfl⟩ := IsDiscrete.exists_eq μ
   rw [lintegral_discreteMeasure]
   simp
 
