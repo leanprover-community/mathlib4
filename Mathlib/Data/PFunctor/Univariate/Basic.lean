@@ -126,7 +126,7 @@ instance : LawfulFunctor (Obj.{v} P) where
 
 /-- For a polynomial functor `P`, `W P` is its initial algebra,
 meaning it comes equipped with a map `W.mk : P (W P) → W P`,
-and that it is *universal* in having this map, in that given any other type
+and that it is _universal_ in having this map, in that given any other type
 `α` and any other map `f : P α → α` there exists a unique map `W.rec f : W P → α`
 such that `W.rec f ∘ W.mk = f ∘ P.map (W.rec f)`. -/
 def W : Type (max uA uB) :=
