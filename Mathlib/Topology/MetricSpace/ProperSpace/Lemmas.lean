@@ -53,6 +53,31 @@ theorem exists_lt_subset_ball (hs : IsClosed s) (h : s ⊆ ball x r) : ∃ r' < 
     exact (exists_lt r).imp fun r' hr' => ⟨hr', empty_subset _⟩
   · exact (exists_pos_lt_subset_ball hr hs h).imp fun r' hr' => ⟨hr'.1.2, hr'.2⟩
 
+/-- In a proper space, if `s` includes the sphere `sphere x r`
+and `closedBall x r \ s` is closed,
+then `s` includes an annulus `closedBall x r \ ball x r'` for some `r' < r`. -/
+theorem Metric.exists_lt_closedBall_diff_ball_subset (hs : IsClosed (closedBall x r \ s))
+    (hsph : sphere x r ⊆ s) : ∃ r' < r, closedBall x r \ ball x r' ⊆ s := by
+  obtain ⟨r', hr'r, hr'⟩ : ∃ r' < r, closedBall x r \ s ⊆ ball x r' := by
+    refine exists_lt_subset_ball hs fun z hz ↦ ?_
+    rw [← closedBall_sdiff_sphere]
+    exact ⟨hz.1, fun hzs ↦ hz.2 (hsph hzs)⟩
+  refine ⟨r', hr'r, fun z hz ↦ ?_⟩
+  by_contra hzs
+  exact hz.2 (hr' ⟨hz.1, hzs⟩)
+
+/-- Let `f` and `g` be functions continuous on a closed ball in a proper space.
+If `f < g` on the boundary sphere,
+then `f < g` on an annulus `closedBall x r \ ball x r'` for some `r' < r`. -/
+theorem Metric.exists_lt_forall_lt_of_forall_mem_sphere [TopologicalSpace β] [LinearOrder β]
+    [OrderClosedTopology β] {f g : α → β} (hf : ContinuousOn f (closedBall x r))
+    (hg : ContinuousOn g (closedBall x r)) (hfg : ∀ z ∈ sphere x r, f z < g z) :
+    ∃ r' < r, ∀ z ∈ closedBall x r \ ball x r', f z < g z := by
+  refine exists_lt_closedBall_diff_ball_subset (s := {z | f z < g z}) ?_ hfg
+  convert isClosed_closedBall.isClosed_le hg hf using 1
+  ext
+  simp
+
 theorem Metric.exists_isLocalMin_mem_ball [TopologicalSpace β]
     [ConditionallyCompleteLinearOrder β] [OrderTopology β] {f : α → β} {a z : α} {r : ℝ}
     (hf : ContinuousOn f (closedBall a r)) (hz : z ∈ closedBall a r)
