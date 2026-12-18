@@ -6,11 +6,9 @@ Authors: Patrick Massot, Kevin Buzzard, Kim Morrison, Johan Commelin, Chris Hugh
 -/
 module
 
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Hom.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Group.Commute.Defs
 
 /-!
 # Multiplicative homomorphisms respect semiconjugation and commutation.

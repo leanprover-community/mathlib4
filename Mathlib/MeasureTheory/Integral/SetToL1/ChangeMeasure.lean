@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.SetToL1.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Change of measure for set-to-function extensions
 
@@ -280,7 +277,6 @@ theorem setToFun_add_left'' {hT : DominatedFinMeasAdditive μ T C}
     apply hf.add_measure hf'
   rw [← A, ← A', ← A'']
   apply setToFun_add_left' _ _ _ h
-
 
 end Function
 
