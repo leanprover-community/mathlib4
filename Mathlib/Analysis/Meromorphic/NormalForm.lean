@@ -86,10 +86,11 @@ theorem meromorphicNFAt_iff_analyticAt_or :
         use g, h₁g, h₂g
         simpa
     · right
-      lift meromorphicOrderAt f x to ℤ using LT.lt.ne_top h₂ with n hn
+      lift meromorphicOrderAt f x to ℤ using h₂.ne_top with n hn
+      norm_cast at h₂
       obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff h₁).1 hn.symm
-      refine ⟨n, g, h₁g, h₂g, (eventuallyEq_nhdsNE_zpow_smul_iff_of_ne_zero ?_ h₃g).2 h₃⟩
-      exact fun hn₀ ↦ by simp [hn₀] at h₂
+      refine ⟨n, g, h₁g, h₂g, ?_⟩
+      simp [← pure_sup_nhdsNE, EventuallyEq, zero_zpow _ h₂.ne, *]
 
 /-!
 ### Relation to other properties of functions
@@ -170,11 +171,9 @@ theorem MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff (hf : MeromorphicNFAt f x
   · intro h
     rcases id hf with h₁ | ⟨n, g, h₁g, h₂g, h₃g⟩
     · exact absurd h₁.eq_of_nhds h
-    · have h₃g' : f =ᶠ[𝓝[≠] x] _ := h₃g.filter_mono nhdsWithin_le_nhds
-      obtain rfl : n = 0 := by
-        by_contra hn
-        exact h <| (eventuallyEq_nhdsNE_zpow_smul_iff_of_ne_zero hn h₃g').1 h₃g
-      exact_mod_cast meromorphicOrderAt_eq_int_of_eventuallyEq h₁g h₂g h₃g'
+    · obtain rfl : n = 0 := by simpa [h₃g.eq_of_nhds, h₂g] using h
+      exact_mod_cast meromorphicOrderAt_eq_int_of_eventuallyEq h₁g h₂g <|
+        h₃g.filter_mono nhdsWithin_le_nhds
 
 /-- If `f` has nonzero order at `x`, then `f` is in normal form at `x` iff `f x = 0`. -/
 theorem meromorphicNFAt_iff_of_meromorphicOrderAt_ne_zero (hf₀ : meromorphicOrderAt f x ≠ 0) :
@@ -187,9 +186,10 @@ theorem meromorphicNFAt_iff_of_meromorphicOrderAt_ne_zero (hf₀ : meromorphicOr
     exact fun h' ↦ hfx₀ <| eventuallyEq_nhds_of_eventuallyEq_nhdsNE h' h
   have hf : MeromorphicAt f x := meromorphicAt_of_meromorphicOrderAt_ne_zero hf₀
   lift meromorphicOrderAt f x to ℤ using hftop with n hn
+  norm_cast at hf₀
   obtain ⟨g, hga, hg₀, hfg⟩ := (meromorphicOrderAt_eq_int_iff hf).1 hn.symm
-  refine ⟨n, g, hga, hg₀, (eventuallyEq_nhdsNE_zpow_smul_iff_of_ne_zero ?_ hfg).2 h⟩
-  exact_mod_cast hf₀
+  refine ⟨n, g, hga, hg₀, ?_⟩
+  simp [EventuallyEq, ← pure_sup_nhdsNE, zero_zpow _ hf₀, hfg, h]
 
 /-!
 ### Local nature of the definition and local identity theorem
