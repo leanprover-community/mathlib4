@@ -912,15 +912,14 @@ theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
-theorem range_id : (LieModuleHom.id (R := R) (M := M) (L := L)).range = ⊤ := by
-  ext
-  simp
-
-@[simp]
 theorem map_top : LieSubmodule.map f ⊤ = f.range := by ext; simp [LieSubmodule.mem_map]
 
 theorem range_eq_top : f.range = ⊤ ↔ Function.Surjective f := by
   rw [SetLike.ext'_iff, coe_range, LieSubmodule.top_coe, Set.range_eq_univ]
+
+@[simp]
+theorem range_id : (LieModuleHom.id (R := R) (M := M) (L := L)).range = ⊤ := by
+  simp [range_eq_top, Function.surjective_id]
 
 /-- A morphism of Lie modules `f : M → N` whose values lie in a Lie submodule `P ⊆ N` can be
 restricted to a morphism of Lie modules `M → P`. -/

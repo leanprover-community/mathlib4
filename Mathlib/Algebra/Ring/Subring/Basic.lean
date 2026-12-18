@@ -244,14 +244,13 @@ theorem mem_range {f : R →+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
 theorem mem_range' {f : R →+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
-@[simp]
-theorem range_id : (RingHom.id R).range = ⊤ := by
-  ext
-  simp
-
 theorem range_eq_map (f : R →+* S) : f.range = Subring.map f ⊤ := by
   ext
   simp
+
+@[simp]
+theorem range_id : (RingHom.id R).range = ⊤ := by
+  simp [range_eq_map]
 
 theorem mem_range_self (f : R →+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩
