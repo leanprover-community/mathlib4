@@ -11,19 +11,18 @@ set_option linter.superfluousExpose true
 
 /-! Negative case: a structure with `deriving DecidableEq`. Lean exposes the body of the derived
 instance in every public section, but the derived `decEq` function is a `def` whose body the
-section modifier controls, and the `decide` proof below reads it. The linter must not fire. -/
+section modifier controls, and downstream `decide` proofs read it. The namespace starts with
+`proof_` so that `isAutoDecl` also accepts the derived helper. -/
 
 @[expose] public section
 
-namespace SuperfluousExposeTest.DerivingDecidableEq
+namespace SuperfluousExposeTest.proof_demo
 
 structure Point where
   x : Nat
   y : Nat
 deriving DecidableEq
 
-theorem point_eq : (⟨0, 0⟩ : Point) = ⟨0, 0⟩ := by decide
-
-end SuperfluousExposeTest.DerivingDecidableEq
+end SuperfluousExposeTest.proof_demo
 
 end

@@ -43,3 +43,10 @@ terminal command, so the linter settles the open section there, and the expectat
 
 A `Negative_*` file produces no output. CI runs `lake --iofail test`, so a warning from such a
 file fails the build. -/
+
+-- These proofs must work in an importing module, where Lean hides unexposed bodies.
+open SuperfluousExposeTest
+
+example : proof_count = 42 := rfl
+
+example : (⟨0, 0⟩ : proof_demo.Point) = ⟨0, 0⟩ := by decide

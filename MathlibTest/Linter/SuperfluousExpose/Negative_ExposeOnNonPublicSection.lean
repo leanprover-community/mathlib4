@@ -9,16 +9,21 @@ import Mathlib.Tactic.Linter.SuperfluousExpose
 
 set_option linter.superfluousExpose true
 
-/-! Negative case: `@[expose] section` without `public`. Only a
-`public section` has downstream visibility, so the modifier has no effect
-here. The suggestion applies to a `public section`, so the linter must not
-fire. -/
+/-! The inner public section inherits `@[expose]`. Removing the outer attribute would also
+hide the body of the explicitly public definition, so the linter must not fire. -/
 
 @[expose] section
 
 namespace SuperfluousExposeTest.ExposeOnNonPublic
 
+public def keeper : Nat := 1
+
+public section
+
 theorem trivial_proof : True := trivial
+
+#guard_msgs in
+end
 
 end SuperfluousExposeTest.ExposeOnNonPublic
 

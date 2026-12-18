@@ -9,9 +9,8 @@ import Mathlib.Tactic.Linter.SuperfluousExpose
 
 set_option linter.superfluousExpose true
 
-/-! Three expose sections in one file, to show that each section gets its own verdict. Sections
-one and three hold only theorems and must each get a warning. Section two holds a def and must
-stay silent. -/
+/-! Each section gets its own verdict. Sections one and three hold only theorems and must
+warn. Section two has a definition. In section four the linter starts too late. -/
 
 @[expose] public section
 
@@ -41,5 +40,19 @@ warning: This `@[expose] public section` contains no declaration that benefits f
 
 Note: This linter can be disabled with `set_option linter.superfluousExpose false`
 -/
+#guard_msgs in
+end
+
+-- Enabling the linter after the definition must not produce a warning at the end.
+set_option linter.superfluousExpose false
+
+@[expose] public section
+
+def beforeEnable : Nat := 7
+
+set_option linter.superfluousExpose true
+
+theorem beforeEnable_eq : beforeEnable = 7 := rfl
+
 #guard_msgs in
 end

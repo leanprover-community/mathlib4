@@ -21,7 +21,7 @@ class Foo (α : Type) where
 
 instance instFooNat : Foo Nat := ⟨trivial⟩
 
-theorem use_foo [Foo Nat] : True := trivial
+theorem use_foo : True := Foo.triv (α := Nat)
 
 end SuperfluousExposeTest.ClassOnly
 

@@ -21,3 +21,13 @@ def addOne (n : Nat) : Nat := n + 1
 theorem addOne_zero : addOne 0 = 1 := rfl
 
 end SuperfluousExposeTest.PlainDef
+
+end
+
+-- `isAutoDecl` recognizes this name, but the user wrote the definition.
+@[expose] public section
+
+def SuperfluousExposeTest.proof_count : Nat := 42
+
+#guard_msgs in
+end

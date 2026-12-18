@@ -21,7 +21,7 @@ class Op (α : Type) where op : α → α → α
 notation "OP[" a ", " b "]" => Op.op a b
 infixl:65 " ⋄ " => Op.op
 
-theorem op_eq (a : Nat) [Op Nat] : OP[a, a] = a ⋄ a := rfl
+theorem op_eq {α : Type} [Op α] (a : α) : OP[a, a] = a ⋄ a := rfl
 
 end SuperfluousExposeTest.Notation
 
