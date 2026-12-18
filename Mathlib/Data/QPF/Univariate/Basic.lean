@@ -273,7 +273,6 @@ to avoid abuse of the definitional equality between `F α` and `Quotient (induce
 def Obj.mk (x : F.P α) : F α := Quotient.mk (inducedSetoid F α) x
 
 variable (α) in
-@[simp]
 theorem Obj.ker_mk : Setoid.ker QPF.Obj.mk = F.inducedSetoid α :=
   Setoid.ext fun _ _ => Quotient.eq
 
