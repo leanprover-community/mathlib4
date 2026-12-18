@@ -15,6 +15,7 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 # Category instances for `Monoid`, `AddMonoid`, `CommMonoid`, and `AddCommMonoid`.
 
 We introduce the bundled categories:
+
 * `MonCat`
 * `AddMonCat`
 * `CommMonCat`

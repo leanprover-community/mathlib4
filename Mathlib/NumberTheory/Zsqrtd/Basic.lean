@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 import Mathlib.Algebra.EuclideanDomain.Int
 
-/-! # ℤ[√d]
+/-! # `ℤ[√d]`
 
 The ring of integers adjoined with a square root of `d : ℤ`.
 
@@ -22,7 +22,6 @@ to choices of square roots of `d` in `R`.
 -/
 
 @[expose] public section
-
 
 /-- The ring of integers adjoined with a square root of `d`.
   These have the form `a + b √d` where `a b : ℤ`. The components

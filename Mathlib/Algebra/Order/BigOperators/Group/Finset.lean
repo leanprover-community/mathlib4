@@ -17,9 +17,6 @@ public import Mathlib.Tactic.Bound.Attribute
 import Mathlib.Algebra.Order.Monoid.OrderDual
 import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Big operators on a finset in ordered groups
 
@@ -117,7 +114,7 @@ variable {f g : ι → N} {s t : Finset ι}
 /-- In an ordered commutative monoid, if each factor `f i` of one finite product is less than or
 equal to the corresponding factor `g i` of another finite product, then
 `∏ i ∈ s, f i ≤ ∏ i ∈ s, g i`. -/
-@[to_additive (attr := gcongr)]
+@[to_additive (attr := gcongr, to_dual self)]
 theorem prod_le_prod [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i :=
   Multiset.prod_map_le_prod_map f g h
 
@@ -381,7 +378,7 @@ theorem abs_sum_of_nonneg {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftM
   rw [abs_of_nonneg (Finset.sum_nonneg hf)]
 
 set_option linter.deprecated false in
-@[deprecated abs_sum_of_nonneg (since := "2026-09-01")]
+@[deprecated abs_sum_of_nonneg +typeChanged (since := "2026-09-01")]
 theorem abs_sum_of_nonneg' {G : Type*} [AddCommGroup G] [LinearOrder G] [AddLeftMono G]
     {f : ι → G} {s : Finset ι}
     (hf : ∀ i, 0 ≤ f i) : |∑ i ∈ s, f i| = ∑ i ∈ s, f i := by
@@ -701,7 +698,7 @@ theorem exists_lt_one_of_prod_one_of_exists_ne_one [IsOrderedMonoid M] (f : ι �
 
 variable [IsOrderedCancelMonoid M]
 
-@[to_additive]
+@[to_additive (attr := to_dual self)]
 theorem exists_le_of_prod_le (hs : s.Nonempty) (Hle : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i) :
     ∃ i ∈ s, f i ≤ g i := by
   contrapose! Hle with Hlt

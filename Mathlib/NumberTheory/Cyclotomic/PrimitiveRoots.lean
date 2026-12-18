@@ -13,9 +13,6 @@ import Mathlib.Data.PNat.Prime
 import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Primitive roots in cyclotomic fields
 
@@ -69,7 +66,6 @@ and only at the "final step", when we need to provide an "explicit" primitive ro
 -/
 
 @[expose] public section
-
 
 open Polynomial Algebra Finset Module IsCyclotomicExtension Nat PNat Set
 open scoped IntermediateField

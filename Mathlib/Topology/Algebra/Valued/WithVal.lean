@@ -29,9 +29,9 @@ fractions of a Dedekind domain with respect to a height-one prime ideal of the d
 
 ## Main definitions
 
-- `WithVal` : type synonym for a ring equipped with the topology coming from a valuation.
-- `WithVal.equiv` : the canonical ring equivalence between `WithValuation v` and `R`.
-- `Valuation.Completion` : the uniform space completion of a field `K` according to the
+* `WithVal` : type synonym for a ring equipped with the topology coming from a valuation.
+* `WithVal.equiv` : the canonical ring equivalence between `WithValuation v` and `R`.
+* `Valuation.Completion` : the uniform space completion of a field `K` according to the
   uniform structure defined by the specified valuation.
 -/
 
@@ -84,7 +84,6 @@ lemma ofVal_bijective : Function.Bijective (ofVal (v := v)) :=
 
 lemma toVal_bijective : Function.Bijective (toVal v) :=
   ⟨toVal_injective v, toVal_surjective v⟩
-
 
 instance : Zero (WithVal v) where zero := toVal _ 0
 instance : One (WithVal v) where one := toVal _ 1

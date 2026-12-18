@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso.module false
+
 /-!
 # Central Algebras
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra towers for multivariate polynomial
 
@@ -25,7 +22,6 @@ When you update this file, you can also try to make a corresponding update in
 -/
 
 public section
-
 
 variable (R A B : Type*) {σ : Type*}
 

@@ -300,6 +300,9 @@ theorem factorial_dvd_descFactorial (n k : ℕ) : k ! ∣ n.descFactorial k :=
 theorem choose_eq_descFactorial_div_factorial (n k : ℕ) : n.choose k = n.descFactorial k / k ! :=
   Nat.eq_div_of_mul_eq_right k.factorial_ne_zero (descFactorial_eq_factorial_mul_choose _ _).symm
 
+lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
+  simpa [Nat.mul_comm] using (descFactorial_eq_factorial_mul_choose n 2).symm
+
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
 def fast_choose n k := Nat.descFactorial n k / Nat.factorial k
@@ -307,9 +310,7 @@ def fast_choose n k := Nat.descFactorial n k / Nat.factorial k
 @[csimp] lemma choose_eq_fast_choose : Nat.choose = fast_choose :=
   funext (fun _ => funext (Nat.choose_eq_descFactorial_div_factorial _))
 
-
 /-! ### Inequalities -/
-
 
 /-- Show that `Nat.choose` is increasing for small values of the right argument. -/
 theorem choose_le_succ_of_lt_half_left {r n : ℕ} (h : r < n / 2) :
@@ -339,7 +340,6 @@ theorem choose_le_middle (r n : ℕ) : choose n r ≤ choose n (n / 2) := by
     apply zero_le
 
 /-! #### Inequalities about increasing the first argument -/
-
 
 theorem choose_le_succ (a c : ℕ) : choose a c ≤ choose a.succ c := by
   cases c <;> grind
@@ -371,7 +371,7 @@ i.e. ways to select `k` items (up to permutation) from `n` items without replace
 `multichoose n k` counts the number of multicombinations,
 i.e. ways to select `k` items (up to permutation) from `n` items with replacement.
 
-Note that `multichoose` is *not* the multinomial coefficient, although it can be computed
+Note that `multichoose` is _not_ the multinomial coefficient, although it can be computed
 in terms of multinomial coefficients. For details see https://mathworld.wolfram.com/Multichoose.html
 -/
 

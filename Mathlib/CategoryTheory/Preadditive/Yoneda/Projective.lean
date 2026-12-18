@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective objects
 
@@ -21,7 +18,6 @@ An object is projective iff the preadditive coyoneda functor on it preserves epi
 -/
 
 public section
-
 
 universe v u
 
