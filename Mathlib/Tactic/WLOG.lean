@@ -114,8 +114,6 @@ def _root_.Lean.MVarId.wlog (goal : MVarId) (h : Option Name) (P : Expr)
       (← collectForwardDeps (fvarIds.map .fvar) (preserveOrder := false)).map (·.fvarId!)
   -- What to revert (not considering `replacing`). This is everything if `generalized` is `none`.
   let generalizedFVars ← forwardDeps (← getFVarIdsAt goal generalized)
-  -- TODO: possibly check that we don't have an explicit `generalizing x replacing x`. Though
-  -- it's possible that accepting this would be useful for other metaprograms/macros.
   let mut replacedHypRefs : Array (TSyntax `ident × FVarId) := #[]
   let mut failed := false
   for r in replaced do
