@@ -12,9 +12,6 @@ public import Mathlib.Topology.Covering.AddCircle
 
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maps on the unit circle
 

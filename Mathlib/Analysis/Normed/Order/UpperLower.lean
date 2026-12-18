@@ -14,9 +14,6 @@ import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Algebra.Order.UpperLower
 import Mathlib.Topology.MetricSpace.Sequences
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Upper/lower/order-connected sets in normed groups
 

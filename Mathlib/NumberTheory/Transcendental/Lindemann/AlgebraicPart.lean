@@ -14,9 +14,6 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Lindemann-Weierstrass theorem
 
@@ -94,7 +91,6 @@ open Classical in
 theorem coeff_classSumBasis (c : ConjRootClass F K) (i : K) :
     (classSumBasis F R K c : R[K]).coeff i = if ConjRootClass.mk F i = c then 1 else 0 := by
   rw [← classSumBasis_repr_apply_mk, Module.Basis.repr_self, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 open Classical in
 theorem coe_classSumBasis (c : ConjRootClass F K) :
