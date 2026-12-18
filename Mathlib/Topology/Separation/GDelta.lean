@@ -17,13 +17,15 @@ public import Mathlib.Topology.Separation.Regular
   closed sets are Gδ.
 * `T6Space`: A T₆ space is a perfectly normal T₀ space. T₆ implies T₅.
 
+Note that `mathlib` adopts the modern convention that `m ≤ n` if and only if `T_m → T_n`, but
+occasionally the literature swaps definitions for e.g. T₃ and regular.
+
 ## Main results
 
 * `HereditarilyLindelofSpace.of_forall_isClosed_isGδ`: a Lindelöf space in which every closed
   set is Gδ is hereditarily Lindelöf.
-
-Note that `mathlib` adopts the modern convention that `m ≤ n` if and only if `T_m → T_n`, but
-occasionally the literature swaps definitions for e.g. T₃ and regular.
+* `PerfectlyNormalSpace.hereditarilyLindelofSpace`: a perfectly normal Lindelöf space is
+  hereditarily Lindelöf.
 -/
 
 public section
