@@ -368,7 +368,7 @@ def constAlgHom : 𝕜' →ₐ[𝕜] functionRing 𝕜 𝕜' U :=
     fun c ↦ coe_mem_functionRing (const c)
 
 @[simp]
-theorem coe_constAlgHom (c : 𝕜') :
+theorem constAlgHom_apply (c : 𝕜') :
     (constAlgHom 𝕜 𝕜' U c : Germ (codiscreteWithin U) 𝕜') =
       ((fun _ ↦ c : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜') := rfl
 
