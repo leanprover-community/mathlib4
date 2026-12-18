@@ -855,7 +855,7 @@ section Ker
 /-- This theorem uses `Subgroup.prod`. For `Submonoid.prod` see the primed version
 `MonoidHom.prodMap_comap_prod'`. -/
 @[to_additive prodMap_comap_prod /-- This theorem uses `AddSubgroup.prod`. For `AddSubmonoid.prod`
-  see the primed version `MonoidHom.prodMap_comap_prod'`. -/]
+  see the primed version `AddMonoidHom.prodMap_comap_prod'`. -/]
 theorem prodMap_comap_prod {G' : Type*} {N' : Type*} [Group G'] [Group N'] (f : G →* N)
     (g : G' →* N') (S : Subgroup N) (S' : Subgroup N') :
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
