@@ -4539,6 +4539,7 @@ public import Mathlib.Data.QPF.Multivariate.Constructions.Prj
 public import Mathlib.Data.QPF.Multivariate.Constructions.Quot
 public import Mathlib.Data.QPF.Multivariate.Constructions.Sigma
 public import Mathlib.Data.QPF.Univariate.Basic
+public import Mathlib.Data.QPF.Univariate.Fixpoint
 public import Mathlib.Data.Quot
 public import Mathlib.Data.Rat.BigOperators
 public import Mathlib.Data.Rat.Cardinal
