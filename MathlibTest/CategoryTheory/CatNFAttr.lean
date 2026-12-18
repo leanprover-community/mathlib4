@@ -66,7 +66,7 @@ def const : C ⥤ C ⥤ C where
   map {X Y} f := { app := fun _ => f }
 
 -- Adding extra `simps` config options
-@[expose, cat_nfs (attr := grind =) -isSimp, implicit_reducible]
+@[expose, cat_nfs (attr := grind =) -isSimp obj, implicit_reducible]
 def const' : C ⥤ C ⥤ C where
   obj X :=
     { obj := fun _ => X
@@ -100,5 +100,19 @@ def const'' : C ⥤ C ⥤ C where
     { obj := fun _ => X
       map := fun _ => 𝟙 X }
   map {X Y} f := { app := fun _ => f }
+
+/--
+trace: [simps] Adding `const''''_obj` :
+      ∀ {C : Type u₁} [inst : Category.{v₁, u₁} C] (X : C),
+        const''''.obj X = { obj := fun x => X, map := fun {X_1 Y} x => 𝟙 X, map_id := ⋯, map_comp := ⋯ }
+-/
+#guard_msgs in
+@[expose, cat_nfs? obj, implicit_reducible]
+def const'''' : C ⥤ C ⥤ C where
+  obj X :=
+    { obj := fun _ => X
+      map := fun _ => 𝟙 X }
+  map {X Y} f := { app := fun _ => f }
+
 
 end MathlibTest.CategoryTheory

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Basic
 
 import Mathlib.Algebra.Order.Hom.GroupNorm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing (semi)normed groups from (semi)normed homs
 

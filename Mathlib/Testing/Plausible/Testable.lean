@@ -11,9 +11,6 @@ public meta import Plausible.Testable
 import Mathlib.Tactic.Basic
 import Plausible.Gen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Plausible`: `Testable` and `PrintableProb` instances
 
