@@ -3,6 +3,9 @@ module
 public meta import Mathlib.Algebra.DualNumber
 public meta import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open DualNumber
 
 /--

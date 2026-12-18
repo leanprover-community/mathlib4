@@ -9,9 +9,6 @@ public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orthogonal projections in finite-dimensional spaces
 

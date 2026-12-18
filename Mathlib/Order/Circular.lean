@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Order
 
 import Mathlib.Order.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Circular order hierarchy
 

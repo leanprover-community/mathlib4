@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.MvPolynomial.Tower
 
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generators of algebras
 

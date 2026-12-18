@@ -12,9 +12,6 @@ public import Mathlib.Tactic.Ring.RingNF
 
 meta import Mathlib.Tactic.Hessenberg.CoeffList
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `eval_charpoly`: characteristic polynomials of matrix literals
 

@@ -13,9 +13,6 @@ import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Basic.FunLike.Basic
 import Mathlib.Logic.Function.Iterate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid and group homomorphisms
 
@@ -1125,6 +1122,16 @@ protected theorem map_mul_inv [Group α] [DivisionMonoid β] (f : α →* β) (g
     f (g * h⁻¹) = f g * (f h)⁻¹ := by simp
 
 end MonoidHom
+
+@[to_additive]
+theorem map_mul_left_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((a * ·)^[n] b) = (f a * ·)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f a) n b
+
+@[to_additive]
+theorem map_mul_right_iterate {M N F : Type*} [Mul M] [Mul N] [FunLike F M N] [MulHomClass F M N]
+    (f : F) (a b : M) (n : ℕ) : f ((· * a)^[n] b) = (· * f a)^[n] (f b) :=
+  Function.Semiconj.iterate_right (map_mul f · a) n b
 
 @[to_additive (attr := simp)]
 lemma iterate_map_mul {M F : Type*} [Mul M] [FunLike F M M] [MulHomClass F M M]
