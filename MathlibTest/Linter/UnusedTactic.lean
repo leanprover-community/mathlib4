@@ -100,7 +100,7 @@ example : True ∧ True := by
 
 /--
 @ +2:2...3
-warning: Unused tactic linter: `.` can be removed. ⏎
+warning: Unused tactic linter: `.` can be removed.
 In case `.` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
 In case the goal wasn't closed, `.` may still be necessary.
 
@@ -118,10 +118,10 @@ example : 1 = 1 ∧ 1 = 1 ∧ 1 = 1 := by
     · rfl;
     · rfl;
 
--- But terminal `{ }` aren't.
+-- But terminal `focus` or `{ }` aren't.
 /--
-warning: Unused tactic linter: the `{}` brackets can be removed or replaced with `()` brackets
-In case the goal wasn't closed, the brackets may still be necessary..
+warning: Unused tactic linter: the `{}` brackets can be removed or replaced with `()` brackets.
+In case the goal wasn't closed, the brackets may still be necessary.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 -/
@@ -131,8 +131,20 @@ example : 1 = 1 ∧ 1 = 1 := by
   { rfl }
   { rfl }
 
+-- But terminal `focus` or `{ }` aren't.
 /--
-warning: Unused tactic linter: `·` can be removed. ⏎
+warning: Unused tactic linter: `focus` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : 1 = 1 ∧ 1 = 1 := by
+  constructor
+  focus rfl
+  focus rfl
+
+/--
+warning: Unused tactic linter: `·` can be removed.
 In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
 In case the goal wasn't closed, `·` may still be necessary.
 
@@ -145,7 +157,7 @@ example : True ∧ True := by
   · simp
 
 /--
-warning: Unused tactic linter: `·` can be removed. ⏎
+warning: Unused tactic linter: `·` can be removed.
 In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
 In case the goal wasn't closed, `·` may still be necessary.
 
@@ -158,7 +170,7 @@ example : True ∧ True := by
 
 -- A focus dot that causes an error should be allowed, but unfortunately we cannot detect this.
 /--
-warning: Unused tactic linter: `·` can be removed. ⏎
+warning: Unused tactic linter: `·` can be removed.
 In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
 In case the goal wasn't closed, `·` may still be necessary.
 

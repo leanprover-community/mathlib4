@@ -293,18 +293,21 @@ def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
         return withMsg m!"there are no goals left for `{stx}`"
       match kind with
       | ``Lean.cdot =>
-        -- `· tacs`/`{ tacs }` is unused if it successfully closes the one remaining goal.
+        -- `· tacs`/`focus tacs`/`{ tacs }` is unused if it successfully closes the one remaining goal.
         -- Unfortunately, it is impossible to tell whether the tactic failed,
         -- so we also lint agains tactic failures.
         if i.goalsBefore matches [_] then
           let dot := if let .atom _ s := stx[0][0] then s else "·"
-          return withMsg s!"`{dot}` can be removed. \n\
+          return withMsg s!"`{dot}` can be removed.\n\
             In case `{dot}` follows `<;>`, you might have to use `all_goals` instead of `<;>`.\n\
             In case the goal wasn't closed, `{dot}` may still be necessary" stx[0]
+      | ``Lean.Parser.Tactic.focus =>
+        if i.goalsBefore matches [_] then
+          return withMsg "`focus` can be removed"
       | ``Lean.Parser.Tactic.tacticSeqBracketed =>
         if i.goalsBefore matches [_] then
-          return withMsg "the `{}` brackets can be removed or replaced with `()` brackets\n\
-          In case the goal wasn't closed, the brackets may still be necessary."
+          return withMsg "the `{}` brackets can be removed or replaced with `()` brackets.\n\
+          In case the goal wasn't closed, the brackets may still be necessary"
       | ``Lean.Parser.Tactic.tacticTry_ =>
         -- `try` is unused if the inner tactic succeeded.
         if i.goalsAfter != i.goalsBefore then
