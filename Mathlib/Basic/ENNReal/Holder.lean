@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Basic.ENNReal.Inv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Hölder triples
 
 This file defines a new class: `ENNReal.HolderTriple` which takes arguments `p q r : ℝ≥0∞`,
@@ -48,7 +51,7 @@ abbrev HolderConjugate (p q : ℝ≥0∞) := HolderTriple p q 1
 lemma holderConjugate_iff {p q : ℝ≥0∞} : HolderConjugate p q ↔ p⁻¹ + q⁻¹ = 1 := by
   simp [holderTriple_iff]
 
-/-! ### Hölder triples -/
+/-! ## Hölder triples -/
 
 namespace HolderTriple
 
@@ -124,7 +127,7 @@ lemma holderConjugate_div_div (hr₀ : r ≠ 0) (hr : r ≠ ∞) : HolderConjuga
 
 end HolderTriple
 
-/-! ### Hölder conjugates -/
+/-! ## Hölder conjugates -/
 
 namespace HolderConjugate
 
@@ -178,7 +181,7 @@ lemma lt_top_iff_one_lt : p < ∞ ↔ 1 < q := by
 
 lemma sub_one_mul_inv (hp : p ≠ ⊤) : (p - 1) * p⁻¹ = q⁻¹ := by
   have := pos p q |>.ne'
-  rw [ENNReal.sub_mul (by simp_all), ENNReal.mul_inv_cancel this (by lia)]
+  rw [ENNReal.sub_mul (by simp_all), ENNReal.mul_inv_cancel this (by lia -filterFacts)]
   simp [one_sub_inv p q]
 
 end HolderConjugate

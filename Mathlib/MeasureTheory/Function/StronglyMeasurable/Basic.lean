@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Function.SimpleFunc
 
 import Mathlib.MeasureTheory.Function.SimpleFuncDense
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Strongly measurable and finitely strongly measurable functions
 
@@ -37,8 +40,8 @@ We provide a solid API for strongly measurable functions, as a basis for the Boc
 
 ## References
 
-* [Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
-  Springer, 2016.][Hytonen_VanNeerven_Veraar_Wies_2016]
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 @[expose] public section
@@ -925,12 +928,14 @@ protected theorem indicator {_ : MeasurableSpace α} [TopologicalSpace β] [Zero
     StronglyMeasurable (s.indicator f) :=
   hf.piecewise hs stronglyMeasurable_const
 
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant indicator functions of measurable sets and that it is closed under
 addition and pointwise limit.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction with`. -/
+`induction f, hf using StronglyMeasurable.induction with`.
+-/
 theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (ind : ∀ c ⦃s : Set α⦄ (hs : MeasurableSet s),
@@ -950,12 +955,14 @@ theorem induction [MeasurableSpace α] [AddZeroClass β] [TopologicalSpace β]
     exact add f.stronglyMeasurable g.stronglyMeasurable (f + g).stronglyMeasurable h_supp hf hg
 
 open scoped Classical in
-/-- To prove that a property holds for any strongly measurable function, it is enough to show
+/--
+To prove that a property holds for any strongly measurable function, it is enough to show
 that it holds for constant functions and that it is closed under piecewise combination of functions
 and pointwise limits.
 
 To use in an induction proof, the syntax is
-`induction f, hf using StronglyMeasurable.induction' with`. -/
+`induction f, hf using StronglyMeasurable.induction' with`.
+-/
 theorem induction' [MeasurableSpace α] [Nonempty β] [TopologicalSpace β]
     {P : (f : α → β) → StronglyMeasurable f → Prop}
     (const : ∀ (c), P (fun _ ↦ c) stronglyMeasurable_const)
@@ -1000,7 +1007,7 @@ protected theorem nnNorm {_ : MeasurableSpace α} {β : Type*} [SeminormedAddCom
 /-- The `eNorm` of a strongly measurable function is measurable.
 
 Unlike `StrongMeasurable.norm` and `StronglyMeasurable.nnNorm`, this lemma proves measurability,
-**not** strong measurability. This is an intentional decision: for functions taking values in
+*not* strong measurability. This is an intentional decision: for functions taking values in
 ℝ≥0∞, measurability is much more useful than strong measurability. -/
 @[fun_prop]
 protected theorem eNorm {_ : MeasurableSpace α} {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]

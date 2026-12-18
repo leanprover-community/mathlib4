@@ -9,6 +9,9 @@ public import Mathlib.Data.Nat.GCD.BigOperators
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Order.SupIndep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Canonical homomorphism from a finite family of monoids
 
@@ -104,7 +107,7 @@ set_option backward.isDefEq.respectTransparency false in
 def noncommPiCoprod : (∀ i : ι, N i) →* M where
   toFun f := Finset.univ.noncommProd (fun i => ϕ i (f i)) fun _ _ _ _ h => hcomm h _ _
   map_one' := by
-    apply (Finset.noncommProd_eq_pow_card _ _ _ _ _).trans (one_pow _)
+    apply (Finset.noncommProd_eq_pow_card ..).trans (one_pow _)
     simp
   map_mul' f g := by
     convert! @Finset.noncommProd_mul_distrib _ _ _ _ (fun i => ϕ i (f i)) (fun i => ϕ i (g i)) _ _ _

@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 public import Mathlib.Topology.MetricSpace.UniformConvergence
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Continuity of the continuous functional calculus in each variable
 
 The continuous functional calculus is a map which takes a pair `a : A` (`A` is a C⋆-algebra) and
@@ -19,7 +22,7 @@ which operates on bare functions `f : R → R` instead and takes a junk value wh
 continuous on the spectrum of `a`.  In this file we provide some lemma concerning the continuity
 of `cfc`, subject to natural hypotheses.
 
-However, the continuous functional calculus is *also* continuous in the variable `a`, but there
+However, the continuous functional calculus is _also_ continuous in the variable `a`, but there
 are some conditions that must be satisfied. In particular, given a function `f : R → R` the map
 `a ↦ cfc f a` is continuous so long as `a` varies over a collection of elements satisfying the
 predicate `p` and their spectra are collectively contained in a compact set on which `f` is
@@ -38,25 +41,25 @@ results in the variable `a` come in two flavors: those for `RCLike 𝕜` and tho
 
 ## Main results
 
-+ `tendsto_cfc_fun`: If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and
+* `tendsto_cfc_fun`: If `F : X → R → R` tends to `f : R → R` uniformly on the spectrum of `a`, and
   all these functions are continuous on the spectrum, then `fun x ↦ cfc (F x) a` tends
   to `cfc f a`.
-+ `Filter.Tendsto.cfc`: If `f : 𝕜 → 𝕜` is continuous on a compact set `s` and `a : X → A` tends to
+* `Filter.Tendsto.cfc`: If `f : 𝕜 → 𝕜` is continuous on a compact set `s` and `a : X → A` tends to
   `a₀ : A` along a filter `l` (such that eventually `a x` satisfies the predicate `p` associated to
   `𝕜` and has spectrum contained in `s`, as does `a₀`), then `fun x ↦ cfc f (a x)` tends to
   `cfc f a₀`.
-+ `lipschitzOnWith_cfc_fun`: The function `f ↦ cfc f a` is Lipschitz with constant with constant 1
+* `lipschitzOnWith_cfc_fun`: The function `f ↦ cfc f a` is Lipschitz with constant with constant 1
   with respect to supremum metric (on `R →ᵤ[{spectrum R a}] R`) on those functions which are
   continuous on the spectrum.
-+ `continuousOn_cfc`: For `f : 𝕜 → 𝕜` continuous on a compact set `s`, `cfc f` is continuous on the
+* `continuousOn_cfc`: For `f : 𝕜 → 𝕜` continuous on a compact set `s`, `cfc f` is continuous on the
   set of `a : A` satisfying the predicate `p` (associated to `𝕜`) and whose `𝕜`-spectrum is
   contained in `s`.
-+ `continuousOn_cfc_setProd`: Let `s : Set 𝕜` be a compact set and consider pairs
+* `continuousOn_cfc_setProd`: Let `s : Set 𝕜` be a compact set and consider pairs
   `(f, a) : (𝕜 → 𝕜) × A` where `f` is continuous on `s` and `spectrum 𝕜 a ⊆ s` and `a` satisfies
   the predicate `p a` for the continuous functional calculus. Then `cfc` is jointly continuous in
   both variables (i.e., continuous in its uncurried form) on this set of pairs when the function
   space is equipped with the topology of uniform convergence on `s`.
-+ Versions of all of the above for non-unital algebras, and versions over `ℝ≥0` as well.
+* Versions of all of the above for non-unital algebras, and versions over `ℝ≥0` as well.
 -/
 
 public section
@@ -243,12 +246,14 @@ theorem continuousOn_cfc {s : Set 𝕜} (hs : IsCompact s) (f : 𝕜 → 𝕜)
     congr!
 
 open UniformOnFun in
-/-- Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
+/--
+Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
 continuous on `s` and `spectrum 𝕜 a ⊆ s` and `a` satisfies the predicate `p a` for the continuous
 functional calculus.
 
 Then `cfc` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfc_setProd {s : Set 𝕜} (hs : IsCompact s) :
     ContinuousOn (fun fa : (𝕜 →ᵤ[{s}] 𝕜) × A ↦ cfc (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s} ×ˢ {a | p a ∧ spectrum 𝕜 a ⊆ s}) :=
@@ -336,7 +341,7 @@ theorem ContinuousOn.cfc' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s)
 and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
-This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `ContinuousOn.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `ContinuousOn.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets. -/
@@ -387,7 +392,7 @@ theorem Continuous.cfc' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s) (
 predicate `p` associated to `𝕜` and `s` is a common neighborhood of the spectra of `a x` for
 all `x`, then `fun x ↦ cfc f (a x)` is continuous.
 
-This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfc` since it requires `f` to be continuous on a _neighborhood_ of
 the spectra, but in practice it is often easier to apply because `s` is not required to be compact,
 nor does it require an indexed family of compact sets. This is proven using `Continuous.cfc` and
 `upperHemicontinuous_spectrum` to produce the necessary family of compact sets. -/
@@ -427,11 +432,13 @@ theorem continuousOn_cfc_nnreal {s : Set ℝ≥0} (hs : IsCompact s)
   exact Set.image_mono ha.2
 
 open UniformOnFun in
-/-- Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
+/--
+Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
 continuous on `s` and `spectrum ℝ≥0 a ⊆ s` and `0 ≤ a`.
 
 Then `cfc` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfc_nnreal_setProd {s : Set ℝ≥0} (hs : IsCompact s) :
     ContinuousOn (fun fa : (ℝ≥0 →ᵤ[{s}] ℝ≥0) × A ↦ cfc (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s} ×ˢ {a | 0 ≤ a ∧ spectrum ℝ≥0 a ⊆ s}) :=
@@ -520,7 +527,7 @@ and `a x` is nonnegative for all `x ∈ t` and `s` is a common neighborhood of t
 spectra of `a x` for all `x ∈ t`, then `fun x ↦ cfc f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets. -/
@@ -572,7 +579,7 @@ for all `x` and `s` is a common neighborhood of the spectra of `a x` for all `x`
 `fun x ↦ cfc f (a x)` is continuous.
 
 This is weaker than `Continuous.cfc_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the spectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the spectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfc_nnreal` and `upperHemicontinuous_spectrum_nnReal` to produce the necessary family
 of compact sets. -/
@@ -781,12 +788,14 @@ theorem continuousOn_cfcₙ {s : Set 𝕜} (hs : IsCompact s) (f : 𝕜 → 𝕜
     exact fun a ha ↦ hs0 <| ha.2 <| quasispectrum.zero_mem 𝕜 a
 
 open UniformOnFun in
-/-- Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
+/--
+Let `s : Set 𝕜` be a compact set and consider pairs `(f, a) : (𝕜 → 𝕜) × A` where `f` is
 continuous on `s`, maps zero itself, and `quasispectrum 𝕜 a ⊆ s` and `a` satisfies the predicate
 `p a` for the continuous functional calculus.
 
 Then `cfcₙ` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfcₙ_setProd {s : Set 𝕜} (hs : IsCompact s) :
     ContinuousOn (fun fa : (𝕜 →ᵤ[{s}] 𝕜) × A ↦ cfcₙ (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s ∧ f 0 = 0} ×ˢ {a | p a ∧ quasispectrum 𝕜 a ⊆ s}) :=
@@ -880,7 +889,7 @@ and `a x` satisfies the predicate `p` associated to `𝕜` and `s` is a common n
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
 compact sets. -/
@@ -934,7 +943,7 @@ theorem Continuous.cfcₙ' [TopologicalSpace X] {s : Set 𝕜} (hs : IsCompact s
 satisfies the predicate `p` associated to `𝕜` and `s` is a common neighborhood of the quasispectra
 of `a x` for all `x`, then `fun x ↦ cfcₙ f (a x)` is continuous.
 
-This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a *neighborhood* of
+This is weaker than `Continuous.cfcₙ` since it requires `f` to be continuous on a _neighborhood_ of
 the quasispectra, but in practice it is often easier to apply because `s` is not required to be
 compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ` and `upperHemicontinuous_quasispectrum` to produce the necessary family of
@@ -977,11 +986,13 @@ theorem continuousOn_cfcₙ_nnreal {s : Set ℝ≥0} (hs : IsCompact s) (f : ℝ
   exact Set.image_mono ha.2
 
 open UniformOnFun in
-/-- Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
+/--
+Let `s : Set ℝ≥0` be a compact set and consider pairs `(f, a) : (ℝ≥0 → ℝ≥0) × A` where `f` is
 continuous on `s`, maps zero to itself, `spectrum ℝ≥0 a ⊆ s` and `0 ≤ a`.
 
 Then `cfcₙ` is jointly continuous in both variables (i.e., continuous in its uncurried form) on this
-set of pairs when the function space is equipped with the topology of uniform convergence on `s`. -/
+set of pairs when the function space is equipped with the topology of uniform convergence on `s`.
+-/
 theorem continuousOn_cfcₙ_nnreal_setProd {s : Set ℝ≥0} (hs : IsCompact s) :
     ContinuousOn (fun fa : (ℝ≥0 →ᵤ[{s}] ℝ≥0) × A ↦ cfcₙ (toFun {s} fa.1) fa.2)
       ({f | ContinuousOn (toFun {s} f) s ∧ f 0 = 0} ×ˢ {a | 0 ≤ a ∧ quasispectrum ℝ≥0 a ⊆ s}) :=
@@ -1073,7 +1084,7 @@ theorem ContinuousOn.cfcₙ_nnreal' [TopologicalSpace X] {s : Set ℝ≥0} (hs :
 quasispectra of `a x` for all `x ∈ t`, then `fun x ↦ cfcₙ f (a x)` is continuous on `t`.
 
 This is weaker than `ContinuousOn.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `ContinuousOn.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets. -/
@@ -1127,7 +1138,7 @@ nonnegative for all `x` and `s` is a common neighborhood of the quasispectra of 
 then `fun x ↦ cfcₙ f (a x)` is continuous.
 
 This is weaker than `Continuous.cfcₙ_nnreal` since it requires `f` to be continuous on a
-*neighborhood* of the quasispectra, but in practice it is often easier to apply because `s` is not
+_neighborhood_ of the quasispectra, but in practice it is often easier to apply because `s` is not
 required to be compact, nor does it require an indexed family of compact sets. This is proven using
 `Continuous.cfcₙ_nnreal` and `upperHemicontinuous_quasispectrum_nnReal` to produce the necessary
 family of compact sets. -/

@@ -81,7 +81,7 @@ abbrev functor : ModuleCat R ⥤ CondensedMod.{u} R :=
 noncomputable def functorIsoDiscreteAux₁ (M : ModuleCat.{u + 1} R) :
     M ≅ ↧(LocallyConstant (CompHaus.of PUnit.{u + 1}) M) where
   hom := ModuleCat.ofHom (constₗ R)
-  inv := ModuleCat.ofHom (evalₗ R PUnit.unit)
+  inv := ModuleCat.ofHom (FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
 
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₂ (M : ModuleCat R) :
@@ -191,7 +191,7 @@ abbrev functor : ModuleCat R ⥤ LightCondMod.{u} R :=
 noncomputable def functorIsoDiscreteAux₁ (M : ModuleCat.{u} R) :
     M ≅ ↧(LocallyConstant (LightProfinite.of PUnit.{u + 1}) M) where
   hom := ModuleCat.ofHom (constₗ R)
-  inv := ModuleCat.ofHom (evalₗ R PUnit.unit)
+  inv := ModuleCat.ofHom (FunLike.evalLinearMap R (LocallyConstant _ _) PUnit.unit)
 
 /-- Auxiliary definition for `functorIsoDiscrete`. -/
 noncomputable def functorIsoDiscreteAux₂ (M : ModuleCat.{u} R) :

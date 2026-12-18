@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Maps of monoid algebras
 
@@ -29,8 +32,8 @@ variable [Semiring R] [Semiring S] [Semiring T] {f : M → N} {a : M} {r : R}
 /-- Given a function `f : M → N` between magmas, return the corresponding map `R[M] → R[N]` obtained
 by summing the coefficients along each fiber of `f`. -/
 @[to_additive (attr := simps)
-/-- Given a function `f : M → N` between magmas, return the corresponding map `R[M] → R[N]` obtained
-by summing the coefficients along each fiber of `f`. -/]
+/-- Given a function `f : M → N` between additive types, return the corresponding map
+`R[M] → R[N]` obtained by summing the coefficients along each fiber of `f`. -/]
 def mapDomain (f : M → N) (x : R[M]) : R[N] := .ofCoeff <| Finsupp.mapDomain f x.coeff
 
 @[to_additive (attr := simp)]
@@ -129,7 +132,7 @@ def comapDomain (f : M → N) (hf : Injective f) (x : R[N]) : R[M] :=
 
 @[to_additive (attr := simp)]
 lemma coeff_comapDomain (f : M → N) (hf) (x : R[N]) :
-    (comapDomain f hf x).coeff = x.coeff.comapDomain f hf.injOn := by simp [comapDomain]
+    (comapDomain f hf x).coeff = x.coeff.comapDomain f hf.injOn := rfl
 
 @[to_additive (attr := simp)]
 lemma comapDomain_zero (f : M → N) (hf) : comapDomain f hf (0 : R[N]) = 0 := by ext; simp
@@ -338,8 +341,8 @@ variable (R) in
 @[to_additive (dont_translate := R)
 /-- Isomorphic monoids have isomorphic additive monoid algebras. -/]
 def mapDomainRingEquiv (e : M ≃* N) : R[M] ≃+* R[N] :=
-  .ofRingHom (MonoidAlgebra.mapDomainRingHom R e) (MonoidAlgebra.mapDomainRingHom R e.symm)
-    (by apply MonoidAlgebra.ringHom_ext <;> simp) (by apply MonoidAlgebra.ringHom_ext <;> simp)
+  .ofRingHom (mapDomainRingHom R e) (mapDomainRingHom R e.symm)
+    (by simp [← mapDomainRingHom_comp]) (by simp [← mapDomainRingHom_comp])
 
 @[to_additive (attr := simp)]
 lemma coeff_mapDomainRingEquiv (e : M ≃* N) (x : R[M]) :
@@ -433,7 +436,7 @@ end Ring
 end MonoidAlgebra
 
 /-!
-#### Conversions between `AddMonoidAlgebra` and `MonoidAlgebra`
+## Conversions between `AddMonoidAlgebra` and `MonoidAlgebra`
 -/
 
 namespace AddMonoidAlgebra

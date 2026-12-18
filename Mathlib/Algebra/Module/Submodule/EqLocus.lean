@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Ker
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The submodule of elements `x : M` such that `f x = g x`
 

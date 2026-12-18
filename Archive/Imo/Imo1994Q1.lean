@@ -11,6 +11,9 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Interval.Finset.Fin
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 1994 Q1
 

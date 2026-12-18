@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Util.AliasIn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # CW complexes
 
@@ -84,7 +87,7 @@ together.
 
 ## References
 
-* [A. Hatcher, *Algebraic Topology*][hatcher02]
+* {cite "hatcher02"}[A. Hatcher, _Algebraic Topology_]
 -/
 
 @[expose] public section
@@ -96,7 +99,7 @@ open Metric Set Function
 namespace Topology
 
 /-- A CW complex of a topological space `X` relative to another subspace `D` is the data of its
-*`n`-cells* `cell n i` for each `n : ℕ` along with *attaching maps* that satisfy a number of
+_`n`-cells_ `cell n i` for each `n : ℕ` along with _attaching maps_ that satisfy a number of
 properties with the most important being closure-finiteness (`mapsTo`) and weak topology
 (`closed'`). Note that this definition requires `C` and `D` to be closed subspaces.
 If `C` is not closed choose `X` to be `C`. -/
@@ -318,7 +321,7 @@ private lemma RelCWComplex.subset_of_eq_union_iUnion [RelCWComplex C D] (I J : �
       (subset_iUnion_of_subset n (subset_iUnion_of_subset ⟨i, hi⟩ (subset_refl (openCell n i)))) D
   have h' : Disjoint (openCell n i) (D ∪ ⋃ n, ⋃ (j : J n), openCell (C := C) n j) := by
     simp_rw [disjoint_union_right, disjoint_iUnion_right]
-    exact ⟨disjointBase n i, fun m j ↦ disjoint_openCell_of_ne (by lia)⟩
+    exact ⟨disjointBase n i, fun m j ↦ disjoint_openCell_of_ne (by lia -filterFacts)⟩
   rw [disjoint_of_subset_iff_left_eq_empty h] at h'
   exact notMem_empty _ (h' ▸ map_zero_mem_openCell n i)
 

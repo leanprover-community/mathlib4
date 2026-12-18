@@ -9,6 +9,9 @@ public import Mathlib.CategoryTheory.Comma.CardinalArrow
 public import Mathlib.CategoryTheory.Filtered.FinallySmall
 public import Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # κ-filtered category
 
 If `κ` is a regular cardinal, we introduce the notion of `κ`-filtered
@@ -23,7 +26,8 @@ if any subset of `J` of cardinality `< κ` has an upper bound.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -204,7 +208,6 @@ instance (κ : Cardinal.{w}) [hκ : Fact κ.IsRegular] :
 
 open IsCardinalFiltered
 
-set_option backward.defeqAttrib.useBackward true in
 instance isCardinalFiltered_under
     (J : Type u) [Category.{v} J] (κ : Cardinal.{w}) [Fact κ.IsRegular]
     [IsCardinalFiltered J κ] (j₀ : J) : IsCardinalFiltered (Under j₀) κ where
@@ -286,7 +289,7 @@ lemma isCardinalFiltered_iff_aux₂ {ι : Type w} {j : ι → J} {k : J}
 variable (J κ) in
 /-- A category is `κ`-filtered iff
 1. any family of objects of cardinality `< κ` admits a map towards a common object, and
-2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between *fixed* objects
+2. any family of morphisms `j ⟶ k` of cardinality `< κ` (between _fixed_ objects
    `j` and `k`) can be coequalized by a suitable morphism `k ⟶ l`.
 -/
 lemma isCardinalFiltered_iff :

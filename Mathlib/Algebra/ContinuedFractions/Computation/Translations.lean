@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Floor.Ring
 
 import Mathlib.Algebra.ContinuedFractions.Translations
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions
 
@@ -18,6 +21,7 @@ import Mathlib.Algebra.ContinuedFractions.Translations
 This is a collection of simple lemmas between the different structures used for the computation
 of continued fractions defined in `Mathlib/Algebra/ContinuedFractions/Computation/Basic.lean`.
 The file consists of three sections:
+
 1. Recurrences and inversion lemmas for `IntFractPair.stream`: these lemmas give us inversion
    rules and recurrences for the computation of the stream of integer and fractional parts of
    a value.
@@ -31,11 +35,11 @@ The file consists of three sections:
 
 ## Main Theorems
 
-- `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_some_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of non-termination.
-- `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
+* `succ_nth_stream_eq_none_iff` gives a recurrence to compute the `n + 1`th value of the sequence
   of integer and fractional parts of a value in case of termination.
-- `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
+* `get?_of_eq_some_of_succ_get?_intFractPair_stream` and
   `get?_of_eq_some_of_get?_intFractPair_stream_fr_ne_zero` show how the entries of the sequence
   of the computed continued fraction can be obtained from the stream of integer and fractional
   parts.
