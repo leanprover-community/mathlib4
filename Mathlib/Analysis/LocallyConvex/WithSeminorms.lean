@@ -35,8 +35,6 @@ import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 ## Main statements
 
-* `WithSeminorms.toLocallyConvexSpace`: A space equipped with a family of seminorms is locally
-  convex.
 * `WithSeminorms.firstCountable`: A space is first countable if its topology is induced by a
   countable family of seminorms.
 
@@ -1104,49 +1102,20 @@ end WithSeminorms
 
 end bounded_of_continuous
 
-section LocallyConvexSpace
-
-open LocallyConvexSpace
-
-variable [NormedField 𝕜] [NormedSpace ℝ 𝕜] [AddCommGroup E] [Module 𝕜 E] [Module ℝ E]
-  [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E]
-
-theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : WithSeminorms p) :
-    LocallyConvexSpace ℝ E := by
-  have := hp.isTopologicalAddGroup
-  apply ofBasisZero ℝ E id fun s => s ∈ p.basisSets
-  · rw [hp.topology_eq_withSeminorms, AddGroupFilterBasis.nhds_eq _, AddGroupFilterBasis.N_zero]
-    exact FilterBasis.hasBasis _
-  · intro s hs
-    change s ∈ Set.iUnion _ at hs
-    simp_rw [Set.mem_iUnion, Set.mem_singleton_iff] at hs
-    rcases hs with ⟨I, r, _, rfl⟩
-    exact convex_ball _ _ _
-
-/--
-A `PolynormableSpace` over `ℝ` is locally convex.
-
-TODO: generalize to `RCLike`.
--/
-instance (priority := low) [PolynormableSpace ℝ E] : LocallyConvexSpace ℝ E :=
-  PolynormableSpace.withSeminorms ℝ E |>.toLocallyConvexSpace
-
-end LocallyConvexSpace
-
 section NormedSpace
 
 variable (𝕜) [NormedField 𝕜] [NormedSpace ℝ 𝕜] [SeminormedAddCommGroup E]
 
-/-- Not an instance since `𝕜` can't be inferred. See `NormedSpace.toLocallyConvexSpace` for a
-slightly weaker instance version. -/
+@[deprecated "use `NormedSpace.toLocallyConvexSpace` and `LocallyConvexSpace.of_rcLike`"
+  (since := "2026-12-18")]
 theorem NormedSpace.toLocallyConvexSpace' [NormedSpace 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] :
     LocallyConvexSpace ℝ E :=
-  (norm_withSeminorms 𝕜 E).toLocallyConvexSpace
+  .ofBasisZero ℝ E _ _ Metric.nhds_basis_ball fun _ _ ↦ by
+    simpa using (normSeminorm 𝕜 E).convex_ball 0 _
 
-/-- See `NormedSpace.toLocallyConvexSpace'` for a slightly stronger version which is not an
-instance. -/
-instance NormedSpace.toLocallyConvexSpace [NormedSpace ℝ E] : LocallyConvexSpace ℝ E :=
-  NormedSpace.toLocallyConvexSpace' ℝ
+instance NormedSpace.toLocallyConvexSpace_real [NormedSpace ℝ E] : LocallyConvexSpace ℝ E :=
+  .ofBasisZero ℝ E _ _ Metric.nhds_basis_ball fun _ _ ↦ by
+    simpa using (normSeminorm ℝ E).convex_ball 0 _
 
 end NormedSpace
 
