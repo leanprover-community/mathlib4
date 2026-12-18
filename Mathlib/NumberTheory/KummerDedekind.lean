@@ -49,7 +49,7 @@ with a formula).
 
 ## References
 
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 

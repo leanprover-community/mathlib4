@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of zero objects and zero morphisms
 

@@ -18,9 +18,9 @@ import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 # `L²` inner product space structure on finite products of inner product spaces
 
 The `L²` norm on a finite product of inner product spaces is compatible with an inner product
-$$
+$$`
 \langle x, y\rangle = \sum \langle x_i, y_i \rangle.
-$$
+`
 This is recorded in this file as an inner product space instance on `PiLp 2`.
 
 This file develops the notion of a finite-dimensional Hilbert space over `𝕜 = ℂ, ℝ`, referred to as

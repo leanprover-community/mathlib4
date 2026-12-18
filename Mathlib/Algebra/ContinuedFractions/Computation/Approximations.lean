@@ -43,7 +43,8 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
+* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
+  _An Introduction to the Theory of Numbers_]
 -/
 
 @[expose] public section

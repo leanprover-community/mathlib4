@@ -5,6 +5,9 @@ public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Tactic.Finiteness
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open MeasureTheory Set
 open scoped ENNReal NNReal
 

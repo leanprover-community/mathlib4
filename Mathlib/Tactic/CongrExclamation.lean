@@ -72,14 +72,14 @@ For example, given `⊢ f (g (x + y)) = f (g (y + x))`,
 while `congr! 2` produces the intended `⊢ x + y = y + x`.
 
 The `congr!` tactic also takes a configuration option, for example
-```lean
+```code lean
 congr! (transparency := .default) 2
 ```
 This overrides the default, which is to apply congruence lemmas at reducible transparency.
 
 The `congr!` tactic is aggressive with equating two sides of everything. There is a predefined
 configuration that uses a different strategy:
-```lean
+```code lean
 congr! (config := .unfoldSameFun)
 ```
 This only allows congruences between functions applications of definitionally equal functions,
@@ -158,7 +158,7 @@ structure Congr!.Config where
   should generate equalities even if the types do not look plausibly equal.
 
   We have a heuristic in the main congruence generator that types
-  `α` and `β` are *plausibly equal* according to the following algorithm:
+  `α` and `β` are _plausibly equal_ according to the following algorithm:
 
   * If the types are both propositions, they are plausibly equal (`Iff`s are plausible).
   * If the types are from different universes, they are not plausibly equal.

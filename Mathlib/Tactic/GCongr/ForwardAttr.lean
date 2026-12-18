@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Environment extension for the forward-reasoning part of the `gcongr` tactic
 -/

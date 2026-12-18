@@ -72,7 +72,7 @@ small category, then this does not change anything.
 ## References
 
 * https://stacks.math.columbia.edu/tag/05PL
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 9.6
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 9.6
 -/
 
 @[expose] public section

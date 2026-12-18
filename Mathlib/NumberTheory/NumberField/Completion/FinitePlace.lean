@@ -173,10 +173,10 @@ theorem adicAbv_intCast_le_one (n : ℤ) : adicAbv K v n ≤ 1 :=
   (isNonarchimedean_adicAbv K v).apply_intCast_le_one (map_zero_le (adicAbv K v) 1)
   (map_one (adicAbv K v)) (map_neg_eq_map (adicAbv K v))
 
-@[deprecated (since := "2026-10-24")]
+@[deprecated (since := "2026-12-11")]
 alias absNorm_ne_zero := absNorm_ne_zero_nnreal
 
-@[deprecated Ideal.one_lt_absNorm +typeChanged (since := "2026-10-24")]
+@[deprecated Ideal.one_lt_absNorm +typeChanged (since := "2026-12-11")]
 lemma one_lt_absNorm : 1 < absNorm v.asIdeal := Ideal.one_lt_absNorm v.ne_bot v.isPrime.ne_top
 
 end HeightOneSpectrum

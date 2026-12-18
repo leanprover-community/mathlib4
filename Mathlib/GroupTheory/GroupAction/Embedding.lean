@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.Opposite
 
 import Mathlib.Algebra.Group.Action.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Group actions on embeddings
 

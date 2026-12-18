@@ -13,7 +13,7 @@ import Mathlib.RingTheory.Nilpotent.Basic
 /-!
 # Formally real rings
 
-A ring `R` is *formally real* if, whenever `∑ i, x i ^ 2 = 0`, in fact `x i = 0` for all `i`.
+A ring `R` is _formally real_ if, whenever `∑ i, x i ^ 2 = 0`, in fact `x i = 0` for all `i`.
 
 We define formally real rings in an index-free manner using the inductive predicate
 `IsSumNonzeroSq`, which asserts that an element is a finite sum of squares of nonzero elements.
@@ -25,7 +25,7 @@ A ring is then formally real if `¬ IsSumNonzeroSq 0`.
 
 ## References
 
-- [*An introduction to real algebra*, by T.Y. Lam.][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section
