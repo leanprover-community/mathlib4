@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Filter.Map
 public import Mathlib.Order.ZornAtoms
 
+import Mathlib.Order.Filter.Curry
+
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -274,6 +276,53 @@ instance instBind : Bind Ultrafilter :=
 instance functor : Functor Ultrafilter where map := @Ultrafilter.map
 
 instance monad : Monad Ultrafilter where map := @Ultrafilter.map
+
+/-- The `Filter.curry` of two ultrafilters is an ultrafilter. -/
+def curry (f : Ultrafilter α) (g : Ultrafilter β) : Ultrafilter (α × β) :=
+  ofComplNotMemIff (Filter.curry f g) <| by simp [mem_curry_iff]
+
+@[simp]
+theorem toFilter_curry (f : Ultrafilter α) (g : Ultrafilter β) :
+    (f.curry g : Filter (α × β)) = .curry f g :=
+  rfl
+
+section Curry
+
+variable {g : Ultrafilter β} {t : Set β}
+
+theorem mem_curry_iff {s : Set (α × β)} :
+    s ∈ f.curry g ↔ ∀ᶠ a in f, ∀ᶠ b in g, (a, b) ∈ s :=
+  .rfl
+
+theorem eventually_curry_iff {p : α × β → Prop} :
+    (∀ᶠ x in f.curry g, p x) ↔ ∀ᶠ x in f, ∀ᶠ y in g, p (x, y) :=
+  Filter.eventually_curry_iff
+
+theorem frequently_curry_iff {p : α × β → Prop} :
+    (∃ᶠ x in f.curry g, p x) ↔ ∃ᶠ x in f, ∃ᶠ y in g, p (x, y) :=
+  Filter.frequently_curry_iff p
+
+theorem tendsto_curry {φ : α → β → γ} {lc : Filter γ}
+    (h : ∀ᶠ a in f, Tendsto (φ a) g lc) : Tendsto ↿φ (f.curry g) lc :=
+  Filter.Tendsto.curry h
+
+theorem frequently_curry_prod_iff :
+    (∃ᶠ x in f.curry g, x ∈ s ×ˢ t) ↔ (∃ᶠ x in f, x ∈ s) ∧ ∃ᶠ y in g, y ∈ t :=
+  Filter.frequently_curry_prod_iff
+
+theorem eventually_curry_prod_iff : (∀ᶠ x in f.curry g, x ∈ s ×ˢ t) ↔ s ∈ f ∧ t ∈ g :=
+  Filter.eventually_curry_prod_iff
+
+theorem prod_mem_curry_iff : s ×ˢ t ∈ f.curry g ↔ s ∈ f ∧ t ∈ g :=
+  Ultrafilter.eventually_curry_prod_iff
+
+theorem prod_mem_curry (hs : s ∈ f) (ht : t ∈ g) : s ×ˢ t ∈ f.curry g :=
+  eventually_curry_prod_iff.2 ⟨hs, ht⟩
+
+theorem curry_le_prod : f.curry g ≤ (f : Filter α) ×ˢ (g : Filter β) :=
+  Filter.curry_le_prod
+
+end Curry
 
 section
 
