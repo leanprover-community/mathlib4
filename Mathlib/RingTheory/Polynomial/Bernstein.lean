@@ -5,13 +5,13 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Algebra.Polynomial.Eval.SMul
-public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.RingTheory.Polynomial.Pochhammer
+
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Eval.SMul
 
 /-!
 # Bernstein polynomials
@@ -24,6 +24,7 @@ bernsteinPolynomial (R : Type*) [CommRing R] (n ν : ℕ) : R[X] :=
 and the fact that for `ν : Fin (n+1)` these are linearly independent over `ℚ`.
 
 We prove the basic identities
+
 * `(Finset.range (n + 1)).sum (fun ν ↦ bernsteinPolynomial R n ν) = 1`
 * `(Finset.range (n + 1)).sum (fun ν ↦ ν • bernsteinPolynomial R n ν) = n • X`
 * `(Finset.range (n + 1)).sum (fun ν ↦ (ν * (ν-1)) • bernsteinPolynomial R n ν) = (n * (n-1)) • X^2`
@@ -37,7 +38,6 @@ to `f`.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Nat (choose)
@@ -48,7 +48,8 @@ open scoped Polynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- `bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
+/--
+`bernsteinPolynomial R n ν` is `(choose n ν) * X^ν * (1 - X)^(n - ν)`.
 
 Although the coefficients are integers, it is convenient to work over an arbitrary commutative ring.
 -/
@@ -56,7 +57,7 @@ def bernsteinPolynomial (n ν : ℕ) : R[X] :=
   (choose n ν : R[X]) * X ^ ν * (1 - X) ^ (n - ν)
 
 example : bernsteinPolynomial ℤ 3 2 = 3 * X ^ 2 - 3 * X ^ 3 := by
-  norm_num [bernsteinPolynomial, choose]
+  simp [bernsteinPolynomial, choose]
   ring
 
 namespace bernsteinPolynomial
@@ -111,7 +112,7 @@ theorem derivative_succ_aux (n ν : ℕ) :
       bernsteinPolynomial, map_add, map_natCast, Nat.cast_one]
   conv_rhs => rw [mul_sub]
   -- We'll prove the two terms match up separately.
-  refine congr (congr_arg Sub.sub ?_) ?_
+  congrm ?_ - ?_
   · simp only [← mul_assoc]
     apply congr (congr_arg (· * ·) (congr (congr_arg (· * ·) _) rfl)) rfl
     -- Now it's just about binomial coefficients
@@ -150,7 +151,7 @@ theorem iterate_derivative_at_0_eq_zero_of_lt (n : ℕ) {ν k : ℕ} :
       intro h
       apply mul_eq_zero_of_right
       rw [ih _ _ (Nat.le_of_succ_le h), sub_zero]
-      convert ih _ _ (Nat.pred_le_pred h)
+      convert! ih _ _ (Nat.pred_le_pred h)
       exact (Nat.succ_pred_eq_of_pos (k.succ_pos.trans_le h)).symm
 
 @[simp]
@@ -170,13 +171,13 @@ theorem iterate_derivative_at_0 (n ν : ℕ) :
     | succ ν ih =>
       have h' : ν ≤ n - 1 := le_tsub_of_add_le_right h
       simp only [derivative_succ, ih (n - 1) h', iterate_derivative_succ_at_0_eq_zero,
-        Nat.succ_sub_succ_eq_sub, tsub_zero, sub_zero, iterate_derivative_sub,
+        Nat.succ_sub_succ_eq_sub, sub_zero, iterate_derivative_sub,
         iterate_derivative_natCast_mul, eval_one, eval_mul, eval_add, eval_sub, eval_X, eval_comp,
         eval_natCast, Function.comp_apply, Function.iterate_succ, ascPochhammer_succ_left]
       obtain rfl | h'' := ν.eq_zero_or_pos
       · simp
       · have : n - 1 - (ν - 1) = n - ν := by lia
-        rw [this, ascPochhammer_eval_succ]
+        rw [this, ascPochhammer_eval_succ, mul_comm, Nat.sub_zero]
         rw_mod_cast [tsub_add_cancel_of_le (h'.trans n.pred_le)]
   · rw [tsub_eq_zero_iff_le.mpr (Nat.le_sub_one_of_lt h), eq_zero_of_lt R h]
     simp [pos_iff_ne_zero.mp (pos_of_gt h)]
@@ -196,7 +197,6 @@ theorem iterate_derivative_at_0_ne_zero [CharZero R] (n ν : ℕ) (h : ν ≤ n)
 Rather than redoing the work of evaluating the derivatives at 1,
 we use the symmetry of the Bernstein polynomials.
 -/
-
 
 theorem iterate_derivative_at_1_eq_zero_of_lt (n : ℕ) {ν k : ℕ} :
     k < n - ν → (Polynomial.derivative^[k] (bernsteinPolynomial R n ν)).eval 1 = 0 := by
@@ -230,7 +230,7 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
   induction k with
   | zero => apply linearIndependent_empty_type
   | succ k ih =>
-    apply linearIndependent_fin_succ'.mpr
+    apply linearIndependent_finSucc'.mpr
     fconstructor
     · exact ih (le_of_lt h)
     · -- The actual work!
@@ -245,7 +245,7 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
       simp only [not_exists, not_and, Submodule.mem_map, Submodule.span_image _]
       intro p m
       apply_fun Polynomial.eval (1 : ℚ)
-      simp only [Module.End.pow_apply]
+      simp only [pow_apply_eq_iterate, ne_eq]
       -- The right-hand side is nonzero,
       -- so it will suffice to show the left-hand side is always zero.
       suffices (Polynomial.derivative^[n - k] p).eval 1 = 0 by
@@ -259,7 +259,8 @@ theorem linearIndependent_aux (n k : ℕ) (h : k ≤ n + 1) :
       · intro x y _ _ hx hy; simp [hx, hy]
       · intro a x _ h; simp [h]
 
-/-- The Bernstein polynomials are linearly independent.
+/--
+The Bernstein polynomials are linearly independent.
 
 We prove by induction that the collection of `bernsteinPolynomial n ν` for `ν = 0, ..., k`
 are linearly independent.
@@ -309,7 +310,7 @@ theorem sum_smul (n : ℕ) :
     -- Step inside the sum:
     refine Finset.sum_congr rfl fun k _ => (w k).trans ?_
     simp only [x, y, e, pderiv_true_x, pderiv_true_y, smul_eq_mul, nsmul_eq_mul,
-      Bool.cond_true, Bool.cond_false, add_zero, mul_one, mul_zero, smul_zero, MvPolynomial.aeval_X,
+      Bool.cond_true, Bool.cond_false, add_zero, mul_one, mul_zero, MvPolynomial.aeval_X,
       MvPolynomial.pderiv_mul, Derivation.leibniz_pow, Derivation.map_natCast, map_natCast, map_pow,
       map_mul]
   · rw [(pderiv true).leibniz_pow, (pderiv true).map_add, pderiv_true_x, pderiv_true_y]
@@ -348,7 +349,7 @@ theorem sum_mul_smul (n : ℕ) :
     -- Step inside the sum:
     refine Finset.sum_congr rfl fun k _ => (w k).trans ?_
     simp only [x, y, e, pderiv_true_x, pderiv_true_y, smul_eq_mul, nsmul_eq_mul,
-      Bool.cond_true, Bool.cond_false, add_zero, zero_add, mul_zero, smul_zero, mul_one,
+      Bool.cond_true, Bool.cond_false, add_zero, zero_add, mul_zero, mul_one,
       MvPolynomial.aeval_X,
       Derivation.leibniz_pow, Derivation.leibniz, Derivation.map_natCast, map_natCast, map_pow,
       map_mul]
@@ -384,7 +385,7 @@ theorem variance (n : ℕ) :
     _ = _ := p
     _ = _ := ?_
   · congr 1; simp only [← natCast_mul, push_cast]
-    cases k <;> · simp; ring
+    cases k <;> simp <;> ring
   · simp only [← natCast_mul, push_cast]
     cases n
     · simp

@@ -15,7 +15,6 @@ in `alternatingGroup α`.
 
 * `AlternatingGroup.card_of_cycleType_mul_eq m` and `AlternatingGroup.card_of_cycleType m`
   compute the number of even permutations of given cycle type.
-
 * `Equiv.Perm.OnCycleFactors.odd_of_centralizer_le_alternatingGroup` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then all members of the `g.cycleType` are odd.
 
@@ -25,7 +24,6 @@ in `alternatingGroup α`.
 
 * `Equiv.Perm.count_le_one_of_centralizer_le_alternating` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then `g.cycleType` has no repetitions.
-
 * `Equiv.Perm.centralizer_le_alternating_iff` :
   the previous three conditions are necessary and sufficient
   for having `Subgroup.centralizer {g} ≤ alternatingGroup α`.
@@ -35,7 +33,7 @@ Deduce the formula for the cardinality of the centralizers
 and conjugacy classes in `alternatingGroup α`.
 -/
 
-@[expose] public section
+public section
 
 open Equiv Finset Function MulAction
 
@@ -107,13 +105,13 @@ theorem card_of_cycleType (m : Multiset ℕ) :
       else 0 := by
   split_ifs with hm
   · -- m is an even cycle_type
-    rw [← Finset.card_map, map_subtype_of_cycleType, if_pos hm.2,
-      Equiv.Perm.card_of_cycleType α m, if_pos hm.1, mul_assoc]
+    rw [← Finset.card_map, map_subtype_of_cycleType, ite_eq_left hm.2,
+      Equiv.Perm.card_of_cycleType α m, ite_eq_left hm.1, mul_assoc]
   · -- m does not correspond to a permutation, or to an odd one,
     rw [← Finset.card_map, map_subtype_of_cycleType]
     rw [apply_ite Finset.card, Finset.card_empty]
     split_ifs with hm'
-    · rw [Equiv.Perm.card_of_cycleType, if_neg]
+    · rw [Equiv.Perm.card_of_cycleType, ite_eq_right]
       obtain hm | hm := not_and_or.mp hm
       · exact hm
       · contradiction
@@ -169,7 +167,7 @@ theorem count_le_one_of_centralizer_le_alternating
     rw [← hsign_k, h (toCentralizer a ⟨τ, hτ⟩).prop]
   /- to prove that `hsign_k : sign k = -1` below,
   we could prove that it is the product of the transpositions with disjoint supports
-  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.support.card,
+  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.supportFinset.card,
   which are in odd number by `odd_of_centralizer_le_alternatingGroup`,
   but it will be sufficient to observe that `k ^ 2 = 1`
   (which implies that `k.cycleType` is of the form (2,2,…))
@@ -185,14 +183,14 @@ theorem count_le_one_of_centralizer_le_alternating
     even_two, Even.mul_left, Even.neg_pow, one_pow, one_mul]
   apply Odd.neg_one_pow
   apply odd_of_centralizer_le_alternatingGroup h
-  have this : (k : Perm α).cycleType.card * 2 = (k : Perm α).support.card := by
+  have : (k : Perm α).cycleType.card * 2 = (k : Perm α).supportFinset.card := by
     rw [← sum_cycleType, hk_cT]
     simp
-  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).support.card := by
+  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).supportFinset.card := by
     rw [← Nat.mul_left_inj (a := 2) (by simp), this]
-    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_support]
+    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_supportFinset]
     have H : (⟨c, hc⟩ : g.cycleFactorsFinset) ≠ ⟨d, hd⟩ := Subtype.coe_ne_coe.mp hm'
-    simp only [τ, support_swap H]
+    simp only [τ, supportFinset_swap H]
     rw [Finset.sum_insert (by simp only [mem_singleton, H, not_false_eq_true]),
       Finset.sum_singleton, hm, mul_two]
   rw [that]
@@ -210,7 +208,7 @@ theorem OnCycleFactors.kerParam_range_eq_centralizer_of_count_le_one
   ext c : 2
   rw [← Multiset.nodup_iff_count_le_one, cycleType_def,
     Multiset.nodup_map_iff_inj_on (cycleFactorsFinset g).nodup] at h_count
-  exact h_count _ (by simp) _ c.prop ((mem_range_toPermHom_iff).mp (by simp) c)
+  exact h_count _ (by simp) _ c.prop (mem_range_toPermHom_iff.mp (by simp) c)
 
 /-- The centralizer of a permutation is contained in the alternating group if and only if
 its cycles have odd length, with at most one of each, and there is at most one fixed point. -/
@@ -218,7 +216,7 @@ theorem centralizer_le_alternating_iff :
     Subgroup.centralizer {g} ≤ alternatingGroup α ↔
       (∀ c ∈ g.cycleType, Odd c) ∧ Fintype.card α ≤ g.cycleType.sum + 1 ∧
         ∀ i, g.cycleType.count i ≤ 1 := by
-  rw [SetLike.le_def]
+  rw [le_iff_mem_imp_mem]
   constructor
   · intro h
     exact ⟨odd_of_centralizer_le_alternatingGroup h,
@@ -242,11 +240,11 @@ theorem centralizer_le_alternating_iff :
         exact hc.left
     · suffices y = 1 by simp [this]
       have := card_fixedPoints g
-      exact card_support_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
+      exact card_supportFinset_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
 
 namespace IsThreeCycle
 
-variable (h5 : 5 ≤ Fintype.card α) {g : alternatingGroup α} (hg : IsThreeCycle (g : Perm α))
+variable (h5 : 5 ≤ Nat.card α) {g : alternatingGroup α} (hg : IsThreeCycle (g : Perm α))
 
 include h5 hg
 
@@ -276,7 +274,7 @@ theorem alternatingGroup.commutator_perm_le :
   simp [map_commutatorElement, commutatorElement_eq_one_iff_commute, Commute.all]
 
 /-- If `n ≥ 5`, then the alternating group on `n` letters is perfect -/
-theorem commutator_alternatingGroup_eq_top (h5 : 5 ≤ Fintype.card α) :
+theorem commutator_alternatingGroup_eq_top (h5 : 5 ≤ Nat.card α) :
     commutator (alternatingGroup α) = ⊤ := by
   suffices closure {b : alternatingGroup α | (b : Perm α).IsThreeCycle} = ⊤ by
     rw [eq_top_iff, ← this, Subgroup.closure_le]
@@ -286,13 +284,13 @@ theorem commutator_alternatingGroup_eq_top (h5 : 5 ≤ Fintype.card α) :
   exact Subgroup.closure_closure_coe_preimage
 
 /-- If `n ≥ 5`, then the alternating group on `n` letters is perfect (subgroup version) -/
-theorem commutator_alternatingGroup_eq_self (h5 : 5 ≤ Fintype.card α) :
+theorem commutator_alternatingGroup_eq_self (h5 : 5 ≤ Nat.card α) :
     ⁅alternatingGroup α, alternatingGroup α⁆ = alternatingGroup α := by
   rw [← Subgroup.map_subtype_commutator, commutator_alternatingGroup_eq_top h5,
-    ← MonoidHom.range_eq_map, Subgroup.range_subtype]
+    Subgroup.map_top, Subgroup.range_subtype]
 
 /-- The commutator subgroup of the permutation group is the alternating group -/
-theorem alternatingGroup.commutator_perm_eq (h5 : 5 ≤ Fintype.card α) :
+theorem alternatingGroup.commutator_perm_eq (h5 : 5 ≤ Nat.card α) :
     commutator (Perm α) = alternatingGroup α := by
   apply le_antisymm alternatingGroup.commutator_perm_le
   rw [← commutator_alternatingGroup_eq_self h5]

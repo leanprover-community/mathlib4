@@ -14,7 +14,8 @@ This file defines notation for algebraic quotients, e.g. quotient groups `G ⧸ 
 quotient modules `M ⧸ N` and ideal quotients `R ⧸ I`.
 
 The actual quotient structures are defined in the following files:
-* Quotient Group: `Mathlib/GroupTheory/Cosets/Defs.lean`
+
+* Quotient Group: `Mathlib/GroupTheory/QuotientGroup/Defs.lean`
 * Quotient Module: `Mathlib/LinearAlgebra/Quotient/Defs.lean`
 * Quotient Ring: `Mathlib/RingTheory/Ideal/Quotient/Defs.lean`
 
@@ -34,31 +35,20 @@ quotient, group quotient, quotient group, module quotient, quotient module, ring
 ideal quotient, quotient ring
 -/
 
-@[expose] public section
-
+public section
 
 universe u v
 
-/-- `HasQuotient A B` is a notation typeclass that allows us to write `A ⧸ b` for `b : B`.
+/--
+`HasQuotient A B` is a notation typeclass that allows us to write `A ⧸ b` for `b : B`.
 This allows the usual notation for quotients of algebraic structures,
 such as groups, modules and rings.
 
 `A` is a parameter, despite being unused in the definition below, so it appears in the notation.
 -/
 class HasQuotient (A : outParam <| Type u) (B : Type v) where
-  /-- auxiliary quotient function, the one used will have `A` explicit -/
-  quotient' : B → Type max u v
-
--- Will be provided by e.g. `Ideal.Quotient.inhabited`
-/--
-`HasQuotient.Quotient A b` (denoted as `A ⧸ b`) is the quotient of the type `A` by `b`.
-
-This differs from `HasQuotient.quotient'` in that the `A` argument is explicit,
-which is necessary to make Lean show the notation in the goal state.
--/
-abbrev HasQuotient.Quotient (A : outParam <| Type u) {B : Type v}
-    [HasQuotient A B] (b : B) : Type max u v :=
-  HasQuotient.quotient' b
+  /-- `HasQuotient.Quotient A b` (denoted as `A ⧸ b`) is the quotient of the type `A` by `b`. -/
+  Quotient (A) : B → Type max u v
 
 /-- Quotient notation based on the `HasQuotient` typeclass -/
 notation:35 G " ⧸ " H:34 => HasQuotient.Quotient G H

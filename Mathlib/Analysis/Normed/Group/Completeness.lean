@@ -6,7 +6,8 @@ Authors: Frédéric Dupuis
 module
 
 public import Mathlib.Analysis.Normed.Group.Uniform
-public import Mathlib.Analysis.SpecificLimits.Basic
+
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-!
 # Completeness of normed groups
@@ -21,28 +22,29 @@ series.
 
 ## References
 
-* [bergh_lofstrom_1976] `NormedAddCommGroup.completeSpace_of_summable_imp_tendsto` and
-  `NormedAddCommGroup.summable_imp_tendsto_of_complete` correspond to the two directions of
-  Lemma 2.2.1.
+* {cite "bergh_lofstrom_1976"}[J. Bergh, J. Löfström, _Interpolation Spaces_]:
+  `NormedAddCommGroup.completeSpace_of_summable_imp_tendsto` and
+  `NormedAddCommGroup.summable_imp_tendsto_of_complete` correspond to the two directions of Lemma
+  2.2.1.
 
 ## Tags
 
 CompleteSpace, CauchySeq
 -/
 
-@[expose] public section
+public section
 
 open scoped Topology
 open Filter Finset
 
 section Metric
 
-variable {α : Type*} [PseudoMetricSpace α]
+variable {X : Type*} [PseudoMetricSpace X]
 
-lemma Metric.exists_subseq_summable_dist_of_cauchySeq (u : ℕ → α) (hu : CauchySeq u) :
-    ∃ f : ℕ → ℕ, StrictMono f ∧ Summable fun i => dist (u (f (i+1))) (u (f i)) := by
+lemma Metric.exists_subseq_summable_dist_of_cauchySeq (u : ℕ → X) (hu : CauchySeq u) :
+    ∃ f : ℕ → ℕ, StrictMono f ∧ Summable fun i => dist (u (f (i + 1))) (u (f i)) := by
   obtain ⟨f, hf₁, hf₂⟩ := Metric.exists_subseq_bounded_of_cauchySeq u hu
-    (fun n => (1 / (2 : ℝ))^n) (fun n => by positivity)
+    (fun n => (1 / (2 : ℝ)) ^ n) (fun n => by positivity)
   refine ⟨f, hf₁, ?_⟩
   refine Summable.of_nonneg_of_le (fun n => by positivity) ?_ summable_geometric_two
   exact fun n => le_of_lt <| hf₂ n (f (n + 1)) <| hf₁.monotone (Nat.le_add_right n 1)
@@ -73,7 +75,7 @@ lemma NormedAddCommGroup.completeSpace_of_summable_imp_tendsto
   rw [hv_sum] at ha
   have h₁ : Tendsto (fun n => u (f n) - u (f 0) + u (f 0)) atTop (𝓝 (a + u (f 0))) :=
     Tendsto.add_const _ ha
-  simpa only [sub_add_cancel] using h₁
+  simpa only [sub_add_cancel] using! h₁
 
 /-- In a complete normed additive group, every absolutely convergent series converges in the
 space. -/

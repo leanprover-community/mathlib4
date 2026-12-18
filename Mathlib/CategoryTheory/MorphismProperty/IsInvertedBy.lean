@@ -16,7 +16,6 @@ that the morphisms satisfying `P : MorphismProperty C` are mapped to
 isomorphisms by a functor `F : C ⥤ D`.
 
 This is used in the localization of categories API (folder `CategoryTheory.Localization`).
-
 -/
 
 @[expose] public section
@@ -44,31 +43,39 @@ lemma of_le (P Q : MorphismProperty C) (F : C ⥤ D) (hQ : Q.IsInvertedBy F) (h 
 theorem of_comp {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* C₂] [Category* C₃]
     (W : MorphismProperty C₁) (F : C₁ ⥤ C₂) (hF : W.IsInvertedBy F) (G : C₂ ⥤ C₃) :
     W.IsInvertedBy (F ⋙ G) := fun X Y f hf => by
-  haveI := hF f hf
+  have := hF f hf
   dsimp
   infer_instance
 
+lemma of_comp_of_reflectsIsomorphisms
+    {W : MorphismProperty C} {F : C ⥤ D} {E : Type*} [Category* E]
+    (G : D ⥤ E) [G.ReflectsIsomorphisms] (h : W.IsInvertedBy (F ⋙ G)) :
+    W.IsInvertedBy F :=
+  fun _ _ f hf ↦ by
+    rw [← isIso_iff_of_reflects_iso _ G]
+    exact h _ hf
+
 theorem op {W : MorphismProperty C} {L : C ⥤ D} (h : W.IsInvertedBy L) : W.op.IsInvertedBy L.op :=
   fun X Y f hf => by
-  haveI := h f.unop hf
+  have := h f.unop hf
   dsimp
   infer_instance
 
 theorem rightOp {W : MorphismProperty C} {L : Cᵒᵖ ⥤ D} (h : W.op.IsInvertedBy L) :
     W.IsInvertedBy L.rightOp := fun X Y f hf => by
-  haveI := h f.op hf
+  have := h f.op hf
   dsimp
   infer_instance
 
 theorem leftOp {W : MorphismProperty C} {L : C ⥤ Dᵒᵖ} (h : W.IsInvertedBy L) :
     W.op.IsInvertedBy L.leftOp := fun X Y f hf => by
-  haveI := h f.unop hf
+  have := h f.unop hf
   dsimp
   infer_instance
 
 theorem unop {W : MorphismProperty C} {L : Cᵒᵖ ⥤ Dᵒᵖ} (h : W.op.IsInvertedBy L) :
     W.IsInvertedBy L.unop := fun X Y f hf => by
-  haveI := h f.op hf
+  have := h f.op hf
   dsimp
   infer_instance
 
@@ -93,7 +100,7 @@ lemma pi {J : Type w} {C : J → Type u} {D : J → Type u'}
 end IsInvertedBy
 
 /-- The full subcategory of `C ⥤ D` consisting of functors inverting morphisms in `W` -/
-def FunctorsInverting (W : MorphismProperty C) (D : Type*) [Category* D] :=
+abbrev FunctorsInverting (W : MorphismProperty C) (D : Type*) [Category* D] :=
   ObjectProperty.FullSubcategory fun F : C ⥤ D => W.IsInvertedBy F
 
 @[ext]
@@ -107,10 +114,20 @@ lemma FunctorsInverting.ext {W : MorphismProperty C} {F₁ F₂ : FunctorsInvert
 instance (W : MorphismProperty C) (D : Type*) [Category* D] : Category (FunctorsInverting W D) :=
   ObjectProperty.FullSubcategory.category _
 
+@[simp]
+lemma FunctorsInverting.id_hom
+    {W : MorphismProperty C} (F : FunctorsInverting W D) :
+    InducedCategory.Hom.hom (𝟙 F) = 𝟙 _ := rfl
+
+@[simp, reassoc]
+lemma FunctorsInverting.comp_hom
+    {W : MorphismProperty C} {F₁ F₂ F₃ : FunctorsInverting W D}
+    (f : F₁ ⟶ F₂) (g : F₂ ⟶ F₃) : (f ≫ g).hom = f.hom ≫ g.hom := rfl
+
 @[ext]
 lemma FunctorsInverting.hom_ext {W : MorphismProperty C} {F₁ F₂ : FunctorsInverting W D}
-    {α β : F₁ ⟶ F₂} (h : α.app = β.app) : α = β :=
-  NatTrans.ext h
+    {α β : F₁ ⟶ F₂} (h : α.hom.app = β.hom.app) : α = β :=
+  ObjectProperty.hom_ext _ (NatTrans.ext h)
 
 /-- A constructor for `W.FunctorsInverting D` -/
 def FunctorsInverting.mk {W : MorphismProperty C} {D : Type*} [Category* D] (F : C ⥤ D)
@@ -155,6 +172,11 @@ lemma IsInvertedBy.map_iff {C₁ C₂ C₃ : Type*} [Category* C₁] [Category* 
     (W : MorphismProperty C₁) (F : C₁ ⥤ C₂) (G : C₂ ⥤ C₃) :
     (W.map F).IsInvertedBy G ↔ W.IsInvertedBy (F ⋙ G) := by
   simp only [IsInvertedBy.iff_map_le_isomorphisms, map_map]
+
+lemma isInvertedBy_isomorphisms (F : C ⥤ D) : (isomorphisms C).IsInvertedBy F := by
+  intro _ _ _ hf
+  simp only [isomorphisms.iff] at hf
+  infer_instance
 
 end MorphismProperty
 

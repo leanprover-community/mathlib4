@@ -5,8 +5,7 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.CommSq
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
 /-!
@@ -27,13 +26,11 @@ is developed here.
 
 ## TODO
 
-- Internal equivalence relations (or congruences) and the fact that every kernel pair induces one,
+* Internal equivalence relations (or congruences) and the fact that every kernel pair induces one,
   and the converse in an effective regular category (WIP by b-mehta).
-
 -/
 
 @[expose] public section
-
 
 universe v u u₂
 
@@ -146,7 +143,8 @@ theorem comp_of_mono {f₁ : X ⟶ Y} {f₂ : Y ⟶ Z} [Mono f₂] (small_k : Is
 If `(a,b)` is the kernel pair of `f`, and `f` is a coequalizer morphism for some parallel pair, then
 `f` is a coequalizer morphism of `a` and `b`.
 -/
-def toCoequalizer (k : IsKernelPair f a b) (r : RegularEpi f) : IsColimit (Cofork.ofπ f k.w) := by
+noncomputable def toCoequalizer (k : IsKernelPair f a b) (r : RegularEpi f) :
+    IsColimit (Cofork.ofπ f k.w) := by
   let t := k.isLimit.lift (PullbackCone.mk _ _ r.w)
   have ht : t ≫ a = r.left := k.isLimit.fac _ WalkingCospan.left
   have kt : t ≫ b = r.right := k.isLimit.fac _ WalkingCospan.right
@@ -172,7 +170,8 @@ protected theorem pullback {X Y Z A : C} {g : Y ⟶ Z} {a₁ a₂ : A ⟶ Y} (h 
     (f : X ⟶ Z) [HasPullback f g] [HasPullback f (a₁ ≫ g)] :
     IsKernelPair (pullback.fst f g)
       (pullback.map f _ f _ (𝟙 X) a₁ (𝟙 Z) (by simp) <| Category.comp_id _)
-      (pullback.map _ _ _ _ (𝟙 X) a₂ (𝟙 Z) (by simp) <| (Category.comp_id _).trans h.1.1) := by
+      (pullback.map _ _ _ _ (𝟙 X) a₂ (𝟙 Z) (by simp) <|
+        (Category.comp_id _).trans h.toCommSq.w) := by
   refine ⟨⟨by rw [pullback.lift_fst, pullback.lift_fst]⟩, ⟨PullbackCone.isLimitAux _
     (fun s => pullback.lift (s.fst ≫ pullback.fst _ _)
       (h.lift (s.fst ≫ pullback.snd _ _) (s.snd ≫ pullback.snd _ _) ?_ ) ?_) (fun s => ?_)
@@ -198,6 +197,12 @@ theorem mono_of_isIso_fst (h : IsKernelPair f a b) [IsIso a] : Mono f := by
   obtain ⟨l', rfl, rfl⟩ := Limits.PullbackCone.IsLimit.lift' h.isLimit _ _ e
   rw [IsPullback.cone_fst, h₂]
 
+theorem mono_of_eq_fst_snd' (h : IsKernelPair f a a) : Mono f :=
+  ⟨fun g₁ g₂ e ↦ (lift_fst h g₁ g₂ e).symm.trans <| lift_snd h g₁ g₂ e⟩
+
+theorem mono_of_eq_fst_snd (h : IsKernelPair f a b) (e : a = b) : Mono f := by
+  induction e; exact h.mono_of_eq_fst_snd'
+
 theorem isIso_of_mono (h : IsKernelPair f a b) [Mono f] : IsIso a := by
   rw [←
     show _ = a from
@@ -208,9 +213,19 @@ theorem isIso_of_mono (h : IsKernelPair f a b) [Mono f] : IsIso a := by
 
 theorem of_isIso_of_mono [IsIso a] [Mono f] : IsKernelPair f a a := by
   change IsPullback _ _ _ _
-  convert (IsPullback.of_horiz_isIso ⟨(rfl : a ≫ 𝟙 X = _ )⟩).paste_vert (IsKernelPair.id_of_mono f)
+  convert (IsPullback.of_horiz_isIso ⟨(rfl : a ≫ 𝟙 X = _)⟩).paste_vert (IsKernelPair.id_of_mono f)
   all_goals { simp }
 
+/-- The kernel pair provided by `HasPullback f f` fits into an `IsKernelPair`. -/
+theorem of_hasPullback (f : X ⟶ Y) [HasPullback f f] :
+    IsKernelPair f (pullback.fst f f) (pullback.snd f f) :=
+  IsPullback.of_hasPullback f f
+
 end IsKernelPair
+
+lemma IsRegularEpi.exists_of_isKernelPair {X Y : C} (π : X ⟶ Y) [IsRegularEpi π] {Z : C}
+    {fst snd : Z ⟶ X} (h : IsKernelPair π fst snd) {W : C} (f : X ⟶ W) (w : fst ≫ f = snd ≫ f) :
+    ∃ (g : Y ⟶ W), π ≫ g = f :=
+  ⟨h.toCoequalizer'.desc (Cofork.ofπ f w), Cofork.IsColimit.π_desc h.toCoequalizer'⟩
 
 end CategoryTheory

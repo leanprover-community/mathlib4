@@ -26,7 +26,7 @@ Prove the corresponding results for oriented angles.
 arc-length, arc-distance
 -/
 
-@[expose] public section
+public section
 
 open InnerProductGeometry Set
 open scoped Real
@@ -34,10 +34,12 @@ open scoped Real
 namespace Complex
 variable {a x y : ℂ}
 
-/-- The angle between two non-zero complex numbers is the absolute value of the argument of their
+/--
+The angle between two non-zero complex numbers is the absolute value of the argument of their
 quotient.
 
-Note that this does not hold when `x` or `y` is `0` as the LHS is `π / 2` while the RHS is `0`. -/
+Note that this does not hold when `x` or `y` is `0` as the LHS is `π / 2` while the RHS is `0`.
+-/
 lemma angle_eq_abs_arg (hx : x ≠ 0) (hy : y ≠ 0) : angle x y = |(x / y).arg| := by
   refine Real.arccos_eq_of_eq_cos (abs_nonneg _) (abs_arg_le_pi _) ?_
   rw [Real.cos_abs, Complex.cos_arg (div_ne_zero hx hy)]
@@ -98,7 +100,7 @@ lemma norm_sub_mem_Icc_angle (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
         _ = 2 * (1 - (1 - 2 / π ^ 2 * θ ^ 2)) := by ring
         _ ≤ 2 * (1 - θ.cos) := by
             gcongr; exact Real.cos_le_one_sub_mul_cos_sq <| abs_le.2 <| Ioc_subset_Icc_self hθ
-        _  = _ := by linear_combination -θ.cos_sq_add_sin_sq
+        _ = _ := by linear_combination -θ.cos_sq_add_sin_sq
     · rw [Real.sqrt_le_left (by positivity), ← abs_pow, abs_sq]
       calc
         _ = 2 * (1 - θ.cos) := by linear_combination θ.cos_sq_add_sin_sq

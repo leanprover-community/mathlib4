@@ -5,9 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Filtered.Final
-public import Mathlib.CategoryTheory.Functor.KanExtension.Dense
+public import Mathlib.CategoryTheory.Presentable.Finite
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+
+import Mathlib.CategoryTheory.Functor.KanExtension.Dense
 
 /-!
 # `κ`-presentable objects form a dense subcategory
@@ -16,10 +17,9 @@ In a `κ`-accessible category `C`, the inclusion of the full subcategory
 of `κ`-presentable objects is a dense functor. This expresses canonically
 any object `X : C` as a colimit of `κ`-presentable objects, and we show
 that this is a `κ`-filtered colimit.
-
 -/
 
-@[expose] public section
+public section
 
 universe w v' v u' u
 
@@ -49,9 +49,9 @@ instance final_toCostructuredArrow
   rw [Functor.final_iff_of_isFiltered]
   refine ⟨fun f ↦ ?_, fun {f j} g₁ g₂ ↦ ?_⟩
   · obtain ⟨j, g, hg⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ p.isColimit f.hom
-    exact ⟨j, ⟨CostructuredArrow.homMk g⟩⟩
-  · obtain ⟨k, a, h⟩ := IsCardinalPresentable.exists_eq_of_isColimit' κ p.isColimit g₁.left g₂.left
-      ((CostructuredArrow.w g₁).trans (CostructuredArrow.w g₂).symm)
+    exact ⟨j, ⟨CostructuredArrow.homMk (ObjectProperty.homMk g)⟩⟩
+  · obtain ⟨k, a, h⟩ := IsCardinalPresentable.exists_eq_of_isColimit' κ p.isColimit
+      g₁.left.hom g₂.left.hom ((CostructuredArrow.w g₁).trans (CostructuredArrow.w g₂).symm)
     exact ⟨k, a, by cat_disch⟩
 
 instance [IsCardinalAccessibleCategory C κ] :
@@ -59,8 +59,8 @@ instance [IsCardinalAccessibleCategory C κ] :
   isDenseAt X := by
     obtain ⟨J, _, _, ⟨p⟩⟩ :=
       (isCardinalFilteredGenerator_isCardinalPresentable C κ).exists_colimitsOfShape X
-    exact ⟨(Functor.Final.isColimitWhiskerEquiv (F := p.toCostructuredArrow) _).1
-      (IsColimit.ofIsoColimit p.isColimit (Cocones.ext (Iso.refl _)))⟩
+    exact ⟨(Functor.Final.isColimitWhiskerEquiv (F := p.toCostructuredArrow) _).toFun
+      (IsColimit.ofIsoColimit p.isColimit (Cocone.ext (Iso.refl _)))⟩
 
 instance [IsCardinalAccessibleCategory C κ] (X : C) :
     IsCardinalFiltered (CostructuredArrow (isCardinalPresentable C κ).ι X) κ := by
@@ -69,5 +69,25 @@ instance [IsCardinalAccessibleCategory C κ] (X : C) :
   exact IsCardinalFiltered.of_final p.toCostructuredArrow κ
 
 end IsCardinalAccessibleCategory
+
+namespace IsFinitelyAccessibleCategory
+
+instance [IsFinitelyAccessibleCategory.{w} C] (X : C) :
+    IsFiltered (CostructuredArrow (ObjectProperty.isFinitelyPresentable.{w} C).ι X) := by
+  rw [← CategoryTheory.isCardinalFiltered_aleph0_iff.{w},
+    ObjectProperty.isFinitelyPresentable_eq_isCardinalPresentable]
+  infer_instance
+
+instance [IsFinitelyAccessibleCategory.{w} C] :
+    (ObjectProperty.isFinitelyPresentable.{w} C).ι.IsDense := by
+  rw [ObjectProperty.isFinitelyPresentable_eq_isCardinalPresentable]
+  infer_instance
+
+instance [IsFinitelyAccessibleCategory.{w} C] :
+    ObjectProperty.EssentiallySmall.{w} (ObjectProperty.isFinitelyPresentable.{w} C) := by
+  rw [ObjectProperty.isFinitelyPresentable_eq_isCardinalPresentable]
+  infer_instance
+
+end IsFinitelyAccessibleCategory
 
 end CategoryTheory

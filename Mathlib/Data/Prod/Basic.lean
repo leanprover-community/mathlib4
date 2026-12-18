@@ -5,10 +5,10 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Logic.Function.Defs
+public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public import Mathlib.Logic.Function.Iterate
-public import Aesop
-public import Mathlib.Tactic.Inhabit
+
+import Mathlib.Tactic.Inhabit
 
 /-!
 # Extra facts about `Prod`
@@ -23,7 +23,7 @@ variable {α : Type*} {β : Type*} {γ : Type*} {δ : Type*}
 
 namespace Prod
 
-lemma swap_eq_iff_eq_swap {x : α × β} {y : β × α} : x.swap = y ↔ x = y.swap := by aesop
+lemma swap_eq_iff_eq_swap {x : α × β} {y : β × α} : x.swap = y ↔ x = y.swap := by grind
 
 def mk.injArrow {x₁ : α} {y₁ : β} {x₂ : α} {y₂ : β} :
     (x₁, y₁) = (x₂, y₂) → ∀ ⦃P : Sort*⦄, (x₁ = x₂ → y₁ = y₂ → P) → P := by
@@ -131,78 +131,79 @@ theorem snd_eq_iff : ∀ {p : α × β} {x : β}, p.2 = x ↔ p = (p.1, x)
 
 variable {r : α → α → Prop} {s : β → β → Prop} {x y : α × β}
 
-lemma lex_iff : Prod.Lex r s x y ↔ r x.1 y.1 ∨ x.1 = y.1 ∧ s x.2 y.2 := lex_def
-
 instance Lex.decidable [DecidableEq α]
     (r : α → α → Prop) (s : β → β → Prop) [DecidableRel r] [DecidableRel s] :
     DecidableRel (Prod.Lex r s) :=
-  fun _ _ ↦ decidable_of_decidable_of_iff lex_def.symm
+  fun _ _ ↦ decidable_of_decidable_of_iff lex_iff.symm
 
 @[refl]
-theorem Lex.refl_left (r : α → α → Prop) (s : β → β → Prop) [IsRefl α r] : ∀ x, Prod.Lex r s x x
+theorem Lex.refl_left (r : α → α → Prop) (s : β → β → Prop) [Std.Refl r] : ∀ x, Prod.Lex r s x x
   | (_, _) => Lex.left _ _ (refl _)
 
-instance {r : α → α → Prop} {s : β → β → Prop} [IsRefl α r] : IsRefl (α × β) (Prod.Lex r s) :=
+instance {r : α → α → Prop} {s : β → β → Prop} [Std.Refl r] : Std.Refl (Prod.Lex r s) :=
   ⟨Lex.refl_left _ _⟩
 
 @[refl]
-theorem Lex.refl_right (r : α → α → Prop) (s : β → β → Prop) [IsRefl β s] : ∀ x, Prod.Lex r s x x
+theorem Lex.refl_right (r : α → α → Prop) (s : β → β → Prop) [Std.Refl s] : ∀ x, Prod.Lex r s x x
   | (_, _) => Lex.right _ (refl _)
 
-instance {r : α → α → Prop} {s : β → β → Prop} [IsRefl β s] : IsRefl (α × β) (Prod.Lex r s) :=
+instance {r : α → α → Prop} {s : β → β → Prop} [Std.Refl s] : Std.Refl (Prod.Lex r s) :=
   ⟨Lex.refl_right _ _⟩
 
-instance isIrrefl [IsIrrefl α r] [IsIrrefl β s] : IsIrrefl (α × β) (Prod.Lex r s) :=
-  ⟨by rintro ⟨i, a⟩ (⟨_, _, h⟩ | ⟨_, h⟩) <;> exact irrefl _ h⟩
+instance [Std.Irrefl r] [Std.Irrefl s] : Std.Irrefl (Prod.Lex r s) :=
+  ⟨by rintro ⟨i, a⟩ (h | ⟨_, h⟩) <;> exact irrefl _ h⟩
 
 @[trans]
 theorem Lex.trans {r : α → α → Prop} {s : β → β → Prop} [IsTrans α r] [IsTrans β s] :
-    ∀ {x y z : α × β}, Prod.Lex r s x y → Prod.Lex r s y z → Prod.Lex r s x z
-  | (_, _), (_, _), (_, _), left  _ _ hxy₁, left  _ _ hyz₁ => left  _ _ (_root_.trans hxy₁ hyz₁)
-  | (_, _), (_, _), (_, _), left  _ _ hxy₁, right _ _      => left  _ _ hxy₁
-  | (_, _), (_, _), (_, _), right _ _,      left  _ _ hyz₁ => left  _ _ hyz₁
-  | (_, _), (_, _), (_, _), right _ hxy₂,   right _ hyz₂   => right _ (_root_.trans hxy₂ hyz₂)
+    ∀ {x y z : α × β}, Prod.Lex r s x y → Prod.Lex r s y z → Prod.Lex r s x z := by
+  rintro ⟨_, _⟩ ⟨_, _⟩ ⟨_, _⟩ (hxy₁ | ⟨rfl, hxy₂⟩) (hyz₁ | ⟨rfl, hyz₂⟩)
+  · exact Or.inl (_root_.trans hxy₁ hyz₁)
+  · exact Or.inl hxy₁
+  · exact Or.inl hyz₁
+  · exact Or.inr ⟨rfl, _root_.trans hxy₂ hyz₂⟩
 
 instance {r : α → α → Prop} {s : β → β → Prop} [IsTrans α r] [IsTrans β s] :
     IsTrans (α × β) (Prod.Lex r s) :=
   ⟨fun _ _ _ ↦ Lex.trans⟩
 
-instance {r : α → α → Prop} {s : β → β → Prop} [IsStrictOrder α r] [IsAntisymm β s] :
-    IsAntisymm (α × β) (Prod.Lex r s) :=
-  ⟨fun x₁ x₂ h₁₂ h₂₁ ↦
-    match x₁, x₂, h₁₂, h₂₁ with
-    | (a, _), (_, _), .left  _ _ hr₁, .left  _ _ hr₂ => (irrefl a (_root_.trans hr₁ hr₂)).elim
-    | (_, _), (_, _), .left  _ _ hr₁, .right _ _     => (irrefl _ hr₁).elim
-    | (_, _), (_, _), .right _ _,     .left  _ _ hr₂ => (irrefl _ hr₂).elim
-    | (_, _), (_, _), .right _ hs₁,   .right _ hs₂   => antisymm hs₁ hs₂ ▸ rfl⟩
+instance {r : α → α → Prop} {s : β → β → Prop} [IsStrictOrder α r] [Std.Antisymm s] :
+    Std.Antisymm (Prod.Lex r s) :=
+  ⟨by
+    rintro ⟨a, _⟩ ⟨_, _⟩ (hr₁ | ⟨he₁, hs₁⟩) (hr₂ | ⟨he₂, hs₂⟩)
+    · exact (irrefl a (_root_.trans hr₁ hr₂)).elim
+    · exact (irrefl _ (he₂ ▸ hr₁)).elim
+    · exact (irrefl _ (he₁ ▸ hr₂)).elim
+    · exact Prod.ext he₁ (antisymm hs₁ hs₂)⟩
 
-instance isTotal_left {r : α → α → Prop} {s : β → β → Prop} [IsTotal α r] :
-    IsTotal (α × β) (Prod.Lex r s) :=
-  ⟨fun ⟨a₁, _⟩ ⟨a₂, _⟩ ↦ (IsTotal.total a₁ a₂).imp (Lex.left _ _) (Lex.left _ _)⟩
+instance total_left {r : α → α → Prop} {s : β → β → Prop} [Std.Total r] :
+    Std.Total (Prod.Lex r s) :=
+  ⟨fun ⟨a₁, _⟩ ⟨a₂, _⟩ ↦ (Std.Total.total a₁ a₂).imp (Lex.left _ _) (Lex.left _ _)⟩
 
-instance isTotal_right {r : α → α → Prop} {s : β → β → Prop} [IsTrichotomous α r] [IsTotal β s] :
-    IsTotal (α × β) (Prod.Lex r s) :=
+instance total_right {r : α → α → Prop} {s : β → β → Prop} [Std.Trichotomous r] [Std.Total s] :
+    Std.Total (Prod.Lex r s) :=
   ⟨fun ⟨i, a⟩ ⟨j, b⟩ ↦ by
     obtain hij | rfl | hji := trichotomous_of r i j
     · exact Or.inl (.left _ _ hij)
     · exact (total_of s a b).imp (.right _) (.right _)
     · exact Or.inr (.left _ _ hji) ⟩
 
-instance IsTrichotomous [IsTrichotomous α r] [IsTrichotomous β s] :
-    IsTrichotomous (α × β) (Prod.Lex r s) :=
-⟨fun ⟨i, a⟩ ⟨j, b⟩ ↦ by
-  obtain hij | rfl | hji := trichotomous_of r i j
-  { exact Or.inl (Lex.left _ _ hij) }
-  { exact (trichotomous_of (s) a b).imp3 (Lex.right _) (congr_arg _) (Lex.right _) }
-  { exact Or.inr (Or.inr <| Lex.left _ _ hji) }⟩
+instance trichotomous [Std.Trichotomous r] [Std.Trichotomous s] :
+    Std.Trichotomous (Prod.Lex r s) :=
+  Std.trichotomous_of_rel_or_eq_or_rel_swap <| by
+    intro ⟨i, a⟩ ⟨j, b⟩
+    obtain hij | rfl | hji := trichotomous_of r i j
+    { exact Or.inl (Lex.left _ _ hij) }
+    { exact (trichotomous_of (s) a b).imp3 (Lex.right _) (congr_arg _) (Lex.right _) }
+    { exact Or.inr (Or.inr <| Lex.left _ _ hji) }
 
-instance [IsAsymm α r] [IsAsymm β s] :
-    IsAsymm (α × β) (Prod.Lex r s) where
-  asymm
-  | (_a₁, _a₂), (_b₁, _b₂), .left _ _ h₁, .left _ _ h₂ => IsAsymm.asymm _ _ h₂ h₁
-  | (_a₁, _a₂), (_, _b₂), .left _ _ h₁, .right _ _ => IsAsymm.asymm _ _ h₁ h₁
-  | (_a₁, _a₂), (_, _b₂), .right _ _, .left _ _ h₂ => IsAsymm.asymm _ _ h₂ h₂
-  | (_a₁, _a₂), (_, _b₂), .right _ h₁, .right _ h₂ => IsAsymm.asymm _ _ h₁ h₂
+instance [Std.Asymm r] [Std.Asymm s] :
+    Std.Asymm (Prod.Lex r s) where
+  asymm := by
+    rintro ⟨_, _⟩ ⟨_, _⟩ (h₁ | ⟨he₁, h₁⟩) (h₂ | ⟨he₂, h₂⟩)
+    · exact Std.Asymm.asymm _ _ h₂ h₁
+    · exact Std.Asymm.asymm _ _ (he₂ ▸ h₁) (he₂ ▸ h₁)
+    · exact Std.Asymm.asymm _ _ (he₁ ▸ h₂) (he₁ ▸ h₂)
+    · exact Std.Asymm.asymm _ _ h₁ h₂
 
 end Prod
 
@@ -272,8 +273,8 @@ theorem map_surjective [Nonempty γ] [Nonempty δ] {f : α → γ} {g : β → �
 @[simp]
 theorem map_bijective [Nonempty α] [Nonempty β] {f : α → γ} {g : β → δ} :
     Bijective (map f g) ↔ Bijective f ∧ Bijective g := by
-  haveI := Nonempty.map f ‹_›
-  haveI := Nonempty.map g ‹_›
+  have := Nonempty.map f ‹_›
+  have := Nonempty.map g ‹_›
   exact (map_injective.and map_surjective).trans and_and_and_comm
 
 @[simp]

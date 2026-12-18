@@ -5,10 +5,12 @@ Authors: Frédéric Dupuis
 -/
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Computability.AkraBazzi.GrowsPolynomially
-public import Mathlib.Analysis.Calculus.Deriv.Inv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+import Mathlib.Analysis.SpecialFunctions.Log.InvLog
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Tactic.Positivity
 
 /-!
 # Akra-Bazzi theorem: the sum transform
@@ -20,23 +22,23 @@ We develop further preliminaries required for the theorem, up to the sum transfo
 * `AkraBazziRecurrence T g a b r`: the predicate stating that `T : ℕ → ℝ` satisfies an Akra-Bazzi
   recurrence with parameters `g`, `a`, `b` and `r` as above, together with basic bounds on `r i n`
   and positivity of `T`.
-* `AkraBazziRecurrence.smoothingFn`: the smoothing function $\varepsilon(x) = 1 / \log x$ used in
+* `AkraBazziRecurrence.smoothingFn`: the smoothing function $`\varepsilon(x) = 1 / \log x` used in
   the inductive estimates, along with monotonicity, differentiability, and asymptotic properties.
-* `AkraBazziRecurrence.p`: the unique Akra–Bazzi exponent characterized by $\sum_i a_i\,(b_i)^p = 1$
-  and supporting analytical lemmas such as continuity and injectivity of the defining sum.
+* `AkraBazziRecurrence.p`: the unique Akra–Bazzi exponent characterized by
+  $`\sum_i a_i\,(b_i)^p = 1` and supporting analytical lemmas such as continuity and injectivity of
+  the defining sum.
 * `AkraBazziRecurrence.sumTransform`: the transformation that turns a function `g` into
   `n^p * ∑ u ∈ Finset.Ico n₀ n, g u / u^(p+1)` and its eventual comparison with multiples of `g n`.
 * `AkraBazziRecurrence.asympBound`: the asymptotic bound satisfied by an Akra-Bazzi recurrence,
   namely `n^p (1 + ∑ g(u) / u^(p+1))`, together with positivity statements along the branches
   `r i n`.
 
-
 ## References
 
-* Mohamad Akra and Louay Bazzi, On the solution of linear recurrence equations
-* Tom Leighton, Notes on better master theorems for divide-and-conquer recurrences
-* Manuel Eberl, Asymptotic reasoning in a proof assistant
-
+* {cite "akrabazzi1998"}[M. Akra, L. Bazzi, _On the solution of linear recurrence equations_]
+* {cite "leighton1996"}[T. Leighton,
+  _Notes on better master theorems for divide-and-conquer recurrences_]
+* {cite "eberl2021"}[M. Eberl, _Asymptotic reasoning in a proof assistant_]
 -/
 
 @[expose] public section
@@ -45,7 +47,7 @@ open Finset Real Filter Asymptotics
 open scoped Topology
 
 /-!
-### Definition of Akra-Bazzi recurrences
+## Definition of Akra-Bazzi recurrences
 
 This section defines the predicate `AkraBazziRecurrence T g a b r` which states that `T`
 satisfies the recurrence relation
@@ -114,7 +116,7 @@ lemma isLittleO_self_div_log_id :
       calc
         _ = (fun (_ : ℕ) => ((1 : ℝ) ^ 2)) := by simp
         _ =o[atTop] (fun (n : ℕ) => (log n) ^ 2) :=
-          IsLittleO.pow (IsLittleO.natCast_atTop <| isLittleO_const_log_atTop) (by norm_num)
+          IsLittleO.pow (IsLittleO.natCast_atTop isLittleO_const_log_atTop) (by simp)
     _ = (fun (n : ℕ) => (n : ℝ)) := by ext; simp
 
 variable {α : Type*} [Fintype α] {T : ℕ → ℝ} {g : ℝ → ℝ} {a b : α → ℝ} {r : α → ℕ → ℕ}
@@ -193,7 +195,7 @@ lemma tendsto_atTop_r (i : α) : Tendsto (r i) atTop atTop := by
   intro b
   have := R.eventually_r_ge b
   rw [Filter.eventually_all] at this
-  exact_mod_cast this i
+  exact mod_cast this i
 
 lemma tendsto_atTop_r_real (i : α) : Tendsto (fun n => (r i n : ℝ)) atTop atTop :=
   Tendsto.comp tendsto_natCast_atTop_atTop (R.tendsto_atTop_r i)
@@ -254,7 +256,7 @@ lemma T_nonneg (n : ℕ) : 0 ≤ T n := le_of_lt <| R.T_pos n
 end
 
 /-!
-### Smoothing function
+## Smoothing function
 
 We define `ε` as the "smoothing function" `fun n => 1 / log n`, which will be used in the form of a
 factor of `1 ± ε n` needed to make the induction step go through.
@@ -320,7 +322,7 @@ lemma eventually_one_sub_smoothingFn_pos_real : ∀ᶠ (x : ℝ) in atTop, 0 < 1
   eventually_one_sub_smoothingFn_gt_const_real 0 zero_lt_one
 
 lemma eventually_one_sub_smoothingFn_pos : ∀ᶠ (n : ℕ) in atTop, 0 < 1 - ε n :=
-  (eventually_one_sub_smoothingFn_pos_real).natCast_atTop
+  eventually_one_sub_smoothingFn_pos_real.natCast_atTop
 
 lemma eventually_one_sub_smoothingFn_nonneg : ∀ᶠ (n : ℕ) in atTop, 0 ≤ 1 - ε n := by
   filter_upwards [eventually_one_sub_smoothingFn_pos] with n hn; exact le_of_lt hn
@@ -353,16 +355,15 @@ lemma differentiableAt_one_add_smoothingFn {x : ℝ} (hx : 1 < x) :
 lemma differentiableOn_one_add_smoothingFn : DifferentiableOn ℝ (fun z => 1 + ε z) (Set.Ioi 1) :=
   fun _ hx => (differentiableAt_one_add_smoothingFn hx).differentiableWithinAt
 
-lemma deriv_smoothingFn {x : ℝ} (hx : 1 < x) : deriv ε x = -x⁻¹ / (log x ^ 2) := by
-  have : log x ≠ 0 := Real.log_ne_zero_of_pos_of_ne_one (by positivity) (ne_of_gt hx)
-  change deriv (fun z => 1 / log z) x = -x⁻¹ / (log x ^ 2)
-  rw [deriv_fun_div] <;> aesop
+lemma deriv_smoothingFn {x : ℝ} : deriv ε x = -x⁻¹ / (log x ^ 2) := by
+  unfold smoothingFn
+  simp
 
 lemma isLittleO_deriv_smoothingFn : deriv ε =o[atTop] fun x => x⁻¹ :=
   calc deriv ε
     _ =ᶠ[atTop] fun x => -x⁻¹ / (log x ^ 2) := by
-      filter_upwards [eventually_gt_atTop 1] with x hx
-      rw [deriv_smoothingFn hx]
+      filter_upwards with x
+      rw [deriv_smoothingFn]
     _ = fun x => (-x * log x ^ 2)⁻¹ := by
       simp_rw [neg_div, div_eq_mul_inv, ← mul_inv, neg_inv, neg_mul]
     _ =o[atTop] fun x => (x * 1)⁻¹ := by
@@ -371,7 +372,7 @@ lemma isLittleO_deriv_smoothingFn : deriv ε =o[atTop] fun x => x⁻¹ :=
           (by rw [isBigO_neg_right]; aesop (add safe isBigO_refl)) ?_
         rw [isLittleO_one_left_iff]
         exact Tendsto.comp tendsto_norm_atTop_atTop
-          <| Tendsto.comp (tendsto_pow_atTop (by norm_num)) tendsto_log_atTop
+          <| Tendsto.comp (tendsto_pow_atTop (by simp)) tendsto_log_atTop
       · exact Filter.Eventually.of_forall (fun x hx => by rw [mul_one] at hx; simp [hx])
     _ = fun x => x⁻¹ := by simp
 
@@ -381,8 +382,8 @@ lemma eventually_deriv_one_sub_smoothingFn :
     _ =ᶠ[atTop] -(deriv ε) := by
       filter_upwards [eventually_gt_atTop 1] with x hx; rw [deriv_fun_sub] <;> aesop
     _ =ᶠ[atTop] fun x => x⁻¹ / (log x ^ 2) := by
-      filter_upwards [eventually_gt_atTop 1] with x hx
-      simp [deriv_smoothingFn hx, neg_div]
+      filter_upwards with x
+      simp [deriv_smoothingFn, neg_div]
 
 lemma eventually_deriv_one_add_smoothingFn :
     deriv (fun x => 1 + ε x) =ᶠ[atTop] fun x => -x⁻¹ / (log x ^ 2) :=
@@ -390,8 +391,8 @@ lemma eventually_deriv_one_add_smoothingFn :
     _ =ᶠ[atTop] deriv ε := by
       filter_upwards [eventually_gt_atTop 1] with x hx; rw [deriv_fun_add] <;> aesop
     _ =ᶠ[atTop] fun x => -x⁻¹ / (log x ^ 2) := by
-      filter_upwards [eventually_gt_atTop 1] with x hx
-      simp [deriv_smoothingFn hx]
+      filter_upwards with x
+      simp [deriv_smoothingFn]
 
 lemma isLittleO_deriv_one_sub_smoothingFn :
     deriv (fun x => 1 - ε x) =o[atTop] fun (x : ℝ) => x⁻¹ :=
@@ -434,7 +435,7 @@ lemma strictAntiOn_smoothingFn : StrictAntiOn ε (Set.Ioi 1) := by
 lemma strictMonoOn_one_sub_smoothingFn :
     StrictMonoOn (fun (x : ℝ) => (1 : ℝ) - ε x) (Set.Ioi 1) := by
   simp_rw [sub_eq_add_neg]
-  exact StrictMonoOn.const_add (StrictAntiOn.neg <| strictAntiOn_smoothingFn) 1
+  exact StrictMonoOn.const_add (StrictAntiOn.neg strictAntiOn_smoothingFn) 1
 
 lemma strictAntiOn_one_add_smoothingFn : StrictAntiOn (fun (x : ℝ) => (1 : ℝ) + ε x) (Set.Ioi 1) :=
   StrictAntiOn.const_add strictAntiOn_smoothingFn 1
@@ -479,7 +480,7 @@ lemma isTheta_smoothingFn_sub_self (i : α) :
       rw [← isTheta_const_mul_right this]
 
 /-!
-### Akra-Bazzi exponent `p`
+## Akra-Bazzi exponent `p`
 
 Every Akra-Bazzi recurrence has an associated exponent, denoted by `p : ℝ`, such that
 `∑ a_i b_i^p = 1`. This section shows the existence and uniqueness of this exponent `p` for any
@@ -488,7 +489,7 @@ bound expression. -/
 
 @[continuity, fun_prop]
 lemma continuous_sumCoeffsExp : Continuous (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) := by
-  refine continuous_finset_sum Finset.univ fun i _ => Continuous.mul (by fun_prop) ?_
+  refine continuous_finsetSum Finset.univ fun i _ => Continuous.mul (by fun_prop) ?_
   exact Continuous.rpow continuous_const continuous_id (fun x => Or.inl (ne_of_gt (R.b_pos i)))
 
 lemma strictAnti_sumCoeffsExp : StrictAnti (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) := by
@@ -500,7 +501,7 @@ lemma strictAnti_sumCoeffsExp : StrictAnti (fun (p : ℝ) => ∑ i, a i * (b i) 
 lemma tendsto_zero_sumCoeffsExp : Tendsto (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) atTop (𝓝 0) := by
   have h₁ : Finset.univ.sum (fun _ : α => (0 : ℝ)) = 0 := by simp
   rw [← h₁]
-  refine tendsto_finset_sum (univ : Finset α) (fun i _ => ?_)
+  refine tendsto_finsetSum (univ : Finset α) (fun i _ => ?_)
   rw [← mul_zero (a i)]
   refine Tendsto.mul (by simp) <| tendsto_rpow_atTop_of_base_lt_one _ ?_ (R.b_lt_one i)
   have := R.b_pos i
@@ -521,7 +522,7 @@ lemma one_mem_range_sumCoeffsExp : 1 ∈ Set.range (fun (p : ℝ) => ∑ i, a i 
   case ge_one =>
     exact R.tendsto_atTop_sumCoeffsExp.eventually_ge_atTop _ |>.exists
 
-/-- The function x ↦ ∑ a_i b_i^x is injective. This implies the uniqueness of `p`. -/
+/-- The function `x ↦ ∑ a_i b_i^x` is injective. This implies the uniqueness of `p`. -/
 lemma injective_sumCoeffsExp : Function.Injective (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) :=
     R.strictAnti_sumCoeffsExp.injective
 
@@ -529,7 +530,7 @@ end
 
 variable (a b) in
 /-- The exponent `p` associated with a particular Akra-Bazzi recurrence. -/
-noncomputable irreducible_def p : ℝ := Function.invFun (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) 1
+@[no_expose] noncomputable def p : ℝ := Function.invFun (fun (p : ℝ) => ∑ i, a i * (b i) ^ p) 1
 
 include R in
 -- Cannot be @[simp] because `T`, `g`, `r`, and `R` cannot be inferred by `simp`.
@@ -538,7 +539,7 @@ lemma sumCoeffsExp_p_eq_one : ∑ i, a i * (b i) ^ p a b = 1 := by
   exact Function.invFun_eq (by rw [← Set.mem_range]; exact R.one_mem_range_sumCoeffsExp)
 
 /-!
-### The sum transform
+## The sum transform
 
 This section defines the "sum transform" of a function `g` as
 `∑ u ∈ Finset.Ico n₀ n, g u / u ^ (p + 1)`, and uses it to define `asympBound` as the bound
@@ -555,7 +556,6 @@ noncomputable def sumTransform (p : ℝ) (g : ℝ → ℝ) (n₀ n : ℕ) :=
 
 lemma sumTransform_def {p : ℝ} {g : ℝ → ℝ} {n₀ n : ℕ} :
     sumTransform p g n₀ n = n ^ p * ∑ u ∈ Finset.Ico n₀ n, g u / u ^ (p + 1) := rfl
-
 
 variable (g) (a) (b)
 /-- The asymptotic bound satisfied by an Akra-Bazzi recurrence, namely
@@ -611,7 +611,7 @@ lemma eventually_atTop_sumTransform_le :
           rw [Set.mem_Icc]
           refine ⟨?_, by norm_cast; lia⟩
           calc c₁ * n ≤ r i n := by exact hn₁ i
-                    _ ≤ u := by exact_mod_cast hu'.1
+                    _ ≤ u := mod_cast hu'.1
          _ ≤ n ^ (p a b) * (∑ _u ∈ Finset.Ico (r i n) n, c₂ * g n / (r i n) ^ ((p a b) + 1)) := by
           gcongr with u hu; rw [Finset.mem_Ico] at hu; exact hu.1
          _ ≤ n ^ p a b * #(Ico (r i n) n) • (c₂ * g n / r i n ^ (p a b + 1)) := by
@@ -643,7 +643,7 @@ lemma eventually_atTop_sumTransform_le :
         rw [Set.mem_Icc]
         refine ⟨?_, by norm_cast; lia⟩
         calc c₁ * n ≤ r i n := by exact hn₁ i
-                  _ ≤ u     := by exact_mod_cast hu'.1
+                  _ ≤ u := mod_cast hu'.1
       _ ≤ n ^ (p a b) * (∑ _u ∈ Finset.Ico (r i n) n, c₂ * g n / n ^ ((p a b) + 1)) := by
         gcongr n ^ (p a b) * (Finset.Ico (r i n) n).sum (fun _ => c₂ * g n / ?_) with u hu
         rw [Finset.mem_Ico] at hu
@@ -651,7 +651,7 @@ lemma eventually_atTop_sumTransform_le :
           0 < r i n := by exact hrpos_i
           _ ≤ u := by exact hu.1
         exact rpow_le_rpow_of_nonpos (by positivity)
-          (by exact_mod_cast (le_of_lt hu.2)) (le_of_lt hp)
+          (mod_cast (le_of_lt hu.2)) (le_of_lt hp)
       _ ≤ n ^ p a b * #(Ico (r i n) n) • (c₂ * g n / n ^ (p a b + 1)) := by
         gcongr; exact Finset.sum_le_card_nsmul _ _ _ (fun x _ => by rfl)
       _ = n ^ p a b * #(Ico (r i n) n) * (c₂ * g n / n ^ (p a b + 1)) := by
@@ -660,7 +660,7 @@ lemma eventually_atTop_sumTransform_le :
         congr; rw [Nat.card_Ico, Nat.cast_sub (le_of_lt <| hr_lt_n i)]
       _ ≤ n ^ (p a b) * n * (c₂ * g n / n ^ ((p a b) + 1)) := by
         gcongr; simp only [tsub_le_iff_right, le_add_iff_nonneg_right, Nat.cast_nonneg]
-      _ = c₂ * (n^((p a b) + 1) / n ^ ((p a b) + 1)) * g n := by
+      _ = c₂ * (n ^ ((p a b) + 1) / n ^ ((p a b) + 1)) * g n := by
         rw [← Real.rpow_add_one (by positivity) (p a b)]; ring
       _ = c₂ * g n := by rw [div_self (by positivity), mul_one]
       _ ≤ max c₂ (c₂ / c₁ ^ ((p a b) + 1)) * g n := by gcongr; exact le_max_left _ _
@@ -681,8 +681,8 @@ lemma eventually_atTop_sumTransform_ge :
   cases le_or_gt 0 (p a b + 1) with
   | inl hp => -- 0 ≤ (p a b) + 1
     calc sumTransform (p a b) g (r i n) n
-      _ = n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, g u / u ^ ((p a b) + 1))    := rfl
-      _ ≥ n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, c₂ * g n / u^((p a b) + 1)) := by
+      _ = n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, g u / u ^ ((p a b) + 1)) := rfl
+      _ ≥ n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, c₂ * g n / u ^ ((p a b) + 1)) := by
         gcongr with u hu
         rw [Finset.mem_Ico] at hu
         have hu' : u ∈ Set.Icc (r i n) n := ⟨hu.1, by lia⟩
@@ -690,7 +690,7 @@ lemma eventually_atTop_sumTransform_ge :
         rw [Set.mem_Icc]
         refine ⟨?_, by norm_cast; lia⟩
         calc c₁ * n ≤ r i n := by exact hn₁ i
-                  _ ≤ u     := by exact_mod_cast hu'.1
+                  _ ≤ u := mod_cast hu'.1
       _ ≥ n ^ (p a b) * (∑ _u ∈ Finset.Ico (r i n) n, c₂ * g n / n ^ ((p a b) + 1)) := by
         gcongr with u hu
         · rw [Finset.mem_Ico] at hu
@@ -715,7 +715,7 @@ lemma eventually_atTop_sumTransform_ge :
         gcongr; exact min_le_left _ _
   | inr hp => -- (p a b) + 1 < 0
     calc sumTransform (p a b) g (r i n) n
-        = n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, g u / u^((p a b) + 1))        := by rfl
+        = n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, g u / u ^ ((p a b) + 1)) := by rfl
       _ ≥ n ^ (p a b) * (∑ u ∈ Finset.Ico (r i n) n, c₂ * g n / u ^ ((p a b) + 1)) := by
         gcongr with u hu
         rw [Finset.mem_Ico] at hu
@@ -724,16 +724,16 @@ lemma eventually_atTop_sumTransform_ge :
         rw [Set.mem_Icc]
         refine ⟨?_, by norm_cast; lia⟩
         calc c₁ * n ≤ r i n := by exact hn₁ i
-                  _ ≤ u := by exact_mod_cast hu'.1
+                  _ ≤ u := mod_cast hu'.1
       _ ≥ n ^ (p a b) * (∑ _u ∈ Finset.Ico (r i n) n, c₂ * g n / (r i n) ^ ((p a b) + 1)) := by
-        gcongr n^(p a b) * (Finset.Ico (r i n) n).sum (fun _ => c₂ * g n / ?_) with u hu
+        gcongr n ^ (p a b) * (Finset.Ico (r i n) n).sum (fun _ => c₂ * g n / ?_) with u hu
         · rw [Finset.mem_Ico] at hu
           have := calc 0 < r i n := hrpos_i
                       _ ≤ u := hu.1
           positivity
         · rw [Finset.mem_Ico] at hu
           exact rpow_le_rpow_of_nonpos (by positivity)
-            (by exact_mod_cast hu.1) (le_of_lt hp)
+            (mod_cast hu.1) (le_of_lt hp)
       _ ≥ n ^ p a b * #(Ico (r i n) n) • (c₂ * g n / r i n ^ (p a b + 1)) := by
           gcongr; exact Finset.card_nsmul_le_sum _ _ _ (fun x _ => by rfl)
       _ = n ^ p a b * #(Ico (r i n) n) * (c₂ * g n / r i n ^ (p a b + 1)) := by

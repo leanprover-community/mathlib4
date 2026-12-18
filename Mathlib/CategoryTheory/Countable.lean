@@ -5,15 +5,14 @@ Authors: Dagur Asgeirsson
 -/
 module
 
+public import Mathlib.Basic.Countable.Small
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.FinCategory.Basic
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Countable.Small
+
 /-!
 # Countable categories
 
 A category is countable in this sense if it has countably many objects and countably many morphisms.
-
 -/
 
 @[expose] public section
@@ -37,6 +36,9 @@ attribute [instance] CountableCategory.countableObj CountableCategory.countableH
 instance countableCategoryDiscreteOfCountable (J : Type*) [Countable J] :
     CountableCategory (Discrete J) where
 
+instance {J : Type u} [Countable J] [Category* J] [Quiver.IsThin J] : CountableCategory J :=
+  CountableCategory.mk inferInstance (fun _ _ ↦ ⟨fun _ ↦ 0, fun _ _ _ ↦ Subsingleton.elim _ _⟩)
+
 instance : CountableCategory ℕ where
 
 namespace CountableCategory
@@ -50,7 +52,7 @@ abbrev ObjAsType : Type :=
 instance : Countable (ObjAsType α) := Countable.of_equiv α (equivShrink.{0} α)
 
 instance {i j : ObjAsType α} : Countable (i ⟶ j) :=
-  CountableCategory.countableHom ((equivShrink.{0} α).symm i) _
+  Countable.of_equiv _ InducedCategory.homEquiv.symm
 
 instance : CountableCategory (ObjAsType α) where
 
@@ -58,7 +60,7 @@ instance : CountableCategory (ObjAsType α) where
 noncomputable def objAsTypeEquiv : ObjAsType α ≌ α :=
   (inducedFunctor (equivShrink.{0} α).symm).asEquivalence
 
-/-- A countable category `α` is equivalent to a *small* category with objects in `Type`. -/
+/-- A countable category `α` is equivalent to a _small_ category with objects in `Type`. -/
 def HomAsType := ShrinkHoms (ObjAsType α)
 
 instance : LocallySmall.{0} (ObjAsType α) where

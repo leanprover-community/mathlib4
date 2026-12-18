@@ -6,36 +6,45 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.Algebra.Module.ZLattice.Covolume
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.NumberField.EquivReindex
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.LinearAlgebra.Matrix.Permanent
+
 /-!
 # Number field discriminant
+
 This file defines the discriminant of a number field.
 
 ## Main result
 
 * `NumberField.abs_discr_gt_two`: **Hermite-Minkowski Theorem**. A nontrivial number field has
   discriminant greater than `2`.
-
 * `NumberField.finite_of_discr_bdd`: **Hermite Theorem**. Let `N` be an integer. There are only
   finitely many number fields (in some fixed extension of `ℚ`) of discriminant bounded by `N`.
 
+* `NumberField.discr_emod_four_eq_zero_or_one`: **Stickelberger's theorem**. The discriminant of a
+  number field is congruent to `0` or `1` modulo `4`.
+
 ## Tags
+
 number field, discriminant
 -/
 
-@[expose] public section
+public section
 
 -- TODO. Rewrite some of the FLT results on the discriminant using the definitions and results of
 -- this file
 
 namespace NumberField
 
-open Module NumberField NumberField.InfinitePlace Matrix
+open Module NumberField NumberField.InfinitePlace
+open Matrix hiding zpow_neg_one zpow_mul
 
 open scoped Real nonZeroDivisors
 
@@ -44,11 +53,24 @@ variable (K : Type*) [Field K] [NumberField K]
 open MeasureTheory MeasureTheory.Measure ZSpan NumberField.mixedEmbedding
   NumberField.InfinitePlace ENNReal NNReal Complex
 
+/-- The discriminant of `K` is the square of the determinant of the matrix of the embeddings
+applied to an integral basis. -/
+theorem discr_eq_det_embeddingsMatrixReindex_pow_two {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ (𝓞 K)) {E : Type*} [Field E] [Algebra ℚ E] [IsAlgClosed E]
+    (e : ι ≃ (K →ₐ[ℚ] E)) :
+    (discr K : E) = (Algebra.embeddingsMatrixReindex ℚ E (fun i ↦ (b i : K)) e).det ^ 2 := by
+  rw [← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, ← discr_eq_discr K b,
+    ← map_intCast (algebraMap ℚ E), ← eq_intCast (algebraMap ℤ ℚ),
+    ← Algebra.discr_localizationLocalization ℤ ℤ⁰ K]
+  congr with i
+  exact b.localizationLocalization_apply ℚ ℤ⁰ K i
+
 theorem discr_eq_basisMatrix_det_sq [DecidableEq (K →+* ℂ)] :
     discr K = (basisMatrix K).det ^ 2 := by
-  rw [← Rat.cast_intCast, coe_discr, basisMatrix_eq_embeddingsMatrixReindex,
-    ← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, ← (equivReindex K).symm_symm,
-    Algebra.discr_reindex, eq_ratCast]
+  rw [discr_eq_det_embeddingsMatrixReindex_pow_two _
+    ((RingOfIntegers.basis K).reindex (equivReindex K).symm) (RingHom.equivRatAlgHom K ℂ)]
+  congr
+  ext; simp
 
 open scoped ComplexConjugate ComplexOrder in
 theorem sign_discr :
@@ -69,6 +91,56 @@ theorem sign_discr :
   · rw [Int.sign_eq_neg_one_of_neg h, Odd.neg_one_pow]
     rwa [← Nat.not_even_iff_odd, ← this, Int.cast_nonneg_iff, not_le]
 
+/-- **Stickelberger's theorem**: the discriminant of a number field is congruent to `0` or `1`
+modulo `4`. -/
+theorem discr_emod_four_eq_zero_or_one : discr K % 4 = 0 ∨ discr K % 4 = 1 := by
+  rsuffices ⟨m, c, h⟩ : ∃ m c, discr K = m ^ 2 + 4 * c
+  · grind [Int.sq_emod_four]
+  let E := AlgebraicClosure ℚ
+  have e : Free.ChooseBasisIndex ℤ (𝓞 K) ≃ (K →ₐ[ℚ] E) :=
+    Fintype.equivOfCardEq <| by simp [← finrank_eq_card_chooseBasisIndex, RingOfIntegers.rank]
+  -- Let `M` be the matrix of the embeddings of `K` applied to an integral basis of `K`.
+  let M : Matrix _ _ (𝓞 E) :=
+    .of fun i j ↦ RingOfIntegers.mapRingHom (e j) (RingOfIntegers.basis K i)
+  have hM₀ : M.map (algebraMap (𝓞 E) E) =
+      Algebra.embeddingsMatrixReindex ℚ E (fun i ↦ (RingOfIntegers.basis K i : K)) e := by
+    ext
+    simp [M]
+  -- Then the discriminant of `K` is the square of the determinant of `M`.
+  have hM₁ : M.det ^ 2 = (discr K : 𝓞 E) := by
+    apply FaithfulSMul.algebraMap_injective (𝓞 E) E
+    rw [map_pow, RingHom.map_det, RingHom.mapMatrix_apply, hM₀,
+      ← discr_eq_det_embeddingsMatrixReindex_pow_two, map_intCast]
+  -- On the other hand, the permanent of `M` is Galois invariant, so it is an integer `m`.
+  obtain ⟨m, hm⟩ : M.permanent ∈ Set.range ((↑) : ℤ → 𝓞 E) := by
+    have hG : IsGaloisGroup Gal(E/ℚ) ℤ (𝓞 E) := .of_isFractionRing _ _ _ ℚ E
+    refine hG.isInvariant.isInvariant _ fun g ↦ ?_
+    apply FaithfulSMul.algebraMap_injective (𝓞 E) E
+    rw [algebraMap.smul', map_permanent, AlgEquiv.smul_def, hM₀, map_permanent, eq_comm,
+      ← Matrix.permanent_permute_rows (e.trans ((AlgEquiv.refl.arrowCongr g).trans e.symm))]
+    congr with _ _
+    simp
+  -- Since the determinant and the permanent are congruent modulo `2`, the result follows.
+  obtain ⟨c, hc⟩ : 4 ∣ discr K - m ^ 2 := by
+    have := dvd_sub_pow_of_dvd_sub M.two_dvd_det_sub_permanent 1
+    norm_num [hM₁, ← hm] at this
+    exact_mod_cast this
+  exact ⟨m, c, eq_add_of_sub_eq' hc⟩
+
+section rootDiscr
+
+/-- The root discriminant of a number field `K`. -/
+noncomputable def rootDiscr : ℝ :=
+  |discr K| ^ (finrank ℚ K : ℝ)⁻¹
+
+theorem rootDiscr_def : rootDiscr K = |discr K| ^ (finrank ℚ K : ℝ)⁻¹ := by
+  rw [rootDiscr]
+
+theorem rootDiscr_rat : rootDiscr ℚ = 1 := by
+  simp [rootDiscr_def]
+
+end rootDiscr
+
 open scoped Classical in
 theorem _root_.NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis :
     volume (fundamentalDomain (latticeBasis K)) =
@@ -77,8 +149,8 @@ theorem _root_.NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis 
     (canonicalEmbedding.latticeBasis K).indexEquiv (Pi.basisFun ℂ _)
   let e : (index K) ≃ Module.Free.ChooseBasisIndex ℤ (𝓞 K) := (indexEquiv K).trans f.symm
   let M := (mixedEmbedding.stdBasis K).toMatrix ((latticeBasis K).reindex e.symm)
-  let N := Algebra.embeddingsMatrixReindex ℚ ℂ (integralBasis K ∘ f.symm)
-    RingHom.equivRatAlgHom
+  let N := Algebra.embeddingsMatrixReindex ℚ ℂ
+    (fun i ↦ ((RingOfIntegers.basis K).reindex f i : K)) (RingHom.equivRatAlgHom K ℂ)
   suffices M.map ofRealHom = matrixToStdBasis K *
       (Matrix.reindex (indexEquiv K).symm (indexEquiv K).symm N).transpose by
     calc volume (fundamentalDomain (latticeBasis K))
@@ -87,22 +159,21 @@ theorem _root_.NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis 
           ((latticeBasis K).reindex e.symm), volume_fundamentalDomain_stdBasis, mul_one]
         rfl
       _ = ‖(matrixToStdBasis K).det * N.det‖₊ := by
-        rw [← nnnorm_real, ← ofRealHom_eq_coe, RingHom.map_det, RingHom.mapMatrix_apply, this,
+        rw [← nnNorm_real, ← ofRealHom_eq_coe, RingHom.map_det, RingHom.mapMatrix_apply, this,
           det_mul, det_transpose, det_reindex_self]
       _ = (2 : ℝ≥0∞)⁻¹ ^ Fintype.card {w : InfinitePlace K // IsComplex w} * sqrt ‖N.det ^ 2‖₊ := by
         have : ‖Complex.I‖₊ = 1 := by rw [← norm_toNNReal, norm_I, Real.toNNReal_one]
-        rw [det_matrixToStdBasis, nnnorm_mul, nnnorm_pow, nnnorm_mul, this, mul_one, nnnorm_inv,
+        rw [det_matrixToStdBasis, nnNorm_mul, nnNorm_pow, nnNorm_mul, this, mul_one, nnNorm_inv,
           coe_mul, ENNReal.coe_pow, ← norm_toNNReal, RCLike.norm_two, Real.toNNReal_ofNat,
-          coe_inv two_ne_zero, coe_ofNat, nnnorm_pow, NNReal.sqrt_sq]
+          coe_inv two_ne_zero, coe_ofNat, nnNorm_pow, NNReal.sqrt_sq]
       _ = (2 : ℝ≥0∞)⁻¹ ^ Fintype.card { w // IsComplex w } * NNReal.sqrt ‖discr K‖₊ := by
-        rw [← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, Algebra.discr_reindex,
-          ← coe_discr, map_intCast, ← Complex.nnnorm_intCast]
+        rw [← discr_eq_det_embeddingsMatrixReindex_pow_two, ← Complex.nnNorm_intCast]
   ext : 2
   dsimp only [M]
   rw [Matrix.map_apply, Basis.toMatrix_apply, Basis.coe_reindex, Function.comp_apply,
     Equiv.symm_symm, latticeBasis_apply, ← commMap_canonical_eq_mixed, Complex.ofRealHom_eq_coe,
     stdBasis_repr_eq_matrixToStdBasis_mul K _ (fun _ => rfl)]
-  rfl
+  simp [N, e, Matrix.mul_apply, Matrix.mulVec, dotProduct]
 
 open scoped Classical in
 theorem _root_.NumberField.mixedEmbedding.covolume_integerLattice :
@@ -111,7 +182,7 @@ theorem _root_.NumberField.mixedEmbedding.covolume_integerLattice :
   rw [ZLattice.covolume_eq_measure_fundamentalDomain _ _ (fundamentalDomain_integerLattice K),
     measureReal_def,
     volume_fundamentalDomain_latticeBasis, ENNReal.toReal_mul, ENNReal.toReal_pow,
-    ENNReal.toReal_inv, toReal_ofNat, ENNReal.coe_toReal, Real.coe_sqrt, coe_nnnorm,
+    ENNReal.toReal_inv, toReal_ofNat, ENNReal.coe_toReal, Real.coe_sqrt, coe_nnNorm,
     Int.norm_eq_abs]
 
 open scoped Classical in
@@ -123,12 +194,12 @@ theorem _root_.NumberField.mixedEmbedding.covolume_idealLattice (I : (Fractional
     measureReal_def,
     volume_fundamentalDomain_fractionalIdealLatticeBasis, volume_fundamentalDomain_latticeBasis,
     ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_inv, toReal_ofNat,
-    ENNReal.coe_toReal, Real.coe_sqrt, coe_nnnorm, Int.norm_eq_abs,
+    ENNReal.coe_toReal, Real.coe_sqrt, coe_nnNorm, Int.norm_eq_abs,
     ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (FractionalIdeal.absNorm_nonneg I.val)), mul_assoc]
 
 theorem exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
     ∃ a ∈ (I : FractionalIdeal (𝓞 K)⁰ K), a ≠ 0 ∧
-      |Algebra.norm ℚ (a : K)| ≤ FractionalIdeal.absNorm I.1 * (4 / π) ^ nrComplexPlaces K *
+      |Algebra.norm ℚ (a : K)| ≤ FractionalIdeal.absNorm I.val * (4 / π) ^ nrComplexPlaces K *
         (finrank ℚ K).factorial / (finrank ℚ K) ^ (finrank ℚ K) * Real.sqrt |discr K| := by
   classical
   -- The smallest possible value for `exists_ne_zero_mem_ideal_of_norm_le`
@@ -141,35 +212,35 @@ theorem exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr (I : (FractionalIdeal
       mul_one]
     · exact mul_ne_top (ne_of_lt (minkowskiBound_lt_top K I)) coe_ne_top
     · exact (Nat.cast_ne_zero.mpr (ne_of_gt finrank_pos))
-  convert exists_ne_zero_mem_ideal_of_norm_le K I h_le
+  convert! exists_ne_zero_mem_ideal_of_norm_le K I h_le
   rw [div_pow B, ← Real.rpow_natCast B, ← Real.rpow_mul (by positivity), div_mul_cancel₀ _
     (Nat.cast_ne_zero.mpr <| ne_of_gt finrank_pos), Real.rpow_one, mul_comm_div, mul_div_assoc']
   congr 1
   rw [eq_comm]
   calc
-    _ = FractionalIdeal.absNorm I.1 * (2 : ℝ)⁻¹ ^ nrComplexPlaces K * sqrt ‖discr K‖₊ *
+    _ = FractionalIdeal.absNorm I.val * (2 : ℝ)⁻¹ ^ nrComplexPlaces K * sqrt ‖discr K‖₊ *
           (2 : ℝ) ^ finrank ℚ K * ((2 : ℝ) ^ nrRealPlaces K * (π / 2) ^ nrComplexPlaces K /
             (Nat.factorial (finrank ℚ K)))⁻¹ := by
       simp_rw [minkowskiBound, convexBodySumFactor,
         volume_fundamentalDomain_fractionalIdealLatticeBasis,
         volume_fundamentalDomain_latticeBasis, toReal_mul, toReal_pow, toReal_inv, coe_toReal,
         toReal_ofNat, mixedEmbedding.finrank, mul_assoc]
-      rw [ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (FractionalIdeal.absNorm_nonneg I.1))]
+      rw [ENNReal.toReal_ofReal (Rat.cast_nonneg.mpr (FractionalIdeal.absNorm_nonneg I.val))]
       simp_rw [NNReal.coe_inv, NNReal.coe_div, NNReal.coe_mul, NNReal.coe_pow, NNReal.coe_div,
         coe_real_pi, NNReal.coe_ofNat, NNReal.coe_natCast]
-    _ = FractionalIdeal.absNorm I.1 * (2 : ℝ) ^ (finrank ℚ K - nrComplexPlaces K - nrRealPlaces K +
-          nrComplexPlaces K : ℤ) * Real.sqrt ‖discr K‖ * Nat.factorial (finrank ℚ K) *
-            π⁻¹ ^ (nrComplexPlaces K) := by
+    _ = FractionalIdeal.absNorm I.val * (2 : ℝ) ^ (finrank ℚ K - nrComplexPlaces K -
+          nrRealPlaces K + nrComplexPlaces K : ℤ) * Real.sqrt ‖discr K‖ *
+            Nat.factorial (finrank ℚ K) * π⁻¹ ^ (nrComplexPlaces K) := by
       simp_rw [inv_div, div_eq_mul_inv, mul_inv, ← zpow_neg_one, ← zpow_natCast, mul_zpow,
-        ← zpow_mul, neg_one_mul, mul_neg_one, neg_neg, Real.coe_sqrt, coe_nnnorm, sub_eq_add_neg,
+        ← zpow_mul, neg_one_mul, mul_neg_one, neg_neg, Real.coe_sqrt, coe_nnNorm, sub_eq_add_neg,
         zpow_add₀ (two_ne_zero : (2 : ℝ) ≠ 0)]
       ring
-    _ = FractionalIdeal.absNorm I.1 * (2 : ℝ) ^ (2 * nrComplexPlaces K : ℤ) * Real.sqrt ‖discr K‖ *
-          Nat.factorial (finrank ℚ K) * π⁻¹ ^ (nrComplexPlaces K) := by
+    _ = FractionalIdeal.absNorm I.val * (2 : ℝ) ^ (2 * nrComplexPlaces K : ℤ) *
+          Real.sqrt ‖discr K‖ * Nat.factorial (finrank ℚ K) * π⁻¹ ^ (nrComplexPlaces K) := by
       congr
       rw [← card_add_two_mul_card_eq_rank, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
       ring
-    _ = FractionalIdeal.absNorm I.1 * (4 / π) ^ nrComplexPlaces K * (finrank ℚ K).factorial *
+    _ = FractionalIdeal.absNorm I.val * (4 / π) ^ nrComplexPlaces K * (finrank ℚ K).factorial *
           Real.sqrt |discr K| := by
       rw [Int.norm_eq_abs, zpow_mul, show (2 : ℝ) ^ (2 : ℤ) = 4 by norm_cast, div_pow,
         inv_eq_one_div, div_pow, one_pow, zpow_natCast]
@@ -182,7 +253,7 @@ theorem exists_ne_zero_mem_ringOfIntegers_of_norm_le_mul_sqrt_discr :
   obtain ⟨_, h_mem, h_nz, h_nm⟩ := exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr K ↑1
   obtain ⟨a, rfl⟩ := (FractionalIdeal.mem_one_iff _).mp h_mem
   refine ⟨a, ne_zero_of_map h_nz, ?_⟩
-  simp_rw [Units.val_one, FractionalIdeal.absNorm_one, Rat.cast_one, one_mul] at h_nm
+  simp_rw [Units.val_one, map_one, Rat.cast_one, one_mul] at h_nm
   exact h_nm
 
 /--
@@ -251,7 +322,7 @@ theorem abs_discr_ge (h : 1 < finrank ℚ K) :
           convert (mul_le_mul h_m this (by positivity) (by positivity)) using 1
           field
       refine le_trans (le_of_eq (by simp [field]; norm_num)) (one_add_mul_le_pow ?_ (2 * m))
-      exact le_trans (by norm_num : (-2 : ℝ) ≤ 0) (by positivity)
+      exact le_trans (by simp : (-2 : ℝ) ≤ 0) (by positivity)
 
 /-- **Hermite-Minkowski Theorem**. A nontrivial number field has discriminant greater than `2`. -/
 theorem abs_discr_gt_two (h : 1 < finrank ℚ K) : 2 < |discr K| := by
@@ -306,7 +377,7 @@ theorem finite_of_finite_generating_set {p : IntermediateField ℚ A → Prop}
   refine Set.finite_coe_iff.mp <| Finite.of_injective
     (fun ⟨F, hF⟩ ↦ (⟨(h F hF).choose, (h F hF).choose_spec.1⟩ : T)) (fun _ _ h_eq ↦ ?_)
   rw [Subtype.ext_iff, Subtype.ext_iff]
-  convert congr_arg (ℚ⟮·⟯) (Subtype.mk_eq_mk.mp h_eq)
+  convert congr(ℚ⟮$(Subtype.mk_eq_mk.mp h_eq)⟯)
   all_goals exact (h _ (Subtype.mem _)).choose_spec.2
 
 variable (N : ℕ)
@@ -356,12 +427,12 @@ theorem minkowskiBound_lt_boundOfDiscBdd : minkowskiBound K ↑1 < boundOfDiscBd
     simp_rw [boundOfDiscBdd, add_tsub_cancel_right, lt_add_iff_pos_right, zero_lt_one]
   refine lt_of_le_of_lt ?_ (coe_lt_coe.mpr this)
   rw [minkowskiBound, volume_fundamentalDomain_fractionalIdealLatticeBasis, boundOfDiscBdd,
-    add_tsub_cancel_right, Units.val_one, FractionalIdeal.absNorm_one, Rat.cast_one,
+    add_tsub_cancel_right, Units.val_one, map_one, Rat.cast_one,
     ENNReal.ofReal_one, one_mul, mixedEmbedding.finrank, volume_fundamentalDomain_latticeBasis,
     coe_mul, ENNReal.coe_pow, coe_ofNat, show sqrt N = (1 : ℝ≥0∞) * sqrt N by rw [one_mul]]
   gcongr
   · exact pow_le_one₀ (by positivity) (by simp)
-  · rwa [← NNReal.coe_le_coe, coe_nnnorm, Int.norm_eq_abs, ← Int.cast_abs,
+  · rwa [← NNReal.coe_le_coe, coe_nnNorm, Int.norm_eq_abs, ← Int.cast_abs,
       NNReal.coe_natCast, ← Int.cast_natCast, Int.cast_le]
   · exact one_le_two
   · exact rank_le_rankOfDiscrBdd hK
@@ -386,14 +457,14 @@ theorem finite_of_discr_bdd_of_isReal :
   -- The bound on the Minkowski bound
   let B := boundOfDiscBdd N
   -- The bound on the coefficients of the generating polynomials
-  let C := Nat.ceil ((max B 1) ^ D *  Nat.choose D (D / 2))
+  let C := Nat.ceil ((max B 1) ^ D * Nat.choose D (D / 2))
   refine finite_of_finite_generating_set A _ (bUnion_roots_finite (algebraMap ℤ A) D
       (Set.finite_Icc (-C : ℤ) C)) (fun ⟨K, hK₀⟩ ⟨hK₁, hK₂⟩ ↦ ?_)
   -- We now need to prove that each field is generated by an element of the union of the root set
   simp_rw [Set.mem_iUnion]
   -- this is purely an optimization
   have : CharZero K := SubsemiringClass.instCharZero K
-  haveI : NumberField K := @NumberField.mk _ _ inferInstance hK₀
+  have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀, hw₀⟩ := hK₁
   suffices minkowskiBound K ↑1 < (convexBodyLTFactor K) * B by
     obtain ⟨x, hx₁, hx₂⟩ := exists_primitive_element_lt_of_isReal K hw₀ this
@@ -441,7 +512,7 @@ theorem finite_of_discr_bdd_of_isComplex :
   simp_rw [Set.mem_iUnion]
   -- this is purely an optimization
   have : CharZero K := SubsemiringClass.instCharZero K
-  haveI : NumberField K := @NumberField.mk _ _ inferInstance hK₀
+  have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀, hw₀⟩ := hK₁
   suffices minkowskiBound K ↑1 < (convexBodyLT'Factor K) * boundOfDiscBdd N by
     obtain ⟨x, hx₁, hx₂⟩ := exists_primitive_element_lt_of_isComplex K hw₀ this
@@ -484,7 +555,7 @@ theorem _root_.NumberField.finite_of_discr_bdd :
   rintro ⟨K, hK₀⟩ hK₁
   -- this is purely an optimization
   have : CharZero K := SubsemiringClass.instCharZero K
-  haveI : NumberField K := @NumberField.mk _ _ inferInstance hK₀
+  have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀⟩ := (inferInstance : Nonempty (InfinitePlace K))
   by_cases hw₀ : IsReal w₀
   · apply Set.mem_union_left

@@ -5,6 +5,7 @@ Authors: Simon Hudon
 -/
 module
 
+public import Batteries.Data.Except
 public import Mathlib.Logic.Equiv.Defs
 
 /-!
@@ -12,11 +13,11 @@ public import Mathlib.Logic.Equiv.Defs
 
 ## Attributes
 
-* ext
-* functor_norm
-* monad_norm
+* `ext`
+* `functor_norm`
+* `monad_norm`
 
-## Implementation Details
+## Implementation notes
 
 Set of rewrite rules and automation for monads in general and
 `ReaderT`, `StateT`, `ExceptT` and `OptionT` in particular.
@@ -33,7 +34,6 @@ and use regular `functor_norm` rules as well.
 ## Tags
 
 functor, applicative, monad, simp
-
 -/
 
 @[expose] public section

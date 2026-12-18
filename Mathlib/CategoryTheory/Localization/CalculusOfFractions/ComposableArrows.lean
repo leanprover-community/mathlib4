@@ -11,13 +11,12 @@ public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
 /-! # Essential surjectivity of the functor induced on composable arrows
 
 Assuming that `L : C ⥤ D` is a localization functor for a class of morphisms `W`
-that has a calculus of left *or* right fractions, we show in this file
+that has a calculus of left _or_ right fractions, we show in this file
 that the functor `L.mapComposableArrows n : ComposableArrows C n ⥤ ComposableArrows D n`
 is essentially surjective for any `n : ℕ`.
-
 -/
 
-@[expose] public section
+public section
 
 namespace CategoryTheory
 
@@ -28,6 +27,7 @@ variable {C D : Type*} [Category* C] [Category* D] (L : C ⥤ D) (W : MorphismPr
 
 open ComposableArrows
 
+attribute [local implicit_reducible] Nat.mod in
 lemma essSurj_mapComposableArrows_of_hasRightCalculusOfFractions
     [W.HasRightCalculusOfFractions] (n : ℕ) :
     (L.mapComposableArrows n).EssSurj where
@@ -44,7 +44,8 @@ lemma essSurj_mapComposableArrows_of_hasRightCalculusOfFractions
         ((L.objObjPreimageIso Z).hom ≫ f ≫ (e.app 0).inv)
       refine ⟨Y'.precomp f'.f,
         ⟨isoMkSucc (isoOfHom L W _ f'.hs ≪≫ L.objObjPreimageIso Z) e ?_⟩⟩
-      dsimp at hf' ⊢
+      rw [Iso.app_inv] at hf'
+      dsimp
       simp [← cancel_mono (e.inv.app 0), hf']
 
 lemma essSurj_mapComposableArrows [W.HasLeftCalculusOfFractions] (n : ℕ) :

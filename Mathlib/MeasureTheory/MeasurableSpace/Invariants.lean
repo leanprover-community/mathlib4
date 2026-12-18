@@ -6,13 +6,15 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+
 /-!
 # σ-algebra of sets invariant under a self-map
 
 In this file we define `MeasurableSpace.invariants (f : α → α)`
 to be the σ-algebra of sets `s : Set α` such that
-- `s` is measurable w.r.t. the canonical σ-algebra on `α`;
-- and `f ⁻ˢ' s = s`.
+
+* `s` is measurable w.r.t. the canonical σ-algebra on `α`;
+* and `f ⁻¹' s = s`.
 -/
 
 @[expose] public section
@@ -24,11 +26,14 @@ namespace MeasurableSpace
 
 variable {α : Type*}
 
-/-- Given a self-map `f : α → α`,
+/--
+Given a self-map `f : α → α`,
 `invariants f` is the σ-algebra of measurable sets that are invariant under `f`.
 
 A set `s` is `(invariants f)`-measurable
-iff it is measurable w.r.t. the canonical σ-algebra on `α` and `f ⁻¹' s = s`. -/
+iff it is measurable w.r.t. the canonical σ-algebra on `α` and `f ⁻¹' s = s`.
+-/
+@[instance_reducible]
 def invariants [m : MeasurableSpace α] (f : α → α) : MeasurableSpace α :=
   { m ⊓ ⟨fun s ↦ f ⁻¹' s = s, by simp, by simp, fun f hf ↦ by simp [hf]⟩ with
     MeasurableSet' := fun s ↦ MeasurableSet[m] s ∧ f ⁻¹' s = s }
@@ -55,7 +60,7 @@ theorem le_invariants_iterate (f : α → α) (n : ℕ) :
     invariants f ≤ invariants (f^[n]) := by
   induction n with
   | zero => simp [invariants_le]
-  | succ n ihn => exact le_trans (le_inf ihn le_rfl) (inf_le_invariants_comp _ _)
+  | succ n ihn => exact le_trans (le_inf le_rfl ihn) (inf_le_invariants_comp _ _)
 
 variable {β : Type*} [MeasurableSpace β]
 
@@ -70,7 +75,7 @@ theorem measurable_invariants_of_semiconj {fa : α → α} {fb : β → β} {g :
 theorem comp_eq_of_measurable_invariants {f : α → α} {g : α → β} [MeasurableSingletonClass β]
     (h : Measurable[invariants f] g) : g ∘ f = g := by
   funext x
-  suffices x ∈ f⁻¹' (g⁻¹' {g x}) by simpa
+  suffices x ∈ f ⁻¹' g ⁻¹' {g x} by simpa
   rw [(h <| measurableSet_singleton (g x)).2, Set.mem_preimage, Set.mem_singleton_iff]
 
 end MeasurableSpace

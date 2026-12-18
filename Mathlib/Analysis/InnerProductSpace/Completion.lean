@@ -5,7 +5,7 @@ Authors: Zhouhang Zhou, Sébastien Gouëzel, Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.Analysis.Normed.Module.Completion
 
 /-!
@@ -15,11 +15,11 @@ We show that the separation quotient and the completion of an inner product spac
 product spaces.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
-variable {𝕜 E F : Type*} [RCLike 𝕜]
+variable {𝕜 E : Type*} [RCLike 𝕜]
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
@@ -82,8 +82,8 @@ protected theorem continuous_inner :
   exact (isDenseInducing_toCompl E).extend_Z_bilin (isDenseInducing_toCompl E) this
 
 @[fun_prop]
-protected theorem Continuous.inner {α : Type*} [TopologicalSpace α] {f g : α → Completion E}
-    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : α => ⟪f x, g x⟫) :=
+protected theorem Continuous.inner {X : Type*} [TopologicalSpace X] {f g : X → Completion E}
+    (hf : Continuous f) (hg : Continuous g) : Continuous (fun x : X => ⟪f x, g x⟫) :=
   UniformSpace.Completion.continuous_inner.comp (hf.prodMk hg :)
 
 instance innerProductSpace : InnerProductSpace 𝕜 (Completion E) where
@@ -100,7 +100,7 @@ instance innerProductSpace : InnerProductSpace 𝕜 (Completion E) where
   smul_left x y c :=
     Completion.induction_on₂ x y
       (isClosed_eq (Continuous.inner (continuous_fst.const_smul c) continuous_snd)
-        ((continuous_mul_left _).comp (by fun_prop)))
+        ((continuous_const_mul _).comp (by fun_prop)))
       fun a b => by simp only [← coe_smul c a, inner_coe, inner_smul_left]
 
 end UniformSpace.Completion

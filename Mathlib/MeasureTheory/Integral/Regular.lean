@@ -6,7 +6,8 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.Topology.UrysohnsLemma
+
+import Mathlib.Topology.UrysohnsLemma
 
 /-!
 # Integrals of continuous functions with respect to regular measures
@@ -16,7 +17,7 @@ in terms of the integral of continuous functions equal to 1 on the compact set, 
 of the open set respectively.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set MeasureTheory Measure
 

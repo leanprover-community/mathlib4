@@ -16,17 +16,16 @@ This file develops some additional material on ordered monoids.
 
 @[expose] public section
 
-
 open Function
 
 universe u
 
-variable {α : Type u} {β : Type*} [CommMonoid α] [PartialOrder α]
+variable {α : Type u} {β : Type*} [CommMonoid α] [Preorder α]
 
 /-- Pullback an `IsOrderedMonoid` under an injective map. -/
 @[to_additive /-- Pullback an `IsOrderedAddMonoid` under an injective map. -/]
 lemma Function.Injective.isOrderedMonoid [IsOrderedMonoid α] [CommMonoid β]
-    [PartialOrder β] (f : β → α) (mul : ∀ x y, f (x * y) = f x * f y)
+    [Preorder β] (f : β → α) (mul : ∀ x y, f (x * y) = f x * f y)
     (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) :
     IsOrderedMonoid β where
   mul_le_mul_left a b ab c := le.1 <| by rw [mul, mul]; grw [le.2 ab]
@@ -42,7 +41,7 @@ lemma StrictMono.isOrderedMonoid [IsOrderedMonoid α] [CommMonoid β] [LinearOrd
 @[to_additive Function.Injective.isOrderedCancelAddMonoid
     /-- Pullback an `IsOrderedCancelAddMonoid` under an injective map. -/]
 lemma Function.Injective.isOrderedCancelMonoid [IsOrderedCancelMonoid α] [CommMonoid β]
-    [PartialOrder β]
+    [Preorder β]
     (f : β → α) (mul : ∀ x y, f (x * y) = f x * f y)
     (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) :
     IsOrderedCancelMonoid β where
@@ -76,3 +75,7 @@ See also `OrderIso.mulRight` when working in an ordered group. -/
 def OrderEmbedding.mulRight {α : Type*} [Mul α] [LinearOrder α]
     [MulRightStrictMono α] (m : α) : α ↪o α :=
   OrderEmbedding.ofStrictMono (fun n => n * m) mul_left_strictMono
+
+instance (priority := low) IsDiscreteOrder.toIsOrderedAddMonoid {M : Type*} [PartialOrder M]
+    [IsDiscreteOrder M] [AddCommMonoid M] : IsOrderedAddMonoid M where
+  add_le_add_left _ _ hab _ := by rw [eq_of_le hab]

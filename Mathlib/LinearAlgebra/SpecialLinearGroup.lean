@@ -5,10 +5,6 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.LinearAlgebra.Determinant
-public import Mathlib.LinearAlgebra.Dual.Basis
-public import Mathlib.LinearAlgebra.Matrix.Dual
-public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
 /-!
@@ -28,6 +24,7 @@ We provide `SpecialLinearGroup.toLinearEquiv`: the canonical map
 from `SpecialLinearGroup R V` to `V ≃ₗ[R] V`, as a monoid hom.
 
 When `V` is free and finite over `R`, we define
+
 * `SpecialLinearGroup.dualMap`
 * `SpecialLinearGroup.baseChange`
 
@@ -37,7 +34,6 @@ and its variant
 `Matrix.SpecialLinearGroup.toLin_equiv`,
 from `Matrix.SpecialLinearGroup n R` to `SpecialLinearGroup R V`,
 associated with a finite basis of `V`.
-
 -/
 
 @[expose] public section
@@ -45,10 +41,12 @@ associated with a finite basis of `V`.
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
 variable (R V) in
-/-- The special linear group of a module.
+/--
+The special linear group of a module.
 
 This is only meaningful when the module is finite and free,
-for otherwise, it coincides with the group of linear equivalences. -/
+for otherwise, it coincides with the group of linear equivalences.
+-/
 abbrev SpecialLinearGroup := { u : V ≃ₗ[R] V // u.det = 1 }
 
 namespace SpecialLinearGroup
@@ -57,6 +55,7 @@ theorem det_eq_one (u : SpecialLinearGroup R V) :
     LinearMap.det (u : V →ₗ[R] V) = 1 := by
   simp [← LinearEquiv.coe_det, u.prop]
 
+/-- The coercion from `SpecialLinearGroup R V` to the function type `V → V` -/
 instance : CoeFun (SpecialLinearGroup R V) (fun _ ↦ V → V) where
   coe u x := u.val x
 
@@ -69,6 +68,7 @@ theorem ext (u v : SpecialLinearGroup R V) : (∀ x, u x = v x) → u = v :=
 
 section rankOne
 
+/-- If a free module has `Module.finrank` equal to `1`, then its special linear group is trivial. -/
 theorem subsingleton_of_finrank_eq_one [Module.Free R V] (d1 : Module.finrank R V = 1) :
     Subsingleton (SpecialLinearGroup R V) where
   allEq u v := by
@@ -77,7 +77,7 @@ theorem subsingleton_of_finrank_eq_one [Module.Free R V] (d1 : Module.finrank R 
     by_cases hx : x = 0
     · simp [hx]
     suffices ∀ (u : SpecialLinearGroup R V), (u : V →ₗ[R] V) = LinearMap.id by
-      simp only [LinearMap.ext_iff, LinearEquiv.coe_coe, LinearMap.id_coe, id_eq] at this
+      simp only [LinearMap.ext_iff, LinearEquiv.coe_toLinearMap, LinearMap.id_coe, id_eq] at this
       simp [this u, this v]
     intro u
     ext x
@@ -132,11 +132,11 @@ theorem coe_mk (A : V ≃ₗ[R] V) (h : A.det = 1) : ↑(⟨A, h⟩ : SpecialLin
   rfl
 
 @[simp]
-theorem coe_mul : (A * B : SpecialLinearGroup R V) = (A * B  : V ≃ₗ[R] V) :=
+theorem coe_mul : (A * B : SpecialLinearGroup R V) = (A * B : V ≃ₗ[R] V) :=
   rfl
 
 @[simp]
-theorem coe_div : (A / B : SpecialLinearGroup R V) = (A / B  : V ≃ₗ[R] V) :=
+theorem coe_div : (A / B : SpecialLinearGroup R V) = (A / B : V ≃ₗ[R] V) :=
   rfl
 
 @[simp]
@@ -167,27 +167,31 @@ theorem coe_dualMap
 
 end CoeLemmas
 
+/-- The special linear group of a module is a group. -/
 instance : Group (SpecialLinearGroup R V) := fast_instance%
   Function.Injective.group _ Subtype.coe_injective coe_one coe_mul coe_inv coe_div coe_pow coe_zpow
 
-/-- A version of `Matrix.toLin' A` that produces linear equivalences. -/
+/-- The coercion `SpecialLinearGroup R V → V ≃ₗ[R] V`, bundled as a monoid hom. -/
 def toLinearEquiv : SpecialLinearGroup R V →* V ≃ₗ[R] V where
   toFun A := A.val
   map_one' := coe_one
   map_mul' := coe_mul
 
-theorem toLinearEquiv_apply (A : SpecialLinearGroup R V) (v : V) :
+@[simp] lemma toLinearEquiv_apply (A : SpecialLinearGroup R V) (v : V) :
     A.toLinearEquiv v = A v :=
   rfl
 
+@[simp]
 theorem toLinearEquiv_to_linearMap (A : SpecialLinearGroup R V) :
     (SpecialLinearGroup.toLinearEquiv A) = (A : V →ₗ[R] V) :=
   rfl
 
+@[simp]
 theorem toLinearEquiv_symm_apply (A : SpecialLinearGroup R V) (v : V) :
     A.toLinearEquiv.symm v = A⁻¹ v :=
   rfl
 
+@[simp]
 theorem toLinearEquiv_symm_to_linearMap (A : SpecialLinearGroup R V) :
     A.toLinearEquiv.symm = ((A⁻¹ : SpecialLinearGroup R V) : V →ₗ[R] V) :=
   rfl
@@ -208,7 +212,7 @@ lemma coe_toGeneralLinearGroup_apply (u : SpecialLinearGroup R V) :
     u.toGeneralLinearGroup.val = u.toLinearEquiv := rfl
 
 lemma toGeneralLinearGroup_injective :
-    Function.Injective ⇑(toGeneralLinearGroup (R := R) (V := V)) :=  by
+    Function.Injective ⇑(toGeneralLinearGroup (R := R) (V := V)) := by
   simp [toGeneralLinearGroup, toLinearEquiv_injective]
 
 lemma mem_range_toGeneralLinearGroup_iff {u : LinearMap.GeneralLinearGroup R V} :
@@ -220,6 +224,20 @@ lemma mem_range_toGeneralLinearGroup_iff {u : LinearMap.GeneralLinearGroup R V} 
     exact v.prop
   · intro hu
     refine ⟨⟨u.toLinearEquiv, hu⟩, rfl⟩
+
+/-- The natural action of `SpecialLinearGroup R V` on `V`. -/
+instance : DistribMulAction (SpecialLinearGroup R V) V :=
+  DistribMulAction.compHom  _ (SpecialLinearGroup.toLinearEquiv)
+
+theorem _root_.SpecialLinearGroup.smul_def (g : SpecialLinearGroup R V) (v : V) :
+    g • v = g.toLinearEquiv • v := rfl
+
+theorem _root_.SpecialLinearGroup.toLinearEquiv_eq_coe (g : SpecialLinearGroup R V) :
+    g.toLinearEquiv = (g : V ≃ₗ[R] V) := rfl
+
+instance : SMulCommClass (SpecialLinearGroup R V) R V where
+  smul_comm g a v := by
+    simp [SpecialLinearGroup.smul_def]
 
 section baseChange
 
@@ -257,7 +275,6 @@ theorem congr_linearEquiv_coe_apply (e : V ≃ₗ[R] W) (f : SpecialLinearGroup 
     (congr_linearEquiv e f : W ≃ₗ[R] W) = e.symm ≪≫ₗ f ≪≫ₗ e :=
   rfl
 
-@[simp]
 theorem congr_linearEquiv_apply_apply (e : V ≃ₗ[R] W) (f : SpecialLinearGroup R V) (x : W) :
     congr_linearEquiv e f x = e (f (e.symm x)) :=
   rfl
@@ -290,9 +307,9 @@ def toLin'_equiv : SpecialLinearGroup n R ≃* _root_.SpecialLinearGroup R (n �
       by simp [← LinearEquiv.coe_det, u.prop]⟩
   left_inv A := Subtype.coe_injective <| by
     rw [← LinearEquiv.eq_symm_apply, LinearMap.toMatrix'_symm,
-      Matrix.SpecialLinearGroup.toLin'_to_linearMap]
-  right_inv u := Subtype.coe_injective <| by
-    simp [← LinearEquiv.toLinearMap_inj, Matrix.SpecialLinearGroup.toLin']
+      Matrix.SpecialLinearGroup.toLin'_to_linearMap, Matrix.toLin'_apply']
+  right_inv u := Subtype.coe_injective <| LinearEquiv.toLinearMap_injective <|
+    LinearMap.toMatrix'.symm_apply_apply _
   map_mul' A B := Subtype.coe_injective (by simp)
 
 /-- The isomorphism from `Matrix.SpecialLinearGroup n R`
@@ -398,7 +415,8 @@ noncomputable def centerEquivRootsOfUnity_invFun
       rw [mem_rootsOfUnity', max_eq_left hV] at hr
       simpa [← Subtype.val_inj, ← Units.val_inj]⟩
 
-open Classical in
+set_option backward.isDefEq.respectTransparency false in
+open scoped Classical in
 /-- The isomorphism between the roots of unity and the center of the special linear group. -/
 noncomputable def centerEquivRootsOfUnity :
     (Subgroup.center (SpecialLinearGroup R V)) ≃*
@@ -460,14 +478,13 @@ noncomputable def centerEquivRootsOfUnity :
     set Hg := (mem_center_iff.mp g.prop)
     set Hh := (mem_center_iff.mp h.prop)
     set Hgh := (mem_center_iff.mp (g * h).prop)
-    simp only [← Subtype.val_inj, ← Units.val_inj, IsUnit.unit_spec,
-      Units.val_mul]
+    simp only [← Subtype.val_inj, ← Units.val_inj, IsUnit.unit_spec, Units.val_mul]
     change Hgh.choose = Hg.choose * Hh.choose
     suffices (Hgh.choose • LinearMap.id : V →ₗ[R] V)
       = (Hg.choose • LinearMap.id) * (Hh.choose • LinearMap.id) by
       apply FaithfulSMul.eq_of_smul_eq_smul (α := V)
       intro x
-      simp  [mul_smul,
+      simp [mul_smul,
         ← mem_center_iff_spec (g * h).prop, ← mem_center_iff_spec h.prop,
         ← mem_center_iff_spec g.prop]
     simp [← Hgh.choose_spec.2, ← Hh.choose_spec.2, ← Hg.choose_spec.2]
@@ -514,9 +531,8 @@ section
 
 open Subgroup Matrix Matrix.SpecialLinearGroup
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
+variable {R : Type*} [CommRing R]
 
--- variable [Nontrivial R]
 variable {V : Type*} [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R V)
 
@@ -527,8 +543,9 @@ theorem centerCongr_toLin_equiv_trans_centerEquivRootsOfUnity_eq (g) :
       Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity g := by
   nontriviality R
   by_cases hV : Subsingleton V
-  · convert Eq.refl (1 : Rˣ) <;>
-    · apply rootsOfUnity.eq_one
+  · convert Eq.refl (1 : Rˣ)
+    all_goals
+      apply rootsOfUnity.eq_one
       rw [← Module.finrank_eq_zero_iff_of_free (R := R)] at hV
       simp only [hV, sup_eq_right, zero_le_one, ← Module.finrank_eq_card_basis b]
   · have hι : ¬ IsEmpty ι := fun hι ↦ hV (by
@@ -551,7 +568,7 @@ theorem centerCongr_toLin_equiv_trans_centerEquivRootsOfUnity_eq (g) :
     set g' := ((Subgroup.centerCongr (Matrix.SpecialLinearGroup.toLin_equiv b)) g)
     ext x
     have := centerEquivRootsOfUnity_apply_apply g' x
-    simp only [smul_def, Units.smul_def] at this
+    simp only [Subgroup.smul_def, Units.smul_def] at this
     simp only [LinearMap.smul_apply, LinearMap.id_coe, id_eq]
     rw [this, ← LinearEquiv.coe_toLinearMap, hgg',
       Matrix.SpecialLinearGroup.toLin_equiv.toLinearMap_eq,

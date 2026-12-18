@@ -5,22 +5,22 @@ Authors: Mario Carneiro
 -/
 module
 
-public meta import Batteries.Tactic.Exact
-public meta import Batteries.Tactic.Init
-public meta import Mathlib.Logic.Basic
 public meta import Mathlib.Util.AtomM
 public meta import Qq
+public import Batteries.Tactic.Exact
+public import Batteries.Tactic.Init
+public import Mathlib.Basic.Logic.Basic  -- shake: keep (Qq output dependency)
+public import Mathlib.Util.AtomM
 
 /-!
-
 # Intuitionistic tautology (`itauto`) decision procedure
 
 The `itauto` tactic will prove any intuitionistic tautology. It implements the well-known
 `G4ip` algorithm:
-[Dyckhoff, *Contraction-free sequent calculi for intuitionistic logic*][dyckhoff_1992].
+{cite "dyckhoff_1992"}[Dyckhoff 1992].
 
 All built in propositional connectives are supported: `True`, `False`, `And`, `Or`, `→`,
-`Not`, `Iff`, `Xor'`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
+`Not`, `Iff`, `Xor`, as well as `Eq` and `Ne` on propositions. Anything else, including definitions
 and predicate logical connectives (`∀` and `∃`), are not supported, and will have to be
 simplified or instantiated before calling this tactic.
 
@@ -72,9 +72,13 @@ The intuitionistic logic rules are separated into three groups:
 This covers the core algorithm, which only handles `True`, `False`, `And`, `Or`, and `→`.
 For `Iff` and `Eq`, we treat them essentially the same as `(p → q) ∧ (q → p)`, although we use
 a different `IProp` representation because we have to remember to apply different theorems during
-replay. For definitions like `Not` and `Xor'`, we just eagerly unfold them. (This could potentially
-cause a blowup issue for `Xor'`, but it isn't used very often anyway. We could add it to the `IProp`
+replay. For definitions like `Not` and `Xor`, we just eagerly unfold them. (This could potentially
+cause a blowup issue for `Xor`, but it isn't used very often anyway. We could add it to the `IProp`
 grammar if it matters.)
+
+## References
+
+* {cite "dyckhoff_1992"}[R. Dyckhoff, _Contraction-free sequent calculi for intuitionistic logic_]
 
 ## Tags
 
@@ -82,7 +86,6 @@ propositional logic, intuitionistic logic, decision procedure
 -/
 
 public meta section
-
 
 open Std (TreeMap TreeSet)
 
@@ -400,7 +403,8 @@ def whenOk : Bool → IProp → StateM Nat (Bool × Proof) → StateM Nat (Bool 
 
 mutual
 
-/-- The search phase, which deals with the level 3 rules, which are rules that are not validity
+/--
+The search phase, which deals with the level 3 rules, which are rules that are not validity
 preserving and so require proof search. One obvious one is the or-introduction rule: we prove
 `A ∨ B` by proving `A` or `B`, and we might have to try one and backtrack.
 
@@ -410,7 +414,8 @@ assumption), and `(A₁ → A₂) → C ⊢ B`. We decompose the double implicat
 prove `A₁ → A₂`, which can be written `A₂ → C, A₁ ⊢ A₂` (where we used `A₁` to simplify
 `(A₁ → A₂) → C`), and one to use the consequent, `C ⊢ B`. The search here is that there are
 potentially many implications to split like this, and we have to try all of them if we want to be
-complete. -/
+complete.
+-/
 partial def search (Γ : Context) (B : IProp) : StateM Nat (Bool × Proof) := do
   if let some p := Γ[B]? then return (true, p)
   fun n =>
@@ -434,7 +439,8 @@ partial def search (Γ : Context) (B : IProp) : StateM Nat (Bool × Proof) := do
     | r => r
   else ((false, .sorry), n)
 
-/-- The main prover. This receives a context of proven or assumed lemmas and a target proposition,
+/--
+The main prover. This receives a context of proven or assumed lemmas and a target proposition,
 and returns a proof or `none` (with state for the fresh variable generator).
 The intuitionistic logic rules are separated into three groups:
 
@@ -486,7 +492,7 @@ partial def reify (e : Q(Prop)) : AtomM IProp :=
   | ~q($a ∧ $b) => return .and (← reify a) (← reify b)
   | ~q($a ∨ $b) => return .or (← reify a) (← reify b)
   | ~q($a ↔ $b) => return .iff (← reify a) (← reify b)
-  | ~q(Xor' $a $b) => return .xor (← reify a) (← reify b)
+  | ~q(Xor $a $b) => return .xor (← reify a) (← reify b)
   | ~q(@Eq Prop $a $b) => return .eq (← reify a) (← reify b)
   | ~q(@Ne Prop $a $b) => return .not (.eq (← reify a) (← reify b))
   | e =>
@@ -634,7 +640,8 @@ partial def applyProof (g : MVarId) (Γ : NameMap Expr) (p : Proof) : MetaM Unit
     let (e, g) ← g.intro1; g.withContext do
       applyProof g (Γ.insert e.name (.fvar e)) (p.app (.hyp e.name))
 
-/-- A decision procedure for intuitionistic propositional logic.
+/--
+A decision procedure for intuitionistic propositional logic.
 
 * `useDec` will add `a ∨ ¬ a` to the context for every decidable atomic proposition `a`.
 * `useClassical` will allow `a ∨ ¬ a` to be added even if the proposition is not decidable,
@@ -698,19 +705,23 @@ def itautoCore (g : MVarId)
 
 open Elab Tactic
 
-/-- A decision procedure for intuitionistic propositional logic. Unlike `finish` and `tauto!` this
-tactic never uses the law of excluded middle (without the `!` option), and the proof search is
-tailored for this use case. (`itauto!` will work as a classical SAT solver, but the algorithm is
-not very good in this situation.)
+/-- `itauto` solves the main goal when it is a tautology of intuitionistic propositional logic.
+Unlike `grind` and `tauto!` this tactic never uses the law of excluded middle (without the `!`
+option), and the proof search is tailored for this use case. `itauto` is complete for intuitionistic
+propositional logic: it will solve any goal that is provable in this logic.
 
-```lean
+* `itauto [a, b]` will additionally attempt case analysis on `a` and `b` assuming that it can derive
+  `Decidable a` and `Decidable b`.
+* `itauto *` will case on all decidable propositions that it can find among the atomic propositions.
+* `itauto!` will work as a classical SAT solver, but the algorithm is not very good in this
+  situation.
+* `itauto! *` will case on all propositional atoms. _Warning:_ This can blow up the proof search, so
+  it should be used sparingly.
+
+Example:
+```code lean
 example (p : Prop) : ¬ (p ↔ ¬ p) := by itauto
 ```
-
-`itauto [a, b]` will additionally attempt case analysis on `a` and `b` assuming that it can derive
-`Decidable a` and `Decidable b`. `itauto *` will case on all decidable propositions that it can
-find among the atomic propositions, and `itauto! *` will case on all propositional atoms.
-*Warning:* This can blow up the proof search, so it should be used sparingly.
 -/
 syntax (name := itauto) "itauto" "!"? (" *" <|> (" [" term,* "]"))? : tactic
 
@@ -721,7 +732,7 @@ elab_rules : tactic
     let hs ← hs.getElems.mapM (Term.elabTermAndSynthesize · none)
     liftMetaTactic (itautoCore · true cl.isSome hs *> pure [])
 
-@[inherit_doc itauto] syntax (name := itauto!) "itauto!" (" *" <|> (" [" term,* "]"))? : tactic
+@[tactic_alt itauto] syntax (name := itauto!) "itauto!" (" *" <|> (" [" term,* "]"))? : tactic
 
 macro_rules
   | `(tactic| itauto!) => `(tactic| itauto !)

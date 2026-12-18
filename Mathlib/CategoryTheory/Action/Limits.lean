@@ -7,10 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.Transfer
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
-public import Mathlib.CategoryTheory.Linear.FunctorCategory
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Action.Basic
+public import Mathlib.CategoryTheory.Linear.FunctorCategory
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 /-!
 # Categorical properties of `Action V G`
@@ -19,6 +18,8 @@ We show:
 
 * When `V` has (co)limits so does `Action V G`.
 * When `V` is preadditive, linear, or abelian so is `Action V G`.
+* The forgetful functor `Action V G ⥤ V` preserves any (co)limit whose image in `V` exists,
+  and reflects all (co)limits.
 -/
 
 @[expose] public section
@@ -82,7 +83,7 @@ private lemma SingleObj.preservesLimit (F : C ⥤ SingleObj G ⥤ V)
   exact h
 
 /-- `F : C ⥤ Action V G` preserves the limit of some `K : J ⥤ C` if
-if it does after postcomposing with the forgetful functor `Action V G ⥤ V`. -/
+it does after postcomposing with the forgetful functor `Action V G ⥤ V`. -/
 lemma preservesLimit_of_preserves (F : C ⥤ Action V G) {J : Type*}
     [Category* J] (K : J ⥤ C)
     (h : PreservesLimit K (F ⋙ Action.forget V G)) : PreservesLimit K F := by
@@ -121,7 +122,7 @@ private lemma SingleObj.preservesColimit (F : C ⥤ SingleObj G ⥤ V)
   exact h
 
 /-- `F : C ⥤ Action V G` preserves the colimit of some `K : J ⥤ C` if
-if it does after postcomposing with the forgetful functor `Action V G ⥤ V`. -/
+it does after postcomposing with the forgetful functor `Action V G ⥤ V`. -/
 lemma preservesColimit_of_preserves (F : C ⥤ Action V G) {J : Type*}
     [Category* J] (K : J ⥤ C)
     (h : PreservesColimit K (F ⋙ Action.forget V G)) : PreservesColimit K F := by
@@ -290,7 +291,8 @@ instance : HasZeroMorphisms (Action V G) where
 
 instance forget_preservesZeroMorphisms : Functor.PreservesZeroMorphisms (forget V G) where
 
-instance forget₂_preservesZeroMorphisms [HasForget V] :
+instance forget₂_preservesZeroMorphisms {FV : V → V → Type*} {CV : V → Type*}
+    [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)] [ConcreteCategory V FV] :
     Functor.PreservesZeroMorphisms (forget₂ (Action V G) V) where
 
 instance functorCategoryEquivalence_preservesZeroMorphisms :
@@ -320,19 +322,21 @@ instance : SMul ℤ (X ⟶ Y) where
 @[simp] lemma add_hom (f g : X ⟶ Y) : (f + g).hom = f.hom + g.hom := rfl
 @[simp] lemma neg_hom (f : X ⟶ Y) : (-f).hom = -f.hom := rfl
 @[simp] lemma sub_hom (f g : X ⟶ Y) : (f - g).hom = f.hom - g.hom := rfl
-@[simp] lemma nsmul_hom (n : ℕ) (f : X ⟶ Y) : (n • f).hom = n • f.hom := rfl
-@[simp] lemma zsmul_hom (n : ℤ) (f : X ⟶ Y) : (n • f).hom = n • f.hom := rfl
+lemma nsmul_hom (n : ℕ) (f : X ⟶ Y) : (n • f).hom = n • f.hom := rfl
+lemma zsmul_hom (n : ℤ) (f : X ⟶ Y) : (n • f).hom = n • f.hom := rfl
 
 instance : Preadditive (Action V G) where
   homGroup X Y :=
     hom_injective.addCommGroup (M₂ := X.V ⟶ Y.V) _ zero_hom add_hom neg_hom sub_hom
       (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-  add_comp := by intros; ext; exact Preadditive.add_comp _ _ _ _ _ _
-  comp_add := by intros; ext; exact Preadditive.comp_add _ _ _ _ _ _
+  add_comp := by intros; ext; exact Preadditive.add_comp ..
+  comp_add := by intros; ext; exact Preadditive.comp_add ..
 
 instance forget_additive : Functor.Additive (forget V G) where
 
-instance forget₂_additive [HasForget V] : Functor.Additive (forget₂ (Action V G) V) where
+instance forget₂_additive {FV : V → V → Type*} {CV : V → Type*}
+    [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)] [ConcreteCategory V FV] :
+    Functor.Additive (forget₂ (Action V G) V) where
 
 instance functorCategoryEquivalence_additive :
     Functor.Additive (functorCategoryEquivalence V G).functor where
@@ -357,12 +361,14 @@ instance : Linear R (Action V G) where
       add_smul := by intros; ext; exact add_smul _ _ _
       smul_add := by intros; ext; exact smul_add _ _ _
       mul_smul := by intros; ext; exact mul_smul _ _ _ }
-  smul_comp := by intros; ext; exact Linear.smul_comp _ _ _ _ _ _
-  comp_smul := by intros; ext; exact Linear.comp_smul _ _ _ _ _ _
+  smul_comp := by intros; ext; exact Linear.smul_comp ..
+  comp_smul := by intros; ext; exact Linear.comp_smul ..
 
 instance forget_linear : Functor.Linear R (forget V G) where
 
-instance forget₂_linear [HasForget V] : Functor.Linear R (forget₂ (Action V G) V) where
+instance forget₂_linear {FV : V → V → Type*} {CV : V → Type*}
+    [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)] [ConcreteCategory V FV] :
+    Functor.Linear R (forget₂ (Action V G) V) where
 
 instance functorCategoryEquivalence_linear :
     Functor.Linear R (functorCategoryEquivalence V G).functor where

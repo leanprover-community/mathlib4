@@ -23,7 +23,7 @@ the sense of SGA 1 VI 5.1. This means that for any morphism `φ' : a' ⟶ b` lyi
 a unique morphism `τ : a' ⟶ a` lying over `𝟙 R`, such that `φ' = τ ≫ φ`.
 
 `IsStronglyCartesian p f φ` expresses that `φ` is a strongly Cartesian morphism lying over `f` with
-respect to `p`, see <https://stacks.math.columbia.edu/tag/02XK>.
+respect to `p`, see {url}`https://stacks.math.columbia.edu/tag/02XK`.
 
 ## Implementation
 
@@ -34,7 +34,8 @@ difference between the two is that the latter is more flexible with respect to n
 equalities.
 
 ## References
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
+
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 * [Stacks: Fibred Categories](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -178,17 +179,19 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [IsStronglyCartesian p f φ]
 
-/-- The universal property of a strongly Cartesian morphism.
+/--
+The universal property of a strongly Cartesian morphism.
 
 This lemma is more flexible with respect to non-definitional equalities than the field
-`universal_property'` of `IsStronglyCartesian`. -/
+`universal_property'` of `IsStronglyCartesian`.
+-/
 lemma universal_property {R' : 𝒮} {a' : 𝒳} (g : R' ⟶ R) (f' : R' ⟶ S) (hf' : f' = g ≫ f)
     (φ' : a' ⟶ b) [IsHomLift p f' φ'] : ∃! χ : a' ⟶ a, IsHomLift p g χ ∧ χ ≫ φ = φ' := by
   subst_hom_lift p f' φ'; clear a b R S
   have : p.IsHomLift (g ≫ f) φ' := (hf' ▸ inferInstance)
   apply IsStronglyCartesian.universal_property' f
 
-instance isCartesian_of_isStronglyCartesian [p.IsStronglyCartesian f φ] : p.IsCartesian f φ where
+instance isCartesian_of_isStronglyCartesian : p.IsCartesian f φ where
   universal_property := fun φ' => universal_property p f φ (𝟙 R) f (by simp) φ'
 
 section
@@ -359,7 +362,7 @@ lemma isIso_of_base_isIso (φ : a ⟶ b) [IsStronglyCartesian p f φ] [IsIso f] 
   have inv_hom : φ' ≫ φ = 𝟙 b := fac p (p.map φ) φ _ (𝟙 b)
   refine ⟨?_, inv_hom⟩
   -- We will now show that `φ ≫ φ' = 𝟙 a` by showing that `(φ ≫ φ') ≫ φ = 𝟙 a ≫ φ`.
-  have h₁ : IsHomLift p (𝟙 (p.obj a)) (φ  ≫ φ') := by
+  have h₁ : IsHomLift p (𝟙 (p.obj a)) (φ ≫ φ') := by
     rw [← IsIso.hom_inv_id (p.map φ)]
     apply IsHomLift.comp
   apply IsStronglyCartesian.ext p (p.map φ) φ (𝟙 (p.obj a))
@@ -390,7 +393,7 @@ instance domainUniqueUpToIso_inv_isHomLift (h : f' = g.hom ≫ f) (φ : a ⟶ b)
 instance domainUniqueUpToIso_hom_isHomLift (h : f' = g.hom ≫ f) (φ : a ⟶ b) (φ' : a' ⟶ b)
     [IsStronglyCartesian p f φ] [IsStronglyCartesian p f' φ'] :
     IsHomLift p g.inv (domainIsoOfBaseIso p h φ φ').inv := by
-  haveI : p.IsHomLift ((fun x ↦ g.inv ≫ x) (g.hom ≫ f)) φ := by
+  have : p.IsHomLift ((fun x ↦ g.inv ≫ x) (g.hom ≫ f)) φ := by
     simpa using IsCartesian.toIsHomLift
   simpa using IsStronglyCartesian.map_isHomLift p f' φ' (congrArg (g.inv ≫ ·) h.symm) φ
 

@@ -5,7 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.Basic
 public import Mathlib.CategoryTheory.Types.Basic
 
 /-!
@@ -28,10 +27,10 @@ that when `w₁ = w₀`, it is equivalent to saying that the corresponding cocon
 in a categorical sense is a colimit.
 
 ## TODO
+
 * refactor `DirectedSystem` and the construction of colimits in `Type`
   by using `Functor.ColimitType`.
 * add a similar API for limits in `Type`?
-
 -/
 
 @[expose] public section
@@ -67,11 +66,11 @@ variable {F}
 @[simp]
 lemma ι_naturality_apply (c : CoconeTypes.{w₁} F) {j j' : J} (f : j ⟶ j') (x : F.obj j) :
     c.ι j' (F.map f x) = c.ι j x :=
-  congr_fun (c.ι_naturality f) x
+  congr($(c.ι_naturality f) x)
 
 /-- Given `c : F.CoconeTypes` and a map `φ : c.pt → T`, this is
 the cocone for `F` obtained by postcomposition with `φ`. -/
-@[simps -fullyApplied]
+@[simps -fullyApplied, implicit_reducible]
 def postcomp (c : CoconeTypes.{w₁} F) {T : Type w₂} (φ : c.pt → T) :
     F.CoconeTypes where
   pt := T
@@ -79,7 +78,7 @@ def postcomp (c : CoconeTypes.{w₁} F) {T : Type w₂} (φ : c.pt → T) :
 
 /-- The cocone for `G : J ⥤ Type w₀'` that is deduced from a cocone for `F : J ⥤ Type w₀`
 and a natural map `G.obj j → F.obj j` for all `j : J`. -/
-@[simps -fullyApplied]
+@[simps -fullyApplied, implicit_reducible]
 def precompose (c : CoconeTypes.{w₁} F) {G : J ⥤ Type w₀'} (app : ∀ j, G.obj j → F.obj j)
     (naturality : ∀ {j j'} (f : j ⟶ j'), app j' ∘ G.map f = F.map f ∘ app j) :
     CoconeTypes.{w₁} G where
@@ -90,7 +89,7 @@ def precompose (c : CoconeTypes.{w₁} F) {G : J ⥤ Type w₀'} (app : ∀ j, G
 
 /-- Given `F : J ⥤ w₀`, `c : F.CoconeTypes` and `G : J' ⥤ J`, this is
 the induced cocone in `(G ⋙ F).CoconeTypes`. -/
-@[simps]
+@[simps, implicit_reducible]
 def precomp (c : CoconeTypes.{w₁} F) {J' : Type*} [Category* J'] (G : J' ⥤ J) :
     CoconeTypes.{w₁} (G ⋙ F) where
   pt := c.pt
@@ -114,8 +113,14 @@ def ιColimitType (j : J) (x : F.obj j) : F.ColimitType :=
 
 lemma ιColimitType_eq_iff {j j' : J} (x : F.obj j) (y : F.obj j') :
     F.ιColimitType j x = F.ιColimitType j' y ↔
-      Relation.EqvGen F.ColimitTypeRel ⟨j, x⟩ ⟨ j', y⟩ :=
+      Relation.EqvGen F.ColimitTypeRel ⟨j, x⟩ ⟨j', y⟩ :=
   Quot.eq
+
+lemma ιColimitType_eq_of_map_eq_map {j j' : J} (x : F.obj j) (y : F.obj j')
+    {k : J} (f : j ⟶ k) (f' : j' ⟶ k) (H : F.map f x = F.map f' y) :
+    F.ιColimitType j x = F.ιColimitType j' y :=
+  (ιColimitType_eq_iff ..).mpr (.trans _ _ _ (.rel _ ⟨k, F.map f x⟩ ⟨f, rfl⟩)
+    (.symm _ _ (.rel _ _ ⟨f', H⟩)))
 
 lemma ιColimitType_jointly_surjective (t : F.ColimitType) :
     ∃ j x, F.ιColimitType j x = t := by
@@ -128,13 +133,13 @@ lemma ιColimitType_map {j j' : J} (f : j ⟶ j') (x : F.obj j) :
   (Quot.sound ⟨f, rfl⟩).symm
 
 /-- The cocone corresponding to `F.ColimitType`. -/
-@[simps -fullyApplied]
+@[simps -fullyApplied, implicit_reducible]
 def coconeTypes : F.CoconeTypes where
   pt := F.ColimitType
   ι j := F.ιColimitType j
 
 /-- A heterogeneous universe version of the universal property of the colimit is
-satisfied by `F.ColimitType` together the maps `F.ιColimitType j`. -/
+satisfied by `F.ColimitType` together with the maps `F.ιColimitType j`. -/
 def descColimitType (c : F.CoconeTypes) : F.ColimitType → c.pt :=
   Quot.lift (fun ⟨j, x⟩ ↦ c.ι j x) (by rintro _ _ ⟨_, _⟩; aesop)
 
@@ -173,7 +178,7 @@ variable {c} (hc : c.IsColimit)
 
 include hc
 
-/-- Given `F : J ⥤ Type w₀`, and `c : F.CoconeTypes` a cocone that is colimit,
+/-- Given `F : J ⥤ Type w₀`, and `c : F.CoconeTypes` a cocone that is a colimit,
 this is the equivalence `F.ColimitType ≃ c.pt`. -/
 @[simps! apply]
 noncomputable def equiv : F.ColimitType ≃ c.pt :=
@@ -194,7 +199,7 @@ lemma funext {T : Type w₂} {f g : c.pt → T}
     (h : ∀ j, f.comp (c.ι j) = g.comp (c.ι j)) : f = g := by
   funext y
   obtain ⟨j, x, rfl⟩ := hc.ι_jointly_surjective y
-  exact congr_fun (h j) x
+  congrm $(h j) x
 
 lemma exists_desc (c' : CoconeTypes.{w₂} F) :
     ∃ (f : c.pt → c'.pt), ∀ (j : J), f.comp (c.ι j) = c'.ι j :=
@@ -214,7 +219,7 @@ lemma fac (c' : CoconeTypes.{w₂} F) (j : J) :
 @[simp]
 lemma fac_apply (c' : CoconeTypes.{w₂} F) (j : J) (x : F.obj j) :
     hc.desc c' (c.ι j x) = c'.ι j x :=
-  congr_fun (hc.fac c' j) x
+  congr($(hc.fac c' j) x)
 
 lemma of_equiv {c' : CoconeTypes.{w₂} F} (e : c.pt ≃ c'.pt)
     (he : ∀ j x, c'.ι j x = e (c.ι j x)) : c'.IsColimit where
@@ -260,7 +265,7 @@ variable {c}
 lemma fac_apply (hc : IsColimitCore.{w₂} c)
     (c' : CoconeTypes.{w₂} F) (j : J) (x : F.obj j) :
     hc.desc c' (c.ι j x) = c'.ι j x :=
-  congr_fun (hc.fac c' j) x
+  congr($(hc.fac c' j) x)
 
 /-- Any structure `IsColimitCore.{max w₂ w₃} c` can be
 lowered to `IsColimitCore.{w₂} c` -/
@@ -275,7 +280,7 @@ def down (hc : IsColimitCore.{max w₂ w₃} c) :
     suffices Equiv.ulift.{w₃}.invFun.comp f =
         Equiv.ulift.invFun.comp g by
       ext x
-      simpa using congr_fun this x
+      simpa using congr($this x)
     exact hc.funext (fun j ↦ by simp [Function.comp_assoc, h])
 
 /-- A colimit cocone for `F : J ⥤ Type w₀` induces a colimit cocone
@@ -292,7 +297,7 @@ def precompose (hc : IsColimitCore.{w₂} c)
   funext {T f g} h := hc.funext (fun j ↦ by
     ext x
     obtain ⟨y, rfl⟩ := (e j).surjective x
-    exact congr_fun (h j) y)
+    congrm $(h j) y)
 
 end IsColimitCore
 

@@ -8,12 +8,13 @@ module
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.RingTheory.Nilpotent.Lemmas
 
+import Mathlib.Data.Fintype.Order
+
 /-!
 # Nilpotent maps on finite modules
-
 -/
 
-@[expose] public section
+public section
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
@@ -44,8 +45,8 @@ theorem isNilpotent_transpose_iff :
 
 theorem isNilpotent_iff :
     IsNilpotent A ↔ ∀ v, ∃ n : ℕ, A ^ n *ᵥ v = 0 := by
-  simp_rw [← isNilpotent_toLin'_iff, Module.End.isNilpotent_iff_of_finite, ← toLin'_pow,
-    toLin'_apply]
+  simp_rw [← isNilpotent_mulVecLin_iff, Module.End.isNilpotent_iff_of_finite, ← mulVecLin_pow,
+    mulVecLin_apply]
 
 theorem isNilpotent_iff_forall_row :
     IsNilpotent A ↔ ∀ i, ∃ n : ℕ, (A ^ n).row i = 0 := by

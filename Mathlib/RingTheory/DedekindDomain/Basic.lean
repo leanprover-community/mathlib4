@@ -6,6 +6,7 @@ Authors: Kenji Nakagawa, Anne Baanen, Filippo A. E. Nuccio
 module
 
 public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 
 /-!
@@ -16,10 +17,10 @@ as a Noetherian integrally closed commutative ring (domain) of Krull dimension a
 
 ## Main definitions
 
-- `IsDedekindRing` defines a Dedekind ring as a commutative ring that is
+* `IsDedekindRing` defines a Dedekind ring as a commutative ring that is
   Noetherian, integrally closed in its field of fractions and has Krull dimension at most one.
   `isDedekindRing_iff` shows that this does not depend on the choice of field of fractions.
-- `IsDedekindDomain` defines a Dedekind domain as a Dedekind ring that is a domain.
+* `IsDedekindDomain` defines a Dedekind domain as a Dedekind ring that is a domain.
 
 ## Implementation notes
 
@@ -36,17 +37,16 @@ to add a `(h : ¬ IsField A)` assumption whenever this is explicitly needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [J. Neukirch, *Algebraic Number Theory*][Neukirch1992]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 
 ## Tags
 
 dedekind domain, dedekind ring
 -/
 
-@[expose] public section
-
+public section
 
 variable (R A K : Type*) [CommRing R] [CommRing A] [Field K]
 
@@ -62,37 +62,56 @@ theorem Ideal.IsPrime.isMaximal {R : Type*} [CommRing R] [DimensionLEOne R]
     {p : Ideal R} (h : p.IsPrime) (hp : p ≠ ⊥) : p.IsMaximal :=
   DimensionLEOne.maximalOfPrime hp h
 
-namespace Ring
+theorem Ideal.mem_minimalPrimes_of_ne_bot {R : Type*} [CommRing R] [Ring.DimensionLEOne R]
+    {p q : Ideal R} [q.IsPrime] (hp : p ≠ ⊥) (hpq : p ≤ q) : q ∈ p.minimalPrimes :=
+  ⟨⟨‹_›, hpq⟩, fun r ⟨hr1, hr2⟩ h ↦
+    ((hr1.isMaximal (ne_bot_of_le_ne_bot hp hr2)).eq_of_le Ideal.IsPrime.ne_top' h).ge⟩
 
-instance DimensionLEOne.principal_ideal_ring [IsDomain A] [IsPrincipalIdealRing A] :
+namespace Ring.DimensionLEOne
+
+instance principal_ideal_ring [IsDomain A] [IsPrincipalIdealRing A] :
     DimensionLEOne A where
   maximalOfPrime := fun nonzero _ =>
     IsPrime.to_maximal_ideal nonzero
 
-theorem DimensionLEOne.isIntegralClosure (B : Type*) [CommRing B] [IsDomain B] [Nontrivial R]
-    [Algebra R A] [Algebra R B] [Algebra B A] [IsScalarTower R B A] [IsIntegralClosure B R A]
-    [DimensionLEOne R] : DimensionLEOne B where
+theorem of_isIntegral (B : Type*) [CommRing B] [IsDomain B] [Nontrivial R]
+    [Algebra R B] [Algebra.IsIntegral R B] [DimensionLEOne R] :
+    DimensionLEOne B where
   maximalOfPrime := fun {p} ne_bot _ =>
-    IsIntegralClosure.isMaximal_of_isMaximal_comap (R := R) A p
-      (Ideal.IsPrime.isMaximal inferInstance (IsIntegralClosure.comap_ne_bot A ne_bot))
+    IsIntegral.isMaximal_of_isMaximal_under p
+      (Ideal.IsPrime.isMaximal inferInstance (IsIntegral.under_ne_bot R ne_bot))
 
-nonrec instance DimensionLEOne.integralClosure [Nontrivial R] [IsDomain A] [Algebra R A]
-    [DimensionLEOne R] : DimensionLEOne (integralClosure R A) :=
-  DimensionLEOne.isIntegralClosure R A (integralClosure R A)
+nonrec instance integralClosure [Nontrivial R] [IsDomain A] [Algebra R A] [DimensionLEOne R] :
+    DimensionLEOne (integralClosure R A) :=
+  DimensionLEOne.of_isIntegral R (integralClosure R A)
 
 variable {R}
 
-theorem DimensionLEOne.not_lt_lt [Ring.DimensionLEOne R] (p₀ p₁ p₂ : Ideal R) [hp₁ : p₁.IsPrime]
+theorem not_lt_lt [Ring.DimensionLEOne R] (p₀ p₁ p₂ : Ideal R) [hp₁ : p₁.IsPrime]
     [hp₂ : p₂.IsPrime] : ¬(p₀ < p₁ ∧ p₁ < p₂)
   | ⟨h01, h12⟩ => h12.ne ((hp₁.isMaximal (bot_le.trans_lt h01).ne').eq_of_le hp₂.ne_top h12.le)
 
-theorem DimensionLEOne.eq_bot_of_lt [Ring.DimensionLEOne R] (p P : Ideal R) [p.IsPrime]
-    [P.IsPrime] (hpP : p < P) : p = ⊥ :=
+theorem eq_bot_of_lt [Ring.DimensionLEOne R] (p P : Ideal R) [p.IsPrime] [P.IsPrime] (hpP : p < P) :
+    p = ⊥ :=
   by_contra fun hp0 => not_lt_lt ⊥ p P ⟨Ne.bot_lt hp0, hpP⟩
 
-end Ring
+variable {A} in
+theorem of_ringEquiv [hA : Ring.DimensionLEOne A] (e : R ≃+* A) : Ring.DimensionLEOne R where
+  maximalOfPrime {P} hP_ne hP_prime := by
+    rw [← Ideal.map_comap_eq_self_of_equiv e.symm P,
+      Ideal.isMaximal_map_iff_of_bijective _ e.symm.bijective]
+    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime (e.symm : A →+* R))
+    rwa [comap_symm, ne_eq, Ideal.map_eq_bot_iff_of_injective]
+    exact e.injective
 
-/-- A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
+-- TODO: replace `Ring.DimensionLEOne` with `Ring.KrullDimLE`.
+instance (priority := low) {R : Type*} [CommRing R] [Ring.DimensionLEOne R] : Ring.KrullDimLE 1 R :=
+  .mk₁' fun _ hI hI' ↦ hI'.isMaximal hI
+
+end Ring.DimensionLEOne
+
+/--
+A Dedekind ring is a commutative ring that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
 This is exactly `IsDedekindDomain` minus the `IsDomain` hypothesis.
@@ -101,7 +120,7 @@ The integral closure condition is independent of the choice of field of fraction
 use `isDedekindRing_iff` to prove `IsDedekindRing` for a given `fraction_map`.
 -/
 class IsDedekindRing : Prop
-  extends IsNoetherian A A, DimensionLEOne A, IsIntegralClosure A A (FractionRing A)
+  extends IsNoetherianRing A, DimensionLEOne A, IsIntegralClosure A A (FractionRing A)
 
 /-- An integral domain is a Dedekind domain if and only if it is
 Noetherian, has dimension ≤ 1, and is integrally closed in a given fraction field.
@@ -117,22 +136,23 @@ theorem isDedekindRing_iff (K : Type*) [CommRing K] [Algebra A K] [IsFractionRin
 /-- A Dedekind domain is an integral domain that is Noetherian, integrally closed, and
 has Krull dimension at most one.
 
-This is definition 3.2 of [Neukirch1992].
+This is definition 3.2 of {cite "Neukirch1992"}[Neukirch 1992].
 
 This is exactly `IsDedekindRing` plus the `IsDomain` hypothesis.
 
 The integral closure condition is independent of the choice of field of fractions:
 use `isDedekindDomain_iff` to prove `IsDedekindDomain` for a given `fraction_map`.
 
-This is the default implementation, but there are equivalent definitions,
-`IsDedekindDomainDvr` and `IsDedekindDomainInv`.
+See also `isDedekindDomain_iff_isDiscreteValuationRing_atPrime` and
+`isDedekindDomain_iff_mul_inv_cancel`.
 -/
 class IsDedekindDomain : Prop
   extends IsDomain A, IsDedekindRing A
 
 attribute [instance 90] IsDedekindDomain.toIsDomain
 
-/-- Make a Dedekind domain from a Dedekind ring given that it is a domain.
+/--
+Make a Dedekind domain from a Dedekind ring given that it is a domain.
 
 `IsDedekindRing` and `IsDedekindDomain` form a cycle in the typeclass hierarchy:
 `IsDedekindRing R + IsDomain R` imply `IsDedekindDomain R`, which implies `IsDedekindRing R`.
@@ -163,6 +183,7 @@ variable {R} in
 theorem IsLocalRing.primesOver_eq [IsLocalRing A] [IsDedekindDomain A] [Algebra R A]
     [FaithfulSMul R A] [Module.Finite R A] {p : Ideal R} [p.IsMaximal] (hp0 : p ≠ ⊥) :
     Ideal.primesOver p A = {IsLocalRing.maximalIdeal A} := by
+  have : IsDomain R := .of_faithfulSMul R A
   refine Set.eq_singleton_iff_nonempty_unique_mem.mpr ⟨?_, fun P hP ↦ ?_⟩
   · obtain ⟨w', hmax, hover⟩ := exists_maximal_ideal_liesOver_of_isIntegral (S := A) p
     exact ⟨w', hmax.isPrime, hover⟩

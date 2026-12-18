@@ -8,19 +8,18 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Cartesian
 
 /-!
-
 # Fibered categories
 
 This file defines what it means for a functor `p : 𝒳 ⥤ 𝒮` to be (pre)fibered.
 
 ## Main definitions
 
-- `IsPreFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
-This means that any morphism in the base `𝒮` can be lifted to a Cartesian morphism in `𝒳`.
+* `IsPreFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
+  This means that any morphism in the base `𝒮` can be lifted to a Cartesian morphism in `𝒳`.
 
-- `IsFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
-This means that it is prefibered, and that the composition of any two Cartesian morphisms is
-Cartesian.
+* `IsFibered p` expresses `𝒳` is fibered over `𝒮` via a functor `p : 𝒳 ⥤ 𝒮`, as in SGA VI.6.1.
+  This means that it is prefibered, and that the composition of any two Cartesian morphisms is
+  Cartesian.
 
 In the literature one often sees the notion of a fibered category defined as the existence of
 strongly Cartesian morphisms lying over any given morphism in the base. This is equivalent to the
@@ -35,8 +34,8 @@ when wanting to apply this condition, it is recommended to instead use the lemma
 equalities.
 
 ## References
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
 
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 -/
 
 @[expose] public section
@@ -45,13 +44,15 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Functor Category IsHomLift
+open CategoryTheory.Functor Category IsHomLift
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
-/-- Definition of a prefibered category.
+/--
+Definition of a prefibered category.
 
-See SGA 1 VI.6.1. -/
+See SGA 1 VI.6.1.
+-/
 class Functor.IsPreFibered (p : 𝒳 ⥤ 𝒮) : Prop where
   exists_isCartesian' {a : 𝒳} {R : 𝒮} (f : R ⟶ p.obj a) : ∃ (b : 𝒳) (φ : b ⟶ a), IsCartesian p f φ
 
@@ -59,9 +60,11 @@ protected lemma IsPreFibered.exists_isCartesian (p : 𝒳 ⥤ 𝒮) [p.IsPreFibe
     (ha : p.obj a = S) (f : R ⟶ S) : ∃ (b : 𝒳) (φ : b ⟶ a), IsCartesian p f φ := by
   subst ha; exact IsPreFibered.exists_isCartesian' f
 
-/-- Definition of a fibered category.
+/--
+Definition of a fibered category.
 
-See SGA 1 VI.6.1. -/
+See SGA 1 VI.6.1.
+-/
 class Functor.IsFibered (p : 𝒳 ⥤ 𝒮) : Prop extends IsPreFibered p where
   comp {R S T : 𝒮} (f : R ⟶ S) (g : S ⟶ T) {a b c : 𝒳} (φ : a ⟶ b) (ψ : b ⟶ c)
     [IsCartesian p f φ] [IsCartesian p g ψ] : IsCartesian p (f ≫ g) (φ ≫ ψ)
@@ -95,7 +98,7 @@ end Functor.IsPreFibered
 
 namespace Functor.IsFibered
 
-open IsCartesian IsPreFibered
+open IsCartesian Functor.IsPreFibered
 
 /-- In a fibered category, any Cartesian morphism is strongly Cartesian. -/
 instance isStronglyCartesian_of_isCartesian (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {R S : 𝒮} (f : R ⟶ S)
@@ -130,7 +133,7 @@ lemma isStronglyCartesian_of_exists_isCartesian (p : 𝒳 ⥤ 𝒮) (h : ∀ (a 
   -- Let `ψ` be a Cartesian arrow lying over `g`
   obtain ⟨a', ψ, hψ⟩ := h _ _ (p.map φ)
   -- Let `τ' : c ⟶ a'` be the map induced by the universal property of `ψ`
-  let τ' := IsStronglyCartesian.map p (p.map φ) ψ (f':= g ≫ p.map φ) rfl φ'
+  let τ' := IsStronglyCartesian.map p (p.map φ) ψ (f' := g ≫ p.map φ) rfl φ'
   -- Let `Φ : a' ≅ a` be natural isomorphism induced between `φ` and `ψ`.
   let Φ := domainUniqueUpToIso p (p.map φ) φ ψ
   -- The map induced by `φ` will be `τ' ≫ Φ.hom`

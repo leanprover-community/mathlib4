@@ -17,11 +17,10 @@ This file contains results on the behavior of ultrametrics in products of ultram
 
 * `Pi.instIsUltrametricDist`: a product of ultrametric spaces is ultrametric.
 
-
 ultrametric, nonarchimedean
 -/
 
-@[expose] public section
+public section
 
 instance Pi.instIsUltrametricDist {ι : Type*} {X : ι → Type*} [Fintype ι]
     [(i : ι) → PseudoMetricSpace (X i)] [(i : ι) → IsUltrametricDist (X i)] :

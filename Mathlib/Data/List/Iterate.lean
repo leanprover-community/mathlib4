@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Data.List.Defs
-public import Mathlib.Data.Set.Function
 
 /-!
 # iterate
@@ -15,7 +14,7 @@ public import Mathlib.Data.Set.Function
 Proves various lemmas about `List.iterate`.
 -/
 
-@[expose] public section
+public section
 
 variable {α : Type*}
 
@@ -40,6 +39,11 @@ theorem getElem_iterate (f : α → α) (a : α) (n : ℕ) (i : Nat) (h : i < (i
   (getElem_eq_iff _).2 <| getElem?_iterate _ _ _ _ <| by rwa [length_iterate] at h
 
 @[simp]
+theorem getLast_iterate (f : α → α) (a : α) (n : ℕ) (h) :
+    (iterate f a n).getLast h = f^[n - 1] a := by
+  simp [getLast_eq_getElem]
+
+@[simp]
 theorem mem_iterate {f : α → α} {a : α} {n : ℕ} {b : α} :
     b ∈ iterate f a n ↔ ∃ m < n, b = f^[m] a := by
   simp [List.mem_iff_get, Fin.exists_iff, eq_comm (b := b)]
@@ -53,7 +57,8 @@ theorem iterate_add (f : α → α) (a : α) (m n : ℕ) :
     iterate f a (m + n) = iterate f a m ++ iterate f (f^[m] a) n := by
   induction m generalizing a with
   | zero => simp
-  | succ n ih => rw [iterate, add_right_comm, iterate, ih, Nat.iterate, cons_append]
+  | succ n ih =>
+    rw [iterate, add_right_comm, iterate, ih, Function.iterate_succ_apply, cons_append]
 
 theorem take_iterate (f : α → α) (a : α) (m n : ℕ) :
     take m (iterate f a n) = iterate f a (min m n) := by

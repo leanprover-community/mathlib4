@@ -8,14 +8,11 @@ module
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Group.Basic
 public import Mathlib.Algebra.Order.Ring.Defs
-public import Mathlib.Data.Int.Cast.Basic
 public import Mathlib.Order.Interval.Set.Basic
-public import Mathlib.Logic.Pairwise
 
-/-! ### Lemmas about arithmetic operations and intervals. -/
+/-! # Lemmas about arithmetic operations and intervals -/
 
-@[expose] public section
-
+public section
 
 variable {α : Type*}
 
@@ -27,22 +24,21 @@ variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] {a c d : α}
 
 /-! `inv_mem_Ixx_iff`, `sub_mem_Ixx_iff` -/
 
-
 @[to_additive]
 theorem inv_mem_Icc_iff : a⁻¹ ∈ Set.Icc c d ↔ a ∈ Set.Icc d⁻¹ c⁻¹ :=
-  and_comm.trans <| and_congr inv_le' le_inv'
+  and_comm.trans <| and_congr inv_le le_inv
 
 @[to_additive]
 theorem inv_mem_Ico_iff : a⁻¹ ∈ Set.Ico c d ↔ a ∈ Set.Ioc d⁻¹ c⁻¹ :=
-  and_comm.trans <| and_congr inv_lt' le_inv'
+  and_comm.trans <| and_congr inv_lt le_inv
 
 @[to_additive]
 theorem inv_mem_Ioc_iff : a⁻¹ ∈ Set.Ioc c d ↔ a ∈ Set.Ico d⁻¹ c⁻¹ :=
-  and_comm.trans <| and_congr inv_le' lt_inv'
+  and_comm.trans <| and_congr inv_le lt_inv
 
 @[to_additive]
 theorem inv_mem_Ioo_iff : a⁻¹ ∈ Set.Ioo c d ↔ a ∈ Set.Ioo d⁻¹ c⁻¹ :=
-  and_comm.trans <| and_congr inv_lt' lt_inv'
+  and_comm.trans <| and_congr inv_lt lt_inv
 
 end OrderedCommGroup
 
@@ -145,7 +141,7 @@ theorem nonempty_Ico_sdiff {x dx y dy : α} (h : dy < dx) (hx : 0 < dx) :
 
 end LinearOrderedAddCommGroup
 
-/-! ### Lemmas about disjointness of translates of intervals -/
+/-! ## Lemmas about disjointness of translates of intervals -/
 
 open scoped Function -- required for scoped `on` notation
 section PairwiseDisjoint
@@ -231,11 +227,13 @@ theorem pairwise_disjoint_Ico_intCast :
     Pairwise (Disjoint on fun n : ℤ => Ico (n : α) (n + 1)) := by
   simpa only [zero_add] using pairwise_disjoint_Ico_add_intCast (0 : α)
 
-theorem pairwise_disjoint_Ioo_intCast : Pairwise (Disjoint on fun n : ℤ => Ioo (n : α) (n + 1)) :=
-  by simpa only [zero_add] using pairwise_disjoint_Ioo_add_intCast (0 : α)
+theorem pairwise_disjoint_Ioo_intCast :
+    Pairwise (Disjoint on fun n : ℤ => Ioo (n : α) (n + 1)) := by
+  simpa only [zero_add] using pairwise_disjoint_Ioo_add_intCast (0 : α)
 
-theorem pairwise_disjoint_Ioc_intCast : Pairwise (Disjoint on fun n : ℤ => Ioc (n : α) (n + 1)) :=
-  by simpa only [zero_add] using pairwise_disjoint_Ioc_add_intCast (0 : α)
+theorem pairwise_disjoint_Ioc_intCast :
+    Pairwise (Disjoint on fun n : ℤ => Ioc (n : α) (n + 1)) := by
+  simpa only [zero_add] using pairwise_disjoint_Ioc_add_intCast (0 : α)
 
 end OrderedRing
 

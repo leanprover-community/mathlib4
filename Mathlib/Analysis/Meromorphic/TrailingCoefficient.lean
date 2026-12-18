@@ -25,7 +25,9 @@ variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {f g : 𝕜 → E} {x : 𝕜}
 
-open Filter Topology
+open Filter
+
+open scoped Topology
 
 variable (f x) in
 /--
@@ -196,10 +198,28 @@ lemma meromorphicTrailingCoeffAt_congr_nhdsNE {f₁ f₂ : 𝕜 → E} (h : f₁
 ## Behavior under Arithmetic Operations
 -/
 
+/-- Taking the negative commutes with taking `meromorphicTrailingCoeffAt`. -/
+@[to_fun meromorphicTrailingCoeffAt_fun_neg]
+theorem meromorphicTrailingCoeffAt_neg {f : 𝕜 → E} :
+    meromorphicTrailingCoeffAt (-f) x = -meromorphicTrailingCoeffAt f x := by
+  by_cases h₁ : ¬ MeromorphicAt f x
+  · aesop
+  rw [not_not] at h₁
+  by_cases h₂ : meromorphicOrderAt f x = ⊤
+  · simp_all [← meromorphicOrderAt_neg]
+  obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff h₁).1 h₂
+  rw [h₁g.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE h₂g h₃g]
+  rw [AnalyticAt.meromorphicTrailingCoeffAt_of_eq_nhdsNE (g := -g)]
+  · simp
+  · fun_prop
+  · filter_upwards [h₃g] with a ha
+    simp [ha, ← meromorphicOrderAt_neg]
+
 /--
 If `f₁` and `f₂` have unequal order at `x`, then the trailing coefficient of `f₁ + f₂` at `x` is the
 trailing coefficient of the function with the lowest order.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_add_eq_left_of_lt]
 theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_left_of_lt {f₁ f₂ : 𝕜 → E}
     (hf₂ : MeromorphicAt f₂ x) (h : meromorphicOrderAt f₁ x < meromorphicOrderAt f₂ x) :
     meromorphicTrailingCoeffAt (f₁ + f₂) x = meromorphicTrailingCoeffAt f₁ x := by
@@ -236,9 +256,22 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_left_of_lt {f₁ f₂ : 
   tauto
 
 /--
+If `f₁` and `f₂` have unequal order at `x`, then the trailing coefficient of `f₁ - f₂` at `x` is the
+trailing coefficient of the function with the lowest order.
+-/
+@[to_fun meromorphicTrailingCoeffAt_fun_sub_eq_left_of_lt]
+theorem MeromorphicAt.meromorphicTrailingCoeffAt_sub_eq_left_of_lt {f₁ f₂ : 𝕜 → E}
+    (hf₂ : MeromorphicAt f₂ x) (h : meromorphicOrderAt f₁ x < meromorphicOrderAt f₂ x) :
+    meromorphicTrailingCoeffAt (f₁ - f₂) x = meromorphicTrailingCoeffAt f₁ x := by
+  rw [sub_eq_add_neg]
+  apply MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_left_of_lt (by fun_prop)
+  rwa [← meromorphicOrderAt_neg]
+
+/--
 If `f₁` and `f₂` have equal order at `x` and if their trailing coefficients do not cancel, then the
 trailing coefficient of `f₁ + f₂` at `x` is the sum of the trailing coefficients.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_add_eq_add]
 theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_add {f₁ f₂ : 𝕜 → E}
     (hf₁ : MeromorphicAt f₁ x) (hf₂ : MeromorphicAt f₂ x)
     (h₁ : meromorphicOrderAt f₁ x = meromorphicOrderAt f₂ x)
@@ -252,9 +285,9 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_add {f₁ f₂ : 𝕜 �
     filter_upwards [meromorphicOrderAt_eq_top_iff.1 h₁f₁]
     simp
   -- General case
-  lift meromorphicOrderAt f₁ x to ℤ using (by aesop) with n₁ hn₁
+  lift meromorphicOrderAt f₁ x to ℤ using (by lia -filterFacts) with n₁ hn₁
   obtain ⟨g₁, h₁g₁, h₂g₁, h₃g₁⟩ := (meromorphicOrderAt_eq_int_iff hf₁).1 hn₁.symm
-  lift meromorphicOrderAt f₂ x to ℤ using (by aesop) with n₂ hn₂
+  lift meromorphicOrderAt f₂ x to ℤ using (by lia -filterFacts) with n₂ hn₂
   obtain ⟨g₂, h₁g₂, h₂g₂, h₃g₂⟩ := (meromorphicOrderAt_eq_int_iff hf₂).1 hn₂.symm
   rw [WithTop.coe_eq_coe, h₁g₁.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE h₂g₁ h₃g₁,
     h₁g₂.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE h₂g₂ h₃g₂] at *
@@ -265,8 +298,25 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_add {f₁ f₂ : 𝕜 �
     (by simp_all) τ₀]
 
 /--
+If `f₁` and `f₂` have equal order at `x` and if their trailing coefficients do not cancel, then the
+trailing coefficient of `f₁ - f₂` at `x` is the sum of the trailing coefficients.
+-/
+@[to_fun meromorphicTrailingCoeffAt_fun_sub_eq_sub]
+theorem MeromorphicAt.meromorphicTrailingCoeffAt_sub_eq_sub {f₁ f₂ : 𝕜 → E}
+    (hf₁ : MeromorphicAt f₁ x) (hf₂ : MeromorphicAt f₂ x)
+    (h₁ : meromorphicOrderAt f₁ x = meromorphicOrderAt f₂ x)
+    (h₂ : meromorphicTrailingCoeffAt f₁ x - meromorphicTrailingCoeffAt f₂ x ≠ 0) :
+    meromorphicTrailingCoeffAt (f₁ - f₂) x
+      = meromorphicTrailingCoeffAt f₁ x - meromorphicTrailingCoeffAt f₂ x := by
+  rw [sub_eq_add_neg, hf₁.meromorphicTrailingCoeffAt_add_eq_add (by fun_prop)]
+  · rw [meromorphicTrailingCoeffAt_neg, sub_eq_add_neg]
+  · rwa [← meromorphicOrderAt_neg]
+  · rwa [meromorphicTrailingCoeffAt_neg, ← sub_eq_add_neg]
+
+/--
 The trailing coefficient of a scalar product is the scalar product of the trailing coefficients.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_smul]
 lemma MeromorphicAt.meromorphicTrailingCoeffAt_smul {f₁ : 𝕜 → 𝕜} {f₂ : 𝕜 → E}
     (hf₁ : MeromorphicAt f₁ x) (hf₂ : MeromorphicAt f₂ x) :
     meromorphicTrailingCoeffAt (f₁ • f₂) x =
@@ -290,6 +340,7 @@ lemma MeromorphicAt.meromorphicTrailingCoeffAt_smul {f₁ : 𝕜 → 𝕜} {f₂
 /--
 The trailing coefficient of a product is the product of the trailing coefficients.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_mul]
 lemma MeromorphicAt.meromorphicTrailingCoeffAt_mul {f₁ f₂ : 𝕜 → 𝕜} (hf₁ : MeromorphicAt f₁ x)
     (hf₂ : MeromorphicAt f₂ x) :
     meromorphicTrailingCoeffAt (f₁ * f₂) x =
@@ -299,20 +350,26 @@ lemma MeromorphicAt.meromorphicTrailingCoeffAt_mul {f₁ f₂ : 𝕜 → 𝕜} (
 /--
 The trailing coefficient of a product is the product of the trailing coefficients.
 -/
-theorem meromorphicTrailingCoeffAt_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜} {x : 𝕜}
-    (h : ∀ σ, MeromorphicAt (f σ) x) :
+@[to_fun meromorphicTrailingCoeffAt_fun_prod]
+theorem meromorphicTrailingCoeffAt_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
+    {x : 𝕜} (h : ∀ σ ∈ s, MeromorphicAt (f σ) x) :
     meromorphicTrailingCoeffAt (∏ n ∈ s, f n) x = ∏ n ∈ s, meromorphicTrailingCoeffAt (f n) x := by
   classical
   induction s using Finset.induction with
   | empty =>
     apply meromorphicTrailingCoeffAt_const
   | insert σ s₁ hσ hind =>
-    rw [Finset.prod_insert hσ, Finset.prod_insert hσ, (h σ).meromorphicTrailingCoeffAt_mul
-      (MeromorphicAt.prod h), hind]
+    have : ∀ σ₀ ∈ s₁, MeromorphicAt (f σ₀) x := by
+      intro τ hτ
+      apply h τ (Finset.mem_insert_of_mem hτ)
+    rw [Finset.prod_insert hσ, Finset.prod_insert hσ,
+      (h σ (Finset.mem_insert_self σ s₁)).meromorphicTrailingCoeffAt_mul
+      (MeromorphicAt.prod this), hind this]
 
 /--
 The trailing coefficient of the inverse function is the inverse of the trailing coefficient.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_inv]
 lemma meromorphicTrailingCoeffAt_inv {f : 𝕜 → 𝕜} :
     meromorphicTrailingCoeffAt f⁻¹ x = (meromorphicTrailingCoeffAt f x)⁻¹ := by
   by_cases h₁ : MeromorphicAt f x
@@ -332,6 +389,7 @@ lemma meromorphicTrailingCoeffAt_inv {f : 𝕜 → 𝕜} :
 /--
 The trailing coefficient of the power of a function is the power of the trailing coefficient.
 -/
+@[to_fun meromorphicTrailingCoeffAt_fun_zpow]
 lemma MeromorphicAt.meromorphicTrailingCoeffAt_zpow {n : ℤ} {f : 𝕜 → 𝕜} (h₁ : MeromorphicAt f x) :
     meromorphicTrailingCoeffAt (f ^ n) x = (meromorphicTrailingCoeffAt f x) ^ n := by
   by_cases h₂ : meromorphicOrderAt f x = ⊤
@@ -352,6 +410,56 @@ lemma MeromorphicAt.meromorphicTrailingCoeffAt_zpow {n : ℤ} {f : 𝕜 → 𝕜
 /--
 The trailing coefficient of the power of a function is the power of the trailing coefficient.
 -/
-lemma MeromorphicAt.meromorphicTrailingCoeffAt_pow {n : ℕ} {f : 𝕜 → 𝕜} (h₁ : MeromorphicAt f x) :
+@[to_fun meromorphicTrailingCoeffAt_fun_pow]
+lemma MeromorphicAt.meromorphicTrailingCoeffAt_pow {n : ℕ} {f : 𝕜 → 𝕜}
+    (h₁ : MeromorphicAt f x) :
     meromorphicTrailingCoeffAt (f ^ n) x = (meromorphicTrailingCoeffAt f x) ^ n := by
   convert h₁.meromorphicTrailingCoeffAt_zpow (n := n) <;> simp
+
+/-!
+## Behavior under Composition
+-/
+
+/--
+If `g` is analytic at `x` and not locally constant, and `f` is meromorphic at `g x`, express the
+trailing coefficient of `f ∘ g` at `x` in terms of `g` and `f`.
+-/
+theorem MeromorphicAt.meromorphicTrailingCoeffAt_comp {g : 𝕜 → 𝕜} (hf : MeromorphicAt f (g x))
+    (hg : AnalyticAt 𝕜 g x) (hg_nc : ¬EventuallyConst g (𝓝 x)) :
+    meromorphicTrailingCoeffAt (f ∘ g) x =
+      (meromorphicTrailingCoeffAt (g · - g x) x) ^ (meromorphicOrderAt f (g x)).untop₀ •
+      meromorphicTrailingCoeffAt f (g x) := by
+  by_cases h : meromorphicOrderAt f (g x) = ⊤
+  · have : meromorphicTrailingCoeffAt (f ∘ g) x = 0 := by
+      apply MeromorphicAt.meromorphicTrailingCoeffAt_of_order_eq_top
+      rw [meromorphicOrderAt_eq_top_iff] at *
+      exact (hg.map_nhdsNE hg_nc) h
+    aesop
+  · set r := (meromorphicOrderAt f (g x)).untop₀
+    obtain ⟨F, h₁F, h₂F, h₃F⟩ := (meromorphicOrderAt_ne_top_iff hf).1 h
+    have h₁ : meromorphicTrailingCoeffAt (f ∘ g) x
+        = meromorphicTrailingCoeffAt ((g · - g x) ^ r • (F ∘ g)) x := by
+      apply meromorphicTrailingCoeffAt_congr_nhdsNE
+      apply Filter.Tendsto.eventually (hg.map_nhdsNE hg_nc) h₃F
+    rw [h₁, MeromorphicAt.meromorphicTrailingCoeffAt_smul (by fun_prop) (by fun_prop),
+      (h₁F.comp hg).meromorphicTrailingCoeffAt_of_ne_zero h₂F,
+      h₁F.meromorphicTrailingCoeffAt_of_ne_zero_of_eq_nhdsNE h₂F h₃F]
+    simp_all only [ne_eq, Function.comp_apply, not_false_eq_true, smul_left_inj]
+    apply MeromorphicAt.meromorphicTrailingCoeffAt_zpow (by fun_prop)
+
+/-- `meromorphicTrailingCoefficientAt` is invariant under translation. -/
+@[to_fun meromorphicTrailingCoeffAt_fun_comp_add_const_eq_meromorphicTrailingCoeffAt]
+theorem meromorphicTrailingCoeffAt_comp_add_const_eq_meromorphicTrailingCoeffAt {c : 𝕜} :
+    meromorphicTrailingCoeffAt (f ∘ (· + c)) x = meromorphicTrailingCoeffAt f (x + c) := by
+  classical
+  by_cases h : ¬ MeromorphicAt f (x + c)
+  · simp_all [meromorphicAt_comp_add_const_iff_meromorphicAt.not.2 h]
+  rw [MeromorphicAt.meromorphicTrailingCoeffAt_comp (by simp_all) (by fun_prop)
+    (by simp [eventuallyConst_iff_analyticOrderAt_sub_eq_top])]
+  simp [meromorphicTrailingCoeffAt_id_sub_const]
+
+/-- `meromorphicTrailingCoefficientAt` is invariant under translation. -/
+@[to_fun meromorphicTrailingCoeffAt_fun_comp_sub_const_eq_meromorphicTrailingCoeffAt]
+theorem meromorphicTrailingCoeffAt_comp_sub_const_eq_meromorphicTrailingCoeffAt {c : 𝕜} :
+    meromorphicTrailingCoeffAt (f ∘ (· - c)) x = meromorphicTrailingCoeffAt f (x - c) := by
+  simp [sub_eq_add_neg, ← meromorphicTrailingCoeffAt_comp_add_const_eq_meromorphicTrailingCoeffAt]

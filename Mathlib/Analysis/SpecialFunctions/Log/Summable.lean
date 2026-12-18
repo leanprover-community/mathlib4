@@ -6,21 +6,23 @@ Authors: Chris Birkbeck
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-public import Mathlib.Topology.Algebra.InfiniteSum.Field
+
+import Mathlib.Topology.Algebra.InfiniteSum.Field
 
 /-!
 # Summability of logarithms
 
-We give conditions under which the logarithms of a summble sequence is summable. We also use this
+We give conditions under which the logarithms of a summable sequence are summable. We also use this
 to relate summability of `f` to multipliability of `1 + f`.
-
 -/
 
-@[expose] public section
+public section
 
 variable {ι : Type*}
 
-open Filter Topology NNReal SummationFilter
+open Filter SummationFilter
+
+open scoped Topology
 
 namespace Complex
 variable {f : ι → ℂ} {a : ℂ}
@@ -99,9 +101,23 @@ protected lemma multipliable_one_add_of_summable (hf : Summable f) :
 
 end Real
 
+lemma summable_finsetProd_of_summable_nonneg {f : ι → ℝ} (hf : ∀ i, 0 ≤ f i)
+    (hfs : Summable f) : Summable (fun s : Finset ι ↦ ∏ i ∈ s, f i) := by
+  classical
+  refine summable_of_sum_le (c := Real.exp (∑' i, f i))
+    (fun s ↦ Finset.prod_nonneg fun i _ ↦ hf i) fun T ↦ ?_
+  calc ∑ s ∈ T, ∏ i ∈ s, f i
+      ≤ ∑ s ∈ (T.biUnion id).powerset, ∏ i ∈ s, f i :=
+        Finset.sum_le_sum_of_subset_of_nonneg (fun s hs ↦ Finset.mem_powerset.mpr
+          (Finset.subset_biUnion_of_mem id hs)) (fun s _ _ ↦ Finset.prod_nonneg fun i _ ↦ hf i)
+    _ = ∏ i ∈ T.biUnion id, (1 + f i) := (Finset.prod_one_add _).symm
+    _ ≤ Real.exp (∑ i ∈ T.biUnion id, f i) := Real.prod_one_add_le_exp_sum _ hf
+    _ ≤ Real.exp (∑' i, f i) :=
+        Real.exp_le_exp.mpr (hfs.sum_le_tsum _ fun _ _ ↦ hf _)
+
 section NormedRing
 
-lemma Multipliable.eventually_bounded_finset_prod {v : ι → ℝ} (hv : Multipliable v) :
+lemma Multipliable.eventually_bounded_finsetProd {v : ι → ℝ} (hv : Multipliable v) :
     ∃ r₁ > 0, ∃ s₁, ∀ t, s₁ ⊆ t → ∏ i ∈ t, v i ≤ r₁ := by
   obtain ⟨r₁, hr₁⟩ := exists_gt (max 0 <| ∏' i, v i)
   rw [max_lt_iff] at hr₁
@@ -127,12 +143,12 @@ lemma Finset.norm_prod_one_add_sub_one_le (t : Finset ι) (f : ι → R) :
       show (1 + f x) * ∏ i ∈ t, (1 + f i) - 1 =
         (∏ i ∈ t, (1 + f i) - 1) + f x * ∏ x ∈ t, (1 + f x) by ring]
     refine (norm_add_le_of_le IH (norm_mul_le _ _)).trans ?_
-    generalize h : Real.exp (∑ i ∈ t, ‖f i‖) = A at ⊢ IH
+    set A := Real.exp (∑ i ∈ t, ‖f i‖)
     rw [sub_add_eq_add_sub, sub_le_sub_iff_right]
     transitivity A + ‖f x‖ * A
     · grw [norm_le_norm_sub_add (∏ x ∈ t, (1 + f x)) 1, IH, norm_one, sub_add_cancel]
     rw [← one_add_mul, add_comm]
-    exact mul_le_mul_of_nonneg_right (Real.add_one_le_exp _) (h ▸ Real.exp_nonneg _)
+    grw [Real.add_one_le_exp]
 
 lemma prod_vanishing_of_summable_norm (hf : Summable fun i ↦ ‖f i‖) {ε : ℝ} (hε : 0 < ε) :
     ∃ s₂, ∀ t, Disjoint t s₂ → ‖∏ i ∈ t, (1 + f i) - 1‖ < ε := by
@@ -151,10 +167,9 @@ lemma multipliable_one_add_of_summable [CompleteSpace R]
   classical
   refine CompleteSpace.complete <| Metric.cauchy_iff.mpr ⟨by infer_instance, fun ε hε ↦ ?_⟩
   obtain ⟨r₁, hr₁, s₁, hs₁⟩ :=
-    (multipliable_norm_one_add_of_summable_norm hf).eventually_bounded_finset_prod
+    (multipliable_norm_one_add_of_summable_norm hf).eventually_bounded_finsetProd
   obtain ⟨s₂, hs₂⟩ := prod_vanishing_of_summable_norm hf (show 0 < ε / (2 * r₁) by positivity)
-  simp only [unconditional, Filter.mem_map, mem_atTop_sets, ge_iff_le, le_eq_subset,
-    Set.mem_preimage]
+  simp only [unconditional, Filter.mem_map, mem_atTop_sets, Set.mem_preimage]
   let s := s₁ ∪ s₂
   -- The idea here is that if `s` is a large enough finset, then the product over `s` is bounded
   -- by some `r`, and the product over finsets disjoint from `s` is within `ε / (2 * r)` of 1.
@@ -168,12 +183,22 @@ lemma multipliable_one_add_of_summable [CompleteSpace R]
       show ε / 2 = r₁ * (ε / (2 * r₁)) by field]
     apply (norm_mul_le _ _).trans_lt
     refine lt_of_le_of_lt (b := r₁ * ‖∏ x ∈ b \ s, (1 + f x) - 1‖) ?_ ?_
-    · refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    · gcongr
       exact (Finset.norm_prod_le _ _).trans (hs₁ _ subset_union_left)
     · refine mul_lt_mul_of_pos_left (hs₂ _ ?_) hr₁
       simp [s, sdiff_union_distrib, disjoint_iff_inter_eq_empty]
   · intro x hx y hy
     exact (dist_triangle_right _ _ (∏ i ∈ s, (1 + f i))).trans_lt (add_halves ε ▸ add_lt_add hx hy)
+
+lemma multipliable_one_sub_of_summable [CompleteSpace R] (hf : Summable fun i ↦ ‖f i‖) :
+    Multipliable fun i ↦ (1 - f i) := by
+  have : Summable fun i ↦ ‖-f i‖ := by simpa using hf
+  simpa [← sub_eq_add_neg] using multipliable_one_add_of_summable this
+
+lemma summable_finsetProd_of_summable_norm [CompleteSpace R] (hf : Summable (fun i ↦ ‖f i‖)) :
+    Summable (fun s ↦ ∏ i ∈ s, f i) :=
+  (summable_finsetProd_of_summable_nonneg (fun _ ↦ norm_nonneg _) hf).of_norm_bounded
+    fun _ ↦ Finset.norm_prod_le _ _
 
 lemma Summable.summable_log_norm_one_add (hu : Summable fun n ↦ ‖f n‖) :
     Summable fun i ↦ Real.log ‖1 + f i‖ := by

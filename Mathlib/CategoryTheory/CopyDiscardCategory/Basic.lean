@@ -29,16 +29,18 @@ The key axioms ensure tensor products respect the comonoid structure.
 
 ## References
 
-* [Cho and Jacobs, *Disintegration and Bayesian inversion via string diagrams*][cho_jacobs_2019]
-* [Fritz, *A synthetic approach to Markov kernels, conditional independence
-  and theorems on sufficient statistics*][fritz2020]
+* {cite "cho_jacobs_2019"}[K. Cho, B. Jacobs,
+  _Disintegration and Bayesian inversion via string diagrams_]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_]
 
 ## Tags
 
 copy-discard, comonoid, symmetric monoidal
 -/
 
-@[expose] public section
+public section
 
 universe v u
 
@@ -64,6 +66,7 @@ class CopyDiscardCategory (C : Type u) [Category.{v} C] [MonoidalCategory.{v} C]
     /-- Discard on the unit object. -/
   discard_unit : ε[𝟙_ C] = 𝟙 (𝟙_ C) := by cat_disch
 
+attribute [instance_reducible] CopyDiscardCategory.comonObj
 attribute [instance] CopyDiscardCategory.comonObj CopyDiscardCategory.isCommComonObj
 
 end CategoryTheory

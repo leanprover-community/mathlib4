@@ -3,9 +3,13 @@ Copyright (c) 2025 Jon Eugster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jon Eugster, Arthur Paulino
 -/
+module
 
-import Lean.Data.Json
-import Lean.Util.Path
+public import Lean.Data.Json
+public import Lean.Util.Path
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Helper Functions
@@ -15,6 +19,8 @@ or replaced by an appropriate function from Lean.
 
 Some functions here are duplicates from the folder `Mathlib/Lean/`.
 -/
+
+public section
 
 /-- Format as hex digit string. Used by `Cache` to format hashes. -/
 def Nat.toHexDigits (n : Nat) : Nat → (res : String := "") → String
@@ -27,6 +33,22 @@ def Nat.toHexDigits (n : Nat) : Nat → (res : String := "") → String
 /-- Format hash as hex digit with extension `.ltar` -/
 def UInt64.asLTar (n : UInt64) : String :=
   s!"{Nat.toHexDigits n.toNat 8}.ltar"
+
+/-- Parse a single hex digit character to its numeric value. -/
+def Char.hexDigitToNat? (c : Char) : Option Nat :=
+  if '0' ≤ c ∧ c ≤ '9' then some (c.toNat - '0'.toNat)
+  else if 'a' ≤ c ∧ c ≤ 'f' then some (c.toNat - 'a'.toNat + 10)
+  else if 'A' ≤ c ∧ c ≤ 'F' then some (c.toNat - 'A'.toNat + 10)
+  else none
+
+/-- Parse a 16-character hex string (like "4bd6700ff435e8d0") to a UInt64. -/
+def String.parseHexToUInt64? (s : String) : Option UInt64 := do
+  if s.length != 16 then failure
+  let mut result : UInt64 := 0
+  for c in s.toList do
+    let digit ← c.hexDigitToNat?
+    result := (result <<< 4) ||| digit.toUInt64
+  return result
 
 -- copied from Mathlib
 /-- Create a `Name` from a list of components. -/
@@ -45,14 +67,25 @@ Find the source directory for a module. This could be `.`
 module is part of the current package, or something like `.lake/packages/mathlib` if the
 module is from a dependency.
 
-This is an exact copy of the first part of `Lean.SearchPath.findWithExt` which, in turn,
-is used by `Lean.findLean sp mod`. In the future, `findWithExt` could be refactored to
-expose this base path.
+The result is the first entry of `sp` that has the file `mod.<ext>`, or else the first entry
+that has the directory `mod/`.
+
+Dependencies come before the root package in `sp`. A dependency can have a top-level directory
+with the name of a downstream package, for example `DownstreamTest/` in Mathlib. Thus
+`findWithExtBase` selects the entry by the file of the module first.
 -/
-def findWithExtBase (sp : SearchPath) (ext : String) (mod : Name) : IO (Option FilePath) := do
-  let pkg := mod.getRoot.toString (escape := false)
-  sp.findM? fun p =>
-    (p / pkg).isDir <||> ((p / pkg).addExtension ext).pathExists
+def findWithExtBase (sp : SearchPath) (ext : String) (mod : Name) :
+    BaseIO (Option FilePath) := do
+  if let some p ← sp.findM? (fun p => (modToFilePath p mod ext).pathExists) then return some p
+  sp.findM? fun p => (modToFilePath p mod "").isDir
+
+/-- The source file of `mod` in the entry of `sp` that `findWithExtBase` finds, if any. -/
+def findLeanSource? (sp : SearchPath) (mod : Name) : BaseIO (Option System.FilePath) :=
+  return (← sp.findWithExtBase "lean" mod).map (modToFilePath · mod "lean")
+
+/-- `findLeanSource?`, or else `Lean.findLean`, which throws for an unknown package. -/
+def findLeanSource (sp : SearchPath) (mod : Name) : IO System.FilePath := do
+  (← sp.findLeanSource? mod).getDM (findLean sp mod)
 
 end Lean.SearchPath
 

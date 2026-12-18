@@ -6,7 +6,7 @@ Authors: Simon Hudon
 module
 
 public meta import Lean.Elab.Tactic.SolveByElim
-public meta import Mathlib.Tactic.Monotonicity.Attr
+public import Mathlib.Tactic.Monotonicity.Attr
 
 /-! # Monotonicity tactic
 
@@ -34,7 +34,7 @@ namespace Mathlib.Tactic.Monotonicity
 
 /--
 `mono` applies monotonicity rules and local hypotheses repetitively.  For example,
-```lean
+```code lean
 example (x y z k : ℤ)
     (h : 3 ≤ (4 : ℤ))
     (h' : z ≤ y) :

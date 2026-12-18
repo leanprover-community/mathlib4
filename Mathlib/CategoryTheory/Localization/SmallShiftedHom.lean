@@ -6,8 +6,8 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Localization.SmallHom
-public import Mathlib.CategoryTheory.Shift.ShiftedHom
 public import Mathlib.CategoryTheory.Shift.Localization
+public import Mathlib.CategoryTheory.Shift.ShiftedHom
 
 /-!
 # Shrinking morphisms in localized categories equipped with shifts
@@ -21,7 +21,6 @@ we define types `SmallShiftedHom.{w} W X Y m : Type w` for all `m : M`,
 and endow these with a composition which transports the composition
 on the types `ShiftedHom (L.obj X) (L.obj Y) m` when `L : C ⥤ D` is
 any localization functor for `W`.
-
 -/
 
 @[expose] public section
@@ -121,6 +120,7 @@ end SmallHom
 /-- The type of morphisms from `X` to `Y⟦m⟧` in the localized category
 with respect to `W : MorphismProperty C` that is shrunk to `Type w`
 when `HasSmallLocalizedShiftedHom.{w} W X Y` holds. -/
+@[implicit_reducible]
 def SmallShiftedHom (X Y : C) [HasSmallLocalizedShiftedHom.{w} W M X Y] (m : M) : Type w :=
   SmallHom W X (Y⟦m⟧)
 
@@ -175,7 +175,7 @@ end
 section
 
 variable (L : C ⥤ D) [L.IsLocalization W] [L.CommShift M]
-  {X Y Z T : C}
+  {X Y Z : C}
 
 /-- The bijection `SmallShiftedHom.{w} W X Y m ≃ ShiftedHom (L.obj X) (L.obj Y) m`
 for all `m : M`, and `X` and `Y` in `C` when `L : C ⥤ D` is a localization functor for
@@ -209,9 +209,8 @@ lemma equiv_shift {a : M} [HasSmallLocalizedShiftedHom.{w} W M X Y]
     equiv W L (f.shift n a' h) = (L.commShiftIso n).hom.app X ≫ (equiv W L f)⟦n⟧' ≫
       (shiftFunctorAdd' D a n a' h).inv.app (L.obj Y) := by
   dsimp [equiv]
-  erw [Iso.homToEquiv_apply, Iso.homToEquiv_apply, equiv_shift']
-  simp only [Functor.comp_obj, Iso.app_hom, assoc, Iso.inv_hom_id_app, comp_id, Functor.map_comp]
-  rfl
+  rw [equiv_shift']
+  simp only [Functor.comp_obj, assoc, Iso.inv_hom_id_app, comp_id, Functor.map_comp]
 
 lemma equiv_comp [HasSmallLocalizedShiftedHom.{w} W M X Y]
     [HasSmallLocalizedShiftedHom.{w} W M Y Z] [HasSmallLocalizedShiftedHom.{w} W M X Z]
@@ -219,10 +218,9 @@ lemma equiv_comp [HasSmallLocalizedShiftedHom.{w} W M X Y]
     (f : SmallShiftedHom.{w} W X Y a) (g : SmallShiftedHom.{w} W Y Z b) (h : b + a = c) :
     equiv W L (f.comp g h) = (equiv W L f).comp (equiv W L g) h := by
   dsimp [comp, equiv, ShiftedHom.comp]
-  erw [Iso.homToEquiv_apply, Iso.homToEquiv_apply, Iso.homToEquiv_apply, SmallHom.equiv_comp]
-  simp only [equiv_shift', Functor.comp_obj, Iso.app_hom, assoc, Iso.inv_hom_id_app,
+  rw [SmallHom.equiv_comp]
+  simp only [equiv_shift', Functor.comp_obj, assoc, Iso.inv_hom_id_app,
     comp_id, Functor.map_comp]
-  rfl
 
 end
 
@@ -239,7 +237,7 @@ lemma equiv_mk₀ [HasSmallLocalizedShiftedHom.{w} W M X Y]
       ShiftedHom.mk₀ m₀ hm₀ (L.map f) := by
   subst hm₀
   dsimp [equiv, mk₀]
-  erw [SmallHom.equiv_mk, Iso.homToEquiv_apply, Functor.map_comp]
+  erw [SmallHom.equiv_mk, Functor.map_comp]
   dsimp [equiv, mk₀, ShiftedHom.mk₀, shiftFunctorZero']
   simp only [comp_id, L.commShiftIso_zero, Functor.CommShift.isoZero_hom_app, assoc,
     ← Functor.map_comp_assoc, Iso.inv_hom_id_app, Functor.id_obj, Functor.map_id, id_comp]
@@ -302,7 +300,7 @@ lemma comp_mk₀_id {X Y : C} [HasSmallLocalizedShiftedHom.{w} W M X Y]
     [HasSmallLocalizedShiftedHom.{w} W M Y Y]
     [W.IsCompatibleWithShift M] {m : M}
     (α : SmallShiftedHom.{w} W X Y m) (m₀ : M) (hm₀ : m₀ = 0) :
-    α.comp (mk₀ W m₀ hm₀ (𝟙 Y)) (by aesop) = α :=
+    α.comp (mk₀ W m₀ hm₀ (𝟙 Y)) (by simp_all) = α :=
   (equiv W W.Q).injective (by simp [equiv_comp])
 
 variable {W} in
@@ -312,7 +310,7 @@ lemma mk₀_id_comp {X Y : C} [HasSmallLocalizedShiftedHom.{w} W M X Y]
     [HasSmallLocalizedShiftedHom.{w} W M Y Y]
     [W.IsCompatibleWithShift M] {m : M}
     (α : SmallShiftedHom.{w} W X Y m) (m₀ : M) (hm₀ : m₀ = 0) :
-    (mk₀ W m₀ hm₀ (𝟙 X)).comp α (by aesop) = α :=
+    (mk₀ W m₀ hm₀ (𝟙 X)).comp α (by simp_all) = α :=
   (equiv W W.Q).injective (by simp [equiv_comp])
 
 variable {W} in
@@ -352,7 +350,7 @@ noncomputable def precompEquiv {X Y Z : C}
   toFun α := (mk₀ _ _ rfl f).comp α (add_zero _)
   invFun β := (mk₀Inv _ rfl _ hf).comp β (add_zero _)
   left_inv α := by simp [← comp_assoc]
-  right_inv β  := by simp [← comp_assoc]
+  right_inv β := by simp [← comp_assoc]
 
 section ChangeOfUniverse
 

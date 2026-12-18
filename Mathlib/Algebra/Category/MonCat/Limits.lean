@@ -17,7 +17,6 @@ public import Mathlib.CategoryTheory.Limits.Types.Limits
 
 Further, these limits are preserved by the forgetful functor --- that is,
 the underlying types are just the limits in the category of types.
-
 -/
 
 @[expose] public section
@@ -26,9 +25,7 @@ assert_not_exists MonoidWithZero
 
 noncomputable section
 
-open CategoryTheory
-
-open CategoryTheory.Limits
+open CategoryTheory Limits
 
 universe v u w
 
@@ -37,7 +34,7 @@ namespace MonCat
 variable {J : Type v} [Category.{w} J] (F : J ⥤ MonCat.{u})
 
 @[to_additive]
-instance monoidObj (j) : Monoid ((F ⋙ forget MonCat).obj j) :=
+instance monoidObj (j : J) : Monoid (F.obj j) :=
   inferInstanceAs <| Monoid (F.obj j)
 
 /-- The flat sections of a functor into `MonCat` form a submonoid of all sections. -/
@@ -46,10 +43,7 @@ instance monoidObj (j) : Monoid ((F ⋙ forget MonCat).obj j) :=
 def sectionsSubmonoid : Submonoid (∀ j, F.obj j) where
   carrier := (F ⋙ forget MonCat).sections
   one_mem' {j} {j'} f := by simp
-  mul_mem' {a} {b} ah bh {j} {j'} f := by
-    simp only [Functor.comp_map, Pi.mul_apply]
-    dsimp [Functor.sections] at ah bh
-    rw [← ah f, ← bh f, forget_map, map_mul]
+  mul_mem' {a} {b} ah bh {j} {j'} f := by simp [← ah f, ← bh f]
 
 @[to_additive]
 instance sectionsMonoid : Monoid (F ⋙ forget MonCat.{u}).sections :=
@@ -66,14 +60,10 @@ noncomputable instance limitMonoid :
 @[to_additive /-- `limit.π (F ⋙ forget AddMonCat) j` as an `AddMonoidHom`. -/]
 noncomputable def limitπMonoidHom (j : J) :
     (Types.Small.limitCone.{v, u} (F ⋙ forget MonCat.{u})).pt →*
-      ((F ⋙ forget MonCat.{u}).obj j) where
+      F.obj j where
   toFun := (Types.Small.limitCone.{v, u} (F ⋙ forget MonCat.{u})).π.app j
-  map_one' := by
-    simp only [Types.Small.limitCone_pt, Types.Small.limitCone_π_app, equivShrink_symm_one]
-    rfl
-  map_mul' _ _ := by
-    simp only [Types.Small.limitCone_pt, Types.Small.limitCone_π_app, equivShrink_symm_mul]
-    rfl
+  map_one' := by simp; rfl
+  map_mul' _ _ := by simp; rfl
 
 namespace HasLimits
 
@@ -85,11 +75,11 @@ namespace HasLimits
 -/
 @[to_additive /-- (Internal use only; use the limits API.) -/]
 noncomputable def limitCone : Cone F :=
-  { pt := MonCat.of (Types.Small.limitCone (F ⋙ forget _)).pt
+  { pt := ↧(Types.Small.limitCone (F ⋙ forget _)).pt
     π :=
     { app j := ofHom (limitπMonoidHom F j)
       naturality := fun _ _ f => MonCat.ext fun x =>
-        CategoryTheory.congr_hom ((Types.Small.limitCone (F ⋙ forget _)).π.naturality f) x } }
+        congr($((Types.Small.limitCone (F ⋙ forget _)).π.naturality f) x) } }
 
 /-- Witness that the limit cone in `MonCat` is a limit cone.
 (Internal use only; use the limits API.)
@@ -98,11 +88,10 @@ noncomputable def limitCone : Cone F :=
 noncomputable def limitConeIsLimit : IsLimit (limitCone F) := by
   refine IsLimit.ofFaithful (forget MonCat) (Types.Small.limitConeIsLimit.{v, u} _)
     (fun s => ofHom { toFun := _, map_one' := ?_, map_mul' := ?_ }) (fun s => rfl)
-  · simp only [Functor.mapCone_π_app, forget_map, map_one]
+  · simp
     rfl
   · intro x y
-    simp only [EquivLike.coe_apply, Functor.mapCone_π_app, forget_map, map_mul]
-    rw [← equivShrink_mul]
+    simp [← equivShrink_mul]
     rfl
 
 /-- If `(F ⋙ forget MonCat).sections` is `u`-small, `F` has a limit. -/
@@ -123,7 +112,7 @@ end HasLimits
 open HasLimits
 
 /-- The category of monoids has all limits. -/
-@[to_additive (relevant_arg := _) /-- The category of additive monoids has all limits. -/]
+@[to_additive /-- The category of additive monoids has all limits. -/]
 instance hasLimitsOfSize [UnivLE.{v, u}] : HasLimitsOfSize.{w, v} MonCat.{u} where
   has_limits_of_shape _ _ := { }
 
@@ -142,7 +131,7 @@ noncomputable instance forget_preservesLimitsOfShape [Small.{u} J] :
 /-- The forgetful functor from monoids to types preserves all limits.
 
 This means the underlying type of a limit can be computed as a limit in the category of types. -/
-@[to_additive (relevant_arg := _)
+@[to_additive
 /-- The forgetful functor from additive monoids to types preserves all limits.
 
 This means the underlying type of a limit can be computed as a limit in the category of types. -/]
@@ -160,26 +149,29 @@ noncomputable instance forget_createsLimit :
   apply createsLimitOfReflectsIso
   intro c t
   have : Small.{u} (Functor.sections (F ⋙ forget MonCat)) :=
-    (Types.hasLimit_iff_small_sections _).mp (HasLimit.mk {cone := c, isLimit := t})
+    (Types.hasLimit_iff_small_sections _).mp (HasLimit.mk { cone := c, isLimit := t })
   refine LiftsToLimit.mk (LiftableCone.mk
-    { pt := MonCat.of (Types.Small.limitCone (F ⋙ forget MonCat)).pt,
+    { pt := ↧(Types.Small.limitCone (F ⋙ forget MonCat)).pt,
       π := NatTrans.mk
         (fun j => ofHom (limitπMonoidHom F j))
         (MonCat.HasLimits.limitCone F).π.naturality }
-    (Cones.ext
+    (Cone.ext
       ((Types.isLimitEquivSections t).trans (equivShrink _)).symm.toIso
-      (fun _ ↦ funext (fun _ ↦ by simp; rfl)))) ?_
+      (fun _ ↦ ?_))) ?_
+  · ext
+    simp [Types.isLimitEquivSections]
+    simp [← CategoryTheory.comp_apply]
+    rfl
   refine IsLimit.ofFaithful (forget MonCat.{u}) (Types.Small.limitConeIsLimit.{v, u} _) ?_ ?_
   · intro _
     refine ofHom
-      { toFun := (Types.Small.limitConeIsLimit.{v,u} _).lift ((forget MonCat).mapCone _),
+      { toFun := (Types.Small.limitConeIsLimit.{v, u} _).lift ((forget MonCat).mapCone _),
         map_one' := by simp; rfl, map_mul' := ?_ }
-    · intro x y
-      simp only [Types.Small.limitConeIsLimit_lift, Functor.comp_obj, Functor.mapCone_pt,
-          Functor.mapCone_π_app, forget_map, map_mul]
-      congr
-      simp only [Functor.comp_obj, Equiv.symm_apply_apply]
-      rfl
+    intro x y
+    simp only [Functor.comp_obj, Types.Small.limitConeIsLimit_lift, Functor.mapCone_π_app,
+      ConcreteCategory.hom_ofHom, TypeCat.Fun.coe_mk, map_mul]
+    rw [← equivShrink_mul]
+    rfl
   · exact fun _ ↦ rfl
 
 @[to_additive]
@@ -234,12 +226,11 @@ and then reuse the existing limit. -/]
 noncomputable instance forget₂CreatesLimit : CreatesLimit F (forget₂ CommMonCat MonCat.{u}) :=
   createsLimitOfReflectsIso fun c' t =>
     { liftedCone :=
-        { pt := CommMonCat.of (Types.Small.limitCone (F ⋙ forget CommMonCat)).pt
+        { pt := ↧(Types.Small.limitCone (F ⋙ forget CommMonCat)).pt
           π :=
             { app j := ofHom (MonCat.limitπMonoidHom (F ⋙ forget₂ CommMonCat.{u} MonCat.{u}) j)
-              naturality _ _ j := ext <| fun x => congr_hom
-                ((MonCat.HasLimits.limitCone
-                  (F ⋙ forget₂ CommMonCat MonCat.{u})).π.naturality j) x } }
+              naturality _ _ j := ext <| fun x => congr($((MonCat.HasLimits.limitCone
+                  (F ⋙ forget₂ CommMonCat MonCat.{u})).π.naturality j) x) } }
       validLift := by apply IsLimit.uniqueUpToIso (MonCat.HasLimits.limitConeIsLimit _) t
       makesLimit :=
         IsLimit.ofFaithful (forget₂ CommMonCat MonCat.{u})
@@ -276,8 +267,7 @@ instance hasLimitsOfShape [Small.{u} J] : HasLimitsOfShape J CommMonCat.{u} wher
   has_limit _ := inferInstance
 
 /-- The category of commutative monoids has all limits. -/
-@[to_additive (relevant_arg := _)
-/-- The category of additive commutative monoids has all limits. -/]
+@[to_additive /-- The category of additive commutative monoids has all limits. -/]
 instance hasLimitsOfSize [UnivLE.{v, u}] : HasLimitsOfSize.{w, v} CommMonCat.{u} where
   has_limits_of_shape _ _ := { }
 
@@ -288,7 +278,7 @@ instance hasLimits : HasLimits CommMonCat.{u} :=
 /-- The forgetful functor from commutative monoids to monoids preserves all limits.
 
 This means the underlying type of a limit can be computed as a limit in the category of monoids. -/
-@[to_additive (relevant_arg := _) AddCommMonCat.forget₂AddMonPreservesLimitsOfSize
+@[to_additive AddCommMonCat.forget₂AddMonPreservesLimitsOfSize
 /-- The forgetful functor from
 additive commutative monoids to additive monoids preserves all limits.
 
@@ -323,11 +313,7 @@ instance forget_preservesLimitsOfSize [UnivLE.{v, u}] :
     PreservesLimitsOfSize.{v, v} (forget CommMonCat.{u}) where
   preservesLimitsOfShape {_} _ := { }
 
-instance _root_.AddCommMonCat.forget_preservesLimits :
-    PreservesLimits (forget AddCommMonCat.{u}) :=
-  AddCommMonCat.forget_preservesLimitsOfSize.{u, u}
-
-@[to_additive existing]
+@[to_additive]
 instance forget_preservesLimits : PreservesLimits (forget CommMonCat.{u}) :=
   CommMonCat.forget_preservesLimitsOfSize.{u, u}
 
@@ -339,19 +325,19 @@ noncomputable instance forget_createsLimit :
   exact createsLimitOfNatIso e.symm
 
 @[to_additive]
-noncomputable instance forget_createsLimitsOfShape :
-    CreatesLimitsOfShape J (forget MonCat.{u}) where
+noncomputable instance forget_createsLimitsOfShape [UnivLE.{v, u}] :
+    CreatesLimitsOfShape J (forget CommMonCat.{u}) where
   CreatesLimit := inferInstance
 
 /-- The forgetful functor from commutative monoids to types preserves all limits. -/
 @[to_additive
 /-- The forgetful functor from commutative additive monoids to types preserves all limits. -/]
-noncomputable instance forget_createsLimitsOfSize :
-    CreatesLimitsOfSize.{w, v} (forget MonCat.{u}) where
+noncomputable instance forget_createsLimitsOfSize [UnivLE.{v, u}] :
+    CreatesLimitsOfSize.{w, v} (forget CommMonCat.{u}) where
   CreatesLimitsOfShape := inferInstance
 
 @[to_additive]
-noncomputable instance forget_createsLimits : CreatesLimits (forget MonCat.{u}) :=
+noncomputable instance forget_createsLimits : CreatesLimits (forget CommMonCat.{u}) :=
   CommMonCat.forget_createsLimitsOfSize.{u, u}
 
 end CommMonCat

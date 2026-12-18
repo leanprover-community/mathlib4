@@ -5,8 +5,8 @@ Authors: James Arthur, Chris Hughes, Shing Tak Lam
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Inverse of the sinh function
@@ -16,19 +16,19 @@ inverse, arsinh.
 
 ## Main definitions
 
-- `Real.arsinh`: The inverse function of `Real.sinh`.
+* `Real.arsinh`: The inverse function of `Real.sinh`.
 
-- `Real.sinhEquiv`, `Real.sinhOrderIso`, `Real.sinhHomeomorph`: `Real.sinh` as an `Equiv`,
+* `Real.sinhEquiv`, `Real.sinhOrderIso`, `Real.sinhHomeomorph`: `Real.sinh` as an `Equiv`,
   `OrderIso`, and `Homeomorph`, respectively.
 
 ## Main Results
 
-- `Real.sinh_surjective`, `Real.sinh_bijective`: `Real.sinh` is surjective and bijective;
+* `Real.sinh_surjective`, `Real.sinh_bijective`: `Real.sinh` is surjective and bijective;
 
-- `Real.arsinh_injective`, `Real.arsinh_surjective`, `Real.arsinh_bijective`: `Real.arsinh` is
+* `Real.arsinh_injective`, `Real.arsinh_surjective`, `Real.arsinh_bijective`: `Real.arsinh` is
   injective, surjective, and bijective;
 
-- `Real.continuous_arsinh`, `Real.differentiable_arsinh`, `Real.contDiff_arsinh`: `Real.arsinh` is
+* `Real.continuous_arsinh`, `Real.differentiable_arsinh`, `Real.contDiff_arsinh`: `Real.arsinh` is
   continuous, differentiable, and continuously differentiable; we also provide dot notation
   convenience lemmas like `Filter.Tendsto.arsinh` and `ContDiffAt.arsinh`.
 
@@ -131,11 +131,9 @@ theorem arsinh_strictMono : StrictMono arsinh :=
 theorem arsinh_inj : arsinh x = arsinh y ↔ x = y :=
   arsinh_injective.eq_iff
 
-@[simp]
+@[simp, gcongr]
 theorem arsinh_le_arsinh : arsinh x ≤ arsinh y ↔ x ≤ y :=
   sinhOrderIso.symm.le_iff_le
-
-@[gcongr] protected alias ⟨_, GCongr.arsinh_le_arsinh⟩ := arsinh_le_arsinh
 
 @[simp]
 theorem arsinh_lt_arsinh : arsinh x < arsinh y ↔ x < y :=
@@ -160,8 +158,9 @@ theorem arsinh_neg_iff : arsinh x < 0 ↔ x < 0 :=
   lt_iff_lt_of_le_iff_le arsinh_nonneg_iff
 
 theorem hasStrictDerivAt_arsinh (x : ℝ) : HasStrictDerivAt arsinh (√(1 + x ^ 2))⁻¹ x := by
-  convert sinhHomeomorph.toOpenPartialHomeomorph.hasStrictDerivAt_symm (mem_univ x) (cosh_pos _).ne'
-    (hasStrictDerivAt_sinh _) using 2
+  convert!
+    sinhHomeomorph.toOpenPartialHomeomorph.hasStrictDerivAt_symm (mem_univ x) (cosh_pos _).ne'
+      (hasStrictDerivAt_sinh _) using 2
   exact (cosh_arsinh _).symm
 
 theorem hasDerivAt_arsinh (x : ℝ) : HasDerivAt arsinh (√(1 + x ^ 2))⁻¹ x :=
@@ -172,12 +171,29 @@ theorem differentiable_arsinh : Differentiable ℝ arsinh := fun x =>
   (hasDerivAt_arsinh x).differentiableAt
 
 @[fun_prop]
-theorem contDiff_arsinh {n : ℕ∞} : ContDiff ℝ n arsinh :=
+theorem contDiff_arsinh {n : WithTop ℕ∞} : ContDiff ℝ n arsinh :=
   sinhHomeomorph.contDiff_symm_deriv (fun x => (cosh_pos x).ne') hasDerivAt_sinh contDiff_sinh
 
 @[continuity]
 theorem continuous_arsinh : Continuous arsinh :=
   sinhHomeomorph.symm.continuous
+
+/-- The function `Real.arsinh` is real analytic. -/
+@[fun_prop]
+lemma analyticAt_arsinh : AnalyticAt ℝ arsinh x :=
+  contDiff_arsinh.contDiffAt.analyticAt
+
+/-- The function `Real.arsinh` is real analytic. -/
+lemma analyticWithinAt_arsinh {s : Set ℝ} : AnalyticWithinAt ℝ arsinh s x :=
+  contDiff_arsinh.contDiffWithinAt.analyticWithinAt
+
+/-- The function `Real.arsinh` is real analytic. -/
+theorem analyticOnNhd_arsinh {s : Set ℝ} : AnalyticOnNhd ℝ arsinh s :=
+  fun _ _ ↦ analyticAt_arsinh
+
+/-- The function `Real.arsinh` is real analytic. -/
+lemma analyticOn_arsinh {s : Set ℝ} : AnalyticOn ℝ arsinh s :=
+  contDiff_arsinh.contDiffOn.analyticOn
 
 end Real
 

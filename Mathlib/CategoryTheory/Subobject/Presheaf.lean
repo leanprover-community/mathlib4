@@ -6,13 +6,13 @@ Authors: Pablo Donato
 module
 
 public import Mathlib.CategoryTheory.Subobject.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
 /-!
 # Subobjects presheaf
 
-Following Section I.3 of [Sheaves in Geometry and Logic][MM92], we define the subobjects presheaf
-`Subobject.presheaf C` mapping any object `X` to its type of subobjects `Subobject X`.
+Following Section I.3 of {cite "maclanemoerdijk1992"}[Sheaves in Geometry and Logic], we define the
+subobjects presheaf `Subobject.presheaf C` mapping any object `X` to its type of subobjects
+`Subobject X`.
 
 ## Main definitions
 
@@ -24,8 +24,8 @@ Let `C` refer to a category with pullbacks.
 
 ## References
 
-* [S. MacLane and I. Moerdijk, *Sheaves in geometry and logic: A first introduction to topos
-  theory*][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in geometry and logic:
+  A first introduction to topos theory_]
 
 ## Tags
 
@@ -48,8 +48,8 @@ subobject of `Y` to its pullback along `f`. -/
 @[simps]
 noncomputable def presheaf : Cᵒᵖ ⥤ Type max u v where
   obj X := Subobject X.unop
-  map f := (pullback f.unop).obj
-  map_id _ := by ext : 1; simp [pullback_id]
-  map_comp _ _ := by ext : 1; simp [pullback_comp]
+  map f := ↾(pullback f.unop).obj
+  map_id _ := by ext : 3; simp [pullback_id]
+  map_comp _ _ := by ext : 3; simp [pullback_comp]
 
 end Subobject

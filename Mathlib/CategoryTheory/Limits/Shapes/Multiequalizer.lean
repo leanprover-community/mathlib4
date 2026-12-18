@@ -5,15 +5,14 @@ Authors: Adam Topaz, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.ConeCategory
+public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
+public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!
-
 # Multi-(co)equalizers
 
-A *multiequalizer* is an equalizer of two morphisms between two products.
+A _multiequalizer_ is an equalizer of two morphisms between two products.
 Since both products and equalizers are limits, such an object is again a limit.
 This file provides the diagram whose limit is indeed such an object.
 In fact, it is well-known that any limit can be obtained as a multiequalizer.
@@ -25,11 +24,9 @@ Prove that a multiequalizer can be identified with
 an equalizer between products (and analogously for multicoequalizers).
 
 Prove that the limit of any diagram is a multiequalizer (and similarly for colimits).
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory.Limits
 
@@ -37,7 +34,6 @@ universe t w w' v u
 
 /-- The shape of a multiequalizer diagram. It involves two types `L` and `R`,
 and two maps `R → L`. -/
-@[nolint checkUnivs]
 structure MulticospanShape where
   /-- the left type -/
   L : Type w
@@ -60,7 +56,6 @@ def MulticospanShape.prod (ι : Type w) : MulticospanShape where
 
 /-- The shape of a multicoequalizer diagram. It involves two types `L` and `R`,
 and two maps `L → R`. -/
-@[nolint checkUnivs]
 structure MultispanShape where
   /-- the left type -/
   L : Type w
@@ -74,7 +69,7 @@ structure MultispanShape where
 /-- Given a type `ι`, this is the shape of multicoequalizer diagrams corresponding
 to situations where we want to coequalize two families of maps `V ⟨i, j⟩ ⟶ U i`
 and `V ⟨i, j⟩ ⟶ U j` with `i : ι` and `j : ι`. -/
-@[simps]
+@[simps, implicit_reducible]
 def MultispanShape.prod (ι : Type w) : MultispanShape where
   L := ι × ι
   R := ι
@@ -84,12 +79,12 @@ def MultispanShape.prod (ι : Type w) : MultispanShape where
 /-- Given a linearly ordered type `ι`, this is the shape of multicoequalizer diagrams
 corresponding to situations where we want to coequalize two families of maps
 `V ⟨i, j⟩ ⟶ U i` and `V ⟨i, j⟩ ⟶ U j` with `i < j`. -/
-@[simps]
+@[simps, implicit_reducible]
 def MultispanShape.ofLinearOrder (ι : Type w) [LinearOrder ι] : MultispanShape where
   L := {x : ι × ι | x.1 < x.2}
   R := ι
-  fst x := x.1.1
-  snd x := x.1.2
+  fst x := x.val.1
+  snd x := x.val.2
 
 instance : Unique (MultispanShape.ofLinearOrder Bool).L where
   default := ⟨⟨False, True⟩, by simp⟩
@@ -161,6 +156,16 @@ def functorExt {C : Type*} [Category* C] {F G : WalkingMulticospan J ⥤ C}
     F ≅ G :=
   NatIso.ofComponents (fun j ↦ match j with | .left i => left i | .right i => right i) <| by
     rintro _ _ ⟨_⟩ <;> simp [wl, wr]
+
+lemma functor_ext {C : Type*} [Category* C] {F G : WalkingMulticospan J ⥤ C}
+    (left : ∀ i, F.obj (.left i) = G.obj (.left i))
+    (right : ∀ i, F.obj (.right i) = G.obj (.right i))
+    (wl : ∀ i, F.map (Hom.fst i) ≫ eqToHom (right i) = eqToHom (left _) ≫ G.map (Hom.fst i))
+    (wr : ∀ i, F.map (Hom.snd i) ≫ eqToHom (right i) = eqToHom (left _) ≫ G.map (Hom.snd i)) :
+    F = G :=
+  Functor.ext_of_iso
+    (functorExt (fun _ ↦ eqToIso (left _)) (fun _ ↦ eqToIso (right _)) wl wr)
+    (by rintro (_ | _) <;> cat_disch) (by rintro (_ | _) <;> cat_disch)
 
 end WalkingMulticospan
 
@@ -288,7 +293,6 @@ def arrowEquiv :
 end WalkingMultispan
 
 /-- This is a structure encapsulating the data necessary to define a `Multicospan`. -/
-@[nolint checkUnivs]
 structure MulticospanIndex (J : MulticospanShape.{w, w'})
     (C : Type u) [Category.{v} C] where
   /-- Left map, from `J.L` to `C` -/
@@ -301,7 +305,6 @@ structure MulticospanIndex (J : MulticospanShape.{w, w'})
   snd : ∀ b, left (J.snd b) ⟶ right b
 
 /-- This is a structure encapsulating the data necessary to define a `Multispan`. -/
-@[nolint checkUnivs]
 structure MultispanIndex (J : MultispanShape.{w, w'})
     (C : Type u) [Category.{v} C] where
   /-- Left map, from `J.L` to `C` -/
@@ -319,7 +322,7 @@ variable {C : Type u} [Category.{v} C] {J : MulticospanShape.{w, w'}}
   (I : MulticospanIndex J C)
 
 /-- The multicospan associated to `I : MulticospanIndex`. -/
-@[simps]
+@[implicit_reducible]
 def multicospan : WalkingMulticospan J ⥤ C where
   obj x :=
     match x with
@@ -335,13 +338,29 @@ def multicospan : WalkingMulticospan J ⥤ C where
   map_comp := by
     rintro (_ | _) (_ | _) (_ | _) (_ | _ | _) (_ | _ | _) <;> cat_disch
 
+@[simp]
+theorem multicospan_obj_left (a) : I.multicospan.obj (WalkingMulticospan.left a) = I.left a :=
+  rfl
+
+@[simp]
+theorem multicospan_obj_right (b) : I.multicospan.obj (WalkingMulticospan.right b) = I.right b :=
+  rfl
+
+@[simp]
+theorem multicospan_map_fst (a) : I.multicospan.map (WalkingMulticospan.Hom.fst a) = I.fst a :=
+  rfl
+
+@[simp]
+theorem multicospan_map_snd (a) : I.multicospan.map (WalkingMulticospan.Hom.snd a) = I.snd a :=
+  rfl
+
 /-- The induced map `∏ᶜ I.left ⟶ ∏ᶜ I.right` via `I.fst` for limiting fans. -/
 def fstPiMapOfIsLimit (c : Fan I.left) {d : Fan I.right} (hd : IsLimit d) : c.pt ⟶ d.pt :=
-  Fan.IsLimit.desc hd fun i ↦ c.proj _ ≫ I.fst i
+  Fan.IsLimit.lift hd fun i ↦ c.proj _ ≫ I.fst i
 
 /-- The induced map `∏ᶜ I.left ⟶ ∏ᶜ I.right` via `I.snd` for limiting fans. -/
 def sndPiMapOfIsLimit (c : Fan I.left) {d : Fan I.right} (hd : IsLimit d) : c.pt ⟶ d.pt :=
-  Fan.IsLimit.desc hd fun i ↦ c.proj _ ≫ I.snd i
+  Fan.IsLimit.lift hd fun i ↦ c.proj _ ≫ I.snd i
 
 @[reassoc (attr := simp)]
 lemma fstPiMapOfIsLimit_proj (c : Fan I.left) {d : Fan I.right} (hd : IsLimit d) (i) :
@@ -394,6 +413,7 @@ variable {C : Type u} [Category.{v} C] {J : MultispanShape.{w, w'}}
     (I : MultispanIndex J C)
 
 /-- The multispan associated to `I : MultispanIndex`. -/
+@[implicit_reducible]
 def multispan : WalkingMultispan J ⥤ C where
   obj x :=
     match x with
@@ -519,7 +539,7 @@ theorem hom_comp_ι (K₁ K₂ : Multifork I) (f : K₁ ⟶ K₂) (j : J.L) : f.
   f.w _
 
 /-- Construct a multifork using a collection `ι` of morphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofι {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
     (P : C) (ι : ∀ a, P ⟶ I.left a)
     (w : ∀ b, ι (J.fst b) ≫ I.fst b = ι (J.snd b) ≫ I.snd b) : Multifork I where
@@ -530,9 +550,7 @@ def ofι {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
         | WalkingMulticospan.left _ => ι _
         | WalkingMulticospan.right b => ι (J.fst b) ≫ I.fst b
       naturality := by
-        rintro (_ | _) (_ | _) (_ | _ | _) <;>
-          dsimp <;> simp only [Category.id_comp, Category.comp_id]
-        apply w }
+        rintro (_ | _) (_ | _) (_ | _ | _) <;> simp [w] }
 
 @[simp]
 lemma ι_ofι {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
@@ -549,7 +567,7 @@ theorem condition (b) : K.ι (J.fst b) ≫ I.fst b = K.ι (J.snd b) ≫ I.snd b 
 @[simps!]
 def ext {t s : Multifork I} (e : t.pt ≅ s.pt)
     (h : ∀ i : J.L, e.hom ≫ s.ι i = t.ι i := by cat_disch) : t ≅ s :=
-  Cones.ext e (by rintro (i | j) <;> simp [← h])
+  Cone.ext e (by rintro (i | j) <;> simp [← h])
 
 /-- Every multifork is isomorphic to one of the form `Multifork.ofι`. -/
 @[simps!]
@@ -615,31 +633,31 @@ variable {c : Fan I.left} (hc : IsLimit c) {d : Fan I.right} (hd : IsLimit d)
 
 @[reassoc (attr := simp)]
 theorem pi_condition :
-    Fan.IsLimit.desc hc K.ι ≫ I.fstPiMapOfIsLimit c hd =
-      Fan.IsLimit.desc hc K.ι ≫ I.sndPiMapOfIsLimit c hd := by
+    Fan.IsLimit.lift hc K.ι ≫ I.fstPiMapOfIsLimit c hd =
+      Fan.IsLimit.lift hc K.ι ≫ I.sndPiMapOfIsLimit c hd := by
   apply Fan.IsLimit.hom_ext hd
   simp
 
 /-- Given a multifork, we may obtain a fork over `∏ᶜ I.left ⇉ ∏ᶜ I.right`. -/
-@[simps! pt]
+@[simps! pt, implicit_reducible]
 def toPiFork (K : Multifork I) :
     Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd) :=
-  .ofι (Fan.IsLimit.desc hc K.ι) (by simp)
+  .ofι (Fan.IsLimit.lift hc K.ι) (by simp)
 
 @[simp]
 theorem toPiFork_π_app_zero :
-    (K.toPiFork hc hd).ι = Fan.IsLimit.desc hc K.ι :=
+    (K.toPiFork hc hd).ι = Fan.IsLimit.lift hc K.ι :=
   rfl
 
 @[simp]
 theorem toPiFork_π_app_one :
     (K.toPiFork hc hd).π.app WalkingParallelPair.one =
-      Fan.IsLimit.desc hc K.ι ≫ I.fstPiMapOfIsLimit c hd  :=
+      Fan.IsLimit.lift hc K.ι ≫ I.fstPiMapOfIsLimit c hd :=
   rfl
 
 variable {hd} in
 /-- Given a fork over `∏ᶜ I.left ⇉ ∏ᶜ I.right`, we may obtain a multifork. -/
-@[simps pt]
+@[simps pt, implicit_reducible]
 def ofPiFork
     (a : Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd)) :
     Multifork I where
@@ -659,9 +677,6 @@ theorem ofPiFork_ι (a : Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c 
     (ofPiFork a).ι i = a.ι ≫ c.proj _ :=
   rfl
 
-@[deprecated (since := "2025-12-08")]
-alias ofPiFork_π_app_left := ofPiFork_ι
-
 @[simp]
 theorem ofPiFork_π_app_right
     (a : Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd)) (i) :
@@ -677,10 +692,10 @@ variable {J : MulticospanShape.{w, w'}} (I : MulticospanIndex J C)
 variable {c : Fan I.left} (hc : IsLimit c) {d : Fan I.right} (hd : IsLimit d)
 
 /-- `Multifork.toPiFork` as a functor. -/
-@[simps]
+@[simps, implicit_reducible]
 def toPiForkFunctor :
     Multifork I ⥤ Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd) where
-  obj := Multifork.toPiFork hc hd
+  obj x := Multifork.toPiFork hc hd x
   map {K₁ K₂} f :=
     { hom := f.hom
       w := by
@@ -688,14 +703,10 @@ def toPiForkFunctor :
         · apply Fan.IsLimit.hom_ext hc
           simp
         · apply Fan.IsLimit.hom_ext hd
-          intro j
-          simp only [Multifork.toPiFork_π_app_one, Multifork.pi_condition,
-            Category.assoc]
-          dsimp [MulticospanIndex.sndPiMapOfIsLimit, Fan.proj, Fan.IsLimit.desc]
           simp }
 
 /-- `Multifork.ofPiFork` as a functor. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofPiForkFunctor :
     Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd) ⥤ Multifork I where
   obj := Multifork.ofPiFork
@@ -707,14 +718,14 @@ def ofPiForkFunctor :
 It then follows from `CategoryTheory.IsLimit.ofPreservesConeTerminal` (or `reflects`) that it
 preserves and reflects limit cones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def multiforkEquivPiForkOfIsLimit :
     Multifork I ≌ Fork (I.fstPiMapOfIsLimit c hd) (I.sndPiMapOfIsLimit c hd) where
   functor := toPiForkFunctor I hc hd
   inverse := ofPiForkFunctor I hd
   unitIso :=
     NatIso.ofComponents fun K =>
-      Cones.ext (Iso.refl _) (by
+      Cone.ext (Iso.refl _) (by
         rintro (_ | _) <;> simp)
   counitIso :=
     NatIso.ofComponents (fun K =>
@@ -726,12 +737,12 @@ variable [HasProduct I.left] [HasProduct I.right]
 It then follows from `CategoryTheory.IsLimit.ofPreservesConeTerminal` (or `reflects`) that it
 preserves and reflects limit cones.
 -/
-@[simps!]
+@[simps!, implicit_reducible]
 noncomputable def multiforkEquivPiFork : Multifork I ≌ Fork I.fstPiMap I.sndPiMap :=
   multiforkEquivPiForkOfIsLimit I (limit.isLimit _) (limit.isLimit _)
 
 /-- The constant `MulticospanShape` for a pair of parallel morphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofParallelHoms (J : MulticospanShape) {X Y : C} (f g : X ⟶ Y) : MulticospanIndex J C where
   left _ := X
   right _ := Y
@@ -740,6 +751,7 @@ def ofParallelHoms (J : MulticospanShape) {X Y : C} (f g : X ⟶ Y) : Multicospa
 
 /-- A fork on a pair of morphisms `f` and `g` is the same as a multifork on the
 single point index defined by `f` and `g`. -/
+@[implicit_reducible]
 def multiforkOfParallelHomsEquivFork (J : MulticospanShape) [Unique J.L] [Unique J.R] {X Y : C}
     (f g : X ⟶ Y) :
     Multifork (ofParallelHoms J f g) ≌ Fork f g := by
@@ -796,7 +808,7 @@ lemma π_comp_hom (K₁ K₂ : Multicofork I) (f : K₁ ⟶ K₂) (b : J.R) : K�
   f.w _
 
 /-- Construct a multicofork using a collection `π` of morphisms. -/
-@[simps]
+@[simps, implicit_reducible]
 def ofπ {J : MultispanShape.{w, w'}} (I : MultispanIndex J C)
     (P : C) (π : ∀ b, I.right b ⟶ P)
     (w : ∀ a, I.fst a ≫ π (J.fst a) = I.snd a ≫ π (J.snd a)) : Multicofork I where
@@ -807,11 +819,7 @@ def ofπ {J : MultispanShape.{w, w'}} (I : MultispanIndex J C)
         | WalkingMultispan.left a => I.fst a ≫ π _
         | WalkingMultispan.right _ => π _
       naturality := by
-        rintro (_ | _) (_ | _) (_ | _ | _) <;> dsimp <;>
-          simp only [Functor.map_id, MultispanIndex.multispan_obj_left,
-            Category.id_comp, Category.comp_id, MultispanIndex.multispan_obj_right]
-        symm
-        apply w }
+        rintro (_ | _) (_ | _) (_ | _ | _) <;> simp [w] }
 
 @[reassoc (attr := simp)]
 theorem condition (a) : I.fst a ≫ K.π (J.fst a) = I.snd a ≫ K.π (J.snd a) := by
@@ -867,7 +875,7 @@ theorem sigma_condition :
   simp
 
 /-- Given a multicofork, we may obtain a cofork over `∐ I.left ⇉ ∐ I.right`. -/
-@[simps! pt]
+@[simps! pt, implicit_reducible]
 noncomputable def toSigmaCofork (K : Multicofork I) :
     Cofork (I.fstSigmaMapOfIsColimit d hc) (I.sndSigmaMapOfIsColimit d hc) :=
   .ofπ (Cofan.IsColimit.desc hd K.π) (by simp)
@@ -879,7 +887,7 @@ theorem toSigmaCofork_π :
 
 variable {hc} in
 /-- Given a cofork over `∐ I.left ⇉ ∐ I.right`, we may obtain a multicofork. -/
-@[simps pt]
+@[simps pt, implicit_reducible]
 noncomputable def ofSigmaCofork
     (a : Cofork (I.fstSigmaMapOfIsColimit d hc) (I.sndSigmaMapOfIsColimit d hc)) :
     Multicofork I where
@@ -909,18 +917,12 @@ theorem ofSigmaCofork_π
     (ofSigmaCofork a).π i = d.inj i ≫ a.π :=
   rfl
 
-@[deprecated (since := "2025-12-08")]
-alias ofSigmaCofork_ι_app_right := ofSigmaCofork_π
-
-@[deprecated (since := "2025-12-08")]
-alias ofSigmaCofork_ι_app_right' := ofSigmaCofork_π
-
 /-- Constructor for isomorphisms between multicoforks. -/
 @[simps!]
 def ext {K K' : Multicofork I}
     (e : K.pt ≅ K'.pt) (h : ∀ (i : J.R), K.π i ≫ e.hom = K'.π i := by cat_disch) :
     K ≅ K' :=
-  Cocones.ext e (by rintro (i | j) <;> simp [h])
+  Cocone.ext e (by rintro (i | j) <;> simp [h])
 
 /-- Every multicofork is isomorphic to one of the form `Multicofork.ofπ`. -/
 @[simps!]
@@ -935,7 +937,7 @@ variable {J : MultispanShape.{w, w'}} (I : MultispanIndex J C)
 variable {c : Cofan I.left} (hc : IsColimit c) {d : Cofan I.right} (hd : IsColimit d)
 
 /-- `Multicofork.toSigmaCofork` as a functor. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def toSigmaCoforkFunctor :
     Multicofork I ⥤ Cofork (I.fstSigmaMapOfIsColimit d hc) (I.sndSigmaMapOfIsColimit d hc) where
   obj := Multicofork.toSigmaCofork hc hd
@@ -949,7 +951,7 @@ noncomputable def toSigmaCoforkFunctor :
         simp }
 
 /-- `Multicofork.ofSigmaCofork` as a functor. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def ofSigmaCoforkFunctor :
     Cofork (I.fstSigmaMapOfIsColimit d hc) (I.sndSigmaMapOfIsColimit d hc) ⥤ Multicofork I where
   obj := Multicofork.ofSigmaCofork
@@ -962,12 +964,12 @@ The category of multicoforks is equivalent to the category of coforks over `∐ 
 It then follows from `CategoryTheory.IsColimit.ofPreservesCoconeInitial` (or `reflects`) that
 it preserves and reflects colimit cocones.
 -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def multicoforkEquivSigmaCoforkOfIsColimit :
     Multicofork I ≌ Cofork (I.fstSigmaMapOfIsColimit d hc) (I.sndSigmaMapOfIsColimit d hc) where
   functor := toSigmaCoforkFunctor I hc hd
   inverse := ofSigmaCoforkFunctor I hc
-  unitIso := NatIso.ofComponents fun K => Cocones.ext (Iso.refl _) (by
+  unitIso := NatIso.ofComponents fun K => Cocone.ext (Iso.refl _) (by
       rintro (_ | _) <;> simp)
   counitIso := NatIso.ofComponents fun K =>
     Cofork.ext (Iso.refl _)
@@ -982,7 +984,7 @@ The category of multicoforks is equivalent to the category of coforks over `∐ 
 It then follows from `CategoryTheory.IsColimit.ofPreservesCoconeInitial` (or `reflects`) that
 it preserves and reflects colimit cocones.
 -/
-@[simps!]
+@[simps!, implicit_reducible]
 noncomputable def multicoforkEquivSigmaCofork :
     Multicofork I ≌ Cofork I.fstSigmaMap I.sndSigmaMap :=
   multicoforkEquivSigmaCoforkOfIsColimit _ (colimit.isColimit _) (colimit.isColimit _)
@@ -1027,7 +1029,6 @@ abbrev multifork : Multifork I :=
 theorem multifork_ι (a) : (Multiequalizer.multifork I).ι a = Multiequalizer.ι I a :=
   rfl
 
-@[simp]
 theorem multifork_π_app_left (a) :
     (Multiequalizer.multifork I).π.app (WalkingMulticospan.left a) = Multiequalizer.ι I a :=
   rfl
@@ -1069,9 +1070,7 @@ def ιPi : multiequalizer I ⟶ ∏ᶜ I.left :=
 
 @[reassoc (attr := simp)]
 theorem ιPi_π (a) : ιPi I ≫ Pi.π I.left a = ι I a := by
-  rw [ιPi, Category.assoc, ← Iso.eq_inv_comp, isoEqualizer]
-  simp only [limit.isoLimitCone_inv_π, MulticospanIndex.multiforkEquivPiFork_inverse_obj_pt,
-    limit.cone_x, MulticospanIndex.multiforkEquivPiFork_inverse_obj_π_app]
+  simp [ιPi, ← Iso.eq_inv_comp, isoEqualizer]
   rfl
 
 instance : Mono (ιPi I) := mono_comp _ _
@@ -1098,7 +1097,7 @@ theorem multicofork_ι_app_right (b) :
     (Multicoequalizer.multicofork I).ι.app (WalkingMultispan.right b) = Multicoequalizer.π I b :=
   rfl
 
-/-- `@[simp]`-normal form of multicofork_ι_app_right. -/
+/-- `@[simp]`-normal form of `multicofork_ι_app_right`. -/
 @[simp]
 theorem multicofork_ι_app_right' (b) :
     colimit.ι (MultispanIndex.multispan I) (WalkingMultispan.right b) = π I b :=
@@ -1160,14 +1159,14 @@ end Multicoequalizer
 end
 
 /-- The inclusion functor `WalkingMultispan (.ofLinearOrder ι) ⥤ WalkingMultispan (.prod ι)`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def WalkingMultispan.inclusionOfLinearOrder (ι : Type w) [LinearOrder ι] :
     WalkingMultispan (.ofLinearOrder ι) ⥤ WalkingMultispan (.prod ι) :=
   MultispanIndex.multispan
-    { left j := .left j.1
+    { left j := .left j.val
       right i := .right i
-      fst j := WalkingMultispan.Hom.fst (J := .prod ι) j.1
-      snd j := WalkingMultispan.Hom.snd (J := .prod ι) j.1 }
+      fst j := WalkingMultispan.Hom.fst (J := .prod ι) j.val
+      snd j := WalkingMultispan.Hom.snd (J := .prod ι) j.val }
 
 section symmetry
 
@@ -1191,12 +1190,12 @@ variable [LinearOrder ι]
 
 /-- The multispan index for `MultispanShape.ofLinearOrder ι` deduced from
 a multispan index for `MultispanShape.prod ι` when `ι` is linearly ordered. -/
-@[simps]
+@[simps, implicit_reducible]
 def toLinearOrder : MultispanIndex (.ofLinearOrder ι) C where
-  left j := I.left j.1
+  left j := I.left j.val
   right i := I.right i
-  fst j := I.fst j.1
-  snd j := I.snd j.1
+  fst j := I.fst j.val
+  snd j := I.snd j.val
 
 /-- Given a linearly ordered type `ι` and `I : MultispanIndex (.prod ι) C`,
 this is the isomorphism of functors between
@@ -1218,12 +1217,14 @@ variable {ι : Type w} [LinearOrder ι] {I : MultispanIndex (.prod ι) C}
 
 /-- The multicofork for `I.toLinearOrder` deduced from a multicofork
 for `I : MultispanIndex (.prod ι) C` when `ι` is linearly ordered. -/
+@[implicit_reducible]
 def toLinearOrder (c : Multicofork I) : Multicofork I.toLinearOrder :=
   Multicofork.ofπ _ c.pt c.π (fun _ ↦ c.condition _)
 
 /-- The multicofork for `I : MultispanIndex (.prod ι) C` deduced from
 a multicofork for `I.toLinearOrder` when `ι` is linearly ordered
 and `I` is symmetric. -/
+@[implicit_reducible]
 def ofLinearOrder (c : Multicofork I.toLinearOrder) (h : I.SymmStruct) :
     Multicofork I :=
   Multicofork.ofπ _ c.pt c.π (by

@@ -5,10 +5,9 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-public import Mathlib.Data.Fin.Tuple.Reflection
-public import Mathlib.Tactic.Ring.NamePolyVars
+
+import Mathlib.Tactic.Ring.NamePolyVars
 
 /-!
 # Weierstrass equations and the nonsingular condition in Jacobian coordinates
@@ -18,9 +17,9 @@ equivalence class `[x : y : z]` of triples `(x, y, z) ≠ (0, 0, 0)` of elements
 `(x, y, z) ∼ (x', y', z')` if there is some unit `u` in `Rˣ` with `(x, y, z) = (u²x', u³y', uz')`.
 
 Let `W` be a Weierstrass curve over a commutative ring `R` with coefficients `aᵢ`. A
-*Jacobian point* is a point on the projective plane over `R` with weights `(2, 3, 1)` satisfying the
-*`(2, 3, 1)`-homogeneous Weierstrass equation* `W(X, Y, Z) = 0` in *Jacobian coordinates*, where
-`W(X, Y, Z) := Y² + a₁XYZ + a₃YZ³ - (X³ + a₂X²Z² + a₄XZ⁴ + a₆Z⁶)`. It is *nonsingular* if its
+_Jacobian point_ is a point on the projective plane over `R` with weights `(2, 3, 1)` satisfying the
+_`(2, 3, 1)`-homogeneous Weierstrass equation_ `W(X, Y, Z) = 0` in _Jacobian coordinates_, where
+`W(X, Y, Z) := Y² + a₁XYZ + a₃YZ³ - (X³ + a₂X²Z² + a₄XZ⁴ + a₆Z⁶)`. It is _nonsingular_ if its
 partial derivatives `W_X(x, y, z)`, `W_Y(x, y, z)`, and `W_Z(x, y, z)` do not vanish simultaneously.
 
 This file gives an explicit implementation of equivalence classes of triples up to scaling by
@@ -62,7 +61,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Basic.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -98,7 +97,7 @@ local macro "pderiv_simp" : tactic =>
 
 universe r s u v
 
-variable {R : Type r} {S : Type s} {A F : Type u} {B K : Type v}
+variable {R : Type r} {F : Type u}
 
 name_poly_vars X, Y, Z over R
 
@@ -127,11 +126,11 @@ lemma fin3_def (P : Fin 3 → R) : ![P x, P y, P z] = P := by
 lemma fin3_def_ext (a b c : R) : ![a, b, c] x = a ∧ ![a, b, c] y = b ∧ ![a, b, c] z = c :=
   ⟨rfl, rfl, rfl⟩
 
-lemma comp_fin3 (f : R → S) (a b c : R) : f ∘ ![a, b, c] = ![f a, f b, f c] :=
+lemma comp_fin3 {S : Type s} (f : R → S) (a b c : R) : f ∘ ![a, b, c] = ![f a, f b, f c] :=
   (FinVec.map_eq ..).symm
 
-variable [CommRing R] [CommRing S] [CommRing A] [CommRing B] [Field F] [Field K] {W' : Jacobian R}
-  {W : Jacobian F}
+variable [CommRing R] [Field F] {W' : Jacobian R} {W : Jacobian F} {S : Type s} [CommRing S]
+  {A : Type u} [CommRing A] {B : Type v} [CommRing B] {K : Type v} [Field K]
 
 /-- The scalar multiplication for a Jacobian point representative on a Weierstrass curve. -/
 scoped instance : SMul R <| Fin 3 → R :=
@@ -257,10 +256,12 @@ lemma eval_polynomial_of_Z_ne_zero {P : Fin 3 → F} (hPz : P z ≠ 0) : eval P 
       - W.a₄ * P x / P z ^ 2 * div_self (pow_ne_zero 4 hPz) - W.a₆ * div_self (pow_ne_zero 6 hPz)
 
 variable (W') in
-/-- The proposition that a Jacobian point representative `(x, y, z)` lies in a Weierstrass curve
+/--
+The proposition that a Jacobian point representative `(x, y, z)` lies in a Weierstrass curve
 `W`.
 
-In other words, it satisfies the `(2, 3, 1)`-homogeneous Weierstrass equation `W(X, Y, Z) = 0`. -/
+In other words, it satisfies the `(2, 3, 1)`-homogeneous Weierstrass equation `W(X, Y, Z) = 0`.
+-/
 def Equation (P : Fin 3 → R) : Prop :=
   eval P W'.polynomial = 0
 
@@ -273,7 +274,7 @@ lemma equation_smul (P : Fin 3 → R) {u : R} (hu : IsUnit u) : W'.Equation (u �
   have hP (u : R) {P : Fin 3 → R} (hP : W'.Equation P) : W'.Equation <| u • P := by
     rw [equation_iff] at hP ⊢
     linear_combination (norm := (simp only [smul_fin3_ext]; ring1)) u ^ 6 * hP
-  ⟨fun h => by convert hP ↑hu.unit⁻¹ h; rw [smul_smul, hu.val_inv_mul, one_smul], hP u⟩
+  ⟨fun h => by convert hP (↑hu.unit⁻¹) h; rw [smul_smul, hu.val_inv_mul, one_smul], hP u⟩
 
 lemma equation_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : W'.Equation P ↔ W'.Equation Q := by
   rcases h with ⟨u, rfl⟩
@@ -367,12 +368,14 @@ theorem polynomial_relation (P : Fin 3 → R) : 6 * eval P W'.polynomial =
   ring1
 
 variable (W') in
-/-- The proposition that a Jacobian point representative `(x, y, z)` on a Weierstrass curve `W` is
+/--
+The proposition that a Jacobian point representative `(x, y, z)` on a Weierstrass curve `W` is
 nonsingular.
 
 In other words, either `W_X(x, y, z) ≠ 0`, `W_Y(x, y, z) ≠ 0`, or `W_Z(x, y, z) ≠ 0`.
 
-Note that this definition is only mathematically accurate for fields. -/
+Note that this definition is only mathematically accurate for fields.
+-/
 -- TODO: generalise this definition to be mathematically accurate for a larger class of rings.
 def Nonsingular (P : Fin 3 → R) : Prop :=
   W'.Equation P ∧
@@ -483,12 +486,14 @@ lemma comp_equiv_comp (f : F →+* K) {P Q : Fin 3 → F} (hP : W.Nonsingular P)
     exact ⟨Units.map f u, (comp_smul ..).symm⟩
 
 variable (W') in
-/-- The proposition that a Jacobian point class on a Weierstrass curve `W` is nonsingular.
+/--
+The proposition that a Jacobian point class on a Weierstrass curve `W` is nonsingular.
 
 If `P` is a Jacobian point representative on `W`, then `W.NonsingularLift ⟦P⟧` is definitionally
 equivalent to `W.Nonsingular P`.
 
-Note that this definition is only mathematically accurate for fields. -/
+Note that this definition is only mathematically accurate for fields.
+-/
 def NonsingularLift (P : PointClass R) : Prop :=
   P.lift W'.Nonsingular fun _ _ => propext ∘ nonsingular_of_equiv
 
@@ -504,77 +509,86 @@ lemma nonsingularLift_some (a b : R) :
 
 /-! ## Maps and base changes -/
 
-variable (f : R →+* S) (P : Fin 3 → R)
+variable (W') (f : R →+* S)
+
+/-- The Weierstrass curve in Jacobian coordinates mapped over a ring homomorphism `f : R →+* S`. -/
+abbrev map : Jacobian S :=
+  WeierstrassCurve.map W' f
+
+variable (S) in
+/-- The Weierstrass curve in Jacobian coordinates base changed to an algebra `S` over `R`. -/
+abbrev baseChange [Algebra R S] : Jacobian S :=
+  WeierstrassCurve.baseChange W' S
+
+/-- The notation `\textf` for `WeierstrassCurve.Jacobian.baseChange W S`. -/
+scoped notation:max W:max "⁄" S:max => baseChange W S
 
 @[simp]
-lemma map_polynomial : (W'.map f).toJacobian.polynomial = MvPolynomial.map f W'.polynomial := by
+lemma map_polynomial : (W'.map f).polynomial = .map f W'.polynomial := by
   simp only [polynomial]
   map_simp
 
-variable {P} in
-lemma Equation.map (h : W'.Equation P) : (W'.map f).toJacobian.Equation (f ∘ P) := by
+variable {W'} in
+lemma Equation.map {P : Fin 3 → R} (h : W'.Equation P) : (W'.map f).Equation (f ∘ P) := by
   rw [Equation, map_polynomial, eval_map, ← eval₂_comp, h, map_zero]
 
 variable {f} in
 @[simp]
-lemma map_equation (hf : Function.Injective f) :
-    (W'.map f).toJacobian.Equation (f ∘ P) ↔ W'.Equation P := by
+lemma map_equation (hf : Function.Injective f) (P : Fin 3 → R) :
+    (W'.map f).Equation (f ∘ P) ↔ W'.Equation P := by
   simp only [Equation, map_polynomial, eval_map, ← eval₂_comp, map_eq_zero_iff f hf]
 
 @[simp]
-lemma map_polynomialX : (W'.map f).toJacobian.polynomialX = MvPolynomial.map f W'.polynomialX := by
+lemma map_polynomialX : (W'.map f).polynomialX = .map f W'.polynomialX := by
   simp only [polynomialX, map_polynomial, pderiv_map]
 
 @[simp]
-lemma map_polynomialY : (W'.map f).toJacobian.polynomialY = MvPolynomial.map f W'.polynomialY := by
+lemma map_polynomialY : (W'.map f).polynomialY = .map f W'.polynomialY := by
   simp only [polynomialY, map_polynomial, pderiv_map]
 
 @[simp]
-lemma map_polynomialZ : (W'.map f).toJacobian.polynomialZ = MvPolynomial.map f W'.polynomialZ := by
+lemma map_polynomialZ : (W'.map f).polynomialZ = .map f W'.polynomialZ := by
   simp only [polynomialZ, map_polynomial, pderiv_map]
 
 variable {f} in
 @[simp]
-lemma map_nonsingular (hf : Function.Injective f) :
-    (W'.map f).toJacobian.Nonsingular (f ∘ P) ↔ W'.Nonsingular P := by
-  simp only [Nonsingular, map_equation P hf, map_polynomialX, map_polynomialY, map_polynomialZ,
+lemma map_nonsingular (hf : Function.Injective f) (P : Fin 3 → R) :
+    (W'.map f).Nonsingular (f ∘ P) ↔ W'.Nonsingular P := by
+  simp only [Nonsingular, W'.map_equation hf, map_polynomialX, map_polynomialY, map_polynomialZ,
     eval_map, ← eval₂_comp, map_ne_zero_iff f hf]
 
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
-  [IsScalarTower R S B] (f : A →ₐ[S] B) (P : Fin 3 → A)
+  [IsScalarTower R S B] (f : A →ₐ[S] B)
 
-lemma baseChange_polynomial : (W'.baseChange B).toJacobian.polynomial =
-    MvPolynomial.map f (W'.baseChange A).toJacobian.polynomial := by
+lemma map_baseChange : (W'⁄A).map f = W'⁄B :=
+  WeierstrassCurve.map_baseChange W' f
+
+lemma baseChange_polynomial : (W'⁄B).polynomial = .map f (W'⁄A).polynomial := by
   rw [← map_polynomial, map_baseChange]
 
-variable {P} in
-lemma Equation.baseChange (h : (W'.baseChange A).toJacobian.Equation P) :
-    (W'.baseChange B).toJacobian.Equation (f ∘ P) := by
+variable {W'} in
+lemma Equation.baseChange {P : Fin 3 → A} (h : (W'⁄A).Equation P) : (W'⁄B).Equation (f ∘ P) := by
   convert Equation.map f.toRingHom h using 1
   rw [AlgHom.toRingHom_eq_coe, map_baseChange]
 
 variable {f} in
-lemma baseChange_equation (hf : Function.Injective f) :
-    (W'.baseChange B).toJacobian.Equation (f ∘ P) ↔ (W'.baseChange A).toJacobian.Equation P := by
-  rw [← RingHom.coe_coe, ← map_equation P hf, AlgHom.toRingHom_eq_coe, map_baseChange]
+lemma baseChange_equation (hf : Function.Injective f) (P : Fin 3 → A) :
+    (W'⁄B).Equation (f ∘ P) ↔ (W'⁄A).Equation P := by
+  rw [← RingHom.coe_coe, ← map_equation _ hf, AlgHom.toRingHom_eq_coe, map_baseChange]
 
-lemma baseChange_polynomialX : (W'.baseChange B).toJacobian.polynomialX =
-    MvPolynomial.map f (W'.baseChange A).toJacobian.polynomialX := by
+lemma baseChange_polynomialX : (W'⁄B).polynomialX = .map f (W'⁄A).polynomialX := by
   rw [← map_polynomialX, map_baseChange]
 
-lemma baseChange_polynomialY : (W'.baseChange B).toJacobian.polynomialY =
-    MvPolynomial.map f (W'.baseChange A).toJacobian.polynomialY := by
+lemma baseChange_polynomialY : (W'⁄B).polynomialY = .map f (W'⁄A).polynomialY := by
   rw [← map_polynomialY, map_baseChange]
 
-lemma baseChange_polynomialZ : (W'.baseChange B).toJacobian.polynomialZ =
-    MvPolynomial.map f (W'.baseChange A).toJacobian.polynomialZ := by
+lemma baseChange_polynomialZ : (W'⁄B).polynomialZ = .map f (W'⁄A).polynomialZ := by
   rw [← map_polynomialZ, map_baseChange]
 
 variable {f} in
-lemma baseChange_nonsingular (hf : Function.Injective f) :
-    (W'.baseChange B).toJacobian.Nonsingular (f ∘ P) ↔
-      (W'.baseChange A).toJacobian.Nonsingular P := by
-  rw [← RingHom.coe_coe, ← map_nonsingular P hf, AlgHom.toRingHom_eq_coe, map_baseChange]
+lemma baseChange_nonsingular (hf : Function.Injective f) (P : Fin 3 → A) :
+    (W'⁄B).Nonsingular (f ∘ P) ↔ (W'⁄A).Nonsingular P := by
+  rw [← RingHom.coe_coe, ← map_nonsingular _ hf, AlgHom.toRingHom_eq_coe, map_baseChange]
 
 end Jacobian
 

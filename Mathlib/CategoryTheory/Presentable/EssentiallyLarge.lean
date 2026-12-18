@@ -5,7 +5,7 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
+public import Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation
 
 /-!
 # Accessible categories are essentially large
@@ -14,10 +14,9 @@ If a category `C` satisfies `HasCardinalFilteredGenerator C κ` for `κ : Cardin
 (e.g. it is locally `κ`-presentable or `κ`-accessible),
 then `C` is equivalent to a `w`-large category, i.e. a category whose type
 of objects is in `Type (w + 1)` and whose types of morphisms are in `Type w`.
-
 -/
 
-@[expose] public section
+public section
 
 universe w v u
 
@@ -44,14 +43,14 @@ lemma essentiallyLarge_top :
   let G : J ⥤ P.FullSubcategory := P.lift p.diag p.prop_diag_obj
   let iso : (G ⋙ e.functor) ⋙ e.inverse ⋙ P.ι ≅ p.diag :=
     Functor.associator _ _ _ ≪≫
-    G.isoWhiskerLeft ((Functor.associator _ _ _ ).symm ≪≫
+    G.isoWhiskerLeft ((Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight e.unitIso.symm P.ι) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (Functor.rightUnitor _) _
   have : HasColimit p.diag := ⟨_, p.isColimit⟩
   have := hasColimit_of_iso iso
   let i : ι := ⟨J, inferInstance, G ⋙ e.functor, inferInstance⟩
-  exact ⟨_, ⟨i⟩, ⟨((IsColimit.precomposeHomEquiv iso _).2
+  exact ⟨_, ⟨i⟩, ⟨((IsColimit.precomposeHomEquiv iso _).invFun
     (p.isColimit)).coconePointUniqueUpToIso (colimit.isColimit _)⟩⟩
 
 end ObjectProperty.IsCardinalFilteredGenerator

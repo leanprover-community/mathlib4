@@ -12,6 +12,7 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 # Factors as finsupp
 
 ## Main definitions
+
 * `UniqueFactorizationMonoid.factorization`: the multiset of irreducible factors as a `Finsupp`.
 -/
 
@@ -23,7 +24,7 @@ local infixl:50 " ~ᵤ " => Associated
 
 section Finsupp
 
-variable [CancelCommMonoidWithZero α] [UniqueFactorizationMonoid α]
+variable [CommMonoidWithZero α] [UniqueFactorizationMonoid α]
 variable [NormalizationMonoid α] [DecidableEq α]
 
 open UniqueFactorizationMonoid

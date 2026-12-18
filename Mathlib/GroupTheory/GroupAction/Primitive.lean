@@ -5,20 +5,22 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Nat.Prime.Basic
-public import Mathlib.Data.Setoid.Partition.Card
 public import Mathlib.GroupTheory.GroupAction.Blocks
-public import Mathlib.GroupTheory.GroupAction.Transitive
+
+import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.GroupTheory.GroupAction.Transitive
+import Mathlib.Order.Setoid.Partition.Card
 
 /-!
 # Primitive actions
 
 ## Definitions
 
-- `MulAction.IsPreprimitive G X`
+* `MulAction.IsPreprimitive G X`
   A structure that says that the action of a type `G` on a type `X`
-  (defined by an instance `SMul G X`) is *preprimitive*,
+  (defined by an instance `SMul G X`) is _preprimitive_,
   namely, it is pretransitive and the only blocks are ⊤ and subsingletons.
   (The pretransitivity assumption is essentially trivial,
   because orbits are blocks, unless the action itself is trivial.)
@@ -27,50 +29,49 @@ public import Mathlib.GroupTheory.GroupAction.Transitive
   is restricted to group actions.
   In fact, it may be irrelevant if the action is degenerate,
   when “trivial blocks” might not be blocks.
-  Moreover, the classical notion is *primitive*,
+  Moreover, the classical notion is _primitive_,
   which further assumes that `X` is not empty.
 
-- `MulAction.IsQuasiPreprimitive G X`
-  A structure that says that the action of the group `G` on the type `X` is *quasipreprimitive*,
+* `MulAction.IsQuasiPreprimitive G X`
+  A structure that says that the action of the group `G` on the type `X` is _quasipreprimitive_,
   namely, normal subgroups of `G` which act nontrivially act pretransitively.
 
-- We prove some straightforward theorems that relate preprimitivity
+* We prove some straightforward theorems that relate preprimitivity
   under equivariant maps, for images and preimages.
 
 ## Relation with stabilizers
 
-- `MulAction.isSimpleOrderBlockMem_iff_isPreprimitive`
+* `MulAction.isSimpleOrderBlockMem_iff_isPreprimitive`
   relates primitivity and the fact that the inclusion order on blocks containing is simple.
 
-- `MulAction.isCoatom_stabilizer_iff_preprimitive`
+* `MulAction.isCoatom_stabilizer_iff_preprimitive`
   An action is preprimitive iff the stabilizers of points are maximal subgroups.
 
-- `MulAction.IsPreprimitive.isCoatom_stabilizer_of_isPreprimitive`
+* `MulAction.IsPreprimitive.isCoatom_stabilizer_of_isPreprimitive`
   Stabilizers of points under a preprimitive action are maximal subgroups.
 
 ## Relation with normal subgroups
 
-- `MulAction.IsPreprimitive.isQuasipreprimitive`
+* `MulAction.IsPreprimitive.isQuasipreprimitive`
   Preprimitive actions are quasipreprimitive.
 
 ## Particular results for actions on finite types
 
-- `MulAction.IsPreprimitive.of_prime_card` :
+* `MulAction.IsPreprimitive.of_prime_card` :
   A pretransitive action on a finite type of prime cardinal is preprimitive.
 
-- `MulAction.IsPreprimitive.of_card_lt`
+* `MulAction.IsPreprimitive.of_card_lt`
   Given an equivariant map from a preprimitive action,
   if the image is at least twice the codomain, then the codomain is preprimitive.
 
-- `MulAction.IsPreprimitive.exists_mem_smul_and_notMem_smul` : **Theorem of Rudio**.
+* `MulAction.IsPreprimitive.exists_mem_smul_and_notMem_smul` : **Theorem of Rudio**.
   For a preprimitive action, a subset which is neither empty nor full has a translate
   which contains a given point and avoids another one.
-
 -/
 
-@[expose] public section
+public section
 
-open Pointwise
+open scoped Pointwise
 
 namespace MulAction
 
@@ -137,7 +138,7 @@ theorem isTrivialBlock_of_card_le_two
 
 variable [Group G] [MulAction G X]
 
-open scoped BigOperators Pointwise
+open scoped Pointwise
 
 /-- If the action is pretransitive, then the trivial blocks condition implies preprimitivity
 (based condition) -/
@@ -181,14 +182,6 @@ theorem IsPreprimitive.of_isTrivialBlock_of_notMem_fixedPoints {a : X} (ha : a �
         rw [← IsTrivialBlock.smul_iff g]
         exact H ⟨b, hb, hg⟩ (hB.translate g) }
 
-@[deprecated (since := "2025-05-23")]
-alias _root_.AddAction.IsPreprimitive.of_isTrivialBlock_of_not_mem_fixedPoints :=
-  AddAction.IsPreprimitive.of_isTrivialBlock_of_notMem_fixedPoints
-
-@[to_additive existing, deprecated (since := "2025-05-23")]
-alias IsPreprimitive.of_isTrivialBlock_of_not_mem_fixedPoints :=
-  IsPreprimitive.of_isTrivialBlock_of_notMem_fixedPoints
-
 /-- If the action is not trivial, then the trivial blocks condition implies preprimitivity
 (pretransitivity is automatic) -/
 @[to_additive
@@ -223,7 +216,7 @@ theorem isPreprimitive_congr (hφ : Function.Surjective φ) (hf : Function.Bijec
   · intro _
     apply IsPreprimitive.of_surjective hf.surjective
   · intro _
-    haveI := (isPretransitive_congr hφ hf).mpr toIsPretransitive
+    have := (isPretransitive_congr hφ hf).mpr toIsPretransitive
     exact {
       isTrivialBlock_of_isBlock {B} hB := by
         rw [← Set.preimage_image_eq B hf.injective]
@@ -236,7 +229,7 @@ section Stabilizer
 
 variable (G : Type*) [Group G] {X : Type*} [MulAction G X]
 
-open scoped BigOperators Pointwise
+open scoped Pointwise
 
 /-- A pretransitive action on a nontrivial type is preprimitive iff
 the set of blocks containing a given element is a simple order -/
@@ -339,7 +332,7 @@ theorem of_card_lt [Finite Y] [IsPretransitive H Y] [IsPreprimitive G X]
   -- we need Set.Subsingleton B ↔ Set.ncard B ≤ 1
   suffices Set.ncard B < 2 by simpa [Nat.lt_succ_iff] using this
   -- We reduce to proving that (Set.range f).ncard ≤ (orbit N B).ncard
-  apply lt_of_mul_lt_mul_right (lt_of_le_of_lt _ hf') (zero_le _)
+  apply lt_of_mul_lt_mul_right' (hf'.trans_le' _)
   simp only [← hB.ncard_block_mul_ncard_orbit_eq hB']
   apply Nat.mul_le_mul_left
   -- We reduce to proving that (Set.range f ∩ g • B).ncard ≤ 1 for every g
@@ -395,20 +388,13 @@ theorem exists_mem_smul_and_notMem_smul [IsPreprimitive G X]
     exfalso; apply hA'
     suffices ∃ g : G, a ∈ g • A by
       obtain ⟨g, hg⟩ := this
-      have : B ⊆ g • A := Set.biInter_subset_of_mem hg
+      have : B ⊆ g • A := Set.iInter₂_subset g hg
       rw [hyp, Set.univ_subset_iff, ← eq_inv_smul_iff] at this
       rw [this, Set.smul_set_univ]
     -- ∃ (g : M), a ∈ g • A
     obtain ⟨x, hx⟩ := hA
     obtain ⟨g, hg⟩ := MulAction.exists_smul_eq G x a
     use g, x
-
-@[deprecated (since := "2025-05-23")]
-alias _root_.AddAction.IsPreprimitive.exists_mem_vadd_and_not_mem_vadd :=
-  AddAction.IsPreprimitive.exists_mem_vadd_and_notMem_vadd
-
-@[to_additive existing, deprecated (since := "2025-05-23")]
-alias exists_mem_smul_and_not_mem_smul := exists_mem_smul_and_notMem_smul
 
 end IsPreprimitive
 

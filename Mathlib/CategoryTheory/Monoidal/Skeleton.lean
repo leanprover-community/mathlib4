@@ -19,11 +19,9 @@ The skeleton of a monoidal category is a monoid.
 
 * `Skeleton.instMonoid`, for monoidal categories.
 * `Skeleton.instCommMonoid`, for braided monoidal categories.
-
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -34,7 +32,7 @@ universe v u
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- If `C` is monoidal and skeletal, it is a monoid.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev monoidOfSkeletalMonoidal (hC : Skeletal C) : Monoid C where
   mul X Y := X ⊗ Y
   one := 𝟙_ C
@@ -70,7 +68,7 @@ theorem toSkeleton_tensorObj (X Y : C) : toSkeleton (X ⊗ Y) = toSkeleton X * t
 the equivalence. -/
 noncomputable instance instBraidedCategory [BraidedCategory C] : BraidedCategory (Skeleton C) :=
   (BraidedCategory.ofFullyFaithful
-    (Monoidal.equivalenceTransported (skeletonEquivalence C).symm).inverse:)
+    (Monoidal.equivalenceTransported (skeletonEquivalence C).symm).inverse :)
 
 /--
 The skeleton of a braided monoidal category can be viewed as a commutative monoid, where the
@@ -82,7 +80,7 @@ noncomputable instance instCommMonoid [BraidedCategory C] : CommMonoid (Skeleton
 
 end Skeleton
 
-open Functor
+open CategoryTheory.Functor
 
 noncomputable instance : (skeletonEquivalence C).functor.Monoidal :=
   inferInstanceAs (Monoidal.equivalenceTransported (skeletonEquivalence C).symm).inverse.Monoidal

@@ -16,11 +16,10 @@ that `mapId` and `mapComp` are given by `eqToIso _`.
 To a strict pseudofunctor between strict bicategories we can associate a functor between the
 underlying categories, see `StrictPseudofunctor.toFunctor`.
 
-# TODO
+## TODO
 
-Once the deprecated `Functor/Strict.lean` is removed we should rename this file to
-`Functor/Strict.lean`.
-
+Once the deprecated `Mathlib/CategoryTheory/Bicategory/Functor/Strict.lean` is removed we should
+rename this file to `Mathlib/CategoryTheory/Bicategory/Functor/Strict.lean`.
 -/
 
 @[expose] public section
@@ -46,13 +45,15 @@ structure StrictPseudofunctor extends StrictlyUnitaryPseudofunctor B C where
   mapComp_eq_eqToIso : ∀ {a b c : B} (f : a ⟶ b) (g : b ⟶ c),
     mapComp f g = eqToIso (map_comp f g) := by cat_disch
 
-/-- A helper structure that bundles the necessary data to
+/--
+A helper structure that bundles the necessary data to
 construct a `StrictPseudofunctor`.
 
 `StrictPseudofunctorPreCore` does not construct a Pseudofunctor in general,
 since it does not include the compatibility conditions on the associator
 and unitors. However, when the underlying bicategories are strict, a
-`StrictPseudofunctorPreCore` does induce a `StrictPseudofunctor`. -/
+`StrictPseudofunctorPreCore` does induce a `StrictPseudofunctor`.
+-/
 structure StrictPseudofunctorPreCore extends PrelaxFunctor B C where
   map_id (X : B) : map (𝟙 X) = 𝟙 (obj X) := by rfl_cat
   map_comp : ∀ {a b c : B} (f : a ⟶ b) (g : b ⟶ c), map (f ≫ g) = map f ≫ map g := by
@@ -92,7 +93,7 @@ namespace StrictPseudofunctor
 
 variable {B C}
 
-/-- An alternate constructor for strictly unitary lax functors that does not
+/-- An alternate constructor for strict pseudofunctors that does not
 require the `mapId` or `mapComp` fields, and that adapts the compatibility conditions
 to the fact that the pseudofunctor is strict -/
 @[simps]
@@ -128,6 +129,7 @@ variable (B) in
 def id : StrictPseudofunctor B B where
   __ := StrictlyUnitaryPseudofunctor.id B
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Composition of `StrictPseudofunctor`. -/
 @[simps!]
 def comp (F : StrictPseudofunctor B C)

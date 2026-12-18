@@ -5,25 +5,20 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
-public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
-
 # Localization and multivariate polynomial rings
 
 In this file we show some results connecting multivariate polynomial rings and localization.
 
 ## Main results
 
-- `MvPolynomial.isLocalization`: If `S` is the localization of `R` at a submonoid `M`, then
+* `MvPolynomial.isLocalization`: If `S` is the localization of `R` at a submonoid `M`, then
   `MvPolynomial σ S` is the localization of `MvPolynomial σ R` at the image of `M` in
   `MvPolynomial σ R`.
-
 -/
 
 @[expose] public section
@@ -41,7 +36,8 @@ attribute [local instance] algebraMvPolynomial
 If `S` is the localization of `R` at a submonoid `M`, then `MvPolynomial σ S`
 is the localization of `MvPolynomial σ R` at `M.map MvPolynomial.C`.
 
-See also `Polynomial.isLocalization` for the univariate case. -/
+See also `Polynomial.isLocalization` for the univariate case.
+-/
 instance isLocalization : IsLocalization (M.map <| C (σ := σ)) (MvPolynomial σ S) :=
   isLocalizedModule_iff_isLocalization.mp <| (isLocalizedModule_iff_isBaseChange M S _).mpr <|
     .of_equiv (algebraTensorAlgEquiv _ _).toLinearEquiv fun _ ↦ by simp
@@ -60,6 +56,7 @@ open MvPolynomial
 
 variable (r : R) [IsLocalization.Away r S]
 
+set_option backward.privateInPublic true in
 /-- The canonical algebra map from `MvPolynomial Unit R` quotiented by
 `C r * X () - 1` to the localization of `R` away from `r`. -/
 private noncomputable
@@ -80,6 +77,7 @@ private lemma auxHom_mk (p : MvPolynomial Unit R) :
     auxHom S r p = aeval (S₁ := S) (fun _ ↦ invSelf r) p :=
   rfl
 
+set_option backward.privateInPublic true in
 private noncomputable
 def auxInv : S →+* (MvPolynomial Unit R) ⧸ Ideal.span { C r * X () - 1 } :=
   letI g : R →+* MvPolynomial Unit R ⧸ (Ideal.span { C r * X () - 1 }) :=
@@ -108,6 +106,8 @@ private lemma auxInv_auxHom : (auxInv S r).comp (auxHom (S := S) r).toRingHom = 
       ← Ideal.neg_mem_iff, neg_sub]
     exact Ideal.mem_span_singleton_self (C r * X x - 1)
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 /-- The canonical algebra isomorphism from `MvPolynomial Unit R` quotiented by
 `C r * X () - 1` to the localization of `R` away from `r`. -/
 noncomputable def mvPolynomialQuotientEquiv :
@@ -115,12 +115,12 @@ noncomputable def mvPolynomialQuotientEquiv :
   toFun := auxHom S r
   invFun := auxInv S r
   left_inv x := by
-    simpa using congrFun (congrArg DFunLike.coe <| auxInv_auxHom S r) x
+    simpa using congr($(auxInv_auxHom S r) x)
   right_inv s := by
-    simpa using congrFun (congrArg DFunLike.coe <| auxHom_auxInv S r) s
+    simpa using congr($(auxHom_auxInv S r) s)
   map_mul' := by simp
   map_add' := by simp
-  commutes' := by simp
+  map_smul' := by simp
 
 @[simp]
 lemma mvPolynomialQuotientEquiv_apply (p : MvPolynomial Unit R) :

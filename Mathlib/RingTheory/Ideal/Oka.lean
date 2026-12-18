@@ -14,18 +14,20 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## Main results
 
-- `Ideal.IsOka.isPrime_of_maximal_not`: if an ideal is maximal for not satisfying an Oka predicate,
+* `Ideal.IsOka.isPrime_of_maximal_not`: if an ideal is maximal for not satisfying an Oka predicate,
   then it is prime.
-- `Ideal.IsOka.forall_of_forall_prime`: if all prime ideals of a ring satisfy an Oka predicate,
+* `Ideal.IsOka.forall_of_forall_prime`: if all prime ideals of a ring satisfy an Oka predicate,
   then all its ideals also satisfy the predicate.
 
 ## References
 
-- [stacks-project]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
-- [lam_reyes_2009]: *Oka and Ako ideal families in commutative rings*, 2009
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
+  [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+* {cite "lam_reyes_2009"}[T. Y. Lam, M. L. Reyes,
+  _Oka and Ako ideal families in commutative rings_], 2009
 -/
 
-@[expose] public section
+public section
 
 namespace Ideal
 
@@ -52,7 +54,7 @@ theorem isPrime_of_maximal_not {I : Ideal R} (hI : Maximal (¬P ·) I) : I.IsPri
     by_contra! ⟨a, b, hab, ha, hb⟩
     have h₁ : P (I ⊔ span {a}) := of_not_not <| hI.not_prop_of_gt (Submodule.lt_sup_iff_notMem.2 ha)
     have h₂ : P (I.colon (span {a})) := of_not_not <| hI.not_prop_of_gt <| lt_of_le_of_ne le_colon
-      (fun H ↦ hb <| H ▸ mem_colon_singleton.2 (mul_comm a b ▸ hab))
+      (fun H ↦ hb <| H ▸ mem_colon_span_singleton.2 (mul_comm a b ▸ hab))
     exact hI.prop (hP.oka h₁ h₂)
 
 /-- If a ring `R` verify:
@@ -62,7 +64,7 @@ theorem isPrime_of_maximal_not {I : Ideal R} (hI : Maximal (¬P ·) I) : I.IsPri
 Then all the ideals of `R` satisfy `P`. -/
 theorem forall_of_forall_prime (hmax : ∀ I, ¬P I → ∃ I, Maximal (¬P ·) I)
     (hprime : ∀ I, I.IsPrime → P I) (I : Ideal R) : P I := by
-  by_contra! hI
+  by_contra hI
   obtain ⟨I, hI⟩ := hmax I hI
   exact hI.prop <| hprime I (hP.isPrime_of_maximal_not hI)
 

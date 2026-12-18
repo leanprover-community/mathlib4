@@ -6,7 +6,7 @@ Authors: Yourong Zang
 module
 
 public import Mathlib.Analysis.Calculus.Conformal.NormedSpace
-public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Geometry.Manifold.StructureGroupoid
 
 /-!
 # Conformal Groupoid
@@ -23,7 +23,6 @@ conformal, groupoid
 -/
 
 @[expose] public section
-
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 

@@ -6,6 +6,7 @@ Authors: Anatole Dedecker
 module
 
 public import Mathlib.Order.Antichain
+public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import Mathlib.Topology.ContinuousOn
 
 /-!
@@ -25,134 +26,136 @@ In this file we prove a few lemmas about left and right continuous functions:
 left continuous, right continuous
 -/
 
-@[expose] public section
+public section
 
+open Set Filter
 
-open Set Filter Topology
+open scoped Topology
 
 section Preorder
 
-variable {α : Type*} [TopologicalSpace α] [Preorder α]
+variable {X : Type*} [TopologicalSpace X] [Preorder X]
 
-lemma frequently_lt_nhds (a : α) [NeBot (𝓝[<] a)] : ∃ᶠ x in 𝓝 a, x < a :=
+@[to_dual frequently_gt_nhds]
+lemma frequently_lt_nhds (a : X) [NeBot (𝓝[<] a)] : ∃ᶠ x in 𝓝 a, x < a :=
   frequently_iff_neBot.2 ‹_›
 
-lemma frequently_gt_nhds (a : α) [NeBot (𝓝[>] a)] : ∃ᶠ x in 𝓝 a, a < x :=
-  frequently_iff_neBot.2 ‹_›
-
-theorem Filter.Eventually.exists_lt {a : α} [NeBot (𝓝[<] a)] {p : α → Prop}
+@[to_dual exists_gt]
+theorem Filter.Eventually.exists_lt {a : X} [NeBot (𝓝[<] a)] {p : X → Prop}
     (h : ∀ᶠ x in 𝓝 a, p x) : ∃ b < a, p b :=
   ((frequently_lt_nhds a).and_eventually h).exists
 
-theorem Filter.Eventually.exists_gt {a : α} [NeBot (𝓝[>] a)] {p : α → Prop}
-    (h : ∀ᶠ x in 𝓝 a, p x) : ∃ b > a, p b :=
-  ((frequently_gt_nhds a).and_eventually h).exists
-
-theorem nhdsWithin_Ici_neBot {a b : α} (H₂ : a ≤ b) : NeBot (𝓝[Ici a] b) :=
+@[to_dual]
+theorem nhdsWithin_Ici_neBot {a b : X} (H₂ : a ≤ b) : NeBot (𝓝[Ici a] b) :=
   nhdsWithin_neBot_of_mem H₂
 
-instance nhdsGE_neBot (a : α) : NeBot (𝓝[≥] a) := nhdsWithin_Ici_neBot (le_refl a)
+@[to_dual]
+instance nhdsLE_neBot (a : X) : NeBot (𝓝[≤] a) := nhdsWithin_Iic_neBot (le_refl a)
 
-theorem nhdsWithin_Iic_neBot {a b : α} (H : a ≤ b) : NeBot (𝓝[Iic b] a) :=
-  nhdsWithin_neBot_of_mem H
-
-instance nhdsLE_neBot (a : α) : NeBot (𝓝[≤] a) := nhdsWithin_Iic_neBot (le_refl a)
-
-theorem nhdsLT_le_nhdsNE (a : α) : 𝓝[<] a ≤ 𝓝[≠] a :=
+@[to_dual]
+theorem nhdsLT_le_nhdsNE (a : X) : 𝓝[<] a ≤ 𝓝[≠] a :=
   nhdsWithin_mono a fun _ => ne_of_lt
-
-theorem nhdsGT_le_nhdsNE (a : α) : 𝓝[>] a ≤ 𝓝[≠] a := nhdsWithin_mono a fun _ => ne_of_gt
 
 -- TODO: add instances for `NeBot (𝓝[<] x)` on (indexed) product types
 
-lemma IsAntichain.interior_eq_empty [∀ x : α, (𝓝[<] x).NeBot] {s : Set α}
+lemma IsAntichain.interior_eq_empty [∀ x : X, (𝓝[<] x).NeBot] {s : Set X}
     (hs : IsAntichain (· ≤ ·) s) : interior s = ∅ := by
   refine eq_empty_of_forall_notMem fun x hx ↦ ?_
   have : ∀ᶠ y in 𝓝 x, y ∈ s := mem_interior_iff_mem_nhds.1 hx
   rcases this.exists_lt with ⟨y, hyx, hys⟩
   exact hs hys (interior_subset hx) hyx.ne hyx.le
 
-lemma IsAntichain.interior_eq_empty' [∀ x : α, (𝓝[>] x).NeBot] {s : Set α}
+lemma IsAntichain.interior_eq_empty' [∀ x : X, (𝓝[>] x).NeBot] {s : Set X}
     (hs : IsAntichain (· ≤ ·) s) : interior s = ∅ :=
-  have : ∀ x : αᵒᵈ, NeBot (𝓝[<] x) := ‹_›
+  have : ∀ x : Xᵒᵈ, NeBot (𝓝[<] x) := ‹_›
   hs.to_dual.interior_eq_empty
 
 end Preorder
 
 section PartialOrder
 
-variable {α β : Type*} [TopologicalSpace α] [PartialOrder α] [TopologicalSpace β]
+variable {X Y : Type*} [TopologicalSpace X] [PartialOrder X] [TopologicalSpace Y]
 
-theorem continuousWithinAt_Ioi_iff_Ici {a : α} {f : α → β} :
+@[to_dual]
+theorem continuousWithinAt_Ioi_iff_Ici {a : X} {f : X → Y} :
     ContinuousWithinAt f (Ioi a) a ↔ ContinuousWithinAt f (Ici a) a := by
-  simp only [← Ici_diff_left, continuousWithinAt_diff_self]
+  simp only [← Ici_sdiff_left, continuousWithinAt_sdiff_self]
 
-theorem continuousWithinAt_Iio_iff_Iic {a : α} {f : α → β} :
-    ContinuousWithinAt f (Iio a) a ↔ ContinuousWithinAt f (Iic a) a :=
-  continuousWithinAt_Ioi_iff_Ici (α := αᵒᵈ)
-
-theorem continuousWithinAt_inter_Ioi_iff_Ici {a : α} {f : α → β} {s : Set α} :
+@[to_dual]
+theorem continuousWithinAt_inter_Ioi_iff_Ici {a : X} {f : X → Y} {s : Set X} :
     ContinuousWithinAt f (s ∩ Ioi a) a ↔ ContinuousWithinAt f (s ∩ Ici a) a := by
-  simp [← Ici_diff_left, ← inter_diff_assoc, continuousWithinAt_diff_self]
-
-theorem continuousWithinAt_inter_Iio_iff_Iic {a : α} {f : α → β} {s : Set α} :
-    ContinuousWithinAt f (s ∩ Iio a) a ↔ ContinuousWithinAt f (s ∩ Iic a) a :=
-  continuousWithinAt_inter_Ioi_iff_Ici (α := αᵒᵈ)
+  simp [← Ici_sdiff_left, ← inter_sdiff_assoc, continuousWithinAt_sdiff_self]
 
 end PartialOrder
 
 section TopologicalSpace
 
-variable {α β : Type*} [TopologicalSpace α] [LinearOrder α] [TopologicalSpace β] {s : Set α}
+variable {X Y : Type*} [TopologicalSpace X] [LinearOrder X] [TopologicalSpace Y] {s : Set X}
 
-theorem nhdsLE_sup_nhdsGE (a : α) : 𝓝[≤] a ⊔ 𝓝[≥] a = 𝓝 a := by
+@[to_dual nhdsGE_sup_nhdsLE]
+theorem nhdsLE_sup_nhdsGE (a : X) : 𝓝[≤] a ⊔ 𝓝[≥] a = 𝓝 a := by
   rw [← nhdsWithin_union, Iic_union_Ici, nhdsWithin_univ]
 
-theorem nhdsWithinLE_sup_nhdsWithinGE (a : α) : 𝓝[s ∩ Iic a] a ⊔ 𝓝[s ∩ Ici a] a = 𝓝[s] a := by
+@[to_dual nhdsWithinGE_sup_nhdsWithinLE]
+theorem nhdsWithinLE_sup_nhdsWithinGE (a : X) : 𝓝[s ∩ Iic a] a ⊔ 𝓝[s ∩ Ici a] a = 𝓝[s] a := by
   rw [← nhdsWithin_union, ← inter_union_distrib_left, Iic_union_Ici, inter_univ]
 
-theorem nhdsLT_sup_nhdsGE (a : α) : 𝓝[<] a ⊔ 𝓝[≥] a = 𝓝 a := by
+@[to_dual nhdsGT_sup_nhdsLE]
+theorem nhdsLT_sup_nhdsGE (a : X) : 𝓝[<] a ⊔ 𝓝[≥] a = 𝓝 a := by
   rw [← nhdsWithin_union, Iio_union_Ici, nhdsWithin_univ]
 
-theorem nhdsWithinLT_sup_nhdsWithinGE (a : α) : 𝓝[s ∩ Iio a] a ⊔ 𝓝[s ∩ Ici a] a = 𝓝[s] a := by
+@[to_dual nhdsWithinGT_sup_nhdsWithinLE]
+theorem nhdsWithinLT_sup_nhdsWithinGE (a : X) : 𝓝[s ∩ Iio a] a ⊔ 𝓝[s ∩ Ici a] a = 𝓝[s] a := by
   rw [← nhdsWithin_union, ← inter_union_distrib_left, Iio_union_Ici, inter_univ]
 
-theorem nhdsLE_sup_nhdsGT (a : α) : 𝓝[≤] a ⊔ 𝓝[>] a = 𝓝 a := by
+@[to_dual nhdsGE_sup_nhdsLT]
+theorem nhdsLE_sup_nhdsGT (a : X) : 𝓝[≤] a ⊔ 𝓝[>] a = 𝓝 a := by
   rw [← nhdsWithin_union, Iic_union_Ioi, nhdsWithin_univ]
 
-theorem nhdsWithinLE_sup_nhdsWithinGT (a : α) : 𝓝[s ∩ Iic a] a ⊔ 𝓝[s ∩ Ioi a] a = 𝓝[s] a := by
+@[to_dual nhdsWithinGE_sup_nhdsWithinLT]
+theorem nhdsWithinLE_sup_nhdsWithinGT (a : X) : 𝓝[s ∩ Iic a] a ⊔ 𝓝[s ∩ Ioi a] a = 𝓝[s] a := by
   rw [← nhdsWithin_union, ← inter_union_distrib_left, Iic_union_Ioi, inter_univ]
 
-theorem nhdsLT_sup_nhdsGT (a : α) : 𝓝[<] a ⊔ 𝓝[>] a = 𝓝[≠] a := by
+@[to_dual nhdsGT_sup_nhdsLT]
+theorem nhdsLT_sup_nhdsGT (a : X) : 𝓝[<] a ⊔ 𝓝[>] a = 𝓝[≠] a := by
   rw [← nhdsWithin_union, Iio_union_Ioi]
 
-theorem nhdsWithinLT_sup_nhdsWithinGT (a : α) :
+@[to_dual nhdsWithinGT_sup_nhdsWithinLT]
+theorem nhdsWithinLT_sup_nhdsWithinGT (a : X) :
     𝓝[s ∩ Iio a] a ⊔ 𝓝[s ∩ Ioi a] a = 𝓝[s \ {a}] a := by
-  rw [← nhdsWithin_union, ← inter_union_distrib_left, Iio_union_Ioi, compl_eq_univ_diff,
+  rw [← nhdsWithin_union, ← inter_union_distrib_left, Iio_union_Ioi, compl_eq_univ_sdiff,
     inter_sdiff_left_comm, univ_inter]
 
-lemma nhdsGT_sup_nhdsWithin_singleton (a : α) :
+@[to_dual nhdsLT_sup_nhdsWithin_singleton]
+lemma nhdsGT_sup_nhdsWithin_singleton (a : X) :
     𝓝[>] a ⊔ 𝓝[{a}] a = 𝓝[≥] a := by
-  simp only [union_singleton, Ioi_insert, ← nhdsWithin_union]
+  simp only [union_singleton, insert_Ioi, ← nhdsWithin_union]
 
-@[deprecated (since := "2025-06-15")]
-alias nhdsWithin_right_sup_nhds_singleton := nhdsGT_sup_nhdsWithin_singleton
+lemma nhdsWithin_uIoo_left_le_nhdsNE {a b : X} : 𝓝[uIoo a b] a ≤ 𝓝[≠] a :=
+  nhdsWithin_mono _ (by simp)
 
-theorem continuousAt_iff_continuous_left_right {a : α} {f : α → β} :
+lemma nhdsWithin_uIoo_right_le_nhdsNE {a b : X} : 𝓝[uIoo a b] b ≤ 𝓝[≠] b :=
+  nhdsWithin_mono _ (by simp)
+
+@[to_dual none]
+theorem continuousAt_iff_continuous_left_right {a : X} {f : X → Y} :
     ContinuousAt f a ↔ ContinuousWithinAt f (Iic a) a ∧ ContinuousWithinAt f (Ici a) a := by
   simp only [ContinuousWithinAt, ContinuousAt, ← tendsto_sup, nhdsLE_sup_nhdsGE]
 
-theorem continuousAt_iff_continuous_left'_right' {a : α} {f : α → β} :
+@[to_dual none]
+theorem continuousAt_iff_continuous_left'_right' {a : X} {f : X → Y} :
     ContinuousAt f a ↔ ContinuousWithinAt f (Iio a) a ∧ ContinuousWithinAt f (Ioi a) a := by
   rw [continuousWithinAt_Ioi_iff_Ici, continuousWithinAt_Iio_iff_Iic,
     continuousAt_iff_continuous_left_right]
 
-theorem continuousWithinAt_iff_continuous_left_right {a : α} {f : α → β} :
+@[to_dual none]
+theorem continuousWithinAt_iff_continuous_left_right {a : X} {f : X → Y} :
     ContinuousWithinAt f s a ↔
       ContinuousWithinAt f (s ∩ Iic a) a ∧ ContinuousWithinAt f (s ∩ Ici a) a := by
   simp only [ContinuousWithinAt, ← tendsto_sup, nhdsWithinLE_sup_nhdsWithinGE]
 
-theorem continuousWithinAt_iff_continuous_left'_right' {a : α} {f : α → β} :
+@[to_dual none]
+theorem continuousWithinAt_iff_continuous_left'_right' {a : X} {f : X → Y} :
     ContinuousWithinAt f s a ↔
       ContinuousWithinAt f (s ∩ Iio a) a ∧ ContinuousWithinAt f (s ∩ Ioi a) a := by
   rw [continuousWithinAt_inter_Ioi_iff_Ici, continuousWithinAt_inter_Iio_iff_Iic,

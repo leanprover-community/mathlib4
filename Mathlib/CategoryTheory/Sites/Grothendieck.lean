@@ -5,11 +5,9 @@ Authors: Bhavik Mehta, Edward Ayers
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Sieves
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
-public import Mathlib.CategoryTheory.Category.Preorder
+public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 public import Mathlib.Order.Copy
-public import Mathlib.Data.Set.Subsingleton
 
 /-!
 # Grothendieck topologies
@@ -20,6 +18,7 @@ certain closure conditions.
 
 Alternate versions of the axioms (in arrow form) are also described.
 Two explicit examples of Grothendieck topologies are given:
+
 * The dense topology
 * The atomic topology
 
@@ -36,15 +35,17 @@ Grothendieck topology, coverage, pretopology, site
 
 ## References
 
-* [nLab, *Grothendieck topology*](https://ncatlab.org/nlab/show/Grothendieck+topology)
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* [nLab, _Grothendieck topology_](https://ncatlab.org/nlab/show/Grothendieck+topology)
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 
 ## Implementation notes
 
-We use the definition of [nlab] and [MM92][] (Chapter III, Section 2), where Grothendieck topologies
-are saturated collections of morphisms, rather than the notions of the Stacks project (00VG) and
-the Elephant, in which topologies are allowed to be unsaturated, and are then completed.
-TODO (BM): Add the definition from Stacks, as a pretopology, and complete to a topology.
+We use the definition of [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) and
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992] (Chapter III, Section 2),
+where Grothendieck topologies are saturated collections of morphisms, rather than the notions of the
+Stacks project (00VG) and the Elephant, in which topologies are allowed to be unsaturated, and are
+then completed. TODO (BM): Add the definition from Stacks, as a pretopology, and complete to a
+topology.
 
 This is so that we can produce a bijective correspondence between Grothendieck topologies on a
 small category and Lawvere-Tierney topologies on its presheaf topos, as well as the equivalence
@@ -53,12 +54,9 @@ between Grothendieck topoi and left exact reflective subcategories of presheaf t
 
 @[expose] public section
 
-
 universe v₁ u₁ v u
 
 namespace CategoryTheory
-
-open Category
 
 variable (C : Type u) [Category.{v} C]
 
@@ -71,8 +69,9 @@ three axioms:
 
 A sieve `S` on `X` is referred to as `J`-covering, (or just covering), if `S ∈ J X`.
 
-See also [nlab] or [MM92] Chapter III, Section 2, Definition 1. -/
-@[stacks 00Z4]
+See also [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) or
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Definition 1. -/
+@[stacks 00Z4, wikidata Q1062242]
 structure GrothendieckTopology where
   /-- A Grothendieck topology on `C` consists of a set of sieves for each object `X`,
   which satisfy some axioms. -/
@@ -89,9 +88,10 @@ structure GrothendieckTopology where
 
 namespace GrothendieckTopology
 
+@[macro_inline]
 instance : DFunLike (GrothendieckTopology C) C (fun X ↦ Set (Sieve X)) where
   coe J X := sieves J X
-  coe_injective' J₁ J₂ h := by cases J₁; cases J₂; congr
+  coe_injective J₁ J₂ h := by cases J₁; cases J₂; congr
 
 variable {C}
 variable {X Y : C} {S R : Sieve X}
@@ -110,12 +110,12 @@ theorem mem_sieves_iff_coe : S ∈ J.sieves X ↔ S ∈ J X :=
   Iff.rfl
 
 /-- Also known as the maximality axiom. -/
-@[simp]
+@[simp, grind .]
 theorem top_mem (X : C) : ⊤ ∈ J X :=
   J.top_mem' X
 
 /-- Also known as the stability axiom. -/
-@[simp]
+@[simp, grind .]
 theorem pullback_stable (f : Y ⟶ X) (hS : S ∈ J X) : S.pullback f ∈ J Y :=
   J.pullback_stable' f hS
 
@@ -127,6 +127,7 @@ lemma pullback_mem_iff_of_isIso {i : X ⟶ Y} [IsIso i] {S : Sieve Y} :
   convert J.pullback_stable (inv i) H
   rw [← Sieve.pullback_comp, IsIso.inv_hom_id, Sieve.pullback_id]
 
+@[grind .]
 theorem transitive (hS : S ∈ J X) (R : Sieve X) (h : ∀ ⦃Y⦄ ⦃f : Y ⟶ X⦄, S f → R.pullback f ∈ J Y) :
     R ∈ J X :=
   J.transitive' hS R h
@@ -158,7 +159,8 @@ theorem copy_eq {J : GrothendieckTopology C} {s : ∀ X : C, Set (Sieve X)} {h :
 
 /-- If `S` is a subset of `R`, and `S` is covering, then `R` is covering as well.
 
-See also discussion after [MM92] Chapter III, Section 2, Definition 1. -/
+See also discussion after {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter III, Section 2, Definition 1. -/
 @[stacks 00Z5 "(2)"]
 theorem superset_covering (Hss : S ≤ R) (sjx : S ∈ J X) : R ∈ J X := by
   apply J.transitive sjx R fun Y f hf => _
@@ -169,7 +171,8 @@ theorem superset_covering (Hss : S ≤ R) (sjx : S ∈ J X) : R ∈ J X := by
 
 /-- The intersection of two covering sieves is covering.
 
-See also [MM92] Chapter III, Section 2, Definition 1 (iv). -/
+See also {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter III, Section 2, Definition 1 (iv). -/
 @[stacks 00Z5 "(1)"]
 theorem intersection_covering (rj : R ∈ J X) (sj : S ∈ J X) : R ⊓ S ∈ J X := by
   apply J.transitive rj _ fun Y f Hf => _
@@ -233,8 +236,8 @@ variable (C)
 /-- The trivial Grothendieck topology, in which only the maximal sieve is covering. This topology is
 also known as the indiscrete, coarse, or chaotic topology.
 
-See [MM92] Chapter III, Section 2, example (a), or
-https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies
+See {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, example (a), or
+{url}`https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies`
 -/
 def trivial : GrothendieckTopology C where
   sieves _ := {⊤}
@@ -248,7 +251,8 @@ def trivial : GrothendieckTopology C where
 
 /-- The discrete Grothendieck topology, in which every sieve is covering.
 
-See https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies.
+See
+{url}`https://en.wikipedia.org/wiki/Grothendieck_topology#The_discrete_and_indiscrete_topologies`.
 -/
 def discrete : GrothendieckTopology C where
   sieves _ := Set.univ
@@ -305,7 +309,7 @@ theorem isGLB_sInf (s : Set (GrothendieckTopology C)) : IsGLB s (sInf s) := by
 definitionally equal to the bottom and top respectively.
 -/
 instance : CompleteLattice (GrothendieckTopology C) :=
-  CompleteLattice.copy (completeLatticeOfInf _ isGLB_sInf) _ rfl (discrete C)
+  fast_instance% CompleteLattice.copy (completeLatticeOfInf _ isGLB_sInf) _ rfl (discrete C)
     (by
       apply le_antisymm
       · exact (completeLatticeOfInf _ isGLB_sInf).le_top (discrete C)
@@ -346,12 +350,36 @@ theorem bot_covers (S : Sieve X) (f : Y ⟶ X) : (⊥ : GrothendieckTopology C).
 theorem top_covers (S : Sieve X) (f : Y ⟶ X) : (⊤ : GrothendieckTopology C).Covers S f := by
   simp [covers_iff]
 
+lemma eq_top_iff (J : GrothendieckTopology C) : J = ⊤ ↔ ∀ X, ⊥ ∈ J X := by
+  refine ⟨fun h ↦ h ▸ by simp, fun h ↦ ?_⟩
+  rw [_root_.eq_top_iff]
+  intro X S _
+  exact J.superset_covering bot_le (h X)
+
+lemma eq_top_of_isEmpty [IsEmpty C] (J : GrothendieckTopology C) : J = ⊤ := by
+  rw [eq_top_iff]
+  intro X
+  exact IsEmpty.elim ‹IsEmpty C› X
+
+@[simp]
+lemma bot_eq_top_iff_isEmpty : (⊥ : GrothendieckTopology C) = ⊤ ↔ IsEmpty C := by
+  refine ⟨fun h ↦ ⟨fun X ↦ ?_⟩, fun h ↦ eq_top_of_isEmpty _⟩
+  apply bot_ne_top (α := Sieve X)
+  simp only [← GrothendieckTopology.bot_covering, h, top_covering]
+
+@[simp]
+lemma bot_lt_top_iff_nonempty : (⊥ : GrothendieckTopology C) < ⊤ ↔ Nonempty C := by
+  contrapose!
+  simp
+
 /-- The dense Grothendieck topology.
 
-See https://ncatlab.org/nlab/show/dense+topology, or [MM92] Chapter III, Section 2, example (e).
+See {url}`https://ncatlab.org/nlab/show/dense+topology`, or
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter III, Section 2, example (e).
 -/
 def dense : GrothendieckTopology C where
-  sieves X S := ∀ {Y : C} (f : Y ⟶ X), ∃ (Z : _) (g : Z ⟶ Y), S (g ≫ f)
+  sieves X := {S | ∀ {Y : C} (f : Y ⟶ X), ∃ (Z : _) (g : Z ⟶ Y), S (g ≫ f)}
   top_mem' _ Y _ := ⟨Y, 𝟙 Y, ⟨⟩⟩
   pullback_stable' := by
     intro X Y S h H Z f
@@ -380,10 +408,12 @@ theorem right_ore_of_pullbacks [Limits.HasPullbacks C] : RightOreCondition C := 
 /-- The atomic Grothendieck topology: a sieve is covering iff it is nonempty.
 For the pullback stability condition, we need the right Ore condition to hold.
 
-See https://ncatlab.org/nlab/show/atomic+site, or [MM92] Chapter III, Section 2, example (f).
+See {url}`https://ncatlab.org/nlab/show/atomic+site`, or
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992],
+Chapter III, Section 2, example (f).
 -/
 def atomic (hro : RightOreCondition C) : GrothendieckTopology C where
-  sieves X S := ∃ (Y : _) (f : Y ⟶ X), S f
+  sieves X := {S | ∃ (Y : _) (f : Y ⟶ X), S f}
   top_mem' _ := ⟨_, 𝟙 _, ⟨⟩⟩
   pullback_stable' := by
     rintro X Y S h ⟨Z, f, hf⟩
@@ -395,7 +425,6 @@ def atomic (hro : RightOreCondition C) : GrothendieckTopology C where
     rcases h hf with ⟨Z, g, hg⟩
     exact ⟨_, _, hg⟩
 
-
 /-- `J.Cover X` denotes the poset of covers of `X` with respect to the
 Grothendieck topology `J`. -/
 def Cover (X : C) : Type max u v :=
@@ -406,11 +435,11 @@ namespace Cover
 
 variable {J}
 
-instance : CoeOut (J.Cover X) (Sieve X) := ⟨fun S => S.1⟩
+instance : CoeOut (J.Cover X) (Sieve X) := ⟨fun S => S.val⟩
 
 instance : CoeFun (J.Cover X) fun _ => ∀ ⦃Y⦄ (_ : Y ⟶ X), Prop := ⟨fun S => (S : Sieve X)⟩
 
-theorem condition (S : J.Cover X) : (S : Sieve X) ∈ J X := S.2
+theorem condition (S : J.Cover X) : (S : Sieve X) ∈ J X := S.property
 
 @[ext]
 theorem ext (S T : J.Cover X) (h : ∀ ⦃Y⦄ (f : Y ⟶ X), S f ↔ T f) : S = T :=
@@ -461,8 +490,9 @@ attribute [reassoc] Arrow.Relation.w
 corresponding to `g ≫ I.f`. -/
 @[simps]
 def Arrow.precomp {S : J.Cover X} (I : S.Arrow) {Z : C} (g : Z ⟶ I.Y) : S.Arrow :=
-  ⟨Z, g ≫ I.f, S.1.downward_closed I.hf g⟩
+  ⟨Z, g ≫ I.f, S.val.downward_closed I.hf g⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Given `I : S.Arrow` and a morphism `g : Z ⟶ I.Y`, this is the obvious relation
 from `I.precomp g` to `I`. -/
 @[simps]
@@ -492,6 +522,7 @@ def pullback (S : J.Cover X) (f : Y ⟶ X) : J.Cover Y :=
 def Arrow.base {f : Y ⟶ X} {S : J.Cover X} (I : (S.pullback f).Arrow) : S.Arrow :=
   ⟨I.Y, I.f ≫ f, I.hf⟩
 
+set_option backward.defeqAttrib.useBackward true in
 /-- A relation of `S.pullback f` gives rise to a relation of `S`. -/
 def Arrow.Relation.base
     {f : Y ⟶ X} {S : J.Cover X} {I₁ I₂ : (S.pullback f).Arrow}
@@ -586,7 +617,6 @@ def Relation.mk' {S : J.Cover X} {fst snd : S.Arrow} (r : fst.Relation snd) :
   snd := snd
   r := r
 
-
 /-- The shape of the multiequalizer diagrams associated to `S : J.Cover X`. -/
 @[simps]
 def shape (S : J.Cover X) : Limits.MulticospanShape where
@@ -606,6 +636,8 @@ def index {D : Type u₁} [Category.{v₁} D] (S : J.Cover X) (P : Cᵒᵖ ⥤ D
   fst I := P.map I.r.g₁.op
   snd I := P.map I.r.g₂.op
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 /-- The natural multifork associated to `S : J.Cover X` for a presheaf `P`.
 Saying that this multifork is a limit is essentially equivalent to the sheaf condition at the
 given object for the given covering sieve. See `Sheaf.lean` for an equivalent sheaf condition

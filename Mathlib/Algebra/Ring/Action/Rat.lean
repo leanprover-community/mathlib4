@@ -12,13 +12,13 @@ public import Mathlib.Algebra.GroupWithZero.Action.Defs
 # Actions by nonnegative rational numbers
 -/
 
-@[expose] public section
+public section
 
 assert_not_exists IsOrderedMonoid
 
 variable {R : Type*}
 
-/-! ### Scalar multiplication -/
+/-! ## Scalar multiplication -/
 
 namespace NNRat
 variable [DivisionSemiring R]

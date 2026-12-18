@@ -11,31 +11,32 @@ public import Mathlib.RingTheory.PowerSeries.PiTopology
 /-!
 # Generating functions for partitions
 
-This file defines generating functions related to partitions. Given a character function $f(i, c)$
-of a part $i$ and the number of occurrences of the part $c$, the related generating function is
-$$
+This file defines generating functions related to partitions. Given a character function `f(i, c)`
+of a part `i` and the number of occurrences of the part `c`, the related generating function is
+$$`
 G_f(X) = \sum_{n = 0}^{\infty} \left(\sum_{p \in P_{n}} \prod_{i \in p} f(i, \#i)\right) X^n
 = \prod_{i = 1}^{\infty}\left(1 + \sum_{j = 1}^{\infty} f(i, j) X^{ij}\right)
-$$
-where $P_n$ is all partitions of $n$, $\#i$ is the count of $i$ in the partition $p$.
+`
+where $`P_n` is all partitions of `n`, $`\#i` is the count of `i` in the partition `p`.
 We give the definition `Nat.Partition.genFun` using the first equation, and prove the second
 equation in `Nat.Partition.hasProd_genFun` (with shifted indices).
 
 This generating function can be specialized to
-* When $f(i, c) = 1$, this is the generating function for partition function $p(n)$
+
+* When `f(i, c) = 1`, this is the generating function for partition function `p(n)`
   (TODO: prove this).
-* When $f(i, 1) = 1$ and $f(i, c) = 0$ for $c > 1$, this is the generating function for
-  `#(Nat.Partition.distincts n)`. More generally, setting $f(i, c) = 1$ only for $c < m$ gives
+* When `f(i, 1) = 1` and `f(i, c) = 0` for `c > 1`, this is the generating function for
+  `#(Nat.Partition.distincts n)`. More generally, setting `f(i, c) = 1` only for `c < m` gives
   the generating function for `#(Nat.Partition.countRestricted n m)`.
   (See `Nat.Partition.hasProd_powerSeriesMk_card_countRestricted`).
-* When $f(i, c) = 1$ for odd $i$ and $f(i, c) = 0$ for even $i$, this is the generating function for
-  `#(Nat.Partition.odds n)`. More generally, setting $f(i, c) = 1$ only for $i$ satisfying certain
+* When `f(i, c) = 1` for odd `i` and `f(i, c) = 0` for even `i`, this is the generating function for
+  `#(Nat.Partition.odds n)`. More generally, setting `f(i, c) = 1` only for `i` satisfying certain
   `p : Prop` gives the generating function for `#(Nat.Partition.restricted n p)`.
   (See `Nat.Partition.hasProd_powerSeriesMk_card_restricted`)
 
-The definition of `Nat.Partition.genFun` ignores the value of $f(0, c)$ and $f(i, 0)$. The formula
-can be interpreted as assuming $f(i, 0) = 1$ and $f(0, c) = 0$ for $c \ne 0$. In theory we could
-respect the actual value of $f(0, c)$ and $f(i, 0)$, but it makes the otherwise finite sum and
+The definition of `Nat.Partition.genFun` ignores the value of `f(0, c)` and `f(i, 0)`. The formula
+can be interpreted as assuming `f(i, 0) = 1` and `f(0, c) = 0` for $`c \ne 0`. In theory we could
+respect the actual value of `f(0, c)` and `f(i, 0)`, but it makes the otherwise finite sum and
 product potentially infinite.
 -/
 
@@ -47,13 +48,13 @@ open scoped PowerSeries.WithPiTopology
 namespace Nat.Partition
 variable {R : Type*} [CommSemiring R]
 
-/-- Generating function associated with character $f(i, c)$ for partition functions, where $i$ is a
-part of the partition, and $c$ is the count of that part in the partition. The character function is
+/-- Generating function associated with character `f(i, c)` for partition functions, where `i` is a
+part of the partition, and `c` is the count of that part in the partition. The character function is
 multiplied within one `n.Partition`, and summed among all `n.Partition` for a fixed `n`. This way,
 each `n` is assigned a value, which we use as the coefficients of the power series.
 
 See the module docstring of `Combinatorics.Enumerative.Partition.GenFun` for more details. -/
-def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
+noncomputable def genFun (f : ℕ → ℕ → R) : R⟦X⟧ :=
   PowerSeries.mk fun n ↦ ∑ p : n.Partition, p.parts.toFinsupp.prod f
 
 @[simp]
@@ -69,7 +70,7 @@ theorem tendsto_order_genFun_term_atTop_nhds_top (f : ℕ → ℕ → R) (i : �
   intro m hm
   grw [PowerSeries.smul_eq_C_mul, ← le_order_mul]
   refine lt_add_of_nonneg_of_lt (by simp) ?_
-  nontriviality R using Subsingleton.eq_zero
+  nontriviality R using Subsingleton.eq_zero (α := R⟦X⟧)
   rw [order_X_pow]
   norm_cast
   grind
@@ -96,18 +97,18 @@ private theorem aux_dvd_of_coeff_ne_zero {f : ℕ → ℕ → R} {d : ℕ} {s : 
     x ∣ g x := by
   by_cases hx : x ∈ s
   · specialize hprod x hx
-    contrapose! hprod
+    contrapose hprod
     have hx0 : x ≠ 0 := fun h ↦ hs0 (h ▸ hx)
     rw [map_add, (summable_genFun_term' f hx0).map_tsum _ (WithPiTopology.continuous_coeff _ _)]
     rw [show (0 : R) = 0 + ∑' (i : ℕ), 0 by simp]
     congrm (?_ + ∑' (i : ℕ), ?_)
     · suffices g x ≠ 0 by simp [this]
-      contrapose! hprod
+      contrapose hprod
       simp [hprod]
     · rw [map_smul, coeff_X_pow]
       apply smul_eq_zero_of_right
       suffices g x ≠ x * (i + 1) by simp [this]
-      contrapose! hprod
+      contrapose hprod
       simp [hprod]
   · suffices g x = 0 by simp [this]
     contrapose! hx
@@ -124,7 +125,7 @@ private theorem aux_prod_coeff_eq_zero_of_notMem_range (f : ℕ → ℕ → R) {
   rw [Set.mem_range]
   have hgne0 (i : ℕ) : g i ≠ 0 ↔ i ≠ 0 ∧ i ≤ g i := by
     refine ⟨fun h ↦ ⟨?_, ?_⟩, by grind⟩
-    · contrapose! hs0 with rfl
+    · contrapose hs0 with rfl
       exact mem_of_subset (mem_finsuppAntidiag.mp hg).2 (by simpa using h)
     · exact Nat.le_of_dvd (Nat.pos_of_ne_zero h) <| aux_dvd_of_coeff_ne_zero hs0 hg hprod _
   refine ⟨Nat.Partition.mk (Finsupp.mk g.support (fun i ↦ g i / i) ?_).toMultiset ?_ ?_, ?_⟩
@@ -182,9 +183,9 @@ theorem hasProd_genFun (f : ℕ → ℕ → R) :
   rw [coeff_genFun, coeff_prod]
   refine (sum_of_injOn toFinsuppAntidiag (toFinsuppAntidiag_injective d).injOn ?_ ?_ ?_).symm
   · intro p _
-    exact mem_of_subset (finsuppAntidiag_mono hs.le _) p.toFinsuppAntidiag_mem_finsuppAntidiag
+    exact mem_of_subset (finsuppAntidiag_mono hs _) p.toFinsuppAntidiag_mem_finsuppAntidiag
   · exact fun g hg hg' ↦ aux_prod_coeff_eq_zero_of_notMem_range f (by simp) hg (by simpa using hg')
-  · exact fun p _ ↦ aux_prod_f_eq_prod_coeff f p hs.le (by simp)
+  · exact fun p _ ↦ aux_prod_f_eq_prod_coeff f p hs (by simp)
 
 theorem multipliable_genFun (f : ℕ → ℕ → R) :
     Multipliable fun i ↦ (1 : R⟦X⟧) + ∑' j, f (i + 1) (j + 1) • X ^ ((i + 1) * (j + 1)) :=

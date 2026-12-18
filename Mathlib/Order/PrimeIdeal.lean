@@ -5,7 +5,6 @@ Authors: Noam Atar
 -/
 module
 
-public import Mathlib.Order.Ideal
 public import Mathlib.Order.PFilter
 
 /-!
@@ -16,24 +15,22 @@ public import Mathlib.Order.PFilter
 Throughout this file, `P` is at least a preorder, but some sections require more
 structure, such as a bottom element, a top element, or a join-semilattice structure.
 
-- `Order.Ideal.PrimePair`: A pair of an `Order.Ideal` and an `Order.PFilter` which form a partition
+* `Order.Ideal.PrimePair`: A pair of an `Order.Ideal` and an `Order.PFilter` which form a partition
   of `P`.  This is useful as giving the data of a prime ideal is the same as giving the data of a
   prime filter.
-- `Order.Ideal.IsPrime`: a predicate for prime ideals. Dual to the notion of a prime filter.
-- `Order.PFilter.IsPrime`: a predicate for prime filters. Dual to the notion of a prime ideal.
+* `Order.Ideal.IsPrime`: a predicate for prime ideals. Dual to the notion of a prime filter.
+* `Order.PFilter.IsPrime`: a predicate for prime filters. Dual to the notion of a prime ideal.
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Ideal_(order_theory)>
+- {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
 
 ## Tags
 
 ideal, prime
-
 -/
 
 @[expose] public section
-
 
 open Order.PFilter
 
@@ -160,9 +157,6 @@ theorem IsPrime.mem_or_compl_mem (hI : IsPrime I) : x ∈ I ∨ xᶜ ∈ I := by
 
 theorem IsPrime.compl_mem_of_notMem (hI : IsPrime I) (hxnI : x ∉ I) : xᶜ ∈ I :=
   hI.mem_or_compl_mem.resolve_left hxnI
-
-@[deprecated (since := "2025-05-23")]
-alias IsPrime.mem_compl_of_not_mem := IsPrime.compl_mem_of_notMem
 
 theorem isPrime_of_mem_or_compl_mem [IsProper I] (h : ∀ {x : P}, x ∈ I ∨ xᶜ ∈ I) : IsPrime I := by
   simp only [isPrime_iff_mem_or_mem, or_iff_not_imp_left]

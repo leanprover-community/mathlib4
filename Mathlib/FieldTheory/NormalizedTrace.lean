@@ -8,10 +8,9 @@ module
 public import Mathlib.RingTheory.Trace.Basic
 
 /-!
-
 # Normalized trace
 
-This file defines the *normalized trace* map; that is, an `F`-linear map from the algebraic closure
+This file defines the _normalized trace_ map; that is, an `F`-linear map from the algebraic closure
 of `F` to `F` defined as the trace of an element from its adjoin extension divided by its degree.
 
 To avoid heavy imports, we define it here as a map from an arbitrary algebraic (equivalently
@@ -19,18 +18,17 @@ integral) extension of `F`.
 
 ## Main definitions
 
-- `normalizedTrace`: the trace of an element from the simple adjoin divided by the degree;
+* `normalizedTrace`: the trace of an element from the simple adjoin divided by the degree;
   it is a non-trivial `F`-linear map from an arbitrary algebraic extension `K` to `F`.
 
 ## Main results
 
-- `normalizedTrace_intermediateField`: for a tower `K / E / F` of algebraic extensions,
+* `normalizedTrace_intermediateField`: for a tower `K / E / F` of algebraic extensions,
   `normalizedTrace F E` agrees with `normalizedTrace F K` on `E`.
-- `normalizedTrace_trans`: for a tower `K / E / F` of algebraic extensions, the normalized trace
+* `normalizedTrace_trans`: for a tower `K / E / F` of algebraic extensions, the normalized trace
   from `K` to `E` composed with the normalized trace from `E` to `F` equals the normalized trace
   from `K` to `F`.
-- `normalizedTrace_self`: `normalizedTrace F F` is the identity map.
-
+* `normalizedTrace_self`: `normalizedTrace F F` is the identity map.
 -/
 
 @[expose] public section
@@ -41,6 +39,7 @@ variable (F K : Type*) [Field F] [Field K] [Algebra F K]
 
 open IntermediateField
 
+set_option backward.privateInPublic true in
 /- The normalized trace function from an extension `K` to the base field `F`.
 Note: this definition does not require the extension `K / F` to be integral (algebraic)
 nor the fields to be of characteristic zero. -/
@@ -74,6 +73,8 @@ private theorem normalizedTraceAux_eq_of_finiteDimensional [FiniteDimensional F 
 
 variable [Algebra.IsIntegral F K]
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 /-- The normalized trace map from an algebraic extension `K` to the base field `F`. -/
 noncomputable def normalizedTrace : K →ₗ[F] F where
   toFun := normalizedTraceAux F K
@@ -135,17 +136,9 @@ theorem normalizedTrace_eq_of_finiteDimensional_apply [FiniteDimensional F K] (a
     normalizedTrace F K a = (Module.finrank F K : F)⁻¹ • trace F K a :=
   normalizedTraceAux_eq_of_finiteDimensional F a
 
-@[deprecated (since := "2025-10-22")]
-alias normalizedTrace_eq_of_fininteDimensional_apply :=
-  normalizedTrace_eq_of_finiteDimensional_apply
-
 theorem normalizedTrace_eq_of_finiteDimensional [FiniteDimensional F K] :
     normalizedTrace F K = (Module.finrank F K : F)⁻¹ • trace F K :=
   LinearMap.ext <| normalizedTrace_eq_of_finiteDimensional_apply F
-
-@[deprecated (since := "2025-10-22")]
-alias normalizedTrace_eq_of_fininteDimensional :=
-  normalizedTrace_eq_of_finiteDimensional
 
 /-- The normalized trace transfers via (injective) maps. -/
 @[simp]
@@ -185,6 +178,7 @@ theorem normalizedTrace_algebraMap_of_lifts [CharZero E] [Algebra.IsIntegral E K
   simp [normalizedTrace_minpoly F a, normalizedTrace_minpoly E a, ← minpoly.map_algebraMap ha h,
     (minpoly F a).nextCoeff_map_eq, map_mul, map_neg]
 
+set_option backward.isDefEq.respectTransparency false in
 /- An auxiliary result to prove `normalizedTrace_trans_apply`. It differs from
 `normalizedTrace_trans_apply` only by the extra assumption about finiteness of `E` over `F`. -/
 private theorem normalizedTrace_trans_apply_aux [FiniteDimensional F E] [Algebra.IsIntegral E K]
@@ -250,6 +244,6 @@ theorem normalizedTrace_surjective : Function.Surjective (normalizedTrace F K) :
 /-- The normalized trace map is non-trivial. -/
 theorem normalizedTrace_ne_zero : normalizedTrace F K ≠ 0 :=
   let ⟨a, ha⟩ := normalizedTrace_surjective F K 1
-  DFunLike.ne_iff.mpr <| ⟨a, ha ▸ one_ne_zero⟩
+  DFunLike.ne_iff.mpr ⟨a, ha ▸ one_ne_zero⟩
 
 end Algebra

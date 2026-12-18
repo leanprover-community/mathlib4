@@ -5,10 +5,9 @@ Authors: Adam Topaz
 -/
 module
 
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.EqToHom
-public import Mathlib.Data.ULift
+
+import Mathlib.Data.ULift
 
 /-!
 # Basic API for ULift
@@ -24,7 +23,7 @@ instance on `ULift C` where `C` is a type with a category instance.
 ## ULiftHom
 
 Given a type `C : Type u`, `ULiftHom.{w} C` is just an alias for `C`.
-If we have `category.{v} C`, then `ULiftHom.{w} C` is endowed with a category instance
+If we have `Category.{v} C`, then `ULiftHom.{w} C` is endowed with a category instance
 whose morphisms are obtained by applying `ULift.{w}` to the morphisms from `C`.
 
 This is a category equivalent to `C`. The forward direction of the equivalence is `ULiftHom.up`,
@@ -51,19 +50,19 @@ attribute [local instance] uliftCategory
 variable {C : Type u₁} [Category.{v₁} C]
 
 /-- The functorial version of `ULift.up`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ULift.upFunctor : C ⥤ ULift.{u₂} C where
   obj := ULift.up
   map f := f
 
 /-- The functorial version of `ULift.down`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ULift.downFunctor : ULift.{u₂} C ⥤ C where
   obj := ULift.down
   map f := f
 
 /-- The categorical equivalence between `C` and `ULift C`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ULift.equivalence : C ≌ ULift.{u₂} C where
   functor := ULift.upFunctor
   inverse := ULift.downFunctor
@@ -113,18 +112,20 @@ instance ULiftHom.category : Category.{max v₂ v₁} (ULiftHom.{v₂} C) where
   comp f g := ⟨f.down ≫ g.down⟩
 
 /-- One half of the equivalence between `C` and `ULiftHom C`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ULiftHom.up : C ⥤ ULiftHom C where
   obj := ULiftHom.objUp
   map f := ⟨f⟩
 
 /-- One half of the equivalence between `C` and `ULiftHom C`. -/
-@[simps]
+@[simps, implicit_reducible]
 def ULiftHom.down : ULiftHom C ⥤ C where
   obj := ULiftHom.objDown
   map f := f.down
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The equivalence between `C` and `ULiftHom C`. -/
+@[implicit_reducible]
 def ULiftHom.equiv : C ≌ ULiftHom C where
   functor := ULiftHom.up
   inverse := ULiftHom.down
@@ -173,13 +174,14 @@ theorem eqToHom_down {X Y : AsSmall C} (h : X = Y) :
   subst h
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The equivalence between `C` and `AsSmall C`. -/
 @[simps]
 def AsSmall.equiv : C ≌ AsSmall C where
   functor := AsSmall.up
   inverse := AsSmall.down
   unitIso := NatIso.ofComponents fun _ => eqToIso rfl
-  counitIso := NatIso.ofComponents fun _ => eqToIso <| ULift.ext _ _ rfl
+  counitIso := NatIso.ofComponents fun _ => eqToIso <| ULift.ext rfl
 
 instance [Inhabited C] : Inhabited (AsSmall C) :=
   ⟨⟨default⟩⟩

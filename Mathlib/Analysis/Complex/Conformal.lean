@@ -7,12 +7,12 @@ module
 
 public import Mathlib.Analysis.Calculus.Conformal.NormedSpace
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.FDeriv.Equiv
-public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 public import Mathlib.Analysis.Complex.Isometry
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.LinearAlgebra.Complex.Module
+
+import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Conformal maps between complex vector spaces
@@ -24,21 +24,16 @@ to be conformal.
 
 * `isConformalMap_complex_linear`: a nonzero complex linear map into an arbitrary complex normed
   space is conformal.
-
 * `isConformalMap_complex_linear_conj`: the composition of a nonzero complex linear map with `conj`
   is complex linear.
-
 * `isConformalMap_iff_is_complex_or_conj_linear`: a real linear map between the complex plane is
   conformal iff it's complex linear or the composition of some complex linear map and `conj`.
-
 * `DifferentiableAt.conformalAt` states that a real-differentiable function with a nonvanishing
   differential from the complex plane into an arbitrary complex-normed space is conformal at a point
   if it's holomorphic at that point. This is a version of Cauchy-Riemann equations.
-
 * `conformalAt_iff_differentiableAt_or_differentiableAt_comp_conj` proves that a real-differential
   function with a nonvanishing differential between the complex plane is conformal at a point if and
   only if it's holomorphic or antiholomorphic at that point.
-
 * `differentiableWithinAt_complex_iff_differentiableWithinAt_real` and
   `differentiableAt_complex_iff_differentiableAt_real` characterize complex differentiability in
   terms of the classic Cauchy-Riemann equation.
@@ -56,10 +51,11 @@ this file.
 
 @[expose] public section
 
-
 noncomputable section
 
-open Complex ContinuousLinearMap ComplexConjugate
+open Complex ContinuousLinearMap
+
+open scoped ComplexConjugate
 
 theorem isConformalMap_conj : IsConformalMap (conjLIE : ℂ →L[ℝ] ℂ) :=
   conjLIE.toLinearIsometry.isConformalMap
@@ -71,7 +67,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace ℂ
 theorem isConformalMap_complex_linear {map : ℂ →L[ℂ] E} (nonzero : map ≠ 0) :
     IsConformalMap (map.restrictScalars ℝ) := by
   have minor₁ : ‖map 1‖ ≠ 0 := by
-    simpa only [ContinuousLinearMap.ext_ring_iff, Ne, norm_eq_zero] using nonzero
+    simpa only [ContinuousLinearMap.ext_ring_iff, Ne, norm_eq_zero] using! nonzero
   refine ⟨‖map 1‖, minor₁, ⟨‖map 1‖⁻¹ • ((map : ℂ →ₗ[ℂ] E) : ℂ →ₗ[ℝ] E), ?_⟩, ?_⟩
   · intro x
     simp only [LinearMap.smul_apply]
@@ -121,15 +117,15 @@ theorem isConformalMap_iff_is_complex_or_conj_linear :
   · exact fun h => ⟨h.is_complex_or_conj_linear, h.ne_zero⟩
   · rintro ⟨⟨map, rfl⟩ | ⟨map, hmap⟩, h₂⟩
     · refine isConformalMap_complex_linear ?_
-      contrapose! h₂ with w
+      contrapose h₂ with w
       simp only [w, restrictScalars_zero]
     · have minor₁ : g = map.restrictScalars ℝ ∘L ↑conjCLE := by
         ext1
-        simp only [hmap, coe_comp', ContinuousLinearEquiv.coe_coe, Function.comp_apply,
-          conjCLE_apply, starRingEnd_self_apply]
+        simp only [hmap, ContinuousLinearEquiv.coe_coe, comp_apply, conjCLE_apply,
+          starRingEnd_self_apply]
       rw [minor₁] at h₂ ⊢
       refine isConformalMap_complex_linear_conj ?_
-      contrapose! h₂ with w
+      contrapose h₂ with w
       simp only [w, restrictScalars_zero, zero_comp]
 
 end ConformalIntoComplexPlane
@@ -193,7 +189,7 @@ lemma real_linearMap_map_smul_complex {ℓ : ℂ →ₗ[ℝ] E} (h : ℓ I = I �
     simp [mul_mul_mul_comm _ I]
   simp only [add_smul, smul_add, ℓ.map_add, t₀, t₁]
   repeat rw [Complex.coe_smul, ℓ.map_smul]
-  have t₂ {r : ℝ}  : ℓ (r : ℂ) = r • ℓ (1 : ℂ) := by simp [← ℓ.map_smul]
+  have t₂ {r : ℝ} : ℓ (r : ℂ) = r • ℓ (1 : ℂ) := by simp [← ℓ.map_smul]
   simp only [t₂, h]
   match_scalars
   simp [mul_mul_mul_comm _ I]
@@ -265,7 +261,7 @@ complex derivative equals `ContinuousLinearMap.complexOfReal` of the real deriva
 theorem complexOfReal_hasDerivWithinAt (h₁ : DifferentiableWithinAt ℝ f s x)
     (h₂ : fderivWithin ℝ f s x I = I • fderivWithin ℝ f s x 1) :
     HasDerivWithinAt f ((fderivWithin ℝ f s x).complexOfReal h₂ 1) s x := by
-  rw [hasDerivWithinAt_iff_hasFDerivWithinAt, smulRight_one_one]
+  rw [hasDerivWithinAt_iff_hasFDerivWithinAt, toSpanSingleton_apply_map_one]
   exact h₁.hasFDerivWithinAt.complexOfReal h₂
 
 /--
@@ -304,7 +300,7 @@ complex derivative equals `ContinuousLinearMap.complexOfReal` of the real deriva
 theorem complexOfReal_hasDerivAt (h₁ : DifferentiableAt ℝ f x)
     (h₂ : fderiv ℝ f x I = I • fderiv ℝ f x 1) :
     HasDerivAt f ((fderiv ℝ f x).complexOfReal h₂ 1) x := by
-  rw [hasDerivAt_iff_hasFDerivAt, smulRight_one_one]
+  rw [hasDerivAt_iff_hasFDerivAt, toSpanSingleton_apply_map_one]
   exact hasFDerivAt_of_restrictScalars ℝ h₁.hasFDerivAt rfl
 
 /--

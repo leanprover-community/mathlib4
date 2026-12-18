@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Combinatorics.Additive.CovBySMul
-public import Mathlib.Combinatorics.Additive.RuzsaCovering
 public import Mathlib.Combinatorics.Additive.SmallTripling
+
+import Mathlib.Combinatorics.Additive.RuzsaCovering
 
 /-!
 # Approximate subgroups
@@ -20,6 +21,7 @@ be covered by a small number of translates of `A`.
 
 Approximate subgroups are a central concept in additive combinatorics, as a natural weakening and
 flexible substitute of genuine subgroups. As such, they share numerous properties with subgroups:
+
 * `IsApproximateSubgroup.image`: Group homomorphisms send approximate subgroups to approximate
   subgroups
 * `IsApproximateSubgroup.pow_inter_pow`: The intersection of (non-trivial powers of) two approximate
@@ -28,15 +30,17 @@ flexible substitute of genuine subgroups. As such, they share numerous propertie
 
 Approximate subgroups are close qualitatively and quantitatively to other concepts in additive
 combinatorics:
+
 * `IsApproximateSubgroup.card_pow_le`: An approximate subgroup has small powers.
 * `IsApproximateSubgroup.of_small_tripling`: A set of small tripling can be made an approximate
   subgroup by squaring.
 
 It can be readily confirmed that approximate subgroups are a weakening of subgroups:
+
 * `isApproximateSubgroup_one`: A 1-approximate subgroup is the same thing as a subgroup.
 -/
 
-@[expose] public section
+public section
 
 open scoped Finset Pointwise
 
@@ -202,7 +206,7 @@ lemma isApproximateSubgroup_one {A : Set G} :
       · simp [hA.nonempty.ne_empty] at hKA
       · rw [Finset.coe_singleton, singleton_smul, sq] at hKA
         use x
-    have hx' : x ⁻¹ • (A * A) ⊆ A := by rwa [← subset_smul_set_iff]
+    have hx' : x⁻¹ • (A * A) ⊆ A := by rwa [← subset_smul_set_iff]
     have hx_inv : x⁻¹ ∈ A := by
       simpa using hx' (smul_mem_smul_set (mul_mem_mul hA.one_mem hA.one_mem))
     have hx_sq : x * x ∈ A := by

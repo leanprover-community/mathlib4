@@ -5,12 +5,14 @@ Authors: Kyle Miller
 -/
 module
 
+public meta import Lean.Elab.Deriving.Util  -- shake: keep (???)
 public meta import Lean.Meta.Transform
-public meta import Lean.Meta.Inductive
-public meta import Lean.Elab.Deriving.Basic
-public meta import Lean.Elab.Deriving.Util
-import Mathlib.Logic.Encodable.Basic
+
+meta import Aesop.BuiltinRules
 import Mathlib.Data.Nat.Pairing
+import Mathlib.Logic.Encodable.Basic
+
+set_option doc.verso.module false
 
 /-!
 # `Encodable` deriving handler
@@ -126,7 +128,7 @@ private def S_equiv : S ≃ ℕ where
       · rwa [Nat.one_le_iff_ne_zero]
       · exact nat_unpair_lt_2 h
       · obtain _ | n' := n
-        · exact False.elim (h rfl)
+        · exact False.elim (h (by simp))
         · have := Nat.unpair_lt (by lia : 1 ≤ n' + 1)
           lia
 
@@ -355,7 +357,9 @@ def mkEncodableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive || indVal.numIndices != 0 then
+    if indVal.isNested || indVal.numIndices != 0 then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal

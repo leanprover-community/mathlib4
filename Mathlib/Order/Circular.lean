@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Lattice
 public import Mathlib.Tactic.Order
+
+import Mathlib.Order.Lattice
 
 /-!
 # Circular order hierarchy
@@ -16,13 +17,15 @@ This file defines circular preorders, circular partial orders and circular order
 ## Hierarchy
 
 * A ternary "betweenness" relation `btw : α → α → α → Prop` forms a `CircularOrder` if it is
-  - reflexive: `btw a a a`
-  - cyclic: `btw a b c → btw b c a`
-  - antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
-  - total: `btw a b c ∨ btw c b a`
+  * reflexive: `btw a a a`
+  * cyclic: `btw a b c → btw b c a`
+  * antisymmetric: `btw a b c → btw c b a → a = b ∨ b = c ∨ c = a`
+  * total: `btw a b c ∨ btw c b a`
+
   along with a strict betweenness relation `sbtw : α → α → α → Prop` which respects
   `sbtw a b c ↔ btw a b c ∧ ¬ btw c b a`, analogously to how `<` and `≤` are related, and is
-  - transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
+  * transitive: `sbtw a b c → sbtw b d c → sbtw a d c`.
+
 * A `CircularPartialOrder` drops totality.
 * A `CircularPreorder` further drops antisymmetry.
 
@@ -49,14 +52,16 @@ Some concrete circular orders one encounters in the wild are `ZMod n` for `0 < n
 * `Set.cIcc`: Closed-closed circular interval.
 * `Set.cIoo`: Open-open circular interval.
 
-## Notes
+## Implementation notes
 
 There's an unsolved diamond on `OrderDual α` here. The instances `LE α → Btw αᵒᵈ` and
 `LT α → SBtw αᵒᵈ` can each be inferred in two ways:
+
 * `LE α` → `Btw α` → `Btw αᵒᵈ` vs
   `LE α` → `LE αᵒᵈ` → `Btw αᵒᵈ`
 * `LT α` → `SBtw α` → `SBtw αᵒᵈ` vs
   `LT α` → `LT αᵒᵈ` → `SBtw αᵒᵈ`
+
 The fields are propeq, but not defeq. It is temporarily fixed by turning the circularizing instances
 into definitions.
 
@@ -79,8 +84,8 @@ and the circular order of months. Is `α →c β` a good notation?
 
 ## References
 
-* https://en.wikipedia.org/wiki/Cyclic_order
-* https://en.wikipedia.org/wiki/Partial_cyclic_order
+* {url}`https://en.wikipedia.org/wiki/Cyclic_order`
+* {url}`https://en.wikipedia.org/wiki/Partial_cyclic_order`
 
 ## Tags
 
@@ -150,7 +155,6 @@ class CircularOrder (α : Type*) extends CircularPartialOrder α where
 export CircularOrder (btw_total)
 
 /-! ### Circular preorders -/
-
 
 section CircularPreorder
 
@@ -239,7 +243,6 @@ end CircularPreorder
 
 /-! ### Circular partial orders -/
 
-
 section CircularPartialOrder
 
 variable {α : Type*} [CircularPartialOrder α]
@@ -252,7 +255,6 @@ theorem Btw.btw.antisymm {a b c : α} (h : btw a b c) : btw c b a → a = b ∨ 
 end CircularPartialOrder
 
 /-! ### Circular orders -/
-
 
 section CircularOrder
 
@@ -286,7 +288,6 @@ theorem btw_iff_not_sbtw {a b c : α} : btw a b c ↔ ¬sbtw c b a :=
 end CircularOrder
 
 /-! ### Circular intervals -/
-
 
 namespace Set
 
@@ -324,11 +325,11 @@ theorem right_mem_cIcc (a b : α) : b ∈ cIcc a b :=
 
 theorem compl_cIcc {a b : α} : (cIcc a b)ᶜ = cIoo b a := by
   ext
-  rw [Set.mem_cIoo, sbtw_iff_not_btw, cIcc, mem_compl_iff, mem_setOf]
+  rw [Set.mem_cIoo, sbtw_iff_not_btw, cIcc, mem_compl_iff, mem_ofPred]
 
 theorem compl_cIoo {a b : α} : (cIoo a b)ᶜ = cIcc b a := by
   ext
-  rw [Set.mem_cIcc, btw_iff_not_sbtw, cIoo, mem_compl_iff, mem_setOf]
+  rw [Set.mem_cIcc, btw_iff_not_sbtw, cIoo, mem_compl_iff, mem_ofPred]
 
 end CircularOrder
 
@@ -336,14 +337,13 @@ end Set
 
 /-! ### Circularizing instances -/
 
-
 /-- The betweenness relation obtained from "looping around" `≤`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LE.toBtw (α : Type*) [LE α] : Btw α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
 
 /-- The strict betweenness relation obtained from "looping around" `<`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LT.toSBtw (α : Type*) [LT α] : SBtw α where
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
 
@@ -363,7 +363,7 @@ lemma sbtw_iff [LT α] : sbtw a b c ↔ a < b ∧ b < c ∨ b < c ∧ c < a ∨ 
 end
 
 /-- The circular preorder obtained from "looping around" a preorder.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder α where
   btw a b c := a ≤ b ∧ b ≤ c ∨ b ≤ c ∧ c ≤ a ∨ c ≤ a ∧ a ≤ b
   sbtw a b c := a < b ∧ b < c ∨ b < c ∧ c < a ∨ c < a ∧ a < b
@@ -380,7 +380,7 @@ abbrev Preorder.toCircularPreorder (α : Type*) [Preorder α] : CircularPreorder
     grind
 
 /-- The circular partial order obtained from "looping around" a partial order.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : CircularPartialOrder α :=
   { Preorder.toCircularPreorder α with
     btw_antisymm := fun {a b c} => by
@@ -396,7 +396,7 @@ abbrev PartialOrder.toCircularPartialOrder (α : Type*) [PartialOrder α] : Circ
       · exact Or.inr (Or.inr <| hca.antisymm hac) }
 
 /-- The circular order obtained from "looping around" a linear order.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder α :=
   { PartialOrder.toCircularPartialOrder α with
     btw_total := fun a b c => by
@@ -413,29 +413,24 @@ abbrev LinearOrder.toCircularOrder (α : Type*) [LinearOrder α] : CircularOrder
 
 /-! ### Dual constructions -/
 
-
 namespace OrderDual
 
-instance btw (α : Type*) [Btw α] : Btw αᵒᵈ :=
-  ⟨fun a b c : α => Btw.btw c b a⟩
+instance btw (α : Type*) [h : Btw α] : Btw αᵒᵈ :=
+  ⟨fun a b c => h.btw c b a⟩
 
-instance sbtw (α : Type*) [SBtw α] : SBtw αᵒᵈ :=
-  ⟨fun a b c : α => SBtw.sbtw c b a⟩
+instance sbtw (α : Type*) [h : SBtw α] : SBtw αᵒᵈ :=
+  ⟨fun a b c => h.sbtw c b a⟩
 
-instance circularPreorder (α : Type*) [CircularPreorder α] : CircularPreorder αᵒᵈ :=
-  { OrderDual.btw α,
-    OrderDual.sbtw α with
-    btw_refl := fun _ => @btw_refl α _ _
-    btw_cyclic_left := fun {_ _ _} => @btw_cyclic_right α _ _ _ _
-    sbtw_trans_left := fun {_ _ _ _} habc hbdc => hbdc.trans_right habc
-    sbtw_iff_btw_not_btw := fun {a b c} => @sbtw_iff_btw_not_btw α _ c b a }
+instance circularPreorder (α : Type*) [CircularPreorder α] : CircularPreorder αᵒᵈ where
+  btw_refl _ := btw_refl _
+  btw_cyclic_left {_ _ _} := @btw_cyclic_right α _ _ _ _
+  sbtw_trans_left {_ _ _ _} habc hbdc := hbdc.trans_right habc
+  sbtw_iff_btw_not_btw {a b c} := @sbtw_iff_btw_not_btw α _ c b a
 
-instance circularPartialOrder (α : Type*) [CircularPartialOrder α] : CircularPartialOrder αᵒᵈ :=
-  { OrderDual.circularPreorder α with
-    btw_antisymm := fun {_ _ _} habc hcba => @btw_antisymm α _ _ _ _ hcba habc }
+instance circularPartialOrder (α : Type*) [CircularPartialOrder α] : CircularPartialOrder αᵒᵈ where
+  btw_antisymm := fun {_ _ _} habc hcba => @btw_antisymm α _ _ _ _ hcba habc
 
-instance (α : Type*) [CircularOrder α] : CircularOrder αᵒᵈ :=
-  { OrderDual.circularPartialOrder α with
-    btw_total := fun {a b c} => @btw_total α _ c b a }
+instance (α : Type*) [CircularOrder α] : CircularOrder αᵒᵈ where
+  btw_total := fun {a b c} => @btw_total α _ c b a
 
 end OrderDual

@@ -6,8 +6,9 @@ Authors: Yaël Dillies, Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Analysis.Normed.Module.Ray
-public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+import Mathlib.Analysis.Normed.Module.Ray
 
 /-!
 # Strictly convex spaces
@@ -26,22 +27,22 @@ from this assumption.
 
 In a strictly convex space, we prove
 
-- `strictConvex_closedBall`: a closed ball is strictly convex.
-- `combo_mem_ball_of_ne`, `openSegment_subset_ball_of_ne`, `norm_combo_lt_of_ne`:
+* `strictConvex_closedBall`: a closed ball is strictly convex.
+* `combo_mem_ball_of_ne`, `openSegment_subset_ball_of_ne`, `norm_combo_lt_of_ne`:
   a nontrivial convex combination of two points in a closed ball belong to the corresponding open
   ball;
-- `norm_add_lt_of_not_sameRay`, `sameRay_iff_norm_add`, `dist_add_dist_eq_iff`:
+* `norm_add_lt_of_not_sameRay`, `sameRay_iff_norm_add`, `dist_add_dist_eq_iff`:
   the triangle inequality `dist x y + dist y z ≤ dist x z` is a strict inequality unless `y` belongs
   to the segment `[x -[ℝ] z]`.
-- `Isometry.affineIsometryOfStrictConvexSpace`: an isometry of `NormedAddTorsor`s for real
+* `Isometry.affineIsometryOfStrictConvexSpace`: an isometry of `NormedAddTorsor`s for real
   normed spaces, strictly convex in the case of the codomain, is an affine isometry.
 
 We also provide several lemmas that can be used as alternative constructors for `StrictConvex ℝ E`:
 
-- `StrictConvexSpace.of_strictConvex_unitClosedBall`: if `closed_ball (0 : E) 1` is strictly
+* `StrictConvexSpace.of_strictConvex_unitClosedBall`: if `closed_ball (0 : E) 1` is strictly
   convex, then `E` is a strictly convex space;
 
-- `StrictConvexSpace.of_norm_add`: if `‖x + y‖ = ‖x‖ + ‖y‖` implies `SameRay ℝ x y` for all
+* `StrictConvexSpace.of_norm_add`: if `‖x + y‖ = ‖x‖ + ‖y‖` implies `SameRay ℝ x y` for all
   nonzero `x y : E`, then `E` is a strictly convex space.
 
 ## Implementation notes
@@ -54,11 +55,11 @@ formulated only for the case `𝕜 = ℝ`.
 convex, strictly convex
 -/
 
-@[expose] public section
+public section
 
-open Convex Pointwise Set Metric
+open Convex Set Metric
 
-/-- A *strictly convex space* is a normed space where the closed balls are strictly convex. We only
+/-- A _strictly convex space_ is a normed space where the closed balls are strictly convex. We only
 require balls of positive radius with center at the origin to be strictly convex in the definition,
 then prove that any closed ball is strictly convex in `strictConvex_closedBall` below.
 
@@ -95,7 +96,7 @@ theorem StrictConvexSpace.of_norm_combo_lt_one
   refine
     StrictConvexSpace.of_strictConvex_unitClosedBall ℝ
       ((convex_closedBall _ _).strictConvex' fun x hx y hy hne => ?_)
-  rw [interior_closedBall (0 : E) one_ne_zero, closedBall_diff_ball,
+  rw [interior_closedBall (0 : E) one_ne_zero, closedBall_sdiff_ball,
     mem_sphere_zero_iff_norm] at hx hy
   rcases h x y hx hy hne with ⟨a, b, hab, hlt⟩
   use b
@@ -109,7 +110,7 @@ theorem StrictConvexSpace.of_norm_combo_ne_one
     StrictConvexSpace ℝ E := by
   refine StrictConvexSpace.of_strictConvex_unitClosedBall ℝ
     ((convex_closedBall _ _).strictConvex ?_)
-  simp only [interior_closedBall _ one_ne_zero, closedBall_diff_ball, Set.Pairwise,
+  simp only [interior_closedBall _ one_ne_zero, closedBall_sdiff_ball, Set.Pairwise,
     frontier_closedBall _ one_ne_zero, mem_sphere_zero_iff_norm]
   intro x hx y hy hne
   rcases h x y hx hy hne with ⟨a, b, ha, hb, hab, hne'⟩
@@ -212,3 +213,6 @@ theorem norm_midpoint_lt_iff (h : ‖x‖ = ‖y‖) : ‖(1 / 2 : ℝ) • (x +
   rw [norm_smul, Real.norm_of_nonneg (one_div_nonneg.2 zero_le_two), ← inv_eq_one_div, ←
     div_eq_inv_mul, div_lt_iff₀ (zero_lt_two' ℝ), mul_two, ← not_sameRay_iff_of_norm_eq h,
     not_sameRay_iff_norm_add_lt, h]
+
+instance Real.instStrictConvexSpace : StrictConvexSpace ℝ ℝ where
+  strictConvex_closedBall _ _ := strictConvex_iff_convex.mpr (convex_closedBall _ _)

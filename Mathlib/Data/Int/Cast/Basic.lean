@@ -5,14 +5,14 @@ Authors: Mario Carneiro, Gabriel Ebner
 -/
 module
 
-public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Data.Int.Cast.Defs
 public import Mathlib.Data.Nat.Basic
 
 /-!
 # Cast of integers (additional theorems)
 
-This file proves additional properties about the *canonical* homomorphism from
+This file proves additional properties about the _canonical_ homomorphism from
 the integers into an additive group with a one (`Int.cast`).
 
 There is also `Mathlib.Data.Int.Cast.Lemmas`,
@@ -23,8 +23,7 @@ By contrast, this file's only import beyond `Mathlib.Data.Int.Cast.Defs` is
 `Mathlib.Algebra.Group.Basic`.
 -/
 
-@[expose] public section
-
+public section
 
 universe u
 
@@ -47,7 +46,14 @@ open Nat
 
 namespace Int
 
-variable {R : Type u} [AddGroupWithOne R]
+variable {R : Type u}
+
+@[simp, norm_cast]
+theorem cast_ite [IntCast R] (P : Prop) [Decidable P] (m n : ℤ) :
+    ((ite P m n : ℤ) : R) = ite P (m : R) (n : R) :=
+  apply_ite _ _ _ _
+
+variable [AddGroupWithOne R]
 
 -- TODO: I don't like that `norm_cast` is used here, because it results in `norm_cast`
 -- introducing the "implementation detail" `Int.negSucc`.
@@ -67,7 +73,7 @@ theorem cast_natCast (n : ℕ) : ((n : ℤ) : R) = n :=
 @[simp, norm_cast]
 theorem cast_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : ℤ) : R) = ofNat(n) := by
-  simpa only [OfNat.ofNat] using AddGroupWithOne.intCast_ofNat (R := R) n
+  simpa only [OfNat.ofNat] using! AddGroupWithOne.intCast_ofNat (R := R) n
 
 @[simp, norm_cast]
 theorem cast_one : ((1 : ℤ) : R) = 1 := by
@@ -118,5 +124,13 @@ section zsmul
 variable {R : Type*}
 
 @[simp] lemma zsmul_one [AddGroupWithOne R] (n : ℤ) : n • (1 : R) = n := by cases n <;> simp
+
+lemma Int.cast_mul_eq_zsmul [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = n • (m : R) := by
+  rw [← zsmul_one, ← zsmul_one, mul_zsmul]
+
+lemma Int.cast_mul_eq_zsmul' [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = m • (n : R) :=
+  Int.mul_comm m n ▸ Int.cast_mul_eq_zsmul m n
 
 end zsmul

@@ -5,10 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 public import Mathlib.CategoryTheory.Shift.ShiftedHom
+public import Mathlib.CategoryTheory.Triangulated.Opposite.Basic
 
-/-! Shifted morphisms in the opposite category
+/-! # Shifted morphisms in the opposite category
 
 If `C` is a category equipped with a shift by `ℤ`, `X` and `Y` are objects
 of `C`, and `n : ℤ`, we define a bijection
@@ -18,7 +18,6 @@ We also introduce `ShiftedHom.opEquiv'` which produces a bijection
 The compatibilities that are obtained shall be used in order to study
 the homological functor `preadditiveYoneda.obj B : Cᵒᵖ ⥤ Type _` when `B` is an object
 in a pretriangulated category `C`.
-
 -/
 
 @[expose] public section
@@ -111,7 +110,7 @@ lemma opEquiv'_symm_comp (f : Y ⟶ X) {n a : ℤ} (x : Opposite.op (Z⟦a⟧) �
     (opEquiv' n a a' h).symm (x ≫ f.op⟦n⟧') = f ≫ (opEquiv' n a a' h).symm x :=
   Quiver.Hom.op_inj (by simp [opEquiv'_symm_apply, opEquiv_symm_apply])
 
-lemma opEquiv'_zero_add_symm (a : ℤ) (f : Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦(0 : ℤ)⟧) :
+lemma opEquiv'_zero_add_symm (a : ℤ) (f : Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦0⟧) :
     (opEquiv' 0 a a (zero_add a)).symm f =
       ((shiftFunctorZero Cᵒᵖ ℤ).hom.app _).unop ≫ f.unop := by
   simp [opEquiv'_symm_apply, opEquiv_symm_apply, shiftFunctorAdd'_add_zero,
@@ -139,7 +138,6 @@ lemma opEquiv_symm_add {n : ℤ} (x y : ShiftedHom (Opposite.op Y) (Opposite.op 
     (opEquiv n).symm (x + y) = (opEquiv n).symm x + (opEquiv n).symm y := by
   dsimp [opEquiv_symm_apply]
   rw [← Preadditive.comp_add, ← Functor.map_add]
-  rfl
 
 @[simp]
 lemma opEquiv'_symm_add {n a : ℤ} (x y : (Opposite.op (Y⟦a⟧) ⟶ (Opposite.op X)⟦n⟧))
@@ -147,9 +145,7 @@ lemma opEquiv'_symm_add {n a : ℤ} (x y : (Opposite.op (Y⟦a⟧) ⟶ (Opposite
     (opEquiv' n a a' h).symm (x + y) =
       (opEquiv' n a a' h).symm x + (opEquiv' n a a' h).symm y := by
   dsimp [opEquiv']
-  erw [opEquiv_symm_add, Iso.homToEquiv_apply, Iso.homToEquiv_apply, Iso.homToEquiv_apply]
-  rw [Preadditive.add_comp]
-  rfl
+  rw [opEquiv_symm_add, Preadditive.add_comp]
 
 end Preadditive
 

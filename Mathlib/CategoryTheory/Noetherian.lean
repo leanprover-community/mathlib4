@@ -20,19 +20,16 @@ have infinite increasing sequences of subobjects.
 Note: In the file, `Mathlib/CategoryTheory/Subobject/ArtinianObject.lean`,
 it is shown that any nonzero Artinian object has a simple subobject.
 
-## Future work
+## TODO
+
 The Jordan-Hölder theorem, following https://stacks.math.columbia.edu/tag/0FCK.
 -/
 
-@[expose] public section
-
+public section
 
 namespace CategoryTheory
 
 open CategoryTheory.Limits
-
-@[deprecated (since := "2025-07-11")] alias NoetherianObject := IsNoetherianObject
-@[deprecated (since := "2025-07-11")] alias ArtinianObject := IsArtinianObject
 
 variable (C : Type*) [Category* C]
 
@@ -47,7 +44,5 @@ class Artinian : Prop extends EssentiallySmall C where
   isArtinianObject : ∀ X : C, IsArtinianObject X
 
 attribute [instance] Artinian.isArtinianObject
-
-open Subobject
 
 end CategoryTheory

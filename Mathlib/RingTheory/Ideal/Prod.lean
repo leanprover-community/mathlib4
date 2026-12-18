@@ -18,7 +18,6 @@ product `I × J`, viewed as an ideal of `R × S`. In `ideal_prod_eq` we show tha
 
 @[expose] public section
 
-
 universe u v
 
 variable {R : Type u} {S : Type v} [Semiring R] [Semiring S] (I : Ideal R) (J : Ideal S)
@@ -37,12 +36,17 @@ theorem mem_prod {x : R × S} : x ∈ prod I J ↔ x.1 ∈ I ∧ x.2 ∈ J :=
   Iff.rfl
 
 @[simp]
+theorem _root_.RingHom.ker_prodMap {T U : Type*} [Semiring T] [Semiring U] (f : R →+* S)
+    (g : T →+* U) : RingHom.ker (f.prodMap g) = (RingHom.ker f).prod (RingHom.ker g) := by
+  ext ⟨⟩; simp
+
+@[simp]
 theorem prod_top_top : prod (⊤ : Ideal R) (⊤ : Ideal S) = ⊤ :=
   Ideal.ext <| by simp
 
 @[simp]
 theorem prod_bot_bot : prod (⊥ : Ideal R) (⊥ : Ideal S) = ⊥ :=
-  SetLike.coe_injective <| Set.singleton_prod_singleton
+  SetLike.coe_injective Set.singleton_prod_singleton
 
 @[gcongr]
 theorem prod_mono {I₁ I₂ : Ideal R} {J₁ J₂ : Ideal S} (hI : I₁ ≤ I₂) (hJ : J₁ ≤ J₂) :
@@ -85,11 +89,13 @@ theorem map_snd_prod (I : Ideal R) (J : Ideal S) : map (RingHom.snd R S) (prod I
       rintro ⟨x, ⟨h, rfl⟩⟩
       exact h.2, fun h => ⟨⟨0, x⟩, ⟨⟨Ideal.zero_mem _, h⟩, rfl⟩⟩⟩
 
-@[simp]
-theorem map_prodComm_prod :
-    map ((RingEquiv.prodComm : R × S ≃+* S × R) : R × S →+* S × R) (prod I J) = prod J I := by
+-- make `simp` once `RingHomClass.toRingHom` is no longer the simp normal form
+theorem map_swap_prod :
+    map (RingEquiv.prodComm).toRingHom (prod I J) = prod J I := by
   refine Trans.trans (ideal_prod_eq _) ?_
   simp [map_map]
+
+@[deprecated (since := "2026-11-20")] alias map_prodComm_prod := map_swap_prod
 
 /-- Ideals of `R × S` are in one-to-one correspondence with pairs of ideals of `R` and ideals of
 `S`. -/
@@ -99,7 +105,7 @@ def idealProdEquiv : Ideal (R × S) ≃o Ideal R × Ideal S where
   left_inv I := (ideal_prod_eq I).symm
   right_inv := fun ⟨I, J⟩ => by simp
   map_rel_iff' {I J} := by
-    simp only [Equiv.coe_fn_mk, ge_iff_le, Prod.mk_le_mk]
+    simp only [Equiv.coe_fn_mk, Prod.mk_le_mk]
     refine ⟨fun h ↦ ?_, fun h ↦ ⟨map_mono h, map_mono h⟩⟩
     rw [ideal_prod_eq I, ideal_prod_eq J]
     exact inf_le_inf (comap_mono h.1) (comap_mono h.2)
@@ -133,8 +139,6 @@ theorem prod_inj {I I' : Ideal R} {J J' : Ideal S} :
     prod I J = prod I' J' ↔ I = I' ∧ J = J' := by
   simp only [← idealProdEquiv_symm_apply, idealProdEquiv.symm.injective.eq_iff, Prod.mk_inj]
 
-@[deprecated (since := "2025-05-22")] alias prod.ext_iff := prod_inj
-
 @[simp]
 theorem prod_eq_bot_iff {I : Ideal R} {J : Ideal S} :
     prod I J = ⊥ ↔ I = ⊥ ∧ J = ⊥ := by
@@ -148,7 +152,7 @@ theorem prod_eq_top_iff {I : Ideal R} {J : Ideal S} :
 theorem isPrime_of_isPrime_prod_top {I : Ideal R} (h : (Ideal.prod I (⊤ : Ideal S)).IsPrime) :
     I.IsPrime := by
   constructor
-  · contrapose! h
+  · contrapose h
     rw [h, prod_top_top, isPrime_iff]
     simp
   · intro x y hxy
@@ -160,7 +164,7 @@ theorem isPrime_of_isPrime_prod_top {I : Ideal R} (h : (Ideal.prod I (⊤ : Idea
 theorem isPrime_of_isPrime_prod_top' {I : Ideal S} (h : (Ideal.prod (⊤ : Ideal R) I).IsPrime) :
     I.IsPrime := by
   apply isPrime_of_isPrime_prod_top (S := R)
-  rw [← map_prodComm_prod]
+  rw [← map_swap_prod]
   -- Note: couldn't synthesize the right instances without the `R` and `S` hints
   exact map_isPrime_of_equiv (RingEquiv.prodComm (R := R) (S := S))
 
@@ -169,8 +173,8 @@ theorem isPrime_ideal_prod_top {I : Ideal R} [h : I.IsPrime] : (prod I (⊤ : Id
   mem_or_mem' {x y} := by simpa using h.mem_or_mem
 
 theorem isPrime_ideal_prod_top' {I : Ideal S} [h : I.IsPrime] : (prod (⊤ : Ideal R) I).IsPrime := by
-  letI : IsPrime (prod I (⊤ : Ideal R)) := isPrime_ideal_prod_top
-  rw [← map_prodComm_prod]
+  let : IsPrime (prod I (⊤ : Ideal R)) := isPrime_ideal_prod_top
+  rw [← map_swap_prod]
   -- Note: couldn't synthesize the right instances without the `R` and `S` hints
   exact map_isPrime_of_equiv (RingEquiv.prodComm (R := S) (S := R))
 

@@ -5,9 +5,10 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.Lattice
-public import Batteries.Data.List.Pairwise
+
+import Batteries.Data.List.Pairwise
+import Mathlib.Data.List.Nodup
 
 /-!
 # Erasure of duplicates in a list
@@ -21,8 +22,7 @@ occurrence of each.
 duplicate, multiplicity, nodup, `nub`
 -/
 
-@[expose] public section
-
+public section
 
 universe u
 
@@ -35,17 +35,15 @@ theorem dedup_nil : dedup [] = ([] : List α) :=
   rfl
 
 theorem dedup_cons_of_mem' {a : α} {l : List α} (h : a ∈ dedup l) : dedup (a :: l) = dedup l :=
-  pwFilter_cons_of_neg <| by simpa only [forall_mem_ne, not_not] using h
+  pwFilter_cons_of_neg <| by simpa only [forall_mem_ne, not_not] using! h
 
 theorem dedup_cons_of_notMem' {a : α} {l : List α} (h : a ∉ dedup l) :
     dedup (a :: l) = a :: dedup l :=
-  pwFilter_cons_of_pos <| by simpa only [forall_mem_ne] using h
+  pwFilter_cons_of_pos <| by simpa only [forall_mem_ne] using! h
 
 theorem dedup_cons' (a : α) (l : List α) :
     dedup (a :: l) = if a ∈ dedup l then dedup l else a :: dedup l := by
   split <;> simp [dedup_cons_of_mem', dedup_cons_of_notMem', *]
-
-@[deprecated (since := "2025-05-23")] alias dedup_cons_of_not_mem' := dedup_cons_of_notMem'
 
 @[simp]
 theorem mem_dedup {a : α} {l : List α} : a ∈ dedup l ↔ a ∈ l := by
@@ -61,8 +59,6 @@ theorem dedup_cons_of_mem {a : α} {l : List α} (h : a ∈ l) : dedup (a :: l) 
 @[simp]
 theorem dedup_cons_of_notMem {a : α} {l : List α} (h : a ∉ l) : dedup (a :: l) = a :: dedup l :=
   dedup_cons_of_notMem' <| mt mem_dedup.1 h
-
-@[deprecated (since := "2025-05-23")] alias dedup_cons_of_not_mem := dedup_cons_of_notMem
 
 theorem dedup_cons (a : α) (l : List α) :
     dedup (a :: l) = if a ∈ l then dedup l else a :: dedup l := by
@@ -93,6 +89,15 @@ theorem tail_dedup [Inhabited α] (l : List α) :
 
 theorem dedup_eq_self {l : List α} : dedup l = l ↔ Nodup l :=
   pwFilter_eq_self
+
+theorem nodup_iff_sublist_dedup {l : List α} : l.Nodup ↔ l <+ l.dedup :=
+  dedup_eq_self.symm.trans ⟨(·.symm ▸ .refl l), l.dedup_sublist.antisymm⟩
+
+theorem nodup_iff_length_dedup_eq {l : List α} : l.Nodup ↔ l.dedup.length = l.length := by
+  rw [← dedup_eq_self, l.dedup_sublist.length_eq]
+
+theorem nodup_iff_le_length_dedup {l : List α} : l.Nodup ↔ l.length ≤ l.dedup.length :=
+  nodup_iff_length_dedup_eq.trans ⟨Nat.le_of_eq ∘ symm, antisymm l.dedup_sublist.length_le⟩
 
 theorem dedup_eq_cons (l : List α) (a : α) (l' : List α) :
     l.dedup = a :: l' ↔ a ∈ l ∧ a ∉ l' ∧ l.dedup.tail = l' := by
@@ -173,6 +178,13 @@ theorem replicate_dedup {x : α} : ∀ {k}, k ≠ 0 → (replicate k x).dedup = 
   | n + 2, _ => by
     rw [replicate_succ, dedup_cons_of_mem (mem_replicate.2 ⟨n.succ_ne_zero, rfl⟩),
       replicate_dedup n.succ_ne_zero]
+
+lemma dedup_eq_singleton_iff {l : List α} {x : α} :
+    l.dedup = [x] ↔ ∃ n : ℕ, l = List.replicate (n + 1) x := by
+  refine ⟨fun h ↦ ?_, fun ⟨n, h⟩ ↦ by rw [h, replicate_dedup n.succ_ne_zero]⟩
+  cases l with
+  | nil => simp at h
+  | cons a l => exact ⟨_, eq_replicate_of_mem fun y hy ↦ by rwa [← mem_singleton, ← h, mem_dedup]⟩
 
 theorem count_dedup (l : List α) (a : α) : l.dedup.count a = if a ∈ l then 1 else 0 := by
   simp_rw [List.Nodup.count <| nodup_dedup l, mem_dedup]

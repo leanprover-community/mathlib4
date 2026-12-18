@@ -5,16 +5,18 @@ Authors: Adam Topaz
 -/
 module
 
-public meta import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic  -- shake: keep (tactic dependency)
 
 /-!
+# The `name_poly_vars` command
+
 The command `name_poly_vars` names variables in
 `MvPolynomial (Fin n) R` for the appropriate value of `n`.
 The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```code lean
 variable (R : Type) [CommRing R]
 
 name_poly_vars X, Y, Z over R
@@ -36,7 +38,7 @@ The notation introduced by this command is local.
 
 Usage:
 
-```lean
+```code lean
 variable (R : Type) [CommRing R]
 
 name_poly_vars X, Y, Z over R
@@ -44,7 +46,7 @@ name_poly_vars X, Y, Z over R
 #check Y -- Y : MvPolynomial (Fin 3) R
 ```
 -/
-syntax (name := namePolyVarsOver) "name_poly_vars " ident,+ " over " term : command
+syntax (name := namePolyVarsOver) "name_poly_vars" (ppSpace ident),+ " over " term : command
 
 @[command_elab namePolyVarsOver, inherit_doc namePolyVarsOver]
 def elabNameVariablesOver : CommandElab

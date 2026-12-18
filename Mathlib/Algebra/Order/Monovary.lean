@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.Module.Defs
-public import Mathlib.Algebra.Order.Module.Synonym
-public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Monotone.Monovary
+
+import Mathlib.Algebra.Order.Module.Synonym
+import Mathlib.Algebra.Order.Monoid.OrderDual
 
 /-!
 # Monovarying functions and algebraic operations
@@ -22,7 +23,7 @@ of functions.
 `Mathlib.Algebra.Order.Rearrangement` for the n-ary rearrangement inequality
 -/
 
-@[expose] public section
+public section
 
 variable {ι α β : Type*}
 
@@ -31,7 +32,7 @@ variable {ι α β : Type*}
 section OrderedCommGroup
 
 section
-variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] [PartialOrder β]
+variable [CommGroup α] [Preorder α] [IsOrderedMonoid α] [PartialOrder β]
   {s : Set ι} {f f₁ f₂ : ι → α} {g : ι → β}
 
 @[to_additive (attr := simp)]
@@ -55,16 +56,16 @@ lemma antivaryOn_inv_left : AntivaryOn f⁻¹ g s ↔ MonovaryOn f g s := by
     AntivaryOn (f₁ * f₂) g s := fun _i hi _j hj hij ↦ mul_le_mul' (h₁ hi hj hij) (h₂ hi hj hij)
 
 @[to_additive] lemma MonovaryOn.div_left (h₁ : MonovaryOn f₁ g s) (h₂ : AntivaryOn f₂ g s) :
-    MonovaryOn (f₁ / f₂) g s := fun _i hi _j hj hij ↦ div_le_div'' (h₁ hi hj hij) (h₂ hi hj hij)
+    MonovaryOn (f₁ / f₂) g s := fun _i hi _j hj hij ↦ div_le_div (h₁ hi hj hij) (h₂ hi hj hij)
 
 @[to_additive] lemma AntivaryOn.div_left (h₁ : AntivaryOn f₁ g s) (h₂ : MonovaryOn f₂ g s) :
-    AntivaryOn (f₁ / f₂) g s := fun _i hi _j hj hij ↦ div_le_div'' (h₁ hi hj hij) (h₂ hi hj hij)
+    AntivaryOn (f₁ / f₂) g s := fun _i hi _j hj hij ↦ div_le_div (h₁ hi hj hij) (h₂ hi hj hij)
 
 @[to_additive] lemma MonovaryOn.pow_left (hfg : MonovaryOn f g s) (n : ℕ) :
-    MonovaryOn (f ^ n) g s := fun _i hi _j hj hij ↦ pow_le_pow_left' (hfg hi hj hij) _
+    MonovaryOn (f ^ n) g s := fun _i hi _j hj hij ↦ pow_le_pow_left (hfg hi hj hij) _
 
 @[to_additive] lemma AntivaryOn.pow_left (hfg : AntivaryOn f g s) (n : ℕ) :
-    AntivaryOn (f ^ n) g s := fun _i hi _j hj hij ↦ pow_le_pow_left' (hfg hi hj hij) _
+    AntivaryOn (f ^ n) g s := fun _i hi _j hj hij ↦ pow_le_pow_left (hfg hi hj hij) _
 
 @[to_additive]
 lemma Monovary.mul_left (h₁ : Monovary f₁ g) (h₂ : Monovary f₂ g) : Monovary (f₁ * f₂) g :=
@@ -76,43 +77,43 @@ lemma Antivary.mul_left (h₁ : Antivary f₁ g) (h₂ : Antivary f₂ g) : Anti
 
 @[to_additive]
 lemma Monovary.div_left (h₁ : Monovary f₁ g) (h₂ : Antivary f₂ g) : Monovary (f₁ / f₂) g :=
-  fun _i _j hij ↦ div_le_div'' (h₁ hij) (h₂ hij)
+  fun _i _j hij ↦ div_le_div (h₁ hij) (h₂ hij)
 
 @[to_additive]
 lemma Antivary.div_left (h₁ : Antivary f₁ g) (h₂ : Monovary f₂ g) : Antivary (f₁ / f₂) g :=
-  fun _i _j hij ↦ div_le_div'' (h₁ hij) (h₂ hij)
+  fun _i _j hij ↦ div_le_div (h₁ hij) (h₂ hij)
 
 @[to_additive] lemma Monovary.pow_left (hfg : Monovary f g) (n : ℕ) : Monovary (f ^ n) g :=
-  fun _i _j hij ↦ pow_le_pow_left' (hfg hij) _
+  fun _i _j hij ↦ pow_le_pow_left (hfg hij) _
 
 @[to_additive] lemma Antivary.pow_left (hfg : Antivary f g) (n : ℕ) : Antivary (f ^ n) g :=
-  fun _i _j hij ↦ pow_le_pow_left' (hfg hij) _
+  fun _i _j hij ↦ pow_le_pow_left (hfg hij) _
 
 end
 
 section
 variable [PartialOrder α] [CommGroup β] [PartialOrder β] [IsOrderedMonoid β]
-  {s : Set ι} {f f₁ f₂ : ι → α} {g : ι → β}
+  {s : Set ι} {f : ι → α} {g : ι → β}
 
 @[to_additive (attr := simp)]
 lemma monovaryOn_inv_right : MonovaryOn f g⁻¹ s ↔ AntivaryOn f g s := by
-  simpa [MonovaryOn, AntivaryOn] using forall₂_swap
+  simpa [MonovaryOn, AntivaryOn] using forall₂_comm
 
 @[to_additive (attr := simp)]
 lemma antivaryOn_inv_right : AntivaryOn f g⁻¹ s ↔ MonovaryOn f g s := by
-  simpa [MonovaryOn, AntivaryOn] using forall₂_swap
+  simpa [MonovaryOn, AntivaryOn] using forall₂_comm
 
 @[to_additive (attr := simp)] lemma monovary_inv_right : Monovary f g⁻¹ ↔ Antivary f g := by
-  simpa [Monovary, Antivary] using forall_swap
+  simpa [Monovary, Antivary] using forall_comm
 
 @[to_additive (attr := simp)] lemma antivary_inv_right : Antivary f g⁻¹ ↔ Monovary f g := by
-  simpa [Monovary, Antivary] using forall_swap
+  simpa [Monovary, Antivary] using forall_comm
 end
 
 section
 variable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α]
   [CommGroup β] [PartialOrder β] [IsOrderedMonoid β]
-  {s : Set ι} {f f₁ f₂ : ι → α} {g : ι → β}
+  {s : Set ι} {f : ι → α} {g : ι → β}
 
 @[to_additive] lemma monovaryOn_inv : MonovaryOn f⁻¹ g⁻¹ s ↔ MonovaryOn f g s := by simp
 @[to_additive] lemma antivaryOn_inv : AntivaryOn f⁻¹ g⁻¹ s ↔ AntivaryOn f g s := by simp
@@ -138,7 +139,7 @@ end
 end OrderedCommGroup
 
 section LinearOrderedCommGroup
-variable [PartialOrder α] [CommGroup β] [LinearOrder β] [IsOrderedMonoid β] {s : Set ι} {f : ι → α}
+variable [Preorder α] [CommGroup β] [LinearOrder β] [IsOrderedMonoid β] {s : Set ι} {f : ι → α}
   {g g₁ g₂ : ι → β}
 
 @[to_additive] lemma MonovaryOn.mul_right (h₁ : MonovaryOn f g₁ s) (h₂ : MonovaryOn f g₂ s) :
@@ -158,10 +159,10 @@ variable [PartialOrder α] [CommGroup β] [LinearOrder β] [IsOrderedMonoid β] 
   fun _i hi _j hj hij ↦ (lt_or_lt_of_div_lt_div hij).elim (h₁ hi hj) <| h₂ hj hi
 
 @[to_additive] lemma MonovaryOn.pow_right (hfg : MonovaryOn f g s) (n : ℕ) :
-    MonovaryOn f (g ^ n) s := fun _i hi _j hj hij ↦ hfg hi hj <| lt_of_pow_lt_pow_left' _ hij
+    MonovaryOn f (g ^ n) s := fun _i hi _j hj hij ↦ hfg hi hj <| lt_of_pow_lt_pow_left _ hij
 
 @[to_additive] lemma AntivaryOn.pow_right (hfg : AntivaryOn f g s) (n : ℕ) :
-    AntivaryOn f (g ^ n) s := fun _i hi _j hj hij ↦ hfg hi hj <| lt_of_pow_lt_pow_left' _ hij
+    AntivaryOn f (g ^ n) s := fun _i hi _j hj hij ↦ hfg hi hj <| lt_of_pow_lt_pow_left _ hij
 
 @[to_additive] lemma Monovary.mul_right (h₁ : Monovary f g₁) (h₂ : Monovary f g₂) :
     Monovary f (g₁ * g₂) :=
@@ -180,10 +181,10 @@ variable [PartialOrder α] [CommGroup β] [LinearOrder β] [IsOrderedMonoid β] 
   fun _i _j hij ↦ (lt_or_lt_of_div_lt_div hij).elim (fun h ↦ h₁ h) fun h ↦ h₂ h
 
 @[to_additive] lemma Monovary.pow_right (hfg : Monovary f g) (n : ℕ) : Monovary f (g ^ n) :=
-  fun _i _j hij ↦ hfg <| lt_of_pow_lt_pow_left' _ hij
+  fun _i _j hij ↦ hfg <| lt_of_pow_lt_pow_left _ hij
 
 @[to_additive] lemma Antivary.pow_right (hfg : Antivary f g) (n : ℕ) : Antivary f (g ^ n) :=
-  fun _i _j hij ↦ hfg <| lt_of_pow_lt_pow_left' _ hij
+  fun _i _j hij ↦ hfg <| lt_of_pow_lt_pow_left _ hij
 
 end LinearOrderedCommGroup
 
@@ -257,7 +258,7 @@ section LinearOrderedSemifield
 
 section
 variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] [LinearOrder β]
-  {s : Set ι} {f f₁ f₂ : ι → α} {g g₁ g₂ : ι → β}
+  {s : Set ι} {f f₁ f₂ : ι → α} {g : ι → β}
 
 @[simp]
 lemma monovaryOn_inv_left₀ (hf : ∀ i ∈ s, 0 < f i) : MonovaryOn f⁻¹ g s ↔ AntivaryOn f g s :=
@@ -293,21 +294,21 @@ end
 
 section
 variable [LinearOrder α] [Semifield β] [LinearOrder β] [IsStrictOrderedRing β]
-  {s : Set ι} {f f₁ f₂ : ι → α} {g g₁ g₂ : ι → β}
+  {s : Set ι} {f : ι → α} {g g₁ g₂ : ι → β}
 
 @[simp]
 lemma monovaryOn_inv_right₀ (hg : ∀ i ∈ s, 0 < g i) : MonovaryOn f g⁻¹ s ↔ AntivaryOn f g s :=
-  forall₂_swap.trans <| forall₄_congr fun i hi j hj ↦ by simp [inv_lt_inv₀ (hg _ hj) (hg _ hi)]
+  forall₂_comm.trans <| forall₄_congr fun i hi j hj ↦ by simp [inv_lt_inv₀ (hg _ hj) (hg _ hi)]
 
 @[simp]
 lemma antivaryOn_inv_right₀ (hg : ∀ i ∈ s, 0 < g i) : AntivaryOn f g⁻¹ s ↔ MonovaryOn f g s :=
-  forall₂_swap.trans <| forall₄_congr fun i hi j hj ↦ by simp [inv_lt_inv₀ (hg _ hj) (hg _ hi)]
+  forall₂_comm.trans <| forall₄_congr fun i hi j hj ↦ by simp [inv_lt_inv₀ (hg _ hj) (hg _ hi)]
 
 @[simp] lemma monovary_inv_right₀ (hg : StrongLT 0 g) : Monovary f g⁻¹ ↔ Antivary f g :=
-  forall_swap.trans <| forall₂_congr fun i j ↦ by simp [inv_lt_inv₀ (hg _) (hg _)]
+  forall_comm.trans <| forall₂_congr fun i j ↦ by simp [inv_lt_inv₀ (hg _) (hg _)]
 
 @[simp] lemma antivary_inv_right₀ (hg : StrongLT 0 g) : Antivary f g⁻¹ ↔ Monovary f g :=
-  forall_swap.trans <| forall₂_congr fun i j ↦ by simp [inv_lt_inv₀ (hg _) (hg _)]
+  forall_comm.trans <| forall₂_congr fun i j ↦ by simp [inv_lt_inv₀ (hg _) (hg _)]
 
 lemma MonovaryOn.div_right₀ (hg₁ : ∀ i ∈ s, 0 ≤ g₁ i) (hg₂ : ∀ i ∈ s, 0 < g₂ i)
     (h₁ : MonovaryOn f g₁ s) (h₂ : AntivaryOn f g₂ s) : MonovaryOn f (g₁ / g₂) s :=
@@ -328,7 +329,7 @@ end
 section
 variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
   [Semifield β] [LinearOrder β] [IsStrictOrderedRing β]
-  {s : Set ι} {f f₁ f₂ : ι → α} {g g₁ g₂ : ι → β}
+  {s : Set ι} {f : ι → α} {g : ι → β}
 
 lemma monovaryOn_inv₀ (hf : ∀ i ∈ s, 0 < f i) (hg : ∀ i ∈ s, 0 < g i) :
     MonovaryOn f⁻¹ g⁻¹ s ↔ MonovaryOn f g s := by

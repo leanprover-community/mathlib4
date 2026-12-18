@@ -8,33 +8,34 @@ module
 public import Mathlib.Topology.ContinuousOn
 
 /-!
-### Continuity of piecewise defined functions
+# Continuity of piecewise defined functions
 -/
 
-@[expose] public section
+public section
 
-open Set Filter Function Topology Filter
+open Set Filter Function Filter
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-  {f g : α → β} {s s' t : Set α} {x : α}
+open scoped Topology
 
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+  {f g : X → Y} {s s' t : Set X} {x : X}
 
 @[simp]
-theorem continuousWithinAt_update_same [DecidableEq α] {y : β} :
+theorem continuousWithinAt_update_same [DecidableEq X] {y : Y} :
     ContinuousWithinAt (update f x y) s x ↔ Tendsto f (𝓝[s \ {x}] x) (𝓝 y) :=
   calc
     ContinuousWithinAt (update f x y) s x ↔ Tendsto (update f x y) (𝓝[s \ {x}] x) (𝓝 y) := by
-    { rw [← continuousWithinAt_diff_self, ContinuousWithinAt, update_self] }
+    { rw [← continuousWithinAt_sdiff_self, ContinuousWithinAt, update_self] }
     _ ↔ Tendsto f (𝓝[s \ {x}] x) (𝓝 y) :=
       tendsto_congr' <| eventually_nhdsWithin_iff.2 <| Eventually.of_forall
         fun _ hz => update_of_ne hz.2 ..
 
 @[simp]
-theorem continuousAt_update_same [DecidableEq α] {y : β} :
+theorem continuousAt_update_same [DecidableEq X] {y : Y} :
     ContinuousAt (Function.update f x y) x ↔ Tendsto f (𝓝[≠] x) (𝓝 y) := by
-  rw [← continuousWithinAt_univ, continuousWithinAt_update_same, compl_eq_univ_diff]
+  rw [← continuousWithinAt_univ, continuousWithinAt_update_same, compl_eq_univ_sdiff]
 
-theorem ContinuousOn.if' {s : Set α} {p : α → Prop} {f g : α → β} [∀ a, Decidable (p a)]
+theorem ContinuousOn.if' {s : Set X} {p : X → Prop} {f g : X → Y} [∀ a, Decidable (p a)]
     (hpf : ∀ a ∈ s ∩ frontier { a | p a },
       Tendsto f (𝓝[s ∩ { a | p a }] a) (𝓝 <| if p a then f a else g a))
     (hpg :
@@ -48,7 +49,7 @@ theorem ContinuousOn.if' {s : Set α} {p : α → Prop} {f g : α → β} [∀ a
   · rw [← inter_univ s, ← union_compl_self { a | p a }, inter_union_distrib_left] at hx ⊢
     rcases hx with hx | hx
     · apply ContinuousWithinAt.union
-      · exact (hf x hx).congr (fun y hy => if_pos hy.2) (if_pos hx.2)
+      · exact (hf x hx).congr (fun y hy => ite_eq_left hy.2) (ite_eq_left hx.2)
       · have : x ∉ closure { a | p a }ᶜ := fun h => hx' ⟨subset_closure hx.2, by
           rwa [closure_compl] at h⟩
         exact continuousWithinAt_of_notMem_closure fun h =>
@@ -58,7 +59,7 @@ theorem ContinuousOn.if' {s : Set α} {p : α → Prop} {f g : α → β} [∀ a
           hx' ⟨h, fun h' : x ∈ interior { a | p a } => hx.2 (interior_subset h')⟩
         exact continuousWithinAt_of_notMem_closure fun h =>
           this (closure_inter_subset_inter_closure _ _ h).2
-      · exact (hg x hx).congr (fun y hy => if_neg hy.2) (if_neg hx.2)
+      · exact (hg x hx).congr (fun y hy => ite_eq_right hy.2) (ite_eq_right hx.2)
 
 theorem ContinuousOn.piecewise' [∀ a, Decidable (a ∈ t)]
     (hpf : ∀ a ∈ s ∩ frontier t, Tendsto f (𝓝[s ∩ t] a) (𝓝 (piecewise t f g a)))
@@ -67,7 +68,7 @@ theorem ContinuousOn.piecewise' [∀ a, Decidable (a ∈ t)]
     ContinuousOn (piecewise t f g) s :=
   hf.if' hpf hpg hg
 
-theorem ContinuousOn.if {p : α → Prop} [∀ a, Decidable (p a)]
+theorem ContinuousOn.if {p : X → Prop} [∀ a, Decidable (p a)]
     (hp : ∀ a ∈ s ∩ frontier { a | p a }, f a = g a)
     (hf : ContinuousOn f <| s ∩ closure { a | p a })
     (hg : ContinuousOn g <| s ∩ closure { a | ¬p a }) :
@@ -91,24 +92,22 @@ theorem ContinuousOn.piecewise [∀ a, Decidable (a ∈ t)]
     (hg : ContinuousOn g <| s ∩ closure tᶜ) : ContinuousOn (piecewise t f g) s :=
   hf.if ht hg
 
--- `simp` runs on two goals, but only uses `assumption` on one of them
-set_option linter.flexible false in
-theorem continuous_if' {p : α → Prop} [∀ a, Decidable (p a)]
+theorem continuous_if' {p : X → Prop} [∀ a, Decidable (p a)]
     (hpf : ∀ a ∈ frontier { x | p x }, Tendsto f (𝓝[{ x | p x }] a) (𝓝 <| ite (p a) (f a) (g a)))
     (hpg : ∀ a ∈ frontier { x | p x }, Tendsto g (𝓝[{ x | ¬p x }] a) (𝓝 <| ite (p a) (f a) (g a)))
     (hf : ContinuousOn f { x | p x }) (hg : ContinuousOn g { x | ¬p x }) :
     Continuous fun a => ite (p a) (f a) (g a) := by
   rw [← continuousOn_univ]
-  apply ContinuousOn.if' <;> simp [*] <;> assumption
+  apply ContinuousOn.if' <;> simpa
 
-theorem continuous_if {p : α → Prop} [∀ a, Decidable (p a)]
+theorem continuous_if {p : X → Prop} [∀ a, Decidable (p a)]
     (hp : ∀ a ∈ frontier { x | p x }, f a = g a) (hf : ContinuousOn f (closure { x | p x }))
     (hg : ContinuousOn g (closure { x | ¬p x })) :
     Continuous fun a => if p a then f a else g a := by
   rw [← continuousOn_univ]
   apply ContinuousOn.if <;> simpa
 
-theorem Continuous.if {p : α → Prop} [∀ a, Decidable (p a)]
+theorem Continuous.if {p : X → Prop} [∀ a, Decidable (p a)]
     (hp : ∀ a ∈ frontier { x | p x }, f a = g a) (hf : Continuous f) (hg : Continuous g) :
     Continuous fun a => if p a then f a else g a :=
   continuous_if hp hf.continuousOn hg.continuousOn
@@ -136,7 +135,7 @@ theorem IsOpen.ite' (hs : IsOpen s) (hs' : IsOpen s')
     (ht : ∀ x ∈ frontier t, x ∈ s ↔ x ∈ s') : IsOpen (t.ite s s') := by
   classical
     simp only [isOpen_iff_continuous_mem, Set.ite] at *
-    convert
+    convert!
       continuous_piecewise (fun x hx => propext (ht x hx)) hs.continuousOn hs'.continuousOn using 2
     rename_i x
     by_cases hx : x ∈ t <;> simp [hx]

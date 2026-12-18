@@ -5,10 +5,12 @@ Authors: Judith Ludwig, Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-public import Mathlib.RingTheory.Flat.Stability
-public import Mathlib.RingTheory.Smooth.AdicCompletion
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.RingTheory.RingHom.Smooth
 public import Mathlib.RingTheory.Smooth.NoetherianDescent
+
+import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+import Mathlib.RingTheory.Smooth.AdicCompletion
 
 /-!
 # Smooth algebras are flat
@@ -24,13 +26,12 @@ The proof proceeds in two steps:
 2. In the general case, we choose a model of `A` over a finitely generated
   `ℤ`-subalgebra of `R` and apply 1.
 
-
 ## References
 
-- [Conde-Lago, A short proof of smooth implies flat][condelago2016shortproofsmoothimplies]
+- {cite "condelago2016shortproofsmoothimplies"}[Conde-Lago, A short proof of smooth implies flat]
 -/
 
-@[expose] public section
+public section
 
 namespace Algebra
 
@@ -39,7 +40,7 @@ variable {R A S : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing S] [A
 lemma FormallySmooth.flat_of_algHom_of_isNoetherianRing (f : S →ₐ[R] A) (hf : Function.Surjective f)
     [Module.Flat R S] [IsNoetherianRing S] [FormallySmooth R A] :
     Module.Flat R A := by
-  have : Module.Flat R (AdicCompletion (RingHom.ker f) S) := .trans _ S _
+  have : Module.Flat R (AdicCompletion (RingHom.ker (f : S →+* A)) S) := .trans _ S _
   obtain ⟨g, hg⟩ := exists_kerProj_comp_eq_id f hf
   exact .of_retract g.toLinearMap
     (AdicCompletion.kerProj hf).toLinearMap (LinearMap.ext fun x ↦ congr($hg x))
@@ -60,3 +61,8 @@ instance Smooth.flat [Smooth R A] : Module.Flat R A := by
   exact .of_linearEquiv e.toLinearEquiv
 
 end Algebra
+
+lemma RingHom.Smooth.flat {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S} (hf : f.Smooth) :
+    f.Flat := by
+  algebraize [f]
+  exact Algebra.Smooth.flat R S

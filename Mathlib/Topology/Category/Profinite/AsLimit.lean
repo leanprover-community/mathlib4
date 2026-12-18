@@ -27,11 +27,9 @@ There are a handful of definitions in this file, given `X : Profinite`:
   induced by `X.isoAsLimitConeLift`.
 6. `X.asLimit` is a term of type `IsLimit X.asLimitCone`.
 7. `X.lim : CategoryTheory.Limits.LimitCone X.asLimitCone` is a bundled combination of 3 and 6.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -45,11 +43,8 @@ variable (X : Profinite.{u})
 
 /-- The functor `DiscreteQuotient X ⥤ Fintype` whose limit is isomorphic to `X`. -/
 def fintypeDiagram : DiscreteQuotient X ⥤ FintypeCat where
-  obj S := @FintypeCat.of S (Fintype.ofFinite S)
-  map f := DiscreteQuotient.ofLE f.le
-  -- Porting note: `map_comp` used to be proved by default by `cat_disch`.
-  -- once `cat_disch` can prove this again, remove the entire `map_comp` here.
-  map_comp _ _ := by funext; cat_disch
+  obj S := ↧S
+  map f := FintypeCat.homMk (DiscreteQuotient.ofLE f.le)
 
 /-- An abbreviation for `X.fintypeDiagram ⋙ FintypeCat.toProfinite`. -/
 abbrev diagram : DiscreteQuotient X ⥤ Profinite :=
@@ -61,6 +56,7 @@ def asLimitCone : CategoryTheory.Limits.Cone X.diagram :=
     π := { app := fun S => CompHausLike.ofHom (Y := X.diagram.obj S) _
             ⟨S.proj, IsLocallyConstant.continuous (S.proj_isLocallyConstant)⟩ } }
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance isIso_asLimitCone_lift : IsIso ((limitConeIsLimit.{u, u} X.diagram).lift X.asLimitCone) :=
   CompHausLike.isIso_of_bijective _
     (by
@@ -77,9 +73,9 @@ instance isIso_asLimitCone_lift : IsIso ((limitConeIsLimit.{u, u} X.diagram).lif
         apply funext
         rintro S
         -- Porting note: end replacement block
-        apply hb
-    )
+        apply hb)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between `X` and the explicit limit of `X.diagram`,
 induced by lifting `X.asLimitCone`.
 -/
@@ -90,7 +86,7 @@ def isoAsLimitConeLift : X ≅ (limitCone.{u, u} X.diagram).pt :=
 The underlying isomorphism is defeq to `X.isoAsLimitConeLift`.
 -/
 def asLimitConeIso : X.asLimitCone ≅ limitCone.{u, u} _ :=
-  Limits.Cones.ext (isoAsLimitConeLift _) fun _ => rfl
+  Limits.Cone.ext (isoAsLimitConeLift _) fun _ => rfl
 
 /-- `X.asLimitCone` is indeed a limit cone. -/
 def asLimit : CategoryTheory.Limits.IsLimit X.asLimitCone :=

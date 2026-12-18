@@ -1,26 +1,29 @@
 import Lake
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Lake DSL
 
 /-!
-## Mathlib dependencies on upstream projects
+# Mathlib dependencies on upstream projects
 -/
 
 require "leanprover-community" / "batteries" @ git "main"
 require "leanprover-community" / "Qq" @ git "master"
+
 require "leanprover-community" / "aesop" @ git "master"
-require "leanprover-community" / "proofwidgets" @ git "v0.0.84" -- ProofWidgets should always be pinned to a specific version
+require "leanprover-community" / "proofwidgets" @ git "main"
   with NameMap.empty.insert `errorOnBuild
-    "ProofWidgets not up-to-date. \
-    Please run `lake exe cache get` to fetch the latest ProofWidgets. \
-    If this does not work, report your issue on the Lean Zulip."
+    "ProofWidgets failed to reuse pre-built JS code. \
+    Please report this issue on the Lean Zulip."
 require "leanprover-community" / "importGraph" @ git "main"
 require "leanprover-community" / "LeanSearchClient" @ git "main"
 require "leanprover-community" / "plausible" @ git "main"
 
 
 /-!
-## Options for building mathlib
+# Options for building mathlib
 -/
 
 /-- These options are used as `leanOptions`, prefixed by `` `weak``, so that
@@ -32,35 +35,43 @@ abbrev mathlibOnlyLinters : Array LeanOption := #[
   ⟨`linter.style.header, true⟩,
   ⟨`linter.checkInitImports, true⟩,
   ⟨`linter.allScriptsDocumented, true⟩,
-  ⟨`linter.pythonStyle, true⟩,
   ⟨`linter.style.longFile, .ofNat 1500⟩,
   -- ⟨`linter.nightlyRegressionSet, true⟩,
   -- `latest_import.yml` uses this comment: if you edit it, make sure that the workflow still works
 ]
 
 /-- These options are passed as `leanOptions` to building mathlib, as well as the
-`Archive` and `Counterexamples`. (`tests` omits the first two options.) -/
+`Archive` and `Counterexamples`. -/
 abbrev mathlibLeanOptions := #[
     ⟨`pp.unicode.fun, true⟩, -- pretty-prints `fun a ↦ b`
     ⟨`autoImplicit, false⟩,
-    ⟨`experimental.module, true⟩,
-    -- Enforcing the module system's restrictions on using private declarations in public contexts
-    -- will require further API changes specific to the respective usage, so we disable these checks
-    -- for now until they can be addressed one by one.
-    ⟨`backward.privateInPublic, true⟩,
-    -- We disable the many warnings for now; this can be switched locally to work on the offenders.
-    ⟨`backward.privateInPublic.warn, false⟩,
-    -- Similarly, enforcing that tactic blocks embedded in terms are elaborated in the private scope
-    -- can affect type inference, which breaks in multiple places and should be fixed separately.
-    -- Note that this should be fixed first such that access to private declarations in such proofs
-    -- is allowed even when disabling `backward.privateInPublic`.
-    ⟨`backward.proofsInPublic, true⟩,
-    ⟨`maxSynthPendingDepth, .ofNat 3⟩
+    ⟨`maxSynthPendingDepth, .ofNat 3⟩,
+    ⟨`weak.linter.unreachableTactic, false⟩, -- superseded by the unused tactic linter
+    ⟨`weak.linter.unnecessarySeqFocus, false⟩, -- superseded by the unused tactic linter
+    ⟨`doc.verso, true⟩, -- docs are written in Verso by default
+    ⟨`doc.verso.suggestions, false⟩,
   ] ++ -- options that are used in `lake build`
     mathlibOnlyLinters.map fun s ↦ { s with name := `weak ++ s.name }
 
+/-- These options are passed as `leanOptions` when building `MathlibTest`. We don't use the typical
+mathlib options in order to simulate the default downstream environment. -/
+abbrev mathlibTestOptions : Array LeanOption := #[
+    ⟨`pp.mvars.anonymous, false⟩ -- test stability: pretty-print `?m.37` as `?_`
+  ]
+
 package mathlib where
   testDriver := "MathlibTest"
+  lintDriver := "batteries/runLinter"
+  lintDriverArgs := #["Mathlib"]
+  -- Run the builtin linting steps in addition to the `lintDriver` set above.
+  builtinLint := true
+  -- A version of Mathlib only supports the toolchain it is built with.
+  fixedToolchain := true
+  -- Mathlib oleans are built on Linux CI and used across platforms.
+  platformIndependent := true
+  -- Mathlib currently expects artifacts to be in the build directory.
+  restoreAllArtifacts := true
+  requiresModuleSystem := true
   -- These are additional settings which do not affect the lake hash,
   -- so they can be enabled in CI and disabled locally or vice versa.
   -- Warning: Do not put any options here that actually change the olean files,
@@ -68,7 +79,7 @@ package mathlib where
   -- weakLeanArgs := #[]
 
 /-!
-## Mathlib libraries
+# Mathlib libraries
 -/
 
 @[default_target]
@@ -76,14 +87,18 @@ lean_lib Mathlib where
   -- Enforce Mathlib's default linters and style options.
   leanOptions := mathlibLeanOptions
 
--- NB. When adding further libraries, check if they should be excluded from `getLeanLibs` in
--- `scripts/mk_all.lean`.
-lean_lib Cache
-lean_lib LongestPole
+-- NB. When adding further libraries, check if they should be excluded from Mathlib's `mk_all`
+-- config in `scripts/mk_all.lean`.
+lean_lib Cache where
+  globs := #[`Cache.+]
+  -- The `Cache` modules do not use the module system, but they import each other and thus
+  -- the `requiresModuleSystem` package option set above.
+  allowNonModules := true
 
 lean_lib MathlibTest where
-  globs := #[.submodules `MathlibTest]
-  leanOptions := #[⟨`experimental.module, true⟩]
+  globs := #[`MathlibTest.+]
+  leanOptions := mathlibTestOptions
+  allowNonModules := true
 
 lean_lib Archive where
   leanOptions := mathlibLeanOptions
@@ -91,12 +106,25 @@ lean_lib Archive where
 lean_lib Counterexamples where
   leanOptions := mathlibLeanOptions
 
+/-- Wanted statements: `Wanted/X/Y/Z.lean` contains the `proof_wanted` statements
+corresponding to `Mathlib/X/Y/Z.lean`. Each file carries a copyright header naming the
+author of the original statements, but beyond that contains only imports, context setup
+(`open`/`namespace`/`variable`) and `proof_wanted` statements; in particular there are no
+module docstrings, so the header style linter is disabled.
+`proof_wanted` elaborates to a `private` placeholder declaration, so every module here
+consists solely of private declarations; the `privateModule` linter is disabled accordingly
+(neither `@[expose] public section` nor a `public` modifier suppresses it, since the
+placeholder is unconditionally `private`). -/
+lean_lib Wanted where
+  leanOptions := mathlibLeanOptions.push ⟨`weak.linter.style.header, false⟩
+    |>.push ⟨`weak.linter.privateModule, false⟩
+
 /-- Additional documentation in the form of modules that only contain module docstrings. -/
 lean_lib docs where
   roots := #[`docs]
 
 /-!
-## Executables provided by Mathlib
+# Executables provided by Mathlib
 -/
 
 /--
@@ -112,6 +140,17 @@ lean_exe autolabel where
 /-- `lake exe cache get` retrieves precompiled `.olean` files from a central server. -/
 lean_exe cache where
   root := `Cache.Main
+  -- Service lookup loads the workspace, which can evaluate Lean lakefiles.
+  supportInterpreter := true
+  -- As for `lean_lib Cache`: the root does not use the module system either, and the
+  -- executable's configuration does not inherit the library's.
+  allowNonModules := true
+
+/-- `lake exe cache-test` runs the cache tool's unit tests (container URL
+construction, per-repo trust-ordered allowlist, `--cache-from` parsing).
+Runnable standalone — does not require building Mathlib or `MathlibTest`. -/
+lean_exe «cache-test» where
+  root := `Cache.Test
 
 /-- `lake exe check-yaml` verifies that all declarations referred to in `docs/*.yaml` files exist. -/
 lean_exe «check-yaml» where
@@ -122,54 +161,35 @@ lean_exe «check-yaml» where
 lean_exe mk_all where
   srcDir := "scripts"
   supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
 
 /-- `lake exe lint-style` runs text-based style linters. -/
 lean_exe «lint-style» where
   srcDir := "scripts"
   supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
+  -- TODO: modulise this script, so remove the need for this option
+  allowNonModules := true
 
 /-- `lake exe check-title-labels` checks if a PR title obeys some basic formatting requirements.
 Currently, these checks are quite lenient, but could be made stricter in the future. -/
-lean_exe «check_title_labels» where
+lean_exe «check-title-labels» where
   srcDir := "scripts"
 
-/--
-`lake exe pole` queries radar for build times for the current commit,
-and then calculates the longest pole
-(i.e. the sequence of files you would be waiting for during a infinite parallelism build).
--/
-lean_exe pole where
-  root := `LongestPole.Main
-  supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
-
-/--
-`lake exe unused module_1 ... module_n` will analyze unused transitive imports in a given sequence.
-The script expects the sequence to be in "reverse order", i.e. files imported later in `Mathlib` should
-come earlier in the sequence.
-
-Outputs a markdown file (called  `unused.md` by default) and a number of `lake exe graph` commands
-highlighting particular ranges of transitively unused imports.
-
-Typically this should be run via `scripts/unused_in_pole.sh`.
--/
-lean_exe unused where
-  root := `LongestPole.Unused
-  supportInterpreter := true
-  -- Executables which import `Lake` must set `-lLake`.
-  weakLinkArgs := #["-lLake"]
+/-- `lake exe nightly-testing-checklist` reports nightly-testing branch status. -/
+lean_exe «nightly-testing-checklist» where
+  srcDir := "scripts"
 
 lean_exe mathlib_test_executable where
   root := `MathlibTest.MathlibTestExecutable
 
 /-!
-## Other configuration
+# Other configuration
 -/
+
+/-- Lake's cache that mathlib CI publishes. `lake exe cache get --lake-cache` resolves this
+service and names it in the mappings, so `lake build` uses the same artifact endpoint. -/
+cache_service «mathlib-lakecache» :=
+  CacheService.downloadService "https://lakecache.mathlib.org/artifacts"
+    "https://lakecache.mathlib.org/revisions"
 
 /--
 When a package depending on Mathlib updates its dependencies,

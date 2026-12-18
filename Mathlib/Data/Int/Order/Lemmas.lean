@@ -15,13 +15,13 @@ They are separated by now to minimize the porting requirements for tactics durin
 mathlib4. Please feel free to reorganize these two files.
 -/
 
-@[expose] public section
+public section
 
 open Function Nat
 
 namespace Int
 
-/-! ### nat abs -/
+/-! ## nat abs -/
 
 theorem natAbs_eq_iff_mul_self_eq {a b : ℤ} : a.natAbs = b.natAbs ↔ a * a = b * b := by
   rw [← abs_eq_iff_mul_self_eq, abs_eq_natAbs, abs_eq_natAbs]
@@ -35,7 +35,7 @@ theorem natAbs_le_iff_mul_self_le {a b : ℤ} : a.natAbs ≤ b.natAbs ↔ a * a 
   rw [← abs_le_iff_mul_self_le, abs_eq_natAbs, abs_eq_natAbs]
   exact Int.ofNat_le.symm
 
-/-! ### Integer sqrt -/
+/-! ## Integer sqrt -/
 
 theorem abs_le_sqrt {a b : ℤ} (hn : 0 ≤ b) :
     |a| ≤ b.sqrt ↔ a * a ≤ b := by

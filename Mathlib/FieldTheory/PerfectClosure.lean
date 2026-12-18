@@ -5,49 +5,45 @@ Authors: Kenny Lau, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.FieldTheory.Perfect
-public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
-
 # The perfect closure of a characteristic `p` ring
 
 ## Main definitions
 
-- `PerfectClosure`: the perfect closure of a characteristic `p` ring, which is the smallest
+* `PerfectClosure`: the perfect closure of a characteristic `p` ring, which is the smallest
   extension that makes frobenius surjective.
 
-- `PerfectClosure.mk K p (n, x)`: for `n : ℕ` and `x : K` this is `x ^ (p ^ -n)` viewed as
+* `PerfectClosure.mk K p (n, x)`: for `n : ℕ` and `x : K` this is `x ^ (p ^ -n)` viewed as
   an element of `PerfectClosure K p`. Every element of `PerfectClosure K p` is of this form
   (`PerfectClosure.mk_surjective`).
 
-- `PerfectClosure.of`: the structure map from `K` to `PerfectClosure K p`.
+* `PerfectClosure.of`: the structure map from `K` to `PerfectClosure K p`.
 
-- `PerfectClosure.lift`: given a ring `K` of characteristic `p` and a perfect ring `L` of the same
+* `PerfectClosure.lift`: given a ring `K` of characteristic `p` and a perfect ring `L` of the same
   characteristic, any homomorphism `K →+* L` can be lifted to `PerfectClosure K p`.
 
 ## Main results
 
-- `PerfectClosure.induction_on`: to prove a result for all elements of the perfect closure, one only
+* `PerfectClosure.induction_on`: to prove a result for all elements of the perfect closure, one only
   needs to prove it for all elements of the form `x ^ (p ^ -n)`.
 
-- `PerfectClosure.mk_mul_mk`, `PerfectClosure.one_def`, `PerfectClosure.mk_add_mk`,
+* `PerfectClosure.mk_mul_mk`, `PerfectClosure.one_def`, `PerfectClosure.mk_add_mk`,
   `PerfectClosure.neg_mk`, `PerfectClosure.zero_def`, `PerfectClosure.mk_zero_zero`,
   `PerfectClosure.mk_zero`, `PerfectClosure.mk_inv`, `PerfectClosure.mk_pow`:
   how to do multiplication, addition, etc. on elements of form `x ^ (p ^ -n)`.
 
-- `PerfectClosure.mk_eq_iff`: when does `x ^ (p ^ -n)` equal.
+* `PerfectClosure.mk_eq_iff`: when does `x ^ (p ^ -n)` equal.
 
-- `PerfectClosure.eq_iff`: same as `PerfectClosure.mk_eq_iff` but with additional assumption that
+* `PerfectClosure.eq_iff`: same as `PerfectClosure.mk_eq_iff` but with additional assumption that
   `K` being reduced, hence gives a simpler criterion.
 
-- `PerfectClosure.instPerfectRing`: `PerfectClosure K p` is a perfect ring.
+* `PerfectClosure.instPerfectRing`: `PerfectClosure K p` is a perfect ring.
 
 ## Tags
 
 perfect ring, perfect closure
-
 -/
 
 @[expose] public section
@@ -114,6 +110,7 @@ theorem induction_on (x : PerfectClosure K p) {q : PerfectClosure K p → Prop}
 
 variable (K p)
 
+set_option backward.privateInPublic true in
 private theorem mul_aux_left (x1 x2 y : ℕ × K) (H : R K p x1 x2) :
     mk K p (x1.1 + y.1, (frobenius K p)^[y.1] x1.2 * (frobenius K p)^[x1.1] y.2) =
       mk K p (x2.1 + y.1, (frobenius K p)^[y.1] x2.2 * (frobenius K p)^[x2.1] y.2) :=
@@ -124,6 +121,7 @@ private theorem mul_aux_left (x1 x2 y : ℕ × K) (H : R K p x1 x2) :
         Nat.succ_add]
       apply R.intro
 
+set_option backward.privateInPublic true in
 private theorem mul_aux_right (x y1 y2 : ℕ × K) (H : R K p y1 y2) :
     mk K p (x.1 + y1.1, (frobenius K p)^[y1.1] x.2 * (frobenius K p)^[x.1] y1.2) =
       mk K p (x.1 + y2.1, (frobenius K p)^[y2.1] x.2 * (frobenius K p)^[x.1] y2.2) :=
@@ -133,6 +131,8 @@ private theorem mul_aux_right (x y1 y2 : ℕ × K) (H : R K p y1 y2) :
       rw [← iterate_succ_apply, iterate_succ_apply', iterate_succ_apply', ← map_mul]
       apply R.intro
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 instance instMul : Mul (PerfectClosure K p) :=
   ⟨Quot.lift
       (fun x : ℕ × K =>
@@ -161,16 +161,16 @@ instance instCommMonoid : CommMonoid (PerfectClosure K p) :=
     one := mk K p (0, 1)
     one_mul := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
-        congr_arg (Quot.mk _) <| by
-          simp only [iterate_map_one, iterate_zero_apply, one_mul, zero_add]
+        congr(Quot.mk _ $(by
+          simp only [iterate_map_one, iterate_zero_apply, one_mul, zero_add]))
     mul_one := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
-        congr_arg (Quot.mk _) <| by
-          simp only [iterate_map_one, iterate_zero_apply, mul_one, add_zero]
+        congr(Quot.mk _ $(by
+          simp only [iterate_map_one, iterate_zero_apply, mul_one, add_zero]))
     mul_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ =>
-          congr_arg (Quot.mk _) <| by simp only [add_comm, mul_comm] }
+          congr(Quot.mk _ $(by simp only [add_comm, mul_comm])) }
 
 theorem one_def : (1 : PerfectClosure K p) = mk K p (0, 1) :=
   rfl
@@ -178,6 +178,7 @@ theorem one_def : (1 : PerfectClosure K p) = mk K p (0, 1) :=
 instance instInhabited : Inhabited (PerfectClosure K p) :=
   ⟨1⟩
 
+set_option backward.privateInPublic true in
 private theorem add_aux_left (x1 x2 y : ℕ × K) (H : R K p x1 x2) :
     mk K p (x1.1 + y.1, (frobenius K p)^[y.1] x1.2 + (frobenius K p)^[x1.1] y.2) =
       mk K p (x2.1 + y.1, (frobenius K p)^[y.1] x2.2 + (frobenius K p)^[x2.1] y.2) :=
@@ -188,6 +189,7 @@ private theorem add_aux_left (x1 x2 y : ℕ × K) (H : R K p x1 x2) :
         Nat.succ_add]
       apply R.intro
 
+set_option backward.privateInPublic true in
 private theorem add_aux_right (x y1 y2 : ℕ × K) (H : R K p y1 y2) :
     mk K p (x.1 + y1.1, (frobenius K p)^[y1.1] x.2 + (frobenius K p)^[x.1] y1.2) =
       mk K p (x.1 + y2.1, (frobenius K p)^[y2.1] x.2 + (frobenius K p)^[x.1] y2.2) :=
@@ -197,6 +199,8 @@ private theorem add_aux_right (x y1 y2 : ℕ × K) (H : R K p y1 y2) :
       rw [← iterate_succ_apply, iterate_succ_apply', iterate_succ_apply', ← map_add]
       apply R.intro
 
+set_option backward.privateInPublic true in
+set_option backward.privateInPublic.warn false in
 instance instAdd : Add (PerfectClosure K p) :=
   ⟨Quot.lift
       (fun x : ℕ × K =>
@@ -265,19 +269,19 @@ instance instAddCommGroup : AddCommGroup (PerfectClosure K p) :=
             simp only [iterate_map_add, ← iterate_add_apply, add_assoc, add_comm s _]
     zero_add := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
-        congr_arg (Quot.mk _) <| by
-          simp only [iterate_map_zero, iterate_zero_apply, zero_add]
+        congr(Quot.mk _ $(by
+          simp only [iterate_map_zero, iterate_zero_apply, zero_add]))
     add_zero := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
-        congr_arg (Quot.mk _) <| by
-          simp only [iterate_map_zero, iterate_zero_apply, add_zero]
+        congr(Quot.mk _ $(by
+          simp only [iterate_map_zero, iterate_zero_apply, add_zero]))
     sub_eq_add_neg := fun _ _ => rfl
     neg_add_cancel := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ => by
         simp only [quot_mk_eq_mk, neg_mk, mk_add_mk, iterate_map_neg, neg_add_cancel, mk_zero_right]
     add_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
-        Quot.inductionOn f fun ⟨n, y⟩ => congr_arg (Quot.mk _) <| by simp only [add_comm]
+        Quot.inductionOn f fun ⟨n, y⟩ => congr(Quot.mk _ $(by simp only [add_comm]))
     nsmul := nsmulRec
     zsmul := zsmulRec }
 
@@ -316,7 +320,7 @@ theorem mk_eq_iff (x y : ℕ × K) :
   · intro H
     replace H := Quot.eqvGen_exact H
     induction H with
-    | rel x y H => obtain ⟨n, x⟩ := H; exact ⟨0, rfl⟩
+    | rel x y H => obtain ⟨n, x⟩ := H; exact ⟨0, Function.iterate_succ_apply _ _ _⟩
     | refl H => exact ⟨0, rfl⟩
     | symm x y H ih => obtain ⟨w, ih⟩ := ih; exact ⟨w, ih.symm⟩
     | trans x y z H1 H2 ih1 ih2 =>
@@ -399,6 +403,7 @@ instance instReduced : IsReduced (PerfectClosure K p) where
 
 instance instPerfectRing : PerfectRing (PerfectClosure K p) p where
   bijective_frobenius := by
+    simp_rw [← frobenius_def]
     let f : PerfectClosure K p → PerfectClosure K p := fun e ↦
       liftOn e (fun x => mk K p (x.1 + 1, x.2)) fun x y H =>
       match x, y, H with
@@ -451,7 +456,7 @@ end Ring
 theorem eq_iff [CommRing K] [IsReduced K] (p : ℕ) [Fact p.Prime] [CharP K p] (x y : ℕ × K) :
     mk K p x = mk K p y ↔ (frobenius K p)^[y.1] x.2 = (frobenius K p)^[x.1] y.2 :=
   (mk_eq_iff K p x y).trans
-    ⟨fun ⟨z, H⟩ => (frobenius_inj K p).iterate z <| by simpa only [add_comm, iterate_add] using H,
+    ⟨fun ⟨z, H⟩ => (frobenius_inj K p).iterate z <| by simpa only [add_comm, iterate_add] using! H,
       fun H => ⟨0, H⟩⟩
 
 instance [CommRing K] [IsReduced K] (p : ℕ) [Fact p.Prime] [CharP K p] [Nontrivial K] :
@@ -482,9 +487,9 @@ instance instDivisionRing : DivisionRing (PerfectClosure K p) where
     refine (eq_iff K p _ _).2 ?_
     simp only [iterate_map_one, iterate_map_zero, iterate_zero_apply, ← iterate_map_mul] at this ⊢
     rw [mul_inv_cancel₀ this, iterate_map_one]
-  inv_zero := congr_arg (Quot.mk (R K p)) (by rw [inv_zero])
+  inv_zero := congr(Quot.mk (R K p) $(by rw [inv_zero]))
   nnqsmul := _
-  nnqsmul_def := fun _ _  => rfl
+  nnqsmul_def := fun _ _ => rfl
   qsmul := _
   qsmul_def := fun _ _ => rfl
 

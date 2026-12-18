@@ -15,6 +15,7 @@ The definition of Lie algebras uses the `Bracket` typeclass for multiplication w
 separate `Mul` typeclass used for general algebras.
 
 It is useful to have a special typeclass for Lie algebras because:
+
 * it enables us to use the traditional notation `⁅x, y⁆` for the Lie multiplication,
 * associative algebras carry a natural Lie algebra structure via the ring commutator and so we
   need them to carry both `Mul` and `Bracket` simultaneously,
@@ -36,18 +37,21 @@ lie algebra, non-unital, non-associative
 
 @[expose] public section
 
-
 universe u v w
 
 variable (R : Type u) (L : Type v) [CommRing R] [LieRing L] [LieAlgebra R L]
 
-/-- Type synonym for turning a `LieRing` into a `NonUnitalNonAssocRing`.
+/--
+Type synonym for turning a `LieRing` into a `NonUnitalNonAssocRing`.
 
 A `LieRing` can be regarded as a `NonUnitalNonAssocRing` by turning its
-`Bracket` (denoted `⁅, ⁆`) into a `Mul` (denoted `*`). -/
+`Bracket` (denoted `⁅, ⁆`) into a `Mul` (denoted `*`).
+-/
 def CommutatorRing (L : Type v) : Type v := L
 
-instance : NonUnitalNonAssocRing (CommutatorRing L) := LieRing.toNonUnitalNonAssocRing L
+instance : NonUnitalNonAssocRing (CommutatorRing L) :=
+  have := LieRing.toNonUnitalNonAssocRing L
+  inferInstanceAs <| NonUnitalNonAssocRing L
 
 namespace LieAlgebra
 
@@ -55,13 +59,14 @@ instance (L : Type v) [Nonempty L] : Nonempty (CommutatorRing L) := ‹Nonempty 
 
 instance (L : Type v) [Inhabited L] : Inhabited (CommutatorRing L) := ‹Inhabited L›
 
-instance : LieRing (CommutatorRing L) := show LieRing L by infer_instance
+instance : LieRing (CommutatorRing L) := inferInstanceAs <| LieRing L
 
-instance : LieAlgebra R (CommutatorRing L) := show LieAlgebra R L by infer_instance
+instance : LieAlgebra R (CommutatorRing L) := inferInstanceAs <| LieAlgebra R L
 
 /-- Regarding the `LieRing` of a `LieAlgebra` as a `NonUnitalNonAssocRing`, we can
 reinterpret the `smul_lie` law as an `IsScalarTower`. -/
-instance isScalarTower : IsScalarTower R (CommutatorRing L) (CommutatorRing L) := ⟨smul_lie⟩
+instance isScalarTower : IsScalarTower R (CommutatorRing L) (CommutatorRing L) :=
+  ⟨smul_lie (L := L) (M := L)⟩
 
 /-- Regarding the `LieRing` of a `LieAlgebra` as a `NonUnitalNonAssocRing`, we can
 reinterpret the `lie_smul` law as an `SMulCommClass`. -/
@@ -77,7 +82,7 @@ variable {L₂ : Type w} [LieRing L₂] [LieAlgebra R L₂]
 
 /-- Regarding the `LieRing` of a `LieAlgebra` as a `NonUnitalNonAssocRing`, we can
 regard a `LieHom` as a `NonUnitalAlgHom`. -/
-@[simps]
+@[simps toFun]
 def toNonUnitalAlgHom (f : L →ₗ⁅R⁆ L₂) : CommutatorRing L →ₙₐ[R] CommutatorRing L₂ :=
   { f with
     toFun := f

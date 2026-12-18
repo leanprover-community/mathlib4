@@ -7,6 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import Mathlib.CategoryTheory.Sites.Precoverage
+public import Mathlib.Data.Set.Lattice.Bounded
 
 /-!
 # Grothendieck pretopologies
@@ -26,13 +27,12 @@ coverage, pretopology, site
 
 ## References
 
-* [nLab, *Grothendieck pretopology*](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
-* [Stacks, *00VG*](https://stacks.math.columbia.edu/tag/00VG)
+* [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -57,10 +57,10 @@ three axioms:
 In some sense, a pretopology can be seen as Grothendieck topology with weaker saturation conditions,
 in that each covering is not necessarily downward closed.
 
-See: https://ncatlab.org/nlab/show/Grothendieck+pretopology or [MM92] Chapter III,
-Section 2, Definition 2. -/
+See {url}`https://ncatlab.org/nlab/show/Grothendieck+pretopology` or
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Definition 2. -/
 @[ext, stacks 00VH "Note that Stacks calls a category together with a pretopology a site,
-and [MM92] calls this a basis for a topology."]
+and Mac Lane and Moerdijk (1992) call this a basis for a topology."]
 structure Pretopology extends Precoverage C where
   /-- For all `X : C`, the coverings of `X` (sets of families of morphisms with target `X`) -/
   has_isos : ∀ ⦃X Y⦄ (f : Y ⟶ X) [IsIso f], Presieve.singleton f ∈ coverings X
@@ -106,11 +106,11 @@ variable {C}
 /-- A pretopology `K` can be completed to a Grothendieck topology `J` by declaring a sieve to be
 `J`-covering if it contains a family in `K`.
 
-See also [MM92] Chapter III, Section 2, Equation (2).
+See also {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equation (2).
 -/
 @[stacks 00ZC]
 def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
-  sieves X S := ∃ R ∈ K X, R ≤ (S : Presieve _)
+  sieves X := {S | ∃ R ∈ K X, R ≤ (S : Presieve _)}
   top_mem' _ := ⟨Presieve.singleton (𝟙 _), K.has_isos _, fun _ _ _ => ⟨⟩⟩
   pullback_stable' X Y S g := by
     rintro ⟨R, hR, RS⟩
@@ -121,9 +121,9 @@ def toGrothendieck (K : Pretopology C) : GrothendieckTopology C where
   transitive' := by
     rintro X S ⟨R', hR', RS⟩ R t
     choose t₁ t₂ t₃ using t
-    refine ⟨_, K.transitive _ _ hR' fun _ f hf => t₂ (RS _ hf), ?_⟩
+    refine ⟨_, K.transitive _ _ hR' fun _ f hf => t₂ (RS _ _ hf), ?_⟩
     rintro Y _ ⟨Z, g, f, hg, hf, rfl⟩
-    apply t₃ (RS _ hg) _ hf
+    apply t₃ (RS _ _ hg) _ _ hf
 
 theorem mem_toGrothendieck (K : Pretopology C) (X S) :
     S ∈ toGrothendieck K X ↔ ∃ R ∈ K X, R ≤ (S : Presieve X) :=
@@ -134,7 +134,7 @@ end Pretopology
 variable {C} in
 /-- The largest pretopology generating the given Grothendieck topology.
 
-See [MM92] Chapter III, Section 2, Equations (3,4).
+See {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], Chapter III, Section 2, Equations (3,4).
 -/
 def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopology C where
   coverings X := {R | Sieve.generate R ∈ J X}
@@ -149,9 +149,6 @@ def GrothendieckTopology.toPretopology (J : GrothendieckTopology C) : Pretopolog
     apply J.superset_covering _ (hTi _ hf)
     rintro Y g ⟨W, h, g, hg, rfl⟩
     exact ⟨_, h, _, ⟨_, _, _, hf, hg, rfl⟩, by simp⟩
-
-@[deprecated (since := "2025-09-19")]
-alias Pretopology.ofGrothendieck := GrothendieckTopology.toPretopology
 
 /-- We have a Galois insertion from pretopologies to Grothendieck topologies. -/
 def Pretopology.gi : GaloisInsertion
@@ -171,9 +168,6 @@ lemma GrothendieckTopology.mem_toPretopology (t : GrothendieckTopology C) {X : C
     S ∈ t.toPretopology X ↔ Sieve.generate S ∈ t X :=
   Iff.rfl
 
-@[deprecated (since := "2025-09-19")]
-alias Pretopology.mem_ofGrothendieck := GrothendieckTopology.mem_toPretopology
-
 namespace Pretopology
 
 /--
@@ -181,7 +175,7 @@ The trivial pretopology, in which the coverings are exactly singleton isomorphis
 also known as the indiscrete, coarse, or chaotic topology. -/
 @[stacks 07GE]
 def trivial : Pretopology C where
-  coverings X S := ∃ (Y : _) (f : Y ⟶ X) (_ : IsIso f), S = Presieve.singleton f
+  coverings X := {S | ∃ (Y : _) (f : Y ⟶ X) (_ : IsIso f), S = Presieve.singleton f}
   has_isos _ _ _ i := ⟨_, _, i, rfl⟩
   pullbacks X Y f S := by
     rintro ⟨Z, g, i, rfl⟩
@@ -199,9 +193,8 @@ def trivial : Pretopology C where
     · infer_instance
     -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11041): the next four lines were just "ext (W k)"
     apply funext
-    rintro W
-    apply Set.ext
-    rintro k
+    intro W
+    ext K
     constructor
     · rintro ⟨V, h, k, ⟨_⟩, hh, rfl⟩
       rw [hTi] at hh
@@ -221,6 +214,10 @@ instance orderBot : OrderBot (Pretopology C) where
 /-- The trivial pretopology induces the trivial Grothendieck topology. -/
 theorem toGrothendieck_bot : toGrothendieck (C := C) ⊥ = ⊥ :=
   (gi C).gc.l_bot
+
+@[gcongr]
+lemma toGrothendieck_mono {J K : Pretopology C} (h : J ≤ K) : J.toGrothendieck ≤ K.toGrothendieck :=
+  fun _ _ ⟨R, hR, hle⟩ ↦ ⟨R, h _ hR, hle⟩
 
 instance : InfSet (Pretopology C) where
   sInf T := {
