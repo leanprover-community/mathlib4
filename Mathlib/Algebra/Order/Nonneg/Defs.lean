@@ -71,6 +71,7 @@ protected lemma «exists» {p : Nonneg α → Prop} : (∃ a, p a) ↔ ∃ x hx,
 end Nonneg
 
 /-- The type of positive elements of `α`. -/
+@[ext]
 structure Pos (α : Type*) [Zero α] [LT α] where
   /-- The underlying element. -/
   val : α
@@ -90,12 +91,10 @@ instance : CoeOut (Pos α) α := ⟨val⟩
 
 @[simp] lemma mk_val (a : Pos α) : (⟨a.val, a.val_pos⟩ : Pos α) = a := rfl
 
+lemma val_injective : Function.Injective (val : Pos α → α) := fun _ _ ↦ Pos.ext
+
 @[simp, norm_cast] lemma val_inj : (a : α) = b ↔ a = b :=
-  ⟨fun h ↦ by cases a; cases b; cases h; rfl, congrArg val⟩
-
-protected lemma ext {a b : Pos α} (val : a.val = b.val) : a = b := val_inj.mp val
-
-protected lemma ext_iff : a = b ↔ a.val = b.val := val_inj.symm
+  ⟨fun h ↦ val_injective h, congrArg val⟩
 
 @[norm_cast] lemma val_ne_val : (a : α) ≠ b ↔ a ≠ b := not_congr val_inj
 

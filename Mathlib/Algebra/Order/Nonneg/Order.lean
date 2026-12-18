@@ -76,11 +76,6 @@ open Lean.PrettyPrinter.Delaborator in
 by `delabStructureInstance`. -/
 @[app_delab mk] meta def delabMk : Delab := delabApp
 
-attribute [ext (iff := false)] Pos.ext
-
-lemma val_injective [Zero α] [LT α] : Function.Injective (val : Pos α → α) :=
-  fun _ _ ↦ Pos.ext
-
 section Preorder
 variable [Zero α] [Preorder α] {a b : Pos α} {x y : α}
 
