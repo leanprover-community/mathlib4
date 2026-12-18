@@ -282,6 +282,8 @@ theorem Obj.ind {motive : F α → Prop} (mk : ∀ x, motive (Obj.mk x)) (x : F 
   Quotient.ind mk x
 
 variable {F} in
+/-- A version of `Quotient.lift` for `QPF.Obj`. You should use this instead of `Quotient.lift`
+in order to avoid defeq abuse. -/
 @[implicit_reducible]
 def Obj.lift {β : Sort*} (f : F.P α → β) (hf : ∀ x y, F.inducedSetoid α x y → f x = f y)
     (x : F α) : β :=
