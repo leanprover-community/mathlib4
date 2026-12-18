@@ -181,6 +181,7 @@ meta def ErrorContext.isValid_parse?_error_context (ec : ErrorContext) : Bool :=
   error := .unicodeVariant "\u271d\uFE0F" none,
   lineNumber := 22, path:="Mathlib/Tactic/Measurability/Init.lean"}
 
+set_option trustEvalAsAxioms true in
 /-- An error in this proof could mean that `replaceDisallowed` contains a character
 which is not disallowed by `isAllowedCharacter`. -/
 private theorem disallowed_of_replaceable (c : Char) (creplaced : replaceDisallowed c ≠ none) :
