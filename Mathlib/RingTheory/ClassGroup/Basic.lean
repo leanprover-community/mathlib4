@@ -402,6 +402,11 @@ theorem ClassGroup.mk0_eq_one_iff [IsDedekindDomain R] {I : Ideal R} (hI : I ∈
     ClassGroup.mk0 ⟨I, hI⟩ = 1 ↔ I.IsPrincipal :=
   ClassGroup.mk_eq_one_iff.trans (coeSubmodule_isPrincipal R _)
 
+@[simp]
+theorem ClassGroup.mk0_top [IsDedekindDomain R] {h : (⊤ : Ideal R) ∈ (Ideal R)⁰} :
+    ClassGroup.mk0 ⟨⊤, h⟩ = 1 :=
+  (ClassGroup.mk0_eq_one_iff h).mpr top_isPrincipal
+
 /-- A power of the class of an ideal is trivial if and only if that power of the ideal is
 principal. -/
 theorem ClassGroup.mk0_pow_eq_one_iff [IsDedekindDomain R] {I : Ideal R}
