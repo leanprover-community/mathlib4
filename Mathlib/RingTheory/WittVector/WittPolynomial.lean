@@ -25,8 +25,8 @@ The canonical example is `WittVector p (ZMod p)`,
 which is isomorphic to the `p`-adic integers `ℤ_[p]`.
 
 An element of `WittVector p R` is represented as a sequence `ℕ → R` of elements of `R`.
-When `R` has characteristic `p`, the sequence `x = (x0, x1, x2, ...)` is thought of as
-a `p`-adic series `ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...`,
+When `R` has characteristic `p`, the sequence `x = (x₀, x₁, x₂, ...)` is thought of as
+a `p`-adic series `ω(x₀) + p * ω(x₁)^(1/p) + p^2 * ω(x₂)^(1/p^2) + ...`,
 where `ω(x)` is the Teichmüller representative of `x`.
 
 To define the ring operations on `WittVector p R`, we need to study the so-called Witt polynomials.
@@ -35,8 +35,8 @@ The `p`-adic Witt polynomials are an infinite family of multivariate polynomials
 indexed by a natural number `n`, taking values in an arbitrary ring `R`.
 The variables of these polynomials are indexed by natural numbers.
 These polynomials satisfy the property that if
-`c0 ≡ ω(x0) (mod p)`, `c1 ≡ ω(x1) (mod p)`, `c2 ≡ ω(x2) (mod p)`, ..., `cn = ω(xn) (mod p)`,
-then the `n`th `wittPolynomial` evaluated on the variables `ci`
+`c₀ ≡ ω(x₀) (mod p)`, `c₁ ≡ ω(x₁) (mod p)`, `c₂ ≡ ω(x₂) (mod p)`, ..., `cₙ = ω(xₙ) (mod p)`,
+then the `n`th `wittPolynomial` evaluated on the variables `cᵢ`
 is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 
 These polynomials are used to define the ring operations on the type of Witt vectors.
@@ -75,9 +75,9 @@ variable (R : Type*) [CommRing R]
 with respect to a prime `p` with coefficients in a commutative ring `R`.
 
 When `R` has characteristic `p`,
-if `x = ω(x0) + p * ω(x1)^(1/p) + p^2 * ω(x2)^(1/p^2) + ...` is a Witt vector,
-and `ci` is a family of variables with `ci ≡ ω(xi) (mod p)` for each `0 ≤ i ≤ n`,
-then `wittPolynomial p R n` evaluated on the variables `ci`
+if `x = ω(x₀) + p * ω(x₁)^(1/p) + p^2 * ω(x₂)^(1/p^2) + ...` is a Witt vector,
+and `cᵢ` is a family of variables with `cᵢ ≡ ω(xᵢ) (mod p)` for each `0 ≤ i ≤ n`,
+then `wittPolynomial p R n` evaluated on the variables `cᵢ`
 is congruent to `F^n(x)` modulo `p^(n+1)`, where `F` is the lift of Frobenius.
 -/
 -- this definition is only correct when `p` is prime
