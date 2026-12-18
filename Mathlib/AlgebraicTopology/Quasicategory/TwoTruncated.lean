@@ -20,7 +20,10 @@ relations, and that the left and right homotopy relations coincide.
 For a 2-truncated quasicategory `X`, we define a category `HomotopyCategory₂ X` whose
 morphisms are given by (left) homotopy classes of edges. The construction of this category
 is different from `HomotopyCategory X` in `AlgebraicTopology.SimplicialSet.HomotopyCat`:
+<<<<<<< HEAD
+=======
 
+>>>>>>> origin/sset-prod-std-simplex-3
 * `HomotopyCategory₂ X` has morphisms given by homotopy classes of edges
 * `HomotopyCategory X` has morphisms given by equivalence classes of paths in the underlying
   reflexive quiver of `X`.
@@ -358,6 +361,7 @@ Left homotopic edges represent the same morphism in the homotopy category.
 -/
 lemma HomotopicL.congr_homotopyCategory₂HomMk {f g : Edge x₀ x₁} (h : HomotopicL f g) :
     homMk f = homMk g := Quotient.sound h
+
 
 /--
 Right homotopic edges represent the same morphism in the homotopy category.

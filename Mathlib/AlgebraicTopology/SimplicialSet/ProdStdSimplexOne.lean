@@ -16,7 +16,10 @@ In this file, we define a bijection `SSet.prodStdSimplex₁.nonDegenerateEquiv`
 between `Fin (p + 1)` and the type of nondegenerate `(p + 1)`-simplices
 of `Δ[p] ⊗ Δ[1]`. We use this enumeration of the nondegenerate simplices
 in order to define a filtration `SSet.prodStdSimplex₁.filtration`
-of `Δ[p] ⊗ Δ[1]` by subcomplexes.
+of `Δ[p] ⊗ Δ[1]` by subcomplexes. This filtration is used in order to
+construct morphisms from `Δ[p] ⊗ Δ[1]` by specifying the images of
+nondegenerate simplices.
+
 -/
 
 @[expose] public section
@@ -316,6 +319,208 @@ lemma filtration.isPushout (j : Fin p) :
     simp [SimplicialObject.δ, CosimplicialObject.δ, ← dsimp% yonedaEquiv_symm_map (X := _ ⊗ _)]
   · simp
   · cat_disch
+
+lemma filtration.exists_desc
+    {X : SSet.{u}} {j : Fin (p + 1)}
+    (α : ∀ (i : Fin (p + 1)) (_ : i ≤ j), Δ[p + 1] ⟶ X)
+    (hα : ∀ (i : Fin p) (hi : i.succ ≤ j),
+      stdSimplex.δ i.succ.castSucc ≫
+        α i.castSucc (i.castSucc_le_succ.trans hi) =
+      stdSimplex.δ i.succ.castSucc ≫ α i.succ hi) :
+    ∃ (φ : (filtration j : SSet.{u}) ⟶ X),
+      ∀ (i : Fin (p + 1)) (hi : i ≤ j), ι hi ≫ φ = α i hi := by
+  induction j using Fin.induction with
+  | zero =>
+    refine ⟨(Subcomplex.eqToIso (filtration_zero p)).hom ≫
+      (stdSimplex.isoOfRepresentableBy
+        (Subcomplex.ofSimplexRepresentableBy _)).inv ≫ α 0 (by rfl), fun i hi ↦ ?_⟩
+    obtain rfl : i = 0 := le_antisymm hi bot_le
+    rw [← Category.id_comp (α 0 hi), ← Category.assoc, ← Category.assoc]
+    congr 1
+    simp [← cancel_mono (stdSimplex.isoOfRepresentableBy
+      (Subcomplex.ofSimplexRepresentableBy (nonDegenerateEquiv 0).val)).hom]
+    rfl
+  | succ j hj  =>
+    obtain ⟨β, hβ⟩ := hj (fun i hi ↦ α i (hi.trans j.castSucc_le_succ)) (fun _ _ ↦ hα _ _)
+    obtain ⟨φ, hφ₁, hφ₂⟩ := (isPushout j).exists_desc β (α j.succ (by rfl))
+      (by rw [Category.assoc, hβ, hα])
+    refine ⟨φ, fun i hi ↦ ?_⟩
+    obtain hi | rfl := hi.lt_or_eq
+    · rw [← Fin.le_castSucc_iff] at hi
+      rw [← hβ i hi, ← hφ₁]
+      rfl
+    · exact hφ₂
+
+/-- For `i : Fin (p + 1)`, this is the inclusion `Δ[p + 1] ⟶ Δ[p] ⊗ Δ[1]`
+of the `i`th nondegenerate `(p + 1)`-simplex of `Δ[p] ⊗ Δ[1]` in
+the enumeration `nonDegenerateEquiv`. -/
+noncomputable def ι (i : Fin (p + 1)) : (Δ[p + 1] : SSet.{u}) ⟶ Δ[p] ⊗ Δ[1] :=
+  yonedaEquiv.symm (nonDegenerateEquiv i)
+
+lemma ι_def (i : Fin (p + 1)) :
+    ι.{u} i = yonedaEquiv.symm (nonDegenerateEquiv i) := rfl
+
+@[reassoc (attr := simp)]
+lemma ι_fst (i : Fin (p + 1)) :
+    ι.{u} i ≫ fst _ _ = stdSimplex.σ i := rfl
+
+@[reassoc (attr := simp)]
+lemma ι_snd (i : Fin (p + 1)) :
+    ι.{u} i ≫ snd _ _ = yonedaEquiv.symm (stdSimplex.objMk₁ i.castSucc.succ) := rfl
+
+@[simp]
+lemma yonedaEquiv_ι (i : Fin (p + 1)) :
+    dsimp% yonedaEquiv (ι.{u} i) = nonDegenerateEquiv i := rfl
+
+@[simp]
+lemma yonedaEquiv_ι₀ (i : Fin (p + 1)) :
+    dsimp% (prodStdSimplex.objEquiv (yonedaEquiv (ι₀.{u})) i) = ⟨i, 0⟩ := rfl
+
+instance (i : Fin (p + 1)) : Mono (ι.{u} i) := Nonsingular.mono _
+
+@[ext]
+lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
+    (h : ∀ (i : Fin (p + 1)), ι i ≫ f = ι i ≫ g) :
+    f = g := by
+  ext ⟨⟨m⟩⟩ x
+  have hx : x ∈ (⊤ : SSet.Subcomplex _).obj _ := by simp
+  simp only [← filtration_last.{u} p, filtration, Subfunctor.iSup_obj,
+    Set.mem_iUnion, Subtype.exists, exists_prop,
+    Subcomplex.mem_ofSimplex_obj_iff] at hx
+  obtain ⟨i, _, ⟨s, rfl⟩⟩ := hx
+  exact congr(($(h i).app _).hom _)
+
+/-- In order to construct a morphism `Δ[p] ⊗ Δ[1] ⟶ X`, it suffices to provide
+a family of morphisms `α : Fin (p + 1) → (Δ[p + 1] ⟶ X)` (which correspond
+to the restrictions to the nondegenerate `p + 1`-simplices of `Δ[p] ⊗ Δ[1]`)
+and to check compatibilities on faces. -/
+lemma exists_desc
+    {X : SSet.{u}} (α : Fin (p + 1) → (Δ[p + 1] ⟶ X))
+    (hα : ∀ (i : Fin p),
+      stdSimplex.δ i.succ.castSucc ≫ α i.castSucc =
+        stdSimplex.δ i.succ.castSucc ≫ α i.succ) :
+    ∃ (φ : Δ[p] ⊗ Δ[1] ⟶ X),
+      ∀ (i : Fin (p + 1)), ι i ≫ φ = α i := by
+  obtain ⟨ψ, hψ⟩ := filtration.exists_desc (fun i hi ↦ α i) (fun i _ ↦ hα i)
+  exact ⟨(Subcomplex.topIso _).inv ≫ (Subcomplex.eqToIso (filtration_last p)).inv ≫ ψ,
+    fun i ↦ by rw [← hψ i (Fin.le_last i)]; rfl⟩
+
+@[reassoc]
+lemma δ_ι_zero :
+    stdSimplex.{u}.δ 0 ≫ ι (0 : Fin (p + 1)) = ι₁ :=
+  yonedaEquiv.injective rfl
+
+set_option backward.isDefEq.respectTransparency.types false in
+@[reassoc]
+lemma δ_ι_last :
+    stdSimplex.{u}.δ (Fin.last (p + 1)) ≫ ι (Fin.last p) = ι₀ := by
+  apply yonedaEquiv.injective
+  apply prodStdSimplex.objEquiv.injective
+  rw [stdSimplex.yonedaEquiv_δ_comp]
+  ext i : 2
+  dsimp
+  rw [prodStdSimplex.objEquiv_δ_apply]
+  ext : 1
+  · dsimp
+    rw [stdSimplex.objEquiv_symm_σ_apply]
+    simp
+  · rw [Fin.succAbove_last, prodStdSimplex.objEquiv_apply_snd]
+    dsimp
+    rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
+
+set_option backward.isDefEq.respectTransparency.types false in
+@[reassoc]
+lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
+    (hij : i ≤ j.castSucc := by grind) :
+    ι.{u} j ≫ stdSimplex.δ i ▷ Δ[1] = stdSimplex.δ i.castSucc ≫ ι j.succ := by
+  apply yonedaEquiv.injective
+  apply prodStdSimplex.objEquiv.injective
+  rw [stdSimplex.yonedaEquiv_δ_comp]
+  ext k : 2
+  dsimp
+  rw [prodStdSimplex.objEquiv_δ_apply]
+  ext : 1
+  · dsimp
+    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
+      ← stdSimplex.δ_comp_σ_of_le hij]
+    rfl
+  · dsimp
+    simp only [Category.assoc, whiskerRight_snd, ι_snd, Equiv.apply_symm_apply]
+    by_cases! hjk : j.castSucc < k
+    · rw [stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
+        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind [Fin.succAbove])]
+    · rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
+        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind [Fin.succAbove])]
+
+@[reassoc]
+lemma δ_ι_of_lt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : i < j.castSucc := by grind) :
+    stdSimplex.{u}.δ i ≫ ι j = ι (j.pred (by grind)) ≫
+      stdSimplex.δ (i.castPred (by grind)) ▷ Δ[1] := by
+  obtain ⟨j, rfl⟩ := j.eq_succ_of_ne_zero (by simpa using Fin.ne_zero_of_lt hij)
+  obtain ⟨i, rfl⟩ := i.eq_castSucc_of_ne_last (Fin.ne_last_of_lt hij)
+  rw [Fin.pred_succ, Fin.castPred_castSucc, ι_δ_whiskerRight_of_le ..]
+
+set_option backward.isDefEq.respectTransparency.types false in
+@[reassoc]
+lemma ι_δ_whiskerRight_of_gt (i : Fin (p + 2)) (j : Fin (p + 1))
+    (hij : j.castSucc < i := by grind) :
+    ι.{u} j ≫ stdSimplex.δ i ▷ Δ[1] = stdSimplex.δ i.succ ≫ ι j.castSucc := by
+  apply yonedaEquiv.injective
+  apply prodStdSimplex.objEquiv.injective
+  rw [stdSimplex.yonedaEquiv_δ_comp]
+  ext k : 2
+  dsimp
+  rw [prodStdSimplex.objEquiv_δ_apply]
+  ext : 1
+  · dsimp
+    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
+      ← stdSimplex.δ_comp_σ_of_gt hij]
+    rfl
+  · dsimp
+    simp only [Category.assoc, whiskerRight_snd, ι_snd, Equiv.apply_symm_apply]
+    by_cases! hjk : j.castSucc < k
+    · rw [stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
+        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind [Fin.succAbove])]
+    · rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
+        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind [Fin.succAbove])]
+
+@[reassoc]
+lemma δ_ι_of_gt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : j.succ < i := by grind) :
+    stdSimplex.{u}.δ i ≫ ι j = ι (j.castPred (by grind)) ≫
+      stdSimplex.δ (i.pred (by grind)) ▷ Δ[1] := by
+  rw [ι_δ_whiskerRight_of_gt _ _
+    (by rwa [← Fin.succ_lt_succ_iff, Fin.castSucc_castPred, Fin.succ_pred])]
+  simp
+
+set_option backward.isDefEq.respectTransparency.types false in
+lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
+    (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.succ) =
+      (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.castSucc) := by
+  apply prodStdSimplex.objEquiv.injective
+  ext j : 2
+  dsimp
+  simp only [prodStdSimplex.objEquiv_δ_apply]
+  ext : 1
+  · dsimp
+    rw [stdSimplex.objEquiv_symm_apply, stdSimplex.objEquiv_symm_apply]
+    exact SimplexCategory.congr_toOrderHom_apply
+      ((SimplexCategory.δ_comp_σ_self (i := i.succ)).trans
+        (SimplexCategory.δ_comp_σ_succ (i := i.castSucc)).symm) j
+  · dsimp
+    by_cases! hk : j < i.succ
+    · rw [Fin.succAbove_of_castSucc_lt _ _ (by grind),
+        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
+        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
+    · rw [Fin.succAbove_of_le_castSucc _ _ (by grind),
+        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
+        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind)]
+
+@[reassoc]
+lemma δ_succ_castSucc_ι_succ (i : Fin p) :
+    stdSimplex.{u}.δ i.castSucc.succ ≫ prodStdSimplex₁.ι i.succ =
+    stdSimplex.δ i.castSucc.succ ≫ prodStdSimplex₁.ι i.castSucc := by
+  simp only [ι_def, stdSimplex.δ_comp_yonedaEquiv_symm,
+    δ_succ_castSucc_nonDegenerateEquiv_succ]
 
 end prodStdSimplex₁
 
