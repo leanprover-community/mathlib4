@@ -122,6 +122,11 @@ theorem blockTriangularAtLevel_one_iff :
   simp only [BlockTriangularAtLevel, ← Int.le_sub_one_iff, sub_self, signedDist_nonpos_iff,
     StrictBlockTriangular]
 
+theorem blockTriangularAtLevel_diagonal [DecidableEq m] (d : m → R) (hk : k ≤ 0) :
+    (diagonal d).BlockTriangularAtLevel b k := by
+  intro i j hij
+  exact blockTriangular_diagonal d (signedDist_lt_zero_iff.mp (hij.trans_le hk))
+
 end Zero
 
 protected theorem BlockTriangularAtLevel.neg [NegZeroClass R]
