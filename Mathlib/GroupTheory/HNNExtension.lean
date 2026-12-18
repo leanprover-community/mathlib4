@@ -298,19 +298,24 @@ def consRecOn {motive : NormalWord d → Sort*} (w : NormalWord d)
     (cons : ∀ (g : G) (u : ℤˣ) (w : NormalWord d) (h1 : w.head ∈ d.set u)
       (h2 : ∀ u' ∈ Option.map Prod.fst w.toList.head?,
         w.head ∈ toSubgroup A B u → u = u'),
-      motive w → motive (cons g u w h1 h2)) : motive w := by
-  rcases w with ⟨⟨g, l, chain⟩, mem_set⟩
-  induction l generalizing g with
-  | nil => exact ofGroup _
-  | cons a l ih =>
-    exact cons g a.1
-      { head := a.2
-        toList := l
-        mem_set := fun _ _ h => mem_set _ _ (List.mem_cons_of_mem _ h),
-        chain := (List.isChain_cons.1 chain).2 }
-      (mem_set a.1 a.2 List.mem_cons_self)
-      (by simpa using (List.isChain_cons.1 chain).1)
-      (ih _ _ _)
+      motive w → motive (cons g u w h1 h2)) : motive w :=
+  go w.head w.toList w.chain w.mem_set
+where
+  /-- Auxiliary definition for `consRecOn`, by recursion on the underlying list. -/
+  go : ∀ (g : G) (l : List (ℤˣ × G))
+      (chain : l.IsChain (fun a b : ℤˣ × G => a.2 ∈ toSubgroup A B a.1 → a.1 = b.1))
+      (mem_set : ∀ (u : ℤˣ) (g : G), (u, g) ∈ l → g ∈ d.set u),
+      motive ⟨⟨g, l, chain⟩, mem_set⟩
+    | g, [], _, _ => ofGroup g
+    | g, a :: l, chain, mem_set =>
+      cons g a.1
+        { head := a.2
+          toList := l
+          mem_set := fun _ _ h => mem_set _ _ (List.mem_cons_of_mem _ h),
+          chain := (List.isChain_cons.1 chain).2 }
+        (mem_set a.1 a.2 List.mem_cons_self)
+        (by simpa using (List.isChain_cons.1 chain).1)
+        (go _ _ _ _)
 
 @[simp]
 theorem consRecOn_ofGroup {motive : NormalWord d → Sort*}

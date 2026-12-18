@@ -378,18 +378,22 @@ effectively inducting on the underlying `List`. -/
 @[elab_as_elim]
 def consRecOn {motive : Word M → Sort*} (w : Word M) (empty : motive empty)
     (cons : ∀ (i) (m : M i) (w) h1 h2, motive w → motive (cons m w h1 h2)) :
-    motive w := by
-  rcases w with ⟨w, h1, h2⟩
-  induction w with
-  | nil => exact empty
-  | cons m w ih =>
-    refine cons m.1 m.2 ⟨w, fun _ hl => h1 _ (List.mem_cons_of_mem _ hl), h2.tail⟩ ?_ ?_ (ih _ _)
-    · rw [List.isChain_cons] at h2
-      simp only [fstIdx, ne_eq, Option.map_eq_some_iff,
-        Sigma.exists, exists_and_right, exists_eq_right, not_exists]
-      intro m' hm'
-      exact h2.1 _ hm' rfl
-    · exact h1 _ List.mem_cons_self
+    motive w :=
+  go w.toList w.ne_one w.chain_ne
+where
+  /-- Auxiliary definition for `consRecOn`, by recursion on the underlying list. -/
+  go : ∀ (l : List (Σ i, M i)) (h1 : ∀ l' ∈ l, Sigma.snd l' ≠ 1)
+      (h2 : l.IsChain fun l l' => Sigma.fst l ≠ Sigma.fst l'), motive ⟨l, h1, h2⟩
+    | [], _, _ => empty
+    | m :: w, h1, h2 =>
+      cons m.1 m.2 ⟨w, fun _ hl => h1 _ (List.mem_cons_of_mem _ hl), h2.tail⟩
+        (by
+          rw [List.isChain_cons] at h2
+          simp only [fstIdx, ne_eq, Option.map_eq_some_iff,
+            Sigma.exists, exists_and_right, exists_eq_right, not_exists]
+          intro m' hm'
+          exact h2.1 _ hm' rfl)
+        (h1 _ List.mem_cons_self) (go w _ _)
 
 @[simp]
 theorem consRecOn_empty {motive : Word M → Sort*} (h_empty : motive empty)
