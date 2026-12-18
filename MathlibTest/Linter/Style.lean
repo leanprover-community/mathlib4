@@ -8,6 +8,9 @@ import Mathlib.Tactic.Contrapose
 -- This import line is longer than a 100 characters, and used to trigger the longLine linter.
 import all MathlibTest.AModuleWithAVeryLongModuleNameToTestTheLineLengthLinterXXXXXXXXXXXXXXXXXXXXXXXX
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for all the style syntax linters
 -/

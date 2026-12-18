@@ -3,6 +3,9 @@ module
 public import Mathlib.Tactic.Cases
 public import Mathlib.Tactic.Linter.DeprecatedSyntaxLinter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option trustEvalAsAxioms true
 
 -- TODO: clean up this test when fully deprecating all of the primed tactics (https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Fully.20deprecating.20.60refine.27.60.2C.20.60induction.27.60.20and.20.60cases.27.60/near/645128746)
