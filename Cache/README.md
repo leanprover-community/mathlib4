@@ -112,6 +112,10 @@ order, depending on the repo:
 | any fork (PRs)                          | `master`, `forks`     |
 | downstream with mathlib as a dependency | `master`              |
 
+Inside `forks`, a read tries two scopes of the repo in order: `shared`, for
+files that are valid at every commit of the repo, and then the checked-out
+commit.
+
 Override the read chain with `--cache-from=LIST`:
 
 ```bash
@@ -359,7 +363,8 @@ security warning to stderr. This happens when:
 1. **`--unsafe` is passed** — you are letting the tool walk history and trust the
    artifacts of whichever recent fork commit(s) it finds cached.
 2. **`--scope=` is passed** — you are reading from a specific commit's
-   namespace instead of the repo's default trust chain.
+   namespace instead of the repo's default trust chain. The checked-out
+   commit and `shared` are the default scopes and print no warning.
 3. **`--cache-from` selects a list that is not a prefix of the default read chain.**
    On a fork, `--cache-from=master` drops the fallback and stays silent.
    `--cache-from=forks` skips `master` and triggers a warning.
