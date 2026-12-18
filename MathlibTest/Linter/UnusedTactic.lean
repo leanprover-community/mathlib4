@@ -100,15 +100,15 @@ example : True ∧ True := by
 
 /--
 @ +2:2...3
-warning: Unused tactic linter: `·` can be removed. ⏎
-In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
-In case the goal wasn't closed, `·` may still be necessary.
+warning: Unused tactic linter: `.` can be removed. ⏎
+In case `.` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
+In case the goal wasn't closed, `.` may still be necessary.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 -/
 #guard_msgs (positions := true) in
 example : True := by
-  · trivial
+  . trivial
 
 -- Terminal focus dots are allowed.
 example : 1 = 1 ∧ 1 = 1 ∧ 1 = 1 := by

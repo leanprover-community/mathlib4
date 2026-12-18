@@ -297,9 +297,10 @@ def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
         -- Unfortunately, it is impossible to tell whether the tactic failed,
         -- so we also lint agains tactic failures.
         if i.goalsBefore matches [_] then
-          return withMsg "`·` can be removed. \n\
-            In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.\n\
-            In case the goal wasn't closed, `·` may still be necessary" stx[0]
+          let dot := if let .atom _ s := stx[0][0] then s else "·"
+          return withMsg s!"`{dot}` can be removed. \n\
+            In case `{dot}` follows `<;>`, you might have to use `all_goals` instead of `<;>`.\n\
+            In case the goal wasn't closed, `{dot}` may still be necessary" stx[0]
       | ``Lean.Parser.Tactic.tacticSeqBracketed =>
         if i.goalsBefore matches [_] then
           return withMsg "the `{}` brackets can be removed or replaced with `()` brackets\n\
