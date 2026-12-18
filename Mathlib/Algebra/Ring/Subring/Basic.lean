@@ -225,7 +225,8 @@ variable (g : S →+* T) (f : R →+* S)
 
 /-! ## range -/
 
-/-- The range of a ring homomorphism, as a subring of the target. See Note [range copy pattern]. -/
+/-- The range of a ring homomorphism, as a subring of the target.
+See {library_note}`range copy pattern`. -/
 def range (f : R →+* S) : Subring S :=
   ((⊤ : Subring R).map f).copy (Set.range f) Set.image_univ.symm
 

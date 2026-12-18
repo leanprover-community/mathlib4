@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.Nilpotent.Exp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie derivations
 

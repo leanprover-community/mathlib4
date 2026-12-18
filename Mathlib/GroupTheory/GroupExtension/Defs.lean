@@ -20,7 +20,7 @@ such as splittings and equivalences.
 - `(Add?)GroupExtension.Equiv S S'`: structure for equivalences of two group extensions `S` and `S'`
   as specific homomorphisms `E → E'` such that each diagram below is commutative
 
-```text
+```code text
 For multiplicative groups:
       ↗ E  ↘
 1 → N   ↓    G → 1
@@ -200,8 +200,8 @@ def symm : S'.Equiv S where
   inl_comm := by rw [MulEquiv.symm_comp_eq, ← equiv.inl_comm]
   rightHom_comm := by rw [MulEquiv.comp_symm_eq, ← equiv.rightHom_comm]
 
-/-- See Note [custom simps projection]. -/
-@[to_additive /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_additive /-- See {library_note}`custom simps projection`. -/]
 def Simps.symm_apply : E' → E := equiv.symm
 
 @[to_additive (attr := simp)]

@@ -13,9 +13,6 @@ public import Mathlib.Tactic.FastInstance
 import Mathlib.Algebra.Group.InjSurj
 import Mathlib.Algebra.Group.Pi.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Instances on spaces of monoid and group morphisms
 
