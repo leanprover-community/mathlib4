@@ -478,6 +478,10 @@ variable {s t : 𝕜 → 𝕜'} {f g : 𝕜 → E} {U : Set 𝕜}
   (hs : MeromorphicOn s U) (ht : MeromorphicOn t U)
   (hf : MeromorphicOn f U) (hg : MeromorphicOn g U)
 
+@[gcongr]
+theorem mono {V : Set 𝕜} (hU : MeromorphicOn f U) (ht : V ⊆ U) : MeromorphicOn f V :=
+  fun x ↦ by gconvert hU x
+
 /--
 If `f` is meromorphic on `U`, if `g` agrees with `f` on a codiscrete subset of `U` and outside of
 `U`, then `g` is also meromorphic on `U`.

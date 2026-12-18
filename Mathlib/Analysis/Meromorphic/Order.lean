@@ -359,6 +359,10 @@ protected theorem MeromorphicAt.analyticAt {f : 𝕜 → E} {x : 𝕜}
       filter_upwards [hg] with z hz using by simpa using hz.symm
     exact AnalyticAt.congr (by fun_prop) A
 
+theorem MeromorphicAt.analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
+    AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
+  ⟨(·.continuousAt), hf.analyticAt⟩
+
 lemma AnalyticAt.of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
     (h : 0 < meromorphicOrderAt f x) (hf : f x = 0) :
     AnalyticAt 𝕜 f x := by

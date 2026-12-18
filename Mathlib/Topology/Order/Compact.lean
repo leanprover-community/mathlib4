@@ -273,6 +273,13 @@ theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : 
   · obtain ⟨x, hx, hx'⟩ := hs.exists_isMinOn hs' hf
     exact ⟨f x, hf' x hx, hx'⟩
 
+/-- If a continuous function lies strictly below `a` on a compact set,
+  it has a lower bound strictly belo `a`. -/
+theorem IsCompact.exists_forall_ge' [ClosedIciTopology α] [NoMinOrder α] {f : β → α}
+    {s : Set β} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, f b < a) :
+    ∃ a' < a, ∀ b ∈ s, f b ≤ a' :=
+  IsCompact.exists_forall_le' (α := αᵒᵈ) hs hf hf'
+
 /-- The **extreme value theorem**: a continuous function realizes its maximum on a compact set. -/
 theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set β} (hs : IsCompact s)
     (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x :=

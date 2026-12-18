@@ -79,9 +79,31 @@ lemma divisor_apply {f : 𝕜 → E} (hf : MeromorphicOn f U) (hz : z ∈ U) :
   unfold divisor
   aesop
 
-lemma AnalyticOnNhd.divisor_apply {f : 𝕜 → E} (hf : AnalyticOnNhd 𝕜 f U) (hz : z ∈ U) :
-    divisor f U z = ((analyticOrderAt f z).map (↑)).untop₀ := by
-  rw [hf.meromorphicOn.divisor_apply hz, (hf z hz).meromorphicOrderAt_eq]
+protected lemma _root_.AnalyticAt.divisor_apply {f : 𝕜 → E} (hfU : MeromorphicOn f U)
+    (hz : z ∈ U) (hfz : AnalyticAt 𝕜 f z) :
+    divisor f U z = analyticOrderNatAt f z := by
+  rw [hfU.divisor_apply hz, hfz.meromorphicOrderAt_eq, analyticOrderNatAt]
+  cases analyticOrderAt f z <;> simp
+
+theorem _root_.AnalyticAt.divisor_eq_zero {f : 𝕜 → E} (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0) :
+    divisor f U z = 0 := by
+  rcases em (MeromorphicOn f U ∧ z ∈ U) with ⟨hfm, hzU⟩ | h
+  · simp [hf.divisor_apply hfm hzU, analyticOrderNatAt_eq_zero, hf₀]
+  · simp [divisor_def, h]
+
+theorem divisor_nonneg_of_mem_imp_analyticAt {f : 𝕜 → E} (h : z ∈ U → AnalyticAt 𝕜 f z) :
+    0 ≤ divisor f U z := by
+  by_cases H : MeromorphicOn f U ∧ z ∈ U
+  · simp [(h H.2).divisor_apply H.1 H.2]
+  · simp [divisor_def, H]
+
+protected lemma _root_.AnalyticAt.divisor_nonneg {f : 𝕜 → E} (hf : AnalyticAt 𝕜 f z) :
+    0 ≤ divisor f U z :=
+  divisor_nonneg_of_mem_imp_analyticAt fun _ ↦ hf
+
+lemma _root_.AnalyticOnNhd.divisor_apply {f : 𝕜 → E} (hf : AnalyticOnNhd 𝕜 f U) (hz : z ∈ U) :
+    divisor f U z = analyticOrderNatAt f z :=
+  (hf z hz).divisor_apply hf.meromorphicOn hz
 
 /-!
 ## Support Properties
