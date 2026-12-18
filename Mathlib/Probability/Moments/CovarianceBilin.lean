@@ -147,7 +147,7 @@ lemma covarianceBilin_apply_basisFun {ι Ω : Type*} [Fintype ι] {mΩ : Measura
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ι → Ω → ℝ} (hX : ∀ i, MemLp (X i) 2 μ) (i j : ι) :
     covarianceBilin (μ.map (fun ω ↦ toLp 2 (X · ω)))
       (basisFun ι ℝ i) (basisFun ι ℝ j) = cov[X i, X j; μ] := by
-  have (i : ι) := (hX i).aemeasurable
+  have (k : ι) := (hX k).aemeasurable
   rw [covarianceBilin_apply_eq_cov, covariance_map]
   · simp [basisFun_inner]; rfl
   · exact Measurable.aestronglyMeasurable (by fun_prop)
@@ -160,7 +160,7 @@ lemma covarianceBilin_apply_basisFun_self {ι Ω : Type*} [Fintype ι] {mΩ : Me
     covarianceBilin (μ.map (fun ω ↦ toLp 2 (X · ω)))
       (basisFun ι ℝ i) (basisFun ι ℝ i) = Var[X i; μ] := by
   rw [covarianceBilin_apply_basisFun hX, covariance_self]
-  have (i : ι) := (hX i).aemeasurable
+  have (k : ι) := (hX k).aemeasurable
   fun_prop
 
 lemma covarianceBilin_apply_pi {ι Ω : Type*} [Fintype ι] {mΩ : MeasurableSpace Ω}
