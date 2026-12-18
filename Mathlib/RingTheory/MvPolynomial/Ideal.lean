@@ -59,6 +59,11 @@ theorem mem_ideal_span_X_image {x : MvPolynomial σ R} {s : Set σ} :
   refine this.trans ?_
   simp [Nat.one_le_iff_ne_zero]
 
+@[simp]
+theorem X_mem_ideal_span_X_image_iff [Nontrivial R] {x : σ} {s : Set σ} :
+    X x ∈ Ideal.span (X '' s : Set (MvPolynomial σ R)) ↔ x ∈ s := by
+  simp [mem_ideal_span_X_image, support_X, Finsupp.single_apply_eq_zero]
+
 theorem span_X_image_eq_ker_aeval_ite_mem (s : Set σ) [DecidablePred (· ∈ s)] :
     Ideal.span (X '' s : Set (MvPolynomial σ R)) =
       RingHom.ker
