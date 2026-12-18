@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formal power series (in one variable)
 

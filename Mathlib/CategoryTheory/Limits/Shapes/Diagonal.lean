@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Assoc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The diagonal object of a morphism.
 

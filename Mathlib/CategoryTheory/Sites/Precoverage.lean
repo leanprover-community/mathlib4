@@ -11,9 +11,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Precoverages
 
