@@ -98,6 +98,88 @@ example : True ∧ True := by
   on_goal 1 => skip; trivial
   trivial
 
+/--
+@ +2:2...3
+warning: Unused tactic linter: `·` can be removed. ⏎
+In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
+In case the goal wasn't closed, `·` may still be necessary.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs (positions := true) in
+example : True := by
+  · trivial
+
+-- Terminal focus dots are allowed.
+example : 1 = 1 ∧ 1 = 1 ∧ 1 = 1 := by
+  constructor
+  · rfl
+  · constructor
+    · rfl;
+    · rfl;
+
+-- But terminal `{ }` aren't.
+/--
+warning: Unused tactic linter: the `{}` brackets can be removed or replaced with `()` brackets
+In case the goal wasn't closed, the brackets may still be necessary..
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : 1 = 1 ∧ 1 = 1 := by
+  constructor
+  { rfl }
+  { rfl }
+
+/--
+warning: Unused tactic linter: `·` can be removed. ⏎
+In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
+In case the goal wasn't closed, `·` may still be necessary.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  constructor
+  all_goals
+  · simp
+
+/--
+warning: Unused tactic linter: `·` can be removed. ⏎
+In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
+In case the goal wasn't closed, `·` may still be necessary.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example : True ∧ True := by
+  constructor <;>
+    · simp
+
+-- A focus dot that causes an error should be allowed, but unfortunately we cannot detect this.
+/--
+warning: Unused tactic linter: `·` can be removed. ⏎
+In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.
+In case the goal wasn't closed, `·` may still be necessary.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+-/
+#guard_msgs in
+example (h : False = True) : False = True := by
+  try · simp
+  exact h
+
+-- A focus dot that looks terminal but isn't is allowed
+example : True ∧ True := by
+  constructor
+  (· simp)
+  simp
+
+-- A terminal focus dot is allowed when it actually focuses.
+example (p : Nat → Prop) (h0 : p 0) : ∃ n, p n := by
+  constructor
+  · apply h0
+
 -- The linter works correctly with `first`
 /--
 warning: Unused tactic linter: `rfl` does not change the goal.

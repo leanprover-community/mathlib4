@@ -224,11 +224,14 @@ public def addIgnoreTacticKind (kind : SyntaxNodeKind) : BaseIO Unit :=
 
 /-- Accumulates the set of all `tactic` and `conv` syntaxes.
 This includes `<;>` but excludes all other tactics whose syntax is atomic, such as `;`.
+This also excludes terminal `· tacs` syntax that follows another `· tacs`.
 -/
 partial def getTactics (ignoreTacticKinds : NameHashSet)
     (tactics convs : Parser.SyntaxNodeKindSet) (stx : Syntax) :
     StateRefT (Std.HashMap Syntax.Range (Syntax × Option MessageData)) BaseIO Unit := do
   if let .node _ k args := stx then
+    if !isIgnoreTacticKind ignoreTacticKinds k then
+      args.forM (getTactics ignoreTacticKinds tactics convs)
     if tactics.contains k || convs.contains k then
       if let some r := stx.getRange? true then
         modify (·.insert r (stx, none))
@@ -237,14 +240,16 @@ partial def getTactics (ignoreTacticKinds : NameHashSet)
         if let some arg := args[1]? then
           if let some r := arg.getRange? true then
             modify (·.insert r (arg, none))
-    if !isIgnoreTacticKind ignoreTacticKinds k then
-      -- Instead of writing `args.forM getTactics`,
-      -- we separate the last `getTactics` call,
-      -- so that this function uses tail recursion.
-      if h : args.size ≠ 0 then
-        let last := args.size - 1
-        args.forM (stop := last) (getTactics ignoreTacticKinds tactics convs)
-        getTactics ignoreTacticKinds tactics convs args[last]
+    else
+      -- To allow terminal `· tacs` following other `· tacs`, remove them from the result.
+      if k == ``Lean.Parser.Tactic.tacticSeq1Indented then
+        if let .node _ _ tacs := stx[0] then
+          if h : 3 ≤ tacs.size then
+            let n := (tacs.size - 1) / 2
+            if 2 ≤ n && tacs[2 * n].isOfKind ``cdot
+              && tacs[2 * n - 2].isOfKind ``cdot then
+              if let some r := tacs[n * 2].getRange? then
+                modify (·.erase r)
 
 /-- `getNames mctx` extracts the names of all the local declarations implied by the
 `MetavarContext` `mctx`. -/
@@ -287,6 +292,18 @@ def eraseUsedTactics (exceptions : Std.HashSet SyntaxNodeKind)
       if i.goalsBefore.isEmpty then
         return withMsg m!"there are no goals left for `{stx}`"
       match kind with
+      | ``Lean.cdot =>
+        -- `· tacs`/`{ tacs }` is unused if it successfully closes the one remaining goal.
+        -- Unfortunately, it is impossible to tell whether the tactic failed,
+        -- so we also lint agains tactic failures.
+        if i.goalsBefore matches [_] then
+          return withMsg "`·` can be removed. \n\
+            In case `·` follows `<;>`, you might have to use `all_goals` instead of `<;>`.\n\
+            In case the goal wasn't closed, `·` may still be necessary" stx[0]
+      | ``Lean.Parser.Tactic.tacticSeqBracketed =>
+        if i.goalsBefore matches [_] then
+          return withMsg "the `{}` brackets can be removed or replaced with `()` brackets\n\
+          In case the goal wasn't closed, the brackets may still be necessary."
       | ``Lean.Parser.Tactic.tacticTry_ =>
         -- `try` is unused if the inner tactic succeeded.
         if i.goalsAfter != i.goalsBefore then
@@ -337,6 +354,9 @@ def unusedTacticLinter : Linter where run := withSetOptionIn fun stx => do
   -- These lookups may fail when the linter is run in a fresh, empty environment
   let some tactics := Parser.ParserCategory.kinds <$> cats.find? `tactic
     | return
+  -- Most parsers create syntax nodes with their own name, but the `nestedTactic` parser creates
+  -- `tacticSeqBracketed` syntax nodes, so we have to add this to the set manually.
+  let tactics := tactics.insert ``Lean.Parser.Tactic.tacticSeqBracketed
   let some convs := Parser.ParserCategory.kinds <$> cats.find? `conv
     | return
   let trees ← getInfoTrees
