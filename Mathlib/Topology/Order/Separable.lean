@@ -11,11 +11,18 @@ public import Mathlib.Topology.Order.T5
 # Generalized ordered spaces and hereditary separability
 
 A generalized ordered space (GO-space) has a closed order relation and a topological basis of
-open order connected sets. Every linear order with the order topology is a GO-space.
+open order connected sets. In a linear order, the order relation is closed if and only if the
+rays `Set.Iio a` and `Set.Ioi a` are open for every `a`. Under this condition, the interior of an
+order connected set is order connected, so the basis condition can also be stated using
+order connected neighbourhoods.
+
+## Main definitions
+
+* `GeneralizedOrderTopology`: the class of GO-spaces for a given linear order and topology.
 
 ## Main results
 
-* `GeneralizedOrderTopology`: the class of GO-spaces for a given linear order and topology.
+* `OrderTopology.to_generalizedOrderTopology`: a linear order with the order topology is a GO-space.
 * `isTopologicalBasis_isOpen_ordConnected`: the open order connected sets form a topological basis.
 * `exists_isOpen_ordConnected_mem_subset`: every point of an open set has an open order connected
   neighbourhood contained in that set.
@@ -39,10 +46,12 @@ variable {X : Type*} [LinearOrder X] [TopologicalSpace X]
 relation is closed and its open order connected sets form a topological basis. -/
 class GeneralizedOrderTopology (X : Type*) [TopologicalSpace X] [LinearOrder X] : Prop
     extends OrderClosedTopology X where
+  /-- The open order connected sets form a topological basis. -/
   isTopologicalBasis : IsTopologicalBasis {V : Set X | IsOpen V ∧ V.OrdConnected}
 
 section OrdConnected
 
+-- Use the interior of the order connected component to obtain a basic neighbourhood.
 private theorem exists_isOpen_ordConnected_mem_subset_of_orderTopology [OrderTopology X]
     {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ V, IsOpen V ∧ V.OrdConnected ∧ x ∈ V ∧ V ⊆ U := by
@@ -76,7 +85,8 @@ theorem isTopologicalBasis_isOpen_ordConnected :
 contained in `U`. -/
 theorem exists_isOpen_ordConnected_mem_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ V, IsOpen V ∧ V.OrdConnected ∧ x ∈ V ∧ V ⊆ U := by
-  obtain ⟨V, hV, hxV, hVU⟩ := isTopologicalBasis_isOpen_ordConnected.exists_subset_of_mem_open hx hU
+  obtain ⟨V, hV, hxV, hVU⟩ :=
+    isTopologicalBasis_isOpen_ordConnected.exists_subset_of_mem_open hx hU
   exact ⟨V, hV.1, hV.2, hxV, hVU⟩
 
 /-- The open order connected sets containing a point form a basis of its neighbourhood filter. -/
