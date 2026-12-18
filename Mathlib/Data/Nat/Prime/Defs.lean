@@ -51,7 +51,7 @@ theorem not_prime_zero : ¬ Prime 0
 /--
 A copy of `not_prime_zero` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+See {url}`https://github.com/leanprover-community/aesop/issues/197` for an explanation.
 -/
 @[aesop safe destruct] theorem prime_zero_false : Prime 0 → False :=
   not_prime_zero
@@ -62,7 +62,7 @@ theorem not_prime_one : ¬ Prime 1
 /--
 A copy of `not_prime_one` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+See {url}`https://github.com/leanprover-community/aesop/issues/197` for an explanation.
 -/
 @[aesop safe destruct] theorem prime_one_false : Prime 1 → False :=
   not_prime_one

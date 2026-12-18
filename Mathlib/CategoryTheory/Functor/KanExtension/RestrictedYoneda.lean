@@ -27,7 +27,7 @@ see `Presheaf.restrictedShrinkYonedaAdjunction`.
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
-* https://ncatlab.org/nlab/show/Yoneda+extension
+* {url}`https://ncatlab.org/nlab/show/Yoneda+extension`
 -/
 
 @[expose] public section
@@ -209,7 +209,7 @@ lemma preservesColimitsOfSize_of_isLeftKanExtension :
     PreservesColimitsOfSize.{v₃, u₃} L :=
   (restrictedShrinkYonedaAdjunction α).leftAdjoint_preservesColimits
 
-/-- See Property 2 of https://ncatlab.org/nlab/show/Yoneda+extension#properties. -/
+/-- See Property 2 of {url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`. -/
 instance :
     PreservesColimitsOfSize.{v₃, u₃} (shrinkYoneda.{w}.leftKanExtension A) :=
   (restrictedShrinkYonedaAdjunction
@@ -331,7 +331,7 @@ lemma restrictedULiftYonedaAdjunction_homEquiv_app {P : Cᵒᵖ ⥤ Type max w v
 instance : IsIso α :=
   (Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension _ α).isIso_hom
 
-/-- See Property 2 of https://ncatlab.org/nlab/show/Yoneda+extension#properties. -/
+/-- See Property 2 of {url}`https://ncatlab.org/nlab/show/Yoneda+extension#properties`. -/
 instance preservesColimitsOfSize_leftKanExtension :
     PreservesColimitsOfSize.{v₃, u₃} (uliftYoneda.{max w v₂}.leftKanExtension A) :=
   (restrictedULiftYonedaAdjunction

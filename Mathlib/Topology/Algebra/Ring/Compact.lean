@@ -32,7 +32,7 @@ import Mathlib.Topology.Algebra.Ring.Ideal
 ## TODO
 
 Show that compact Hausdorff rings are totally disconnected and linearly topologized.
-See https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite
+See {url}`https://ncatlab.org/nlab/show/compact+Hausdorff+rings+are+profinite`
 -/
 
 public section

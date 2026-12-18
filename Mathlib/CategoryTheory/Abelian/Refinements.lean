@@ -67,7 +67,7 @@ these morphisms and sometimes introducing an auxiliary epimorphism `A' ⟶ A`.
 
 * George Bergman, A note on abelian categories – translating element-chasing proofs,
   and exact embedding in abelian groups (1974)
-  http://math.berkeley.edu/~gbergman/papers/unpub/elem-chase.pdf
+  {url}`http://math.berkeley.edu/~gbergman/papers/unpub/elem-chase.pdf`
 -/
 
 public section

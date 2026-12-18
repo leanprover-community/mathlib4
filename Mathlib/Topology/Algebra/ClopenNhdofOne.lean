@@ -56,11 +56,11 @@ theorem exist_openNormalSubgroup_sub_open_nhds_of_one
 open scoped Pointwise in
 /--
 Any closed subgroup of a profinite group is the intersection of the open subgroups containing it.
-See https://math.stackexchange.com/questions/5023433/closed-subgroups-of-a-compact-topological-group.
+See {url}`https://math.stackexchange.com/questions/5023433/closed-subgroups-of-a-compact-topological-group`.
 -/
 @[to_additive /--
 Any closed subgroup of a profinite group is the intersection of the open subgroups containing it.
-See https://math.stackexchange.com/questions/5023433/closed-subgroups-of-a-compact-topological-group.
+See {url}`https://math.stackexchange.com/questions/5023433/closed-subgroups-of-a-compact-topological-group`.
 -/]
 theorem closedSubgroup_eq_sInf_open (H : ClosedSubgroup G) :
     H = sInf {N : Subgroup G | IsOpen (N : Set G) ∧ H ≤ N} := by

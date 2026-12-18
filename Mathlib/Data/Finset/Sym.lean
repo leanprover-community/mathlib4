@@ -209,7 +209,7 @@ lemma sym_map [DecidableEq β] {n : ℕ} (g : α ↪ β) (s : Finset α) :
     obtain ⟨a, ha, rfl⟩ := hd
     exact ⟨a, hb a ha, rfl⟩
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/8419: the simpNF complained -/
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/8419`: the simpNF complained -/
 -- @[simp]
 theorem sym_empty (n : ℕ) : (∅ : Finset α).sym (n + 1) = ∅ := rfl
 

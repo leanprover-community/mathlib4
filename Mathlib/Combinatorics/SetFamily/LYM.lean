@@ -40,8 +40,8 @@ Provide equality cases. Local LYM gives that the equality case of LYM and Sperne
 
 ## References
 
-* http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf
-* http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf
+* {url}`http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf`
+* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
 
 ## Tags
 

@@ -17,7 +17,7 @@ The purpose of this file is to develop the theory of the injective tensor norm.
 A first formalization turned out not to capture the common mathematical definition and is
 now deprecated. See
 
-https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/injectiveSeminorm/with/568798633
+{url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/injectiveSeminorm/with/568798633`
 
 ## Main definitions
 

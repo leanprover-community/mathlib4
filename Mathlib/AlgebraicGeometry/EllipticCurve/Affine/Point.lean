@@ -52,7 +52,7 @@ This file defines the group law on nonsingular points in affine coordinates.
 ## References
 
 * {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
-* https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.6/LIPIcs.ITP.2023.6.pdf
+* {url}`https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.6/LIPIcs.ITP.2023.6.pdf`
 
 ## Tags
 

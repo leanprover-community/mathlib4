@@ -36,7 +36,7 @@ In this constraint, we have the following instances for example :
 This is also the reason why `R` is included in the alias, or else there will be two different
 instances of `Module R[X] (PolynomialModule R[X])`.
 
-See https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.2315065.20polynomial.20modules
+See {url}`https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.2315065.20polynomial.20modules`
 for the full discussion.
 -/
 @[nolint unusedArguments]

@@ -372,7 +372,7 @@ i.e. ways to select `k` items (up to permutation) from `n` items without replace
 i.e. ways to select `k` items (up to permutation) from `n` items with replacement.
 
 Note that `multichoose` is _not_ the multinomial coefficient, although it can be computed
-in terms of multinomial coefficients. For details see https://mathworld.wolfram.com/Multichoose.html
+in terms of multinomial coefficients. For details see {url}`https://mathworld.wolfram.com/Multichoose.html`
 -/
 
 /--

@@ -38,7 +38,7 @@ to mean "decreasing".
 Some of these definitions used to only require `LE α` or `LT α`. The advantage of this is
 unclear and it led to slight elaboration issues. Now, everything requires `Preorder α` and seems to
 work fine. Related Zulip discussion:
-https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Order.20diamond/near/254353352.
+{url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/Order.20diamond/near/254353352`.
 
 ## TODO
 

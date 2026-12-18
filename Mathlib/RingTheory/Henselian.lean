@@ -44,7 +44,7 @@ In this case the first condition is automatic, and in the second condition we ma
 
 ## References
 
-https://stacks.math.columbia.edu/tag/04GE
+{url}`https://stacks.math.columbia.edu/tag/04GE`
 
 ## TODO
 
@@ -55,7 +55,7 @@ In particular, this can give a proof that factorizations into coprime polynomial
 from the residue field to the Henselian ring.
 
 The following gist contains some code sketches in that direction.
-https://gist.github.com/jcommelin/47d94e4af092641017a97f7f02bf9598
+{url}`https://gist.github.com/jcommelin/47d94e4af092641017a97f7f02bf9598`
 -/
 
 public section
