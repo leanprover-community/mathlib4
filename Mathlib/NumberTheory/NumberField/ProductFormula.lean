@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Product Formula for number fields
 

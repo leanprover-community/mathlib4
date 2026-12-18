@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Valuation.Discrete.RankOne
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ramification theory for valuations
 

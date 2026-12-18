@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.Topology.Bornology.Absorbs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Local convexity
 
@@ -40,7 +43,7 @@ For a module over a normed ring:
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 

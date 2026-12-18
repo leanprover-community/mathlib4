@@ -10,6 +10,9 @@ public import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.Tactic.TryThis
 public import Mathlib.Util.AtomM.Recurse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `abel` tactic
 
@@ -63,7 +66,7 @@ discussion: https://leanprover.zulipchat.com/#narrow/with/629213120.\n\
 To disable this warning, use `set_option warn.abelTransparency false`."
 
 /--
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 

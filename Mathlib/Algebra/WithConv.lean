@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Type synonym for linear map convolutive ring and intrinsic star
 
 This files provides the type synonym `WithConv` which we will use in later files

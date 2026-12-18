@@ -9,6 +9,9 @@ public import Mathlib.Computability.Language
 
 import Mathlib.Tactic.AdaptationNote
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Regular Expressions
 

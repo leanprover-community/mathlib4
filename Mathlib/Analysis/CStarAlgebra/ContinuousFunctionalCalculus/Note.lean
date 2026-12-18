@@ -9,6 +9,9 @@ public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Documentation concerning the continuous functional calculus
 
@@ -42,7 +45,7 @@ This means that there are twelve different classes, corresponding to the choices
 (`ℂ`, `ℝ`, or `ℝ≥0`), unital or non-unital algebras, isometric or not. The relationship between
 these is documented in the diagram below, with arrows indicating always available instances.
 The dotted arrow requires the presence of instances `PartialOrder A`, `StarOrderedRing A` and
-`NonnegSpectrumClass ℝ A`. Note that the instances which change scalar rings occur *within* each
+`NonnegSpectrumClass ℝ A`. Note that the instances which change scalar rings occur _within_ each
 class (i.e., `ContinuousFunctionalCalculus`, `IsometricContinuousFunctionalCalculus`, etc.), so a
 more accurate diagram would have the chain on the left embedded within each node of the graph
 on the right.
@@ -80,12 +83,12 @@ are defined using the continuous functional calculus via the functions `(·⁺ :
 non-unital setting. Moreover, the only scalar ring needed is `ℝ`, not `ℂ`. Therefore, the correct
 context in which to develop the basic theory of positive and negative parts is:
 
-```lean
+```code lean
 variable {A : Type*} [NonUnitalRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A]
   [StarRing A] [TopologicalSpace A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 ```
 
-One pattern that should *never* be used is to directly assume `ContinuousFunctionalCalculus`
+One pattern that should _never_ be used is to directly assume `ContinuousFunctionalCalculus`
 (or the non-unital version) over the scalar ring `ℝ≥0`. Doing so only complicates the setup, for
 no benefit. Indeed, in practice the only available instance of
 `ContinuousFunctionalCalculus ℝ≥0 A (0 ≤ ·)` is the one stemming from an instance over `ℝ`, along
@@ -99,23 +102,23 @@ in order to determine the correct `variable`s to have in context. These are:
 
 1. Does this work for arbitrary scalar (semi)rings? Only `ℂ`, or is `ℝ` sufficient?
 
-  For arbitrary scalar rings, use `R` with a predicate `p : A → Prop`, and assume that `A` is an
-  `R`-algebra. For `ℂ` use `IsStarNormal` and assume `A` is a `ℂ`-algebra. For `ℝ` use
-  `IsSelfAdjoint` and assume `A` is an `ℝ`-algebra. Reminder, if you need the functional calculus
-  over `ℝ≥0`, simply use the `ℝ` setup with the three extra classes.
+   For arbitrary scalar rings, use `R` with a predicate `p : A → Prop`, and assume that `A` is an
+   `R`-algebra. For `ℂ` use `IsStarNormal` and assume `A` is a `ℂ`-algebra. For `ℝ` use
+   `IsSelfAdjoint` and assume `A` is an `ℝ`-algebra. Reminder, if you need the functional calculus
+   over `ℝ≥0`, simply use the `ℝ` setup with the three extra classes.
 
 2. Does this work in non-unital algebras?
 
-  This determines whether you should use the unital or `NonUnital` variation, and whether your
-  algebra should be unital or non-unital.
+   This determines whether you should use the unital or `NonUnital` variation, and whether your
+   algebra should be unital or non-unital.
 
 3. Does this require norm properties of the algebra?
 
-  This determines whether you should use the standard version or the `Isometric` variation.
-  If you are not using the `Isometric` variation, you should generally only assume that `A` is a
-  `TopologicalSpace` (or potentially a topological algebra). If you are using the `Isometric`
-  variation, you should assume that `A` is a `NormedAlgebra` (in the unital case) or a `NormedSpace`
-  (in the non-unital case).
+   This determines whether you should use the standard version or the `Isometric` variation. If you
+   are not using the `Isometric` variation, you should generally only assume that `A` is a
+   `TopologicalSpace` (or potentially a topological algebra). If you are using the `Isometric`
+   variation, you should assume that `A` is a `NormedAlgebra` (in the unital case) or a
+   `NormedSpace` (in the non-unital case).
 
 Of course, sometimes one needs to have different sections which make different assumptions, even
 for the same functions considered. For instance, although theory of positive and negative parts
@@ -126,7 +129,7 @@ require `A` to be a unital algebra. For these results (which work over `ℝ`, on
 and don't reference the norm), the correct context is (note the unital version of the functional
 calculus despite the fact that the lemmas are about `cfcₙ`):
 
-```lean
+```code lean
 variable {A : Type*} [Ring A] [Algebra ℝ A] [StarRing A] [TopologicalSpace A]
   [ContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
 ```
@@ -154,9 +157,9 @@ different tactics which are used:
 3. `cfc_zero_tac` for proving goals of the form `f 0 = 0`.
 
 In general, lemmas about the continuous functional calculus should be written using `autoParam`s
-wherever possible for these kinds of goals. These arguments should be placed *last*, at least among
+wherever possible for these kinds of goals. These arguments should be placed _last_, at least among
 the explicit arguments. Moreover, if the arguments `f` and `a` cannot be inferred from other
-explicit arguments (i.e., those which are not `autoParam`s), then they should also be *explicit*
+explicit arguments (i.e., those which are not `autoParam`s), then they should also be _explicit_
 rather than implicit, despite the fact that they appear in the types of the `autoParam` arguments.
 The reason is that it is often necessary to supply these arguments in order for the `autoParam`
 arguments to fire.

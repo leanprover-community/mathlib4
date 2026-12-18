@@ -7,6 +7,9 @@ module
 
 public import Mathlib.CategoryTheory.Shift.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Functors which commute with shifts
 
@@ -24,7 +27,7 @@ shift functors.)
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
 -/
 
 @[expose] public section

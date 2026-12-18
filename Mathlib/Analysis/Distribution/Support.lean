@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Distribution.Distribution
 public import Mathlib.Analysis.Distribution.TemperedDistribution
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Support of distributions
 
 We define the support of a distribution, `dsupport u`, as the intersection of all closed sets for
@@ -152,6 +155,10 @@ theorem IsVanishingOn.disjoint_dsupport (h : IsVanishingOn f s) (s_open : IsOpen
   rw [← Set.subset_compl_iff_disjoint_right, dsupport_compl_eq]
   exact Set.subset_sUnion_of_mem ⟨h, s_open⟩
 
+theorem IsVanishingOn.dsupport_subset (h : IsVanishingOn f sᶜ) (hs : IsClosed s) :
+    dsupport f ⊆ s :=
+  Set.sInter_subset_of_mem ⟨h, hs⟩
+
 end Zero
 
 end dsupport
@@ -186,14 +193,11 @@ open scoped Topology
 
 @[fun_prop]
 theorem smulLeftCLM (hf : IsVanishingOn f s) {g : E → ℂ} (hg : g.HasTemperateGrowth) :
-    IsVanishingOn (smulLeftCLM F g f) s := by
+    IsVanishingOn (TemperedDistribution.smulLeftCLM F g f) s := by
   intro u hu
   apply hf ((SchwartzMap.smulLeftCLM ℂ g) u)
   rw [SchwartzMap.smulLeftCLM_apply hg]
   exact (tsupport_smul_subset_right g u).trans hu
-
-@[deprecated (since := "2026-07-01")] alias _root_.Distribution.IsVanishingOn.smulLeftCLM :=
-  Distribution.TemperedDistribution.IsVanishingOn.smulLeftCLM
 
 open LineDeriv
 
@@ -225,11 +229,8 @@ end IsVanishingOn
 section Support
 
 theorem dsupport_smulLeftCLM_subset {g : E → ℂ} (hg : g.HasTemperateGrowth) :
-    dsupport (smulLeftCLM F g f) ⊆ dsupport f := by
+    dsupport (TemperedDistribution.smulLeftCLM F g f) ⊆ dsupport f := by
   gcongr; fun_prop
-
-@[deprecated (since := "2026-07-01")] alias _root_.Distribution.dsupport_smulLeftCLM_subset :=
-  Distribution.TemperedDistribution.dsupport_smulLeftCLM_subset
 
 open LineDeriv
 
@@ -272,11 +273,18 @@ variable
   [IsTopologicalAddGroup F] [ContinuousSMul ℝ F]
   {n : ℕ∞}
 
-variable {f : 𝓓'(Ω, F)} {s : Set E}
+variable {f : 𝓓'(Ω, F)} {T : 𝓓'^{n}(Ω, F)} {s : Set E}
 
 namespace IsVanishingOn
 
 open scoped Topology
+
+@[fun_prop]
+theorem smulLeftCLM (hT : IsVanishingOn T s) (g : E → ℝ) :
+    IsVanishingOn (Distribution.smulLeftCLM Ω F n g T) s := by
+  intro u hu
+  apply hT (TestFunction.smulLeftCLM Ω ℝ n g u)
+  exact (TestFunction.tsupport_smulLeftCLM_subset_right g u).trans hu
 
 open LineDeriv
 
@@ -306,6 +314,21 @@ theorem _root_.Distribution.isVanishingOn_delta (x : E) :
 end IsVanishingOn
 
 section Support
+
+open Set
+
+theorem dsupport_smulLeftCLM_subset_left (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
+    dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ tsupport g := by
+  refine IsVanishingOn.dsupport_subset ?_ (isClosed_tsupport g)
+  intro u hu
+  suffices u.smulLeftCLM Ω ℝ n g = 0 by simp [this]
+  rw [← FunLike.coe_zero_iff, ← tsupport_eq_empty_iff]
+  apply Set.eq_empty_of_subset (subset_inter (u.tsupport_smulLeftCLM_subset_left g)
+    ((u.tsupport_smulLeftCLM_subset_right g).trans hu)) <| inter_compl_self (tsupport g)
+
+theorem dsupport_smulLeftCLM_subset_right (T : 𝓓'^{n}(Ω, F)) (g : E → ℝ) :
+    dsupport (Distribution.smulLeftCLM Ω F n g T) ⊆ dsupport T := by
+  gcongr; fun_prop
 
 open LineDeriv
 

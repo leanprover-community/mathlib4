@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import Mathlib.Topology.ContinuousMap.Compact
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Specific results about `ContinuousMap`-valued integration
 
@@ -43,8 +46,8 @@ to approach integration valued in a functional space `ℱ`. More precisely:
 * if you happen to start from a bundled `f : X → ℱ` function, you should be able to use
   the general theory without any issues.
 * if instead you start with a family of bare functions `f : X → Y → E`, to integrate it in `ℱ`, you
-  should always consider the family `fun x ↦ ℱ.mkD (f x) 0`, *even if your `f` always lands in `ℱ`*.
-  This allows for a unified setting with the case where `f x` belongs to `ℱ` for *almost every `x`*,
+  should always consider the family `fun x ↦ ℱ.mkD (f x) 0`, _even if your `f` always lands in `ℱ`_.
+  This allows for a unified setting with the case where `f x` belongs to `ℱ` for _almost every `x`_,
   and also avoids entering dependent-types hell.
 -/
 

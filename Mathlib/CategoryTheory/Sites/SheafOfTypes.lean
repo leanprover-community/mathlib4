@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 public import Mathlib.CategoryTheory.Sites.Pretopology
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Sheaves of types on a Grothendieck topology
 
@@ -25,26 +28,27 @@ every presieve in the pretopology. See `isSheaf_pretopology`.
 We also provide equivalent conditions to satisfy alternate definitions given in the literature.
 
 * Stacks: In `Equalizer.Presieve.sheaf_condition`, the sheaf condition at a presieve is shown to be
-  equivalent to that of https://stacks.math.columbia.edu/tag/00VM (and combined with
+  equivalent to that of {url}`https://stacks.math.columbia.edu/tag/00VM` (and combined with
   `isSheaf_pretopology`, this shows the notions of `IsSheaf` are exactly equivalent.)
 
-  The condition of https://stacks.math.columbia.edu/tag/00Z8 is virtually identical to the
+  The condition of {url}`https://stacks.math.columbia.edu/tag/00Z8` is virtually identical to the
   statement of `isSheafFor_iff_yonedaSheafCondition` (since the bijection described there carries
   the same information as the unique existence.)
 
-* Maclane-Moerdijk [MM92]: Using `compatible_iff_sieveCompatible`, the definitions of `IsSheaf`
-  are equivalent. There are also alternate definitions given:
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]: Using
+  `compatible_iff_sieveCompatible`, the definitions of `IsSheaf` are equivalent. There are also
+  alternate definitions given:
   * Sheaf for a pretopology (Prop 1): `isSheaf_pretopology` combined with `pullbackCompatible_iff`.
   * Sheaf for a pretopology as equalizer (Prop 1, bis): `Equalizer.Presieve.sheaf_condition`
     combined with the previous.
 
 ## References
 
-* [MM92]: *Sheaves in geometry and logic*, Saunders MacLane, and Ieke Moerdijk:
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
   Chapter III, Section 4.
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1.
-* https://stacks.math.columbia.edu/tag/00VL (sheaves on a pretopology or site)
-* https://stacks.math.columbia.edu/tag/00ZB (sheaves on a topology)
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+* {url}`https://stacks.math.columbia.edu/tag/00VL` (sheaves on a pretopology or site)
+* {url}`https://stacks.math.columbia.edu/tag/00ZB` (sheaves on a topology)
 -/
 
 @[expose] public section

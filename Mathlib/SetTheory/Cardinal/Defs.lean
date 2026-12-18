@@ -12,6 +12,9 @@ public import Mathlib.Util.Delaborators
 
 import Mathlib.Basic.IsEmpty.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Cardinal Numbers
 
@@ -44,7 +47,7 @@ We define cardinal numbers as a quotient of types under the equivalence relation
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Cardinal_number>
+* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
 
 ## Tags
 

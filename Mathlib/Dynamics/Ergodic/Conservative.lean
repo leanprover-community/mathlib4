@@ -10,10 +10,13 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 import Mathlib.Combinatorics.Pigeonhole
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Conservative systems
 
-In this file we define `f : α → α` to be a *conservative* system w.r.t. a measure `μ` if `f` is
+In this file we define `f : α → α` to be a _conservative_ system w.r.t. a measure `μ` if `f` is
 non-singular (`MeasureTheory.QuasiMeasurePreserving`) and for every measurable set `s` of
 positive measure at least one point `x ∈ s` returns back to `s` after some number of iterations of
 `f`. There are several properties that look like they are stronger than this one but actually follow
@@ -50,7 +53,7 @@ variable {α : Type*} [MeasurableSpace α] {f : α → α} {s : Set α} {μ : Me
 open Measure
 
 /-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is
-*conservative* if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
+_conservative_ if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
 returns back to `s` under some iteration of `f`. -/
 structure Conservative (f : α → α) (μ : Measure α) : Prop extends QuasiMeasurePreserving f μ μ where
   /-- If `f` is a conservative self-map and `s` is a measurable set of nonzero measure,

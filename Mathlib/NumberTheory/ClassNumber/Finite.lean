@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.RingTheory.Norm.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Class numbers of global fields
 
@@ -234,9 +237,8 @@ theorem exists_mem_finsetApprox (a : S) {b} (hb : b ≠ (0 : R)) :
   refine Int.cast_lt.mp ((norm_lt abv bS _ fun i => lt_of_le_of_lt ?_ (hjk' i)).trans_le ?_)
   · apply le_of_eq
     congr
-    simp_rw [map_sum, map_sub, map_smul, Finset.sum_apply',
-      Finsupp.sub_apply, Finsupp.smul_apply, Finset.sum_sub_distrib, Basis.repr_self_apply,
-      smul_eq_mul, mul_boole, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    simp_rw [map_sum, map_sub, map_smul, sum_apply, sub_apply, smul_apply, Finset.sum_sub_distrib,
+      Basis.repr_self_apply, smul_eq_mul, mul_boole, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   · exact mod_cast ε_le
 
 /-- We can approximate `a / b : L` with `q / r`, where `r` has finitely many options for `L`. -/

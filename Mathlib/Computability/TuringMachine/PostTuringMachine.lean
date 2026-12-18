@@ -11,6 +11,9 @@ public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Vector.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Turing machines
 

@@ -10,6 +10,9 @@ public import Mathlib.Probability.Kernel.Disintegration.Basic
 public import Mathlib.Probability.Kernel.Disintegration.CondCDF
 public import Mathlib.Probability.Kernel.Disintegration.Density
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Existence of disintegration of measures and kernels for standard Borel spaces
 

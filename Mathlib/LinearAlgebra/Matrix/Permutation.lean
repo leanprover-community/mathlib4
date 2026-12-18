@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Data.Matrix.PEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Permutation matrices
 

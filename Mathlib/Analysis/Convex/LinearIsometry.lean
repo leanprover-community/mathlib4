@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
 import Mathlib.Analysis.Convex.ContinuousLinearEquiv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # (Strict) convexity and linear isometries
 

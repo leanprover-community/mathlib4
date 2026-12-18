@@ -12,6 +12,9 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The fixed submodule of a linear map
 

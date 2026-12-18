@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.SuccPred.ENat
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Order of multivariate power series
 
 We work with `MvPowerSeries σ R`, for `Semiring R`, and `w : σ → ℕ`.

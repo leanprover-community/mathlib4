@@ -10,6 +10,9 @@ public import Mathlib.Tactic.GCongr.Core
 
 meta import Mathlib.Tactic.GCongr.Core
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The generalized rewriting tactic
 

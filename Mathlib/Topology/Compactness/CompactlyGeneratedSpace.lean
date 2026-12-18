@@ -9,6 +9,9 @@ public import Mathlib.Topology.Category.CompHaus.Basic
 
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Compactly generated topological spaces
 
@@ -36,8 +39,8 @@ as well as a Hausdorff `WeaklyLocallyCompactSpace`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Compactly_generated_space>
-* <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>
+* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
+* {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`
 
 ## Tags
 
@@ -206,7 +209,7 @@ instance {ι : Type v} {X : ι → Type w} [∀ i, TopologicalSpace (X i)]
 open OnePoint in
 /-- A sequential space is compactly generated.
 
-The proof is taken from <https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf>,
+The proof is taken from {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`,
 Proposition 1.6. -/
 instance (priority := 100) [SequentialSpace X] : UCompactlyGeneratedSpace.{u} X := by
   refine uCompactlyGeneratedSpace_of_isClosed fun s h ↦

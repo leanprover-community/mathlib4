@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingFour
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Constructing monoidal categories and monoidal functors from multifunctors
 

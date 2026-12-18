@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic theory of bornology
 
@@ -17,11 +20,11 @@ use of the extensive library for filters, but we also provide the relevant conne
 bounded sets.
 
 The specification of a bornology in terms of the cobounded filter is equivalent to the standard
-one (e.g., see [Bourbaki, *Topological Vector Spaces*][bourbaki1987], **covering bornology**, now
-often called simply **bornology**) in terms of bounded sets (see `Bornology.ofBounded`,
+one (e.g., see {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_], *covering bornology*,
+now often called simply *bornology*) in terms of bounded sets (see `Bornology.ofBounded`,
 `IsBounded.union`, `IsBounded.subset`), except that we do not allow the empty bornology (that is,
-we require that *some* set must be bounded; equivalently, `∅` is bounded). In the literature the
-cobounded filter is generally referred to as the *filter at infinity*.
+we require that _some_ set must be bounded; equivalently, `∅` is bounded). In the literature the
+cobounded filter is generally referred to as the _filter at infinity_.
 
 ## Main definitions
 
@@ -44,7 +47,7 @@ open Set Filter
 
 variable {ι α β : Type*}
 
-/-- A **bornology** on a type `α` is a filter of cobounded sets which contains the cofinite filter.
+/-- A *bornology* on a type `α` is a filter of cobounded sets which contains the cofinite filter.
 Such spaces are equivalently specified by their bounded sets, see `Bornology.ofBounded`
 and `Bornology.ext_iff_isBounded` -/
 @[wikidata Q96373820]
@@ -277,7 +280,7 @@ abbrev Bornology.cofinite : Bornology α where
   cobounded := Filter.cofinite
   le_cofinite := le_rfl
 
-/-- A space with a `Bornology` is a **bounded space** if `Set.univ : Set α` is bounded. -/
+/-- A space with a `Bornology` is a *bounded space* if `Set.univ : Set α` is bounded. -/
 class BoundedSpace (α : Type*) [Bornology α] : Prop where
   /-- The `Set.univ` is bounded. -/
   bounded_univ : Bornology.IsBounded (univ : Set α)

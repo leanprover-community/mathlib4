@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.Coprod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # HNN Extensions of Groups
 
