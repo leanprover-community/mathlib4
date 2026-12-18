@@ -465,12 +465,6 @@ theorem mem_range_self (φ : A →ₙₐ[R] B) (x : A) : φ x ∈ φ.range :=
   (NonUnitalAlgHom.mem_range φ).2 ⟨x, rfl⟩
 
 @[simp]
-theorem range_id : (NonUnitalAlgHom.id R A).range = ⟨⊤, by simp⟩ := by
-  ext
-  simp_rw [← NonUnitalSubalgebra.mem_carrier]
-  simp
-
-@[simp]
 theorem coe_range (φ : A →ₙₐ[R] B) :
     (φ.range : Set B) = Set.range (φ : A → B) := by
   ext
