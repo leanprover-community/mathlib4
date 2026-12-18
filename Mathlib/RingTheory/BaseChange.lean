@@ -26,8 +26,9 @@ instance `ℂ` as the base change of `ℚ`), and one module `M'` can be a base c
 * `Module.BaseChange.submodule B U` : the base change `B • U ⊆ M'` of a submodule `U ≤ M`, the
   `B`-span of its image.
 * `Module.BaseChange.map B f` : the base change `M' →ₗ[B] N'` of an `A`-linear map `f : M → N`.
-* `Module.BaseChange.semilinearMap A M σ hσ` : the base change `M' →ₛₗ[σ] M'` of a ring
-  endomorphism `σ` of `B` fixing `A`; for instance complex conjugation.
+* `Module.BaseChange.semilinearMap A M hσ` : the base change `M' →ₛₗ[σ] M'` of a ring
+  endomorphism `σ` of `B` fixing `A` (that is, `σ ⊗ id` on `B ⊗[A] M`); for instance complex
+  conjugation.
 
 ## Instances
 
@@ -223,61 +224,34 @@ end Map
 
 section Semilinear
 
-/-- `M'` with `B` acting through a ring endomorphism `σ` (an auxiliary type synonym). -/
-private def Twist {B : Type*} [NonAssocSemiring B] (_σ : B →+* B) (M' : Type*) : Type _ := M'
-
 variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
   [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
   [IsScalarTower A B M'] [BaseChange A M B M']
   {σ : B →+* B} (hσ : ∀ a : A, σ (algebraMap A B a) = algebraMap A B a)
 
-namespace Twist
-
-private instance : AddCommMonoid (Twist σ M') := inferInstanceAs (AddCommMonoid M')
-
-/-- The `B`-module structure on `Twist σ M'`, through `σ`. Only a local instance. -/
-private abbrev module : Module B (Twist σ M') := Module.compHom M' σ
-
-attribute [local instance] module
-
-/-- The `A`-module structure on `Twist σ M'`, restricted from `module`. Only a local instance;
-as a global instance it would form a diamond with `module` for `A = B`. -/
-private abbrev moduleOf : Module A (Twist σ M') := Module.compHom (Twist σ M') (algebraMap A B)
-
-attribute [local instance] moduleOf
-
-omit [Module A M'] [IsScalarTower A B M'] [BaseChange A M B M'] in
-private theorem isScalarTower : IsScalarTower A B (Twist σ M') where
-  smul_assoc a b x := by
-    rw [Algebra.smul_def]
-    exact mul_smul (algebraMap A B a) b x
-
-end Twist
-
-attribute [local instance] Twist.module Twist.moduleOf Twist.isScalarTower
-
-/-- The structure map into `Twist σ M'`; it is `A`-linear since `σ` fixes `A`. -/
-private noncomputable def ιTwist : M →ₗ[A] Twist σ M' where
-  toFun m := (ι A B m : M')
-  map_add' _ _ := map_add (ι A B : M →ₗ[A] M') _ _
-  map_smul' a m := by
-    change (ι A B (a • m) : M') = σ (algebraMap A B a) • (ι A B m : M')
-    rw [hσ, algebraMap_smul, map_smul]
-
 variable (A M) in
-/-- The base change `M' →ₛₗ[σ] M'` of a ring endomorphism `σ` of `B` fixing `A`: the unique
+/-- The base change `M' →ₛₗ[σ] M'` of a ring endomorphism `σ` of `B` fixing `A`. Under the
+identification `M' ≃ B ⊗[A] M` of `IsBaseChange.equiv` it is `σ ⊗ id`. It is the unique
 `σ`-semilinear map fixing the image of `M` (`Module.BaseChange.semilinearMap_unique`). -/
-noncomputable def semilinearMap : M' →ₛₗ[σ] M' where
-  toFun x := show M' from (isBaseChange A M B M').lift (ιTwist hσ) x
-  map_add' := map_add ((isBaseChange A M B M').lift (ιTwist hσ))
-  map_smul' b x := by
-    rw [LinearMap.map_smul]
-    rfl
+noncomputable def semilinearMap : M' →ₛₗ[σ] M' :=
+  let e := (isBaseChange A M B M').equiv
+  let σA : B →ₗ[A] B :=
+    { toFun := σ
+      map_add' := map_add σ
+      map_smul' a c := by simp [Algebra.smul_def, hσ] }
+  let τ : B ⊗[A] M →ₗ[A] B ⊗[A] M := σA.rTensor M
+  { toFun x := e (τ (e.symm x))
+    map_add' x y := by simp only [map_add]
+    map_smul' b x := by
+      have hτ (t : B ⊗[A] M) : τ (b • t) = σ b • τ t := by
+        induction t using TensorProduct.inductionOn with
+        | tmul c m => simp [τ, σA, TensorProduct.smul_tmul']
+        | add s t hs ht => simp only [smul_add, map_add, hs, ht]
+      simp only [map_smul, hτ] }
 
 @[simp]
 theorem semilinearMap_ι (m : M) : semilinearMap A M hσ (ι A B m : M') = ι A B m := by
-  simp only [semilinearMap, LinearMap.coe_mk]
-  exact (isBaseChange A M B M').lift_eq (ιTwist hσ) m
+  simp [semilinearMap, IsBaseChange.equiv_symm_apply, IsBaseChange.equiv_tmul]
 
 /-- The base change of `σ` is the unique `σ`-semilinear map fixing the image of `M`. -/
 theorem semilinearMap_unique (g : M' →ₛₗ[σ] M') (hg : ∀ m : M, g (ι A B m) = ι A B m) :
