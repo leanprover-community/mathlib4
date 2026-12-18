@@ -8,6 +8,9 @@ module
 public import Archive.MiuLanguage.DecisionNec
 public import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Decision procedure - sufficient condition and decidability
 
@@ -43,7 +46,7 @@ introduce an additional `U` and ensure that the final number of `U`s will be eve
 
 ## Tags
 
-miu, decision procedure, decidability, decidable_pred, decidable
+miu, decision procedure, decidability, `decidable_pred`, decidable
 -/
 
 @[expose] public section

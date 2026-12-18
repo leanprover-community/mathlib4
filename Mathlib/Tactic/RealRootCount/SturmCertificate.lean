@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Data.List.SignVariations
+public import Mathlib.Tactic.Polynomial.CoeffList
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -46,6 +47,8 @@ A polynomial is represented by the list of its coefficients, constant term first
 A list may end in zeros, so `coeffLead p` is the leading coefficient only when it is nonzero.
 -/
 
+open Mathlib.Tactic.Polynomial
+
 namespace Mathlib.Tactic.RealRootCount
 
 @[expose] public section expose
@@ -59,26 +62,6 @@ variable {R : Type*}
 `ofCoeffList (coeffDerivative p) = derivative (ofCoeffList p)` -/
 def coeffDerivative [Semiring R] (p : List R) : List R :=
   (p.tail.zipIdx 1).map fun x => x.2 * x.1
-
-/-- The last entry of `p`, or `0` for `[]`. When it is nonzero, it is the leading coefficient of
-the polynomial that `p` represents.
-
-`coeffLead p ≠ 0 → (ofCoeffList p).leadingCoeff = coeffLead p` -/
-def coeffLead [Zero R] (p : List R) : R := p.getLastD 0
-
-/-- The coefficient list of `c • p + q`.
-
-`ofCoeffList (coeffAddSmul c p q) = c • ofCoeffList p + ofCoeffList q` -/
-def coeffAddSmul [Semiring R] (c : R) : List R → List R → List R
-  | [], q => q
-  | x :: p, [] => c * x :: coeffAddSmul c p []
-  | x :: p, y :: q => (c * x + y) :: coeffAddSmul c p q
-
-/-- The coefficient list of `p * q`.
-
-`ofCoeffList (coeffMul p q) = ofCoeffList p * ofCoeffList q` -/
-def coeffMul [Semiring R] (p q : List R) : List R :=
-  p.foldr (fun c acc => coeffAddSmul c q (0 :: acc)) []
 
 variable (R)
 
@@ -198,26 +181,6 @@ def primitiveFactor (p : List ℚ) : ℚ :=
   let g := gcdNum p
   if g = 0 then 1 else lcmDen p / g
 
-/-- Remove the trailing zeros of `p`. -/
-def trim (p : List ℚ) : List ℚ := (p.reverse.dropWhile (· == 0)).reverse
-
-/-- Compute the division over `ℚ` of the polynomials that `p` and `q` represent.
-
-Returns `(quot, rem)` which satisfies `p = quot * q + rem` and `rem` has lower degree than `q`.
-Division by the zero polynomial is defined as: `divMod p [] = ([], p)`. -/
-def divMod (p q : List ℚ) : List ℚ × List ℚ := Id.run do
-  let q := trim q
-  if q.isEmpty then return ([], trim p)
-  let mut rem := trim p
-  let mut quot : List ℚ := []
-  for _ in [0:rem.length + 1 - q.length] do
-    if rem.length < q.length then break
-    let c := coeffLead rem / coeffLead q
-    let shift := List.replicate (rem.length - q.length) 0
-    quot := coeffAddSmul c (shift ++ [1]) quot
-    rem := trim (coeffAddSmul (-c) (shift ++ q) rem)
-  return (quot, rem)
-
 /-- Compute the next step of the Sturm sequence after `p` and `q` as the primitive part
 of `-(p % q)`. -/
 def sturmStep (p q : List ℤ) : SturmStep ℤ :=
@@ -250,7 +213,7 @@ def sturmSteps (p : List ℤ) : List (SturmStep ℤ) := Id.run do
 `k • p` are integers, and the `SturmCertificate` for the polynomial with the coefficient list
 `k • p`. -/
 public def SturmCertificate.fromCoeffList (p : List ℚ) : ℕ × SturmCertificate ℤ :=
-  let p := trim p
+  let p := p.rdropWhile (· == 0)
   let k := lcmDen p
   -- by definition of `k`, `k • p` is a list of integers
   let p := p.map fun x : ℚ => (k * x).num

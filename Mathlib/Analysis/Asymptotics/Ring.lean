@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Asymptotics.Arith
 public import Mathlib.Analysis.Normed.Field.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Ring and field operations on asymptotic relations
 
@@ -235,7 +238,7 @@ theorem IsLittleO.inv_rev {f : α → 𝕜} {g : α → 𝕜'} (h : f =o[l] g)
   IsLittleO.of_isBigOWith fun _c hc => (h.def' hc).inv_rev h₀
 
 /-!
-## Eventually (u / v) * v = u
+## Eventually `(u / v) * v = u`
 
 If `u` and `v` are linked by an `IsBigOWith` relation, then we
 eventually have `(u / v) * v = u`, even if `v` vanishes.

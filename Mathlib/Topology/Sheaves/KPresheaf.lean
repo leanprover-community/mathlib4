@@ -12,6 +12,9 @@ public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.Topology.Sets.BaseChangeNhds
 public import Mathlib.Topology.Sheaves.Presheaf
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # KPresheaves on a topological space
 
@@ -116,7 +119,7 @@ variable (K) in
 def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
 
 /-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
-neighbourhood of `K`, and `F`a presheaf over `X`.
+neighbourhood of `K`, and `F` a presheaf over `X`.
 
 Then `ιToKPresheafObj U` corresponds to the canonical map from `F.obj (op U.val)` to
 `F.toKPresheafObj K`. -/
@@ -161,10 +164,11 @@ lemma toKPresheafObj_ι_desc {K : Compacts X}
   (isColimitToKPresheafObjCocone F K).fac ..
 
 /-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
-neighbourhood of `K`, and `F`a presheaf over `X`.
+neighbourhood of `K`, and `F` a presheaf over `X`.
 
 Then `ιToKPresheafObjRc U` corresponds to the canonical map from `F.obj (op U.val)` to
-`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that Ù` is relatively compact. -/
+`F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that `U` is relatively
+compact. -/
 abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
