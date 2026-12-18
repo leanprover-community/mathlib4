@@ -43,27 +43,27 @@ open scoped Topology
 
 section
 
-variable {α β : Type*} [LinearOrder α] [TopologicalSpace β]
+variable {X Y : Type*} [LinearOrder X] [TopologicalSpace Y]
 
-/-- Let `f : α → β` be a function from a linear order `α` to a topological space `β`, and
-let `a : α`. The limit strictly to the left of `f` at `a`, denoted with `leftLim f a`, is defined
-by using the order topology on `α`. If `a` is isolated to its left or the function has no left
+/-- Let `f : X → Y` be a function from a linear order `X` to a topological space `Y`, and
+let `a : X`. The limit strictly to the left of `f` at `a`, denoted with `leftLim f a`, is defined
+by using the order topology on `X`. If `a` is isolated to its left or the function has no left
 limit, we use `f a` instead to guarantee a good behavior in most cases. -/
-@[to_dual /-- Let `f : α → β` be a function from a linear order `α` to a topological space `β`, and
-let `a : α`. The limit strictly to the right of `f` at `a`, denoted with `rightLim f a`, is defined
-by using the order topology on `α`. If `a` is isolated to its right or the function has no right
+@[to_dual /-- Let `f : X → Y` be a function from a linear order `X` to a topological space `Y`, and
+let `a : X`. The limit strictly to the right of `f` at `a`, denoted with `rightLim f a`, is defined
+by using the order topology on `X`. If `a` is isolated to its right or the function has no right
 limit, we use `f a` instead to guarantee a good behavior in most cases. -/]
-noncomputable def Function.leftLim (f : α → β) (a : α) : β := by
+noncomputable def Function.leftLim (f : X → Y) (a : X) : Y := by
   classical
-  haveI : Nonempty β := ⟨f a⟩
-  letI : TopologicalSpace α := Preorder.topology α
+  haveI : Nonempty Y := ⟨f a⟩
+  letI : TopologicalSpace X := Preorder.topology X
   exact if 𝓝[<] a = ⊥ ∨ ¬∃ y, Tendsto f (𝓝[<] a) (𝓝 y) then f a else limUnder (𝓝[<] a) f
 
 open Function
 
 @[to_dual]
-theorem leftLim_eq_of_tendsto [hα : TopologicalSpace α] [h'α : OrderTopology α] [T2Space β]
-    {f : α → β} {a : α} {y : β} [h : (𝓝[<] a).NeBot] (h' : Tendsto f (𝓝[<] a) (𝓝 y)) :
+theorem leftLim_eq_of_tendsto [hα : TopologicalSpace X] [h'α : OrderTopology X] [T2Space Y]
+    {f : X → Y} {a : X} {y : Y} [h : (𝓝[<] a).NeBot] (h' : Tendsto f (𝓝[<] a) (𝓝 y)) :
     leftLim f a = y := by
   have h'' : ∃ y, Tendsto f (𝓝[<] a) (𝓝 y) := ⟨y, h'⟩
   rw [h'α.topology_eq_generate_intervals] at h h' h''
@@ -71,38 +71,38 @@ theorem leftLim_eq_of_tendsto [hα : TopologicalSpace α] [h'α : OrderTopology 
   exact lim_eq h'
 
 @[to_dual rightLim_eq_of_eq_bot]
-theorem leftLim_eq_of_eq_bot [hα : TopologicalSpace α] [h'α : OrderTopology α] (f : α → β) {a : α}
+theorem leftLim_eq_of_eq_bot [hα : TopologicalSpace X] [h'α : OrderTopology X] (f : X → Y) {a : X}
     (h : 𝓝[<] a = ⊥) : leftLim f a = f a := by
   rw [h'α.topology_eq_generate_intervals] at h
   simp [leftLim, h]
 
 @[to_dual]
 theorem leftLim_eq_of_not_tendsto
-    [hα : TopologicalSpace α] [h'α : OrderTopology α] (f : α → β) {a : α}
+    [hα : TopologicalSpace X] [h'α : OrderTopology X] (f : X → Y) {a : X}
     (h : ¬ ∃ y, Tendsto f (𝓝[<] a) (𝓝 y)) : leftLim f a = f a := by
   rw [h'α.topology_eq_generate_intervals] at h
   simp [leftLim, h]
 
 @[to_dual]
-theorem leftLim_eq_of_isBot {f : α → β} {a : α} (ha : IsBot a) :
+theorem leftLim_eq_of_isBot {f : X → Y} {a : X} (ha : IsBot a) :
     leftLim f a = f a := by
-  let A : TopologicalSpace α := Preorder.topology α
-  have : OrderTopology α := ⟨rfl⟩
+  let A : TopologicalSpace X := Preorder.topology X
+  have : OrderTopology X := ⟨rfl⟩
   apply leftLim_eq_of_eq_bot
   have : Iio a = ∅ := by simp; grind [IsBot, IsMin]
   simp [this]
 
 @[to_dual]
-theorem ContinuousWithinAt.leftLim_eq [TopologicalSpace α] [OrderTopology α] [T2Space β]
-    {f : α → β} {a : α} (hf : ContinuousWithinAt f (Iic a) a) : leftLim f a = f a := by
+theorem ContinuousWithinAt.leftLim_eq [TopologicalSpace X] [OrderTopology X] [T2Space Y]
+    {f : X → Y} {a : X} (hf : ContinuousWithinAt f (Iic a) a) : leftLim f a = f a := by
   rcases eq_or_neBot (𝓝[<] a) with h' | h'
   · simp [leftLim_eq_of_eq_bot f h']
   apply leftLim_eq_of_tendsto
   exact hf.tendsto.mono_left (nhdsWithin_mono _ Iio_subset_Iic_self)
 
 @[to_dual]
-theorem tendsto_leftLim_of_tendsto [TopologicalSpace α] [h'α : OrderTopology α]
-    {f : α → β} {a : α} (h : ∃ y, Tendsto f (𝓝[<] a) (𝓝 y)) :
+theorem tendsto_leftLim_of_tendsto [TopologicalSpace X] [h'α : OrderTopology X]
+    {f : X → Y} {a : X} (h : ∃ y, Tendsto f (𝓝[<] a) (𝓝 y)) :
     Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a)) := by
   rcases eq_or_neBot (𝓝[<] a) with h' | h'
   · simp [h']
@@ -111,8 +111,8 @@ theorem tendsto_leftLim_of_tendsto [TopologicalSpace α] [h'α : OrderTopology �
   exact tendsto_nhds_limUnder h
 
 @[to_dual]
-theorem mapClusterPt_leftLim [TopologicalSpace α] [OrderTopology α]
-    (f : α → β) (a : α) : MapClusterPt (f.leftLim a) (𝓝[≤] a) f := by
+theorem mapClusterPt_leftLim [TopologicalSpace X] [OrderTopology X]
+    (f : X → Y) (a : X) : MapClusterPt (f.leftLim a) (𝓝[≤] a) f := by
   have A : (𝓝 (f a) ⊓ map f (𝓝[≤] a)).NeBot := by
     refine inf_neBot_iff.mpr (fun s hs s' hs' ↦ ?_)
     refine ⟨f a, mem_of_mem_nhds hs, ?_⟩
@@ -126,8 +126,8 @@ theorem mapClusterPt_leftLim [TopologicalSpace α] [OrderTopology α]
   exact MapClusterPt.mono this (nhdsWithin_mono _ Iio_subset_Iic_self)
 
 @[to_dual]
-theorem continuousWithinAt_leftLim_Iic [TopologicalSpace α] [OrderTopology α] [T3Space β]
-    {f : α → β} {a : α} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) :
+theorem continuousWithinAt_leftLim_Iic [TopologicalSpace X] [OrderTopology X] [T3Space Y]
+    {f : X → Y} {a : X} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) :
     ContinuousWithinAt f.leftLim (Iic a) a := by
   have : 𝓝[≤] a = 𝓝[<] a ⊔ pure a := by
     rw [← Iio_union_right, nhdsWithin_union]
@@ -151,14 +151,14 @@ theorem continuousWithinAt_leftLim_Iic [TopologicalSpace α] [OrderTopology α] 
   filter_upwards [Ioo_mem_nhdsLT_of_mem ⟨hc.1, hc.2.le⟩] with d hd using hu hd
 
 @[to_dual]
-theorem leftLim_leftLim [TopologicalSpace α] [OrderTopology α] [T3Space β]
-    {f : α → β} {a : α} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) :
+theorem leftLim_leftLim [TopologicalSpace X] [OrderTopology X] [T3Space Y]
+    {f : X → Y} {a : X} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) :
     f.leftLim.leftLim a = f.leftLim a :=
   (continuousWithinAt_leftLim_Iic h).leftLim_eq
 
 @[to_dual]
-theorem leftLim_rightLim [TopologicalSpace α] [OrderTopology α] [T3Space β]
-    {f : α → β} {a : α} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) [h' : (𝓝[<] a).NeBot] :
+theorem leftLim_rightLim [TopologicalSpace X] [OrderTopology X] [T3Space Y]
+    {f : X → Y} {a : X} (h : Tendsto f (𝓝[<] a) (𝓝 (f.leftLim a))) [h' : (𝓝[<] a).NeBot] :
     f.rightLim.leftLim a = f.leftLim a := by
   obtain ⟨b, hb⟩ : (Iio a).Nonempty := Filter.nonempty_of_mem (self_mem_nhdsWithin (a := a))
   apply leftLim_eq_of_tendsto
@@ -177,14 +177,14 @@ theorem leftLim_rightLim [TopologicalSpace α] [OrderTopology α] [T3Space β]
 
 @[to_dual]
 theorem tendsto_atTop_of_mapClusterPt
-    [TopologicalSpace α] [OrderTopology α] [T3Space β] [NoTopOrder α] {f g : α → β} {b : β}
+    [TopologicalSpace X] [OrderTopology X] [T3Space Y] [NoTopOrder X] {f g : X → Y} {b : Y}
     (h : Tendsto f atTop (𝓝 b)) (h' : ∀ᶠ x in atTop, MapClusterPt (g x) (𝓝 x) f) :
     Tendsto g atTop (𝓝 b) := by
-  rcases isEmpty_or_nonempty α with hα | hα
+  rcases isEmpty_or_nonempty X with hα | hα
   · simp [filter_eq_bot_of_isEmpty atTop]
   apply (closed_nhds_basis b).tendsto_right_iff.2
   rintro s ⟨s_mem, s_closed⟩
-  obtain ⟨u, hu⟩ : ∃ a, ∀ (b : α), a ≤ b → MapClusterPt (g b) (𝓝 b) f ∧ f b ∈ s := by
+  obtain ⟨u, hu⟩ : ∃ a, ∀ (b : X), a ≤ b → MapClusterPt (g b) (𝓝 b) f ∧ f b ∈ s := by
     simpa [eventually_atTop] using h'.and (h s_mem)
   filter_upwards [Ioi_mem_atTop u] with a (ha : u < a)
   apply s_closed.mem_of_mapClusterPt (hu a ha.le).1
@@ -192,18 +192,18 @@ theorem tendsto_atTop_of_mapClusterPt
 
 @[to_dual]
 theorem tendsto_leftLim_atTop_of_tendsto
-    [TopologicalSpace α] [OrderTopology α] [NoTopOrder α] [T3Space β]
-    {f : α → β} {b : β} (h : Tendsto f atTop (𝓝 b)) :
+    [TopologicalSpace X] [OrderTopology X] [NoTopOrder X] [T3Space Y]
+    {f : X → Y} {b : Y} (h : Tendsto f atTop (𝓝 b)) :
     Tendsto f.leftLim atTop (𝓝 b) := by
   apply tendsto_atTop_of_mapClusterPt h (Eventually.of_forall (fun x ↦ ?_))
   exact MapClusterPt.mono (mapClusterPt_leftLim _ _) nhdsWithin_le_nhds
 
 @[to_dual]
-theorem tendsto_rightLim_atTop_of_tendsto [TopologicalSpace α] [OrderTopology α] [T3Space β]
-    {f : α → β} {b : β} (h : Tendsto f atTop (𝓝 b)) :
+theorem tendsto_rightLim_atTop_of_tendsto [TopologicalSpace X] [OrderTopology X] [T3Space Y]
+    {f : X → Y} {b : Y} (h : Tendsto f atTop (𝓝 b)) :
     Tendsto f.rightLim atTop (𝓝 b) := by
-  cases topOrderOrNoTopOrder α
-  · simp only [OrderTop.atTop_eq α] at h ⊢
+  cases topOrderOrNoTopOrder X
+  · simp only [OrderTop.atTop_eq X] at h ⊢
     have : f.rightLim ⊤ = f ⊤ := rightLim_eq_of_isTop isTop_top
     rw [tendsto_nhds_unique h (tendsto_pure_nhds f ⊤), ← this]
     apply tendsto_pure_nhds
@@ -216,19 +216,19 @@ open Function
 
 namespace Monotone
 
-variable {α β : Type*} [LinearOrder α] [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
-  [OrderTopology β] {f : α → β} (hf : Monotone f) {x y : α}
+variable {X Y : Type*} [LinearOrder X] [ConditionallyCompleteLinearOrder Y] [TopologicalSpace Y]
+  [OrderTopology Y] {f : X → Y} (hf : Monotone f) {x y : X}
 include hf
 
 @[to_dual]
-theorem leftLim_eq_sSup [TopologicalSpace α] [OrderTopology α] [(𝓝[<] x).NeBot] :
+theorem leftLim_eq_sSup [TopologicalSpace X] [OrderTopology X] [(𝓝[<] x).NeBot] :
     leftLim f x = sSup (f '' Iio x) :=
   leftLim_eq_of_tendsto (hf.tendsto_nhdsLT x)
 
 @[to_dual le_rightLim]
 theorem leftLim_le (h : x ≤ y) : leftLim f x ≤ f y := by
-  let : TopologicalSpace α := Preorder.topology α
-  have : OrderTopology α := ⟨rfl⟩
+  let : TopologicalSpace X := Preorder.topology X
+  have : OrderTopology X := ⟨rfl⟩
   rcases eq_or_neBot (𝓝[<] x) with h' | h'
   · simpa [leftLim, h'] using hf h
   rw [leftLim_eq_sSup hf]
@@ -241,8 +241,8 @@ theorem leftLim_le (h : x ≤ y) : leftLim f x ≤ f y := by
 
 @[to_dual rightLim_le]
 theorem le_leftLim (h : x < y) : f x ≤ leftLim f y := by
-  let : TopologicalSpace α := Preorder.topology α
-  have : OrderTopology α := ⟨rfl⟩
+  let : TopologicalSpace X := Preorder.topology X
+  have : OrderTopology X := ⟨rfl⟩
   rcases eq_or_neBot (𝓝[<] y) with h' | h'
   · rw [leftLim_eq_of_eq_bot _ h']
     exact hf h.le
@@ -264,8 +264,8 @@ theorem leftLim_le_rightLim (h : x ≤ y) : leftLim f x ≤ rightLim f y :=
   (hf.leftLim_le le_rfl).trans (hf.le_rightLim h)
 
 theorem rightLim_le_leftLim (h : x < y) : rightLim f x ≤ leftLim f y := by
-  let : TopologicalSpace α := Preorder.topology α
-  have : OrderTopology α := ⟨rfl⟩
+  let : TopologicalSpace X := Preorder.topology X
+  have : OrderTopology X := ⟨rfl⟩
   rcases eq_or_neBot (𝓝[<] y) with (h' | h')
   · simpa [leftLim, h'] using rightLim_le hf h
   obtain ⟨a, ⟨xa, ay⟩⟩ : (Ioo x y).Nonempty := nonempty_of_mem (Ioo_mem_nhdsLT h)
@@ -273,14 +273,14 @@ theorem rightLim_le_leftLim (h : x < y) : rightLim f x ≤ leftLim f y := by
     rightLim f x ≤ f a := hf.rightLim_le xa
     _ ≤ leftLim f y := hf.le_leftLim ay
 
-variable [TopologicalSpace α] [OrderTopology α]
+variable [TopologicalSpace X] [OrderTopology X]
 
 @[to_dual]
-theorem tendsto_leftLim (x : α) : Tendsto f (𝓝[<] x) (𝓝 (leftLim f x)) :=
+theorem tendsto_leftLim (x : X) : Tendsto f (𝓝[<] x) (𝓝 (leftLim f x)) :=
   tendsto_leftLim_of_tendsto ⟨_, hf.tendsto_nhdsLT x⟩
 
 @[to_dual]
-theorem tendsto_leftLim_within (x : α) : Tendsto f (𝓝[<] x) (𝓝[≤] leftLim f x) := by
+theorem tendsto_leftLim_within (x : X) : Tendsto f (𝓝[<] x) (𝓝[≤] leftLim f x) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within f (hf.tendsto_leftLim x)
   filter_upwards [@self_mem_nhdsWithin _ _ x (Iio x)] with y hy using hf.le_leftLim hy
 
@@ -318,8 +318,8 @@ end Monotone
 
 namespace Antitone
 
-variable {α β : Type*} [LinearOrder α] [ConditionallyCompleteLinearOrder β] [TopologicalSpace β]
-  [OrderTopology β] {f : α → β} (hf : Antitone f) {x y : α}
+variable {X Y : Type*} [LinearOrder X] [ConditionallyCompleteLinearOrder Y] [TopologicalSpace Y]
+  [OrderTopology Y] {f : X → Y} (hf : Antitone f) {x y : X}
 include hf
 
 @[to_dual rightLim_le]
@@ -340,14 +340,14 @@ theorem rightLim_le_leftLim (h : x ≤ y) : rightLim f y ≤ leftLim f x :=
 theorem leftLim_le_rightLim (h : x < y) : leftLim f y ≤ rightLim f x :=
   hf.dual_right.rightLim_le_leftLim h
 
-variable [TopologicalSpace α] [OrderTopology α]
+variable [TopologicalSpace X] [OrderTopology X]
 
 @[to_dual]
-theorem tendsto_leftLim (x : α) : Tendsto f (𝓝[<] x) (𝓝 (leftLim f x)) :=
+theorem tendsto_leftLim (x : X) : Tendsto f (𝓝[<] x) (𝓝 (leftLim f x)) :=
   hf.dual_right.tendsto_leftLim x
 
 @[to_dual]
-theorem tendsto_leftLim_within (x : α) : Tendsto f (𝓝[<] x) (𝓝[≥] leftLim f x) :=
+theorem tendsto_leftLim_within (x : X) : Tendsto f (𝓝[<] x) (𝓝[≥] leftLim f x) :=
   hf.dual_right.tendsto_leftLim_within x
 
 /-- An antitone function is continuous to the left at a point if and only if its left limit

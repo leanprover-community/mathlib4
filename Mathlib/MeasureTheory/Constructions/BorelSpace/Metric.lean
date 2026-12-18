@@ -35,12 +35,12 @@ open scoped Topology NNReal ENNReal MeasureTheory
 
 universe u v w x y
 
-variable {α β : Type*} {s : Set α}
+variable {E β : Type*} {s : Set E}
 
 section PseudoMetricSpace
 
-variable [PseudoMetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
-variable [MeasurableSpace β] {x : α} {ε : ℝ}
+variable [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace β] {x : E} {ε : ℝ}
 
 open Metric
 
@@ -52,47 +52,47 @@ theorem measurableSet_ball : MeasurableSet (Metric.ball x ε) :=
 theorem measurableSet_closedBall : MeasurableSet (Metric.closedBall x ε) :=
   Metric.isClosed_closedBall.measurableSet
 
-theorem measurable_infDist {s : Set α} : Measurable fun x => infDist x s :=
+theorem measurable_infDist {s : Set E} : Measurable fun x => infDist x s :=
   (continuous_infDist_pt s).measurable
 
 @[fun_prop]
-theorem Measurable.infDist {f : β → α} (hf : Measurable f) {s : Set α} :
+theorem Measurable.infDist {f : β → E} (hf : Measurable f) {s : Set E} :
     Measurable fun x => infDist (f x) s :=
   measurable_infDist.comp hf
 
-theorem measurable_infNndist {s : Set α} : Measurable fun x => infNndist x s :=
+theorem measurable_infNndist {s : Set E} : Measurable fun x => infNndist x s :=
   (continuous_infNndist_pt s).measurable
 
 @[fun_prop]
-theorem Measurable.infNndist {f : β → α} (hf : Measurable f) {s : Set α} :
+theorem Measurable.infNndist {f : β → E} (hf : Measurable f) {s : Set E} :
     Measurable fun x => infNndist (f x) s :=
   measurable_infNndist.comp hf
 
 section
 
-variable [SecondCountableTopology α]
+variable [SecondCountableTopology E]
 
-theorem measurable_dist : Measurable fun p : α × α => dist p.1 p.2 :=
+theorem measurable_dist : Measurable fun p : E × E => dist p.1 p.2 :=
   continuous_dist.measurable
 
 @[fun_prop]
-theorem Measurable.dist {f g : β → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.dist {f g : β → E} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun b => dist (f b) (g b) :=
   continuous_dist.measurable2 hf hg
 
 @[fun_prop]
-lemma AEMeasurable.dist {f g : β → α} {μ : Measure β}
+lemma AEMeasurable.dist {f g : β → E} {μ : Measure β}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     AEMeasurable (fun b ↦ dist (f b) (g b)) μ :=
   continuous_dist.aemeasurable2 hf hg
 
-theorem measurable_nnDist : Measurable fun p : α × α => nnDist p.1 p.2 :=
+theorem measurable_nnDist : Measurable fun p : E × E => nnDist p.1 p.2 :=
   continuous_nnDist.measurable
 
 @[deprecated (since := "2026-11-07")] alias measurable_nndist := measurable_nnDist
 
 @[fun_prop]
-theorem Measurable.nnDist {f g : β → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.nnDist {f g : β → E} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun b => nnDist (f b) (g b) :=
   continuous_nnDist.measurable2 hf hg
 
@@ -104,8 +104,8 @@ end PseudoMetricSpace
 
 section PseudoEMetricSpace
 
-variable [PseudoEMetricSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
-variable [MeasurableSpace β] {x : α} {ε : ℝ≥0∞}
+variable [PseudoEMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
+variable [MeasurableSpace β] {x : E} {ε : ℝ≥0∞}
 
 open Metric
 
@@ -119,17 +119,17 @@ theorem measurable_edist_right : Measurable (edist x) := by fun_prop
 @[fun_prop]
 theorem measurable_edist_left : Measurable fun y ↦ edist y x := by fun_prop
 
-theorem measurable_infEDist {s : Set α} : Measurable fun x => infEDist x s :=
+theorem measurable_infEDist {s : Set E} : Measurable fun x => infEDist x s :=
   continuous_infEDist.measurable
 
 @[fun_prop]
-protected theorem Measurable.infEDist {f : β → α} (hf : Measurable f) {s : Set α} :
+protected theorem Measurable.infEDist {f : β → E} (hf : Measurable f) {s : Set E} :
     Measurable fun x => infEDist (f x) s :=
   measurable_infEDist.comp hf
 
 /-- If a set has a closed thickening with finite measure, then the measure of its `r`-closed
 thickenings converges to the measure of its closure as `r` tends to `0`. -/
-theorem tendsto_measure_cthickening {μ : Measure α} {s : Set α}
+theorem tendsto_measure_cthickening {μ : Measure E} {s : Set E}
     (hs : ∃ R > 0, μ (cthickening R s) ≠ ∞) :
     Tendsto (fun r => μ (cthickening r s)) (𝓝 0) (𝓝 (μ (closure s))) := by
   have A : Tendsto (fun r => μ (cthickening r s)) (𝓝[Ioi 0] 0) (𝓝 (μ (closure s))) := by
@@ -139,14 +139,14 @@ theorem tendsto_measure_cthickening {μ : Measure α} {s : Set α}
         (fun i j _ ij => cthickening_mono ij _) hs
   have B : Tendsto (fun r => μ (cthickening r s)) (𝓝[Iic 0] 0) (𝓝 (μ (closure s))) := by
     apply Tendsto.congr' _ tendsto_const_nhds
-    filter_upwards [self_mem_nhdsWithin (α := ℝ)] with _ hr
+    filter_upwards [self_mem_nhdsWithin (X := ℝ)] with _ hr
     rw [cthickening_of_nonpos hr]
   convert B.sup A
   exact (nhdsLE_sup_nhdsGT 0).symm
 
 /-- If a closed set has a closed thickening with finite measure, then the measure of its closed
 `r`-thickenings converge to its measure as `r` tends to `0`. -/
-theorem tendsto_measure_cthickening_of_isClosed {μ : Measure α} {s : Set α}
+theorem tendsto_measure_cthickening_of_isClosed {μ : Measure E} {s : Set E}
     (hs : ∃ R > 0, μ (cthickening R s) ≠ ∞) (h's : IsClosed s) :
     Tendsto (fun r => μ (cthickening r s)) (𝓝 0) (𝓝 (μ s)) := by
   convert tendsto_measure_cthickening hs
@@ -154,7 +154,7 @@ theorem tendsto_measure_cthickening_of_isClosed {μ : Measure α} {s : Set α}
 
 /-- If a set has a thickening with finite measure, then the measures of its `r`-thickenings
 converge to the measure of its closure as `r > 0` tends to `0`. -/
-theorem tendsto_measure_thickening {μ : Measure α} {s : Set α}
+theorem tendsto_measure_thickening {μ : Measure E} {s : Set E}
     (hs : ∃ R > 0, μ (thickening R s) ≠ ∞) :
     Tendsto (fun r => μ (thickening r s)) (𝓝[>] 0) (𝓝 (μ (closure s))) := by
   rw [closure_eq_iInter_thickening]
@@ -163,24 +163,24 @@ theorem tendsto_measure_thickening {μ : Measure α} {s : Set α}
 
 /-- If a closed set has a thickening with finite measure, then the measure of its
 `r`-thickenings converge to its measure as `r > 0` tends to `0`. -/
-theorem tendsto_measure_thickening_of_isClosed {μ : Measure α} {s : Set α}
+theorem tendsto_measure_thickening_of_isClosed {μ : Measure E} {s : Set E}
     (hs : ∃ R > 0, μ (thickening R s) ≠ ∞) (h's : IsClosed s) :
     Tendsto (fun r => μ (thickening r s)) (𝓝[>] 0) (𝓝 (μ s)) := by
   convert tendsto_measure_thickening hs
   exact h's.closure_eq.symm
 
-variable [SecondCountableTopology α]
+variable [SecondCountableTopology E]
 
-theorem measurable_edist : Measurable fun p : α × α => edist p.1 p.2 :=
+theorem measurable_edist : Measurable fun p : E × E => edist p.1 p.2 :=
   continuous_edist.measurable
 
 @[fun_prop]
-theorem Measurable.edist {f g : β → α} (hf : Measurable f) (hg : Measurable g) :
+theorem Measurable.edist {f g : β → E} (hf : Measurable f) (hg : Measurable g) :
     Measurable fun b => edist (f b) (g b) :=
   continuous_edist.measurable2 hf hg
 
 @[fun_prop]
-theorem AEMeasurable.edist {f g : β → α} {μ : Measure β} (hf : AEMeasurable f μ)
+theorem AEMeasurable.edist {f g : β → E} {μ : Measure β} (hf : AEMeasurable f μ)
     (hg : AEMeasurable g μ) : AEMeasurable (fun a => edist (f a) (g a)) μ :=
   continuous_edist.aemeasurable2 hf hg
 
@@ -188,9 +188,9 @@ end PseudoEMetricSpace
 
 /-- Given a compact set in a proper space, the measure of its `r`-closed thickenings converges to
 its measure as `r` tends to `0`. -/
-theorem tendsto_measure_cthickening_of_isCompact [MetricSpace α] [MeasurableSpace α]
-    [OpensMeasurableSpace α] [ProperSpace α] {μ : Measure α} [IsFiniteMeasureOnCompacts μ]
-    {s : Set α} (hs : IsCompact s) :
+theorem tendsto_measure_cthickening_of_isCompact [MetricSpace E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] [ProperSpace E] {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
+    {s : Set E} (hs : IsCompact s) :
     Tendsto (fun r => μ (Metric.cthickening r s)) (𝓝 0) (𝓝 (μ s)) :=
   tendsto_measure_cthickening_of_isClosed
     ⟨1, zero_lt_one, hs.isBounded.cthickening.measure_lt_top.ne⟩ hs.isClosed
@@ -243,34 +243,34 @@ end ContinuousENorm
 
 section NormedAddCommGroup
 
-variable [MeasurableSpace α] [NormedAddCommGroup α] [OpensMeasurableSpace α] [MeasurableSpace β]
+variable [MeasurableSpace E] [NormedAddCommGroup E] [OpensMeasurableSpace E] [MeasurableSpace β]
 
 @[fun_prop]
-theorem measurable_norm : Measurable (norm : α → ℝ) :=
+theorem measurable_norm : Measurable (norm : E → ℝ) :=
   continuous_norm.measurable
 
 @[fun_prop]
-theorem Measurable.norm {f : β → α} (hf : Measurable f) : Measurable fun a => norm (f a) :=
+theorem Measurable.norm {f : β → E} (hf : Measurable f) : Measurable fun a => norm (f a) :=
   measurable_norm.comp hf
 
 @[fun_prop]
-theorem AEMeasurable.norm {f : β → α} {μ : Measure β} (hf : AEMeasurable f μ) :
+theorem AEMeasurable.norm {f : β → E} {μ : Measure β} (hf : AEMeasurable f μ) :
     AEMeasurable (fun a => norm (f a)) μ :=
   measurable_norm.comp_aemeasurable hf
 
-theorem measurable_nnNorm : Measurable (nnNorm : α → ℝ≥0) :=
+theorem measurable_nnNorm : Measurable (nnNorm : E → ℝ≥0) :=
   continuous_nnNorm.measurable
 
 @[deprecated (since := "2026-10-31")] alias measurable_nnnorm := measurable_nnNorm
 
 @[fun_prop]
-protected theorem Measurable.nnNorm {f : β → α} (hf : Measurable f) : Measurable fun a => ‖f a‖₊ :=
+protected theorem Measurable.nnNorm {f : β → E} (hf : Measurable f) : Measurable fun a => ‖f a‖₊ :=
   measurable_nnNorm.comp hf
 
 @[deprecated (since := "2026-10-31")] protected alias Measurable.nnnorm := Measurable.nnNorm
 
 @[fun_prop]
-protected lemma AEMeasurable.nnNorm {f : β → α} {μ : Measure β} (hf : AEMeasurable f μ) :
+protected lemma AEMeasurable.nnNorm {f : β → E} {μ : Measure β} (hf : AEMeasurable f μ) :
     AEMeasurable (fun a => ‖f a‖₊) μ :=
   measurable_nnNorm.comp_aemeasurable hf
 

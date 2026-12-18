@@ -108,10 +108,12 @@ syntax foldAction := "(" ident ppSpace strLit "*" (precedence)? " => " foldKind
 /-- `notation!` argument binding a name. -/
 syntax identOptScoped :=
   ident (notFollowedBy(":" "(" "scoped") precedence)? (":" "(" "scoped " ident " => " term ")")?
+/-- `notation!` argument forbidding whitespace before the next item. -/
+syntax noWsItem := atomic("(" &"noWs" ")")
 /-- `notation!` argument. -/
 -- Note: there is deliberately no ppSpace between items
 -- so that the space in the literals themselves stands out
-syntax notationBangItem := strLit <|> bindersItem <|> identOptScoped <|> foldAction
+syntax notationBangItem := strLit <|> bindersItem <|> noWsItem <|> identOptScoped <|> foldAction
 
 /-! ## Expression matching
 
@@ -210,6 +212,13 @@ def matchTypeOf (matchTy : Matcher) : Matcher := fun s => do
 /-- Matches raw `Nat` literals. -/
 def natLitMatcher (n : Nat) : Matcher := fun s => do
   guard <| (← getExpr).rawNatLit? == n
+  return s
+
+/-- Matcher for a proof, which is not inspected at all since proofs are irrelevant.
+Since the proof is then not displayed, this fails when `pp.proofs` is set, similarly to how
+proofs are not elided as `⋯` in that case. -/
+def matchProof : Matcher := fun s => do
+  guard !(← getPPOption getPPProofs)
   return s
 
 /-- Matches applications. -/
@@ -341,6 +350,9 @@ partial def exprToMatcher (boundFVars : Std.HashMap FVarId Name)
           -- The type of the instance is already accounted for by the previous arguments
           -- and the type of `f`.
           matcher ← ``(matchApp $matcher pure)
+        else if ← isProof arg then
+          -- By proof irrelevance, there is no need to match proofs.
+          matcher ← ``(matchApp $matcher matchProof)
         else
           let (_, matchArg) ← exprToMatcher boundFVars localFVars arg
           matcher ← ``(matchApp $matcher $matchArg)
@@ -382,11 +394,30 @@ partial def mkExprMatcher (stx : Term) (boundNames : Array Name) :
       try
         Term.elabPattern stx none
       catch e =>
-        logException e
-        trace[notationBang] "Could not elaborate pattern{indentD stx}\nError: {e.toMessageData}"
-        -- Convert the exception into an `OptionT` failure so that the warning below
-        -- suggesting alternatives appears.
-        failure
+        -- Tactic blocks often fail on the pattern, since it contains free variables in place of
+        -- the notation's arguments. They usually produce proofs, which `exprToMatcher` does not
+        -- match anyway, so we try again with all tactic blocks replaced by named holes.
+        let holes ← IO.mkRef #[]
+        let stx' : Term := ⟨← stx.raw.replaceM fun s => do
+          unless s.isOfKind ``Parser.Term.byTactic do return none
+          let n ← mkFreshUserName `h
+          holes.modify (·.push n)
+          return some (← `(?$(mkIdent n)))⟩
+        try
+          if (← holes.get).isEmpty then throw e
+          let patt ← Term.elabPattern stx' none
+          -- The holes are matched by `matchProof` if they are proofs, but they would match
+          -- anything if they were data, so we only accept the result if all holes are proofs.
+          for n in ← holes.get do
+            let some mvarId := (← getMCtx).findUserName? n | continue
+            unless ← isProof (.mvar mvarId) do throw e
+          pure patt
+        catch _ =>
+          logException e
+          trace[notationBang] "Could not elaborate pattern{indentD stx}\nError: {e.toMessageData}"
+          -- Convert the exception into an `OptionT` failure so that the warning below
+          -- suggesting alternatives appears.
+          failure
     trace[notationBang] "Generating matcher for pattern {patt}"
     exprToMatcher boundFVars {} patt
 
@@ -563,6 +594,9 @@ def elabNotationBang (doc : Option (TSyntax ``Parser.Command.docComment))
   let mut hasScoped := false
   for item in items do
     match item with
+    | `(notationBangItem| (noWs)) =>
+      -- `(noWs)` does not produce a syntax node, so there is nothing to add to the pattern
+      syntaxArgs := syntaxArgs.push (← `(stx| noWs))
     | `(notationBangItem| $lit:str) =>
       -- Can't use `pushMacro` since it inserts an extra variable into the pattern for `str`, which
       -- breaks our delaborator
@@ -699,6 +733,9 @@ notation! "MyList[" (x", "* => foldr (a b => MyList.cons a b) MyList.nil) "]" =>
 ```
 By default notation is unable to mention any variables defined using `variable`, but
 `local notation!` is able to use such local variables.
+
+The item `(noWs)` forbids whitespace before the next item, as in `syntax`. For example,
+`notation!:max μ (noWs) "[|" s "]" => cond μ s` parses `μ[|s]` but not `μ [|s]`.
 
 If the notation should not have a pretty printer, use `macro` or `syntax` and `macro_rules`
 instead.

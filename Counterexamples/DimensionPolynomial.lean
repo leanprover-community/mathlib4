@@ -10,18 +10,21 @@ public import Mathlib.RingTheory.KrullDimension.LocalRing
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Krull dimension of polynomial ring
 
 We show that not all commutative rings `R` satisfy `ringKrullDim R[X] = ringKrullDim R + 1`,
 following the construction in the reference link.
 
-We define the commutative ring `A` as `{f ∈ k(t)⟦Y⟧ | f(0) ∈ k}` for a field $k$, and show that
+We define the commutative ring `A` as `{f ∈ k(t)⟦Y⟧ | f(0) ∈ k}` for a field `k`, and show that
 `ringKrullDim A = 1` but `ringKrullDim A[X] = 3`.
 
 ## References
 
-<https://math.stackexchange.com/questions/1267419/examples-of-rings-whose-polynomial-rings-have-large-dimension>
+* {url}`https://math.stackexchange.com/questions/1267419/examples-of-rings-whose-polynomial-rings-have-large-dimension`
 -/
 
 @[expose] public section

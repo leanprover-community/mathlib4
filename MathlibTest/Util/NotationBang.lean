@@ -187,6 +187,30 @@ warning: Was not able to generate a pretty printer for this notation. If you do 
 notation! "error" => idStr Nat.zero
 
 section
+-- Tactic blocks in the expansion are ignored when generating the pretty printer.
+set_option linter.unusedTactic false
+local notation! "#" n => Fin.mk n (by decide)
+
+/-- info: #1 : Fin 5 -/
+#guard_msgs in #check (#1 : Fin 5)
+
+-- Since proofs are not matched, this also applies to proofs not produced by the tactic block.
+/-- info: fun h ↦ #1 : 1 < 5 → Fin 5 -/
+#guard_msgs in #check fun h : 1 < 5 => (Fin.mk 1 h : Fin 5)
+
+-- In particular, this does not round-trip, since `decide` cannot prove `n < 5`.
+/-- info: fun n h ↦ #n : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in #check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+-- Setting `pp.proofs` turns this off, so that proofs are not hidden by the notation.
+/-- info: fun n h ↦ ⟨n, h⟩ : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in
+set_option pp.proofs true in
+#check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+def addLt (n : ℕ) (_ : n < 5) (m : ℕ) : ℕ := n + m
+
+-- Tactic blocks producing data are not ignored, since the notation would then match any value.
 /--
 warning: Was not able to generate a pretty printer for this notation. If you do not expect it to be
 pretty printable, then you can use `macro` or `syntax` and `macro_rules` instead. If the notation
@@ -194,7 +218,26 @@ expansion refers to section variables, be sure to do `local notation!`. Otherwis
 be able to adjust the notation expansion to make it matchable; pretty printing relies on deriving an expression
 matcher from the expansion. (Use `set_option trace.notationBang true` to get some debug information.)
 -/
-#guard_msgs (warning, drop error) in local notation! "#" n => Fin.mk n (by decide)
+#guard_msgs (warning, drop error) in
+local notation! "addLt3" n => addLt n (by decide) (by exact 3)
+
+/-- info: addLt 1 ⋯ 7 : ℕ -/
+#guard_msgs in #check addLt 1 (by decide) 7
+end
+
+section
+set_option linter.unusedTactic false
+local macro "#" n:term : term => `(Fin.mk $n (by decide))
+
+example : Fin 5 := #1
+
+/--
+error: Tactic `decide` proved that the proposition
+  6 < 5
+is false
+-/
+#guard_msgs in example : Fin 5 := #6
+
 end
 
 section test_scoped
@@ -267,3 +310,32 @@ Note: This linter can be disabled with `set_option linter.deprecated.syntax fals
 -/
 #guard_msgs in
 scoped[MyNotation] notation3 "deprecatedScopedNotation3" => (0 : Nat)
+
+section noWs
+
+def noWsTest (a b : Nat) : Nat := a + b
+
+local notation!:max a (noWs) "[|" b "]" => noWsTest a b
+
+variable (m n : Nat)
+
+/-- info: m[|n] : ℕ -/
+#guard_msgs in #check m[|n]
+
+/-- info: (m + 1)[|n] : ℕ -/
+#guard_msgs in #check (m + 1)[|n]
+
+-- Whitespace before `[|` is rejected.
+/-- info: false -/
+#guard_msgs in
+run_cmd Lean.logInfo m!"{(Lean.Parser.runParserCategory (← Lean.getEnv) `term "m [|n]").toBool}"
+
+-- Test the pretty-printing of `notation!` itself.
+/-- info: `notation!:max a (noWs) "[|" b "]" => noWsTest a b` -/
+#guard_msgs in
+run_cmd do
+  let .ok stx := Lean.Parser.runParserCategory (← Lean.getEnv) `command
+    "notation!:max a (noWs) \"[|\" b \"]\" => noWsTest a b" | unreachable!
+  Lean.logInfo m!"`{← Lean.Elab.Command.liftCoreM <| Lean.PrettyPrinter.ppCommand ⟨stx⟩}`"
+
+end noWs

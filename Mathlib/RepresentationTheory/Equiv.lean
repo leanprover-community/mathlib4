@@ -11,7 +11,9 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 /-!
-# Main purpose
+# Constructions of equivalences of representations
+
+## Main purpose
 
 This file is a preliminary file for the `Iso`s in `Rep`, we build all the isomorphisms from
 representation level to avoid abusing defeq.

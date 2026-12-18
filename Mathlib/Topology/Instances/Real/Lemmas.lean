@@ -29,7 +29,7 @@ open scoped Topology Uniformity Interval
 
 universe u v w
 
-variable {α : Type u}
+variable {X : Type u}
 
 theorem Real.isTopologicalBasis_Ioo_rat :
     @IsTopologicalBasis ℝ _ (⋃ (a : ℚ) (b : ℚ) (_ : a < b), {Ioo (a : ℝ) b}) :=
@@ -132,13 +132,13 @@ section Periodic
 namespace Function
 
 /-- A continuous, periodic function has compact range. -/
-theorem Periodic.compact_of_continuous [TopologicalSpace α] {f : ℝ → α} {c : ℝ} (hp : Periodic f c)
+theorem Periodic.compact_of_continuous [TopologicalSpace X] {f : ℝ → X} {c : ℝ} (hp : Periodic f c)
     (hc : c ≠ 0) (hf : Continuous f) : IsCompact (range f) := by
   rw [← hp.image_uIcc hc 0]
   exact isCompact_uIcc.image hf
 
 /-- A continuous, periodic function is bounded. -/
-theorem Periodic.isBounded_of_continuous [PseudoMetricSpace α] {f : ℝ → α} {c : ℝ}
+theorem Periodic.isBounded_of_continuous [PseudoMetricSpace X] {f : ℝ → X} {c : ℝ}
     (hp : Periodic f c) (hc : c ≠ 0) (hf : Continuous f) : IsBounded (range f) :=
   (hp.compact_of_continuous hc hf).isBounded
 

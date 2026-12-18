@@ -22,18 +22,18 @@ open scoped Topology
 
 open OrderDual (toDual ofDual)
 
-variable {α : Type*}
+variable {X : Type*}
 
 section DenselyOrdered
 
-variable [TopologicalSpace α] [LinearOrder α] [OrderTopology α] [DenselyOrdered α] {a b : α}
-  {s : Set α}
+variable [TopologicalSpace X] [LinearOrder X] [OrderTopology X] [DenselyOrdered X] {a b : X}
+  {s : Set X}
 
 /-- The closure of the interval `(a, +∞)` is the closed interval `[a, +∞)`, unless `a` is a top
 element. -/
 @[to_dual /-- The closure of the interval `(-∞, a)` is the closed interval `(∞, a]`,
 unless `a` is a bot element. -/]
-theorem closure_Ioi' {a : α} (h : (Ioi a).Nonempty) : closure (Ioi a) = Ici a := by
+theorem closure_Ioi' {a : X} (h : (Ioi a).Nonempty) : closure (Ioi a) = Ici a := by
   apply Subset.antisymm
   · exact closure_minimal Ioi_subset_Ici_self isClosed_Ici
   · rw [← sdiff_subset_closure_iff, Ici_sdiff_Ioi_same, singleton_subset_iff]
@@ -41,18 +41,18 @@ theorem closure_Ioi' {a : α} (h : (Ioi a).Nonempty) : closure (Ioi a) = Ici a :
 
 /-- The closure of the interval `(a, +∞)` is the closed interval `[a, +∞)`. -/
 @[to_dual (attr := simp) /-- The closure of the interval `(-∞, a)` is the interval `(-∞, a]`. -/]
-theorem closure_Ioi (a : α) [NoMaxOrder α] : closure (Ioi a) = Ici a :=
+theorem closure_Ioi (a : X) [NoMaxOrder X] : closure (Ioi a) = Ici a :=
   closure_Ioi' nonempty_Ioi
 
 @[to_dual of_disjoint_nhds_Iio]
-theorem IsMax.of_disjoint_nhds_Ioi {x : α} {u : Set α} (hu : u ∈ nhds x)
+theorem IsMax.of_disjoint_nhds_Ioi {x : X} {u : Set X} (hu : u ∈ nhds x)
     (hd : Disjoint u (Set.Ioi x)) : IsMax x := by
   by_contra hx
   exact (mem_closure_iff_nhds.mp (closure_Ioi' (not_isMax_iff.mp hx) ▸ self_mem_Ici) u hu).ne_empty
     (disjoint_iff.mp hd)
 
 @[to_dual]
-theorem nonempty_nhds_inter_Ioi {x : α} {u : Set α} (hu : u ∈ nhds x) (hx : ¬IsMax x) :
+theorem nonempty_nhds_inter_Ioi {x : X} {u : Set X} (hu : u ∈ nhds x) (hx : ¬IsMax x) :
     (u ∩ Set.Ioi x).Nonempty := by
   by_contra h
   exact hx (IsMax.of_disjoint_nhds_Ioi hu (Set.disjoint_iff_inter_eq_empty.mpr
@@ -60,7 +60,7 @@ theorem nonempty_nhds_inter_Ioi {x : α} {u : Set α} (hu : u ∈ nhds x) (hx : 
 
 /-- The closure of the open interval `(a, b)` is the closed interval `[a, b]`. -/
 @[to_dual none, simp]
-theorem closure_Ioo {a b : α} (hab : a ≠ b) : closure (Ioo a b) = Icc a b := by
+theorem closure_Ioo {a b : X} (hab : a ≠ b) : closure (Ioo a b) = Icc a b := by
   apply Subset.antisymm
   · exact closure_minimal Ioo_subset_Icc_self isClosed_Icc
   · rcases hab.lt_or_gt with hab | hab
@@ -72,55 +72,55 @@ theorem closure_Ioo {a b : α} (hab : a ≠ b) : closure (Ioo a b) = Icc a b := 
       exact empty_subset _
 
 @[simp]
-theorem closure_uIoo {a b : α} (hab : a ≠ b) : closure (uIoo a b) = uIcc a b := by
+theorem closure_uIoo {a b : X} (hab : a ≠ b) : closure (uIoo a b) = uIcc a b := by
   simp [uIoo, uIcc, hab]
 
 /-- The closure of the interval `(a, b]` is the closed interval `[a, b]`. -/
 @[simp]
-theorem closure_Ioc {a b : α} (hab : a ≠ b) : closure (Ioc a b) = Icc a b := by
+theorem closure_Ioc {a b : X} (hab : a ≠ b) : closure (Ioc a b) = Icc a b := by
   apply Subset.antisymm
   · exact closure_minimal Ioc_subset_Icc_self isClosed_Icc
   · apply Subset.trans _ (closure_mono Ioo_subset_Ioc_self)
     rw [closure_Ioo hab]
 
 @[simp]
-theorem closure_uIoc {a b : α} (hab : a ≠ b) : closure (uIoc a b) = uIcc a b := by
+theorem closure_uIoc {a b : X} (hab : a ≠ b) : closure (uIoc a b) = uIcc a b := by
   simp [uIoc, uIcc, hab]
 
 /-- The closure of the interval `[a, b)` is the closed interval `[a, b]`. -/
 @[simp, to_dual none]
-theorem closure_Ico {a b : α} (hab : a ≠ b) : closure (Ico a b) = Icc a b := by
+theorem closure_Ico {a b : X} (hab : a ≠ b) : closure (Ico a b) = Icc a b := by
   apply Subset.antisymm
   · exact closure_minimal Ico_subset_Icc_self isClosed_Icc
   · apply Subset.trans _ (closure_mono Ioo_subset_Ico_self)
     rw [closure_Ioo hab]
 
 @[to_dual (attr := simp)]
-theorem interior_Ici' {a : α} (ha : (Iio a).Nonempty) : interior (Ici a) = Ioi a := by
+theorem interior_Ici' {a : X} (ha : (Iio a).Nonempty) : interior (Ici a) = Ioi a := by
   rw [← compl_Iio, interior_compl, closure_Iio' ha, compl_Iic]
 
 @[to_dual]
-theorem interior_Ici [NoMinOrder α] {a : α} : interior (Ici a) = Ioi a :=
+theorem interior_Ici [NoMinOrder X] {a : X} : interior (Ici a) = Ioi a :=
   interior_Ici' nonempty_Iio
 
 @[simp]
-theorem interior_Icc [NoMinOrder α] [NoMaxOrder α] {a b : α} : interior (Icc a b) = Ioo a b := by
+theorem interior_Icc [NoMinOrder X] [NoMaxOrder X] {a b : X} : interior (Icc a b) = Ioo a b := by
   rw [← Ici_inter_Iic, interior_inter, interior_Ici, interior_Iic, Ioi_inter_Iio]
 
 @[simp]
-theorem Icc_mem_nhds_iff [NoMinOrder α] [NoMaxOrder α] {a b x : α} :
+theorem Icc_mem_nhds_iff [NoMinOrder X] [NoMaxOrder X] {a b x : X} :
     Icc a b ∈ 𝓝 x ↔ x ∈ Ioo a b := by
   rw [← interior_Icc, mem_interior_iff_mem_nhds]
 
 @[to_dual (attr := simp)]
-theorem interior_Ico [NoMinOrder α] {a b : α} : interior (Ico a b) = Ioo a b := by
+theorem interior_Ico [NoMinOrder X] {a b : X} : interior (Ico a b) = Ioo a b := by
   rw [← Ici_inter_Iio, interior_inter, interior_Ici, interior_Iio, Ioi_inter_Iio]
 
 @[to_dual (attr := simp)]
-theorem Ico_mem_nhds_iff [NoMinOrder α] {a b x : α} : Ico a b ∈ 𝓝 x ↔ x ∈ Ioo a b := by
+theorem Ico_mem_nhds_iff [NoMinOrder X] {a b x : X} : Ico a b ∈ 𝓝 x ↔ x ∈ Ioo a b := by
   rw [← interior_Ico, mem_interior_iff_mem_nhds]
 
-theorem closure_interior_Icc {a b : α} (h : a ≠ b) : closure (interior (Icc a b)) = Icc a b :=
+theorem closure_interior_Icc {a b : X} (h : a ≠ b) : closure (interior (Icc a b)) = Icc a b :=
   (closure_minimal interior_subset isClosed_Icc).antisymm <|
     calc
       Icc a b = closure (Ioo a b) := (closure_Ioo h).symm
@@ -128,7 +128,7 @@ theorem closure_interior_Icc {a b : α} (h : a ≠ b) : closure (interior (Icc a
         closure_mono (interior_maximal Ioo_subset_Icc_self isOpen_Ioo)
 
 @[to_dual]
-theorem Ioc_subset_closure_interior (a b : α) : Ioc a b ⊆ closure (interior (Ioc a b)) := by
+theorem Ioc_subset_closure_interior (a b : X) : Ioc a b ⊆ closure (interior (Ioc a b)) := by
   rcases eq_or_ne a b with (rfl | h)
   · simp
   · calc
@@ -138,65 +138,65 @@ theorem Ioc_subset_closure_interior (a b : α) : Ioc a b ⊆ closure (interior (
         closure_mono (interior_maximal Ioo_subset_Ioc_self isOpen_Ioo)
 
 @[to_dual (attr := simp)]
-theorem frontier_Ici' {a : α} (ha : (Iio a).Nonempty) : frontier (Ici a) = {a} := by
+theorem frontier_Ici' {a : X} (ha : (Iio a).Nonempty) : frontier (Ici a) = {a} := by
   simp [frontier, ha]
 
 @[to_dual]
-theorem frontier_Ici [NoMinOrder α] {a : α} : frontier (Ici a) = {a} :=
+theorem frontier_Ici [NoMinOrder X] {a : X} : frontier (Ici a) = {a} :=
   frontier_Ici' nonempty_Iio
 
 @[to_dual (attr := simp)]
-theorem frontier_Ioi' {a : α} (ha : (Ioi a).Nonempty) : frontier (Ioi a) = {a} := by
+theorem frontier_Ioi' {a : X} (ha : (Ioi a).Nonempty) : frontier (Ioi a) = {a} := by
   simp [frontier, closure_Ioi' ha]
 
 @[to_dual]
-theorem frontier_Ioi [NoMaxOrder α] {a : α} : frontier (Ioi a) = {a} :=
+theorem frontier_Ioi [NoMaxOrder X] {a : X} : frontier (Ioi a) = {a} :=
   frontier_Ioi' nonempty_Ioi
 
 @[simp]
-theorem frontier_Icc [NoMinOrder α] [NoMaxOrder α] {a b : α} (h : a ≤ b) :
+theorem frontier_Icc [NoMinOrder X] [NoMaxOrder X] {a b : X} (h : a ≤ b) :
     frontier (Icc a b) = {a, b} := by simp [frontier, h, Icc_sdiff_Ioo_same]
 
 @[simp]
-theorem frontier_Ioo {a b : α} (h : a < b) : frontier (Ioo a b) = {a, b} := by
+theorem frontier_Ioo {a b : X} (h : a < b) : frontier (Ioo a b) = {a, b} := by
   rw [frontier, closure_Ioo h.ne, interior_Ioo, Icc_sdiff_Ioo_same h.le]
 
 @[simp]
-theorem frontier_Ico [NoMinOrder α] {a b : α} (h : a < b) : frontier (Ico a b) = {a, b} := by
+theorem frontier_Ico [NoMinOrder X] {a b : X} (h : a < b) : frontier (Ico a b) = {a, b} := by
   rw [frontier, closure_Ico h.ne, interior_Ico, Icc_sdiff_Ioo_same h.le]
 
 @[simp]
-theorem frontier_Ioc [NoMaxOrder α] {a b : α} (h : a < b) : frontier (Ioc a b) = {a, b} := by
+theorem frontier_Ioc [NoMaxOrder X] {a b : X} (h : a < b) : frontier (Ioc a b) = {a, b} := by
   rw [frontier, closure_Ioc h.ne, interior_Ioc, Icc_sdiff_Ioo_same h.le]
 
 @[to_dual]
-theorem nhdsWithin_Ioi_neBot' {a b : α} (H₁ : (Ioi a).Nonempty) (H₂ : a ≤ b) :
+theorem nhdsWithin_Ioi_neBot' {a b : X} (H₁ : (Ioi a).Nonempty) (H₂ : a ≤ b) :
     NeBot (𝓝[Ioi a] b) :=
   mem_closure_iff_nhdsWithin_neBot.1 <| by rwa [closure_Ioi' H₁]
 
 @[to_dual]
-theorem nhdsWithin_Ioi_neBot [NoMaxOrder α] {a b : α} (H : a ≤ b) : NeBot (𝓝[Ioi a] b) :=
+theorem nhdsWithin_Ioi_neBot [NoMaxOrder X] {a b : X} (H : a ≤ b) : NeBot (𝓝[Ioi a] b) :=
   nhdsWithin_Ioi_neBot' nonempty_Ioi H
 
 @[to_dual nhdsLT_neBot_of_exists_lt]
-theorem nhdsGT_neBot_of_exists_gt {a : α} (H : ∃ b, a < b) : NeBot (𝓝[>] a) :=
+theorem nhdsGT_neBot_of_exists_gt {a : X} (H : ∃ b, a < b) : NeBot (𝓝[>] a) :=
   nhdsWithin_Ioi_neBot' H (le_refl a)
 
 @[to_dual]
-instance nhdsGT_neBot [NoMaxOrder α] (a : α) : NeBot (𝓝[>] a) := nhdsWithin_Ioi_neBot le_rfl
+instance nhdsGT_neBot [NoMaxOrder X] (a : X) : NeBot (𝓝[>] a) := nhdsWithin_Ioi_neBot le_rfl
 
 @[to_dual left_nhdsWithin_Ioc_neBot]
-theorem right_nhdsWithin_Ico_neBot {a b : α} (H : a < b) : NeBot (𝓝[Ico a b] b) :=
+theorem right_nhdsWithin_Ico_neBot {a b : X} (H : a < b) : NeBot (𝓝[Ico a b] b) :=
   (isLUB_Ico H).nhdsWithin_neBot (nonempty_Ico.2 H)
 
 @[to_dual right_nhdsWithin_Ioo_neBot]
-theorem left_nhdsWithin_Ioo_neBot {a b : α} (H : a < b) : NeBot (𝓝[Ioo a b] a) :=
+theorem left_nhdsWithin_Ioo_neBot {a b : X} (H : a < b) : NeBot (𝓝[Ioo a b] a) :=
   (isGLB_Ioo H).nhdsWithin_neBot (nonempty_Ioo.2 H)
 
-instance (x : α) [Nontrivial α] : NeBot (𝓝[≠] x) := by
+instance (x : X) [Nontrivial X] : NeBot (𝓝[≠] x) := by
   refine forall_mem_nonempty_iff_neBot.1 fun s hs => ?_
-  obtain ⟨u, u_open, xu, us⟩ : ∃ u : Set α, IsOpen u ∧ x ∈ u ∧ u ∩ {x}ᶜ ⊆ s := mem_nhdsWithin.1 hs
-  obtain ⟨a, b, a_lt_b, hab⟩ : ∃ a b : α, a < b ∧ Ioo a b ⊆ u := u_open.exists_Ioo_subset ⟨x, xu⟩
+  obtain ⟨u, u_open, xu, us⟩ : ∃ u : Set X, IsOpen u ∧ x ∈ u ∧ u ∩ {x}ᶜ ⊆ s := mem_nhdsWithin.1 hs
+  obtain ⟨a, b, a_lt_b, hab⟩ : ∃ a b : X, a < b ∧ Ioo a b ⊆ u := u_open.exists_Ioo_subset ⟨x, xu⟩
   obtain ⟨y, hy⟩ : ∃ y, a < y ∧ y < b := exists_between a_lt_b
   rcases ne_or_eq x y with (xy | rfl)
   · exact ⟨y, us ⟨hab hy, xy.symm⟩⟩
@@ -207,39 +207,39 @@ instance (x : α) [Nontrivial α] : NeBot (𝓝[≠] x) := by
 
 We would prefer for this to be an instance but even at `(priority := 100)` this was problematic so
 we have deferred this issue. TODO Promote this to an `instance`! -/
-lemma DenselyOrdered.subsingleton_of_discreteTopology [DiscreteTopology α] : Subsingleton α := by
-  suffices ∀ a b : α, b ≤ a from ⟨fun a b ↦ le_antisymm (this b a) (this a b)⟩
+lemma DenselyOrdered.subsingleton_of_discreteTopology [DiscreteTopology X] : Subsingleton X := by
+  suffices ∀ a b : X, b ≤ a from ⟨fun a b ↦ le_antisymm (this b a) (this a b)⟩
   intro a b
   by_contra! contra
   have : Ioo a b = Icc a b := by rw [← closure_discrete (Ioo a b), closure_Ioo contra.ne]
   grind => have : b ∈ Ioo a b; finish
 
-/-- Let `s` be a dense set in a nontrivial dense linear order `α`. If `s` is a
-separable space (e.g., if `α` has a second countable topology), then there exists a countable
-dense subset `t ⊆ s` such that `t` does not contain bottom/top elements of `α`. -/
-theorem Dense.exists_countable_dense_subset_no_bot_top [Nontrivial α] {s : Set α} [SeparableSpace s]
+/-- Let `s` be a dense set in a nontrivial dense linear order `X`. If `s` is a
+separable space (e.g., if `X` has a second countable topology), then there exists a countable
+dense subset `t ⊆ s` such that `t` does not contain bottom/top elements of `X`. -/
+theorem Dense.exists_countable_dense_subset_no_bot_top [Nontrivial X] {s : Set X} [SeparableSpace s]
     (hs : Dense s) :
     ∃ t, t ⊆ s ∧ t.Countable ∧ Dense t ∧ (∀ x, IsBot x → x ∉ t) ∧ ∀ x, IsTop x → x ∉ t := by
   rcases hs.exists_countable_dense_subset with ⟨t, hts, htc, htd⟩
   refine ⟨t \ ({ x | IsBot x } ∪ { x | IsTop x }), ?_, ?_, ?_, fun x hx => ?_, fun x hx => ?_⟩
   · exact sdiff_subset.trans hts
   · exact htc.mono sdiff_subset
-  · exact htd.sdiff_finite ((subsingleton_isBot α).finite.union (subsingleton_isTop α).finite)
+  · exact htd.sdiff_finite ((subsingleton_isBot X).finite.union (subsingleton_isTop X).finite)
   · simp [hx]
   · simp [hx]
 
-variable (α) in
-/-- If `α` is a nontrivial separable dense linear order, then there exists a
-countable dense set `s : Set α` that contains neither top nor bottom elements of `α`.
+variable (X) in
+/-- If `X` is a nontrivial separable dense linear order, then there exists a
+countable dense set `s : Set X` that contains neither top nor bottom elements of `X`.
 For a dense set containing both bot and top elements, see
 `exists_countable_dense_bot_top`. -/
-theorem exists_countable_dense_no_bot_top [SeparableSpace α] [Nontrivial α] :
-    ∃ s : Set α, s.Countable ∧ Dense s ∧ (∀ x, IsBot x → x ∉ s) ∧ ∀ x, IsTop x → x ∉ s := by
+theorem exists_countable_dense_no_bot_top [SeparableSpace X] [Nontrivial X] :
+    ∃ s : Set X, s.Countable ∧ Dense s ∧ (∀ x, IsBot x → x ∉ s) ∧ ∀ x, IsTop x → x ∉ s := by
   simpa using dense_univ.exists_countable_dense_subset_no_bot_top
 
 /-- `Set.Ico a b` is only closed if it is empty. -/
 @[to_dual (attr := simp) /-- `Set.Ioc a b` is only closed if it is empty. -/]
-theorem isClosed_Ico_iff {a b : α} : IsClosed (Set.Ico a b) ↔ b ≤ a := by
+theorem isClosed_Ico_iff {a b : X} : IsClosed (Set.Ico a b) ↔ b ≤ a := by
   refine ⟨fun h => le_of_not_gt fun hab => ?_, by simp_all⟩
   have := h.closure_eq
   rw [closure_Ico hab.ne, Icc_eq_Ico_same_iff] at this
@@ -247,7 +247,7 @@ theorem isClosed_Ico_iff {a b : α} : IsClosed (Set.Ico a b) ↔ b ≤ a := by
 
 /-- `Set.Ioo a b` is only closed if it is empty. -/
 @[to_dual self, simp]
-theorem isClosed_Ioo_iff {a b : α} : IsClosed (Set.Ioo a b) ↔ b ≤ a := by
+theorem isClosed_Ioo_iff {a b : X} : IsClosed (Set.Ioo a b) ↔ b ≤ a := by
   refine ⟨fun h => le_of_not_gt fun hab => ?_, by simp_all⟩
   have := h.closure_eq
   rw [closure_Ioo hab.ne, Icc_eq_Ioo_same_iff] at this

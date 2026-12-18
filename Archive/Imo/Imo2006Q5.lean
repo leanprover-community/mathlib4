@@ -8,36 +8,39 @@ module
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # IMO 2006 Q5
 
-Let $P(x)$ be a polynomial of degree $n>1$ with integer coefficients, and let $k$ be a positive
-integer. Consider the polynomial $Q(x) = P(P(\ldots P(P(x))\ldots))$, where $P$ occurs $k$ times.
-Prove that there are at most $n$ integers $t$ such that $Q(t)=t$.
+Let `P(x)` be a polynomial of degree `n>1` with integer coefficients, and let `k` be a positive
+integer. Consider the polynomial $`Q(x) = P(P(\ldots P(P(x))\ldots))`, where `P` occurs `k` times.
+Prove that there are at most `n` integers `t` such that `Q(t)=t`.
 
 ## Sketch of solution
 
 The following solution is adapted from
-https://artofproblemsolving.com/wiki/index.php/2006_IMO_Problems/Problem_5.
+{url}`https://artofproblemsolving.com/wiki/index.php/2006_IMO_Problems/Problem_5`.
 
-Let $P^k$ denote the polynomial $P$ composed with itself $k$ times. We rely on a key observation: if
-$P^k(t)=t$, then $P(P(t))=t$. We prove this by building the cyclic list
-$(P(t)-t,P^2(t)-P(t),\ldots)$, and showing that each entry divides the next, which by transitivity
+Let $`P^k` denote the polynomial `P` composed with itself `k` times. We rely on a key observation:
+if $`P^k(t)=t`, then `P(P(t))=t`. We prove this by building the cyclic list
+$`(P(t)-t,P^2(t)-P(t),\ldots)`, and showing that each entry divides the next, which by transitivity
 implies they all divide each other, and thus have the same absolute value.
 
 If the entries in this list are all pairwise equal, then we can show inductively that for positive
-$n$, $P^n(t)-t$ must always have the same sign as $P(t)-t$. Substituting $n=k$ gives us $P(t)=t$ and
-in particular $P(P(t))=t$.
+`n`, $`P^n(t)-t` must always have the same sign as `P(t)-t`. Substituting `n=k` gives us `P(t)=t`
+and in particular `P(P(t))=t`.
 
 Otherwise, there must be two consecutive entries that are opposites of one another. This means
-$P^{n+2}(t)-P^{n+1}(t)=P^n(t)-P^{n+1}(t)$, which implies $P^{n+2}(t)=P^n(t)$ and $P(P(t))=t$.
+$`P^{n+2}(t)-P^{n+1}(t)=P^n(t)-P^{n+1}(t)`, which implies $`P^{n+2}(t)=P^n(t)` and `P(P(t))=t`.
 
-With this lemma, we can reduce the problem to the case $k=2$. If every root of $P(P(t))-t$ is also a
-root of $P(t)-t$, then we're done. Otherwise, there exist $a$ and $b$ with $a\ne b$ and $P(a)=b$,
-$P(b)=a$. For any root $t$ of $P(P(t))-t$, defining $u=P(t)$, we easily verify $a-t\mid b-u$,
-$b-u\mid a-t$, $a-u\mid b-t$, $b-t\mid a-u$, which imply $|a-t|=|b-u|$ and $|a-u|=|b-t|$. By casing
-on these equalities, we deduce $a+b=t+u$. This means that every root of $P(P(t))-t$ is a root of
-$P(t)+t-a-b$, and we're again done.
+With this lemma, we can reduce the problem to the case `k=2`. If every root of `P(P(t))-t` is also a
+root of `P(t)-t`, then we're done. Otherwise, there exist `a` and `b` with $`a\ne b` and `P(a)=b`,
+`P(b)=a`. For any root `t` of `P(P(t))-t`, defining `u=P(t)`, we easily verify $`a-t\mid b-u`,
+$`b-u\mid a-t`, $`a-u\mid b-t`, $`b-t\mid a-u`, which imply `|a-t|=|b-u|` and `|a-u|=|b-t|`. By
+casing on these equalities, we deduce `a+b=t+u`. This means that every root of `P(P(t))-t` is a root
+of `P(t)+t-a-b`, and we're again done.
 -/
 
 public section
@@ -62,7 +65,7 @@ theorem Int.add_eq_add_of_natAbs_eq_of_natAbs_eq {a b c d : ℤ} (hne : a ≠ b)
     · linarith
   · linarith
 
-/-- The main lemma in the proof: if $P^k(t)=t$, then $P(P(t))=t$. -/
+/-- The main lemma in the proof: if $`P^k(t)=t`, then `P(P(t))=t`. -/
 theorem Polynomial.isPeriodicPt_eval_two {P : Polynomial ℤ} {t : ℤ}
     (ht : t ∈ periodicPts fun x => P.eval x) : IsPeriodicPt (fun x => P.eval x) 2 t := by
   -- The cycle [P(t) - t, P(P(t)) - P(t), ...]

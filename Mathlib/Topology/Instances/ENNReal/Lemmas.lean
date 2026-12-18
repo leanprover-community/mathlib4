@@ -27,7 +27,7 @@ noncomputable section
 open Filter Function Metric Set Topology
 open scoped Finset ENNReal NNReal
 
-variable {α : Type*} {β : Type*} {γ : Type*}
+variable {α : Type*} {X : Type*} {γ : Type*}
 
 namespace ENNReal
 
@@ -65,8 +65,8 @@ theorem tendsto_nhds_coe_iff {α : Type*} {l : Filter α} {x : ℝ≥0} {f : ℝ
     Tendsto f (𝓝 ↑x) l ↔ Tendsto (f ∘ (↑) : ℝ≥0 → α) (𝓝 x) l := by
   rw [nhds_coe, tendsto_map'_iff]
 
-theorem continuousAt_coe_iff {α : Type*} [TopologicalSpace α] {x : ℝ≥0} {f : ℝ≥0∞ → α} :
-    ContinuousAt f ↑x ↔ ContinuousAt (f ∘ (↑) : ℝ≥0 → α) x :=
+theorem continuousAt_coe_iff {X : Type*} [TopologicalSpace X] {x : ℝ≥0} {f : ℝ≥0∞ → X} :
+    ContinuousAt f ↑x ↔ ContinuousAt (f ∘ (↑) : ℝ≥0 → X) x :=
   tendsto_nhds_coe_iff
 
 theorem continuous_ofReal : Continuous ENNReal.ofReal :=
@@ -255,11 +255,11 @@ theorem tendsto_const_sub_nhds_zero_iff {l : Filter α} {f : α → ℝ≥0∞} 
     rw [tsub_le_iff_right] at hN_left ⊢
     rwa [add_comm]
 
-protected theorem tendsto_atTop [Nonempty β] [SemilatticeSup β] {f : β → ℝ≥0∞} {a : ℝ≥0∞}
+protected theorem tendsto_atTop [Nonempty X] [SemilatticeSup X] {f : X → ℝ≥0∞} {a : ℝ≥0∞}
     (ha : a ≠ ∞) : Tendsto f atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, f n ∈ Icc (a - ε) (a + ε) :=
   .trans (atTop_basis.tendsto_iff (hasBasis_nhds_of_ne_top ha)) (by simp only [true_and]; rfl)
 
-protected theorem tendsto_atTop_zero [Nonempty β] [SemilatticeSup β] {f : β → ℝ≥0∞} :
+protected theorem tendsto_atTop_zero [Nonempty X] [SemilatticeSup X] {f : X → ℝ≥0∞} :
     Tendsto f atTop (𝓝 0) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, f n ≤ ε :=
   .trans (atTop_basis.tendsto_iff nhds_zero_basis_Iic) (by simp only [true_and]; rfl)
 
@@ -555,12 +555,12 @@ end ENNReal
 
 section
 
-variable [EMetricSpace β]
+variable [EMetricSpace X]
 
 open ENNReal Filter
 
 /-- In an emetric ball, the distance between points is everywhere finite -/
-theorem edist_ne_top_of_mem_ball {a : β} {r : ℝ≥0∞} (x y : eball a r) : edist x.val y.val ≠ ∞ :=
+theorem edist_ne_top_of_mem_ball {a : X} {r : ℝ≥0∞} (x y : eball a r) : edist x.val y.val ≠ ∞ :=
   ne_of_lt <|
     calc
       edist x y ≤ edist a x + edist a y := edist_triangle_left x.val y.val a
@@ -571,11 +571,11 @@ theorem edist_ne_top_of_mem_ball {a : β} {r : ℝ≥0∞} (x y : eball a r) : e
 /-- Each ball in an extended metric space gives us a metric space, as the edist
 is everywhere finite. -/
 @[instance_reducible]
-def metricSpaceEMetricBall (a : β) (r : ℝ≥0∞) : MetricSpace (eball a r) :=
+def metricSpaceEMetricBall (a : X) (r : ℝ≥0∞) : MetricSpace (eball a r) :=
   EMetricSpace.toMetricSpace edist_ne_top_of_mem_ball
 
-theorem nhds_eq_nhds_emetric_ball (a x : β) (r : ℝ≥0∞) (h : x ∈ eball a r) :
-    𝓝 x = map ((↑) : eball a r → β) (𝓝 ⟨x, h⟩) :=
+theorem nhds_eq_nhds_emetric_ball (a x : X) (r : ℝ≥0∞) (h : x ∈ eball a r) :
+    𝓝 x = map ((↑) : eball a r → X) (𝓝 ⟨x, h⟩) :=
   (map_nhds_subtypeVal_eq_nhds _ <| isOpen_eball.mem_nhds h).symm
 
 end
@@ -586,15 +586,15 @@ variable [PseudoEMetricSpace α]
 
 open EMetric
 
-theorem tendsto_iff_edist_tendsto_0 {l : Filter β} {f : β → α} {y : α} :
+theorem tendsto_iff_edist_tendsto_0 {l : Filter X} {f : X → α} {y : α} :
     Tendsto f l (𝓝 y) ↔ Tendsto (fun x => edist (f x) y) l (𝓝 0) := by
   simp only [Metric.nhds_basis_eball.tendsto_right_iff, Metric.mem_eball,
-    @tendsto_order ℝ≥0∞ β _ _, forall_prop_of_false ENNReal.not_lt_zero, forall_const, true_and]
+    @tendsto_order ℝ≥0∞ X _ _, forall_prop_of_false ENNReal.not_lt_zero, forall_const, true_and]
 
 /-- Yet another metric characterization of Cauchy sequences on integers. This one is often the
 most efficient. -/
-theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty β] [SemilatticeSup β] {s : β → α} :
-    CauchySeq s ↔ ∃ b : β → ℝ≥0∞, (∀ n m N : β, N ≤ n → N ≤ m → edist (s n) (s m) ≤ b N) ∧
+theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty X] [SemilatticeSup X] {s : X → α} :
+    CauchySeq s ↔ ∃ b : X → ℝ≥0∞, (∀ n m N : X, N ≤ n → N ≤ m → edist (s n) (s m) ≤ b N) ∧
       Tendsto b atTop (𝓝 0) := EMetric.cauchySeq_iff.trans <| by
   constructor
   · intro hs
@@ -635,11 +635,11 @@ theorem continuous_edist : Continuous fun p : α × α => edist p.1 p.2 := by
     _ = edist x' y' + 2 * edist (x, y) (x', y') := by rw [← mul_two, mul_comm]
 
 @[continuity, fun_prop]
-theorem Continuous.edist [TopologicalSpace β] {f g : β → α} (hf : Continuous f)
+theorem Continuous.edist [TopologicalSpace X] {f g : X → α} (hf : Continuous f)
     (hg : Continuous g) : Continuous fun b => edist (f b) (g b) :=
   continuous_edist.comp (hf.prodMk hg :)
 
-theorem Filter.Tendsto.edist {f g : β → α} {x : Filter β} {a b : α} (hf : Tendsto f x (𝓝 a))
+theorem Filter.Tendsto.edist {f g : X → α} {x : Filter X} {a b : α} (hf : Tendsto f x (𝓝 a))
     (hg : Tendsto g x (𝓝 b)) : Tendsto (fun x => edist (f x) (g x)) x (𝓝 (edist a b)) :=
   (continuous_edist.tendsto (a, b)).comp (hf.prodMk_nhds hg)
 
@@ -654,12 +654,12 @@ theorem Metric.ediam_closure (s : Set α) : ediam (closure s) = ediam s := by
   rwa [closure_Iic] at this
 
 @[simp]
-theorem Metric.diam_closure {α : Type*} [PseudoMetricSpace α] (s : Set α) :
+theorem Metric.diam_closure {X : Type*} [PseudoMetricSpace X] (s : Set X) :
     Metric.diam (closure s) = diam s := by simp only [Metric.diam, Metric.ediam_closure]
 
-theorem isClosed_setOfPred_lipschitzOnWith {α β} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
+theorem isClosed_setOfPred_lipschitzOnWith {α X} [PseudoEMetricSpace α] [PseudoEMetricSpace X]
     (K : ℝ≥0)
-    (s : Set α) : IsClosed { f : α → β | LipschitzOnWith K f s } := by
+    (s : Set α) : IsClosed { f : α → X | LipschitzOnWith K f s } := by
   simp only [LipschitzOnWith, ofPred_forall]
   refine isClosed_biInter fun x _ => isClosed_biInter fun y _ => isClosed_le ?_ ?_
   exacts [.edist (continuous_apply x) (continuous_apply y), continuous_const]
@@ -667,22 +667,22 @@ theorem isClosed_setOfPred_lipschitzOnWith {α β} [PseudoEMetricSpace α] [Pseu
 @[deprecated (since := "2026-07-09")]
 alias isClosed_setOf_lipschitzOnWith := isClosed_setOfPred_lipschitzOnWith
 
-theorem isClosed_setOfPred_lipschitzWith {α β} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
+theorem isClosed_setOfPred_lipschitzWith {α X} [PseudoEMetricSpace α] [PseudoEMetricSpace X]
     (K : ℝ≥0) :
-    IsClosed { f : α → β | LipschitzWith K f } := by
+    IsClosed { f : α → X | LipschitzWith K f } := by
   simp only [← lipschitzOnWith_univ, isClosed_setOfPred_lipschitzOnWith]
 
 @[deprecated (since := "2026-07-09")]
 alias isClosed_setOf_lipschitzWith := isClosed_setOfPred_lipschitzWith
 
-protected lemma LipschitzOnWith.closure [PseudoEMetricSpace β] {f : α → β} {s : Set α} {K : ℝ≥0}
+protected lemma LipschitzOnWith.closure [PseudoEMetricSpace X] {f : α → X} {s : Set α} {K : ℝ≥0}
     (hcont : ContinuousOn f (closure s)) (hf : LipschitzOnWith K f s) :
     LipschitzOnWith K f (closure s) := by
   have := ENNReal.continuous_const_mul (ENNReal.coe_ne_top (r := K))
   refine fun x hx ↦ le_on_closure (fun y hy ↦ le_on_closure (fun x hx ↦ hf hx hy) ?_ ?_ hx) ?_ ?_
   all_goals fun_prop
 
-lemma lipschitzOnWith_closure_iff [PseudoEMetricSpace β] {f : α → β} {s : Set α} {K : ℝ≥0}
+lemma lipschitzOnWith_closure_iff [PseudoEMetricSpace X] {f : α → X} {s : Set α} {K : ℝ≥0}
     (hcont : ContinuousOn f (closure s)) :
     LipschitzOnWith K f (closure s) ↔ LipschitzOnWith K f s :=
   ⟨fun hf ↦ hf.mono subset_closure, LipschitzOnWith.closure hcont⟩
@@ -920,15 +920,15 @@ end LimsupLiminf
 
 end ENNReal -- namespace
 
-lemma Dense.lipschitzWith_extend {α β : Type*}
-    [PseudoEMetricSpace α] [EMetricSpace β] [CompleteSpace β]
-    {s : Set α} (hs : Dense s) {f : s → β} {K : ℝ≥0} (hf : LipschitzWith K f) :
+lemma Dense.lipschitzWith_extend {X Y : Type*}
+    [PseudoEMetricSpace X] [EMetricSpace Y] [CompleteSpace Y]
+    {s : Set X} (hs : Dense s) {f : s → Y} {K : ℝ≥0} (hf : LipschitzWith K f) :
     LipschitzWith K (hs.extend f) := by
-  have : IsClosed {p : α × α | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
+  have : IsClosed {p : X × X | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
     have : Continuous (hs.extend f) := (hs.uniformContinuous_extend hf.uniformContinuous).continuous
     apply isClosed_le (by fun_prop)
     exact (ENNReal.continuous_const_mul (by simp)).comp (by fun_prop)
-  have : Dense {p : α × α | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
+  have : Dense {p : X × X | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
     apply (hs.prod hs).mono
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     have Ax : hs.extend f x = f ⟨x, hx⟩ := hs.extend_eq hf.continuous ⟨x, hx⟩
