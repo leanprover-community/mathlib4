@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.Sylow
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.QuotientGroup.Simple
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Nilpotent groups
 
@@ -107,7 +110,7 @@ open QuotientGroup
 
 /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N` under
 the canonical surjection. -/
-@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`\
+@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`
 under the canonical surjection. -/]
 theorem upperCentralSeriesStep_eq_comap_center :
     upperCentralSeriesStep N = Subgroup.comap (mk' N) (center (G ⧸ N)) := by
