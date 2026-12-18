@@ -121,10 +121,9 @@ open Ideal
 lemma not_inv_le_one_of_ne_bot (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) :
     ¬(I⁻¹ : FractionalIdeal A⁰ K) ≤ 1 := by
   have hNF : ¬IsField A := fun h ↦ letI := h.toField; (eq_bot_or_eq_top I).elim hI0 hI1
-  wlog hM : I.IsMaximal generalizing I
+  wlog hM : I.IsMaximal generalizing I replacing hI0 hI1
   · rcases I.exists_le_maximal hI1 with ⟨M, hmax, hIM⟩
-    have hMbot : M ≠ ⊥ := (M.bot_lt_of_maximal hNF).ne'
-    refine mt (le_trans <| inv_anti_mono ?_ ?_) (this hMbot hmax.ne_top hmax) <;>
+    refine mt (le_trans <| inv_anti_mono ?_ ?_) (this hmax) <;>
       simpa only [coeIdeal_ne_zero, coeIdeal_le_coeIdeal]
   have hI0 : ⊥ < I := I.bot_lt_of_maximal hNF
   obtain ⟨⟨a, haI⟩, ha0⟩ := Submodule.nonzero_mem_of_bot_lt hI0
