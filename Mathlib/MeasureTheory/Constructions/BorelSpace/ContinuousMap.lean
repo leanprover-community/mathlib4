@@ -35,7 +35,7 @@ means that a function `g : Z → C(X, Y)` is measurable if and only if, for all 
 
 ## References
 
-* <https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr>
+* {url}`https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr`
 
 ## Tags
 
@@ -73,7 +73,7 @@ namespace ContinuousMap
 /-- The sigma-algebra over `C(X, Y)` is the coarsest that makes the maps `f ↦ f x` measurable
 for all `x : X`.
 
-The proof follows the one presented on <https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr>. -/
+The proof follows the one presented on {url}`https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr`. -/
 theorem borel_eq_iSup_comap_eval :
     borel C(X, Y) = ⨆ x : X, (borel Y).comap fun f ↦ f x := by
   refine le_antisymm ?_ iSup_comap_le_borel
@@ -141,7 +141,7 @@ theorem borel_eq_iSup_comap_eval :
   -- so we are done.
   borelize Y
   refine .biInter cQ fun q hq ↦ .preimage measurableSet_closure (.le (le_iSup _ q) ?_)
-  rw [BorelSpace.measurable_eq (α := Y)]
+  rw [BorelSpace.measurable_eq (X := Y)]
   exact comap_measurable _
 
 variable [mY : MeasurableSpace Y] [BorelSpace Y]

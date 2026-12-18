@@ -19,7 +19,7 @@ Mainly, we prove that it is bounded, its frontier has volume zero and compute it
 
 ## Strategy of proof
 
-The proof is loosely based on the strategy given in [D. Marcus, _Number Fields_][marcus1977number].
+The proof is loosely based on the strategy given in {cite "marcus1977number"}[Marcus 1977].
 
 1. since `NormLeOne K` is norm-stable, in the sense that
   `normLeOne K = normAtAllPlaces⁻¹' (normAtAllPlaces '' (normLeOne K))`,
@@ -112,6 +112,10 @@ identify `realSpace K` with its image in `mixedSpace K`).
 * `expMapBasis : realSpace K → realSpace K`: the map that sends `x : realSpace K` to
   `Real.exp (x w₀) * ∏_{i ≠ w₀} |ηᵢ| ^ x i` where `|ηᵢ|` denote the vector of `realSpace K` given
   by `w (ηᵢ)` and `ηᵢ` denote the units in `fundSystem K`.
+
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section
@@ -542,7 +546,7 @@ theorem logMap_expMapBasis (x : realSpace K) :
     ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
     Finset.sum_apply, Pi.smul_apply, Basis.ofZLatticeBasis_repr_apply, Basis.repr_self,
     Finsupp.single_apply, EmbeddingLike.apply_eq_iff_eq, Int.cast_ite, Int.cast_one, Int.cast_zero,
-    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq']
+    smul_ite, smul_eq_mul, mul_one, mul_zero, Fintype.sum_ite_eq]
 
 theorem normAtAllPlaces_image_preimage_expMapBasis (s : Set (realSpace K)) :
     normAtAllPlaces '' normAtAllPlaces ⁻¹' expMapBasis '' s = expMapBasis '' s := by

@@ -18,8 +18,8 @@ This file collects formulas for the area of a triangle and other related results
 
 ## Main theorems
 
-* `Affine.Triangle.volume_eq_height_mul`: $S = \frac{1}{2}hb$
-* `Affine.Triangle.volume_eq_mul_sin`: $S = \frac{1}{2}ab \sin C$
+* `Affine.Triangle.volume_eq_height_mul`: $`S = \frac{1}{2}hb`
+* `Affine.Triangle.volume_eq_mul_sin`: $`S = \frac{1}{2}ab \sin C`
 * `Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub`: Heron's formula.
 -/
 

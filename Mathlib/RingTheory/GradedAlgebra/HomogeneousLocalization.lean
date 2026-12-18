@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Group.Submonoid.Finsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogeneous Localization
 
@@ -763,7 +760,6 @@ set_option backward.isDefEq.respectTransparency.types false in
   obtain ⟨⟨i, x, s, hs⟩, rfl⟩ := x.mk_surjective
   simp [localRingHom, map_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsLocalHom (localRingHom f I J hIJ) where
   map_nonunit x hx := by
     rw [← isUnit_iff_isUnit_val] at hx ⊢

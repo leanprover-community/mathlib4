@@ -37,7 +37,7 @@ Primed versions of the three results above are also stated for when the endpoint
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Abel%27s_summation_formula>
+* {url}`https://en.wikipedia.org/wiki/Abel%27s_summation_formula`
 -/
 
 public section

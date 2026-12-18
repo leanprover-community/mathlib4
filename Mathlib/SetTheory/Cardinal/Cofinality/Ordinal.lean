@@ -10,9 +10,6 @@ public import Mathlib.SetTheory.Ordinal.FixedPoint
 
 import Mathlib.Order.Bounds.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cofinality of an ordinal
 
