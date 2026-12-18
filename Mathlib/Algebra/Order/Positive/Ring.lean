@@ -111,3 +111,7 @@ instance isOrderedCancelMonoid [CommMonoidWithZero α] [LinearOrder α] [PosMulS
     show a.val * b.val ≤ a.val * c.val by rw [mul_comm a.val, mul_comm a.val]; exact h
 
 end Pos
+
+@[deprecated (since := "2026-12-18")] alias Positive.val_mul := Pos.val_mul
+@[deprecated (since := "2026-12-18")] alias Positive.val_pow := Pos.val_pow
+@[deprecated (since := "2026-12-18")] alias Positive.val_one := Pos.val_one

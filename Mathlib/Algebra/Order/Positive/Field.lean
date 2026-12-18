@@ -31,8 +31,6 @@ instance inv : Inv (Pos α) where
 @[simp, norm_cast]
 protected theorem val_inv (a : Pos α) : ((a⁻¹ : Pos α) : α) = (a : α)⁻¹ := rfl
 
-@[deprecated (since := "2026-12-16")] protected alias coe_inv := Pos.val_inv
-
 @[simp]
 theorem inv_mk (hx : 0 < x) : (⟨x, hx⟩ : Pos α)⁻¹ = ⟨x⁻¹, inv_pos.mpr hx⟩ := rfl
 
@@ -56,8 +54,6 @@ instance zpow : Pow (Pos α) ℤ where
 protected theorem val_zpow (a : Pos α) (n : ℤ) :
     ((a ^ n : Pos α) : α) = (a : α) ^ n := rfl
 
-@[deprecated (since := "2026-12-16")] protected alias coe_zpow := Pos.val_zpow
-
 @[simp]
 theorem mk_zpow (hx : 0 < x) (n : ℤ) : (⟨x, hx⟩ : Pos α) ^ n = ⟨x ^ n, zpow_pos hx n⟩ := rfl
 
@@ -78,3 +74,6 @@ instance commGroup [CommGroupWithZero α] [PartialOrder α] [PosMulStrictMono α
   mul_comm a b := Pos.ext <| mul_comm a.val b.val
 
 end Pos
+
+@[deprecated (since := "2026-12-18")] alias Positive.coe_inv := Pos.val_inv
+@[deprecated (since := "2026-12-18")] alias Positive.coe_zpow := Pos.val_zpow

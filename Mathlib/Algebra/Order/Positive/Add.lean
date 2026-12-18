@@ -33,8 +33,6 @@ instance add : Add (Pos α) where
 @[simp, norm_cast]
 protected theorem val_add (a b : Pos α) : ((a + b : Pos α) : α) = a + b := rfl
 
-@[deprecated (since := "2026-12-16")] protected alias coe_add := Pos.val_add
-
 @[simp]
 theorem mk_add_mk {x y : α} (hx : 0 < x) (hy : 0 < y) :
     (⟨x, hx⟩ : Pos α) + ⟨y, hy⟩ = ⟨x + y, add_pos hx hy⟩ :=
@@ -95,3 +93,5 @@ instance addRightCancelSemigroup [AddRightCancelMonoid α] [Preorder α] [AddLef
   fast_instance% val_injective.addRightCancelSemigroup _ Pos.val_add
 
 end Pos
+
+@[deprecated (since := "2026-12-18")] alias Positive.coe_add := Pos.val_add
