@@ -12,9 +12,6 @@ public import Mathlib.AlgebraicTopology.SimplicialObject.DeltaZeroIter
 public import Mathlib.AlgebraicTopology.SimplicialObject.Homotopy
 public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Augmented simplicial objects with an extra degeneracy
 

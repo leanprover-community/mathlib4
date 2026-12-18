@@ -9,9 +9,6 @@ public import Mathlib.Computability.NFA
 
 import Mathlib.Data.List.ReduceOption
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Epsilon Nondeterministic Finite Automata
 

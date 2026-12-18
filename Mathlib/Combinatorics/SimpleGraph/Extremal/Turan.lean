@@ -10,9 +10,6 @@ public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Extremal.Basic
 public import Mathlib.Order.Partition.Equipartition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Turán's theorem
 

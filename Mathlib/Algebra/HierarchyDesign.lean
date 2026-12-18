@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Documentation of the algebraic hierarchy
 

@@ -9,9 +9,6 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Algebra.Order.Group.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Periods of words (Lists)
 
 This file defines the notion of a period of a word (list) and proves the Periodicity Lemma.
@@ -226,7 +223,5 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
       · exact (gcd_stable ▸ IH).take_append (p.gcd q) q (drop q w)
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
-  decreasing_by
-    all_goals grind
 
 end List

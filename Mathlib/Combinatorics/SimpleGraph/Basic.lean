@@ -13,9 +13,6 @@ import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.CompleteBooleanAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simple graphs
 

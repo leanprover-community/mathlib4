@@ -18,9 +18,6 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.Algebra.Module.Torsion.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The span of a set of vectors, as a submodule
 
