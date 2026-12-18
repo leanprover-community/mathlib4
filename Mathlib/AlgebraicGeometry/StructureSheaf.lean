@@ -1008,9 +1008,6 @@ theorem isLocallyFraction_comapFun (U : Opens (PrimeSpectrum.Top R))
     (V : Opens (PrimeSpectrum.Top S)) (hUV : V.carrier ⊆ PrimeSpectrum.comap σ ⁻¹' U.carrier)
     (s : ∀ x : U, Localizations M x.val) (hs : (isLocallyFraction R M).toPrelocalPredicate.pred s) :
     (isLocallyFraction S N).toPrelocalPredicate.pred (comapFun f U V hUV s) := by
-  let := Module.compHom N σ
-  let := σ.toAlgebra
-  have : IsScalarTower R S N := .of_algebraMap_smul fun _ _ ↦ rfl
   rintro ⟨p, hpV⟩
   obtain ⟨W, m, iWU, a, b, h_frac⟩ := hs ⟨PrimeSpectrum.comap σ p, hUV hpV⟩
   refine ⟨⟨_, (PrimeSpectrum.continuous_comap σ).isOpen_preimage _ W.is_open'⟩ ⊓ V,
