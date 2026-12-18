@@ -22,7 +22,7 @@ refer them to https://mathlib.org/contribute/index.html#what-to-contribute-to-ma
 * Only add docstrings to theorems carrying mathematical content. Don't be overly verbose when
   writing documentation.
 
-# Pull request guide
+# Pull requests
 
 * Shorter pull requests (<50 LoC) are preferred over longer ones. A pull request with >400 LoC is
   likely better to split apart.
