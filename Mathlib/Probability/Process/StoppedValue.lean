@@ -34,7 +34,7 @@ namespace Filtration
 
 section Basic
 
-/-! ### Definition and basic properties of the stopped value -/
+/-! ## Definition and basic properties of the stopped value -/
 
 variable [TopologicalSpace E] {F G : Type*} [Zero F] [Zero G] [TopologicalSpace F]
   [TopologicalSpace G] [Preorder ι] {𝓕 : Filtration ι mΩ}
@@ -174,7 +174,7 @@ end Basic
 
 section Measurability
 
-/-! ### Strong measurability of the stopped value with respect to the stopped sigma-algebra -/
+/-! ## Strong measurability of the stopped value with respect to the stopped sigma-algebra -/
 
 variable [LinearOrder ι] {𝓕 : Filtration ι mΩ} [TopologicalSpace ι]
   [OrderTopology ι] [SecondCountableTopology ι] [Zero E] [TopologicalSpace E]
@@ -307,7 +307,7 @@ end Measurability
 
 section stoppedProcess
 
-/-! ### Stopped value and stopped process -/
+/-! ## Stopped value and stopped process -/
 
 variable [Zero E] [TopologicalSpace E] [Nonempty ι] [LinearOrder ι] {𝓕 : Filtration ι mΩ}
 
@@ -460,7 +460,7 @@ end Integrability
 
 section Nat
 
-/-! ### Processes indexed by `ℕ` -/
+/-! ## Processes indexed by `ℕ` -/
 
 variable [TopologicalSpace E] {X : ℕ → Ω → E} {τ σ : Ω → WithTop ℕ} {𝓕 : Filtration ℕ mΩ}
 
