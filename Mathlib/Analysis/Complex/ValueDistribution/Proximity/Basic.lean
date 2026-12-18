@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Integrability.PosLog
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The Proximity Function of Value Distribution Theory
 
@@ -19,9 +22,14 @@ The proximity function is a logarithmically weighted measure quantifying how wel
 function `f` approximates the constant function `a` on the circle of radius `R` in the complex
 plane.  The definition ensures that large values correspond to good approximation.
 
-See Section VI.2 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation*][MR3156076] for a detailed discussion.
+See Section VI.2 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
 -/
 
 open scoped Finset

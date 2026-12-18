@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Unramified.LocalStructure
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Smooth base change commutes with integral closure
 

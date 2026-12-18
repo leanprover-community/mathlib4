@@ -8,6 +8,9 @@ module
 public import Lean.Meta.Basic
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Basic Definitions for `RefinedDiscrTree`
 
@@ -82,6 +85,7 @@ def Key.format : Key → Format
   | .fvar fvarId nargs      => f!"⟨{fvarId.name}, {nargs}⟩"
   | .lit (Literal.natVal n) => f!"{n}"
   | .lit (Literal.strVal s) => f!"{s.quote}"
+  | .lit (Literal.byteArrayVal b) => repr b
   | .sort                   => "Sort"
   | .bvar i nargs           => f!"⟨#{i}, {nargs}⟩"
   | .lam                    => "λ"

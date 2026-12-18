@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Galois Group as a profinite group
 
@@ -159,7 +162,7 @@ lemma algEquivToLimit_continuous : Continuous (algEquivToLimit k K) := by
   rw [continuous_induced_rng]
   refine continuous_pi (fun L ↦ ?_)
   convert! restrictNormalHom_continuous L.unop.toIntermediateField
-  exact (DiscreteTopology.eq_bot (α := L.unop ≃ₐ[k] L.unop)).symm
+  exact (DiscreteTopology.eq_bot (X := L.unop ≃ₐ[k] L.unop)).symm
 
 /-- The projection map from `lim Gal(L/k)` to a specific `Gal(L/k)`. -/
 noncomputable def proj (L : FiniteGaloisIntermediateField k K) :

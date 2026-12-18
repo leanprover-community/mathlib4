@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.RingTheory.Polynomial.Opposites
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A commutative semiring that is a domain whose polynomial semiring is not a domain
 

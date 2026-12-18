@@ -10,6 +10,9 @@ public import Mathlib.Data.Int.Notation
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.OfNat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Division monoids
 
@@ -55,7 +58,7 @@ theorem inv_inv (a : G) : a⁻¹⁻¹ = a :=
 end InvolutiveInv
 
 /-!
-### Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
+## Design note on `DivInvMonoid`/`SubNegMonoid` and `DivisionMonoid`/`SubtractionMonoid`
 
 Those two pairs of made-up classes fulfill slightly different roles.
 
@@ -142,7 +145,7 @@ also have an instance `∀ X [Cromulent X], GroupWithZero (Foo X)`. Then the
 the `(/)` coming from `Foo.Div`.
 
 In the same way, adding a `zpow` field makes it possible to avoid definitional failures
-in diamonds. See the definition of `Monoid` and Note [forgetful inheritance] for more
+in diamonds. See the definition of `Monoid` and {library_note}`forgetful inheritance` for more
 explanations on this.
 -/
 class DivInvMonoid (G : Type*) extends Monoid G, Inv G, Div G, ZPow G where
@@ -173,7 +176,7 @@ Let `foo X` be a type with a `∀ X, Sub (Foo X)` instance but no
 `Foo.Sub`.
 
 In the same way, adding a `zsmul` field makes it possible to avoid definitional failures
-in diamonds. See the definition of `AddMonoid` and Note [forgetful inheritance] for more
+in diamonds. See the definition of `AddMonoid` and {library_note}`forgetful inheritance` for more
 explanations on this.
 -/
 class SubNegMonoid (G : Type*) extends AddMonoid G, Neg G, Sub G, ZSMul G where
@@ -358,7 +361,7 @@ class DivisionCommMonoid (G : Type*) extends DivisionMonoid G, CommMonoid G
 
 /-! We initialize the projections for the group structures for `@[simps]` here.
 
-The lemmas generated for the `npow`/`zpow` projections will *not* apply to `x ^ y`, since the
+The lemmas generated for the `npow`/`zpow` projections will _not_ apply to `x ^ y`, since the
 argument order of these projections does not match the argument order of `^`. The `nsmul`/`zsmul`
 lemmas are correct. -/
 initialize_simps_projections DivInvMonoid

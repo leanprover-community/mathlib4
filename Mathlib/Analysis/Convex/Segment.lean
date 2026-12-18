@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 public import Mathlib.LinearAlgebra.Ray
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Segments in vector spaces
 
@@ -444,7 +447,7 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-#### Segments in an ordered space
+## Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/
@@ -606,7 +609,7 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {x y : 𝕜}
 protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
     Icc x y ⊆ segment (Nonneg 𝕜) x y := by
   intro a ⟨hxa, hay⟩
-  rw [← Subtype.coe_le_coe] at hxa hay
+  rw [← Nonneg.val_le_val] at hxa hay
   rcases Icc_subset_segment ⟨hxa, hay⟩ with ⟨t₁, t₂, t₁_nonneg, t₂_nonneg, t_add, hta⟩
   refine ⟨⟨t₁, t₁_nonneg⟩, ⟨t₂, t₂_nonneg⟩, zero_le, zero_le, ?_, ?_⟩ <;>
   ext <;> simpa

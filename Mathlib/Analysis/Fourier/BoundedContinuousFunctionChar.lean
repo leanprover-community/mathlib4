@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Star
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Definition of BoundedContinuousFunction.char
 
@@ -120,7 +123,6 @@ def charAlgHom (he : Continuous e) (hL : Continuous fun p : V × W ↦ L p.1 p.2
 lemma charAlgHom_apply (w : AddMonoidAlgebra ℂ W) (v : V) :
     charAlgHom he hL w v = w.coeff.sum (fun a z ↦ z • (e (L v a) : ℂ)) := by
   simp [charAlgHom, charMonoidHom, char, AddMonoidAlgebra.lift_apply]
-  simp [Finsupp.sum]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The family of `ℂ`-linear combinations of `char he hL w, w : W`, is closed under `star`. -/

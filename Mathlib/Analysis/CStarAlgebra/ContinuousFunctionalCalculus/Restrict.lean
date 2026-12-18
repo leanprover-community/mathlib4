@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Restriction of the continuous functional calculus to a scalar subring
 
 The main declaration in this file is:

@@ -8,6 +8,9 @@ module
 public import Mathlib.Order.GaloisConnection.Defs
 public import Mathlib.Order.PropInstances
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Heyting algebras
 
@@ -43,7 +46,7 @@ use of `to_dual none`.
 
 ## References
 
-* [Francis Borceux, *Handbook of Categorical Algebra III*][borceux-vol3]
+* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
 
 ## Tags
 

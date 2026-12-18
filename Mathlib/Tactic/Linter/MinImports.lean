@@ -9,6 +9,9 @@ public meta import ImportGraph.Graph.TransitiveClosure
 public meta import ImportGraph.Imports.ImportGraph
 public import Mathlib.Tactic.MinImports
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The `minImports` linter
 
 The `minImports` linter incrementally computes the minimal imports needed for each file to build.
@@ -26,7 +29,7 @@ meta section
 open Lean Elab Command Linter
 
 /-!
-### The "minImports" linter
+## The "minImports" linter
 
 The "minImports" linter tracks information about minimal imports over several commands.
 -/

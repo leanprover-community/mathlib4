@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Ring.Subsemiring.Order
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # A canonically ordered commutative semiring where multiplication by 2 is not injective
 
@@ -20,10 +23,10 @@ Recall that a canonically ordered commutative semiring is a commutative semiring
 ordering that is "canonical" in the sense that the inequality `a ≤ b` holds if and only if there is
 a `c` such that `a + c = b`.  There are several compatibility conditions among
 addition/multiplication and the order relation.  The point of the counterexample is to show that
-monotonicity of multiplication cannot be strengthened to **strict** monotonicity.
+monotonicity of multiplication cannot be strengthened to *strict* monotonicity.
 
 Reference:
-https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology
+{url}`https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology`
 -/
 
 @[expose] public section

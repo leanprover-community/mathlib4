@@ -10,6 +10,9 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Matroid Independence and Basis axioms
 
@@ -112,7 +115,7 @@ or one of the several other available constructors for `IndepMatroid`,
 and the `_` represent the proofs that this constructor requires.
 
 After such a definition is made, the facts that `myMatroid.Indep = myIndep` and `myMatroid.E = E`
-are true by either `rfl` or `simp [myMatroid]`, and can be made directly into @[simp] lemmas.
+are true by either `rfl` or `simp [myMatroid]`, and can be made directly into `@[simp]` lemmas.
 -/
 structure IndepMatroid (α : Type*) where
   /-- The ground set -/

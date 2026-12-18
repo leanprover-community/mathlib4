@@ -10,6 +10,9 @@ public import Mathlib.Topology.Algebra.Order.Group
 
 import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topology on archimedean groups and fields
 

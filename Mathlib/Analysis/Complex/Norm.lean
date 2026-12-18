@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
   # Norm on the complex numbers
 -/
@@ -125,7 +128,7 @@ lemma norm_ofNat (n : ℕ) [n.AtLeastTwo] :
 protected lemma norm_two : ‖(2 : ℂ)‖ = 2 := norm_ofNat 2
 
 @[simp 1100, norm_cast]
-lemma nnNorm_natCast (n : ℕ) : ‖(n : ℂ)‖₊ = n := Subtype.ext <| by simp [norm_natCast]
+lemma nnNorm_natCast (n : ℕ) : ‖(n : ℂ)‖₊ = n := Nonneg.ext <| by simp [norm_natCast]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
 
@@ -292,7 +295,7 @@ theorem nnDist_self_conj (z : ℂ) : nnDist z (conj z) = 2 * Real.nnabs z.im := 
 
 @[deprecated (since := "2026-11-07")] alias nndist_self_conj := nnDist_self_conj
 
-/-! ### Cauchy sequences -/
+/-! ## Cauchy sequences -/
 
 theorem isCauSeq_re (f : CauSeq ℂ (‖·‖)) : IsCauSeq abs fun n ↦ (f n).re := fun _ ε0 ↦
   (f.cauchy ε0).imp fun i H j ij ↦

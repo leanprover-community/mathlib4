@@ -9,6 +9,9 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.LinearAlgebra.FreeAlgebra
 public import Mathlib.Order.DirectedInverseSystem
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Number of embeddings of an algebraic extension of infinite separable degree
 

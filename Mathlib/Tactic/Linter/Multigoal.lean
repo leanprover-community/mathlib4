@@ -11,11 +11,14 @@ public meta import Lean.Parser.Term
 -- this file has a valid copyright header and module docstring.
 public meta import Mathlib.Tactic.Linter.Header  -- shake: keep
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The "multiGoal" linter
 
 The "multiGoal" linter emits a warning where there is more than a single goal in scope.
-There is an exception: a tactic that closes *all* remaining goals is allowed.
+There is an exception: a tactic that closes _all_ remaining goals is allowed.
 
 There are a few tactics, such as `skip`, `swap` or the `try` combinator, that are intended to work
 specifically in such a situation.
@@ -113,7 +116,7 @@ abbrev exclusions : Std.HashSet SyntaxNodeKind := .ofArray #[
 their first application until the corresponding proof branch is closed.
 Reasons for ignoring these tactics include
 
-* the tactics are *intended* to act on multiple goals, e.g. `repeat`, `any_goals`, `all_goals`, ...
+* the tactics are _intended_ to act on multiple goals, e.g. `repeat`, `any_goals`, `all_goals`, ...
 
 There is some overlap in scope between `exclusions` and `ignoreBranch`.
 -/

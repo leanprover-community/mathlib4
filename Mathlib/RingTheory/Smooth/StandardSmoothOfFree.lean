@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Smooth.Locus
 
 import Mathlib.RingTheory.Extension.Cotangent.Free
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Standard smooth of free Kaehler differentials
 

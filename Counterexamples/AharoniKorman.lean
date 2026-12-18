@@ -12,20 +12,23 @@ public import Mathlib.Order.Interval.Set.Infinite
 public import Mathlib.Order.Setoid.Partition
 public import Mathlib.Order.WellFoundedSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Disproof of the Aharoni–Korman conjecture
 
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies at least one of the following:
 
-- It contains an infinite antichain
-- It contains a chain C, together with a partition into antichains such that every part meets C.
+* It contains an infinite antichain
+* It contains a chain C, together with a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture. In this file, we construct Hollom's
-counterexample P_5 and show it satisfies neither of the above, and thus disprove the conjecture.
-See [hollom2025] for further details.
+counterexample `P_5` and show it satisfies neither of the above, and thus disprove the conjecture.
+See {cite "hollom2025"}[Hollom 2025] for further details.
 
-We show a number of key properties of P_5:
+We show a number of key properties of `P_5`:
 1. It is a partial order
 2. It is countable
 3. It has no infinite antichains
@@ -73,7 +76,7 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
 
 @[expose] public section
 
-/-- A type synonym on ℕ³ on which we will construct Hollom's partial order P_5. -/
+/-- A type synonym on ℕ³ on which we will construct Hollom's partial order `P_5`. -/
 @[ext]
 structure Hollom where
   /--
@@ -191,7 +194,7 @@ lemma toHollom_le_toHollom {a b c d e f : ℕ} (h : (a, b) ≤ (d, e)) (hcf : f 
 /--
 The Hollom partial order is divided into "levels", indexed by the natural numbers. These correspond
 to the third coordinate of the tuple.
-This is written $L_n$ in the [hollom2025].
+This is written $`L_n` in {cite "hollom2025"}[Hollom 2025].
 -/
 def level (n : ℕ) : Set Hollom := {h(x, y, n) | (x : ℕ) (y : ℕ)}
 
@@ -243,7 +246,7 @@ lemma no_infinite_antichain_level {n : ℕ} {A : Set Hollom} (hA : A ⊆ level n
 /--
 Each level is order-connected, i.e. for any `x ∈ level n` and `y ∈ level n` we have
 `[x, y] ⊆ level n`.
-This corresponds to 5.8 (i) in the [hollom2025].
+This corresponds to 5.8 (i) in {cite "hollom2025"}[Hollom 2025].
 -/
 lemma ordConnected_level {n : ℕ} : (level n).OrdConnected := by
   rw [Set.ordConnected_iff]
@@ -346,7 +349,8 @@ theorem scattered {f : ℚ → Hollom} (hf : StrictMono f) : False := by
   exact h₁ (h₃.subset h₂)
 
 /--
-Any antichain in the Hollom partial order is finite. This corresponds to Lemma 5.9 in [hollom2025].
+Any antichain in the Hollom partial order is finite. This corresponds to Lemma 5.9 in
+{cite "hollom2025"}[Hollom 2025].
 -/
 theorem no_infinite_antichain {A : Set Hollom} (hC : IsAntichain (· ≤ ·) A) : A.Finite := by
   let f (x : Hollom) : ℕ := (ofHollom x).2.2
@@ -380,7 +384,7 @@ open Filter
 /--
 Show that every chain in the Hollom partial order has a finite intersection with infinitely many
 levels.
-This corresponds to Lemma 5.10 from [hollom2025].
+This corresponds to Lemma 5.10 from {cite "hollom2025"}[Hollom 2025].
 -/
 theorem exists_finite_intersection (hC : IsChain (· ≤ ·) C) :
     ∃ᶠ n in atTop, (C ∩ level n).Finite := by
@@ -459,7 +463,7 @@ instance : FunLike (SpinalMap C) α α where
   coe := SpinalMap.toFun
   coe_injective | ⟨f, _, _, _⟩, ⟨g, _, _, _⟩, h => by simp_all only
 
-/-! ### Basic lemmas for spinal maps -/
+/-! ## Basic lemmas for spinal maps -/
 namespace SpinalMap
 
 variable (f : SpinalMap C)
@@ -552,10 +556,10 @@ theorem exists_partition_iff_nonempty_spinalMap
 
 variable {f : SpinalMap C}
 
-/-! ### Explicit chains
+/-! ## Explicit chains
 In this section we construct an explicit chain in ℕ × ℕ that will be useful later.
-These comprise part of 5.8(iv) from [hollom2025]: the full strength of that observation is not
-actually needed.
+These comprise part of 5.8(iv) from {cite "hollom2025"}[Hollom 2025]: the full strength of that
+observation is not actually needed.
 -/
 section make_chains
 
@@ -706,7 +710,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
       card_chainBetween h₂l.1 h₁l.2, card_chainBetween h₁h.1 h₂h.2]
     · lia
     · simp [disjoint_left, chainBetween, *]
-      lia
+      lia -filterFacts
   -- It is easy to see that our chain `B` lives entirely within `int`
   have hB : B ⊆ int := by
     refine Finset.image_subset_image ?_
@@ -1231,8 +1235,8 @@ example {f : ℚ → Hollom} : ¬ StrictMono f := Hollom.scattered
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies one of the following:
 
-- It contains an infinite antichain
-- It contains a chain C, and has a partition into antichains such that every part meets C.
+* It contains an infinite antichain
+* It contains a chain C, and has a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture.
 

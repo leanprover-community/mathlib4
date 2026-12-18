@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Init
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The `oldObtain` linter, against stream-of-consciousness `obtain`
 
@@ -45,7 +48,7 @@ from mathlib: in summary,
   (This gets amplified with the in-flight "multiple goal linter", which seems generally desired ---
   for many reasons, including teachability. Granted, the linter could be tweaked to not lint in this
   case... but by now, the "old" syntax is not clearly better.)
-* the old syntax *could* be slightly nicer when deferring goals: however, this is rare.
+* the old syntax _could_ be slightly nicer when deferring goals: however, this is rare.
   In the 30 replacements of the last PR, this occurred twice. In both cases, the `suffices` tactic
   could also be used, as was in fact clearer.
 -/

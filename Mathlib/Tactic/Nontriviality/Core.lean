@@ -13,6 +13,9 @@ public meta import Qq.Typ
 public import Mathlib.Basic.Nontrivial.Basic -- shake: keep (tactic dependency)
 public import Mathlib.Tactic.Attr.Register -- shake: keep (tactic dependency)
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # The `nontriviality` tactic. -/
 
 public meta section

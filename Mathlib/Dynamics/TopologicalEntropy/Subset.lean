@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Topological entropy of subsets: monotonicity, closure, union
 

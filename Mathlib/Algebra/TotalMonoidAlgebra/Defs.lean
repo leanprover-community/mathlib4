@@ -10,12 +10,15 @@ public import Mathlib.Algebra.GroupWithZero.Action.Pi
 public import Mathlib.Algebra.GroupWithZero.Action.TransferInstance
 public import Mathlib.Algebra.Order.Antidiag.Prod
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Total Monoid Algebras
 
 This file mirrors the construction in `MonoidAlgebra/Defs.lean`, but drops the
 finiteness condition on the support of the elements. In the literature,
 this construction is called the "large algebra of a monoid" or "total algebra"
-(see https://en.wikipedia.org/wiki/Total_algebra). When the underlying monoid is
+(see {url}`https://en.wikipedia.org/wiki/Total_algebra`). When the underlying monoid is
 finitely supported functions valued in `ℕ`, this construction corresponds to
 the multivariate formal power series in the large sense, where arbitrary infinite sums of
 monomials are permitted.
@@ -351,7 +354,7 @@ end One
 
 section Mul
 
-/-! ### The multiplication in a total monoid algebra.
+/-! ## The multiplication in a total monoid algebra.
 
 Unlike `MonoidAlgebra` which is based on finitely supported functions, `TotalMonoidAlgebra` allows
 elements with infinite support. Consequently, to ensure that the convolution product is
@@ -785,7 +788,7 @@ end CommRing
 
 end TotalMonoidAlgebra
 
-/-! ### Total additive monoid algebras -/
+/-! ## Total additive monoid algebras -/
 
 namespace TotalAddMonoidAlgebra
 variable [Semiring R]
