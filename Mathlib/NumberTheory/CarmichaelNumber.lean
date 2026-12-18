@@ -218,13 +218,16 @@ theorem korseltAux_iff {n fuel m d : ℕ} {c : Bool} (hd : 3 ≤ d) (hdo : d % 2
   induction fuel generalizing m d c with
   | zero | succ fuel ih =>
   simp only [korseltAux, Bool.cond_eq_ite, Nat.ble_eq, Nat.blt_eq, Nat.beq_eq]
+  -- `Nat.ble_eq` and `Nat.blt_eq` produce `@LE.le (@& ℕ)` rather than `@LE.le ℕ` because `Nat.ble`
+  -- takes borrowed arguments, so `lia` considers `h₁` and `h₂` irrelevant unless `-filterFacts`.
+  -- See https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/Borrowing.20breaks.20lia.27s.20filterFacts
   split_ifs with h₁ h₂
-  · obtain rfl | rfl : m = 0 ∨ m = 1 := (by lia) <;>
+  · obtain rfl | rfl : m = 0 ∨ m = 1 := (by lia -filterFacts) <;>
       simp +contextual [not_prime_one, Prime.ne_one]
   · have hmp : m.Prime := by
       by_contra hmp
-      have h := hm _ (minFac_prime (by lia)) (minFac_dvd m)
-      have : d * d ≤ m := by grw [h, ← sq, minFac_sq_le_self _ hmp]; lia
+      have h := hm _ (minFac_prime (by lia -filterFacts)) (minFac_dvd m)
+      have : d * d ≤ m := by grw [h, ← sq, minFac_sq_le_self _ hmp]; lia -filterFacts
       lia
     simp +contextual [← Nat.dvd_iff_mod_eq_zero, hmp, hmp.prime, prime_dvd_prime_iff_eq,
      forall_comm]
