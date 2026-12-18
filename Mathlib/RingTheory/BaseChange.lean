@@ -22,6 +22,7 @@ instance `ℂ` as the base change of `ℚ`), and one module `M'` can be a base c
 ## Main definitions
 
 * `Module.BaseChange A M B M'` : the typeclass, with structure map `Module.BaseChange.ι A B`.
+  Its field `toLinearMap` is not meant to be used directly.
 * `Module.BaseChange.submodule B U` : the base change `B • U ⊆ M'` of a submodule `U ≤ M`, the
   `B`-span of its image.
 * `Module.BaseChange.map B f` : the base change `M' →ₗ[B] N'` of an `A`-linear map `f : M → N`.
@@ -58,23 +59,30 @@ section Basic
 
 variable {A M B M' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
   [AddCommMonoid M] [Module A M] [AddCommMonoid M'] [Module A M'] [Module B M']
-  [IsScalarTower A B M'] [BaseChange A M B M']
+  [IsScalarTower A B M']
 
 variable (A B) in
-/-- The structure map `ι A B : M →ₗ[A] M'` of a base change. -/
-abbrev ι : M →ₗ[A] M' :=
-  toLinearMap (B := B)
+/-- The structure map `ι A B : M →ₗ[A] M'` of a base change. This is the public name of the
+field `BaseChange.toLinearMap`, with `A` and `B` explicit (`B` cannot be inferred from the type);
+all lemmas are stated in terms of `ι`. -/
+@[expose] def ι [c : BaseChange A M B M'] : M →ₗ[A] M' :=
+  c.toLinearMap
+
+/-- Two base change structures with the same structure map are equal. -/
+@[ext]
+theorem ext {s₁ s₂ : BaseChange A M B M'}
+    (h : ι A B (c := s₁) = ι A B (c := s₂)) : s₁ = s₂ := by
+  obtain ⟨f, hf⟩ := s₁
+  obtain ⟨g, hg⟩ := s₂
+  obtain rfl : f = g := h
+  rfl
+
+variable [BaseChange A M B M']
 
 variable (A M B M') in
 /-- The structure map exhibits `M'` as the base change of `M`. -/
 theorem isBaseChange : IsBaseChange B (ι A B : M →ₗ[A] M') :=
   isBaseChange'
-
-omit [BaseChange A M B M'] in
-/-- Two base change structures with the same structure map are equal. -/
-theorem ext {s₁ s₂ : BaseChange A M B M'}
-    (h : s₁.toLinearMap = s₂.toLinearMap) : s₁ = s₂ := by
-  cases s₁; cases s₂; congr
 
 end Basic
 
