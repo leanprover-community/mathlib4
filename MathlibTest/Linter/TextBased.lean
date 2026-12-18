@@ -4,6 +4,9 @@ meta import Batteries.Data.List.Basic
 import all Mathlib.Tactic.Linter.TextBased
 import all Mathlib.Tactic.Linter.TextBased.UnicodeLinter
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for mathlib's text-based linters
 -/
@@ -49,7 +52,7 @@ def isPrivateUseAreaChar (c : Char) : Bool :=
 /-!
 Ensure parsing back error messages in `parse?_errorContext` works.
 
-**These tests guard against changes in the error message.**
+*These tests guard against changes in the error message.*
 Changes to the error message may mean the indices in `parse?_errorContext` need to be adjusted
 -/
 
