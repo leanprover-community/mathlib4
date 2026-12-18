@@ -187,6 +187,30 @@ warning: Was not able to generate a pretty printer for this notation. If you do 
 notation3 "error" => idStr Nat.zero
 
 section
+-- Tactic blocks in the expansion are ignored when generating the pretty printer.
+set_option linter.unusedTactic false
+local notation3 "#" n => Fin.mk n (by decide)
+
+/-- info: #1 : Fin 5 -/
+#guard_msgs in #check (#1 : Fin 5)
+
+-- Since proofs are not matched, this also applies to proofs not produced by the tactic block.
+/-- info: fun h ↦ #1 : 1 < 5 → Fin 5 -/
+#guard_msgs in #check fun h : 1 < 5 => (Fin.mk 1 h : Fin 5)
+
+-- In particular, this does not round-trip, since `decide` cannot prove `n < 5`.
+/-- info: fun n h ↦ #n : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in #check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+-- Setting `pp.proofs` turns this off, so that proofs are not hidden by the notation.
+/-- info: fun n h ↦ ⟨n, h⟩ : (n : ℕ) → n < 5 → Fin 5 -/
+#guard_msgs in
+set_option pp.proofs true in
+#check fun (n : ℕ) (h : n < 5) => (Fin.mk n h : Fin 5)
+
+def addLt (n : ℕ) (_ : n < 5) (m : ℕ) : ℕ := n + m
+
+-- Tactic blocks producing data are not ignored, since the notation would then match any value.
 /--
 warning: Was not able to generate a pretty printer for this notation. If you do not expect it to be
 pretty printable, then you can use `notation3 (prettyPrint := false)`. If the notation expansion
@@ -194,7 +218,11 @@ refers to section variables, be sure to do `local notation3`. Otherwise, you mig
 the notation expansion to make it matchable; pretty printing relies on deriving an expression
 matcher from the expansion. (Use `set_option trace.notation3 true` to get some debug information.)
 -/
-#guard_msgs (warning, drop error) in local notation3 "#" n => Fin.mk n (by decide)
+#guard_msgs (warning, drop error) in
+local notation3 "addLt3" n => addLt n (by decide) (by exact 3)
+
+/-- info: addLt 1 ⋯ 7 : ℕ -/
+#guard_msgs in #check addLt 1 (by decide) 7
 end
 
 section
