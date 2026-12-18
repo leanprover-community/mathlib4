@@ -696,6 +696,10 @@ theorem mem_range (v : V₂) : v ∈ f.range ↔ ∃ w, f w = v := Iff.rfl
 theorem mem_range_self (v : V₁) : f v ∈ f.range :=
   ⟨v, rfl⟩
 
+theorem range_id : (id V).range = ⊤ := by
+  ext v
+  simpa using NormedAddGroupHom.mem_range_self (id V) v
+
 theorem comp_range : (g.comp f).range = AddSubgroup.map g.toAddMonoidHom f.range := by
   unfold range
   rw [AddMonoidHom.map_range]

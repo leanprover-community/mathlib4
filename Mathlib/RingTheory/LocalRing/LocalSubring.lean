@@ -69,6 +69,11 @@ def map [Nontrivial S] (f : R →+* S) (s : LocalSubring R) : LocalSubring S :=
 def range [IsLocalRing R] [Nontrivial S] (f : R →+* S) : LocalSubring S :=
   .copy (map f (mk ⊤)) f.range (by ext x; congrm x ∈ $Set.image_univ.symm)
 
+@[simp]
+theorem range_id [IsLocalRing R] : range (RingHom.id R) = ⟨(⊤ : Subring R)⟩ := by
+  ext
+  simp [Subring.copy_eq]
+
 /--
 The domination order on local subrings.
 `A` dominates `B` if and only if `B ≤ A` (as subrings) and `m_A ∩ B = m_B`.

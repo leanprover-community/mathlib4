@@ -558,6 +558,10 @@ theorem mem_range (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ ∃ x, φ x 
 theorem mem_range' (φ : A →ₐ[R] B) {y : B} : y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
   Iff.rfl
 
+theorem range_id : (AlgHom.id R A).range = ⟨⊤, by simp⟩ := by
+  ext
+  simp
+
 theorem mem_range_self (φ : A →ₐ[R] B) (x : A) : φ x ∈ φ.range :=
   φ.mem_range.2 ⟨x, rfl⟩
 

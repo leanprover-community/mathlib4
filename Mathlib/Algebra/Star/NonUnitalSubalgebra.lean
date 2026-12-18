@@ -456,6 +456,11 @@ theorem mem_range' (φ : A →⋆ₙₐ[R] B) {y : B} :
     y ∈ φ.range ↔ y ∈ Set.range ⇑φ :=
   Iff.rfl
 
+theorem range_id : (NonUnitalStarAlgHom.id R A).range = ⟨⟨⊤, by simp⟩, by simp⟩ := by
+  ext
+  simp_rw [← NonUnitalStarSubalgebra.mem_carrier]
+  simp
+
 theorem mem_range_self (φ : A →⋆ₙₐ[R] B) (x : A) : φ x ∈ φ.range := (φ.mem_range).2 ⟨x, rfl⟩
 
 @[simp, norm_cast]

@@ -912,6 +912,11 @@ theorem mem_range' (n : N) : n ∈ f.range ↔ n ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[simp]
+theorem range_id : (LieModuleHom.id (R := R) (M := M) (L := L)).range = ⊤ := by
+  ext
+  simp
+
+@[simp]
 theorem map_top : LieSubmodule.map f ⊤ = f.range := by ext; simp [LieSubmodule.mem_map]
 
 theorem range_eq_top : f.range = ⊤ ↔ Function.Surjective f := by
