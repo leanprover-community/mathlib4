@@ -274,6 +274,18 @@ protected theorem BlockTriangularAtLevel.pow [DecidableEq m] [Semiring R]
       blockTriangular_one]
   | succ p ih => simpa only [pow_succ, Nat.cast_add, Nat.cast_one, add_mul, one_mul] using ih.mul hM
 
+protected theorem BlockTriangularAtLevel.isNilpotent [DecidableEq m] [Semiring R]
+    (hM : M.BlockTriangularAtLevel b k) (hk : 1 ≤ k) : IsNilpotent M := by
+  cases isEmpty_or_nonempty m
+  · simp only [isNilpotent_of_subsingleton]
+  · obtain ⟨i, _, hi⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
+    obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
+    let p := (Finset.Icc (b i) (b j)).card
+    refine ⟨p, (hM.pow p).eq_zero_of_range_subset (lo := b i) (hi := b j) ?_ ?_⟩
+    · rintro _ ⟨a, rfl⟩
+      exact ⟨hi a (Finset.mem_univ _), hj a (Finset.mem_univ _)⟩
+    · exact le_mul_of_one_le_right (Int.natCast_nonneg p) hk
+
 end Multiplication
 
 section TraceDet
