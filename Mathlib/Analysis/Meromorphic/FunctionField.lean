@@ -358,36 +358,80 @@ theorem out_sum {ι : Type*} (s : Finset ι) (c : ι → functionRing 𝕜 𝕜'
   out_eventuallyEq ((map_sum (Germ.coeRingHom _) _ s).trans (by simp))
 
 /-!
-### The Embedding of Constants
+### The Algebra Structure over the Field of Constants
+
+The ring `functionRing 𝕜 𝕜' U` is an algebra over `𝕜'`: the algebra map sends a constant to the
+element represented by the corresponding constant function. If `functionRing 𝕜 𝕜' U` is a field,
+this makes it a field extension of the field `𝕜'` of constants.
 -/
 
-variable (𝕜 𝕜' U) in
 /--
-The algebra homomorphism mapping a constant to the element represented by the corresponding constant
-function.
+The ring of meromorphic functions modulo equality along `codiscreteWithin U` is stable under
+multiplication with constants.
 -/
-def constAlgHom : 𝕜' →ₐ[𝕜] functionRing 𝕜 𝕜' U :=
-  ((Germ.coeAlgHom 𝕜 _).comp (Pi.constAlgHom 𝕜 𝕜 𝕜')).codRestrict _
-    fun c ↦ coe_mem_functionRing (const c)
+theorem smul_mem (c : 𝕜') {γ : Germ (codiscreteWithin U) 𝕜'} (hγ : γ ∈ functionRing 𝕜 𝕜' U) :
+    c • γ ∈ functionRing 𝕜 𝕜' U := by
+  obtain ⟨f, hf, rfl⟩ := mem_functionRing_iff.1 hγ
+  exact coe_mem_functionRing ((const c).mul hf)
 
-@[simp]
-theorem constAlgHom_apply (c : 𝕜') :
-    (constAlgHom 𝕜 𝕜' U c : Germ (codiscreteWithin U) 𝕜') =
-      ((fun _ ↦ c : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜') := rfl
+/--
+The ring of meromorphic functions modulo equality along `codiscreteWithin U` is an algebra over
+`𝕜'`. The algebra map sends a constant to the element represented by the corresponding constant
+function. The structure is the restriction of the algebra structure on germs; if `𝕜' = 𝕜`, this
+ensures that the instance agrees definitionally with the algebra structure that
+`functionRing 𝕜 𝕜 U` carries as a subalgebra.
+-/
+instance instAlgebra : Algebra 𝕜' (functionRing 𝕜 𝕜' U) where
+  smul c a := ⟨c • (a : Germ (codiscreteWithin U) 𝕜'), smul_mem c a.property⟩
+  algebraMap := (algebraMap 𝕜' (Germ (codiscreteWithin U) 𝕜')).codRestrict
+    (functionRing 𝕜 𝕜' U) fun c ↦ coe_mem_functionRing (const c)
+  commutes' c a := Subtype.ext (Algebra.commutes c (a : Germ (codiscreteWithin U) 𝕜'))
+  smul_def' c a := Subtype.ext (Algebra.smul_def c (a : Germ (codiscreteWithin U) 𝕜'))
 
-/-- If `codiscreteWithin U` is nontrivial, the embedding of constants is injective. -/
-theorem constAlgHom_injective (h : (codiscreteWithin U).NeBot) :
-    Function.Injective (constAlgHom 𝕜 𝕜' U) :=
+instance : IsScalarTower 𝕜 𝕜' (functionRing 𝕜 𝕜' U) where
+  smul_assoc a c := by
+    rintro ⟨γ, hγ⟩
+    induction γ using Germ.inductionOn with | _ f
+    exact Subtype.ext (congrArg Germ.ofFun (smul_assoc a c f))
+
+@[simp, norm_cast]
+theorem coe_smul (c : 𝕜') (a : functionRing 𝕜 𝕜' U) :
+    ((c • a : functionRing 𝕜 𝕜' U) : Germ (codiscreteWithin U) 𝕜') = c • a := rfl
+
+@[simp, norm_cast]
+theorem coe_algebraMap (c : 𝕜') :
+    (algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c : Germ (codiscreteWithin U) 𝕜') =
+      algebraMap 𝕜' (Germ (codiscreteWithin U) 𝕜') c := rfl
+
+/-- The image of a constant is the element represented by the corresponding constant function. -/
+theorem algebraMap_eq_toFunctionRing (c : 𝕜') :
+    algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c =
+      (const c : MeromorphicOn (fun _ ↦ c : 𝕜 → 𝕜') U).toFunctionRing := rfl
+
+/--
+If `codiscreteWithin U` is nontrivial, the embedding of constants is injective. If
+`functionRing 𝕜 𝕜' U` is a field, no assumption is needed, see `RingHom.injective`.
+-/
+theorem algebraMap_injective (h : (codiscreteWithin U).NeBot) :
+    Function.Injective (algebraMap 𝕜' (functionRing 𝕜 𝕜' U)) :=
   fun _ _ hcd ↦ Germ.const_inj.1 (congrArg Subtype.val hcd)
 
 /-- The chosen representative of a constant is the constant function along `codiscreteWithin U`. -/
-theorem out_constAlgHom (c : 𝕜') :
-    out (constAlgHom 𝕜 𝕜' U c) =ᶠ[codiscreteWithin U] fun _ ↦ c := out_eventuallyEq rfl
+theorem out_algebraMap (c : 𝕜') :
+    out (algebraMap 𝕜' (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U] fun _ ↦ c :=
+  out_eventuallyEq rfl
 
-/-- The chosen representative of a scalar is the constant function along `codiscreteWithin U`. -/
-theorem out_algebraMap (c : 𝕜) :
+/--
+Variant of `MeromorphicOn.FunctionRing.out_algebraMap` for scalars in `𝕜`: the chosen representative
+of a scalar is the constant function along `codiscreteWithin U`.
+-/
+theorem out_algebraMap' (c : 𝕜) :
     out (algebraMap 𝕜 (functionRing 𝕜 𝕜' U) c) =ᶠ[codiscreteWithin U] fun _ ↦ algebraMap 𝕜 𝕜' c :=
   out_eventuallyEq rfl
+
+theorem out_smul (c : 𝕜') (a : functionRing 𝕜 𝕜' U) :
+    out (c • a) =ᶠ[codiscreteWithin U] c • out a :=
+  out_eventuallyEq (by simp)
 
 /-!
 ### The Normal Form Representative
