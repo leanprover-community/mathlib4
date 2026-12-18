@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.Unramified.Finite
 public import Mathlib.RingTheory.Unramified.Locus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unramified algebras over fields
 

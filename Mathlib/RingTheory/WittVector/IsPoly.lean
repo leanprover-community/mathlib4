@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.WittVector.Basic
 It asserts that there is a family of polynomials `φ : ℕ → MvPolynomial ℕ ℤ`,
 such that the `n`th coefficient of `f x` is equal to `φ n` evaluated on the coefficients of `x`.
 Many operations on Witt vectors satisfy this predicate (or an analogue for higher arity functions).
-We say that such a function `f` is a *polynomial function*.
+We say that such a function `f` is a _polynomial function_.
 
 The power of satisfying this predicate comes from `WittVector.IsPoly.ext`.
 It shows that if `φ` and `ψ` witness that `f` and `g` are polynomial functions,
@@ -71,14 +71,14 @@ This no longer seems to be an issue, so that such instances can be defined direc
 
 Any lemma doing "ring equation rewriting" with polynomial functions should be tagged
 `@[ghost_simps]`, e.g.
-```lean
+```code lean
 @[ghost_simps]
-lemma bind₁_frobenius_poly_wittPolynomial (n : ℕ) :
-    bind₁ (frobenius_poly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
+lemma bind₁_frobeniusPoly_wittPolynomial (n : ℕ) :
+    bind₁ (frobeniusPoly p) (wittPolynomial p ℤ n) = (wittPolynomial p ℤ (n+1))
 ```
 
 Proofs of identities between polynomial functions will often follow the pattern
-```lean
+```code lean
   ghost_calc _
   <minor preprocessing>
   ghost_simp
@@ -86,8 +86,8 @@ Proofs of identities between polynomial functions will often follow the pattern
 
 ## References
 
-* [Hazewinkel, *Witt Vectors*][Haze09]
-* [Commelin and Lewis, *Formalizing the Ring of Witt Vectors*][CL21]
+* {cite "Haze09"}[M. Hazewinkel, _Witt Vectors_]
+* {cite "CL21"}[J. Commelin, R. Y. Lewis, _Formalizing the Ring of Witt Vectors_]
 -/
 
 @[expose] public section
@@ -405,7 +405,7 @@ macro_rules
 
 /-- `ghost_calc` is a tactic for proving identities between polynomial functions.
 Typically, when faced with a goal like
-```lean
+```code lean
 ∀ (x y : 𝕎 R), verschiebung (x * frobenius y) = verschiebung x * y
 ```
 you can

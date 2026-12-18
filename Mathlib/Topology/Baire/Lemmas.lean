@@ -11,9 +11,6 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Maps.OpenQuotient
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Baire spaces
 

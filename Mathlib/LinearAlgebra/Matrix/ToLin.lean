@@ -67,7 +67,7 @@ and (presumably) adding `_left` where necessary.
 
 ## Tags
 
-linear_map, matrix, linear_equiv, diagonal, det, trace
+linear map, matrix, linear isomorphism, diagonal, det, trace
 -/
 
 @[expose] public section
