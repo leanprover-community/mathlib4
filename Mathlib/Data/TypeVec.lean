@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Fin.Fin2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tuples of types, and their categorical structure.
 
@@ -455,14 +452,14 @@ end
 theorem prod_fst_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.fst i (prod.mk i a b) = a := by
   induction i with
-  | fz => simp_all only [prod.fst, prod.mk]
+  | fz => simp only [prod.fst, prod.mk]
   | fs _ i_ih => apply i_ih
 
 @[simp]
 theorem prod_snd_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.snd i (prod.mk i a b) = b := by
   induction i with
-  | fz => simp_all [prod.snd, prod.mk]
+  | fz => simp [prod.snd, prod.mk]
   | fs _ i_ih => apply i_ih
 
 /-- `prod` is functorial -/

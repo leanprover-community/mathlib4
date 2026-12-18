@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Algebraize
 
 import Mathlib.Data.Set.Finite.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness conditions in commutative algebra
 

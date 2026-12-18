@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Topology.Algebra.Group.Pointwise
 public import Mathlib.Topology.Order.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strictly convex sets
 

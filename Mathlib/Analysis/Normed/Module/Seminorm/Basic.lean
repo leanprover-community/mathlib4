@@ -10,9 +10,6 @@ public import Mathlib.Analysis.LocallyConvex.Basic
 
 import Mathlib.Algebra.Order.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Seminorms
 

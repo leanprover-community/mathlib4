@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Etale.Pi
 public import Mathlib.RingTheory.Unramified.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Étale algebras over fields
 

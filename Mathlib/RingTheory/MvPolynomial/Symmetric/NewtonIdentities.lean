@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Newton's Identities
 
