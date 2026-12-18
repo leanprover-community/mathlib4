@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.OfCommRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The presheaf of differentials of a presheaf of modules
 

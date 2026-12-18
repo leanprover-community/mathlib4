@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.Cast.IsApply
 
 import Mathlib.Tactic.Finiteness.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Ring instances for `FunLike` types
 In this file we define various instances related to ring for `FunLike` types.
 There are two different variants: either the multiplication is given by composition or it is

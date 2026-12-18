@@ -10,9 +10,6 @@ public import Mathlib.Order.WellFounded
 
 import Mathlib.Order.SetNotation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions of conditionally complete lattices
 

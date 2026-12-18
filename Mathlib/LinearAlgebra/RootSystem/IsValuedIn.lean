@@ -13,9 +13,6 @@ import Mathlib.LinearAlgebra.PerfectPairing.Restrict
 import Mathlib.LinearAlgebra.Span.TensorProduct
 import Mathlib.RingTheory.Flat.Localization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Root pairings taking values in a subring
 

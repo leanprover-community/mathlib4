@@ -13,9 +13,6 @@ public import Mathlib.Data.Nat.Cast.IsApply
 
 import Mathlib.Algebra.Group.PowIterate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Endomorphisms of a module
 

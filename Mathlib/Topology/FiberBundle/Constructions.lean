@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Standard constructions on fiber bundles
 
