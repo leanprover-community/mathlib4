@@ -13,9 +13,6 @@ public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.Submonoid.MulAction
 public import Mathlib.Algebra.Group.TypeTags.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Operations on `Submonoid`s
 

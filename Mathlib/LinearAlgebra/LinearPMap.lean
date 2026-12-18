@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.LinearAlgebra.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Partially defined linear maps
 

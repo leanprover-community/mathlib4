@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.CompleteLattice.Lemmas
 public import Mathlib.Order.GaloisConnection.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Frames, completely distributive lattices and complete Boolean algebras
 

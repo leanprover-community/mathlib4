@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Enumerative.Partition.GenFun
 
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Glaisher's theorem
 

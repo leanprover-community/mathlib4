@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the `𝔤₂` root system.
 

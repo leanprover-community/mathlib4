@@ -41,9 +41,10 @@ Fontaine's theta map, perfectoid theory, p-adic Hodge theory
 
 ## References
 
-* [Fontaine, _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
-  Construction d'un Anneau de Barsotti-Tate_][fontaine1982certains]
-* [Fontaine, _Le corps des périodes p-adiques_][fontaine1994corps]
+* {cite "fontaine1982certains"}[J.-M. Fontaine,
+  _Sur Certains Types de Représentations p-Adiques du Groupe de Galois d'un Corps Local;
+  Construction d'un Anneau de Barsotti-Tate_]
+* {cite "fontaine1994corps"}[J.-M. Fontaine, _Le corps des périodes p-adiques_]
 -/
 
 @[expose] public section
