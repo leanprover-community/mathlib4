@@ -8,40 +8,41 @@ module
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Complexified
 
 /-!
-# Morphisms of filtered complex models
+# Morphisms of filtered complexifications
 
-A morphism between `K`-vector spaces `V`, `V'` with weight filtrations and complex models
+A morphism between `K`-vector spaces `V`, `V'` with weight filtrations and complexifications
 `VC`, `VC'` with Hodge filtrations is a `K`-linear map `V → V'` respecting the weight filtrations
 whose complexification `VC → VC'` respects the Hodge filtrations. For real mixed Hodge structures
 these are exactly the morphisms of mixed Hodge structures (compatibility with the conjugate
-filtrations is automatic, see `MixedHodgeHom.map_conjF_le`); morphisms of complex mixed Hodge
+filtrations is automatic, see `MixedHodgeHom.map_Fbar_le`); morphisms of complex mixed Hodge
 structures (`ComplexMixedHodgeHom`) also respect the opposite filtrations.
 
 ## Main definitions
 
 * `MixedHodgeHom K V VC V' VC'` : the morphisms, with the complexified map stored as data.
-* `MixedHodgeHom.mk'` : the morphism with complexification `ComplexModel.mapC f`.
+* `MixedHodgeHom.mk'` : the morphism with complexification `Module.BaseChange.map ℂ f`.
 * `MixedHodgeHom.id`, `MixedHodgeHom.comp` : identity and composition.
 
 ## Implementation notes
 
 The complexified map `toComplex` is determined by `toLinearMap`
-(`MixedHodgeHom.toComplex_eq_mapC`, `MixedHodgeHom.toLinearMap_injective`), but is stored so that
+(`MixedHodgeHom.toComplex_eq_map`, `MixedHodgeHom.toLinearMap_injective`), but is stored so that
 concrete constructions can provide a definitionally convenient complexification; use
 `MixedHodgeHom.copy` to replace it by a propositionally equal map.
 -/
 
 public section
 
-open ComplexModel (ι)
+open Module.BaseChange (ι)
 
 section
 
 variable (K V VC V' VC' : Type*) [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
+  [HodgeFiltration VC']
 
 /-- A **morphism of mixed Hodge structures**: a `K`-linear map respecting the weight
 filtrations, together with its complexification, which respects the Hodge filtrations. -/
@@ -51,7 +52,7 @@ structure MixedHodgeHom where
   /-- The complexified map. -/
   toComplex : VC →ₗ[ℂ] VC'
   /-- The complexified map extends `toLinearMap`. -/
-  toComplex_ι (v : V) : toComplex (ι K v) = ι K (toLinearMap v)
+  toComplex_ι (v : V) : toComplex (ι K ℂ v) = ι K ℂ (toLinearMap v)
   /-- The map respects the weight filtrations. -/
   map_W_le (k : ℤ) : (WeightFiltration.W K V k).map toLinearMap ≤ WeightFiltration.W K V' k
   /-- The complexified map respects the Hodge filtrations. -/
@@ -65,26 +66,26 @@ attribute [simp] toComplex_ι
 
 variable {K V VC V' VC' V'' VC'' V''' VC''' : Type*} [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
+  [HodgeFiltration VC']
   [AddCommGroup V''] [Module K V''] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
-  [IsScalarTower K ℂ VC''] [ScalarExtension K V'' ℂ VC''] [WeightFiltration K V'']
+  [IsScalarTower K ℂ VC''] [Module.BaseChange K V'' ℂ VC''] [WeightFiltration K V'']
   [HodgeFiltration VC'']
   [AddCommGroup V'''] [Module K V'''] [AddCommGroup VC'''] [Module K VC'''] [Module ℂ VC''']
-  [IsScalarTower K ℂ VC'''] [ScalarExtension K V''' ℂ VC'''] [WeightFiltration K V''']
+  [IsScalarTower K ℂ VC'''] [Module.BaseChange K V''' ℂ VC'''] [WeightFiltration K V''']
   [HodgeFiltration VC''']
 
 /-- The complexified map is the `ℂ`-linear extension of the underlying map. -/
-theorem toComplex_eq_mapC (f : MixedHodgeHom K V VC V' VC') :
-    f.toComplex = ComplexModel.mapC f.toLinearMap :=
-  (ScalarExtension.isBaseChange (A := K) (B := ℂ) (M := V) (M' := VC)).algHom_ext _ _
-    fun v ↦ by simp
+theorem toComplex_eq_map (f : MixedHodgeHom K V VC V' VC') :
+    f.toComplex = Module.BaseChange.map ℂ f.toLinearMap :=
+  Module.BaseChange.eq_map f.toComplex_ι
 
 theorem toLinearMap_injective :
     Function.Injective (toLinearMap : MixedHodgeHom K V VC V' VC' → V →ₗ[K] V') := by
   intro f g h
-  have hc : f.toComplex = g.toComplex := by rw [toComplex_eq_mapC, toComplex_eq_mapC, h]
+  have hc : f.toComplex = g.toComplex := by rw [toComplex_eq_map, toComplex_eq_map, h]
   cases f; cases g; cases h; cases hc; rfl
 
 instance : FunLike (MixedHodgeHom K V VC V' VC') V V' where
@@ -107,20 +108,21 @@ theorem ext {f g : MixedHodgeHom K V VC V' VC'} (h : ∀ v, f v = g v) : f = g :
   DFunLike.ext _ _ h
 
 theorem toComplex_apply_ι (f : MixedHodgeHom K V VC V' VC') (v : V) :
-    f.toComplex (ι K v) = ι K (f v) :=
+    f.toComplex (ι K ℂ v) = ι K ℂ (f v) :=
   f.toComplex_ι v
 
 /-- The complexified map respects the complexified weight filtrations. -/
-theorem map_weightC_le (f : MixedHodgeHom K V VC V' VC') (k : ℤ) :
-    (ComplexModel.weightC K V (VC := VC) k).map f.toComplex ≤ ComplexModel.weightC K V' k :=
-  ComplexModel.map_weightC_le f.toComplex_ι (f.map_W_le k)
+theorem map_WC_le (f : MixedHodgeHom K V VC V' VC') (k : ℤ) :
+    (WeightFiltration.WC K V VC k).map f.toComplex ≤ WeightFiltration.WC K V' VC' k :=
+  WeightFiltration.map_WC_le f.toComplex_ι (f.map_W_le k)
 
-/-- Build a morphism from a `K`-linear map, with the complexification `ComplexModel.mapC f`. -/
+/-- Build a morphism from a `K`-linear map, with complexification `Module.BaseChange.map ℂ f`. -/
 @[expose] noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
-    (map_F_le : ∀ p, (HodgeFiltration.F VC p).map (ComplexModel.mapC f) ≤ HodgeFiltration.F VC' p) :
+    (map_F_le : ∀ p,
+      (HodgeFiltration.F VC p).map (Module.BaseChange.map ℂ f) ≤ HodgeFiltration.F VC' p) :
     MixedHodgeHom K V VC V' VC' :=
-  ⟨f, ComplexModel.mapC f, ComplexModel.mapC_toExt f, map_W_le, map_F_le⟩
+  ⟨f, Module.BaseChange.map ℂ f, Module.BaseChange.map_ι f, map_W_le, map_F_le⟩
 
 @[simp]
 theorem mk'_toLinearMap (f : V →ₗ[K] V') (hW hF) :
@@ -128,7 +130,7 @@ theorem mk'_toLinearMap (f : V →ₗ[K] V') (hW hF) :
 
 @[simp]
 theorem mk'_toComplex (f : V →ₗ[K] V') (hW hF) :
-    (mk' (VC := VC) (VC' := VC') f hW hF).toComplex = ComplexModel.mapC f := rfl
+    (mk' (VC := VC) (VC' := VC') f hW hF).toComplex = Module.BaseChange.map ℂ f := rfl
 
 /-- Replace the underlying maps by propositionally equal ones. -/
 @[expose] def copy (f : MixedHodgeHom K V VC V' VC') (f' : V →ₗ[K] V') (hf' : f' = f.toLinearMap)

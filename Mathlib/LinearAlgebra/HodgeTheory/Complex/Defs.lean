@@ -14,13 +14,13 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
 A complex mixed Hodge structure in the sense of Deligne consists of a weight filtration and two
 decreasing filtrations `F`, `F''` on a complex vector space satisfying the opposition axioms of
 `IsMixedHodgeTriple`. Here the weight filtration is defined over a field `K` with `K → ℂ`, i.e. it
-comes from a weight filtration on a `K`-vector space `V` with complex model `VC`; the
+comes from a weight filtration on a `K`-vector space `V` with complexification `VC`; the
 opposite filtration `F''` is an explicit parameter. For `K` a subfield of `ℝ` and `F''` the
 conjugate of `F` these are the real mixed Hodge structures of `IsMixedHodge`.
 
 ## Main definitions
 
-* `IsComplexMixedHodge K V VC F''` : the triple `(weightC, F, F'')` satisfies the axioms.
+* `IsComplexMixedHodge K V VC F''` : the triple $(W_ℂ, F, F'')$ satisfies the axioms.
 * `ComplexMixedHodgeHom K V VC V' VC' F'' G''` : morphisms, which in addition to the conditions
   of `MixedHodgeHom` respect the opposite filtrations.
 
@@ -31,19 +31,19 @@ conjugate of `F` these are the real mixed Hodge structures of `IsMixedHodge`.
 
 public section
 
-open ComplexModel (ι)
+open Module.BaseChange (ι)
 
 /-- A **complex mixed Hodge structure** with a `K`-form of the weight filtration: a `K`-vector
-space `V` with complex model `VC`, weight filtration on `V`, Hodge filtration on `VC`, and an
-explicit opposite filtration `F'' : ℤ → Submodule ℂ VC`, such that `(weightC, F, F'')` is a
+space `V` with complexification `VC`, weight filtration on `V`, Hodge filtration on `VC`, and an
+explicit opposite filtration `F'' : ℤ → Submodule ℂ VC`, such that $(W_ℂ, F, F'')$ is a
 mixed Hodge triple. -/
 class IsComplexMixedHodge (K V VC : Type*) [Field K] [Algebra K ℂ]
     [AddCommGroup V] [Module K V]
     [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+    [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
     (F'' : ℤ → Submodule ℂ VC) : Prop where
-  /-- The triple `(weightC, F, F'')` satisfies the mixed Hodge structure axioms. -/
-  triple : IsMixedHodgeTriple (ComplexModel.weightC K V) (HodgeFiltration.F VC) F''
+  /-- The triple $(W_ℂ, F, F'')$ satisfies the mixed Hodge structure axioms. -/
+  triple : IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
 
 /-! ### Morphisms -/
 
@@ -51,9 +51,10 @@ section
 
 variable (K V VC V' VC' : Type*) [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
+  [HodgeFiltration VC']
   (F'' : ℤ → Submodule ℂ VC) (G'' : ℤ → Submodule ℂ VC')
 
 /-- A **morphism of complex mixed Hodge structures**: a morphism of the underlying weight and
@@ -68,11 +69,12 @@ namespace ComplexMixedHodgeHom
 
 variable {K V VC V' VC' V'' VC'' : Type*} [Field K] [Algebra K ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V'] [HodgeFiltration VC']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
+  [HodgeFiltration VC']
   [AddCommGroup V''] [Module K V''] [AddCommGroup VC''] [Module K VC''] [Module ℂ VC'']
-  [IsScalarTower K ℂ VC''] [ScalarExtension K V'' ℂ VC''] [WeightFiltration K V'']
+  [IsScalarTower K ℂ VC''] [Module.BaseChange K V'' ℂ VC''] [WeightFiltration K V'']
   [HodgeFiltration VC'']
   {F'' : ℤ → Submodule ℂ VC} {G'' : ℤ → Submodule ℂ VC'} {H'' : ℤ → Submodule ℂ VC''}
 
@@ -104,17 +106,18 @@ theorem ext {f g : ComplexMixedHodgeHom K V VC V' VC' F'' G''} (h : ∀ v, f v =
 
 /-- The complexification of a morphism is a morphism of the underlying triples. -/
 theorem toIsTripleHom (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
-    IsTripleHom (ComplexModel.weightC K V) (HodgeFiltration.F VC) F''
-      (ComplexModel.weightC K V') (HodgeFiltration.F VC') G'' f.toComplex where
-  map_W_le := f.map_weightC_le
+    IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
+      (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') G'' f.toComplex where
+  map_W_le := f.map_WC_le
   map_F_le := f.map_F_le
   map_F''_le := f.map_F''_le
 
-/-- Build a morphism from a `K`-linear map, with the complexification `ComplexModel.mapC f`. -/
+/-- Build a morphism from a `K`-linear map, with complexification `Module.BaseChange.map ℂ f`. -/
 @[expose] noncomputable def mk' (f : V →ₗ[K] V')
     (map_W_le : ∀ k, (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k)
-    (map_F_le : ∀ p, (HodgeFiltration.F VC p).map (ComplexModel.mapC f) ≤ HodgeFiltration.F VC' p)
-    (map_F''_le : ∀ p, (F'' p).map (ComplexModel.mapC f) ≤ G'' p) :
+    (map_F_le : ∀ p,
+      (HodgeFiltration.F VC p).map (Module.BaseChange.map ℂ f) ≤ HodgeFiltration.F VC' p)
+    (map_F''_le : ∀ p, (F'' p).map (Module.BaseChange.map ℂ f) ≤ G'' p) :
     ComplexMixedHodgeHom K V VC V' VC' F'' G'' :=
   ⟨.mk' f map_W_le map_F_le, map_F''_le⟩
 
@@ -161,7 +164,7 @@ theorem comp_id (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : f.comp (id K 
   rfl
 
 theorem comp_assoc {V''' VC''' : Type*} [AddCommGroup V'''] [Module K V'''] [AddCommGroup VC''']
-    [Module K VC'''] [Module ℂ VC'''] [IsScalarTower K ℂ VC'''] [ScalarExtension K V''' ℂ VC''']
+    [Module K VC'''] [Module ℂ VC'''] [IsScalarTower K ℂ VC'''] [Module.BaseChange K V''' ℂ VC''']
     [WeightFiltration K V'''] [HodgeFiltration VC'''] {I'' : ℤ → Submodule ℂ VC'''}
     (h : ComplexMixedHodgeHom K V'' VC'' V''' VC''' H'' I'')
     (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')

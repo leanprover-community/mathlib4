@@ -11,8 +11,8 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 /-!
 # Products of mixed Hodge structures
 
-The product `V × V'` of two mixed Hodge structures, with complex model `VC × VC'`
-(`ScalarExtension.prod`) and componentwise filtrations.
+The product `V × V'` of two mixed Hodge structures, with complexification `VC × VC'`
+(`Module.BaseChange.prod`) and componentwise filtrations.
 
 ## Main definitions
 
@@ -67,14 +67,13 @@ theorem HodgeFiltration.F_prod [HodgeFiltration VC] [HodgeFiltration VC'] (p : �
 section Complex
 
 variable [Algebra K ℂ] [IsScalarTower K ℂ VC] [IsScalarTower K ℂ VC']
-  [ScalarExtension K V ℂ VC] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V]
+  [Module.BaseChange K V ℂ VC] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V]
   [WeightFiltration K V']
 
 @[simp]
-theorem ComplexModel.weightC_prod (k : ℤ) :
-    weightC K (V × V') (VC := VC × VC') k =
-      (weightC K V (VC := VC) k).prod (weightC K V' (VC := VC') k) := by
-  simp only [weightC_def, WeightFiltration.W_prod, extend_prod]
+theorem WeightFiltration.WC_prod (k : ℤ) :
+    WC K (V × V') (VC × VC') k = (WC K V VC k).prod (WC K V' VC' k) := by
+  simp only [WC_def, WeightFiltration.W_prod, Module.BaseChange.submodule_prod]
 
 variable [HodgeFiltration VC] [HodgeFiltration VC']
 
@@ -82,8 +81,8 @@ instance IsComplexMixedHodge.prod {F'' : ℤ → Submodule ℂ VC} {G'' : ℤ �
     [h : IsComplexMixedHodge K V VC F''] [h' : IsComplexMixedHodge K V' VC' G''] :
     IsComplexMixedHodge K (V × V') (VC × VC') (fun p ↦ (F'' p).prod (G'' p)) where
   triple := by
-    rw [show ComplexModel.weightC K (V × V') (VC := VC × VC') = _
-        from funext ComplexModel.weightC_prod,
+    rw [show WeightFiltration.WC K (V × V') (VC × VC') = _
+        from funext WeightFiltration.WC_prod,
       show HodgeFiltration.F (VC × VC') = _ from funext HodgeFiltration.F_prod]
     exact h.triple.prod h'.triple
 
@@ -94,13 +93,12 @@ end Complex
 section Real
 
 variable [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V ℂ VC] [ScalarExtension K V' ℂ VC']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V ℂ VC] [Module.BaseChange K V' ℂ VC']
   [HodgeFiltration VC] [HodgeFiltration VC']
 
 @[simp]
-theorem ComplexModel.conjF_prod (p : ℤ) :
-    conjF K (V × V') (VC := VC × VC') p =
-      (conjF K V (VC := VC) p).prod (conjF K V' (VC := VC') p) := by
+theorem HodgeFiltration.Fbar_prod (p : ℤ) :
+    Fbar K (V × V') (VC × VC') p = (Fbar K V VC p).prod (Fbar K V' VC' p) := by
   ext; simp
 
 variable [WeightFiltration K V] [WeightFiltration K V']
@@ -108,11 +106,11 @@ variable [WeightFiltration K V] [WeightFiltration K V']
 instance IsMixedHodge.prod [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'] :
     IsMixedHodge K (V × V') (VC × VC') where
   triple := by
-    rw [show ComplexModel.weightC K (V × V') (VC := VC × VC') = _
-        from funext ComplexModel.weightC_prod,
+    rw [show WeightFiltration.WC K (V × V') (VC × VC') = _
+        from funext WeightFiltration.WC_prod,
       show HodgeFiltration.F (VC × VC') = _ from funext HodgeFiltration.F_prod,
-      show ComplexModel.conjF K (V × V') (VC := VC × VC') = _
-        from funext ComplexModel.conjF_prod]
+      show HodgeFiltration.Fbar K (V × V') (VC × VC') = _
+        from funext HodgeFiltration.Fbar_prod]
     exact h.triple.prod h'.triple
 
 end Real

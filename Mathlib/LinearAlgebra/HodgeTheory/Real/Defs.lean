@@ -17,11 +17,11 @@ piece `gr^W_k`.
 
 ## Main definitions
 
-* `IsMixedHodge K V VC` : the triple `(weightC, F, conjF)` satisfies the axioms of a mixed Hodge
+* `IsMixedHodge K V VC` : the triple $(W_ℂ, F, \bar F)$ satisfies the axioms of a mixed Hodge
   triple.
 
 Morphisms of mixed Hodge structures are `MixedHodgeHom K V VC V' VC'`; they automatically respect
-the conjugate filtrations (`MixedHodgeHom.map_conjF_le`).
+the conjugate filtrations (`MixedHodgeHom.map_Fbar_le`).
 
 ## Main statements
 
@@ -36,44 +36,44 @@ the conjugate filtrations (`MixedHodgeHom.map_conjF_le`).
 
 public section
 
-open ComplexModel (ι)
+open Module.BaseChange (ι)
 
 /-- A **mixed Hodge structure** over a field `K → ℝ`: a `K`-vector space `V` with
 complexification `VC`, weight filtration on `V`, and Hodge filtration on `VC`, such that the
-triple `(weightC, F, conjF)` is a mixed Hodge triple, where `conjF` is the complex conjugate of
+triple $(W_ℂ, F, \bar F)$ is a mixed Hodge triple, where $\bar F$ is the complex conjugate of
 `F`. -/
 class IsMixedHodge (K V VC : Type*) [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
     [AddCommGroup V] [Module K V]
     [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-    [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC] : Prop where
-  /-- The triple `(weightC, F, conjF)` satisfies the mixed Hodge structure axioms. -/
-  triple : IsMixedHodgeTriple (ComplexModel.weightC K V) (HodgeFiltration.F VC)
-    (ComplexModel.conjF K V)
+    [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC] : Prop where
+  /-- The triple $(W_ℂ, F, \bar F)$ satisfies the mixed Hodge structure axioms. -/
+  triple : IsMixedHodgeTriple (WeightFiltration.WC K V VC) (HodgeFiltration.F VC)
+    (HodgeFiltration.Fbar K V VC)
 
 variable {K V VC V' VC' : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
   [AddCommGroup V] [Module K V] [AddCommGroup VC] [Module K VC] [Module ℂ VC]
-  [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+  [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
   [AddCommGroup V'] [Module K V'] [AddCommGroup VC'] [Module K VC'] [Module ℂ VC']
-  [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC'] [WeightFiltration K V']
+  [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
   [HodgeFiltration VC']
 
 theorem isMixedHodge_iff_isComplexMixedHodge :
-    IsMixedHodge K V VC ↔ IsComplexMixedHodge K V VC (ComplexModel.conjF K V) :=
+    IsMixedHodge K V VC ↔ IsComplexMixedHodge K V VC (HodgeFiltration.Fbar K V VC) :=
   ⟨fun h ↦ ⟨h.triple⟩, fun h ↦ ⟨h.triple⟩⟩
 
 namespace MixedHodgeHom
 
 /-- A morphism of mixed Hodge structures respects the conjugate Hodge filtrations. -/
-theorem map_conjF_le (f : MixedHodgeHom K V VC V' VC') (p : ℤ) :
-    (ComplexModel.conjF K V p).map f.toComplex ≤ ComplexModel.conjF K V' p :=
-  ComplexModel.map_conjF_le f.toComplex_ι (f.map_F_le p)
+theorem map_Fbar_le (f : MixedHodgeHom K V VC V' VC') (p : ℤ) :
+    (HodgeFiltration.Fbar K V VC p).map f.toComplex ≤ HodgeFiltration.Fbar K V' VC' p :=
+  HodgeFiltration.map_Fbar_le f.toComplex_ι (f.map_F_le p)
 
 /-- A morphism of mixed Hodge structures, as a morphism of complex mixed Hodge structures with
 the conjugate filtrations as opposite filtrations. -/
 @[expose] def toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
-    ComplexMixedHodgeHom K V VC V' VC' (ComplexModel.conjF K V)
-      (ComplexModel.conjF K V') :=
-  ⟨f, f.map_conjF_le⟩
+    ComplexMixedHodgeHom K V VC V' VC' (HodgeFiltration.Fbar K V VC)
+      (HodgeFiltration.Fbar K V' VC') :=
+  ⟨f, f.map_Fbar_le⟩
 
 @[simp]
 theorem coe_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
@@ -82,8 +82,8 @@ theorem coe_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC') :
 /-- The complexification of a morphism of mixed Hodge structures is a morphism of the underlying
 triples. -/
 theorem toIsTripleHom (f : MixedHodgeHom K V VC V' VC') :
-    IsTripleHom (ComplexModel.weightC K V) (HodgeFiltration.F VC) (ComplexModel.conjF K V)
-      (ComplexModel.weightC K V') (HodgeFiltration.F VC') (ComplexModel.conjF K V')
+    IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) (HodgeFiltration.Fbar K V VC)
+      (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') (HodgeFiltration.Fbar K V' VC')
       f.toComplex :=
   f.toComplexMixedHodgeHom.toIsTripleHom
 

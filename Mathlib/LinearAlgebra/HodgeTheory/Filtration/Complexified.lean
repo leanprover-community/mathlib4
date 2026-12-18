@@ -5,121 +5,116 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.LinearAlgebra.Complex.Model
+public import Mathlib.LinearAlgebra.Complex.BaseChange
 public import Mathlib.LinearAlgebra.HodgeTheory.Filtration.Basic
 
 /-!
 # Complexified weight filtration and conjugate Hodge filtration
 
-Given a complex model `VC` of a `K`-vector space `V` with a weight filtration `W`, the weight
-filtration extends to `VC` by taking `ℂ`-spans. If `K → ℂ` factors through `ℝ` and `VC` carries
-a Hodge filtration `F`, the conjugate filtration is the image of `F` under complex conjugation.
-These are the filtrations entering the axioms of mixed Hodge structures with a `K`-form.
+Let `VC` be a complexification of a `K`-vector space `V` (`[Module.BaseChange K V ℂ VC]`). A weight
+filtration `W` on `V` extends to the filtration `W_ℂ` of `VC` by the `ℂ`-spans of its pieces. If
+`K → ℂ` factors through `ℝ` and `VC` carries a Hodge filtration `F`, the conjugate filtration
+$\bar F$ is the image of `F` under complex conjugation. These are the filtrations entering the
+axioms of mixed Hodge structures with a `K`-form.
 
 ## Main definitions
 
-* `ComplexModel.weightC K V k` : the complexified weight filtration, the `ℂ`-span of `W_k`.
-* `ComplexModel.conjF K V p` : the conjugate Hodge filtration `conj (F^p)`.
+* `WeightFiltration.WC K V VC k` : the complexified weight filtration `W_ℂ`, the `ℂ`-span of `W_k`.
+* `HodgeFiltration.Fbar K V VC p` : the conjugate Hodge filtration $\bar F^p = \overline{F^p}$.
 
 ## Main statements
 
-* `ComplexModel.mem_conjF` : `x ∈ conjF K V p ↔ conj x ∈ F^p`.
-* `ComplexModel.map_weightC_le`, `ComplexModel.map_conjF_le` : complexifications of maps
+* `HodgeFiltration.mem_Fbar` : $x \in \bar F^p \iff \bar x \in F^p$.
+* `WeightFiltration.map_WC_le`, `HodgeFiltration.map_Fbar_le` : complexifications of maps
   respecting the filtrations respect the complexified filtrations.
 -/
 
 public section
 
-open ComplexModel (ι)
+open Module.BaseChange (ι)
 
-namespace ComplexModel
-
-section Weight
+namespace WeightFiltration
 
 variable {K V VC : Type*} [Field K] [Algebra K ℂ] [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-  [ScalarExtension K V ℂ VC] [WeightFiltration K V]
-
-variable (K V) in
-/-- The complexified weight filtration: the extension of `W_k` to `VC`. -/
-def weightC (k : ℤ) : Submodule ℂ VC :=
-  extend (WeightFiltration.W K V k)
-
-theorem weightC_def (k : ℤ) :
-    weightC K V k = extend (VC := VC) (WeightFiltration.W K V k) := (rfl)
-
-theorem weightC_eq_span (k : ℤ) :
-    weightC K V k = Submodule.span ℂ (ι K (VC := VC) '' (WeightFiltration.W K V k : Set V)) := by
-  rw [weightC_def, extend_eq]
-
-theorem ι_mem_weightC {k : ℤ} {v : V} (hv : v ∈ WeightFiltration.W K V k) :
-    ι K v ∈ weightC K V (VC := VC) k :=
-  (weightC_def (K := K) (V := V) (VC := VC) k) ▸ toExt_mem_extend hv
+  [Module.BaseChange K V ℂ VC] [WeightFiltration K V]
 
 variable (K V VC) in
-theorem monotone_weightC : Monotone (weightC K V (VC := VC)) :=
-  fun _ _ h ↦ by simpa only [weightC_def] using extend.monotone (WeightFiltration.monotone K V h)
+/-- The complexified weight filtration `W_ℂ`: the base change of `W_k` to `VC`. -/
+def WC (k : ℤ) : Submodule ℂ VC :=
+  Module.BaseChange.submodule ℂ (W K V k)
+
+theorem WC_def (k : ℤ) : WC K V VC k = Module.BaseChange.submodule ℂ (W K V k) := (rfl)
+
+theorem WC_eq_span (k : ℤ) :
+    WC K V VC k = Submodule.span ℂ (ι K ℂ '' (W K V k : Set V)) :=
+  Module.BaseChange.submodule_eq_span _
+
+theorem ι_mem_WC {k : ℤ} {v : V} (hv : v ∈ W K V k) : ι K ℂ v ∈ WC K V VC k :=
+  Module.BaseChange.ι_mem_submodule hv
+
+variable (K V VC) in
+theorem monotone_WC : Monotone (WC K V VC) :=
+  fun _ _ h ↦ Module.BaseChange.submodule_mono (W_mono h)
 
 @[gcongr]
-theorem weightC_mono {k l : ℤ} (h : k ≤ l) : weightC K V (VC := VC) k ≤ weightC K V l :=
-  monotone_weightC K V VC h
+theorem WC_mono {k l : ℤ} (h : k ≤ l) : WC K V VC k ≤ WC K V VC l :=
+  monotone_WC K V VC h
 
 /-- A `ℂ`-linear map compatible with `ι` along a map respecting the weight filtrations respects
 the complexified weight filtrations. -/
-theorem map_weightC_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
-    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC']
+theorem map_WC_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
+    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC']
     [WeightFiltration K V'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
-    (hg : ∀ v : V, g (ι K v) = ι K (f v)) {k : ℤ}
-    (hf : (WeightFiltration.W K V k).map f ≤ WeightFiltration.W K V' k) :
-    (weightC K V (VC := VC) k).map g ≤ weightC K V' k :=
-  by simpa only [weightC_def] using map_extend_le hg hf
+    (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) {k : ℤ} (hf : (W K V k).map f ≤ W K V' k) :
+    (WC K V VC k).map g ≤ WC K V' VC' k :=
+  Module.BaseChange.map_submodule_le hg hf
 
-end Weight
+end WeightFiltration
 
-section Conj
+namespace HodgeFiltration
+
+open Module.BaseChange (conj conj_symm_apply map_conj)
 
 variable {K V VC : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
   [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC] [IsScalarTower K ℂ VC]
-  [ScalarExtension K V ℂ VC] [HodgeFiltration VC]
-
-variable (K V) in
-/-- The conjugate Hodge filtration: the image of `F^p` under complex conjugation. -/
-noncomputable def conjF (p : ℤ) : Submodule ℂ VC :=
-  (HodgeFiltration.F VC p).map (conj K V (VC := VC)).toLinearMap
-
-theorem conjF_def (p : ℤ) :
-    conjF K V p = (HodgeFiltration.F VC p).map (conj K V).toLinearMap := (rfl)
-
-@[simp]
-theorem mem_conjF {p : ℤ} {x : VC} :
-    x ∈ conjF K V p ↔ conj K V x ∈ HodgeFiltration.F VC p := by
-  rw [conjF_def, Submodule.mem_map_equiv, conj_symm_apply]
+  [Module.BaseChange K V ℂ VC] [HodgeFiltration VC]
 
 variable (K V VC) in
-theorem antitone_conjF : Antitone (conjF K V (VC := VC)) :=
-  fun _ _ h ↦ by simpa only [conjF_def] using Submodule.map_mono (HodgeFiltration.antitone VC h)
+/-- The conjugate Hodge filtration $\bar F^p$: the image of `F^p` under the complex conjugation
+fixing `V`. -/
+noncomputable def Fbar (p : ℤ) : Submodule ℂ VC :=
+  (F VC p).map (conj K V (VC := VC)).toLinearMap
+
+theorem Fbar_def (p : ℤ) : Fbar K V VC p = (F VC p).map (conj K V).toLinearMap := (rfl)
+
+@[simp]
+theorem mem_Fbar {p : ℤ} {x : VC} : x ∈ Fbar K V VC p ↔ conj K V x ∈ F VC p := by
+  rw [Fbar_def, Submodule.mem_map_equiv, conj_symm_apply]
+
+variable (K V VC) in
+theorem antitone_Fbar : Antitone (Fbar K V VC) :=
+  fun _ _ h ↦ Submodule.map_mono (F_anti h)
 
 @[gcongr]
-theorem conjF_anti {p q : ℤ} (h : p ≤ q) : conjF K V (VC := VC) q ≤ conjF K V p :=
-  antitone_conjF K V VC h
+theorem Fbar_anti {p q : ℤ} (h : p ≤ q) : Fbar K V VC q ≤ Fbar K V VC p :=
+  antitone_Fbar K V VC h
 
 /-- A `ℂ`-linear map compatible with `ι` respects the conjugate Hodge filtrations, provided it
 respects the Hodge filtrations. -/
-theorem map_conjF_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
-    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [ScalarExtension K V' ℂ VC']
+theorem map_Fbar_le {V' VC' : Type*} [AddCommGroup V'] [Module K V'] [AddCommGroup VC']
+    [Module K VC'] [Module ℂ VC'] [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC']
     [HodgeFiltration VC'] {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
-    (hg : ∀ v : V, g (ι K v) = ι K (f v)) {p : ℤ}
-    (hF : (HodgeFiltration.F VC p).map g ≤ HodgeFiltration.F VC' p) :
-    (conjF K V p).map g ≤ conjF K V' p := by
+    (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) {p : ℤ}
+    (hF : (F VC p).map g ≤ F VC' p) :
+    (Fbar K V VC p).map g ≤ Fbar K V' VC' p := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.1 hy
-  rw [mem_conjF] at hx ⊢
+  rw [mem_Fbar] at hx ⊢
   rw [← map_conj hg]
   exact hF ⟨_, hx, rfl⟩
 
-end Conj
-
-end ComplexModel
+end HodgeFiltration
 
 end

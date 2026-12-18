@@ -16,7 +16,7 @@ with `W_k(V(m)) = W_{k+2m}(V)` and `F^p(V(m)) = F^{p+m}(V)`. It is implemented b
 `MixedHodge.TateTwist V m`, used both for `V` and for its complexification `VC`.
 
 The twist keeps the same structure map `V → VC` and the same conjugation: this is the twist of
-an abstract mixed Hodge structure. The twist inside a fixed complex model (with lattice
+an abstract mixed Hodge structure. The twist inside a fixed complexification (with lattice
 `(2πi)^m • V` and conjugation `(-1)^m • conj`) is a different construction.
 
 ## Main definitions
@@ -32,7 +32,7 @@ an abstract mixed Hodge structure. The twist inside a fixed complex model (with 
 
 public section
 
-open ComplexModel (ι)
+open Module.BaseChange (ι)
 
 namespace MixedHodge
 
@@ -61,8 +61,8 @@ instance [Semiring R] [Semiring S] [SMul R S] [AddCommGroup V] [Module R V] [Mod
 variable {K : Type*} [Field K] [AddCommGroup V] [Module K V]
   [AddCommGroup VC] [Module K VC] [Module ℂ VC]
 
-instance [Algebra K ℂ] [IsScalarTower K ℂ VC] [h : ScalarExtension K V ℂ VC] :
-    ScalarExtension K (TateTwist V m) ℂ (TateTwist VC m) := h
+instance [Algebra K ℂ] [IsScalarTower K ℂ VC] [h : Module.BaseChange K V ℂ VC] :
+    Module.BaseChange K (TateTwist V m) ℂ (TateTwist VC m) := h
 
 instance [WeightFiltration K V] : WeightFiltration K (TateTwist V m) :=
   .ofMonotone (fun k ↦ WeightFiltration.W K V (k + 2 * m))
@@ -93,50 +93,50 @@ theorem F_apply [HodgeFiltration VC] (p : ℤ) :
     HodgeFiltration.F (TateTwist VC m) p = HodgeFiltration.F VC (p + m) := (rfl)
 
 @[simp]
-theorem weightC_apply [Algebra K ℂ] [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC]
+theorem WC_apply [Algebra K ℂ] [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC]
     [WeightFiltration K V] (k : ℤ) :
-    ComplexModel.weightC K (TateTwist V m) (VC := TateTwist VC m) k =
-      ComplexModel.weightC K V (VC := VC) (k + 2 * m) := by
-  rw [ComplexModel.weightC_def, ComplexModel.weightC_def]
+    WeightFiltration.WC K (TateTwist V m) (TateTwist VC m) k =
+      WeightFiltration.WC K V VC (k + 2 * m) := by
+  rw [WeightFiltration.WC_def, WeightFiltration.WC_def]
   rfl
 
 @[simp]
-theorem conjF_apply [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
-    [ScalarExtension K V ℂ VC] [HodgeFiltration VC] (p : ℤ) :
-    ComplexModel.conjF K (TateTwist V m) (VC := TateTwist VC m) p =
-      ComplexModel.conjF K V (VC := VC) (p + m) := by
-  rw [ComplexModel.conjF_def, ComplexModel.conjF_def]
+theorem Fbar_apply [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
+    [Module.BaseChange K V ℂ VC] [HodgeFiltration VC] (p : ℤ) :
+    HodgeFiltration.Fbar K (TateTwist V m) (TateTwist VC m) p =
+      HodgeFiltration.Fbar K V VC (p + m) := by
+  rw [HodgeFiltration.Fbar_def, HodgeFiltration.Fbar_def]
   rfl
 
-theorem weightC_eq [Algebra K ℂ] [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC]
+theorem WC_eq [Algebra K ℂ] [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC]
     [WeightFiltration K V] :
-    ComplexModel.weightC K (TateTwist V m) (VC := TateTwist VC m) =
-      fun k ↦ ComplexModel.weightC K V (VC := VC) (k + 2 * m) :=
-  funext (weightC_apply m)
+    WeightFiltration.WC K (TateTwist V m) (TateTwist VC m) =
+      fun k ↦ WeightFiltration.WC K V VC (k + 2 * m) :=
+  funext (WC_apply m)
 
 theorem F_eq [HodgeFiltration VC] :
     HodgeFiltration.F (TateTwist VC m) = fun p ↦ HodgeFiltration.F VC (p + m) :=
   funext (F_apply m)
 
-theorem conjF_eq [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
-    [ScalarExtension K V ℂ VC] [HodgeFiltration VC] :
-    ComplexModel.conjF K (TateTwist V m) (VC := TateTwist VC m) =
-      fun p ↦ ComplexModel.conjF K V (VC := VC) (p + m) :=
-  funext (conjF_apply m)
+theorem Fbar_eq [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
+    [Module.BaseChange K V ℂ VC] [HodgeFiltration VC] :
+    HodgeFiltration.Fbar K (TateTwist V m) (TateTwist VC m) =
+      fun p ↦ HodgeFiltration.Fbar K V VC (p + m) :=
+  funext (Fbar_apply m)
 
-instance [Algebra K ℂ] [IsScalarTower K ℂ VC] [ScalarExtension K V ℂ VC] [WeightFiltration K V]
+instance [Algebra K ℂ] [IsScalarTower K ℂ VC] [Module.BaseChange K V ℂ VC] [WeightFiltration K V]
     [HodgeFiltration VC] {F'' : ℤ → Submodule ℂ VC} [h : IsComplexMixedHodge K V VC F''] :
     IsComplexMixedHodge K (TateTwist V m) (TateTwist VC m) (fun p ↦ F'' (p + m)) where
   triple := by
-    rw [weightC_eq, F_eq]
+    rw [WC_eq, F_eq]
     exact h.triple.twist m
 
 instance [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
-    [ScalarExtension K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
+    [Module.BaseChange K V ℂ VC] [WeightFiltration K V] [HodgeFiltration VC]
     [h : IsMixedHodge K V VC] :
     IsMixedHodge K (TateTwist V m) (TateTwist VC m) where
   triple := by
-    rw [weightC_eq (K := K) (V := V) (VC := VC) m, F_eq, conjF_eq]
+    rw [WC_eq (K := K) (V := V) (VC := VC) m, F_eq, Fbar_eq]
     exact h.triple.twist m
 
 end TateTwist
