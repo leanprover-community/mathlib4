@@ -220,15 +220,12 @@ lemma lieBracket_add_right (hW : DifferentiableAt 𝕜 W x) (hW₁ : Differentia
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
 lemma fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt {f : E → F}
-    (hf : ContDiffWithinAt 𝕜 2 f s x) (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x)
-    (hs : UniqueDiffOn 𝕜 s) (hxs : x ∈ s)
+    (hf : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x)
+    (hsymm : IsSymmSndFDerivWithinAt 𝕜 f s x) (hs : UniqueDiffWithinAt 𝕜 s x)
     (hV : DifferentiableWithinAt 𝕜 V s x) (hW : DifferentiableWithinAt 𝕜 W s x) :
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
-  have H₀ : DifferentiableWithinAt 𝕜 (fderivWithin 𝕜 f s) s x :=
-    (hf.fderivWithin_right hs (by decide) hxs).differentiableWithinAt one_ne_zero
-  have H₁ : UniqueDiffWithinAt 𝕜 s x := hs x hxs
   rw [fderivWithin_clm_apply, fderivWithin_clm_apply] <;> try assumption
   simp [lieBracketWithin, hsymm (V _) (W _)]
 
@@ -240,8 +237,9 @@ lemma fderiv_apply_lieBracket_of_isSymmSndFDerivAt {f : E → F}
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  rw [fderiv_clm_apply hf hW, fderiv_clm_apply hf hV]
-  simp [lieBracket, hsymm (V _) (W _)]
+  simp only [← fderivWithin_univ, ← lieBracketWithin_univ, ← isSymmSndFDerivWithinAt_univ,
+    ← differentiableWithinAt_univ] at *
+  exact fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt hf hsymm (by simp) hV hW
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
@@ -252,8 +250,10 @@ lemma fderivWithin_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     fderivWithin 𝕜 f s x (lieBracketWithin 𝕜 V W s x) =
       fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (W x)) s x (V x) -
         fderivWithin 𝕜 (fun x ↦ fderivWithin 𝕜 f s x (V x)) s x (W x) := by
-  apply fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt <;> try assumption
-  exacts [hf.of_le <| le_minSmoothness.trans hn, hf.isSymmSndFDerivWithinAt hn hs hxs' hxs]
+  refine fderivWithin_apply_lieBracket_of_isSymmSndFDerivWithinAt ?_
+    (hf.isSymmSndFDerivWithinAt hn hs hxs' hxs) (hs x hxs) hV hW
+  refine ContDiffWithinAt.differentiableWithinAt ?_ one_ne_zero
+  exact (hf.of_le <| le_minSmoothness.trans hn).fderivWithin_right hs (by decide) hxs
 
 /-- The differentiation operator along `[V, W]`
 is the commutator of the differentiation operators along `V` and `W`. -/
@@ -263,21 +263,9 @@ lemma fderiv_apply_lieBracket {f : E → F} {n : ℕ∞ω}
     fderiv 𝕜 f x (lieBracket 𝕜 V W x) =
       fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (W x)) x (V x) -
         fderiv 𝕜 (fun x ↦ fderiv 𝕜 f x (V x)) x (W x) := by
-  have hf₂ : ContDiffAt 𝕜 2 f x := hf.of_le <| le_minSmoothness.trans hn
-  exact fderiv_apply_lieBracket_of_isSymmSndFDerivAt
-    ((hf₂.fderiv_right (by decide)).differentiableAt one_ne_zero) (hf.isSymmSndFDerivAt hn) hV hW
-
-/-- The Lie bracket acts as a derivation on functions: `[V, W] f = V (W f) - W (V f)`.
-Over `ℝ` or `ℂ`, the symmetry of the second derivative is automatic as soon as the derivative `f'`
-of `f` is differentiable at the point. -/
-lemma lieBracket_apply_fun [IsRCLikeNormedField 𝕜] {f : E → F} {f' : E → E →L[𝕜] F}
-    (hf : ∀ y, HasFDerivAt f (f' y) y) (hf' : DifferentiableAt 𝕜 f' x)
-    (hV : DifferentiableAt 𝕜 V x) (hW : DifferentiableAt 𝕜 W x) :
-    fderiv 𝕜 (fun y ↦ f' y (W y)) x (V x) - fderiv 𝕜 (fun y ↦ f' y (V y)) x (W x) =
-      f' x (lieBracket 𝕜 V W x) := by
-  obtain rfl : f' = fderiv 𝕜 f := funext fun y ↦ (hf y).fderiv.symm
-  exact (fderiv_apply_lieBracket_of_isSymmSndFDerivAt hf'
-    (second_derivative_symmetric hf hf'.hasFDerivAt) hV hW).symm
+  refine fderiv_apply_lieBracket_of_isSymmSndFDerivAt ?_ (hf.isSymmSndFDerivAt hn) hV hW
+  refine ContDiffAt.differentiableAt ?_ one_ne_zero
+  exact (hf.of_le <| le_minSmoothness.trans hn).fderiv_right (by decide)
 
 lemma _root_.ContDiffWithinAt.lieBracketWithin_vectorField
     {m n : ℕ∞ω} (hV : ContDiffWithinAt 𝕜 n V s x)
