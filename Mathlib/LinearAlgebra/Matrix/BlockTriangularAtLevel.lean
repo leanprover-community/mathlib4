@@ -31,8 +31,8 @@ The API follows `Mathlib.LinearAlgebra.Matrix.Block`.
 ## Main results
 
 * `Matrix.BlockTriangularAtLevel.mul`: multiplication adds levels.
-* `Matrix.BlockTriangularAtLevel.commutator`: the commutator adds levels.
-* `Matrix.IsUpperTriangular.commutator` and `Matrix.IsLowerTriangular.commutator`:
+* `Matrix.BlockTriangularAtLevel.lie`: the commutator adds levels.
+* `Matrix.IsUpperTriangular.lie` and `Matrix.IsLowerTriangular.lie`:
   over a commutative ring, the commutator of triangular matrices is strictly triangular.
 
 ## Tags
@@ -334,15 +334,14 @@ section Commutator
 
 variable [Fintype m]
 
-theorem BlockTriangularAtLevel.commutator
-    [LinearOrder α] [LocallyFiniteOrder α] [NonUnitalRing R]
+theorem BlockTriangularAtLevel.lie [LinearOrder α] [LocallyFiniteOrder α] [NonUnitalRing R]
     (hM : M.BlockTriangularAtLevel b k) (hN : N.BlockTriangularAtLevel b l) :
     ⁅M, N⁆.BlockTriangularAtLevel b (k + l) :=
   (hM.mul hN).sub (by simpa only [add_comm] using hN.mul hM)
 
 variable [LinearOrder m] [CommRing R]
 
-theorem IsUpperTriangular.commutator (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
+theorem IsUpperTriangular.lie (hM : M.IsUpperTriangular) (hN : N.IsUpperTriangular) :
     ⁅M, N⁆.IsStrictlyUpperTriangular := by
   refine strictBlockTriangular_iff_blockTriangular_and_eq_zero.mpr ⟨(hM.mul hN).sub (hN.mul hM), ?_⟩
   rintro i j rfl
@@ -350,9 +349,9 @@ theorem IsUpperTriangular.commutator (hM : M.IsUpperTriangular) (hN : N.IsUpperT
   rw [hM.diag_mul hN, hN.diag_mul hM]
   exact sub_eq_zero.mpr (mul_comm _ _)
 
-theorem IsLowerTriangular.commutator (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
+theorem IsLowerTriangular.lie (hM : M.IsLowerTriangular) (hN : N.IsLowerTriangular) :
     ⁅M, N⁆.IsStrictlyLowerTriangular :=
-  IsUpperTriangular.commutator (m := mᵒᵈ) hM hN
+  IsUpperTriangular.lie (m := mᵒᵈ) hM hN
 
 end Commutator
 
