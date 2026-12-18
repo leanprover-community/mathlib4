@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Group.Pointwise
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Metric properties of convex sets in normed spaces
 
@@ -182,7 +179,7 @@ instance (priority := 100) NormedSpace.instPathConnectedSpace : PathConnectedSpa
 
 /-- The set of vectors in the same ray as `x` is connected. -/
 theorem isConnected_setOfPred_sameRay (x : E) : IsConnected { y | SameRay ℝ x y } := by
-  by_cases hx : x = 0; · simpa [hx] using isConnected_univ (α := E)
+  by_cases hx : x = 0; · simpa [hx] using isConnected_univ (X := E)
   simp_rw [← exists_nonneg_left_iff_sameRay hx]
   exact isConnected_Ici.image _ (by fun_prop)
 

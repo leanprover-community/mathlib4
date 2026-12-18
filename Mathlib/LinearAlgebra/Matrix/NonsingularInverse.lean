@@ -45,7 +45,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix
+  * {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 
@@ -583,7 +583,8 @@ theorem inv_diagonal (v : n → α) : (diagonal v)⁻¹ = diagonal v⁻¹ʳ := b
 
 end Diagonal
 
-/-- The inverse of a 1×1 or 0×0 matrix is always diagonal.
+/--
+The inverse of a 1×1 or 0×0 matrix is always diagonal.
 
 While we could write this as `of fun _ _ => (A default default)⁻¹ʳ` on the RHS, this is
 less useful because:

@@ -128,7 +128,8 @@ section Functor
 
 variable [CartesianMonoidalCategory D]
 
-/-- Transport the property of being Cartesian closed across an equivalence of categories.
+/--
+Transport the property of being Cartesian closed across an equivalence of categories.
 
 Note we didn't require any coherence between the choice of finite products here, since we transport
 along the `prodComparison` isomorphism.

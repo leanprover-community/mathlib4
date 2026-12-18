@@ -115,19 +115,27 @@ theorem support_map (f : V ↪ W) (G : SimpleGraph V) :
     (G.map f).support = f '' G.support := by
   ext; simp [mem_support]
 
+theorem support_map_subset (f : V → W) (G : SimpleGraph V) :
+    (G.map f).support ⊆ f '' G.support :=
+  fun _ ⟨_, _, u, v, hadj, hu, _⟩ ↦ ⟨u, ⟨v, hadj⟩, hu⟩
+
 @[simp]
 theorem map_top {f : V → W} (hf : f.Surjective) : SimpleGraph.map f ⊤ = ⊤ := by
   ext u v
-  refine ⟨And.left, fun h ↦ ⟨h, ?_⟩⟩
-  obtain ⟨u, rfl⟩ := hf u
-  obtain ⟨v, rfl⟩ := hf v
-  exact ⟨u, v, ne_of_apply_ne f h.ne, rfl, rfl⟩
+  exact ⟨And.left, fun h ↦ ⟨h, Relation.le_map_of_onFun_le hf (fun _ _ ↦ ne_of_apply_ne f) u v h⟩⟩
 
-/-- Given a function, there is a contravariant induced map on graphs by pulling back the
+@[simp]
+theorem map_bot (f : V → W) : SimpleGraph.map f ⊥ = ⊥ := by
+  ext
+  simp [map_adj']
+
+/--
+Given a function, there is a contravariant induced map on graphs by pulling back the
 adjacency relation.
 This is one of the ways of creating induced graphs. See `SimpleGraph.induce` for a wrapper.
 
-This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`). -/
+This is surjective when `f` is injective (see `SimpleGraph.comap_surjective`).
+-/
 protected def comap (f : V → W) (G : SimpleGraph W) : SimpleGraph V where
   Adj u v := G.Adj (f u) (f v)
   symm.symm _ _ h := h.symm
@@ -248,9 +256,11 @@ Two vertices are adjacent if and only if their indices are not equal. -/
 abbrev completeMultipartiteGraph {ι : Type*} (V : ι → Type*) : SimpleGraph (Σ i, V i) :=
   .comap Sigma.fst ⊤
 
-/-- Equivalent types have equivalent simple graphs.
+/--
+Equivalent types have equivalent simple graphs.
 
-See `equivOfBijective` to lift a bijection instead of an `Equiv`. -/
+See `equivOfBijective` to lift a bijection instead of an `Equiv`.
+-/
 @[simps apply]
 protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .comap e.symm
@@ -267,9 +277,11 @@ protected def _root_.Equiv.simpleGraph (e : V ≃ W) : SimpleGraph V ≃ SimpleG
 @[simp]
 lemma _root_.Equiv.symm_simpleGraph (e : V ≃ W) : e.simpleGraph.symm = e.symm.simpleGraph := rfl
 
-/-- A bijective function between vertex types induces an equivalence between simple graphs on them.
+/--
+A bijective function between vertex types induces an equivalence between simple graphs on them.
 
-See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function. -/
+See `Equiv.simpleGraph` to lift an `Equiv` instead of a bijective function.
+-/
 def equivOfBijective (f : V → W) (hf : f.Bijective) : SimpleGraph V ≃ SimpleGraph W where
   toFun := .map f
   invFun := .comap f
@@ -377,6 +389,9 @@ theorem spanningCoe_induce_univ : (G.induce .univ).spanningCoe = G :=
 theorem spanningCoe_induce_eq_inf (s : Set V) :
     (G.induce s).spanningCoe = G ⊓ (⊤ : SimpleGraph s).spanningCoe :=
   G.map_comap_eq_inf _
+
+theorem spanningCoe_bot (s : Set V) : (⊥ : SimpleGraph s).spanningCoe = ⊥ :=
+  map_bot _
 
 open Set.Notation in
 theorem IsCompleteBetween.induce {s t : Set V} (h : G.IsCompleteBetween s t) (u : Set V) :
@@ -625,10 +640,12 @@ protected def map (f : V ↪ W) (G : SimpleGraph V) : G ↪g G.map f where
 theorem map_apply (f : V ↪ W) (G : SimpleGraph V) (v : V) : Embedding.map f G v = f v :=
   rfl
 
-/-- Induced graphs embed in the original graph.
+/--
+Induced graphs embed in the original graph.
 
 Note that if `G.induce s = ⊤` (i.e., if `s` is a clique) then this gives the embedding of a
-complete graph. -/
+complete graph.
+-/
 protected abbrev induce (s : Set V) : G.induce s ↪g G :=
   .comap (.subtype _) G
 
