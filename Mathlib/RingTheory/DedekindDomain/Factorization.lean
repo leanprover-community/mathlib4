@@ -49,8 +49,8 @@ prove some of its properties. If `I = 0`, we define `val_v(I) = 0`.
   there exists `a` such that `J = I + ⟨a⟩`.
 * `ClassGroup.exists_mk0_eq_and_isCoprime`: every ideal class contains an integral ideal coprime
   to a given nonzero ideal.
-* `ClassGroup.induction_on_prime'`: induction on the class group over the classes of maximal
-  ideals satisfying a condition passing to divisors.
+* `ClassGroup.induction_on_prime`: an induction principle for the class group over the classes of
+  prime ideals satisfying a property that passes to divisors.
 * `Ideal.map_algebraMap_eq_finsetProd_pow`: if `p` is a maximal ideal, then the lift of `p`
   in an extension is the product of the primes over `p` to the power the ramification index.
 
@@ -834,58 +834,81 @@ theorem ClassGroup.exists_mk0_eq_and_isCoprime (C : ClassGroup R) {J : Ideal R} 
   · rw [← inv_inv C, ← hI₀]
     exact mk0_eq_mk0_inv_iff.mpr ⟨a, ha₀, by rw [mul_comm, ← hI]⟩
 
-/-- Induction on the class group of a Dedekind domain over the classes of maximal ideals
-satisfying a condition `Q` that passes to divisors, provided every class contains an integral
-ideal satisfying `Q`. -/
+/-- An induction principle for the class group. Let `Q` be a property of ideals that passes to
+divisors, and such that every class contains an ideal satisfying `Q`. Let `P` be a property of
+classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`
+satisfying `Q`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_prime' {Q : Ideal R → Prop} (hQ : ∀ ⦃I I'⦄, I' ∣ I → Q I → Q I')
+theorem ClassGroup.induction_on_prime {Q : Ideal R → Prop}
+    (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
     (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, mk0 I = C ∧ Q I) {P : ClassGroup R → Prop}
-    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsMaximal → Q 𝔭 → P C → P (mk0 𝔭 * C))
-    (C : ClassGroup R) : P C := by
+    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → Q 𝔭 → P C → P (mk0 𝔭 * C))
+    (C : ClassGroup R) :
+    P C := by
   obtain ⟨⟨I, hI⟩, rfl, hI'⟩ := hC C
   induction I using UniqueFactorizationMonoid.induction_on_prime with
   | h₁ => simp at hI
   | h₂ I hu => simpa [Ideal.isUnit_iff.mp hu] using one
-  | h₃ I 𝔭 hI0 h𝔭 ih =>
-    have h𝔭₀ : 𝔭 ∈ (Ideal R)⁰ := mem_nonZeroDivisors_of_ne_zero h𝔭.ne_zero
-    rw [← Submonoid.mk_mul_mk _ _ _ h𝔭₀ (mem_nonZeroDivisors_of_ne_zero hI0), map_mul]
-    exact mul _ _ ((Ideal.isPrime_of_prime h𝔭).isMaximal h𝔭.ne_zero)
-      (hQ (by simp) hI') (ih _ <| hQ (by simp) hI')
+  | h₃ I 𝔭 hI₀ h𝔭 ih =>
+    rw [← Submonoid.mk_mul_mk _ _ _ (mem_nonZeroDivisors_of_ne_zero h𝔭.ne_zero)
+      (mem_nonZeroDivisors_of_ne_zero hI₀), map_mul]
+    exact mul _ _ (Ideal.isPrime_of_prime h𝔭) (hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
+      (ih _ <| hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
 
-/-- Induction on the class group of a Dedekind domain over the classes of maximal ideals. -/
+/-- An induction principle for the class group. Let `P` be a property of classes. If `P` holds for
+`1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_prime {P : ClassGroup R → Prop}
-    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsMaximal → P C → P (mk0 𝔭 * C))
-    (C : ClassGroup R) : P C :=
-  ClassGroup.induction_on_prime' (Q := fun _ ↦ True) (by simp)
+theorem ClassGroup.induction_on_prime' {P : ClassGroup R → Prop} (one : P 1)
+    (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → P C → P (mk0 𝔭 * C)) (C : ClassGroup R) :
+    P C :=
+  ClassGroup.induction_on_prime (Q := fun _ ↦ True) (by simp)
     (fun C ↦ by simpa using mk0_surjective C) one (by simpa only [true_imp_iff]) C
 
-/-- Induction on the class group of a Dedekind domain over the classes of maximal ideals coprime
-to a given nonzero ideal `J`. -/
+/-- An induction principle for the class group. Let `J` be a nonzero ideal and let `P` be a property
+of classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`
+coprime to `J`, then `P` holds for every class. -/
 @[elab_as_elim]
-theorem ClassGroup.induction_on_isCoprime {J : Ideal R} (hJ : J ≠ ⊥) {P : ClassGroup R → Prop}
-    (one : P 1)
-    (mul : ∀ (𝔭 : (Ideal R)⁰) (C : ClassGroup R), (𝔭 : Ideal R).IsMaximal →
-      IsCoprime (𝔭 : Ideal R) J → P C → P (mk0 𝔭 * C))
-    (C : ClassGroup R) : P C :=
-  ClassGroup.induction_on_prime' (Q := (IsCoprime · J))
-    (fun _ _ ⟨_, h⟩ hI ↦ (h ▸ hI).of_mul_left_left)
-    (fun C ↦ exists_mk0_eq_and_isCoprime C hJ) one mul C
+theorem ClassGroup.induction_on_not_dvd {J : Ideal R} (hJ : J ≠ ⊥) {P : ClassGroup R → Prop}
+    (one : P 1) (mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime →
+      ¬ (𝔭 : Ideal R) ∣ J → P C → P (mk0 𝔭 * C)) (C : ClassGroup R) :
+    P C :=
+  ClassGroup.induction_on_prime (Q := (IsCoprime · J))
+    (fun _ _ _ ⟨_, h⟩ hI ↦ (h ▸ hI).of_mul_left_left)
+    (fun C ↦ exists_mk0_eq_and_isCoprime C hJ) one
+    (fun 𝔭 C h𝔭 hc ↦ mul 𝔭 C h𝔭 fun hd ↦
+      (h𝔭.isMaximal (nonZeroDivisors.coe_ne_zero 𝔭)).isCoprime_iff_not_le.mp hc
+        (Ideal.le_of_dvd hd)) C
 
-/-- A Dedekind domain is a principal ideal ring if all maximal ideals coprime to a given nonzero
-ideal `J` are principal. -/
-theorem IsDedekindDomain.isPrincipalIdealRing_of_isPrincipal_of_isCoprime {J : Ideal R}
-    (hJ : J ≠ ⊥) (h : ∀ 𝔭 : Ideal R, 𝔭.IsMaximal → IsCoprime 𝔭 J → 𝔭.IsPrincipal) :
+/-- Let `Q` be a property of ideals that passes to divisors, and such that every class contains an
+ideal satisfying `Q`. If every prime ideal satisfying `Q` is principal, then `R` is a principal
+ideal ring. -/
+theorem IsPrincipalIdealRing.of_isPrime_of_forall_exists {Q : Ideal R → Prop}
+    (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
+    (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, ClassGroup.mk0 I = C ∧ Q I)
+    (h : ∀ 𝔭 : (Ideal R)⁰, (𝔭 : Ideal R).IsPrime → Q 𝔭 → (𝔭 : Ideal R).IsPrincipal) :
     IsPrincipalIdealRing R := by
   refine ⟨fun I ↦ ?_⟩
   obtain rfl | hI := eq_or_ne I ⊥
   · exact bot_isPrincipal
   rw [← ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_of_ne_zero hI)]
-  induction ClassGroup.mk0 ⟨I, _⟩ using ClassGroup.induction_on_isCoprime (J := J) hJ with
+  induction ClassGroup.mk0 ⟨I, _⟩ using ClassGroup.induction_on_prime hQ hC with
   | one => rfl
-  | mul 𝔭 C h𝔭 h𝔭J hC =>
+  | mul 𝔭 C h𝔭 hQ𝔭 hC =>
     rw [hC, mul_one, ClassGroup.mk0_eq_one_iff]
-    exact h _ h𝔭 h𝔭J
+    exact h 𝔭 h𝔭 hQ𝔭
+
+/-- Let `J` be a nonzero ideal. If every prime ideal coprime to `J` is principal, then `R` is a
+principal ideal ring. -/
+theorem IsPrincipalIdealRing.of_isPrime_of_not_dvd {J : Ideal R} (hJ : J ≠ ⊥)
+    (h : ∀ 𝔭 : (Ideal R)⁰, (𝔭 : Ideal R).IsPrime → ¬ (𝔭 : Ideal R) ∣ J →
+      (𝔭 : Ideal R).IsPrincipal) :
+    IsPrincipalIdealRing R :=
+  of_isPrime_of_forall_exists (Q := (IsCoprime · J))
+    (fun _ _ _ ⟨_, h⟩ hI ↦ (h ▸ hI).of_mul_left_left)
+    (fun C ↦ ClassGroup.exists_mk0_eq_and_isCoprime C hJ)
+    (fun 𝔭 h𝔭 hc ↦ h 𝔭 h𝔭 fun hd ↦
+      (h𝔭.isMaximal (nonZeroDivisors.coe_ne_zero 𝔭)).isCoprime_iff_not_le.mp hc
+        (Ideal.le_of_dvd hd))
 
 namespace FractionalIdeal
 
