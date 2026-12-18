@@ -262,7 +262,7 @@ theorem isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosed
     [PartialOrder A] [StarOrderedRing A] {e : A} :
     IsStarProjection e ↔ e ∈ extremePoints ℝ ({x : A | 0 ≤ x} ∩ closedBall 0 1) := by
   simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_inter_iff,
-    mem_ofPred_eq, and_imp]
+    mem_ofPred, and_imp]
   refine ⟨fun he ↦ ⟨⟨he.nonneg, he.norm_le⟩,
     fun a ha ha1 b hb hb1 ⟨t, s, h0t, h0s, hts, hlin⟩ ↦ ?_⟩, fun ⟨⟨h1, h2⟩, h3⟩ ↦ ?_⟩
   · /- Suppose `e` is a star projection, and `a` and `b` are in the nonnegative closed unit ball
@@ -326,7 +326,7 @@ private theorem isStarProjection_posPart_and_negPart_of_mem_extremePoints
   let := spectralOrder A
   let := spectralOrderedRing A
   simp_rw [isStarProjection_iff_mem_extremePoints_setOfPred_nonneg_inter_unitClosedBall]
-  simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_ofPred_eq,
+  simp only [mem_closedBall_zero_iff, mem_extremePoints_iff_left, mem_ofPred,
     mem_inter_iff] at he ⊢
   refine ⟨⟨⟨posPart_nonneg e, ?_⟩, ?_⟩, ⟨⟨negPart_nonneg e, ?_⟩, ?_⟩⟩
   on_goal 2 4 => intro x hx y hy ⟨α, β, hα, hβ, hαβ, h⟩

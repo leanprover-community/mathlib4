@@ -294,7 +294,7 @@ lemma locally_isStableUnderBaseChange (hPi : RespectsIso P) (hPb : IsStableUnder
     ← hf.span_eq_top, Ideal.map_le_iff_le_comap, Ideal.span_le]
   intro g hg
   apply Ideal.subset_span
-  simp only [← IsScalarTower.algebraMap_eq, Set.mem_ofPred_eq, coe_coe,
+  simp only [← IsScalarTower.algebraMap_eq, Set.mem_ofPred, coe_coe,
     Algebra.TensorProduct.includeRight_apply] at hg ⊢
   let e := IsLocalization.Away.tensorProductEquivTMulRight R S g (Localization.Away g)
   rw [← e.toAlgHom.comp_algebraMap]
