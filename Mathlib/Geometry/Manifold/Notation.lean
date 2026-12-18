@@ -61,7 +61,7 @@ trivial model with corners on a product `E × F` and the product of the trivial 
 Secondly, this file adds an elaborator `T%` to ease working with sections in a fibre bundle,
 which converts a section `s : Π x : M, V x` to a non-dependent function into the total space of the
 bundle.
-```lean
+```code lean
 -- omitted: let `V` be a fibre bundle over `M`
 
 variable {σ : Π x : M, V x} in
@@ -74,8 +74,6 @@ variable {σ : (x : E) → Trivial E E' x} in
 variable {s : E → E'} in
 #check T% s -- `(fun a ↦ TotalSpace.mk' E' a (s a)) : E → TotalSpace E' (Trivial E E')`
 ```
-
----
 
 These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 

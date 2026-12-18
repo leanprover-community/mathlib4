@@ -47,7 +47,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

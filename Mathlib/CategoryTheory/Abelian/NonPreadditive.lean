@@ -44,7 +44,7 @@ reconstruct any natural preadditive structure the category may have.
 
 ## References
 
-* [F. Borceux, _Handbook of Categorical Algebra 2_][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section

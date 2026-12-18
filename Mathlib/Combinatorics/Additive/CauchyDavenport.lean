@@ -45,7 +45,7 @@ Version for `circle`.
 
 ## References
 
-* [M. DeVos, *On a generalization of the Cauchy-Davenport theorem*][devos2016]
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
 
 ## Tags
 

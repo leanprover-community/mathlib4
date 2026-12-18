@@ -19,7 +19,7 @@ We prove basic properties of (pre)orderings on rings.
 
 ## References
 
-- [_An introduction to real algebra_, T.Y. Lam][lam_1984]
+- {cite "lam_1984"}[_An introduction to real algebra_, T.Y. Lam]
 -/
 
 @[expose] public section
