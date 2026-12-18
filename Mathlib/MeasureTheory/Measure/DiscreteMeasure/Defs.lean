@@ -36,7 +36,7 @@ these properties assume them separately, typically as
 `[SFinite μ] [MeasurableSingletonClass (NullMeasurableSpace α μ)]`. The condition
 `MeasurableSingletonClass (NullMeasurableSpace α μ)` holds if `MeasurableSingletonClass α` does
 (`NullMeasurableSet.instMeasurableSingletonClass`). It means that every point of positive mass is a
-measurable set (`NullMeasurableSet.measurableSet_singleton_of_measure_ne_zero`).
+measurable set (`NullMeasurableSet.measurableSet_of_measure_singleton_ne_zero`).
 
 ## Tags
 
