@@ -48,10 +48,10 @@ theorem coeRingHom_apply (f : F) : coeRingHom F f = f := rfl
 theorem coe_coeRingHom : (coeRingHom F : F → (a : α) → β a) = DFunLike.coe := rfl
 
 @[simp, norm_cast]
-theorem toMonoidHom_coeRingHom : (coeRingHom F : F →* (a : α) → β a) = coeMonoidHom F α β := rfl
+theorem toMonoidHom_coeRingHom : (coeRingHom F : F →* (a : α) → β a) = coeMonoidHom F := rfl
 
 @[simp, norm_cast]
-theorem toAddMonoidHom_coeRingHom : (coeRingHom F : F →+ (a : α) → β a) = coeAddMonoidHom F α β :=
+theorem toAddMonoidHom_coeRingHom : (coeRingHom F : F →+ (a : α) → β a) = coeAddMonoidHom F :=
   rfl
 
 @[simp, norm_cast]
