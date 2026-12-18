@@ -161,8 +161,6 @@ theorem Integrable.exists_hasCompactSupport_integral_sub_le
     at hf ⊢
   simpa using hf.exists_hasCompactSupport_integral_rpow_sub_le zero_lt_one hε
 
-/-- In a locally compact space with a regular measure, compactly supported continuous functions
-are dense in `Lp` when `p < ∞`. -/
 theorem Lp.dense_hasCompactSupport_continuous [R1Space X] [WeaklyLocallyCompactSpace X]
     [μ.Regular] [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     Dense {f : Lp E p μ | ∃ g : X → E, f =ᵐ[μ] g ∧ HasCompactSupport g ∧ Continuous g} := by
