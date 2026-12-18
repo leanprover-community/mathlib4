@@ -114,6 +114,12 @@ toolchain and configuration. Branches with different toolchains therefore live
 in disjoint key spaces, so even within one container their artifacts cannot
 collide unless an attacker aligns all of those inputs — which Layer 3 prevents.
 
+The checkout selects some of these inputs in `Cache/config.json`: the files
+that the root hash reads, and the build files that an artifact holds. The keys
+cover these selections as well as the content of the files, so a checkout
+cannot list copies of another branch's files, or pack other build files, and
+keep that branch's keys.
+
 This layer is not sufficient alone: it relies on Layer 2 for an honest binary
 computing the keys, Layer 3 to keep the inputs honest, and Layer 1 to bound the
 damage if partitioning ever fails.
