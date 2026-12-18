@@ -16,9 +16,6 @@ import Lean.Meta.Transform
 -- this file has a valid copyright header and module docstring.
 import Mathlib.Tactic.Linter.Header  -- shake: keep
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional operations on Expr and related types
 
