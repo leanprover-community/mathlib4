@@ -8,9 +8,11 @@ module
 public import Mathlib.NumberTheory.ClassNumber.AdmissibleAbs
 public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.RingTheory.RamificationInertia.Inertia
 
-import Mathlib.RingTheory.Ideal.IsPrincipal
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.DedekindDomain.Factorization
 
 /-!
 # Class numbers of number fields
@@ -132,17 +134,11 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
     (h : ∀ ⦃I : (Ideal (𝓞 K))⁰⦄, (I : Ideal (𝓞 K)).IsPrime →
       absNorm (I : Ideal (𝓞 K)) ≤ M K → Submodule.IsPrincipal (I : Ideal (𝓞 K))) :
     IsPrincipalIdealRing (𝓞 K) := by
-  refine isPrincipalIdealRing_of_isPrincipal_of_norm_le (fun I hI ↦ ?_)
-  rw [← mem_isPrincipalSubmonoid_iff,
-    ← Ideal.prod_normalizedFactors_eq_self (nonZeroDivisors.coe_ne_zero I)]
-  refine Submonoid.multiset_prod_mem _ _ (fun J hJ ↦ mem_isPrincipalSubmonoid_iff.mp ?_)
-  by_cases hJ0 : J = 0
-  · simpa [hJ0] using! bot_isPrincipal
-  rw [← Subtype.coe_mk J (mem_nonZeroDivisors_of_ne_zero hJ0)]
-  refine h (((mem_normalizedFactors_iff (nonZeroDivisors.coe_ne_zero I)).mp hJ).1) ?_
-  exact (cast_le.mpr <| le_of_dvd (absNorm_pos_of_nonZeroDivisors I) <|
-    absNorm_dvd_absNorm_of_le <| le_of_dvd <|
-      UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hJ).trans hI
+  refine IsPrincipalIdealRing.of_isPrime_of_forall_exists (fun I ↦ absNorm I ≤ M K) ?_
+    exists_ideal_in_class_of_norm_le (fun 𝔭 h𝔭 h𝔭' ↦ h h𝔭 h𝔭')
+  intro I I' hI hd h
+  exact (cast_le.mpr (le_of_dvd (pos_of_ne_zero (absNorm_eq_zero_iff.not.mpr hI))
+    (map_dvd absNorm hd))).trans h
 
 /-- Let `K` be a number field and let `M K` be the Minkowski bound of `K`.
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
